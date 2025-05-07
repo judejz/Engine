@@ -20,12 +20,12 @@
 
 namespace OHOS::Ace::Framework {
 class InspectNavigationBar : public InspectNode {
-    DECLARE_ACE_TYPE(InspectNavigationBar, InspectNode);
+  DECLARE_ACE_TYPE(InspectNavigationBar, InspectNode);
 
 public:
-    InspectNavigationBar(NodeId nodeId, const std::string& nodeName);
-    ~InspectNavigationBar() override = default;
-    void PackAttrAndStyle() override;
+  InspectNavigationBar(NodeId nodeId, const std::string &nodeName);
+  ~InspectNavigationBar() override = default;
+  void PackAttrAndStyle() override;
 };
 } // namespace OHOS::Ace::Framework
 

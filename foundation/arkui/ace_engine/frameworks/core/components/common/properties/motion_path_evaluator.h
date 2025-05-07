@@ -32,122 +32,115 @@ class RotateEvaluator;
 class TransformOperationsEvaluator;
 
 struct MotionPathPosition {
-    Offset offset;
-    float rotate = 0.0f;
+  Offset offset;
+  float rotate = 0.0f;
 };
 
 class MotionPathEvaluator final : public AceType {
-    DECLARE_ACE_TYPE(MotionPathEvaluator, AceType);
+  DECLARE_ACE_TYPE(MotionPathEvaluator, AceType);
 
 public:
-    explicit MotionPathEvaluator(const MotionPathOption& option = MotionPathOption(),
-        const Offset& start = Offset(0.0, 0.0), const Offset& end = Offset(0.0, 0.0),
-        PositionType type = PositionType::PTRELATIVE);
-    ~MotionPathEvaluator() override = default;
+  explicit MotionPathEvaluator(
+      const MotionPathOption &option = MotionPathOption(),
+      const Offset &start = Offset(0.0, 0.0),
+      const Offset &end = Offset(0.0, 0.0),
+      PositionType type = PositionType::PTRELATIVE);
+  ~MotionPathEvaluator() override = default;
 
-    MotionPathPosition Evaluate(float fraction);
+  MotionPathPosition Evaluate(float fraction);
 
-    RefPtr<Evaluator<double>> CreateXEvaluator()
-    {
-        return AceType::MakeRefPtr<DoubleEvaluator>(AceType::Claim(this), true);
-    }
+  RefPtr<Evaluator<double>> CreateXEvaluator() {
+    return AceType::MakeRefPtr<DoubleEvaluator>(AceType::Claim(this), true);
+  }
 
-    RefPtr<Evaluator<double>> CreateYEvaluator()
-    {
-        return AceType::MakeRefPtr<DoubleEvaluator>(AceType::Claim(this), false);
-    }
+  RefPtr<Evaluator<double>> CreateYEvaluator() {
+    return AceType::MakeRefPtr<DoubleEvaluator>(AceType::Claim(this), false);
+  }
 
-    RefPtr<Evaluator<DimensionOffset>> CreateDimensionOffsetEvaluator()
-    {
-        return AceType::MakeRefPtr<DimensionOffsetEvaluator>(AceType::Claim(this));
-    }
+  RefPtr<Evaluator<DimensionOffset>> CreateDimensionOffsetEvaluator() {
+    return AceType::MakeRefPtr<DimensionOffsetEvaluator>(AceType::Claim(this));
+  }
 
-    RefPtr<Evaluator<float>> CreateRotateEvaluator()
-    {
-        return AceType::MakeRefPtr<RotateEvaluator>(AceType::Claim(this));
-    }
+  RefPtr<Evaluator<float>> CreateRotateEvaluator() {
+    return AceType::MakeRefPtr<RotateEvaluator>(AceType::Claim(this));
+  }
 
-    RefPtr<Evaluator<TransformOperations>> CreateTransformOperationsEvaluator()
-    {
-        return AceType::MakeRefPtr<TransformOperationsEvaluator>(AceType::Claim(this));
-    }
+  RefPtr<Evaluator<TransformOperations>> CreateTransformOperationsEvaluator() {
+    return AceType::MakeRefPtr<TransformOperationsEvaluator>(
+        AceType::Claim(this));
+  }
 
-    void SetStart(const Offset& point)
-    {
-        startPoint_ = point;
-    }
+  void SetStart(const Offset &point) { startPoint_ = point; }
 
-    const Offset& GetStart() const
-    {
-        return startPoint_;
-    }
+  const Offset &GetStart() const { return startPoint_; }
 
-    void SetEnd(const Offset& point)
-    {
-        endPoint_ = point;
-    }
+  void SetEnd(const Offset &point) { endPoint_ = point; }
 
-    const Offset& GetEnd() const
-    {
-        return endPoint_;
-    }
+  const Offset &GetEnd() const { return endPoint_; }
 
 private:
-    MotionPathOption motionPathOption_;
-    Offset startPoint_ { 0.0, 0.0 };
-    Offset endPoint_ { 0.0, 0.0 };
-    PositionType positionType_ = PositionType::PTRELATIVE;
+  MotionPathOption motionPathOption_;
+  Offset startPoint_{0.0, 0.0};
+  Offset endPoint_{0.0, 0.0};
+  PositionType positionType_ = PositionType::PTRELATIVE;
 };
 
 // MotionPathEvaluator adapter for dimension
 class DoubleEvaluator final : public Evaluator<double> {
 public:
-    DoubleEvaluator(const RefPtr<MotionPathEvaluator>& evaluator, bool isXAxis)
-        : motionPathEvaluator_(evaluator), isXAxis_(isXAxis) {}
-    ~DoubleEvaluator() override = default;
+  DoubleEvaluator(const RefPtr<MotionPathEvaluator> &evaluator, bool isXAxis)
+      : motionPathEvaluator_(evaluator), isXAxis_(isXAxis) {}
+  ~DoubleEvaluator() override = default;
 
-    double Evaluate(const double& start, const double& end, float fraction) override;
+  double Evaluate(const double &start, const double &end,
+                  float fraction) override;
 
 private:
-    RefPtr<MotionPathEvaluator> motionPathEvaluator_;
-    bool isXAxis_ = true;
+  RefPtr<MotionPathEvaluator> motionPathEvaluator_;
+  bool isXAxis_ = true;
 };
 
 // MotionPathEvaluator adapter for DimensionOffset
 class DimensionOffsetEvaluator final : public Evaluator<DimensionOffset> {
 public:
-    DimensionOffsetEvaluator(const RefPtr<MotionPathEvaluator>& evaluator) : motionPathEvaluator_(evaluator) {}
-    ~DimensionOffsetEvaluator() override = default;
+  DimensionOffsetEvaluator(const RefPtr<MotionPathEvaluator> &evaluator)
+      : motionPathEvaluator_(evaluator) {}
+  ~DimensionOffsetEvaluator() override = default;
 
-    DimensionOffset Evaluate(const DimensionOffset& start, const DimensionOffset& end, float fraction) override;
+  DimensionOffset Evaluate(const DimensionOffset &start,
+                           const DimensionOffset &end, float fraction) override;
 
 private:
-    RefPtr<MotionPathEvaluator> motionPathEvaluator_;
+  RefPtr<MotionPathEvaluator> motionPathEvaluator_;
 };
 
 // MotionPathEvaluator adapter for rotate
 class RotateEvaluator final : public Evaluator<float> {
 public:
-    explicit RotateEvaluator(const RefPtr<MotionPathEvaluator>& evaluator) : motionPathEvaluator_(evaluator) {}
-    ~RotateEvaluator() override = default;
+  explicit RotateEvaluator(const RefPtr<MotionPathEvaluator> &evaluator)
+      : motionPathEvaluator_(evaluator) {}
+  ~RotateEvaluator() override = default;
 
-    float Evaluate(const float& start, const float& end, float fraction) override;
+  float Evaluate(const float &start, const float &end, float fraction) override;
 
 private:
-    RefPtr<MotionPathEvaluator> motionPathEvaluator_;
+  RefPtr<MotionPathEvaluator> motionPathEvaluator_;
 };
 
-class TransformOperationsEvaluator final : public Evaluator<TransformOperations> {
+class TransformOperationsEvaluator final
+    : public Evaluator<TransformOperations> {
 public:
-    explicit TransformOperationsEvaluator(const RefPtr<MotionPathEvaluator>& evaluator)
-        : motionPathEvaluator_(evaluator) {}
-    ~TransformOperationsEvaluator() override = default;
+  explicit TransformOperationsEvaluator(
+      const RefPtr<MotionPathEvaluator> &evaluator)
+      : motionPathEvaluator_(evaluator) {}
+  ~TransformOperationsEvaluator() override = default;
 
-    TransformOperations Evaluate(
-        const TransformOperations& start, const TransformOperations& end, float fraction) override;
+  TransformOperations Evaluate(const TransformOperations &start,
+                               const TransformOperations &end,
+                               float fraction) override;
 
 private:
-    RefPtr<MotionPathEvaluator> motionPathEvaluator_;
+  RefPtr<MotionPathEvaluator> motionPathEvaluator_;
 };
 
 } // namespace OHOS::Ace

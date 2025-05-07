@@ -29,27 +29,25 @@ const std::wstring DEFAULT_WSTRING = L"error";
 const std::u16string DEFAULT_USTRING = u"error";
 const std::u32string DEFAULT_U32STRING = U"error";
 
-const std::string FormatString(const char* fmt, ...)
-{
-    va_list args;
-    va_start(args, fmt);
-    char name[MAX_STRING_SIZE] = { 0 };
-    if (vsnprintf_s(name, sizeof(name), sizeof(name) - 1, fmt, args) < 0) {
-        va_end(args);
-        return "";
-    }
+const std::string FormatString(const char *fmt, ...) {
+  va_list args;
+  va_start(args, fmt);
+  char name[MAX_STRING_SIZE] = {0};
+  if (vsnprintf_s(name, sizeof(name), sizeof(name) - 1, fmt, args) < 0) {
     va_end(args);
-    return name;
+    return "";
+  }
+  va_end(args);
+  return name;
 }
 
-bool IsAscii(const std::string& str)
-{
-    for (const auto& c : str) {
-        if (!isascii(c)) {
-            return false;
-        }
+bool IsAscii(const std::string &str) {
+  for (const auto &c : str) {
+    if (!isascii(c)) {
+      return false;
     }
-    return true;
+  }
+  return true;
 }
 
 } // namespace OHOS::Ace::StringUtils

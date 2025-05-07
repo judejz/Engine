@@ -25,50 +25,52 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ScrollBarLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(ScrollBarLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(ScrollBarLayoutProperty, LayoutProperty);
 
 public:
-    ScrollBarLayoutProperty() = default;
-    ~ScrollBarLayoutProperty() override = default;
+  ScrollBarLayoutProperty() = default;
+  ~ScrollBarLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<ScrollBarLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propAxis_ = CloneAxis();
-        value->propDisplayMode_ = CloneDisplayMode();
-        return value;
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<ScrollBarLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propAxis_ = CloneAxis();
+    value->propDisplayMode_ = CloneDisplayMode();
+    return value;
+  }
+
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetAxis();
+    ResetDisplayMode();
+  }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    LayoutProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    std::unordered_map<Axis, std::string> directionMap = {
+        {Axis::VERTICAL, "ScrollBarDirection.Vertical"},
+        {Axis::HORIZONTAL, "ScrollBarDirection.Horizontal"}};
+    std::unordered_map<DisplayMode, std::string> stateMap = {
+        {DisplayMode::OFF, "BarState.Off"},
+        {DisplayMode::AUTO, "BarState.Auto"},
+        {DisplayMode::ON, "BarState.On"}};
+    json->PutExtAttr("direction",
+                     directionMap[GetAxisValue(Axis::VERTICAL)].c_str(),
+                     filter);
+    json->PutExtAttr("state",
+                     stateMap[GetDisplayModeValue(DisplayMode::AUTO)].c_str(),
+                     filter);
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetAxis();
-        ResetDisplayMode();
-    }
-
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        LayoutProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        std::unordered_map<Axis, std::string> directionMap = {
-            { Axis::VERTICAL, "ScrollBarDirection.Vertical" },
-            { Axis::HORIZONTAL, "ScrollBarDirection.Horizontal" }
-            };
-        std::unordered_map<DisplayMode, std::string> stateMap = {
-            { DisplayMode::OFF, "BarState.Off" },
-            { DisplayMode::AUTO, "BarState.Auto" },
-            { DisplayMode::ON, "BarState.On" }
-            };
-        json->PutExtAttr("direction", directionMap[GetAxisValue(Axis::VERTICAL)].c_str(), filter);
-        json->PutExtAttr("state", stateMap[GetDisplayModeValue(DisplayMode::AUTO)].c_str(), filter);
-    }
-
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Axis, Axis, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(DisplayMode, DisplayMode, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Axis, Axis, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(DisplayMode, DisplayMode,
+                                         PROPERTY_UPDATE_MEASURE);
 };
 
 } // namespace OHOS::Ace::NG

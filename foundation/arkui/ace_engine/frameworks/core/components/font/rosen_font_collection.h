@@ -17,8 +17,8 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_FONT_ROSEN_FONT_COLLECTION_H
 
 #include <future>
-#include <vector>
 #include <unordered_set>
+#include <vector>
 
 #ifndef USE_GRAPHIC_TEXT_GINE
 #include "txt/font_collection.h"
@@ -32,57 +32,59 @@ namespace OHOS::Ace {
 
 class ACE_EXPORT RosenFontCollection : public FontCollection {
 public:
-    static RosenFontCollection& GetInstance();
+  static RosenFontCollection &GetInstance();
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    std::shared_ptr<txt::FontCollection> GetFontCollection() override;
+  std::shared_ptr<txt::FontCollection> GetFontCollection() override;
 #else
-    std::shared_ptr<Rosen::FontCollection> GetFontCollection() override;
+  std::shared_ptr<Rosen::FontCollection> GetFontCollection() override;
 #endif
 
-    void LoadFontFromList(const uint8_t* fontData, size_t length, std::string familyName);
+  void LoadFontFromList(const uint8_t *fontData, size_t length,
+                        std::string familyName);
 
-    void LoadFontFamily(const char* fontFamily, const char* familySrc);
+  void LoadFontFamily(const char *fontFamily, const char *familySrc);
 
-    void VaryFontCollectionWithFontWeightScale(float fontWeightScale);
+  void VaryFontCollectionWithFontWeightScale(float fontWeightScale);
 
-    void LoadSystemFont();
+  void LoadSystemFont();
 
-    void SetIsZawgyiMyanmar(bool isZawgyiMyanmar);
+  void SetIsZawgyiMyanmar(bool isZawgyiMyanmar);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
 #ifndef USE_ROSEN_DRAWING
-    sk_sp<txt::DynamicFontManager> GetDynamicFontManager();
+  sk_sp<txt::DynamicFontManager> GetDynamicFontManager();
 #else
-    std::shared_ptr<RSFontMgr> GetDynamicFontManager();
+  std::shared_ptr<RSFontMgr> GetDynamicFontManager();
 #endif
 #endif
 
 private:
-    void LoadThemeFont(const char* fontFamily, std::unique_ptr<char[]> buffer, size_t size);
+  void LoadThemeFont(const char *fontFamily, std::unique_ptr<char[]> buffer,
+                     size_t size);
 
-    void InitializeFontCollection();
+  void InitializeFontCollection();
 
-    bool StdFilesystemExists(const std::string &path);
+  bool StdFilesystemExists(const std::string &path);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    std::shared_ptr<txt::FontCollection> fontCollection_;
+  std::shared_ptr<txt::FontCollection> fontCollection_;
 #ifndef USE_ROSEN_DRAWING
-    sk_sp<txt::DynamicFontManager> dynamicFontManager_;
+  sk_sp<txt::DynamicFontManager> dynamicFontManager_;
 #else
-    std::shared_ptr<RSFontMgr> dynamicFontManager_;
+  std::shared_ptr<RSFontMgr> dynamicFontManager_;
 #endif
 #else
-    std::shared_ptr<Rosen::FontCollection> fontCollection_;
+  std::shared_ptr<Rosen::FontCollection> fontCollection_;
 #endif
-    std::unordered_set<std::string> families_;
+  std::unordered_set<std::string> families_;
 
-    std::string currentFamily_;
+  std::string currentFamily_;
 
-    bool isZawgyiMyanmar_ = false;
-    std::once_flag fontFlag_;
+  bool isZawgyiMyanmar_ = false;
+  std::once_flag fontFlag_;
 
-    static RosenFontCollection instance;
+  static RosenFontCollection instance;
 };
 
 } // namespace OHOS::Ace

@@ -28,39 +28,55 @@ namespace OHOS::Ace::NG {
 class PipelineContext;
 
 class TextAdaptFontSizer : public virtual AceType {
-    DECLARE_ACE_TYPE(TextAdaptFontSizer, AceType);
+  DECLARE_ACE_TYPE(TextAdaptFontSizer, AceType);
+
 public:
-    virtual bool CreateParagraphAndLayout(const TextStyle& textStyle, const std::string& content,
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper, bool needLayout = true) = 0;
-    virtual RefPtr<Paragraph> GetParagraph() const = 0;
-    virtual void GetSuitableSize(SizeF& maxSize, LayoutWrapper* layoutWrapper) = 0;
+  virtual bool CreateParagraphAndLayout(
+      const TextStyle &textStyle, const std::string &content,
+      const LayoutConstraintF &contentConstraint, LayoutWrapper *layoutWrapper,
+      bool needLayout = true) = 0;
+  virtual RefPtr<Paragraph> GetParagraph() const = 0;
+  virtual void GetSuitableSize(SizeF &maxSize,
+                               LayoutWrapper *layoutWrapper) = 0;
 
-    bool AdaptMaxFontSize(TextStyle& textStyle, const std::string& content, const Dimension& stepUnit,
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper);
-    bool AdaptMinFontSize(TextStyle& textStyle, const std::string& content, const Dimension& stepUnit,
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper);
-    virtual bool AdaptInlineFocusFontSize(TextStyle& textStyle, const std::string& content, const Dimension& stepUnit,
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
-    {
-        return false;
-    }
+  bool AdaptMaxFontSize(TextStyle &textStyle, const std::string &content,
+                        const Dimension &stepUnit,
+                        const LayoutConstraintF &contentConstraint,
+                        LayoutWrapper *layoutWrapper);
+  bool AdaptMinFontSize(TextStyle &textStyle, const std::string &content,
+                        const Dimension &stepUnit,
+                        const LayoutConstraintF &contentConstraint,
+                        LayoutWrapper *layoutWrapper);
+  virtual bool
+  AdaptInlineFocusFontSize(TextStyle &textStyle, const std::string &content,
+                           const Dimension &stepUnit,
+                           const LayoutConstraintF &contentConstraint,
+                           LayoutWrapper *layoutWrapper) {
+    return false;
+  }
 
-    static bool IsNeedAdaptFontSize(const double& maxFontSize, const double& minFontSize);
-    static bool IsNeedAdaptFontSize(const TextStyle& textStyle, const LayoutConstraintF& contentConstraint);
-    static void GetAdaptMaxMinFontSize(const TextStyle& textStyle, double& maxFontSize, double& minFontSize,
-        const LayoutConstraintF& contentConstraint);
-    static void GetAdaptFontSizeStep(const TextStyle& textStyle, double& stepSize, const Dimension& stepUnit,
-        const LayoutConstraintF& contentConstraint);
-    static SizeF GetMaxMeasureSize(const LayoutConstraintF& contentConstraint);
+  static bool IsNeedAdaptFontSize(const double &maxFontSize,
+                                  const double &minFontSize);
+  static bool IsNeedAdaptFontSize(const TextStyle &textStyle,
+                                  const LayoutConstraintF &contentConstraint);
+  static void
+  GetAdaptMaxMinFontSize(const TextStyle &textStyle, double &maxFontSize,
+                         double &minFontSize,
+                         const LayoutConstraintF &contentConstraint);
+  static void GetAdaptFontSizeStep(const TextStyle &textStyle, double &stepSize,
+                                   const Dimension &stepUnit,
+                                   const LayoutConstraintF &contentConstraint);
+  static SizeF GetMaxMeasureSize(const LayoutConstraintF &contentConstraint);
 
 protected:
-    virtual bool DidExceedMaxLines(const SizeF& maxSize);
-    void SetAdaptFontSizeLineHeight(const Dimension& lineHeight, const TextStyle& textStyle);
-    bool IsAdaptFontSizeExceedLineHeight(const RefPtr<Paragraph>& paragraph);
+  virtual bool DidExceedMaxLines(const SizeF &maxSize);
+  void SetAdaptFontSizeLineHeight(const Dimension &lineHeight,
+                                  const TextStyle &textStyle);
+  bool IsAdaptFontSizeExceedLineHeight(const RefPtr<Paragraph> &paragraph);
 
 private:
-    virtual bool IsAdaptExceedLimit(const SizeF& maxSize);
-    double lineHeight_ = 0.0;
+  virtual bool IsAdaptExceedLimit(const SizeF &maxSize);
+  double lineHeight_ = 0.0;
 };
 } // namespace OHOS::Ace::NG
 

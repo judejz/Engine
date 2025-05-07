@@ -16,16 +16,15 @@
 #include "rosen_render_toggle.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderToggle::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderToggle::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderToggle>();
+    return AceType::MakeRefPtr<RosenRenderToggle>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

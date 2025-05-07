@@ -27,245 +27,252 @@
 #include "core/components_ng/pattern/bubble/bubble_layout_property.h"
 namespace OHOS::Ace::NG {
 enum class ArrowOfTargetOffset {
-    START,
-    CENTER,
-    END,
-    NONE,
+  START,
+  CENTER,
+  END,
+  NONE,
 };
 // BubbleLayoutAlgorithm uses for Popup Node.
 class ACE_EXPORT BubbleLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(BubbleLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(BubbleLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    BubbleLayoutAlgorithm() = default;
-    BubbleLayoutAlgorithm(int32_t id, const std::string& tag, const std::optional<OffsetF>& targetOffset = std::nullopt,
-        const std::optional<SizeF>& targetSize = std::nullopt);
-    ~BubbleLayoutAlgorithm() override = default;
+  BubbleLayoutAlgorithm() = default;
+  BubbleLayoutAlgorithm(
+      int32_t id, const std::string &tag,
+      const std::optional<OffsetF> &targetOffset = std::nullopt,
+      const std::optional<SizeF> &targetSize = std::nullopt);
+  ~BubbleLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    SizeF GetTargetSize() const
-    {
-        return targetSize_;
-    }
+  SizeF GetTargetSize() const { return targetSize_; }
 
-    OffsetF GetTargetOffset() const
-    {
-        return targetOffsetForPaint_;
-    }
+  OffsetF GetTargetOffset() const { return targetOffsetForPaint_; }
 
-    SizeF GetChildSize() const
-    {
-        return childSize_;
-    }
+  SizeF GetChildSize() const { return childSize_; }
 
-    OffsetF GetChildOffset() const
-    {
-        return childOffsetForPaint_;
-    }
+  OffsetF GetChildOffset() const { return childOffsetForPaint_; }
 
-    bool ShowArrow() const
-    {
-        return showArrow_;
-    }
+  bool ShowArrow() const { return showArrow_; }
 
-    OffsetF GetArrowPosition() const
-    {
-        return arrowPositionForPaint_;
-    }
+  OffsetF GetArrowPosition() const { return arrowPositionForPaint_; }
 
-    RectF GetTouchRegion() const
-    {
-        return touchRegion_;
-    }
+  RectF GetTouchRegion() const { return touchRegion_; }
 
-    const Border& GetBorder() const
-    {
-        return border_;
-    }
+  const Border &GetBorder() const { return border_; }
 
-    Placement GetArrowPlacement() const
-    {
-        return arrowPlacement_;
-    }
+  Placement GetArrowPlacement() const { return arrowPlacement_; }
 
-    std::vector<float>& GetArrowOffsetByClips()
-    {
-        return arrowOffsetByClips_;
-    }
+  std::vector<float> &GetArrowOffsetByClips() { return arrowOffsetByClips_; }
 
-    std::string GetClipPath() const
-    {
-        return clipPath_;
-    }
-    RefPtr<FrameNode> GetClipFrameNode()
-    {
-        return clipFrameNode_;
-    }
-    
-    const std::vector<std::vector<float>>& GetArrowOffsetsFromClip() const
-    {
-        return arrowOffsetsFromClip_;
-    }
+  std::string GetClipPath() const { return clipPath_; }
+  RefPtr<FrameNode> GetClipFrameNode() { return clipFrameNode_; }
 
-    const float& GetArrowWidth() const
-    {
-        return realArrowWidth_;
-    }
+  const std::vector<std::vector<float>> &GetArrowOffsetsFromClip() const {
+    return arrowOffsetsFromClip_;
+  }
 
-    const float& GetArrowHeight() const
-    {
-        return realArrowHeight_;
-    }
+  const float &GetArrowWidth() const { return realArrowWidth_; }
 
-    void UpdateMarginByWidth();
+  const float &GetArrowHeight() const { return realArrowHeight_; }
+
+  void UpdateMarginByWidth();
 
 protected:
-    OffsetF positionOffset_;
-    SizeF wrapperSize_;
+  OffsetF positionOffset_;
+  SizeF wrapperSize_;
 
 private:
-    enum class ErrorPositionType {
-        NORMAL = 0,
-        TOP_LEFT_ERROR,
-        BOTTOM_RIGHT_ERROR,
-    };
-    bool CheckPosition(const OffsetF& position, const SizeF& childSize, size_t step, size_t& i);
-    OffsetF GetPositionWithPlacementTop(const SizeF&, const OffsetF&, const OffsetF&, OffsetF&);
-    OffsetF GetPositionWithPlacementTopLeft(const SizeF&, const OffsetF&, const OffsetF&, OffsetF&);
-    OffsetF GetPositionWithPlacementTopRight(const SizeF&, const OffsetF&, const OffsetF&, OffsetF&);
-    OffsetF GetPositionWithPlacementBottom(const SizeF&, const OffsetF&, const OffsetF&, OffsetF&);
-    OffsetF GetPositionWithPlacementBottomLeft(const SizeF&, const OffsetF&, const OffsetF&, OffsetF&);
-    OffsetF GetPositionWithPlacementBottomRight(const SizeF&, const OffsetF&, const OffsetF&, OffsetF&);
-    OffsetF GetPositionWithPlacementLeft(const SizeF&, const OffsetF&, const OffsetF&, OffsetF&);
-    OffsetF GetPositionWithPlacementLeftTop(const SizeF&, const OffsetF&, const OffsetF&, OffsetF&);
-    OffsetF GetPositionWithPlacementLeftBottom(const SizeF&, const OffsetF&, const OffsetF&, OffsetF&);
-    OffsetF GetPositionWithPlacementRight(const SizeF&, const OffsetF&, const OffsetF&, OffsetF&);
-    OffsetF GetPositionWithPlacementRightTop(const SizeF&, const OffsetF&, const OffsetF&, OffsetF&);
-    OffsetF GetPositionWithPlacementRightBottom(const SizeF&, const OffsetF&, const OffsetF&, OffsetF&);
-    OffsetF AddTargetSpace(const OffsetF& position);
-    OffsetF AddOffset(const OffsetF& position);
-    bool CheckPositionInPlacementRect(const Rect& rect, const OffsetF& position, const SizeF& childSize);
-    OffsetF AdjustPosition(const OffsetF& position, float width, float height, float space);
-    OffsetF GetAdjustPosition(std::vector<Placement>& currentPlacementStates, size_t step, const SizeF& childSize,
-        const OffsetF& topPosition, const OffsetF& bottomPosition, OffsetF& arrowPosition);
-    void InitTargetSizeAndPosition(bool showInSubWindow);
-    void InitCaretTargetSizeAndPosition();
-    void InitProps(const RefPtr<BubbleLayoutProperty>& layoutProp, bool showInSubWindow);
-    void InitArrowState(const RefPtr<BubbleLayoutProperty>& layoutProp);
-    OffsetF GetPositionWithPlacementNew(
-        const SizeF& childSize, const OffsetF& topPosition, const OffsetF& bottomPosition, OffsetF& arrowPosition);
-    OffsetF GetChildPositionNew(const SizeF& childSize, const RefPtr<BubbleLayoutProperty>& bubbleProp);
-    OffsetF FitToScreenNew(
-        const OffsetF& position, size_t step, size_t& i, const SizeF& childSize, bool didNeedArrow = false);
-    bool GetIfNeedArrow(const RefPtr<BubbleLayoutProperty>& bubbleProp, const SizeF& childSize);
-    void UpdateChildPosition(OffsetF& childOffset);
-    void UpdateTouchRegion();
+  enum class ErrorPositionType {
+    NORMAL = 0,
+    TOP_LEFT_ERROR,
+    BOTTOM_RIGHT_ERROR,
+  };
+  bool CheckPosition(const OffsetF &position, const SizeF &childSize,
+                     size_t step, size_t &i);
+  OffsetF GetPositionWithPlacementTop(const SizeF &, const OffsetF &,
+                                      const OffsetF &, OffsetF &);
+  OffsetF GetPositionWithPlacementTopLeft(const SizeF &, const OffsetF &,
+                                          const OffsetF &, OffsetF &);
+  OffsetF GetPositionWithPlacementTopRight(const SizeF &, const OffsetF &,
+                                           const OffsetF &, OffsetF &);
+  OffsetF GetPositionWithPlacementBottom(const SizeF &, const OffsetF &,
+                                         const OffsetF &, OffsetF &);
+  OffsetF GetPositionWithPlacementBottomLeft(const SizeF &, const OffsetF &,
+                                             const OffsetF &, OffsetF &);
+  OffsetF GetPositionWithPlacementBottomRight(const SizeF &, const OffsetF &,
+                                              const OffsetF &, OffsetF &);
+  OffsetF GetPositionWithPlacementLeft(const SizeF &, const OffsetF &,
+                                       const OffsetF &, OffsetF &);
+  OffsetF GetPositionWithPlacementLeftTop(const SizeF &, const OffsetF &,
+                                          const OffsetF &, OffsetF &);
+  OffsetF GetPositionWithPlacementLeftBottom(const SizeF &, const OffsetF &,
+                                             const OffsetF &, OffsetF &);
+  OffsetF GetPositionWithPlacementRight(const SizeF &, const OffsetF &,
+                                        const OffsetF &, OffsetF &);
+  OffsetF GetPositionWithPlacementRightTop(const SizeF &, const OffsetF &,
+                                           const OffsetF &, OffsetF &);
+  OffsetF GetPositionWithPlacementRightBottom(const SizeF &, const OffsetF &,
+                                              const OffsetF &, OffsetF &);
+  OffsetF AddTargetSpace(const OffsetF &position);
+  OffsetF AddOffset(const OffsetF &position);
+  bool CheckPositionInPlacementRect(const Rect &rect, const OffsetF &position,
+                                    const SizeF &childSize);
+  OffsetF AdjustPosition(const OffsetF &position, float width, float height,
+                         float space);
+  OffsetF GetAdjustPosition(std::vector<Placement> &currentPlacementStates,
+                            size_t step, const SizeF &childSize,
+                            const OffsetF &topPosition,
+                            const OffsetF &bottomPosition,
+                            OffsetF &arrowPosition);
+  void InitTargetSizeAndPosition(bool showInSubWindow);
+  void InitCaretTargetSizeAndPosition();
+  void InitProps(const RefPtr<BubbleLayoutProperty> &layoutProp,
+                 bool showInSubWindow);
+  void InitArrowState(const RefPtr<BubbleLayoutProperty> &layoutProp);
+  OffsetF GetPositionWithPlacementNew(const SizeF &childSize,
+                                      const OffsetF &topPosition,
+                                      const OffsetF &bottomPosition,
+                                      OffsetF &arrowPosition);
+  OffsetF GetChildPositionNew(const SizeF &childSize,
+                              const RefPtr<BubbleLayoutProperty> &bubbleProp);
+  OffsetF FitToScreenNew(const OffsetF &position, size_t step, size_t &i,
+                         const SizeF &childSize, bool didNeedArrow = false);
+  bool GetIfNeedArrow(const RefPtr<BubbleLayoutProperty> &bubbleProp,
+                      const SizeF &childSize);
+  void UpdateChildPosition(OffsetF &childOffset);
+  void UpdateTouchRegion();
 
-    std::string MoveTo(double x, double y);
-    std::string LineTo(double x, double y);
-    std::string ArcTo(double rx, double ry, double rotation, int32_t arc_flag, double x, double y);
-    void UpdateClipOffset(const RefPtr<FrameNode>& frameNode);
+  std::string MoveTo(double x, double y);
+  std::string LineTo(double x, double y);
+  std::string ArcTo(double rx, double ry, double rotation, int32_t arc_flag,
+                    double x, double y);
+  void UpdateClipOffset(const RefPtr<FrameNode> &frameNode);
 
-    std::string ClipBubbleWithPath();
-    float GetArrowOffset(const Placement& placement);
-    void InitEdgeSize(Edge& edge);
-    float ModifyBorderRadius(float borderRadius, float halfChildHeight);
-    void GetArrowBuildPlacement(Placement& arrowBuildplacement);
-    std::string BuildTopLinePath(float arrowOffset, float radius, Placement& arrowBuildplacement);
-    std::string BuildRightLinePath(float arrowOffset, float radius, Placement& arrowBuildplacement);
-    std::string BuildBottomLinePath(float arrowOffset, float radius, Placement& arrowBuildplacement);
-    std::string BuildLeftLinePath(float arrowOffset, float radius, Placement& arrowBuildplacement);
-    std::string ReplaceArrowTopLeft(const float arrowOffset, const float childOffset);
-    std::string ReplaceArrowTopRight(const float arrowOffset, const float childOffset);
-    std::string ReplaceArrowRightTop(const float arrowOffset, const float childOffset);
-    std::string ReplaceArrowRightBottom(const float arrowOffset, const float childOffset);
-    std::string ReplaceArrowBottomLeft(const float arrowOffset, const float childOffset);
-    std::string ReplaceArrowBottomRight(const float arrowOffset, const float childOffset);
-    std::string ReplaceArrowLeftTop(const float arrowOffset, const float childOffset);
-    std::string ReplaceArrowLeftBottom(const float arrowOffset, const float childOffset);
-    std::string BuildCornerPath(const Placement& placement, float radius);
-    void UpdateArrowOffset(const std::optional<Dimension>& offset, const Placement& placement);
-    void BubbleAvoidanceRule(RefPtr<LayoutWrapper> child, RefPtr<BubbleLayoutProperty> bubbleProp,
-        RefPtr<FrameNode> bubbleNode, bool showInSubWindow);
-    void SetArrowOffsetsFromClip(const int16_t index, const float offsetX, const float offsetY);
-    void SetHotAreas(bool showInSubWindow, bool isBlock, RefPtr<FrameNode> frameNode, int32_t containerId);
-    void SetBubbleRadius();
+  std::string ClipBubbleWithPath();
+  float GetArrowOffset(const Placement &placement);
+  void InitEdgeSize(Edge &edge);
+  float ModifyBorderRadius(float borderRadius, float halfChildHeight);
+  void GetArrowBuildPlacement(Placement &arrowBuildplacement);
+  std::string BuildTopLinePath(float arrowOffset, float radius,
+                               Placement &arrowBuildplacement);
+  std::string BuildRightLinePath(float arrowOffset, float radius,
+                                 Placement &arrowBuildplacement);
+  std::string BuildBottomLinePath(float arrowOffset, float radius,
+                                  Placement &arrowBuildplacement);
+  std::string BuildLeftLinePath(float arrowOffset, float radius,
+                                Placement &arrowBuildplacement);
+  std::string ReplaceArrowTopLeft(const float arrowOffset,
+                                  const float childOffset);
+  std::string ReplaceArrowTopRight(const float arrowOffset,
+                                   const float childOffset);
+  std::string ReplaceArrowRightTop(const float arrowOffset,
+                                   const float childOffset);
+  std::string ReplaceArrowRightBottom(const float arrowOffset,
+                                      const float childOffset);
+  std::string ReplaceArrowBottomLeft(const float arrowOffset,
+                                     const float childOffset);
+  std::string ReplaceArrowBottomRight(const float arrowOffset,
+                                      const float childOffset);
+  std::string ReplaceArrowLeftTop(const float arrowOffset,
+                                  const float childOffset);
+  std::string ReplaceArrowLeftBottom(const float arrowOffset,
+                                     const float childOffset);
+  std::string BuildCornerPath(const Placement &placement, float radius);
+  void UpdateArrowOffset(const std::optional<Dimension> &offset,
+                         const Placement &placement);
+  void BubbleAvoidanceRule(RefPtr<LayoutWrapper> child,
+                           RefPtr<BubbleLayoutProperty> bubbleProp,
+                           RefPtr<FrameNode> bubbleNode, bool showInSubWindow);
+  void SetArrowOffsetsFromClip(const int16_t index, const float offsetX,
+                               const float offsetY);
+  void SetHotAreas(bool showInSubWindow, bool isBlock,
+                   RefPtr<FrameNode> frameNode, int32_t containerId);
+  void SetBubbleRadius();
 
-    OffsetF GetChildPosition(
-        const SizeF& childSize, const RefPtr<BubbleLayoutProperty>& layoutProp, bool UseArrowOffset);
-    void InitArrowTopAndBottomPosition(OffsetF& topArrowPosition, OffsetF& bottomArrowPosition, OffsetF& topPosition,
-        OffsetF& bottomPosition, const SizeF& childSize);
-    void GetPositionWithPlacement(
-        OffsetF& childPosition, OffsetF& arrowPosition, const SizeF& childSize, Placement placement);
-    ErrorPositionType GetErrorPositionType(const OffsetF& childOffset, const SizeF& childSize);
-    OffsetF FitToScreen(const OffsetF& fitPosition, const SizeF& childSize);
-    SizeF GetPopupMaxWidthAndHeight(bool showInSubWindow, const float& width);
-    ArrowOfTargetOffset arrowOfTargetOffset_ = ArrowOfTargetOffset::NONE;
-    Dimension arrowOffset_;
+  OffsetF GetChildPosition(const SizeF &childSize,
+                           const RefPtr<BubbleLayoutProperty> &layoutProp,
+                           bool UseArrowOffset);
+  void InitArrowTopAndBottomPosition(OffsetF &topArrowPosition,
+                                     OffsetF &bottomArrowPosition,
+                                     OffsetF &topPosition,
+                                     OffsetF &bottomPosition,
+                                     const SizeF &childSize);
+  void GetPositionWithPlacement(OffsetF &childPosition, OffsetF &arrowPosition,
+                                const SizeF &childSize, Placement placement);
+  ErrorPositionType GetErrorPositionType(const OffsetF &childOffset,
+                                         const SizeF &childSize);
+  OffsetF FitToScreen(const OffsetF &fitPosition, const SizeF &childSize);
+  SizeF GetPopupMaxWidthAndHeight(bool showInSubWindow, const float &width);
+  ArrowOfTargetOffset arrowOfTargetOffset_ = ArrowOfTargetOffset::NONE;
+  Dimension arrowOffset_;
 
-    int32_t targetNodeId_ = -1;
-    std::string targetTag_;
-    bool bCaretMode_ = false;
-    bool useCustom_ = false;
+  int32_t targetNodeId_ = -1;
+  std::string targetTag_;
+  bool bCaretMode_ = false;
+  bool useCustom_ = false;
 
-    SizeF targetSize_;
-    OffsetF targetOffset_;
-    OffsetF targetOffsetForPaint_;
-    SizeF childSize_;
-    OffsetF childOffset_;
-    // Offset from upper left corner of the screen
-    OffsetF childOffsetForPaint_;
-    OffsetF arrowPosition_;
-    OffsetF arrowPositionForPaint_;
-    // top right bottom left
-    std::vector<float> arrowOffsetByClips_ = { 0.0f, 0.0f, 0.0f, 0.0f };
-    SizeF selfSize_;
-    RectF touchRegion_;
-    SizeF buttonRowSize_;
-    OffsetF buttonRowOffset_;
+  SizeF targetSize_;
+  OffsetF targetOffset_;
+  OffsetF targetOffsetForPaint_;
+  SizeF childSize_;
+  OffsetF childOffset_;
+  // Offset from upper left corner of the screen
+  OffsetF childOffsetForPaint_;
+  OffsetF arrowPosition_;
+  OffsetF arrowPositionForPaint_;
+  // top right bottom left
+  std::vector<float> arrowOffsetByClips_ = {0.0f, 0.0f, 0.0f, 0.0f};
+  SizeF selfSize_;
+  RectF touchRegion_;
+  SizeF buttonRowSize_;
+  OffsetF buttonRowOffset_;
 
-    Edge padding_;
-    Edge margin_;
-    Border border_;
-    Placement arrowPlacement_ = Placement::BOTTOM;
-    Placement placement_ = Placement::BOTTOM;
-    Dimension targetSpace_;
-    Dimension borderRadius_;
-    Dimension userSetTargetSpace_;
-    bool showArrow_ = false;
-    bool enableArrow_ = false;
-    bool isCaretMode_ = true;
-    float scaledBubbleSpacing_ = 0.0f;
-    float arrowHeight_ = 0.0f;
-    float realArrowWidth_ = 20.0f;
-    float realArrowHeight_ = 10.0f;
+  Edge padding_;
+  Edge margin_;
+  Border border_;
+  Placement arrowPlacement_ = Placement::BOTTOM;
+  Placement placement_ = Placement::BOTTOM;
+  Dimension targetSpace_;
+  Dimension borderRadius_;
+  Dimension userSetTargetSpace_;
+  bool showArrow_ = false;
+  bool enableArrow_ = false;
+  bool isCaretMode_ = true;
+  float scaledBubbleSpacing_ = 0.0f;
+  float arrowHeight_ = 0.0f;
+  float realArrowWidth_ = 20.0f;
+  float realArrowHeight_ = 10.0f;
 
-    float marginStart_ = 0.0f;
-    float marginEnd_ = 0.0f;
-    float marginTop_ = 0.0f;
-    float marginBottom_ = 0.0f;
-    float top_ = 0.0f;
-    float bottom_ = 0.0f;
-    bool bHorizontal_ = false;
-    bool bVertical_ = false;
-    std::unordered_set<Placement> setHorizontal_;
-    std::unordered_set<Placement> setVertical_;
-    float targetSecurity_ = 0.0f;
-    using PlacementFunc = OffsetF (BubbleLayoutAlgorithm::*)(const SizeF&, const OffsetF&, const OffsetF&, OffsetF&);
-    std::map<Placement, PlacementFunc> placementFuncMap_;
-    std::string clipPath_;
-    RefPtr<FrameNode> clipFrameNode_;
-    SizeF layoutChildSize_;
-    SizeF measureChildSizeLast_;
-    SizeF measureChildSizeAfter_;
-    SizeF measureChildSizeBefore_;
-    ACE_DISALLOW_COPY_AND_MOVE(BubbleLayoutAlgorithm);
-    std::vector<std::vector<float>> arrowOffsetsFromClip_
-        = { {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f} };
-    bool isGreatWrapperWidth_ = false;
+  float marginStart_ = 0.0f;
+  float marginEnd_ = 0.0f;
+  float marginTop_ = 0.0f;
+  float marginBottom_ = 0.0f;
+  float top_ = 0.0f;
+  float bottom_ = 0.0f;
+  bool bHorizontal_ = false;
+  bool bVertical_ = false;
+  std::unordered_set<Placement> setHorizontal_;
+  std::unordered_set<Placement> setVertical_;
+  float targetSecurity_ = 0.0f;
+  using PlacementFunc = OffsetF (BubbleLayoutAlgorithm::*)(const SizeF &,
+                                                           const OffsetF &,
+                                                           const OffsetF &,
+                                                           OffsetF &);
+  std::map<Placement, PlacementFunc> placementFuncMap_;
+  std::string clipPath_;
+  RefPtr<FrameNode> clipFrameNode_;
+  SizeF layoutChildSize_;
+  SizeF measureChildSizeLast_;
+  SizeF measureChildSizeAfter_;
+  SizeF measureChildSizeBefore_;
+  ACE_DISALLOW_COPY_AND_MOVE(BubbleLayoutAlgorithm);
+  std::vector<std::vector<float>> arrowOffsetsFromClip_ = {
+      {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}};
+  bool isGreatWrapperWidth_ = false;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_BUBBLE_BUBBLE_LAYOUT_ALGORITHM_H

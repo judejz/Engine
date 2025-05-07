@@ -28,43 +28,45 @@ int32_t testOnDeleteComplete = 0;
 
 class RichEditorKeyboardShortcutTestNg : public RichEditorCommonTestNg {
 public:
-    void SetUp() override;
-    void TearDown() override;
-    static void TearDownTestSuite();
+  void SetUp() override;
+  void TearDown() override;
+  static void TearDownTestSuite();
 };
 
-void RichEditorKeyboardShortcutTestNg::SetUp()
-{
-    MockPipelineContext::SetUp();
-    MockContainer::SetUp();
-    MockContainer::Current()->taskExecutor_ = AceType::MakeRefPtr<MockTaskExecutor>();
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    richEditorNode_ = FrameNode::GetOrCreateFrameNode(
-        V2::RICH_EDITOR_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<RichEditorPattern>(); });
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    richEditorPattern->InitScrollablePattern();
-    richEditorPattern->SetRichEditorController(AceType::MakeRefPtr<RichEditorController>());
-    richEditorPattern->GetRichEditorController()->SetPattern(AceType::WeakClaim(AceType::RawPtr(richEditorPattern)));
-    richEditorPattern->CreateNodePaintMethod();
-    richEditorNode_->GetGeometryNode()->SetContentSize({});
+void RichEditorKeyboardShortcutTestNg::SetUp() {
+  MockPipelineContext::SetUp();
+  MockContainer::SetUp();
+  MockContainer::Current()->taskExecutor_ =
+      AceType::MakeRefPtr<MockTaskExecutor>();
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  richEditorNode_ =
+      FrameNode::GetOrCreateFrameNode(V2::RICH_EDITOR_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<RichEditorPattern>();
+      });
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  richEditorPattern->InitScrollablePattern();
+  richEditorPattern->SetRichEditorController(
+      AceType::MakeRefPtr<RichEditorController>());
+  richEditorPattern->GetRichEditorController()->SetPattern(
+      AceType::WeakClaim(AceType::RawPtr(richEditorPattern)));
+  richEditorPattern->CreateNodePaintMethod();
+  richEditorNode_->GetGeometryNode()->SetContentSize({});
 }
 
-void RichEditorKeyboardShortcutTestNg::TearDown()
-{
-    richEditorNode_ = nullptr;
-    testOnReadyEvent = 0;
-    testAboutToIMEInput = 0;
-    testOnIMEInputComplete = 0;
-    testAboutToDelete = 0;
-    testOnDeleteComplete = 0;
-    MockParagraph::TearDown();
+void RichEditorKeyboardShortcutTestNg::TearDown() {
+  richEditorNode_ = nullptr;
+  testOnReadyEvent = 0;
+  testAboutToIMEInput = 0;
+  testOnIMEInputComplete = 0;
+  testAboutToDelete = 0;
+  testOnDeleteComplete = 0;
+  MockParagraph::TearDown();
 }
 
-void RichEditorKeyboardShortcutTestNg::TearDownTestSuite()
-{
-    TestNG::TearDownTestSuite();
+void RichEditorKeyboardShortcutTestNg::TearDownTestSuite() {
+  TestNG::TearDownTestSuite();
 }
 
 /**
@@ -72,34 +74,34 @@ void RichEditorKeyboardShortcutTestNg::TearDownTestSuite()
  * @tc.desc: test OnKeyEvent
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, OnKeyEvent001, TestSize.Level1)
-{
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    KeyEvent keyE;
+HWTEST_F(RichEditorKeyboardShortcutTestNg, OnKeyEvent001, TestSize.Level1) {
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  KeyEvent keyE;
 
-    keyE.action = KeyAction::DOWN;
-    keyE.code = KeyCode::KEY_TAB;
-    EXPECT_FALSE(richEditorPattern->OnKeyEvent(keyE));
+  keyE.action = KeyAction::DOWN;
+  keyE.code = KeyCode::KEY_TAB;
+  EXPECT_FALSE(richEditorPattern->OnKeyEvent(keyE));
 
-    // 2012 2015
-    keyE.action = KeyAction::DOWN;
-    std::vector<KeyCode> eventCodes = {
-        KeyCode::KEY_DPAD_LEFT,
-        KeyCode::KEY_DPAD_UP,
-        KeyCode::KEY_DPAD_RIGHT,
-        KeyCode::KEY_DPAD_DOWN,
-    };
-    std::vector<KeyCode> presscodes = {};
-    keyE.pressedCodes = presscodes;
-    for (auto eventCode : eventCodes) {
-        keyE.pressedCodes.clear();
-        keyE.pressedCodes.emplace_back(eventCode);
-        keyE.code = eventCode;
-        auto ret = richEditorPattern->OnKeyEvent(keyE);
-        EXPECT_TRUE(ret) << "KeyCode: " + std::to_string(static_cast<int>(eventCode));
-    }
+  // 2012 2015
+  keyE.action = KeyAction::DOWN;
+  std::vector<KeyCode> eventCodes = {
+      KeyCode::KEY_DPAD_LEFT,
+      KeyCode::KEY_DPAD_UP,
+      KeyCode::KEY_DPAD_RIGHT,
+      KeyCode::KEY_DPAD_DOWN,
+  };
+  std::vector<KeyCode> presscodes = {};
+  keyE.pressedCodes = presscodes;
+  for (auto eventCode : eventCodes) {
+    keyE.pressedCodes.clear();
+    keyE.pressedCodes.emplace_back(eventCode);
+    keyE.code = eventCode;
+    auto ret = richEditorPattern->OnKeyEvent(keyE);
+    EXPECT_TRUE(ret) << "KeyCode: " +
+                            std::to_string(static_cast<int>(eventCode));
+  }
 }
 
 /**
@@ -107,41 +109,44 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, OnKeyEvent001, TestSize.Level1)
  * @tc.desc: test the select move position, up
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, RichEditorKeyBoardShortCuts102, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. get richEditor pattern
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    auto layoutAlgorithm = AceType::DynamicCast<RichEditorLayoutAlgorithm>(richEditorPattern->CreateLayoutAlgorithm());
-    ASSERT_NE(richEditorPattern, nullptr);
-    /**
-     * @tc.steps: step2. get richEditor controller
-     */
-    auto richEditorController = richEditorPattern->GetRichEditorController();
-    ASSERT_NE(richEditorController, nullptr);
-    /**
-     * @tc.steps: step2. add text span
-     */
-    TextStyle style;
-    style.SetTextColor(TEXT_COLOR_VALUE);
-    style.SetFontSize(FONT_SIZE_VALUE);
-    style.SetFontStyle(ITALIC_FONT_STYLE_VALUE);
-    style.SetFontWeight(FONT_WEIGHT_VALUE);
-    style.SetFontFamilies(FONT_FAMILY_VALUE);
-    style.SetTextDecoration(TEXT_DECORATION_VALUE);
-    style.SetTextDecorationColor(TEXT_DECORATION_COLOR_VALUE);
-    TextSpanOptions textOptions;
-    textOptions.value = INIT_VALUE_3;
-    textOptions.style = style;
-    richEditorController->AddTextSpan(textOptions);
-    EXPECT_EQ(textOptions.value.length(), richEditorPattern->GetTextContentLength());
-    richEditorPattern->SetCaretPosition(20);
-    EXPECT_EQ(richEditorPattern->caretPosition_, 20);
-    richEditorPattern->paragraphs_.minParagraphFontSize = style.GetFontSize().ConvertToPx();
-    richEditorPattern->HandleSelect(CaretMoveIntent::Up);
-    EXPECT_EQ(richEditorPattern->textSelector_.GetTextStart(), 0);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, RichEditorKeyBoardShortCuts102,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. get richEditor pattern
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  auto layoutAlgorithm = AceType::DynamicCast<RichEditorLayoutAlgorithm>(
+      richEditorPattern->CreateLayoutAlgorithm());
+  ASSERT_NE(richEditorPattern, nullptr);
+  /**
+   * @tc.steps: step2. get richEditor controller
+   */
+  auto richEditorController = richEditorPattern->GetRichEditorController();
+  ASSERT_NE(richEditorController, nullptr);
+  /**
+   * @tc.steps: step2. add text span
+   */
+  TextStyle style;
+  style.SetTextColor(TEXT_COLOR_VALUE);
+  style.SetFontSize(FONT_SIZE_VALUE);
+  style.SetFontStyle(ITALIC_FONT_STYLE_VALUE);
+  style.SetFontWeight(FONT_WEIGHT_VALUE);
+  style.SetFontFamilies(FONT_FAMILY_VALUE);
+  style.SetTextDecoration(TEXT_DECORATION_VALUE);
+  style.SetTextDecorationColor(TEXT_DECORATION_COLOR_VALUE);
+  TextSpanOptions textOptions;
+  textOptions.value = INIT_VALUE_3;
+  textOptions.style = style;
+  richEditorController->AddTextSpan(textOptions);
+  EXPECT_EQ(textOptions.value.length(),
+            richEditorPattern->GetTextContentLength());
+  richEditorPattern->SetCaretPosition(20);
+  EXPECT_EQ(richEditorPattern->caretPosition_, 20);
+  richEditorPattern->paragraphs_.minParagraphFontSize =
+      style.GetFontSize().ConvertToPx();
+  richEditorPattern->HandleSelect(CaretMoveIntent::Up);
+  EXPECT_EQ(richEditorPattern->textSelector_.GetTextStart(), 0);
 }
 
 /**
@@ -149,27 +154,28 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, RichEditorKeyBoardShortCuts102, TestS
  * @tc.desc: test the delete comb
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, RichEditorKeyBoardShortCuts201, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. get richEditor pattern
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    /**
-     * @tc.steps: step2. get richEditor controller
-     */
-    auto richEditorController = richEditorPattern->GetRichEditorController();
-    ASSERT_NE(richEditorController, nullptr);
-    /**
-     * @tc.steps: step2. add text span
-     */
-    TextSpanOptions textOptions;
-    textOptions.value = INIT_VALUE_3;
-    richEditorController->AddTextSpan(textOptions);
-    EXPECT_EQ(textOptions.value.length(), richEditorPattern->GetTextContentLength());
-    richEditorPattern->SetCaretPosition(20);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, RichEditorKeyBoardShortCuts201,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. get richEditor pattern
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  /**
+   * @tc.steps: step2. get richEditor controller
+   */
+  auto richEditorController = richEditorPattern->GetRichEditorController();
+  ASSERT_NE(richEditorController, nullptr);
+  /**
+   * @tc.steps: step2. add text span
+   */
+  TextSpanOptions textOptions;
+  textOptions.value = INIT_VALUE_3;
+  richEditorController->AddTextSpan(textOptions);
+  EXPECT_EQ(textOptions.value.length(),
+            richEditorPattern->GetTextContentLength());
+  richEditorPattern->SetCaretPosition(20);
 }
 
 /**
@@ -177,31 +183,32 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, RichEditorKeyBoardShortCuts201, TestS
  * @tc.desc: test the text font style
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, RichEditorKeyBoardShortCuts202, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. get richEditor pattern
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    /**
-     * @tc.steps: step2. get richEditor controller
-     */
-    auto richEditorController = richEditorPattern->GetRichEditorController();
-    ASSERT_NE(richEditorController, nullptr);
-    /**
-     * @tc.steps: step2. add text span
-     */
-    TextStyle style;
-    TextSpanOptions textOptions;
-    textOptions.value = INIT_VALUE_3;
-    textOptions.style = style;
-    richEditorController->AddTextSpan(textOptions);
-    EXPECT_EQ(textOptions.value.length(), richEditorPattern->GetTextContentLength());
-    richEditorPattern->SetCaretPosition(20);
-    richEditorPattern->textSelector_.Update(4, 20);
-    EXPECT_EQ(richEditorPattern->textSelector_.GetTextStart(), 4);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, RichEditorKeyBoardShortCuts202,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. get richEditor pattern
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  /**
+   * @tc.steps: step2. get richEditor controller
+   */
+  auto richEditorController = richEditorPattern->GetRichEditorController();
+  ASSERT_NE(richEditorController, nullptr);
+  /**
+   * @tc.steps: step2. add text span
+   */
+  TextStyle style;
+  TextSpanOptions textOptions;
+  textOptions.value = INIT_VALUE_3;
+  textOptions.style = style;
+  richEditorController->AddTextSpan(textOptions);
+  EXPECT_EQ(textOptions.value.length(),
+            richEditorPattern->GetTextContentLength());
+  richEditorPattern->SetCaretPosition(20);
+  richEditorPattern->textSelector_.Update(4, 20);
+  EXPECT_EQ(richEditorPattern->textSelector_.GetTextStart(), 4);
 }
 
 /**
@@ -209,31 +216,32 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, RichEditorKeyBoardShortCuts202, TestS
  * @tc.desc: test the text font style
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, RichEditorKeyBoardShortCuts203, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. get richEditor pattern
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    /**
-     * @tc.steps: step2. get richEditor controller
-     */
-    auto richEditorController = richEditorPattern->GetRichEditorController();
-    ASSERT_NE(richEditorController, nullptr);
-    /**
-     * @tc.steps: step2. add text span
-     */
-    TextStyle style;
-    TextSpanOptions textOptions;
-    textOptions.value = INIT_VALUE_3;
-    textOptions.style = style;
-    richEditorController->AddTextSpan(textOptions);
-    EXPECT_EQ(textOptions.value.length(), richEditorPattern->GetTextContentLength());
-    richEditorPattern->SetCaretPosition(20);
-    richEditorPattern->textSelector_.Update(4, 20);
-    EXPECT_EQ(richEditorPattern->textSelector_.GetTextEnd(), 20);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, RichEditorKeyBoardShortCuts203,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. get richEditor pattern
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  /**
+   * @tc.steps: step2. get richEditor controller
+   */
+  auto richEditorController = richEditorPattern->GetRichEditorController();
+  ASSERT_NE(richEditorController, nullptr);
+  /**
+   * @tc.steps: step2. add text span
+   */
+  TextStyle style;
+  TextSpanOptions textOptions;
+  textOptions.value = INIT_VALUE_3;
+  textOptions.style = style;
+  richEditorController->AddTextSpan(textOptions);
+  EXPECT_EQ(textOptions.value.length(),
+            richEditorPattern->GetTextContentLength());
+  richEditorPattern->SetCaretPosition(20);
+  richEditorPattern->textSelector_.Update(4, 20);
+  EXPECT_EQ(richEditorPattern->textSelector_.GetTextEnd(), 20);
 }
 
 /**
@@ -241,30 +249,31 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, RichEditorKeyBoardShortCuts203, TestS
  * @tc.desc: test the text font style
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, RichEditorKeyBoardShortCuts204, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. get richEditor pattern
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    /**
-     * @tc.steps: step2. get richEditor controller
-     */
-    auto richEditorController = richEditorPattern->GetRichEditorController();
-    ASSERT_NE(richEditorController, nullptr);
-    /**
-     * @tc.steps: step2. add text span
-     */
-    TextStyle style;
-    TextSpanOptions textOptions;
-    textOptions.value = INIT_VALUE_3;
-    textOptions.style = style;
-    richEditorController->AddTextSpan(textOptions);
-    EXPECT_EQ(textOptions.value.length(), richEditorPattern->GetTextContentLength());
-    richEditorPattern->SetCaretPosition(20);
-    richEditorPattern->textSelector_.Update(4, 20);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, RichEditorKeyBoardShortCuts204,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. get richEditor pattern
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  /**
+   * @tc.steps: step2. get richEditor controller
+   */
+  auto richEditorController = richEditorPattern->GetRichEditorController();
+  ASSERT_NE(richEditorController, nullptr);
+  /**
+   * @tc.steps: step2. add text span
+   */
+  TextStyle style;
+  TextSpanOptions textOptions;
+  textOptions.value = INIT_VALUE_3;
+  textOptions.style = style;
+  richEditorController->AddTextSpan(textOptions);
+  EXPECT_EQ(textOptions.value.length(),
+            richEditorPattern->GetTextContentLength());
+  richEditorPattern->SetCaretPosition(20);
+  richEditorPattern->textSelector_.Update(4, 20);
 }
 
 /**
@@ -272,31 +281,30 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, RichEditorKeyBoardShortCuts204, TestS
  * @tc.desc: test BeforeAddImage
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, BeforeAddImage101, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables and call function.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    richEditorPattern->CreateEventHub();
-    auto eventHub = richEditorPattern->GetEventHub<RichEditorEventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    auto tempFunc1 = [](const RichEditorChangeValue&) { return true; };
-    std::function<bool(const RichEditorChangeValue&)> func1 = tempFunc1;
-    eventHub->onWillChange_ = func1;
-    auto tempFunc2 = [](const RichEditorChangeValue&) { return true; };
-    std::function<bool(const RichEditorChangeValue&)> func2 = tempFunc2;
-    eventHub->onDidChange_ = func2;
-    RichEditorChangeValue changeValue;
-    ImageSpanOptions options;
-    void* voidPtr = static_cast<void*>(new char[0]);
-    RefPtr<PixelMap> pixelMap = PixelMap::CreatePixelMap(voidPtr);
-    ASSERT_NE(pixelMap, nullptr);
-    options.imagePixelMap = pixelMap;
-    auto ret = richEditorPattern->BeforeAddImage(changeValue, options, 0);
-    EXPECT_EQ(ret, true);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, BeforeAddImage101, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables and call function.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  richEditorPattern->CreateEventHub();
+  auto eventHub = richEditorPattern->GetEventHub<RichEditorEventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  auto tempFunc1 = [](const RichEditorChangeValue &) { return true; };
+  std::function<bool(const RichEditorChangeValue &)> func1 = tempFunc1;
+  eventHub->onWillChange_ = func1;
+  auto tempFunc2 = [](const RichEditorChangeValue &) { return true; };
+  std::function<bool(const RichEditorChangeValue &)> func2 = tempFunc2;
+  eventHub->onDidChange_ = func2;
+  RichEditorChangeValue changeValue;
+  ImageSpanOptions options;
+  void *voidPtr = static_cast<void *>(new char[0]);
+  RefPtr<PixelMap> pixelMap = PixelMap::CreatePixelMap(voidPtr);
+  ASSERT_NE(pixelMap, nullptr);
+  options.imagePixelMap = pixelMap;
+  auto ret = richEditorPattern->BeforeAddImage(changeValue, options, 0);
+  EXPECT_EQ(ret, true);
 }
 
 /**
@@ -304,29 +312,30 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, BeforeAddImage101, TestSize.Level1)
  * @tc.desc: test BeforeChangeText
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, BeforeChangeText101, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables and call function.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    richEditorPattern->CreateEventHub();
-    auto eventHub = richEditorPattern->GetEventHub<RichEditorEventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    auto tempFunc1 = [](const RichEditorChangeValue&) { return true; };
-    std::function<bool(const RichEditorChangeValue&)> func1 = tempFunc1;
-    eventHub->onWillChange_ = func1;
-    auto tempFunc2 = [](const RichEditorChangeValue&) { return true; };
-    std::function<bool(const RichEditorChangeValue&)> func2 = tempFunc2;
-    eventHub->onDidChange_ = func2;
-    RichEditorChangeValue changeValue;
-    RichEditorPattern::OperationRecord record;
-    RecordType type = RecordType::DEL_BACKWARD;
-    int32_t delLength = 0;
-    auto ret = richEditorPattern->BeforeChangeText(changeValue, record, type, delLength);
-    EXPECT_EQ(ret, true);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, BeforeChangeText101,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables and call function.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  richEditorPattern->CreateEventHub();
+  auto eventHub = richEditorPattern->GetEventHub<RichEditorEventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  auto tempFunc1 = [](const RichEditorChangeValue &) { return true; };
+  std::function<bool(const RichEditorChangeValue &)> func1 = tempFunc1;
+  eventHub->onWillChange_ = func1;
+  auto tempFunc2 = [](const RichEditorChangeValue &) { return true; };
+  std::function<bool(const RichEditorChangeValue &)> func2 = tempFunc2;
+  eventHub->onDidChange_ = func2;
+  RichEditorChangeValue changeValue;
+  RichEditorPattern::OperationRecord record;
+  RecordType type = RecordType::DEL_BACKWARD;
+  int32_t delLength = 0;
+  auto ret =
+      richEditorPattern->BeforeChangeText(changeValue, record, type, delLength);
+  EXPECT_EQ(ret, true);
 }
 
 /**
@@ -334,23 +343,24 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, BeforeChangeText101, TestSize.Level1)
  * @tc.desc: test GetTextThemeFontSize
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, GetTextThemeFontSize101, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables and call function.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    auto context = PipelineContext::GetCurrentContext();
-    ASSERT_NE(context, nullptr);
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    context->SetThemeManager(themeManager);
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<TextTheme>()));
-    auto theme = context->GetTheme<TextTheme>();
-    ASSERT_NE(theme, nullptr);
-    auto ret = richEditorPattern->GetTextThemeFontSize();
-    EXPECT_NE(ret, 0.0f);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, GetTextThemeFontSize101,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables and call function.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  auto context = PipelineContext::GetCurrentContext();
+  ASSERT_NE(context, nullptr);
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  context->SetThemeManager(themeManager);
+  EXPECT_CALL(*themeManager, GetTheme(_))
+      .WillRepeatedly(Return(AceType::MakeRefPtr<TextTheme>()));
+  auto theme = context->GetTheme<TextTheme>();
+  ASSERT_NE(theme, nullptr);
+  auto ret = richEditorPattern->GetTextThemeFontSize();
+  EXPECT_NE(ret, 0.0f);
 }
 
 /**
@@ -358,30 +368,35 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, GetTextThemeFontSize101, TestSize.Lev
  * @tc.desc: test HandleTripleClickEvent001
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleTripleClickEvent001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables and call function.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    TestParagraphRect paragraphRect = { .start = 0, .end = 2, .rects = { { -400.0, -400.0, 200.0, 200.0 } } };
-    TestParagraphItem paragraphItem = { .start = 0, .end = 2,
-        .indexOffsetMap = { { 0, Offset(0, 0) }, { 6, Offset(50, 0) } },
-        .testParagraphRects = { paragraphRect } };
-    AddParagraph(paragraphItem);
-    GestureEvent info;
-    int32_t start = 0;
-    int32_t end = 0;
-    for (auto item : paragraphItem.indexOffsetMap) {
-        info.localLocation_ = item.second;
-        richEditorPattern->HandleTripleClickEvent(info);
-        start = std::min(richEditorPattern->GetTextContentLength(), paragraphItem.start);
-        end = std::min(richEditorPattern->GetTextContentLength(), paragraphItem.start);
-        EXPECT_TRUE(start == richEditorPattern->textSelector_.baseOffset);
-        EXPECT_TRUE(end == richEditorPattern->textSelector_.destinationOffset);
-    }
+HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleTripleClickEvent001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables and call function.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  TestParagraphRect paragraphRect = {
+      .start = 0, .end = 2, .rects = {{-400.0, -400.0, 200.0, 200.0}}};
+  TestParagraphItem paragraphItem = {
+      .start = 0,
+      .end = 2,
+      .indexOffsetMap = {{0, Offset(0, 0)}, {6, Offset(50, 0)}},
+      .testParagraphRects = {paragraphRect}};
+  AddParagraph(paragraphItem);
+  GestureEvent info;
+  int32_t start = 0;
+  int32_t end = 0;
+  for (auto item : paragraphItem.indexOffsetMap) {
+    info.localLocation_ = item.second;
+    richEditorPattern->HandleTripleClickEvent(info);
+    start = std::min(richEditorPattern->GetTextContentLength(),
+                     paragraphItem.start);
+    end = std::min(richEditorPattern->GetTextContentLength(),
+                   paragraphItem.start);
+    EXPECT_TRUE(start == richEditorPattern->textSelector_.baseOffset);
+    EXPECT_TRUE(end == richEditorPattern->textSelector_.destinationOffset);
+  }
 }
 
 /**
@@ -389,23 +404,23 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleTripleClickEvent001, TestSize.L
  * @tc.desc: test ShowCaretNoTwinkling
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, TestRichEditorShowCaretNoTwinkling001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables and call function.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    richEditorPattern->CreateNodePaintMethod();
-    EXPECT_NE(richEditorPattern->contentMod_, nullptr);
-    EXPECT_NE(richEditorPattern->overlayMod_, nullptr);
-    auto richOffset = Offset(44, 50);
-    richEditorPattern->textSelector_.baseOffset = 1;
-    richEditorPattern->textSelector_.destinationOffset = 2;
-    richEditorPattern->ShowCaretNoTwinkling(richOffset);
-    EXPECT_EQ(richEditorPattern->textSelector_.baseOffset, -1);
-    EXPECT_EQ(richEditorPattern->textSelector_.destinationOffset, -1);
+HWTEST_F(RichEditorKeyboardShortcutTestNg,
+         TestRichEditorShowCaretNoTwinkling001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables and call function.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  richEditorPattern->CreateNodePaintMethod();
+  EXPECT_NE(richEditorPattern->contentMod_, nullptr);
+  EXPECT_NE(richEditorPattern->overlayMod_, nullptr);
+  auto richOffset = Offset(44, 50);
+  richEditorPattern->textSelector_.baseOffset = 1;
+  richEditorPattern->textSelector_.destinationOffset = 2;
+  richEditorPattern->ShowCaretNoTwinkling(richOffset);
+  EXPECT_EQ(richEditorPattern->textSelector_.baseOffset, -1);
+  EXPECT_EQ(richEditorPattern->textSelector_.destinationOffset, -1);
 }
 
 /**
@@ -413,72 +428,76 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, TestRichEditorShowCaretNoTwinkling001
  * @tc.desc: test PreferredParagraph
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, PreferredParagraph001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables and call function.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    auto paragraph = MockParagraph::GetOrCreateMockParagraph();
-    ASSERT_NE(paragraph, nullptr);
-    EXPECT_CALL(*paragraph, PushStyle(_)).Times(AnyNumber());
-    EXPECT_CALL(*paragraph, AddText(_)).Times(AnyNumber());
-    EXPECT_CALL(*paragraph, PopStyle()).Times(AnyNumber());
-    EXPECT_CALL(*paragraph, Build()).Times(AnyNumber());
-    EXPECT_CALL(*paragraph, Layout(_)).Times(AnyNumber());
-    TestParagraphItem testParagraphItem = {
-        .start = 0, .end = 6, .indexOffsetMap = { { 0, Offset(0, 5) }, { 6, Offset(50, 0) } }
-    };
-    richEditorPattern->paragraphs_.AddParagraph({ .paragraph = paragraph, .start = 0, .end = 6 });
-    CaretMetricsF metricsDown;
-    CaretMetricsF metricsUp;
-    for (const auto& [index, offset] : testParagraphItem.indexOffsetMap) {
-        metricsDown.offset.SetX(offset.GetX());
-        metricsDown.offset.SetY(offset.GetY());
-        metricsUp.offset.SetX(offset.GetX());
-        metricsUp.offset.SetY(offset.GetY());
-        EXPECT_CALL(*paragraph, GetGlyphIndexByCoordinate(_, _)).WillRepeatedly(Return(6));
-        EXPECT_CALL(*paragraph, GetMaxWidth).WillRepeatedly(Return(150));
-        EXPECT_CALL(*paragraph, GetHeight).WillRepeatedly(Return(50));
-        EXPECT_CALL(*paragraph, ComputeOffsetForCaretDownstream(index, _, _))
-            .WillRepeatedly(DoAll(SetArgReferee<1>(metricsDown), Return(true)));
-        EXPECT_CALL(*paragraph, ComputeOffsetForCaretUpstream(index, _, _))
-            .WillRepeatedly(DoAll(SetArgReferee<1>(metricsUp), Return(true)));
-    }
+HWTEST_F(RichEditorKeyboardShortcutTestNg, PreferredParagraph001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables and call function.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  auto paragraph = MockParagraph::GetOrCreateMockParagraph();
+  ASSERT_NE(paragraph, nullptr);
+  EXPECT_CALL(*paragraph, PushStyle(_)).Times(AnyNumber());
+  EXPECT_CALL(*paragraph, AddText(_)).Times(AnyNumber());
+  EXPECT_CALL(*paragraph, PopStyle()).Times(AnyNumber());
+  EXPECT_CALL(*paragraph, Build()).Times(AnyNumber());
+  EXPECT_CALL(*paragraph, Layout(_)).Times(AnyNumber());
+  TestParagraphItem testParagraphItem = {
+      .start = 0,
+      .end = 6,
+      .indexOffsetMap = {{0, Offset(0, 5)}, {6, Offset(50, 0)}}};
+  richEditorPattern->paragraphs_.AddParagraph(
+      {.paragraph = paragraph, .start = 0, .end = 6});
+  CaretMetricsF metricsDown;
+  CaretMetricsF metricsUp;
+  for (const auto &[index, offset] : testParagraphItem.indexOffsetMap) {
+    metricsDown.offset.SetX(offset.GetX());
+    metricsDown.offset.SetY(offset.GetY());
+    metricsUp.offset.SetX(offset.GetX());
+    metricsUp.offset.SetY(offset.GetY());
+    EXPECT_CALL(*paragraph, GetGlyphIndexByCoordinate(_, _))
+        .WillRepeatedly(Return(6));
+    EXPECT_CALL(*paragraph, GetMaxWidth).WillRepeatedly(Return(150));
+    EXPECT_CALL(*paragraph, GetHeight).WillRepeatedly(Return(50));
+    EXPECT_CALL(*paragraph, ComputeOffsetForCaretDownstream(index, _, _))
+        .WillRepeatedly(DoAll(SetArgReferee<1>(metricsDown), Return(true)));
+    EXPECT_CALL(*paragraph, ComputeOffsetForCaretUpstream(index, _, _))
+        .WillRepeatedly(DoAll(SetArgReferee<1>(metricsUp), Return(true)));
+  }
 
-    TextStyle style;
-    style.SetLineHeight(LINE_HEIGHT_VALUE);
-    style.SetLetterSpacing(LETTER_SPACING);
-    style.SetFontFeatures(TEXT_FONTFEATURE);
-    richEditorPattern->CalculateEmptyValueCaretRect();
-    richEditorPattern->typingTextStyle_ = style;
-    richEditorPattern->PreferredParagraph();
-    EXPECT_NE(richEditorPattern->presetParagraph_, nullptr);
-    richEditorPattern->PreferredParagraph();
-    EXPECT_NE(richEditorPattern->presetParagraph_, nullptr);
+  TextStyle style;
+  style.SetLineHeight(LINE_HEIGHT_VALUE);
+  style.SetLetterSpacing(LETTER_SPACING);
+  style.SetFontFeatures(TEXT_FONTFEATURE);
+  richEditorPattern->CalculateEmptyValueCaretRect();
+  richEditorPattern->typingTextStyle_ = style;
+  richEditorPattern->PreferredParagraph();
+  EXPECT_NE(richEditorPattern->presetParagraph_, nullptr);
+  richEditorPattern->PreferredParagraph();
+  EXPECT_NE(richEditorPattern->presetParagraph_, nullptr);
 }
 /**
  * @tc.name: GetTextColorInJson001
  * @tc.desc: test GetTextColorInJson
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, GetTextColorInJson001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables and call function.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    ASSERT_NE(themeManager, nullptr);
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<RichEditorTheme>()));
-    PipelineBase::GetCurrentContext()->themeManager_ = themeManager;
-    std::optional<Color> value;
-    auto ret = richEditorPattern->GetTextColorInJson(value);
-    EXPECT_FALSE(ret.empty());
+HWTEST_F(RichEditorKeyboardShortcutTestNg, GetTextColorInJson001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables and call function.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  ASSERT_NE(themeManager, nullptr);
+  EXPECT_CALL(*themeManager, GetTheme(_))
+      .WillRepeatedly(Return(AceType::MakeRefPtr<RichEditorTheme>()));
+  PipelineBase::GetCurrentContext()->themeManager_ = themeManager;
+  std::optional<Color> value;
+  auto ret = richEditorPattern->GetTextColorInJson(value);
+  EXPECT_FALSE(ret.empty());
 }
 
 /**
@@ -486,24 +505,25 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, GetTextColorInJson001, TestSize.Level
  * @tc.desc: test GetPlaceHolderInJson
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, GetPlaceHolderInJson001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables and call function.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    auto host = richEditorPattern->GetHost();
-    EXPECT_NE(host, nullptr);
-    auto layoutProperty = host->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_NE(layoutProperty, nullptr);
-    auto textframeNode = FrameNode::CreateFrameNode(
-        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
-    ASSERT_NE(textframeNode, nullptr);
-    host->AddChild(textframeNode);
-    auto ret = richEditorPattern->GetPlaceHolderInJson();
-    EXPECT_TRUE(ret.empty());
+HWTEST_F(RichEditorKeyboardShortcutTestNg, GetPlaceHolderInJson001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables and call function.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  auto host = richEditorPattern->GetHost();
+  EXPECT_NE(host, nullptr);
+  auto layoutProperty = host->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_NE(layoutProperty, nullptr);
+  auto textframeNode = FrameNode::CreateFrameNode(
+      V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<TextPattern>());
+  ASSERT_NE(textframeNode, nullptr);
+  host->AddChild(textframeNode);
+  auto ret = richEditorPattern->GetPlaceHolderInJson();
+  EXPECT_TRUE(ret.empty());
 }
 
 /**
@@ -511,48 +531,50 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, GetPlaceHolderInJson001, TestSize.Lev
  * @tc.desc: test HandleOnDragDropStyledString
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleOnDragDropStyledString001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables and call function.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    RefPtr<OHOS::Ace::DragEvent> event = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
-    ASSERT_NE(event, nullptr);
-    RefPtr<UnifiedData> unifiedData = AceType::MakeRefPtr<MockUnifiedData>();
-    ASSERT_NE(unifiedData, nullptr);
-    std::string selectedStr = "test123";
-    OHOS::Ace::UdmfClient::GetInstance()->AddPlainTextRecord(unifiedData, selectedStr);
-    event->SetData(unifiedData);
-    richEditorPattern->HandleOnDragDropStyledString(event);
-    EXPECT_NE(event->GetData(), nullptr);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleOnDragDropStyledString001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables and call function.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  RefPtr<OHOS::Ace::DragEvent> event =
+      AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+  ASSERT_NE(event, nullptr);
+  RefPtr<UnifiedData> unifiedData = AceType::MakeRefPtr<MockUnifiedData>();
+  ASSERT_NE(unifiedData, nullptr);
+  std::string selectedStr = "test123";
+  OHOS::Ace::UdmfClient::GetInstance()->AddPlainTextRecord(unifiedData,
+                                                           selectedStr);
+  event->SetData(unifiedData);
+  richEditorPattern->HandleOnDragDropStyledString(event);
+  EXPECT_NE(event->GetData(), nullptr);
 }
 /**
  * @tc.name: CheckTripClickEvent001
  * @tc.desc: test CheckTripClickEvent
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, CheckTripClickEvent001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables and call function.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    TimeStamp timeStamp1(std::chrono::nanoseconds(1000));
-    richEditorPattern->clickInfo_.push_back(timeStamp1);
-    TimeStamp timeStamp2(std::chrono::nanoseconds(2000));
-    richEditorPattern->clickInfo_.push_back(timeStamp2);
-    TimeStamp timeStamp3(std::chrono::nanoseconds(3000));
-    richEditorPattern->clickInfo_.push_back(timeStamp3);
-    GestureEvent info;
-    TimeStamp timeStamp4(std::chrono::nanoseconds(4000));
-    info.SetTimeStamp(timeStamp4);
-    richEditorPattern->CheckTripClickEvent(info);
-    EXPECT_NE(richEditorPattern->clickInfo_.size(), 4);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, CheckTripClickEvent001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables and call function.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  TimeStamp timeStamp1(std::chrono::nanoseconds(1000));
+  richEditorPattern->clickInfo_.push_back(timeStamp1);
+  TimeStamp timeStamp2(std::chrono::nanoseconds(2000));
+  richEditorPattern->clickInfo_.push_back(timeStamp2);
+  TimeStamp timeStamp3(std::chrono::nanoseconds(3000));
+  richEditorPattern->clickInfo_.push_back(timeStamp3);
+  GestureEvent info;
+  TimeStamp timeStamp4(std::chrono::nanoseconds(4000));
+  info.SetTimeStamp(timeStamp4);
+  richEditorPattern->CheckTripClickEvent(info);
+  EXPECT_NE(richEditorPattern->clickInfo_.size(), 4);
 }
 
 /**
@@ -560,36 +582,39 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, CheckTripClickEvent001, TestSize.Leve
  * @tc.desc: test HandleOnDragDrop
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleOnDragDrop001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. init and call function.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    auto eventHub = richEditorPattern->GetEventHub<RichEditorEventHub>();
-    ASSERT_NE(eventHub, nullptr);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleOnDragDrop001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. init and call function.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  auto eventHub = richEditorPattern->GetEventHub<RichEditorEventHub>();
+  ASSERT_NE(eventHub, nullptr);
 
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    ASSERT_NE(themeManager, nullptr);
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<RichEditorTheme>()));
-    PipelineBase::GetCurrentContext()->themeManager_ = themeManager;
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  ASSERT_NE(themeManager, nullptr);
+  EXPECT_CALL(*themeManager, GetTheme(_))
+      .WillRepeatedly(Return(AceType::MakeRefPtr<RichEditorTheme>()));
+  PipelineBase::GetCurrentContext()->themeManager_ = themeManager;
 
-    RefPtr<OHOS::Ace::DragEvent> event = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
-    ASSERT_NE(event, nullptr);
-    RefPtr<UnifiedData> unifiedData = AceType::MakeRefPtr<MockUnifiedData>();
-    ASSERT_NE(unifiedData, nullptr);
-    std::string selectedStr = "test123";
-    OHOS::Ace::UdmfClient::GetInstance()->AddPlainTextRecord(unifiedData, selectedStr);
-    event->SetData(unifiedData);
+  RefPtr<OHOS::Ace::DragEvent> event =
+      AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+  ASSERT_NE(event, nullptr);
+  RefPtr<UnifiedData> unifiedData = AceType::MakeRefPtr<MockUnifiedData>();
+  ASSERT_NE(unifiedData, nullptr);
+  std::string selectedStr = "test123";
+  OHOS::Ace::UdmfClient::GetInstance()->AddPlainTextRecord(unifiedData,
+                                                           selectedStr);
+  event->SetData(unifiedData);
 
-    auto focusHub = richEditorPattern->GetFocusHub();
-    EXPECT_NE(focusHub, nullptr);
-    focusHub->currentFocus_ = true;
+  auto focusHub = richEditorPattern->GetFocusHub();
+  EXPECT_NE(focusHub, nullptr);
+  focusHub->currentFocus_ = true;
 
-    richEditorPattern->HandleOnDragDrop(event);
-    EXPECT_NE(event->GetData(), nullptr);
+  richEditorPattern->HandleOnDragDrop(event);
+  EXPECT_NE(event->GetData(), nullptr);
 }
 
 /**
@@ -597,24 +622,24 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleOnDragDrop001, TestSize.Level1)
  * @tc.desc: test CalcLineEndPosition
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, CalcLineEndPosition001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    richEditorPattern->CreateNodePaintMethod();
-    EXPECT_NE(richEditorPattern->contentMod_, nullptr);
-    EXPECT_NE(richEditorPattern->overlayMod_, nullptr);
-    /**
-     * @tc.steps: step2. change parameter and call function.
-     */
-    richEditorPattern->richTextRect_.y_ = 10.0f;
-    richEditorPattern->contentRect_.y_ = 20.0f;
-    auto ret = richEditorPattern->CalcLineEndPosition();
-    EXPECT_EQ(ret, 0);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, CalcLineEndPosition001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  richEditorPattern->CreateNodePaintMethod();
+  EXPECT_NE(richEditorPattern->contentMod_, nullptr);
+  EXPECT_NE(richEditorPattern->overlayMod_, nullptr);
+  /**
+   * @tc.steps: step2. change parameter and call function.
+   */
+  richEditorPattern->richTextRect_.y_ = 10.0f;
+  richEditorPattern->contentRect_.y_ = 20.0f;
+  auto ret = richEditorPattern->CalcLineEndPosition();
+  EXPECT_EQ(ret, 0);
 }
 
 /**
@@ -622,26 +647,26 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, CalcLineEndPosition001, TestSize.Leve
  * @tc.desc: test GetDeletedSpan
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, GetDeletedSpan001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    richEditorPattern->CreateNodePaintMethod();
-    EXPECT_NE(richEditorPattern->contentMod_, nullptr);
-    EXPECT_NE(richEditorPattern->overlayMod_, nullptr);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, GetDeletedSpan001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  richEditorPattern->CreateNodePaintMethod();
+  EXPECT_NE(richEditorPattern->contentMod_, nullptr);
+  EXPECT_NE(richEditorPattern->overlayMod_, nullptr);
 
-    RichEditorChangeValue changeValue;
-    int32_t innerPosition = 10;
-    int32_t length = 1;
-    RichEditorDeleteDirection direction = RichEditorDeleteDirection::BACKWARD;
-    richEditorPattern->textSelector_.baseOffset = 1;
-    richEditorPattern->textSelector_.destinationOffset = 1;
-    richEditorPattern->GetDeletedSpan(changeValue, innerPosition, length, direction);
-    EXPECT_NE(innerPosition, 10);
+  RichEditorChangeValue changeValue;
+  int32_t innerPosition = 10;
+  int32_t length = 1;
+  RichEditorDeleteDirection direction = RichEditorDeleteDirection::BACKWARD;
+  richEditorPattern->textSelector_.baseOffset = 1;
+  richEditorPattern->textSelector_.destinationOffset = 1;
+  richEditorPattern->GetDeletedSpan(changeValue, innerPosition, length,
+                                    direction);
+  EXPECT_NE(innerPosition, 10);
 }
 
 /**
@@ -649,26 +674,26 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, GetDeletedSpan001, TestSize.Level1)
  * @tc.desc: test HandleMouseEvent
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleMouseEvent001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    richEditorPattern->CreateNodePaintMethod();
-    EXPECT_NE(richEditorPattern->contentMod_, nullptr);
-    EXPECT_NE(richEditorPattern->overlayMod_, nullptr);
-    auto pipeline = PipelineContext::GetCurrentContext();
-    ASSERT_NE(pipeline, nullptr);
-    auto scrollBar = richEditorPattern->GetScrollBar();
-    ASSERT_NE(scrollBar, nullptr);
-    scrollBar->isHover_ = true;
-    scrollBar->isPressed_ = true;
-    MouseInfo info;
-    richEditorPattern->HandleMouseEvent(info);
-    EXPECT_EQ(pipeline->mouseStyleNodeId_, -1);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleMouseEvent001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  richEditorPattern->CreateNodePaintMethod();
+  EXPECT_NE(richEditorPattern->contentMod_, nullptr);
+  EXPECT_NE(richEditorPattern->overlayMod_, nullptr);
+  auto pipeline = PipelineContext::GetCurrentContext();
+  ASSERT_NE(pipeline, nullptr);
+  auto scrollBar = richEditorPattern->GetScrollBar();
+  ASSERT_NE(scrollBar, nullptr);
+  scrollBar->isHover_ = true;
+  scrollBar->isPressed_ = true;
+  MouseInfo info;
+  richEditorPattern->HandleMouseEvent(info);
+  EXPECT_EQ(pipeline->mouseStyleNodeId_, -1);
 }
 
 /**
@@ -676,20 +701,20 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleMouseEvent001, TestSize.Level1)
  * @tc.desc: test HandleMouseLeftButtonRelease
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleMouseLeftButtonRelease001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    richEditorPattern->dataDetectorAdapter_->pressedByLeftMouse_ = true;
-    richEditorPattern->mouseStatus_ = MouseStatus::PRESSED;
-    richEditorPattern->status_ = Status::ON_DROP;
-    MouseInfo info;
-    richEditorPattern->HandleMouseLeftButtonRelease(info);
-    EXPECT_FALSE(richEditorPattern->dataDetectorAdapter_->pressedByLeftMouse_);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleMouseLeftButtonRelease001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  richEditorPattern->dataDetectorAdapter_->pressedByLeftMouse_ = true;
+  richEditorPattern->mouseStatus_ = MouseStatus::PRESSED;
+  richEditorPattern->status_ = Status::ON_DROP;
+  MouseInfo info;
+  richEditorPattern->HandleMouseLeftButtonRelease(info);
+  EXPECT_FALSE(richEditorPattern->dataDetectorAdapter_->pressedByLeftMouse_);
 }
 
 /**
@@ -697,20 +722,20 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleMouseLeftButtonRelease001, Test
  * @tc.desc: test HandleMouseRightButton
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleMouseRightButton001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    auto focusHub = richEditorPattern->GetFocusHub();
-    ASSERT_NE(focusHub, nullptr);
-    focusHub->focusType_ = FocusType::DISABLE;
-    MouseInfo info;
-    richEditorPattern->HandleMouseRightButton(info);
-    EXPECT_FALSE(focusHub->IsFocusable());
+HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleMouseRightButton001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  auto focusHub = richEditorPattern->GetFocusHub();
+  ASSERT_NE(focusHub, nullptr);
+  focusHub->focusType_ = FocusType::DISABLE;
+  MouseInfo info;
+  richEditorPattern->HandleMouseRightButton(info);
+  EXPECT_FALSE(focusHub->IsFocusable());
 }
 
 /**
@@ -718,43 +743,43 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleMouseRightButton001, TestSize.L
  * @tc.desc: test BeforeAddImage
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, BeforeAddImage102, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables and call function.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    richEditorPattern->CreateEventHub();
-    auto eventHub = richEditorPattern->GetEventHub<RichEditorEventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    auto tempFunc1 = [](const RichEditorChangeValue&) { return true; };
-    std::function<bool(const RichEditorChangeValue&)> func1 = tempFunc1;
-    eventHub->onWillChange_ = func1;
-    auto tempFunc2 = [](const RichEditorChangeValue&) { return true; };
-    std::function<bool(const RichEditorChangeValue&)> func2 = tempFunc2;
-    eventHub->onDidChange_ = func2;
-    RichEditorChangeValue changeValue;
-    ImageSpanOptions options;
-    void* voidPtr = static_cast<void*>(new char[0]);
-    RefPtr<PixelMap> pixelMap = PixelMap::CreatePixelMap(voidPtr);
-    ASSERT_NE(pixelMap, nullptr);
-    options.imagePixelMap = pixelMap;
-    options.image = IMAGE_VALUE;
-    options.bundleName = BUNDLE_NAME;
-    options.moduleName = MODULE_NAME;
-    options.offset = 1;
-    ImageSpanAttribute imageStyle;
-    std::optional<Ace::NG::MarginProperty> marginProp = std::nullopt;
-    std::optional<Ace::NG::BorderRadiusProperty> borderRadius = std::nullopt;
-    marginProp = { CALC_LENGTH_CALC, CALC_LENGTH_CALC, CALC_LENGTH_CALC, CALC_LENGTH_CALC };
-    borderRadius = { CALC_TEST, CALC_TEST, CALC_TEST, CALC_TEST };
-    imageStyle.marginProp = marginProp;
-    imageStyle.borderRadius = borderRadius;
-    options.imageAttribute = imageStyle;
-    auto ret = richEditorPattern->BeforeAddImage(changeValue, options, 0);
-    EXPECT_EQ(ret, true);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, BeforeAddImage102, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables and call function.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  richEditorPattern->CreateEventHub();
+  auto eventHub = richEditorPattern->GetEventHub<RichEditorEventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  auto tempFunc1 = [](const RichEditorChangeValue &) { return true; };
+  std::function<bool(const RichEditorChangeValue &)> func1 = tempFunc1;
+  eventHub->onWillChange_ = func1;
+  auto tempFunc2 = [](const RichEditorChangeValue &) { return true; };
+  std::function<bool(const RichEditorChangeValue &)> func2 = tempFunc2;
+  eventHub->onDidChange_ = func2;
+  RichEditorChangeValue changeValue;
+  ImageSpanOptions options;
+  void *voidPtr = static_cast<void *>(new char[0]);
+  RefPtr<PixelMap> pixelMap = PixelMap::CreatePixelMap(voidPtr);
+  ASSERT_NE(pixelMap, nullptr);
+  options.imagePixelMap = pixelMap;
+  options.image = IMAGE_VALUE;
+  options.bundleName = BUNDLE_NAME;
+  options.moduleName = MODULE_NAME;
+  options.offset = 1;
+  ImageSpanAttribute imageStyle;
+  std::optional<Ace::NG::MarginProperty> marginProp = std::nullopt;
+  std::optional<Ace::NG::BorderRadiusProperty> borderRadius = std::nullopt;
+  marginProp = {CALC_LENGTH_CALC, CALC_LENGTH_CALC, CALC_LENGTH_CALC,
+                CALC_LENGTH_CALC};
+  borderRadius = {CALC_TEST, CALC_TEST, CALC_TEST, CALC_TEST};
+  imageStyle.marginProp = marginProp;
+  imageStyle.borderRadius = borderRadius;
+  options.imageAttribute = imageStyle;
+  auto ret = richEditorPattern->BeforeAddImage(changeValue, options, 0);
+  EXPECT_EQ(ret, true);
 }
 
 /**
@@ -762,30 +787,30 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, BeforeAddImage102, TestSize.Level1)
  * @tc.desc: test BeforeChangeText
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, BeforeChangeText102, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables and call function.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    richEditorPattern->CreateEventHub();
-    auto eventHub = richEditorPattern->GetEventHub<RichEditorEventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    auto tempFunc1 = [](const RichEditorChangeValue&) { return true; };
-    std::function<bool(const RichEditorChangeValue&)> func1 = tempFunc1;
-    eventHub->onWillChange_ = func1;
-    auto tempFunc2 = [](const RichEditorChangeValue&) { return true; };
-    std::function<bool(const RichEditorChangeValue&)> func2 = tempFunc2;
-    eventHub->onDidChange_ = func2;
-    AddSpan(INIT_VALUE_1);
-    RichEditorChangeValue changeValue;
-    TextSpanOptions options;
-    options.style = std::optional<TextStyle>(TextStyle(5));
-    options.offset = 100;
-    auto ret = richEditorPattern->BeforeChangeText(changeValue, options);
-    EXPECT_EQ(ret, true);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, BeforeChangeText102,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables and call function.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  richEditorPattern->CreateEventHub();
+  auto eventHub = richEditorPattern->GetEventHub<RichEditorEventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  auto tempFunc1 = [](const RichEditorChangeValue &) { return true; };
+  std::function<bool(const RichEditorChangeValue &)> func1 = tempFunc1;
+  eventHub->onWillChange_ = func1;
+  auto tempFunc2 = [](const RichEditorChangeValue &) { return true; };
+  std::function<bool(const RichEditorChangeValue &)> func2 = tempFunc2;
+  eventHub->onDidChange_ = func2;
+  AddSpan(INIT_VALUE_1);
+  RichEditorChangeValue changeValue;
+  TextSpanOptions options;
+  options.style = std::optional<TextStyle>(TextStyle(5));
+  options.offset = 100;
+  auto ret = richEditorPattern->BeforeChangeText(changeValue, options);
+  EXPECT_EQ(ret, true);
 }
 
 /**
@@ -793,51 +818,58 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, BeforeChangeText102, TestSize.Level1)
  * @tc.desc: test GetDelPartiallySpanItem
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, GetDelPartiallySpanItem002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. init and call function.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    richEditorPattern->spans_.clear();
-    OHOS::Ace::RefPtr<OHOS::Ace::NG::SpanItem> spanItem1 = AceType::MakeRefPtr<SpanItem>();
-    spanItem1->unicode = 0;
-    richEditorPattern->spans_.emplace_back(spanItem1);
-    OHOS::Ace::RefPtr<OHOS::Ace::NG::SpanItem> spanItem2 = AceType::MakeRefPtr<SpanItem>();
-    spanItem2->unicode = 0;
-    richEditorPattern->spans_.emplace_back(spanItem2);
-    RichEditorChangeValue changeValue;
-    RichEditorAbstractSpanResult span1;
-    changeValue.originalSpans_.emplace_back(span1);
-    RichEditorAbstractSpanResult span2;
-    changeValue.originalSpans_.emplace_back(span2);
-    RichEditorAbstractSpanResult& firstInfo = changeValue.originalSpans_.front();
-    firstInfo.SetValue("test123\n");
-    /**
-     * @tc.steps: step2. change parameter and call function.
-     */
-    std::string originalStr;
-    int32_t originalPos = 0;
-    int32_t firstLength = static_cast<int32_t>(StringUtils::ToWstring(firstInfo.GetValue()).length());
-    firstInfo.SetEraseLength(firstLength);
-    auto ret = richEditorPattern->GetDelPartiallySpanItem(changeValue, originalStr, originalPos);
-    EXPECT_NE(ret, nullptr);
-    /**
-     * @tc.steps: step3. change parameter and call function.
-     */
-    OHOS::Ace::RefPtr<OHOS::Ace::NG::SpanItem> spanItem3 = AceType::MakeRefPtr<SpanItem>();
-    spanItem3->unicode = 0;
-    richEditorPattern->spans_.emplace_back(spanItem3);
-    ret = richEditorPattern->GetDelPartiallySpanItem(changeValue, originalStr, originalPos);
-    EXPECT_NE(ret, nullptr);
-    /**
-     * @tc.steps: step4. change parameter and call function.
-     */
-    firstInfo.SetSpanIndex(1);
-    ret = richEditorPattern->GetDelPartiallySpanItem(changeValue, originalStr, originalPos);
-    EXPECT_NE(ret, nullptr);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, GetDelPartiallySpanItem002,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. init and call function.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  richEditorPattern->spans_.clear();
+  OHOS::Ace::RefPtr<OHOS::Ace::NG::SpanItem> spanItem1 =
+      AceType::MakeRefPtr<SpanItem>();
+  spanItem1->unicode = 0;
+  richEditorPattern->spans_.emplace_back(spanItem1);
+  OHOS::Ace::RefPtr<OHOS::Ace::NG::SpanItem> spanItem2 =
+      AceType::MakeRefPtr<SpanItem>();
+  spanItem2->unicode = 0;
+  richEditorPattern->spans_.emplace_back(spanItem2);
+  RichEditorChangeValue changeValue;
+  RichEditorAbstractSpanResult span1;
+  changeValue.originalSpans_.emplace_back(span1);
+  RichEditorAbstractSpanResult span2;
+  changeValue.originalSpans_.emplace_back(span2);
+  RichEditorAbstractSpanResult &firstInfo = changeValue.originalSpans_.front();
+  firstInfo.SetValue("test123\n");
+  /**
+   * @tc.steps: step2. change parameter and call function.
+   */
+  std::string originalStr;
+  int32_t originalPos = 0;
+  int32_t firstLength = static_cast<int32_t>(
+      StringUtils::ToWstring(firstInfo.GetValue()).length());
+  firstInfo.SetEraseLength(firstLength);
+  auto ret = richEditorPattern->GetDelPartiallySpanItem(
+      changeValue, originalStr, originalPos);
+  EXPECT_NE(ret, nullptr);
+  /**
+   * @tc.steps: step3. change parameter and call function.
+   */
+  OHOS::Ace::RefPtr<OHOS::Ace::NG::SpanItem> spanItem3 =
+      AceType::MakeRefPtr<SpanItem>();
+  spanItem3->unicode = 0;
+  richEditorPattern->spans_.emplace_back(spanItem3);
+  ret = richEditorPattern->GetDelPartiallySpanItem(changeValue, originalStr,
+                                                   originalPos);
+  EXPECT_NE(ret, nullptr);
+  /**
+   * @tc.steps: step4. change parameter and call function.
+   */
+  firstInfo.SetSpanIndex(1);
+  ret = richEditorPattern->GetDelPartiallySpanItem(changeValue, originalStr,
+                                                   originalPos);
+  EXPECT_NE(ret, nullptr);
 }
 
 /**
@@ -845,32 +877,32 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, GetDelPartiallySpanItem002, TestSize.
  * @tc.desc: test GetDeletedSpan
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, GetDeletedSpan002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    richEditorPattern->CreateNodePaintMethod();
-    EXPECT_NE(richEditorPattern->contentMod_, nullptr);
-    EXPECT_NE(richEditorPattern->overlayMod_, nullptr);
-    richEditorPattern->spans_.clear();
-    richEditorPattern->spans_.push_front(AceType::MakeRefPtr<SpanItem>());
-    auto it = richEditorPattern->spans_.front();
-    it->content = INIT_VALUE_3;
-    it->position = 0;
-    richEditorPattern->caretPosition_ = 1;
+HWTEST_F(RichEditorKeyboardShortcutTestNg, GetDeletedSpan002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  richEditorPattern->CreateNodePaintMethod();
+  EXPECT_NE(richEditorPattern->contentMod_, nullptr);
+  EXPECT_NE(richEditorPattern->overlayMod_, nullptr);
+  richEditorPattern->spans_.clear();
+  richEditorPattern->spans_.push_front(AceType::MakeRefPtr<SpanItem>());
+  auto it = richEditorPattern->spans_.front();
+  it->content = INIT_VALUE_3;
+  it->position = 0;
+  richEditorPattern->caretPosition_ = 1;
 
-    RichEditorChangeValue changeValue;
-    int32_t innerPosition = 10;
-    int32_t length = 1;
-    RichEditorDeleteDirection direction = RichEditorDeleteDirection::BACKWARD;
-    richEditorPattern->textSelector_.baseOffset = 2;
-    richEditorPattern->textSelector_.destinationOffset = 2;
-    richEditorPattern->GetDeletedSpan(changeValue, innerPosition, length, direction);
-    EXPECT_EQ(length, 1);
+  RichEditorChangeValue changeValue;
+  int32_t innerPosition = 10;
+  int32_t length = 1;
+  RichEditorDeleteDirection direction = RichEditorDeleteDirection::BACKWARD;
+  richEditorPattern->textSelector_.baseOffset = 2;
+  richEditorPattern->textSelector_.destinationOffset = 2;
+  richEditorPattern->GetDeletedSpan(changeValue, innerPosition, length,
+                                    direction);
+  EXPECT_EQ(length, 1);
 }
 
 /**
@@ -878,25 +910,26 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, GetDeletedSpan002, TestSize.Level1)
  * @tc.desc: test GetSelectArea
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, GetSelectArea101, TestSize.Level1)
-{
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    richEditorPattern->CreateNodePaintMethod();
-    EXPECT_NE(richEditorPattern->contentMod_, nullptr);
-    EXPECT_NE(richEditorPattern->overlayMod_, nullptr);
-    /**
-     * @tc.steps: step1. add text and paragraph
-     */
-    TestParagraphRect paragraphRect = { .start = 0, .end = 6, .rects = { { 0.0, 10.0, 200.0, 200.0 } } };
-    TestParagraphItem paragraphItem = { .start = 0, .end = 6, .testParagraphRects = { paragraphRect } };
-    AddParagraph(paragraphItem);
-    richEditorPattern->textSelector_ = TextSelector(0, 6);
-    richEditorPattern->contentRect_ = { 0.0, 10.0, 500.0, 500.0 };
-    richEditorPattern->isShowPlaceholder_ = true;
-    auto res = richEditorPattern->GetSelectArea();
-    EXPECT_TRUE(res.IsValid());
+HWTEST_F(RichEditorKeyboardShortcutTestNg, GetSelectArea101, TestSize.Level1) {
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  richEditorPattern->CreateNodePaintMethod();
+  EXPECT_NE(richEditorPattern->contentMod_, nullptr);
+  EXPECT_NE(richEditorPattern->overlayMod_, nullptr);
+  /**
+   * @tc.steps: step1. add text and paragraph
+   */
+  TestParagraphRect paragraphRect = {
+      .start = 0, .end = 6, .rects = {{0.0, 10.0, 200.0, 200.0}}};
+  TestParagraphItem paragraphItem = {
+      .start = 0, .end = 6, .testParagraphRects = {paragraphRect}};
+  AddParagraph(paragraphItem);
+  richEditorPattern->textSelector_ = TextSelector(0, 6);
+  richEditorPattern->contentRect_ = {0.0, 10.0, 500.0, 500.0};
+  richEditorPattern->isShowPlaceholder_ = true;
+  auto res = richEditorPattern->GetSelectArea();
+  EXPECT_TRUE(res.IsValid());
 }
 
 /**
@@ -904,43 +937,43 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, GetSelectArea101, TestSize.Level1)
  * @tc.desc: test HandleMouseRightButton
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleMouseRightButton002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    auto focusHub = richEditorPattern->GetFocusHub();
-    ASSERT_NE(focusHub, nullptr);
-    focusHub->focusType_ = FocusType::NODE;
-    focusHub->focusable_ = true;
-    focusHub->parentFocusable_ = true;
-    EXPECT_NE(richEditorPattern->GetFocusHub(), nullptr);
-    EXPECT_EQ(richEditorPattern->GetFocusHub()->IsFocusable(), true);
-    /**
-     * @tc.steps: step2. change parameter and call function.
-     */
-    MouseInfo info;
-    info.action_ = MouseAction::RELEASE;
-    info.button_ = MouseButton::EXTRA_BUTTON;
-    richEditorPattern->textSelector_.baseOffset = -2;
-    richEditorPattern->textSelector_.destinationOffset = -3;
-    richEditorPattern->dataDetectorAdapter_->hasClickedAISpan_ = true;
-    richEditorPattern->HandleMouseRightButton(info);
-    EXPECT_FALSE(richEditorPattern->dataDetectorAdapter_->hasClickedAISpan_);
-    /**
-     * @tc.steps: step3. change parameter and call function.
-     */
-    info.globalLocation_.deltaX_ = 50.0;
-    info.globalLocation_.deltaY_ = 150.0;
-    richEditorPattern->textSelector_.baseOffset = 10;
-    richEditorPattern->textSelector_.destinationOffset = 50;
-    richEditorPattern->dataDetectorAdapter_->hasClickedAISpan_ = true;
-    richEditorPattern->copyOption_ = CopyOptions::InApp;
-    richEditorPattern->HandleMouseRightButton(info);
-    EXPECT_FALSE(richEditorPattern->dataDetectorAdapter_->hasClickedAISpan_);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleMouseRightButton002,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  auto focusHub = richEditorPattern->GetFocusHub();
+  ASSERT_NE(focusHub, nullptr);
+  focusHub->focusType_ = FocusType::NODE;
+  focusHub->focusable_ = true;
+  focusHub->parentFocusable_ = true;
+  EXPECT_NE(richEditorPattern->GetFocusHub(), nullptr);
+  EXPECT_EQ(richEditorPattern->GetFocusHub()->IsFocusable(), true);
+  /**
+   * @tc.steps: step2. change parameter and call function.
+   */
+  MouseInfo info;
+  info.action_ = MouseAction::RELEASE;
+  info.button_ = MouseButton::EXTRA_BUTTON;
+  richEditorPattern->textSelector_.baseOffset = -2;
+  richEditorPattern->textSelector_.destinationOffset = -3;
+  richEditorPattern->dataDetectorAdapter_->hasClickedAISpan_ = true;
+  richEditorPattern->HandleMouseRightButton(info);
+  EXPECT_FALSE(richEditorPattern->dataDetectorAdapter_->hasClickedAISpan_);
+  /**
+   * @tc.steps: step3. change parameter and call function.
+   */
+  info.globalLocation_.deltaX_ = 50.0;
+  info.globalLocation_.deltaY_ = 150.0;
+  richEditorPattern->textSelector_.baseOffset = 10;
+  richEditorPattern->textSelector_.destinationOffset = 50;
+  richEditorPattern->dataDetectorAdapter_->hasClickedAISpan_ = true;
+  richEditorPattern->copyOption_ = CopyOptions::InApp;
+  richEditorPattern->HandleMouseRightButton(info);
+  EXPECT_FALSE(richEditorPattern->dataDetectorAdapter_->hasClickedAISpan_);
 }
 
 /**
@@ -948,56 +981,56 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleMouseRightButton002, TestSize.L
  * @tc.desc: test HandleMouseLeftButtonMove
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleMouseLeftButtonMove001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    auto focusHub = richEditorPattern->GetFocusHub();
-    ASSERT_NE(focusHub, nullptr);
-    EXPECT_NE(richEditorPattern->GetFocusHub(), nullptr);
-    EXPECT_EQ(richEditorPattern->GetFocusHub()->IsFocusable(), true);
-    /**
-     * @tc.steps: step2. change parameter and call function.
-     */
-    MouseInfo info;
-    info.action_ = MouseAction::RELEASE;
-    info.button_ = MouseButton::EXTRA_BUTTON;
-    richEditorPattern->blockPress_ = true;
-    richEditorPattern->leftMousePress_ = false;
-    richEditorPattern->HandleMouseLeftButtonMove(info);
-    EXPECT_FALSE(richEditorPattern->isMouseSelect_);
-    /**
-     * @tc.steps: step3. change parameter and call function.
-     */
-    richEditorPattern->dataDetectorAdapter_->pressedByLeftMouse_ = true;
-    richEditorPattern->blockPress_ = false;
-    richEditorPattern->leftMousePress_ = true;
-    richEditorPattern->HandleMouseLeftButtonMove(info);
-    EXPECT_TRUE(richEditorPattern->isMouseSelect_);
-    /**
-     * @tc.steps: step4. change parameter and call function.
-     */
-    richEditorPattern->dataDetectorAdapter_->pressedByLeftMouse_ = false;
-    focusHub->currentFocus_ = false;
-    richEditorPattern->blockPress_ = false;
-    richEditorPattern->leftMousePress_ = true;
-    richEditorPattern->HandleMouseLeftButtonMove(info);
-    EXPECT_TRUE(richEditorPattern->isMouseSelect_);
-    /**
-     * @tc.steps: step5. change parameter and call function.
-     */
-    richEditorPattern->dataDetectorAdapter_->pressedByLeftMouse_ = true;
-    focusHub->currentFocus_ = true;
-    richEditorPattern->blockPress_ = false;
-    richEditorPattern->leftMousePress_ = true;
-    richEditorPattern->textSelector_.baseOffset = 2;
-    richEditorPattern->textSelector_.destinationOffset = 3;
-    richEditorPattern->HandleMouseLeftButtonMove(info);
-    EXPECT_TRUE(richEditorPattern->isMouseSelect_);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleMouseLeftButtonMove001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  auto focusHub = richEditorPattern->GetFocusHub();
+  ASSERT_NE(focusHub, nullptr);
+  EXPECT_NE(richEditorPattern->GetFocusHub(), nullptr);
+  EXPECT_EQ(richEditorPattern->GetFocusHub()->IsFocusable(), true);
+  /**
+   * @tc.steps: step2. change parameter and call function.
+   */
+  MouseInfo info;
+  info.action_ = MouseAction::RELEASE;
+  info.button_ = MouseButton::EXTRA_BUTTON;
+  richEditorPattern->blockPress_ = true;
+  richEditorPattern->leftMousePress_ = false;
+  richEditorPattern->HandleMouseLeftButtonMove(info);
+  EXPECT_FALSE(richEditorPattern->isMouseSelect_);
+  /**
+   * @tc.steps: step3. change parameter and call function.
+   */
+  richEditorPattern->dataDetectorAdapter_->pressedByLeftMouse_ = true;
+  richEditorPattern->blockPress_ = false;
+  richEditorPattern->leftMousePress_ = true;
+  richEditorPattern->HandleMouseLeftButtonMove(info);
+  EXPECT_TRUE(richEditorPattern->isMouseSelect_);
+  /**
+   * @tc.steps: step4. change parameter and call function.
+   */
+  richEditorPattern->dataDetectorAdapter_->pressedByLeftMouse_ = false;
+  focusHub->currentFocus_ = false;
+  richEditorPattern->blockPress_ = false;
+  richEditorPattern->leftMousePress_ = true;
+  richEditorPattern->HandleMouseLeftButtonMove(info);
+  EXPECT_TRUE(richEditorPattern->isMouseSelect_);
+  /**
+   * @tc.steps: step5. change parameter and call function.
+   */
+  richEditorPattern->dataDetectorAdapter_->pressedByLeftMouse_ = true;
+  focusHub->currentFocus_ = true;
+  richEditorPattern->blockPress_ = false;
+  richEditorPattern->leftMousePress_ = true;
+  richEditorPattern->textSelector_.baseOffset = 2;
+  richEditorPattern->textSelector_.destinationOffset = 3;
+  richEditorPattern->HandleMouseLeftButtonMove(info);
+  EXPECT_TRUE(richEditorPattern->isMouseSelect_);
 }
 
 /**
@@ -1005,55 +1038,61 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleMouseLeftButtonMove001, TestSiz
  * @tc.desc: test HandleTouchMove
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleTouchMove001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    /**
-     * @tc.steps: step2. change parameter and call function.
-     */
-    richEditorPattern->textSelector_.baseOffset = richEditorPattern->caretPosition_ - 1;
-    Offset offset1(10.0f, 20.0f);
-    richEditorPattern->isLongPress_ = true;
-    richEditorPattern->previewLongPress_ = true;
-    richEditorPattern->HandleTouchMove(offset1);
-    EXPECT_EQ(richEditorPattern->textSelector_.baseOffset, richEditorPattern->caretPosition_);
-    /**
-     * @tc.steps: step3. change parameter and call function.
-     */
-    Offset offset2(10.0f, 20.0f);
-    richEditorPattern->isLongPress_ = true;
-    richEditorPattern->previewLongPress_ = false;
-    richEditorPattern->isMoveCaretAnywhere_ = true;
-    richEditorPattern->HandleTouchMove(offset2);
-    EXPECT_EQ(richEditorPattern->textSelector_.baseOffset, richEditorPattern->caretPosition_);
-    /**
-     * @tc.steps: step4. change parameter and call function.
-     */
-    Offset offset3(10.0f, 20.0f);
-    richEditorPattern->isLongPress_ = true;
-    richEditorPattern->previewLongPress_ = false;
-    richEditorPattern->isMoveCaretAnywhere_ = false;
-    richEditorPattern->HandleTouchMove(offset3);
-    EXPECT_EQ(richEditorPattern->textSelector_.baseOffset, richEditorPattern->caretPosition_);
-    /**
-     * @tc.steps: step5. change parameter and call function.
-     */
-    Offset offset4(10.0f, 20.0f);
-    richEditorPattern->isLongPress_ = false;
-    richEditorPattern->selectOverlay_->ProcessOverlay({ .animation = false });
-    auto manager = richEditorPattern->selectOverlay_->GetManager<SelectContentOverlayManager>();
-    ASSERT_NE(manager, nullptr);
-    SelectOverlayInfo info;
-    manager->CreateSelectOverlay(info);
-    ASSERT_NE(manager->shareOverlayInfo_, nullptr);
-    manager->shareOverlayInfo_->isSingleHandle = true;
-    richEditorPattern->HandleTouchMove(offset4);
-    EXPECT_EQ(richEditorPattern->textSelector_.baseOffset, richEditorPattern->caretPosition_);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleTouchMove001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  /**
+   * @tc.steps: step2. change parameter and call function.
+   */
+  richEditorPattern->textSelector_.baseOffset =
+      richEditorPattern->caretPosition_ - 1;
+  Offset offset1(10.0f, 20.0f);
+  richEditorPattern->isLongPress_ = true;
+  richEditorPattern->previewLongPress_ = true;
+  richEditorPattern->HandleTouchMove(offset1);
+  EXPECT_EQ(richEditorPattern->textSelector_.baseOffset,
+            richEditorPattern->caretPosition_);
+  /**
+   * @tc.steps: step3. change parameter and call function.
+   */
+  Offset offset2(10.0f, 20.0f);
+  richEditorPattern->isLongPress_ = true;
+  richEditorPattern->previewLongPress_ = false;
+  richEditorPattern->isMoveCaretAnywhere_ = true;
+  richEditorPattern->HandleTouchMove(offset2);
+  EXPECT_EQ(richEditorPattern->textSelector_.baseOffset,
+            richEditorPattern->caretPosition_);
+  /**
+   * @tc.steps: step4. change parameter and call function.
+   */
+  Offset offset3(10.0f, 20.0f);
+  richEditorPattern->isLongPress_ = true;
+  richEditorPattern->previewLongPress_ = false;
+  richEditorPattern->isMoveCaretAnywhere_ = false;
+  richEditorPattern->HandleTouchMove(offset3);
+  EXPECT_EQ(richEditorPattern->textSelector_.baseOffset,
+            richEditorPattern->caretPosition_);
+  /**
+   * @tc.steps: step5. change parameter and call function.
+   */
+  Offset offset4(10.0f, 20.0f);
+  richEditorPattern->isLongPress_ = false;
+  richEditorPattern->selectOverlay_->ProcessOverlay({.animation = false});
+  auto manager = richEditorPattern->selectOverlay_
+                     ->GetManager<SelectContentOverlayManager>();
+  ASSERT_NE(manager, nullptr);
+  SelectOverlayInfo info;
+  manager->CreateSelectOverlay(info);
+  ASSERT_NE(manager->shareOverlayInfo_, nullptr);
+  manager->shareOverlayInfo_->isSingleHandle = true;
+  richEditorPattern->HandleTouchMove(offset4);
+  EXPECT_EQ(richEditorPattern->textSelector_.baseOffset,
+            richEditorPattern->caretPosition_);
 }
 
 /**
@@ -1061,21 +1100,20 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleTouchMove001, TestSize.Level1)
  * @tc.desc: test HandleTouchUp
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleTouchUp001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. declare and init variables.
-     */
-    ASSERT_NE(richEditorNode_, nullptr);
-    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-    ASSERT_NE(richEditorPattern, nullptr);
-    richEditorPattern->isLongPress_ = true;
-    richEditorPattern->moveCaretState_.isTouchCaret = true;
-    richEditorPattern->previewLongPress_ = true;
-    richEditorPattern->isMoveCaretAnywhere_ = true;
-    richEditorPattern->magnifierController_->isShowMagnifier_ = true;
-    richEditorPattern->HandleTouchUp();
-    EXPECT_FALSE(richEditorPattern->isMoveCaretAnywhere_);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleTouchUp001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. declare and init variables.
+   */
+  ASSERT_NE(richEditorNode_, nullptr);
+  auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+  ASSERT_NE(richEditorPattern, nullptr);
+  richEditorPattern->isLongPress_ = true;
+  richEditorPattern->moveCaretState_.isTouchCaret = true;
+  richEditorPattern->previewLongPress_ = true;
+  richEditorPattern->isMoveCaretAnywhere_ = true;
+  richEditorPattern->magnifierController_->isShowMagnifier_ = true;
+  richEditorPattern->HandleTouchUp();
+  EXPECT_FALSE(richEditorPattern->isMoveCaretAnywhere_);
 }
 
 /**
@@ -1083,14 +1121,16 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleTouchUp001, TestSize.Level1)
  * @tc.desc: test SetCustomKeyboard
  * @tc.type: FUNC
  */
-HWTEST_F(RichEditorKeyboardShortcutTestNg, SetCustomKeyboard001, TestSize.Level1)
-{
-    RichEditorModelNG richEditorModel;
-    richEditorModel.Create();
-    auto func = []() {};
-    richEditorModel.SetCustomKeyboard(func, true);
-    bool result =
-        ViewStackProcessor::GetInstance()->GetMainFrameNode()->GetPattern<RichEditorPattern>()->keyboardAvoidance_;
-    EXPECT_TRUE(result);
+HWTEST_F(RichEditorKeyboardShortcutTestNg, SetCustomKeyboard001,
+         TestSize.Level1) {
+  RichEditorModelNG richEditorModel;
+  richEditorModel.Create();
+  auto func = []() {};
+  richEditorModel.SetCustomKeyboard(func, true);
+  bool result = ViewStackProcessor::GetInstance()
+                    ->GetMainFrameNode()
+                    ->GetPattern<RichEditorPattern>()
+                    ->keyboardAvoidance_;
+  EXPECT_TRUE(result);
 }
 } // namespace OHOS::Ace::NG

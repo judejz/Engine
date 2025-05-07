@@ -32,28 +32,34 @@ class PixelMap;
 namespace Rosen {
 
 using DynamicRangeMode = enum {
-    HIGH = 0,
-    CONSTRAINT = 1,
-    STANDARD = 2,
+  HIGH = 0,
+  CONSTRAINT = 1,
+  STANDARD = 2,
 };
 
 using VPEConvert = Media::VideoProcessingEngine::ColorSpaceConverterDisplay;
-using VPEParameter = Media::VideoProcessingEngine::ColorSpaceConverterDisplayParameter;
+using VPEParameter =
+    Media::VideoProcessingEngine::ColorSpaceConverterDisplayParameter;
 class RSB_EXPORT RSColorSpaceConvert {
 public:
-    ~RSColorSpaceConvert();
-    static RSColorSpaceConvert Instance();
+  ~RSColorSpaceConvert();
+  static RSColorSpaceConvert Instance();
 
-    bool ColorSpaceConvertor(std::shared_ptr<Drawing::ShaderEffect> inputShader,
-        const sptr<SurfaceBuffer>& surfaceBuffer, Drawing::Paint& paint, GraphicColorGamut targetColorSpace,
-        ScreenId screenId, uint32_t dynamicRangeMode);
-    bool SetColorSpaceConverterDisplayParameter(const sptr<SurfaceBuffer>& surfaceBuffer, VPEParameter& parameter,
-        GraphicColorGamut targetColorSpace, ScreenId screenId, uint32_t dynamicRangeMode);
-    bool ConvertColorGamutToSpaceInfo(const GraphicColorGamut& colorGamut, HDIV::CM_ColorSpaceInfo& colorSpaceInfo);
+  bool ColorSpaceConvertor(std::shared_ptr<Drawing::ShaderEffect> inputShader,
+                           const sptr<SurfaceBuffer> &surfaceBuffer,
+                           Drawing::Paint &paint,
+                           GraphicColorGamut targetColorSpace,
+                           ScreenId screenId, uint32_t dynamicRangeMode);
+  bool SetColorSpaceConverterDisplayParameter(
+      const sptr<SurfaceBuffer> &surfaceBuffer, VPEParameter &parameter,
+      GraphicColorGamut targetColorSpace, ScreenId screenId,
+      uint32_t dynamicRangeMode);
+  bool ConvertColorGamutToSpaceInfo(const GraphicColorGamut &colorGamut,
+                                    HDIV::CM_ColorSpaceInfo &colorSpaceInfo);
 
 private:
-    RSColorSpaceConvert();
-    std::shared_ptr<VPEConvert> colorSpaceConverterDisplay_ = nullptr;
+  RSColorSpaceConvert();
+  std::shared_ptr<VPEConvert> colorSpaceConverterDisplay_ = nullptr;
 };
 
 } // namespace Rosen

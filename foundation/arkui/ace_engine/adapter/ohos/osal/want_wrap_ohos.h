@@ -26,39 +26,33 @@
 
 namespace OHOS::Ace {
 class WantParamsWrapOhos : public WantParamsWrap {
-    DECLARE_ACE_TYPE(WantParamsWrapOhos, WantParamsWrap);
+  DECLARE_ACE_TYPE(WantParamsWrapOhos, WantParamsWrap);
 
 public:
-    WantParamsWrapOhos(napi_env env, napi_value value);
-    ~WantParamsWrapOhos() = default;
-    const AAFwk::WantParams& GetWantParams() const
-    {
-        return params_;
-    }
+  WantParamsWrapOhos(napi_env env, napi_value value);
+  ~WantParamsWrapOhos() = default;
+  const AAFwk::WantParams &GetWantParams() const { return params_; }
 
 private:
-    AAFwk::WantParams params_;
+  AAFwk::WantParams params_;
 };
 
 class WantWrapOhos : public WantWrap {
-    DECLARE_ACE_TYPE(WantWrapOhos, WantWrap)
+  DECLARE_ACE_TYPE(WantWrapOhos, WantWrap)
 
 public:
-    explicit WantWrapOhos(const AAFwk::Want& want);
-    WantWrapOhos(napi_env env, napi_value value);
-    WantWrapOhos(const std::string& bundleName, const std::string& abilityName);
-    ~WantWrapOhos() = default;
-    void SetWantParamsFromWantWrap(void* want) override;
-    std::string ToString() const override;
-    void SetWantParam(const std::map<std::string, std::string>& params) override;
+  explicit WantWrapOhos(const AAFwk::Want &want);
+  WantWrapOhos(napi_env env, napi_value value);
+  WantWrapOhos(const std::string &bundleName, const std::string &abilityName);
+  ~WantWrapOhos() = default;
+  void SetWantParamsFromWantWrap(void *want) override;
+  std::string ToString() const override;
+  void SetWantParam(const std::map<std::string, std::string> &params) override;
 
-    const AAFwk::Want& GetWant() const override
-    {
-        return want_;
-    }
+  const AAFwk::Want &GetWant() const override { return want_; }
 
 private:
-    AAFwk::Want want_;
+  AAFwk::Want want_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_WANT_WRAP_OHOS_H

@@ -18,8 +18,8 @@
 
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
-#include <GLES3/gl3.h>
 #include <EGL/eglplatform.h>
+#include <GLES3/gl3.h>
 
 namespace OHOS {
 /**
@@ -56,7 +56,8 @@ const GLfloat CHANGE_COLOR[] = {146.0f / 255, 214.0f / 255, 204.0f / 255, 1.0f};
 /**
  * Background area.
  */
-const GLfloat BACKGROUND_RECTANGLE_VERTICES[] = {-1.0f, 1.0f, 1.0f, 1.0f, 1.0f, -1.0f, -1.0f, -1.0f};
+const GLfloat BACKGROUND_RECTANGLE_VERTICES[] = {-1.0f, 1.0f,  1.0f,  1.0f,
+                                                 1.0f,  -1.0f, -1.0f, -1.0f};
 
 /**
  * Log print domain.
@@ -127,8 +128,8 @@ const GLint POSITION_ERROR = -1;
  * Context type.
  */
 enum ContextType {
-    APP_LIFECYCLE,
-    PAGE_LIFECYCLE,
+  APP_LIFECYCLE,
+  PAGE_LIFECYCLE,
 };
 
 /**
@@ -136,11 +137,9 @@ enum ContextType {
  */
 const EGLint ATTRIB_LIST[] = {
     // Key,value.
-    EGL_SURFACE_TYPE, EGL_WINDOW_BIT,
-    EGL_RED_SIZE, EGL_RED_SIZE_DEFAULT,
-    EGL_GREEN_SIZE, EGL_GREEN_SIZE_DEFAULT,
-    EGL_BLUE_SIZE, EGL_BLUE_SIZE_DEFAULT,
-    EGL_ALPHA_SIZE, EGL_ALPHA_SIZE_DEFAULT,
+    EGL_SURFACE_TYPE, EGL_WINDOW_BIT, EGL_RED_SIZE, EGL_RED_SIZE_DEFAULT,
+    EGL_GREEN_SIZE, EGL_GREEN_SIZE_DEFAULT, EGL_BLUE_SIZE,
+    EGL_BLUE_SIZE_DEFAULT, EGL_ALPHA_SIZE, EGL_ALPHA_SIZE_DEFAULT,
     EGL_RENDERABLE_TYPE, EGL_OPENGL_ES2_BIT,
     // End.
     EGL_NONE};

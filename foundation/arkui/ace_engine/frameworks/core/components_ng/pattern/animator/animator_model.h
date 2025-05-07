@@ -28,17 +28,19 @@ enum class EventOperation;
 namespace OHOS::Ace {
 class ACE_EXPORT AnimatorModel {
 public:
-    static AnimatorModel* GetInstance();
-    virtual ~AnimatorModel() = default;
+  static AnimatorModel *GetInstance();
+  virtual ~AnimatorModel() = default;
 
-    virtual void Create(const std::string& animatorId);
-    virtual RefPtr<Framework::AnimatorInfo> GetAnimatorInfo(const std::string& animatorId);
-    virtual void AddEventListener(
-        std::function<void()>&& event, Framework::EventOperation operation, const std::string& animatorId);
+  virtual void Create(const std::string &animatorId);
+  virtual RefPtr<Framework::AnimatorInfo>
+  GetAnimatorInfo(const std::string &animatorId);
+  virtual void AddEventListener(std::function<void()> &&event,
+                                Framework::EventOperation operation,
+                                const std::string &animatorId);
 
 private:
-    static std::unique_ptr<AnimatorModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<AnimatorModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

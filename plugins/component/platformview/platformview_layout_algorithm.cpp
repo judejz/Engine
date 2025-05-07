@@ -18,21 +18,18 @@
 #include "platformview_layout_property.h"
 namespace OHOS::Ace::NG {
 std::optional<SizeF> PlatformViewLayoutAlgorithm::MeasureContent(
-    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
-{
-    if (contentConstraint.selfIdealSize.IsValid()) {
-        return contentConstraint.selfIdealSize.ConvertToSizeT();
-    }
-    return contentConstraint.maxSize;
+    const LayoutConstraintF &contentConstraint, LayoutWrapper *layoutWrapper) {
+  if (contentConstraint.selfIdealSize.IsValid()) {
+    return contentConstraint.selfIdealSize.ConvertToSizeT();
+  }
+  return contentConstraint.maxSize;
 }
 
-void PlatformViewLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
-{
-    BoxLayoutAlgorithm::Measure(layoutWrapper);
+void PlatformViewLayoutAlgorithm::Measure(LayoutWrapper *layoutWrapper) {
+  BoxLayoutAlgorithm::Measure(layoutWrapper);
 }
 
-void PlatformViewLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
-{
-    BoxLayoutAlgorithm::Layout(layoutWrapper);
+void PlatformViewLayoutAlgorithm::Layout(LayoutWrapper *layoutWrapper) {
+  BoxLayoutAlgorithm::Layout(layoutWrapper);
 }
 } // namespace OHOS::Ace::NG

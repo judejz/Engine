@@ -15,8 +15,8 @@
 
 #include "gtest/gtest.h"
 
-#include "parameters.h"
 #include "draw/surface.h"
+#include "parameters.h"
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "pipeline/rs_uni_render_judgement.h"
 #include "render/rs_material_filter.h"
@@ -27,10 +27,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSMaterialFilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSMaterialFilterTest::SetUpTestCase() {}
@@ -43,18 +43,17 @@ void RSMaterialFilterTest::TearDown() {}
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, CreateMaterialStyle001, TestSize.Level1)
-{
-    float dipScale = 1.0;
-    BLUR_COLOR_MODE mode = BLUR_COLOR_MODE::DEFAULT;
-    MATERIAL_BLUR_STYLE style = static_cast<MATERIAL_BLUR_STYLE>(0);
-    float ratio = 1.0;
-    RSMaterialFilter rsMaterialFilter(style, dipScale, mode, ratio);
-    EXPECT_EQ(rsMaterialFilter.GetImageFilter(), nullptr);
+HWTEST_F(RSMaterialFilterTest, CreateMaterialStyle001, TestSize.Level1) {
+  float dipScale = 1.0;
+  BLUR_COLOR_MODE mode = BLUR_COLOR_MODE::DEFAULT;
+  MATERIAL_BLUR_STYLE style = static_cast<MATERIAL_BLUR_STYLE>(0);
+  float ratio = 1.0;
+  RSMaterialFilter rsMaterialFilter(style, dipScale, mode, ratio);
+  EXPECT_EQ(rsMaterialFilter.GetImageFilter(), nullptr);
 
-    style = MATERIAL_BLUR_STYLE::STYLE_CARD_DARK;
-    auto rsMaterialFilter2 = RSMaterialFilter(style, dipScale, mode, ratio);
-    EXPECT_NE(rsMaterialFilter2.GetImageFilter(), nullptr);
+  style = MATERIAL_BLUR_STYLE::STYLE_CARD_DARK;
+  auto rsMaterialFilter2 = RSMaterialFilter(style, dipScale, mode, ratio);
+  EXPECT_NE(rsMaterialFilter2.GetImageFilter(), nullptr);
 }
 
 /**
@@ -62,35 +61,36 @@ HWTEST_F(RSMaterialFilterTest, CreateMaterialStyle001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, CreateMaterialStyle002, TestSize.Level1)
-{
-    float dipScale = 1.0f;
-    BLUR_COLOR_MODE mode = BLUR_COLOR_MODE::DEFAULT;
-    float ratio = 1.0f;
-    MATERIAL_BLUR_STYLE style = MATERIAL_BLUR_STYLE::STYLE_CARD_DARK;
+HWTEST_F(RSMaterialFilterTest, CreateMaterialStyle002, TestSize.Level1) {
+  float dipScale = 1.0f;
+  BLUR_COLOR_MODE mode = BLUR_COLOR_MODE::DEFAULT;
+  float ratio = 1.0f;
+  MATERIAL_BLUR_STYLE style = MATERIAL_BLUR_STYLE::STYLE_CARD_DARK;
 
-    RSMaterialFilter rsMaterialFilter = RSMaterialFilter(style, dipScale, mode, ratio);
-    EXPECT_NE(rsMaterialFilter.GetImageFilter(), nullptr);
+  RSMaterialFilter rsMaterialFilter =
+      RSMaterialFilter(style, dipScale, mode, ratio);
+  EXPECT_NE(rsMaterialFilter.GetImageFilter(), nullptr);
 
-    rsMaterialFilter.GetDescription();
-    rsMaterialFilter.PreProcess(nullptr);
+  rsMaterialFilter.GetDescription();
+  rsMaterialFilter.PreProcess(nullptr);
 
-    auto rsMaterialFilter2 = std::make_shared<RSMaterialFilter>(style, dipScale, mode, ratio);
-    EXPECT_NE(rsMaterialFilter2->GetImageFilter(), nullptr);
-    auto filter = rsMaterialFilter.Add(rsMaterialFilter2);
-    EXPECT_TRUE(filter != nullptr);
+  auto rsMaterialFilter2 =
+      std::make_shared<RSMaterialFilter>(style, dipScale, mode, ratio);
+  EXPECT_NE(rsMaterialFilter2->GetImageFilter(), nullptr);
+  auto filter = rsMaterialFilter.Add(rsMaterialFilter2);
+  EXPECT_TRUE(filter != nullptr);
 
-    filter = rsMaterialFilter.Sub(rsMaterialFilter2);
-    EXPECT_TRUE(filter != nullptr);
+  filter = rsMaterialFilter.Sub(rsMaterialFilter2);
+  EXPECT_TRUE(filter != nullptr);
 
-    filter = rsMaterialFilter.Multiply(1.0f);
-    EXPECT_TRUE(filter != nullptr);
+  filter = rsMaterialFilter.Multiply(1.0f);
+  EXPECT_TRUE(filter != nullptr);
 
-    filter = rsMaterialFilter.Negate();
-    EXPECT_TRUE(filter != nullptr);
+  filter = rsMaterialFilter.Negate();
+  EXPECT_TRUE(filter != nullptr);
 
-    auto result = rsMaterialFilter.Compose(rsMaterialFilter2);
-    EXPECT_TRUE(result != nullptr);
+  auto result = rsMaterialFilter.Compose(rsMaterialFilter2);
+  EXPECT_TRUE(result != nullptr);
 }
 
 /**
@@ -98,11 +98,11 @@ HWTEST_F(RSMaterialFilterTest, CreateMaterialStyle002, TestSize.Level1)
  * @tc.desc: Verify function RadiusVp2Sigma
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, RadiusVp2SigmaTest001, TestSize.Level1)
-{
-    MaterialParam materialParam;
-    auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(materialParam, BLUR_COLOR_MODE::DEFAULT);
-    EXPECT_EQ(rsMaterialFilter->RadiusVp2Sigma(0.f, 0.f), 0.0f);
+HWTEST_F(RSMaterialFilterTest, RadiusVp2SigmaTest001, TestSize.Level1) {
+  MaterialParam materialParam;
+  auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(
+      materialParam, BLUR_COLOR_MODE::DEFAULT);
+  EXPECT_EQ(rsMaterialFilter->RadiusVp2Sigma(0.f, 0.f), 0.0f);
 }
 
 /**
@@ -110,12 +110,13 @@ HWTEST_F(RSMaterialFilterTest, RadiusVp2SigmaTest001, TestSize.Level1)
  * @tc.desc: Verify function GetDescription
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, GetDescriptionTest001, TestSize.Level1)
-{
-    MaterialParam materialParam;
-    auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(materialParam, BLUR_COLOR_MODE::DEFAULT);
-    EXPECT_EQ(rsMaterialFilter->GetDescription(),
-        "RSMaterialFilter blur radius is " + std::to_string(rsMaterialFilter->radius_) + " sigma");
+HWTEST_F(RSMaterialFilterTest, GetDescriptionTest001, TestSize.Level1) {
+  MaterialParam materialParam;
+  auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(
+      materialParam, BLUR_COLOR_MODE::DEFAULT);
+  EXPECT_EQ(rsMaterialFilter->GetDescription(),
+            "RSMaterialFilter blur radius is " +
+                std::to_string(rsMaterialFilter->radius_) + " sigma");
 }
 
 /**
@@ -123,12 +124,12 @@ HWTEST_F(RSMaterialFilterTest, GetDescriptionTest001, TestSize.Level1)
  * @tc.desc: Verify function Compose
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, ComposeTest001, TestSize.Level1)
-{
-    MaterialParam materialParam;
-    std::shared_ptr<RSDrawingFilterOriginal> other = nullptr;
-    auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(materialParam, BLUR_COLOR_MODE::DEFAULT);
-    EXPECT_EQ(rsMaterialFilter->Compose(other), nullptr);
+HWTEST_F(RSMaterialFilterTest, ComposeTest001, TestSize.Level1) {
+  MaterialParam materialParam;
+  std::shared_ptr<RSDrawingFilterOriginal> other = nullptr;
+  auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(
+      materialParam, BLUR_COLOR_MODE::DEFAULT);
+  EXPECT_EQ(rsMaterialFilter->Compose(other), nullptr);
 }
 
 /**
@@ -136,11 +137,11 @@ HWTEST_F(RSMaterialFilterTest, ComposeTest001, TestSize.Level1)
  * @tc.desc: Verify function GetColorFilter
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, GetColorFilterTest001, TestSize.Level1)
-{
-    MaterialParam materialParam;
-    auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(materialParam, BLUR_COLOR_MODE::DEFAULT);
-    EXPECT_NE(rsMaterialFilter->GetColorFilter(1.f, 1.f), nullptr);
+HWTEST_F(RSMaterialFilterTest, GetColorFilterTest001, TestSize.Level1) {
+  MaterialParam materialParam;
+  auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(
+      materialParam, BLUR_COLOR_MODE::DEFAULT);
+  EXPECT_NE(rsMaterialFilter->GetColorFilter(1.f, 1.f), nullptr);
 }
 
 /**
@@ -148,11 +149,11 @@ HWTEST_F(RSMaterialFilterTest, GetColorFilterTest001, TestSize.Level1)
  * @tc.desc: Verify function CreateMaterialFilter
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, CreateMaterialFilterTest001, TestSize.Level1)
-{
-    MaterialParam materialParam;
-    auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(materialParam, BLUR_COLOR_MODE::DEFAULT);
-    EXPECT_NE(rsMaterialFilter->CreateMaterialFilter(1.f, 1.f, 1.f), nullptr);
+HWTEST_F(RSMaterialFilterTest, CreateMaterialFilterTest001, TestSize.Level1) {
+  MaterialParam materialParam;
+  auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(
+      materialParam, BLUR_COLOR_MODE::DEFAULT);
+  EXPECT_NE(rsMaterialFilter->CreateMaterialFilter(1.f, 1.f, 1.f), nullptr);
 }
 
 /**
@@ -160,11 +161,13 @@ HWTEST_F(RSMaterialFilterTest, CreateMaterialFilterTest001, TestSize.Level1)
  * @tc.desc: Verify function CreateMaterialStyle
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, CreateMaterialStyleTest001, TestSize.Level1)
-{
-    MaterialParam materialParam;
-    auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(materialParam, BLUR_COLOR_MODE::DEFAULT);
-    EXPECT_NE(rsMaterialFilter->CreateMaterialStyle(MATERIAL_BLUR_STYLE::STYLE_CARD_THIN_LIGHT, 1.f, 1.f), nullptr);
+HWTEST_F(RSMaterialFilterTest, CreateMaterialStyleTest001, TestSize.Level1) {
+  MaterialParam materialParam;
+  auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(
+      materialParam, BLUR_COLOR_MODE::DEFAULT);
+  EXPECT_NE(rsMaterialFilter->CreateMaterialStyle(
+                MATERIAL_BLUR_STYLE::STYLE_CARD_THIN_LIGHT, 1.f, 1.f),
+            nullptr);
 }
 
 /**
@@ -172,17 +175,18 @@ HWTEST_F(RSMaterialFilterTest, CreateMaterialStyleTest001, TestSize.Level1)
  * @tc.desc: Verify function PreProcess
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, PreProcessTest001, TestSize.Level1)
-{
-    MaterialParam materialParam;
-    auto imageSnapshot = std::make_shared<Drawing::Image>();
-    RSUniRenderJudgement::uniRenderEnabledType_ = UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL;
-    auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(materialParam, BLUR_COLOR_MODE::FASTAVERAGE);
-    rsMaterialFilter->PreProcess(imageSnapshot);
-    EXPECT_EQ(rsMaterialFilter->colorMode_, BLUR_COLOR_MODE::AVERAGE);
-    rsMaterialFilter->colorMode_ = BLUR_COLOR_MODE::AVERAGE;
-    rsMaterialFilter->PreProcess(imageSnapshot);
-    EXPECT_EQ(rsMaterialFilter->colorMode_, BLUR_COLOR_MODE::AVERAGE);
+HWTEST_F(RSMaterialFilterTest, PreProcessTest001, TestSize.Level1) {
+  MaterialParam materialParam;
+  auto imageSnapshot = std::make_shared<Drawing::Image>();
+  RSUniRenderJudgement::uniRenderEnabledType_ =
+      UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL;
+  auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(
+      materialParam, BLUR_COLOR_MODE::FASTAVERAGE);
+  rsMaterialFilter->PreProcess(imageSnapshot);
+  EXPECT_EQ(rsMaterialFilter->colorMode_, BLUR_COLOR_MODE::AVERAGE);
+  rsMaterialFilter->colorMode_ = BLUR_COLOR_MODE::AVERAGE;
+  rsMaterialFilter->PreProcess(imageSnapshot);
+  EXPECT_EQ(rsMaterialFilter->colorMode_, BLUR_COLOR_MODE::AVERAGE);
 }
 
 /**
@@ -190,17 +194,19 @@ HWTEST_F(RSMaterialFilterTest, PreProcessTest001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, PostProcessTest, TestSize.Level1)
-{
-    std::unique_ptr<Drawing::Canvas> drawingCanvas = std::make_unique<Drawing::Canvas>(10, 10);
-    std::shared_ptr<RSPaintFilterCanvas> canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
-    float dipScale = 1.0f;
-    BLUR_COLOR_MODE mode = BLUR_COLOR_MODE::DEFAULT;
-    float ratio = 1.0f;
-    MATERIAL_BLUR_STYLE style = MATERIAL_BLUR_STYLE::STYLE_CARD_DARK;
-    RSMaterialFilter rsMaterialFilter = RSMaterialFilter(style, dipScale, mode, ratio);
-    rsMaterialFilter.PostProcess(*canvas);
-    EXPECT_NE(canvas, nullptr);
+HWTEST_F(RSMaterialFilterTest, PostProcessTest, TestSize.Level1) {
+  std::unique_ptr<Drawing::Canvas> drawingCanvas =
+      std::make_unique<Drawing::Canvas>(10, 10);
+  std::shared_ptr<RSPaintFilterCanvas> canvas =
+      std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
+  float dipScale = 1.0f;
+  BLUR_COLOR_MODE mode = BLUR_COLOR_MODE::DEFAULT;
+  float ratio = 1.0f;
+  MATERIAL_BLUR_STYLE style = MATERIAL_BLUR_STYLE::STYLE_CARD_DARK;
+  RSMaterialFilter rsMaterialFilter =
+      RSMaterialFilter(style, dipScale, mode, ratio);
+  rsMaterialFilter.PostProcess(*canvas);
+  EXPECT_NE(canvas, nullptr);
 }
 
 /**
@@ -208,11 +214,11 @@ HWTEST_F(RSMaterialFilterTest, PostProcessTest, TestSize.Level1)
  * @tc.desc: Verify function TransformFilter
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, TransformFilterTest001, TestSize.Level1)
-{
-    MaterialParam materialParam;
-    auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(materialParam, BLUR_COLOR_MODE::AVERAGE);
-    EXPECT_NE(rsMaterialFilter->TransformFilter(1.0f), nullptr);
+HWTEST_F(RSMaterialFilterTest, TransformFilterTest001, TestSize.Level1) {
+  MaterialParam materialParam;
+  auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(
+      materialParam, BLUR_COLOR_MODE::AVERAGE);
+  EXPECT_NE(rsMaterialFilter->TransformFilter(1.0f), nullptr);
 }
 
 /**
@@ -220,12 +226,12 @@ HWTEST_F(RSMaterialFilterTest, TransformFilterTest001, TestSize.Level1)
  * @tc.desc: Verify function IsValid
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, IsValidTest001, TestSize.Level1)
-{
-    MaterialParam materialParam;
-    materialParam.radius = 1.0f;
-    auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(materialParam, BLUR_COLOR_MODE::AVERAGE);
-    EXPECT_EQ(rsMaterialFilter->IsValid(), true);
+HWTEST_F(RSMaterialFilterTest, IsValidTest001, TestSize.Level1) {
+  MaterialParam materialParam;
+  materialParam.radius = 1.0f;
+  auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(
+      materialParam, BLUR_COLOR_MODE::AVERAGE);
+  EXPECT_EQ(rsMaterialFilter->IsValid(), true);
 }
 
 /**
@@ -233,16 +239,16 @@ HWTEST_F(RSMaterialFilterTest, IsValidTest001, TestSize.Level1)
  * @tc.desc: Verify function Add
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, AddTest001, TestSize.Level1)
-{
-    MaterialParam materialParam;
-    auto rhs = std::make_shared<RSFilter>();
-    rhs->type_ = RSDrawingFilterOriginal::FilterType::NONE;
-    auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(materialParam, BLUR_COLOR_MODE::AVERAGE);
-    EXPECT_NE(rsMaterialFilter->Add(rhs), nullptr);
-    rhs->type_ = RSDrawingFilterOriginal::FilterType::MATERIAL;
-    EXPECT_NE(rsMaterialFilter->Add(rhs), nullptr);
-    EXPECT_EQ(rsMaterialFilter->Add(nullptr), rsMaterialFilter);
+HWTEST_F(RSMaterialFilterTest, AddTest001, TestSize.Level1) {
+  MaterialParam materialParam;
+  auto rhs = std::make_shared<RSFilter>();
+  rhs->type_ = RSDrawingFilterOriginal::FilterType::NONE;
+  auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(
+      materialParam, BLUR_COLOR_MODE::AVERAGE);
+  EXPECT_NE(rsMaterialFilter->Add(rhs), nullptr);
+  rhs->type_ = RSDrawingFilterOriginal::FilterType::MATERIAL;
+  EXPECT_NE(rsMaterialFilter->Add(rhs), nullptr);
+  EXPECT_EQ(rsMaterialFilter->Add(nullptr), rsMaterialFilter);
 }
 
 /**
@@ -250,16 +256,16 @@ HWTEST_F(RSMaterialFilterTest, AddTest001, TestSize.Level1)
  * @tc.desc: Verify function Sub
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, SubTest001, TestSize.Level1)
-{
-    MaterialParam materialParam;
-    auto rhs = std::make_shared<RSFilter>();
-    rhs->type_ = RSDrawingFilterOriginal::FilterType::NONE;
-    auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(materialParam, BLUR_COLOR_MODE::AVERAGE);
-    EXPECT_NE(rsMaterialFilter->Sub(rhs), nullptr);
-    rhs->type_ = RSDrawingFilterOriginal::FilterType::MATERIAL;
-    EXPECT_NE(rsMaterialFilter->Sub(rhs), nullptr);
-    EXPECT_EQ(rsMaterialFilter->Sub(nullptr), rsMaterialFilter);
+HWTEST_F(RSMaterialFilterTest, SubTest001, TestSize.Level1) {
+  MaterialParam materialParam;
+  auto rhs = std::make_shared<RSFilter>();
+  rhs->type_ = RSDrawingFilterOriginal::FilterType::NONE;
+  auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(
+      materialParam, BLUR_COLOR_MODE::AVERAGE);
+  EXPECT_NE(rsMaterialFilter->Sub(rhs), nullptr);
+  rhs->type_ = RSDrawingFilterOriginal::FilterType::MATERIAL;
+  EXPECT_NE(rsMaterialFilter->Sub(rhs), nullptr);
+  EXPECT_EQ(rsMaterialFilter->Sub(nullptr), rsMaterialFilter);
 }
 
 /**
@@ -267,11 +273,11 @@ HWTEST_F(RSMaterialFilterTest, SubTest001, TestSize.Level1)
  * @tc.desc: Verify function Multiply
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, MultiplyTest001, TestSize.Level1)
-{
-    MaterialParam materialParam;
-    auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(materialParam, BLUR_COLOR_MODE::AVERAGE);
-    EXPECT_NE(rsMaterialFilter->Multiply(1.0f), nullptr);
+HWTEST_F(RSMaterialFilterTest, MultiplyTest001, TestSize.Level1) {
+  MaterialParam materialParam;
+  auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(
+      materialParam, BLUR_COLOR_MODE::AVERAGE);
+  EXPECT_NE(rsMaterialFilter->Multiply(1.0f), nullptr);
 }
 
 /**
@@ -279,11 +285,11 @@ HWTEST_F(RSMaterialFilterTest, MultiplyTest001, TestSize.Level1)
  * @tc.desc: Verify function Negate
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, NegateTest001, TestSize.Level1)
-{
-    MaterialParam materialParam;
-    auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(materialParam, BLUR_COLOR_MODE::AVERAGE);
-    EXPECT_NE(rsMaterialFilter->Negate(), nullptr);
+HWTEST_F(RSMaterialFilterTest, NegateTest001, TestSize.Level1) {
+  MaterialParam materialParam;
+  auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(
+      materialParam, BLUR_COLOR_MODE::AVERAGE);
+  EXPECT_NE(rsMaterialFilter->Negate(), nullptr);
 }
 
 /**
@@ -291,20 +297,20 @@ HWTEST_F(RSMaterialFilterTest, NegateTest001, TestSize.Level1)
  * @tc.desc: Verify function DrawImageRect
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, DrawImageRectTest001, TestSize.Level1)
-{
-    MaterialParam materialParam;
-    auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(materialParam, BLUR_COLOR_MODE::AVERAGE);
-    Drawing::Canvas canvas(10, 10);
-    std::shared_ptr<Drawing::Image> image = nullptr;
-    auto imageS = std::make_shared<Drawing::Image>();
-    Drawing::Rect src(1.0f, 1.0f, 1.0f, 1.0f);
-    Drawing::Rect dst(1.0f, 1.0f, 1.0f, 1.0f);
-    Vector2 value(1.f, 1.f);
-    std::optional<Vector2f> greyCoef(value);
-    rsMaterialFilter->SetGreyCoef(greyCoef);
-    rsMaterialFilter->DrawImageRect(canvas, imageS, src, dst);
-    EXPECT_TRUE(rsMaterialFilter->greyCoef_.has_value());
+HWTEST_F(RSMaterialFilterTest, DrawImageRectTest001, TestSize.Level1) {
+  MaterialParam materialParam;
+  auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(
+      materialParam, BLUR_COLOR_MODE::AVERAGE);
+  Drawing::Canvas canvas(10, 10);
+  std::shared_ptr<Drawing::Image> image = nullptr;
+  auto imageS = std::make_shared<Drawing::Image>();
+  Drawing::Rect src(1.0f, 1.0f, 1.0f, 1.0f);
+  Drawing::Rect dst(1.0f, 1.0f, 1.0f, 1.0f);
+  Vector2 value(1.f, 1.f);
+  std::optional<Vector2f> greyCoef(value);
+  rsMaterialFilter->SetGreyCoef(greyCoef);
+  rsMaterialFilter->DrawImageRect(canvas, imageS, src, dst);
+  EXPECT_TRUE(rsMaterialFilter->greyCoef_.has_value());
 }
 
 /**
@@ -312,14 +318,14 @@ HWTEST_F(RSMaterialFilterTest, DrawImageRectTest001, TestSize.Level1)
  * @tc.desc: Verify function SetGreyCoef
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, SetGreyCoefTest001, TestSize.Level1)
-{
-    MaterialParam materialParam;
-    auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(materialParam, BLUR_COLOR_MODE::AVERAGE);
-    Vector2 value(1.f, 1.f);
-    std::optional<Vector2f> greyCoef(value);
-    rsMaterialFilter->SetGreyCoef(greyCoef);
-    EXPECT_TRUE(rsMaterialFilter->greyCoef_.has_value());
+HWTEST_F(RSMaterialFilterTest, SetGreyCoefTest001, TestSize.Level1) {
+  MaterialParam materialParam;
+  auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(
+      materialParam, BLUR_COLOR_MODE::AVERAGE);
+  Vector2 value(1.f, 1.f);
+  std::optional<Vector2f> greyCoef(value);
+  rsMaterialFilter->SetGreyCoef(greyCoef);
+  EXPECT_TRUE(rsMaterialFilter->greyCoef_.has_value());
 }
 
 /**
@@ -327,12 +333,12 @@ HWTEST_F(RSMaterialFilterTest, SetGreyCoefTest001, TestSize.Level1)
  * @tc.desc: Verify function GetRadius
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, GetRadiusfTest001, TestSize.Level1)
-{
-    MaterialParam materialParam;
-    materialParam.radius = 1.0f;
-    auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(materialParam, BLUR_COLOR_MODE::AVERAGE);
-    EXPECT_EQ(rsMaterialFilter->GetRadius(), 1.0f);
+HWTEST_F(RSMaterialFilterTest, GetRadiusfTest001, TestSize.Level1) {
+  MaterialParam materialParam;
+  materialParam.radius = 1.0f;
+  auto rsMaterialFilter = std::make_shared<RSMaterialFilter>(
+      materialParam, BLUR_COLOR_MODE::AVERAGE);
+  EXPECT_EQ(rsMaterialFilter->GetRadius(), 1.0f);
 }
 
 /**
@@ -340,15 +346,15 @@ HWTEST_F(RSMaterialFilterTest, GetRadiusfTest001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, CanSkipFrameTest, TestSize.Level1)
-{
-    float dipScale = 1.0f;
-    BLUR_COLOR_MODE mode = BLUR_COLOR_MODE::DEFAULT;
-    float ratio = 1.0f;
-    MATERIAL_BLUR_STYLE style = MATERIAL_BLUR_STYLE::STYLE_CARD_DARK;
-    RSMaterialFilter rsMaterialFilter = RSMaterialFilter(style, dipScale, mode, ratio);
-    auto res = rsMaterialFilter.CanSkipFrame();
-    EXPECT_TRUE(res);
+HWTEST_F(RSMaterialFilterTest, CanSkipFrameTest, TestSize.Level1) {
+  float dipScale = 1.0f;
+  BLUR_COLOR_MODE mode = BLUR_COLOR_MODE::DEFAULT;
+  float ratio = 1.0f;
+  MATERIAL_BLUR_STYLE style = MATERIAL_BLUR_STYLE::STYLE_CARD_DARK;
+  RSMaterialFilter rsMaterialFilter =
+      RSMaterialFilter(style, dipScale, mode, ratio);
+  auto res = rsMaterialFilter.CanSkipFrame();
+  EXPECT_TRUE(res);
 }
 
 /**
@@ -356,25 +362,27 @@ HWTEST_F(RSMaterialFilterTest, CanSkipFrameTest, TestSize.Level1)
  * @tc.desc: Verify function IsNearEqual
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, IsNearEqual001, TestSize.Level1)
-{
-    int16_t red = 10;
-    int16_t green = 11;
-    int16_t blue = 12;
-    int16_t alpha = 13;
-    RSColor color(red, green, blue, alpha);
-    float radius = 0.5f;
-    float saturation = 1.0f;
-    float brightness = 1.0f;
-    struct MaterialParam materialParam = { radius, saturation, brightness, color };
-    BLUR_COLOR_MODE mode = BLUR_COLOR_MODE::DEFAULT;
-    std::shared_ptr<RSFilter> rsMaterialFilter = std::make_shared<RSMaterialFilter>(materialParam, mode);
-    float saturation1 = 1.2f;
-    struct MaterialParam materialParam1 = { radius, saturation1, brightness, color };
-    float threshold = 1.0f;
-    std::shared_ptr<RSFilter> rsMaterialFilter1 = std::make_shared<RSMaterialFilter>(materialParam1, mode);
-    EXPECT_TRUE(rsMaterialFilter->IsNearEqual(rsMaterialFilter1, threshold));
-    EXPECT_TRUE(rsMaterialFilter->IsNearEqual(nullptr, threshold));
+HWTEST_F(RSMaterialFilterTest, IsNearEqual001, TestSize.Level1) {
+  int16_t red = 10;
+  int16_t green = 11;
+  int16_t blue = 12;
+  int16_t alpha = 13;
+  RSColor color(red, green, blue, alpha);
+  float radius = 0.5f;
+  float saturation = 1.0f;
+  float brightness = 1.0f;
+  struct MaterialParam materialParam = {radius, saturation, brightness, color};
+  BLUR_COLOR_MODE mode = BLUR_COLOR_MODE::DEFAULT;
+  std::shared_ptr<RSFilter> rsMaterialFilter =
+      std::make_shared<RSMaterialFilter>(materialParam, mode);
+  float saturation1 = 1.2f;
+  struct MaterialParam materialParam1 = {radius, saturation1, brightness,
+                                         color};
+  float threshold = 1.0f;
+  std::shared_ptr<RSFilter> rsMaterialFilter1 =
+      std::make_shared<RSMaterialFilter>(materialParam1, mode);
+  EXPECT_TRUE(rsMaterialFilter->IsNearEqual(rsMaterialFilter1, threshold));
+  EXPECT_TRUE(rsMaterialFilter->IsNearEqual(nullptr, threshold));
 }
 
 /**
@@ -382,21 +390,21 @@ HWTEST_F(RSMaterialFilterTest, IsNearEqual001, TestSize.Level1)
  * @tc.desc: Verify function IsNearZero
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, IsNearZero001, TestSize.Level1)
-{
-    int16_t red = 10;
-    int16_t green = 11;
-    int16_t blue = 12;
-    int16_t alpha = 13;
-    RSColor color(red, green, blue, alpha);
-    float radius = 0.5f;
-    float saturation = 1.0f;
-    float brightness = 1.0f;
-    struct MaterialParam materialParam = { radius, saturation, brightness, color };
-    BLUR_COLOR_MODE mode = BLUR_COLOR_MODE::DEFAULT;
-    std::shared_ptr<RSFilter> rsMaterialFilter = std::make_shared<RSMaterialFilter>(materialParam, mode);
-    float threshold = 1.0f;
-    EXPECT_TRUE(rsMaterialFilter->IsNearZero(threshold));
+HWTEST_F(RSMaterialFilterTest, IsNearZero001, TestSize.Level1) {
+  int16_t red = 10;
+  int16_t green = 11;
+  int16_t blue = 12;
+  int16_t alpha = 13;
+  RSColor color(red, green, blue, alpha);
+  float radius = 0.5f;
+  float saturation = 1.0f;
+  float brightness = 1.0f;
+  struct MaterialParam materialParam = {radius, saturation, brightness, color};
+  BLUR_COLOR_MODE mode = BLUR_COLOR_MODE::DEFAULT;
+  std::shared_ptr<RSFilter> rsMaterialFilter =
+      std::make_shared<RSMaterialFilter>(materialParam, mode);
+  float threshold = 1.0f;
+  EXPECT_TRUE(rsMaterialFilter->IsNearZero(threshold));
 }
 
 /**
@@ -404,14 +412,14 @@ HWTEST_F(RSMaterialFilterTest, IsNearZero001, TestSize.Level1)
  * @tc.desc: Verify function GetDetailedDescription
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaterialFilterTest, GetDetailedDescription001, TestSize.Level1)
-{
-    float dipScale = 1.0f;
-    BLUR_COLOR_MODE mode = BLUR_COLOR_MODE::DEFAULT;
-    float ratio = 1.0f;
-    MATERIAL_BLUR_STYLE style = MATERIAL_BLUR_STYLE::STYLE_CARD_DARK;
-    RSMaterialFilter rsMaterialFilter = RSMaterialFilter(style, dipScale, mode, ratio);
+HWTEST_F(RSMaterialFilterTest, GetDetailedDescription001, TestSize.Level1) {
+  float dipScale = 1.0f;
+  BLUR_COLOR_MODE mode = BLUR_COLOR_MODE::DEFAULT;
+  float ratio = 1.0f;
+  MATERIAL_BLUR_STYLE style = MATERIAL_BLUR_STYLE::STYLE_CARD_DARK;
+  RSMaterialFilter rsMaterialFilter =
+      RSMaterialFilter(style, dipScale, mode, ratio);
 
-    rsMaterialFilter.GetDetailedDescription();
+  rsMaterialFilter.GetDetailedDescription();
 }
 } // namespace OHOS::Rosen

@@ -24,19 +24,15 @@
 namespace OHOS::Ace::NG {
 
 class CommonViewPattern : public Pattern {
-    DECLARE_ACE_TYPE(CommonViewPattern, Pattern);
+  DECLARE_ACE_TYPE(CommonViewPattern, Pattern);
 
 public:
-    CommonViewPattern() = default;
-    ~CommonViewPattern() override = default;
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return AceType::MakeRefPtr<CommonViewLayoutAlgorithm>();
-    }
+  CommonViewPattern() = default;
+  ~CommonViewPattern() override = default;
+  bool IsAtomicNode() const override { return false; }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return AceType::MakeRefPtr<CommonViewLayoutAlgorithm>();
+  }
 };
 
 } // namespace OHOS::Ace::NG

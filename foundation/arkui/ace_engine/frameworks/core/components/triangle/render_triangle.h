@@ -24,115 +24,91 @@ namespace OHOS::Ace {
 
 class TriangleRotationCalculator {
 public:
-    void SetPointOne(double x, double y)
-    {
-        x1_ = x;
-        y1_ = y;
-    }
+  void SetPointOne(double x, double y) {
+    x1_ = x;
+    y1_ = y;
+  }
 
-    void SetPointTwo(double x, double y)
-    {
-        x2_ = x;
-        y2_ = y;
-    }
+  void SetPointTwo(double x, double y) {
+    x2_ = x;
+    y2_ = y;
+  }
 
-    void SetPointThree(double x, double y)
-    {
-        x3_ = x;
-        y3_ = y;
-    }
+  void SetPointThree(double x, double y) {
+    x3_ = x;
+    y3_ = y;
+  }
 
-    void SetAngle(double value)
-    {
-        angle_ = value;
-    }
+  void SetAngle(double value) { angle_ = value; }
 
-    void SetRadius(double value)
-    {
-        radius_ = value;
-    }
+  void SetRadius(double value) { radius_ = value; }
 
-    bool Calculate(double xOffset, double yOffset);
+  bool Calculate(double xOffset, double yOffset);
 
-    bool IsDown() const;
+  bool IsDown() const;
 
-    const Arc& GetOutArc1()
-    {
-        return outArc1_;
-    }
+  const Arc &GetOutArc1() { return outArc1_; }
 
-    const Arc& GetOutArc2()
-    {
-        return outArc2_;
-    }
+  const Arc &GetOutArc2() { return outArc2_; }
 
-    const Arc& GetOutArc3()
-    {
-        return outArc3_;
-    }
+  const Arc &GetOutArc3() { return outArc3_; }
 
 private:
-    // point one
-    double x1_ = 0.0;
-    double y1_ = 0.0;
-    // point two
-    double x2_ = 0.0;
-    double y2_ = 0.0;
-    // point three
-    double x3_ = 0.0;
-    double y3_ = 0.0;
-    // rotate angle
-    double angle_ = 0.0;
-    // radius value
-    double radius_ = 0.0;
-    // out arc 1
-    Arc outArc1_;
-    // out arc 2
-    Arc outArc2_;
-    // out arc 3
-    Arc outArc3_;
+  // point one
+  double x1_ = 0.0;
+  double y1_ = 0.0;
+  // point two
+  double x2_ = 0.0;
+  double y2_ = 0.0;
+  // point three
+  double x3_ = 0.0;
+  double y3_ = 0.0;
+  // rotate angle
+  double angle_ = 0.0;
+  // radius value
+  double radius_ = 0.0;
+  // out arc 1
+  Arc outArc1_;
+  // out arc 2
+  Arc outArc2_;
+  // out arc 3
+  Arc outArc3_;
 };
 
 class RenderTriangle : public RenderNode {
-    DECLARE_ACE_TYPE(RenderTriangle, RenderNode);
+  DECLARE_ACE_TYPE(RenderTriangle, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 
-    const std::function<void(bool)>& GetOnClick() const
-    {
-        return onClick_;
-    }
-    void SetOnClick(const std::function<void(bool)>& value)
-    {
-        onClick_ = value;
-    }
+  const std::function<void(bool)> &GetOnClick() const { return onClick_; }
+  void SetOnClick(const std::function<void(bool)> &value) { onClick_ = value; }
 
-    void UpdateAngle(double value)
-    {
-        data_.SetAngle(value);
-        MarkNeedRender();
-    }
+  void UpdateAngle(double value) {
+    data_.SetAngle(value);
+    MarkNeedRender();
+  }
 
-    void OnTouchTestHit(const Offset&, const TouchRestrict&, TouchTestResult& result) override;
+  void OnTouchTestHit(const Offset &, const TouchRestrict &,
+                      TouchTestResult &result) override;
 
 protected:
-    void CalculateTrianglePoints();
-    void HandleClick();
+  void CalculateTrianglePoints();
+  void HandleClick();
 
-    Dimension width_;
-    Dimension height_;
-    Dimension padding_;
-    Color color_;
+  Dimension width_;
+  Dimension height_;
+  Dimension padding_;
+  Color color_;
 
-    TriangleRotationCalculator data_;
+  TriangleRotationCalculator data_;
 
 private:
-    RefPtr<ClickRecognizer> click_;
-    std::function<void(bool)> onClick_;
+  RefPtr<ClickRecognizer> click_;
+  std::function<void(bool)> onClick_;
 };
 
 } // namespace OHOS::Ace

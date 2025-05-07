@@ -30,19 +30,18 @@ namespace Rosen {
 namespace Drawing {
 class MatrixTest {
 public:
-    using TestFunc = std::function<void(Canvas&, uint32_t, uint32_t)>;
-    inline static MatrixTest& GetInstance()
-    {
-        static MatrixTest matrixTestCase;
-        return matrixTestCase;
-    }
+  using TestFunc = std::function<void(Canvas &, uint32_t, uint32_t)>;
+  inline static MatrixTest &GetInstance() {
+    static MatrixTest matrixTestCase;
+    return matrixTestCase;
+  }
 
-    static void TestMatrix(Canvas& canvas, uint32_t width, uint32_t height);
-    std::vector<TestFunc> MatrixTestCase();
+  static void TestMatrix(Canvas &canvas, uint32_t width, uint32_t height);
+  std::vector<TestFunc> MatrixTestCase();
 
 private:
-    MatrixTest() = default;
-    virtual ~MatrixTest() = default;
+  MatrixTest() = default;
+  virtual ~MatrixTest() = default;
 };
 } // namespace Drawing
 } // namespace Rosen

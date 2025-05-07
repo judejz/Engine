@@ -24,23 +24,26 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-class NetFactoryResetCallbackStub : public IRemoteStub<INetFactoryResetCallback> {
+class NetFactoryResetCallbackStub
+    : public IRemoteStub<INetFactoryResetCallback> {
 public:
-    NetFactoryResetCallbackStub();
-    virtual ~NetFactoryResetCallbackStub();
+  NetFactoryResetCallbackStub();
+  virtual ~NetFactoryResetCallbackStub();
 
-    int32_t OnRemoteRequest(
-        uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+  int32_t OnRemoteRequest(uint32_t code, MessageParcel &data,
+                          MessageParcel &reply, MessageOption &option) override;
 
-    int32_t OnNetFactoryReset() override;
-private:
-    using NetFactoryResetCallbackFunc = int32_t (NetFactoryResetCallbackStub::*)(MessageParcel &, MessageParcel &);
+  int32_t OnNetFactoryReset() override;
 
 private:
-    int32_t OnFactoryReset(MessageParcel &data, MessageParcel &reply);
+  using NetFactoryResetCallbackFunc = int32_t (NetFactoryResetCallbackStub::*)(
+      MessageParcel &, MessageParcel &);
 
 private:
-    std::map<uint32_t, NetFactoryResetCallbackFunc> memberFuncMap_;
+  int32_t OnFactoryReset(MessageParcel &data, MessageParcel &reply);
+
+private:
+  std::map<uint32_t, NetFactoryResetCallbackFunc> memberFuncMap_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

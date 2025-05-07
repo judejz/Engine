@@ -24,10 +24,10 @@ namespace OHOS::Ace {
 
 class CapabilityRegistry {
 public:
-    CapabilityRegistry() = delete;
-    ~CapabilityRegistry() = delete;
+  CapabilityRegistry() = delete;
+  ~CapabilityRegistry() = delete;
 
-    static void Register();
+  static void Register();
 };
 
 } // namespace OHOS::Ace

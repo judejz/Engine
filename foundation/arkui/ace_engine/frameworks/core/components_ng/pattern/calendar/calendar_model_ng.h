@@ -24,44 +24,49 @@
 
 namespace OHOS::Ace::NG {
 struct CalendarData {
-    CalendarDay date;
-    ObtainedMonth currentData;
-    ObtainedMonth preData;
-    ObtainedMonth nextData;
-    RefPtr<CalendarControllerNg> controller = nullptr;
+  CalendarDay date;
+  ObtainedMonth currentData;
+  ObtainedMonth preData;
+  ObtainedMonth nextData;
+  RefPtr<CalendarControllerNg> controller = nullptr;
 };
 
-class ACE_EXPORT CalendarModelNG: public OHOS::Ace::CalendarModel {
+class ACE_EXPORT CalendarModelNG : public OHOS::Ace::CalendarModel {
 public:
-    void Create(const CalendarModelData& calendarModelData) override;
-    void SetOffDays(const std::string& offDays) override;
-    void SetShowHoliday(const bool showHoliday) override;
-    void SetShowLunar(const bool showLunar) override;
-    void SetStartOfWeek(const int32_t startOfWeek) override;
-    void SetNeedSlide(const bool needSlide) override;
-    void SetSelectedChangeEvent(std::function<void(const std::string&)>&& selectedChangeEvent) override;
-    void SetOnRequestDataEvent(std::function<void(const std::string&)>&& requestData) override;
-    void SetDirection(const int32_t dir) override;
-    void SetCurrentDayStyle(const CurrentDayStyleData& currentDayStyleData,
-        const CurrentDayStyleData& CurrentDayStyleDataImpl) override;
-    void SetNonCurrentDayStyle(const NonCurrentDayStyleData& nonCurrentDayStyleData) override;
-    void SetTodayStyle(const TodayStyleData& style) override;
-    void SetWeekStyle(const WeekStyleData& style) override;
-    void SetWorkStateStyle(const WorkStateStyleData& style) override;
+  void Create(const CalendarModelData &calendarModelData) override;
+  void SetOffDays(const std::string &offDays) override;
+  void SetShowHoliday(const bool showHoliday) override;
+  void SetShowLunar(const bool showLunar) override;
+  void SetStartOfWeek(const int32_t startOfWeek) override;
+  void SetNeedSlide(const bool needSlide) override;
+  void SetSelectedChangeEvent(
+      std::function<void(const std::string &)> &&selectedChangeEvent) override;
+  void SetOnRequestDataEvent(
+      std::function<void(const std::string &)> &&requestData) override;
+  void SetDirection(const int32_t dir) override;
+  void SetCurrentDayStyle(
+      const CurrentDayStyleData &currentDayStyleData,
+      const CurrentDayStyleData &CurrentDayStyleDataImpl) override;
+  void SetNonCurrentDayStyle(
+      const NonCurrentDayStyleData &nonCurrentDayStyleData) override;
+  void SetTodayStyle(const TodayStyleData &style) override;
+  void SetWeekStyle(const WeekStyleData &style) override;
+  void SetWorkStateStyle(const WorkStateStyleData &style) override;
 
-    static void SetCurrentData(const ObtainedMonth& currentData);
-    static void SetPreData(const ObtainedMonth& preData);
-    static void SetNextData(const ObtainedMonth& nextData);
-    static void SetCalendarDay(const CalendarDay& calendarDay);
+  static void SetCurrentData(const ObtainedMonth &currentData);
+  static void SetPreData(const ObtainedMonth &preData);
+  static void SetNextData(const ObtainedMonth &nextData);
+  static void SetCalendarDay(const CalendarDay &calendarDay);
 
 private:
-    static void Create(const CalendarData& calendarData);
-    static RefPtr<FrameNode> Create();
-    static void SetCurrentDayStyle(const CurrentDayStyle& currentDayStyle);
-    static void SetNonCurrentDayStyle(const NonCurrentDayStyle& nonCurrentDayStyle);
-    static void SetTodayStyle(const TodayStyle& todayStyle);
-    static void SetWeekStyle(const WeekStyle& weekStyle);
-    static void SetWorkStateStyle(const WorkStateStyle& workStateStyle);
+  static void Create(const CalendarData &calendarData);
+  static RefPtr<FrameNode> Create();
+  static void SetCurrentDayStyle(const CurrentDayStyle &currentDayStyle);
+  static void
+  SetNonCurrentDayStyle(const NonCurrentDayStyle &nonCurrentDayStyle);
+  static void SetTodayStyle(const TodayStyle &todayStyle);
+  static void SetWeekStyle(const WeekStyle &weekStyle);
+  static void SetWorkStateStyle(const WorkStateStyle &workStateStyle);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CALENDAR_CALENDAR_MODEL_NG_H

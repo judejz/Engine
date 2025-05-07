@@ -22,103 +22,117 @@
 #include "core/components_v2/inspector/utils.h"
 namespace OHOS::Ace::V2 {
 namespace {
-const std::unordered_map<std::string, std::function<std::string(const MarqueeComposedElement&)>> CREATE_JSON_MAP {
-    { "src", [](const MarqueeComposedElement& inspector) { return inspector.GetValue(); } },
-    { "step", [](const MarqueeComposedElement& inspector) { return inspector.GetStep(); } },
-    { "loop", [](const MarqueeComposedElement& inspector) { return inspector.GetLoop(); } },
-    { "start", [](const MarqueeComposedElement& inspector) { return inspector.GetStart(); } },
-    { "fromStart", [](const MarqueeComposedElement& inspector) { return inspector.GetFromStart(); } },
-    { "fontSize", [](const MarqueeComposedElement& inspector) { return inspector.GetFontSize(); } },
-    { "fontColor", [](const MarqueeComposedElement& inspector) { return inspector.GetFontColor(); } },
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const MarqueeComposedElement &)>>
+    CREATE_JSON_MAP{
+        {"src",
+         [](const MarqueeComposedElement &inspector) {
+           return inspector.GetValue();
+         }},
+        {"step",
+         [](const MarqueeComposedElement &inspector) {
+           return inspector.GetStep();
+         }},
+        {"loop",
+         [](const MarqueeComposedElement &inspector) {
+           return inspector.GetLoop();
+         }},
+        {"start",
+         [](const MarqueeComposedElement &inspector) {
+           return inspector.GetStart();
+         }},
+        {"fromStart",
+         [](const MarqueeComposedElement &inspector) {
+           return inspector.GetFromStart();
+         }},
+        {"fontSize",
+         [](const MarqueeComposedElement &inspector) {
+           return inspector.GetFontSize();
+         }},
+        {"fontColor",
+         [](const MarqueeComposedElement &inspector) {
+           return inspector.GetFontColor();
+         }},
+    };
 } // namespace
 
-void MarqueeComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(std::string("src: ").append(GetValue()));
-    DumpLog::GetInstance().AddDesc(std::string("step: ").append(GetStep()));
-    DumpLog::GetInstance().AddDesc(std::string("loop: ").append(GetLoop()));
-    DumpLog::GetInstance().AddDesc(std::string("start: ").append(GetStart()));
-    DumpLog::GetInstance().AddDesc(std::string("fromStart ").append(GetFromStart()));
+void MarqueeComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(std::string("src: ").append(GetValue()));
+  DumpLog::GetInstance().AddDesc(std::string("step: ").append(GetStep()));
+  DumpLog::GetInstance().AddDesc(std::string("loop: ").append(GetLoop()));
+  DumpLog::GetInstance().AddDesc(std::string("start: ").append(GetStart()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("fromStart ").append(GetFromStart()));
 }
 
-std::unique_ptr<JsonValue> MarqueeComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    return resultJson;
+std::unique_ptr<JsonValue> MarqueeComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
 }
 
-std::string MarqueeComposedElement::GetValue() const
-{
-    auto render = GetRenderMarquee();
-    if (!render) {
-        return "";
-    }
-    return render->GetValue();
+std::string MarqueeComposedElement::GetValue() const {
+  auto render = GetRenderMarquee();
+  if (!render) {
+    return "";
+  }
+  return render->GetValue();
 }
 
-std::string MarqueeComposedElement::GetStep() const
-{
-    auto render = GetRenderMarquee();
-    if (!render) {
-        return "6";
-    }
-    return StringUtils::DoubleToString(render->GetStep());
+std::string MarqueeComposedElement::GetStep() const {
+  auto render = GetRenderMarquee();
+  if (!render) {
+    return "6";
+  }
+  return StringUtils::DoubleToString(render->GetStep());
 }
-std::string MarqueeComposedElement::GetLoop() const
-{
-    auto render = GetRenderMarquee();
-    if (!render) {
-        return "-1";
-    }
-    return std::to_string(render->GetLoop());
+std::string MarqueeComposedElement::GetLoop() const {
+  auto render = GetRenderMarquee();
+  if (!render) {
+    return "-1";
+  }
+  return std::to_string(render->GetLoop());
 }
 
-std::string MarqueeComposedElement::GetStart() const
-{
-    auto render = GetRenderMarquee();
-    if (!render) {
-        return "";
-    }
-    return ConvertBoolToString(render->GetStart());
+std::string MarqueeComposedElement::GetStart() const {
+  auto render = GetRenderMarquee();
+  if (!render) {
+    return "";
+  }
+  return ConvertBoolToString(render->GetStart());
 }
 
-std::string MarqueeComposedElement::GetFromStart() const
-{
-    auto render = GetRenderMarquee();
-    if (!render) {
-        return "true";
-    }
-    return ConvertBoolToString(render->GetFromStart());
+std::string MarqueeComposedElement::GetFromStart() const {
+  auto render = GetRenderMarquee();
+  if (!render) {
+    return "true";
+  }
+  return ConvertBoolToString(render->GetFromStart());
 }
 
-std::string MarqueeComposedElement::GetFontSize() const
-{
-    auto render = GetRenderMarquee();
-    auto fontSize = render ? render->GetTextStyle().GetFontSize() : Dimension();
-    return fontSize.ToString();
+std::string MarqueeComposedElement::GetFontSize() const {
+  auto render = GetRenderMarquee();
+  auto fontSize = render ? render->GetTextStyle().GetFontSize() : Dimension();
+  return fontSize.ToString();
 }
 
-std::string MarqueeComposedElement::GetFontColor() const
-{
-    auto render = GetRenderMarquee();
-    if (!render) {
-        return "";
-    }
-    auto fontColor = render->GetTextStyle().GetTextColor();
-    return fontColor.ColorToString();
+std::string MarqueeComposedElement::GetFontColor() const {
+  auto render = GetRenderMarquee();
+  if (!render) {
+    return "";
+  }
+  auto fontColor = render->GetTextStyle().GetTextColor();
+  return fontColor.ColorToString();
 }
 
-RefPtr<RenderMarquee> MarqueeComposedElement::GetRenderMarquee() const
-{
-    auto node = GetInspectorNode(MarqueeElement::TypeId());
-    if (node) {
-        return AceType::DynamicCast<RenderMarquee>(node);
-    }
-    return nullptr;
+RefPtr<RenderMarquee> MarqueeComposedElement::GetRenderMarquee() const {
+  auto node = GetInspectorNode(MarqueeElement::TypeId());
+  if (node) {
+    return AceType::DynamicCast<RenderMarquee>(node);
+  }
+  return nullptr;
 }
 } // namespace OHOS::Ace::V2

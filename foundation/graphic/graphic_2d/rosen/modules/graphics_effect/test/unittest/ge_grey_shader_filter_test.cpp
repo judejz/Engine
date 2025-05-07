@@ -28,32 +28,32 @@ namespace Rosen {
 
 class GEGreyShaderFilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    std::shared_ptr<Drawing::Image> MakeImage(Drawing::Canvas& canvas);
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+  std::shared_ptr<Drawing::Image> MakeImage(Drawing::Canvas &canvas);
 
-    static inline Drawing::Canvas canvas_;
-    std::shared_ptr<Drawing::Image> image_ { nullptr };
+  static inline Drawing::Canvas canvas_;
+  std::shared_ptr<Drawing::Image> image_{nullptr};
 
-    // 1.0f, 1.0f, 2.0f, 2.0f is left top right bottom
-    Drawing::Rect src_ { 1.0f, 1.0f, 2.0f, 2.0f };
-    Drawing::Rect dst_ { 1.0f, 1.0f, 2.0f, 2.0f };
+  // 1.0f, 1.0f, 2.0f, 2.0f is left top right bottom
+  Drawing::Rect src_{1.0f, 1.0f, 2.0f, 2.0f};
+  Drawing::Rect dst_{1.0f, 1.0f, 2.0f, 2.0f};
 };
 
 void GEGreyShaderFilterTest::SetUpTestCase(void) {}
 void GEGreyShaderFilterTest::TearDownTestCase(void) {}
 
-void GEGreyShaderFilterTest::SetUp()
-{
-    canvas_.Restore();
+void GEGreyShaderFilterTest::SetUp() {
+  canvas_.Restore();
 
-    Drawing::Bitmap bmp;
-    Drawing::BitmapFormat format { Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL };
-    bmp.Build(50, 50, format); // 50, 50  bitmap size
-    bmp.ClearWithColor(Drawing::Color::COLOR_BLUE);
-    image_ = bmp.MakeImage();
+  Drawing::Bitmap bmp;
+  Drawing::BitmapFormat format{Drawing::COLORTYPE_RGBA_8888,
+                               Drawing::ALPHATYPE_PREMUL};
+  bmp.Build(50, 50, format); // 50, 50  bitmap size
+  bmp.ClearWithColor(Drawing::Color::COLOR_BLUE);
+  image_ = bmp.MakeImage();
 }
 
 void GEGreyShaderFilterTest::TearDown() {}
@@ -63,17 +63,17 @@ void GEGreyShaderFilterTest::TearDown() {}
  * @tc.desc: Verify the DrawImageEffect: image is nullptr
  * @tc.type: FUNC
  */
-HWTEST_F(GEGreyShaderFilterTest, ProcessImage002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GEGreyShaderFilterTest ProcessImage002 start";
+HWTEST_F(GEGreyShaderFilterTest, ProcessImage002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GEGreyShaderFilterTest ProcessImage002 start";
 
-    // 0.0, 0.0   invalid Grey blur params
-    Drawing::GEGreyShaderFilterParams geGreyShaderFilterParams { 0.0, 0.0 };
-    std::unique_ptr<GEGreyShaderFilter> geGreyShaderFilter =
-        std::make_unique<GEGreyShaderFilter>(geGreyShaderFilterParams);
-    EXPECT_EQ(geGreyShaderFilter->ProcessImage(canvas_, nullptr, src_, dst_), nullptr);
+  // 0.0, 0.0   invalid Grey blur params
+  Drawing::GEGreyShaderFilterParams geGreyShaderFilterParams{0.0, 0.0};
+  std::unique_ptr<GEGreyShaderFilter> geGreyShaderFilter =
+      std::make_unique<GEGreyShaderFilter>(geGreyShaderFilterParams);
+  EXPECT_EQ(geGreyShaderFilter->ProcessImage(canvas_, nullptr, src_, dst_),
+            nullptr);
 
-    GTEST_LOG_(INFO) << "GEGreyShaderFilterTest ProcessImage002 end";
+  GTEST_LOG_(INFO) << "GEGreyShaderFilterTest ProcessImage002 end";
 }
 
 /**
@@ -81,17 +81,17 @@ HWTEST_F(GEGreyShaderFilterTest, ProcessImage002, TestSize.Level1)
  * @tc.desc: Verify the DrawImageEffect: filter params is invalid
  * @tc.type: FUNC
  */
-HWTEST_F(GEGreyShaderFilterTest, ProcessImage003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GEGreyShaderFilterTest ProcessImage003 start";
+HWTEST_F(GEGreyShaderFilterTest, ProcessImage003, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GEGreyShaderFilterTest ProcessImage003 start";
 
-    // -1.0, -1.0   invalid Grey blur params
-    Drawing::GEGreyShaderFilterParams geGreyShaderFilterParams { -1.0, -1.0 };
-    std::unique_ptr<GEGreyShaderFilter> geGreyShaderFilter =
-        std::make_unique<GEGreyShaderFilter>(geGreyShaderFilterParams);
-    EXPECT_EQ(geGreyShaderFilter->ProcessImage(canvas_, image_, src_, dst_), image_);
+  // -1.0, -1.0   invalid Grey blur params
+  Drawing::GEGreyShaderFilterParams geGreyShaderFilterParams{-1.0, -1.0};
+  std::unique_ptr<GEGreyShaderFilter> geGreyShaderFilter =
+      std::make_unique<GEGreyShaderFilter>(geGreyShaderFilterParams);
+  EXPECT_EQ(geGreyShaderFilter->ProcessImage(canvas_, image_, src_, dst_),
+            image_);
 
-    GTEST_LOG_(INFO) << "GEGreyShaderFilterTest ProcessImage003 end";
+  GTEST_LOG_(INFO) << "GEGreyShaderFilterTest ProcessImage003 end";
 }
 
 /**
@@ -99,17 +99,17 @@ HWTEST_F(GEGreyShaderFilterTest, ProcessImage003, TestSize.Level1)
  * @tc.desc: Verify the DrawImageEffect: filter params is invalid
  * @tc.type: FUNC
  */
-HWTEST_F(GEGreyShaderFilterTest, ProcessImage004, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GEGreyShaderFilterTest ProcessImage004 start";
+HWTEST_F(GEGreyShaderFilterTest, ProcessImage004, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GEGreyShaderFilterTest ProcessImage004 start";
 
-    // 128.0, 128.0   invalid Grey blur params
-    Drawing::GEGreyShaderFilterParams geGreyShaderFilterParams { 128.0, 128.0 };
-    std::unique_ptr<GEGreyShaderFilter> geGreyShaderFilter =
-        std::make_unique<GEGreyShaderFilter>(geGreyShaderFilterParams);
-    EXPECT_EQ(geGreyShaderFilter->ProcessImage(canvas_, image_, src_, dst_), image_);
+  // 128.0, 128.0   invalid Grey blur params
+  Drawing::GEGreyShaderFilterParams geGreyShaderFilterParams{128.0, 128.0};
+  std::unique_ptr<GEGreyShaderFilter> geGreyShaderFilter =
+      std::make_unique<GEGreyShaderFilter>(geGreyShaderFilterParams);
+  EXPECT_EQ(geGreyShaderFilter->ProcessImage(canvas_, image_, src_, dst_),
+            image_);
 
-    GTEST_LOG_(INFO) << "GEGreyShaderFilterTest ProcessImage004 end";
+  GTEST_LOG_(INFO) << "GEGreyShaderFilterTest ProcessImage004 end";
 }
 
 } // namespace Rosen

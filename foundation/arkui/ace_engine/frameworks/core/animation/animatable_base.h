@@ -24,138 +24,130 @@
 namespace OHOS::Ace {
 
 // base class for animatable object
-template<class T>
-class AnimatableBase : public T {
+template <class T> class AnimatableBase : public T {
 public:
-    using RenderNodeAnimationCallback = std::function<void()>;
+  using RenderNodeAnimationCallback = std::function<void()>;
 
-    AnimatableBase() = default;
-    virtual ~AnimatableBase() = default;
-    virtual void MoveTo(const T& endValue) = 0;
+  AnimatableBase() = default;
+  virtual ~AnimatableBase() = default;
+  virtual void MoveTo(const T &endValue) = 0;
 
-    void AnimateTo(const T& beginValue, const T& endValue)
-    {
-        if (endValue == endValue_) {
-            return;
-        }
-        endValue_ = endValue;
-        if (!animationOption_.IsValid()) {
-            MoveTo(endValue);
-            return;
-        }
-        ResetController();
-        if (!animationController_) {
-            animationController_ = CREATE_ANIMATOR(context_);
-        }
-        // create animation
-        const auto& animation = CreateAnimation(beginValue, endValue);
-        if (animation) {
-            animationController_->AddInterpolator(animation);
-        }
-        // apply animation options
-        ApplyAnimationOptions();
+  void AnimateTo(const T &beginValue, const T &endValue) {
+    if (endValue == endValue_) {
+      return;
     }
-
-    void SetEvaluator(const RefPtr<Evaluator<T>>& evaluator)
-    {
-        evaluator_ = evaluator;
+    endValue_ = endValue;
+    if (!animationOption_.IsValid()) {
+      MoveTo(endValue);
+      return;
     }
-
-    void SetContextAndCallback(const WeakPtr<PipelineContext>& context, const RenderNodeAnimationCallback& callback)
-    {
-        context_ = context;
-        animationCallback_ = callback;
+    ResetController();
+    if (!animationController_) {
+      animationController_ = CREATE_ANIMATOR(context_);
     }
-
-    void SetAnimationStopCallback(RenderNodeAnimationCallback&& callback)
-    {
-        stopCallback_ = std::move(callback);
+    // create animation
+    const auto &animation = CreateAnimation(beginValue, endValue);
+    if (animation) {
+      animationController_->AddInterpolator(animation);
     }
+    // apply animation options
+    ApplyAnimationOptions();
+  }
 
-    const AnimationOption& GetAnimationOption() const
-    {
-        return animationOption_;
-    }
+  void SetEvaluator(const RefPtr<Evaluator<T>> &evaluator) {
+    evaluator_ = evaluator;
+  }
 
-    void SetAnimationOption(const AnimationOption& option)
-    {
-        animationOption_ = option;
-    }
+  void SetContextAndCallback(const WeakPtr<PipelineContext> &context,
+                             const RenderNodeAnimationCallback &callback) {
+    context_ = context;
+    animationCallback_ = callback;
+  }
 
-    Animator::Status GetAnimationStatus() const
-    {
-        if (!animationController_) {
-            return Animator::Status::IDLE;
-        }
-        return animationController_->GetStatus();
+  void SetAnimationStopCallback(RenderNodeAnimationCallback &&callback) {
+    stopCallback_ = std::move(callback);
+  }
+
+  const AnimationOption &GetAnimationOption() const { return animationOption_; }
+
+  void SetAnimationOption(const AnimationOption &option) {
+    animationOption_ = option;
+  }
+
+  Animator::Status GetAnimationStatus() const {
+    if (!animationController_) {
+      return Animator::Status::IDLE;
     }
+    return animationController_->GetStatus();
+  }
 
 protected:
-    virtual void OnAnimationCallback(const T& value)
-    {
-        if (animationCallback_) {
-            animationCallback_();
+  virtual void OnAnimationCallback(const T &value) {
+    if (animationCallback_) {
+      animationCallback_();
+    }
+  }
+
+  void ResetController() {
+    if (animationController_) {
+      if (!animationController_->IsStopped()) {
+        animationController_->Stop();
+      }
+      animationController_->ClearInterpolators();
+      animationController_->ClearAllListeners();
+      animationController_.Reset();
+    }
+  }
+
+  RefPtr<Animation<T>> CreateAnimation(const T &begin, const T &end) {
+    RefPtr<CurveAnimation<T>> animation =
+        AceType::MakeRefPtr<CurveAnimation<T>>(begin, end,
+                                               animationOption_.GetCurve());
+    animation->AddListener(std::bind(&AnimatableBase::OnAnimationCallback, this,
+                                     std::placeholders::_1));
+    if (evaluator_) {
+      animation->SetEvaluator(evaluator_);
+    }
+    return animation;
+  }
+
+  void ApplyAnimationOptions() {
+    auto onFinishEvent = animationOption_.GetOnFinishEvent();
+    if (onFinishEvent) {
+      animationController_->AddStopListener([onFinishEvent,
+                                             weakContext = context_] {
+        auto context = weakContext.Upgrade();
+        if (context) {
+          context->PostAsyncEvent(onFinishEvent, "ArkUIAnimationFinishEvent");
+        } else {
+          LOGE("the context is null");
         }
+      });
+    }
+    if (stopCallback_) {
+      animationController_->AddStopListener(stopCallback_);
     }
 
-    void ResetController()
-    {
-        if (animationController_) {
-            if (!animationController_->IsStopped()) {
-                animationController_->Stop();
-            }
-            animationController_->ClearInterpolators();
-            animationController_->ClearAllListeners();
-            animationController_.Reset();
-        }
-    }
-
-    RefPtr<Animation<T>> CreateAnimation(const T& begin, const T& end)
-    {
-        RefPtr<CurveAnimation<T>> animation =
-            AceType::MakeRefPtr<CurveAnimation<T>>(begin, end, animationOption_.GetCurve());
-        animation->AddListener(std::bind(&AnimatableBase::OnAnimationCallback, this, std::placeholders::_1));
-        if (evaluator_) {
-            animation->SetEvaluator(evaluator_);
-        }
-        return animation;
-    }
-
-    void ApplyAnimationOptions()
-    {
-        auto onFinishEvent = animationOption_.GetOnFinishEvent();
-        if (onFinishEvent) {
-            animationController_->AddStopListener([onFinishEvent, weakContext = context_] {
-                auto context = weakContext.Upgrade();
-                if (context) {
-                    context->PostAsyncEvent(onFinishEvent, "ArkUIAnimationFinishEvent");
-                } else {
-                    LOGE("the context is null");
-                }
-            });
-        }
-        if (stopCallback_) {
-            animationController_->AddStopListener(stopCallback_);
-        }
-
-        animationController_->SetDuration(animationOption_.GetDuration());
-        animationController_->SetStartDelay(animationOption_.GetDelay());
-        animationController_->SetIteration(animationOption_.GetIteration());
-        animationController_->SetTempo(animationOption_.GetTempo());
-        animationController_->SetAnimationDirection(animationOption_.GetAnimationDirection());
-        animationController_->SetFillMode(FillMode::FORWARDS);
-        animationController_->SetAllowRunningAsynchronously(animationOption_.GetAllowRunningAsynchronously());
-        animationController_->Play();
-    }
+    animationController_->SetDuration(animationOption_.GetDuration());
+    animationController_->SetStartDelay(animationOption_.GetDelay());
+    animationController_->SetIteration(animationOption_.GetIteration());
+    animationController_->SetTempo(animationOption_.GetTempo());
+    animationController_->SetAnimationDirection(
+        animationOption_.GetAnimationDirection());
+    animationController_->SetFillMode(FillMode::FORWARDS);
+    animationController_->SetAllowRunningAsynchronously(
+        animationOption_.GetAllowRunningAsynchronously());
+    animationController_->Play();
+  }
 
 protected:
-    AnimationOption animationOption_;
-    RefPtr<Animator> animationController_;
-    WeakPtr<PipelineContext> context_;
-    RenderNodeAnimationCallback animationCallback_;
-    RenderNodeAnimationCallback stopCallback_;
-    RefPtr<Evaluator<T>> evaluator_;
-    T endValue_ {};
+  AnimationOption animationOption_;
+  RefPtr<Animator> animationController_;
+  WeakPtr<PipelineContext> context_;
+  RenderNodeAnimationCallback animationCallback_;
+  RenderNodeAnimationCallback stopCallback_;
+  RefPtr<Evaluator<T>> evaluator_;
+  T endValue_{};
 };
 
 } // namespace OHOS::Ace

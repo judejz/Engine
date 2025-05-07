@@ -23,8 +23,8 @@
 
 #define private public
 #define protected public
-#include "test/mock/core/common/mock_theme_manager.h"
 #include "test/mock/core/common/mock_theme_default.h"
+#include "test/mock/core/common/mock_theme_manager.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 #include "base/geometry/dimension.h"
@@ -63,8 +63,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
-} // namespace OHOS::Ace
+namespace OHOS::Ace {} // namespace OHOS::Ace
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -83,579 +82,649 @@ const int32_t MINUTE_PICKED = 9;
 
 class TimePickerOrderTestNg : public testing::Test {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
-    void SetUp() override;
-    void TearDown() override;
-    void CreateTimePickerColumnNode();
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+  void SetUp() override;
+  void TearDown() override;
+  void CreateTimePickerColumnNode();
 
-    RefPtr<FrameNode> columnNode_;
-    RefPtr<TimePickerColumnPattern> columnPattern_;
+  RefPtr<FrameNode> columnNode_;
+  RefPtr<TimePickerColumnPattern> columnPattern_;
 };
 
 class TestNode : public UINode {
-    DECLARE_ACE_TYPE(TestNode, UINode);
+  DECLARE_ACE_TYPE(TestNode, UINode);
 
 public:
-    static RefPtr<TestNode> CreateTestNode(int32_t nodeId)
-    {
-        auto spanNode = MakeRefPtr<TestNode>(nodeId);
-        return spanNode;
-    }
+  static RefPtr<TestNode> CreateTestNode(int32_t nodeId) {
+    auto spanNode = MakeRefPtr<TestNode>(nodeId);
+    return spanNode;
+  }
 
-    bool IsAtomicNode() const override
-    {
-        return true;
-    }
+  bool IsAtomicNode() const override { return true; }
 
-    explicit TestNode(int32_t nodeId) : UINode("TestNode", nodeId) {}
-    ~TestNode() override = default;
+  explicit TestNode(int32_t nodeId) : UINode("TestNode", nodeId) {}
+  ~TestNode() override = default;
 };
 
-void TimePickerOrderTestNg::SetUpTestSuite()
-{
-    MockPipelineContext::SetUp();
+void TimePickerOrderTestNg::SetUpTestSuite() { MockPipelineContext::SetUp(); }
+
+void TimePickerOrderTestNg::TearDownTestSuite() {
+  MockPipelineContext::TearDown();
 }
 
-void TimePickerOrderTestNg::TearDownTestSuite()
-{
-    MockPipelineContext::TearDown();
+void TimePickerOrderTestNg::SetUp() {
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  EXPECT_CALL(*themeManager, GetTheme(_))
+      .WillRepeatedly([](ThemeType type) -> RefPtr<Theme> {
+        if (type == IconTheme::TypeId()) {
+          return AceType::MakeRefPtr<IconTheme>();
+        } else if (type == DialogTheme::TypeId()) {
+          return AceType::MakeRefPtr<DialogTheme>();
+        } else if (type == PickerTheme::TypeId()) {
+          return MockThemeDefault::GetPickerTheme();
+        } else {
+          return nullptr;
+        }
+      });
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
 }
 
-void TimePickerOrderTestNg::SetUp()
-{
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    EXPECT_CALL(*themeManager, GetTheme(_))
-        .WillRepeatedly([](ThemeType type) -> RefPtr<Theme> {
-            if (type == IconTheme::TypeId()) {
-                return AceType::MakeRefPtr<IconTheme>();
-            } else if (type == DialogTheme::TypeId()) {
-                return AceType::MakeRefPtr<DialogTheme>();
-            } else if (type == PickerTheme::TypeId()) {
-                return MockThemeDefault::GetPickerTheme();
-            } else {
-                return nullptr;
-            }
-        });
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-}
-
-void TimePickerOrderTestNg::TearDown()
-{
-    MockPipelineContext::GetCurrent()->themeManager_ = nullptr;
-    ViewStackProcessor::GetInstance()->ClearStack();
+void TimePickerOrderTestNg::TearDown() {
+  MockPipelineContext::GetCurrent()->themeManager_ = nullptr;
+  ViewStackProcessor::GetInstance()->ClearStack();
 }
 
 /**
  * @tc.name: TimePickerOrder001
- * @tc.desc: Test the node sequence when system language is zh and time is not MilitaryTime.
+ * @tc.desc: Test the node sequence when system language is zh and time is not
+ * MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder001, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to zh and create timepicker.
-     */
-    const std::string language = "zh";
-    const std::string countryOrRegion = "CN";
-    const std::string script = "Hans";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: amPmNode is the first, and minuteNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder001, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to zh and create timepicker.
+   */
+  const std::string language = "zh";
+  const std::string countryOrRegion = "CN";
+  const std::string script = "Hans";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: amPmNode is the first, and minuteNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
-    amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
+  amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
 
-    auto amPmTextNode = AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(amPmTextNode, nullptr);
-    auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
-    auto amPmTextLayoutProperty = amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
+  auto amPmTextNode =
+      AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(amPmTextNode, nullptr);
+  auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
+  auto amPmTextLayoutProperty =
+      amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto hourTextNode = AceType::DynamicCast<FrameNode>(
+      hourColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 }
 
 /**
  * @tc.name: TimePickerOrder002
- * @tc.desc: Test the node sequence when system language is en and time is not MilitaryTime.
+ * @tc.desc: Test the node sequence when system language is en and time is not
+ * MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder002, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to en and create timepicker.
-     */
-    const std::string language = "en";
-    const std::string countryOrRegion = "US";
-    const std::string script = "Latn";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: Hour is the first, and amPmNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder002, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to en and create timepicker.
+   */
+  const std::string language = "en";
+  const std::string countryOrRegion = "US";
+  const std::string script = "Latn";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: Hour is the first, and amPmNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
-    amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
+  amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
 
-    auto amPmTextNode = AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(amPmTextNode, nullptr);
-    auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
-    auto amPmTextLayoutProperty = amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto amPmTextNode = AceType::DynamicCast<FrameNode>(
+      amPmColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(amPmTextNode, nullptr);
+  auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
+  auto amPmTextLayoutProperty =
+      amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "PM");
+  auto hourTextNode =
+      AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "PM");
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), "08:00:00");
 }
 
 /**
  * @tc.name: TimePickerOrder003
- * @tc.desc: Test the node sequence when system language is ur and time is not MilitaryTime.
+ * @tc.desc: Test the node sequence when system language is ur and time is not
+ * MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder003, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to ur and create timepicker.
-     */
-    const std::string language = "ur";
-    const std::string countryOrRegion = "";
-    const std::string script = "";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: amPmNode is the first, and minuteNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder003, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to ur and create timepicker.
+   */
+  const std::string language = "ur";
+  const std::string countryOrRegion = "";
+  const std::string script = "";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: amPmNode is the first, and minuteNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
-    amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
+  amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
 
-    auto amPmTextNode = AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(amPmTextNode, nullptr);
-    auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
-    auto amPmTextLayoutProperty = amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
+  auto amPmTextNode =
+      AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(amPmTextNode, nullptr);
+  auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
+  auto amPmTextLayoutProperty =
+      amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto hourTextNode = AceType::DynamicCast<FrameNode>(
+      hourColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 }
 
 /**
  * @tc.name: TimePickerOrder004
- * @tc.desc: Test the node sequence when system language is bo and time is not MilitaryTime.
+ * @tc.desc: Test the node sequence when system language is bo and time is not
+ * MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder004, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to bo and create timepicker.
-     */
-    const std::string language = "bo";
-    const std::string countryOrRegion = "";
-    const std::string script = "";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: amPmNode is the first, and minuteNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder004, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to bo and create timepicker.
+   */
+  const std::string language = "bo";
+  const std::string countryOrRegion = "";
+  const std::string script = "";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: amPmNode is the first, and minuteNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
-    amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
+  amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
 
-    auto amPmTextNode = AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(amPmTextNode, nullptr);
-    auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
-    auto amPmTextLayoutProperty = amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
+  auto amPmTextNode =
+      AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(amPmTextNode, nullptr);
+  auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
+  auto amPmTextLayoutProperty =
+      amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto hourTextNode = AceType::DynamicCast<FrameNode>(
+      hourColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 }
 
 /**
  * @tc.name: TimePickerOrder005
- * @tc.desc: Test the node sequence when system language is fa and time is not MilitaryTime.
+ * @tc.desc: Test the node sequence when system language is fa and time is not
+ * MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder005, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to fa and create timepicker.
-     */
-    const std::string language = "fa";
-    const std::string countryOrRegion = "";
-    const std::string script = "";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: Hour is the first, and amPmNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder005, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to fa and create timepicker.
+   */
+  const std::string language = "fa";
+  const std::string countryOrRegion = "";
+  const std::string script = "";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: Hour is the first, and amPmNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
-    amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
+  amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
 
-    auto amPmTextNode = AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(amPmTextNode, nullptr);
-    auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
-    auto amPmTextLayoutProperty = amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto amPmTextNode = AceType::DynamicCast<FrameNode>(
+      amPmColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(amPmTextNode, nullptr);
+  auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
+  auto amPmTextLayoutProperty =
+      amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "PM");
+  auto hourTextNode =
+      AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "PM");
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), "08:00:00");
 }
 
 /**
  * @tc.name: TimePickerOrder006
- * @tc.desc: Test the node sequence when system language is iw and time is not MilitaryTime.
+ * @tc.desc: Test the node sequence when system language is iw and time is not
+ * MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder006, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to iw and create timepicker.
-     */
-    const std::string language = "iw";
-    const std::string countryOrRegion = "";
-    const std::string script = "";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: Hour is the first, and amPmNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder006, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to iw and create timepicker.
+   */
+  const std::string language = "iw";
+  const std::string countryOrRegion = "";
+  const std::string script = "";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: Hour is the first, and amPmNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
-    amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
+  amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
 
-    auto amPmTextNode = AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(amPmTextNode, nullptr);
-    auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
-    auto amPmTextLayoutProperty = amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto amPmTextNode = AceType::DynamicCast<FrameNode>(
+      amPmColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(amPmTextNode, nullptr);
+  auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
+  auto amPmTextLayoutProperty =
+      amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "PM");
+  auto hourTextNode =
+      AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "PM");
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), "08:00:00");
 }
 
 /**
  * @tc.name: TimePickerOrder007
- * @tc.desc: Test the node sequence when system language is he and time is not MilitaryTime.
+ * @tc.desc: Test the node sequence when system language is he and time is not
+ * MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder007, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to he and create timepicker.
-     */
-    const std::string language = "he";
-    const std::string countryOrRegion = "";
-    const std::string script = "";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: Hour is the first, and amPmNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder007, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to he and create timepicker.
+   */
+  const std::string language = "he";
+  const std::string countryOrRegion = "";
+  const std::string script = "";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: Hour is the first, and amPmNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
-    amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
+  amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
 
-    auto amPmTextNode = AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(amPmTextNode, nullptr);
-    auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
-    auto amPmTextLayoutProperty = amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto amPmTextNode = AceType::DynamicCast<FrameNode>(
+      amPmColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(amPmTextNode, nullptr);
+  auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
+  auto amPmTextLayoutProperty =
+      amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "PM");
+  auto hourTextNode =
+      AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "PM");
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), "08:00:00");
 }
 
 /**
  * @tc.name: TimePickerOrder008
- * @tc.desc: Test the node sequence when system language is ar and time is not MilitaryTime.
+ * @tc.desc: Test the node sequence when system language is ar and time is not
+ * MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder008, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to he and create timepicker.
-     */
-    const std::string language = "ar";
-    const std::string countryOrRegion = "";
-    const std::string script = "";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: Hour is the first, and amPmNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder008, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to he and create timepicker.
+   */
+  const std::string language = "ar";
+  const std::string countryOrRegion = "";
+  const std::string script = "";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: Hour is the first, and amPmNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
-    amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
+  amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
 
-    auto amPmTextNode = AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(amPmTextNode, nullptr);
-    auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
-    auto amPmTextLayoutProperty = amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto amPmTextNode = AceType::DynamicCast<FrameNode>(
+      amPmColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(amPmTextNode, nullptr);
+  auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
+  auto amPmTextLayoutProperty =
+      amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "PM");
+  auto hourTextNode =
+      AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "PM");
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), "08:00:00");
 }
 
 /**
@@ -663,64 +732,74 @@ HWTEST_F(TimePickerOrderTestNg, TimePickerOrder008, TestSize.Level1)
  * @tc.desc: Test the node sequence when system language is zh and has second.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder009, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to zh and create timepicker.
-     */
-    const std::string language = "zh";
-    const std::string countryOrRegion = "CN";
-    const std::string script = "Hans";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: amPmNode is the first, and secondNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder009, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to zh and create timepicker.
+   */
+  const std::string language = "zh";
+  const std::string countryOrRegion = "CN";
+  const std::string script = "Hans";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: amPmNode is the first, and secondNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto secondColumn = allChildNode["second"].Upgrade();
-    ASSERT_NE(secondColumn, nullptr);
-    auto secondColumnPattern = secondColumn->GetPattern<TimePickerColumnPattern>();
+  auto secondColumn = allChildNode["second"].Upgrade();
+  ASSERT_NE(secondColumn, nullptr);
+  auto secondColumnPattern =
+      secondColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto amPmTextNode = AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(amPmTextNode, nullptr);
-    auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
-    auto amPmTextLayoutProperty = amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
+  auto amPmTextNode =
+      AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(amPmTextNode, nullptr);
+  auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
+  auto amPmTextLayoutProperty =
+      amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 
-    auto secondTextNode = AceType::DynamicCast<FrameNode>(secondColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(secondTextNode, nullptr);
-    auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
-    auto secondTextLayoutProperty = secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto secondTextNode = AceType::DynamicCast<FrameNode>(
+      secondColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(secondTextNode, nullptr);
+  auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
+  auto secondTextLayoutProperty =
+      secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), "08:00:00");
 }
 
 /**
@@ -728,68 +807,78 @@ HWTEST_F(TimePickerOrderTestNg, TimePickerOrder009, TestSize.Level1)
  * @tc.desc: Test the node sequence when system language is en and has second.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder010, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to en and create timepicker.
-     */
-    const std::string language = "en";
-    const std::string countryOrRegion = "US";
-    const std::string script = "Latn";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: Hour is the first, and amPmNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder010, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to en and create timepicker.
+   */
+  const std::string language = "en";
+  const std::string countryOrRegion = "US";
+  const std::string script = "Latn";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: Hour is the first, and amPmNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto secondColumn = allChildNode["second"].Upgrade();
-    ASSERT_NE(secondColumn, nullptr);
-    auto secondColumnPattern = secondColumn->GetPattern<TimePickerColumnPattern>();
-    secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto secondColumn = allChildNode["second"].Upgrade();
+  ASSERT_NE(secondColumn, nullptr);
+  auto secondColumnPattern =
+      secondColumn->GetPattern<TimePickerColumnPattern>();
+  secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
-    amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
+  amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
 
-    auto amPmTextNode = AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(amPmTextNode, nullptr);
-    auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
-    auto amPmTextLayoutProperty = amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto amPmTextNode = AceType::DynamicCast<FrameNode>(
+      amPmColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(amPmTextNode, nullptr);
+  auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
+  auto amPmTextLayoutProperty =
+      amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "08:00:00");
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "PM");
+  auto hourTextNode =
+      AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "PM");
 
-    auto secondTextNode = AceType::DynamicCast<FrameNode>(secondColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(secondTextNode, nullptr);
-    auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
-    auto secondTextLayoutProperty = secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto secondTextNode = AceType::DynamicCast<FrameNode>(
+      secondColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(secondTextNode, nullptr);
+  auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
+  auto secondTextLayoutProperty =
+      secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(secondTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 }
 
 /**
@@ -797,68 +886,78 @@ HWTEST_F(TimePickerOrderTestNg, TimePickerOrder010, TestSize.Level1)
  * @tc.desc: Test the node sequence when system language is ur and has second.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder011, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to ur and create timepicker.
-     */
-    const std::string language = "ur";
-    const std::string countryOrRegion = "";
-    const std::string script = "";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: amPmNode is the first, and secondNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder011, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to ur and create timepicker.
+   */
+  const std::string language = "ur";
+  const std::string countryOrRegion = "";
+  const std::string script = "";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: amPmNode is the first, and secondNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto secondColumn = allChildNode["second"].Upgrade();
-    ASSERT_NE(secondColumn, nullptr);
-    auto secondColumnPattern = secondColumn->GetPattern<TimePickerColumnPattern>();
-    secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto secondColumn = allChildNode["second"].Upgrade();
+  ASSERT_NE(secondColumn, nullptr);
+  auto secondColumnPattern =
+      secondColumn->GetPattern<TimePickerColumnPattern>();
+  secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
-    amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
+  amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
 
-    auto amPmTextNode = AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(amPmTextNode, nullptr);
-    auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
-    auto amPmTextLayoutProperty = amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
+  auto amPmTextNode =
+      AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(amPmTextNode, nullptr);
+  auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
+  auto amPmTextLayoutProperty =
+      amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 
-    auto secondTextNode = AceType::DynamicCast<FrameNode>(secondColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(secondTextNode, nullptr);
-    auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
-    auto secondTextLayoutProperty = secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto secondTextNode = AceType::DynamicCast<FrameNode>(
+      secondColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(secondTextNode, nullptr);
+  auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
+  auto secondTextLayoutProperty =
+      secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), "08:00:00");
 }
 
 /**
@@ -866,68 +965,78 @@ HWTEST_F(TimePickerOrderTestNg, TimePickerOrder011, TestSize.Level1)
  * @tc.desc: Test the node sequence when system language is bo and has second.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder012, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to bo and create timepicker.
-     */
-    const std::string language = "bo";
-    const std::string countryOrRegion = "";
-    const std::string script = "";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: amPmNode is the first, and secondNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder012, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to bo and create timepicker.
+   */
+  const std::string language = "bo";
+  const std::string countryOrRegion = "";
+  const std::string script = "";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: amPmNode is the first, and secondNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto secondColumn = allChildNode["second"].Upgrade();
-    ASSERT_NE(secondColumn, nullptr);
-    auto secondColumnPattern = secondColumn->GetPattern<TimePickerColumnPattern>();
-    secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto secondColumn = allChildNode["second"].Upgrade();
+  ASSERT_NE(secondColumn, nullptr);
+  auto secondColumnPattern =
+      secondColumn->GetPattern<TimePickerColumnPattern>();
+  secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
-    amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
+  amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
 
-    auto amPmTextNode = AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(amPmTextNode, nullptr);
-    auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
-    auto amPmTextLayoutProperty = amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
+  auto amPmTextNode =
+      AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(amPmTextNode, nullptr);
+  auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
+  auto amPmTextLayoutProperty =
+      amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 
-    auto secondTextNode = AceType::DynamicCast<FrameNode>(secondColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(secondTextNode, nullptr);
-    auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
-    auto secondTextLayoutProperty = secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto secondTextNode = AceType::DynamicCast<FrameNode>(
+      secondColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(secondTextNode, nullptr);
+  auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
+  auto secondTextLayoutProperty =
+      secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), "08:00:00");
 }
 
 /**
@@ -935,68 +1044,78 @@ HWTEST_F(TimePickerOrderTestNg, TimePickerOrder012, TestSize.Level1)
  * @tc.desc: Test the node sequence when system language is ar and has second.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder013, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to ar and create timepicker.
-     */
-    const std::string language = "ar";
-    const std::string countryOrRegion = "";
-    const std::string script = "";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: Hour is the first, and amPmNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder013, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to ar and create timepicker.
+   */
+  const std::string language = "ar";
+  const std::string countryOrRegion = "";
+  const std::string script = "";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: Hour is the first, and amPmNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto secondColumn = allChildNode["second"].Upgrade();
-    ASSERT_NE(secondColumn, nullptr);
-    auto secondColumnPattern = secondColumn->GetPattern<TimePickerColumnPattern>();
-    secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto secondColumn = allChildNode["second"].Upgrade();
+  ASSERT_NE(secondColumn, nullptr);
+  auto secondColumnPattern =
+      secondColumn->GetPattern<TimePickerColumnPattern>();
+  secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
-    amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
+  amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
 
-    auto amPmTextNode = AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(amPmTextNode, nullptr);
-    auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
-    auto amPmTextLayoutProperty = amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto amPmTextNode = AceType::DynamicCast<FrameNode>(
+      amPmColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(amPmTextNode, nullptr);
+  auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
+  auto amPmTextLayoutProperty =
+      amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "08:00:00");
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "PM");
+  auto hourTextNode =
+      AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "PM");
 
-    auto secondTextNode = AceType::DynamicCast<FrameNode>(secondColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(secondTextNode, nullptr);
-    auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
-    auto secondTextLayoutProperty = secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto secondTextNode = AceType::DynamicCast<FrameNode>(
+      secondColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(secondTextNode, nullptr);
+  auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
+  auto secondTextLayoutProperty =
+      secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(secondTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 }
 
 /**
@@ -1004,68 +1123,78 @@ HWTEST_F(TimePickerOrderTestNg, TimePickerOrder013, TestSize.Level1)
  * @tc.desc: Test the node sequence when system language is fa and has second.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder014, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. change language to fa and create timepicker.
-     */
-    const std::string language = "fa";
-    const std::string countryOrRegion = "";
-    const std::string script = "";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: Hour is the first, and amPmNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder014, TestSize.Level1) {
+  /**
+   * @tc.step: step1. change language to fa and create timepicker.
+   */
+  const std::string language = "fa";
+  const std::string countryOrRegion = "";
+  const std::string script = "";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: Hour is the first, and amPmNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto secondColumn = allChildNode["second"].Upgrade();
-    ASSERT_NE(secondColumn, nullptr);
-    auto secondColumnPattern = secondColumn->GetPattern<TimePickerColumnPattern>();
-    secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto secondColumn = allChildNode["second"].Upgrade();
+  ASSERT_NE(secondColumn, nullptr);
+  auto secondColumnPattern =
+      secondColumn->GetPattern<TimePickerColumnPattern>();
+  secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
-    amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
+  amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
 
-    auto amPmTextNode = AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(amPmTextNode, nullptr);
-    auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
-    auto amPmTextLayoutProperty = amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto amPmTextNode = AceType::DynamicCast<FrameNode>(
+      amPmColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(amPmTextNode, nullptr);
+  auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
+  auto amPmTextLayoutProperty =
+      amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "08:00:00");
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "PM");
+  auto hourTextNode =
+      AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "PM");
 
-    auto secondTextNode = AceType::DynamicCast<FrameNode>(secondColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(secondTextNode, nullptr);
-    auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
-    auto secondTextLayoutProperty = secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto secondTextNode = AceType::DynamicCast<FrameNode>(
+      secondColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(secondTextNode, nullptr);
+  auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
+  auto secondTextLayoutProperty =
+      secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(secondTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 }
 
 /**
@@ -1073,68 +1202,78 @@ HWTEST_F(TimePickerOrderTestNg, TimePickerOrder014, TestSize.Level1)
  * @tc.desc: Test the node sequence when system language is iw and has second.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder015, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to iw and create timepicker.
-     */
-    const std::string language = "iw";
-    const std::string countryOrRegion = "";
-    const std::string script = "";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: Hour is the first, and amPmNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder015, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to iw and create timepicker.
+   */
+  const std::string language = "iw";
+  const std::string countryOrRegion = "";
+  const std::string script = "";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: Hour is the first, and amPmNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto secondColumn = allChildNode["second"].Upgrade();
-    ASSERT_NE(secondColumn, nullptr);
-    auto secondColumnPattern = secondColumn->GetPattern<TimePickerColumnPattern>();
-    secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto secondColumn = allChildNode["second"].Upgrade();
+  ASSERT_NE(secondColumn, nullptr);
+  auto secondColumnPattern =
+      secondColumn->GetPattern<TimePickerColumnPattern>();
+  secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
-    amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
+  amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
 
-    auto amPmTextNode = AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(amPmTextNode, nullptr);
-    auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
-    auto amPmTextLayoutProperty = amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto amPmTextNode = AceType::DynamicCast<FrameNode>(
+      amPmColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(amPmTextNode, nullptr);
+  auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
+  auto amPmTextLayoutProperty =
+      amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "08:00:00");
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "PM");
+  auto hourTextNode =
+      AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "PM");
 
-    auto secondTextNode = AceType::DynamicCast<FrameNode>(secondColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(secondTextNode, nullptr);
-    auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
-    auto secondTextLayoutProperty = secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto secondTextNode = AceType::DynamicCast<FrameNode>(
+      secondColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(secondTextNode, nullptr);
+  auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
+  auto secondTextLayoutProperty =
+      secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(secondTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 }
 
 /**
@@ -1142,68 +1281,78 @@ HWTEST_F(TimePickerOrderTestNg, TimePickerOrder015, TestSize.Level1)
  * @tc.desc: Test the node sequence when system language is he and has second.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder016, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to he and create timepicker.
-     */
-    const std::string language = "he";
-    const std::string countryOrRegion = "";
-    const std::string script = "";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: Hour is the first, and amPmNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder016, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to he and create timepicker.
+   */
+  const std::string language = "he";
+  const std::string countryOrRegion = "";
+  const std::string script = "";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: Hour is the first, and amPmNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto secondColumn = allChildNode["second"].Upgrade();
-    ASSERT_NE(secondColumn, nullptr);
-    auto secondColumnPattern = secondColumn->GetPattern<TimePickerColumnPattern>();
-    secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto secondColumn = allChildNode["second"].Upgrade();
+  ASSERT_NE(secondColumn, nullptr);
+  auto secondColumnPattern =
+      secondColumn->GetPattern<TimePickerColumnPattern>();
+  secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
-    amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
+  amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
 
-    auto amPmTextNode = AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(amPmTextNode, nullptr);
-    auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
-    auto amPmTextLayoutProperty = amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto amPmTextNode = AceType::DynamicCast<FrameNode>(
+      amPmColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(amPmTextNode, nullptr);
+  auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
+  auto amPmTextLayoutProperty =
+      amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "08:00:00");
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "PM");
+  auto hourTextNode =
+      AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "PM");
 
-    auto secondTextNode = AceType::DynamicCast<FrameNode>(secondColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(secondTextNode, nullptr);
-    auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
-    auto secondTextLayoutProperty = secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto secondTextNode = AceType::DynamicCast<FrameNode>(
+      secondColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(secondTextNode, nullptr);
+  auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
+  auto secondTextLayoutProperty =
+      secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(secondTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 }
 
 /**
@@ -1211,129 +1360,148 @@ HWTEST_F(TimePickerOrderTestNg, TimePickerOrder016, TestSize.Level1)
  * @tc.desc: Test the node sequence when system language is ug and has second.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder017, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to ug and create timepicker.
-     */
-    const std::string language = "ug";
-    const std::string countryOrRegion = "";
-    const std::string script = "";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
-    timePickerRowPattern->language_ = language;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: amPmNode is the first, and hourNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder017, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to ug and create timepicker.
+   */
+  const std::string language = "ug";
+  const std::string countryOrRegion = "";
+  const std::string script = "";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
+  timePickerRowPattern->language_ = language;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: amPmNode is the first, and hourNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
-    amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
+  amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
 
-    auto amPmTextNode = AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(amPmTextNode, nullptr);
-    auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
-    auto amPmTextLayoutProperty = amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
+  auto amPmTextNode =
+      AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(amPmTextNode, nullptr);
+  auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
+  auto amPmTextLayoutProperty =
+      amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto hourTextNode = AceType::DynamicCast<FrameNode>(
+      hourColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 }
 
 /**
  * @tc.name: TimePickerOrder018
- * @tc.desc: Test the node sequence when system language is ug and time is not MilitaryTime.
+ * @tc.desc: Test the node sequence when system language is ug and time is not
+ * MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder018, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to ug and create timepicker.
-     */
-    const std::string language = "ug";
-    const std::string countryOrRegion = "";
-    const std::string script = "";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
-    timePickerRowPattern->language_ = language;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: amPmNode is the first, and hourNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder018, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to ug and create timepicker.
+   */
+  const std::string language = "ug";
+  const std::string countryOrRegion = "";
+  const std::string script = "";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
+  timePickerRowPattern->language_ = language;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: amPmNode is the first, and hourNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
-    amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
+  amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
 
-    auto amPmTextNode = AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(amPmTextNode, nullptr);
-    auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
-    auto amPmTextLayoutProperty = amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
+  auto amPmTextNode =
+      AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(amPmTextNode, nullptr);
+  auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
+  auto amPmTextLayoutProperty =
+      amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto hourTextNode = AceType::DynamicCast<FrameNode>(
+      hourColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), "08:00:00");
 }
 
 /**
@@ -1341,66 +1509,75 @@ HWTEST_F(TimePickerOrderTestNg, TimePickerOrder018, TestSize.Level1)
  * @tc.desc: Test callback when language changed from zh to en
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder019, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to zh and create timepicker.
-     */
-    const std::string language = "zh";
-    const std::string countryOrRegion = "CN";
-    const std::string script = "Hans";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
-    timePickerRowPattern->language_ = "en";
-    timePickerRowPattern->isAmPmTimeOrderUpdate_ = true;
-    timePickerRowPattern->OnLanguageConfigurationUpdate();
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: hourNode is the first, and amPmNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder019, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to zh and create timepicker.
+   */
+  const std::string language = "zh";
+  const std::string countryOrRegion = "CN";
+  const std::string script = "Hans";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
+  timePickerRowPattern->language_ = "en";
+  timePickerRowPattern->isAmPmTimeOrderUpdate_ = true;
+  timePickerRowPattern->OnLanguageConfigurationUpdate();
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: hourNode is the first, and amPmNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
-    amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
+  amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
 
-    auto amPmTextNode = AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(amPmTextNode, nullptr);
-    auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
-    auto amPmTextLayoutProperty = amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
+  auto amPmTextNode =
+      AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(amPmTextNode, nullptr);
+  auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
+  auto amPmTextLayoutProperty =
+      amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto hourTextNode = AceType::DynamicCast<FrameNode>(
+      hourColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 }
 
 /**
@@ -1408,66 +1585,75 @@ HWTEST_F(TimePickerOrderTestNg, TimePickerOrder019, TestSize.Level1)
  * @tc.desc: Test callback when language changed from en to zh
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder020, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to en and create timepicker.
-     */
-    const std::string language = "en";
-    const std::string countryOrRegion = "US";
-    const std::string script = "Latn";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
-    timePickerRowPattern->language_ = "zh";
-    timePickerRowPattern->isAmPmTimeOrderUpdate_ = true;
-    timePickerRowPattern->OnLanguageConfigurationUpdate();
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: amPmNode is the first, and minuteNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder020, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to en and create timepicker.
+   */
+  const std::string language = "en";
+  const std::string countryOrRegion = "US";
+  const std::string script = "Latn";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
+  timePickerRowPattern->language_ = "zh";
+  timePickerRowPattern->isAmPmTimeOrderUpdate_ = true;
+  timePickerRowPattern->OnLanguageConfigurationUpdate();
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: amPmNode is the first, and minuteNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
-    amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
+  amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
 
-    auto amPmTextNode = AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(amPmTextNode, nullptr);
-    auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
-    auto amPmTextLayoutProperty = amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
+  auto amPmTextNode =
+      AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(amPmTextNode, nullptr);
+  auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
+  auto amPmTextLayoutProperty =
+      amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto hourTextNode = AceType::DynamicCast<FrameNode>(
+      hourColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 }
 
 /**
@@ -1475,449 +1661,518 @@ HWTEST_F(TimePickerOrderTestNg, TimePickerOrder020, TestSize.Level1)
  * @tc.desc: Test callback when language changed from zh to ug
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder021, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to zh and create timepicker.
-     */
-    const std::string language = "zh";
-    const std::string countryOrRegion = "CN";
-    const std::string script = "Hans";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
-    timePickerRowPattern->language_ = "ug";
-    timePickerRowPattern->isAmPmTimeOrderUpdate_ = false;
-    timePickerRowPattern->UpdateNodePositionForUg();
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: amPmNode is the first, and hourNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder021, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to zh and create timepicker.
+   */
+  const std::string language = "zh";
+  const std::string countryOrRegion = "CN";
+  const std::string script = "Hans";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
+  timePickerRowPattern->language_ = "ug";
+  timePickerRowPattern->isAmPmTimeOrderUpdate_ = false;
+  timePickerRowPattern->UpdateNodePositionForUg();
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: amPmNode is the first, and hourNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
-    amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
+  amPmPickerColumnPattern->SetCurrentIndex(AM_PM_INDEX);
 
-    auto amPmTextNode = AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(amPmTextNode, nullptr);
-    auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
-    auto amPmTextLayoutProperty = amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
+  auto amPmTextNode =
+      AceType::DynamicCast<FrameNode>(amPmColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(amPmTextNode, nullptr);
+  auto amPmTextPattern = amPmTextNode->GetPattern<TextPattern>();
+  auto amPmTextLayoutProperty =
+      amPmTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(amPmTextLayoutProperty->GetContentValue(), "PM");
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto hourTextNode = AceType::DynamicCast<FrameNode>(
+      hourColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 }
 
 /**
  * @tc.name: TimePickerOrder022
- * @tc.desc: Test the node sequence when system language is zh and time is MilitaryTime.
+ * @tc.desc: Test the node sequence when system language is zh and time is
+ * MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder022, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to zh and create timepicker.
-     */
-    const std::string language = "zh";
-    const std::string countryOrRegion = "CN";
-    const std::string script = "Hans";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
-    TimePickerModelNG::GetInstance()->SetHour24(true);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: amPmNode is the first, and minuteNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder022, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to zh and create timepicker.
+   */
+  const std::string language = "zh";
+  const std::string countryOrRegion = "CN";
+  const std::string script = "Hans";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
+  TimePickerModelNG::GetInstance()->SetHour24(true);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: amPmNode is the first, and minuteNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto secondColumn = allChildNode["second"].Upgrade();
-    ASSERT_NE(secondColumn, nullptr);
-    auto secondColumnPattern = secondColumn->GetPattern<TimePickerColumnPattern>();
-    secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto secondColumn = allChildNode["second"].Upgrade();
+  ASSERT_NE(secondColumn, nullptr);
+  auto secondColumnPattern =
+      secondColumn->GetPattern<TimePickerColumnPattern>();
+  secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto hourTextNode = AceType::DynamicCast<FrameNode>(
+      hourColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 
-    auto secondTextNode = AceType::DynamicCast<FrameNode>(secondColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(secondTextNode, nullptr);
-    auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
-    auto secondTextLayoutProperty = secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto secondTextNode = AceType::DynamicCast<FrameNode>(
+      secondColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(secondTextNode, nullptr);
+  auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
+  auto secondTextLayoutProperty =
+      secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), "08:00:00");
 }
 
 /**
  * @tc.name: TimePickerOrder023
- * @tc.desc: Test the node sequence when system language is en and time is MilitaryTime.
+ * @tc.desc: Test the node sequence when system language is en and time is
+ * MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder023, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to en and create timepicker.
-     */
-    const std::string language = "en";
-    const std::string countryOrRegion = "US";
-    const std::string script = "Latn";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
-    TimePickerModelNG::GetInstance()->SetHour24(true);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: Hour is the first, and amPmNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder023, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to en and create timepicker.
+   */
+  const std::string language = "en";
+  const std::string countryOrRegion = "US";
+  const std::string script = "Latn";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
+  TimePickerModelNG::GetInstance()->SetHour24(true);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: Hour is the first, and amPmNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto secondColumn = allChildNode["second"].Upgrade();
-    ASSERT_NE(secondColumn, nullptr);
-    auto secondColumnPattern = secondColumn->GetPattern<TimePickerColumnPattern>();
-    secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto secondColumn = allChildNode["second"].Upgrade();
+  ASSERT_NE(secondColumn, nullptr);
+  auto secondColumnPattern =
+      secondColumn->GetPattern<TimePickerColumnPattern>();
+  secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto hourTextNode =
+      AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(AM_PM_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 
-    auto secondTextNode = AceType::DynamicCast<FrameNode>(secondColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(secondTextNode, nullptr);
-    auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
-    auto secondTextLayoutProperty = secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto secondTextNode = AceType::DynamicCast<FrameNode>(
+      secondColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(secondTextNode, nullptr);
+  auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
+  auto secondTextLayoutProperty =
+      secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), "08:00:00");
 }
 
 /**
  * @tc.name: TimePickerOrder024
- * @tc.desc: Test the node sequence when system language is ur and time is MilitaryTime.
+ * @tc.desc: Test the node sequence when system language is ur and time is
+ * MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder024, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to ur and create timepicker.
-     */
-    const std::string language = "ur";
-    const std::string countryOrRegion = "";
-    const std::string script = "";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
-    TimePickerModelNG::GetInstance()->SetHour24(true);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: amPmNode is the first, and minuteNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder024, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to ur and create timepicker.
+   */
+  const std::string language = "ur";
+  const std::string countryOrRegion = "";
+  const std::string script = "";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
+  TimePickerModelNG::GetInstance()->SetHour24(true);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: amPmNode is the first, and minuteNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto secondColumn = allChildNode["second"].Upgrade();
-    ASSERT_NE(secondColumn, nullptr);
-    auto secondColumnPattern = secondColumn->GetPattern<TimePickerColumnPattern>();
-    secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto secondColumn = allChildNode["second"].Upgrade();
+  ASSERT_NE(secondColumn, nullptr);
+  auto secondColumnPattern =
+      secondColumn->GetPattern<TimePickerColumnPattern>();
+  secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto hourTextNode = AceType::DynamicCast<FrameNode>(
+      hourColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 
-    auto secondTextNode = AceType::DynamicCast<FrameNode>(secondColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(secondTextNode, nullptr);
-    auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
-    auto secondTextLayoutProperty = secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto secondTextNode = AceType::DynamicCast<FrameNode>(
+      secondColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(secondTextNode, nullptr);
+  auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
+  auto secondTextLayoutProperty =
+      secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), "08:00:00");
 }
 
 /**
  * @tc.name: TimePickerOrder025
- * @tc.desc: Test the node sequence when system language is bo and time is MilitaryTime.
+ * @tc.desc: Test the node sequence when system language is bo and time is
+ * MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder025, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to bo and create timepicker.
-     */
-    const std::string language = "bo";
-    const std::string countryOrRegion = "";
-    const std::string script = "";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
-    TimePickerModelNG::GetInstance()->SetHour24(true);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: amPmNode is the first, and minuteNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder025, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to bo and create timepicker.
+   */
+  const std::string language = "bo";
+  const std::string countryOrRegion = "";
+  const std::string script = "";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
+  TimePickerModelNG::GetInstance()->SetHour24(true);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = AMPM_TIME;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: amPmNode is the first, and minuteNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto secondColumn = allChildNode["second"].Upgrade();
-    ASSERT_NE(secondColumn, nullptr);
-    auto secondColumnPattern = secondColumn->GetPattern<TimePickerColumnPattern>();
-    secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto secondColumn = allChildNode["second"].Upgrade();
+  ASSERT_NE(secondColumn, nullptr);
+  auto secondColumnPattern =
+      secondColumn->GetPattern<TimePickerColumnPattern>();
+  secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto hourTextNode = AceType::DynamicCast<FrameNode>(
+      hourColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 
-    auto secondTextNode = AceType::DynamicCast<FrameNode>(secondColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(secondTextNode, nullptr);
-    auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
-    auto secondTextLayoutProperty = secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto secondTextNode = AceType::DynamicCast<FrameNode>(
+      secondColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(secondTextNode, nullptr);
+  auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
+  auto secondTextLayoutProperty =
+      secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), "08:00:00");
 }
 
 /**
  * @tc.name: TimePickerOrder026
- * @tc.desc: Test the node sequence when system language is fa and time is not MilitaryTime.
+ * @tc.desc: Test the node sequence when system language is fa and time is not
+ * MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder026, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to fa and create timepicker.
-     */
-    const std::string language = "fa";
-    const std::string countryOrRegion = "";
-    const std::string script = "";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
-    TimePickerModelNG::GetInstance()->SetHour24(true);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: Hour is the first, and amPmNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder026, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to fa and create timepicker.
+   */
+  const std::string language = "fa";
+  const std::string countryOrRegion = "";
+  const std::string script = "";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
+  TimePickerModelNG::GetInstance()->SetHour24(true);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: Hour is the first, and amPmNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto secondColumn = allChildNode["second"].Upgrade();
-    ASSERT_NE(secondColumn, nullptr);
-    auto secondColumnPattern = secondColumn->GetPattern<TimePickerColumnPattern>();
-    secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto secondColumn = allChildNode["second"].Upgrade();
+  ASSERT_NE(secondColumn, nullptr);
+  auto secondColumnPattern =
+      secondColumn->GetPattern<TimePickerColumnPattern>();
+  secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto hourTextNode = AceType::DynamicCast<FrameNode>(
+      hourColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 
-    auto secondTextNode = AceType::DynamicCast<FrameNode>(secondColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(secondTextNode, nullptr);
-    auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
-    auto secondTextLayoutProperty = secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto secondTextNode = AceType::DynamicCast<FrameNode>(
+      secondColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(secondTextNode, nullptr);
+  auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
+  auto secondTextLayoutProperty =
+      secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), "08:00:00");
 }
 
 /**
  * @tc.name: TimePickerOrder027
- * @tc.desc: Test the node sequence when system language is iw and time is not MilitaryTime.
+ * @tc.desc: Test the node sequence when system language is iw and time is not
+ * MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerOrderTestNg, TimePickerOrder027, TestSize.Level1)
-{
-    /**
-     * @tc.step: step1. set language to iw and create timepicker.
-     */
-    const std::string language = "iw";
-    const std::string countryOrRegion = "";
-    const std::string script = "";
-    const std::string keywordsAndValues = "";
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
-    TimePickerModelNG::GetInstance()->SetHour24(true);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is corrected.
-     * @tc.expected: Hour is the first, and amPmNode is the last.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+HWTEST_F(TimePickerOrderTestNg, TimePickerOrder027, TestSize.Level1) {
+  /**
+   * @tc.step: step1. set language to iw and create timepicker.
+   */
+  const std::string language = "iw";
+  const std::string countryOrRegion = "";
+  const std::string script = "";
+  const std::string keywordsAndValues = "";
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, true);
+  TimePickerModelNG::GetInstance()->SetHour24(true);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->amPmTimeOrder_ = TIME_AMPM;
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.step: step2. Check if the amPmDateTimeOrder of all child nodes is
+   * corrected.
+   * @tc.expected: Hour is the first, and amPmNode is the last.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto secondColumn = allChildNode["second"].Upgrade();
-    ASSERT_NE(secondColumn, nullptr);
-    auto secondColumnPattern = secondColumn->GetPattern<TimePickerColumnPattern>();
-    secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
+  auto secondColumn = allChildNode["second"].Upgrade();
+  ASSERT_NE(secondColumn, nullptr);
+  auto secondColumnPattern =
+      secondColumn->GetPattern<TimePickerColumnPattern>();
+  secondColumnPattern->SetCurrentIndex(CURRENT_INDEX);
 
-    auto hourTextNode = AceType::DynamicCast<FrameNode>(hourColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(hourTextNode, nullptr);
-    auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
-    auto hourTextLayoutProperty = hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto hourTextNode = AceType::DynamicCast<FrameNode>(
+      hourColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(hourTextNode, nullptr);
+  auto hourTextPattern = hourTextNode->GetPattern<TextPattern>();
+  auto hourTextLayoutProperty =
+      hourTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(hourTextLayoutProperty->GetContentValue(), "08:00:00");
 
-    auto minuteTextNode = AceType::DynamicCast<FrameNode>(minuteColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(minuteTextNode, nullptr);
-    auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
-    auto minuteTextLayoutProperty = minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(), ZERO + std::to_string(MINUTE_PICKED));
+  auto minuteTextNode = AceType::DynamicCast<FrameNode>(
+      minuteColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(minuteTextNode, nullptr);
+  auto minuteTextPattern = minuteTextNode->GetPattern<TextPattern>();
+  auto minuteTextLayoutProperty =
+      minuteTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(minuteTextLayoutProperty->GetContentValue(),
+            ZERO + std::to_string(MINUTE_PICKED));
 
-    auto secondTextNode = AceType::DynamicCast<FrameNode>(secondColumn->GetChildAtIndex(CURRENT_INDEX));
-    EXPECT_NE(secondTextNode, nullptr);
-    auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
-    auto secondTextLayoutProperty = secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
-    EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), "08:00:00");
+  auto secondTextNode = AceType::DynamicCast<FrameNode>(
+      secondColumn->GetChildAtIndex(CURRENT_INDEX));
+  EXPECT_NE(secondTextNode, nullptr);
+  auto secondTextPattern = secondTextNode->GetPattern<TextPattern>();
+  auto secondTextLayoutProperty =
+      secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
+  EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), "08:00:00");
 }
 } // namespace OHOS::Ace::NG

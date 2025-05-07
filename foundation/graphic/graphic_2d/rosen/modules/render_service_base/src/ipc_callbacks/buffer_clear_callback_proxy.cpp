@@ -22,27 +22,27 @@
 
 namespace OHOS {
 namespace Rosen {
-RSBufferClearCallbackProxy::RSBufferClearCallbackProxy(const sptr<IRemoteObject>& impl)
-    : IRemoteProxy<RSIBufferClearCallback>(impl)
-{
-}
+RSBufferClearCallbackProxy::RSBufferClearCallbackProxy(
+    const sptr<IRemoteObject> &impl)
+    : IRemoteProxy<RSIBufferClearCallback>(impl) {}
 
-void RSBufferClearCallbackProxy::OnBufferClear()
-{
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+void RSBufferClearCallbackProxy::OnBufferClear() {
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    if (!data.WriteInterfaceToken(RSIBufferClearCallback::GetDescriptor())) {
-        return;
-    }
+  if (!data.WriteInterfaceToken(RSIBufferClearCallback::GetDescriptor())) {
+    return;
+  }
 
-    option.SetFlags(MessageOption::TF_ASYNC);
-    uint32_t code = static_cast<uint32_t>(RSIBufferClearCallbackInterfaceCode::ON_BUFFER_CLEAR);
-    int32_t err = Remote()->SendRequest(code, data, reply, option);
-    if (err != NO_ERROR) {
-        ROSEN_LOGE("RSBufferClearCallbackProxy::OnBufferClear error = %{public}d", err);
-    }
+  option.SetFlags(MessageOption::TF_ASYNC);
+  uint32_t code = static_cast<uint32_t>(
+      RSIBufferClearCallbackInterfaceCode::ON_BUFFER_CLEAR);
+  int32_t err = Remote()->SendRequest(code, data, reply, option);
+  if (err != NO_ERROR) {
+    ROSEN_LOGE("RSBufferClearCallbackProxy::OnBufferClear error = %{public}d",
+               err);
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

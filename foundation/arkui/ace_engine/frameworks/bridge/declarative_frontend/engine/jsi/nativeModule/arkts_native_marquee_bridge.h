@@ -21,24 +21,42 @@
 namespace OHOS::Ace::NG {
 class MarqueeBridge {
 public:
-    static ArkUINativeModuleValue SetAllowScale(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetAllowScale(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetFontWeight(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetFontWeight(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetFontFamily(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetFontFamily(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetFontSize(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetFontSize(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetFontColor(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetFontColor(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetMarqueeUpdateStrategy(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetMarqueeUpdateStrategy(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetMarqueeOnStart(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetMarqueeOnStart(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetMarqueeOnBounce(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetMarqueeOnBounce(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetMarqueeOnFinish(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetMarqueeOnFinish(ArkUIRuntimeCallInfo* runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetAllowScale(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetAllowScale(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetFontWeight(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetFontWeight(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetFontFamily(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetFontFamily(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetFontSize(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetFontSize(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetFontColor(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetFontColor(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetMarqueeUpdateStrategy(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetMarqueeUpdateStrategy(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetMarqueeOnStart(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetMarqueeOnStart(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetMarqueeOnBounce(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetMarqueeOnBounce(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetMarqueeOnFinish(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetMarqueeOnFinish(ArkUIRuntimeCallInfo *runtimeCallInfo);
 };
 } // namespace OHOS::Ace::NG
 

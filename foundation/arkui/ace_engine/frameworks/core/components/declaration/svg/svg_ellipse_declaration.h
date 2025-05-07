@@ -21,75 +21,77 @@
 namespace OHOS::Ace {
 
 struct SvgEllipseAttribute : SvgBaseAttribute {
-    Dimension cx;
-    Dimension cy;
-    Dimension rx = -1.0_px;
-    Dimension ry = -1.0_px;
+  Dimension cx;
+  Dimension cy;
+  Dimension rx = -1.0_px;
+  Dimension ry = -1.0_px;
 };
 
 class SvgEllipseDeclaration : public SvgBaseDeclaration {
-    DECLARE_ACE_TYPE(SvgEllipseDeclaration, SvgBaseDeclaration);
+  DECLARE_ACE_TYPE(SvgEllipseDeclaration, SvgBaseDeclaration);
 
 public:
-    SvgEllipseDeclaration() = default;
-    ~SvgEllipseDeclaration() override = default;
-    void InitializeStyle() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
+  SvgEllipseDeclaration() = default;
+  ~SvgEllipseDeclaration() override = default;
+  void InitializeStyle() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
 
-    void SetCx(const Dimension& cx)
-    {
-        auto& attribute = MaybeResetAttribute<SvgEllipseAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.cx = cx;
-    }
+  void SetCx(const Dimension &cx) {
+    auto &attribute = MaybeResetAttribute<SvgEllipseAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.cx = cx;
+  }
 
-    const Dimension& GetCx() const
-    {
-        auto& attribute = static_cast<SvgEllipseAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.cx;
-    }
+  const Dimension &GetCx() const {
+    auto &attribute = static_cast<SvgEllipseAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.cx;
+  }
 
-    void SetCy(const Dimension& cy)
-    {
-        auto& attribute = MaybeResetAttribute<SvgEllipseAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.cy = cy;
-    }
+  void SetCy(const Dimension &cy) {
+    auto &attribute = MaybeResetAttribute<SvgEllipseAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.cy = cy;
+  }
 
-    const Dimension& GetCy() const
-    {
-        auto& attribute = static_cast<SvgEllipseAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.cy;
-    }
+  const Dimension &GetCy() const {
+    auto &attribute = static_cast<SvgEllipseAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.cy;
+  }
 
-    void SetRx(const Dimension& rx)
-    {
-        auto& attribute = MaybeResetAttribute<SvgEllipseAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.rx = rx;
-    }
+  void SetRx(const Dimension &rx) {
+    auto &attribute = MaybeResetAttribute<SvgEllipseAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.rx = rx;
+  }
 
-    const Dimension& GetRx() const
-    {
-        auto& attribute = static_cast<SvgEllipseAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.rx;
-    }
+  const Dimension &GetRx() const {
+    auto &attribute = static_cast<SvgEllipseAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.rx;
+  }
 
-    void SetRy(const Dimension& ry)
-    {
-        auto& attribute = MaybeResetAttribute<SvgEllipseAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.ry = ry;
-    }
+  void SetRy(const Dimension &ry) {
+    auto &attribute = MaybeResetAttribute<SvgEllipseAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.ry = ry;
+  }
 
-    const Dimension& GetRy() const
-    {
-        auto& attribute = static_cast<SvgEllipseAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.ry;
-    }
+  const Dimension &GetRy() const {
+    auto &attribute = static_cast<SvgEllipseAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.ry;
+  }
 
 protected:
-    void InitSpecialized() override;
+  void InitSpecialized() override;
 
 private:
-    bool SetSpecializedValue(const std::pair<std::string, std::string>& attr);
+  bool SetSpecializedValue(const std::pair<std::string, std::string> &attr);
 };
 
 } // namespace OHOS::Ace

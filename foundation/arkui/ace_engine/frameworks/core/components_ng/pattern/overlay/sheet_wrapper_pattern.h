@@ -22,54 +22,46 @@
 
 namespace OHOS::Ace::NG {
 class SheetWrapperPattern : virtual public PopupBasePattern {
-    DECLARE_ACE_TYPE(SheetWrapperPattern, PopupBasePattern);
+  DECLARE_ACE_TYPE(SheetWrapperPattern, PopupBasePattern);
 
 public:
-    SheetWrapperPattern() = default;
-    ~SheetWrapperPattern() override = default;
+  SheetWrapperPattern() = default;
+  ~SheetWrapperPattern() override = default;
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
+
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<SheetWrapperLayoutAlgorithm>();
+  }
+
+  void OnAttachToMainTree() override {
+    auto host = GetHost();
+    CHECK_NULL_VOID(host);
+    auto rootNode = AceType::DynamicCast<FrameNode>(host->GetParent());
+    CHECK_NULL_VOID(rootNode);
+    if (rootNode->GetTag() != V2::NAVDESTINATION_VIEW_ETS_TAG) {
+      return;
     }
+    auto wrapperRenderContext = host->GetRenderContext();
+    CHECK_NULL_VOID(wrapperRenderContext);
+    auto navDestinationPattern = rootNode->GetPattern<NavDestinationPattern>();
+    CHECK_NULL_VOID(navDestinationPattern);
+    auto zIndex = navDestinationPattern->GetTitlebarZIndex();
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<SheetWrapperLayoutAlgorithm>();
-    }
+    // set the sheet to float on the NavDestination's titlebar when the sheet
+    // shows in NavDestination
+    wrapperRenderContext->UpdateZIndex(zIndex + 1);
+  }
 
-    void OnAttachToMainTree() override
-    {
-        auto host = GetHost();
-        CHECK_NULL_VOID(host);
-        auto rootNode = AceType::DynamicCast<FrameNode>(host->GetParent());
-        CHECK_NULL_VOID(rootNode);
-        if (rootNode->GetTag() != V2::NAVDESTINATION_VIEW_ETS_TAG) {
-            return;
-        }
-        auto wrapperRenderContext = host->GetRenderContext();
-        CHECK_NULL_VOID(wrapperRenderContext);
-        auto navDestinationPattern = rootNode->GetPattern<NavDestinationPattern>();
-        CHECK_NULL_VOID(navDestinationPattern);
-        auto zIndex = navDestinationPattern->GetTitlebarZIndex();
-
-        // set the sheet to float on the NavDestination's titlebar when the sheet shows in NavDestination
-        wrapperRenderContext->UpdateZIndex(zIndex + 1);
-    }
 protected:
-    bool AvoidKeyboard() const override
-    {
-        return false;
-    }
+  bool AvoidKeyboard() const override { return false; }
 
-    bool AvoidBottom() const override
-    {
-        return false;
-    }
+  bool AvoidBottom() const override { return false; }
 
 private:
-
-    ACE_DISALLOW_COPY_AND_MOVE(SheetWrapperPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(SheetWrapperPattern);
 };
 } // namespace OHOS::Ace::NG
 

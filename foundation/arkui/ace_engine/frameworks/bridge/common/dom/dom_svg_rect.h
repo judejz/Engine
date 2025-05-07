@@ -22,20 +22,20 @@
 namespace OHOS::Ace::Framework {
 
 class DOMSvgRect final : public DOMSvgBase {
-    DECLARE_ACE_TYPE(DOMSvgRect, DOMSvgBase);
+  DECLARE_ACE_TYPE(DOMSvgRect, DOMSvgBase);
 
 public:
-    DOMSvgRect(NodeId nodeId, const std::string& nodeName);
-    ~DOMSvgRect() override = default;
+  DOMSvgRect(NodeId nodeId, const std::string &nodeName);
+  ~DOMSvgRect() override = default;
 
 protected:
-    void OnMounted(const RefPtr<DOMNode>& parentNode) override;
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void PrepareSpecializedComponent() override;
-    RefPtr<Component> GetSpecializedComponent() override;
+  void OnMounted(const RefPtr<DOMNode> &parentNode) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void PrepareSpecializedComponent() override;
+  RefPtr<Component> GetSpecializedComponent() override;
 
 private:
-    RefPtr<SvgRectComponent> rectComponent_;
+  RefPtr<SvgRectComponent> rectComponent_;
 };
 
 } // namespace OHOS::Ace::Framework

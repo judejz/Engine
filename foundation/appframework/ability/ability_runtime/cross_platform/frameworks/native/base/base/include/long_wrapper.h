@@ -22,32 +22,30 @@ namespace OHOS {
 namespace AAFwk {
 class Long final : public Object, public ILong {
 public:
-    inline Long(long value) : value_(value)
-    {}
+  inline Long(long value) : value_(value) {}
 
-    inline ~Long()
-    {}
+  inline ~Long() {}
 
-    IINTERFACE_DECL();
+  IINTERFACE_DECL();
 
-    ErrCode GetValue(long &value) override; /* [out] */
+  ErrCode GetValue(long &value) override; /* [out] */
 
-    bool Equals(IObject &other) override; /* [in] */
+  bool Equals(IObject &other) override; /* [in] */
 
-    std::string ToString() override;
+  std::string ToString() override;
 
-    static sptr<ILong> Box(long value); /* [in] */
+  static sptr<ILong> Box(long value); /* [in] */
 
-    static long Unbox(ILong *object); /* [in] */
+  static long Unbox(ILong *object); /* [in] */
 
-    static sptr<ILong> Parse(const std::string &str); /* [in] */
+  static sptr<ILong> Parse(const std::string &str); /* [in] */
 
 public:
-    static constexpr char SIGNATURE = 'J';
+  static constexpr char SIGNATURE = 'J';
 
 private:
-    long value_;
+  long value_;
 };
-}  // namespace AAFwk
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_BASE_LONG_WRAPPER_H
+} // namespace AAFwk
+} // namespace OHOS
+#endif // OHOS_ABILITY_BASE_LONG_WRAPPER_H

@@ -24,14 +24,14 @@ namespace OHOS {
 namespace Rosen {
 class RSThreadLooperGeneric : public RSThreadLooper {
 public:
-    RSThreadLooperGeneric();
-    ~RSThreadLooperGeneric() override = default;
-    void ProcessOneMessage(int timeoutMillis) override;
-    void ProcessAllMessages(int timeoutMillis) override;
-    void WakeUp() override;
+  RSThreadLooperGeneric();
+  ~RSThreadLooperGeneric() override = default;
+  void ProcessOneMessage(int timeoutMillis) override;
+  void ProcessAllMessages(int timeoutMillis) override;
+  void WakeUp() override;
 
 private:
-    ThreadLooperImpl* looper_ = nullptr;
+  ThreadLooperImpl *looper_ = nullptr;
 };
 } // namespace Rosen
 } // namespace OHOS

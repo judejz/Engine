@@ -21,19 +21,20 @@
 
 #include "common/log_common.h"
 
-void FontCountText::OnTestPerformance(OH_Drawing_Canvas* canvas)
-{
-    OH_Drawing_Brush* DemoRef = OH_Drawing_BrushCreate();
-    OH_Drawing_Font* font = OH_Drawing_FontCreate();
-    int length;
-    char* text = "hello word";
-    for (int i = 0; i < testCount_; i++) {
-        length = OH_Drawing_FontCountText(font, text, strlen(text), OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8);
-    }
-    OH_Drawing_Rect* rect1 = OH_Drawing_RectCreate(
-        length * 10, length * 10, length * 20, length * 20); // length*10, length*10, length*20, length*20 矩形参数
-    OH_Drawing_CanvasDrawRect(canvas, rect1);
-    OH_Drawing_RectDestroy(rect1);
-    OH_Drawing_BrushDestroy(DemoRef);
-    OH_Drawing_FontDestroy(font);
+void FontCountText::OnTestPerformance(OH_Drawing_Canvas *canvas) {
+  OH_Drawing_Brush *DemoRef = OH_Drawing_BrushCreate();
+  OH_Drawing_Font *font = OH_Drawing_FontCreate();
+  int length;
+  char *text = "hello word";
+  for (int i = 0; i < testCount_; i++) {
+    length = OH_Drawing_FontCountText(
+        font, text, strlen(text), OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8);
+  }
+  OH_Drawing_Rect *rect1 = OH_Drawing_RectCreate(
+      length * 10, length * 10, length * 20,
+      length * 20); // length*10, length*10, length*20, length*20 矩形参数
+  OH_Drawing_CanvasDrawRect(canvas, rect1);
+  OH_Drawing_RectDestroy(rect1);
+  OH_Drawing_BrushDestroy(DemoRef);
+  OH_Drawing_FontDestroy(font);
 }

@@ -20,32 +20,28 @@
 #include <string>
 #include <vector>
 
-NavigationItem::NavigationItem(const NavigationItemFFI& source)
-{
-    value = source.value;
-    icon = source.icon;
-    builderFFI = source.builder;
-    builder = CJLambda::Create(reinterpret_cast<void(*)()>(builderFFI));
+NavigationItem::NavigationItem(const NavigationItemFFI &source) {
+  value = source.value;
+  icon = source.icon;
+  builderFFI = source.builder;
+  builder = CJLambda::Create(reinterpret_cast<void (*)()>(builderFFI));
 }
 
 extern "C" {
-#define VECTOR_FUNC_H(cjType, cType)                                       \
-    Vector##cjType##Handle FFICJCommonCreateVector##cjType(int64_t size)   \
-    {                                                                      \
-        return new std::vector<cType>(size);                               \
-    }                                                                      \
-                                                                           \
-    void FFICJCommonVector##cjType##Delete(Vector##cjType##Handle vec)     \
-    {                                                                      \
-        auto actualVec = reinterpret_cast<std::vector<cType>*>(vec);       \
-        delete actualVec;                                                  \
-    }                                                                      \
-                                                                           \
-    int64_t FFICJCommonVector##cjType##GetSize(Vector##cjType##Handle vec) \
-    {                                                                      \
-        auto actualVec = reinterpret_cast<std::vector<cType>*>(vec);       \
-        return actualVec->size();                                          \
-    }
+#define VECTOR_FUNC_H(cjType, cType)                                           \
+  Vector##cjType##Handle FFICJCommonCreateVector##cjType(int64_t size) {       \
+    return new std::vector<cType>(size);                                       \
+  }                                                                            \
+                                                                               \
+  void FFICJCommonVector##cjType##Delete(Vector##cjType##Handle vec) {         \
+    auto actualVec = reinterpret_cast<std::vector<cType> *>(vec);              \
+    delete actualVec;                                                          \
+  }                                                                            \
+                                                                               \
+  int64_t FFICJCommonVector##cjType##GetSize(Vector##cjType##Handle vec) {     \
+    auto actualVec = reinterpret_cast<std::vector<cType> *>(vec);              \
+    return actualVec->size();                                                  \
+  }
 
 VECTOR_FUNC_H(String, std::string)
 VECTOR_FUNC_H(Int32, int32_t)
@@ -60,120 +56,118 @@ VECTOR_FUNC_H(NavigationItem, NavigationItem)
 #undef VECTOR_FUNC_H
 
 // This is for string.
-void FFICJCommonVectorStringSetElement(VectorStringHandle vec, int64_t index, const char* value)
-{
-    auto actualVec = reinterpret_cast<std::vector<std::string>*>(vec);
-    (*actualVec)[index] = value;
+void FFICJCommonVectorStringSetElement(VectorStringHandle vec, int64_t index,
+                                       const char *value) {
+  auto actualVec = reinterpret_cast<std::vector<std::string> *>(vec);
+  (*actualVec)[index] = value;
 }
 
 // never free return value in cj.
-const char* FFICJCommonVectorStringGetElement(VectorStringHandle vec, int64_t index)
-{
-    auto actualVec = reinterpret_cast<std::vector<std::string>*>(vec);
-    return (*actualVec)[index].c_str();
+const char *FFICJCommonVectorStringGetElement(VectorStringHandle vec,
+                                              int64_t index) {
+  auto actualVec = reinterpret_cast<std::vector<std::string> *>(vec);
+  return (*actualVec)[index].c_str();
 }
 
 // This is for int.
-void FFICJCommonVectorInt32SetElement(VectorInt32Handle vec, int64_t index, int32_t value)
-{
-    auto actualVec = reinterpret_cast<std::vector<int32_t>*>(vec);
-    (*actualVec)[index] = value;
+void FFICJCommonVectorInt32SetElement(VectorInt32Handle vec, int64_t index,
+                                      int32_t value) {
+  auto actualVec = reinterpret_cast<std::vector<int32_t> *>(vec);
+  (*actualVec)[index] = value;
 }
 
-int32_t FFICJCommonVectorInt32GetElement(VectorInt32Handle vec, int64_t index)
-{
-    auto actualVec = reinterpret_cast<std::vector<int32_t>*>(vec);
-    return (*actualVec)[index];
+int32_t FFICJCommonVectorInt32GetElement(VectorInt32Handle vec, int64_t index) {
+  auto actualVec = reinterpret_cast<std::vector<int32_t> *>(vec);
+  return (*actualVec)[index];
 }
 
 // This is for long long.
-void FFICJCommonVectorInt64SetElement(VectorInt64Handle vec, int64_t index, int64_t value)
-{
-    auto actualVec = reinterpret_cast<std::vector<int64_t>*>(vec);
-    (*actualVec)[index] = value;
+void FFICJCommonVectorInt64SetElement(VectorInt64Handle vec, int64_t index,
+                                      int64_t value) {
+  auto actualVec = reinterpret_cast<std::vector<int64_t> *>(vec);
+  (*actualVec)[index] = value;
 }
 
-int64_t FFICJCommonVectorInt64GetElement(VectorInt64Handle vec, int64_t index)
-{
-    auto actualVec = reinterpret_cast<std::vector<int64_t>*>(vec);
-    return (*actualVec)[index];
+int64_t FFICJCommonVectorInt64GetElement(VectorInt64Handle vec, int64_t index) {
+  auto actualVec = reinterpret_cast<std::vector<int64_t> *>(vec);
+  return (*actualVec)[index];
 }
 
 // This is for uint8_t.
-void FFICJCommonVectorUInt8SetElement(VectorUInt8Handle vec, int64_t index, uint8_t value)
-{
-    auto actualVec = reinterpret_cast<std::vector<uint8_t>*>(vec);
-    (*actualVec)[index] = value;
+void FFICJCommonVectorUInt8SetElement(VectorUInt8Handle vec, int64_t index,
+                                      uint8_t value) {
+  auto actualVec = reinterpret_cast<std::vector<uint8_t> *>(vec);
+  (*actualVec)[index] = value;
 }
 
-uint8_t FFICJCommonVectorUInt8GetElement(VectorUInt8Handle vec, int64_t index)
-{
-    auto actualVec = reinterpret_cast<std::vector<uint8_t>*>(vec);
-    return (*actualVec)[index];
+uint8_t FFICJCommonVectorUInt8GetElement(VectorUInt8Handle vec, int64_t index) {
+  auto actualVec = reinterpret_cast<std::vector<uint8_t> *>(vec);
+  return (*actualVec)[index];
 }
 
 // This is for uint32_t.
-void FFICJCommonVectorUInt32SetElement(VectorUInt32Handle vec, int64_t index, uint32_t value)
-{
-    auto actualVec = reinterpret_cast<std::vector<uint32_t>*>(vec);
-    (*actualVec)[index] = value;
+void FFICJCommonVectorUInt32SetElement(VectorUInt32Handle vec, int64_t index,
+                                       uint32_t value) {
+  auto actualVec = reinterpret_cast<std::vector<uint32_t> *>(vec);
+  (*actualVec)[index] = value;
 }
 
-uint32_t FFICJCommonVectorUInt32GetElement(VectorUInt32Handle vec, int64_t index)
-{
-    auto actualVec = reinterpret_cast<std::vector<uint32_t>*>(vec);
-    return (*actualVec)[index];
+uint32_t FFICJCommonVectorUInt32GetElement(VectorUInt32Handle vec,
+                                           int64_t index) {
+  auto actualVec = reinterpret_cast<std::vector<uint32_t> *>(vec);
+  return (*actualVec)[index];
 }
 
 // This is for float.
-void FFICJCommonVectorFloat32SetElement(VectorFloat32Handle vec, int64_t index, float value)
-{
-    auto actualVec = reinterpret_cast<std::vector<float>*>(vec);
-    (*actualVec)[index] = value;
+void FFICJCommonVectorFloat32SetElement(VectorFloat32Handle vec, int64_t index,
+                                        float value) {
+  auto actualVec = reinterpret_cast<std::vector<float> *>(vec);
+  (*actualVec)[index] = value;
 }
 
-float FFICJCommonVectorFloat32GetElement(VectorFloat32Handle vec, int64_t index)
-{
-    auto actualVec = reinterpret_cast<std::vector<float>*>(vec);
-    return (*actualVec)[index];
+float FFICJCommonVectorFloat32GetElement(VectorFloat32Handle vec,
+                                         int64_t index) {
+  auto actualVec = reinterpret_cast<std::vector<float> *>(vec);
+  return (*actualVec)[index];
 }
 
 // This is for double.
-void FFICJCommonVectorFloat64SetElement(VectorFloat64Handle vec, int64_t index, double value)
-{
-    auto actualVec = reinterpret_cast<std::vector<double>*>(vec);
-    (*actualVec)[index] = value;
+void FFICJCommonVectorFloat64SetElement(VectorFloat64Handle vec, int64_t index,
+                                        double value) {
+  auto actualVec = reinterpret_cast<std::vector<double> *>(vec);
+  (*actualVec)[index] = value;
 }
 
-double FFICJCommonVectorFloat64GetElement(VectorFloat64Handle vec, int64_t index)
-{
-    auto actualVec = reinterpret_cast<std::vector<double>*>(vec);
-    return (*actualVec)[index];
+double FFICJCommonVectorFloat64GetElement(VectorFloat64Handle vec,
+                                          int64_t index) {
+  auto actualVec = reinterpret_cast<std::vector<double> *>(vec);
+  return (*actualVec)[index];
 }
 
 // This is for bool.
-void FFICJCommonVectorBoolSetElement(VectorBoolHandle vec, int64_t index, bool value)
-{
-    auto actualVec = reinterpret_cast<std::vector<bool>*>(vec);
-    (*actualVec)[index] = value;
+void FFICJCommonVectorBoolSetElement(VectorBoolHandle vec, int64_t index,
+                                     bool value) {
+  auto actualVec = reinterpret_cast<std::vector<bool> *>(vec);
+  (*actualVec)[index] = value;
 }
 
-bool FFICJCommonVectorBoolGetElement(VectorBoolHandle vec, int64_t index)
-{
-    auto actualVec = reinterpret_cast<std::vector<bool>*>(vec);
-    return (*actualVec)[index];
+bool FFICJCommonVectorBoolGetElement(VectorBoolHandle vec, int64_t index) {
+  auto actualVec = reinterpret_cast<std::vector<bool> *>(vec);
+  return (*actualVec)[index];
 }
 
 // This is for NavigationItem.
-void FFICJCommonVectorNavigationItemSetElement(VectorNavigationItemHandle vec, int64_t index, NavigationItemFFI value)
-{
-    auto actualVec = reinterpret_cast<std::vector<NavigationItem>*>(vec);
-    (*actualVec)[index] = NavigationItem(value);
+void FFICJCommonVectorNavigationItemSetElement(VectorNavigationItemHandle vec,
+                                               int64_t index,
+                                               NavigationItemFFI value) {
+  auto actualVec = reinterpret_cast<std::vector<NavigationItem> *>(vec);
+  (*actualVec)[index] = NavigationItem(value);
 }
 
-NavigationItemFFI FFICJCommonVectorNavigationItemGetElement(VectorNavigationItemHandle vec, int64_t index)
-{
-    auto actualVec = reinterpret_cast<std::vector<NavigationItem>*>(vec);
-    return (*actualVec)[index].ToFFI();
+NavigationItemFFI
+FFICJCommonVectorNavigationItemGetElement(VectorNavigationItemHandle vec,
+                                          int64_t index) {
+  auto actualVec = reinterpret_cast<std::vector<NavigationItem> *>(vec);
+  return (*actualVec)[index].ToFFI();
 }
 }

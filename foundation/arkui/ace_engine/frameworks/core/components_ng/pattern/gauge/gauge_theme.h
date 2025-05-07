@@ -60,77 +60,73 @@ inline constexpr float INDICATOR_HEIGHT_RADIO = 0.095f;
 inline constexpr float LIMIT_VALUE_MIN_SAFE_DISTANCE_RATIO = 0.031;
 inline constexpr float LIMIT_VALUE_MAX_SAFE_DISTANCE_RATIO = 0.031;
 inline constexpr float LIMIT_VALUE_SPACE_SAFE_DISTANCE_RATIO = 0.0635;
-inline const std::vector<Color> GAUGE_DEFAULT_COLOR { Color(0xFF64BB5C), Color(0xFFF7CE00), Color(0xFFE84026) };
+inline const std::vector<Color> GAUGE_DEFAULT_COLOR{
+    Color(0xFF64BB5C), Color(0xFFF7CE00), Color(0xFFE84026)};
 } // namespace
 
 /**
- * GaugeTheme defines color and styles of GaugePattern. GaugeTheme should be built
- * using GaugeTheme::Builder.
+ * GaugeTheme defines color and styles of GaugePattern. GaugeTheme should be
+ * built using GaugeTheme::Builder.
  */
 class GaugeTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(GaugeTheme, Theme);
+  DECLARE_ACE_TYPE(GaugeTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<GaugeTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<GaugeTheme> theme = AceType::Claim(new GaugeTheme());
-            if (!themeConstants) {
-                return theme;
-            }
-            theme->trackThickness_ = themeConstants->GetDimension(THEME_PROGRERSS_THICKNESS);
-            ParsePattern(themeConstants, theme);
-            return theme;
-        }
-
-    private:
-        void ParsePattern(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<GaugeTheme>& theme) const
-        {
-            RefPtr<ThemeStyle> gaugePattern = themeConstants->GetPatternByName(THEME_PATTERN_GAUGE);
-            if (!gaugePattern) {
-                return;
-            }
-
-            theme->indicatorColor_ = gaugePattern->GetAttr<Color>("indicator_color", Color::BLACK);
-            theme->indicatorBorderColor_ = gaugePattern->GetAttr<Color>("indicator_border_color", Color::WHITE);
-            theme->limitValueMinFontSize_ = gaugePattern->GetAttr<Dimension>("limit_value_min_font_size", 10.0_vp);
-        }
-    };
-
-    ~GaugeTheme() override = default;
-
-    const Color& GetIndicatorColor() const
-    {
-        return indicatorColor_;
+    RefPtr<GaugeTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<GaugeTheme> theme = AceType::Claim(new GaugeTheme());
+      if (!themeConstants) {
+        return theme;
+      }
+      theme->trackThickness_ =
+          themeConstants->GetDimension(THEME_PROGRERSS_THICKNESS);
+      ParsePattern(themeConstants, theme);
+      return theme;
     }
 
-    const Color& GetIndicatorBorderColor() const
-    {
-        return indicatorBorderColor_;
-    }
+  private:
+    void ParsePattern(const RefPtr<ThemeConstants> &themeConstants,
+                      const RefPtr<GaugeTheme> &theme) const {
+      RefPtr<ThemeStyle> gaugePattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_GAUGE);
+      if (!gaugePattern) {
+        return;
+      }
 
-    const Dimension& GetLimitValueMinFontSize() const
-    {
-        return limitValueMinFontSize_;
+      theme->indicatorColor_ =
+          gaugePattern->GetAttr<Color>("indicator_color", Color::BLACK);
+      theme->indicatorBorderColor_ =
+          gaugePattern->GetAttr<Color>("indicator_border_color", Color::WHITE);
+      theme->limitValueMinFontSize_ = gaugePattern->GetAttr<Dimension>(
+          "limit_value_min_font_size", 10.0_vp);
     }
+  };
 
-    const Dimension& GetTrackThickness() const
-    {
-        return trackThickness_;
-    }
+  ~GaugeTheme() override = default;
+
+  const Color &GetIndicatorColor() const { return indicatorColor_; }
+
+  const Color &GetIndicatorBorderColor() const { return indicatorBorderColor_; }
+
+  const Dimension &GetLimitValueMinFontSize() const {
+    return limitValueMinFontSize_;
+  }
+
+  const Dimension &GetTrackThickness() const { return trackThickness_; }
 
 protected:
-    GaugeTheme() = default;
+  GaugeTheme() = default;
 
 private:
-    Color indicatorColor_;
-    Color indicatorBorderColor_;
-    Dimension limitValueMinFontSize_;
-    Dimension trackThickness_;
+  Color indicatorColor_;
+  Color indicatorBorderColor_;
+  Dimension limitValueMinFontSize_;
+  Dimension trackThickness_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GAUGE_GAUGE_THEME_H

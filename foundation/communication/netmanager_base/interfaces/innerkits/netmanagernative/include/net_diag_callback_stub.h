@@ -26,20 +26,22 @@ namespace OHOS {
 namespace NetsysNative {
 class NetDiagCallbackStub : public IRemoteStub<INetDiagCallback> {
 public:
-    NetDiagCallbackStub();
-    virtual ~NetDiagCallbackStub() = default;
+  NetDiagCallbackStub();
+  virtual ~NetDiagCallbackStub() = default;
 
-    int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
-    int32_t OnNotifyPingResult(const NetDiagPingResult &pingResult) override;
-
-private:
-    using NetDiagCallbackFunc = int32_t (NetDiagCallbackStub::*)(MessageParcel &, MessageParcel &);
+  int32_t OnRemoteRequest(uint32_t code, MessageParcel &data,
+                          MessageParcel &reply, MessageOption &option) override;
+  int32_t OnNotifyPingResult(const NetDiagPingResult &pingResult) override;
 
 private:
-    int32_t CmdNotifyPingResult(MessageParcel &data, MessageParcel &reply);
+  using NetDiagCallbackFunc = int32_t (NetDiagCallbackStub::*)(MessageParcel &,
+                                                               MessageParcel &);
 
 private:
-    std::map<uint32_t, NetDiagCallbackFunc> memberFuncMap_;
+  int32_t CmdNotifyPingResult(MessageParcel &data, MessageParcel &reply);
+
+private:
+  std::map<uint32_t, NetDiagCallbackFunc> memberFuncMap_;
 };
 } // namespace NetsysNative
 } // namespace OHOS

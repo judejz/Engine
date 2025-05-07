@@ -19,26 +19,27 @@
 #include "napi_utils.h"
 
 namespace OHOS::NetManagerStandard {
-NoneParamsContext::NoneParamsContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+NoneParamsContext::NoneParamsContext(napi_env env, EventManager *manager)
+    : BaseContext(env, manager) {}
 
-void NoneParamsContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_NONE) {
-        SetNeedPromise(true);
-        SetParseOK(true);
-        return;
+void NoneParamsContext::ParseParams(napi_value *params, size_t paramsCount) {
+  if (paramsCount == PARAM_NONE) {
+    SetNeedPromise(true);
+    SetParseOK(true);
+    return;
+  }
+  if (paramsCount == PARAM_JUST_CALLBACK) {
+    if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) ==
+        napi_function) {
+      SetParseOK(SetCallback(params[ARG_INDEX_0]) == napi_ok);
+      SetNeedPromise(false);
+      return;
     }
-    if (paramsCount == PARAM_JUST_CALLBACK) {
-        if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_function) {
-            SetParseOK(SetCallback(params[ARG_INDEX_0]) == napi_ok);
-            SetNeedPromise(false);
-            return;
-        }
-        SetNeedPromise(true);
-        SetParseOK(true);
-        return;
-    }
-    SetParseOK(false);
-    SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
+    SetNeedPromise(true);
+    SetParseOK(true);
+    return;
+  }
+  SetParseOK(false);
+  SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
 }
 } // namespace OHOS::NetManagerStandard

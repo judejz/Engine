@@ -18,26 +18,27 @@
 
 namespace OHOS {
 namespace Rosen {
-void RSFrameRateLinkerCommandHelper::Destroy(RSContext& context, FrameRateLinkerId id)
-{
-    auto& linkerMap = context.GetMutableFrameRateLinkerMap();
-    auto linker = linkerMap.GetFrameRateLinker(id);
-    if (linker == nullptr) {
-        return;
-    }
-    linkerMap.UnregisterFrameRateLinker(id);
+void RSFrameRateLinkerCommandHelper::Destroy(RSContext &context,
+                                             FrameRateLinkerId id) {
+  auto &linkerMap = context.GetMutableFrameRateLinkerMap();
+  auto linker = linkerMap.GetFrameRateLinker(id);
+  if (linker == nullptr) {
+    return;
+  }
+  linkerMap.UnregisterFrameRateLinker(id);
 }
 
-void RSFrameRateLinkerCommandHelper::UpdateRange(RSContext& context, FrameRateLinkerId id,
-    FrameRateRange range, int32_t animatorExpectedFrameRate)
-{
-    ROSEN_LOGD("RSFrameRateLinkerCommandHelper::UpdateRange %{public}" PRIu64 ", {%{public}d, %{public}d, %{public}d}",
-        id, range.min_, range.max_, range.preferred_);
-    auto linker = context.GetMutableFrameRateLinkerMap().GetFrameRateLinker(id);
-    if (linker != nullptr) {
-        linker->SetExpectedRange(range);
-        linker->SetAnimatorExpectedFrameRate(animatorExpectedFrameRate);
-    }
+void RSFrameRateLinkerCommandHelper::UpdateRange(
+    RSContext &context, FrameRateLinkerId id, FrameRateRange range,
+    int32_t animatorExpectedFrameRate) {
+  ROSEN_LOGD("RSFrameRateLinkerCommandHelper::UpdateRange %{public}" PRIu64
+             ", {%{public}d, %{public}d, %{public}d}",
+             id, range.min_, range.max_, range.preferred_);
+  auto linker = context.GetMutableFrameRateLinkerMap().GetFrameRateLinker(id);
+  if (linker != nullptr) {
+    linker->SetExpectedRange(range);
+    linker->SetAnimatorExpectedFrameRate(animatorExpectedFrameRate);
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

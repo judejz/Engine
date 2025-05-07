@@ -1,5 +1,5 @@
 /*
-* Copyright (c) 2022-2024 Huawei Device Co., Ltd.
+ * Copyright (c) 2022-2024 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -28,49 +28,49 @@
 namespace OHOS::Ace::NG {
 
 class ACE_FORCE_EXPORT PanGesture : public Gesture {
-    DECLARE_ACE_TYPE(PanGesture, Gesture);
+  DECLARE_ACE_TYPE(PanGesture, Gesture);
 
 public:
-    PanGesture(int32_t fingers, const PanDirection& direction, double distance)
-    {
-        fingers_ = fingers;
-        direction_ = direction;
-        distance_ = distance;
-        if (gestureInfo_) {
-            gestureInfo_->SetType(GestureTypeName::PAN_GESTURE);
-            gestureInfo_->SetRecognizerType(GestureTypeName::PAN_GESTURE);
-        } else {
-            gestureInfo_ = MakeRefPtr<GestureInfo>(GestureTypeName::PAN_GESTURE, GestureTypeName::PAN_GESTURE, false);
-        }
-    };
-    explicit PanGesture(RefPtr<PanGestureOption> panGestureOption)
-    {
-        panGestureOption_ = panGestureOption;
-        if (gestureInfo_) {
-            gestureInfo_->SetType(GestureTypeName::PAN_GESTURE);
-            gestureInfo_->SetRecognizerType(GestureTypeName::PAN_GESTURE);
-        } else {
-            gestureInfo_ = MakeRefPtr<GestureInfo>(GestureTypeName::PAN_GESTURE, GestureTypeName::PAN_GESTURE, false);
-        }
-    };
-    ~PanGesture() override = default;
+  PanGesture(int32_t fingers, const PanDirection &direction, double distance) {
+    fingers_ = fingers;
+    direction_ = direction;
+    distance_ = distance;
+    if (gestureInfo_) {
+      gestureInfo_->SetType(GestureTypeName::PAN_GESTURE);
+      gestureInfo_->SetRecognizerType(GestureTypeName::PAN_GESTURE);
+    } else {
+      gestureInfo_ = MakeRefPtr<GestureInfo>(
+          GestureTypeName::PAN_GESTURE, GestureTypeName::PAN_GESTURE, false);
+    }
+  };
+  explicit PanGesture(RefPtr<PanGestureOption> panGestureOption) {
+    panGestureOption_ = panGestureOption;
+    if (gestureInfo_) {
+      gestureInfo_->SetType(GestureTypeName::PAN_GESTURE);
+      gestureInfo_->SetRecognizerType(GestureTypeName::PAN_GESTURE);
+    } else {
+      gestureInfo_ = MakeRefPtr<GestureInfo>(
+          GestureTypeName::PAN_GESTURE, GestureTypeName::PAN_GESTURE, false);
+    }
+  };
+  ~PanGesture() override = default;
 
-    void SerializeTo(char* buff);
-    
-    virtual int32_t SizeofMe() override;
+  void SerializeTo(char *buff);
 
-    int32_t Serialize(char* panGesture) override;
+  virtual int32_t SizeofMe() override;
 
-    virtual int32_t Deserialize(const char* buff) override;
+  int32_t Serialize(char *panGesture) override;
+
+  virtual int32_t Deserialize(const char *buff) override;
 
 protected:
-    RefPtr<NGGestureRecognizer> CreateRecognizer() override;
+  RefPtr<NGGestureRecognizer> CreateRecognizer() override;
 
 private:
-    PanDirection direction_;
-    double distance_ = 0.0;
-    RefPtr<PanGestureOption> panGestureOption_;
-    Matrix4 matrix_;
+  PanDirection direction_;
+  double distance_ = 0.0;
+  RefPtr<PanGestureOption> panGestureOption_;
+  Matrix4 matrix_;
 };
 
 } // namespace OHOS::Ace::NG

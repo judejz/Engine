@@ -22,21 +22,23 @@ namespace OHOS::Ace {
 class FormManagerDelegate;
 namespace NG {
 class AccessibilitySessionAdapterForm : public AccessibilitySessionAdapter {
-    DECLARE_ACE_TYPE(AccessibilitySessionAdapterForm, AceType);
+  DECLARE_ACE_TYPE(AccessibilitySessionAdapterForm, AceType);
+
 public:
-    explicit AccessibilitySessionAdapterForm(const WeakPtr<FormManagerDelegate> &formManagerDelegate)
-        : formManagerDelegate_(formManagerDelegate)
-    {}
+  explicit AccessibilitySessionAdapterForm(
+      const WeakPtr<FormManagerDelegate> &formManagerDelegate)
+      : formManagerDelegate_(formManagerDelegate) {}
 
-    ~AccessibilitySessionAdapterForm() override = default;
+  ~AccessibilitySessionAdapterForm() override = default;
 
-    void TransferHoverEvent(const PointF& point, SourceType source,
-        AccessibilityHoverEventType eventType, TimeStamp time) override;
+  void TransferHoverEvent(const PointF &point, SourceType source,
+                          AccessibilityHoverEventType eventType,
+                          TimeStamp time) override;
 
-    bool IgnoreHostNode() const override;
+  bool IgnoreHostNode() const override;
 
 private:
-    WeakPtr<FormManagerDelegate> formManagerDelegate_;
+  WeakPtr<FormManagerDelegate> formManagerDelegate_;
 };
 } // namespace NG
 } // namespace OHOS::Ace

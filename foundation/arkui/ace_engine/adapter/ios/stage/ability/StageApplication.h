@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_ADAPTER_IOS_STAGE_ABILITY_APPLICATION_H
 #define FOUNDATION_ACE_ADAPTER_IOS_STAGE_ABILITY_APPLICATION_H
 
-#import <Foundation/Foundation.h>
 #import "StageViewController.h"
+#import <Foundation/Foundation.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -31,13 +31,17 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (void)callCurrentAbilityOnBackground;
 
-+ (BOOL)handleSingleton:(NSString *)bundleName moduleName:(NSString *)moduleName abilityName:(NSString *)abilityName;
++ (BOOL)handleSingleton:(NSString *)bundleName
+             moduleName:(NSString *)moduleName
+            abilityName:(NSString *)abilityName;
 
 + (void)releaseViewControllers;
 
 + (StageViewController *)getApplicationTopViewController;
 
-+ (void)setLocaleWithLanguage:(NSString *)language country:(NSString *)country script:(NSString *)script;
++ (void)setLocaleWithLanguage:(NSString *)language
+                      country:(NSString *)country
+                       script:(NSString *)script;
 
 - (NSString *)getTopAbility;
 

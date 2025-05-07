@@ -26,88 +26,86 @@
 #include "core/common/container.h"
 
 namespace OHOS::Ace {
-template<class T>
-class UpdateConfigManager : public virtual AceType {
-    DECLARE_ACE_TYPE(UpdateConfigManager<T>, AceType);
+template <class T> class UpdateConfigManager : public virtual AceType {
+  DECLARE_ACE_TYPE(UpdateConfigManager<T>, AceType);
+
 public:
-    struct UpdateTask {
-        CancelableCallback<void()> updateTask;
-        T target;
-    };
+  struct UpdateTask {
+    CancelableCallback<void()> updateTask;
+    T target;
+  };
 
-    void UpdateConfigSync(const T& config, std::function<void()> &&task)
+  void UpdateConfigSync(const T &config, std::function<void()> &&task) {
+    // Update current state
     {
-        // Update current state
-        {
-            std::lock_guard<std::mutex> taskLock(updateTaskMutex_);
-            currentTask_.updateTask.Cancel();
-            currentTask_.target = config;
-        }
-
-        task();
+      std::lock_guard<std::mutex> taskLock(updateTaskMutex_);
+      currentTask_.updateTask.Cancel();
+      currentTask_.target = config;
     }
 
-    void UpdatePromiseConfig(const T& config, std::function<void()> &&task, const RefPtr<Container>& container,
-        const std::string& taskName, TaskExecutor::TaskType type = TaskExecutor::TaskType::PLATFORM)
-    {
-        std::lock_guard<std::mutex> taskLock(updateTaskMutex_);
-        CancelUselessTaskLocked();
-        currentTask_.target = config;
+    task();
+  }
 
-        auto taskExecutor = container->GetTaskExecutor();
-        CHECK_NULL_VOID(taskExecutor);
-        taskExecutor->PostTask(std::move(task), type, taskName);
-    }
-    
-    void UpdateConfig(const T& config, std::function<void()> &&task, const RefPtr<Container>& container,
-        const std::string& taskName, TaskExecutor::TaskType type = TaskExecutor::TaskType::PLATFORM)
-    {
-        CancelableCallback<void()> cancelableTask(std::move(task));
+  void UpdatePromiseConfig(
+      const T &config, std::function<void()> &&task,
+      const RefPtr<Container> &container, const std::string &taskName,
+      TaskExecutor::TaskType type = TaskExecutor::TaskType::PLATFORM) {
+    std::lock_guard<std::mutex> taskLock(updateTaskMutex_);
+    CancelUselessTaskLocked();
+    currentTask_.target = config;
 
-        std::lock_guard<std::mutex> taskLock(updateTaskMutex_);
-        if (config == currentTask_.target) {
-            // If config is same as current/next state, return directely.
-            return;
-        } else {
-            // Try to cancel useless task.
-            CancelUselessTaskLocked();
-            // Post new task.
-            PostUpdateConfigTaskLocked(config, std::move(cancelableTask), container, taskName, type);
-        }
-    }
+    auto taskExecutor = container->GetTaskExecutor();
+    CHECK_NULL_VOID(taskExecutor);
+    taskExecutor->PostTask(std::move(task), type, taskName);
+  }
 
-    void StoreConfig(T& config)
-    {
-        aceConfig_ = config;
-    }
+  void
+  UpdateConfig(const T &config, std::function<void()> &&task,
+               const RefPtr<Container> &container, const std::string &taskName,
+               TaskExecutor::TaskType type = TaskExecutor::TaskType::PLATFORM) {
+    CancelableCallback<void()> cancelableTask(std::move(task));
 
-    bool IsConfigsEqual(const ViewportConfig& other)
-    {
-        return aceConfig_.config_ == other;
+    std::lock_guard<std::mutex> taskLock(updateTaskMutex_);
+    if (config == currentTask_.target) {
+      // If config is same as current/next state, return directely.
+      return;
+    } else {
+      // Try to cancel useless task.
+      CancelUselessTaskLocked();
+      // Post new task.
+      PostUpdateConfigTaskLocked(config, std::move(cancelableTask), container,
+                                 taskName, type);
     }
+  }
+
+  void StoreConfig(T &config) { aceConfig_ = config; }
+
+  bool IsConfigsEqual(const ViewportConfig &other) {
+    return aceConfig_.config_ == other;
+  }
+
 private:
-    void PostUpdateConfigTaskLocked(const T& config, CancelableCallback<void()> &&task,
-        const RefPtr<Container>& container, const std::string& taskName, TaskExecutor::TaskType type)
-    {
-        currentTask_ = {
-            .updateTask = std::move(task),
-            .target = config,
-        };
-        auto taskExecutor = container->GetTaskExecutor();
-        CHECK_NULL_VOID(taskExecutor);
-        taskExecutor->PostTask(currentTask_.updateTask, type, taskName);
-    }
+  void PostUpdateConfigTaskLocked(const T &config,
+                                  CancelableCallback<void()> &&task,
+                                  const RefPtr<Container> &container,
+                                  const std::string &taskName,
+                                  TaskExecutor::TaskType type) {
+    currentTask_ = {
+        .updateTask = std::move(task),
+        .target = config,
+    };
+    auto taskExecutor = container->GetTaskExecutor();
+    CHECK_NULL_VOID(taskExecutor);
+    taskExecutor->PostTask(currentTask_.updateTask, type, taskName);
+  }
 
-    void CancelUselessTaskLocked()
-    {
-        currentTask_.updateTask.Cancel();
-    }
+  void CancelUselessTaskLocked() { currentTask_.updateTask.Cancel(); }
 
-    std::mutex updateTaskMutex_;
+  std::mutex updateTaskMutex_;
 
-    UpdateTask currentTask_;
+  UpdateTask currentTask_;
 
-    T aceConfig_;
+  T aceConfig_;
 };
-} // OHOS::Ace
+} // namespace OHOS::Ace
 #endif // FOUNDATION_ARKUI_ACE_ENGINE_FRAMEWORKS_CORE_COMMON_UPDATE_CONFIG_MANAGER_H

@@ -22,85 +22,89 @@ namespace OHOS::Ace {
 namespace {
 
 struct SpringEffectProperty {
-    double scale_;
-    double velocity_;
-    RefPtr<SpringProperty> springProperty_;
+  double scale_;
+  double velocity_;
+  RefPtr<SpringProperty> springProperty_;
 };
 
-const static std::unordered_map<ClickSpringEffectType, SpringEffectProperty> CLICK_SPRING_EFFECT_PROPERTIES = {
-    { ClickSpringEffectType::SMALL, { 0.9, 1, AceType::MakeRefPtr<SpringProperty>(0.5, 410.0, 38.0) } },
-    { ClickSpringEffectType::MEDIUM, { 0.95, 0.5, AceType::MakeRefPtr<SpringProperty>(0.5, 350.0, 35.0) } },
-    { ClickSpringEffectType::LARGE, { 0.95, 0, AceType::MakeRefPtr<SpringProperty>(0.5, 240.0, 28.0) } },
+const static std::unordered_map<ClickSpringEffectType, SpringEffectProperty>
+    CLICK_SPRING_EFFECT_PROPERTIES = {
+        {ClickSpringEffectType::SMALL,
+         {0.9, 1, AceType::MakeRefPtr<SpringProperty>(0.5, 410.0, 38.0)}},
+        {ClickSpringEffectType::MEDIUM,
+         {0.95, 0.5, AceType::MakeRefPtr<SpringProperty>(0.5, 350.0, 35.0)}},
+        {ClickSpringEffectType::LARGE,
+         {0.95, 0, AceType::MakeRefPtr<SpringProperty>(0.5, 240.0, 28.0)}},
 };
 
 } // namespace
 
-ClickSpringEffect::ClickSpringEffect(const WeakPtr<PipelineContext>& context)
-{
-    controller_ = CREATE_ANIMATOR(context);
+ClickSpringEffect::ClickSpringEffect(const WeakPtr<PipelineContext> &context) {
+  controller_ = CREATE_ANIMATOR(context);
 }
 
-void ClickSpringEffect::FinishPreviousAnimation()
-{
-    if (controller_ && !controller_->IsStopped()) {
-        controller_->Finish();
-    }
+void ClickSpringEffect::FinishPreviousAnimation() {
+  if (controller_ && !controller_->IsStopped()) {
+    controller_->Finish();
+  }
 }
 
-void ClickSpringEffect::ShowAnimation(TouchType touchType, ClickSpringEffectType type)
-{
-    FinishPreviousAnimation();
-    auto propertyPos = CLICK_SPRING_EFFECT_PROPERTIES.find(type);
-    if (propertyPos == CLICK_SPRING_EFFECT_PROPERTIES.end()) {
-        LOGE("can't find type %{public}d", type);
-        return;
-    }
+void ClickSpringEffect::ShowAnimation(TouchType touchType,
+                                      ClickSpringEffectType type) {
+  FinishPreviousAnimation();
+  auto propertyPos = CLICK_SPRING_EFFECT_PROPERTIES.find(type);
+  if (propertyPos == CLICK_SPRING_EFFECT_PROPERTIES.end()) {
+    LOGE("can't find type %{public}d", type);
+    return;
+  }
 
-    auto& effectProperty = propertyPos->second;
-    RefPtr<SpringMotion> springMotion;
-    switch (touchType) {
-        case TouchType::DOWN:
-            springMotion = AceType::MakeRefPtr<SpringMotion>(
-                GetScale(), effectProperty.scale_, effectProperty.velocity_, effectProperty.springProperty_);
-            break;
-        case TouchType::UP:
-        case TouchType::CANCEL:
-            springMotion = AceType::MakeRefPtr<SpringMotion>(
-                GetScale(), 1.0, effectProperty.velocity_, effectProperty.springProperty_);
-            break;
-        default:
-            return;
-    }
-    if (!springMotion) {
-        return;
-    }
+  auto &effectProperty = propertyPos->second;
+  RefPtr<SpringMotion> springMotion;
+  switch (touchType) {
+  case TouchType::DOWN:
+    springMotion = AceType::MakeRefPtr<SpringMotion>(
+        GetScale(), effectProperty.scale_, effectProperty.velocity_,
+        effectProperty.springProperty_);
+    break;
+  case TouchType::UP:
+  case TouchType::CANCEL:
+    springMotion = AceType::MakeRefPtr<SpringMotion>(
+        GetScale(), 1.0, effectProperty.velocity_,
+        effectProperty.springProperty_);
+    break;
+  default:
+    return;
+  }
+  if (!springMotion) {
+    return;
+  }
 
-    springMotion->AddListener([weakEffect = AceType::WeakClaim(this)](double value) {
+  springMotion->AddListener(
+      [weakEffect = AceType::WeakClaim(this)](double value) {
         auto effect = weakEffect.Upgrade();
         if (effect) {
-            effect->SetScale(value);
-            effect->MarkRender();
+          effect->SetScale(value);
+          effect->MarkRender();
         }
-    });
+      });
 
-    if (controller_) {
-        controller_->PlayMotion(springMotion);
-    }
+  if (controller_) {
+    controller_->PlayMotion(springMotion);
+  }
 }
 
-void ClickSpringEffect::MarkRender()
-{
-    auto node = renderNode_.Upgrade();
-    if (node == nullptr) {
-        return;
-    }
+void ClickSpringEffect::MarkRender() {
+  auto node = renderNode_.Upgrade();
+  if (node == nullptr) {
+    return;
+  }
 
-    node->MarkNeedLayout();
-    auto transform = AceType::DynamicCast<RenderTransform>(node);
-    if (transform == nullptr) {
-        return;
-    }
-    transform->SetPendingUpdateTransformLayer();
+  node->MarkNeedLayout();
+  auto transform = AceType::DynamicCast<RenderTransform>(node);
+  if (transform == nullptr) {
+    return;
+  }
+  transform->SetPendingUpdateTransformLayer();
 }
 
 } // namespace OHOS::Ace

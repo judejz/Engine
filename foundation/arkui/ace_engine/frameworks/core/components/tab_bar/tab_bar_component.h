@@ -32,201 +32,137 @@
 namespace OHOS::Ace {
 
 enum class TabBarIndicatorType {
-    TAB,
-    LABEL,
+  TAB,
+  LABEL,
 };
 
 class ACE_EXPORT TabBarComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(TabBarComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(TabBarComponent, ComponentGroup);
 
 public:
-    TabBarComponent(const std::list<RefPtr<Component>>& tabItems, const RefPtr<TabController>& controller,
-        const RefPtr<BoxComponent>& indicator = MakeRefPtr<TabBarIndicatorComponent>());
-    ~TabBarComponent() override = default;
+  TabBarComponent(const std::list<RefPtr<Component>> &tabItems,
+                  const RefPtr<TabController> &controller,
+                  const RefPtr<BoxComponent> &indicator =
+                      MakeRefPtr<TabBarIndicatorComponent>());
+  ~TabBarComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void InitStyle(const RefPtr<TabTheme>& theme);
+  void InitStyle(const RefPtr<TabTheme> &theme);
 
-    void SetVertical(bool isVertical)
-    {
-        vertical_ = isVertical;
+  void SetVertical(bool isVertical) { vertical_ = isVertical; }
+
+  bool IsVertical() const { return vertical_; }
+
+  void SetIndex(int32_t index) {
+    if (controller_) {
+      auto size = static_cast<int32_t>(GetChildren().size());
+      if (index < 0 || index >= size) {
+        index = 0;
+      }
+      controller_->SetIndexWithoutChangeContent(index);
     }
+  }
 
-    bool IsVertical() const
-    {
-        return vertical_;
-    }
+  void SetController(const RefPtr<TabController> &controller) {
+    controller_ = controller;
+  }
 
-    void SetIndex(int32_t index)
-    {
-        if (controller_) {
-            auto size = static_cast<int32_t>(GetChildren().size());
-            if (index < 0 || index >= size) {
-                index = 0;
-            }
-            controller_->SetIndexWithoutChangeContent(index);
-        }
-    }
+  RefPtr<TabController> GetController() const { return controller_; }
 
-    void SetController(const RefPtr<TabController>& controller)
-    {
-        controller_ = controller;
-    }
+  const RefPtr<BoxComponent> &GetIndicator() const { return indicator_; }
 
-    RefPtr<TabController> GetController() const
-    {
-        return controller_;
-    }
+  const RefPtr<BoxComponent> &GetFocusIndicator() const {
+    return focusIndicator_;
+  }
 
-    const RefPtr<BoxComponent>& GetIndicator() const
-    {
-        return indicator_;
-    }
+  TabBarMode GetMode() const { return mode_; }
 
-    const RefPtr<BoxComponent>& GetFocusIndicator() const
-    {
-        return focusIndicator_;
-    }
+  void SetMode(TabBarMode mode) { mode_ = mode; }
 
-    TabBarMode GetMode() const
-    {
-        return mode_;
-    }
+  TabBarIndicatorType GetIndicatorSize() const { return indicatorSize_; }
 
-    void SetMode(TabBarMode mode)
-    {
-        mode_ = mode;
-    }
+  void SetIndicatorSize(TabBarIndicatorType indicatorSize) {
+    indicatorSize_ = indicatorSize;
+  }
 
-    TabBarIndicatorType GetIndicatorSize() const
-    {
-        return indicatorSize_;
-    }
+  const Edge &GetLabelPadding() const { return labelPadding_; }
 
-    void SetIndicatorSize(TabBarIndicatorType indicatorSize)
-    {
-        indicatorSize_ = indicatorSize;
-    }
+  void SetLabelPadding(const Edge &labelPadding) {
+    labelPadding_ = labelPadding;
+  }
 
-    const Edge& GetLabelPadding() const
-    {
-        return labelPadding_;
-    }
+  const Edge &GetPadding() const { return padding_; }
 
-    void SetLabelPadding(const Edge& labelPadding)
-    {
-        labelPadding_ = labelPadding;
-    }
+  void SetPadding(const Edge &padding) { padding_ = padding; }
 
-    const Edge& GetPadding() const
-    {
-        return padding_;
-    }
+  const Color &GetFocusAnimationColor() const { return focusAnimationColor_; }
 
-    void SetPadding(const Edge& padding)
-    {
-        padding_ = padding;
-    }
+  const Dimension &GetFocusRadiusDimension() const {
+    return focusRadiusDimension_;
+  }
 
-    const Color& GetFocusAnimationColor() const
-    {
-        return focusAnimationColor_;
-    }
+  const Dimension &GetGradientWidth() const { return gradientWidth_; }
 
-    const Dimension& GetFocusRadiusDimension() const
-    {
-        return focusRadiusDimension_;
-    }
+  const Dimension &GetActiveIndicatorMinWidth() const {
+    return activeIndicatorMinWidth_;
+  }
 
-    const Dimension& GetGradientWidth() const
-    {
-        return gradientWidth_;
-    }
+  const EventMarker &GetDomChangeEventId() const { return domChangeEventId_; }
 
-    const Dimension& GetActiveIndicatorMinWidth() const
-    {
-        return activeIndicatorMinWidth_;
-    }
+  void SetDomChangeEventId(const EventMarker &domChangeEventId) {
+    domChangeEventId_ = domChangeEventId;
+  }
 
-    const EventMarker& GetDomChangeEventId() const
-    {
-        return domChangeEventId_;
-    }
+  void SetBarPosition(BarPosition barPosition) { barPosition_ = barPosition; }
+  BarPosition GetBarPosition() const { return barPosition_; }
 
-    void SetDomChangeEventId(const EventMarker& domChangeEventId)
-    {
-        domChangeEventId_ = domChangeEventId;
-    }
+  void InitNavigationBarStyle();
+  void InitBottomTabStyle(const RefPtr<TabTheme> &theme);
+  // Called by element on perform build process.
+  void BuildItems(std::list<RefPtr<TabBarItemComponent>> &items);
+  void UpdateItemStyle(const RefPtr<TabBarItemComponent> &item);
 
-    void SetBarPosition(BarPosition barPosition)
-    {
-        barPosition_ = barPosition;
-    }
-    BarPosition GetBarPosition() const
-    {
-        return barPosition_;
-    }
+  void ResetIndicator() {
+    indicator_.Reset();
+    focusIndicator_.Reset();
+  }
 
-    void InitNavigationBarStyle();
-    void InitBottomTabStyle(const RefPtr<TabTheme>& theme);
-    // Called by element on perform build process.
-    void BuildItems(std::list<RefPtr<TabBarItemComponent>>& items);
-    void UpdateItemStyle(const RefPtr<TabBarItemComponent>& item);
+  void SetAlignment(Alignment alignment) { itemAlignment_ = alignment; }
 
-    void ResetIndicator()
-    {
-        indicator_.Reset();
-        focusIndicator_.Reset();
-    }
+  const Color &GetIndicatorColor() const { return indicatorColor_.value(); }
 
-    void SetAlignment(Alignment alignment)
-    {
-        itemAlignment_ = alignment;
-    }
+  void SetIndicatorColor(const Color &color) { indicatorColor_ = color; }
 
-    const Color& GetIndicatorColor() const
-    {
-        return indicatorColor_.value();
-    }
-
-    void SetIndicatorColor(const Color& color)
-    {
-        indicatorColor_ = color;
-    }
-
-    bool HasIndicatorColor() const
-    {
-        return indicatorColor_.has_value();
-    }
+  bool HasIndicatorColor() const { return indicatorColor_.has_value(); }
 
 private:
-    bool vertical_ { false }; // the tab is vertical or not, default value is false
+  bool vertical_{false}; // the tab is vertical or not, default value is false
 
-    TabBarIndicatorType indicatorSize_ { TabBarIndicatorType::LABEL };
-    TabBarMode mode_ { TabBarMode::FIXED };
-    Edge labelPadding_;
-    Edge padding_;
+  TabBarIndicatorType indicatorSize_{TabBarIndicatorType::LABEL};
+  TabBarMode mode_{TabBarMode::FIXED};
+  Edge labelPadding_;
+  Edge padding_;
 
-    Color focusAnimationColor_ = Color::WHITE;
-    Dimension focusRadiusDimension_;
-    Dimension gradientWidth_;
-    Dimension activeIndicatorMinWidth_;
+  Color focusAnimationColor_ = Color::WHITE;
+  Dimension focusRadiusDimension_;
+  Dimension gradientWidth_;
+  Dimension activeIndicatorMinWidth_;
 
-    RefPtr<BoxComponent> indicator_;
-    RefPtr<BoxComponent> focusIndicator_;
-    RefPtr<TabController> controller_;
+  RefPtr<BoxComponent> indicator_;
+  RefPtr<BoxComponent> focusIndicator_;
+  RefPtr<TabController> controller_;
 
-    bool usingDefaultStyle_ { false };
-    TextStyle activeTextStyle_;
-    TextStyle inactiveTextStyle_;
-    Color activeColor_;
-    Color inactiveColor_;
-    std::optional<Color> indicatorColor_;
-    Alignment itemAlignment_ = Alignment::CENTER;
-    EventMarker domChangeEventId_;
-    BarPosition barPosition_ = BarPosition::START;
+  bool usingDefaultStyle_{false};
+  TextStyle activeTextStyle_;
+  TextStyle inactiveTextStyle_;
+  Color activeColor_;
+  Color inactiveColor_;
+  std::optional<Color> indicatorColor_;
+  Alignment itemAlignment_ = Alignment::CENTER;
+  EventMarker domChangeEventId_;
+  BarPosition barPosition_ = BarPosition::START;
 };
 
 } // namespace OHOS::Ace

@@ -21,10 +21,10 @@
 namespace OHOS::Ace {
 
 class TipElement : public RenderElement {
-    DECLARE_ACE_TYPE(TipElement, RenderElement);
+  DECLARE_ACE_TYPE(TipElement, RenderElement);
 
 public:
-    void PerformBuild() override;
+  void PerformBuild() override;
 };
 
 } // namespace OHOS::Ace

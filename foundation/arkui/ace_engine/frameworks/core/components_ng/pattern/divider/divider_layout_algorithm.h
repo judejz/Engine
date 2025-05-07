@@ -20,26 +20,27 @@
 namespace OHOS::Ace::NG {
 // DividerLayoutAlgorithm acts as the underlying divider layout.
 class ACE_EXPORT DividerLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(DividerLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(DividerLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    DividerLayoutAlgorithm();
-    ~DividerLayoutAlgorithm() override = default;
+  DividerLayoutAlgorithm();
+  ~DividerLayoutAlgorithm() override = default;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
-    float GetConstrainStrokeWidth() const;
-    float GetDividerLength() const;
-    bool GetVertical() const;
-    bool GetStrokeWidthLimitation() const;
+  float GetConstrainStrokeWidth() const;
+  float GetDividerLength() const;
+  bool GetVertical() const;
+  bool GetStrokeWidthLimitation() const;
 
 private:
-    float constrainStrokeWidth_ = 0;
-    float dividerLength_ = 0;
-    bool vertical_ = false;
-    bool strokeWidthLimitation_ = true;
-    ACE_DISALLOW_COPY_AND_MOVE(DividerLayoutAlgorithm);
+  float constrainStrokeWidth_ = 0;
+  float dividerLength_ = 0;
+  bool vertical_ = false;
+  bool strokeWidthLimitation_ = true;
+  ACE_DISALLOW_COPY_AND_MOVE(DividerLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_DIVIDER_DIVIDER_LAYOUT_ALGORITHM_H

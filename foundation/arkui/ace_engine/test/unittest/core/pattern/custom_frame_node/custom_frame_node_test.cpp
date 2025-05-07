@@ -35,27 +35,22 @@ const std::string CHILD_NODE = "ChildNode";
 
 class CustomFrameNodeTestNg : public testing::Test {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
 
 protected:
-    static RefPtr<FrameNode> CreateNode();
+  static RefPtr<FrameNode> CreateNode();
 };
 
-void CustomFrameNodeTestNg::SetUpTestSuite()
-{
-    MockPipelineContext::SetUp();
+void CustomFrameNodeTestNg::SetUpTestSuite() { MockPipelineContext::SetUp(); }
+
+void CustomFrameNodeTestNg::TearDownTestSuite() {
+  MockPipelineContext::TearDown();
 }
 
-void CustomFrameNodeTestNg::TearDownTestSuite()
-{
-    MockPipelineContext::TearDown();
-}
-
-RefPtr<FrameNode> CustomFrameNodeTestNg::CreateNode()
-{
-    auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
-    return CustomFrameNode::GetOrCreateCustomFrameNode(nodeId);
+RefPtr<FrameNode> CustomFrameNodeTestNg::CreateNode() {
+  auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
+  return CustomFrameNode::GetOrCreateCustomFrameNode(nodeId);
 }
 
 /**
@@ -63,10 +58,10 @@ RefPtr<FrameNode> CustomFrameNodeTestNg::CreateNode()
  * @tc.desc: Test the create of CustomFrameNode.
  * @tc.type: FUNC
  */
-HWTEST_F(CustomFrameNodeTestNg, CustomFrameNodeFrameNodeCreator001, TestSize.Level1)
-{
-    RefPtr<FrameNode> customFrameNode = CreateNode();
-    ASSERT_NE(customFrameNode, nullptr);
+HWTEST_F(CustomFrameNodeTestNg, CustomFrameNodeFrameNodeCreator001,
+         TestSize.Level1) {
+  RefPtr<FrameNode> customFrameNode = CreateNode();
+  ASSERT_NE(customFrameNode, nullptr);
 }
 
 /**
@@ -74,30 +69,32 @@ HWTEST_F(CustomFrameNodeTestNg, CustomFrameNodeFrameNodeCreator001, TestSize.Lev
  * @tc.desc: Test creation of renderNodeModifier_ in CustomFrameNode.
  * @tc.type: FUNC
  */
-HWTEST_F(CustomFrameNodeTestNg, CustomFrameNodeRenderNodeModifierCreate001, TestSize.Level1)
-{
-    RefPtr<FrameNode> customFrameNode = CreateNode();
-    ASSERT_NE(customFrameNode, nullptr);
-    RefPtr<FrameNode> childNode_0 = FrameNode::CreateFrameNode(CHILD_NODE, 0, AceType::MakeRefPtr<Pattern>());
-    auto pattern = customFrameNode->GetPattern<CustomFrameNodePattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(CustomFrameNodeTestNg, CustomFrameNodeRenderNodeModifierCreate001,
+         TestSize.Level1) {
+  RefPtr<FrameNode> customFrameNode = CreateNode();
+  ASSERT_NE(customFrameNode, nullptr);
+  RefPtr<FrameNode> childNode_0 =
+      FrameNode::CreateFrameNode(CHILD_NODE, 0, AceType::MakeRefPtr<Pattern>());
+  auto pattern = customFrameNode->GetPattern<CustomFrameNodePattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step1.Create RenderNodeModifier by CreateNodePaintMethod.
-     * @tc.expected: renderNodeModifier_ in pattern is nullptr, it created by fire CreateNodePaintMethod function.
-     */
-    ASSERT_EQ(pattern->renderNodeModifier_, nullptr);
-    pattern->CreateNodePaintMethod();
-    ASSERT_NE(pattern->renderNodeModifier_, nullptr);
+  /**
+   * @tc.steps: step1.Create RenderNodeModifier by CreateNodePaintMethod.
+   * @tc.expected: renderNodeModifier_ in pattern is nullptr, it created by fire
+   * CreateNodePaintMethod function.
+   */
+  ASSERT_EQ(pattern->renderNodeModifier_, nullptr);
+  pattern->CreateNodePaintMethod();
+  ASSERT_NE(pattern->renderNodeModifier_, nullptr);
 
-    /**
-     * @tc.steps: step2. Create RenderNodeModifier by SetDrawCallback.
-     * @tc.expected: renderNodeModifier_ in pattern is nullptr.
-     */
-    pattern->renderNodeModifier_ = nullptr;
-    ASSERT_EQ(pattern->renderNodeModifier_, nullptr);
-    pattern->SetDrawCallback(nullptr);
-    ASSERT_NE(pattern->renderNodeModifier_, nullptr);
+  /**
+   * @tc.steps: step2. Create RenderNodeModifier by SetDrawCallback.
+   * @tc.expected: renderNodeModifier_ in pattern is nullptr.
+   */
+  pattern->renderNodeModifier_ = nullptr;
+  ASSERT_EQ(pattern->renderNodeModifier_, nullptr);
+  pattern->SetDrawCallback(nullptr);
+  ASSERT_NE(pattern->renderNodeModifier_, nullptr);
 }
 
 /**
@@ -105,34 +102,36 @@ HWTEST_F(CustomFrameNodeTestNg, CustomFrameNodeRenderNodeModifierCreate001, Test
  * @tc.desc: Test Invalidate function in CustomFrameNode.
  * @tc.type: FUNC
  */
-HWTEST_F(CustomFrameNodeTestNg, CustomFrameNodeRenderNodeInvalidate001, TestSize.Level1)
-{
-    RefPtr<FrameNode> customFrameNode = CreateNode();
-    ASSERT_NE(customFrameNode, nullptr);
-    RefPtr<FrameNode> childNode_0 = FrameNode::CreateFrameNode(CHILD_NODE, 0, AceType::MakeRefPtr<Pattern>());
-    auto pattern = customFrameNode->GetPattern<CustomFrameNodePattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(CustomFrameNodeTestNg, CustomFrameNodeRenderNodeInvalidate001,
+         TestSize.Level1) {
+  RefPtr<FrameNode> customFrameNode = CreateNode();
+  ASSERT_NE(customFrameNode, nullptr);
+  RefPtr<FrameNode> childNode_0 =
+      FrameNode::CreateFrameNode(CHILD_NODE, 0, AceType::MakeRefPtr<Pattern>());
+  auto pattern = customFrameNode->GetPattern<CustomFrameNodePattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step1. Call Invalidate without renderNodeModifier_.
-     * @tc.expected: Process success without crash.
-     */
-    ASSERT_EQ(pattern->renderNodeModifier_, nullptr);
-    pattern->Invalidate();
+  /**
+   * @tc.steps: step1. Call Invalidate without renderNodeModifier_.
+   * @tc.expected: Process success without crash.
+   */
+  ASSERT_EQ(pattern->renderNodeModifier_, nullptr);
+  pattern->Invalidate();
 
-    /**
-     * @tc.steps: step2.Create RenderNodeModifier by CreateNodePaintMethod.
-     * @tc.expected: renderNodeModifier_ in pattern is nullptr, it created by fire CreateNodePaintMethod function.
-     */
-    pattern->CreateNodePaintMethod();
-    ASSERT_NE(pattern->renderNodeModifier_, nullptr);
+  /**
+   * @tc.steps: step2.Create RenderNodeModifier by CreateNodePaintMethod.
+   * @tc.expected: renderNodeModifier_ in pattern is nullptr, it created by fire
+   * CreateNodePaintMethod function.
+   */
+  pattern->CreateNodePaintMethod();
+  ASSERT_NE(pattern->renderNodeModifier_, nullptr);
 
-    /**
-     * @tc.steps: step3. Create RenderNodeModifier by SetDrawCallback.
-     * @tc.expected: renderNodeModifier_ in pattern is nullptr.
-     */
-    ASSERT_EQ(pattern->renderNodeModifier_->renderNodeFlag_->Get(), 0);
-    pattern->Invalidate();
-    ASSERT_EQ(pattern->renderNodeModifier_->renderNodeFlag_->Get(), 1);
+  /**
+   * @tc.steps: step3. Create RenderNodeModifier by SetDrawCallback.
+   * @tc.expected: renderNodeModifier_ in pattern is nullptr.
+   */
+  ASSERT_EQ(pattern->renderNodeModifier_->renderNodeFlag_->Get(), 0);
+  pattern->Invalidate();
+  ASSERT_EQ(pattern->renderNodeModifier_->renderNodeFlag_->Get(), 1);
 }
 } // namespace OHOS::Ace::NG

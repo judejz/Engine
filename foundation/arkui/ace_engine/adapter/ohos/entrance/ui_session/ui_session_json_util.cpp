@@ -19,172 +19,155 @@
 
 namespace OHOS::Ace {
 
-InspectorJsonValue::InspectorJsonValue(JsonObject* object) : object_(object) {}
+InspectorJsonValue::InspectorJsonValue(JsonObject *object) : object_(object) {}
 
-InspectorJsonValue::InspectorJsonValue(JsonObject* object, bool isRoot) : object_(object), isRoot_(isRoot) {}
+InspectorJsonValue::InspectorJsonValue(JsonObject *object, bool isRoot)
+    : object_(object), isRoot_(isRoot) {}
 
-InspectorJsonValue::~InspectorJsonValue()
-{
-    if (object_ != nullptr && isRoot_) {
-        cJSON_Delete(object_);
-    }
-    object_ = nullptr;
+InspectorJsonValue::~InspectorJsonValue() {
+  if (object_ != nullptr && isRoot_) {
+    cJSON_Delete(object_);
+  }
+  object_ = nullptr;
 }
 
-bool InspectorJsonValue::Contains(const std::string& key) const
-{
-    return cJSON_HasObjectItem(object_, key.c_str());
+bool InspectorJsonValue::Contains(const std::string &key) const {
+  return cJSON_HasObjectItem(object_, key.c_str());
 }
 
-bool InspectorJsonValue::IsObject() const
-{
-    return cJSON_IsObject(object_);
+bool InspectorJsonValue::IsObject() const { return cJSON_IsObject(object_); }
+
+bool InspectorJsonValue::Put(const char *key, const char *value) {
+  if (!value || !key) {
+    return false;
+  }
+
+  cJSON *child = cJSON_CreateString(value);
+  if (child == nullptr) {
+    return false;
+  }
+  cJSON_AddItemToObject(object_, key, child);
+  return true;
 }
 
-bool InspectorJsonValue::Put(const char* key, const char* value)
-{
-    if (!value || !key) {
-        return false;
-    }
+bool InspectorJsonValue::Put(const char *key,
+                             const std::unique_ptr<InspectorJsonValue> &value) {
+  if (!value || !key) {
+    return false;
+  }
+  cJSON *jsonObject = cJSON_Duplicate(value->GetJsonObject(), true);
+  if (jsonObject == nullptr) {
+    return false;
+  }
 
-    cJSON* child = cJSON_CreateString(value);
-    if (child == nullptr) {
-        return false;
-    }
-    cJSON_AddItemToObject(object_, key, child);
-    return true;
-}
-
-bool InspectorJsonValue::Put(const char* key, const std::unique_ptr<InspectorJsonValue>& value)
-{
-    if (!value || !key) {
-        return false;
-    }
-    cJSON* jsonObject = cJSON_Duplicate(value->GetJsonObject(), true);
-    if (jsonObject == nullptr) {
-        return false;
-    }
-
-    cJSON_AddItemToObject(object_, key, jsonObject);
-    return true;
+  cJSON_AddItemToObject(object_, key, jsonObject);
+  return true;
 }
 
 // add item to array
-bool InspectorJsonValue::Put(const std::unique_ptr<InspectorJsonValue>& value)
-{
-    if (!value) {
-        return false;
-    }
-    cJSON* jsonObject = cJSON_Duplicate(value->GetJsonObject(), true);
-    if (jsonObject == nullptr) {
-        return false;
-    }
+bool InspectorJsonValue::Put(const std::unique_ptr<InspectorJsonValue> &value) {
+  if (!value) {
+    return false;
+  }
+  cJSON *jsonObject = cJSON_Duplicate(value->GetJsonObject(), true);
+  if (jsonObject == nullptr) {
+    return false;
+  }
 
-    cJSON_AddItemToArray(object_, jsonObject);
-    return true;
+  cJSON_AddItemToArray(object_, jsonObject);
+  return true;
 }
 
-bool InspectorJsonValue::Put(const char* key, size_t value)
-{
-    if (key == nullptr) {
-        return false;
-    }
+bool InspectorJsonValue::Put(const char *key, size_t value) {
+  if (key == nullptr) {
+    return false;
+  }
 
-    cJSON* child = cJSON_CreateNumber(static_cast<double>(value));
-    if (child == nullptr) {
-        return false;
-    }
-    cJSON_AddItemToObject(object_, key, child);
-    return true;
+  cJSON *child = cJSON_CreateNumber(static_cast<double>(value));
+  if (child == nullptr) {
+    return false;
+  }
+  cJSON_AddItemToObject(object_, key, child);
+  return true;
 }
 
-bool InspectorJsonValue::Put(const char* key, int32_t value)
-{
-    if (key == nullptr) {
-        return false;
-    }
+bool InspectorJsonValue::Put(const char *key, int32_t value) {
+  if (key == nullptr) {
+    return false;
+  }
 
-    cJSON* child = cJSON_CreateNumber(static_cast<double>(value));
-    if (child == nullptr) {
-        return false;
-    }
-    cJSON_AddItemToObject(object_, key, child);
-    return true;
+  cJSON *child = cJSON_CreateNumber(static_cast<double>(value));
+  if (child == nullptr) {
+    return false;
+  }
+  cJSON_AddItemToObject(object_, key, child);
+  return true;
 }
 
-bool InspectorJsonValue::Put(const char* key, int64_t value)
-{
-    return Put(key, static_cast<double>(value));
+bool InspectorJsonValue::Put(const char *key, int64_t value) {
+  return Put(key, static_cast<double>(value));
 }
 
-bool InspectorJsonValue::Put(const char* key, double value)
-{
-    if (key == nullptr) {
-        return false;
-    }
+bool InspectorJsonValue::Put(const char *key, double value) {
+  if (key == nullptr) {
+    return false;
+  }
 
-    cJSON* child = cJSON_CreateNumber(value);
-    if (child == nullptr) {
-        return false;
-    }
-    cJSON_AddItemToObject(object_, key, child);
-    return true;
+  cJSON *child = cJSON_CreateNumber(value);
+  if (child == nullptr) {
+    return false;
+  }
+  cJSON_AddItemToObject(object_, key, child);
+  return true;
 }
 
-bool InspectorJsonValue::Put(const char* key, bool value)
-{
-    if (key == nullptr) {
-        return false;
-    }
+bool InspectorJsonValue::Put(const char *key, bool value) {
+  if (key == nullptr) {
+    return false;
+  }
 
-    cJSON* child = cJSON_CreateBool(value);
-    if (child == nullptr) {
-        return false;
-    }
-    cJSON_AddItemToObject(object_, key, child);
-    return true;
+  cJSON *child = cJSON_CreateBool(value);
+  if (child == nullptr) {
+    return false;
+  }
+  cJSON_AddItemToObject(object_, key, child);
+  return true;
 }
 
-bool InspectorJsonValue::Replace(const char* key, const char* value)
-{
-    if ((value == nullptr) || (key == nullptr)) {
-        return false;
-    }
+bool InspectorJsonValue::Replace(const char *key, const char *value) {
+  if ((value == nullptr) || (key == nullptr)) {
+    return false;
+  }
 
-    cJSON* child = cJSON_CreateString(value);
-    if (child == nullptr) {
-        return false;
-    }
-    if (!cJSON_ReplaceItemInObject(object_, key, child)) {
-        cJSON_Delete(child);
-        return false;
-    }
-    return true;
+  cJSON *child = cJSON_CreateString(value);
+  if (child == nullptr) {
+    return false;
+  }
+  if (!cJSON_ReplaceItemInObject(object_, key, child)) {
+    cJSON_Delete(child);
+    return false;
+  }
+  return true;
 }
 
-const JsonObject* InspectorJsonValue::GetJsonObject() const
-{
-    return object_;
-}
+const JsonObject *InspectorJsonValue::GetJsonObject() const { return object_; }
 
-std::string InspectorJsonValue::ToString()
-{
-    std::string result;
-    if (!object_) {
-        return result;
-    }
-
-    // It is null-terminated.
-    char* unformatted = cJSON_PrintUnformatted(object_);
-    if (unformatted != nullptr) {
-        result = unformatted;
-        cJSON_free(unformatted);
-    }
+std::string InspectorJsonValue::ToString() {
+  std::string result;
+  if (!object_) {
     return result;
+  }
+
+  // It is null-terminated.
+  char *unformatted = cJSON_PrintUnformatted(object_);
+  if (unformatted != nullptr) {
+    result = unformatted;
+    cJSON_free(unformatted);
+  }
+  return result;
 }
 
-std::shared_ptr<InspectorJsonValue> InspectorJsonUtil::Create(bool isRoot)
-{
-    return std::make_shared<InspectorJsonValue>(cJSON_CreateObject(), isRoot);
+std::shared_ptr<InspectorJsonValue> InspectorJsonUtil::Create(bool isRoot) {
+  return std::make_shared<InspectorJsonValue>(cJSON_CreateObject(), isRoot);
 }
 } // namespace OHOS::Ace

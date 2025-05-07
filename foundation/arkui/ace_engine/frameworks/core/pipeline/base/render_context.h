@@ -23,44 +23,36 @@
 
 namespace OHOS::Ace {
 
-template<typename T>
-T* CastLayerAs(RenderLayer layer)
-{
-    return static_cast<T*>(layer);
+template <typename T> T *CastLayerAs(RenderLayer layer) {
+  return static_cast<T *>(layer);
 }
 
 class RenderNode;
 class RenderContext : public virtual AceType {
-    DECLARE_ACE_TYPE(RenderContext, AceType);
+  DECLARE_ACE_TYPE(RenderContext, AceType);
 
 public:
-    ~RenderContext() override = default;
+  ~RenderContext() override = default;
 
-    static RefPtr<RenderContext> Create();
+  static RefPtr<RenderContext> Create();
 
-    virtual void Repaint(const RefPtr<RenderNode>&) = 0;
-    virtual void PaintChild(const RefPtr<RenderNode>&, const Offset& offset) = 0;
-    virtual bool IsIntersectWith(const RefPtr<RenderNode>& child, Offset& offset) { return true; }
-    virtual void Restore() = 0;
-    virtual void SetClipHole(Rect clipHole)
-    {
-        clipHole_ = clipHole;
-    }
+  virtual void Repaint(const RefPtr<RenderNode> &) = 0;
+  virtual void PaintChild(const RefPtr<RenderNode> &, const Offset &offset) = 0;
+  virtual bool IsIntersectWith(const RefPtr<RenderNode> &child,
+                               Offset &offset) {
+    return true;
+  }
+  virtual void Restore() = 0;
+  virtual void SetClipHole(Rect clipHole) { clipHole_ = clipHole; }
 
-    void SetNeedRestoreHole(bool restore)
-    {
-        needRestoreHole_ = restore;
-    }
+  void SetNeedRestoreHole(bool restore) { needRestoreHole_ = restore; }
 
-    bool GetNeedRestoreHole() const
-    {
-        return needRestoreHole_;
-    }
+  bool GetNeedRestoreHole() const { return needRestoreHole_; }
 
 protected:
-    RenderContext() = default;
-    Rect clipHole_;
-    bool needRestoreHole_ = false;
+  RenderContext() = default;
+  Rect clipHole_;
+  bool needRestoreHole_ = false;
 };
 
 } // namespace OHOS::Ace

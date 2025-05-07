@@ -20,14 +20,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> RefreshComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<RefreshElement>();
+RefPtr<Element> RefreshComponent::CreateElement() {
+  return AceType::MakeRefPtr<RefreshElement>();
 }
 
-RefPtr<RenderNode> RefreshComponent::CreateRenderNode()
-{
-    return RenderRefresh::Create();
+RefPtr<RenderNode> RefreshComponent::CreateRenderNode() {
+  return RenderRefresh::Create();
 }
 
 } // namespace OHOS::Ace

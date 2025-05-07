@@ -22,14 +22,14 @@
 namespace OHOS {
 namespace ImagePlugin {
 struct HevcSoftDecodeParam {
-    GridInfo gridInfo {};
-    Media::PixelFormat dstPixFmt = Media::PixelFormat::UNKNOWN;
-    uint8_t *dstBuffer = nullptr;
-    uint32_t bufferSize = 0;
-    uint32_t dstStride = 0;
-    void *hwBuffer = nullptr;
+  GridInfo gridInfo{};
+  Media::PixelFormat dstPixFmt = Media::PixelFormat::UNKNOWN;
+  uint8_t *dstBuffer = nullptr;
+  uint32_t bufferSize = 0;
+  uint32_t dstStride = 0;
+  void *hwBuffer = nullptr;
 };
 } // namespace ImagePlugin
 } // namespace OHOS
 
-#endif //PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEVC_SW_DECODE_PARAM_H
+#endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEVC_SW_DECODE_PARAM_H

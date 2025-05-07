@@ -22,40 +22,31 @@
 
 namespace OHOS {
 namespace MMI {
-std::shared_ptr<AxisEvent> AxisEvent::from(std::shared_ptr<InputEvent> inputEvent)
-{
-    return nullptr;
+std::shared_ptr<AxisEvent>
+AxisEvent::from(std::shared_ptr<InputEvent> inputEvent) {
+  return nullptr;
 }
 
 AxisEvent::AxisEvent(int32_t eventType) : InputEvent(eventType) {}
 
 AxisEvent::~AxisEvent() {}
 
-std::shared_ptr<AxisEvent> AxisEvent::Create()
-{
-    auto event = std::shared_ptr<AxisEvent>(new (std::nothrow) AxisEvent(InputEvent::EVENT_TYPE_AXIS));
-    CHKPP(event);
-    return event;
+std::shared_ptr<AxisEvent> AxisEvent::Create() {
+  auto event = std::shared_ptr<AxisEvent>(
+      new (std::nothrow) AxisEvent(InputEvent::EVENT_TYPE_AXIS));
+  CHKPP(event);
+  return event;
 }
 
-int32_t AxisEvent::GetAxisAction()
-{
-    return 0;
-}
+int32_t AxisEvent::GetAxisAction() { return 0; }
 
 void AxisEvent::SetAxisAction(int32_t axisAction) {}
 
-int32_t AxisEvent::GetAxisType() const
-{
-    return 0;
-}
+int32_t AxisEvent::GetAxisType() const { return 0; }
 
 void AxisEvent::SetAxisType(int32_t axisType) {}
 
-int32_t AxisEvent::GetAxisValue() const
-{
-    return 0;
-}
+int32_t AxisEvent::GetAxisValue() const { return 0; }
 
 void AxisEvent::SetAxisValue(int32_t axisValue) {}
 } // namespace MMI

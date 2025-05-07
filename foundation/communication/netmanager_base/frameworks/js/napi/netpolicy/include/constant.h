@@ -22,7 +22,8 @@ constexpr const char *EVENT_POLICY_UID_POLICY = "netUidPolicyChange";
 constexpr const char *EVENT_POLICY_UID_RULE = "netUidRuleChange";
 constexpr const char *EVENT_POLICY_METERED_IFACES = "netMeteredIfacesChange";
 constexpr const char *EVENT_POLICY_QUOTA_POLICY = "netQuotaPolicyChange";
-constexpr const char *EVENT_POLICY_BACKGROUND_POLICY = "netBackgroundPolicyChange";
+constexpr const char *EVENT_POLICY_BACKGROUND_POLICY =
+    "netBackgroundPolicyChange";
 constexpr const char *EVENT_POLICY_STRATEGY_SWITCH = "netStrategySwitch";
 
 constexpr const char *KEY_POLICY = "policy";

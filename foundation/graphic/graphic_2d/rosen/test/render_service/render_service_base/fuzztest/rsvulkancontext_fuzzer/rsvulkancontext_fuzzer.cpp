@@ -31,84 +31,80 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-const uint8_t* g_data = nullptr;
+const uint8_t *g_data = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 } // namespace
 
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
-bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSomethingInterestingWithMyAPI(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    RsVulkanInterface rsVulkanInterface;
-    rsVulkanInterface.Init();
-    rsVulkanInterface.CreateInstance();
-    rsVulkanInterface.SelectPhysicalDevice();
-    rsVulkanInterface.CreateDevice();
-    rsVulkanInterface.GetRsVkMemStat();
-    rsVulkanInterface.IsValid();
-    rsVulkanInterface.CreateSkiaGetProc();
-    rsVulkanInterface.GetMemoryHandler();
-    rsVulkanInterface.GetPhysicalDevice();
-    rsVulkanInterface.GetDevice();
-    rsVulkanInterface.GetQueue();
-    rsVulkanInterface.GetGrVkBackendContext();
-    rsVulkanInterface.GetVulkanVersion();
-    rsVulkanInterface.GetDrawingContext();
-    rsVulkanInterface.GetHardWareGrContext();
-    rsVulkanInterface.GetHardwareQueue();
-    rsVulkanInterface.OpenLibraryHandle();
-    rsVulkanInterface.SetupLoaderProcAddresses();
-    rsVulkanInterface.CloseLibraryHandle();
-    auto& rsVulkanContext = OHOS::Rosen::RsVulkanContext::GetSingleton();
-    rsVulkanContext.SetIsProtected(true);
-    rsVulkanContext.GetRsVulkanInterface();
-    rsVulkanContext.IsValid();
-    rsVulkanContext.CreateSkiaGetProc();
-    rsVulkanContext.GetRsVkMemStat();
-    rsVulkanContext.GetPhysicalDevice();
-    rsVulkanContext.GetDevice();
-    rsVulkanContext.GetQueue();
-    rsVulkanContext.GetGrVkBackendContext();
-    rsVulkanContext.GetVulkanVersion();
-    rsVulkanContext.CreateDrawingContext();
-    rsVulkanContext.GetDrawingContext();
-    rsVulkanContext.ClearGrContext();
-    rsVulkanContext.GetHardWareGrContext();
-    rsVulkanContext.GetHardwareQueue();
-    rsVulkanContext.GetMemoryHandler();
-    rsVulkanContext.GetIsProtected();
-    return true;
+  RsVulkanInterface rsVulkanInterface;
+  rsVulkanInterface.Init();
+  rsVulkanInterface.CreateInstance();
+  rsVulkanInterface.SelectPhysicalDevice();
+  rsVulkanInterface.CreateDevice();
+  rsVulkanInterface.GetRsVkMemStat();
+  rsVulkanInterface.IsValid();
+  rsVulkanInterface.CreateSkiaGetProc();
+  rsVulkanInterface.GetMemoryHandler();
+  rsVulkanInterface.GetPhysicalDevice();
+  rsVulkanInterface.GetDevice();
+  rsVulkanInterface.GetQueue();
+  rsVulkanInterface.GetGrVkBackendContext();
+  rsVulkanInterface.GetVulkanVersion();
+  rsVulkanInterface.GetDrawingContext();
+  rsVulkanInterface.GetHardWareGrContext();
+  rsVulkanInterface.GetHardwareQueue();
+  rsVulkanInterface.OpenLibraryHandle();
+  rsVulkanInterface.SetupLoaderProcAddresses();
+  rsVulkanInterface.CloseLibraryHandle();
+  auto &rsVulkanContext = OHOS::Rosen::RsVulkanContext::GetSingleton();
+  rsVulkanContext.SetIsProtected(true);
+  rsVulkanContext.GetRsVulkanInterface();
+  rsVulkanContext.IsValid();
+  rsVulkanContext.CreateSkiaGetProc();
+  rsVulkanContext.GetRsVkMemStat();
+  rsVulkanContext.GetPhysicalDevice();
+  rsVulkanContext.GetDevice();
+  rsVulkanContext.GetQueue();
+  rsVulkanContext.GetGrVkBackendContext();
+  rsVulkanContext.GetVulkanVersion();
+  rsVulkanContext.CreateDrawingContext();
+  rsVulkanContext.GetDrawingContext();
+  rsVulkanContext.ClearGrContext();
+  rsVulkanContext.GetHardWareGrContext();
+  rsVulkanContext.GetHardwareQueue();
+  rsVulkanContext.GetMemoryHandler();
+  rsVulkanContext.GetIsProtected();
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoSomethingInterestingWithMyAPI(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoSomethingInterestingWithMyAPI(data, size);
+  return 0;
 }

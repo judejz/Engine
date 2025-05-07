@@ -14,66 +14,72 @@
  */
 
 #include "meta/meta.h"
-#include <functional>
 #include "common/log.h"
 #include "meta.h"
+#include <functional>
 
 /**
  * Steps of Adding New Tag
  *
  * 1. In meta_key.h, Add a Tag.
  * 2. In meta.h, Register Tag key Value mapping.
- *    Example: DEFINE_INSERT_GET_FUNC(tagCharSeq == Tag::TAGNAME, TAGTYPE, AnyValueType::VALUETYPE)
- * 3. In meta.cpp, Register default value to g_metadataDefaultValueMap ({Tag::TAGNAME, defaultTAGTYPE}).
+ *    Example: DEFINE_INSERT_GET_FUNC(tagCharSeq == Tag::TAGNAME, TAGTYPE,
+ *AnyValueType::VALUETYPE)
+ * 3. In meta.cpp, Register default value to g_metadataDefaultValueMap
+ *({Tag::TAGNAME, defaultTAGTYPE}).
  * 4. In order to support Enum/Bool Value Getter Setter from AVFormat,
  *    In meta.cpp, Register Tag key getter setter function mapping.
  *    Example: DEFINE_METADATA_SETTER_GETTER_FUNC(SrcTAGNAME, int32_t/int64_t)
- *    For Int32/Int64 Type, update g_metadataGetterSetterMap/g_metadataGetterSetterInt64Map.
- *    For Bool Type, update g_metadataBoolVector.
+ *    For Int32/Int64 Type, update
+ *g_metadataGetterSetterMap/g_metadataGetterSetterInt64Map. For Bool Type,
+ *update g_metadataBoolVector.
  * 5. Update meta_func_unit_test.cpp to add the testcase of new added Tag Type.
  *
  * Theory:
  * App --> AVFormat(ndk) --> Meta --> Parcel(ipc) --> Meta
  * AVFormat only support: int, int64(Long), float, double, string, buffer
- * Parcel only support: bool, int8, int16, int32, int64, uint8, uint16, uint32, uint64, float, double, pointer, buffer
- * Meta (based on any) support : all types in theory.
+ * Parcel only support: bool, int8, int16, int32, int64, uint8, uint16, uint32,
+ *uint64, float, double, pointer, buffer Meta (based on any) support : all types
+ *in theory.
  *
- * Attention: Use AVFormat with Meta, with or without ipc, be care of the difference of supported types.
- * Currently, The ToParcel/FromParcel function(In Any.h) supports single value convert to/from parcel.
- * you can use meta's helper functions to handle the key and the correct value type:
- *    GetDefaultAnyValue: get the specified key's default value, It can get the value type.
- *    SetMetaData/GetMetaData: AVFormat use them to set/get enum/bool/int values,
- *    It can convert the integer to/from enum/bool automatically.
+ * Attention: Use AVFormat with Meta, with or without ipc, be care of the
+ *difference of supported types. Currently, The ToParcel/FromParcel function(In
+ *Any.h) supports single value convert to/from parcel. you can use meta's helper
+ *functions to handle the key and the correct value type: GetDefaultAnyValue:
+ *get the specified key's default value, It can get the value type.
+ *    SetMetaData/GetMetaData: AVFormat use them to set/get enum/bool/int
+ *values, It can convert the integer to/from enum/bool automatically.
  **/
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION, "Meta" };
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FOUNDATION,
+                                               "Meta"};
 }
 
 namespace OHOS {
 namespace Media {
 using namespace Plugins;
 
-#define DEFINE_METADATA_SETTER_GETTER_FUNC(EnumTypeName, ExtTypeName)                       \
-static bool Set##EnumTypeName(Meta& meta, const TagType& tag, ExtTypeName& value)           \
-{                                                                                           \
-    if (__is_enum(EnumTypeName)) {                                                          \
-        meta.SetData(tag, EnumTypeName(value));                                             \
-    } else {                                                                                \
-        meta.SetData(tag, value);                                                           \
-    }                                                                                       \
-    return true;                                                                            \
-}                                                                                           \
-                                                                                            \
-static bool Get##EnumTypeName(const Meta& meta, const TagType& tag, ExtTypeName& value)     \
-{                                                                                           \
-    EnumTypeName tmpValue;                                                                  \
-    if (meta.GetData(tag, tmpValue)) {                                                      \
-        value = static_cast<ExtTypeName>(tmpValue);                                         \
-        return true;                                                                        \
-    }                                                                                       \
-    return false;                                                                           \
-}
+#define DEFINE_METADATA_SETTER_GETTER_FUNC(EnumTypeName, ExtTypeName)          \
+  static bool Set##EnumTypeName(Meta &meta, const TagType &tag,                \
+                                ExtTypeName &value) {                          \
+    if (__is_enum(EnumTypeName)) {                                             \
+      meta.SetData(tag, EnumTypeName(value));                                  \
+    } else {                                                                   \
+      meta.SetData(tag, value);                                                \
+    }                                                                          \
+    return true;                                                               \
+  }                                                                            \
+                                                                               \
+  static bool Get##EnumTypeName(const Meta &meta, const TagType &tag,          \
+                                ExtTypeName &value) {                          \
+    EnumTypeName tmpValue;                                                     \
+    if (meta.GetData(tag, tmpValue)) {                                         \
+      value = static_cast<ExtTypeName>(tmpValue);                              \
+      return true;                                                             \
+    }                                                                          \
+    return false;                                                              \
+  }
 
 DEFINE_METADATA_SETTER_GETTER_FUNC(SrcInputType, int32_t)
 DEFINE_METADATA_SETTER_GETTER_FUNC(AudioSampleFormat, int32_t)
@@ -94,36 +100,55 @@ DEFINE_METADATA_SETTER_GETTER_FUNC(TemporalGopReferenceMode, int32_t)
 
 DEFINE_METADATA_SETTER_GETTER_FUNC(AudioChannelLayout, int64_t)
 
-#define  DEFINE_METADATA_SETTER_GETTER(tag, EnumType) {tag, std::make_pair(Set##EnumType, Get##EnumType)}
+#define DEFINE_METADATA_SETTER_GETTER(tag, EnumType)                           \
+  { tag, std::make_pair(Set##EnumType, Get##EnumType) }
 
-using  MetaSetterFunction = std::function<bool(Meta&, const TagType&, int32_t&)>;
-using  MetaGetterFunction = std::function<bool(const Meta&, const TagType&, int32_t&)>;
+using MetaSetterFunction =
+    std::function<bool(Meta &, const TagType &, int32_t &)>;
+using MetaGetterFunction =
+    std::function<bool(const Meta &, const TagType &, int32_t &)>;
 
-static std::map<TagType, std::pair<MetaSetterFunction, MetaGetterFunction>> g_metadataGetterSetterMap = {
-    DEFINE_METADATA_SETTER_GETTER(Tag::SRC_INPUT_TYPE, SrcInputType),
-    DEFINE_METADATA_SETTER_GETTER(Tag::AUDIO_SAMPLE_FORMAT, AudioSampleFormat),
-    DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_PIXEL_FORMAT, VideoPixelFormat),
-    DEFINE_METADATA_SETTER_GETTER(Tag::MEDIA_TYPE, MediaType),
-    DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_H264_PROFILE, VideoH264Profile),
-    DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_ROTATION, VideoRotation),
-    DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_ORIENTATION_TYPE, VideoOrientationType),
-    DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_COLOR_PRIMARIES, ColorPrimary),
-    DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_COLOR_TRC, TransferCharacteristic),
-    DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_COLOR_MATRIX_COEFF, MatrixCoefficient),
-    DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_H265_PROFILE, HEVCProfile),
-    DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_H265_LEVEL, HEVCLevel),
-    DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_CHROMA_LOCATION, ChromaLocation),
-    DEFINE_METADATA_SETTER_GETTER(Tag::MEDIA_FILE_TYPE, FileType),
-    DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_ENCODE_BITRATE_MODE, VideoEncodeBitrateMode),
-    DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE, TemporalGopReferenceMode),
+static std::map<TagType, std::pair<MetaSetterFunction, MetaGetterFunction>>
+    g_metadataGetterSetterMap = {
+        DEFINE_METADATA_SETTER_GETTER(Tag::SRC_INPUT_TYPE, SrcInputType),
+        DEFINE_METADATA_SETTER_GETTER(Tag::AUDIO_SAMPLE_FORMAT,
+                                      AudioSampleFormat),
+        DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_PIXEL_FORMAT,
+                                      VideoPixelFormat),
+        DEFINE_METADATA_SETTER_GETTER(Tag::MEDIA_TYPE, MediaType),
+        DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_H264_PROFILE,
+                                      VideoH264Profile),
+        DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_ROTATION, VideoRotation),
+        DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_ORIENTATION_TYPE,
+                                      VideoOrientationType),
+        DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_COLOR_PRIMARIES, ColorPrimary),
+        DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_COLOR_TRC,
+                                      TransferCharacteristic),
+        DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_COLOR_MATRIX_COEFF,
+                                      MatrixCoefficient),
+        DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_H265_PROFILE, HEVCProfile),
+        DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_H265_LEVEL, HEVCLevel),
+        DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_CHROMA_LOCATION,
+                                      ChromaLocation),
+        DEFINE_METADATA_SETTER_GETTER(Tag::MEDIA_FILE_TYPE, FileType),
+        DEFINE_METADATA_SETTER_GETTER(Tag::VIDEO_ENCODE_BITRATE_MODE,
+                                      VideoEncodeBitrateMode),
+        DEFINE_METADATA_SETTER_GETTER(
+            Tag::VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE,
+            TemporalGopReferenceMode),
 };
 
-using  MetaSetterInt64Function = std::function<bool(Meta&, const TagType&, int64_t&)>;
-using  MetaGetterInt64Function = std::function<bool(const Meta&, const TagType&, int64_t&)>;
-static std::map<TagType, std::pair<MetaSetterInt64Function, MetaGetterInt64Function>> g_metadataGetterSetterInt64Map = {
-        DEFINE_METADATA_SETTER_GETTER(Tag::AUDIO_CHANNEL_LAYOUT, AudioChannelLayout),
-        DEFINE_METADATA_SETTER_GETTER(Tag::AUDIO_OUTPUT_CHANNEL_LAYOUT, AudioChannelLayout)
-};
+using MetaSetterInt64Function =
+    std::function<bool(Meta &, const TagType &, int64_t &)>;
+using MetaGetterInt64Function =
+    std::function<bool(const Meta &, const TagType &, int64_t &)>;
+static std::map<TagType,
+                std::pair<MetaSetterInt64Function, MetaGetterInt64Function>>
+    g_metadataGetterSetterInt64Map = {
+        DEFINE_METADATA_SETTER_GETTER(Tag::AUDIO_CHANNEL_LAYOUT,
+                                      AudioChannelLayout),
+        DEFINE_METADATA_SETTER_GETTER(Tag::AUDIO_OUTPUT_CHANNEL_LAYOUT,
+                                      AudioChannelLayout)};
 
 static std::vector<TagType> g_metadataBoolVector = {
     Tag::VIDEO_COLOR_RANGE,
@@ -149,65 +174,62 @@ static std::vector<TagType> g_metadataBoolVector = {
     Tag::AV_PLAYER_IS_DRM_PROTECTED,
     Tag::AV_PLAYER_DOWNLOAD_TIME_OUT,
     Tag::VIDEO_ENCODER_PER_FRAME_DISCARD,
-    Tag::VIDEO_ENCODER_ENABLE_WATERMARK
-};
+    Tag::VIDEO_ENCODER_ENABLE_WATERMARK};
 
-bool SetMetaData(Meta& meta, const TagType& tag, int32_t value)
-{
-    auto iter = g_metadataGetterSetterMap.find(tag);
-    if (iter == g_metadataGetterSetterMap.end()) {
-        if (std::find(g_metadataBoolVector.begin(), g_metadataBoolVector.end(), tag) != g_metadataBoolVector.end()) {
-            meta.SetData(tag, value != 0 ? true : false);
-            return true;
-        }
-        meta.SetData(tag, value);
-        return true;
+bool SetMetaData(Meta &meta, const TagType &tag, int32_t value) {
+  auto iter = g_metadataGetterSetterMap.find(tag);
+  if (iter == g_metadataGetterSetterMap.end()) {
+    if (std::find(g_metadataBoolVector.begin(), g_metadataBoolVector.end(),
+                  tag) != g_metadataBoolVector.end()) {
+      meta.SetData(tag, value != 0 ? true : false);
+      return true;
     }
-    return iter->second.first(meta, tag, value);
+    meta.SetData(tag, value);
+    return true;
+  }
+  return iter->second.first(meta, tag, value);
 }
 
-bool GetMetaData(const Meta& meta, const TagType& tag, int32_t& value)
-{
-    auto iter = g_metadataGetterSetterMap.find(tag);
-    if (iter == g_metadataGetterSetterMap.end()) {
-        if (std::find(g_metadataBoolVector.begin(), g_metadataBoolVector.end(), tag) != g_metadataBoolVector.end()) {
-            bool valueBool = false;
-            FALSE_RETURN_V(meta.GetData(tag, valueBool), false);
-            value = valueBool ? 1 : 0;
-            return true;
-        }
-        return meta.GetData(tag, value);
+bool GetMetaData(const Meta &meta, const TagType &tag, int32_t &value) {
+  auto iter = g_metadataGetterSetterMap.find(tag);
+  if (iter == g_metadataGetterSetterMap.end()) {
+    if (std::find(g_metadataBoolVector.begin(), g_metadataBoolVector.end(),
+                  tag) != g_metadataBoolVector.end()) {
+      bool valueBool = false;
+      FALSE_RETURN_V(meta.GetData(tag, valueBool), false);
+      value = valueBool ? 1 : 0;
+      return true;
     }
-    return iter->second.second(meta, tag, value);
+    return meta.GetData(tag, value);
+  }
+  return iter->second.second(meta, tag, value);
 }
 
-bool SetMetaData(Meta& meta, const TagType& tag, int64_t value)
-{
-    auto iter = g_metadataGetterSetterInt64Map.find(tag);
-    if (iter == g_metadataGetterSetterInt64Map.end()) {
-        meta.SetData(tag, value);
-        return true;
-    }
-    return iter->second.first(meta, tag, value);
+bool SetMetaData(Meta &meta, const TagType &tag, int64_t value) {
+  auto iter = g_metadataGetterSetterInt64Map.find(tag);
+  if (iter == g_metadataGetterSetterInt64Map.end()) {
+    meta.SetData(tag, value);
+    return true;
+  }
+  return iter->second.first(meta, tag, value);
 }
 
-bool GetMetaData(const Meta& meta, const TagType& tag, int64_t& value)
-{
-    auto iter = g_metadataGetterSetterInt64Map.find(tag);
-    if (iter == g_metadataGetterSetterInt64Map.end()) {
-        return meta.GetData(tag, value);
-    }
-    return iter->second.second(meta, tag, value);
+bool GetMetaData(const Meta &meta, const TagType &tag, int64_t &value) {
+  auto iter = g_metadataGetterSetterInt64Map.find(tag);
+  if (iter == g_metadataGetterSetterInt64Map.end()) {
+    return meta.GetData(tag, value);
+  }
+  return iter->second.second(meta, tag, value);
 }
 
-bool IsIntEnum(const TagType &tag)
-{
-    return (g_metadataGetterSetterMap.find(tag) != g_metadataGetterSetterMap.end());
+bool IsIntEnum(const TagType &tag) {
+  return (g_metadataGetterSetterMap.find(tag) !=
+          g_metadataGetterSetterMap.end());
 }
 
-bool IsLongEnum(const TagType &tag)
-{
-    return g_metadataGetterSetterInt64Map.find(tag) != g_metadataGetterSetterInt64Map.end();
+bool IsLongEnum(const TagType &tag) {
+  return g_metadataGetterSetterInt64Map.find(tag) !=
+         g_metadataGetterSetterInt64Map.end();
 }
 
 static Any defaultString = std::string();
@@ -219,7 +241,7 @@ static Any defaultInt64 = (int64_t)0;
 static Any defaultUInt64 = (uint64_t)0;
 static Any defaultFloat = 0.0f;
 static Any defaultDouble = (double)0.0;
-static Any defaultBool = (bool) false;
+static Any defaultBool = (bool)false;
 static Any defaultSrcInputType = SrcInputType::UNKNOWN;
 static Any defaultAudioSampleFormat = AudioSampleFormat::INVALID_WIDTH;
 static Any defaultVideoPixelFormat = VideoPixelFormat::UNKNOWN;
@@ -235,14 +257,16 @@ static Any defaultHEVCLevel = HEVCLevel::HEVC_LEVEL_UNKNOW;
 static Any defaultChromaLocation = ChromaLocation::BOTTOM;
 static Any defaultFileType = FileType::UNKNOW;
 static Any defaultVideoEncodeBitrateMode = VideoEncodeBitrateMode::CBR;
-static Any defaultTemporalGopReferenceMode = TemporalGopReferenceMode::ADJACENT_REFERENCE;
+static Any defaultTemporalGopReferenceMode =
+    TemporalGopReferenceMode::ADJACENT_REFERENCE;
 
 static Any defaultAudioChannelLayout = AudioChannelLayout::UNKNOWN;
 static Any defaultAudioAacProfile = AudioAacProfile::ELD;
 static Any defaultAudioAacStreamFormat = AudioAacStreamFormat::ADIF;
 static Any defaultVectorUInt8 = std::vector<uint8_t>();
 static Any defaultVectorUInt32 = std::vector<uint32_t>();
-static Any defaultVectorVideoBitStreamFormat = std::vector<VideoBitStreamFormat>();
+static Any defaultVectorVideoBitStreamFormat =
+    std::vector<VideoBitStreamFormat>();
 static std::map<TagType, const Any &> g_metadataDefaultValueMap = {
     {Tag::SRC_INPUT_TYPE, defaultSrcInputType},
     {Tag::AUDIO_SAMPLE_FORMAT, defaultAudioSampleFormat},
@@ -259,7 +283,8 @@ static std::map<TagType, const Any &> g_metadataDefaultValueMap = {
     {Tag::VIDEO_CHROMA_LOCATION, defaultChromaLocation},
     {Tag::MEDIA_FILE_TYPE, defaultFileType},
     {Tag::VIDEO_ENCODE_BITRATE_MODE, defaultVideoEncodeBitrateMode},
-    {Tag::VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE, defaultTemporalGopReferenceMode},
+    {Tag::VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE,
+     defaultTemporalGopReferenceMode},
     // Int8
     {Tag::RECORDER_HDR_TYPE, defaultInt8},
     // Uint_8
@@ -488,7 +513,7 @@ static std::map<TagType, const Any &> g_metadataDefaultValueMap = {
     {Tag::DRM_DECRYPT_MAX_SIZE, defaultUInt32},
     {Tag::DRM_DECRYPT_MAX_DURATION, defaultUInt32},
     {Tag::DRM_DECRYPT_TIMES, defaultUInt32},
-    //int8
+    // int8
     {Tag::AV_PLAYER_VIDEO_BITDEPTH, defaultInt8},
     {Tag::AV_PLAYER_HDR_TYPE, defaultInt8},
 };
@@ -508,111 +533,107 @@ static std::map<AnyValueType, const Any &> g_ValueTypeDefaultValueMap = {
     {AnyValueType::STRING, defaultString},
 };
 
-Any GetDefaultAnyValue(const TagType& tag)
-{
-    auto iter = g_metadataDefaultValueMap.find(tag);
-    FALSE_RETURN_V(iter != g_metadataDefaultValueMap.end(), defaultString);
-    return iter->second;
+Any GetDefaultAnyValue(const TagType &tag) {
+  auto iter = g_metadataDefaultValueMap.find(tag);
+  FALSE_RETURN_V(iter != g_metadataDefaultValueMap.end(), defaultString);
+  return iter->second;
 }
 
-std::optional<Any> GetDefaultAnyValueOpt(const TagType &tag)
-{
-    auto iter = g_metadataDefaultValueMap.find(tag);
-    if (iter == g_metadataDefaultValueMap.end()) {
-        return std::nullopt;
-    }
-    return iter->second;
+std::optional<Any> GetDefaultAnyValueOpt(const TagType &tag) {
+  auto iter = g_metadataDefaultValueMap.find(tag);
+  if (iter == g_metadataDefaultValueMap.end()) {
+    return std::nullopt;
+  }
+  return iter->second;
 }
 
-Any GetDefaultAnyValue(const TagType &tag, AnyValueType type)
-{
-    auto iter = g_metadataDefaultValueMap.find(tag);
-    if (iter == g_metadataDefaultValueMap.end()) {
-        auto typeIter = g_ValueTypeDefaultValueMap.find(type);
-        if (typeIter != g_ValueTypeDefaultValueMap.end()) {
-            return typeIter->second;
-        } else {
-            return defaultString; //Default String type
-        }
+Any GetDefaultAnyValue(const TagType &tag, AnyValueType type) {
+  auto iter = g_metadataDefaultValueMap.find(tag);
+  if (iter == g_metadataDefaultValueMap.end()) {
+    auto typeIter = g_ValueTypeDefaultValueMap.find(type);
+    if (typeIter != g_ValueTypeDefaultValueMap.end()) {
+      return typeIter->second;
+    } else {
+      return defaultString; // Default String type
     }
-    return iter->second;
+  }
+  return iter->second;
 }
 
-AnyValueType Meta::GetValueType(const TagType& key) const
-{
-    auto iter = map_.find(key);
-    if (iter != map_.end()) {
-        if (Any::IsSameTypeWith<int32_t>(iter->second)) {
-            return AnyValueType::INT32_T;
-        } else if (Any::IsSameTypeWith<bool>(iter->second)) {
-            return AnyValueType::BOOL;
-        } else if (Any::IsSameTypeWith<int64_t>(iter->second)) {
-            return AnyValueType::INT64_T;
-        } else if (Any::IsSameTypeWith<float>(iter->second)) {
-            return AnyValueType::FLOAT;
-        } else if (Any::IsSameTypeWith<double>(iter->second)) {
-            return AnyValueType::DOUBLE;
-        } else if (Any::IsSameTypeWith<std::vector<uint8_t>>(iter->second)) {
-            return AnyValueType::VECTOR_UINT8;
-        } else if (Any::IsSameTypeWith<std::string>(iter->second)) {
-            return AnyValueType::STRING;
-        } else {
-            auto iter = g_metadataGetterSetterInt64Map.find(key);
-            if (iter == g_metadataGetterSetterInt64Map.end()) {
-                return AnyValueType::INT32_T;
-            } else {
-                return AnyValueType::INT64_T;
-            }
-        }
+AnyValueType Meta::GetValueType(const TagType &key) const {
+  auto iter = map_.find(key);
+  if (iter != map_.end()) {
+    if (Any::IsSameTypeWith<int32_t>(iter->second)) {
+      return AnyValueType::INT32_T;
+    } else if (Any::IsSameTypeWith<bool>(iter->second)) {
+      return AnyValueType::BOOL;
+    } else if (Any::IsSameTypeWith<int64_t>(iter->second)) {
+      return AnyValueType::INT64_T;
+    } else if (Any::IsSameTypeWith<float>(iter->second)) {
+      return AnyValueType::FLOAT;
+    } else if (Any::IsSameTypeWith<double>(iter->second)) {
+      return AnyValueType::DOUBLE;
+    } else if (Any::IsSameTypeWith<std::vector<uint8_t>>(iter->second)) {
+      return AnyValueType::VECTOR_UINT8;
+    } else if (Any::IsSameTypeWith<std::string>(iter->second)) {
+      return AnyValueType::STRING;
+    } else {
+      auto iter = g_metadataGetterSetterInt64Map.find(key);
+      if (iter == g_metadataGetterSetterInt64Map.end()) {
+        return AnyValueType::INT32_T;
+      } else {
+        return AnyValueType::INT64_T;
+      }
     }
-    return AnyValueType::INVALID_TYPE;
+  }
+  return AnyValueType::INVALID_TYPE;
 }
 
-bool Meta::ToParcel(MessageParcel &parcel) const
-{
-    MessageParcel metaParcel;
-    int32_t metaSize = 0;
-    bool ret = true;
-    for (auto iter = begin(); iter != end(); ++iter) {
-        ++metaSize;
-        ret = ret && metaParcel.WriteString(iter->first);
-        ret = ret && metaParcel.WriteInt32(static_cast<int32_t>(GetValueType(iter->first)));
-        ret = ret && iter->second.ToParcel(metaParcel);
-        if (!ret) {
-            MEDIA_LOG_E("fail to Marshalling Key: " PUBLIC_LOG_S, iter->first.c_str());
-            return false;
-        }
+bool Meta::ToParcel(MessageParcel &parcel) const {
+  MessageParcel metaParcel;
+  int32_t metaSize = 0;
+  bool ret = true;
+  for (auto iter = begin(); iter != end(); ++iter) {
+    ++metaSize;
+    ret = ret && metaParcel.WriteString(iter->first);
+    ret = ret && metaParcel.WriteInt32(
+                     static_cast<int32_t>(GetValueType(iter->first)));
+    ret = ret && iter->second.ToParcel(metaParcel);
+    if (!ret) {
+      MEDIA_LOG_E("fail to Marshalling Key: " PUBLIC_LOG_S,
+                  iter->first.c_str());
+      return false;
     }
-    if (ret) {
-        ret = ret && parcel.WriteInt32(metaSize);
-        if (metaSize != 0) {
-            ret = ret && parcel.Append(metaParcel);
-        }
+  }
+  if (ret) {
+    ret = ret && parcel.WriteInt32(metaSize);
+    if (metaSize != 0) {
+      ret = ret && parcel.Append(metaParcel);
     }
-    return ret;
+  }
+  return ret;
 }
 
-bool Meta::FromParcel(MessageParcel &parcel)
-{
-    map_.clear();
-    int32_t size = parcel.ReadInt32();
-    if (size < 0 || static_cast<size_t>(size) > parcel.GetRawDataCapacity()) {
-        MEDIA_LOG_E("fail to Unmarshalling size: %{public}d", size);
-        return false;
-    }
+bool Meta::FromParcel(MessageParcel &parcel) {
+  map_.clear();
+  int32_t size = parcel.ReadInt32();
+  if (size < 0 || static_cast<size_t>(size) > parcel.GetRawDataCapacity()) {
+    MEDIA_LOG_E("fail to Unmarshalling size: %{public}d", size);
+    return false;
+  }
 
-    for (int32_t index = 0; index < size; index++) {
-        std::string key = parcel.ReadString();
-        AnyValueType type = static_cast<AnyValueType>(parcel.ReadInt32());
-        Any value = GetDefaultAnyValue(key, type); //Init Default Value
-        if (value.FromParcel(parcel)) {
-            map_[key] = value;
-        } else {
-            MEDIA_LOG_E("fail to Unmarshalling Key: %{public}s", key.c_str());
-            return false;
-        }
+  for (int32_t index = 0; index < size; index++) {
+    std::string key = parcel.ReadString();
+    AnyValueType type = static_cast<AnyValueType>(parcel.ReadInt32());
+    Any value = GetDefaultAnyValue(key, type); // Init Default Value
+    if (value.FromParcel(parcel)) {
+      map_[key] = value;
+    } else {
+      MEDIA_LOG_E("fail to Unmarshalling Key: %{public}s", key.c_str());
+      return false;
     }
-    return true;
+  }
+  return true;
 }
-}
+} // namespace Media
 } // namespace OHOS

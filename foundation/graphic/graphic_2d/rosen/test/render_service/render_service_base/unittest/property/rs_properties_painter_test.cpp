@@ -36,10 +36,10 @@ namespace OHOS {
 namespace Rosen {
 class RSPropertiesPainterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSPropertiesPainterTest::SetUpTestCase() {}
@@ -53,11 +53,10 @@ void RSPropertiesPainterTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, Rect2DrawingRect001, TestSize.Level1)
-{
-    RectF rect;
-    RSPropertiesPainter::Rect2DrawingRect(rect);
-    EXPECT_TRUE(true);
+HWTEST_F(RSPropertiesPainterTest, Rect2DrawingRect001, TestSize.Level1) {
+  RectF rect;
+  RSPropertiesPainter::Rect2DrawingRect(rect);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -66,11 +65,10 @@ HWTEST_F(RSPropertiesPainterTest, Rect2DrawingRect001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, RRect2DrawingRRect001, TestSize.Level1)
-{
-    RRect rrect;
-    RSPropertiesPainter::RRect2DrawingRRect(rrect);
-    EXPECT_TRUE(true);
+HWTEST_F(RSPropertiesPainterTest, RRect2DrawingRRect001, TestSize.Level1) {
+  RRect rrect;
+  RSPropertiesPainter::RRect2DrawingRRect(rrect);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -79,31 +77,47 @@ HWTEST_F(RSPropertiesPainterTest, RRect2DrawingRRect001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9W24N
  */
-HWTEST_F(RSPropertiesPainterTest, GetGravityMatrix001, TestSize.Level1)
-{
-    RectF rect;
-    float w = 0.1;
-    float h = 0.1;
-    Drawing::Matrix mat;
-    EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::CENTER, rect, 0.f, 0.f, mat));
-    EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(Gravity::CENTER, rect, w, h, mat));
-    EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(Gravity::TOP, rect, w, h, mat));
-    EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(Gravity::BOTTOM, rect, w, h, mat));
-    EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(Gravity::LEFT, rect, w, h, mat));
-    EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(Gravity::RIGHT, rect, w, h, mat));
-    EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::TOP_LEFT, rect, w, h, mat));
-    EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(Gravity::TOP_RIGHT, rect, w, h, mat));
-    EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(Gravity::BOTTOM_LEFT, rect, w, h, mat));
-    EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(Gravity::BOTTOM_RIGHT, rect, w, h, mat));
-    EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE, rect, w, h, mat));
-    EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE, rect, w, 0.f, mat));
-    EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE, rect, 0.f, 0.f, mat));
-    EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT, rect, w, 0.f, mat));
-    EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT, rect, 0.f, 0.f, mat));
-    EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT, rect, w, h, mat));
-    rect.width_ = 0.2f;
-    rect.height_ = 0.3f;
-    EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT, rect, w, h, mat));
+HWTEST_F(RSPropertiesPainterTest, GetGravityMatrix001, TestSize.Level1) {
+  RectF rect;
+  float w = 0.1;
+  float h = 0.1;
+  Drawing::Matrix mat;
+  EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::CENTER, rect, 0.f,
+                                                     0.f, mat));
+  EXPECT_TRUE(
+      RSPropertiesPainter::GetGravityMatrix(Gravity::CENTER, rect, w, h, mat));
+  EXPECT_TRUE(
+      RSPropertiesPainter::GetGravityMatrix(Gravity::TOP, rect, w, h, mat));
+  EXPECT_TRUE(
+      RSPropertiesPainter::GetGravityMatrix(Gravity::BOTTOM, rect, w, h, mat));
+  EXPECT_TRUE(
+      RSPropertiesPainter::GetGravityMatrix(Gravity::LEFT, rect, w, h, mat));
+  EXPECT_TRUE(
+      RSPropertiesPainter::GetGravityMatrix(Gravity::RIGHT, rect, w, h, mat));
+  EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::TOP_LEFT, rect, w,
+                                                     h, mat));
+  EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(Gravity::TOP_RIGHT, rect, w,
+                                                    h, mat));
+  EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(Gravity::BOTTOM_LEFT, rect,
+                                                    w, h, mat));
+  EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(Gravity::BOTTOM_RIGHT, rect,
+                                                    w, h, mat));
+  EXPECT_TRUE(
+      RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE, rect, w, h, mat));
+  EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE, rect, w,
+                                                     0.f, mat));
+  EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE, rect, 0.f,
+                                                     0.f, mat));
+  EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT,
+                                                     rect, w, 0.f, mat));
+  EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT,
+                                                     rect, 0.f, 0.f, mat));
+  EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT,
+                                                     rect, w, h, mat));
+  rect.width_ = 0.2f;
+  rect.height_ = 0.3f;
+  EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT,
+                                                    rect, w, h, mat));
 }
 
 /**
@@ -112,45 +126,62 @@ HWTEST_F(RSPropertiesPainterTest, GetGravityMatrix001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9W24N
  */
-HWTEST_F(RSPropertiesPainterTest, GetGravityMatrix002, TestSize.Level1)
-{
-    RectF rect;
-    float w = 0.1;
-    float h = 0.1;
-    Drawing::Matrix mat;
-    EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT_TOP_LEFT, rect, w, h, mat));
-    EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT_TOP_LEFT, rect, w, 0.f, mat));
-    EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT_TOP_LEFT, rect, 0.f, 0.f, mat));
-    rect.width_ = 0.f;
-    rect.height_ = 0.f;
-    EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT_BOTTOM_RIGHT, rect, w, h, mat));
-    EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT_BOTTOM_RIGHT, rect, w, 0.f, mat));
-    EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT_BOTTOM_RIGHT, rect, 0.f, 0.f, mat));
-    rect.width_ = 0.2f;
-    rect.height_ = 0.3f;
-    EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT_BOTTOM_RIGHT, rect, w, h, mat));
-    rect.width_ = 0.f;
-    rect.height_ = 0.f;
-    EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT_FILL, rect, w, h, mat));
-    EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT_FILL, rect, w, 0.f, mat));
-    EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT_FILL, rect, 0.f, 0.f, mat));
-    rect.width_ = 0.2f;
-    rect.height_ = 0.3f;
-    EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT_FILL, rect, w, h, mat));
-    EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT_FILL_TOP_LEFT, rect, w, h, mat));
-    EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT_FILL_TOP_LEFT, rect, w, 0.f, mat));
-    EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT_FILL_TOP_LEFT, rect, 0.f, 0.f, mat));
-    rect.width_ = 0.f;
-    rect.height_ = 0.f;
-    EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT_FILL_BOTTOM_RIGHT, rect, w, h, mat));
-    EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT_FILL_BOTTOM_RIGHT, rect, w, 0.f, mat));
-    EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT_FILL_BOTTOM_RIGHT, rect, 0.f, 0.f, mat));
-    rect.width_ = 0.2f;
-    rect.height_ = 0.3f;
-    EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT_FILL_BOTTOM_RIGHT, rect, w, h, mat));
-    RSPropertiesPainter::GetGravityMatrix(Gravity::DEFAULT, rect, w, h, mat);
-    Gravity gravity = static_cast<Gravity>(100);
-    EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(gravity, rect, w, h, mat));
+HWTEST_F(RSPropertiesPainterTest, GetGravityMatrix002, TestSize.Level1) {
+  RectF rect;
+  float w = 0.1;
+  float h = 0.1;
+  Drawing::Matrix mat;
+  EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(
+      Gravity::RESIZE_ASPECT_TOP_LEFT, rect, w, h, mat));
+  EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(
+      Gravity::RESIZE_ASPECT_TOP_LEFT, rect, w, 0.f, mat));
+  EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(
+      Gravity::RESIZE_ASPECT_TOP_LEFT, rect, 0.f, 0.f, mat));
+  rect.width_ = 0.f;
+  rect.height_ = 0.f;
+  EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(
+      Gravity::RESIZE_ASPECT_BOTTOM_RIGHT, rect, w, h, mat));
+  EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(
+      Gravity::RESIZE_ASPECT_BOTTOM_RIGHT, rect, w, 0.f, mat));
+  EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(
+      Gravity::RESIZE_ASPECT_BOTTOM_RIGHT, rect, 0.f, 0.f, mat));
+  rect.width_ = 0.2f;
+  rect.height_ = 0.3f;
+  EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(
+      Gravity::RESIZE_ASPECT_BOTTOM_RIGHT, rect, w, h, mat));
+  rect.width_ = 0.f;
+  rect.height_ = 0.f;
+  EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(
+      Gravity::RESIZE_ASPECT_FILL, rect, w, h, mat));
+  EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(
+      Gravity::RESIZE_ASPECT_FILL, rect, w, 0.f, mat));
+  EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(
+      Gravity::RESIZE_ASPECT_FILL, rect, 0.f, 0.f, mat));
+  rect.width_ = 0.2f;
+  rect.height_ = 0.3f;
+  EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(Gravity::RESIZE_ASPECT_FILL,
+                                                    rect, w, h, mat));
+  EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(
+      Gravity::RESIZE_ASPECT_FILL_TOP_LEFT, rect, w, h, mat));
+  EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(
+      Gravity::RESIZE_ASPECT_FILL_TOP_LEFT, rect, w, 0.f, mat));
+  EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(
+      Gravity::RESIZE_ASPECT_FILL_TOP_LEFT, rect, 0.f, 0.f, mat));
+  rect.width_ = 0.f;
+  rect.height_ = 0.f;
+  EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(
+      Gravity::RESIZE_ASPECT_FILL_BOTTOM_RIGHT, rect, w, h, mat));
+  EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(
+      Gravity::RESIZE_ASPECT_FILL_BOTTOM_RIGHT, rect, w, 0.f, mat));
+  EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(
+      Gravity::RESIZE_ASPECT_FILL_BOTTOM_RIGHT, rect, 0.f, 0.f, mat));
+  rect.width_ = 0.2f;
+  rect.height_ = 0.3f;
+  EXPECT_TRUE(RSPropertiesPainter::GetGravityMatrix(
+      Gravity::RESIZE_ASPECT_FILL_BOTTOM_RIGHT, rect, w, h, mat));
+  RSPropertiesPainter::GetGravityMatrix(Gravity::DEFAULT, rect, w, h, mat);
+  Gravity gravity = static_cast<Gravity>(100);
+  EXPECT_FALSE(RSPropertiesPainter::GetGravityMatrix(gravity, rect, w, h, mat));
 }
 
 /**
@@ -159,12 +190,11 @@ HWTEST_F(RSPropertiesPainterTest, GetGravityMatrix002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, Clip001, TestSize.Level1)
-{
-    Drawing::Canvas canvas;
-    RectF rect;
-    RSPropertiesPainter::Clip(canvas, rect, true);
-    EXPECT_TRUE(true);
+HWTEST_F(RSPropertiesPainterTest, Clip001, TestSize.Level1) {
+  Drawing::Canvas canvas;
+  RectF rect;
+  RSPropertiesPainter::Clip(canvas, rect, true);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -173,34 +203,33 @@ HWTEST_F(RSPropertiesPainterTest, Clip001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9RBVH
  */
-HWTEST_F(RSPropertiesPainterTest, GetShadowDirtyRect001, TestSize.Level1)
-{
-    RectI dirtyShadow;
-    RSProperties properties;
-    RRect rrect;
-    RSPropertiesPainter::GetShadowDirtyRect(dirtyShadow, properties, &rrect);
-    EXPECT_TRUE(!properties.IsShadowValid());
+HWTEST_F(RSPropertiesPainterTest, GetShadowDirtyRect001, TestSize.Level1) {
+  RectI dirtyShadow;
+  RSProperties properties;
+  RRect rrect;
+  RSPropertiesPainter::GetShadowDirtyRect(dirtyShadow, properties, &rrect);
+  EXPECT_TRUE(!properties.IsShadowValid());
 
-    properties.shadow_ = std::make_optional<RSShadow>();
-    properties.shadow_->elevation_ = 1.f;
-    properties.shadow_->color_.alpha_ = 255;
-    properties.shadow_->radius_ = 1.f;
-    RSPropertiesPainter::GetShadowDirtyRect(dirtyShadow, properties, &rrect);
-    EXPECT_TRUE(properties.IsShadowValid());
+  properties.shadow_ = std::make_optional<RSShadow>();
+  properties.shadow_->elevation_ = 1.f;
+  properties.shadow_->color_.alpha_ = 255;
+  properties.shadow_->radius_ = 1.f;
+  RSPropertiesPainter::GetShadowDirtyRect(dirtyShadow, properties, &rrect);
+  EXPECT_TRUE(properties.IsShadowValid());
 
-    RSPropertiesPainter::GetShadowDirtyRect(dirtyShadow, properties, nullptr);
-    EXPECT_TRUE(properties.IsShadowValid());
+  RSPropertiesPainter::GetShadowDirtyRect(dirtyShadow, properties, nullptr);
+  EXPECT_TRUE(properties.IsShadowValid());
 
-    properties.clipPath_ = std::make_shared<RSPath>();
-    RSPropertiesPainter::GetShadowDirtyRect(dirtyShadow, properties, &rrect);
-    EXPECT_TRUE(properties.GetClipBounds());
+  properties.clipPath_ = std::make_shared<RSPath>();
+  RSPropertiesPainter::GetShadowDirtyRect(dirtyShadow, properties, &rrect);
+  EXPECT_TRUE(properties.GetClipBounds());
 
-    properties.shadow_->path_ = std::make_shared<RSPath>();
-    properties.shadow_->path_->drPath_ = new Drawing::Path();
-    RSPropertiesPainter::GetShadowDirtyRect(dirtyShadow, properties, &rrect);
-    EXPECT_TRUE(properties.GetShadowPath());
-    delete properties.shadow_->path_->drPath_;
-    properties.shadow_->path_->drPath_ = nullptr;
+  properties.shadow_->path_ = std::make_shared<RSPath>();
+  properties.shadow_->path_->drPath_ = new Drawing::Path();
+  RSPropertiesPainter::GetShadowDirtyRect(dirtyShadow, properties, &rrect);
+  EXPECT_TRUE(properties.GetShadowPath());
+  delete properties.shadow_->path_->drPath_;
+  properties.shadow_->path_->drPath_ = nullptr;
 }
 
 /**
@@ -209,13 +238,12 @@ HWTEST_F(RSPropertiesPainterTest, GetShadowDirtyRect001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, GetShadowDirtyRect002, TestSize.Level1)
-{
-    RectI dirtyShadow;
-    RSProperties properties;
-    properties.SetShadowRadius(10.f);
-    RRect rrect;
-    RSPropertiesPainter::GetShadowDirtyRect(dirtyShadow, properties, &rrect);
+HWTEST_F(RSPropertiesPainterTest, GetShadowDirtyRect002, TestSize.Level1) {
+  RectI dirtyShadow;
+  RSProperties properties;
+  properties.SetShadowRadius(10.f);
+  RRect rrect;
+  RSPropertiesPainter::GetShadowDirtyRect(dirtyShadow, properties, &rrect);
 }
 
 /**
@@ -224,17 +252,16 @@ HWTEST_F(RSPropertiesPainterTest, GetShadowDirtyRect002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, GetShadowDirtyRect003, TestSize.Level1)
-{
-    RectI dirtyShadow;
-    RSProperties properties;
-    std::shared_ptr<RSPath> rsPath = std::make_shared<RSPath>();
-    Drawing::Path path;
-    rsPath->SetDrawingPath(path);
-    properties.SetShadowPath(rsPath);
-    properties.SetShadowRadius(10.f);
-    RRect rrect;
-    RSPropertiesPainter::GetShadowDirtyRect(dirtyShadow, properties, &rrect);
+HWTEST_F(RSPropertiesPainterTest, GetShadowDirtyRect003, TestSize.Level1) {
+  RectI dirtyShadow;
+  RSProperties properties;
+  std::shared_ptr<RSPath> rsPath = std::make_shared<RSPath>();
+  Drawing::Path path;
+  rsPath->SetDrawingPath(path);
+  properties.SetShadowPath(rsPath);
+  properties.SetShadowRadius(10.f);
+  RRect rrect;
+  RSPropertiesPainter::GetShadowDirtyRect(dirtyShadow, properties, &rrect);
 }
 
 /**
@@ -243,17 +270,16 @@ HWTEST_F(RSPropertiesPainterTest, GetShadowDirtyRect003, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, GetShadowDirtyRect004, TestSize.Level1)
-{
-    RectI dirtyShadow;
-    RSProperties properties;
-    properties.SetShadowRadius(10.f);
-    std::shared_ptr<RSPath> rsPath = std::make_shared<RSPath>();
-    properties.SetClipBounds(rsPath);
-    RectF rect;
-    rect.SetAll(1.f, 1.f, 1.f, 1.f);
-    RRect rrect(rect, 1.f, 1.f);
-    RSPropertiesPainter::GetShadowDirtyRect(dirtyShadow, properties, &rrect);
+HWTEST_F(RSPropertiesPainterTest, GetShadowDirtyRect004, TestSize.Level1) {
+  RectI dirtyShadow;
+  RSProperties properties;
+  properties.SetShadowRadius(10.f);
+  std::shared_ptr<RSPath> rsPath = std::make_shared<RSPath>();
+  properties.SetClipBounds(rsPath);
+  RectF rect;
+  rect.SetAll(1.f, 1.f, 1.f, 1.f);
+  RRect rrect(rect, 1.f, 1.f);
+  RSPropertiesPainter::GetShadowDirtyRect(dirtyShadow, properties, &rrect);
 }
 
 /**
@@ -262,17 +288,16 @@ HWTEST_F(RSPropertiesPainterTest, GetShadowDirtyRect004, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, GetShadowDirtyRect005, TestSize.Level1)
-{
-    RectI dirtyShadow;
-    RSProperties properties;
-    properties.SetShadowElevation(0.f);
-    RectF rect;
-    Color color(10, 10, 10, 10);
-    properties.SetShadowColor(color);
-    rect.SetAll(1.f, 1.f, 1.f, 1.f);
-    RRect rrect(rect, 1.f, 1.f);
-    RSPropertiesPainter::GetShadowDirtyRect(dirtyShadow, properties, &rrect);
+HWTEST_F(RSPropertiesPainterTest, GetShadowDirtyRect005, TestSize.Level1) {
+  RectI dirtyShadow;
+  RSProperties properties;
+  properties.SetShadowElevation(0.f);
+  RectF rect;
+  Color color(10, 10, 10, 10);
+  properties.SetShadowColor(color);
+  rect.SetAll(1.f, 1.f, 1.f, 1.f);
+  RRect rrect(rect, 1.f, 1.f);
+  RSPropertiesPainter::GetShadowDirtyRect(dirtyShadow, properties, &rrect);
 }
 
 /**
@@ -281,17 +306,16 @@ HWTEST_F(RSPropertiesPainterTest, GetShadowDirtyRect005, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, GetShadowDirtyRect006, TestSize.Level1)
-{
-    RectI dirtyShadow;
-    RSProperties properties;
-    properties.SetShadowElevation(1.f);
-    Color color(10, 10, 10, 10);
-    properties.SetShadowColor(color);
-    RectF rect;
-    rect.SetAll(1.f, 1.f, 1.f, 1.f);
-    RRect rrect(rect, 1.f, 1.f);
-    RSPropertiesPainter::GetShadowDirtyRect(dirtyShadow, properties, &rrect);
+HWTEST_F(RSPropertiesPainterTest, GetShadowDirtyRect006, TestSize.Level1) {
+  RectI dirtyShadow;
+  RSProperties properties;
+  properties.SetShadowElevation(1.f);
+  Color color(10, 10, 10, 10);
+  properties.SetShadowColor(color);
+  RectF rect;
+  rect.SetAll(1.f, 1.f, 1.f, 1.f);
+  RRect rrect(rect, 1.f, 1.f);
+  RSPropertiesPainter::GetShadowDirtyRect(dirtyShadow, properties, &rrect);
 }
 
 /**
@@ -300,13 +324,12 @@ HWTEST_F(RSPropertiesPainterTest, GetShadowDirtyRect006, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawShadow001, TestSize.Level1)
-{
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    RSProperties properties;
-    RRect rrect;
-    RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
+HWTEST_F(RSPropertiesPainterTest, DrawShadow001, TestSize.Level1) {
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  RSProperties properties;
+  RRect rrect;
+  RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
 }
 
 /**
@@ -315,15 +338,14 @@ HWTEST_F(RSPropertiesPainterTest, DrawShadow001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawShadow002, TestSize.Level1)
-{
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    canvas.SetCacheType(RSPaintFilterCanvas::CacheType::ENABLED);
-    RSProperties properties;
-    properties.SetShadowRadius(10.f);
-    RRect rrect;
-    RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
+HWTEST_F(RSPropertiesPainterTest, DrawShadow002, TestSize.Level1) {
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  canvas.SetCacheType(RSPaintFilterCanvas::CacheType::ENABLED);
+  RSProperties properties;
+  properties.SetShadowRadius(10.f);
+  RRect rrect;
+  RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
 }
 
 /**
@@ -332,18 +354,17 @@ HWTEST_F(RSPropertiesPainterTest, DrawShadow002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawShadow003, TestSize.Level1)
-{
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    RSProperties properties;
-    properties.SetShadowRadius(10.f);
-    std::shared_ptr<RSPath> rsPath = std::make_shared<RSPath>();
-    Drawing::Path path;
-    rsPath->SetDrawingPath(path);
-    properties.SetShadowPath(rsPath);
-    RRect rrect;
-    RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
+HWTEST_F(RSPropertiesPainterTest, DrawShadow003, TestSize.Level1) {
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  RSProperties properties;
+  properties.SetShadowRadius(10.f);
+  std::shared_ptr<RSPath> rsPath = std::make_shared<RSPath>();
+  Drawing::Path path;
+  rsPath->SetDrawingPath(path);
+  properties.SetShadowPath(rsPath);
+  RRect rrect;
+  RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
 }
 
 /**
@@ -352,16 +373,15 @@ HWTEST_F(RSPropertiesPainterTest, DrawShadow003, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawShadow004, TestSize.Level1)
-{
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    RSProperties properties;
-    properties.SetShadowRadius(10.f);
-    std::shared_ptr<RSPath> rsPath = std::make_shared<RSPath>();
-    properties.SetClipBounds(rsPath);
-    RRect rrect;
-    RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
+HWTEST_F(RSPropertiesPainterTest, DrawShadow004, TestSize.Level1) {
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  RSProperties properties;
+  properties.SetShadowRadius(10.f);
+  std::shared_ptr<RSPath> rsPath = std::make_shared<RSPath>();
+  properties.SetClipBounds(rsPath);
+  RRect rrect;
+  RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
 }
 
 /**
@@ -370,16 +390,15 @@ HWTEST_F(RSPropertiesPainterTest, DrawShadow004, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawShadow005, TestSize.Level1)
-{
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    RSProperties properties;
-    RSPropertiesPainter::DrawShadow(properties, canvas, nullptr);
-    RectF rect;
-    rect.SetAll(1.f, 1.f, 1.f, 1.f);
-    RRect rrect(rect, 1.f, 1.f);
-    RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
+HWTEST_F(RSPropertiesPainterTest, DrawShadow005, TestSize.Level1) {
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  RSProperties properties;
+  RSPropertiesPainter::DrawShadow(properties, canvas, nullptr);
+  RectF rect;
+  rect.SetAll(1.f, 1.f, 1.f, 1.f);
+  RRect rrect(rect, 1.f, 1.f);
+  RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
 }
 
 /**
@@ -388,18 +407,17 @@ HWTEST_F(RSPropertiesPainterTest, DrawShadow005, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawShadow006, TestSize.Level1)
-{
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    RSProperties properties;
-    properties.SetShadowElevation(0.f);
-    Color color(10, 10, 10, 10);
-    properties.SetShadowColor(color);
-    RectF rect;
-    rect.SetAll(1.f, 1.f, 1.f, 1.f);
-    RRect rrect(rect, 1.f, 1.f);
-    RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
+HWTEST_F(RSPropertiesPainterTest, DrawShadow006, TestSize.Level1) {
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  RSProperties properties;
+  properties.SetShadowElevation(0.f);
+  Color color(10, 10, 10, 10);
+  properties.SetShadowColor(color);
+  RectF rect;
+  rect.SetAll(1.f, 1.f, 1.f, 1.f);
+  RRect rrect(rect, 1.f, 1.f);
+  RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
 }
 
 /**
@@ -408,18 +426,17 @@ HWTEST_F(RSPropertiesPainterTest, DrawShadow006, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawShadow007, TestSize.Level1)
-{
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    RSProperties properties;
-    properties.SetShadowElevation(1.f);
-    Color color(10, 10, 10, 10);
-    properties.SetShadowColor(color);
-    RectF rect;
-    rect.SetAll(1.f, 1.f, 1.f, 1.f);
-    RRect rrect(rect, 1.f, 1.f);
-    RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
+HWTEST_F(RSPropertiesPainterTest, DrawShadow007, TestSize.Level1) {
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  RSProperties properties;
+  properties.SetShadowElevation(1.f);
+  Color color(10, 10, 10, 10);
+  properties.SetShadowColor(color);
+  RectF rect;
+  rect.SetAll(1.f, 1.f, 1.f, 1.f);
+  RRect rrect(rect, 1.f, 1.f);
+  RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
 }
 
 /**
@@ -428,50 +445,49 @@ HWTEST_F(RSPropertiesPainterTest, DrawShadow007, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9RBVH
  */
-HWTEST_F(RSPropertiesPainterTest, DrawShadow008, TestSize.Level1)
-{
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    RSProperties properties;
-    RRect rrect;
-    RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
-    EXPECT_TRUE(!properties.IsShadowValid());
+HWTEST_F(RSPropertiesPainterTest, DrawShadow008, TestSize.Level1) {
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  RSProperties properties;
+  RRect rrect;
+  RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
+  EXPECT_TRUE(!properties.IsShadowValid());
 
-    properties.shadow_ = std::make_optional<RSShadow>();
-    properties.shadow_->elevation_ = 1.f;
-    properties.shadow_->color_.alpha_ = 255;
-    properties.shadow_->radius_ = 1.f;
-    RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
-    EXPECT_TRUE(properties.IsShadowValid());
+  properties.shadow_ = std::make_optional<RSShadow>();
+  properties.shadow_->elevation_ = 1.f;
+  properties.shadow_->color_.alpha_ = 255;
+  properties.shadow_->radius_ = 1.f;
+  RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
+  EXPECT_TRUE(properties.IsShadowValid());
 
-    properties.shadow_->isFilled_ = true;
-    RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
-    EXPECT_TRUE(properties.GetShadowIsFilled());
-    properties.shadow_->isFilled_ = false;
+  properties.shadow_->isFilled_ = true;
+  RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
+  EXPECT_TRUE(properties.GetShadowIsFilled());
+  properties.shadow_->isFilled_ = false;
 
-    RSPropertiesPainter::DrawShadow(properties, canvas, nullptr);
-    EXPECT_TRUE(properties.IsShadowValid());
+  RSPropertiesPainter::DrawShadow(properties, canvas, nullptr);
+  EXPECT_TRUE(properties.IsShadowValid());
 
-    properties.shadow_->isFilled_ = true;
-    RSPropertiesPainter::DrawShadow(properties, canvas, nullptr);
-    EXPECT_TRUE(properties.GetShadowIsFilled());
-    properties.shadow_->isFilled_ = false;
+  properties.shadow_->isFilled_ = true;
+  RSPropertiesPainter::DrawShadow(properties, canvas, nullptr);
+  EXPECT_TRUE(properties.GetShadowIsFilled());
+  properties.shadow_->isFilled_ = false;
 
-    properties.clipPath_ = std::make_shared<RSPath>();
-    RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
-    EXPECT_TRUE(properties.GetClipBounds());
+  properties.clipPath_ = std::make_shared<RSPath>();
+  RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
+  EXPECT_TRUE(properties.GetClipBounds());
 
-    properties.shadow_->isFilled_ = true;
-    RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
-    EXPECT_TRUE(properties.GetShadowIsFilled());
+  properties.shadow_->isFilled_ = true;
+  RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
+  EXPECT_TRUE(properties.GetShadowIsFilled());
 
-    properties.shadow_->path_ = std::make_shared<RSPath>();
-    properties.shadow_->path_->drPath_ = new Drawing::Path();
-    properties.shadow_->imageMask_ = true;
-    RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
-    EXPECT_TRUE(properties.GetShadowMask());
-    delete properties.shadow_->path_->drPath_;
-    properties.shadow_->path_->drPath_ = nullptr;
+  properties.shadow_->path_ = std::make_shared<RSPath>();
+  properties.shadow_->path_->drPath_ = new Drawing::Path();
+  properties.shadow_->imageMask_ = true;
+  RSPropertiesPainter::DrawShadow(properties, canvas, &rrect);
+  EXPECT_TRUE(properties.GetShadowMask());
+  delete properties.shadow_->path_->drPath_;
+  properties.shadow_->path_->drPath_ = nullptr;
 }
 
 /**
@@ -480,32 +496,39 @@ HWTEST_F(RSPropertiesPainterTest, DrawShadow008, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9W24N
  */
-HWTEST_F(RSPropertiesPainterTest, GetForegroundEffectDirtyRect001, TestSize.Level1)
-{
-    RectI dirtyForegroundEffect;
-    RSProperties properties;
-    RSPropertiesPainter::GetForegroundEffectDirtyRect(dirtyForegroundEffect, properties);
-    EXPECT_TRUE(!properties.GetForegroundFilter());
+HWTEST_F(RSPropertiesPainterTest, GetForegroundEffectDirtyRect001,
+         TestSize.Level1) {
+  RectI dirtyForegroundEffect;
+  RSProperties properties;
+  RSPropertiesPainter::GetForegroundEffectDirtyRect(dirtyForegroundEffect,
+                                                    properties);
+  EXPECT_TRUE(!properties.GetForegroundFilter());
 
-    properties.foregroundFilter_ = std::make_shared<RSFilter>();
-    RSPropertiesPainter::GetForegroundEffectDirtyRect(dirtyForegroundEffect, properties);
-    EXPECT_TRUE(properties.GetForegroundFilter());
+  properties.foregroundFilter_ = std::make_shared<RSFilter>();
+  RSPropertiesPainter::GetForegroundEffectDirtyRect(dirtyForegroundEffect,
+                                                    properties);
+  EXPECT_TRUE(properties.GetForegroundFilter());
 
-    properties.foregroundFilter_->type_ = RSFilter::FOREGROUND_EFFECT;
-    RSPropertiesPainter::GetForegroundEffectDirtyRect(dirtyForegroundEffect, properties);
-    EXPECT_TRUE(properties.GetForegroundFilter());
+  properties.foregroundFilter_->type_ = RSFilter::FOREGROUND_EFFECT;
+  RSPropertiesPainter::GetForegroundEffectDirtyRect(dirtyForegroundEffect,
+                                                    properties);
+  EXPECT_TRUE(properties.GetForegroundFilter());
 
-    RSUniRenderJudgement::uniRenderEnabledType_ = UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL;
-    RSPropertiesPainter::GetForegroundEffectDirtyRect(dirtyForegroundEffect, properties);
-    EXPECT_TRUE(!properties.GetForegroundFilterCache());
+  RSUniRenderJudgement::uniRenderEnabledType_ =
+      UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL;
+  RSPropertiesPainter::GetForegroundEffectDirtyRect(dirtyForegroundEffect,
+                                                    properties);
+  EXPECT_TRUE(!properties.GetForegroundFilterCache());
 
-    properties.foregroundFilterCache_ = std::make_shared<RSFilter>();
-    RSPropertiesPainter::GetForegroundEffectDirtyRect(dirtyForegroundEffect, properties);
-    EXPECT_TRUE(properties.GetForegroundFilterCache());
+  properties.foregroundFilterCache_ = std::make_shared<RSFilter>();
+  RSPropertiesPainter::GetForegroundEffectDirtyRect(dirtyForegroundEffect,
+                                                    properties);
+  EXPECT_TRUE(properties.GetForegroundFilterCache());
 
-    properties.foregroundFilterCache_->type_ = RSFilter::FOREGROUND_EFFECT;
-    RSPropertiesPainter::GetForegroundEffectDirtyRect(dirtyForegroundEffect, properties);
-    EXPECT_TRUE(properties.GetForegroundFilterCache());
+  properties.foregroundFilterCache_->type_ = RSFilter::FOREGROUND_EFFECT;
+  RSPropertiesPainter::GetForegroundEffectDirtyRect(dirtyForegroundEffect,
+                                                    properties);
+  EXPECT_TRUE(properties.GetForegroundFilterCache());
 }
 
 /**
@@ -514,14 +537,14 @@ HWTEST_F(RSPropertiesPainterTest, GetForegroundEffectDirtyRect001, TestSize.Leve
  * @tc.type: FUNC
  * @tc.require: issueI9W24N
  */
-HWTEST_F(RSPropertiesPainterTest, MakeDynamicDimShader001, TestSize.Level1)
-{
-    std::shared_ptr<Drawing::ShaderEffect> imageShader = std::make_shared<Drawing::ShaderEffect>();
-    RSPropertiesPainter::MakeDynamicDimShader(1.0f, imageShader);
-    EXPECT_TRUE(imageShader);
+HWTEST_F(RSPropertiesPainterTest, MakeDynamicDimShader001, TestSize.Level1) {
+  std::shared_ptr<Drawing::ShaderEffect> imageShader =
+      std::make_shared<Drawing::ShaderEffect>();
+  RSPropertiesPainter::MakeDynamicDimShader(1.0f, imageShader);
+  EXPECT_TRUE(imageShader);
 
-    RSPropertiesPainter::MakeDynamicDimShader(1.0f, imageShader);
-    EXPECT_TRUE(imageShader);
+  RSPropertiesPainter::MakeDynamicDimShader(1.0f, imageShader);
+  EXPECT_TRUE(imageShader);
 }
 
 /**
@@ -530,13 +553,12 @@ HWTEST_F(RSPropertiesPainterTest, MakeDynamicDimShader001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawColorfulShadowInner001, TestSize.Level1)
-{
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    RSProperties properties;
-    Drawing::Path path;
-    RSPropertiesPainter::DrawColorfulShadowInner(properties, canvas, path);
+HWTEST_F(RSPropertiesPainterTest, DrawColorfulShadowInner001, TestSize.Level1) {
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  RSProperties properties;
+  Drawing::Path path;
+  RSPropertiesPainter::DrawColorfulShadowInner(properties, canvas, path);
 }
 
 /**
@@ -545,11 +567,10 @@ HWTEST_F(RSPropertiesPainterTest, DrawColorfulShadowInner001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, GetDarkColor001, TestSize.Level1)
-{
-    RSColor color;
-    color.SetGreen(200);
-    RSPropertiesPainter::GetDarkColor(color);
+HWTEST_F(RSPropertiesPainterTest, GetDarkColor001, TestSize.Level1) {
+  RSColor color;
+  color.SetGreen(200);
+  RSPropertiesPainter::GetDarkColor(color);
 }
 
 /**
@@ -558,22 +579,21 @@ HWTEST_F(RSPropertiesPainterTest, GetDarkColor001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawShadowInner001, TestSize.Level1)
-{
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    RSProperties properties;
-    Drawing::Path path;
-    RSPropertiesPainter::DrawShadowInner(properties, canvas, path);
+HWTEST_F(RSPropertiesPainterTest, DrawShadowInner001, TestSize.Level1) {
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  RSProperties properties;
+  Drawing::Path path;
+  RSPropertiesPainter::DrawShadowInner(properties, canvas, path);
 
-    properties.SetShadowElevation(1.0f);
-    RSPropertiesPainter::DrawShadowInner(properties, canvas, path);
+  properties.SetShadowElevation(1.0f);
+  RSPropertiesPainter::DrawShadowInner(properties, canvas, path);
 
-    properties.SetShadowElevation(0.f);
-    RSPropertiesPainter::DrawShadowInner(properties, canvas, path);
+  properties.SetShadowElevation(0.f);
+  RSPropertiesPainter::DrawShadowInner(properties, canvas, path);
 
-    properties.SetShadowColorStrategy(2);
-    RSPropertiesPainter::DrawShadowInner(properties, canvas, path);
+  properties.SetShadowColorStrategy(2);
+  RSPropertiesPainter::DrawShadowInner(properties, canvas, path);
 }
 
 /**
@@ -582,10 +602,10 @@ HWTEST_F(RSPropertiesPainterTest, DrawShadowInner001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, MakeGreyAdjustmentEffect001, TestSize.Level1)
-{
-    RSPropertiesPainter::MakeGreyAdjustmentEffect();
-    EXPECT_TRUE(true);
+HWTEST_F(RSPropertiesPainterTest, MakeGreyAdjustmentEffect001,
+         TestSize.Level1) {
+  RSPropertiesPainter::MakeGreyAdjustmentEffect();
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -594,17 +614,16 @@ HWTEST_F(RSPropertiesPainterTest, MakeGreyAdjustmentEffect001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawGreyAdjustment001, TestSize.Level1)
-{
-    Drawing::Canvas canvas;
-    std::shared_ptr<Drawing::Image> image;
-    Vector2f greyCoeff;
-    RSPropertiesPainter::DrawGreyAdjustment(canvas, image, greyCoeff);
-    EXPECT_TRUE(true);
+HWTEST_F(RSPropertiesPainterTest, DrawGreyAdjustment001, TestSize.Level1) {
+  Drawing::Canvas canvas;
+  std::shared_ptr<Drawing::Image> image;
+  Vector2f greyCoeff;
+  RSPropertiesPainter::DrawGreyAdjustment(canvas, image, greyCoeff);
+  EXPECT_TRUE(true);
 
-    image = std::make_shared<Drawing::Image>();
-    RSPropertiesPainter::DrawGreyAdjustment(canvas, image, greyCoeff);
-    EXPECT_TRUE(true);
+  image = std::make_shared<Drawing::Image>();
+  RSPropertiesPainter::DrawGreyAdjustment(canvas, image, greyCoeff);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -613,15 +632,15 @@ HWTEST_F(RSPropertiesPainterTest, DrawGreyAdjustment001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9RBVH
  */
-HWTEST_F(RSPropertiesPainterTest, DrawContentLight001, TestSize.Level1)
-{
-    Drawing::Canvas canvas;
-    RSProperties properties;
-    auto lightBuilder = RSPropertiesPainter::GetPhongShaderBuilder();
-    Drawing::Brush brush;
-    float lightIntensityArray[] = {1.0f, 2.0f, 3.0f, 4.0f, 5.0f}; // for test
-    RSPropertiesPainter::DrawContentLight(properties, canvas, lightBuilder, brush, lightIntensityArray);
-    EXPECT_NE(lightBuilder, nullptr);
+HWTEST_F(RSPropertiesPainterTest, DrawContentLight001, TestSize.Level1) {
+  Drawing::Canvas canvas;
+  RSProperties properties;
+  auto lightBuilder = RSPropertiesPainter::GetPhongShaderBuilder();
+  Drawing::Brush brush;
+  float lightIntensityArray[] = {1.0f, 2.0f, 3.0f, 4.0f, 5.0f}; // for test
+  RSPropertiesPainter::DrawContentLight(properties, canvas, lightBuilder, brush,
+                                        lightIntensityArray);
+  EXPECT_NE(lightBuilder, nullptr);
 }
 
 /**
@@ -630,16 +649,16 @@ HWTEST_F(RSPropertiesPainterTest, DrawContentLight001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawFilter001, TestSize.Level1)
-{
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    std::shared_ptr<RSFilter> rsFilter = RSFilter::CreateBlurFilter(1.f, 1.f);
-    RSProperties properties;
-    properties.SetBackgroundFilter(rsFilter);
-    properties.GenerateBackgroundFilter();
-    RSPropertiesPainter::DrawFilter(
-        properties, canvas, FilterType::BACKGROUND_FILTER, Drawing::Rect(0.f, 0.f, 1.f, 1.f));
+HWTEST_F(RSPropertiesPainterTest, DrawFilter001, TestSize.Level1) {
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  std::shared_ptr<RSFilter> rsFilter = RSFilter::CreateBlurFilter(1.f, 1.f);
+  RSProperties properties;
+  properties.SetBackgroundFilter(rsFilter);
+  properties.GenerateBackgroundFilter();
+  RSPropertiesPainter::DrawFilter(properties, canvas,
+                                  FilterType::BACKGROUND_FILTER,
+                                  Drawing::Rect(0.f, 0.f, 1.f, 1.f));
 }
 
 /**
@@ -648,17 +667,17 @@ HWTEST_F(RSPropertiesPainterTest, DrawFilter001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawFilter002, TestSize.Level1)
-{
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    std::shared_ptr<RSFilter> rsFilter = RSFilter::CreateBlurFilter(1.f, 1.f);
-    RSProperties properties;
-    properties.SetBackgroundFilter(rsFilter);
-    properties.GenerateBackgroundFilter();
-    std::shared_ptr<RSPath> rsPath = std::make_shared<RSPath>();
-    properties.SetClipBounds(rsPath);
-    RSPropertiesPainter::DrawFilter(properties, canvas, FilterType::BACKGROUND_FILTER);
+HWTEST_F(RSPropertiesPainterTest, DrawFilter002, TestSize.Level1) {
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  std::shared_ptr<RSFilter> rsFilter = RSFilter::CreateBlurFilter(1.f, 1.f);
+  RSProperties properties;
+  properties.SetBackgroundFilter(rsFilter);
+  properties.GenerateBackgroundFilter();
+  std::shared_ptr<RSPath> rsPath = std::make_shared<RSPath>();
+  properties.SetClipBounds(rsPath);
+  RSPropertiesPainter::DrawFilter(properties, canvas,
+                                  FilterType::BACKGROUND_FILTER);
 }
 
 /**
@@ -667,13 +686,13 @@ HWTEST_F(RSPropertiesPainterTest, DrawFilter002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawBackgroundImageAsEffect001, TestSize.Level1)
-{
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    RSProperties properties;
-    RSPropertiesPainter::DrawBackgroundImageAsEffect(properties, canvas);
-    EXPECT_TRUE(canvas.GetSurface() == nullptr);
+HWTEST_F(RSPropertiesPainterTest, DrawBackgroundImageAsEffect001,
+         TestSize.Level1) {
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  RSProperties properties;
+  RSPropertiesPainter::DrawBackgroundImageAsEffect(properties, canvas);
+  EXPECT_TRUE(canvas.GetSurface() == nullptr);
 }
 
 /**
@@ -682,24 +701,23 @@ HWTEST_F(RSPropertiesPainterTest, DrawBackgroundImageAsEffect001, TestSize.Level
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawBackgroundEffect001, TestSize.Level1)
-{
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    RSProperties properties;
-    RSPropertiesPainter::DrawBackgroundEffect(properties, canvas);
-    EXPECT_TRUE(true);
+HWTEST_F(RSPropertiesPainterTest, DrawBackgroundEffect001, TestSize.Level1) {
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  RSProperties properties;
+  RSPropertiesPainter::DrawBackgroundEffect(properties, canvas);
+  EXPECT_TRUE(true);
 
-    auto backgroundFilter = std::make_shared<RSFilter>();
-    properties.SetBackgroundFilter(backgroundFilter);
-    RSPropertiesPainter::DrawBackgroundEffect(properties, canvas);
-    EXPECT_TRUE(backgroundFilter != nullptr);
+  auto backgroundFilter = std::make_shared<RSFilter>();
+  properties.SetBackgroundFilter(backgroundFilter);
+  RSPropertiesPainter::DrawBackgroundEffect(properties, canvas);
+  EXPECT_TRUE(backgroundFilter != nullptr);
 
-    auto surfacePtr = std::make_shared<Drawing::Surface>();
-    surfacePtr->impl_ = std::make_shared<Drawing::SkiaSurface>();
-    canvas.surface_ = surfacePtr.get();
-    RSPropertiesPainter::DrawBackgroundEffect(properties, canvas);
-    EXPECT_TRUE(surfacePtr != nullptr);
+  auto surfacePtr = std::make_shared<Drawing::Surface>();
+  surfacePtr->impl_ = std::make_shared<Drawing::SkiaSurface>();
+  canvas.surface_ = surfacePtr.get();
+  RSPropertiesPainter::DrawBackgroundEffect(properties, canvas);
+  EXPECT_TRUE(surfacePtr != nullptr);
 }
 
 /**
@@ -708,23 +726,23 @@ HWTEST_F(RSPropertiesPainterTest, DrawBackgroundEffect001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, ApplyBackgroundEffectFallback001, TestSize.Level1)
-{
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas drCanvas(&drawingCanvas);
-    RSProperties properties;
-    RSPropertiesPainter::ApplyBackgroundEffectFallback(properties, drCanvas);
-    EXPECT_TRUE(true);
+HWTEST_F(RSPropertiesPainterTest, ApplyBackgroundEffectFallback001,
+         TestSize.Level1) {
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas drCanvas(&drawingCanvas);
+  RSProperties properties;
+  RSPropertiesPainter::ApplyBackgroundEffectFallback(properties, drCanvas);
+  EXPECT_TRUE(true);
 
-    auto share = std::make_shared<RSRenderNode>(1);
-    std::weak_ptr<RSRenderNode> backref = share;
-    RSPropertiesPainter::ApplyBackgroundEffectFallback(properties, drCanvas);
-    EXPECT_TRUE(true);
+  auto share = std::make_shared<RSRenderNode>(1);
+  std::weak_ptr<RSRenderNode> backref = share;
+  RSPropertiesPainter::ApplyBackgroundEffectFallback(properties, drCanvas);
+  EXPECT_TRUE(true);
 
-    auto backgroundFilter = std::make_shared<RSFilter>();
-    properties.SetBackgroundFilter(backgroundFilter);
-    RSPropertiesPainter::ApplyBackgroundEffectFallback(properties, drCanvas);
-    EXPECT_TRUE(true);
+  auto backgroundFilter = std::make_shared<RSFilter>();
+  properties.SetBackgroundFilter(backgroundFilter);
+  RSPropertiesPainter::ApplyBackgroundEffectFallback(properties, drCanvas);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -733,16 +751,15 @@ HWTEST_F(RSPropertiesPainterTest, ApplyBackgroundEffectFallback001, TestSize.Lev
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, ClipVisibleCanvas001, TestSize.Level1)
-{
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas drCanvas(&drawingCanvas);
-    RSProperties properties;
-    Drawing::RectI rectI;
-    rectI.SetRight(1);
-    rectI.SetBottom(1);
-    RSPropertiesPainter::ClipVisibleCanvas(properties, drCanvas);
-    EXPECT_TRUE(true);
+HWTEST_F(RSPropertiesPainterTest, ClipVisibleCanvas001, TestSize.Level1) {
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas drCanvas(&drawingCanvas);
+  RSProperties properties;
+  Drawing::RectI rectI;
+  rectI.SetRight(1);
+  rectI.SetBottom(1);
+  RSPropertiesPainter::ClipVisibleCanvas(properties, drCanvas);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -751,22 +768,21 @@ HWTEST_F(RSPropertiesPainterTest, ClipVisibleCanvas001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, ApplyBackgroundEffect001, TestSize.Level1)
-{
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas drCanvas(&drawingCanvas);
-    RSProperties properties;
-    RSPropertiesPainter::ApplyBackgroundEffect(properties, drCanvas);
-    EXPECT_TRUE(drCanvas.GetEffectData() == nullptr);
+HWTEST_F(RSPropertiesPainterTest, ApplyBackgroundEffect001, TestSize.Level1) {
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas drCanvas(&drawingCanvas);
+  RSProperties properties;
+  RSPropertiesPainter::ApplyBackgroundEffect(properties, drCanvas);
+  EXPECT_TRUE(drCanvas.GetEffectData() == nullptr);
 
-    auto effectData = std::make_shared<RSPaintFilterCanvas::CachedEffectData>();
-    drCanvas.SetEffectData(effectData);
-    RSPropertiesPainter::ApplyBackgroundEffect(properties, drCanvas);
-    EXPECT_TRUE(effectData != nullptr);
+  auto effectData = std::make_shared<RSPaintFilterCanvas::CachedEffectData>();
+  drCanvas.SetEffectData(effectData);
+  RSPropertiesPainter::ApplyBackgroundEffect(properties, drCanvas);
+  EXPECT_TRUE(effectData != nullptr);
 
-    effectData->cachedImage_ = std::make_shared<Drawing::Image>();
-    RSPropertiesPainter::ApplyBackgroundEffect(properties, drCanvas);
-    EXPECT_TRUE(effectData->cachedImage_ != nullptr);
+  effectData->cachedImage_ = std::make_shared<Drawing::Image>();
+  RSPropertiesPainter::ApplyBackgroundEffect(properties, drCanvas);
+  EXPECT_TRUE(effectData->cachedImage_ != nullptr);
 }
 
 /**
@@ -775,16 +791,18 @@ HWTEST_F(RSPropertiesPainterTest, ApplyBackgroundEffect001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9RBVH
  */
-HWTEST_F(RSPropertiesPainterTest, GetPixelStretchDirtyRect001, TestSize.Level1)
-{
-    RectI dirtyPixelStretch;
-    RSProperties properties;
-    RSPropertiesPainter::GetPixelStretchDirtyRect(dirtyPixelStretch, properties, true);
-    EXPECT_TRUE(!properties.needFilter_);
+HWTEST_F(RSPropertiesPainterTest, GetPixelStretchDirtyRect001,
+         TestSize.Level1) {
+  RectI dirtyPixelStretch;
+  RSProperties properties;
+  RSPropertiesPainter::GetPixelStretchDirtyRect(dirtyPixelStretch, properties,
+                                                true);
+  EXPECT_TRUE(!properties.needFilter_);
 
-    properties.pixelStretch_ = Vector4f { 1.f, 1.f, 1.f, 1.f };
-    RSPropertiesPainter::GetPixelStretchDirtyRect(dirtyPixelStretch, properties, true);
-    EXPECT_TRUE(!properties.needFilter_);
+  properties.pixelStretch_ = Vector4f{1.f, 1.f, 1.f, 1.f};
+  RSPropertiesPainter::GetPixelStretchDirtyRect(dirtyPixelStretch, properties,
+                                                true);
+  EXPECT_TRUE(!properties.needFilter_);
 }
 
 /**
@@ -793,23 +811,22 @@ HWTEST_F(RSPropertiesPainterTest, GetPixelStretchDirtyRect001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawPixelStretch001, TestSize.Level1)
-{
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    RSProperties properties;
-    RSPropertiesPainter::DrawPixelStretch(properties, canvas);
-    EXPECT_TRUE(!properties.needFilter_);
+HWTEST_F(RSPropertiesPainterTest, DrawPixelStretch001, TestSize.Level1) {
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  RSProperties properties;
+  RSPropertiesPainter::DrawPixelStretch(properties, canvas);
+  EXPECT_TRUE(!properties.needFilter_);
 
-    properties.pixelStretch_ = Vector4f { 1.f, 1.f, 1.f, 1.f };
-    RSPropertiesPainter::DrawPixelStretch(properties, canvas);
-    EXPECT_TRUE(!properties.needFilter_);
+  properties.pixelStretch_ = Vector4f{1.f, 1.f, 1.f, 1.f};
+  RSPropertiesPainter::DrawPixelStretch(properties, canvas);
+  EXPECT_TRUE(!properties.needFilter_);
 
-    auto surfacePtr = std::make_shared<Drawing::Surface>();
-    surfacePtr->impl_ = std::make_shared<Drawing::SkiaSurface>();
-    canvas.surface_ = surfacePtr.get();
-    RSPropertiesPainter::DrawPixelStretch(properties, canvas);
-    EXPECT_TRUE(surfacePtr != nullptr);
+  auto surfacePtr = std::make_shared<Drawing::Surface>();
+  surfacePtr->impl_ = std::make_shared<Drawing::SkiaSurface>();
+  canvas.surface_ = surfacePtr.get();
+  RSPropertiesPainter::DrawPixelStretch(properties, canvas);
+  EXPECT_TRUE(surfacePtr != nullptr);
 }
 
 /**
@@ -818,11 +835,10 @@ HWTEST_F(RSPropertiesPainterTest, DrawPixelStretch001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, CalcAverageColor001, TestSize.Level1)
-{
-    auto imageSnapshot = std::make_shared<Drawing::Image>();
-    RSPropertiesPainter::CalcAverageColor(imageSnapshot);
-    EXPECT_TRUE(true);
+HWTEST_F(RSPropertiesPainterTest, CalcAverageColor001, TestSize.Level1) {
+  auto imageSnapshot = std::make_shared<Drawing::Image>();
+  RSPropertiesPainter::CalcAverageColor(imageSnapshot);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -831,10 +847,9 @@ HWTEST_F(RSPropertiesPainterTest, CalcAverageColor001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, GetAndResetBlurCnt001, TestSize.Level1)
-{
-    int res = RSPropertiesPainter::GetAndResetBlurCnt();
-    EXPECT_EQ(res, 2);
+HWTEST_F(RSPropertiesPainterTest, GetAndResetBlurCnt001, TestSize.Level1) {
+  int res = RSPropertiesPainter::GetAndResetBlurCnt();
+  EXPECT_EQ(res, 2);
 }
 
 /**
@@ -843,11 +858,10 @@ HWTEST_F(RSPropertiesPainterTest, GetAndResetBlurCnt001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, SetBgAntiAlias001, TestSize.Level1)
-{
-    bool forceBgAntiAlias = true;
-    RSPropertiesPainter::SetBgAntiAlias(forceBgAntiAlias);
-    EXPECT_TRUE(true);
+HWTEST_F(RSPropertiesPainterTest, SetBgAntiAlias001, TestSize.Level1) {
+  bool forceBgAntiAlias = true;
+  RSPropertiesPainter::SetBgAntiAlias(forceBgAntiAlias);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -856,10 +870,9 @@ HWTEST_F(RSPropertiesPainterTest, SetBgAntiAlias001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, GetBgAntiAlias001, TestSize.Level1)
-{
-    bool res = RSPropertiesPainter::GetBgAntiAlias();
-    EXPECT_EQ(res, true);
+HWTEST_F(RSPropertiesPainterTest, GetBgAntiAlias001, TestSize.Level1) {
+  bool res = RSPropertiesPainter::GetBgAntiAlias();
+  EXPECT_EQ(res, true);
 }
 
 /**
@@ -868,17 +881,17 @@ HWTEST_F(RSPropertiesPainterTest, GetBgAntiAlias001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, GetRRectForDrawingBorder001, TestSize.Level1)
-{
-    RSProperties properties;
-    std::shared_ptr<RSBorder> border;
-    bool isOutline = true;
-    RSPropertiesPainter::GetRRectForDrawingBorder(properties, border, isOutline);
-    EXPECT_TRUE(true);
+HWTEST_F(RSPropertiesPainterTest, GetRRectForDrawingBorder001,
+         TestSize.Level1) {
+  RSProperties properties;
+  std::shared_ptr<RSBorder> border;
+  bool isOutline = true;
+  RSPropertiesPainter::GetRRectForDrawingBorder(properties, border, isOutline);
+  EXPECT_TRUE(true);
 
-    border = std::make_shared<RSBorder>();
-    RSPropertiesPainter::GetRRectForDrawingBorder(properties, border, isOutline);
-    EXPECT_TRUE(true);
+  border = std::make_shared<RSBorder>();
+  RSPropertiesPainter::GetRRectForDrawingBorder(properties, border, isOutline);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -887,17 +900,19 @@ HWTEST_F(RSPropertiesPainterTest, GetRRectForDrawingBorder001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, GetInnerRRectForDrawingBorder001, TestSize.Level1)
-{
-    RSProperties properties;
-    std::shared_ptr<RSBorder> border;
-    bool isOutline = true;
-    RSPropertiesPainter::GetInnerRRectForDrawingBorder(properties, border, isOutline);
-    EXPECT_TRUE(true);
+HWTEST_F(RSPropertiesPainterTest, GetInnerRRectForDrawingBorder001,
+         TestSize.Level1) {
+  RSProperties properties;
+  std::shared_ptr<RSBorder> border;
+  bool isOutline = true;
+  RSPropertiesPainter::GetInnerRRectForDrawingBorder(properties, border,
+                                                     isOutline);
+  EXPECT_TRUE(true);
 
-    border = std::make_shared<RSBorder>();
-    RSPropertiesPainter::GetInnerRRectForDrawingBorder(properties, border, isOutline);
-    EXPECT_TRUE(true);
+  border = std::make_shared<RSBorder>();
+  RSPropertiesPainter::GetInnerRRectForDrawingBorder(properties, border,
+                                                     isOutline);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -906,13 +921,12 @@ HWTEST_F(RSPropertiesPainterTest, GetInnerRRectForDrawingBorder001, TestSize.Lev
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, GetPhongShaderBuilder001, TestSize.Level1)
-{
-    RSPropertiesPainter::GetPhongShaderBuilder();
-    EXPECT_TRUE(true);
+HWTEST_F(RSPropertiesPainterTest, GetPhongShaderBuilder001, TestSize.Level1) {
+  RSPropertiesPainter::GetPhongShaderBuilder();
+  EXPECT_TRUE(true);
 
-    RSPropertiesPainter::GetPhongShaderBuilder();
-    EXPECT_TRUE(true);
+  RSPropertiesPainter::GetPhongShaderBuilder();
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -921,32 +935,32 @@ HWTEST_F(RSPropertiesPainterTest, GetPhongShaderBuilder001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawLight001, TestSize.Level1)
-{
-    RSProperties properties;
-    Drawing::Canvas canvas;
-    properties.SetIlluminatedType(-1);
-    RSPropertiesPainter::DrawLight(properties, canvas);
-    EXPECT_TRUE(properties.illuminatedPtr_ != nullptr);
+HWTEST_F(RSPropertiesPainterTest, DrawLight001, TestSize.Level1) {
+  RSProperties properties;
+  Drawing::Canvas canvas;
+  properties.SetIlluminatedType(-1);
+  RSPropertiesPainter::DrawLight(properties, canvas);
+  EXPECT_TRUE(properties.illuminatedPtr_ != nullptr);
 
-    auto lightSource = std::make_shared<RSLightSource>();
-    Vector4f color(1.0f, 1.0f, 1.0f, 1.0f);
-    properties.illuminatedPtr_->lightSourcesAndPosMap_.insert(std::make_pair(lightSource, color));
-    auto lightSourcePtr = std::make_shared<RSLightSource>();
-    RSPropertiesPainter::DrawLight(properties, canvas);
-    EXPECT_TRUE(!properties.illuminatedPtr_->lightSourcesAndPosMap_.empty());
+  auto lightSource = std::make_shared<RSLightSource>();
+  Vector4f color(1.0f, 1.0f, 1.0f, 1.0f);
+  properties.illuminatedPtr_->lightSourcesAndPosMap_.insert(
+      std::make_pair(lightSource, color));
+  auto lightSourcePtr = std::make_shared<RSLightSource>();
+  RSPropertiesPainter::DrawLight(properties, canvas);
+  EXPECT_TRUE(!properties.illuminatedPtr_->lightSourcesAndPosMap_.empty());
 
-    properties.boundsGeo_->width_ = 1;
-    properties.boundsGeo_->height_ = 1;
-    RSPropertiesPainter::DrawLight(properties, canvas);
-    EXPECT_TRUE(properties.illuminatedPtr_ != nullptr);
+  properties.boundsGeo_->width_ = 1;
+  properties.boundsGeo_->height_ = 1;
+  RSPropertiesPainter::DrawLight(properties, canvas);
+  EXPECT_TRUE(properties.illuminatedPtr_ != nullptr);
 
-    for (size_t i = 0; i < 12; ++i) {
-        properties.illuminatedPtr_->lightSourcesAndPosMap_.insert(
-            std::make_pair(std::make_shared<RSLightSource>(), color));
-    }
-    RSPropertiesPainter::DrawLight(properties, canvas);
-    EXPECT_TRUE(properties.illuminatedPtr_->lightSourcesAndPosMap_.size() >= 12);
+  for (size_t i = 0; i < 12; ++i) {
+    properties.illuminatedPtr_->lightSourcesAndPosMap_.insert(
+        std::make_pair(std::make_shared<RSLightSource>(), color));
+  }
+  RSPropertiesPainter::DrawLight(properties, canvas);
+  EXPECT_TRUE(properties.illuminatedPtr_->lightSourcesAndPosMap_.size() >= 12);
 }
 
 /**
@@ -955,32 +969,37 @@ HWTEST_F(RSPropertiesPainterTest, DrawLight001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawLightInner001, TestSize.Level1)
-{
-    Drawing::Canvas canvas;
-    RSProperties properties;
-    properties.SetIlluminatedType(-1);
-    auto lightBuilder = RSPropertiesPainter::GetPhongShaderBuilder();
-    auto newLightSource = std::make_shared<RSLightSource>();
-    std::vector<std::pair<std::shared_ptr<RSLightSource>, Vector4f>> lightSourcesAndPosVec;
-    std::shared_ptr<RSObjAbsGeometry> geoPtr;
-    Vector4f lightPos = {1.f, 1.f, 1.f, 1.f}; // for test
-    lightSourcesAndPosVec.push_back(std::make_pair(newLightSource, lightPos));
-    RSPropertiesPainter::DrawLightInner(properties, canvas, lightBuilder, lightSourcesAndPosVec, geoPtr);
-    EXPECT_EQ(geoPtr, nullptr);
+HWTEST_F(RSPropertiesPainterTest, DrawLightInner001, TestSize.Level1) {
+  Drawing::Canvas canvas;
+  RSProperties properties;
+  properties.SetIlluminatedType(-1);
+  auto lightBuilder = RSPropertiesPainter::GetPhongShaderBuilder();
+  auto newLightSource = std::make_shared<RSLightSource>();
+  std::vector<std::pair<std::shared_ptr<RSLightSource>, Vector4f>>
+      lightSourcesAndPosVec;
+  std::shared_ptr<RSObjAbsGeometry> geoPtr;
+  Vector4f lightPos = {1.f, 1.f, 1.f, 1.f}; // for test
+  lightSourcesAndPosVec.push_back(std::make_pair(newLightSource, lightPos));
+  RSPropertiesPainter::DrawLightInner(properties, canvas, lightBuilder,
+                                      lightSourcesAndPosVec, geoPtr);
+  EXPECT_EQ(geoPtr, nullptr);
 
-    properties.illuminatedPtr_ = std::make_shared<RSIlluminated>();
-    properties.illuminatedPtr_->illuminatedType_ = IlluminatedType::CONTENT;
-    RSPropertiesPainter::DrawLightInner(properties, canvas, lightBuilder, lightSourcesAndPosVec, geoPtr);
-    EXPECT_NE(properties.illuminatedPtr_, nullptr);
+  properties.illuminatedPtr_ = std::make_shared<RSIlluminated>();
+  properties.illuminatedPtr_->illuminatedType_ = IlluminatedType::CONTENT;
+  RSPropertiesPainter::DrawLightInner(properties, canvas, lightBuilder,
+                                      lightSourcesAndPosVec, geoPtr);
+  EXPECT_NE(properties.illuminatedPtr_, nullptr);
 
-    properties.illuminatedPtr_->illuminatedType_ = IlluminatedType::BORDER;
-    RSPropertiesPainter::DrawLightInner(properties, canvas, lightBuilder, lightSourcesAndPosVec, geoPtr);
-    EXPECT_EQ(lightSourcesAndPosVec.empty(), false);
+  properties.illuminatedPtr_->illuminatedType_ = IlluminatedType::BORDER;
+  RSPropertiesPainter::DrawLightInner(properties, canvas, lightBuilder,
+                                      lightSourcesAndPosVec, geoPtr);
+  EXPECT_EQ(lightSourcesAndPosVec.empty(), false);
 
-    properties.illuminatedPtr_->illuminatedType_ = IlluminatedType::BORDER_CONTENT;
-    RSPropertiesPainter::DrawLightInner(properties, canvas, lightBuilder, lightSourcesAndPosVec, geoPtr);
-    EXPECT_NE(lightSourcesAndPosVec.empty(), true);
+  properties.illuminatedPtr_->illuminatedType_ =
+      IlluminatedType::BORDER_CONTENT;
+  RSPropertiesPainter::DrawLightInner(properties, canvas, lightBuilder,
+                                      lightSourcesAndPosVec, geoPtr);
+  EXPECT_NE(lightSourcesAndPosVec.empty(), true);
 }
 
 /**
@@ -989,36 +1008,35 @@ HWTEST_F(RSPropertiesPainterTest, DrawLightInner001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawBorderBase001, TestSize.Level1)
-{
-    RSProperties properties;
-    Drawing::Canvas canvas;
-    std::shared_ptr<RSBorder> border = nullptr;
-    bool isOutline = true;
-    RSPropertiesPainter::DrawBorderBase(properties, canvas, border, isOutline);
-    EXPECT_TRUE(isOutline);
+HWTEST_F(RSPropertiesPainterTest, DrawBorderBase001, TestSize.Level1) {
+  RSProperties properties;
+  Drawing::Canvas canvas;
+  std::shared_ptr<RSBorder> border = nullptr;
+  bool isOutline = true;
+  RSPropertiesPainter::DrawBorderBase(properties, canvas, border, isOutline);
+  EXPECT_TRUE(isOutline);
 
-    border = std::make_shared<RSBorder>();
-    Color color(1, 1, 1, 1);
-    border->colors_.push_back(color);
-    border->widths_.push_back(0.001f);
-    BorderStyle style = BorderStyle::DASHED;
-    border->styles_.push_back(style);
-    RSPropertiesPainter::DrawBorderBase(properties, canvas, border, isOutline);
-    EXPECT_TRUE(border != nullptr);
+  border = std::make_shared<RSBorder>();
+  Color color(1, 1, 1, 1);
+  border->colors_.push_back(color);
+  border->widths_.push_back(0.001f);
+  BorderStyle style = BorderStyle::DASHED;
+  border->styles_.push_back(style);
+  RSPropertiesPainter::DrawBorderBase(properties, canvas, border, isOutline);
+  EXPECT_TRUE(border != nullptr);
 
-    border->radius_.SetValues(1.f, 1.f, 1.f, 1.f);
-    RSPropertiesPainter::DrawBorderBase(properties, canvas, border, isOutline);
-    EXPECT_TRUE(border != nullptr);
+  border->radius_.SetValues(1.f, 1.f, 1.f, 1.f);
+  RSPropertiesPainter::DrawBorderBase(properties, canvas, border, isOutline);
+  EXPECT_TRUE(border != nullptr);
 
-    border->styles_[0] = BorderStyle::SOLID;
-    RSPropertiesPainter::DrawBorderBase(properties, canvas, border, isOutline);
-    EXPECT_TRUE(border->styles_.size() == 1);
+  border->styles_[0] = BorderStyle::SOLID;
+  RSPropertiesPainter::DrawBorderBase(properties, canvas, border, isOutline);
+  EXPECT_TRUE(border->styles_.size() == 1);
 
-    border->styles_[0] = BorderStyle::DASHED;
-    border->colors_.clear();
-    RSPropertiesPainter::DrawBorderBase(properties, canvas, border, isOutline);
-    EXPECT_TRUE(border->colors_.size() == 0);
+  border->styles_[0] = BorderStyle::DASHED;
+  border->colors_.clear();
+  RSPropertiesPainter::DrawBorderBase(properties, canvas, border, isOutline);
+  EXPECT_TRUE(border->colors_.size() == 0);
 }
 
 /**
@@ -1027,22 +1045,23 @@ HWTEST_F(RSPropertiesPainterTest, DrawBorderBase001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, GetOutlineDirtyRect001, TestSize.Level1)
-{
-    RSProperties properties;
-    RectI dirtyOutline;
-    bool isAbsCoordinate = true;
-    RSPropertiesPainter::GetOutlineDirtyRect(dirtyOutline, properties, isAbsCoordinate);
-    EXPECT_TRUE(properties.outline_ == nullptr);
+HWTEST_F(RSPropertiesPainterTest, GetOutlineDirtyRect001, TestSize.Level1) {
+  RSProperties properties;
+  RectI dirtyOutline;
+  bool isAbsCoordinate = true;
+  RSPropertiesPainter::GetOutlineDirtyRect(dirtyOutline, properties,
+                                           isAbsCoordinate);
+  EXPECT_TRUE(properties.outline_ == nullptr);
 
-    properties.outline_ = std::make_shared<RSBorder>();
-    Color color(1, 1, 1, 1);
-    properties.outline_->colors_.push_back(color);
-    properties.outline_->widths_.push_back(0.001f);
-    BorderStyle style = BorderStyle::DASHED;
-    properties.outline_->styles_.push_back(style);
-    RSPropertiesPainter::GetOutlineDirtyRect(dirtyOutline, properties, isAbsCoordinate);
-    EXPECT_TRUE(properties.outline_ != nullptr);
+  properties.outline_ = std::make_shared<RSBorder>();
+  Color color(1, 1, 1, 1);
+  properties.outline_->colors_.push_back(color);
+  properties.outline_->widths_.push_back(0.001f);
+  BorderStyle style = BorderStyle::DASHED;
+  properties.outline_->styles_.push_back(style);
+  RSPropertiesPainter::GetOutlineDirtyRect(dirtyOutline, properties,
+                                           isAbsCoordinate);
+  EXPECT_TRUE(properties.outline_ != nullptr);
 }
 
 /**
@@ -1051,21 +1070,20 @@ HWTEST_F(RSPropertiesPainterTest, GetOutlineDirtyRect001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawOutline001, TestSize.Level1)
-{
-    RSProperties properties;
-    Drawing::Canvas canvas;
-    RSPropertiesPainter::DrawOutline(properties, canvas);
-    EXPECT_TRUE(properties.outline_ == nullptr);
+HWTEST_F(RSPropertiesPainterTest, DrawOutline001, TestSize.Level1) {
+  RSProperties properties;
+  Drawing::Canvas canvas;
+  RSPropertiesPainter::DrawOutline(properties, canvas);
+  EXPECT_TRUE(properties.outline_ == nullptr);
 
-    properties.outline_ = std::make_shared<RSBorder>();
-    Color color(1, 1, 1, 1);
-    properties.outline_->colors_.push_back(color);
-    properties.outline_->widths_.push_back(0.001f);
-    BorderStyle style = BorderStyle::DASHED;
-    properties.outline_->styles_.push_back(style);
-    RSPropertiesPainter::DrawOutline(properties, canvas);
-    EXPECT_TRUE(properties.outline_ != nullptr);
+  properties.outline_ = std::make_shared<RSBorder>();
+  Color color(1, 1, 1, 1);
+  properties.outline_->colors_.push_back(color);
+  properties.outline_->widths_.push_back(0.001f);
+  BorderStyle style = BorderStyle::DASHED;
+  properties.outline_->styles_.push_back(style);
+  RSPropertiesPainter::DrawOutline(properties, canvas);
+  EXPECT_TRUE(properties.outline_ != nullptr);
 }
 
 /**
@@ -1074,18 +1092,17 @@ HWTEST_F(RSPropertiesPainterTest, DrawOutline001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawSpherize001, TestSize.Level1)
-{
-    RSProperties properties;
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    std::shared_ptr<Drawing::Surface> spherizeSurface;
-    RSPropertiesPainter::DrawSpherize(properties, canvas, spherizeSurface);
-    EXPECT_TRUE(spherizeSurface == nullptr);
+HWTEST_F(RSPropertiesPainterTest, DrawSpherize001, TestSize.Level1) {
+  RSProperties properties;
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  std::shared_ptr<Drawing::Surface> spherizeSurface;
+  RSPropertiesPainter::DrawSpherize(properties, canvas, spherizeSurface);
+  EXPECT_TRUE(spherizeSurface == nullptr);
 
-    spherizeSurface = std::make_shared<Drawing::Surface>();
-    RSPropertiesPainter::DrawSpherize(properties, canvas, spherizeSurface);
-    EXPECT_TRUE(spherizeSurface != nullptr);
+  spherizeSurface = std::make_shared<Drawing::Surface>();
+  RSPropertiesPainter::DrawSpherize(properties, canvas, spherizeSurface);
+  EXPECT_TRUE(spherizeSurface != nullptr);
 }
 
 /**
@@ -1094,23 +1111,22 @@ HWTEST_F(RSPropertiesPainterTest, DrawSpherize001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawColorFilter001, TestSize.Level1)
-{
-    RSProperties properties;
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    RSPropertiesPainter::DrawColorFilter(properties, canvas);
-    EXPECT_TRUE(properties.colorFilter_ == nullptr);
+HWTEST_F(RSPropertiesPainterTest, DrawColorFilter001, TestSize.Level1) {
+  RSProperties properties;
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  RSPropertiesPainter::DrawColorFilter(properties, canvas);
+  EXPECT_TRUE(properties.colorFilter_ == nullptr);
 
-    properties.colorFilter_ = std::make_shared<Drawing::ColorFilter>();
-    RSPropertiesPainter::DrawColorFilter(properties, canvas);
-    EXPECT_TRUE(properties.colorFilter_ != nullptr);
+  properties.colorFilter_ = std::make_shared<Drawing::ColorFilter>();
+  RSPropertiesPainter::DrawColorFilter(properties, canvas);
+  EXPECT_TRUE(properties.colorFilter_ != nullptr);
 
-    auto surfacePtr = std::make_shared<Drawing::Surface>();
-    surfacePtr->impl_ = std::make_shared<Drawing::SkiaSurface>();
-    canvas.surface_ = surfacePtr.get();
-    RSPropertiesPainter::DrawColorFilter(properties, canvas);
-    EXPECT_TRUE(canvas.GetSurface() != nullptr);
+  auto surfacePtr = std::make_shared<Drawing::Surface>();
+  surfacePtr->impl_ = std::make_shared<Drawing::SkiaSurface>();
+  canvas.surface_ = surfacePtr.get();
+  RSPropertiesPainter::DrawColorFilter(properties, canvas);
+  EXPECT_TRUE(canvas.GetSurface() != nullptr);
 }
 
 /**
@@ -1119,19 +1135,18 @@ HWTEST_F(RSPropertiesPainterTest, DrawColorFilter001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawBinarizationShader001, TestSize.Level1)
-{
-    RSProperties properties;
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    RSPropertiesPainter::DrawBinarizationShader(properties, canvas);
-    EXPECT_TRUE(canvas.GetSurface() == nullptr);
+HWTEST_F(RSPropertiesPainterTest, DrawBinarizationShader001, TestSize.Level1) {
+  RSProperties properties;
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  RSPropertiesPainter::DrawBinarizationShader(properties, canvas);
+  EXPECT_TRUE(canvas.GetSurface() == nullptr);
 
-    auto surfacePtr = std::make_shared<Drawing::Surface>();
-    surfacePtr->impl_ = std::make_shared<Drawing::SkiaSurface>();
-    canvas.surface_ = surfacePtr.get();
-    RSPropertiesPainter::DrawBinarizationShader(properties, canvas);
-    EXPECT_TRUE(canvas.GetSurface() != nullptr);
+  auto surfacePtr = std::make_shared<Drawing::Surface>();
+  surfacePtr->impl_ = std::make_shared<Drawing::SkiaSurface>();
+  canvas.surface_ = surfacePtr.get();
+  RSPropertiesPainter::DrawBinarizationShader(properties, canvas);
+  EXPECT_TRUE(canvas.GetSurface() != nullptr);
 }
 
 /**
@@ -1140,14 +1155,14 @@ HWTEST_F(RSPropertiesPainterTest, DrawBinarizationShader001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, MakeBinarizationShader001, TestSize.Level1)
-{
-    RSProperties properties;
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas drCanvas(&drawingCanvas);
-    auto imageShader = std::make_shared<Drawing::ShaderEffect>();
-    RSPropertiesPainter::MakeBinarizationShader(1.0f, 1.0f, 1.0f, 1.0f, imageShader);
-    EXPECT_TRUE(true);
+HWTEST_F(RSPropertiesPainterTest, MakeBinarizationShader001, TestSize.Level1) {
+  RSProperties properties;
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas drCanvas(&drawingCanvas);
+  auto imageShader = std::make_shared<Drawing::ShaderEffect>();
+  RSPropertiesPainter::MakeBinarizationShader(1.0f, 1.0f, 1.0f, 1.0f,
+                                              imageShader);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -1156,23 +1171,22 @@ HWTEST_F(RSPropertiesPainterTest, MakeBinarizationShader001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawLightUpEffect001, TestSize.Level1)
-{
-    RSProperties properties;
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    RSPropertiesPainter::DrawLightUpEffect(properties, canvas);
-    EXPECT_TRUE(canvas.GetSurface() == nullptr);
+HWTEST_F(RSPropertiesPainterTest, DrawLightUpEffect001, TestSize.Level1) {
+  RSProperties properties;
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  RSPropertiesPainter::DrawLightUpEffect(properties, canvas);
+  EXPECT_TRUE(canvas.GetSurface() == nullptr);
 
-    auto surfacePtr = std::make_shared<Drawing::Surface>();
-    surfacePtr->impl_ = std::make_shared<Drawing::SkiaSurface>();
-    canvas.surface_ = surfacePtr.get();
-    RSPropertiesPainter::DrawLightUpEffect(properties, canvas);
-    EXPECT_TRUE(canvas.GetSurface() != nullptr);
+  auto surfacePtr = std::make_shared<Drawing::Surface>();
+  surfacePtr->impl_ = std::make_shared<Drawing::SkiaSurface>();
+  canvas.surface_ = surfacePtr.get();
+  RSPropertiesPainter::DrawLightUpEffect(properties, canvas);
+  EXPECT_TRUE(canvas.GetSurface() != nullptr);
 
-    properties.clipPath_ = std::make_shared<RSPath>();
-    RSPropertiesPainter::DrawLightUpEffect(properties, canvas);
-    EXPECT_TRUE(properties.clipPath_ != nullptr);
+  properties.clipPath_ = std::make_shared<RSPath>();
+  RSPropertiesPainter::DrawLightUpEffect(properties, canvas);
+  EXPECT_TRUE(properties.clipPath_ != nullptr);
 }
 
 /**
@@ -1181,23 +1195,22 @@ HWTEST_F(RSPropertiesPainterTest, DrawLightUpEffect001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9RBVH
  */
-HWTEST_F(RSPropertiesPainterTest, DrawDynamicDim001, TestSize.Level1)
-{
-    RSProperties properties;
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    RSPropertiesPainter::DrawDynamicDim(properties, canvas);
-    EXPECT_TRUE(canvas.GetSurface() == nullptr);
+HWTEST_F(RSPropertiesPainterTest, DrawDynamicDim001, TestSize.Level1) {
+  RSProperties properties;
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  RSPropertiesPainter::DrawDynamicDim(properties, canvas);
+  EXPECT_TRUE(canvas.GetSurface() == nullptr);
 
-    auto surfacePtr = std::make_shared<Drawing::Surface>();
-    surfacePtr->impl_ = std::make_shared<Drawing::SkiaSurface>();
-    canvas.surface_ = surfacePtr.get();
-    RSPropertiesPainter::DrawDynamicDim(properties, canvas);
-    EXPECT_TRUE(canvas.GetSurface() != nullptr);
+  auto surfacePtr = std::make_shared<Drawing::Surface>();
+  surfacePtr->impl_ = std::make_shared<Drawing::SkiaSurface>();
+  canvas.surface_ = surfacePtr.get();
+  RSPropertiesPainter::DrawDynamicDim(properties, canvas);
+  EXPECT_TRUE(canvas.GetSurface() != nullptr);
 
-    properties.clipPath_ = std::make_shared<RSPath>();
-    RSPropertiesPainter::DrawDynamicDim(properties, canvas);
-    EXPECT_TRUE(properties.clipPath_ != nullptr);
+  properties.clipPath_ = std::make_shared<RSPath>();
+  RSPropertiesPainter::DrawDynamicDim(properties, canvas);
+  EXPECT_TRUE(properties.clipPath_ != nullptr);
 }
 
 /**
@@ -1206,10 +1219,10 @@ HWTEST_F(RSPropertiesPainterTest, DrawDynamicDim001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, MakeDynamicLightUpBlender001, TestSize.Level1)
-{
-    RSPropertiesPainter::MakeDynamicLightUpBlender(1.0f, 1.0f);
-    EXPECT_TRUE(true);
+HWTEST_F(RSPropertiesPainterTest, MakeDynamicLightUpBlender001,
+         TestSize.Level1) {
+  RSPropertiesPainter::MakeDynamicLightUpBlender(1.0f, 1.0f);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -1218,31 +1231,31 @@ HWTEST_F(RSPropertiesPainterTest, MakeDynamicLightUpBlender001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawParticle001, TestSize.Level1)
-{
-    RSProperties properties;
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas drCanvas(&drawingCanvas);
-    RSPropertiesPainter::DrawParticle(properties, drCanvas);
-    EXPECT_TRUE(true);
+HWTEST_F(RSPropertiesPainterTest, DrawParticle001, TestSize.Level1) {
+  RSProperties properties;
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas drCanvas(&drawingCanvas);
+  RSPropertiesPainter::DrawParticle(properties, drCanvas);
+  EXPECT_TRUE(true);
 
-    auto particleParams = std::make_shared<ParticleRenderParams>();
-    std::shared_ptr<RSRenderParticle> newv = std::make_shared<RSRenderParticle>(particleParams);
-    auto rect = std::make_shared<RectF>();
-    properties.SetDrawRegion(rect);
-    properties.particles_.renderParticleVector_.push_back(newv);
-    newv->lifeTime_ = 1;
-    RSPropertiesPainter::DrawParticle(properties, drCanvas);
-    EXPECT_TRUE(true);
+  auto particleParams = std::make_shared<ParticleRenderParams>();
+  std::shared_ptr<RSRenderParticle> newv =
+      std::make_shared<RSRenderParticle>(particleParams);
+  auto rect = std::make_shared<RectF>();
+  properties.SetDrawRegion(rect);
+  properties.particles_.renderParticleVector_.push_back(newv);
+  newv->lifeTime_ = 1;
+  RSPropertiesPainter::DrawParticle(properties, drCanvas);
+  EXPECT_TRUE(true);
 
-    Vector2f position = {1.0f, 1.0f};
-    newv->SetPosition(position);
-    RSPropertiesPainter::DrawParticle(properties, drCanvas);
-    EXPECT_TRUE(true);
+  Vector2f position = {1.0f, 1.0f};
+  newv->SetPosition(position);
+  RSPropertiesPainter::DrawParticle(properties, drCanvas);
+  EXPECT_TRUE(true);
 
-    newv->SetParticleType(ParticleType::IMAGES);
-    RSPropertiesPainter::DrawParticle(properties, drCanvas);
-    EXPECT_TRUE(true);
+  newv->SetParticleType(ParticleType::IMAGES);
+  RSPropertiesPainter::DrawParticle(properties, drCanvas);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -1251,13 +1264,12 @@ HWTEST_F(RSPropertiesPainterTest, DrawParticle001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, IsDangerousBlendMode001, TestSize.Level1)
-{
-    RSPropertiesPainter::IsDangerousBlendMode(1, 0);
-    EXPECT_TRUE(true);
+HWTEST_F(RSPropertiesPainterTest, IsDangerousBlendMode001, TestSize.Level1) {
+  RSPropertiesPainter::IsDangerousBlendMode(1, 0);
+  EXPECT_TRUE(true);
 
-    RSPropertiesPainter::IsDangerousBlendMode(1, 1);
-    EXPECT_TRUE(true);
+  RSPropertiesPainter::IsDangerousBlendMode(1, 1);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -1266,20 +1278,22 @@ HWTEST_F(RSPropertiesPainterTest, IsDangerousBlendMode001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawLinearGradientBlurFilter001, TestSize.Level1)
-{
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
+HWTEST_F(RSPropertiesPainterTest, DrawLinearGradientBlurFilter001,
+         TestSize.Level1) {
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
 
-    std::vector<std::pair<float, float>> fractionStops;
-    fractionStops.push_back(std::make_pair(0.f, 0.f));
-    fractionStops.push_back(std::make_pair(1.f, 1.f));
-    std::shared_ptr<RSLinearGradientBlurPara> linearGradientBlurPara =
-        std::make_shared<RSLinearGradientBlurPara>(16, fractionStops, GradientDirection::BOTTOM);
-    RSProperties properties;
-    properties.SetLinearGradientBlurPara(linearGradientBlurPara);
+  std::vector<std::pair<float, float>> fractionStops;
+  fractionStops.push_back(std::make_pair(0.f, 0.f));
+  fractionStops.push_back(std::make_pair(1.f, 1.f));
+  std::shared_ptr<RSLinearGradientBlurPara> linearGradientBlurPara =
+      std::make_shared<RSLinearGradientBlurPara>(16, fractionStops,
+                                                 GradientDirection::BOTTOM);
+  RSProperties properties;
+  properties.SetLinearGradientBlurPara(linearGradientBlurPara);
 
-    RSPropertiesPainter::DrawFilter(properties, canvas, FilterType::FOREGROUND_FILTER);
+  RSPropertiesPainter::DrawFilter(properties, canvas,
+                                  FilterType::FOREGROUND_FILTER);
 }
 
 /**
@@ -1288,44 +1302,43 @@ HWTEST_F(RSPropertiesPainterTest, DrawLinearGradientBlurFilter001, TestSize.Leve
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawBackground001, TestSize.Level1)
-{
-    RSProperties properties;
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    properties.decoration_ = std::make_optional<Decoration>();
-    properties.decoration_->backgroundColor_ = Color(1, 1, 1, 1);
-    RSPropertiesPainter::DrawBackground(properties, canvas, true, false);
-    EXPECT_TRUE(!properties.contentDirty_);
+HWTEST_F(RSPropertiesPainterTest, DrawBackground001, TestSize.Level1) {
+  RSProperties properties;
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  properties.decoration_ = std::make_optional<Decoration>();
+  properties.decoration_->backgroundColor_ = Color(1, 1, 1, 1);
+  RSPropertiesPainter::DrawBackground(properties, canvas, true, false);
+  EXPECT_TRUE(!properties.contentDirty_);
 
-    properties.decoration_->bgShader_ = std::make_shared<RSShader>();
-    RSPropertiesPainter::DrawBackground(properties, canvas, true, false);
-    EXPECT_TRUE(!properties.contentDirty_);
+  properties.decoration_->bgShader_ = std::make_shared<RSShader>();
+  RSPropertiesPainter::DrawBackground(properties, canvas, true, false);
+  EXPECT_TRUE(!properties.contentDirty_);
 
-    properties.decoration_->bgImage_ = std::make_shared<RSImage>();
-    RSPropertiesPainter::DrawBackground(properties, canvas, true, false);
-    EXPECT_TRUE(!properties.contentDirty_);
+  properties.decoration_->bgImage_ = std::make_shared<RSImage>();
+  RSPropertiesPainter::DrawBackground(properties, canvas, true, false);
+  EXPECT_TRUE(!properties.contentDirty_);
 
-    RRect rect;
-    properties.clipRRect_ = rect;
-    RSPropertiesPainter::DrawBackground(properties, canvas, true, false);
-    EXPECT_TRUE(!properties.contentDirty_);
+  RRect rect;
+  properties.clipRRect_ = rect;
+  RSPropertiesPainter::DrawBackground(properties, canvas, true, false);
+  EXPECT_TRUE(!properties.contentDirty_);
 
-    properties.clipToBounds_ = true;
-    RSPropertiesPainter::DrawBackground(properties, canvas, true, false);
-    EXPECT_TRUE(!properties.contentDirty_);
+  properties.clipToBounds_ = true;
+  RSPropertiesPainter::DrawBackground(properties, canvas, true, false);
+  EXPECT_TRUE(!properties.contentDirty_);
 
-    Vector4f vectorVal(1.f, 1.f, 1.f, 1.f);
-    properties.cornerRadius_ = vectorVal;
-    RSPropertiesPainter::DrawBackground(properties, canvas, true, false);
-    EXPECT_TRUE(!properties.contentDirty_);
+  Vector4f vectorVal(1.f, 1.f, 1.f, 1.f);
+  properties.cornerRadius_ = vectorVal;
+  RSPropertiesPainter::DrawBackground(properties, canvas, true, false);
+  EXPECT_TRUE(!properties.contentDirty_);
 
-    properties.clipPath_ = std::make_shared<RSPath>();
-    properties.clipPath_->drPath_ = new Drawing::Path();
-    RSPropertiesPainter::DrawBackground(properties, canvas, true, false);
-    EXPECT_TRUE(!properties.contentDirty_);
-    delete properties.clipPath_->drPath_;
-    properties.clipPath_->drPath_ = nullptr;
+  properties.clipPath_ = std::make_shared<RSPath>();
+  properties.clipPath_->drPath_ = new Drawing::Path();
+  RSPropertiesPainter::DrawBackground(properties, canvas, true, false);
+  EXPECT_TRUE(!properties.contentDirty_);
+  delete properties.clipPath_->drPath_;
+  properties.clipPath_->drPath_ = nullptr;
 }
 
 /**
@@ -1334,20 +1347,19 @@ HWTEST_F(RSPropertiesPainterTest, DrawBackground001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawFrame001, TestSize.Level1)
-{
-    RSProperties properties;
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    std::shared_ptr<Drawing::DrawCmdList> cmds = nullptr;
-    RSPropertiesPainter::DrawFrame(properties, canvas, cmds);
-    EXPECT_TRUE(!properties.contentDirty_);
+HWTEST_F(RSPropertiesPainterTest, DrawFrame001, TestSize.Level1) {
+  RSProperties properties;
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  std::shared_ptr<Drawing::DrawCmdList> cmds = nullptr;
+  RSPropertiesPainter::DrawFrame(properties, canvas, cmds);
+  EXPECT_TRUE(!properties.contentDirty_);
 
-    int32_t w = 0;
-    int32_t h = 0;
-    cmds = std::make_shared<Drawing::DrawCmdList>(w, h);
-    RSPropertiesPainter::DrawFrame(properties, canvas, cmds);
-    EXPECT_TRUE(cmds != nullptr);
+  int32_t w = 0;
+  int32_t h = 0;
+  cmds = std::make_shared<Drawing::DrawCmdList>(w, h);
+  RSPropertiesPainter::DrawFrame(properties, canvas, cmds);
+  EXPECT_TRUE(cmds != nullptr);
 }
 
 /**
@@ -1356,18 +1368,17 @@ HWTEST_F(RSPropertiesPainterTest, DrawFrame001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawFrame002, TestSize.Level1)
-{
-    RSProperties properties;
-    properties.SetFrameGravity(Gravity::LEFT);
-    Vector4f frame(10.f, 10.f, 10.f, 10.f);
-    properties.SetFrame(frame);
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    auto cmds = std::make_shared<Drawing::DrawCmdList>(5, 5);
-    RSPropertiesPainter::DrawFrame(properties, canvas, cmds);
-    canvas.SetCacheType(RSPaintFilterCanvas::CacheType::ENABLED);
-    RSPropertiesPainter::DrawFrame(properties, canvas, cmds);
+HWTEST_F(RSPropertiesPainterTest, DrawFrame002, TestSize.Level1) {
+  RSProperties properties;
+  properties.SetFrameGravity(Gravity::LEFT);
+  Vector4f frame(10.f, 10.f, 10.f, 10.f);
+  properties.SetFrame(frame);
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  auto cmds = std::make_shared<Drawing::DrawCmdList>(5, 5);
+  RSPropertiesPainter::DrawFrame(properties, canvas, cmds);
+  canvas.SetCacheType(RSPaintFilterCanvas::CacheType::ENABLED);
+  RSPropertiesPainter::DrawFrame(properties, canvas, cmds);
 }
 
 /**
@@ -1376,21 +1387,20 @@ HWTEST_F(RSPropertiesPainterTest, DrawFrame002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawBorder001, TestSize.Level1)
-{
-    RSProperties properties;
-    Drawing::Canvas canvas;
-    RSPropertiesPainter::DrawBorder(properties, canvas);
-    EXPECT_TRUE(properties.border_ == nullptr);
+HWTEST_F(RSPropertiesPainterTest, DrawBorder001, TestSize.Level1) {
+  RSProperties properties;
+  Drawing::Canvas canvas;
+  RSPropertiesPainter::DrawBorder(properties, canvas);
+  EXPECT_TRUE(properties.border_ == nullptr);
 
-    properties.border_ = std::make_shared<RSBorder>();
-    Color color(1, 1, 1, 1);
-    properties.border_->colors_.push_back(color);
-    properties.border_->widths_.push_back(0.001f);
-    BorderStyle style = BorderStyle::DASHED;
-    properties.border_->styles_.push_back(style);
-    RSPropertiesPainter::DrawBorder(properties, canvas);
-    EXPECT_TRUE(properties.border_ != nullptr);
+  properties.border_ = std::make_shared<RSBorder>();
+  Color color(1, 1, 1, 1);
+  properties.border_->colors_.push_back(color);
+  properties.border_->widths_.push_back(0.001f);
+  BorderStyle style = BorderStyle::DASHED;
+  properties.border_->styles_.push_back(style);
+  RSPropertiesPainter::DrawBorder(properties, canvas);
+  EXPECT_TRUE(properties.border_ != nullptr);
 }
 
 /**
@@ -1399,27 +1409,26 @@ HWTEST_F(RSPropertiesPainterTest, DrawBorder001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawForegroundColor001, TestSize.Level1)
-{
-    RSProperties properties;
-    Drawing::Canvas drawingCanvas;
-    RSPropertiesPainter::DrawForegroundColor(properties, drawingCanvas);
-    EXPECT_TRUE(!properties.clipToBounds_);
+HWTEST_F(RSPropertiesPainterTest, DrawForegroundColor001, TestSize.Level1) {
+  RSProperties properties;
+  Drawing::Canvas drawingCanvas;
+  RSPropertiesPainter::DrawForegroundColor(properties, drawingCanvas);
+  EXPECT_TRUE(!properties.clipToBounds_);
 
-    properties.decoration_ = std::make_optional<Decoration>();
-    properties.decoration_->foregroundColor_ = Color(1, 1, 1, 1);
-    RRect rect;
-    properties.clipRRect_ = rect;
-    RSPropertiesPainter::DrawForegroundColor(properties, drawingCanvas);
-    EXPECT_TRUE(!properties.clipToBounds_);
+  properties.decoration_ = std::make_optional<Decoration>();
+  properties.decoration_->foregroundColor_ = Color(1, 1, 1, 1);
+  RRect rect;
+  properties.clipRRect_ = rect;
+  RSPropertiesPainter::DrawForegroundColor(properties, drawingCanvas);
+  EXPECT_TRUE(!properties.clipToBounds_);
 
-    properties.clipToBounds_ = true;
-    RSPropertiesPainter::DrawForegroundColor(properties, drawingCanvas);
-    EXPECT_TRUE(properties.clipToBounds_);
+  properties.clipToBounds_ = true;
+  RSPropertiesPainter::DrawForegroundColor(properties, drawingCanvas);
+  EXPECT_TRUE(properties.clipToBounds_);
 
-    properties.clipPath_ = std::make_shared<RSPath>();
-    RSPropertiesPainter::DrawForegroundColor(properties, drawingCanvas);
-    EXPECT_TRUE(properties.clipPath_ != nullptr);
+  properties.clipPath_ = std::make_shared<RSPath>();
+  RSPropertiesPainter::DrawForegroundColor(properties, drawingCanvas);
+  EXPECT_TRUE(properties.clipPath_ != nullptr);
 }
 
 /**
@@ -1428,15 +1437,14 @@ HWTEST_F(RSPropertiesPainterTest, DrawForegroundColor001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawForegroundColor002, TestSize.Level1)
-{
-    RSProperties properties;
-    Color color(10, 10, 10, 10);
-    properties.SetForegroundColor(color);
-    std::shared_ptr<RSPath> rsPath = std::make_shared<RSPath>();
-    properties.SetClipBounds(rsPath);
-    Drawing::Canvas drawingCanvas;
-    RSPropertiesPainter::DrawForegroundColor(properties, drawingCanvas);
+HWTEST_F(RSPropertiesPainterTest, DrawForegroundColor002, TestSize.Level1) {
+  RSProperties properties;
+  Color color(10, 10, 10, 10);
+  properties.SetForegroundColor(color);
+  std::shared_ptr<RSPath> rsPath = std::make_shared<RSPath>();
+  properties.SetClipBounds(rsPath);
+  Drawing::Canvas drawingCanvas;
+  RSPropertiesPainter::DrawForegroundColor(properties, drawingCanvas);
 }
 
 /**
@@ -1445,14 +1453,13 @@ HWTEST_F(RSPropertiesPainterTest, DrawForegroundColor002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawForegroundColor003, TestSize.Level1)
-{
-    RSProperties properties;
-    Color color(10, 10, 10, 10);
-    properties.SetForegroundColor(color);
-    properties.SetClipToBounds(true);
-    Drawing::Canvas drawingCanvas;
-    RSPropertiesPainter::DrawForegroundColor(properties, drawingCanvas);
+HWTEST_F(RSPropertiesPainterTest, DrawForegroundColor003, TestSize.Level1) {
+  RSProperties properties;
+  Color color(10, 10, 10, 10);
+  properties.SetForegroundColor(color);
+  properties.SetClipToBounds(true);
+  Drawing::Canvas drawingCanvas;
+  RSPropertiesPainter::DrawForegroundColor(properties, drawingCanvas);
 }
 
 /**
@@ -1461,37 +1468,36 @@ HWTEST_F(RSPropertiesPainterTest, DrawForegroundColor003, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawMask001, TestSize.Level1)
-{
-    RSProperties properties;
-    int32_t w = 1;
-    int32_t h = 1;
-    Drawing::Canvas canvas;
-    Drawing::Rect maskBounds = Drawing::Rect(0, 0, w, h);
-    RSPropertiesPainter::DrawMask(properties, canvas, maskBounds);
-    EXPECT_TRUE(properties.mask_ == nullptr);
+HWTEST_F(RSPropertiesPainterTest, DrawMask001, TestSize.Level1) {
+  RSProperties properties;
+  int32_t w = 1;
+  int32_t h = 1;
+  Drawing::Canvas canvas;
+  Drawing::Rect maskBounds = Drawing::Rect(0, 0, w, h);
+  RSPropertiesPainter::DrawMask(properties, canvas, maskBounds);
+  EXPECT_TRUE(properties.mask_ == nullptr);
 
-    properties.mask_ = std::make_shared<RSMask>();
-    properties.mask_->type_ = MaskType::PIXEL_MAP;
-    properties.mask_->image_ = std::make_shared<Drawing::Image>();
-    RSPropertiesPainter::DrawMask(properties, canvas, maskBounds);
-    EXPECT_TRUE(properties.mask_ != nullptr);
+  properties.mask_ = std::make_shared<RSMask>();
+  properties.mask_->type_ = MaskType::PIXEL_MAP;
+  properties.mask_->image_ = std::make_shared<Drawing::Image>();
+  RSPropertiesPainter::DrawMask(properties, canvas, maskBounds);
+  EXPECT_TRUE(properties.mask_ != nullptr);
 
-    properties.mask_->type_ = MaskType::PATH;
-    RSPropertiesPainter::DrawMask(properties, canvas, maskBounds);
-    EXPECT_TRUE(properties.mask_ != nullptr);
+  properties.mask_->type_ = MaskType::PATH;
+  RSPropertiesPainter::DrawMask(properties, canvas, maskBounds);
+  EXPECT_TRUE(properties.mask_ != nullptr);
 
-    properties.mask_->type_ = MaskType::GRADIENT;
-    RSPropertiesPainter::DrawMask(properties, canvas, maskBounds);
-    EXPECT_TRUE(properties.mask_ != nullptr);
+  properties.mask_->type_ = MaskType::GRADIENT;
+  RSPropertiesPainter::DrawMask(properties, canvas, maskBounds);
+  EXPECT_TRUE(properties.mask_ != nullptr);
 
-    properties.mask_->type_ = MaskType::SVG;
-    RSPropertiesPainter::DrawMask(properties, canvas, maskBounds);
-    EXPECT_TRUE(properties.mask_ != nullptr);
+  properties.mask_->type_ = MaskType::SVG;
+  RSPropertiesPainter::DrawMask(properties, canvas, maskBounds);
+  EXPECT_TRUE(properties.mask_ != nullptr);
 
-    properties.mask_->svgPicture_ = std::make_shared<Drawing::Picture>();
-    RSPropertiesPainter::DrawMask(properties, canvas, maskBounds);
-    EXPECT_TRUE(properties.mask_->svgPicture_ != nullptr);
+  properties.mask_->svgPicture_ = std::make_shared<Drawing::Picture>();
+  RSPropertiesPainter::DrawMask(properties, canvas, maskBounds);
+  EXPECT_TRUE(properties.mask_->svgPicture_ != nullptr);
 }
 
 /**
@@ -1500,19 +1506,18 @@ HWTEST_F(RSPropertiesPainterTest, DrawMask001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawMask002, TestSize.Level1)
-{
-    RSProperties properties;
-    auto mask = std::make_shared<RSMask>();
-    mask->SetMaskType(MaskType::SVG);
-    sk_sp<SkSVGDOM> svgDom;
-    mask->SetSvgDom(svgDom);
-    properties.SetMask(mask);
-    int32_t w = 1;
-    int32_t h = 1;
-    Drawing::Canvas drawingCanvas;
-    Drawing::Rect maskBounds = Drawing::Rect(0, 0, w, h);
-    RSPropertiesPainter::DrawMask(properties, drawingCanvas, maskBounds);
+HWTEST_F(RSPropertiesPainterTest, DrawMask002, TestSize.Level1) {
+  RSProperties properties;
+  auto mask = std::make_shared<RSMask>();
+  mask->SetMaskType(MaskType::SVG);
+  sk_sp<SkSVGDOM> svgDom;
+  mask->SetSvgDom(svgDom);
+  properties.SetMask(mask);
+  int32_t w = 1;
+  int32_t h = 1;
+  Drawing::Canvas drawingCanvas;
+  Drawing::Rect maskBounds = Drawing::Rect(0, 0, w, h);
+  RSPropertiesPainter::DrawMask(properties, drawingCanvas, maskBounds);
 }
 
 /**
@@ -1521,17 +1526,16 @@ HWTEST_F(RSPropertiesPainterTest, DrawMask002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawMask003, TestSize.Level1)
-{
-    RSProperties properties;
-    auto mask = std::make_shared<RSMask>();
-    mask->SetMaskType(MaskType::GRADIENT);
-    properties.SetMask(mask);
-    int32_t w = 1;
-    int32_t h = 1;
-    Drawing::Canvas drawingCanvas;
-    Drawing::Rect maskBounds = Drawing::Rect(0, 0, w, h);
-    RSPropertiesPainter::DrawMask(properties, drawingCanvas, maskBounds);
+HWTEST_F(RSPropertiesPainterTest, DrawMask003, TestSize.Level1) {
+  RSProperties properties;
+  auto mask = std::make_shared<RSMask>();
+  mask->SetMaskType(MaskType::GRADIENT);
+  properties.SetMask(mask);
+  int32_t w = 1;
+  int32_t h = 1;
+  Drawing::Canvas drawingCanvas;
+  Drawing::Rect maskBounds = Drawing::Rect(0, 0, w, h);
+  RSPropertiesPainter::DrawMask(properties, drawingCanvas, maskBounds);
 }
 
 /**
@@ -1540,17 +1544,16 @@ HWTEST_F(RSPropertiesPainterTest, DrawMask003, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertiesPainterTest, DrawMask004, TestSize.Level1)
-{
-    RSProperties properties;
-    auto mask = std::make_shared<RSMask>();
-    mask->SetMaskType(MaskType::PATH);
-    properties.SetMask(mask);
-    int32_t w = 1;
-    int32_t h = 1;
-    Drawing::Canvas drawingCanvas;
-    Drawing::Rect maskBounds = Drawing::Rect(0, 0, w, h);
-    RSPropertiesPainter::DrawMask(properties, drawingCanvas, maskBounds);
+HWTEST_F(RSPropertiesPainterTest, DrawMask004, TestSize.Level1) {
+  RSProperties properties;
+  auto mask = std::make_shared<RSMask>();
+  mask->SetMaskType(MaskType::PATH);
+  properties.SetMask(mask);
+  int32_t w = 1;
+  int32_t h = 1;
+  Drawing::Canvas drawingCanvas;
+  Drawing::Rect maskBounds = Drawing::Rect(0, 0, w, h);
+  RSPropertiesPainter::DrawMask(properties, drawingCanvas, maskBounds);
 }
 
 /**
@@ -1558,21 +1561,20 @@ HWTEST_F(RSPropertiesPainterTest, DrawMask004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSPropertiesPainterTest, DrawDynamicLightUp001, TestSize.Level1)
-{
-    RSProperties properties;
-    properties.SetDynamicLightUpRate(0.5);
-    properties.SetDynamicLightUpDegree(0.5);
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    RSPropertiesPainter::DrawDynamicLightUp(properties, canvas);
-    EXPECT_TRUE(canvas.GetSurface() == nullptr);
+HWTEST_F(RSPropertiesPainterTest, DrawDynamicLightUp001, TestSize.Level1) {
+  RSProperties properties;
+  properties.SetDynamicLightUpRate(0.5);
+  properties.SetDynamicLightUpDegree(0.5);
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  RSPropertiesPainter::DrawDynamicLightUp(properties, canvas);
+  EXPECT_TRUE(canvas.GetSurface() == nullptr);
 
-    auto surfacePtr = std::make_shared<Drawing::Surface>();
-    surfacePtr->impl_ = std::make_shared<Drawing::SkiaSurface>();
-    canvas.surface_ = surfacePtr.get();
-    RSPropertiesPainter::DrawDynamicLightUp(properties, canvas);
-    EXPECT_TRUE(canvas.GetSurface() != nullptr);
+  auto surfacePtr = std::make_shared<Drawing::Surface>();
+  surfacePtr->impl_ = std::make_shared<Drawing::SkiaSurface>();
+  canvas.surface_ = surfacePtr.get();
+  RSPropertiesPainter::DrawDynamicLightUp(properties, canvas);
+  EXPECT_TRUE(canvas.GetSurface() != nullptr);
 }
 
 /**
@@ -1581,23 +1583,22 @@ HWTEST_F(RSPropertiesPainterTest, DrawDynamicLightUp001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9RBVH
  */
-HWTEST_F(RSPropertiesPainterTest, DrawForegroundFilter003, TestSize.Level1)
-{
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    RSProperties properties;
-    RSPropertiesPainter::DrawForegroundFilter(properties, canvas);
-    EXPECT_TRUE(properties.foregroundFilter_ == nullptr);
+HWTEST_F(RSPropertiesPainterTest, DrawForegroundFilter003, TestSize.Level1) {
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  RSProperties properties;
+  RSPropertiesPainter::DrawForegroundFilter(properties, canvas);
+  EXPECT_TRUE(properties.foregroundFilter_ == nullptr);
 
-    properties.foregroundFilter_ = std::make_shared<RSFilter>();
-    RSPropertiesPainter::DrawForegroundFilter(properties, canvas);
-    EXPECT_TRUE(properties.foregroundFilter_ != nullptr);
+  properties.foregroundFilter_ = std::make_shared<RSFilter>();
+  RSPropertiesPainter::DrawForegroundFilter(properties, canvas);
+  EXPECT_TRUE(properties.foregroundFilter_ != nullptr);
 
-    auto surfacePtr = std::make_shared<Drawing::Surface>();
-    surfacePtr->impl_ = std::make_shared<Drawing::SkiaSurface>();
-    canvas.surface_ = surfacePtr.get();
-    RSPropertiesPainter::DrawForegroundFilter(properties, canvas);
-    EXPECT_TRUE(surfacePtr != nullptr);
+  auto surfacePtr = std::make_shared<Drawing::Surface>();
+  surfacePtr->impl_ = std::make_shared<Drawing::SkiaSurface>();
+  canvas.surface_ = surfacePtr.get();
+  RSPropertiesPainter::DrawForegroundFilter(properties, canvas);
+  EXPECT_TRUE(surfacePtr != nullptr);
 }
 
 /**
@@ -1605,14 +1606,13 @@ HWTEST_F(RSPropertiesPainterTest, DrawForegroundFilter003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSPropertiesPainterTest, DrawDynamicLightUp002, TestSize.Level1)
-{
-    RSProperties properties;
-    properties.SetDynamicLightUpRate(0.3);
-    properties.SetDynamicLightUpDegree(0.8);
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    RSPropertiesPainter::DrawDynamicLightUp(properties, canvas);
+HWTEST_F(RSPropertiesPainterTest, DrawDynamicLightUp002, TestSize.Level1) {
+  RSProperties properties;
+  properties.SetDynamicLightUpRate(0.3);
+  properties.SetDynamicLightUpDegree(0.8);
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  RSPropertiesPainter::DrawDynamicLightUp(properties, canvas);
 }
 
 /**
@@ -1620,17 +1620,17 @@ HWTEST_F(RSPropertiesPainterTest, DrawDynamicLightUp002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSPropertiesPainterTest, DrawForegroundFilter001, TestSize.Level1)
-{
-    float blurRadius = 10.f; // foreground effect blur radius
-    auto foregroundEffectFilter = std::make_shared<RSForegroundEffectFilter>(blurRadius);
-    RSProperties properties;
-    properties.SetForegroundFilter(foregroundEffectFilter);
+HWTEST_F(RSPropertiesPainterTest, DrawForegroundFilter001, TestSize.Level1) {
+  float blurRadius = 10.f; // foreground effect blur radius
+  auto foregroundEffectFilter =
+      std::make_shared<RSForegroundEffectFilter>(blurRadius);
+  RSProperties properties;
+  properties.SetForegroundFilter(foregroundEffectFilter);
 
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
 
-    RSPropertiesPainter::DrawForegroundFilter(properties, canvas);
+  RSPropertiesPainter::DrawForegroundFilter(properties, canvas);
 }
 
 /**
@@ -1638,17 +1638,17 @@ HWTEST_F(RSPropertiesPainterTest, DrawForegroundFilter001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSPropertiesPainterTest, DrawForegroundFilter002, TestSize.Level1)
-{
-    float blurRadius = 20.f; // foreground effect blur radius
-    auto foregroundEffectFilter = std::make_shared<RSForegroundEffectFilter>(blurRadius);
-    RSProperties properties;
-    properties.SetForegroundFilter(foregroundEffectFilter);
+HWTEST_F(RSPropertiesPainterTest, DrawForegroundFilter002, TestSize.Level1) {
+  float blurRadius = 20.f; // foreground effect blur radius
+  auto foregroundEffectFilter =
+      std::make_shared<RSForegroundEffectFilter>(blurRadius);
+  RSProperties properties;
+  properties.SetForegroundFilter(foregroundEffectFilter);
 
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
 
-    RSPropertiesPainter::DrawForegroundFilter(properties, canvas);
+  RSPropertiesPainter::DrawForegroundFilter(properties, canvas);
 }
 } // namespace Rosen
 } // namespace OHOS

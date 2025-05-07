@@ -21,42 +21,46 @@
 #include <unordered_map>
 #include <vector>
 
-#include "contrib/minizip/unzip.h"
 #include "base/resource/asset_manager.h"
 #include "base/utils/macros.h"
-#include "core/common/asset_mapping.h"
+#include "contrib/minizip/unzip.h"
 #include "core/common/asset_manager_impl.h"
+#include "core/common/asset_mapping.h"
 
 namespace OHOS::Ace {
 
 class ACE_EXPORT FileAssetProvider : public AssetProviderImpl {
-    DECLARE_ACE_TYPE(FileAssetProvider, AssetProviderImpl);
+  DECLARE_ACE_TYPE(FileAssetProvider, AssetProviderImpl);
 
 public:
-    FileAssetProvider() = default;
-    ~FileAssetProvider() override;
+  FileAssetProvider() = default;
+  ~FileAssetProvider() override;
 
-    bool Initialize(const std::string& packagePath, const std::vector<std::string>& assetBasePaths);
+  bool Initialize(const std::string &packagePath,
+                  const std::vector<std::string> &assetBasePaths);
 
-    std::unique_ptr<AssetMapping> GetAsMapping(const std::string& assetName) const override;
+  std::unique_ptr<AssetMapping>
+  GetAsMapping(const std::string &assetName) const override;
 
-    std::vector<std::unique_ptr<AssetMapping>> GetAsMappingFromI18n(const std::string& assetName) const override
-    {
-        return {};
-    }
+  std::vector<std::unique_ptr<AssetMapping>>
+  GetAsMappingFromI18n(const std::string &assetName) const override {
+    return {};
+  }
 
-    bool IsValid() const override;
+  bool IsValid() const override;
 
-    std::string GetAssetPath(const std::string& assetName, bool isAddHapPath) override;
+  std::string GetAssetPath(const std::string &assetName,
+                           bool isAddHapPath) override;
 
-    void GetAssetList(const std::string& path, std::vector<std::string>& assetList) override;
+  void GetAssetList(const std::string &path,
+                    std::vector<std::string> &assetList) override;
 
 private:
-    std::unordered_map<std::string, uint64_t> fileMap_;
-    mutable std::mutex mutex_;
-    std::map<std::string, std::string> filePathMap_;
-    std::string packagePath_;
-    std::vector<std::string> assetBasePaths_;
+  std::unordered_map<std::string, uint64_t> fileMap_;
+  mutable std::mutex mutex_;
+  std::map<std::string, std::string> filePathMap_;
+  std::string packagePath_;
+  std::vector<std::string> assetBasePaths_;
 };
 
 } // namespace OHOS::Ace

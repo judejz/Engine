@@ -23,30 +23,31 @@
 namespace OHOS {
 namespace nmd {
 typedef struct TrafficStatsParcel {
-    std::string iface;
-    unsigned int ifIndex = 0;
-    long rxBytes;
-    long rxPackets;
-    long txBytes;
-    long txPackets;
+  std::string iface;
+  unsigned int ifIndex = 0;
+  long rxBytes;
+  long rxPackets;
+  long txBytes;
+  long txPackets;
 
-    friend std::ostream &operator<<(std::ostream &os, const TrafficStatsParcel &parcel)
-    {
-        os << "iface: " << parcel.iface << "ifIndex: " << parcel.ifIndex << "rxBytes: " << parcel.rxBytes
-           << "rxPackets: " << parcel.rxPackets << "txBytes: " << parcel.txBytes << "txPackets: " << parcel.txPackets;
-        return os;
-    }
+  friend std::ostream &operator<<(std::ostream &os,
+                                  const TrafficStatsParcel &parcel) {
+    os << "iface: " << parcel.iface << "ifIndex: " << parcel.ifIndex
+       << "rxBytes: " << parcel.rxBytes << "rxPackets: " << parcel.rxPackets
+       << "txBytes: " << parcel.txBytes << "txPackets: " << parcel.txPackets;
+    return os;
+  }
 } TrafficStatsParcel;
 
 class TrafficManager {
 public:
-    TrafficManager();
-    ~TrafficManager();
+  TrafficManager();
+  ~TrafficManager();
 
-    static TrafficStatsParcel GetInterfaceTraffic(const std::string &ifName);
-    static long GetAllRxTraffic();
-    static long GetAllTxTraffic();
-    static void TrafficManagerLog();
+  static TrafficStatsParcel GetInterfaceTraffic(const std::string &ifName);
+  static long GetAllRxTraffic();
+  static long GetAllTxTraffic();
+  static void TrafficManagerLog();
 };
 } // namespace nmd
 } // namespace OHOS

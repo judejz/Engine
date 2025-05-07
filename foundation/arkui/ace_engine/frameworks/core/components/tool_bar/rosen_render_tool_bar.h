@@ -20,10 +20,10 @@
 
 namespace OHOS::Ace {
 class RosenRenderToolBar : public RenderToolBar {
-    DECLARE_ACE_TYPE(RosenRenderToolBar, RenderToolBar);
+  DECLARE_ACE_TYPE(RosenRenderToolBar, RenderToolBar);
 
 public:
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 };
 } // namespace OHOS::Ace
 

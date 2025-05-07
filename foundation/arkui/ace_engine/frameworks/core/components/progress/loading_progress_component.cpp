@@ -20,14 +20,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> LoadingProgressComponent::CreateRenderNode()
-{
-    return RenderLoadingProgress::Create();
+RefPtr<RenderNode> LoadingProgressComponent::CreateRenderNode() {
+  return RenderLoadingProgress::Create();
 }
 
-RefPtr<Element> LoadingProgressComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<LoadingProgressElement>();
+RefPtr<Element> LoadingProgressComponent::CreateElement() {
+  return AceType::MakeRefPtr<LoadingProgressElement>();
 }
 
 } // namespace OHOS::Ace

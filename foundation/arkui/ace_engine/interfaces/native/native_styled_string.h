@@ -17,7 +17,8 @@
  * @addtogroup ArkUI_NativeModule
  * @{
  *
- * @brief 提供ArkUI在Native侧的UI能力，如UI组件创建销毁、树节点操作，属性设置，事件监听等。
+ * @brief
+ * 提供ArkUI在Native侧的UI能力，如UI组件创建销毁、树节点操作，属性设置，事件监听等。
  *
  * @since 12
  */
@@ -52,13 +53,16 @@ typedef struct ArkUI_StyledString ArkUI_StyledString;
 /**
  * @brief 创建指向ArkUI_StyledString对象的指针。
  *
- * @param style 指向OH_Drawing_TypographyStyle的指针，由{@link OH_Drawing_CreateTypographyStyle}获取。
- * @param collection 指向OH_Drawing_FontCollection的指针，由{@link OH_Drawing_CreateFontCollection}获取。
+ * @param style 指向OH_Drawing_TypographyStyle的指针，由{@link
+ * OH_Drawing_CreateTypographyStyle}获取。
+ * @param collection 指向OH_Drawing_FontCollection的指针，由{@link
+ * OH_Drawing_CreateFontCollection}获取。
  * @return 创建指向ArkUI_StyledString对象的指针，异常返回空指针。
  * @since 12
  */
-ArkUI_StyledString* OH_ArkUI_StyledString_Create(
-    OH_Drawing_TypographyStyle* style, OH_Drawing_FontCollection* collection);
+ArkUI_StyledString *
+OH_ArkUI_StyledString_Create(OH_Drawing_TypographyStyle *style,
+                             OH_Drawing_FontCollection *collection);
 
 /**
  * @brief 释放被ArkUI_StyledString对象占据的内存。
@@ -66,7 +70,7 @@ ArkUI_StyledString* OH_ArkUI_StyledString_Create(
  * @param handle 指向ArkUI_StyledString对象的指针。
  * @since 12
  */
-void OH_ArkUI_StyledString_Destroy(ArkUI_StyledString* handle);
+void OH_ArkUI_StyledString_Destroy(ArkUI_StyledString *handle);
 
 /**
  * @brief 将新的排版风格设置到当前格式化字符串样式栈顶。
@@ -75,7 +79,8 @@ void OH_ArkUI_StyledString_Destroy(ArkUI_StyledString* handle);
  * @param style 指向OH_Drawing_TextStyle对象的指针。
  * @since 12
  */
-void OH_ArkUI_StyledString_PushTextStyle(ArkUI_StyledString* handle, OH_Drawing_TextStyle* style);
+void OH_ArkUI_StyledString_PushTextStyle(ArkUI_StyledString *handle,
+                                         OH_Drawing_TextStyle *style);
 
 /**
  * @brief 基于当前格式化字符串样式设置对应的文本内容。
@@ -84,7 +89,8 @@ void OH_ArkUI_StyledString_PushTextStyle(ArkUI_StyledString* handle, OH_Drawing_
  * @param content 指向文本内容的指针。
  * @since 12
  */
-void OH_ArkUI_StyledString_AddText(ArkUI_StyledString* handle, const char* content);
+void OH_ArkUI_StyledString_AddText(ArkUI_StyledString *handle,
+                                   const char *content);
 
 /**
  * @brief 将当前格式化字符串对象中栈顶样式出栈。
@@ -92,16 +98,18 @@ void OH_ArkUI_StyledString_AddText(ArkUI_StyledString* handle, const char* conte
  * @param handle 指向ArkUI_StyledString对象的指针。
  * @since 12
  */
-void OH_ArkUI_StyledString_PopTextStyle(ArkUI_StyledString* handle);
+void OH_ArkUI_StyledString_PopTextStyle(ArkUI_StyledString *handle);
 
 /**
- * @brief 基于格式字符串对象创建指向OH_Drawing_Typography对象的指针，用于提前进行文本测算排版。
+ * @brief
+ * 基于格式字符串对象创建指向OH_Drawing_Typography对象的指针，用于提前进行文本测算排版。
  *
  * @param handle 指向ArkUI_StyledString对象的指针。
  * @return 指向OH_Drawing_Typography对象的指针。
  * @since 12
  */
-OH_Drawing_Typography* OH_ArkUI_StyledString_CreateTypography(ArkUI_StyledString* handle);
+OH_Drawing_Typography *
+OH_ArkUI_StyledString_CreateTypography(ArkUI_StyledString *handle);
 
 /**
  * @brief 设置占位符。
@@ -110,7 +118,8 @@ OH_Drawing_Typography* OH_ArkUI_StyledString_CreateTypography(ArkUI_StyledString
  * @param placeholder 指向OH_Drawing_PlaceholderSpan对象的指针。
  * @since 12
  */
-void OH_ArkUI_StyledString_AddPlaceholder(ArkUI_StyledString* handle, OH_Drawing_PlaceholderSpan* placeholder);
+void OH_ArkUI_StyledString_AddPlaceholder(
+    ArkUI_StyledString *handle, OH_Drawing_PlaceholderSpan *placeholder);
 
 #ifdef __cplusplus
 };

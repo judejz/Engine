@@ -23,9 +23,9 @@
 namespace OHOS::Ace::Framework {
 class JSWithTheme : public JSViewAbstract {
 public:
-    static void SendThemeToNative(const JSCallbackInfo& info);
-    static void RemoveThemeInNative(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
+  static void SendThemeToNative(const JSCallbackInfo &info);
+  static void RemoveThemeInNative(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
 };
 
 } // namespace OHOS::Ace::Framework

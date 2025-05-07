@@ -17,43 +17,43 @@
 
 namespace OHOS::Ace::Framework {
 
-void JsiStepperBridge::GetAttrLabel(
-    shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue>& valObject, StepperLabels& stepperLabel)
-{
-    if (!runtime) {
-        LOGE("runtime is null");
-        return;
+void JsiStepperBridge::GetAttrLabel(shared_ptr<JsRuntime> runtime,
+                                    const shared_ptr<JsValue> &valObject,
+                                    StepperLabels &stepperLabel) {
+  if (!runtime) {
+    LOGE("runtime is null");
+    return;
+  }
+  if (!valObject->IsObject(runtime)) {
+    LOGE("none found attrs");
+    return;
+  }
+  shared_ptr<JsValue> propertyNames;
+  int32_t len = 0;
+  valObject->GetPropertyNames(runtime, propertyNames, len);
+  for (auto i = 0; i < len; i++) {
+    shared_ptr<JsValue> key = propertyNames->GetElement(runtime, i);
+    if (!key) {
+      LOGW("key is null. Ignoring!");
+      continue;
     }
-    if (!valObject->IsObject(runtime)) {
-        LOGE("none found attrs");
-        return;
+    std::string keyStr = key->ToString(runtime);
+    shared_ptr<JsValue> item = valObject->GetProperty(runtime, key);
+    if (!item) {
+      LOGW("item value is null. Ignoring!");
+      continue;
     }
-    shared_ptr<JsValue> propertyNames;
-    int32_t len = 0;
-    valObject->GetPropertyNames(runtime, propertyNames, len);
-    for (auto i = 0; i < len; i++) {
-        shared_ptr<JsValue> key = propertyNames->GetElement(runtime, i);
-        if (!key) {
-            LOGW("key is null. Ignoring!");
-            continue;
-        }
-        std::string keyStr = key->ToString(runtime);
-        shared_ptr<JsValue> item = valObject->GetProperty(runtime, key);
-        if (!item) {
-            LOGW("item value is null. Ignoring!");
-            continue;
-        }
-        if (item->IsString(runtime) || item->IsNumber(runtime)) {
-            std::string valStr = item->ToString(runtime);
-            if (keyStr == DOM_STEPPER_LEFT_LABEL) {
-                stepperLabel.leftLabel = valStr;
-            } else if (keyStr == DOM_STEPPER_RIGHT_LABEL) {
-                stepperLabel.rightLabel = valStr;
-            } else if (keyStr == DOM_STEPPER_INITIAL_STATUS) {
-                stepperLabel.initialStatus = valStr;
-            }
-        }
+    if (item->IsString(runtime) || item->IsNumber(runtime)) {
+      std::string valStr = item->ToString(runtime);
+      if (keyStr == DOM_STEPPER_LEFT_LABEL) {
+        stepperLabel.leftLabel = valStr;
+      } else if (keyStr == DOM_STEPPER_RIGHT_LABEL) {
+        stepperLabel.rightLabel = valStr;
+      } else if (keyStr == DOM_STEPPER_INITIAL_STATUS) {
+        stepperLabel.initialStatus = valStr;
+      }
     }
+  }
 }
 
 } // namespace OHOS::Ace::Framework

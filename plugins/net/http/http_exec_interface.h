@@ -20,35 +20,43 @@
 #include "http_response.h"
 
 namespace OHOS::NetStack::Http {
-using WritingBodyCallback = std::function<size_t(const void* data, size_t size, void* userData)>;
+using WritingBodyCallback =
+    std::function<size_t(const void *data, size_t size, void *userData)>;
 
-using WritingHeaderCallback = std::function<size_t(const void* data, size_t size, void* userData)>;
+using WritingHeaderCallback =
+    std::function<size_t(const void *data, size_t size, void *userData)>;
 
-using ProgressCallback = std::function<int(void* userData, long dltotal, long dlnow, long ultotal, long ulnow)>;
+using ProgressCallback = std::function<int(
+    void *userData, long dltotal, long dlnow, long ultotal, long ulnow)>;
 
-using SuccessCallback = std::function<bool(HttpResponse& httpResponse, void* userData)>;
+using SuccessCallback =
+    std::function<bool(HttpResponse &httpResponse, void *userData)>;
 
-using FailedCallback = std::function<bool(int32_t errCode, std::string& errMessage, void* userData)>;
+using FailedCallback = std::function<bool(
+    int32_t errCode, std::string &errMessage, void *userData)>;
 
 class HttpExecInterface {
 public:
-    HttpExecInterface() = default;
+  HttpExecInterface() = default;
 
-    virtual ~HttpExecInterface() = default;
+  virtual ~HttpExecInterface() = default;
 
-    virtual bool SendRequest(HttpRequestOptions& requestOptions, void* userData) = 0;
+  virtual bool SendRequest(HttpRequestOptions &requestOptions,
+                           void *userData) = 0;
 
-    virtual void SetSuccessCallback(SuccessCallback successResponseCallback) = 0;
+  virtual void SetSuccessCallback(SuccessCallback successResponseCallback) = 0;
 
-    virtual void SetFailedCallback(FailedCallback failedResponseCallback) = 0;
+  virtual void SetFailedCallback(FailedCallback failedResponseCallback) = 0;
 
-    virtual void SetProgressCallback(ProgressCallback progressCallback) = 0;
+  virtual void SetProgressCallback(ProgressCallback progressCallback) = 0;
 
-    virtual void SetWritingBodyCallback(WritingBodyCallback writingBodyCallback) = 0;
+  virtual void
+  SetWritingBodyCallback(WritingBodyCallback writingBodyCallback) = 0;
 
-    virtual void SetWritingHeaderCallback(WritingHeaderCallback writingHeaderCallback) = 0;
+  virtual void
+  SetWritingHeaderCallback(WritingHeaderCallback writingHeaderCallback) = 0;
 
-    virtual std::string GetCacheFileName() = 0;
+  virtual std::string GetCacheFileName() = 0;
 };
 } // namespace OHOS::NetStack::Http
 #endif /* PLUGINS_NET_HTTP_HTTP_EXEC_INTERFACE_H */

@@ -22,20 +22,21 @@
 
 namespace OHOS::Ace::V2 {
 class ACE_EXPORT TimePickerComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(TimePickerComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(TimePickerComposedElement, InspectorComposedElement)
 
 public:
-    explicit TimePickerComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~TimePickerComposedElement() override = default;
+  explicit TimePickerComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~TimePickerComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetSelected() const;
-    std::string GetUseMilitaryTime() const;
+  std::string GetSelected() const;
+  std::string GetUseMilitaryTime() const;
 
 private:
-    RefPtr<RenderPickerBase> GetRenderPickerBase() const;
+  RefPtr<RenderPickerBase> GetRenderPickerBase() const;
 };
 } // namespace OHOS::Ace::V2
 

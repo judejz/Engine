@@ -21,135 +21,138 @@
 namespace OHOS::Ace {
 
 enum class SpringModelType {
-    CRITICAL_DAMPED, // critical damped calculation model
-    UNDER_DAMPED,    // under damped calculation model
-    OVER_DAMPED,     // over damping calculation model
+  CRITICAL_DAMPED, // critical damped calculation model
+  UNDER_DAMPED,    // under damped calculation model
+  OVER_DAMPED,     // over damping calculation model
 };
 
 class SpringProperty : public AceType {
-    DECLARE_ACE_TYPE(SpringProperty, AceType);
+  DECLARE_ACE_TYPE(SpringProperty, AceType);
 
 public:
-    SpringProperty(double mass, double stiffness, double damping)
-        : mass_(mass), stiffness_(stiffness), damping_(damping)
-    {}
+  SpringProperty(double mass, double stiffness, double damping)
+      : mass_(mass), stiffness_(stiffness), damping_(damping) {}
 
-    SpringProperty() = default;
+  SpringProperty() = default;
 
-    ~SpringProperty() override = default;
+  ~SpringProperty() override = default;
 
-    void SetMass(double mass);
+  void SetMass(double mass);
 
-    double Mass() const;
+  double Mass() const;
 
-    void SetStiffness(double stiffness);
+  void SetStiffness(double stiffness);
 
-    double Stiffness() const;
+  double Stiffness() const;
 
-    void SetDamping(double damping);
+  void SetDamping(double damping);
 
-    double Damping() const;
+  double Damping() const;
 
-    bool IsValid() const;
+  bool IsValid() const;
 
 private:
-    // Default stiffness of spring.
-    static constexpr double DEFAULT_STIFFNESS = 228.0;
-    // Default damping of spring.
-    static constexpr double DEFAULT_DAMPING = 30.0;
-    // Default mass of spring
-    static constexpr double DEFAULT_MASS = 1.0;
+  // Default stiffness of spring.
+  static constexpr double DEFAULT_STIFFNESS = 228.0;
+  // Default damping of spring.
+  static constexpr double DEFAULT_DAMPING = 30.0;
+  // Default mass of spring
+  static constexpr double DEFAULT_MASS = 1.0;
 
-    // the mass of the spring.
-    double mass_ = DEFAULT_MASS;
-    // the stiffness of spring, generally, a spring stiffness is constant.
-    double stiffness_ = DEFAULT_STIFFNESS;
-    // damping ratio of spring
-    double damping_ = DEFAULT_DAMPING;
+  // the mass of the spring.
+  double mass_ = DEFAULT_MASS;
+  // the stiffness of spring, generally, a spring stiffness is constant.
+  double stiffness_ = DEFAULT_STIFFNESS;
+  // damping ratio of spring
+  double damping_ = DEFAULT_DAMPING;
 };
 
 class SpringModel : public AceType {
-    DECLARE_ACE_TYPE(SpringModel, AceType);
+  DECLARE_ACE_TYPE(SpringModel, AceType);
 
 public:
-    // calculate position, the unit of time is second.
-    virtual double Position(double time) const = 0;
+  // calculate position, the unit of time is second.
+  virtual double Position(double time) const = 0;
 
-    // calculate velocity, the unit of time is second.
-    virtual double Velocity(double time) const = 0;
+  // calculate velocity, the unit of time is second.
+  virtual double Velocity(double time) const = 0;
 
-    // get current calculation type.
-    virtual SpringModelType GetType() const = 0;
+  // get current calculation type.
+  virtual SpringModelType GetType() const = 0;
 
-    /**
-     * Judge the type of the spring and get the calculation according to the type.
-     */
-    static RefPtr<SpringModel> Build(double distance, double velocity, const RefPtr<SpringProperty>& spring);
+  /**
+   * Judge the type of the spring and get the calculation according to the type.
+   */
+  static RefPtr<SpringModel> Build(double distance, double velocity,
+                                   const RefPtr<SpringProperty> &spring);
 };
 
 // Critical Damped calculation model.
 class CriticalDampedModel : public SpringModel {
-    DECLARE_ACE_TYPE(CriticalDampedModel, SpringModel);
+  DECLARE_ACE_TYPE(CriticalDampedModel, SpringModel);
 
 public:
-    CriticalDampedModel(double distance, double velocity, const RefPtr<SpringProperty>& spring);
+  CriticalDampedModel(double distance, double velocity,
+                      const RefPtr<SpringProperty> &spring);
 
-    ~CriticalDampedModel() override = default;
+  ~CriticalDampedModel() override = default;
 
-    double Position(double time) const override;
+  double Position(double time) const override;
 
-    double Velocity(double time) const override;
+  double Velocity(double time) const override;
 
-    SpringModelType GetType() const override;
+  SpringModelType GetType() const override;
 
 private:
-    double r_ = 0.0;
-    double c1_ = 0.0;
-    double c2_ = 0.0;
+  double r_ = 0.0;
+  double c1_ = 0.0;
+  double c2_ = 0.0;
 };
 
 // Overdamping calculation model.
 class OverdampedModel : public SpringModel {
-    DECLARE_ACE_TYPE(OverdampedModel, SpringModel);
+  DECLARE_ACE_TYPE(OverdampedModel, SpringModel);
 
 public:
-    OverdampedModel(double distance, double velocity, const RefPtr<SpringProperty>& spring);
+  OverdampedModel(double distance, double velocity,
+                  const RefPtr<SpringProperty> &spring);
 
-    ~OverdampedModel() override = default;
+  ~OverdampedModel() override = default;
 
-    double Position(double time) const override;
+  double Position(double time) const override;
 
-    double Velocity(double time) const override;
+  double Velocity(double time) const override;
 
-    SpringModelType GetType() const override;
+  SpringModelType GetType() const override;
 
 private:
-    double r1_ = 0.0;
-    double r2_ = 0.0;
-    double c1_ = 0.0;
-    double c2_ = 0.0;
+  double r1_ = 0.0;
+  double r2_ = 0.0;
+  double c1_ = 0.0;
+  double c2_ = 0.0;
 };
 
 // Underdamped calculation model
 class UnderdampedModel : public SpringModel {
-    DECLARE_ACE_TYPE(UnderdampedModel, SpringModel);
+  DECLARE_ACE_TYPE(UnderdampedModel, SpringModel);
 
 public:
-    UnderdampedModel(double distance, double velocity, const RefPtr<SpringProperty>& spring);
+  UnderdampedModel(double distance, double velocity,
+                   const RefPtr<SpringProperty> &spring);
 
-    ~UnderdampedModel() override = default;
+  ~UnderdampedModel() override = default;
 
-    double Position(double time) const override;
+  double Position(double time) const override;
 
-    double Velocity(double time) const override;
+  double Velocity(double time) const override;
 
-    SpringModelType GetType() const override;
+  SpringModelType GetType() const override;
 
 private:
-    double w_ = 0.0;
-    double r_ = 0.0;
-    double c1_ = 0.0;
-    double c2_ = 0.0;
+  double w_ = 0.0;
+  double r_ = 0.0;
+  double c1_ = 0.0;
+  double c2_ = 0.0;
 };
 
 } // namespace OHOS::Ace

@@ -19,9 +19,8 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> DividerComponent::CreateRenderNode()
-{
-    return RenderDivider::Create();
+RefPtr<RenderNode> DividerComponent::CreateRenderNode() {
+  return RenderDivider::Create();
 }
 
 } // namespace OHOS::Ace

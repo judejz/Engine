@@ -22,26 +22,24 @@
 namespace OHOS::Ace {
 
 class SvgMask : public SvgNode {
-    DECLARE_ACE_TYPE(SvgMask, SvgNode);
+  DECLARE_ACE_TYPE(SvgMask, SvgNode);
 
 public:
-    SvgMask();
-    ~SvgMask() override = default;
-    static RefPtr<SvgNode> Create();
+  SvgMask();
+  ~SvgMask() override = default;
+  static RefPtr<SvgNode> Create();
 
-    void SetAttr(const std::string& name, const std::string& value) override;
-    RefPtr<RenderNode> CreateRender(
-        const LayoutParam& layoutParam, const RefPtr<SvgBaseDeclaration>& parent, bool useBox) override;
-    void AppendChild(const RefPtr<SvgNode>& child) override;
-    void Update(RefPtr<RenderNode>& node) override;
+  void SetAttr(const std::string &name, const std::string &value) override;
+  RefPtr<RenderNode> CreateRender(const LayoutParam &layoutParam,
+                                  const RefPtr<SvgBaseDeclaration> &parent,
+                                  bool useBox) override;
+  void AppendChild(const RefPtr<SvgNode> &child) override;
+  void Update(RefPtr<RenderNode> &node) override;
 
-    RefPtr<Component> GetComponent() const override
-    {
-        return component_;
-    }
+  RefPtr<Component> GetComponent() const override { return component_; }
 
 private:
-    RefPtr<SvgMaskComponent> component_;
+  RefPtr<SvgMaskComponent> component_;
 };
 
 } // namespace OHOS::Ace

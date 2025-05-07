@@ -19,9 +19,8 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> DisplayComponent::CreateRenderNode()
-{
-    return RenderDisplay::Create();
+RefPtr<RenderNode> DisplayComponent::CreateRenderNode() {
+  return RenderDisplay::Create();
 }
 
 } // namespace OHOS::Ace

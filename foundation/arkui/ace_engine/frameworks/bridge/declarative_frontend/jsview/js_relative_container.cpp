@@ -24,177 +24,188 @@
 
 namespace OHOS::Ace {
 
-std::unique_ptr<RelativeContainerModel> RelativeContainerModel::instance_ = nullptr;
+std::unique_ptr<RelativeContainerModel> RelativeContainerModel::instance_ =
+    nullptr;
 std::mutex RelativeContainerModel::mutex_;
 constexpr int32_t LOCALIZED_BARRIER_DIRECTION_START = 4;
 
-RelativeContainerModel* RelativeContainerModel::GetInstance()
-{
+RelativeContainerModel *RelativeContainerModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::RelativeContainerModelNG());
+      instance_.reset(new NG::RelativeContainerModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::RelativeContainerModelNG());
-            } else {
-                instance_.reset(new Framework::RelativeContainerModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::RelativeContainerModelNG());
+      } else {
+        instance_.reset(new Framework::RelativeContainerModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
 
-void JSRelativeContainer::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSRelativeContainer>::Declare("RelativeContainer");
-    MethodOptions opt = MethodOptions::NONE;
-    JSClass<JSRelativeContainer>::StaticMethod("create", &JSRelativeContainer::Create, opt);
-    JSClass<JSRelativeContainer>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
-    JSClass<JSRelativeContainer>::StaticMethod("onKeyEvent", &JSInteractableView::JsOnKey);
-    JSClass<JSRelativeContainer>::StaticMethod("onDeleteEvent", &JSInteractableView::JsOnDelete);
-    JSClass<JSRelativeContainer>::StaticMethod("onClick", &JSInteractableView::JsOnClick);
-    JSClass<JSRelativeContainer>::StaticMethod("onHover", &JSInteractableView::JsOnHover);
-    JSClass<JSRelativeContainer>::StaticMethod("onAttach", &JSInteractableView::JsOnAttach);
-    JSClass<JSRelativeContainer>::StaticMethod("onAppear", &JSInteractableView::JsOnAppear);
-    JSClass<JSRelativeContainer>::StaticMethod("onDetach", &JSInteractableView::JsOnDetach);
-    JSClass<JSRelativeContainer>::StaticMethod("onDisAppear", &JSInteractableView::JsOnDisAppear);
-    JSClass<JSRelativeContainer>::StaticMethod("remoteMessage", &JSInteractableView::JsCommonRemoteMessage);
-    JSClass<JSRelativeContainer>::StaticMethod("barrier", &JSRelativeContainer::JsBarrier);
-    JSClass<JSRelativeContainer>::StaticMethod("guideLine", &JSRelativeContainer::JsGuideline);
-    JSClass<JSRelativeContainer>::InheritAndBind<JSContainerBase>(globalObj);
+void JSRelativeContainer::JSBind(BindingTarget globalObj) {
+  JSClass<JSRelativeContainer>::Declare("RelativeContainer");
+  MethodOptions opt = MethodOptions::NONE;
+  JSClass<JSRelativeContainer>::StaticMethod("create",
+                                             &JSRelativeContainer::Create, opt);
+  JSClass<JSRelativeContainer>::StaticMethod("onTouch",
+                                             &JSInteractableView::JsOnTouch);
+  JSClass<JSRelativeContainer>::StaticMethod("onKeyEvent",
+                                             &JSInteractableView::JsOnKey);
+  JSClass<JSRelativeContainer>::StaticMethod("onDeleteEvent",
+                                             &JSInteractableView::JsOnDelete);
+  JSClass<JSRelativeContainer>::StaticMethod("onClick",
+                                             &JSInteractableView::JsOnClick);
+  JSClass<JSRelativeContainer>::StaticMethod("onHover",
+                                             &JSInteractableView::JsOnHover);
+  JSClass<JSRelativeContainer>::StaticMethod("onAttach",
+                                             &JSInteractableView::JsOnAttach);
+  JSClass<JSRelativeContainer>::StaticMethod("onAppear",
+                                             &JSInteractableView::JsOnAppear);
+  JSClass<JSRelativeContainer>::StaticMethod("onDetach",
+                                             &JSInteractableView::JsOnDetach);
+  JSClass<JSRelativeContainer>::StaticMethod(
+      "onDisAppear", &JSInteractableView::JsOnDisAppear);
+  JSClass<JSRelativeContainer>::StaticMethod(
+      "remoteMessage", &JSInteractableView::JsCommonRemoteMessage);
+  JSClass<JSRelativeContainer>::StaticMethod("barrier",
+                                             &JSRelativeContainer::JsBarrier);
+  JSClass<JSRelativeContainer>::StaticMethod("guideLine",
+                                             &JSRelativeContainer::JsGuideline);
+  JSClass<JSRelativeContainer>::InheritAndBind<JSContainerBase>(globalObj);
 }
 
-void JSRelativeContainer::Create(const JSCallbackInfo& info)
-{
-    RelativeContainerModel::GetInstance()->Create();
+void JSRelativeContainer::Create(const JSCallbackInfo &info) {
+  RelativeContainerModel::GetInstance()->Create();
 }
 
-void JSRelativeContainer::ParseBarrierInfo(const JSRef<JSVal>& args, BarrierInfo& barrierInfoItem)
-{
-    if (!args->IsObject()) {
-        return;
-    }
-    JSRef<JSObject> barrierInfoObj = JSRef<JSObject>::Cast(args);
-    JSRef<JSVal> idVal = barrierInfoObj->GetProperty("id");
-    JSRef<JSVal> directionVal = barrierInfoObj->GetProperty("direction");
-    JSRef<JSVal> localizedDirectionVal = barrierInfoObj->GetProperty("localizedDirection");
-    JSRef<JSVal> referencedIdVal = barrierInfoObj->GetProperty("referencedId");
+void JSRelativeContainer::ParseBarrierInfo(const JSRef<JSVal> &args,
+                                           BarrierInfo &barrierInfoItem) {
+  if (!args->IsObject()) {
+    return;
+  }
+  JSRef<JSObject> barrierInfoObj = JSRef<JSObject>::Cast(args);
+  JSRef<JSVal> idVal = barrierInfoObj->GetProperty("id");
+  JSRef<JSVal> directionVal = barrierInfoObj->GetProperty("direction");
+  JSRef<JSVal> localizedDirectionVal =
+      barrierInfoObj->GetProperty("localizedDirection");
+  JSRef<JSVal> referencedIdVal = barrierInfoObj->GetProperty("referencedId");
 
-    if (idVal->IsString()) {
-        barrierInfoItem.id = idVal->ToString();
-    }
+  if (idVal->IsString()) {
+    barrierInfoItem.id = idVal->ToString();
+  }
 
-    if (directionVal->IsNumber()) {
-        auto direction = directionVal->ToNumber<int32_t>();
-        barrierInfoItem.direction = static_cast<BarrierDirection>(direction);
-    } else if (localizedDirectionVal->IsNumber()) {
-        auto direction = localizedDirectionVal->ToNumber<int32_t>();
-        if (direction > static_cast<int32_t>(BarrierDirection::RIGHT)) {
-            barrierInfoItem.direction = static_cast<BarrierDirection>(direction);
-        } else {
-            barrierInfoItem.direction = static_cast<BarrierDirection>(direction + LOCALIZED_BARRIER_DIRECTION_START);
-        }
+  if (directionVal->IsNumber()) {
+    auto direction = directionVal->ToNumber<int32_t>();
+    barrierInfoItem.direction = static_cast<BarrierDirection>(direction);
+  } else if (localizedDirectionVal->IsNumber()) {
+    auto direction = localizedDirectionVal->ToNumber<int32_t>();
+    if (direction > static_cast<int32_t>(BarrierDirection::RIGHT)) {
+      barrierInfoItem.direction = static_cast<BarrierDirection>(direction);
+    } else {
+      barrierInfoItem.direction = static_cast<BarrierDirection>(
+          direction + LOCALIZED_BARRIER_DIRECTION_START);
     }
+  }
 
-    if (referencedIdVal->IsArray()) {
-        JSRef<JSArray> array = JSRef<JSArray>::Cast(referencedIdVal);
-        for (size_t i = 0; i < array->Length(); i++) {
-            JSRef<JSVal> idVal = array->GetValueAt(i);
-            if (idVal->IsString()) {
-                barrierInfoItem.referencedId.emplace_back(idVal->ToString());
-            }
-        }
+  if (referencedIdVal->IsArray()) {
+    JSRef<JSArray> array = JSRef<JSArray>::Cast(referencedIdVal);
+    for (size_t i = 0; i < array->Length(); i++) {
+      JSRef<JSVal> idVal = array->GetValueAt(i);
+      if (idVal->IsString()) {
+        barrierInfoItem.referencedId.emplace_back(idVal->ToString());
+      }
     }
+  }
 }
 
-void JSRelativeContainer::JsBarrier(const JSCallbackInfo& info)
-{
-    auto tmpInfo = info[0];
-    std::vector<BarrierInfo> barrierInfos;
-    if (tmpInfo->IsUndefined()) {
-        RelativeContainerModel::GetInstance()->SetBarrier(barrierInfos);
-        return;
-    }
-    if (!tmpInfo->IsArray() && !tmpInfo->IsObject()) {
-        RelativeContainerModel::GetInstance()->SetBarrier(barrierInfos);
-        return;
-    }
-
-    if (tmpInfo->IsArray()) {
-        JSRef<JSArray> array = JSRef<JSArray>::Cast(tmpInfo);
-        for (size_t i = 0; i < array->Length(); i++) {
-            BarrierInfo barrierInfoItem;
-            ParseBarrierInfo(array->GetValueAt(i), barrierInfoItem);
-            barrierInfos.emplace_back(barrierInfoItem);
-        }
-    }
-
+void JSRelativeContainer::JsBarrier(const JSCallbackInfo &info) {
+  auto tmpInfo = info[0];
+  std::vector<BarrierInfo> barrierInfos;
+  if (tmpInfo->IsUndefined()) {
     RelativeContainerModel::GetInstance()->SetBarrier(barrierInfos);
+    return;
+  }
+  if (!tmpInfo->IsArray() && !tmpInfo->IsObject()) {
+    RelativeContainerModel::GetInstance()->SetBarrier(barrierInfos);
+    return;
+  }
+
+  if (tmpInfo->IsArray()) {
+    JSRef<JSArray> array = JSRef<JSArray>::Cast(tmpInfo);
+    for (size_t i = 0; i < array->Length(); i++) {
+      BarrierInfo barrierInfoItem;
+      ParseBarrierInfo(array->GetValueAt(i), barrierInfoItem);
+      barrierInfos.emplace_back(barrierInfoItem);
+    }
+  }
+
+  RelativeContainerModel::GetInstance()->SetBarrier(barrierInfos);
 }
 
-void JSRelativeContainer::ParseGuideline(const JSRef<JSVal>& args, GuidelineInfo& guidelineInfoItem)
-{
-    if (!args->IsObject()) {
-        return;
-    }
-    JSRef<JSObject> guildLineInfoObj = JSRef<JSObject>::Cast(args);
-    JSRef<JSVal> idVal = guildLineInfoObj->GetProperty("id");
-    JSRef<JSVal> directionVal = guildLineInfoObj->GetProperty("direction");
-    JSRef<JSVal> positionVal = guildLineInfoObj->GetProperty("position");
+void JSRelativeContainer::ParseGuideline(const JSRef<JSVal> &args,
+                                         GuidelineInfo &guidelineInfoItem) {
+  if (!args->IsObject()) {
+    return;
+  }
+  JSRef<JSObject> guildLineInfoObj = JSRef<JSObject>::Cast(args);
+  JSRef<JSVal> idVal = guildLineInfoObj->GetProperty("id");
+  JSRef<JSVal> directionVal = guildLineInfoObj->GetProperty("direction");
+  JSRef<JSVal> positionVal = guildLineInfoObj->GetProperty("position");
 
-    if (idVal->IsString()) {
-        guidelineInfoItem.id = idVal->ToString();
-    }
+  if (idVal->IsString()) {
+    guidelineInfoItem.id = idVal->ToString();
+  }
 
-    if (directionVal->IsNumber()) {
-        auto direction = directionVal->ToNumber<int32_t>();
-        guidelineInfoItem.direction = static_cast<LineDirection>(direction);
-    }
+  if (directionVal->IsNumber()) {
+    auto direction = directionVal->ToNumber<int32_t>();
+    guidelineInfoItem.direction = static_cast<LineDirection>(direction);
+  }
 
-    CalcDimension start;
-    CalcDimension end;
-    if (positionVal->IsObject()) {
-        JSRef<JSObject> val = JSRef<JSObject>::Cast(positionVal);
-        JSRef<JSVal> startVal = val->GetProperty("start");
-        JSRef<JSVal> endVal = val->GetProperty("end");
+  CalcDimension start;
+  CalcDimension end;
+  if (positionVal->IsObject()) {
+    JSRef<JSObject> val = JSRef<JSObject>::Cast(positionVal);
+    JSRef<JSVal> startVal = val->GetProperty("start");
+    JSRef<JSVal> endVal = val->GetProperty("end");
 
-        if (JSViewAbstract::ParseJsDimensionVpNG(startVal, start)) {
-            guidelineInfoItem.start = start;
-        }
-        if (JSViewAbstract::ParseJsDimensionVpNG(endVal, end)) {
-            guidelineInfoItem.end = end;
-        }
+    if (JSViewAbstract::ParseJsDimensionVpNG(startVal, start)) {
+      guidelineInfoItem.start = start;
     }
+    if (JSViewAbstract::ParseJsDimensionVpNG(endVal, end)) {
+      guidelineInfoItem.end = end;
+    }
+  }
 }
 
-void JSRelativeContainer::JsGuideline(const JSCallbackInfo& info)
-{
-    auto tmpInfo = info[0];
-    std::vector<GuidelineInfo> guidelineInfos;
-    if (tmpInfo->IsUndefined()) {
-        RelativeContainerModel::GetInstance()->SetGuideline(guidelineInfos);
-        return;
-    }
-    if (!tmpInfo->IsArray() && !tmpInfo->IsObject()) {
-        RelativeContainerModel::GetInstance()->SetGuideline(guidelineInfos);
-        return;
-    }
-
-    if (tmpInfo->IsArray()) {
-        JSRef<JSArray> array = JSRef<JSArray>::Cast(tmpInfo);
-        for (size_t i = 0; i < array->Length(); i++) {
-            GuidelineInfo guidelineInfoItem;
-            ParseGuideline(array->GetValueAt(i), guidelineInfoItem);
-            guidelineInfos.emplace_back(guidelineInfoItem);
-        }
-    }
+void JSRelativeContainer::JsGuideline(const JSCallbackInfo &info) {
+  auto tmpInfo = info[0];
+  std::vector<GuidelineInfo> guidelineInfos;
+  if (tmpInfo->IsUndefined()) {
     RelativeContainerModel::GetInstance()->SetGuideline(guidelineInfos);
+    return;
+  }
+  if (!tmpInfo->IsArray() && !tmpInfo->IsObject()) {
+    RelativeContainerModel::GetInstance()->SetGuideline(guidelineInfos);
+    return;
+  }
+
+  if (tmpInfo->IsArray()) {
+    JSRef<JSArray> array = JSRef<JSArray>::Cast(tmpInfo);
+    for (size_t i = 0; i < array->Length(); i++) {
+      GuidelineInfo guidelineInfoItem;
+      ParseGuideline(array->GetValueAt(i), guidelineInfoItem);
+      guidelineInfos.emplace_back(guidelineInfoItem);
+    }
+  }
+  RelativeContainerModel::GetInstance()->SetGuideline(guidelineInfos);
 }
 } // namespace OHOS::Ace::Framework

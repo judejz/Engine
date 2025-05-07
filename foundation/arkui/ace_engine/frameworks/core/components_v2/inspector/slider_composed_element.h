@@ -23,33 +23,33 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT SliderComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(SliderComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(SliderComposedElement, InspectorComposedElement)
 
 public:
-    explicit SliderComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~SliderComposedElement() override = default;
+  explicit SliderComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~SliderComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::unique_ptr<JsonValue> GetConstructor() const;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::unique_ptr<JsonValue> GetConstructor() const;
 
-    std::string GetValue() const;
-    std::string GetMax() const;
-    std::string GetMin() const;
-    std::string GetStep() const;
-    std::string GetStyle() const;
-    std::string GetReverse() const;
-    std::string GetThickness() const;
-    std::string GetBlockColor() const;
-    std::string GetTrackColor() const;
-    std::string GetSelectedColor() const;
-    std::string GetShowSteps() const;
-    std::string GetShowTips() const;
-    std::string GetSliderDirection() const;
-
+  std::string GetValue() const;
+  std::string GetMax() const;
+  std::string GetMin() const;
+  std::string GetStep() const;
+  std::string GetStyle() const;
+  std::string GetReverse() const;
+  std::string GetThickness() const;
+  std::string GetBlockColor() const;
+  std::string GetTrackColor() const;
+  std::string GetSelectedColor() const;
+  std::string GetShowSteps() const;
+  std::string GetShowTips() const;
+  std::string GetSliderDirection() const;
 
 private:
-    RefPtr<RenderSlider> GetRenderSlider() const;
+  RefPtr<RenderSlider> GetRenderSlider() const;
 };
 
 } // namespace OHOS::Ace::V2

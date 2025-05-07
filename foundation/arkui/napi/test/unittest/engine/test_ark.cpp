@@ -21,117 +21,115 @@
 using panda::RuntimeOption;
 
 struct ThreadArgs {
-    NativeEngine* engine = nullptr;
-    bool initialState = false;
-    bool suspendState = false;
-    bool resumeState = false;
+  NativeEngine *engine = nullptr;
+  bool initialState = false;
+  bool suspendState = false;
+  bool resumeState = false;
 };
 
-static NativeEngine* g_nativeEngine = nullptr;
+static NativeEngine *g_nativeEngine = nullptr;
 
-NativeEngineTest::NativeEngineTest()
-{
-    engine_ = g_nativeEngine;
+NativeEngineTest::NativeEngineTest() { engine_ = g_nativeEngine; }
+
+NativeEngineTest::~NativeEngineTest() {}
+
+void *NativeEngineTest::Run(void *args) {
+  ThreadArgs *threadArgs = reinterpret_cast<ThreadArgs *>(args);
+  NativeEngine *engine = threadArgs->engine;
+  threadArgs->initialState = engine->IsSuspended();
+  engine->SuspendVM();
+  threadArgs->suspendState = engine->IsSuspended();
+  engine->ResumeVM();
+  sleep(1);
+  threadArgs->resumeState = engine->IsSuspended();
+  return nullptr;
 }
 
-NativeEngineTest::~NativeEngineTest()
-{}
+int main(int argc, char **argv) {
+  testing::GTEST_FLAG(output) = "xml:./";
+  testing::InitGoogleTest(&argc, argv);
 
-void *NativeEngineTest::Run(void *args)
-{
-    ThreadArgs* threadArgs = reinterpret_cast<ThreadArgs*>(args);
-    NativeEngine* engine = threadArgs->engine;
-    threadArgs->initialState = engine->IsSuspended();
-    engine->SuspendVM();
-    threadArgs->suspendState = engine->IsSuspended();
-    engine->ResumeVM();
+  // Setup
+  RuntimeOption option;
+  option.SetGcType(RuntimeOption::GC_TYPE::GEN_GC);
+  const int64_t poolSize = 0x1000000; // 16M
+  option.SetGcPoolSize(poolSize);
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  option.SetDebuggerLibraryPath("");
+  EcmaVM *vm = panda::JSNApi::CreateJSVM(option);
+  if (vm == nullptr) {
+    return 0;
+  }
+
+  g_nativeEngine = new ArkNativeEngine(vm, nullptr);
+
+  int ret = testing::UnitTest::GetInstance()->Run();
+
+  g_nativeEngine->Loop(LOOP_NOWAIT);
+
+  delete g_nativeEngine;
+  g_nativeEngine = nullptr;
+  panda::JSNApi::DestroyJSVM(vm);
+  vm = nullptr;
+
+  return ret;
+}
+
+HWTEST_F(NativeEngineTest, SuspendVM001, testing::ext::TestSize.Level0) {
+  pthread_t tids;
+  struct ThreadArgs *args = new ThreadArgs;
+  args->engine = engine_;
+  int res = pthread_create(&tids, NULL, Run, (void *)args);
+  if (res != 0) {
+    std::cout << "thread create failed";
+    return;
+  }
+  for (int i = 0; i < 3; ++i) { // 3:Loop 3 times
     sleep(1);
-    threadArgs->resumeState = engine->IsSuspended();
-    return nullptr;
+    engine_->CheckSafepoint();
+  }
+  ASSERT_TRUE(!args->initialState);
+  ASSERT_TRUE(args->suspendState);
+  ASSERT_TRUE(!args->resumeState);
+  delete args;
+  args = nullptr;
 }
 
-int main(int argc, char** argv)
-{
-    testing::GTEST_FLAG(output) = "xml:./";
-    testing::InitGoogleTest(&argc, argv);
-
-    // Setup
-    RuntimeOption option;
-    option.SetGcType(RuntimeOption::GC_TYPE::GEN_GC);
-    const int64_t poolSize = 0x1000000;  // 16M
-    option.SetGcPoolSize(poolSize);
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    option.SetDebuggerLibraryPath("");
-    EcmaVM* vm = panda::JSNApi::CreateJSVM(option);
-    if (vm == nullptr) {
-        return 0;
-    }
-
-    g_nativeEngine = new ArkNativeEngine(vm, nullptr);
-
-    int ret = testing::UnitTest::GetInstance()->Run();
-
-    g_nativeEngine->Loop(LOOP_NOWAIT);
-
-    delete g_nativeEngine;
-    g_nativeEngine = nullptr;
-    panda::JSNApi::DestroyJSVM(vm);
-    vm = nullptr;
-
-    return ret;
+HWTEST_F(NativeEngineTest, CreateRuntimeFunc001,
+         testing::ext::TestSize.Level0) {
+  auto result = engine_->CreateRuntime(true);
+  ASSERT_TRUE(result);
 }
 
-HWTEST_F(NativeEngineTest, SuspendVM001, testing::ext::TestSize.Level0)
-{
-    pthread_t tids;
-    struct ThreadArgs *args = new ThreadArgs;
-    args->engine = engine_;
-    int res = pthread_create(&tids, NULL, Run, (void*)args);
-    if (res != 0) {
-        std::cout << "thread create failed";
-        return;
+HWTEST_F(NativeEngineTest, FinalizersCallbackTest001,
+         testing::ext::TestSize.Level0) {
+  ASSERT_NE(engine_, nullptr);
+  napi_env env = (napi_env)engine_;
+  const EcmaVM *vm = reinterpret_cast<ArkNativeEngine *>(engine_)->GetEcmaVm();
+
+  const char *str = "FinalizersCallbackTest001";
+  size_t size =
+      2 *
+      ArkNativeEngine::FINALIZERS_PACK_PENDING_NATIVE_BINDING_SIZE_THRESHOLD;
+  static bool finalizersCallbackDone[2] = {false, false};
+
+  for (int i = 0; i < 2; ++i) {
+    {
+      panda::LocalScope scope(vm);
+      napi_value object = nullptr;
+      napi_create_object(env, &object);
+      napi_wrap_with_size(
+          env, object, (void *)str,
+          [](napi_env env, void *data, void *hint) {
+            bool *result = reinterpret_cast<bool *>(hint);
+            ASSERT_FALSE(*result);
+            *result = true;
+          },
+          reinterpret_cast<void *>(&finalizersCallbackDone[i]), nullptr, size);
     }
-    for (int i = 0; i < 3; ++i) { // 3:Loop 3 times
-        sleep(1);
-        engine_->CheckSafepoint();
-    }
-    ASSERT_TRUE(!args->initialState);
-    ASSERT_TRUE(args->suspendState);
-    ASSERT_TRUE(!args->resumeState);
-    delete args;
-    args = nullptr;
-}
+    panda::JSNApi::TriggerGC(vm, panda::JSNApi::TRIGGER_GC_TYPE::FULL_GC);
+  }
 
-HWTEST_F(NativeEngineTest, CreateRuntimeFunc001, testing::ext::TestSize.Level0)
-{
-    auto result = engine_->CreateRuntime(true);
-    ASSERT_TRUE(result);
-}
-
-HWTEST_F(NativeEngineTest, FinalizersCallbackTest001, testing::ext::TestSize.Level0)
-{
-    ASSERT_NE(engine_, nullptr);
-    napi_env env = (napi_env)engine_;
-    const EcmaVM *vm = reinterpret_cast<ArkNativeEngine*>(engine_)->GetEcmaVm();
-
-    const char *str = "FinalizersCallbackTest001";
-    size_t size = 2 * ArkNativeEngine::FINALIZERS_PACK_PENDING_NATIVE_BINDING_SIZE_THRESHOLD;
-    static bool finalizersCallbackDone[2] = {false, false};
-
-    for (int i = 0; i < 2; ++i) {
-        {
-            panda::LocalScope scope(vm);
-            napi_value object = nullptr;
-            napi_create_object(env, &object);
-            napi_wrap_with_size(env, object, (void*)str, [](napi_env env, void *data, void *hint) {
-                bool *result = reinterpret_cast<bool*>(hint);
-                ASSERT_FALSE(*result);
-                *result = true;
-            }, reinterpret_cast<void*>(&finalizersCallbackDone[i]), nullptr, size);
-        }
-        panda::JSNApi::TriggerGC(vm, panda::JSNApi::TRIGGER_GC_TYPE::FULL_GC);
-    }
-
-    ASSERT_FALSE(finalizersCallbackDone[0]);
-    ASSERT_TRUE(finalizersCallbackDone[1]);
+  ASSERT_FALSE(finalizersCallbackDone[0]);
+  ASSERT_TRUE(finalizersCallbackDone[1]);
 }

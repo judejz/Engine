@@ -30,64 +30,60 @@ namespace OHOS::Ace::NG {
 using ClickArrowCallback = std::function<void()>;
 
 class ACE_EXPORT SheetDragBarPattern : public Pattern {
-    DECLARE_ACE_TYPE(SheetDragBarPattern, Pattern);
+  DECLARE_ACE_TYPE(SheetDragBarPattern, Pattern);
 
 public:
-    SheetDragBarPattern() = default;
-    ~SheetDragBarPattern() override = default;
+  SheetDragBarPattern() = default;
+  ~SheetDragBarPattern() override = default;
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<SheetDragBarPaintProperty>();
-    }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<SheetDragBarPaintProperty>();
+  }
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        return MakeRefPtr<SheetDragBarPaintMethod>();
-    }
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    return MakeRefPtr<SheetDragBarPaintMethod>();
+  }
 
-    bool HasClickArrowCallback() const
-    {
-        return (clickArrowCallback_ != nullptr);
-    }
+  bool HasClickArrowCallback() const {
+    return (clickArrowCallback_ != nullptr);
+  }
 
-    void SetClickArrowCallback(const ClickArrowCallback& callback)
-    {
-        clickArrowCallback_ = callback;
-    }
+  void SetClickArrowCallback(const ClickArrowCallback &callback) {
+    clickArrowCallback_ = callback;
+  }
 
-    void UpdateDrawPoint();
+  void UpdateDrawPoint();
 
-    void ScaleAnimation(bool isDown);
-    void HandleTouchEvent(const TouchEventInfo& info);
-    void HandleTouchDown(const TouchLocationInfo& info);
-    void HandleTouchUp();
-    void MarkDirtyNode(PropertyChangeFlag extraFlag);
+  void ScaleAnimation(bool isDown);
+  void HandleTouchEvent(const TouchEventInfo &info);
+  void HandleTouchDown(const TouchLocationInfo &info);
+  void HandleTouchUp();
+  void MarkDirtyNode(PropertyChangeFlag extraFlag);
 
 private:
-    void OnModifyDone() override;
-    void OnAttachToFrameNode() override;
+  void OnModifyDone() override;
+  void OnAttachToFrameNode() override;
 
-    void InitClickEvent();
-    void InitTouchEvent(const RefPtr<GestureEventHub>& gestureHub);
-    void OnClick();
-    void CreatePropertyCallback();
-    void StopAnimation();
+  void InitClickEvent();
+  void InitTouchEvent(const RefPtr<GestureEventHub> &gestureHub);
+  void OnClick();
+  void CreatePropertyCallback();
+  void StopAnimation();
 
-    RefPtr<TouchEventImpl> touchEvent_;
-    RefPtr<ClickEvent> clickListener_;
+  RefPtr<TouchEventImpl> touchEvent_;
+  RefPtr<ClickEvent> clickListener_;
 
-    OffsetF dragOffset_;
-    OffsetF downPoint_;
-    float dragOffsetX_ = 0.0f;
-    float dragOffsetY_ = 0.0f;
-    bool isDown_ = false;
+  OffsetF dragOffset_;
+  OffsetF downPoint_;
+  float dragOffsetX_ = 0.0f;
+  float dragOffsetY_ = 0.0f;
+  bool isDown_ = false;
 
-    ClickArrowCallback clickArrowCallback_;
+  ClickArrowCallback clickArrowCallback_;
 
-    RefPtr<NodeAnimatablePropertyFloat> property_;
+  RefPtr<NodeAnimatablePropertyFloat> property_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SheetDragBarPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(SheetDragBarPattern);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_OVERLAY_SHEET_DRAG_BAR_PATTERN_H

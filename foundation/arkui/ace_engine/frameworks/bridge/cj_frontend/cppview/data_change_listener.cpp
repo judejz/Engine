@@ -20,42 +20,36 @@
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
-CJDataChangeListener::CJDataChangeListener() : FFIData()
-{
-    instanceId_ = ContainerScope::CurrentId();
+CJDataChangeListener::CJDataChangeListener() : FFIData() {
+  instanceId_ = ContainerScope::CurrentId();
 }
 
-void CJDataChangeListener::AddListener(const WeakPtr<V2::DataChangeListener>& listener)
-{
-    listeners_.emplace(listener);
+void CJDataChangeListener::AddListener(
+    const WeakPtr<V2::DataChangeListener> &listener) {
+  listeners_.emplace(listener);
 }
 
-void CJDataChangeListener::RemoveListener(const WeakPtr<V2::DataChangeListener>& listener)
-{
-    listeners_.erase(listener);
+void CJDataChangeListener::RemoveListener(
+    const WeakPtr<V2::DataChangeListener> &listener) {
+  listeners_.erase(listener);
 }
 
-void CJDataChangeListener::OnDataReloaded()
-{
-    NotifyAll(&V2::DataChangeListener::OnDataReloaded);
+void CJDataChangeListener::OnDataReloaded() {
+  NotifyAll(&V2::DataChangeListener::OnDataReloaded);
 }
 
-void CJDataChangeListener::OnDataAdded(size_t index)
-{
-    NotifyAll(&V2::DataChangeListener::OnDataAdded, index);
+void CJDataChangeListener::OnDataAdded(size_t index) {
+  NotifyAll(&V2::DataChangeListener::OnDataAdded, index);
 }
 
-void CJDataChangeListener::OnDataDeleted(size_t index)
-{
-    NotifyAll(&V2::DataChangeListener::OnDataDeleted, index);
+void CJDataChangeListener::OnDataDeleted(size_t index) {
+  NotifyAll(&V2::DataChangeListener::OnDataDeleted, index);
 }
 
-void CJDataChangeListener::OnDataChanged(size_t index)
-{
-    NotifyAll(&V2::DataChangeListener::OnDataChanged, index);
+void CJDataChangeListener::OnDataChanged(size_t index) {
+  NotifyAll(&V2::DataChangeListener::OnDataChanged, index);
 }
 
-void CJDataChangeListener::OnDataMoved(size_t from, size_t to)
-{
-    NotifyAll(&V2::DataChangeListener::OnDataMoved, from, to);
+void CJDataChangeListener::OnDataMoved(size_t from, size_t to) {
+  NotifyAll(&V2::DataChangeListener::OnDataMoved, from, to);
 }

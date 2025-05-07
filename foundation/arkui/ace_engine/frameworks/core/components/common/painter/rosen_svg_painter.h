@@ -35,101 +35,121 @@
 namespace OHOS::Ace {
 
 struct SvgTextInfo {
-    FillState fillState;
-    StrokeState strokeState;
-    SvgTextStyle textStyle;
-    std::string data;
-    double opacity = 1.0;
+  FillState fillState;
+  StrokeState strokeState;
+  SvgTextStyle textStyle;
+  std::string data;
+  double opacity = 1.0;
 };
 
 struct PathDrawInfo {
-    std::string path;
-    double offset = 0.0;
-    double rotate = 0.0;
+  std::string path;
+  double offset = 0.0;
+  double rotate = 0.0;
 };
 
 struct TextDrawInfo {
-    Offset offset;
-    double rotate = 0.0;
+  Offset offset;
+  double rotate = 0.0;
 };
 
 struct RenderInfo {
-    RefPtr<RenderSvgBase> node = nullptr;
-    Offset offset;
-    uint8_t opacity = UINT8_MAX;
-    bool antiAlias = true;
+  RefPtr<RenderSvgBase> node = nullptr;
+  Offset offset;
+  uint8_t opacity = UINT8_MAX;
+  bool antiAlias = true;
 };
 
 class RosenSvgPainter {
 public:
-    RosenSvgPainter() = default;
-    ~RosenSvgPainter() = default;
+  RosenSvgPainter() = default;
+  ~RosenSvgPainter() = default;
 
-    static void CheckFontType();
-    static double GetPathLength(const std::string& path);
-    static Offset GetPathOffset(const std::string& path, double current);
-    static bool GetMotionPathPosition(const std::string& path, double percent, MotionPathPosition& result);
+  static void CheckFontType();
+  static double GetPathLength(const std::string &path);
+  static Offset GetPathOffset(const std::string &path, double current);
+  static bool GetMotionPathPosition(const std::string &path, double percent,
+                                    MotionPathPosition &result);
 #ifndef USE_ROSEN_DRAWING
-    static void SetMask(SkCanvas* canvas);
-    static void SetFillStyle(
-        SkPaint& skPaint, const FillState& fillState, uint8_t opacity = UINT8_MAX, bool antiAlias = true);
-    static void SetFillStyle(SkCanvas* canvas, const SkPath& skPath, const FillState& fillState,
-        uint8_t opacity = UINT8_MAX, bool antiAlias = true);
-    static void SetFillStyle(
-        SkCanvas* canvas, const SkPath& skPath, const FillState& fillState, RenderInfo& renderInfo);
-    static void SetStrokeStyle(
-        SkPaint& skPaint, const StrokeState& strokeState, uint8_t opacity = UINT8_MAX, bool antiAlias = true);
-    static void SetStrokeStyle(SkCanvas* canvas, const SkPath& skPath, const StrokeState& strokeState,
-        uint8_t opacity = UINT8_MAX, bool antiAlias = true);
-    static void SetStrokeStyle(
-        SkCanvas* canvas, const SkPath& skPath, const StrokeState& strokeState, RenderInfo& renderInfo);
-    static void UpdateLineDash(SkPaint& paint, const StrokeState& strokeState);
-    static Offset UpdateText(SkCanvas* canvas, const SvgTextInfo& svgTextInfo, const TextDrawInfo& textDrawInfo);
-    static double UpdateTextPath(SkCanvas* canvas, const SvgTextInfo& svgTextInfo, const PathDrawInfo& pathDrawInfo);
+  static void SetMask(SkCanvas *canvas);
+  static void SetFillStyle(SkPaint &skPaint, const FillState &fillState,
+                           uint8_t opacity = UINT8_MAX, bool antiAlias = true);
+  static void SetFillStyle(SkCanvas *canvas, const SkPath &skPath,
+                           const FillState &fillState,
+                           uint8_t opacity = UINT8_MAX, bool antiAlias = true);
+  static void SetFillStyle(SkCanvas *canvas, const SkPath &skPath,
+                           const FillState &fillState, RenderInfo &renderInfo);
+  static void SetStrokeStyle(SkPaint &skPaint, const StrokeState &strokeState,
+                             uint8_t opacity = UINT8_MAX,
+                             bool antiAlias = true);
+  static void SetStrokeStyle(SkCanvas *canvas, const SkPath &skPath,
+                             const StrokeState &strokeState,
+                             uint8_t opacity = UINT8_MAX,
+                             bool antiAlias = true);
+  static void SetStrokeStyle(SkCanvas *canvas, const SkPath &skPath,
+                             const StrokeState &strokeState,
+                             RenderInfo &renderInfo);
+  static void UpdateLineDash(SkPaint &paint, const StrokeState &strokeState);
+  static Offset UpdateText(SkCanvas *canvas, const SvgTextInfo &svgTextInfo,
+                           const TextDrawInfo &textDrawInfo);
+  static double UpdateTextPath(SkCanvas *canvas, const SvgTextInfo &svgTextInfo,
+                               const PathDrawInfo &pathDrawInfo);
 #else
-    static void SetMask(RSCanvas* canvas);
-    static void SetFillStyle(
-        RSBrush& brush, const FillState& fillState, uint8_t opacity = UINT8_MAX, bool antiAlias = true);
-    static void SetFillStyle(RSCanvas* canvas, const RSPath& path,
-        const FillState& fillState, uint8_t opacity = UINT8_MAX, bool antiAlias = true);
-    static void SetFillStyle(RSCanvas* canvas, const RSPath& path,
-        const FillState& fillState, RenderInfo& renderInfo);
-    static void SetStrokeStyle(RSPen& pen, const StrokeState& strokeState,
-        uint8_t opacity = UINT8_MAX, bool antiAlias = true);
-    static void SetStrokeStyle(RSCanvas* canvas, const RSPath& path,
-        const StrokeState& strokeState, uint8_t opacity = UINT8_MAX, bool antiAlias = true);
-    static void SetStrokeStyle(RSCanvas* canvas, const RSPath& path,
-        const StrokeState& strokeState, RenderInfo& renderInfo);
-    static void UpdateLineDash(RSPen& pen, const StrokeState& strokeState);
-    static Offset UpdateText(RSCanvas* canvas, const SvgTextInfo& svgTextInfo,
-        const TextDrawInfo& textDrawInfo);
-    static double UpdateTextPath(RSCanvas* canvas, const SvgTextInfo& svgTextInfo,
-        const PathDrawInfo& pathDrawInfo);
+  static void SetMask(RSCanvas *canvas);
+  static void SetFillStyle(RSBrush &brush, const FillState &fillState,
+                           uint8_t opacity = UINT8_MAX, bool antiAlias = true);
+  static void SetFillStyle(RSCanvas *canvas, const RSPath &path,
+                           const FillState &fillState,
+                           uint8_t opacity = UINT8_MAX, bool antiAlias = true);
+  static void SetFillStyle(RSCanvas *canvas, const RSPath &path,
+                           const FillState &fillState, RenderInfo &renderInfo);
+  static void SetStrokeStyle(RSPen &pen, const StrokeState &strokeState,
+                             uint8_t opacity = UINT8_MAX,
+                             bool antiAlias = true);
+  static void SetStrokeStyle(RSCanvas *canvas, const RSPath &path,
+                             const StrokeState &strokeState,
+                             uint8_t opacity = UINT8_MAX,
+                             bool antiAlias = true);
+  static void SetStrokeStyle(RSCanvas *canvas, const RSPath &path,
+                             const StrokeState &strokeState,
+                             RenderInfo &renderInfo);
+  static void UpdateLineDash(RSPen &pen, const StrokeState &strokeState);
+  static Offset UpdateText(RSCanvas *canvas, const SvgTextInfo &svgTextInfo,
+                           const TextDrawInfo &textDrawInfo);
+  static double UpdateTextPath(RSCanvas *canvas, const SvgTextInfo &svgTextInfo,
+                               const PathDrawInfo &pathDrawInfo);
 #endif
-    static Offset MeasureTextBounds(const SvgTextInfo& svgTextInfo, const TextDrawInfo& textDrawInfo, Rect& bounds);
-    static double MeasureTextPathBounds(const SvgTextInfo& svgTextInfo, const PathDrawInfo& pathDrawInfo, Rect& bounds);
+  static Offset MeasureTextBounds(const SvgTextInfo &svgTextInfo,
+                                  const TextDrawInfo &textDrawInfo,
+                                  Rect &bounds);
+  static double MeasureTextPathBounds(const SvgTextInfo &svgTextInfo,
+                                      const PathDrawInfo &pathDrawInfo,
+                                      Rect &bounds);
 #ifndef USE_ROSEN_DRAWING
-    static void StringToPoints(const char str[], std::vector<SkPoint>& points);
+  static void StringToPoints(const char str[], std::vector<SkPoint> &points);
 #else
-    static void StringToPoints(const char str[], std::vector<RSPoint>& points);
+  static void StringToPoints(const char str[], std::vector<RSPoint> &points);
 #endif
-    static void UpdateMotionMatrix(
-        const std::shared_ptr<RSNode>& rsNode, const std::string& path, const std::string& rotate, double percent);
+  static void UpdateMotionMatrix(const std::shared_ptr<RSNode> &rsNode,
+                                 const std::string &path,
+                                 const std::string &rotate, double percent);
 #ifndef USE_ROSEN_DRAWING
-    static SkMatrix ToSkMatrix(const Matrix4& matrix4);
+  static SkMatrix ToSkMatrix(const Matrix4 &matrix4);
 
-    static void SetGradientStyle(SkPaint& skPaint, const FillState& fillState, double opacity);
+  static void SetGradientStyle(SkPaint &skPaint, const FillState &fillState,
+                               double opacity);
 #else
-    static RSMatrix ToDrawingMatrix(const Matrix4& matrix4);
-    static void SetGradientStyle(RSBrush& brush, const FillState& fillState, double opacity);
+  static RSMatrix ToDrawingMatrix(const Matrix4 &matrix4);
+  static void SetGradientStyle(RSBrush &brush, const FillState &fillState,
+                               double opacity);
 #endif
 
 #ifndef USE_ROSEN_DRAWING
-    static sk_sp<SkTypeface> fontTypeChinese_;
-    static sk_sp<SkTypeface> fontTypeNormal_;
+  static sk_sp<SkTypeface> fontTypeChinese_;
+  static sk_sp<SkTypeface> fontTypeNormal_;
 #else
-    static std::shared_ptr<RSTypeface> fontTypeChinese_;
-    static std::shared_ptr<RSTypeface> fontTypeNormal_;
+  static std::shared_ptr<RSTypeface> fontTypeChinese_;
+  static std::shared_ptr<RSTypeface> fontTypeNormal_;
 #endif
 };
 

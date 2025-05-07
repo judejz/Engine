@@ -20,80 +20,72 @@
 #include "core/pipeline/base/element_register.h"
 
 namespace OHOS::Ace::NG {
-void SetTarget(ArkUINodeHandle node, ArkUI_CharPtr value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    std::string uri = value;
-    NavigatorModelNG::SetUri(frameNode, uri);
+void SetTarget(ArkUINodeHandle node, ArkUI_CharPtr value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  std::string uri = value;
+  NavigatorModelNG::SetUri(frameNode, uri);
 }
 
-void ResetTarget(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    NavigatorModelNG::SetUri(frameNode, "");
+void ResetTarget(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  NavigatorModelNG::SetUri(frameNode, "");
 }
 
-void SetType(ArkUINodeHandle node, int32_t value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto barMode = static_cast<OHOS::Ace::NavigatorType>(value);
-    NavigatorModelNG::SetType(frameNode, barMode);
+void SetType(ArkUINodeHandle node, int32_t value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto barMode = static_cast<OHOS::Ace::NavigatorType>(value);
+  NavigatorModelNG::SetType(frameNode, barMode);
 }
 
-void ResetType(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    NavigatorModelNG::SetType(frameNode, OHOS::Ace::NavigatorType::PUSH);
+void ResetType(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  NavigatorModelNG::SetType(frameNode, OHOS::Ace::NavigatorType::PUSH);
 }
 
-void SetActive(ArkUINodeHandle node, ArkUI_Bool active)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    NavigatorModelNG::SetActive(frameNode, active);
+void SetActive(ArkUINodeHandle node, ArkUI_Bool active) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  NavigatorModelNG::SetActive(frameNode, active);
 }
 
-void ResetActive(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    NavigatorModelNG::SetActive(frameNode, false);
+void ResetActive(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  NavigatorModelNG::SetActive(frameNode, false);
 }
 
-void SetParams(ArkUINodeHandle node, ArkUI_CharPtr value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    std::string args = value;
-    NavigatorModelNG::SetParams(frameNode, args);
+void SetParams(ArkUINodeHandle node, ArkUI_CharPtr value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  std::string args = value;
+  NavigatorModelNG::SetParams(frameNode, args);
 }
 
-void ResetParams(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    NavigatorModelNG::SetParams(frameNode, "");
+void ResetParams(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  NavigatorModelNG::SetParams(frameNode, "");
 }
 
 namespace NodeModifier {
-const ArkUINavigatorModifier* GetNavigatorModifier()
-{
-    static const ArkUINavigatorModifier modifier = {SetTarget, ResetTarget, SetType, ResetType, SetActive,
-        ResetActive, SetParams, ResetParams };
+const ArkUINavigatorModifier *GetNavigatorModifier() {
+  static const ArkUINavigatorModifier modifier = {
+      SetTarget, ResetTarget, SetType,   ResetType,
+      SetActive, ResetActive, SetParams, ResetParams};
 
-    return &modifier;
+  return &modifier;
 }
 
-const CJUINavigatorModifier* GetCJUINavigatorModifier()
-{
-    static const CJUINavigatorModifier modifier = {SetTarget, ResetTarget, SetType, ResetType, SetActive,
-        ResetActive, SetParams, ResetParams };
+const CJUINavigatorModifier *GetCJUINavigatorModifier() {
+  static const CJUINavigatorModifier modifier = {
+      SetTarget, ResetTarget, SetType,   ResetType,
+      SetActive, ResetActive, SetParams, ResetParams};
 
-    return &modifier;
+  return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

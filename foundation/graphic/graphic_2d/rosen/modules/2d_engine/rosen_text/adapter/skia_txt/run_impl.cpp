@@ -14,62 +14,54 @@
  */
 
 #include "run_impl.h"
-#include "impl/run_impl.h"
 #include "convert.h"
+#include "impl/run_impl.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace AdapterTxt {
-RunImpl::RunImpl(std::unique_ptr<SPText::Run> run): run_(std::move(run))
-{
+RunImpl::RunImpl(std::unique_ptr<SPText::Run> run) : run_(std::move(run)) {}
+
+Drawing::Font RunImpl::GetFont() const {
+  if (!run_) {
+    return {};
+  }
+  return run_->GetFont();
 }
 
-Drawing::Font RunImpl::GetFont() const
-{
-    if (!run_) {
-        return {};
-    }
-    return run_->GetFont();
+size_t RunImpl::GetGlyphCount() const {
+  if (!run_) {
+    return 0;
+  }
+  return run_->GetGlyphCount();
 }
 
-size_t RunImpl::GetGlyphCount() const
-{
-    if (!run_) {
-        return 0;
-    }
-    return run_->GetGlyphCount();
+std::vector<uint16_t> RunImpl::GetGlyphs() const {
+  if (!run_) {
+    return {};
+  }
+  return run_->GetGlyphs();
 }
 
-std::vector<uint16_t> RunImpl::GetGlyphs() const
-{
-    if (!run_) {
-        return {};
-    }
-    return run_->GetGlyphs();
+std::vector<Drawing::Point> RunImpl::GetPositions() {
+  if (!run_) {
+    return {};
+  }
+  return run_->GetPositions();
 }
 
-std::vector<Drawing::Point> RunImpl::GetPositions()
-{
-    if (!run_) {
-        return {};
-    }
-    return run_->GetPositions();
+std::vector<Drawing::Point> RunImpl::GetOffsets() {
+  if (!run_) {
+    return {};
+  }
+  return run_->GetOffsets();
 }
 
-std::vector<Drawing::Point> RunImpl::GetOffsets()
-{
-    if (!run_) {
-        return {};
-    }
-    return run_->GetOffsets();
-}
-
-void RunImpl::Paint(Drawing::Canvas *canvas, double x, double y)
-{
-    if (!run_) {
-        return;
-    }
-    return run_->Paint(canvas, x, y);
+void RunImpl::Paint(Drawing::Canvas *canvas, double x, double y) {
+  if (!run_) {
+    return;
+  }
+  return run_->Paint(canvas, x, y);
 }
 } // namespace AdapterTxt
 } // namespace Rosen

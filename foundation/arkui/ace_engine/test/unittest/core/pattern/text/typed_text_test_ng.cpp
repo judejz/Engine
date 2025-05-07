@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "text_base.h"
 #include "core/components_ng/pattern/text/typed_text.h"
+#include "text_base.h"
 
 namespace OHOS::Ace::NG {
 
@@ -29,37 +29,36 @@ public:
  * @tc.desc: Test GetUTF8OneCharacterSize.
  * @tc.type: FUNC
  */
-HWTEST_F(TypedTextTestNg, GetUTF8OneCharacterSize, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. The CharacterSize is 0
-     */
-    uint8_t size = TypedText::GetUTF8OneCharacterSize(nullptr);
-    EXPECT_EQ(0, size);
+HWTEST_F(TypedTextTestNg, GetUTF8OneCharacterSize, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. The CharacterSize is 0
+   */
+  uint8_t size = TypedText::GetUTF8OneCharacterSize(nullptr);
+  EXPECT_EQ(0, size);
 
-    /**
-     * @tc.steps: step2. The CharacterSize is 1
-     */
-    size = TypedText::GetUTF8OneCharacterSize("A");
-    EXPECT_EQ(1, size);
+  /**
+   * @tc.steps: step2. The CharacterSize is 1
+   */
+  size = TypedText::GetUTF8OneCharacterSize("A");
+  EXPECT_EQ(1, size);
 
-    /**
-     * @tc.steps: step3. The CharacterSize is 2
-     */
-    size = TypedText::GetUTF8OneCharacterSize("Č");
-    EXPECT_EQ(2, size);
+  /**
+   * @tc.steps: step3. The CharacterSize is 2
+   */
+  size = TypedText::GetUTF8OneCharacterSize("Č");
+  EXPECT_EQ(2, size);
 
-    /**
-     * @tc.steps: step4. The CharacterSize is 3
-     */
-    size = TypedText::GetUTF8OneCharacterSize("宝");
-    EXPECT_EQ(3, size);
+  /**
+   * @tc.steps: step4. The CharacterSize is 3
+   */
+  size = TypedText::GetUTF8OneCharacterSize("宝");
+  EXPECT_EQ(3, size);
 
-    /**
-     * @tc.steps: step5. The CharacterSize is 4
-     */
-    size = TypedText::GetUTF8OneCharacterSize("😀");
-    EXPECT_EQ(4, size);
+  /**
+   * @tc.steps: step5. The CharacterSize is 4
+   */
+  size = TypedText::GetUTF8OneCharacterSize("😀");
+  EXPECT_EQ(4, size);
 }
 
 /**
@@ -67,46 +66,46 @@ HWTEST_F(TypedTextTestNg, GetUTF8OneCharacterSize, TestSize.Level1)
  * @tc.desc: Test IsEmoji.
  * @tc.type: FUNC
  */
-HWTEST_F(TypedTextTestNg, IsEmoji, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Miscellaneous symbols and symbol fonts
-     */
-    bool isEmoji = false;
-    isEmoji = TypedText::IsEmoji(8235);
-    EXPECT_TRUE(isEmoji);
-    isEmoji = TypedText::IsEmoji(8287);
-    EXPECT_TRUE(isEmoji);
+HWTEST_F(TypedTextTestNg, IsEmoji, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Miscellaneous symbols and symbol fonts
+   */
+  bool isEmoji = false;
+  isEmoji = TypedText::IsEmoji(8235);
+  EXPECT_TRUE(isEmoji);
+  isEmoji = TypedText::IsEmoji(8287);
+  EXPECT_TRUE(isEmoji);
 
-    /**
-     * @tc.steps: step2. Area occupied by punctuation, Alphabetic symbol
-     */
-    isEmoji = TypedText::IsEmoji(9728);
-    EXPECT_TRUE(isEmoji);
-    isEmoji = TypedText::IsEmoji(10175);
-    EXPECT_TRUE(isEmoji);
+  /**
+   * @tc.steps: step2. Area occupied by punctuation, Alphabetic symbol
+   */
+  isEmoji = TypedText::IsEmoji(9728);
+  EXPECT_TRUE(isEmoji);
+  isEmoji = TypedText::IsEmoji(10175);
+  EXPECT_TRUE(isEmoji);
 
-    /**
-     * @tc.steps: step3. Arrow B,Chinese symbols
-     */
-    isEmoji = TypedText::IsEmoji(12349);
-    EXPECT_TRUE(isEmoji);
-    isEmoji = TypedText::IsEmoji(15600);
-    EXPECT_FALSE(isEmoji);
-    isEmoji = TypedText::IsEmoji(26515);
-    EXPECT_FALSE(isEmoji);
-    isEmoji = TypedText::IsEmoji(20000);
-    EXPECT_FALSE(isEmoji);
-    isEmoji = TypedText::IsEmoji(35487);
-    EXPECT_FALSE(isEmoji);
+  /**
+   * @tc.steps: step3. Arrow B,Chinese symbols
+   */
+  isEmoji = TypedText::IsEmoji(12349);
+  EXPECT_TRUE(isEmoji);
+  isEmoji = TypedText::IsEmoji(15600);
+  EXPECT_FALSE(isEmoji);
+  isEmoji = TypedText::IsEmoji(26515);
+  EXPECT_FALSE(isEmoji);
+  isEmoji = TypedText::IsEmoji(20000);
+  EXPECT_FALSE(isEmoji);
+  isEmoji = TypedText::IsEmoji(35487);
+  EXPECT_FALSE(isEmoji);
 
-    /**
-     * @tc.steps: step4. High and low substitution reserved area, Private reserved area
-     */
-    isEmoji = TypedText::IsEmoji(68452);
-    EXPECT_TRUE(isEmoji);
-    isEmoji = TypedText::IsEmoji(96457);
-    EXPECT_TRUE(isEmoji);
+  /**
+   * @tc.steps: step4. High and low substitution reserved area, Private reserved
+   * area
+   */
+  isEmoji = TypedText::IsEmoji(68452);
+  EXPECT_TRUE(isEmoji);
+  isEmoji = TypedText::IsEmoji(96457);
+  EXPECT_TRUE(isEmoji);
 }
 
 /**
@@ -114,44 +113,43 @@ HWTEST_F(TypedTextTestNg, IsEmoji, TestSize.Level1)
  * @tc.desc: Test GetUTF8Next.
  * @tc.type: FUNC
  */
-HWTEST_F(TypedTextTestNg, GetUTF8Next, TestSize.Level1)
-{
-    const char* text = nullptr;
-    uint32_t i = 0;
-    uint32_t j = 0;
+HWTEST_F(TypedTextTestNg, GetUTF8Next, TestSize.Level1) {
+  const char *text = nullptr;
+  uint32_t i = 0;
+  uint32_t j = 0;
 
-    /**
-     * @tc.steps: step1. The CharacterSize is 0
-     */
-    TypedText::GetUTF8Next(text, i, j);
-    EXPECT_EQ(j, 0);
+  /**
+   * @tc.steps: step1. The CharacterSize is 0
+   */
+  TypedText::GetUTF8Next(text, i, j);
+  EXPECT_EQ(j, 0);
 
-    /**
-     * @tc.steps: step2. The CharacterSize is 1
-     */
-    text = "A";
-    TypedText::GetUTF8Next(text, i, j);
-    EXPECT_EQ(j, 1);
+  /**
+   * @tc.steps: step2. The CharacterSize is 1
+   */
+  text = "A";
+  TypedText::GetUTF8Next(text, i, j);
+  EXPECT_EQ(j, 1);
 
-    /**
-     * @tc.steps: step3. The CharacterSize is 2
-     */
-    text = "Č";
-    TypedText::GetUTF8Next(text, i, j);
-    EXPECT_EQ(j, 2);
+  /**
+   * @tc.steps: step3. The CharacterSize is 2
+   */
+  text = "Č";
+  TypedText::GetUTF8Next(text, i, j);
+  EXPECT_EQ(j, 2);
 
-    /**
-     * @tc.steps: step4. The CharacterSize is 3
-     */
-    text = "宝";
-    TypedText::GetUTF8Next(text, i, j);
-    EXPECT_EQ(j, 3);
+  /**
+   * @tc.steps: step4. The CharacterSize is 3
+   */
+  text = "宝";
+  TypedText::GetUTF8Next(text, i, j);
+  EXPECT_EQ(j, 3);
 
-    /**
-     * @tc.steps: step5. The CharacterSize is 4
-     */
-    text = "😀";
-    TypedText::GetUTF8Next(text, i, j);
-    EXPECT_EQ(j, 4);
+  /**
+   * @tc.steps: step5. The CharacterSize is 4
+   */
+  text = "😀";
+  TypedText::GetUTF8Next(text, i, j);
+  EXPECT_EQ(j, 4);
 }
-}
+} // namespace OHOS::Ace::NG

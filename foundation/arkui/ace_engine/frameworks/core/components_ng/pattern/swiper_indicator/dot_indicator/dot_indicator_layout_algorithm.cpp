@@ -33,100 +33,113 @@ constexpr Dimension INDICATOR_ITEM_SPACE = 8.0_vp;
 constexpr Dimension INDICATOR_PADDING_HOVER = 12.0_vp;
 constexpr float INDICATOR_ZOOM_IN_SCALE = 1.33f;
 } // namespace
-void DotIndicatorLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
-{
-    CHECK_NULL_VOID(layoutWrapper);
-    auto layoutProperty = layoutWrapper->GetLayoutProperty();
-    CHECK_NULL_VOID(layoutProperty);
-    const auto& layoutConstraint = layoutProperty->GetLayoutConstraint();
-    auto frameNode = layoutWrapper->GetHostNode();
-    CHECK_NULL_VOID(frameNode);
-    auto swiperNode = DynamicCast<FrameNode>(frameNode->GetParent());
-    CHECK_NULL_VOID(swiperNode);
-    auto swiperPattern = swiperNode->GetPattern<SwiperPattern>();
-    auto direction = swiperPattern->GetDirection();
+void DotIndicatorLayoutAlgorithm::Measure(LayoutWrapper *layoutWrapper) {
+  CHECK_NULL_VOID(layoutWrapper);
+  auto layoutProperty = layoutWrapper->GetLayoutProperty();
+  CHECK_NULL_VOID(layoutProperty);
+  const auto &layoutConstraint = layoutProperty->GetLayoutConstraint();
+  auto frameNode = layoutWrapper->GetHostNode();
+  CHECK_NULL_VOID(frameNode);
+  auto swiperNode = DynamicCast<FrameNode>(frameNode->GetParent());
+  CHECK_NULL_VOID(swiperNode);
+  auto swiperPattern = swiperNode->GetPattern<SwiperPattern>();
+  auto direction = swiperPattern->GetDirection();
 
-    auto paintProperty = frameNode->GetPaintProperty<DotIndicatorPaintProperty>();
-    CHECK_NULL_VOID(paintProperty);
+  auto paintProperty = frameNode->GetPaintProperty<DotIndicatorPaintProperty>();
+  CHECK_NULL_VOID(paintProperty);
 
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto theme = pipeline->GetTheme<SwiperIndicatorTheme>();
-    CHECK_NULL_VOID(theme);
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto theme = pipeline->GetTheme<SwiperIndicatorTheme>();
+  CHECK_NULL_VOID(theme);
 
-    // Diameter of a single indicator circle, item or selected-item width and height
-    auto userItemWidth = paintProperty->GetItemWidthValue(theme->GetSize()).ConvertToPx();
-    auto userItemHeight = paintProperty->GetItemHeightValue(theme->GetSize()).ConvertToPx();
-    auto userSelectedItemWidth = paintProperty->GetSelectedItemWidthValue(theme->GetSize()).ConvertToPx();
-    auto userSelectedItemHeight = paintProperty->GetSelectedItemHeightValue(theme->GetSize()).ConvertToPx();
-    if (LessNotEqual(userItemWidth, 0.0) ||LessNotEqual(userItemHeight, 0.0) ||
-        LessNotEqual(userSelectedItemWidth, 0.0) || LessNotEqual(userSelectedItemHeight, 0.0)) {
-        userItemWidth = theme->GetSize().ConvertToPx();
-        userItemHeight = theme->GetSize().ConvertToPx();
-        userSelectedItemWidth = theme->GetSize().ConvertToPx();
-        userSelectedItemHeight = theme->GetSize().ConvertToPx();
+  // Diameter of a single indicator circle, item or selected-item width and
+  // height
+  auto userItemWidth =
+      paintProperty->GetItemWidthValue(theme->GetSize()).ConvertToPx();
+  auto userItemHeight =
+      paintProperty->GetItemHeightValue(theme->GetSize()).ConvertToPx();
+  auto userSelectedItemWidth =
+      paintProperty->GetSelectedItemWidthValue(theme->GetSize()).ConvertToPx();
+  auto userSelectedItemHeight =
+      paintProperty->GetSelectedItemHeightValue(theme->GetSize()).ConvertToPx();
+  if (LessNotEqual(userItemWidth, 0.0) || LessNotEqual(userItemHeight, 0.0) ||
+      LessNotEqual(userSelectedItemWidth, 0.0) ||
+      LessNotEqual(userSelectedItemHeight, 0.0)) {
+    userItemWidth = theme->GetSize().ConvertToPx();
+    userItemHeight = theme->GetSize().ConvertToPx();
+    userSelectedItemWidth = theme->GetSize().ConvertToPx();
+    userSelectedItemHeight = theme->GetSize().ConvertToPx();
+  }
+  auto indicatorPadding = INDICATOR_PADDING_HOVER;
+
+  // To the size of the hover after the layout, in order to prevent the
+  // components after the hover draw boundaries
+  userItemWidth *= INDICATOR_ZOOM_IN_SCALE;
+  userItemHeight *= INDICATOR_ZOOM_IN_SCALE;
+  userSelectedItemWidth *= INDICATOR_ZOOM_IN_SCALE;
+  userSelectedItemHeight *= INDICATOR_ZOOM_IN_SCALE;
+
+  // The width and height of the entire indicator.
+  auto indicatorHeight = static_cast<float>(
+      ((userItemHeight > userSelectedItemHeight) ? userItemHeight
+                                                 : userSelectedItemHeight) +
+      indicatorPadding.ConvertToPx() * 2);
+  auto allPointDiameterSum = userItemWidth * (indicatorDisplayCount_ + 1);
+  if (paintProperty->GetIsCustomSizeValue(false)) {
+    allPointDiameterSum =
+        userItemWidth * (indicatorDisplayCount_ - 1) + userSelectedItemWidth;
+  }
+  auto allPointSpaceSum =
+      static_cast<float>(INDICATOR_ITEM_SPACE.ConvertToPx()) *
+      (indicatorDisplayCount_ - 1);
+  auto indicatorWidth = indicatorPadding.ConvertToPx() + allPointDiameterSum +
+                        allPointSpaceSum + indicatorPadding.ConvertToPx();
+
+  if (direction == Axis::HORIZONTAL) {
+    indicatorWidth_ = indicatorWidth;
+    indicatorHeight_ = indicatorHeight;
+  } else {
+    indicatorWidth_ = indicatorHeight;
+    indicatorHeight_ = indicatorWidth;
+  }
+
+  SizeF frameSize = {-1.0f, -1.0f};
+  do {
+    frameSize.SetSizeT(SizeF{indicatorWidth_, indicatorHeight_});
+    if (frameSize.IsNonNegative()) {
+      break;
     }
-    auto indicatorPadding = INDICATOR_PADDING_HOVER;
+    frameSize.Constrain(layoutConstraint->minSize, layoutConstraint->maxSize);
+  } while (false);
 
-    // To the size of the hover after the layout, in order to prevent the components after the hover draw boundaries
-    userItemWidth *= INDICATOR_ZOOM_IN_SCALE;
-    userItemHeight *= INDICATOR_ZOOM_IN_SCALE;
-    userSelectedItemWidth *= INDICATOR_ZOOM_IN_SCALE;
-    userSelectedItemHeight *= INDICATOR_ZOOM_IN_SCALE;
-
-    // The width and height of the entire indicator.
-    auto indicatorHeight = static_cast<float>(((userItemHeight > userSelectedItemHeight) ?
-        userItemHeight : userSelectedItemHeight) + indicatorPadding.ConvertToPx() * 2);
-    auto allPointDiameterSum = userItemWidth * (indicatorDisplayCount_ + 1);
-    if (paintProperty->GetIsCustomSizeValue(false)) {
-        allPointDiameterSum = userItemWidth * (indicatorDisplayCount_ - 1) + userSelectedItemWidth;
-    }
-    auto allPointSpaceSum = static_cast<float>(INDICATOR_ITEM_SPACE.ConvertToPx()) * (indicatorDisplayCount_ - 1);
-    auto indicatorWidth =
-        indicatorPadding.ConvertToPx() + allPointDiameterSum + allPointSpaceSum + indicatorPadding.ConvertToPx();
-
-    if (direction == Axis::HORIZONTAL) {
-        indicatorWidth_ = indicatorWidth;
-        indicatorHeight_ = indicatorHeight;
-    } else {
-        indicatorWidth_ = indicatorHeight;
-        indicatorHeight_ = indicatorWidth;
-    }
-
-    SizeF frameSize = { -1.0f, -1.0f };
-    do {
-        frameSize.SetSizeT(SizeF { indicatorWidth_, indicatorHeight_ });
-        if (frameSize.IsNonNegative()) {
-            break;
-        }
-        frameSize.Constrain(layoutConstraint->minSize, layoutConstraint->maxSize);
-    } while (false);
-
-    layoutWrapper->GetGeometryNode()->SetFrameSize(frameSize);
+  layoutWrapper->GetGeometryNode()->SetFrameSize(frameSize);
 }
 
-void DotIndicatorLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
-{
-    CHECK_NULL_VOID(layoutWrapper);
-    auto frameNode = layoutWrapper->GetHostNode();
-    CHECK_NULL_VOID(frameNode);
-    auto swiperNode = DynamicCast<FrameNode>(frameNode->GetParent());
-    CHECK_NULL_VOID(swiperNode);
+void DotIndicatorLayoutAlgorithm::Layout(LayoutWrapper *layoutWrapper) {
+  CHECK_NULL_VOID(layoutWrapper);
+  auto frameNode = layoutWrapper->GetHostNode();
+  CHECK_NULL_VOID(frameNode);
+  auto swiperNode = DynamicCast<FrameNode>(frameNode->GetParent());
+  CHECK_NULL_VOID(swiperNode);
 
-    auto swiperLayoutProperty = swiperNode->GetLayoutProperty<SwiperLayoutProperty>();
-    CHECK_NULL_VOID(swiperLayoutProperty);
-    auto indicatorlayoutProperty = frameNode->GetLayoutProperty<SwiperIndicatorLayoutProperty>();
-    CHECK_NULL_VOID(indicatorlayoutProperty);
+  auto swiperLayoutProperty =
+      swiperNode->GetLayoutProperty<SwiperLayoutProperty>();
+  CHECK_NULL_VOID(swiperLayoutProperty);
+  auto indicatorlayoutProperty =
+      frameNode->GetLayoutProperty<SwiperIndicatorLayoutProperty>();
+  CHECK_NULL_VOID(indicatorlayoutProperty);
 
-    auto currentOffset = SwiperIndicatorUtils::CalcIndicatrFrameOffSet(swiperLayoutProperty,
-                                                                       indicatorlayoutProperty,
-                                                                       indicatorWidth_, indicatorHeight_);
-    layoutWrapper->GetGeometryNode()->SetMarginFrameOffset(currentOffset);
+  auto currentOffset = SwiperIndicatorUtils::CalcIndicatrFrameOffSet(
+      swiperLayoutProperty, indicatorlayoutProperty, indicatorWidth_,
+      indicatorHeight_);
+  layoutWrapper->GetGeometryNode()->SetMarginFrameOffset(currentOffset);
 }
 
-double DotIndicatorLayoutAlgorithm::GetValidEdgeLength(
-    float swiperLength, float indicatorLength, const Dimension& edge)
-{
-    return SwiperIndicatorUtils::GetValidEdgeLength(swiperLength, indicatorLength, edge);
+double DotIndicatorLayoutAlgorithm::GetValidEdgeLength(float swiperLength,
+                                                       float indicatorLength,
+                                                       const Dimension &edge) {
+  return SwiperIndicatorUtils::GetValidEdgeLength(swiperLength, indicatorLength,
+                                                  edge);
 }
 } // namespace OHOS::Ace::NG

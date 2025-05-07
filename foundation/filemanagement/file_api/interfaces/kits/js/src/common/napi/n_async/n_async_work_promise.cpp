@@ -20,75 +20,74 @@ namespace OHOS {
 namespace DistributedFS {
 using namespace std;
 
-NAsyncWorkPromise::NAsyncWorkPromise(napi_env env, NVal thisPtr) : NAsyncWorkFactory(env)
-{
-    ctx_ = new NAsyncContextPromise(thisPtr);
+NAsyncWorkPromise::NAsyncWorkPromise(napi_env env, NVal thisPtr)
+    : NAsyncWorkFactory(env) {
+  ctx_ = new NAsyncContextPromise(thisPtr);
 }
 
-static void PromiseOnExec(napi_env env, void *data)
-{
-    auto ctx = static_cast<NAsyncContextPromise *>(data);
-    if (ctx != nullptr && ctx->cbExec_ != nullptr) {
-        ctx->err_ = ctx->cbExec_(env);
-    }
+static void PromiseOnExec(napi_env env, void *data) {
+  auto ctx = static_cast<NAsyncContextPromise *>(data);
+  if (ctx != nullptr && ctx->cbExec_ != nullptr) {
+    ctx->err_ = ctx->cbExec_(env);
+  }
 }
 
-static void PromiseOnComplete(napi_env env, napi_status status, void *data)
-{
-    auto ctx = static_cast<NAsyncContextPromise *>(data);
-    if (ctx == nullptr) {
-        return;
-    }
+static void PromiseOnComplete(napi_env env, napi_status status, void *data) {
+  auto ctx = static_cast<NAsyncContextPromise *>(data);
+  if (ctx == nullptr) {
+    return;
+  }
 
-    if (ctx->cbComplete_ != nullptr) {
-        ctx->res_ = ctx->cbComplete_(env, ctx->err_);
-    }
+  if (ctx->cbComplete_ != nullptr) {
+    ctx->res_ = ctx->cbComplete_(env, ctx->err_);
+  }
 
-    if (!ctx->res_.TypeIsError(true)) {
-        status = napi_resolve_deferred(env, ctx->deferred_, ctx->res_.val_);
-        if (status != napi_ok) {
-            HILOGE("Internal BUG, cannot resolve promise for %{public}d", status);
-        }
-    } else {
-        status = napi_reject_deferred(env, ctx->deferred_, ctx->res_.val_);
-        if (status != napi_ok) {
-            HILOGE("Internal BUG, cannot reject promise for %{public}d", status);
-        }
+  if (!ctx->res_.TypeIsError(true)) {
+    status = napi_resolve_deferred(env, ctx->deferred_, ctx->res_.val_);
+    if (status != napi_ok) {
+      HILOGE("Internal BUG, cannot resolve promise for %{public}d", status);
     }
+  } else {
+    status = napi_reject_deferred(env, ctx->deferred_, ctx->res_.val_);
+    if (status != napi_ok) {
+      HILOGE("Internal BUG, cannot reject promise for %{public}d", status);
+    }
+  }
 
-    ctx->deferred_ = nullptr;
-    napi_delete_async_work(env, ctx->awork_);
-    delete ctx;
+  ctx->deferred_ = nullptr;
+  napi_delete_async_work(env, ctx->awork_);
+  delete ctx;
 }
 
-NVal NAsyncWorkPromise::Schedule(string procedureName, NContextCBExec cbExec, NContextCBComplete cbComplete)
-{
-    ctx_->cbExec_ = move(cbExec);
-    ctx_->cbComplete_ = move(cbComplete);
+NVal NAsyncWorkPromise::Schedule(string procedureName, NContextCBExec cbExec,
+                                 NContextCBComplete cbComplete) {
+  ctx_->cbExec_ = move(cbExec);
+  ctx_->cbComplete_ = move(cbComplete);
 
-    napi_status status;
-    napi_value result = nullptr;
-    status = napi_create_promise(env_, &ctx_->deferred_, &result);
-    if (status != napi_ok) {
-        HILOGE("INNER BUG. Cannot create promise for %{public}d", status);
-        return NVal();
-    }
+  napi_status status;
+  napi_value result = nullptr;
+  status = napi_create_promise(env_, &ctx_->deferred_, &result);
+  if (status != napi_ok) {
+    HILOGE("INNER BUG. Cannot create promise for %{public}d", status);
+    return NVal();
+  }
 
-    napi_value resource = NVal::CreateUTF8String(env_, procedureName).val_;
-    status = napi_create_async_work(env_, nullptr, resource, PromiseOnExec, PromiseOnComplete, ctx_, &ctx_->awork_);
-    if (status != napi_ok) {
-        HILOGE("INNER BUG. Failed to create async work for %{public}d", status);
-        return NVal();
-    }
+  napi_value resource = NVal::CreateUTF8String(env_, procedureName).val_;
+  status = napi_create_async_work(env_, nullptr, resource, PromiseOnExec,
+                                  PromiseOnComplete, ctx_, &ctx_->awork_);
+  if (status != napi_ok) {
+    HILOGE("INNER BUG. Failed to create async work for %{public}d", status);
+    return NVal();
+  }
 
-    status = napi_queue_async_work(env_, ctx_->awork_);
-    if (status != napi_ok) {
-        HILOGE("INNER BUG. Failed to queue async work for %{public}d", status);
-        return NVal();
-    }
+  status = napi_queue_async_work(env_, ctx_->awork_);
+  if (status != napi_ok) {
+    HILOGE("INNER BUG. Failed to queue async work for %{public}d", status);
+    return NVal();
+  }
 
-    ctx_ = nullptr; // The ownership of ctx_ has been transferred
-    return { env_, result };
+  ctx_ = nullptr; // The ownership of ctx_ has been transferred
+  return {env_, result};
 }
 } // namespace DistributedFS
 } // namespace OHOS

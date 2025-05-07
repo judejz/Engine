@@ -28,31 +28,32 @@ namespace Rosen {
 class RSWindowAnimationStub;
 class RSWindowAnimationStub : public IRemoteStub<RSIWindowAnimationController> {
 public:
-    RSWindowAnimationStub() = default;
-    virtual ~RSWindowAnimationStub() = default;
+  RSWindowAnimationStub() = default;
+  virtual ~RSWindowAnimationStub() = default;
 
-    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
+  int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option) override;
 
 private:
-    int StartApp(MessageParcel& data, MessageParcel& reply);
+  int StartApp(MessageParcel &data, MessageParcel &reply);
 
-    int AppTransition(MessageParcel& data, MessageParcel& reply);
+  int AppTransition(MessageParcel &data, MessageParcel &reply);
 
-    int AppBackTransition(MessageParcel& data, MessageParcel& reply);
+  int AppBackTransition(MessageParcel &data, MessageParcel &reply);
 
-    int MinimizeWindow(MessageParcel& data, MessageParcel& reply);
+  int MinimizeWindow(MessageParcel &data, MessageParcel &reply);
 
-    int MinimizeAllWindow(MessageParcel& data, MessageParcel& reply);
+  int MinimizeAllWindow(MessageParcel &data, MessageParcel &reply);
 
-    int CloseWindow(MessageParcel& data, MessageParcel& reply);
+  int CloseWindow(MessageParcel &data, MessageParcel &reply);
 
-    int ScreenUnlock(MessageParcel& data, MessageParcel& reply);
+  int ScreenUnlock(MessageParcel &data, MessageParcel &reply);
 
-    int WindowAnimationTargetsUpdate(MessageParcel& data, MessageParcel& reply);
+  int WindowAnimationTargetsUpdate(MessageParcel &data, MessageParcel &reply);
 
-    int WallpaperUpdate(MessageParcel& data, MessageParcel& reply);
+  int WallpaperUpdate(MessageParcel &data, MessageParcel &reply);
 
-    DISALLOW_COPY_AND_MOVE(RSWindowAnimationStub);
+  DISALLOW_COPY_AND_MOVE(RSWindowAnimationStub);
 };
 } // namespace Rosen
 } // namespace OHOS

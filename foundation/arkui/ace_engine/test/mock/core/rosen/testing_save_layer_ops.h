@@ -22,10 +22,11 @@
 namespace OHOS::Ace::Testing {
 class TestingSaveLayerOps {
 public:
-    TestingSaveLayerOps() = default;
-    ~TestingSaveLayerOps() = default;
+  TestingSaveLayerOps() = default;
+  ~TestingSaveLayerOps() = default;
 
-    TestingSaveLayerOps(const TestingRect* bounds, const TestingBrush* brush, uint32_t saveLayerFlags = 0) {}
+  TestingSaveLayerOps(const TestingRect *bounds, const TestingBrush *brush,
+                      uint32_t saveLayerFlags = 0) {}
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_SAVE_LAYER_OPS_H

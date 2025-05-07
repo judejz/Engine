@@ -54,45 +54,45 @@ extern "C" {
  * @since 12
  */
 typedef enum {
-    /**
-     * @error The call was successful.
-     */
-    AUDIOCOMMON_RESULT_SUCCESS = 0,
+  /**
+   * @error The call was successful.
+   */
+  AUDIOCOMMON_RESULT_SUCCESS = 0,
 
-    /**
-     * @error This means that the input parameter is invalid.
-     */
-    AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM = 6800101,
+  /**
+   * @error This means that the input parameter is invalid.
+   */
+  AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM = 6800101,
 
-    /**
-     * @error This means there is no memory left.
-     */
-    AUDIOCOMMON_RESULT_ERROR_NO_MEMORY = 6800102,
+  /**
+   * @error This means there is no memory left.
+   */
+  AUDIOCOMMON_RESULT_ERROR_NO_MEMORY = 6800102,
 
-    /**
-     * @error Execution status exception.
-     */
-    AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE = 6800103,
+  /**
+   * @error Execution status exception.
+   */
+  AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE = 6800103,
 
-    /**
-     * @error This means the operation is unsupported.
-     */
-    AUDIOCOMMON_RESULT_ERROR_UNSUPPORTED = 6800104,
+  /**
+   * @error This means the operation is unsupported.
+   */
+  AUDIOCOMMON_RESULT_ERROR_UNSUPPORTED = 6800104,
 
-    /**
-     * @error This means the operation is timeout.
-     */
-    AUDIOCOMMON_RESULT_ERROR_TIMEOUT = 6800105,
+  /**
+   * @error This means the operation is timeout.
+   */
+  AUDIOCOMMON_RESULT_ERROR_TIMEOUT = 6800105,
 
-    /**
-     * @error This means reached stream limit.
-     */
-    AUDIOCOMMON_RESULT_ERROR_STREAM_LIMIT = 6800201,
+  /**
+   * @error This means reached stream limit.
+   */
+  AUDIOCOMMON_RESULT_ERROR_STREAM_LIMIT = 6800201,
 
-    /**
-     * @error An system error has occurred.
-     */
-    AUDIOCOMMON_RESULT_ERROR_SYSTEM = 6800301,
+  /**
+   * @error An system error has occurred.
+   */
+  AUDIOCOMMON_RESULT_ERROR_SYSTEM = 6800301,
 } OH_AudioCommon_Result;
 
 /**
@@ -101,33 +101,33 @@ typedef enum {
  * @since 12
  */
 typedef enum {
-    /**
-     * Default audio scene.
-     *
-     * @since 12
-     */
-    AUDIO_SCENE_DEFAULT = 0,
+  /**
+   * Default audio scene.
+   *
+   * @since 12
+   */
+  AUDIO_SCENE_DEFAULT = 0,
 
-    /**
-     * Ringing scene.
-     *
-     * @since 12
-     */
-    AUDIO_SCENE_RINGING = 1,
+  /**
+   * Ringing scene.
+   *
+   * @since 12
+   */
+  AUDIO_SCENE_RINGING = 1,
 
-    /**
-     * Phone call scene.
-     *
-     * @since 12
-     */
-    AUDIO_SCENE_PHONE_CALL = 2,
+  /**
+   * Phone call scene.
+   *
+   * @since 12
+   */
+  AUDIO_SCENE_PHONE_CALL = 2,
 
-    /**
-     * Voice chat scene.
-     *
-     * @since 12
-     */
-    AUDIO_SCENE_VOICE_CHAT = 3,
+  /**
+   * Voice chat scene.
+   *
+   * @since 12
+   */
+  AUDIO_SCENE_VOICE_CHAT = 3,
 } OH_AudioScene;
 
 #ifdef __cplusplus

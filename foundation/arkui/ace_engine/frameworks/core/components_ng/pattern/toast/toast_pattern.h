@@ -31,93 +31,74 @@
 
 namespace OHOS::Ace::NG {
 class ToastPattern : public PopupBasePattern {
-    DECLARE_ACE_TYPE(ToastPattern, PopupBasePattern);
+  DECLARE_ACE_TYPE(ToastPattern, PopupBasePattern);
 
 public:
-    ToastPattern() = default;
-    ~ToastPattern() override = default;
+  ToastPattern() = default;
+  ~ToastPattern() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return AceType::MakeRefPtr<ToastLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return AceType::MakeRefPtr<ToastLayoutProperty>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return AceType::MakeRefPtr<ToastLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return AceType::MakeRefPtr<ToastLayoutAlgorithm>();
+  }
 
-    void OnAttachToFrameNode() override;
+  void OnAttachToFrameNode() override;
 
-    void OnDetachFromFrameNode(FrameNode* node) override;
+  void OnDetachFromFrameNode(FrameNode *node) override;
 
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& changeConfig) override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &changeConfig) override;
 
-    void OnColorConfigurationUpdate() override;
+  void OnColorConfigurationUpdate() override;
 
-    void DumpInfo() override;
+  void DumpInfo() override;
 
-    void SetTextNode(RefPtr<FrameNode> textNode)
-    {
-        textNode_ = textNode;
-    }
+  void SetTextNode(RefPtr<FrameNode> textNode) { textNode_ = textNode; }
 
-    bool IsDefaultToast() const
-    {
-        auto layoutProp = GetLayoutProperty<ToastLayoutProperty>();
-        CHECK_NULL_RETURN(layoutProp, false);
-        auto showMode = layoutProp->GetShowModeValue(ToastShowMode::DEFAULT);
-        return showMode == ToastShowMode::DEFAULT;
-    }
+  bool IsDefaultToast() const {
+    auto layoutProp = GetLayoutProperty<ToastLayoutProperty>();
+    CHECK_NULL_RETURN(layoutProp, false);
+    auto showMode = layoutProp->GetShowModeValue(ToastShowMode::DEFAULT);
+    return showMode == ToastShowMode::DEFAULT;
+  }
 
-    bool AvoidKeyboard() const override
-    {
-        return IsDefaultToast();
-    }
+  bool AvoidKeyboard() const override { return IsDefaultToast(); }
 
-    void UpdateFoldDisplayModeChangedCallbackId(std::optional<int32_t> id)
-    {
-        foldDisplayModeChangedCallbackId_ = id;
-    }
+  void UpdateFoldDisplayModeChangedCallbackId(std::optional<int32_t> id) {
+    foldDisplayModeChangedCallbackId_ = id;
+  }
 
-    bool HasFoldDisplayModeChangedCallbackId()
-    {
-        return foldDisplayModeChangedCallbackId_.has_value();
-    }
-    
-    void SetToastInfo(const ToastInfo& toastInfo)
-    {
-        toastInfo_ = toastInfo;
-    }
+  bool HasFoldDisplayModeChangedCallbackId() {
+    return foldDisplayModeChangedCallbackId_.has_value();
+  }
 
-    ToastInfo& GetToastInfo()
-    {
-        return toastInfo_;
-    }
-    
+  void SetToastInfo(const ToastInfo &toastInfo) { toastInfo_ = toastInfo; }
+
+  ToastInfo &GetToastInfo() { return toastInfo_; }
+
 private:
-    void BeforeCreateLayoutWrapper() override;
-    void UpdateToastSize(const RefPtr<FrameNode>& toast);
-    void UpdateTextSizeConstraint(const RefPtr<FrameNode>& text);
-    Dimension GetOffsetX(const RefPtr<LayoutWrapper>& layoutWrapper);
-    Dimension GetOffsetY(const RefPtr<LayoutWrapper>& layoutWrapper);
+  void BeforeCreateLayoutWrapper() override;
+  void UpdateToastSize(const RefPtr<FrameNode> &toast);
+  void UpdateTextSizeConstraint(const RefPtr<FrameNode> &text);
+  Dimension GetOffsetX(const RefPtr<LayoutWrapper> &layoutWrapper);
+  Dimension GetOffsetY(const RefPtr<LayoutWrapper> &layoutWrapper);
 
-    double GetBottomValue(const RefPtr<LayoutWrapper>& layoutWrapper);
-    double GetTextMaxHeight();
-    double GetTextMaxWidth();
-    int32_t GetTextLineHeight(const RefPtr<FrameNode>& textNode);
+  double GetBottomValue(const RefPtr<LayoutWrapper> &layoutWrapper);
+  double GetTextMaxHeight();
+  double GetTextMaxWidth();
+  int32_t GetTextLineHeight(const RefPtr<FrameNode> &textNode);
 
-    RefPtr<FrameNode> textNode_;
-    std::optional<int32_t> foldDisplayModeChangedCallbackId_;
-    ToastInfo toastInfo_;
-    ACE_DISALLOW_COPY_AND_MOVE(ToastPattern);
-    double toastBottom_;
-    Dimension defaultBottom_;
+  RefPtr<FrameNode> textNode_;
+  std::optional<int32_t> foldDisplayModeChangedCallbackId_;
+  ToastInfo toastInfo_;
+  ACE_DISALLOW_COPY_AND_MOVE(ToastPattern);
+  double toastBottom_;
+  Dimension defaultBottom_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TOAST_TOAST_PATTERN_H

@@ -24,60 +24,64 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT SearchLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(SearchLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(SearchLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    SearchLayoutAlgorithm() = default;
+  SearchLayoutAlgorithm() = default;
 
-    ~SearchLayoutAlgorithm() override = default;
+  ~SearchLayoutAlgorithm() override = default;
 
-    void OnReset() override {}
+  void OnReset() override {}
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    struct LayoutSearchParams {
-        LayoutWrapper* layoutWrapper = nullptr;
-        RefPtr<SearchLayoutProperty> layoutProperty = nullptr;
-        RefPtr<SearchTheme> searchTheme = nullptr;
-        float searchFrameWidth = 0.0f;
-        float searchFrameHeight = 0.0f;
-        bool isRTL = false;
-    };
-    void CancelImageMeasure(LayoutWrapper* layoutWrapper);
-    void CancelButtonMeasure(LayoutWrapper* layoutWrapper);
-    void TextFieldMeasure(LayoutWrapper* layoutWrapper);
-    void ImageMeasure(LayoutWrapper* layoutWrapper);
-    void SearchButtonMeasure(LayoutWrapper* layoutWrapper);
-    void DividerMeasure(LayoutWrapper* layoutWrapper);
-    void SelfMeasure(LayoutWrapper* layoutWrapper);
-    bool IsFixedHeightMode(LayoutWrapper* layoutWrapper);
-    double CalcSearchAdaptHeight(LayoutWrapper* layoutWrapper);
-    void CalcChildrenHotZone(LayoutWrapper* layoutWrapper);
-    double CalcSearchWidth(const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper);
-    double CalcSearchHeight(const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper);
-    void UpdateFontFeature(LayoutWrapper* layoutWrapper);
-    void SetTextFieldLayoutConstraintHeight(LayoutConstraintF& contentConstraint, double textFieldHeight,
-        LayoutWrapper* layoutWrapper);
+  struct LayoutSearchParams {
+    LayoutWrapper *layoutWrapper = nullptr;
+    RefPtr<SearchLayoutProperty> layoutProperty = nullptr;
+    RefPtr<SearchTheme> searchTheme = nullptr;
+    float searchFrameWidth = 0.0f;
+    float searchFrameHeight = 0.0f;
+    bool isRTL = false;
+  };
+  void CancelImageMeasure(LayoutWrapper *layoutWrapper);
+  void CancelButtonMeasure(LayoutWrapper *layoutWrapper);
+  void TextFieldMeasure(LayoutWrapper *layoutWrapper);
+  void ImageMeasure(LayoutWrapper *layoutWrapper);
+  void SearchButtonMeasure(LayoutWrapper *layoutWrapper);
+  void DividerMeasure(LayoutWrapper *layoutWrapper);
+  void SelfMeasure(LayoutWrapper *layoutWrapper);
+  bool IsFixedHeightMode(LayoutWrapper *layoutWrapper);
+  double CalcSearchAdaptHeight(LayoutWrapper *layoutWrapper);
+  void CalcChildrenHotZone(LayoutWrapper *layoutWrapper);
+  double CalcSearchWidth(const LayoutConstraintF &contentConstraint,
+                         LayoutWrapper *layoutWrapper);
+  double CalcSearchHeight(const LayoutConstraintF &contentConstraint,
+                          LayoutWrapper *layoutWrapper);
+  void UpdateFontFeature(LayoutWrapper *layoutWrapper);
+  void SetTextFieldLayoutConstraintHeight(LayoutConstraintF &contentConstraint,
+                                          double textFieldHeight,
+                                          LayoutWrapper *layoutWrapper);
 
-    // children frame size
-    SizeF searchIconSizeMeasure_;
-    SizeF cancelIconSizeMeasure_;
-    SizeF searchButtonSizeMeasure_;
-    SizeF cancelBtnSizeMeasure_;
-    SizeF textFieldSizeMeasure_;
-    SizeF dividerSizeMeasure_;
-    void LayoutSearchIcon(const LayoutSearchParams& params);
-    void LayoutSearchButton(const LayoutSearchParams& params);
-    void LayoutDivider(const LayoutSearchParams& params);
-    void LayoutCancelButton(const LayoutSearchParams& params);
-    void LayoutCancelImage(const LayoutSearchParams& params);
-    void LayoutTextField(const LayoutSearchParams& params);
-    void UpdateClipBounds(LayoutWrapper* layoutWrapper, float height);
-    double CalcSymbolIconHeight(LayoutWrapper* layoutWrapper, int32_t index, double defaultImageHeight);
+  // children frame size
+  SizeF searchIconSizeMeasure_;
+  SizeF cancelIconSizeMeasure_;
+  SizeF searchButtonSizeMeasure_;
+  SizeF cancelBtnSizeMeasure_;
+  SizeF textFieldSizeMeasure_;
+  SizeF dividerSizeMeasure_;
+  void LayoutSearchIcon(const LayoutSearchParams &params);
+  void LayoutSearchButton(const LayoutSearchParams &params);
+  void LayoutDivider(const LayoutSearchParams &params);
+  void LayoutCancelButton(const LayoutSearchParams &params);
+  void LayoutCancelImage(const LayoutSearchParams &params);
+  void LayoutTextField(const LayoutSearchParams &params);
+  void UpdateClipBounds(LayoutWrapper *layoutWrapper, float height);
+  double CalcSymbolIconHeight(LayoutWrapper *layoutWrapper, int32_t index,
+                              double defaultImageHeight);
 
-    ACE_DISALLOW_COPY_AND_MOVE(SearchLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(SearchLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

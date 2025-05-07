@@ -23,26 +23,27 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT SideBarComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(SideBarComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(SideBarComposedElement, InspectorComposedElement)
 
 public:
-    explicit SideBarComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~SideBarComposedElement() override = default;
+  explicit SideBarComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~SideBarComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetShowSideBar() const;
-    std::string GetStyle() const;
-    std::string GetControlButton() const;
-    std::string GetShowControlButton() const;
-    std::string GetSideBarWidth() const;
-    std::string GetMinSideBarWidth() const;
-    std::string GetMaxSideBarWidth() const;
-    std::string GetSideBarPosition() const;
+  std::string GetShowSideBar() const;
+  std::string GetStyle() const;
+  std::string GetControlButton() const;
+  std::string GetShowControlButton() const;
+  std::string GetSideBarWidth() const;
+  std::string GetMinSideBarWidth() const;
+  std::string GetMaxSideBarWidth() const;
+  std::string GetSideBarPosition() const;
 
 private:
-    RefPtr<RenderSideBarContainer> GetRenderSideBar() const;
+  RefPtr<RenderSideBarContainer> GetRenderSideBar() const;
 };
 
 } // namespace OHOS::Ace::V2

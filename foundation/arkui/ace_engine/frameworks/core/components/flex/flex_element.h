@@ -19,54 +19,52 @@
 #include "base/utils/macros.h"
 #include "core/common/container.h"
 #include "core/components/common/layout/constants.h"
-#include "core/pipeline/base/component_group.h"
 #include "core/focus/focus_node.h"
+#include "core/pipeline/base/component_group.h"
 #include "core/pipeline/base/component_group_element.h"
 
 namespace OHOS::Ace {
 
 class ACE_EXPORT FlexElement : public ComponentGroupElement, public FocusGroup {
-    DECLARE_ACE_TYPE(FlexElement, ComponentGroupElement, FocusGroup);
+  DECLARE_ACE_TYPE(FlexElement, ComponentGroupElement, FocusGroup);
 
 public:
-    void Update() override;
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override;
-    bool AcceptFocusByRectOfLastFocus(const Rect& rect) override;
-    bool CanUpdate(const RefPtr<Component>& newComponent) override
-    {
-        // The raw ptr is persistent during app process.
-        auto flexComponent = AceType::DynamicCast<ComponentGroup>(newComponent);
-        if (!flexComponent) {
-            return false;
-        }
-
-        // partial update does not produce children
-        auto pipelineContext = context_.Upgrade();
-        if (Container::IsCurrentUsePartialUpdate()) {
-            return true;
-        }
-        return GetChildren().size() == flexComponent->GetSizeOfChildren();
+  void Update() override;
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect) override;
+  bool AcceptFocusByRectOfLastFocus(const Rect &rect) override;
+  bool CanUpdate(const RefPtr<Component> &newComponent) override {
+    // The raw ptr is persistent during app process.
+    auto flexComponent = AceType::DynamicCast<ComponentGroup>(newComponent);
+    if (!flexComponent) {
+      return false;
     }
+
+    // partial update does not produce children
+    auto pipelineContext = context_.Upgrade();
+    if (Container::IsCurrentUsePartialUpdate()) {
+      return true;
+    }
+    return GetChildren().size() == flexComponent->GetSizeOfChildren();
+  }
 
 protected:
-    RefPtr<RenderNode> GetCachedRenderNode() override
-    {
-        auto context = GetContext().Upgrade();
-        if (context) {
-            return context->GetRenderFactory()->GetRenderFlexFactory()->Get();
-        }
-        return nullptr;
+  RefPtr<RenderNode> GetCachedRenderNode() override {
+    auto context = GetContext().Upgrade();
+    if (context) {
+      return context->GetRenderFactory()->GetRenderFlexFactory()->Get();
     }
+    return nullptr;
+  }
 
-    FlexDirection direction_ { FlexDirection::ROW };
+  FlexDirection direction_{FlexDirection::ROW};
 };
 
 class RowElement : public FlexElement {
-    DECLARE_ACE_TYPE(RowElement, FlexElement);
+  DECLARE_ACE_TYPE(RowElement, FlexElement);
 };
 
 class ColumnElement : public FlexElement {
-    DECLARE_ACE_TYPE(ColumnElement, FlexElement);
+  DECLARE_ACE_TYPE(ColumnElement, FlexElement);
 };
 
 } // namespace OHOS::Ace

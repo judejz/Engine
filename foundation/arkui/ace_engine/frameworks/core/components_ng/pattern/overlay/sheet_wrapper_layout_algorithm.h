@@ -20,16 +20,16 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT SheetWrapperLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(SheetWrapperLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(SheetWrapperLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    SheetWrapperLayoutAlgorithm() = default;
-    ~SheetWrapperLayoutAlgorithm() override = default;
+  SheetWrapperLayoutAlgorithm() = default;
+  ~SheetWrapperLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(SheetWrapperLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(SheetWrapperLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_OVERLAY_SHEET_WRAPPER_LAYOUT_ALGORITHM_H

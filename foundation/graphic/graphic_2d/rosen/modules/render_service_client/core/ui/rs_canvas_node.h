@@ -17,59 +17,56 @@
 
 #include "ui/rs_node.h"
 
-
 namespace OHOS {
 namespace Rosen {
 class RSNodeMap;
 
 class RSC_EXPORT RSCanvasNode : public RSNode {
 public:
-    using WeakPtr = std::weak_ptr<RSCanvasNode>;
-    using SharedPtr = std::shared_ptr<RSCanvasNode>;
-    static inline constexpr RSUINodeType Type = RSUINodeType::CANVAS_NODE;
-    RSUINodeType GetType() const override
-    {
-        return Type;
-    }
+  using WeakPtr = std::weak_ptr<RSCanvasNode>;
+  using SharedPtr = std::shared_ptr<RSCanvasNode>;
+  static inline constexpr RSUINodeType Type = RSUINodeType::CANVAS_NODE;
+  RSUINodeType GetType() const override { return Type; }
 
-    ~RSCanvasNode() override;
+  ~RSCanvasNode() override;
 
-    static SharedPtr Create(bool isRenderServiceNode = false, bool isTextureExportNode = false);
+  static SharedPtr Create(bool isRenderServiceNode = false,
+                          bool isTextureExportNode = false);
 
-    ExtendRecordingCanvas* BeginRecording(int width, int height);
-    bool IsRecording() const;
-    void FinishRecording();
-    float GetPaintWidth() const;
-    float GetPaintHeight() const;
-    void DrawOnNode(RSModifierType type, DrawFunc func) override;
+  ExtendRecordingCanvas *BeginRecording(int width, int height);
+  bool IsRecording() const;
+  void FinishRecording();
+  float GetPaintWidth() const;
+  float GetPaintHeight() const;
+  void DrawOnNode(RSModifierType type, DrawFunc func) override;
 
-    void SetFreeze(bool isFreeze) override;
+  void SetFreeze(bool isFreeze) override;
 
-    void SetHDRPresent(bool hdrPresent);
-    
-    void SetBoundsChangedCallback(BoundsChangedCallback callback) override;
+  void SetHDRPresent(bool hdrPresent);
+
+  void SetBoundsChangedCallback(BoundsChangedCallback callback) override;
 
 protected:
-    RSCanvasNode(bool isRenderServiceNode, bool isTextureExportNode = false);
-    RSCanvasNode(const RSCanvasNode&) = delete;
-    RSCanvasNode(const RSCanvasNode&&) = delete;
-    RSCanvasNode& operator=(const RSCanvasNode&) = delete;
-    RSCanvasNode& operator=(const RSCanvasNode&&) = delete;
-    BoundsChangedCallback boundsChangedCallback_;
+  RSCanvasNode(bool isRenderServiceNode, bool isTextureExportNode = false);
+  RSCanvasNode(const RSCanvasNode &) = delete;
+  RSCanvasNode(const RSCanvasNode &&) = delete;
+  RSCanvasNode &operator=(const RSCanvasNode &) = delete;
+  RSCanvasNode &operator=(const RSCanvasNode &&) = delete;
+  BoundsChangedCallback boundsChangedCallback_;
 
 private:
-    ExtendRecordingCanvas* recordingCanvas_ = nullptr;
-    bool recordingUpdated_ = false;
-    bool hdrPresent_ = false;
-    mutable std::mutex mutex_;
+  ExtendRecordingCanvas *recordingCanvas_ = nullptr;
+  bool recordingUpdated_ = false;
+  bool hdrPresent_ = false;
+  mutable std::mutex mutex_;
 
-    friend class RSUIDirector;
-    friend class RSAnimation;
-    friend class RSPathAnimation;
-    friend class RSPropertyAnimation;
-    friend class RSNodeMap;
-    void OnBoundsSizeChanged() const override;
-    void CreateTextureExportRenderNodeInRT() override;
+  friend class RSUIDirector;
+  friend class RSAnimation;
+  friend class RSPathAnimation;
+  friend class RSPropertyAnimation;
+  friend class RSNodeMap;
+  void OnBoundsSizeChanged() const override;
+  void CreateTextureExportRenderNodeInRT() override;
 };
 } // namespace Rosen
 } // namespace OHOS

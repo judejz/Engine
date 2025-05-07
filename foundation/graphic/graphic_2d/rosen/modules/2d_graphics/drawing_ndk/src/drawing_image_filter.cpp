@@ -23,38 +23,41 @@ using namespace OHOS;
 using namespace Rosen;
 using namespace Drawing;
 
-static ColorFilter* CastToColorFilter(OH_Drawing_ColorFilter* cColorFilter)
-{
-    return reinterpret_cast<ColorFilter*>(cColorFilter);
+static ColorFilter *CastToColorFilter(OH_Drawing_ColorFilter *cColorFilter) {
+  return reinterpret_cast<ColorFilter *>(cColorFilter);
 }
 
-static std::shared_ptr<ImageFilter> CastToImageFilter(OH_Drawing_ImageFilter* cImageFilter)
-{
-    return std::shared_ptr<ImageFilter>{reinterpret_cast<ImageFilter*>(cImageFilter), [](auto p) {}};
+static std::shared_ptr<ImageFilter>
+CastToImageFilter(OH_Drawing_ImageFilter *cImageFilter) {
+  return std::shared_ptr<ImageFilter>{
+      reinterpret_cast<ImageFilter *>(cImageFilter), [](auto p) {}};
 }
 
-OH_Drawing_ImageFilter* OH_Drawing_ImageFilterCreateBlur(float sigmaX, float sigmaY, OH_Drawing_TileMode cTileMode,
-    OH_Drawing_ImageFilter* input)
-{
-    return (OH_Drawing_ImageFilter*)new ImageFilter(ImageFilter::FilterType::BLUR, sigmaX, sigmaY,
-        static_cast<TileMode>(cTileMode), CastToImageFilter(input), ImageBlurType::GAUSS);
+OH_Drawing_ImageFilter *
+OH_Drawing_ImageFilterCreateBlur(float sigmaX, float sigmaY,
+                                 OH_Drawing_TileMode cTileMode,
+                                 OH_Drawing_ImageFilter *input) {
+  return (OH_Drawing_ImageFilter *)new ImageFilter(
+      ImageFilter::FilterType::BLUR, sigmaX, sigmaY,
+      static_cast<TileMode>(cTileMode), CastToImageFilter(input),
+      ImageBlurType::GAUSS);
 }
 
-OH_Drawing_ImageFilter* OH_Drawing_ImageFilterCreateFromColorFilter(
-    OH_Drawing_ColorFilter* cf, OH_Drawing_ImageFilter* input)
-{
-    if (cf == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
-        return nullptr;
-    }
-    return (OH_Drawing_ImageFilter*)new ImageFilter(
-        ImageFilter::FilterType::COLOR_FILTER, *CastToColorFilter(cf), CastToImageFilter(input));
+OH_Drawing_ImageFilter *
+OH_Drawing_ImageFilterCreateFromColorFilter(OH_Drawing_ColorFilter *cf,
+                                            OH_Drawing_ImageFilter *input) {
+  if (cf == nullptr) {
+    g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+    return nullptr;
+  }
+  return (OH_Drawing_ImageFilter *)new ImageFilter(
+      ImageFilter::FilterType::COLOR_FILTER, *CastToColorFilter(cf),
+      CastToImageFilter(input));
 }
 
-void OH_Drawing_ImageFilterDestroy(OH_Drawing_ImageFilter* cImageFilter)
-{
-    if (!cImageFilter) {
-        return;
-    }
-    delete reinterpret_cast<ImageFilter*>(cImageFilter);
+void OH_Drawing_ImageFilterDestroy(OH_Drawing_ImageFilter *cImageFilter) {
+  if (!cImageFilter) {
+    return;
+  }
+  delete reinterpret_cast<ImageFilter *>(cImageFilter);
 }

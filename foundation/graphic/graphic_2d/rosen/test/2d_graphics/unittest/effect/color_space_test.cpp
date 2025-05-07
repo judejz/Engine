@@ -26,10 +26,10 @@ namespace Rosen {
 namespace Drawing {
 class ColorSpaceTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void ColorSpaceTest::SetUpTestCase() {}
@@ -44,10 +44,9 @@ void ColorSpaceTest::TearDown() {}
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorSpaceTest, CreateAndDestroy001, TestSize.Level1)
-{
-    auto colorSpace = ColorSpace::CreateSRGB();
-    EXPECT_FALSE(colorSpace == nullptr);
+HWTEST_F(ColorSpaceTest, CreateAndDestroy001, TestSize.Level1) {
+  auto colorSpace = ColorSpace::CreateSRGB();
+  EXPECT_FALSE(colorSpace == nullptr);
 }
 
 /**
@@ -57,10 +56,9 @@ HWTEST_F(ColorSpaceTest, CreateAndDestroy001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorSpaceTest, CreatedByStaticMethod001, TestSize.Level1)
-{
-    auto colorSpace = ColorSpace::CreateSRGBLinear();
-    EXPECT_FALSE(colorSpace == nullptr);
+HWTEST_F(ColorSpaceTest, CreatedByStaticMethod001, TestSize.Level1) {
+  auto colorSpace = ColorSpace::CreateSRGBLinear();
+  EXPECT_FALSE(colorSpace == nullptr);
 }
 
 /**
@@ -70,15 +68,14 @@ HWTEST_F(ColorSpaceTest, CreatedByStaticMethod001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorSpaceTest, CreatedByStaticMethod003, TestSize.Level1)
-{
-    Bitmap bmp;
-    BitmapFormat format { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
-    bmp.Build(10, 10, format);
-    Image image;
-    image.BuildFromBitmap(bmp);
-    auto colorSpace = ColorSpace::CreateRefImage(image);
-    EXPECT_FALSE(colorSpace == nullptr);
+HWTEST_F(ColorSpaceTest, CreatedByStaticMethod003, TestSize.Level1) {
+  Bitmap bmp;
+  BitmapFormat format{COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+  bmp.Build(10, 10, format);
+  Image image;
+  image.BuildFromBitmap(bmp);
+  auto colorSpace = ColorSpace::CreateRefImage(image);
+  EXPECT_FALSE(colorSpace == nullptr);
 }
 
 /**
@@ -87,22 +84,26 @@ HWTEST_F(ColorSpaceTest, CreatedByStaticMethod003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I782P9
  */
-HWTEST_F(ColorSpaceTest, CreatedByStaticMethod004, TestSize.Level1)
-{
-    auto colorSpace = ColorSpace::CreateRGB(CMSTransferFuncType::SRGB, CMSMatrixType::SRGB);
-    EXPECT_FALSE(colorSpace == nullptr);
+HWTEST_F(ColorSpaceTest, CreatedByStaticMethod004, TestSize.Level1) {
+  auto colorSpace =
+      ColorSpace::CreateRGB(CMSTransferFuncType::SRGB, CMSMatrixType::SRGB);
+  EXPECT_FALSE(colorSpace == nullptr);
 
-    colorSpace = ColorSpace::CreateRGB(CMSTransferFuncType::DOT2, CMSMatrixType::ADOBE_RGB);
-    EXPECT_FALSE(colorSpace == nullptr);
+  colorSpace = ColorSpace::CreateRGB(CMSTransferFuncType::DOT2,
+                                     CMSMatrixType::ADOBE_RGB);
+  EXPECT_FALSE(colorSpace == nullptr);
 
-    colorSpace = ColorSpace::CreateRGB(CMSTransferFuncType::LINEAR, CMSMatrixType::DCIP3);
-    EXPECT_FALSE(colorSpace == nullptr);
+  colorSpace =
+      ColorSpace::CreateRGB(CMSTransferFuncType::LINEAR, CMSMatrixType::DCIP3);
+  EXPECT_FALSE(colorSpace == nullptr);
 
-    colorSpace = ColorSpace::CreateRGB(CMSTransferFuncType::REC2020, CMSMatrixType::REC2020);
-    EXPECT_FALSE(colorSpace == nullptr);
+  colorSpace = ColorSpace::CreateRGB(CMSTransferFuncType::REC2020,
+                                     CMSMatrixType::REC2020);
+  EXPECT_FALSE(colorSpace == nullptr);
 
-    colorSpace = ColorSpace::CreateRGB(CMSTransferFuncType::REC2020, CMSMatrixType::XYZ);
-    EXPECT_FALSE(colorSpace == nullptr);
+  colorSpace =
+      ColorSpace::CreateRGB(CMSTransferFuncType::REC2020, CMSMatrixType::XYZ);
+  EXPECT_FALSE(colorSpace == nullptr);
 }
 
 /**
@@ -112,12 +113,12 @@ HWTEST_F(ColorSpaceTest, CreatedByStaticMethod004, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorSpaceTest, CreateAndGetType001, TestSize.Level1)
-{
-    auto colorSpace = std::make_unique<ColorSpace>(ColorSpace::ColorSpaceType::NO_TYPE);
-    ASSERT_TRUE(colorSpace != nullptr);
-    auto type = colorSpace->GetType();
-    EXPECT_EQ(type, ColorSpace::ColorSpaceType::NO_TYPE);
+HWTEST_F(ColorSpaceTest, CreateAndGetType001, TestSize.Level1) {
+  auto colorSpace =
+      std::make_unique<ColorSpace>(ColorSpace::ColorSpaceType::NO_TYPE);
+  ASSERT_TRUE(colorSpace != nullptr);
+  auto type = colorSpace->GetType();
+  EXPECT_EQ(type, ColorSpace::ColorSpaceType::NO_TYPE);
 }
 
 /**
@@ -127,12 +128,12 @@ HWTEST_F(ColorSpaceTest, CreateAndGetType001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorSpaceTest, CreateAndGetType002, TestSize.Level1)
-{
-    auto colorSpace = std::make_unique<ColorSpace>(ColorSpace::ColorSpaceType::REF_IMAGE);
-    ASSERT_TRUE(colorSpace != nullptr);
-    auto type = colorSpace->GetType();
-    EXPECT_EQ(type, ColorSpace::ColorSpaceType::REF_IMAGE);
+HWTEST_F(ColorSpaceTest, CreateAndGetType002, TestSize.Level1) {
+  auto colorSpace =
+      std::make_unique<ColorSpace>(ColorSpace::ColorSpaceType::REF_IMAGE);
+  ASSERT_TRUE(colorSpace != nullptr);
+  auto type = colorSpace->GetType();
+  EXPECT_EQ(type, ColorSpace::ColorSpaceType::REF_IMAGE);
 }
 
 /**
@@ -142,10 +143,10 @@ HWTEST_F(ColorSpaceTest, CreateAndGetType002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorSpaceTest, CreatedByArgs001, TestSize.Level1)
-{
-    auto colorSpace = std::make_unique<ColorSpace>(ColorSpace::ColorSpaceType::REF_IMAGE);
-    EXPECT_TRUE(colorSpace != nullptr);
+HWTEST_F(ColorSpaceTest, CreatedByArgs001, TestSize.Level1) {
+  auto colorSpace =
+      std::make_unique<ColorSpace>(ColorSpace::ColorSpaceType::REF_IMAGE);
+  EXPECT_TRUE(colorSpace != nullptr);
 }
 
 /**
@@ -155,10 +156,10 @@ HWTEST_F(ColorSpaceTest, CreatedByArgs001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorSpaceTest, CreatedByArgs002, TestSize.Level1)
-{
-    auto colorSpace = std::make_unique<ColorSpace>(ColorSpace::ColorSpaceType::NO_TYPE);
-    EXPECT_TRUE(colorSpace != nullptr);
+HWTEST_F(ColorSpaceTest, CreatedByArgs002, TestSize.Level1) {
+  auto colorSpace =
+      std::make_unique<ColorSpace>(ColorSpace::ColorSpaceType::NO_TYPE);
+  EXPECT_TRUE(colorSpace != nullptr);
 }
 
 /**
@@ -168,16 +169,16 @@ HWTEST_F(ColorSpaceTest, CreatedByArgs002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorSpaceTest, CreatedByNoArgs003, TestSize.Level1)
-{
-    Bitmap bmp;
-    BitmapFormat format { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
-    bmp.Build(10, 10, format);
-    Image image;
-    image.BuildFromBitmap(bmp);
-    ColorSpace::ColorSpaceType colorSpaceType = ColorSpace::ColorSpaceType::SRGB_LINEAR;
-    auto colorSpace = std::make_unique<ColorSpace>(colorSpaceType, image);
-    EXPECT_TRUE(colorSpace != nullptr);
+HWTEST_F(ColorSpaceTest, CreatedByNoArgs003, TestSize.Level1) {
+  Bitmap bmp;
+  BitmapFormat format{COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+  bmp.Build(10, 10, format);
+  Image image;
+  image.BuildFromBitmap(bmp);
+  ColorSpace::ColorSpaceType colorSpaceType =
+      ColorSpace::ColorSpaceType::SRGB_LINEAR;
+  auto colorSpace = std::make_unique<ColorSpace>(colorSpaceType, image);
+  EXPECT_TRUE(colorSpace != nullptr);
 }
 } // namespace Drawing
 } // namespace Rosen

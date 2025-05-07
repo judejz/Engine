@@ -16,16 +16,15 @@
 #include "rosen_render_stepper_item.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderStepperItem::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderStepperItem::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderStepperItem>();
+    return AceType::MakeRefPtr<RosenRenderStepperItem>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

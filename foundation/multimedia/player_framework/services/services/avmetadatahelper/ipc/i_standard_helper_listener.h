@@ -16,34 +16,33 @@
 #ifndef I_STANDARD_HELPER_LISTENER_H
 #define I_STANDARD_HELPER_LISTENER_H
 
+#include "avmetadatahelper.h"
 #include "ipc_types.h"
 #include "iremote_broker.h"
 #include "iremote_proxy.h"
 #include "iremote_stub.h"
-#include "avmetadatahelper.h"
 
 namespace OHOS {
 namespace Media {
 class IStandardHelperListener : public IRemoteBroker {
 public:
-    virtual ~IStandardHelperListener() = default;
-    virtual void OnError(HelperErrorType errorType, int32_t errorCode)
-    {
-        (void)errorType;
-        (void)errorCode;
-    }
-    virtual void OnInfo(HelperOnInfoType type, int32_t extra, const Format &infoBody) = 0;
-    virtual void OnError(int32_t errorCode, const std::string &errorMsg)
-    {
-        (void)errorCode;
-        (void)errorMsg;
-    }
-    enum HelperListenerMsg {
-        ON_INFO,
-        ON_ERROR_MSG,
-    };
+  virtual ~IStandardHelperListener() = default;
+  virtual void OnError(HelperErrorType errorType, int32_t errorCode) {
+    (void)errorType;
+    (void)errorCode;
+  }
+  virtual void OnInfo(HelperOnInfoType type, int32_t extra,
+                      const Format &infoBody) = 0;
+  virtual void OnError(int32_t errorCode, const std::string &errorMsg) {
+    (void)errorCode;
+    (void)errorMsg;
+  }
+  enum HelperListenerMsg {
+    ON_INFO,
+    ON_ERROR_MSG,
+  };
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardAVMetadataHelperListener");
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardAVMetadataHelperListener");
 };
 } // namespace Media
 } // namespace OHOS

@@ -16,28 +16,26 @@
 #include "base/thread/background_task_executor.h"
 
 namespace OHOS::Ace {
-BackgroundTaskExecutor& BackgroundTaskExecutor::GetInstance()
-{
-    static BackgroundTaskExecutor instance;
-    return instance;
+BackgroundTaskExecutor &BackgroundTaskExecutor::GetInstance() {
+  static BackgroundTaskExecutor instance;
+  return instance;
 }
 
 BackgroundTaskExecutor::BackgroundTaskExecutor() = default;
 
 BackgroundTaskExecutor::~BackgroundTaskExecutor() {}
 
-bool BackgroundTaskExecutor::PostTask(Task&& task, BgTaskPriority priority)
-{
-    currentThreadNum_++;
-    maxThreadNum_++;
-    running_ = true;
-    purgeFlags_++;
-    return true;
+bool BackgroundTaskExecutor::PostTask(Task &&task, BgTaskPriority priority) {
+  currentThreadNum_++;
+  maxThreadNum_++;
+  running_ = true;
+  purgeFlags_++;
+  return true;
 }
 
-bool BackgroundTaskExecutor::PostTask(const Task& task, BgTaskPriority priority)
-{
-    return true;
+bool BackgroundTaskExecutor::PostTask(const Task &task,
+                                      BgTaskPriority priority) {
+  return true;
 }
 
 void BackgroundTaskExecutor::StartNewThreads(size_t num) {}

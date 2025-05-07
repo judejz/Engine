@@ -23,9 +23,9 @@
 
 #include "test/mock/base/mock_drag_window.h"
 #include "test/mock/base/mock_task_executor.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 #include "test/mock/core/common/mock_interaction_interface.h"
 #include "test/mock/core/common/mock_udmf.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 #include "base/geometry/axis.h"
 #include "base/geometry/ng/offset_t.h"
@@ -40,12 +40,12 @@
 #include "core/components_ng/gestures/recognizers/click_recognizer.h"
 #include "core/components_ng/gestures/tap_gesture.h"
 #include "core/components_ng/manager/drag_drop/drag_drop_proxy.h"
+#include "core/components_ng/pattern/grid/grid_item_pattern.h"
+#include "core/components_ng/pattern/grid/grid_pattern.h"
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "frameworks/core/common/event_manager.h"
 #include "frameworks/core/components_ng/pattern/text/text_pattern.h"
-#include "core/components_ng/pattern/grid/grid_item_pattern.h"
-#include "core/components_ng/pattern/grid/grid_pattern.h"
 #include "frameworks/core/components_ng/pattern/text_drag/text_drag_base.h"
 
 namespace OHOS::Ace::NG {
@@ -61,21 +61,21 @@ constexpr int32_t CLICK_COUNTS = 2;
 constexpr Dimension DISTANCE = 10.0_vp;
 const std::string CHECK_TAG_1("HELLO");
 const std::string CHECK_TAG_2("WORLD");
-const PointF GLOBAL_POINT { 20.0f, 20.0f };
-const PointF LOCAL_POINT { 15.0f, 15.0f };
+const PointF GLOBAL_POINT{20.0f, 20.0f};
+const PointF LOCAL_POINT{15.0f, 15.0f};
 RefPtr<DragWindow> MOCK_DRAG_WINDOW;
 constexpr int32_t GESTURES_COUNTS = 2;
 RefPtr<MockTaskExecutor> MOCK_TASK_EXECUTOR;
 constexpr float DRAG_DISTANCE = 10.5f;
-const PanDirection DRAG_DIRECTION = { PanDirection::LEFT };
+const PanDirection DRAG_DIRECTION = {PanDirection::LEFT};
 constexpr int32_t FINGERS_NUMBER = 2;
 } // namespace
 
 class GestureEventHubTestNg : public testing::Test {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
 };
 } // namespace OHOS::Ace::NG
 
-#endif //TEST_UNITTEST_CORE_EVENT_GESTURE_EVENT_HUB_TEST_NG_H
+#endif // TEST_UNITTEST_CORE_EVENT_GESTURE_EVENT_HUB_TEST_NG_H

@@ -22,57 +22,57 @@
 namespace OHOS::Ace {
 
 struct SvgFeColorMatrixAttribute : SvgFeAttribute {
-    SvgFeColorMatrixType type = SvgFeColorMatrixType::Matrix;
-    std::string values;
+  SvgFeColorMatrixType type = SvgFeColorMatrixType::Matrix;
+  std::string values;
 };
 
 class SvgFeColorMatrixDeclaration : public SvgFeDeclaration {
-    DECLARE_ACE_TYPE(SvgFeColorMatrixDeclaration, SvgFeDeclaration);
+  DECLARE_ACE_TYPE(SvgFeColorMatrixDeclaration, SvgFeDeclaration);
 
 public:
-    SvgFeColorMatrixDeclaration() = default;
-    ~SvgFeColorMatrixDeclaration() override = default;
-    void InitializeStyle() override;
+  SvgFeColorMatrixDeclaration() = default;
+  ~SvgFeColorMatrixDeclaration() override = default;
+  void InitializeStyle() override;
 
-    SvgFeColorMatrixType GetColorMatrixType(const std::string& type)
-    {
-        if (type == "saturate") {
-            return SvgFeColorMatrixType::Saturate;
-        } else if (type == "hueRotate") {
-            return SvgFeColorMatrixType::HueRotate;
-        } else if (type == "luminanceToAlpha") {
-            return SvgFeColorMatrixType::LuminanceToAlpha;
-        }
-        return SvgFeColorMatrixType::Matrix;
+  SvgFeColorMatrixType GetColorMatrixType(const std::string &type) {
+    if (type == "saturate") {
+      return SvgFeColorMatrixType::Saturate;
+    } else if (type == "hueRotate") {
+      return SvgFeColorMatrixType::HueRotate;
+    } else if (type == "luminanceToAlpha") {
+      return SvgFeColorMatrixType::LuminanceToAlpha;
     }
+    return SvgFeColorMatrixType::Matrix;
+  }
 
-    void SetType(const std::string& type)
-    {
-        auto& attribute = MaybeResetAttribute<SvgFeColorMatrixAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.type = GetColorMatrixType(type);
-    }
+  void SetType(const std::string &type) {
+    auto &attribute = MaybeResetAttribute<SvgFeColorMatrixAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.type = GetColorMatrixType(type);
+  }
 
-    void SetValues(const std::string& values)
-    {
-        auto& attribute = MaybeResetAttribute<SvgFeColorMatrixAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.values = values;
-    }
+  void SetValues(const std::string &values) {
+    auto &attribute = MaybeResetAttribute<SvgFeColorMatrixAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.values = values;
+  }
 
-    SvgFeColorMatrixType GetType() const
-    {
-        auto& attribute = static_cast<SvgFeColorMatrixAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.type;
-    }
+  SvgFeColorMatrixType GetType() const {
+    auto &attribute = static_cast<SvgFeColorMatrixAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.type;
+  }
 
-    const std::string& GetValues() const
-    {
-        auto& attribute = static_cast<SvgFeColorMatrixAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.values;
-    }
+  const std::string &GetValues() const {
+    auto &attribute = static_cast<SvgFeColorMatrixAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.values;
+  }
 
 protected:
-    void InitSpecialized() override;
-    bool SetSpecializedValue(const std::pair<std::string, std::string>& attr) override;
+  void InitSpecialized() override;
+  bool
+  SetSpecializedValue(const std::pair<std::string, std::string> &attr) override;
 };
 
 } // namespace OHOS::Ace

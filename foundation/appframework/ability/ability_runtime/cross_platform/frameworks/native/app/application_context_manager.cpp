@@ -20,27 +20,25 @@ namespace AbilityRuntime {
 namespace Platform {
 ApplicationContextManager::ApplicationContextManager() {}
 
-ApplicationContextManager::~ApplicationContextManager()
-{
-    if (applicationContextObj_ != nullptr) {
-        applicationContextObj_.reset();
-    }
+ApplicationContextManager::~ApplicationContextManager() {
+  if (applicationContextObj_ != nullptr) {
+    applicationContextObj_.reset();
+  }
 }
 
-ApplicationContextManager& ApplicationContextManager::GetApplicationContextManager()
-{
-    static ApplicationContextManager applicationContextManager;
-    return applicationContextManager;
+ApplicationContextManager &
+ApplicationContextManager::GetApplicationContextManager() {
+  static ApplicationContextManager applicationContextManager;
+  return applicationContextManager;
 }
 
-void ApplicationContextManager::AddGlobalObject(std::shared_ptr<NativeReference> applicationContextObj)
-{
-    applicationContextObj_ = applicationContextObj;
+void ApplicationContextManager::AddGlobalObject(
+    std::shared_ptr<NativeReference> applicationContextObj) {
+  applicationContextObj_ = applicationContextObj;
 }
 
-std::shared_ptr<NativeReference> ApplicationContextManager::GetGlobalObject()
-{
-    return applicationContextObj_;
+std::shared_ptr<NativeReference> ApplicationContextManager::GetGlobalObject() {
+  return applicationContextObj_;
 }
 } // namespace Platform
 } // namespace AbilityRuntime

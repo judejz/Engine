@@ -24,57 +24,57 @@ const char ATTR_NAME_D[] = "d";
 
 } // namespace
 
-void RenderSvgPath::Update(const RefPtr<Component>& component)
-{
-    const RefPtr<SvgPathComponent> pathComponent = AceType::DynamicCast<SvgPathComponent>(component);
-    if (!pathComponent) {
-        LOGW("path component is null");
-        return;
-    }
-    d_ = pathComponent->GetD();
-    RenderSvgBase::SetPresentationAttrs(component, pathComponent->GetDeclaration());
-    PrepareAnimations(component);
-    MarkNeedLayout();
+void RenderSvgPath::Update(const RefPtr<Component> &component) {
+  const RefPtr<SvgPathComponent> pathComponent =
+      AceType::DynamicCast<SvgPathComponent>(component);
+  if (!pathComponent) {
+    LOGW("path component is null");
+    return;
+  }
+  d_ = pathComponent->GetD();
+  RenderSvgBase::SetPresentationAttrs(component,
+                                      pathComponent->GetDeclaration());
+  PrepareAnimations(component);
+  MarkNeedLayout();
 }
 
-void RenderSvgPath::PerformLayout()
-{
-    LayoutParam layoutParam = GetLayoutParam();
-    SetLayoutSize(layoutParam.GetMaxSize());
+void RenderSvgPath::PerformLayout() {
+  LayoutParam layoutParam = GetLayoutParam();
+  SetLayoutSize(layoutParam.GetMaxSize());
 }
 
-void RenderSvgPath::PrepareAnimations(const RefPtr<Component>& component)
-{
-    const RefPtr<SvgPathComponent> pathComponent = AceType::DynamicCast<SvgPathComponent>(component);
-    if (!pathComponent) {
-        LOGW("path component is null");
-        return;
-    }
-    const auto& componentChildren = pathComponent->GetChildren();
-    RenderSvgBase::PrepareAnimation(componentChildren);
+void RenderSvgPath::PrepareAnimations(const RefPtr<Component> &component) {
+  const RefPtr<SvgPathComponent> pathComponent =
+      AceType::DynamicCast<SvgPathComponent>(component);
+  if (!pathComponent) {
+    LOGW("path component is null");
+    return;
+  }
+  const auto &componentChildren = pathComponent->GetChildren();
+  RenderSvgBase::PrepareAnimation(componentChildren);
 }
 
-bool RenderSvgPath::PrepareSelfAnimation(const RefPtr<SvgAnimate>& component)
-{
-    if (component->GetAttributeName() != ATTR_NAME_D) {
-        return false;
-    }
-    auto svgAnimate = AceType::MakeRefPtr<SvgAnimate>();
-    component->Copy(svgAnimate);
-    paths_.clear();
-    PrepareWeightAnimate(svgAnimate, paths_, d_, isBy_);
-    std::function<void(double)> callback = [weak = AceType::WeakClaim(this)](double value) {
+bool RenderSvgPath::PrepareSelfAnimation(const RefPtr<SvgAnimate> &component) {
+  if (component->GetAttributeName() != ATTR_NAME_D) {
+    return false;
+  }
+  auto svgAnimate = AceType::MakeRefPtr<SvgAnimate>();
+  component->Copy(svgAnimate);
+  paths_.clear();
+  PrepareWeightAnimate(svgAnimate, paths_, d_, isBy_);
+  std::function<void(double)> callback =
+      [weak = AceType::WeakClaim(this)](double value) {
         auto svgPath = weak.Upgrade();
         if (!svgPath) {
-            LOGE("svgPath is null");
-            return;
+          LOGE("svgPath is null");
+          return;
         }
         svgPath->SetWeight(value);
         svgPath->MarkNeedRender(true);
-    };
-    double originalValue = 0.0;
-    CreatePropertyAnimation(svgAnimate, originalValue, std::move(callback));
-    return true;
+      };
+  double originalValue = 0.0;
+  CreatePropertyAnimation(svgAnimate, originalValue, std::move(callback));
+  return true;
 }
 
 } // namespace OHOS::Ace

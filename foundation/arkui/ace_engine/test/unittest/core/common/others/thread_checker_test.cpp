@@ -30,30 +30,24 @@ using namespace testing::ext;
 namespace OHOS::Ace {
 class ThreadCheckerTest : public testing::Test {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
 };
 
-void ThreadCheckerTest::SetUpTestSuite()
-{
-    MockContainer::SetUp();
-}
+void ThreadCheckerTest::SetUpTestSuite() { MockContainer::SetUp(); }
 
-void ThreadCheckerTest::TearDownTestSuite()
-{
-    MockContainer::TearDown();
-}
+void ThreadCheckerTest::TearDownTestSuite() { MockContainer::TearDown(); }
 
 /**
  * @tc.name: ThreadCheckerGetThread
  * @tc.desc: Test cast to ThreadCheckerTest
  * @tc.type: FUNC
  */
-HWTEST_F(ThreadCheckerTest, ThreadCheckerGetThread, TestSize.Level1)
-{
-    MockContainer::Current()->taskExecutor_ = AceType::MakeRefPtr<MockTaskExecutor>();
-    EXPECT_TRUE(CheckThread(TaskExecutor::TaskType::UI));
-    EXPECT_TRUE(CheckThread(TaskExecutor::TaskType::JS));
-    EXPECT_FALSE(CheckThread(TaskExecutor::TaskType::UNKNOWN));
+HWTEST_F(ThreadCheckerTest, ThreadCheckerGetThread, TestSize.Level1) {
+  MockContainer::Current()->taskExecutor_ =
+      AceType::MakeRefPtr<MockTaskExecutor>();
+  EXPECT_TRUE(CheckThread(TaskExecutor::TaskType::UI));
+  EXPECT_TRUE(CheckThread(TaskExecutor::TaskType::JS));
+  EXPECT_FALSE(CheckThread(TaskExecutor::TaskType::UNKNOWN));
 }
 } // namespace OHOS::Ace

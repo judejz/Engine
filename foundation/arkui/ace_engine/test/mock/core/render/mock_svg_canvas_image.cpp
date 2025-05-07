@@ -16,25 +16,20 @@
 #include "core/components_ng/render/adapter/svg_canvas_image.h"
 
 namespace OHOS::Ace::NG {
-const RefPtr<SvgDomBase>& SvgCanvasImage::GetSVGDom() const
-{
-    return nullptr;
-}
+const RefPtr<SvgDomBase> &SvgCanvasImage::GetSVGDom() const { return nullptr; }
 
-void SvgCanvasImage::DrawToRSCanvas(
-    RSCanvas& canvas, const RSRect& srcRect, const RSRect& /* dstRect */, const BorderRadiusArray& /* radiusXY */)
-{}
+void SvgCanvasImage::DrawToRSCanvas(RSCanvas &canvas, const RSRect &srcRect,
+                                    const RSRect & /* dstRect */,
+                                    const BorderRadiusArray & /* radiusXY */) {}
 
-void SvgCanvasImage::DrawRect(RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect) {}
+void SvgCanvasImage::DrawRect(RSCanvas &canvas, const RSRect &srcRect,
+                              const RSRect &dstRect) {}
 
-void SvgCanvasImage::SetRedrawCallback(std::function<void()>&& callback) {}
+void SvgCanvasImage::SetRedrawCallback(std::function<void()> &&callback) {}
 
-void SvgCanvasImage::SetOnFinishCallback(std::function<void ()> &&callback) {}
+void SvgCanvasImage::SetOnFinishCallback(std::function<void()> &&callback) {}
 
 void SvgCanvasImage::ControlAnimation(bool play) {}
 
-bool SvgCanvasImage::IsStatic()
-{
-    return false;
-}
+bool SvgCanvasImage::IsStatic() { return false; }
 } // namespace OHOS::Ace::NG

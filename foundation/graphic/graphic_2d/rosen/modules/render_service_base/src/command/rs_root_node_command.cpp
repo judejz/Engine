@@ -29,48 +29,53 @@
 namespace OHOS {
 namespace Rosen {
 
-void RootNodeCommandHelper::Create(RSContext& context, NodeId id, bool isTextureExportNode)
-{
-    auto node = std::shared_ptr<RSRootRenderNode>(new RSRootRenderNode(id,
-        context.weak_from_this(), isTextureExportNode), RSRenderNodeGC::NodeDestructor);
-    context.GetMutableNodeMap().RegisterRenderNode(node);
+void RootNodeCommandHelper::Create(RSContext &context, NodeId id,
+                                   bool isTextureExportNode) {
+  auto node = std::shared_ptr<RSRootRenderNode>(
+      new RSRootRenderNode(id, context.weak_from_this(), isTextureExportNode),
+      RSRenderNodeGC::NodeDestructor);
+  context.GetMutableNodeMap().RegisterRenderNode(node);
 }
 
-void RootNodeCommandHelper::AttachRSSurfaceNode(RSContext& context, NodeId id, NodeId surfaceNodeId)
-{
-    if (auto node = context.GetNodeMap().GetRenderNode<RSRootRenderNode>(id)) {
-        node->AttachRSSurfaceNode(surfaceNodeId);
-        context.GetGlobalRootRenderNode()->AddChild(node);
-    }
+void RootNodeCommandHelper::AttachRSSurfaceNode(RSContext &context, NodeId id,
+                                                NodeId surfaceNodeId) {
+  if (auto node = context.GetNodeMap().GetRenderNode<RSRootRenderNode>(id)) {
+    node->AttachRSSurfaceNode(surfaceNodeId);
+    context.GetGlobalRootRenderNode()->AddChild(node);
+  }
 }
 
-void RootNodeCommandHelper::SetEnableRender(RSContext& context, NodeId id, bool flag)
-{
-    if (auto node = context.GetNodeMap().GetRenderNode<RSRootRenderNode>(id)) {
-        node->SetEnableRender(flag);
-    }
+void RootNodeCommandHelper::SetEnableRender(RSContext &context, NodeId id,
+                                            bool flag) {
+  if (auto node = context.GetNodeMap().GetRenderNode<RSRootRenderNode>(id)) {
+    node->SetEnableRender(flag);
+  }
 }
 
-void RootNodeCommandHelper::AttachToUniSurfaceNode(RSContext& context, NodeId id, NodeId surfaceNodeId)
-{
-    auto& nodeMap = context.GetNodeMap();
-    auto parent = nodeMap.GetRenderNode<RSSurfaceRenderNode>(surfaceNodeId);
-    auto node = nodeMap.GetRenderNode<RSRootRenderNode>(id);
-    if (!parent || !node) {
-        RS_LOGE("unirender: RootNodeCommandHelper::AttachToUniSurfaceNode surfaceNodeId:%{public}" PRIu64 " id"
-            ":%{public}" PRIu64 ", parent valid:%{public}d, node valid:%{public}d",
+void RootNodeCommandHelper::AttachToUniSurfaceNode(RSContext &context,
+                                                   NodeId id,
+                                                   NodeId surfaceNodeId) {
+  auto &nodeMap = context.GetNodeMap();
+  auto parent = nodeMap.GetRenderNode<RSSurfaceRenderNode>(surfaceNodeId);
+  auto node = nodeMap.GetRenderNode<RSRootRenderNode>(id);
+  if (!parent || !node) {
+    RS_LOGE("unirender: RootNodeCommandHelper::AttachToUniSurfaceNode "
+            "surfaceNodeId:%{public}" PRIu64 " id"
+            ":%{public}" PRIu64
+            ", parent valid:%{public}d, node valid:%{public}d",
             surfaceNodeId, id, parent != nullptr, node != nullptr);
-        return;
-    }
-    parent->AddChild(node);
-    parent->SetSurfaceNodeType(RSSurfaceNodeType::APP_WINDOW_NODE);
+    return;
+  }
+  parent->AddChild(node);
+  parent->SetSurfaceNodeType(RSSurfaceNodeType::APP_WINDOW_NODE);
 }
 
-void RootNodeCommandHelper::UpdateSuggestedBufferSize(RSContext& context, NodeId id, float width, float height)
-{
-    if (auto node = context.GetNodeMap().GetRenderNode<RSRootRenderNode>(id)) {
-        node->UpdateSuggestedBufferSize(width, height);
-    }
+void RootNodeCommandHelper::UpdateSuggestedBufferSize(RSContext &context,
+                                                      NodeId id, float width,
+                                                      float height) {
+  if (auto node = context.GetNodeMap().GetRenderNode<RSRootRenderNode>(id)) {
+    node->UpdateSuggestedBufferSize(width, height);
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

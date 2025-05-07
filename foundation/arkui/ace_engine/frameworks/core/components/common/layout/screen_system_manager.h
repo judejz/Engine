@@ -27,128 +27,108 @@
 
 namespace OHOS::Ace {
 enum class ScreenSizeType {
-    UNDEFINED = 0,
-    XS,
-    SM,
-    MD,
-    LG,
-    XL,
+  UNDEFINED = 0,
+  XS,
+  SM,
+  MD,
+  LG,
+  XL,
 };
 
-constexpr size_t SCREEN_SIZE_COUNT = static_cast<size_t>(ScreenSizeType::XL) + 1;
+constexpr size_t SCREEN_SIZE_COUNT =
+    static_cast<size_t>(ScreenSizeType::XL) + 1;
 const inline std::map<ScreenSizeType, std::string> SCREEN_SIZE_VALUES = {
-    {ScreenSizeType::XS, "xs"},
-    {ScreenSizeType::SM, "sm"},
-    {ScreenSizeType::MD, "md"},
-    {ScreenSizeType::LG, "lg"},
+    {ScreenSizeType::XS, "xs"}, {ScreenSizeType::SM, "sm"},
+    {ScreenSizeType::MD, "md"}, {ScreenSizeType::LG, "lg"},
     {ScreenSizeType::XL, "xl"},
 };
 
-inline bool IsValid(ScreenSizeType val)
-{
-    return static_cast<size_t>(val) < SCREEN_SIZE_COUNT;
+inline bool IsValid(ScreenSizeType val) {
+  return static_cast<size_t>(val) < SCREEN_SIZE_COUNT;
 }
 
 class ScreenSystemManager final {
 public:
-    static ScreenSystemManager& GetInstance();
+  static ScreenSystemManager &GetInstance();
 
-    void SetWindowInfo(double screenWidth, double density, double dipScale)
-    {
-        screenWidth_ = screenWidth;
-        density_ = density;
-        dipScale_ = dipScale;
-        viewScale_ = density / dipScale;
+  void SetWindowInfo(double screenWidth, double density, double dipScale) {
+    screenWidth_ = screenWidth;
+    density_ = density;
+    dipScale_ = dipScale;
+    viewScale_ = density / dipScale;
+  }
+
+  void SetWindowInfo(double density, double dipScale) {
+    density_ = density;
+    dipScale_ = dipScale;
+    viewScale_ = density / dipScale;
+  }
+
+  void OnSurfaceChanged(double width);
+
+  double GetScreenWidth(const RefPtr<PipelineBase> &pipeline = nullptr) const {
+    if (pipeline) {
+      return pipeline->GetRootWidth();
     }
+    return screenWidth_;
+  }
 
-    void SetWindowInfo(double density, double dipScale)
-    {
-        density_ = density;
-        dipScale_ = dipScale;
-        viewScale_ = density / dipScale;
-    }
+  double GetDipScale() const { return dipScale_; }
 
-    void OnSurfaceChanged(double width);
+  ScreenSizeType GetSize(double width) const;
 
-    double GetScreenWidth(const RefPtr<PipelineBase>& pipeline = nullptr) const
-    {
-        if (pipeline) {
-            return pipeline->GetRootWidth();
-        }
-        return screenWidth_;
-    }
+  ScreenSizeType GetCurrentSize() const { return currentSize_; }
 
-    double GetDipScale() const
-    {
-        return dipScale_;
-    }
-
-    ScreenSizeType GetSize(double width) const;
-
-    ScreenSizeType GetCurrentSize() const
-    {
-        return currentSize_;
-    }
-
-    double GetDensity() const
-    {
-        return density_;
-    }
+  double GetDensity() const { return density_; }
 
 private:
-    double screenWidth_ = 0.0;
-    double density_ = 1.0;
-    double dipScale_ = 1.0;
-    double viewScale_ = 1.0;
-    ScreenSizeType currentSize_ = ScreenSizeType::UNDEFINED;
+  double screenWidth_ = 0.0;
+  double density_ = 1.0;
+  double dipScale_ = 1.0;
+  double viewScale_ = 1.0;
+  ScreenSizeType currentSize_ = ScreenSizeType::UNDEFINED;
 
 private:
-    ScreenSystemManager() = default;
-    ~ScreenSystemManager() = default;
+  ScreenSystemManager() = default;
+  ~ScreenSystemManager() = default;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ScreenSystemManager);
+  ACE_DISALLOW_COPY_AND_MOVE(ScreenSystemManager);
 };
 
-inline ScreenSystemManager& ScreenSystemManager::GetInstance()
-{
-    static ScreenSystemManager instance;
-    return instance;
+inline ScreenSystemManager &ScreenSystemManager::GetInstance() {
+  static ScreenSystemManager instance;
+  return instance;
 }
 
-template<typename T>
-class ArrayByScreenType final {
+template <typename T> class ArrayByScreenType final {
 public:
-    ArrayByScreenType() = default;
-    ArrayByScreenType(const T& defValue)
-    {
-        std::fill(values_.begin(), values_.end(), defValue);
-    }
+  ArrayByScreenType() = default;
+  ArrayByScreenType(const T &defValue) {
+    std::fill(values_.begin(), values_.end(), defValue);
+  }
 
-    ~ArrayByScreenType() = default;
+  ~ArrayByScreenType() = default;
 
-    const T& operator [](ScreenSizeType idx) const
-    {
-        return values_[static_cast<size_t>(idx)];
-    }
+  const T &operator[](ScreenSizeType idx) const {
+    return values_[static_cast<size_t>(idx)];
+  }
 
-    T& operator [](ScreenSizeType idx)
-    {
-        return values_[static_cast<size_t>(idx)];
-    }
+  T &operator[](ScreenSizeType idx) {
+    return values_[static_cast<size_t>(idx)];
+  }
 
-    const T& GetCurrentValue() const
-    {
-        auto idx = ScreenSystemManager::GetInstance().GetCurrentSize();
-        return values_[static_cast<size_t>(idx)];
-    }
+  const T &GetCurrentValue() const {
+    auto idx = ScreenSystemManager::GetInstance().GetCurrentSize();
+    return values_[static_cast<size_t>(idx)];
+  }
 
-    T& GetCurrentValue()
-    {
-        auto idx = ScreenSystemManager::GetInstance().GetCurrentSize();
-        return values_[static_cast<size_t>(idx)];
-    }
+  T &GetCurrentValue() {
+    auto idx = ScreenSystemManager::GetInstance().GetCurrentSize();
+    return values_[static_cast<size_t>(idx)];
+  }
+
 private:
-    std::array<T, SCREEN_SIZE_COUNT> values_;
+  std::array<T, SCREEN_SIZE_COUNT> values_;
 };
 } // namespace OHOS::Ace
 

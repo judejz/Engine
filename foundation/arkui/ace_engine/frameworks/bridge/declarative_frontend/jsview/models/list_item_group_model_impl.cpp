@@ -22,53 +22,54 @@
 
 namespace OHOS::Ace::Framework {
 
-void ListItemGroupModelImpl::Create(V2::ListItemGroupStyle listItemGroupStyle)
-{
-    auto listItemGroupComponent = AceType::MakeRefPtr<V2::ListItemGroupComponent>();
-    ViewStackProcessor::GetInstance()->Push(listItemGroupComponent);
+void ListItemGroupModelImpl::Create(V2::ListItemGroupStyle listItemGroupStyle) {
+  auto listItemGroupComponent =
+      AceType::MakeRefPtr<V2::ListItemGroupComponent>();
+  ViewStackProcessor::GetInstance()->Push(listItemGroupComponent);
 }
 
-void ListItemGroupModelImpl::SetSpace(const Dimension& space)
-{
-    JSViewSetProperty(&V2::ListItemGroupComponent::SetSpace, space);
+void ListItemGroupModelImpl::SetSpace(const Dimension &space) {
+  JSViewSetProperty(&V2::ListItemGroupComponent::SetSpace, space);
 }
 
-void ListItemGroupModelImpl::SetDivider(const V2::ItemDivider& divider)
-{
-    auto dividerPtr = std::make_unique<V2::ItemDivider>(divider);
-    JSViewSetProperty(&V2::ListItemGroupComponent::SetItemDivider, std::move(dividerPtr));
+void ListItemGroupModelImpl::SetDivider(const V2::ItemDivider &divider) {
+  auto dividerPtr = std::make_unique<V2::ItemDivider>(divider);
+  JSViewSetProperty(&V2::ListItemGroupComponent::SetItemDivider,
+                    std::move(dividerPtr));
 }
 
-void ListItemGroupModelImpl::SetHeader(std::function<void()>&& header)
-{
-    auto listItemGroup =
-        AceType::DynamicCast<V2::ListItemGroupComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (!listItemGroup) {
-        LOGW("Failed to get '%{public}s' in view stack", AceType::TypeName<V2::ListItemGroupComponent>());
-        return;
-    }
-    if (header) {
-        ScopedViewStackProcessor builderViewStackProcessor;
-        header();
-        RefPtr<Component> customComponent = ViewStackProcessor::GetInstance()->Finish();
-        listItemGroup->SetHeaderComponent(customComponent);
-    }
+void ListItemGroupModelImpl::SetHeader(std::function<void()> &&header) {
+  auto listItemGroup = AceType::DynamicCast<V2::ListItemGroupComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (!listItemGroup) {
+    LOGW("Failed to get '%{public}s' in view stack",
+         AceType::TypeName<V2::ListItemGroupComponent>());
+    return;
+  }
+  if (header) {
+    ScopedViewStackProcessor builderViewStackProcessor;
+    header();
+    RefPtr<Component> customComponent =
+        ViewStackProcessor::GetInstance()->Finish();
+    listItemGroup->SetHeaderComponent(customComponent);
+  }
 }
 
-void ListItemGroupModelImpl::SetFooter(std::function<void()>&& footer)
-{
-    auto listItemGroup =
-        AceType::DynamicCast<V2::ListItemGroupComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (!listItemGroup) {
-        LOGW("Failed to get '%{public}s' in view stack", AceType::TypeName<V2::ListItemGroupComponent>());
-        return;
-    }
-    if (footer) {
-        ScopedViewStackProcessor builderViewStackProcessor;
-        footer();
-        RefPtr<Component> customComponent = ViewStackProcessor::GetInstance()->Finish();
-        listItemGroup->SetFooterComponent(customComponent);
-    }
+void ListItemGroupModelImpl::SetFooter(std::function<void()> &&footer) {
+  auto listItemGroup = AceType::DynamicCast<V2::ListItemGroupComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (!listItemGroup) {
+    LOGW("Failed to get '%{public}s' in view stack",
+         AceType::TypeName<V2::ListItemGroupComponent>());
+    return;
+  }
+  if (footer) {
+    ScopedViewStackProcessor builderViewStackProcessor;
+    footer();
+    RefPtr<Component> customComponent =
+        ViewStackProcessor::GetInstance()->Finish();
+    listItemGroup->SetFooterComponent(customComponent);
+  }
 }
 
 } // namespace OHOS::Ace::Framework

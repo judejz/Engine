@@ -21,17 +21,19 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT FlexComponentV2 : public FlexComponent {
-    DECLARE_ACE_TYPE(FlexComponentV2, FlexComponent);
+  DECLARE_ACE_TYPE(FlexComponentV2, FlexComponent);
 
 public:
-    FlexComponentV2(FlexDirection direction, FlexAlign mainAxisAlign, FlexAlign crossAxisAlign,
-        const std::list<RefPtr<Component>>& children)
-        : FlexComponent(direction, mainAxisAlign, crossAxisAlign, children)
-    {}
-    ~FlexComponentV2() override = default;
-    static void ChangeShrinkValueInFlexComponent(const RefPtr<Component>& component);
-    static RefPtr<Component> AddFlexItemComponent(const RefPtr<Component>& component);
-    void OnChildAppended(const RefPtr<Component>& child) override;
+  FlexComponentV2(FlexDirection direction, FlexAlign mainAxisAlign,
+                  FlexAlign crossAxisAlign,
+                  const std::list<RefPtr<Component>> &children)
+      : FlexComponent(direction, mainAxisAlign, crossAxisAlign, children) {}
+  ~FlexComponentV2() override = default;
+  static void
+  ChangeShrinkValueInFlexComponent(const RefPtr<Component> &component);
+  static RefPtr<Component>
+  AddFlexItemComponent(const RefPtr<Component> &component);
+  void OnChildAppended(const RefPtr<Component> &child) override;
 };
 
 } // namespace OHOS::Ace

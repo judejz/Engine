@@ -31,114 +31,109 @@ constexpr int32_t MODE_LOOP = 1;
 constexpr int32_t MODE_EXIT = 2;
 
 class RenderLoadingProgress : public RenderNode {
-    DECLARE_ACE_TYPE(RenderLoadingProgress, RenderNode);
+  DECLARE_ACE_TYPE(RenderLoadingProgress, RenderNode);
 
 public:
-    RenderLoadingProgress();
-    ~RenderLoadingProgress() override = default;
+  RenderLoadingProgress();
+  ~RenderLoadingProgress() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
-    void SetDiameter(const Dimension& diameter)
-    {
-        // Refresh will set new diameter when window size changed.
-        if (!NearEqual(NormalizeToPx(diameter), diameter_)) {
-            diameterDimension_ = diameter;
-            if (ringController_) {
-                ringController_->Stop();
-                ringController_->ClearStopListeners();
-                ringController_ = nullptr;
-            }
-            if (cometController_) {
-                cometController_->Stop();
-                cometController_->ClearStopListeners();
-                cometController_ = nullptr;
-            }
-            usedScale_ = 0.0;
-            SetNeedLayout(true);
-        }
+  void SetDiameter(const Dimension &diameter) {
+    // Refresh will set new diameter when window size changed.
+    if (!NearEqual(NormalizeToPx(diameter), diameter_)) {
+      diameterDimension_ = diameter;
+      if (ringController_) {
+        ringController_->Stop();
+        ringController_->ClearStopListeners();
+        ringController_ = nullptr;
+      }
+      if (cometController_) {
+        cometController_->Stop();
+        cometController_->ClearStopListeners();
+        cometController_ = nullptr;
+      }
+      usedScale_ = 0.0;
+      SetNeedLayout(true);
     }
+  }
 
-    int32_t GetLoadingMode() const
-    {
-        return loadingMode_;
-    }
+  int32_t GetLoadingMode() const { return loadingMode_; }
 
-    Color GetProgressColor() const
-    {
-        return progressColor_;
-    }
+  Color GetProgressColor() const { return progressColor_; }
 
-    void SetLoadingMode(int32_t mode);
+  void SetLoadingMode(int32_t mode);
 
-    void SetDragRange(double minDistance, double maxDistance);
+  void SetDragRange(double minDistance, double maxDistance);
 
-    void SetDragDistance(double distance);
+  void SetDragDistance(double distance);
 
-    void PerformLayout() override;
+  void PerformLayout() override;
 
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
 protected:
-    void CalculateCirclePosition();
-    void OnVisibleChanged() override;
-    void OnHiddenChanged(bool hidden) override;
-    void AnimationChanged();
+  void CalculateCirclePosition();
+  void OnVisibleChanged() override;
+  void OnHiddenChanged(bool hidden) override;
+  void AnimationChanged();
 
-    void UpdateLoadingSize(double diameter);
-    void CalculateValue(int32_t start, int32_t end, double percent = 1.0);
-    void UpdateRingAnimation();
-    void UpdateCometAnimation();
-    void DoCometTailAnimation();
-    void DoCometLoopAnimation();
-    void UpdateCometParams();
-    float GetCometScaleByDegree(double degree);
-    float GetCometAlphaByDegree(double degree);
+  void UpdateLoadingSize(double diameter);
+  void CalculateValue(int32_t start, int32_t end, double percent = 1.0);
+  void UpdateRingAnimation();
+  void UpdateCometAnimation();
+  void DoCometTailAnimation();
+  void DoCometLoopAnimation();
+  void UpdateCometParams();
+  float GetCometScaleByDegree(double degree);
+  float GetCometAlphaByDegree(double degree);
 
-    Offset center_;
-    double diameter_ = 0.0;
-    Dimension diameterDimension_;
-    Dimension ringRadiusDimension_;
-    Dimension orbitRadiusDimension_;
-    RefPtr<Animator> ringController_;
-    RefPtr<Animator> cometController_;
+  Offset center_;
+  double diameter_ = 0.0;
+  Dimension diameterDimension_;
+  Dimension ringRadiusDimension_;
+  Dimension orbitRadiusDimension_;
+  RefPtr<Animator> ringController_;
+  RefPtr<Animator> cometController_;
 
-    // Prop for refresh.
-    int32_t loadingMode_ = MODE_LOOP;
-    double minDistance_ = 0.0;
-    double maxDistance_ = 0.0;
-    double curDistance_ = 0.0;
-    double dragScale_ = 1.0; // Scale effect for ring
-    double dragAlpha_ = 1.0; // Alpha effect for ring and comet
-    double exitScale_ = 1.0; // Scale effect for ring and comet when exit from refresh.
-    double exitAlpha_ = 1.0; // Alpha effect for ring and comet when exit from refresh.
+  // Prop for refresh.
+  int32_t loadingMode_ = MODE_LOOP;
+  double minDistance_ = 0.0;
+  double maxDistance_ = 0.0;
+  double curDistance_ = 0.0;
+  double dragScale_ = 1.0; // Scale effect for ring
+  double dragAlpha_ = 1.0; // Alpha effect for ring and comet
+  double exitScale_ =
+      1.0; // Scale effect for ring and comet when exit from refresh.
+  double exitAlpha_ =
+      1.0; // Alpha effect for ring and comet when exit from refresh.
 
-    double scale_ = 0.0;
-    double usedScale_ = 0.0;
-    double moveRatio_ = MOVE_RATIO;
-    double ringWidth_ = 0.0;
-    double ringRadius_ = 0.0;
-    Offset ringOffset_;
-    struct CometParam {
-        uint8_t alpha = UINT8_MAX;
-        double scale = 1.0;
-        double angular = 0.0;
-    };
-    std::vector<CometParam> cometParams_;
-    double orbitRadius_ = 0.0;
-    double cometRadius_ = 0.0;
-    uint8_t cometAlpha_ = UINT8_MAX;
-    int32_t cometCount_ = COMET_COUNT;
-    double cometCurTail_ = 0.0;
-    double cometTailLen_ = COMET_TAIL_LEN;
-    BaseId::IdType moveStopId_ = 0;
-    BaseId::IdType tailStopId_ = 0;
-    Color progressColor_ = PROGRESS_COLOR; // When Dark: Color(0xffffffff)
+  double scale_ = 0.0;
+  double usedScale_ = 0.0;
+  double moveRatio_ = MOVE_RATIO;
+  double ringWidth_ = 0.0;
+  double ringRadius_ = 0.0;
+  Offset ringOffset_;
+  struct CometParam {
+    uint8_t alpha = UINT8_MAX;
+    double scale = 1.0;
+    double angular = 0.0;
+  };
+  std::vector<CometParam> cometParams_;
+  double orbitRadius_ = 0.0;
+  double cometRadius_ = 0.0;
+  uint8_t cometAlpha_ = UINT8_MAX;
+  int32_t cometCount_ = COMET_COUNT;
+  double cometCurTail_ = 0.0;
+  double cometTailLen_ = COMET_TAIL_LEN;
+  BaseId::IdType moveStopId_ = 0;
+  BaseId::IdType tailStopId_ = 0;
+  Color progressColor_ = PROGRESS_COLOR; // When Dark: Color(0xffffffff)
 
-    // Use when Dark/night Mode.
-    double ringBgWidth_ = 0.0;
-    double ringBlurRadius_ = 0.0;
-    double ringBgBlurRadius_ = 0.0;
+  // Use when Dark/night Mode.
+  double ringBgWidth_ = 0.0;
+  double ringBlurRadius_ = 0.0;
+  double ringBgBlurRadius_ = 0.0;
 };
 
 } // namespace OHOS::Ace

@@ -16,16 +16,15 @@
 #include "rosen_render_dialog.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderDialog::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderDialog::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderDialog>();
+    return AceType::MakeRefPtr<RosenRenderDialog>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

@@ -24,11 +24,13 @@
 
 namespace OHOS::Ace {
 
-void CapabilityRegistry::Register()
-{
-    ClipboardProxy::GetInstance()->SetDelegate(std::make_unique<ClipboardProxyImpl>());
-    StorageProxy::GetInstance()->SetDelegate(std::make_unique<StorageProxyImpl>());
-    EnvironmentProxy::GetInstance()->SetDelegate(std::make_unique<EnvironmentProxyImpl>());
+void CapabilityRegistry::Register() {
+  ClipboardProxy::GetInstance()->SetDelegate(
+      std::make_unique<ClipboardProxyImpl>());
+  StorageProxy::GetInstance()->SetDelegate(
+      std::make_unique<StorageProxyImpl>());
+  EnvironmentProxy::GetInstance()->SetDelegate(
+      std::make_unique<EnvironmentProxyImpl>());
 }
 
 } // namespace OHOS::Ace

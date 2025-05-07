@@ -16,10 +16,10 @@
 #ifndef ROSEN_TEXT_ADAPTER_TXT_TEXT_LINE_BASE_H
 #define ROSEN_TEXT_ADAPTER_TXT_TEXT_LINE_BASE_H
 
-#include "rosen_text/text_line_base.h"
-#include "txt/text_line_base.h"
 #include "draw/canvas.h" // Drawing
+#include "rosen_text/text_line_base.h"
 #include "rosen_text/typography.h"
+#include "txt/text_line_base.h"
 #include <memory>
 #include <utility>
 
@@ -28,14 +28,14 @@ namespace Rosen {
 namespace AdapterTxt {
 class TextLineBaseImpl : public ::OHOS::Rosen::TextLineBase {
 public:
-    explicit TextLineBaseImpl(std::unique_ptr<SPText::TextLineBase> textlinebase);
-    size_t GetGlyphCount() const override;
-    std::vector<std::unique_ptr<Run>> GetGlyphRuns() const override;
-    Boundary GetTextRange() const override;
-    void Paint(Drawing::Canvas *canvas, double x, double y) override;
+  explicit TextLineBaseImpl(std::unique_ptr<SPText::TextLineBase> textlinebase);
+  size_t GetGlyphCount() const override;
+  std::vector<std::unique_ptr<Run>> GetGlyphRuns() const override;
+  Boundary GetTextRange() const override;
+  void Paint(Drawing::Canvas *canvas, double x, double y) override;
 
 private:
-    std::unique_ptr<SPText::TextLineBase> textlinebase_ = nullptr;
+  std::unique_ptr<SPText::TextLineBase> textlinebase_ = nullptr;
 };
 } // namespace AdapterTxt
 } // namespace Rosen

@@ -21,16 +21,18 @@ namespace OHOS::Ace::NG {
 
 class SearchGestureEventHub : public GestureEventHub {
 public:
-    explicit SearchGestureEventHub(const WeakPtr<EventHub>& eventHub): GestureEventHub(eventHub)
-    {
-        parallelCombineClick = true;
-    }
-    ~SearchGestureEventHub() override = default;
+  explicit SearchGestureEventHub(const WeakPtr<EventHub> &eventHub)
+      : GestureEventHub(eventHub) {
+    parallelCombineClick = true;
+  }
+  ~SearchGestureEventHub() override = default;
 
-    RefPtr<NGGestureRecognizer> PackInnerRecognizer(
-    const Offset& offset, std::list<RefPtr<NGGestureRecognizer>>& innerRecognizers, int32_t touchId,
-    const RefPtr<TargetComponent>& targetComponent) override;
+  RefPtr<NGGestureRecognizer>
+  PackInnerRecognizer(const Offset &offset,
+                      std::list<RefPtr<NGGestureRecognizer>> &innerRecognizers,
+                      int32_t touchId,
+                      const RefPtr<TargetComponent> &targetComponent) override;
 };
-}
+} // namespace OHOS::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SEARCH_SEARCH_GESTURE_EVENT_HUB_H

@@ -26,20 +26,20 @@ namespace OHOS::Rosen {
 namespace Drawing {
 class JsSamplingOptions final {
 public:
-    explicit JsSamplingOptions(std::shared_ptr<SamplingOptions> SamplingOptions)
-        : m_samplingOptions(SamplingOptions) {}
-    ~JsSamplingOptions();
+  explicit JsSamplingOptions(std::shared_ptr<SamplingOptions> SamplingOptions)
+      : m_samplingOptions(SamplingOptions) {}
+  ~JsSamplingOptions();
 
-    static napi_value Init(napi_env env, napi_value exportObj);
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void* nativeObject, void* finalize);
+  static napi_value Init(napi_env env, napi_value exportObj);
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *nativeObject, void *finalize);
 
-    std::shared_ptr<SamplingOptions> GetSamplingOptions();
+  std::shared_ptr<SamplingOptions> GetSamplingOptions();
 
 private:
-    static thread_local napi_ref constructor_;
+  static thread_local napi_ref constructor_;
 
-    std::shared_ptr<SamplingOptions> m_samplingOptions = nullptr;
+  std::shared_ptr<SamplingOptions> m_samplingOptions = nullptr;
 };
 } // namespace Drawing
 } // namespace OHOS::Rosen

@@ -25,26 +25,26 @@ namespace OHOS::Ace::Framework {
 
 class JSAbilityComponentController : public Referenced {
 public:
-    JSAbilityComponentController() : controller_(AceType::MakeRefPtr<AbilityComponentController>()) {}
-    ~JSAbilityComponentController() override = default;
+  JSAbilityComponentController()
+      : controller_(AceType::MakeRefPtr<AbilityComponentController>()) {}
+  ~JSAbilityComponentController() override = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void Constructor(const JSCallbackInfo& args);
-    static void Destructor(JSAbilityComponentController* controller);
+  static void JSBind(BindingTarget globalObj);
+  static void Constructor(const JSCallbackInfo &args);
+  static void Destructor(JSAbilityComponentController *controller);
 
-    void StartAbility(const JSCallbackInfo& args);
-    void PerformBackPress(const JSCallbackInfo& args);
-    void GetStackCount(const JSCallbackInfo& args);
+  void StartAbility(const JSCallbackInfo &args);
+  void PerformBackPress(const JSCallbackInfo &args);
+  void GetStackCount(const JSCallbackInfo &args);
 
-    const RefPtr<AbilityComponentController>& GetController() const
-    {
-        return controller_;
-    }
+  const RefPtr<AbilityComponentController> &GetController() const {
+    return controller_;
+  }
 
 private:
-    RefPtr<AbilityComponentController> controller_;
+  RefPtr<AbilityComponentController> controller_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(JSAbilityComponentController);
+  ACE_DISALLOW_COPY_AND_MOVE(JSAbilityComponentController);
 };
 
 } // namespace OHOS::Ace::Framework

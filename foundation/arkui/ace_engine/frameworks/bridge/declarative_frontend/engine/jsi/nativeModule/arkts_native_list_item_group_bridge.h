@@ -21,12 +21,18 @@
 namespace OHOS::Ace::NG {
 class ListItemGroupBridge {
 public:
-    static ArkUINativeModuleValue SetDivider(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetDivider(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetChildrenMainSize(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetChildrenMainSize(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetListItemGroupInitialize(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetListItemGroupInitialize(ArkUIRuntimeCallInfo* runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetDivider(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetDivider(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetChildrenMainSize(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetChildrenMainSize(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetListItemGroupInitialize(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetListItemGroupInitialize(ArkUIRuntimeCallInfo *runtimeCallInfo);
 };
 } // namespace OHOS::Ace::NG
 

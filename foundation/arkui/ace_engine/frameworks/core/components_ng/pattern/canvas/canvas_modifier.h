@@ -26,45 +26,39 @@
 namespace OHOS::Ace::NG {
 struct CanvasModifierDump;
 class CanvasModifier : public ContentModifier {
-    DECLARE_ACE_TYPE(CanvasModifier, ContentModifier)
+  DECLARE_ACE_TYPE(CanvasModifier, ContentModifier)
 
 public:
-    CanvasModifier();
-    ~CanvasModifier() override = default;
-    void onDraw(DrawingContext& drawingContext) override;
-    std::string GetDumpInfo();
-    
-    void SetRenderContext(const WeakPtr<RenderContext>& renderContext)
-    {
-        renderContext_ = renderContext;
-    }
+  CanvasModifier();
+  ~CanvasModifier() override = default;
+  void onDraw(DrawingContext &drawingContext) override;
+  std::string GetDumpInfo();
 
-    void SetNeedResetSurface()
-    {
-        needResetSurface_ = true;
-    }
+  void SetRenderContext(const WeakPtr<RenderContext> &renderContext) {
+    renderContext_ = renderContext;
+  }
 
-    void MarkModifierDirty()
-    {
-        CHECK_NULL_VOID(needRender_);
-        needRender_->Set(!needRender_->Get());
-    }
+  void SetNeedResetSurface() { needResetSurface_ = true; }
 
-    void UpdateCanvas(std::shared_ptr<RSRecordingCanvas> rsRecordingCanvas)
-    {
-        rsRecordingCanvas_ = rsRecordingCanvas;
-    }
+  void MarkModifierDirty() {
+    CHECK_NULL_VOID(needRender_);
+    needRender_->Set(!needRender_->Get());
+  }
+
+  void UpdateCanvas(std::shared_ptr<RSRecordingCanvas> rsRecordingCanvas) {
+    rsRecordingCanvas_ = rsRecordingCanvas;
+  }
 
 private:
-    void ResetSurface();
-    bool needResetSurface_ = false;
-    WeakPtr<RenderContext> renderContext_;
-    RefPtr<PropertyBool> needRender_;
-    std::shared_ptr<RSRecordingCanvas> rsRecordingCanvas_;
-    SizeT<int32_t> recordingCanvasDrawSize_ = { 0.0f, 0.0f };
-    SizeT<int32_t> drawCmdSize_ = { 0.0f, 0.0f };
-    std::vector<CanvasModifierDump> dumpInfos_;
-    ACE_DISALLOW_COPY_AND_MOVE(CanvasModifier);
+  void ResetSurface();
+  bool needResetSurface_ = false;
+  WeakPtr<RenderContext> renderContext_;
+  RefPtr<PropertyBool> needRender_;
+  std::shared_ptr<RSRecordingCanvas> rsRecordingCanvas_;
+  SizeT<int32_t> recordingCanvasDrawSize_ = {0.0f, 0.0f};
+  SizeT<int32_t> drawCmdSize_ = {0.0f, 0.0f};
+  std::vector<CanvasModifierDump> dumpInfos_;
+  ACE_DISALLOW_COPY_AND_MOVE(CanvasModifier);
 };
 } // namespace OHOS::Ace::NG
 

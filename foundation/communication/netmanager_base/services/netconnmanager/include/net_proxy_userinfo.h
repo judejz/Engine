@@ -29,31 +29,32 @@ namespace OHOS {
 namespace NetManagerStandard {
 class DataBaseRdbOpenCallBack : public NativeRdb::RdbOpenCallback {
 public:
-    int32_t OnCreate(NativeRdb::RdbStore &rdbStore) override;
+  int32_t OnCreate(NativeRdb::RdbStore &rdbStore) override;
 
-    int32_t OnOpen(NativeRdb::RdbStore &rdbStore) override;
+  int32_t OnOpen(NativeRdb::RdbStore &rdbStore) override;
 
-    int32_t OnUpgrade(NativeRdb::RdbStore &rdbStore, int32_t currentVersion, int32_t targetVersion) override;
+  int32_t OnUpgrade(NativeRdb::RdbStore &rdbStore, int32_t currentVersion,
+                    int32_t targetVersion) override;
 };
 
 class NetProxyUserinfo {
 public:
-    ~NetProxyUserinfo() = default;
+  ~NetProxyUserinfo() = default;
 
-    NetProxyUserinfo();
+  NetProxyUserinfo();
 
-    void SaveHttpProxyHostPass(const HttpProxy &httpProxy);
+  void SaveHttpProxyHostPass(const HttpProxy &httpProxy);
 
-    void GetHttpProxyHostPass(HttpProxy &httpProxy);
+  void GetHttpProxyHostPass(HttpProxy &httpProxy);
 
-    static NetProxyUserinfo &GetInstance();
+  static NetProxyUserinfo &GetInstance();
 
-    NetProxyUserinfo(const NetProxyUserinfo &other) = default;
+  NetProxyUserinfo(const NetProxyUserinfo &other) = default;
 
 private:
-    NetProxyUserinfo &operator=(const NetProxyUserinfo &) = delete;
+  NetProxyUserinfo &operator=(const NetProxyUserinfo &) = delete;
 
-    std::shared_ptr<NativeRdb::RdbStore> rdbStore_;
+  std::shared_ptr<NativeRdb::RdbStore> rdbStore_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

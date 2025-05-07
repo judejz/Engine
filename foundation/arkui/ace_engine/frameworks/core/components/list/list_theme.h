@@ -27,105 +27,85 @@ namespace OHOS::Ace {
  * using ListTheme::Builder.
  */
 class ListTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(ListTheme, Theme);
+  DECLARE_ACE_TYPE(ListTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<ListTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<ListTheme> theme = AceType::Claim(new ListTheme());
-            if (!themeConstants) {
-                return theme;
-            }
-            ParsePattern(themeConstants, theme);
-            return theme;
-        }
-
-        void ParsePattern(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<ListTheme>& theme) const
-        {
-            RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_LIST);
-            if (!pattern) {
-                LOGW("find pattern of list fail");
-                return;
-            }
-            theme->gradientWidth_ = pattern->GetAttr<Dimension>("gradient_width", 0.0_vp);
-            theme->backgroundColor_ = pattern->GetAttr<Color>("background_color", Color(0x00FFFFFF));
-            theme->scrollDistance_ = pattern->GetAttr<double>("scroll_distance", 50.0f);
-            theme->dividerColor_ = pattern->GetAttr<Color>("divider_color", Color(0x08000000));
-            theme->chainMinSpace_ = pattern->GetAttr<Dimension>("chain_min_space", 15.0_vp);
-            theme->chainMaxSpace_ = pattern->GetAttr<Dimension>("chain_max_space", 40.0_vp);
-            theme->chainConductivity_ = pattern->GetAttr<double>("chain_conductivity", 0.7f);
-            theme->chainIntensity_ = pattern->GetAttr<double>("chain_intensity", 0.3f);
-            theme->chainStiffness_ = pattern->GetAttr<double>("chain_stiffness", 228.0f);
-            theme->chainDamping_ = pattern->GetAttr<double>("chain_damping", 30.0f);
-        }
-    };
-
-    ~ListTheme() override = default;
-
-    const Dimension& GetGradientWidth() const
-    {
-        return gradientWidth_;
+    RefPtr<ListTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<ListTheme> theme = AceType::Claim(new ListTheme());
+      if (!themeConstants) {
+        return theme;
+      }
+      ParsePattern(themeConstants, theme);
+      return theme;
     }
 
-    const Color& GetBackgroundColor() const
-    {
-        return backgroundColor_;
+    void ParsePattern(const RefPtr<ThemeConstants> &themeConstants,
+                      const RefPtr<ListTheme> &theme) const {
+      RefPtr<ThemeStyle> pattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_LIST);
+      if (!pattern) {
+        LOGW("find pattern of list fail");
+        return;
+      }
+      theme->gradientWidth_ =
+          pattern->GetAttr<Dimension>("gradient_width", 0.0_vp);
+      theme->backgroundColor_ =
+          pattern->GetAttr<Color>("background_color", Color(0x00FFFFFF));
+      theme->scrollDistance_ =
+          pattern->GetAttr<double>("scroll_distance", 50.0f);
+      theme->dividerColor_ =
+          pattern->GetAttr<Color>("divider_color", Color(0x08000000));
+      theme->chainMinSpace_ =
+          pattern->GetAttr<Dimension>("chain_min_space", 15.0_vp);
+      theme->chainMaxSpace_ =
+          pattern->GetAttr<Dimension>("chain_max_space", 40.0_vp);
+      theme->chainConductivity_ =
+          pattern->GetAttr<double>("chain_conductivity", 0.7f);
+      theme->chainIntensity_ =
+          pattern->GetAttr<double>("chain_intensity", 0.3f);
+      theme->chainStiffness_ =
+          pattern->GetAttr<double>("chain_stiffness", 228.0f);
+      theme->chainDamping_ = pattern->GetAttr<double>("chain_damping", 30.0f);
     }
+  };
 
-    const Color& GetDividerColor() const
-    {
-        return dividerColor_;
-    }
+  ~ListTheme() override = default;
 
-    double GetScrollDistance() const
-    {
-        return scrollDistance_;
-    }
+  const Dimension &GetGradientWidth() const { return gradientWidth_; }
 
-    Dimension GetChainMinSpace() const
-    {
-        return chainMinSpace_;
-    }
-    Dimension GetChainMaxSpace() const
-    {
-        return chainMaxSpace_;
-    }
-    double GetChainConductivity() const
-    {
-        return chainConductivity_;
-    }
-    double GetChainIntensity() const
-    {
-        return chainIntensity_;
-    }
-    double GetChainStiffness() const
-    {
-        return chainStiffness_;
-    }
-    double GetChainDamping() const
-    {
-        return chainDamping_;
-    }
+  const Color &GetBackgroundColor() const { return backgroundColor_; }
+
+  const Color &GetDividerColor() const { return dividerColor_; }
+
+  double GetScrollDistance() const { return scrollDistance_; }
+
+  Dimension GetChainMinSpace() const { return chainMinSpace_; }
+  Dimension GetChainMaxSpace() const { return chainMaxSpace_; }
+  double GetChainConductivity() const { return chainConductivity_; }
+  double GetChainIntensity() const { return chainIntensity_; }
+  double GetChainStiffness() const { return chainStiffness_; }
+  double GetChainDamping() const { return chainDamping_; }
 
 protected:
-    ListTheme() = default;
+  ListTheme() = default;
 
 private:
-    Dimension gradientWidth_;
-    Color backgroundColor_;
-    Color dividerColor_;
-    double scrollDistance_ = 0.0;
-    Dimension chainMinSpace_;
-    Dimension chainMaxSpace_;
-    double chainConductivity_ = 0.0;
-    double chainIntensity_ = 0.0;
-    double chainStiffness_ = 0.0;
-    double chainDamping_ = 0.0;
+  Dimension gradientWidth_;
+  Color backgroundColor_;
+  Color dividerColor_;
+  double scrollDistance_ = 0.0;
+  Dimension chainMinSpace_;
+  Dimension chainMaxSpace_;
+  double chainConductivity_ = 0.0;
+  double chainIntensity_ = 0.0;
+  double chainStiffness_ = 0.0;
+  double chainDamping_ = 0.0;
 };
 
 } // namespace OHOS::Ace

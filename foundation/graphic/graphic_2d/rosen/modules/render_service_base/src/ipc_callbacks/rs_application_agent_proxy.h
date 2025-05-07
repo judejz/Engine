@@ -25,13 +25,14 @@ namespace OHOS {
 namespace Rosen {
 class RSApplicationAgentProxy : public IRemoteProxy<IApplicationAgent> {
 public:
-    explicit RSApplicationAgentProxy(const sptr<IRemoteObject>& impl);
-    virtual ~RSApplicationAgentProxy() noexcept = default;
+  explicit RSApplicationAgentProxy(const sptr<IRemoteObject> &impl);
+  virtual ~RSApplicationAgentProxy() noexcept = default;
 
-    void OnTransaction(std::shared_ptr<RSTransactionData> transactionData) override;
+  void
+  OnTransaction(std::shared_ptr<RSTransactionData> transactionData) override;
 
 private:
-    static inline BrokerDelegator<RSApplicationAgentProxy> delegator_;
+  static inline BrokerDelegator<RSApplicationAgentProxy> delegator_;
 };
 } // namespace Rosen
 } // namespace OHOS

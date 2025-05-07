@@ -25,173 +25,156 @@
 
 namespace OHOS::Ace::NG {
 namespace {
-RefPtr<SelectOverlayPattern> GetSelectOverlayPattern(int32_t selectOverlayId)
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_RETURN(pipeline, nullptr);
-    auto manager = pipeline->GetSelectOverlayManager();
-    CHECK_NULL_RETURN(manager, nullptr);
-    auto node = manager->GetSelectOverlayNode(selectOverlayId);
-    CHECK_NULL_RETURN(node, nullptr);
-    return node->GetPattern<SelectOverlayPattern>();
+RefPtr<SelectOverlayPattern> GetSelectOverlayPattern(int32_t selectOverlayId) {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_RETURN(pipeline, nullptr);
+  auto manager = pipeline->GetSelectOverlayManager();
+  CHECK_NULL_RETURN(manager, nullptr);
+  auto node = manager->GetSelectOverlayNode(selectOverlayId);
+  CHECK_NULL_RETURN(node, nullptr);
+  return node->GetPattern<SelectOverlayPattern>();
 }
 } // namespace
 
-void SelectOverlayProxy::UpdateFirstSelectHandleInfo(const SelectHandleInfo& info) const
-{
-    auto pattern = GetSelectOverlayPattern(selectOverlayId_);
-    CHECK_NULL_VOID(pattern);
-    pattern->UpdateFirstSelectHandleInfo(info);
+void SelectOverlayProxy::UpdateFirstSelectHandleInfo(
+    const SelectHandleInfo &info) const {
+  auto pattern = GetSelectOverlayPattern(selectOverlayId_);
+  CHECK_NULL_VOID(pattern);
+  pattern->UpdateFirstSelectHandleInfo(info);
 }
 
-void SelectOverlayProxy::UpdateSecondSelectHandleInfo(const SelectHandleInfo& info) const
-{
-    auto pattern = GetSelectOverlayPattern(selectOverlayId_);
-    CHECK_NULL_VOID(pattern);
-    pattern->UpdateSecondSelectHandleInfo(info);
+void SelectOverlayProxy::UpdateSecondSelectHandleInfo(
+    const SelectHandleInfo &info) const {
+  auto pattern = GetSelectOverlayPattern(selectOverlayId_);
+  CHECK_NULL_VOID(pattern);
+  pattern->UpdateSecondSelectHandleInfo(info);
 }
 
 void SelectOverlayProxy::UpdateFirstAndSecondHandleInfo(
-    const SelectHandleInfo& firstInfo, const SelectHandleInfo& secondInfo) const
-{
-    auto pattern = GetSelectOverlayPattern(selectOverlayId_);
-    CHECK_NULL_VOID(pattern);
-    pattern->UpdateFirstAndSecondHandleInfo(firstInfo, secondInfo);
+    const SelectHandleInfo &firstInfo,
+    const SelectHandleInfo &secondInfo) const {
+  auto pattern = GetSelectOverlayPattern(selectOverlayId_);
+  CHECK_NULL_VOID(pattern);
+  pattern->UpdateFirstAndSecondHandleInfo(firstInfo, secondInfo);
 }
 
-void SelectOverlayProxy::UpdateSelectMenuInfo(const SelectMenuInfo& info) const
-{
-    auto pattern = GetSelectOverlayPattern(selectOverlayId_);
-    CHECK_NULL_VOID(pattern);
-    pattern->UpdateSelectMenuInfo(info);
+void SelectOverlayProxy::UpdateSelectMenuInfo(
+    const SelectMenuInfo &info) const {
+  auto pattern = GetSelectOverlayPattern(selectOverlayId_);
+  CHECK_NULL_VOID(pattern);
+  pattern->UpdateSelectMenuInfo(info);
 }
 
-void SelectOverlayProxy::UpdateSelectMenuInfo(std::function<void(SelectMenuInfo& menuInfo)> updateAction) const
-{
-    auto pattern = GetSelectOverlayPattern(selectOverlayId_);
-    CHECK_NULL_VOID(pattern);
-    pattern->UpdateSelectMenuInfo(updateAction);
+void SelectOverlayProxy::UpdateSelectMenuInfo(
+    std::function<void(SelectMenuInfo &menuInfo)> updateAction) const {
+  auto pattern = GetSelectOverlayPattern(selectOverlayId_);
+  CHECK_NULL_VOID(pattern);
+  pattern->UpdateSelectMenuInfo(updateAction);
 }
 
-void SelectOverlayProxy::UpdateShowArea(const RectF& area) const
-{
-    auto pattern = GetSelectOverlayPattern(selectOverlayId_);
-    CHECK_NULL_VOID(pattern);
-    pattern->UpdateShowArea(area);
+void SelectOverlayProxy::UpdateShowArea(const RectF &area) const {
+  auto pattern = GetSelectOverlayPattern(selectOverlayId_);
+  CHECK_NULL_VOID(pattern);
+  pattern->UpdateShowArea(area);
 }
 
-void SelectOverlayProxy::SetSelectRegionVisible(bool isSelectRegionVisible)
-{
-    auto pattern = GetSelectOverlayPattern(selectOverlayId_);
-    CHECK_NULL_VOID(pattern);
-    pattern->SetSelectRegionVisible(isSelectRegionVisible);
+void SelectOverlayProxy::SetSelectRegionVisible(bool isSelectRegionVisible) {
+  auto pattern = GetSelectOverlayPattern(selectOverlayId_);
+  CHECK_NULL_VOID(pattern);
+  pattern->SetSelectRegionVisible(isSelectRegionVisible);
 }
 
-void SelectOverlayProxy::SetHandleReverse(bool reverse)
-{
-    auto pattern = GetSelectOverlayPattern(selectOverlayId_);
-    CHECK_NULL_VOID(pattern);
-    pattern->SetHandleReverse(reverse);
+void SelectOverlayProxy::SetHandleReverse(bool reverse) {
+  auto pattern = GetSelectOverlayPattern(selectOverlayId_);
+  CHECK_NULL_VOID(pattern);
+  pattern->SetHandleReverse(reverse);
 }
 
-bool SelectOverlayProxy::IsClosed() const
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_RETURN(pipeline, true);
-    auto manager = pipeline->GetSelectOverlayManager();
-    CHECK_NULL_RETURN(manager, true);
-    return !manager->HasSelectOverlay(selectOverlayId_);
+bool SelectOverlayProxy::IsClosed() const {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_RETURN(pipeline, true);
+  auto manager = pipeline->GetSelectOverlayManager();
+  CHECK_NULL_RETURN(manager, true);
+  return !manager->HasSelectOverlay(selectOverlayId_);
 }
 
-void SelectOverlayProxy::Close(bool animation) const
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto manager = pipeline->GetSelectOverlayManager();
-    CHECK_NULL_VOID(manager);
-    manager->DestroySelectOverlay(selectOverlayId_, animation);
+void SelectOverlayProxy::Close(bool animation) const {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto manager = pipeline->GetSelectOverlayManager();
+  CHECK_NULL_VOID(manager);
+  manager->DestroySelectOverlay(selectOverlayId_, animation);
 }
 
-void SelectOverlayProxy::SetSelectInfo(const std::string& selectInfo) const
-{
-    auto pattern = GetSelectOverlayPattern(selectOverlayId_);
-    CHECK_NULL_VOID(pattern);
-    pattern->SetSelectInfo(selectInfo);
+void SelectOverlayProxy::SetSelectInfo(const std::string &selectInfo) const {
+  auto pattern = GetSelectOverlayPattern(selectOverlayId_);
+  CHECK_NULL_VOID(pattern);
+  pattern->SetSelectInfo(selectInfo);
 }
 
-void SelectOverlayProxy::ShowOrHiddenMenu(bool isHidden, bool noAnimation)
-{
-    auto pattern = GetSelectOverlayPattern(selectOverlayId_);
-    CHECK_NULL_VOID(pattern);
-    pattern->ShowOrHiddenMenu(isHidden, noAnimation);
+void SelectOverlayProxy::ShowOrHiddenMenu(bool isHidden, bool noAnimation) {
+  auto pattern = GetSelectOverlayPattern(selectOverlayId_);
+  CHECK_NULL_VOID(pattern);
+  pattern->ShowOrHiddenMenu(isHidden, noAnimation);
 }
 
-void SelectOverlayProxy::DisableMenu(bool isDisabled)
-{
-    auto pattern = GetSelectOverlayPattern(selectOverlayId_);
-    CHECK_NULL_VOID(pattern);
-    pattern->DisableMenu(isDisabled);
+void SelectOverlayProxy::DisableMenu(bool isDisabled) {
+  auto pattern = GetSelectOverlayPattern(selectOverlayId_);
+  CHECK_NULL_VOID(pattern);
+  pattern->DisableMenu(isDisabled);
 }
 
-bool SelectOverlayProxy::IsMenuShow()
-{
-    auto pattern = GetSelectOverlayPattern(selectOverlayId_);
-    CHECK_NULL_RETURN(pattern, false);
-    return pattern->IsMenuShow();
+bool SelectOverlayProxy::IsMenuShow() {
+  auto pattern = GetSelectOverlayPattern(selectOverlayId_);
+  CHECK_NULL_RETURN(pattern, false);
+  return pattern->IsMenuShow();
 }
 
-bool SelectOverlayProxy::IsSingleHandleMenuShow()
-{
-    auto pattern = GetSelectOverlayPattern(selectOverlayId_);
-    CHECK_NULL_RETURN(pattern, false);
-    return pattern->IsSingleHandleMenuShow();
+bool SelectOverlayProxy::IsSingleHandleMenuShow() {
+  auto pattern = GetSelectOverlayPattern(selectOverlayId_);
+  CHECK_NULL_RETURN(pattern, false);
+  return pattern->IsSingleHandleMenuShow();
 }
 
-bool SelectOverlayProxy::IsHandleShow()
-{
-    auto pattern = GetSelectOverlayPattern(selectOverlayId_);
-    CHECK_NULL_RETURN(pattern, false);
-    return pattern->IsHandleShow();
+bool SelectOverlayProxy::IsHandleShow() {
+  auto pattern = GetSelectOverlayPattern(selectOverlayId_);
+  CHECK_NULL_RETURN(pattern, false);
+  return pattern->IsHandleShow();
 }
 
-bool SelectOverlayProxy::IsSingleHandle()
-{
-    auto pattern = GetSelectOverlayPattern(selectOverlayId_);
-    CHECK_NULL_RETURN(pattern, false);
-    return pattern->IsSingleHandle();
+bool SelectOverlayProxy::IsSingleHandle() {
+  auto pattern = GetSelectOverlayPattern(selectOverlayId_);
+  CHECK_NULL_RETURN(pattern, false);
+  return pattern->IsSingleHandle();
 }
 
-bool SelectOverlayProxy::IsHandleReverse()
-{
-    auto pattern = GetSelectOverlayPattern(selectOverlayId_);
-    CHECK_NULL_RETURN(pattern, false);
-    auto info = pattern->GetSelectOverlayInfo();
-    return info && info->handleReverse;
+bool SelectOverlayProxy::IsHandleReverse() {
+  auto pattern = GetSelectOverlayPattern(selectOverlayId_);
+  CHECK_NULL_RETURN(pattern, false);
+  auto info = pattern->GetSelectOverlayInfo();
+  return info && info->handleReverse;
 }
 
-SelectOverlayInfo SelectOverlayProxy::GetSelectOverlayMangerInfo()
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_RETURN(pipeline, SelectOverlayInfo());
-    auto manager = pipeline->GetSelectOverlayManager();
-    CHECK_NULL_RETURN(manager, SelectOverlayInfo());
-    return manager->GetSelectOverlayInfo();
+SelectOverlayInfo SelectOverlayProxy::GetSelectOverlayMangerInfo() {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_RETURN(pipeline, SelectOverlayInfo());
+  auto manager = pipeline->GetSelectOverlayManager();
+  CHECK_NULL_RETURN(manager, SelectOverlayInfo());
+  return manager->GetSelectOverlayInfo();
 }
 
-void SelectOverlayProxy::UpdateSelectArea(const RectF& selectArea)
-{
-    auto pattern = GetSelectOverlayPattern(selectOverlayId_);
-    CHECK_NULL_VOID(pattern);
-    pattern->UpdateSelectArea(selectArea);
-    auto host = pattern->GetHost();
-    CHECK_NULL_VOID(host);
-    host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+void SelectOverlayProxy::UpdateSelectArea(const RectF &selectArea) {
+  auto pattern = GetSelectOverlayPattern(selectOverlayId_);
+  CHECK_NULL_VOID(pattern);
+  pattern->UpdateSelectArea(selectArea);
+  auto host = pattern->GetHost();
+  CHECK_NULL_VOID(host);
+  host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
 }
 
-void SelectOverlayProxy::SetIsNewAvoid(bool isNewAvoid)
-{
-    auto pattern = GetSelectOverlayPattern(selectOverlayId_);
-    CHECK_NULL_VOID(pattern);
-    pattern->SetIsNewAvoid(isNewAvoid);
+void SelectOverlayProxy::SetIsNewAvoid(bool isNewAvoid) {
+  auto pattern = GetSelectOverlayPattern(selectOverlayId_);
+  CHECK_NULL_VOID(pattern);
+  pattern->SetIsNewAvoid(isNewAvoid);
 }
 } // namespace OHOS::Ace::NG

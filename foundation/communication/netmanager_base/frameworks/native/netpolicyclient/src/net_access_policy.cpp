@@ -18,80 +18,83 @@
 
 #include <ctime>
 
-#include "parcel.h"
+#include "net_manager_constants.h"
 #include "net_mgr_log_wrapper.h"
 #include "netmanager_base_common_utils.h"
-#include "net_manager_constants.h"
+#include "parcel.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
-int32_t NetworkAccessPolicy::Marshalling(Parcel &parcel, AccessPolicySave& policies, bool flag)
-{
-    if (flag) {
-        if (!parcel.WriteBool(policies.policy.wifiAllow)) {
-            return NETMANAGER_ERR_WRITE_REPLY_FAIL;
-        }
-
-        if (!parcel.WriteBool(policies.policy.cellularAllow)) {
-            return NETMANAGER_ERR_WRITE_REPLY_FAIL;
-        }
-    } else {
-        if (!parcel.WriteUint32(policies.uid_policies.size())) {
-            return NETMANAGER_ERR_WRITE_REPLY_FAIL;
-        }
-
-        for (const auto &policies : policies.uid_policies) {
-            if (!parcel.WriteInt32(policies.first)) {
-                return NETMANAGER_ERR_WRITE_REPLY_FAIL;
-            }
-            if (!parcel.WriteBool(policies.second.wifiAllow)) {
-                return NETMANAGER_ERR_WRITE_REPLY_FAIL;
-            }
-            if (!parcel.WriteBool(policies.second.cellularAllow)) {
-                return NETMANAGER_ERR_WRITE_REPLY_FAIL;
-            }
-        }
+int32_t NetworkAccessPolicy::Marshalling(Parcel &parcel,
+                                         AccessPolicySave &policies,
+                                         bool flag) {
+  if (flag) {
+    if (!parcel.WriteBool(policies.policy.wifiAllow)) {
+      return NETMANAGER_ERR_WRITE_REPLY_FAIL;
     }
 
-    return NETMANAGER_SUCCESS;
+    if (!parcel.WriteBool(policies.policy.cellularAllow)) {
+      return NETMANAGER_ERR_WRITE_REPLY_FAIL;
+    }
+  } else {
+    if (!parcel.WriteUint32(policies.uid_policies.size())) {
+      return NETMANAGER_ERR_WRITE_REPLY_FAIL;
+    }
+
+    for (const auto &policies : policies.uid_policies) {
+      if (!parcel.WriteInt32(policies.first)) {
+        return NETMANAGER_ERR_WRITE_REPLY_FAIL;
+      }
+      if (!parcel.WriteBool(policies.second.wifiAllow)) {
+        return NETMANAGER_ERR_WRITE_REPLY_FAIL;
+      }
+      if (!parcel.WriteBool(policies.second.cellularAllow)) {
+        return NETMANAGER_ERR_WRITE_REPLY_FAIL;
+      }
+    }
+  }
+
+  return NETMANAGER_SUCCESS;
 }
 
-int32_t NetworkAccessPolicy::Unmarshalling(Parcel &parcel, AccessPolicySave& policies, bool flag)
-{
-    if (flag) {
-        NetworkAccessPolicy accessPolicyTmp;
-        if (!parcel.ReadBool(accessPolicyTmp.wifiAllow)) {
-            return NETMANAGER_ERR_WRITE_REPLY_FAIL;
-        }
-
-        if (!parcel.ReadBool(accessPolicyTmp.cellularAllow)) {
-            return NETMANAGER_ERR_WRITE_REPLY_FAIL;
-        }
-        policies.policy = accessPolicyTmp;
-    } else {
-        uint32_t size = 0;
-        if (!parcel.ReadUint32(size)) {
-            return NETMANAGER_ERR_WRITE_REPLY_FAIL;
-        }
-
-        for (uint32_t i = 0; i < size; ++i) {
-            NetworkAccessPolicy tmp_policy;
-            uint32_t uid;
-            if (!parcel.ReadUint32(uid)) {
-                return NETMANAGER_ERR_WRITE_REPLY_FAIL;
-            }
-            if (!parcel.ReadBool(tmp_policy.wifiAllow)) {
-                return NETMANAGER_ERR_WRITE_REPLY_FAIL;
-            }
-
-            if (!parcel.ReadBool(tmp_policy.cellularAllow)) {
-                return NETMANAGER_ERR_WRITE_REPLY_FAIL;
-            }
-            policies.uid_policies.insert(std::pair<int32_t, NetworkAccessPolicy>(uid, tmp_policy));
-        }
+int32_t NetworkAccessPolicy::Unmarshalling(Parcel &parcel,
+                                           AccessPolicySave &policies,
+                                           bool flag) {
+  if (flag) {
+    NetworkAccessPolicy accessPolicyTmp;
+    if (!parcel.ReadBool(accessPolicyTmp.wifiAllow)) {
+      return NETMANAGER_ERR_WRITE_REPLY_FAIL;
     }
 
-    return NETMANAGER_SUCCESS;
+    if (!parcel.ReadBool(accessPolicyTmp.cellularAllow)) {
+      return NETMANAGER_ERR_WRITE_REPLY_FAIL;
+    }
+    policies.policy = accessPolicyTmp;
+  } else {
+    uint32_t size = 0;
+    if (!parcel.ReadUint32(size)) {
+      return NETMANAGER_ERR_WRITE_REPLY_FAIL;
+    }
+
+    for (uint32_t i = 0; i < size; ++i) {
+      NetworkAccessPolicy tmp_policy;
+      uint32_t uid;
+      if (!parcel.ReadUint32(uid)) {
+        return NETMANAGER_ERR_WRITE_REPLY_FAIL;
+      }
+      if (!parcel.ReadBool(tmp_policy.wifiAllow)) {
+        return NETMANAGER_ERR_WRITE_REPLY_FAIL;
+      }
+
+      if (!parcel.ReadBool(tmp_policy.cellularAllow)) {
+        return NETMANAGER_ERR_WRITE_REPLY_FAIL;
+      }
+      policies.uid_policies.insert(
+          std::pair<int32_t, NetworkAccessPolicy>(uid, tmp_policy));
+    }
+  }
+
+  return NETMANAGER_SUCCESS;
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -20,66 +20,54 @@
 #include "core/components/texttimer/texttimer_element.h"
 
 namespace OHOS::Ace {
-TextTimerComponent::TextTimerComponent()
-{
-    if (!declaration_) {
-        declaration_ = AceType::MakeRefPtr<TextTimerDeclaration>();
-        declaration_->Init();
-    }
+TextTimerComponent::TextTimerComponent() {
+  if (!declaration_) {
+    declaration_ = AceType::MakeRefPtr<TextTimerDeclaration>();
+    declaration_->Init();
+  }
 }
 
-RefPtr<RenderNode> TextTimerComponent::CreateRenderNode()
-{
-    return RenderTextTimer::Create();
+RefPtr<RenderNode> TextTimerComponent::CreateRenderNode() {
+  return RenderTextTimer::Create();
 }
 
-RefPtr<Element> TextTimerComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<TextTimerElement>();
+RefPtr<Element> TextTimerComponent::CreateElement() {
+  return AceType::MakeRefPtr<TextTimerElement>();
 }
 
-double TextTimerComponent::GetInputCount() const
-{
-    return declaration_->GetInputCount();
+double TextTimerComponent::GetInputCount() const {
+  return declaration_->GetInputCount();
 }
 
-void TextTimerComponent::SetInputCount(double value)
-{
-    declaration_->SetInputCount(value);
+void TextTimerComponent::SetInputCount(double value) {
+  declaration_->SetInputCount(value);
 }
 
-bool TextTimerComponent::GetIsCountDown() const
-{
-    return declaration_->GetIsCountDown();
+bool TextTimerComponent::GetIsCountDown() const {
+  return declaration_->GetIsCountDown();
 }
 
-void TextTimerComponent::SetIsCountDown(bool isCountDown)
-{
-    declaration_->SetIsCountDown(isCountDown);
+void TextTimerComponent::SetIsCountDown(bool isCountDown) {
+  declaration_->SetIsCountDown(isCountDown);
 }
 
-const std::string& TextTimerComponent::GetFormat() const
-{
-    return declaration_->GetFormat();
+const std::string &TextTimerComponent::GetFormat() const {
+  return declaration_->GetFormat();
 }
 
-void TextTimerComponent::SetFormat(const std::string& value)
-{
-    declaration_->SetFormat(value);
+void TextTimerComponent::SetFormat(const std::string &value) {
+  declaration_->SetFormat(value);
 }
 
-const TextStyle& TextTimerComponent::GetTextStyle() const
-{
-    return declaration_->GetTextStyle();
+const TextStyle &TextTimerComponent::GetTextStyle() const {
+  return declaration_->GetTextStyle();
 }
 
-void TextTimerComponent::SetTextStyle(const TextStyle& style)
-{
-    declaration_->SetTextStyle(style);
+void TextTimerComponent::SetTextStyle(const TextStyle &style) {
+  declaration_->SetTextStyle(style);
 }
 
-RefPtr<TextTimerController> TextTimerComponent::GetTextTimerController() const
-{
-    return declaration_->GetTextTimerController();
+RefPtr<TextTimerController> TextTimerComponent::GetTextTimerController() const {
+  return declaration_->GetTextTimerController();
 }
 } // namespace OHOS::Ace

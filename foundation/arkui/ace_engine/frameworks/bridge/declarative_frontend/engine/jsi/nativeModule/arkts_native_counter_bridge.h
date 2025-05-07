@@ -21,19 +21,31 @@
 namespace OHOS::Ace::NG {
 class CounterBridge : public CommonBridge {
 public:
-    static ArkUINativeModuleValue SetEnableInc(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetEnableInc(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetEnableDec(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetEnableDec(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetCounterHeight(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetCounterHeight(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetCounterWidth(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetCounterWidth(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetCounterBackgroundColor(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetCounterBackgroundColor(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetCounterSize(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetCounterSize(ArkUIRuntimeCallInfo* runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetEnableInc(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetEnableInc(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetEnableDec(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetEnableDec(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetCounterHeight(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetCounterHeight(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetCounterWidth(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetCounterWidth(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetCounterBackgroundColor(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetCounterBackgroundColor(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetCounterSize(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetCounterSize(ArkUIRuntimeCallInfo *runtimeCallInfo);
 };
-}
+} // namespace OHOS::Ace::NG
 
-#endif  // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_ENGINE_JSI_NATIVEMODULE_ARKTS_NATIVE_COUNTER_BRIDGE_H
+#endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_ENGINE_JSI_NATIVEMODULE_ARKTS_NATIVE_COUNTER_BRIDGE_H

@@ -18,134 +18,147 @@
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
 
 namespace OHOS::Ace::NG {
-ArkUINativeModuleValue FormComponentBridge::SetVisibility(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> visibilityArg = runtimeCallInfo->GetCallArgRef(1);
-    auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
-    int32_t visibility = visibilityArg->Int32Value(vm);
-    GetArkUINodeModifiers()->getFormComponentModifier()->setFormVisibility(nativeNode, visibility);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+FormComponentBridge::SetVisibility(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
+  Local<JSValueRef> visibilityArg = runtimeCallInfo->GetCallArgRef(1);
+  auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
+  int32_t visibility = visibilityArg->Int32Value(vm);
+  GetArkUINodeModifiers()->getFormComponentModifier()->setFormVisibility(
+      nativeNode, visibility);
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue FormComponentBridge::ResetVisibility(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getFormComponentModifier()->resetFormVisibility(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+FormComponentBridge::ResetVisibility(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getFormComponentModifier()->resetFormVisibility(
+      nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue FormComponentBridge::AllowUpdate(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> allowUpdateArg = runtimeCallInfo->GetCallArgRef(1);
-    auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
-    bool allowUpdate = allowUpdateArg->ToBoolean(vm)->Value();
-    GetArkUINodeModifiers()->getFormComponentModifier()->allowUpdate(nativeNode, allowUpdate);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+FormComponentBridge::AllowUpdate(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
+  Local<JSValueRef> allowUpdateArg = runtimeCallInfo->GetCallArgRef(1);
+  auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
+  bool allowUpdate = allowUpdateArg->ToBoolean(vm)->Value();
+  GetArkUINodeModifiers()->getFormComponentModifier()->allowUpdate(nativeNode,
+                                                                   allowUpdate);
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue FormComponentBridge::DisallowUpdate(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getFormComponentModifier()->disallowUpdate(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+FormComponentBridge::DisallowUpdate(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getFormComponentModifier()->disallowUpdate(
+      nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue FormComponentBridge::SetDimension(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> dimensionArg = runtimeCallInfo->GetCallArgRef(1);
-    auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
-    if (dimensionArg->IsNull() || dimensionArg->IsUndefined()) {
-        GetArkUINodeModifiers()->getFormComponentModifier()->resetDimension(nativeNode);
-    } else {
-        int32_t dimension = dimensionArg->Int32Value(vm);
-        GetArkUINodeModifiers()->getFormComponentModifier()->setDimension(nativeNode, dimension);
-    }
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+FormComponentBridge::SetDimension(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
+  Local<JSValueRef> dimensionArg = runtimeCallInfo->GetCallArgRef(1);
+  auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
+  if (dimensionArg->IsNull() || dimensionArg->IsUndefined()) {
+    GetArkUINodeModifiers()->getFormComponentModifier()->resetDimension(
+        nativeNode);
+  } else {
+    int32_t dimension = dimensionArg->Int32Value(vm);
+    GetArkUINodeModifiers()->getFormComponentModifier()->setDimension(
+        nativeNode, dimension);
+  }
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue FormComponentBridge::ResetDimension(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getFormComponentModifier()->resetDimension(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+FormComponentBridge::ResetDimension(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getFormComponentModifier()->resetDimension(
+      nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue FormComponentBridge::SetModuleName(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> moduleNameArg = runtimeCallInfo->GetCallArgRef(1);
-    auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
-    if (moduleNameArg->IsNull() || moduleNameArg->IsUndefined()) {
-        GetArkUINodeModifiers()->getFormComponentModifier()->resetModuleName(nativeNode);
-    } else {
-        std::string moduleName = moduleNameArg->ToString(vm)->ToString(vm);
-        GetArkUINodeModifiers()->getFormComponentModifier()->setModuleName(nativeNode, moduleName.c_str());
-    }
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+FormComponentBridge::SetModuleName(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
+  Local<JSValueRef> moduleNameArg = runtimeCallInfo->GetCallArgRef(1);
+  auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
+  if (moduleNameArg->IsNull() || moduleNameArg->IsUndefined()) {
+    GetArkUINodeModifiers()->getFormComponentModifier()->resetModuleName(
+        nativeNode);
+  } else {
+    std::string moduleName = moduleNameArg->ToString(vm)->ToString(vm);
+    GetArkUINodeModifiers()->getFormComponentModifier()->setModuleName(
+        nativeNode, moduleName.c_str());
+  }
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue FormComponentBridge::ResetModuleName(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getFormComponentModifier()->resetModuleName(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+FormComponentBridge::ResetModuleName(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getFormComponentModifier()->resetModuleName(
+      nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue FormComponentBridge::SetSize(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> widthValue = runtimeCallInfo->GetCallArgRef(1);
-    Local<JSValueRef> heightValue = runtimeCallInfo->GetCallArgRef(2);
-    auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
-    CommonBridge::SetSize(runtimeCallInfo);
-    CalcDimension width = 0.0_vp;
-    CalcDimension height = 0.0_vp;
-    bool hasWidth = (!widthValue->IsNull() && !widthValue->IsUndefined() &&
-        ArkTSUtils::ParseJsDimensionVp(vm, widthValue, width));
-    bool hasHeight = (!heightValue->IsNull() && !heightValue->IsUndefined() &&
-        ArkTSUtils::ParseJsDimensionVp(vm, heightValue, height));
-    if (!hasWidth && !hasHeight) {
-        GetArkUINodeModifiers()->getFormComponentModifier()->resetFormSize(nativeNode);
-    } else {
-        GetArkUINodeModifiers()->getFormComponentModifier()->setFormSize(nativeNode,
-            width.Value(), static_cast<int>(width.Unit()), height.Value(), static_cast<int>(height.Unit()));
-    }
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+FormComponentBridge::SetSize(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
+  Local<JSValueRef> widthValue = runtimeCallInfo->GetCallArgRef(1);
+  Local<JSValueRef> heightValue = runtimeCallInfo->GetCallArgRef(2);
+  auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
+  CommonBridge::SetSize(runtimeCallInfo);
+  CalcDimension width = 0.0_vp;
+  CalcDimension height = 0.0_vp;
+  bool hasWidth = (!widthValue->IsNull() && !widthValue->IsUndefined() &&
+                   ArkTSUtils::ParseJsDimensionVp(vm, widthValue, width));
+  bool hasHeight = (!heightValue->IsNull() && !heightValue->IsUndefined() &&
+                    ArkTSUtils::ParseJsDimensionVp(vm, heightValue, height));
+  if (!hasWidth && !hasHeight) {
+    GetArkUINodeModifiers()->getFormComponentModifier()->resetFormSize(
+        nativeNode);
+  } else {
+    GetArkUINodeModifiers()->getFormComponentModifier()->setFormSize(
+        nativeNode, width.Value(), static_cast<int>(width.Unit()),
+        height.Value(), static_cast<int>(height.Unit()));
+  }
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue FormComponentBridge::ResetSize(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
-    CommonBridge::ResetSize(runtimeCallInfo);
-    GetArkUINodeModifiers()->getFormComponentModifier()->resetFormSize(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+FormComponentBridge::ResetSize(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
+  CommonBridge::ResetSize(runtimeCallInfo);
+  GetArkUINodeModifiers()->getFormComponentModifier()->resetFormSize(
+      nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
-}
+} // namespace OHOS::Ace::NG

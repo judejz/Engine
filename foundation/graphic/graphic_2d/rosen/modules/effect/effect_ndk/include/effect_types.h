@@ -36,8 +36,8 @@
  * @since 12
  */
 
-#include <stdint.h>
 #include <stddef.h>
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -66,8 +66,8 @@ typedef struct OH_PixelmapNative OH_PixelmapNative;
  * @version 1.0
  */
 struct OH_Filter_ColorMatrix {
-    /** val mast be 5*4 */
-    float val[20];
+  /** val mast be 5*4 */
+  float val[20];
 };
 
 /**
@@ -77,14 +77,14 @@ struct OH_Filter_ColorMatrix {
  * @version 1.0
  */
 typedef enum {
-    /** success */
-    EFFECT_SUCCESS = 0,
-    /** invalid parameter */
-    EFFECT_BAD_PARAMETER = 401,
-    /** unsupported operations */
-    EFFECT_UNSUPPORTED_OPERATION = 7600201,
-    /** unknown error */
-    EFFECT_UNKNOWN_ERROR = 7600901,
+  /** success */
+  EFFECT_SUCCESS = 0,
+  /** invalid parameter */
+  EFFECT_BAD_PARAMETER = 401,
+  /** unsupported operations */
+  EFFECT_UNSUPPORTED_OPERATION = 7600201,
+  /** unknown error */
+  EFFECT_UNKNOWN_ERROR = 7600901,
 } EffectErrorCode;
 
 #ifdef __cplusplus

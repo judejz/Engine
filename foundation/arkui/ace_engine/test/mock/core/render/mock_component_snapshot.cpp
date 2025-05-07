@@ -16,10 +16,10 @@
 #include "core/components_ng/render/adapter/component_snapshot.h"
 
 namespace OHOS::Ace::NG {
-void ComponentSnapshot::GetNormalCapture(const RefPtr<FrameNode>& frameNode, NormalCallback&& callback)
-{
-    if (callback) {
-        callback(nullptr);
-    }
+void ComponentSnapshot::GetNormalCapture(const RefPtr<FrameNode> &frameNode,
+                                         NormalCallback &&callback) {
+  if (callback) {
+    callback(nullptr);
+  }
 }
 } // namespace OHOS::Ace::NG

@@ -19,129 +19,130 @@
 #include "core/event/ace_event_helper.h"
 
 namespace OHOS::Ace {
-AnimatableDimension& AnimatableDimension::operator=(const Dimension& newDimension)
-{
-    ResetAnimatableDimension();
-    Dimension& dimension = *this;
-    dimension = newDimension;
-    return *this;
+AnimatableDimension &
+AnimatableDimension::operator=(const Dimension &newDimension) {
+  ResetAnimatableDimension();
+  Dimension &dimension = *this;
+  dimension = newDimension;
+  return *this;
 }
 
-AnimatableDimension& AnimatableDimension::operator=(const CalcDimension& newDimension)
-{
-    ResetAnimatableDimension();
-    CalcDimension& dimension = *this;
-    dimension = newDimension;
-    return *this;
+AnimatableDimension &
+AnimatableDimension::operator=(const CalcDimension &newDimension) {
+  ResetAnimatableDimension();
+  CalcDimension &dimension = *this;
+  dimension = newDimension;
+  return *this;
 }
 
-AnimatableDimension& AnimatableDimension::operator=(const AnimatableDimension& newDimension)
-{
-    SetUnit(newDimension.Unit());
-    SetAnimationOption(newDimension.GetAnimationOption());
-    auto pipelineContext = context_.Upgrade();
-    if (!animationCallback_ || !pipelineContext) {
-        if (newDimension.Unit() == DimensionUnit::CALC) {
-            SetCalcValue(newDimension.CalcValue());
-        } else {
-            SetValue(newDimension.Value());
-        }
-        return *this;
-    }
-    AnimationOption explicitAnim = pipelineContext->GetExplicitAnimationOption();
-    if (explicitAnim.IsValid()) {
-        SetAnimationOption(explicitAnim);
-        AnimateTo(newDimension.Value());
-    } else if (animationOption_.IsValid()) {
-        AnimateTo(newDimension.Value());
+AnimatableDimension &
+AnimatableDimension::operator=(const AnimatableDimension &newDimension) {
+  SetUnit(newDimension.Unit());
+  SetAnimationOption(newDimension.GetAnimationOption());
+  auto pipelineContext = context_.Upgrade();
+  if (!animationCallback_ || !pipelineContext) {
+    if (newDimension.Unit() == DimensionUnit::CALC) {
+      SetCalcValue(newDimension.CalcValue());
     } else {
-        ResetController();
-        if (newDimension.Unit() == DimensionUnit::CALC) {
-            SetCalcValue(newDimension.CalcValue());
-        } else {
-            SetValue(newDimension.Value());
-        }
+      SetValue(newDimension.Value());
     }
-    isFirstAssign_ = false;
     return *this;
-}
-
-void AnimatableDimension::AnimateTo(double endValue)
-{
-    if (isFirstAssign_) {
-        isFirstAssign_ = false;
-        SetValue(endValue);
-        return;
-    }
-    if (NearEqual(Value(), endValue) && !evaluator_) {
-        return;
-    }
+  }
+  AnimationOption explicitAnim = pipelineContext->GetExplicitAnimationOption();
+  if (explicitAnim.IsValid()) {
+    SetAnimationOption(explicitAnim);
+    AnimateTo(newDimension.Value());
+  } else if (animationOption_.IsValid()) {
+    AnimateTo(newDimension.Value());
+  } else {
     ResetController();
-    if (!animationController_) {
-        animationController_ = CREATE_ANIMATOR(context_);
+    if (newDimension.Unit() == DimensionUnit::CALC) {
+      SetCalcValue(newDimension.CalcValue());
+    } else {
+      SetValue(newDimension.Value());
     }
-    RefPtr<CurveAnimation<double>> animation =
-        AceType::MakeRefPtr<CurveAnimation<double>>(Value(), endValue, animationOption_.GetCurve());
-    if (evaluator_) {
-        animation->SetEvaluator(evaluator_);
-    }
-    animation->AddListener(std::bind(&AnimatableDimension::OnAnimationCallback, this, std::placeholders::_1));
-
-    animationController_->AddInterpolator(animation);
-    auto onFinishEvent = animationOption_.GetOnFinishEvent();
-    if (onFinishEvent) {
-        animationController_->AddStopListener([onFinishEvent, weakContext = context_] {
-            auto context = weakContext.Upgrade();
-            if (context) {
-                context->PostAsyncEvent(onFinishEvent, "ArkUIAnimatableDimensionFinishEvent");
-            }
-        });
-    }
-    if (stopCallback_) {
-        animationController_->AddStopListener(stopCallback_);
-    }
-    animationController_->SetDuration(animationOption_.GetDuration());
-    animationController_->SetStartDelay(animationOption_.GetDelay());
-    animationController_->SetIteration(animationOption_.GetIteration());
-    animationController_->SetTempo(animationOption_.GetTempo());
-    animationController_->SetAnimationDirection(animationOption_.GetAnimationDirection());
-    animationController_->SetFillMode(FillMode::FORWARDS);
-    animationController_->SetAllowRunningAsynchronously(animationOption_.GetAllowRunningAsynchronously());
-    animationController_->Play();
+  }
+  isFirstAssign_ = false;
+  return *this;
 }
 
-void AnimatableDimension::ResetController()
-{
-    if (animationController_) {
-        if (!animationController_->IsStopped()) {
-            animationController_->Stop();
-        }
-        animationController_->ClearInterpolators();
-        animationController_->ClearAllListeners();
-        animationController_.Reset();
-    }
-}
-
-void AnimatableDimension::OnAnimationCallback(double value)
-{
-    SetValue(value);
-    if (animationCallback_) {
-        animationCallback_();
-    }
-}
-
-void AnimatableDimension::MoveTo(double target)
-{
-    SetValue(target);
+void AnimatableDimension::AnimateTo(double endValue) {
+  if (isFirstAssign_) {
     isFirstAssign_ = false;
+    SetValue(endValue);
+    return;
+  }
+  if (NearEqual(Value(), endValue) && !evaluator_) {
+    return;
+  }
+  ResetController();
+  if (!animationController_) {
+    animationController_ = CREATE_ANIMATOR(context_);
+  }
+  RefPtr<CurveAnimation<double>> animation =
+      AceType::MakeRefPtr<CurveAnimation<double>>(Value(), endValue,
+                                                  animationOption_.GetCurve());
+  if (evaluator_) {
+    animation->SetEvaluator(evaluator_);
+  }
+  animation->AddListener(std::bind(&AnimatableDimension::OnAnimationCallback,
+                                   this, std::placeholders::_1));
+
+  animationController_->AddInterpolator(animation);
+  auto onFinishEvent = animationOption_.GetOnFinishEvent();
+  if (onFinishEvent) {
+    animationController_->AddStopListener(
+        [onFinishEvent, weakContext = context_] {
+          auto context = weakContext.Upgrade();
+          if (context) {
+            context->PostAsyncEvent(onFinishEvent,
+                                    "ArkUIAnimatableDimensionFinishEvent");
+          }
+        });
+  }
+  if (stopCallback_) {
+    animationController_->AddStopListener(stopCallback_);
+  }
+  animationController_->SetDuration(animationOption_.GetDuration());
+  animationController_->SetStartDelay(animationOption_.GetDelay());
+  animationController_->SetIteration(animationOption_.GetIteration());
+  animationController_->SetTempo(animationOption_.GetTempo());
+  animationController_->SetAnimationDirection(
+      animationOption_.GetAnimationDirection());
+  animationController_->SetFillMode(FillMode::FORWARDS);
+  animationController_->SetAllowRunningAsynchronously(
+      animationOption_.GetAllowRunningAsynchronously());
+  animationController_->Play();
 }
 
-void AnimatableDimension::ResetAnimatableDimension()
-{
-    isFirstAssign_ = true;
-    animationOption_ = AnimationOption();
-    animationController_ = nullptr;
-    context_ = nullptr;
-    animationCallback_ = nullptr;
+void AnimatableDimension::ResetController() {
+  if (animationController_) {
+    if (!animationController_->IsStopped()) {
+      animationController_->Stop();
+    }
+    animationController_->ClearInterpolators();
+    animationController_->ClearAllListeners();
+    animationController_.Reset();
+  }
+}
+
+void AnimatableDimension::OnAnimationCallback(double value) {
+  SetValue(value);
+  if (animationCallback_) {
+    animationCallback_();
+  }
+}
+
+void AnimatableDimension::MoveTo(double target) {
+  SetValue(target);
+  isFirstAssign_ = false;
+}
+
+void AnimatableDimension::ResetAnimatableDimension() {
+  isFirstAssign_ = true;
+  animationOption_ = AnimationOption();
+  animationController_ = nullptr;
+  context_ = nullptr;
+  animationCallback_ = nullptr;
 }
 } // namespace OHOS::Ace

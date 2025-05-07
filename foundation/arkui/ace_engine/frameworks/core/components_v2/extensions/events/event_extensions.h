@@ -22,27 +22,23 @@
 namespace OHOS::Ace::V2 {
 
 class EventExtensions : public Extension {
-    DECLARE_ACE_TYPE(EventExtensions, Extension);
+  DECLARE_ACE_TYPE(EventExtensions, Extension);
 
 public:
-    EventExtensions() = default;
-    ~EventExtensions() override = default;
+  EventExtensions() = default;
+  ~EventExtensions() override = default;
 
-    const RefPtr<OnAreaChangeExtension>& GetOnAreaChangeExtension()
-    {
-        if (!onAreaChangeExtension_) {
-            onAreaChangeExtension_ = MakeRefPtr<OnAreaChangeExtension>();
-        }
-        return onAreaChangeExtension_;
+  const RefPtr<OnAreaChangeExtension> &GetOnAreaChangeExtension() {
+    if (!onAreaChangeExtension_) {
+      onAreaChangeExtension_ = MakeRefPtr<OnAreaChangeExtension>();
     }
+    return onAreaChangeExtension_;
+  }
 
-    bool HasOnAreaChangeExtension() const
-    {
-        return onAreaChangeExtension_;
-    }
+  bool HasOnAreaChangeExtension() const { return onAreaChangeExtension_; }
 
 private:
-    RefPtr<OnAreaChangeExtension> onAreaChangeExtension_;
+  RefPtr<OnAreaChangeExtension> onAreaChangeExtension_;
 };
 
 } // namespace OHOS::Ace::V2

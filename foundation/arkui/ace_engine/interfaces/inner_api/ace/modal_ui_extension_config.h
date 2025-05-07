@@ -30,20 +30,22 @@ class WantParams;
 
 namespace OHOS::Ace {
 struct ModalUIExtensionConfig {
-    bool isProhibitBack = false;
-    bool isAsyncModalBinding = false;
-    bool isAllowedBeCovered = false;
-    std::function<void()> doAfterAsyncModalBinding;
-    bool prohibitedRemoveByRouter = false;
+  bool isProhibitBack = false;
+  bool isAsyncModalBinding = false;
+  bool isAllowedBeCovered = false;
+  std::function<void()> doAfterAsyncModalBinding;
+  bool prohibitedRemoveByRouter = false;
 };
 
 struct ModalUIExtensionCallbacks {
-    std::function<void(int32_t)> onRelease;
-    std::function<void(int32_t, const AAFwk::Want&)> onResult;
-    std::function<void(const AAFwk::WantParams&)> onReceive;
-    std::function<void(int32_t, const std::string&, const std::string&)> onError;
-    std::function<void(const std::shared_ptr<ModalUIExtensionProxy>&)> onRemoteReady;
-    std::function<void()> onDestroy;
+  std::function<void(int32_t)> onRelease;
+  std::function<void(int32_t, const AAFwk::Want &)> onResult;
+  std::function<void(const AAFwk::WantParams &)> onReceive;
+  std::function<void(int32_t, const std::string &, const std::string &)>
+      onError;
+  std::function<void(const std::shared_ptr<ModalUIExtensionProxy> &)>
+      onRemoteReady;
+  std::function<void()> onDestroy;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_MODAL_CONFIG_H

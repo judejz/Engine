@@ -31,68 +31,73 @@ const uint32_t OPTION_COUNT_PHONE_LANDSCAPE = 3;
 
 } // namespace
 
-RefPtr<RenderNode> PickerColumnComponent::CreateRenderNode()
-{
-    return RenderPickerColumn::Create();
+RefPtr<RenderNode> PickerColumnComponent::CreateRenderNode() {
+  return RenderPickerColumn::Create();
 }
 
-RefPtr<Element> PickerColumnComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<PickerColumnElement>();
+RefPtr<Element> PickerColumnComponent::CreateElement() {
+  return AceType::MakeRefPtr<PickerColumnElement>();
 }
 
-void PickerColumnComponent::Initialize()
-{
-    if (!theme_) {
-        LOGE("Theme is null.");
-        return;
-    }
+void PickerColumnComponent::Initialize() {
+  if (!theme_) {
+    LOGE("Theme is null.");
+    return;
+  }
 
-    if (GetCurrentIndex() >= GetOptionCount()) {
-        LOGE("current index[%{private}u] is out of range[0~%{private}u).", GetCurrentIndex(), GetOptionCount());
-        return;
-    }
+  if (GetCurrentIndex() >= GetOptionCount()) {
+    LOGE("current index[%{private}u] is out of range[0~%{private}u).",
+         GetCurrentIndex(), GetOptionCount());
+    return;
+  }
 
-    std::list<RefPtr<Component>> showOptions;
-    uint32_t showCount = theme_->GetShowOptionCount();
-    if (SystemProperties::GetDeviceType() == DeviceType::PHONE &&
-        SystemProperties::GetDeviceOrientation() == DeviceOrientation::LANDSCAPE) {
-        showCount = OPTION_COUNT_PHONE_LANDSCAPE;
-    }
-    uint32_t selectedIndex = showCount / 2; // the middle option is selected that is current.
-    for (uint32_t index = 0; index < showCount; index++) {
-        RefPtr<PickerOptionComponent> option = AceType::MakeRefPtr<PickerOptionComponent>();
-        option->SetSelected((index == selectedIndex));
-        // Has selected item and normal item and disappear item which means at lease 5 items
-        // The first and last item is disappear item.
-        option->SetDisappear((SystemProperties::GetDeviceType() != DeviceType::WATCH &&
-                              SystemProperties::GetDeviceType() != DeviceType::UNKNOWN && showCount >= 5 &&
-                              (index == 0 || index == showCount - 1)));
-        option->SetAlignTop(false);
-        option->SetAlignBottom(false);
-        option->SetTheme(theme_->clone());
-        option->SetFixHeight(fixHeight_);
-        option->SetDefaultHeight(defaultHeight_);
-        showOptions.emplace_back(option);
-    }
+  std::list<RefPtr<Component>> showOptions;
+  uint32_t showCount = theme_->GetShowOptionCount();
+  if (SystemProperties::GetDeviceType() == DeviceType::PHONE &&
+      SystemProperties::GetDeviceOrientation() ==
+          DeviceOrientation::LANDSCAPE) {
+    showCount = OPTION_COUNT_PHONE_LANDSCAPE;
+  }
+  uint32_t selectedIndex =
+      showCount / 2; // the middle option is selected that is current.
+  for (uint32_t index = 0; index < showCount; index++) {
+    RefPtr<PickerOptionComponent> option =
+        AceType::MakeRefPtr<PickerOptionComponent>();
+    option->SetSelected((index == selectedIndex));
+    // Has selected item and normal item and disappear item which means at lease
+    // 5 items The first and last item is disappear item.
+    option->SetDisappear(
+        (SystemProperties::GetDeviceType() != DeviceType::WATCH &&
+         SystemProperties::GetDeviceType() != DeviceType::UNKNOWN &&
+         showCount >= 5 && (index == 0 || index == showCount - 1)));
+    option->SetAlignTop(false);
+    option->SetAlignBottom(false);
+    option->SetTheme(theme_->clone());
+    option->SetFixHeight(fixHeight_);
+    option->SetDefaultHeight(defaultHeight_);
+    showOptions.emplace_back(option);
+  }
 
-    RefPtr<ColumnComponent> column = AceType::MakeRefPtr<ColumnComponent>(
-        FlexAlign::CENTER, FlexAlign::CENTER, showOptions);
-    column->SetMainAxisSize(MainAxisSize::MIN);
-    RefPtr<DisplayComponent> display = AceType::MakeRefPtr<DisplayComponent>(column);
-    RefPtr<ClipComponent> columnClip = AceType::MakeRefPtr<ClipComponent>(display);
-    columnClip->SetFollowChild(true);
-    ClearChildren();
-    AppendChild(columnClip);
-    if (!GetHasSplitter()) {
-        return;
-    }
-    RefPtr<TextComponent> splitter = AceType::MakeRefPtr<TextComponent>(":"); // use char ':' to split
-    auto splitterStyle = theme_->GetOptionStyle(true, false);
-    splitterStyle.SetFontWeight(FontWeight::BOLDER);
-    splitter->SetTextStyle(splitterStyle);
-    splitter->SetFocusColor(splitterStyle.GetTextColor());
-    AppendChild(splitter);
+  RefPtr<ColumnComponent> column = AceType::MakeRefPtr<ColumnComponent>(
+      FlexAlign::CENTER, FlexAlign::CENTER, showOptions);
+  column->SetMainAxisSize(MainAxisSize::MIN);
+  RefPtr<DisplayComponent> display =
+      AceType::MakeRefPtr<DisplayComponent>(column);
+  RefPtr<ClipComponent> columnClip =
+      AceType::MakeRefPtr<ClipComponent>(display);
+  columnClip->SetFollowChild(true);
+  ClearChildren();
+  AppendChild(columnClip);
+  if (!GetHasSplitter()) {
+    return;
+  }
+  RefPtr<TextComponent> splitter =
+      AceType::MakeRefPtr<TextComponent>(":"); // use char ':' to split
+  auto splitterStyle = theme_->GetOptionStyle(true, false);
+  splitterStyle.SetFontWeight(FontWeight::BOLDER);
+  splitter->SetTextStyle(splitterStyle);
+  splitter->SetFocusColor(splitterStyle.GetTextColor());
+  AppendChild(splitter);
 }
 
 } // namespace OHOS::Ace

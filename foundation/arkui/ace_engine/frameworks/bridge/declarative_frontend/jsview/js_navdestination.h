@@ -23,28 +23,28 @@ namespace OHOS::Ace::Framework {
 
 class JSNavDestination : public JSContainerBase {
 public:
-    static void Create();
-    static void Create(const JSCallbackInfo& info);
-    static void SetHideTitleBar(bool hide);
-    static void SetTitle(const JSCallbackInfo& info);
-    static void SetBackButtonIcon(const JSCallbackInfo& info);
-    static void SetOnShown(const JSCallbackInfo& info);
-    static void SetOnHidden(const JSCallbackInfo& info);
-    static void SetOnBackPressed(const JSCallbackInfo& info);
-    static void SetOnReady(const JSCallbackInfo& info);
-    static void SetMode(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
-    static void SetMenus(const JSCallbackInfo& info);
-    static void SetBackgroundColor(const JSCallbackInfo& info);
-    static void SetWillAppear(const JSCallbackInfo& info);
-    static void SetWillShow(const JSCallbackInfo& info);
-    static void SetWillHide(const JSCallbackInfo& info);
-    static void SetWillDisAppear(const JSCallbackInfo& info);
-    static void SetIgnoreLayoutSafeArea(const JSCallbackInfo& info);
-    static void SetSystemBarStyle(const JSCallbackInfo& info);
+  static void Create();
+  static void Create(const JSCallbackInfo &info);
+  static void SetHideTitleBar(bool hide);
+  static void SetTitle(const JSCallbackInfo &info);
+  static void SetBackButtonIcon(const JSCallbackInfo &info);
+  static void SetOnShown(const JSCallbackInfo &info);
+  static void SetOnHidden(const JSCallbackInfo &info);
+  static void SetOnBackPressed(const JSCallbackInfo &info);
+  static void SetOnReady(const JSCallbackInfo &info);
+  static void SetMode(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
+  static void SetMenus(const JSCallbackInfo &info);
+  static void SetBackgroundColor(const JSCallbackInfo &info);
+  static void SetWillAppear(const JSCallbackInfo &info);
+  static void SetWillShow(const JSCallbackInfo &info);
+  static void SetWillHide(const JSCallbackInfo &info);
+  static void SetWillDisAppear(const JSCallbackInfo &info);
+  static void SetIgnoreLayoutSafeArea(const JSCallbackInfo &info);
+  static void SetSystemBarStyle(const JSCallbackInfo &info);
 
 private:
-    static void CreateForPartialUpdate(const JSCallbackInfo& info);
+  static void CreateForPartialUpdate(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

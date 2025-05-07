@@ -22,57 +22,51 @@
 
 namespace OHOS::Ace::NG {
 
-using CompleteEvent = std::function<void(const LoadImageSuccessEvent& info)>;
-using ErrorEvent = std::function<void(const LoadImageFailEvent& info)>;
+using CompleteEvent = std::function<void(const LoadImageSuccessEvent &info)>;
+using ErrorEvent = std::function<void(const LoadImageFailEvent &info)>;
 using FinishEvent = std::function<void()>;
 
 class ImageEventHub : public EventHub {
-    DECLARE_ACE_TYPE(ImageEventHub, EventHub)
+  DECLARE_ACE_TYPE(ImageEventHub, EventHub)
 
 public:
-    ImageEventHub() = default;
-    ~ImageEventHub() override = default;
+  ImageEventHub() = default;
+  ~ImageEventHub() override = default;
 
-    void SetOnError(ErrorEvent&& errorEvent)
-    {
-        errorEvent_ = std::move(errorEvent);
-    }
+  void SetOnError(ErrorEvent &&errorEvent) {
+    errorEvent_ = std::move(errorEvent);
+  }
 
-    void FireErrorEvent(const LoadImageFailEvent& info) const
-    {
-        if (errorEvent_) {
-            errorEvent_(info);
-        }
+  void FireErrorEvent(const LoadImageFailEvent &info) const {
+    if (errorEvent_) {
+      errorEvent_(info);
     }
+  }
 
-    void SetOnComplete(CompleteEvent&& completeEvent)
-    {
-        completeEvent_ = std::move(completeEvent);
-    }
+  void SetOnComplete(CompleteEvent &&completeEvent) {
+    completeEvent_ = std::move(completeEvent);
+  }
 
-    void FireCompleteEvent(const LoadImageSuccessEvent& info) const
-    {
-        if (completeEvent_) {
-            completeEvent_(info);
-        }
+  void FireCompleteEvent(const LoadImageSuccessEvent &info) const {
+    if (completeEvent_) {
+      completeEvent_(info);
     }
-    
-    void SetOnFinish(FinishEvent&& finishEvent)
-    {
-        finishEvent_ = std::move(finishEvent);
-    }
+  }
 
-    void FireFinishEvent() const
-    {
-        if (finishEvent_) {
-            finishEvent_();
-        }
+  void SetOnFinish(FinishEvent &&finishEvent) {
+    finishEvent_ = std::move(finishEvent);
+  }
+
+  void FireFinishEvent() const {
+    if (finishEvent_) {
+      finishEvent_();
     }
+  }
 
 private:
-    ErrorEvent errorEvent_;
-    CompleteEvent completeEvent_;
-    FinishEvent finishEvent_;
+  ErrorEvent errorEvent_;
+  CompleteEvent completeEvent_;
+  FinishEvent finishEvent_;
 };
 
 } // namespace OHOS::Ace::NG

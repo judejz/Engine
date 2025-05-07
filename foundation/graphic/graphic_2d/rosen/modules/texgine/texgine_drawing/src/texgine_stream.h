@@ -25,22 +25,23 @@ namespace Rosen {
 namespace TextEngine {
 class TexgineMemoryStream {
 public:
-    TexgineMemoryStream();
+  TexgineMemoryStream();
 
-    explicit TexgineMemoryStream(std::unique_ptr<RSMemoryStream> stream);
+  explicit TexgineMemoryStream(std::unique_ptr<RSMemoryStream> stream);
 
-    /*
-     * @brief Returns SkMemoryStream that user init or set to TexgineMemoryStream
-     */
-    std::unique_ptr<RSMemoryStream> GetStream();
+  /*
+   * @brief Returns SkMemoryStream that user init or set to TexgineMemoryStream
+   */
+  std::unique_ptr<RSMemoryStream> GetStream();
 
-    /*
-     * @brief Returns a stream with a copy of the input data.
-     */
-    static std::unique_ptr<TexgineMemoryStream> MakeCopy(const void *data, size_t length);
+  /*
+   * @brief Returns a stream with a copy of the input data.
+   */
+  static std::unique_ptr<TexgineMemoryStream> MakeCopy(const void *data,
+                                                       size_t length);
 
 private:
-    std::unique_ptr<RSMemoryStream> memoryStream_ = nullptr;
+  std::unique_ptr<RSMemoryStream> memoryStream_ = nullptr;
 };
 } // namespace TextEngine
 } // namespace Rosen

@@ -14,42 +14,38 @@
  */
 #include "core/interfaces/native/node/path_modifier.h"
 
-#include "core/pipeline/base/element_register.h"
+#include "core/components/common/layout/constants.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/shape/path_model_ng.h"
-#include "core/components/common/layout/constants.h"
-
+#include "core/pipeline/base/element_register.h"
 
 namespace OHOS::Ace::NG {
 
-void SetPathCommands(ArkUINodeHandle node, ArkUI_CharPtr commands)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    PathModelNG::SetCommands(frameNode, std::string(commands));
+void SetPathCommands(ArkUINodeHandle node, ArkUI_CharPtr commands) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  PathModelNG::SetCommands(frameNode, std::string(commands));
 }
 
-void ResetPathCommands(ArkUINodeHandle node)
-{
-    std::string outCommands = "";
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    PathModelNG::SetCommands(frameNode, outCommands);
+void ResetPathCommands(ArkUINodeHandle node) {
+  std::string outCommands = "";
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  PathModelNG::SetCommands(frameNode, outCommands);
 }
 
 namespace NodeModifier {
-const ArkUIPathModifier* GetPathModifier()
-{
-    static const ArkUIPathModifier modifier = {SetPathCommands, ResetPathCommands};
+const ArkUIPathModifier *GetPathModifier() {
+  static const ArkUIPathModifier modifier = {SetPathCommands,
+                                             ResetPathCommands};
 
-    return &modifier;
+  return &modifier;
 }
 
-const CJUIPathModifier* GetCJUIPathModifier()
-{
-    static const CJUIPathModifier modifier = {SetPathCommands, ResetPathCommands};
+const CJUIPathModifier *GetCJUIPathModifier() {
+  static const CJUIPathModifier modifier = {SetPathCommands, ResetPathCommands};
 
-    return &modifier;
+  return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

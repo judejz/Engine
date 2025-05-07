@@ -21,38 +21,30 @@
 namespace OHOS::Ace::NG {
 
 class SvgDefs : public SvgNode {
-    DECLARE_ACE_TYPE(SvgDefs, SvgNode);
+  DECLARE_ACE_TYPE(SvgDefs, SvgNode);
 
 public:
-    SvgDefs() : SvgNode()
-    {
-        InitDefsFlag();
-    }
+  SvgDefs() : SvgNode() { InitDefsFlag(); }
 
-    ~SvgDefs() override = default;
+  ~SvgDefs() override = default;
 
-    static RefPtr<SvgNode> Create()
-    {
-        return AceType::MakeRefPtr<SvgDefs>();
-    }
+  static RefPtr<SvgNode> Create() { return AceType::MakeRefPtr<SvgDefs>(); }
 
-    void InitDefsFlag()
-    {
-        hrefFill_ = false;
-        hrefRender_ = false;
-        inheritStyle_ = false;
-        drawTraversed_ = false;
-    }
+  void InitDefsFlag() {
+    hrefFill_ = false;
+    hrefRender_ = false;
+    inheritStyle_ = false;
+    drawTraversed_ = false;
+  }
 
-    RSRecordingPath AsPath(const Size& viewPort) const override
-    {
-        RSRecordingPath path;
-        for (auto child : children_) {
-            auto childPath = child->AsPath(viewPort);
-            path.Op(path, childPath, RSPathOp::UNION);
-        }
-        return path;
+  RSRecordingPath AsPath(const Size &viewPort) const override {
+    RSRecordingPath path;
+    for (auto child : children_) {
+      auto childPath = child->AsPath(viewPort);
+      path.Op(path, childPath, RSPathOp::UNION);
     }
+    return path;
+  }
 };
 
 } // namespace OHOS::Ace::NG

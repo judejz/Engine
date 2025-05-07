@@ -25,52 +25,52 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-void Point3FuzzTest000(const uint8_t* data, size_t size)
-{
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void Point3FuzzTest000(const uint8_t *data, size_t size) {
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    scalar x = GetObject<scalar>();
-    scalar y = GetObject<scalar>();
-    scalar z = GetObject<scalar>();
-    scalar scale = GetObject<scalar>();
-    scalar divisor = GetObject<scalar>();
+  scalar x = GetObject<scalar>();
+  scalar y = GetObject<scalar>();
+  scalar z = GetObject<scalar>();
+  scalar scale = GetObject<scalar>();
+  scalar divisor = GetObject<scalar>();
 
-    Point3 point3;
-    Point3 point3_1 = Point3(x, y, z);
-    Point3 point3_2 = Point3(point3_1);
+  Point3 point3;
+  Point3 point3_1 = Point3(x, y, z);
+  Point3 point3_2 = Point3(point3_1);
 
-    point3.SetX(x);
-    point3.GetX();
-    point3.SetY(y);
-    point3.GetY();
-    point3.SetZ(z);
-    point3.GetZ();
+  point3.SetX(x);
+  point3.GetX();
+  point3.SetY(y);
+  point3.GetY();
+  point3.SetZ(z);
+  point3.GetZ();
 
-    point3 += point3_1;
-    point3 -= point3_1;
-    point3 *= scale;
-    point3 /= divisor;
+  point3 += point3_1;
+  point3 -= point3_1;
+  point3 *= scale;
+  point3 /= divisor;
 
-    point3 = point3_1 + point3_2;
-    point3 = point3_1 - point3_2;
-    point3 = scale * point3_2;
-    point3 = point3_1 * scale;
-    point3 = point3_1 / divisor;
+  point3 = point3_1 + point3_2;
+  point3 = point3_1 - point3_2;
+  point3 = scale * point3_2;
+  point3 = point3_1 * scale;
+  point3 = point3_1 / divisor;
 
-    if (point3 == point3_1) {}
-    if (point3 != point3_1) {}
+  if (point3 == point3_1) {
+  }
+  if (point3 != point3_1) {
+  }
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::Point3FuzzTest000(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::Point3FuzzTest000(data, size);
+  return 0;
 }

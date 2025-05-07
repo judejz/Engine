@@ -16,16 +16,15 @@
 #include "rosen_render_shadow.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderShadow::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderShadow::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderShadow>();
+    return AceType::MakeRefPtr<RosenRenderShadow>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

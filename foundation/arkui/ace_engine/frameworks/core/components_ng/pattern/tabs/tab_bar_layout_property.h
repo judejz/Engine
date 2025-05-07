@@ -28,80 +28,90 @@
 namespace OHOS::Ace::NG {
 
 struct TabBarProperty {
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(TabBarMode, TabBarMode);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(TabBarWidth, Dimension);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(TabBarHeight, Dimension);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(TabBarMode, TabBarMode);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(TabBarWidth, Dimension);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(TabBarHeight, Dimension);
 };
 
 class ACE_EXPORT TabBarLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(TabBarLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(TabBarLayoutProperty, LayoutProperty);
 
 public:
-    TabBarLayoutProperty() = default;
-    ~TabBarLayoutProperty() override = default;
+  TabBarLayoutProperty() = default;
+  ~TabBarLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<TabBarLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(AceType::DynamicCast<LayoutProperty>(this));
-        value->propTabBarProperty_ = CloneTabBarProperty();
-        value->propAxis_ = CloneAxis();
-        value->propIndicator_ = CloneIndicator();
-        value->propSelectedMask_ = CloneSelectedMask();
-        value->propUnselectedMask_ = CloneUnselectedMask();
-        value->propScrollableBarModeOptions_ = CloneScrollableBarModeOptions();
-        value->propBarGridAlign_ = CloneBarGridAlign();
-        value->propBarAdaptiveHeight_ = CloneBarAdaptiveHeight();
-        return value;
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<TabBarLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        AceType::DynamicCast<LayoutProperty>(this));
+    value->propTabBarProperty_ = CloneTabBarProperty();
+    value->propAxis_ = CloneAxis();
+    value->propIndicator_ = CloneIndicator();
+    value->propSelectedMask_ = CloneSelectedMask();
+    value->propUnselectedMask_ = CloneUnselectedMask();
+    value->propScrollableBarModeOptions_ = CloneScrollableBarModeOptions();
+    value->propBarGridAlign_ = CloneBarGridAlign();
+    value->propBarAdaptiveHeight_ = CloneBarAdaptiveHeight();
+    return value;
+  }
+
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetTabBarProperty();
+    ResetAxis();
+    ResetIndicator();
+    ResetSelectedMask();
+    ResetUnselectedMask();
+    ResetScrollableBarModeOptions();
+    ResetBarGridAlign();
+    ResetBarAdaptiveHeight();
+  }
+
+  RectF GetIndicatorRect(int32_t index);
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    LayoutProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    json->PutExtAttr("barHeight",
+                     GetTabBarHeight().value_or(0.0_vp).ToString().c_str(),
+                     filter);
+    json->PutExtAttr("currentIndex", propIndicator_.value_or(0), filter);
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetTabBarProperty();
-        ResetAxis();
-        ResetIndicator();
-        ResetSelectedMask();
-        ResetUnselectedMask();
-        ResetScrollableBarModeOptions();
-        ResetBarGridAlign();
-        ResetBarAdaptiveHeight();
-    }
+  void FromJson(const std::unique_ptr<JsonValue> &json) override {
+    UpdateTabBarHeight(Dimension::FromString(json->GetString("barHeight")));
+    UpdateIndicator(json->GetInt("currentIndex"));
+    LayoutProperty::FromJson(json);
+  }
 
-    RectF GetIndicatorRect(int32_t index);
+  ACE_DEFINE_PROPERTY_GROUP(TabBarProperty, TabBarProperty);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(TabBarProperty, TabBarMode, TabBarMode,
+                                      PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(TabBarProperty, TabBarWidth, Dimension,
+                                      PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(TabBarProperty, TabBarHeight, Dimension,
+                                      PROPERTY_UPDATE_MEASURE);
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        LayoutProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        json->PutExtAttr("barHeight", GetTabBarHeight().value_or(0.0_vp).ToString().c_str(), filter);
-        json->PutExtAttr("currentIndex", propIndicator_.value_or(0), filter);
-    }
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Axis, Axis, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Indicator, int32_t,
+                                         PROPERTY_UPDATE_NORMAL);
 
-    void FromJson(const std::unique_ptr<JsonValue>& json) override
-    {
-        UpdateTabBarHeight(Dimension::FromString(json->GetString("barHeight")));
-        UpdateIndicator(json->GetInt("currentIndex"));
-        LayoutProperty::FromJson(json);
-    }
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SelectedMask, int32_t,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(UnselectedMask, int32_t,
+                                         PROPERTY_UPDATE_MEASURE);
 
-    ACE_DEFINE_PROPERTY_GROUP(TabBarProperty, TabBarProperty);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(TabBarProperty, TabBarMode, TabBarMode, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(TabBarProperty, TabBarWidth, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(TabBarProperty, TabBarHeight, Dimension, PROPERTY_UPDATE_MEASURE);
-
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Axis, Axis, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Indicator, int32_t, PROPERTY_UPDATE_NORMAL);
-
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SelectedMask, int32_t, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(UnselectedMask, int32_t, PROPERTY_UPDATE_MEASURE);
-
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ScrollableBarModeOptions, ScrollableBarModeOptions, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BarGridAlign, BarGridColumnOptions, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BarAdaptiveHeight, bool, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ScrollableBarModeOptions,
+                                         ScrollableBarModeOptions,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BarGridAlign, BarGridColumnOptions,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BarAdaptiveHeight, bool,
+                                         PROPERTY_UPDATE_MEASURE);
 };
 
 } // namespace OHOS::Ace::NG

@@ -22,118 +22,116 @@
 namespace OHOS {
 namespace Rosen {
 RSRenderTransition::RSRenderTransition(
-    AnimationId id, const std::vector<std::shared_ptr<RSRenderTransitionEffect>>& effects, bool isTransitionIn)
-    : RSRenderAnimation(id), effects_(effects), isTransitionIn_(isTransitionIn)
-{}
+    AnimationId id,
+    const std::vector<std::shared_ptr<RSRenderTransitionEffect>> &effects,
+    bool isTransitionIn)
+    : RSRenderAnimation(id), effects_(effects),
+      isTransitionIn_(isTransitionIn) {}
 
-void RSRenderTransition::DumpAnimationType(std::string& out) const
-{
-    out += "Type:RSRenderTransition";
+void RSRenderTransition::DumpAnimationType(std::string &out) const {
+  out += "Type:RSRenderTransition";
 }
 
-bool RSRenderTransition::Marshalling(Parcel& parcel) const
-{
-    if (!RSRenderAnimation::Marshalling(parcel)) {
-        ROSEN_LOGE("RSRenderTransition::Marshalling, step1 failed");
-        return false;
-    }
-    if (!RSMarshallingHelper::Marshalling(parcel, effects_) ||
-        !RSMarshallingHelper::Marshalling(parcel, isTransitionIn_) || interpolator_ == nullptr ||
-        !interpolator_->Marshalling(parcel)) {
-        ROSEN_LOGE("RSRenderTransition::Marshalling, step2 failed");
-        return false;
-    }
-    return true;
+bool RSRenderTransition::Marshalling(Parcel &parcel) const {
+  if (!RSRenderAnimation::Marshalling(parcel)) {
+    ROSEN_LOGE("RSRenderTransition::Marshalling, step1 failed");
+    return false;
+  }
+  if (!RSMarshallingHelper::Marshalling(parcel, effects_) ||
+      !RSMarshallingHelper::Marshalling(parcel, isTransitionIn_) ||
+      interpolator_ == nullptr || !interpolator_->Marshalling(parcel)) {
+    ROSEN_LOGE("RSRenderTransition::Marshalling, step2 failed");
+    return false;
+  }
+  return true;
 }
 
-RSRenderTransition* RSRenderTransition::Unmarshalling(Parcel& parcel)
-{
-    RSRenderTransition* renderTransition = new RSRenderTransition();
-    if (!renderTransition->ParseParam(parcel)) {
-        ROSEN_LOGE("RSRenderTransition::Unmarshalling, ParseParam Failed");
-        delete renderTransition;
-        return nullptr;
-    }
-    return renderTransition;
+RSRenderTransition *RSRenderTransition::Unmarshalling(Parcel &parcel) {
+  RSRenderTransition *renderTransition = new RSRenderTransition();
+  if (!renderTransition->ParseParam(parcel)) {
+    ROSEN_LOGE("RSRenderTransition::Unmarshalling, ParseParam Failed");
+    delete renderTransition;
+    return nullptr;
+  }
+  return renderTransition;
 }
 
-bool RSRenderTransition::ParseParam(Parcel& parcel)
-{
-    if (!RSRenderAnimation::ParseParam(parcel)) {
-        ROSEN_LOGE("RSRenderTransition::ParseParam, RenderAnimation failed");
-        return false;
-    }
-    if (!RSMarshallingHelper::Unmarshalling(parcel, effects_)) {
-        ROSEN_LOGE("RSRenderTransition::ParseParam, effect failed");
-        return false;
-    }
-    if (!RSMarshallingHelper::Unmarshalling(parcel, isTransitionIn_)) {
-        ROSEN_LOGE("RSRenderTransition::ParseParam, transition direction failed");
-        return false;
-    }
-    std::shared_ptr<RSInterpolator> interpolator(RSInterpolator::Unmarshalling(parcel));
-    if (interpolator == nullptr) {
-        ROSEN_LOGE("RSRenderTransition::ParseParam, interpolator is nullptr");
-        return false;
-    }
-    SetInterpolator(interpolator);
-    return true;
+bool RSRenderTransition::ParseParam(Parcel &parcel) {
+  if (!RSRenderAnimation::ParseParam(parcel)) {
+    ROSEN_LOGE("RSRenderTransition::ParseParam, RenderAnimation failed");
+    return false;
+  }
+  if (!RSMarshallingHelper::Unmarshalling(parcel, effects_)) {
+    ROSEN_LOGE("RSRenderTransition::ParseParam, effect failed");
+    return false;
+  }
+  if (!RSMarshallingHelper::Unmarshalling(parcel, isTransitionIn_)) {
+    ROSEN_LOGE("RSRenderTransition::ParseParam, transition direction failed");
+    return false;
+  }
+  std::shared_ptr<RSInterpolator> interpolator(
+      RSInterpolator::Unmarshalling(parcel));
+  if (interpolator == nullptr) {
+    ROSEN_LOGE("RSRenderTransition::ParseParam, interpolator is nullptr");
+    return false;
+  }
+  SetInterpolator(interpolator);
+  return true;
 }
-void RSRenderTransition::OnAnimate(float fraction)
-{
-    float valueFraction = interpolator_->Interpolate(fraction);
-    if (isTransitionIn_) {
-        valueFraction = 1 - valueFraction;
-    }
-    for (auto& effect : effects_) {
-        effect->UpdateFraction(valueFraction);
-    }
-}
-
-void RSRenderTransition::OnAttach()
-{
-    auto target = GetTarget();
-    if (target == nullptr) {
-        ROSEN_LOGE("RSRenderTransition::OnAttach, target is nullptr");
-        return;
-    }
-    // create "transition" modifier and add it to target
-    for (auto& effect : effects_) {
-        const auto& modifier = effect->GetModifier();
-        if (modifier == nullptr) {
-            // custom effect may not have modifier
-            continue;
-        }
-        target->AddModifier(modifier);
-    }
-    // update number of disappearing transition animation
-    if (!isTransitionIn_) {
-        target->disappearingTransitionCount_++;
-        ROSEN_LOGD("RSRenderTransition::OnAttach, target have %{public}u disappearing Transitions",
-            target->disappearingTransitionCount_);
-    }
+void RSRenderTransition::OnAnimate(float fraction) {
+  float valueFraction = interpolator_->Interpolate(fraction);
+  if (isTransitionIn_) {
+    valueFraction = 1 - valueFraction;
+  }
+  for (auto &effect : effects_) {
+    effect->UpdateFraction(valueFraction);
+  }
 }
 
-void RSRenderTransition::OnDetach()
-{
-    auto target = GetTarget();
-    if (target == nullptr) {
-        ROSEN_LOGE("RSRenderTransition::OnDetach, target is nullptr");
-        return;
+void RSRenderTransition::OnAttach() {
+  auto target = GetTarget();
+  if (target == nullptr) {
+    ROSEN_LOGE("RSRenderTransition::OnAttach, target is nullptr");
+    return;
+  }
+  // create "transition" modifier and add it to target
+  for (auto &effect : effects_) {
+    const auto &modifier = effect->GetModifier();
+    if (modifier == nullptr) {
+      // custom effect may not have modifier
+      continue;
     }
-    // remove "transition" modifier from target
-    for (auto& effect : effects_) {
-        target->RemoveModifier(effect->GetModifier()->GetPropertyId());
+    target->AddModifier(modifier);
+  }
+  // update number of disappearing transition animation
+  if (!isTransitionIn_) {
+    target->disappearingTransitionCount_++;
+    ROSEN_LOGD("RSRenderTransition::OnAttach, target have %{public}u "
+               "disappearing Transitions",
+               target->disappearingTransitionCount_);
+  }
+}
+
+void RSRenderTransition::OnDetach() {
+  auto target = GetTarget();
+  if (target == nullptr) {
+    ROSEN_LOGE("RSRenderTransition::OnDetach, target is nullptr");
+    return;
+  }
+  // remove "transition" modifier from target
+  for (auto &effect : effects_) {
+    target->RemoveModifier(effect->GetModifier()->GetPropertyId());
+  }
+  // update number of disappearing transition animation
+  if (!isTransitionIn_) {
+    target->disappearingTransitionCount_--;
+    ROSEN_LOGD("RSRenderTransition::OnDetach, target have %{public}u "
+               "disappearing Transitions",
+               target->disappearingTransitionCount_);
+    if (target->disappearingTransitionCount_ == 0) {
+      target->InternalRemoveSelfFromDisappearingChildren();
     }
-    // update number of disappearing transition animation
-    if (!isTransitionIn_) {
-        target->disappearingTransitionCount_--;
-        ROSEN_LOGD("RSRenderTransition::OnDetach, target have %{public}u disappearing Transitions",
-            target->disappearingTransitionCount_);
-        if (target->disappearingTransitionCount_ == 0) {
-            target->InternalRemoveSelfFromDisappearingChildren();
-        }
-    }
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

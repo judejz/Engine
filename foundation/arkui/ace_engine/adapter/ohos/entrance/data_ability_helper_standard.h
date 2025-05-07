@@ -44,29 +44,33 @@ class Uri;
 namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT DataAbilityHelperStandard : public DataAbilityHelper {
-    DECLARE_ACE_TYPE(DataAbilityHelperStandard, DataAbilityHelper)
+  DECLARE_ACE_TYPE(DataAbilityHelperStandard, DataAbilityHelper)
 
 public:
-    DataAbilityHelperStandard(const std::shared_ptr<OHOS::AppExecFwk::Context>& context,
-        const std::shared_ptr<OHOS::AbilityRuntime::Context>& runtimeContext, bool useStageModel);
-    ~DataAbilityHelperStandard() override = default;
+  DataAbilityHelperStandard(
+      const std::shared_ptr<OHOS::AppExecFwk::Context> &context,
+      const std::shared_ptr<OHOS::AbilityRuntime::Context> &runtimeContext,
+      bool useStageModel);
+  ~DataAbilityHelperStandard() override = default;
 
-    int32_t OpenFile(const std::string& uriStr, const std::string& mode) override;
-    void* QueryThumbnailResFromDataAbility(const std::string& uri) override;
-    int32_t ReadMovingPhotoVideo(const std::string &uri) override;
-    std::string GetMovingPhotoImageUri(const std::string& uri) override;
+  int32_t OpenFile(const std::string &uriStr, const std::string &mode) override;
+  void *QueryThumbnailResFromDataAbility(const std::string &uri) override;
+  int32_t ReadMovingPhotoVideo(const std::string &uri) override;
+  std::string GetMovingPhotoImageUri(const std::string &uri) override;
 
 private:
-    int32_t OpenFileWithDataAbility(const std::string& uriStr, const std::string& mode);
-    int32_t OpenFileWithDataShare(const std::string& uriStr, const std::string& mode);
+  int32_t OpenFileWithDataAbility(const std::string &uriStr,
+                                  const std::string &mode);
+  int32_t OpenFileWithDataShare(const std::string &uriStr,
+                                const std::string &mode);
 
-    bool useStageModel_ = false;
-    std::shared_ptr<DataShare::DataShareHelper> dataShareHelper_;
-    std::shared_ptr<AppExecFwk::DataAbilityHelper> dataAbilityHelper_;
-    std::weak_ptr<OHOS::AbilityRuntime::Context> runtimeContext_;
-    std::weak_ptr<OHOS::AppExecFwk::Context> context_;
+  bool useStageModel_ = false;
+  std::shared_ptr<DataShare::DataShareHelper> dataShareHelper_;
+  std::shared_ptr<AppExecFwk::DataAbilityHelper> dataAbilityHelper_;
+  std::weak_ptr<OHOS::AbilityRuntime::Context> runtimeContext_;
+  std::weak_ptr<OHOS::AppExecFwk::Context> context_;
 #ifdef MEDIA_LIBRARY_EXISTS
-    OHOS::Media::MediaLibraryManager mgr_;
+  OHOS::Media::MediaLibraryManager mgr_;
 #endif
 };
 

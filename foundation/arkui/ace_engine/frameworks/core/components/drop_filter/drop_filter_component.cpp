@@ -20,17 +20,16 @@
 
 namespace OHOS::Ace {
 
-DropFilterComponent::DropFilterComponent(const RefPtr<Component>& child, double sigmaX, double sigmaY)
+DropFilterComponent::DropFilterComponent(const RefPtr<Component> &child,
+                                         double sigmaX, double sigmaY)
     : SoleChildComponent(child), sigmaX_(sigmaX), sigmaY_(sigmaY) {}
 
-RefPtr<RenderNode> DropFilterComponent::CreateRenderNode()
-{
-    return RenderDropFilter::Create();
+RefPtr<RenderNode> DropFilterComponent::CreateRenderNode() {
+  return RenderDropFilter::Create();
 }
 
-RefPtr<Element> DropFilterComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<DropFilterElement>();
+RefPtr<Element> DropFilterComponent::CreateElement() {
+  return AceType::MakeRefPtr<DropFilterElement>();
 }
 
 } // namespace OHOS::Ace

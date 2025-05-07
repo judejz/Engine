@@ -26,38 +26,32 @@
 namespace OHOS::Ace {
 
 class TabBarElement : public ComponentGroupElement, public FocusGroup {
-    DECLARE_ACE_TYPE(TabBarElement, ComponentGroupElement, FocusGroup);
+  DECLARE_ACE_TYPE(TabBarElement, ComponentGroupElement, FocusGroup);
 
 public:
-    void UpdateIndex(int32_t index);
-    void UpdateScrollIndicator(double percent, int32_t newIndex, bool needChange);
-    void PerformBuild() override;
-    void Update() override;
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override;
-    RefPtr<TabBarComponent> GetTabBarComponent() const
-    {
-        return tabBar_;
-    }
+  void UpdateIndex(int32_t index);
+  void UpdateScrollIndicator(double percent, int32_t newIndex, bool needChange);
+  void PerformBuild() override;
+  void Update() override;
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect) override;
+  RefPtr<TabBarComponent> GetTabBarComponent() const { return tabBar_; }
 
-    RefPtr<TabController> GetTabController() const
-    {
-        return controller_;
-    }
+  RefPtr<TabController> GetTabController() const { return controller_; }
 
 protected:
-    void OnFocus() override;
-    void OnBlur() override;
+  void OnFocus() override;
+  void OnBlur() override;
 
 private:
-    RefPtr<RenderNode> CreateRenderNode() override;
-    void UpdateElement(int32_t index);
+  RefPtr<RenderNode> CreateRenderNode() override;
+  void UpdateElement(int32_t index);
 
-    bool vertical_ { false }; // the tab is vertical or not, default value is false
-    std::list<RefPtr<TabBarItemComponent>> tabs_;
-    RefPtr<TabController> controller_;
-    RefPtr<BoxComponent> indicatorStyle_;
-    RefPtr<BoxComponent> focusIndicatorStyle_;
-    RefPtr<TabBarComponent> tabBar_ = nullptr;
+  bool vertical_{false}; // the tab is vertical or not, default value is false
+  std::list<RefPtr<TabBarItemComponent>> tabs_;
+  RefPtr<TabController> controller_;
+  RefPtr<BoxComponent> indicatorStyle_;
+  RefPtr<BoxComponent> focusIndicatorStyle_;
+  RefPtr<TabBarComponent> tabBar_ = nullptr;
 };
 
 } // namespace OHOS::Ace

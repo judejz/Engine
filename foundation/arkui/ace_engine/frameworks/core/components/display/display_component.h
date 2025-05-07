@@ -24,162 +24,114 @@
 namespace OHOS::Ace {
 
 enum class DisplayStateAttribute {
-    OPACITY,
+  OPACITY,
 };
 
 class ACE_EXPORT DisplayComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(DisplayComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(DisplayComponent, SoleChildComponent);
 
 public:
-    DisplayComponent() = default;
-    explicit DisplayComponent(const RefPtr<Component>& child) : SoleChildComponent(child) {}
-    ~DisplayComponent() override = default;
+  DisplayComponent() = default;
+  explicit DisplayComponent(const RefPtr<Component> &child)
+      : SoleChildComponent(child) {}
+  ~DisplayComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    RefPtr<Element> CreateElement() override
-    {
-        return AceType::MakeRefPtr<DisplayElement>();
+  RefPtr<Element> CreateElement() override {
+    return AceType::MakeRefPtr<DisplayElement>();
+  }
+
+  VisibleType GetVisible() const { return visible_; }
+
+  double GetOpacity() const { return opacity_.GetValue(); }
+
+  AnimationOption GetOpacityAnimationOption() const {
+    return opacity_.GetAnimationOption();
+  }
+
+  void SetVisible(VisibleType visible) { visible_ = visible; }
+
+  void SetOpacity(double opacity,
+                  const AnimationOption &animationOption = AnimationOption()) {
+    opacity_ = AnimatableDouble(opacity, animationOption);
+  }
+
+  void DisableLayer(bool disable) { disableLayer_ = disable; }
+
+  bool IsDisableLayer() const { return disableLayer_; }
+
+  void SetShadow(const Shadow &shadow) { shadow_ = shadow; }
+
+  const Shadow &GetShadow() const { return shadow_; }
+
+  void SetTransition(TransitionType type, double opacity) {
+    if (type == TransitionType::DISAPPEARING) {
+      hasDisappearTransition_ = true;
+      disappearingOpacity_ = opacity;
+    } else if (type == TransitionType::APPEARING) {
+      hasAppearTransition_ = true;
+      appearingOpacity_ = opacity;
+    } else {
+      hasDisappearTransition_ = true;
+      hasAppearTransition_ = true;
+      disappearingOpacity_ = opacity;
+      appearingOpacity_ = opacity;
     }
+  }
 
-    VisibleType GetVisible() const
-    {
-        return visible_;
-    }
+  bool HasDisappearTransition() const { return hasDisappearTransition_; }
 
-    double GetOpacity() const
-    {
-        return opacity_.GetValue();
-    }
+  bool HasAppearTransition() const { return hasAppearTransition_; }
 
-    AnimationOption GetOpacityAnimationOption() const
-    {
-        return opacity_.GetAnimationOption();
-    }
+  double GetAppearingOpacity() const { return appearingOpacity_; }
 
-    void SetVisible(VisibleType visible)
-    {
-        visible_ = visible;
-    }
+  double GetDisappearingOpacity() const { return disappearingOpacity_; }
 
-    void SetOpacity(double opacity, const AnimationOption& animationOption = AnimationOption())
-    {
-        opacity_ = AnimatableDouble(opacity, animationOption);
-    }
+  void SetAppearingDuration(int32_t duration) { duration_ = duration; }
 
-    void DisableLayer(bool disable)
-    {
-        disableLayer_ = disable;
-    }
+  // Duration in millisecond.
+  int32_t GetAppearingDuration() const { return duration_; }
 
-    bool IsDisableLayer() const
-    {
-        return disableLayer_;
+  RefPtr<StateAttributes<DisplayStateAttribute>> GetStateAttributes() {
+    if (stateAttributeList_ == nullptr) {
+      stateAttributeList_ =
+          MakeRefPtr<StateAttributes<DisplayStateAttribute>>();
     }
+    return stateAttributeList_;
+  }
 
-    void SetShadow(const Shadow& shadow)
-    {
-        shadow_ = shadow;
-    }
+  bool HasStateAttributes() { return stateAttributeList_ != nullptr; }
 
-    const Shadow& GetShadow() const
-    {
-        return shadow_;
-    }
+  const EventMarker &GetVisibleChangeEvent() const {
+    return visibleChangeEvent_;
+  }
 
-    void SetTransition(TransitionType type, double opacity)
-    {
-        if (type == TransitionType::DISAPPEARING) {
-            hasDisappearTransition_ = true;
-            disappearingOpacity_ = opacity;
-        } else if (type == TransitionType::APPEARING) {
-            hasAppearTransition_ = true;
-            appearingOpacity_ = opacity;
-        } else {
-            hasDisappearTransition_ = true;
-            hasAppearTransition_ = true;
-            disappearingOpacity_ = opacity;
-            appearingOpacity_ = opacity;
-        }
-    }
+  void SetVisibleChangeEvent(const EventMarker &changeEvent) {
+    visibleChangeEvent_ = changeEvent;
+  }
 
-    bool HasDisappearTransition() const
-    {
-        return hasDisappearTransition_;
-    }
+  const std::optional<Color> &GetBackgroundMask() const {
+    return backgroundMask_;
+  }
 
-    bool HasAppearTransition() const
-    {
-        return hasAppearTransition_;
-    }
-
-    double GetAppearingOpacity() const
-    {
-        return appearingOpacity_;
-    }
-
-    double GetDisappearingOpacity() const
-    {
-        return disappearingOpacity_;
-    }
-
-    void SetAppearingDuration(int32_t duration)
-    {
-        duration_ = duration;
-    }
-
-    // Duration in millisecond.
-    int32_t GetAppearingDuration() const
-    {
-        return duration_;
-    }
-
-    RefPtr<StateAttributes<DisplayStateAttribute>> GetStateAttributes()
-    {
-        if (stateAttributeList_ == nullptr) {
-            stateAttributeList_ = MakeRefPtr<StateAttributes<DisplayStateAttribute>>();
-        }
-        return stateAttributeList_;
-    }
-
-    bool HasStateAttributes()
-    {
-        return stateAttributeList_ != nullptr;
-    }
-
-    const EventMarker& GetVisibleChangeEvent() const
-    {
-        return visibleChangeEvent_;
-    }
-
-    void SetVisibleChangeEvent(const EventMarker& changeEvent)
-    {
-        visibleChangeEvent_ = changeEvent;
-    }
-
-    const std::optional<Color>& GetBackgroundMask() const
-    {
-        return backgroundMask_;
-    }
-
-    void SetBackgroundMask(const Color& backgroundMask)
-    {
-        backgroundMask_ = backgroundMask;
-    }
+  void SetBackgroundMask(const Color &backgroundMask) {
+    backgroundMask_ = backgroundMask;
+  }
 
 private:
-    VisibleType visible_ = VisibleType::VISIBLE;
-    Shadow shadow_;
-    AnimatableDouble opacity_ = AnimatableDouble(1.0);
-    double appearingOpacity_ = 0.0;
-    double disappearingOpacity_ = 0.0;
-    bool hasDisappearTransition_ = false;
-    bool hasAppearTransition_ = false;
-    bool disableLayer_ = false;
-    int32_t duration_ = 0;
-    std::optional<Color> backgroundMask_;
-    RefPtr<StateAttributes<DisplayStateAttribute>> stateAttributeList_ = nullptr;
-    EventMarker visibleChangeEvent_;
+  VisibleType visible_ = VisibleType::VISIBLE;
+  Shadow shadow_;
+  AnimatableDouble opacity_ = AnimatableDouble(1.0);
+  double appearingOpacity_ = 0.0;
+  double disappearingOpacity_ = 0.0;
+  bool hasDisappearTransition_ = false;
+  bool hasAppearTransition_ = false;
+  bool disableLayer_ = false;
+  int32_t duration_ = 0;
+  std::optional<Color> backgroundMask_;
+  RefPtr<StateAttributes<DisplayStateAttribute>> stateAttributeList_ = nullptr;
+  EventMarker visibleChangeEvent_;
 };
 
 } // namespace OHOS::Ace

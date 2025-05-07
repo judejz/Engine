@@ -29,70 +29,71 @@ class PluginManagerDelegate;
 
 namespace OHOS::Ace::NG {
 class PluginPattern : public Pattern {
-    DECLARE_ACE_TYPE(PluginPattern, Pattern);
+  DECLARE_ACE_TYPE(PluginPattern, Pattern);
 
 public:
-    PluginPattern() = default;
-    ~PluginPattern() override;
+  PluginPattern() = default;
+  ~PluginPattern() override;
 
-    void OnActionEvent(const std::string& action) const;
+  void OnActionEvent(const std::string &action) const;
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<PluginLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<PluginLayoutProperty>();
+  }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<PluginEventHub>();
-    }
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<PluginEventHub>();
+  }
 
-    void ReplaceAll(std::string& str, const std::string& pattern, const std::string& newPattern);
+  void ReplaceAll(std::string &str, const std::string &pattern,
+                  const std::string &newPattern);
 
-    std::unique_ptr<DrawDelegate> GetDrawDelegate();
+  std::unique_ptr<DrawDelegate> GetDrawDelegate();
 
-    const RefPtr<PluginSubContainer>& GetPluginSubContainer() const;
+  const RefPtr<PluginSubContainer> &GetPluginSubContainer() const;
 
-    const std::string& GetData() const
-    {
-        return data_;
-    }
+  const std::string &GetData() const { return data_; }
 
-    const RequestPluginInfo& GetPluginRequestInfo() const
-    {
-        return pluginInfo_;
-    }
+  const RequestPluginInfo &GetPluginRequestInfo() const { return pluginInfo_; }
 
-    void FlushReload() const;
+  void FlushReload() const;
 
 private:
-    void OnAttachToFrameNode() override;
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
+  void OnAttachToFrameNode() override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
 
-    void InitPluginManagerDelegate();
-    void CreatePluginSubContainer();
+  void InitPluginManagerDelegate();
+  void CreatePluginSubContainer();
 
-    void FireOnCompleteEvent() const;
-    void FireOnErrorEvent(const std::string& code, const std::string& msg);
+  void FireOnCompleteEvent() const;
+  void FireOnErrorEvent(const std::string &code, const std::string &msg);
 
-    bool ISAllowUpdate() const;
+  bool ISAllowUpdate() const;
 
-    void SplitString(const std::string& str, char tag, std::vector<std::string>& strList) const;
-    std::string GetPackagePath(const WeakPtr<PluginPattern>& weak, RequestPluginInfo& info) const;
-    std::string GetPackagePathByWant(const WeakPtr<PluginPattern>& weak, RequestPluginInfo& info) const;
-    std::string GetPackagePathByAbsolutePath(const WeakPtr<PluginPattern>& weak, RequestPluginInfo& info) const;
-    void GetAbilityNameByWant(const WeakPtr<PluginPattern>& weak, RequestPluginInfo& info) const;
-    std::string GerPackagePathByBms(const WeakPtr<PluginPattern>& weak, RequestPluginInfo& info,
-        const std::vector<std::string>& strList, const std::vector<int32_t>& userIds) const;
+  void SplitString(const std::string &str, char tag,
+                   std::vector<std::string> &strList) const;
+  std::string GetPackagePath(const WeakPtr<PluginPattern> &weak,
+                             RequestPluginInfo &info) const;
+  std::string GetPackagePathByWant(const WeakPtr<PluginPattern> &weak,
+                                   RequestPluginInfo &info) const;
+  std::string GetPackagePathByAbsolutePath(const WeakPtr<PluginPattern> &weak,
+                                           RequestPluginInfo &info) const;
+  void GetAbilityNameByWant(const WeakPtr<PluginPattern> &weak,
+                            RequestPluginInfo &info) const;
+  std::string GerPackagePathByBms(const WeakPtr<PluginPattern> &weak,
+                                  RequestPluginInfo &info,
+                                  const std::vector<std::string> &strList,
+                                  const std::vector<int32_t> &userIds) const;
 
-    RefPtr<PluginSubContainer> pluginSubContainer_;
-    RefPtr<PluginManagerDelegate> pluginManagerBridge_;
+  RefPtr<PluginSubContainer> pluginSubContainer_;
+  RefPtr<PluginManagerDelegate> pluginManagerBridge_;
 
-    std::string data_;
-    RequestPluginInfo pluginInfo_;
-    bool loadFialState_ = false;
+  std::string data_;
+  RequestPluginInfo pluginInfo_;
+  bool loadFialState_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(PluginPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(PluginPattern);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PLUGIN_PLUGIN_PATTERN_H

@@ -22,13 +22,13 @@
 namespace OHOS::Ace {
 
 class RosenRenderDropFilter final : public RenderDropFilter {
-    DECLARE_ACE_TYPE(RosenRenderDropFilter, RenderDropFilter);
+  DECLARE_ACE_TYPE(RosenRenderDropFilter, RenderDropFilter);
 
 public:
-    RosenRenderDropFilter() = default;
-    ~RosenRenderDropFilter() override = default;
+  RosenRenderDropFilter() = default;
+  ~RosenRenderDropFilter() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
 private:
 };

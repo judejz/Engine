@@ -18,17 +18,14 @@
 namespace OHOS::Ace {
 class MockTraceIdImpl : public TraceId {
 public:
-    MockTraceIdImpl() {}
+  MockTraceIdImpl() {}
 
-    ~MockTraceIdImpl() = default;
+  ~MockTraceIdImpl() = default;
 
-    void SetTraceId() override {}
+  void SetTraceId() override {}
 
-    void ClearTraceId() override {}
+  void ClearTraceId() override {}
 };
 
-TraceId* TraceId::CreateTraceId()
-{
-    return new MockTraceIdImpl();
-}
+TraceId *TraceId::CreateTraceId() { return new MockTraceIdImpl(); }
 } // namespace OHOS::Ace

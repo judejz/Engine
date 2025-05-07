@@ -16,28 +16,24 @@
 #include "iremote_broker.h"
 
 namespace OHOS {
-BrokerRegistration &BrokerRegistration::Get()
-{
-    static BrokerRegistration instance;
-    return instance;
+BrokerRegistration &BrokerRegistration::Get() {
+  static BrokerRegistration instance;
+  return instance;
 }
 
-BrokerRegistration::~BrokerRegistration()
-{
+BrokerRegistration::~BrokerRegistration() {}
+
+bool BrokerRegistration::Register(const std::u16string &descriptor,
+                                  const Constructor &creator,
+                                  const BrokerDelegatorBase *object) {
+  return false;
 }
 
-bool BrokerRegistration::Register(const std::u16string &descriptor, const Constructor &creator,
-    const BrokerDelegatorBase *object)
-{
-    return false;
-}
+void BrokerRegistration::Unregister(const std::u16string &descriptor) {}
 
-void BrokerRegistration::Unregister(const std::u16string &descriptor)
-{
-}
-
-sptr<IRemoteBroker> BrokerRegistration::NewInstance(const std::u16string &descriptor, const sptr<IRemoteObject> &object)
-{
-    return nullptr;
+sptr<IRemoteBroker>
+BrokerRegistration::NewInstance(const std::u16string &descriptor,
+                                const sptr<IRemoteObject> &object) {
+  return nullptr;
 }
 } // namespace OHOS

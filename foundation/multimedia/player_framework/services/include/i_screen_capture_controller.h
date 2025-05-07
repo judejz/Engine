@@ -16,14 +16,15 @@
 #ifndef I_SCREEN_CAPTURE_CONTROLLER_H
 #define I_SCREEN_CAPTURE_CONTROLLER_H
 
-#include <string>
 #include "refbase.h"
+#include <string>
 
 namespace OHOS {
 namespace Media {
 class IScreenCaptureController {
 public:
-    virtual int32_t ReportAVScreenCaptureUserChoice(int32_t sessionId, std::string choice) = 0;
+  virtual int32_t ReportAVScreenCaptureUserChoice(int32_t sessionId,
+                                                  std::string choice) = 0;
 };
 } // namespace Media
 } // namespace OHOS

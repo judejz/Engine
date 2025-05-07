@@ -21,10 +21,10 @@
 
 namespace OHOS::Ace::V2 {
 class PopupListElement : public ComponentGroupElement, public FocusNode {
-    DECLARE_ACE_TYPE(PopupListElement, ComponentGroupElement, FocusNode);
+  DECLARE_ACE_TYPE(PopupListElement, ComponentGroupElement, FocusNode);
 
 public:
-    void PerformBuild() override;
+  void PerformBuild() override;
 };
 } // namespace OHOS::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INDEXER_POPUP_LIST_ELEMENT_H

@@ -28,16 +28,16 @@
 namespace OHOS::Ace::NG {
 
 class PageEventHub : public EventHub {
-    DECLARE_ACE_TYPE(PageEventHub, EventHub)
+  DECLARE_ACE_TYPE(PageEventHub, EventHub)
 
 public:
-    PageEventHub() = default;
-    ~PageEventHub() override = default;
+  PageEventHub() = default;
+  ~PageEventHub() override = default;
 
-    const RefPtr<GroupManager>& GetGroupManager() const;
+  const RefPtr<GroupManager> &GetGroupManager() const;
 
 private:
-    RefPtr<GroupManager> groupManager_ = MakeRefPtr<GroupManager>();
+  RefPtr<GroupManager> groupManager_ = MakeRefPtr<GroupManager>();
 };
 
 } // namespace OHOS::Ace::NG

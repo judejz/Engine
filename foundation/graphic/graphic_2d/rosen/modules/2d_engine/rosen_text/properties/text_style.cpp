@@ -20,67 +20,58 @@
 #include "txt/platform.h"
 
 namespace rosen {
-void FontFeatures::SetFeature(std::string tag, int value)
-{
-    featureMap_[tag] = value;
+void FontFeatures::SetFeature(std::string tag, int value) {
+  featureMap_[tag] = value;
 }
 
-std::string FontFeatures::GetFeatureSettings() const
-{
-    // set font variant (its map, need set one by one)
-    txt::FontFeatures features;
-    if (!featureMap_.empty()) {
-        for (auto iter = featureMap_.begin(); iter != featureMap_.end(); ++iter) {
-            features.SetFeature(iter->first, iter->second);
-        }
+std::string FontFeatures::GetFeatureSettings() const {
+  // set font variant (its map, need set one by one)
+  txt::FontFeatures features;
+  if (!featureMap_.empty()) {
+    for (auto iter = featureMap_.begin(); iter != featureMap_.end(); ++iter) {
+      features.SetFeature(iter->first, iter->second);
     }
-    return features.GetFeatureSettings();
+  }
+  return features.GetFeatureSettings();
 }
 
-TextShadow::TextShadow(OHOS::Rosen::Drawing::Color color, OHOS::Rosen::Drawing::Point offset, double blurRadius)
-    : color_(color),
-    offset_(offset),
-    blurRadius_(blurRadius)
-{
-}
+TextShadow::TextShadow(OHOS::Rosen::Drawing::Color color,
+                       OHOS::Rosen::Drawing::Point offset, double blurRadius)
+    : color_(color), offset_(offset), blurRadius_(blurRadius) {}
 
-bool TextShadow::operator==(const TextShadow& rhs) const
-{
-    if (color_ != rhs.color_ || offset_ != rhs.offset_ || blurRadius_ != rhs.blurRadius_) {
-        return false;
-    }
-    return true;
-}
-
-bool TextShadow::operator != (const TextShadow& rhs) const
-{
-    return !(*this == rhs);
-}
-
-bool TextShadow::hasShadow() const
-{
-    if (offset_.GetX()  != 0.0 || offset_.GetY() != 0.0 || blurRadius_ != 0.0) {
-        return true;
-    }
+bool TextShadow::operator==(const TextShadow &rhs) const {
+  if (color_ != rhs.color_ || offset_ != rhs.offset_ ||
+      blurRadius_ != rhs.blurRadius_) {
     return false;
+  }
+  return true;
 }
 
-TextStyle::TextStyle()
-{
+bool TextShadow::operator!=(const TextShadow &rhs) const {
+  return !(*this == rhs);
+}
+
+bool TextShadow::hasShadow() const {
+  if (offset_.GetX() != 0.0 || offset_.GetY() != 0.0 || blurRadius_ != 0.0) {
+    return true;
+  }
+  return false;
+}
+
+TextStyle::TextStyle() {
 #if defined(USE_CANVASKIT0310_SKIA) || defined(NEW_SKIA)
-    // use new flutter libtxt interface
-    fontFamilies_ = txt::GetDefaultFontFamilies();
+  // use new flutter libtxt interface
+  fontFamilies_ = txt::GetDefaultFontFamilies();
 #else
-    fontFamilies_ = std::vector<std::string>(1, txt::GetDefaultFontFamily());
+  fontFamilies_ = std::vector<std::string>(1, txt::GetDefaultFontFamily());
 #endif
 }
 
-bool TextStyle::equals(const TextStyle& rhs) const
-{
-    txt::TextStyle curTextStyle;
-    txt::TextStyle rhsTextStyle;
-    RosenConvertTxtStyle(*this, curTextStyle);
-    RosenConvertTxtStyle(rhs, rhsTextStyle);
-    return curTextStyle.equals(rhsTextStyle);
+bool TextStyle::equals(const TextStyle &rhs) const {
+  txt::TextStyle curTextStyle;
+  txt::TextStyle rhsTextStyle;
+  RosenConvertTxtStyle(*this, curTextStyle);
+  RosenConvertTxtStyle(rhs, rhsTextStyle);
+  return curTextStyle.equals(rhsTextStyle);
 }
 } // namespace rosen

@@ -15,8 +15,7 @@
 
 #include <iostream>
 #include <string>
-int main()
-{
-    std::cout << "hello, rosen!" << std::endl;
-    return 0;
+int main() {
+  std::cout << "hello, rosen!" << std::endl;
+  return 0;
 }

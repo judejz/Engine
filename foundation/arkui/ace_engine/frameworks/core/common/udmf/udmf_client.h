@@ -28,47 +28,64 @@ namespace OHOS::Ace {
 const std::string DROP_TYPE_PLAIN_TEXT = "general.plain-text";
 const std::string DROP_TYPE_HYPERLINK = "general.hyperlink";
 struct PixelMapRecordDetails {
-    int32_t width = 0;
-    int32_t height = 0;
-    PixelFormat pixelFormat = PixelFormat::UNKNOWN;
-    AlphaType alphaType = AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN;
+  int32_t width = 0;
+  int32_t height = 0;
+  PixelFormat pixelFormat = PixelFormat::UNKNOWN;
+  AlphaType alphaType = AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN;
 };
 
 class ACE_FORCE_EXPORT UdmfClient : public AceType {
-    DECLARE_ACE_TYPE(UdmfClient, AceType);
+  DECLARE_ACE_TYPE(UdmfClient, AceType);
 
 public:
-    static UdmfClient* GetInstance();
-    virtual RefPtr<UnifiedData> TransformUnifiedData(napi_value napiValue) = 0;
-    virtual RefPtr<UnifiedData> TransformUnifiedDataForNative(void* rawData) = 0;
-    virtual void* TransformUnifiedDataPtr(RefPtr<UnifiedData>& unifiedData) = 0;
-    virtual RefPtr<UnifiedData> CreateUnifiedData() = 0;
-    virtual int32_t SetData(const RefPtr<UnifiedData>& unifiedData, std::string& key) = 0;
-    virtual int32_t GetData(const RefPtr<UnifiedData>& unifiedData, const std::string& key) = 0;
-    virtual int32_t GetSummary(std::string& key, std::map<std::string, int64_t>& summaryMap) = 0;
-    virtual bool GetRemoteStatus(std::string& key) = 0;
-    virtual void AddFormRecord(
-        const RefPtr<UnifiedData>& unifiedData, int32_t formId, const RequestFormInfo& cardInfo) = 0;
-    virtual void AddLinkRecord(
-        const RefPtr<UnifiedData>& unifiedData, const std::string& url, const std::string& description) = 0;
-    virtual void GetLinkRecord(const RefPtr<UnifiedData>& unifiedData, std::string& url, std::string& description) = 0;
-    virtual bool GetFileUriRecord(const RefPtr<UnifiedData>& unifiedData, std::vector<std::string>& uri) = 0;
-    virtual bool AddFileUriRecord(const RefPtr<UnifiedData>& unifiedData, std::vector<std::string>& uri) = 0;
-    virtual void AddHtmlRecord(
-        const RefPtr<UnifiedData>& unifiedData, const std::string& htmlContent, const std::string& plainContent) = 0;
-    virtual void GetHtmlRecord(
-        const RefPtr<UnifiedData>& unifiedData, std::string& htmlContent, std::string& plainContent) = 0;
-    virtual void AddPixelMapRecord(
-        const RefPtr<UnifiedData>& unifiedData, std::vector<uint8_t>& data, PixelMapRecordDetails& details) = 0;
-    virtual void AddImageRecord(const RefPtr<UnifiedData>& unifiedData, const std::string& uri) = 0;
-    virtual void AddPlainTextRecord(const RefPtr<UnifiedData>& unifiedData, const std::string& selectedStr) = 0;
-    virtual std::string GetSinglePlainTextRecord(const RefPtr<UnifiedData>& unifiedData) = 0;
-    virtual std::vector<std::string> GetPlainTextRecords(const RefPtr<UnifiedData>& unifiedData) = 0;
-    virtual int32_t GetVideoRecordUri(const RefPtr<UnifiedData>& unifiedData, std::string& uri) = 0;
-    virtual std::pair<int32_t, std::string> GetErrorInfo(int32_t errorCode) = 0;
-    virtual void AddSpanStringRecord(
-        const RefPtr<UnifiedData>& unifiedData, std::vector<uint8_t>& data) = 0;
-    virtual std::vector<uint8_t> GetSpanStringRecord(const RefPtr<UnifiedData>& unifiedData) = 0;
+  static UdmfClient *GetInstance();
+  virtual RefPtr<UnifiedData> TransformUnifiedData(napi_value napiValue) = 0;
+  virtual RefPtr<UnifiedData> TransformUnifiedDataForNative(void *rawData) = 0;
+  virtual void *TransformUnifiedDataPtr(RefPtr<UnifiedData> &unifiedData) = 0;
+  virtual RefPtr<UnifiedData> CreateUnifiedData() = 0;
+  virtual int32_t SetData(const RefPtr<UnifiedData> &unifiedData,
+                          std::string &key) = 0;
+  virtual int32_t GetData(const RefPtr<UnifiedData> &unifiedData,
+                          const std::string &key) = 0;
+  virtual int32_t GetSummary(std::string &key,
+                             std::map<std::string, int64_t> &summaryMap) = 0;
+  virtual bool GetRemoteStatus(std::string &key) = 0;
+  virtual void AddFormRecord(const RefPtr<UnifiedData> &unifiedData,
+                             int32_t formId,
+                             const RequestFormInfo &cardInfo) = 0;
+  virtual void AddLinkRecord(const RefPtr<UnifiedData> &unifiedData,
+                             const std::string &url,
+                             const std::string &description) = 0;
+  virtual void GetLinkRecord(const RefPtr<UnifiedData> &unifiedData,
+                             std::string &url, std::string &description) = 0;
+  virtual bool GetFileUriRecord(const RefPtr<UnifiedData> &unifiedData,
+                                std::vector<std::string> &uri) = 0;
+  virtual bool AddFileUriRecord(const RefPtr<UnifiedData> &unifiedData,
+                                std::vector<std::string> &uri) = 0;
+  virtual void AddHtmlRecord(const RefPtr<UnifiedData> &unifiedData,
+                             const std::string &htmlContent,
+                             const std::string &plainContent) = 0;
+  virtual void GetHtmlRecord(const RefPtr<UnifiedData> &unifiedData,
+                             std::string &htmlContent,
+                             std::string &plainContent) = 0;
+  virtual void AddPixelMapRecord(const RefPtr<UnifiedData> &unifiedData,
+                                 std::vector<uint8_t> &data,
+                                 PixelMapRecordDetails &details) = 0;
+  virtual void AddImageRecord(const RefPtr<UnifiedData> &unifiedData,
+                              const std::string &uri) = 0;
+  virtual void AddPlainTextRecord(const RefPtr<UnifiedData> &unifiedData,
+                                  const std::string &selectedStr) = 0;
+  virtual std::string
+  GetSinglePlainTextRecord(const RefPtr<UnifiedData> &unifiedData) = 0;
+  virtual std::vector<std::string>
+  GetPlainTextRecords(const RefPtr<UnifiedData> &unifiedData) = 0;
+  virtual int32_t GetVideoRecordUri(const RefPtr<UnifiedData> &unifiedData,
+                                    std::string &uri) = 0;
+  virtual std::pair<int32_t, std::string> GetErrorInfo(int32_t errorCode) = 0;
+  virtual void AddSpanStringRecord(const RefPtr<UnifiedData> &unifiedData,
+                                   std::vector<uint8_t> &data) = 0;
+  virtual std::vector<uint8_t>
+  GetSpanStringRecord(const RefPtr<UnifiedData> &unifiedData) = 0;
 };
 } // namespace OHOS::Ace
 #endif

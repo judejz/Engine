@@ -25,10 +25,11 @@ namespace Rosen {
 namespace TextEngine {
 class TexginePathEffect {
 public:
-    std::shared_ptr<RSPathEffect> GetPathEffect() const;
-    void SetPathEffect(const std::shared_ptr<RSPathEffect> effect);
+  std::shared_ptr<RSPathEffect> GetPathEffect() const;
+  void SetPathEffect(const std::shared_ptr<RSPathEffect> effect);
+
 private:
-    std::shared_ptr<RSPathEffect> pathEffect_ = nullptr;
+  std::shared_ptr<RSPathEffect> pathEffect_ = nullptr;
 };
 } // namespace TextEngine
 } // namespace Rosen

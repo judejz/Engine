@@ -22,59 +22,61 @@
 #include "core/pipeline/pipeline_context.h"
 
 namespace OHOS::Ace::Framework {
-void ActionSheetModelImpl::ShowActionSheet(const DialogProperties& arg)
-{
-    LOGE("ActionSheetModelImpl::ShowActionSheet");
-    auto container = Container::Current();
-    if (container) {
-        auto context = AceType::DynamicCast<PipelineContext>(container->GetPipelineContext());
-        auto executor = container->GetTaskExecutor();
-        if (executor) {
-            executor->PostTask(
-                [context, arg]() {
-                    if (context) {
-                        context->ShowDialog(arg, false, "ActionSheet");
-                    }
-                },
-                TaskExecutor::TaskType::UI, "ArkUIDialogShowActionSheet");
-        }
+void ActionSheetModelImpl::ShowActionSheet(const DialogProperties &arg) {
+  LOGE("ActionSheetModelImpl::ShowActionSheet");
+  auto container = Container::Current();
+  if (container) {
+    auto context =
+        AceType::DynamicCast<PipelineContext>(container->GetPipelineContext());
+    auto executor = container->GetTaskExecutor();
+    if (executor) {
+      executor->PostTask(
+          [context, arg]() {
+            if (context) {
+              context->ShowDialog(arg, false, "ActionSheet");
+            }
+          },
+          TaskExecutor::TaskType::UI, "ArkUIDialogShowActionSheet");
     }
+  }
 }
 
-void ActionSheetModelImpl::SetAction(GestureEventFunc&& eventFunc, ActionSheetInfo& sheetInfo)
-{
-    LOGE("ActionSheetModelImpl::SetAction");
-    RefPtr<Gesture> tapGesture = AceType::MakeRefPtr<TapGesture>();
-    tapGesture->SetOnActionId([func = std::move(eventFunc)](GestureEvent& info) {
-        auto container = Container::Current();
-        if (!container) {
-            return;
-        }
-        auto context = AceType::DynamicCast<PipelineContext>(container->GetPipelineContext());
-        if (!context) {
-            return;
-        }
-        auto stack = context->GetLastStack();
-        if (!stack) {
-            return;
-        }
-        stack->PopDialog();
-        func(info);
-    });
-    sheetInfo.gesture = tapGesture;
+void ActionSheetModelImpl::SetAction(GestureEventFunc &&eventFunc,
+                                     ActionSheetInfo &sheetInfo) {
+  LOGE("ActionSheetModelImpl::SetAction");
+  RefPtr<Gesture> tapGesture = AceType::MakeRefPtr<TapGesture>();
+  tapGesture->SetOnActionId([func = std::move(eventFunc)](GestureEvent &info) {
+    auto container = Container::Current();
+    if (!container) {
+      return;
+    }
+    auto context =
+        AceType::DynamicCast<PipelineContext>(container->GetPipelineContext());
+    if (!context) {
+      return;
+    }
+    auto stack = context->GetLastStack();
+    if (!stack) {
+      return;
+    }
+    stack->PopDialog();
+    func(info);
+  });
+  sheetInfo.gesture = tapGesture;
 }
 
-void ActionSheetModelImpl::SetCancel(std::function<void()>&& eventFunc, DialogProperties& arg)
-{
-    LOGE("ActionSheetModelImpl::SetCancel");
-    EventMarker cancelId(std::move(eventFunc));
-    arg.callbacks.try_emplace("cancel", cancelId);
+void ActionSheetModelImpl::SetCancel(std::function<void()> &&eventFunc,
+                                     DialogProperties &arg) {
+  LOGE("ActionSheetModelImpl::SetCancel");
+  EventMarker cancelId(std::move(eventFunc));
+  arg.callbacks.try_emplace("cancel", cancelId);
 }
 
-void ActionSheetModelImpl::SetConfirm(GestureEventFunc&& gestureEvent, std::function<void()>&& eventFunc,
-    ButtonInfo& buttonInfo, DialogProperties& arg)
-{
-    EventMarker actionId(std::move(eventFunc));
-    arg.primaryId = actionId;
+void ActionSheetModelImpl::SetConfirm(GestureEventFunc &&gestureEvent,
+                                      std::function<void()> &&eventFunc,
+                                      ButtonInfo &buttonInfo,
+                                      DialogProperties &arg) {
+  EventMarker actionId(std::move(eventFunc));
+  arg.primaryId = actionId;
 }
 } // namespace OHOS::Ace::Framework

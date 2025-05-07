@@ -23,7 +23,7 @@
 namespace OHOS::Ace {
 
 class QrcodeElement : public SoleChildElement, public FocusNode {
-    DECLARE_ACE_TYPE(QrcodeElement, SoleChildElement, FocusNode);
+  DECLARE_ACE_TYPE(QrcodeElement, SoleChildElement, FocusNode);
 };
 
 } // namespace OHOS::Ace

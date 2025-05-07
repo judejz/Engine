@@ -23,34 +23,25 @@
 
 namespace OHOS::Ace::NG {
 class WaterFlowContentModifier : public ContentModifier {
-    DECLARE_ACE_TYPE(WaterFlowContentModifier, ContentModifier);
+  DECLARE_ACE_TYPE(WaterFlowContentModifier, ContentModifier);
 
 public:
-    WaterFlowContentModifier();
-    ~WaterFlowContentModifier() override = default;
-    void onDraw(DrawingContext& context) override;
+  WaterFlowContentModifier();
+  ~WaterFlowContentModifier() override = default;
+  void onDraw(DrawingContext &context) override;
 
-    void SetClipOffset(OffsetF offset)
-    {
-        clipOffset_->Set(offset);
-    }
+  void SetClipOffset(OffsetF offset) { clipOffset_->Set(offset); }
 
-    void SetClipSize(SizeF size)
-    {
-        clipSize_->Set(size);
-    }
+  void SetClipSize(SizeF size) { clipSize_->Set(size); }
 
-    void SetClip(bool clip)
-    {
-        clip_->Set(clip);
-    }
+  void SetClip(bool clip) { clip_->Set(clip); }
 
 private:
-    RefPtr<AnimatablePropertyOffsetF> clipOffset_;
-    RefPtr<AnimatablePropertySizeF> clipSize_;
-    RefPtr<PropertyBool> clip_;
+  RefPtr<AnimatablePropertyOffsetF> clipOffset_;
+  RefPtr<AnimatablePropertySizeF> clipSize_;
+  RefPtr<PropertyBool> clip_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(WaterFlowContentModifier);
+  ACE_DISALLOW_COPY_AND_MOVE(WaterFlowContentModifier);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_WATERFLOW_WATER_FLOW_CONTENT_MODIFIER_H

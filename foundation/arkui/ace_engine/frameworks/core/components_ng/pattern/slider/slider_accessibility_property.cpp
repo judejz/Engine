@@ -20,36 +20,33 @@
 #include "core/components_ng/pattern/slider/slider_paint_property.h"
 
 namespace OHOS::Ace::NG {
-std::string SliderAccessibilityProperty::GetText() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, "");
-    auto sliderProperty = frameNode->GetPaintProperty<SliderPaintProperty>();
-    CHECK_NULL_RETURN(sliderProperty, "");
-    return std::to_string(sliderProperty->GetValue().value_or(0));
+std::string SliderAccessibilityProperty::GetText() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, "");
+  auto sliderProperty = frameNode->GetPaintProperty<SliderPaintProperty>();
+  CHECK_NULL_RETURN(sliderProperty, "");
+  return std::to_string(sliderProperty->GetValue().value_or(0));
 }
 
-AccessibilityValue SliderAccessibilityProperty::GetAccessibilityValue() const
-{
-    AccessibilityValue result;
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, result);
-    auto sliderProperty = frameNode->GetPaintProperty<SliderPaintProperty>();
-    CHECK_NULL_RETURN(sliderProperty, result);
-    result.min = sliderProperty->GetMin().value_or(0);
-    result.max = sliderProperty->GetMax().value_or(100.0f);
-    result.current = sliderProperty->GetValue().value_or(0);
-    return result;
+AccessibilityValue SliderAccessibilityProperty::GetAccessibilityValue() const {
+  AccessibilityValue result;
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, result);
+  auto sliderProperty = frameNode->GetPaintProperty<SliderPaintProperty>();
+  CHECK_NULL_RETURN(sliderProperty, result);
+  result.min = sliderProperty->GetMin().value_or(0);
+  result.max = sliderProperty->GetMax().value_or(100.0f);
+  result.current = sliderProperty->GetValue().value_or(0);
+  return result;
 }
 
-void SliderAccessibilityProperty::SetSpecificSupportAction()
-{
-    auto value = GetAccessibilityValue();
-    if (value.current < value.max) {
-        AddSupportAction(AceAction::ACTION_SCROLL_FORWARD);
-    }
-    if (value.min < value.current) {
-        AddSupportAction(AceAction::ACTION_SCROLL_BACKWARD);
-    }
+void SliderAccessibilityProperty::SetSpecificSupportAction() {
+  auto value = GetAccessibilityValue();
+  if (value.current < value.max) {
+    AddSupportAction(AceAction::ACTION_SCROLL_FORWARD);
+  }
+  if (value.min < value.current) {
+    AddSupportAction(AceAction::ACTION_SCROLL_BACKWARD);
+  }
 }
 } // namespace OHOS::Ace::NG

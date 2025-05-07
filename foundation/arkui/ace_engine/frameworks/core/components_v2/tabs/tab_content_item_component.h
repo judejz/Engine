@@ -23,106 +23,76 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT TabContentItemComponent : public ColumnComponent {
-    DECLARE_ACE_TYPE(TabContentItemComponent, ColumnComponent);
+  DECLARE_ACE_TYPE(TabContentItemComponent, ColumnComponent);
 
 public:
-    explicit TabContentItemComponent(std::list<RefPtr<Component>>& children);
-    ~TabContentItemComponent() override = default;
+  explicit TabContentItemComponent(std::list<RefPtr<Component>> &children);
+  ~TabContentItemComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 
-    WeakPtr<V2::TabsComponent> GetTabsComponent() const
-    {
-        return tabsComponent_;
+  WeakPtr<V2::TabsComponent> GetTabsComponent() const { return tabsComponent_; }
+
+  void SetTabsComponent(const WeakPtr<TabsComponent> &tabsComponent) {
+    tabsComponent_ = tabsComponent;
+  }
+
+  void SetBarIcon(const std::string &barIcon) { barIcon_ = barIcon; }
+
+  const std::string &GetBarIcon() const { return barIcon_; }
+
+  void SetBarText(const std::string &barText) { barText_ = barText; }
+
+  const std::string &GetBarText() const { return barText_; }
+
+  void SetBarElementId(ElementIdType id) { tabBarItemElementId_ = id; }
+
+  ElementIdType GetBarElementId() const { return tabBarItemElementId_; }
+
+  RefPtr<Component> ExecuteBuilder() const {
+    if (builder_) {
+      return (*builder_)();
+    } else {
+      return nullptr;
     }
+  }
 
-    void SetTabsComponent(const WeakPtr<TabsComponent>& tabsComponent)
-    {
-        tabsComponent_ = tabsComponent;
+  void SetBuilder(std::function<RefPtr<Component>()> &&builder) {
+    if (builder) {
+      builder_ = std::make_unique<std::function<RefPtr<Component>()>>(
+          std::move(builder));
+    } else {
+      builder_.reset();
     }
+  }
 
-    void SetBarIcon(const std::string& barIcon)
-    {
-        barIcon_ = barIcon;
-    }
+  bool HasBuilder() { return builder_ != nullptr; }
 
-    const std::string& GetBarIcon() const
-    {
-        return barIcon_;
+  RefPtr<Component> ExecuteBarBuilder() const {
+    if (barBuilder_) {
+      return (*barBuilder_)();
     }
+    return nullptr;
+  }
 
-    void SetBarText(const std::string& barText)
-    {
-        barText_ = barText;
+  void SetBarBuilder(std::function<RefPtr<Component>()> &&barBuilder) {
+    if (barBuilder) {
+      barBuilder_ = std::make_unique<std::function<RefPtr<Component>()>>(
+          std::move(barBuilder));
+    } else {
+      barBuilder_.reset();
     }
+  }
 
-    const std::string& GetBarText() const
-    {
-        return barText_;
-    }
-
-    void SetBarElementId(ElementIdType id)
-    {
-        tabBarItemElementId_ = id;
-    }
-
-    ElementIdType GetBarElementId() const
-    {
-        return tabBarItemElementId_;
-    }
-
-    RefPtr<Component> ExecuteBuilder() const
-    {
-        if (builder_) {
-            return (*builder_)();
-        } else {
-            return nullptr;
-        }
-    }
-
-    void SetBuilder(std::function<RefPtr<Component>()>&& builder)
-    {
-        if (builder) {
-            builder_ = std::make_unique<std::function<RefPtr<Component>()>>(std::move(builder));
-        } else {
-            builder_.reset();
-        }
-    }
-
-    bool HasBuilder()
-    {
-        return builder_ != nullptr;
-    }
-
-    RefPtr<Component> ExecuteBarBuilder() const
-    {
-        if (barBuilder_) {
-            return (*barBuilder_)();
-        }
-        return nullptr;
-    }
-
-    void SetBarBuilder(std::function<RefPtr<Component>()>&& barBuilder)
-    {
-        if (barBuilder) {
-            barBuilder_ = std::make_unique<std::function<RefPtr<Component>()>>(std::move(barBuilder));
-        } else {
-            barBuilder_.reset();
-        }
-    }
-
-    bool HasBarBuilder()
-    {
-        return barBuilder_ != nullptr;
-    }
+  bool HasBarBuilder() { return barBuilder_ != nullptr; }
 
 private:
-    WeakPtr<TabsComponent> tabsComponent_;
-    std::string barIcon_;
-    std::string barText_;
-    std::unique_ptr<std::function<RefPtr<Component>()>> builder_ = nullptr;
-    std::unique_ptr<std::function<RefPtr<Component>()>> barBuilder_ = nullptr;
-    ElementIdType tabBarItemElementId_ = ElementRegister::UndefinedElementId;
+  WeakPtr<TabsComponent> tabsComponent_;
+  std::string barIcon_;
+  std::string barText_;
+  std::unique_ptr<std::function<RefPtr<Component>()>> builder_ = nullptr;
+  std::unique_ptr<std::function<RefPtr<Component>()>> barBuilder_ = nullptr;
+  ElementIdType tabBarItemElementId_ = ElementRegister::UndefinedElementId;
 };
 
 } // namespace OHOS::Ace::V2

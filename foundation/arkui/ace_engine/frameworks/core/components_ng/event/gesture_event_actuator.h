@@ -27,25 +27,24 @@ namespace OHOS::Ace::NG {
 using OnAccessibilityEventFunc = std::function<void(AccessibilityEventType)>;
 
 class GestureEventActuator : public virtual AceType {
-    DECLARE_ACE_TYPE(GestureEventActuator, AceType)
+  DECLARE_ACE_TYPE(GestureEventActuator, AceType)
 public:
-    GestureEventActuator() = default;
-    ~GestureEventActuator() override = default;
+  GestureEventActuator() = default;
+  ~GestureEventActuator() override = default;
 
-    virtual void OnCollectTouchTarget(const OffsetF& coordinateOffset, const TouchRestrict& touchRestrict,
-        const GetEventTargetImpl& getEventTargetImpl, TouchTestResult& result, ResponseLinkResult& responseLinkResult)
-    {}
+  virtual void OnCollectTouchTarget(
+      const OffsetF &coordinateOffset, const TouchRestrict &touchRestrict,
+      const GetEventTargetImpl &getEventTargetImpl, TouchTestResult &result,
+      ResponseLinkResult &responseLinkResult) {}
 
-    void SetOnAccessibility(OnAccessibilityEventFunc onAccessibilityEvent)
-    {
-        onAccessibilityEventFunc_ = std::move(onAccessibilityEvent);
-    }
+  void SetOnAccessibility(OnAccessibilityEventFunc onAccessibilityEvent) {
+    onAccessibilityEventFunc_ = std::move(onAccessibilityEvent);
+  }
 
-    virtual void AddTouchListener(const TouchRestrict& touchRestrict)
-    {}
+  virtual void AddTouchListener(const TouchRestrict &touchRestrict) {}
 
 protected:
-    OnAccessibilityEventFunc onAccessibilityEventFunc_ = nullptr;
+  OnAccessibilityEventFunc onAccessibilityEventFunc_ = nullptr;
 };
 
 } // namespace OHOS::Ace::NG

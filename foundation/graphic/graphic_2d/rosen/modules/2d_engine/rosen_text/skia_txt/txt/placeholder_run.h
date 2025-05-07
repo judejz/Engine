@@ -22,26 +22,26 @@ namespace OHOS {
 namespace Rosen {
 namespace SPText {
 enum class PlaceholderAlignment {
-    BASELINE,
-    ABOVE_BASELINE,
-    BELOW_BASELINE,
-    TOP,
-    BOTTOM,
-    MIDDLE,
+  BASELINE,
+  ABOVE_BASELINE,
+  BELOW_BASELINE,
+  TOP,
+  BOTTOM,
+  MIDDLE,
 };
 
 class PlaceholderRun {
 public:
-    PlaceholderRun();
+  PlaceholderRun();
 
-    PlaceholderRun(double width, double height, PlaceholderAlignment alignment, TextBaseline baseline,
-        double baselineOffset);
+  PlaceholderRun(double width, double height, PlaceholderAlignment alignment,
+                 TextBaseline baseline, double baselineOffset);
 
-    double width = 0;
-    double height = 0;
-    PlaceholderAlignment alignment = PlaceholderAlignment::BASELINE;
-    TextBaseline baseline = TextBaseline::ALPHABETIC;
-    double baselineOffset = 0;
+  double width = 0;
+  double height = 0;
+  PlaceholderAlignment alignment = PlaceholderAlignment::BASELINE;
+  TextBaseline baseline = TextBaseline::ALPHABETIC;
+  double baselineOffset = 0;
 };
 } // namespace SPText
 } // namespace Rosen

@@ -21,17 +21,17 @@
 namespace OHOS::Ace {
 
 class FlushEvent : public virtual AceType {
-    DECLARE_ACE_TYPE(FlushEvent, AceType);
+  DECLARE_ACE_TYPE(FlushEvent, AceType);
 
 public:
-    // Will be called before flush every vsync.
-    virtual void OnPreFlush() {}
+  // Will be called before flush every vsync.
+  virtual void OnPreFlush() {}
 
-    // Will be called after flush build in every vsync.
-    virtual void OnPostAnimationFlush() {}
+  // Will be called after flush build in every vsync.
+  virtual void OnPostAnimationFlush() {}
 
-    // Will be called after flush every vsync.
-    virtual void OnPostFlush() = 0;
+  // Will be called after flush every vsync.
+  virtual void OnPostFlush() = 0;
 };
 
 } // namespace OHOS::Ace

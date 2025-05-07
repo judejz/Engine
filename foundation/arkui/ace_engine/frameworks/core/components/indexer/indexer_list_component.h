@@ -23,85 +23,79 @@
 namespace OHOS::Ace {
 
 class IndexerListComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(IndexerListComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(IndexerListComponent, SoleChildComponent);
 
 public:
-    IndexerListComponent(const RefPtr<ListComponent>& list, bool circleMode = false, bool isRightToLeft = false,
-        bool bubble = true, bool multiLanguage = false)
-    {
-        if (list) {
-            list_ = list;
-            SetRightToLeft(isRightToLeft);
-            indexer_ = AceType::MakeRefPtr<IndexerComponent>(list_, circleMode, bubble, multiLanguage);
-            indexer_->SetController(list_->GetPositionController());
-            BuildChildren();
-            LOGI("[indexer] create ListComponent circle:%{public}d, RTL:%{public}d.", circleMode, isRightToLeft);
-        } else {
-            LOGE("[indexer] list is nullptr, create indexer failed.");
-        }
+  IndexerListComponent(const RefPtr<ListComponent> &list,
+                       bool circleMode = false, bool isRightToLeft = false,
+                       bool bubble = true, bool multiLanguage = false) {
+    if (list) {
+      list_ = list;
+      SetRightToLeft(isRightToLeft);
+      indexer_ = AceType::MakeRefPtr<IndexerComponent>(list_, circleMode,
+                                                       bubble, multiLanguage);
+      indexer_->SetController(list_->GetPositionController());
+      BuildChildren();
+      LOGI("[indexer] create ListComponent circle:%{public}d, RTL:%{public}d.",
+           circleMode, isRightToLeft);
+    } else {
+      LOGE("[indexer] list is nullptr, create indexer failed.");
     }
+  }
 
-    IndexerListComponent(const RefPtr<ListComponent>& list, const std::vector<std::string>& label,
-        bool circleMode = false, bool isRightToLeft = false, bool bubble = true, bool multiLanguage = false)
-    {
-        if (list) {
-            list_ = list;
-            SetRightToLeft(isRightToLeft);
-            indexer_ = AceType::MakeRefPtr<IndexerComponent>(list_, circleMode, label, bubble, multiLanguage);
-            indexer_->SetController(list_->GetPositionController());
-            BuildChildren();
-            LOGI("[indexer] create ListComponent circle:%{public}d, RTL:%{public}d.", circleMode, isRightToLeft);
-        } else {
-            LOGE("[indexer] list is nullptr, create indexer failed.");
-        }
+  IndexerListComponent(const RefPtr<ListComponent> &list,
+                       const std::vector<std::string> &label,
+                       bool circleMode = false, bool isRightToLeft = false,
+                       bool bubble = true, bool multiLanguage = false) {
+    if (list) {
+      list_ = list;
+      SetRightToLeft(isRightToLeft);
+      indexer_ = AceType::MakeRefPtr<IndexerComponent>(list_, circleMode, label,
+                                                       bubble, multiLanguage);
+      indexer_->SetController(list_->GetPositionController());
+      BuildChildren();
+      LOGI("[indexer] create ListComponent circle:%{public}d, RTL:%{public}d.",
+           circleMode, isRightToLeft);
+    } else {
+      LOGE("[indexer] list is nullptr, create indexer failed.");
     }
+  }
 
-    ~IndexerListComponent() override = default;
+  ~IndexerListComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void AppendChild(const RefPtr<Component>& child);
-    void InsertChild(uint32_t position, const RefPtr<Component>& child);
-    void RemoveChild(const RefPtr<Component>& child);
+  void AppendChild(const RefPtr<Component> &child);
+  void InsertChild(uint32_t position, const RefPtr<Component> &child);
+  void RemoveChild(const RefPtr<Component> &child);
 
-    void BuildChildren();
+  void BuildChildren();
 
-    void SetIndexerChangeEvent(const EventMarker& indexChange)
-    {
-        if (indexer_) {
-            indexer_->SetIndexerChange(indexChange);
-        }
+  void SetIndexerChangeEvent(const EventMarker &indexChange) {
+    if (indexer_) {
+      indexer_->SetIndexerChange(indexChange);
     }
+  }
 
-    const RefPtr<IndexerComponent>& GetIndexer() const
-    {
-        return indexer_;
-    }
+  const RefPtr<IndexerComponent> &GetIndexer() const { return indexer_; }
 
-    int32_t GetItemCountInList() const
-    {
-        if (!list_) {
-            return 0;
-        }
-        return list_->GetChildren().size();
+  int32_t GetItemCountInList() const {
+    if (!list_) {
+      return 0;
     }
+    return list_->GetChildren().size();
+  }
 
-    void SetRightToLeft(bool isRightToLeft)
-    {
-        isRightToLeft_ = isRightToLeft;
-    }
+  void SetRightToLeft(bool isRightToLeft) { isRightToLeft_ = isRightToLeft; }
 
-    void SetBubbleEnabled(bool enable)
-    {
-        indexer_->SetBubbleEnabled(enable);
-    }
+  void SetBubbleEnabled(bool enable) { indexer_->SetBubbleEnabled(enable); }
 
 private:
-    RefPtr<ListComponent> list_;
-    RefPtr<IndexerComponent> indexer_;
-    RefPtr<StackComponent> stack_;
-    bool isRightToLeft_ = false;
+  RefPtr<ListComponent> list_;
+  RefPtr<IndexerComponent> indexer_;
+  RefPtr<StackComponent> stack_;
+  bool isRightToLeft_ = false;
 };
 
 } // namespace OHOS::Ace

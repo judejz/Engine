@@ -20,14 +20,14 @@
 
 namespace OHOS::Ace {
 class RosenRenderWatchSlider final : public RenderWatchSlider {
-    DECLARE_ACE_TYPE(RosenRenderWatchSlider, RenderWatchSlider);
+  DECLARE_ACE_TYPE(RosenRenderWatchSlider, RenderWatchSlider);
 
 public:
-    RosenRenderWatchSlider() = default;
-    ~RosenRenderWatchSlider() override = default;
+  RosenRenderWatchSlider() = default;
+  ~RosenRenderWatchSlider() override = default;
 
 private:
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 };
 } // namespace OHOS::Ace
 

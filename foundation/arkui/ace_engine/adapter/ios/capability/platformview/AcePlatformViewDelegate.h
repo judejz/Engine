@@ -19,9 +19,11 @@
 
 @protocol AcePlatformViewDelegate <NSObject>
 
-- (void)registerBufferWithInstanceId:(int32_t)instanceId textureId:(int64_t)textureId
-    texturePixelBuffer:(void*)texturePixelBuffer;
-- (void)unregisterBufferWithInstanceId:(int32_t)instanceId textureId:(int64_t)textureId;
+- (void)registerBufferWithInstanceId:(int32_t)instanceId
+                           textureId:(int64_t)textureId
+                  texturePixelBuffer:(void *)texturePixelBuffer;
+- (void)unregisterBufferWithInstanceId:(int32_t)instanceId
+                             textureId:(int64_t)textureId;
 
 @end
 

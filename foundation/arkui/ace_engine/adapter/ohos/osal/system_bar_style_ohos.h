@@ -25,18 +25,20 @@
 
 namespace OHOS::Ace {
 class SystemBarStyleOhos : public SystemBarStyle {
-    DECLARE_ACE_TYPE(SystemBarStyleOhos, SystemBarStyle)
+  DECLARE_ACE_TYPE(SystemBarStyleOhos, SystemBarStyle)
 public:
-    SystemBarStyleOhos() = default;
-    ~SystemBarStyleOhos() = default;
+  SystemBarStyleOhos() = default;
+  ~SystemBarStyleOhos() = default;
 
-    static RefPtr<SystemBarStyleOhos> GetCurrentSystemBarStyle(const sptr<Rosen::Window>& window);
-    static void SetSystemBarStyle(const sptr<Rosen::Window>& window, const RefPtr<SystemBarStyle>& style);
+  static RefPtr<SystemBarStyleOhos>
+  GetCurrentSystemBarStyle(const sptr<Rosen::Window> &window);
+  static void SetSystemBarStyle(const sptr<Rosen::Window> &window,
+                                const RefPtr<SystemBarStyle> &style);
 
 private:
-    friend class SystemBarStyle;
-    std::map<Rosen::WindowType, Rosen::SystemBarPropertyFlag> propertyFlags_;
-    std::map<Rosen::WindowType, Rosen::SystemBarProperty> properties_;
+  friend class SystemBarStyle;
+  std::map<Rosen::WindowType, Rosen::SystemBarPropertyFlag> propertyFlags_;
+  std::map<Rosen::WindowType, Rosen::SystemBarProperty> properties_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_SYSTEM_BAR_STYLE_OHOS_H

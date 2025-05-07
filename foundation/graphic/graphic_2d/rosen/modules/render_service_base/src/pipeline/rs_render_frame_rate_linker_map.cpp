@@ -19,38 +19,37 @@
 
 namespace OHOS {
 namespace Rosen {
-RSRenderFrameRateLinkerMap::RSRenderFrameRateLinkerMap()
-{
+RSRenderFrameRateLinkerMap::RSRenderFrameRateLinkerMap() {}
+
+bool RSRenderFrameRateLinkerMap::RegisterFrameRateLinker(
+    const std::shared_ptr<RSRenderFrameRateLinker> &linkerPtr) {
+  FrameRateLinkerId id = linkerPtr->GetId();
+  if (frameRateLinkerMap_.count(id)) {
+    return false;
+  }
+  frameRateLinkerMap_.emplace(id, linkerPtr);
+  return true;
 }
 
-bool RSRenderFrameRateLinkerMap::RegisterFrameRateLinker(const std::shared_ptr<RSRenderFrameRateLinker>& linkerPtr)
-{
-    FrameRateLinkerId id = linkerPtr->GetId();
-    if (frameRateLinkerMap_.count(id)) {
-        return false;
-    }
-    frameRateLinkerMap_.emplace(id, linkerPtr);
-    return true;
+void RSRenderFrameRateLinkerMap::UnregisterFrameRateLinker(
+    FrameRateLinkerId id) {
+  frameRateLinkerMap_.erase(id);
 }
 
-void RSRenderFrameRateLinkerMap::UnregisterFrameRateLinker(FrameRateLinkerId id)
-{
-    frameRateLinkerMap_.erase(id);
+void RSRenderFrameRateLinkerMap::FilterFrameRateLinkerByPid(pid_t pid) {
+  ROSEN_LOGD("RSRenderFrameRateLinkerMap::FilterFrameRateLinkerByPid removing "
+             "all linker belong to pid %{public}llu",
+             (unsigned long long)pid);
+  // remove all nodes belong to given pid (by matching higher 32 bits of node
+  // id)
+  EraseIf(frameRateLinkerMap_, [pid](const auto &pair) -> bool {
+    return ExtractPid(pair.first) == pid;
+  });
 }
 
-void RSRenderFrameRateLinkerMap::FilterFrameRateLinkerByPid(pid_t pid)
-{
-    ROSEN_LOGD("RSRenderFrameRateLinkerMap::FilterFrameRateLinkerByPid removing all linker belong to pid %{public}llu",
-        (unsigned long long)pid);
-    // remove all nodes belong to given pid (by matching higher 32 bits of node id)
-    EraseIf(frameRateLinkerMap_, [pid](const auto& pair) -> bool {
-        return ExtractPid(pair.first) == pid;
-    });
-}
-
-std::shared_ptr<RSRenderFrameRateLinker> RSRenderFrameRateLinkerMap::GetFrameRateLinker(FrameRateLinkerId id)
-{
-    return frameRateLinkerMap_.count(id) ? frameRateLinkerMap_[id] : nullptr;
+std::shared_ptr<RSRenderFrameRateLinker>
+RSRenderFrameRateLinkerMap::GetFrameRateLinker(FrameRateLinkerId id) {
+  return frameRateLinkerMap_.count(id) ? frameRateLinkerMap_[id] : nullptr;
 }
 } // namespace Rosen
 } // namespace OHOS

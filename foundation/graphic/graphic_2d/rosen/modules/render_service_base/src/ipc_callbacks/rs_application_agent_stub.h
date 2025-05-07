@@ -25,15 +25,17 @@
 
 namespace OHOS {
 namespace Rosen {
-class RSB_EXPORT RSApplicationAgentStub : public IRemoteStub<IApplicationAgent> {
+class RSB_EXPORT RSApplicationAgentStub
+    : public IRemoteStub<IApplicationAgent> {
 public:
-    RSApplicationAgentStub() = default;
-    ~RSApplicationAgentStub() = default;
+  RSApplicationAgentStub() = default;
+  ~RSApplicationAgentStub() = default;
 
-    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
+  int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option) override;
 
 private:
-    static const RSInterfaceCodeSecurityManager securityManager_;
+  static const RSInterfaceCodeSecurityManager securityManager_;
 };
 } // namespace Rosen
 } // namespace OHOS

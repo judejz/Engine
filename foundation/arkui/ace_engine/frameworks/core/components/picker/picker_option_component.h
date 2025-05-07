@@ -24,131 +24,66 @@
 namespace OHOS::Ace {
 
 class PickerOptionComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(PickerOptionComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(PickerOptionComponent, SoleChildComponent);
 
 public:
-    PickerOptionComponent();
-    ~PickerOptionComponent() override = default;
+  PickerOptionComponent();
+  ~PickerOptionComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    void Initialize();
+  void Initialize();
 
-    bool GetSelected() const
-    {
-        return selected_;
-    }
-    void SetSelected(bool value)
-    {
-        selected_ = value;
-    }
+  bool GetSelected() const { return selected_; }
+  void SetSelected(bool value) { selected_ = value; }
 
-    bool GetAutoLayout() const
-    {
-        return autoLayout_;
-    }
-    void SetAutoLayout(bool value)
-    {
-        autoLayout_ = value;
-    }
+  bool GetAutoLayout() const { return autoLayout_; }
+  void SetAutoLayout(bool value) { autoLayout_ = value; }
 
-    const std::string& GetText() const
-    {
-        return text_;
-    }
-    void SetText(const std::string& value)
-    {
-        text_ = value;
-    }
+  const std::string &GetText() const { return text_; }
+  void SetText(const std::string &value) { text_ = value; }
 
-    const RefPtr<PickerTheme>& GetTheme() const
-    {
-        return theme_;
-    }
-    void SetTheme(const RefPtr<PickerTheme>& value)
-    {
-        theme_ = value;
-    }
+  const RefPtr<PickerTheme> &GetTheme() const { return theme_; }
+  void SetTheme(const RefPtr<PickerTheme> &value) { theme_ = value; }
 
-    uint32_t GetIndex() const
-    {
-        return index_;
-    }
-    void SetIndex(uint32_t value)
-    {
-        index_ = value;
-    }
+  uint32_t GetIndex() const { return index_; }
+  void SetIndex(uint32_t value) { index_ = value; }
 
-    const RefPtr<TextComponent>& GetTextComponent()
-    {
-        return textComponent_;
-    }
+  const RefPtr<TextComponent> &GetTextComponent() { return textComponent_; }
 
-    const RefPtr<BoxComponent>& GetBoxComponent()
-    {
-        return boxComponent_;
-    }
+  const RefPtr<BoxComponent> &GetBoxComponent() { return boxComponent_; }
 
-    bool GetAlignTop() const
-    {
-        return alignTop_;
-    }
-    void SetAlignTop(bool value)
-    {
-        alignTop_ = value;
-    }
+  bool GetAlignTop() const { return alignTop_; }
+  void SetAlignTop(bool value) { alignTop_ = value; }
 
-    bool GetAlignBottom() const
-    {
-        return alignBottom_;
-    }
-    void SetAlignBottom(bool value)
-    {
-        alignBottom_ = value;
-    }
+  bool GetAlignBottom() const { return alignBottom_; }
+  void SetAlignBottom(bool value) { alignBottom_ = value; }
 
-    bool GetDisappear() const
-    {
-        return disappear_;
-    }
-    void SetDisappear(bool value)
-    {
-        disappear_ = value;
-    }
+  bool GetDisappear() const { return disappear_; }
+  void SetDisappear(bool value) { disappear_ = value; }
 
-    const Dimension& GetFixHeight() const
-    {
-        return fixHeight_;
-    }
-    void SetFixHeight(const Dimension& value)
-    {
-        fixHeight_ = value;
-    }
+  const Dimension &GetFixHeight() const { return fixHeight_; }
+  void SetFixHeight(const Dimension &value) { fixHeight_ = value; }
 
-    bool GetDefaultHeight() const
-    {
-        return defaultHeight_;
-    }
+  bool GetDefaultHeight() const { return defaultHeight_; }
 
-    void SetDefaultHeight(bool value)
-    {
-        defaultHeight_ = value;
-    }
+  void SetDefaultHeight(bool value) { defaultHeight_ = value; }
+
 private:
-    bool selected_ = false;
-    bool autoLayout_ = false;
-    bool alignTop_ = false;
-    bool alignBottom_ = false;
-    bool disappear_ = false;
-    std::string text_;
-    uint32_t index_ = 0;
-    RefPtr<PickerTheme> theme_;
-    Dimension fixHeight_;
-    bool defaultHeight_ = false;
+  bool selected_ = false;
+  bool autoLayout_ = false;
+  bool alignTop_ = false;
+  bool alignBottom_ = false;
+  bool disappear_ = false;
+  std::string text_;
+  uint32_t index_ = 0;
+  RefPtr<PickerTheme> theme_;
+  Dimension fixHeight_;
+  bool defaultHeight_ = false;
 
-    RefPtr<BoxComponent> boxComponent_;
-    RefPtr<TextComponent> textComponent_;
+  RefPtr<BoxComponent> boxComponent_;
+  RefPtr<TextComponent> textComponent_;
 };
 
 } // namespace OHOS::Ace

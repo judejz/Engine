@@ -28,99 +28,110 @@ namespace OHOS::Ace {
 
 class AceFormAbility final : public OHOS::AppExecFwk::Ability {
 public:
-    AceFormAbility();
-    virtual ~AceFormAbility() = default;
-    void OnStart(const OHOS::AAFwk::Want& want, sptr<AAFwk::SessionInfo> sessionInfo = nullptr) override;
-    void OnStop() override;
-    sptr<IRemoteObject> OnConnect(const OHOS::AAFwk::Want& want) override;
-    void OnDisconnect(const OHOS::AAFwk::Want& want) override;
+  AceFormAbility();
+  virtual ~AceFormAbility() = default;
+  void OnStart(const OHOS::AAFwk::Want &want,
+               sptr<AAFwk::SessionInfo> sessionInfo = nullptr) override;
+  void OnStop() override;
+  sptr<IRemoteObject> OnConnect(const OHOS::AAFwk::Want &want) override;
+  void OnDisconnect(const OHOS::AAFwk::Want &want) override;
 
-    /**
-     * @brief Called to return a FormProviderInfo object.
-     *
-     * <p>You must override this method if your ability will serve as a form provider to provide a form for clients.
-     * The default implementation returns nullptr. </p>
-     *
-     * @param want   Indicates the detailed information for creating a FormProviderInfo.
-     *               The Want object must include the form ID, form name of the form,
-     *               which can be obtained from Ability#PARAM_FORM_IDENTITY_KEY,
-     *               Ability#PARAM_FORM_NAME_KEY, and Ability#PARAM_FORM_DIMENSION_KEY,
-     *               respectively. Such form information must be managed as persistent data for further form
-     *               acquisition, update, and deletion.
-     *
-     * @return Returns the created FormProviderInfo object.
-     */
-    OHOS::AppExecFwk::FormProviderInfo OnCreate(const OHOS::AAFwk::Want& want) override;
+  /**
+   * @brief Called to return a FormProviderInfo object.
+   *
+   * <p>You must override this method if your ability will serve as a form
+   * provider to provide a form for clients. The default implementation returns
+   * nullptr. </p>
+   *
+   * @param want   Indicates the detailed information for creating a
+   * FormProviderInfo. The Want object must include the form ID, form name of
+   * the form, which can be obtained from Ability#PARAM_FORM_IDENTITY_KEY,
+   *               Ability#PARAM_FORM_NAME_KEY, and
+   * Ability#PARAM_FORM_DIMENSION_KEY, respectively. Such form information must
+   * be managed as persistent data for further form acquisition, update, and
+   * deletion.
+   *
+   * @return Returns the created FormProviderInfo object.
+   */
+  OHOS::AppExecFwk::FormProviderInfo
+  OnCreate(const OHOS::AAFwk::Want &want) override;
 
-    /**
-     * @brief Called to notify the form provider that a specified form has been deleted. Override this method if
-     * you want your application, as the form provider, to be notified of form deletion.
-     *
-     * @param formId Indicates the ID of the deleted form.
-     * @return None.
-     */
-    void OnDelete(const int64_t formId) override;
+  /**
+   * @brief Called to notify the form provider that a specified form has been
+   * deleted. Override this method if you want your application, as the form
+   * provider, to be notified of form deletion.
+   *
+   * @param formId Indicates the ID of the deleted form.
+   * @return None.
+   */
+  void OnDelete(const int64_t formId) override;
 
-    /**
-     * @brief Called to notify the form provider to update a specified form.
-     *
-     * @param formId Indicates the ID of the form to update.
-     * @param message Form event message.
-     */
-    void OnTriggerEvent(const int64_t formId, const std::string& message) override;
+  /**
+   * @brief Called to notify the form provider to update a specified form.
+   *
+   * @param formId Indicates the ID of the form to update.
+   * @param message Form event message.
+   */
+  void OnTriggerEvent(const int64_t formId,
+                      const std::string &message) override;
 
-    /**
-     * @brief Called to notify the form supplier to acquire form state.
-     *
-     * @param want Indicates the detailed information about the form to be obtained, including
-     *             the bundle name, module name, ability name, form name and form dimension.
-     */
-    virtual AppExecFwk::FormState OnAcquireFormState(const OHOS::AAFwk::Want& want) override;
+  /**
+   * @brief Called to notify the form supplier to acquire form state.
+   *
+   * @param want Indicates the detailed information about the form to be
+   * obtained, including the bundle name, module name, ability name, form name
+   * and form dimension.
+   */
+  virtual AppExecFwk::FormState
+  OnAcquireFormState(const OHOS::AAFwk::Want &want) override;
 
-    /**
-     * @brief Called to notify the form provider to update a specified form.
-     *
-     * @param formId Indicates the ID of the form to update.
-     * @param wantParams Indicates the params of form to update.
-     * @return none.
-     */
-    void OnUpdate(const int64_t formId, const OHOS::AAFwk::WantParams &wantParams) override;
+  /**
+   * @brief Called to notify the form provider to update a specified form.
+   *
+   * @param formId Indicates the ID of the form to update.
+   * @param wantParams Indicates the params of form to update.
+   * @return none.
+   */
+  void OnUpdate(const int64_t formId,
+                const OHOS::AAFwk::WantParams &wantParams) override;
 
-    /**
-     * @brief Called when the form provider is notified that a temporary form is successfully converted to
-     * a normal form.
-     *
-     * @param formId Indicates the ID of the form.
-     * @return None.
-     */
-    void OnCastTemptoNormal(const int64_t formId) override;
+  /**
+   * @brief Called when the form provider is notified that a temporary form is
+   * successfully converted to a normal form.
+   *
+   * @param formId Indicates the ID of the form.
+   * @return None.
+   */
+  void OnCastTemptoNormal(const int64_t formId) override;
 
-    /**
-     * @brief Called when the form provider receives form events from the fms.
-     *
-     * @param formEventsMap Indicates the form events occurred. The key in the Map object indicates the form ID,
-     *                      and the value indicates the event type, which can be either FORM_VISIBLE
-     *                      or FORM_INVISIBLE. FORM_VISIBLE means that the form becomes visible,
-     *                      and FORM_INVISIBLE means that the form becomes invisible.
-     * @return none.
-     */
-    void OnVisibilityChanged(const std::map<int64_t, int32_t>& formEventsMap) override;
+  /**
+   * @brief Called when the form provider receives form events from the fms.
+   *
+   * @param formEventsMap Indicates the form events occurred. The key in the Map
+   * object indicates the form ID, and the value indicates the event type, which
+   * can be either FORM_VISIBLE or FORM_INVISIBLE. FORM_VISIBLE means that the
+   * form becomes visible, and FORM_INVISIBLE means that the form becomes
+   * invisible.
+   * @return none.
+   */
+  void
+  OnVisibilityChanged(const std::map<int64_t, int32_t> &formEventsMap) override;
 
-    bool OnShare(int64_t formId, OHOS::AAFwk::WantParams &wantParams) override;
+  bool OnShare(int64_t formId, OHOS::AAFwk::WantParams &wantParams) override;
 
-    /**
-     * @brief Acquire a form provider remote object.
-     * @return Returns form provider remote object.
-     */
-    sptr<IRemoteObject> GetFormRemoteObject();
+  /**
+   * @brief Acquire a form provider remote object.
+   * @return Returns form provider remote object.
+   */
+  sptr<IRemoteObject> GetFormRemoteObject();
 
 private:
-    void LoadFormEnv(const OHOS::AAFwk::Want& want);
+  void LoadFormEnv(const OHOS::AAFwk::Want &want);
 
-    int32_t instanceId_;
-    static const std::string START_PARAMS_KEY;
-    static const std::string URI;
-    sptr<IRemoteObject> formProviderRemoteObject_;
+  int32_t instanceId_;
+  static const std::string START_PARAMS_KEY;
+  static const std::string URI;
+  sptr<IRemoteObject> formProviderRemoteObject_;
 };
 
 } // namespace OHOS::Ace

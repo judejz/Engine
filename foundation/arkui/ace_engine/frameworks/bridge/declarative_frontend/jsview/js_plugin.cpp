@@ -32,168 +32,170 @@ namespace OHOS::Ace {
 std::unique_ptr<PluginModel> PluginModel::instance_;
 std::mutex PluginModel::mutex_;
 
-PluginModel* PluginModel::GetInstance()
-{
+PluginModel *PluginModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::PluginModelNG());
+      instance_.reset(new NG::PluginModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::PluginModelNG());
-            } else {
-                instance_.reset(new Framework::PluginModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::PluginModelNG());
+      } else {
+        instance_.reset(new Framework::PluginModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 } // namespace OHOS::Ace
 namespace OHOS::Ace::Framework {
-void JSPlugin::Create(const JSCallbackInfo& info)
-{
-    if (!info[0]->IsObject()) {
-        return;
+void JSPlugin::Create(const JSCallbackInfo &info) {
+  if (!info[0]->IsObject()) {
+    return;
+  }
+
+  // Parse template
+  RequestPluginInfo pluginInfo;
+  auto obj = JSRef<JSObject>::Cast(info[0]);
+  auto templateObj = obj->GetProperty("template");
+  if (templateObj->IsObject()) {
+    auto jstemplateObj = JSRef<JSObject>::Cast(templateObj);
+    auto sourceVal = jstemplateObj->GetProperty("source");
+    if (sourceVal->IsString()) {
+      pluginInfo.pluginName = sourceVal->ToString();
+    }
+    auto abilityVal = jstemplateObj->GetProperty("ability");
+    if (!abilityVal->IsEmpty() && abilityVal->IsString()) {
+      pluginInfo.bundleName = abilityVal->ToString();
     }
 
-    // Parse template
-    RequestPluginInfo pluginInfo;
-    auto obj = JSRef<JSObject>::Cast(info[0]);
-    auto templateObj = obj->GetProperty("template");
-    if (templateObj->IsObject()) {
-        auto jstemplateObj = JSRef<JSObject>::Cast(templateObj);
-        auto sourceVal = jstemplateObj->GetProperty("source");
-        if (sourceVal->IsString()) {
-            pluginInfo.pluginName = sourceVal->ToString();
-        }
-        auto abilityVal = jstemplateObj->GetProperty("ability");
-        if (!abilityVal->IsEmpty() && abilityVal->IsString()) {
-            pluginInfo.bundleName = abilityVal->ToString();
-        }
+    auto bundleValue = jstemplateObj->GetProperty("bundleName");
+    if (!bundleValue->IsEmpty() && bundleValue->IsString()) {
+      pluginInfo.bundleName = bundleValue->ToString();
+    }
+  }
+  if (pluginInfo.bundleName.size() > PATH_MAX ||
+      pluginInfo.pluginName.size() > PATH_MAX) {
+    return;
+  }
+  // Parse data
+  auto dataValue = obj->GetProperty("data");
 
-        auto bundleValue = jstemplateObj->GetProperty("bundleName");
-        if (!bundleValue->IsEmpty() && bundleValue->IsString()) {
-            pluginInfo.bundleName = bundleValue->ToString();
-        }
-    }
-    if (pluginInfo.bundleName.size() > PATH_MAX || pluginInfo.pluginName.size() > PATH_MAX) {
-        return;
-    }
-    // Parse data
-    auto dataValue = obj->GetProperty("data");
-
-    PluginModel::GetInstance()->Create(pluginInfo);
-    if (dataValue->IsObject()) {
-        PluginModel::GetInstance()->SetData(dataValue->ToString());
-    }
+  PluginModel::GetInstance()->Create(pluginInfo);
+  if (dataValue->IsObject()) {
+    PluginModel::GetInstance()->SetData(dataValue->ToString());
+  }
 }
 
-void JSPlugin::JsSize(const JSCallbackInfo& info)
-{
-    if (!info[0]->IsObject()) {
-        return;
-    }
+void JSPlugin::JsSize(const JSCallbackInfo &info) {
+  if (!info[0]->IsObject()) {
+    return;
+  }
 
-    JSRef<JSObject> sizeObj = JSRef<JSObject>::Cast(info[0]);
-    JSRef<JSVal> widthValue = sizeObj->GetProperty("width");
-    CalcDimension width = 0.0_vp;
-    if (!ParseJsDimensionVp(widthValue, width)) {
-        return;
-    }
-    JSRef<JSVal> heightValue = sizeObj->GetProperty("height");
-    CalcDimension height = 0.0_vp;
-    if (!ParseJsDimensionVp(heightValue, height)) {
-        return;
-    }
-    PluginModel::GetInstance()->SetPluginSize(width.IsValid() ? width : 0.0_vp, height.IsValid() ? height : 0.0_vp);
+  JSRef<JSObject> sizeObj = JSRef<JSObject>::Cast(info[0]);
+  JSRef<JSVal> widthValue = sizeObj->GetProperty("width");
+  CalcDimension width = 0.0_vp;
+  if (!ParseJsDimensionVp(widthValue, width)) {
+    return;
+  }
+  JSRef<JSVal> heightValue = sizeObj->GetProperty("height");
+  CalcDimension height = 0.0_vp;
+  if (!ParseJsDimensionVp(heightValue, height)) {
+    return;
+  }
+  PluginModel::GetInstance()->SetPluginSize(width.IsValid() ? width : 0.0_vp,
+                                            height.IsValid() ? height : 0.0_vp);
 }
 
-void JSPlugin::JsWidth(const JSCallbackInfo& info)
-{
-    CalcDimension value;
-    if (!ParseJsDimensionVp(info[0], value)) {
-        return;
-    }
+void JSPlugin::JsWidth(const JSCallbackInfo &info) {
+  CalcDimension value;
+  if (!ParseJsDimensionVp(info[0], value)) {
+    return;
+  }
 
-    if (LessNotEqual(value.Value(), 0.0)) {
-        value.SetValue(0.0);
-    }
+  if (LessNotEqual(value.Value(), 0.0)) {
+    value.SetValue(0.0);
+  }
 
-    PluginModel::GetInstance()->SetWidth(value.IsValid() ? value : 0.0_vp);
+  PluginModel::GetInstance()->SetWidth(value.IsValid() ? value : 0.0_vp);
 }
 
-void JSPlugin::JsHeight(const JSCallbackInfo& info)
-{
-    CalcDimension value;
-    if (!ParseJsDimensionVp(info[0], value)) {
-        return;
-    }
+void JSPlugin::JsHeight(const JSCallbackInfo &info) {
+  CalcDimension value;
+  if (!ParseJsDimensionVp(info[0], value)) {
+    return;
+  }
 
-    if (LessNotEqual(value.Value(), 0.0)) {
-        value.SetValue(0.0);
-    }
+  if (LessNotEqual(value.Value(), 0.0)) {
+    value.SetValue(0.0);
+  }
 
-    PluginModel::GetInstance()->SetHeight(value.IsValid() ? value : 0.0_vp);
+  PluginModel::GetInstance()->SetHeight(value.IsValid() ? value : 0.0_vp);
 }
 
-void JSPlugin::JsOnComplete(const JSCallbackInfo& info)
-{
+void JSPlugin::JsOnComplete(const JSCallbackInfo &info) {
 #if defined(PLUGIN_COMPONENT_SUPPORTED)
-    if (info[0]->IsFunction()) {
-        auto frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-        auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(info[0]));
-        auto OnComplete = [execCtx = info.GetExecutionContext(), func = std::move(jsFunc), node = frameNode](
-                                const std::string& param) {
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-            ACE_SCORING_EVENT("Plugin.OnComplete");
-            PipelineContext::SetCallBackNode(node);
-            func->Execute();
-        };
-        PluginModel::GetInstance()->SetOnComplete(std::move(OnComplete));
-    }
+  if (info[0]->IsFunction()) {
+    auto frameNode = AceType::WeakClaim(
+        NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+    auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(),
+                                                  JSRef<JSFunc>::Cast(info[0]));
+    auto OnComplete = [execCtx = info.GetExecutionContext(),
+                       func = std::move(jsFunc),
+                       node = frameNode](const std::string &param) {
+      JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+      ACE_SCORING_EVENT("Plugin.OnComplete");
+      PipelineContext::SetCallBackNode(node);
+      func->Execute();
+    };
+    PluginModel::GetInstance()->SetOnComplete(std::move(OnComplete));
+  }
 #endif
 }
 
-void JSPlugin::JsOnError(const JSCallbackInfo& info)
-{
+void JSPlugin::JsOnError(const JSCallbackInfo &info) {
 #if defined(PLUGIN_COMPONENT_SUPPORTED)
-    if (info[0]->IsFunction()) {
-        auto frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-        auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(info[0]));
-        auto onError = [execCtx = info.GetExecutionContext(), func = std::move(jsFunc), node = frameNode](
-                            const std::string& param) {
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-            ACE_SCORING_EVENT("Plugin.OnComplete");
-            std::vector<std::string> keys = { "errcode", "msg" };
-            PipelineContext::SetCallBackNode(node);
-            func->Execute(keys, param);
-        };
-        PluginModel::GetInstance()->SetOnError(std::move(onError));
-    }
+  if (info[0]->IsFunction()) {
+    auto frameNode = AceType::WeakClaim(
+        NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+    auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(),
+                                                  JSRef<JSFunc>::Cast(info[0]));
+    auto onError = [execCtx = info.GetExecutionContext(),
+                    func = std::move(jsFunc),
+                    node = frameNode](const std::string &param) {
+      JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+      ACE_SCORING_EVENT("Plugin.OnComplete");
+      std::vector<std::string> keys = {"errcode", "msg"};
+      PipelineContext::SetCallBackNode(node);
+      func->Execute(keys, param);
+    };
+    PluginModel::GetInstance()->SetOnError(std::move(onError));
+  }
 #endif
 }
 
-void JSPlugin::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSPlugin>::Declare("PluginComponent");
-    MethodOptions opt = MethodOptions::NONE;
-    JSClass<JSPlugin>::StaticMethod("create", &JSPlugin::Create, opt);
-    JSClass<JSPlugin>::StaticMethod("size", &JSPlugin::JsSize, opt);
-    JSClass<JSPlugin>::StaticMethod("width", &JSPlugin::JsWidth);
-    JSClass<JSPlugin>::StaticMethod("height", &JSPlugin::JsHeight);
-    JSClass<JSPlugin>::StaticMethod("onComplete", &JSPlugin::JsOnComplete);
-    JSClass<JSPlugin>::StaticMethod("onError", &JSPlugin::JsOnError);
-    JSClass<JSPlugin>::StaticMethod("onAttach", &JSInteractableView::JsOnAttach);
-    JSClass<JSPlugin>::StaticMethod("onAppear", &JSInteractableView::JsOnAppear);
-    JSClass<JSPlugin>::StaticMethod("onDetach", &JSInteractableView::JsOnDetach);
-    JSClass<JSPlugin>::StaticMethod("onDisAppear", &JSInteractableView::JsOnDisAppear);
-    JSClass<JSPlugin>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
-    JSClass<JSPlugin>::StaticMethod("onKeyEvent", &JSInteractableView::JsOnKey);
-    JSClass<JSPlugin>::StaticMethod("onDeleteEvent", &JSInteractableView::JsOnDelete);
-    JSClass<JSPlugin>::StaticMethod("onClick", &JSInteractableView::JsOnClick);
+void JSPlugin::JSBind(BindingTarget globalObj) {
+  JSClass<JSPlugin>::Declare("PluginComponent");
+  MethodOptions opt = MethodOptions::NONE;
+  JSClass<JSPlugin>::StaticMethod("create", &JSPlugin::Create, opt);
+  JSClass<JSPlugin>::StaticMethod("size", &JSPlugin::JsSize, opt);
+  JSClass<JSPlugin>::StaticMethod("width", &JSPlugin::JsWidth);
+  JSClass<JSPlugin>::StaticMethod("height", &JSPlugin::JsHeight);
+  JSClass<JSPlugin>::StaticMethod("onComplete", &JSPlugin::JsOnComplete);
+  JSClass<JSPlugin>::StaticMethod("onError", &JSPlugin::JsOnError);
+  JSClass<JSPlugin>::StaticMethod("onAttach", &JSInteractableView::JsOnAttach);
+  JSClass<JSPlugin>::StaticMethod("onAppear", &JSInteractableView::JsOnAppear);
+  JSClass<JSPlugin>::StaticMethod("onDetach", &JSInteractableView::JsOnDetach);
+  JSClass<JSPlugin>::StaticMethod("onDisAppear",
+                                  &JSInteractableView::JsOnDisAppear);
+  JSClass<JSPlugin>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
+  JSClass<JSPlugin>::StaticMethod("onKeyEvent", &JSInteractableView::JsOnKey);
+  JSClass<JSPlugin>::StaticMethod("onDeleteEvent",
+                                  &JSInteractableView::JsOnDelete);
+  JSClass<JSPlugin>::StaticMethod("onClick", &JSInteractableView::JsOnClick);
 
-    JSClass<JSPlugin>::InheritAndBind<JSViewAbstract>(globalObj);
+  JSClass<JSPlugin>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 } // namespace OHOS::Ace::Framework

@@ -23,30 +23,33 @@
 namespace OHOS::Ace::NG {
 class FrameNodeOnTree : public FrameNode {
 
-    DECLARE_ACE_TYPE(FrameNodeOnTree, FrameNode);
+  DECLARE_ACE_TYPE(FrameNodeOnTree, FrameNode);
+
 public:
+  FrameNodeOnTree(const std::string &tag, int32_t nodeId,
+                  const RefPtr<Pattern> &pattern, bool isRoot = false,
+                  bool isLayoutNode = false)
+      : FrameNode(tag, nodeId, pattern, isRoot, false) {
+    onMainTree_ = true;
+  }
 
-    FrameNodeOnTree(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern,
-        bool isRoot = false, bool isLayoutNode = false) : FrameNode(tag, nodeId, pattern, isRoot, false)
-    {
-        onMainTree_ = true;
-    }
+  static RefPtr<FrameNode> CreateFrameNode(const std::string &tag,
+                                           int32_t nodeId,
+                                           const RefPtr<Pattern> &pattern,
+                                           bool isRoot = false) {
+    auto frameNode = FrameNode::CreateFrameNode(tag, nodeId, pattern, isRoot);
+    frameNode->onMainTree_ = true;
+    return frameNode;
+  }
 
-    static RefPtr<FrameNode> CreateFrameNode(
-        const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot = false)
-    {
-        auto frameNode = FrameNode::CreateFrameNode(tag, nodeId, pattern, isRoot);
-        frameNode->onMainTree_ = true;
-        return frameNode;
-    }
-
-    static RefPtr<FrameNode> GetOrCreateFrameNode(
-        const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
-    {
-        auto frameNode = FrameNode::GetOrCreateFrameNode(tag, nodeId, patternCreator);
-        frameNode->onMainTree_ = true;
-        return frameNode;
-    }
+  static RefPtr<FrameNode> GetOrCreateFrameNode(
+      const std::string &tag, int32_t nodeId,
+      const std::function<RefPtr<Pattern>(void)> &patternCreator) {
+    auto frameNode =
+        FrameNode::GetOrCreateFrameNode(tag, nodeId, patternCreator);
+    frameNode->onMainTree_ = true;
+    return frameNode;
+  }
 };
 } // namespace OHOS::Ace::NG
 

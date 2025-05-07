@@ -33,85 +33,67 @@ namespace OHOS::Ace {
 
 class MockPlatformWindow final : public PlatformWindow {
 public:
-    MockPlatformWindow() = default;
-    ~MockPlatformWindow() override = default;
+  MockPlatformWindow() = default;
+  ~MockPlatformWindow() override = default;
 
-    // Request next vsync.
-    void RequestFrame() override
-    {
-        requestFrameCnt_++;
+  // Request next vsync.
+  void RequestFrame() override { requestFrameCnt_++; }
+
+  int32_t GetRequestFrameCnt() const { return requestFrameCnt_; }
+
+  void ResetRequestFrameCnt() { requestFrameCnt_ = 0; }
+
+  void TriggerOneFrame() { TriggerFrame(nanoFrameTime_, 1); }
+
+  void TriggerFrames(int32_t frameCount) {
+    for (int32_t loop = 0; loop < frameCount; loop++) {
+      TriggerOneFrame();
     }
+  }
 
-    int32_t GetRequestFrameCnt() const
-    {
-        return requestFrameCnt_;
+  uint64_t GetCurrentTimestampNano() const { return nanoTimestamp_; }
+
+  void TriggerFrame(uint64_t deltaNanoTimestamp, uint32_t deltaFrameCount) {
+    nanoTimestamp_ += deltaNanoTimestamp;
+    frameCount_ += deltaFrameCount;
+    if (callback_) {
+      callback_(nanoTimestamp_, frameCount_);
     }
+  }
 
-    void ResetRequestFrameCnt()
-    {
-        requestFrameCnt_ = 0;
-    }
+  // Register Vsync callback.
+  void RegisterVsyncCallback(AceVsyncCallback &&callback) override {
+    callback_ = std::move(callback);
+  }
 
-    void TriggerOneFrame()
-    {
-        TriggerFrame(nanoFrameTime_, 1);
-    }
+  // Attach root render node to container
+  void SetRootRenderNode(const RefPtr<RenderNode> &root) override {}
 
-    void TriggerFrames(int32_t frameCount)
-    {
-        for (int32_t loop = 0; loop < frameCount; loop++) {
-            TriggerOneFrame();
-        }
-    }
-
-    uint64_t GetCurrentTimestampNano() const
-    {
-        return nanoTimestamp_;
-    }
-
-    void TriggerFrame(uint64_t deltaNanoTimestamp, uint32_t deltaFrameCount)
-    {
-        nanoTimestamp_ += deltaNanoTimestamp;
-        frameCount_ += deltaFrameCount;
-        if (callback_) {
-            callback_(nanoTimestamp_, frameCount_);
-        }
-    }
-
-    // Register Vsync callback.
-    void RegisterVsyncCallback(AceVsyncCallback&& callback) override
-    {
-        callback_ = std::move(callback);
-    }
-
-    // Attach root render node to container
-    void SetRootRenderNode(const RefPtr<RenderNode>& root) override {}
-
-    void SetNanoFrameTime(uint64_t nanoFrameTime)
-    {
-        nanoFrameTime_ = nanoFrameTime;
-    }
+  void SetNanoFrameTime(uint64_t nanoFrameTime) {
+    nanoFrameTime_ = nanoFrameTime;
+  }
 
 private:
-    static constexpr uint16_t SCREEN_FREQUENCY = 60;
-    static constexpr uint64_t NANO_FRAME_TIME = static_cast<const uint64_t>(1e9 / SCREEN_FREQUENCY);
-    uint32_t frameCount_ = 0;
-    uint32_t requestFrameCnt_ = 0;
-    uint64_t nanoFrameTime_ = NANO_FRAME_TIME;
-    uint64_t nanoTimestamp_ = 0;
-    AceVsyncCallback callback_;
+  static constexpr uint16_t SCREEN_FREQUENCY = 60;
+  static constexpr uint64_t NANO_FRAME_TIME =
+      static_cast<const uint64_t>(1e9 / SCREEN_FREQUENCY);
+  uint32_t frameCount_ = 0;
+  uint32_t requestFrameCnt_ = 0;
+  uint64_t nanoFrameTime_ = NANO_FRAME_TIME;
+  uint64_t nanoTimestamp_ = 0;
+  AceVsyncCallback callback_;
 };
 
 class MockRenderContext : public RenderContext {
 public:
-    void Repaint(const RefPtr<RenderNode>& node) override {};
-    void PaintChild(const RefPtr<RenderNode>& child, const Offset& offset) override {};
-    void Restore() override {};
+  void Repaint(const RefPtr<RenderNode> &node) override{};
+  void PaintChild(const RefPtr<RenderNode> &child,
+                  const Offset &offset) override{};
+  void Restore() override{};
 };
 
-RefPtr<RenderContext> RenderContext::Create()
-{
-    return AceType::MakeRefPtr<MockRenderContext>();
+RefPtr<RenderContext> RenderContext::Create() {
+  return AceType::MakeRefPtr<MockRenderContext>();
 }
 
 class MockRenderRoot : public RenderRoot {};
@@ -123,56 +105,46 @@ class MockRenderBox : public RenderBox {};
 class MockRenderBoxBase : public RenderBoxBase {};
 class MockRenderImage : public RenderImage {
 public:
-    Size Measure() override
-    {
-        return Size();
-    }
+  Size Measure() override { return Size(); }
 };
 
-RefPtr<RenderNode> RenderRoot::Create()
-{
-    return AceType::MakeRefPtr<MockRenderRoot>();
+RefPtr<RenderNode> RenderRoot::Create() {
+  return AceType::MakeRefPtr<MockRenderRoot>();
 }
 
-RefPtr<RenderNode> RenderStack::Create()
-{
-    return AceType::MakeRefPtr<MockRenderStack>();
+RefPtr<RenderNode> RenderStack::Create() {
+  return AceType::MakeRefPtr<MockRenderStack>();
 }
 
-RefPtr<RenderNode> RenderDisplay::Create()
-{
-    return AceType::MakeRefPtr<MockRenderDisplay>();
+RefPtr<RenderNode> RenderDisplay::Create() {
+  return AceType::MakeRefPtr<MockRenderDisplay>();
 }
 
-RefPtr<RenderNode> RenderTransform::Create()
-{
-    return AceType::MakeRefPtr<MockRenderTransform>();
+RefPtr<RenderNode> RenderTransform::Create() {
+  return AceType::MakeRefPtr<MockRenderTransform>();
 }
 
-RefPtr<RenderNode> RenderBox::Create()
-{
-    return AceType::MakeRefPtr<MockRenderBox>();
+RefPtr<RenderNode> RenderBox::Create() {
+  return AceType::MakeRefPtr<MockRenderBox>();
 }
 
-RefPtr<RenderNode> RenderImage::Create()
-{
-    return AceType::MakeRefPtr<MockRenderImage>();
+RefPtr<RenderNode> RenderImage::Create() {
+  return AceType::MakeRefPtr<MockRenderImage>();
 }
 
 class AnimationTestUtils {
 public:
-    AnimationTestUtils() = delete;
-    ~AnimationTestUtils() = delete;
+  AnimationTestUtils() = delete;
+  ~AnimationTestUtils() = delete;
 
-    static std::unique_ptr<PlatformWindow> CreatePlatformWindow()
-    {
-        return std::make_unique<MockPlatformWindow>();
-    }
+  static std::unique_ptr<PlatformWindow> CreatePlatformWindow() {
+    return std::make_unique<MockPlatformWindow>();
+  }
 
-    static std::unique_ptr<Window> CreateWindow(std::unique_ptr<PlatformWindow> platformWindow)
-    {
-        return std::make_unique<Window>(std::move(platformWindow));
-    }
+  static std::unique_ptr<Window>
+  CreateWindow(std::unique_ptr<PlatformWindow> platformWindow) {
+    return std::make_unique<Window>(std::move(platformWindow));
+  }
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_TEST_MOCK_ANIMATION_UTILS_H

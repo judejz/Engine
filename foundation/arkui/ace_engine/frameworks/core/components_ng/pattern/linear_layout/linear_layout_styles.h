@@ -22,9 +22,9 @@
 
 namespace OHOS::Ace::NG {
 struct LinearLayoutAttribute {
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(CrossAxisAlign, FlexAlign);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(MainAxisAlign, FlexAlign);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(Space, Dimension);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(CrossAxisAlign, FlexAlign);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(MainAxisAlign, FlexAlign);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(Space, Dimension);
 };
 } // namespace OHOS::Ace::NG
 

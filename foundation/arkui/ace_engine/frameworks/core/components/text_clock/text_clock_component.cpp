@@ -19,43 +19,32 @@
 #include "core/components/text_clock/text_clock_element.h"
 
 namespace OHOS::Ace {
-RefPtr<Element> TextClockComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<TextClockElement>();
+RefPtr<Element> TextClockComponent::CreateElement() {
+  return AceType::MakeRefPtr<TextClockElement>();
 }
 
-RefPtr<RenderNode> TextClockComponent::CreateRenderNode()
-{
-    return RenderTextClock::Create();
+RefPtr<RenderNode> TextClockComponent::CreateRenderNode() {
+  return RenderTextClock::Create();
 }
 
-void TextClockComponent::SetHoursWest(int32_t hoursWest)
-{
-    hoursWest_ = hoursWest;
+void TextClockComponent::SetHoursWest(int32_t hoursWest) {
+  hoursWest_ = hoursWest;
 }
 
-int32_t TextClockComponent::GetHoursWest() const
-{
-    return hoursWest_;
+int32_t TextClockComponent::GetHoursWest() const { return hoursWest_; }
+
+void TextClockComponent::SetFormat(const std::string &format) {
+  format_ = format;
 }
 
-void TextClockComponent::SetFormat(const std::string& format)
-{
-    format_ = format;
+std::string TextClockComponent::GetFormat() const { return format_; }
+
+void TextClockComponent::SetTextClockController(
+    RefPtr<TextClockController> textClockController) {
+  textClockController_ = textClockController;
 }
 
-std::string TextClockComponent::GetFormat() const
-{
-    return format_;
-}
-
-void TextClockComponent::SetTextClockController(RefPtr<TextClockController> textClockController)
-{
-    textClockController_ = textClockController;
-}
-
-RefPtr<TextClockController> TextClockComponent::GetTextClockController() const
-{
-    return textClockController_;
+RefPtr<TextClockController> TextClockComponent::GetTextClockController() const {
+  return textClockController_;
 }
 } // namespace OHOS::Ace

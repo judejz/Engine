@@ -22,19 +22,20 @@ namespace OHOS {
 namespace Rosen {
 class DrawingProxy {
 public:
-    DrawingProxy();
-    virtual ~DrawingProxy();
-    SkCanvas* AcquireSkCanvas(std::unique_ptr<SurfaceFrame>& frame);
-    Drawing::Canvas* AcquireDrCanvas(std::unique_ptr<SurfaceFrame>& frame);
-    void* CreateSurface(void* window);
-    void MakeCurrent();
-    void InitDrawContext();
-    void SwapBuffers();
-    void Destroy();
-    void RenderFrame();
+  DrawingProxy();
+  virtual ~DrawingProxy();
+  SkCanvas *AcquireSkCanvas(std::unique_ptr<SurfaceFrame> &frame);
+  Drawing::Canvas *AcquireDrCanvas(std::unique_ptr<SurfaceFrame> &frame);
+  void *CreateSurface(void *window);
+  void MakeCurrent();
+  void InitDrawContext();
+  void SwapBuffers();
+  void Destroy();
+  void RenderFrame();
+
 private:
-    CanvasContext* canvasContext_;
+  CanvasContext *canvasContext_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

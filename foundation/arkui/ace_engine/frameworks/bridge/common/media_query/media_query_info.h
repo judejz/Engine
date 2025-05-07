@@ -27,62 +27,46 @@
 namespace OHOS::Ace::Framework {
 
 class ACE_FORCE_EXPORT MediaQueryInfo : public AceType {
-    DECLARE_ACE_TYPE(MediaQueryInfo, AceType);
+  DECLARE_ACE_TYPE(MediaQueryInfo, AceType);
 
 public:
-    MediaQueryInfo() = default;
-    ~MediaQueryInfo() override = default;
+  MediaQueryInfo() = default;
+  ~MediaQueryInfo() override = default;
 
-    static std::unique_ptr<JsonValue> GetMediaQueryJsonInfo();
-    std::string GetMediaQueryInfo() const;
+  static std::unique_ptr<JsonValue> GetMediaQueryJsonInfo();
+  std::string GetMediaQueryInfo() const;
 
-    static std::string GetDeviceType();
+  static std::string GetDeviceType();
 
-    static std::string GetOrientation();
+  static std::string GetOrientation();
 
-    bool GetIsInit() const
-    {
-        return isInit_;
-    }
+  bool GetIsInit() const { return isInit_; }
 
-    void SetIsInit(bool init)
-    {
-        isInit_ = init;
-    }
+  void SetIsInit(bool init) { isInit_ = init; }
 
-    void SetListenerId(const std::string& listenerId)
-    {
-        listenerId_ = listenerId;
-        backupListenerId_ = listenerId;
-    }
+  void SetListenerId(const std::string &listenerId) {
+    listenerId_ = listenerId;
+    backupListenerId_ = listenerId;
+  }
 
-    const std::string& GetListenerId() const
-    {
-        return listenerId_;
-    }
+  const std::string &GetListenerId() const { return listenerId_; }
 
-    // reset listenerId when it was consumed to handle multi-page case.
-    void ResetListenerId()
-    {
-        listenerId_.clear();
-    }
+  // reset listenerId when it was consumed to handle multi-page case.
+  void ResetListenerId() { listenerId_.clear(); }
 
-    // ensure listenerId is valid to handle split screen case.
-    void EnsureListenerIdValid()
-    {
-        listenerId_ = backupListenerId_;
-    }
+  // ensure listenerId is valid to handle split screen case.
+  void EnsureListenerIdValid() { listenerId_ = backupListenerId_; }
 
 private:
-    bool isInit_ = true;
-    std::string listenerId_;
-    // backupListenerId_ is used for backup listenerId_ to handle split screen case.
-    // under the circumstances, the viewsizechanged event will be triggered, but the
-    // method of addListener will not run, so the listenerId is empty. this backup
-    // can ensure listenerId_ is valid when screen is split.
-    std::string backupListenerId_;
+  bool isInit_ = true;
+  std::string listenerId_;
+  // backupListenerId_ is used for backup listenerId_ to handle split screen
+  // case. under the circumstances, the viewsizechanged event will be triggered,
+  // but the method of addListener will not run, so the listenerId is empty.
+  // this backup can ensure listenerId_ is valid when screen is split.
+  std::string backupListenerId_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(MediaQueryInfo);
+  ACE_DISALLOW_COPY_AND_MOVE(MediaQueryInfo);
 };
 
 } // namespace OHOS::Ace::Framework

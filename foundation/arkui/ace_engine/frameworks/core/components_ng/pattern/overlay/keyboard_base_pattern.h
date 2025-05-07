@@ -22,47 +22,41 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT KeyboardPattern : public LinearLayoutPattern {
-    DECLARE_ACE_TYPE(KeyboardPattern, LinearLayoutPattern);
+  DECLARE_ACE_TYPE(KeyboardPattern, LinearLayoutPattern);
 
 public:
-    KeyboardPattern(int32_t targetId) : LinearLayoutPattern(true)
-    {
-        targetId_ = targetId;
-    }
+  KeyboardPattern(int32_t targetId) : LinearLayoutPattern(true) {
+    targetId_ = targetId;
+  }
 
-    ~KeyboardPattern() override = default;
+  ~KeyboardPattern() override = default;
 
-    void BeforeCreateLayoutWrapper() override;
+  void BeforeCreateLayoutWrapper() override;
 
-    bool CheckChildPosition(const RefPtr<FrameNode>& frameNode);
+  bool CheckChildPosition(const RefPtr<FrameNode> &frameNode);
 
-    int32_t GetTargetId()
-    {
-        return targetId_;
-    }
-    void DumpInfo() override;
-    void OnModifyDone() override;
-    void OnAreaChangedInner() override;
-    void SetKeyboardAreaChange(bool keyboardAvoidance = false);
-    void OnDetachFromFrameNode(FrameNode* node) override;
+  int32_t GetTargetId() { return targetId_; }
+  void DumpInfo() override;
+  void OnModifyDone() override;
+  void OnAreaChangedInner() override;
+  void SetKeyboardAreaChange(bool keyboardAvoidance = false);
+  void OnDetachFromFrameNode(FrameNode *node) override;
 
-    void SetKeyboardOption(bool keyboardAvoidance)
-    {
-        supportAvoidance_ = keyboardAvoidance;
-    }
+  void SetKeyboardOption(bool keyboardAvoidance) {
+    supportAvoidance_ = keyboardAvoidance;
+  }
 
-    void SetKeyboardSafeHeight(const float safeHeight)
-    {
-        safeHeight_ = safeHeight;
-    }
+  void SetKeyboardSafeHeight(const float safeHeight) {
+    safeHeight_ = safeHeight;
+  }
 
-    float GetKeyboardHeight();
+  float GetKeyboardHeight();
 
 private:
-    int32_t targetId_ = -1;
-    float keyboardHeight_ = 0.0f;
-    bool supportAvoidance_ = false;
-    float safeHeight_ = 0.0f;
+  int32_t targetId_ = -1;
+  float keyboardHeight_ = 0.0f;
+  bool supportAvoidance_ = false;
+  float safeHeight_ = 0.0f;
 };
 } // namespace OHOS::Ace::NG
 

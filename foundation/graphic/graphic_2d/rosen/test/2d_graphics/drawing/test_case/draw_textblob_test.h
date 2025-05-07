@@ -20,11 +20,12 @@ namespace OHOS {
 namespace Rosen {
 class DrawTextBlobTest : public TestBase {
 public:
-    DrawTextBlobTest() : TestBase() {}
-    ~DrawTextBlobTest() override = default;
+  DrawTextBlobTest() : TestBase() {}
+  ~DrawTextBlobTest() override = default;
+
 protected:
-    void OnTestFunction(Drawing::Canvas* canvas) override;
-    void OnTestPerformance(Drawing::Canvas* canvas) override;
+  void OnTestFunction(Drawing::Canvas *canvas) override;
+  void OnTestPerformance(Drawing::Canvas *canvas) override;
 };
 } // namespace Rosen
 } // namespace OHOS

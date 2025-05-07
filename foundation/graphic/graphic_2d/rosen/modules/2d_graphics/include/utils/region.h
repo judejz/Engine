@@ -23,110 +23,100 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 enum class RegionOp {
-    DIFFERENCE,
-    INTERSECT,
-    UNION,
-    XOR,
-    REVERSE_DIFFERENCE,
-    REPLACE,
+  DIFFERENCE,
+  INTERSECT,
+  UNION,
+  XOR,
+  REVERSE_DIFFERENCE,
+  REPLACE,
 };
 class DRAWING_API Region {
 public:
-    Region();
-    Region(const Region& other);
-    Region& operator=(const Region& other);
-    virtual ~Region() = default;
+  Region();
+  Region(const Region &other);
+  Region &operator=(const Region &other);
+  virtual ~Region() = default;
 
-    void Clone(const Region& other)
-    {
-        impl_->Clone(other);
-    }
+  void Clone(const Region &other) { impl_->Clone(other); }
 
-    virtual DrawingType GetDrawingType() const
-    {
-        return DrawingType::COMMON;
-    }
+  virtual DrawingType GetDrawingType() const { return DrawingType::COMMON; }
 
-    virtual bool Contains(int32_t x, int32_t y) const;
+  virtual bool Contains(int32_t x, int32_t y) const;
 
-    /**
-     * @brief Constructs a rectangular Region matching the bounds of rect.
-     * @param rectI Bounds of constructed Region.
-     * @return If rectI is empty, constructs empty and returns false.
-     */
-    virtual bool SetRect(const RectI& rectI);
+  /**
+   * @brief Constructs a rectangular Region matching the bounds of rect.
+   * @param rectI Bounds of constructed Region.
+   * @return If rectI is empty, constructs empty and returns false.
+   */
+  virtual bool SetRect(const RectI &rectI);
 
-    /**
-     * @brief Constructs Region to match outline of path within clip.
-     * @param path Providing outline.
-     * @param clip Containing path.
-     * @return Return true if constructed Region is not empty.
-     */
-    virtual bool SetPath(const Path& path, const Region& clip);
+  /**
+   * @brief Constructs Region to match outline of path within clip.
+   * @param path Providing outline.
+   * @param clip Containing path.
+   * @return Return true if constructed Region is not empty.
+   */
+  virtual bool SetPath(const Path &path, const Region &clip);
 
-    /**
-     * @brief Appends outline of Region to path.
-     * @param path Path to append to.
-     * @return Return true if path changed.
-     */
-    bool GetBoundaryPath(Path* path) const;
+  /**
+   * @brief Appends outline of Region to path.
+   * @param path Path to append to.
+   * @return Return true if path changed.
+   */
+  bool GetBoundaryPath(Path *path) const;
 
-    /**
-     * @brief Determines whether it intersects other.
-     * @param other Other Region object.
-     * @return If true indicates that other and Region have area in common.
-     */
-    bool IsIntersects(const Region& other) const;
+  /**
+   * @brief Determines whether it intersects other.
+   * @param other Other Region object.
+   * @return If true indicates that other and Region have area in common.
+   */
+  bool IsIntersects(const Region &other) const;
 
-    /**
-     * @brief Determines whether Region is empty.
-     * @return If true indicates that bounds has no width or height.
-     */
-    bool IsEmpty() const;
+  /**
+   * @brief Determines whether Region is empty.
+   * @return If true indicates that bounds has no width or height.
+   */
+  bool IsEmpty() const;
 
-    /**
-     * @brief Determines whether Region is one Rect with positive dimensions.
-     * @return If true indicates that Region contains one Rect.
-     */
-    bool IsRect() const;
+  /**
+   * @brief Determines whether Region is one Rect with positive dimensions.
+   * @return If true indicates that Region contains one Rect.
+   */
+  bool IsRect() const;
 
-    /**
-     * @brief Determines whether other region is in the region.
-     * @param other Other region object.
-     * @return If true indicates that other and region have area in common.
-     */
-    virtual bool IsRegionContained(const Region& other) const;
+  /**
+   * @brief Determines whether other region is in the region.
+   * @param other Other region object.
+   * @return If true indicates that other and region have area in common.
+   */
+  virtual bool IsRegionContained(const Region &other) const;
 
-    /**
-     * @brief Replaces Region with the result of Region op region.
-     * @param region Operand.
-     * @param op     Operation type.
-     * @return Returns true if replaced Region is not empty.
-     */
-    virtual bool Op(const Region& region, RegionOp op);
+  /**
+   * @brief Replaces Region with the result of Region op region.
+   * @param region Operand.
+   * @param op     Operation type.
+   * @return Returns true if replaced Region is not empty.
+   */
+  virtual bool Op(const Region &region, RegionOp op);
 
-     /**
-     * @brief Determines whether rect and region does not intersect.
-     * @param rectI RectI to intersect.
-     * @return Returns true if rect and region is not intersect.
-     */
-    virtual bool QuickReject(const RectI& rectI) const;
+  /**
+   * @brief Determines whether rect and region does not intersect.
+   * @param rectI RectI to intersect.
+   * @return Returns true if rect and region is not intersect.
+   */
+  virtual bool QuickReject(const RectI &rectI) const;
 
-    std::shared_ptr<Data> Serialize() const;
-    bool Deserialize(std::shared_ptr<Data> data);
+  std::shared_ptr<Data> Serialize() const;
+  bool Deserialize(std::shared_ptr<Data> data);
 
-    /**
-     * @brief Get the adaptation layer instance, called in the adaptation layer.
-     * @return Adaptation Layer instance.
-     */
-    template<typename T>
-    T* GetImpl() const
-    {
-        return impl_->DowncastingTo<T>();
-    }
+  /**
+   * @brief Get the adaptation layer instance, called in the adaptation layer.
+   * @return Adaptation Layer instance.
+   */
+  template <typename T> T *GetImpl() const { return impl_->DowncastingTo<T>(); }
 
 private:
-    std::shared_ptr<RegionImpl> impl_;
+  std::shared_ptr<RegionImpl> impl_;
 };
 } // namespace Drawing
 } // namespace Rosen

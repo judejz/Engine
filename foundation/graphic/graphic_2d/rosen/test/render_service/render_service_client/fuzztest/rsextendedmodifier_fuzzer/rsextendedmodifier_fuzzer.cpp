@@ -21,105 +21,98 @@
 #include <securec.h>
 
 #include "modifier/rs_extended_modifier.h"
-#include "modifier/rs_render_modifier.h"
 #include "modifier/rs_modifier_type.h"
+#include "modifier/rs_render_modifier.h"
 #include "pipeline/rs_node_map.h"
 #include "pipeline/rs_recording_canvas.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace {
-const uint8_t* g_data = nullptr;
+const uint8_t *g_data = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 } // namespace
 
 /*
- * describe: get data from outside untrusted data(g_data) which size is according to sizeof(T)
- * tips: only support basic type
+ * describe: get data from outside untrusted data(g_data) which size is
+ * according to sizeof(T) tips: only support basic type
  */
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
 
-bool DoCreateDrawingContext(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoCreateDrawingContext(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    auto ctx = RSExtendedModifierHelper::CreateDrawingContext(id);
-    delete ctx.canvas;
-    ctx.canvas = nullptr;
-    return true;
+  // test
+  NodeId id = GetData<NodeId>();
+  auto ctx = RSExtendedModifierHelper::CreateDrawingContext(id);
+  delete ctx.canvas;
+  ctx.canvas = nullptr;
+  return true;
 }
 
-bool DoCreateRenderModifier(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoCreateRenderModifier(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    auto ctx = RSExtendedModifierHelper::CreateDrawingContext(id);
-    PropertyId propertyId = GetData<PropertyId>();
-    RSModifierType type = GetData<RSModifierType>();
-    RSExtendedModifierHelper::CreateRenderModifier(ctx, propertyId, type);
-    return true;
+  // test
+  NodeId id = GetData<NodeId>();
+  auto ctx = RSExtendedModifierHelper::CreateDrawingContext(id);
+  PropertyId propertyId = GetData<PropertyId>();
+  RSModifierType type = GetData<RSModifierType>();
+  RSExtendedModifierHelper::CreateRenderModifier(ctx, propertyId, type);
+  return true;
 }
 
-bool DoFinishDrawing(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoFinishDrawing(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    auto ctx = RSExtendedModifierHelper::CreateDrawingContext(id);
-    RSExtendedModifierHelper::FinishDrawing(ctx);
-    return true;
+  // test
+  NodeId id = GetData<NodeId>();
+  auto ctx = RSExtendedModifierHelper::CreateDrawingContext(id);
+  RSExtendedModifierHelper::FinishDrawing(ctx);
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoCreateDrawingContext(data, size);
-    OHOS::Rosen::DoCreateRenderModifier(data, size);
-    OHOS::Rosen::DoFinishDrawing(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoCreateDrawingContext(data, size);
+  OHOS::Rosen::DoCreateRenderModifier(data, size);
+  OHOS::Rosen::DoFinishDrawing(data, size);
+  return 0;
 }
-

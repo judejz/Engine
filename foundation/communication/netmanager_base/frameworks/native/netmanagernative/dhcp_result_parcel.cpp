@@ -19,31 +19,29 @@ namespace OHOS {
 namespace NetsysNative {
 DhcpResultParcel::DhcpResultParcel() {}
 
-bool DhcpResultParcel::Marshalling(Parcel &parcel) const
-{
-    parcel.WriteString(iface_);
-    parcel.WriteString(ipAddr_);
-    parcel.WriteString(gateWay_);
-    parcel.WriteString(subNet_);
-    parcel.WriteString(route1_);
-    parcel.WriteString(route2_);
-    parcel.WriteString(dns1_);
-    parcel.WriteString(dns2_);
-    return true;
+bool DhcpResultParcel::Marshalling(Parcel &parcel) const {
+  parcel.WriteString(iface_);
+  parcel.WriteString(ipAddr_);
+  parcel.WriteString(gateWay_);
+  parcel.WriteString(subNet_);
+  parcel.WriteString(route1_);
+  parcel.WriteString(route2_);
+  parcel.WriteString(dns1_);
+  parcel.WriteString(dns2_);
+  return true;
 }
 
-sptr<DhcpResultParcel> DhcpResultParcel::Unmarshalling(Parcel &parcel)
-{
-    sptr<DhcpResultParcel> ptr = new (std::nothrow) DhcpResultParcel();
-    ptr->iface_ = parcel.ReadString();
-    ptr->ipAddr_ = parcel.ReadString();
-    ptr->gateWay_ = parcel.ReadString();
-    ptr->subNet_ = parcel.ReadString();
-    ptr->route1_ = parcel.ReadString();
-    ptr->route2_ = parcel.ReadString();
-    ptr->dns1_ = parcel.ReadString();
-    ptr->dns2_ = parcel.ReadString();
-    return ptr;
+sptr<DhcpResultParcel> DhcpResultParcel::Unmarshalling(Parcel &parcel) {
+  sptr<DhcpResultParcel> ptr = new (std::nothrow) DhcpResultParcel();
+  ptr->iface_ = parcel.ReadString();
+  ptr->ipAddr_ = parcel.ReadString();
+  ptr->gateWay_ = parcel.ReadString();
+  ptr->subNet_ = parcel.ReadString();
+  ptr->route1_ = parcel.ReadString();
+  ptr->route2_ = parcel.ReadString();
+  ptr->dns1_ = parcel.ReadString();
+  ptr->dns2_ = parcel.ReadString();
+  return ptr;
 }
 } // namespace NetsysNative
 } // namespace OHOS

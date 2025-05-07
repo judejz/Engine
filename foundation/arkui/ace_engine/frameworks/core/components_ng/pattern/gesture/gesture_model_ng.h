@@ -22,54 +22,63 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT GestureModelNG : public OHOS::Ace::GestureModel {
 public:
-    void Create(int32_t priorityNum, int32_t gestureMaskNum) override;
-    void Finish() override;
-    void Pop() override;
-    void SetOnGestureEvent(const GestureEventNoParameter& gestureEventNoParameter) override;
-    void SetOnActionFunc(const GestureEventFunc& gestureEventFunc, const Ace::GestureEventAction& action) override;
-    void SetTag(const std::string& tag) override;
+  void Create(int32_t priorityNum, int32_t gestureMaskNum) override;
+  void Finish() override;
+  void Pop() override;
+  void SetOnGestureEvent(
+      const GestureEventNoParameter &gestureEventNoParameter) override;
+  void SetOnActionFunc(const GestureEventFunc &gestureEventFunc,
+                       const Ace::GestureEventAction &action) override;
+  void SetTag(const std::string &tag) override;
 };
 
 class ACE_EXPORT TapGestureModelNG : public OHOS::Ace::TapGestureModel {
 public:
-    void Create(int32_t countNum, int32_t fingersNum,
-        double distanceThreshold = std::numeric_limits<double>::infinity()) override;
+  void Create(int32_t countNum, int32_t fingersNum,
+              double distanceThreshold =
+                  std::numeric_limits<double>::infinity()) override;
 };
 
-class ACE_EXPORT LongPressGestureModelNG : public OHOS::Ace::LongPressGestureModel {
+class ACE_EXPORT LongPressGestureModelNG
+    : public OHOS::Ace::LongPressGestureModel {
 public:
-    void Create(int32_t fingersNum, bool repeatResult, int32_t durationNum) override;
+  void Create(int32_t fingersNum, bool repeatResult,
+              int32_t durationNum) override;
 };
 
 class ACE_EXPORT PanGestureModelNG : public OHOS::Ace::PanGestureModel {
 public:
-    void Create(int32_t fingersNum, const PanDirection& panDirection, double distanceNum) override;
-    void SetPanGestureOption(const RefPtr<PanGestureOption>& panGestureOption) override;
+  void Create(int32_t fingersNum, const PanDirection &panDirection,
+              double distanceNum) override;
+  void SetPanGestureOption(
+      const RefPtr<PanGestureOption> &panGestureOption) override;
 };
 
 class ACE_EXPORT SwipeGestureModelNG : public OHOS::Ace::SwipeGestureModel {
 public:
-    void Create(int32_t fingersNum, const SwipeDirection& slideDirection, double speedNum) override;
+  void Create(int32_t fingersNum, const SwipeDirection &slideDirection,
+              double speedNum) override;
 };
 
 class ACE_EXPORT PinchGestureModelNG : public OHOS::Ace::PinchGestureModel {
 public:
-    void Create(int32_t fingersNum, double distanceNum) override;
+  void Create(int32_t fingersNum, double distanceNum) override;
 };
 
-class ACE_EXPORT RotationGestureModelNG : public OHOS::Ace::RotationGestureModel {
+class ACE_EXPORT RotationGestureModelNG
+    : public OHOS::Ace::RotationGestureModel {
 public:
-    void Create(int32_t fingersNum, double angleNum) override;
+  void Create(int32_t fingersNum, double angleNum) override;
 };
 
 class ACE_EXPORT GestureGroupModelNG : public OHOS::Ace::GestureGroupModel {
 public:
-    void Create(int32_t gestureMode) override;
+  void Create(int32_t gestureMode) override;
 };
 
 class ACE_EXPORT TimeoutGestureModelNG : public OHOS::Ace::TimeoutGestureModel {
 public:
-    RefPtr<GestureProcessor> GetGestureProcessor() override;
+  RefPtr<GestureProcessor> GetGestureProcessor() override;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GESTURE_GESTURE_VIEW_MODEL_NG_H

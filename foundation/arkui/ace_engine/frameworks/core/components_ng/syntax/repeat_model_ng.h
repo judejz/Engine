@@ -29,17 +29,17 @@ namespace OHOS::Ace::NG {
 
 class ACE_EXPORT RepeatModelNG : public RepeatModel {
 public:
-    virtual ~RepeatModelNG() override = default;
+  virtual ~RepeatModelNG() override = default;
 
-    // Partial Update path
-    void StartRender() override;
-    void FinishRender(std::list<int32_t>& removedElmtId) override;
+  // Partial Update path
+  void StartRender() override;
+  void FinishRender(std::list<int32_t> &removedElmtId) override;
 
-    void MoveChild(uint32_t fromIndex) override;
+  void MoveChild(uint32_t fromIndex) override;
 
-    void CreateNewChildStart(const std::string& key) override;
-    void CreateNewChildFinish(const std::string& key) override;
-    void OnMove(std::function<void(int32_t, int32_t)>&& onMove) override;
+  void CreateNewChildStart(const std::string &key) override;
+  void CreateNewChildFinish(const std::string &key) override;
+  void OnMove(std::function<void(int32_t, int32_t)> &&onMove) override;
 };
 } // namespace OHOS::Ace::NG
 

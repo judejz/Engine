@@ -17,67 +17,61 @@
 
 namespace OHOS::Ace {
 
-Border::Border(const BorderEdge& left, const BorderEdge& top, const BorderEdge& right, const BorderEdge& bottom)
-    : left_(left), top_(top), right_(right), bottom_(bottom)
-{}
+Border::Border(const BorderEdge &left, const BorderEdge &top,
+               const BorderEdge &right, const BorderEdge &bottom)
+    : left_(left), top_(top), right_(right), bottom_(bottom) {}
 
-Border::Border(const BorderImageEdge& leftImage, const BorderImageEdge& topImage,
-    const BorderImageEdge& rightImage, const BorderImageEdge& bottomImage)
+Border::Border(const BorderImageEdge &leftImage,
+               const BorderImageEdge &topImage,
+               const BorderImageEdge &rightImage,
+               const BorderImageEdge &bottomImage)
     : borderImageLeft_(leftImage), borderImageTop_(topImage),
-    borderImageRight_(rightImage), borderImageBottom_(bottomImage)
-{}
+      borderImageRight_(rightImage), borderImageBottom_(bottomImage) {}
 
-bool Border::IsAllEqual() const
-{
-    return (left_ == top_) && (top_ == right_) && (right_ == bottom_);
+bool Border::IsAllEqual() const {
+  return (left_ == top_) && (top_ == right_) && (right_ == bottom_);
 }
 
-bool Border::HasValue() const
-{
-    return left_.HasValue() || top_.HasValue() || right_.HasValue() || bottom_.HasValue();
+bool Border::HasValue() const {
+  return left_.HasValue() || top_.HasValue() || right_.HasValue() ||
+         bottom_.HasValue();
 }
 
-bool Border::HasRadius() const
-{
-    return topLeftRadius_.HasValue() || topRightRadius_.HasValue() ||
-        bottomLeftRadius_.HasValue() || bottomRightRadius_.HasValue();
+bool Border::HasRadius() const {
+  return topLeftRadius_.HasValue() || topRightRadius_.HasValue() ||
+         bottomLeftRadius_.HasValue() || bottomRightRadius_.HasValue();
 }
 
-Offset Border::GetOffset(double dipScale) const
-{
-    return Offset(left_.GetWidthInPx(dipScale), top_.GetWidthInPx(dipScale));
+Offset Border::GetOffset(double dipScale) const {
+  return Offset(left_.GetWidthInPx(dipScale), top_.GetWidthInPx(dipScale));
 }
 
-double Border::HorizontalWidth(double dipScale) const
-{
-    return left_.GetWidthInPx(dipScale) + right_.GetWidthInPx(dipScale);
+double Border::HorizontalWidth(double dipScale) const {
+  return left_.GetWidthInPx(dipScale) + right_.GetWidthInPx(dipScale);
 }
 
-double Border::VerticalWidth(double dipScale) const
-{
-    return top_.GetWidthInPx(dipScale) + bottom_.GetWidthInPx(dipScale);
+double Border::VerticalWidth(double dipScale) const {
+  return top_.GetWidthInPx(dipScale) + bottom_.GetWidthInPx(dipScale);
 }
 
-Size Border::GetLayoutSize(double dipScale) const
-{
-    return Size(HorizontalWidth(dipScale), VerticalWidth(dipScale));
+Size Border::GetLayoutSize(double dipScale) const {
+  return Size(HorizontalWidth(dipScale), VerticalWidth(dipScale));
 }
 
-BorderEdge Border::GetValidEdge() const
-{
-    if (left_.HasValue()) {
-        return left_;
-    }
-    if (top_.HasValue()) {
-        return top_;
-    }
-    if (right_.HasValue()) {
-        return right_;
-    }
-    if (bottom_.HasValue()) {
-        return bottom_;
-    }
-    return BorderEdge();
+BorderEdge Border::GetValidEdge() const {
+  if (left_.HasValue()) {
+    return left_;
+  }
+  if (top_.HasValue()) {
+    return top_;
+  }
+  if (right_.HasValue()) {
+    return right_;
+  }
+  if (bottom_.HasValue()) {
+    return bottom_;
+  }
+  return BorderEdge();
 }
 
 } // namespace OHOS::Ace

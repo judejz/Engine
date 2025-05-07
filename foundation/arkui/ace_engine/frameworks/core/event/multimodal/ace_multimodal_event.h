@@ -22,40 +22,30 @@ namespace OHOS::Ace {
 
 class AceMultimodalEvent final {
 public:
-    MultimodalSourceType GetSourceType() const
-    {
-        return sourceType_;
-    }
+  MultimodalSourceType GetSourceType() const { return sourceType_; }
 
-    void SetSourceType(MultimodalSourceType sourceType)
-    {
-        sourceType_ = sourceType;
-    }
+  void SetSourceType(MultimodalSourceType sourceType) {
+    sourceType_ = sourceType;
+  }
 
-    const VoiceLabel& GetVoice() const
-    {
-        return voice_;
-    }
+  const VoiceLabel &GetVoice() const { return voice_; }
 
-    void SetVoice(const VoiceLabel& voice)
-    {
-        voice_ = voice;
-    }
+  void SetVoice(const VoiceLabel &voice) { voice_ = voice; }
 
-    MultimodalGeneralEvent GetMultimodalGeneralEvent() const
-    {
-        return multimodalGeneralEvent_;
-    }
+  MultimodalGeneralEvent GetMultimodalGeneralEvent() const {
+    return multimodalGeneralEvent_;
+  }
 
-    void SetMultimodalGeneralEvent(MultimodalGeneralEvent multimodalGeneralEvent)
-    {
-        multimodalGeneralEvent_ = multimodalGeneralEvent;
-    }
+  void
+  SetMultimodalGeneralEvent(MultimodalGeneralEvent multimodalGeneralEvent) {
+    multimodalGeneralEvent_ = multimodalGeneralEvent;
+  }
 
 private:
-    VoiceLabel voice_;
-    MultimodalSourceType sourceType_ = MultimodalSourceType::SOURCE_VOICE;
-    MultimodalGeneralEvent multimodalGeneralEvent_ = MultimodalGeneralEvent::NO_INTENT;
+  VoiceLabel voice_;
+  MultimodalSourceType sourceType_ = MultimodalSourceType::SOURCE_VOICE;
+  MultimodalGeneralEvent multimodalGeneralEvent_ =
+      MultimodalGeneralEvent::NO_INTENT;
 };
 
 } // namespace OHOS::Ace

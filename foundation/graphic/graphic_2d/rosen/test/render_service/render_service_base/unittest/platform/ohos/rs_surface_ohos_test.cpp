@@ -16,11 +16,10 @@
 #include <gtest/gtest.h>
 
 #include "iconsumer_surface.h"
-#include "platform/ohos/rs_surface_ohos.h"
 #include "platform/drawing/rs_surface_converter.h"
 #include "platform/ohos/backend/rs_surface_ohos_gl.h"
 #include "platform/ohos/backend/rs_surface_ohos_raster.h"
-#include "platform/drawing/rs_surface_converter.h"
+#include "platform/ohos/rs_surface_ohos.h"
 #include "render_context/render_context.h"
 
 using namespace testing;
@@ -30,14 +29,14 @@ namespace OHOS {
 namespace Rosen {
 class RSSurfaceOhosTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 
-    static inline sptr<IConsumerSurface> csurf = nullptr;
-    static inline sptr<IBufferProducer> producer = nullptr;
-    static inline sptr<Surface> pSurface = nullptr;
+  static inline sptr<IConsumerSurface> csurf = nullptr;
+  static inline sptr<IBufferProducer> producer = nullptr;
+  static inline sptr<Surface> pSurface = nullptr;
 };
 
 void RSSurfaceOhosTest::SetUpTestCase() {}
@@ -51,12 +50,11 @@ void RSSurfaceOhosTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSSurfaceOhosTest, ClearAllBuffer_Nullptr, TestSize.Level1)
-{
-    RSSurfaceOhos* rsSurface = new RSSurfaceOhosRaster(nullptr);
-    ASSERT_NE(rsSurface, nullptr);
-    rsSurface->ClearAllBuffer();
-    delete rsSurface;
+HWTEST_F(RSSurfaceOhosTest, ClearAllBuffer_Nullptr, TestSize.Level1) {
+  RSSurfaceOhos *rsSurface = new RSSurfaceOhosRaster(nullptr);
+  ASSERT_NE(rsSurface, nullptr);
+  rsSurface->ClearAllBuffer();
+  delete rsSurface;
 }
 
 /**
@@ -65,15 +63,14 @@ HWTEST_F(RSSurfaceOhosTest, ClearAllBuffer_Nullptr, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSSurfaceOhosTest, ClearAllBuffer_Test, TestSize.Level1)
-{
-    csurf = IConsumerSurface::Create();
-    producer = csurf->GetProducer();
-    pSurface = Surface::CreateSurfaceAsProducer(producer);
-    RSSurfaceOhos* rsSurface = new RSSurfaceOhosRaster(pSurface);
-    ASSERT_NE(rsSurface, nullptr);
-    rsSurface->ClearAllBuffer();
-    delete rsSurface;
+HWTEST_F(RSSurfaceOhosTest, ClearAllBuffer_Test, TestSize.Level1) {
+  csurf = IConsumerSurface::Create();
+  producer = csurf->GetProducer();
+  pSurface = Surface::CreateSurfaceAsProducer(producer);
+  RSSurfaceOhos *rsSurface = new RSSurfaceOhosRaster(pSurface);
+  ASSERT_NE(rsSurface, nullptr);
+  rsSurface->ClearAllBuffer();
+  delete rsSurface;
 }
 
 /**
@@ -82,14 +79,13 @@ HWTEST_F(RSSurfaceOhosTest, ClearAllBuffer_Test, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSSurfaceOhosTest, ConvertToOhosSurface_Test, TestSize.Level1)
-{
-    RSSurfaceConverter* rsSurfaceCnvrt = new RSSurfaceConverter();
-    ASSERT_NE(rsSurfaceCnvrt, nullptr);
+HWTEST_F(RSSurfaceOhosTest, ConvertToOhosSurface_Test, TestSize.Level1) {
+  RSSurfaceConverter *rsSurfaceCnvrt = new RSSurfaceConverter();
+  ASSERT_NE(rsSurfaceCnvrt, nullptr);
 #ifdef ROSEN_OHOS
-        auto surface = rsSurfaceCnvrt->ConvertToOhosSurface(nullptr);
+  auto surface = rsSurfaceCnvrt->ConvertToOhosSurface(nullptr);
 #endif
-    delete rsSurfaceCnvrt;
+  delete rsSurfaceCnvrt;
 }
 
 /**
@@ -98,15 +94,14 @@ HWTEST_F(RSSurfaceOhosTest, ConvertToOhosSurface_Test, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JY8B
  */
-HWTEST_F(RSSurfaceOhosTest, GetRenderContext, TestSize.Level1)
-{
-    csurf = IConsumerSurface::Create();
-    producer = csurf->GetProducer();
-    pSurface = Surface::CreateSurfaceAsProducer(producer);
-    auto rsSurface = std::make_shared<RSSurfaceOhosRaster>(pSurface);
-    RenderContext context;
-    rsSurface->SetRenderContext(&context);
-    ASSERT_EQ(rsSurface->GetRenderContext(), &context);
+HWTEST_F(RSSurfaceOhosTest, GetRenderContext, TestSize.Level1) {
+  csurf = IConsumerSurface::Create();
+  producer = csurf->GetProducer();
+  pSurface = Surface::CreateSurfaceAsProducer(producer);
+  auto rsSurface = std::make_shared<RSSurfaceOhosRaster>(pSurface);
+  RenderContext context;
+  rsSurface->SetRenderContext(&context);
+  ASSERT_EQ(rsSurface->GetRenderContext(), &context);
 }
 
 /**
@@ -115,15 +110,14 @@ HWTEST_F(RSSurfaceOhosTest, GetRenderContext, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JY8B
  */
-HWTEST_F(RSSurfaceOhosTest, GetColorSpace, TestSize.Level1)
-{
-    csurf = IConsumerSurface::Create();
-    producer = csurf->GetProducer();
-    pSurface = Surface::CreateSurfaceAsProducer(producer);
-    auto rsSurface = std::make_shared<RSSurfaceOhosRaster>(pSurface);
-    GraphicColorGamut colorSpace = GraphicColorGamut::GRAPHIC_COLOR_GAMUT_DCI_P3;
-    rsSurface->SetColorSpace(colorSpace);
-    ASSERT_EQ(rsSurface->GetColorSpace(), colorSpace);
+HWTEST_F(RSSurfaceOhosTest, GetColorSpace, TestSize.Level1) {
+  csurf = IConsumerSurface::Create();
+  producer = csurf->GetProducer();
+  pSurface = Surface::CreateSurfaceAsProducer(producer);
+  auto rsSurface = std::make_shared<RSSurfaceOhosRaster>(pSurface);
+  GraphicColorGamut colorSpace = GraphicColorGamut::GRAPHIC_COLOR_GAMUT_DCI_P3;
+  rsSurface->SetColorSpace(colorSpace);
+  ASSERT_EQ(rsSurface->GetColorSpace(), colorSpace);
 }
 
 /**
@@ -132,14 +126,13 @@ HWTEST_F(RSSurfaceOhosTest, GetColorSpace, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JY8B
  */
-HWTEST_F(RSSurfaceOhosTest, GetQueueSize, TestSize.Level1)
-{
-    csurf = IConsumerSurface::Create();
-    producer = csurf->GetProducer();
-    pSurface = Surface::CreateSurfaceAsProducer(producer);
-    auto rsSurface = std::make_shared<RSSurfaceOhosRaster>(pSurface);
-    rsSurface->GetQueueSize();
-    ASSERT_EQ(rsSurface->GetQueueSize(), 3);
+HWTEST_F(RSSurfaceOhosTest, GetQueueSize, TestSize.Level1) {
+  csurf = IConsumerSurface::Create();
+  producer = csurf->GetProducer();
+  pSurface = Surface::CreateSurfaceAsProducer(producer);
+  auto rsSurface = std::make_shared<RSSurfaceOhosRaster>(pSurface);
+  rsSurface->GetQueueSize();
+  ASSERT_EQ(rsSurface->GetQueueSize(), 3);
 }
 
 /**
@@ -148,17 +141,16 @@ HWTEST_F(RSSurfaceOhosTest, GetQueueSize, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JY8B
  */
-HWTEST_F(RSSurfaceOhosTest, ClearAllBuffer, TestSize.Level1)
-{
-    csurf = IConsumerSurface::Create();
-    producer = csurf->GetProducer();
-    pSurface = Surface::CreateSurfaceAsProducer(producer);
-    auto rsSurface = std::make_shared<RSSurfaceOhosRaster>(pSurface);
-    rsSurface->ClearAllBuffer();
-    sptr<Surface> producer;
-    auto rsSurfaceTwo = std::make_shared<RSSurfaceOhosRaster>(producer);
-    rsSurfaceTwo->ClearAllBuffer();
-    ASSERT_EQ(rsSurfaceTwo->producer_, nullptr);
+HWTEST_F(RSSurfaceOhosTest, ClearAllBuffer, TestSize.Level1) {
+  csurf = IConsumerSurface::Create();
+  producer = csurf->GetProducer();
+  pSurface = Surface::CreateSurfaceAsProducer(producer);
+  auto rsSurface = std::make_shared<RSSurfaceOhosRaster>(pSurface);
+  rsSurface->ClearAllBuffer();
+  sptr<Surface> producer;
+  auto rsSurfaceTwo = std::make_shared<RSSurfaceOhosRaster>(producer);
+  rsSurfaceTwo->ClearAllBuffer();
+  ASSERT_EQ(rsSurfaceTwo->producer_, nullptr);
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -23,34 +23,35 @@
 namespace OHOS::Ace {
 
 class DataPanelElement : public RenderElement {
-    DECLARE_ACE_TYPE(DataPanelElement, RenderElement);
+  DECLARE_ACE_TYPE(DataPanelElement, RenderElement);
 
 public:
-    DataPanelElement() = default;
-    ~DataPanelElement() override = default;
+  DataPanelElement() = default;
+  ~DataPanelElement() override = default;
 
-    void Update() override
-    {
-        oldComponent_ = component_;
-        RenderElement::Update();
-    }
+  void Update() override {
+    oldComponent_ = component_;
+    RenderElement::Update();
+  }
 
-    bool CanUpdate(const RefPtr<Component>& newComponent) override
-    {
-        const auto newDataPanelComponent = AceType::DynamicCast<DataPanelComponent>(newComponent);
-        if (!newDataPanelComponent) {
-            return false;
-        }
-        const auto oldDataPanelComponent = AceType::DynamicCast<DataPanelComponent>(oldComponent_);
-        if (!oldDataPanelComponent) {
-            return false;
-        }
-        return (newDataPanelComponent->GetPanelType() == oldDataPanelComponent->GetPanelType()) &&
-               Element::CanUpdate(newComponent);
+  bool CanUpdate(const RefPtr<Component> &newComponent) override {
+    const auto newDataPanelComponent =
+        AceType::DynamicCast<DataPanelComponent>(newComponent);
+    if (!newDataPanelComponent) {
+      return false;
     }
+    const auto oldDataPanelComponent =
+        AceType::DynamicCast<DataPanelComponent>(oldComponent_);
+    if (!oldDataPanelComponent) {
+      return false;
+    }
+    return (newDataPanelComponent->GetPanelType() ==
+            oldDataPanelComponent->GetPanelType()) &&
+           Element::CanUpdate(newComponent);
+  }
 
 private:
-    RefPtr<Component> oldComponent_;
+  RefPtr<Component> oldComponent_;
 };
 
 } // namespace OHOS::Ace

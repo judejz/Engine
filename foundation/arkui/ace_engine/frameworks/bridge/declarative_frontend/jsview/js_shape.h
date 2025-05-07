@@ -16,40 +16,40 @@
 #ifndef FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_SHAPE_H
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_SHAPE_H
 
-#include "core/components_ng/base/view_abstract_model.h"
 #include "core/components/shape/shape_container_component.h"
+#include "core/components_ng/base/view_abstract_model.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_container_base.h"
 
 namespace OHOS::Ace::Framework {
 
 class JSShape : public JSContainerBase {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void SetViewPort(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void SetViewPort(const JSCallbackInfo &info);
 
-    static void JsWidth(const JSCallbackInfo& info);
-    static void JsHeight(const JSCallbackInfo& info);
-    static void JsWidth(const JSRef<JSVal>& jsValue);
-    static void JsHeight(const JSRef<JSVal>& jsValue);
-    static void JsSize(const JSCallbackInfo& info);
+  static void JsWidth(const JSCallbackInfo &info);
+  static void JsHeight(const JSCallbackInfo &info);
+  static void JsWidth(const JSRef<JSVal> &jsValue);
+  static void JsHeight(const JSRef<JSVal> &jsValue);
+  static void JsSize(const JSCallbackInfo &info);
 
-    static void SetStroke(const JSCallbackInfo& info);
-    static void SetFill(const JSCallbackInfo& info);
-    static void SetStrokeDashOffset(const JSCallbackInfo& info);
-    static void SetStrokeLineCap(int lineCap);
-    static void SetStrokeLineJoin(int lineJoin);
-    static void SetStrokeMiterLimit(const JSCallbackInfo& info);
-    static void SetStrokeOpacity(const JSCallbackInfo& info);
-    static void SetFillOpacity(const JSCallbackInfo& info);
-    static void SetStrokeWidth(const JSCallbackInfo& info);
-    static void SetAntiAlias(bool antiAlias);
-    static void SetStrokeDashArray(const JSCallbackInfo& info);
-    static void SetBitmapMesh(const JSCallbackInfo& info);
-    static void SetForegroundColor(const JSCallbackInfo& info);
+  static void SetStroke(const JSCallbackInfo &info);
+  static void SetFill(const JSCallbackInfo &info);
+  static void SetStrokeDashOffset(const JSCallbackInfo &info);
+  static void SetStrokeLineCap(int lineCap);
+  static void SetStrokeLineJoin(int lineJoin);
+  static void SetStrokeMiterLimit(const JSCallbackInfo &info);
+  static void SetStrokeOpacity(const JSCallbackInfo &info);
+  static void SetFillOpacity(const JSCallbackInfo &info);
+  static void SetStrokeWidth(const JSCallbackInfo &info);
+  static void SetAntiAlias(bool antiAlias);
+  static void SetStrokeDashArray(const JSCallbackInfo &info);
+  static void SetBitmapMesh(const JSCallbackInfo &info);
+  static void SetForegroundColor(const JSCallbackInfo &info);
 
 private:
-    static void InitBox(const JSCallbackInfo& info);
+  static void InitBox(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

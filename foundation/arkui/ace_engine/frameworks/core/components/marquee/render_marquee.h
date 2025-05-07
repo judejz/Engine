@@ -25,97 +25,79 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT RenderMarquee : public RenderNode {
-    DECLARE_ACE_TYPE(RenderMarquee, RenderNode);
+  DECLARE_ACE_TYPE(RenderMarquee, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void GetPlayerCtr(const RefPtr<Component>& component, bool emdit, bool control);
-    void GetMarqueeCallback(const RefPtr<Component>& component);
-    void PerformLayout() override;
-    void OnHiddenChanged(bool hidden) override;
-    void Start();
-    void Stop();
-    std::string GetValue() const
-    {
-        return value_;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void GetPlayerCtr(const RefPtr<Component> &component, bool emdit,
+                    bool control);
+  void GetMarqueeCallback(const RefPtr<Component> &component);
+  void PerformLayout() override;
+  void OnHiddenChanged(bool hidden) override;
+  void Start();
+  void Stop();
+  std::string GetValue() const { return value_; }
+  double GetStep() const { return scrollAmount_; }
+  int32_t GetLoop() const { return loop_; }
+  bool GetStart() const { return start_; }
+  bool GetFromStart() const {
+    if (direction_ == MarqueeDirection::LEFT) {
+      return true;
+    } else {
+      return false;
     }
-    double GetStep() const
-    {
-        return scrollAmount_;
-    }
-    int32_t GetLoop() const
-    {
-        return loop_;
-    }
-    bool GetStart() const
-    {
-        return start_;
-    }
-    bool GetFromStart() const
-    {
-        if (direction_ == MarqueeDirection::LEFT) {
-            return true;
-        } else {
-            return false;
-        }
-    }
-    const TextStyle& GetTextStyle()
-    {
-        return textStyle_;
-    }
+  }
+  const TextStyle &GetTextStyle() { return textStyle_; }
 
 protected:
-    virtual TextDirection GetTextDirection(const std::string& text) const = 0;
+  virtual TextDirection GetTextDirection(const std::string &text) const = 0;
 
-    void SetOnStart(const std::function<void(void)>& value)
-    {
-        onStartEvent_ = value;
-    }
+  void SetOnStart(const std::function<void(void)> &value) {
+    onStartEvent_ = value;
+  }
 
-    void SetOnBounce(const std::function<void(void)>& value)
-    {
-        onBounceEvent_ = value;
-    }
+  void SetOnBounce(const std::function<void(void)> &value) {
+    onBounceEvent_ = value;
+  }
 
-    void SetOnFinish(const std::function<void(void)>& value)
-    {
-        onFinishEvent_ = value;
-    }
+  void SetOnFinish(const std::function<void(void)> &value) {
+    onFinishEvent_ = value;
+  }
 
 private:
-    void UpdateAnimation();
-    void UpdateChildPosition(double position);
-    void OnAnimationStart();
-    void OnAnimationStop();
-    bool NeedMarquee() const;
-    Offset GetTextPosition() const;
+  void UpdateAnimation();
+  void UpdateChildPosition(double position);
+  void OnAnimationStart();
+  void OnAnimationStop();
+  bool NeedMarquee() const;
+  Offset GetTextPosition() const;
 
-    RefPtr<RenderNode> childText_;
-    RefPtr<Animator> controller_;
-    RefPtr<CurveAnimation<double>> translate_;
-    Offset childPosition_ = Offset::ErrorOffset();
+  RefPtr<RenderNode> childText_;
+  RefPtr<Animator> controller_;
+  RefPtr<CurveAnimation<double>> translate_;
+  Offset childPosition_ = Offset::ErrorOffset();
 
-    bool needAnimation_ = true;
-    bool startAfterLayout_ = true;
-    bool startAfterShowed_ = false;
-    bool playerFinishControl_ = false;
-    bool isHidden_ = false;
-    bool start_ = true;
-    double scrollAmount_ = 0.0;
-    int32_t loop_ = ANIMATION_REPEAT_INFINITE;
-    int32_t currentLoop_ = 0;
-    std::string value_;
-    MarqueeDirection direction_ = MarqueeDirection::LEFT;
-    std::function<void()> bounceEvent_;
-    std::function<void()> finishEvent_;
-    std::function<void()> startEvent_;
+  bool needAnimation_ = true;
+  bool startAfterLayout_ = true;
+  bool startAfterShowed_ = false;
+  bool playerFinishControl_ = false;
+  bool isHidden_ = false;
+  bool start_ = true;
+  double scrollAmount_ = 0.0;
+  int32_t loop_ = ANIMATION_REPEAT_INFINITE;
+  int32_t currentLoop_ = 0;
+  std::string value_;
+  MarqueeDirection direction_ = MarqueeDirection::LEFT;
+  std::function<void()> bounceEvent_;
+  std::function<void()> finishEvent_;
+  std::function<void()> startEvent_;
 
-    std::function<void()> onBounceEvent_;
-    std::function<void()> onFinishEvent_;
-    std::function<void()> onStartEvent_;
-    Size lastLayoutSize_;
-    TextStyle textStyle_;
+  std::function<void()> onBounceEvent_;
+  std::function<void()> onFinishEvent_;
+  std::function<void()> onStartEvent_;
+  Size lastLayoutSize_;
+  TextStyle textStyle_;
 };
 
 } // namespace OHOS::Ace

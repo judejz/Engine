@@ -28,23 +28,26 @@ namespace Rosen {
 class RSPaintFilterCanvas;
 class RSDrawingFilterOriginal : public RSFilter {
 public:
-    RSDrawingFilterOriginal(std::shared_ptr<Drawing::ImageFilter> imagefilter);
-    ~RSDrawingFilterOriginal() override;
-    Drawing::Brush GetBrush() const;
-    virtual void DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-        const Drawing::Rect& src, const Drawing::Rect& dst) const;
-    std::shared_ptr<Drawing::ImageFilter> GetImageFilter() const;
-    virtual std::shared_ptr<RSDrawingFilterOriginal> Compose(
-        const std::shared_ptr<RSDrawingFilterOriginal>& other) const = 0;
-    virtual void PreProcess(std::shared_ptr<Drawing::Image> image) {};
-    virtual void PostProcess(Drawing::Canvas& canvas) {};
-    virtual void SetGreyCoef(const std::optional<Vector2f>& greyCoef) {};
-    virtual bool CanSkipFrame() const { return false; };
-    virtual void SetGeometry(Drawing::Canvas& canvas, float geoWidth, float geoHeight) {};
-    virtual void IsOffscreenCanvas(bool isOffscreenCanvas) {};
+  RSDrawingFilterOriginal(std::shared_ptr<Drawing::ImageFilter> imagefilter);
+  ~RSDrawingFilterOriginal() override;
+  Drawing::Brush GetBrush() const;
+  virtual void DrawImageRect(Drawing::Canvas &canvas,
+                             const std::shared_ptr<Drawing::Image> &image,
+                             const Drawing::Rect &src,
+                             const Drawing::Rect &dst) const;
+  std::shared_ptr<Drawing::ImageFilter> GetImageFilter() const;
+  virtual std::shared_ptr<RSDrawingFilterOriginal>
+  Compose(const std::shared_ptr<RSDrawingFilterOriginal> &other) const = 0;
+  virtual void PreProcess(std::shared_ptr<Drawing::Image> image){};
+  virtual void PostProcess(Drawing::Canvas &canvas){};
+  virtual void SetGreyCoef(const std::optional<Vector2f> &greyCoef){};
+  virtual bool CanSkipFrame() const { return false; };
+  virtual void SetGeometry(Drawing::Canvas &canvas, float geoWidth,
+                           float geoHeight){};
+  virtual void IsOffscreenCanvas(bool isOffscreenCanvas){};
 
 protected:
-    std::shared_ptr<Drawing::ImageFilter> imageFilter_ = nullptr;
+  std::shared_ptr<Drawing::ImageFilter> imageFilter_ = nullptr;
 };
 } // namespace Rosen
 } // namespace OHOS

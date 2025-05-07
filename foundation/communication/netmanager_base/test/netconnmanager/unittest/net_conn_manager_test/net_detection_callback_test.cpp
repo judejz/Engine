@@ -23,42 +23,42 @@ NetDetectionCallbackTest::NetDetectionCallbackTest() {}
 
 NetDetectionCallbackTest::~NetDetectionCallbackTest() {}
 
-void NetDetectionCallbackTest::NotifyAll()
-{
-    std::unique_lock<std::mutex> callbackLock(callbackMutex_);
-    cv_.notify_all();
+void NetDetectionCallbackTest::NotifyAll() {
+  std::unique_lock<std::mutex> callbackLock(callbackMutex_);
+  cv_.notify_all();
 }
 
-void NetDetectionCallbackTest::WaitFor(int timeoutSecond)
-{
-    std::unique_lock<std::mutex> callbackLock(callbackMutex_);
-    netDetectionResult_ = static_cast<int32_t>(NetDetectionResultCode::NET_DETECTION_FAIL);
-    urlRedirect_.clear();
-    cv_.wait_for(callbackLock, std::chrono::seconds(timeoutSecond));
+void NetDetectionCallbackTest::WaitFor(int timeoutSecond) {
+  std::unique_lock<std::mutex> callbackLock(callbackMutex_);
+  netDetectionResult_ =
+      static_cast<int32_t>(NetDetectionResultCode::NET_DETECTION_FAIL);
+  urlRedirect_.clear();
+  cv_.wait_for(callbackLock, std::chrono::seconds(timeoutSecond));
 }
 
 int32_t NetDetectionCallbackTest::OnNetDetectionResultChanged(
-    NetDetectionResultCode detectionResult, const std::string &urlRedirect)
-{
-    netDetectionResult_ = static_cast<int32_t>(detectionResult);
-    urlRedirect_ = urlRedirect;
-    switch (detectionResult) {
-        case NetDetectionResultCode::NET_DETECTION_FAIL:
-            std::cout << "NetDetectionResultCode::NET_DETECTION_FAIL" << std::endl;
-            break;
-        case NetDetectionResultCode::NET_DETECTION_SUCCESS:
-            std::cout << "NetDetectionResultCode::NET_DETECTION_SUCCESS" << std::endl;
-            break;
-        case NetDetectionResultCode::NET_DETECTION_CAPTIVE_PORTAL:
-            std::cout << "NetDetectionResultCode::NET_DETECTION_CAPTIVE_PORTAL" << std::endl;
-            break;
-        default:
-            break;
-    }
-    std::cout << "TestNetConnCallback::OnNetDetectionResultChanged detectionResult:" <<
-        netDetectionResult_ << " urlRedirect:" << urlRedirect_ << std::endl;
-    NotifyAll();
-    return 0;
+    NetDetectionResultCode detectionResult, const std::string &urlRedirect) {
+  netDetectionResult_ = static_cast<int32_t>(detectionResult);
+  urlRedirect_ = urlRedirect;
+  switch (detectionResult) {
+  case NetDetectionResultCode::NET_DETECTION_FAIL:
+    std::cout << "NetDetectionResultCode::NET_DETECTION_FAIL" << std::endl;
+    break;
+  case NetDetectionResultCode::NET_DETECTION_SUCCESS:
+    std::cout << "NetDetectionResultCode::NET_DETECTION_SUCCESS" << std::endl;
+    break;
+  case NetDetectionResultCode::NET_DETECTION_CAPTIVE_PORTAL:
+    std::cout << "NetDetectionResultCode::NET_DETECTION_CAPTIVE_PORTAL"
+              << std::endl;
+    break;
+  default:
+    break;
+  }
+  std::cout
+      << "TestNetConnCallback::OnNetDetectionResultChanged detectionResult:"
+      << netDetectionResult_ << " urlRedirect:" << urlRedirect_ << std::endl;
+  NotifyAll();
+  return 0;
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

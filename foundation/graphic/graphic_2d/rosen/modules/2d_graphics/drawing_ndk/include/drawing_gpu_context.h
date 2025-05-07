@@ -20,7 +20,8 @@
  * @addtogroup Drawing
  * @{
  *
- * @brief Provides functions such as 2D graphics rendering, text drawing, and image display.
+ * @brief Provides functions such as 2D graphics rendering, text drawing, and
+ * image display.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  *
@@ -31,7 +32,8 @@
 /**
  * @file drawing_gpu_context.h
  *
- * @brief Declares functions related to the <b>OH_Drawing_GpuContext</b> object in the drawing module.
+ * @brief Declares functions related to the <b>OH_Drawing_GpuContext</b> object
+ * in the drawing module.
  *
  * @since 12
  * @version 1.0
@@ -50,30 +52,35 @@ extern "C" {
  * @version 1.0
  */
 typedef struct {
-    /** If true this allows path mask textures to be cached */
-    bool allowPathMaskCaching;
+  /** If true this allows path mask textures to be cached */
+  bool allowPathMaskCaching;
 } OH_Drawing_GpuContextOptions;
 
 /**
- * @brief Creates an <b>OH_Drawing_GpuContext</b> object, whose GPU backend context is GL.
+ * @brief Creates an <b>OH_Drawing_GpuContext</b> object, whose GPU backend
+ * context is GL.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  * @param OH_Drawing_GpuContextOptions Indicates the GPU context options.
- * @return Returns the pointer to the <b>OH_Drawing_GpuContext</b> object created.
+ * @return Returns the pointer to the <b>OH_Drawing_GpuContext</b> object
+ * created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_GpuContext* OH_Drawing_GpuContextCreateFromGL(OH_Drawing_GpuContextOptions);
+OH_Drawing_GpuContext *
+    OH_Drawing_GpuContextCreateFromGL(OH_Drawing_GpuContextOptions);
 
 /**
- * @brief Destroys an <b>OH_Drawing_GpuContext</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>OH_Drawing_GpuContext</b> object and reclaims the
+ * memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_GpuContext Indicates the pointer to an <b>OH_Drawing_GpuContext</b> object.
+ * @param OH_Drawing_GpuContext Indicates the pointer to an
+ * <b>OH_Drawing_GpuContext</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_GpuContextDestroy(OH_Drawing_GpuContext*);
+void OH_Drawing_GpuContextDestroy(OH_Drawing_GpuContext *);
 
 #ifdef __cplusplus
 }

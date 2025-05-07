@@ -21,22 +21,21 @@
 namespace OHOS::Ace::V2 {
 
 class GridEventInfo : public BaseEventInfo, public EventToJSONStringAdapter {
-    DECLARE_RELATIONSHIP_OF_CLASSES(GridEventInfo, BaseEventInfo, EventToJSONStringAdapter);
+  DECLARE_RELATIONSHIP_OF_CLASSES(GridEventInfo, BaseEventInfo,
+                                  EventToJSONStringAdapter);
 
 public:
-    explicit GridEventInfo(int32_t scrollIndex) : BaseEventInfo("grid"), scrollIndex_(scrollIndex) {}
+  explicit GridEventInfo(int32_t scrollIndex)
+      : BaseEventInfo("grid"), scrollIndex_(scrollIndex) {}
 
-    ~GridEventInfo() override = default;
+  ~GridEventInfo() override = default;
 
-    std::string ToJSONString() const override;
+  std::string ToJSONString() const override;
 
-    int32_t GetScrollIndex() const
-    {
-        return scrollIndex_;
-    }
+  int32_t GetScrollIndex() const { return scrollIndex_; }
 
 private:
-    int32_t scrollIndex_ = 0;
+  int32_t scrollIndex_ = 0;
 };
 
 } // namespace OHOS::Ace::V2

@@ -21,23 +21,38 @@
 namespace OHOS::Ace::NG {
 class ImageAnimatorBridge {
 public:
-    static ArkUINativeModuleValue SetState(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetState(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetDuration(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetDuration(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetFixedSize(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetFixedSize(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetFillMode(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetFillMode(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetReverse(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetReverse(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetPreDecode(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetPreDecode(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetImages(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetImages(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetIteration(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetIteration(ArkUIRuntimeCallInfo* runtimeCallInfo);
+  static ArkUINativeModuleValue SetState(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetState(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetDuration(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetDuration(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetFixedSize(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetFixedSize(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetFillMode(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetFillMode(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetReverse(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetReverse(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetPreDecode(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetPreDecode(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetImages(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetImages(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetIteration(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetIteration(ArkUIRuntimeCallInfo *runtimeCallInfo);
 };
-}
+} // namespace OHOS::Ace::NG
 
-#endif  // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_ENGINE_JSI_NATIVEMODULE_ARKTS_NATIVE_IMAGE_ANIMATOR_BRIDGE_H
+#endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_ENGINE_JSI_NATIVEMODULE_ARKTS_NATIVE_IMAGE_ANIMATOR_BRIDGE_H

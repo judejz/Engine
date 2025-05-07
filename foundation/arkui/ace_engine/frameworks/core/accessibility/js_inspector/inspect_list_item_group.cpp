@@ -18,19 +18,19 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectListItemGroup::InspectListItemGroup(NodeId nodeId, const std::string& nodeName)
+InspectListItemGroup::InspectListItemGroup(NodeId nodeId,
+                                           const std::string &nodeName)
     : InspectNode(nodeId, nodeName) {}
 
-void InspectListItemGroup::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("type", "default"));
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("focusable", "true"));
+void InspectListItemGroup::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("type", "default"));
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("focusable", "true"));
 
-    // add for the styles
-    styles_.insert(std::make_pair("flex-direction", "row"));
-    styles_.insert(std::make_pair("justify-content", "flex-start"));
-    styles_.erase("position");
+  // add for the styles
+  styles_.insert(std::make_pair("flex-direction", "row"));
+  styles_.insert(std::make_pair("justify-content", "flex-start"));
+  styles_.erase("position");
 }
 } // namespace OHOS::Ace::Framework

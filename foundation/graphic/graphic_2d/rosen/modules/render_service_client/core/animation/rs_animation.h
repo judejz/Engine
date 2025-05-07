@@ -35,9 +35,10 @@
 #endif
 
 #ifdef __gnu_linux__
-#include <sys/types.h>
 #include <sys/syscall.h>
-#define gettid []() -> int32_t { return static_cast<int32_t>(syscall(SYS_gettid)); }
+#include <sys/types.h>
+#define gettid                                                                 \
+  []() -> int32_t { return static_cast<int32_t>(syscall(SYS_gettid)); }
 #endif
 
 namespace OHOS {
@@ -47,104 +48,114 @@ class AnimationFinishCallback;
 class AnimationRepeatCallback;
 class RSRenderAnimation;
 
-class RSC_EXPORT RSAnimation : public RSAnimationTimingProtocol, public std::enable_shared_from_this<RSAnimation> {
+class RSC_EXPORT RSAnimation
+    : public RSAnimationTimingProtocol,
+      public std::enable_shared_from_this<RSAnimation> {
 public:
-    virtual ~RSAnimation();
+  virtual ~RSAnimation();
 
-    AnimationId GetId() const;
+  AnimationId GetId() const;
 
-    void SetFinishCallback(const std::function<void()>& finishCallback);
+  void SetFinishCallback(const std::function<void()> &finishCallback);
 
-    void Start(const std::shared_ptr<RSNode>& target);
+  void Start(const std::shared_ptr<RSNode> &target);
 
-    const std::weak_ptr<RSNode> GetTarget() const;
+  const std::weak_ptr<RSNode> GetTarget() const;
 
-    void Pause();
+  void Pause();
 
-    void Resume();
+  void Resume();
 
-    void Finish();
+  void Finish();
 
-    void Reverse();
+  void Reverse();
 
-    void SetFraction(float fraction);
+  void SetFraction(float fraction);
 
-    bool IsStarted() const;
+  bool IsStarted() const;
 
-    bool IsRunning() const;
+  bool IsRunning() const;
 
-    bool IsPaused() const;
+  bool IsPaused() const;
 
-    bool IsFinished() const;
+  bool IsFinished() const;
 
-    bool IsUiAnimation() const;
+  bool IsUiAnimation() const;
 
-    void InteractivePause();
+  void InteractivePause();
 
-    void InteractiveContinue();
+  void InteractiveContinue();
 
-    void InteractiveFinish(RSInteractiveAnimationPosition pos);
+  void InteractiveFinish(RSInteractiveAnimationPosition pos);
 
-    void InteractiveReverse();
+  void InteractiveReverse();
 
-    void InteractiveSetFraction(float fraction);
+  void InteractiveSetFraction(float fraction);
 
-    virtual bool IsSupportInteractiveAnimator() { return true; }
+  virtual bool IsSupportInteractiveAnimator() { return true; }
+
 protected:
-    enum class AnimationState {
-        INITIALIZED,
-        RUNNING,
-        PAUSED,
-        FINISHED,
-    };
+  enum class AnimationState {
+    INITIALIZED,
+    RUNNING,
+    PAUSED,
+    FINISHED,
+  };
 
-    RSAnimation();
+  RSAnimation();
 
-    virtual void OnStart() {}
-    virtual void OnReverse();
-    virtual void OnPause();
-    virtual void OnResume();
-    virtual void OnFinish();
-    virtual void OnSetFraction(float fraction);
-    virtual void OnUpdateStagingValue(bool isFirstStart) {};
-    virtual void UpdateStagingValueOnInteractiveFinish(RSInteractiveAnimationPosition pos) {};
-    virtual PropertyId GetPropertyId() const;
+  virtual void OnStart() {}
+  virtual void OnReverse();
+  virtual void OnPause();
+  virtual void OnResume();
+  virtual void OnFinish();
+  virtual void OnSetFraction(float fraction);
+  virtual void OnUpdateStagingValue(bool isFirstStart){};
+  virtual void
+  UpdateStagingValueOnInteractiveFinish(RSInteractiveAnimationPosition pos){};
+  virtual PropertyId GetPropertyId() const;
 
-    void StartInner(const std::shared_ptr<RSNode>& target);
-    bool IsReversed() const;
-    void UpdateParamToRenderAnimation(const std::shared_ptr<RSRenderAnimation>& animation);
-    virtual void OnCallFinishCallback() {}
-    virtual void SetPropertyOnAllAnimationFinish() {}
+  void StartInner(const std::shared_ptr<RSNode> &target);
+  bool IsReversed() const;
+  void UpdateParamToRenderAnimation(
+      const std::shared_ptr<RSRenderAnimation> &animation);
+  virtual void OnCallFinishCallback() {}
+  virtual void SetPropertyOnAllAnimationFinish() {}
 
-    void StartCustomAnimation(const std::shared_ptr<RSRenderAnimation>& animation);
-    virtual void SetInitialVelocity(const std::shared_ptr<RSPropertyBase>& velocity) {};
+  void
+  StartCustomAnimation(const std::shared_ptr<RSRenderAnimation> &animation);
+  virtual void
+  SetInitialVelocity(const std::shared_ptr<RSPropertyBase> &velocity){};
 
 private:
-    static AnimationId GenerateId();
-    const AnimationId id_;
+  static AnimationId GenerateId();
+  const AnimationId id_;
 
-    void SetFinishCallback(const std::shared_ptr<AnimationFinishCallback>& finishCallback);
-    void SetRepeatCallback(const std::shared_ptr<AnimationRepeatCallback>& repeatCallback);
-    void SetInteractiveFinishCallback(const std::shared_ptr<InteractiveAnimatorFinishCallback>& finishCallback);
-    void UpdateStagingValue(bool isFirstStart);
-    void CallFinishCallback();
-    void CallRepeatCallback();
-    void CallLogicallyFinishCallback();
-    virtual void SetZeroThreshold(const float zeroThreshold) {};
+  void SetFinishCallback(
+      const std::shared_ptr<AnimationFinishCallback> &finishCallback);
+  void SetRepeatCallback(
+      const std::shared_ptr<AnimationRepeatCallback> &repeatCallback);
+  void SetInteractiveFinishCallback(
+      const std::shared_ptr<InteractiveAnimatorFinishCallback> &finishCallback);
+  void UpdateStagingValue(bool isFirstStart);
+  void CallFinishCallback();
+  void CallRepeatCallback();
+  void CallLogicallyFinishCallback();
+  virtual void SetZeroThreshold(const float zeroThreshold){};
 
-    bool isReversed_ { false };
-    AnimationState state_ { AnimationState::INITIALIZED };
-    std::weak_ptr<RSNode> target_;
-    std::shared_ptr<AnimationFinishCallback> finishCallback_;
-    std::shared_ptr<AnimationRepeatCallback> repeatCallback_;
-    std::shared_ptr<InteractiveAnimatorFinishCallback> interactiveFinishCallback_;
-    std::shared_ptr<RSRenderAnimation> uiAnimation_;
+  bool isReversed_{false};
+  AnimationState state_{AnimationState::INITIALIZED};
+  std::weak_ptr<RSNode> target_;
+  std::shared_ptr<AnimationFinishCallback> finishCallback_;
+  std::shared_ptr<AnimationRepeatCallback> repeatCallback_;
+  std::shared_ptr<InteractiveAnimatorFinishCallback> interactiveFinishCallback_;
+  std::shared_ptr<RSRenderAnimation> uiAnimation_;
 
-    friend class RSCurveImplicitAnimParam;
-    friend class RSAnimationGroup;
-    friend class RSNode;
-    friend class RSImplicitAnimator;
-    friend class RSInteractiveImplictAnimator;
+  friend class RSCurveImplicitAnimParam;
+  friend class RSAnimationGroup;
+  friend class RSNode;
+  friend class RSImplicitAnimator;
+  friend class RSInteractiveImplictAnimator;
 };
 } // namespace Rosen
 } // namespace OHOS

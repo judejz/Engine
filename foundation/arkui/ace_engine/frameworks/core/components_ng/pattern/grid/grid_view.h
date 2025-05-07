@@ -27,32 +27,32 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT GridView {
 public:
-    static void Create();
-    static void SetColumnsTemplate(const std::string& value);
-    static void SetRowsTemplate(const std::string& value);
-    static void SetColumnsGap(const Dimension& value);
-    static void SetRowsGap(const Dimension& value);
-    static void SetScrollBarMode(DisplayMode value);
-    static void SetScrollBarColor(const Color& value);
-    static void SetScrollBarWidth(const Dimension& value);
-    static void SetCachedCount(int32_t value);
-    static void SetLayoutDirection(FlexDirection value);
-    static void SetMaxCount(int32_t value);
-    static void SetMinCount(int32_t value);
-    static void SetCellLength(int32_t value);
-    static void SetEditable(bool value);
-    static void SetMultiSelectable(bool value);
-    static void SetSupportAnimation(bool value);
-    static void SetOnScrollToIndex(ScrollToIndexFunc&& value);
-    static void SetOnScrollBarUpdate(ScrollBarUpdateFunc&& value);
-    static void SetOnItemDragStart(ItemDragStartFunc&& value);
-    static void SetOnItemDragEnter(ItemDragEnterFunc&& value);
-    static void SetOnItemDragMove(ItemDragMoveFunc&& value);
-    static void SetOnItemDragLeave(ItemDragLeaveFunc&& value);
-    static void SetOnItemDrop(ItemDropFunc&& value);
+  static void Create();
+  static void SetColumnsTemplate(const std::string &value);
+  static void SetRowsTemplate(const std::string &value);
+  static void SetColumnsGap(const Dimension &value);
+  static void SetRowsGap(const Dimension &value);
+  static void SetScrollBarMode(DisplayMode value);
+  static void SetScrollBarColor(const Color &value);
+  static void SetScrollBarWidth(const Dimension &value);
+  static void SetCachedCount(int32_t value);
+  static void SetLayoutDirection(FlexDirection value);
+  static void SetMaxCount(int32_t value);
+  static void SetMinCount(int32_t value);
+  static void SetCellLength(int32_t value);
+  static void SetEditable(bool value);
+  static void SetMultiSelectable(bool value);
+  static void SetSupportAnimation(bool value);
+  static void SetOnScrollToIndex(ScrollToIndexFunc &&value);
+  static void SetOnScrollBarUpdate(ScrollBarUpdateFunc &&value);
+  static void SetOnItemDragStart(ItemDragStartFunc &&value);
+  static void SetOnItemDragEnter(ItemDragEnterFunc &&value);
+  static void SetOnItemDragMove(ItemDragMoveFunc &&value);
+  static void SetOnItemDragLeave(ItemDragLeaveFunc &&value);
+  static void SetOnItemDrop(ItemDropFunc &&value);
 
 private:
-    static void AddDragFrameNodeToManager();
+  static void AddDragFrameNodeToManager();
 };
 } // namespace OHOS::Ace::NG
 

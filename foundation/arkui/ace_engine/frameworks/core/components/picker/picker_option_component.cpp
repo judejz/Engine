@@ -25,55 +25,52 @@ constexpr uint32_t PICKER_OPTION_TEXT_MAX_LINES = 1;
 
 } // namespace
 
-PickerOptionComponent::PickerOptionComponent()
-{
-    textComponent_ = AceType::MakeRefPtr<TextComponent>("");
-    boxComponent_ = AceType::MakeRefPtr<BoxComponent>();
+PickerOptionComponent::PickerOptionComponent() {
+  textComponent_ = AceType::MakeRefPtr<TextComponent>("");
+  boxComponent_ = AceType::MakeRefPtr<BoxComponent>();
 }
 
-RefPtr<RenderNode> PickerOptionComponent::CreateRenderNode()
-{
-    return AceType::MakeRefPtr<RenderPickerOption>();
+RefPtr<RenderNode> PickerOptionComponent::CreateRenderNode() {
+  return AceType::MakeRefPtr<RenderPickerOption>();
 }
 
-RefPtr<Element> PickerOptionComponent::CreateElement()
-{
-    auto element = AceType::MakeRefPtr<PickerOptionElement>();
-    element->SetAutoAccessibility(false);
-    return element;
+RefPtr<Element> PickerOptionComponent::CreateElement() {
+  auto element = AceType::MakeRefPtr<PickerOptionElement>();
+  element->SetAutoAccessibility(false);
+  return element;
 }
 
-void PickerOptionComponent::Initialize()
-{
-    if (!theme_) {
-        LOGE("Theme is null.");
-        return;
-    }
-    auto style = GetDisappear() ? theme_->GetDisappearOptionStyle() : theme_->GetOptionStyle(GetSelected(), false);
-    auto isRtl = GetTextDirection() == TextDirection::RTL;
-    style.SetMaxLines(PICKER_OPTION_TEXT_MAX_LINES);
-    style.SetTextOverflow(TextOverflow::ELLIPSIS);
-    textComponent_->SetData(text_);
-    textComponent_->SetFocusColor(style.GetTextColor());
-    textComponent_->SetTextStyle(style);
-    textComponent_->SetTextDirection(GetTextDirection());
+void PickerOptionComponent::Initialize() {
+  if (!theme_) {
+    LOGE("Theme is null.");
+    return;
+  }
+  auto style = GetDisappear() ? theme_->GetDisappearOptionStyle()
+                              : theme_->GetOptionStyle(GetSelected(), false);
+  auto isRtl = GetTextDirection() == TextDirection::RTL;
+  style.SetMaxLines(PICKER_OPTION_TEXT_MAX_LINES);
+  style.SetTextOverflow(TextOverflow::ELLIPSIS);
+  textComponent_->SetData(text_);
+  textComponent_->SetFocusColor(style.GetTextColor());
+  textComponent_->SetTextStyle(style);
+  textComponent_->SetTextDirection(GetTextDirection());
 
-    boxComponent_->SetDeliverMinToChild(false);
-    if (GetSelected()) {
-        boxComponent_->SetBackDecoration(theme_->GetOptionDecoration(false));
-    } else {
-        auto back = AceType::MakeRefPtr<Decoration>();
-        boxComponent_->SetBackDecoration(back);
-    }
-    boxComponent_->SetAlignment(Alignment::CENTER);
-    boxComponent_->SetChild(textComponent_);
-    boxComponent_->SetTextDirection(GetTextDirection());
-    if (isRtl) {
-        boxComponent_->SetAlignment(Alignment::CENTER_RIGHT);
-    }
-    boxComponent_->SetEnableDebugBoundary(true);
+  boxComponent_->SetDeliverMinToChild(false);
+  if (GetSelected()) {
+    boxComponent_->SetBackDecoration(theme_->GetOptionDecoration(false));
+  } else {
+    auto back = AceType::MakeRefPtr<Decoration>();
+    boxComponent_->SetBackDecoration(back);
+  }
+  boxComponent_->SetAlignment(Alignment::CENTER);
+  boxComponent_->SetChild(textComponent_);
+  boxComponent_->SetTextDirection(GetTextDirection());
+  if (isRtl) {
+    boxComponent_->SetAlignment(Alignment::CENTER_RIGHT);
+  }
+  boxComponent_->SetEnableDebugBoundary(true);
 
-    SetChild(boxComponent_);
+  SetChild(boxComponent_);
 }
 
 } // namespace OHOS::Ace

@@ -16,16 +16,15 @@
 #include "rosen_render_item_proxy.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderItemProxy::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderItemProxy::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderItemProxy>();
+    return AceType::MakeRefPtr<RosenRenderItemProxy>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

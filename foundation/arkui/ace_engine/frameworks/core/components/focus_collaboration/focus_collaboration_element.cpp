@@ -22,18 +22,18 @@
 
 namespace OHOS::Ace {
 
-void FocusCollaborationElement::PerformBuild()
-{
-    RefPtr<ComponentGroup> group = AceType::DynamicCast<ComponentGroup>(component_);
-    if (group && group->GetChildren().size() == 1) {
-        auto focusAnimation = AceType::MakeRefPtr<FocusAnimationComponent>(isRoot_);
-        auto shadow = AceType::MakeRefPtr<ShadowComponent>();
-        Component::MergeRSNode(focusAnimation);
-        Component::MergeRSNode(shadow);
-        group->AppendChild(focusAnimation);
-        group->AppendChild(shadow);
-    }
-    ComponentGroupElement::PerformBuild();
+void FocusCollaborationElement::PerformBuild() {
+  RefPtr<ComponentGroup> group =
+      AceType::DynamicCast<ComponentGroup>(component_);
+  if (group && group->GetChildren().size() == 1) {
+    auto focusAnimation = AceType::MakeRefPtr<FocusAnimationComponent>(isRoot_);
+    auto shadow = AceType::MakeRefPtr<ShadowComponent>();
+    Component::MergeRSNode(focusAnimation);
+    Component::MergeRSNode(shadow);
+    group->AppendChild(focusAnimation);
+    group->AppendChild(shadow);
+  }
+  ComponentGroupElement::PerformBuild();
 }
 
 } // namespace OHOS::Ace

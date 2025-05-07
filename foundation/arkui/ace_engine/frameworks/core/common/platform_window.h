@@ -31,26 +31,26 @@ class RenderNode;
 
 class ACE_EXPORT PlatformWindow {
 public:
-    PlatformWindow() = default;
-    virtual ~PlatformWindow() = default;
+  PlatformWindow() = default;
+  virtual ~PlatformWindow() = default;
 
-    static std::unique_ptr<PlatformWindow> Create(AceView* aceView);
+  static std::unique_ptr<PlatformWindow> Create(AceView *aceView);
 
-    virtual void Destroy() {}
+  virtual void Destroy() {}
 
-    // Request next vsync.
-    virtual void RequestFrame() = 0;
+  // Request next vsync.
+  virtual void RequestFrame() = 0;
 
-    // Register Vsync callback.
-    virtual void RegisterVsyncCallback(AceVsyncCallback&& callback) = 0;
+  // Register Vsync callback.
+  virtual void RegisterVsyncCallback(AceVsyncCallback &&callback) = 0;
 
-    // Attach root render node to container
-    virtual void SetRootRenderNode(const RefPtr<RenderNode>& root) = 0;
+  // Attach root render node to container
+  virtual void SetRootRenderNode(const RefPtr<RenderNode> &root) = 0;
 
-    virtual void SetUiDvsyncSwitch(bool dvsyncSwitch) {}
+  virtual void SetUiDvsyncSwitch(bool dvsyncSwitch) {}
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(PlatformWindow);
+  ACE_DISALLOW_COPY_AND_MOVE(PlatformWindow);
 };
 
 } // namespace OHOS::Ace

@@ -24,37 +24,44 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT CalendarComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(CalendarComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(CalendarComposedElement, InspectorComposedElement)
 
 public:
-    explicit CalendarComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~CalendarComposedElement() override = default;
+  explicit CalendarComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~CalendarComposedElement() override = default;
 
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetShowLunar() const;
-    std::string GetShowHoliday() const;
-    std::string GetNeedSlide() const;
-    std::string GetStartOfWeek() const;
-    std::string GetOffDay() const;
-    std::string GetCalendarDirection() const;
-    std::unique_ptr<JsonValue> GetCurrentDayStyle() const;
-    std::unique_ptr<JsonValue> GetNonCurrentDayStyle() const;
-    std::unique_ptr<JsonValue> GetTodayStyle() const;
-    std::unique_ptr<JsonValue> GetWeekStyle() const;
-    std::unique_ptr<JsonValue> GetWorkStateStyle() const;
-    std::string GetAxis() const;
-    std::string ConvertWeekToString(std::string week) const;
-    std::string ConvertOffDayToString(std::string offDay) const;
-    std::vector<std::string> SplitString(const std::string& s, const std::string& c) const;
-    std::string ConvertOffDayFamily(const std::vector<std::string>& data) const;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetShowLunar() const;
+  std::string GetShowHoliday() const;
+  std::string GetNeedSlide() const;
+  std::string GetStartOfWeek() const;
+  std::string GetOffDay() const;
+  std::string GetCalendarDirection() const;
+  std::unique_ptr<JsonValue> GetCurrentDayStyle() const;
+  std::unique_ptr<JsonValue> GetNonCurrentDayStyle() const;
+  std::unique_ptr<JsonValue> GetTodayStyle() const;
+  std::unique_ptr<JsonValue> GetWeekStyle() const;
+  std::unique_ptr<JsonValue> GetWorkStateStyle() const;
+  std::string GetAxis() const;
+  std::string ConvertWeekToString(std::string week) const;
+  std::string ConvertOffDayToString(std::string offDay) const;
+  std::vector<std::string> SplitString(const std::string &s,
+                                       const std::string &c) const;
+  std::string ConvertOffDayFamily(const std::vector<std::string> &data) const;
 
 private:
-    RefPtr<RenderCalendar> GetRenderCalendar() const;
-    std::unique_ptr<JsonValue> ConvertThemeToDayStyle(const CalendarThemeStructure& theme) const;
-    std::unique_ptr<JsonValue> ConvertThemeToNonCurrentDayStyle(const CalendarThemeStructure& theme) const;
-    std::unique_ptr<JsonValue> ConvertThemeToTodayStyle(const CalendarThemeStructure& theme) const;
-    std::unique_ptr<JsonValue> ConvertThemeToWeekStyle(const CalendarThemeStructure& theme) const;
-    std::unique_ptr<JsonValue> ConvertThemeToWorkStateStyle(const CalendarThemeStructure& theme) const;
+  RefPtr<RenderCalendar> GetRenderCalendar() const;
+  std::unique_ptr<JsonValue>
+  ConvertThemeToDayStyle(const CalendarThemeStructure &theme) const;
+  std::unique_ptr<JsonValue>
+  ConvertThemeToNonCurrentDayStyle(const CalendarThemeStructure &theme) const;
+  std::unique_ptr<JsonValue>
+  ConvertThemeToTodayStyle(const CalendarThemeStructure &theme) const;
+  std::unique_ptr<JsonValue>
+  ConvertThemeToWeekStyle(const CalendarThemeStructure &theme) const;
+  std::unique_ptr<JsonValue>
+  ConvertThemeToWorkStateStyle(const CalendarThemeStructure &theme) const;
 };
 
 } // namespace OHOS::Ace::V2

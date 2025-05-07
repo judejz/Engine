@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
 #include "skia_adapter/skia_font_mgr.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -25,10 +25,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaFontMgrTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaFontMgrTest::SetUpTestCase() {}
@@ -43,10 +43,10 @@ void SkiaFontMgrTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaFontMgrTest, CreateDynamicFontMgr001, TestSize.Level1)
-{
-    std::shared_ptr<FontMgrImpl> skiaFontMgr = SkiaFontMgr::CreateDynamicFontMgr();
-    ASSERT_TRUE(skiaFontMgr != nullptr);
+HWTEST_F(SkiaFontMgrTest, CreateDynamicFontMgr001, TestSize.Level1) {
+  std::shared_ptr<FontMgrImpl> skiaFontMgr =
+      SkiaFontMgr::CreateDynamicFontMgr();
+  ASSERT_TRUE(skiaFontMgr != nullptr);
 }
 
 /**
@@ -55,12 +55,12 @@ HWTEST_F(SkiaFontMgrTest, CreateDynamicFontMgr001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaFontMgrTest, LoadDynamicFont001, TestSize.Level1)
-{
-    std::shared_ptr<FontMgrImpl> skiaFontMgr = SkiaFontMgr::CreateDynamicFontMgr();
-    ASSERT_TRUE(skiaFontMgr != nullptr);
-    skiaFontMgr->LoadDynamicFont("0", nullptr, 0);
-    skiaFontMgr->LoadDynamicFont("", nullptr, 0);
+HWTEST_F(SkiaFontMgrTest, LoadDynamicFont001, TestSize.Level1) {
+  std::shared_ptr<FontMgrImpl> skiaFontMgr =
+      SkiaFontMgr::CreateDynamicFontMgr();
+  ASSERT_TRUE(skiaFontMgr != nullptr);
+  skiaFontMgr->LoadDynamicFont("0", nullptr, 0);
+  skiaFontMgr->LoadDynamicFont("", nullptr, 0);
 }
 
 /**
@@ -69,11 +69,11 @@ HWTEST_F(SkiaFontMgrTest, LoadDynamicFont001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaFontMgrTest, LoadThemeFont001, TestSize.Level1)
-{
-    std::shared_ptr<FontMgrImpl> skiaFontMgr = SkiaFontMgr::CreateDynamicFontMgr();
-    ASSERT_TRUE(skiaFontMgr != nullptr);
-    skiaFontMgr->LoadThemeFont("0", "none", nullptr, 0);
+HWTEST_F(SkiaFontMgrTest, LoadThemeFont001, TestSize.Level1) {
+  std::shared_ptr<FontMgrImpl> skiaFontMgr =
+      SkiaFontMgr::CreateDynamicFontMgr();
+  ASSERT_TRUE(skiaFontMgr != nullptr);
+  skiaFontMgr->LoadThemeFont("0", "none", nullptr, 0);
 }
 #endif
 
@@ -83,12 +83,12 @@ HWTEST_F(SkiaFontMgrTest, LoadThemeFont001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaFontMgrTest, MatchFamily001, TestSize.Level1)
-{
-    std::shared_ptr<FontMgrImpl> skiaFontMgr = SkiaFontMgr::CreateDynamicFontMgr();
-    ASSERT_TRUE(skiaFontMgr != nullptr);
-    auto fontStyleSet = skiaFontMgr->MatchFamily("0");
-    ASSERT_TRUE(fontStyleSet != nullptr);
+HWTEST_F(SkiaFontMgrTest, MatchFamily001, TestSize.Level1) {
+  std::shared_ptr<FontMgrImpl> skiaFontMgr =
+      SkiaFontMgr::CreateDynamicFontMgr();
+  ASSERT_TRUE(skiaFontMgr != nullptr);
+  auto fontStyleSet = skiaFontMgr->MatchFamily("0");
+  ASSERT_TRUE(fontStyleSet != nullptr);
 }
 
 /**
@@ -97,13 +97,13 @@ HWTEST_F(SkiaFontMgrTest, MatchFamily001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaFontMgrTest, MatchFamilyStyle001, TestSize.Level1)
-{
-    std::shared_ptr<FontMgrImpl> skiaFontMgr = SkiaFontMgr::CreateDynamicFontMgr();
-    ASSERT_TRUE(skiaFontMgr != nullptr);
-    FontStyle fontStyle;
-    auto typeface = skiaFontMgr->MatchFamilyStyle("0", fontStyle);
-    ASSERT_TRUE(typeface == nullptr);
+HWTEST_F(SkiaFontMgrTest, MatchFamilyStyle001, TestSize.Level1) {
+  std::shared_ptr<FontMgrImpl> skiaFontMgr =
+      SkiaFontMgr::CreateDynamicFontMgr();
+  ASSERT_TRUE(skiaFontMgr != nullptr);
+  FontStyle fontStyle;
+  auto typeface = skiaFontMgr->MatchFamilyStyle("0", fontStyle);
+  ASSERT_TRUE(typeface == nullptr);
 }
 } // namespace Drawing
 } // namespace Rosen

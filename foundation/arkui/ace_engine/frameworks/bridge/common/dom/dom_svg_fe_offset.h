@@ -22,20 +22,20 @@
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT DOMSvgFeOffset : public DOMSvgBase {
-    DECLARE_ACE_TYPE(DOMSvgFeOffset, DOMSvgBase);
+  DECLARE_ACE_TYPE(DOMSvgFeOffset, DOMSvgBase);
 
 public:
-    DOMSvgFeOffset(NodeId nodeId, const std::string& nodeName);
-    ~DOMSvgFeOffset() override = default;
+  DOMSvgFeOffset(NodeId nodeId, const std::string &nodeName);
+  ~DOMSvgFeOffset() override = default;
 
 protected:
-    void OnMounted(const RefPtr<DOMNode>& parentNode) override;
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void PrepareSpecializedComponent() override;
-    RefPtr<Component> GetSpecializedComponent() override;
+  void OnMounted(const RefPtr<DOMNode> &parentNode) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void PrepareSpecializedComponent() override;
+  RefPtr<Component> GetSpecializedComponent() override;
 
 private:
-    RefPtr<SvgFeOffsetComponent> feOffsetComponent_;
+  RefPtr<SvgFeOffsetComponent> feOffsetComponent_;
 };
 
 } // namespace OHOS::Ace::Framework

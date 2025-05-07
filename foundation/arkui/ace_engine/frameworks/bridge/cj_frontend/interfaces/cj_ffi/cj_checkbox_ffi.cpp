@@ -27,88 +27,78 @@ using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 extern "C" {
-void FfiOHOSAceFrameworkCheckBoxCreate(const char* name, const char* group)
-{
-    auto checkboxName = std::optional<std::string>(name);
-    auto checkboxGroup = std::optional<std::string>(group);
-    CheckBoxModel::GetInstance()->Create(checkboxName, checkboxGroup, "Checkbox");
+void FfiOHOSAceFrameworkCheckBoxCreate(const char *name, const char *group) {
+  auto checkboxName = std::optional<std::string>(name);
+  auto checkboxGroup = std::optional<std::string>(group);
+  CheckBoxModel::GetInstance()->Create(checkboxName, checkboxGroup, "Checkbox");
 }
 
-void FfiOHOSAceFrameworkCheckBoxSelect(bool value)
-{
-    CheckBoxModel::GetInstance()->SetSelect(value);
+void FfiOHOSAceFrameworkCheckBoxSelect(bool value) {
+  CheckBoxModel::GetInstance()->SetSelect(value);
 }
 
-void FfiOHOSAceFrameworkCheckBoxSetSelectedColor(uint32_t color)
-{
-    CheckBoxModel::GetInstance()->SetSelectedColor(Color(color));
+void FfiOHOSAceFrameworkCheckBoxSetSelectedColor(uint32_t color) {
+  CheckBoxModel::GetInstance()->SetSelectedColor(Color(color));
 }
 
-void FfiOHOSAceFrameworkCheckBoxSetWidth(double width, uint32_t unit)
-{
-    Dimension value(width, static_cast<DimensionUnit>(unit));
+void FfiOHOSAceFrameworkCheckBoxSetWidth(double width, uint32_t unit) {
+  Dimension value(width, static_cast<DimensionUnit>(unit));
 
-    NG::ViewAbstract::SetWidth(NG::CalcLength(value));
+  NG::ViewAbstract::SetWidth(NG::CalcLength(value));
 }
 
-void FfiOHOSAceFrameworkCheckBoxSetHeight(double height, uint32_t unit)
-{
-    Dimension value(height, static_cast<DimensionUnit>(unit));
+void FfiOHOSAceFrameworkCheckBoxSetHeight(double height, uint32_t unit) {
+  Dimension value(height, static_cast<DimensionUnit>(unit));
 
-    NG::ViewAbstract::SetHeight(NG::CalcLength(value));
+  NG::ViewAbstract::SetHeight(NG::CalcLength(value));
 }
 
-void FfiOHOSAceFrameworkCheckBoxSetSize(double width, uint32_t widthUnit, double height, uint32_t heightUnit)
-{
-    FfiOHOSAceFrameworkCheckBoxSetWidth(width, widthUnit);
-    FfiOHOSAceFrameworkCheckBoxSetHeight(height, heightUnit);
+void FfiOHOSAceFrameworkCheckBoxSetSize(double width, uint32_t widthUnit,
+                                        double height, uint32_t heightUnit) {
+  FfiOHOSAceFrameworkCheckBoxSetWidth(width, widthUnit);
+  FfiOHOSAceFrameworkCheckBoxSetHeight(height, heightUnit);
 }
 
-void FfiOHOSAceFrameworkCheckBoxSetPadding(double padding, uint32_t unit)
-{
-    Dimension value(padding, static_cast<DimensionUnit>(unit));
+void FfiOHOSAceFrameworkCheckBoxSetPadding(double padding, uint32_t unit) {
+  Dimension value(padding, static_cast<DimensionUnit>(unit));
 
-    NG::ViewAbstract::SetPadding(NG::CalcLength(value));
+  NG::ViewAbstract::SetPadding(NG::CalcLength(value));
 }
 
-void FfiOHOSAceFrameworkCheckBoxSetPaddings(CJEdge params)
-{
-    Dimension top(params.top, static_cast<DimensionUnit>(params.topUnit));
-    Dimension right(params.right, static_cast<DimensionUnit>(params.rightUnit));
-    Dimension bottom(params.bottom, static_cast<DimensionUnit>(params.bottomUnit));
-    Dimension left(params.left, static_cast<DimensionUnit>(params.leftUnit));
+void FfiOHOSAceFrameworkCheckBoxSetPaddings(CJEdge params) {
+  Dimension top(params.top, static_cast<DimensionUnit>(params.topUnit));
+  Dimension right(params.right, static_cast<DimensionUnit>(params.rightUnit));
+  Dimension bottom(params.bottom,
+                   static_cast<DimensionUnit>(params.bottomUnit));
+  Dimension left(params.left, static_cast<DimensionUnit>(params.leftUnit));
 
-    NG::PaddingProperty padding;
-    padding.top = NG::CalcLength(top);
-    padding.right = NG::CalcLength(right);
-    padding.bottom = NG::CalcLength(bottom);
-    padding.left = NG::CalcLength(left);
+  NG::PaddingProperty padding;
+  padding.top = NG::CalcLength(top);
+  padding.right = NG::CalcLength(right);
+  padding.bottom = NG::CalcLength(bottom);
+  padding.left = NG::CalcLength(left);
 
-    NG::ViewAbstract::SetPadding(padding);
+  NG::ViewAbstract::SetPadding(padding);
 }
 
-void FfiOHOSAceFrameworkCheckBoxSetOnChange(void (*callback)(bool isOn))
-{
-    CheckBoxModel::GetInstance()->SetOnChange(CJLambda::Create(callback));
+void FfiOHOSAceFrameworkCheckBoxSetOnChange(void (*callback)(bool isOn)) {
+  CheckBoxModel::GetInstance()->SetOnChange(CJLambda::Create(callback));
 }
 
-void FfiOHOSAceFrameworkCheckBoxSetCheckboxStyle(int32_t checkBoxStyle)
-{
-    CheckBoxStyle curCheckBoxStyle = static_cast<CheckBoxStyle>(checkBoxStyle);
-    CheckBoxModel::GetInstance()->SetCheckboxStyle(curCheckBoxStyle);
+void FfiOHOSAceFrameworkCheckBoxSetCheckboxStyle(int32_t checkBoxStyle) {
+  CheckBoxStyle curCheckBoxStyle = static_cast<CheckBoxStyle>(checkBoxStyle);
+  CheckBoxModel::GetInstance()->SetCheckboxStyle(curCheckBoxStyle);
 }
 
-void FfiCheckBoxSetResponseRegion(CJResponseRegion value)
-{
-    std::vector<DimensionRect> result;
-    ParseCJResponseRegion(value, result);
-    CheckBoxModel::GetInstance()->SetResponseRegion(result);
+void FfiCheckBoxSetResponseRegion(CJResponseRegion value) {
+  std::vector<DimensionRect> result;
+  ParseCJResponseRegion(value, result);
+  CheckBoxModel::GetInstance()->SetResponseRegion(result);
 }
 
-void FfiCheckBoxSetResponseRegionArray(VectorStringPtr vecContent)
-{
-    std::vector<DimensionRect> result;
-    ParseVectorStringPtr(vecContent, result);
-    CheckBoxModel::GetInstance()->SetResponseRegion(result);
+void FfiCheckBoxSetResponseRegionArray(VectorStringPtr vecContent) {
+  std::vector<DimensionRect> result;
+  ParseVectorStringPtr(vecContent, result);
+  CheckBoxModel::GetInstance()->SetResponseRegion(result);
 }
 }

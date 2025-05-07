@@ -23,197 +23,198 @@
 
 namespace OHOS::Ace {
 
-void FocusAnimationManager::SetFocusAnimationProperties(
-    const RRect& rrect, const Color& color, const Offset& offset, bool isIndented) const
-{
-    if (focusAnimationStack_.empty() || (useRoot_ && rootFocusAnimationStack_.empty())) {
-        return;
+void FocusAnimationManager::SetFocusAnimationProperties(const RRect &rrect,
+                                                        const Color &color,
+                                                        const Offset &offset,
+                                                        bool isIndented) const {
+  if (focusAnimationStack_.empty() ||
+      (useRoot_ && rootFocusAnimationStack_.empty())) {
+    return;
+  }
+  auto focusAnimation = useRoot_ ? rootFocusAnimationStack_.top().Upgrade()
+                                 : focusAnimationStack_.top().Upgrade();
+  CHECK_NULL_VOID(focusAnimation);
+  if (useRoot_) {
+    auto renderFocusAnimation = focusAnimationStack_.top().Upgrade();
+    if (renderFocusAnimation) {
+      renderFocusAnimation->CancelFocusAnimation();
     }
-    auto focusAnimation = useRoot_ ? rootFocusAnimationStack_.top().Upgrade() : focusAnimationStack_.top().Upgrade();
-    CHECK_NULL_VOID(focusAnimation);
-    if (useRoot_) {
-        auto renderFocusAnimation = focusAnimationStack_.top().Upgrade();
-        if (renderFocusAnimation) {
-            renderFocusAnimation->CancelFocusAnimation();
-        }
-    }
-    focusAnimation->SetFocusAnimationProperties(rrect, color, offset, isIndented);
+  }
+  focusAnimation->SetFocusAnimationProperties(rrect, color, offset, isIndented);
 }
 
-void FocusAnimationManager::SetAvailableRect(const Rect& paintRect)
-{
-    availableRect_ = paintRect;
+void FocusAnimationManager::SetAvailableRect(const Rect &paintRect) {
+  availableRect_ = paintRect;
 }
 
-void FocusAnimationManager::CancelFocusAnimation() const
-{
-    if (focusAnimationStack_.empty() || (useRoot_ && rootFocusAnimationStack_.empty())) {
-        return;
-    }
-    auto focusAnimation = useRoot_ ? rootFocusAnimationStack_.top().Upgrade() : focusAnimationStack_.top().Upgrade();
-    CHECK_NULL_VOID(focusAnimation);
-    focusAnimation->CancelFocusAnimation();
+void FocusAnimationManager::CancelFocusAnimation() const {
+  if (focusAnimationStack_.empty() ||
+      (useRoot_ && rootFocusAnimationStack_.empty())) {
+    return;
+  }
+  auto focusAnimation = useRoot_ ? rootFocusAnimationStack_.top().Upgrade()
+                                 : focusAnimationStack_.top().Upgrade();
+  CHECK_NULL_VOID(focusAnimation);
+  focusAnimation->CancelFocusAnimation();
 }
 
-void FocusAnimationManager::PushFocusAnimationElement(const RefPtr<Element>& element)
-{
-    auto focusElement = AceType::DynamicCast<FocusAnimationElement>(element);
-    CHECK_NULL_VOID(focusElement);
-    auto renderFocus = AceType::DynamicCast<RenderFocusAnimation>(focusElement->GetRenderNode());
-    CHECK_NULL_VOID(renderFocus);
-    renderFocus->SetPaintRect(availableRect_);
-    if (focusElement->IsRoot()) {
-        if (!rootFocusAnimationStack_.empty()) {
-            auto focusAnimation = rootFocusAnimationStack_.top().Upgrade();
-            if (focusAnimation) {
-                focusAnimation->CancelFocusAnimation();
-            }
-        }
-        rootFocusAnimationStack_.push(renderFocus);
-    } else {
-        if (!focusAnimationStack_.empty()) {
-            auto focusAnimation = focusAnimationStack_.top().Upgrade();
-            if (focusAnimation) {
-                focusAnimation->CancelFocusAnimation();
-            }
-        }
-        focusAnimationStack_.push(renderFocus);
+void FocusAnimationManager::PushFocusAnimationElement(
+    const RefPtr<Element> &element) {
+  auto focusElement = AceType::DynamicCast<FocusAnimationElement>(element);
+  CHECK_NULL_VOID(focusElement);
+  auto renderFocus =
+      AceType::DynamicCast<RenderFocusAnimation>(focusElement->GetRenderNode());
+  CHECK_NULL_VOID(renderFocus);
+  renderFocus->SetPaintRect(availableRect_);
+  if (focusElement->IsRoot()) {
+    if (!rootFocusAnimationStack_.empty()) {
+      auto focusAnimation = rootFocusAnimationStack_.top().Upgrade();
+      if (focusAnimation) {
+        focusAnimation->CancelFocusAnimation();
+      }
     }
-}
-
-void FocusAnimationManager::PopFocusAnimationElement()
-{
-    if (focusAnimationStack_.empty()) {
-        return;
-    }
-    focusAnimationStack_.pop();
+    rootFocusAnimationStack_.push(renderFocus);
+  } else {
     if (!focusAnimationStack_.empty()) {
-        auto focusAnimation = focusAnimationStack_.top().Upgrade();
-        if (!useRoot_ && focusAnimation) {
-            focusAnimation->StartFocusAnimation();
-        }
+      auto focusAnimation = focusAnimationStack_.top().Upgrade();
+      if (focusAnimation) {
+        focusAnimation->CancelFocusAnimation();
+      }
     }
+    focusAnimationStack_.push(renderFocus);
+  }
 }
 
-void FocusAnimationManager::PopRootFocusAnimationElement()
-{
-    if (rootFocusAnimationStack_.empty()) {
-        return;
-    }
-    rootFocusAnimationStack_.pop();
-}
-
-void FocusAnimationManager::StartFocusAnimation() const
-{
-    if (focusAnimationStack_.empty()) {
-        return;
-    }
+void FocusAnimationManager::PopFocusAnimationElement() {
+  if (focusAnimationStack_.empty()) {
+    return;
+  }
+  focusAnimationStack_.pop();
+  if (!focusAnimationStack_.empty()) {
     auto focusAnimation = focusAnimationStack_.top().Upgrade();
-    CHECK_NULL_VOID(focusAnimation);
-    focusAnimation->StartFocusAnimation();
+    if (!useRoot_ && focusAnimation) {
+      focusAnimation->StartFocusAnimation();
+    }
+  }
 }
 
-void FocusAnimationManager::StopFocusAnimation() const
-{
-    if (focusAnimationStack_.empty()) {
-        return;
-    }
-    auto focusAnimation = focusAnimationStack_.top().Upgrade();
-    CHECK_NULL_VOID(focusAnimation);
-    focusAnimation->StopFocusAnimation();
+void FocusAnimationManager::PopRootFocusAnimationElement() {
+  if (rootFocusAnimationStack_.empty()) {
+    return;
+  }
+  rootFocusAnimationStack_.pop();
+}
+
+void FocusAnimationManager::StartFocusAnimation() const {
+  if (focusAnimationStack_.empty()) {
+    return;
+  }
+  auto focusAnimation = focusAnimationStack_.top().Upgrade();
+  CHECK_NULL_VOID(focusAnimation);
+  focusAnimation->StartFocusAnimation();
+}
+
+void FocusAnimationManager::StopFocusAnimation() const {
+  if (focusAnimationStack_.empty()) {
+    return;
+  }
+  auto focusAnimation = focusAnimationStack_.top().Upgrade();
+  CHECK_NULL_VOID(focusAnimation);
+  focusAnimation->StopFocusAnimation();
 }
 
 void FocusAnimationManager::SetFocusAnimationProperties(
-    const RRect& rrect, const Color& color, const Offset& offset, const Rect& clipRect) const
-{
-    if (focusAnimationStack_.empty()) {
-        return;
-    }
-    auto focusAnimation = focusAnimationStack_.top().Upgrade();
-    CHECK_NULL_VOID(focusAnimation);
-    focusAnimation->SetFocusAnimationProperties(rrect, color, offset, clipRect);
+    const RRect &rrect, const Color &color, const Offset &offset,
+    const Rect &clipRect) const {
+  if (focusAnimationStack_.empty()) {
+    return;
+  }
+  auto focusAnimation = focusAnimationStack_.top().Upgrade();
+  CHECK_NULL_VOID(focusAnimation);
+  focusAnimation->SetFocusAnimationProperties(rrect, color, offset, clipRect);
 }
 
-void FocusAnimationManager::PushShadow(const RefPtr<Element>& element)
-{
-    auto shadowElement = AceType::DynamicCast<ShadowElement>(element);
-    CHECK_NULL_VOID(shadowElement);
-    auto renderShadow = AceType::DynamicCast<RenderShadow>(shadowElement->GetRenderNode());
-    CHECK_NULL_VOID(renderShadow);
-    shadowStack_.push(renderShadow);
+void FocusAnimationManager::PushShadow(const RefPtr<Element> &element) {
+  auto shadowElement = AceType::DynamicCast<ShadowElement>(element);
+  CHECK_NULL_VOID(shadowElement);
+  auto renderShadow =
+      AceType::DynamicCast<RenderShadow>(shadowElement->GetRenderNode());
+  CHECK_NULL_VOID(renderShadow);
+  shadowStack_.push(renderShadow);
 }
 
-void FocusAnimationManager::PopShadow()
-{
-    if (shadowStack_.empty()) {
-        LOGE("shadow stack is empty");
-        return;
-    }
-    shadowStack_.pop();
+void FocusAnimationManager::PopShadow() {
+  if (shadowStack_.empty()) {
+    LOGE("shadow stack is empty");
+    return;
+  }
+  shadowStack_.pop();
 }
 
-void FocusAnimationManager::SetShadowProperties(const RRect& rrect, const Offset& offset)
-{
-    if (shadowStack_.empty()) {
-        LOGE("shadow stack is empty");
-        return;
-    }
-    auto shadow = shadowStack_.top().Upgrade();
-    CHECK_NULL_VOID(shadow);
-    shadow->SetShadowProperties(rrect, offset);
+void FocusAnimationManager::SetShadowProperties(const RRect &rrect,
+                                                const Offset &offset) {
+  if (shadowStack_.empty()) {
+    LOGE("shadow stack is empty");
+    return;
+  }
+  auto shadow = shadowStack_.top().Upgrade();
+  CHECK_NULL_VOID(shadow);
+  shadow->SetShadowProperties(rrect, offset);
 }
 
-void FocusAnimationManager::SetShadowProperties(const RRect& rrect, const Offset& offset, const Rect& clipRect)
-{
-    if (shadowStack_.empty()) {
-        LOGE("shadow stack is empty");
-        return;
-    }
-    auto shadow = shadowStack_.top().Upgrade();
-    CHECK_NULL_VOID(shadow);
-    shadow->SetShadowProperties(rrect, offset, clipRect);
+void FocusAnimationManager::SetShadowProperties(const RRect &rrect,
+                                                const Offset &offset,
+                                                const Rect &clipRect) {
+  if (shadowStack_.empty()) {
+    LOGE("shadow stack is empty");
+    return;
+  }
+  auto shadow = shadowStack_.top().Upgrade();
+  CHECK_NULL_VOID(shadow);
+  shadow->SetShadowProperties(rrect, offset, clipRect);
 }
 
-void FocusAnimationManager::CancelShadow() const
-{
-    if (shadowStack_.empty()) {
-        LOGE("shadow stack is empty");
-        return;
-    }
-    auto shadow = shadowStack_.top().Upgrade();
-    CHECK_NULL_VOID(shadow);
-    shadow->CancelShadow();
+void FocusAnimationManager::CancelShadow() const {
+  if (shadowStack_.empty()) {
+    LOGE("shadow stack is empty");
+    return;
+  }
+  auto shadow = shadowStack_.top().Upgrade();
+  CHECK_NULL_VOID(shadow);
+  shadow->CancelShadow();
 }
 
-RefPtr<RenderFocusAnimation> FocusAnimationManager::GetRenderFocusAnimation() const
-{
-    if (focusAnimationStack_.empty() || (useRoot_ && rootFocusAnimationStack_.empty())) {
-        return nullptr;
-    }
-    auto focusAnimation = useRoot_ ? rootFocusAnimationStack_.top().Upgrade() : focusAnimationStack_.top().Upgrade();
-    CHECK_NULL_RETURN(focusAnimation, nullptr);
-    return focusAnimation;
+RefPtr<RenderFocusAnimation>
+FocusAnimationManager::GetRenderFocusAnimation() const {
+  if (focusAnimationStack_.empty() ||
+      (useRoot_ && rootFocusAnimationStack_.empty())) {
+    return nullptr;
+  }
+  auto focusAnimation = useRoot_ ? rootFocusAnimationStack_.top().Upgrade()
+                                 : focusAnimationStack_.top().Upgrade();
+  CHECK_NULL_RETURN(focusAnimation, nullptr);
+  return focusAnimation;
 }
 
-void FocusAnimationManager::SetUseRoot(bool useRoot)
-{
-    useRoot_ = useRoot;
-    if (!useRoot_ && !rootFocusAnimationStack_.empty()) {
-        auto focusAnimation = rootFocusAnimationStack_.top().Upgrade();
-        if (focusAnimation) {
-            focusAnimation->CancelFocusAnimation();
-        }
+void FocusAnimationManager::SetUseRoot(bool useRoot) {
+  useRoot_ = useRoot;
+  if (!useRoot_ && !rootFocusAnimationStack_.empty()) {
+    auto focusAnimation = rootFocusAnimationStack_.top().Upgrade();
+    if (focusAnimation) {
+      focusAnimation->CancelFocusAnimation();
     }
+  }
 }
 
-void FocusAnimationManager::SetIsKeyEvent(bool isKeyEvent)
-{
-    if (focusAnimationStack_.empty() || (useRoot_ && rootFocusAnimationStack_.empty())) {
-        return;
-    }
-    auto focusAnimation = useRoot_ ? rootFocusAnimationStack_.top().Upgrade() : focusAnimationStack_.top().Upgrade();
-    CHECK_NULL_VOID(focusAnimation);
-    focusAnimation->SetIsKeyEvent(isKeyEvent);
+void FocusAnimationManager::SetIsKeyEvent(bool isKeyEvent) {
+  if (focusAnimationStack_.empty() ||
+      (useRoot_ && rootFocusAnimationStack_.empty())) {
+    return;
+  }
+  auto focusAnimation = useRoot_ ? rootFocusAnimationStack_.top().Upgrade()
+                                 : focusAnimationStack_.top().Upgrade();
+  CHECK_NULL_VOID(focusAnimation);
+  focusAnimation->SetIsKeyEvent(isKeyEvent);
 }
 
 } // namespace OHOS::Ace

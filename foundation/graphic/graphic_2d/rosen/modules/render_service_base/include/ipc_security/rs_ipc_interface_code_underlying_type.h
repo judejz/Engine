@@ -24,30 +24,34 @@
 namespace OHOS {
 namespace Rosen {
 /*
- * Standardized definition of the underlying type of IPC interface code enum classes
+ * Standardized definition of the underlying type of IPC interface code enum
+ * classes
  */
 using CodeUnderlyingType = uint32_t;
 
 /*
  * cast the enum value of an interface code to its standardized underlying type
  */
-template<typename CodeEnumType>
-inline CodeUnderlyingType CastEnumToUnderlying(CodeEnumType enumCode)
-{
-    return static_cast<CodeUnderlyingType>(enumCode);
+template <typename CodeEnumType>
+inline CodeUnderlyingType CastEnumToUnderlying(CodeEnumType enumCode) {
+  return static_cast<CodeUnderlyingType>(enumCode);
 }
 
 /*
- * check whether the underlying type of CodeEnumType accords with standardized definition
+ * check whether the underlying type of CodeEnumType accords with standardized
+ * definition
  */
-template<typename CodeEnumType>
-inline void CheckCodeUnderlyingTypeStandardized(const std::string& CodeEnumTypeName = "RSInterfaceCode")
-{
-    constexpr bool isStandardized = std::is_same<std::underlying_type_t<CodeEnumType>, CodeUnderlyingType>::value;
-    if (!isStandardized) {
-        RS_LOGW("The underlying type of %{public}s does not accord with standardized definition.",
+template <typename CodeEnumType>
+inline void CheckCodeUnderlyingTypeStandardized(
+    const std::string &CodeEnumTypeName = "RSInterfaceCode") {
+  constexpr bool isStandardized =
+      std::is_same<std::underlying_type_t<CodeEnumType>,
+                   CodeUnderlyingType>::value;
+  if (!isStandardized) {
+    RS_LOGW("The underlying type of %{public}s does not accord with "
+            "standardized definition.",
             CodeEnumTypeName.c_str());
-    }
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

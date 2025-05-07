@@ -29,69 +29,80 @@
 namespace OHOS::Ace::NG {
 
 class DynamicComponentRendererImpl : public DynamicComponentRenderer {
-    DECLARE_ACE_TYPE(DynamicComponentRendererImpl, DynamicComponentRenderer);
+  DECLARE_ACE_TYPE(DynamicComponentRendererImpl, DynamicComponentRenderer);
 
 public:
-    DynamicComponentRendererImpl(const RefPtr<FrameNode>& host, void* runtime, const IsolatedInfo& isolatedInfo);
-    ~DynamicComponentRendererImpl() override = default;
+  DynamicComponentRendererImpl(const RefPtr<FrameNode> &host, void *runtime,
+                               const IsolatedInfo &isolatedInfo);
+  ~DynamicComponentRendererImpl() override = default;
 
-    void SetAdaptiveSize(bool adaptiveWidth, bool adaptiveHeight) override;
-    void CreateContent() override;
-    void DestroyContent() override;
+  void SetAdaptiveSize(bool adaptiveWidth, bool adaptiveHeight) override;
+  void CreateContent() override;
+  void DestroyContent() override;
 
-    void UpdateViewportConfig(const SizeF& size, float density, int32_t orientation) override;
+  void UpdateViewportConfig(const SizeF &size, float density,
+                            int32_t orientation) override;
 
-    void TransferPointerEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent) override;
-    bool TransferKeyEvent(const KeyEvent& event) override;
-    void TransferFocusState(bool isFocus) override;
-    void TransferFocusActiveEvent(bool isFocus) override;
-    void Dump(RendererDumpInfo &rendererDumpInfo) override;
-    void RegisterErrorEventHandler();
-    void FireOnErrorCallback(int32_t code, const std::string& name, const std::string& msg);
-    void InitUiContent();
+  void TransferPointerEvent(
+      const std::shared_ptr<MMI::PointerEvent> &pointerEvent) override;
+  bool TransferKeyEvent(const KeyEvent &event) override;
+  void TransferFocusState(bool isFocus) override;
+  void TransferFocusActiveEvent(bool isFocus) override;
+  void Dump(RendererDumpInfo &rendererDumpInfo) override;
+  void RegisterErrorEventHandler();
+  void FireOnErrorCallback(int32_t code, const std::string &name,
+                           const std::string &msg);
+  void InitUiContent();
 
-    void SearchElementInfoByAccessibilityId(int64_t elementId, int32_t mode, int64_t baseParent,
-        std::list<Accessibility::AccessibilityElementInfo>& output) override;
-    void SearchElementInfosByText(int64_t elementId, const std::string& text, int64_t baseParent,
-        std::list<Accessibility::AccessibilityElementInfo>& output) override;
-    void FindFocusedElementInfo(int64_t elementId, int32_t focusType, int64_t baseParent,
-        Accessibility::AccessibilityElementInfo& output) override;
-    void FocusMoveSearch(int64_t elementId, int32_t direction, int64_t baseParent,
-        Accessibility::AccessibilityElementInfo& output) override;
-    bool NotifyExecuteAction(int64_t elementId, const std::map<std::string, std::string>& actionArguments,
-        int32_t action, int64_t offset) override;
-    void TransferAccessibilityHoverEvent(float pointX, float pointY, int32_t sourceType, int32_t eventType,
-        int64_t timeMs) override;
+  void SearchElementInfoByAccessibilityId(
+      int64_t elementId, int32_t mode, int64_t baseParent,
+      std::list<Accessibility::AccessibilityElementInfo> &output) override;
+  void SearchElementInfosByText(
+      int64_t elementId, const std::string &text, int64_t baseParent,
+      std::list<Accessibility::AccessibilityElementInfo> &output) override;
+  void FindFocusedElementInfo(
+      int64_t elementId, int32_t focusType, int64_t baseParent,
+      Accessibility::AccessibilityElementInfo &output) override;
+  void
+  FocusMoveSearch(int64_t elementId, int32_t direction, int64_t baseParent,
+                  Accessibility::AccessibilityElementInfo &output) override;
+  bool
+  NotifyExecuteAction(int64_t elementId,
+                      const std::map<std::string, std::string> &actionArguments,
+                      int32_t action, int64_t offset) override;
+  void TransferAccessibilityHoverEvent(float pointX, float pointY,
+                                       int32_t sourceType, int32_t eventType,
+                                       int64_t timeMs) override;
 
 private:
-    RefPtr<TaskExecutor> GetTaskExecutor();
-    RefPtr<TaskExecutor> GetHostTaskExecutor();
-    static RefPtr<Platform::AceContainer> GetAceConainer(int32_t instanceId);
+  RefPtr<TaskExecutor> GetTaskExecutor();
+  RefPtr<TaskExecutor> GetHostTaskExecutor();
+  static RefPtr<Platform::AceContainer> GetAceConainer(int32_t instanceId);
 
-    void AttachRenderContext();
-    void RegisterSizeChangedCallback();
-    void RegisterConfigChangedCallback();
-    void UnRegisterConfigChangedCallback();
+  void AttachRenderContext();
+  void RegisterSizeChangedCallback();
+  void RegisterConfigChangedCallback();
+  void UnRegisterConfigChangedCallback();
 
-    SizeF ComputeAdaptiveSize(const SizeF& size) const;
-    void HandleCardSizeChangeEvent(const SizeF& size);
+  SizeF ComputeAdaptiveSize(const SizeF &size) const;
+  void HandleCardSizeChangeEvent(const SizeF &size);
 
-    bool contentReady_ = false;
-    std::function<void()> contentReadyCallback_;
-    mutable std::mutex contentReadyMutex_;
+  bool contentReady_ = false;
+  std::function<void()> contentReadyCallback_;
+  mutable std::mutex contentReadyMutex_;
 
-    IsolatedInfo isolatedInfo_;
-    std::shared_ptr<UIContent> uiContent_;
-    NativeEngine* runtime_ = nullptr;
-    WeakPtr<FrameNode> host_;
-    int32_t hostInstanceId_ = -1;
-    RendererDumpInfo rendererDumpInfo_;
+  IsolatedInfo isolatedInfo_;
+  std::shared_ptr<UIContent> uiContent_;
+  NativeEngine *runtime_ = nullptr;
+  WeakPtr<FrameNode> host_;
+  int32_t hostInstanceId_ = -1;
+  RendererDumpInfo rendererDumpInfo_;
 
-    SizeT<int32_t> viewport_;
-    bool adaptiveWidth_ = true;
-    bool adaptiveHeight_ = true;
+  SizeT<int32_t> viewport_;
+  bool adaptiveWidth_ = true;
+  bool adaptiveHeight_ = true;
 
-    ACE_DISALLOW_COPY_AND_MOVE(DynamicComponentRendererImpl);
+  ACE_DISALLOW_COPY_AND_MOVE(DynamicComponentRendererImpl);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_DYNAMIC_COMPONENT_DYNAMIC_COMPONENT_RENDERER_H

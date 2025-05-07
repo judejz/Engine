@@ -19,12 +19,12 @@
 #include <fstream>
 #include <memory>
 #include <set>
-#include <string_ex.h>
 #include <string>
+#include <string_ex.h>
 
+#include "net_mgr_log_wrapper.h"
 #include <ability_manager_client.h>
 #include <message_parcel.h>
-#include "net_mgr_log_wrapper.h"
 
 using namespace OHOS::AAFwk;
 
@@ -38,88 +38,91 @@ uint32_t g_uid = 0;
 std::atomic_bool g_isDialogShow = false;
 } // namespace
 
-NetAccessPolicyDialogImpl::NetAccessPolicyDialogImpl() : dialogConnectionCallback_(new DialogAbilityConnection()) {}
+NetAccessPolicyDialogImpl::NetAccessPolicyDialogImpl()
+    : dialogConnectionCallback_(new DialogAbilityConnection()) {}
 
-NetAccessPolicyDialogImpl::~NetAccessPolicyDialogImpl()
-{
-    dialogConnectionCallback_ = nullptr;
+NetAccessPolicyDialogImpl::~NetAccessPolicyDialogImpl() {
+  dialogConnectionCallback_ = nullptr;
 }
 
-bool NetAccessPolicyDialogImpl::ConnectSystemUi(uint32_t uid)
-{
-    NETMGR_LOG_I("OnAbilityConnectDone");
+bool NetAccessPolicyDialogImpl::ConnectSystemUi(uint32_t uid) {
+  NETMGR_LOG_I("OnAbilityConnectDone");
 
-    g_uid = uid;
-    if (g_isDialogShow) {
-        AppExecFwk::ElementName element;
-        dialogConnectionCallback_->OnAbilityConnectDone(element, g_remoteObject, INVALID_USERID);
-        NETMGR_LOG_I("network access policy dialog has been show");
-        return true;
-    }
-
-    auto abilityManager = AbilityManagerClient::GetInstance();
-    if (abilityManager == nullptr) {
-        NETMGR_LOG_E("Get abilityManager err");
-        return false;
-    }
-
-    Want want;
-    want.SetElementName("com.ohos.sceneboard", "com.ohos.sceneboard.systemdialog");
-    ErrCode result = abilityManager->ConnectAbility(want, dialogConnectionCallback_, INVALID_USERID);
-    if (result != ERR_OK) {
-        NETMGR_LOG_E("ConnectAbility err");
-        return false;
-    }
-
+  g_uid = uid;
+  if (g_isDialogShow) {
+    AppExecFwk::ElementName element;
+    dialogConnectionCallback_->OnAbilityConnectDone(element, g_remoteObject,
+                                                    INVALID_USERID);
+    NETMGR_LOG_I("network access policy dialog has been show");
     return true;
+  }
+
+  auto abilityManager = AbilityManagerClient::GetInstance();
+  if (abilityManager == nullptr) {
+    NETMGR_LOG_E("Get abilityManager err");
+    return false;
+  }
+
+  Want want;
+  want.SetElementName("com.ohos.sceneboard",
+                      "com.ohos.sceneboard.systemdialog");
+  ErrCode result = abilityManager->ConnectAbility(
+      want, dialogConnectionCallback_, INVALID_USERID);
+  if (result != ERR_OK) {
+    NETMGR_LOG_E("ConnectAbility err");
+    return false;
+  }
+
+  return true;
 }
 
 void NetAccessPolicyDialogImpl::DialogAbilityConnection::OnAbilityConnectDone(
-    const AppExecFwk::ElementName& element, const sptr<IRemoteObject>& remoteObject, int resultCode)
-{
-    NETMGR_LOG_I("OnAbilityConnectDone");
-    std::lock_guard lock(mutex_);
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+    const AppExecFwk::ElementName &element,
+    const sptr<IRemoteObject> &remoteObject, int resultCode) {
+  NETMGR_LOG_I("OnAbilityConnectDone");
+  std::lock_guard lock(mutex_);
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    if (g_remoteObject == nullptr) {
-        g_remoteObject = remoteObject;
-    }
+  if (g_remoteObject == nullptr) {
+    g_remoteObject = remoteObject;
+  }
 
-    std::string parameters =
-        "{\"ability.want.params.uiExtensionType\":\"sysDialog/common\",\"sysDialogZOrder\":1, \"appUid\":";
-    std::string tmpParameters = parameters + std::to_string(g_uid) + "}";
-    data.WriteInt32(SIGNAL_NUM);
-    data.WriteString16(u"bundleName");
-    data.WriteString16(u"com.example.myapplication");
-    data.WriteString16(u"abilityName");
-    data.WriteString16(u"UIExtensionProvider");
-    data.WriteString16(u"parameters");
-    data.WriteString16(Str8ToStr16(tmpParameters));
- 
-    int32_t ret = remoteObject->SendRequest(IAbilityConnection::ON_ABILITY_CONNECT_DONE, data, reply, option);
-    if (ret != ERR_OK) {
-        NETMGR_LOG_E("Show power dialog is failed:%{public}d", ret);
-        return;
-    }
-    g_isDialogShow = true;
-    NETMGR_LOG_I("Show network access policy dialog is success");
+  std::string parameters =
+      "{\"ability.want.params.uiExtensionType\":\"sysDialog/"
+      "common\",\"sysDialogZOrder\":1, \"appUid\":";
+  std::string tmpParameters = parameters + std::to_string(g_uid) + "}";
+  data.WriteInt32(SIGNAL_NUM);
+  data.WriteString16(u"bundleName");
+  data.WriteString16(u"com.example.myapplication");
+  data.WriteString16(u"abilityName");
+  data.WriteString16(u"UIExtensionProvider");
+  data.WriteString16(u"parameters");
+  data.WriteString16(Str8ToStr16(tmpParameters));
+
+  int32_t ret = remoteObject->SendRequest(
+      IAbilityConnection::ON_ABILITY_CONNECT_DONE, data, reply, option);
+  if (ret != ERR_OK) {
+    NETMGR_LOG_E("Show power dialog is failed:%{public}d", ret);
+    return;
+  }
+  g_isDialogShow = true;
+  NETMGR_LOG_I("Show network access policy dialog is success");
 }
 
-void NetAccessPolicyDialogImpl::DialogAbilityConnection::OnAbilityDisconnectDone(
-    const AppExecFwk::ElementName& element, int resultCode)
-{
-    NETMGR_LOG_I("OnAbilityDisconnectDone");
-    std::lock_guard lock(mutex_);
-    g_remoteObject = nullptr;
-    g_isDialogShow = false;
+void NetAccessPolicyDialogImpl::DialogAbilityConnection::
+    OnAbilityDisconnectDone(const AppExecFwk::ElementName &element,
+                            int resultCode) {
+  NETMGR_LOG_I("OnAbilityDisconnectDone");
+  std::lock_guard lock(mutex_);
+  g_remoteObject = nullptr;
+  g_isDialogShow = false;
 }
 
-INetAccessPolicyDialog *GetNetAccessPolicyDialog()
-{
-    static NetAccessPolicyDialogImpl impl;
-    return &impl;
+INetAccessPolicyDialog *GetNetAccessPolicyDialog() {
+  static NetAccessPolicyDialogImpl impl;
+  return &impl;
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

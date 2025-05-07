@@ -26,30 +26,29 @@ static constexpr scalar STROKE_WIDTH = 10;
 static constexpr scalar POSITION_X = 500;
 static constexpr scalar POSITION_Y = 500;
 
-using TestFunc = std::function<void(Canvas&, uint32_t, uint32_t)>;
-void BitmapTest::TestDrawBitmap(Canvas& canvas, uint32_t width, uint32_t height)
-{
-    LOGI("+++++++ TestDrawBitmap");
-    Bitmap bmp;
-    BitmapFormat format { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
-    bmp.Build(BITMAP_WIDTH, BITMAP_HEIGHT, format); // bitmap width and height
-    bmp.ClearWithColor(Drawing::Color::COLOR_BLUE);
+using TestFunc = std::function<void(Canvas &, uint32_t, uint32_t)>;
+void BitmapTest::TestDrawBitmap(Canvas &canvas, uint32_t width,
+                                uint32_t height) {
+  LOGI("+++++++ TestDrawBitmap");
+  Bitmap bmp;
+  BitmapFormat format{COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+  bmp.Build(BITMAP_WIDTH, BITMAP_HEIGHT, format); // bitmap width and height
+  bmp.ClearWithColor(Drawing::Color::COLOR_BLUE);
 
-    Pen pen;
-    pen.SetAntiAlias(true);
-    pen.SetColor(Drawing::Color::COLOR_BLUE);
-    pen.SetWidth(STROKE_WIDTH); // The thickness of the pen is 10
-    canvas.AttachPen(pen);
-    canvas.DrawBitmap(bmp, POSITION_X, POSITION_Y); // draw bitmap at (fx, fy)
+  Pen pen;
+  pen.SetAntiAlias(true);
+  pen.SetColor(Drawing::Color::COLOR_BLUE);
+  pen.SetWidth(STROKE_WIDTH); // The thickness of the pen is 10
+  canvas.AttachPen(pen);
+  canvas.DrawBitmap(bmp, POSITION_X, POSITION_Y); // draw bitmap at (fx, fy)
 
-    LOGI("------- TestDrawBitmap");
+  LOGI("------- TestDrawBitmap");
 }
 
-std::vector<BitmapTest::TestFunc> BitmapTest::BitmapTestCase()
-{
-    std::vector<TestFunc> testFuncVec;
-    testFuncVec.push_back(TestDrawBitmap);
-    return testFuncVec;
+std::vector<BitmapTest::TestFunc> BitmapTest::BitmapTestCase() {
+  std::vector<TestFunc> testFuncVec;
+  testFuncVec.push_back(TestDrawBitmap);
+  return testFuncVec;
 }
 } // namespace Drawing
 } // namespace Rosen

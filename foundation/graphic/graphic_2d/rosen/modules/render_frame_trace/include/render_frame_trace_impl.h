@@ -16,29 +16,29 @@
 #ifndef OHOS_RENDER_FRAME_TRACE_IMPL_H
 #define OHOS_RENDER_FRAME_TRACE_IMPL_H
 
-#include <string>
 #include "render_frame_trace.h"
+#include <string>
 
 namespace FRAME_TRACE {
 
 class RenderFrameTraceImpl : public RenderFrameTrace {
 public:
-    ~RenderFrameTraceImpl() override = default;
-    RenderFrameTraceImpl(const RenderFrameTraceImpl& fm) = delete;
-    RenderFrameTraceImpl& operator=(const RenderFrameTraceImpl& fm) = delete;
-    RenderFrameTraceImpl(RenderFrameTrace&& fm) = delete;
-    RenderFrameTraceImpl& operator=(RenderFrameTrace&& fm) = delete;
-    void RenderStartFrameTrace(const std::string& traceTag) override;
-    void RenderEndFrameTrace(const std::string& traceTag) override;
-    bool RenderFrameTraceIsOpen() override;
-    bool RenderFrameTraceOpen() override;
-    bool RenderFrameTraceClose() override;
+  ~RenderFrameTraceImpl() override = default;
+  RenderFrameTraceImpl(const RenderFrameTraceImpl &fm) = delete;
+  RenderFrameTraceImpl &operator=(const RenderFrameTraceImpl &fm) = delete;
+  RenderFrameTraceImpl(RenderFrameTrace &&fm) = delete;
+  RenderFrameTraceImpl &operator=(RenderFrameTrace &&fm) = delete;
+  void RenderStartFrameTrace(const std::string &traceTag) override;
+  void RenderEndFrameTrace(const std::string &traceTag) override;
+  bool RenderFrameTraceIsOpen() override;
+  bool RenderFrameTraceOpen() override;
+  bool RenderFrameTraceClose() override;
 
 private:
-    RenderFrameTraceImpl();
-    bool AccessFrameTrace();
- 
-    static RenderFrameTraceImpl* instance_;
+  RenderFrameTraceImpl();
+  bool AccessFrameTrace();
+
+  static RenderFrameTraceImpl *instance_;
 };
 
 } // namespace FRAME_TRACE

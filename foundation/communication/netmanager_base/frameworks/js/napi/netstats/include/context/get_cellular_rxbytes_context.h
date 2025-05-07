@@ -27,13 +27,13 @@ namespace OHOS {
 namespace NetManagerStandard {
 class GetCellularRxBytesContext final : public BaseContext {
 public:
-    GetCellularRxBytesContext() = delete;
-    explicit GetCellularRxBytesContext(napi_env env, EventManager *manager);
-    void ParseParams(napi_value *params, size_t paramsCount);
-    uint64_t bytes64_ = 0;
+  GetCellularRxBytesContext() = delete;
+  explicit GetCellularRxBytesContext(napi_env env, EventManager *manager);
+  void ParseParams(napi_value *params, size_t paramsCount);
+  uint64_t bytes64_ = 0;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 
 using GetCellularTxBytesContext = GetCellularRxBytesContext;

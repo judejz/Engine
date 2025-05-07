@@ -16,33 +16,34 @@
 #ifndef INCLUDE_INTERFACE_TYPE_H
 #define INCLUDE_INTERFACE_TYPE_H
 
+#include <ostream>
 #include <string>
 #include <vector>
-#include <ostream>
 
 namespace OHOS {
 namespace nmd {
 typedef struct InterfaceConfigurationParcel {
-    std::string ifName;
-    std::string hwAddr;
-    std::string ipv4Addr;
-    int prefixLength;
-    std::vector<std::string> flags;
-    friend std::ostream &operator<<(std::ostream &os, const nmd::InterfaceConfigurationParcel &parcel)
-    {
-        os << "ifName: " << parcel.ifName << "\n"
-           << "hwAddr: " << parcel.hwAddr << "\n"
-           << "ipv4Addr: " << parcel.ipv4Addr << "\n"
-           << "prefixLength: " << parcel.prefixLength << "\n"
-           << "flags: ["
-           << "\n";
-        for (unsigned long i = 0; i < parcel.flags.size(); i++) {
-            os << "  " << parcel.flags[i] << "\n";
-        }
-        os << "] "
-           << "\n";
-        return os;
+  std::string ifName;
+  std::string hwAddr;
+  std::string ipv4Addr;
+  int prefixLength;
+  std::vector<std::string> flags;
+  friend std::ostream &
+  operator<<(std::ostream &os,
+             const nmd::InterfaceConfigurationParcel &parcel) {
+    os << "ifName: " << parcel.ifName << "\n"
+       << "hwAddr: " << parcel.hwAddr << "\n"
+       << "ipv4Addr: " << parcel.ipv4Addr << "\n"
+       << "prefixLength: " << parcel.prefixLength << "\n"
+       << "flags: ["
+       << "\n";
+    for (unsigned long i = 0; i < parcel.flags.size(); i++) {
+      os << "  " << parcel.flags[i] << "\n";
     }
+    os << "] "
+       << "\n";
+    return os;
+  }
 } InterfaceConfigurationParcel;
 } // namespace nmd
 } // namespace OHOS

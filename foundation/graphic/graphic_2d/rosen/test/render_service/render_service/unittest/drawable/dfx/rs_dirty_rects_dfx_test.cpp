@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "drawable/dfx/rs_dirty_rects_dfx.h"
 #include "drawable/rs_display_render_node_drawable.h"
 #include "params/rs_render_thread_params.h"
@@ -21,6 +20,7 @@
 #include "pipeline/rs_realtime_refresh_rate_manager.h"
 #include "pipeline/rs_render_node.h"
 #include "pipeline/rs_uni_render_thread.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -32,55 +32,60 @@ constexpr NodeId DEFAULT_ID = 0xFFFF;
 
 class RSDirtyRectsDFXTest : public testing::Test {
 public:
-    std::shared_ptr<RSSurfaceRenderNode> renderNode_;
-    std::shared_ptr<RSDisplayRenderNode> displayRenderNode_;
-    RSRenderNodeDrawableAdapter* drawable_ = nullptr;
-    std::shared_ptr<RSDisplayRenderNodeDrawable> displayDrawable_ = nullptr;
-    std::shared_ptr<RSDirtyRectsDfx> rsDirtyRectsDfx_;
-    std::shared_ptr<RSPaintFilterCanvas> canvas_;
-    std::shared_ptr<Drawing::Canvas> drawingCanvas_;
+  std::shared_ptr<RSSurfaceRenderNode> renderNode_;
+  std::shared_ptr<RSDisplayRenderNode> displayRenderNode_;
+  RSRenderNodeDrawableAdapter *drawable_ = nullptr;
+  std::shared_ptr<RSDisplayRenderNodeDrawable> displayDrawable_ = nullptr;
+  std::shared_ptr<RSDirtyRectsDfx> rsDirtyRectsDfx_;
+  std::shared_ptr<RSPaintFilterCanvas> canvas_;
+  std::shared_ptr<Drawing::Canvas> drawingCanvas_;
 
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSDirtyRectsDFXTest::SetUpTestCase() {}
 void RSDirtyRectsDFXTest::TearDownTestCase() {}
-void RSDirtyRectsDFXTest::SetUp()
-{
-    renderNode_ = std::make_shared<RSSurfaceRenderNode>(DEFAULT_ID);
-    RSDisplayNodeConfig config;
-    displayRenderNode_ = std::make_shared<RSDisplayRenderNode>(DEFAULT_ID, config);
-    if (!renderNode_) {
-        RS_LOGE("RSSurfaceRenderNodeDrawableTest: failed to create surface node.");
-        return;
-    }
-    displayDrawable_ = std::static_pointer_cast<RSDisplayRenderNodeDrawable>(
-        DrawableV2::RSRenderNodeDrawableAdapter::OnGenerate(displayRenderNode_));
-    if (!displayDrawable_->renderParams_) {
-        RS_LOGE("RSSurfaceRenderNodeDrawableTest: failed to init displayDrawable_.");
-        return;
-    }
-    auto displayRenderParams = static_cast<RSDisplayRenderParams*>(displayDrawable_->GetRenderParams().get());
-    if (!displayRenderParams) {
-        RS_LOGE("RSSurfaceRenderNodeDrawableTest: failed to init displayRenderParams.");
-        return;
-    }
-    rsDirtyRectsDfx_ = std::make_shared<RSDirtyRectsDfx>(*displayDrawable_);
-    if (!rsDirtyRectsDfx_) {
-        RS_LOGE("RSSurfaceRenderNodeDrawableTest: failed to create RSDirtyRectsDfx.");
-        return;
-    }
-    drawingCanvas_ = std::make_unique<Drawing::Canvas>(DEFAULT_CANVAS_SIZE, DEFAULT_CANVAS_SIZE);
-    if (drawingCanvas_) {
-        canvas_ = std::make_shared<RSPaintFilterCanvas>(drawingCanvas_.get());
-    }
-    auto& rtThread = RSUniRenderThread::Instance();
-    if (!rtThread.renderThreadParams_) {
-        rtThread.renderThreadParams_ = std::make_unique<RSRenderThreadParams>();
-    }
+void RSDirtyRectsDFXTest::SetUp() {
+  renderNode_ = std::make_shared<RSSurfaceRenderNode>(DEFAULT_ID);
+  RSDisplayNodeConfig config;
+  displayRenderNode_ =
+      std::make_shared<RSDisplayRenderNode>(DEFAULT_ID, config);
+  if (!renderNode_) {
+    RS_LOGE("RSSurfaceRenderNodeDrawableTest: failed to create surface node.");
+    return;
+  }
+  displayDrawable_ = std::static_pointer_cast<RSDisplayRenderNodeDrawable>(
+      DrawableV2::RSRenderNodeDrawableAdapter::OnGenerate(displayRenderNode_));
+  if (!displayDrawable_->renderParams_) {
+    RS_LOGE(
+        "RSSurfaceRenderNodeDrawableTest: failed to init displayDrawable_.");
+    return;
+  }
+  auto displayRenderParams = static_cast<RSDisplayRenderParams *>(
+      displayDrawable_->GetRenderParams().get());
+  if (!displayRenderParams) {
+    RS_LOGE(
+        "RSSurfaceRenderNodeDrawableTest: failed to init displayRenderParams.");
+    return;
+  }
+  rsDirtyRectsDfx_ = std::make_shared<RSDirtyRectsDfx>(*displayDrawable_);
+  if (!rsDirtyRectsDfx_) {
+    RS_LOGE(
+        "RSSurfaceRenderNodeDrawableTest: failed to create RSDirtyRectsDfx.");
+    return;
+  }
+  drawingCanvas_ = std::make_unique<Drawing::Canvas>(DEFAULT_CANVAS_SIZE,
+                                                     DEFAULT_CANVAS_SIZE);
+  if (drawingCanvas_) {
+    canvas_ = std::make_shared<RSPaintFilterCanvas>(drawingCanvas_.get());
+  }
+  auto &rtThread = RSUniRenderThread::Instance();
+  if (!rtThread.renderThreadParams_) {
+    rtThread.renderThreadParams_ = std::make_unique<RSRenderThreadParams>();
+  }
 }
 void RSDirtyRectsDFXTest::TearDown() {}
 
@@ -90,32 +95,43 @@ void RSDirtyRectsDFXTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: #I9NVOG
  */
-HWTEST_F(RSDirtyRectsDFXTest, OnDraw, TestSize.Level1)
-{
-    ASSERT_NE(rsDirtyRectsDfx_, nullptr);
-    std::shared_ptr<RSPaintFilterCanvas> canvas = nullptr;
-    rsDirtyRectsDfx_->OnDraw(canvas);
-    ASSERT_NE(canvas_, nullptr);
-    rsDirtyRectsDfx_->OnDraw(canvas_);
+HWTEST_F(RSDirtyRectsDFXTest, OnDraw, TestSize.Level1) {
+  ASSERT_NE(rsDirtyRectsDfx_, nullptr);
+  std::shared_ptr<RSPaintFilterCanvas> canvas = nullptr;
+  rsDirtyRectsDfx_->OnDraw(canvas);
+  ASSERT_NE(canvas_, nullptr);
+  rsDirtyRectsDfx_->OnDraw(canvas_);
 
-    RSUniRenderThread::Instance().renderThreadParams_->isPartialRenderEnabled_ = true;
-    RSUniRenderThread::Instance().renderThreadParams_->isOpaqueRegionDfxEnabled_ = true;
-    RSUniRenderThread::Instance().renderThreadParams_->isVisibleRegionDfxEnabled_ = true;
-    RSRealtimeRefreshRateManager::Instance().enableState_ = true;
-    rsDirtyRectsDfx_->OnDraw(canvas_);
+  RSUniRenderThread::Instance().renderThreadParams_->isPartialRenderEnabled_ =
+      true;
+  RSUniRenderThread::Instance().renderThreadParams_->isOpaqueRegionDfxEnabled_ =
+      true;
+  RSUniRenderThread::Instance()
+      .renderThreadParams_->isVisibleRegionDfxEnabled_ = true;
+  RSRealtimeRefreshRateManager::Instance().enableState_ = true;
+  rsDirtyRectsDfx_->OnDraw(canvas_);
 
-    RSUniRenderThread::Instance().renderThreadParams_->isDirtyRegionDfxEnabled_ = true;
-    RSUniRenderThread::Instance().renderThreadParams_->isTargetDirtyRegionDfxEnabled_ = true;
-    RSUniRenderThread::Instance().renderThreadParams_->isDisplayDirtyDfxEnabled_ = true;
-    rsDirtyRectsDfx_->OnDraw(canvas_);
-    RSUniRenderThread::Instance().renderThreadParams_->isPartialRenderEnabled_ = false;
-    RSUniRenderThread::Instance().renderThreadParams_->isOpaqueRegionDfxEnabled_ = false;
-    RSUniRenderThread::Instance().renderThreadParams_->isVisibleRegionDfxEnabled_ = false;
-    RSRealtimeRefreshRateManager::Instance().enableState_ = false;
-    RSUniRenderThread::Instance().renderThreadParams_->isDirtyRegionDfxEnabled_ = false;
-    RSUniRenderThread::Instance().renderThreadParams_->isTargetDirtyRegionDfxEnabled_ = false;
-    RSUniRenderThread::Instance().renderThreadParams_->isDisplayDirtyDfxEnabled_ = false;
-    ASSERT_TRUE(RSUniRenderThread::Instance().GetRSRenderThreadParams());
+  RSUniRenderThread::Instance().renderThreadParams_->isDirtyRegionDfxEnabled_ =
+      true;
+  RSUniRenderThread::Instance()
+      .renderThreadParams_->isTargetDirtyRegionDfxEnabled_ = true;
+  RSUniRenderThread::Instance().renderThreadParams_->isDisplayDirtyDfxEnabled_ =
+      true;
+  rsDirtyRectsDfx_->OnDraw(canvas_);
+  RSUniRenderThread::Instance().renderThreadParams_->isPartialRenderEnabled_ =
+      false;
+  RSUniRenderThread::Instance().renderThreadParams_->isOpaqueRegionDfxEnabled_ =
+      false;
+  RSUniRenderThread::Instance()
+      .renderThreadParams_->isVisibleRegionDfxEnabled_ = false;
+  RSRealtimeRefreshRateManager::Instance().enableState_ = false;
+  RSUniRenderThread::Instance().renderThreadParams_->isDirtyRegionDfxEnabled_ =
+      false;
+  RSUniRenderThread::Instance()
+      .renderThreadParams_->isTargetDirtyRegionDfxEnabled_ = false;
+  RSUniRenderThread::Instance().renderThreadParams_->isDisplayDirtyDfxEnabled_ =
+      false;
+  ASSERT_TRUE(RSUniRenderThread::Instance().GetRSRenderThreadParams());
 }
 
 /**
@@ -124,18 +140,20 @@ HWTEST_F(RSDirtyRectsDFXTest, OnDraw, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I9NVOG
  */
-HWTEST_F(RSDirtyRectsDFXTest, OnDrawVirtual, TestSize.Level1)
-{
-    ASSERT_NE(rsDirtyRectsDfx_, nullptr);
-    std::shared_ptr<RSPaintFilterCanvas> canvas = nullptr;
-    rsDirtyRectsDfx_->OnDraw(canvas);
-    ASSERT_NE(canvas_, nullptr);
-    rsDirtyRectsDfx_->OnDrawVirtual(canvas_);
-    ASSERT_FALSE(RSUniRenderThread::Instance().renderThreadParams_->isVirtualDirtyDfxEnabled_);
+HWTEST_F(RSDirtyRectsDFXTest, OnDrawVirtual, TestSize.Level1) {
+  ASSERT_NE(rsDirtyRectsDfx_, nullptr);
+  std::shared_ptr<RSPaintFilterCanvas> canvas = nullptr;
+  rsDirtyRectsDfx_->OnDraw(canvas);
+  ASSERT_NE(canvas_, nullptr);
+  rsDirtyRectsDfx_->OnDrawVirtual(canvas_);
+  ASSERT_FALSE(RSUniRenderThread::Instance()
+                   .renderThreadParams_->isVirtualDirtyDfxEnabled_);
 
-    RSUniRenderThread::Instance().renderThreadParams_->isVirtualDirtyDfxEnabled_ = true;
-    rsDirtyRectsDfx_->OnDrawVirtual(canvas_);
-    RSUniRenderThread::Instance().renderThreadParams_->isVirtualDirtyDfxEnabled_ = false;
+  RSUniRenderThread::Instance().renderThreadParams_->isVirtualDirtyDfxEnabled_ =
+      true;
+  rsDirtyRectsDfx_->OnDrawVirtual(canvas_);
+  RSUniRenderThread::Instance().renderThreadParams_->isVirtualDirtyDfxEnabled_ =
+      false;
 }
 
 /**
@@ -144,11 +162,10 @@ HWTEST_F(RSDirtyRectsDFXTest, OnDrawVirtual, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I9NVOG
  */
-HWTEST_F(RSDirtyRectsDFXTest, DrawDirtyRegionInVirtual, TestSize.Level1)
-{
-    ASSERT_NE(rsDirtyRectsDfx_, nullptr);
-    rsDirtyRectsDfx_->DrawDirtyRegionInVirtual();
-    ASSERT_EQ(rsDirtyRectsDfx_->canvas_, nullptr);
+HWTEST_F(RSDirtyRectsDFXTest, DrawDirtyRegionInVirtual, TestSize.Level1) {
+  ASSERT_NE(rsDirtyRectsDfx_, nullptr);
+  rsDirtyRectsDfx_->DrawDirtyRegionInVirtual();
+  ASSERT_EQ(rsDirtyRectsDfx_->canvas_, nullptr);
 }
 
 /**
@@ -157,14 +174,14 @@ HWTEST_F(RSDirtyRectsDFXTest, DrawDirtyRegionInVirtual, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueIAGR5V
  */
-HWTEST_F(RSDirtyRectsDFXTest, DrawCurrentRefreshRate, TestSize.Level1)
-{
-    ASSERT_NE(rsDirtyRectsDfx_, nullptr);
-    auto drawingCanvas = std::make_unique<Drawing::Canvas>();
-    rsDirtyRectsDfx_->canvas_ = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
-    rsDirtyRectsDfx_->DrawCurrentRefreshRate();
-    ASSERT_TRUE(rsDirtyRectsDfx_->canvas_);
-    rsDirtyRectsDfx_->canvas_ = nullptr;
+HWTEST_F(RSDirtyRectsDFXTest, DrawCurrentRefreshRate, TestSize.Level1) {
+  ASSERT_NE(rsDirtyRectsDfx_, nullptr);
+  auto drawingCanvas = std::make_unique<Drawing::Canvas>();
+  rsDirtyRectsDfx_->canvas_ =
+      std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
+  rsDirtyRectsDfx_->DrawCurrentRefreshRate();
+  ASSERT_TRUE(rsDirtyRectsDfx_->canvas_);
+  rsDirtyRectsDfx_->canvas_ = nullptr;
 }
 
 /**
@@ -173,21 +190,22 @@ HWTEST_F(RSDirtyRectsDFXTest, DrawCurrentRefreshRate, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I9NVOG
  */
-HWTEST_F(RSDirtyRectsDFXTest, DrawDirtyRegionForDFX, TestSize.Level1)
-{
-    ASSERT_NE(rsDirtyRectsDfx_, nullptr);
-    const auto& visibleDirtyRects = rsDirtyRectsDfx_->dirtyRegion_.GetRegionRects();
-    std::vector<RectI> rects;
-    for (auto& rect : visibleDirtyRects) {
-        rects.emplace_back(rect.left_, rect.top_, rect.right_ - rect.left_, rect.bottom_ - rect.top_);
-    }
-    rsDirtyRectsDfx_->DrawDirtyRegionForDFX(rects);
+HWTEST_F(RSDirtyRectsDFXTest, DrawDirtyRegionForDFX, TestSize.Level1) {
+  ASSERT_NE(rsDirtyRectsDfx_, nullptr);
+  const auto &visibleDirtyRects =
+      rsDirtyRectsDfx_->dirtyRegion_.GetRegionRects();
+  std::vector<RectI> rects;
+  for (auto &rect : visibleDirtyRects) {
+    rects.emplace_back(rect.left_, rect.top_, rect.right_ - rect.left_,
+                       rect.bottom_ - rect.top_);
+  }
+  rsDirtyRectsDfx_->DrawDirtyRegionForDFX(rects);
 
-    auto& targetDrawable = rsDirtyRectsDfx_->targetDrawable_;
-    auto dirtyManager = targetDrawable.GetSyncDirtyManager();
-    ASSERT_NE(dirtyManager, nullptr);
-    rects = dirtyManager->GetMergedDirtyRegions();
-    rsDirtyRectsDfx_->DrawDirtyRegionForDFX(rects);
+  auto &targetDrawable = rsDirtyRectsDfx_->targetDrawable_;
+  auto dirtyManager = targetDrawable.GetSyncDirtyManager();
+  ASSERT_NE(dirtyManager, nullptr);
+  rects = dirtyManager->GetMergedDirtyRegions();
+  rsDirtyRectsDfx_->DrawDirtyRegionForDFX(rects);
 }
 
 /**
@@ -196,12 +214,12 @@ HWTEST_F(RSDirtyRectsDFXTest, DrawDirtyRegionForDFX, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I9NVOG
  */
-HWTEST_F(RSDirtyRectsDFXTest, DrawAllSurfaceOpaqueRegionForDFX, TestSize.Level1)
-{
-    ASSERT_NE(rsDirtyRectsDfx_, nullptr);
-    rsDirtyRectsDfx_->DrawAllSurfaceOpaqueRegionForDFX();
-    auto& targetDrawable = rsDirtyRectsDfx_->targetDrawable_;
-    ASSERT_NE(targetDrawable.GetRenderParams(), nullptr);
+HWTEST_F(RSDirtyRectsDFXTest, DrawAllSurfaceOpaqueRegionForDFX,
+         TestSize.Level1) {
+  ASSERT_NE(rsDirtyRectsDfx_, nullptr);
+  rsDirtyRectsDfx_->DrawAllSurfaceOpaqueRegionForDFX();
+  auto &targetDrawable = rsDirtyRectsDfx_->targetDrawable_;
+  ASSERT_NE(targetDrawable.GetRenderParams(), nullptr);
 }
 
 /**
@@ -210,11 +228,11 @@ HWTEST_F(RSDirtyRectsDFXTest, DrawAllSurfaceOpaqueRegionForDFX, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I9NVOG
  */
-HWTEST_F(RSDirtyRectsDFXTest, DrawTargetSurfaceDirtyRegionForDFX, TestSize.Level1)
-{
-    ASSERT_NE(rsDirtyRectsDfx_, nullptr);
-    rsDirtyRectsDfx_->DrawTargetSurfaceDirtyRegionForDFX();
-    ASSERT_NE(rsDirtyRectsDfx_->targetDrawable_.GetRenderParams(), nullptr);
+HWTEST_F(RSDirtyRectsDFXTest, DrawTargetSurfaceDirtyRegionForDFX,
+         TestSize.Level1) {
+  ASSERT_NE(rsDirtyRectsDfx_, nullptr);
+  rsDirtyRectsDfx_->DrawTargetSurfaceDirtyRegionForDFX();
+  ASSERT_NE(rsDirtyRectsDfx_->targetDrawable_.GetRenderParams(), nullptr);
 }
 
 /**
@@ -223,10 +241,10 @@ HWTEST_F(RSDirtyRectsDFXTest, DrawTargetSurfaceDirtyRegionForDFX, TestSize.Level
  * @tc.type: FUNC
  * @tc.require: #I9NVOG
  */
-HWTEST_F(RSDirtyRectsDFXTest, DrawTargetSurfaceVisibleRegionForDFX, TestSize.Level1)
-{
-    ASSERT_NE(rsDirtyRectsDfx_, nullptr);
-    rsDirtyRectsDfx_->DrawTargetSurfaceVisibleRegionForDFX();
+HWTEST_F(RSDirtyRectsDFXTest, DrawTargetSurfaceVisibleRegionForDFX,
+         TestSize.Level1) {
+  ASSERT_NE(rsDirtyRectsDfx_, nullptr);
+  rsDirtyRectsDfx_->DrawTargetSurfaceVisibleRegionForDFX();
 }
 
 /**
@@ -235,33 +253,33 @@ HWTEST_F(RSDirtyRectsDFXTest, DrawTargetSurfaceVisibleRegionForDFX, TestSize.Lev
  * @tc.type: FUNC
  * @tc.require: issueIAGR5V
  */
-HWTEST_F(RSDirtyRectsDFXTest, RefreshRateRotationProcess, TestSize.Level1)
-{
-    ASSERT_NE(rsDirtyRectsDfx_, nullptr);
-    ScreenRotation rotation = ScreenRotation::ROTATION_0;
-    uint64_t screenId = 0;
-    bool res = rsDirtyRectsDfx_->RefreshRateRotationProcess(rotation, screenId);
-    ASSERT_TRUE(res);
-    ASSERT_FALSE(rsDirtyRectsDfx_->canvas_);
+HWTEST_F(RSDirtyRectsDFXTest, RefreshRateRotationProcess, TestSize.Level1) {
+  ASSERT_NE(rsDirtyRectsDfx_, nullptr);
+  ScreenRotation rotation = ScreenRotation::ROTATION_0;
+  uint64_t screenId = 0;
+  bool res = rsDirtyRectsDfx_->RefreshRateRotationProcess(rotation, screenId);
+  ASSERT_TRUE(res);
+  ASSERT_FALSE(rsDirtyRectsDfx_->canvas_);
 
-    rotation = ScreenRotation::ROTATION_90;
-    auto drawingCanvas = std::make_unique<Drawing::Canvas>();
-    rsDirtyRectsDfx_->canvas_ = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
-    ASSERT_TRUE(rsDirtyRectsDfx_->canvas_);
-    res = rsDirtyRectsDfx_->RefreshRateRotationProcess(rotation, screenId);
-    ASSERT_TRUE(res);
+  rotation = ScreenRotation::ROTATION_90;
+  auto drawingCanvas = std::make_unique<Drawing::Canvas>();
+  rsDirtyRectsDfx_->canvas_ =
+      std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
+  ASSERT_TRUE(rsDirtyRectsDfx_->canvas_);
+  res = rsDirtyRectsDfx_->RefreshRateRotationProcess(rotation, screenId);
+  ASSERT_TRUE(res);
 
-    rotation = ScreenRotation::ROTATION_180;
-    res = rsDirtyRectsDfx_->RefreshRateRotationProcess(rotation, screenId);
-    ASSERT_TRUE(res);
+  rotation = ScreenRotation::ROTATION_180;
+  res = rsDirtyRectsDfx_->RefreshRateRotationProcess(rotation, screenId);
+  ASSERT_TRUE(res);
 
-    rotation = ScreenRotation::ROTATION_270;
-    res = rsDirtyRectsDfx_->RefreshRateRotationProcess(rotation, screenId);
-    ASSERT_TRUE(res);
+  rotation = ScreenRotation::ROTATION_270;
+  res = rsDirtyRectsDfx_->RefreshRateRotationProcess(rotation, screenId);
+  ASSERT_TRUE(res);
 
-    rotation = ScreenRotation::INVALID_SCREEN_ROTATION;
-    res = rsDirtyRectsDfx_->RefreshRateRotationProcess(rotation, screenId);
-    ASSERT_FALSE(res);
+  rotation = ScreenRotation::INVALID_SCREEN_ROTATION;
+  res = rsDirtyRectsDfx_->RefreshRateRotationProcess(rotation, screenId);
+  ASSERT_FALSE(res);
 }
 
 /**
@@ -270,26 +288,31 @@ HWTEST_F(RSDirtyRectsDFXTest, RefreshRateRotationProcess, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueIAGR5V
  */
-HWTEST_F(RSDirtyRectsDFXTest, DrawDirtyRectForDFX, TestSize.Level1)
-{
-    ASSERT_NE(rsDirtyRectsDfx_, nullptr);
-    RectI dirtyRect(1, 1, 1, 1);
-    Drawing::Color color;
-    RSDirtyRectsDfx::RSPaintStyle fillType = RSDirtyRectsDfx::RSPaintStyle::STROKE;
-    float alpha = 1.f;
-    int edgeWidth = 1;
-    auto drawingCanvas = std::make_unique<Drawing::Canvas>();
-    rsDirtyRectsDfx_->canvas_ = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
-    rsDirtyRectsDfx_->DrawDirtyRectForDFX(dirtyRect, color, fillType, alpha, edgeWidth);
-    ASSERT_TRUE(rsDirtyRectsDfx_->displayParams_);
+HWTEST_F(RSDirtyRectsDFXTest, DrawDirtyRectForDFX, TestSize.Level1) {
+  ASSERT_NE(rsDirtyRectsDfx_, nullptr);
+  RectI dirtyRect(1, 1, 1, 1);
+  Drawing::Color color;
+  RSDirtyRectsDfx::RSPaintStyle fillType =
+      RSDirtyRectsDfx::RSPaintStyle::STROKE;
+  float alpha = 1.f;
+  int edgeWidth = 1;
+  auto drawingCanvas = std::make_unique<Drawing::Canvas>();
+  rsDirtyRectsDfx_->canvas_ =
+      std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
+  rsDirtyRectsDfx_->DrawDirtyRectForDFX(dirtyRect, color, fillType, alpha,
+                                        edgeWidth);
+  ASSERT_TRUE(rsDirtyRectsDfx_->displayParams_);
 
-    fillType = RSDirtyRectsDfx::RSPaintStyle::FILL;
-    rsDirtyRectsDfx_->DrawDirtyRectForDFX(dirtyRect, color, fillType, alpha, edgeWidth);
-    dirtyRect.height_ = 0;
-    rsDirtyRectsDfx_->DrawDirtyRectForDFX(dirtyRect, color, fillType, alpha, edgeWidth);
-    dirtyRect.width_ = 0;
-    rsDirtyRectsDfx_->DrawDirtyRectForDFX(dirtyRect, color, fillType, alpha, edgeWidth);
-    ASSERT_TRUE(rsDirtyRectsDfx_->canvas_);
+  fillType = RSDirtyRectsDfx::RSPaintStyle::FILL;
+  rsDirtyRectsDfx_->DrawDirtyRectForDFX(dirtyRect, color, fillType, alpha,
+                                        edgeWidth);
+  dirtyRect.height_ = 0;
+  rsDirtyRectsDfx_->DrawDirtyRectForDFX(dirtyRect, color, fillType, alpha,
+                                        edgeWidth);
+  dirtyRect.width_ = 0;
+  rsDirtyRectsDfx_->DrawDirtyRectForDFX(dirtyRect, color, fillType, alpha,
+                                        edgeWidth);
+  ASSERT_TRUE(rsDirtyRectsDfx_->canvas_);
 }
 
 /**
@@ -298,28 +321,34 @@ HWTEST_F(RSDirtyRectsDFXTest, DrawDirtyRectForDFX, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueIAGR5V
  */
-HWTEST_F(RSDirtyRectsDFXTest, DrawDetailedTypesOfDirtyRegionForDFX, TestSize.Level1)
-{
-    ASSERT_NE(rsDirtyRectsDfx_, nullptr);
-    std::shared_ptr<RSSurfaceRenderNode> renderNode;
-    RSRenderNodeDrawableAdapter* drawable = nullptr;
-    RSSurfaceRenderNodeDrawable* surfaceDrawable = nullptr;
-    renderNode = std::make_shared<RSSurfaceRenderNode>(0);
-    drawable = RSSurfaceRenderNodeDrawable::OnGenerate(renderNode);
-    if (drawable) {
-        drawable->renderParams_ = std::make_unique<RSSurfaceRenderParams>(0);
-        surfaceDrawable = static_cast<RSSurfaceRenderNodeDrawable*>(drawable);
-    }
-    surfaceDrawable->syncDirtyManager_ = std::make_shared<RSDirtyRegionManager>();
-    auto drawingCanvas = std::make_unique<Drawing::Canvas>();
-    rsDirtyRectsDfx_->canvas_ = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
-    bool res = rsDirtyRectsDfx_->DrawDetailedTypesOfDirtyRegionForDFX(*surfaceDrawable);
-    ASSERT_FALSE(res);
+HWTEST_F(RSDirtyRectsDFXTest, DrawDetailedTypesOfDirtyRegionForDFX,
+         TestSize.Level1) {
+  ASSERT_NE(rsDirtyRectsDfx_, nullptr);
+  std::shared_ptr<RSSurfaceRenderNode> renderNode;
+  RSRenderNodeDrawableAdapter *drawable = nullptr;
+  RSSurfaceRenderNodeDrawable *surfaceDrawable = nullptr;
+  renderNode = std::make_shared<RSSurfaceRenderNode>(0);
+  drawable = RSSurfaceRenderNodeDrawable::OnGenerate(renderNode);
+  if (drawable) {
+    drawable->renderParams_ = std::make_unique<RSSurfaceRenderParams>(0);
+    surfaceDrawable = static_cast<RSSurfaceRenderNodeDrawable *>(drawable);
+  }
+  surfaceDrawable->syncDirtyManager_ = std::make_shared<RSDirtyRegionManager>();
+  auto drawingCanvas = std::make_unique<Drawing::Canvas>();
+  rsDirtyRectsDfx_->canvas_ =
+      std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
+  bool res =
+      rsDirtyRectsDfx_->DrawDetailedTypesOfDirtyRegionForDFX(*surfaceDrawable);
+  ASSERT_FALSE(res);
 
-    RSUniRenderThread::Instance().GetRSRenderThreadParams()->dirtyRegionDebugType_ =
-        DirtyRegionDebugType::SUBTREE_SKIP_RECT;
-    res = rsDirtyRectsDfx_->DrawDetailedTypesOfDirtyRegionForDFX(*surfaceDrawable);
-    ASSERT_TRUE(res);
-    RSUniRenderThread::Instance().GetRSRenderThreadParams()->dirtyRegionDebugType_ = DirtyRegionDebugType::DISABLED;
+  RSUniRenderThread::Instance()
+      .GetRSRenderThreadParams()
+      ->dirtyRegionDebugType_ = DirtyRegionDebugType::SUBTREE_SKIP_RECT;
+  res =
+      rsDirtyRectsDfx_->DrawDetailedTypesOfDirtyRegionForDFX(*surfaceDrawable);
+  ASSERT_TRUE(res);
+  RSUniRenderThread::Instance()
+      .GetRSRenderThreadParams()
+      ->dirtyRegionDebugType_ = DirtyRegionDebugType::DISABLED;
 }
-}
+} // namespace OHOS::Rosen

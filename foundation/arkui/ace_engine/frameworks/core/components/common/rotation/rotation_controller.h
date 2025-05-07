@@ -28,32 +28,31 @@ class RenderNode;
 using RequestRotationImpl = std::function<void(bool)>;
 
 class RotationController : public virtual AceType {
-    DECLARE_ACE_TYPE(RotationController, AceType);
+  DECLARE_ACE_TYPE(RotationController, AceType);
 
 public:
-    RotationController() = default;
-    ~RotationController() override = default;
+  RotationController() = default;
+  ~RotationController() override = default;
 
-    void SetRequestRotationImpl(const WeakPtr<RenderNode>& weak, const WeakPtr<PipelineContext>& context)
-    {
-        requestRotationImpl_ = [weak, context](bool rotation) {
-            auto pipeContext = context.Upgrade();
-            if (pipeContext) {
-                rotation ? pipeContext->SetRequestedRotationNode(weak)
-                         : pipeContext->RemoveRequestedRotationNode(weak);
-            }
-        };
-    }
+  void SetRequestRotationImpl(const WeakPtr<RenderNode> &weak,
+                              const WeakPtr<PipelineContext> &context) {
+    requestRotationImpl_ = [weak, context](bool rotation) {
+      auto pipeContext = context.Upgrade();
+      if (pipeContext) {
+        rotation ? pipeContext->SetRequestedRotationNode(weak)
+                 : pipeContext->RemoveRequestedRotationNode(weak);
+      }
+    };
+  }
 
-    void RequestRotation(bool rotation)
-    {
-        if (requestRotationImpl_) {
-            requestRotationImpl_(rotation);
-        }
+  void RequestRotation(bool rotation) {
+    if (requestRotationImpl_) {
+      requestRotationImpl_(rotation);
     }
+  }
 
 private:
-    RequestRotationImpl requestRotationImpl_;
+  RequestRotationImpl requestRotationImpl_;
 };
 
 } // namespace OHOS::Ace

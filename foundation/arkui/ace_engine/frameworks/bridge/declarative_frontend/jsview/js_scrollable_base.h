@@ -21,10 +21,10 @@
 namespace OHOS::Ace::Framework {
 class JSScrollableBase : public JSContainerBase {
 public:
-    static void JSFlingSpeedLimit(const JSCallbackInfo& info);
-    static void JsOnWillScroll(const JSCallbackInfo& args);
-    static void JsOnDidScroll(const JSCallbackInfo& args);
-    static void JSBind(BindingTarget globalObj);
+  static void JSFlingSpeedLimit(const JSCallbackInfo &info);
+  static void JsOnWillScroll(const JSCallbackInfo &args);
+  static void JsOnDidScroll(const JSCallbackInfo &args);
+  static void JSBind(BindingTarget globalObj);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_SCROLLABLE_BASE_H

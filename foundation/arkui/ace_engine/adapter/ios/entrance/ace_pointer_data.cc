@@ -19,11 +19,9 @@ namespace OHOS::Ace::Platform {
 
 static constexpr int ACE_POINTER_DATA_FIELD_COUNT = 17;
 
-static_assert(sizeof(AcePointerData) == sizeof(int64_t) * ACE_POINTER_DATA_FIELD_COUNT,
+static_assert(sizeof(AcePointerData) ==
+                  sizeof(int64_t) * ACE_POINTER_DATA_FIELD_COUNT,
               "AcePointerData has the wrong size");
 
-void AcePointerData::Clear()
-{
-    memset(this, 0, sizeof(AcePointerData));
-}
+void AcePointerData::Clear() { memset(this, 0, sizeof(AcePointerData)); }
 } // namespace OHOS::Ace::Platform

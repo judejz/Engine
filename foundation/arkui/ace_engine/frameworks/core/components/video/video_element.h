@@ -44,175 +44,183 @@ constexpr double VIDEO_CHILD_COMMON_FLEX_BASIS = 0.0;
 constexpr uint32_t VIDEO_SEEK_STEP = 5;
 
 class VideoElement : public RenderElement, public FocusNode {
-    DECLARE_ACE_TYPE(VideoElement, RenderElement, FocusNode);
+  DECLARE_ACE_TYPE(VideoElement, RenderElement, FocusNode);
 
 public:
-    using EventCallback = std::function<void(const std::string&)>;
-    using FullscreenEvent = std::function<RefPtr<Component>(bool, const WeakPtr<Player>&, const WeakPtr<Texture>&)>;
-    using MediaExitFullscreenEvent = std::function<void(bool, bool, int32_t)>;
-    using MediaFullscreenEvent = std::function<RefPtr<Component>(bool, bool, const WeakPtr<Texture>&)>;
-    using ErrorCallback = std::function<void(const std::string&, const std::string&)>;
+  using EventCallback = std::function<void(const std::string &)>;
+  using FullscreenEvent = std::function<RefPtr<Component>(
+      bool, const WeakPtr<Player> &, const WeakPtr<Texture> &)>;
+  using MediaExitFullscreenEvent = std::function<void(bool, bool, int32_t)>;
+  using MediaFullscreenEvent =
+      std::function<RefPtr<Component>(bool, bool, const WeakPtr<Texture> &)>;
+  using ErrorCallback =
+      std::function<void(const std::string &, const std::string &)>;
 
-    VideoElement() = default;
-    ~VideoElement() override;
+  VideoElement() = default;
+  ~VideoElement() override;
 
-    void SetNewComponent(const RefPtr<Component>& newComponent) override;
-    void Prepare(const WeakPtr<Element>& parent) override;
-    void PerformBuild() override;
-    void Dump() override;
+  void SetNewComponent(const RefPtr<Component> &newComponent) override;
+  void Prepare(const WeakPtr<Element> &parent) override;
+  void PerformBuild() override;
+  void Dump() override;
 
-    void Start();
-    void Pause();
-    void Stop();
-    void SetCurrentTime(float currentPos, SeekMode seekMode = SeekMode::SEEK_PREVIOUS_SYNC);
-    void FullScreen();
-    void ExitFullScreen();
-    void SetVolume(float volume);
-    void SetSpeed(float speed);
+  void Start();
+  void Pause();
+  void Stop();
+  void SetCurrentTime(float currentPos,
+                      SeekMode seekMode = SeekMode::SEEK_PREVIOUS_SYNC);
+  void FullScreen();
+  void ExitFullScreen();
+  void SetVolume(float volume);
+  void SetSpeed(float speed);
 
 protected:
-    virtual void InitStatus(const RefPtr<VideoComponent>& videoComponent);
-    bool IsDeclarativePara();
-    virtual void OnPreFullScreen(bool isPortrait) {}
-    void UpdateChildInner(const RefPtr<Component>& childComponent);
-    const RefPtr<Component> CreateChild();
+  virtual void InitStatus(const RefPtr<VideoComponent> &videoComponent);
+  bool IsDeclarativePara();
+  virtual void OnPreFullScreen(bool isPortrait) {}
+  void UpdateChildInner(const RefPtr<Component> &childComponent);
+  const RefPtr<Component> CreateChild();
 
-    bool isFullScreen_ = false;
-    bool isInitialState_ = true; // Initial state is true. Play or seek will set it to true.
-    bool isError_ = false;
-    std::string direction_ = "auto";
-    bool isExternalResource_ = false;
-    bool isPlaying_ = false;
-    RefPtr<Player> player_;
-    RefPtr<Texture> texture_;
-    EventCallback onFullScreenChange_;
-    int32_t currentPlatformVersion_ = 0;
-    uint32_t currentPos_ = 0;
+  bool isFullScreen_ = false;
+  bool isInitialState_ =
+      true; // Initial state is true. Play or seek will set it to true.
+  bool isError_ = false;
+  std::string direction_ = "auto";
+  bool isExternalResource_ = false;
+  bool isPlaying_ = false;
+  RefPtr<Player> player_;
+  RefPtr<Texture> texture_;
+  EventCallback onFullScreenChange_;
+  int32_t currentPlatformVersion_ = 0;
+  uint32_t currentPos_ = 0;
 
 private:
-    void OnError(const std::string& errorId, const std::string& param);
-    void OnResolutionChange() const;
-    void OnPrepared(
-        uint32_t width, uint32_t height, bool isPlaying, uint32_t duration, uint32_t currentPos, bool needFireEvent);
-    void OnPlayerStatus(PlaybackStatus status);
-    void OnCurrentTimeChange(uint32_t currentPos);
-    void OnCompletion();
-    void OnStartBtnClick();
-    void OnFullScreenBtnClick();
-    void OnSliderChange(const std::string& param);
-    void OnSliderMoving(const std::string& param);
-    void IntTimeToText(uint32_t time, std::string& timeText);
-    void InitEvent(const RefPtr<VideoComponent>& videoComponent);
-    void SetMethodCall(const RefPtr<VideoComponent>& videoComponent);
-    void SetRespondChildEvent();
-    void CreatePlatformResource();
-    void CreatePlayer(int64_t id, ErrorCallback&& errorCallback);
-    void ReleasePlatformResource();
-    void InitListener();
-    void ResetStatus();
-    bool OnKeyEvent(const KeyEvent& keyEvent) override;
-    void OnKeyLeft();
-    void OnKeyRight();
-    void OnTextureRefresh();
-    void HiddenChange(bool hidden);
-    void OnTextureSize(int64_t textureId, int32_t textureWidth, int32_t textureHeight);
-    void EnableLooping(bool loop);
-    // Interim programme
-    void SetMediaSource(std::string& filePath, int32_t& fd);
-    void MediaPlay(const std::string& filePath);
-    void RawFilePlay(const std::string& filePath);
-    void RelativePathPlay(const std::string& filePath);
-    bool GetResourceId(const std::string& path, uint32_t& resId);
+  void OnError(const std::string &errorId, const std::string &param);
+  void OnResolutionChange() const;
+  void OnPrepared(uint32_t width, uint32_t height, bool isPlaying,
+                  uint32_t duration, uint32_t currentPos, bool needFireEvent);
+  void OnPlayerStatus(PlaybackStatus status);
+  void OnCurrentTimeChange(uint32_t currentPos);
+  void OnCompletion();
+  void OnStartBtnClick();
+  void OnFullScreenBtnClick();
+  void OnSliderChange(const std::string &param);
+  void OnSliderMoving(const std::string &param);
+  void IntTimeToText(uint32_t time, std::string &timeText);
+  void InitEvent(const RefPtr<VideoComponent> &videoComponent);
+  void SetMethodCall(const RefPtr<VideoComponent> &videoComponent);
+  void SetRespondChildEvent();
+  void CreatePlatformResource();
+  void CreatePlayer(int64_t id, ErrorCallback &&errorCallback);
+  void ReleasePlatformResource();
+  void InitListener();
+  void ResetStatus();
+  bool OnKeyEvent(const KeyEvent &keyEvent) override;
+  void OnKeyLeft();
+  void OnKeyRight();
+  void OnTextureRefresh();
+  void HiddenChange(bool hidden);
+  void OnTextureSize(int64_t textureId, int32_t textureWidth,
+                     int32_t textureHeight);
+  void EnableLooping(bool loop);
+  // Interim programme
+  void SetMediaSource(std::string &filePath, int32_t &fd);
+  void MediaPlay(const std::string &filePath);
+  void RawFilePlay(const std::string &filePath);
+  void RelativePathPlay(const std::string &filePath);
+  bool GetResourceId(const std::string &path, uint32_t &resId);
 
-    const RefPtr<Component> CreatePoster();
-    const RefPtr<Component> CreateControl();
-    const RefPtr<Component> CreateCurrentText();
-    const RefPtr<Component> CreateDurationText();
-    const RefPtr<Component> CreateSlider();
-    const RefPtr<Component> CreatePlayBtn();
-    const RefPtr<Component> CreateFullScreenBtn();
-    const RefPtr<Component> CreateErrorText(const std::string& errorMsg);
-    const RefPtr<Component> SetPadding(const RefPtr<Component>& component, Edge&& edge);
+  const RefPtr<Component> CreatePoster();
+  const RefPtr<Component> CreateControl();
+  const RefPtr<Component> CreateCurrentText();
+  const RefPtr<Component> CreateDurationText();
+  const RefPtr<Component> CreateSlider();
+  const RefPtr<Component> CreatePlayBtn();
+  const RefPtr<Component> CreateFullScreenBtn();
+  const RefPtr<Component> CreateErrorText(const std::string &errorMsg);
+  const RefPtr<Component> SetPadding(const RefPtr<Component> &component,
+                                     Edge &&edge);
 
-    void PrepareMultiModalEvent();
-    bool SubscribeMultiModal();
-    bool UnSubscribeMultiModal();
-    bool HasPlayer() const;
+  void PrepareMultiModalEvent();
+  bool SubscribeMultiModal();
+  bool UnSubscribeMultiModal();
+  bool HasPlayer() const;
 
-    bool isSubscribeMultimodal_ = false;
-    RefPtr<VideoTheme> theme_;
-    RefPtr<SliderTheme> sliderTheme_;
-    bool isStop_ = false;
+  bool isSubscribeMultimodal_ = false;
+  RefPtr<VideoTheme> theme_;
+  RefPtr<SliderTheme> sliderTheme_;
+  bool isStop_ = false;
 
-    ImageFit imageFit_ { ImageFit::CONTAIN };
-    ImageObjectPosition imagePosition_;
+  ImageFit imageFit_{ImageFit::CONTAIN};
+  ImageObjectPosition imagePosition_;
 
-    bool hasSrcChanged_ = true;
-    bool needControls_ = true;
-    bool isAutoPlay_ = false;
-    bool isMute_ = false;
-    std::string src_;
-    std::string poster_;
-    RefPtr<ImageComponent> posterImage_;
-    uint32_t duration_ = 0;
-    bool pastPlayingStatus_ = false; // Record the player status before dragging the progress bar.
-    bool isMediaPlayerFullStatus_ = false;
-    bool isReady_ = false;
-    bool isElementPrepared_ = false;
-    double videoWidth_ = 0.0;
-    double videoHeight_ = 0.0;
-    bool isLoop_ = false;
-    int32_t startTime_ = 0;
-    std::string durationText_;
-    std::string currentPosText_;
-    TextDirection textDirection_ = TextDirection::LTR;
-    float speed_ = -1.0f;
+  bool hasSrcChanged_ = true;
+  bool needControls_ = true;
+  bool isAutoPlay_ = false;
+  bool isMute_ = false;
+  std::string src_;
+  std::string poster_;
+  RefPtr<ImageComponent> posterImage_;
+  uint32_t duration_ = 0;
+  bool pastPlayingStatus_ =
+      false; // Record the player status before dragging the progress bar.
+  bool isMediaPlayerFullStatus_ = false;
+  bool isReady_ = false;
+  bool isElementPrepared_ = false;
+  double videoWidth_ = 0.0;
+  double videoHeight_ = 0.0;
+  bool isLoop_ = false;
+  int32_t startTime_ = 0;
+  std::string durationText_;
+  std::string currentPosText_;
+  TextDirection textDirection_ = TextDirection::LTR;
+  float speed_ = -1.0f;
 
-    EventMarker shieldId_; // Shield the event on the control bar.
-    EventMarker startBtnClickId_;
-    EventMarker fullscreenBtnClickId_;
-    EventMarker sliderMovedCallbackId_;
-    EventMarker sliderMovingCallbackId_;
-    EventCallback onPrepared_;
-    EventCallback onStart_;
-    EventCallback onPause_;
-    EventCallback onStop_;
-    EventCallback onFinish_;
-    EventCallback onError_;
-    EventCallback onSeeking_;
-    EventCallback onSeeked_;
-    EventCallback onTimeUpdate_;
+  EventMarker shieldId_; // Shield the event on the control bar.
+  EventMarker startBtnClickId_;
+  EventMarker fullscreenBtnClickId_;
+  EventMarker sliderMovedCallbackId_;
+  EventMarker sliderMovingCallbackId_;
+  EventCallback onPrepared_;
+  EventCallback onStart_;
+  EventCallback onPause_;
+  EventCallback onStop_;
+  EventCallback onFinish_;
+  EventCallback onError_;
+  EventCallback onSeeking_;
+  EventCallback onSeeked_;
+  EventCallback onTimeUpdate_;
 
-    // multimodal required param
-    MultimodalEventCallback multimodalEventFullscreen_;
-    MultimodalEventCallback multimodalEventFullscreenExit_;
-    MultimodalEventCallback multimodalEventPlay_;
-    MultimodalEventCallback multimodalEventPause_;
-    WeakPtr<MultiModalScene> multiModalScene_;
-    VoiceEvent playVoiceEvent_;
-    VoiceEvent pauseVoiceEvent_;
-    VoiceEvent fullscreenVoiceEvent_;
-    VoiceEvent exitFullscreenVoiceEvent_;
+  // multimodal required param
+  MultimodalEventCallback multimodalEventFullscreen_;
+  MultimodalEventCallback multimodalEventFullscreenExit_;
+  MultimodalEventCallback multimodalEventPlay_;
+  MultimodalEventCallback multimodalEventPause_;
+  WeakPtr<MultiModalScene> multiModalScene_;
+  VoiceEvent playVoiceEvent_;
+  VoiceEvent pauseVoiceEvent_;
+  VoiceEvent fullscreenVoiceEvent_;
+  VoiceEvent exitFullscreenVoiceEvent_;
 
-    FullscreenEvent fullscreenEvent_;
-    MediaFullscreenEvent mediaFullscreenEvent_;
-    MediaExitFullscreenEvent mediaExitFullscreenEvent_;
+  FullscreenEvent fullscreenEvent_;
+  MediaFullscreenEvent mediaFullscreenEvent_;
+  MediaExitFullscreenEvent mediaExitFullscreenEvent_;
 
 #ifdef OHOS_STANDARD_SYSTEM
-    void RegisterMediaPlayerEvent();
-    void CreateMediaPlayer();
-    void PreparePlayer();
-    std::string GetAssetAbsolutePath(const std::string& fileName);
-    void OnTextureOffset(int64_t textureId, int32_t x, int32_t y);
+  void RegisterMediaPlayerEvent();
+  void CreateMediaPlayer();
+  void PreparePlayer();
+  std::string GetAssetAbsolutePath(const std::string &fileName);
+  void OnTextureOffset(int64_t textureId, int32_t x, int32_t y);
 
-    std::shared_ptr<OHOS::Media::Player> mediaPlayer_ = nullptr;
-    std::shared_ptr<MediaPlayerCallback> mediaPlayerCallback_ = nullptr;
-    sptr<OHOS::SurfaceDelegate> surfaceDelegate_;
-    bool hasMediaPrepared_ = false;
-    int32_t textureWidth_ = 0;
-    int32_t textureHeight_ = 0;
-    int32_t textureOffsetX_ = 0;
-    int32_t textureOffsetY_ = 0;
+  std::shared_ptr<OHOS::Media::Player> mediaPlayer_ = nullptr;
+  std::shared_ptr<MediaPlayerCallback> mediaPlayerCallback_ = nullptr;
+  sptr<OHOS::SurfaceDelegate> surfaceDelegate_;
+  bool hasMediaPrepared_ = false;
+  int32_t textureWidth_ = 0;
+  int32_t textureHeight_ = 0;
+  int32_t textureOffsetX_ = 0;
+  int32_t textureOffsetY_ = 0;
 #endif
 };
 

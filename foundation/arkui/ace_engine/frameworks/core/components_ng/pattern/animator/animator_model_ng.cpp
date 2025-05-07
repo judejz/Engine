@@ -16,47 +16,47 @@
 #include "core/components_ng/pattern/animator/animator_model_ng.h"
 
 namespace OHOS::Ace::Framework {
-void AnimatorModelNG::AddEventListener(
-    std::function<void()>&& callback, EventOperation operation, const std::string& animatorId)
-{
-    auto animatorInfo = GetAnimatorInfo(animatorId);
-    CHECK_NULL_VOID(animatorInfo);
-    auto animator = animatorInfo->GetAnimator();
-    CHECK_NULL_VOID(animator);
-    switch (operation) {
-        case EventOperation::START:
-            animator->ClearStartListeners();
-            if (callback) {
-                animator->AddStartListener(callback);
-            }
-            break;
-        case EventOperation::PAUSE:
-            animator->ClearPauseListeners();
-            if (callback) {
-                animator->AddPauseListener(callback);
-            }
-            break;
-        case EventOperation::REPEAT:
-            animator->ClearRepeatListeners();
-            if (callback) {
-                animator->AddRepeatListener(callback);
-            }
-            break;
-        case EventOperation::CANCEL:
-            animator->ClearIdleListeners();
-            if (callback) {
-                animator->AddIdleListener(callback);
-            }
-            break;
-        case EventOperation::FINISH:
-            animator->ClearStopListeners();
-            if (callback) {
-                animator->AddStopListener(callback);
-            }
-            break;
-        case EventOperation::NONE:
-        default:
-            break;
+void AnimatorModelNG::AddEventListener(std::function<void()> &&callback,
+                                       EventOperation operation,
+                                       const std::string &animatorId) {
+  auto animatorInfo = GetAnimatorInfo(animatorId);
+  CHECK_NULL_VOID(animatorInfo);
+  auto animator = animatorInfo->GetAnimator();
+  CHECK_NULL_VOID(animator);
+  switch (operation) {
+  case EventOperation::START:
+    animator->ClearStartListeners();
+    if (callback) {
+      animator->AddStartListener(callback);
     }
+    break;
+  case EventOperation::PAUSE:
+    animator->ClearPauseListeners();
+    if (callback) {
+      animator->AddPauseListener(callback);
+    }
+    break;
+  case EventOperation::REPEAT:
+    animator->ClearRepeatListeners();
+    if (callback) {
+      animator->AddRepeatListener(callback);
+    }
+    break;
+  case EventOperation::CANCEL:
+    animator->ClearIdleListeners();
+    if (callback) {
+      animator->AddIdleListener(callback);
+    }
+    break;
+  case EventOperation::FINISH:
+    animator->ClearStopListeners();
+    if (callback) {
+      animator->AddStopListener(callback);
+    }
+    break;
+  case EventOperation::NONE:
+  default:
+    break;
+  }
 }
 } // namespace OHOS::Ace::Framework

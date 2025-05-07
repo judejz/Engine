@@ -35,140 +35,131 @@ using namespace Drawing;
 auto rsAIBarFilter = std::make_shared<RSAIBarFilter>();
 
 namespace {
-const uint8_t* g_data = nullptr;
+const uint8_t *g_data = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 int g_number = 6;
 } // namespace
 
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
 
-bool DoCompose(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoCompose(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    std::shared_ptr<RSDrawingFilterOriginal> blurFilter = nullptr;
-    rsAIBarFilter->Compose(blurFilter);
-    return true;
+  std::shared_ptr<RSDrawingFilterOriginal> blurFilter = nullptr;
+  rsAIBarFilter->Compose(blurFilter);
+  return true;
 }
 
-bool DoPreProcess(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoPreProcess(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
-    auto image = std::make_shared<Image>();
-    rsAIBarFilter->PreProcess(image);
-    return true;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
+  auto image = std::make_shared<Image>();
+  rsAIBarFilter->PreProcess(image);
+  return true;
 }
-bool DoPostProcess(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoPostProcess(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    int32_t width = GetData<int32_t>();
-    int32_t height = GetData<int32_t>();
-    Canvas canvas(width, height);
-    float alpha = GetData<float>();
-    RSPaintFilterCanvas filterCanvas(&canvas, alpha);
-    rsAIBarFilter->PostProcess(filterCanvas);
-    return true;
+  int32_t width = GetData<int32_t>();
+  int32_t height = GetData<int32_t>();
+  Canvas canvas(width, height);
+  float alpha = GetData<float>();
+  RSPaintFilterCanvas filterCanvas(&canvas, alpha);
+  rsAIBarFilter->PostProcess(filterCanvas);
+  return true;
 }
-bool DoOtherFunc(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoOtherFunc(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    rsAIBarFilter->GetDescription();
-    rsAIBarFilter->GetDetailedDescription();
-    rsAIBarFilter->CanSkipFrame();
-    RSAIBarFilter::GetAiInvertCoef();
-    return true;
+  rsAIBarFilter->GetDescription();
+  rsAIBarFilter->GetDetailedDescription();
+  rsAIBarFilter->CanSkipFrame();
+  RSAIBarFilter::GetAiInvertCoef();
+  return true;
 }
-bool DoIsAiInvertCoefValid(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoIsAiInvertCoefValid(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    std::vector<float> aiInvertCoef;
-    aiInvertCoef.reserve(g_number);
-    for (int i = 0; i < g_number; i++) {
-        float value = GetData<float>();
-        aiInvertCoef.push_back(value);
-    }
-    RSAIBarFilter::IsAiInvertCoefValid(aiInvertCoef);
-    return true;
+  std::vector<float> aiInvertCoef;
+  aiInvertCoef.reserve(g_number);
+  for (int i = 0; i < g_number; i++) {
+    float value = GetData<float>();
+    aiInvertCoef.push_back(value);
+  }
+  RSAIBarFilter::IsAiInvertCoefValid(aiInvertCoef);
+  return true;
 }
-bool DoMakeBinarizationShader(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoMakeBinarizationShader(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    auto imageShader = std::make_shared<ShaderEffect>();
-    RSAIBarFilter::MakeBinarizationShader(imageShader);
-    return true;
+  auto imageShader = std::make_shared<ShaderEffect>();
+  RSAIBarFilter::MakeBinarizationShader(imageShader);
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoCompose(data, size);
-    OHOS::Rosen::DoPreProcess(data, size);
-    OHOS::Rosen::DoPostProcess(data, size);
-    OHOS::Rosen::DoOtherFunc(data, size);
-    OHOS::Rosen::DoIsAiInvertCoefValid(data, size);
-    OHOS::Rosen::DoMakeBinarizationShader(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoCompose(data, size);
+  OHOS::Rosen::DoPreProcess(data, size);
+  OHOS::Rosen::DoPostProcess(data, size);
+  OHOS::Rosen::DoOtherFunc(data, size);
+  OHOS::Rosen::DoIsAiInvertCoefValid(data, size);
+  OHOS::Rosen::DoMakeBinarizationShader(data, size);
+  return 0;
 }

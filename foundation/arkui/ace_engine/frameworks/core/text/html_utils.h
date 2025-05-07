@@ -26,7 +26,7 @@ class MutableSpanString;
 
 class ACE_FORCE_EXPORT HtmlUtils {
 public:
-    static RefPtr<MutableSpanString> FromHtml(const std::string& str);
+  static RefPtr<MutableSpanString> FromHtml(const std::string &str);
 };
 
 } // namespace OHOS::Ace

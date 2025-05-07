@@ -19,12 +19,12 @@
 #include "core/interfaces/native/node/node_api.h"
 
 namespace OHOS::Ace::NG::NodeModifier {
-const ArkUIImageModifier* GetImageModifier();
-const CJUIImageModifier* GetCJUIImageModifier();
-void SetImageOnComplete(ArkUINodeHandle node, void* extraParam);
-void SetImageOnError(ArkUINodeHandle node, void* extraParam);
-void SetImageOnSvgPlayFinish(ArkUINodeHandle node, void* extraParam);
-void SetImageOnDownloadProgress(ArkUINodeHandle node, void* extraParam);
+const ArkUIImageModifier *GetImageModifier();
+const CJUIImageModifier *GetCJUIImageModifier();
+void SetImageOnComplete(ArkUINodeHandle node, void *extraParam);
+void SetImageOnError(ArkUINodeHandle node, void *extraParam);
+void SetImageOnSvgPlayFinish(ArkUINodeHandle node, void *extraParam);
+void SetImageOnDownloadProgress(ArkUINodeHandle node, void *extraParam);
 
 void ResetImageOnComplete(ArkUINodeHandle node);
 void ResetImageOnError(ArkUINodeHandle node);

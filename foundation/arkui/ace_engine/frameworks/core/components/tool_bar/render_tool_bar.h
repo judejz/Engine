@@ -27,28 +27,28 @@
 namespace OHOS::Ace {
 
 class RenderToolBar : public RenderNode {
-    DECLARE_ACE_TYPE(RenderToolBar, RenderNode)
+  DECLARE_ACE_TYPE(RenderToolBar, RenderNode)
 
 public:
-    RenderToolBar();
-    ~RenderToolBar() override = default;
-    static RefPtr<RenderNode> Create();
+  RenderToolBar();
+  ~RenderToolBar() override = default;
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 
 protected:
-    double GetMaxWidthBasedOnGridType(
-        const RefPtr<GridColumnInfo>& info, GridSizeType type) const;
+  double GetMaxWidthBasedOnGridType(const RefPtr<GridColumnInfo> &info,
+                                    GridSizeType type) const;
 
 private:
-    void LayoutChildren();
-    LayoutParam MakeInnerLayoutParam() const;
+  void LayoutChildren();
+  LayoutParam MakeInnerLayoutParam() const;
 
-    int32_t toolBarsSize_ { 0 };
-    double toolBarHeight_ { 0.0 };
-    mutable double toolBarWidth_ { 0.0 };
-    mutable double actualWidth_ { 0.0 };
+  int32_t toolBarsSize_{0};
+  double toolBarHeight_{0.0};
+  mutable double toolBarWidth_{0.0};
+  mutable double actualWidth_{0.0};
 };
 
 } // namespace OHOS::Ace

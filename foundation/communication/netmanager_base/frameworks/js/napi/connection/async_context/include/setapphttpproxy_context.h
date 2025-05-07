@@ -22,8 +22,9 @@ namespace OHOS {
 namespace NetManagerStandard {
 class SetAppHttpProxyContext : public SetGlobalHttpProxyContext {
 public:
-    SetAppHttpProxyContext() = delete;
-    SetAppHttpProxyContext(napi_env env, EventManager *manager):SetGlobalHttpProxyContext(env, manager) {}
+  SetAppHttpProxyContext() = delete;
+  SetAppHttpProxyContext(napi_env env, EventManager *manager)
+      : SetGlobalHttpProxyContext(env, manager) {}
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -33,34 +33,39 @@ namespace Ace {
  */
 class ACE_FORCE_EXPORT IUIServiceMgr : public OHOS::IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"ohos.ace.UIServiceMgr")
+  DECLARE_INTERFACE_DESCRIPTOR(u"ohos.ace.UIServiceMgr")
 
-    IUIServiceMgr() = default;
-    ~IUIServiceMgr() override = default;
+  IUIServiceMgr() = default;
+  ~IUIServiceMgr() override = default;
 
-    virtual int32_t RegisterCallBack(const AAFwk::Want& want, const sptr<IUIService>& uiService) = 0;
+  virtual int32_t RegisterCallBack(const AAFwk::Want &want,
+                                   const sptr<IUIService> &uiService) = 0;
 
-    virtual int32_t UnregisterCallBack(const AAFwk::Want& want) = 0;
+  virtual int32_t UnregisterCallBack(const AAFwk::Want &want) = 0;
 
-    virtual int32_t Push(const AAFwk::Want& want, const std::string& name, const std::string& jsonPath,
-        const std::string& data, const std::string& extraData) = 0;
+  virtual int32_t Push(const AAFwk::Want &want, const std::string &name,
+                       const std::string &jsonPath, const std::string &data,
+                       const std::string &extraData) = 0;
 
-    virtual int32_t Request(const AAFwk::Want& want, const std::string& name, const std::string& data) = 0;
+  virtual int32_t Request(const AAFwk::Want &want, const std::string &name,
+                          const std::string &data) = 0;
 
-    virtual int32_t ReturnRequest(const AAFwk::Want& want, const std::string& source,  const std::string& data,
-        const std::string& extraData) = 0;
+  virtual int32_t ReturnRequest(const AAFwk::Want &want,
+                                const std::string &source,
+                                const std::string &data,
+                                const std::string &extraData) = 0;
 
-    enum {
-        // ipc id 1-1000 for kit
-        // ipc id for RegisterCallBack (1)
-        REGISTER_CALLBACK = 1,
-        // ipc id for UnregisterCallBack (2)
-        UNREGISTER_CALLBACK,
-        PUSH,
-        REQUEST,
-        RETURN_REQUEST,
-    };
+  enum {
+    // ipc id 1-1000 for kit
+    // ipc id for RegisterCallBack (1)
+    REGISTER_CALLBACK = 1,
+    // ipc id for UnregisterCallBack (2)
+    UNREGISTER_CALLBACK,
+    PUSH,
+    REQUEST,
+    RETURN_REQUEST,
+  };
 };
-}  // namespace Ace
-}  // namespace OHOS
-#endif  // OHOS_AAFWK_UI_SERVICE_MANAGER_INTERFACE_H
+} // namespace Ace
+} // namespace OHOS
+#endif // OHOS_AAFWK_UI_SERVICE_MANAGER_INTERFACE_H

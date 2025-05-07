@@ -25,92 +25,98 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string, std::function<std::string(const DataPanelComposedElement&)>> CREATE_JSON_MAP {
-    { "max", [](const DataPanelComposedElement& inspector) { return inspector.GetMax(); } },
-    { "closeEffect", [](const DataPanelComposedElement& inspector) { return inspector.GetCloseEffect(); } },
-    { "type", [](const DataPanelComposedElement& inspector) { return inspector.GetDataPanelType(); } }
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const DataPanelComposedElement &)>>
+    CREATE_JSON_MAP{{"max",
+                     [](const DataPanelComposedElement &inspector) {
+                       return inspector.GetMax();
+                     }},
+                    {"closeEffect",
+                     [](const DataPanelComposedElement &inspector) {
+                       return inspector.GetCloseEffect();
+                     }},
+                    {"type", [](const DataPanelComposedElement &inspector) {
+                       return inspector.GetDataPanelType();
+                     }}};
 
-using JsonFuncType = std::function<std::unique_ptr<JsonValue>(const DataPanelComposedElement&)>;
-const std::unordered_map<std::string, JsonFuncType> CREATE_JSON_JSON_VALUE_MAP {
-    { "values", [](const DataPanelComposedElement& inspector) { return inspector.GetValues(); } }
-};
+using JsonFuncType =
+    std::function<std::unique_ptr<JsonValue>(const DataPanelComposedElement &)>;
+const std::unordered_map<std::string, JsonFuncType> CREATE_JSON_JSON_VALUE_MAP{
+    {"values", [](const DataPanelComposedElement &inspector) {
+       return inspector.GetValues();
+     }}};
 
 } // namespace
 
-void DataPanelComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(std::string("max: ").append(GetMax()));
-    DumpLog::GetInstance().AddDesc(std::string("closeEffect: ").append(GetCloseEffect()));
-    DumpLog::GetInstance().AddDesc(std::string("type: ").append(GetDataPanelType()));
+void DataPanelComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(std::string("max: ").append(GetMax()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("closeEffect: ").append(GetCloseEffect()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("type: ").append(GetDataPanelType()));
 }
 
-std::unique_ptr<JsonValue> DataPanelComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    for (const auto& value : CREATE_JSON_JSON_VALUE_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this));
-    }
-    return resultJson;
+std::unique_ptr<JsonValue> DataPanelComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  for (const auto &value : CREATE_JSON_JSON_VALUE_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this));
+  }
+  return resultJson;
 }
 
-std::unique_ptr<JsonValue> DataPanelComposedElement::GetValues() const
-{
-    auto render = GetRenderPercentageDataPanel();
-    if (render) {
-        auto jsonDashArray = JsonUtil::CreateArray(true);
-        auto Segments = render->GetSegments();
-        for (size_t i = 0; i < Segments.size(); ++i) {
-            auto index = std::to_string(i);
-            double value = Segments[i].GetValue();
-            jsonDashArray->Put(index.c_str(), value);
-        }
-        return jsonDashArray;
+std::unique_ptr<JsonValue> DataPanelComposedElement::GetValues() const {
+  auto render = GetRenderPercentageDataPanel();
+  if (render) {
+    auto jsonDashArray = JsonUtil::CreateArray(true);
+    auto Segments = render->GetSegments();
+    for (size_t i = 0; i < Segments.size(); ++i) {
+      auto index = std::to_string(i);
+      double value = Segments[i].GetValue();
+      jsonDashArray->Put(index.c_str(), value);
     }
-    return nullptr;
+    return jsonDashArray;
+  }
+  return nullptr;
 }
 
-std::string DataPanelComposedElement::GetMax() const
-{
-    auto render = GetRenderPercentageDataPanel();
-    if (render) {
-        return std::to_string(render->GetMaxValue());
-    }
-    return "";
+std::string DataPanelComposedElement::GetMax() const {
+  auto render = GetRenderPercentageDataPanel();
+  if (render) {
+    return std::to_string(render->GetMaxValue());
+  }
+  return "";
 }
 
-std::string DataPanelComposedElement::GetCloseEffect() const
-{
-    auto render = GetRenderPercentageDataPanel();
-    if (render) {
-        return ConvertBoolToString(render->GetCloseEffect());
-    }
-    return "";
+std::string DataPanelComposedElement::GetCloseEffect() const {
+  auto render = GetRenderPercentageDataPanel();
+  if (render) {
+    return ConvertBoolToString(render->GetCloseEffect());
+  }
+  return "";
 }
 
-std::string DataPanelComposedElement::GetDataPanelType() const
-{
-    auto render = GetRenderPercentageDataPanel();
-    if (render) {
-        auto panelType = render->GetDataPanelType();
-        if (panelType == ChartType::LINE) {
-            return "DataPanelType.Line";
-        }
+std::string DataPanelComposedElement::GetDataPanelType() const {
+  auto render = GetRenderPercentageDataPanel();
+  if (render) {
+    auto panelType = render->GetDataPanelType();
+    if (panelType == ChartType::LINE) {
+      return "DataPanelType.Line";
     }
-    return "DataPanelType.Circle";
+  }
+  return "DataPanelType.Circle";
 }
 
-RefPtr<RenderPercentageDataPanel> DataPanelComposedElement::GetRenderPercentageDataPanel() const
-{
-    auto node = GetInspectorNode(DataPanelElement::TypeId());
-    if (node) {
-        return AceType::DynamicCast<RenderPercentageDataPanel>(node);
-    }
-    return nullptr;
+RefPtr<RenderPercentageDataPanel>
+DataPanelComposedElement::GetRenderPercentageDataPanel() const {
+  auto node = GetInspectorNode(DataPanelElement::TypeId());
+  if (node) {
+    return AceType::DynamicCast<RenderPercentageDataPanel>(node);
+  }
+  return nullptr;
 }
 
 } // namespace OHOS::Ace::V2

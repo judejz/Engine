@@ -20,40 +20,43 @@
 namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {
-std::shared_ptr<StageApplicationInfoAdapter> StageApplicationInfoAdapter::instance_ = nullptr;
+std::shared_ptr<StageApplicationInfoAdapter>
+    StageApplicationInfoAdapter::instance_ = nullptr;
 std::mutex StageApplicationInfoAdapter::mutex_;
 
 StageApplicationInfoAdapter::StageApplicationInfoAdapter() {}
 
 StageApplicationInfoAdapter::~StageApplicationInfoAdapter() {}
 
-std::shared_ptr<StageApplicationInfoAdapter> StageApplicationInfoAdapter::GetInstance()
-{
+std::shared_ptr<StageApplicationInfoAdapter>
+StageApplicationInfoAdapter::GetInstance() {
+  if (instance_ == nullptr) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (instance_ == nullptr) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (instance_ == nullptr) {
-            instance_ = std::make_shared<StageApplicationInfoAdapter>();
-        }
+      instance_ = std::make_shared<StageApplicationInfoAdapter>();
     }
+  }
 
-    return instance_;
+  return instance_;
 }
 
-void StageApplicationInfoAdapter::SetLocale(
-    const std::string& language, const std::string& country, const std::string& script)
-{
-    LOGI("SetLocale, language: %{public}s, country: %{public}s, script: %{public}s", language.c_str(), country.c_str(),
-        script.c_str());
-    language_ = language;
-    country_ = country;
-    script_ = script;
+void StageApplicationInfoAdapter::SetLocale(const std::string &language,
+                                            const std::string &country,
+                                            const std::string &script) {
+  LOGI("SetLocale, language: %{public}s, country: %{public}s, script: "
+       "%{public}s",
+       language.c_str(), country.c_str(), script.c_str());
+  language_ = language;
+  country_ = country;
+  script_ = script;
 }
 
-void StageApplicationInfoAdapter::GetLocale(std::string& language, std::string& country, std::string& script)
-{
-    language = language_;
-    country = country_;
-    script = script_;
+void StageApplicationInfoAdapter::GetLocale(std::string &language,
+                                            std::string &country,
+                                            std::string &script) {
+  language = language_;
+  country = country_;
+  script = script_;
 }
 } // namespace Platform
 } // namespace AbilityRuntime

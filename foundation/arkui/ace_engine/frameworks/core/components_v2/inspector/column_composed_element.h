@@ -25,25 +25,25 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT ColumnComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(ColumnComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(ColumnComposedElement, InspectorComposedElement)
 
 public:
-    explicit ColumnComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~ColumnComposedElement() override = default;
+  explicit ColumnComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~ColumnComposedElement() override = default;
 
-    void Dump() override;
+  void Dump() override;
 
-    std::string GetAlignContent() const;
-    std::string GetSpace() const;
-    std::string GetHorizontalAlign() const;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetJustifyContent() const;
-    std::string ConvertFlexAlignToString(FlexAlign flexAlign) const;
-    RefPtr<RenderFlex> GetRenderColumn() const;
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<FlexElement>(ColumnElement::TypeId());
-    }
+  std::string GetAlignContent() const;
+  std::string GetSpace() const;
+  std::string GetHorizontalAlign() const;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetJustifyContent() const;
+  std::string ConvertFlexAlignToString(FlexAlign flexAlign) const;
+  RefPtr<RenderFlex> GetRenderColumn() const;
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<FlexElement>(ColumnElement::TypeId());
+  }
 };
 
 } // namespace OHOS::Ace::V2

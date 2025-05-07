@@ -18,7 +18,4 @@
 using namespace OHOS;
 using namespace OHOS::Rosen;
 
-int main()
-{
-    return 0;
-}
+int main() { return 0; }

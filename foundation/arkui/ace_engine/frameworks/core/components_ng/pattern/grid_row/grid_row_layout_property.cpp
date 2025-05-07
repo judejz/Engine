@@ -20,45 +20,47 @@
 
 namespace OHOS::Ace::NG {
 using OHOS::Ace::V2::GridContainerUtils;
-void GridRowLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
-{
-    LayoutProperty::ToJsonValue(json, filter);
-    /* no fixed attr below, just return */
-    if (filter.IsFastFilter()) {
-        return;
-    }
-    auto sizeType = GetSizeTypeValue(V2::GridSizeType::UNDEFINED);
-    std::string str;
+void GridRowLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue> &json,
+                                        const InspectorFilter &filter) const {
+  LayoutProperty::ToJsonValue(json, filter);
+  /* no fixed attr below, just return */
+  if (filter.IsFastFilter()) {
+    return;
+  }
+  auto sizeType = GetSizeTypeValue(V2::GridSizeType::UNDEFINED);
+  std::string str;
 
-    auto gutter = GridContainerUtils::ProcessGutter(sizeType, GetGutterValue());
-    str.assign("<");
-    str.append(std::to_string(gutter.first.ConvertToPx()));
+  auto gutter = GridContainerUtils::ProcessGutter(sizeType, GetGutterValue());
+  str.assign("<");
+  str.append(std::to_string(gutter.first.ConvertToPx()));
+  str.append(", ");
+  str.append(std::to_string(gutter.second.ConvertToPx()));
+  json->PutExtAttr("gutter", str.c_str(), filter);
+
+  auto columns = GridContainerUtils::ProcessColumn(sizeType, GetColumnsValue());
+  json->PutExtAttr("columns", std::to_string(columns).c_str(), filter);
+
+  auto breakPoints = GetBreakPointsValue();
+  str.assign("[");
+  for (auto &breakpoint : breakPoints.breakpoints) {
+    str.append(breakpoint);
     str.append(", ");
-    str.append(std::to_string(gutter.second.ConvertToPx()));
-    json->PutExtAttr("gutter", str.c_str(), filter);
+  }
+  str = (breakPoints.breakpoints.size() > 1)
+            ? str.substr(0, str.size() - 1).append("]")
+            : str.append("]");
+  json->PutExtAttr("breakpoints", std::to_string(columns).c_str(), filter);
 
-    auto columns = GridContainerUtils::ProcessColumn(sizeType, GetColumnsValue());
-    json->PutExtAttr("columns", std::to_string(columns).c_str(), filter);
-
-    auto breakPoints = GetBreakPointsValue();
-    str.assign("[");
-    for (auto& breakpoint : breakPoints.breakpoints) {
-        str.append(breakpoint);
-        str.append(", ");
-    }
-    str = (breakPoints.breakpoints.size() > 1) ? str.substr(0, str.size() - 1).append("]") : str.append("]");
-    json->PutExtAttr("breakpoints", std::to_string(columns).c_str(), filter);
-
-    auto direction = GetDirection();
-    if (!direction) {
-        str.assign("Row");
-    } else if (direction == V2::GridRowDirection::Row) {
-        str.assign("Row");
-    } else if (direction == V2::GridRowDirection::RowReverse) {
-        str.assign("RowReverse");
-    } else {
-        str.assign("Unknown");
-    }
-    json->PutExtAttr("direction", std::to_string(columns).c_str(), filter);
+  auto direction = GetDirection();
+  if (!direction) {
+    str.assign("Row");
+  } else if (direction == V2::GridRowDirection::Row) {
+    str.assign("Row");
+  } else if (direction == V2::GridRowDirection::RowReverse) {
+    str.assign("RowReverse");
+  } else {
+    str.assign("Unknown");
+  }
+  json->PutExtAttr("direction", std::to_string(columns).c_str(), filter);
 }
 } // namespace OHOS::Ace::NG

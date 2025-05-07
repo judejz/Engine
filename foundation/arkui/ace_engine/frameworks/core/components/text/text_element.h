@@ -21,17 +21,16 @@
 namespace OHOS::Ace {
 
 class TextElement : public ComponentGroupElement {
-    DECLARE_ACE_TYPE(TextElement, ComponentGroupElement);
+  DECLARE_ACE_TYPE(TextElement, ComponentGroupElement);
 
 protected:
-    RefPtr<RenderNode> GetCachedRenderNode() override
-    {
-        auto context = GetContext().Upgrade();
-        if (context) {
-            return context->GetRenderFactory()->GetRenderTextFactory()->Get();
-        }
-        return nullptr;
+  RefPtr<RenderNode> GetCachedRenderNode() override {
+    auto context = GetContext().Upgrade();
+    if (context) {
+      return context->GetRenderFactory()->GetRenderTextFactory()->Get();
     }
+    return nullptr;
+  }
 };
 
 } // namespace OHOS::Ace

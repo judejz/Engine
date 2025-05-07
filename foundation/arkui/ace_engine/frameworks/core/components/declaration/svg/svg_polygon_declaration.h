@@ -21,36 +21,38 @@
 namespace OHOS::Ace {
 
 struct SvgPolygonAttribute : SvgBaseAttribute {
-    std::string points;
+  std::string points;
 };
 
 class SvgPolygonDeclaration : public SvgBaseDeclaration {
-    DECLARE_ACE_TYPE(SvgPolygonDeclaration, SvgBaseDeclaration);
+  DECLARE_ACE_TYPE(SvgPolygonDeclaration, SvgBaseDeclaration);
 
 public:
-    SvgPolygonDeclaration() = default;
-    ~SvgPolygonDeclaration() override = default;
-    void InitializeStyle() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
+  SvgPolygonDeclaration() = default;
+  ~SvgPolygonDeclaration() override = default;
+  void InitializeStyle() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
 
-    void SetPoints(const std::string& points)
-    {
-        auto& attribute = MaybeResetAttribute<SvgPolygonAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.points = points;
-    }
+  void SetPoints(const std::string &points) {
+    auto &attribute = MaybeResetAttribute<SvgPolygonAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.points = points;
+  }
 
-    const std::string& GetPoints() const
-    {
-        auto& attribute = static_cast<SvgPolygonAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.points;
-    }
+  const std::string &GetPoints() const {
+    auto &attribute = static_cast<SvgPolygonAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.points;
+  }
 
 protected:
-    void InitSpecialized() override;
+  void InitSpecialized() override;
 
 private:
-    bool SetSpecializedValue(const std::pair<std::string, std::string>& attr);
+  bool SetSpecializedValue(const std::pair<std::string, std::string> &attr);
 };
 
 } // namespace OHOS::Ace

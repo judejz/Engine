@@ -24,26 +24,29 @@ namespace OHOS::Ace::Platform {
 
 class AceApplicationInfoImpl : public AceApplicationInfo {
 public:
-    static AceApplicationInfoImpl& GetInstance();
+  static AceApplicationInfoImpl &GetInstance();
 
-    void SetLocale(const std::string& language, const std::string& countryOrRegion, const std::string& script,
-        const std::string& keywordsAndValues) override;
-    void ChangeLocale(const std::string& language, const std::string& countryOrRegion) override;
+  void SetLocale(const std::string &language,
+                 const std::string &countryOrRegion, const std::string &script,
+                 const std::string &keywordsAndValues) override;
+  void ChangeLocale(const std::string &language,
+                    const std::string &countryOrRegion) override;
 
-    bool GetBundleInfo(const std::string& packageName, AceBundleInfo& bundleInfo) override;
-    double GetLifeTime() const override;
+  bool GetBundleInfo(const std::string &packageName,
+                     AceBundleInfo &bundleInfo) override;
+  double GetLifeTime() const override;
 
-    void SetResourceManager(std::shared_ptr<Global::Resource::ResourceManager>& resourceManager)
-    {
-        resourceManager_ = resourceManager;
-    }
+  void SetResourceManager(
+      std::shared_ptr<Global::Resource::ResourceManager> &resourceManager) {
+    resourceManager_ = resourceManager;
+  }
 
-    void SetDebug(bool isDebugVersion, bool needDebugBreakpoint) override;
+  void SetDebug(bool isDebugVersion, bool needDebugBreakpoint) override;
 
-    std::string GetJsEngineParam(const std::string& key) const override;
+  std::string GetJsEngineParam(const std::string &key) const override;
 
 private:
-    std::shared_ptr<Global::Resource::ResourceManager> resourceManager_;
+  std::shared_ptr<Global::Resource::ResourceManager> resourceManager_;
 };
 
 } // namespace OHOS::Ace::Platform

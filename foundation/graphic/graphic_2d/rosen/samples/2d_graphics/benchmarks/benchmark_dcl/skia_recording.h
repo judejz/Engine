@@ -19,10 +19,10 @@
 #include <string>
 
 #include "include/core/SkCanvas.h"
-#include "include/core/SkStream.h"
 #include "include/core/SkDocument.h"
 #include "include/core/SkPictureRecorder.h"
 #include "include/core/SkSerialProcs.h"
+#include "include/core/SkStream.h"
 #include "include/utils/SkNWayCanvas.h"
 #include "src/utils/SkMultiPictureDocument.h"
 #include "tools/SkSharingProc.h"
@@ -31,34 +31,35 @@ namespace OHOS {
 namespace Rosen {
 class SkiaRecording {
 public:
-    enum class SkiaCaptureMode {
-        SINGLE_FRAME,
-        MULTI_FRAME,
-        NONE,
-    };
-    bool GetCaptureEnabled() const;
-    void InitConfigsFromParam();
-    bool SetupMultiFrame();
-    SkCanvas*  BeginCapture(SkCanvas* canvas, int width, int height);
-    void EndCapture();
-    static void SavePicture(const sk_sp<SkData>& data, const std::string& filename);
+  enum class SkiaCaptureMode {
+    SINGLE_FRAME,
+    MULTI_FRAME,
+    NONE,
+  };
+  bool GetCaptureEnabled() const;
+  void InitConfigsFromParam();
+  bool SetupMultiFrame();
+  SkCanvas *BeginCapture(SkCanvas *canvas, int width, int height);
+  void EndCapture();
+  static void SavePicture(const sk_sp<SkData> &data,
+                          const std::string &filename);
 
 private:
-    bool captureEnabled_ = false;
-    int captureFrameNum_ = 0;
-    std::string captureFileName_ = "";
-    SkiaCaptureMode captureMode_ = SkiaCaptureMode::NONE;
+  bool captureEnabled_ = false;
+  int captureFrameNum_ = 0;
+  std::string captureFileName_ = "";
+  SkiaCaptureMode captureMode_ = SkiaCaptureMode::NONE;
 
-    // Should be decleared before other serializing member
-    std::unique_ptr<SkSharingSerialContext> serialContext_;
-    std::unique_ptr<SkFILEWStream> openMultiPicStream_;
-    sk_sp<SkDocument> multiPic_;
-    SkCanvas* pictureCanvas_ = nullptr;
+  // Should be decleared before other serializing member
+  std::unique_ptr<SkSharingSerialContext> serialContext_;
+  std::unique_ptr<SkFILEWStream> openMultiPicStream_;
+  sk_sp<SkDocument> multiPic_;
+  SkCanvas *pictureCanvas_ = nullptr;
 
-    std::unique_ptr<SkPictureRecorder> recorder_;
-    std::unique_ptr<SkNWayCanvas> nwayCanvas_;
+  std::unique_ptr<SkPictureRecorder> recorder_;
+  std::unique_ptr<SkNWayCanvas> nwayCanvas_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

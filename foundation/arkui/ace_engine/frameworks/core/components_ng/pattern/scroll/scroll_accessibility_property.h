@@ -21,20 +21,21 @@
 
 namespace OHOS::Ace::NG {
 class ScrollAccessibilityProperty : public ScrollableAccessibilityProperty {
-    DECLARE_ACE_TYPE(ScrollAccessibilityProperty, ScrollableAccessibilityProperty);
+  DECLARE_ACE_TYPE(ScrollAccessibilityProperty,
+                   ScrollableAccessibilityProperty);
 
 public:
-    ScrollAccessibilityProperty() = default;
+  ScrollAccessibilityProperty() = default;
 
-    ~ScrollAccessibilityProperty() override = default;
+  ~ScrollAccessibilityProperty() override = default;
 
-    bool IsScrollable() const override;
+  bool IsScrollable() const override;
 
 protected:
-    void SetSpecificSupportAction() override;
+  void SetSpecificSupportAction() override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(ScrollAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(ScrollAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

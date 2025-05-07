@@ -12,9 +12,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+#include "js_text_init.h"
 #include "utils/log.h"
 #include <native_engine/native_engine.h>
-#include "js_text_init.h"
 
 static napi_module g_textModule = {
     .nm_filename = "libtext_napi.so/text.js",
@@ -22,7 +22,6 @@ static napi_module g_textModule = {
     .nm_modname = "graphics.text",
 };
 
-extern "C" __attribute__((constructor)) void NAPI_text_AutoRegister()
-{
-    napi_module_register(&g_textModule);
+extern "C" __attribute__((constructor)) void NAPI_text_AutoRegister() {
+  napi_module_register(&g_textModule);
 }

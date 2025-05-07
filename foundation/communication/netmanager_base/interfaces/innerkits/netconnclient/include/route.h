@@ -16,8 +16,8 @@
 #ifndef ROUTE_H
 #define ROUTE_H
 
-#include <iosfwd>
 #include <cstdint>
+#include <iosfwd>
 #include <string>
 
 #include "parcel.h"
@@ -27,29 +27,25 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-enum {
-    RTN_UNICAST = 1,
-    RTN_UNREACHABLE = 7,
-    RTN_THROW = 9
-};
+enum { RTN_UNICAST = 1, RTN_UNREACHABLE = 7, RTN_THROW = 9 };
 
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 struct NET_SYMBOL_VISIBLE Route final : public Parcelable {
-    std::string iface_;
-    INetAddr destination_;
-    INetAddr gateway_;
-    int32_t rtnType_ = RTN_UNICAST;
-    int32_t mtu_ = 0;
-    bool isHost_ = false;
-    bool hasGateway_ = true;
-    bool isDefaultRoute_ = false;
+  std::string iface_;
+  INetAddr destination_;
+  INetAddr gateway_;
+  int32_t rtnType_ = RTN_UNICAST;
+  int32_t mtu_ = 0;
+  bool isHost_ = false;
+  bool hasGateway_ = true;
+  bool isDefaultRoute_ = false;
 
-    bool operator==(const Route &obj) const;
+  bool operator==(const Route &obj) const;
 
-    bool Marshalling(Parcel &parcel) const override;
-    static sptr<Route> Unmarshalling(Parcel &parcel);
-    static bool Marshalling(Parcel &parcel, const sptr<Route> &object);
-    std::string ToString(const std::string &tab) const;
+  bool Marshalling(Parcel &parcel) const override;
+  static sptr<Route> Unmarshalling(Parcel &parcel);
+  static bool Marshalling(Parcel &parcel, const sptr<Route> &object);
+  std::string ToString(const std::string &tab) const;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

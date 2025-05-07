@@ -15,11 +15,11 @@
 
 #include "render/rs_colorspace_convert.h"
 
-#include "gtest/gtest.h"
 #include "effect/image_filter.h"
 #include "luminance/rs_luminance_control.h"
 #include "metadata_helper.h"
 #include "platform/common/rs_log.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -28,10 +28,10 @@ namespace OHOS::Rosen {
 
 class RSColorspaceConvertTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSColorspaceConvertTest::SetUpTestCase() {}
@@ -45,16 +45,15 @@ void RSColorspaceConvertTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require: issueI9NLRF
  */
-HWTEST_F(RSColorspaceConvertTest, ColorSpaceConvertor001, TestSize.Level1)
-{
-    Drawing::Paint paint;
-    GraphicColorGamut targetColorSpace = GRAPHIC_COLOR_GAMUT_DISPLAY_P3;
-    ScreenId screenId = 0;
-    uint32_t dynamicRangeMode = 1;
+HWTEST_F(RSColorspaceConvertTest, ColorSpaceConvertor001, TestSize.Level1) {
+  Drawing::Paint paint;
+  GraphicColorGamut targetColorSpace = GRAPHIC_COLOR_GAMUT_DISPLAY_P3;
+  ScreenId screenId = 0;
+  uint32_t dynamicRangeMode = 1;
 
-    bool ret = RSColorSpaceConvert::Instance().ColorSpaceConvertor(nullptr, nullptr, paint, targetColorSpace,
-        screenId, dynamicRangeMode);
-    ASSERT_TRUE(ret == false);
+  bool ret = RSColorSpaceConvert::Instance().ColorSpaceConvertor(
+      nullptr, nullptr, paint, targetColorSpace, screenId, dynamicRangeMode);
+  ASSERT_TRUE(ret == false);
 }
 
 /**
@@ -63,25 +62,26 @@ HWTEST_F(RSColorspaceConvertTest, ColorSpaceConvertor001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9NLRF
  */
-HWTEST_F(RSColorspaceConvertTest, ColorSpaceConvertor002, TestSize.Level1)
-{
-    Drawing::Paint paint;
-    GraphicColorGamut targetColorSpace = GRAPHIC_COLOR_GAMUT_DISPLAY_P3;
-    ScreenId screenId = 0;
-    uint32_t dynamicRangeMode = 1;
+HWTEST_F(RSColorspaceConvertTest, ColorSpaceConvertor002, TestSize.Level1) {
+  Drawing::Paint paint;
+  GraphicColorGamut targetColorSpace = GRAPHIC_COLOR_GAMUT_DISPLAY_P3;
+  ScreenId screenId = 0;
+  uint32_t dynamicRangeMode = 1;
 
-    Drawing::SamplingOptions sampling;
-    Drawing::Matrix matrix;  //Identity Matrix
-    std::shared_ptr<Drawing::Image> img = std::make_shared<Drawing::Image>();
-    ASSERT_TRUE(img != nullptr);
+  Drawing::SamplingOptions sampling;
+  Drawing::Matrix matrix; // Identity Matrix
+  std::shared_ptr<Drawing::Image> img = std::make_shared<Drawing::Image>();
+  ASSERT_TRUE(img != nullptr);
 
-    auto imageShader = Drawing::ShaderEffect::CreateImageShader(
-        *img, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, sampling, matrix);
-    ASSERT_TRUE(imageShader != nullptr);
+  auto imageShader = Drawing::ShaderEffect::CreateImageShader(
+      *img, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, sampling,
+      matrix);
+  ASSERT_TRUE(imageShader != nullptr);
 
-    bool ret = RSColorSpaceConvert::Instance().ColorSpaceConvertor(imageShader, nullptr, paint, targetColorSpace,
-        screenId, dynamicRangeMode);
-    ASSERT_TRUE(ret == false);
+  bool ret = RSColorSpaceConvert::Instance().ColorSpaceConvertor(
+      imageShader, nullptr, paint, targetColorSpace, screenId,
+      dynamicRangeMode);
+  ASSERT_TRUE(ret == false);
 }
 
 /**
@@ -90,27 +90,28 @@ HWTEST_F(RSColorspaceConvertTest, ColorSpaceConvertor002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9NLRF
  */
-HWTEST_F(RSColorspaceConvertTest, ColorSpaceConvertor003, TestSize.Level1)
-{
-    Drawing::Paint paint;
-    GraphicColorGamut targetColorSpace = GRAPHIC_COLOR_GAMUT_DISPLAY_P3;
-    ScreenId screenId = 0;
-    uint32_t dynamicRangeMode = 1;
+HWTEST_F(RSColorspaceConvertTest, ColorSpaceConvertor003, TestSize.Level1) {
+  Drawing::Paint paint;
+  GraphicColorGamut targetColorSpace = GRAPHIC_COLOR_GAMUT_DISPLAY_P3;
+  ScreenId screenId = 0;
+  uint32_t dynamicRangeMode = 1;
 
-    Drawing::SamplingOptions sampling;
-    Drawing::Matrix matrix;  //Identity Matrix
-    std::shared_ptr<Drawing::Image> img = std::make_shared<Drawing::Image>();
-    ASSERT_TRUE(img != nullptr);
+  Drawing::SamplingOptions sampling;
+  Drawing::Matrix matrix; // Identity Matrix
+  std::shared_ptr<Drawing::Image> img = std::make_shared<Drawing::Image>();
+  ASSERT_TRUE(img != nullptr);
 
-    sptr<SurfaceBuffer> surfaceBuffer = SurfaceBuffer::Create().GetRefPtr();
-    ASSERT_TRUE(surfaceBuffer != nullptr);
-    auto imageShader = Drawing::ShaderEffect::CreateImageShader(
-        *img, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, sampling, matrix);
-    ASSERT_TRUE(imageShader != nullptr);
+  sptr<SurfaceBuffer> surfaceBuffer = SurfaceBuffer::Create().GetRefPtr();
+  ASSERT_TRUE(surfaceBuffer != nullptr);
+  auto imageShader = Drawing::ShaderEffect::CreateImageShader(
+      *img, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, sampling,
+      matrix);
+  ASSERT_TRUE(imageShader != nullptr);
 
-    bool ret = RSColorSpaceConvert::Instance().ColorSpaceConvertor(imageShader, surfaceBuffer, paint,
-        targetColorSpace, screenId, dynamicRangeMode);
-    ASSERT_TRUE(ret == false);
+  bool ret = RSColorSpaceConvert::Instance().ColorSpaceConvertor(
+      imageShader, surfaceBuffer, paint, targetColorSpace, screenId,
+      dynamicRangeMode);
+  ASSERT_TRUE(ret == false);
 }
 
 /**
@@ -119,19 +120,21 @@ HWTEST_F(RSColorspaceConvertTest, ColorSpaceConvertor003, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9NLRF
  */
-HWTEST_F(RSColorspaceConvertTest, SetColorSpaceConverterDisplayParameter001, TestSize.Level1)
-{
-    GraphicColorGamut targetColorSpace = GRAPHIC_COLOR_GAMUT_DISPLAY_P3;
-    ScreenId screenId = 0;
-    uint32_t dynamicRangeMode = 1;
+HWTEST_F(RSColorspaceConvertTest, SetColorSpaceConverterDisplayParameter001,
+         TestSize.Level1) {
+  GraphicColorGamut targetColorSpace = GRAPHIC_COLOR_GAMUT_DISPLAY_P3;
+  ScreenId screenId = 0;
+  uint32_t dynamicRangeMode = 1;
 
-    sptr<SurfaceBuffer> surfaceBuffer = SurfaceBuffer::Create().GetRefPtr();
-    ASSERT_TRUE(surfaceBuffer != nullptr);
-    VPEParameter parameter;
+  sptr<SurfaceBuffer> surfaceBuffer = SurfaceBuffer::Create().GetRefPtr();
+  ASSERT_TRUE(surfaceBuffer != nullptr);
+  VPEParameter parameter;
 
-    bool ret = RSColorSpaceConvert::Instance().SetColorSpaceConverterDisplayParameter(surfaceBuffer, parameter,
-        targetColorSpace, screenId, dynamicRangeMode);
-    ASSERT_TRUE(ret == false);
+  bool ret =
+      RSColorSpaceConvert::Instance().SetColorSpaceConverterDisplayParameter(
+          surfaceBuffer, parameter, targetColorSpace, screenId,
+          dynamicRangeMode);
+  ASSERT_TRUE(ret == false);
 }
 
 /**
@@ -140,18 +143,19 @@ HWTEST_F(RSColorspaceConvertTest, SetColorSpaceConverterDisplayParameter001, Tes
  * @tc.type:FUNC
  * @tc.require: issueI9NLRF
  */
-HWTEST_F(RSColorspaceConvertTest, SetColorSpaceConverterDisplayParameter002, TestSize.Level1)
-{
-    GraphicColorGamut targetColorSpace = GRAPHIC_COLOR_GAMUT_DISPLAY_P3;
-    ScreenId screenId = 0;
-    uint32_t dynamicRangeMode = 1;
+HWTEST_F(RSColorspaceConvertTest, SetColorSpaceConverterDisplayParameter002,
+         TestSize.Level1) {
+  GraphicColorGamut targetColorSpace = GRAPHIC_COLOR_GAMUT_DISPLAY_P3;
+  ScreenId screenId = 0;
+  uint32_t dynamicRangeMode = 1;
 
-    sptr<SurfaceBuffer> surfaceBuffer;
-    VPEParameter parameter;
+  sptr<SurfaceBuffer> surfaceBuffer;
+  VPEParameter parameter;
 
-    bool ret = RSColorSpaceConvert::Instance().SetColorSpaceConverterDisplayParameter(nullptr, parameter,
-        targetColorSpace, screenId, dynamicRangeMode);
-    ASSERT_TRUE(ret == false);
+  bool ret =
+      RSColorSpaceConvert::Instance().SetColorSpaceConverterDisplayParameter(
+          nullptr, parameter, targetColorSpace, screenId, dynamicRangeMode);
+  ASSERT_TRUE(ret == false);
 }
 
 } // namespace OHOS::Rosen

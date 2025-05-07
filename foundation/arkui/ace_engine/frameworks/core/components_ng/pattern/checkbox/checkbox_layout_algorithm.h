@@ -24,30 +24,31 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT CheckBoxLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(CheckBoxLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(CheckBoxLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    CheckBoxLayoutAlgorithm() = default;
+  CheckBoxLayoutAlgorithm() = default;
 
-    ~CheckBoxLayoutAlgorithm() override = default;
+  ~CheckBoxLayoutAlgorithm() override = default;
 
-    void OnReset() override {}
+  void OnReset() override {}
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
 private:
-    float defaultWidth_ = 0.0f;
-    float defaultHeight_ = 0.0f;
-    float horizontalPadding_ = 0.0f;
-    float verticalPadding_ = 0.0f;
-    void InitializeParam();
+  float defaultWidth_ = 0.0f;
+  float defaultHeight_ = 0.0f;
+  float horizontalPadding_ = 0.0f;
+  float verticalPadding_ = 0.0f;
+  void InitializeParam();
 
-    ACE_DISALLOW_COPY_AND_MOVE(CheckBoxLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(CheckBoxLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

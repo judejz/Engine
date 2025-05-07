@@ -34,45 +34,51 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetPolicyCallbackObserver : public NetPolicyCallbackStub {
 public:
-    int32_t NetUidPolicyChange(uint32_t uid, uint32_t policy) override;
-    int32_t NetUidRuleChange(uint32_t uid, uint32_t rule) override;
-    int32_t NetQuotaPolicyChange(const std::vector<NetQuotaPolicy> &quotaPolicies) override;
-    int32_t NetMeteredIfacesChange(std::vector<std::string> &ifaces) override;
-    int32_t NetBackgroundPolicyChange(bool isBackgroundPolicyAllow) override;
+  int32_t NetUidPolicyChange(uint32_t uid, uint32_t policy) override;
+  int32_t NetUidRuleChange(uint32_t uid, uint32_t rule) override;
+  int32_t NetQuotaPolicyChange(
+      const std::vector<NetQuotaPolicy> &quotaPolicies) override;
+  int32_t NetMeteredIfacesChange(std::vector<std::string> &ifaces) override;
+  int32_t NetBackgroundPolicyChange(bool isBackgroundPolicyAllow) override;
 
 private:
-    template <napi_value (*MakeJsValue)(napi_env, void *)> static void CallbackTemplate(uv_work_t *work, int status)
-    {
-        (void)status;
-        if (work == nullptr) {
-            return;
-        }
-        auto workWrapper = static_cast<UvWorkWrapper *>(work->data);
-        if (workWrapper == nullptr) {
-            delete work;
-            return;
-        }
-        napi_env env = workWrapper->env;
-        auto closeScope = [env](napi_handle_scope scope) { NapiUtils::CloseScope(env, scope); };
-        std::unique_ptr<napi_handle_scope__, decltype(closeScope)> scope(NapiUtils::OpenScope(env), closeScope);
-        napi_value obj = MakeJsValue(env, workWrapper->data);
-        std::pair<napi_value, napi_value> arg = {NapiUtils::GetUndefined(workWrapper->env), obj};
-        workWrapper->manager->Emit(workWrapper->type, arg);
-        delete workWrapper;
-        delete work;
+  template <napi_value (*MakeJsValue)(napi_env, void *)>
+  static void CallbackTemplate(uv_work_t *work, int status) {
+    (void)status;
+    if (work == nullptr) {
+      return;
     }
+    auto workWrapper = static_cast<UvWorkWrapper *>(work->data);
+    if (workWrapper == nullptr) {
+      delete work;
+      return;
+    }
+    napi_env env = workWrapper->env;
+    auto closeScope = [env](napi_handle_scope scope) {
+      NapiUtils::CloseScope(env, scope);
+    };
+    std::unique_ptr<napi_handle_scope__, decltype(closeScope)> scope(
+        NapiUtils::OpenScope(env), closeScope);
+    napi_value obj = MakeJsValue(env, workWrapper->data);
+    std::pair<napi_value, napi_value> arg = {
+        NapiUtils::GetUndefined(workWrapper->env), obj};
+    workWrapper->manager->Emit(workWrapper->type, arg);
+    delete workWrapper;
+    delete work;
+  }
 
-    static napi_value CreateNetQuotaPolicy(napi_env env, NetQuotaPolicy *data);
-    static napi_value CreateNetUidPolicyChangeParam(napi_env env, void *data);
-    static napi_value CreateNetUidRuleChangeParam(napi_env env, void *data);
-    static napi_value CreateNetQuotaPolicyChangeParam(napi_env env, void *data);
-    static napi_value CreateMeteredIfacesChangeParam(napi_env env, void *data);
-    static napi_value CreateNetBackgroundPolicyChangeParam(napi_env env, void *data);
-    static void NetUidPolicyChangeCallback(uv_work_t *work, int status);
-    static void NetUidRuleChangeCallback(uv_work_t *work, int status);
-    static void NetQuotaPolicyChangeCallback(uv_work_t *work, int status);
-    static void NetMeteredIfacesChangeCallback(uv_work_t *work, int status);
-    static void NetBackgroundPolicyChangeCallback(uv_work_t *work, int status);
+  static napi_value CreateNetQuotaPolicy(napi_env env, NetQuotaPolicy *data);
+  static napi_value CreateNetUidPolicyChangeParam(napi_env env, void *data);
+  static napi_value CreateNetUidRuleChangeParam(napi_env env, void *data);
+  static napi_value CreateNetQuotaPolicyChangeParam(napi_env env, void *data);
+  static napi_value CreateMeteredIfacesChangeParam(napi_env env, void *data);
+  static napi_value CreateNetBackgroundPolicyChangeParam(napi_env env,
+                                                         void *data);
+  static void NetUidPolicyChangeCallback(uv_work_t *work, int status);
+  static void NetUidRuleChangeCallback(uv_work_t *work, int status);
+  static void NetQuotaPolicyChangeCallback(uv_work_t *work, int status);
+  static void NetMeteredIfacesChangeCallback(uv_work_t *work, int status);
+  static void NetBackgroundPolicyChangeCallback(uv_work_t *work, int status);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

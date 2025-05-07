@@ -37,44 +37,47 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT CounterComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(CounterComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(CounterComponent, ComponentGroup);
 
 public:
-    explicit CounterComponent(const std::list<RefPtr<Component>>& children) : ComponentGroup(children) {}
+  explicit CounterComponent(const std::list<RefPtr<Component>> &children)
+      : ComponentGroup(children) {}
 
-    ~CounterComponent() override = default;
+  ~CounterComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 
-    RefPtr<Component> BuildChild(const RefPtr<ThemeManager>& themeManager);
+  RefPtr<Component> BuildChild(const RefPtr<ThemeManager> &themeManager);
 
-    RefPtr<DividerComponent> BuildDivider();
+  RefPtr<DividerComponent> BuildDivider();
 
-    void BuildControl(const RefPtr<CounterTheme>& counterTheme, const RefPtr<RowComponent>& row,
-        RefPtr<ButtonComponent>& button, std::string content, bool isLeft);
+  void BuildControl(const RefPtr<CounterTheme> &counterTheme,
+                    const RefPtr<RowComponent> &row,
+                    RefPtr<ButtonComponent> &button, std::string content,
+                    bool isLeft);
 
-    void BuildContent(
-        const RefPtr<CounterTheme>& counterTheme, const RefPtr<RowComponent>& row, RefPtr<BoxComponent>& box);
+  void BuildContent(const RefPtr<CounterTheme> &counterTheme,
+                    const RefPtr<RowComponent> &row, RefPtr<BoxComponent> &box);
 
-    ACE_DEFINE_COMPONENT_PROP(ControlRadius, Dimension, 4.0_vp);
-    ACE_DEFINE_COMPONENT_PROP(ControlWidth, Dimension, 32.0_vp);
-    ACE_DEFINE_COMPONENT_PROP(Width, Dimension, 100.0_vp);
-    ACE_DEFINE_COMPONENT_PROP(Height, Dimension, 32.0_vp);
-    ACE_DEFINE_COMPONENT_PROP(State, bool, true);
-    ACE_DEFINE_COMPONENT_PROP(BackgroundColor, Color, Color::WHITE);
+  ACE_DEFINE_COMPONENT_PROP(ControlRadius, Dimension, 4.0_vp);
+  ACE_DEFINE_COMPONENT_PROP(ControlWidth, Dimension, 32.0_vp);
+  ACE_DEFINE_COMPONENT_PROP(Width, Dimension, 100.0_vp);
+  ACE_DEFINE_COMPONENT_PROP(Height, Dimension, 32.0_vp);
+  ACE_DEFINE_COMPONENT_PROP(State, bool, true);
+  ACE_DEFINE_COMPONENT_PROP(BackgroundColor, Color, Color::WHITE);
 
-    ACE_DEFINE_COMPONENT_EVENT(OnInc, void());
-    ACE_DEFINE_COMPONENT_EVENT(OnDec, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnInc, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnDec, void());
 
 private:
-    RefPtr<ButtonComponent> increButtonComponent_;
-    RefPtr<ButtonComponent> decreButtonComponent_;
-    RefPtr<TextComponent> textComponent_;
-    RefPtr<DisplayComponent> displayComponent_;
-    RefPtr<CounterTheme> counterTheme_;
-    ACE_DISALLOW_COPY_AND_MOVE(CounterComponent);
+  RefPtr<ButtonComponent> increButtonComponent_;
+  RefPtr<ButtonComponent> decreButtonComponent_;
+  RefPtr<TextComponent> textComponent_;
+  RefPtr<DisplayComponent> displayComponent_;
+  RefPtr<CounterTheme> counterTheme_;
+  ACE_DISALLOW_COPY_AND_MOVE(CounterComponent);
 };
 
 } // namespace OHOS::Ace

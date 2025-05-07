@@ -26,23 +26,20 @@ namespace Rosen {
 namespace Drawing {
 class SkiaBlender : public BlenderImpl {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
 
-    SkiaBlender() noexcept;
-    ~SkiaBlender() override {};
+  SkiaBlender() noexcept;
+  ~SkiaBlender() override{};
 
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
-    }
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
 
-    sk_sp<SkBlender> GetBlender() const;
-    void SetSkBlender(const sk_sp<SkBlender>& skBlender);
+  sk_sp<SkBlender> GetBlender() const;
+  void SetSkBlender(const sk_sp<SkBlender> &skBlender);
 
-    static std::shared_ptr<Blender> CreateWithBlendMode(BlendMode mode);
+  static std::shared_ptr<Blender> CreateWithBlendMode(BlendMode mode);
 
 private:
-    sk_sp<SkBlender> blender_;
+  sk_sp<SkBlender> blender_;
 };
 } // namespace Drawing
 } // namespace Rosen

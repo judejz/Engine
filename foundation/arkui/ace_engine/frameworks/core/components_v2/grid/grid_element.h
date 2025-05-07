@@ -23,28 +23,33 @@
 
 namespace OHOS::Ace::V2 {
 
-class GridElement : public RenderElement, public FocusGroup, public FlushEvent, private V2::ElementProxyHost {
-    DECLARE_ACE_TYPE(GridElement, RenderElement, FocusGroup, FlushEvent);
+class GridElement : public RenderElement,
+                    public FocusGroup,
+                    public FlushEvent,
+                    private V2::ElementProxyHost {
+  DECLARE_ACE_TYPE(GridElement, RenderElement, FocusGroup, FlushEvent);
 
 public:
-    void PerformBuild() override;
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override;
+  void PerformBuild() override;
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect) override;
 
-    bool BuildChildByIndex(int32_t index);
-    void DeleteChildByIndex(int32_t index);
-    bool GetItemSpanByIndex(int32_t index, bool isHorizontal, int32_t& itemMain, int32_t& itemCross,
-        int32_t& itemMainSpan, int32_t& itemCrossSpan);
-    size_t GetReloadedCheckNum() override;
-    void OnPostFlush() override;
-    void Dump() override;
+  bool BuildChildByIndex(int32_t index);
+  void DeleteChildByIndex(int32_t index);
+  bool GetItemSpanByIndex(int32_t index, bool isHorizontal, int32_t &itemMain,
+                          int32_t &itemCross, int32_t &itemMainSpan,
+                          int32_t &itemCrossSpan);
+  size_t GetReloadedCheckNum() override;
+  void OnPostFlush() override;
+  void Dump() override;
 
 private:
-    RefPtr<RenderNode> CreateRenderNode() override;
-    void ApplyRenderChild(const RefPtr<RenderElement>& renderChild) override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  void ApplyRenderChild(const RefPtr<RenderElement> &renderChild) override;
 
-    RefPtr<Element> OnUpdateElement(const RefPtr<Element>& element, const RefPtr<Component>& component) override;
-    RefPtr<Component> OnMakeEmptyComponent() override;
-    void OnDataSourceUpdated(size_t startIndex) override;
+  RefPtr<Element> OnUpdateElement(const RefPtr<Element> &element,
+                                  const RefPtr<Component> &component) override;
+  RefPtr<Component> OnMakeEmptyComponent() override;
+  void OnDataSourceUpdated(size_t startIndex) override;
 };
 
 } // namespace OHOS::Ace::V2

@@ -25,71 +25,65 @@
 namespace OHOS::Ace::NG {
 class NavigationStack;
 struct NavigationInfo {
-    std::string navigationId;
-    WeakPtr<NavigationStack> pathStack;
+  std::string navigationId;
+  WeakPtr<NavigationStack> pathStack;
 
-    NavigationInfo() = default;
-    NavigationInfo(const std::string& id, const WeakPtr<NavigationStack>& navigationStack)
-        : navigationId(std::move(id)), pathStack(navigationStack)
-    {}
+  NavigationInfo() = default;
+  NavigationInfo(const std::string &id,
+                 const WeakPtr<NavigationStack> &navigationStack)
+      : navigationId(std::move(id)), pathStack(navigationStack) {}
 };
 class NavigationManager : public virtual AceType {
-    DECLARE_ACE_TYPE(NavigationManager, AceType);
+  DECLARE_ACE_TYPE(NavigationManager, AceType);
+
 public:
-    using DumpLogDepth = int;
-    using DumpCallback = std::function<void(DumpLogDepth)>;
-    NavigationManager() = default;
-    ~NavigationManager() = default;
+  using DumpLogDepth = int;
+  using DumpCallback = std::function<void(DumpLogDepth)>;
+  NavigationManager() = default;
+  ~NavigationManager() = default;
 
-    void AddNavigationDumpCallback(int32_t nodeId, int32_t depth, const DumpCallback& callback);
-    void RemoveNavigationDumpCallback(int32_t nodeId, int32_t depth);
+  void AddNavigationDumpCallback(int32_t nodeId, int32_t depth,
+                                 const DumpCallback &callback);
+  void RemoveNavigationDumpCallback(int32_t nodeId, int32_t depth);
 
-    void OnDumpInfo();
+  void OnDumpInfo();
 
-    void AddNavigationUpdateCallback(std::function<void()> callback)
-    {
-        updateCallbacks_.emplace_back(callback);
-    }
+  void AddNavigationUpdateCallback(std::function<void()> callback) {
+    updateCallbacks_.emplace_back(callback);
+  }
 
-    void FireNavigationUpdateCallback();
-    std::shared_ptr<NavigationInfo> GetNavigationInfo(const RefPtr<AceType>& node);
+  void FireNavigationUpdateCallback();
+  std::shared_ptr<NavigationInfo>
+  GetNavigationInfo(const RefPtr<AceType> &node);
 
-    bool IsInteractive() const
-    {
-        return isInteractive_;
-    }
+  bool IsInteractive() const { return isInteractive_; }
 
-    void SetInteractive(int32_t frameNodeId)
-    {
-        isInteractive_ = true;
-        interactiveAnimationId_ = frameNodeId;
-    }
+  void SetInteractive(int32_t frameNodeId) {
+    isInteractive_ = true;
+    interactiveAnimationId_ = frameNodeId;
+  }
 
-    void FinishInteractiveAnimation()
-    {
-        isInteractive_ = false;
-    }
+  void FinishInteractiveAnimation() { isInteractive_ = false; }
 
-    bool AddInteractiveAnimation(const std::function<void()>& addCallback);
+  bool AddInteractiveAnimation(const std::function<void()> &addCallback);
 
 private:
-    struct DumpMapKey {
-        int32_t nodeId;
-        int32_t depth;
+  struct DumpMapKey {
+    int32_t nodeId;
+    int32_t depth;
 
-        DumpMapKey(int32_t n, int32_t d) : nodeId(n), depth(d) {}
-        bool operator< (const DumpMapKey& o) const
-        {
-            if (depth != o.depth) {
-                return depth < o.depth;
-            }
-            return nodeId < o.nodeId;
-        }
-    };
-    std::map<DumpMapKey, DumpCallback> dumpMap_;
-    std::vector<std::function<void()>> updateCallbacks_;
-    bool isInteractive_ = false;
-    int32_t interactiveAnimationId_ = -1;
+    DumpMapKey(int32_t n, int32_t d) : nodeId(n), depth(d) {}
+    bool operator<(const DumpMapKey &o) const {
+      if (depth != o.depth) {
+        return depth < o.depth;
+      }
+      return nodeId < o.nodeId;
+    }
+  };
+  std::map<DumpMapKey, DumpCallback> dumpMap_;
+  std::vector<std::function<void()>> updateCallbacks_;
+  bool isInteractive_ = false;
+  int32_t interactiveAnimationId_ = -1;
 };
 } // namespace OHOS::Ace::NG
 

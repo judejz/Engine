@@ -30,229 +30,188 @@ using WindowTypeCallback = std::function<WindowType(void)>;
 using WindowSetMaximizeModeCallback = std::function<void(MaximizeMode)>;
 using WindowGetMaximizeModeCallback = std::function<MaximizeMode(void)>;
 using GetSystemBarStyleCallback = std::function<RefPtr<SystemBarStyle>(void)>;
-using SetSystemBarStyleCallback = std::function<void(const RefPtr<SystemBarStyle>&)>;
+using SetSystemBarStyleCallback =
+    std::function<void(const RefPtr<SystemBarStyle> &)>;
 
 class WindowManager : public virtual AceType {
-    DECLARE_ACE_TYPE(WindowManager, AceType);
+  DECLARE_ACE_TYPE(WindowManager, AceType);
 
 public:
-    WindowManager() = default;
-    ~WindowManager() override = default;
+  WindowManager() = default;
+  ~WindowManager() override = default;
 
-    void SetAppIconId(int32_t id)
-    {
-        appIconId_ = id;
-    }
+  void SetAppIconId(int32_t id) { appIconId_ = id; }
 
-    int32_t GetAppIconId() const
-    {
-        return appIconId_;
-    }
+  int32_t GetAppIconId() const { return appIconId_; }
 
-    void SetAppLabelId(int32_t id)
-    {
-        appLabelId_ = id;
-    }
+  void SetAppLabelId(int32_t id) { appLabelId_ = id; }
 
-    int32_t GetAppLabelId() const
-    {
-        return appLabelId_;
-    }
+  int32_t GetAppLabelId() const { return appLabelId_; }
 
-    void SetWindowMinimizeCallBack(WindowCallback&& callback)
-    {
-        windowMinimizeCallback_ = std::move(callback);
-    }
+  void SetWindowMinimizeCallBack(WindowCallback &&callback) {
+    windowMinimizeCallback_ = std::move(callback);
+  }
 
-    void SetWindowMaximizeCallBack(WindowCallback&& callback)
-    {
-        windowMaximizeCallback_ = std::move(callback);
-    }
+  void SetWindowMaximizeCallBack(WindowCallback &&callback) {
+    windowMaximizeCallback_ = std::move(callback);
+  }
 
-    void SetWindowMaximizeFloatingCallBack(WindowCallback&& callback)
-    {
-        windowMaximizeFloatingCallback_ = std::move(callback);
-    }
+  void SetWindowMaximizeFloatingCallBack(WindowCallback &&callback) {
+    windowMaximizeFloatingCallback_ = std::move(callback);
+  }
 
-    void SetWindowRecoverCallBack(WindowCallback&& callback)
-    {
-        windowRecoverCallback_ = std::move(callback);
-    }
+  void SetWindowRecoverCallBack(WindowCallback &&callback) {
+    windowRecoverCallback_ = std::move(callback);
+  }
 
-    void SetWindowCloseCallBack(WindowCallback&& callback)
-    {
-        windowCloseCallback_ = std::move(callback);
-    }
+  void SetWindowCloseCallBack(WindowCallback &&callback) {
+    windowCloseCallback_ = std::move(callback);
+  }
 
-    void SetWindowSplitPrimaryCallBack(WindowCallback&& callback)
-    {
-        windowSplitPrimaryCallback_ = std::move(callback);
-    }
+  void SetWindowSplitPrimaryCallBack(WindowCallback &&callback) {
+    windowSplitPrimaryCallback_ = std::move(callback);
+  }
 
-    void SetWindowSplitSecondaryCallBack(WindowCallback&& callback)
-    {
-        windowSplitSecondaryCallback_ = std::move(callback);
-    }
+  void SetWindowSplitSecondaryCallBack(WindowCallback &&callback) {
+    windowSplitSecondaryCallback_ = std::move(callback);
+  }
 
-    void SetWindowGetModeCallBack(WindowModeCallback&& callback)
-    {
-        windowGetModeCallback_ = std::move(callback);
-    }
+  void SetWindowGetModeCallBack(WindowModeCallback &&callback) {
+    windowGetModeCallback_ = std::move(callback);
+  }
 
-    void SetWindowGetTypeCallBack(WindowTypeCallback&& callback)
-    {
-        windowGetTypeCallback_ = std::move(callback);
-    }
+  void SetWindowGetTypeCallBack(WindowTypeCallback &&callback) {
+    windowGetTypeCallback_ = std::move(callback);
+  }
 
-    void SetWindowStartMoveCallBack(WindowCallback&& callback)
-    {
-        windowStartMoveCallback_ = std::move(callback);
-    }
+  void SetWindowStartMoveCallBack(WindowCallback &&callback) {
+    windowStartMoveCallback_ = std::move(callback);
+  }
 
-    void SetWindowSetMaximizeModeCallBack(WindowSetMaximizeModeCallback&& callback)
-    {
-        windowSetMaximizeModeCallback_ = std::move(callback);
-    }
+  void
+  SetWindowSetMaximizeModeCallBack(WindowSetMaximizeModeCallback &&callback) {
+    windowSetMaximizeModeCallback_ = std::move(callback);
+  }
 
-    void SetWindowGetMaximizeModeCallBack(WindowGetMaximizeModeCallback&& callback)
-    {
-        windowGetMaximizeModeCallback_ = std::move(callback);
-    }
+  void
+  SetWindowGetMaximizeModeCallBack(WindowGetMaximizeModeCallback &&callback) {
+    windowGetMaximizeModeCallback_ = std::move(callback);
+  }
 
-    void SetGetSystemBarStyleCallBack(GetSystemBarStyleCallback&& callback)
-    {
-        getSystemBarStyleCallback_ = std::move(callback);
-    }
+  void SetGetSystemBarStyleCallBack(GetSystemBarStyleCallback &&callback) {
+    getSystemBarStyleCallback_ = std::move(callback);
+  }
 
-    void SetSetSystemBarStyleCallBack(SetSystemBarStyleCallback&& callback)
-    {
-        setSystemBarStyleCallback_ = std::move(callback);
-    }
+  void SetSetSystemBarStyleCallBack(SetSystemBarStyleCallback &&callback) {
+    setSystemBarStyleCallback_ = std::move(callback);
+  }
 
-    void WindowMinimize() const
-    {
-        if (windowMinimizeCallback_) {
-            windowMinimizeCallback_();
-        }
+  void WindowMinimize() const {
+    if (windowMinimizeCallback_) {
+      windowMinimizeCallback_();
     }
+  }
 
-    void WindowMaximize(bool supportFloatingMaximize = false)
-    {
-        if (supportFloatingMaximize && windowMaximizeFloatingCallback_) {
-            windowMaximizeFloatingCallback_();
-            maximizeMode_ = GetWindowMaximizeMode();
-        }
-        if (!supportFloatingMaximize && windowMaximizeCallback_) {
-            windowMaximizeCallback_();
-        }
+  void WindowMaximize(bool supportFloatingMaximize = false) {
+    if (supportFloatingMaximize && windowMaximizeFloatingCallback_) {
+      windowMaximizeFloatingCallback_();
+      maximizeMode_ = GetWindowMaximizeMode();
     }
+    if (!supportFloatingMaximize && windowMaximizeCallback_) {
+      windowMaximizeCallback_();
+    }
+  }
 
-    void WindowRecover()
-    {
-        if (windowRecoverCallback_) {
-            windowRecoverCallback_();
-            maximizeMode_ = MaximizeMode::MODE_RECOVER;
-        }
+  void WindowRecover() {
+    if (windowRecoverCallback_) {
+      windowRecoverCallback_();
+      maximizeMode_ = MaximizeMode::MODE_RECOVER;
     }
+  }
 
-    void FireWindowSplitCallBack(bool isPrimary = true) const
-    {
-        if (isPrimary && windowSplitPrimaryCallback_) {
-            windowSplitPrimaryCallback_();
-        }
-        if (!isPrimary && windowSplitSecondaryCallback_) {
-            windowSplitSecondaryCallback_();
-        }
+  void FireWindowSplitCallBack(bool isPrimary = true) const {
+    if (isPrimary && windowSplitPrimaryCallback_) {
+      windowSplitPrimaryCallback_();
     }
+    if (!isPrimary && windowSplitSecondaryCallback_) {
+      windowSplitSecondaryCallback_();
+    }
+  }
 
-    void WindowClose() const
-    {
-        if (windowCloseCallback_) {
-            windowCloseCallback_();
-        }
+  void WindowClose() const {
+    if (windowCloseCallback_) {
+      windowCloseCallback_();
     }
+  }
 
-    void WindowStartMove() const
-    {
-        if (windowStartMoveCallback_) {
-            windowStartMoveCallback_();
-        }
+  void WindowStartMove() const {
+    if (windowStartMoveCallback_) {
+      windowStartMoveCallback_();
     }
+  }
 
-    WindowMode GetWindowMode() const
-    {
-        if (windowGetModeCallback_) {
-            return windowGetModeCallback_();
-        }
-        return WindowMode::WINDOW_MODE_UNDEFINED;
+  WindowMode GetWindowMode() const {
+    if (windowGetModeCallback_) {
+      return windowGetModeCallback_();
     }
+    return WindowMode::WINDOW_MODE_UNDEFINED;
+  }
 
-    WindowType GetWindowType() const
-    {
-        if (windowGetTypeCallback_) {
-            return windowGetTypeCallback_();
-        }
-        return WindowType::WINDOW_TYPE_UNDEFINED;
+  WindowType GetWindowType() const {
+    if (windowGetTypeCallback_) {
+      return windowGetTypeCallback_();
     }
-     
-    void SetWindowMaximizeMode(MaximizeMode mode)
-    {
-        if (windowSetMaximizeModeCallback_) {
-            windowSetMaximizeModeCallback_(mode);
-        }
-    }
+    return WindowType::WINDOW_TYPE_UNDEFINED;
+  }
 
-    MaximizeMode GetWindowMaximizeMode() const
-    {
-        if (windowGetMaximizeModeCallback_) {
-            return windowGetMaximizeModeCallback_();
-        }
-        return MaximizeMode::MODE_RECOVER;
+  void SetWindowMaximizeMode(MaximizeMode mode) {
+    if (windowSetMaximizeModeCallback_) {
+      windowSetMaximizeModeCallback_(mode);
     }
+  }
 
-    MaximizeMode GetCurrentWindowMaximizeMode() const
-    {
-        return maximizeMode_;
+  MaximizeMode GetWindowMaximizeMode() const {
+    if (windowGetMaximizeModeCallback_) {
+      return windowGetMaximizeModeCallback_();
     }
-    
-    void SetCurrentWindowMaximizeMode(MaximizeMode mode)
-    {
-        maximizeMode_ = mode;
-    }
+    return MaximizeMode::MODE_RECOVER;
+  }
 
-    RefPtr<SystemBarStyle> GetSystemBarStyle()
-    {
-        if (getSystemBarStyleCallback_) {
-            return getSystemBarStyleCallback_();
-        }
-        return nullptr;
-    }
+  MaximizeMode GetCurrentWindowMaximizeMode() const { return maximizeMode_; }
 
-    void SetSystemBarStyle(const RefPtr<SystemBarStyle>& style)
-    {
-        if (setSystemBarStyleCallback_) {
-            setSystemBarStyleCallback_(style);
-        }
+  void SetCurrentWindowMaximizeMode(MaximizeMode mode) { maximizeMode_ = mode; }
+
+  RefPtr<SystemBarStyle> GetSystemBarStyle() {
+    if (getSystemBarStyleCallback_) {
+      return getSystemBarStyleCallback_();
     }
+    return nullptr;
+  }
+
+  void SetSystemBarStyle(const RefPtr<SystemBarStyle> &style) {
+    if (setSystemBarStyleCallback_) {
+      setSystemBarStyleCallback_(style);
+    }
+  }
 
 private:
-    int32_t appLabelId_ = 0;
-    int32_t appIconId_ = 0;
-    MaximizeMode maximizeMode_ = MaximizeMode::MODE_RECOVER;
-    WindowCallback windowMinimizeCallback_;
-    WindowCallback windowRecoverCallback_;
-    WindowCallback windowCloseCallback_;
-    WindowCallback windowSplitPrimaryCallback_;
-    WindowCallback windowSplitSecondaryCallback_;
-    WindowCallback windowStartMoveCallback_;
-    WindowCallback windowMaximizeCallback_;
-    WindowCallback windowMaximizeFloatingCallback_;
-    WindowSetMaximizeModeCallback windowSetMaximizeModeCallback_;
-    WindowGetMaximizeModeCallback windowGetMaximizeModeCallback_;
-    WindowModeCallback windowGetModeCallback_;
-    WindowTypeCallback windowGetTypeCallback_;
-    GetSystemBarStyleCallback getSystemBarStyleCallback_;
-    SetSystemBarStyleCallback setSystemBarStyleCallback_;
+  int32_t appLabelId_ = 0;
+  int32_t appIconId_ = 0;
+  MaximizeMode maximizeMode_ = MaximizeMode::MODE_RECOVER;
+  WindowCallback windowMinimizeCallback_;
+  WindowCallback windowRecoverCallback_;
+  WindowCallback windowCloseCallback_;
+  WindowCallback windowSplitPrimaryCallback_;
+  WindowCallback windowSplitSecondaryCallback_;
+  WindowCallback windowStartMoveCallback_;
+  WindowCallback windowMaximizeCallback_;
+  WindowCallback windowMaximizeFloatingCallback_;
+  WindowSetMaximizeModeCallback windowSetMaximizeModeCallback_;
+  WindowGetMaximizeModeCallback windowGetMaximizeModeCallback_;
+  WindowModeCallback windowGetModeCallback_;
+  WindowTypeCallback windowGetTypeCallback_;
+  GetSystemBarStyleCallback getSystemBarStyleCallback_;
+  SetSystemBarStyleCallback setSystemBarStyleCallback_;
 };
 
 } // namespace OHOS::Ace

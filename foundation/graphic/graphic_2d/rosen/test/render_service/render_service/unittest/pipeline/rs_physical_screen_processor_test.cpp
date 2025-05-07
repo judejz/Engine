@@ -13,13 +13,13 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "limit_number.h"
+#include "pipeline/round_corner_display/rs_rcd_surface_render_node.h"
 #include "pipeline/rs_main_thread.h"
 #include "pipeline/rs_physical_screen_processor.h"
 #include "pipeline/rs_processor_factory.h"
-#include "pipeline/round_corner_display/rs_rcd_surface_render_node.h"
 #include "pipeline/rs_uni_render_engine.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -27,10 +27,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSPhysicalScreenProcessorTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSPhysicalScreenProcessorTest::SetUpTestCase() {}
@@ -44,11 +44,11 @@ void RSPhysicalScreenProcessorTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issuesI6Q871
  */
-HWTEST_F(RSPhysicalScreenProcessorTest, CreateAndDestroy001, TestSize.Level1)
-{
-    // The best way to create RSHardwareProcessor.
-    auto p = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
-    EXPECT_NE(p.get(), nullptr);
+HWTEST_F(RSPhysicalScreenProcessorTest, CreateAndDestroy001, TestSize.Level1) {
+  // The best way to create RSHardwareProcessor.
+  auto p = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
+  EXPECT_NE(p.get(), nullptr);
 }
 
 /**
@@ -57,11 +57,11 @@ HWTEST_F(RSPhysicalScreenProcessorTest, CreateAndDestroy001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI6Q871
  */
-HWTEST_F(RSPhysicalScreenProcessorTest, CreateAndDestroy002, TestSize.Level1)
-{
-    RSProcessorFactory factory;
-    auto p = factory.CreateProcessor(RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
-    EXPECT_NE(p.get(), nullptr);
+HWTEST_F(RSPhysicalScreenProcessorTest, CreateAndDestroy002, TestSize.Level1) {
+  RSProcessorFactory factory;
+  auto p = factory.CreateProcessor(
+      RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
+  EXPECT_NE(p.get(), nullptr);
 }
 
 /**
@@ -70,21 +70,22 @@ HWTEST_F(RSPhysicalScreenProcessorTest, CreateAndDestroy002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI6Q871
  */
-HWTEST_F(RSPhysicalScreenProcessorTest, Init, TestSize.Level1)
-{
-    RSDisplayNodeConfig config;
-    NodeId id = 0;
-    int32_t offsetX = 0;
-    int32_t offsetY = 0;
-    RSDisplayRenderNode rsDisplayRenderNode(id, config);
-    auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        HARDWARE_COMPOSITE);
-    auto& uniRenderThread = RSUniRenderThread::Instance();
-    uniRenderThread.uniRenderEngine_ = std::make_shared<RSUniRenderEngine>();
-    auto renderEngine = uniRenderThread.GetRenderEngine();
-    ASSERT_NE(nullptr, rsHardwareProcessor);
-    ASSERT_EQ(uniRenderThread.uniRenderEngine_, renderEngine);
-    ASSERT_EQ(false, rsHardwareProcessor->Init(rsDisplayRenderNode, offsetX, offsetY, INVALID_SCREEN_ID, renderEngine));
+HWTEST_F(RSPhysicalScreenProcessorTest, Init, TestSize.Level1) {
+  RSDisplayNodeConfig config;
+  NodeId id = 0;
+  int32_t offsetX = 0;
+  int32_t offsetY = 0;
+  RSDisplayRenderNode rsDisplayRenderNode(id, config);
+  auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
+  auto &uniRenderThread = RSUniRenderThread::Instance();
+  uniRenderThread.uniRenderEngine_ = std::make_shared<RSUniRenderEngine>();
+  auto renderEngine = uniRenderThread.GetRenderEngine();
+  ASSERT_NE(nullptr, rsHardwareProcessor);
+  ASSERT_EQ(uniRenderThread.uniRenderEngine_, renderEngine);
+  ASSERT_EQ(false,
+            rsHardwareProcessor->Init(rsDisplayRenderNode, offsetX, offsetY,
+                                      INVALID_SCREEN_ID, renderEngine));
 }
 
 /**
@@ -93,22 +94,21 @@ HWTEST_F(RSPhysicalScreenProcessorTest, Init, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: IssueI5VYCA
  */
-HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface001, TestSize.Level1)
-{
-    auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        HARDWARE_COMPOSITE);
-    RSSurfaceRenderNodeConfig config;
-    RSSurfaceRenderNode rsSurfaceRenderNode(config);
-    rsHardwareProcessor->ProcessSurface(rsSurfaceRenderNode);
-    sptr<IConsumerSurface> surface = IConsumerSurface::Create(config.name);
-    rsSurfaceRenderNode.GetRSSurfaceHandler()->SetConsumer(surface);
-    rsHardwareProcessor->ProcessSurface(rsSurfaceRenderNode);
-    auto consumer = rsSurfaceRenderNode.GetRSSurfaceHandler()->GetConsumer();
-    GraphicExtDataHandle handle;
-    handle.fd = -1;
-    handle.reserveInts = 1;
-    consumer->SetTunnelHandle(&handle);
-    rsHardwareProcessor->ProcessSurface(rsSurfaceRenderNode);
+HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface001, TestSize.Level1) {
+  auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
+  RSSurfaceRenderNodeConfig config;
+  RSSurfaceRenderNode rsSurfaceRenderNode(config);
+  rsHardwareProcessor->ProcessSurface(rsSurfaceRenderNode);
+  sptr<IConsumerSurface> surface = IConsumerSurface::Create(config.name);
+  rsSurfaceRenderNode.GetRSSurfaceHandler()->SetConsumer(surface);
+  rsHardwareProcessor->ProcessSurface(rsSurfaceRenderNode);
+  auto consumer = rsSurfaceRenderNode.GetRSSurfaceHandler()->GetConsumer();
+  GraphicExtDataHandle handle;
+  handle.fd = -1;
+  handle.reserveInts = 1;
+  consumer->SetTunnelHandle(&handle);
+  rsHardwareProcessor->ProcessSurface(rsSurfaceRenderNode);
 }
 
 /**
@@ -117,14 +117,13 @@ HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: IssueI5VYCA
  */
-HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface002, TestSize.Level1)
-{
-    auto rsUniRenderProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        UNI_RENDER_COMPOSITE);
-    NodeId id = 0;
-    RSDisplayNodeConfig config;
-    RSDisplayRenderNode rsDisplayRenderNode(id, config);
-    rsUniRenderProcessor->ProcessDisplaySurface(rsDisplayRenderNode);
+HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface002, TestSize.Level1) {
+  auto rsUniRenderProcessor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::UNI_RENDER_COMPOSITE);
+  NodeId id = 0;
+  RSDisplayNodeConfig config;
+  RSDisplayRenderNode rsDisplayRenderNode(id, config);
+  rsUniRenderProcessor->ProcessDisplaySurface(rsDisplayRenderNode);
 }
 
 /**
@@ -133,13 +132,12 @@ HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI6Q871
  */
-HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface003, TestSize.Level1)
-{
-    auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        HARDWARE_COMPOSITE);
-    RSSurfaceRenderNodeConfig config;
-    RSSurfaceRenderNode rsSurfaceRenderNode(config);
-    rsHardwareProcessor->ProcessSurface(rsSurfaceRenderNode);
+HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface003, TestSize.Level1) {
+  auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
+  RSSurfaceRenderNodeConfig config;
+  RSSurfaceRenderNode rsSurfaceRenderNode(config);
+  rsHardwareProcessor->ProcessSurface(rsSurfaceRenderNode);
 }
 
 /**
@@ -148,13 +146,12 @@ HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI6Q871
  */
-HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface004, TestSize.Level1)
-{
-    auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        HARDWARE_COMPOSITE);
-    RSSurfaceRenderNodeConfig config;
-    RSSurfaceRenderNode rsSurfaceRenderNode(config);
-    rsHardwareProcessor->ProcessSurface(rsSurfaceRenderNode);
+HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface004, TestSize.Level1) {
+  auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
+  RSSurfaceRenderNodeConfig config;
+  RSSurfaceRenderNode rsSurfaceRenderNode(config);
+  rsHardwareProcessor->ProcessSurface(rsSurfaceRenderNode);
 }
 
 /**
@@ -163,13 +160,12 @@ HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI6Q871
  */
-HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface005, TestSize.Level1)
-{
-    auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        HARDWARE_COMPOSITE);
-    RSSurfaceRenderNodeConfig config;
-    RSSurfaceRenderNode rsSurfaceRenderNode(config);
-    rsHardwareProcessor->ProcessSurface(rsSurfaceRenderNode);
+HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface005, TestSize.Level1) {
+  auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
+  RSSurfaceRenderNodeConfig config;
+  RSSurfaceRenderNode rsSurfaceRenderNode(config);
+  rsHardwareProcessor->ProcessSurface(rsSurfaceRenderNode);
 }
 
 /**
@@ -178,13 +174,12 @@ HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface005, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI6Q871
  */
-HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface006, TestSize.Level1)
-{
-    auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        HARDWARE_COMPOSITE);
-    RSSurfaceRenderNodeConfig config;
-    RSSurfaceRenderNode rsSurfaceRenderNode(config);
-    rsHardwareProcessor->ProcessSurface(rsSurfaceRenderNode);
+HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface006, TestSize.Level1) {
+  auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
+  RSSurfaceRenderNodeConfig config;
+  RSSurfaceRenderNode rsSurfaceRenderNode(config);
+  rsHardwareProcessor->ProcessSurface(rsSurfaceRenderNode);
 }
 
 /**
@@ -193,13 +188,12 @@ HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface006, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI6Q871
  */
-HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface007, TestSize.Level1)
-{
-    auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        HARDWARE_COMPOSITE);
-    RSSurfaceRenderNodeConfig config;
-    RSSurfaceRenderNode rsSurfaceRenderNode(config);
-    rsHardwareProcessor->ProcessSurface(rsSurfaceRenderNode);
+HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface007, TestSize.Level1) {
+  auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
+  RSSurfaceRenderNodeConfig config;
+  RSSurfaceRenderNode rsSurfaceRenderNode(config);
+  rsHardwareProcessor->ProcessSurface(rsSurfaceRenderNode);
 }
 
 /**
@@ -208,13 +202,12 @@ HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface007, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI6Q871
  */
-HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface008, TestSize.Level1)
-{
-    auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        HARDWARE_COMPOSITE);
-    RSSurfaceRenderNodeConfig config;
-    RSSurfaceRenderNode rsSurfaceRenderNode(config);
-    rsHardwareProcessor->ProcessSurface(rsSurfaceRenderNode);
+HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface008, TestSize.Level1) {
+  auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
+  RSSurfaceRenderNodeConfig config;
+  RSSurfaceRenderNode rsSurfaceRenderNode(config);
+  rsHardwareProcessor->ProcessSurface(rsSurfaceRenderNode);
 }
 
 /**
@@ -223,15 +216,15 @@ HWTEST_F(RSPhysicalScreenProcessorTest, ProcessSurface008, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI6Q871
  */
-HWTEST_F(RSPhysicalScreenProcessorTest, ProcessDisplaySurface, TestSize.Level1)
-{
-    RSDisplayNodeConfig config;
-    NodeId id = 0;
-    RSDisplayRenderNode rsDisplayRenderNode(id, config);
-    auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        SOFTWARE_COMPOSITE);
-    ASSERT_NE(nullptr, rsHardwareProcessor);
-    rsHardwareProcessor->ProcessDisplaySurface(rsDisplayRenderNode);
+HWTEST_F(RSPhysicalScreenProcessorTest, ProcessDisplaySurface,
+         TestSize.Level1) {
+  RSDisplayNodeConfig config;
+  NodeId id = 0;
+  RSDisplayRenderNode rsDisplayRenderNode(id, config);
+  auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::SOFTWARE_COMPOSITE);
+  ASSERT_NE(nullptr, rsHardwareProcessor);
+  rsHardwareProcessor->ProcessDisplaySurface(rsDisplayRenderNode);
 }
 
 /**
@@ -240,11 +233,10 @@ HWTEST_F(RSPhysicalScreenProcessorTest, ProcessDisplaySurface, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI6Q871
  */
-HWTEST_F(RSPhysicalScreenProcessorTest, PostProcess001, TestSize.Level1)
-{
-    auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        HARDWARE_COMPOSITE);
-    rsHardwareProcessor->PostProcess();
+HWTEST_F(RSPhysicalScreenProcessorTest, PostProcess001, TestSize.Level1) {
+  auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
+  rsHardwareProcessor->PostProcess();
 }
 
 /**
@@ -253,15 +245,14 @@ HWTEST_F(RSPhysicalScreenProcessorTest, PostProcess001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9JY8B
  */
-HWTEST_F(RSPhysicalScreenProcessorTest, ProcessRcdSurface, TestSize.Level1)
-{
-    auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        HARDWARE_COMPOSITE);
-    NodeId id = 1;
-    RCDSurfaceType type = RCDSurfaceType::BOTTOM;
-    RSRcdSurfaceRenderNode node(id, type);
-    rsHardwareProcessor->ProcessRcdSurface(node);
-    ASSERT_TRUE(true);
+HWTEST_F(RSPhysicalScreenProcessorTest, ProcessRcdSurface, TestSize.Level1) {
+  auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
+  NodeId id = 1;
+  RCDSurfaceType type = RCDSurfaceType::BOTTOM;
+  RSRcdSurfaceRenderNode node(id, type);
+  rsHardwareProcessor->ProcessRcdSurface(node);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -270,17 +261,17 @@ HWTEST_F(RSPhysicalScreenProcessorTest, ProcessRcdSurface, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9JY8B
  */
-HWTEST_F(RSPhysicalScreenProcessorTest, Redraw, TestSize.Level1)
-{
-    std::shared_ptr<RSPhysicalScreenProcessor> rsHardwareProcessor = std::make_shared<RSPhysicalScreenProcessor>();
-    sptr<Surface> surface;
-    std::vector<LayerInfoPtr> layers;
-    rsHardwareProcessor->Redraw(surface, layers);
-    surface = Surface::CreateSurfaceAsConsumer();
-    ASSERT_NE(surface, nullptr);
-    rsHardwareProcessor->renderEngine_ = std::make_shared<RSUniRenderEngine>();
-    rsHardwareProcessor->Redraw(surface, layers);
-    ASSERT_NE(rsHardwareProcessor->renderEngine_, nullptr);
+HWTEST_F(RSPhysicalScreenProcessorTest, Redraw, TestSize.Level1) {
+  std::shared_ptr<RSPhysicalScreenProcessor> rsHardwareProcessor =
+      std::make_shared<RSPhysicalScreenProcessor>();
+  sptr<Surface> surface;
+  std::vector<LayerInfoPtr> layers;
+  rsHardwareProcessor->Redraw(surface, layers);
+  surface = Surface::CreateSurfaceAsConsumer();
+  ASSERT_NE(surface, nullptr);
+  rsHardwareProcessor->renderEngine_ = std::make_shared<RSUniRenderEngine>();
+  rsHardwareProcessor->Redraw(surface, layers);
+  ASSERT_NE(rsHardwareProcessor->renderEngine_, nullptr);
 }
 
 /**
@@ -289,16 +280,15 @@ HWTEST_F(RSPhysicalScreenProcessorTest, Redraw, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9JY8B
  */
-HWTEST_F(RSPhysicalScreenProcessorTest, RequestPerf, TestSize.Level1)
-{
-    auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        HARDWARE_COMPOSITE);
-    uint32_t layerLevel[] = { 0, 1, 2, 3 };
-    bool onOffTag = true;
-    for (uint32_t level : layerLevel) {
-        rsHardwareProcessor->RequestPerf(level, onOffTag);
-    }
-    ASSERT_TRUE(true);
+HWTEST_F(RSPhysicalScreenProcessorTest, RequestPerf, TestSize.Level1) {
+  auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
+  uint32_t layerLevel[] = {0, 1, 2, 3};
+  bool onOffTag = true;
+  for (uint32_t level : layerLevel) {
+    rsHardwareProcessor->RequestPerf(level, onOffTag);
+  }
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -307,15 +297,15 @@ HWTEST_F(RSPhysicalScreenProcessorTest, RequestPerf, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9JY8B
  */
-HWTEST_F(RSPhysicalScreenProcessorTest, CalculateScreenTransformMatrix, TestSize.Level1)
-{
-    auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        HARDWARE_COMPOSITE);
-    RSDisplayNodeConfig config;
-    NodeId id = 0;
-    RSDisplayRenderNode node(id, config);
-    rsHardwareProcessor->CalculateScreenTransformMatrix(node);
-    ASSERT_EQ(rsHardwareProcessor->screenInfo_.width, 0);
+HWTEST_F(RSPhysicalScreenProcessorTest, CalculateScreenTransformMatrix,
+         TestSize.Level1) {
+  auto rsHardwareProcessor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
+  RSDisplayNodeConfig config;
+  NodeId id = 0;
+  RSDisplayRenderNode node(id, config);
+  rsHardwareProcessor->CalculateScreenTransformMatrix(node);
+  ASSERT_EQ(rsHardwareProcessor->screenInfo_.width, 0);
 }
 
 /**
@@ -324,20 +314,23 @@ HWTEST_F(RSPhysicalScreenProcessorTest, CalculateScreenTransformMatrix, TestSize
  * @tc.type: FUNC
  * @tc.require: issueI9JY8B
  */
-HWTEST_F(RSPhysicalScreenProcessorTest, CalculateMirrorAdaptiveCoefficient, TestSize.Level1)
-{   
-    auto processor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        HARDWARE_COMPOSITE);
-    float curWidth = 2.0f;
-    float curHeight = 1.0f;
-    float mirroredWidth = .0f;
-    float mirroredHeight = .0f;
-    processor->CalculateMirrorAdaptiveCoefficient(curWidth, curHeight, mirroredWidth, mirroredHeight);
-    mirroredHeight =1.0f;
-    processor->CalculateMirrorAdaptiveCoefficient(curWidth, curHeight, mirroredWidth, mirroredHeight);
-    mirroredWidth = 1.0f;
-    processor->CalculateMirrorAdaptiveCoefficient(curWidth, curHeight, mirroredWidth, mirroredHeight);
-    ASSERT_EQ(processor->mirrorAdaptiveCoefficient_, 1);
+HWTEST_F(RSPhysicalScreenProcessorTest, CalculateMirrorAdaptiveCoefficient,
+         TestSize.Level1) {
+  auto processor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
+  float curWidth = 2.0f;
+  float curHeight = 1.0f;
+  float mirroredWidth = .0f;
+  float mirroredHeight = .0f;
+  processor->CalculateMirrorAdaptiveCoefficient(curWidth, curHeight,
+                                                mirroredWidth, mirroredHeight);
+  mirroredHeight = 1.0f;
+  processor->CalculateMirrorAdaptiveCoefficient(curWidth, curHeight,
+                                                mirroredWidth, mirroredHeight);
+  mirroredWidth = 1.0f;
+  processor->CalculateMirrorAdaptiveCoefficient(curWidth, curHeight,
+                                                mirroredWidth, mirroredHeight);
+  ASSERT_EQ(processor->mirrorAdaptiveCoefficient_, 1);
 }
 
 /**
@@ -346,12 +339,11 @@ HWTEST_F(RSPhysicalScreenProcessorTest, CalculateMirrorAdaptiveCoefficient, Test
  * @tc.type: FUNC
  * @tc.require: issueI9JY8B
  */
-HWTEST_F(RSPhysicalScreenProcessorTest, MirrorScenePerf, TestSize.Level1)
-{   
-    auto processor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        HARDWARE_COMPOSITE);
-    processor->MirrorScenePerf();
-    ASSERT_TRUE(processor->needDisableMultiLayersPerf_);
+HWTEST_F(RSPhysicalScreenProcessorTest, MirrorScenePerf, TestSize.Level1) {
+  auto processor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
+  processor->MirrorScenePerf();
+  ASSERT_TRUE(processor->needDisableMultiLayersPerf_);
 }
 
 /**
@@ -360,16 +352,15 @@ HWTEST_F(RSPhysicalScreenProcessorTest, MirrorScenePerf, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9JY8B
  */
-HWTEST_F(RSPhysicalScreenProcessorTest, MultiLayersPerf, TestSize.Level1)
-{   
-    auto processor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        HARDWARE_COMPOSITE);
-    size_t layerNum = 1;
-    processor->needDisableMultiLayersPerf_ = true;
-    processor->MultiLayersPerf(layerNum);
-    processor->needDisableMultiLayersPerf_ = false;
-    processor->MultiLayersPerf(layerNum);
-    ASSERT_FALSE(processor->needDisableMultiLayersPerf_);
+HWTEST_F(RSPhysicalScreenProcessorTest, MultiLayersPerf, TestSize.Level1) {
+  auto processor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
+  size_t layerNum = 1;
+  processor->needDisableMultiLayersPerf_ = true;
+  processor->MultiLayersPerf(layerNum);
+  processor->needDisableMultiLayersPerf_ = false;
+  processor->MultiLayersPerf(layerNum);
+  ASSERT_FALSE(processor->needDisableMultiLayersPerf_);
 }
 
 /**
@@ -378,14 +369,14 @@ HWTEST_F(RSPhysicalScreenProcessorTest, MultiLayersPerf, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9JY8B
  */
-HWTEST_F(RSPhysicalScreenProcessorTest, SetDisplayHasSecSurface, TestSize.Level1)
-{   
-    auto processor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        HARDWARE_COMPOSITE);
-    processor->SetSecurityDisplay(true);
-    ASSERT_TRUE(processor->isSecurityDisplay_);
+HWTEST_F(RSPhysicalScreenProcessorTest, SetDisplayHasSecSurface,
+         TestSize.Level1) {
+  auto processor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
+  processor->SetSecurityDisplay(true);
+  ASSERT_TRUE(processor->isSecurityDisplay_);
 
-    processor->SetDisplayHasSecSurface(true);
-    ASSERT_TRUE(processor->displayHasSecSurface_);
+  processor->SetDisplayHasSecSurface(true);
+  ASSERT_TRUE(processor->displayHasSecSurface_);
 }
 } // namespace OHOS::Rosen

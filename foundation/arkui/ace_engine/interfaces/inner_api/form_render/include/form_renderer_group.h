@@ -20,20 +20,20 @@
 #include <string>
 #include <vector>
 
+#include "event_handler.h"
 #include "form_js_info.h"
 #include "want.h"
-#include "event_handler.h"
 
 namespace OHOS {
 namespace AbilityRuntime {
 class Context;
 class Runtime;
-}
+} // namespace AbilityRuntime
 
 namespace AppExecFwk {
 class Configuration;
 class EventHandler;
-}
+} // namespace AppExecFwk
 
 namespace Ace {
 #ifndef ACE_EXPORT
@@ -43,15 +43,14 @@ namespace Ace {
 class FormRenderer;
 
 struct FormRequest {
-    std::string compId;
-    OHOS::AAFwk::Want want;
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
-    bool isDynamic = true;
-    bool hasRelease = false;
-    bool operator() (const FormRequest& info) const
-    {
-        return compId == info.compId && formJsInfo.formId == info.formJsInfo.formId;
-    }
+  std::string compId;
+  OHOS::AAFwk::Want want;
+  OHOS::AppExecFwk::FormJsInfo formJsInfo;
+  bool isDynamic = true;
+  bool hasRelease = false;
+  bool operator()(const FormRequest &info) const {
+    return compId == info.compId && formJsInfo.formId == info.formJsInfo.formId;
+  }
 };
 
 /**
@@ -62,43 +61,50 @@ struct FormRequest {
  */
 class ACE_EXPORT FormRendererGroup {
 public:
-    static std::shared_ptr<FormRendererGroup> Create(const std::shared_ptr<OHOS::AbilityRuntime::Context> context,
-                                                     const std::shared_ptr<OHOS::AbilityRuntime::Runtime> runtime,
-                                                     std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler);
+  static std::shared_ptr<FormRendererGroup>
+  Create(const std::shared_ptr<OHOS::AbilityRuntime::Context> context,
+         const std::shared_ptr<OHOS::AbilityRuntime::Runtime> runtime,
+         std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler);
 
-    FormRendererGroup(const std::shared_ptr<OHOS::AbilityRuntime::Context> context,
-                      const std::shared_ptr<OHOS::AbilityRuntime::Runtime> runtime,
-                      std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler);
-    ~FormRendererGroup();
+  FormRendererGroup(
+      const std::shared_ptr<OHOS::AbilityRuntime::Context> context,
+      const std::shared_ptr<OHOS::AbilityRuntime::Runtime> runtime,
+      std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler);
+  ~FormRendererGroup();
 
-    void AddForm(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo);
-    void OnUnlock();
-    void UpdateForm(const OHOS::AppExecFwk::FormJsInfo& formJsInfo);
-    void DeleteForm();
-    void DeleteForm(const std::string& compId);
-    void ReloadForm(const AppExecFwk::FormJsInfo& formJsInfo);
-    void UpdateConfiguration(const std::shared_ptr<OHOS::AppExecFwk::Configuration>& config);
-    bool IsFormRequestsEmpty();
-    const std::vector<FormRequest>& GetAllRendererFormRequests() const;
-    std::pair<std::vector<std::string>, std::string> GetOrderedAndCurrentCompIds() const;
-    void RecycleForm(std::string& statusData) const;
-    void RecoverRenderer(const std::vector<FormRequest>& formRequests, size_t currentCompIndex);
+  void AddForm(const OHOS::AAFwk::Want &want,
+               const OHOS::AppExecFwk::FormJsInfo &formJsInfo);
+  void OnUnlock();
+  void UpdateForm(const OHOS::AppExecFwk::FormJsInfo &formJsInfo);
+  void DeleteForm();
+  void DeleteForm(const std::string &compId);
+  void ReloadForm(const AppExecFwk::FormJsInfo &formJsInfo);
+  void UpdateConfiguration(
+      const std::shared_ptr<OHOS::AppExecFwk::Configuration> &config);
+  bool IsFormRequestsEmpty();
+  const std::vector<FormRequest> &GetAllRendererFormRequests() const;
+  std::pair<std::vector<std::string>, std::string>
+  GetOrderedAndCurrentCompIds() const;
+  void RecycleForm(std::string &statusData) const;
+  void RecoverRenderer(const std::vector<FormRequest> &formRequests,
+                       size_t currentCompIndex);
+
 private:
-    enum class FormRendererInitState {
-        UNINITIALIZED,
-        PRE_INITIALIZED,
-        INITIALIZED
-    };
-    void InnerAddForm(const FormRequest& formRequest);
-    void PreInitAddForm(const FormRequest& formRequest);
-    std::shared_ptr<OHOS::AbilityRuntime::Context> context_;
-    std::shared_ptr<OHOS::AbilityRuntime::Runtime> runtime_;
-    std::shared_ptr<FormRenderer> formRenderer_;
-    std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler_;
-    std::vector<FormRequest> formRequests_;
-    std::string currentCompId_;
-    FormRendererInitState initState_ = FormRendererInitState::UNINITIALIZED;
+  enum class FormRendererInitState {
+    UNINITIALIZED,
+    PRE_INITIALIZED,
+    INITIALIZED
+  };
+  void InnerAddForm(const FormRequest &formRequest);
+  void PreInitAddForm(const FormRequest &formRequest);
+  std::shared_ptr<OHOS::AbilityRuntime::Context> context_;
+  std::shared_ptr<OHOS::AbilityRuntime::Runtime> runtime_;
+  std::shared_ptr<FormRenderer> formRenderer_;
+  std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler_;
+  std::vector<FormRequest> formRequests_;
+  std::string currentCompId_;
+  FormRendererInitState initState_ = FormRendererInitState::UNINITIALIZED;
 };
-}  // namespace Ace
-}  // namespace OHOS
-#endif  // FOUNDATION_ACE_INTERFACE_INNERKITS_FORM_RENDERER_GROUP_H
+} // namespace Ace
+} // namespace OHOS
+#endif // FOUNDATION_ACE_INTERFACE_INNERKITS_FORM_RENDERER_GROUP_H

@@ -25,41 +25,37 @@ FormManager::FormManager() {}
 
 FormManager::~FormManager() {}
 
-void FormManager::AddSubContainer(int64_t formId, const RefPtr<SubContainer>& subContainer)
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    subContainerMap_.insert_or_assign(formId, subContainer);
+void FormManager::AddSubContainer(int64_t formId,
+                                  const RefPtr<SubContainer> &subContainer) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  subContainerMap_.insert_or_assign(formId, subContainer);
 }
 
-void FormManager::RemoveSubContainer(int64_t formId)
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    subContainerMap_.erase(formId);
+void FormManager::RemoveSubContainer(int64_t formId) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  subContainerMap_.erase(formId);
 }
 
-RefPtr<SubContainer> FormManager::GetSubContainer(int64_t formId)
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    auto subContainer = subContainerMap_.find(formId);
-    if (subContainer != subContainerMap_.end()) {
-        return subContainer->second;
-    } else {
-        return nullptr;
-    }
+RefPtr<SubContainer> FormManager::GetSubContainer(int64_t formId) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  auto subContainer = subContainerMap_.find(formId);
+  if (subContainer != subContainerMap_.end()) {
+    return subContainer->second;
+  } else {
+    return nullptr;
+  }
 }
 
-void FormManager::SetFormUtils(const std::shared_ptr<FormUtils>& formUtils)
-{
-    std::lock_guard<std::mutex> lock(formUtilsMutex_);
-    CHECK_NULL_VOID(formUtils);
-    formUtils_ = formUtils;
+void FormManager::SetFormUtils(const std::shared_ptr<FormUtils> &formUtils) {
+  std::lock_guard<std::mutex> lock(formUtilsMutex_);
+  CHECK_NULL_VOID(formUtils);
+  formUtils_ = formUtils;
 }
 
-std::shared_ptr<FormUtils> FormManager::GetFormUtils()
-{
-    std::lock_guard<std::mutex> lock(formUtilsMutex_);
-    CHECK_NULL_RETURN(formUtils_, nullptr);
-    return formUtils_;
+std::shared_ptr<FormUtils> FormManager::GetFormUtils() {
+  std::lock_guard<std::mutex> lock(formUtilsMutex_);
+  CHECK_NULL_RETURN(formUtils_, nullptr);
+  return formUtils_;
 }
 
 } // namespace OHOS::Ace

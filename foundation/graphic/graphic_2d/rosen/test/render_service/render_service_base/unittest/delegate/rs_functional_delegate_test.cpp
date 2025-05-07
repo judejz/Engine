@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "delegate/rs_functional_delegate.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -22,18 +22,17 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSFunctionalDelegateTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    static inline std::shared_ptr<RSFunctionalDelegate> rsfunctionaldelegate_;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+  static inline std::shared_ptr<RSFunctionalDelegate> rsfunctionaldelegate_;
 };
 
 void RSFunctionalDelegateTest::SetUpTestCase() {}
 void RSFunctionalDelegateTest::TearDownTestCase() {}
-void RSFunctionalDelegateTest::SetUp()
-{
-    rsfunctionaldelegate_ = std::make_shared<RSFunctionalDelegate>();
+void RSFunctionalDelegateTest::SetUp() {
+  rsfunctionaldelegate_ = std::make_shared<RSFunctionalDelegate>();
 }
 void RSFunctionalDelegateTest::TearDown() {}
 
@@ -43,12 +42,11 @@ void RSFunctionalDelegateTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSFunctionalDelegateTest, Repaint001, TestSize.Level1)
-{
-    int callback = 1;
-    rsfunctionaldelegate_->SetRepaintCallback([&](){callback = 2;});
-    rsfunctionaldelegate_->Repaint();
-    ASSERT_EQ(callback, 2);
+HWTEST_F(RSFunctionalDelegateTest, Repaint001, TestSize.Level1) {
+  int callback = 1;
+  rsfunctionaldelegate_->SetRepaintCallback([&]() { callback = 2; });
+  rsfunctionaldelegate_->Repaint();
+  ASSERT_EQ(callback, 2);
 }
 
 /**
@@ -57,9 +55,8 @@ HWTEST_F(RSFunctionalDelegateTest, Repaint001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSFunctionalDelegateTest, Repaint002, TestSize.Level1)
-{
-    rsfunctionaldelegate_->SetRepaintCallback(nullptr);
-    rsfunctionaldelegate_->Repaint();
+HWTEST_F(RSFunctionalDelegateTest, Repaint002, TestSize.Level1) {
+  rsfunctionaldelegate_->SetRepaintCallback(nullptr);
+  rsfunctionaldelegate_->Repaint();
 }
 } // namespace OHOS::Rosen

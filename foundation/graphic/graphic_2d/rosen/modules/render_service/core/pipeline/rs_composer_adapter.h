@@ -26,67 +26,75 @@
 namespace OHOS {
 namespace Rosen {
 
-using FallbackCallback = std::function<void(const sptr<Surface>& surface, const std::vector<LayerInfoPtr>& layers)>;
+using FallbackCallback = std::function<void(
+    const sptr<Surface> &surface, const std::vector<LayerInfoPtr> &layers)>;
 class RSComposerAdapter {
 public:
-    RSComposerAdapter() = default;
-    ~RSComposerAdapter() noexcept = default;
+  RSComposerAdapter() = default;
+  ~RSComposerAdapter() noexcept = default;
 
-    // noncopyable
-    RSComposerAdapter(const RSComposerAdapter&) = delete;
-    void operator=(const RSComposerAdapter&) = delete;
+  // noncopyable
+  RSComposerAdapter(const RSComposerAdapter &) = delete;
+  void operator=(const RSComposerAdapter &) = delete;
 
-    bool Init(const ScreenInfo& screenInfo, int32_t offsetX, int32_t offsetY, float mirrorAdaptiveCoefficient,
-        const FallbackCallback& cb);
-    bool Init(const RSDisplayRenderNode& node, const ScreenInfo& screenInfo, const ScreenInfo& mirroredScreenInfo,
-        float mirrorAdaptiveCoefficient, const FallbackCallback& cb);
+  bool Init(const ScreenInfo &screenInfo, int32_t offsetX, int32_t offsetY,
+            float mirrorAdaptiveCoefficient, const FallbackCallback &cb);
+  bool Init(const RSDisplayRenderNode &node, const ScreenInfo &screenInfo,
+            const ScreenInfo &mirroredScreenInfo,
+            float mirrorAdaptiveCoefficient, const FallbackCallback &cb);
 
-    LayerInfoPtr CreateLayer(RSSurfaceRenderNode& node) const;
-    LayerInfoPtr CreateLayer(RSDisplayRenderNode& node) const;
-    void CommitLayers(const std::vector<LayerInfoPtr>& layers);
-    /* only used for mock tests */
-    void SetHdiBackendDevice(HdiDevice* device);
-    void SetMirroredScreenInfo(const ScreenInfo& mirroredScreenInfo);
-    void SetColorFilterMode(ColorFilterMode colorFilterMode);
+  LayerInfoPtr CreateLayer(RSSurfaceRenderNode &node) const;
+  LayerInfoPtr CreateLayer(RSDisplayRenderNode &node) const;
+  void CommitLayers(const std::vector<LayerInfoPtr> &layers);
+  /* only used for mock tests */
+  void SetHdiBackendDevice(HdiDevice *device);
+  void SetMirroredScreenInfo(const ScreenInfo &mirroredScreenInfo);
+  void SetColorFilterMode(ColorFilterMode colorFilterMode);
 
 private:
-    // check if the node is out of the screen region.
-    bool IsOutOfScreenRegion(const ComposeInfo& info) const;
-    LayerInfoPtr CreateBufferLayer(RSSurfaceRenderNode& node) const;
-    LayerInfoPtr CreateTunnelLayer(RSSurfaceRenderNode& node) const;
-    ComposeInfo BuildComposeInfo(RSSurfaceRenderNode& node, bool isTunnelCheck = false) const;
-    ComposeInfo BuildComposeInfo(RSDisplayRenderNode& node) const;
-    void SetComposeInfoToLayer(
-        const LayerInfoPtr& layer,
-        const ComposeInfo& info,
-        const sptr<IConsumerSurface>& surface,
-        RSBaseRenderNode* node) const;
-    void SetMetaDataInfoToLayer(const LayerInfoPtr& layer, const ComposeInfo& info,
-                                const sptr<IConsumerSurface>& surface) const;
-    void DealWithNodeGravity(const RSSurfaceRenderNode& node, ComposeInfo& info) const;
-    void DumpLayersToFile(const std::vector<LayerInfoPtr>& layers);
+  // check if the node is out of the screen region.
+  bool IsOutOfScreenRegion(const ComposeInfo &info) const;
+  LayerInfoPtr CreateBufferLayer(RSSurfaceRenderNode &node) const;
+  LayerInfoPtr CreateTunnelLayer(RSSurfaceRenderNode &node) const;
+  ComposeInfo BuildComposeInfo(RSSurfaceRenderNode &node,
+                               bool isTunnelCheck = false) const;
+  ComposeInfo BuildComposeInfo(RSDisplayRenderNode &node) const;
+  void SetComposeInfoToLayer(const LayerInfoPtr &layer, const ComposeInfo &info,
+                             const sptr<IConsumerSurface> &surface,
+                             RSBaseRenderNode *node) const;
+  void SetMetaDataInfoToLayer(const LayerInfoPtr &layer,
+                              const ComposeInfo &info,
+                              const sptr<IConsumerSurface> &surface) const;
+  void DealWithNodeGravity(const RSSurfaceRenderNode &node,
+                           ComposeInfo &info) const;
+  void DumpLayersToFile(const std::vector<LayerInfoPtr> &layers);
 
-    void LayerRotate(const LayerInfoPtr& layer, RSBaseRenderNode& node) const;
-    void LayerCrop(const LayerInfoPtr& layer) const;
-    static void LayerScaleDown(const LayerInfoPtr& layer);
-    static void LayerPresentTimestamp(const LayerInfoPtr& layer, const sptr<IConsumerSurface>& surface);
+  void LayerRotate(const LayerInfoPtr &layer, RSBaseRenderNode &node) const;
+  void LayerCrop(const LayerInfoPtr &layer) const;
+  static void LayerScaleDown(const LayerInfoPtr &layer);
+  static void LayerPresentTimestamp(const LayerInfoPtr &layer,
+                                    const sptr<IConsumerSurface> &surface);
 
-    void OnPrepareComplete(sptr<Surface>& surface, const PrepareCompleteParam& param, void* data);
-    static void GetComposerInfoSrcRect(ComposeInfo& info, const RSSurfaceRenderNode& node);
-    bool GetComposerInfoNeedClient(const ComposeInfo& info, RSSurfaceRenderNode& node) const;
-    bool CheckStatusBeforeCreateLayer(RSSurfaceRenderNode& node, bool isTunnelCheck = false) const;
-    HdiBackend *hdiBackend_ = nullptr;
-    std::shared_ptr<HdiOutput> output_;
-    ScreenInfo screenInfo_;
-    ScreenInfo mirroredScreenInfo_;
-    ColorFilterMode colorFilterMode_ = ColorFilterMode::COLOR_FILTER_END;
+  void OnPrepareComplete(sptr<Surface> &surface,
+                         const PrepareCompleteParam &param, void *data);
+  static void GetComposerInfoSrcRect(ComposeInfo &info,
+                                     const RSSurfaceRenderNode &node);
+  bool GetComposerInfoNeedClient(const ComposeInfo &info,
+                                 RSSurfaceRenderNode &node) const;
+  bool CheckStatusBeforeCreateLayer(RSSurfaceRenderNode &node,
+                                    bool isTunnelCheck = false) const;
+  HdiBackend *hdiBackend_ = nullptr;
+  std::shared_ptr<HdiOutput> output_;
+  ScreenInfo screenInfo_;
+  ScreenInfo mirroredScreenInfo_;
+  ColorFilterMode colorFilterMode_ = ColorFilterMode::COLOR_FILTER_END;
 
-    // The offset on dst screen for all layers.
-    int32_t offsetX_ = 0;
-    int32_t offsetY_ = 0;
+  // The offset on dst screen for all layers.
+  int32_t offsetX_ = 0;
+  int32_t offsetY_ = 0;
 
-    float mirrorAdaptiveCoefficient_ = 1.0f;
-    FallbackCallback fallbackCb_;
+  float mirrorAdaptiveCoefficient_ = 1.0f;
+  FallbackCallback fallbackCb_;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -18,20 +18,19 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectBadge::InspectBadge(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectBadge::InspectBadge(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectBadge::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("placement", "rightTop"));
-    attrs_.insert(std::make_pair("count", "0"));
-    attrs_.insert(std::make_pair("visible", "false"));
-    attrs_.insert(std::make_pair("maxcount", "99"));
-    attrs_.insert(std::make_pair("config", "BadgeConfig"));
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("focusable", "false"));
+void InspectBadge::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("placement", "rightTop"));
+  attrs_.insert(std::make_pair("count", "0"));
+  attrs_.insert(std::make_pair("visible", "false"));
+  attrs_.insert(std::make_pair("maxcount", "99"));
+  attrs_.insert(std::make_pair("config", "BadgeConfig"));
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("focusable", "false"));
 
-    // only common styles
+  // only common styles
 }
 } // namespace OHOS::Ace::Framework

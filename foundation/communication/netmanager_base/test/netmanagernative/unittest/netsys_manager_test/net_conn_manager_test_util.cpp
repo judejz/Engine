@@ -24,23 +24,23 @@
 namespace OHOS {
 namespace NetManagerStandard {
 namespace NetConnManagerTestUtil {
-sptr<NetsysNative::INetsysService> ConnManagerGetProxy()
-{
-    auto samgr = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
-    if (samgr == nullptr) {
-        return nullptr;
-    }
+sptr<NetsysNative::INetsysService> ConnManagerGetProxy() {
+  auto samgr =
+      SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
+  if (samgr == nullptr) {
+    return nullptr;
+  }
 
-    auto remote = samgr->GetSystemAbility(COMM_NETSYS_NATIVE_SYS_ABILITY_ID);
-    if (remote == nullptr) {
-        return nullptr;
-    }
+  auto remote = samgr->GetSystemAbility(COMM_NETSYS_NATIVE_SYS_ABILITY_ID);
+  if (remote == nullptr) {
+    return nullptr;
+  }
 
-    auto proxy = iface_cast<NetsysNative::INetsysService>(remote);
-    if (proxy == nullptr) {
-        return nullptr;
-    }
-    return proxy;
+  auto proxy = iface_cast<NetsysNative::INetsysService>(remote);
+  if (proxy == nullptr) {
+    return nullptr;
+  }
+  return proxy;
 }
 } // namespace NetConnManagerTestUtil
 } // namespace NetManagerStandard

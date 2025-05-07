@@ -19,12 +19,12 @@
 namespace OHOS {
 class BootAnimationUtils {
 public:
-    BootAnimationUtils() = default;
-    virtual ~BootAnimationUtils() = default;
+  BootAnimationUtils() = default;
+  virtual ~BootAnimationUtils() = default;
 
-    static bool GetBootAnimationSoundEnabled();
+  static bool GetBootAnimationSoundEnabled();
 
-    static void SetBootAnimationSoundEnabled(bool isEnabled);
+  static void SetBootAnimationSoundEnabled(bool isEnabled);
 };
 } // namespace OHOS
 

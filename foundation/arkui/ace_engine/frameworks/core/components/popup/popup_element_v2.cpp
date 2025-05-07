@@ -19,117 +19,113 @@
 
 namespace OHOS::Ace {
 
-void PopupElementV2::PerformBuild()
-{
-    PopupElement::PerformBuild();
-    auto popupComponentV2 = AceType::DynamicCast<PopupComponentV2>(component_);
-    if (!popupComponentV2) {
-        return;
-    }
+void PopupElementV2::PerformBuild() {
+  PopupElement::PerformBuild();
+  auto popupComponentV2 = AceType::DynamicCast<PopupComponentV2>(component_);
+  if (!popupComponentV2) {
+    return;
+  }
 
-    auto themeManager = GetThemeManager();
-    if (!themeManager) {
-        LOGE("themeManager is null.");
-        return;
-    }
+  auto themeManager = GetThemeManager();
+  if (!themeManager) {
+    LOGE("themeManager is null.");
+    return;
+  }
 
-    popupComponentV2->Initialization(themeManager, context_);
-    if (!popupComponentV2->GetOnStateChange().IsEmpty()) {
-        onStateChange_ =
-            AceAsyncEvent<void(const std::string&)>::Create(popupComponentV2->GetOnStateChange(), context_);
-    }
+  popupComponentV2->Initialization(themeManager, context_);
+  if (!popupComponentV2->GetOnStateChange().IsEmpty()) {
+    onStateChange_ = AceAsyncEvent<void(const std::string &)>::Create(
+        popupComponentV2->GetOnStateChange(), context_);
+  }
 
-    if (!popupComponentV2->GetChangeEvent().IsEmpty()) {
-        changeEvent_ =
-            AceAsyncEvent<void(const std::string&)>::Create(popupComponentV2->GetChangeEvent(), context_);
-    }
+  if (!popupComponentV2->GetChangeEvent().IsEmpty()) {
+    changeEvent_ = AceAsyncEvent<void(const std::string &)>::Create(
+        popupComponentV2->GetChangeEvent(), context_);
+  }
 
-    if (IsDeclarative()) {
-        HandleDeclarativePerformBuild();
-    }
+  if (IsDeclarative()) {
+    HandleDeclarativePerformBuild();
+  }
 }
 
-void PopupElementV2::HandleDeclarativePerformBuild()
-{
-    if (!popup_) {
-        LOGE("popup is null.");
-        return;
-    }
-    if (popup_->GetPopupParam()->IsShowInSubWindow()) {
-        auto context = context_.Upgrade();
-        if (context) {
-            auto id = popup_->GetPopupParam()->GetTargetId();
-            auto targetElement = context->GetComposedElementById(id);
-            if (!targetElement) {
-                popup_->GetPopupParam()->SetIsShow(false);
-                return;
-            }
-            auto targetRender = targetElement->GetRenderNode();
-            if (!targetRender) {
-                return;
-            }
-            auto targetSize_ = targetRender->GetLayoutSize();
-            auto targetOffset_ = targetRender->GetGlobalOffset();
-            popup_->GetPopupParam()->SetTargetSize(targetSize_);
-            popup_->GetPopupParam()->SetTargetOffset(
-                targetOffset_ + context->GetDisplayWindowRectInfo().GetOffset());
-        }
-    }
-    if (popup_->GetPopupParam()->IsShowInSubWindow()) {
-        if (popup_->GetPopupParam()->IsShow()) {
-            if (!hasShown_ && ShowPopupInSubWindow()) {
-                showId_ = GetId();
-                OnStateChange(true);
-            }
-        } else {
-            if (hasShown_ && CancelPopupInSubWindow(showId_)) {
-                showId_.clear();
-                OnStateChange(false);
-            }
-        }
-        return;
-    }
-    if (popup_->GetPopupParam()->IsShow()) {
-        if (!hasShown_ && ShowPopup()) {
-            showId_ = GetId();
-            OnStateChange(true);
-        }
-    } else {
-        if (hasShown_ && CancelPopup(showId_)) {
-            showId_.clear();
-            OnStateChange(false);
-        }
-    }
-}
-
-bool PopupElementV2::IsDeclarative()
-{
+void PopupElementV2::HandleDeclarativePerformBuild() {
+  if (!popup_) {
+    LOGE("popup is null.");
+    return;
+  }
+  if (popup_->GetPopupParam()->IsShowInSubWindow()) {
     auto context = context_.Upgrade();
-    if (!context) {
-        return false;
+    if (context) {
+      auto id = popup_->GetPopupParam()->GetTargetId();
+      auto targetElement = context->GetComposedElementById(id);
+      if (!targetElement) {
+        popup_->GetPopupParam()->SetIsShow(false);
+        return;
+      }
+      auto targetRender = targetElement->GetRenderNode();
+      if (!targetRender) {
+        return;
+      }
+      auto targetSize_ = targetRender->GetLayoutSize();
+      auto targetOffset_ = targetRender->GetGlobalOffset();
+      popup_->GetPopupParam()->SetTargetSize(targetSize_);
+      popup_->GetPopupParam()->SetTargetOffset(
+          targetOffset_ + context->GetDisplayWindowRectInfo().GetOffset());
     }
-
-    return context->GetIsDeclarative();
+  }
+  if (popup_->GetPopupParam()->IsShowInSubWindow()) {
+    if (popup_->GetPopupParam()->IsShow()) {
+      if (!hasShown_ && ShowPopupInSubWindow()) {
+        showId_ = GetId();
+        OnStateChange(true);
+      }
+    } else {
+      if (hasShown_ && CancelPopupInSubWindow(showId_)) {
+        showId_.clear();
+        OnStateChange(false);
+      }
+    }
+    return;
+  }
+  if (popup_->GetPopupParam()->IsShow()) {
+    if (!hasShown_ && ShowPopup()) {
+      showId_ = GetId();
+      OnStateChange(true);
+    }
+  } else {
+    if (hasShown_ && CancelPopup(showId_)) {
+      showId_.clear();
+      OnStateChange(false);
+    }
+  }
 }
 
-void PopupElementV2::OnStateChange(bool isVisible)
-{
-    if (hasShown_ == isVisible) {
-        return;
-    }
-    hasShown_ = isVisible;
+bool PopupElementV2::IsDeclarative() {
+  auto context = context_.Upgrade();
+  if (!context) {
+    return false;
+  }
 
-    if (changeEvent_ && !isVisible) {
-        changeEvent_("false");
-        return;
-    }
+  return context->GetIsDeclarative();
+}
 
-    if (!onStateChange_) {
-        return;
-    }
-    auto json = JsonUtil::Create(true);
-    json->Put("isVisible", isVisible);
-    onStateChange_(json->ToString());
+void PopupElementV2::OnStateChange(bool isVisible) {
+  if (hasShown_ == isVisible) {
+    return;
+  }
+  hasShown_ = isVisible;
+
+  if (changeEvent_ && !isVisible) {
+    changeEvent_("false");
+    return;
+  }
+
+  if (!onStateChange_) {
+    return;
+  }
+  auto json = JsonUtil::Create(true);
+  json->Put("isVisible", isVisible);
+  onStateChange_(json->ToString());
 }
 
 } // namespace OHOS::Ace

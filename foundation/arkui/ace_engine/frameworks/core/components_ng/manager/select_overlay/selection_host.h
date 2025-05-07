@@ -23,14 +23,14 @@ namespace OHOS::Ace::NG {
 // selection interface of Patterns that can be selected
 // inherited directly by TextBase and ImagePattern
 class SelectionHost : public virtual AceType {
-    DECLARE_ACE_TYPE(SelectionHost, AceType);
+  DECLARE_ACE_TYPE(SelectionHost, AceType);
 
 public:
-    virtual bool BetweenSelectedPosition(const Offset& globalOffset) = 0;
-    virtual bool IsTouchTestPointInArea(const Offset& touchOffset, bool isTouchPointHits)
-    {
-        return BetweenSelectedPosition(touchOffset);
-    }
+  virtual bool BetweenSelectedPosition(const Offset &globalOffset) = 0;
+  virtual bool IsTouchTestPointInArea(const Offset &touchOffset,
+                                      bool isTouchPointHits) {
+    return BetweenSelectedPosition(touchOffset);
+  }
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_SELECT_OVERLAY_SELECTION_HOST_H

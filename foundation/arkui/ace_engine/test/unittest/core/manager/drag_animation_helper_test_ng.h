@@ -22,8 +22,8 @@
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/manager/drag_drop/utils/drag_animation_helper.h"
-#include "core/components_ng/pattern/grid/grid_pattern.h"
 #include "core/components_ng/pattern/grid/grid_item_pattern.h"
+#include "core/components_ng/pattern/grid/grid_pattern.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 
 #include "test/mock/core/common/mock_container.h"
@@ -31,23 +31,26 @@
 
 namespace OHOS::Ace::NG {
 namespace {
-const PanDirection DRAG_DIRECTION = { PanDirection::LEFT };
+const PanDirection DRAG_DIRECTION = {PanDirection::LEFT};
 constexpr int32_t FINGERS_NUMBER = 2;
 constexpr float DISTANCE = 10.5f;
 } // namespace
 
 class DragAnimationHelperTestNg : public TestNG {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
-    void SetUp() override;
-    void TearDown() override;
-    std::pair<RefPtr<FrameNode>, std::list<RefPtr<FrameNode>>> CreateGridNodeWithChild(
-        size_t childCount, const GridItemStyle& gridItemStyle = GridItemStyle::NONE);
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+  void SetUp() override;
+  void TearDown() override;
+  std::pair<RefPtr<FrameNode>, std::list<RefPtr<FrameNode>>>
+  CreateGridNodeWithChild(
+      size_t childCount,
+      const GridItemStyle &gridItemStyle = GridItemStyle::NONE);
+
 private:
-    RefPtr<FrameNode> parentNode_;
-    std::list<RefPtr<FrameNode>> childNodes_;
+  RefPtr<FrameNode> parentNode_;
+  std::list<RefPtr<FrameNode>> childNodes_;
 };
 } // namespace OHOS::Ace::NG
 
-#endif //TEST_UNITTEST_CORE_MANAGER_DRAG_ANIMATION_HELPER_TEST_NG_H
+#endif // TEST_UNITTEST_CORE_MANAGER_DRAG_ANIMATION_HELPER_TEST_NG_H

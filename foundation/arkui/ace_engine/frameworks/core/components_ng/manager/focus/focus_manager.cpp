@@ -25,424 +25,428 @@
 
 namespace OHOS::Ace::NG {
 
-FocusManager::FocusManager(const RefPtr<PipelineContext>& pipeline) : pipeline_(pipeline)
-{
-    if (pipeline && pipeline->GetRootElement()) {
-        currentFocus_ = pipeline->GetRootElement()->GetFocusHub();
-    }
+FocusManager::FocusManager(const RefPtr<PipelineContext> &pipeline)
+    : pipeline_(pipeline) {
+  if (pipeline && pipeline->GetRootElement()) {
+    currentFocus_ = pipeline->GetRootElement()->GetFocusHub();
+  }
 }
 
-void FocusManager::FocusViewShow(const RefPtr<FocusView>& focusView, bool isTriggerByStep)
-{
-    CHECK_NULL_VOID(focusView);
-    if (!focusView->HasParentFocusHub()) {
-        TAG_LOGD(AceLogTag::ACE_FOCUS, "FocusView: %{public}s/%{public}d has no parent. Do not need show.",
-            focusView->GetFrameName().c_str(), focusView->GetFrameId());
-        return;
+void FocusManager::FocusViewShow(const RefPtr<FocusView> &focusView,
+                                 bool isTriggerByStep) {
+  CHECK_NULL_VOID(focusView);
+  if (!focusView->HasParentFocusHub()) {
+    TAG_LOGD(
+        AceLogTag::ACE_FOCUS,
+        "FocusView: %{public}s/%{public}d has no parent. Do not need show.",
+        focusView->GetFrameName().c_str(), focusView->GetFrameId());
+    return;
+  }
+  focusView->SetIsViewHasShow(true);
+  auto lastFocusView = lastFocusView_.Upgrade();
+  if (lastFocusView) {
+    if (lastFocusView == focusView ||
+        lastFocusView->IsChildFocusViewOf(focusView)) {
+      return;
     }
-    focusView->SetIsViewHasShow(true);
+    if (!focusView->IsChildFocusViewOf(lastFocusView)) {
+      lastFocusView->LostViewFocus();
+    }
+  }
+
+  auto focusViewWeak = AceType::WeakClaim(AceType::RawPtr(focusView));
+  if (std::find(focusViewStack_.begin(), focusViewStack_.end(),
+                focusViewWeak) != focusViewStack_.end()) {
+    focusViewStack_.remove(focusViewWeak);
+  }
+  focusViewStack_.emplace_back(focusViewWeak);
+  lastFocusView_ = focusViewWeak;
+
+  // do not set LastWeakFocus to Previous node/scope in focusView when
+  // FocusViewShow trigger by FocusStep
+  if (!isTriggerByStep) {
+    lastFocusView = lastFocusView_.Upgrade();
+    if (!lastFocusView) {
+      return;
+    }
+    auto lastFocusViewHub = lastFocusView->GetFocusHub();
+    if (lastFocusViewHub) {
+      lastFocusViewHub->SetLastWeakFocusToPreviousInFocusView();
+    }
+  }
+}
+
+void FocusManager::FocusViewHide(const RefPtr<FocusView> &focusView) {
+  CHECK_NULL_VOID(focusView);
+  focusView->LostViewFocus();
+  auto lastFocusView = lastFocusView_.Upgrade();
+  if (lastFocusView && (lastFocusView == focusView ||
+                        lastFocusView->IsChildFocusViewOf(focusView))) {
+    lastFocusView_ = nullptr;
+  }
+}
+
+void FocusManager::FocusViewClose(const RefPtr<FocusView> &focusView) {
+  CHECK_NULL_VOID(focusView);
+  focusView->LostViewFocus();
+  focusView->SetIsViewHasShow(false);
+  for (auto iter = focusViewStack_.begin(); iter != focusViewStack_.end();) {
+    auto view = (*iter).Upgrade();
+    if (view && (view == focusView || view->IsChildFocusViewOf(focusView))) {
+      auto focusHub = view->GetFocusHub();
+      if (focusHub) {
+        focusHub->RemoveFocusScopeIdAndPriority();
+      }
+      iter = focusViewStack_.erase(iter);
+    } else {
+      ++iter;
+    }
+  }
+  if (focusViewStack_.empty()) {
+    lastFocusView_ = nullptr;
+    return;
+  }
+  if (focusViewStack_.back() != lastFocusView_) {
+    lastFocusView_ = focusViewStack_.back();
+  }
+}
+
+void FocusManager::FlushFocusView() {
+  auto lastFocusView = lastFocusView_.Upgrade();
+  auto lastFocusViewHub =
+      lastFocusView ? lastFocusView->GetFocusHub() : nullptr;
+  if (lastFocusViewHub && lastFocusViewHub->IsCurrentFocus()) {
+    return;
+  }
+  RefPtr<FocusView> currFocusView = nullptr;
+  for (const auto &weakView : focusViewStack_) {
+    auto view = weakView.Upgrade();
+    auto viewHub = view ? view->GetFocusHub() : nullptr;
+    if (!viewHub || !viewHub->IsCurrentFocus()) {
+      continue;
+    }
+    if (currFocusView && currFocusView->IsChildFocusViewOf(view)) {
+      continue;
+    }
+    currFocusView = view;
+  }
+  lastFocusView_ = currFocusView
+                       ? AceType::WeakClaim(AceType::RawPtr(currFocusView))
+                       : nullptr;
+}
+
+void FocusManager::GetFocusViewMap(FocusViewMap &focusViewMap) {
+  for (const auto &focusViewWeak : focusViewStack_) {
+    auto focusView = focusViewWeak.Upgrade();
+    if (!focusView) {
+      continue;
+    }
+    auto focusViewId = focusView->GetFrameId();
+    auto entryFocusView = focusView->GetEntryFocusView();
+    if (entryFocusView && entryFocusView != focusView) {
+      auto entryFocusViewId = entryFocusView->GetFrameId();
+      auto entryFocusViewWeak =
+          AceType::WeakClaim(AceType::RawPtr(entryFocusView));
+      auto iter = focusViewMap.find(entryFocusViewId);
+      if (iter == focusViewMap.end()) {
+        focusViewMap[entryFocusViewId] = {entryFocusViewWeak, {focusViewWeak}};
+      } else {
+        iter->second.second.emplace_back(focusViewWeak);
+      }
+    } else {
+      focusViewMap[focusViewId] = {focusViewWeak, {}};
+    }
+  }
+}
+
+void FocusManager::PaintFocusState() {
+  auto pipeline = pipeline_.Upgrade();
+  CHECK_NULL_VOID(pipeline);
+  auto rootNode = pipeline->GetRootElement();
+  CHECK_NULL_VOID(rootNode);
+  auto rootFocusHub = rootNode->GetFocusHub();
+  CHECK_NULL_VOID(rootFocusHub);
+  if (!pipeline->GetIsFocusActive()) {
+    return;
+  }
+  rootFocusHub->ClearAllFocusState();
+  rootFocusHub->PaintAllFocusState();
+}
+
+void FocusManager::DumpFocusManager() {
+  if (!DumpLog::GetInstance().GetDumpFile()) {
+    return;
+  }
+  DumpLog::GetInstance().Print("Focus view:");
+  std::unordered_map<
+      int32_t, std::pair<WeakPtr<FocusView>, std::list<WeakPtr<FocusView>>>>
+      focusViewMap;
+  GetFocusViewMap(focusViewMap);
+  for (const auto &focusViewInfo : focusViewMap) {
+    auto focusView = focusViewInfo.second.first.Upgrade();
+    if (!focusView) {
+      continue;
+    }
+    auto childFocusViewWeakList = focusViewInfo.second.second;
+    bool isFocusedView = false;
     auto lastFocusView = lastFocusView_.Upgrade();
-    if (lastFocusView) {
-        if (lastFocusView == focusView || lastFocusView->IsChildFocusViewOf(focusView)) {
-            return;
-        }
-        if (!focusView->IsChildFocusViewOf(lastFocusView)) {
-            lastFocusView->LostViewFocus();
-        }
+    auto lastEntryFocusView =
+        lastFocusView ? lastFocusView->GetEntryFocusView() : nullptr;
+    if (focusView == lastEntryFocusView) {
+      isFocusedView = true;
     }
-
-    auto focusViewWeak = AceType::WeakClaim(AceType::RawPtr(focusView));
-    if (std::find(focusViewStack_.begin(), focusViewStack_.end(), focusViewWeak) != focusViewStack_.end()) {
-        focusViewStack_.remove(focusViewWeak);
+    std::string information = focusView->GetFrameName();
+    information += isFocusedView ? "(*)" : "";
+    information += " id:" + std::to_string(focusView->GetFrameId());
+    DumpLog::GetInstance().Print(
+        0, information, static_cast<int32_t>(childFocusViewWeakList.size()));
+    for (const auto &childWeak : childFocusViewWeakList) {
+      auto child = childWeak.Upgrade();
+      if (!child) {
+        continue;
+      }
+      std::string childInformation = child->GetFrameName();
+      childInformation += child == lastFocusView ? "(*)" : "";
+      childInformation += " id:" + std::to_string(child->GetFrameId());
+      DumpLog::GetInstance().Print(1, childInformation, 0);
     }
-    focusViewStack_.emplace_back(focusViewWeak);
-    lastFocusView_ = focusViewWeak;
-
-    // do not set LastWeakFocus to Previous node/scope in focusView when FocusViewShow trigger by FocusStep
-    if (!isTriggerByStep) {
-        lastFocusView = lastFocusView_.Upgrade();
-        if (!lastFocusView) {
-            return;
-        }
-        auto lastFocusViewHub = lastFocusView->GetFocusHub();
-        if (lastFocusViewHub) {
-            lastFocusViewHub->SetLastWeakFocusToPreviousInFocusView();
-        }
-    }
+  }
 }
 
-void FocusManager::FocusViewHide(const RefPtr<FocusView>& focusView)
-{
-    CHECK_NULL_VOID(focusView);
-    focusView->LostViewFocus();
-    auto lastFocusView = lastFocusView_.Upgrade();
-    if (lastFocusView && (lastFocusView == focusView || lastFocusView->IsChildFocusViewOf(focusView))) {
-        lastFocusView_ = nullptr;
+bool FocusManager::AddFocusScope(const std::string &focusScopeId,
+                                 const RefPtr<FocusHub> &scopeFocusHub) {
+  auto iter = focusHubScopeMap_.find(focusScopeId);
+  if (iter != focusHubScopeMap_.end()) {
+    auto focusScope = iter->second.first.Upgrade();
+    if (!focusScope) {
+      iter->second.first = scopeFocusHub;
+      return true;
     }
+    return false;
+  } else {
+    focusHubScopeMap_[focusScopeId] = {scopeFocusHub, {}};
+  }
+  return true;
 }
 
-void FocusManager::FocusViewClose(const RefPtr<FocusView>& focusView)
-{
-    CHECK_NULL_VOID(focusView);
-    focusView->LostViewFocus();
-    focusView->SetIsViewHasShow(false);
-    for (auto iter = focusViewStack_.begin(); iter != focusViewStack_.end();) {
-        auto view = (*iter).Upgrade();
-        if (view && (view == focusView || view->IsChildFocusViewOf(focusView))) {
-            auto focusHub = view->GetFocusHub();
-            if (focusHub) {
-                focusHub->RemoveFocusScopeIdAndPriority();
-            }
-            iter = focusViewStack_.erase(iter);
-        } else {
-            ++iter;
-        }
-    }
-    if (focusViewStack_.empty()) {
-        lastFocusView_ = nullptr;
-        return;
-    }
-    if (focusViewStack_.back() != lastFocusView_) {
-        lastFocusView_ = focusViewStack_.back();
-    }
-}
-
-void FocusManager::FlushFocusView()
-{
-    auto lastFocusView = lastFocusView_.Upgrade();
-    auto lastFocusViewHub = lastFocusView ? lastFocusView->GetFocusHub() : nullptr;
-    if (lastFocusViewHub && lastFocusViewHub->IsCurrentFocus()) {
-        return;
-    }
-    RefPtr<FocusView> currFocusView = nullptr;
-    for (const auto& weakView : focusViewStack_) {
-        auto view = weakView.Upgrade();
-        auto viewHub = view ? view->GetFocusHub() : nullptr;
-        if (!viewHub || !viewHub->IsCurrentFocus()) {
-            continue;
-        }
-        if (currFocusView && currFocusView->IsChildFocusViewOf(view)) {
-            continue;
-        }
-        currFocusView = view;
-    }
-    lastFocusView_ = currFocusView ? AceType::WeakClaim(AceType::RawPtr(currFocusView)) : nullptr;
-}
-
-void FocusManager::GetFocusViewMap(FocusViewMap& focusViewMap)
-{
-    for (const auto& focusViewWeak : focusViewStack_) {
-        auto focusView = focusViewWeak.Upgrade();
-        if (!focusView) {
-            continue;
-        }
-        auto focusViewId = focusView->GetFrameId();
-        auto entryFocusView = focusView->GetEntryFocusView();
-        if (entryFocusView && entryFocusView != focusView) {
-            auto entryFocusViewId = entryFocusView->GetFrameId();
-            auto entryFocusViewWeak = AceType::WeakClaim(AceType::RawPtr(entryFocusView));
-            auto iter = focusViewMap.find(entryFocusViewId);
-            if (iter == focusViewMap.end()) {
-                focusViewMap[entryFocusViewId] = { entryFocusViewWeak, { focusViewWeak } };
-            } else {
-                iter->second.second.emplace_back(focusViewWeak);
-            }
-        } else {
-            focusViewMap[focusViewId] = { focusViewWeak, {} };
-        }
-    }
-}
-
-void FocusManager::PaintFocusState()
-{
-    auto pipeline = pipeline_.Upgrade();
-    CHECK_NULL_VOID(pipeline);
-    auto rootNode = pipeline->GetRootElement();
-    CHECK_NULL_VOID(rootNode);
-    auto rootFocusHub = rootNode->GetFocusHub();
-    CHECK_NULL_VOID(rootFocusHub);
-    if (!pipeline->GetIsFocusActive()) {
-        return;
-    }
-    rootFocusHub->ClearAllFocusState();
-    rootFocusHub->PaintAllFocusState();
-}
-
-
-void FocusManager::DumpFocusManager()
-{
-    if (!DumpLog::GetInstance().GetDumpFile()) {
-        return;
-    }
-    DumpLog::GetInstance().Print("Focus view:");
-    std::unordered_map<int32_t, std::pair<WeakPtr<FocusView>, std::list<WeakPtr<FocusView>>>> focusViewMap;
-    GetFocusViewMap(focusViewMap);
-    for (const auto& focusViewInfo : focusViewMap) {
-        auto focusView = focusViewInfo.second.first.Upgrade();
-        if (!focusView) {
-            continue;
-        }
-        auto childFocusViewWeakList = focusViewInfo.second.second;
-        bool isFocusedView = false;
-        auto lastFocusView = lastFocusView_.Upgrade();
-        auto lastEntryFocusView = lastFocusView ? lastFocusView->GetEntryFocusView() : nullptr;
-        if (focusView == lastEntryFocusView) {
-            isFocusedView = true;
-        }
-        std::string information = focusView->GetFrameName();
-        information += isFocusedView ? "(*)" : "";
-        information += " id:" + std::to_string(focusView->GetFrameId());
-        DumpLog::GetInstance().Print(0, information, static_cast<int32_t>(childFocusViewWeakList.size()));
-        for (const auto& childWeak : childFocusViewWeakList) {
-            auto child = childWeak.Upgrade();
-            if (!child) {
-                continue;
-            }
-            std::string childInformation = child->GetFrameName();
-            childInformation += child == lastFocusView ? "(*)" : "";
-            childInformation += " id:" + std::to_string(child->GetFrameId());
-            DumpLog::GetInstance().Print(1, childInformation, 0);
-        }
-    }
-}
-
-bool FocusManager::AddFocusScope(const std::string& focusScopeId, const RefPtr<FocusHub>& scopeFocusHub)
-{
-    auto iter = focusHubScopeMap_.find(focusScopeId);
-    if (iter != focusHubScopeMap_.end()) {
-        auto focusScope = iter->second.first.Upgrade();
-        if (!focusScope) {
-            iter->second.first = scopeFocusHub;
-            return true;
-        }
-        return false;
+void FocusManager::RemoveFocusScope(const std::string &focusScopeId) {
+  auto iter = focusHubScopeMap_.find(focusScopeId);
+  if (iter != focusHubScopeMap_.end()) {
+    if (iter->second.second.empty()) {
+      focusHubScopeMap_.erase(iter);
     } else {
-        focusHubScopeMap_[focusScopeId] = { scopeFocusHub, {} };
+      iter->second.first = nullptr;
     }
-    return true;
+  }
 }
 
-void FocusManager::RemoveFocusScope(const std::string& focusScopeId)
-{
-    auto iter = focusHubScopeMap_.find(focusScopeId);
-    if (iter != focusHubScopeMap_.end()) {
-        if (iter->second.second.empty()) {
-            focusHubScopeMap_.erase(iter);
-        } else {
-            iter->second.first = nullptr;
-        }
-    }
-}
-
-void FocusManager::AddScopePriorityNode(const std::string& focusScopeId, const RefPtr<FocusHub>& priorFocusHub,
-    bool pushFront)
-{
-    auto iter = focusHubScopeMap_.find(focusScopeId);
-    if (iter != focusHubScopeMap_.end()) {
-        if (pushFront) {
-            iter->second.second.emplace_front(priorFocusHub);
-        } else {
-            iter->second.second.emplace_back(priorFocusHub);
-        }
+void FocusManager::AddScopePriorityNode(const std::string &focusScopeId,
+                                        const RefPtr<FocusHub> &priorFocusHub,
+                                        bool pushFront) {
+  auto iter = focusHubScopeMap_.find(focusScopeId);
+  if (iter != focusHubScopeMap_.end()) {
+    if (pushFront) {
+      iter->second.second.emplace_front(priorFocusHub);
     } else {
-        focusHubScopeMap_[focusScopeId] = { nullptr, { priorFocusHub } };
+      iter->second.second.emplace_back(priorFocusHub);
     }
+  } else {
+    focusHubScopeMap_[focusScopeId] = {nullptr, {priorFocusHub}};
+  }
 }
 
-void FocusManager::RemoveScopePriorityNode(const std::string& focusScopeId, const RefPtr<FocusHub>& priorFocusHub)
-{
-    auto iter = focusHubScopeMap_.find(focusScopeId);
-    if (iter != focusHubScopeMap_.end()) {
-        if (iter->second.second.empty()) {
-            return;
-        }
-        iter->second.second.remove(priorFocusHub);
-        auto focusScope = iter->second.first.Upgrade();
-        if (!focusScope && iter->second.second.empty()) {
-            focusHubScopeMap_.erase(iter);
-        }
+void FocusManager::RemoveScopePriorityNode(
+    const std::string &focusScopeId, const RefPtr<FocusHub> &priorFocusHub) {
+  auto iter = focusHubScopeMap_.find(focusScopeId);
+  if (iter != focusHubScopeMap_.end()) {
+    if (iter->second.second.empty()) {
+      return;
     }
-}
-
-std::optional<std::list<WeakPtr<FocusHub>>*> FocusManager::GetFocusScopePriorityList(const std::string& focusScopeId)
-{
-    auto iter = focusHubScopeMap_.find(focusScopeId);
-    if (iter != focusHubScopeMap_.end()) {
-        if (!iter->second.second.empty()) {
-            return &(iter->second.second);
-        }
+    iter->second.second.remove(priorFocusHub);
+    auto focusScope = iter->second.first.Upgrade();
+    if (!focusScope && iter->second.second.empty()) {
+      focusHubScopeMap_.erase(iter);
     }
-    return std::nullopt;
+  }
 }
 
-void FocusManager::UpdateCurrentFocus(const RefPtr<FocusHub>& current, SwitchingUpdateReason reason)
-{
-    if (isSwitchingFocus_.value_or(false)) {
-        switchingFocus_ = current;
-        updateReason = reason;
+std::optional<std::list<WeakPtr<FocusHub>> *>
+FocusManager::GetFocusScopePriorityList(const std::string &focusScopeId) {
+  auto iter = focusHubScopeMap_.find(focusScopeId);
+  if (iter != focusHubScopeMap_.end()) {
+    if (!iter->second.second.empty()) {
+      return &(iter->second.second);
     }
+  }
+  return std::nullopt;
 }
 
-RefPtr<FocusHub> FocusManager::GetCurrentFocus()
-{
-    return currentFocus_.Upgrade();
+void FocusManager::UpdateCurrentFocus(const RefPtr<FocusHub> &current,
+                                      SwitchingUpdateReason reason) {
+  if (isSwitchingFocus_.value_or(false)) {
+    switchingFocus_ = current;
+    updateReason = reason;
+  }
 }
 
-int32_t FocusManager::AddFocusListener(FocusChangeCallback&& callback)
-{
-    // max callbacks count: INT32_MAX - 1
-    if (listeners_.size() == static_cast<size_t>(std::numeric_limits<int32_t>::max() - 1)) {
-        return -1;
+RefPtr<FocusHub> FocusManager::GetCurrentFocus() {
+  return currentFocus_.Upgrade();
+}
+
+int32_t FocusManager::AddFocusListener(FocusChangeCallback &&callback) {
+  // max callbacks count: INT32_MAX - 1
+  if (listeners_.size() ==
+      static_cast<size_t>(std::numeric_limits<int32_t>::max() - 1)) {
+    return -1;
+  }
+  int32_t handler = nextListenerHdl_;
+  listeners_.emplace(handler, std::move(callback));
+
+  do {
+    nextListenerHdl_ = (nextListenerHdl_ == std::numeric_limits<int32_t>::max())
+                           ? 0
+                           : ++nextListenerHdl_;
+  } while (listeners_.count(nextListenerHdl_) != 0);
+  return handler;
+}
+
+void FocusManager::RemoveFocusListener(int32_t handler) {
+  listeners_.erase(handler);
+}
+
+RefPtr<FocusManager> FocusManager::GetFocusManager(RefPtr<FrameNode> &node) {
+  auto context = node->GetContextRefPtr();
+  CHECK_NULL_RETURN(context, nullptr);
+  auto focusManager = context->GetFocusManager();
+  return focusManager;
+}
+
+void FocusManager::FocusSwitchingStart(const RefPtr<FocusHub> &focusHub,
+                                       SwitchingStartReason reason) {
+  isSwitchingFocus_ = true;
+  switchingFocus_ = focusHub;
+  startReason = reason;
+}
+
+void FocusManager::FocusSwitchingEnd(SwitchingEndReason reason) {
+  // While switching window, focus may move by steps.(WindowFocus/FlushFocus)
+  // Merge all steps together as a single movement.
+  if (!isSwitchingFocus_.value_or(false)) {
+    return;
+  }
+  if (!isSwitchingWindow_) {
+    TAG_LOGI(
+        AceLogTag::ACE_FOCUS,
+        "FocusSwitching end, startReason: %{public}d, endReason: %{public}d, "
+        "updateReason: %{public}d",
+        startReason.value_or(SwitchingStartReason::DEFAULT), reason,
+        updateReason.value_or(SwitchingUpdateReason::DEFAULT));
+    for (auto &[_, cb] : listeners_) {
+      cb(currentFocus_, switchingFocus_);
     }
-    int32_t handler = nextListenerHdl_;
-    listeners_.emplace(handler, std::move(callback));
-
-    do {
-        nextListenerHdl_ = (nextListenerHdl_ == std::numeric_limits<int32_t>::max()) ? 0 : ++nextListenerHdl_;
-    } while (listeners_.count(nextListenerHdl_) != 0);
-    return handler;
+    currentFocus_ = switchingFocus_;
+    isSwitchingFocus_.reset();
+    startReason.reset();
+    updateReason.reset();
+  } else {
+    isSwitchingFocus_ = false;
+    endReason = reason;
+  }
 }
 
-void FocusManager::RemoveFocusListener(int32_t handler)
-{
-    listeners_.erase(handler);
-}
+void FocusManager::WindowFocusMoveStart() { isSwitchingWindow_ = true; }
 
-RefPtr<FocusManager> FocusManager::GetFocusManager(RefPtr<FrameNode>& node)
-{
-    auto context = node->GetContextRefPtr();
-    CHECK_NULL_RETURN(context, nullptr);
-    auto focusManager = context->GetFocusManager();
-    return focusManager;
-}
-
-void FocusManager::FocusSwitchingStart(const RefPtr<FocusHub>& focusHub,
-    SwitchingStartReason reason)
-{
-    isSwitchingFocus_ = true;
-    switchingFocus_ = focusHub;
-    startReason = reason;
-}
-
-void FocusManager::FocusSwitchingEnd(SwitchingEndReason reason)
-{
-    // While switching window, focus may move by steps.(WindowFocus/FlushFocus)
-    // Merge all steps together as a single movement.
-    if (!isSwitchingFocus_.value_or(false)) {
-        return;
+void FocusManager::WindowFocusMoveEnd() {
+  isSwitchingWindow_ = false;
+  if (!isSwitchingFocus_.value_or(true)) {
+    TAG_LOGI(
+        AceLogTag::ACE_FOCUS,
+        "WindowFocusMove end, startReason: %{public}d, endReason: %{public}d, "
+        "updateReason: %{public}d",
+        startReason.value_or(SwitchingStartReason::DEFAULT),
+        endReason.value_or(SwitchingEndReason::DEFAULT),
+        updateReason.value_or(SwitchingUpdateReason::DEFAULT));
+    for (auto &[_, cb] : listeners_) {
+      cb(currentFocus_, switchingFocus_);
     }
-    if (!isSwitchingWindow_) {
-        TAG_LOGI(AceLogTag::ACE_FOCUS, "FocusSwitching end, startReason: %{public}d, endReason: %{public}d, "
-            "updateReason: %{public}d",
-            startReason.value_or(SwitchingStartReason::DEFAULT),
-            reason, updateReason.value_or(SwitchingUpdateReason::DEFAULT));
-        for (auto& [_, cb] : listeners_) {
-            cb(currentFocus_, switchingFocus_);
-        }
-        currentFocus_ = switchingFocus_;
-        isSwitchingFocus_.reset();
-        startReason.reset();
-        updateReason.reset();
-    } else {
-        isSwitchingFocus_ = false;
-        endReason = reason;
-    }
+    currentFocus_ = switchingFocus_;
+    isSwitchingFocus_.reset();
+    startReason.reset();
+    updateReason.reset();
+    endReason.reset();
+  }
 }
 
-void FocusManager::WindowFocusMoveStart()
-{
-    isSwitchingWindow_ = true;
+void FocusManager::FocusGuard::CreateFocusGuard(
+    const RefPtr<FocusHub> &focusHub, const RefPtr<FocusManager> &focusManager,
+    SwitchingStartReason reason) {
+  CHECK_NULL_VOID(focusHub);
+  CHECK_NULL_VOID(focusManager);
+  if (focusManager->isSwitchingFocus_.value_or(false)) {
+    return;
+  }
+  focusManager->FocusSwitchingStart(focusHub, reason);
+  focusMng_ = focusManager;
 }
 
-void FocusManager::WindowFocusMoveEnd()
-{
-    isSwitchingWindow_ = false;
-    if (!isSwitchingFocus_.value_or(true)) {
-        TAG_LOGI(AceLogTag::ACE_FOCUS, "WindowFocusMove end, startReason: %{public}d, endReason: %{public}d, "
-            "updateReason: %{public}d",
-            startReason.value_or(SwitchingStartReason::DEFAULT),
-            endReason.value_or(SwitchingEndReason::DEFAULT),
-            updateReason.value_or(SwitchingUpdateReason::DEFAULT));
-        for (auto& [_, cb] : listeners_) {
-            cb(currentFocus_, switchingFocus_);
-        }
-        currentFocus_ = switchingFocus_;
-        isSwitchingFocus_.reset();
-        startReason.reset();
-        updateReason.reset();
-        endReason.reset();
-    }
+FocusManager::FocusGuard::FocusGuard(const RefPtr<FocusHub> &focusHub,
+                                     SwitchingStartReason reason) {
+  RefPtr<FocusHub> hub = focusHub;
+  if (!focusHub || !focusHub->GetFocusManager()) {
+    auto curFocusView = FocusView::GetCurrentFocusView();
+    CHECK_NULL_VOID(curFocusView);
+    auto curFocusViewHub = curFocusView->GetFocusHub();
+    CHECK_NULL_VOID(curFocusViewHub);
+    hub = curFocusViewHub;
+  }
+  auto mng = hub->GetFocusManager();
+  CreateFocusGuard(hub, mng, reason);
 }
 
-void FocusManager::FocusGuard::CreateFocusGuard(const RefPtr<FocusHub>& focusHub,
-    const RefPtr<FocusManager>& focusManager, SwitchingStartReason reason)
-{
-    CHECK_NULL_VOID(focusHub);
-    CHECK_NULL_VOID(focusManager);
-    if (focusManager->isSwitchingFocus_.value_or(false)) {
-        return;
-    }
-    focusManager->FocusSwitchingStart(focusHub, reason);
-    focusMng_ = focusManager;
+FocusManager::FocusGuard::~FocusGuard() {
+  if (focusMng_) {
+    focusMng_->FocusSwitchingEnd();
+  }
 }
 
-FocusManager::FocusGuard::FocusGuard(const RefPtr<FocusHub>& focusHub,
-    SwitchingStartReason reason)
-{
-    RefPtr<FocusHub> hub = focusHub;
-    if (!focusHub ||!focusHub->GetFocusManager()) {
-        auto curFocusView = FocusView::GetCurrentFocusView();
-        CHECK_NULL_VOID(curFocusView);
-        auto curFocusViewHub = curFocusView->GetFocusHub();
-        CHECK_NULL_VOID(curFocusViewHub);
-        hub = curFocusViewHub;
+void FocusManager::WindowFocus(bool isFocus) {
+  if (!isFocus) {
+    return;
+  }
+  WindowFocusMoveStart();
+  FocusManager::FocusGuard guard(GetCurrentFocus(),
+                                 SwitchingStartReason::WINDOW_FOCUS);
+  auto curFocusView = GetLastFocusView().Upgrade();
+  auto curFocusViewHub = curFocusView ? curFocusView->GetFocusHub() : nullptr;
+  if (!curFocusViewHub) {
+    TAG_LOGW(AceLogTag::ACE_FOCUS, "Current focus view can not found!");
+  } else if (curFocusView->GetIsViewHasFocused() &&
+             !curFocusViewHub->IsCurrentFocus()) {
+    TAG_LOGI(AceLogTag::ACE_FOCUS,
+             "Request focus on current focus view: %{public}s/%{public}d",
+             curFocusView->GetFrameName().c_str(), curFocusView->GetFrameId());
+    curFocusViewHub->RequestFocusImmediately();
+  } else {
+    auto container = Container::Current();
+    if (container &&
+        (container->IsUIExtensionWindow() || container->IsDynamicRender())) {
+      curFocusView->SetIsViewRootScopeFocused(false);
+      curFocusView->RequestDefaultFocus();
     }
-    auto mng = hub->GetFocusManager();
-    CreateFocusGuard(hub, mng, reason);
-}
+  }
 
-FocusManager::FocusGuard::~FocusGuard()
-{
-    if (focusMng_) {
-        focusMng_->FocusSwitchingEnd();
-    }
-}
-
-void FocusManager::WindowFocus(bool isFocus)
-{
-    if (!isFocus) {
-        return;
-    }
-    WindowFocusMoveStart();
-    FocusManager::FocusGuard guard(GetCurrentFocus(), SwitchingStartReason::WINDOW_FOCUS);
-    auto curFocusView = GetLastFocusView().Upgrade();
-    auto curFocusViewHub = curFocusView ? curFocusView->GetFocusHub() : nullptr;
-    if (!curFocusViewHub) {
-        TAG_LOGW(AceLogTag::ACE_FOCUS, "Current focus view can not found!");
-    } else if (curFocusView->GetIsViewHasFocused() && !curFocusViewHub->IsCurrentFocus()) {
-        TAG_LOGI(AceLogTag::ACE_FOCUS, "Request focus on current focus view: %{public}s/%{public}d",
-            curFocusView->GetFrameName().c_str(), curFocusView->GetFrameId());
-        curFocusViewHub->RequestFocusImmediately();
-    } else {
-        auto container = Container::Current();
-        if (container && (container->IsUIExtensionWindow() || container->IsDynamicRender())) {
-            curFocusView->SetIsViewRootScopeFocused(false);
-            curFocusView->RequestDefaultFocus();
-        }
-    }
-
-    auto pipeline = pipeline_.Upgrade();
-    CHECK_NULL_VOID(pipeline);
-    auto root = pipeline->GetRootElement();
-    CHECK_NULL_VOID(root);
-    auto rootFocusHub = root->GetFocusHub();
-    CHECK_NULL_VOID(rootFocusHub);
-    if (!rootFocusHub->IsCurrentFocus()) {
-        auto focusDepend = rootFocusHub->GetFocusDependence();
-        rootFocusHub->SetFocusDependence(FocusDependence::SELF);
-        rootFocusHub->RequestFocusImmediately();
-        rootFocusHub->SetFocusDependence(focusDepend);
-    }
-    pipeline->RequestFrame();
+  auto pipeline = pipeline_.Upgrade();
+  CHECK_NULL_VOID(pipeline);
+  auto root = pipeline->GetRootElement();
+  CHECK_NULL_VOID(root);
+  auto rootFocusHub = root->GetFocusHub();
+  CHECK_NULL_VOID(rootFocusHub);
+  if (!rootFocusHub->IsCurrentFocus()) {
+    auto focusDepend = rootFocusHub->GetFocusDependence();
+    rootFocusHub->SetFocusDependence(FocusDependence::SELF);
+    rootFocusHub->RequestFocusImmediately();
+    rootFocusHub->SetFocusDependence(focusDepend);
+  }
+  pipeline->RequestFrame();
 }
 } // namespace OHOS::Ace::NG

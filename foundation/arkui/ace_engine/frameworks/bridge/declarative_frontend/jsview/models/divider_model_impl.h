@@ -22,11 +22,11 @@ namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT DividerModelImpl : public DividerModel {
 public:
-    void Create() override;
-    void Vertical(bool value) override;
-    void DividerColor(const Color& value) override;
-    void StrokeWidth(const Dimension& value) override;
-    void LineCap(const enum LineCap& value) override;
+  void Create() override;
+  void Vertical(bool value) override;
+  void DividerColor(const Color &value) override;
+  void StrokeWidth(const Dimension &value) override;
+  void LineCap(const enum LineCap &value) override;
 };
 
 } // namespace OHOS::Ace::Framework

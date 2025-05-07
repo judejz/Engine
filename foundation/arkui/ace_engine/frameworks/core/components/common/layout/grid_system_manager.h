@@ -27,63 +27,61 @@ namespace OHOS::Ace {
 
 class GridColumnInfo;
 struct SystemGridInfo {
-    SystemGridInfo() = default;
-    SystemGridInfo(
-        GridSizeType sizeType, const Dimension& gutter, const Dimension& margin, int32_t columns, int32_t maxColumns)
-        : sizeType(sizeType), gutter(gutter), margin(margin), columns(columns), maxColumns(maxColumns)
-    {}
-    SystemGridInfo(GridSizeType sizeType, const Dimension& gutter, const Dimension& margin, int32_t columns)
-        : sizeType(sizeType), gutter(gutter), margin(margin), columns(columns), maxColumns(columns)
-    {}
-    ACE_FORCE_EXPORT std::string ToString() const;
+  SystemGridInfo() = default;
+  SystemGridInfo(GridSizeType sizeType, const Dimension &gutter,
+                 const Dimension &margin, int32_t columns, int32_t maxColumns)
+      : sizeType(sizeType), gutter(gutter), margin(margin), columns(columns),
+        maxColumns(maxColumns) {}
+  SystemGridInfo(GridSizeType sizeType, const Dimension &gutter,
+                 const Dimension &margin, int32_t columns)
+      : sizeType(sizeType), gutter(gutter), margin(margin), columns(columns),
+        maxColumns(columns) {}
+  ACE_FORCE_EXPORT std::string ToString() const;
 
-    GridSizeType sizeType = GridSizeType::UNDEFINED;
-    Dimension gutter;
-    Dimension margin;
-    int32_t columns = 0;
-    int32_t maxColumns = 0;
+  GridSizeType sizeType = GridSizeType::UNDEFINED;
+  Dimension gutter;
+  Dimension margin;
+  int32_t columns = 0;
+  int32_t maxColumns = 0;
 };
 
 class ACE_FORCE_EXPORT GridSystemManager final {
 public:
-    ~GridSystemManager() = default;
-    ACE_EXPORT static GridSystemManager& GetInstance();
+  ~GridSystemManager() = default;
+  ACE_EXPORT static GridSystemManager &GetInstance();
 
-    const SystemGridInfo& GetCurrentGridInfo();
+  const SystemGridInfo &GetCurrentGridInfo();
 
-    static SystemGridInfo GetSystemGridInfo(const GridSizeType& sizeType);
-    static RefPtr<GridColumnInfo> GetInfoByType(const GridColumnType& type);
-    // width is use px unit.
-    SystemGridInfo GetSystemGridInfo(const GridTemplateType& templateType, double width);
-    double GetScreenWidth(const RefPtr<PipelineBase>& pipeline = nullptr) const
-    {
-        return ScreenSystemManager::GetInstance().GetScreenWidth(pipeline);
-    }
+  static SystemGridInfo GetSystemGridInfo(const GridSizeType &sizeType);
+  static RefPtr<GridColumnInfo> GetInfoByType(const GridColumnType &type);
+  // width is use px unit.
+  SystemGridInfo GetSystemGridInfo(const GridTemplateType &templateType,
+                                   double width);
+  double GetScreenWidth(const RefPtr<PipelineBase> &pipeline = nullptr) const {
+    return ScreenSystemManager::GetInstance().GetScreenWidth(pipeline);
+  }
 
-    double GetDipScale() const
-    {
-        return ScreenSystemManager::GetInstance().GetDipScale();
-    }
+  double GetDipScale() const {
+    return ScreenSystemManager::GetInstance().GetDipScale();
+  }
 
-    GridSizeType GetCurrentSize() const
-    {
-        return ScreenSystemManager::GetInstance().GetCurrentSize();
-    }
+  GridSizeType GetCurrentSize() const {
+    return ScreenSystemManager::GetInstance().GetCurrentSize();
+  }
 
-    double GetDensity() const
-    {
-        return ScreenSystemManager::GetInstance().GetDensity();
-    }
+  double GetDensity() const {
+    return ScreenSystemManager::GetInstance().GetDensity();
+  }
 
 private:
-    GridSystemManager() = default;
+  GridSystemManager() = default;
 
-    static GridSystemManager* instance_;
-    static std::mutex mutex_;
+  static GridSystemManager *instance_;
+  static std::mutex mutex_;
 
-    SystemGridInfo systemGridInfo_;
+  SystemGridInfo systemGridInfo_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(GridSystemManager);
+  ACE_DISALLOW_COPY_AND_MOVE(GridSystemManager);
 };
 
 } // namespace OHOS::Ace

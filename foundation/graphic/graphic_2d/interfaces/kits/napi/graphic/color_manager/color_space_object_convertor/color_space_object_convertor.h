@@ -24,10 +24,14 @@
 
 namespace OHOS {
 namespace ColorManager {
-napi_value CreateJsColorSpaceObject(napi_env env, std::shared_ptr<ColorSpace>& colorSpace);
-napi_value CreateJsSendableColorSpaceObject(napi_env env, std::shared_ptr<ColorSpace>& colorSpace);
-std::shared_ptr<ColorSpace> GetColorSpaceByJSObject(napi_env env, napi_value object);
-}  // namespace ColorManager
-}  // namespace OHOS
+napi_value CreateJsColorSpaceObject(napi_env env,
+                                    std::shared_ptr<ColorSpace> &colorSpace);
+napi_value
+CreateJsSendableColorSpaceObject(napi_env env,
+                                 std::shared_ptr<ColorSpace> &colorSpace);
+std::shared_ptr<ColorSpace> GetColorSpaceByJSObject(napi_env env,
+                                                    napi_value object);
+} // namespace ColorManager
+} // namespace OHOS
 
 #endif // OHOS_COLOR_SPACE_OBJECT_CONVERTOR_H

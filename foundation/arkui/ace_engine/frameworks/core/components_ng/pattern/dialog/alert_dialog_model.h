@@ -23,18 +23,21 @@
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT AlertDialogModel {
 public:
-    static AlertDialogModel* GetInstance();
-    virtual ~AlertDialogModel() = default;
-    virtual void SetParseButtonObj(std::function<void()>&& eventFuncImpl, ButtonInfo& buttonInfo, DialogProperties& arg,
-        const std::string& property) = 0;
-    virtual void SetOnCancel(std::function<void()>&& eventFunc, DialogProperties& arg) = 0;
-    virtual void SetShowDialog(const DialogProperties& arg) = 0;
-    virtual void SetOnWillDismiss(std::function<void(const int32_t& info)>&& onWillDismissFunc,
-        DialogProperties& arg) {};
+  static AlertDialogModel *GetInstance();
+  virtual ~AlertDialogModel() = default;
+  virtual void SetParseButtonObj(std::function<void()> &&eventFuncImpl,
+                                 ButtonInfo &buttonInfo, DialogProperties &arg,
+                                 const std::string &property) = 0;
+  virtual void SetOnCancel(std::function<void()> &&eventFunc,
+                           DialogProperties &arg) = 0;
+  virtual void SetShowDialog(const DialogProperties &arg) = 0;
+  virtual void
+  SetOnWillDismiss(std::function<void(const int32_t &info)> &&onWillDismissFunc,
+                   DialogProperties &arg){};
 
 private:
-    static std::unique_ptr<AlertDialogModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<AlertDialogModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

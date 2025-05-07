@@ -29,76 +29,76 @@
 namespace OHOS::Ace {
 
 class ListLayoutManager : public LayoutManager {
-    DECLARE_ACE_TYPE(ListLayoutManager, LayoutManager);
+  DECLARE_ACE_TYPE(ListLayoutManager, LayoutManager);
 
 public:
-    explicit ListLayoutManager(RenderList& renderList);
+  explicit ListLayoutManager(RenderList &renderList);
 
-    ~ListLayoutManager() override = default;
+  ~ListLayoutManager() override = default;
 
-    void Update() override;
+  void Update() override;
 
-    void PerformLayout() override;
+  void PerformLayout() override;
 
-    void RefreshLayout() override;
+  void RefreshLayout() override;
 
-    void MoveItemToViewPort(double position) override;
+  void MoveItemToViewPort(double position) override;
 
-    void MoveItemGroupToViewPort(double position, double size) override;
+  void MoveItemGroupToViewPort(double position, double size) override;
 
-    int32_t focusMove(KeyDirection direction) override;
+  int32_t focusMove(KeyDirection direction) override;
 
-    void CalculateFocusIndexPosition() override;
+  void CalculateFocusIndexPosition() override;
 
-    void LayoutToItem(int32_t toIndex) override;
+  void LayoutToItem(int32_t toIndex) override;
 
-    void LayoutToPosition(double position) override;
+  void LayoutToPosition(double position) override;
 
-    void LayoutMore(double incDistance) override;
+  void LayoutMore(double incDistance) override;
 
-    void NotifyNeedRefresh() override;
+  void NotifyNeedRefresh() override;
 
-    virtual double AdjustLayoutSize(double size)
-    {
-        return size;
-    }
+  virtual double AdjustLayoutSize(double size) { return size; }
 
-    double FlushChainAnimation() override;
+  double FlushChainAnimation() override;
 
-    double GetItemAnimationValue(int32_t index) const override;
+  double GetItemAnimationValue(int32_t index) const override;
 
 protected:
-    virtual void SetChildPosition(const RefPtr<RenderNode>& child, int32_t index, double mainSize);
-    RenderList& renderList_;
+  virtual void SetChildPosition(const RefPtr<RenderNode> &child, int32_t index,
+                                double mainSize);
+  RenderList &renderList_;
 
-    LayoutParam MakeInnerLayoutParam(FlexAlign selfAlign) const;
-    LayoutParam AdjustLayoutParam(const RefPtr<RenderNode> child, LayoutParam param);
-    void RequestMoreItemsIfNeeded(int32_t viewBegin, int32_t viewEnd) override;
-    void UpdateItemGroupAttr(RefPtr<RenderNode>& itemChild);
-    void ShowItemFocusAnimation();
-    void AnimationForItemUpdate();
+  LayoutParam MakeInnerLayoutParam(FlexAlign selfAlign) const;
+  LayoutParam AdjustLayoutParam(const RefPtr<RenderNode> child,
+                                LayoutParam param);
+  void RequestMoreItemsIfNeeded(int32_t viewBegin, int32_t viewEnd) override;
+  void UpdateItemGroupAttr(RefPtr<RenderNode> &itemChild);
+  void ShowItemFocusAnimation();
+  void AnimationForItemUpdate();
 
 private:
-    void CalculateCachedRange(int32_t viewBegin, int32_t viewEnd, int32_t cachedCount, int32_t& cachedBegin,
-        int32_t& cachedEnd) override;
-    bool CalculateStartPosition(double& start);
-    bool CheckNeedAnimation();
-    void InitChainAnimation(int32_t nodeCount);
-    double GetChainDelta(int32_t index) const;
-    void UpdateItemPosition(void);
-    void UpdateMaxEndOffset(int32_t index, double curMainSize);
+  void CalculateCachedRange(int32_t viewBegin, int32_t viewEnd,
+                            int32_t cachedCount, int32_t &cachedBegin,
+                            int32_t &cachedEnd) override;
+  bool CalculateStartPosition(double &start);
+  bool CheckNeedAnimation();
+  void InitChainAnimation(int32_t nodeCount);
+  double GetChainDelta(int32_t index) const;
+  void UpdateItemPosition(void);
+  void UpdateMaxEndOffset(int32_t index, double curMainSize);
 
-    int32_t maxEndIndex_ = LIST_PARAM_INVAID;
-    double maxEndOffset_ = 0.0;
+  int32_t maxEndIndex_ = LIST_PARAM_INVAID;
+  double maxEndOffset_ = 0.0;
 
-    int32_t cachedCount_ = 1;
-    int32_t maxCount_ = 0;
-    double mainOffset_ = -1.0;
-    double controlValue_ = 0.0;
-    bool chainOverScroll_ = false;
-    double chainOffset_ = 0.0;
-    RefPtr<BilateralSpringAdapter> chainAdapter_;
-    RefPtr<SimpleSpringChain> chain_;
+  int32_t cachedCount_ = 1;
+  int32_t maxCount_ = 0;
+  double mainOffset_ = -1.0;
+  double controlValue_ = 0.0;
+  bool chainOverScroll_ = false;
+  double chainOffset_ = 0.0;
+  RefPtr<BilateralSpringAdapter> chainAdapter_;
+  RefPtr<SimpleSpringChain> chain_;
 };
 
 } // namespace OHOS::Ace

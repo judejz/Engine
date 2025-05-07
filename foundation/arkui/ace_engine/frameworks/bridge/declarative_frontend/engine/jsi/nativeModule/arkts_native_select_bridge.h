@@ -22,53 +22,96 @@
 namespace OHOS::Ace::NG {
 class SelectBridge {
 public:
-    static ArkUINativeModuleValue SetSpace(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetValue(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetSelected(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetFontColor(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetSelectedOptionBgColor(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetOptionBgColor(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetOptionFontColor(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetSelectedOptionFontColor(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetArrowPosition(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetFont(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetOptionFont(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetSelectedOptionFont(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetMenuAlign(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetSpace(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetValue(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetSelected(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetFontColor(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetSelectedOptionBgColor(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetOptionBgColor(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetOptionFontColor(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetSelectedOptionFontColor(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetArrowPosition(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetFont(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetOptionFont(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetSelectedOptionFont(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetMenuAlign(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetOptionWidth(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetOptionWidth(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetOptionHeight(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetOptionHeight(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetWidth(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetWidth(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetHeight(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetHeight(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetSize(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetSize(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetControlSize(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetControlSize(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetContentModifierBuilder(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetMenuBackgroundColor(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetMenuBackgroundColor(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetDivider(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetDivider(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetMenuBackgroundBlurStyle(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetMenuBackgroundBlurStyle(ArkUIRuntimeCallInfo* runtimeCallInfo);
+  static ArkUINativeModuleValue SetSpace(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue SetValue(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetSelected(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetFontColor(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetSelectedOptionBgColor(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetOptionBgColor(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetOptionFontColor(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetSelectedOptionFontColor(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetArrowPosition(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue SetFont(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetOptionFont(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetSelectedOptionFont(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetMenuAlign(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetSpace(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetValue(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetSelected(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetFontColor(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetSelectedOptionBgColor(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetOptionBgColor(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetOptionFontColor(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetSelectedOptionFontColor(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetArrowPosition(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetFont(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetOptionFont(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetSelectedOptionFont(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetMenuAlign(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetOptionWidth(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetOptionWidth(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetOptionHeight(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetOptionHeight(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue SetWidth(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetWidth(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetHeight(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetHeight(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue SetSize(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetSize(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetControlSize(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetControlSize(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetContentModifierBuilder(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetMenuBackgroundColor(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetMenuBackgroundColor(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetDivider(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetDivider(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetMenuBackgroundBlurStyle(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetMenuBackgroundBlurStyle(ArkUIRuntimeCallInfo *runtimeCallInfo);
+
 private:
-    static Local<panda::ObjectRef> ConstructSelect(EcmaVM* vm, FrameNode* frameNode, MenuItemConfiguration& config);
+  static Local<panda::ObjectRef> ConstructSelect(EcmaVM *vm,
+                                                 FrameNode *frameNode,
+                                                 MenuItemConfiguration &config);
 };
 } // namespace OHOS::Ace::NG
 

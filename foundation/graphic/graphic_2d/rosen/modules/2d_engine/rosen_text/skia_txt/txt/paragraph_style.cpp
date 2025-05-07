@@ -20,30 +20,30 @@
 namespace OHOS {
 namespace Rosen {
 namespace SPText {
-TextStyle ParagraphStyle::ConvertToTextStyle() const
-{
-    TextStyle result;
-    result.fontWeight = fontWeight;
-    result.fontStyle = fontStyle;
-    result.fontFamilies = std::vector<std::string>({ fontFamily });
-    if (fontSize >= 0) {
-        result.fontSize = fontSize;
-    }
-    result.locale = locale;
-    result.height = height;
-    result.heightOverride = heightOverride;
-    return result;
+TextStyle ParagraphStyle::ConvertToTextStyle() const {
+  TextStyle result;
+  result.fontWeight = fontWeight;
+  result.fontStyle = fontStyle;
+  result.fontFamilies = std::vector<std::string>({fontFamily});
+  if (fontSize >= 0) {
+    result.fontSize = fontSize;
+  }
+  result.locale = locale;
+  result.height = height;
+  result.heightOverride = heightOverride;
+  return result;
 }
 
-TextAlign ParagraphStyle::GetEquivalentAlign() const
-{
-    if (textAlign == TextAlign::START) {
-        return (textDirection == TextDirection::LTR) ? TextAlign::LEFT : TextAlign::RIGHT;
-    } else if (textAlign == TextAlign::END) {
-        return (textDirection == TextDirection::LTR) ? TextAlign::RIGHT : TextAlign::LEFT;
-    } else {
-        return textAlign;
-    }
+TextAlign ParagraphStyle::GetEquivalentAlign() const {
+  if (textAlign == TextAlign::START) {
+    return (textDirection == TextDirection::LTR) ? TextAlign::LEFT
+                                                 : TextAlign::RIGHT;
+  } else if (textAlign == TextAlign::END) {
+    return (textDirection == TextDirection::LTR) ? TextAlign::RIGHT
+                                                 : TextAlign::LEFT;
+  } else {
+    return textAlign;
+  }
 }
 } // namespace SPText
 } // namespace Rosen

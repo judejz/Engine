@@ -19,8 +19,8 @@
 namespace OHOS::Ace::Testing {
 class TestingFont {
 public:
-    TestingFont() = default;
-    ~TestingFont() = default;
+  TestingFont() = default;
+  ~TestingFont() = default;
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_FONT_H

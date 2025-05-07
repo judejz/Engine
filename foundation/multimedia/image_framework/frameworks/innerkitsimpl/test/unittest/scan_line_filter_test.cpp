@@ -14,17 +14,17 @@
  */
 
 #define private public
-#include <gtest/gtest.h>
-#include <fstream>
-#include <fcntl.h>
 #include "image_source.h"
+#include "image_source_util.h"
 #include "image_type.h"
 #include "image_utils.h"
 #include "incremental_pixel_map.h"
 #include "media_errors.h"
 #include "pixel_map.h"
-#include "image_source_util.h"
 #include "scan_line_filter.h"
+#include <fcntl.h>
+#include <fstream>
+#include <gtest/gtest.h>
 
 using namespace testing::ext;
 using namespace OHOS::Media;
@@ -32,8 +32,8 @@ namespace OHOS {
 namespace Multimedia {
 class ScanLineFilterTest : public testing::Test {
 public:
-    ScanLineFilterTest() {}
-    ~ScanLineFilterTest() {}
+  ScanLineFilterTest() {}
+  ~ScanLineFilterTest() {}
 };
 
 /**
@@ -41,14 +41,13 @@ public:
  * @tc.desc: GetFilterRowType
  * @tc.type: FUNC
  */
-HWTEST_F(ScanLineFilterTest, ScanLineFilterTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest001 start";
-    ScanlineFilter scanlineFilter;
-    int32_t scanLine = 0;
-    FilterRowType filterRow = scanlineFilter.GetFilterRowType(scanLine);
-    ASSERT_EQ(filterRow, FilterRowType::LAST_REFERENCE_ROW);
-    GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest001 end";
+HWTEST_F(ScanLineFilterTest, ScanLineFilterTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest001 start";
+  ScanlineFilter scanlineFilter;
+  int32_t scanLine = 0;
+  FilterRowType filterRow = scanlineFilter.GetFilterRowType(scanLine);
+  ASSERT_EQ(filterRow, FilterRowType::LAST_REFERENCE_ROW);
+  GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest001 end";
 }
 
 /**
@@ -56,14 +55,13 @@ HWTEST_F(ScanLineFilterTest, ScanLineFilterTest001, TestSize.Level3)
  * @tc.desc: GetFilterRowType
  * @tc.type: FUNC
  */
-HWTEST_F(ScanLineFilterTest, ScanLineFilterTest002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest002 start";
-    ScanlineFilter scanlineFilter;
-    int32_t scanLine = 1000;
-    FilterRowType filterRow = scanlineFilter.GetFilterRowType(scanLine);
-    ASSERT_EQ(filterRow, FilterRowType::NON_REFERENCE_ROW);
-    GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest002 end";
+HWTEST_F(ScanLineFilterTest, ScanLineFilterTest002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest002 start";
+  ScanlineFilter scanlineFilter;
+  int32_t scanLine = 1000;
+  FilterRowType filterRow = scanlineFilter.GetFilterRowType(scanLine);
+  ASSERT_EQ(filterRow, FilterRowType::NON_REFERENCE_ROW);
+  GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest002 end";
 }
 
 /**
@@ -71,14 +69,13 @@ HWTEST_F(ScanLineFilterTest, ScanLineFilterTest002, TestSize.Level3)
  * @tc.desc: SetSrcPixelFormat
  * @tc.type: FUNC
  */
-HWTEST_F(ScanLineFilterTest, ScanLineFilterTest003, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest003 start";
-    ScanlineFilter scanlineFilter;
-    PixelFormat srcPixelFormat = PixelFormat::UNKNOWN;
-    scanlineFilter.SetSrcPixelFormat(srcPixelFormat);
-    ASSERT_NE(&scanlineFilter, nullptr);
-    GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest003 end";
+HWTEST_F(ScanLineFilterTest, ScanLineFilterTest003, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest003 start";
+  ScanlineFilter scanlineFilter;
+  PixelFormat srcPixelFormat = PixelFormat::UNKNOWN;
+  scanlineFilter.SetSrcPixelFormat(srcPixelFormat);
+  ASSERT_NE(&scanlineFilter, nullptr);
+  GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest003 end";
 }
 
 /**
@@ -86,18 +83,17 @@ HWTEST_F(ScanLineFilterTest, ScanLineFilterTest003, TestSize.Level3)
  * @tc.desc: SetSrcRegion
  * @tc.type: FUNC
  */
-HWTEST_F(ScanLineFilterTest, ScanLineFilterTest004, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest004 start";
-    ScanlineFilter scanlineFilter;
-    Rect rect;
-    rect.left = 0;
-    rect.top = 0;
-    rect.height = 1;
-    rect.width = 1;
-    scanlineFilter.SetSrcRegion(rect);
-    ASSERT_NE(&scanlineFilter, nullptr);
-    GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest004 end";
+HWTEST_F(ScanLineFilterTest, ScanLineFilterTest004, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest004 start";
+  ScanlineFilter scanlineFilter;
+  Rect rect;
+  rect.left = 0;
+  rect.top = 0;
+  rect.height = 1;
+  rect.width = 1;
+  scanlineFilter.SetSrcRegion(rect);
+  ASSERT_NE(&scanlineFilter, nullptr);
+  GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest004 end";
 }
 
 /**
@@ -105,15 +101,14 @@ HWTEST_F(ScanLineFilterTest, ScanLineFilterTest004, TestSize.Level3)
  * @tc.desc: SetPixelConvert
  * @tc.type: FUNC
  */
-HWTEST_F(ScanLineFilterTest, ScanLineFilterTest005, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest005 start";
-    ScanlineFilter scanlineFilter;
-    ImageInfo srcImageInfo;
-    ImageInfo dstImageInfo;
-    scanlineFilter.SetPixelConvert(srcImageInfo, dstImageInfo);
-    ASSERT_NE(&scanlineFilter, nullptr);
-    GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest005 end";
+HWTEST_F(ScanLineFilterTest, ScanLineFilterTest005, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest005 start";
+  ScanlineFilter scanlineFilter;
+  ImageInfo srcImageInfo;
+  ImageInfo dstImageInfo;
+  scanlineFilter.SetPixelConvert(srcImageInfo, dstImageInfo);
+  ASSERT_NE(&scanlineFilter, nullptr);
+  GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest005 end";
 }
 
 /**
@@ -121,16 +116,16 @@ HWTEST_F(ScanLineFilterTest, ScanLineFilterTest005, TestSize.Level3)
  * @tc.desc: SetPixelConvert
  * @tc.type: FUNC
  */
-HWTEST_F(ScanLineFilterTest, ScanLineFilterTest006, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest006 start";
-    ScanlineFilter scanlineFilter;
-    void *destRowPixels = nullptr;
-    uint32_t destRowBytes = 0;
-    void *srcRowPixels = nullptr;
-    uint32_t ret = scanlineFilter.FilterLine(destRowPixels, destRowBytes, srcRowPixels);
-    ASSERT_EQ(ret, ERR_IMAGE_CROP);
-    GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest006 end";
+HWTEST_F(ScanLineFilterTest, ScanLineFilterTest006, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest006 start";
+  ScanlineFilter scanlineFilter;
+  void *destRowPixels = nullptr;
+  uint32_t destRowBytes = 0;
+  void *srcRowPixels = nullptr;
+  uint32_t ret =
+      scanlineFilter.FilterLine(destRowPixels, destRowBytes, srcRowPixels);
+  ASSERT_EQ(ret, ERR_IMAGE_CROP);
+  GTEST_LOG_(INFO) << "ScanLineFilterTest: ScanLineFilterTest006 end";
 }
 
 /**
@@ -138,25 +133,25 @@ HWTEST_F(ScanLineFilterTest, ScanLineFilterTest006, TestSize.Level3)
  * @tc.desc: FilterLine
  * @tc.type: FUNC
  */
-HWTEST_F(ScanLineFilterTest, FilterLineTest002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ScanLineFilterTest: FilterLineTest002 start";
-    ScanlineFilter scanlineFilter;
-    void *destRowPixels = nullptr;
-    uint32_t destRowBytes = 0;
-    void *srcRowPixels = nullptr;
-    uint32_t ret = scanlineFilter.FilterLine(destRowPixels, destRowBytes, srcRowPixels);
-    ASSERT_EQ(ret, ERR_IMAGE_CROP);
-    destRowPixels = new uint8_t;
-    srcRowPixels = new uint8_t;
-    scanlineFilter.srcRegion_.width = 1;
-    scanlineFilter.srcBpp_ = 1;
-    ret = scanlineFilter.FilterLine(destRowPixels, destRowBytes, srcRowPixels);
-    ASSERT_EQ(ret, ERR_IMAGE_CROP);
-    scanlineFilter.needPixelConvert_ = true;
-    ret = scanlineFilter.FilterLine(destRowPixels, destRowBytes, srcRowPixels);
-    ASSERT_EQ(ret, ERR_IMAGE_COLOR_CONVERT);
-    GTEST_LOG_(INFO) << "ScanLineFilterTest: FilterLineTest002 end";
+HWTEST_F(ScanLineFilterTest, FilterLineTest002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ScanLineFilterTest: FilterLineTest002 start";
+  ScanlineFilter scanlineFilter;
+  void *destRowPixels = nullptr;
+  uint32_t destRowBytes = 0;
+  void *srcRowPixels = nullptr;
+  uint32_t ret =
+      scanlineFilter.FilterLine(destRowPixels, destRowBytes, srcRowPixels);
+  ASSERT_EQ(ret, ERR_IMAGE_CROP);
+  destRowPixels = new uint8_t;
+  srcRowPixels = new uint8_t;
+  scanlineFilter.srcRegion_.width = 1;
+  scanlineFilter.srcBpp_ = 1;
+  ret = scanlineFilter.FilterLine(destRowPixels, destRowBytes, srcRowPixels);
+  ASSERT_EQ(ret, ERR_IMAGE_CROP);
+  scanlineFilter.needPixelConvert_ = true;
+  ret = scanlineFilter.FilterLine(destRowPixels, destRowBytes, srcRowPixels);
+  ASSERT_EQ(ret, ERR_IMAGE_COLOR_CONVERT);
+  GTEST_LOG_(INFO) << "ScanLineFilterTest: FilterLineTest002 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

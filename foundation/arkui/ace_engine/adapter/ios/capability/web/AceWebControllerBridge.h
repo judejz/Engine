@@ -14,17 +14,18 @@
  */
 #include <list>
 struct BackForwardItem {
-    std::string URL;
-    std::string title;
-    std::string initialURL;
+  std::string URL;
+  std::string title;
+  std::string initialURL;
 };
 
 struct BackForwardResult {
-    int currentIndex;
-    std::list<BackForwardItem> backForwardItemList;
+  int currentIndex;
+  std::list<BackForwardItem> backForwardItemList;
 };
 
-void loadUrlOC(int id, const std::string& url, std::map<std::string, std::string> httpHeaders);
+void loadUrlOC(int id, const std::string &url,
+               std::map<std::string, std::string> httpHeaders);
 
 bool accessStepOC(int id, int32_t step);
 
@@ -36,15 +37,18 @@ void zoomOC(int id, float factor);
 
 void stopOC(int id);
 
-void setCustomUserAgentOC(int id, const std::string& userAgent);
+void setCustomUserAgentOC(int id, const std::string &userAgent);
 
 std::string getCustomUserAgentOC(int id);
 
-void loadDataOC(int id, const std::string& data, const std::string& mimeType, const std::string& encoding,
-    const std::string& baseUrl, const std::string& historyUrl);
+void loadDataOC(int id, const std::string &data, const std::string &mimeType,
+                const std::string &encoding, const std::string &baseUrl,
+                const std::string &historyUrl);
 
-void EvaluateJavaScriptOC(int id, const std::string& script, int32_t asyncCallbackInfoId,
-    void (*callbackOC)(const std::string& ocResult, int32_t asyncCallbackInfoId));
+void EvaluateJavaScriptOC(int id, const std::string &script,
+                          int32_t asyncCallbackInfoId,
+                          void (*callbackOC)(const std::string &ocResult,
+                                             int32_t asyncCallbackInfoId));
 
 void backwardOC(int id);
 
@@ -68,22 +72,28 @@ int32_t getPageHeightOC(int id);
 
 BackForwardResult getBackForwardEntriesOC(int id);
 
-void createWebMessagePortsOC(int id, std::vector<std::string>& ports);
+void createWebMessagePortsOC(int id, std::vector<std::string> &ports);
 
-void postWebMessageOC(int id, std::string& message, std::vector<std::string>& ports, std::string& targetUrl);
+void postWebMessageOC(int id, std::string &message,
+                      std::vector<std::string> &ports, std::string &targetUrl);
 
-bool postMessageEventOC(int id, const std::string& message);
+bool postMessageEventOC(int id, const std::string &message);
 
-void onMessageEventOC(int id, const std::string& portHandle,
-    void (*callbackOC)(int32_t webId, const std::string& portHandle, const std::string& result));
+void onMessageEventOC(int id, const std::string &portHandle,
+                      void (*callbackOC)(int32_t webId,
+                                         const std::string &portHandle,
+                                         const std::string &result));
 
 void closePortOC(int id);
 
-bool saveHttpAuthCredentialsOC(
-    const std::string& host, const std::string& realm, const std::string& username, const char* password);
+bool saveHttpAuthCredentialsOC(const std::string &host,
+                               const std::string &realm,
+                               const std::string &username,
+                               const char *password);
 
-bool getHttpAuthCredentialsOC(const std::string& host, const std::string& realm,
-    std::string& username, char* password, uint32_t passwordSize);
+bool getHttpAuthCredentialsOC(const std::string &host, const std::string &realm,
+                              std::string &username, char *password,
+                              uint32_t passwordSize);
 
 bool existHttpAuthCredentialsOC();
 

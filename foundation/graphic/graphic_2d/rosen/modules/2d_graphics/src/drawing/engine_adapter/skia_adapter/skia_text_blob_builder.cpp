@@ -23,47 +23,52 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-std::shared_ptr<TextBlob> SkiaTextBlobBuilder::Make()
-{
-    sk_sp<SkTextBlob> skTextBlob = skTextBlobBuilder_.make();
-    if (!skTextBlob) {
-        return nullptr;
-    }
-    std::shared_ptr<TextBlobImpl> textBlobImpl = std::make_shared<SkiaTextBlob>(skTextBlob);
-    return std::make_shared<TextBlob>(textBlobImpl);
+std::shared_ptr<TextBlob> SkiaTextBlobBuilder::Make() {
+  sk_sp<SkTextBlob> skTextBlob = skTextBlobBuilder_.make();
+  if (!skTextBlob) {
+    return nullptr;
+  }
+  std::shared_ptr<TextBlobImpl> textBlobImpl =
+      std::make_shared<SkiaTextBlob>(skTextBlob);
+  return std::make_shared<TextBlob>(textBlobImpl);
 }
 
-const TextBlobBuilder::RunBuffer& SkiaTextBlobBuilder::AllocRunPos(const Font& font, int count, const Rect* bounds)
-{
-    auto skiaFont = font.GetImpl<SkiaFont>();
-    if (!skiaFont) {
-        LOGD("skiaFont nullptr, %{public}s, %{public}d", __FUNCTION__, __LINE__);
-        return drawingRunBuffer_;
-    }
-    if (!bounds) {
-        const SkTextBlobBuilder::RunBuffer& skRunBuffer =
-            skTextBlobBuilder_.allocRunPos(skiaFont->GetFont(), count, nullptr);
-        SkiaConvertUtils::SkRunBufferCastToDrawingRunBuffer(skRunBuffer, drawingRunBuffer_);
-        return drawingRunBuffer_;
-    }
-    SkRect skRect;
-    SkiaConvertUtils::DrawingRectCastToSkRect(*bounds, skRect);
-    const SkTextBlobBuilder::RunBuffer& skRunBuffer =
-        skTextBlobBuilder_.allocRunPos(skiaFont->GetFont(), count, &skRect);
-    SkiaConvertUtils::SkRunBufferCastToDrawingRunBuffer(skRunBuffer, drawingRunBuffer_);
+const TextBlobBuilder::RunBuffer &
+SkiaTextBlobBuilder::AllocRunPos(const Font &font, int count,
+                                 const Rect *bounds) {
+  auto skiaFont = font.GetImpl<SkiaFont>();
+  if (!skiaFont) {
+    LOGD("skiaFont nullptr, %{public}s, %{public}d", __FUNCTION__, __LINE__);
     return drawingRunBuffer_;
+  }
+  if (!bounds) {
+    const SkTextBlobBuilder::RunBuffer &skRunBuffer =
+        skTextBlobBuilder_.allocRunPos(skiaFont->GetFont(), count, nullptr);
+    SkiaConvertUtils::SkRunBufferCastToDrawingRunBuffer(skRunBuffer,
+                                                        drawingRunBuffer_);
+    return drawingRunBuffer_;
+  }
+  SkRect skRect;
+  SkiaConvertUtils::DrawingRectCastToSkRect(*bounds, skRect);
+  const SkTextBlobBuilder::RunBuffer &skRunBuffer =
+      skTextBlobBuilder_.allocRunPos(skiaFont->GetFont(), count, &skRect);
+  SkiaConvertUtils::SkRunBufferCastToDrawingRunBuffer(skRunBuffer,
+                                                      drawingRunBuffer_);
+  return drawingRunBuffer_;
 }
 
-const TextBlobBuilder::RunBuffer& SkiaTextBlobBuilder::AllocRunRSXform(const Font& font, int count)
-{
-    auto skiaFont = font.GetImpl<SkiaFont>();
-    if (!skiaFont) {
-        LOGD("skiaFont nullptr, %{public}s, %{public}d", __FUNCTION__, __LINE__);
-        return drawingRunBuffer_;
-    }
-    const SkTextBlobBuilder::RunBuffer& skRunBuffer = skTextBlobBuilder_.allocRunRSXform(skiaFont->GetFont(), count);
-    SkiaConvertUtils::SkRunBufferCastToDrawingRunBuffer(skRunBuffer, drawingRunBuffer_);
+const TextBlobBuilder::RunBuffer &
+SkiaTextBlobBuilder::AllocRunRSXform(const Font &font, int count) {
+  auto skiaFont = font.GetImpl<SkiaFont>();
+  if (!skiaFont) {
+    LOGD("skiaFont nullptr, %{public}s, %{public}d", __FUNCTION__, __LINE__);
     return drawingRunBuffer_;
+  }
+  const SkTextBlobBuilder::RunBuffer &skRunBuffer =
+      skTextBlobBuilder_.allocRunRSXform(skiaFont->GetFont(), count);
+  SkiaConvertUtils::SkRunBufferCastToDrawingRunBuffer(skRunBuffer,
+                                                      drawingRunBuffer_);
+  return drawingRunBuffer_;
 }
 } // namespace Drawing
 } // namespace Rosen

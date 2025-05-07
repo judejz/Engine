@@ -27,44 +27,42 @@
 namespace OHOS::Ace::Testing {
 class TestingTypographyCreate {
 public:
-    TestingTypographyCreate() = default;
-    virtual ~TestingTypographyCreate() = default;
+  TestingTypographyCreate() = default;
+  virtual ~TestingTypographyCreate() = default;
 
-    static std::unique_ptr<TestingTypographyCreate> CreateRosenBuilder(
-        const TestingTypographyStyle& style, std::shared_ptr<TestingFontCollection> font_collection)
-    {
-        return std::make_unique<TestingTypographyCreate>();
-    }
+  static std::unique_ptr<TestingTypographyCreate>
+  CreateRosenBuilder(const TestingTypographyStyle &style,
+                     std::shared_ptr<TestingFontCollection> font_collection) {
+    return std::make_unique<TestingTypographyCreate>();
+  }
 
 #ifdef USE_GRAPHIC_TEXT_GINE
-    static std::unique_ptr<TestingTypographyCreate> Create(
-        const TestingTypographyStyle &style, std::shared_ptr<TestingFontCollection> collection)
-    {
-        return std::make_unique<TestingTypographyCreate>();
-    }
+  static std::unique_ptr<TestingTypographyCreate>
+  Create(const TestingTypographyStyle &style,
+         std::shared_ptr<TestingFontCollection> collection) {
+    return std::make_unique<TestingTypographyCreate>();
+  }
 
-    std::unique_ptr<TestingTypography> CreateTypography()
-    {
-        return std::make_unique<TestingTypography>();
-    }
+  std::unique_ptr<TestingTypography> CreateTypography() {
+    return std::make_unique<TestingTypography>();
+  }
 #endif
 
-    virtual void PushStyle(const TestingTextStyle& style) {}
+  virtual void PushStyle(const TestingTextStyle &style) {}
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    virtual void Pop() {}
+  virtual void Pop() {}
 
-    virtual void AddText(const std::u16string& text) {}
+  virtual void AddText(const std::u16string &text) {}
 #else
-    virtual void PopStyle() {}
+  virtual void PopStyle() {}
 
-    virtual void AppendText(const std::u16string& text) {}
+  virtual void AppendText(const std::u16string &text) {}
 #endif
 
-    virtual std::unique_ptr<TestingTypography> Build()
-    {
-        return std::make_unique<TestingTypography>();
-    }
+  virtual std::unique_ptr<TestingTypography> Build() {
+    return std::make_unique<TestingTypography>();
+  }
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_TYPOGRAPHY_CREATE_H

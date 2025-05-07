@@ -31,31 +31,31 @@ namespace OHOS::Ace {
 
 class ACE_EXPORT AceTracker final {
 public:
-    static void Start();
+  static void Start();
 
-    static std::string Stop();
+  static std::string Stop();
 
 private:
-    AceTracker() = default;
-    ~AceTracker() = default;
+  AceTracker() = default;
+  ~AceTracker() = default;
 
-    static std::unique_ptr<JsonValue> trackInfo_;
+  static std::unique_ptr<JsonValue> trackInfo_;
 
-    friend class AceScopedTracker;
-    ACE_DISALLOW_COPY_AND_MOVE(AceTracker);
+  friend class AceScopedTracker;
+  ACE_DISALLOW_COPY_AND_MOVE(AceTracker);
 };
 
 class ACE_EXPORT AceScopedTracker final {
 public:
-    explicit AceScopedTracker(const std::string& tag);
-    ~AceScopedTracker();
+  explicit AceScopedTracker(const std::string &tag);
+  ~AceScopedTracker();
 
 private:
-    std::string tag_;
-    // micro sec
-    int64_t markTime_ = 0;
+  std::string tag_;
+  // micro sec
+  int64_t markTime_ = 0;
 
-    ACE_DISALLOW_COPY_AND_MOVE(AceScopedTracker);
+  ACE_DISALLOW_COPY_AND_MOVE(AceScopedTracker);
 };
 
 } // namespace OHOS::Ace

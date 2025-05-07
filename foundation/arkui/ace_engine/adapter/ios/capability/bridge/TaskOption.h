@@ -27,7 +27,7 @@ NS_ASSUME_NONNULL_BEGIN
  *
  * @return option of task.
  */
-@property (nonatomic, assign, readonly) BOOL isSerial;
+@property(nonatomic, assign, readonly) BOOL isSerial;
 
 /**
  * Constructor of modifiable TaskOption.

@@ -23,17 +23,19 @@ namespace Rosen {
 
 class GEGreyShaderFilter : public GEShaderFilter {
 public:
-    GEGreyShaderFilter(const Drawing::GEGreyShaderFilterParams& params);
-    ~GEGreyShaderFilter() override = default;
+  GEGreyShaderFilter(const Drawing::GEGreyShaderFilterParams &params);
+  ~GEGreyShaderFilter() override = default;
 
-    std::shared_ptr<Drawing::Image> ProcessImage(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image> image,
-        const Drawing::Rect& src, const Drawing::Rect& dst) override;
+  std::shared_ptr<Drawing::Image>
+  ProcessImage(Drawing::Canvas &canvas,
+               const std::shared_ptr<Drawing::Image> image,
+               const Drawing::Rect &src, const Drawing::Rect &dst) override;
 
 private:
-    bool InitGreyAdjustmentEffect();
+  bool InitGreyAdjustmentEffect();
 
-    float greyCoef1_;
-    float greyCoef2_;
+  float greyCoef1_;
+  float greyCoef2_;
 };
 
 } // namespace Rosen

@@ -14,49 +14,52 @@
  */
 
 #include "blurdrawlooper_fuzzer.h"
+#include "effect/blur_draw_looper.h"
+#include "get_object.h"
 #include <cstddef>
 #include <cstdint>
-#include "get_object.h"
-#include "effect/blur_draw_looper.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 
-bool BlurDrawLooperFuzzTest(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+bool BlurDrawLooperFuzzTest(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    float blurRadius = GetObject<float>();
-    float dx = GetObject<float>();
-    float dy = GetObject<float>();
-    Color color = Color(GetObject<uint32_t>(), GetObject<uint32_t>(), GetObject<uint32_t>(), GetObject<uint32_t>());
-    std::shared_ptr<BlurDrawLooper> blurDrawLooper = BlurDrawLooper::CreateBlurDrawLooper(blurRadius, dx, dy, color);
-    BlurDrawLooper blurDrawLooperTwo = BlurDrawLooper(blurRadius, dx, dy, color);
-    BlurDrawLooper blurDrawLooperThree = BlurDrawLooper(blurRadius, dx, dy, color);
-    blurDrawLooper->GetRadius();
-    blurDrawLooper->GetXOffset();
-    blurDrawLooper->GetYOffset();
-    blurDrawLooper->GetColor();
-    blurDrawLooper->GetMaskFilter();
-    if (blurDrawLooperTwo == blurDrawLooperThree) {}
-    if (blurDrawLooperTwo != blurDrawLooperThree) {}
-    return true;
+  float blurRadius = GetObject<float>();
+  float dx = GetObject<float>();
+  float dy = GetObject<float>();
+  Color color = Color(GetObject<uint32_t>(), GetObject<uint32_t>(),
+                      GetObject<uint32_t>(), GetObject<uint32_t>());
+  std::shared_ptr<BlurDrawLooper> blurDrawLooper =
+      BlurDrawLooper::CreateBlurDrawLooper(blurRadius, dx, dy, color);
+  BlurDrawLooper blurDrawLooperTwo = BlurDrawLooper(blurRadius, dx, dy, color);
+  BlurDrawLooper blurDrawLooperThree =
+      BlurDrawLooper(blurRadius, dx, dy, color);
+  blurDrawLooper->GetRadius();
+  blurDrawLooper->GetXOffset();
+  blurDrawLooper->GetYOffset();
+  blurDrawLooper->GetColor();
+  blurDrawLooper->GetMaskFilter();
+  if (blurDrawLooperTwo == blurDrawLooperThree) {
+  }
+  if (blurDrawLooperTwo != blurDrawLooperThree) {
+  }
+  return true;
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::BlurDrawLooperFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::BlurDrawLooperFuzzTest(data, size);
+  return 0;
 }

@@ -19,47 +19,46 @@
 #include <string>
 
 #include "benchmark_config.h"
-#include "drawing_multithread.h"
-#include "drawing_singlethread.h"
 #include "drawing_api.h"
+#include "drawing_multithread.h"
 #include "drawing_playback.h"
+#include "drawing_singlethread.h"
 
 using namespace OHOS;
 using namespace OHOS::Rosen;
 
-int32_t main(int32_t argc, char *argv[])
-{
-    DrawingEngineSample m;
+int32_t main(int32_t argc, char *argv[]) {
+  DrawingEngineSample m;
 
-    std::cout << "benchmark name is " << argv[1] << std::endl;
+  std::cout << "benchmark name is " << argv[1] << std::endl;
 
-    BenchmarkConfig::SetBenchMarkType(std::string(argv[1]));
+  BenchmarkConfig::SetBenchMarkType(std::string(argv[1]));
 
-    BenchMark* benchMark = nullptr;
+  BenchMark *benchMark = nullptr;
 
-    switch (BenchmarkConfig::benchMarkType_) {
-        case BenchMarkName::SINGLETHREAD:
-            std::cout << "new DrawingSinglethread()" << std::endl;
-            benchMark = new DrawingSinglethread();
-            break;
-        case BenchMarkName::MULTITHREAD:
-            std::cout << "new DrawingMultithread()" << std::endl;
-            benchMark = new DrawingMultithread();
-            break;
-        case BenchMarkName::API:
-            std::cout << "new DrawingApi()" << std::endl;
-            benchMark = new DrawingApi();
-            break;
-        case BenchMarkName::DCL:
-            std::cout << "new DrawingDCL()" << std::endl;
-            benchMark = new DrawingDCL(argc, argv);
-            break;
-        default:
-            break;
-    }
+  switch (BenchmarkConfig::benchMarkType_) {
+  case BenchMarkName::SINGLETHREAD:
+    std::cout << "new DrawingSinglethread()" << std::endl;
+    benchMark = new DrawingSinglethread();
+    break;
+  case BenchMarkName::MULTITHREAD:
+    std::cout << "new DrawingMultithread()" << std::endl;
+    benchMark = new DrawingMultithread();
+    break;
+  case BenchMarkName::API:
+    std::cout << "new DrawingApi()" << std::endl;
+    benchMark = new DrawingApi();
+    break;
+  case BenchMarkName::DCL:
+    std::cout << "new DrawingDCL()" << std::endl;
+    benchMark = new DrawingDCL(argc, argv);
+    break;
+  default:
+    break;
+  }
 
-    std::cout << "start to SetBenchMark" << std::endl;
-    m.SetBenchMark(benchMark);
-    m.Run();
-    return 0;
+  std::cout << "start to SetBenchMark" << std::endl;
+  m.SetBenchMark(benchMark);
+  m.Run();
+  return 0;
 }

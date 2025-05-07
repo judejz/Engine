@@ -24,54 +24,55 @@ namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {
 
-void JsAbilityStageContext::Finalizer(napi_env env, void* data, void* hint)
-{
-    HILOG_INFO("JsAbilityStageContext::Finalizer is called");
-    std::unique_ptr<JsAbilityStageContext>(static_cast<JsAbilityStageContext*>(data));
+void JsAbilityStageContext::Finalizer(napi_env env, void *data, void *hint) {
+  HILOG_INFO("JsAbilityStageContext::Finalizer is called");
+  std::unique_ptr<JsAbilityStageContext>(
+      static_cast<JsAbilityStageContext *>(data));
 }
 
-napi_value CreateJsAbilityStageContext(
-    napi_env env, const std::shared_ptr<Context>& context, DetachCallback detach, NapiAttachCallback attach)
-{
-    HILOG_DEBUG("called.");
-    napi_value objValue = CreateJsBaseContext(env, context);
-    if (context == nullptr) {
-        return objValue;
-    }
-    auto configuration = context->GetConfiguration();
-    if (configuration != nullptr && objValue != nullptr) {
-        napi_set_named_property(env, objValue, "config",
-            CreateJsConfiguration(env, *configuration));
-    }
+napi_value CreateJsAbilityStageContext(napi_env env,
+                                       const std::shared_ptr<Context> &context,
+                                       DetachCallback detach,
+                                       NapiAttachCallback attach) {
+  HILOG_DEBUG("called.");
+  napi_value objValue = CreateJsBaseContext(env, context);
+  if (context == nullptr) {
     return objValue;
+  }
+  auto configuration = context->GetConfiguration();
+  if (configuration != nullptr && objValue != nullptr) {
+    napi_set_named_property(env, objValue, "config",
+                            CreateJsConfiguration(env, *configuration));
+  }
+  return objValue;
 }
 
 void JsAbilityStageContext::ConfigurationUpdated(
-    napi_env env, std::shared_ptr<NativeReference>& jsContext, const std::shared_ptr<Configuration>& config)
-{
-    HILOG_INFO("ConfigurationUpdated called.");
-    if ((jsContext == nullptr) || (config == nullptr)) {
-        HILOG_ERROR("jsContext or config is nullptr.");
-        return;
-    }
+    napi_env env, std::shared_ptr<NativeReference> &jsContext,
+    const std::shared_ptr<Configuration> &config) {
+  HILOG_INFO("ConfigurationUpdated called.");
+  if ((jsContext == nullptr) || (config == nullptr)) {
+    HILOG_ERROR("jsContext or config is nullptr.");
+    return;
+  }
 
-    napi_value value = jsContext->GetNapiValue();
-    if (value == nullptr) {
-        HILOG_ERROR("value is nullptr.");
-        return;
-    }
+  napi_value value = jsContext->GetNapiValue();
+  if (value == nullptr) {
+    HILOG_ERROR("value is nullptr.");
+    return;
+  }
 
-    napi_value method = nullptr;
-    napi_get_named_property(env, value, "onUpdateConfiguration", &method);
-    if (!method) {
-        HILOG_ERROR("Failed to get onUpdateConfiguration from object");
-        return;
-    }
+  napi_value method = nullptr;
+  napi_get_named_property(env, value, "onUpdateConfiguration", &method);
+  if (!method) {
+    HILOG_ERROR("Failed to get onUpdateConfiguration from object");
+    return;
+  }
 
-    HILOG_INFO("JsAbilityStageContext call onUpdateConfiguration.");
-    napi_value argv[] = { CreateJsConfiguration(env, *config) };
-    napi_value callResult = nullptr;
-    napi_call_function(env, value, method, 1, argv, &callResult);
+  HILOG_INFO("JsAbilityStageContext call onUpdateConfiguration.");
+  napi_value argv[] = {CreateJsConfiguration(env, *config)};
+  napi_value callResult = nullptr;
+  napi_call_function(env, value, method, 1, argv, &callResult);
 }
 } // namespace Platform
 } // namespace AbilityRuntime

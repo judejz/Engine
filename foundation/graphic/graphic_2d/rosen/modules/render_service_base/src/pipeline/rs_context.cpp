@@ -19,72 +19,66 @@
 #include "platform/common/rs_log.h"
 
 namespace OHOS::Rosen {
-void RSContext::RegisterAnimatingRenderNode(const std::shared_ptr<RSRenderNode>& nodePtr)
-{
-    NodeId id = nodePtr->GetId();
-    animatingNodeList_.emplace(id, nodePtr);
-    nodePtr->ActivateDisplaySync();
-    ROSEN_LOGD("RSContext::RegisterAnimatingRenderNode, register node id: %{public}" PRIu64, id);
+void RSContext::RegisterAnimatingRenderNode(
+    const std::shared_ptr<RSRenderNode> &nodePtr) {
+  NodeId id = nodePtr->GetId();
+  animatingNodeList_.emplace(id, nodePtr);
+  nodePtr->ActivateDisplaySync();
+  ROSEN_LOGD("RSContext::RegisterAnimatingRenderNode, register node id: "
+             "%{public}" PRIu64,
+             id);
 }
 
-void RSContext::UnregisterAnimatingRenderNode(NodeId id)
-{
-    animatingNodeList_.erase(id);
-    ROSEN_LOGD("RSContext::UnregisterAnimatingRenderNode, unregister node id: %{public}" PRIu64, id);
+void RSContext::UnregisterAnimatingRenderNode(NodeId id) {
+  animatingNodeList_.erase(id);
+  ROSEN_LOGD("RSContext::UnregisterAnimatingRenderNode, unregister node id: "
+             "%{public}" PRIu64,
+             id);
 }
 
-void RSContext::AddActiveNode(const std::shared_ptr<RSRenderNode>& node)
-{
-    if (node == nullptr || node->GetId() == INVALID_NODEID) {
-        return;
-    }
-    auto rootNodeId = node->GetInstanceRootNodeId();
-    std::lock_guard<std::mutex> lock(activeNodesInRootMutex_);
-    activeNodesInRoot_[rootNodeId].emplace(node->GetId(), node);
+void RSContext::AddActiveNode(const std::shared_ptr<RSRenderNode> &node) {
+  if (node == nullptr || node->GetId() == INVALID_NODEID) {
+    return;
+  }
+  auto rootNodeId = node->GetInstanceRootNodeId();
+  std::lock_guard<std::mutex> lock(activeNodesInRootMutex_);
+  activeNodesInRoot_[rootNodeId].emplace(node->GetId(), node);
 }
 
-bool RSContext::HasActiveNode(const std::shared_ptr<RSRenderNode>& node)
-{
-    if (node == nullptr || node->GetId() == INVALID_NODEID) {
-        return false;
-    }
-    auto rootNodeId = node->GetInstanceRootNodeId();
-    std::lock_guard<std::mutex> lock(activeNodesInRootMutex_);
-    return activeNodesInRoot_[rootNodeId].count(node->GetId()) > 0;
+bool RSContext::HasActiveNode(const std::shared_ptr<RSRenderNode> &node) {
+  if (node == nullptr || node->GetId() == INVALID_NODEID) {
+    return false;
+  }
+  auto rootNodeId = node->GetInstanceRootNodeId();
+  std::lock_guard<std::mutex> lock(activeNodesInRootMutex_);
+  return activeNodesInRoot_[rootNodeId].count(node->GetId()) > 0;
 }
 
-void RSContext::AddPendingSyncNode(const std::shared_ptr<RSRenderNode> node)
-{
-    if (node == nullptr || node->GetId() == INVALID_NODEID) {
-        return;
-    }
-    pendingSyncNodes_.emplace(node->GetId(), node);
+void RSContext::AddPendingSyncNode(const std::shared_ptr<RSRenderNode> node) {
+  if (node == nullptr || node->GetId() == INVALID_NODEID) {
+    return;
+  }
+  pendingSyncNodes_.emplace(node->GetId(), node);
 }
 
-void RSContext::MarkNeedPurge(ClearMemoryMoment moment, PurgeType purgeType)
-{
-    clearMoment_ = moment;
-    purgeType_ = purgeType;
+void RSContext::MarkNeedPurge(ClearMemoryMoment moment, PurgeType purgeType) {
+  clearMoment_ = moment;
+  purgeType_ = purgeType;
 }
 
-void RSContext::SetClearMoment(ClearMemoryMoment moment)
-{
-    clearMoment_ = moment;
+void RSContext::SetClearMoment(ClearMemoryMoment moment) {
+  clearMoment_ = moment;
 }
 
-ClearMemoryMoment RSContext::GetClearMoment() const
-{
-    return clearMoment_;
+ClearMemoryMoment RSContext::GetClearMoment() const { return clearMoment_; }
+
+void RSContext::Initialize() {
+  nodeMap.Initialize(weak_from_this());
+  globalRootRenderNode_->OnRegister(weak_from_this());
 }
 
-void RSContext::Initialize()
-{
-    nodeMap.Initialize(weak_from_this());
-    globalRootRenderNode_->OnRegister(weak_from_this());
-}
-
-void RSContext::AddSyncFinishAnimationList(NodeId nodeId, AnimationId animationId)
-{
-    needSyncFinishAnimationList_.push_back({nodeId, animationId});
+void RSContext::AddSyncFinishAnimationList(NodeId nodeId,
+                                           AnimationId animationId) {
+  needSyncFinishAnimationList_.push_back({nodeId, animationId});
 }
 } // namespace OHOS::Rosen

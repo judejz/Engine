@@ -22,28 +22,28 @@
 namespace OHOS::Ace::NG {
 
 class SvgImageObject : public ImageObject {
-    DECLARE_ACE_TYPE(SvgImageObject, ImageObject);
+  DECLARE_ACE_TYPE(SvgImageObject, ImageObject);
 
 public:
-    SvgImageObject(const ImageSourceInfo& src, const SizeF& imageSize) : ImageObject(src, imageSize, nullptr) {}
-    ~SvgImageObject() override = default;
+  SvgImageObject(const ImageSourceInfo &src, const SizeF &imageSize)
+      : ImageObject(src, imageSize, nullptr) {}
+  ~SvgImageObject() override = default;
 
-    static RefPtr<SvgImageObject> Create(const ImageSourceInfo& src, const RefPtr<ImageData>& data);
-    RefPtr<SvgDomBase> GetSVGDom() const override;
-    std::string GetDumpInfo() override;
-    RefPtr<ImageObject> Clone() override
-    {
-        return Claim(this);
-    }
+  static RefPtr<SvgImageObject> Create(const ImageSourceInfo &src,
+                                       const RefPtr<ImageData> &data);
+  RefPtr<SvgDomBase> GetSVGDom() const override;
+  std::string GetDumpInfo() override;
+  RefPtr<ImageObject> Clone() override { return Claim(this); }
 
 private:
-    void MakeCanvasImage(const RefPtr<ImageLoadingContext>& ctx, const SizeF& resizeTarget, bool forceResize,
-        bool syncLoad, bool loadInVipChannel = false) override;
-    // return true if process is successful
-    bool MakeSvgDom(const RefPtr<ImageData>& data, const ImageSourceInfo& src);
-    RefPtr<SvgDomBase> svgDomBase_;
+  void MakeCanvasImage(const RefPtr<ImageLoadingContext> &ctx,
+                       const SizeF &resizeTarget, bool forceResize,
+                       bool syncLoad, bool loadInVipChannel = false) override;
+  // return true if process is successful
+  bool MakeSvgDom(const RefPtr<ImageData> &data, const ImageSourceInfo &src);
+  RefPtr<SvgDomBase> svgDomBase_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SvgImageObject);
+  ACE_DISALLOW_COPY_AND_MOVE(SvgImageObject);
 };
 } // namespace OHOS::Ace::NG
 

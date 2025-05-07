@@ -21,12 +21,12 @@
 namespace OHOS::Ace {
 
 class ArcElement : public RenderElement {
-    DECLARE_ACE_TYPE(ArcElement, RenderElement);
+  DECLARE_ACE_TYPE(ArcElement, RenderElement);
 
 public:
-    ArcElement() = default;
-    ~ArcElement() override = default;
-    void PerformBuild() override;
+  ArcElement() = default;
+  ~ArcElement() override = default;
+  void PerformBuild() override;
 };
 
 } // namespace OHOS::Ace

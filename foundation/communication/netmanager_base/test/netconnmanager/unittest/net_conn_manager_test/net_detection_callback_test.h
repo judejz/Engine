@@ -25,29 +25,23 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetDetectionCallbackTest : public NetDetectionCallbackStub {
 public:
-    NetDetectionCallbackTest();
-    ~NetDetectionCallbackTest() override;
-    int32_t OnNetDetectionResultChanged(
-        NetDetectionResultCode detectionResult, const std::string &urlRedirect) override;
+  NetDetectionCallbackTest();
+  ~NetDetectionCallbackTest() override;
+  int32_t OnNetDetectionResultChanged(NetDetectionResultCode detectionResult,
+                                      const std::string &urlRedirect) override;
 
-    void WaitFor(int timeoutSecond);
+  void WaitFor(int timeoutSecond);
 
-    int32_t GetNetDetectionResult() const
-    {
-        return netDetectionResult_;
-    }
+  int32_t GetNetDetectionResult() const { return netDetectionResult_; }
 
-    std::string GetUrlRedirect() const
-    {
-        return urlRedirect_;
-    }
+  std::string GetUrlRedirect() const { return urlRedirect_; }
 
 private:
-    void NotifyAll();
-    std::mutex callbackMutex_;
-    std::condition_variable cv_;
-    int32_t netDetectionResult_ = 0;
-    std::string urlRedirect_;
+  void NotifyAll();
+  std::mutex callbackMutex_;
+  std::condition_variable cv_;
+  int32_t netDetectionResult_ = 0;
+  std::string urlRedirect_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

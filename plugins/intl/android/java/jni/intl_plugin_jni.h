@@ -22,16 +22,16 @@
 namespace OHOS::Plugin {
 class INTLPluginJni final {
 public:
-    INTLPluginJni() = delete;
-    ~INTLPluginJni() = delete;
-    static bool Register(void* env);
-    // Called by Java
-    static void NativeInit(JNIEnv* env, jobject jobj);
-    // Called by C++
-    static bool Is24HourClock();
-    static std::string GetSystemLocale();
-    static std::string GetSystemTimezone();
-    static std::string GetDeviceType();
+  INTLPluginJni() = delete;
+  ~INTLPluginJni() = delete;
+  static bool Register(void *env);
+  // Called by Java
+  static void NativeInit(JNIEnv *env, jobject jobj);
+  // Called by C++
+  static bool Is24HourClock();
+  static std::string GetSystemLocale();
+  static std::string GetSystemTimezone();
+  static std::string GetDeviceType();
 };
 } // namespace OHOS::Plugin
 #endif // PLUGINS_INTL_PLUGIN_ANDROID_JAVA_JNI_INTL_PLUGIN_JNI_H

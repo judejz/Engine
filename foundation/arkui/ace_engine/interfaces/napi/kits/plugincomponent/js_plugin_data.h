@@ -29,63 +29,63 @@
 
 namespace OHOS::Ace::Napi {
 struct ACECallbackInfo {
-    napi_env env = nullptr;
-    napi_ref callback = nullptr;
-    int32_t containerId = -1;
+  napi_env env = nullptr;
+  napi_ref callback = nullptr;
+  int32_t containerId = -1;
 };
 
 enum class TACENativeValueType {
-    NVT_NONE = 0,
-    NVT_UNDEFINED,
-    NVT_INT32,
-    NVT_BOOL,
-    NVT_STRING,
-    NVT_DOUBLE,
+  NVT_NONE = 0,
+  NVT_UNDEFINED,
+  NVT_INT32,
+  NVT_BOOL,
+  NVT_STRING,
+  NVT_DOUBLE,
 };
 
 struct ACEThreadReturnData {
-    TACENativeValueType data_type = TACENativeValueType::NVT_NONE;
-    int32_t int32_value = 0;
-    bool bool_value = false;
-    std::string str_value = {};
-    double double_value = 0.0;
-    AppExecFwk::PacMap paramList = {};
+  TACENativeValueType data_type = TACENativeValueType::NVT_NONE;
+  int32_t int32_value = 0;
+  bool bool_value = false;
+  std::string str_value = {};
+  double double_value = 0.0;
+  AppExecFwk::PacMap paramList = {};
 };
 
 struct AceFromJSParam {
-    AAFwk::Want want = {};
-    AppExecFwk::PacMap paramList = {};
+  AAFwk::Want want = {};
+  AppExecFwk::PacMap paramList = {};
 };
 
 struct ACERequestCallbackData {
-    std::string sourceName;
-    std::string abilityName;
-    std::string data;
-    std::string extraData;
-    std::string name;
+  std::string sourceName;
+  std::string abilityName;
+  std::string data;
+  std::string extraData;
+  std::string name;
 };
 
 struct ACEAsyncJSCallbackInfo {
-    ACECallbackInfo cbInfo = {};
-    Ability* ability = nullptr;
-    napi_async_work asyncWork = nullptr;
-    napi_deferred deferred = nullptr;
-    ACEThreadReturnData native_data = {};
-    AceFromJSParam jsParamList = {};
-    napi_value result = nullptr;
-    int error_code = 0;
-    AAFwk::Want wantStage = {};
-    napi_value onRequestData = nullptr;
-    bool onRequestCallbackOK = false;
-    ACERequestCallbackData requestCallbackData;
+  ACECallbackInfo cbInfo = {};
+  Ability *ability = nullptr;
+  napi_async_work asyncWork = nullptr;
+  napi_deferred deferred = nullptr;
+  ACEThreadReturnData native_data = {};
+  AceFromJSParam jsParamList = {};
+  napi_value result = nullptr;
+  int error_code = 0;
+  AAFwk::Want wantStage = {};
+  napi_value onRequestData = nullptr;
+  bool onRequestCallbackOK = false;
+  ACERequestCallbackData requestCallbackData;
 };
 
 struct ACEComplexArrayData {
-    std::vector<int> intList = {};
-    std::vector<int64_t> longList = {};
-    std::vector<bool> boolList = {};
-    std::vector<double> doubleList = {};
-    std::vector<std::string> stringList = {};
+  std::vector<int> intList = {};
+  std::vector<int64_t> longList = {};
+  std::vector<bool> boolList = {};
+  std::vector<double> doubleList = {};
+  std::vector<std::string> stringList = {};
 };
 } // namespace OHOS::Ace::Napi
 #endif // OHOS_NAPI_ACE_PLUGIN_DATA_H

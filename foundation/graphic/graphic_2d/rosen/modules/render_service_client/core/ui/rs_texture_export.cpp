@@ -22,64 +22,57 @@
 namespace OHOS {
 namespace Rosen {
 
-RSTextureExport::RSTextureExport(std::shared_ptr<RSNode> rootNode, SurfaceId surfaceId)
-{
-    rsUiDirector_ = RSUIDirector::Create();
-    rootNode_ = rootNode;
-    surfaceId_ = surfaceId;
-    RSSurfaceNodeConfig config = {
-        .SurfaceNodeName = "textureExportSurfaceNode",
-        .additionalData = nullptr,
-        .isTextureExportNode = true,
-        .surfaceId = surfaceId_
-    };
-    virtualSurfaceNode_ = RSSurfaceNode::Create(config, false);
+RSTextureExport::RSTextureExport(std::shared_ptr<RSNode> rootNode,
+                                 SurfaceId surfaceId) {
+  rsUiDirector_ = RSUIDirector::Create();
+  rootNode_ = rootNode;
+  surfaceId_ = surfaceId;
+  RSSurfaceNodeConfig config = {.SurfaceNodeName = "textureExportSurfaceNode",
+                                .additionalData = nullptr,
+                                .isTextureExportNode = true,
+                                .surfaceId = surfaceId_};
+  virtualSurfaceNode_ = RSSurfaceNode::Create(config, false);
+  rootNode_->SyncTextureExport(true);
+}
+
+RSTextureExport::~RSTextureExport() { rsUiDirector_->Destroy(true); }
+
+bool RSTextureExport::DoTextureExport() {
+  if (!rootNode_->IsTextureExportNode()) {
     rootNode_->SyncTextureExport(true);
+  }
+  rsUiDirector_->StartTextureExport();
+  if (rootNode_->GetType() != RSUINodeType::ROOT_NODE) {
+    virtualRootNode_ = RSRootNode::Create(false, true);
+    auto bounds = rootNode_->GetStagingProperties().GetBounds();
+    virtualRootNode_->SetBounds({-bounds.x_, -bounds.y_, bounds.z_, bounds.w_});
+    auto frame = rootNode_->GetStagingProperties().GetFrame();
+    virtualRootNode_->SetFrame({-frame.x_, -frame.y_, frame.z_, frame.w_});
+  }
+  if (!virtualSurfaceNode_) {
+    ROSEN_LOGE("RSTextureExport::DoTextureExport create surfaceNode failed");
+    return false;
+  }
+  if (rootNode_->GetType() == RSUINodeType::ROOT_NODE) {
+    rsUiDirector_->SetRoot(rootNode_->GetId());
+  } else {
+    rsUiDirector_->SetRoot(virtualRootNode_->GetId());
+    virtualRootNode_->AddChild(rootNode_);
+  }
+  rsUiDirector_->SetRSSurfaceNode(virtualSurfaceNode_);
+  rsUiDirector_->GoForeground(true);
+  return true;
 }
 
-RSTextureExport::~RSTextureExport()
-{
-    rsUiDirector_->Destroy(true);
+void RSTextureExport::UpdateBufferInfo(float x, float y, float width,
+                                       float height) {
+  virtualRootNode_->SetBounds({-x, -y, width, height});
+  virtualRootNode_->SetFrame({-x, -y, width, height});
 }
 
-bool RSTextureExport::DoTextureExport()
-{
-    if (!rootNode_->IsTextureExportNode()) {
-        rootNode_->SyncTextureExport(true);
-    }
-    rsUiDirector_->StartTextureExport();
-    if (rootNode_->GetType() != RSUINodeType::ROOT_NODE) {
-        virtualRootNode_ = RSRootNode::Create(false, true);
-        auto bounds = rootNode_->GetStagingProperties().GetBounds();
-        virtualRootNode_->SetBounds({-bounds.x_, -bounds.y_, bounds.z_, bounds.w_});
-        auto frame = rootNode_->GetStagingProperties().GetFrame();
-        virtualRootNode_->SetFrame({-frame.x_, -frame.y_, frame.z_, frame.w_});
-    }
-    if (!virtualSurfaceNode_) {
-        ROSEN_LOGE("RSTextureExport::DoTextureExport create surfaceNode failed");
-        return false;
-    }
-    if (rootNode_->GetType() == RSUINodeType::ROOT_NODE) {
-        rsUiDirector_->SetRoot(rootNode_->GetId());
-    } else {
-        rsUiDirector_->SetRoot(virtualRootNode_->GetId());
-        virtualRootNode_->AddChild(rootNode_);
-    }
-    rsUiDirector_->SetRSSurfaceNode(virtualSurfaceNode_);
-    rsUiDirector_->GoForeground(true);
-    return true;
-}
-
-void RSTextureExport::UpdateBufferInfo(float x, float y, float width, float height)
-{
-    virtualRootNode_->SetBounds({-x, -y, width, height});
-    virtualRootNode_->SetFrame({-x, -y, width, height});
-}
-
-void RSTextureExport::StopTextureExport()
-{
-    rsUiDirector_->Destroy(true);
-    rootNode_->RemoveFromTree();
+void RSTextureExport::StopTextureExport() {
+  rsUiDirector_->Destroy(true);
+  rootNode_->RemoveFromTree();
 }
 
 } // namespace Rosen

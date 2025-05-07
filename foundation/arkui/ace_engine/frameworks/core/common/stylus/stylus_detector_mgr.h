@@ -32,61 +32,62 @@ namespace OHOS::Ace {
 constexpr int32_t HOT_AREA_EXPAND_TIME = 2;
 constexpr Dimension HOT_AREA_ADJUST_SIZE = 20.0_vp;
 struct Hash {
-    size_t operator()(const RefPtr<NG::FrameNode>& node) const
-    {
-        return node->GetId();
-    }
+  size_t operator()(const RefPtr<NG::FrameNode> &node) const {
+    return node->GetId();
+  }
 };
 using FrameNodeSet = std::unordered_set<RefPtr<NG::FrameNode>, Hash>;
 
 class ACE_EXPORT StylusDetectorMgr final : public StylusDetectorInterface {
 public:
-    static StylusDetectorMgr* GetInstance();
+  static StylusDetectorMgr *GetInstance();
 
-    bool IsEnable() override;
-    bool RegisterStylusInteractionListener(
-        const std::string& bundleName, const std::shared_ptr<IStylusDetectorCallback>& callback) override;
-    void UnRegisterStylusInteractionListener(const std::string& bundleName) override;
-    bool Notify(const NotifyInfo& notifyInfo) override;
+  bool IsEnable() override;
+  bool RegisterStylusInteractionListener(
+      const std::string &bundleName,
+      const std::shared_ptr<IStylusDetectorCallback> &callback) override;
+  void
+  UnRegisterStylusInteractionListener(const std::string &bundleName) override;
+  bool Notify(const NotifyInfo &notifyInfo) override;
 
-    RefPtr<NG::FrameNode> FindHitFrameNode(const TouchEvent& touchEvent, const TouchTestResult& touchTestResult);
-    bool IsNeedInterceptedTouchEvent(
-        const TouchEvent& touchEvent, std::unordered_map<size_t, TouchTestResult> touchTestResults);
+  RefPtr<NG::FrameNode>
+  FindHitFrameNode(const TouchEvent &touchEvent,
+                   const TouchTestResult &touchTestResult);
+  bool IsNeedInterceptedTouchEvent(
+      const TouchEvent &touchEvent,
+      std::unordered_map<size_t, TouchTestResult> touchTestResults);
 
-    void AddTextFieldFrameNode(const RefPtr<NG::FrameNode>& textFieldNode);
-    void RemoveTextFieldFrameNode(const int32_t id);
+  void AddTextFieldFrameNode(const RefPtr<NG::FrameNode> &textFieldNode);
+  void RemoveTextFieldFrameNode(const int32_t id);
 
-    int32_t GetDefaultNodeId() const
-    {
-        return nodeId_;
-    }
+  int32_t GetDefaultNodeId() const { return nodeId_; }
 
 private:
-    StylusDetectorMgr();
-    ~StylusDetectorMgr() = default;
+  StylusDetectorMgr();
+  ~StylusDetectorMgr() = default;
 
-    class StylusDetectorCallBack : public OHOS::Ace::IStylusDetectorCallback {
-    public:
-        explicit StylusDetectorCallBack() = default;
-        virtual ~StylusDetectorCallBack() = default;
-        static void RequestFocus(int32_t nodeId);
-        static void SetText(int32_t nodeId, std::string args);
-        static std::string GetText(int32_t nodeId);
+  class StylusDetectorCallBack : public OHOS::Ace::IStylusDetectorCallback {
+  public:
+    explicit StylusDetectorCallBack() = default;
+    virtual ~StylusDetectorCallBack() = default;
+    static void RequestFocus(int32_t nodeId);
+    static void SetText(int32_t nodeId, std::string args);
+    static std::string GetText(int32_t nodeId);
 
-        void OnDetector(const CommandType& command, std::string args,
-            std::shared_ptr<IAceStylusCallback> callback) override;
+    void OnDetector(const CommandType &command, std::string args,
+                    std::shared_ptr<IAceStylusCallback> callback) override;
+  };
 
-    };
+  bool IsStylusTouchEvent(const TouchEvent &touchEvent) const;
+  bool IsHitCleanNodeResponseArea(const NG::PointF &point,
+                                  const RefPtr<NG::FrameNode> &frameNode,
+                                  uint64_t nanoTimestamp);
 
-    bool IsStylusTouchEvent(const TouchEvent& touchEvent) const;
-    bool IsHitCleanNodeResponseArea(
-        const NG::PointF& point, const RefPtr<NG::FrameNode>& frameNode, uint64_t nanoTimestamp);
+  std::unordered_map<int32_t, WeakPtr<NG::FrameNode>> textFieldNodes_;
 
-    std::unordered_map<int32_t, WeakPtr<NG::FrameNode>> textFieldNodes_;
-
-    StylusDetectorInstance engine_ = nullptr;
-    bool isRegistered_ = false;
-    int32_t nodeId_ = 0;
+  StylusDetectorInstance engine_ = nullptr;
+  bool isRegistered_ = false;
+  int32_t nodeId_ = 0;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_STYLUS_STYLUS_DETECTOR_MGR_H

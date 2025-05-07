@@ -25,10 +25,10 @@ namespace Rosen {
 namespace Drawing {
 class ColorMatrixTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void ColorMatrixTest::SetUpTestCase() {}
@@ -43,11 +43,10 @@ void ColorMatrixTest::TearDown() {}
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorMatrixTest, CreateAndDestroy001, TestSize.Level1)
-{
-    auto colorMatrix = std::make_unique<ColorMatrix>();
-    ASSERT_TRUE(colorMatrix != nullptr);
-    EXPECT_FALSE(nullptr == colorMatrix);
+HWTEST_F(ColorMatrixTest, CreateAndDestroy001, TestSize.Level1) {
+  auto colorMatrix = std::make_unique<ColorMatrix>();
+  ASSERT_TRUE(colorMatrix != nullptr);
+  EXPECT_FALSE(nullptr == colorMatrix);
 }
 
 /**
@@ -57,12 +56,11 @@ HWTEST_F(ColorMatrixTest, CreateAndDestroy001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorMatrixTest, SetIdentity001, TestSize.Level1)
-{
-    auto colorMatrix = std::make_unique<ColorMatrix>();
-    ASSERT_TRUE(colorMatrix != nullptr);
-    EXPECT_FALSE(nullptr == colorMatrix);
-    colorMatrix->SetIdentity();
+HWTEST_F(ColorMatrixTest, SetIdentity001, TestSize.Level1) {
+  auto colorMatrix = std::make_unique<ColorMatrix>();
+  ASSERT_TRUE(colorMatrix != nullptr);
+  EXPECT_FALSE(nullptr == colorMatrix);
+  colorMatrix->SetIdentity();
 }
 
 /**
@@ -72,14 +70,13 @@ HWTEST_F(ColorMatrixTest, SetIdentity001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorMatrixTest, GetterAndSetterOfArray001, TestSize.Level1)
-{
-    auto colorMatrix = std::make_unique<ColorMatrix>();
-    ASSERT_TRUE(colorMatrix != nullptr);
-    scalar source[20] = { 0.0f };
-    colorMatrix->SetArray(source);
-    scalar destination[20] = { 121.0f };
-    colorMatrix->GetArray(destination);
+HWTEST_F(ColorMatrixTest, GetterAndSetterOfArray001, TestSize.Level1) {
+  auto colorMatrix = std::make_unique<ColorMatrix>();
+  ASSERT_TRUE(colorMatrix != nullptr);
+  scalar source[20] = {0.0f};
+  colorMatrix->SetArray(source);
+  scalar destination[20] = {121.0f};
+  colorMatrix->GetArray(destination);
 }
 
 /**
@@ -89,14 +86,13 @@ HWTEST_F(ColorMatrixTest, GetterAndSetterOfArray001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorMatrixTest, GetterAndSetterOfArray002, TestSize.Level1)
-{
-    auto colorMatrix = std::make_unique<ColorMatrix>();
-    ASSERT_TRUE(colorMatrix != nullptr);
-    scalar source[ColorMatrix::MATRIX_SIZE] = { 220.0f };
-    colorMatrix->SetArray(source);
-    scalar destination[20] = { 225.5f };
-    colorMatrix->GetArray(destination);
+HWTEST_F(ColorMatrixTest, GetterAndSetterOfArray002, TestSize.Level1) {
+  auto colorMatrix = std::make_unique<ColorMatrix>();
+  ASSERT_TRUE(colorMatrix != nullptr);
+  scalar source[ColorMatrix::MATRIX_SIZE] = {220.0f};
+  colorMatrix->SetArray(source);
+  scalar destination[20] = {225.5f};
+  colorMatrix->GetArray(destination);
 }
 
 /**
@@ -106,13 +102,12 @@ HWTEST_F(ColorMatrixTest, GetterAndSetterOfArray002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorMatrixTest, SetConcat001, TestSize.Level1)
-{
-    auto colorMatrix = std::make_unique<ColorMatrix>();
-    ASSERT_TRUE(colorMatrix != nullptr);
-    ColorMatrix colorMatrix1;
-    ColorMatrix colorMatrix2;
-    colorMatrix->SetConcat(colorMatrix1, colorMatrix2);
+HWTEST_F(ColorMatrixTest, SetConcat001, TestSize.Level1) {
+  auto colorMatrix = std::make_unique<ColorMatrix>();
+  ASSERT_TRUE(colorMatrix != nullptr);
+  ColorMatrix colorMatrix1;
+  ColorMatrix colorMatrix2;
+  colorMatrix->SetConcat(colorMatrix1, colorMatrix2);
 }
 
 /**
@@ -122,12 +117,11 @@ HWTEST_F(ColorMatrixTest, SetConcat001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorMatrixTest, PreConcat001, TestSize.Level1)
-{
-    auto colorMatrix = std::make_unique<ColorMatrix>();
-    ASSERT_TRUE(colorMatrix != nullptr);
-    ColorMatrix colorMatrix1;
-    colorMatrix->PreConcat(colorMatrix1);
+HWTEST_F(ColorMatrixTest, PreConcat001, TestSize.Level1) {
+  auto colorMatrix = std::make_unique<ColorMatrix>();
+  ASSERT_TRUE(colorMatrix != nullptr);
+  ColorMatrix colorMatrix1;
+  colorMatrix->PreConcat(colorMatrix1);
 }
 
 /**
@@ -137,12 +131,11 @@ HWTEST_F(ColorMatrixTest, PreConcat001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorMatrixTest, PostConcat002, TestSize.Level1)
-{
-    auto colorMatrix = std::make_unique<ColorMatrix>();
-    ASSERT_TRUE(colorMatrix != nullptr);
-    auto colorMatrix1 = std::make_unique<ColorMatrix>();
-    colorMatrix->PostConcat(*(colorMatrix1.get()));
+HWTEST_F(ColorMatrixTest, PostConcat002, TestSize.Level1) {
+  auto colorMatrix = std::make_unique<ColorMatrix>();
+  ASSERT_TRUE(colorMatrix != nullptr);
+  auto colorMatrix1 = std::make_unique<ColorMatrix>();
+  colorMatrix->PostConcat(*(colorMatrix1.get()));
 }
 
 /**
@@ -152,11 +145,10 @@ HWTEST_F(ColorMatrixTest, PostConcat002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorMatrixTest, SetScale001, TestSize.Level1)
-{
-    auto colorMatrix = std::make_unique<ColorMatrix>();
-    ASSERT_TRUE(colorMatrix != nullptr);
-    colorMatrix->SetScale(1.1f, 1.3f, 1.0f, 0.5f);
+HWTEST_F(ColorMatrixTest, SetScale001, TestSize.Level1) {
+  auto colorMatrix = std::make_unique<ColorMatrix>();
+  ASSERT_TRUE(colorMatrix != nullptr);
+  colorMatrix->SetScale(1.1f, 1.3f, 1.0f, 0.5f);
 }
 
 /**
@@ -166,12 +158,11 @@ HWTEST_F(ColorMatrixTest, SetScale001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(ColorMatrixTest, SetScale002, TestSize.Level1)
-{
-    auto colorMatrix = std::make_unique<ColorMatrix>();
-    ASSERT_TRUE(colorMatrix != nullptr);
-    ColorMatrix colorMatrix1;
-    colorMatrix->SetScale(0.5f, 1.0f, 1.5f, 0.6f);
+HWTEST_F(ColorMatrixTest, SetScale002, TestSize.Level1) {
+  auto colorMatrix = std::make_unique<ColorMatrix>();
+  ASSERT_TRUE(colorMatrix != nullptr);
+  ColorMatrix colorMatrix1;
+  colorMatrix->SetScale(0.5f, 1.0f, 1.5f, 0.6f);
 }
 } // namespace Drawing
 } // namespace Rosen

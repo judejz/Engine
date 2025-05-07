@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "include/command/rs_proxy_node_command.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -22,10 +22,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSProxyNodeCommandTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSProxyNodeCommandTest::SetUpTestCase() {}
@@ -38,14 +38,13 @@ void RSProxyNodeCommandTest::TearDown() {}
  * @tc.desc: ResetContextVariableCache test.
  * @tc.type: FUNC
  */
-HWTEST_F(RSProxyNodeCommandTest, TestRSProxyNodeCommand001, TestSize.Level1)
-{
-    RSContext context;
-    NodeId id = static_cast<NodeId>(1);
-    ProxyNodeCommandHelper::ResetContextVariableCache(context, id);
+HWTEST_F(RSProxyNodeCommandTest, TestRSProxyNodeCommand001, TestSize.Level1) {
+  RSContext context;
+  NodeId id = static_cast<NodeId>(1);
+  ProxyNodeCommandHelper::ResetContextVariableCache(context, id);
 
-    NodeId targetId = static_cast<NodeId>(2);
-    ProxyNodeCommandHelper::Create(context, id, targetId);
-    ProxyNodeCommandHelper::ResetContextVariableCache(context, id);
+  NodeId targetId = static_cast<NodeId>(2);
+  ProxyNodeCommandHelper::Create(context, id, targetId);
+  ProxyNodeCommandHelper::ResetContextVariableCache(context, id);
 }
 } // namespace OHOS::Rosen

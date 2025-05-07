@@ -36,287 +36,274 @@ namespace Rosen {
 using namespace Drawing;
 
 namespace {
-const uint8_t* g_data = nullptr;
+const uint8_t *g_data = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 } // namespace
 
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
-bool DoIsValid(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoIsValid(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    auto renderService = RSRenderServiceConnectHub::GetRenderService();
-    sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
-    auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
+  auto renderService = RSRenderServiceConnectHub::GetRenderService();
+  sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
+  auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
 
-    rsSurfaceOhosVulkan->IsValid();
-    rsSurfaceOhosVulkan->ClearBuffer();
-    rsSurfaceOhosVulkan->ResetBufferAge();
-    return true;
+  rsSurfaceOhosVulkan->IsValid();
+  rsSurfaceOhosVulkan->ClearBuffer();
+  rsSurfaceOhosVulkan->ResetBufferAge();
+  return true;
 }
-bool DoDestroySemaphore(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoDestroySemaphore(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    auto renderService = RSRenderServiceConnectHub::GetRenderService();
-    sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
-    auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
+  auto renderService = RSRenderServiceConnectHub::GetRenderService();
+  sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
+  auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
 
-    void* context = nullptr;
-    RSSurfaceOhosVulkan::DestroySemaphore(context);
-    return true;
+  void *context = nullptr;
+  RSSurfaceOhosVulkan::DestroySemaphore(context);
+  return true;
 }
-bool DoRequestFrame(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoRequestFrame(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    auto renderService = RSRenderServiceConnectHub::GetRenderService();
-    sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
-    auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
+  auto renderService = RSRenderServiceConnectHub::GetRenderService();
+  sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
+  auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
 
-    int32_t width = GetData<int32_t>();
-    int32_t height = GetData<int32_t>();
-    uint64_t uiTimestamp = GetData<uint64_t>();
-    rsSurfaceOhosVulkan->RequestFrame();
-    return true;
+  int32_t width = GetData<int32_t>();
+  int32_t height = GetData<int32_t>();
+  uint64_t uiTimestamp = GetData<uint64_t>();
+  rsSurfaceOhosVulkan->RequestFrame();
+  return true;
 }
-bool DoFlushFrame(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoFlushFrame(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    auto renderService = RSRenderServiceConnectHub::GetRenderService();
-    sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
-    auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
+  auto renderService = RSRenderServiceConnectHub::GetRenderService();
+  sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
+  auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
 
-    uint64_t uiTimestamp = GetData<uint64_t>();
-    std::unique_ptr<RSSurfaceFrame> frame = nullptr;
-    rsSurfaceOhosVulkan->FlushFrame(frame, uiTimestamp);
-    return true;
+  uint64_t uiTimestamp = GetData<uint64_t>();
+  std::unique_ptr<RSSurfaceFrame> frame = nullptr;
+  rsSurfaceOhosVulkan->FlushFrame(frame, uiTimestamp);
+  return true;
 }
-bool DoSetColorSpace(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetColorSpace(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    auto renderService = RSRenderServiceConnectHub::GetRenderService();
-    sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
-    auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
+  auto renderService = RSRenderServiceConnectHub::GetRenderService();
+  sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
+  auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
 
-    GraphicColorGamut colorSpacel = GetData<GraphicColorGamut>();
-    rsSurfaceOhosVulkan->SetColorSpace(colorSpacel);
-    return true;
+  GraphicColorGamut colorSpacel = GetData<GraphicColorGamut>();
+  rsSurfaceOhosVulkan->SetColorSpace(colorSpacel);
+  return true;
 }
-bool DoSetSurfaceBufferUsage(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetSurfaceBufferUsage(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    auto renderService = RSRenderServiceConnectHub::GetRenderService();
-    sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
-    auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
+  auto renderService = RSRenderServiceConnectHub::GetRenderService();
+  sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
+  auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
 
-    uint64_t usage = GetData<uint64_t>();
-    rsSurfaceOhosVulkan->SetSurfaceBufferUsage(usage);
-    return true;
+  uint64_t usage = GetData<uint64_t>();
+  rsSurfaceOhosVulkan->SetSurfaceBufferUsage(usage);
+  return true;
 }
-bool DoSetSurfacePixelFormat(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetSurfacePixelFormat(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    auto renderService = RSRenderServiceConnectHub::GetRenderService();
-    sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
-    auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
+  auto renderService = RSRenderServiceConnectHub::GetRenderService();
+  sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
+  auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
 
-    int32_t pixelFormat = GetData<int32_t>();
-    rsSurfaceOhosVulkan->SetSurfacePixelFormat(pixelFormat);
-    return true;
+  int32_t pixelFormat = GetData<int32_t>();
+  rsSurfaceOhosVulkan->SetSurfacePixelFormat(pixelFormat);
+  return true;
 }
-bool DoSetUiTimeStamp(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetUiTimeStamp(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    auto renderService = RSRenderServiceConnectHub::GetRenderService();
-    sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
-    auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
+  auto renderService = RSRenderServiceConnectHub::GetRenderService();
+  sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
+  auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
 
-    uint64_t uiTimestamp = GetData<uint64_t>();
-    std::unique_ptr<RSSurfaceFrame> frame = nullptr;
-    rsSurfaceOhosVulkan->SetUiTimeStamp(frame, uiTimestamp);
-    return true;
+  uint64_t uiTimestamp = GetData<uint64_t>();
+  std::unique_ptr<RSSurfaceFrame> frame = nullptr;
+  rsSurfaceOhosVulkan->SetUiTimeStamp(frame, uiTimestamp);
+  return true;
 }
-bool DoSetSkContext(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetSkContext(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    auto renderService = RSRenderServiceConnectHub::GetRenderService();
-    sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
-    auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
+  auto renderService = RSRenderServiceConnectHub::GetRenderService();
+  sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
+  auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
 
-    std::shared_ptr<GPUContext> skContext = nullptr;
-    rsSurfaceOhosVulkan->SetSkContext(skContext);
-    return true;
+  std::shared_ptr<GPUContext> skContext = nullptr;
+  rsSurfaceOhosVulkan->SetSkContext(skContext);
+  return true;
 }
-bool DoSetNativeWindowInfo(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetNativeWindowInfo(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    auto renderService = RSRenderServiceConnectHub::GetRenderService();
-    sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
-    auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
+  auto renderService = RSRenderServiceConnectHub::GetRenderService();
+  sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
+  auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
 
-    int32_t width = GetData<int32_t>();
-    int32_t height = GetData<int32_t>();
-    bool useAFBC = GetData<bool>();
-    rsSurfaceOhosVulkan->SetSkContext(width, height, useAFBC);
-    return true;
+  int32_t width = GetData<int32_t>();
+  int32_t height = GetData<int32_t>();
+  bool useAFBC = GetData<bool>();
+  rsSurfaceOhosVulkan->SetSkContext(width, height, useAFBC);
+  return true;
 }
-bool DoRequestNativeWindowBuffer(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoRequestNativeWindowBuffer(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    auto renderService = RSRenderServiceConnectHub::GetRenderService();
-    sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
-    auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
+  auto renderService = RSRenderServiceConnectHub::GetRenderService();
+  sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
+  auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
 
-    int32_t width = GetData<int32_t>();
-    int32_t height = GetData<int32_t>();
-    int fenceFd = GetData<int>();
-    bool useAFBC = GetData<bool>();
+  int32_t width = GetData<int32_t>();
+  int32_t height = GetData<int32_t>();
+  int fenceFd = GetData<int>();
+  bool useAFBC = GetData<bool>();
 
-    NativeWindowBuffer* nativeWindowBuffer;
+  NativeWindowBuffer *nativeWindowBuffer;
 
-    rsSurfaceOhosVulkan->RequestNativeWindowBuffer(&nativeWindowBuffer, width, height, fenceFd, useAFBC);
-    return true;
+  rsSurfaceOhosVulkan->RequestNativeWindowBuffer(&nativeWindowBuffer, width,
+                                                 height, fenceFd, useAFBC);
+  return true;
 }
-bool DoCreateVkSemaphore(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoCreateVkSemaphore(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    auto renderService = RSRenderServiceConnectHub::GetRenderService();
-    sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
-    auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
+  auto renderService = RSRenderServiceConnectHub::GetRenderService();
+  sptr<Surface> surface = renderService->CreateNodeAndSurface(config);
+  auto rsSurfaceOhosVulkan = std::make_shared<RSSurfaceOhosVulkan>(surface);
 
-    NativeBufferUtils::NativeSurfaceInfo nativeSurface;
-    const auto& vkContext = RsVulkanContext::GetSingleton();
-    VkSemaphore semaphore;
-    rsSurfaceOhosVulkan->CreateVkSemaphore(semaphore, vkContext, nativeSurface);
-    return true;
+  NativeBufferUtils::NativeSurfaceInfo nativeSurface;
+  const auto &vkContext = RsVulkanContext::GetSingleton();
+  VkSemaphore semaphore;
+  rsSurfaceOhosVulkan->CreateVkSemaphore(semaphore, vkContext, nativeSurface);
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoIsValid(data, size);                   // IsValid
-    OHOS::Rosen::DoDestroySemaphore(data, size);          // DestroySemaphore
-    OHOS::Rosen::DoRequestFrame(data, size);              // RequestFrame
-    OHOS::Rosen::DoFlushFrame(data, size);                // FlushFrame
-    OHOS::Rosen::DoSetColorSpace(data, size);             // SetColorSpace
-    OHOS::Rosen::DoSetSurfaceBufferUsage(data, size);     // SetSurfaceBufferUsage
-    OHOS::Rosen::DoSetSurfacePixelFormat(data, size);     // SetSurfacePixelFormat
-    OHOS::Rosen::DoSetUiTimeStamp(data, size);            // SetUiTimeStamp
-    OHOS::Rosen::DoSetSkContext(data, size);              // SetSkContext
-    OHOS::Rosen::DoSetNativeWindowInfo(data, size);       // SetNativeWindowInfo
-    OHOS::Rosen::DoRequestNativeWindowBuffer(data, size); // RequestNativeWindowBuffer
-    OHOS::Rosen::DoCreateVkSemaphore(data, size);         // CreateVkSemaphore
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoIsValid(data, size);               // IsValid
+  OHOS::Rosen::DoDestroySemaphore(data, size);      // DestroySemaphore
+  OHOS::Rosen::DoRequestFrame(data, size);          // RequestFrame
+  OHOS::Rosen::DoFlushFrame(data, size);            // FlushFrame
+  OHOS::Rosen::DoSetColorSpace(data, size);         // SetColorSpace
+  OHOS::Rosen::DoSetSurfaceBufferUsage(data, size); // SetSurfaceBufferUsage
+  OHOS::Rosen::DoSetSurfacePixelFormat(data, size); // SetSurfacePixelFormat
+  OHOS::Rosen::DoSetUiTimeStamp(data, size);        // SetUiTimeStamp
+  OHOS::Rosen::DoSetSkContext(data, size);          // SetSkContext
+  OHOS::Rosen::DoSetNativeWindowInfo(data, size);   // SetNativeWindowInfo
+  OHOS::Rosen::DoRequestNativeWindowBuffer(data,
+                                           size); // RequestNativeWindowBuffer
+  OHOS::Rosen::DoCreateVkSemaphore(data, size);   // CreateVkSemaphore
+  return 0;
 }

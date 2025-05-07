@@ -16,17 +16,18 @@
 #ifndef NET_ACCESS_POLICY_DIALOG_H
 #define NET_ACCESS_POLICY_DIALOG_H
 
-#include <mutex>
 #include <iostream>
+#include <mutex>
 
 namespace OHOS {
 namespace NetManagerStandard {
 class INetAccessPolicyDialog {
 public:
-   virtual bool ConnectSystemUi(uint32_t uid) = 0;
+  virtual bool ConnectSystemUi(uint32_t uid) = 0;
 };
 
-extern "C" __attribute__((visibility("default"))) INetAccessPolicyDialog *GetNetAccessPolicyDialog();
+extern "C" __attribute__((visibility("default"))) INetAccessPolicyDialog *
+GetNetAccessPolicyDialog();
 } // namespace NetManagerStandard
 } // namespace OHOS
 

@@ -15,15 +15,11 @@
 
 #include "js_scope.h"
 namespace OHOS::AppDataMgrJsKit {
-Scope::Scope(napi_env env) : env_(env)
-{
-    napi_open_handle_scope(env, &scope_);
-}
+Scope::Scope(napi_env env) : env_(env) { napi_open_handle_scope(env, &scope_); }
 
-Scope::~Scope()
-{
-    if (env_ != nullptr && scope_ != nullptr) {
-        napi_close_handle_scope(env_, scope_);
-    }
+Scope::~Scope() {
+  if (env_ != nullptr && scope_ != nullptr) {
+    napi_close_handle_scope(env_, scope_);
+  }
 }
 } // namespace OHOS::AppDataMgrJsKit

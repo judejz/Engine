@@ -24,15 +24,14 @@ namespace OHOS::Ace {
 std::unique_ptr<TimeEventProxy> TimeEventProxy::instance_;
 std::mutex TimeEventProxy::mutex_;
 
-TimeEventProxy* TimeEventProxy::GetInstance()
-{
+TimeEventProxy *TimeEventProxy::GetInstance() {
+  if (!instance_) {
+    std::scoped_lock lock(mutex_);
     if (!instance_) {
-        std::scoped_lock lock(mutex_);
-        if (!instance_) {
-            instance_ = std::make_unique<TimeEventProxyOhos>();
-        }
+      instance_ = std::make_unique<TimeEventProxyOhos>();
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 using OHOS::EventFwk::CommonEventManager;
@@ -40,76 +39,70 @@ using OHOS::EventFwk::CommonEventSubscribeInfo;
 using OHOS::EventFwk::CommonEventSupport;
 using OHOS::EventFwk::MatchingSkills;
 
-void TimeEventSubscriber::OnReceiveEvent(const CommonEventData& /* data */)
-{
-    LOGI("Time Change Common Event Received");
-    TimeEventProxy::GetInstance()->OnTimeChange();
+void TimeEventSubscriber::OnReceiveEvent(const CommonEventData & /* data */) {
+  LOGI("Time Change Common Event Received");
+  TimeEventProxy::GetInstance()->OnTimeChange();
 }
 
-TimeEventProxyOhos::TimeEventProxyOhos()
-{
-    MatchingSkills matchingSkills;
-    matchingSkills.AddEvent(CommonEventSupport::COMMON_EVENT_TIME_CHANGED);
-    matchingSkills.AddEvent(CommonEventSupport::COMMON_EVENT_TIMEZONE_CHANGED);
-    matchingSkills.AddEvent(CommonEventSupport::COMMON_EVENT_SCREEN_ON);
-    auto container = Container::Current();
-    if (container && container->IsFRSCardContainer()) {
-        matchingSkills.AddEvent(CommonEventSupport::COMMON_EVENT_TIME_TICK);
-    }
+TimeEventProxyOhos::TimeEventProxyOhos() {
+  MatchingSkills matchingSkills;
+  matchingSkills.AddEvent(CommonEventSupport::COMMON_EVENT_TIME_CHANGED);
+  matchingSkills.AddEvent(CommonEventSupport::COMMON_EVENT_TIMEZONE_CHANGED);
+  matchingSkills.AddEvent(CommonEventSupport::COMMON_EVENT_SCREEN_ON);
+  auto container = Container::Current();
+  if (container && container->IsFRSCardContainer()) {
+    matchingSkills.AddEvent(CommonEventSupport::COMMON_EVENT_TIME_TICK);
+  }
 
-    CommonEventSubscribeInfo subscribeInfo(matchingSkills);
-    subscribeInfo.SetThreadMode(CommonEventSubscribeInfo::ThreadMode::HANDLER);
+  CommonEventSubscribeInfo subscribeInfo(matchingSkills);
+  subscribeInfo.SetThreadMode(CommonEventSubscribeInfo::ThreadMode::HANDLER);
 
-    eventFwkSubscriber_ = std::make_shared<TimeEventSubscriber>(subscribeInfo);
+  eventFwkSubscriber_ = std::make_shared<TimeEventSubscriber>(subscribeInfo);
 }
 
-TimeEventProxyOhos::~TimeEventProxyOhos()
-{
-    CommonEventManager::UnSubscribeCommonEvent(eventFwkSubscriber_);
+TimeEventProxyOhos::~TimeEventProxyOhos() {
+  CommonEventManager::UnSubscribeCommonEvent(eventFwkSubscriber_);
 }
 
 namespace {
-void NotifyCard(const RefPtr<TimeChangeListener>& listener)
-{
-    auto taskExecutor = Container::CurrentTaskExecutor();
-    CHECK_NULL_VOID(taskExecutor);
-    if (taskExecutor->WillRunOnCurrentThread(TaskExecutor::TaskType::UI)) {
-        listener->OnTimeChange();
-    } else {
-        taskExecutor->PostTask(
-            [listener, id = Container::CurrentId()] {
-                ContainerScope scope(id);
-                listener->OnTimeChange();
-            },
-            TaskExecutor::TaskType::UI, "ArkUINotifyCardTimeChange");
-    }
+void NotifyCard(const RefPtr<TimeChangeListener> &listener) {
+  auto taskExecutor = Container::CurrentTaskExecutor();
+  CHECK_NULL_VOID(taskExecutor);
+  if (taskExecutor->WillRunOnCurrentThread(TaskExecutor::TaskType::UI)) {
+    listener->OnTimeChange();
+  } else {
+    taskExecutor->PostTask(
+        [listener, id = Container::CurrentId()] {
+          ContainerScope scope(id);
+          listener->OnTimeChange();
+        },
+        TaskExecutor::TaskType::UI, "ArkUINotifyCardTimeChange");
+  }
 }
 } // namespace
 
-void TimeEventProxyOhos::OnTimeChange()
-{
-    for (auto it = listeners_.begin(); it != listeners_.end();) {
-        auto listener = it->first.Upgrade();
-        if (listener) {
-            ContainerScope scope(it->second);
-            auto container = Container::Current();
-            if (container && container->IsFRSCardContainer()) {
-                NotifyCard(listener);
-            } else {
-                listener->OnTimeChange();
-            }
-            ++it;
-        } else {
-            it = listeners_.erase(it);
-        }
+void TimeEventProxyOhos::OnTimeChange() {
+  for (auto it = listeners_.begin(); it != listeners_.end();) {
+    auto listener = it->first.Upgrade();
+    if (listener) {
+      ContainerScope scope(it->second);
+      auto container = Container::Current();
+      if (container && container->IsFRSCardContainer()) {
+        NotifyCard(listener);
+      } else {
+        listener->OnTimeChange();
+      }
+      ++it;
+    } else {
+      it = listeners_.erase(it);
     }
+  }
 }
 
-void TimeEventProxyOhos::Register(const WeakPtr<TimeChangeListener>& listener)
-{
-    if (listeners_.empty()) {
-        CommonEventManager::SubscribeCommonEvent(eventFwkSubscriber_);
-    }
-    listeners_.insert({ listener, Container::CurrentId() });
+void TimeEventProxyOhos::Register(const WeakPtr<TimeChangeListener> &listener) {
+  if (listeners_.empty()) {
+    CommonEventManager::SubscribeCommonEvent(eventFwkSubscriber_);
+  }
+  listeners_.insert({listener, Container::CurrentId()});
 }
 } // namespace OHOS::Ace

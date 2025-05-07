@@ -25,134 +25,125 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-const uint8_t* g_data = nullptr;
+const uint8_t *g_data = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 } // namespace
 
 /*
- * describe: get data from outside untrusted data(g_data) which size is according to sizeof(T)
- * tips: only support basic type
+ * describe: get data from outside untrusted data(g_data) which size is
+ * according to sizeof(T) tips: only support basic type
  */
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
 
-bool DoCreate(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoCreate(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    bool isRenderServiceNode = GetData<bool>();
-    RSRootNode::Create(isRenderServiceNode);
-    return true;
+  // test
+  bool isRenderServiceNode = GetData<bool>();
+  RSRootNode::Create(isRenderServiceNode);
+  return true;
 }
 
-bool DoGetType(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetType(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    bool isRenderServiceNode = GetData<bool>();
-    auto node = std::make_shared<RSRootNode>(isRenderServiceNode);
-    node->GetType();
-    return true;
+  // test
+  bool isRenderServiceNode = GetData<bool>();
+  auto node = std::make_shared<RSRootNode>(isRenderServiceNode);
+  node->GetType();
+  return true;
 }
 
-bool DoAttachRSSurfaceNode(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoAttachRSSurfaceNode(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    bool isRenderServiceNode = GetData<bool>();
-    auto node = std::make_shared<RSRootNode>(isRenderServiceNode);
-    Rosen::RSSurfaceNodeConfig config;
-    RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(config);
-    node->AttachRSSurfaceNode(surfaceNode);
-    return true;
+  // test
+  bool isRenderServiceNode = GetData<bool>();
+  auto node = std::make_shared<RSRootNode>(isRenderServiceNode);
+  Rosen::RSSurfaceNodeConfig config;
+  RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(config);
+  node->AttachRSSurfaceNode(surfaceNode);
+  return true;
 }
 
-bool DoSetEnableRender(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetEnableRender(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    bool isRenderServiceNode = GetData<bool>();
-    auto node = std::make_shared<RSRootNode>(isRenderServiceNode);
-    bool flag = GetData<bool>();
-    node->SetEnableRender(flag);
-    return true;
+  // test
+  bool isRenderServiceNode = GetData<bool>();
+  auto node = std::make_shared<RSRootNode>(isRenderServiceNode);
+  bool flag = GetData<bool>();
+  node->SetEnableRender(flag);
+  return true;
 }
 
-bool DoOnBoundsSizeChanged(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoOnBoundsSizeChanged(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    bool isRenderServiceNode = GetData<bool>();
-    auto node = std::make_shared<RSRootNode>(isRenderServiceNode);
-    node->OnBoundsSizeChanged();
-    return true;
+  // test
+  bool isRenderServiceNode = GetData<bool>();
+  auto node = std::make_shared<RSRootNode>(isRenderServiceNode);
+  node->OnBoundsSizeChanged();
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoCreate(data, size);
-    OHOS::Rosen::DoGetType(data, size);
-    OHOS::Rosen::DoAttachRSSurfaceNode(data, size);
-    OHOS::Rosen::DoSetEnableRender(data, size);
-    OHOS::Rosen::DoOnBoundsSizeChanged(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoCreate(data, size);
+  OHOS::Rosen::DoGetType(data, size);
+  OHOS::Rosen::DoAttachRSSurfaceNode(data, size);
+  OHOS::Rosen::DoSetEnableRender(data, size);
+  OHOS::Rosen::DoOnBoundsSizeChanged(data, size);
+  return 0;
 }
-

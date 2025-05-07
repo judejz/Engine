@@ -21,16 +21,18 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSGreyShaderFilter : public RSShaderFilter {
 public:
-    RSGreyShaderFilter(float greyCoefLow, float greyCoefHigh);
-    ~RSGreyShaderFilter() override;
+  RSGreyShaderFilter(float greyCoefLow, float greyCoefHigh);
+  ~RSGreyShaderFilter() override;
 
-    float GetGreyCoefLow() const;
-    float GetGreyCoefHigh() const;
-    void GenerateGEVisualEffect(std::shared_ptr<Drawing::GEVisualEffectContainer> visualEffectContainer) override;
+  float GetGreyCoefLow() const;
+  float GetGreyCoefHigh() const;
+  void GenerateGEVisualEffect(std::shared_ptr<Drawing::GEVisualEffectContainer>
+                                  visualEffectContainer) override;
+
 private:
-    float greyCoefLow_ = 0.f;
-    float greyCoefHigh_ = 0.f;
-    friend class RSMarshallingHelper;
+  float greyCoefLow_ = 0.f;
+  float greyCoefHigh_ = 0.f;
+  friend class RSMarshallingHelper;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -26,40 +26,39 @@ namespace OHOS::Ace::NG {
 
 // PaintProperty are used to set render properties.
 class AbilityComponentRenderProperty : public PaintProperty {
-    DECLARE_ACE_TYPE(AbilityComponentRenderProperty, PaintProperty)
+  DECLARE_ACE_TYPE(AbilityComponentRenderProperty, PaintProperty)
 
 public:
-    AbilityComponentRenderProperty() = default;
-    ~AbilityComponentRenderProperty() override = default;
+  AbilityComponentRenderProperty() = default;
+  ~AbilityComponentRenderProperty() override = default;
 
-    RefPtr<PaintProperty> Clone() const override
-    {
-        auto paintProperty = MakeRefPtr<AbilityComponentRenderProperty>();
-        paintProperty->UpdatePaintProperty(this);
-        paintProperty->propWant_ = CloneWant();
-        return paintProperty;
+  RefPtr<PaintProperty> Clone() const override {
+    auto paintProperty = MakeRefPtr<AbilityComponentRenderProperty>();
+    paintProperty->UpdatePaintProperty(this);
+    paintProperty->propWant_ = CloneWant();
+    return paintProperty;
+  }
+
+  void Reset() override {
+    PaintProperty::Reset();
+    ResetWant();
+  }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    PaintProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    json->PutExtAttr("want", propWant_->c_str(), filter);
+  }
 
-    void Reset() override
-    {
-        PaintProperty::Reset();
-        ResetWant();
-    }
-
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        PaintProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        json->PutExtAttr("want", propWant_->c_str(), filter);
-    }
-
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Want, std::string, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Want, std::string,
+                                         PROPERTY_UPDATE_RENDER);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(AbilityComponentRenderProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(AbilityComponentRenderProperty);
 };
 
 } // namespace OHOS::Ace::NG

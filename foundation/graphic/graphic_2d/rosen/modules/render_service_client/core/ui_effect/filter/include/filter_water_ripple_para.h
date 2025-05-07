@@ -14,76 +14,43 @@
  */
 #ifndef UIEFFECT_FILTER_WATER_RIPPPLE_PARA_H
 #define UIEFFECT_FILTER_WATER_RIPPPLE_PARA_H
-#include <iostream>
-#include "filter_para.h"
 #include "common/rs_vector2.h"
- 
+#include "filter_para.h"
+#include <iostream>
+
 namespace OHOS {
 namespace Rosen {
 class WaterRipplePara : public FilterPara {
 public:
-    WaterRipplePara()
-    {
-        this->type_ = FilterPara::ParaType::WATER_RIPPLE;
-    }
-    ~WaterRipplePara() override = default;
-    
-    void SetProgress(float progress)
-    {
-        progress_ = progress;
-    }
- 
-    float GetProgress() const
-    {
-        return progress_;
-    }
- 
-    void SetWaveCount(uint32_t waveCount)
-    {
-        waveCount_ = waveCount;
-    }
- 
-    uint32_t GetWaveCount () const
-    {
-        return waveCount_;
-    }
- 
-    void SetRippleCenterX(float rippleCenterX)
-    {
-        rippleCenterX_ = rippleCenterX;
-    }
- 
-    float GetRippleCenterX() const
-    {
-        return rippleCenterX_;
-    }
+  WaterRipplePara() { this->type_ = FilterPara::ParaType::WATER_RIPPLE; }
+  ~WaterRipplePara() override = default;
 
-    void SetRippleCenterY(float rippleCenterY)
-    {
-        rippleCenterY_ = rippleCenterY;
-    }
- 
-    float GetRippleCenterY() const
-    {
-        return rippleCenterY_;
-    }
+  void SetProgress(float progress) { progress_ = progress; }
 
-    void SetRippleMode(uint32_t rippleMode)
-    {
-        rippleMode_ = rippleMode;
-    }
+  float GetProgress() const { return progress_; }
 
-    uint32_t GetRippleMode() const
-    {
-        return rippleMode_;
-    }
+  void SetWaveCount(uint32_t waveCount) { waveCount_ = waveCount; }
+
+  uint32_t GetWaveCount() const { return waveCount_; }
+
+  void SetRippleCenterX(float rippleCenterX) { rippleCenterX_ = rippleCenterX; }
+
+  float GetRippleCenterX() const { return rippleCenterX_; }
+
+  void SetRippleCenterY(float rippleCenterY) { rippleCenterY_ = rippleCenterY; }
+
+  float GetRippleCenterY() const { return rippleCenterY_; }
+
+  void SetRippleMode(uint32_t rippleMode) { rippleMode_ = rippleMode; }
+
+  uint32_t GetRippleMode() const { return rippleMode_; }
 
 private:
-    float rippleCenterX_ = 0.0f;
-    float rippleCenterY_ = 0.0f;
-    float progress_ = 0.0f;
-    uint32_t waveCount_ = 0;
-    uint32_t rippleMode_ = 0;
+  float rippleCenterX_ = 0.0f;
+  float rippleCenterY_ = 0.0f;
+  float progress_ = 0.0f;
+  uint32_t waveCount_ = 0;
+  uint32_t rippleMode_ = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

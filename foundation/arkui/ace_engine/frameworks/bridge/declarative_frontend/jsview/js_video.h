@@ -23,32 +23,33 @@ namespace OHOS::Ace::Framework {
 
 class JSVideo : public JSViewAbstract, public JSInteractableView {
 public:
-    using EventCallback = std::function<void(const std::string&)>;
-    static void Create(const JSCallbackInfo& info);
-    static void JsMuted(const JSCallbackInfo& info);
-    static void JsAutoPlay(const JSCallbackInfo& info);
-    static void JsControls(const JSCallbackInfo& info);
-    static void JsLoop(const JSCallbackInfo& info);
-    static void JsObjectFit(const JSCallbackInfo& info);
+  using EventCallback = std::function<void(const std::string &)>;
+  static void Create(const JSCallbackInfo &info);
+  static void JsMuted(const JSCallbackInfo &info);
+  static void JsAutoPlay(const JSCallbackInfo &info);
+  static void JsControls(const JSCallbackInfo &info);
+  static void JsLoop(const JSCallbackInfo &info);
+  static void JsObjectFit(const JSCallbackInfo &info);
 
-    static void JsOnStart(const JSCallbackInfo& info);
-    static void JsOnPause(const JSCallbackInfo& info);
-    static void JsOnFinish(const JSCallbackInfo& info);
-    static void JsOnFullscreenChange(const JSCallbackInfo& info);
-    static void JsOnPrepared(const JSCallbackInfo& info);
-    static void JsOnSeeking(const JSCallbackInfo& info);
-    static void JsOnSeeked(const JSCallbackInfo& info);
-    static void JsOnUpdate(const JSCallbackInfo& info);
-    static void JsOnError(const JSCallbackInfo& info);
-    static void JsOnStop(const JSCallbackInfo& info);
-    static void EnableAnalyzer(bool enable);
-    static void AnalyzerConfig(const JSCallbackInfo& info);
+  static void JsOnStart(const JSCallbackInfo &info);
+  static void JsOnPause(const JSCallbackInfo &info);
+  static void JsOnFinish(const JSCallbackInfo &info);
+  static void JsOnFullscreenChange(const JSCallbackInfo &info);
+  static void JsOnPrepared(const JSCallbackInfo &info);
+  static void JsOnSeeking(const JSCallbackInfo &info);
+  static void JsOnSeeked(const JSCallbackInfo &info);
+  static void JsOnUpdate(const JSCallbackInfo &info);
+  static void JsOnError(const JSCallbackInfo &info);
+  static void JsOnStop(const JSCallbackInfo &info);
+  static void EnableAnalyzer(bool enable);
+  static void AnalyzerConfig(const JSCallbackInfo &info);
 
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 
 private:
-    static EventMarker GetEventMarker(const JSCallbackInfo& info, const std::vector<std::string>& keys);
-    static void ParseImageAIOptions(const JSRef<JSVal>& jsValue);
+  static EventMarker GetEventMarker(const JSCallbackInfo &info,
+                                    const std::vector<std::string> &keys);
+  static void ParseImageAIOptions(const JSRef<JSVal> &jsValue);
 };
 
 } // namespace OHOS::Ace::Framework

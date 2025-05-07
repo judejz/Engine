@@ -32,167 +32,125 @@ namespace OHOS::Ace::NG {
 class InspectorFilter;
 
 class CalendarPattern : public Pattern {
-    DECLARE_ACE_TYPE(CalendarPattern, Pattern);
+  DECLARE_ACE_TYPE(CalendarPattern, Pattern);
 
 public:
-    CalendarPattern() = default;
-    ~CalendarPattern() override = default;
+  CalendarPattern() = default;
+  ~CalendarPattern() override = default;
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<CalendarEventHub>();
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<CalendarEventHub>();
+  }
+
+  bool IsAtomicNode() const override { return false; }
+
+  ObtainedMonth GetCurrentMonthData() const { return currentMonth_; }
+
+  void SetCurrentMonthData(const ObtainedMonth &currentData) {
+    currentMonth_ = currentData;
+  }
+
+  ObtainedMonth GetPreMonthData() const { return preMonth_; }
+
+  void SetPreMonthData(const ObtainedMonth &preData) { preMonth_ = preData; }
+
+  ObtainedMonth GetNextMonthData() const { return nextMonth_; }
+
+  void SetNextMonthData(const ObtainedMonth &nextData) {
+    nextMonth_ = nextData;
+  }
+
+  CalendarDay GetCalendarDay() const { return calendarDay_; }
+
+  void SetCalendarDay(const CalendarDay &calendarDay) {
+    calendarDay_ = calendarDay;
+  }
+
+  void SetMoveDirection(NG::Direction moveDirection) {
+    moveDirection_ = moveDirection;
+  }
+
+  NG::Direction GetMoveDirection() { return moveDirection_; }
+
+  void SetBackToToday(bool backToToday) { backToToday_ = backToToday; }
+
+  void SetGoTo(bool goTo) { goTo_ = goTo; }
+
+  RefPtr<CalendarControllerNg> GetCalendarControllerNg() const {
+    return calendarControllerNg_;
+  }
+
+  std::string GetSelectDate() const { return selectedDay_.ToString(true); }
+
+  bool HasTitleNode() const { return titleId_.has_value(); }
+
+  int32_t GetTitleId() {
+    if (!titleId_.has_value()) {
+      titleId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return titleId_.value();
+  }
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  void UpdateTitleNode();
+  void SetCalendarControllerNg(
+      const RefPtr<CalendarControllerNg> &calendarController);
 
-    ObtainedMonth GetCurrentMonthData() const
-    {
-        return currentMonth_;
-    }
+  void FireFirstRequestData();
+  void FireGoToRequestData(int32_t year, int32_t month, int32_t day);
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
 
-    void SetCurrentMonthData(const ObtainedMonth& currentData)
-    {
-        currentMonth_ = currentData;
-    }
+  PickerDate GetSelectedDay() const { return selectedDay_; }
 
-    ObtainedMonth GetPreMonthData() const
-    {
-        return preMonth_;
-    }
+  void SetSelectedDay(const PickerDate &selectedDay) {
+    selectedDay_ = selectedDay;
+  }
 
-    void SetPreMonthData(const ObtainedMonth& preData)
-    {
-        preMonth_ = preData;
-    }
+  void FlushDialogData();
 
-    ObtainedMonth GetNextMonthData() const
-    {
-        return nextMonth_;
-    }
+  int32_t GetCurrentMonthIndex() { return currentMonthIndex_; }
 
-    void SetNextMonthData(const ObtainedMonth& nextData)
-    {
-        nextMonth_ = nextData;
-    }
+  void SetDialogClickEventState(bool isClickEvent) {
+    isClickEvent_ = isClickEvent;
+  }
 
-    CalendarDay GetCalendarDay() const
-    {
-        return calendarDay_;
-    }
-
-    void SetCalendarDay(const CalendarDay& calendarDay)
-    {
-        calendarDay_ = calendarDay;
-    }
-
-    void SetMoveDirection(NG::Direction moveDirection)
-    {
-        moveDirection_ = moveDirection;
-    }
-
-    NG::Direction GetMoveDirection()
-    {
-        return moveDirection_;
-    }
-
-    void SetBackToToday(bool backToToday)
-    {
-        backToToday_ = backToToday;
-    }
-
-    void SetGoTo(bool goTo)
-    {
-        goTo_ = goTo;
-    }
-
-    RefPtr<CalendarControllerNg> GetCalendarControllerNg() const
-    {
-        return calendarControllerNg_;
-    }
-
-    std::string GetSelectDate() const
-    {
-        return selectedDay_.ToString(true);
-    }
-
-    bool HasTitleNode() const
-    {
-        return titleId_.has_value();
-    }
-
-    int32_t GetTitleId()
-    {
-        if (!titleId_.has_value()) {
-            titleId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return titleId_.value();
-    }
-
-    void UpdateTitleNode();
-    void SetCalendarControllerNg(const RefPtr<CalendarControllerNg>& calendarController);
-
-    void FireFirstRequestData();
-    void FireGoToRequestData(int32_t year, int32_t month, int32_t day);
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
-
-    PickerDate GetSelectedDay() const
-    {
-        return selectedDay_;
-    }
-
-    void SetSelectedDay(const PickerDate& selectedDay)
-    {
-        selectedDay_ = selectedDay;
-    }
-
-    void FlushDialogData();
-
-    int32_t GetCurrentMonthIndex()
-    {
-        return currentMonthIndex_;
-    }
-
-    void SetDialogClickEventState(bool isClickEvent)
-    {
-        isClickEvent_ = isClickEvent;
-    }
 private:
-    void OnAttachToFrameNode() override;
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, bool skipMeasure, bool skipLayout) override;
-    void OnModifyDone() override;
-    void FireRequestData(MonthState monthState);
-    void JumpTo(const RefPtr<FrameNode>& preFrameNode, const RefPtr<FrameNode>& curFrameNode,
-        const RefPtr<FrameNode>& nextFrameNode, const RefPtr<FrameNode>& swiperFrameNode);
-    void FlushFocus(ObtainedMonth& obtainedMonth);
-    void JumpTo(ObtainedMonth& obtainedMonth);
-    void FlushDialogMonthData(ObtainedMonth& obtainedMonth);
-    void InitSwiperChangeDoneEvent();
+  void OnAttachToFrameNode() override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                bool skipMeasure, bool skipLayout) override;
+  void OnModifyDone() override;
+  void FireRequestData(MonthState monthState);
+  void JumpTo(const RefPtr<FrameNode> &preFrameNode,
+              const RefPtr<FrameNode> &curFrameNode,
+              const RefPtr<FrameNode> &nextFrameNode,
+              const RefPtr<FrameNode> &swiperFrameNode);
+  void FlushFocus(ObtainedMonth &obtainedMonth);
+  void JumpTo(ObtainedMonth &obtainedMonth);
+  void FlushDialogMonthData(ObtainedMonth &obtainedMonth);
+  void InitSwiperChangeDoneEvent();
 
-    std::optional<int32_t> titleId_;
-    RefPtr<CalendarControllerNg> calendarControllerNg_;
-    CalendarDay calendarDay_;
-    PickerDate selectedDay_;
+  std::optional<int32_t> titleId_;
+  RefPtr<CalendarControllerNg> calendarControllerNg_;
+  CalendarDay calendarDay_;
+  PickerDate selectedDay_;
 
-    // Used to mark the jump action destination.
-    // eg. 2023-1-1
-    int32_t goToCalendarDay_;
-    int32_t goToCalendarMonth_;
-    int32_t goToCalendarYear_;
+  // Used to mark the jump action destination.
+  // eg. 2023-1-1
+  int32_t goToCalendarDay_;
+  int32_t goToCalendarMonth_;
+  int32_t goToCalendarYear_;
 
-    int32_t currentMonthIndex_ = 1;
+  int32_t currentMonthIndex_ = 1;
 
-    ObtainedMonth currentMonth_;
-    ObtainedMonth preMonth_;
-    ObtainedMonth nextMonth_;
-    NG::Direction moveDirection_;
-    bool initialize_ = true;
-    bool backToToday_ = false;
-    bool goTo_ = false;
-    bool isClickEvent_ = false;
-    ACE_DISALLOW_COPY_AND_MOVE(CalendarPattern);
+  ObtainedMonth currentMonth_;
+  ObtainedMonth preMonth_;
+  ObtainedMonth nextMonth_;
+  NG::Direction moveDirection_;
+  bool initialize_ = true;
+  bool backToToday_ = false;
+  bool goTo_ = false;
+  bool isClickEvent_ = false;
+  ACE_DISALLOW_COPY_AND_MOVE(CalendarPattern);
 };
 } // namespace OHOS::Ace::NG
 

@@ -21,7 +21,7 @@
 namespace OHOS::Ace {
 
 class BoxBaseElement : public SoleChildElement {
-    DECLARE_ACE_TYPE(BoxBaseElement, SoleChildElement);
+  DECLARE_ACE_TYPE(BoxBaseElement, SoleChildElement);
 };
 
 } // namespace OHOS::Ace

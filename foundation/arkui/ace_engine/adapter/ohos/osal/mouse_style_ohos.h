@@ -21,19 +21,23 @@
 namespace OHOS::Ace {
 
 class MouseStyleOhos : public MouseStyle {
-    DECLARE_ACE_TYPE(MouseStyleOhos, MouseStyle)
+  DECLARE_ACE_TYPE(MouseStyleOhos, MouseStyle)
 
 public:
-    MouseStyleOhos() = default;
-    ~MouseStyleOhos() = default;
-    bool SetPointerStyle(int32_t windowId, MouseFormat pointerStyle) const override;
-    int32_t GetPointerStyle(int32_t windowId, int32_t& pointerStyle) const override;
-    bool ChangePointerStyle(int32_t windowId, MouseFormat mouseFormat) const override;
-    void SetMouseIcon(
-        int32_t windowId, MouseFormat pointerStyle, std::shared_ptr<Media::PixelMap> pixelMap) const override;
-    void SetCustomCursor(
-        int32_t windowId, int32_t focusX, int32_t focusY, std::shared_ptr<Media::PixelMap> pixelMap) const override;
-    void SetPointerVisible(MouseFormat pointerStyle) const override;
+  MouseStyleOhos() = default;
+  ~MouseStyleOhos() = default;
+  bool SetPointerStyle(int32_t windowId,
+                       MouseFormat pointerStyle) const override;
+  int32_t GetPointerStyle(int32_t windowId,
+                          int32_t &pointerStyle) const override;
+  bool ChangePointerStyle(int32_t windowId,
+                          MouseFormat mouseFormat) const override;
+  void SetMouseIcon(int32_t windowId, MouseFormat pointerStyle,
+                    std::shared_ptr<Media::PixelMap> pixelMap) const override;
+  void
+  SetCustomCursor(int32_t windowId, int32_t focusX, int32_t focusY,
+                  std::shared_ptr<Media::PixelMap> pixelMap) const override;
+  void SetPointerVisible(MouseFormat pointerStyle) const override;
 };
 
 } // namespace OHOS::Ace

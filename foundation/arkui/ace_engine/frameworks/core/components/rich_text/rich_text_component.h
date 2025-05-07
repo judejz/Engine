@@ -20,8 +20,8 @@
 
 #include "base/geometry/size.h"
 #include "base/utils/utils.h"
-#include "core/components/declaration/web/web_client.h"
 #include "core/components/declaration/richtext/rich_text_declaration.h"
+#include "core/components/declaration/web/web_client.h"
 #include "core/pipeline/base/element.h"
 
 namespace OHOS::Ace {
@@ -29,66 +29,53 @@ namespace OHOS::Ace {
 class RichTextDelegate;
 // A component can show HTML rich-text.
 class RichTextComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(RichTextComponent, RenderComponent);
+  DECLARE_ACE_TYPE(RichTextComponent, RenderComponent);
 
 public:
-    using ErrorCallback = std::function<void(const std::string&, const std::string&)>;
+  using ErrorCallback =
+      std::function<void(const std::string &, const std::string &)>;
 
-    RichTextComponent() = default;
-    explicit RichTextComponent(const std::string& type);
-    ~RichTextComponent() override = default;
+  RichTextComponent() = default;
+  explicit RichTextComponent(const std::string &type);
+  ~RichTextComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    void SetType(const std::string& type)
-    {
-        type_ = type;
+  void SetType(const std::string &type) { type_ = type; }
+
+  const std::string &GetType() const { return type_; }
+
+  const std::string &GetData() const { return declaration_->GetData(); }
+
+  const EventMarker &GetPageStartedEventId() const {
+    return declaration_->GetPageStartedEventId();
+  }
+
+  const EventMarker &GetPageFinishedEventId() const {
+    return declaration_->GetPageFinishedEventId();
+  }
+
+  const EventMarker &GetPageErrorEventId() const {
+    return declaration_->GetPageErrorEventId();
+  }
+
+  void SetDeclaration(const RefPtr<RichTextDeclaration> &declaration) {
+    if (declaration) {
+      declaration_ = declaration;
     }
+  }
 
-    const std::string& GetType() const
-    {
-        return type_;
-    }
-
-    const std::string& GetData() const
-    {
-        return declaration_->GetData();
-    }
-
-    const EventMarker& GetPageStartedEventId() const
-    {
-        return declaration_->GetPageStartedEventId();
-    }
-
-    const EventMarker& GetPageFinishedEventId() const
-    {
-        return declaration_->GetPageFinishedEventId();
-    }
-
-    const EventMarker& GetPageErrorEventId() const
-    {
-        return declaration_->GetPageErrorEventId();
-    }
-
-    void SetDeclaration(const RefPtr<RichTextDeclaration>& declaration)
-    {
-        if (declaration) {
-            declaration_ = declaration;
-        }
-    }
-
-    const RefPtr<RichTextDeclaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
+  const RefPtr<RichTextDeclaration> &GetDeclaration() const {
+    return declaration_;
+  }
 
 private:
-    RefPtr<RichTextDeclaration> declaration_;
-    ErrorCallback errorCallback_ = nullptr;
-    RefPtr<RichTextDelegate> delegate_;
+  RefPtr<RichTextDeclaration> declaration_;
+  ErrorCallback errorCallback_ = nullptr;
+  RefPtr<RichTextDelegate> delegate_;
 
-    std::string type_;
+  std::string type_;
 };
 
 } // namespace OHOS::Ace

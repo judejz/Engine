@@ -24,71 +24,58 @@
 namespace OHOS::Ace::NG {
 
 using OnSelectedEvent = std::function<void(int32_t)>;
-using OnRequestPopupDataEvent = std::function<std::vector<std::string>(int32_t)>;
+using OnRequestPopupDataEvent =
+    std::function<std::vector<std::string>(int32_t)>;
 using OnPopupSelectedEvent = std::function<void(int32_t)>;
 
 class IndexerEventHub : public EventHub {
-    DECLARE_ACE_TYPE(IndexerEventHub, EventHub)
+  DECLARE_ACE_TYPE(IndexerEventHub, EventHub)
 
 public:
-    IndexerEventHub() = default;
-    ~IndexerEventHub() override = default;
+  IndexerEventHub() = default;
+  ~IndexerEventHub() override = default;
 
-    void SetOnSelected(OnSelectedEvent&& onSelected)
-    {
-        onSelectedEvent_ = std::move(onSelected);
-    }
+  void SetOnSelected(OnSelectedEvent &&onSelected) {
+    onSelectedEvent_ = std::move(onSelected);
+  }
 
-    const OnSelectedEvent& GetOnSelected() const
-    {
-        return onSelectedEvent_;
-    }
+  const OnSelectedEvent &GetOnSelected() const { return onSelectedEvent_; }
 
-    void SetOnRequestPopupData(OnRequestPopupDataEvent&& onRequestPopupData)
-    {
-        onRequestPopupDataEvent_ = std::move(onRequestPopupData);
-    }
+  void SetOnRequestPopupData(OnRequestPopupDataEvent &&onRequestPopupData) {
+    onRequestPopupDataEvent_ = std::move(onRequestPopupData);
+  }
 
-    const OnRequestPopupDataEvent& GetOnRequestPopupData() const
-    {
-        return onRequestPopupDataEvent_;
-    }
+  const OnRequestPopupDataEvent &GetOnRequestPopupData() const {
+    return onRequestPopupDataEvent_;
+  }
 
-    void SetOnPopupSelected(OnPopupSelectedEvent&& onPopupSelected)
-    {
-        onPopupSelectedEvent_ = std::move(onPopupSelected);
-    }
+  void SetOnPopupSelected(OnPopupSelectedEvent &&onPopupSelected) {
+    onPopupSelectedEvent_ = std::move(onPopupSelected);
+  }
 
-    const OnPopupSelectedEvent& GetOnPopupSelected() const
-    {
-        return onPopupSelectedEvent_;
-    }
+  const OnPopupSelectedEvent &GetOnPopupSelected() const {
+    return onPopupSelectedEvent_;
+  }
 
-    void SetChangeEvent(OnSelectedEvent&& changeEvent)
-    {
-        selectedChangeEvent_ = std::move(changeEvent);
-    }
+  void SetChangeEvent(OnSelectedEvent &&changeEvent) {
+    selectedChangeEvent_ = std::move(changeEvent);
+  }
 
-    const OnSelectedEvent& GetChangeEvent() const
-    {
-        return selectedChangeEvent_;
-    }
-    void SetCreatChangeEvent(OnSelectedEvent&& changeEvent)
-    {
-        creatChangeEvent_ = std::move(changeEvent);
-    }
+  const OnSelectedEvent &GetChangeEvent() const { return selectedChangeEvent_; }
+  void SetCreatChangeEvent(OnSelectedEvent &&changeEvent) {
+    creatChangeEvent_ = std::move(changeEvent);
+  }
 
-    const OnSelectedEvent& GetCreatChangeEvent() const
-    {
-        return creatChangeEvent_;
-    }
+  const OnSelectedEvent &GetCreatChangeEvent() const {
+    return creatChangeEvent_;
+  }
 
 private:
-    OnSelectedEvent onSelectedEvent_;
-    OnRequestPopupDataEvent onRequestPopupDataEvent_;
-    OnPopupSelectedEvent onPopupSelectedEvent_;
-    OnSelectedEvent selectedChangeEvent_;
-    OnSelectedEvent creatChangeEvent_;
+  OnSelectedEvent onSelectedEvent_;
+  OnRequestPopupDataEvent onRequestPopupDataEvent_;
+  OnPopupSelectedEvent onPopupSelectedEvent_;
+  OnSelectedEvent selectedChangeEvent_;
+  OnSelectedEvent creatChangeEvent_;
 };
 
 } // namespace OHOS::Ace::NG

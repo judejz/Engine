@@ -20,25 +20,26 @@
 #include "core/components_ng/pattern/progress/progress_pattern.h"
 
 namespace OHOS::Ace::NG {
-AccessibilityValue ProgressAccessibilityProperty::GetAccessibilityValue() const
-{
-    AccessibilityValue accessibilityValue;
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, accessibilityValue);
-    auto progressPaintProperty = frameNode->GetPaintProperty<NG::ProgressPaintProperty>();
-    CHECK_NULL_RETURN(progressPaintProperty, accessibilityValue);
-    accessibilityValue.min = 0;
-    accessibilityValue.max = progressPaintProperty->GetMaxValue().value_or(0);
-    accessibilityValue.current = progressPaintProperty->GetValue().value_or(0);
-    return accessibilityValue;
+AccessibilityValue
+ProgressAccessibilityProperty::GetAccessibilityValue() const {
+  AccessibilityValue accessibilityValue;
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, accessibilityValue);
+  auto progressPaintProperty =
+      frameNode->GetPaintProperty<NG::ProgressPaintProperty>();
+  CHECK_NULL_RETURN(progressPaintProperty, accessibilityValue);
+  accessibilityValue.min = 0;
+  accessibilityValue.max = progressPaintProperty->GetMaxValue().value_or(0);
+  accessibilityValue.current = progressPaintProperty->GetValue().value_or(0);
+  return accessibilityValue;
 }
 
-std::string ProgressAccessibilityProperty::GetText() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, "");
-    auto progressPaintProperty = frameNode->GetPaintProperty<NG::ProgressPaintProperty>();
-    CHECK_NULL_RETURN(progressPaintProperty, "");
-    return std::to_string(progressPaintProperty->GetValue().value_or(0));
+std::string ProgressAccessibilityProperty::GetText() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, "");
+  auto progressPaintProperty =
+      frameNode->GetPaintProperty<NG::ProgressPaintProperty>();
+  CHECK_NULL_RETURN(progressPaintProperty, "");
+  return std::to_string(progressPaintProperty->GetValue().value_or(0));
 }
 } // namespace OHOS::Ace::NG

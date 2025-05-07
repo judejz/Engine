@@ -17,24 +17,26 @@
 
 namespace OHOS::Ace::NG {
 RefPtr<VideoNode> VideoNode::GetOrCreateVideoNode(
-    const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
-{
-    auto videoNode = ElementRegister::GetInstance()->GetSpecificItemById<VideoNode>(nodeId);
-    if (videoNode) {
-        if (videoNode->GetTag() == tag) {
-            return videoNode;
-        }
-        ElementRegister::GetInstance()->RemoveItemSilently(nodeId);
-        auto parent = videoNode->GetParent();
-        if (parent) {
-            parent->RemoveChild(videoNode);
-        }
+    const std::string &tag, int32_t nodeId,
+    const std::function<RefPtr<Pattern>(void)> &patternCreator) {
+  auto videoNode =
+      ElementRegister::GetInstance()->GetSpecificItemById<VideoNode>(nodeId);
+  if (videoNode) {
+    if (videoNode->GetTag() == tag) {
+      return videoNode;
     }
+    ElementRegister::GetInstance()->RemoveItemSilently(nodeId);
+    auto parent = videoNode->GetParent();
+    if (parent) {
+      parent->RemoveChild(videoNode);
+    }
+  }
 
-    auto pattern = patternCreator ? patternCreator() : AceType::MakeRefPtr<Pattern>();
-    videoNode = AceType::MakeRefPtr<VideoNode>(tag, nodeId, pattern, false);
-    videoNode->InitializePatternAndContext();
-    ElementRegister::GetInstance()->AddUINode(videoNode);
-    return videoNode;
+  auto pattern =
+      patternCreator ? patternCreator() : AceType::MakeRefPtr<Pattern>();
+  videoNode = AceType::MakeRefPtr<VideoNode>(tag, nodeId, pattern, false);
+  videoNode->InitializePatternAndContext();
+  ElementRegister::GetInstance()->AddUINode(videoNode);
+  return videoNode;
 }
 } // namespace OHOS::Ace::NG

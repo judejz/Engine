@@ -23,17 +23,16 @@
 namespace OHOS::Ace::NG {
 // not in use, Root is using BoxLayoutAlgorithm
 class RootLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(RootLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(RootLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    RootLayoutAlgorithm() = default;
-    ~RootLayoutAlgorithm() override = default;
+  RootLayoutAlgorithm() = default;
+  ~RootLayoutAlgorithm() override = default;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-
-    ACE_DISALLOW_COPY_AND_MOVE(RootLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(RootLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

@@ -15,8 +15,5 @@
 #include "core/event/package/package_event_proxy.h"
 
 namespace OHOS::Ace {
-PackageEventProxy* PackageEventProxy::GetInstance()
-{
-    return nullptr;
-}
+PackageEventProxy *PackageEventProxy::GetInstance() { return nullptr; }
 } // namespace OHOS::Ace

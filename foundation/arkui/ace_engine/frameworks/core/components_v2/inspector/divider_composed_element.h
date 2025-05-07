@@ -16,34 +16,35 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_DIVIDER_COMPOSED_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_DIVIDER_COMPOSED_ELEMENT_H
 
+#include "core/components/divider/divider_element.h"
 #include "core/components/divider/render_divider.h"
 #include "core/components_v2/inspector/inspector_composed_element.h"
 #include "core/pipeline/base/composed_element.h"
-#include "core/components/divider/divider_element.h"
 
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT DividerComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(DividerComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(DividerComposedElement, InspectorComposedElement)
 
 public:
-    explicit DividerComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~DividerComposedElement() override = default;
+  explicit DividerComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~DividerComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetDividerVertical() const;
-    std::string GetDividerColor() const;
-    std::string GetStrokeWidth() const;
-    std::string GetDividerLineCap() const;
-    std::string ConvertLineCapToString(LineCap cap) const;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetDividerVertical() const;
+  std::string GetDividerColor() const;
+  std::string GetStrokeWidth() const;
+  std::string GetDividerLineCap() const;
+  std::string ConvertLineCapToString(LineCap cap) const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return DividerElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return DividerElement::TypeId();
+  }
+
 private:
-    RefPtr<RenderDivider> GetRenderDivider() const;
+  RefPtr<RenderDivider> GetRenderDivider() const;
 };
 
 } // namespace OHOS::Ace::V2

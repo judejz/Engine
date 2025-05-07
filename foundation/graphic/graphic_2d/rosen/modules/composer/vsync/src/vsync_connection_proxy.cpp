@@ -19,115 +19,111 @@
 
 namespace OHOS {
 namespace Rosen {
-VSyncConnectionProxy::VSyncConnectionProxy(const sptr<IRemoteObject>& impl)
-    : IRemoteProxy<IVSyncConnection>(impl)
-{
+VSyncConnectionProxy::VSyncConnectionProxy(const sptr<IRemoteObject> &impl)
+    : IRemoteProxy<IVSyncConnection>(impl) {}
+
+VsyncError VSyncConnectionProxy::RequestNextVSync() {
+  return RequestNextVSync("unknown", 0);
 }
 
-VsyncError VSyncConnectionProxy::RequestNextVSync()
-{
-    return RequestNextVSync("unknown", 0);
+VsyncError VSyncConnectionProxy::RequestNextVSync(const std::string &fromWhom,
+                                                  int64_t lastVSyncTS) {
+  MessageOption opt(MessageOption::TF_ASYNC);
+  MessageParcel arg;
+  MessageParcel ret;
+
+  arg.WriteInterfaceToken(GetDescriptor());
+  int res = Remote()->SendRequest(IVSYNC_CONNECTION_REQUEST_NEXT_VSYNC, arg,
+                                  ret, opt);
+  if (res != NO_ERROR) {
+    VLOGE("ipc send fail, error:%{public}d", res);
+    return VSYNC_ERROR_BINDER_ERROR;
+  }
+  return VSYNC_ERROR_OK;
 }
 
-VsyncError VSyncConnectionProxy::RequestNextVSync(const std::string& fromWhom, int64_t lastVSyncTS)
-{
-    MessageOption opt(MessageOption::TF_ASYNC);
-    MessageParcel arg;
-    MessageParcel ret;
+VsyncError VSyncConnectionProxy::SetUiDvsyncSwitch(bool dvsyncSwitch) {
+  MessageOption opt(MessageOption::TF_ASYNC);
+  MessageParcel arg;
+  MessageParcel ret;
 
-    arg.WriteInterfaceToken(GetDescriptor());
-    int res = Remote()->SendRequest(IVSYNC_CONNECTION_REQUEST_NEXT_VSYNC, arg, ret, opt);
-    if (res != NO_ERROR) {
-        VLOGE("ipc send fail, error:%{public}d", res);
-        return VSYNC_ERROR_BINDER_ERROR;
-    }
-    return VSYNC_ERROR_OK;
+  arg.WriteInterfaceToken(GetDescriptor());
+  arg.WriteBool(dvsyncSwitch);
+  int res = Remote()->SendRequest(IVSYNC_CONNECTION_SET_UI_DVSYNC_SWITCH, arg,
+                                  ret, opt);
+  if (res != NO_ERROR) {
+    VLOGE("ipc send fail, error:%{public}d", res);
+    return VSYNC_ERROR_UNKOWN;
+  }
+  return VSYNC_ERROR_OK;
 }
 
-VsyncError VSyncConnectionProxy::SetUiDvsyncSwitch(bool dvsyncSwitch)
-{
-    MessageOption opt(MessageOption::TF_ASYNC);
-    MessageParcel arg;
-    MessageParcel ret;
+VsyncError VSyncConnectionProxy::SetUiDvsyncConfig(int32_t bufferCount) {
+  MessageOption opt(MessageOption::TF_ASYNC);
+  MessageParcel arg;
+  MessageParcel ret;
 
-    arg.WriteInterfaceToken(GetDescriptor());
-    arg.WriteBool(dvsyncSwitch);
-    int res = Remote()->SendRequest(IVSYNC_CONNECTION_SET_UI_DVSYNC_SWITCH, arg, ret, opt);
-    if (res != NO_ERROR) {
-        VLOGE("ipc send fail, error:%{public}d", res);
-        return VSYNC_ERROR_UNKOWN;
-    }
-    return VSYNC_ERROR_OK;
+  arg.WriteInterfaceToken(GetDescriptor());
+  if (!arg.WriteInt32(bufferCount)) {
+    VLOGE("SetUiDvsyncConfig bufferCount error");
+    return VSYNC_ERROR_UNKOWN;
+  }
+  int res = Remote()->SendRequest(IVSYNC_CONNECTION_SET_UI_DVSYNC_CONFIG, arg,
+                                  ret, opt);
+  if (res != NO_ERROR) {
+    return VSYNC_ERROR_UNKOWN;
+  }
+  return VSYNC_ERROR_OK;
 }
 
-VsyncError VSyncConnectionProxy::SetUiDvsyncConfig(int32_t bufferCount)
-{
-    MessageOption opt(MessageOption::TF_ASYNC);
-    MessageParcel arg;
-    MessageParcel ret;
+VsyncError VSyncConnectionProxy::GetReceiveFd(int32_t &fd) {
+  MessageOption opt;
+  MessageParcel arg;
+  MessageParcel ret;
 
-    arg.WriteInterfaceToken(GetDescriptor());
-    if (!arg.WriteInt32(bufferCount)) {
-        VLOGE("SetUiDvsyncConfig bufferCount error");
-        return VSYNC_ERROR_UNKOWN;
-    }
-    int res = Remote()->SendRequest(IVSYNC_CONNECTION_SET_UI_DVSYNC_CONFIG, arg, ret, opt);
-    if (res != NO_ERROR) {
-        return VSYNC_ERROR_UNKOWN;
-    }
-    return VSYNC_ERROR_OK;
+  arg.WriteInterfaceToken(GetDescriptor());
+  int res =
+      Remote()->SendRequest(IVSYNC_CONNECTION_GET_RECEIVE_FD, arg, ret, opt);
+  if (res != NO_ERROR) {
+    VLOGE("GetReceiveFd Failed, res = %{public}d", res);
+    return VSYNC_ERROR_BINDER_ERROR;
+  }
+  fd = ret.ReadFileDescriptor();
+  if (fd <= 0) {
+    VLOGE("GetReceiveFd Invalid fd:%{public}d", fd);
+    return VSYNC_ERROR_API_FAILED;
+  }
+  return VSYNC_ERROR_OK;
 }
 
-VsyncError VSyncConnectionProxy::GetReceiveFd(int32_t &fd)
-{
-    MessageOption opt;
-    MessageParcel arg;
-    MessageParcel ret;
+VsyncError VSyncConnectionProxy::SetVSyncRate(int32_t rate) {
+  if (rate < -1) {
+    return VSYNC_ERROR_INVALID_ARGUMENTS;
+  }
+  MessageOption opt;
+  MessageParcel arg;
+  MessageParcel ret;
 
-    arg.WriteInterfaceToken(GetDescriptor());
-    int res = Remote()->SendRequest(IVSYNC_CONNECTION_GET_RECEIVE_FD, arg, ret, opt);
-    if (res != NO_ERROR) {
-        VLOGE("GetReceiveFd Failed, res = %{public}d", res);
-        return VSYNC_ERROR_BINDER_ERROR;
-    }
-    fd = ret.ReadFileDescriptor();
-    if (fd <= 0) {
-        VLOGE("GetReceiveFd Invalid fd:%{public}d", fd);
-        return VSYNC_ERROR_API_FAILED;
-    }
-    return VSYNC_ERROR_OK;
+  arg.WriteInterfaceToken(GetDescriptor());
+  arg.WriteInt32(rate);
+  int res = Remote()->SendRequest(IVSYNC_CONNECTION_SET_RATE, arg, ret, opt);
+  if (res != NO_ERROR) {
+    return VSYNC_ERROR_BINDER_ERROR;
+  }
+  return VSYNC_ERROR_OK;
 }
 
-VsyncError VSyncConnectionProxy::SetVSyncRate(int32_t rate)
-{
-    if (rate < -1) {
-        return VSYNC_ERROR_INVALID_ARGUMENTS;
-    }
-    MessageOption opt;
-    MessageParcel arg;
-    MessageParcel ret;
+VsyncError VSyncConnectionProxy::Destroy() {
+  MessageOption opt;
+  MessageParcel arg;
+  MessageParcel ret;
 
-    arg.WriteInterfaceToken(GetDescriptor());
-    arg.WriteInt32(rate);
-    int res = Remote()->SendRequest(IVSYNC_CONNECTION_SET_RATE, arg, ret, opt);
-    if (res != NO_ERROR) {
-        return VSYNC_ERROR_BINDER_ERROR;
-    }
-    return VSYNC_ERROR_OK;
+  arg.WriteInterfaceToken(GetDescriptor());
+  int res = Remote()->SendRequest(IVSYNC_CONNECTION_DESTROY, arg, ret, opt);
+  if (res != NO_ERROR) {
+    return VSYNC_ERROR_BINDER_ERROR;
+  }
+  return VSYNC_ERROR_OK;
 }
-
-VsyncError VSyncConnectionProxy::Destroy()
-{
-    MessageOption opt;
-    MessageParcel arg;
-    MessageParcel ret;
-
-    arg.WriteInterfaceToken(GetDescriptor());
-    int res = Remote()->SendRequest(IVSYNC_CONNECTION_DESTROY, arg, ret, opt);
-    if (res != NO_ERROR) {
-        return VSYNC_ERROR_BINDER_ERROR;
-    }
-    return VSYNC_ERROR_OK;
-}
-} // namespace Vsync
+} // namespace Rosen
 } // namespace OHOS

@@ -23,20 +23,18 @@ namespace OHOS::Ace {
 JsiPaEngineLoader::JsiPaEngineLoader() = default;
 JsiPaEngineLoader::~JsiPaEngineLoader() = default;
 
-RefPtr<JsBackendEngine> JsiPaEngineLoader::CreateJsBackendEngine(int32_t instanceId) const
-{
-    return AceType::MakeRefPtr<JsiPaEngine>(instanceId);
+RefPtr<JsBackendEngine>
+JsiPaEngineLoader::CreateJsBackendEngine(int32_t instanceId) const {
+  return AceType::MakeRefPtr<JsiPaEngine>(instanceId);
 }
 
 #if defined(BUILT_IN_JS_ENGINE)
-JsBackendEngineLoader& JsBackendEngineLoader::Get(const char* sharedLibrary)
-{
-    return JsiPaEngineLoader::GetInstance();
+JsBackendEngineLoader &JsBackendEngineLoader::Get(const char *sharedLibrary) {
+  return JsiPaEngineLoader::GetInstance();
 }
 #else
-extern "C" ACE_FORCE_EXPORT void* OHOS_ACE_GetJsBackendEngineLoader()
-{
-    return &JsiPaEngineLoader::GetInstance();
+extern "C" ACE_FORCE_EXPORT void *OHOS_ACE_GetJsBackendEngineLoader() {
+  return &JsiPaEngineLoader::GetInstance();
 }
 #endif
 

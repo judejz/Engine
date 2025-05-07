@@ -20,29 +20,27 @@
 
 namespace OHOS::Ace {
 
-void PieceElement::PerformBuild()
-{
-    RefPtr<PieceComponent> piece = AceType::DynamicCast<PieceComponent>(component_);
-    if (piece) {
-        const auto& child = children_.empty() ? nullptr : children_.front();
-        UpdateChild(child, piece->BuildChild());
-    }
+void PieceElement::PerformBuild() {
+  RefPtr<PieceComponent> piece =
+      AceType::DynamicCast<PieceComponent>(component_);
+  if (piece) {
+    const auto &child = children_.empty() ? nullptr : children_.front();
+    UpdateChild(child, piece->BuildChild());
+  }
 }
 
-void PieceElement::OnFocus()
-{
-    FocusNode::OnFocus();
-    if (renderNode_) {
-        renderNode_->ChangeStatus(RenderStatus::FOCUS);
-    }
+void PieceElement::OnFocus() {
+  FocusNode::OnFocus();
+  if (renderNode_) {
+    renderNode_->ChangeStatus(RenderStatus::FOCUS);
+  }
 }
 
-void PieceElement::OnBlur()
-{
-    FocusNode::OnBlur();
-    if (renderNode_) {
-        renderNode_->ChangeStatus(RenderStatus::BLUR);
-    }
+void PieceElement::OnBlur() {
+  FocusNode::OnBlur();
+  if (renderNode_) {
+    renderNode_->ChangeStatus(RenderStatus::BLUR);
+  }
 }
 
 } // namespace OHOS::Ace

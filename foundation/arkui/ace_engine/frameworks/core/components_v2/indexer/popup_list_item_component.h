@@ -34,31 +34,31 @@ inline constexpr uint32_t POPUP_FONT_COLOR = 0xFF254FF7;
 inline constexpr double POPUP_BG_OPACITY = 0.9;
 
 class ACE_EXPORT PopupListItemComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(V2::PopupListItemComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(V2::PopupListItemComponent, ComponentGroup);
 
 public:
-    PopupListItemComponent() = default;
-    explicit PopupListItemComponent(const std::string& label) {
-        label_ = label;
-        BuildItem();
-    };
-    ~PopupListItemComponent() = default;
+  PopupListItemComponent() = default;
+  explicit PopupListItemComponent(const std::string &label) {
+    label_ = label;
+    BuildItem();
+  };
+  ~PopupListItemComponent() = default;
 
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
 protected:
-    void BuildItem();
+  void BuildItem();
 
 private:
-    RefPtr<BoxComponent> boxComponent_;
-    RefPtr<Decoration> boxDecoration_;
-    RefPtr<TextComponent> boxText_;
-    TextStyle textStyle_;
+  RefPtr<BoxComponent> boxComponent_;
+  RefPtr<Decoration> boxDecoration_;
+  RefPtr<TextComponent> boxText_;
+  TextStyle textStyle_;
 
-    std::string label_ = "";
+  std::string label_ = "";
 
-    ACE_DISALLOW_COPY_AND_MOVE(PopupListItemComponent);
+  ACE_DISALLOW_COPY_AND_MOVE(PopupListItemComponent);
 };
 } // namespace OHOS::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INDEXER_POPUP_LIST_ITEM_COMPONENT_H

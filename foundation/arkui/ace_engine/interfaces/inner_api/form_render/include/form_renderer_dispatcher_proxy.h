@@ -27,32 +27,38 @@ namespace Ace {
  * @class FormRendererDispatcherProxy
  * FormRendererDispatcherProxy is used to access form render dispatcher.
  */
-class ACE_EXPORT FormRendererDispatcherProxy : public IRemoteProxy<IFormRendererDispatcher> {
+class ACE_EXPORT FormRendererDispatcherProxy
+    : public IRemoteProxy<IFormRendererDispatcher> {
 public:
-    explicit FormRendererDispatcherProxy(const sptr<IRemoteObject>& impl);
-    virtual ~FormRendererDispatcherProxy() = default;
+  explicit FormRendererDispatcherProxy(const sptr<IRemoteObject> &impl);
+  virtual ~FormRendererDispatcherProxy() = default;
 
-    void DispatchPointerEvent(
-        const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent,
-        SerializedGesture& serializedGesture) override;
+  void DispatchPointerEvent(
+      const std::shared_ptr<OHOS::MMI::PointerEvent> &pointerEvent,
+      SerializedGesture &serializedGesture) override;
 
-    void SetAllowUpdate(bool allowUpdate) override;
+  void SetAllowUpdate(bool allowUpdate) override;
 
-    void DispatchSurfaceChangeEvent(float width, float height, float borderWidth = 0.0) override;
+  void DispatchSurfaceChangeEvent(float width, float height,
+                                  float borderWidth = 0.0) override;
 
-    void SetObscured(bool isObscured) override;
-    void OnAccessibilityChildTreeRegister(uint32_t windowId, int32_t treeId, int64_t accessibilityId) override;
-    void OnAccessibilityChildTreeDeregister() override;
-    void OnAccessibilityDumpChildInfo(const std::vector<std::string>& params, std::vector<std::string>& info) override;
-    void OnAccessibilityTransferHoverEvent(float pointX, float pointY, int32_t sourceType,
-        int32_t eventType, int64_t timeMs) override;
+  void SetObscured(bool isObscured) override;
+  void OnAccessibilityChildTreeRegister(uint32_t windowId, int32_t treeId,
+                                        int64_t accessibilityId) override;
+  void OnAccessibilityChildTreeDeregister() override;
+  void OnAccessibilityDumpChildInfo(const std::vector<std::string> &params,
+                                    std::vector<std::string> &info) override;
+  void OnAccessibilityTransferHoverEvent(float pointX, float pointY,
+                                         int32_t sourceType, int32_t eventType,
+                                         int64_t timeMs) override;
 
 private:
-    template<typename T>
-    int32_t GetParcelableInfos(MessageParcel &reply, std::vector<T> &parcelableInfos);
-    static bool WriteInterfaceToken(MessageParcel &data);
+  template <typename T>
+  int32_t GetParcelableInfos(MessageParcel &reply,
+                             std::vector<T> &parcelableInfos);
+  static bool WriteInterfaceToken(MessageParcel &data);
 
-    static inline BrokerDelegator<FormRendererDispatcherProxy> delegator_;
+  static inline BrokerDelegator<FormRendererDispatcherProxy> delegator_;
 };
 } // namespace Ace
 } // namespace OHOS

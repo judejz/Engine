@@ -16,15 +16,16 @@
 #ifndef OHOS_ACE_FRAMEWORK_CJ_DIVIDER_FFI_H
 #define OHOS_ACE_FRAMEWORK_CJ_DIVIDER_FFI_H
 
-#include <cstdint>
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
+#include <cstdint>
 
 extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkDividerCreate();
 CJ_EXPORT void FfiOHOSAceFrameworkDividerSetVertical(bool isVertical);
 CJ_EXPORT void FfiOHOSAceFrameworkDividerSetLineCap(int32_t style);
 CJ_EXPORT void FfiOHOSAceFrameworkDividerSetDividerColor(uint32_t color);
-CJ_EXPORT void FfiOHOSAceFrameworkDividerSetStrokeWidth(double width, int32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkDividerSetStrokeWidth(double width,
+                                                        int32_t unit);
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_DIVIDER_FFI_H

@@ -16,15 +16,14 @@
 #ifndef FOUNDATION_ACE_ADAPTER_PREVIEW_OSAL_FRAME_TRACE_ADAPTER_IMPL_H
 #define FOUNDATION_ACE_ADAPTER_PREVIEW_OSAL_FRAME_TRACE_ADAPTER_IMPL_H
 
-#include <functional>
 #include "base/thread/frame_trace_adapter.h"
+#include <functional>
 
 namespace OHOS::Ace {
 class FrameTraceAdapterImpl : public FrameTraceAdapter {
 public:
-    FrameTraceAadpterImpl() = default;
-    ~FrameTraceAdapterImpl() override = default;
+  FrameTraceAadpterImpl() = default;
+  ~FrameTraceAdapterImpl() override = default;
 };
-}
+} // namespace OHOS::Ace
 #endif
-

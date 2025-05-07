@@ -23,52 +23,54 @@
 namespace OHOS::Ace::Framework {
 class JSUIExtension : public JSViewAbstract, public JSInteractableView {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void OnRemoteReady(const JSCallbackInfo& info);
-    static void OnReceive(const JSCallbackInfo& info);
-    static void OnRelease(const JSCallbackInfo& info);
-    static void OnResult(const JSCallbackInfo& info);
-    static void OnError(const JSCallbackInfo& info);
-    static void OnTerminated(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void OnRemoteReady(const JSCallbackInfo &info);
+  static void OnReceive(const JSCallbackInfo &info);
+  static void OnRelease(const JSCallbackInfo &info);
+  static void OnResult(const JSCallbackInfo &info);
+  static void OnError(const JSCallbackInfo &info);
+  static void OnTerminated(const JSCallbackInfo &info);
 };
 
-enum class RegisterType {
-    SYNC = 0,
-    ASYNC,
-    UNKNOWN
-};
+enum class RegisterType { SYNC = 0, ASYNC, UNKNOWN };
 
-using CallbackFuncPairList = std::list<std::pair<napi_ref, std::function<void(const RefPtr<NG::UIExtensionProxy>&)>>>;
+using CallbackFuncPairList = std::list<std::pair<
+    napi_ref, std::function<void(const RefPtr<NG::UIExtensionProxy> &)>>>;
 
 class JSUIExtensionProxy : public Referenced {
 public:
-    JSUIExtensionProxy() = default;
-    ~JSUIExtensionProxy() override = default;
-    static void JSBind(BindingTarget globalObj);
-    void Send(const JSCallbackInfo& info);
-    void SendSync(const JSCallbackInfo& info);
-    void On(const JSCallbackInfo& info);
-    void Off(const JSCallbackInfo& info);
-    void SetProxy(const RefPtr<NG::UIExtensionProxy>& proxy);
-    void SetInstanceId(int32_t instanceId);
+  JSUIExtensionProxy() = default;
+  ~JSUIExtensionProxy() override = default;
+  static void JSBind(BindingTarget globalObj);
+  void Send(const JSCallbackInfo &info);
+  void SendSync(const JSCallbackInfo &info);
+  void On(const JSCallbackInfo &info);
+  void Off(const JSCallbackInfo &info);
+  void SetProxy(const RefPtr<NG::UIExtensionProxy> &proxy);
+  void SetInstanceId(int32_t instanceId);
+
 private:
-    static void Constructor(const JSCallbackInfo& info);
-    static void Destructor(JSUIExtensionProxy* uiExtensionProxy);
+  static void Constructor(const JSCallbackInfo &info);
+  static void Destructor(JSUIExtensionProxy *uiExtensionProxy);
 
-    CallbackFuncPairList::const_iterator FindCbList(napi_env env, napi_value cb,
-        CallbackFuncPairList& callbackFuncPairList);
-    void AddCallbackToList(napi_env env, napi_value cb, napi_handle_scope scope, RegisterType type,
-        const std::function<void(const RefPtr<NG::UIExtensionProxy>&)>&& onFunc);
-    void DeleteCallbackFromList(int argc, napi_env env, napi_value cb, RegisterType type);
-    std::list<std::function<void(const RefPtr<NG::UIExtensionProxy>&)>> GetOnFuncList(RegisterType type);
-    RegisterType GetRegisterType(const std::string& strType);
+  CallbackFuncPairList::const_iterator
+  FindCbList(napi_env env, napi_value cb,
+             CallbackFuncPairList &callbackFuncPairList);
+  void AddCallbackToList(
+      napi_env env, napi_value cb, napi_handle_scope scope, RegisterType type,
+      const std::function<void(const RefPtr<NG::UIExtensionProxy> &)> &&onFunc);
+  void DeleteCallbackFromList(int argc, napi_env env, napi_value cb,
+                              RegisterType type);
+  std::list<std::function<void(const RefPtr<NG::UIExtensionProxy> &)>>
+  GetOnFuncList(RegisterType type);
+  RegisterType GetRegisterType(const std::string &strType);
 
-    RefPtr<NG::UIExtensionProxy> proxy_;
-    int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
-    CallbackFuncPairList onSyncOnCallbackList_;
-    CallbackFuncPairList onAsyncOnCallbackList_;
-    std::mutex callbackLisLock_;
+  RefPtr<NG::UIExtensionProxy> proxy_;
+  int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
+  CallbackFuncPairList onSyncOnCallbackList_;
+  CallbackFuncPairList onAsyncOnCallbackList_;
+  std::mutex callbackLisLock_;
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_UI_EXTENSION_H

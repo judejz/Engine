@@ -29,100 +29,113 @@ using std::shared_ptr;
 
 class JsiAnimationBridgeUtils {
 public:
-    static shared_ptr<JsValue> CreateAnimationContext(shared_ptr<JsRuntime> runtime, int32_t pageId, NodeId nodeId);
-    static shared_ptr<JsValue> JsAnimationPlay(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
-        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
-    static shared_ptr<JsValue> JsAnimationFinish(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
-        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
-    static shared_ptr<JsValue> JsAnimationPause(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
-        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
-    static shared_ptr<JsValue> JsAnimationCancel(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
-        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
-    static shared_ptr<JsValue> JsAnimationReverse(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
-        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
-    static shared_ptr<JsValue> JsAnimationPlayStateGet(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
-        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
-    static shared_ptr<JsValue> JsAnimationStartTimeGet(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
-        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
-    static shared_ptr<JsValue> JsAnimationPendingGet(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
-        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
-    static shared_ptr<JsValue> JsAnimationPlayStateSet(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
-        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
-    static shared_ptr<JsValue> JsAnimationStartTimeSet(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
-        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
-    static shared_ptr<JsValue> JsAnimationPendingSet(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
-        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
+  static shared_ptr<JsValue>
+  CreateAnimationContext(shared_ptr<JsRuntime> runtime, int32_t pageId,
+                         NodeId nodeId);
+  static shared_ptr<JsValue>
+  JsAnimationPlay(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
+                  const std::vector<shared_ptr<JsValue>> &argv, int32_t argc);
+  static shared_ptr<JsValue>
+  JsAnimationFinish(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
+                    const std::vector<shared_ptr<JsValue>> &argv, int32_t argc);
+  static shared_ptr<JsValue>
+  JsAnimationPause(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
+                   const std::vector<shared_ptr<JsValue>> &argv, int32_t argc);
+  static shared_ptr<JsValue>
+  JsAnimationCancel(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
+                    const std::vector<shared_ptr<JsValue>> &argv, int32_t argc);
+  static shared_ptr<JsValue>
+  JsAnimationReverse(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
+                     const std::vector<shared_ptr<JsValue>> &argv,
+                     int32_t argc);
+  static shared_ptr<JsValue> JsAnimationPlayStateGet(
+      shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
+      const std::vector<shared_ptr<JsValue>> &argv, int32_t argc);
+  static shared_ptr<JsValue> JsAnimationStartTimeGet(
+      shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
+      const std::vector<shared_ptr<JsValue>> &argv, int32_t argc);
+  static shared_ptr<JsValue> JsAnimationPendingGet(
+      shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
+      const std::vector<shared_ptr<JsValue>> &argv, int32_t argc);
+  static shared_ptr<JsValue> JsAnimationPlayStateSet(
+      shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
+      const std::vector<shared_ptr<JsValue>> &argv, int32_t argc);
+  static shared_ptr<JsValue> JsAnimationStartTimeSet(
+      shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
+      const std::vector<shared_ptr<JsValue>> &argv, int32_t argc);
+  static shared_ptr<JsValue> JsAnimationPendingSet(
+      shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
+      const std::vector<shared_ptr<JsValue>> &argv, int32_t argc);
 };
 
 class JsiAnimationBridge : public BaseAnimationBridge {
-    DECLARE_ACE_TYPE(JsiAnimationBridge, BaseAnimationBridge)
+  DECLARE_ACE_TYPE(JsiAnimationBridge, BaseAnimationBridge)
 
 public:
-    JsiAnimationBridge(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& animationContext,
-                       NodeId nodeId);
-    ~JsiAnimationBridge() override = default;
+  JsiAnimationBridge(const shared_ptr<JsRuntime> &runtime,
+                     const shared_ptr<JsValue> &animationContext,
+                     NodeId nodeId);
+  ~JsiAnimationBridge() override = default;
 
-    void OnJsEngineDestroy() override
-    {
-        animationObject_.reset();
-    }
+  void OnJsEngineDestroy() override { animationObject_.reset(); }
 
-    shared_ptr<JsValue> GetJsObject() const
-    {
-        return animationObject_;
-    }
+  shared_ptr<JsValue> GetJsObject() const { return animationObject_; }
 
-    shared_ptr<JsRuntime> GetRuntime() const
-    {
-        return runtime_;
-    }
+  shared_ptr<JsRuntime> GetRuntime() const { return runtime_; }
 
-    void JsCreateAnimation(const RefPtr<JsAcePage>& page, const std::string& param);
-    void SetPlayStateCallbacks(RefPtr<Animator>& animator);
-    void SetPlayStateCallbacksWithListenerId(RefPtr<Animator>& animator);
+  void JsCreateAnimation(const RefPtr<JsAcePage> &page,
+                         const std::string &param);
+  void SetPlayStateCallbacks(RefPtr<Animator> &animator);
+  void SetPlayStateCallbacksWithListenerId(RefPtr<Animator> &animator);
 
 private:
-    shared_ptr<JsRuntime> runtime_;
-    shared_ptr<JsValue> animationObject_;
-    NodeId nodeId_ = -1;
-    IdType finishListenerId_ = 0;
-    IdType idleListenerId_ = 0;
+  shared_ptr<JsRuntime> runtime_;
+  shared_ptr<JsValue> animationObject_;
+  NodeId nodeId_ = -1;
+  IdType finishListenerId_ = 0;
+  IdType idleListenerId_ = 0;
 };
 
 class JsiAnimationBridgeTaskCreate : public AnimationBridgeTask {
-    DECLARE_ACE_TYPE(JsiAnimationBridgeTaskCreate, AnimationBridgeTask)
+  DECLARE_ACE_TYPE(JsiAnimationBridgeTaskCreate, AnimationBridgeTask)
 public:
-    JsiAnimationBridgeTaskCreate(
-        shared_ptr<JsRuntime> runtime, const RefPtr<JsiAnimationBridge>& bridge, std::string param);
-    ~JsiAnimationBridgeTaskCreate() override = default;
-    void AnimationBridgeTaskFunc(const RefPtr<JsAcePage>& page, NodeId nodeId) override;
+  JsiAnimationBridgeTaskCreate(shared_ptr<JsRuntime> runtime,
+                               const RefPtr<JsiAnimationBridge> &bridge,
+                               std::string param);
+  ~JsiAnimationBridgeTaskCreate() override = default;
+  void AnimationBridgeTaskFunc(const RefPtr<JsAcePage> &page,
+                               NodeId nodeId) override;
 
 private:
-    RefPtr<JsiAnimationBridge> bridge_;
-    shared_ptr<JsRuntime> runtime_;
-    std::string param_;
+  RefPtr<JsiAnimationBridge> bridge_;
+  shared_ptr<JsRuntime> runtime_;
+  std::string param_;
 };
 
 class JsiAnimationBridgeTaskOperation : public AnimationBridgeTask {
-    DECLARE_ACE_TYPE(JsiAnimationBridgeTaskOperation, AnimationBridgeTask)
+  DECLARE_ACE_TYPE(JsiAnimationBridgeTaskOperation, AnimationBridgeTask)
 public:
-    explicit JsiAnimationBridgeTaskOperation(AnimationOperation operation) : operation_(operation) {}
-    ~JsiAnimationBridgeTaskOperation() override = default;
-    void AnimationBridgeTaskFunc(const RefPtr<JsAcePage>& page, NodeId nodeId) override;
+  explicit JsiAnimationBridgeTaskOperation(AnimationOperation operation)
+      : operation_(operation) {}
+  ~JsiAnimationBridgeTaskOperation() override = default;
+  void AnimationBridgeTaskFunc(const RefPtr<JsAcePage> &page,
+                               NodeId nodeId) override;
 
 private:
-    AnimationOperation operation_ = AnimationOperation::NONE;
+  AnimationOperation operation_ = AnimationOperation::NONE;
 };
 
 class JsiAnimationBridgeTaskStartTime : public AnimationBridgeTask {
-    DECLARE_ACE_TYPE(JsiAnimationBridgeTaskStartTime, AnimationBridgeTask)
+  DECLARE_ACE_TYPE(JsiAnimationBridgeTaskStartTime, AnimationBridgeTask)
 public:
-    explicit JsiAnimationBridgeTaskStartTime(std::string startTime) : startTime_(std::move(startTime)) {}
-    ~JsiAnimationBridgeTaskStartTime() override = default;
-    void AnimationBridgeTaskFunc(const RefPtr<JsAcePage>& page, NodeId nodeId) override;
+  explicit JsiAnimationBridgeTaskStartTime(std::string startTime)
+      : startTime_(std::move(startTime)) {}
+  ~JsiAnimationBridgeTaskStartTime() override = default;
+  void AnimationBridgeTaskFunc(const RefPtr<JsAcePage> &page,
+                               NodeId nodeId) override;
 
 private:
-    std::string startTime_;
+  std::string startTime_;
 };
 
 } // namespace OHOS::Ace::Framework

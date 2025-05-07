@@ -17,8 +17,8 @@
 #define RENDER_SERVICE_BASE_COMMON_RS_PROPERTY_TRACE_H
 
 #include <set>
-#include <unordered_map>
 #include <sys/stat.h>
+#include <unordered_map>
 
 #include "common/rs_common_def.h"
 #include "common/rs_macros.h"
@@ -30,38 +30,39 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSPropertyTrace {
 public:
-    static RSPropertyTrace &GetInstance()
-    {
-        return instance_;
-    };
+  static RSPropertyTrace &GetInstance() { return instance_; };
 
-    void PropertiesDisplayByTrace(const NodeId& id, const std::shared_ptr<RSObjAbsGeometry>& boundsGeometry);
-    void TracePropertiesByNodeName(const NodeId& id, const std::string& nodeName, const RSProperties& properties);
-    void RefreshNodeTraceInfo();
+  void PropertiesDisplayByTrace(
+      const NodeId &id,
+      const std::shared_ptr<RSObjAbsGeometry> &boundsGeometry);
+  void TracePropertiesByNodeName(const NodeId &id, const std::string &nodeName,
+                                 const RSProperties &properties);
+  void RefreshNodeTraceInfo();
+
 private:
-    RSPropertyTrace() = default;
-    ~RSPropertyTrace() = default;
+  RSPropertyTrace() = default;
+  ~RSPropertyTrace() = default;
 
-    void InitNodeAndPropertyInfo();
+  void InitNodeAndPropertyInfo();
 
-    void ClearNodeAndPropertyInfo();
+  void ClearNodeAndPropertyInfo();
 
-    bool IsNeedPropertyTrace(const NodeId& id);
-    bool IsNeedPropertyTrace(const std::string& nodeName);
+  bool IsNeedPropertyTrace(const NodeId &id);
+  bool IsNeedPropertyTrace(const std::string &nodeName);
 
-    void DealConfigInputInfo(const std::string& info);
-    bool DealNodeNameConfig(const std::string& info);
+  void DealConfigInputInfo(const std::string &info);
+  bool DealNodeNameConfig(const std::string &info);
 
-    bool IsNeedRefreshConfig();
+  bool IsNeedRefreshConfig();
 
-    void AddTraceFlag(const std::string& str);
+  void AddTraceFlag(const std::string &str);
 
-    bool needWriteAllNode_ {false};
-    bool needTraceAllNode_ {false};
-    static RSPropertyTrace instance_;
-    std::set<NodeId> nodeIdSet_;
-    std::set<std::string> nodeNameSet_;
-    std::string propertyFileLastModifyTime;
+  bool needWriteAllNode_{false};
+  bool needTraceAllNode_{false};
+  static RSPropertyTrace instance_;
+  std::set<NodeId> nodeIdSet_;
+  std::set<std::string> nodeNameSet_;
+  std::string propertyFileLastModifyTime;
 };
 
 } // namespace Rosen

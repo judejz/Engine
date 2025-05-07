@@ -19,13 +19,11 @@
 #include "core/components_v2/ability_component/render_ability_component.h"
 
 namespace OHOS::Ace::V2 {
-RefPtr<RenderNode> AbilityComponent::CreateRenderNode()
-{
-    return RenderAbilityComponent::Create();
+RefPtr<RenderNode> AbilityComponent::CreateRenderNode() {
+  return RenderAbilityComponent::Create();
 }
 
-RefPtr<Element> AbilityComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<AbilityComponentElement>();
+RefPtr<Element> AbilityComponent::CreateElement() {
+  return AceType::MakeRefPtr<AbilityComponentElement>();
 }
 } // namespace OHOS::Ace::V2

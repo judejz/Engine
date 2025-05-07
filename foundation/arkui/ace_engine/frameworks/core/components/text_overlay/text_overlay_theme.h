@@ -30,247 +30,217 @@
 namespace OHOS::Ace {
 
 /**
- * DialogTheme defines color and styles of PopupComponent. PopupTheme should be built
- * using DialogTheme::Builder.
+ * DialogTheme defines color and styles of PopupComponent. PopupTheme should be
+ * built using DialogTheme::Builder.
  */
 class TextOverlayTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(TextOverlayTheme, Theme);
+  DECLARE_ACE_TYPE(TextOverlayTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<TextOverlayTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<TextOverlayTheme> theme = AceType::Claim(new TextOverlayTheme());
-            if (!themeConstants) {
-                return theme;
-            }
-            theme->backResourceId_ = themeConstants->GetResourceId(THEME_NAVIGATION_BAR_RESOURCE_ID_BACK);
-            theme->moreResourceId_ = themeConstants->GetResourceId(THEME_NAVIGATION_BAR_RESOURCE_ID_MORE);
-            ParsePattern(themeConstants->GetThemeStyle(), theme);
-            return theme;
-        }
-
-    private:
-        void ParsePattern(const RefPtr<ThemeStyle>& themeStyle, const RefPtr<TextOverlayTheme>& theme) const
-        {
-            if (!themeStyle || !theme) {
-                return;
-            }
-            auto pattern = themeStyle->GetAttr<RefPtr<ThemeStyle>>("text_overlay_pattern", nullptr);
-            if (pattern) {
-                const double defaultTertiaryColorAlpha = 0.4;
-
-                theme->menuBorder_ = Border(BorderEdge(
-                    pattern->GetAttr<Color>("text_overlay_menu_border_color", Color()),
-                    pattern->GetAttr<Dimension>("text_overlay_menu_border_width", 0.0_vp),
-                    BorderStyle(
-                        static_cast<int32_t>(pattern->GetAttr<double>("text_overlay_menu_border_style", 0.0)))));
-                theme->menuPadding_ = Edge(pattern->GetAttr<Dimension>("text_overlay_menu_padding_left", 0.0_vp),
-                    pattern->GetAttr<Dimension>("text_overlay_menu_padding_top", 0.0_vp),
-                    pattern->GetAttr<Dimension>("text_overlay_menu_padding_right", 0.0_vp),
-                    pattern->GetAttr<Dimension>("text_overlay_menu_padding_bottom", 0.0_vp));
-                theme->menuSpacingWithText_ =
-                    pattern->GetAttr<Dimension>("text_overlay_menu_spacing_with_text", 0.0_vp);
-                theme->menuSafeSpacing_ = pattern->GetAttr<Dimension>("text_overlay_menu_safe_spacing", 16.0_vp);
-                theme->menuButtonWidth_ = pattern->GetAttr<Dimension>("text_overlay_menu_button_width", 0.0_vp);
-                theme->menuButtonHeight_ = pattern->GetAttr<Dimension>("text_overlay_menu_button_height", 0.0_vp);
-                theme->menuButtonTextStyle_.SetFontWeight(FontWeight(
-                    static_cast<int32_t>(pattern->GetAttr<double>("text_overlay_button_text_font_weight", 0.0))));
-                theme->menuButtonPadding_ =
-                    Edge(pattern->GetAttr<Dimension>("text_overlay_menu_button_padding_left", 0.0_vp).Value(),
-                        pattern->GetAttr<Dimension>("text_overlay_menu_button_padding_top", 0.0_vp).Value(),
-                        pattern->GetAttr<Dimension>("text_overlay_menu_button_padding_right", 0.0_vp).Value(),
-                        pattern->GetAttr<Dimension>("text_overlay_menu_button_padding_bottom", 0.0_vp).Value(),
-                        pattern->GetAttr<Dimension>("text_overlay_menu_padding_left", 0.0_vp).Unit());
-                theme->iconColor_ = pattern->GetAttr<Color>("icon_color", Color());
-                theme->menuIconColor_ = pattern->GetAttr<Color>("memu_icon_color", Color());
-                theme->handleColor_ = pattern->GetAttr<Color>("handle_outer_color", Color());
-                theme->handleColorInner_ = pattern->GetAttr<Color>("handle_inner_color", Color());
-                theme->menuBackgroundColor_ = pattern->GetAttr<Color>("menu_bg_color", Color());
-                theme->buttonHoverColor_ = pattern->GetAttr<Color>("button_bg_color_hovered", Color());
-                theme->buttonClickedColor_ = pattern->GetAttr<Color>("button_bg_color_clicked", Color());
-                theme->moreOrBackIconColor_ = pattern->GetAttr<Color>("more_or_back_icon_color", Color());
-                theme->menuButtonTextStyle_.SetTextColor(pattern->GetAttr<Color>(PATTERN_TEXT_COLOR, Color()));
-                theme->menuButtonTextStyle_.SetFontSize(pattern->GetAttr<Dimension>(PATTERN_TEXT_SIZE, 0.0_fp));
-                theme->handleDiameter_ = pattern->GetAttr<Dimension>("handle_outer_diameter", 14.0_vp);
-                theme->handleDiameterInner_ = pattern->GetAttr<Dimension>("handle_inner_diameter", 12.0_vp);
-                theme->alphaDisabled_ =
-                    pattern->GetAttr<double>(PATTERN_BG_COLOR_DISABLED_ALPHA, defaultTertiaryColorAlpha);
-                theme->cameraInput_ = pattern->GetAttr<std::string>("camera_input", "Camera input");
-            } else {
-                LOGW("find pattern of textoverlay fail");
-            }
-        }
-    };
-
-    ~TextOverlayTheme() override = default;
-
-    const Border& GetMenuBorder() const
-    {
-        return menuBorder_;
+    RefPtr<TextOverlayTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<TextOverlayTheme> theme = AceType::Claim(new TextOverlayTheme());
+      if (!themeConstants) {
+        return theme;
+      }
+      theme->backResourceId_ =
+          themeConstants->GetResourceId(THEME_NAVIGATION_BAR_RESOURCE_ID_BACK);
+      theme->moreResourceId_ =
+          themeConstants->GetResourceId(THEME_NAVIGATION_BAR_RESOURCE_ID_MORE);
+      ParsePattern(themeConstants->GetThemeStyle(), theme);
+      return theme;
     }
 
-    const Color& GetMenuBackgroundColor() const
-    {
-        return menuBackgroundColor_;
-    }
+  private:
+    void ParsePattern(const RefPtr<ThemeStyle> &themeStyle,
+                      const RefPtr<TextOverlayTheme> &theme) const {
+      if (!themeStyle || !theme) {
+        return;
+      }
+      auto pattern = themeStyle->GetAttr<RefPtr<ThemeStyle>>(
+          "text_overlay_pattern", nullptr);
+      if (pattern) {
+        const double defaultTertiaryColorAlpha = 0.4;
 
-    const Color& GetHandleColor() const
-    {
-        return handleColor_;
+        theme->menuBorder_ = Border(BorderEdge(
+            pattern->GetAttr<Color>("text_overlay_menu_border_color", Color()),
+            pattern->GetAttr<Dimension>("text_overlay_menu_border_width",
+                                        0.0_vp),
+            BorderStyle(static_cast<int32_t>(pattern->GetAttr<double>(
+                "text_overlay_menu_border_style", 0.0)))));
+        theme->menuPadding_ =
+            Edge(pattern->GetAttr<Dimension>("text_overlay_menu_padding_left",
+                                             0.0_vp),
+                 pattern->GetAttr<Dimension>("text_overlay_menu_padding_top",
+                                             0.0_vp),
+                 pattern->GetAttr<Dimension>("text_overlay_menu_padding_right",
+                                             0.0_vp),
+                 pattern->GetAttr<Dimension>("text_overlay_menu_padding_bottom",
+                                             0.0_vp));
+        theme->menuSpacingWithText_ = pattern->GetAttr<Dimension>(
+            "text_overlay_menu_spacing_with_text", 0.0_vp);
+        theme->menuSafeSpacing_ = pattern->GetAttr<Dimension>(
+            "text_overlay_menu_safe_spacing", 16.0_vp);
+        theme->menuButtonWidth_ = pattern->GetAttr<Dimension>(
+            "text_overlay_menu_button_width", 0.0_vp);
+        theme->menuButtonHeight_ = pattern->GetAttr<Dimension>(
+            "text_overlay_menu_button_height", 0.0_vp);
+        theme->menuButtonTextStyle_.SetFontWeight(
+            FontWeight(static_cast<int32_t>(pattern->GetAttr<double>(
+                "text_overlay_button_text_font_weight", 0.0))));
+        theme->menuButtonPadding_ = Edge(
+            pattern
+                ->GetAttr<Dimension>("text_overlay_menu_button_padding_left",
+                                     0.0_vp)
+                .Value(),
+            pattern
+                ->GetAttr<Dimension>("text_overlay_menu_button_padding_top",
+                                     0.0_vp)
+                .Value(),
+            pattern
+                ->GetAttr<Dimension>("text_overlay_menu_button_padding_right",
+                                     0.0_vp)
+                .Value(),
+            pattern
+                ->GetAttr<Dimension>("text_overlay_menu_button_padding_bottom",
+                                     0.0_vp)
+                .Value(),
+            pattern
+                ->GetAttr<Dimension>("text_overlay_menu_padding_left", 0.0_vp)
+                .Unit());
+        theme->iconColor_ = pattern->GetAttr<Color>("icon_color", Color());
+        theme->menuIconColor_ =
+            pattern->GetAttr<Color>("memu_icon_color", Color());
+        theme->handleColor_ =
+            pattern->GetAttr<Color>("handle_outer_color", Color());
+        theme->handleColorInner_ =
+            pattern->GetAttr<Color>("handle_inner_color", Color());
+        theme->menuBackgroundColor_ =
+            pattern->GetAttr<Color>("menu_bg_color", Color());
+        theme->buttonHoverColor_ =
+            pattern->GetAttr<Color>("button_bg_color_hovered", Color());
+        theme->buttonClickedColor_ =
+            pattern->GetAttr<Color>("button_bg_color_clicked", Color());
+        theme->moreOrBackIconColor_ =
+            pattern->GetAttr<Color>("more_or_back_icon_color", Color());
+        theme->menuButtonTextStyle_.SetTextColor(
+            pattern->GetAttr<Color>(PATTERN_TEXT_COLOR, Color()));
+        theme->menuButtonTextStyle_.SetFontSize(
+            pattern->GetAttr<Dimension>(PATTERN_TEXT_SIZE, 0.0_fp));
+        theme->handleDiameter_ =
+            pattern->GetAttr<Dimension>("handle_outer_diameter", 14.0_vp);
+        theme->handleDiameterInner_ =
+            pattern->GetAttr<Dimension>("handle_inner_diameter", 12.0_vp);
+        theme->alphaDisabled_ = pattern->GetAttr<double>(
+            PATTERN_BG_COLOR_DISABLED_ALPHA, defaultTertiaryColorAlpha);
+        theme->cameraInput_ =
+            pattern->GetAttr<std::string>("camera_input", "Camera input");
+      } else {
+        LOGW("find pattern of textoverlay fail");
+      }
     }
+  };
 
-    const Color& GetHandleColorInner() const
-    {
-        return handleColorInner_;
-    }
+  ~TextOverlayTheme() override = default;
 
-    const Color& GetButtonClickedColor() const
-    {
-        return buttonClickedColor_;
-    }
+  const Border &GetMenuBorder() const { return menuBorder_; }
 
-    const Color& GetButtonHoverColor() const
-    {
-        return buttonHoverColor_;
-    }
+  const Color &GetMenuBackgroundColor() const { return menuBackgroundColor_; }
 
-    const Color& GetIconColor() const
-    {
-        return iconColor_;
-    }
+  const Color &GetHandleColor() const { return handleColor_; }
 
-    const Color& GetMenuIconColor() const
-    {
-        return menuIconColor_;
-    }
+  const Color &GetHandleColorInner() const { return handleColorInner_; }
 
-    const Color& GetMoreOrBackIconColor() const
-    {
-        return moreOrBackIconColor_;
-    }
+  const Color &GetButtonClickedColor() const { return buttonClickedColor_; }
 
-    const Edge& GetMenuPadding() const
-    {
-        return menuPadding_;
-    }
+  const Color &GetButtonHoverColor() const { return buttonHoverColor_; }
 
-    const Edge& GetMenuButtonPadding() const
-    {
-        return menuButtonPadding_;
-    }
+  const Color &GetIconColor() const { return iconColor_; }
 
-    const Dimension& GetHandleDiameter() const
-    {
-        return handleDiameter_;
-    }
+  const Color &GetMenuIconColor() const { return menuIconColor_; }
 
-    const Dimension GetHandleDiameterStrokeWidth() const
-    {
-        return 2.0_vp;
-    }
+  const Color &GetMoreOrBackIconColor() const { return moreOrBackIconColor_; }
 
-    const Dimension& GetHandleDiameterInner() const
-    {
-        return handleDiameterInner_;
-    }
+  const Edge &GetMenuPadding() const { return menuPadding_; }
 
-    const Dimension& GetMenuSpacingWithText() const
-    {
-        return menuSpacingWithText_;
-    }
+  const Edge &GetMenuButtonPadding() const { return menuButtonPadding_; }
 
-    const Dimension& GetMenuSafeSpacing() const
-    {
-        return menuSafeSpacing_;
-    }
+  const Dimension &GetHandleDiameter() const { return handleDiameter_; }
 
-    const Dimension& GetMenuButtonWidth() const
-    {
-        return menuButtonWidth_;
-    }
+  const Dimension GetHandleDiameterStrokeWidth() const { return 2.0_vp; }
 
-    const Dimension& GetMenuButtonHeight() const
-    {
-        return menuButtonHeight_;
-    }
+  const Dimension &GetHandleDiameterInner() const {
+    return handleDiameterInner_;
+  }
 
-    const TextStyle& GetMenuButtonTextStyle() const
-    {
-        return menuButtonTextStyle_;
-    }
+  const Dimension &GetMenuSpacingWithText() const {
+    return menuSpacingWithText_;
+  }
 
-    Dimension GetMenuToolbarHeight() const
-    {
-        return 40.0_vp;
-    }
+  const Dimension &GetMenuSafeSpacing() const { return menuSafeSpacing_; }
 
-    float GetDefaultMenuPositionX()
-    {
-        return Dimension(16.0_vp).ConvertToPx();
-    }
+  const Dimension &GetMenuButtonWidth() const { return menuButtonWidth_; }
 
-    Dimension GetHandleLineWidth() const
-    {
-        return 2.0_vp;
-    }
+  const Dimension &GetMenuButtonHeight() const { return menuButtonHeight_; }
 
-    Dimension GetHandleHotZoneRadius() const
-    {
-        return handleDiameter_;
-    }
+  const TextStyle &GetMenuButtonTextStyle() const {
+    return menuButtonTextStyle_;
+  }
 
-    InternalResource::ResourceId GetBackResourceId() const
-    {
-        return backResourceId_;
-    }
+  Dimension GetMenuToolbarHeight() const { return 40.0_vp; }
 
-    InternalResource::ResourceId GetMoreResourceId() const
-    {
-        return moreResourceId_;
-    }
+  float GetDefaultMenuPositionX() { return Dimension(16.0_vp).ConvertToPx(); }
 
-    double GetAlphaDisabled() const
-    {
-        return alphaDisabled_;
-    }
+  Dimension GetHandleLineWidth() const { return 2.0_vp; }
 
-    const std::string& GetCameraInput() const
-    {
-        return cameraInput_;
-    }
+  Dimension GetHandleHotZoneRadius() const { return handleDiameter_; }
+
+  InternalResource::ResourceId GetBackResourceId() const {
+    return backResourceId_;
+  }
+
+  InternalResource::ResourceId GetMoreResourceId() const {
+    return moreResourceId_;
+  }
+
+  double GetAlphaDisabled() const { return alphaDisabled_; }
+
+  const std::string &GetCameraInput() const { return cameraInput_; }
 
 protected:
-    TextOverlayTheme() = default;
+  TextOverlayTheme() = default;
 
 private:
-    Border menuBorder_;
-    Color iconColor_;
-    Color menuIconColor_;
-    Color menuBackgroundColor_;
-    Color handleColor_;
-    Color handleColorInner_;
-    Color buttonClickedColor_;
-    Color buttonHoverColor_;
-    Color moreOrBackIconColor_;
-    Edge menuPadding_;
-    Edge menuButtonPadding_;
-    Dimension handleDiameter_;
-    Dimension handleDiameterInner_;
-    Dimension menuSpacingWithText_;
-    Dimension menuSafeSpacing_;
-    Dimension menuButtonWidth_;
-    Dimension menuButtonHeight_;
-    TextStyle menuButtonTextStyle_;
-    double alphaDisabled_ = 0.0;
-    std::string cameraInput_;
+  Border menuBorder_;
+  Color iconColor_;
+  Color menuIconColor_;
+  Color menuBackgroundColor_;
+  Color handleColor_;
+  Color handleColorInner_;
+  Color buttonClickedColor_;
+  Color buttonHoverColor_;
+  Color moreOrBackIconColor_;
+  Edge menuPadding_;
+  Edge menuButtonPadding_;
+  Dimension handleDiameter_;
+  Dimension handleDiameterInner_;
+  Dimension menuSpacingWithText_;
+  Dimension menuSafeSpacing_;
+  Dimension menuButtonWidth_;
+  Dimension menuButtonHeight_;
+  TextStyle menuButtonTextStyle_;
+  double alphaDisabled_ = 0.0;
+  std::string cameraInput_;
 
-    InternalResource::ResourceId backResourceId_ = InternalResource::ResourceId::NO_ID;
-    InternalResource::ResourceId moreResourceId_ = InternalResource::ResourceId::NO_ID;
+  InternalResource::ResourceId backResourceId_ =
+      InternalResource::ResourceId::NO_ID;
+  InternalResource::ResourceId moreResourceId_ =
+      InternalResource::ResourceId::NO_ID;
 };
 
 } // namespace OHOS::Ace

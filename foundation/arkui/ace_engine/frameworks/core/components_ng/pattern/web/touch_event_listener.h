@@ -22,19 +22,19 @@
 namespace OHOS::Ace::NG {
 class TouchEventListener : public ITouchEventCallback {
 public:
-    TouchEventListener();
-    ~TouchEventListener() override;
+  TouchEventListener();
+  ~TouchEventListener() override;
 
-    void SetPatternToListener(WeakPtr<NG::Pattern> pattern)
-    {
-        pattern_ = pattern;
-    }
+  void SetPatternToListener(WeakPtr<NG::Pattern> pattern) {
+    pattern_ = pattern;
+  }
 
-    WeakPtr<NG::Pattern> GetPatternFromListener() override;
+  WeakPtr<NG::Pattern> GetPatternFromListener() override;
 
-    void OnTouchEvent() override;
+  void OnTouchEvent() override;
+
 private:
-    WeakPtr<NG::Pattern> pattern_;
+  WeakPtr<NG::Pattern> pattern_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WEB_TOUCH_EVENT_LISTENER_H

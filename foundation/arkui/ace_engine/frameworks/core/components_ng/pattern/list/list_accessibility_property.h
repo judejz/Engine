@@ -21,31 +21,28 @@
 
 namespace OHOS::Ace::NG {
 class ListAccessibilityProperty : public ScrollableAccessibilityProperty {
-    DECLARE_ACE_TYPE(ListAccessibilityProperty, ScrollableAccessibilityProperty);
+  DECLARE_ACE_TYPE(ListAccessibilityProperty, ScrollableAccessibilityProperty);
 
 public:
-    ListAccessibilityProperty() = default;
+  ListAccessibilityProperty() = default;
 
-    ~ListAccessibilityProperty() override = default;
+  ~ListAccessibilityProperty() override = default;
 
-    bool IsScrollable() const override;
+  bool IsScrollable() const override;
 
-    int32_t GetBeginIndex() const override;
+  int32_t GetBeginIndex() const override;
 
-    int32_t GetCurrentIndex() const override
-    {
-        return GetBeginIndex();
-    }
+  int32_t GetCurrentIndex() const override { return GetBeginIndex(); }
 
-    int32_t GetEndIndex() const override;
+  int32_t GetEndIndex() const override;
 
-    int32_t GetCollectionItemCounts() const override;
+  int32_t GetCollectionItemCounts() const override;
 
 protected:
-    void SetSpecificSupportAction() override;
+  void SetSpecificSupportAction() override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(ListAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(ListAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

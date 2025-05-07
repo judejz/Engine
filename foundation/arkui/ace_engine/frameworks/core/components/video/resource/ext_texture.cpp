@@ -33,115 +33,114 @@ const char INSTANCE_ID[] = "instanceId";
 const char ATTACH_TO_GLCONTEXT[] = "attachToGLContext";
 const char UPDATE_TEXTURE_IMAGE[] = "updateTextureImage";
 
-ExtTexture::~ExtTexture()
-{
-    auto context = context_.Upgrade();
-    CHECK_NULL_VOID(context);
-    auto resRegister = context->GetPlatformResRegister();
-    CHECK_NULL_VOID(resRegister);
-    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
-    if (platformTaskExecutor.IsRunOnCurrentThread()) {
-        resRegister->UnregisterEvent(MakeEventHash(TEXTURE_METHOD_REFRESH));
-    } else {
-        WeakPtr<PlatformResRegister> weak = resRegister;
-        platformTaskExecutor.PostTask([eventHash = MakeEventHash(TEXTURE_METHOD_REFRESH), weak] {
-            auto resRegister = weak.Upgrade();
-            CHECK_NULL_VOID(resRegister);
-            resRegister->UnregisterEvent(eventHash);
-        }, "ArkUIVideoExtTextureUnregisterEvent");
-    }
+ExtTexture::~ExtTexture() {
+  auto context = context_.Upgrade();
+  CHECK_NULL_VOID(context);
+  auto resRegister = context->GetPlatformResRegister();
+  CHECK_NULL_VOID(resRegister);
+  auto platformTaskExecutor = SingleTaskExecutor::Make(
+      context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
+  if (platformTaskExecutor.IsRunOnCurrentThread()) {
+    resRegister->UnregisterEvent(MakeEventHash(TEXTURE_METHOD_REFRESH));
+  } else {
+    WeakPtr<PlatformResRegister> weak = resRegister;
+    platformTaskExecutor.PostTask(
+        [eventHash = MakeEventHash(TEXTURE_METHOD_REFRESH), weak] {
+          auto resRegister = weak.Upgrade();
+          CHECK_NULL_VOID(resRegister);
+          resRegister->UnregisterEvent(eventHash);
+        },
+        "ArkUIVideoExtTextureUnregisterEvent");
+  }
 }
 
-void ExtTexture::Create(const std::function<void(int64_t)>& onCreate)
-{
-    auto context = context_.Upgrade();
-    CHECK_NULL_VOID(context);
+void ExtTexture::Create(const std::function<void(int64_t)> &onCreate) {
+  auto context = context_.Upgrade();
+  CHECK_NULL_VOID(context);
 
-    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
-    platformTaskExecutor.PostTask([weak = WeakClaim(this), onCreate] {
+  auto platformTaskExecutor = SingleTaskExecutor::Make(
+      context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
+  platformTaskExecutor.PostTask(
+      [weak = WeakClaim(this), onCreate] {
         auto texture = weak.Upgrade();
         if (texture) {
-            texture->CreateTexture(onCreate);
+          texture->CreateTexture(onCreate);
         }
-    }, "ArkUIVideoCreateExtTexture");
+      },
+      "ArkUIVideoCreateExtTexture");
 }
 
-void ExtTexture::CreateTexture(const std::function<void(int64_t)>& onCreate)
-{
-    auto context = context_.Upgrade();
-    CHECK_NULL_VOID(context);
-    auto resRegister = context->GetPlatformResRegister();
-    CHECK_NULL_VOID(resRegister);
-    id_ = resRegister->CreateResource(type_, PARAM_NONE);
-    if (id_ == INVALID_ID) {
-        if (onError_) {
-            onError_(TEXTURE_ERRORCODE_CREATEFAIL, TEXTURE_ERRORMSG_CREATEFAIL);
+void ExtTexture::CreateTexture(const std::function<void(int64_t)> &onCreate) {
+  auto context = context_.Upgrade();
+  CHECK_NULL_VOID(context);
+  auto resRegister = context->GetPlatformResRegister();
+  CHECK_NULL_VOID(resRegister);
+  id_ = resRegister->CreateResource(type_, PARAM_NONE);
+  if (id_ == INVALID_ID) {
+    if (onError_) {
+      onError_(TEXTURE_ERRORCODE_CREATEFAIL, TEXTURE_ERRORMSG_CREATEFAIL);
+    }
+    return;
+  }
+  hash_ = MakeResourceHash();
+  resRegister->RegisterEvent(
+      MakeEventHash(TEXTURE_METHOD_REFRESH),
+      [weak = WeakClaim(this)](const std::string &param) {
+        auto texture = weak.Upgrade();
+        if (texture) {
+          texture->OnRefresh(param);
         }
-        return;
-    }
-    hash_ = MakeResourceHash();
-    resRegister->RegisterEvent(
-        MakeEventHash(TEXTURE_METHOD_REFRESH), [weak = WeakClaim(this)](const std::string& param) {
-            auto texture = weak.Upgrade();
-            if (texture) {
-                texture->OnRefresh(param);
-            }
-        });
+      });
 
-    if (onCreate) {
-        onCreate(id_);
-    }
-    OnSurfaceCreated();
+  if (onCreate) {
+    onCreate(id_);
+  }
+  OnSurfaceCreated();
 }
 
-void ExtTexture::SetSize(int64_t textureId, int32_t textureWidth, int32_t textureHeight)
-{
-    std::stringstream paramStream;
-    paramStream << TEXTURE_ID << PARAM_EQUALS << textureId << PARAM_AND
-                << TEXTURE_WIDTH << PARAM_EQUALS << textureWidth << PARAM_AND
-                << TEXTURE_HEIGHT << PARAM_EQUALS << textureHeight;
-    std::string param = paramStream.str();
-    CallResRegisterMethod(MakeMethodHash(SET_TEXTURE_SIZE), param);
+void ExtTexture::SetSize(int64_t textureId, int32_t textureWidth,
+                         int32_t textureHeight) {
+  std::stringstream paramStream;
+  paramStream << TEXTURE_ID << PARAM_EQUALS << textureId << PARAM_AND
+              << TEXTURE_WIDTH << PARAM_EQUALS << textureWidth << PARAM_AND
+              << TEXTURE_HEIGHT << PARAM_EQUALS << textureHeight;
+  std::string param = paramStream.str();
+  CallResRegisterMethod(MakeMethodHash(SET_TEXTURE_SIZE), param);
 }
 
-void ExtTexture::OnRefresh(const std::string& param)
-{
-    instanceId_ = GetIntParam(param, INSTANCE_ID);
-    textureId_ = GetIntParam(param, TEXTURE_ID);
-    if (onTextureRefresh_) {
-        onTextureRefresh_(instanceId_, textureId_);
-    }
+void ExtTexture::OnRefresh(const std::string &param) {
+  instanceId_ = GetIntParam(param, INSTANCE_ID);
+  textureId_ = GetIntParam(param, TEXTURE_ID);
+  if (onTextureRefresh_) {
+    onTextureRefresh_(instanceId_, textureId_);
+  }
 }
 
-void ExtTexture::OnSurfaceCreated()
-{
-    if (onSurfaceCreated_) {
-        onSurfaceCreated_();
-    }
+void ExtTexture::OnSurfaceCreated() {
+  if (onSurfaceCreated_) {
+    onSurfaceCreated_();
+  }
 }
 
-void ExtTexture::OnSurfaceChanged(int32_t width, int32_t height)
-{
-    LOGI("OnSurfaceChanged. width: %{public}d height: %{public}d", width, height);
-    if (onSurfaceChanged_) {
-        onSurfaceChanged_(width, height);
-    }
+void ExtTexture::OnSurfaceChanged(int32_t width, int32_t height) {
+  LOGI("OnSurfaceChanged. width: %{public}d height: %{public}d", width, height);
+  if (onSurfaceChanged_) {
+    onSurfaceChanged_(width, height);
+  }
 }
 
-void ExtTexture::AttachToGLContext(int64_t textureId, bool isAttach)
-{
-    std::stringstream paramStream;
-    paramStream << TEXTURE_ID << PARAM_EQUALS << textureId << PARAM_AND
-        << IS_ATTACH << PARAM_EQUALS << (isAttach ? "1" : "0");
-    std::string param = paramStream.str();
-    CallSyncResRegisterMethod(MakeMethodHash(ATTACH_TO_GLCONTEXT), param);
+void ExtTexture::AttachToGLContext(int64_t textureId, bool isAttach) {
+  std::stringstream paramStream;
+  paramStream << TEXTURE_ID << PARAM_EQUALS << textureId << PARAM_AND
+              << IS_ATTACH << PARAM_EQUALS << (isAttach ? "1" : "0");
+  std::string param = paramStream.str();
+  CallSyncResRegisterMethod(MakeMethodHash(ATTACH_TO_GLCONTEXT), param);
 }
 
-void ExtTexture::UpdateTextureImage(std::vector<float>& matrix)
-{
-    CallSyncResRegisterMethod(MakeMethodHash(UPDATE_TEXTURE_IMAGE), PARAM_NONE,
-        [this, &matrix](std::string& result) mutable {
-            GetFloatArrayParam(result, "transform", matrix);
-    });
+void ExtTexture::UpdateTextureImage(std::vector<float> &matrix) {
+  CallSyncResRegisterMethod(MakeMethodHash(UPDATE_TEXTURE_IMAGE), PARAM_NONE,
+                            [this, &matrix](std::string &result) mutable {
+                              GetFloatArrayParam(result, "transform", matrix);
+                            });
 }
 } // namespace OHOS::Ace

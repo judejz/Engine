@@ -19,13 +19,14 @@
 namespace OHOS::Ace::NG {
 class VibratorImpl {
 public:
-    VibratorImpl() = delete;
-    ~VibratorImpl() = delete;
+  VibratorImpl() = delete;
+  ~VibratorImpl() = delete;
 
-    static void StartVibraFeedback();
+  static void StartVibraFeedback();
+
 private:
-    static const char* GetFirstSupportedId();
-    static const char* supportedEffectId;
+  static const char *GetFirstSupportedId();
+  static const char *supportedEffectId;
 };
 } // namespace OHOS::Ace::NG
 

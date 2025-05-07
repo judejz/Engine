@@ -23,29 +23,32 @@
 namespace OHOS {
 namespace Rosen {
 enum class UniRenderEnabledType {
-    UNI_RENDER_DISABLED = 0,
-    UNI_RENDER_ENABLED_FOR_ALL,
+  UNI_RENDER_DISABLED = 0,
+  UNI_RENDER_ENABLED_FOR_ALL,
 };
 // Judge the unified rendering strategy of RenderService.
 class RSB_EXPORT RSUniRenderJudgement final {
 public:
-    ~RSUniRenderJudgement() = default;
+  ~RSUniRenderJudgement() = default;
 
-    // used by render server
-    static UniRenderEnabledType GetUniRenderEnabledType();
-    static void InitUniRenderConfig();
-    static bool IsUniRender();
+  // used by render server
+  static UniRenderEnabledType GetUniRenderEnabledType();
+  static void InitUniRenderConfig();
+  static bool IsUniRender();
 
 private:
-    RSUniRenderJudgement() = default;
-    // dealing with Windows type end of line "\r\n"
-    static std::ifstream& SafeGetLine(std::ifstream &configFile, std::string &line);
+  RSUniRenderJudgement() = default;
+  // dealing with Windows type end of line "\r\n"
+  static std::ifstream &SafeGetLine(std::ifstream &configFile,
+                                    std::string &line);
 
-    static void InitUniRenderWithConfigFile();
+  static void InitUniRenderWithConfigFile();
 #ifdef RS_ENABLE_UNI_RENDER
-    static inline UniRenderEnabledType uniRenderEnabledType_ = UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL;
+  static inline UniRenderEnabledType uniRenderEnabledType_ =
+      UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL;
 #else
-    static inline UniRenderEnabledType uniRenderEnabledType_ = UniRenderEnabledType::UNI_RENDER_DISABLED;
+  static inline UniRenderEnabledType uniRenderEnabledType_ =
+      UniRenderEnabledType::UNI_RENDER_DISABLED;
 #endif
 };
 } // namespace Rosen

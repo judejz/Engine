@@ -18,34 +18,30 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 
 namespace OHOS::Ace::NG {
-void TextController::SetPattern(const WeakPtr<TextPattern>& pattern)
-{
-    pattern_ = pattern;
+void TextController::SetPattern(const WeakPtr<TextPattern> &pattern) {
+  pattern_ = pattern;
 }
 
-void TextController::CloseSelectionMenu()
-{
-    auto textPattern = pattern_.Upgrade();
-    if (textPattern) {
-        textPattern->CloseSelectionMenu();
+void TextController::CloseSelectionMenu() {
+  auto textPattern = pattern_.Upgrade();
+  if (textPattern) {
+    textPattern->CloseSelectionMenu();
+  }
+}
+
+void TextController::SetStyledString(const RefPtr<SpanStringBase> &value) {
+  auto textPattern = pattern_.Upgrade();
+  if (textPattern) {
+    auto spanString = AceType::DynamicCast<SpanString>(value);
+    if (spanString) {
+      textPattern->SetStyledString(spanString);
     }
+  }
 }
 
-void TextController::SetStyledString(const RefPtr<SpanStringBase>& value)
-{
-    auto textPattern = pattern_.Upgrade();
-    if (textPattern) {
-        auto spanString = AceType::DynamicCast<SpanString>(value);
-        if (spanString) {
-            textPattern->SetStyledString(spanString);
-        }
-    }
-}
-
-WeakPtr<LayoutInfoInterface> TextController::GetLayoutInfoInterface()
-{
-    auto textPattern = pattern_.Upgrade();
-    CHECK_NULL_RETURN(textPattern, nullptr);
-    return textPattern->GetLayoutInfoInterface();
+WeakPtr<LayoutInfoInterface> TextController::GetLayoutInfoInterface() {
+  auto textPattern = pattern_.Upgrade();
+  CHECK_NULL_RETURN(textPattern, nullptr);
+  return textPattern->GetLayoutInfoInterface();
 }
 } // namespace OHOS::Ace::NG

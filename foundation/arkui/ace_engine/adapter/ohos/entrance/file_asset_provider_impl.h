@@ -29,45 +29,45 @@
 
 namespace OHOS::Ace {
 class ACE_EXPORT FileAssetProviderImpl : public AssetProviderImpl {
-    DECLARE_ACE_TYPE(FileAssetProviderImpl, AssetProviderImpl);
-public:
-    FileAssetProviderImpl() = default;
-    ~FileAssetProviderImpl() override = default;
+  DECLARE_ACE_TYPE(FileAssetProviderImpl, AssetProviderImpl);
 
-    bool Initialize(const std::string& packagePath, const std::vector<std::string>& assetBasePaths);
-    std::unique_ptr<AssetMapping> GetAsMapping(const std::string& assetName) const override;
-    std::vector<std::unique_ptr<AssetMapping>> GetAsMappingFromI18n(const std::string& assetName) const override
-    {
-        return {};
-    }
-    bool IsValid() const override;
-    std::string GetAssetPath(const std::string& assetName, bool isAddHapPath) override;
-    void GetAssetList(const std::string& path, std::vector<std::string>& assetList) override;
+public:
+  FileAssetProviderImpl() = default;
+  ~FileAssetProviderImpl() override = default;
+
+  bool Initialize(const std::string &packagePath,
+                  const std::vector<std::string> &assetBasePaths);
+  std::unique_ptr<AssetMapping>
+  GetAsMapping(const std::string &assetName) const override;
+  std::vector<std::unique_ptr<AssetMapping>>
+  GetAsMappingFromI18n(const std::string &assetName) const override {
+    return {};
+  }
+  bool IsValid() const override;
+  std::string GetAssetPath(const std::string &assetName,
+                           bool isAddHapPath) override;
+  void GetAssetList(const std::string &path,
+                    std::vector<std::string> &assetList) override;
 
 private:
-    class FileAssetImplMapping : public AssetMapping {
-    public:
-        FileAssetImplMapping(std::unique_ptr<uint8_t[]> data, size_t size) : data_(std::move(data)), size_(size) {}
-        ~FileAssetImplMapping() override = default;
+  class FileAssetImplMapping : public AssetMapping {
+  public:
+    FileAssetImplMapping(std::unique_ptr<uint8_t[]> data, size_t size)
+        : data_(std::move(data)), size_(size) {}
+    ~FileAssetImplMapping() override = default;
 
-        size_t GetSize() const override
-        {
-            return size_;
-        }
+    size_t GetSize() const override { return size_; }
 
-        const uint8_t* GetAsset() const override
-        {
-            return data_.get();
-        }
+    const uint8_t *GetAsset() const override { return data_.get(); }
 
-    private:
-        std::unique_ptr<uint8_t[]> data_;
-        size_t size_ = 0;
-    };
+  private:
+    std::unique_ptr<uint8_t[]> data_;
+    size_t size_ = 0;
+  };
 
-    mutable std::mutex mutex_;
-    std::string packagePath_;
-    std::vector<std::string> assetBasePaths_;
+  mutable std::mutex mutex_;
+  std::string packagePath_;
+  std::vector<std::string> assetBasePaths_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_CPP_FILE_ASSET_PROVIDER_IMPL_H

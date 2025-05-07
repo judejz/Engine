@@ -25,11 +25,11 @@
 
 class Points : public TestBase {
 public:
-    Points();
-    ~Points() override {};
+  Points();
+  ~Points() override{};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
-    void fill_pts(OH_Drawing_Point2D pts[], size_t n, TestRend* rand);
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
+  void fill_pts(OH_Drawing_Point2D pts[], size_t n, TestRend *rand);
 };
 #endif // AA_RECT_MODES_H

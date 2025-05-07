@@ -20,55 +20,47 @@
 namespace OHOS {
 namespace Rosen {
 RSSurfaceFrameDarwin::RSSurfaceFrameDarwin(int32_t width, int32_t height)
-    : width_(width), height_(height)
-{
-    addr_ = std::make_unique<uint32_t[]>(width_ * height_);
+    : width_(width), height_(height) {
+  addr_ = std::make_unique<uint32_t[]>(width_ * height_);
 }
 
-void RSSurfaceFrameDarwin::SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height)
-{
+void RSSurfaceFrameDarwin::SetDamageRegion(int32_t left, int32_t top,
+                                           int32_t width, int32_t height) {}
+
+int32_t RSSurfaceFrameDarwin::GetBufferAge() const { return -1; }
+
+Drawing::Canvas *RSSurfaceFrameDarwin::GetCanvas() {
+  if (surface_ == nullptr) {
+    CreateSurface();
+  }
+
+  if (surface_ != nullptr) {
+    return surface_->GetCanvas().get();
+  }
+  return nullptr;
 }
 
-int32_t RSSurfaceFrameDarwin::GetBufferAge() const
-{
-    return -1;
+std::shared_ptr<Drawing::Surface> RSSurfaceFrameDarwin::GetSurface() {
+  if (surface_ == nullptr) {
+    CreateSurface();
+  }
+  return surface_;
 }
 
-Drawing::Canvas* RSSurfaceFrameDarwin::GetCanvas()
-{
-    if (surface_ == nullptr) {
-        CreateSurface();
-    }
-
-    if (surface_ != nullptr) {
-        return surface_->GetCanvas().get();
-    }
-    return nullptr;
+void RSSurfaceFrameDarwin::SetRenderContext(RenderContext *context) {
+  renderContext_ = context;
 }
 
-std::shared_ptr<Drawing::Surface> RSSurfaceFrameDarwin::GetSurface()
-{
-    if (surface_ == nullptr) {
-        CreateSurface();
-    }
-    return surface_;
-}
+void RSSurfaceFrameDarwin::CreateSurface() {
+  if (addr_ == nullptr) {
+    ROSEN_LOGW("RSSurfaceFrameDarwin::GetCanvas buffer is nullptr");
+    return;
+  }
 
-void RSSurfaceFrameDarwin::SetRenderContext(RenderContext* context)
-{
-    renderContext_ = context;
-}
-
-void RSSurfaceFrameDarwin::CreateSurface()
-{
-    if (addr_ == nullptr) {
-        ROSEN_LOGW("RSSurfaceFrameDarwin::GetCanvas buffer is nullptr");
-        return;
-    }
-
-    Drawing::ImageInfo info = Drawing::ImageInfo(width_, height_,
-        Drawing::ColorType::COLORTYPE_RGBA_8888, Drawing::AlphaType::ALPHATYPE_PREMUL);
-    surface_ = Drawing::Surface::MakeRasterDirect(info, addr_.get(), width_);
+  Drawing::ImageInfo info = Drawing::ImageInfo(
+      width_, height_, Drawing::ColorType::COLORTYPE_RGBA_8888,
+      Drawing::AlphaType::ALPHATYPE_PREMUL);
+  surface_ = Drawing::Surface::MakeRasterDirect(info, addr_.get(), width_);
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -21,7 +21,7 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT RootSceneModel {
 public:
-    static void Create();
+  static void Create();
 };
 } // namespace OHOS::Ace::NG
 

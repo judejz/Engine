@@ -28,49 +28,49 @@ constexpr size_t FLEX_ITEM_CACHE_SIZE = 200;
 constexpr bool USE_CACHE = false;
 class RenderNode;
 class RenderNodeFactory : public virtual AceType {
-    DECLARE_ACE_TYPE(RenderNodeFactory, AceType);
+  DECLARE_ACE_TYPE(RenderNodeFactory, AceType);
 
 public:
-    explicit RenderNodeFactory(size_t cacheSize): cacheSize_(cacheSize) {}
+  explicit RenderNodeFactory(size_t cacheSize) : cacheSize_(cacheSize) {}
 
-    ~RenderNodeFactory() override;
+  ~RenderNodeFactory() override;
 
-    virtual RefPtr<RenderNode> Get();
-    virtual bool Recycle(RenderNode*);
+  virtual RefPtr<RenderNode> Get();
+  virtual bool Recycle(RenderNode *);
 
 protected:
-    RefPtr<RenderNode> GetNodeFromCache();
-    std::vector<RenderNode*> nodeCache_;
-    size_t cacheSize_ = 0;
+  RefPtr<RenderNode> GetNodeFromCache();
+  std::vector<RenderNode *> nodeCache_;
+  size_t cacheSize_ = 0;
 
-    ACE_DISALLOW_COPY_AND_MOVE(RenderNodeFactory);
+  ACE_DISALLOW_COPY_AND_MOVE(RenderNodeFactory);
 };
 
 class RenderFlexFactory final : public virtual RenderNodeFactory {
-    DECLARE_ACE_TYPE(RenderFlexFactory, RenderNodeFactory);
+  DECLARE_ACE_TYPE(RenderFlexFactory, RenderNodeFactory);
 
 public:
-    RenderFlexFactory(): RenderNodeFactory(FLEX_CACHE_SIZE) {}
-    ~RenderFlexFactory() override = default;
-    ACE_DISALLOW_COPY_AND_MOVE(RenderFlexFactory);
+  RenderFlexFactory() : RenderNodeFactory(FLEX_CACHE_SIZE) {}
+  ~RenderFlexFactory() override = default;
+  ACE_DISALLOW_COPY_AND_MOVE(RenderFlexFactory);
 };
 
 class RenderWrapFactory final : public virtual RenderNodeFactory {
-    DECLARE_ACE_TYPE(RenderWrapFactory, RenderNodeFactory);
+  DECLARE_ACE_TYPE(RenderWrapFactory, RenderNodeFactory);
 
 public:
-    RenderWrapFactory(): RenderNodeFactory(FLEX_CACHE_SIZE) {}
-    ~RenderWrapFactory() override = default;
-    ACE_DISALLOW_COPY_AND_MOVE(RenderWrapFactory);
+  RenderWrapFactory() : RenderNodeFactory(FLEX_CACHE_SIZE) {}
+  ~RenderWrapFactory() override = default;
+  ACE_DISALLOW_COPY_AND_MOVE(RenderWrapFactory);
 };
 
 class RenderFlexItemFactory final : public virtual RenderNodeFactory {
-    DECLARE_ACE_TYPE(RenderFlexItemFactory, RenderNodeFactory);
+  DECLARE_ACE_TYPE(RenderFlexItemFactory, RenderNodeFactory);
 
 public:
-    RenderFlexItemFactory(): RenderNodeFactory(FLEX_ITEM_CACHE_SIZE) {}
-    ~RenderFlexItemFactory() override = default;
-    ACE_DISALLOW_COPY_AND_MOVE(RenderFlexItemFactory);
+  RenderFlexItemFactory() : RenderNodeFactory(FLEX_ITEM_CACHE_SIZE) {}
+  ~RenderFlexItemFactory() override = default;
+  ACE_DISALLOW_COPY_AND_MOVE(RenderFlexItemFactory);
 };
 
 } // namespace OHOS::Ace

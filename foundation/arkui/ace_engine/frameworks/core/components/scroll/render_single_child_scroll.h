@@ -21,29 +21,30 @@
 namespace OHOS::Ace {
 
 class RenderSingleChildScroll : public RenderScroll {
-    DECLARE_ACE_TYPE(RenderSingleChildScroll, RenderScroll);
+  DECLARE_ACE_TYPE(RenderSingleChildScroll, RenderScroll);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void MoveChildToViewPort(const Size& size, const Offset& childOffset, const Offset& effectOffset);
-    bool IsUseOnly() override;
+  void MoveChildToViewPort(const Size &size, const Offset &childOffset,
+                           const Offset &effectOffset);
+  bool IsUseOnly() override;
 
 protected:
-    void PerformLayout() override;
-    void Update(const RefPtr<Component>& component) override;
-    void AdjustTouchRestrict(TouchRestrict& touchRestrict) override;
+  void PerformLayout() override;
+  void Update(const RefPtr<Component> &component) override;
+  void AdjustTouchRestrict(TouchRestrict &touchRestrict) override;
 
 private:
-    LayoutParam MakeInnerLayoutParam() const;
-    bool CalculateMainScrollExtent(const Size& itemSize);
-    void UpdateAccessibilityAttr();
-    void PostForceMakeNeedLayout();
-    bool IsDeclarativePara();
+  LayoutParam MakeInnerLayoutParam() const;
+  bool CalculateMainScrollExtent(const Size &itemSize);
+  void UpdateAccessibilityAttr();
+  void PostForceMakeNeedLayout();
+  bool IsDeclarativePara();
 
-    bool isEffectSetted_ = false;
-    double childLastMainSize_ = -std::numeric_limits<double>::max();
-    bool initial_ = true;
+  bool isEffectSetted_ = false;
+  double childLastMainSize_ = -std::numeric_limits<double>::max();
+  bool initial_ = true;
 };
 
 } // namespace OHOS::Ace

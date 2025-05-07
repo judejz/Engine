@@ -24,30 +24,30 @@
 namespace OHOS::Ace {
 
 enum class DeviceOrientation : int32_t {
-    PORTRAIT,
-    LANDSCAPE,
-    ORIENTATION_UNDEFINED,
+  PORTRAIT,
+  LANDSCAPE,
+  ORIENTATION_UNDEFINED,
 };
 
 enum class ColorMode : int32_t {
-    LIGHT = 0,
-    DARK,
-    COLOR_MODE_UNDEFINED,
+  LIGHT = 0,
+  DARK,
+  COLOR_MODE_UNDEFINED,
 };
 
 struct DeviceConfig {
-    DeviceOrientation orientation { DeviceOrientation::PORTRAIT };
-    double density { 1.0 };
-    DeviceType deviceType { DeviceType::PHONE };
-    double fontRatio { 1.0 };
-    ColorMode colorMode { ColorMode::LIGHT };
+  DeviceOrientation orientation{DeviceOrientation::PORTRAIT};
+  double density{1.0};
+  DeviceType deviceType{DeviceType::PHONE};
+  double fontRatio{1.0};
+  ColorMode colorMode{ColorMode::LIGHT};
 };
 
 struct DeviceResourceInfo {
-    DeviceConfig deviceConfig;
-    std::vector<int64_t> resourcehandlers;
-    std::string packagePath;
-    int32_t themeId { -1 };
+  DeviceConfig deviceConfig;
+  std::vector<int64_t> resourcehandlers;
+  std::string packagePath;
+  int32_t themeId{-1};
 };
 
 } // namespace OHOS::Ace

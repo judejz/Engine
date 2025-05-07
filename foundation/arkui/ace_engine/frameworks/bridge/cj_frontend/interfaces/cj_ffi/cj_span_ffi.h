@@ -18,20 +18,24 @@
 
 #include <cstdint>
 
-#include "bridge/cj_frontend/interfaces/cj_ffi/cj_text_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
+#include "bridge/cj_frontend/interfaces/cj_ffi/cj_text_ffi.h"
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkSpanCreate(const char* content);
-CJ_EXPORT void FfiOHOSAceFrameworkSpanSetFontSize(double fontSize, int32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkSpanSetFontWeight(const char* fontWeight);
+CJ_EXPORT void FfiOHOSAceFrameworkSpanCreate(const char *content);
+CJ_EXPORT void FfiOHOSAceFrameworkSpanSetFontSize(double fontSize,
+                                                  int32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkSpanSetFontWeight(const char *fontWeight);
 CJ_EXPORT void FfiOHOSAceFrameworkSpanSetFontColor(uint32_t textColor);
 CJ_EXPORT void FfiOHOSAceFrameworkSpanSetFontStyle(int32_t fontStyle);
-CJ_EXPORT void FfiOHOSAceFrameworkSpanSetFontFamily(const char* fontFamily);
-CJ_EXPORT void FfiOHOSAceFrameworkSpanSetLetterSpacing(double space, int32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkSpanSetFontFamily(const char *fontFamily);
+CJ_EXPORT void FfiOHOSAceFrameworkSpanSetLetterSpacing(double space,
+                                                       int32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkSpanSetTextCase(int32_t textCase);
-CJ_EXPORT void FfiOHOSAceFrameworkSpanSetDecoration(int32_t type, uint32_t color);
-CJ_EXPORT void FfiOHOSAceFrameworkSpanSetOnClick(void (*callback)(CJClickInfo clickInfo));
+CJ_EXPORT void FfiOHOSAceFrameworkSpanSetDecoration(int32_t type,
+                                                    uint32_t color);
+CJ_EXPORT void
+FfiOHOSAceFrameworkSpanSetOnClick(void (*callback)(CJClickInfo clickInfo));
 }
 
 #endif // OHOS_ACE_FRAMWORK_CJ_SPAN_FFI_H

@@ -24,9 +24,10 @@ namespace OHOS::Ace {
 
 class EnvironmentInterface {
 public:
-    virtual ~EnvironmentInterface() = default;
+  virtual ~EnvironmentInterface() = default;
 
-    virtual RefPtr<Environment> GetEnvironment(const RefPtr<TaskExecutor>& taskExecutor) const = 0;
+  virtual RefPtr<Environment>
+  GetEnvironment(const RefPtr<TaskExecutor> &taskExecutor) const = 0;
 };
 
 } // namespace OHOS::Ace

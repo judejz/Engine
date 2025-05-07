@@ -17,9 +17,9 @@
 #define FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_INPUT_H
 
 #include "core/components/button/button_component.h"
+#include "core/components/checkable/checkable_component.h"
 #include "core/components/common/properties/border.h"
 #include "core/components/common/properties/input_option.h"
-#include "core/components/checkable/checkable_component.h"
 #include "core/pipeline/base/component.h"
 #include "frameworks/bridge/common/dom/dom_node.h"
 #include "frameworks/bridge/common/dom/dom_text.h"
@@ -29,85 +29,86 @@
 namespace OHOS::Ace::Framework {
 
 class DOMInput final : public DOMNode, public FormValue {
-    DECLARE_ACE_TYPE(DOMInput, DOMNode, FormValue);
+  DECLARE_ACE_TYPE(DOMInput, DOMNode, FormValue);
 
 public:
-    DOMInput(NodeId nodeId, const std::string& nodeName);
-    ~DOMInput() override;
+  DOMInput(NodeId nodeId, const std::string &nodeName);
+  ~DOMInput() override;
 
-    void CallSpecializedMethod(const std::string& method, const std::string& args) override;
-    void OnRequestFocus(bool shouldFocus) override;
-    RefPtr<Component> GetSpecializedComponent() override;
+  void CallSpecializedMethod(const std::string &method,
+                             const std::string &args) override;
+  void OnRequestFocus(bool shouldFocus) override;
+  RefPtr<Component> GetSpecializedComponent() override;
 
-    void SetInputOptions(const std::vector<InputOption>& inputOptions)
-    {
-        inputOptions_ = inputOptions;
-    }
+  void SetInputOptions(const std::vector<InputOption> &inputOptions) {
+    inputOptions_ = inputOptions;
+  }
 
-    bool CheckPseduo(RefPtr<Decoration> decoration) const;
-
-protected:
-    void OnMounted(const RefPtr<DOMNode>& parentNode) override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
-
-    void PrepareSpecializedComponent() override;
-
-    void ResetInitializedStyle() override;
-
-    void OnReset() override;
+  bool CheckPseduo(RefPtr<Decoration> decoration) const;
 
 protected:
-    void UpdateSpecializedComponent();
+  void OnMounted(const RefPtr<DOMNode> &parentNode) override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
 
-    void CreateSpecializedComponent();
+  void PrepareSpecializedComponent() override;
 
-    void UpdateSpecializedComponentStyle();
+  void ResetInitializedStyle() override;
 
-    void AddSpecializedComponentEvent();
+  void OnReset() override;
 
-    template<typename T, typename S>
-    void InitCheckable()
-    {
-        const auto& theme = GetTheme<S>();
-        const auto& checkableComponent = AceType::DynamicCast<T>(inputChild_);
-        if (theme && checkableComponent) {
-            checkableComponent->ApplyTheme(theme);
-            SetWidth(theme->GetWidth());
-            SetHeight(theme->GetHeight());
-        }
+protected:
+  void UpdateSpecializedComponent();
+
+  void CreateSpecializedComponent();
+
+  void UpdateSpecializedComponentStyle();
+
+  void AddSpecializedComponentEvent();
+
+  template <typename T, typename S> void InitCheckable() {
+    const auto &theme = GetTheme<S>();
+    const auto &checkableComponent = AceType::DynamicCast<T>(inputChild_);
+    if (theme && checkableComponent) {
+      checkableComponent->ApplyTheme(theme);
+      SetWidth(theme->GetWidth());
+      SetHeight(theme->GetHeight());
     }
+  }
 
-    void InitButton()
-    {
-        const auto& theme = GetTheme<ButtonTheme>();
-        const auto& buttonComponent = AceType::DynamicCast<ButtonComponent>(inputChild_);
-        if (theme && buttonComponent) {
-            buttonComponent->ApplyTheme(theme);
-            SetHeight(theme->GetHeight());
-        }
+  void InitButton() {
+    const auto &theme = GetTheme<ButtonTheme>();
+    const auto &buttonComponent =
+        AceType::DynamicCast<ButtonComponent>(inputChild_);
+    if (theme && buttonComponent) {
+      buttonComponent->ApplyTheme(theme);
+      SetHeight(theme->GetHeight());
     }
+  }
 
 private:
-    void PrepareCheckedListener();
-    void CheckSubmitAndResetType();
-    void SetFormValueListener();
+  void PrepareCheckedListener();
+  void CheckSubmitAndResetType();
+  void SetFormValueListener();
 
-    void HandlePadding(RefPtr<Component> component, RefPtr<BoxComponent> boxComponent,
-        const std::map<std::string, std::string>& styles);
+  void HandlePadding(RefPtr<Component> component,
+                     RefPtr<BoxComponent> boxComponent,
+                     const std::map<std::string, std::string> &styles);
 
-    RefPtr<Component> inputChild_;
-    WeakPtr<DOMNode> formNode_;
-    std::pair<std::string, bool> type_ = { "text", false };
+  RefPtr<Component> inputChild_;
+  WeakPtr<DOMNode> formNode_;
+  std::pair<std::string, bool> type_ = {"text", false};
 
-    std::map<std::string, std::string> inputAttrs_;
-    std::map<std::string, std::string> inputStyles_;
-    std::vector<std::string> tempEvent_;
-    EventMarker checkableChangeMarker_;
-    int32_t pageId_ = -1; // invalid id.
-    Border boxBorder_;
-    std::vector<InputOption> inputOptions_;
+  std::map<std::string, std::string> inputAttrs_;
+  std::map<std::string, std::string> inputStyles_;
+  std::vector<std::string> tempEvent_;
+  EventMarker checkableChangeMarker_;
+  int32_t pageId_ = -1; // invalid id.
+  Border boxBorder_;
+  std::vector<InputOption> inputOptions_;
 };
 
 } // namespace OHOS::Ace::Framework

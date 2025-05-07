@@ -19,8 +19,8 @@
 #include <map>
 #include <memory>
 #include <mutex>
-#include <vector>
 #include <unordered_map>
+#include <vector>
 
 #include "jni.h"
 #include "jni_environment.h"
@@ -30,20 +30,21 @@ namespace AbilityRuntime {
 namespace Platform {
 class WindowViewAdapter {
 public:
-    WindowViewAdapter();
-    ~WindowViewAdapter();
+  WindowViewAdapter();
+  ~WindowViewAdapter();
 
-    static std::shared_ptr<WindowViewAdapter> GetInstance();
-    void AddWindowView(const std::string& instanceName, jobject windowView);
-    jobject GetWindowView(const std::string& instanceName);
-    std::shared_ptr<JNIEnv> GetJniEnv();
-    void RemoveWindowView(const std::string& instanceName);
-    std::string GetWindowName(void* windowView);
+  static std::shared_ptr<WindowViewAdapter> GetInstance();
+  void AddWindowView(const std::string &instanceName, jobject windowView);
+  jobject GetWindowView(const std::string &instanceName);
+  std::shared_ptr<JNIEnv> GetJniEnv();
+  void RemoveWindowView(const std::string &instanceName);
+  std::string GetWindowName(void *windowView);
 
 private:
-    static std::shared_ptr<WindowViewAdapter> instance_;
-    static std::mutex mutex_;
-    std::unordered_map<std::string, Ace::Platform::JniEnvironment::JavaGlobalRef> jobjects_;
+  static std::shared_ptr<WindowViewAdapter> instance_;
+  static std::mutex mutex_;
+  std::unordered_map<std::string, Ace::Platform::JniEnvironment::JavaGlobalRef>
+      jobjects_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

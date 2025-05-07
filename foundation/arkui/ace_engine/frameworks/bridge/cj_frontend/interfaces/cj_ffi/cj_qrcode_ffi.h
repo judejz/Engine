@@ -20,7 +20,7 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkQRCodeCreate(const char* value);
+CJ_EXPORT void FfiOHOSAceFrameworkQRCodeCreate(const char *value);
 CJ_EXPORT void FfiOHOSAceFrameworkQRCodeSetQRCodeColor(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkQRCodeSetBackgroundColor(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkQRCodeSetContentOpacity(double value);

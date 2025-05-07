@@ -17,8 +17,8 @@
 #include "core/components/scroll/scroll_component.h"
 
 namespace OHOS::Ace {
-StepperItemComponentV2::StepperItemComponentV2(FlexDirection direction, FlexAlign mainAxisAlign,
-    FlexAlign crossAxisAlign, const std::list<RefPtr<Component>>& children)
-    : FlexComponent(direction, mainAxisAlign, crossAxisAlign, children)
-{}
+StepperItemComponentV2::StepperItemComponentV2(
+    FlexDirection direction, FlexAlign mainAxisAlign, FlexAlign crossAxisAlign,
+    const std::list<RefPtr<Component>> &children)
+    : FlexComponent(direction, mainAxisAlign, crossAxisAlign, children) {}
 } // namespace OHOS::Ace

@@ -17,8 +17,7 @@
 #include "include/effects/SkGradientShader.h"
 
 namespace OHOS::Ace {
-void RosenRenderTextTimer::Paint(RenderContext& context, const Offset& offset)
-{
-    RenderNode::Paint(context, offset);
+void RosenRenderTextTimer::Paint(RenderContext &context, const Offset &offset) {
+  RenderNode::Paint(context, offset);
 }
 } // namespace OHOS::Ace

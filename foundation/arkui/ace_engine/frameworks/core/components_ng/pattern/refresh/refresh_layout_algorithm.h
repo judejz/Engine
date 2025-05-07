@@ -26,48 +26,36 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT RefreshLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(RefreshLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(RefreshLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    RefreshLayoutAlgorithm();
-    ~RefreshLayoutAlgorithm() override = default;
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  RefreshLayoutAlgorithm();
+  ~RefreshLayoutAlgorithm() override = default;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    void SetCustomBuilderIndex(int32_t index)
-    {
-        customBuilderIndex_ = index;
-    }
+  void SetCustomBuilderIndex(int32_t index) { customBuilderIndex_ = index; }
 
-    void SetCustomBuilderOffset(float offset)
-    {
-        customBuilderOffset_ = offset;
-    }
+  void SetCustomBuilderOffset(float offset) { customBuilderOffset_ = offset; }
 
-    void SetScrollOffset(float offset)
-    {
-        scrollOffset_ = offset;
-    }
+  void SetScrollOffset(float offset) { scrollOffset_ = offset; }
 
-    void SetBuilderMeasureBaseHeight(float builderBaseHeight)
-    {
-        builderBaseHeight_ = builderBaseHeight;
-    }
+  void SetBuilderMeasureBaseHeight(float builderBaseHeight) {
+    builderBaseHeight_ = builderBaseHeight;
+  }
 
 private:
-    bool HasCustomBuilderIndex() const
-    {
-        return customBuilderIndex_.has_value();
-    }
-    OptionalSizeF CalculateBuilderSize(
-        RefPtr<LayoutWrapper> childLayoutWrapper, LayoutConstraintF& constraint, float customBaseHeight);
-    void PerformLayout(LayoutWrapper* layoutWrapper);
+  bool HasCustomBuilderIndex() const { return customBuilderIndex_.has_value(); }
+  OptionalSizeF CalculateBuilderSize(RefPtr<LayoutWrapper> childLayoutWrapper,
+                                     LayoutConstraintF &constraint,
+                                     float customBaseHeight);
+  void PerformLayout(LayoutWrapper *layoutWrapper);
 
-    float builderBaseHeight_ = 0.0f;
-    float customBuilderOffset_ = 0.0f;
-    float scrollOffset_ = 0.0f;
-    std::optional<int32_t> customBuilderIndex_;
-    ACE_DISALLOW_COPY_AND_MOVE(RefreshLayoutAlgorithm);
+  float builderBaseHeight_ = 0.0f;
+  float customBuilderOffset_ = 0.0f;
+  float scrollOffset_ = 0.0f;
+  std::optional<int32_t> customBuilderIndex_;
+  ACE_DISALLOW_COPY_AND_MOVE(RefreshLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

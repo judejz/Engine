@@ -25,80 +25,76 @@
 namespace OHOS::Ace::Framework {
 class JSWebController : public Referenced {
 public:
-    JSWebController();
-    ~JSWebController() override = default;
+  JSWebController();
+  ~JSWebController() override = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void Constructor(const JSCallbackInfo& args);
-    static void Destructor(JSWebController* webController);
+  static void JSBind(BindingTarget globalObj);
+  static void Constructor(const JSCallbackInfo &args);
+  static void Destructor(JSWebController *webController);
 
-    void Reload() const;
-    void LoadUrl(const JSCallbackInfo& args);
-    void ExecuteTypeScript(const JSCallbackInfo& args);
-    void LoadDataWithBaseUrl(const JSCallbackInfo& args);
-    void Refresh(const JSCallbackInfo& args);
-    void StopLoading(const JSCallbackInfo& args);
-    void GetHitTestResult(const JSCallbackInfo& args);
-    void GetHitTestValue(const JSCallbackInfo& args);
-    void GetCookieManager(const JSCallbackInfo& args);
-    void GetPageHeight(const JSCallbackInfo& args);
-    void GetTitle(const JSCallbackInfo& args);
-    void CreateWebMessagePorts(const JSCallbackInfo& args);
-    void PostWebMessage(const JSCallbackInfo& args);
-    void GetWebId(const JSCallbackInfo& args);
-    void GetDefaultUserAgent(const JSCallbackInfo& args);
-    void AddJavascriptInterface(const JSCallbackInfo& args);
-    void RemoveJavascriptInterface(const JSCallbackInfo& args);
-    void SetJavascriptInterface(const JSCallbackInfo& args);
-    void OnInactive(const JSCallbackInfo& args);
-    void OnActive(const JSCallbackInfo& args);
-    void Zoom(const JSCallbackInfo& args);
-    void ZoomIn(const JSCallbackInfo& args);
-    void ZoomOut(const JSCallbackInfo& args);
-    void RequestFocus(const JSCallbackInfo& args);
-    void SearchAllAsync(const JSCallbackInfo& args);
-    void ClearMatches(const JSCallbackInfo& args);
-    void SearchNext(const JSCallbackInfo& args);
-    void GetUrl(const JSCallbackInfo& args);
+  void Reload() const;
+  void LoadUrl(const JSCallbackInfo &args);
+  void ExecuteTypeScript(const JSCallbackInfo &args);
+  void LoadDataWithBaseUrl(const JSCallbackInfo &args);
+  void Refresh(const JSCallbackInfo &args);
+  void StopLoading(const JSCallbackInfo &args);
+  void GetHitTestResult(const JSCallbackInfo &args);
+  void GetHitTestValue(const JSCallbackInfo &args);
+  void GetCookieManager(const JSCallbackInfo &args);
+  void GetPageHeight(const JSCallbackInfo &args);
+  void GetTitle(const JSCallbackInfo &args);
+  void CreateWebMessagePorts(const JSCallbackInfo &args);
+  void PostWebMessage(const JSCallbackInfo &args);
+  void GetWebId(const JSCallbackInfo &args);
+  void GetDefaultUserAgent(const JSCallbackInfo &args);
+  void AddJavascriptInterface(const JSCallbackInfo &args);
+  void RemoveJavascriptInterface(const JSCallbackInfo &args);
+  void SetJavascriptInterface(const JSCallbackInfo &args);
+  void OnInactive(const JSCallbackInfo &args);
+  void OnActive(const JSCallbackInfo &args);
+  void Zoom(const JSCallbackInfo &args);
+  void ZoomIn(const JSCallbackInfo &args);
+  void ZoomOut(const JSCallbackInfo &args);
+  void RequestFocus(const JSCallbackInfo &args);
+  void SearchAllAsync(const JSCallbackInfo &args);
+  void ClearMatches(const JSCallbackInfo &args);
+  void SearchNext(const JSCallbackInfo &args);
+  void GetUrl(const JSCallbackInfo &args);
 
-    // Backward and Forward for web page
-    void Backward(const JSCallbackInfo& args);
-    void Forward(const JSCallbackInfo& args);
-    void BackOrForward(const JSCallbackInfo& args);
-    void AccessStep(const JSCallbackInfo& args);
-    void AccessBackward(const JSCallbackInfo& args);
-    void AccessForward(const JSCallbackInfo& args);
-    void ClearHistory(const JSCallbackInfo& args);
-    void ClearSslCache(const JSCallbackInfo& args);
-    void ClearClientAuthenticationCache(const JSCallbackInfo& args);
+  // Backward and Forward for web page
+  void Backward(const JSCallbackInfo &args);
+  void Forward(const JSCallbackInfo &args);
+  void BackOrForward(const JSCallbackInfo &args);
+  void AccessStep(const JSCallbackInfo &args);
+  void AccessBackward(const JSCallbackInfo &args);
+  void AccessForward(const JSCallbackInfo &args);
+  void ClearHistory(const JSCallbackInfo &args);
+  void ClearSslCache(const JSCallbackInfo &args);
+  void ClearClientAuthenticationCache(const JSCallbackInfo &args);
 
-    const RefPtr<WebController>& GetController() const
-    {
-        return webController_;
-    }
+  const RefPtr<WebController> &GetController() const { return webController_; }
 
-    void SetController(const RefPtr<WebController>& webController)
-    {
-        webController_ = webController;
-    }
+  void SetController(const RefPtr<WebController> &webController) {
+    webController_ = webController;
+  }
 
 protected:
-    void InitJavascriptInterface();
-    void SetJavascriptCallBackImpl();
-    std::shared_ptr<WebJSValue> GetJavaScriptResult(
-        const std::string& objectName,
-        const std::string& objectMethod,
-        const std::vector<std::shared_ptr<WebJSValue>>& args);
+  void InitJavascriptInterface();
+  void SetJavascriptCallBackImpl();
+  std::shared_ptr<WebJSValue>
+  GetJavaScriptResult(const std::string &objectName,
+                      const std::string &objectMethod,
+                      const std::vector<std::shared_ptr<WebJSValue>> &args);
 
 private:
-    using ObjectClassMap  = std::map<std::string, JSRef<JSObject>>;
-    ObjectClassMap objectorMap_;
-    int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
-    std::unordered_map<std::string, std::vector<std::string>> methods_;
-    RefPtr<WebController> webController_;
-    ACE_DISALLOW_COPY_AND_MOVE(JSWebController);
-    JSRef<JSObject> jsWebCookie_;
-    bool jsWebCookieInit_ = false;
+  using ObjectClassMap = std::map<std::string, JSRef<JSObject>>;
+  ObjectClassMap objectorMap_;
+  int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
+  std::unordered_map<std::string, std::vector<std::string>> methods_;
+  RefPtr<WebController> webController_;
+  ACE_DISALLOW_COPY_AND_MOVE(JSWebController);
+  JSRef<JSObject> jsWebCookie_;
+  bool jsWebCookieInit_ = false;
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_WEB_CONTROLLER_H

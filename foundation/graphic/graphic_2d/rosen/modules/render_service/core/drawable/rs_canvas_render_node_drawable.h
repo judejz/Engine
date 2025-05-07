@@ -21,18 +21,23 @@
 namespace OHOS::Rosen::DrawableV2 {
 class RSCanvasRenderNodeDrawable : public RSRenderNodeDrawable {
 public:
-    ~RSCanvasRenderNodeDrawable() override = default;
+  ~RSCanvasRenderNodeDrawable() override = default;
 
-    static RSRenderNodeDrawable::Ptr OnGenerate(std::shared_ptr<const RSRenderNode> node);
-    void OnDraw(Drawing::Canvas& canvas) override;
-    void OnCapture(Drawing::Canvas& canvas) override;
-    // To be deleted after captureWindow being deleted
-    bool EnableRecordingOptimization(RSRenderParams& params);
+  static RSRenderNodeDrawable::Ptr
+  OnGenerate(std::shared_ptr<const RSRenderNode> node);
+  void OnDraw(Drawing::Canvas &canvas) override;
+  void OnCapture(Drawing::Canvas &canvas) override;
+  // To be deleted after captureWindow being deleted
+  bool EnableRecordingOptimization(RSRenderParams &params);
+
 protected:
-    explicit RSCanvasRenderNodeDrawable(std::shared_ptr<const RSRenderNode>&& node);
+  explicit RSCanvasRenderNodeDrawable(
+      std::shared_ptr<const RSRenderNode> &&node);
+
 private:
-    using Registrar = RenderNodeDrawableRegistrar<RSRenderNodeType::CANVAS_NODE, OnGenerate>;
-    static Registrar instance_;
+  using Registrar =
+      RenderNodeDrawableRegistrar<RSRenderNodeType::CANVAS_NODE, OnGenerate>;
+  static Registrar instance_;
 };
 } // namespace OHOS::Rosen::DrawableV2
 #endif // RENDER_SERVICE_DRAWABLE_RS_CANVAS_RENDER_NODE_DRAWABLE_H

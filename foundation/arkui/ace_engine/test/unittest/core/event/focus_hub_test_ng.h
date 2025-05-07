@@ -20,7 +20,8 @@
 
 #include "gtest/gtest.h"
 
-// Add the following two macro definitions to test the private and protected method.
+// Add the following two macro definitions to test the private and protected
+// method.
 #define private public
 #define protected public
 
@@ -35,15 +36,15 @@
 #include "core/components_ng/manager/focus/focus_view.h"
 #include "core/components_ng/pattern/button/button_pattern.h"
 #include "core/components_ng/pattern/flex/flex_layout_pattern.h"
+#include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 #include "core/components_ng/pattern/list/list_pattern.h"
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/text_field/text_field_pattern.h"
-#include "test/mock/core/common/mock_theme_manager.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/event/key_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
+#include "test/mock/core/common/mock_theme_manager.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
-#include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 #include "test/unittest/core/event/frame_node_on_tree.h"
 
 namespace OHOS::Ace::NG {
@@ -58,11 +59,11 @@ const std::string RESULT_SUCCESS_TWO = "sucess2";
 
 class FocusHubTestNg : public testing::Test {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+  void SetUp() override;
+  void TearDown() override;
 };
 } // namespace OHOS::Ace::NG
 
-#endif //TEST_UNITTEST_CORE_EVENT_FOCUS_HUB_TEST_NG_H
+#endif // TEST_UNITTEST_CORE_EVENT_FOCUS_HUB_TEST_NG_H

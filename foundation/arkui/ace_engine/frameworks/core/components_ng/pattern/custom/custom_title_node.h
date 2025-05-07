@@ -20,67 +20,62 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT CustomTitleNode : public CustomNode {
-    DECLARE_ACE_TYPE(CustomTitleNode, CustomNode);
+  DECLARE_ACE_TYPE(CustomTitleNode, CustomNode);
 
 public:
-    static RefPtr<CustomTitleNode> CreateCustomTitleNode(int32_t nodeId, const std::string& viewKey);
+  static RefPtr<CustomTitleNode>
+  CreateCustomTitleNode(int32_t nodeId, const std::string &viewKey);
 
-    CustomTitleNode(int32_t nodeId, const std::string& viewKey);
-    ~CustomTitleNode() override = default;
+  CustomTitleNode(int32_t nodeId, const std::string &viewKey);
+  ~CustomTitleNode() override = default;
 
-    void SetAppTitleCallback(const std::function<void(const std::string&)>& callback)
-    {
-        appTitleCallback_ = callback;
+  void SetAppTitleCallback(
+      const std::function<void(const std::string &)> &callback) {
+    appTitleCallback_ = callback;
+  }
+
+  void FireAppTitleCallback(const std::string &title) {
+    if (appTitleCallback_) {
+      appTitleCallback_(title);
     }
+  }
 
-    void FireAppTitleCallback(const std::string& title)
-    {
-        if (appTitleCallback_) {
-            appTitleCallback_(title);
-        }
-    }
+  void SetAppIconCallback(
+      const std::function<void(const RefPtr<PixelMap> &)> &callback) {
+    appIconCallback_ = callback;
+  }
 
-    void SetAppIconCallback(const std::function<void(const RefPtr<PixelMap>&)>& callback)
-    {
-        appIconCallback_ = callback;
+  void FireAppIconCallback(const RefPtr<PixelMap> &icon) {
+    if (appIconCallback_) {
+      appIconCallback_(icon);
     }
+  }
 
-    void FireAppIconCallback(const RefPtr<PixelMap>& icon)
-    {
-        if (appIconCallback_) {
-            appIconCallback_(icon);
-        }
-    }
+  void SetOnWindowFocusedCallback(const std::function<void()> &callback) {
+    onWindowFocusedCallback_ = callback;
+  }
 
-    void SetOnWindowFocusedCallback(const std::function<void()>& callback)
-    {
-        onWindowFocusedCallback_ = callback;
+  void FireOnWindowFocusedCallback() {
+    if (onWindowFocusedCallback_) {
+      onWindowFocusedCallback_();
     }
+  }
 
-    void FireOnWindowFocusedCallback()
-    {
-        if (onWindowFocusedCallback_) {
-            onWindowFocusedCallback_();
-        }
-    }
+  void SetOnWindowUnfocusedCallback(const std::function<void()> &callback) {
+    onWindowUnfocusedCallback_ = callback;
+  }
 
-    void SetOnWindowUnfocusedCallback(const std::function<void()>& callback)
-    {
-        onWindowUnfocusedCallback_ = callback;
+  void FireOnWindowUnfocusedCallback() {
+    if (onWindowUnfocusedCallback_) {
+      onWindowUnfocusedCallback_();
     }
-
-    void FireOnWindowUnfocusedCallback()
-    {
-        if (onWindowUnfocusedCallback_) {
-            onWindowUnfocusedCallback_();
-        }
-    }
+  }
 
 private:
-    std::function<void(const std::string&)> appTitleCallback_ = nullptr;
-    std::function<void(const RefPtr<PixelMap>&)> appIconCallback_ = nullptr;
-    std::function<void()> onWindowFocusedCallback_ = nullptr;
-    std::function<void()> onWindowUnfocusedCallback_ = nullptr;
+  std::function<void(const std::string &)> appTitleCallback_ = nullptr;
+  std::function<void(const RefPtr<PixelMap> &)> appIconCallback_ = nullptr;
+  std::function<void()> onWindowFocusedCallback_ = nullptr;
+  std::function<void()> onWindowUnfocusedCallback_ = nullptr;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_CUSTOM_NODE_H

@@ -30,48 +30,47 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT SliderPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(SliderPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(SliderPaintMethod, NodePaintMethod)
 
 public:
-    struct TipParameters {
-        bool isDrawTip_ = false;
-        OffsetF bubbleVertex_;
-        OffsetF sliderGlobalOffset_;
-    };
-    explicit SliderPaintMethod(const RefPtr<SliderContentModifier>& sliderContentModifier,
-        const SliderContentModifier::Parameters& parameters, float sliderLength, float borderBlank,
-        const RefPtr<SliderTipModifier>& sliderTipModifier, const TipParameters& tipParameters,
-        TextDirection textDirection)
-        : sliderContentModifier_(sliderContentModifier), parameters_(parameters), sliderTipModifier_(sliderTipModifier),
-          tipParameters_(tipParameters), textDirection_(textDirection)
-    {}
-    ~SliderPaintMethod() override = default;
+  struct TipParameters {
+    bool isDrawTip_ = false;
+    OffsetF bubbleVertex_;
+    OffsetF sliderGlobalOffset_;
+  };
+  explicit SliderPaintMethod(
+      const RefPtr<SliderContentModifier> &sliderContentModifier,
+      const SliderContentModifier::Parameters &parameters, float sliderLength,
+      float borderBlank, const RefPtr<SliderTipModifier> &sliderTipModifier,
+      const TipParameters &tipParameters, TextDirection textDirection)
+      : sliderContentModifier_(sliderContentModifier), parameters_(parameters),
+        sliderTipModifier_(sliderTipModifier), tipParameters_(tipParameters),
+        textDirection_(textDirection) {}
+  ~SliderPaintMethod() override = default;
 
-    RefPtr<Modifier> GetContentModifier(PaintWrapper* paintWrapper) override
-    {
-        CHECK_NULL_RETURN(sliderContentModifier_, nullptr);
-        return sliderContentModifier_;
-    }
+  RefPtr<Modifier> GetContentModifier(PaintWrapper *paintWrapper) override {
+    CHECK_NULL_RETURN(sliderContentModifier_, nullptr);
+    return sliderContentModifier_;
+  }
 
-    void UpdateContentModifier(PaintWrapper* paintWrapper) override;
+  void UpdateContentModifier(PaintWrapper *paintWrapper) override;
 
-    RefPtr<Modifier> GetOverlayModifier(PaintWrapper* paintWrapper) override
-    {
-        CHECK_NULL_RETURN(sliderTipModifier_, nullptr);
-        return sliderTipModifier_;
-    }
+  RefPtr<Modifier> GetOverlayModifier(PaintWrapper *paintWrapper) override {
+    CHECK_NULL_RETURN(sliderTipModifier_, nullptr);
+    return sliderTipModifier_;
+  }
 
-    void UpdateOverlayModifier(PaintWrapper* paintWrapper) override;
+  void UpdateOverlayModifier(PaintWrapper *paintWrapper) override;
 
 private:
-    void UpdateBorderRadius(RefPtr<SliderPaintProperty>& paintProperty);
-    RefPtr<SliderContentModifier> sliderContentModifier_;
-    SliderContentModifier::Parameters parameters_;
+  void UpdateBorderRadius(RefPtr<SliderPaintProperty> &paintProperty);
+  RefPtr<SliderContentModifier> sliderContentModifier_;
+  SliderContentModifier::Parameters parameters_;
 
-    RefPtr<SliderTipModifier> sliderTipModifier_;
-    TipParameters tipParameters_;
-    TextDirection textDirection_;
-    ACE_DISALLOW_COPY_AND_MOVE(SliderPaintMethod);
+  RefPtr<SliderTipModifier> sliderTipModifier_;
+  TipParameters tipParameters_;
+  TextDirection textDirection_;
+  ACE_DISALLOW_COPY_AND_MOVE(SliderPaintMethod);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SLIDER_SLIDER_PAINT_METHOD_H

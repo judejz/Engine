@@ -25,76 +25,79 @@
 
 namespace OHOS::Ace::NG {
 
-ClickEventActuator::ClickEventActuator(const WeakPtr<GestureEventHub>& gestureEventHub)
-    : gestureEventHub_(gestureEventHub)
-{}
+ClickEventActuator::ClickEventActuator(
+    const WeakPtr<GestureEventHub> &gestureEventHub)
+    : gestureEventHub_(gestureEventHub) {}
 
-void ClickEventActuator::OnCollectTouchTarget(const OffsetF& coordinateOffset, const TouchRestrict& touchRestrict,
-    const GetEventTargetImpl& getEventTargetImpl, TouchTestResult& result, ResponseLinkResult& responseLinkResult)
-{
-    if (clickEvents_.empty() && !clickAfterEvents_ && !userCallback_ && !jsFrameNodeCallback_) {
-        return;
-    }
-    auto gestureHub = gestureEventHub_.Upgrade();
-    CHECK_NULL_VOID(gestureHub);
-    auto frameNode = gestureHub->GetFrameNode();
-    CHECK_NULL_VOID(frameNode);
+void ClickEventActuator::OnCollectTouchTarget(
+    const OffsetF &coordinateOffset, const TouchRestrict &touchRestrict,
+    const GetEventTargetImpl &getEventTargetImpl, TouchTestResult &result,
+    ResponseLinkResult &responseLinkResult) {
+  if (clickEvents_.empty() && !clickAfterEvents_ && !userCallback_ &&
+      !jsFrameNodeCallback_) {
+    return;
+  }
+  auto gestureHub = gestureEventHub_.Upgrade();
+  CHECK_NULL_VOID(gestureHub);
+  auto frameNode = gestureHub->GetFrameNode();
+  CHECK_NULL_VOID(frameNode);
 
-    if (!clickRecognizer_) {
-        clickRecognizer_ = MakeRefPtr<ClickRecognizer>();
-    }
-    clickRecognizer_->SetGestureInfo(MakeRefPtr<GestureInfo>(GestureTypeName::CLICK, true));
-    clickRecognizer_->SetRecognizerType(GestureTypeName::CLICK);
-    clickRecognizer_->SetOnAction(GetClickEvent());
-    clickRecognizer_->SetCoordinateOffset(Offset(coordinateOffset.GetX(), coordinateOffset.GetY()));
-    clickRecognizer_->SetGetEventTargetImpl(getEventTargetImpl);
-    auto sysJudgeFunc = GetSysJudgeFunc();
-    if (sysJudgeFunc.has_value()) {
-        clickRecognizer_->SetSysGestureJudge(sysJudgeFunc.value());
-    }
-    result.emplace_back(clickRecognizer_);
-    responseLinkResult.emplace_back(clickRecognizer_);
+  if (!clickRecognizer_) {
+    clickRecognizer_ = MakeRefPtr<ClickRecognizer>();
+  }
+  clickRecognizer_->SetGestureInfo(
+      MakeRefPtr<GestureInfo>(GestureTypeName::CLICK, true));
+  clickRecognizer_->SetRecognizerType(GestureTypeName::CLICK);
+  clickRecognizer_->SetOnAction(GetClickEvent());
+  clickRecognizer_->SetCoordinateOffset(
+      Offset(coordinateOffset.GetX(), coordinateOffset.GetY()));
+  clickRecognizer_->SetGetEventTargetImpl(getEventTargetImpl);
+  auto sysJudgeFunc = GetSysJudgeFunc();
+  if (sysJudgeFunc.has_value()) {
+    clickRecognizer_->SetSysGestureJudge(sysJudgeFunc.value());
+  }
+  result.emplace_back(clickRecognizer_);
+  responseLinkResult.emplace_back(clickRecognizer_);
 }
 
-std::optional<GestureJudgeFunc> ClickEventActuator::GetSysJudgeFunc() const
-{
-    for (const auto& callback : clickEvents_) {
-        if (callback->HasSysGestureJudge()) {
-            return callback->GetSysJudge();
-        }
+std::optional<GestureJudgeFunc> ClickEventActuator::GetSysJudgeFunc() const {
+  for (const auto &callback : clickEvents_) {
+    if (callback->HasSysGestureJudge()) {
+      return callback->GetSysJudge();
     }
-    return nullptr;
+  }
+  return nullptr;
 }
 
-GestureEventFunc ClickEventActuator::GetClickEvent()
-{
-    auto callback = [weak = WeakClaim(this)](GestureEvent& info) {
-        auto actuator = weak.Upgrade();
-        CHECK_NULL_VOID(actuator);
-        auto clickEvents = actuator->clickEvents_;
-        for (const auto& callback : clickEvents) {
-            if (callback) {
-                (*callback)(info);
-            }
-        }
-        if (actuator->userCallback_) {
-            // actuator->userCallback_ may be overwritten in its invoke so we copy it first
-            auto userCallback = actuator->userCallback_;
-            (*userCallback)(info);
-        }
-        if (actuator->clickAfterEvents_) {
-            auto clickAfterEvents = actuator->clickAfterEvents_;
-            (*clickAfterEvents)(info);
-        }
-        if (actuator->jsFrameNodeCallback_) {
-            auto jsFrameNodeCallback = actuator->jsFrameNodeCallback_;
-            (*jsFrameNodeCallback)(info);
-        }
-        if (actuator->onAccessibilityEventFunc_) {
-            actuator->onAccessibilityEventFunc_(AccessibilityEventType::CLICK);
-        }
-    };
-    return callback;
+GestureEventFunc ClickEventActuator::GetClickEvent() {
+  auto callback = [weak = WeakClaim(this)](GestureEvent &info) {
+    auto actuator = weak.Upgrade();
+    CHECK_NULL_VOID(actuator);
+    auto clickEvents = actuator->clickEvents_;
+    for (const auto &callback : clickEvents) {
+      if (callback) {
+        (*callback)(info);
+      }
+    }
+    if (actuator->userCallback_) {
+      // actuator->userCallback_ may be overwritten in its invoke so we copy it
+      // first
+      auto userCallback = actuator->userCallback_;
+      (*userCallback)(info);
+    }
+    if (actuator->clickAfterEvents_) {
+      auto clickAfterEvents = actuator->clickAfterEvents_;
+      (*clickAfterEvents)(info);
+    }
+    if (actuator->jsFrameNodeCallback_) {
+      auto jsFrameNodeCallback = actuator->jsFrameNodeCallback_;
+      (*jsFrameNodeCallback)(info);
+    }
+    if (actuator->onAccessibilityEventFunc_) {
+      actuator->onAccessibilityEventFunc_(AccessibilityEventType::CLICK);
+    }
+  };
+  return callback;
 }
 
 } // namespace OHOS::Ace::NG

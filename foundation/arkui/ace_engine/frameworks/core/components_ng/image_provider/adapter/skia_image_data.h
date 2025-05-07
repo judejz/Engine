@@ -24,21 +24,22 @@
 namespace OHOS::Ace::NG {
 
 class SkiaImageData : public ImageData {
-    DECLARE_ACE_TYPE(SkiaImageData, ImageData);
-public:
-    SkiaImageData(const void* data, size_t length);
-    explicit SkiaImageData(sk_sp<SkData> skData) : skData_(std::move(skData)) {}
-    size_t GetSize() const override;
-    const void* GetData() const override;
-    sk_sp<SkData> GetSkData() const;
-    const void* GetDataWrapper() const override;
+  DECLARE_ACE_TYPE(SkiaImageData, ImageData);
 
-    std::pair<SizeF, int32_t> Parse() const;
-    RefPtr<SvgDomBase> MakeSvgDom(const std::optional<Color>& svgFillColor);
-    std::string ToString() const override;
+public:
+  SkiaImageData(const void *data, size_t length);
+  explicit SkiaImageData(sk_sp<SkData> skData) : skData_(std::move(skData)) {}
+  size_t GetSize() const override;
+  const void *GetData() const override;
+  sk_sp<SkData> GetSkData() const;
+  const void *GetDataWrapper() const override;
+
+  std::pair<SizeF, int32_t> Parse() const;
+  RefPtr<SvgDomBase> MakeSvgDom(const std::optional<Color> &svgFillColor);
+  std::string ToString() const override;
 
 private:
-    sk_sp<SkData> skData_;
+  sk_sp<SkData> skData_;
 };
 
 } // namespace OHOS::Ace::NG

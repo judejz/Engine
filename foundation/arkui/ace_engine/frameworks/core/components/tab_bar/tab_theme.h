@@ -29,471 +29,389 @@ namespace OHOS::Ace {
  * using TabTheme::Builder.
  */
 class TabTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(TabTheme, Theme);
+  DECLARE_ACE_TYPE(TabTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        static constexpr Dimension BOTTOM_BAR_HORIZONTAL_TEXT_SIZE = 12.0_vp;
+    static constexpr Dimension BOTTOM_BAR_HORIZONTAL_TEXT_SIZE = 12.0_vp;
 
-        RefPtr<TabTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<TabTheme> theme = AceType::Claim(new TabTheme());
-            if (!themeConstants) {
-                return theme;
-            }
-            RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_TAB);
-            if (pattern) {
-                theme->backgroundColor_ = pattern->GetAttr<Color>(PATTERN_BG_COLOR, Color::WHITE);
-                theme->activeIndicatorColor_ = pattern->GetAttr<Color>("active_indicator_color", Color::WHITE);
-                theme->focusIndicatorColor_ = pattern->GetAttr<Color>("focus_indicator_color", Color::WHITE);
-                theme->focusIndicatorRadius_ = pattern->GetAttr<Dimension>("focus_indicator_radius", 0.0_vp);
-                theme->subTabIndicatorHeight_ = pattern->GetAttr<Dimension>("subtab_indicator_height", 0.0_vp);
-                theme->subTabTextOnColor_ = pattern->GetAttr<Color>("subtab_text_on_color", Color::WHITE);
-                theme->subTabTextOffColor_ = pattern->GetAttr<Color>("subtab_text_off_color", Color::WHITE);
-                theme->subTabBoardTextOnColor_ = pattern->GetAttr<Color>("subtab_board_text_on_color", Color::WHITE);
-                theme->subTabIndicatorGap_ = pattern->GetAttr<Dimension>("subtab_indicator_gap", 0.0_vp);
-                theme->subTabHorizontalPadding_ = pattern->GetAttr<Dimension>("subtab_horizontal_padding", 0.0_vp);
-                theme->subTabTopPadding_ = pattern->GetAttr<Dimension>("subtab_top_padding", 0.0_vp);
-                theme->subTabBottomPadding_ = pattern->GetAttr<Dimension>("subtab_bottom_padding", 0.0_vp);
-                theme->subTabItemPadding_ = pattern->GetAttr<Dimension>("subtab_item_padding", 0.0_vp);
-                theme->subTabBarHoverColor_ = pattern->GetAttr<Color>("subtab_hover_color", Color::WHITE);
-                theme->subTabBarPressedColor_ = pattern->GetAttr<Color>("subtab_press_color", Color::WHITE);
-                theme->subtabTextDefaultFontSize_ =
-                    pattern->GetAttr<Dimension>("subtab_text_default_font_size", 0.0_vp);
-                theme->subtabLandscapeHorizontalPadding_ =
-                    pattern->GetAttr<Dimension>("subtab_landscape_horizontal_padding", 0.0_vp);
-                theme->bottomTabHorizontalPadding_ =
-                    pattern->GetAttr<Dimension>("bottom_tab_horizontal_padding", 0.0_vp);
-                theme->bottomTabTextOn_ = pattern->GetAttr<Color>("bottom_tab_text_on", Color::WHITE);
-                theme->bottomTabTextOff_ = pattern->GetAttr<Color>("bottom_tab_text_off", Color::WHITE);
-                theme->bottomTabIconOn_ = pattern->GetAttr<Color>("bottom_tab_icon", Color::WHITE);
-                theme->bottomTabIconOff_ = pattern->GetAttr<Color>("bottom_tab_icon_off", Color::WHITE);
-                theme->bottomTabSymbolOn_ = pattern->GetAttr<Color>("bottom_tab_symbol", Color(0xFF007DFF));
-                theme->bottomTabSymbolOff_ = pattern->GetAttr<Color>("bottom_tab_symbol_off", Color(0x66182431));
-                theme->bottomTabImageSize_ = pattern->GetAttr<Dimension>("bottom_tab_image_size", 0.0_vp);
-                theme->bottomTabTextSize_ = pattern->GetAttr<Dimension>("bottom_tab_text_size", 0.0_vp);
-                theme->bottomTabHorizontalTextSize_ =
-                    pattern->GetAttr<Dimension>("bottom_tab_horizontal_text_size", BOTTOM_BAR_HORIZONTAL_TEXT_SIZE);
-                theme->bottomTabBackgroundBlurStyle_ = pattern->GetAttr<int>("bottom_tab_bar_bg_blur_style", 0);
-                theme->defaultTabBarName_ = pattern->GetAttr<std::string>("default_tab_bar_name", "");
-                theme->bottomTabBarSpace_ = pattern->GetAttr<Dimension>("bottom_tab_bar_space", 0.0_vp);
-                theme->horizontalBottomTabBarSpace_ =
-                    pattern->GetAttr<Dimension>("horizontal_bottom_tab_bar_space", 0.0_vp);
-                theme->subTabBarHoverDuration_ = pattern->GetAttr<double>("sub_tab_bar_hover_duration", 0.0);
+    RefPtr<TabTheme> Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<TabTheme> theme = AceType::Claim(new TabTheme());
+      if (!themeConstants) {
+        return theme;
+      }
+      RefPtr<ThemeStyle> pattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_TAB);
+      if (pattern) {
+        theme->backgroundColor_ =
+            pattern->GetAttr<Color>(PATTERN_BG_COLOR, Color::WHITE);
+        theme->activeIndicatorColor_ =
+            pattern->GetAttr<Color>("active_indicator_color", Color::WHITE);
+        theme->focusIndicatorColor_ =
+            pattern->GetAttr<Color>("focus_indicator_color", Color::WHITE);
+        theme->focusIndicatorRadius_ =
+            pattern->GetAttr<Dimension>("focus_indicator_radius", 0.0_vp);
+        theme->subTabIndicatorHeight_ =
+            pattern->GetAttr<Dimension>("subtab_indicator_height", 0.0_vp);
+        theme->subTabTextOnColor_ =
+            pattern->GetAttr<Color>("subtab_text_on_color", Color::WHITE);
+        theme->subTabTextOffColor_ =
+            pattern->GetAttr<Color>("subtab_text_off_color", Color::WHITE);
+        theme->subTabBoardTextOnColor_ =
+            pattern->GetAttr<Color>("subtab_board_text_on_color", Color::WHITE);
+        theme->subTabIndicatorGap_ =
+            pattern->GetAttr<Dimension>("subtab_indicator_gap", 0.0_vp);
+        theme->subTabHorizontalPadding_ =
+            pattern->GetAttr<Dimension>("subtab_horizontal_padding", 0.0_vp);
+        theme->subTabTopPadding_ =
+            pattern->GetAttr<Dimension>("subtab_top_padding", 0.0_vp);
+        theme->subTabBottomPadding_ =
+            pattern->GetAttr<Dimension>("subtab_bottom_padding", 0.0_vp);
+        theme->subTabItemPadding_ =
+            pattern->GetAttr<Dimension>("subtab_item_padding", 0.0_vp);
+        theme->subTabBarHoverColor_ =
+            pattern->GetAttr<Color>("subtab_hover_color", Color::WHITE);
+        theme->subTabBarPressedColor_ =
+            pattern->GetAttr<Color>("subtab_press_color", Color::WHITE);
+        theme->subtabTextDefaultFontSize_ = pattern->GetAttr<Dimension>(
+            "subtab_text_default_font_size", 0.0_vp);
+        theme->subtabLandscapeHorizontalPadding_ = pattern->GetAttr<Dimension>(
+            "subtab_landscape_horizontal_padding", 0.0_vp);
+        theme->bottomTabHorizontalPadding_ = pattern->GetAttr<Dimension>(
+            "bottom_tab_horizontal_padding", 0.0_vp);
+        theme->bottomTabTextOn_ =
+            pattern->GetAttr<Color>("bottom_tab_text_on", Color::WHITE);
+        theme->bottomTabTextOff_ =
+            pattern->GetAttr<Color>("bottom_tab_text_off", Color::WHITE);
+        theme->bottomTabIconOn_ =
+            pattern->GetAttr<Color>("bottom_tab_icon", Color::WHITE);
+        theme->bottomTabIconOff_ =
+            pattern->GetAttr<Color>("bottom_tab_icon_off", Color::WHITE);
+        theme->bottomTabSymbolOn_ =
+            pattern->GetAttr<Color>("bottom_tab_symbol", Color(0xFF007DFF));
+        theme->bottomTabSymbolOff_ =
+            pattern->GetAttr<Color>("bottom_tab_symbol_off", Color(0x66182431));
+        theme->bottomTabImageSize_ =
+            pattern->GetAttr<Dimension>("bottom_tab_image_size", 0.0_vp);
+        theme->bottomTabTextSize_ =
+            pattern->GetAttr<Dimension>("bottom_tab_text_size", 0.0_vp);
+        theme->bottomTabHorizontalTextSize_ = pattern->GetAttr<Dimension>(
+            "bottom_tab_horizontal_text_size", BOTTOM_BAR_HORIZONTAL_TEXT_SIZE);
+        theme->bottomTabBackgroundBlurStyle_ =
+            pattern->GetAttr<int>("bottom_tab_bar_bg_blur_style", 0);
+        theme->defaultTabBarName_ =
+            pattern->GetAttr<std::string>("default_tab_bar_name", "");
+        theme->bottomTabBarSpace_ =
+            pattern->GetAttr<Dimension>("bottom_tab_bar_space", 0.0_vp);
+        theme->horizontalBottomTabBarSpace_ = pattern->GetAttr<Dimension>(
+            "horizontal_bottom_tab_bar_space", 0.0_vp);
+        theme->subTabBarHoverDuration_ =
+            pattern->GetAttr<double>("sub_tab_bar_hover_duration", 0.0);
 
-                ParseAttribute(theme, pattern);
-                theme->dialog_radius_level10_ = pattern->GetAttr<Dimension>("dialog_radius_level10", 20.0_vp);
-                theme->dialog_iconColor_ = pattern->GetAttr<Color>("dialog_icon_primary", Color(0xff182431));
-                theme->dialog_fontColor_ = pattern->GetAttr<Color>("dialog_font_primary", Color(0xff182431));
-            } else {
-                LOGW("find pattern of tab fail");
-            }
-            return theme;
-        }
-
-    private:
-        void ParseAttribute(const RefPtr<TabTheme>& theme, const RefPtr<ThemeStyle>& pattern) const
-        {
-            theme->subTabBarHoverToPressDuration_ =
-                pattern->GetAttr<double>("sub_tab_bar_hover_to_press_duration", 0.0);
-            theme->tabContentAnimationDuration_ =
-                pattern->GetAttr<double>("tab_content_animation_duration", 0.0);
-            theme->tabBarDefaultHeight_ = pattern->GetAttr<Dimension>("tab_bar_default_height", 0.0_vp);
-            theme->bottomTabBarDefaultHeight_ =
-                pattern->GetAttr<Dimension>("bottom_tab_bar_default_height", 0.0_vp);
-            theme->tabBarDefaultWidth_ = pattern->GetAttr<Dimension>("tab_bar_default_width", 0.0_vp);
-            theme->subTabBarMinWidth_ = pattern->GetAttr<Dimension>("sub_tab_bar_min_width", 0.0_vp);
-            theme->dividerColor_ = pattern->GetAttr<Color>("divider_color", Color::BLACK);
-            theme->tabBarShadowMargin_ = pattern->GetAttr<Dimension>("tab_bar_shadow_margin", 0.0_vp);
-            theme->tabBarGradientWidth_ = pattern->GetAttr<Dimension>("tab_bar_gradient_width", 0.0_vp);
-            theme->colorBottomTabSubBg_ = pattern->GetAttr<Color>("color_bottom_tab_sub_bg", Color::WHITE);
-            theme->colorBottomTabSubBgBlur_ = pattern->GetAttr<Color>("color_bottom_tab_sub_bg_blur", Color::WHITE);
-            theme->tabBarColumnGutter_ = pattern->GetAttr<Dimension>("tab_bar_column_gutter", 0.0_vp);
-            theme->tabBarColumnMargin_ = pattern->GetAttr<Dimension>("tab_bar_column_margin", 0.0_vp);
-            theme->horizontalBottomTabMinWidth_ =
-                pattern->GetAttr<Dimension>("horizontal_bottom_tab_min_width", 0.0_vp);
-
-            theme->labelPadding_ = pattern->GetAttr<Dimension>("label_padding", 8.0_vp);
-            theme->padding_ = pattern->GetAttr<Dimension>("tab_padding", 16.0_vp);
-            theme->gradientWidth_ = pattern->GetAttr<Dimension>("tab_gradient_width", 24.0_vp);
-            theme->defaultHeight_ = pattern->GetAttr<Dimension>("tab_default_height", 56.0_vp);
-            theme->defaultWidth_ = pattern->GetAttr<Dimension>("tab_default_width", 200.0_px);
-            theme->defaultItemHeight_ = pattern->GetAttr<Dimension>("tab_default_item_height", 200.0_px);
-            theme->activeIndicatorWidth_ = pattern->GetAttr<Dimension>("active_indicator_width", 2.0_vp);
-            theme->activeIndicatorMinWidth_ = pattern->GetAttr<Dimension>("active_indicator_min_width", 32.0_vp);
-            theme->activeIndicatorPadding_ = pattern->GetAttr<Dimension>("active_indicator_padding", 3.0_vp);
-            theme->focusIndicatorHorizontalPadding_ =
-                pattern->GetAttr<Dimension>("focus_indicator_horizontal_padding", 0.0_vp);
-            theme->focusIndicatorVerticalPadding_ =
-                pattern->GetAttr<Dimension>("focus_indicator_vertical_padding", 0.0_vp);
-        }
-    };
-
-    ~TabTheme() override = default;
-
-    const Dimension& GetLabelPadding() const
-    {
-        return labelPadding_;
+        ParseAttribute(theme, pattern);
+        theme->dialog_radius_level10_ =
+            pattern->GetAttr<Dimension>("dialog_radius_level10", 20.0_vp);
+        theme->dialog_iconColor_ =
+            pattern->GetAttr<Color>("dialog_icon_primary", Color(0xff182431));
+        theme->dialog_fontColor_ =
+            pattern->GetAttr<Color>("dialog_font_primary", Color(0xff182431));
+      } else {
+        LOGW("find pattern of tab fail");
+      }
+      return theme;
     }
 
-    const Dimension& GetPadding() const
-    {
-        return padding_;
-    }
+  private:
+    void ParseAttribute(const RefPtr<TabTheme> &theme,
+                        const RefPtr<ThemeStyle> &pattern) const {
+      theme->subTabBarHoverToPressDuration_ =
+          pattern->GetAttr<double>("sub_tab_bar_hover_to_press_duration", 0.0);
+      theme->tabContentAnimationDuration_ =
+          pattern->GetAttr<double>("tab_content_animation_duration", 0.0);
+      theme->tabBarDefaultHeight_ =
+          pattern->GetAttr<Dimension>("tab_bar_default_height", 0.0_vp);
+      theme->bottomTabBarDefaultHeight_ =
+          pattern->GetAttr<Dimension>("bottom_tab_bar_default_height", 0.0_vp);
+      theme->tabBarDefaultWidth_ =
+          pattern->GetAttr<Dimension>("tab_bar_default_width", 0.0_vp);
+      theme->subTabBarMinWidth_ =
+          pattern->GetAttr<Dimension>("sub_tab_bar_min_width", 0.0_vp);
+      theme->dividerColor_ =
+          pattern->GetAttr<Color>("divider_color", Color::BLACK);
+      theme->tabBarShadowMargin_ =
+          pattern->GetAttr<Dimension>("tab_bar_shadow_margin", 0.0_vp);
+      theme->tabBarGradientWidth_ =
+          pattern->GetAttr<Dimension>("tab_bar_gradient_width", 0.0_vp);
+      theme->colorBottomTabSubBg_ =
+          pattern->GetAttr<Color>("color_bottom_tab_sub_bg", Color::WHITE);
+      theme->colorBottomTabSubBgBlur_ =
+          pattern->GetAttr<Color>("color_bottom_tab_sub_bg_blur", Color::WHITE);
+      theme->tabBarColumnGutter_ =
+          pattern->GetAttr<Dimension>("tab_bar_column_gutter", 0.0_vp);
+      theme->tabBarColumnMargin_ =
+          pattern->GetAttr<Dimension>("tab_bar_column_margin", 0.0_vp);
+      theme->horizontalBottomTabMinWidth_ = pattern->GetAttr<Dimension>(
+          "horizontal_bottom_tab_min_width", 0.0_vp);
 
-    const Dimension& GetGradientWidth() const
-    {
-        return gradientWidth_;
+      theme->labelPadding_ =
+          pattern->GetAttr<Dimension>("label_padding", 8.0_vp);
+      theme->padding_ = pattern->GetAttr<Dimension>("tab_padding", 16.0_vp);
+      theme->gradientWidth_ =
+          pattern->GetAttr<Dimension>("tab_gradient_width", 24.0_vp);
+      theme->defaultHeight_ =
+          pattern->GetAttr<Dimension>("tab_default_height", 56.0_vp);
+      theme->defaultWidth_ =
+          pattern->GetAttr<Dimension>("tab_default_width", 200.0_px);
+      theme->defaultItemHeight_ =
+          pattern->GetAttr<Dimension>("tab_default_item_height", 200.0_px);
+      theme->activeIndicatorWidth_ =
+          pattern->GetAttr<Dimension>("active_indicator_width", 2.0_vp);
+      theme->activeIndicatorMinWidth_ =
+          pattern->GetAttr<Dimension>("active_indicator_min_width", 32.0_vp);
+      theme->activeIndicatorPadding_ =
+          pattern->GetAttr<Dimension>("active_indicator_padding", 3.0_vp);
+      theme->focusIndicatorHorizontalPadding_ = pattern->GetAttr<Dimension>(
+          "focus_indicator_horizontal_padding", 0.0_vp);
+      theme->focusIndicatorVerticalPadding_ = pattern->GetAttr<Dimension>(
+          "focus_indicator_vertical_padding", 0.0_vp);
     }
+  };
 
-    const Dimension& GetDefaultHeight() const
-    {
-        return defaultHeight_;
-    }
+  ~TabTheme() override = default;
 
-    const Dimension& GetDefaultWidth() const
-    {
-        return defaultWidth_;
-    }
+  const Dimension &GetLabelPadding() const { return labelPadding_; }
 
-    const Dimension& GetDefaultItemHeight() const
-    {
-        return defaultItemHeight_;
-    }
+  const Dimension &GetPadding() const { return padding_; }
 
-    const Color& GetBackgroundColor() const
-    {
-        return backgroundColor_;
-    }
+  const Dimension &GetGradientWidth() const { return gradientWidth_; }
 
-    const Color& GetActiveIndicatorColor() const
-    {
-        return activeIndicatorColor_;
-    }
+  const Dimension &GetDefaultHeight() const { return defaultHeight_; }
 
-    const Dimension& GetActiveIndicatorWidth() const
-    {
-        return activeIndicatorWidth_;
-    }
+  const Dimension &GetDefaultWidth() const { return defaultWidth_; }
 
-    const Dimension& GetActiveIndicatorMinWidth() const
-    {
-        return activeIndicatorMinWidth_;
-    }
+  const Dimension &GetDefaultItemHeight() const { return defaultItemHeight_; }
 
-    const Dimension& GetActiveIndicatorPadding() const
-    {
-        return activeIndicatorPadding_;
-    }
+  const Color &GetBackgroundColor() const { return backgroundColor_; }
 
-    const Color& GetFocusIndicatorColor() const
-    {
-        return focusIndicatorColor_;
-    }
+  const Color &GetActiveIndicatorColor() const { return activeIndicatorColor_; }
 
-    const Dimension& GetFocusIndicatorRadius() const
-    {
-        return focusIndicatorRadius_;
-    }
+  const Dimension &GetActiveIndicatorWidth() const {
+    return activeIndicatorWidth_;
+  }
 
-    const Dimension& GetFocusIndicatorHorizontalPadding() const
-    {
-        return focusIndicatorHorizontalPadding_;
-    }
+  const Dimension &GetActiveIndicatorMinWidth() const {
+    return activeIndicatorMinWidth_;
+  }
 
-    const Dimension& GetFocusIndicatorVerticalPadding() const
-    {
-        return focusIndicatorVerticalPadding_;
-    }
+  const Dimension &GetActiveIndicatorPadding() const {
+    return activeIndicatorPadding_;
+  }
 
-    const Color& GetSubTabTextOnColor() const
-    {
-        return subTabTextOnColor_;
-    }
+  const Color &GetFocusIndicatorColor() const { return focusIndicatorColor_; }
 
-    const Color& GetSubTabTextOffColor() const
-    {
-        return subTabTextOffColor_;
-    }
+  const Dimension &GetFocusIndicatorRadius() const {
+    return focusIndicatorRadius_;
+  }
 
-    const Color& GetSubTabBoardTextOnColor() const
-    {
-        return subTabBoardTextOnColor_;
-    }
+  const Dimension &GetFocusIndicatorHorizontalPadding() const {
+    return focusIndicatorHorizontalPadding_;
+  }
 
-    const Dimension& GetSubTabIndicatorHeight() const
-    {
-        return subTabIndicatorHeight_;
-    }
+  const Dimension &GetFocusIndicatorVerticalPadding() const {
+    return focusIndicatorVerticalPadding_;
+  }
 
-    const Dimension& GetSubTabIndicatorGap() const
-    {
-        return subTabIndicatorGap_;
-    }
+  const Color &GetSubTabTextOnColor() const { return subTabTextOnColor_; }
 
-    const Dimension& GetSubTabHorizontalPadding() const
-    {
-        return subTabHorizontalPadding_;
-    }
+  const Color &GetSubTabTextOffColor() const { return subTabTextOffColor_; }
 
-    const Dimension& GetSubTabItemPadding() const
-    {
-        return subTabItemPadding_;
-    }
+  const Color &GetSubTabBoardTextOnColor() const {
+    return subTabBoardTextOnColor_;
+  }
 
-    const Dimension& GetSubTabTopPadding() const
-    {
-        return subTabTopPadding_;
-    }
+  const Dimension &GetSubTabIndicatorHeight() const {
+    return subTabIndicatorHeight_;
+  }
 
-    const Dimension& GetSubTabBottomPadding() const
-    {
-        return subTabBottomPadding_;
-    }
+  const Dimension &GetSubTabIndicatorGap() const { return subTabIndicatorGap_; }
 
-    const Color& GetSubTabBarHoverColor() const
-    {
-        return subTabBarHoverColor_;
-    }
+  const Dimension &GetSubTabHorizontalPadding() const {
+    return subTabHorizontalPadding_;
+  }
 
-    const Color& GetSubTabBarPressedColor() const
-    {
-        return subTabBarPressedColor_;
-    }
+  const Dimension &GetSubTabItemPadding() const { return subTabItemPadding_; }
 
-    const Dimension& GetSubTabTextDefaultFontSize() const
-    {
-        return subtabTextDefaultFontSize_;
-    }
+  const Dimension &GetSubTabTopPadding() const { return subTabTopPadding_; }
 
-    const Dimension& GetSubtabLandscapeHorizontalPadding() const
-    {
-        return subtabLandscapeHorizontalPadding_;
-    }
+  const Dimension &GetSubTabBottomPadding() const {
+    return subTabBottomPadding_;
+  }
 
-    const Dimension& GetBottomTabHorizontalPadding() const
-    {
-        return bottomTabHorizontalPadding_;
-    }
+  const Color &GetSubTabBarHoverColor() const { return subTabBarHoverColor_; }
 
-    const Color& GetBottomTabTextOn() const
-    {
-        return bottomTabTextOn_;
-    }
+  const Color &GetSubTabBarPressedColor() const {
+    return subTabBarPressedColor_;
+  }
 
-    const Color& GetBottomTabTextOff() const
-    {
-        return bottomTabTextOff_;
-    }
+  const Dimension &GetSubTabTextDefaultFontSize() const {
+    return subtabTextDefaultFontSize_;
+  }
 
-    const Color& GetBottomTabIconOn() const
-    {
-        return bottomTabIconOn_;
-    }
+  const Dimension &GetSubtabLandscapeHorizontalPadding() const {
+    return subtabLandscapeHorizontalPadding_;
+  }
 
-    const Color& GetBottomTabIconOff() const
-    {
-        return bottomTabIconOff_;
-    }
+  const Dimension &GetBottomTabHorizontalPadding() const {
+    return bottomTabHorizontalPadding_;
+  }
 
-    const Color& GetBottomTabSymbolOn() const
-    {
-        return bottomTabSymbolOn_;
-    }
+  const Color &GetBottomTabTextOn() const { return bottomTabTextOn_; }
 
-    const Color& GetBottomTabSymbolOff() const
-    {
-        return bottomTabSymbolOff_;
-    }
+  const Color &GetBottomTabTextOff() const { return bottomTabTextOff_; }
 
-    const Dimension& GetBottomTabImageSize() const
-    {
-        return bottomTabImageSize_;
-    }
+  const Color &GetBottomTabIconOn() const { return bottomTabIconOn_; }
 
-    const Dimension& GetBottomTabTextSize() const
-    {
-        return bottomTabTextSize_;
-    }
+  const Color &GetBottomTabIconOff() const { return bottomTabIconOff_; }
 
-    const Dimension& GetBottomTabHorizontalTextSize() const
-    {
-        return bottomTabHorizontalTextSize_;
-    }
+  const Color &GetBottomTabSymbolOn() const { return bottomTabSymbolOn_; }
 
-    const int& GetBottomTabBackgroundBlurStyle() const
-    {
-        return bottomTabBackgroundBlurStyle_;
-    }
+  const Color &GetBottomTabSymbolOff() const { return bottomTabSymbolOff_; }
 
-    const std::string& GetDefaultTabBarName() const
-    {
-        return defaultTabBarName_;
-    }
+  const Dimension &GetBottomTabImageSize() const { return bottomTabImageSize_; }
 
-    const Dimension& GetBottomTabBarSpace() const
-    {
-        return bottomTabBarSpace_;
-    }
+  const Dimension &GetBottomTabTextSize() const { return bottomTabTextSize_; }
 
-    const Dimension& GetHorizontalBottomTabBarSpace() const
-    {
-        return horizontalBottomTabBarSpace_;
-    }
+  const Dimension &GetBottomTabHorizontalTextSize() const {
+    return bottomTabHorizontalTextSize_;
+  }
 
-    double GetSubTabBarHoverDuration() const
-    {
-        return subTabBarHoverDuration_;
-    }
+  const int &GetBottomTabBackgroundBlurStyle() const {
+    return bottomTabBackgroundBlurStyle_;
+  }
 
-    double GetSubTabBarHoverToPressDuration() const
-    {
-        return subTabBarHoverToPressDuration_;
-    }
+  const std::string &GetDefaultTabBarName() const { return defaultTabBarName_; }
 
-    double GetTabContentAnimationDuration() const
-    {
-        return tabContentAnimationDuration_;
-    }
+  const Dimension &GetBottomTabBarSpace() const { return bottomTabBarSpace_; }
 
-    const Dimension& GetTabBarDefaultHeight() const
-    {
-        return tabBarDefaultHeight_;
-    }
+  const Dimension &GetHorizontalBottomTabBarSpace() const {
+    return horizontalBottomTabBarSpace_;
+  }
 
-    const Dimension& GetTabBarDefaultWidth() const
-    {
-        return tabBarDefaultWidth_;
-    }
+  double GetSubTabBarHoverDuration() const { return subTabBarHoverDuration_; }
 
-    const Dimension& GetSubTabBarMinWidth() const
-    {
-        return subTabBarMinWidth_;
-    }
+  double GetSubTabBarHoverToPressDuration() const {
+    return subTabBarHoverToPressDuration_;
+  }
 
-    const Color& GetDividerColor() const
-    {
-        return dividerColor_;
-    }
+  double GetTabContentAnimationDuration() const {
+    return tabContentAnimationDuration_;
+  }
 
-    const Dimension& GetTabBarShadowMargin() const
-    {
-        return tabBarShadowMargin_;
-    }
+  const Dimension &GetTabBarDefaultHeight() const {
+    return tabBarDefaultHeight_;
+  }
 
-    const Dimension& GetTabBarGradientWidth() const
-    {
-        return tabBarGradientWidth_;
-    }
+  const Dimension &GetTabBarDefaultWidth() const { return tabBarDefaultWidth_; }
 
-    const Color& GetColorBottomTabSubBg() const
-    {
-        return colorBottomTabSubBg_;
-    }
-    const Color& GetColorBottomTabSubBgBlur() const
-    {
-        return colorBottomTabSubBgBlur_;
-    }
+  const Dimension &GetSubTabBarMinWidth() const { return subTabBarMinWidth_; }
 
-    const Dimension& GetTabBarColumnGutter() const
-    {
-        return tabBarColumnGutter_;
-    }
+  const Color &GetDividerColor() const { return dividerColor_; }
 
-    const Dimension& GetTabBarColumnMargin() const
-    {
-        return tabBarColumnMargin_;
-    }
+  const Dimension &GetTabBarShadowMargin() const { return tabBarShadowMargin_; }
 
-    const Dimension& GetHorizontalBottomTabMinWidth() const
-    {
-        return horizontalBottomTabMinWidth_;
-    }
-    const Dimension& GetBottomTabBarDefaultWidth() const
-    {
-        return bottomTabBarDefaultHeight_;
-    }
-    const Dimension& GetDialogRadiusLevel10() const
-    {
-        return dialog_radius_level10_;
-    }
-    const Color& GetDialogIconColor() const
-    {
-        return dialog_iconColor_;
-    }
-    const Color& GetDialogFontColor() const
-    {
-        return dialog_fontColor_;
-    }
-    
+  const Dimension &GetTabBarGradientWidth() const {
+    return tabBarGradientWidth_;
+  }
+
+  const Color &GetColorBottomTabSubBg() const { return colorBottomTabSubBg_; }
+  const Color &GetColorBottomTabSubBgBlur() const {
+    return colorBottomTabSubBgBlur_;
+  }
+
+  const Dimension &GetTabBarColumnGutter() const { return tabBarColumnGutter_; }
+
+  const Dimension &GetTabBarColumnMargin() const { return tabBarColumnMargin_; }
+
+  const Dimension &GetHorizontalBottomTabMinWidth() const {
+    return horizontalBottomTabMinWidth_;
+  }
+  const Dimension &GetBottomTabBarDefaultWidth() const {
+    return bottomTabBarDefaultHeight_;
+  }
+  const Dimension &GetDialogRadiusLevel10() const {
+    return dialog_radius_level10_;
+  }
+  const Color &GetDialogIconColor() const { return dialog_iconColor_; }
+  const Color &GetDialogFontColor() const { return dialog_fontColor_; }
+
 protected:
-    TabTheme() = default;
+  TabTheme() = default;
 
 private:
-    Dimension labelPadding_;
-    Dimension padding_;
-    Dimension gradientWidth_;
-    Dimension defaultHeight_;
-    Dimension defaultWidth_;
-    Dimension defaultItemHeight_;
-    Color backgroundColor_;
-    Color activeIndicatorColor_;
-    Dimension activeIndicatorWidth_;
-    Dimension activeIndicatorMinWidth_;
-    Dimension activeIndicatorPadding_;
-    Color focusIndicatorColor_;
-    Dimension focusIndicatorRadius_;
-    Dimension focusIndicatorHorizontalPadding_;
-    Dimension focusIndicatorVerticalPadding_;
-    Color subTabTextOnColor_;
-    Color subTabTextOffColor_;
-    Color subTabBoardTextOnColor_;
-    Dimension subTabIndicatorHeight_;
-    Dimension subTabIndicatorGap_;
-    Dimension subTabHorizontalPadding_;
-    Dimension subTabTopPadding_;
-    Dimension subTabBottomPadding_;
-    Dimension subTabItemPadding_;
-    Color subTabBarHoverColor_;
-    Color subTabBarPressedColor_;
-    Dimension subtabTextDefaultFontSize_;
-    Dimension subtabLandscapeHorizontalPadding_;
-    Dimension bottomTabHorizontalPadding_;
-    Color bottomTabTextOn_;
-    Color bottomTabTextOff_;
-    Color bottomTabIconOn_;
-    Color bottomTabIconOff_;
-    Color bottomTabSymbolOn_;
-    Color bottomTabSymbolOff_;
-    Dimension bottomTabImageSize_;
-    Dimension bottomTabTextSize_;
-    Dimension bottomTabHorizontalTextSize_;
-    std::string defaultTabBarName_;
-    Dimension bottomTabBarSpace_;
-    Dimension horizontalBottomTabBarSpace_;
-    double subTabBarHoverDuration_;
-    double subTabBarHoverToPressDuration_;
-    double tabContentAnimationDuration_;
-    Dimension tabBarDefaultHeight_;
-    Dimension bottomTabBarDefaultHeight_;
-    Dimension tabBarDefaultWidth_;
-    Dimension subTabBarMinWidth_;
-    Color dividerColor_;
-    Dimension tabBarShadowMargin_;
-    Dimension tabBarGradientWidth_;
-    Color colorBottomTabSubBg_;
-    Color colorBottomTabSubBgBlur_;
-    Dimension tabBarColumnGutter_;
-    Dimension tabBarColumnMargin_;
-    Dimension horizontalBottomTabMinWidth_;
-    Dimension dialog_radius_level10_;
-    Color dialog_iconColor_;
-    Color dialog_fontColor_;
-    int bottomTabBackgroundBlurStyle_;
+  Dimension labelPadding_;
+  Dimension padding_;
+  Dimension gradientWidth_;
+  Dimension defaultHeight_;
+  Dimension defaultWidth_;
+  Dimension defaultItemHeight_;
+  Color backgroundColor_;
+  Color activeIndicatorColor_;
+  Dimension activeIndicatorWidth_;
+  Dimension activeIndicatorMinWidth_;
+  Dimension activeIndicatorPadding_;
+  Color focusIndicatorColor_;
+  Dimension focusIndicatorRadius_;
+  Dimension focusIndicatorHorizontalPadding_;
+  Dimension focusIndicatorVerticalPadding_;
+  Color subTabTextOnColor_;
+  Color subTabTextOffColor_;
+  Color subTabBoardTextOnColor_;
+  Dimension subTabIndicatorHeight_;
+  Dimension subTabIndicatorGap_;
+  Dimension subTabHorizontalPadding_;
+  Dimension subTabTopPadding_;
+  Dimension subTabBottomPadding_;
+  Dimension subTabItemPadding_;
+  Color subTabBarHoverColor_;
+  Color subTabBarPressedColor_;
+  Dimension subtabTextDefaultFontSize_;
+  Dimension subtabLandscapeHorizontalPadding_;
+  Dimension bottomTabHorizontalPadding_;
+  Color bottomTabTextOn_;
+  Color bottomTabTextOff_;
+  Color bottomTabIconOn_;
+  Color bottomTabIconOff_;
+  Color bottomTabSymbolOn_;
+  Color bottomTabSymbolOff_;
+  Dimension bottomTabImageSize_;
+  Dimension bottomTabTextSize_;
+  Dimension bottomTabHorizontalTextSize_;
+  std::string defaultTabBarName_;
+  Dimension bottomTabBarSpace_;
+  Dimension horizontalBottomTabBarSpace_;
+  double subTabBarHoverDuration_;
+  double subTabBarHoverToPressDuration_;
+  double tabContentAnimationDuration_;
+  Dimension tabBarDefaultHeight_;
+  Dimension bottomTabBarDefaultHeight_;
+  Dimension tabBarDefaultWidth_;
+  Dimension subTabBarMinWidth_;
+  Color dividerColor_;
+  Dimension tabBarShadowMargin_;
+  Dimension tabBarGradientWidth_;
+  Color colorBottomTabSubBg_;
+  Color colorBottomTabSubBgBlur_;
+  Dimension tabBarColumnGutter_;
+  Dimension tabBarColumnMargin_;
+  Dimension horizontalBottomTabMinWidth_;
+  Dimension dialog_radius_level10_;
+  Color dialog_iconColor_;
+  Color dialog_fontColor_;
+  int bottomTabBackgroundBlurStyle_;
 };
 
 } // namespace OHOS::Ace

@@ -21,19 +21,18 @@
 namespace OHOS::Ace {
 class GestureTestUtils {
 public:
-    GestureTestUtils() = delete;
-    ~GestureTestUtils() = delete;
+  GestureTestUtils() = delete;
+  ~GestureTestUtils() = delete;
 
-    static std::unique_ptr<PlatformWindow> CreatePlatformWindow()
-    {
-        return std::make_unique<Framework::MockPlatformWindow>();
-    }
+  static std::unique_ptr<PlatformWindow> CreatePlatformWindow() {
+    return std::make_unique<Framework::MockPlatformWindow>();
+  }
 
-    static std::unique_ptr<Window> CreateWindow(std::unique_ptr<PlatformWindow> platformWindow)
-    {
-        return std::make_unique<Window>(std::move(platformWindow));
-    }
+  static std::unique_ptr<Window>
+  CreateWindow(std::unique_ptr<PlatformWindow> platformWindow) {
+    return std::make_unique<Window>(std::move(platformWindow));
+  }
 };
-} // namespace OHOS::Ace::Framework
+} // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_TEST_UNITTEST_JSFRONTEND_GESTURE_MOCK_H

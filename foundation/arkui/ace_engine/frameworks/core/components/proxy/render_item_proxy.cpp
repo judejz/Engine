@@ -17,12 +17,11 @@
 
 namespace OHOS::Ace {
 
-void RenderItemProxy::OnChildRemoved(const RefPtr<RenderNode>& child)
-{
-    // If all its child is removed, then unmount itself.
-    if (GetChildren().empty()) {
-        Unmount();
-    }
+void RenderItemProxy::OnChildRemoved(const RefPtr<RenderNode> &child) {
+  // If all its child is removed, then unmount itself.
+  if (GetChildren().empty()) {
+    Unmount();
+  }
 }
 
 } // namespace OHOS::Ace

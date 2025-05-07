@@ -15,55 +15,57 @@
 
 #include "webgl/webgl_renderbuffer.h"
 
+#include "context/webgl2_rendering_context_base.h"
+#include "context/webgl_rendering_context_base.h"
 #include "napi/n_class.h"
 #include "napi/n_func_arg.h"
 #include "napi/n_val.h"
 #include "util/util.h"
-#include "context/webgl_rendering_context_base.h"
-#include "context/webgl2_rendering_context_base.h"
 
 namespace OHOS {
 namespace Rosen {
 using namespace std;
-napi_value WebGLRenderbuffer::Constructor(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
-        return nullptr;
-    }
+napi_value WebGLRenderbuffer::Constructor(napi_env env,
+                                          napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
+    return nullptr;
+  }
 
-    unique_ptr<WebGLRenderbuffer> webGlRenderbuffer = make_unique<WebGLRenderbuffer>();
-    if (!NClass::SetEntityFor<WebGLRenderbuffer>(env, funcArg.GetThisVar(), move(webGlRenderbuffer))) {
-        LOGE("SetEntityFor webGlRenderbuffer failed.");
-        return nullptr;
-    }
-    return funcArg.GetThisVar();
+  unique_ptr<WebGLRenderbuffer> webGlRenderbuffer =
+      make_unique<WebGLRenderbuffer>();
+  if (!NClass::SetEntityFor<WebGLRenderbuffer>(env, funcArg.GetThisVar(),
+                                               move(webGlRenderbuffer))) {
+    LOGE("SetEntityFor webGlRenderbuffer failed.");
+    return nullptr;
+  }
+  return funcArg.GetThisVar();
 }
 
-bool WebGLRenderbuffer::Export(napi_env env, napi_value exports)
-{
-    vector<napi_property_descriptor> props = {};
+bool WebGLRenderbuffer::Export(napi_env env, napi_value exports) {
+  vector<napi_property_descriptor> props = {};
 
-    string className = GetClassName();
-    bool succ = false;
-    napi_value clas = nullptr;
-    tie(succ, clas) = NClass::DefineClass(exports_.env_, className, WebGLRenderbuffer::Constructor, std::move(props));
-    if (!succ) {
-        LOGE("DefineClass webGlRenderbuffer failed.");
-        return false;
-    }
-    succ = NClass::SaveClass(exports_.env_, className, clas);
-    if (!succ) {
-        LOGE("SaveClass webGlRenderbuffer failed.");
-        return false;
-    }
+  string className = GetClassName();
+  bool succ = false;
+  napi_value clas = nullptr;
+  tie(succ, clas) =
+      NClass::DefineClass(exports_.env_, className,
+                          WebGLRenderbuffer::Constructor, std::move(props));
+  if (!succ) {
+    LOGE("DefineClass webGlRenderbuffer failed.");
+    return false;
+  }
+  succ = NClass::SaveClass(exports_.env_, className, clas);
+  if (!succ) {
+    LOGE("SaveClass webGlRenderbuffer failed.");
+    return false;
+  }
 
-    return exports_.AddProp(className, clas);
+  return exports_.AddProp(className, clas);
 }
 
-string WebGLRenderbuffer::GetClassName()
-{
-    return WebGLRenderbuffer::className;
+string WebGLRenderbuffer::GetClassName() {
+  return WebGLRenderbuffer::className;
 }
 } // namespace Rosen
 } // namespace OHOS

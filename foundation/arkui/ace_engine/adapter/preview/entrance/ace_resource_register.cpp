@@ -17,19 +17,19 @@
 
 namespace OHOS::Ace::Platform {
 
-bool AceResourceRegister::OnMethodCall(const std::string& method, const std::string& param, std::string& result)
-{
-    return false;
+bool AceResourceRegister::OnMethodCall(const std::string &method,
+                                       const std::string &param,
+                                       std::string &result) {
+  return false;
 }
 
-int64_t AceResourceRegister::CreateResource(const std::string& resourceType, const std::string& param)
-{
-    return -1;
+int64_t AceResourceRegister::CreateResource(const std::string &resourceType,
+                                            const std::string &param) {
+  return -1;
 }
 
-bool AceResourceRegister::ReleaseResource(const std::string& resourceHash)
-{
-    return false;
+bool AceResourceRegister::ReleaseResource(const std::string &resourceHash) {
+  return false;
 }
 
 } // namespace OHOS::Ace::Platform

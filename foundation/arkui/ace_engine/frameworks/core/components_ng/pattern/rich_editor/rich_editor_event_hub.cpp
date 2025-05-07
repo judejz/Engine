@@ -21,642 +21,549 @@
 #include "core/components_ng/pattern/rich_editor/rich_editor_pattern.h"
 
 namespace OHOS::Ace::NG {
-void RichEditorInsertValue::SetInsertOffset(int32_t insertOffset)
-{
-    insertOffset_ = insertOffset;
+void RichEditorInsertValue::SetInsertOffset(int32_t insertOffset) {
+  insertOffset_ = insertOffset;
 }
 
-int32_t RichEditorInsertValue::GetInsertOffset() const
-{
-    return insertOffset_;
-}
+int32_t RichEditorInsertValue::GetInsertOffset() const { return insertOffset_; }
 
-void RichEditorInsertValue::SetInsertValue(const std::string& insertValue)
-{
-    insertValue_ = insertValue;
+void RichEditorInsertValue::SetInsertValue(const std::string &insertValue) {
+  insertValue_ = insertValue;
 }
 
-void RichEditorInsertValue::SetPreviewText(const std::string& previewText)
-{
-    previewText_ = previewText;
+void RichEditorInsertValue::SetPreviewText(const std::string &previewText) {
+  previewText_ = previewText;
 }
 
-const std::string& RichEditorInsertValue::GetInsertValue() const
-{
-    return insertValue_;
+const std::string &RichEditorInsertValue::GetInsertValue() const {
+  return insertValue_;
 }
 
-const std::string& RichEditorInsertValue::GetPreviewText() const
-{
-    return previewText_;
+const std::string &RichEditorInsertValue::GetPreviewText() const {
+  return previewText_;
 }
 
-void RichEditorAbstractSpanResult::SetSpanIndex(int32_t spanIndex)
-{
-    spanIndex_ = spanIndex;
+void RichEditorAbstractSpanResult::SetSpanIndex(int32_t spanIndex) {
+  spanIndex_ = spanIndex;
 }
 
-int32_t RichEditorAbstractSpanResult::GetSpanIndex() const
-{
-    return spanIndex_;
+int32_t RichEditorAbstractSpanResult::GetSpanIndex() const {
+  return spanIndex_;
 }
 
-void RichEditorAbstractSpanResult::SetSpanRangeStart(int32_t spanRangeStart)
-{
-    spanRangeStart_ = spanRangeStart;
+void RichEditorAbstractSpanResult::SetSpanRangeStart(int32_t spanRangeStart) {
+  spanRangeStart_ = spanRangeStart;
 }
 
-int32_t RichEditorAbstractSpanResult::GetSpanRangeStart() const
-{
-    return spanRangeStart_;
+int32_t RichEditorAbstractSpanResult::GetSpanRangeStart() const {
+  return spanRangeStart_;
 }
 
-void RichEditorAbstractSpanResult::SetSpanRangeEnd(int32_t spanRangeEnd)
-{
-    spanRangeEnd_ = spanRangeEnd;
+void RichEditorAbstractSpanResult::SetSpanRangeEnd(int32_t spanRangeEnd) {
+  spanRangeEnd_ = spanRangeEnd;
 }
 
-int32_t RichEditorAbstractSpanResult::GetSpanRangeEnd() const
-{
-    return spanRangeEnd_;
+int32_t RichEditorAbstractSpanResult::GetSpanRangeEnd() const {
+  return spanRangeEnd_;
 }
 
-void RichEditorAbstractSpanResult::SetSpanType(SpanResultType spanType)
-{
-    spanType_ = spanType;
+void RichEditorAbstractSpanResult::SetSpanType(SpanResultType spanType) {
+  spanType_ = spanType;
 }
 
-SpanResultType RichEditorAbstractSpanResult::GetType() const
-{
-    return spanType_;
+SpanResultType RichEditorAbstractSpanResult::GetType() const {
+  return spanType_;
 }
 
-void RichEditorAbstractSpanResult::SetOffsetInSpan(int32_t offsetInSpan)
-{
-    offsetInSpan_ = offsetInSpan;
+void RichEditorAbstractSpanResult::SetOffsetInSpan(int32_t offsetInSpan) {
+  offsetInSpan_ = offsetInSpan;
 }
 
-int32_t RichEditorAbstractSpanResult::OffsetInSpan() const
-{
-    return offsetInSpan_;
+int32_t RichEditorAbstractSpanResult::OffsetInSpan() const {
+  return offsetInSpan_;
 }
 
-void RichEditorAbstractSpanResult::SetEraseLength(int32_t eraseLength)
-{
-    eraseLength_ = eraseLength;
+void RichEditorAbstractSpanResult::SetEraseLength(int32_t eraseLength) {
+  eraseLength_ = eraseLength;
 }
 
-int32_t RichEditorAbstractSpanResult::GetEraseLength() const
-{
-    return eraseLength_;
+int32_t RichEditorAbstractSpanResult::GetEraseLength() const {
+  return eraseLength_;
 }
 
-void RichEditorAbstractSpanResult::SetValue(const std::string& value)
-{
-    value_ = value;
+void RichEditorAbstractSpanResult::SetValue(const std::string &value) {
+  value_ = value;
 }
 
-const std::string& RichEditorAbstractSpanResult::GetValue() const
-{
-    return value_;
+const std::string &RichEditorAbstractSpanResult::GetValue() const {
+  return value_;
 }
 
-void RichEditorAbstractSpanResult::SetPreviewText(const std::string& previewText)
-{
-    previewText_ = previewText;
+void RichEditorAbstractSpanResult::SetPreviewText(
+    const std::string &previewText) {
+  previewText_ = previewText;
 }
 
-const std::string& RichEditorAbstractSpanResult::GetPreviewText() const
-{
-    return previewText_;
+const std::string &RichEditorAbstractSpanResult::GetPreviewText() const {
+  return previewText_;
 }
 
-void RichEditorAbstractSpanResult::SetFontColor(const std::string& fontColor)
-{
-    fontColor_ = fontColor;
+void RichEditorAbstractSpanResult::SetFontColor(const std::string &fontColor) {
+  fontColor_ = fontColor;
 }
 
-void RichEditorAbstractSpanResult::SetFontFeature(const FONT_FEATURES_LIST& fontFeature)
-{
-    fontFeature_ = fontFeature;
+void RichEditorAbstractSpanResult::SetFontFeature(
+    const FONT_FEATURES_LIST &fontFeature) {
+  fontFeature_ = fontFeature;
 }
 
-const FONT_FEATURES_LIST& RichEditorAbstractSpanResult::GetFontFeatures() const
-{
-    return fontFeature_;
+const FONT_FEATURES_LIST &
+RichEditorAbstractSpanResult::GetFontFeatures() const {
+  return fontFeature_;
 }
 
-void RichEditorAbstractSpanResult::SetTextStyle(TextStyleResult textStyle)
-{
-    textStyle_ = textStyle;
+void RichEditorAbstractSpanResult::SetTextStyle(TextStyleResult textStyle) {
+  textStyle_ = textStyle;
 }
 
-TextStyleResult RichEditorAbstractSpanResult::GetTextStyle() const
-{
-    return textStyle_;
+TextStyleResult RichEditorAbstractSpanResult::GetTextStyle() const {
+  return textStyle_;
 }
 
-void RichEditorAbstractSpanResult::SetLineHeight(double lineHeight)
-{
-    lineHeight_ = lineHeight;
+void RichEditorAbstractSpanResult::SetLineHeight(double lineHeight) {
+  lineHeight_ = lineHeight;
 }
 
-double RichEditorAbstractSpanResult::GetLineHeight() const
-{
-    return lineHeight_;
+double RichEditorAbstractSpanResult::GetLineHeight() const {
+  return lineHeight_;
 }
 
-void RichEditorAbstractSpanResult::SetLetterspacing(double letterSpacing)
-{
-    letterSpacing_ = letterSpacing;
+void RichEditorAbstractSpanResult::SetLetterspacing(double letterSpacing) {
+  letterSpacing_ = letterSpacing;
 }
 
-double RichEditorAbstractSpanResult::GetLetterspacing() const
-{
-    return letterSpacing_;
+double RichEditorAbstractSpanResult::GetLetterspacing() const {
+  return letterSpacing_;
 }
 
-const std::string& RichEditorAbstractSpanResult::GetFontColor() const
-{
-    return fontColor_;
+const std::string &RichEditorAbstractSpanResult::GetFontColor() const {
+  return fontColor_;
 }
 
-void RichEditorAbstractSpanResult::SetFontSize(double fontSize)
-{
-    fontSize_ = fontSize;
+void RichEditorAbstractSpanResult::SetFontSize(double fontSize) {
+  fontSize_ = fontSize;
 }
 
-double RichEditorAbstractSpanResult::GetFontSize() const
-{
-    return fontSize_;
-}
+double RichEditorAbstractSpanResult::GetFontSize() const { return fontSize_; }
 
-void RichEditorAbstractSpanResult::SetValueResource(const RefPtr<ResourceObject>& valueResource)
-{
-    valueResource_ = valueResource;
+void RichEditorAbstractSpanResult::SetValueResource(
+    const RefPtr<ResourceObject> &valueResource) {
+  valueResource_ = valueResource;
 }
 
-const RefPtr<ResourceObject> RichEditorAbstractSpanResult::GetValueResource() const
-{
-    return valueResource_;
+const RefPtr<ResourceObject>
+RichEditorAbstractSpanResult::GetValueResource() const {
+  return valueResource_;
 }
 
-void RichEditorAbstractSpanResult::SetValueString(const std::string& valueString)
-{
-    valueString_ = valueString;
+void RichEditorAbstractSpanResult::SetValueString(
+    const std::string &valueString) {
+  valueString_ = valueString;
 }
 
-const std::string RichEditorAbstractSpanResult::GetValueString() const
-{
-    return valueString_;
+const std::string RichEditorAbstractSpanResult::GetValueString() const {
+  return valueString_;
 }
 
-void RichEditorAbstractSpanResult::SetSymbolSpanStyle(const SymbolSpanStyle& symbolSpanStyle)
-{
-    symbolSpanStyle_ = symbolSpanStyle;
+void RichEditorAbstractSpanResult::SetSymbolSpanStyle(
+    const SymbolSpanStyle &symbolSpanStyle) {
+  symbolSpanStyle_ = symbolSpanStyle;
 }
 
-const SymbolSpanStyle RichEditorAbstractSpanResult::GetSymbolSpanStyle() const
-{
-    return symbolSpanStyle_;
+const SymbolSpanStyle RichEditorAbstractSpanResult::GetSymbolSpanStyle() const {
+  return symbolSpanStyle_;
 }
 
-void RichEditorAbstractSpanResult::SetFontWeight(int32_t fontWeigth)
-{
-    fontWeigth_ = fontWeigth;
+void RichEditorAbstractSpanResult::SetFontWeight(int32_t fontWeigth) {
+  fontWeigth_ = fontWeigth;
 }
 
-int32_t RichEditorAbstractSpanResult::GetFontWeight() const
-{
-    return fontWeigth_;
+int32_t RichEditorAbstractSpanResult::GetFontWeight() const {
+  return fontWeigth_;
 }
 
-void RichEditorAbstractSpanResult::SetFontFamily(const std::string& fontFamily)
-{
-    fontFamily_ = fontFamily;
+void RichEditorAbstractSpanResult::SetFontFamily(
+    const std::string &fontFamily) {
+  fontFamily_ = fontFamily;
 }
 
-const std::string& RichEditorAbstractSpanResult::GetFontFamily() const
-{
-    return fontFamily_;
+const std::string &RichEditorAbstractSpanResult::GetFontFamily() const {
+  return fontFamily_;
 }
 
-void RichEditorAbstractSpanResult::SetTextDecoration(TextDecoration textDecoration)
-{
-    textDecoration_ = textDecoration;
+void RichEditorAbstractSpanResult::SetTextDecoration(
+    TextDecoration textDecoration) {
+  textDecoration_ = textDecoration;
 }
 
-TextDecoration RichEditorAbstractSpanResult::GetTextDecoration() const
-{
-    return textDecoration_;
+TextDecoration RichEditorAbstractSpanResult::GetTextDecoration() const {
+  return textDecoration_;
 }
 
-void RichEditorAbstractSpanResult::SetColor(const std::string& color)
-{
-    color_ = color;
+void RichEditorAbstractSpanResult::SetColor(const std::string &color) {
+  color_ = color;
 }
 
-const std::string& RichEditorAbstractSpanResult::GetColor() const
-{
-    return color_;
+const std::string &RichEditorAbstractSpanResult::GetColor() const {
+  return color_;
 }
 
-void RichEditorAbstractSpanResult::SetTextDecorationStyle(TextDecorationStyle textDecorationStyle)
-{
-    textDecorationStyle_ = textDecorationStyle;
+void RichEditorAbstractSpanResult::SetTextDecorationStyle(
+    TextDecorationStyle textDecorationStyle) {
+  textDecorationStyle_ = textDecorationStyle;
 }
 
-TextDecorationStyle RichEditorAbstractSpanResult::GetTextDecorationStyle() const
-{
-    return textDecorationStyle_;
+TextDecorationStyle
+RichEditorAbstractSpanResult::GetTextDecorationStyle() const {
+  return textDecorationStyle_;
 }
 
-void RichEditorAbstractSpanResult::SetValuePixelMap(const RefPtr<PixelMap>& valuePixelMap)
-{
-    valuePixelMap_ = valuePixelMap;
+void RichEditorAbstractSpanResult::SetValuePixelMap(
+    const RefPtr<PixelMap> &valuePixelMap) {
+  valuePixelMap_ = valuePixelMap;
 }
 
-const RefPtr<PixelMap>& RichEditorAbstractSpanResult::GetValuePixelMap() const
-{
-    return valuePixelMap_;
+const RefPtr<PixelMap> &RichEditorAbstractSpanResult::GetValuePixelMap() const {
+  return valuePixelMap_;
 }
 
-void RichEditorAbstractSpanResult::SetValueResourceStr(const std::string valueResourceStr)
-{
-    valueResourceStr_ = valueResourceStr;
+void RichEditorAbstractSpanResult::SetValueResourceStr(
+    const std::string valueResourceStr) {
+  valueResourceStr_ = valueResourceStr;
 }
 
-const std::string& RichEditorAbstractSpanResult::GetValueResourceStr() const
-{
-    return valueResourceStr_;
+const std::string &RichEditorAbstractSpanResult::GetValueResourceStr() const {
+  return valueResourceStr_;
 }
 
-void RichEditorAbstractSpanResult::SetSizeWidth(int32_t width)
-{
-    width_ = width;
+void RichEditorAbstractSpanResult::SetSizeWidth(int32_t width) {
+  width_ = width;
 }
 
-int32_t RichEditorAbstractSpanResult::GetSizeWidth() const
-{
-    return width_;
-}
+int32_t RichEditorAbstractSpanResult::GetSizeWidth() const { return width_; }
 
-void RichEditorAbstractSpanResult::SetSizeHeight(int32_t height)
-{
-    height_ = height;
+void RichEditorAbstractSpanResult::SetSizeHeight(int32_t height) {
+  height_ = height;
 }
 
-int32_t RichEditorAbstractSpanResult::GetSizeHeight() const
-{
-    return height_;
-}
+int32_t RichEditorAbstractSpanResult::GetSizeHeight() const { return height_; }
 
-void RichEditorAbstractSpanResult::SetVerticalAlign(VerticalAlign verticalAlign)
-{
-    verticalAlign_ = verticalAlign;
+void RichEditorAbstractSpanResult::SetVerticalAlign(
+    VerticalAlign verticalAlign) {
+  verticalAlign_ = verticalAlign;
 }
 
-VerticalAlign RichEditorAbstractSpanResult::GetVerticalAlign() const
-{
-    return verticalAlign_;
+VerticalAlign RichEditorAbstractSpanResult::GetVerticalAlign() const {
+  return verticalAlign_;
 }
 
-void RichEditorAbstractSpanResult::SetImageFit(ImageFit objectFit)
-{
-    objectFit_ = objectFit;
+void RichEditorAbstractSpanResult::SetImageFit(ImageFit objectFit) {
+  objectFit_ = objectFit;
 }
 
-ImageFit RichEditorAbstractSpanResult::GetObjectFit() const
-{
-    return objectFit_;
+ImageFit RichEditorAbstractSpanResult::GetObjectFit() const {
+  return objectFit_;
 }
 
-void RichEditorDeleteValue::SetOffset(int32_t offset)
-{
-    offset_ = offset;
-}
+void RichEditorDeleteValue::SetOffset(int32_t offset) { offset_ = offset; }
 
-int32_t RichEditorDeleteValue::GetOffset() const
-{
-    return offset_;
-}
+int32_t RichEditorDeleteValue::GetOffset() const { return offset_; }
 
-void RichEditorDeleteValue::SetRichEditorDeleteDirection(RichEditorDeleteDirection direction)
-{
-    direction_ = direction;
+void RichEditorDeleteValue::SetRichEditorDeleteDirection(
+    RichEditorDeleteDirection direction) {
+  direction_ = direction;
 }
 
-RichEditorDeleteDirection RichEditorDeleteValue::GetRichEditorDeleteDirection() const
-{
-    return direction_;
+RichEditorDeleteDirection
+RichEditorDeleteValue::GetRichEditorDeleteDirection() const {
+  return direction_;
 }
 
-void RichEditorDeleteValue::SetLength(int32_t length)
-{
-    length_ = length;
-}
+void RichEditorDeleteValue::SetLength(int32_t length) { length_ = length; }
 
-int32_t RichEditorDeleteValue::GetLength() const
-{
-    return length_;
-}
+int32_t RichEditorDeleteValue::GetLength() const { return length_; }
 
-void RichEditorDeleteValue::SetRichEditorDeleteSpans(const RichEditorAbstractSpanResult& deleteSpan)
-{
-    richEditorDeleteSpans_.emplace_back(deleteSpan);
+void RichEditorDeleteValue::SetRichEditorDeleteSpans(
+    const RichEditorAbstractSpanResult &deleteSpan) {
+  richEditorDeleteSpans_.emplace_back(deleteSpan);
 }
 
-void RichEditorDeleteValue::ResetRichEditorDeleteSpans()
-{
-    richEditorDeleteSpans_.clear();
+void RichEditorDeleteValue::ResetRichEditorDeleteSpans() {
+  richEditorDeleteSpans_.clear();
 }
 
-const std::list<RichEditorAbstractSpanResult>& RichEditorDeleteValue::GetRichEditorDeleteSpans() const
-{
-    return richEditorDeleteSpans_;
+const std::list<RichEditorAbstractSpanResult> &
+RichEditorDeleteValue::GetRichEditorDeleteSpans() const {
+  return richEditorDeleteSpans_;
 }
 
-void RichEditorChangeValue::SetRichEditorOriginalSpans(const RichEditorAbstractSpanResult& span)
-{
-    originalSpans_.emplace_back(span);
+void RichEditorChangeValue::SetRichEditorOriginalSpans(
+    const RichEditorAbstractSpanResult &span) {
+  originalSpans_.emplace_back(span);
 }
 
-const std::vector<RichEditorAbstractSpanResult>& RichEditorChangeValue::GetRichEditorOriginalSpans() const
-{
-    return originalSpans_;
+const std::vector<RichEditorAbstractSpanResult> &
+RichEditorChangeValue::GetRichEditorOriginalSpans() const {
+  return originalSpans_;
 }
 
-void RichEditorChangeValue::SetRichEditorReplacedSpans(const RichEditorAbstractSpanResult& span)
-{
-    replacedSpans_.emplace_back(span);
+void RichEditorChangeValue::SetRichEditorReplacedSpans(
+    const RichEditorAbstractSpanResult &span) {
+  replacedSpans_.emplace_back(span);
 }
 
-const std::vector<RichEditorAbstractSpanResult>& RichEditorChangeValue::GetRichEditorReplacedSpans() const
-{
-    return replacedSpans_;
+const std::vector<RichEditorAbstractSpanResult> &
+RichEditorChangeValue::GetRichEditorReplacedSpans() const {
+  return replacedSpans_;
 }
 
-void RichEditorChangeValue::SetRichEditorReplacedImageSpans(const RichEditorAbstractSpanResult& span)
-{
-    replacedImageSpans_.emplace_back(span);
+void RichEditorChangeValue::SetRichEditorReplacedImageSpans(
+    const RichEditorAbstractSpanResult &span) {
+  replacedImageSpans_.emplace_back(span);
 }
 
-const std::vector<RichEditorAbstractSpanResult>& RichEditorChangeValue::GetRichEditorReplacedImageSpans() const
-{
-    return replacedImageSpans_;
+const std::vector<RichEditorAbstractSpanResult> &
+RichEditorChangeValue::GetRichEditorReplacedImageSpans() const {
+  return replacedImageSpans_;
 }
 
-void RichEditorChangeValue::SetRichEditorReplacedSymbolSpans(const RichEditorAbstractSpanResult& span)
-{
-    replacedSymbolSpans_.emplace_back(span);
+void RichEditorChangeValue::SetRichEditorReplacedSymbolSpans(
+    const RichEditorAbstractSpanResult &span) {
+  replacedSymbolSpans_.emplace_back(span);
 }
 
-const std::vector<RichEditorAbstractSpanResult>& RichEditorChangeValue::GetRichEditorReplacedSymbolSpans() const
-{
-    return replacedSymbolSpans_;
+const std::vector<RichEditorAbstractSpanResult> &
+RichEditorChangeValue::GetRichEditorReplacedSymbolSpans() const {
+  return replacedSymbolSpans_;
 }
 
-void RichEditorChangeValue::SetRangeBefore(const TextRange& rangeBefore)
-{
-    rangeBefore_ = rangeBefore;
+void RichEditorChangeValue::SetRangeBefore(const TextRange &rangeBefore) {
+  rangeBefore_ = rangeBefore;
 }
 
-TextRange RichEditorChangeValue::GetRangeBefore() const
-{
-    return rangeBefore_;
-}
+TextRange RichEditorChangeValue::GetRangeBefore() const { return rangeBefore_; }
 
-void RichEditorChangeValue::SetRangeAfter(const TextRange& rangeAfter)
-{
-    rangeAfter_ = rangeAfter;
+void RichEditorChangeValue::SetRangeAfter(const TextRange &rangeAfter) {
+  rangeAfter_ = rangeAfter;
 }
 
-TextRange RichEditorChangeValue::GetRangeAfter() const
-{
-    return rangeAfter_;
-}
+TextRange RichEditorChangeValue::GetRangeAfter() const { return rangeAfter_; }
 
-void StyledStringChangeValue::SetRangeBefore(const TextRange& range)
-{
-    rangeBefore_ = range;
+void StyledStringChangeValue::SetRangeBefore(const TextRange &range) {
+  rangeBefore_ = range;
 }
 
-TextRange StyledStringChangeValue::GetRangeBefore() const
-{
-    return rangeBefore_;
+TextRange StyledStringChangeValue::GetRangeBefore() const {
+  return rangeBefore_;
 }
 
-void StyledStringChangeValue::SetRangeAfter(const TextRange& range)
-{
-    rangeAfter_ = range;
+void StyledStringChangeValue::SetRangeAfter(const TextRange &range) {
+  rangeAfter_ = range;
 }
 
-TextRange StyledStringChangeValue::GetRangeAfter() const
-{
-    return rangeAfter_;
-}
+TextRange StyledStringChangeValue::GetRangeAfter() const { return rangeAfter_; }
 
-void StyledStringChangeValue::SetReplacementString(const RefPtr<SpanStringBase>& styledString)
-{
-    replacementString_ = styledString;
+void StyledStringChangeValue::SetReplacementString(
+    const RefPtr<SpanStringBase> &styledString) {
+  replacementString_ = styledString;
 }
 
-const RefPtr<SpanStringBase> StyledStringChangeValue::GetReplacementString() const
-{
-    return replacementString_;
+const RefPtr<SpanStringBase>
+StyledStringChangeValue::GetReplacementString() const {
+  return replacementString_;
 }
 
-void RichEditorEventHub::SetOnReady(std::function<void()>&& func)
-{
-    onReady_ = std::move(func);
+void RichEditorEventHub::SetOnReady(std::function<void()> &&func) {
+  onReady_ = std::move(func);
 }
 
-void RichEditorEventHub::FireOnReady()
-{
-    if (onReady_) {
-        onReady_();
-        auto host = GetFrameNode();
-        CHECK_NULL_VOID(host);
-        auto* context = host->GetContext();
-        CHECK_NULL_VOID(context);
-        context->AddAfterRenderTask([host]() { host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE); });
-    }
+void RichEditorEventHub::FireOnReady() {
+  if (onReady_) {
+    onReady_();
+    auto host = GetFrameNode();
+    CHECK_NULL_VOID(host);
+    auto *context = host->GetContext();
+    CHECK_NULL_VOID(context);
+    context->AddAfterRenderTask(
+        [host]() { host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE); });
+  }
 }
 
-void RichEditorEventHub::SetAboutToIMEInput(std::function<bool(const RichEditorInsertValue&)>&& func)
-{
-    aboutToIMEInput_ = std::move(func);
+void RichEditorEventHub::SetAboutToIMEInput(
+    std::function<bool(const RichEditorInsertValue &)> &&func) {
+  aboutToIMEInput_ = std::move(func);
 }
 
-bool RichEditorEventHub::FireAboutToIMEInput(const RichEditorInsertValue& info)
-{
-    return aboutToIMEInput_ ? aboutToIMEInput_(info) : true;
+bool RichEditorEventHub::FireAboutToIMEInput(
+    const RichEditorInsertValue &info) {
+  return aboutToIMEInput_ ? aboutToIMEInput_(info) : true;
 }
 
-void RichEditorEventHub::SetOnIMEInputComplete(std::function<void(const RichEditorAbstractSpanResult&)>&& func)
-{
-    onIMEInputComplete_ = std::move(func);
+void RichEditorEventHub::SetOnIMEInputComplete(
+    std::function<void(const RichEditorAbstractSpanResult &)> &&func) {
+  onIMEInputComplete_ = std::move(func);
 }
 
-void RichEditorEventHub::FireOnIMEInputComplete(const RichEditorAbstractSpanResult& info)
-{
-    if (onIMEInputComplete_)
-        onIMEInputComplete_(info);
+void RichEditorEventHub::FireOnIMEInputComplete(
+    const RichEditorAbstractSpanResult &info) {
+  if (onIMEInputComplete_)
+    onIMEInputComplete_(info);
 }
 
-void RichEditorEventHub::SetOnDidIMEInput(std::function<void(const TextRange&)>&& func)
-{
-    onDidIMEInput_ = std::move(func);
+void RichEditorEventHub::SetOnDidIMEInput(
+    std::function<void(const TextRange &)> &&func) {
+  onDidIMEInput_ = std::move(func);
 }
 
-void RichEditorEventHub::FireOnDidIMEInput(const TextRange& range)
-{
-    if (onDidIMEInput_)
-        onDidIMEInput_(range);
+void RichEditorEventHub::FireOnDidIMEInput(const TextRange &range) {
+  if (onDidIMEInput_)
+    onDidIMEInput_(range);
 }
 
-void RichEditorEventHub::SetAboutToDelete(std::function<bool(const RichEditorDeleteValue&)>&& func)
-{
-    aboutToDelete_ = std::move(func);
+void RichEditorEventHub::SetAboutToDelete(
+    std::function<bool(const RichEditorDeleteValue &)> &&func) {
+  aboutToDelete_ = std::move(func);
 }
 
-bool RichEditorEventHub::FireAboutToDelete(const RichEditorDeleteValue& info)
-{
-    return aboutToDelete_ ? aboutToDelete_(info) : true;
+bool RichEditorEventHub::FireAboutToDelete(const RichEditorDeleteValue &info) {
+  return aboutToDelete_ ? aboutToDelete_(info) : true;
 }
 
-void RichEditorEventHub::SetOnDeleteComplete(std::function<void()>&& func)
-{
-    onDeleteComplete_ = std::move(func);
+void RichEditorEventHub::SetOnDeleteComplete(std::function<void()> &&func) {
+  onDeleteComplete_ = std::move(func);
 }
-void RichEditorEventHub::FireOnDeleteComplete()
-{
-    if (onDeleteComplete_) {
-        onDeleteComplete_();
+void RichEditorEventHub::FireOnDeleteComplete() {
+  if (onDeleteComplete_) {
+    onDeleteComplete_();
 #if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
-        UiSessionManager::GetInstance().ReportComponentChangeEvent("event", "Radio.onChange");
+    UiSessionManager::GetInstance().ReportComponentChangeEvent(
+        "event", "Radio.onChange");
 #endif
-    }
+  }
 }
 
-std::string RichEditorEventHub::GetDragExtraParams(const std::string& extraInfo, const Point& point, DragEventType type)
-{
-    auto host = GetFrameNode();
-    CHECK_NULL_RETURN(host, extraInfo);
-    auto pattern = host->GetPattern<RichEditorPattern>();
-    CHECK_NULL_RETURN(host, extraInfo);
+std::string RichEditorEventHub::GetDragExtraParams(const std::string &extraInfo,
+                                                   const Point &point,
+                                                   DragEventType type) {
+  auto host = GetFrameNode();
+  CHECK_NULL_RETURN(host, extraInfo);
+  auto pattern = host->GetPattern<RichEditorPattern>();
+  CHECK_NULL_RETURN(host, extraInfo);
 
-    auto json = JsonUtil::Create(true);
-    if (type == DragEventType::DROP && timestamp_ != 0 && pattern->GetTimestamp() == timestamp_) {
-        json->Put("isInComponent", true);
-        timestamp_ = 0;
-    }
-    if (!extraInfo.empty()) {
-        json->Put("extraInfo", extraInfo.c_str());
-    }
-    return json->ToString();
+  auto json = JsonUtil::Create(true);
+  if (type == DragEventType::DROP && timestamp_ != 0 &&
+      pattern->GetTimestamp() == timestamp_) {
+    json->Put("isInComponent", true);
+    timestamp_ = 0;
+  }
+  if (!extraInfo.empty()) {
+    json->Put("extraInfo", extraInfo.c_str());
+  }
+  return json->ToString();
 }
 
-void RichEditorEventHub::SetOnEditingChange(std::function<void(const bool&)>&& func)
-{
-    onEditingChange_ = std::move(func);
-}
- 
-void RichEditorEventHub::FireOnEditingChange(bool isEditing)
-{
-    if (onEditingChange_) {
-        onEditingChange_(isEditing);
-    }
+void RichEditorEventHub::SetOnEditingChange(
+    std::function<void(const bool &)> &&func) {
+  onEditingChange_ = std::move(func);
 }
 
-void RichEditorEventHub::SetOnWillChange(std::function<bool(const RichEditorChangeValue&)>&& func)
-{
-    onWillChange_ = std::move(func);
+void RichEditorEventHub::FireOnEditingChange(bool isEditing) {
+  if (onEditingChange_) {
+    onEditingChange_(isEditing);
+  }
 }
 
-bool RichEditorEventHub::FireOnWillChange(const RichEditorChangeValue& info)
-{
-    return onWillChange_ ? onWillChange_(info) : true;
+void RichEditorEventHub::SetOnWillChange(
+    std::function<bool(const RichEditorChangeValue &)> &&func) {
+  onWillChange_ = std::move(func);
 }
 
-bool RichEditorEventHub::HasOnWillChange() const
-{
-    return static_cast<bool>(onWillChange_);
+bool RichEditorEventHub::FireOnWillChange(const RichEditorChangeValue &info) {
+  return onWillChange_ ? onWillChange_(info) : true;
 }
 
-void RichEditorEventHub::SetOnDidChange(std::function<void(const RichEditorChangeValue&)>&& func)
-{
-    onDidChange_ = std::move(func);
+bool RichEditorEventHub::HasOnWillChange() const {
+  return static_cast<bool>(onWillChange_);
 }
 
-void RichEditorEventHub::FireOnDidChange(const RichEditorChangeValue& changeValue)
-{
-    if (onDidChange_) {
-        onDidChange_(changeValue);
-    }
+void RichEditorEventHub::SetOnDidChange(
+    std::function<void(const RichEditorChangeValue &)> &&func) {
+  onDidChange_ = std::move(func);
 }
 
-bool RichEditorEventHub::HasOnDidChange() const
-{
-    auto host = GetFrameNode();
-    CHECK_NULL_RETURN(host, false);
-    auto pattern = host->GetPattern<RichEditorPattern>();
-    CHECK_NULL_RETURN(pattern, false);
-    pattern->SetContentChange(true);
-    return static_cast<bool>(onDidChange_);
+void RichEditorEventHub::FireOnDidChange(
+    const RichEditorChangeValue &changeValue) {
+  if (onDidChange_) {
+    onDidChange_(changeValue);
+  }
 }
 
-void RichEditorEventHub::SetOnCut(std::function<void(NG::TextCommonEvent&)>&& func)
-{
-    onCut_ = std::move(func);
+bool RichEditorEventHub::HasOnDidChange() const {
+  auto host = GetFrameNode();
+  CHECK_NULL_RETURN(host, false);
+  auto pattern = host->GetPattern<RichEditorPattern>();
+  CHECK_NULL_RETURN(pattern, false);
+  pattern->SetContentChange(true);
+  return static_cast<bool>(onDidChange_);
 }
 
-void RichEditorEventHub::FireOnCut(NG::TextCommonEvent& value)
-{
-    if (onCut_) {
-        onCut_(value);
-    }
+void RichEditorEventHub::SetOnCut(
+    std::function<void(NG::TextCommonEvent &)> &&func) {
+  onCut_ = std::move(func);
 }
 
-void RichEditorEventHub::SetOnCopy(std::function<void(NG::TextCommonEvent&)>&& func)
-{
-    onCopy_ = std::move(func);
+void RichEditorEventHub::FireOnCut(NG::TextCommonEvent &value) {
+  if (onCut_) {
+    onCut_(value);
+  }
 }
 
-void RichEditorEventHub::FireOnCopy(NG::TextCommonEvent& value)
-{
-    if (onCopy_) {
-        onCopy_(value);
-    }
+void RichEditorEventHub::SetOnCopy(
+    std::function<void(NG::TextCommonEvent &)> &&func) {
+  onCopy_ = std::move(func);
 }
 
-void RichEditorEventHub::SetOnStyledStringWillChange(std::function<bool(const StyledStringChangeValue&)>&& func)
-{
-    onStyledStringWillChange_ = std::move(func);
+void RichEditorEventHub::FireOnCopy(NG::TextCommonEvent &value) {
+  if (onCopy_) {
+    onCopy_(value);
+  }
 }
 
-bool RichEditorEventHub::FireOnStyledStringWillChange(const StyledStringChangeValue& info)
-{
-    return onStyledStringWillChange_ ? onStyledStringWillChange_(info) : true;
+void RichEditorEventHub::SetOnStyledStringWillChange(
+    std::function<bool(const StyledStringChangeValue &)> &&func) {
+  onStyledStringWillChange_ = std::move(func);
 }
 
-bool RichEditorEventHub::HasOnStyledStringWillChange() const
-{
-    return static_cast<bool>(onStyledStringWillChange_);
+bool RichEditorEventHub::FireOnStyledStringWillChange(
+    const StyledStringChangeValue &info) {
+  return onStyledStringWillChange_ ? onStyledStringWillChange_(info) : true;
 }
 
-void RichEditorEventHub::SetOnStyledStringDidChange(std::function<void(const StyledStringChangeValue&)>&& func)
-{
-    onStyledStringDidChange_ = std::move(func);
+bool RichEditorEventHub::HasOnStyledStringWillChange() const {
+  return static_cast<bool>(onStyledStringWillChange_);
 }
 
-void RichEditorEventHub::FireOnStyledStringDidChange(const StyledStringChangeValue& info)
-{
-    onStyledStringDidChange_(info);
+void RichEditorEventHub::SetOnStyledStringDidChange(
+    std::function<void(const StyledStringChangeValue &)> &&func) {
+  onStyledStringDidChange_ = std::move(func);
 }
 
-bool RichEditorEventHub::HasOnStyledStringDidChange() const
-{
-    return static_cast<bool>(onStyledStringDidChange_);
+void RichEditorEventHub::FireOnStyledStringDidChange(
+    const StyledStringChangeValue &info) {
+  onStyledStringDidChange_(info);
+}
+
+bool RichEditorEventHub::HasOnStyledStringDidChange() const {
+  return static_cast<bool>(onStyledStringDidChange_);
 }
 } // namespace OHOS::Ace::NG

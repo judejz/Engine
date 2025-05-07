@@ -28,13 +28,14 @@
  */
 @interface PluginContext : NSObject
 
- /**
+/**
  * Constructor of PluginContext.
  *
  * @param bridgePluginManager bridgePluginManager of the stageViewController.
  * @since 11
  */
-- (instancetype)initPluginContext:(BridgePluginManager *)bridgePluginManager moduleName:(NSString *)moduleName;
+- (instancetype)initPluginContext:(BridgePluginManager *)bridgePluginManager
+                       moduleName:(NSString *)moduleName;
 
 /**
  * get BridgePluginManager of the stageViewController.

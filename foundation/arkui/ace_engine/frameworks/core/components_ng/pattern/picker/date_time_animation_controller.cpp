@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "core/components_ng/layout/layout_property.h"
 #include "date_time_animation_controller.h"
+#include "core/components_ng/layout/layout_property.h"
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -26,430 +26,417 @@ constexpr double OPACITY_DURATION = 150;
 constexpr double TRIANGLE_DURATION = 300;
 constexpr double MOVE_DURATION = 500;
 } // namespace
-void DateTimeAnimationController::PlayTitleInAnimation()
-{
-    auto buttonIcon = buttonIcon_.Upgrade();
-    CHECK_NULL_VOID(buttonIcon);
-    auto renderContext = buttonIcon->GetRenderContext();
-    AnimationOption animationOption;
-    animationOption.SetDuration(TRIANGLE_DURATION);
-    animationOption.SetCurve(Curves::SHARP);
+void DateTimeAnimationController::PlayTitleInAnimation() {
+  auto buttonIcon = buttonIcon_.Upgrade();
+  CHECK_NULL_VOID(buttonIcon);
+  auto renderContext = buttonIcon->GetRenderContext();
+  AnimationOption animationOption;
+  animationOption.SetDuration(TRIANGLE_DURATION);
+  animationOption.SetCurve(Curves::SHARP);
 
+  renderContext->UpdateTransformRotate(Vector5F(0, 0, 1, 0, 0));
+  AnimationUtils::Animate(animationOption, [renderContext]() {
+    CHECK_NULL_VOID(renderContext);
+    renderContext->UpdateTransformRotate(
+        Vector5F(0, 0, 1, 0 - SEMI_CIRCLE_ANGEL, 0));
+  });
+}
+
+void DateTimeAnimationController::PlayTitleOutAnimation() {
+  auto buttonIcon = buttonIcon_.Upgrade();
+  CHECK_NULL_VOID(buttonIcon);
+  auto renderContext = buttonIcon->GetRenderContext();
+  AnimationOption animationOption;
+  animationOption.SetDuration(TRIANGLE_DURATION);
+  animationOption.SetCurve(Curves::SHARP);
+
+  renderContext->UpdateTransformRotate(
+      Vector5F(0, 0, 1, 0 - SEMI_CIRCLE_ANGEL, 0));
+  AnimationUtils::Animate(animationOption, [renderContext]() {
+    CHECK_NULL_VOID(renderContext);
     renderContext->UpdateTransformRotate(Vector5F(0, 0, 1, 0, 0));
-    AnimationUtils::Animate(animationOption,
-        [renderContext]() {
-            CHECK_NULL_VOID(renderContext);
-            renderContext->UpdateTransformRotate(Vector5F(0, 0, 1, 0 - SEMI_CIRCLE_ANGEL, 0));
-        });
+  });
 }
 
-void DateTimeAnimationController::PlayTitleOutAnimation()
-{
-    auto buttonIcon = buttonIcon_.Upgrade();
-    CHECK_NULL_VOID(buttonIcon);
-    auto renderContext = buttonIcon->GetRenderContext();
-    AnimationOption animationOption;
-    animationOption.SetDuration(TRIANGLE_DURATION);
-    animationOption.SetCurve(Curves::SHARP);
+void DateTimeAnimationController::PlayMovingInAnimation() {
+  auto year = year_.Upgrade();
+  CHECK_NULL_VOID(year);
+  auto month = month_.Upgrade();
+  CHECK_NULL_VOID(month);
+  auto day = day_.Upgrade();
+  CHECK_NULL_VOID(day);
+  auto yearRenderContext = year->GetRenderContext();
+  auto monthRenderContext = month->GetRenderContext();
+  auto dayRenderContext = day->GetRenderContext();
+  AnimationOption animationOption;
+  animationOption.SetDuration(MOVE_DURATION);
+  animationOption.SetCurve(Curves::FRICTION);
 
-    renderContext->UpdateTransformRotate(Vector5F(0, 0, 1, 0 - SEMI_CIRCLE_ANGEL, 0));
-    AnimationUtils::Animate(animationOption,
-        [renderContext]() {
-            CHECK_NULL_VOID(renderContext);
-            renderContext->UpdateTransformRotate(Vector5F(0, 0, 1, 0, 0));
-        });
+  yearRenderContext->UpdateTransformTranslate({yearStart_, 0.0f, 0.0f});
+  monthRenderContext->UpdateTransformTranslate({monthStart_, 0.0f, 0.0f});
+  dayRenderContext->UpdateTransformTranslate({dayStart_, 0.0f, 0.0f});
+  AnimationUtils::Animate(animationOption, [yearRenderContext,
+                                            monthRenderContext,
+                                            dayRenderContext,
+                                            weak = AceType::WeakClaim(this)]() {
+    auto ref = weak.Upgrade();
+    CHECK_NULL_VOID(ref);
+    CHECK_NULL_VOID(yearRenderContext);
+    CHECK_NULL_VOID(monthRenderContext);
+    CHECK_NULL_VOID(dayRenderContext);
+    yearRenderContext->UpdateTransformTranslate({ref->yearEnd_, 0.0f, 0.0f});
+    monthRenderContext->UpdateTransformTranslate({ref->monthEnd_, 0.0f, 0.0f});
+    dayRenderContext->UpdateTransformTranslate({ref->dayEnd_, 0.0f, 0.0f});
+  });
 }
 
-void DateTimeAnimationController::PlayMovingInAnimation()
-{
-    auto year = year_.Upgrade();
-    CHECK_NULL_VOID(year);
-    auto month = month_.Upgrade();
-    CHECK_NULL_VOID(month);
-    auto day = day_.Upgrade();
-    CHECK_NULL_VOID(day);
-    auto yearRenderContext = year->GetRenderContext();
-    auto monthRenderContext = month->GetRenderContext();
-    auto dayRenderContext = day->GetRenderContext();
-    AnimationOption animationOption;
-    animationOption.SetDuration(MOVE_DURATION);
-    animationOption.SetCurve(Curves::FRICTION);
+void DateTimeAnimationController::PlayMovingOutAnimation() {
+  auto year = year_.Upgrade();
+  CHECK_NULL_VOID(year);
+  auto month = month_.Upgrade();
+  CHECK_NULL_VOID(month);
+  auto day = day_.Upgrade();
+  CHECK_NULL_VOID(day);
+  auto yearRenderContext = year->GetRenderContext();
+  auto monthRenderContext = month->GetRenderContext();
+  auto dayRenderContext = day->GetRenderContext();
+  AnimationOption animationOption;
+  animationOption.SetDuration(MOVE_DURATION);
+  animationOption.SetCurve(Curves::FRICTION);
 
-    yearRenderContext->UpdateTransformTranslate({ yearStart_, 0.0f, 0.0f });
-    monthRenderContext->UpdateTransformTranslate({ monthStart_, 0.0f, 0.0f });
-    dayRenderContext->UpdateTransformTranslate({ dayStart_, 0.0f, 0.0f });
-    AnimationUtils::Animate(animationOption,
-        [yearRenderContext, monthRenderContext, dayRenderContext, weak = AceType::WeakClaim(this)]() {
-            auto ref = weak.Upgrade();
-            CHECK_NULL_VOID(ref);
-            CHECK_NULL_VOID(yearRenderContext);
-            CHECK_NULL_VOID(monthRenderContext);
-            CHECK_NULL_VOID(dayRenderContext);
-            yearRenderContext->UpdateTransformTranslate({ ref->yearEnd_, 0.0f, 0.0f });
-            monthRenderContext->UpdateTransformTranslate({ ref->monthEnd_, 0.0f, 0.0f });
-            dayRenderContext->UpdateTransformTranslate({ ref->dayEnd_, 0.0f, 0.0f });
-        });
+  yearRenderContext->UpdateTransformTranslate({yearEnd_, 0.0f, 0.0f});
+  monthRenderContext->UpdateTransformTranslate({monthEnd_, 0.0f, 0.0f});
+  dayRenderContext->UpdateTransformTranslate({dayEnd_, 0.0f, 0.0f});
+  AnimationUtils::Animate(animationOption, [yearRenderContext,
+                                            monthRenderContext,
+                                            dayRenderContext,
+                                            weak = AceType::WeakClaim(this)]() {
+    auto ref = weak.Upgrade();
+    CHECK_NULL_VOID(ref);
+    CHECK_NULL_VOID(yearRenderContext);
+    CHECK_NULL_VOID(monthRenderContext);
+    CHECK_NULL_VOID(dayRenderContext);
+    yearRenderContext->UpdateTransformTranslate({ref->yearStart_, 0.0f, 0.0f});
+    monthRenderContext->UpdateTransformTranslate(
+        {ref->monthStart_, 0.0f, 0.0f});
+    dayRenderContext->UpdateTransformTranslate({ref->dayStart_, 0.0f, 0.0f});
+  });
 }
 
-void DateTimeAnimationController::PlayMovingOutAnimation()
-{
-    auto year = year_.Upgrade();
-    CHECK_NULL_VOID(year);
-    auto month = month_.Upgrade();
-    CHECK_NULL_VOID(month);
-    auto day = day_.Upgrade();
-    CHECK_NULL_VOID(day);
-    auto yearRenderContext = year->GetRenderContext();
-    auto monthRenderContext = month->GetRenderContext();
-    auto dayRenderContext = day->GetRenderContext();
-    AnimationOption animationOption;
-    animationOption.SetDuration(MOVE_DURATION);
-    animationOption.SetCurve(Curves::FRICTION);
-
-    yearRenderContext->UpdateTransformTranslate({ yearEnd_, 0.0f, 0.0f });
-    monthRenderContext->UpdateTransformTranslate({ monthEnd_, 0.0f, 0.0f });
-    dayRenderContext->UpdateTransformTranslate({ dayEnd_, 0.0f, 0.0f });
-    AnimationUtils::Animate(animationOption,
-        [yearRenderContext, monthRenderContext, dayRenderContext, weak = AceType::WeakClaim(this)]() {
-            auto ref = weak.Upgrade();
-            CHECK_NULL_VOID(ref);
-            CHECK_NULL_VOID(yearRenderContext);
-            CHECK_NULL_VOID(monthRenderContext);
-            CHECK_NULL_VOID(dayRenderContext);
-            yearRenderContext->UpdateTransformTranslate({ ref->yearStart_, 0.0f, 0.0f });
-            monthRenderContext->UpdateTransformTranslate({ ref->monthStart_, 0.0f, 0.0f });
-            dayRenderContext->UpdateTransformTranslate({ ref->dayStart_, 0.0f, 0.0f });
-        });
-}
-
-void DateTimeAnimationController::PlayOldColumnOpacityInAnimation()
-{
-    auto monthDays = monthDays_.Upgrade();
-    CHECK_NULL_VOID(monthDays);
-    auto timePicker = timePicker_.Upgrade();
-    CHECK_NULL_VOID(timePicker);
-    auto monthDaysRender = monthDays->GetRenderContext();
-    auto timePickerRender = timePicker->GetRenderContext();
-    CHECK_NULL_VOID(monthDaysRender);
-    CHECK_NULL_VOID(timePickerRender);
-    auto datePicker = datePicker_.Upgrade();
-    if (datePicker) {
-        auto layoutProperty = datePicker->GetLayoutProperty<LayoutProperty>();
-        if (layoutProperty) {
-            layoutProperty->UpdateVisibility(VisibleType::VISIBLE);
-        }
+void DateTimeAnimationController::PlayOldColumnOpacityInAnimation() {
+  auto monthDays = monthDays_.Upgrade();
+  CHECK_NULL_VOID(monthDays);
+  auto timePicker = timePicker_.Upgrade();
+  CHECK_NULL_VOID(timePicker);
+  auto monthDaysRender = monthDays->GetRenderContext();
+  auto timePickerRender = timePicker->GetRenderContext();
+  CHECK_NULL_VOID(monthDaysRender);
+  CHECK_NULL_VOID(timePickerRender);
+  auto datePicker = datePicker_.Upgrade();
+  if (datePicker) {
+    auto layoutProperty = datePicker->GetLayoutProperty<LayoutProperty>();
+    if (layoutProperty) {
+      layoutProperty->UpdateVisibility(VisibleType::VISIBLE);
     }
-    AnimationOption animationOption;
-    animationOption.SetDuration(OPACITY_DURATION);
-    animationOption.SetCurve(Curves::LINEAR);
-    animationOption.SetOnFinishEvent([weak = AceType::WeakClaim(this)] {
-        auto ref = weak.Upgrade();
-        CHECK_NULL_VOID(ref);
-        if (ref->isOutAnimationPlaying_) {
-            ref->isInAnimationPlaying_ = false;
-            return;
-        }
-        auto monthDaysNode = ref->monthDays_.Upgrade();
-        CHECK_NULL_VOID(monthDaysNode);
-        auto layoutProperty = monthDaysNode->GetLayoutProperty<LayoutProperty>();
-        CHECK_NULL_VOID(layoutProperty);
-        layoutProperty->UpdateVisibility(VisibleType::GONE);
+  }
+  AnimationOption animationOption;
+  animationOption.SetDuration(OPACITY_DURATION);
+  animationOption.SetCurve(Curves::LINEAR);
+  animationOption.SetOnFinishEvent([weak = AceType::WeakClaim(this)] {
+    auto ref = weak.Upgrade();
+    CHECK_NULL_VOID(ref);
+    if (ref->isOutAnimationPlaying_) {
+      ref->isInAnimationPlaying_ = false;
+      return;
+    }
+    auto monthDaysNode = ref->monthDays_.Upgrade();
+    CHECK_NULL_VOID(monthDaysNode);
+    auto layoutProperty = monthDaysNode->GetLayoutProperty<LayoutProperty>();
+    CHECK_NULL_VOID(layoutProperty);
+    layoutProperty->UpdateVisibility(VisibleType::GONE);
 
-        auto timePickerNode = ref->timePicker_.Upgrade();
-        CHECK_NULL_VOID(timePickerNode);
-        layoutProperty = timePickerNode->GetLayoutProperty<LayoutProperty>();
-        CHECK_NULL_VOID(layoutProperty);
-        layoutProperty->UpdateVisibility(VisibleType::GONE);
-        ref->isInAnimationPlaying_ = false;
-    });
-    monthDaysRender->UpdateOpacity(1);
-    timePickerRender->UpdateOpacity(1);
-    oldColumnOpacityInAnimation_ = AnimationUtils::StartAnimation(animationOption,
-        [monthDaysRender, timePickerRender]() {
-            CHECK_NULL_VOID(monthDaysRender);
-            CHECK_NULL_VOID(timePickerRender);
-            monthDaysRender->UpdateOpacity(0);
-            timePickerRender->UpdateOpacity(0);
-        }, animationOption.GetOnFinishEvent());
+    auto timePickerNode = ref->timePicker_.Upgrade();
+    CHECK_NULL_VOID(timePickerNode);
+    layoutProperty = timePickerNode->GetLayoutProperty<LayoutProperty>();
+    CHECK_NULL_VOID(layoutProperty);
+    layoutProperty->UpdateVisibility(VisibleType::GONE);
+    ref->isInAnimationPlaying_ = false;
+  });
+  monthDaysRender->UpdateOpacity(1);
+  timePickerRender->UpdateOpacity(1);
+  oldColumnOpacityInAnimation_ = AnimationUtils::StartAnimation(
+      animationOption,
+      [monthDaysRender, timePickerRender]() {
+        CHECK_NULL_VOID(monthDaysRender);
+        CHECK_NULL_VOID(timePickerRender);
+        monthDaysRender->UpdateOpacity(0);
+        timePickerRender->UpdateOpacity(0);
+      },
+      animationOption.GetOnFinishEvent());
 }
 
-void DateTimeAnimationController::PlayNewColumnOpacityInAnimation()
-{
-    auto month = month_.Upgrade();
-    CHECK_NULL_VOID(month);
-    auto day = day_.Upgrade();
-    CHECK_NULL_VOID(day);
-    auto monthRender = month->GetRenderContext();
-    auto dayRender = day->GetRenderContext();
+void DateTimeAnimationController::PlayNewColumnOpacityInAnimation() {
+  auto month = month_.Upgrade();
+  CHECK_NULL_VOID(month);
+  auto day = day_.Upgrade();
+  CHECK_NULL_VOID(day);
+  auto monthRender = month->GetRenderContext();
+  auto dayRender = day->GetRenderContext();
+  CHECK_NULL_VOID(monthRender);
+  CHECK_NULL_VOID(dayRender);
+
+  AnimationOption animationOption;
+  animationOption.SetDuration(OPACITY_DURATION);
+  animationOption.SetCurve(Curves::LINEAR);
+
+  monthRender->UpdateOpacity(0);
+  dayRender->UpdateOpacity(0);
+  AnimationUtils::Animate(animationOption, [monthRender, dayRender]() {
     CHECK_NULL_VOID(monthRender);
     CHECK_NULL_VOID(dayRender);
-
-    AnimationOption animationOption;
-    animationOption.SetDuration(OPACITY_DURATION);
-    animationOption.SetCurve(Curves::LINEAR);
-
-    monthRender->UpdateOpacity(0);
-    dayRender->UpdateOpacity(0);
-    AnimationUtils::Animate(animationOption,
-        [monthRender, dayRender]() {
-            CHECK_NULL_VOID(monthRender);
-            CHECK_NULL_VOID(dayRender);
-            monthRender->UpdateOpacity(1);
-            dayRender->UpdateOpacity(1);
-        });
-}
-
-void DateTimeAnimationController::PlayYearColumnOpacityInAnimation()
-{
-    auto year = year_.Upgrade();
-    CHECK_NULL_VOID(year);
-    auto yearRender = year->GetRenderContext();
-    CHECK_NULL_VOID(yearRender);
-
-    AnimationOption animationOption;
-    animationOption.SetDelay(OPACITY_DELAY);
-    animationOption.SetDuration(OPACITY_DURATION);
-    animationOption.SetCurve(Curves::LINEAR);
-
-    yearRender->OpacityAnimation(animationOption, 0.0f, 1.0f);
-}
-
-void DateTimeAnimationController::PlayButtonOpacityInAnimation()
-{
-    auto buttonRow = buttonRow_.Upgrade();
-    CHECK_NULL_VOID(buttonRow);
-    auto buttonRender = buttonRow->GetRenderContext();
-    CHECK_NULL_VOID(buttonRender);
-
-    AnimationOption animationOption;
-    animationOption.SetDelay(OPACITY_DELAY);
-    animationOption.SetDuration(OPACITY_DURATION);
-    animationOption.SetCurve(Curves::LINEAR);
-    animationOption.SetOnFinishEvent([weak = AceType::WeakClaim(this)] {
-        auto ref = weak.Upgrade();
-        CHECK_NULL_VOID(ref);
-        auto buttonNode = ref->buttonRow_.Upgrade();
-        CHECK_NULL_VOID(buttonNode);
-        auto layoutProperty = buttonNode->GetLayoutProperty<LayoutProperty>();
-        CHECK_NULL_VOID(layoutProperty);
-        if (!ref->isDatePickerButtonHade_) {
-            layoutProperty->UpdateVisibility(VisibleType::INVISIBLE);
-        }
-        auto focusHub = buttonNode->GetFocusHub();
-        CHECK_NULL_VOID(focusHub);
-        focusHub->SetShow(false);
-    });
-    if (!isDatePickerButtonHade_) {
-        buttonRender->OpacityAnimation(animationOption, 1.0f, 0.0f);
-    }
-}
-
-void DateTimeAnimationController::PlayOldColumnOpacityOutAnimation()
-{
-    auto monthDays = monthDays_.Upgrade();
-    CHECK_NULL_VOID(monthDays);
-    auto monthDaysRender = monthDays->GetRenderContext();
-    auto timePicker = timePicker_.Upgrade();
-    CHECK_NULL_VOID(timePicker);
-    auto timePickerRender = timePicker->GetRenderContext();
-
-    auto layoutProperty = monthDays->GetLayoutProperty<LayoutProperty>();
-    CHECK_NULL_VOID(layoutProperty);
-    layoutProperty->UpdateVisibility(VisibleType::VISIBLE);
-    layoutProperty = timePicker->GetLayoutProperty<LayoutProperty>();
-    CHECK_NULL_VOID(layoutProperty);
-    layoutProperty->UpdateVisibility(VisibleType::VISIBLE);
-
-    AnimationOption animationOption;
-    animationOption.SetDelay(COLUMN_OPACITY_DELAY);
-    animationOption.SetDuration(OPACITY_DURATION);
-    animationOption.SetCurve(Curves::LINEAR);
-    animationOption.SetOnFinishEvent([weak = AceType::WeakClaim(this)] {
-        auto ref = weak.Upgrade();
-        CHECK_NULL_VOID(ref);
-        if (ref->isInAnimationPlaying_) {
-            ref->isOutAnimationPlaying_ = false;
-            return;
-        }
-        auto datePickerNode = ref->datePicker_.Upgrade();
-        CHECK_NULL_VOID(datePickerNode);
-        auto layoutProperty = datePickerNode->GetLayoutProperty<LayoutProperty>();
-        CHECK_NULL_VOID(layoutProperty);
-        layoutProperty->UpdateVisibility(VisibleType::GONE);
-        ref->isOutAnimationPlaying_ = false;
-    });
-
-    monthDaysRender->UpdateOpacity(0);
-    timePickerRender->UpdateOpacity(0);
-    oldColumnOpacityOutAnimation_ = AnimationUtils::StartAnimation(animationOption,
-        [monthDaysRender, timePickerRender]() {
-            CHECK_NULL_VOID(monthDaysRender);
-            CHECK_NULL_VOID(timePickerRender);
-            monthDaysRender->UpdateOpacity(1);
-            timePickerRender->UpdateOpacity(1);
-        }, animationOption.GetOnFinishEvent());
-}
-
-void DateTimeAnimationController::PlayNewColumnOpacityOutAnimation()
-{
-    auto month = month_.Upgrade();
-    CHECK_NULL_VOID(month);
-    auto day = day_.Upgrade();
-    CHECK_NULL_VOID(day);
-    auto monthRender = month->GetRenderContext();
-    auto dayRender = day->GetRenderContext();
-    CHECK_NULL_VOID(monthRender);
-    CHECK_NULL_VOID(dayRender);
-
-    AnimationOption animationOption;
-    animationOption.SetDelay(OPACITY_DELAY);
-    animationOption.SetDuration(OPACITY_DURATION);
-    animationOption.SetCurve(Curves::LINEAR);
-
     monthRender->UpdateOpacity(1);
     dayRender->UpdateOpacity(1);
-    AnimationUtils::Animate(animationOption,
-        [monthRender, dayRender]() {
-            CHECK_NULL_VOID(monthRender);
-            CHECK_NULL_VOID(dayRender);
-            monthRender->UpdateOpacity(0);
-            dayRender->UpdateOpacity(0);
-        });
+  });
 }
 
-void DateTimeAnimationController::PlayYearColumnOpacityOutAnimation()
-{
-    auto year = year_.Upgrade();
-    CHECK_NULL_VOID(year);
-    auto yearRender = year->GetRenderContext();
-    CHECK_NULL_VOID(yearRender);
+void DateTimeAnimationController::PlayYearColumnOpacityInAnimation() {
+  auto year = year_.Upgrade();
+  CHECK_NULL_VOID(year);
+  auto yearRender = year->GetRenderContext();
+  CHECK_NULL_VOID(yearRender);
 
-    AnimationOption animationOption;
-    animationOption.SetDuration(OPACITY_DURATION);
-    animationOption.SetCurve(Curves::LINEAR);
+  AnimationOption animationOption;
+  animationOption.SetDelay(OPACITY_DELAY);
+  animationOption.SetDuration(OPACITY_DURATION);
+  animationOption.SetCurve(Curves::LINEAR);
 
-    yearRender->OpacityAnimation(animationOption, 1.0f, 0.0f);
+  yearRender->OpacityAnimation(animationOption, 0.0f, 1.0f);
 }
 
-void DateTimeAnimationController::PlayButtonOpacityOutAnimation()
-{
-    auto buttonRow = buttonRow_.Upgrade();
-    CHECK_NULL_VOID(buttonRow);
-    auto buttonRender = buttonRow->GetRenderContext();
-    CHECK_NULL_VOID(buttonRender);
+void DateTimeAnimationController::PlayButtonOpacityInAnimation() {
+  auto buttonRow = buttonRow_.Upgrade();
+  CHECK_NULL_VOID(buttonRow);
+  auto buttonRender = buttonRow->GetRenderContext();
+  CHECK_NULL_VOID(buttonRender);
 
-    AnimationOption animationOption;
-    animationOption.SetDelay(OPACITY_DELAY);
-    animationOption.SetDuration(OPACITY_DURATION);
-    animationOption.SetCurve(Curves::LINEAR);
-    animationOption.SetOnFinishEvent([weak = AceType::WeakClaim(this)] {
-        auto ref = weak.Upgrade();
-        CHECK_NULL_VOID(ref);
-        auto buttonNode = ref->buttonRow_.Upgrade();
-        CHECK_NULL_VOID(buttonNode);
-        auto layoutProperty = buttonNode->GetLayoutProperty<LayoutProperty>();
-        CHECK_NULL_VOID(layoutProperty);
-        layoutProperty->UpdateVisibility(VisibleType::VISIBLE);
-        auto focusHub = buttonNode->GetFocusHub();
-        CHECK_NULL_VOID(focusHub);
-        focusHub->SetShow(true);
-    });
-    buttonRender->OpacityAnimation(animationOption, 0.0f, 1.0f);
-}
-
-void DateTimeAnimationController::StopOldColumnOpacityInAnimation()
-{
-    if (oldColumnOpacityInAnimation_) {
-        AnimationUtils::StopAnimation(oldColumnOpacityInAnimation_);
+  AnimationOption animationOption;
+  animationOption.SetDelay(OPACITY_DELAY);
+  animationOption.SetDuration(OPACITY_DURATION);
+  animationOption.SetCurve(Curves::LINEAR);
+  animationOption.SetOnFinishEvent([weak = AceType::WeakClaim(this)] {
+    auto ref = weak.Upgrade();
+    CHECK_NULL_VOID(ref);
+    auto buttonNode = ref->buttonRow_.Upgrade();
+    CHECK_NULL_VOID(buttonNode);
+    auto layoutProperty = buttonNode->GetLayoutProperty<LayoutProperty>();
+    CHECK_NULL_VOID(layoutProperty);
+    if (!ref->isDatePickerButtonHade_) {
+      layoutProperty->UpdateVisibility(VisibleType::INVISIBLE);
     }
+    auto focusHub = buttonNode->GetFocusHub();
+    CHECK_NULL_VOID(focusHub);
+    focusHub->SetShow(false);
+  });
+  if (!isDatePickerButtonHade_) {
+    buttonRender->OpacityAnimation(animationOption, 1.0f, 0.0f);
+  }
 }
 
-void DateTimeAnimationController::StopOldColumnOpacityOutAnimation()
-{
-    if (oldColumnOpacityOutAnimation_) {
-        AnimationUtils::StopAnimation(oldColumnOpacityOutAnimation_);
+void DateTimeAnimationController::PlayOldColumnOpacityOutAnimation() {
+  auto monthDays = monthDays_.Upgrade();
+  CHECK_NULL_VOID(monthDays);
+  auto monthDaysRender = monthDays->GetRenderContext();
+  auto timePicker = timePicker_.Upgrade();
+  CHECK_NULL_VOID(timePicker);
+  auto timePickerRender = timePicker->GetRenderContext();
+
+  auto layoutProperty = monthDays->GetLayoutProperty<LayoutProperty>();
+  CHECK_NULL_VOID(layoutProperty);
+  layoutProperty->UpdateVisibility(VisibleType::VISIBLE);
+  layoutProperty = timePicker->GetLayoutProperty<LayoutProperty>();
+  CHECK_NULL_VOID(layoutProperty);
+  layoutProperty->UpdateVisibility(VisibleType::VISIBLE);
+
+  AnimationOption animationOption;
+  animationOption.SetDelay(COLUMN_OPACITY_DELAY);
+  animationOption.SetDuration(OPACITY_DURATION);
+  animationOption.SetCurve(Curves::LINEAR);
+  animationOption.SetOnFinishEvent([weak = AceType::WeakClaim(this)] {
+    auto ref = weak.Upgrade();
+    CHECK_NULL_VOID(ref);
+    if (ref->isInAnimationPlaying_) {
+      ref->isOutAnimationPlaying_ = false;
+      return;
     }
+    auto datePickerNode = ref->datePicker_.Upgrade();
+    CHECK_NULL_VOID(datePickerNode);
+    auto layoutProperty = datePickerNode->GetLayoutProperty<LayoutProperty>();
+    CHECK_NULL_VOID(layoutProperty);
+    layoutProperty->UpdateVisibility(VisibleType::GONE);
+    ref->isOutAnimationPlaying_ = false;
+  });
+
+  monthDaysRender->UpdateOpacity(0);
+  timePickerRender->UpdateOpacity(0);
+  oldColumnOpacityOutAnimation_ = AnimationUtils::StartAnimation(
+      animationOption,
+      [monthDaysRender, timePickerRender]() {
+        CHECK_NULL_VOID(monthDaysRender);
+        CHECK_NULL_VOID(timePickerRender);
+        monthDaysRender->UpdateOpacity(1);
+        timePickerRender->UpdateOpacity(1);
+      },
+      animationOption.GetOnFinishEvent());
 }
 
-void DateTimeAnimationController::PlayInAnimation()
-{
-    isInAnimationPlaying_ = true;
-    PlayTitleInAnimation();
-    PlayMovingInAnimation();
+void DateTimeAnimationController::PlayNewColumnOpacityOutAnimation() {
+  auto month = month_.Upgrade();
+  CHECK_NULL_VOID(month);
+  auto day = day_.Upgrade();
+  CHECK_NULL_VOID(day);
+  auto monthRender = month->GetRenderContext();
+  auto dayRender = day->GetRenderContext();
+  CHECK_NULL_VOID(monthRender);
+  CHECK_NULL_VOID(dayRender);
 
-    StopOldColumnOpacityOutAnimation();
-    PlayOldColumnOpacityInAnimation();
-    PlayNewColumnOpacityInAnimation();
-    PlayYearColumnOpacityInAnimation();
-    PlayButtonOpacityInAnimation();
+  AnimationOption animationOption;
+  animationOption.SetDelay(OPACITY_DELAY);
+  animationOption.SetDuration(OPACITY_DURATION);
+  animationOption.SetCurve(Curves::LINEAR);
+
+  monthRender->UpdateOpacity(1);
+  dayRender->UpdateOpacity(1);
+  AnimationUtils::Animate(animationOption, [monthRender, dayRender]() {
+    CHECK_NULL_VOID(monthRender);
+    CHECK_NULL_VOID(dayRender);
+    monthRender->UpdateOpacity(0);
+    dayRender->UpdateOpacity(0);
+  });
 }
 
-void DateTimeAnimationController::PlayOutAnimation()
-{
-    isOutAnimationPlaying_ = true;
-    PlayTitleOutAnimation();
-    PlayMovingOutAnimation();
+void DateTimeAnimationController::PlayYearColumnOpacityOutAnimation() {
+  auto year = year_.Upgrade();
+  CHECK_NULL_VOID(year);
+  auto yearRender = year->GetRenderContext();
+  CHECK_NULL_VOID(yearRender);
 
-    StopOldColumnOpacityInAnimation();
-    PlayOldColumnOpacityOutAnimation();
-    PlayNewColumnOpacityOutAnimation();
-    PlayYearColumnOpacityOutAnimation();
-    PlayButtonOpacityOutAnimation();
+  AnimationOption animationOption;
+  animationOption.SetDuration(OPACITY_DURATION);
+  animationOption.SetCurve(Curves::LINEAR);
+
+  yearRender->OpacityAnimation(animationOption, 1.0f, 0.0f);
 }
 
+void DateTimeAnimationController::PlayButtonOpacityOutAnimation() {
+  auto buttonRow = buttonRow_.Upgrade();
+  CHECK_NULL_VOID(buttonRow);
+  auto buttonRender = buttonRow->GetRenderContext();
+  CHECK_NULL_VOID(buttonRender);
 
-void DateTimeAnimationController::InitMoveRange()
-{
-    yearEnd_ = 0.0;
-    monthEnd_ = 0.0;
-    dayEnd_ = 0.0;
-
-    auto year = year_.Upgrade();
-    CHECK_NULL_VOID(year);
-    auto yearGeometry = year->GetGeometryNode();
-    CHECK_NULL_VOID(yearGeometry);
-    auto month = month_.Upgrade();
-    CHECK_NULL_VOID(month);
-    auto monthGeometry = month->GetGeometryNode();
-    CHECK_NULL_VOID(monthGeometry);
-    yearStart_ = 0;
-    monthStart_ = 0 - yearGeometry->GetFrameSize().Width();
-    dayStart_ = monthStart_ - monthGeometry->GetFrameSize().Width();
+  AnimationOption animationOption;
+  animationOption.SetDelay(OPACITY_DELAY);
+  animationOption.SetDuration(OPACITY_DURATION);
+  animationOption.SetCurve(Curves::LINEAR);
+  animationOption.SetOnFinishEvent([weak = AceType::WeakClaim(this)] {
+    auto ref = weak.Upgrade();
+    CHECK_NULL_VOID(ref);
+    auto buttonNode = ref->buttonRow_.Upgrade();
+    CHECK_NULL_VOID(buttonNode);
+    auto layoutProperty = buttonNode->GetLayoutProperty<LayoutProperty>();
+    CHECK_NULL_VOID(layoutProperty);
+    layoutProperty->UpdateVisibility(VisibleType::VISIBLE);
+    auto focusHub = buttonNode->GetFocusHub();
+    CHECK_NULL_VOID(focusHub);
+    focusHub->SetShow(true);
+  });
+  buttonRender->OpacityAnimation(animationOption, 0.0f, 1.0f);
 }
 
-
-void DateTimeAnimationController::SetDatePicker(const RefPtr<FrameNode>& value)
-{
-    datePicker_ = value;
-    auto children = value->GetChildren();
-    if (children.size() != CHILD_SIZE) {
-        return;
-    }
-    auto iter = children.begin();
-    auto year = (*iter);
-    CHECK_NULL_VOID(year);
-    iter++;
-    auto month = *iter;
-    CHECK_NULL_VOID(month);
-    iter++;
-    auto day = *iter;
-    CHECK_NULL_VOID(day);
-    year_ = DynamicCast<FrameNode>(year);
-    month_ = DynamicCast<FrameNode>(month);
-    day_ = DynamicCast<FrameNode>(day);
+void DateTimeAnimationController::StopOldColumnOpacityInAnimation() {
+  if (oldColumnOpacityInAnimation_) {
+    AnimationUtils::StopAnimation(oldColumnOpacityInAnimation_);
+  }
 }
 
-void DateTimeAnimationController::Play(bool isIn)
-{
-    if (!created_) {
-        InitMoveRange();
-        created_ = true;
-    }
-
-    if (isIn) {
-        PlayInAnimation();
-    } else {
-        PlayOutAnimation();
-    }
+void DateTimeAnimationController::StopOldColumnOpacityOutAnimation() {
+  if (oldColumnOpacityOutAnimation_) {
+    AnimationUtils::StopAnimation(oldColumnOpacityOutAnimation_);
+  }
 }
-} // namespace OHOS::Ace
+
+void DateTimeAnimationController::PlayInAnimation() {
+  isInAnimationPlaying_ = true;
+  PlayTitleInAnimation();
+  PlayMovingInAnimation();
+
+  StopOldColumnOpacityOutAnimation();
+  PlayOldColumnOpacityInAnimation();
+  PlayNewColumnOpacityInAnimation();
+  PlayYearColumnOpacityInAnimation();
+  PlayButtonOpacityInAnimation();
+}
+
+void DateTimeAnimationController::PlayOutAnimation() {
+  isOutAnimationPlaying_ = true;
+  PlayTitleOutAnimation();
+  PlayMovingOutAnimation();
+
+  StopOldColumnOpacityInAnimation();
+  PlayOldColumnOpacityOutAnimation();
+  PlayNewColumnOpacityOutAnimation();
+  PlayYearColumnOpacityOutAnimation();
+  PlayButtonOpacityOutAnimation();
+}
+
+void DateTimeAnimationController::InitMoveRange() {
+  yearEnd_ = 0.0;
+  monthEnd_ = 0.0;
+  dayEnd_ = 0.0;
+
+  auto year = year_.Upgrade();
+  CHECK_NULL_VOID(year);
+  auto yearGeometry = year->GetGeometryNode();
+  CHECK_NULL_VOID(yearGeometry);
+  auto month = month_.Upgrade();
+  CHECK_NULL_VOID(month);
+  auto monthGeometry = month->GetGeometryNode();
+  CHECK_NULL_VOID(monthGeometry);
+  yearStart_ = 0;
+  monthStart_ = 0 - yearGeometry->GetFrameSize().Width();
+  dayStart_ = monthStart_ - monthGeometry->GetFrameSize().Width();
+}
+
+void DateTimeAnimationController::SetDatePicker(
+    const RefPtr<FrameNode> &value) {
+  datePicker_ = value;
+  auto children = value->GetChildren();
+  if (children.size() != CHILD_SIZE) {
+    return;
+  }
+  auto iter = children.begin();
+  auto year = (*iter);
+  CHECK_NULL_VOID(year);
+  iter++;
+  auto month = *iter;
+  CHECK_NULL_VOID(month);
+  iter++;
+  auto day = *iter;
+  CHECK_NULL_VOID(day);
+  year_ = DynamicCast<FrameNode>(year);
+  month_ = DynamicCast<FrameNode>(month);
+  day_ = DynamicCast<FrameNode>(day);
+}
+
+void DateTimeAnimationController::Play(bool isIn) {
+  if (!created_) {
+    InitMoveRange();
+    created_ = true;
+  }
+
+  if (isIn) {
+    PlayInAnimation();
+  } else {
+    PlayOutAnimation();
+  }
+}
+} // namespace OHOS::Ace::NG

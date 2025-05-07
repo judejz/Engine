@@ -22,41 +22,35 @@
 namespace OHOS::Ace {
 
 enum class MethodTag {
-    COMMON_METHOD = 0,
-    SPECIALIZED_METHOD,
-    UNKNOWN,
-    DEFAULT,
+  COMMON_METHOD = 0,
+  SPECIALIZED_METHOD,
+  UNKNOWN,
+  DEFAULT,
 };
 
 struct Method {
-    bool IsValid() const
-    {
-        return tag != MethodTag::UNKNOWN;
-    }
+  bool IsValid() const { return tag != MethodTag::UNKNOWN; }
 
-    bool IsShared() const
-    {
-        return isShared;
-    }
+  bool IsShared() const { return isShared; }
 
-    bool isShared = true;
-    MethodTag tag = MethodTag::DEFAULT;
+  bool isShared = true;
+  MethodTag tag = MethodTag::DEFAULT;
 };
 
 struct CommonMethod : Method {
-    void Focus(const RefPtr<FocusableController>& focusableController, bool shouldFocus) const
-    {
-        if (focusableController) {
-            focusableController->RequestFocus(shouldFocus);
-        }
+  void Focus(const RefPtr<FocusableController> &focusableController,
+             bool shouldFocus) const {
+    if (focusableController) {
+      focusableController->RequestFocus(shouldFocus);
     }
+  }
 
-    void ScrollBy(const RefPtr<ScrollPositionController>& positionController, double dx, double dy, bool isSmooth) const
-    {
-        if (positionController) {
-            positionController->ScrollBy(dx, dy, isSmooth);
-        }
+  void ScrollBy(const RefPtr<ScrollPositionController> &positionController,
+                double dx, double dy, bool isSmooth) const {
+    if (positionController) {
+      positionController->ScrollBy(dx, dy, isSmooth);
     }
+  }
 };
 
 } // namespace OHOS::Ace

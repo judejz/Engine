@@ -24,33 +24,34 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT PluginLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(PluginLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(PluginLayoutProperty, LayoutProperty);
 
 public:
-    PluginLayoutProperty() = default;
+  PluginLayoutProperty() = default;
 
-    ~PluginLayoutProperty() override = default;
+  ~PluginLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<PluginLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<PluginLayoutProperty>(this));
-        value->propRequestPluginInfo_ = CloneRequestPluginInfo();
-        value->propData_ = CloneData();
-        return value;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<PluginLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<PluginLayoutProperty>(this));
+    value->propRequestPluginInfo_ = CloneRequestPluginInfo();
+    value->propData_ = CloneData();
+    return value;
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetRequestPluginInfo();
-        ResetData();
-    }
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetRequestPluginInfo();
+    ResetData();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(RequestPluginInfo, RequestPluginInfo, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Data, std::string, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(RequestPluginInfo, RequestPluginInfo,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Data, std::string,
+                                         PROPERTY_UPDATE_MEASURE);
 
-    ACE_DISALLOW_COPY_AND_MOVE(PluginLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(PluginLayoutProperty);
 };
 
 } // namespace OHOS::Ace::NG

@@ -23,17 +23,21 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT FolderStackModelNG : public FolderStackModel {
 public:
-    void Create(const std::vector<std::string>& itemId) override;
-    void SetAlignment(Alignment alignment) override;
-    void SetOnFolderStateChange(std::function<void(const NG::FolderEventInfo& folderEventInfo)>&& onChange) override;
-    static void SetEnableAnimation(FrameNode* frameNode, bool isEnableAnimation);
-    void SetEnableAnimation(bool IsEnableAnimation) override;
-    static void SetAutoHalfFold(FrameNode* frameNode, bool isAutoHalfFold);
-    void SetAutoHalfFold(bool IsAutoHalfFold) override;
-    void SetOnHoverStatusChange(std::function<void(const NG::FolderEventInfo& folderEventInfo)>&& onChange) override;
+  void Create(const std::vector<std::string> &itemId) override;
+  void SetAlignment(Alignment alignment) override;
+  void SetOnFolderStateChange(
+      std::function<void(const NG::FolderEventInfo &folderEventInfo)>
+          &&onChange) override;
+  static void SetEnableAnimation(FrameNode *frameNode, bool isEnableAnimation);
+  void SetEnableAnimation(bool IsEnableAnimation) override;
+  static void SetAutoHalfFold(FrameNode *frameNode, bool isAutoHalfFold);
+  void SetAutoHalfFold(bool IsAutoHalfFold) override;
+  void SetOnHoverStatusChange(
+      std::function<void(const NG::FolderEventInfo &folderEventInfo)>
+          &&onChange) override;
 
 private:
-    void Create() override;
+  void Create() override;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_FOLDER_STACK_MODEL_NG_H

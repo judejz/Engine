@@ -19,10 +19,9 @@
 #include "core/components/proxy/proxy_component.h"
 
 namespace OHOS::Ace::Framework {
-void CommonViewModelImpl::Create(bool isLayoutNode)
-{
-    auto specializedBox = AceType::MakeRefPtr<OHOS::Ace::ProxyComponent>();
-    specializedBox->SetPassMinSize(false);
-    ViewStackProcessor::GetInstance()->Push(specializedBox);
+void CommonViewModelImpl::Create(bool isLayoutNode) {
+  auto specializedBox = AceType::MakeRefPtr<OHOS::Ace::ProxyComponent>();
+  specializedBox->SetPassMinSize(false);
+  ViewStackProcessor::GetInstance()->Push(specializedBox);
 }
 } // namespace OHOS::Ace::Framework

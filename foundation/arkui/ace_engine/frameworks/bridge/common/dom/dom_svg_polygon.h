@@ -22,20 +22,20 @@
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT DOMSvgPolygon final : public DOMSvgBase {
-    DECLARE_ACE_TYPE(DOMSvgPolygon, DOMSvgBase);
+  DECLARE_ACE_TYPE(DOMSvgPolygon, DOMSvgBase);
 
 public:
-    DOMSvgPolygon(NodeId nodeId, const std::string& nodeName);
-    ~DOMSvgPolygon() override = default;
+  DOMSvgPolygon(NodeId nodeId, const std::string &nodeName);
+  ~DOMSvgPolygon() override = default;
 
 protected:
-    void OnMounted(const RefPtr<DOMNode>& parentNode) override;
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void PrepareSpecializedComponent() override;
-    RefPtr<Component> GetSpecializedComponent() override;
+  void OnMounted(const RefPtr<DOMNode> &parentNode) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void PrepareSpecializedComponent() override;
+  RefPtr<Component> GetSpecializedComponent() override;
 
 private:
-    RefPtr<SvgPolygonComponent> polygonComponent_;
+  RefPtr<SvgPolygonComponent> polygonComponent_;
 };
 
 } // namespace OHOS::Ace::Framework

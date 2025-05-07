@@ -23,23 +23,22 @@
 
 namespace OHOS::Ace::NG {
 class OptionAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(OptionAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(OptionAccessibilityProperty, AccessibilityProperty);
 
 public:
-    OptionAccessibilityProperty() = default;
+  OptionAccessibilityProperty() = default;
 
-    ~OptionAccessibilityProperty() override = default;
+  ~OptionAccessibilityProperty() override = default;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
 protected:
-    void SetSpecificSupportAction() override
-    {
-        AddSupportAction(AceAction::ACTION_SELECT);
-    }
+  void SetSpecificSupportAction() override {
+    AddSupportAction(AceAction::ACTION_SELECT);
+  }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(OptionAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(OptionAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

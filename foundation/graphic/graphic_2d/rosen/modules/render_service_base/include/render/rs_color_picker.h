@@ -16,40 +16,44 @@
 #ifndef RS_COLOR_PICKER_H
 #define RS_COLOR_PICKER_H
 
-#include <iostream>
-#include "image/pixmap.h"
 #include "draw/color.h"
+#include "image/pixmap.h"
 #include "rs_color_extract.h"
+#include <iostream>
 
 namespace OHOS {
 namespace Rosen {
 
 struct HSV {
-    int h; // 色度取值(0-360)
-    double s; // 饱和度取值 (0-100)
-    double v; // 亮度取值 (0-100)
+  int h;    // 色度取值(0-360)
+  double s; // 饱和度取值 (0-100)
+  double v; // 亮度取值 (0-100)
 };
 
 class RSColorPicker : public RSColorExtract {
 public:
-    ~RSColorPicker() {}
-    NATIVEEXPORT static std::shared_ptr<RSColorPicker> CreateColorPicker(
-        const std::shared_ptr<Drawing::Pixmap>& pixmap, uint32_t &errorCode);
-    NATIVEEXPORT static std::shared_ptr<RSColorPicker> CreateColorPicker(
-        const std::shared_ptr<Drawing::Pixmap>& pixmap, double* coordinates, uint32_t &errorCode);
+  ~RSColorPicker() {}
+  NATIVEEXPORT static std::shared_ptr<RSColorPicker>
+  CreateColorPicker(const std::shared_ptr<Drawing::Pixmap> &pixmap,
+                    uint32_t &errorCode);
+  NATIVEEXPORT static std::shared_ptr<RSColorPicker>
+  CreateColorPicker(const std::shared_ptr<Drawing::Pixmap> &pixmap,
+                    double *coordinates, uint32_t &errorCode);
 
-    NATIVEEXPORT uint32_t GetLargestProportionColor(Drawing::ColorQuad &color) const;
-    NATIVEEXPORT uint32_t GetHighestSaturationColor(Drawing::ColorQuad &color) const;
-    NATIVEEXPORT uint32_t GetAverageColor(Drawing::ColorQuad &color) const;
-    NATIVEEXPORT bool IsBlackOrWhiteOrGrayColor(uint32_t color) const;
+  NATIVEEXPORT uint32_t
+  GetLargestProportionColor(Drawing::ColorQuad &color) const;
+  NATIVEEXPORT uint32_t
+  GetHighestSaturationColor(Drawing::ColorQuad &color) const;
+  NATIVEEXPORT uint32_t GetAverageColor(Drawing::ColorQuad &color) const;
+  NATIVEEXPORT bool IsBlackOrWhiteOrGrayColor(uint32_t color) const;
 
 private:
-    RSColorPicker(std::shared_ptr<Drawing::Pixmap> pixmap);
-    RSColorPicker(std::shared_ptr<Drawing::Pixmap> pixmap, double* coordinates);
-    bool IsEquals(double val1, double val2) const;
-    HSV RGB2HSV(uint32_t rgb) const;
-    void AdjustHSVToDefinedIterval(HSV& hsv) const;
-    uint32_t HSVtoRGB(HSV hsv) const;
+  RSColorPicker(std::shared_ptr<Drawing::Pixmap> pixmap);
+  RSColorPicker(std::shared_ptr<Drawing::Pixmap> pixmap, double *coordinates);
+  bool IsEquals(double val1, double val2) const;
+  HSV RGB2HSV(uint32_t rgb) const;
+  void AdjustHSVToDefinedIterval(HSV &hsv) const;
+  uint32_t HSVtoRGB(HSV hsv) const;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -25,29 +25,30 @@ namespace OHOS::Ace {
  * IconTheme defines base icon. using IconTheme::Builder.
  */
 class IconTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(IconTheme, Theme);
+  DECLARE_ACE_TYPE(IconTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<IconTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const;
+    RefPtr<IconTheme> Build(const RefPtr<ThemeConstants> &themeConstants) const;
 
-    private:
-        void ParsePattern(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<IconTheme>& theme) const;
-    };
+  private:
+    void ParsePattern(const RefPtr<ThemeConstants> &themeConstants,
+                      const RefPtr<IconTheme> &theme) const;
+  };
 
-    ~IconTheme() override = default;
+  ~IconTheme() override = default;
 
-    std::string GetIconPath(const InternalResource::ResourceId& resourceId) const;
+  std::string GetIconPath(const InternalResource::ResourceId &resourceId) const;
 
 protected:
-    IconTheme() = default;
+  IconTheme() = default;
 
 private:
-    RefPtr<ThemeStyle> pattern_;
+  RefPtr<ThemeStyle> pattern_;
 };
 } // namespace OHOS::Ace
 

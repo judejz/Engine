@@ -24,48 +24,54 @@
 namespace OHOS::Ace::Framework {
 class JSTextInputTheme {
 public:
-    static void ApplyTheme()
-    {
-        // check whether we have Theme for id or not
-        auto themeColors = JSThemeUtils::GetThemeColors();
-        if (!themeColors) {
-            // no need to apply custom theme colors
-            return;
-        }
-
-        // normal
-        ViewStackModel::GetInstance()->SetVisualState(VisualState::NORMAL);
-        TextFieldModel::GetInstance()->SetBackgroundColor(themeColors->CompBackgroundTertiary(), false);
-        TextFieldModel::GetInstance()->SetTextColor(themeColors->FontPrimary());
-        TextFieldModel::GetInstance()->SetPlaceholderColor(themeColors->FontSecondary());
-        TextFieldModel::GetInstance()->SetCaretColor(themeColors->Brand());
-        ViewAbstractModel::GetInstance()->SetOuterBorderColor(themeColors->InteractiveFocus());
-        ViewAbstractModel::GetInstance()->SetOuterBorderWidth({});
-        Color selectedColor = themeColors.value().Brand();
-        // Alpha = 255 means opaque
-        if (selectedColor.GetAlpha() == JSThemeUtils::DEFAULT_ALPHA) {
-            // Default setting of 20% opacity
-            selectedColor = selectedColor.ChangeOpacity(JSThemeUtils::DEFAULT_OPACITY);
-        }
-        TextFieldModel::GetInstance()->SetSelectedBackgroundColor(selectedColor);
-
-        // focused
-        ViewStackModel::GetInstance()->SetVisualState(VisualState::FOCUSED);
-        TextFieldModel::GetInstance()->SetBackgroundColor(themeColors->CompBackgroundTertiary(), false);
-        TextFieldModel::GetInstance()->SetCaretColor(themeColors->Brand());
-        CalcDimension outerBorderWidth(JSTextInputTheme::outerBorderWidthPx, OHOS::Ace::DimensionUnit::PX);
-        ViewAbstractModel::GetInstance()->SetOuterBorderWidth(outerBorderWidth);
-
-        // pressed
-        ViewStackModel::GetInstance()->SetVisualState(VisualState::PRESSED);
-        TextFieldModel::GetInstance()->SetCaretColor(themeColors->Brand());
-        ViewAbstractModel::GetInstance()->SetOuterBorderWidth({});
-
-        // clear state
-        ViewStackModel::GetInstance()->ClearVisualState();
+  static void ApplyTheme() {
+    // check whether we have Theme for id or not
+    auto themeColors = JSThemeUtils::GetThemeColors();
+    if (!themeColors) {
+      // no need to apply custom theme colors
+      return;
     }
+
+    // normal
+    ViewStackModel::GetInstance()->SetVisualState(VisualState::NORMAL);
+    TextFieldModel::GetInstance()->SetBackgroundColor(
+        themeColors->CompBackgroundTertiary(), false);
+    TextFieldModel::GetInstance()->SetTextColor(themeColors->FontPrimary());
+    TextFieldModel::GetInstance()->SetPlaceholderColor(
+        themeColors->FontSecondary());
+    TextFieldModel::GetInstance()->SetCaretColor(themeColors->Brand());
+    ViewAbstractModel::GetInstance()->SetOuterBorderColor(
+        themeColors->InteractiveFocus());
+    ViewAbstractModel::GetInstance()->SetOuterBorderWidth({});
+    Color selectedColor = themeColors.value().Brand();
+    // Alpha = 255 means opaque
+    if (selectedColor.GetAlpha() == JSThemeUtils::DEFAULT_ALPHA) {
+      // Default setting of 20% opacity
+      selectedColor =
+          selectedColor.ChangeOpacity(JSThemeUtils::DEFAULT_OPACITY);
+    }
+    TextFieldModel::GetInstance()->SetSelectedBackgroundColor(selectedColor);
+
+    // focused
+    ViewStackModel::GetInstance()->SetVisualState(VisualState::FOCUSED);
+    TextFieldModel::GetInstance()->SetBackgroundColor(
+        themeColors->CompBackgroundTertiary(), false);
+    TextFieldModel::GetInstance()->SetCaretColor(themeColors->Brand());
+    CalcDimension outerBorderWidth(JSTextInputTheme::outerBorderWidthPx,
+                                   OHOS::Ace::DimensionUnit::PX);
+    ViewAbstractModel::GetInstance()->SetOuterBorderWidth(outerBorderWidth);
+
+    // pressed
+    ViewStackModel::GetInstance()->SetVisualState(VisualState::PRESSED);
+    TextFieldModel::GetInstance()->SetCaretColor(themeColors->Brand());
+    ViewAbstractModel::GetInstance()->SetOuterBorderWidth({});
+
+    // clear state
+    ViewStackModel::GetInstance()->ClearVisualState();
+  }
+
 private:
-    static constexpr double outerBorderWidthPx = 2.0;
+  static constexpr double outerBorderWidthPx = 2.0;
 };
-}
+} // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_TEXTINPUT_THEME_H

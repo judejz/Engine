@@ -29,14 +29,14 @@ namespace OHOS::Ace {
 
 class ACE_EXPORT FontCollection : public NonCopyable {
 public:
-    static FontCollection* GetInstance();
+  static FontCollection *GetInstance();
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    // TODO: Delete txt::FontCollection, using adapter.
-    virtual std::shared_ptr<txt::FontCollection> GetFontCollection() = 0;
+  // TODO: Delete txt::FontCollection, using adapter.
+  virtual std::shared_ptr<txt::FontCollection> GetFontCollection() = 0;
 #else
-    // TODO: Delete Rosen::FontCollection, using adapter.
-    virtual std::shared_ptr<Rosen::FontCollection> GetFontCollection() = 0;
+  // TODO: Delete Rosen::FontCollection, using adapter.
+  virtual std::shared_ptr<Rosen::FontCollection> GetFontCollection() = 0;
 #endif
 };
 

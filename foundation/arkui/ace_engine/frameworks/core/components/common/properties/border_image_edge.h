@@ -21,83 +21,66 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/color.h"
 
-
 namespace OHOS::Ace {
 class ACE_EXPORT BorderImageEdge final {
 public:
-    BorderImageEdge() = default;
-    ~BorderImageEdge() = default;
-    BorderImageEdge(const Dimension& slice, const Dimension& outset,
-        const Dimension& border_image_width, BorderImageRepeat repeat);
+  BorderImageEdge() = default;
+  ~BorderImageEdge() = default;
+  BorderImageEdge(const Dimension &slice, const Dimension &outset,
+                  const Dimension &border_image_width,
+                  BorderImageRepeat repeat);
 
-    bool HasValue() const;
+  bool HasValue() const;
 
-    bool IsValid() const
-    {
-        return borderImageWidth_.IsValid();
-    }
-    const Dimension& GetBorderImageSlice() const
-    {
-        return borderImageSlice_;
-    }
+  bool IsValid() const { return borderImageWidth_.IsValid(); }
+  const Dimension &GetBorderImageSlice() const { return borderImageSlice_; }
 
-    const Dimension&  GetBorderImageOutset() const
-    {
-        return borderImageOutset_;
-    }
+  const Dimension &GetBorderImageOutset() const { return borderImageOutset_; }
 
-    const Dimension& GetBorderImageWidth() const
-    {
-        return borderImageWidth_;
-    }
+  const Dimension &GetBorderImageWidth() const { return borderImageWidth_; }
 
-    BorderImageRepeat GetBorderImageRepeat() const
-    {
-        return repeat_;
-    }
+  BorderImageRepeat GetBorderImageRepeat() const { return repeat_; }
 
-    bool operator==(const BorderImageEdge& borderImageEdge) const
-    {
-        return NearEqual(borderImageEdge.GetBorderImageSlice().Value(), borderImageSlice_.Value())
-               && (borderImageEdge.GetBorderImageSlice().Unit() == borderImageSlice_.Unit())
-               && NearEqual(borderImageEdge.GetBorderImageOutset().Value(), borderImageOutset_.Value())
-               && (borderImageEdge.GetBorderImageOutset().Unit() == borderImageOutset_.Unit())
-               && NearEqual(borderImageEdge.GetBorderImageWidth().Value(), borderImageWidth_.Value())
-               && (borderImageEdge.GetBorderImageWidth().Unit() == borderImageWidth_.Unit())
-               && (borderImageEdge.GetBorderImageRepeat() == repeat_);
-    }
+  bool operator==(const BorderImageEdge &borderImageEdge) const {
+    return NearEqual(borderImageEdge.GetBorderImageSlice().Value(),
+                     borderImageSlice_.Value()) &&
+           (borderImageEdge.GetBorderImageSlice().Unit() ==
+            borderImageSlice_.Unit()) &&
+           NearEqual(borderImageEdge.GetBorderImageOutset().Value(),
+                     borderImageOutset_.Value()) &&
+           (borderImageEdge.GetBorderImageOutset().Unit() ==
+            borderImageOutset_.Unit()) &&
+           NearEqual(borderImageEdge.GetBorderImageWidth().Value(),
+                     borderImageWidth_.Value()) &&
+           (borderImageEdge.GetBorderImageWidth().Unit() ==
+            borderImageWidth_.Unit()) &&
+           (borderImageEdge.GetBorderImageRepeat() == repeat_);
+  }
 
-    void SetBorderImageSlice(const Dimension& slice)
-    {
-        borderImageSlice_ = slice;
-    }
+  void SetBorderImageSlice(const Dimension &slice) {
+    borderImageSlice_ = slice;
+  }
 
-    void SetBorderImageOutset(const Dimension& outset)
-    {
-        borderImageOutset_ = outset;
-    }
+  void SetBorderImageOutset(const Dimension &outset) {
+    borderImageOutset_ = outset;
+  }
 
-    void SetBorderImageWidth(const Dimension& width)
-    {
-        borderImageWidth_ = width;
-    }
+  void SetBorderImageWidth(const Dimension &width) {
+    borderImageWidth_ = width;
+  }
 
-    void SetBorderImageRepeat(BorderImageRepeat repeat)
-    {
-        repeat_ = repeat;
-    }
+  void SetBorderImageRepeat(BorderImageRepeat repeat) { repeat_ = repeat; }
 
-    std::string ToString()
-    {
-        return borderImageOutset_.ToString() + ", "+borderImageSlice_.ToString() +
-            ", "+borderImageWidth_.ToString();
-    }
+  std::string ToString() {
+    return borderImageOutset_.ToString() + ", " + borderImageSlice_.ToString() +
+           ", " + borderImageWidth_.ToString();
+  }
 
 private:
-    Dimension borderImageSlice_;
-    Dimension borderImageOutset_;
-    Dimension borderImageWidth_;
-    BorderImageRepeat repeat_ { BorderImageRepeat::STRETCH };
+  Dimension borderImageSlice_;
+  Dimension borderImageOutset_;
+  Dimension borderImageWidth_;
+  BorderImageRepeat repeat_{BorderImageRepeat::STRETCH};
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_BORDER_IMAGE_EDGE_H

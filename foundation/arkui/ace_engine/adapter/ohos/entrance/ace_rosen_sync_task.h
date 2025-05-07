@@ -23,37 +23,27 @@ namespace OHOS::Ace::Platform {
 
 class AceRosenSyncTask : public Rosen::RSSyncTask {
 public:
-    explicit AceRosenSyncTask(std::function<void()>&& task, unsigned long long timeoutNS = 30e9)
-        : Rosen::RSSyncTask(timeoutNS), task_(std::move(task))
-    {}
-    virtual ~AceRosenSyncTask() = default;
+  explicit AceRosenSyncTask(std::function<void()> &&task,
+                            unsigned long long timeoutNS = 30e9)
+      : Rosen::RSSyncTask(timeoutNS), task_(std::move(task)) {}
+  virtual ~AceRosenSyncTask() = default;
 
 #ifdef ROSEN_OHOS
-    bool CheckHeader(Parcel& parcel) const override
-    {
-        return true;
-    }
+  bool CheckHeader(Parcel &parcel) const override { return true; }
 
-    bool ReadFromParcel(Parcel& parcel) override
-    {
-        return true;
-    }
+  bool ReadFromParcel(Parcel &parcel) override { return true; }
 
-    bool Marshalling(Parcel& parcel) const override
-    {
-        return true;
-    }
+  bool Marshalling(Parcel &parcel) const override { return true; }
 #endif // ROSEN_OHOS
 
-    void Process(Rosen::RSContext& context) override
-    {
-        if (task_) {
-            task_();
-        }
+  void Process(Rosen::RSContext &context) override {
+    if (task_) {
+      task_();
     }
+  }
 
 private:
-    std::function<void()> task_;
+  std::function<void()> task_;
 };
 } // namespace OHOS::Ace::Platform
 

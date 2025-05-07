@@ -28,73 +28,64 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT CustomFrameNodePattern : public Pattern {
-    DECLARE_ACE_TYPE(CustomFrameNodePattern, Pattern);
+  DECLARE_ACE_TYPE(CustomFrameNodePattern, Pattern);
 
 public:
-    CustomFrameNodePattern() = default;
-    ~CustomFrameNodePattern() override = default;
+  CustomFrameNodePattern() = default;
+  ~CustomFrameNodePattern() override = default;
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<CustomFrameNodeLayoutAlgorithm>();
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<CustomFrameNodeLayoutAlgorithm>();
+  }
+
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    auto layoutProperty = MakeRefPtr<StackLayoutProperty>();
+    layoutProperty->UpdateAlignment(Alignment::TOP_LEFT);
+    return layoutProperty;
+  }
+
+  bool IsAtomicNode() const override { return false; }
+
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
+
+  bool IsNeedInitClickEventRecorder() const override { return true; }
+
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    auto renderNodePaintProperty = MakeRefPtr<RenderNodePaintProperty>();
+    renderNodePaintProperty->UpdateRenderNodeFlag(0);
+    return renderNodePaintProperty;
+  }
+
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    auto host = GetHost();
+    CHECK_NULL_RETURN(host, nullptr);
+
+    if (!renderNodeModifier_) {
+      renderNodeModifier_ =
+          AceType::MakeRefPtr<RenderNodeModifier>(drawCallback_);
     }
+    auto paintMethod =
+        AceType::MakeRefPtr<RenderNodePaintMethod>(renderNodeModifier_);
+    return paintMethod;
+  }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        auto layoutProperty = MakeRefPtr<StackLayoutProperty>();
-        layoutProperty->UpdateAlignment(Alignment::TOP_LEFT);
-        return layoutProperty;
-    }
+  void
+  SetDrawCallback(std::function<void(DrawingContext &context)> &&drawCallback) {
+    drawCallback_ = drawCallback;
+    renderNodeModifier_ =
+        AceType::MakeRefPtr<RenderNodeModifier>(drawCallback_);
+  }
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
-
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
-
-    bool IsNeedInitClickEventRecorder() const override
-    {
-        return true;
-    }
-
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        auto renderNodePaintProperty = MakeRefPtr<RenderNodePaintProperty>();
-        renderNodePaintProperty->UpdateRenderNodeFlag(0);
-        return renderNodePaintProperty;
-    }
-
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        auto host = GetHost();
-        CHECK_NULL_RETURN(host, nullptr);
-
-        if (!renderNodeModifier_) {
-            renderNodeModifier_ = AceType::MakeRefPtr<RenderNodeModifier>(drawCallback_);
-        }
-        auto paintMethod = AceType::MakeRefPtr<RenderNodePaintMethod>(renderNodeModifier_);
-        return paintMethod;
-    }
-
-    void SetDrawCallback(std::function<void(DrawingContext& context)>&& drawCallback)
-    {
-        drawCallback_ = drawCallback;
-        renderNodeModifier_ = AceType::MakeRefPtr<RenderNodeModifier>(drawCallback_);
-    }
-
-    void Invalidate()
-    {
-        CHECK_NULL_VOID(renderNodeModifier_);
-        renderNodeModifier_->Modify();
-    }
+  void Invalidate() {
+    CHECK_NULL_VOID(renderNodeModifier_);
+    renderNodeModifier_->Modify();
+  }
 
 private:
-    std::function<void(DrawingContext& context)> drawCallback_;
-    RefPtr<RenderNodeModifier> renderNodeModifier_;
+  std::function<void(DrawingContext &context)> drawCallback_;
+  RefPtr<RenderNodeModifier> renderNodeModifier_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CUSTOM_FRAME_NODE_CUSTOM_FRAME_NODE_PATTERN_H

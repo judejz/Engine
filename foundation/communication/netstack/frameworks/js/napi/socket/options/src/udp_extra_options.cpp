@@ -18,23 +18,11 @@
 namespace OHOS::NetStack::Socket {
 UDPExtraOptions::UDPExtraOptions() : broadcast_(false) {}
 
-void UDPExtraOptions::SetBroadcast(bool broadcast)
-{
-    broadcast_ = broadcast;
-}
+void UDPExtraOptions::SetBroadcast(bool broadcast) { broadcast_ = broadcast; }
 
-bool UDPExtraOptions::IsBroadcast() const
-{
-    return broadcast_;
-}
+bool UDPExtraOptions::IsBroadcast() const { return broadcast_; }
 
-void UDPExtraOptions::SetBroadcastFlag(bool flag)
-{
-    broadcastFlag_ = flag;
-}
+void UDPExtraOptions::SetBroadcastFlag(bool flag) { broadcastFlag_ = flag; }
 
-bool UDPExtraOptions::AlreadySetBroadcast() const
-{
-    return broadcastFlag_;
-}
+bool UDPExtraOptions::AlreadySetBroadcast() const { return broadcastFlag_; }
 } // namespace OHOS::NetStack::Socket

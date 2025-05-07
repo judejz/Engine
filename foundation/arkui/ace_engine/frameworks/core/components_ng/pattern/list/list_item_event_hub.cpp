@@ -19,25 +19,25 @@
 #include "core/components_ng/pattern/list/list_item_pattern.h"
 
 namespace OHOS::Ace::NG {
-int32_t ListItemEventHub::GetIndex(const Point& point) const
-{
-    auto host = GetFrameNode();
-    CHECK_NULL_RETURN(host, -1);
-    auto pattern = host->GetPattern<ListItemPattern>();
-    CHECK_NULL_RETURN(pattern, -1);
-    return pattern->GetIndexInList();
+int32_t ListItemEventHub::GetIndex(const Point &point) const {
+  auto host = GetFrameNode();
+  CHECK_NULL_RETURN(host, -1);
+  auto pattern = host->GetPattern<ListItemPattern>();
+  CHECK_NULL_RETURN(pattern, -1);
+  return pattern->GetIndexInList();
 }
 
-std::string ListItemEventHub::GetDragExtraParams(const std::string& extraInfo, const Point& point, DragEventType drag)
-{
-    auto json = JsonUtil::Create(true);
-    if (drag == DragEventType::START) {
-        int32_t index = GetIndex(point);
-        json->Put("selectedIndex", index);
-    }
-    if (!extraInfo.empty()) {
-        json->Put("extraInfo", extraInfo.c_str());
-    }
-    return json->ToString();
+std::string ListItemEventHub::GetDragExtraParams(const std::string &extraInfo,
+                                                 const Point &point,
+                                                 DragEventType drag) {
+  auto json = JsonUtil::Create(true);
+  if (drag == DragEventType::START) {
+    int32_t index = GetIndex(point);
+    json->Put("selectedIndex", index);
+  }
+  if (!extraInfo.empty()) {
+    json->Put("extraInfo", extraInfo.c_str());
+  }
+  return json->ToString();
 }
 } // namespace OHOS::Ace::NG

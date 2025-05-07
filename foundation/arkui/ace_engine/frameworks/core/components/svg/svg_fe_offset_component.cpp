@@ -20,42 +20,35 @@
 
 namespace OHOS::Ace {
 
-SvgFeOffsetComponent::SvgFeOffsetComponent()
-{
-    InitDeclaration();
+SvgFeOffsetComponent::SvgFeOffsetComponent() { InitDeclaration(); }
+
+SvgFeOffsetComponent::SvgFeOffsetComponent(
+    const std::list<RefPtr<Component>> &children)
+    : ComponentGroup(children) {
+  InitDeclaration();
 }
 
-SvgFeOffsetComponent::SvgFeOffsetComponent(const std::list<RefPtr<Component>>& children)
-    : ComponentGroup(children)
-{
-    InitDeclaration();
+void SvgFeOffsetComponent::InitDeclaration() {
+  if (!declaration_) {
+    declaration_ = AceType::MakeRefPtr<SvgFeOffsetDeclaration>();
+    declaration_->Init();
+    declaration_->InitializeStyle();
+  }
 }
 
-void SvgFeOffsetComponent::InitDeclaration()
-{
-    if (!declaration_) {
-        declaration_ = AceType::MakeRefPtr<SvgFeOffsetDeclaration>();
-        declaration_->Init();
-        declaration_->InitializeStyle();
-    }
+RefPtr<Element> SvgFeOffsetComponent::CreateElement() {
+  return AceType::MakeRefPtr<SvgFeOffsetElement>();
 }
 
-RefPtr<Element> SvgFeOffsetComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<SvgFeOffsetElement>();
+RefPtr<RenderNode> SvgFeOffsetComponent::CreateRenderNode() {
+  return RenderSvgFeOffset::Create();
 }
 
-
-RefPtr<RenderNode> SvgFeOffsetComponent::CreateRenderNode()
-{
-    return RenderSvgFeOffset::Create();
-}
-
-void SvgFeOffsetComponent::SetDeclaration(const RefPtr<SvgFeOffsetDeclaration>& declaration)
-{
-    if (declaration) {
-        declaration_ = declaration;
-    }
+void SvgFeOffsetComponent::SetDeclaration(
+    const RefPtr<SvgFeOffsetDeclaration> &declaration) {
+  if (declaration) {
+    declaration_ = declaration;
+  }
 }
 
 } // namespace OHOS::Ace

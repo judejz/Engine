@@ -23,27 +23,31 @@ namespace OHOS::Ace {
 class PixelMap;
 
 class ACE_EXPORT ImageSource : public AceType {
-    DECLARE_ACE_TYPE(ImageSource, AceType)
+  DECLARE_ACE_TYPE(ImageSource, AceType)
 
 public:
-    using Size = std::pair<int32_t, int32_t>;
+  using Size = std::pair<int32_t, int32_t>;
 
-    static RefPtr<ImageSource> Create(int32_t fd);
-    static RefPtr<ImageSource> Create(const uint8_t* data, uint32_t size);
-    static RefPtr<ImageSource> Create(const std::string& filePath);
-    static bool IsAstc(const uint8_t* data, size_t size);
-    static Size GetASTCInfo(const uint8_t* data, size_t size);
+  static RefPtr<ImageSource> Create(int32_t fd);
+  static RefPtr<ImageSource> Create(const uint8_t *data, uint32_t size);
+  static RefPtr<ImageSource> Create(const std::string &filePath);
+  static bool IsAstc(const uint8_t *data, size_t size);
+  static Size GetASTCInfo(const uint8_t *data, size_t size);
 
-    virtual std::string GetProperty(const std::string& key) = 0;
+  virtual std::string GetProperty(const std::string &key) = 0;
 
-    virtual RefPtr<PixelMap> CreatePixelMap(
-        const Size& size, AIImageQuality imageQuality = AIImageQuality::NONE, bool isHdrDecoderNeed = false) = 0;
-    virtual RefPtr<PixelMap> CreatePixelMap(uint32_t index, const Size& size,
-        AIImageQuality imageQuality = AIImageQuality::NONE, bool isHdrDecoderNeed = false) = 0;
-    virtual RefPtr<PixelMap> CreatePixelMap() = 0;
-    virtual Size GetImageSize() = 0;
-    virtual uint32_t GetFrameCount() = 0;
-    virtual std::string GetEncodedFormat() = 0;
+  virtual RefPtr<PixelMap>
+  CreatePixelMap(const Size &size,
+                 AIImageQuality imageQuality = AIImageQuality::NONE,
+                 bool isHdrDecoderNeed = false) = 0;
+  virtual RefPtr<PixelMap>
+  CreatePixelMap(uint32_t index, const Size &size,
+                 AIImageQuality imageQuality = AIImageQuality::NONE,
+                 bool isHdrDecoderNeed = false) = 0;
+  virtual RefPtr<PixelMap> CreatePixelMap() = 0;
+  virtual Size GetImageSize() = 0;
+  virtual uint32_t GetFrameCount() = 0;
+  virtual std::string GetEncodedFormat() = 0;
 };
 } // namespace OHOS::Ace
 

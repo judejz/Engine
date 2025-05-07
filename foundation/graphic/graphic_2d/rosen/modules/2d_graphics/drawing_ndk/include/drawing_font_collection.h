@@ -32,7 +32,8 @@
 /**
  * @file drawing_font_collection.h
  *
- * @brief Declares functions related to <b>FontCollection</b> in the drawing module.
+ * @brief Declares functions related to <b>FontCollection</b> in the drawing
+ * module.
  *
  * @since 8
  * @version 1.0
@@ -47,62 +48,69 @@ extern "C" {
  * @brief Creates an <b>OH_Drawing_FontCollection</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @return Returns the pointer to the <b>OH_Drawing_FontCollection</b> object created.
+ * @return Returns the pointer to the <b>OH_Drawing_FontCollection</b> object
+ * created.
  * @since 8
  * @version 1.0
  */
-OH_Drawing_FontCollection* OH_Drawing_CreateFontCollection(void);
+OH_Drawing_FontCollection *OH_Drawing_CreateFontCollection(void);
 
 /**
- * @brief Creates an <b>OH_Drawing_FontCollection</b> object with shared usage between
- * <b>OH_Drawing_TypographyCreate</b>.
+ * @brief Creates an <b>OH_Drawing_FontCollection</b> object with shared usage
+ * between <b>OH_Drawing_TypographyCreate</b>.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @return Returns the pointer to the <b>OH_Drawing_FontCollection</b> object created.
+ * @return Returns the pointer to the <b>OH_Drawing_FontCollection</b> object
+ * created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_FontCollection* OH_Drawing_CreateSharedFontCollection(void);
+OH_Drawing_FontCollection *OH_Drawing_CreateSharedFontCollection(void);
 
 /**
- * @brief Releases the memory occupied by an <b>OH_Drawing_FontCollection</b> object.
+ * @brief Releases the memory occupied by an <b>OH_Drawing_FontCollection</b>
+ * object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_FontCollection Indicates the pointer to an <b>OH_Drawing_FontCollection</b> object.
+ * @param OH_Drawing_FontCollection Indicates the pointer to an
+ * <b>OH_Drawing_FontCollection</b> object.
  * @since 8
  * @version 1.0
  */
-void OH_Drawing_DestroyFontCollection(OH_Drawing_FontCollection*);
+void OH_Drawing_DestroyFontCollection(OH_Drawing_FontCollection *);
 
 /**
  * @brief Disable the font collection fallback.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_FontCollection Indicates the pointer to an <b>OH_Drawing_FontCollection</b> object.
+ * @param OH_Drawing_FontCollection Indicates the pointer to an
+ * <b>OH_Drawing_FontCollection</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_DisableFontCollectionFallback(OH_Drawing_FontCollection*);
+void OH_Drawing_DisableFontCollectionFallback(OH_Drawing_FontCollection *);
 
 /**
  * @brief Disable the font collection systemfont.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_FontCollection Indicates the pointer to an <b>OH_Drawing_FontCollection</b> object.
+ * @param OH_Drawing_FontCollection Indicates the pointer to an
+ * <b>OH_Drawing_FontCollection</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_DisableFontCollectionSystemFont(OH_Drawing_FontCollection*);
+void OH_Drawing_DisableFontCollectionSystemFont(OH_Drawing_FontCollection *);
 
 /**
  * @brief Clear font caches.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_FontCollection Indicates the pointer to an <b>OH_Drawing_FontCollection</b> object.
+ * @param OH_Drawing_FontCollection Indicates the pointer to an
+ * <b>OH_Drawing_FontCollection</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_ClearFontCaches(OH_Drawing_FontCollection*);
+void OH_Drawing_ClearFontCaches(OH_Drawing_FontCollection *);
 #ifdef __cplusplus
 }
 #endif

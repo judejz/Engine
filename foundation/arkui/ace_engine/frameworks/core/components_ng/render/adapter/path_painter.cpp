@@ -25,33 +25,34 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 
 namespace OHOS::Ace::NG {
-void PathPainter::DrawPath(RSCanvas& canvas, const PathPaintProperty& pathPaintProperty)
-{
-    if (!pathPaintProperty.HasCommands()) {
-        return;
-    }
+void PathPainter::DrawPath(RSCanvas &canvas,
+                           const PathPaintProperty &pathPaintProperty) {
+  if (!pathPaintProperty.HasCommands()) {
+    return;
+  }
 #ifndef USE_ROSEN_DRAWING
-    SkPainter::DrawPath(canvas, pathPaintProperty.GetCommandsValue(), pathPaintProperty);
+  SkPainter::DrawPath(canvas, pathPaintProperty.GetCommandsValue(),
+                      pathPaintProperty);
 #else
-    DrawingPainter::DrawPath(canvas, pathPaintProperty.GetCommandsValue(), pathPaintProperty);
+  DrawingPainter::DrawPath(canvas, pathPaintProperty.GetCommandsValue(),
+                           pathPaintProperty);
 #endif
 }
 
-void PathPainter::DrawPath(RSCanvas& canvas, const std::string& commands, const OffsetF& offset)
-{
+void PathPainter::DrawPath(RSCanvas &canvas, const std::string &commands,
+                           const OffsetF &offset) {
 #ifndef USE_ROSEN_DRAWING
-    SkPainter::DrawPath(canvas, commands, offset);
+  SkPainter::DrawPath(canvas, commands, offset);
 #else
-    DrawingPainter::DrawPath(canvas, commands, offset);
+  DrawingPainter::DrawPath(canvas, commands, offset);
 #endif
 }
 
-SizeF PathPainter::GetPathSize(const std::string& commands)
-{
+SizeF PathPainter::GetPathSize(const std::string &commands) {
 #ifndef USE_ROSEN_DRAWING
-    return SkPainter::GetPathSize(commands);
+  return SkPainter::GetPathSize(commands);
 #else
-    return DrawingPainter::GetPathSize(commands);
+  return DrawingPainter::GetPathSize(commands);
 #endif
 }
 } // namespace OHOS::Ace::NG

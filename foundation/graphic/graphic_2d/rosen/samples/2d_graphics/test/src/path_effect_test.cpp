@@ -18,34 +18,36 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-void PathEffectTest::TestDrawDashPathEffect(Canvas& canvas, uint32_t width, uint32_t height)
-{
-    LOGI("+++++++ TestDrawDashPathEffect");
+void PathEffectTest::TestDrawDashPathEffect(Canvas &canvas, uint32_t width,
+                                            uint32_t height) {
+  LOGI("+++++++ TestDrawDashPathEffect");
 
-    Pen pen;
-    pen.SetAntiAlias(true);
-    pen.SetColor(Drawing::Color::COLOR_RED);
-    pen.SetWidth(10); // The thickness of the pen is 10
-    scalar vals[] = { 10.0, 20.0 };
-    // Number of elements in the intervals array is 2; offset into the intervals array is 25.
-    pen.SetPathEffect(PathEffect::CreateDashPathEffect(vals, 2, 25));
-    canvas.AttachPen(pen);
+  Pen pen;
+  pen.SetAntiAlias(true);
+  pen.SetColor(Drawing::Color::COLOR_RED);
+  pen.SetWidth(10); // The thickness of the pen is 10
+  scalar vals[] = {10.0, 20.0};
+  // Number of elements in the intervals array is 2; offset into the intervals
+  // array is 25.
+  pen.SetPathEffect(PathEffect::CreateDashPathEffect(vals, 2, 25));
+  canvas.AttachPen(pen);
 
-    Brush brush;
-    brush.SetColor(Drawing::Color::COLOR_BLUE);
-    canvas.AttachBrush(brush);
-    canvas.DrawRect({ 1200, 300, 1500, 600 }); // rect is set to (fLeft, fTop, fRight, fBottom)
+  Brush brush;
+  brush.SetColor(Drawing::Color::COLOR_BLUE);
+  canvas.AttachBrush(brush);
+  canvas.DrawRect(
+      {1200, 300, 1500, 600}); // rect is set to (fLeft, fTop, fRight, fBottom)
 
-    canvas.DetachPen();
-    canvas.DrawRect({ 1200, 700, 1500, 1000 }); // rect is set to (fLeft, fTop, fRight, fBottom)
-    LOGI("------- TestDrawDashPathEffect");
+  canvas.DetachPen();
+  canvas.DrawRect(
+      {1200, 700, 1500, 1000}); // rect is set to (fLeft, fTop, fRight, fBottom)
+  LOGI("------- TestDrawDashPathEffect");
 }
 
-std::vector<PathEffectTest::TestFunc> PathEffectTest::PathEffectTestCase()
-{
-    std::vector<TestFunc> testFuncVec;
-    testFuncVec.push_back(TestDrawDashPathEffect);
-    return testFuncVec;
+std::vector<PathEffectTest::TestFunc> PathEffectTest::PathEffectTestCase() {
+  std::vector<TestFunc> testFuncVec;
+  testFuncVec.push_back(TestDrawDashPathEffect);
+  return testFuncVec;
 }
 } // namespace Drawing
 } // namespace Rosen

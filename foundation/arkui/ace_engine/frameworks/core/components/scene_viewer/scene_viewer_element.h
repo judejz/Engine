@@ -21,12 +21,12 @@
 namespace OHOS::Ace {
 
 class SceneViewerElement : public RenderElement {
-    DECLARE_ACE_TYPE(SceneViewerElement, RenderElement);
+  DECLARE_ACE_TYPE(SceneViewerElement, RenderElement);
 
 public:
-    SceneViewerElement() = default;
-    ~SceneViewerElement() override = default;
-    void PerformBuild() override;
+  SceneViewerElement() = default;
+  ~SceneViewerElement() override = default;
+  void PerformBuild() override;
 };
 
 } // namespace OHOS::Ace

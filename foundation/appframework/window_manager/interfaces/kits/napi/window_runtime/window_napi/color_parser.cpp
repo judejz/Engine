@@ -18,42 +18,42 @@
 namespace OHOS {
 namespace Rosen {
 
-bool ColorParser::Parse(const std::string& colorStr, uint32_t& colorValue)
-{
-    if (colorStr.empty()) {
-        return false;
-    }
-
-    if (colorStr[0] == '#') { // start with '#'
-        std::string color = colorStr.substr(1);
-        if (!IsValidHexString(color)) {
-            return false;
-        }
-        char* ptr;
-        colorValue = std::strtoul(color.c_str(), &ptr, 16); // convert hex string to number
-        if (colorStr.size() == 7) { // #RRGGBB: RRGGBB -> AARRGGBB
-            colorValue |= 0xff000000;
-            return true;
-        }
-        if (colorStr.size() == 9) { // #AARRGGBB
-            return true;
-        }
-    }
+bool ColorParser::Parse(const std::string &colorStr, uint32_t &colorValue) {
+  if (colorStr.empty()) {
     return false;
+  }
+
+  if (colorStr[0] == '#') { // start with '#'
+    std::string color = colorStr.substr(1);
+    if (!IsValidHexString(color)) {
+      return false;
+    }
+    char *ptr;
+    colorValue =
+        std::strtoul(color.c_str(), &ptr, 16); // convert hex string to number
+    if (colorStr.size() == 7) {                // #RRGGBB: RRGGBB -> AARRGGBB
+      colorValue |= 0xff000000;
+      return true;
+    }
+    if (colorStr.size() == 9) { // #AARRGGBB
+      return true;
+    }
+  }
+  return false;
 }
 
-bool ColorParser::IsValidHexString(const std::string& colorStr)
-{
-    if (colorStr.empty()) {
-        return false;
+bool ColorParser::IsValidHexString(const std::string &colorStr) {
+  if (colorStr.empty()) {
+    return false;
+  }
+  for (char ch : colorStr) {
+    if ((ch >= '0' && ch <= '9') || (ch >= 'a' && ch <= 'f') ||
+        (ch >= 'A' && ch <= 'F')) {
+      continue;
     }
-    for (char ch : colorStr) {
-        if ((ch >= '0' && ch <= '9') || (ch >= 'a' && ch <= 'f') || (ch >= 'A' && ch <= 'F')) {
-            continue;
-        }
-        return false;
-    }
-    return true;
+    return false;
+  }
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS

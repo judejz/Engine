@@ -25,19 +25,19 @@
 namespace OHOS::Ace {
 
 class RenderContainerModal : public RenderNode {
-    DECLARE_ACE_TYPE(RenderContainerModal, RenderNode);
+  DECLARE_ACE_TYPE(RenderContainerModal, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 
 private:
-    void ContainerBoxLayout();
-    bool ParseRequiredRenderNodes();
-    void UpdateStyle(const RefPtr<Component>& component) const;
+  void ContainerBoxLayout();
+  bool ParseRequiredRenderNodes();
+  void UpdateStyle(const RefPtr<Component> &component) const;
 
-    WeakPtr<RenderBox> containerBox_;
+  WeakPtr<RenderBox> containerBox_;
 };
 
 } // namespace OHOS::Ace

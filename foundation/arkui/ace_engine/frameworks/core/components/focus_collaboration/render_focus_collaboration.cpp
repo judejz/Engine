@@ -17,19 +17,17 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> RenderFocusCollaboration::Create()
-{
-    return AceType::MakeRefPtr<RenderFocusCollaboration>();
+RefPtr<RenderNode> RenderFocusCollaboration::Create() {
+  return AceType::MakeRefPtr<RenderFocusCollaboration>();
 }
 
-void RenderFocusCollaboration::PerformLayout()
-{
-    if (!GetChildren().empty()) {
-        for (const auto& child : GetChildren()) {
-            child->Layout(GetLayoutParam());
-        }
-        SetLayoutSize(GetChildren().front()->GetLayoutSize());
+void RenderFocusCollaboration::PerformLayout() {
+  if (!GetChildren().empty()) {
+    for (const auto &child : GetChildren()) {
+      child->Layout(GetLayoutParam());
     }
+    SetLayoutSize(GetChildren().front()->GetLayoutSize());
+  }
 }
 
 } // namespace OHOS::Ace

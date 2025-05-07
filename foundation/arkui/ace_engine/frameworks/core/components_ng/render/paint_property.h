@@ -27,29 +27,29 @@ class InspectorFilter;
 
 // PaintProperty are used to set render properties.
 class PaintProperty : public Property {
-    DECLARE_ACE_TYPE(PaintProperty, Property)
+  DECLARE_ACE_TYPE(PaintProperty, Property)
 
 public:
-    PaintProperty() = default;
-    ~PaintProperty() override = default;
+  PaintProperty() = default;
+  ~PaintProperty() override = default;
 
-    virtual RefPtr<PaintProperty> Clone() const
-    {
-        auto renderProperty = MakeRefPtr<PaintProperty>();
-        renderProperty->UpdatePaintProperty(this);
-        return renderProperty;
-    }
+  virtual RefPtr<PaintProperty> Clone() const {
+    auto renderProperty = MakeRefPtr<PaintProperty>();
+    renderProperty->UpdatePaintProperty(this);
+    return renderProperty;
+  }
 
-    virtual void Reset() {}
+  virtual void Reset() {}
 
-    virtual void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const {}
+  virtual void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                           const InspectorFilter &filter) const {}
 
-    virtual void FromJson(const std::unique_ptr<JsonValue>& json) {}
+  virtual void FromJson(const std::unique_ptr<JsonValue> &json) {}
 
 protected:
-    void UpdatePaintProperty(const PaintProperty* renderProperty) {}
+  void UpdatePaintProperty(const PaintProperty *renderProperty) {}
 
-    ACE_DISALLOW_COPY_AND_MOVE(PaintProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(PaintProperty);
 };
 } // namespace OHOS::Ace::NG
 

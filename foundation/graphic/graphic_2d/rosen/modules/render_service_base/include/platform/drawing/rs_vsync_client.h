@@ -22,13 +22,13 @@ namespace OHOS {
 namespace Rosen {
 class RSVsyncClient {
 public:
-    using VsyncCallback = std::function<void(int64_t, int64_t)>;
+  using VsyncCallback = std::function<void(int64_t, int64_t)>;
 
-    static std::unique_ptr<RSVsyncClient> Create();
-    virtual ~RSVsyncClient() {};
+  static std::unique_ptr<RSVsyncClient> Create();
+  virtual ~RSVsyncClient(){};
 
-    virtual void RequestNextVsync() = 0;
-    virtual void SetVsyncCallback(VsyncCallback callback) = 0;
+  virtual void RequestNextVsync() = 0;
+  virtual void SetVsyncCallback(VsyncCallback callback) = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

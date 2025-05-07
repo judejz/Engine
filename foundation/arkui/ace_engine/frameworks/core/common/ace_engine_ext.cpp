@@ -18,15 +18,13 @@
 #include "base/log/log.h"
 
 namespace OHOS::Ace {
-AceEngineExt& AceEngineExt::GetInstance()
-{
-    static AceEngineExt instance;
-    return instance;
+AceEngineExt &AceEngineExt::GetInstance() {
+  static AceEngineExt instance;
+  return instance;
 }
 
-void AceEngineExt::DragStartExt()
-{
-    LOGI("AceEngineExt DragStartExt");
-    CallDragExtFunc();
+void AceEngineExt::DragStartExt() {
+  LOGI("AceEngineExt DragStartExt");
+  CallDragExtFunc();
 }
 } // namespace OHOS::Ace

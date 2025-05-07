@@ -23,15 +23,16 @@
 
 namespace OHOS {
 namespace Rosen {
-class RSScreenChangeCallbackProxy : public IRemoteProxy<RSIScreenChangeCallback> {
+class RSScreenChangeCallbackProxy
+    : public IRemoteProxy<RSIScreenChangeCallback> {
 public:
-    explicit RSScreenChangeCallbackProxy(const sptr<IRemoteObject>& impl);
-    virtual ~RSScreenChangeCallbackProxy() noexcept = default;
+  explicit RSScreenChangeCallbackProxy(const sptr<IRemoteObject> &impl);
+  virtual ~RSScreenChangeCallbackProxy() noexcept = default;
 
-    void OnScreenChanged(ScreenId id, ScreenEvent event) override;
+  void OnScreenChanged(ScreenId id, ScreenEvent event) override;
 
 private:
-    static inline BrokerDelegator<RSScreenChangeCallbackProxy> delegator_;
+  static inline BrokerDelegator<RSScreenChangeCallbackProxy> delegator_;
 };
 } // namespace Rosen
 } // namespace OHOS

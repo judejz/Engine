@@ -36,191 +36,170 @@
 namespace OHOS::Ace {
 
 class RenderPickerBase : public RenderNode {
-    DECLARE_ACE_TYPE(RenderPickerBase, RenderNode);
+  DECLARE_ACE_TYPE(RenderPickerBase, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 
-    void OnPaintFinish() override
-    {
-        UpdateAccessibility();
+  void OnPaintFinish() override { UpdateAccessibility(); }
+
+  void StartAnimation() {
+    if (!data_) {
+      return;
     }
+    data_->OnAnimationPlaying();
+  }
 
-    void StartAnimation()
-    {
-        if (!data_) {
-            return;
-        }
-        data_->OnAnimationPlaying();
+  void UpdateRenders();
+
+  void FlushColumnsOptions() {
+    if (switch_ && data_ && data_->GetLunar()) {
+      auto lunar = data_->GetLunar();
+      lunar->SetValue(data_->IsShowLunar());
+      switch_->Update(lunar);
+      switch_->MarkNeedLayout();
     }
-
-    void UpdateRenders();
-
-    void FlushColumnsOptions()
-    {
-        if (switch_ && data_ && data_->GetLunar()) {
-            auto lunar = data_->GetLunar();
-            lunar->SetValue(data_->IsShowLunar());
-            switch_->Update(lunar);
-            switch_->MarkNeedLayout();
-        }
-        for (const auto& column : columns_) {
-            column->FlushCurrentOptions();
-        }
+    for (const auto &column : columns_) {
+      column->FlushCurrentOptions();
     }
+  }
 
-    bool TouchTest(const Point& globalPoint, const Point& parentLocalPoint, const TouchRestrict& touchRestrict,
-        TouchTestResult& result) override;
+  bool TouchTest(const Point &globalPoint, const Point &parentLocalPoint,
+                 const TouchRestrict &touchRestrict,
+                 TouchTestResult &result) override;
 
-    const RefPtr<PickerBaseComponent>& GetPickerBaseComponent() const
-    {
-        return data_;
-    }
+  const RefPtr<PickerBaseComponent> &GetPickerBaseComponent() const {
+    return data_;
+  }
 
-    const std::vector<RefPtr<RenderPickerColumn>>& GetRenderPickerColumn() const
-    {
-        return columns_;
-    }
+  const std::vector<RefPtr<RenderPickerColumn>> &GetRenderPickerColumn() const {
+    return columns_;
+  }
 
-    const Dimension& GetColumnHeight() const
-    {
-        return columnHeight_;
-    }
+  const Dimension &GetColumnHeight() const { return columnHeight_; }
 
-    const std::vector<std::string>& GetRange() const
-    {
-        return range_;
-    }
+  const std::vector<std::string> &GetRange() const { return range_; }
 
-    uint32_t GetSelected() const
-    {
-        return selectedIndex_;
-    }
+  uint32_t GetSelected() const { return selectedIndex_; }
 
-    const PickerDate& GetStartDate() const
-    {
-        return startDateSolar_;
-    }
+  const PickerDate &GetStartDate() const { return startDateSolar_; }
 
-    const PickerDate& GetEndDate() const
-    {
-        return endDateSolar_;
-    }
-    
-    const PickerDate& GetSelectedDate() const
-    {
-        return selectedDate_;
-    }
+  const PickerDate &GetEndDate() const { return endDateSolar_; }
 
-    const std::string GetType() const
-    {
-        return type_;
-    }
+  const PickerDate &GetSelectedDate() const { return selectedDate_; }
+
+  const std::string GetType() const { return type_; }
 
 protected:
-    void OnTouchTestHit(const Offset&, const TouchRestrict&, TouchTestResult& result) override
-    {
-        if (data_ && !data_->GetSubsidiary()) {
-            result.emplace_back(rawDetect_);
-        }
+  void OnTouchTestHit(const Offset &, const TouchRestrict &,
+                      TouchTestResult &result) override {
+    if (data_ && !data_->GetSubsidiary()) {
+      result.emplace_back(rawDetect_);
     }
+  }
 
-    void SetTextOnCancel(const std::function<void(void)>& value)
-    {
-        onTextCancel_ = value;
-    }
+  void SetTextOnCancel(const std::function<void(void)> &value) {
+    onTextCancel_ = value;
+  }
 
-    void SetTextOnAccept(const std::function<void(const std::string&, double)>& value)
-    {
-        onTextAccept_ = value;
-    }
+  void SetTextOnAccept(
+      const std::function<void(const std::string &, double)> &value) {
+    onTextAccept_ = value;
+  }
 
-    void SetTextOnChange(const std::function<void(const std::string&, double)>& value)
-    {
-        onTextChange_ = value;
-    }
+  void SetTextOnChange(
+      const std::function<void(const std::string &, double)> &value) {
+    onTextChange_ = value;
+  }
 
-    void InitializeSelectedOption(const RefPtr<RenderPickerColumn>& pickerColumn);
-    const RefPtr<RenderBox> GetBgColorBox() const;
-    Size focusBoxSize_;
-    Offset focusBoxOffset_;
+  void InitializeSelectedOption(const RefPtr<RenderPickerColumn> &pickerColumn);
+  const RefPtr<RenderBox> GetBgColorBox() const;
+  Size focusBoxSize_;
+  Offset focusBoxOffset_;
 
-    RefPtr<PickerBaseComponent> data_;
-    std::vector<RefPtr<RenderPickerColumn>> columns_;
-    RefPtr<RenderBox> box_;
-    RefPtr<RenderNode> columnParent_;
+  RefPtr<PickerBaseComponent> data_;
+  std::vector<RefPtr<RenderPickerColumn>> columns_;
+  RefPtr<RenderBox> box_;
+  RefPtr<RenderNode> columnParent_;
 
-    std::function<void(void)> onTextCancel_;
-    std::function<void(const std::string&, double)> onTextAccept_;
-    std::function<void(const std::string&, double)> onTextChange_;
+  std::function<void(void)> onTextCancel_;
+  std::function<void(const std::string &, double)> onTextAccept_;
+  std::function<void(const std::string &, double)> onTextChange_;
 
 private:
-    void HandleFinish(bool success);
-    void HandleSwitch(bool checked);
-    void HandleColumnChange(const std::string& tag, bool isAdd, uint32_t index, bool needNotify);
+  void HandleFinish(bool success);
+  void HandleSwitch(bool checked);
+  void HandleColumnChange(const std::string &tag, bool isAdd, uint32_t index,
+                          bool needNotify);
 
-    void GetRenders();
-    void GetRenders(const RefPtr<RenderNode>& render);
-    void DealRenders(const RefPtr<RenderNode>& render);
-    void ClearRenders();
+  void GetRenders();
+  void GetRenders(const RefPtr<RenderNode> &render);
+  void DealRenders(const RefPtr<RenderNode> &render);
+  void ClearRenders();
 
-    void InitPickerAnimation();
+  void InitPickerAnimation();
 
-    void SetButtonHandler();
-    void SetSwitchHandler();
+  void SetButtonHandler();
+  void SetSwitchHandler();
 
-    void LayoutBoxes();
-    void LayoutColumns();
-    void SetOutBoxBorderRadius();
+  void LayoutBoxes();
+  void LayoutColumns();
+  void SetOutBoxBorderRadius();
 
-    void UpdateAccessibility();
-    void UpdateTextAccessibility(const RefPtr<AccessibilityNode>& node, const RefPtr<RenderText>& text);
-    void UpdateButtonAccessibility(const RefPtr<AccessibilityNode>& node, const RefPtr<RenderButton>& button);
-    void UpdateSwitchAccessibility(const RefPtr<AccessibilityNode>& node, const RefPtr<RenderCheckbox>& renderSwitch);
-    // used for inspector node in PC preview
-    void UpdatePickerDialogAccessibility(const RefPtr<AccessibilityNode>& node, const RefPtr<RenderBox>& box);
+  void UpdateAccessibility();
+  void UpdateTextAccessibility(const RefPtr<AccessibilityNode> &node,
+                               const RefPtr<RenderText> &text);
+  void UpdateButtonAccessibility(const RefPtr<AccessibilityNode> &node,
+                                 const RefPtr<RenderButton> &button);
+  void UpdateSwitchAccessibility(const RefPtr<AccessibilityNode> &node,
+                                 const RefPtr<RenderCheckbox> &renderSwitch);
+  // used for inspector node in PC preview
+  void UpdatePickerDialogAccessibility(const RefPtr<AccessibilityNode> &node,
+                                       const RefPtr<RenderBox> &box);
 
-    void SetTriangleHandler();
-    void HandleTriangleClick(bool value);
+  void SetTriangleHandler();
+  void HandleTriangleClick(bool value);
 
-    bool onChildTouchTest(const RefPtr<RenderNode>& child, const TouchRestrict& touchRestrict, TouchTestResult& result);
+  bool onChildTouchTest(const RefPtr<RenderNode> &child,
+                        const TouchRestrict &touchRestrict,
+                        TouchTestResult &result);
 
-    enum DialogStatus {
-        ACCEPT = 0,
-        CANCEL,
-        UPDATE,
-    };
+  enum DialogStatus {
+    ACCEPT = 0,
+    CANCEL,
+    UPDATE,
+  };
 
-    bool switchHandlerSetted_ = false;
-    bool hasLayout_ = false;
-    Dimension columnHeight_;
-    uint32_t selectedIndex_ = 0;
-    std::vector<std::string> range_ {""};
-    std::string type_ = "DatePickerType.Date";
-    PickerDate startDateSolar_ = PickerDate(1970, 1, 1);
-    PickerDate endDateSolar_ = PickerDate(2100, 12, 31);
-    PickerDate selectedDate_ = PickerDate::Current();
+  bool switchHandlerSetted_ = false;
+  bool hasLayout_ = false;
+  Dimension columnHeight_;
+  uint32_t selectedIndex_ = 0;
+  std::vector<std::string> range_{""};
+  std::string type_ = "DatePickerType.Date";
+  PickerDate startDateSolar_ = PickerDate(1970, 1, 1);
+  PickerDate endDateSolar_ = PickerDate(2100, 12, 31);
+  PickerDate selectedDate_ = PickerDate::Current();
 
-    std::function<void()> onCancelCallback_;
-    std::function<void(const std::shared_ptr<BaseEventInfo>&)> onChangeCallback_;
-    std::function<void(const std::string&)> onJSChangeCallback_;
-    std::function<void(const std::string&)> onColumnChangeCallback_;
-    std::function<void(const std::string&)> onDialogAccept_;
-    std::function<void()> onDialogCancel_;
-    std::function<void(const std::string&)> onDialogChange_;
-    RefPtr<RenderText> title_;
-    RefPtr<RenderTriangle> triangle_;
-    RefPtr<RenderDisplay> lunarDisplay_;
-    RefPtr<RenderDisplay> buttonsDisplay_;
-    RefPtr<RenderStack> stack_;
-    RefPtr<RenderBox> outBox_;
-    RefPtr<RenderButton> cancel_;
-    RefPtr<RenderButton> ok_;
-    RefPtr<RenderCheckbox> switch_;
-    RefPtr<RenderText> lunarText_;
-    RefPtr<RawRecognizer> rawDetect_ = AceType::MakeRefPtr<RawRecognizer>();
+  std::function<void()> onCancelCallback_;
+  std::function<void(const std::shared_ptr<BaseEventInfo> &)> onChangeCallback_;
+  std::function<void(const std::string &)> onJSChangeCallback_;
+  std::function<void(const std::string &)> onColumnChangeCallback_;
+  std::function<void(const std::string &)> onDialogAccept_;
+  std::function<void()> onDialogCancel_;
+  std::function<void(const std::string &)> onDialogChange_;
+  RefPtr<RenderText> title_;
+  RefPtr<RenderTriangle> triangle_;
+  RefPtr<RenderDisplay> lunarDisplay_;
+  RefPtr<RenderDisplay> buttonsDisplay_;
+  RefPtr<RenderStack> stack_;
+  RefPtr<RenderBox> outBox_;
+  RefPtr<RenderButton> cancel_;
+  RefPtr<RenderButton> ok_;
+  RefPtr<RenderCheckbox> switch_;
+  RefPtr<RenderText> lunarText_;
+  RefPtr<RawRecognizer> rawDetect_ = AceType::MakeRefPtr<RawRecognizer>();
 };
 
 } // namespace OHOS::Ace

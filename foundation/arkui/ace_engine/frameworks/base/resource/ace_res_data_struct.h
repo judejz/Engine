@@ -23,27 +23,27 @@
 
 namespace OHOS::Ace {
 enum class KeyType : int32_t {
-    MCC = 0,
-    MNC = 1,
-    MNC_SHORT_LEN = 2,
-    ORIENTATION = 3,
-    COLOR_MODE = 4,
-    DEVICETYPE = 5,
-    RESOLUTION = 6,
-    LONGSCREEN = 7,
-    SCREENSHAPE = 8,
-    DECLARATIVE_COLOR_MODE = 9,
+  MCC = 0,
+  MNC = 1,
+  MNC_SHORT_LEN = 2,
+  ORIENTATION = 3,
+  COLOR_MODE = 4,
+  DEVICETYPE = 5,
+  RESOLUTION = 6,
+  LONGSCREEN = 7,
+  SCREENSHAPE = 8,
+  DECLARATIVE_COLOR_MODE = 9,
 };
 
 struct KeyParam {
-    KeyType keyType;
-    int32_t value;
+  KeyType keyType;
+  int32_t value;
 };
 
 enum class CompareResult : int32_t {
-    PREFERRED = 0,
-    NOT_PREFERRED = 1,
-    EQUAL_RES = 2,
+  PREFERRED = 0,
+  NOT_PREFERRED = 1,
+  EQUAL_RES = 2,
 };
 
 } // namespace OHOS::Ace

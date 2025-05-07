@@ -16,8 +16,8 @@
 #include <string>
 
 #include "base_shape_pattern_test_ng.h"
-#include "gtest/gtest.h"
 #include "test/mock/core/rosen/mock_canvas.h"
+#include "gtest/gtest.h"
 
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/shape/path_model_ng.h"
@@ -42,64 +42,68 @@ const std::string PATH_CMD_004 = "M0 0 L0 0 L0 0 Z";
 
 class PathPatternTestNg : public BaseShapePatternTestNg {
 public:
-    RefPtr<FrameNode> CreadFrameNode() override
-    {
-        PathModelNG().Create();
-        return AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    }
+  RefPtr<FrameNode> CreadFrameNode() override {
+    PathModelNG().Create();
+    return AceType::DynamicCast<FrameNode>(
+        ViewStackProcessor::GetInstance()->GetMainElementNode());
+  }
 
-    void Draw(RefPtr<FrameNode> frameNode) override
-    {
-        EXPECT_EQ(frameNode == nullptr, false);
-        auto pattern = frameNode->GetPattern<PathPattern>();
-        EXPECT_EQ(pattern == nullptr, false);
-        auto layoutProperty = frameNode->GetLayoutProperty();
-        EXPECT_EQ(layoutProperty == nullptr, false);
-        auto layoutAlgorithm = AceType::DynamicCast<ShapeLayoutAlgorithm>(pattern->CreateLayoutAlgorithm());
-        EXPECT_EQ(layoutAlgorithm == nullptr, false);
-        LayoutConstraintF layoutConstraint;
-        layoutConstraint.percentReference.SetWidth(WIDTH);
-        layoutConstraint.percentReference.SetHeight(HEIGHT);
-        layoutConstraint.selfIdealSize.SetWidth(WIDTH);
-        layoutConstraint.selfIdealSize.SetHeight(HEIGHT);
-        layoutProperty->UpdateLayoutConstraint(layoutConstraint);
-        layoutProperty->UpdateContentConstraint();
-        auto size = layoutAlgorithm->MeasureContent(layoutProperty->CreateContentConstraint(), nullptr);
-        EXPECT_EQ(size.has_value(), true);
-        auto paintMethod = pattern->CreateNodePaintMethod();
-        EXPECT_EQ(paintMethod == nullptr, false);
-        frameNode->GetGeometryNode()->SetContentSize(size.value());
-        auto paintWrapper = AceType::MakeRefPtr<PaintWrapper>(frameNode->GetRenderContext(),
-            frameNode->GetGeometryNode()->Clone(), frameNode->GetPaintProperty<ShapePaintProperty>());
-        EXPECT_EQ(paintWrapper == nullptr, false);
-        auto contentDraw = paintMethod->GetContentDrawFunction(AceType::RawPtr(paintWrapper));
-        EXPECT_EQ(contentDraw == nullptr, false);
-        std::shared_ptr<SkCanvas> canvas = std::make_shared<SkCanvas>();
-        Testing::MockCanvas rsCavas(&canvas);
-        contentDraw(rsCavas);
-    }
+  void Draw(RefPtr<FrameNode> frameNode) override {
+    EXPECT_EQ(frameNode == nullptr, false);
+    auto pattern = frameNode->GetPattern<PathPattern>();
+    EXPECT_EQ(pattern == nullptr, false);
+    auto layoutProperty = frameNode->GetLayoutProperty();
+    EXPECT_EQ(layoutProperty == nullptr, false);
+    auto layoutAlgorithm = AceType::DynamicCast<ShapeLayoutAlgorithm>(
+        pattern->CreateLayoutAlgorithm());
+    EXPECT_EQ(layoutAlgorithm == nullptr, false);
+    LayoutConstraintF layoutConstraint;
+    layoutConstraint.percentReference.SetWidth(WIDTH);
+    layoutConstraint.percentReference.SetHeight(HEIGHT);
+    layoutConstraint.selfIdealSize.SetWidth(WIDTH);
+    layoutConstraint.selfIdealSize.SetHeight(HEIGHT);
+    layoutProperty->UpdateLayoutConstraint(layoutConstraint);
+    layoutProperty->UpdateContentConstraint();
+    auto size = layoutAlgorithm->MeasureContent(
+        layoutProperty->CreateContentConstraint(), nullptr);
+    EXPECT_EQ(size.has_value(), true);
+    auto paintMethod = pattern->CreateNodePaintMethod();
+    EXPECT_EQ(paintMethod == nullptr, false);
+    frameNode->GetGeometryNode()->SetContentSize(size.value());
+    auto paintWrapper = AceType::MakeRefPtr<PaintWrapper>(
+        frameNode->GetRenderContext(), frameNode->GetGeometryNode()->Clone(),
+        frameNode->GetPaintProperty<ShapePaintProperty>());
+    EXPECT_EQ(paintWrapper == nullptr, false);
+    auto contentDraw =
+        paintMethod->GetContentDrawFunction(AceType::RawPtr(paintWrapper));
+    EXPECT_EQ(contentDraw == nullptr, false);
+    std::shared_ptr<SkCanvas> canvas = std::make_shared<SkCanvas>();
+    Testing::MockCanvas rsCavas(&canvas);
+    contentDraw(rsCavas);
+  }
 
-    void CheckCommands(bool hasValue)
-    {
-        auto pathModelNG = PathModelNG();
-        pathModelNG.Create();
-        auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-        EXPECT_EQ(frameNode == nullptr, false);
-        if (hasValue) {
-            pathModelNG.SetCommands(PATH_CMD);
-        }
-        auto shapeAbstactModel = ShapeAbstractModelNG();
-        SetSize(shapeAbstactModel);
-        ViewStackProcessor::GetInstance()->Pop();
-        auto pathPaintProperty = frameNode->GetPaintProperty<PathPaintProperty>();
-        if (hasValue) {
-            EXPECT_EQ(pathPaintProperty->HasCommands(), true);
-            EXPECT_STREQ(pathPaintProperty->GetCommandsValue().c_str(), PATH_CMD.c_str());
-        } else {
-            EXPECT_EQ(pathPaintProperty->HasCommands(), false);
-        }
-        Draw(frameNode);
+  void CheckCommands(bool hasValue) {
+    auto pathModelNG = PathModelNG();
+    pathModelNG.Create();
+    auto frameNode = AceType::DynamicCast<FrameNode>(
+        ViewStackProcessor::GetInstance()->GetMainElementNode());
+    EXPECT_EQ(frameNode == nullptr, false);
+    if (hasValue) {
+      pathModelNG.SetCommands(PATH_CMD);
     }
+    auto shapeAbstactModel = ShapeAbstractModelNG();
+    SetSize(shapeAbstactModel);
+    ViewStackProcessor::GetInstance()->Pop();
+    auto pathPaintProperty = frameNode->GetPaintProperty<PathPaintProperty>();
+    if (hasValue) {
+      EXPECT_EQ(pathPaintProperty->HasCommands(), true);
+      EXPECT_STREQ(pathPaintProperty->GetCommandsValue().c_str(),
+                   PATH_CMD.c_str());
+    } else {
+      EXPECT_EQ(pathPaintProperty->HasCommands(), false);
+    }
+    Draw(frameNode);
+  }
 };
 
 /**
@@ -108,9 +112,8 @@ public:
  * @tc.type: FUNC
  */
 
-HWTEST_F(PathPatternTestNg, COMMONDS001, TestSize.Level1)
-{
-    CheckCommands(true);
+HWTEST_F(PathPatternTestNg, COMMONDS001, TestSize.Level1) {
+  CheckCommands(true);
 }
 
 /**
@@ -119,64 +122,79 @@ HWTEST_F(PathPatternTestNg, COMMONDS001, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(PathPatternTestNg, COMMONDS002, TestSize.Level1)
-{
-    CheckCommands(false);
+HWTEST_F(PathPatternTestNg, COMMONDS002, TestSize.Level1) {
+  CheckCommands(false);
 }
 
-HWTEST_F(PathPatternTestNg, COMMONDS003, TestSize.Level1)
-{
-    auto pathModelNG = PathModelNG();
-    pathModelNG.Create();
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    auto pattern = frameNode->GetPattern<PathPattern>();
-    auto layoutAlgorithm = AceType::DynamicCast<ShapeLayoutAlgorithm>(pattern->CreateLayoutAlgorithm());
-    auto layoutProperty = frameNode->GetLayoutProperty();
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    RefPtr<LayoutWrapperNode> layoutWrapper =
-        AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, geometryNode, frameNode->GetLayoutProperty());
-    LayoutConstraintF layoutConstraint;
-    layoutConstraint.selfIdealSize = OptionalSize<float> { -1, std::nullopt };
-    layoutProperty->UpdateLayoutConstraint(layoutConstraint);
-    layoutProperty->UpdateContentConstraint();
-    auto host = AccessibilityManager::RawPtr(layoutWrapper)->GetHostNode();
-    auto paintProperty = host->GetPaintProperty<PathPaintProperty>();
-    auto lineWidth = static_cast<float>(paintProperty->GetStrokeWidthValue(DEFAULT_STROKE_WIDTH).ConvertToPx());
-    /**
-     * @tc.desc: Call MeasureContent(IsValid = FALSE; propertiesFromAncestor_ = TRUE;
-     *           right && bottom = FALSE; right = FALSE; bottom = FALSE)
-     */
-    pathModelNG.SetCommands(PATH_CMD_001);
-    auto size01 = layoutAlgorithm->MeasureContent(
-        layoutProperty->CreateContentConstraint(), AccessibilityManager::RawPtr(layoutWrapper));
-    EXPECT_NE(size01, layoutProperty->CreateContentConstraint().selfIdealSize.ConvertToSizeT());
-    EXPECT_EQ(size01, SizeF(300.0f, 300.0f));
-    /**
-     * @tc.desc: Call MeasureContent(IsValid = FALSE; propertiesFromAncestor_ = TRUE;
-     *           right && bottom = FALSE; right = FALSE; bottom = TRUE)
-     */
-    pathModelNG.SetCommands(PATH_CMD_002);
-    auto size02 = layoutAlgorithm->MeasureContent(
-        layoutProperty->CreateContentConstraint(), AccessibilityManager::RawPtr(layoutWrapper));
-    EXPECT_NE(size02, layoutProperty->CreateContentConstraint().selfIdealSize.ConvertToSizeT());
-    EXPECT_EQ(size02, SizeF(300.0f, (0.0f + lineWidth)));
-    /**
-     * @tc.desc: Call MeasureContent(IsValid = FALSE; propertiesFromAncestor_ = TRUE;
-     *           right && bottom = FALSE; right = TRUE; bottom = FALSE)
-     */
-    pathModelNG.SetCommands(PATH_CMD_003);
-    auto size03 = layoutAlgorithm->MeasureContent(
-        layoutProperty->CreateContentConstraint(), AccessibilityManager::RawPtr(layoutWrapper));
-    EXPECT_NE(size03, layoutProperty->CreateContentConstraint().selfIdealSize.ConvertToSizeT());
-    EXPECT_EQ(size03, SizeF((0.0f + lineWidth), 300.0f));
-    /**
-     * @tc.desc: Call MeasureContent(IsValid = FALSE; propertiesFromAncestor_ = TRUE; right && bottom = TRUE)
-     */
-    pathModelNG.SetCommands(PATH_CMD_004);
-    auto size04 = layoutAlgorithm->MeasureContent(
-        layoutProperty->CreateContentConstraint(), AccessibilityManager::RawPtr(layoutWrapper));
-    EXPECT_NE(size04, layoutProperty->CreateContentConstraint().selfIdealSize.ConvertToSizeT());
-    EXPECT_EQ(size04, SizeF());
+HWTEST_F(PathPatternTestNg, COMMONDS003, TestSize.Level1) {
+  auto pathModelNG = PathModelNG();
+  pathModelNG.Create();
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  auto pattern = frameNode->GetPattern<PathPattern>();
+  auto layoutAlgorithm = AceType::DynamicCast<ShapeLayoutAlgorithm>(
+      pattern->CreateLayoutAlgorithm());
+  auto layoutProperty = frameNode->GetLayoutProperty();
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  RefPtr<LayoutWrapperNode> layoutWrapper =
+      AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, geometryNode,
+                                             frameNode->GetLayoutProperty());
+  LayoutConstraintF layoutConstraint;
+  layoutConstraint.selfIdealSize = OptionalSize<float>{-1, std::nullopt};
+  layoutProperty->UpdateLayoutConstraint(layoutConstraint);
+  layoutProperty->UpdateContentConstraint();
+  auto host = AccessibilityManager::RawPtr(layoutWrapper)->GetHostNode();
+  auto paintProperty = host->GetPaintProperty<PathPaintProperty>();
+  auto lineWidth = static_cast<float>(
+      paintProperty->GetStrokeWidthValue(DEFAULT_STROKE_WIDTH).ConvertToPx());
+  /**
+   * @tc.desc: Call MeasureContent(IsValid = FALSE; propertiesFromAncestor_ =
+   * TRUE; right && bottom = FALSE; right = FALSE; bottom = FALSE)
+   */
+  pathModelNG.SetCommands(PATH_CMD_001);
+  auto size01 = layoutAlgorithm->MeasureContent(
+      layoutProperty->CreateContentConstraint(),
+      AccessibilityManager::RawPtr(layoutWrapper));
+  EXPECT_NE(
+      size01,
+      layoutProperty->CreateContentConstraint().selfIdealSize.ConvertToSizeT());
+  EXPECT_EQ(size01, SizeF(300.0f, 300.0f));
+  /**
+   * @tc.desc: Call MeasureContent(IsValid = FALSE; propertiesFromAncestor_ =
+   * TRUE; right && bottom = FALSE; right = FALSE; bottom = TRUE)
+   */
+  pathModelNG.SetCommands(PATH_CMD_002);
+  auto size02 = layoutAlgorithm->MeasureContent(
+      layoutProperty->CreateContentConstraint(),
+      AccessibilityManager::RawPtr(layoutWrapper));
+  EXPECT_NE(
+      size02,
+      layoutProperty->CreateContentConstraint().selfIdealSize.ConvertToSizeT());
+  EXPECT_EQ(size02, SizeF(300.0f, (0.0f + lineWidth)));
+  /**
+   * @tc.desc: Call MeasureContent(IsValid = FALSE; propertiesFromAncestor_ =
+   * TRUE; right && bottom = FALSE; right = TRUE; bottom = FALSE)
+   */
+  pathModelNG.SetCommands(PATH_CMD_003);
+  auto size03 = layoutAlgorithm->MeasureContent(
+      layoutProperty->CreateContentConstraint(),
+      AccessibilityManager::RawPtr(layoutWrapper));
+  EXPECT_NE(
+      size03,
+      layoutProperty->CreateContentConstraint().selfIdealSize.ConvertToSizeT());
+  EXPECT_EQ(size03, SizeF((0.0f + lineWidth), 300.0f));
+  /**
+   * @tc.desc: Call MeasureContent(IsValid = FALSE; propertiesFromAncestor_ =
+   * TRUE; right && bottom = TRUE)
+   */
+  pathModelNG.SetCommands(PATH_CMD_004);
+  auto size04 = layoutAlgorithm->MeasureContent(
+      layoutProperty->CreateContentConstraint(),
+      AccessibilityManager::RawPtr(layoutWrapper));
+  EXPECT_NE(
+      size04,
+      layoutProperty->CreateContentConstraint().selfIdealSize.ConvertToSizeT());
+  EXPECT_EQ(size04, SizeF());
 }
 
 } // namespace OHOS::Ace::NG

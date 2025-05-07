@@ -19,17 +19,16 @@
 
 namespace OHOS::Ace {
 
-void RosenFontManager::VaryFontCollectionWithFontWeightScale()
-{
-    if (GreatNotEqual(fontWeightScale_, 0.0)) {
-        RosenFontCollection::GetInstance().VaryFontCollectionWithFontWeightScale(fontWeightScale_);
-        NotifyVariationNodes();
-    }
+void RosenFontManager::VaryFontCollectionWithFontWeightScale() {
+  if (GreatNotEqual(fontWeightScale_, 0.0)) {
+    RosenFontCollection::GetInstance().VaryFontCollectionWithFontWeightScale(
+        fontWeightScale_);
+    NotifyVariationNodes();
+  }
 }
 
-void RosenFontManager::LoadSystemFont()
-{
-    RosenFontCollection::GetInstance().LoadSystemFont();
+void RosenFontManager::LoadSystemFont() {
+  RosenFontCollection::GetInstance().LoadSystemFont();
 }
 
 } // namespace OHOS::Ace

@@ -30,99 +30,91 @@ class GestureEventHub;
 class PanRecognizer;
 
 class PanEvent : public virtual AceType {
-    DECLARE_ACE_TYPE(PanEvent, AceType)
+  DECLARE_ACE_TYPE(PanEvent, AceType)
 public:
-    PanEvent(GestureEventFunc&& actionStart, GestureEventFunc&& actionUpdate, GestureEventFunc&& actionEnd,
-        GestureEventNoParameter&& actionCancel)
-        : actionStart_(std::move(actionStart)), actionUpdate_(std::move(actionUpdate)),
-          actionEnd_(std::move(actionEnd)), actionCancel_(std::move(actionCancel))
-    {}
-    ~PanEvent() override = default;
+  PanEvent(GestureEventFunc &&actionStart, GestureEventFunc &&actionUpdate,
+           GestureEventFunc &&actionEnd, GestureEventNoParameter &&actionCancel)
+      : actionStart_(std::move(actionStart)),
+        actionUpdate_(std::move(actionUpdate)),
+        actionEnd_(std::move(actionEnd)),
+        actionCancel_(std::move(actionCancel)) {}
+  ~PanEvent() override = default;
 
-    const GestureEventFunc& GetActionStartEventFunc() const
-    {
-        return actionStart_;
-    }
+  const GestureEventFunc &GetActionStartEventFunc() const {
+    return actionStart_;
+  }
 
-    const GestureEventFunc& GetActionUpdateEventFunc() const
-    {
-        return actionUpdate_;
-    }
+  const GestureEventFunc &GetActionUpdateEventFunc() const {
+    return actionUpdate_;
+  }
 
-    const GestureEventFunc& GetActionEndEventFunc() const
-    {
-        return actionEnd_;
-    }
+  const GestureEventFunc &GetActionEndEventFunc() const { return actionEnd_; }
 
-    const GestureEventNoParameter& GetActionCancelEventFunc() const
-    {
-        return actionCancel_;
-    }
+  const GestureEventNoParameter &GetActionCancelEventFunc() const {
+    return actionCancel_;
+  }
 
 private:
-    GestureEventFunc actionStart_;
-    GestureEventFunc actionUpdate_;
-    GestureEventFunc actionEnd_;
-    GestureEventNoParameter actionCancel_;
+  GestureEventFunc actionStart_;
+  GestureEventFunc actionUpdate_;
+  GestureEventFunc actionEnd_;
+  GestureEventNoParameter actionCancel_;
 };
 
 class ACE_FORCE_EXPORT PanEventActuator : public GestureEventActuator {
-    DECLARE_ACE_TYPE(PanEventActuator, GestureEventActuator)
+  DECLARE_ACE_TYPE(PanEventActuator, GestureEventActuator)
 public:
-    PanEventActuator(const WeakPtr<GestureEventHub>& gestureEventHub, PanDirection direction, int32_t fingers,
-        float distance, bool isOverrideDistance = false);
-    ~PanEventActuator() override = default;
+  PanEventActuator(const WeakPtr<GestureEventHub> &gestureEventHub,
+                   PanDirection direction, int32_t fingers, float distance,
+                   bool isOverrideDistance = false);
+  ~PanEventActuator() override = default;
 
-    void ReplacePanEvent(const RefPtr<PanEvent>& panEvent)
-    {
-        if (userCallback_) {
-            userCallback_.Reset();
-        }
-        userCallback_ = panEvent;
+  void ReplacePanEvent(const RefPtr<PanEvent> &panEvent) {
+    if (userCallback_) {
+      userCallback_.Reset();
     }
+    userCallback_ = panEvent;
+  }
 
-    void AddPanEvent(const RefPtr<PanEvent>& panEvent)
-    {
-        if (panEvents_.empty()) {
-            panEvents_.emplace_back(panEvent);
-            return;
-        }
-        if (std::find(panEvents_.begin(), panEvents_.end(), panEvent) == panEvents_.end()) {
-            panEvents_.emplace_back(panEvent);
-        }
+  void AddPanEvent(const RefPtr<PanEvent> &panEvent) {
+    if (panEvents_.empty()) {
+      panEvents_.emplace_back(panEvent);
+      return;
     }
-
-    void RemovePanEvent(const RefPtr<PanEvent>& panEvent)
-    {
-        panEvents_.remove(panEvent);
+    if (std::find(panEvents_.begin(), panEvents_.end(), panEvent) ==
+        panEvents_.end()) {
+      panEvents_.emplace_back(panEvent);
     }
+  }
 
-    void SetPanEventType(GestureTypeName typeName);
+  void RemovePanEvent(const RefPtr<PanEvent> &panEvent) {
+    panEvents_.remove(panEvent);
+  }
 
-    void OnCollectTouchTarget(const OffsetF& coordinateOffset, const TouchRestrict& touchRestrict,
-        const GetEventTargetImpl& getEventTargetImpl, TouchTestResult& result,
-        ResponseLinkResult& responseLinkResult) override;
+  void SetPanEventType(GestureTypeName typeName);
 
-    PanDirection GetDirection() const
-    {
-        return direction_;
-    }
+  void OnCollectTouchTarget(const OffsetF &coordinateOffset,
+                            const TouchRestrict &touchRestrict,
+                            const GetEventTargetImpl &getEventTargetImpl,
+                            TouchTestResult &result,
+                            ResponseLinkResult &responseLinkResult) override;
 
-    void SetIsAllowMouse(bool isAllowMouse) const
-    {
-        CHECK_NULL_VOID(panRecognizer_);
-        panRecognizer_->SetIsAllowMouse(isAllowMouse);
-    }
+  PanDirection GetDirection() const { return direction_; }
+
+  void SetIsAllowMouse(bool isAllowMouse) const {
+    CHECK_NULL_VOID(panRecognizer_);
+    panRecognizer_->SetIsAllowMouse(isAllowMouse);
+  }
 
 private:
-    WeakPtr<GestureEventHub> gestureEventHub_;
-    std::list<RefPtr<PanEvent>> panEvents_;
-    RefPtr<PanEvent> userCallback_;
-    RefPtr<PanRecognizer> panRecognizer_;
+  WeakPtr<GestureEventHub> gestureEventHub_;
+  std::list<RefPtr<PanEvent>> panEvents_;
+  RefPtr<PanEvent> userCallback_;
+  RefPtr<PanRecognizer> panRecognizer_;
 
-    PanDirection direction_;
-    int32_t fingers_ = 1;
-    float distance_ = 0.0;
+  PanDirection direction_;
+  int32_t fingers_ = 1;
+  float distance_ = 0.0;
 };
 
 } // namespace OHOS::Ace::NG

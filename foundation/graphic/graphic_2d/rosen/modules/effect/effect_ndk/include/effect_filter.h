@@ -51,7 +51,8 @@ extern "C" {
  * @since 12
  * @version 1.0
  */
-EffectErrorCode OH_Filter_CreateEffect(OH_PixelmapNative* pixelmap, OH_Filter** filter);
+EffectErrorCode OH_Filter_CreateEffect(OH_PixelmapNative *pixelmap,
+                                       OH_Filter **filter);
 
 /**
  * @brief Release an <b>OH_Filter</b> object.
@@ -62,7 +63,7 @@ EffectErrorCode OH_Filter_CreateEffect(OH_PixelmapNative* pixelmap, OH_Filter** 
  * @since 12
  * @version 1.0
  */
-EffectErrorCode OH_Filter_Release(OH_Filter* filter);
+EffectErrorCode OH_Filter_Release(OH_Filter *filter);
 
 /**
  * @brief Creates a blur effect and then add to the filter.
@@ -74,7 +75,7 @@ EffectErrorCode OH_Filter_Release(OH_Filter* filter);
  * @since 12
  * @version 1.0
  */
-EffectErrorCode OH_Filter_Blur(OH_Filter* filter, float radius);
+EffectErrorCode OH_Filter_Blur(OH_Filter *filter, float radius);
 
 /**
  * @brief Creates a brighten effect and then add to the filter.
@@ -86,7 +87,7 @@ EffectErrorCode OH_Filter_Blur(OH_Filter* filter, float radius);
  * @since 12
  * @version 1.0
  */
-EffectErrorCode OH_Filter_Brighten(OH_Filter* filter, float brightness);
+EffectErrorCode OH_Filter_Brighten(OH_Filter *filter, float brightness);
 
 /**
  * @brief Creates a gray scale effect and then add to the filter.
@@ -97,7 +98,7 @@ EffectErrorCode OH_Filter_Brighten(OH_Filter* filter, float brightness);
  * @since 12
  * @version 1.0
  */
-EffectErrorCode OH_Filter_GrayScale(OH_Filter* filter);
+EffectErrorCode OH_Filter_GrayScale(OH_Filter *filter);
 
 /**
  * @brief Creates a invert effect and then add to the filter.
@@ -108,19 +109,21 @@ EffectErrorCode OH_Filter_GrayScale(OH_Filter* filter);
  * @since 12
  * @version 1.0
  */
-EffectErrorCode OH_Filter_Invert(OH_Filter* filter);
+EffectErrorCode OH_Filter_Invert(OH_Filter *filter);
 
 /**
  * @brief Creates a effect with a matrix and then add to the filter.
  *
  * @syscap SystemCapability.Multimedia.Image.Core
  * @param filter The OH_Filter pointer will be operated.
- * @param matrix The {@link OH_Filter_ColorMatrix} pointer to create a custom effect.
+ * @param matrix The {@link OH_Filter_ColorMatrix} pointer to create a custom
+ * effect.
  * @return Returns {@link EffectErrorCode}.
  * @since 12
  * @version 1.0
  */
-EffectErrorCode OH_Filter_SetColorMatrix(OH_Filter* filter, OH_Filter_ColorMatrix* matrix);
+EffectErrorCode OH_Filter_SetColorMatrix(OH_Filter *filter,
+                                         OH_Filter_ColorMatrix *matrix);
 
 /**
  * @brief Get a pixelmap with the filter effect.
@@ -132,7 +135,8 @@ EffectErrorCode OH_Filter_SetColorMatrix(OH_Filter* filter, OH_Filter_ColorMatri
  * @since 12
  * @version 1.0
  */
-EffectErrorCode OH_Filter_GetEffectPixelMap(OH_Filter* filter, OH_PixelmapNative** pixelmap);
+EffectErrorCode OH_Filter_GetEffectPixelMap(OH_Filter *filter,
+                                            OH_PixelmapNative **pixelmap);
 
 #ifdef __cplusplus
 }

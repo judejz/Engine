@@ -22,32 +22,31 @@ namespace OHOS::Ace {
 
 class RenderNode;
 class RelatedContainer : public virtual AceType {
-    DECLARE_ACE_TYPE(RelatedContainer, AceType);
+  DECLARE_ACE_TYPE(RelatedContainer, AceType);
 
 public:
-    virtual void OnRelatedStart() {}
-    virtual void OnRelatedPreScroll(const Offset& delta, Offset& consumed) {}
-    virtual void OnRelatedScroll(const Offset& delta, Offset& consumed) {}
-    virtual void OnRelatedEnd() {}
+  virtual void OnRelatedStart() {}
+  virtual void OnRelatedPreScroll(const Offset &delta, Offset &consumed) {}
+  virtual void OnRelatedScroll(const Offset &delta, Offset &consumed) {}
+  virtual void OnRelatedEnd() {}
 };
 
 class RelatedChild {
 public:
-    void InitRelatedParent(const WeakPtr<RenderNode>& weakParent);
-    bool IsRelatedEventEnable()
-    {
-        return enableRelatedEvent_ && relatedParent_.Upgrade();
-    };
-    void RelatedEventStart();
-    bool RelatedScrollEventPrepare(const Offset& delta);
-    bool RelatedScrollEventDoing(const Offset& delta);
-    void RelatedEventEnd();
+  void InitRelatedParent(const WeakPtr<RenderNode> &weakParent);
+  bool IsRelatedEventEnable() {
+    return enableRelatedEvent_ && relatedParent_.Upgrade();
+  };
+  void RelatedEventStart();
+  bool RelatedScrollEventPrepare(const Offset &delta);
+  bool RelatedScrollEventDoing(const Offset &delta);
+  void RelatedEventEnd();
 
 protected:
-    WeakPtr<RelatedContainer> relatedParent_;
+  WeakPtr<RelatedContainer> relatedParent_;
 
 private:
-    bool enableRelatedEvent_ = true;
+  bool enableRelatedEvent_ = true;
 };
 
 } // namespace OHOS::Ace

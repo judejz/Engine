@@ -24,8 +24,8 @@ namespace OHOS::Ace::NG {
 
 class ACE_EXPORT CircleModelNG : public OHOS::Ace::CircleModel {
 public:
-    void Create() override;
-    static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
+  void Create() override;
+  static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
 };
 
 } // namespace OHOS::Ace::NG

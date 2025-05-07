@@ -31,115 +31,70 @@ using CommonEvent = std::function<void()>;
 using TextureRefreshEnVent = std::function<void(uint32_t, uint64_t)>;
 // MediaPlayer is used to show and play meida
 class ACE_FORCE_EXPORT MediaPlayer : public virtual AceType {
-    DECLARE_ACE_TYPE(NG::MediaPlayer, AceType)
+  DECLARE_ACE_TYPE(NG::MediaPlayer, AceType)
 
 public:
-    MediaPlayer() = default;
-    ~MediaPlayer() override = default;
+  MediaPlayer() = default;
+  ~MediaPlayer() override = default;
 
-    static RefPtr<MediaPlayer> Create();
+  static RefPtr<MediaPlayer> Create();
 
-    virtual void CreateMediaPlayer() {}
+  virtual void CreateMediaPlayer() {}
 
-    virtual void ResetMediaPlayer() {}
+  virtual void ResetMediaPlayer() {}
 
-    virtual bool IsMediaPlayerValid()
-    {
-        return false;
-    }
+  virtual bool IsMediaPlayerValid() { return false; }
 
-    virtual void SetVolume(float leftVolume, float rightVolume) {}
+  virtual void SetVolume(float leftVolume, float rightVolume) {}
 
-    virtual void SetMediaMuted(int32_t type, bool isMuted) {}
+  virtual void SetMediaMuted(int32_t type, bool isMuted) {}
 
-    virtual bool SetSource(const std::string& /*src*/)
-    {
-        return false;
-    }
+  virtual bool SetSource(const std::string & /*src*/) { return false; }
 
-    virtual bool SetSourceByFd(int32_t fd)
-    {
-        return false;
-    }
+  virtual bool SetSourceByFd(int32_t fd) { return false; }
 
-    virtual void SetRenderSurface(const RefPtr<RenderSurface>& renderSurface) {}
+  virtual void SetRenderSurface(const RefPtr<RenderSurface> &renderSurface) {}
 
-    virtual void RegisterMediaPlayerEvent(PositionUpdatedEvent&& positionUpdatedEvent,
-        StateChangedEvent&& stateChangedEvent, CommonEvent&& errorEvent, CommonEvent&& resolutionChangeEvent,
-        CommonEvent&& startRenderFrameEvent)
-    {}
+  virtual void
+  RegisterMediaPlayerEvent(PositionUpdatedEvent &&positionUpdatedEvent,
+                           StateChangedEvent &&stateChangedEvent,
+                           CommonEvent &&errorEvent,
+                           CommonEvent &&resolutionChangeEvent,
+                           CommonEvent &&startRenderFrameEvent) {}
 
-    virtual void RegisterMediaPlayerSeekDoneEvent(SeekDoneEvent&& seekDoneEvent) {}
+  virtual void RegisterMediaPlayerSeekDoneEvent(SeekDoneEvent &&seekDoneEvent) {
+  }
 
-    virtual void RegisterTextureEvent(TextureRefreshEnVent&& textureRefreshEvent) {}
+  virtual void
+  RegisterTextureEvent(TextureRefreshEnVent &&textureRefreshEvent) {}
 
-    virtual int32_t GetDuration(int32_t& /*duration*/)
-    {
-        return -1;
-    }
+  virtual int32_t GetDuration(int32_t & /*duration*/) { return -1; }
 
-    virtual int32_t GetVideoWidth()
-    {
-        return -1;
-    }
+  virtual int32_t GetVideoWidth() { return -1; }
 
-    virtual int32_t GetVideoHeight()
-    {
-        return -1;
-    }
+  virtual int32_t GetVideoHeight() { return -1; }
 
-    virtual int32_t SetLooping(bool /*loop*/)
-    {
-        return -1;
-    }
+  virtual int32_t SetLooping(bool /*loop*/) { return -1; }
 
-    virtual int32_t SetPlaybackSpeed(float /*speed*/)
-    {
-        return -1;
-    }
+  virtual int32_t SetPlaybackSpeed(float /*speed*/) { return -1; }
 
-    virtual int32_t SetSurface()
-    {
-        return -1;
-    }
+  virtual int32_t SetSurface() { return -1; }
 
-    virtual int32_t PrepareAsync()
-    {
-        return -1;
-    }
+  virtual int32_t PrepareAsync() { return -1; }
 
-    virtual bool IsPlaying()
-    {
-        return false;
-    }
+  virtual bool IsPlaying() { return false; }
 
-    virtual int32_t Play()
-    {
-        return -1;
-    }
+  virtual int32_t Play() { return -1; }
 
-    virtual int32_t Pause()
-    {
-        return -1;
-    }
+  virtual int32_t Pause() { return -1; }
 
-    virtual int32_t Stop()
-    {
-        return -1;
-    }
+  virtual int32_t Stop() { return -1; }
 
-    virtual int32_t Seek(int32_t /*mSeconds*/, SeekMode /*mode*/)
-    {
-        return -1;
-    }
-    virtual int32_t FullScreenChange(bool isFullScreen)
-    {
-        return -1;
-    }
+  virtual int32_t Seek(int32_t /*mSeconds*/, SeekMode /*mode*/) { return -1; }
+  virtual int32_t FullScreenChange(bool isFullScreen) { return -1; }
 
 protected:
-
-    ACE_DISALLOW_COPY_AND_MOVE(MediaPlayer);
+  ACE_DISALLOW_COPY_AND_MOVE(MediaPlayer);
 };
 } // namespace OHOS::Ace::NG
 

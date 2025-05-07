@@ -22,32 +22,30 @@ namespace OHOS {
 namespace AAFwk {
 class Float final : public Object, public IFloat {
 public:
-    inline Float(float value) : value_(value)
-    {}
+  inline Float(float value) : value_(value) {}
 
-    inline ~Float()
-    {}
+  inline ~Float() {}
 
-    IINTERFACE_DECL();
+  IINTERFACE_DECL();
 
-    ErrCode GetValue(float &value) override; /* [out] */
+  ErrCode GetValue(float &value) override; /* [out] */
 
-    bool Equals(IObject &other) override; /* [in] */
+  bool Equals(IObject &other) override; /* [in] */
 
-    std::string ToString() override;
+  std::string ToString() override;
 
-    static sptr<IFloat> Box(float value); /* [in] */
+  static sptr<IFloat> Box(float value); /* [in] */
 
-    static float Unbox(IFloat *object); /* [in] */
+  static float Unbox(IFloat *object); /* [in] */
 
-    static sptr<IFloat> Parse(const std::string &str); /* [in] */
+  static sptr<IFloat> Parse(const std::string &str); /* [in] */
 
 public:
-    static constexpr char SIGNATURE = 'F';
+  static constexpr char SIGNATURE = 'F';
 
 private:
-    float value_;
+  float value_;
 };
-}  // namespace AAFwk
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_BASE_FLOAT_WRAPPER_H
+} // namespace AAFwk
+} // namespace OHOS
+#endif // OHOS_ABILITY_BASE_FLOAT_WRAPPER_H

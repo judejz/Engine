@@ -34,16 +34,16 @@ const uint32_t FLAG_DISAPPEAR_WEIGHT = 0x0040;
 const uint32_t FLAG_WEIGHT = 0x0080;
 const uint32_t FLAG_SELECTED_WEIGHT = 0x0100;
 struct PickerTextStyle {
-    std::optional<Color> textColor;
-    std::optional<Dimension> fontSize;
-    std::optional<FontWeight> fontWeight;
-    std::optional<std::vector<std::string>> fontFamily;
-    std::optional<Ace::FontStyle> fontStyle;
+  std::optional<Color> textColor;
+  std::optional<Dimension> fontSize;
+  std::optional<FontWeight> fontWeight;
+  std::optional<std::vector<std::string>> fontFamily;
+  std::optional<Ace::FontStyle> fontStyle;
 };
 struct PickerTextProperties {
-    PickerTextStyle disappearTextStyle_;
-    PickerTextStyle normalTextStyle_;
-    PickerTextStyle selectedTextStyle_;
+  PickerTextStyle disappearTextStyle_;
+  PickerTextStyle normalTextStyle_;
+  PickerTextStyle selectedTextStyle_;
 };
 
 // textpicker column kind
@@ -52,50 +52,50 @@ const uint32_t TEXT = 0x02;
 const uint32_t MIXTURE = 0x03;
 
 struct RangeContent {
-    std::string icon_;
-    std::string text_;
+  std::string icon_;
+  std::string text_;
 };
 
 struct TextCascadePickerOptions {
-    std::vector<std::string> rangeResult;
-    std::vector<TextCascadePickerOptions> children;
+  std::vector<std::string> rangeResult;
+  std::vector<TextCascadePickerOptions> children;
 };
 
 struct TextCascadePickerOptionsAttr {
-    bool isCascade = false;
-    bool isHasSelectAttr = false;
+  bool isCascade = false;
+  bool isHasSelectAttr = false;
 };
 
 struct DatePickerSettingData {
-    bool isLunar;
-    bool lunarswitch;
-    bool showTime;
-    bool useMilitary;
-    std::map<std::string, PickerDate> datePickerProperty;
-    std::map<std::string, PickerTime> timePickerProperty;
-    PickerTextProperties properties;
-    DateTimeType dateTimeOptions;
+  bool isLunar;
+  bool lunarswitch;
+  bool showTime;
+  bool useMilitary;
+  std::map<std::string, PickerDate> datePickerProperty;
+  std::map<std::string, PickerTime> timePickerProperty;
+  PickerTextProperties properties;
+  DateTimeType dateTimeOptions;
 };
 
 struct TextPickerSettingData {
-    std::vector<RangeContent> rangeVector;
-    uint32_t selected;
-    uint32_t columnKind;
-    Dimension height;
-    bool canLoop = true;
-    PickerTextProperties properties;
-    std::vector<uint32_t> selectedValues;
-    std::vector<std::string> values;
-    std::vector<NG::TextCascadePickerOptions> options;
-    NG::TextCascadePickerOptionsAttr attr;
+  std::vector<RangeContent> rangeVector;
+  uint32_t selected;
+  uint32_t columnKind;
+  Dimension height;
+  bool canLoop = true;
+  PickerTextProperties properties;
+  std::vector<uint32_t> selectedValues;
+  std::vector<std::string> values;
+  std::vector<NG::TextCascadePickerOptions> options;
+  NG::TextCascadePickerOptionsAttr attr;
 };
 
 struct TimePickerSettingData {
-    bool isUseMilitaryTime;
-    PickerDate dialogTitleDate;
-    PickerTextProperties properties;
-    DateTimeType dateTimeOptions;
-    bool showSecond;
+  bool isUseMilitaryTime;
+  PickerDate dialogTitleDate;
+  PickerTextProperties properties;
+  DateTimeType dateTimeOptions;
+  bool showSecond;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PICKER_PICKER_TYPE_DEFINE_H

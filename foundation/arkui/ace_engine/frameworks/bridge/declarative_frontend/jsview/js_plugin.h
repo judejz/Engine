@@ -22,14 +22,14 @@
 namespace OHOS::Ace::Framework {
 class JSPlugin : public JSViewAbstract, public JSInteractableView {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
 
-    static void JsSize(const JSCallbackInfo& info);
-    static void JsWidth(const JSCallbackInfo& info);
-    static void JsHeight(const JSCallbackInfo& info);
-    static void JsOnComplete(const JSCallbackInfo& info);
-    static void JsOnError(const JSCallbackInfo& info);
+  static void JsSize(const JSCallbackInfo &info);
+  static void JsWidth(const JSCallbackInfo &info);
+  static void JsHeight(const JSCallbackInfo &info);
+  static void JsOnComplete(const JSCallbackInfo &info);
+  static void JsOnError(const JSCallbackInfo &info);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_PLUGIN_COMPONENT_H

@@ -15,118 +15,114 @@
 
 #include "adapter/preview/entrance/editing/text_input_client_mgr.h"
 
-#include "base/utils/string_utils.h"
+#include "adapter/preview/entrance/editing/text_input_impl.h"
 #include "base/memory/ace_type.h"
+#include "base/utils/string_utils.h"
 #include "core/common/ime/constant.h"
-#include "core/common/ime/text_selection.h"
 #include "core/common/ime/text_editing_value.h"
 #include "core/common/ime/text_input_proxy.h"
-#include "adapter/preview/entrance/editing/text_input_impl.h"
+#include "core/common/ime/text_selection.h"
 
 namespace OHOS::Ace::Platform {
 
-TextInputClientMgr::TextInputClientMgr() : clientId_(IME_CLIENT_ID_NONE), currentConnection_(nullptr)
-{}
+TextInputClientMgr::TextInputClientMgr()
+    : clientId_(IME_CLIENT_ID_NONE), currentConnection_(nullptr) {}
 
 TextInputClientMgr::~TextInputClientMgr() = default;
 
-void TextInputClientMgr::InitTextInputProxy()
-{
-    // Initial the proxy of Input method
-    TextInputProxy::GetInstance().SetDelegate(std::make_unique<TextInputImpl>());
+void TextInputClientMgr::InitTextInputProxy() {
+  // Initial the proxy of Input method
+  TextInputProxy::GetInstance().SetDelegate(std::make_unique<TextInputImpl>());
 }
 
-void TextInputClientMgr::SetClientId(const int32_t clientId)
-{
-    clientId_ = clientId;
+void TextInputClientMgr::SetClientId(const int32_t clientId) {
+  clientId_ = clientId;
 }
 
-void TextInputClientMgr::ResetClientId()
-{
-    SetClientId(IME_CLIENT_ID_NONE);
+void TextInputClientMgr::ResetClientId() { SetClientId(IME_CLIENT_ID_NONE); }
+
+bool TextInputClientMgr::IsValidClientId() const {
+  return clientId_ != IME_CLIENT_ID_NONE;
 }
 
-bool TextInputClientMgr::IsValidClientId() const
-{
-    return clientId_ != IME_CLIENT_ID_NONE;
-}
-
-bool TextInputClientMgr::AddCharacter(const wchar_t wideChar)
-{
-    LOGI("The unicode of inputed character is: %{public}d.", static_cast<int32_t>(wideChar));
-    if (!IsValidClientId()) {
-        return false;
-    }
-    std::wstring appendElement(1, wideChar);
-    auto textEditingValue = std::make_shared<TextEditingValue>();
-    textEditingValue->text = textEditingValue_.GetBeforeSelection() + StringUtils::ToString(appendElement) +
-        textEditingValue_.GetAfterSelection();
-    textEditingValue->UpdateSelection(std::max(textEditingValue_.selection.GetStart(), 0) + appendElement.length());
-    SetTextEditingValue(*textEditingValue);
-    return UpdateEditingValue(textEditingValue);
-}
-
-void TextInputClientMgr::SetTextEditingValue(const TextEditingValue& textEditingValue)
-{
-    textEditingValue_ = textEditingValue;
-}
-
-void TextInputClientMgr::SetCurrentConnection(const RefPtr<TextInputConnection>& currentConnection)
-{
-    currentConnection_ = currentConnection;
-}
-
-bool TextInputClientMgr::IsCurrentConnection(const TextInputConnection* connection) const
-{
-    return currentConnection_ == connection;
-}
-
-bool TextInputClientMgr::UpdateEditingValue(const std::shared_ptr<TextEditingValue>& value, bool needFireChangeEvent)
-{
-#if defined(PREVIEW)
+bool TextInputClientMgr::AddCharacter(const wchar_t wideChar) {
+  LOGI("The unicode of inputed character is: %{public}d.",
+       static_cast<int32_t>(wideChar));
+  if (!IsValidClientId()) {
     return false;
+  }
+  std::wstring appendElement(1, wideChar);
+  auto textEditingValue = std::make_shared<TextEditingValue>();
+  textEditingValue->text = textEditingValue_.GetBeforeSelection() +
+                           StringUtils::ToString(appendElement) +
+                           textEditingValue_.GetAfterSelection();
+  textEditingValue->UpdateSelection(
+      std::max(textEditingValue_.selection.GetStart(), 0) +
+      appendElement.length());
+  SetTextEditingValue(*textEditingValue);
+  return UpdateEditingValue(textEditingValue);
+}
+
+void TextInputClientMgr::SetTextEditingValue(
+    const TextEditingValue &textEditingValue) {
+  textEditingValue_ = textEditingValue;
+}
+
+void TextInputClientMgr::SetCurrentConnection(
+    const RefPtr<TextInputConnection> &currentConnection) {
+  currentConnection_ = currentConnection;
+}
+
+bool TextInputClientMgr::IsCurrentConnection(
+    const TextInputConnection *connection) const {
+  return currentConnection_ == connection;
+}
+
+bool TextInputClientMgr::UpdateEditingValue(
+    const std::shared_ptr<TextEditingValue> &value, bool needFireChangeEvent) {
+#if defined(PREVIEW)
+  return false;
 #else
-    if (!currentConnection_ || currentConnection_->GetClientId() != clientId_) {
-        return false;
-    }
-    auto weak = AceType::WeakClaim(AceType::RawPtr(currentConnection_));
-    currentConnection_->GetTaskExecutor()->PostTask(
-        [weak, value, needFireChangeEvent]() {
-            auto currentConnection = weak.Upgrade();
-            if (currentConnection == nullptr) {
-                LOGE("currentConnection is nullptr");
-                return;
-            }
-            auto client = currentConnection->GetClient();
-            if (client) {
-                client->UpdateEditingValue(value, needFireChangeEvent);
-            }
-        },
-        TaskExecutor::TaskType::UI, "ArkUIUpdateTextEditingValue");
-    return true;
+  if (!currentConnection_ || currentConnection_->GetClientId() != clientId_) {
+    return false;
+  }
+  auto weak = AceType::WeakClaim(AceType::RawPtr(currentConnection_));
+  currentConnection_->GetTaskExecutor()->PostTask(
+      [weak, value, needFireChangeEvent]() {
+        auto currentConnection = weak.Upgrade();
+        if (currentConnection == nullptr) {
+          LOGE("currentConnection is nullptr");
+          return;
+        }
+        auto client = currentConnection->GetClient();
+        if (client) {
+          client->UpdateEditingValue(value, needFireChangeEvent);
+        }
+      },
+      TaskExecutor::TaskType::UI, "ArkUIUpdateTextEditingValue");
+  return true;
 #endif
 }
 
-bool TextInputClientMgr::PerformAction(const TextInputAction action)
-{
-    if (!currentConnection_ || currentConnection_->GetClientId() != clientId_) {
-        return false;
-    }
-    auto weak = AceType::WeakClaim(AceType::RawPtr(currentConnection_));
-    currentConnection_->GetTaskExecutor()->PostTask(
-        [weak, action]() {
-            auto currentConnection = weak.Upgrade();
-            if (currentConnection == nullptr) {
-                LOGE("currentConnection is nullptr");
-                return;
-            }
-            auto client = currentConnection->GetClient();
-            if (client) {
-                client->PerformAction(action);
-            }
-        },
-        TaskExecutor::TaskType::UI, "ArkUIPerformTextInputAction");
-    return true;
+bool TextInputClientMgr::PerformAction(const TextInputAction action) {
+  if (!currentConnection_ || currentConnection_->GetClientId() != clientId_) {
+    return false;
+  }
+  auto weak = AceType::WeakClaim(AceType::RawPtr(currentConnection_));
+  currentConnection_->GetTaskExecutor()->PostTask(
+      [weak, action]() {
+        auto currentConnection = weak.Upgrade();
+        if (currentConnection == nullptr) {
+          LOGE("currentConnection is nullptr");
+          return;
+        }
+        auto client = currentConnection->GetClient();
+        if (client) {
+          client->PerformAction(action);
+        }
+      },
+      TaskExecutor::TaskType::UI, "ArkUIPerformTextInputAction");
+  return true;
 }
 
 } // namespace OHOS::Ace::Platform

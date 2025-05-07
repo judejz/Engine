@@ -28,54 +28,50 @@
 
 namespace OHOS::Ace::NG {
 class NavToolbarPattern : public LinearLayoutPattern {
-    DECLARE_ACE_TYPE(NavToolbarPattern, LinearLayoutPattern);
+  DECLARE_ACE_TYPE(NavToolbarPattern, LinearLayoutPattern);
 
 public:
-    NavToolbarPattern() : LinearLayoutPattern(false) {};
-    ~NavToolbarPattern() override = default;
+  NavToolbarPattern() : LinearLayoutPattern(false){};
+  ~NavToolbarPattern() override = default;
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        auto toolbarLayoutAlgorithm = MakeRefPtr<ToolbarLayoutAlgorithm>();
-        return toolbarLayoutAlgorithm;
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    auto toolbarLayoutAlgorithm = MakeRefPtr<ToolbarLayoutAlgorithm>();
+    return toolbarLayoutAlgorithm;
+  }
+
+  bool IsAtomicNode() const override { return false; }
+
+  void OnAttachToFrameNode() override {
+    auto host = GetHost();
+    CHECK_NULL_VOID(host);
+    if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_ELEVEN)) {
+      SafeAreaExpandOpts opts = {.type = SAFE_AREA_TYPE_SYSTEM |
+                                         SAFE_AREA_TYPE_CUTOUT,
+                                 .edges = SAFE_AREA_EDGE_BOTTOM};
+      host->GetLayoutProperty()->UpdateSafeAreaExpandOpts(opts);
     }
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+    SetDefaultBackgroundColorIfNeeded(host);
+  }
 
-    void OnAttachToFrameNode() override
-    {
-        auto host = GetHost();
-        CHECK_NULL_VOID(host);
-        if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_ELEVEN)) {
-            SafeAreaExpandOpts opts = { .type = SAFE_AREA_TYPE_SYSTEM | SAFE_AREA_TYPE_CUTOUT,
-                .edges = SAFE_AREA_EDGE_BOTTOM };
-            host->GetLayoutProperty()->UpdateSafeAreaExpandOpts(opts);
-        }
+  void OnColorConfigurationUpdate() override;
 
-        SetDefaultBackgroundColorIfNeeded(host);
-    }
-
-    void OnColorConfigurationUpdate() override;
-
-    void SetToolbarOptions(NavigationToolbarOptions&& opt);
+  void SetToolbarOptions(NavigationToolbarOptions &&opt);
 
 private:
-    void OnModifyDone() override;
-    void InitLongPressEvent(const RefPtr<GestureEventHub>& gestureHub);
-    void InitDragEvent(const RefPtr<GestureEventHub>& gestureHub);
-    void HandleLongPressEvent(const GestureEvent& info);
-    void HandleLongPressActionEnd();
-    void ShowDialogWithNode(const RefPtr<BarItemNode>& barItemNode);
+  void OnModifyDone() override;
+  void InitLongPressEvent(const RefPtr<GestureEventHub> &gestureHub);
+  void InitDragEvent(const RefPtr<GestureEventHub> &gestureHub);
+  void HandleLongPressEvent(const GestureEvent &info);
+  void HandleLongPressActionEnd();
+  void ShowDialogWithNode(const RefPtr<BarItemNode> &barItemNode);
 
-    void SetDefaultBackgroundColorIfNeeded(RefPtr<FrameNode>& host);
-    void UpdateBackgroundStyle(RefPtr<FrameNode>& host);
+  void SetDefaultBackgroundColorIfNeeded(RefPtr<FrameNode> &host);
+  void UpdateBackgroundStyle(RefPtr<FrameNode> &host);
 
-    NavigationToolbarOptions options_;
-    RefPtr<FrameNode> dialogNode_;
-    std::optional<int32_t> moveIndex_;
+  NavigationToolbarOptions options_;
+  RefPtr<FrameNode> dialogNode_;
+  std::optional<int32_t> moveIndex_;
 };
 } // namespace OHOS::Ace::NG
 

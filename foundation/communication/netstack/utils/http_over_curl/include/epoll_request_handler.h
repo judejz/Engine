@@ -31,19 +31,21 @@ struct RequestInfo;
 
 class EpollRequestHandler {
 public:
-    explicit EpollRequestHandler(int sleepTimeoutMs = 5000);
-    ~EpollRequestHandler();
+  explicit EpollRequestHandler(int sleepTimeoutMs = 5000);
+  ~EpollRequestHandler();
 
-    void Process(CURL *easyHandle, const TransferStartedCallback &startedCallback,
-                 const TransferDoneCallback &responseCallback, void *opaqueData = nullptr);
+  void Process(CURL *easyHandle, const TransferStartedCallback &startedCallback,
+               const TransferDoneCallback &responseCallback,
+               void *opaqueData = nullptr);
 
 private:
-    void WorkingThread();
-    std::atomic_bool stop_ = false;
-    std::once_flag init_;
-    int sleepTimeoutMs_;
+  void WorkingThread();
+  std::atomic_bool stop_ = false;
+  std::once_flag init_;
+  int sleepTimeoutMs_;
 
-    std::shared_ptr<HttpOverCurl::ThreadSafeStorage<RequestInfo *>> incomingQueue_;
+  std::shared_ptr<HttpOverCurl::ThreadSafeStorage<RequestInfo *>>
+      incomingQueue_;
 };
 
 } // namespace OHOS::NetStack::HttpOverCurl

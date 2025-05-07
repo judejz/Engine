@@ -20,235 +20,149 @@
 #include <vector>
 
 #include "base/json/json_util.h"
-#include "base/utils/device_type.h"
 #include "base/utils/device_config.h"
+#include "base/utils/device_type.h"
 
 namespace OHOS::Ace {
 
 class ResourceConfiguration {
 public:
-    static constexpr uint32_t COLOR_MODE_UPDATED_FLAG = 0x00000001;
-    static constexpr uint32_t FONT_RATIO_UPDATED_FLAG = 0x00000002;
-    static bool TestFlag(uint32_t flags, uint32_t flag)
-    {
-        return (flags & flag);
-    }
+  static constexpr uint32_t COLOR_MODE_UPDATED_FLAG = 0x00000001;
+  static constexpr uint32_t FONT_RATIO_UPDATED_FLAG = 0x00000002;
+  static bool TestFlag(uint32_t flags, uint32_t flag) { return (flags & flag); }
 
 public:
-    void SetDeviceType(const DeviceType& deviceType)
-    {
-        deviceType_ = deviceType;
-    }
+  void SetDeviceType(const DeviceType &deviceType) { deviceType_ = deviceType; }
 
-    DeviceType GetDeviceType() const
-    {
-        return deviceType_;
-    }
+  DeviceType GetDeviceType() const { return deviceType_; }
 
-    void SetOrientation(const DeviceOrientation& orientation)
-    {
-        orientation_ = orientation;
-    }
+  void SetOrientation(const DeviceOrientation &orientation) {
+    orientation_ = orientation;
+  }
 
-    DeviceOrientation GetOrientation() const
-    {
-        return orientation_;
-    }
+  DeviceOrientation GetOrientation() const { return orientation_; }
 
-    void SetDensity(const double& density)
-    {
-        density_ = density;
-    }
+  void SetDensity(const double &density) { density_ = density; }
 
-    double GetDensity() const
-    {
-        return density_;
-    }
+  double GetDensity() const { return density_; }
 
-    void SetFontRatio(double fontRatio)
-    {
-        fontRatio_ = fontRatio;
-    }
+  void SetFontRatio(double fontRatio) { fontRatio_ = fontRatio; }
 
-    double GetFontRatio() const
-    {
-        return fontRatio_;
-    }
+  double GetFontRatio() const { return fontRatio_; }
 
-    void SetColorMode(const ColorMode& colorMode)
-    {
-        colorMode_ = colorMode;
-    }
+  void SetColorMode(const ColorMode &colorMode) { colorMode_ = colorMode; }
 
-    ColorMode GetColorMode() const
-    {
-        return colorMode_;
-    }
+  ColorMode GetColorMode() const { return colorMode_; }
 
-    void SetDeviceAccess(bool isDeviceAccess)
-    {
-        isDeviceAccess_ = isDeviceAccess;
-    }
+  void SetDeviceAccess(bool isDeviceAccess) {
+    isDeviceAccess_ = isDeviceAccess;
+  }
 
-    bool GetDeviceAccess() const
-    {
-        return isDeviceAccess_;
-    }
+  bool GetDeviceAccess() const { return isDeviceAccess_; }
 
-    bool UpdateFromJsonString(const std::string jsonStr, uint32_t& updateFlags);
+  bool UpdateFromJsonString(const std::string jsonStr, uint32_t &updateFlags);
 
-    void SetColorModeIsSetByApp(bool colorModeIsSetByApp)
-    {
-        colorModeIsSetByApp_ = colorModeIsSetByApp;
-    }
+  void SetColorModeIsSetByApp(bool colorModeIsSetByApp) {
+    colorModeIsSetByApp_ = colorModeIsSetByApp;
+  }
 
-    bool GetColorModeIsSetByApp() const
-    {
-        return colorModeIsSetByApp_;
-    }
+  bool GetColorModeIsSetByApp() const { return colorModeIsSetByApp_; }
 
-    void SetMcc(uint32_t mcc)
-    {
-        mcc_ = mcc;
-    }
+  void SetMcc(uint32_t mcc) { mcc_ = mcc; }
 
-    uint32_t GetMcc() const
-    {
-        return mcc_;
-    }
+  uint32_t GetMcc() const { return mcc_; }
 
-    void SetMnc(uint32_t mnc)
-    {
-        mnc_ = mnc;
-    }
+  void SetMnc(uint32_t mnc) { mnc_ = mnc; }
 
-    uint32_t GetMnc() const
-    {
-        return mnc_;
-    }
+  uint32_t GetMnc() const { return mnc_; }
 
-    void SetAppHasDarkRes(bool hasDarkRes)
-    {
-        appHasDarkRes_ = hasDarkRes;
-    }
+  void SetAppHasDarkRes(bool hasDarkRes) { appHasDarkRes_ = hasDarkRes; }
 
-    bool GetAppHasDarkRes() const
-    {
-        return appHasDarkRes_;
-    }
+  bool GetAppHasDarkRes() const { return appHasDarkRes_; }
 
-    void SetPreferredLanguage(const std::string& preferredLanguage)
-    {
-        preferredLanguage_ = preferredLanguage;
-    }
+  void SetPreferredLanguage(const std::string &preferredLanguage) {
+    preferredLanguage_ = preferredLanguage;
+  }
 
-    const std::string& GetPreferredLanguage() const
-    {
-        return preferredLanguage_;
-    }
+  const std::string &GetPreferredLanguage() const { return preferredLanguage_; }
 
 private:
-    bool ParseJsonColorMode(const std::unique_ptr<JsonValue>& jsonConfig, uint32_t& updateFlags);
-    bool ParseJsonFontRatio(const std::unique_ptr<JsonValue>& jsonConfig, uint32_t& updateFlags);
+  bool ParseJsonColorMode(const std::unique_ptr<JsonValue> &jsonConfig,
+                          uint32_t &updateFlags);
+  bool ParseJsonFontRatio(const std::unique_ptr<JsonValue> &jsonConfig,
+                          uint32_t &updateFlags);
 
 private:
-    DeviceType deviceType_ = DeviceType::PHONE;
-    DeviceOrientation orientation_ = DeviceOrientation::PORTRAIT;
-    double density_ = 1.0;
-    double fontRatio_ = 1.0;
-    bool isDeviceAccess_ = false;
-    ColorMode colorMode_ = ColorMode::LIGHT;
-    bool colorModeIsSetByApp_ = false;
-    bool appHasDarkRes_ = false;
-    uint32_t mcc_ = 0;
-    uint32_t mnc_ = 0;
-    std::string preferredLanguage_;
+  DeviceType deviceType_ = DeviceType::PHONE;
+  DeviceOrientation orientation_ = DeviceOrientation::PORTRAIT;
+  double density_ = 1.0;
+  double fontRatio_ = 1.0;
+  bool isDeviceAccess_ = false;
+  ColorMode colorMode_ = ColorMode::LIGHT;
+  bool colorModeIsSetByApp_ = false;
+  bool appHasDarkRes_ = false;
+  uint32_t mcc_ = 0;
+  uint32_t mnc_ = 0;
+  std::string preferredLanguage_;
 };
 
 class ResourceInfo {
 public:
-    void SetResourceConfiguration(const ResourceConfiguration& resourceConfiguration)
-    {
-        resourceConfiguration_ = resourceConfiguration;
-    }
+  void
+  SetResourceConfiguration(const ResourceConfiguration &resourceConfiguration) {
+    resourceConfiguration_ = resourceConfiguration;
+  }
 
-    ResourceConfiguration GetResourceConfiguration() const
-    {
-        return resourceConfiguration_;
-    }
+  ResourceConfiguration GetResourceConfiguration() const {
+    return resourceConfiguration_;
+  }
 
-    void SetResourceHandlers(const std::vector<int64_t>& resourcehandlers)
-    {
-        resourcehandlers_ = resourcehandlers;
-    }
+  void SetResourceHandlers(const std::vector<int64_t> &resourcehandlers) {
+    resourcehandlers_ = resourcehandlers;
+  }
 
-    std::vector<int64_t> GetResourceHandlers() const
-    {
-        return resourcehandlers_;
-    }
+  std::vector<int64_t> GetResourceHandlers() const { return resourcehandlers_; }
 
-    void SetHapPath(const std::string& hapPath)
-    {
-        hapPath_ = hapPath;
-    }
+  void SetHapPath(const std::string &hapPath) { hapPath_ = hapPath; }
 
-    std::string GetHapPath() const
-    {
-        return hapPath_;
-    }
+  std::string GetHapPath() const { return hapPath_; }
 
-    void SetPackagePath(const std::string& packagePath)
-    {
-        packagePath_ = packagePath;
-    }
+  void SetPackagePath(const std::string &packagePath) {
+    packagePath_ = packagePath;
+  }
 
-    std::string GetPackagePath() const
-    {
-        return packagePath_;
-    }
+  std::string GetPackagePath() const { return packagePath_; }
 
 #if defined(PREVIEW)
-    void SetSystemPackagePath(const std::string& systemPackagePath)
-    {
-        systemPackagePath_ = systemPackagePath;
-    }
+  void SetSystemPackagePath(const std::string &systemPackagePath) {
+    systemPackagePath_ = systemPackagePath;
+  }
 
-    std::string GetSystemPackagePath() const
-    {
-        return systemPackagePath_;
-    }
+  std::string GetSystemPackagePath() const { return systemPackagePath_; }
 
-    void SetHmsPackagePath(const std::string& hmsPackagePath)
-    {
-        hmsPackagePath_ = hmsPackagePath;
-    }
+  void SetHmsPackagePath(const std::string &hmsPackagePath) {
+    hmsPackagePath_ = hmsPackagePath;
+  }
 
-    const std::string& GetHmsPackagePath() const
-    {
-        return hmsPackagePath_;
-    }
+  const std::string &GetHmsPackagePath() const { return hmsPackagePath_; }
 #endif
 
-    void SetThemeId(uint32_t themeId)
-    {
-        themeId_ = static_cast<int32_t>(themeId);
-    }
+  void SetThemeId(uint32_t themeId) {
+    themeId_ = static_cast<int32_t>(themeId);
+  }
 
-    int32_t GetThemeId() const
-    {
-        return themeId_;
-    }
+  int32_t GetThemeId() const { return themeId_; }
 
 private:
-    ResourceConfiguration resourceConfiguration_;
-    std::vector<int64_t> resourcehandlers_;
-    std::string hapPath_;
-    std::string packagePath_;
+  ResourceConfiguration resourceConfiguration_;
+  std::vector<int64_t> resourcehandlers_;
+  std::string hapPath_;
+  std::string packagePath_;
 #if defined(PREVIEW)
-    std::string systemPackagePath_;
-    std::string hmsPackagePath_;
+  std::string systemPackagePath_;
+  std::string hmsPackagePath_;
 #endif
-    int32_t themeId_ = -1;
+  int32_t themeId_ = -1;
 };
 
 } // namespace OHOS::Ace

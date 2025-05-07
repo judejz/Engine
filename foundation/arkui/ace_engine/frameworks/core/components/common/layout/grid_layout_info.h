@@ -24,30 +24,30 @@ namespace OHOS::Ace {
 using GridSizeType = ScreenSizeType;
 
 enum class GridTemplateType {
-    NORMAL = 0,
-    GRID,
+  NORMAL = 0,
+  GRID,
 };
 
 enum class GridColumnType {
-    NONE = 0,
-    BUBBLE_TYPE,
-    BUTTON_TYPE,
-    CARD_TYPE,
-    CONTENT_TYPE,
-    MENU,
-    TOAST,
-    PANEL,
-    TOOL_BAR,
-    TAB_BAR,
-    DIALOG,
-    CAR_DIALOG,
-    LIST_CARD,
-    NAVIGATION_TOOLBAR,
-    DRAG_PANEL,
+  NONE = 0,
+  BUBBLE_TYPE,
+  BUTTON_TYPE,
+  CARD_TYPE,
+  CONTENT_TYPE,
+  MENU,
+  TOAST,
+  PANEL,
+  TOOL_BAR,
+  TAB_BAR,
+  DIALOG,
+  CAR_DIALOG,
+  LIST_CARD,
+  NAVIGATION_TOOLBAR,
+  DRAG_PANEL,
 };
 
 class GridLayoutInfo : public virtual AceType {
-    DECLARE_ACE_TYPE(GridLayoutInfo, AceType);
+  DECLARE_ACE_TYPE(GridLayoutInfo, AceType);
 };
 
 } // namespace OHOS::Ace

@@ -23,34 +23,34 @@
 
 namespace OHOS::Ace::NG {
 struct TranslateOption {
-    double x = 0.0;
-    double y = 0.0;
-    double z = 0.0;
+  double x = 0.0;
+  double y = 0.0;
+  double z = 0.0;
 };
 struct ScaleOption {
-    double x = 0.0;
-    double y = 0.0;
-    double z = 0.0;
-    double centerX = 0.0;
-    double centerY = 0.0;
+  double x = 0.0;
+  double y = 0.0;
+  double z = 0.0;
+  double centerX = 0.0;
+  double centerY = 0.0;
 };
 struct RotateOption {
-    double x = 0.0;
-    double y = 0.0;
-    double z = 0.0;
-    double angle = 0.0;
-    double centerX = 0.0;
-    double centerY = 0.0;
+  double x = 0.0;
+  double y = 0.0;
+  double z = 0.0;
+  double angle = 0.0;
+  double centerX = 0.0;
+  double centerY = 0.0;
 };
 struct Rectangle {
-    SizeF size;
-    OffsetF localOffset;
-    OffsetF windowOffset;
-    Rect screenRect;
-    TranslateOption translate;
-    ScaleOption scale;
-    RotateOption rotate;
-    Matrix4 matrix4;
+  SizeF size;
+  OffsetF localOffset;
+  OffsetF windowOffset;
+  Rect screenRect;
+  TranslateOption translate;
+  ScaleOption scale;
+  RotateOption rotate;
+  Matrix4 matrix4;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_UTILS_COMPONENTINFO_H

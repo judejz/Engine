@@ -20,23 +20,24 @@
 #include <unordered_map>
 
 #include "base/utils/noncopyable.h"
+#include "frameworks/bridge/declarative_frontend/engine/jsi/modules/jsi_syscap_module.h"
+#include "frameworks/bridge/declarative_frontend/engine/jsi/modules/jsi_timer_module.h"
 #include "frameworks/bridge/js_frontend/engine/jsi/js_runtime.h"
 #include "frameworks/bridge/js_frontend/engine/jsi/js_value.h"
-#include "frameworks/bridge/declarative_frontend/engine/jsi/modules/jsi_timer_module.h"
-#include "frameworks/bridge/declarative_frontend/engine/jsi/modules/jsi_syscap_module.h"
 
 namespace OHOS::Ace::Framework {
 
 class ModuleManager {
 public:
-    ModuleManager() = default;
-    ~ModuleManager() = default;
+  ModuleManager() = default;
+  ~ModuleManager() = default;
 
-    static ModuleManager* GetInstance();
-    bool InitModule(const shared_ptr<JsRuntime>& runtime, shared_ptr<JsValue>& thisObj, const std::string& moduleName);
+  static ModuleManager *GetInstance();
+  bool InitModule(const shared_ptr<JsRuntime> &runtime,
+                  shared_ptr<JsValue> &thisObj, const std::string &moduleName);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(ModuleManager);
+  ACE_DISALLOW_COPY_AND_MOVE(ModuleManager);
 };
 
 } // namespace OHOS::Ace::Framework

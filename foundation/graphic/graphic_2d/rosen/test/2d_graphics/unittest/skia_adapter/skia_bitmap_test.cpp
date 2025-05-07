@@ -13,8 +13,6 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
 #include "draw/surface.h"
 #include "effect/color_space.h"
 #include "image/bitmap.h"
@@ -22,6 +20,8 @@
 #include "include/core/SkBitmap.h"
 #include "include/core/SkImageInfo.h"
 #include "skia_adapter/skia_bitmap.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -31,10 +31,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaBitmapTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaBitmapTest::SetUpTestCase() {}
@@ -48,14 +48,13 @@ void SkiaBitmapTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, Build001, TestSize.Level1)
-{
-    int width = 100;
-    int height = 50;
-    BitmapFormat bitmapFormat = { ColorType::COLORTYPE_BGRA_8888,
-        AlphaType::ALPHATYPE_PREMUL};
-    SkiaBitmap skiaBitmap;
-    skiaBitmap.Build(width, height, bitmapFormat, 0);
+HWTEST_F(SkiaBitmapTest, Build001, TestSize.Level1) {
+  int width = 100;
+  int height = 50;
+  BitmapFormat bitmapFormat = {ColorType::COLORTYPE_BGRA_8888,
+                               AlphaType::ALPHATYPE_PREMUL};
+  SkiaBitmap skiaBitmap;
+  skiaBitmap.Build(width, height, bitmapFormat, 0);
 }
 
 /**
@@ -64,14 +63,13 @@ HWTEST_F(SkiaBitmapTest, Build001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, Build002, TestSize.Level1)
-{
-    int width = 100;
-    int height = 50;
-    ImageInfo offscreenInfo = { width, height, COLORTYPE_RGBA_8888,
-        ALPHATYPE_PREMUL, nullptr};
-    SkiaBitmap skiaBitmap;
-    skiaBitmap.Build(offscreenInfo, 0);
+HWTEST_F(SkiaBitmapTest, Build002, TestSize.Level1) {
+  int width = 100;
+  int height = 50;
+  ImageInfo offscreenInfo = {width, height, COLORTYPE_RGBA_8888,
+                             ALPHATYPE_PREMUL, nullptr};
+  SkiaBitmap skiaBitmap;
+  skiaBitmap.Build(offscreenInfo, 0);
 }
 
 /**
@@ -80,10 +78,9 @@ HWTEST_F(SkiaBitmapTest, Build002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, GetWidth001, TestSize.Level1)
-{
-    SkiaBitmap skiaBitmap;
-    ASSERT_TRUE(skiaBitmap.GetWidth() >= 0);
+HWTEST_F(SkiaBitmapTest, GetWidth001, TestSize.Level1) {
+  SkiaBitmap skiaBitmap;
+  ASSERT_TRUE(skiaBitmap.GetWidth() >= 0);
 }
 
 /**
@@ -92,10 +89,9 @@ HWTEST_F(SkiaBitmapTest, GetWidth001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, GetHeight001, TestSize.Level1)
-{
-    SkiaBitmap skiaBitmap;
-    ASSERT_TRUE(skiaBitmap.GetHeight() >= 0);
+HWTEST_F(SkiaBitmapTest, GetHeight001, TestSize.Level1) {
+  SkiaBitmap skiaBitmap;
+  ASSERT_TRUE(skiaBitmap.GetHeight() >= 0);
 }
 
 /**
@@ -104,10 +100,9 @@ HWTEST_F(SkiaBitmapTest, GetHeight001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, GetRowBytes001, TestSize.Level1)
-{
-    SkiaBitmap skiaBitmap;
-    ASSERT_TRUE(skiaBitmap.GetRowBytes() >= 0);
+HWTEST_F(SkiaBitmapTest, GetRowBytes001, TestSize.Level1) {
+  SkiaBitmap skiaBitmap;
+  ASSERT_TRUE(skiaBitmap.GetRowBytes() >= 0);
 }
 
 /**
@@ -116,10 +111,9 @@ HWTEST_F(SkiaBitmapTest, GetRowBytes001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, GetColorType001, TestSize.Level1)
-{
-    SkiaBitmap skiaBitmap;
-    skiaBitmap.GetColorType();
+HWTEST_F(SkiaBitmapTest, GetColorType001, TestSize.Level1) {
+  SkiaBitmap skiaBitmap;
+  skiaBitmap.GetColorType();
 }
 
 /**
@@ -128,10 +122,9 @@ HWTEST_F(SkiaBitmapTest, GetColorType001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, GetAlphaType001, TestSize.Level1)
-{
-    SkiaBitmap skiaBitmap;
-    skiaBitmap.GetAlphaType();
+HWTEST_F(SkiaBitmapTest, GetAlphaType001, TestSize.Level1) {
+  SkiaBitmap skiaBitmap;
+  skiaBitmap.GetAlphaType();
 }
 
 /**
@@ -140,12 +133,11 @@ HWTEST_F(SkiaBitmapTest, GetAlphaType001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, ExtractSubset001, TestSize.Level1)
-{
-    Bitmap left;
-    Rect subset = Rect(0, 0, 50, 50); // 50: right, bottom
-    SkiaBitmap skiaBitmap;
-    ASSERT_TRUE(!skiaBitmap.ExtractSubset(left, subset));
+HWTEST_F(SkiaBitmapTest, ExtractSubset001, TestSize.Level1) {
+  Bitmap left;
+  Rect subset = Rect(0, 0, 50, 50); // 50: right, bottom
+  SkiaBitmap skiaBitmap;
+  ASSERT_TRUE(!skiaBitmap.ExtractSubset(left, subset));
 }
 
 /**
@@ -154,10 +146,9 @@ HWTEST_F(SkiaBitmapTest, ExtractSubset001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, GetPixels001, TestSize.Level1)
-{
-    SkiaBitmap skiaBitmap;
-    ASSERT_TRUE(skiaBitmap.GetPixels() == nullptr);
+HWTEST_F(SkiaBitmapTest, GetPixels001, TestSize.Level1) {
+  SkiaBitmap skiaBitmap;
+  ASSERT_TRUE(skiaBitmap.GetPixels() == nullptr);
 }
 
 /**
@@ -166,11 +157,10 @@ HWTEST_F(SkiaBitmapTest, GetPixels001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, PeekPixels001, TestSize.Level1)
-{
-    Pixmap pixmap;
-    SkiaBitmap skiaBitmap;
-    ASSERT_TRUE(!skiaBitmap.PeekPixels(pixmap));
+HWTEST_F(SkiaBitmapTest, PeekPixels001, TestSize.Level1) {
+  Pixmap pixmap;
+  SkiaBitmap skiaBitmap;
+  ASSERT_TRUE(!skiaBitmap.PeekPixels(pixmap));
 }
 
 /**
@@ -179,10 +169,9 @@ HWTEST_F(SkiaBitmapTest, PeekPixels001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, ExportSkiaBitmap001, TestSize.Level1)
-{
-    SkiaBitmap skiaBitmap;
-    skiaBitmap.ExportSkiaBitmap();
+HWTEST_F(SkiaBitmapTest, ExportSkiaBitmap001, TestSize.Level1) {
+  SkiaBitmap skiaBitmap;
+  skiaBitmap.ExportSkiaBitmap();
 }
 
 /**
@@ -191,10 +180,9 @@ HWTEST_F(SkiaBitmapTest, ExportSkiaBitmap001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, IsImmutable001, TestSize.Level1)
-{
-    SkiaBitmap skiaBitmap;
-    ASSERT_TRUE(!skiaBitmap.IsImmutable());
+HWTEST_F(SkiaBitmapTest, IsImmutable001, TestSize.Level1) {
+  SkiaBitmap skiaBitmap;
+  ASSERT_TRUE(!skiaBitmap.IsImmutable());
 }
 
 /**
@@ -203,10 +191,9 @@ HWTEST_F(SkiaBitmapTest, IsImmutable001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, SetImmutable001, TestSize.Level1)
-{
-    SkiaBitmap skiaBitmap;
-    skiaBitmap.SetImmutable();
+HWTEST_F(SkiaBitmapTest, SetImmutable001, TestSize.Level1) {
+  SkiaBitmap skiaBitmap;
+  skiaBitmap.SetImmutable();
 }
 
 /**
@@ -215,10 +202,9 @@ HWTEST_F(SkiaBitmapTest, SetImmutable001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, ClearWithColor001, TestSize.Level1)
-{
-    SkiaBitmap skiaBitmap;
-    skiaBitmap.ClearWithColor(0xFF000000);
+HWTEST_F(SkiaBitmapTest, ClearWithColor001, TestSize.Level1) {
+  SkiaBitmap skiaBitmap;
+  skiaBitmap.ClearWithColor(0xFF000000);
 }
 
 /**
@@ -227,10 +213,9 @@ HWTEST_F(SkiaBitmapTest, ClearWithColor001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, GetColor001, TestSize.Level1)
-{
-    SkiaBitmap skiaBitmap;
-    skiaBitmap.GetColor(0, 0);
+HWTEST_F(SkiaBitmapTest, GetColor001, TestSize.Level1) {
+  SkiaBitmap skiaBitmap;
+  skiaBitmap.GetColor(0, 0);
 }
 
 /**
@@ -239,10 +224,9 @@ HWTEST_F(SkiaBitmapTest, GetColor001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, Free001, TestSize.Level1)
-{
-    SkiaBitmap skiaBitmap;
-    skiaBitmap.Free();
+HWTEST_F(SkiaBitmapTest, Free001, TestSize.Level1) {
+  SkiaBitmap skiaBitmap;
+  skiaBitmap.Free();
 }
 
 /**
@@ -251,10 +235,9 @@ HWTEST_F(SkiaBitmapTest, Free001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, IsValid001, TestSize.Level1)
-{
-    SkiaBitmap skiaBitmap;
-    ASSERT_TRUE(skiaBitmap.IsValid());
+HWTEST_F(SkiaBitmapTest, IsValid001, TestSize.Level1) {
+  SkiaBitmap skiaBitmap;
+  ASSERT_TRUE(skiaBitmap.IsValid());
 }
 
 /**
@@ -263,10 +246,9 @@ HWTEST_F(SkiaBitmapTest, IsValid001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, IsEmpty001, TestSize.Level1)
-{
-    SkiaBitmap skiaBitmap;
-    ASSERT_TRUE(skiaBitmap.IsEmpty());
+HWTEST_F(SkiaBitmapTest, IsEmpty001, TestSize.Level1) {
+  SkiaBitmap skiaBitmap;
+  ASSERT_TRUE(skiaBitmap.IsEmpty());
 }
 
 /**
@@ -275,10 +257,9 @@ HWTEST_F(SkiaBitmapTest, IsEmpty001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, GetPixmap001, TestSize.Level1)
-{
-    SkiaBitmap skiaBitmap;
-    skiaBitmap.GetPixmap();
+HWTEST_F(SkiaBitmapTest, GetPixmap001, TestSize.Level1) {
+  SkiaBitmap skiaBitmap;
+  skiaBitmap.GetPixmap();
 }
 
 /**
@@ -287,14 +268,13 @@ HWTEST_F(SkiaBitmapTest, GetPixmap001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, TryAllocPixels001, TestSize.Level1)
-{
-    int width = 100;
-    int height = 50;
-    ImageInfo offscreenInfo = { width, height, COLORTYPE_RGBA_8888,
-        ALPHATYPE_PREMUL, nullptr};
-    SkiaBitmap skiaBitmap;
-    skiaBitmap.TryAllocPixels(offscreenInfo);
+HWTEST_F(SkiaBitmapTest, TryAllocPixels001, TestSize.Level1) {
+  int width = 100;
+  int height = 50;
+  ImageInfo offscreenInfo = {width, height, COLORTYPE_RGBA_8888,
+                             ALPHATYPE_PREMUL, nullptr};
+  SkiaBitmap skiaBitmap;
+  skiaBitmap.TryAllocPixels(offscreenInfo);
 }
 
 /**
@@ -303,19 +283,18 @@ HWTEST_F(SkiaBitmapTest, TryAllocPixels001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, Serialize001, TestSize.Level1)
-{
-    SkiaBitmap skiaBitmap;
-    skiaBitmap.Serialize();
-    skiaBitmap.Deserialize(nullptr);
-    skiaBitmap.Deserialize(std::make_shared<Data>());
+HWTEST_F(SkiaBitmapTest, Serialize001, TestSize.Level1) {
+  SkiaBitmap skiaBitmap;
+  skiaBitmap.Serialize();
+  skiaBitmap.Deserialize(nullptr);
+  skiaBitmap.Deserialize(std::make_shared<Data>());
 
-    BitmapFormat bitmapFormat = { ColorType::COLORTYPE_BGRA_8888,
-        AlphaType::ALPHATYPE_PREMUL};
-    skiaBitmap.Build(100, 50, bitmapFormat, 0); // 100:width, 50:height
-    skiaBitmap.ClearWithColor(0xFF000000);
-    skiaBitmap.Serialize();
-    skiaBitmap.Deserialize(std::make_shared<Data>());
+  BitmapFormat bitmapFormat = {ColorType::COLORTYPE_BGRA_8888,
+                               AlphaType::ALPHATYPE_PREMUL};
+  skiaBitmap.Build(100, 50, bitmapFormat, 0); // 100:width, 50:height
+  skiaBitmap.ClearWithColor(0xFF000000);
+  skiaBitmap.Serialize();
+  skiaBitmap.Deserialize(std::make_shared<Data>());
 }
 
 /**
@@ -324,14 +303,14 @@ HWTEST_F(SkiaBitmapTest, Serialize001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, Build003, TestSize.Level1)
-{
-    const int width = -100;
-    const int height = -50;
-    BitmapFormat bitmapFormat = { ColorType::COLORTYPE_BGRA_8888, AlphaType::ALPHATYPE_PREMUL};
-    SkiaBitmap skiaBitmap;
-    bool build = skiaBitmap.Build(width, height, bitmapFormat, 0);
-    ASSERT_FALSE(build);
+HWTEST_F(SkiaBitmapTest, Build003, TestSize.Level1) {
+  const int width = -100;
+  const int height = -50;
+  BitmapFormat bitmapFormat = {ColorType::COLORTYPE_BGRA_8888,
+                               AlphaType::ALPHATYPE_PREMUL};
+  SkiaBitmap skiaBitmap;
+  bool build = skiaBitmap.Build(width, height, bitmapFormat, 0);
+  ASSERT_FALSE(build);
 }
 
 /**
@@ -340,14 +319,14 @@ HWTEST_F(SkiaBitmapTest, Build003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, Build004, TestSize.Level1)
-{
-    const int width = -100;
-    const int height = -50;
-    ImageInfo offscreenInfo = { width, height, COLORTYPE_RGBA_8888, ALPHATYPE_PREMUL, nullptr};
-    SkiaBitmap skiaBitmap;
-    bool build = skiaBitmap.Build(offscreenInfo, 0);
-    ASSERT_FALSE(build);
+HWTEST_F(SkiaBitmapTest, Build004, TestSize.Level1) {
+  const int width = -100;
+  const int height = -50;
+  ImageInfo offscreenInfo = {width, height, COLORTYPE_RGBA_8888,
+                             ALPHATYPE_PREMUL, nullptr};
+  SkiaBitmap skiaBitmap;
+  bool build = skiaBitmap.Build(offscreenInfo, 0);
+  ASSERT_FALSE(build);
 }
 
 /**
@@ -356,15 +335,15 @@ HWTEST_F(SkiaBitmapTest, Build004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, SetInfo, TestSize.Level1)
-{
-    const int width = 100;
-    const int height = 50;
-    SkiaBitmap skiaBitmap;
-    ImageInfo offscreenInfo = { width, height, COLORTYPE_RGBA_8888, ALPHATYPE_PREMUL, nullptr};
-    skiaBitmap.SetInfo(offscreenInfo);
-    ASSERT_EQ(ColorType::COLORTYPE_RGBA_8888, skiaBitmap.GetColorType());
-    ASSERT_EQ(AlphaType::ALPHATYPE_PREMUL, skiaBitmap.GetAlphaType());
+HWTEST_F(SkiaBitmapTest, SetInfo, TestSize.Level1) {
+  const int width = 100;
+  const int height = 50;
+  SkiaBitmap skiaBitmap;
+  ImageInfo offscreenInfo = {width, height, COLORTYPE_RGBA_8888,
+                             ALPHATYPE_PREMUL, nullptr};
+  skiaBitmap.SetInfo(offscreenInfo);
+  ASSERT_EQ(ColorType::COLORTYPE_RGBA_8888, skiaBitmap.GetColorType());
+  ASSERT_EQ(AlphaType::ALPHATYPE_PREMUL, skiaBitmap.GetAlphaType());
 }
 
 /**
@@ -373,16 +352,16 @@ HWTEST_F(SkiaBitmapTest, SetInfo, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, ComputeByteSize, TestSize.Level1)
-{
-    const int width = 100;
-    const int height = 50;
-    SkiaBitmap skiaBitmap;
-    BitmapFormat bitmapFormat = { ColorType::COLORTYPE_BGRA_8888, AlphaType::ALPHATYPE_PREMUL };
-    bool build = skiaBitmap.Build(width, height, bitmapFormat, 0);
-    ASSERT_TRUE(build);
-    size_t byteSize = skiaBitmap.ComputeByteSize();
-    ASSERT_TRUE(byteSize >= 0);
+HWTEST_F(SkiaBitmapTest, ComputeByteSize, TestSize.Level1) {
+  const int width = 100;
+  const int height = 50;
+  SkiaBitmap skiaBitmap;
+  BitmapFormat bitmapFormat = {ColorType::COLORTYPE_BGRA_8888,
+                               AlphaType::ALPHATYPE_PREMUL};
+  bool build = skiaBitmap.Build(width, height, bitmapFormat, 0);
+  ASSERT_TRUE(build);
+  size_t byteSize = skiaBitmap.ComputeByteSize();
+  ASSERT_TRUE(byteSize >= 0);
 }
 
 /**
@@ -391,18 +370,18 @@ HWTEST_F(SkiaBitmapTest, ComputeByteSize, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, CopyPixels, TestSize.Level1)
-{
-    const int srcWidth = 100;
-    const int srcHight = 50;
-    std::unique_ptr<Bitmap> dstBitmap = std::make_unique<Bitmap>();
-    ASSERT_TRUE(dstBitmap != nullptr);
-    BitmapFormat bitmapFormat = { ColorType::COLORTYPE_BGRA_8888, AlphaType::ALPHATYPE_PREMUL };
-    SkiaBitmap skiaBitmap;
-    skiaBitmap.Build(srcWidth, srcHight, bitmapFormat, 0);
-    skiaBitmap.CopyPixels(*dstBitmap, 0, 0);
-    void* pixels = dstBitmap->GetPixels();
-    ASSERT_TRUE(pixels != skiaBitmap.GetPixels());
+HWTEST_F(SkiaBitmapTest, CopyPixels, TestSize.Level1) {
+  const int srcWidth = 100;
+  const int srcHight = 50;
+  std::unique_ptr<Bitmap> dstBitmap = std::make_unique<Bitmap>();
+  ASSERT_TRUE(dstBitmap != nullptr);
+  BitmapFormat bitmapFormat = {ColorType::COLORTYPE_BGRA_8888,
+                               AlphaType::ALPHATYPE_PREMUL};
+  SkiaBitmap skiaBitmap;
+  skiaBitmap.Build(srcWidth, srcHight, bitmapFormat, 0);
+  skiaBitmap.CopyPixels(*dstBitmap, 0, 0);
+  void *pixels = dstBitmap->GetPixels();
+  ASSERT_TRUE(pixels != skiaBitmap.GetPixels());
 }
 
 /**
@@ -411,13 +390,12 @@ HWTEST_F(SkiaBitmapTest, CopyPixels, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, MakeImage, TestSize.Level1)
-{
-    SkBitmap skBitmap;
-    SkiaBitmap skiaBitmap;
-    skiaBitmap.SetSkBitmap(skBitmap);
-    std::shared_ptr<Image> result = skiaBitmap.MakeImage();
-    ASSERT_TRUE(result == nullptr);
+HWTEST_F(SkiaBitmapTest, MakeImage, TestSize.Level1) {
+  SkBitmap skBitmap;
+  SkiaBitmap skiaBitmap;
+  skiaBitmap.SetSkBitmap(skBitmap);
+  std::shared_ptr<Image> result = skiaBitmap.MakeImage();
+  ASSERT_TRUE(result == nullptr);
 }
 
 /**
@@ -426,17 +404,17 @@ HWTEST_F(SkiaBitmapTest, MakeImage, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, Serialize002, TestSize.Level1)
-{
-    const int width = 100;
-    const int height = 50;
-    SkiaBitmap skiaBitmap;
-    std::shared_ptr<ColorSpace> colorSpace = ColorSpace::CreateSRGB();
-    ImageInfo offscreenInfo = { width, height, COLORTYPE_RGBA_8888, ALPHATYPE_PREMUL, colorSpace};
-    bool build = skiaBitmap.Build(offscreenInfo, 0);
-    ASSERT_TRUE(build);
-    std::shared_ptr<Data> result = skiaBitmap.Serialize();
-    ASSERT_TRUE(result != nullptr);
+HWTEST_F(SkiaBitmapTest, Serialize002, TestSize.Level1) {
+  const int width = 100;
+  const int height = 50;
+  SkiaBitmap skiaBitmap;
+  std::shared_ptr<ColorSpace> colorSpace = ColorSpace::CreateSRGB();
+  ImageInfo offscreenInfo = {width, height, COLORTYPE_RGBA_8888,
+                             ALPHATYPE_PREMUL, colorSpace};
+  bool build = skiaBitmap.Build(offscreenInfo, 0);
+  ASSERT_TRUE(build);
+  std::shared_ptr<Data> result = skiaBitmap.Serialize();
+  ASSERT_TRUE(result != nullptr);
 }
 
 /**
@@ -445,17 +423,17 @@ HWTEST_F(SkiaBitmapTest, Serialize002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, Serialize003, TestSize.Level1)
-{
-    const int width = 100;
-    const int height = 50;
-    SkiaBitmap skiaBitmap;
-    std::shared_ptr<ColorSpace> colorSpace = ColorSpace::CreateSRGB();
-    ImageInfo offscreenInfo = { width, height, COLORTYPE_RGBA_8888, ALPHATYPE_PREMUL, colorSpace};
-    bool build = skiaBitmap.Build(offscreenInfo, 0);
-    ASSERT_TRUE(build);
-    std::shared_ptr<Data> result = skiaBitmap.Serialize();
-    ASSERT_TRUE(result->GetSize() == 20104);
+HWTEST_F(SkiaBitmapTest, Serialize003, TestSize.Level1) {
+  const int width = 100;
+  const int height = 50;
+  SkiaBitmap skiaBitmap;
+  std::shared_ptr<ColorSpace> colorSpace = ColorSpace::CreateSRGB();
+  ImageInfo offscreenInfo = {width, height, COLORTYPE_RGBA_8888,
+                             ALPHATYPE_PREMUL, colorSpace};
+  bool build = skiaBitmap.Build(offscreenInfo, 0);
+  ASSERT_TRUE(build);
+  std::shared_ptr<Data> result = skiaBitmap.Serialize();
+  ASSERT_TRUE(result->GetSize() == 20104);
 }
 
 /**
@@ -464,17 +442,17 @@ HWTEST_F(SkiaBitmapTest, Serialize003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaBitmapTest, Deserialize, TestSize.Level1)
-{
-    const int width = 100;
-    const int height = 50;
-    SkiaBitmap skiaBitmap;
-    BitmapFormat bitmapFormat = { ColorType::COLORTYPE_BGRA_8888, AlphaType::ALPHATYPE_PREMUL};
-    skiaBitmap.Build(width, height, bitmapFormat, 0);
-    std::shared_ptr<Data> data = skiaBitmap.Serialize();
-    ASSERT_TRUE(data != nullptr);
-    bool ret = skiaBitmap.Deserialize(data);
-    ASSERT_TRUE(ret);
+HWTEST_F(SkiaBitmapTest, Deserialize, TestSize.Level1) {
+  const int width = 100;
+  const int height = 50;
+  SkiaBitmap skiaBitmap;
+  BitmapFormat bitmapFormat = {ColorType::COLORTYPE_BGRA_8888,
+                               AlphaType::ALPHATYPE_PREMUL};
+  skiaBitmap.Build(width, height, bitmapFormat, 0);
+  std::shared_ptr<Data> data = skiaBitmap.Serialize();
+  ASSERT_TRUE(data != nullptr);
+  bool ret = skiaBitmap.Deserialize(data);
+  ASSERT_TRUE(ret);
 }
 } // namespace Drawing
 } // namespace Rosen

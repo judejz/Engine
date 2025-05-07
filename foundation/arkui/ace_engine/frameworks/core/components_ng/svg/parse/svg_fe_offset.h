@@ -22,20 +22,24 @@
 namespace OHOS::Ace::NG {
 
 class SvgFeOffset : public SvgFe {
-    DECLARE_ACE_TYPE(SvgFeOffset, SvgFe);
+  DECLARE_ACE_TYPE(SvgFeOffset, SvgFe);
 
 public:
-    SvgFeOffset();
-    ~SvgFeOffset() override = default;
-    static RefPtr<SvgNode> Create();
+  SvgFeOffset();
+  ~SvgFeOffset() override = default;
+  static RefPtr<SvgNode> Create();
 
-    void OnAsImageFilter(std::shared_ptr<RSImageFilter>& imageFilter, const SvgColorInterpolationType& srcColor,
-        SvgColorInterpolationType& currentColor,
-        std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>& resultHash) const override;
-    bool ParseAndSetSpecializedAttr(const std::string& name, const std::string& value) override;
+  void OnAsImageFilter(
+      std::shared_ptr<RSImageFilter> &imageFilter,
+      const SvgColorInterpolationType &srcColor,
+      SvgColorInterpolationType &currentColor,
+      std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>
+          &resultHash) const override;
+  bool ParseAndSetSpecializedAttr(const std::string &name,
+                                  const std::string &value) override;
 
 private:
-    SvgFeOffsetAttribute feOffsetAttr_;
+  SvgFeOffsetAttribute feOffsetAttr_;
 };
 
 } // namespace OHOS::Ace::NG

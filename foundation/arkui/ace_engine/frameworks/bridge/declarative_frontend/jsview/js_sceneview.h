@@ -23,19 +23,19 @@ namespace OHOS::Ace::Framework {
 
 class JSSceneView : public JSViewAbstract {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void JsOnClick(const JSCallbackInfo& info);
-    static void JsSetHandleCameraMove(const JSCallbackInfo& info);
-    static void JsSetBackground(const JSCallbackInfo& info);
-    static void JsAddCustomRender(const JSCallbackInfo& info);
-    static void JsRenderHeight(const JSCallbackInfo& info);
-    static void JsRenderWidth(const JSCallbackInfo& info);
-    static void JsRenderFrameRate(const JSCallbackInfo& info);
-    static void JsShader(const JSCallbackInfo& info);
-    static void JsShaderImageTexture(const JSCallbackInfo& info);
-    static void JsShaderInputBuffer(const JSCallbackInfo& info);
-    static void JsOnError(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void JsOnClick(const JSCallbackInfo &info);
+  static void JsSetHandleCameraMove(const JSCallbackInfo &info);
+  static void JsSetBackground(const JSCallbackInfo &info);
+  static void JsAddCustomRender(const JSCallbackInfo &info);
+  static void JsRenderHeight(const JSCallbackInfo &info);
+  static void JsRenderWidth(const JSCallbackInfo &info);
+  static void JsRenderFrameRate(const JSCallbackInfo &info);
+  static void JsShader(const JSCallbackInfo &info);
+  static void JsShaderImageTexture(const JSCallbackInfo &info);
+  static void JsShaderInputBuffer(const JSCallbackInfo &info);
+  static void JsOnError(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

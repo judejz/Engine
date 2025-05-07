@@ -18,29 +18,31 @@
 
 #include <map>
 
-#import <Foundation/Foundation.h>
 #import <AVFoundation/AVFoundation.h>
+#import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>
 
+#import "AcePlatformViewDelegate.h"
 #import "AceTexture.h"
 #import "IAceOnCallResourceMethod.h"
 #import "IAceOnResourceEvent.h"
 #import "IPlatformView.h"
-#import "AcePlatformViewDelegate.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface AcePlatformView : NSObject
-@property (nonatomic) CVPixelBufferRef textureOutput;
+@property(nonatomic) CVPixelBufferRef textureOutput;
 - (instancetype)initWithEvents:(IAceOnResourceEvent)callback
-    id:(int64_t)id abilityInstanceId:(int32_t)abilityInstanceId
-    viewdelegate:(NSObject<AcePlatformViewDelegate>*)viewdelegate;
+                            id:(int64_t)id
+             abilityInstanceId:(int32_t)abilityInstanceId
+                  viewdelegate:
+                      (NSObject<AcePlatformViewDelegate> *)viewdelegate;
 - (NSDictionary<NSString *, IAceOnCallSyncResourceMethod> *)getSyncCallMethod;
 - (void)refreshPixelBuffer;
 - (void)releaseObject;
-- (void)setPlatformView:(NSObject<IPlatformView>*)platformView;
-- (UIView*)getPlatformView;
-- (void*)getPixelBuffer;
+- (void)setPlatformView:(NSObject<IPlatformView> *)platformView;
+- (UIView *)getPlatformView;
+- (void *)getPixelBuffer;
 - (void)onActivityResume;
 - (void)onActivityPause;
 

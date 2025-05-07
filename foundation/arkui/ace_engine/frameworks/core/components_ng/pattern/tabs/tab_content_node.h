@@ -23,48 +23,43 @@ namespace OHOS::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT TabContentNode : public FrameNode {
-    DECLARE_ACE_TYPE(TabContentNode, FrameNode);
+  DECLARE_ACE_TYPE(TabContentNode, FrameNode);
 
 public:
-    TabContentNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot = false)
-        : FrameNode(tag, nodeId, pattern, isRoot)
-    {}
-    ~TabContentNode() = default;
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
-    void OnAttachToMainTree(bool recursive) override;
-    void OnDetachFromMainTree(bool recursive) override;
+  TabContentNode(const std::string &tag, int32_t nodeId,
+                 const RefPtr<Pattern> &pattern, bool isRoot = false)
+      : FrameNode(tag, nodeId, pattern, isRoot) {}
+  ~TabContentNode() = default;
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
+  void OnAttachToMainTree(bool recursive) override;
+  void OnDetachFromMainTree(bool recursive) override;
 
-    void OnOffscreenProcess(bool recursive) override;
+  void OnOffscreenProcess(bool recursive) override;
 
-    static RefPtr<TabContentNode> GetOrCreateTabContentNode(
-        const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
+  static RefPtr<TabContentNode> GetOrCreateTabContentNode(
+      const std::string &tag, int32_t nodeId,
+      const std::function<RefPtr<Pattern>(void)> &patternCreator);
 
-    void ResetTabBarItemId()
-    {
-        tabBarItemId_.reset();
+  void ResetTabBarItemId() { tabBarItemId_.reset(); }
+
+  bool HasTabBarItemId() const { return tabBarItemId_.has_value(); }
+
+  int32_t GetTabBarItemId() {
+    if (!tabBarItemId_.has_value()) {
+      tabBarItemId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
-
-    bool HasTabBarItemId() const
-    {
-        return tabBarItemId_.has_value();
-    }
-
-    int32_t GetTabBarItemId()
-    {
-        if (!tabBarItemId_.has_value()) {
-            tabBarItemId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return tabBarItemId_.value();
-    }
+    return tabBarItemId_.value();
+  }
 
 private:
-    void ProcessTabBarItem();
-    Axis GetTabBarAxis() const;
-    std::string ConvertFlexAlignToString(FlexAlign verticalAlign) const;
-    std::string ConvertLayoutModeToString(LayoutMode layoutMode) const;
+  void ProcessTabBarItem();
+  Axis GetTabBarAxis() const;
+  std::string ConvertFlexAlignToString(FlexAlign verticalAlign) const;
+  std::string ConvertLayoutModeToString(LayoutMode layoutMode) const;
 
-    std::optional<int32_t> tabBarItemId_;
-    ACE_DISALLOW_COPY_AND_MOVE(TabContentNode);
+  std::optional<int32_t> tabBarItemId_;
+  ACE_DISALLOW_COPY_AND_MOVE(TabContentNode);
 };
 
 } // namespace OHOS::Ace::NG

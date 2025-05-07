@@ -13,70 +13,52 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
 
 #include "texgine_paint.h"
 
 using namespace testing;
 using namespace testing::ext;
 
-void SkPaint::setColor(SkColor color)
-{
-}
+void SkPaint::setColor(SkColor color) {}
 
-void SkPaint::setAlphaf(float a)
-{
-}
+void SkPaint::setAlphaf(float a) {}
 
-void SkPaint::setStrokeWidth(SkScalar width)
-{
-}
+void SkPaint::setStrokeWidth(SkScalar width) {}
 
-void SkPaint::setARGB(U8CPU a, U8CPU r, U8CPU g, U8CPU b)
-{
-}
+void SkPaint::setARGB(U8CPU a, U8CPU r, U8CPU g, U8CPU b) {}
 
-void SkPaint::setStyle(Style style)
-{
-}
+void SkPaint::setStyle(Style style) {}
 
-void SkPaint::setPathEffect(sk_sp<SkPathEffect> pathEffect)
-{
-}
+void SkPaint::setPathEffect(sk_sp<SkPathEffect> pathEffect) {}
 
-void SkPaint::setMaskFilter(sk_sp<SkMaskFilter> maskFilter)
-{
-}
+void SkPaint::setMaskFilter(sk_sp<SkMaskFilter> maskFilter) {}
 
-void SkPaint::setBlendMode(SkBlendMode mode)
-{
-}
+void SkPaint::setBlendMode(SkBlendMode mode) {}
 
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TexginePaintTest : public testing::Test {
-};
+class TexginePaintTest : public testing::Test {};
 
 /**
  * @tc.name:SetPaint
  * @tc.desc: Verify the SetPaint
  * @tc.type:FUNC
  */
-HWTEST_F(TexginePaintTest, SetPaint, TestSize.Level1)
-{
-    std::shared_ptr<TexginePaint> tp = std::make_shared<TexginePaint>();
-    std::shared_ptr<RSBrush> brush = std::make_shared<RSBrush>();
-    std::shared_ptr<RSPen> pen = std::make_shared<RSPen>();
-    EXPECT_NO_THROW({
-        tp->SetBrush(*brush);
-        EXPECT_EQ(tp->GetBrush(), *brush);
-    });
-    EXPECT_NO_THROW({
-        tp->SetPen(*pen);
-        EXPECT_EQ(tp->GetPen(), *pen);
-    });
+HWTEST_F(TexginePaintTest, SetPaint, TestSize.Level1) {
+  std::shared_ptr<TexginePaint> tp = std::make_shared<TexginePaint>();
+  std::shared_ptr<RSBrush> brush = std::make_shared<RSBrush>();
+  std::shared_ptr<RSPen> pen = std::make_shared<RSPen>();
+  EXPECT_NO_THROW({
+    tp->SetBrush(*brush);
+    EXPECT_EQ(tp->GetBrush(), *brush);
+  });
+  EXPECT_NO_THROW({
+    tp->SetPen(*pen);
+    EXPECT_EQ(tp->GetPen(), *pen);
+  });
 }
 
 /**
@@ -84,27 +66,28 @@ HWTEST_F(TexginePaintTest, SetPaint, TestSize.Level1)
  * @tc.desc: Verify the SetFunctions
  * @tc.type:FUNC
  */
-HWTEST_F(TexginePaintTest, SetFunctions, TestSize.Level1)
-{
-    std::shared_ptr<TexginePaint> tp = std::make_shared<TexginePaint>();
-    std::shared_ptr<TexginePathEffect> tpe = std::make_shared<TexginePathEffect>();
-    std::shared_ptr<TexgineMaskFilter> tmf = std::make_shared<TexgineMaskFilter>();
-    EXPECT_NO_THROW({
-        tp->SetColor(0);
-        tp->SetAlphaf(0);
-        tp->SetStrokeWidth(0);
-        tp->SetAntiAlias(true);
-        tp->SetARGB(0, 0, 0, 0);
-        tp->SetStyle(TexginePaint::Style::FILL);
-        tp->SetPathEffect(tpe);
-        tpe = nullptr;
-        tp->SetPathEffect(tpe);
-        tp->SetMaskFilter(tmf);
-        tmf = nullptr;
-        tp->SetMaskFilter(tmf);
-        tp->SetAlpha(0);
-        tp->SetBlendMode(TexginePaint::TexgineBlendMode::CLEAR);
-    });
+HWTEST_F(TexginePaintTest, SetFunctions, TestSize.Level1) {
+  std::shared_ptr<TexginePaint> tp = std::make_shared<TexginePaint>();
+  std::shared_ptr<TexginePathEffect> tpe =
+      std::make_shared<TexginePathEffect>();
+  std::shared_ptr<TexgineMaskFilter> tmf =
+      std::make_shared<TexgineMaskFilter>();
+  EXPECT_NO_THROW({
+    tp->SetColor(0);
+    tp->SetAlphaf(0);
+    tp->SetStrokeWidth(0);
+    tp->SetAntiAlias(true);
+    tp->SetARGB(0, 0, 0, 0);
+    tp->SetStyle(TexginePaint::Style::FILL);
+    tp->SetPathEffect(tpe);
+    tpe = nullptr;
+    tp->SetPathEffect(tpe);
+    tp->SetMaskFilter(tmf);
+    tmf = nullptr;
+    tp->SetMaskFilter(tmf);
+    tp->SetAlpha(0);
+    tp->SetBlendMode(TexginePaint::TexgineBlendMode::CLEAR);
+  });
 }
 } // namespace TextEngine
 } // namespace Rosen

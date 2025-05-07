@@ -20,12 +20,11 @@
 
 namespace OHOS::Ace::Framework {
 
-void JsPageTransitionFunction::Execute(RouteType routeType, float progress)
-{
-    JSRef<JSVal> params[2];
-    params[0] = JSRef<JSVal>::Make(ToJSValue(static_cast<int32_t>(routeType)));
-    params[1] = JSRef<JSVal>::Make(ToJSValue(progress));
-    JsFunction::ExecuteJS(2, params);
+void JsPageTransitionFunction::Execute(RouteType routeType, float progress) {
+  JSRef<JSVal> params[2];
+  params[0] = JSRef<JSVal>::Make(ToJSValue(static_cast<int32_t>(routeType)));
+  params[1] = JSRef<JSVal>::Make(ToJSValue(progress));
+  JsFunction::ExecuteJS(2, params);
 }
 
 } // namespace OHOS::Ace::Framework

@@ -27,25 +27,27 @@ using namespace OHOS;
 using namespace Rosen;
 using namespace Drawing;
 
-OH_Drawing_PathEffect* OH_Drawing_CreateDashPathEffect(float* intervals, int count, float phase)
-{
-    if (intervals == nullptr || count <= 0) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
-        return nullptr;
-    }
-    NativeHandle<PathEffect>* pathEffectHandle = new NativeHandle<PathEffect>;
-    pathEffectHandle->value = PathEffect::CreateDashPathEffect(intervals, count, phase);
-    if (pathEffectHandle->value == nullptr) {
-        delete pathEffectHandle;
-        return nullptr;
-    }
-    return Helper::CastTo<NativeHandle<PathEffect>*, OH_Drawing_PathEffect*>(pathEffectHandle);
+OH_Drawing_PathEffect *OH_Drawing_CreateDashPathEffect(float *intervals,
+                                                       int count, float phase) {
+  if (intervals == nullptr || count <= 0) {
+    g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+    return nullptr;
+  }
+  NativeHandle<PathEffect> *pathEffectHandle = new NativeHandle<PathEffect>;
+  pathEffectHandle->value =
+      PathEffect::CreateDashPathEffect(intervals, count, phase);
+  if (pathEffectHandle->value == nullptr) {
+    delete pathEffectHandle;
+    return nullptr;
+  }
+  return Helper::CastTo<NativeHandle<PathEffect> *, OH_Drawing_PathEffect *>(
+      pathEffectHandle);
 }
 
-void OH_Drawing_PathEffectDestroy(OH_Drawing_PathEffect* cPathEffect)
-{
-    if (!cPathEffect) {
-        return;
-    }
-    delete Helper::CastTo<OH_Drawing_PathEffect*, NativeHandle<PathEffect>*>(cPathEffect);
+void OH_Drawing_PathEffectDestroy(OH_Drawing_PathEffect *cPathEffect) {
+  if (!cPathEffect) {
+    return;
+  }
+  delete Helper::CastTo<OH_Drawing_PathEffect *, NativeHandle<PathEffect> *>(
+      cPathEffect);
 }

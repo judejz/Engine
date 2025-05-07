@@ -23,34 +23,34 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT ListComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(ListComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(ListComposedElement, InspectorComposedElement)
 
 public:
-    explicit ListComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~ListComposedElement() override = default;
+  explicit ListComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~ListComposedElement() override = default;
 
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    void Dump() override;
-    std::string GetSpace() const;
-    std::string GetInitialIndex() const;
-    std::string GetListDirection() const;
-    std::string GetEditMode() const;
-    std::string GetEdgeEffect() const;
-    std::unique_ptr<JsonValue> GetDivider() const;
-    std::string GetChainAnimation() const;
-    std::string GetRestoreId() const;
-    std::string GetMultiSelectable() const;
-    std::string GetScrollBar() const;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::string GetSpace() const;
+  std::string GetInitialIndex() const;
+  std::string GetListDirection() const;
+  std::string GetEditMode() const;
+  std::string GetEdgeEffect() const;
+  std::unique_ptr<JsonValue> GetDivider() const;
+  std::string GetChainAnimation() const;
+  std::string GetRestoreId() const;
+  std::string GetMultiSelectable() const;
+  std::string GetScrollBar() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return ListElement::TypeId();
-    }
-    RefPtr<Element> GetElementChildBySlot(const RefPtr<Element>& element, int32_t& slot) const override;
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<ListElement>(ListElement::TypeId());
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return ListElement::TypeId();
+  }
+  RefPtr<Element> GetElementChildBySlot(const RefPtr<Element> &element,
+                                        int32_t &slot) const override;
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<ListElement>(ListElement::TypeId());
+  }
 };
 
 } // namespace OHOS::Ace::V2

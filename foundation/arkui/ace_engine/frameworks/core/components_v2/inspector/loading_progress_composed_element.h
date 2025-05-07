@@ -21,20 +21,22 @@
 #include "core/pipeline/base/composed_element.h"
 
 namespace OHOS::Ace::V2 {
-class ACE_EXPORT LoadingProgressComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(LoadingProgressComposedElement, InspectorComposedElement)
+class ACE_EXPORT LoadingProgressComposedElement
+    : public InspectorComposedElement {
+  DECLARE_ACE_TYPE(LoadingProgressComposedElement, InspectorComposedElement)
 
 public:
-    explicit LoadingProgressComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~LoadingProgressComposedElement() override = default;
+  explicit LoadingProgressComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~LoadingProgressComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetProgressColor() const;
+  std::string GetProgressColor() const;
 
 private:
-    RefPtr<RenderLoadingProgress> GetRenderLoadingProgress() const;
+  RefPtr<RenderLoadingProgress> GetRenderLoadingProgress() const;
 };
 } // namespace OHOS::Ace::V2
 

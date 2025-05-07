@@ -22,43 +22,39 @@
 
 namespace OHOS::Ace::NG {
 
-using PatternLockCompleteEvent = std::function<void(const BaseEventInfo* info)>;
+using PatternLockCompleteEvent = std::function<void(const BaseEventInfo *info)>;
 
 class PatternLockEventHub : public EventHub {
-    DECLARE_ACE_TYPE(PatternLockEventHub, EventHub)
+  DECLARE_ACE_TYPE(PatternLockEventHub, EventHub)
 
 public:
-    PatternLockEventHub() = default;
-    ~PatternLockEventHub() override = default;
+  PatternLockEventHub() = default;
+  ~PatternLockEventHub() override = default;
 
-    void SetOnComplete(PatternLockCompleteEvent&& completeEvent)
-    {
-        completeEvent_ = std::move(completeEvent);
-    }
+  void SetOnComplete(PatternLockCompleteEvent &&completeEvent) {
+    completeEvent_ = std::move(completeEvent);
+  }
 
-    void UpdateCompleteEvent(const BaseEventInfo* info) const
-    {
-        if (completeEvent_) {
-            completeEvent_(info);
-        }
+  void UpdateCompleteEvent(const BaseEventInfo *info) const {
+    if (completeEvent_) {
+      completeEvent_(info);
     }
+  }
 
-    void SetOnDotConnect(std::function<void(int32_t)>&& dotConnectEvent)
-    {
-        dotConnectEvent_ = std::move(dotConnectEvent);
-    }
+  void SetOnDotConnect(std::function<void(int32_t)> &&dotConnectEvent) {
+    dotConnectEvent_ = std::move(dotConnectEvent);
+  }
 
-    void UpdateDotConnectEvent(int32_t code) const
-    {
-        if (dotConnectEvent_) {
-            dotConnectEvent_(code);
-        }
+  void UpdateDotConnectEvent(int32_t code) const {
+    if (dotConnectEvent_) {
+      dotConnectEvent_(code);
     }
+  }
 
 private:
-    PatternLockCompleteEvent completeEvent_;
-    std::function<void(int32_t)> dotConnectEvent_;
-    ACE_DISALLOW_COPY_AND_MOVE(PatternLockEventHub);
+  PatternLockCompleteEvent completeEvent_;
+  std::function<void(int32_t)> dotConnectEvent_;
+  ACE_DISALLOW_COPY_AND_MOVE(PatternLockEventHub);
 };
 
 } // namespace OHOS::Ace::NG

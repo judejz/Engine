@@ -18,50 +18,47 @@
 #include <string>
 
 namespace OHOS::Ace::NG {
-SafeAreaInsets SafeAreaInsets::Combine(const SafeAreaInsets& other) const
-{
-    SafeAreaInsets res;
-    res.left_ = left_.Combine(other.left_);
-    res.top_ = top_.Combine(other.top_);
-    res.right_ = right_.Combine(other.right_);
-    res.bottom_ = bottom_.Combine(other.bottom_);
-    return res;
+SafeAreaInsets SafeAreaInsets::Combine(const SafeAreaInsets &other) const {
+  SafeAreaInsets res;
+  res.left_ = left_.Combine(other.left_);
+  res.top_ = top_.Combine(other.top_);
+  res.right_ = right_.Combine(other.right_);
+  res.bottom_ = bottom_.Combine(other.bottom_);
+  return res;
 }
 
 using Inset = SafeAreaInsets::Inset;
-Inset SafeAreaInsets::Inset::Combine(const Inset& other) const
-{
-    Inset res;
-    if (other.IsValid() && this->IsValid()) {
-        res = { .start = std::min(start, other.start), .end = std::max(end, other.end) };
-    } else if (other.IsValid()) {
-        res = other;
-    } else {
-        res = *this;
-    }
-    return res;
+Inset SafeAreaInsets::Inset::Combine(const Inset &other) const {
+  Inset res;
+  if (other.IsValid() && this->IsValid()) {
+    res = {.start = std::min(start, other.start),
+           .end = std::max(end, other.end)};
+  } else if (other.IsValid()) {
+    res = other;
+  } else {
+    res = *this;
+  }
+  return res;
 }
 
-bool SafeAreaInsets::IsValid() const
-{
-    return top_.IsValid() || left_.IsValid() || right_.IsValid() || bottom_.IsValid();
+bool SafeAreaInsets::IsValid() const {
+  return top_.IsValid() || left_.IsValid() || right_.IsValid() ||
+         bottom_.IsValid();
 }
 
-std::string Inset::ToString() const
-{
-    using std::to_string;
-    return "[start: " + to_string(start) + ", end: " + to_string(end) + "]";
+std::string Inset::ToString() const {
+  using std::to_string;
+  return "[start: " + to_string(start) + ", end: " + to_string(end) + "]";
 }
 
-std::string SafeAreaInsets::ToString() const
-{
-    return "SafeAreaInsets left_: " + left_.ToString() + ", top_: " + top_.ToString() +
-           ", right_: " + right_.ToString() + ", bottom_: " + bottom_.ToString();
+std::string SafeAreaInsets::ToString() const {
+  return "SafeAreaInsets left_: " + left_.ToString() +
+         ", top_: " + top_.ToString() + ", right_: " + right_.ToString() +
+         ", bottom_: " + bottom_.ToString();
 }
 
-bool SafeAreaInsets::Inset::IsOverlapped(float pos) const
-{
-    return IsValid() && LessOrNearEqual(static_cast<float>(start), pos) &&
-        LessOrNearEqual(pos, static_cast<float>(end));
+bool SafeAreaInsets::Inset::IsOverlapped(float pos) const {
+  return IsValid() && LessOrNearEqual(static_cast<float>(start), pos) &&
+         LessOrNearEqual(pos, static_cast<float>(end));
 }
 } // namespace OHOS::Ace::NG

@@ -26,13 +26,14 @@ namespace Rosen {
 namespace Drawing {
 class RuntimeBlenderBuilderImpl : public BaseImpl {
 public:
-    RuntimeBlenderBuilderImpl() noexcept {}
-    explicit RuntimeBlenderBuilderImpl(std::shared_ptr<RuntimeEffect> runtimeEffect) {}
-    ~RuntimeBlenderBuilderImpl() override {}
+  RuntimeBlenderBuilderImpl() noexcept {}
+  explicit RuntimeBlenderBuilderImpl(
+      std::shared_ptr<RuntimeEffect> runtimeEffect) {}
+  ~RuntimeBlenderBuilderImpl() override {}
 
-    virtual std::shared_ptr<Blender> MakeBlender() = 0;
+  virtual std::shared_ptr<Blender> MakeBlender() = 0;
 
-    virtual void SetUniform(const std::string& name, float val) = 0;
+  virtual void SetUniform(const std::string &name, float val) = 0;
 };
 } // namespace Drawing
 } // namespace Rosen

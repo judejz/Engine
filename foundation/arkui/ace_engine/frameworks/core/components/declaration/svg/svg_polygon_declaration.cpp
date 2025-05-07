@@ -23,34 +23,33 @@ namespace OHOS::Ace {
 
 using namespace Framework;
 
-void SvgPolygonDeclaration::InitSpecialized()
-{
-    AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_POLYGON_ATTR);
+void SvgPolygonDeclaration::InitSpecialized() {
+  AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_POLYGON_ATTR);
 }
 
-void SvgPolygonDeclaration::InitializeStyle()
-{
-    // self attribute must be initialized first. Otherwise, may be initialized as a base attribute.
-    MaybeResetAttribute<SvgPolygonAttribute>(AttributeTag::SPECIALIZED_ATTR);
+void SvgPolygonDeclaration::InitializeStyle() {
+  // self attribute must be initialized first. Otherwise, may be initialized as
+  // a base attribute.
+  MaybeResetAttribute<SvgPolygonAttribute>(AttributeTag::SPECIALIZED_ATTR);
 }
 
-bool SvgPolygonDeclaration::SetSpecializedAttr(const std::pair<std::string, std::string>& attr)
-{
-    return SetSpecializedValue(attr);
+bool SvgPolygonDeclaration::SetSpecializedAttr(
+    const std::pair<std::string, std::string> &attr) {
+  return SetSpecializedValue(attr);
 }
 
-bool SvgPolygonDeclaration::SetSpecializedStyle(const std::pair<std::string, std::string>& style)
-{
-    return SetSpecializedValue(style);
+bool SvgPolygonDeclaration::SetSpecializedStyle(
+    const std::pair<std::string, std::string> &style) {
+  return SetSpecializedValue(style);
 }
 
-bool SvgPolygonDeclaration::SetSpecializedValue(const std::pair<std::string, std::string>& attr)
-{
-    if (attr.first == DOM_SVG_POINTS) {
-        SetPoints(attr.second);
-        return true;
-    }
-    return SetPresentationAttr(attr);
+bool SvgPolygonDeclaration::SetSpecializedValue(
+    const std::pair<std::string, std::string> &attr) {
+  if (attr.first == DOM_SVG_POINTS) {
+    SetPoints(attr.second);
+    return true;
+  }
+  return SetPresentationAttr(attr);
 }
 
 } // namespace OHOS::Ace

@@ -26,51 +26,56 @@
 namespace OHOS::Ace::NG {
 
 class TabBarPaintProperty : public PaintProperty {
-    DECLARE_ACE_TYPE(TabBarPaintProperty, PaintProperty)
+  DECLARE_ACE_TYPE(TabBarPaintProperty, PaintProperty)
 
 public:
-    TabBarPaintProperty() = default;
-    ~TabBarPaintProperty() override = default;
+  TabBarPaintProperty() = default;
+  ~TabBarPaintProperty() override = default;
 
-    RefPtr<PaintProperty> Clone() const override
-    {
-        auto paintProperty = MakeRefPtr<TabBarPaintProperty>();
-        paintProperty->PaintProperty::UpdatePaintProperty(DynamicCast<PaintProperty>(this));
-        paintProperty->propIndicator_ = CloneIndicator();
-        paintProperty->propFadingEdge_ = CloneFadingEdge();
-        paintProperty->propBarBackgroundColor_ = CloneBarBackgroundColor();
-        paintProperty->propTabBarBlurStyle_ = CloneTabBarBlurStyle();
-        return paintProperty;
+  RefPtr<PaintProperty> Clone() const override {
+    auto paintProperty = MakeRefPtr<TabBarPaintProperty>();
+    paintProperty->PaintProperty::UpdatePaintProperty(
+        DynamicCast<PaintProperty>(this));
+    paintProperty->propIndicator_ = CloneIndicator();
+    paintProperty->propFadingEdge_ = CloneFadingEdge();
+    paintProperty->propBarBackgroundColor_ = CloneBarBackgroundColor();
+    paintProperty->propTabBarBlurStyle_ = CloneTabBarBlurStyle();
+    return paintProperty;
+  }
+
+  void Reset() override {
+    PaintProperty::Reset();
+    ResetIndicator();
+    ResetFadingEdge();
+    ResetBarBackgroundColor();
+  }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    PaintProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
-
-    void Reset() override
-    {
-        PaintProperty::Reset();
-        ResetIndicator();
-        ResetFadingEdge();
-        ResetBarBackgroundColor();
+    if (HasIndicator()) {
+      json->PutExtAttr("indicator", GetIndicatorValue().ToString().c_str(),
+                       filter);
     }
-
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        PaintProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        if (HasIndicator()) {
-            json->PutExtAttr("indicator", GetIndicatorValue().ToString().c_str(), filter);
-        }
-        if (HasFadingEdge()) {
-            json->PutExtAttr("fadingEdge", GetFadingEdgeValue() ? "true" : "false", filter);
-        }
+    if (HasFadingEdge()) {
+      json->PutExtAttr("fadingEdge", GetFadingEdgeValue() ? "true" : "false",
+                       filter);
     }
+  }
 
-    /* Need to render when indicator has animation */
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Indicator, RectF, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FadingEdge, bool, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BarBackgroundColor, Color, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TabBarBlurStyle, BlurStyle, PROPERTY_UPDATE_RENDER);
+  /* Need to render when indicator has animation */
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Indicator, RectF,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FadingEdge, bool,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BarBackgroundColor, Color,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TabBarBlurStyle, BlurStyle,
+                                         PROPERTY_UPDATE_RENDER);
 };
 
 } // namespace OHOS::Ace::NG

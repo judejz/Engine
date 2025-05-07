@@ -16,8 +16,8 @@
 #ifndef COMPONENT_EXT_MOVING_PHOTO_MOVING_PHOTO_NODE_H
 #define COMPONENT_EXT_MOVING_PHOTO_MOVING_PHOTO_NODE_H
 
-#include "movingphoto_pattern.h"
 #include "core/components_ng/base/frame_node.h"
+#include "movingphoto_pattern.h"
 
 namespace OHOS::Ace::NG {
 
@@ -25,56 +25,43 @@ constexpr int32_t VIDEO_NODE_INDEX = 0;
 constexpr int32_t IMAGE_NODE_INDEX = 1;
 
 class ACE_EXPORT MovingPhotoNode : public FrameNode {
-    DECLARE_ACE_TYPE(MovingPhotoNode, FrameNode);
+  DECLARE_ACE_TYPE(MovingPhotoNode, FrameNode);
 
 public:
-    MovingPhotoNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot = false)
-        : FrameNode(tag, nodeId, pattern, isRoot)
-    {}
-    ~MovingPhotoNode() override = default;
+  MovingPhotoNode(const std::string &tag, int32_t nodeId,
+                  const RefPtr<Pattern> &pattern, bool isRoot = false)
+      : FrameNode(tag, nodeId, pattern, isRoot) {}
+  ~MovingPhotoNode() override = default;
 
-    static RefPtr<MovingPhotoNode> GetOrCreateMovingPhotoNode(
-        const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
+  static RefPtr<MovingPhotoNode> GetOrCreateMovingPhotoNode(
+      const std::string &tag, int32_t nodeId,
+      const std::function<RefPtr<Pattern>(void)> &patternCreator);
 
-    int32_t GetImageId()
-    {
-        if (!imageId_.has_value()) {
-            imageId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return imageId_.value();
+  int32_t GetImageId() {
+    if (!imageId_.has_value()) {
+      imageId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return imageId_.value();
+  }
 
-    RefPtr<UINode> GetImage()
-    {
-        return GetChildAtIndex(IMAGE_NODE_INDEX);
-    }
+  RefPtr<UINode> GetImage() { return GetChildAtIndex(IMAGE_NODE_INDEX); }
 
-    bool HasImageNode()
-    {
-        return imageId_.has_value();
-    }
+  bool HasImageNode() { return imageId_.has_value(); }
 
-    int32_t GetVideoId()
-    {
-        if (!videoId_.has_value()) {
-            videoId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return videoId_.value();
+  int32_t GetVideoId() {
+    if (!videoId_.has_value()) {
+      videoId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return videoId_.value();
+  }
 
-    RefPtr<UINode> GetVideo()
-    {
-        return GetChildAtIndex(VIDEO_NODE_INDEX);
-    }
+  RefPtr<UINode> GetVideo() { return GetChildAtIndex(VIDEO_NODE_INDEX); }
 
-    bool HasVideoNode()
-    {
-        return videoId_.has_value();
-    }
+  bool HasVideoNode() { return videoId_.has_value(); }
 
 private:
-    std::optional<int32_t> imageId_;
-    std::optional<int32_t> videoId_;
+  std::optional<int32_t> imageId_;
+  std::optional<int32_t> videoId_;
 };
 } // namespace OHOS::Ace::NG
 #endif // COMPONENT_EXT_MOVING_PHOTO_MOVING_PHOTO_NODE_H

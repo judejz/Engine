@@ -13,34 +13,30 @@
  * limitations under the License.
  */
 
-#include "rdb_store_config.h"
-#include "rdb_errno.h"
-#include "rdb_store_impl.h"
 #include "rd_utils.h"
+#include "rdb_errno.h"
+#include "rdb_store_config.h"
+#include "rdb_store_impl.h"
 using namespace OHOS;
 using namespace OHOS::NativeRdb;
 namespace OHOS {
 
-uint32_t ConvertToUint32(const uint8_t *ptr, size_t size)
-{
-    if (ptr == nullptr || (size < sizeof(uint32_t))) {
-        return 0;
-    }
-    return *(reinterpret_cast<const uint32_t *>(ptr));
+uint32_t ConvertToUint32(const uint8_t *ptr, size_t size) {
+  if (ptr == nullptr || (size < sizeof(uint32_t))) {
+    return 0;
+  }
+  return *(reinterpret_cast<const uint32_t *>(ptr));
 }
 
-void RdUtilsTransferGrdErrnoFuzz(const uint8_t *data, size_t size)
-{
-    int err = ConvertToUint32(data, size);
-    RdUtils::TransferGrdErrno(err);
+void RdUtilsTransferGrdErrnoFuzz(const uint8_t *data, size_t size) {
+  int err = ConvertToUint32(data, size);
+  RdUtils::TransferGrdErrno(err);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::RdUtilsTransferGrdErrnoFuzz(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::RdUtilsTransferGrdErrnoFuzz(data, size);
+  return 0;
 }
-

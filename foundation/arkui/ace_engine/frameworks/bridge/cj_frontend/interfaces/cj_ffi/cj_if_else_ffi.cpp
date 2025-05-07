@@ -24,24 +24,16 @@ using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 extern "C" {
-void FfiOHOSAceFrameworkIfElseCreate()
-{
-    IfElseModel::GetInstance()->Create();
+void FfiOHOSAceFrameworkIfElseCreate() { IfElseModel::GetInstance()->Create(); }
+
+void FfiOHOSAceFrameworkIfElsePop() { IfElseModel::GetInstance()->Pop(); }
+
+void FfiOHOSAceFrameworkIfElseSetBranchId(int32_t value) {
+  std::list<int32_t> removes;
+  IfElseModel::GetInstance()->SetBranchId(value, removes);
 }
 
-void FfiOHOSAceFrameworkIfElsePop()
-{
-    IfElseModel::GetInstance()->Pop();
-}
-
-void FfiOHOSAceFrameworkIfElseSetBranchId(int32_t value)
-{
-    std::list<int32_t> removes;
-    IfElseModel::GetInstance()->SetBranchId(value, removes);
-}
-
-int32_t FfiOHOSAceFrameworkIfElseGetBranchId()
-{
-    return IfElseModel::GetInstance()->GetBranchId();
+int32_t FfiOHOSAceFrameworkIfElseGetBranchId() {
+  return IfElseModel::GetInstance()->GetBranchId();
 }
 }

@@ -24,24 +24,26 @@
 namespace OHOS::Ace {
 namespace {
 #if (defined(__aarch64__) || defined(__x86_64__))
-const std::string DRAG_EXTENSION_SO_PATH = "system/lib64/module/autorun/libhmos_drag_drop.z.so";
+const std::string DRAG_EXTENSION_SO_PATH =
+    "system/lib64/module/autorun/libhmos_drag_drop.z.so";
 #else
-const std::string DRAG_EXTENSION_SO_PATH = "system/lib/module/autorun/libhmos_drag_drop.z.so";
+const std::string DRAG_EXTENSION_SO_PATH =
+    "system/lib/module/autorun/libhmos_drag_drop.z.so";
 #endif
-}
+} // namespace
 
-void CallDragExtFunc()
-{
-    auto handle = dlopen(DRAG_EXTENSION_SO_PATH.c_str(), RTLD_LAZY);
-    CHECK_NULL_VOID(handle);
-    auto dragFunc = reinterpret_cast<DragExtFunc>(dlsym(handle, "StartDragService"));
-    if (dragFunc == nullptr) {
-        TAG_LOGE(AceLogTag::ACE_DRAG, "Failed to get drag extension func");
-        dlclose(handle);
-        return;
-    }
-    TAG_LOGI(AceLogTag::ACE_DRAG, "Call drag extension func");
-    dragFunc();
+void CallDragExtFunc() {
+  auto handle = dlopen(DRAG_EXTENSION_SO_PATH.c_str(), RTLD_LAZY);
+  CHECK_NULL_VOID(handle);
+  auto dragFunc =
+      reinterpret_cast<DragExtFunc>(dlsym(handle, "StartDragService"));
+  if (dragFunc == nullptr) {
+    TAG_LOGE(AceLogTag::ACE_DRAG, "Failed to get drag extension func");
     dlclose(handle);
+    return;
+  }
+  TAG_LOGI(AceLogTag::ACE_DRAG, "Call drag extension func");
+  dragFunc();
+  dlclose(handle);
 }
 } // namespace OHOS::Ace

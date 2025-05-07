@@ -18,9 +18,9 @@
 #include <cstdint>
 #include <iostream>
 #include <memory>
-#include <unordered_map>
 #include <mutex>
 #include <string>
+#include <unordered_map>
 
 #include "error_code.h"
 #include "js_native_api_types.h"
@@ -39,193 +39,188 @@ std::mutex UdmfClientImpl::unifiedDataLock_;
 std::map<std::string, RefPtr<UnifiedData>> UdmfClientImpl::unifiedDataMap_;
 int32_t UdmfClientImpl::groupId_ = 0;
 
-UdmfClient* UdmfClient::GetInstance()
-{
-    static UdmfClientImpl instance;
-    return &instance;
+UdmfClient *UdmfClient::GetInstance() {
+  static UdmfClientImpl instance;
+  return &instance;
 }
 
-RefPtr<UnifiedData> UdmfClientImpl::TransformUnifiedData(napi_value napiValue)
-{
-    return nullptr;
+RefPtr<UnifiedData> UdmfClientImpl::TransformUnifiedData(napi_value napiValue) {
+  return nullptr;
 }
 
-RefPtr<UnifiedData> UdmfClientImpl::TransformUnifiedDataForNative(void* rawData)
-{
-    return nullptr;
+RefPtr<UnifiedData>
+UdmfClientImpl::TransformUnifiedDataForNative(void *rawData) {
+  return nullptr;
 }
 
-void* UdmfClientImpl::TransformUnifiedDataPtr(RefPtr<UnifiedData>& unifiedData)
-{
-    return nullptr;
+void *
+UdmfClientImpl::TransformUnifiedDataPtr(RefPtr<UnifiedData> &unifiedData) {
+  return nullptr;
 }
 
-RefPtr<UnifiedData> UdmfClientImpl::CreateUnifiedData()
-{
-    return AceType::DynamicCast<UnifiedData>(AceType::MakeRefPtr<UnifiedDataImpl>());
+RefPtr<UnifiedData> UdmfClientImpl::CreateUnifiedData() {
+  return AceType::DynamicCast<UnifiedData>(
+      AceType::MakeRefPtr<UnifiedDataImpl>());
 }
 
-int32_t UdmfClientImpl::SetData(const RefPtr<UnifiedData>& unifiedData, std::string& key)
-{
-    CHECK_NULL_RETURN(unifiedData, UDMF::E_INVALID_PARAMETERS);
-    std::lock_guard<std::mutex> lock(unifiedDataLock_);
-    std::string groupIdStr = std::to_string(getGroupId());
-    std::string* keyRef_ = (std::string*)&key;
-    *keyRef_ = UNIFIED_KEY_SCHEMA + UNIFIED_INTENTION + groupIdStr;
-    RefPtr<UnifiedData>& udRef_ = const_cast<RefPtr<UnifiedData>&>(unifiedData);
-    unifiedDataMap_[*keyRef_] = udRef_;
-    return UDMF::E_OK;
+int32_t UdmfClientImpl::SetData(const RefPtr<UnifiedData> &unifiedData,
+                                std::string &key) {
+  CHECK_NULL_RETURN(unifiedData, UDMF::E_INVALID_PARAMETERS);
+  std::lock_guard<std::mutex> lock(unifiedDataLock_);
+  std::string groupIdStr = std::to_string(getGroupId());
+  std::string *keyRef_ = (std::string *)&key;
+  *keyRef_ = UNIFIED_KEY_SCHEMA + UNIFIED_INTENTION + groupIdStr;
+  RefPtr<UnifiedData> &udRef_ = const_cast<RefPtr<UnifiedData> &>(unifiedData);
+  unifiedDataMap_[*keyRef_] = udRef_;
+  return UDMF::E_OK;
 }
 
-int32_t UdmfClientImpl::GetData(const RefPtr<UnifiedData>& unifiedData, const std::string& key)
-{
-    if (key.empty()) {
-        LOGE("GetData Failed, Invalid key");
-        return UDMF::E_INVALID_PARAMETERS;
+int32_t UdmfClientImpl::GetData(const RefPtr<UnifiedData> &unifiedData,
+                                const std::string &key) {
+  if (key.empty()) {
+    LOGE("GetData Failed, Invalid key");
+    return UDMF::E_INVALID_PARAMETERS;
+  }
+
+  std::lock_guard<std::mutex> lock(unifiedDataLock_);
+  RefPtr<UnifiedData> &udRef = const_cast<RefPtr<UnifiedData> &>(unifiedData);
+  auto iter = unifiedDataMap_.find(key);
+  if (iter == unifiedDataMap_.end()) {
+    LOGE("GetData Failed, Data is empty");
+    return UDMF::E_NOT_FOUND;
+  }
+  udRef = iter->second;
+  unifiedDataMap_.erase(iter);
+  return UDMF::E_OK;
+}
+
+int32_t UdmfClientImpl::GetSummary(std::string &key,
+                                   std::map<std::string, int64_t> &summaryMap) {
+  if (key.empty()) {
+    LOGE("GetSummary Failed, Invalid key");
+    return UDMF::E_INVALID_PARAMETERS;
+  }
+
+  std::lock_guard<std::mutex> lock(unifiedDataLock_);
+  auto iter = unifiedDataMap_.find(key);
+  if (iter == unifiedDataMap_.end()) {
+    LOGE("GetSummary Failed, Data is empty");
+    return UDMF::E_NOT_FOUND;
+  }
+
+  RefPtr<UnifiedData> &unifiedData = iter->second;
+  UDMF::Summary summary;
+  for (const auto &record : AceType::DynamicCast<UnifiedDataImpl>(unifiedData)
+                                ->GetUnifiedData()
+                                ->GetRecords()) {
+    int64_t recordSize = record->GetSize();
+    auto udType = UDMF::UtdUtils::GetUtdIdFromUtdEnum(record->GetType());
+    auto it = summary.summary.find(udType);
+    if (it == summary.summary.end()) {
+      summary.summary[udType] = recordSize;
+    } else {
+      summary.summary[udType] += recordSize;
     }
-
-    std::lock_guard<std::mutex> lock(unifiedDataLock_);
-    RefPtr<UnifiedData>& udRef = const_cast<RefPtr<UnifiedData>&>(unifiedData);
-    auto iter = unifiedDataMap_.find(key);
-    if (iter == unifiedDataMap_.end()) {
-        LOGE("GetData Failed, Data is empty");
-        return UDMF::E_NOT_FOUND;
-    }
-    udRef = iter->second;
-    unifiedDataMap_.erase(iter);
-    return UDMF::E_OK;
+    summary.totalSize += recordSize;
+  }
+  summaryMap = summary.summary;
+  return UDMF::E_OK;
 }
 
-int32_t UdmfClientImpl::GetSummary(std::string& key, std::map<std::string, int64_t>& summaryMap)
-{
-    if (key.empty()) {
-        LOGE("GetSummary Failed, Invalid key");
-        return UDMF::E_INVALID_PARAMETERS;
-    }
+bool UdmfClientImpl::GetRemoteStatus(std::string &key) { return false; }
 
-    std::lock_guard<std::mutex> lock(unifiedDataLock_);
-    auto iter = unifiedDataMap_.find(key);
-    if (iter == unifiedDataMap_.end()) {
-        LOGE("GetSummary Failed, Data is empty");
-        return UDMF::E_NOT_FOUND;
-    }
+void UdmfClientImpl::AddFormRecord(const RefPtr<UnifiedData> &unifiedData,
+                                   int32_t formId,
+                                   const RequestFormInfo &cardInfo) {}
 
-    RefPtr<UnifiedData>& unifiedData = iter->second;
-    UDMF::Summary summary;
-    for (const auto& record : AceType::DynamicCast<UnifiedDataImpl>(unifiedData)->GetUnifiedData()->GetRecords()) {
-        int64_t recordSize = record->GetSize();
-        auto udType = UDMF::UtdUtils::GetUtdIdFromUtdEnum(record->GetType());
-        auto it = summary.summary.find(udType);
-        if (it == summary.summary.end()) {
-            summary.summary[udType] = recordSize;
-        } else {
-            summary.summary[udType] += recordSize;
-        }
-        summary.totalSize += recordSize;
-    }
-    summaryMap = summary.summary;
-    return UDMF::E_OK;
+void UdmfClientImpl::AddLinkRecord(const RefPtr<UnifiedData> &unifiedData,
+                                   const std::string &url,
+                                   const std::string &description) {}
+
+void UdmfClientImpl::GetLinkRecord(const RefPtr<UnifiedData> &unifiedData,
+                                   std::string &url, std::string &description) {
 }
 
-bool UdmfClientImpl::GetRemoteStatus(std::string& key)
-{
-    return false;
+bool UdmfClientImpl::GetFileUriRecord(const RefPtr<UnifiedData> &unifiedData,
+                                      std::vector<std::string> &uri) {
+  return false;
 }
 
-void UdmfClientImpl::AddFormRecord(
-    const RefPtr<UnifiedData>& unifiedData, int32_t formId, const RequestFormInfo& cardInfo)
-{}
-
-void UdmfClientImpl::AddLinkRecord(
-    const RefPtr<UnifiedData>& unifiedData, const std::string& url, const std::string& description)
-{}
-
-void UdmfClientImpl::GetLinkRecord(const RefPtr<UnifiedData>& unifiedData, std::string& url, std::string& description)
-{}
-
-bool UdmfClientImpl::GetFileUriRecord(const RefPtr<UnifiedData>& unifiedData, std::vector<std::string>& uri)
-{
-    return false;
+bool UdmfClientImpl::AddFileUriRecord(const RefPtr<UnifiedData> &unifiedData,
+                                      std::vector<std::string> &uri) {
+  return false;
 }
 
-bool UdmfClientImpl::AddFileUriRecord(const RefPtr<UnifiedData>& unifiedData, std::vector<std::string>& uri)
-{
-    return false;
+void UdmfClientImpl::AddHtmlRecord(const RefPtr<UnifiedData> &unifiedData,
+                                   const std::string &htmlContent,
+                                   const std::string &plainContent) {}
+
+void UdmfClientImpl::GetHtmlRecord(const RefPtr<UnifiedData> &unifiedData,
+                                   std::string &htmlContent,
+                                   std::string &plainContent) {}
+
+void UdmfClientImpl::AddPixelMapRecord(const RefPtr<UnifiedData> &unifiedData,
+                                       std::vector<uint8_t> &data,
+                                       PixelMapRecordDetails &details) {}
+
+void UdmfClientImpl::AddImageRecord(const RefPtr<UnifiedData> &unifiedData,
+                                    const std::string &uri) {}
+
+void UdmfClientImpl::AddPlainTextRecord(const RefPtr<UnifiedData> &unifiedData,
+                                        const std::string &selectedStr) {}
+
+std::string UdmfClientImpl::GetSinglePlainTextRecord(
+    const RefPtr<UnifiedData> &unifiedData) {
+  return "";
 }
 
-void UdmfClientImpl::AddHtmlRecord(
-    const RefPtr<UnifiedData>& unifiedData, const std::string& htmlContent, const std::string& plainContent)
-{}
-
-void UdmfClientImpl::GetHtmlRecord(
-    const RefPtr<UnifiedData>& unifiedData, std::string& htmlContent, std::string& plainContent)
-{}
-
-void UdmfClientImpl::AddPixelMapRecord(
-    const RefPtr<UnifiedData>& unifiedData, std::vector<uint8_t>& data, PixelMapRecordDetails& details)
-{}
-
-void UdmfClientImpl::AddImageRecord(const RefPtr<UnifiedData>& unifiedData, const std::string& uri) {}
-
-void UdmfClientImpl::AddPlainTextRecord(const RefPtr<UnifiedData>& unifiedData, const std::string& selectedStr) {}
-
-std::string UdmfClientImpl::GetSinglePlainTextRecord(const RefPtr<UnifiedData>& unifiedData)
-{
-    return "";
+std::vector<std::string>
+UdmfClientImpl::GetPlainTextRecords(const RefPtr<UnifiedData> &unifiedData) {
+  return {};
 }
 
-std::vector<std::string> UdmfClientImpl::GetPlainTextRecords(const RefPtr<UnifiedData>& unifiedData)
-{
-    return {};
+int32_t
+UdmfClientImpl::GetVideoRecordUri(const RefPtr<UnifiedData> &unifiedData,
+                                  std::string &uri) {
+  return -1;
 }
 
-int32_t UdmfClientImpl::GetVideoRecordUri(const RefPtr<UnifiedData>& unifiedData, std::string& uri)
-{
-    return -1;
+std::pair<int32_t, std::string>
+UdmfClientImpl::GetErrorInfo(int32_t errorCode) {
+  switch (errorCode) {
+  case UDMF::E_NOT_FOUND:
+    return {ERROR_CODE_DRAG_DATA_NOT_FOUND, "GetData failed, data not found."};
+  default:
+    return {ERROR_CODE_DRAG_DATA_ERROR, "GetData failed, data error."};
+  }
 }
 
-std::pair<int32_t, std::string> UdmfClientImpl::GetErrorInfo(int32_t errorCode)
-{
-    switch (errorCode) {
-        case UDMF::E_NOT_FOUND:
-            return { ERROR_CODE_DRAG_DATA_NOT_FOUND, "GetData failed, data not found." };
-        default:
-            return { ERROR_CODE_DRAG_DATA_ERROR, "GetData failed, data error." };
-    }
+std::shared_ptr<UDMF::UnifiedData> UnifiedDataImpl::GetUnifiedData() {
+  if (unifiedData_ == nullptr) {
+    unifiedData_ = std::make_shared<UDMF::UnifiedData>();
+  }
+  return unifiedData_;
 }
 
-std::shared_ptr<UDMF::UnifiedData> UnifiedDataImpl::GetUnifiedData()
-{
-    if (unifiedData_ == nullptr) {
-        unifiedData_ = std::make_shared<UDMF::UnifiedData>();
-    }
-    return unifiedData_;
+void UnifiedDataImpl::SetUnifiedData(
+    std::shared_ptr<UDMF::UnifiedData> unifiedData) {
+  unifiedData_ = unifiedData;
 }
 
-void UnifiedDataImpl::SetUnifiedData(std::shared_ptr<UDMF::UnifiedData> unifiedData)
-{
-    unifiedData_ = unifiedData;
+int64_t UnifiedDataImpl::GetSize() {
+  CHECK_NULL_RETURN(unifiedData_, 0);
+  return unifiedData_->GetRecords().size();
 }
 
-int64_t UnifiedDataImpl::GetSize()
-{
-    CHECK_NULL_RETURN(unifiedData_, 0);
-    return unifiedData_->GetRecords().size();
+int32_t UdmfClientImpl::getGroupId() { return groupId_++; }
+void UdmfClientImpl::AddSpanStringRecord(const RefPtr<UnifiedData> &unifiedData,
+                                         std::vector<uint8_t> &data) {
+  return;
 }
 
-int32_t UdmfClientImpl::getGroupId()
-{
-    return groupId_++;
-}
-void UdmfClientImpl::AddSpanStringRecord(
-    const RefPtr<UnifiedData>& unifiedData, std::vector<uint8_t>& data)
-{
-    return;
-}
-
-std::vector<uint8_t> UdmfClientImpl::GetSpanStringRecord(const RefPtr<UnifiedData>& unifiedData)
-{
-    return {};
+std::vector<uint8_t>
+UdmfClientImpl::GetSpanStringRecord(const RefPtr<UnifiedData> &unifiedData) {
+  return {};
 }
 
 } // namespace OHOS::Ace

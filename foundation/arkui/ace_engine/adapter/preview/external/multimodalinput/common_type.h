@@ -22,23 +22,23 @@ namespace OHOS {
 namespace MMI {
 
 enum class SourceType : int32_t {
-    NONE = 0,
-    MOUSE = 1,
-    TOUCH = 2,
-    TOUCH_PAD = 3,
-    KEYBOARD = 4
+  NONE = 0,
+  MOUSE = 1,
+  TOUCH = 2,
+  TOUCH_PAD = 3,
+  KEYBOARD = 4
 };
 
 enum class SourceTool : int32_t {
-    UNKNOWN = 0,
-    FINGER = 1,
-    PEN = 2,
-    RUBBER = 3,
-    BRUSH = 4,
-    PENCIL = 5,
-    AIRBRUSH = 6,
-    MOUSE = 7,
-    LENS = 8,
+  UNKNOWN = 0,
+  FINGER = 1,
+  PEN = 2,
+  RUBBER = 3,
+  BRUSH = 4,
+  PENCIL = 5,
+  AIRBRUSH = 6,
+  MOUSE = 7,
+  LENS = 8,
 };
 
 using TimeStamp = std::chrono::high_resolution_clock::time_point;

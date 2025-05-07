@@ -23,29 +23,30 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT RadioLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(RadioLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(RadioLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    RadioLayoutAlgorithm() = default;
+  RadioLayoutAlgorithm() = default;
 
-    ~RadioLayoutAlgorithm() override = default;
+  ~RadioLayoutAlgorithm() override = default;
 
-    void OnReset() override {}
+  void OnReset() override {}
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
 private:
-    float defaultWidth_ = 0.0f;
-    float defaultHeight_ = 0.0f;
-    float horizontalPadding_ = 0.0f;
-    float verticalPadding_ = 0.0f;
+  float defaultWidth_ = 0.0f;
+  float defaultHeight_ = 0.0f;
+  float horizontalPadding_ = 0.0f;
+  float verticalPadding_ = 0.0f;
 
-    void InitializeParam();
+  void InitializeParam();
 };
 } // namespace OHOS::Ace::NG
 

@@ -26,10 +26,10 @@ namespace Rosen {
 namespace Drawing {
 class Point3Test : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void Point3Test::SetUpTestCase() {}
@@ -44,12 +44,11 @@ void Point3Test::TearDown() {}
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3CreateAndDestroy001, TestSize.Level1)
-{
-    std::unique_ptr<Point3> point3 = std::make_unique<Point3>();
-    EXPECT_EQ(0.0f, point3->GetX());
-    EXPECT_EQ(0.0f, point3->GetY());
-    EXPECT_EQ(0.0f, point3->GetZ());
+HWTEST_F(Point3Test, Point3CreateAndDestroy001, TestSize.Level1) {
+  std::unique_ptr<Point3> point3 = std::make_unique<Point3>();
+  EXPECT_EQ(0.0f, point3->GetX());
+  EXPECT_EQ(0.0f, point3->GetY());
+  EXPECT_EQ(0.0f, point3->GetZ());
 }
 
 /**
@@ -59,12 +58,11 @@ HWTEST_F(Point3Test, Point3CreateAndDestroy001, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3CreateAndDestroy002, TestSize.Level1)
-{
-    Point3 point1;
-    point1.SetX(2.0f);
-    Point3 point2(point1);
-    EXPECT_TRUE(point1 == point2);
+HWTEST_F(Point3Test, Point3CreateAndDestroy002, TestSize.Level1) {
+  Point3 point1;
+  point1.SetX(2.0f);
+  Point3 point2(point1);
+  EXPECT_TRUE(point1 == point2);
 }
 
 /**
@@ -74,12 +72,11 @@ HWTEST_F(Point3Test, Point3CreateAndDestroy002, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3CreateAndDestroy003, TestSize.Level1)
-{
-    Point3 point1;
-    point1.SetX(3.0f);
-    Point3 point2(point1);
-    EXPECT_TRUE(point1 == point2);
+HWTEST_F(Point3Test, Point3CreateAndDestroy003, TestSize.Level1) {
+  Point3 point1;
+  point1.SetX(3.0f);
+  Point3 point2(point1);
+  EXPECT_TRUE(point1 == point2);
 }
 
 /**
@@ -89,12 +86,11 @@ HWTEST_F(Point3Test, Point3CreateAndDestroy003, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3CreateAndDestroy004, TestSize.Level1)
-{
-    std::unique_ptr<Point3> point3 = std::make_unique<Point3>(1.0f, 2.0f, 3.0f);
-    EXPECT_EQ(1.0f, point3->GetX());
-    EXPECT_EQ(2.0f, point3->GetY());
-    EXPECT_EQ(3.0f, point3->GetZ());
+HWTEST_F(Point3Test, Point3CreateAndDestroy004, TestSize.Level1) {
+  std::unique_ptr<Point3> point3 = std::make_unique<Point3>(1.0f, 2.0f, 3.0f);
+  EXPECT_EQ(1.0f, point3->GetX());
+  EXPECT_EQ(2.0f, point3->GetY());
+  EXPECT_EQ(3.0f, point3->GetZ());
 }
 
 /**
@@ -104,12 +100,11 @@ HWTEST_F(Point3Test, Point3CreateAndDestroy004, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3CreateAndDestroy005, TestSize.Level1)
-{
-    std::unique_ptr<Point3> point3 = std::make_unique<Point3>(4.0f, 5.0f, 6.0f);
-    EXPECT_EQ(4.0f, point3->GetX());
-    EXPECT_EQ(5.0f, point3->GetY());
-    EXPECT_EQ(6.0f, point3->GetZ());
+HWTEST_F(Point3Test, Point3CreateAndDestroy005, TestSize.Level1) {
+  std::unique_ptr<Point3> point3 = std::make_unique<Point3>(4.0f, 5.0f, 6.0f);
+  EXPECT_EQ(4.0f, point3->GetX());
+  EXPECT_EQ(5.0f, point3->GetY());
+  EXPECT_EQ(6.0f, point3->GetZ());
 }
 
 /**
@@ -119,11 +114,10 @@ HWTEST_F(Point3Test, Point3CreateAndDestroy005, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3SetAndGetXTest001, TestSize.Level1)
-{
-    std::unique_ptr<Point3> point3 = std::make_unique<Point3>();
-    point3->SetX(1.0f);
-    EXPECT_EQ(1.0f, point3->GetX());
+HWTEST_F(Point3Test, Point3SetAndGetXTest001, TestSize.Level1) {
+  std::unique_ptr<Point3> point3 = std::make_unique<Point3>();
+  point3->SetX(1.0f);
+  EXPECT_EQ(1.0f, point3->GetX());
 }
 
 /**
@@ -133,11 +127,10 @@ HWTEST_F(Point3Test, Point3SetAndGetXTest001, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3SetAndGetXTest002, TestSize.Level1)
-{
-    std::unique_ptr<Point3> point3 = std::make_unique<Point3>();
-    point3->SetX(2.0f);
-    EXPECT_EQ(2.0f, point3->GetX());
+HWTEST_F(Point3Test, Point3SetAndGetXTest002, TestSize.Level1) {
+  std::unique_ptr<Point3> point3 = std::make_unique<Point3>();
+  point3->SetX(2.0f);
+  EXPECT_EQ(2.0f, point3->GetX());
 }
 
 /**
@@ -147,11 +140,10 @@ HWTEST_F(Point3Test, Point3SetAndGetXTest002, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3SetAndGetYTest001, TestSize.Level1)
-{
-    std::unique_ptr<Point3> point3 = std::make_unique<Point3>();
-    point3->SetY(1.0f);
-    EXPECT_EQ(1.0f, point3->GetY());
+HWTEST_F(Point3Test, Point3SetAndGetYTest001, TestSize.Level1) {
+  std::unique_ptr<Point3> point3 = std::make_unique<Point3>();
+  point3->SetY(1.0f);
+  EXPECT_EQ(1.0f, point3->GetY());
 }
 
 /**
@@ -161,11 +153,10 @@ HWTEST_F(Point3Test, Point3SetAndGetYTest001, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3SetAndGetYTest002, TestSize.Level1)
-{
-    std::unique_ptr<Point3> point3 = std::make_unique<Point3>();
-    point3->SetY(2.0f);
-    EXPECT_EQ(2.0f, point3->GetY());
+HWTEST_F(Point3Test, Point3SetAndGetYTest002, TestSize.Level1) {
+  std::unique_ptr<Point3> point3 = std::make_unique<Point3>();
+  point3->SetY(2.0f);
+  EXPECT_EQ(2.0f, point3->GetY());
 }
 
 /**
@@ -175,11 +166,10 @@ HWTEST_F(Point3Test, Point3SetAndGetYTest002, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3SetAndGetZTest001, TestSize.Level1)
-{
-    std::unique_ptr<Point3> point3 = std::make_unique<Point3>();
-    point3->SetZ(1.0f);
-    EXPECT_EQ(1.0f, point3->GetZ());
+HWTEST_F(Point3Test, Point3SetAndGetZTest001, TestSize.Level1) {
+  std::unique_ptr<Point3> point3 = std::make_unique<Point3>();
+  point3->SetZ(1.0f);
+  EXPECT_EQ(1.0f, point3->GetZ());
 }
 
 /**
@@ -189,11 +179,10 @@ HWTEST_F(Point3Test, Point3SetAndGetZTest001, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3SetAndGetZTest002, TestSize.Level1)
-{
-    std::unique_ptr<Point3> point3 = std::make_unique<Point3>();
-    point3->SetZ(2.0f);
-    EXPECT_EQ(2.0f, point3->GetZ());
+HWTEST_F(Point3Test, Point3SetAndGetZTest002, TestSize.Level1) {
+  std::unique_ptr<Point3> point3 = std::make_unique<Point3>();
+  point3->SetZ(2.0f);
+  EXPECT_EQ(2.0f, point3->GetZ());
 }
 
 /**
@@ -203,14 +192,13 @@ HWTEST_F(Point3Test, Point3SetAndGetZTest002, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3AddEqualTest001, TestSize.Level1)
-{
-    Point3 point1;
-    Point3 point2(1.0f, 2.0f, 3.0f);
-    point1 += point2;
-    EXPECT_EQ(1.0f, point1.GetX());
-    EXPECT_EQ(2.0f, point1.GetY());
-    EXPECT_EQ(3.0f, point1.GetZ());
+HWTEST_F(Point3Test, Point3AddEqualTest001, TestSize.Level1) {
+  Point3 point1;
+  Point3 point2(1.0f, 2.0f, 3.0f);
+  point1 += point2;
+  EXPECT_EQ(1.0f, point1.GetX());
+  EXPECT_EQ(2.0f, point1.GetY());
+  EXPECT_EQ(3.0f, point1.GetZ());
 }
 
 /**
@@ -220,14 +208,13 @@ HWTEST_F(Point3Test, Point3AddEqualTest001, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3AddEqualTest002, TestSize.Level1)
-{
-    Point3 point1;
-    Point3 point2(3.0f, 2.0f, 1.0f);
-    point1 += point2;
-    EXPECT_EQ(3.0f, point1.GetX());
-    EXPECT_EQ(2.0f, point1.GetY());
-    EXPECT_EQ(1.0f, point1.GetZ());
+HWTEST_F(Point3Test, Point3AddEqualTest002, TestSize.Level1) {
+  Point3 point1;
+  Point3 point2(3.0f, 2.0f, 1.0f);
+  point1 += point2;
+  EXPECT_EQ(3.0f, point1.GetX());
+  EXPECT_EQ(2.0f, point1.GetY());
+  EXPECT_EQ(1.0f, point1.GetZ());
 }
 
 /**
@@ -237,14 +224,13 @@ HWTEST_F(Point3Test, Point3AddEqualTest002, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3MinusEqualTest001, TestSize.Level1)
-{
-    Point3 point1;
-    Point3 point2(1.0f, 2.0f, 3.0f);
-    point1 -= point2;
-    EXPECT_EQ(-1.0f, point1.GetX());
-    EXPECT_EQ(-2.0f, point1.GetY());
-    EXPECT_EQ(-3.0f, point1.GetZ());
+HWTEST_F(Point3Test, Point3MinusEqualTest001, TestSize.Level1) {
+  Point3 point1;
+  Point3 point2(1.0f, 2.0f, 3.0f);
+  point1 -= point2;
+  EXPECT_EQ(-1.0f, point1.GetX());
+  EXPECT_EQ(-2.0f, point1.GetY());
+  EXPECT_EQ(-3.0f, point1.GetZ());
 }
 
 /**
@@ -254,14 +240,13 @@ HWTEST_F(Point3Test, Point3MinusEqualTest001, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3MinusEqualTest002, TestSize.Level1)
-{
-    Point3 point1;
-    Point3 point2(3.0f, 2.0f, 1.0f);
-    point1 -= point2;
-    EXPECT_EQ(-3.0f, point1.GetX());
-    EXPECT_EQ(-2.0f, point1.GetY());
-    EXPECT_EQ(-1.0f, point1.GetZ());
+HWTEST_F(Point3Test, Point3MinusEqualTest002, TestSize.Level1) {
+  Point3 point1;
+  Point3 point2(3.0f, 2.0f, 1.0f);
+  point1 -= point2;
+  EXPECT_EQ(-3.0f, point1.GetX());
+  EXPECT_EQ(-2.0f, point1.GetY());
+  EXPECT_EQ(-1.0f, point1.GetZ());
 }
 
 /**
@@ -271,13 +256,12 @@ HWTEST_F(Point3Test, Point3MinusEqualTest002, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3MultiplyEqualTest001, TestSize.Level1)
-{
-    Point3 point3(1.0f, 2.0f, 3.0f);
-    point3 *= 2;
-    EXPECT_EQ(2.0f, point3.GetX());
-    EXPECT_EQ(4.0f, point3.GetY());
-    EXPECT_EQ(6.0f, point3.GetZ());
+HWTEST_F(Point3Test, Point3MultiplyEqualTest001, TestSize.Level1) {
+  Point3 point3(1.0f, 2.0f, 3.0f);
+  point3 *= 2;
+  EXPECT_EQ(2.0f, point3.GetX());
+  EXPECT_EQ(4.0f, point3.GetY());
+  EXPECT_EQ(6.0f, point3.GetZ());
 }
 
 /**
@@ -287,13 +271,12 @@ HWTEST_F(Point3Test, Point3MultiplyEqualTest001, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3MultiplyEqualTest002, TestSize.Level1)
-{
-    Point3 point3(3.0f, 2.0f, 1.0f);
-    point3 *= 2;
-    EXPECT_EQ(6.0f, point3.GetX());
-    EXPECT_EQ(4.0f, point3.GetY());
-    EXPECT_EQ(2.0f, point3.GetZ());
+HWTEST_F(Point3Test, Point3MultiplyEqualTest002, TestSize.Level1) {
+  Point3 point3(3.0f, 2.0f, 1.0f);
+  point3 *= 2;
+  EXPECT_EQ(6.0f, point3.GetX());
+  EXPECT_EQ(4.0f, point3.GetY());
+  EXPECT_EQ(2.0f, point3.GetZ());
 }
 
 /**
@@ -303,13 +286,12 @@ HWTEST_F(Point3Test, Point3MultiplyEqualTest002, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3DivideEqualTest001, TestSize.Level1)
-{
-    Point3 point3(2.0f, 4.0f, 6.0f);
-    point3 /= 2.0f;
-    EXPECT_EQ(1.0f, point3.GetX());
-    EXPECT_EQ(2.0f, point3.GetY());
-    EXPECT_EQ(3.0f, point3.GetZ());
+HWTEST_F(Point3Test, Point3DivideEqualTest001, TestSize.Level1) {
+  Point3 point3(2.0f, 4.0f, 6.0f);
+  point3 /= 2.0f;
+  EXPECT_EQ(1.0f, point3.GetX());
+  EXPECT_EQ(2.0f, point3.GetY());
+  EXPECT_EQ(3.0f, point3.GetZ());
 }
 
 /**
@@ -319,13 +301,12 @@ HWTEST_F(Point3Test, Point3DivideEqualTest001, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3DivideEqualTest002, TestSize.Level1)
-{
-    Point3 point3(4.0f, 8.0f, 10.0f);
-    point3 /= 2.0f;
-    EXPECT_EQ(2.0f, point3.GetX());
-    EXPECT_EQ(4.0f, point3.GetY());
-    EXPECT_EQ(5.0f, point3.GetZ());
+HWTEST_F(Point3Test, Point3DivideEqualTest002, TestSize.Level1) {
+  Point3 point3(4.0f, 8.0f, 10.0f);
+  point3 /= 2.0f;
+  EXPECT_EQ(2.0f, point3.GetX());
+  EXPECT_EQ(4.0f, point3.GetY());
+  EXPECT_EQ(5.0f, point3.GetZ());
 }
 
 /**
@@ -335,14 +316,13 @@ HWTEST_F(Point3Test, Point3DivideEqualTest002, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3AddTest001, TestSize.Level1)
-{
-    Point3 point1(1.0f, 2.0f, 3.0f);
-    Point3 point2(0.0f, 0.0f, 0.0f);
-    Point3 point3 = point1 + point2;
-    EXPECT_EQ(3.0f, point3.GetX());
-    EXPECT_EQ(0.0f, point3.GetY());
-    EXPECT_EQ(3.0f, point3.GetZ());
+HWTEST_F(Point3Test, Point3AddTest001, TestSize.Level1) {
+  Point3 point1(1.0f, 2.0f, 3.0f);
+  Point3 point2(0.0f, 0.0f, 0.0f);
+  Point3 point3 = point1 + point2;
+  EXPECT_EQ(3.0f, point3.GetX());
+  EXPECT_EQ(0.0f, point3.GetY());
+  EXPECT_EQ(3.0f, point3.GetZ());
 }
 
 /**
@@ -352,14 +332,13 @@ HWTEST_F(Point3Test, Point3AddTest001, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3AddTest002, TestSize.Level1)
-{
-    Point3 point1(3.0f, 2.0f, 1.0f);
-    Point3 point2(0.0f, 0.0f, 0.0f);
-    Point3 point3 = point1 + point2;
-    EXPECT_EQ(5.0f, point3.GetX());
-    EXPECT_EQ(0.0f, point3.GetY());
-    EXPECT_EQ(1.0f, point3.GetZ());
+HWTEST_F(Point3Test, Point3AddTest002, TestSize.Level1) {
+  Point3 point1(3.0f, 2.0f, 1.0f);
+  Point3 point2(0.0f, 0.0f, 0.0f);
+  Point3 point3 = point1 + point2;
+  EXPECT_EQ(5.0f, point3.GetX());
+  EXPECT_EQ(0.0f, point3.GetY());
+  EXPECT_EQ(1.0f, point3.GetZ());
 }
 
 /**
@@ -369,14 +348,13 @@ HWTEST_F(Point3Test, Point3AddTest002, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3MinusTest001, TestSize.Level1)
-{
-    Point3 point1(1.0f, 2.0f, 3.0f);
-    Point3 point2;
-    Point3 point3 = point1 - point2;
-    EXPECT_EQ(1.0f, point3.GetX());
-    EXPECT_EQ(2.0f, point3.GetY());
-    EXPECT_EQ(3.0f, point3.GetZ());
+HWTEST_F(Point3Test, Point3MinusTest001, TestSize.Level1) {
+  Point3 point1(1.0f, 2.0f, 3.0f);
+  Point3 point2;
+  Point3 point3 = point1 - point2;
+  EXPECT_EQ(1.0f, point3.GetX());
+  EXPECT_EQ(2.0f, point3.GetY());
+  EXPECT_EQ(3.0f, point3.GetZ());
 }
 
 /**
@@ -386,14 +364,13 @@ HWTEST_F(Point3Test, Point3MinusTest001, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3MinusTest002, TestSize.Level1)
-{
-    Point3 point1(3.0f, 2.0f, 1.0f);
-    Point3 point2;
-    Point3 point3 = point1 - point2;
-    EXPECT_EQ(3.0f, point3.GetX());
-    EXPECT_EQ(2.0f, point3.GetY());
-    EXPECT_EQ(1.0f, point3.GetZ());
+HWTEST_F(Point3Test, Point3MinusTest002, TestSize.Level1) {
+  Point3 point1(3.0f, 2.0f, 1.0f);
+  Point3 point2;
+  Point3 point3 = point1 - point2;
+  EXPECT_EQ(3.0f, point3.GetX());
+  EXPECT_EQ(2.0f, point3.GetY());
+  EXPECT_EQ(1.0f, point3.GetZ());
 }
 
 /**
@@ -403,13 +380,12 @@ HWTEST_F(Point3Test, Point3MinusTest002, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3MultiplyTest001, TestSize.Level1)
-{
-    Point3 point1(1.0f, 2.0f, 3.0f);
-    Point3 point2 = 2.0f * point1;
-    EXPECT_EQ(2.0f, point2.GetX());
-    EXPECT_EQ(4.0f, point2.GetY());
-    EXPECT_EQ(6.0f, point2.GetZ());
+HWTEST_F(Point3Test, Point3MultiplyTest001, TestSize.Level1) {
+  Point3 point1(1.0f, 2.0f, 3.0f);
+  Point3 point2 = 2.0f * point1;
+  EXPECT_EQ(2.0f, point2.GetX());
+  EXPECT_EQ(4.0f, point2.GetY());
+  EXPECT_EQ(6.0f, point2.GetZ());
 }
 
 /**
@@ -419,13 +395,12 @@ HWTEST_F(Point3Test, Point3MultiplyTest001, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3MultiplyTest002, TestSize.Level1)
-{
-    Point3 point1(1.0f, 2.0f, 3.0f);
-    Point3 point2 = 3.0f * point1;
-    EXPECT_EQ(3.0f, point2.GetX());
-    EXPECT_EQ(6.0f, point2.GetY());
-    EXPECT_EQ(9.0f, point2.GetZ());
+HWTEST_F(Point3Test, Point3MultiplyTest002, TestSize.Level1) {
+  Point3 point1(1.0f, 2.0f, 3.0f);
+  Point3 point2 = 3.0f * point1;
+  EXPECT_EQ(3.0f, point2.GetX());
+  EXPECT_EQ(6.0f, point2.GetY());
+  EXPECT_EQ(9.0f, point2.GetZ());
 }
 
 /**
@@ -435,13 +410,12 @@ HWTEST_F(Point3Test, Point3MultiplyTest002, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3MultiplyTest003, TestSize.Level1)
-{
-    Point3 point1(1.0f, 2.0f, 3.0f);
-    Point3 point2 = point1 * 2.0f;
-    EXPECT_EQ(2.0f, point2.GetX());
-    EXPECT_EQ(4.0f, point2.GetY());
-    EXPECT_EQ(6.0f, point2.GetZ());
+HWTEST_F(Point3Test, Point3MultiplyTest003, TestSize.Level1) {
+  Point3 point1(1.0f, 2.0f, 3.0f);
+  Point3 point2 = point1 * 2.0f;
+  EXPECT_EQ(2.0f, point2.GetX());
+  EXPECT_EQ(4.0f, point2.GetY());
+  EXPECT_EQ(6.0f, point2.GetZ());
 }
 
 /**
@@ -451,13 +425,12 @@ HWTEST_F(Point3Test, Point3MultiplyTest003, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3MultiplyTest004, TestSize.Level1)
-{
-    Point3 point1(1.0f, 2.0f, 3.0f);
-    Point3 point2 = point1 * 3.0f;
-    EXPECT_EQ(3.0f, point2.GetX());
-    EXPECT_EQ(6.0f, point2.GetY());
-    EXPECT_EQ(9.0f, point2.GetZ());
+HWTEST_F(Point3Test, Point3MultiplyTest004, TestSize.Level1) {
+  Point3 point1(1.0f, 2.0f, 3.0f);
+  Point3 point2 = point1 * 3.0f;
+  EXPECT_EQ(3.0f, point2.GetX());
+  EXPECT_EQ(6.0f, point2.GetY());
+  EXPECT_EQ(9.0f, point2.GetZ());
 }
 
 /**
@@ -467,13 +440,12 @@ HWTEST_F(Point3Test, Point3MultiplyTest004, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3DivideTest001, TestSize.Level1)
-{
-    Point3 point1(2.0f, 4.0f, 6.0f);
-    Point3 point2 = point1 / 2.0f;
-    EXPECT_EQ(1.0f, point2.GetX());
-    EXPECT_EQ(2.0f, point2.GetY());
-    EXPECT_EQ(3.0f, point2.GetZ());
+HWTEST_F(Point3Test, Point3DivideTest001, TestSize.Level1) {
+  Point3 point1(2.0f, 4.0f, 6.0f);
+  Point3 point2 = point1 / 2.0f;
+  EXPECT_EQ(1.0f, point2.GetX());
+  EXPECT_EQ(2.0f, point2.GetY());
+  EXPECT_EQ(3.0f, point2.GetZ());
 }
 
 /**
@@ -483,13 +455,12 @@ HWTEST_F(Point3Test, Point3DivideTest001, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3DivideTest002, TestSize.Level1)
-{
-    Point3 point1(3.0f, 6.0f, 9.0f);
-    Point3 point2 = point1 / 3.0f;
-    EXPECT_EQ(1.0f, point2.GetX());
-    EXPECT_EQ(2.0f, point2.GetY());
-    EXPECT_EQ(3.0f, point2.GetZ());
+HWTEST_F(Point3Test, Point3DivideTest002, TestSize.Level1) {
+  Point3 point1(3.0f, 6.0f, 9.0f);
+  Point3 point2 = point1 / 3.0f;
+  EXPECT_EQ(1.0f, point2.GetX());
+  EXPECT_EQ(2.0f, point2.GetY());
+  EXPECT_EQ(3.0f, point2.GetZ());
 }
 
 /**
@@ -499,13 +470,12 @@ HWTEST_F(Point3Test, Point3DivideTest002, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3AddTest003, TestSize.Level1)
-{
-    Point3 point1(1.0f, 2.0f, 3.0f);
-    Point3 point2 = +point1;
-    EXPECT_EQ(1.0f, point2.GetX());
-    EXPECT_EQ(2.0f, point2.GetY());
-    EXPECT_EQ(3.0f, point2.GetZ());
+HWTEST_F(Point3Test, Point3AddTest003, TestSize.Level1) {
+  Point3 point1(1.0f, 2.0f, 3.0f);
+  Point3 point2 = +point1;
+  EXPECT_EQ(1.0f, point2.GetX());
+  EXPECT_EQ(2.0f, point2.GetY());
+  EXPECT_EQ(3.0f, point2.GetZ());
 }
 
 /**
@@ -515,13 +485,12 @@ HWTEST_F(Point3Test, Point3AddTest003, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3AddTest005, TestSize.Level1)
-{
-    Point3 point1(3.0f, 2.0f, 1.0f);
-    Point3 point2 = +point1;
-    EXPECT_EQ(3.0f, point2.GetX());
-    EXPECT_EQ(2.0f, point2.GetY());
-    EXPECT_EQ(1.0f, point2.GetZ());
+HWTEST_F(Point3Test, Point3AddTest005, TestSize.Level1) {
+  Point3 point1(3.0f, 2.0f, 1.0f);
+  Point3 point2 = +point1;
+  EXPECT_EQ(3.0f, point2.GetX());
+  EXPECT_EQ(2.0f, point2.GetY());
+  EXPECT_EQ(1.0f, point2.GetZ());
 }
 
 /**
@@ -531,13 +500,12 @@ HWTEST_F(Point3Test, Point3AddTest005, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3MinusTest003, TestSize.Level1)
-{
-    Point3 point1(1.0f, 2.0f, 3.0f);
-    Point3 point2 = -point1;
-    EXPECT_EQ(-1.0f, point2.GetX());
-    EXPECT_EQ(-2.0f, point2.GetY());
-    EXPECT_EQ(-3.0f, point2.GetZ());
+HWTEST_F(Point3Test, Point3MinusTest003, TestSize.Level1) {
+  Point3 point1(1.0f, 2.0f, 3.0f);
+  Point3 point2 = -point1;
+  EXPECT_EQ(-1.0f, point2.GetX());
+  EXPECT_EQ(-2.0f, point2.GetY());
+  EXPECT_EQ(-3.0f, point2.GetZ());
 }
 
 /**
@@ -547,13 +515,12 @@ HWTEST_F(Point3Test, Point3MinusTest003, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3MinusTest004, TestSize.Level1)
-{
-    Point3 point1(3.0f, 2.0f, 1.0f);
-    Point3 point2 = -point1;
-    EXPECT_EQ(-3.0f, point2.GetX());
-    EXPECT_EQ(-2.0f, point2.GetY());
-    EXPECT_EQ(-1.0f, point2.GetZ());
+HWTEST_F(Point3Test, Point3MinusTest004, TestSize.Level1) {
+  Point3 point1(3.0f, 2.0f, 1.0f);
+  Point3 point2 = -point1;
+  EXPECT_EQ(-3.0f, point2.GetX());
+  EXPECT_EQ(-2.0f, point2.GetY());
+  EXPECT_EQ(-1.0f, point2.GetZ());
 }
 
 /**
@@ -563,11 +530,10 @@ HWTEST_F(Point3Test, Point3MinusTest004, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3EqualTest001, TestSize.Level1)
-{
-    Point3 point1;
-    Point3 point2;
-    EXPECT_TRUE(point1 == point2);
+HWTEST_F(Point3Test, Point3EqualTest001, TestSize.Level1) {
+  Point3 point1;
+  Point3 point2;
+  EXPECT_TRUE(point1 == point2);
 }
 
 /**
@@ -577,11 +543,10 @@ HWTEST_F(Point3Test, Point3EqualTest001, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3EqualTest002, TestSize.Level1)
-{
-    Point3 point1(1.0f, 2.0f, 3.0f);
-    Point3 point2;
-    EXPECT_FALSE(point1 == point2);
+HWTEST_F(Point3Test, Point3EqualTest002, TestSize.Level1) {
+  Point3 point1(1.0f, 2.0f, 3.0f);
+  Point3 point2;
+  EXPECT_FALSE(point1 == point2);
 }
 
 /**
@@ -591,11 +556,10 @@ HWTEST_F(Point3Test, Point3EqualTest002, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3NotEqualTest001, TestSize.Level1)
-{
-    Point3 point1(1.0f, 2.0f, 3.0f);
-    Point3 point2;
-    EXPECT_TRUE(point1 != point2);
+HWTEST_F(Point3Test, Point3NotEqualTest001, TestSize.Level1) {
+  Point3 point1(1.0f, 2.0f, 3.0f);
+  Point3 point2;
+  EXPECT_TRUE(point1 != point2);
 }
 
 /**
@@ -605,11 +569,10 @@ HWTEST_F(Point3Test, Point3NotEqualTest001, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(Point3Test, Point3NotEqualTest002, TestSize.Level1)
-{
-    Point3 point1;
-    Point3 point2;
-    EXPECT_FALSE(point1 != point2);
+HWTEST_F(Point3Test, Point3NotEqualTest002, TestSize.Level1) {
+  Point3 point1;
+  Point3 point2;
+  EXPECT_FALSE(point1 != point2);
 }
 } // namespace Drawing
 } // namespace Rosen

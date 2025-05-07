@@ -20,25 +20,21 @@
 
 namespace OHOS {
 typedef enum {
-    WINDOW_LAYER_DEFINE_NORMAL_ID = 5000,
-    WINDOW_LAYER_DEFINE_STATUSBAR_ID = 6000,
-    WINDOW_LAYER_DEFINE_NAVIBAR_ID = 7000,
-    WINDOW_LAYER_DEFINE_ALARM_ID = 8000,
+  WINDOW_LAYER_DEFINE_NORMAL_ID = 5000,
+  WINDOW_LAYER_DEFINE_STATUSBAR_ID = 6000,
+  WINDOW_LAYER_DEFINE_NAVIBAR_ID = 7000,
+  WINDOW_LAYER_DEFINE_ALARM_ID = 8000,
 } LayerID;
 
 constexpr int32_t LAYER_ID_APP_TYPE_BASE = 5000;
 constexpr int32_t LAYER_ID_TYPE_OFSSET = 1000;
 
-typedef enum {
-    SHOT_WINDOW = 0,
-    SHOT_SCREEN,
-    SHOT_INVALID
-} ShotType;
+typedef enum { SHOT_WINDOW = 0, SHOT_SCREEN, SHOT_INVALID } ShotType;
 
 struct MoveReq {
-    int32_t id;
-    int32_t pos_x;
-    int32_t pos_y;
+  int32_t id;
+  int32_t pos_x;
+  int32_t pos_y;
 };
 } // namespace OHOS
 

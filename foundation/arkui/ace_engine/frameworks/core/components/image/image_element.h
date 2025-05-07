@@ -23,21 +23,20 @@
 namespace OHOS::Ace {
 
 class ImageElement : public RenderElement, public FocusNode {
-    DECLARE_ACE_TYPE(ImageElement, RenderElement, FocusNode);
+  DECLARE_ACE_TYPE(ImageElement, RenderElement, FocusNode);
 
 public:
-    void Update() override;
-    bool OnKeyEvent(const KeyEvent& keyEvent) override;
+  void Update() override;
+  bool OnKeyEvent(const KeyEvent &keyEvent) override;
 
 protected:
-    RefPtr<RenderNode> GetCachedRenderNode() override
-    {
-        auto context = GetContext().Upgrade();
-        if (context) {
-            context->GetRenderFactory()->GetRenderImageFactory()->Get();
-        }
-        return nullptr;
+  RefPtr<RenderNode> GetCachedRenderNode() override {
+    auto context = GetContext().Upgrade();
+    if (context) {
+      context->GetRenderFactory()->GetRenderImageFactory()->Get();
     }
+    return nullptr;
+  }
 };
 } // namespace OHOS::Ace
 

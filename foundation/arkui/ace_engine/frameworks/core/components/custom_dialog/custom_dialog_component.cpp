@@ -19,9 +19,8 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> CustomDialogComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<CustomDialogElement>(GetId());
+RefPtr<Element> CustomDialogComponent::CreateElement() {
+  return AceType::MakeRefPtr<CustomDialogElement>(GetId());
 }
 
 } // namespace OHOS::Ace

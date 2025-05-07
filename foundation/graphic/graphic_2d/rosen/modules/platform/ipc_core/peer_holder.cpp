@@ -16,10 +16,8 @@
 #include "peer_holder.h"
 
 namespace OHOS {
-PeerHolder::PeerHolder(const sptr<IRemoteObject> &object) : remoteObject_(object) {}
+PeerHolder::PeerHolder(const sptr<IRemoteObject> &object)
+    : remoteObject_(object) {}
 
-sptr<IRemoteObject> PeerHolder::Remote()
-{
-    return nullptr;
-}
+sptr<IRemoteObject> PeerHolder::Remote() { return nullptr; }
 } // namespace OHOS

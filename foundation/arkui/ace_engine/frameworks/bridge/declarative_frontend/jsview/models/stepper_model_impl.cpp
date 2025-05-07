@@ -24,83 +24,88 @@
 
 namespace OHOS::Ace::Framework {
 
-void StepperModelImpl::Create(uint32_t index)
-{
-    std::list<RefPtr<OHOS::Ace::Component>> componentChildren;
-    auto stepperComponent = AceType::MakeRefPtr<OHOS::Ace::StepperComponent>(componentChildren);
-    stepperComponent->SetIndex(static_cast<int32_t>(index));
-    RefPtr<StepperTheme> theme = JSViewAbstract::GetTheme<StepperTheme>();
-    if (theme) {
-        stepperComponent->SetDefaultPaddingStart(theme->GetDefaultPaddingStart());
-        stepperComponent->SetDefaultPaddingEnd(theme->GetDefaultPaddingEnd());
-        stepperComponent->SetProgressColor(theme->GetProgressColor());
-        stepperComponent->SetProgressDiameter(theme->GetProgressDiameter());
-        stepperComponent->SetArrowWidth(theme->GetArrowWidth());
-        stepperComponent->SetArrowHeight(theme->GetArrowHeight());
-        stepperComponent->SetArrowColor(theme->GetArrowColor());
-        stepperComponent->SetDisabledColor(theme->GetDisabledColor());
-        stepperComponent->SetRadius(theme->GetRadius());
-        stepperComponent->SetButtonPressedColor(theme->GetButtonPressedColor());
-        stepperComponent->SetButtonPressedHeight(theme->GetButtonPressedHeight());
-        stepperComponent->SetControlHeight(theme->GetControlHeight());
-        stepperComponent->SetControlMargin(theme->GetControlMargin());
-        stepperComponent->SetControlPadding(theme->GetControlPadding());
-        stepperComponent->SetFocusColor(theme->GetFocusColor());
-        stepperComponent->SetFocusBorderWidth(theme->GetFocusBorderWidth());
-        stepperComponent->SetMouseHoverColor(theme->GetMouseHoverColor());
-        stepperComponent->SetDisabledAlpha(theme->GetDisabledAlpha());
-    }
-    ViewStackProcessor::GetInstance()->ClaimElementId(stepperComponent);
-    ViewStackProcessor::GetInstance()->Push(stepperComponent);
+void StepperModelImpl::Create(uint32_t index) {
+  std::list<RefPtr<OHOS::Ace::Component>> componentChildren;
+  auto stepperComponent =
+      AceType::MakeRefPtr<OHOS::Ace::StepperComponent>(componentChildren);
+  stepperComponent->SetIndex(static_cast<int32_t>(index));
+  RefPtr<StepperTheme> theme = JSViewAbstract::GetTheme<StepperTheme>();
+  if (theme) {
+    stepperComponent->SetDefaultPaddingStart(theme->GetDefaultPaddingStart());
+    stepperComponent->SetDefaultPaddingEnd(theme->GetDefaultPaddingEnd());
+    stepperComponent->SetProgressColor(theme->GetProgressColor());
+    stepperComponent->SetProgressDiameter(theme->GetProgressDiameter());
+    stepperComponent->SetArrowWidth(theme->GetArrowWidth());
+    stepperComponent->SetArrowHeight(theme->GetArrowHeight());
+    stepperComponent->SetArrowColor(theme->GetArrowColor());
+    stepperComponent->SetDisabledColor(theme->GetDisabledColor());
+    stepperComponent->SetRadius(theme->GetRadius());
+    stepperComponent->SetButtonPressedColor(theme->GetButtonPressedColor());
+    stepperComponent->SetButtonPressedHeight(theme->GetButtonPressedHeight());
+    stepperComponent->SetControlHeight(theme->GetControlHeight());
+    stepperComponent->SetControlMargin(theme->GetControlMargin());
+    stepperComponent->SetControlPadding(theme->GetControlPadding());
+    stepperComponent->SetFocusColor(theme->GetFocusColor());
+    stepperComponent->SetFocusBorderWidth(theme->GetFocusBorderWidth());
+    stepperComponent->SetMouseHoverColor(theme->GetMouseHoverColor());
+    stepperComponent->SetDisabledAlpha(theme->GetDisabledAlpha());
+  }
+  ViewStackProcessor::GetInstance()->ClaimElementId(stepperComponent);
+  ViewStackProcessor::GetInstance()->Push(stepperComponent);
 }
-void StepperModelImpl::SetOnFinish(RoutineCallbackEvent&& eventOnFinish)
-{
-    auto component = AceType::DynamicCast<StepperComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (!component) {
-        LOGW("Failed to get '%{public}s' in view stack", AceType::TypeName<StepperComponent>());
-        return;
-    }
-    component->SetOnFinish(std::move(eventOnFinish));
-}
-
-void StepperModelImpl::SetOnSkip(RoutineCallbackEvent&& eventOnSkip)
-{
-    auto component = AceType::DynamicCast<StepperComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (!component) {
-        LOGW("Failed to get '%{public}s' in view stack", AceType::TypeName<StepperComponent>());
-        return;
-    }
-    component->SetOnSkip(std::move(eventOnSkip));
+void StepperModelImpl::SetOnFinish(RoutineCallbackEvent &&eventOnFinish) {
+  auto component = AceType::DynamicCast<StepperComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (!component) {
+    LOGW("Failed to get '%{public}s' in view stack",
+         AceType::TypeName<StepperComponent>());
+    return;
+  }
+  component->SetOnFinish(std::move(eventOnFinish));
 }
 
-void StepperModelImpl::SetOnChange(IndexCallbackEvent&& eventOnChange)
-{
-    auto component = AceType::DynamicCast<StepperComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (!component) {
-        LOGW("Failed to get '%{public}s' in view stack", AceType::TypeName<StepperComponent>());
-        return;
-    }
-    component->SetOnChange(std::move(eventOnChange));
+void StepperModelImpl::SetOnSkip(RoutineCallbackEvent &&eventOnSkip) {
+  auto component = AceType::DynamicCast<StepperComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (!component) {
+    LOGW("Failed to get '%{public}s' in view stack",
+         AceType::TypeName<StepperComponent>());
+    return;
+  }
+  component->SetOnSkip(std::move(eventOnSkip));
 }
 
-void StepperModelImpl::SetOnNext(IndexCallbackEvent&& eventOnNext)
-{
-    auto component = AceType::DynamicCast<StepperComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (!component) {
-        LOGW("Failed to get '%{public}s' in view stack", AceType::TypeName<StepperComponent>());
-        return;
-    }
-    component->SetOnNext(std::move(eventOnNext));
+void StepperModelImpl::SetOnChange(IndexCallbackEvent &&eventOnChange) {
+  auto component = AceType::DynamicCast<StepperComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (!component) {
+    LOGW("Failed to get '%{public}s' in view stack",
+         AceType::TypeName<StepperComponent>());
+    return;
+  }
+  component->SetOnChange(std::move(eventOnChange));
 }
 
-void StepperModelImpl::SetOnPrevious(IndexCallbackEvent&& eventOnPrevious)
-{
-    auto component = AceType::DynamicCast<StepperComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (!component) {
-        LOGW("Failed to get '%{public}s' in view stack", AceType::TypeName<StepperComponent>());
-        return;
-    }
-    component->SetOnPrevious(std::move(eventOnPrevious));
+void StepperModelImpl::SetOnNext(IndexCallbackEvent &&eventOnNext) {
+  auto component = AceType::DynamicCast<StepperComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (!component) {
+    LOGW("Failed to get '%{public}s' in view stack",
+         AceType::TypeName<StepperComponent>());
+    return;
+  }
+  component->SetOnNext(std::move(eventOnNext));
+}
+
+void StepperModelImpl::SetOnPrevious(IndexCallbackEvent &&eventOnPrevious) {
+  auto component = AceType::DynamicCast<StepperComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (!component) {
+    LOGW("Failed to get '%{public}s' in view stack",
+         AceType::TypeName<StepperComponent>());
+    return;
+  }
+  component->SetOnPrevious(std::move(eventOnPrevious));
 }
 
 } // namespace OHOS::Ace::Framework

@@ -22,18 +22,18 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT NodeContainerNode : public FrameNode {
-    DECLARE_ACE_TYPE(NodeContainerNode, FrameNode);
+  DECLARE_ACE_TYPE(NodeContainerNode, FrameNode);
 
 public:
-    NodeContainerNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern)
-        : FrameNode(tag, nodeId, pattern)
-    {}
-    ~NodeContainerNode() override = default;
+  NodeContainerNode(const std::string &tag, int32_t nodeId,
+                    const RefPtr<Pattern> &pattern)
+      : FrameNode(tag, nodeId, pattern) {}
+  ~NodeContainerNode() override = default;
 
-    static RefPtr<FrameNode> GetOrCreateNodeContainerNode(int32_t nodeId);
+  static RefPtr<FrameNode> GetOrCreateNodeContainerNode(int32_t nodeId);
 
-    void OnRecycle() override;
-    void OnReuse() override;
+  void OnRecycle() override;
+  void OnReuse() override;
 };
 
 } // namespace OHOS::Ace::NG

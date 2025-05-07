@@ -22,12 +22,13 @@ namespace OHOS {
 namespace Rosen {
 class RSIOcclusionChangeCallback : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.occlusionchangecallback");
-    RSIOcclusionChangeCallback() = default;
-    virtual ~RSIOcclusionChangeCallback() noexcept = default;
-    virtual void OnOcclusionVisibleChanged(std::shared_ptr<RSOcclusionData> occlusionData) = 0;
+  DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.occlusionchangecallback");
+  RSIOcclusionChangeCallback() = default;
+  virtual ~RSIOcclusionChangeCallback() noexcept = default;
+  virtual void
+  OnOcclusionVisibleChanged(std::shared_ptr<RSOcclusionData> occlusionData) = 0;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

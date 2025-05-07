@@ -21,17 +21,17 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT WebLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(WebLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(WebLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    WebLayoutAlgorithm();
-    ~WebLayoutAlgorithm() override = default;
+  WebLayoutAlgorithm();
+  ~WebLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
 private:
-    bool IsValidRootLayer(int32_t x, RenderMode renderMode);
-    ACE_DISALLOW_COPY_AND_MOVE(WebLayoutAlgorithm);
+  bool IsValidRootLayer(int32_t x, RenderMode renderMode);
+  ACE_DISALLOW_COPY_AND_MOVE(WebLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

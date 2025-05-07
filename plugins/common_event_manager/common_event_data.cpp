@@ -19,49 +19,27 @@
 
 namespace OHOS {
 namespace Plugin {
-CommonEventData::CommonEventData(
-    const std::string& event, const std::string& bunduleName, int code, const std::string& data)
-    : event_(event), bunduleName_(bunduleName), code_(code), data_(data)
-{}
+CommonEventData::CommonEventData(const std::string &event,
+                                 const std::string &bunduleName, int code,
+                                 const std::string &data)
+    : event_(event), bunduleName_(bunduleName), code_(code), data_(data) {}
 
-std::string CommonEventData::GetEvent() const
-{
-    return event_;
+std::string CommonEventData::GetEvent() const { return event_; }
+
+void CommonEventData::SetEvent(const std::string &event) { event_ = event; }
+
+std::string CommonEventData::GetBunduleName() const { return bunduleName_; }
+
+void CommonEventData::SetBunduleName(const std::string &bundleName) {
+  bunduleName_ = bundleName;
 }
 
-void CommonEventData::SetEvent(const std::string& event)
-{
-    event_ = event;
-}
+int CommonEventData::GetCode() const { return code_; }
 
-std::string CommonEventData::GetBunduleName() const
-{
-    return bunduleName_;
-}
+void CommonEventData::SetCode(int code) { code_ = code; }
 
-void CommonEventData::SetBunduleName(const std::string& bundleName)
-{
-    bunduleName_ = bundleName;
-}
+std::string CommonEventData::GetData() const { return data_; }
 
-int CommonEventData::GetCode() const
-{
-    return code_;
-}
-
-void CommonEventData::SetCode(int code)
-{
-    code_ = code;
-}
-
-std::string CommonEventData::GetData() const
-{
-    return data_;
-}
-
-void CommonEventData::SetData(const std::string& data)
-{
-    data_ = data;
-}
+void CommonEventData::SetData(const std::string &data) { data_ = data; }
 } // namespace Plugin
 } // namespace OHOS

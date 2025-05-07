@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "drawable/dfx/rs_skp_capture_dfx.h"
 #include "drawable/rs_display_render_node_drawable.h"
 #include "params/rs_render_thread_params.h"
@@ -21,6 +20,7 @@
 #include "pipeline/rs_render_node.h"
 #include "pipeline/rs_uni_render_engine.h"
 #include "pipeline/rs_uni_render_thread.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -31,16 +31,16 @@ constexpr int32_t DEFAULT_CANVAS_SIZE = 100;
 
 class RSSkpCaptureDFXTest : public testing::Test {
 public:
-    std::shared_ptr<RSSurfaceRenderNode> renderNode_;
-    std::shared_ptr<RSDisplayRenderNode> displayRenderNode_;
-    std::shared_ptr<RSSurfaceRenderNodeDrawable> surfaceDrawable_ = nullptr;
-    std::shared_ptr<RSPaintFilterCanvas> canvas_;
-    std::shared_ptr<Drawing::Canvas> drawingCanvas_;
+  std::shared_ptr<RSSurfaceRenderNode> renderNode_;
+  std::shared_ptr<RSDisplayRenderNode> displayRenderNode_;
+  std::shared_ptr<RSSurfaceRenderNodeDrawable> surfaceDrawable_ = nullptr;
+  std::shared_ptr<RSPaintFilterCanvas> canvas_;
+  std::shared_ptr<Drawing::Canvas> drawingCanvas_;
 
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSSkpCaptureDFXTest::SetUpTestCase() {}
@@ -54,31 +54,33 @@ void RSSkpCaptureDFXTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: #I9NVOG
  */
-HWTEST_F(RSSkpCaptureDFXTest, captureTest001, TestSize.Level1)
-{
-    auto& rtThread = RSUniRenderThread::Instance();
-    if (!rtThread.renderThreadParams_) {
-        rtThread.renderThreadParams_ = std::make_unique<RSRenderThreadParams>();
-    }
-    rtThread.uniRenderEngine_ = std::make_shared<RSUniRenderEngine>();
+HWTEST_F(RSSkpCaptureDFXTest, captureTest001, TestSize.Level1) {
+  auto &rtThread = RSUniRenderThread::Instance();
+  if (!rtThread.renderThreadParams_) {
+    rtThread.renderThreadParams_ = std::make_unique<RSRenderThreadParams>();
+  }
+  rtThread.uniRenderEngine_ = std::make_shared<RSUniRenderEngine>();
 
-    auto drawingCanvas = std::make_unique<Drawing::Canvas>(DEFAULT_CANVAS_SIZE, DEFAULT_CANVAS_SIZE);
-    auto canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
-    
-    ASSERT_NE(canvas, nullptr);
-    {
-        rtThread.uniRenderEngine_->renderContext_ = nullptr;
-        RSSkpCaptureDfx capture(canvas);
-        ASSERT_EQ(capture.recordingCanvas_, nullptr);
-    }
-    {
+  auto drawingCanvas = std::make_unique<Drawing::Canvas>(DEFAULT_CANVAS_SIZE,
+                                                         DEFAULT_CANVAS_SIZE);
+  auto canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
+
+  ASSERT_NE(canvas, nullptr);
+  {
+    rtThread.uniRenderEngine_->renderContext_ = nullptr;
+    RSSkpCaptureDfx capture(canvas);
+    ASSERT_EQ(capture.recordingCanvas_, nullptr);
+  }
+  {
 #if defined(NEW_RENDER_CONTEXT)
-        rtThread.uniRenderEngine_->renderContext_ = std::shared_ptr<RenderContextBase>();
+    rtThread.uniRenderEngine_->renderContext_ =
+        std::shared_ptr<RenderContextBase>();
 #else
-        rtThread.uniRenderEngine_->renderContext_ = std::shared_ptr<RenderContext>();
+    rtThread.uniRenderEngine_->renderContext_ =
+        std::shared_ptr<RenderContext>();
 #endif
-        RSSkpCaptureDfx capture(canvas);
-        ASSERT_EQ(capture.recordingCanvas_, nullptr);
-    }
+    RSSkpCaptureDfx capture(canvas);
+    ASSERT_EQ(capture.recordingCanvas_, nullptr);
+  }
 }
-}
+} // namespace OHOS::Rosen

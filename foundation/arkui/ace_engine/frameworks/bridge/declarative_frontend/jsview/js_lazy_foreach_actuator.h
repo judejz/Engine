@@ -29,159 +29,153 @@
 
 namespace OHOS::Ace::Framework {
 
-using ItemKeyGenerator = std::function<std::string(const JSRef<JSVal>&, size_t)>;
+using ItemKeyGenerator =
+    std::function<std::string(const JSRef<JSVal> &, size_t)>;
 
-template<class... T>
-JSRef<JSVal> CallJSFunction(const JSRef<JSFunc>& func, const JSRef<JSObject>& obj, T&&... args)
-{
-    JSRef<JSVal> params[] = { ConvertToJSValue(std::forward<T>(args))... };
-    return func->Call(obj, ArraySize(params), params);
+template <class... T>
+JSRef<JSVal> CallJSFunction(const JSRef<JSFunc> &func,
+                            const JSRef<JSObject> &obj, T &&...args) {
+  JSRef<JSVal> params[] = {ConvertToJSValue(std::forward<T>(args))...};
+  return func->Call(obj, ArraySize(params), params);
 }
 
 class JSLazyForEachActuator : public LazyForEachActuator {
-    DECLARE_ACE_TYPE(JSLazyForEachActuator, LazyForEachActuator);
+  DECLARE_ACE_TYPE(JSLazyForEachActuator, LazyForEachActuator);
 
 public:
-    JSLazyForEachActuator() = default;
-    ~JSLazyForEachActuator() override
-    {
-        JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(executionContext_);
-        JSRef<JSObject> listenerObj = listenerProxyObj_.Lock();
-        if (listenerObj.IsEmpty() || unregisterListenerFunc_.IsEmpty()) {
-            return;
-        }
-
-        JSRef<JSVal> args[] = { listenerObj };
-        unregisterListenerFunc_->Call(dataSourceObj_, ArraySize(args), args);
+  JSLazyForEachActuator() = default;
+  ~JSLazyForEachActuator() override {
+    JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(executionContext_);
+    JSRef<JSObject> listenerObj = listenerProxyObj_.Lock();
+    if (listenerObj.IsEmpty() || unregisterListenerFunc_.IsEmpty()) {
+      return;
     }
 
-    int32_t GetTotalIndexCount()
-    {
-        JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(executionContext_, 0);
-        if (totalCountFunc_.IsEmpty()) {
-            return 0;
-        }
+    JSRef<JSVal> args[] = {listenerObj};
+    unregisterListenerFunc_->Call(dataSourceObj_, ArraySize(args), args);
+  }
 
-        int32_t value = 0;
-        if (!ConvertFromJSValue(totalCountFunc_->Call(dataSourceObj_), value)) {
-            return 0;
-        }
-        if (value < 0) {
-            return 0;
-        }
-        return value;
+  int32_t GetTotalIndexCount() {
+    JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(executionContext_, 0);
+    if (totalCountFunc_.IsEmpty()) {
+      return 0;
     }
 
-    void RegisterListener(const RefPtr<V2::DataChangeListener>& listener)
-    {
-        if (!listener) {
-            return;
-        }
+    int32_t value = 0;
+    if (!ConvertFromJSValue(totalCountFunc_->Call(dataSourceObj_), value)) {
+      return 0;
+    }
+    if (value < 0) {
+      return 0;
+    }
+    return value;
+  }
 
-        auto listenerProxy = listenerProxy_.Upgrade();
-        if (listenerProxy) {
-            listenerProxy->AddListener(listener);
-            return;
-        }
-
-        JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(executionContext_);
-        if (registerListenerFunc_.IsEmpty()) {
-            return;
-        }
-
-        JSRef<JSObject> listenerObj = JSClass<JSDataChangeListener>::NewInstance();
-        auto* unwrapObj = listenerObj->Unwrap<JSDataChangeListener>();
-        if (unwrapObj == nullptr) {
-            return;
-        }
-        listenerProxy = Referenced::Claim(unwrapObj);
-        listenerProxy->AddListener(listener);
-        listenerProxyObj_ = listenerObj;
-        listenerProxy_ = listenerProxy;
-
-        JSRef<JSVal> args[] = { listenerObj };
-        registerListenerFunc_->Call(dataSourceObj_, ArraySize(args), args);
+  void RegisterListener(const RefPtr<V2::DataChangeListener> &listener) {
+    if (!listener) {
+      return;
     }
 
-    void UnregisterListener(V2::DataChangeListener* listener)
-    {
-        if (!listener) {
-            return;
-        }
-
-        auto listenerProxy = listenerProxy_.Upgrade();
-        if (listenerProxy) {
-            listenerProxy->RemoveListener(Referenced::WeakClaim(listener));
-        }
+    auto listenerProxy = listenerProxy_.Upgrade();
+    if (listenerProxy) {
+      listenerProxy->AddListener(listener);
+      return;
     }
 
-    void SetJSExecutionContext(const JSExecutionContext& context)
-    {
-        executionContext_ = context;
+    JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(executionContext_);
+    if (registerListenerFunc_.IsEmpty()) {
+      return;
     }
 
-    void SetParentViewObj(const JSRef<JSObject>& parentViewObj)
-    {
-        AceType* aceType = parentViewObj->Unwrap<AceType>();
-        CHECK_NULL_VOID(aceType);
-        std::string typeName = AceType::TypeName(aceType);
-        if (typeName != "JSBaseNode") {
-            parentView_ = parentViewObj->Unwrap<JSView>();
-        }
+    JSRef<JSObject> listenerObj = JSClass<JSDataChangeListener>::NewInstance();
+    auto *unwrapObj = listenerObj->Unwrap<JSDataChangeListener>();
+    if (unwrapObj == nullptr) {
+      return;
+    }
+    listenerProxy = Referenced::Claim(unwrapObj);
+    listenerProxy->AddListener(listener);
+    listenerProxyObj_ = listenerObj;
+    listenerProxy_ = listenerProxy;
+
+    JSRef<JSVal> args[] = {listenerObj};
+    registerListenerFunc_->Call(dataSourceObj_, ArraySize(args), args);
+  }
+
+  void UnregisterListener(V2::DataChangeListener *listener) {
+    if (!listener) {
+      return;
     }
 
-    void SetDataSourceObj(const JSRef<JSObject>& dataSourceObj)
-    {
-        dataSourceObj_ = dataSourceObj;
-        totalCountFunc_ = GetFunctionFromObject(dataSourceObj, "totalCount");
-        getDataFunc_ = GetFunctionFromObject(dataSourceObj, "getData");
-        registerListenerFunc_ = GetFunctionFromObject(dataSourceObj, "registerDataChangeListener");
-        unregisterListenerFunc_ = GetFunctionFromObject(dataSourceObj, "unregisterDataChangeListener");
+    auto listenerProxy = listenerProxy_.Upgrade();
+    if (listenerProxy) {
+      listenerProxy->RemoveListener(Referenced::WeakClaim(listener));
     }
+  }
 
-    void SetItemGenerator(const JSRef<JSFunc>& itemGenFunc, ItemKeyGenerator&& keyGenFunc)
-    {
-        itemGenFunc_ = itemGenFunc;
-        keyGenFunc_ = std::move(keyGenFunc);
-    }
+  void SetJSExecutionContext(const JSExecutionContext &context) {
+    executionContext_ = context;
+  }
 
-    void SetUpdateChangedNodeFlag(const bool updateChangedNodeFlag)
-    {
-        updateChangedNodeFlag_ = updateChangedNodeFlag;
+  void SetParentViewObj(const JSRef<JSObject> &parentViewObj) {
+    AceType *aceType = parentViewObj->Unwrap<AceType>();
+    CHECK_NULL_VOID(aceType);
+    std::string typeName = AceType::TypeName(aceType);
+    if (typeName != "JSBaseNode") {
+      parentView_ = parentViewObj->Unwrap<JSView>();
     }
+  }
 
-    void ReleaseChildGroupByComposedId(const std::string& composedId)
-    {
-        if (parentView_ != nullptr) {
-            parentView_->RemoveChildGroupById(composedId);
-        }
+  void SetDataSourceObj(const JSRef<JSObject> &dataSourceObj) {
+    dataSourceObj_ = dataSourceObj;
+    totalCountFunc_ = GetFunctionFromObject(dataSourceObj, "totalCount");
+    getDataFunc_ = GetFunctionFromObject(dataSourceObj, "getData");
+    registerListenerFunc_ =
+        GetFunctionFromObject(dataSourceObj, "registerDataChangeListener");
+    unregisterListenerFunc_ =
+        GetFunctionFromObject(dataSourceObj, "unregisterDataChangeListener");
+  }
+
+  void SetItemGenerator(const JSRef<JSFunc> &itemGenFunc,
+                        ItemKeyGenerator &&keyGenFunc) {
+    itemGenFunc_ = itemGenFunc;
+    keyGenFunc_ = std::move(keyGenFunc);
+  }
+
+  void SetUpdateChangedNodeFlag(const bool updateChangedNodeFlag) {
+    updateChangedNodeFlag_ = updateChangedNodeFlag;
+  }
+
+  void ReleaseChildGroupByComposedId(const std::string &composedId) {
+    if (parentView_ != nullptr) {
+      parentView_->RemoveChildGroupById(composedId);
     }
+  }
 
 private:
-    inline JSRef<JSFunc> GetFunctionFromObject(const JSRef<JSObject>& obj, const char* funcName)
-    {
-        JSRef<JSVal> jsVal = obj->GetProperty(funcName);
-        if (jsVal->IsFunction()) {
-            return JSRef<JSFunc>::Cast(jsVal);
-        }
-        return JSRef<JSFunc>();
+  inline JSRef<JSFunc> GetFunctionFromObject(const JSRef<JSObject> &obj,
+                                             const char *funcName) {
+    JSRef<JSVal> jsVal = obj->GetProperty(funcName);
+    if (jsVal->IsFunction()) {
+      return JSRef<JSFunc>::Cast(jsVal);
     }
+    return JSRef<JSFunc>();
+  }
 
 protected:
-    JSExecutionContext executionContext_;
-    JSView* parentView_ = nullptr;
-    JSRef<JSObject> dataSourceObj_;
-    JSRef<JSFunc> totalCountFunc_;
-    JSRef<JSFunc> getDataFunc_;
-    JSRef<JSFunc> registerListenerFunc_;
-    JSRef<JSFunc> unregisterListenerFunc_;
-    JSRef<JSFunc> itemGenFunc_;
-    ItemKeyGenerator keyGenFunc_;
-    bool updateChangedNodeFlag_ = false;
+  JSExecutionContext executionContext_;
+  JSView *parentView_ = nullptr;
+  JSRef<JSObject> dataSourceObj_;
+  JSRef<JSFunc> totalCountFunc_;
+  JSRef<JSFunc> getDataFunc_;
+  JSRef<JSFunc> registerListenerFunc_;
+  JSRef<JSFunc> unregisterListenerFunc_;
+  JSRef<JSFunc> itemGenFunc_;
+  ItemKeyGenerator keyGenFunc_;
+  bool updateChangedNodeFlag_ = false;
 
-    JSWeak<JSObject> listenerProxyObj_;
-    WeakPtr<JSDataChangeListener> listenerProxy_;
-    RefPtr<V2::DataChangeListener> defaultListener_;
+  JSWeak<JSObject> listenerProxyObj_;
+  WeakPtr<JSDataChangeListener> listenerProxy_;
+  RefPtr<V2::DataChangeListener> defaultListener_;
 };
 
 } // namespace OHOS::Ace::Framework

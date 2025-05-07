@@ -21,39 +21,32 @@
 namespace OHOS::Ace {
 
 class SemiModalComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(SemiModalComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(SemiModalComponent, SoleChildComponent);
 
 public:
-    explicit SemiModalComponent(bool isFullScreen) : isFullScreen_(isFullScreen) {}
-    ~SemiModalComponent() override = default;
+  explicit SemiModalComponent(bool isFullScreen)
+      : isFullScreen_(isFullScreen) {}
+  ~SemiModalComponent() override = default;
 
-    static RefPtr<Component> Create(RefPtr<Component> child, bool isFullScreen, int32_t modalHeight, uint32_t color);
+  static RefPtr<Component> Create(RefPtr<Component> child, bool isFullScreen,
+                                  int32_t modalHeight, uint32_t color);
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void BuildInnerChild(uint32_t color);
+  void BuildInnerChild(uint32_t color);
 
-    bool IsFullScreen() const
-    {
-        return isFullScreen_;
-    }
+  bool IsFullScreen() const { return isFullScreen_; }
 
-    void SetModalHeight(double height)
-    {
-        modalHeight_ = height;
-    }
+  void SetModalHeight(double height) { modalHeight_ = height; }
 
-    double GetModalHeight() const
-    {
-        return modalHeight_;
-    }
+  double GetModalHeight() const { return modalHeight_; }
 
 private:
-    bool isFullScreen_ = false;
+  bool isFullScreen_ = false;
 
-    double modalHeight_ = 0.0;
+  double modalHeight_ = 0.0;
 };
 
 } // namespace OHOS::Ace

@@ -21,20 +21,19 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT CustomPattern : public Pattern {
-    DECLARE_ACE_TYPE(CustomPattern, Pattern);
+  DECLARE_ACE_TYPE(CustomPattern, Pattern);
 
 public:
-    CustomPattern() = default;
-    ~CustomPattern() override = default;
+  CustomPattern() = default;
+  ~CustomPattern() override = default;
 
-    FocusPattern GetFocusPattern() const override
-    {
-        auto node = GetHost();
-        CHECK_NULL_RETURN(node, FocusPattern());
-        auto focusHub = node->GetFocusHub();
-        CHECK_NULL_RETURN(focusHub, FocusPattern());
-        return { focusHub->GetFocusType(), focusHub->GetFocusable() };
-    }
+  FocusPattern GetFocusPattern() const override {
+    auto node = GetHost();
+    CHECK_NULL_RETURN(node, FocusPattern());
+    auto focusHub = node->GetFocusHub();
+    CHECK_NULL_RETURN(focusHub, FocusPattern());
+    return {focusHub->GetFocusType(), focusHub->GetFocusable()};
+  }
 };
 } // namespace OHOS::Ace::NG
 

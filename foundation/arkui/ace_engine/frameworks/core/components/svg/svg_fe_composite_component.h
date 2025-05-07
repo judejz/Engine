@@ -22,29 +22,28 @@
 namespace OHOS::Ace {
 
 class SvgFeCompositeComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(SvgFeCompositeComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(SvgFeCompositeComponent, ComponentGroup);
 
 public:
-    SvgFeCompositeComponent();
-    explicit SvgFeCompositeComponent(const std::list<RefPtr<Component>>& children);
-    ~SvgFeCompositeComponent() override = default;
-    void InitDeclaration();
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
-    void SetDeclaration(const RefPtr<SvgFeCompositeDeclaration>& declaration);
+  SvgFeCompositeComponent();
+  explicit SvgFeCompositeComponent(
+      const std::list<RefPtr<Component>> &children);
+  ~SvgFeCompositeComponent() override = default;
+  void InitDeclaration();
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  void SetDeclaration(const RefPtr<SvgFeCompositeDeclaration> &declaration);
 
-    const RefPtr<SvgFeCompositeDeclaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
+  const RefPtr<SvgFeCompositeDeclaration> &GetDeclaration() const {
+    return declaration_;
+  }
 
-    void Inherit(const RefPtr<SvgBaseDeclaration>& parent)
-    {
-        declaration_->Inherit(parent);
-    }
+  void Inherit(const RefPtr<SvgBaseDeclaration> &parent) {
+    declaration_->Inherit(parent);
+  }
 
 private:
-    RefPtr<SvgFeCompositeDeclaration> declaration_;
+  RefPtr<SvgFeCompositeDeclaration> declaration_;
 };
 
 } // namespace OHOS::Ace

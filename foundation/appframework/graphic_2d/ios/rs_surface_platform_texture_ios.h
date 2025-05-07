@@ -24,50 +24,48 @@
 #else
 #include <include/gpu/GrContext.h>
 #endif
-#include <memory>
 #include "common/rs_common_def.h"
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "platform/common/rs_surface_ext.h"
 #include "platform/ios/cf_ref.h"
+#include <memory>
 
 namespace OHOS {
 namespace Rosen {
 class RSSurfacePlatformTextureIOS : public RSSurfaceExt {
 public:
-    static inline constexpr RSSurfaceExtType Type = RSSurfaceExtType::SURFACE_PLATFORM_TEXTURE;
+  static inline constexpr RSSurfaceExtType Type =
+      RSSurfaceExtType::SURFACE_PLATFORM_TEXTURE;
 
-    RSSurfacePlatformTextureIOS(const RSSurfaceExtConfig& config);
-    ~RSSurfacePlatformTextureIOS();
+  RSSurfacePlatformTextureIOS(const RSSurfaceExtConfig &config);
+  ~RSSurfacePlatformTextureIOS();
 #ifndef USE_ROSEN_DRAWING
-    void DrawTextureImage(RSPaintFilterCanvas& canvas, bool freeze, const SkRect& clipRect) override;
+  void DrawTextureImage(RSPaintFilterCanvas &canvas, bool freeze,
+                        const SkRect &clipRect) override;
 #else
-    void DrawTextureImage(RSPaintFilterCanvas& canvas, bool freeze, const Drawing::Rect& clipRect) override;
+  void DrawTextureImage(RSPaintFilterCanvas &canvas, bool freeze,
+                        const Drawing::Rect &clipRect) override;
 #endif
-    void SetAttachCallback(const RSSurfaceTextureAttachCallBack& attachCallback) override
-    {
-    }
-    void SetUpdateCallback(const RSSurfaceTextureUpdateCallBack& updateCallback) override
-    {
-    }
-    void MarkUiFrameAvailable(bool available) override
-    {
-        bufferAvailable_.store(available);
-    }
-    bool IsUiFrameAvailable() const override
-    {
-        return bufferAvailable_.load();
-    }
-    void UpdateSurfaceDefaultSize(float width, float height) override;
+  void SetAttachCallback(
+      const RSSurfaceTextureAttachCallBack &attachCallback) override {}
+  void SetUpdateCallback(
+      const RSSurfaceTextureUpdateCallBack &updateCallback) override {}
+  void MarkUiFrameAvailable(bool available) override {
+    bufferAvailable_.store(available);
+  }
+  bool IsUiFrameAvailable() const override { return bufferAvailable_.load(); }
+  void UpdateSurfaceDefaultSize(float width, float height) override;
+
 private:
-    void EnsureTextureCacheExists();
-    void CreateTextureFromPixelBuffer();
-    CVPixelBufferRef GetPixelBuffer();
-    
-    CVPixelBufferRef * ref_;
-    std::atomic<bool> bufferAvailable_ = false;
-    OHOS::CFRef<CVOpenGLESTextureCacheRef> cache_ref_;
-    OHOS::CFRef<CVOpenGLESTextureRef> texture_ref_;
-    OHOS::CFRef<CVPixelBufferRef> buffer_ref_;
+  void EnsureTextureCacheExists();
+  void CreateTextureFromPixelBuffer();
+  CVPixelBufferRef GetPixelBuffer();
+
+  CVPixelBufferRef *ref_;
+  std::atomic<bool> bufferAvailable_ = false;
+  OHOS::CFRef<CVOpenGLESTextureCacheRef> cache_ref_;
+  OHOS::CFRef<CVOpenGLESTextureRef> texture_ref_;
+  OHOS::CFRef<CVPixelBufferRef> buffer_ref_;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -34,419 +34,237 @@ inline constexpr int32_t LIST_ITEM_OP_ADD = 1;
 inline constexpr int32_t LIST_ITEM_OP_REMOVE = 2;
 
 enum class StickyMode {
-    NONE,
-    NORMAL,
-    OPACITY,
+  NONE,
+  NORMAL,
+  OPACITY,
 };
 
 class ACE_EXPORT ListItemComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(ListItemComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(ListItemComponent, SoleChildComponent);
 
 public:
-    ListItemComponent(const std::string& type, const RefPtr<Component>& child);
-    ~ListItemComponent() override = default;
-
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
-
-    const std::string& GetType() const
-    {
-        return type_;
-    }
+  ListItemComponent(const std::string &type, const RefPtr<Component> &child);
+  ~ListItemComponent() override = default;
 
-    void SetType(const std::string& type)
-    {
-        type_ = type;
-    }
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void SetIndex(int32_t index)
-    {
-        index_ = index;
-    }
+  const std::string &GetType() const { return type_; }
 
-    int32_t GetIndex() const
-    {
-        return index_;
-    }
+  void SetType(const std::string &type) { type_ = type; }
 
-    void SetFlags(uint32_t flags)
-    {
-        flags_ = flags;
-    }
+  void SetIndex(int32_t index) { index_ = index; }
 
-    uint32_t GetFlags() const
-    {
-        return flags_;
-    }
+  int32_t GetIndex() const { return index_; }
 
-    void AddFlag(uint32_t flag)
-    {
-        flags_ |= flag;
-    }
+  void SetFlags(uint32_t flags) { flags_ = flags; }
 
-    void RemoveFlag(uint32_t flag)
-    {
-        flags_ &= ~flag;
-    }
+  uint32_t GetFlags() const { return flags_; }
 
-    bool TestFlag(uint32_t flag) const
-    {
-        return (flags_ & flag);
-    }
+  void AddFlag(uint32_t flag) { flags_ |= flag; }
 
-    void SetFocusAnimationColor(const Color& color)
-    {
-        focusAnimationColor_ = color;
-    }
+  void RemoveFlag(uint32_t flag) { flags_ &= ~flag; }
 
-    const Color& GetFocusAnimationColor() const
-    {
-        return focusAnimationColor_;
-    }
+  bool TestFlag(uint32_t flag) const { return (flags_ & flag); }
 
-    void SetTopLeftRadius(const Radius& topLeftRadius)
-    {
-        if (!topLeftRadius.IsValid()) {
-            return;
-        }
-        topLeftRadius_ = topLeftRadius;
-    }
+  void SetFocusAnimationColor(const Color &color) {
+    focusAnimationColor_ = color;
+  }
 
-    void SetTopRightRadius(const Radius& topRightRadius)
-    {
-        if (!topRightRadius.IsValid()) {
-            return;
-        }
-        topRightRadius_ = topRightRadius;
-    }
+  const Color &GetFocusAnimationColor() const { return focusAnimationColor_; }
 
-    void SetBottomLeftRadius(const Radius& bottomLeftRadius)
-    {
-        if (!bottomLeftRadius.IsValid()) {
-            return;
-        }
-        bottomLeftRadius_ = bottomLeftRadius;
+  void SetTopLeftRadius(const Radius &topLeftRadius) {
+    if (!topLeftRadius.IsValid()) {
+      return;
     }
+    topLeftRadius_ = topLeftRadius;
+  }
 
-    void SetBottomRightRadius(const Radius& bottomRightRadius)
-    {
-        if (!bottomRightRadius.IsValid()) {
-            return;
-        }
-        bottomRightRadius_ = bottomRightRadius;
+  void SetTopRightRadius(const Radius &topRightRadius) {
+    if (!topRightRadius.IsValid()) {
+      return;
     }
+    topRightRadius_ = topRightRadius;
+  }
 
-    const Radius& GetTopLeftRadius() const
-    {
-        return topLeftRadius_;
+  void SetBottomLeftRadius(const Radius &bottomLeftRadius) {
+    if (!bottomLeftRadius.IsValid()) {
+      return;
     }
+    bottomLeftRadius_ = bottomLeftRadius;
+  }
 
-    const Radius& GetTopRightRadius() const
-    {
-        return topRightRadius_;
+  void SetBottomRightRadius(const Radius &bottomRightRadius) {
+    if (!bottomRightRadius.IsValid()) {
+      return;
     }
+    bottomRightRadius_ = bottomRightRadius;
+  }
 
-    const Radius& GetBottomLeftRadius() const
-    {
-        return bottomLeftRadius_;
-    }
+  const Radius &GetTopLeftRadius() const { return topLeftRadius_; }
 
-    const Radius& GetBottomRightRadius() const
-    {
-        return bottomRightRadius_;
-    }
+  const Radius &GetTopRightRadius() const { return topRightRadius_; }
 
-    void SetColumnSpan(int32_t columnSpan)
-    {
-        if (columnSpan <= 0) {
-            return;
-        }
-        columnSpan_ = columnSpan;
-    }
+  const Radius &GetBottomLeftRadius() const { return bottomLeftRadius_; }
 
-    int32_t GetColumnSpan() const
-    {
-        return columnSpan_;
-    }
+  const Radius &GetBottomRightRadius() const { return bottomRightRadius_; }
 
-    void SetClickEventId(const EventMarker& clickEventId)
-    {
-        clickEventId_ = clickEventId;
+  void SetColumnSpan(int32_t columnSpan) {
+    if (columnSpan <= 0) {
+      return;
     }
+    columnSpan_ = columnSpan;
+  }
 
-    const EventMarker& GetClickEventId() const
-    {
-        return clickEventId_;
-    }
+  int32_t GetColumnSpan() const { return columnSpan_; }
 
-    void SetStickyEventId(const EventMarker& stickyEventId)
-    {
-        stickyEventId_ = stickyEventId;
-    }
+  void SetClickEventId(const EventMarker &clickEventId) {
+    clickEventId_ = clickEventId;
+  }
 
-    const EventMarker& GetStickyEventId() const
-    {
-        return stickyEventId_;
-    }
+  const EventMarker &GetClickEventId() const { return clickEventId_; }
 
-    static RefPtr<ListItemComponent> GetListItem(const RefPtr<Component>& component);
+  void SetStickyEventId(const EventMarker &stickyEventId) {
+    stickyEventId_ = stickyEventId;
+  }
 
-    void SetOperation(int32_t op)
-    {
-        op_ = op;
-    }
+  const EventMarker &GetStickyEventId() const { return stickyEventId_; }
 
-    int32_t GetOperation() const
-    {
-        return op_;
-    }
+  static RefPtr<ListItemComponent>
+  GetListItem(const RefPtr<Component> &component);
 
-    const std::string& GetIndexKey() const
-    {
-        return indexKey_;
-    }
+  void SetOperation(int32_t op) { op_ = op; }
 
-    void SetIndexKey(const std::string& indexKey)
-    {
-        indexKey_ = indexKey;
-    }
+  int32_t GetOperation() const { return op_; }
 
-    bool GetSticky() const
-    {
-        return sticky_;
-    }
+  const std::string &GetIndexKey() const { return indexKey_; }
 
-    void SetSticky(bool sticky)
-    {
-        sticky_ = sticky;
-    }
+  void SetIndexKey(const std::string &indexKey) { indexKey_ = indexKey; }
 
-    StickyMode GetStickyMode() const
-    {
-        return stickyMode_;
-    }
+  bool GetSticky() const { return sticky_; }
 
-    void SetStickyMode(StickyMode mode)
-    {
-        stickyMode_ = mode;
-    }
+  void SetSticky(bool sticky) { sticky_ = sticky; }
 
-    bool NeedVibrate() const
-    {
-        return needVibrate_;
-    }
+  StickyMode GetStickyMode() const { return stickyMode_; }
 
-    void MarkNeedVibrate(bool needVibrate)
-    {
-        needVibrate_ = needVibrate;
-    }
+  void SetStickyMode(StickyMode mode) { stickyMode_ = mode; }
 
-    bool IsRotationVibrate() const
-    {
-        return rotationVibrate_;
-    }
+  bool NeedVibrate() const { return needVibrate_; }
 
-    void MarkNeedRotationVibrate(bool needVibrate)
-    {
-        rotationVibrate_ = needVibrate;
-    }
+  void MarkNeedVibrate(bool needVibrate) { needVibrate_ = needVibrate; }
 
-    bool IsTitle() const
-    {
-        return isTitle_;
-    }
+  bool IsRotationVibrate() const { return rotationVibrate_; }
 
-    void MarkTitle(bool isTitle)
-    {
-        isTitle_ = isTitle;
-    }
+  void MarkNeedRotationVibrate(bool needVibrate) {
+    rotationVibrate_ = needVibrate;
+  }
 
-    bool GetSupportClick() const
-    {
-        return supportClick_;
-    }
+  bool IsTitle() const { return isTitle_; }
 
-    void SetSupportClick(bool isClick)
-    {
-        supportClick_ = isClick;
-    }
+  void MarkTitle(bool isTitle) { isTitle_ = isTitle; }
 
-    bool GetSupportScale() const
-    {
-        return supportScale_;
-    }
+  bool GetSupportClick() const { return supportClick_; }
 
-    void SetSupportScale(bool isScale)
-    {
-        supportScale_ = isScale;
-    }
+  void SetSupportClick(bool isClick) { supportClick_ = isClick; }
 
-    bool GetSupportOpacity() const
-    {
-        return supportOpacity_;
-    }
+  bool GetSupportScale() const { return supportScale_; }
 
-    void SetSupportOpacity(bool isOpacity)
-    {
-        supportOpacity_ = isOpacity;
-    }
+  void SetSupportScale(bool isScale) { supportScale_ = isScale; }
 
-    bool GetPrimary() const
-    {
-        return primary_;
-    }
+  bool GetSupportOpacity() const { return supportOpacity_; }
 
-    void SetPrimary(bool primary)
-    {
-        primary_ = primary;
-    }
+  void SetSupportOpacity(bool isOpacity) { supportOpacity_ = isOpacity; }
 
-    const Dimension& GetStickyRadius() const
-    {
-        return stickyRadius_;
-    }
+  bool GetPrimary() const { return primary_; }
 
-    void SetStickyRadius(const Dimension& stickyRadius)
-    {
-        stickyRadius_ = stickyRadius;
-    }
+  void SetPrimary(bool primary) { primary_ = primary; }
 
-    bool NeedDivider() const
-    {
-        return needDivider_;
-    }
+  const Dimension &GetStickyRadius() const { return stickyRadius_; }
 
-    void MarkNeedDivider(bool needDivider)
-    {
-        needDivider_ = needDivider;
-    }
+  void SetStickyRadius(const Dimension &stickyRadius) {
+    stickyRadius_ = stickyRadius;
+  }
 
-    const Dimension& GetDividerOrigin() const
-    {
-        return dividerOrigin_;
-    }
+  bool NeedDivider() const { return needDivider_; }
 
-    void SetDividerOrigin(const Dimension& origin)
-    {
-        dividerOrigin_ = origin;
-    }
+  void MarkNeedDivider(bool needDivider) { needDivider_ = needDivider; }
 
-    const Dimension& GetDividerLength() const
-    {
-        return dividerLength_;
-    }
+  const Dimension &GetDividerOrigin() const { return dividerOrigin_; }
 
-    void SetDividerLength(const Dimension& length)
-    {
-        dividerLength_ = length;
-    }
+  void SetDividerOrigin(const Dimension &origin) { dividerOrigin_ = origin; }
 
-    const Color& GetDividerColor() const
-    {
-        return dividerColor_;
-    }
+  const Dimension &GetDividerLength() const { return dividerLength_; }
 
-    void SetDividerColor(const Color& color)
-    {
-        dividerColor_ = color;
-    }
+  void SetDividerLength(const Dimension &length) { dividerLength_ = length; }
 
-    const Dimension& GetDividerHeight() const
-    {
-        return dividerHeight_;
-    }
+  const Color &GetDividerColor() const { return dividerColor_; }
 
-    void SetDividerHeight(const Dimension& dividerHeight)
-    {
-        dividerHeight_ = dividerHeight;
-    }
+  void SetDividerColor(const Color &color) { dividerColor_ = color; }
 
-    bool IsActive() const
-    {
-        return isActive_;
-    }
+  const Dimension &GetDividerHeight() const { return dividerHeight_; }
 
-    void SetIsActive(bool isActive)
-    {
-        isActive_ = isActive;
-    }
+  void SetDividerHeight(const Dimension &dividerHeight) {
+    dividerHeight_ = dividerHeight;
+  }
 
-    void SetTransitionEffect(TransitionEffect transitionEffect)
-    {
-        transitionEffect_ = transitionEffect;
-    }
+  bool IsActive() const { return isActive_; }
 
-    TransitionEffect GetTransitionEffect() const
-    {
-        return transitionEffect_;
-    }
+  void SetIsActive(bool isActive) { isActive_ = isActive; }
 
-    FlexAlign GetAlignSelf() const
-    {
-        return alignSelf_;
-    }
+  void SetTransitionEffect(TransitionEffect transitionEffect) {
+    transitionEffect_ = transitionEffect;
+  }
 
-    void SetAlignSelf(FlexAlign alignSelf)
-    {
-        alignSelf_ = alignSelf;
-    }
+  TransitionEffect GetTransitionEffect() const { return transitionEffect_; }
 
-    const Color& GetClickColor() const
-    {
-        return clickColor_;
-    }
-    void SetClickColor(const Color& clickColor)
-    {
-        clickColor_ = clickColor;
-    }
+  FlexAlign GetAlignSelf() const { return alignSelf_; }
 
-    int32_t GetKey() const
-    {
-        return key_;
-    }
+  void SetAlignSelf(FlexAlign alignSelf) { alignSelf_ = alignSelf; }
 
-    void SetKey(int32_t key)
-    {
-        key_ = key;
-    }
+  const Color &GetClickColor() const { return clickColor_; }
+  void SetClickColor(const Color &clickColor) { clickColor_ = clickColor; }
+
+  int32_t GetKey() const { return key_; }
+
+  void SetKey(int32_t key) { key_ = key; }
 
 private:
-    int32_t index_ = -1; // invalid index
-    int32_t columnSpan_ = DEFAULT_COLUMN_SPAN;
-    uint32_t flags_ = 0;
-    int32_t op_ = LIST_ITEM_OP_NONE;
-    FlexAlign alignSelf_ = FlexAlign::AUTO;
+  int32_t index_ = -1; // invalid index
+  int32_t columnSpan_ = DEFAULT_COLUMN_SPAN;
+  uint32_t flags_ = 0;
+  int32_t op_ = LIST_ITEM_OP_NONE;
+  FlexAlign alignSelf_ = FlexAlign::AUTO;
 
-    std::string type_;
-    Color focusAnimationColor_ = Color::WHITE;
-    Radius topLeftRadius_;
-    Radius topRightRadius_;
-    Radius bottomLeftRadius_;
-    Radius bottomRightRadius_;
-    std::string indexKey_;
-    int32_t key_ = -1;
-    bool needVibrate_ = true;
-    bool rotationVibrate_ = false;
-    bool supportScale_ = true;
-    bool supportOpacity_ = false;
-    bool supportClick_ = true;
-    bool sticky_ = false;
-    bool isTitle_ = false;
-    StickyMode stickyMode_ = StickyMode::NONE;
-    Dimension stickyRadius_;
-    bool primary_ = false;
-    bool needDivider_ = false;
-    bool isActive_ = false;
-    Dimension dividerOrigin_;
-    Dimension dividerLength_;
-    Dimension dividerHeight_ = DIVIDER_DEFAULT_HEIGHT;
-    Color dividerColor_;
-    Color clickColor_ = Color::TRANSPARENT;
+  std::string type_;
+  Color focusAnimationColor_ = Color::WHITE;
+  Radius topLeftRadius_;
+  Radius topRightRadius_;
+  Radius bottomLeftRadius_;
+  Radius bottomRightRadius_;
+  std::string indexKey_;
+  int32_t key_ = -1;
+  bool needVibrate_ = true;
+  bool rotationVibrate_ = false;
+  bool supportScale_ = true;
+  bool supportOpacity_ = false;
+  bool supportClick_ = true;
+  bool sticky_ = false;
+  bool isTitle_ = false;
+  StickyMode stickyMode_ = StickyMode::NONE;
+  Dimension stickyRadius_;
+  bool primary_ = false;
+  bool needDivider_ = false;
+  bool isActive_ = false;
+  Dimension dividerOrigin_;
+  Dimension dividerLength_;
+  Dimension dividerHeight_ = DIVIDER_DEFAULT_HEIGHT;
+  Color dividerColor_;
+  Color clickColor_ = Color::TRANSPARENT;
 
-    EventMarker clickEventId_;
-    EventMarker stickyEventId_;
+  EventMarker clickEventId_;
+  EventMarker stickyEventId_;
 
-    TransitionEffect transitionEffect_ = TransitionEffect::NONE;
+  TransitionEffect transitionEffect_ = TransitionEffect::NONE;
 };
 
 } // namespace OHOS::Ace

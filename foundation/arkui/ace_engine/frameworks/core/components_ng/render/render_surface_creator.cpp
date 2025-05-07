@@ -25,30 +25,28 @@
 namespace OHOS::Ace::NG {
 // under the condition of supporting cross platform and texture rendering
 #ifdef RENDER_EXTRACT_SUPPORTED
-RefPtr<RenderSurface> RenderSurface::Create(const RenderSurfaceType& type)
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
-        switch (type) {
-            case RenderSurfaceType::SURFACE:
-                return MakeRefPtr<RenderSurfaceImpl>();
-            case RenderSurfaceType::TEXTURE:
-                return MakeRefPtr<RenderTextureImpl>();
-            default:
-                break;
-        }
+RefPtr<RenderSurface> RenderSurface::Create(const RenderSurfaceType &type) {
+  if (SystemProperties::GetRosenBackendEnabled()) {
+    switch (type) {
+    case RenderSurfaceType::SURFACE:
+      return MakeRefPtr<RenderSurfaceImpl>();
+    case RenderSurfaceType::TEXTURE:
+      return MakeRefPtr<RenderTextureImpl>();
+    default:
+      break;
     }
-    return MakeRefPtr<RenderSurface>();
+  }
+  return MakeRefPtr<RenderSurface>();
 }
 #else
 // under the condition of supporting ohos platform
-RefPtr<RenderSurface> RenderSurface::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderSurface> RenderSurface::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #if defined(OHOS_PLATFORM) && defined(ENABLE_ROSEN_BACKEND)
-        return MakeRefPtr<RosenRenderSurface>();
+    return MakeRefPtr<RosenRenderSurface>();
 #endif
-    }
-    return MakeRefPtr<RenderSurface>();
+  }
+  return MakeRefPtr<RenderSurface>();
 }
 #endif
 } // namespace OHOS::Ace::NG

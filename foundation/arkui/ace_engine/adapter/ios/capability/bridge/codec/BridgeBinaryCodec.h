@@ -16,15 +16,15 @@
 #ifndef FOUNDATION_ADAPTER_CAPABILITY_BRIDGE_CODEC_BridgeBinaryCodec_H
 #define FOUNDATION_ADAPTER_CAPABILITY_BRIDGE_CODEC_BridgeBinaryCodec_H
 
-#import <Foundation/Foundation.h>
 #import "BridgeCodesDelegate.h"
+#import <Foundation/Foundation.h>
 NS_ASSUME_NONNULL_BEGIN
 
 @interface BridgeBinaryCodec : NSObject <BridgeCodesDelegate>
 + (instancetype)sharedInstance;
 
 // get binary type
-- (NSInteger)getBinaryType:(NSData* _Nullable)message;
+- (NSInteger)getBinaryType:(NSData *_Nullable)message;
 @end
 
 NS_ASSUME_NONNULL_END

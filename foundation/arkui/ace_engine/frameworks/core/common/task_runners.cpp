@@ -16,39 +16,24 @@
 #include "core/common/task_runners.h"
 
 namespace OHOS::Ace {
-TaskRunners::TaskRunners(std::string label, RefPtr<TaskRunnerAdapter>& platform, RefPtr<TaskRunnerAdapter>& gpu,
-    RefPtr<TaskRunnerAdapter>& ui, RefPtr<TaskRunnerAdapter>& io)
-    : label_(std::move(label)), platform_(std::move(platform)), gpu_(std::move(gpu)), ui_(std::move(ui)),
-      io_(std::move(io))
-{}
+TaskRunners::TaskRunners(std::string label, RefPtr<TaskRunnerAdapter> &platform,
+                         RefPtr<TaskRunnerAdapter> &gpu,
+                         RefPtr<TaskRunnerAdapter> &ui,
+                         RefPtr<TaskRunnerAdapter> &io)
+    : label_(std::move(label)), platform_(std::move(platform)),
+      gpu_(std::move(gpu)), ui_(std::move(ui)), io_(std::move(io)) {}
 
-RefPtr<TaskRunnerAdapter> TaskRunners::GetPlatformTaskRunner() const
-{
-    return platform_;
+RefPtr<TaskRunnerAdapter> TaskRunners::GetPlatformTaskRunner() const {
+  return platform_;
 }
 
-RefPtr<TaskRunnerAdapter> TaskRunners::GetUITaskRunner() const
-{
-    return ui_;
-}
+RefPtr<TaskRunnerAdapter> TaskRunners::GetUITaskRunner() const { return ui_; }
 
-RefPtr<TaskRunnerAdapter> TaskRunners::GetIOTaskRunner() const
-{
-    return io_;
-}
+RefPtr<TaskRunnerAdapter> TaskRunners::GetIOTaskRunner() const { return io_; }
 
-RefPtr<TaskRunnerAdapter> TaskRunners::GetGPUTaskRunner() const
-{
-    return gpu_;
-}
+RefPtr<TaskRunnerAdapter> TaskRunners::GetGPUTaskRunner() const { return gpu_; }
 
-const std::string& TaskRunners::GetLabel() const
-{
-    return label_;
-}
+const std::string &TaskRunners::GetLabel() const { return label_; }
 
-bool TaskRunners::IsValid() const
-{
-    return platform_ && gpu_ && ui_ && io_;
-}
+bool TaskRunners::IsValid() const { return platform_ && gpu_ && ui_ && io_; }
 } // namespace OHOS::Ace

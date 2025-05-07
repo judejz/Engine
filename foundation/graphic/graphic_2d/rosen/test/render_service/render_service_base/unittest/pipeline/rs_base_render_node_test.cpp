@@ -25,12 +25,12 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSBaseRenderNodeTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    static inline NodeId id;
-    static inline std::weak_ptr<RSContext> context = {};
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+  static inline NodeId id;
+  static inline std::weak_ptr<RSContext> context = {};
 };
 
 void RSBaseRenderNodeTest::SetUpTestCase() {}
@@ -44,30 +44,29 @@ void RSBaseRenderNodeTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSBaseRenderNodeTest, AddChild001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. AddChild
-     */
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    auto childone = std::make_shared<RSBaseRenderNode>(id + 1, context);
-    auto childtwo = std::make_shared<RSBaseRenderNode>(id + 2, context);
-    int index = -1;
-    node->SetIsOnTheTree(true);
-    node->AddChild(node, index);
-    ASSERT_EQ(node->GetChildrenCount(), 0);
+HWTEST_F(RSBaseRenderNodeTest, AddChild001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. AddChild
+   */
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  auto childone = std::make_shared<RSBaseRenderNode>(id + 1, context);
+  auto childtwo = std::make_shared<RSBaseRenderNode>(id + 2, context);
+  int index = -1;
+  node->SetIsOnTheTree(true);
+  node->AddChild(node, index);
+  ASSERT_EQ(node->GetChildrenCount(), 0);
 
-    node->AddChild(childone, index);
-    ASSERT_EQ(node->GetChildrenCount(), 1);
-    ASSERT_TRUE(childone->IsOnTheTree());
+  node->AddChild(childone, index);
+  ASSERT_EQ(node->GetChildrenCount(), 1);
+  ASSERT_TRUE(childone->IsOnTheTree());
 
-    index = 0;
-    node->AddChild(childtwo, index);
-    ASSERT_EQ(node->GetChildrenCount(), 2);
-    ASSERT_TRUE(childtwo->IsOnTheTree());
+  index = 0;
+  node->AddChild(childtwo, index);
+  ASSERT_EQ(node->GetChildrenCount(), 2);
+  ASSERT_TRUE(childtwo->IsOnTheTree());
 
-    node->AddChild(childtwo, index);
-    ASSERT_EQ(node->GetChildrenCount(), 2);
+  node->AddChild(childtwo, index);
+  ASSERT_EQ(node->GetChildrenCount(), 2);
 }
 
 /**
@@ -76,23 +75,22 @@ HWTEST_F(RSBaseRenderNodeTest, AddChild001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSBaseRenderNodeTest, RemoveChild001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. AddChild
-     */
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    auto childone = std::make_shared<RSBaseRenderNode>(id + 1, context);
-    int index = -1;
-    node->AddChild(childone, index);
-    ASSERT_EQ(node->GetChildrenCount(), 1);
+HWTEST_F(RSBaseRenderNodeTest, RemoveChild001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. AddChild
+   */
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  auto childone = std::make_shared<RSBaseRenderNode>(id + 1, context);
+  int index = -1;
+  node->AddChild(childone, index);
+  ASSERT_EQ(node->GetChildrenCount(), 1);
 
-    /**
-     * @tc.steps: step2. RemoveChild
-     */
-    bool skipTransition = false;
-    node->RemoveChild(childone, skipTransition);
-    ASSERT_EQ(node->GetChildrenCount(), 0);
+  /**
+   * @tc.steps: step2. RemoveChild
+   */
+  bool skipTransition = false;
+  node->RemoveChild(childone, skipTransition);
+  ASSERT_EQ(node->GetChildrenCount(), 0);
 }
 
 /**
@@ -101,22 +99,21 @@ HWTEST_F(RSBaseRenderNodeTest, RemoveChild001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSBaseRenderNodeTest, ClearChildren001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. AddChild
-     */
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    auto childone = std::make_shared<RSBaseRenderNode>(id + 1, context);
-    int index = -1;
-    node->AddChild(childone, index);
-    ASSERT_EQ(node->GetChildrenCount(), 1);
+HWTEST_F(RSBaseRenderNodeTest, ClearChildren001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. AddChild
+   */
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  auto childone = std::make_shared<RSBaseRenderNode>(id + 1, context);
+  int index = -1;
+  node->AddChild(childone, index);
+  ASSERT_EQ(node->GetChildrenCount(), 1);
 
-    /**
-     * @tc.steps: step2. ClearChildren
-     */
-    node->ClearChildren();
-    ASSERT_EQ(node->GetChildrenCount(), 0);
+  /**
+   * @tc.steps: step2. ClearChildren
+   */
+  node->ClearChildren();
+  ASSERT_EQ(node->GetChildrenCount(), 0);
 }
 
 /**
@@ -125,22 +122,21 @@ HWTEST_F(RSBaseRenderNodeTest, ClearChildren001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, MoveChild001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. AddChild
-     */
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    auto childone = std::make_shared<RSBaseRenderNode>(id + 1, context);
-    int index = -1;
-    node->AddChild(childone, index);
-    ASSERT_EQ(node->GetChildrenCount(), 1);
+HWTEST_F(RSBaseRenderNodeTest, MoveChild001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. AddChild
+   */
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  auto childone = std::make_shared<RSBaseRenderNode>(id + 1, context);
+  int index = -1;
+  node->AddChild(childone, index);
+  ASSERT_EQ(node->GetChildrenCount(), 1);
 
-    /**
-     * @tc.steps: step2. ClearChildren
-     */
-    node->MoveChild(childone, index);
-    ASSERT_EQ(node->GetChildrenCount(), 1);
+  /**
+   * @tc.steps: step2. ClearChildren
+   */
+  node->MoveChild(childone, index);
+  ASSERT_EQ(node->GetChildrenCount(), 1);
 }
 
 /**
@@ -149,23 +145,22 @@ HWTEST_F(RSBaseRenderNodeTest, MoveChild001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, SetIsOnTheTree001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. AddChild
-     */
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    auto childone = nullptr;
-    int index = -1;
-    node->SetIsOnTheTree(true);
-    node->AddChild(childone, index);
-    ASSERT_EQ(node->GetChildrenCount(), 0);
+HWTEST_F(RSBaseRenderNodeTest, SetIsOnTheTree001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. AddChild
+   */
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  auto childone = nullptr;
+  int index = -1;
+  node->SetIsOnTheTree(true);
+  node->AddChild(childone, index);
+  ASSERT_EQ(node->GetChildrenCount(), 0);
 
-    /**
-     * @tc.steps: step2. ClearChildren
-     */
-    node->ClearChildren();
-    ASSERT_EQ(node->GetChildrenCount(), 0);
+  /**
+   * @tc.steps: step2. ClearChildren
+   */
+  node->ClearChildren();
+  ASSERT_EQ(node->GetChildrenCount(), 0);
 }
 
 /**
@@ -174,22 +169,21 @@ HWTEST_F(RSBaseRenderNodeTest, SetIsOnTheTree001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, AddCrossParentChild001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. AddChild
-     */
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    auto childone = std::make_shared<RSBaseRenderNode>(id + 1, context);
-    int index = -1;
-    node->AddCrossParentChild(childone, index);
-    ASSERT_EQ(node->GetChildrenCount(), 1);
+HWTEST_F(RSBaseRenderNodeTest, AddCrossParentChild001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. AddChild
+   */
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  auto childone = std::make_shared<RSBaseRenderNode>(id + 1, context);
+  int index = -1;
+  node->AddCrossParentChild(childone, index);
+  ASSERT_EQ(node->GetChildrenCount(), 1);
 
-    /**
-     * @tc.steps: step2. ClearChildren
-     */
-    node->ClearChildren();
-    ASSERT_EQ(node->GetChildrenCount(), 0);
+  /**
+   * @tc.steps: step2. ClearChildren
+   */
+  node->ClearChildren();
+  ASSERT_EQ(node->GetChildrenCount(), 0);
 }
 
 /**
@@ -198,22 +192,21 @@ HWTEST_F(RSBaseRenderNodeTest, AddCrossParentChild001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, RemoveCrossParentChild001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. AddChild
-     */
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    auto childone = std::make_shared<RSBaseRenderNode>(id + 1, context);
-    auto newParent = std::make_shared<RSBaseRenderNode>(id + 2, context);
-    int index = -1;
-    node->AddCrossParentChild(childone, index);
-    ASSERT_EQ(node->GetChildrenCount(), 1);
+HWTEST_F(RSBaseRenderNodeTest, RemoveCrossParentChild001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. AddChild
+   */
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  auto childone = std::make_shared<RSBaseRenderNode>(id + 1, context);
+  auto newParent = std::make_shared<RSBaseRenderNode>(id + 2, context);
+  int index = -1;
+  node->AddCrossParentChild(childone, index);
+  ASSERT_EQ(node->GetChildrenCount(), 1);
 
-    /**
-     * @tc.steps: step2. ClearChildren
-     */
-    node->RemoveCrossParentChild(childone, newParent);
+  /**
+   * @tc.steps: step2. ClearChildren
+   */
+  node->RemoveCrossParentChild(childone, newParent);
 }
 
 /**
@@ -222,16 +215,15 @@ HWTEST_F(RSBaseRenderNodeTest, RemoveCrossParentChild001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, SetIsOnTheTree002, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    auto childone = nullptr;
-    int index = -1;
-    node->SetIsOnTheTree(true);
-    node->AddChild(childone, index);
-    bool skipTransition = false;
-    node->RemoveChild(childone, skipTransition);
-    EXPECT_EQ(node->GetChildrenCount(), 0);
+HWTEST_F(RSBaseRenderNodeTest, SetIsOnTheTree002, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  auto childone = nullptr;
+  int index = -1;
+  node->SetIsOnTheTree(true);
+  node->AddChild(childone, index);
+  bool skipTransition = false;
+  node->RemoveChild(childone, skipTransition);
+  EXPECT_EQ(node->GetChildrenCount(), 0);
 }
 
 /**
@@ -240,15 +232,14 @@ HWTEST_F(RSBaseRenderNodeTest, SetIsOnTheTree002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, AddCrossParentChildTest001, TestSize.Level1)
-{
-    int32_t index = 1;
-    int32_t index_ = 0;
-    std::shared_ptr<RSBaseRenderNode> child = nullptr;
-    std::shared_ptr<RSBaseRenderNode> child_;
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->AddCrossParentChild(child, index);
-    node->AddCrossParentChild(child_, index_);
+HWTEST_F(RSBaseRenderNodeTest, AddCrossParentChildTest001, TestSize.Level1) {
+  int32_t index = 1;
+  int32_t index_ = 0;
+  std::shared_ptr<RSBaseRenderNode> child = nullptr;
+  std::shared_ptr<RSBaseRenderNode> child_;
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->AddCrossParentChild(child, index);
+  node->AddCrossParentChild(child_, index_);
 }
 
 /**
@@ -257,12 +248,11 @@ HWTEST_F(RSBaseRenderNodeTest, AddCrossParentChildTest001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, RemoveCrossParentChildTest001, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    std::shared_ptr<RSBaseRenderNode> child = nullptr;
-    std::weak_ptr<RSBaseRenderNode> newParent;
-    node->RemoveCrossParentChild(child, newParent);
+HWTEST_F(RSBaseRenderNodeTest, RemoveCrossParentChildTest001, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  std::shared_ptr<RSBaseRenderNode> child = nullptr;
+  std::weak_ptr<RSBaseRenderNode> newParent;
+  node->RemoveCrossParentChild(child, newParent);
 }
 
 /**
@@ -271,13 +261,12 @@ HWTEST_F(RSBaseRenderNodeTest, RemoveCrossParentChildTest001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, RemoveFromTreeTest, TestSize.Level1)
-{
-    bool skipTransition = false;
-    bool skipTransition_ = true;
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->RemoveFromTree(skipTransition);
-    node->RemoveFromTree(skipTransition_);
+HWTEST_F(RSBaseRenderNodeTest, RemoveFromTreeTest, TestSize.Level1) {
+  bool skipTransition = false;
+  bool skipTransition_ = true;
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->RemoveFromTree(skipTransition);
+  node->RemoveFromTree(skipTransition_);
 }
 
 /**
@@ -286,11 +275,10 @@ HWTEST_F(RSBaseRenderNodeTest, RemoveFromTreeTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, PrepareTest, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    std::shared_ptr<RSNodeVisitor> visitor = nullptr;
-    node->Prepare(visitor);
+HWTEST_F(RSBaseRenderNodeTest, PrepareTest, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  std::shared_ptr<RSNodeVisitor> visitor = nullptr;
+  node->Prepare(visitor);
 }
 
 /**
@@ -299,19 +287,18 @@ HWTEST_F(RSBaseRenderNodeTest, PrepareTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, RemoveModifier, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    Drawing::Matrix matrix;
-    PropertyId id = 1;
-    std::shared_ptr<RSRenderProperty<Drawing::Matrix>> property =
-        std::make_shared<RSRenderProperty<Drawing::Matrix>>(matrix, id);
-    std::shared_ptr<RSGeometryTransRenderModifier> modifierCast =
-        std::make_shared<RSGeometryTransRenderModifier>(property);
-    std::shared_ptr<RSRenderModifier> modifier = modifierCast;
-    node->AddGeometryModifier(modifier);
-    node->RemoveModifier(id);
-    ASSERT_EQ(node->modifiers_.find(id), node->modifiers_.end());
+HWTEST_F(RSBaseRenderNodeTest, RemoveModifier, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  Drawing::Matrix matrix;
+  PropertyId id = 1;
+  std::shared_ptr<RSRenderProperty<Drawing::Matrix>> property =
+      std::make_shared<RSRenderProperty<Drawing::Matrix>>(matrix, id);
+  std::shared_ptr<RSGeometryTransRenderModifier> modifierCast =
+      std::make_shared<RSGeometryTransRenderModifier>(property);
+  std::shared_ptr<RSRenderModifier> modifier = modifierCast;
+  node->AddGeometryModifier(modifier);
+  node->RemoveModifier(id);
+  ASSERT_EQ(node->modifiers_.find(id), node->modifiers_.end());
 }
 
 /**
@@ -320,11 +307,10 @@ HWTEST_F(RSBaseRenderNodeTest, RemoveModifier, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, UpdateDrawableVec, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->UpdateDrawableVec();
-    ASSERT_TRUE(true);
+HWTEST_F(RSBaseRenderNodeTest, UpdateDrawableVec, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->UpdateDrawableVec();
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -333,17 +319,17 @@ HWTEST_F(RSBaseRenderNodeTest, UpdateDrawableVec, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, UpdateDrawableVecInternal, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    std::unordered_set<RSPropertyDrawableSlot> dirtySlots;
-    node->UpdateDrawableVecInternal(dirtySlots);
+HWTEST_F(RSBaseRenderNodeTest, UpdateDrawableVecInternal, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  std::unordered_set<RSPropertyDrawableSlot> dirtySlots;
+  node->UpdateDrawableVecInternal(dirtySlots);
 
-    node->drawableVecStatus_ = 1;
-    dirtySlots.insert(RSPropertyDrawableSlot::BOUNDS_MATRIX);
-    RSPropertyDrawable::InitializeSaveRestore(*node->renderContent_, node->renderContent_->propertyDrawablesVec_);
-    node->UpdateDrawableVecInternal(dirtySlots);
-    ASSERT_TRUE(true);
+  node->drawableVecStatus_ = 1;
+  dirtySlots.insert(RSPropertyDrawableSlot::BOUNDS_MATRIX);
+  RSPropertyDrawable::InitializeSaveRestore(
+      *node->renderContent_, node->renderContent_->propertyDrawablesVec_);
+  node->UpdateDrawableVecInternal(dirtySlots);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -352,20 +338,19 @@ HWTEST_F(RSBaseRenderNodeTest, UpdateDrawableVecInternal, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, UpdateEffectRegion, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    std::optional<Drawing::RectI> region;
-    bool isForced = true;
-    node->UpdateEffectRegion(region, isForced);
+HWTEST_F(RSBaseRenderNodeTest, UpdateEffectRegion, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  std::optional<Drawing::RectI> region;
+  bool isForced = true;
+  node->UpdateEffectRegion(region, isForced);
 
-    region.emplace(Drawing::RectI(1, 1, 1, 1));
-    isForced = false;
-    node->UpdateEffectRegion(region, isForced);
+  region.emplace(Drawing::RectI(1, 1, 1, 1));
+  isForced = false;
+  node->UpdateEffectRegion(region, isForced);
 
-    isForced = true;
-    node->UpdateEffectRegion(region, isForced);
-    ASSERT_TRUE(true);
+  isForced = true;
+  node->UpdateEffectRegion(region, isForced);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -374,21 +359,20 @@ HWTEST_F(RSBaseRenderNodeTest, UpdateEffectRegion, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, GetModifier, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    Drawing::Matrix matrix;
-    PropertyId id = 1;
-    std::shared_ptr<RSRenderProperty<Drawing::Matrix>> property =
-        std::make_shared<RSRenderProperty<Drawing::Matrix>>(matrix, id);
-    std::shared_ptr<RSGeometryTransRenderModifier> modifierCast =
-        std::make_shared<RSGeometryTransRenderModifier>(property);
-    std::shared_ptr<RSRenderModifier> modifier = modifierCast;
-    node->GetModifier(modifier->GetPropertyId());
+HWTEST_F(RSBaseRenderNodeTest, GetModifier, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  Drawing::Matrix matrix;
+  PropertyId id = 1;
+  std::shared_ptr<RSRenderProperty<Drawing::Matrix>> property =
+      std::make_shared<RSRenderProperty<Drawing::Matrix>>(matrix, id);
+  std::shared_ptr<RSGeometryTransRenderModifier> modifierCast =
+      std::make_shared<RSGeometryTransRenderModifier>(property);
+  std::shared_ptr<RSRenderModifier> modifier = modifierCast;
+  node->GetModifier(modifier->GetPropertyId());
 
-    modifierCast->drawStyle_ = RSModifierType::BOUNDS;
-    node->AddGeometryModifier(modifier);
-    ASSERT_NE(node->GetModifier(modifier->GetPropertyId()), nullptr);
+  modifierCast->drawStyle_ = RSModifierType::BOUNDS;
+  node->AddGeometryModifier(modifier);
+  ASSERT_NE(node->GetModifier(modifier->GetPropertyId()), nullptr);
 }
 
 /**
@@ -397,12 +381,11 @@ HWTEST_F(RSBaseRenderNodeTest, GetModifier, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, FilterModifiersByPid, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    pid_t pid = 1;
-    node->FilterModifiersByPid(pid);
-    ASSERT_TRUE(true);
+HWTEST_F(RSBaseRenderNodeTest, FilterModifiersByPid, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  pid_t pid = 1;
+  node->FilterModifiersByPid(pid);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -411,11 +394,10 @@ HWTEST_F(RSBaseRenderNodeTest, FilterModifiersByPid, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, UpdateShouldPaint, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->UpdateShouldPaint();
-    ASSERT_TRUE(node->shouldPaint_);
+HWTEST_F(RSBaseRenderNodeTest, UpdateShouldPaint, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->UpdateShouldPaint();
+  ASSERT_TRUE(node->shouldPaint_);
 }
 
 /**
@@ -424,19 +406,21 @@ HWTEST_F(RSBaseRenderNodeTest, UpdateShouldPaint, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, SetSharedTransitionParam, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    std::shared_ptr<RSRenderNode> inNode = std::make_shared<RSBaseRenderNode>(id + 1, context);
-    std::shared_ptr<RSRenderNode> outNode = std::make_shared<RSBaseRenderNode>(id + 2, context);
-    std::shared_ptr<SharedTransitionParam> sharedTransitionParam;
-    node->SetSharedTransitionParam(sharedTransitionParam);
+HWTEST_F(RSBaseRenderNodeTest, SetSharedTransitionParam, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  std::shared_ptr<RSRenderNode> inNode =
+      std::make_shared<RSBaseRenderNode>(id + 1, context);
+  std::shared_ptr<RSRenderNode> outNode =
+      std::make_shared<RSBaseRenderNode>(id + 2, context);
+  std::shared_ptr<SharedTransitionParam> sharedTransitionParam;
+  node->SetSharedTransitionParam(sharedTransitionParam);
 
-    sharedTransitionParam = std::make_shared<SharedTransitionParam>(inNode, outNode);
-    node->SetSharedTransitionParam(sharedTransitionParam);
+  sharedTransitionParam =
+      std::make_shared<SharedTransitionParam>(inNode, outNode);
+  node->SetSharedTransitionParam(sharedTransitionParam);
 
-    node->SetSharedTransitionParam(sharedTransitionParam);
-    ASSERT_TRUE(node->sharedTransitionParam_);
+  node->SetSharedTransitionParam(sharedTransitionParam);
+  ASSERT_TRUE(node->sharedTransitionParam_);
 }
 
 /**
@@ -445,16 +429,15 @@ HWTEST_F(RSBaseRenderNodeTest, SetSharedTransitionParam, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, SetGlobalAlpha, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->InitRenderParams();
-    float alpha = 1.0f;
-    node->SetGlobalAlpha(alpha);
+HWTEST_F(RSBaseRenderNodeTest, SetGlobalAlpha, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->InitRenderParams();
+  float alpha = 1.0f;
+  node->SetGlobalAlpha(alpha);
 
-    alpha = 0.7f;
-    node->SetGlobalAlpha(alpha);
-    ASSERT_EQ(node->globalAlpha_, alpha);
+  alpha = 0.7f;
+  node->SetGlobalAlpha(alpha);
+  ASSERT_EQ(node->globalAlpha_, alpha);
 }
 
 /**
@@ -463,13 +446,12 @@ HWTEST_F(RSBaseRenderNodeTest, SetGlobalAlpha, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, NeedInitCacheSurface, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    EXPECT_EQ(node->NeedInitCacheSurface(), true);
+HWTEST_F(RSBaseRenderNodeTest, NeedInitCacheSurface, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  EXPECT_EQ(node->NeedInitCacheSurface(), true);
 
-    node->cacheSurface_ = std::make_shared<Drawing::Surface>();
-    ASSERT_EQ(node->NeedInitCacheSurface(), true);
+  node->cacheSurface_ = std::make_shared<Drawing::Surface>();
+  ASSERT_EQ(node->NeedInitCacheSurface(), true);
 }
 
 /**
@@ -478,13 +460,12 @@ HWTEST_F(RSBaseRenderNodeTest, NeedInitCacheSurface, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, NeedInitCacheCompletedSurface, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    EXPECT_EQ(node->NeedInitCacheCompletedSurface(), true);
+HWTEST_F(RSBaseRenderNodeTest, NeedInitCacheCompletedSurface, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  EXPECT_EQ(node->NeedInitCacheCompletedSurface(), true);
 
-    node->cacheCompletedSurface_ = std::make_shared<Drawing::Surface>();
-    ASSERT_EQ(node->NeedInitCacheCompletedSurface(), true);
+  node->cacheCompletedSurface_ = std::make_shared<Drawing::Surface>();
+  ASSERT_EQ(node->NeedInitCacheCompletedSurface(), true);
 }
 
 /**
@@ -493,21 +474,22 @@ HWTEST_F(RSBaseRenderNodeTest, NeedInitCacheCompletedSurface, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, GetOptionalBufferSize, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    Drawing::Matrix matrix;
-    PropertyId id = 1;
-    std::shared_ptr<RSRenderProperty<Drawing::Matrix>> property =
-        std::make_shared<RSRenderProperty<Drawing::Matrix>>(matrix, id);
-    std::shared_ptr<RSRenderModifier> frameModifier = std::make_shared<RSGeometryTransRenderModifier>(property);
-    node->frameModifier_ = frameModifier;
-    node->GetOptionalBufferSize();
+HWTEST_F(RSBaseRenderNodeTest, GetOptionalBufferSize, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  Drawing::Matrix matrix;
+  PropertyId id = 1;
+  std::shared_ptr<RSRenderProperty<Drawing::Matrix>> property =
+      std::make_shared<RSRenderProperty<Drawing::Matrix>>(matrix, id);
+  std::shared_ptr<RSRenderModifier> frameModifier =
+      std::make_shared<RSGeometryTransRenderModifier>(property);
+  node->frameModifier_ = frameModifier;
+  node->GetOptionalBufferSize();
 
-    std::shared_ptr<RSRenderModifier> boundsModifier = std::make_shared<RSGeometryTransRenderModifier>(property);
-    node->boundsModifier_ = boundsModifier;
-    node->GetOptionalBufferSize();
-    ASSERT_TRUE(true);
+  std::shared_ptr<RSRenderModifier> boundsModifier =
+      std::make_shared<RSGeometryTransRenderModifier>(property);
+  node->boundsModifier_ = boundsModifier;
+  node->GetOptionalBufferSize();
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -516,24 +498,23 @@ HWTEST_F(RSBaseRenderNodeTest, GetOptionalBufferSize, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, DrawCacheSurface, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    Drawing::Canvas canvas;
-    RSPaintFilterCanvas paintFilterCanvas(&canvas);
-    uint32_t threadIndex = 1;
-    bool isUIFirst = true;
-    node->DrawCacheSurface(paintFilterCanvas, threadIndex, isUIFirst);
+HWTEST_F(RSBaseRenderNodeTest, DrawCacheSurface, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  Drawing::Canvas canvas;
+  RSPaintFilterCanvas paintFilterCanvas(&canvas);
+  uint32_t threadIndex = 1;
+  bool isUIFirst = true;
+  node->DrawCacheSurface(paintFilterCanvas, threadIndex, isUIFirst);
 
-    node->boundsHeight_ = 1.0f;
-    node->DrawCacheSurface(paintFilterCanvas, threadIndex, isUIFirst);
+  node->boundsHeight_ = 1.0f;
+  node->DrawCacheSurface(paintFilterCanvas, threadIndex, isUIFirst);
 
-    node->boundsWidth_ = 1.0f;
-    node->DrawCacheSurface(paintFilterCanvas, threadIndex, isUIFirst);
+  node->boundsWidth_ = 1.0f;
+  node->DrawCacheSurface(paintFilterCanvas, threadIndex, isUIFirst);
 
-    isUIFirst = false;
-    node->DrawCacheSurface(paintFilterCanvas, threadIndex, isUIFirst);
-    ASSERT_TRUE(true);
+  isUIFirst = false;
+  node->DrawCacheSurface(paintFilterCanvas, threadIndex, isUIFirst);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -542,17 +523,18 @@ HWTEST_F(RSBaseRenderNodeTest, DrawCacheSurface, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, GetCompletedImage, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    Drawing::Canvas canvas;
-    RSPaintFilterCanvas paintFilterCanvas(&canvas);
-    uint32_t threadIndex = 1;
-    bool isUIFirst = false;
-    EXPECT_EQ(node->GetCompletedImage(paintFilterCanvas, threadIndex, isUIFirst), nullptr);
+HWTEST_F(RSBaseRenderNodeTest, GetCompletedImage, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  Drawing::Canvas canvas;
+  RSPaintFilterCanvas paintFilterCanvas(&canvas);
+  uint32_t threadIndex = 1;
+  bool isUIFirst = false;
+  EXPECT_EQ(node->GetCompletedImage(paintFilterCanvas, threadIndex, isUIFirst),
+            nullptr);
 
-    node->cacheCompletedSurface_ = std::make_shared<Drawing::Surface>();
-    EXPECT_EQ(node->GetCompletedImage(paintFilterCanvas, threadIndex, isUIFirst), nullptr);
+  node->cacheCompletedSurface_ = std::make_shared<Drawing::Surface>();
+  EXPECT_EQ(node->GetCompletedImage(paintFilterCanvas, threadIndex, isUIFirst),
+            nullptr);
 }
 
 /**
@@ -561,14 +543,13 @@ HWTEST_F(RSBaseRenderNodeTest, GetCompletedImage, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, UpdateBackendTexture, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->UpdateBackendTexture();
+HWTEST_F(RSBaseRenderNodeTest, UpdateBackendTexture, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->UpdateBackendTexture();
 
-    node->cacheSurface_ = std::make_shared<Drawing::Surface>();
-    node->UpdateBackendTexture();
-    ASSERT_TRUE(true);
+  node->cacheSurface_ = std::make_shared<Drawing::Surface>();
+  node->UpdateBackendTexture();
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -577,19 +558,24 @@ HWTEST_F(RSBaseRenderNodeTest, UpdateBackendTexture, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, GetCompletedCacheSurface, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    uint32_t threadIndex = 1;
-    bool needCheckThread = false;
-    bool releaseAfterGet = false;
-    ASSERT_EQ(node->GetCompletedCacheSurface(threadIndex, needCheckThread, releaseAfterGet), nullptr);
+HWTEST_F(RSBaseRenderNodeTest, GetCompletedCacheSurface, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  uint32_t threadIndex = 1;
+  bool needCheckThread = false;
+  bool releaseAfterGet = false;
+  ASSERT_EQ(node->GetCompletedCacheSurface(threadIndex, needCheckThread,
+                                           releaseAfterGet),
+            nullptr);
 
-    needCheckThread = true;
-    ASSERT_EQ(node->GetCompletedCacheSurface(threadIndex, needCheckThread, releaseAfterGet), nullptr);
+  needCheckThread = true;
+  ASSERT_EQ(node->GetCompletedCacheSurface(threadIndex, needCheckThread,
+                                           releaseAfterGet),
+            nullptr);
 
-    releaseAfterGet = true;
-    ASSERT_EQ(node->GetCompletedCacheSurface(threadIndex, needCheckThread, releaseAfterGet), nullptr);
+  releaseAfterGet = true;
+  ASSERT_EQ(node->GetCompletedCacheSurface(threadIndex, needCheckThread,
+                                           releaseAfterGet),
+            nullptr);
 }
 
 /**
@@ -598,18 +584,18 @@ HWTEST_F(RSBaseRenderNodeTest, GetCompletedCacheSurface, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, ClearCacheSurfaceInThread, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->ClearCacheSurfaceInThread();
+HWTEST_F(RSBaseRenderNodeTest, ClearCacheSurfaceInThread, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->ClearCacheSurfaceInThread();
 
-    auto clearCacheSurfaceLambda = [](std::shared_ptr<Drawing::Surface>&& surface1,
-                                       std::shared_ptr<Drawing::Surface>&& surface2, uint32_t param1,
-                                       uint32_t param2) {};
-    RSRenderNode::ClearCacheSurfaceFunc func = clearCacheSurfaceLambda;
-    node->clearCacheSurfaceFunc_ = func;
-    node->ClearCacheSurfaceInThread();
-    ASSERT_TRUE(true);
+  auto clearCacheSurfaceLambda =
+      [](std::shared_ptr<Drawing::Surface> &&surface1,
+         std::shared_ptr<Drawing::Surface> &&surface2, uint32_t param1,
+         uint32_t param2) {};
+  RSRenderNode::ClearCacheSurfaceFunc func = clearCacheSurfaceLambda;
+  node->clearCacheSurfaceFunc_ = func;
+  node->ClearCacheSurfaceInThread();
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -618,19 +604,24 @@ HWTEST_F(RSBaseRenderNodeTest, ClearCacheSurfaceInThread, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, GetCacheSurface, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    uint32_t threadIndex = 1;
-    bool needCheckThread = false;
-    bool releaseAfterGet = false;
-    ASSERT_EQ(node->GetCacheSurface(threadIndex, needCheckThread, releaseAfterGet), nullptr);
+HWTEST_F(RSBaseRenderNodeTest, GetCacheSurface, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  uint32_t threadIndex = 1;
+  bool needCheckThread = false;
+  bool releaseAfterGet = false;
+  ASSERT_EQ(
+      node->GetCacheSurface(threadIndex, needCheckThread, releaseAfterGet),
+      nullptr);
 
-    needCheckThread = true;
-    ASSERT_EQ(node->GetCacheSurface(threadIndex, needCheckThread, releaseAfterGet), nullptr);
+  needCheckThread = true;
+  ASSERT_EQ(
+      node->GetCacheSurface(threadIndex, needCheckThread, releaseAfterGet),
+      nullptr);
 
-    releaseAfterGet = true;
-    ASSERT_EQ(node->GetCacheSurface(threadIndex, needCheckThread, releaseAfterGet), nullptr);
+  releaseAfterGet = true;
+  ASSERT_EQ(
+      node->GetCacheSurface(threadIndex, needCheckThread, releaseAfterGet),
+      nullptr);
 }
 
 /**
@@ -639,13 +630,12 @@ HWTEST_F(RSBaseRenderNodeTest, GetCacheSurface, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, CheckGroupableAnimation, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    PropertyId id = 1;
-    bool isAnimAdd = false;
-    node->CheckGroupableAnimation(id, isAnimAdd);
-    ASSERT_TRUE(true);
+HWTEST_F(RSBaseRenderNodeTest, CheckGroupableAnimation, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  PropertyId id = 1;
+  bool isAnimAdd = false;
+  node->CheckGroupableAnimation(id, isAnimAdd);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -654,23 +644,23 @@ HWTEST_F(RSBaseRenderNodeTest, CheckGroupableAnimation, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, MarkNodeGroup, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id + 1, context);
+HWTEST_F(RSBaseRenderNodeTest, MarkNodeGroup, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id + 1, context);
 
-    RSRenderNode::NodeGroupType type = RSRenderNode::NodeGroupType::GROUP_TYPE_BUTT;
-    bool isNodeGroup = false;
-    bool includeProperty = true;
-    node->InitRenderParams();
-    node->MarkNodeGroup(type, isNodeGroup, includeProperty);
+  RSRenderNode::NodeGroupType type =
+      RSRenderNode::NodeGroupType::GROUP_TYPE_BUTT;
+  bool isNodeGroup = false;
+  bool includeProperty = true;
+  node->InitRenderParams();
+  node->MarkNodeGroup(type, isNodeGroup, includeProperty);
 
-    type = RSRenderNode::NodeGroupType::GROUPED_BY_USER;
-    node->MarkNodeGroup(type, isNodeGroup, includeProperty);
+  type = RSRenderNode::NodeGroupType::GROUPED_BY_USER;
+  node->MarkNodeGroup(type, isNodeGroup, includeProperty);
 
-    isNodeGroup = true;
-    type = RSRenderNode::NodeGroupType::GROUPED_BY_UI;
-    node->MarkNodeGroup(type, isNodeGroup, includeProperty);
-    ASSERT_EQ(node->nodeGroupIncludeProperty_, includeProperty);
+  isNodeGroup = true;
+  type = RSRenderNode::NodeGroupType::GROUPED_BY_UI;
+  node->MarkNodeGroup(type, isNodeGroup, includeProperty);
+  ASSERT_EQ(node->nodeGroupIncludeProperty_, includeProperty);
 }
 
 /**
@@ -679,19 +669,18 @@ HWTEST_F(RSBaseRenderNodeTest, MarkNodeGroup, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, CheckDrawingCacheType, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id + 1, context);
-    node->CheckDrawingCacheType();
-    ASSERT_EQ(node->drawingCacheType_, RSDrawingCacheType::DISABLED_CACHE);
+HWTEST_F(RSBaseRenderNodeTest, CheckDrawingCacheType, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id + 1, context);
+  node->CheckDrawingCacheType();
+  ASSERT_EQ(node->drawingCacheType_, RSDrawingCacheType::DISABLED_CACHE);
 
-    node->nodeGroupType_ = RSRenderNode::NodeGroupType::GROUPED_BY_USER;
-    node->CheckDrawingCacheType();
-    ASSERT_EQ(node->drawingCacheType_, RSDrawingCacheType::FORCED_CACHE);
+  node->nodeGroupType_ = RSRenderNode::NodeGroupType::GROUPED_BY_USER;
+  node->CheckDrawingCacheType();
+  ASSERT_EQ(node->drawingCacheType_, RSDrawingCacheType::FORCED_CACHE);
 
-    node->nodeGroupType_ = RSRenderNode::NodeGroupType::GROUPED_BY_ANIM;
-    node->CheckDrawingCacheType();
-    ASSERT_EQ(node->drawingCacheType_, RSDrawingCacheType::TARGETED_CACHE);
+  node->nodeGroupType_ = RSRenderNode::NodeGroupType::GROUPED_BY_ANIM;
+  node->CheckDrawingCacheType();
+  ASSERT_EQ(node->drawingCacheType_, RSDrawingCacheType::TARGETED_CACHE);
 }
 
 /**
@@ -700,16 +689,15 @@ HWTEST_F(RSBaseRenderNodeTest, CheckDrawingCacheType, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, GetFilterRectsInCache, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    std::unordered_map<NodeId, std::unordered_set<NodeId>> allRects;
-    node->GetFilterRectsInCache(allRects);
+HWTEST_F(RSBaseRenderNodeTest, GetFilterRectsInCache, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  std::unordered_map<NodeId, std::unordered_set<NodeId>> allRects;
+  node->GetFilterRectsInCache(allRects);
 
-    std::unordered_set<NodeId> curRects = { 1, 2, 3 };
-    node->curCacheFilterRects_ = curRects;
-    node->GetFilterRectsInCache(allRects);
-    ASSERT_TRUE(true);
+  std::unordered_set<NodeId> curRects = {1, 2, 3};
+  node->curCacheFilterRects_ = curRects;
+  node->GetFilterRectsInCache(allRects);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -718,11 +706,10 @@ HWTEST_F(RSBaseRenderNodeTest, GetFilterRectsInCache, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, GetFilterRect, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->GetFilterRect();
-    ASSERT_TRUE(true);
+HWTEST_F(RSBaseRenderNodeTest, GetFilterRect, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->GetFilterRect();
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -731,14 +718,13 @@ HWTEST_F(RSBaseRenderNodeTest, GetFilterRect, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, OnTreeStateChanged, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->OnTreeStateChanged();
+HWTEST_F(RSBaseRenderNodeTest, OnTreeStateChanged, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->OnTreeStateChanged();
 
-    node->isOnTheTree_ = true;
-    node->OnTreeStateChanged();
-    ASSERT_TRUE(true);
+  node->isOnTheTree_ = true;
+  node->OnTreeStateChanged();
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -747,19 +733,18 @@ HWTEST_F(RSBaseRenderNodeTest, OnTreeStateChanged, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, HasDisappearingTransition, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    bool recursive = false;
-    ASSERT_FALSE(node->HasDisappearingTransition(recursive));
+HWTEST_F(RSBaseRenderNodeTest, HasDisappearingTransition, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  bool recursive = false;
+  ASSERT_FALSE(node->HasDisappearingTransition(recursive));
 
-    node->isOnTheTree_ = true;
-    node->disappearingTransitionCount_ = 1;
-    ASSERT_TRUE(node->HasDisappearingTransition(recursive));
+  node->isOnTheTree_ = true;
+  node->disappearingTransitionCount_ = 1;
+  ASSERT_TRUE(node->HasDisappearingTransition(recursive));
 
-    node->disappearingTransitionCount_ = 0;
-    recursive = true;
-    ASSERT_FALSE(node->HasDisappearingTransition(recursive));
+  node->disappearingTransitionCount_ = 0;
+  recursive = true;
+  ASSERT_FALSE(node->HasDisappearingTransition(recursive));
 }
 
 /**
@@ -768,20 +753,19 @@ HWTEST_F(RSBaseRenderNodeTest, HasDisappearingTransition, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, GenerateFullChildrenList, TestSize.Level1)
-{
+HWTEST_F(RSBaseRenderNodeTest, GenerateFullChildrenList, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->GenerateFullChildrenList();
+  {
     auto node = std::make_shared<RSBaseRenderNode>(id, context);
+    auto childone = std::make_shared<RSBaseRenderNode>(id + 1, context);
+    int index = 0;
+    node->AddChild(node, index);
+    index = 1;
+    node->AddChild(childone, index);
     node->GenerateFullChildrenList();
-    {
-        auto node = std::make_shared<RSBaseRenderNode>(id, context);
-        auto childone = std::make_shared<RSBaseRenderNode>(id + 1, context);
-        int index = 0;
-        node->AddChild(node, index);
-        index = 1;
-        node->AddChild(childone, index);
-        node->GenerateFullChildrenList();
-    }
-    ASSERT_TRUE(true);
+  }
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -790,10 +774,9 @@ HWTEST_F(RSBaseRenderNodeTest, GenerateFullChildrenList, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, HasChildrenOutOfRect, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    ASSERT_FALSE(node->HasChildrenOutOfRect());
+HWTEST_F(RSBaseRenderNodeTest, HasChildrenOutOfRect, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  ASSERT_FALSE(node->HasChildrenOutOfRect());
 }
 
 /**
@@ -802,11 +785,10 @@ HWTEST_F(RSBaseRenderNodeTest, HasChildrenOutOfRect, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, GetInstanceRootNode, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->GetInstanceRootNode();
-    ASSERT_TRUE(true);
+HWTEST_F(RSBaseRenderNodeTest, GetInstanceRootNode, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->GetInstanceRootNode();
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -815,10 +797,9 @@ HWTEST_F(RSBaseRenderNodeTest, GetInstanceRootNode, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, GetFirstLevelNode, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    ASSERT_EQ(node->GetFirstLevelNode(), nullptr);
+HWTEST_F(RSBaseRenderNodeTest, GetFirstLevelNode, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  ASSERT_EQ(node->GetFirstLevelNode(), nullptr);
 }
 
 /**
@@ -827,19 +808,18 @@ HWTEST_F(RSBaseRenderNodeTest, GetFirstLevelNode, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueIA61E9
  */
-HWTEST_F(RSBaseRenderNodeTest, SetStaticCached, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    EXPECT_NE(node, nullptr);
-    node->stagingRenderParams_ = std::make_unique<RSRenderParams>(0);
-    EXPECT_NE(node->stagingRenderParams_, nullptr);
-    bool isStaticCached = true;
-    node->SetStaticCached(isStaticCached);
-    ASSERT_TRUE(node->isStaticCached_);
+HWTEST_F(RSBaseRenderNodeTest, SetStaticCached, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  EXPECT_NE(node, nullptr);
+  node->stagingRenderParams_ = std::make_unique<RSRenderParams>(0);
+  EXPECT_NE(node->stagingRenderParams_, nullptr);
+  bool isStaticCached = true;
+  node->SetStaticCached(isStaticCached);
+  ASSERT_TRUE(node->isStaticCached_);
 
-    isStaticCached = false;
-    node->SetStaticCached(isStaticCached);
-    ASSERT_FALSE(node->isStaticCached_);
+  isStaticCached = false;
+  node->SetStaticCached(isStaticCached);
+  ASSERT_FALSE(node->isStaticCached_);
 }
 
 /**
@@ -848,12 +828,11 @@ HWTEST_F(RSBaseRenderNodeTest, SetStaticCached, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, UpdateSubSurfaceCnt, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    auto preParent = std::make_shared<RSBaseRenderNode>(id + 1, context);
-    node->UpdateSubSurfaceCnt(node, preParent);
-    ASSERT_TRUE(true);
+HWTEST_F(RSBaseRenderNodeTest, UpdateSubSurfaceCnt, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  auto preParent = std::make_shared<RSBaseRenderNode>(id + 1, context);
+  node->UpdateSubSurfaceCnt(node, preParent);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -862,10 +841,9 @@ HWTEST_F(RSBaseRenderNodeTest, UpdateSubSurfaceCnt, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBaseRenderNodeTest, GetNodeGroupType, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    ASSERT_EQ(node->GetNodeGroupType(), RSRenderNode::NodeGroupType::NONE);
+HWTEST_F(RSBaseRenderNodeTest, GetNodeGroupType, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  ASSERT_EQ(node->GetNodeGroupType(), RSRenderNode::NodeGroupType::NONE);
 }
 
 /**
@@ -874,10 +852,9 @@ HWTEST_F(RSBaseRenderNodeTest, GetNodeGroupType, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, IsPureContainer, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    ASSERT_TRUE(node->IsPureContainer());
+HWTEST_F(RSBaseRenderNodeTest, IsPureContainer, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  ASSERT_TRUE(node->IsPureContainer());
 }
 
 /**
@@ -886,10 +863,9 @@ HWTEST_F(RSBaseRenderNodeTest, IsPureContainer, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, IsContentNodeTest, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    ASSERT_TRUE(node->IsContentNode());
+HWTEST_F(RSBaseRenderNodeTest, IsContentNodeTest, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  ASSERT_TRUE(node->IsContentNode());
 }
 
 /**
@@ -898,12 +874,11 @@ HWTEST_F(RSBaseRenderNodeTest, IsContentNodeTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, SetContainBootAnimation, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    bool isContainBootAnimation = true;
-    node->SetContainBootAnimation(isContainBootAnimation);
-    ASSERT_TRUE(node->isContainBootAnimation_);
+HWTEST_F(RSBaseRenderNodeTest, SetContainBootAnimation, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  bool isContainBootAnimation = true;
+  node->SetContainBootAnimation(isContainBootAnimation);
+  ASSERT_TRUE(node->isContainBootAnimation_);
 }
 
 /**
@@ -912,21 +887,20 @@ HWTEST_F(RSBaseRenderNodeTest, SetContainBootAnimation, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, UpdateChildrenRect, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    RectI rect(1, 1, 1, 1);
-    node->UpdateChildrenRect(rect);
-    EXPECT_TRUE(!node->GetChildrenRect().IsEmpty());
+HWTEST_F(RSBaseRenderNodeTest, UpdateChildrenRect, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  RectI rect(1, 1, 1, 1);
+  node->UpdateChildrenRect(rect);
+  EXPECT_TRUE(!node->GetChildrenRect().IsEmpty());
 
-    node->childrenRect_.Clear();
-    node->UpdateChildrenRect(rect);
-    EXPECT_TRUE(!node->GetChildrenRect().IsEmpty());
+  node->childrenRect_.Clear();
+  node->UpdateChildrenRect(rect);
+  EXPECT_TRUE(!node->GetChildrenRect().IsEmpty());
 
-    rect.Clear();
-    node->UpdateChildrenRect(rect);
-    node->childrenRect_.Clear();
-    ASSERT_TRUE(node->GetChildrenRect().IsEmpty());
+  rect.Clear();
+  node->UpdateChildrenRect(rect);
+  node->childrenRect_.Clear();
+  ASSERT_TRUE(node->GetChildrenRect().IsEmpty());
 }
 
 /**
@@ -935,12 +909,11 @@ HWTEST_F(RSBaseRenderNodeTest, UpdateChildrenRect, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, SetParent, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    auto parent = std::make_shared<RSBaseRenderNode>(id + 1, context);
-    node->SetParent(parent);
-    ASSERT_NE(node->parent_.lock(), nullptr);
+HWTEST_F(RSBaseRenderNodeTest, SetParent, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  auto parent = std::make_shared<RSBaseRenderNode>(id + 1, context);
+  node->SetParent(parent);
+  ASSERT_NE(node->parent_.lock(), nullptr);
 }
 
 /**
@@ -949,11 +922,10 @@ HWTEST_F(RSBaseRenderNodeTest, SetParent, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, ResetParent, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->ResetParent();
-    ASSERT_EQ(node->parent_.lock(), nullptr);
+HWTEST_F(RSBaseRenderNodeTest, ResetParent, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->ResetParent();
+  ASSERT_EQ(node->parent_.lock(), nullptr);
 }
 
 /**
@@ -962,12 +934,11 @@ HWTEST_F(RSBaseRenderNodeTest, ResetParent, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, AddSubSurfaceNode, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    auto parent = std::make_shared<RSBaseRenderNode>(id + 1, context);
-    node->AddSubSurfaceNode(parent);
-    ASSERT_TRUE(true);
+HWTEST_F(RSBaseRenderNodeTest, AddSubSurfaceNode, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  auto parent = std::make_shared<RSBaseRenderNode>(id + 1, context);
+  node->AddSubSurfaceNode(parent);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -976,12 +947,11 @@ HWTEST_F(RSBaseRenderNodeTest, AddSubSurfaceNode, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, RemoveSubSurfaceNode, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    auto parent = std::make_shared<RSBaseRenderNode>(id + 1, context);
-    node->RemoveSubSurfaceNode(parent);
-    ASSERT_TRUE(true);
+HWTEST_F(RSBaseRenderNodeTest, RemoveSubSurfaceNode, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  auto parent = std::make_shared<RSBaseRenderNode>(id + 1, context);
+  node->RemoveSubSurfaceNode(parent);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -990,13 +960,12 @@ HWTEST_F(RSBaseRenderNodeTest, RemoveSubSurfaceNode, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, DumpTree, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    int32_t depth = 0;
-    std::string out = "string";
-    node->DumpTree(depth, out);
-    ASSERT_TRUE(true);
+HWTEST_F(RSBaseRenderNodeTest, DumpTree, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  int32_t depth = 0;
+  std::string out = "string";
+  node->DumpTree(depth, out);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -1005,12 +974,11 @@ HWTEST_F(RSBaseRenderNodeTest, DumpTree, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, DumpNodeType, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    std::string out = "string";
-    node->DumpNodeType(RSRenderNodeType::RS_NODE, out);
-    ASSERT_TRUE(true);
+HWTEST_F(RSBaseRenderNodeTest, DumpNodeType, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  std::string out = "string";
+  node->DumpNodeType(RSRenderNodeType::RS_NODE, out);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -1019,12 +987,11 @@ HWTEST_F(RSBaseRenderNodeTest, DumpNodeType, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, DumpSubClassNode, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    std::string out = "string";
-    node->DumpSubClassNode(out);
-    ASSERT_TRUE(true);
+HWTEST_F(RSBaseRenderNodeTest, DumpSubClassNode, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  std::string out = "string";
+  node->DumpSubClassNode(out);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -1033,22 +1000,22 @@ HWTEST_F(RSBaseRenderNodeTest, DumpSubClassNode, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, DumpDrawCmdModifiers, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    std::string out = "string";
-    node->DumpDrawCmdModifiers(out);
+HWTEST_F(RSBaseRenderNodeTest, DumpDrawCmdModifiers, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  std::string out = "string";
+  node->DumpDrawCmdModifiers(out);
 
-    Drawing::Matrix matrix;
-    PropertyId id = 1;
-    std::shared_ptr<RSRenderProperty<Drawing::Matrix>> property =
-        std::make_shared<RSRenderProperty<Drawing::Matrix>>(matrix, id);
-    std::list<std::shared_ptr<RSRenderModifier>> list { std::make_shared<RSGeometryTransRenderModifier>(property) };
-    std::map<RSModifierType, std::list<std::shared_ptr<RSRenderModifier>>> map;
-    map[RSModifierType::ENV_FOREGROUND_COLOR] = list;
-    node->renderContent_->drawCmdModifiers_ = map;
-    node->DumpDrawCmdModifiers(out);
-    ASSERT_TRUE(true);
+  Drawing::Matrix matrix;
+  PropertyId id = 1;
+  std::shared_ptr<RSRenderProperty<Drawing::Matrix>> property =
+      std::make_shared<RSRenderProperty<Drawing::Matrix>>(matrix, id);
+  std::list<std::shared_ptr<RSRenderModifier>> list{
+      std::make_shared<RSGeometryTransRenderModifier>(property)};
+  std::map<RSModifierType, std::list<std::shared_ptr<RSRenderModifier>>> map;
+  map[RSModifierType::ENV_FOREGROUND_COLOR] = list;
+  node->renderContent_->drawCmdModifiers_ = map;
+  node->DumpDrawCmdModifiers(out);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -1057,11 +1024,10 @@ HWTEST_F(RSBaseRenderNodeTest, DumpDrawCmdModifiers, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, SetContentDirty, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->SetContentDirty();
-    ASSERT_TRUE(node->isContentDirty_);
+HWTEST_F(RSBaseRenderNodeTest, SetContentDirty, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->SetContentDirty();
+  ASSERT_TRUE(node->isContentDirty_);
 }
 
 /**
@@ -1070,15 +1036,14 @@ HWTEST_F(RSBaseRenderNodeTest, SetContentDirty, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, SetDirty, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    bool forceAddToActiveList = true;
-    node->SetDirty(forceAddToActiveList);
+HWTEST_F(RSBaseRenderNodeTest, SetDirty, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  bool forceAddToActiveList = true;
+  node->SetDirty(forceAddToActiveList);
 
-    node->dirtyStatus_ = RSRenderNode::NodeDirty::DIRTY;
-    node->SetDirty(forceAddToActiveList);
-    ASSERT_EQ(node->dirtyStatus_, RSRenderNode::NodeDirty::DIRTY);
+  node->dirtyStatus_ = RSRenderNode::NodeDirty::DIRTY;
+  node->SetDirty(forceAddToActiveList);
+  ASSERT_EQ(node->dirtyStatus_, RSRenderNode::NodeDirty::DIRTY);
 }
 
 /**
@@ -1087,16 +1052,16 @@ HWTEST_F(RSBaseRenderNodeTest, SetDirty, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, CollectSurface, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    std::weak_ptr<RSContext> contextArgs = {};
-    std::shared_ptr<RSRenderNode> renderNode = std::make_shared<RSRenderNode>(id + 1, contextArgs);
-    std::vector<RSRenderNode::SharedPtr> vec;
-    bool isUniRender = true;
-    bool onlyFirstLevel = true;
-    node->CollectSurface(renderNode, vec, isUniRender, onlyFirstLevel);
-    ASSERT_TRUE(true);
+HWTEST_F(RSBaseRenderNodeTest, CollectSurface, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  std::weak_ptr<RSContext> contextArgs = {};
+  std::shared_ptr<RSRenderNode> renderNode =
+      std::make_shared<RSRenderNode>(id + 1, contextArgs);
+  std::vector<RSRenderNode::SharedPtr> vec;
+  bool isUniRender = true;
+  bool onlyFirstLevel = true;
+  node->CollectSurface(renderNode, vec, isUniRender, onlyFirstLevel);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -1105,13 +1070,13 @@ HWTEST_F(RSBaseRenderNodeTest, CollectSurface, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, CollectSurfaceForUIFirstSwitch, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    uint32_t leashWindowCount = 2;
-    uint32_t minNodeNum = 1;
-    node->CollectSurfaceForUIFirstSwitch(leashWindowCount, minNodeNum);
-    ASSERT_TRUE(true);
+HWTEST_F(RSBaseRenderNodeTest, CollectSurfaceForUIFirstSwitch,
+         TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  uint32_t leashWindowCount = 2;
+  uint32_t minNodeNum = 1;
+  node->CollectSurfaceForUIFirstSwitch(leashWindowCount, minNodeNum);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -1120,15 +1085,15 @@ HWTEST_F(RSBaseRenderNodeTest, CollectSurfaceForUIFirstSwitch, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, Prepare, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(1);
-    std::shared_ptr<RSNodeVisitor> visitor;
-    node->Prepare(visitor);
+HWTEST_F(RSBaseRenderNodeTest, Prepare, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(1);
+  std::shared_ptr<RSNodeVisitor> visitor;
+  node->Prepare(visitor);
 
-    std::shared_ptr<RSNodeVisitor> visitorTwo = std::make_shared<RSRenderThreadVisitor>();
-    node->Prepare(visitorTwo);
-    ASSERT_TRUE(true);
+  std::shared_ptr<RSNodeVisitor> visitorTwo =
+      std::make_shared<RSRenderThreadVisitor>();
+  node->Prepare(visitorTwo);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -1137,12 +1102,11 @@ HWTEST_F(RSBaseRenderNodeTest, Prepare, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, Process, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    std::shared_ptr<RSNodeVisitor> visitor;
-    node->Process(visitor);
-    ASSERT_TRUE(true);
+HWTEST_F(RSBaseRenderNodeTest, Process, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  std::shared_ptr<RSNodeVisitor> visitor;
+  node->Process(visitor);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -1151,13 +1115,12 @@ HWTEST_F(RSBaseRenderNodeTest, Process, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, SendCommandFromRT, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    std::unique_ptr<RSCommand> command;
-    NodeId nodeId = 0;
-    node->SendCommandFromRT(command, nodeId);
-    ASSERT_TRUE(true);
+HWTEST_F(RSBaseRenderNodeTest, SendCommandFromRT, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  std::unique_ptr<RSCommand> command;
+  NodeId nodeId = 0;
+  node->SendCommandFromRT(command, nodeId);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -1166,17 +1129,17 @@ HWTEST_F(RSBaseRenderNodeTest, SendCommandFromRT, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, InternalRemoveSelfFromDisappearingChildren, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    auto parent = std::make_shared<RSBaseRenderNode>(id + 1, context);
-    node->SetParent(parent);
-    node->InternalRemoveSelfFromDisappearingChildren();
+HWTEST_F(RSBaseRenderNodeTest, InternalRemoveSelfFromDisappearingChildren,
+         TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  auto parent = std::make_shared<RSBaseRenderNode>(id + 1, context);
+  node->SetParent(parent);
+  node->InternalRemoveSelfFromDisappearingChildren();
 
-    std::weak_ptr<RSBaseRenderNode> contextArgs;
-    node->SetParent(contextArgs);
-    node->InternalRemoveSelfFromDisappearingChildren();
-    ASSERT_TRUE(true);
+  std::weak_ptr<RSBaseRenderNode> contextArgs;
+  node->SetParent(contextArgs);
+  node->InternalRemoveSelfFromDisappearingChildren();
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -1185,11 +1148,10 @@ HWTEST_F(RSBaseRenderNodeTest, InternalRemoveSelfFromDisappearingChildren, TestS
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, FallbackAnimationsToRoot, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->FallbackAnimationsToRoot();
-    ASSERT_TRUE(true);
+HWTEST_F(RSBaseRenderNodeTest, FallbackAnimationsToRoot, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->FallbackAnimationsToRoot();
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -1198,12 +1160,11 @@ HWTEST_F(RSBaseRenderNodeTest, FallbackAnimationsToRoot, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, ActivateDisplaySync, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->ActivateDisplaySync();
-    node->ActivateDisplaySync();
-    ASSERT_NE(node->displaySync_, nullptr);
+HWTEST_F(RSBaseRenderNodeTest, ActivateDisplaySync, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->ActivateDisplaySync();
+  node->ActivateDisplaySync();
+  ASSERT_NE(node->displaySync_, nullptr);
 }
 
 /**
@@ -1212,14 +1173,13 @@ HWTEST_F(RSBaseRenderNodeTest, ActivateDisplaySync, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, UpdateDisplaySyncRange, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->UpdateDisplaySyncRange();
+HWTEST_F(RSBaseRenderNodeTest, UpdateDisplaySyncRange, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->UpdateDisplaySyncRange();
 
-    node->displaySync_ = std::make_shared<RSRenderDisplaySync>(1);
-    node->UpdateDisplaySyncRange();
-    ASSERT_NE(node->displaySync_, nullptr);
+  node->displaySync_ = std::make_shared<RSRenderDisplaySync>(1);
+  node->UpdateDisplaySyncRange();
+  ASSERT_NE(node->displaySync_, nullptr);
 }
 
 /**
@@ -1228,17 +1188,16 @@ HWTEST_F(RSBaseRenderNodeTest, UpdateDisplaySyncRange, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, Animate, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    int64_t timestamp = 4;
-    int64_t period = 2;
-    bool isDisplaySyncEnabled = true;
-    node->Animate(timestamp, period, isDisplaySyncEnabled);
+HWTEST_F(RSBaseRenderNodeTest, Animate, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  int64_t timestamp = 4;
+  int64_t period = 2;
+  bool isDisplaySyncEnabled = true;
+  node->Animate(timestamp, period, isDisplaySyncEnabled);
 
-    node->displaySync_ = std::make_shared<RSRenderDisplaySync>(1);
-    node->Animate(timestamp, period, isDisplaySyncEnabled);
-    ASSERT_TRUE(true);
+  node->displaySync_ = std::make_shared<RSRenderDisplaySync>(1);
+  node->Animate(timestamp, period, isDisplaySyncEnabled);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -1247,18 +1206,17 @@ HWTEST_F(RSBaseRenderNodeTest, Animate, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, Update, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    RSDirtyRegionManager dirtyManager;
-    std::shared_ptr<RSRenderNode> parent = std::make_shared<RSRenderNode>(id + 1);
-    bool parentDirty = true;
-    std::optional<RectI> clipRect;
-    node->Update(dirtyManager, parent, parentDirty, clipRect);
+HWTEST_F(RSBaseRenderNodeTest, Update, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  RSDirtyRegionManager dirtyManager;
+  std::shared_ptr<RSRenderNode> parent = std::make_shared<RSRenderNode>(id + 1);
+  bool parentDirty = true;
+  std::optional<RectI> clipRect;
+  node->Update(dirtyManager, parent, parentDirty, clipRect);
 
-    node->shouldPaint_ = false;
-    node->isLastVisible_ = true;
-    ASSERT_TRUE(node->Update(dirtyManager, parent, parentDirty, clipRect));
+  node->shouldPaint_ = false;
+  node->isLastVisible_ = true;
+  ASSERT_TRUE(node->Update(dirtyManager, parent, parentDirty, clipRect));
 }
 
 /**
@@ -1267,13 +1225,12 @@ HWTEST_F(RSBaseRenderNodeTest, Update, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, UpdateBufferDirtyRegion, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    RectI dirtyRect(1, 1, 1, 1);
-    RectI drawRegion;
-    node->UpdateBufferDirtyRegion(dirtyRect, drawRegion);
-    ASSERT_TRUE(true);
+HWTEST_F(RSBaseRenderNodeTest, UpdateBufferDirtyRegion, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  RectI dirtyRect(1, 1, 1, 1);
+  RectI drawRegion;
+  node->UpdateBufferDirtyRegion(dirtyRect, drawRegion);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -1282,18 +1239,17 @@ HWTEST_F(RSBaseRenderNodeTest, UpdateBufferDirtyRegion, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, UpdateDirtyRegion, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    RSDirtyRegionManager dirtyManager;
-    bool geoDirty = false;
-    std::optional<RectI> clipRect;
-    node->dirtyStatus_ = RSRenderNode::NodeDirty::DIRTY;
-    node->UpdateDirtyRegion(dirtyManager, geoDirty, clipRect);
+HWTEST_F(RSBaseRenderNodeTest, UpdateDirtyRegion, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  RSDirtyRegionManager dirtyManager;
+  bool geoDirty = false;
+  std::optional<RectI> clipRect;
+  node->dirtyStatus_ = RSRenderNode::NodeDirty::DIRTY;
+  node->UpdateDirtyRegion(dirtyManager, geoDirty, clipRect);
 
-    geoDirty = true;
-    node->UpdateDirtyRegion(dirtyManager, geoDirty, clipRect);
-    ASSERT_TRUE(true);
+  geoDirty = true;
+  node->UpdateDirtyRegion(dirtyManager, geoDirty, clipRect);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -1302,10 +1258,9 @@ HWTEST_F(RSBaseRenderNodeTest, UpdateDirtyRegion, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, IsSelfDrawingNode, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    ASSERT_FALSE(node->IsSelfDrawingNode());
+HWTEST_F(RSBaseRenderNodeTest, IsSelfDrawingNode, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  ASSERT_FALSE(node->IsSelfDrawingNode());
 }
 
 /**
@@ -1314,10 +1269,9 @@ HWTEST_F(RSBaseRenderNodeTest, IsSelfDrawingNode, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, IsDirty, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    ASSERT_FALSE(node->IsDirty());
+HWTEST_F(RSBaseRenderNodeTest, IsDirty, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  ASSERT_FALSE(node->IsDirty());
 }
 
 /**
@@ -1326,10 +1280,9 @@ HWTEST_F(RSBaseRenderNodeTest, IsDirty, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, IsContentDirty, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    ASSERT_FALSE(node->IsContentDirty());
+HWTEST_F(RSBaseRenderNodeTest, IsContentDirty, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  ASSERT_FALSE(node->IsContentDirty());
 }
 
 /**
@@ -1338,16 +1291,15 @@ HWTEST_F(RSBaseRenderNodeTest, IsContentDirty, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, UpdateRenderStatus, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    RectI dirtyRegion(1, 1, 1, 1);
-    bool isPartialRenderEnabled = false;
-    node->UpdateRenderStatus(dirtyRegion, isPartialRenderEnabled);
+HWTEST_F(RSBaseRenderNodeTest, UpdateRenderStatus, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  RectI dirtyRegion(1, 1, 1, 1);
+  bool isPartialRenderEnabled = false;
+  node->UpdateRenderStatus(dirtyRegion, isPartialRenderEnabled);
 
-    isPartialRenderEnabled = true;
-    node->UpdateRenderStatus(dirtyRegion, isPartialRenderEnabled);
-    ASSERT_TRUE(node->isRenderUpdateIgnored_);
+  isPartialRenderEnabled = true;
+  node->UpdateRenderStatus(dirtyRegion, isPartialRenderEnabled);
+  ASSERT_TRUE(node->isRenderUpdateIgnored_);
 }
 
 /**
@@ -1356,18 +1308,17 @@ HWTEST_F(RSBaseRenderNodeTest, UpdateRenderStatus, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, UpdateParentChildrenRect, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    std::shared_ptr<RSRenderNode> parentNode;
-    node->UpdateParentChildrenRect(parentNode);
+HWTEST_F(RSBaseRenderNodeTest, UpdateParentChildrenRect, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  std::shared_ptr<RSRenderNode> parentNode;
+  node->UpdateParentChildrenRect(parentNode);
 
-    parentNode = std::make_shared<RSRenderNode>(id + 1);
-    node->UpdateParentChildrenRect(parentNode);
+  parentNode = std::make_shared<RSRenderNode>(id + 1);
+  node->UpdateParentChildrenRect(parentNode);
 
-    node->shouldPaint_ = false;
-    node->UpdateParentChildrenRect(parentNode);
-    ASSERT_TRUE(true);
+  node->shouldPaint_ = false;
+  node->UpdateParentChildrenRect(parentNode);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -1376,11 +1327,10 @@ HWTEST_F(RSBaseRenderNodeTest, UpdateParentChildrenRect, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, RenderTraceDebug, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->RenderTraceDebug();
-    ASSERT_TRUE(true);
+HWTEST_F(RSBaseRenderNodeTest, RenderTraceDebug, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->RenderTraceDebug();
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -1389,22 +1339,21 @@ HWTEST_F(RSBaseRenderNodeTest, RenderTraceDebug, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, AddModifier, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    std::shared_ptr<RSRenderModifier> modifier;
-    bool isSingleFrameComposer = true;
-    node->AddModifier(modifier, isSingleFrameComposer);
+HWTEST_F(RSBaseRenderNodeTest, AddModifier, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  std::shared_ptr<RSRenderModifier> modifier;
+  bool isSingleFrameComposer = true;
+  node->AddModifier(modifier, isSingleFrameComposer);
 
-    Drawing::Matrix matrix;
-    PropertyId id = 1;
-    std::shared_ptr<RSRenderProperty<Drawing::Matrix>> property =
-        std::make_shared<RSRenderProperty<Drawing::Matrix>>(matrix, id);
-    std::shared_ptr<RSGeometryTransRenderModifier> modifierCast =
-        std::make_shared<RSGeometryTransRenderModifier>(property);
-    std::shared_ptr<RSRenderModifier> modifierTwo = modifierCast;
-    node->AddModifier(modifierTwo, isSingleFrameComposer);
-    ASSERT_TRUE(true);
+  Drawing::Matrix matrix;
+  PropertyId id = 1;
+  std::shared_ptr<RSRenderProperty<Drawing::Matrix>> property =
+      std::make_shared<RSRenderProperty<Drawing::Matrix>>(matrix, id);
+  std::shared_ptr<RSGeometryTransRenderModifier> modifierCast =
+      std::make_shared<RSGeometryTransRenderModifier>(property);
+  std::shared_ptr<RSRenderModifier> modifierTwo = modifierCast;
+  node->AddModifier(modifierTwo, isSingleFrameComposer);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -1413,43 +1362,42 @@ HWTEST_F(RSBaseRenderNodeTest, AddModifier, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9KBCZ
  */
-HWTEST_F(RSBaseRenderNodeTest, AddGeometryModifier, TestSize.Level1)
-{
-    {
-        auto node = std::make_shared<RSBaseRenderNode>(id, context);
-        Drawing::Matrix matrix;
-        PropertyId id = 1;
-        std::shared_ptr<RSRenderProperty<Drawing::Matrix>> property =
-            std::make_shared<RSRenderProperty<Drawing::Matrix>>(matrix, id);
-        std::shared_ptr<RSGeometryTransRenderModifier> modifierCast =
-            std::make_shared<RSGeometryTransRenderModifier>(property);
-        std::shared_ptr<RSRenderModifier> modifier = modifierCast;
-        node->AddGeometryModifier(modifier);
+HWTEST_F(RSBaseRenderNodeTest, AddGeometryModifier, TestSize.Level1) {
+  {
+    auto node = std::make_shared<RSBaseRenderNode>(id, context);
+    Drawing::Matrix matrix;
+    PropertyId id = 1;
+    std::shared_ptr<RSRenderProperty<Drawing::Matrix>> property =
+        std::make_shared<RSRenderProperty<Drawing::Matrix>>(matrix, id);
+    std::shared_ptr<RSGeometryTransRenderModifier> modifierCast =
+        std::make_shared<RSGeometryTransRenderModifier>(property);
+    std::shared_ptr<RSRenderModifier> modifier = modifierCast;
+    node->AddGeometryModifier(modifier);
 
-        modifierCast->drawStyle_ = RSModifierType::BOUNDS;
-        node->AddGeometryModifier(modifier);
+    modifierCast->drawStyle_ = RSModifierType::BOUNDS;
+    node->AddGeometryModifier(modifier);
 
-        node->boundsModifier_ = modifier;
-        node->AddGeometryModifier(modifier);
-        ASSERT_NE(node->boundsModifier_, nullptr);
-    }
+    node->boundsModifier_ = modifier;
+    node->AddGeometryModifier(modifier);
+    ASSERT_NE(node->boundsModifier_, nullptr);
+  }
 
-    {
-        auto node = std::make_shared<RSBaseRenderNode>(id, context);
-        Drawing::Matrix matrix;
-        PropertyId id = 1;
-        std::shared_ptr<RSRenderProperty<Drawing::Matrix>> property =
-            std::make_shared<RSRenderProperty<Drawing::Matrix>>(matrix, id);
-        std::shared_ptr<RSGeometryTransRenderModifier> modifierCast =
-            std::make_shared<RSGeometryTransRenderModifier>(property);
-        modifierCast->drawStyle_ = RSModifierType::FRAME;
-        std::shared_ptr<RSRenderModifier> modifier = modifierCast;
-        node->AddGeometryModifier(modifier);
+  {
+    auto node = std::make_shared<RSBaseRenderNode>(id, context);
+    Drawing::Matrix matrix;
+    PropertyId id = 1;
+    std::shared_ptr<RSRenderProperty<Drawing::Matrix>> property =
+        std::make_shared<RSRenderProperty<Drawing::Matrix>>(matrix, id);
+    std::shared_ptr<RSGeometryTransRenderModifier> modifierCast =
+        std::make_shared<RSGeometryTransRenderModifier>(property);
+    modifierCast->drawStyle_ = RSModifierType::FRAME;
+    std::shared_ptr<RSRenderModifier> modifier = modifierCast;
+    node->AddGeometryModifier(modifier);
 
-        node->frameModifier_ = modifier;
-        node->AddGeometryModifier(modifier);
-        ASSERT_NE(node->frameModifier_, nullptr);
-    }
+    node->frameModifier_ = modifier;
+    node->AddGeometryModifier(modifier);
+    ASSERT_NE(node->frameModifier_, nullptr);
+  }
 }
 
 /**
@@ -1458,14 +1406,13 @@ HWTEST_F(RSBaseRenderNodeTest, AddGeometryModifier, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9SPVO
  */
-HWTEST_F(RSBaseRenderNodeTest, OpincSetInAppState, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    bool unchangeMarkInApp = false;
-    node->OpincSetInAppStateStart(unchangeMarkInApp);
-    ASSERT_TRUE(unchangeMarkInApp);
-    node->OpincSetInAppStateEnd(unchangeMarkInApp);
-    ASSERT_FALSE(unchangeMarkInApp);
+HWTEST_F(RSBaseRenderNodeTest, OpincSetInAppState, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  bool unchangeMarkInApp = false;
+  node->OpincSetInAppStateStart(unchangeMarkInApp);
+  ASSERT_TRUE(unchangeMarkInApp);
+  node->OpincSetInAppStateEnd(unchangeMarkInApp);
+  ASSERT_FALSE(unchangeMarkInApp);
 }
 
 /**
@@ -1474,15 +1421,14 @@ HWTEST_F(RSBaseRenderNodeTest, OpincSetInAppState, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9SPVO
  */
-HWTEST_F(RSBaseRenderNodeTest, OpincQuickMarkStableNode01, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->stagingRenderParams_ = std::make_unique<RSRenderParams>(id);
-    node->SetContentDirty();
-    bool unchangeMarkInApp = true;
-    bool unchangeMarkEnable = true;
-    node->OpincQuickMarkStableNode(unchangeMarkInApp, unchangeMarkEnable, false);
-    ASSERT_EQ(node->nodeCacheState_, NodeCacheState::STATE_CHANGE);
+HWTEST_F(RSBaseRenderNodeTest, OpincQuickMarkStableNode01, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->stagingRenderParams_ = std::make_unique<RSRenderParams>(id);
+  node->SetContentDirty();
+  bool unchangeMarkInApp = true;
+  bool unchangeMarkEnable = true;
+  node->OpincQuickMarkStableNode(unchangeMarkInApp, unchangeMarkEnable, false);
+  ASSERT_EQ(node->nodeCacheState_, NodeCacheState::STATE_CHANGE);
 }
 
 /**
@@ -1491,15 +1437,14 @@ HWTEST_F(RSBaseRenderNodeTest, OpincQuickMarkStableNode01, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9SPVO
  */
-HWTEST_F(RSBaseRenderNodeTest, OpincQuickMarkStableNode02, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->stagingRenderParams_ = std::make_unique<RSRenderParams>(id);
-    node->SetSubTreeDirty(true);
-    bool unchangeMarkInApp = true;
-    bool unchangeMarkEnable = true;
-    node->OpincQuickMarkStableNode(unchangeMarkInApp, unchangeMarkEnable, false);
-    ASSERT_EQ(node->nodeCacheState_, NodeCacheState::STATE_CHANGE);
+HWTEST_F(RSBaseRenderNodeTest, OpincQuickMarkStableNode02, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->stagingRenderParams_ = std::make_unique<RSRenderParams>(id);
+  node->SetSubTreeDirty(true);
+  bool unchangeMarkInApp = true;
+  bool unchangeMarkEnable = true;
+  node->OpincQuickMarkStableNode(unchangeMarkInApp, unchangeMarkEnable, false);
+  ASSERT_EQ(node->nodeCacheState_, NodeCacheState::STATE_CHANGE);
 }
 
 /**
@@ -1508,16 +1453,14 @@ HWTEST_F(RSBaseRenderNodeTest, OpincQuickMarkStableNode02, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9SPVO
  */
-HWTEST_F(RSBaseRenderNodeTest, OpincQuickMarkStableNode03, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->stagingRenderParams_ = std::make_unique<RSRenderParams>(id);
-    bool unchangeMarkInApp = true;
-    bool unchangeMarkEnable = true;
-    node->OpincQuickMarkStableNode(unchangeMarkInApp, unchangeMarkEnable, false);
-    ASSERT_EQ(node->nodeCacheState_, NodeCacheState::STATE_INIT);
+HWTEST_F(RSBaseRenderNodeTest, OpincQuickMarkStableNode03, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->stagingRenderParams_ = std::make_unique<RSRenderParams>(id);
+  bool unchangeMarkInApp = true;
+  bool unchangeMarkEnable = true;
+  node->OpincQuickMarkStableNode(unchangeMarkInApp, unchangeMarkEnable, false);
+  ASSERT_EQ(node->nodeCacheState_, NodeCacheState::STATE_INIT);
 }
-
 
 /**
  * @tc.name: OpincUpdateRootFlag
@@ -1525,14 +1468,13 @@ HWTEST_F(RSBaseRenderNodeTest, OpincQuickMarkStableNode03, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9SPVO
  */
-HWTEST_F(RSBaseRenderNodeTest, OpincUpdateRootFlag, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->isUnchangeMarkEnable_ = true;
-    bool unchangeMarkEnable = true;
-    node->OpincUpdateRootFlag(unchangeMarkEnable);
-    ASSERT_FALSE(node->isUnchangeMarkEnable_);
-    ASSERT_FALSE(unchangeMarkEnable);
+HWTEST_F(RSBaseRenderNodeTest, OpincUpdateRootFlag, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->isUnchangeMarkEnable_ = true;
+  bool unchangeMarkEnable = true;
+  node->OpincUpdateRootFlag(unchangeMarkEnable);
+  ASSERT_FALSE(node->isUnchangeMarkEnable_);
+  ASSERT_FALSE(unchangeMarkEnable);
 }
 
 /**
@@ -1541,14 +1483,13 @@ HWTEST_F(RSBaseRenderNodeTest, OpincUpdateRootFlag, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9SPVO
  */
-HWTEST_F(RSBaseRenderNodeTest, IsOpincUnchangeState, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    ASSERT_FALSE(node->IsOpincUnchangeState());
-    node->isSuggestOpincNode_ = true;
-    node->isOpincNodeSupportFlag_ = true;
-    node->nodeCacheState_ = NodeCacheState::STATE_UNCHANGE;
-    ASSERT_TRUE(node->IsOpincUnchangeState());
+HWTEST_F(RSBaseRenderNodeTest, IsOpincUnchangeState, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  ASSERT_FALSE(node->IsOpincUnchangeState());
+  node->isSuggestOpincNode_ = true;
+  node->isOpincNodeSupportFlag_ = true;
+  node->nodeCacheState_ = NodeCacheState::STATE_UNCHANGE;
+  ASSERT_TRUE(node->IsOpincUnchangeState());
 }
 
 /**
@@ -1557,11 +1498,10 @@ HWTEST_F(RSBaseRenderNodeTest, IsOpincUnchangeState, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9SPVO
  */
-HWTEST_F(RSBaseRenderNodeTest, OpincUpdateNodeSupportFlag01, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->OpincUpdateNodeSupportFlag(false);
-    ASSERT_FALSE(node->OpincGetNodeSupportFlag());
+HWTEST_F(RSBaseRenderNodeTest, OpincUpdateNodeSupportFlag01, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->OpincUpdateNodeSupportFlag(false);
+  ASSERT_FALSE(node->OpincGetNodeSupportFlag());
 }
 
 /**
@@ -1570,11 +1510,10 @@ HWTEST_F(RSBaseRenderNodeTest, OpincUpdateNodeSupportFlag01, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9SPVO
  */
-HWTEST_F(RSBaseRenderNodeTest, OpincUpdateNodeSupportFlag02, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->OpincUpdateNodeSupportFlag(true);
-    ASSERT_TRUE(node->OpincGetNodeSupportFlag());
+HWTEST_F(RSBaseRenderNodeTest, OpincUpdateNodeSupportFlag02, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->OpincUpdateNodeSupportFlag(true);
+  ASSERT_TRUE(node->OpincGetNodeSupportFlag());
 }
 
 /**
@@ -1583,12 +1522,11 @@ HWTEST_F(RSBaseRenderNodeTest, OpincUpdateNodeSupportFlag02, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9SPVO
  */
-HWTEST_F(RSBaseRenderNodeTest, IsMarkedRenderGroup01, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    ASSERT_FALSE(node->IsMarkedRenderGroup());
-    node->nodeGroupType_ = RSRenderNode::NodeGroupType::GROUPED_BY_ANIM;
-    ASSERT_TRUE(node->IsMarkedRenderGroup());
+HWTEST_F(RSBaseRenderNodeTest, IsMarkedRenderGroup01, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  ASSERT_FALSE(node->IsMarkedRenderGroup());
+  node->nodeGroupType_ = RSRenderNode::NodeGroupType::GROUPED_BY_ANIM;
+  ASSERT_TRUE(node->IsMarkedRenderGroup());
 }
 
 /**
@@ -1597,11 +1535,10 @@ HWTEST_F(RSBaseRenderNodeTest, IsMarkedRenderGroup01, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9SPVO
  */
-HWTEST_F(RSBaseRenderNodeTest, IsMarkedRenderGroup02, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->isOpincRootFlag_ = true;
-    ASSERT_TRUE(node->IsMarkedRenderGroup());
+HWTEST_F(RSBaseRenderNodeTest, IsMarkedRenderGroup02, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->isOpincRootFlag_ = true;
+  ASSERT_TRUE(node->IsMarkedRenderGroup());
 }
 
 /**
@@ -1610,14 +1547,13 @@ HWTEST_F(RSBaseRenderNodeTest, IsMarkedRenderGroup02, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9SPVO
  */
-HWTEST_F(RSBaseRenderNodeTest, OpincForcePrepareSubTree, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    ASSERT_EQ(node->OpincForcePrepareSubTree(), false);
-    node->isSuggestOpincNode_ = true;
-    node->isOpincRootFlag_ = false;
-    node->isOpincNodeSupportFlag_ = true;
-    ASSERT_TRUE(node->OpincForcePrepareSubTree());
+HWTEST_F(RSBaseRenderNodeTest, OpincForcePrepareSubTree, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  ASSERT_EQ(node->OpincForcePrepareSubTree(), false);
+  node->isSuggestOpincNode_ = true;
+  node->isOpincRootFlag_ = false;
+  node->isOpincNodeSupportFlag_ = true;
+  ASSERT_TRUE(node->OpincForcePrepareSubTree());
 }
 
 /**
@@ -1626,12 +1562,11 @@ HWTEST_F(RSBaseRenderNodeTest, OpincForcePrepareSubTree, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9SPVO
  */
-HWTEST_F(RSBaseRenderNodeTest, OpincGetRootFlag, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    ASSERT_FALSE(node->OpincGetRootFlag());
-    node->isOpincRootFlag_ = true;
-    ASSERT_TRUE(node->OpincGetRootFlag());
+HWTEST_F(RSBaseRenderNodeTest, OpincGetRootFlag, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  ASSERT_FALSE(node->OpincGetRootFlag());
+  node->isOpincRootFlag_ = true;
+  ASSERT_TRUE(node->OpincGetRootFlag());
 }
 
 /**
@@ -1640,15 +1575,14 @@ HWTEST_F(RSBaseRenderNodeTest, OpincGetRootFlag, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9SPVO
  */
-HWTEST_F(RSBaseRenderNodeTest, MarkSuggestOpincNode, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    bool isOpincNode = true;
-    bool isNeedCalculate = true;
-    node->MarkSuggestOpincNode(isOpincNode, isNeedCalculate);
-    ASSERT_TRUE(node->GetSuggestOpincNode());
-    ASSERT_TRUE(node->isNeedCalculate_);
-    ASSERT_TRUE(node->IsDirty());
+HWTEST_F(RSBaseRenderNodeTest, MarkSuggestOpincNode, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  bool isOpincNode = true;
+  bool isNeedCalculate = true;
+  node->MarkSuggestOpincNode(isOpincNode, isNeedCalculate);
+  ASSERT_TRUE(node->GetSuggestOpincNode());
+  ASSERT_TRUE(node->isNeedCalculate_);
+  ASSERT_TRUE(node->IsDirty());
 }
 
 /**
@@ -1657,10 +1591,9 @@ HWTEST_F(RSBaseRenderNodeTest, MarkSuggestOpincNode, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9SPVO
  */
-HWTEST_F(RSBaseRenderNodeTest, GetSuggestOpincNode, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    ASSERT_FALSE(node->GetSuggestOpincNode());
+HWTEST_F(RSBaseRenderNodeTest, GetSuggestOpincNode, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  ASSERT_FALSE(node->GetSuggestOpincNode());
 }
 
 /**
@@ -1669,16 +1602,15 @@ HWTEST_F(RSBaseRenderNodeTest, GetSuggestOpincNode, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9SPVO
  */
-HWTEST_F(RSBaseRenderNodeTest, NodeCacheStateChange01, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->stagingRenderParams_ = std::make_unique<RSRenderParams>(id);
-    node->NodeCacheStateChange(NodeChangeType::KEEP_UNCHANGE);
-    ASSERT_EQ(node->nodeCacheState_, NodeCacheState::STATE_INIT);
-    node->NodeCacheStateChange(NodeChangeType::KEEP_UNCHANGE);
-    node->NodeCacheStateChange(NodeChangeType::KEEP_UNCHANGE);
-    node->NodeCacheStateChange(NodeChangeType::KEEP_UNCHANGE);
-    ASSERT_EQ(node->nodeCacheState_, NodeCacheState::STATE_UNCHANGE);
+HWTEST_F(RSBaseRenderNodeTest, NodeCacheStateChange01, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->stagingRenderParams_ = std::make_unique<RSRenderParams>(id);
+  node->NodeCacheStateChange(NodeChangeType::KEEP_UNCHANGE);
+  ASSERT_EQ(node->nodeCacheState_, NodeCacheState::STATE_INIT);
+  node->NodeCacheStateChange(NodeChangeType::KEEP_UNCHANGE);
+  node->NodeCacheStateChange(NodeChangeType::KEEP_UNCHANGE);
+  node->NodeCacheStateChange(NodeChangeType::KEEP_UNCHANGE);
+  ASSERT_EQ(node->nodeCacheState_, NodeCacheState::STATE_UNCHANGE);
 }
 
 /**
@@ -1687,12 +1619,11 @@ HWTEST_F(RSBaseRenderNodeTest, NodeCacheStateChange01, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9SPVO
  */
-HWTEST_F(RSBaseRenderNodeTest, NodeCacheStateChange02, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->stagingRenderParams_ = std::make_unique<RSRenderParams>(id);
-    node->NodeCacheStateChange(NodeChangeType::SELF_DIRTY);
-    ASSERT_EQ(node->nodeCacheState_, NodeCacheState::STATE_CHANGE);
+HWTEST_F(RSBaseRenderNodeTest, NodeCacheStateChange02, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->stagingRenderParams_ = std::make_unique<RSRenderParams>(id);
+  node->NodeCacheStateChange(NodeChangeType::SELF_DIRTY);
+  ASSERT_EQ(node->nodeCacheState_, NodeCacheState::STATE_CHANGE);
 }
 
 /**
@@ -1701,15 +1632,14 @@ HWTEST_F(RSBaseRenderNodeTest, NodeCacheStateChange02, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9SPVO
  */
-HWTEST_F(RSBaseRenderNodeTest, NodeCacheStateReset, TestSize.Level1)
-{
-    auto node = std::make_shared<RSBaseRenderNode>(id, context);
-    node->stagingRenderParams_ = std::make_unique<RSRenderParams>(id);
-    node->NodeCacheStateReset(NodeCacheState::STATE_CHANGE);
-    ASSERT_EQ(node->nodeCacheState_, NodeCacheState::STATE_CHANGE);
-    node->NodeCacheStateReset(NodeCacheState::STATE_UNCHANGE);
-    ASSERT_EQ(node->nodeCacheState_, NodeCacheState::STATE_UNCHANGE);
-    node->NodeCacheStateReset(NodeCacheState::STATE_DISABLE);
-    ASSERT_EQ(node->nodeCacheState_, NodeCacheState::STATE_DISABLE);
+HWTEST_F(RSBaseRenderNodeTest, NodeCacheStateReset, TestSize.Level1) {
+  auto node = std::make_shared<RSBaseRenderNode>(id, context);
+  node->stagingRenderParams_ = std::make_unique<RSRenderParams>(id);
+  node->NodeCacheStateReset(NodeCacheState::STATE_CHANGE);
+  ASSERT_EQ(node->nodeCacheState_, NodeCacheState::STATE_CHANGE);
+  node->NodeCacheStateReset(NodeCacheState::STATE_UNCHANGE);
+  ASSERT_EQ(node->nodeCacheState_, NodeCacheState::STATE_UNCHANGE);
+  node->NodeCacheStateReset(NodeCacheState::STATE_DISABLE);
+  ASSERT_EQ(node->nodeCacheState_, NodeCacheState::STATE_DISABLE);
 }
 } // namespace OHOS::Rosen

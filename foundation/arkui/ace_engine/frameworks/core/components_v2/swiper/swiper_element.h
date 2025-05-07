@@ -22,24 +22,28 @@
 
 namespace OHOS::Ace::V2 {
 
-class SwiperElement : public RenderElement, public FocusGroup, public FlushEvent, private V2::ElementProxyHost {
-    DECLARE_ACE_TYPE(SwiperElement, RenderElement, FocusGroup, FlushEvent);
+class SwiperElement : public RenderElement,
+                      public FocusGroup,
+                      public FlushEvent,
+                      private V2::ElementProxyHost {
+  DECLARE_ACE_TYPE(SwiperElement, RenderElement, FocusGroup, FlushEvent);
 
 public:
-    void PerformBuild() override;
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override;
+  void PerformBuild() override;
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect) override;
 
-    bool BuildChildByIndex(int32_t index);
-    void DeleteChildByIndex(int32_t index);
-    void OnPostFlush() override;
+  bool BuildChildByIndex(int32_t index);
+  void DeleteChildByIndex(int32_t index);
+  void OnPostFlush() override;
 
 private:
-    RefPtr<RenderNode> CreateRenderNode() override;
-    void ApplyRenderChild(const RefPtr<RenderElement>& renderChild) override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  void ApplyRenderChild(const RefPtr<RenderElement> &renderChild) override;
 
-    RefPtr<Element> OnUpdateElement(const RefPtr<Element>& element, const RefPtr<Component>& component) override;
-    RefPtr<Component> OnMakeEmptyComponent() override;
-    void OnDataSourceUpdated(size_t startIndex) override;
+  RefPtr<Element> OnUpdateElement(const RefPtr<Element> &element,
+                                  const RefPtr<Component> &component) override;
+  RefPtr<Component> OnMakeEmptyComponent() override;
+  void OnDataSourceUpdated(size_t startIndex) override;
 };
 
 } // namespace OHOS::Ace::V2

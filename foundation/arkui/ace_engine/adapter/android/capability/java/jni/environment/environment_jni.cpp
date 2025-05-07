@@ -23,106 +23,110 @@
 namespace OHOS::Ace::Platform {
 namespace {
 
-static const char* const ENVIRONMENT_PLUGIN_CLASS_NAME = "ohos/ace/adapter/capability/environment/EnvironmentBase";
+static const char *const ENVIRONMENT_PLUGIN_CLASS_NAME =
+    "ohos/ace/adapter/capability/environment/EnvironmentBase";
 
 static const JNINativeMethod METHODS[] = {
-    { "nativeInit", "()V", reinterpret_cast<void*>(EnvironmentJni::NativeInit) },
+    {"nativeInit", "()V", reinterpret_cast<void *>(EnvironmentJni::NativeInit)},
 };
 
-static const char* const METHOD_GET_ACCESSIBILITY_ENABLED = "getAccessibilityEnabled";
+static const char *const METHOD_GET_ACCESSIBILITY_ENABLED =
+    "getAccessibilityEnabled";
 
-static const char* const SIGNATURE_GET_ACCESSIBILITY_ENABLED = "()Ljava/lang/String;";
+static const char *const SIGNATURE_GET_ACCESSIBILITY_ENABLED =
+    "()Ljava/lang/String;";
 
-// JniEnvironment is used in JVM, and EnvironmentJni is for plugin. Make sure use the correct name.
+// JniEnvironment is used in JVM, and EnvironmentJni is for plugin. Make sure
+// use the correct name.
 JniEnvironment::JavaGlobalRef g_jobject(nullptr, nullptr);
 
 struct {
-    jmethodID getAccessibilityEnabled;
+  jmethodID getAccessibilityEnabled;
 } g_pluginClass;
 
 } // namespace
 
-bool EnvironmentJni::Register(std::shared_ptr<JNIEnv> env)
-{
-    if (!env) {
-        LOGW("Environment JNI: env not ready");
-        return false;
-    }
+bool EnvironmentJni::Register(std::shared_ptr<JNIEnv> env) {
+  if (!env) {
+    LOGW("Environment JNI: env not ready");
+    return false;
+  }
 
-    jclass cls = env->FindClass(ENVIRONMENT_PLUGIN_CLASS_NAME);
-    if (!cls) {
-        LOGW("Environment JNI: ENVIRONMENT_PLUGIN_CLASS_NAME is null");
-        return false;
-    }
+  jclass cls = env->FindClass(ENVIRONMENT_PLUGIN_CLASS_NAME);
+  if (!cls) {
+    LOGW("Environment JNI: ENVIRONMENT_PLUGIN_CLASS_NAME is null");
+    return false;
+  }
 
-    bool ret = env->RegisterNatives(cls, METHODS, sizeof(METHODS) / sizeof(METHODS[0])) == 0;
-    env->DeleteLocalRef(cls);
-    if (!ret) {
-        LOGW("Environment JNI: RegisterNatives failed.");
-        return false;
-    }
-    OnJniRegistered();
-    return true;
+  bool ret = env->RegisterNatives(cls, METHODS,
+                                  sizeof(METHODS) / sizeof(METHODS[0])) == 0;
+  env->DeleteLocalRef(cls);
+  if (!ret) {
+    LOGW("Environment JNI: RegisterNatives failed.");
+    return false;
+  }
+  OnJniRegistered();
+  return true;
 }
 
-void EnvironmentJni::OnJniRegistered()
-{
-    EnvironmentProxy::GetInstance()->SetDelegate(std::make_unique<EnvironmentProxyImpl>());
+void EnvironmentJni::OnJniRegistered() {
+  EnvironmentProxy::GetInstance()->SetDelegate(
+      std::make_unique<EnvironmentProxyImpl>());
 }
 
-void EnvironmentJni::NativeInit(JNIEnv* env, jobject jobj)
-{
-    if (!env) {
-        LOGW("Environment JNI: env not ready");
-        return;
-    }
+void EnvironmentJni::NativeInit(JNIEnv *env, jobject jobj) {
+  if (!env) {
+    LOGW("Environment JNI: env not ready");
+    return;
+  }
 
-    g_jobject = JniEnvironment::MakeJavaGlobalRef(JniEnvironment::GetInstance().GetJniEnv(), jobj);
+  g_jobject = JniEnvironment::MakeJavaGlobalRef(
+      JniEnvironment::GetInstance().GetJniEnv(), jobj);
 
-    // Find classes & methods in Java class.
-    jclass cls = env->GetObjectClass(jobj);
-    if (cls == nullptr) {
-        LOGE("Environment JNI: get object class failed");
-        return;
-    }
-    g_pluginClass.getAccessibilityEnabled =
-        env->GetMethodID(cls, METHOD_GET_ACCESSIBILITY_ENABLED, SIGNATURE_GET_ACCESSIBILITY_ENABLED);
-    if (!g_pluginClass.getAccessibilityEnabled) {
-        LOGW("Environment JNI: method not found.");
-    }
-    env->DeleteLocalRef(cls);
+  // Find classes & methods in Java class.
+  jclass cls = env->GetObjectClass(jobj);
+  if (cls == nullptr) {
+    LOGE("Environment JNI: get object class failed");
+    return;
+  }
+  g_pluginClass.getAccessibilityEnabled =
+      env->GetMethodID(cls, METHOD_GET_ACCESSIBILITY_ENABLED,
+                       SIGNATURE_GET_ACCESSIBILITY_ENABLED);
+  if (!g_pluginClass.getAccessibilityEnabled) {
+    LOGW("Environment JNI: method not found.");
+  }
+  env->DeleteLocalRef(cls);
 }
 
 // Called by C++
-std::string EnvironmentJni::GetAccessibilityEnabled()
-{
-    auto env = JniEnvironment::GetInstance().GetJniEnv();
-    if (!env) {
-        LOGW("Environment JNI: env not ready");
-        return "";
-    }
+std::string EnvironmentJni::GetAccessibilityEnabled() {
+  auto env = JniEnvironment::GetInstance().GetJniEnv();
+  if (!env) {
+    LOGW("Environment JNI: env not ready");
+    return "";
+  }
 
-    if (!g_jobject || !g_pluginClass.getAccessibilityEnabled) {
-        return "";
-    }
-    std::string result;
-    jstring jResult =
-        static_cast<jstring>(env->CallObjectMethod(g_jobject.get(), g_pluginClass.getAccessibilityEnabled));
-    if (env->ExceptionCheck()) {
-        LOGE("Environment JNI: call GetAccessibilityEnabled has exception");
-        env->ExceptionDescribe();
-        env->ExceptionClear();
-        return result;
-    }
-    const char* content = env->GetStringUTFChars(jResult, nullptr);
-    if (content != nullptr) {
-        result.assign(content);
-        env->ReleaseStringUTFChars(jResult, content);
-    }
-    if (jResult != nullptr) {
-        env->DeleteLocalRef(jResult);
-    }
+  if (!g_jobject || !g_pluginClass.getAccessibilityEnabled) {
+    return "";
+  }
+  std::string result;
+  jstring jResult = static_cast<jstring>(env->CallObjectMethod(
+      g_jobject.get(), g_pluginClass.getAccessibilityEnabled));
+  if (env->ExceptionCheck()) {
+    LOGE("Environment JNI: call GetAccessibilityEnabled has exception");
+    env->ExceptionDescribe();
+    env->ExceptionClear();
     return result;
+  }
+  const char *content = env->GetStringUTFChars(jResult, nullptr);
+  if (content != nullptr) {
+    result.assign(content);
+    env->ReleaseStringUTFChars(jResult, content);
+  }
+  if (jResult != nullptr) {
+    env->DeleteLocalRef(jResult);
+  }
+  return result;
 }
 
 } // namespace OHOS::Ace::Platform

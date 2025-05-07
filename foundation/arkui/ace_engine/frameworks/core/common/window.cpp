@@ -22,58 +22,55 @@
 #include "core/common/container_scope.h"
 
 namespace OHOS::Ace {
-Window::Window(std::unique_ptr<PlatformWindow> platformWindow) : platformWindow_(std::move(platformWindow))
-{
-    CHECK_NULL_VOID(platformWindow_);
-    auto&& callback = [this](uint64_t nanoTimestamp, uint32_t frameCount) { OnVsync(nanoTimestamp, frameCount); };
-    platformWindow_->RegisterVsyncCallback(callback);
-    LOGI("Window Created success.");
+Window::Window(std::unique_ptr<PlatformWindow> platformWindow)
+    : platformWindow_(std::move(platformWindow)) {
+  CHECK_NULL_VOID(platformWindow_);
+  auto &&callback = [this](uint64_t nanoTimestamp, uint32_t frameCount) {
+    OnVsync(nanoTimestamp, frameCount);
+  };
+  platformWindow_->RegisterVsyncCallback(callback);
+  LOGI("Window Created success.");
 }
 
-void Window::RequestFrame()
-{
-    if (!onShow_) {
-        return;
-    }
-    if (!isRequestVsync_ && platformWindow_ != nullptr) {
-        platformWindow_->RequestFrame();
-        isRequestVsync_ = true;
-    }
+void Window::RequestFrame() {
+  if (!onShow_) {
+    return;
+  }
+  if (!isRequestVsync_ && platformWindow_ != nullptr) {
+    platformWindow_->RequestFrame();
+    isRequestVsync_ = true;
+  }
 }
 
-void Window::SetRootRenderNode(const RefPtr<RenderNode>& root)
-{
-    CHECK_NULL_VOID(platformWindow_);
-    platformWindow_->SetRootRenderNode(root);
+void Window::SetRootRenderNode(const RefPtr<RenderNode> &root) {
+  CHECK_NULL_VOID(platformWindow_);
+  platformWindow_->SetRootRenderNode(root);
 }
 
-void Window::OnVsync(uint64_t nanoTimestamp, uint32_t frameCount)
-{
-    isRequestVsync_ = false;
+void Window::OnVsync(uint64_t nanoTimestamp, uint32_t frameCount) {
+  isRequestVsync_ = false;
 
-    for (auto& callback : callbacks_) {
-        if (callback.callback_ == nullptr) {
-            continue;
-        }
-        callback.callback_(nanoTimestamp, frameCount);
+  for (auto &callback : callbacks_) {
+    if (callback.callback_ == nullptr) {
+      continue;
     }
+    callback.callback_(nanoTimestamp, frameCount);
+  }
 }
 
-void Window::SetVsyncCallback(AceVsyncCallback&& callback)
-{
-    callbacks_.push_back({
-        .callback_ = std::move(callback),
-        .containerId_ = Container::CurrentId(),
-    });
+void Window::SetVsyncCallback(AceVsyncCallback &&callback) {
+  callbacks_.push_back({
+      .callback_ = std::move(callback),
+      .containerId_ = Container::CurrentId(),
+  });
 }
 
-void Window::SetUiDvsyncSwitch(bool dvsyncSwitch)
-{
-    if (!onShow_) {
-        return;
-    }
-    if (platformWindow_ != nullptr) {
-        platformWindow_->SetUiDvsyncSwitch(dvsyncSwitch);
-    }
+void Window::SetUiDvsyncSwitch(bool dvsyncSwitch) {
+  if (!onShow_) {
+    return;
+  }
+  if (platformWindow_ != nullptr) {
+    platformWindow_->SetUiDvsyncSwitch(dvsyncSwitch);
+  }
 }
 } // namespace OHOS::Ace

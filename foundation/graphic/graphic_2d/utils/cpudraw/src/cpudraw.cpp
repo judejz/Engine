@@ -17,61 +17,48 @@
 
 #include <scoped_bytrace.h>
 
-bool CpudrawRect::Contain(int32_t x2, int32_t y2)
-{
-    return x <= x2 && x2 <= x + w && y <= y2 && y2 <= y + h;
+bool CpudrawRect::Contain(int32_t x2, int32_t y2) {
+  return x <= x2 && x2 <= x + w && y <= y2 && y2 <= y + h;
 }
 
 Cpudraw::Cpudraw(uint32_t *vaddr, int32_t width, int32_t height)
-    : addr(vaddr), width(width), height(height)
-{
+    : addr(vaddr), width(width), height(height) {}
+
+void Cpudraw::SetColor(const uint32_t &color) { this->color = color; }
+
+void Cpudraw::SetBorder(const int32_t &border) { this->border = border; }
+
+void Cpudraw::DrawBorder(const struct CpudrawRect &rect) {
+  DrawBorder(rect.x, rect.y, rect.w, rect.h);
 }
 
-void Cpudraw::SetColor(const uint32_t &color)
-{
-    this->color = color;
+void Cpudraw::DrawBorder(const int32_t &x, const int32_t &y, const int32_t &w,
+                         const int32_t &h) {
+  ScopedBytrace trace(__func__);
+  DrawRect(x, y, border, h);
+  DrawRect(x + w - border, y, border, h);
+  DrawRect(x, y, w, border);
+  DrawRect(x, y + h - border, w, border);
 }
 
-void Cpudraw::SetBorder(const int32_t &border)
-{
-    this->border = border;
+void Cpudraw::DrawRect(const struct CpudrawRect &rect) {
+  DrawRect(rect.x, rect.y, rect.w, rect.h);
 }
 
-void Cpudraw::DrawBorder(const struct CpudrawRect &rect)
-{
-    DrawBorder(rect.x, rect.y, rect.w, rect.h);
-}
-
-void Cpudraw::DrawBorder(const int32_t &x, const int32_t &y, const int32_t &w, const int32_t &h)
-{
-    ScopedBytrace trace(__func__);
-    DrawRect(x, y, border, h);
-    DrawRect(x + w - border, y, border, h);
-    DrawRect(x, y, w, border);
-    DrawRect(x, y + h - border, w, border);
-}
-
-void Cpudraw::DrawRect(const struct CpudrawRect &rect)
-{
-    DrawRect(rect.x, rect.y, rect.w, rect.h);
-}
-
-void Cpudraw::DrawRect(const int32_t &x, const int32_t &y, const int32_t &w, const int32_t &h)
-{
-    ScopedBytrace trace(__func__);
-    for (int32_t j = Max(y, 0); j < Min(y + h, height); j++) {
-        for (int32_t i = Max(x, 0); i < Min(x + w, width); i++) {
-            addr[j * width + i] = color;
-        }
+void Cpudraw::DrawRect(const int32_t &x, const int32_t &y, const int32_t &w,
+                       const int32_t &h) {
+  ScopedBytrace trace(__func__);
+  for (int32_t j = Max(y, 0); j < Min(y + h, height); j++) {
+    for (int32_t i = Max(x, 0); i < Min(x + w, width); i++) {
+      addr[j * width + i] = color;
     }
+  }
 }
 
-int32_t Cpudraw::Min(const int32_t &a, const int32_t &b)
-{
-    return a < b ? a : b;
+int32_t Cpudraw::Min(const int32_t &a, const int32_t &b) {
+  return a < b ? a : b;
 }
 
-int32_t Cpudraw::Max(const int32_t &a, const int32_t &b)
-{
-    return a > b ? a : b;
+int32_t Cpudraw::Max(const int32_t &a, const int32_t &b) {
+  return a > b ? a : b;
 }

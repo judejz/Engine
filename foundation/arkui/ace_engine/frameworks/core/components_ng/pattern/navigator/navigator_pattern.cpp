@@ -19,30 +19,29 @@
 #include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
-void NavigatorPattern::OnModifyDone()
-{
-    Pattern::OnModifyDone();
-    // only register click event once
-    if (clickListener_) {
-        return;
-    }
-    // register click event
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    auto gesture = host->GetOrCreateGestureEventHub();
-    CHECK_NULL_VOID(gesture);
+void NavigatorPattern::OnModifyDone() {
+  Pattern::OnModifyDone();
+  // only register click event once
+  if (clickListener_) {
+    return;
+  }
+  // register click event
+  auto host = GetHost();
+  CHECK_NULL_VOID(host);
+  auto gesture = host->GetOrCreateGestureEventHub();
+  CHECK_NULL_VOID(gesture);
 
-    auto clickCallback = [weak = WeakClaim(this)](GestureEvent& /*info*/) {
-        auto pattern = weak.Upgrade();
-        CHECK_NULL_VOID(pattern);
-        // pass to eventHub to perform navigation
-        auto eventHub = pattern->GetEventHub<NavigatorEventHub>();
-        CHECK_NULL_VOID(eventHub);
-        eventHub->NavigatePage();
-    };
+  auto clickCallback = [weak = WeakClaim(this)](GestureEvent & /*info*/) {
+    auto pattern = weak.Upgrade();
+    CHECK_NULL_VOID(pattern);
+    // pass to eventHub to perform navigation
+    auto eventHub = pattern->GetEventHub<NavigatorEventHub>();
+    CHECK_NULL_VOID(eventHub);
+    eventHub->NavigatePage();
+  };
 
-    clickListener_ = MakeRefPtr<ClickEvent>(std::move(clickCallback));
-    gesture->AddClickEvent(clickListener_);
+  clickListener_ = MakeRefPtr<ClickEvent>(std::move(clickCallback));
+  gesture->AddClickEvent(clickListener_);
 }
 
 } // namespace OHOS::Ace::NG

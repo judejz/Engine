@@ -22,21 +22,22 @@
 
 namespace OHOS::Ace::V2 {
 class ACE_EXPORT CounterComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(CounterComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(CounterComposedElement, InspectorComposedElement)
 
 public:
-    explicit CounterComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~CounterComposedElement() override = default;
+  explicit CounterComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~CounterComposedElement() override = default;
 
-    std::string GetWidth() const override;
-    std::string GetHeight() const override;
-    RefPtr<Element> GetRenderElement() const override
-    {
-        auto counterElement = GetContentElement<CounterElement>(CounterElement::TypeId());
-        CHECK_NULL_RETURN(counterElement, nullptr);
-        return GetInspectorComposedElementParent(counterElement);
-    }
+  std::string GetWidth() const override;
+  std::string GetHeight() const override;
+  RefPtr<Element> GetRenderElement() const override {
+    auto counterElement =
+        GetContentElement<CounterElement>(CounterElement::TypeId());
+    CHECK_NULL_RETURN(counterElement, nullptr);
+    return GetInspectorComposedElementParent(counterElement);
+  }
 };
-}
+} // namespace OHOS::Ace::V2
 
 #endif

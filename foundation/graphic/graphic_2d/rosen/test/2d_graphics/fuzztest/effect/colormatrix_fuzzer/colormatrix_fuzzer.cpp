@@ -18,8 +18,8 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "get_object.h"
 #include "effect/color_matrix.h"
+#include "get_object.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -27,83 +27,79 @@ namespace {
 constexpr size_t MATRIX_SIZE = 20;
 } // namespace
 namespace Drawing {
-bool ColorMatrixFuzzTest001(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool ColorMatrixFuzzTest001(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    ColorMatrix colorMatrix;
-    colorMatrix.SetIdentity();
-    scalar sr = GetObject<scalar>();
-    scalar sg = GetObject<scalar>();
-    scalar sb = GetObject<scalar>();
-    scalar sa = GetObject<scalar>();
-    colorMatrix.SetScale(sr, sg, sb, sa);
-    scalar sat = GetObject<scalar>();
-    colorMatrix.SetSaturation(sat);
-    return true;
+  ColorMatrix colorMatrix;
+  colorMatrix.SetIdentity();
+  scalar sr = GetObject<scalar>();
+  scalar sg = GetObject<scalar>();
+  scalar sb = GetObject<scalar>();
+  scalar sa = GetObject<scalar>();
+  colorMatrix.SetScale(sr, sg, sb, sa);
+  scalar sat = GetObject<scalar>();
+  colorMatrix.SetSaturation(sat);
+  return true;
 }
 
-bool ColorMatrixFuzzTest002(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool ColorMatrixFuzzTest002(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
-    ColorMatrix colorMatrix;
-    scalar src[MATRIX_SIZE];
-    for (size_t i = 0; i < MATRIX_SIZE; i++) {
-        src[i] = GetObject<scalar>();
-    }
-    colorMatrix.SetArray(src);
-    scalar dst[MATRIX_SIZE];
-    for (size_t i = 0; i < MATRIX_SIZE; i++) {
-        dst[i] = GetObject<scalar>();
-    }
-    colorMatrix.GetArray(dst);
-    return true;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
+  ColorMatrix colorMatrix;
+  scalar src[MATRIX_SIZE];
+  for (size_t i = 0; i < MATRIX_SIZE; i++) {
+    src[i] = GetObject<scalar>();
+  }
+  colorMatrix.SetArray(src);
+  scalar dst[MATRIX_SIZE];
+  for (size_t i = 0; i < MATRIX_SIZE; i++) {
+    dst[i] = GetObject<scalar>();
+  }
+  colorMatrix.GetArray(dst);
+  return true;
 }
 
-bool ColorMatrixFuzzTest003(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool ColorMatrixFuzzTest003(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    ColorMatrix colorMatrix;
-    ColorMatrix colorMatrixOne;
-    ColorMatrix colorMatrixTwo;
-    colorMatrix.SetConcat(colorMatrixOne, colorMatrixTwo);
-    colorMatrix.PreConcat(colorMatrixOne);
-    colorMatrix.PostConcat(colorMatrixOne);
+  ColorMatrix colorMatrix;
+  ColorMatrix colorMatrixOne;
+  ColorMatrix colorMatrixTwo;
+  colorMatrix.SetConcat(colorMatrixOne, colorMatrixTwo);
+  colorMatrix.PreConcat(colorMatrixOne);
+  colorMatrix.PostConcat(colorMatrixOne);
 
-    return true;
+  return true;
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::ColorMatrixFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::ColorMatrixFuzzTest002(data, size);
-    OHOS::Rosen::Drawing::ColorMatrixFuzzTest003(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::ColorMatrixFuzzTest001(data, size);
+  OHOS::Rosen::Drawing::ColorMatrixFuzzTest002(data, size);
+  OHOS::Rosen::Drawing::ColorMatrixFuzzTest003(data, size);
+  return 0;
 }

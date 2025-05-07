@@ -18,549 +18,438 @@
 
 #include <optional>
 
-#include "core/components/picker/picker_theme.h"
 #include "core/components/dialog/dialog_theme.h"
+#include "core/components/picker/picker_theme.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 #include "core/components_ng/pattern/picker/picker_type_define.h"
-#include "core/components_ng/pattern/text_picker/textpicker_row_accessibility_property.h"
 #include "core/components_ng/pattern/text_picker/textpicker_event_hub.h"
 #include "core/components_ng/pattern/text_picker/textpicker_layout_property.h"
 #include "core/components_ng/pattern/text_picker/textpicker_paint_method.h"
+#include "core/components_ng/pattern/text_picker/textpicker_row_accessibility_property.h"
 #include "core/components_ng/pattern/text_picker/toss_animation_controller.h"
 
 namespace OHOS::Ace::NG {
 class InspectorFilter;
 using EventCallback = std::function<void(bool)>;
-using ColumnChangeCallback = std::function<void(const RefPtr<FrameNode>&, bool, uint32_t, bool)>;
+using ColumnChangeCallback =
+    std::function<void(const RefPtr<FrameNode> &, bool, uint32_t, bool)>;
 
 namespace {
 const Dimension TEXT_FOCUS_PAINT_WIDTH = 2.0_vp;
 }
 class TextPickerPattern : public LinearLayoutPattern {
-    DECLARE_ACE_TYPE(TextPickerPattern, LinearLayoutPattern);
+  DECLARE_ACE_TYPE(TextPickerPattern, LinearLayoutPattern);
 
 public:
-    TextPickerPattern() : LinearLayoutPattern(false) {};
+  TextPickerPattern() : LinearLayoutPattern(false){};
 
-    ~TextPickerPattern() override = default;
+  ~TextPickerPattern() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return true;
-    }
+  bool IsAtomicNode() const override { return true; }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<TextPickerEventHub>();
-    }
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<TextPickerEventHub>();
+  }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<TextPickerLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<TextPickerLayoutProperty>();
+  }
 
-    RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
-    {
-        return MakeRefPtr<TextPickerRowAccessibilityProperty>();
-    }
+  RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override {
+    return MakeRefPtr<TextPickerRowAccessibilityProperty>();
+  }
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        auto textPickerPaintMethod = MakeRefPtr<TextPickerPaintMethod>(WeakClaim(this));
-        textPickerPaintMethod->SetDefaultPickerItemHeight(CalculateHeight());
-        textPickerPaintMethod->SetEnabled(enabled_);
-        return textPickerPaintMethod;
-    }
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    auto textPickerPaintMethod =
+        MakeRefPtr<TextPickerPaintMethod>(WeakClaim(this));
+    textPickerPaintMethod->SetDefaultPickerItemHeight(CalculateHeight());
+    textPickerPaintMethod->SetEnabled(enabled_);
+    return textPickerPaintMethod;
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<LinearLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<LinearLayoutAlgorithm>();
+  }
 
-    void SetEventCallback(EventCallback&& value);
+  void SetEventCallback(EventCallback &&value);
 
-    void FireChangeEvent(bool refresh);
+  void FireChangeEvent(bool refresh);
 
-    void OnColumnsBuilding();
+  void OnColumnsBuilding();
 
-    void FlushOptions();
+  void FlushOptions();
 
-    void SetDefaultPickerItemHeight();
+  void SetDefaultPickerItemHeight();
 
-    std::map<uint32_t, RefPtr<FrameNode>> GetColumnNodes();
+  std::map<uint32_t, RefPtr<FrameNode>> GetColumnNodes();
 
-    RefPtr<FrameNode> GetColumnNode();
+  RefPtr<FrameNode> GetColumnNode();
 
-    uint32_t GetShowOptionCount() const;
+  uint32_t GetShowOptionCount() const;
 
-    void SetSelected(uint32_t value)
-    {
-        selectedIndex_ = value;
-    }
+  void SetSelected(uint32_t value) { selectedIndex_ = value; }
 
-    uint32_t GetSelected() const
-    {
-        return selectedIndex_;
-    }
+  uint32_t GetSelected() const { return selectedIndex_; }
 
-    void SetRange(const std::vector<NG::RangeContent>& value)
-    {
-        if (value.empty()) {
-            return;
-        }
-        range_.clear();
-        for (size_t i = 0; i < value.size(); i++) {
-            RangeContent content;
-            content.icon_ = value[i].icon_;
-            content.text_ = value[i].text_;
-            range_.emplace_back(content);
-        }
+  void SetRange(const std::vector<NG::RangeContent> &value) {
+    if (value.empty()) {
+      return;
     }
-
-    std::vector<NG::RangeContent> GetRange() const
-    {
-        return range_;
+    range_.clear();
+    for (size_t i = 0; i < value.size(); i++) {
+      RangeContent content;
+      content.icon_ = value[i].icon_;
+      content.text_ = value[i].text_;
+      range_.emplace_back(content);
     }
+  }
 
-    std::vector<NG::TextCascadePickerOptions> GetMultiOptions() const
-    {
-        return cascadeOriginptions_;
-    }
+  std::vector<NG::RangeContent> GetRange() const { return range_; }
 
-    void SetColumnsKind(uint32_t columnKind)
-    {
-        columnsKind_ = columnKind;
-    }
+  std::vector<NG::TextCascadePickerOptions> GetMultiOptions() const {
+    return cascadeOriginptions_;
+  }
 
-    void ClearOption()
-    {
-        options_.clear();
-    }
+  void SetColumnsKind(uint32_t columnKind) { columnsKind_ = columnKind; }
 
-    void AppendOption(const NG::RangeContent& value)
-    {
-        options_.emplace_back(value);
-    }
+  void ClearOption() { options_.clear(); }
 
-    uint32_t GetOptionCount() const
-    {
-        return options_.size();
-    }
+  void AppendOption(const NG::RangeContent &value) {
+    options_.emplace_back(value);
+  }
 
-    std::string GetSelectedObject(bool isColumnChange, int32_t status = 0) const;
-
-    std::string GetOption(uint32_t index) const
-    {
-        if (index >= GetOptionCount()) {
-            return "";
-        }
-        return options_[index].text_;
-    }
+  uint32_t GetOptionCount() const { return options_.size(); }
 
-    void SetBackgroundColor(const Color& color)
-    {
-        if (backgroundColor_ == color) {
-            return;
-        }
-        auto host = GetHost();
-        CHECK_NULL_VOID(host);
-        backgroundColor_ = color;
-        host->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
-    }
+  std::string GetSelectedObject(bool isColumnChange, int32_t status = 0) const;
 
-    Color GetBackgroundColor()
-    {
-        return backgroundColor_;
+  std::string GetOption(uint32_t index) const {
+    if (index >= GetOptionCount()) {
+      return "";
     }
+    return options_[index].text_;
+  }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        auto pipeline = PipelineBase::GetCurrentContext();
-        CHECK_NULL_RETURN(pipeline, FocusPattern());
-        auto pickerTheme = pipeline->GetTheme<PickerTheme>();
-        CHECK_NULL_RETURN(pickerTheme, FocusPattern());
-        auto focusColor = pickerTheme->GetFocusColor();
-
-        FocusPaintParam focusPaintParams;
-        focusPaintParams.SetPaintColor(focusColor);
-        focusPaintParams.SetPaintWidth(TEXT_FOCUS_PAINT_WIDTH);
-
-        return { FocusType::NODE, true, FocusStyleType::CUSTOM_REGION, focusPaintParams };
+  void SetBackgroundColor(const Color &color) {
+    if (backgroundColor_ == color) {
+      return;
     }
+    auto host = GetHost();
+    CHECK_NULL_VOID(host);
+    backgroundColor_ = color;
+    host->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
-
-    void SetCascadeOptions(const std::vector<NG::TextCascadePickerOptions>& options,
-        const std::vector<NG::TextCascadePickerOptions>& cascadeOptions)
-    {
-        cascadeOptions_.clear();
-        cascadeOriginptions_.clear();
-        for (auto& option : cascadeOptions) {
-            cascadeOptions_.emplace_back(std::move(option));
-        }
-        for (auto& option : options) {
-            cascadeOriginptions_.emplace_back(std::move(option));
-        }
-    }
+  Color GetBackgroundColor() { return backgroundColor_; }
 
-    uint32_t GetCascadeOptionCount() const
-    {
-        return cascadeOptions_.size();
-    }
+  FocusPattern GetFocusPattern() const override {
+    auto pipeline = PipelineBase::GetCurrentContext();
+    CHECK_NULL_RETURN(pipeline, FocusPattern());
+    auto pickerTheme = pipeline->GetTheme<PickerTheme>();
+    CHECK_NULL_RETURN(pickerTheme, FocusPattern());
+    auto focusColor = pickerTheme->GetFocusColor();
 
-    uint32_t GetOptionCount(const RefPtr<FrameNode>& frmeNode)
-    {
-        uint32_t count = 0;
-        auto it = optionsWithNode_.find(frmeNode);
-        if (it != optionsWithNode_.end()) {
-            count = it->second.size();
-        }
-        return count;
-    }
+    FocusPaintParam focusPaintParams;
+    focusPaintParams.SetPaintColor(focusColor);
+    focusPaintParams.SetPaintWidth(TEXT_FOCUS_PAINT_WIDTH);
 
-    void SetIsCascade(bool isCascade)
-    {
-        isCascade_ = isCascade;
-    }
+    return {FocusType::NODE, true, FocusStyleType::CUSTOM_REGION,
+            focusPaintParams};
+  }
 
-    bool GetIsCascade() const
-    {
-        return isCascade_;
-    }
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
 
-    void SetConfirmNode(WeakPtr<FrameNode> buttonConfirmNode)
-    {
-        weakButtonConfirm_ = buttonConfirmNode;
+  void SetCascadeOptions(
+      const std::vector<NG::TextCascadePickerOptions> &options,
+      const std::vector<NG::TextCascadePickerOptions> &cascadeOptions) {
+    cascadeOptions_.clear();
+    cascadeOriginptions_.clear();
+    for (auto &option : cascadeOptions) {
+      cascadeOptions_.emplace_back(std::move(option));
     }
-
-    void SetCancelNode(WeakPtr<FrameNode> buttonCancelNode)
-    {
-        weakButtonCancel_ = buttonCancelNode;
+    for (auto &option : options) {
+      cascadeOriginptions_.emplace_back(std::move(option));
     }
+  }
 
-    void SetForwardNode(WeakPtr<FrameNode> buttonForwardNode)
-    {
-        weakButtonForward_ = buttonForwardNode;
-    }
+  uint32_t GetCascadeOptionCount() const { return cascadeOptions_.size(); }
 
-    void SetBackwardNode(WeakPtr<FrameNode> buttonBackwardNode)
-    {
-        weakButtonBackward_ = buttonBackwardNode;
+  uint32_t GetOptionCount(const RefPtr<FrameNode> &frmeNode) {
+    uint32_t count = 0;
+    auto it = optionsWithNode_.find(frmeNode);
+    if (it != optionsWithNode_.end()) {
+      count = it->second.size();
     }
+    return count;
+  }
 
-    void OnLanguageConfigurationUpdate() override;
-    void OnFontConfigurationUpdate() override;
-
-    void SetValues(const std::vector<std::string>& values)
-    {
-        values_.clear();
-        for (auto& value : values) {
-            values_.emplace_back(value);
-        }
-    }
+  void SetIsCascade(bool isCascade) { isCascade_ = isCascade; }
 
-    const std::vector<std::string>& GetValues()
-    {
-        return values_;
-    }
- 
-    const std::vector<uint32_t>& GetSelecteds()
-    {
-        return selecteds_;
-    }
+  bool GetIsCascade() const { return isCascade_; }
 
-    void SetHasSelectAttr(bool value)
-    {
-        isHasSelectAttr_ = value;
-    }
+  void SetConfirmNode(WeakPtr<FrameNode> buttonConfirmNode) {
+    weakButtonConfirm_ = buttonConfirmNode;
+  }
 
-    void SetResizePickerItemHeight(double resizePickerItemHeight)
-    {
-        resizePickerItemHeight_ = resizePickerItemHeight;
-    }
+  void SetCancelNode(WeakPtr<FrameNode> buttonCancelNode) {
+    weakButtonCancel_ = buttonCancelNode;
+  }
 
-    double GetResizePickerItemHeight() const
-    {
-        return resizePickerItemHeight_;
-    }
+  void SetForwardNode(WeakPtr<FrameNode> buttonForwardNode) {
+    weakButtonForward_ = buttonForwardNode;
+  }
 
-    void SetResizeFlag(bool resizeFlag)
-    {
-        resizeFlag_ = resizeFlag;
-    }
+  void SetBackwardNode(WeakPtr<FrameNode> buttonBackwardNode) {
+    weakButtonBackward_ = buttonBackwardNode;
+  }
 
-    bool GetResizeFlag() const
-    {
-        return resizeFlag_;
-    }
+  void OnLanguageConfigurationUpdate() override;
+  void OnFontConfigurationUpdate() override;
 
-    void SetIsShowInDialog(bool isShowInDialog)
-    {
-        isShowInDialog_ = isShowInDialog;
+  void SetValues(const std::vector<std::string> &values) {
+    values_.clear();
+    for (auto &value : values) {
+      values_.emplace_back(value);
     }
+  }
 
-    bool GetIsShowInDialog() const
-    {
-        return isShowInDialog_;
-    }
+  const std::vector<std::string> &GetValues() { return values_; }
 
-    double GetDefaultPickerItemHeight() const
-    {
-        return defaultPickerItemHeight_;
-    }
+  const std::vector<uint32_t> &GetSelecteds() { return selecteds_; }
 
-    void SetSelecteds(const std::vector<uint32_t>& values);
+  void SetHasSelectAttr(bool value) { isHasSelectAttr_ = value; }
 
-    void HandleColumnChange(const RefPtr<FrameNode>& tag, bool isAdd, uint32_t index, bool needNotify);
+  void SetResizePickerItemHeight(double resizePickerItemHeight) {
+    resizePickerItemHeight_ = resizePickerItemHeight;
+  }
 
-    void SetChangeCallback(ColumnChangeCallback&& value);
+  double GetResizePickerItemHeight() const { return resizePickerItemHeight_; }
 
-    void ProcessCascadeOptions(const std::vector<NG::TextCascadePickerOptions>& options,
-        std::vector<NG::TextCascadePickerOptions>& reOptions, uint32_t index);
+  void SetResizeFlag(bool resizeFlag) { resizeFlag_ = resizeFlag; }
 
-    size_t ProcessCascadeOptionDepth(const NG::TextCascadePickerOptions& option);
+  bool GetResizeFlag() const { return resizeFlag_; }
 
-    void OnColorConfigurationUpdate() override;
+  void SetIsShowInDialog(bool isShowInDialog) {
+    isShowInDialog_ = isShowInDialog;
+  }
 
-    void OnDirectionConfigurationUpdate() override;
+  bool GetIsShowInDialog() const { return isShowInDialog_; }
 
-    void SetContentRowNode(RefPtr<FrameNode>& contentRowNode)
-    {
-        contentRowNode_ = contentRowNode;
-    }
+  double GetDefaultPickerItemHeight() const { return defaultPickerItemHeight_; }
 
-    void SetPickerTag(bool isPicker)
-    {
-        isPicker_ = isPicker;
-    }
+  void SetSelecteds(const std::vector<uint32_t> &values);
 
-    void CheckAndUpdateColumnSize(SizeF& size);
+  void HandleColumnChange(const RefPtr<FrameNode> &tag, bool isAdd,
+                          uint32_t index, bool needNotify);
 
-    void SetDivider(const ItemDivider& divider)
-    {
-        divider_ = divider;
-    }
+  void SetChangeCallback(ColumnChangeCallback &&value);
 
-    ItemDivider GetDivider()
-    {
-        return divider_;
-    }
+  void ProcessCascadeOptions(
+      const std::vector<NG::TextCascadePickerOptions> &options,
+      std::vector<NG::TextCascadePickerOptions> &reOptions, uint32_t index);
 
-    void SetCustomDividerFlag(bool customDividerFlag)
-    {
-        customDividerFlag_ = customDividerFlag;
-    }
+  size_t ProcessCascadeOptionDepth(const NG::TextCascadePickerOptions &option);
 
-    bool GetCustomDividerFlag()
-    {
-        return customDividerFlag_;
-    }
+  void OnColorConfigurationUpdate() override;
 
-    void SetGradientHeight(const Dimension& value)
-    {
-        value_ = value;
-    }
+  void OnDirectionConfigurationUpdate() override;
 
-    Dimension GetGradientHeight()
-    {
-        return value_;
-    }
+  void SetContentRowNode(RefPtr<FrameNode> &contentRowNode) {
+    contentRowNode_ = contentRowNode;
+  }
 
-    void SetCanLoop(bool isLoop);
+  void SetPickerTag(bool isPicker) { isPicker_ = isPicker; }
 
-    bool GetCanLoop()
-    {
-        return canloop_;
-    }
+  void CheckAndUpdateColumnSize(SizeF &size);
 
-    void SetRangeType(int32_t rangeType)
-    {
-        rangeType_ = rangeType;
-    }
+  void SetDivider(const ItemDivider &divider) { divider_ = divider; }
 
-    int32_t GetRangeType()
-    {
-        return rangeType_;
-    }
+  ItemDivider GetDivider() { return divider_; }
 
-    void HasUserDefinedDisappearFontFamily(bool isUserDefined)
-    {
-        hasUserDefinedDisappearFontFamily_ = isUserDefined;
-    }
- 
-    bool GetHasUserDefinedDisappearFontFamily()
-    {
-        return hasUserDefinedDisappearFontFamily_;
-    }
- 
-    void HasUserDefinedNormalFontFamily(bool isUserDefined)
-    {
-        hasUserDefinedNormalFontFamily_ = isUserDefined;
-    }
- 
-    bool GetHasUserDefinedNormalFontFamily()
-    {
-        return hasUserDefinedNormalFontFamily_;
-    }
- 
-    void HasUserDefinedSelectedFontFamily(bool isUserDefined)
-    {
-        hasUserDefinedSelectedFontFamily_ = isUserDefined;
-    }
- 
-    bool GetHasUserDefinedSelectedFontFamily()
-    {
-        return hasUserDefinedSelectedFontFamily_;
-    }
+  void SetCustomDividerFlag(bool customDividerFlag) {
+    customDividerFlag_ = customDividerFlag;
+  }
 
-    void updateFontConfigurationEvent(const std::function<void()>& closeDialogEvent)
-    {
-        closeDialogEvent_ = closeDialogEvent;
-    }
+  bool GetCustomDividerFlag() { return customDividerFlag_; }
 
-    const PickerTextProperties& GetTextProperties() const
-    {
-        return textProperties_;
-    }
+  void SetGradientHeight(const Dimension &value) { value_ = value; }
 
-    void SetTextProperties(const PickerTextProperties& properties)
-    {
-        textProperties_ = properties;
-        if (properties.disappearTextStyle_.fontSize.has_value() && properties.disappearTextStyle_.fontSize->IsValid()) {
-            isUserSetGradientFont_ = true;
-            gradientHeight_ = properties.disappearTextStyle_.fontSize.value();
-        }
-
-        if (properties.normalTextStyle_.fontSize.has_value() && properties.normalTextStyle_.fontSize->IsValid()) {
-            isUserSetGradientFont_ = true;
-            gradientHeight_ = std::max(properties.normalTextStyle_.fontSize.value(), gradientHeight_);
-        }
-
-        if (properties.selectedTextStyle_.fontSize.has_value() && properties.selectedTextStyle_.fontSize->IsValid()) {
-            isUserSetDividerSpacingFont_ = true;
-            dividerSpacing_ = properties.selectedTextStyle_.fontSize.value();
-        }
-    }
+  Dimension GetGradientHeight() { return value_; }
 
-    bool GetIsUserSetDividerSpacingFont()
-    {
-        return isUserSetDividerSpacingFont_;
-    }
+  void SetCanLoop(bool isLoop);
 
-    bool GetIsUserSetGradientFont()
-    {
-        return isUserSetGradientFont_;
-    }
+  bool GetCanLoop() { return canloop_; }
 
-    Dimension GetDividerSpacing()
-    {
-        return dividerSpacing_;
-    }
+  void SetRangeType(int32_t rangeType) { rangeType_ = rangeType; }
+
+  int32_t GetRangeType() { return rangeType_; }
+
+  void HasUserDefinedDisappearFontFamily(bool isUserDefined) {
+    hasUserDefinedDisappearFontFamily_ = isUserDefined;
+  }
+
+  bool GetHasUserDefinedDisappearFontFamily() {
+    return hasUserDefinedDisappearFontFamily_;
+  }
+
+  void HasUserDefinedNormalFontFamily(bool isUserDefined) {
+    hasUserDefinedNormalFontFamily_ = isUserDefined;
+  }
+
+  bool GetHasUserDefinedNormalFontFamily() {
+    return hasUserDefinedNormalFontFamily_;
+  }
+
+  void HasUserDefinedSelectedFontFamily(bool isUserDefined) {
+    hasUserDefinedSelectedFontFamily_ = isUserDefined;
+  }
 
-    Dimension GetTextGradientHeight()
-    {
-        return gradientHeight_;
+  bool GetHasUserDefinedSelectedFontFamily() {
+    return hasUserDefinedSelectedFontFamily_;
+  }
+
+  void
+  updateFontConfigurationEvent(const std::function<void()> &closeDialogEvent) {
+    closeDialogEvent_ = closeDialogEvent;
+  }
+
+  const PickerTextProperties &GetTextProperties() const {
+    return textProperties_;
+  }
+
+  void SetTextProperties(const PickerTextProperties &properties) {
+    textProperties_ = properties;
+    if (properties.disappearTextStyle_.fontSize.has_value() &&
+        properties.disappearTextStyle_.fontSize->IsValid()) {
+      isUserSetGradientFont_ = true;
+      gradientHeight_ = properties.disappearTextStyle_.fontSize.value();
     }
 
-    void SetPaintDividerSpacing(float& value)
-    {
-        paintDividerSpacing_ = value;
+    if (properties.normalTextStyle_.fontSize.has_value() &&
+        properties.normalTextStyle_.fontSize->IsValid()) {
+      isUserSetGradientFont_ = true;
+      gradientHeight_ = std::max(properties.normalTextStyle_.fontSize.value(),
+                                 gradientHeight_);
     }
 
-    float GetPaintDividerSpacing()
-    {
-        return paintDividerSpacing_;
+    if (properties.selectedTextStyle_.fontSize.has_value() &&
+        properties.selectedTextStyle_.fontSize->IsValid()) {
+      isUserSetDividerSpacingFont_ = true;
+      dividerSpacing_ = properties.selectedTextStyle_.fontSize.value();
     }
+  }
+
+  bool GetIsUserSetDividerSpacingFont() { return isUserSetDividerSpacingFont_; }
+
+  bool GetIsUserSetGradientFont() { return isUserSetGradientFont_; }
+
+  Dimension GetDividerSpacing() { return dividerSpacing_; }
+
+  Dimension GetTextGradientHeight() { return gradientHeight_; }
+
+  void SetPaintDividerSpacing(float &value) { paintDividerSpacing_ = value; }
+
+  float GetPaintDividerSpacing() { return paintDividerSpacing_; }
 
 private:
-    void OnModifyDone() override;
-    void SetLayoutDirection(TextDirection textDirection);
-    void OnAttachToFrameNode() override;
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
+  void OnModifyDone() override;
+  void SetLayoutDirection(TextDirection textDirection);
+  void OnAttachToFrameNode() override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
 
-    void InitOnKeyEvent(const RefPtr<FocusHub>& focusHub);
-    bool OnKeyEvent(const KeyEvent& event);
-    bool HandleDirectionKey(KeyCode code);
-    double CalculateHeight();
+  void InitOnKeyEvent(const RefPtr<FocusHub> &focusHub);
+  bool OnKeyEvent(const KeyEvent &event);
+  bool HandleDirectionKey(KeyCode code);
+  double CalculateHeight();
 
-    void InitDisabled();
-    void GetInnerFocusPaintRect(RoundRect& paintRect);
-    void PaintFocusState();
-    void SetButtonIdeaSize();
-    std::string GetRangeStr() const;
-    std::string GetOptionsMultiStr() const;
-    std::string GetOptionsMultiStrInternal() const;
-    std::string GetOptionsCascadeStr(
-        const std::vector<NG::TextCascadePickerOptions>& options) const;
-    bool ChangeCurrentOptionValue(NG::TextCascadePickerOptions& option,
-        uint32_t value, uint32_t curColumn, uint32_t replaceColumn);
-    void OnColumnsBuildingUnCascade();
-    void OnColumnsBuildingCascade();
-    std::string GetSelectedObjectMulti(const std::vector<std::string>& values,
-        const std::vector<uint32_t>& indexs, int32_t status) const;
-    void SupplementOption(const std::vector<NG::TextCascadePickerOptions>& reOptions,
-        std::vector<NG::RangeContent>& rangeContents, uint32_t patterIndex);
-    void ProcessCascadeOptionsValues(const std::vector<std::string>& rangeResultValue, uint32_t index);
-    void SetFocusCornerRadius(RoundRect& paintRect);
-    void UpdateConfirmButtonMargin(
-        const RefPtr<FrameNode>& buttonConfirmNode, const RefPtr<DialogTheme>& dialogTheme);
-    void UpdateCancelButtonMargin(
-        const RefPtr<FrameNode>& buttonCancelNode, const RefPtr<DialogTheme>& dialogTheme);
-    void CheckFocusID(int32_t childSize);
-    bool ParseDirectionKey(RefPtr<TextPickerColumnPattern>& textPickerColumnPattern, KeyCode& code, int32_t childSize);
-    RectF CalculatePaintRect(int32_t currentFocusIndex,
-        float centerX, float centerY, float piantRectWidth, float piantRectHeight, float columnWidth);
+  void InitDisabled();
+  void GetInnerFocusPaintRect(RoundRect &paintRect);
+  void PaintFocusState();
+  void SetButtonIdeaSize();
+  std::string GetRangeStr() const;
+  std::string GetOptionsMultiStr() const;
+  std::string GetOptionsMultiStrInternal() const;
+  std::string GetOptionsCascadeStr(
+      const std::vector<NG::TextCascadePickerOptions> &options) const;
+  bool ChangeCurrentOptionValue(NG::TextCascadePickerOptions &option,
+                                uint32_t value, uint32_t curColumn,
+                                uint32_t replaceColumn);
+  void OnColumnsBuildingUnCascade();
+  void OnColumnsBuildingCascade();
+  std::string GetSelectedObjectMulti(const std::vector<std::string> &values,
+                                     const std::vector<uint32_t> &indexs,
+                                     int32_t status) const;
+  void
+  SupplementOption(const std::vector<NG::TextCascadePickerOptions> &reOptions,
+                   std::vector<NG::RangeContent> &rangeContents,
+                   uint32_t patterIndex);
+  void
+  ProcessCascadeOptionsValues(const std::vector<std::string> &rangeResultValue,
+                              uint32_t index);
+  void SetFocusCornerRadius(RoundRect &paintRect);
+  void UpdateConfirmButtonMargin(const RefPtr<FrameNode> &buttonConfirmNode,
+                                 const RefPtr<DialogTheme> &dialogTheme);
+  void UpdateCancelButtonMargin(const RefPtr<FrameNode> &buttonCancelNode,
+                                const RefPtr<DialogTheme> &dialogTheme);
+  void CheckFocusID(int32_t childSize);
+  bool
+  ParseDirectionKey(RefPtr<TextPickerColumnPattern> &textPickerColumnPattern,
+                    KeyCode &code, int32_t childSize);
+  RectF CalculatePaintRect(int32_t currentFocusIndex, float centerX,
+                           float centerY, float piantRectWidth,
+                           float piantRectHeight, float columnWidth);
 
-    bool enabled_ = true;
-    int32_t focusKeyID_ = 0;
-    double defaultPickerItemHeight_ = 0.0;
-    double resizePickerItemHeight_ = 0.0;
-    uint32_t selectedIndex_ = 0;
-    std::vector<NG::RangeContent> range_;
-    std::vector<NG::RangeContent> options_;
-    uint32_t columnsKind_ = 0;
-    std::vector<NG::TextCascadePickerOptions> cascadeOptions_;
-    std::map<WeakPtr<FrameNode>, std::vector<NG::RangeContent>> optionsWithNode_;
-    std::vector<NG::TextCascadePickerOptions> cascadeOriginptions_;
-    bool isCascade_ = false;
-    bool isHasSelectAttr_ = false;
-    WeakPtr<FrameNode> weakButtonConfirm_;
-    WeakPtr<FrameNode> weakButtonCancel_;
-    WeakPtr<FrameNode> weakButtonForward_;
-    WeakPtr<FrameNode> weakButtonBackward_;
-    std::vector<std::string> values_;
-    std::vector<uint32_t> selecteds_;
-    Color backgroundColor_ = Color::WHITE;
-    bool resizeFlag_ = false;
-    bool isShowInDialog_ = false;
-    bool canloop_ = true;
+  bool enabled_ = true;
+  int32_t focusKeyID_ = 0;
+  double defaultPickerItemHeight_ = 0.0;
+  double resizePickerItemHeight_ = 0.0;
+  uint32_t selectedIndex_ = 0;
+  std::vector<NG::RangeContent> range_;
+  std::vector<NG::RangeContent> options_;
+  uint32_t columnsKind_ = 0;
+  std::vector<NG::TextCascadePickerOptions> cascadeOptions_;
+  std::map<WeakPtr<FrameNode>, std::vector<NG::RangeContent>> optionsWithNode_;
+  std::vector<NG::TextCascadePickerOptions> cascadeOriginptions_;
+  bool isCascade_ = false;
+  bool isHasSelectAttr_ = false;
+  WeakPtr<FrameNode> weakButtonConfirm_;
+  WeakPtr<FrameNode> weakButtonCancel_;
+  WeakPtr<FrameNode> weakButtonForward_;
+  WeakPtr<FrameNode> weakButtonBackward_;
+  std::vector<std::string> values_;
+  std::vector<uint32_t> selecteds_;
+  Color backgroundColor_ = Color::WHITE;
+  bool resizeFlag_ = false;
+  bool isShowInDialog_ = false;
+  bool canloop_ = true;
 
-    // inner focus switch
-    bool operationOn_ = false;
+  // inner focus switch
+  bool operationOn_ = false;
 
-    bool hasUserDefinedDisappearFontFamily_ = false;
-    bool hasUserDefinedNormalFontFamily_ = false;
-    bool hasUserDefinedSelectedFontFamily_ = false;
+  bool hasUserDefinedDisappearFontFamily_ = false;
+  bool hasUserDefinedNormalFontFamily_ = false;
+  bool hasUserDefinedSelectedFontFamily_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(TextPickerPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(TextPickerPattern);
 
-    WeakPtr<NG::FrameNode> contentRowNode_;
-    bool isPicker_ = true;
-    bool isFiredSelectsChange_ = false;
-    std::optional<std::string> firedSelectsStr_;
+  WeakPtr<NG::FrameNode> contentRowNode_;
+  bool isPicker_ = true;
+  bool isFiredSelectsChange_ = false;
+  std::optional<std::string> firedSelectsStr_;
 
-    ItemDivider divider_;
-    bool customDividerFlag_ = false;
-    Dimension value_;
-    int32_t rangeType_ = 0;
-    std::function<void()> closeDialogEvent_;
-    bool isUserSetDividerSpacingFont_ = false;
-    bool isUserSetGradientFont_ = false;
-    Dimension gradientHeight_;
-    Dimension dividerSpacing_;
-    float paintDividerSpacing_ = 1.0f;
-    bool isNeedUpdateSelectedIndex_ = true;
-    PickerTextProperties textProperties_;
+  ItemDivider divider_;
+  bool customDividerFlag_ = false;
+  Dimension value_;
+  int32_t rangeType_ = 0;
+  std::function<void()> closeDialogEvent_;
+  bool isUserSetDividerSpacingFont_ = false;
+  bool isUserSetGradientFont_ = false;
+  Dimension gradientHeight_;
+  Dimension dividerSpacing_;
+  float paintDividerSpacing_ = 1.0f;
+  bool isNeedUpdateSelectedIndex_ = true;
+  PickerTextProperties textProperties_;
 };
 } // namespace OHOS::Ace::NG
 

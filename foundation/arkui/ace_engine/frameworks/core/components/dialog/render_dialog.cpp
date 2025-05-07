@@ -17,21 +17,19 @@
 
 namespace OHOS::Ace {
 
-void RenderDialog::Update(const RefPtr<Component>& component)
-{
-    auto dialog = AceType::DynamicCast<DialogComponent>(component);
-    properties_ = dialog->GetDialogProperties();
-    MarkNeedLayout();
+void RenderDialog::Update(const RefPtr<Component> &component) {
+  auto dialog = AceType::DynamicCast<DialogComponent>(component);
+  properties_ = dialog->GetDialogProperties();
+  MarkNeedLayout();
 }
 
-void RenderDialog::PerformLayout()
-{
-    if (!GetChildren().empty()) {
-        const auto& child = GetChildren().front();
-        child->Layout(GetLayoutParam());
-        auto childSize = child->GetLayoutSize();
-        SetLayoutSize(childSize);
-    }
+void RenderDialog::PerformLayout() {
+  if (!GetChildren().empty()) {
+    const auto &child = GetChildren().front();
+    child->Layout(GetLayoutParam());
+    auto childSize = child->GetLayoutSize();
+    SetLayoutSize(childSize);
+  }
 }
 
 } // namespace OHOS::Ace

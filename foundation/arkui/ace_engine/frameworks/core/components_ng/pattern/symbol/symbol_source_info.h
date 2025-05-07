@@ -29,21 +29,18 @@
 namespace OHOS::Ace::NG {
 class SymbolSourceInfo {
 public:
-    explicit SymbolSourceInfo(std::uint32_t unicode);
+  explicit SymbolSourceInfo(std::uint32_t unicode);
 
-    SymbolSourceInfo() = default;
-    ~SymbolSourceInfo() = default;
+  SymbolSourceInfo() = default;
+  ~SymbolSourceInfo() = default;
 
-    std::uint32_t GetUnicode() const
-    {
-        return unicode;
-    }
+  std::uint32_t GetUnicode() const { return unicode; }
 
-    bool operator==(const SymbolSourceInfo& info) const;
-    bool operator!=(const SymbolSourceInfo& info) const;
+  bool operator==(const SymbolSourceInfo &info) const;
+  bool operator!=(const SymbolSourceInfo &info) const;
 
 private:
-    std::uint32_t unicode;
+  std::uint32_t unicode;
 };
 
 } // namespace OHOS::Ace::NG

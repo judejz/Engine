@@ -16,11 +16,11 @@
 #include "core/components_ng/pattern/text_field/text_content_type.h"
 
 namespace OHOS::Ace::NG {
-TextContentType CastToTextContentType(int32_t value)
-{
-    if (value < static_cast<int32_t>(TextContentType::BEGIN) || value > static_cast<int32_t>(TextContentType::END)) {
-        return TextContentType::BEGIN;
-    }
-    return static_cast<TextContentType>(value);
+TextContentType CastToTextContentType(int32_t value) {
+  if (value < static_cast<int32_t>(TextContentType::BEGIN) ||
+      value > static_cast<int32_t>(TextContentType::END)) {
+    return TextContentType::BEGIN;
+  }
+  return static_cast<TextContentType>(value);
 }
-}  // namespace OHOS::Ace::NG
+} // namespace OHOS::Ace::NG

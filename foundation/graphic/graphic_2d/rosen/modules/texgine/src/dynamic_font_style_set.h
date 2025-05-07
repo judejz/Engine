@@ -25,35 +25,37 @@ namespace Rosen {
 namespace TextEngine {
 class DynamicFontStyleSet {
 public:
-    explicit DynamicFontStyleSet(std::unique_ptr<Typeface> typeface);
+  explicit DynamicFontStyleSet(std::unique_ptr<Typeface> typeface);
 
-    /*
-     * @brief Return the count of typeface
-     */
-    int Count() const;
+  /*
+   * @brief Return the count of typeface
+   */
+  int Count() const;
 
-    /*
-     * @brief Get the font style of typeface
-     * @param index The index of the typeface in font config
-     * @param style The out param of typeface style
-     * @param name The name of typeface
-     */
-    void GetStyle(int index, std::shared_ptr<TexgineFontStyle> style, std::shared_ptr<TexgineString> name) const;
+  /*
+   * @brief Get the font style of typeface
+   * @param index The index of the typeface in font config
+   * @param style The out param of typeface style
+   * @param name The name of typeface
+   */
+  void GetStyle(int index, std::shared_ptr<TexgineFontStyle> style,
+                std::shared_ptr<TexgineString> name) const;
 
-    /*
-     * @brief create typeface by index
-     */
-    std::shared_ptr<TexgineTypeface> CreateTypeface(int index);
+  /*
+   * @brief create typeface by index
+   */
+  std::shared_ptr<TexgineTypeface> CreateTypeface(int index);
 
-    /*
-     * @brief  Matching typeface by font style
-     * @param  pattern The font style of typeface
-     * @Return The typeface that font style is pattern
-     */
-    std::shared_ptr<TexgineTypeface> MatchStyle(std::shared_ptr<TexgineFontStyle> pattern);
+  /*
+   * @brief  Matching typeface by font style
+   * @param  pattern The font style of typeface
+   * @Return The typeface that font style is pattern
+   */
+  std::shared_ptr<TexgineTypeface>
+  MatchStyle(std::shared_ptr<TexgineFontStyle> pattern);
 
 private:
-    std::unique_ptr<Typeface> typeface_ = nullptr;
+  std::unique_ptr<Typeface> typeface_ = nullptr;
 };
 } // namespace TextEngine
 } // namespace Rosen

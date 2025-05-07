@@ -21,25 +21,26 @@
 
 namespace OHOS::Ace::NG {
 class CheckBoxGroupAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(CheckBoxGroupAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(CheckBoxGroupAccessibilityProperty, AccessibilityProperty);
 
 public:
-    CheckBoxGroupAccessibilityProperty() = default;
+  CheckBoxGroupAccessibilityProperty() = default;
 
-    ~CheckBoxGroupAccessibilityProperty() override = default;
+  ~CheckBoxGroupAccessibilityProperty() override = default;
 
-    bool IsCheckable() const override;
-    
-    bool IsChecked() const override;
+  bool IsCheckable() const override;
 
-    std::string GetText() const override;
+  bool IsChecked() const override;
 
-    int32_t GetCollectionItemCounts() const override;
+  std::string GetText() const override;
 
-    void GetExtraElementInfo(Accessibility::ExtraElementInfo& extraElementInfo) override;
+  int32_t GetCollectionItemCounts() const override;
+
+  void GetExtraElementInfo(
+      Accessibility::ExtraElementInfo &extraElementInfo) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(CheckBoxGroupAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(CheckBoxGroupAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

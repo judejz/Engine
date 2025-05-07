@@ -24,16 +24,19 @@
 
 namespace OHOS {
 namespace Rosen {
-class RSWindowAnimationFinishedCallbackProxy : public IRemoteProxy<RSIWindowAnimationFinishedCallback> {
+class RSWindowAnimationFinishedCallbackProxy
+    : public IRemoteProxy<RSIWindowAnimationFinishedCallback> {
 public:
-    explicit RSWindowAnimationFinishedCallbackProxy(const sptr<IRemoteObject>& impl);
-    virtual ~RSWindowAnimationFinishedCallbackProxy() =default;
+  explicit RSWindowAnimationFinishedCallbackProxy(
+      const sptr<IRemoteObject> &impl);
+  virtual ~RSWindowAnimationFinishedCallbackProxy() = default;
 
-    void OnAnimationFinished() override;
+  void OnAnimationFinished() override;
 
 private:
-    bool WriteInterfaceToken(MessageParcel& data);
-    static inline BrokerDelegator<RSWindowAnimationFinishedCallbackProxy> delegator_;
+  bool WriteInterfaceToken(MessageParcel &data);
+  static inline BrokerDelegator<RSWindowAnimationFinishedCallbackProxy>
+      delegator_;
 };
 } // namespace Rosen
 } // namespace OHOS

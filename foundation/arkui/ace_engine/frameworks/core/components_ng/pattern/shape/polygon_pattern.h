@@ -26,29 +26,28 @@
 
 namespace OHOS::Ace::NG {
 class PolygonPattern : public ShapePattern {
-    DECLARE_ACE_TYPE(PolygonPattern, ShapePattern);
+  DECLARE_ACE_TYPE(PolygonPattern, ShapePattern);
 
 public:
-    PolygonPattern() = default;
-    explicit PolygonPattern(bool isPolygon) : isPolygon_(isPolygon) {}
-    ~PolygonPattern() override = default;
+  PolygonPattern() = default;
+  explicit PolygonPattern(bool isPolygon) : isPolygon_(isPolygon) {}
+  ~PolygonPattern() override = default;
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        if (!shapeOverlayModifier_) {
-            shapeOverlayModifier_ = MakeRefPtr<ShapeOverlayModifier>();
-        }
-        return MakeRefPtr<PolygonPaintMethod>(isPolygon_, GetAncestorPaintProperty(), shapeOverlayModifier_);
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    if (!shapeOverlayModifier_) {
+      shapeOverlayModifier_ = MakeRefPtr<ShapeOverlayModifier>();
     }
+    return MakeRefPtr<PolygonPaintMethod>(
+        isPolygon_, GetAncestorPaintProperty(), shapeOverlayModifier_);
+  }
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<PolygonPaintProperty>();
-    }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<PolygonPaintProperty>();
+  }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(PolygonPattern);
-    bool isPolygon_ {};
+  ACE_DISALLOW_COPY_AND_MOVE(PolygonPattern);
+  bool isPolygon_{};
 };
 
 } // namespace OHOS::Ace::NG

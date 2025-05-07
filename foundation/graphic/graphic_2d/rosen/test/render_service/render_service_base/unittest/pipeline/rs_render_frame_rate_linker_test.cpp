@@ -23,10 +23,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSRenderFrameRateLinkerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSRenderFrameRateLinkerTest::SetUpTestCase() {}
@@ -40,13 +40,12 @@ void RSRenderFrameRateLinkerTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRenderFrameRateLinkerTest, SetExpectedRange, TestSize.Level1)
-{
-    auto frameRateLinker = std::make_shared<RSRenderFrameRateLinker>();
-    ASSERT_NE(frameRateLinker, nullptr);
-    FrameRateRange range(60, 144, 120);
-    frameRateLinker->SetExpectedRange(range);
-    EXPECT_EQ(frameRateLinker->GetExpectedRange(), range);
+HWTEST_F(RSRenderFrameRateLinkerTest, SetExpectedRange, TestSize.Level1) {
+  auto frameRateLinker = std::make_shared<RSRenderFrameRateLinker>();
+  ASSERT_NE(frameRateLinker, nullptr);
+  FrameRateRange range(60, 144, 120);
+  frameRateLinker->SetExpectedRange(range);
+  EXPECT_EQ(frameRateLinker->GetExpectedRange(), range);
 }
 
 /**
@@ -55,15 +54,15 @@ HWTEST_F(RSRenderFrameRateLinkerTest, SetExpectedRange, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRenderFrameRateLinkerTest, SetFrameRate, TestSize.Level1)
-{
-    FrameRateLinkerId id = 1;
-    std::shared_ptr<RSRenderFrameRateLinker> frameRateLinker = std::make_shared<RSRenderFrameRateLinker>(id);
-    ASSERT_NE(frameRateLinker, nullptr);
-    EXPECT_EQ(frameRateLinker->GetId(), id);
-    uint32_t rate = 120;
-    frameRateLinker->SetFrameRate(rate);
-    EXPECT_EQ(frameRateLinker->GetFrameRate(), rate);
+HWTEST_F(RSRenderFrameRateLinkerTest, SetFrameRate, TestSize.Level1) {
+  FrameRateLinkerId id = 1;
+  std::shared_ptr<RSRenderFrameRateLinker> frameRateLinker =
+      std::make_shared<RSRenderFrameRateLinker>(id);
+  ASSERT_NE(frameRateLinker, nullptr);
+  EXPECT_EQ(frameRateLinker->GetId(), id);
+  uint32_t rate = 120;
+  frameRateLinker->SetFrameRate(rate);
+  EXPECT_EQ(frameRateLinker->GetFrameRate(), rate);
 }
 
 /**
@@ -72,12 +71,12 @@ HWTEST_F(RSRenderFrameRateLinkerTest, SetFrameRate, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRenderFrameRateLinkerTest, GenerateId, TestSize.Level1)
-{
-    FrameRateLinkerId id = 1;
-    std::shared_ptr<RSRenderFrameRateLinker> frameRateLinker = std::make_shared<RSRenderFrameRateLinker>(id);
-    auto id1 = frameRateLinker->GenerateId();
-    auto id2 = frameRateLinker->GenerateId();
-    EXPECT_LT(id1, id2);
+HWTEST_F(RSRenderFrameRateLinkerTest, GenerateId, TestSize.Level1) {
+  FrameRateLinkerId id = 1;
+  std::shared_ptr<RSRenderFrameRateLinker> frameRateLinker =
+      std::make_shared<RSRenderFrameRateLinker>(id);
+  auto id1 = frameRateLinker->GenerateId();
+  auto id2 = frameRateLinker->GenerateId();
+  EXPECT_LT(id1, id2);
 }
 } // namespace OHOS::Rosen

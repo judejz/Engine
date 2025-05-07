@@ -21,8 +21,8 @@
 #include "image/image.h"
 #include "render/rs_pixel_map_util.h"
 
-#include "draw/surface.h"
 #include "draw/canvas.h"
+#include "draw/surface.h"
 #include "image/gpu_context.h"
 #include "image/image.h"
 
@@ -30,29 +30,32 @@ namespace OHOS::Rosen {
 
 class RSB_EXPORT RSResourceManager final {
 public:
-    typedef void (*TextureUpload)(bool, const std::shared_ptr<Drawing::Image>&,
-    const std::shared_ptr<Media::PixelMap>&, uint64_t);
+  typedef void (*TextureUpload)(bool, const std::shared_ptr<Drawing::Image> &,
+                                const std::shared_ptr<Media::PixelMap> &,
+                                uint64_t);
 
-    static RSResourceManager& Instance();
+  static RSResourceManager &Instance();
 
-    void UploadTexture(bool paraUpload, const std::shared_ptr<Drawing::Image>& image,
-    const std::shared_ptr<Media::PixelMap>& pixelMap, uint64_t uniqueId);
-
-private:
-    friend class RSUploadResourceThread;
-
-    void SetUploadTextureFunction(TextureUpload hook);
+  void UploadTexture(bool paraUpload,
+                     const std::shared_ptr<Drawing::Image> &image,
+                     const std::shared_ptr<Media::PixelMap> &pixelMap,
+                     uint64_t uniqueId);
 
 private:
-    RSResourceManager() = default;
-    ~RSResourceManager() = default;
-    RSResourceManager(const RSResourceManager&) = delete;
-    RSResourceManager(const RSResourceManager&&)= delete;
-    RSResourceManager& operator=(const RSResourceManager&) = delete;
-    RSResourceManager& operator=(const RSResourceManager&&) = delete;
+  friend class RSUploadResourceThread;
 
-    TextureUpload hookFunction_ = nullptr;
+  void SetUploadTextureFunction(TextureUpload hook);
+
+private:
+  RSResourceManager() = default;
+  ~RSResourceManager() = default;
+  RSResourceManager(const RSResourceManager &) = delete;
+  RSResourceManager(const RSResourceManager &&) = delete;
+  RSResourceManager &operator=(const RSResourceManager &) = delete;
+  RSResourceManager &operator=(const RSResourceManager &&) = delete;
+
+  TextureUpload hookFunction_ = nullptr;
 };
 
-}
+} // namespace OHOS::Rosen
 #endif

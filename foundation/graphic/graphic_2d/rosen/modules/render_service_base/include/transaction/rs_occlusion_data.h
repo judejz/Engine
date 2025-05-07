@@ -16,41 +16,38 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_RS_OCCLUSION_DATA_H
 #define ROSEN_RENDER_SERVICE_BASE_RS_OCCLUSION_DATA_H
 
-#include <vector>
 #include <parcel.h>
+#include <vector>
 
 #include "common/rs_macros.h"
 
 namespace OHOS {
 namespace Rosen {
 enum WINDOW_LAYER_INFO_TYPE : uint32_t {
-    ALL_VISIBLE = 0,
-    SEMI_VISIBLE,
-    INVISIBLE,
-    WINDOW_LAYER_DYNAMIC_STATUS,
-    WINDOW_LAYER_STATIC_STATUS,
-    WINDOW_LAYER_UNKNOWN_TYPE,
+  ALL_VISIBLE = 0,
+  SEMI_VISIBLE,
+  INVISIBLE,
+  WINDOW_LAYER_DYNAMIC_STATUS,
+  WINDOW_LAYER_STATIC_STATUS,
+  WINDOW_LAYER_UNKNOWN_TYPE,
 };
 using VisibleData = std::vector<std::pair<uint64_t, WINDOW_LAYER_INFO_TYPE>>;
 class RSB_EXPORT RSOcclusionData : public Parcelable {
 public:
-    RSOcclusionData() = default;
-    RSOcclusionData(VisibleData& vec)
-    {
-        std::copy(vec.begin(), vec.end(), std::back_inserter(visibleData_));
-    }
-    RSOcclusionData(RSOcclusionData&& other) : visibleData_(std::move(other.visibleData_)) {}
-    ~RSOcclusionData() noexcept;
+  RSOcclusionData() = default;
+  RSOcclusionData(VisibleData &vec) {
+    std::copy(vec.begin(), vec.end(), std::back_inserter(visibleData_));
+  }
+  RSOcclusionData(RSOcclusionData &&other)
+      : visibleData_(std::move(other.visibleData_)) {}
+  ~RSOcclusionData() noexcept;
 
-    VisibleData& GetVisibleData()
-    {
-        return visibleData_;
-    }
-    [[nodiscard]] static RSOcclusionData* Unmarshalling(Parcel& parcel);
-    bool Marshalling(Parcel& parcel) const override;
+  VisibleData &GetVisibleData() { return visibleData_; }
+  [[nodiscard]] static RSOcclusionData *Unmarshalling(Parcel &parcel);
+  bool Marshalling(Parcel &parcel) const override;
 
 private:
-    VisibleData visibleData_;
+  VisibleData visibleData_;
 };
 } // namespace Rosen
 } // namespace OHOS

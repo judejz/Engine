@@ -22,63 +22,65 @@ constexpr bool DIR_VERTICAL = true;
 constexpr bool DIR_FORWARD = false;
 constexpr bool DIR_REVERSE = true;
 
-const std::map<bool, std::map<FlexDirection, std::map<bool, std::map<bool, KeyDirection>>>> DIRECTION_MAP = {
-    { false, // RTL is false
-        {
-            { FlexDirection::ROW,
-                {
-                    { DIR_HORIZONTAL, { { DIR_FORWARD, KeyDirection::DOWN }, { DIR_REVERSE, KeyDirection::UP } } },
-                    { DIR_VERTICAL, { { DIR_FORWARD, KeyDirection::RIGHT }, { DIR_REVERSE, KeyDirection::LEFT } } }
-                }
-            },
-            { FlexDirection::COLUMN,
-                {
-                    { DIR_HORIZONTAL, { { DIR_FORWARD, KeyDirection::RIGHT }, { DIR_REVERSE, KeyDirection::LEFT } } },
-                    { DIR_VERTICAL, { { DIR_FORWARD, KeyDirection::DOWN }, { DIR_REVERSE, KeyDirection::UP } } }
-                }
-            },
-            { FlexDirection::ROW_REVERSE,
-                {
-                    { DIR_HORIZONTAL, { { DIR_FORWARD, KeyDirection::UP }, { DIR_REVERSE, KeyDirection::DOWN } } },
-                    { DIR_VERTICAL, { { DIR_FORWARD, KeyDirection::RIGHT }, { DIR_REVERSE, KeyDirection::LEFT } } }
-                }
-            },
-            { FlexDirection::COLUMN_REVERSE,
-                {
-                    { DIR_HORIZONTAL, { { DIR_FORWARD, KeyDirection::RIGHT }, { DIR_REVERSE, KeyDirection::LEFT } } },
-                    { DIR_VERTICAL, { { DIR_FORWARD, KeyDirection::UP }, { DIR_REVERSE, KeyDirection::DOWN } } }
-                }
-            }
-        }
-    },
-    { true, // RTL is true
-        {
-            { FlexDirection::ROW,
-                {
-                    { DIR_HORIZONTAL, { { DIR_FORWARD, KeyDirection::UP }, { DIR_REVERSE, KeyDirection::DOWN } } },
-                    { DIR_VERTICAL, { { DIR_FORWARD, KeyDirection::RIGHT }, { DIR_REVERSE, KeyDirection::LEFT } } }
-                }
-            },
-            { FlexDirection::COLUMN,
-                {
-                    { DIR_HORIZONTAL, { { DIR_FORWARD, KeyDirection::LEFT }, { DIR_REVERSE, KeyDirection::RIGHT } } },
-                    { DIR_VERTICAL, { { DIR_FORWARD, KeyDirection::DOWN }, { DIR_REVERSE, KeyDirection::UP } } }
-                }
-            },
-            { FlexDirection::ROW_REVERSE,
-                {
-                    { DIR_HORIZONTAL, { { DIR_FORWARD, KeyDirection::UP }, { DIR_REVERSE, KeyDirection::DOWN } } },
-                    { DIR_VERTICAL, { { DIR_FORWARD, KeyDirection::RIGHT }, { DIR_REVERSE, KeyDirection::LEFT } } }
-                }
-            },
-            { FlexDirection::COLUMN_REVERSE,
-                {
-                    { DIR_HORIZONTAL, { { DIR_FORWARD, KeyDirection::LEFT }, { DIR_REVERSE, KeyDirection::RIGHT } } },
-                    { DIR_VERTICAL, { { DIR_FORWARD, KeyDirection::UP }, { DIR_REVERSE, KeyDirection::DOWN } } }
-                }
-            }
-        }
-    }
-};
+const std::map<
+    bool, std::map<FlexDirection, std::map<bool, std::map<bool, KeyDirection>>>>
+    DIRECTION_MAP = {{false, // RTL is false
+                      {{FlexDirection::ROW,
+                        {{DIR_HORIZONTAL,
+                          {{DIR_FORWARD, KeyDirection::DOWN},
+                           {DIR_REVERSE, KeyDirection::UP}}},
+                         {DIR_VERTICAL,
+                          {{DIR_FORWARD, KeyDirection::RIGHT},
+                           {DIR_REVERSE, KeyDirection::LEFT}}}}},
+                       {FlexDirection::COLUMN,
+                        {{DIR_HORIZONTAL,
+                          {{DIR_FORWARD, KeyDirection::RIGHT},
+                           {DIR_REVERSE, KeyDirection::LEFT}}},
+                         {DIR_VERTICAL,
+                          {{DIR_FORWARD, KeyDirection::DOWN},
+                           {DIR_REVERSE, KeyDirection::UP}}}}},
+                       {FlexDirection::ROW_REVERSE,
+                        {{DIR_HORIZONTAL,
+                          {{DIR_FORWARD, KeyDirection::UP},
+                           {DIR_REVERSE, KeyDirection::DOWN}}},
+                         {DIR_VERTICAL,
+                          {{DIR_FORWARD, KeyDirection::RIGHT},
+                           {DIR_REVERSE, KeyDirection::LEFT}}}}},
+                       {FlexDirection::COLUMN_REVERSE,
+                        {{DIR_HORIZONTAL,
+                          {{DIR_FORWARD, KeyDirection::RIGHT},
+                           {DIR_REVERSE, KeyDirection::LEFT}}},
+                         {DIR_VERTICAL,
+                          {{DIR_FORWARD, KeyDirection::UP},
+                           {DIR_REVERSE, KeyDirection::DOWN}}}}}}},
+                     {true, // RTL is true
+                      {{FlexDirection::ROW,
+                        {{DIR_HORIZONTAL,
+                          {{DIR_FORWARD, KeyDirection::UP},
+                           {DIR_REVERSE, KeyDirection::DOWN}}},
+                         {DIR_VERTICAL,
+                          {{DIR_FORWARD, KeyDirection::RIGHT},
+                           {DIR_REVERSE, KeyDirection::LEFT}}}}},
+                       {FlexDirection::COLUMN,
+                        {{DIR_HORIZONTAL,
+                          {{DIR_FORWARD, KeyDirection::LEFT},
+                           {DIR_REVERSE, KeyDirection::RIGHT}}},
+                         {DIR_VERTICAL,
+                          {{DIR_FORWARD, KeyDirection::DOWN},
+                           {DIR_REVERSE, KeyDirection::UP}}}}},
+                       {FlexDirection::ROW_REVERSE,
+                        {{DIR_HORIZONTAL,
+                          {{DIR_FORWARD, KeyDirection::UP},
+                           {DIR_REVERSE, KeyDirection::DOWN}}},
+                         {DIR_VERTICAL,
+                          {{DIR_FORWARD, KeyDirection::RIGHT},
+                           {DIR_REVERSE, KeyDirection::LEFT}}}}},
+                       {FlexDirection::COLUMN_REVERSE,
+                        {{DIR_HORIZONTAL,
+                          {{DIR_FORWARD, KeyDirection::LEFT},
+                           {DIR_REVERSE, KeyDirection::RIGHT}}},
+                         {DIR_VERTICAL,
+                          {{DIR_FORWARD, KeyDirection::UP},
+                           {DIR_REVERSE, KeyDirection::DOWN}}}}}}}};
 
 } // namespace OHOS::Ace

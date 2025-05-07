@@ -21,16 +21,15 @@
 
 namespace OHOS::Ace::Framework {
 
-void LazyForEachModelImpl::Create(const RefPtr<LazyForEachActuator>& actuator)
-{
-    auto component = AceType::DynamicCast<JSLazyForEachComponent>(actuator);
+void LazyForEachModelImpl::Create(const RefPtr<LazyForEachActuator> &actuator) {
+  auto component = AceType::DynamicCast<JSLazyForEachComponent>(actuator);
 
-    auto mainComponent = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto tabsComponent = AceType::DynamicCast<V2::TabsComponent>(mainComponent);
-    if (tabsComponent) {
-        component->ExpandChildrenOnInitial();
-    }
-    ViewStackProcessor::GetInstance()->Push(component);
+  auto mainComponent = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto tabsComponent = AceType::DynamicCast<V2::TabsComponent>(mainComponent);
+  if (tabsComponent) {
+    component->ExpandChildrenOnInitial();
+  }
+  ViewStackProcessor::GetInstance()->Push(component);
 }
 
 } // namespace OHOS::Ace::Framework

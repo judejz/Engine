@@ -21,37 +21,25 @@
 namespace OHOS::Ace::V2 {
 
 class TabContentItemElement : public ColumnElement {
-    DECLARE_ACE_TYPE(TabContentItemElement, ColumnElement);
+  DECLARE_ACE_TYPE(TabContentItemElement, ColumnElement);
 
 public:
-    void Update() override;
+  void Update() override;
 
-    const std::string& GetIcon() const
-    {
-        return barIcon_;
-    }
+  const std::string &GetIcon() const { return barIcon_; }
 
-    const std::string& GetText() const
-    {
-        return barText_;
-    }
+  const std::string &GetText() const { return barText_; }
 
-    void PerformBuild() override;
+  void PerformBuild() override;
 
-    ElementIdType GetBarElementId() const
-    {
-        return tabBarItemElementId_;
-    }
+  ElementIdType GetBarElementId() const { return tabBarItemElementId_; }
 
-    void SetBarElementId(ElementIdType id)
-    {
-        tabBarItemElementId_ = id;
-    }
+  void SetBarElementId(ElementIdType id) { tabBarItemElementId_ = id; }
 
 private:
-    std::string barIcon_;
-    std::string barText_;
-    ElementIdType tabBarItemElementId_ = ElementRegister::UndefinedElementId;
+  std::string barIcon_;
+  std::string barText_;
+  ElementIdType tabBarItemElementId_ = ElementRegister::UndefinedElementId;
 };
 
 } // namespace OHOS::Ace::V2

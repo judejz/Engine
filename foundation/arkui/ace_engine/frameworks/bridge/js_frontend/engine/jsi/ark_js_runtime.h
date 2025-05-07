@@ -17,8 +17,8 @@
 #define FOUNDATION_ACE_FRAMEWORKS_BRIDGE_ENGINE_JSI_ARK_JS_RUNTIME_H
 
 #if defined(PREVIEW)
-#include <map>
 #include "frameworks/bridge/declarative_frontend/engine/jsi/utils/jsi_module_searcher.h"
+#include <map>
 #endif
 #include <memory>
 
@@ -54,241 +54,215 @@ using panda::StringRef;
 using panda::ecmascript::EcmaVM;
 class PandaFunctionData;
 
-using DebuggerPostTask = std::function<void(std::function<void()>&&)>;
+using DebuggerPostTask = std::function<void(std::function<void()> &&)>;
 
 // NOLINTNEXTLINE(fuchsia-multiple-inheritance)
-class ArkJSRuntime final : public JsRuntime, public std::enable_shared_from_this<ArkJSRuntime> {
+class ArkJSRuntime final : public JsRuntime,
+                           public std::enable_shared_from_this<ArkJSRuntime> {
 public:
-    using ErrorEventHandler = std::function<void(const std::string&, const std::string&)>;
+  using ErrorEventHandler =
+      std::function<void(const std::string &, const std::string &)>;
 #if !defined(PREVIEW)
-    void StartDebuggerForSocketPair(std::string& option, uint32_t socketFd);
+  void StartDebuggerForSocketPair(std::string &option, uint32_t socketFd);
 #endif
-    bool Initialize(const std::string& libraryPath, bool isDebugMode, int32_t instanceId) override;
-    bool InitializeFromExistVM(EcmaVM* vm);
-    void Reset() override;
-    void SetLogPrint(LOG_PRINT out) override;
-    bool StartDebugger() override;
-    shared_ptr<JsValue> EvaluateJsCode(const std::string& src) override;
-    bool EvaluateJsCode(
-        const uint8_t* buffer, int32_t size, const std::string& filePath = "", bool needUpdate = false) override;
-    bool ExecuteJsBin(const std::string& fileName,
-        const std::function<void(const std::string&, int32_t)>& errorCallback = nullptr) override;
-    bool ExecuteJsBinForAOT(const std::string& fileName,
-        const std::function<void(const std::string&, int32_t)>& errorCallback = nullptr) override;
-    shared_ptr<JsValue> GetGlobal() override;
-    void RunGC() override;
-    void RunFullGC() override;
+  bool Initialize(const std::string &libraryPath, bool isDebugMode,
+                  int32_t instanceId) override;
+  bool InitializeFromExistVM(EcmaVM *vm);
+  void Reset() override;
+  void SetLogPrint(LOG_PRINT out) override;
+  bool StartDebugger() override;
+  shared_ptr<JsValue> EvaluateJsCode(const std::string &src) override;
+  bool EvaluateJsCode(const uint8_t *buffer, int32_t size,
+                      const std::string &filePath = "",
+                      bool needUpdate = false) override;
+  bool ExecuteJsBin(const std::string &fileName,
+                    const std::function<void(const std::string &, int32_t)>
+                        &errorCallback = nullptr) override;
+  bool ExecuteJsBinForAOT(
+      const std::string &fileName,
+      const std::function<void(const std::string &, int32_t)> &errorCallback =
+          nullptr) override;
+  shared_ptr<JsValue> GetGlobal() override;
+  void RunGC() override;
+  void RunFullGC() override;
 
-    shared_ptr<JsValue> NewNumber(double d) override;
-    shared_ptr<JsValue> NewInt32(int32_t value) override;
-    shared_ptr<JsValue> NewBoolean(bool value) override;
-    shared_ptr<JsValue> NewNull() override;
-    shared_ptr<JsValue> NewUndefined() override;
-    shared_ptr<JsValue> NewString(const std::string& str) override;
-    shared_ptr<JsValue> ParseJson(const std::string& str) override;
-    shared_ptr<JsValue> NewObject() override;
-    shared_ptr<JsValue> NewArray() override;
-    shared_ptr<JsValue> NewFunction(RegisterFunctionType func) override;
-    shared_ptr<JsValue> NewNativePointer(void* ptr) override;
-    void ThrowError(const std::string& msg, int32_t code) override;
-    void RegisterUncaughtExceptionHandler(UncaughtExceptionCallback callback) override;
-    void HandleUncaughtException(panda::TryCatch& tryCatch,
-        const std::function<void(const std::string&, int32_t)>& errorCallback = nullptr) override;
-    void HandleUncaughtExceptionWithoutNativeEngine(panda::TryCatch& trycatch,
-        const std::function<void(const std::string&, int32_t)>& errorCallback = nullptr) override;
-    bool HasPendingException() override;
-    void ExecutePendingJob() override;
-    void DumpHeapSnapshot(bool isPrivate) override;
-    void NotifyUIIdle() override;
-    void DestroyHeapProfiler() override;
-    bool IsExecuteModuleInAbcFile(
-        const std::string &bundleName, const std::string &moduleName, const std::string &ohmurl);
-    bool ExecuteModuleBuffer(const uint8_t *data, int32_t size, const std::string &filename, bool needUpdate = false);
+  shared_ptr<JsValue> NewNumber(double d) override;
+  shared_ptr<JsValue> NewInt32(int32_t value) override;
+  shared_ptr<JsValue> NewBoolean(bool value) override;
+  shared_ptr<JsValue> NewNull() override;
+  shared_ptr<JsValue> NewUndefined() override;
+  shared_ptr<JsValue> NewString(const std::string &str) override;
+  shared_ptr<JsValue> ParseJson(const std::string &str) override;
+  shared_ptr<JsValue> NewObject() override;
+  shared_ptr<JsValue> NewArray() override;
+  shared_ptr<JsValue> NewFunction(RegisterFunctionType func) override;
+  shared_ptr<JsValue> NewNativePointer(void *ptr) override;
+  void ThrowError(const std::string &msg, int32_t code) override;
+  void
+  RegisterUncaughtExceptionHandler(UncaughtExceptionCallback callback) override;
+  void HandleUncaughtException(
+      panda::TryCatch &tryCatch,
+      const std::function<void(const std::string &, int32_t)> &errorCallback =
+          nullptr) override;
+  void HandleUncaughtExceptionWithoutNativeEngine(
+      panda::TryCatch &trycatch,
+      const std::function<void(const std::string &, int32_t)> &errorCallback =
+          nullptr) override;
+  bool HasPendingException() override;
+  void ExecutePendingJob() override;
+  void DumpHeapSnapshot(bool isPrivate) override;
+  void NotifyUIIdle() override;
+  void DestroyHeapProfiler() override;
+  bool IsExecuteModuleInAbcFile(const std::string &bundleName,
+                                const std::string &moduleName,
+                                const std::string &ohmurl);
+  bool ExecuteModuleBuffer(const uint8_t *data, int32_t size,
+                           const std::string &filename,
+                           bool needUpdate = false);
 
-    int32_t LoadDestinationFile(const std::string& bundleName, const std::string& moduleName,
-        const std::string& pageSourceFile, bool isSingleton);
+  int32_t LoadDestinationFile(const std::string &bundleName,
+                              const std::string &moduleName,
+                              const std::string &pageSourceFile,
+                              bool isSingleton);
 
-    const EcmaVM* GetEcmaVm() const override
-    {
-        return GetThreadVm() ? GetThreadVm() : vm_;
-    }
+  const EcmaVM *GetEcmaVm() const override {
+    return GetThreadVm() ? GetThreadVm() : vm_;
+  }
 
-    const EcmaVM* GetThreadVm() const
-    {
-        return threadVm_;
-    }
+  const EcmaVM *GetThreadVm() const { return threadVm_; }
 
-    void SetThreadVm(EcmaVM* vm)
-    {
-        threadVm_ = vm;
-    }
+  void SetThreadVm(EcmaVM *vm) { threadVm_ = vm; }
 
-    void SetAssetPath(const std::string& assetPath)
-    {
-        panda::JSNApi::SetAssetPath(vm_, assetPath);
-    }
+  void SetAssetPath(const std::string &assetPath) {
+    panda::JSNApi::SetAssetPath(vm_, assetPath);
+  }
 
-    void SetBundleName(const std::string& bundleName)
-    {
-        panda::JSNApi::SetBundleName(vm_, bundleName);
-    }
+  void SetBundleName(const std::string &bundleName) {
+    panda::JSNApi::SetBundleName(vm_, bundleName);
+  }
 
-    void SetBundle(bool isBundle)
-    {
-        panda::JSNApi::SetBundle(vm_, isBundle);
-    }
+  void SetBundle(bool isBundle) { panda::JSNApi::SetBundle(vm_, isBundle); }
 
-    void SetModuleName(const std::string& moduleName)
-    {
-        panda::JSNApi::SetModuleName(vm_, moduleName);
-    }
+  void SetModuleName(const std::string &moduleName) {
+    panda::JSNApi::SetModuleName(vm_, moduleName);
+  }
 
-    void SetDebuggerPostTask(DebuggerPostTask&& task)
-    {
-        debuggerPostTask_ = std::move(task);
-    }
+  void SetDebuggerPostTask(DebuggerPostTask &&task) {
+    debuggerPostTask_ = std::move(task);
+  }
 
-    void SetErrorEventHandler(ErrorEventHandler&& errorCallback) override
-    {
-        errorCallback_ = std::move(errorCallback);
-    }
+  void SetErrorEventHandler(ErrorEventHandler &&errorCallback) override {
+    errorCallback_ = std::move(errorCallback);
+  }
 
-    const ErrorEventHandler& GetErrorEventHandler()
-    {
-        return errorCallback_;
-    }
+  const ErrorEventHandler &GetErrorEventHandler() { return errorCallback_; }
 
-    void SetDebugMode(bool isDebugMode)
-    {
-        isDebugMode_ = isDebugMode;
-    }
+  void SetDebugMode(bool isDebugMode) { isDebugMode_ = isDebugMode; }
 
-    void SetInstanceId(int32_t instanceId)
-    {
-        instanceId_ = instanceId;
-    }
+  void SetInstanceId(int32_t instanceId) { instanceId_ = instanceId; }
 
-    void SetLanguage(const std::string& language)
-    {
-        language_ = language;
-    }
+  void SetLanguage(const std::string &language) { language_ = language; }
 
-    void SetNativeEngine(NativeEngine* nativeEngine)
-    {
-        nativeEngine_ = nativeEngine;
-    }
+  void SetNativeEngine(NativeEngine *nativeEngine) {
+    nativeEngine_ = nativeEngine;
+  }
 
-    NativeEngine* GetNativeEngine() const
-    {
-        return nativeEngine_;
-    }
+  NativeEngine *GetNativeEngine() const { return nativeEngine_; }
 
 #if defined(PREVIEW)
-    void SetPkgNameList(const std::map<std::string, std::string>& map)
-    {
-        pkgNameMap_ = map;
-    }
+  void SetPkgNameList(const std::map<std::string, std::string> &map) {
+    pkgNameMap_ = map;
+  }
 
-    void SetPkgAliasList(const std::map<std::string, std::string>& map)
-    {
-        pkgAliasMap_ = map;
-    }
+  void SetPkgAliasList(const std::map<std::string, std::string> &map) {
+    pkgAliasMap_ = map;
+  }
 
-    void SetpkgContextInfoList(const std::map<std::string, std::vector<std::vector<std::string>>>& map)
-    {
-        pkgContextInfoMap_ = map;
-    }
+  void SetpkgContextInfoList(
+      const std::map<std::string, std::vector<std::vector<std::string>>> &map) {
+    pkgContextInfoMap_ = map;
+  }
 
-    void SetPreviewFlag(bool flag)
-    {
-        isComponentPreview_ = flag;
-    }
+  void SetPreviewFlag(bool flag) { isComponentPreview_ = flag; }
 
-    bool GetPreviewFlag() const
-    {
-        return isComponentPreview_;
-    }
+  bool GetPreviewFlag() const { return isComponentPreview_; }
 
-    std::string GetRequiredComponent() const
-    {
-        return requiredComponent_;
-    }
+  std::string GetRequiredComponent() const { return requiredComponent_; }
 
-    void SetRequiredComponent(const std::string &componentName)
-    {
-        requiredComponent_ = componentName;
-    }
+  void SetRequiredComponent(const std::string &componentName) {
+    requiredComponent_ = componentName;
+  }
 
-    void AddPreviewComponent(const std::string &componentName, const panda::Global<panda::ObjectRef> &componentObj)
-    {
-        previewComponents_.emplace(componentName, componentObj);
-    }
+  void
+  AddPreviewComponent(const std::string &componentName,
+                      const panda::Global<panda::ObjectRef> &componentObj) {
+    previewComponents_.emplace(componentName, componentObj);
+  }
 
-    panda::Global<panda::ObjectRef> GetPreviewComponent(EcmaVM* vm, const std::string &componentName)
-    {
-        auto iter = previewComponents_.find(componentName);
-        if (iter != previewComponents_.end()) {
-            auto retVal = iter->second;
-            previewComponents_.erase(iter);
-            return retVal;
-        }
-        panda::Global<panda::ObjectRef> undefined(vm, panda::JSValueRef::Undefined(vm));
-        return undefined;
+  panda::Global<panda::ObjectRef>
+  GetPreviewComponent(EcmaVM *vm, const std::string &componentName) {
+    auto iter = previewComponents_.find(componentName);
+    if (iter != previewComponents_.end()) {
+      auto retVal = iter->second;
+      previewComponents_.erase(iter);
+      return retVal;
     }
+    panda::Global<panda::ObjectRef> undefined(vm,
+                                              panda::JSValueRef::Undefined(vm));
+    return undefined;
+  }
 
-    void AddRootView(const panda::Global<panda::ObjectRef> &RootView)
-    {
-        RootView_ = RootView;
-    }
+  void AddRootView(const panda::Global<panda::ObjectRef> &RootView) {
+    RootView_ = RootView;
+  }
 
-    panda::Global<panda::ObjectRef> GetRootView()
-    {
-        return RootView_;
-    }
+  panda::Global<panda::ObjectRef> GetRootView() { return RootView_; }
 #endif
 
 private:
-    EcmaVM* vm_ = nullptr;
-    int32_t instanceId_ = 0;
-    std::string language_;
-    LOG_PRINT print_ { nullptr };
-    UncaughtExceptionCallback uncaughtErrorHandler_ { nullptr };
-    std::string libPath_ {};
-    bool usingExistVM_ = false;
-    bool isDebugMode_ = false;
-    DebuggerPostTask debuggerPostTask_;
-    ErrorEventHandler errorCallback_;
-    NativeEngine* nativeEngine_;
+  EcmaVM *vm_ = nullptr;
+  int32_t instanceId_ = 0;
+  std::string language_;
+  LOG_PRINT print_{nullptr};
+  UncaughtExceptionCallback uncaughtErrorHandler_{nullptr};
+  std::string libPath_{};
+  bool usingExistVM_ = false;
+  bool isDebugMode_ = false;
+  DebuggerPostTask debuggerPostTask_;
+  ErrorEventHandler errorCallback_;
+  NativeEngine *nativeEngine_;
 #if defined(PREVIEW)
-    bool isComponentPreview_ = false;
-    std::string requiredComponent_ {};
-    std::multimap<std::string, panda::Global<panda::ObjectRef>> previewComponents_;
-    panda::Global<panda::ObjectRef> RootView_;
-    std::map<std::string, std::string> pkgNameMap_;
-    std::map<std::string, std::string> pkgAliasMap_;
-    std::map<std::string, std::vector<std::vector<std::string>>> pkgContextInfoMap_;
+  bool isComponentPreview_ = false;
+  std::string requiredComponent_{};
+  std::multimap<std::string, panda::Global<panda::ObjectRef>>
+      previewComponents_;
+  panda::Global<panda::ObjectRef> RootView_;
+  std::map<std::string, std::string> pkgNameMap_;
+  std::map<std::string, std::string> pkgAliasMap_;
+  std::map<std::string, std::vector<std::vector<std::string>>>
+      pkgContextInfoMap_;
 #endif
-    static thread_local EcmaVM* threadVm_;
+  static thread_local EcmaVM *threadVm_;
 };
 
 class PandaFunctionData {
 public:
-    PandaFunctionData(std::weak_ptr<ArkJSRuntime> runtime, RegisterFunctionType func)
-        : runtime_(runtime), func_(std::move(func))
-    {}
+  PandaFunctionData(std::weak_ptr<ArkJSRuntime> runtime,
+                    RegisterFunctionType func)
+      : runtime_(runtime), func_(std::move(func)) {}
 
-    ~PandaFunctionData() = default;
+  ~PandaFunctionData() = default;
 
-    PandaFunctionData(const PandaFunctionData&) = delete;
-    void operator=(const PandaFunctionData&) = delete;
-    PandaFunctionData(PandaFunctionData&&) = delete;
-    PandaFunctionData& operator=(PandaFunctionData&&) = delete;
+  PandaFunctionData(const PandaFunctionData &) = delete;
+  void operator=(const PandaFunctionData &) = delete;
+  PandaFunctionData(PandaFunctionData &&) = delete;
+  PandaFunctionData &operator=(PandaFunctionData &&) = delete;
 
 private:
-    Local<JSValueRef> Callback(panda::JsiRuntimeCallInfo* info) const;
-    std::weak_ptr<ArkJSRuntime> runtime_;
-    RegisterFunctionType func_;
-    friend Local<JSValueRef> FunctionCallback(panda::JsiRuntimeCallInfo* info);
+  Local<JSValueRef> Callback(panda::JsiRuntimeCallInfo *info) const;
+  std::weak_ptr<ArkJSRuntime> runtime_;
+  RegisterFunctionType func_;
+  friend Local<JSValueRef> FunctionCallback(panda::JsiRuntimeCallInfo *info);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_ENGINE_JSI_ARK_JS_RUNTIME_H

@@ -20,28 +20,25 @@
 
 class ScopedBytrace {
 public:
-    ScopedBytrace(const std::string &proc);
-    ~ScopedBytrace();
+  ScopedBytrace(const std::string &proc);
+  ~ScopedBytrace();
 
-    void End();
+  void End();
 
 private:
-    std::string proc_;
-    bool isEnd = false;
+  std::string proc_;
+  bool isEnd = false;
 };
 
 class ScopedDebugTrace {
 public:
-    ScopedDebugTrace(const std::string &traceStr);
-    ~ScopedDebugTrace();
+  ScopedDebugTrace(const std::string &traceStr);
+  ~ScopedDebugTrace();
 
-    static bool isEnabled()
-    {
-        return debugTraceEnabled_;
-    }
+  static bool isEnabled() { return debugTraceEnabled_; }
 
 private:
-    static bool debugTraceEnabled_;
+  static bool debugTraceEnabled_;
 };
 
 #endif // UTILS_TRACE_SCOPED_BYTRACE_H

@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include "core/components_v2/inspector/stepper_item_composed_element.h"
 
 #include "base/log/dump_log.h"
@@ -23,76 +22,86 @@
 #include "core/components_v2/inspector/utils.h"
 namespace OHOS::Ace::V2 {
 namespace {
-const std::unordered_map<std::string, std::function<std::string(const StepperItemComposedElement&)>> CREATE_JSON_MAP {
-    { "prevLabel", [](const StepperItemComposedElement& inspector) { return inspector.GetPrevLabel(); } },
-    { "nextLabel", [](const StepperItemComposedElement& inspector) { return inspector.GetNextLabel(); } },
-    { "status", [](const StepperItemComposedElement& inspector) { return inspector.GetStatus(); } },
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const StepperItemComposedElement &)>>
+    CREATE_JSON_MAP{
+        {"prevLabel",
+         [](const StepperItemComposedElement &inspector) {
+           return inspector.GetPrevLabel();
+         }},
+        {"nextLabel",
+         [](const StepperItemComposedElement &inspector) {
+           return inspector.GetNextLabel();
+         }},
+        {"status",
+         [](const StepperItemComposedElement &inspector) {
+           return inspector.GetStatus();
+         }},
+    };
 }
 
-void StepperItemComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    for (const auto& value : CREATE_JSON_MAP) {
-        DumpLog::GetInstance().AddDesc(std::string(value.first + ":").append(value.second(*this)));
-    }
+void StepperItemComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  for (const auto &value : CREATE_JSON_MAP) {
+    DumpLog::GetInstance().AddDesc(
+        std::string(value.first + ":").append(value.second(*this)));
+  }
 }
 
-std::unique_ptr<JsonValue> StepperItemComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    return resultJson;
+std::unique_ptr<JsonValue> StepperItemComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
 }
 
-std::string StepperItemComposedElement::GetPrevLabel() const
-{
-    auto renderStepperItem = GetInspectorElement<RenderStepperItem>(StepperItemElement::TypeId());
-    if (!renderStepperItem) {
-        return "";
-    }
-    auto label = renderStepperItem->GetLabel();
-    return label.leftLabel;
+std::string StepperItemComposedElement::GetPrevLabel() const {
+  auto renderStepperItem =
+      GetInspectorElement<RenderStepperItem>(StepperItemElement::TypeId());
+  if (!renderStepperItem) {
+    return "";
+  }
+  auto label = renderStepperItem->GetLabel();
+  return label.leftLabel;
 }
 
-std::string StepperItemComposedElement::GetNextLabel() const
-{
-    auto renderStepperItem = GetInspectorElement<RenderStepperItem>(StepperItemElement::TypeId());
-    if (!renderStepperItem) {
-        return "";
-    }
-    auto label = renderStepperItem->GetLabel();
-    return label.rightLabel;
+std::string StepperItemComposedElement::GetNextLabel() const {
+  auto renderStepperItem =
+      GetInspectorElement<RenderStepperItem>(StepperItemElement::TypeId());
+  if (!renderStepperItem) {
+    return "";
+  }
+  auto label = renderStepperItem->GetLabel();
+  return label.rightLabel;
 }
 
-std::string StepperItemComposedElement::GetStatus() const
-{
-    auto renderStepperItem = GetInspectorElement<RenderStepperItem>(StepperItemElement::TypeId());
-    if (!renderStepperItem) {
-        return "ItemState.Normal";
-    }
-    auto label = renderStepperItem->GetLabel();
-    auto status = label.initialStatus;
-    if (status == "normal") {
-        return "ItemState.Normal";
-    } else if (status == "disabled") {
-        return "ItemState.Disabled";
-    } else if (status == "waiting") {
-        return "ItemState.Waiting";
-    } else if (status == "skip") {
-        return "ItemState.Skip";
-    } else {
-        return "ItemState.Normal";
-    }
+std::string StepperItemComposedElement::GetStatus() const {
+  auto renderStepperItem =
+      GetInspectorElement<RenderStepperItem>(StepperItemElement::TypeId());
+  if (!renderStepperItem) {
+    return "ItemState.Normal";
+  }
+  auto label = renderStepperItem->GetLabel();
+  auto status = label.initialStatus;
+  if (status == "normal") {
+    return "ItemState.Normal";
+  } else if (status == "disabled") {
+    return "ItemState.Disabled";
+  } else if (status == "waiting") {
+    return "ItemState.Waiting";
+  } else if (status == "skip") {
+    return "ItemState.Skip";
+  } else {
+    return "ItemState.Normal";
+  }
 }
 
-RefPtr<Element> StepperItemComposedElement::GetElementChildBySlot(const RefPtr<Element>& element, int32_t& slot) const
-{
-    auto stepperItemV2 = AceType::DynamicCast<FlexElement>(element);
-    CHECK_NULL_RETURN(stepperItemV2, nullptr);
-    return stepperItemV2->GetFirstChild();
+RefPtr<Element> StepperItemComposedElement::GetElementChildBySlot(
+    const RefPtr<Element> &element, int32_t &slot) const {
+  auto stepperItemV2 = AceType::DynamicCast<FlexElement>(element);
+  CHECK_NULL_RETURN(stepperItemV2, nullptr);
+  return stepperItemV2->GetFirstChild();
 }
 
 } // namespace OHOS::Ace::V2

@@ -19,109 +19,117 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-    constexpr uint64_t BUFFER_IDLE_TIME_OUT = 200000000; // 200ms
-    constexpr uint64_t MAX_BUFFER_COUNT = 10;
-    constexpr uint32_t MAX_BUFFER_LENGTH = 10;
-    constexpr uint32_t FPS_MAX = 120;
-    const std::string ACE_ANIMATOR_NAME = "AceAnimato";
-    const std::string OTHER_SURFACE = "Other_SF";
+constexpr uint64_t BUFFER_IDLE_TIME_OUT = 200000000; // 200ms
+constexpr uint64_t MAX_BUFFER_COUNT = 10;
+constexpr uint32_t MAX_BUFFER_LENGTH = 10;
+constexpr uint32_t FPS_MAX = 120;
+const std::string ACE_ANIMATOR_NAME = "AceAnimato";
+const std::string OTHER_SURFACE = "Other_SF";
+} // namespace
+
+void HgmIdleDetector::UpdateSurfaceTime(const std::string &surfaceName,
+                                        uint64_t timestamp, pid_t pid) {
+  if (!GetAppSupportedState() || frameTimeMap_.size() > MAX_BUFFER_COUNT ||
+      surfaceName.empty()) {
+    if (!frameTimeMap_.empty()) {
+      frameTimeMap_.clear();
+    }
+    return;
+  }
+
+  auto validSurfaceName = surfaceName.size() > MAX_BUFFER_LENGTH
+                              ? surfaceName.substr(0, MAX_BUFFER_LENGTH)
+                              : surfaceName;
+  if (!std::count(supportAppBufferList_.begin(), supportAppBufferList_.end(),
+                  OTHER_SURFACE) &&
+      !std::count(supportAppBufferList_.begin(), supportAppBufferList_.end(),
+                  validSurfaceName)) {
+    return;
+  }
+
+  RS_TRACE_NAME_FMT(
+      "UpdateSurfaceTime:: Not Idle SurFace Name = [%s]  From Pid = [%d]",
+      surfaceName.c_str(), pid);
+  frameTimeMap_[validSurfaceName] = timestamp;
 }
 
-void HgmIdleDetector::UpdateSurfaceTime(const std::string& surfaceName, uint64_t timestamp,  pid_t pid)
-{
-    if (!GetAppSupportedState() || frameTimeMap_.size() > MAX_BUFFER_COUNT || surfaceName.empty()) {
-        if (!frameTimeMap_.empty()) {
-            frameTimeMap_.clear();
-        }
-        return;
-    }
+bool HgmIdleDetector::GetSurfaceIdleState(uint64_t timestamp) {
+  if (frameTimeMap_.empty()) {
+    return true;
+  }
 
-    auto validSurfaceName = surfaceName.size() > MAX_BUFFER_LENGTH ?
-        surfaceName.substr(0, MAX_BUFFER_LENGTH) : surfaceName;
-    if (!std::count(supportAppBufferList_.begin(), supportAppBufferList_.end(), OTHER_SURFACE) &&
-        !std::count(supportAppBufferList_.begin(), supportAppBufferList_.end(), validSurfaceName)) {
-        return;
+  bool idle = true;
+  for (auto iter = frameTimeMap_.begin(); iter != frameTimeMap_.end();) {
+    if ((timestamp - iter->second) > BUFFER_IDLE_TIME_OUT) {
+      iter = frameTimeMap_.erase(iter);
+    } else {
+      idle = false;
+      ++iter;
     }
+  }
 
-    RS_TRACE_NAME_FMT("UpdateSurfaceTime:: Not Idle SurFace Name = [%s]  From Pid = [%d]",
-        surfaceName.c_str(), pid);
-    frameTimeMap_[validSurfaceName] = timestamp;
+  return idle;
 }
 
-bool HgmIdleDetector::GetSurfaceIdleState(uint64_t timestamp)
-{
-    if (frameTimeMap_.empty()) {
-        return true;
-    }
+bool HgmIdleDetector::ThirdFrameNeedHighRefresh() {
+  std::lock_guard<std::mutex> lock(appBufferBlackListMutex_);
+  if (appBufferBlackList_.empty() ||
+      (!aceAnimatorIdleState_ &&
+       !std::count(appBufferBlackList_.begin(), appBufferBlackList_.end(),
+                   ACE_ANIMATOR_NAME))) {
+    return true;
+  }
 
-    bool idle = true;
-    for (auto iter = frameTimeMap_.begin(); iter != frameTimeMap_.end();) {
-        if ((timestamp - iter->second) > BUFFER_IDLE_TIME_OUT) {
-            iter = frameTimeMap_.erase(iter);
-        } else {
-            idle = false;
-            ++iter;
-        }
-    }
-
-    return idle;
-}
-
-bool HgmIdleDetector::ThirdFrameNeedHighRefresh()
-{
-    std::lock_guard<std::mutex> lock(appBufferBlackListMutex_);
-    if (appBufferBlackList_.empty() || (!aceAnimatorIdleState_ &&
-        !std::count(appBufferBlackList_.begin(), appBufferBlackList_.end(), ACE_ANIMATOR_NAME))) {
-        return true;
-    }
-
-    if (frameTimeMap_.empty() ||
-        std::count(appBufferBlackList_.begin(), appBufferBlackList_.end(), OTHER_SURFACE)) {
-        return false;
-    }
-
-    for (auto &[surfaceName, _] : frameTimeMap_) {
-        if (!std::count(appBufferBlackList_.begin(), appBufferBlackList_.end(), surfaceName)) {
-            return true;
-        }
-    }
+  if (frameTimeMap_.empty() ||
+      std::count(appBufferBlackList_.begin(), appBufferBlackList_.end(),
+                 OTHER_SURFACE)) {
     return false;
+  }
+
+  for (auto &[surfaceName, _] : frameTimeMap_) {
+    if (!std::count(appBufferBlackList_.begin(), appBufferBlackList_.end(),
+                    surfaceName)) {
+      return true;
+    }
+  }
+  return false;
 }
 
-int32_t HgmIdleDetector::GetTouchUpExpectedFPS()
-{
-    std::lock_guard<std::mutex> lock(appBufferListMutex_);
-    if (appBufferList_.empty()) {
-        return FPS_MAX;
-    }
-    if (!aceAnimatorIdleState_) {
-        auto iter = std::find_if(appBufferList_.begin(), appBufferList_.end(),
-            [&](const auto& appBuffer) {
-            return appBuffer.first == ACE_ANIMATOR_NAME;
-        });
-        if (iter != appBufferList_.end() && frameTimeMap_.empty()) {
-            return iter->second;
-        }
-    }
-
-    for (auto &[surfaceName, _] : frameTimeMap_) {
-        auto iter = std::find_if(appBufferList_.begin(), appBufferList_.end(),
-            [&surfaceName = surfaceName](const std::pair<std::string, int32_t>& appBuffer) {
-            return appBuffer.first == surfaceName;
-        });
-        if (iter == appBufferList_.end()) {
-            return FPS_MAX;
-        }
-    }
-
-    for (auto &[surfaceName, touchUpExpectedFPS] : appBufferList_) {
-        if ((surfaceName == ACE_ANIMATOR_NAME && !aceAnimatorIdleState_) ||
-            frameTimeMap_.count(surfaceName)) {
-            return touchUpExpectedFPS;
-        }
-    }
-
+int32_t HgmIdleDetector::GetTouchUpExpectedFPS() {
+  std::lock_guard<std::mutex> lock(appBufferListMutex_);
+  if (appBufferList_.empty()) {
     return FPS_MAX;
+  }
+  if (!aceAnimatorIdleState_) {
+    auto iter = std::find_if(appBufferList_.begin(), appBufferList_.end(),
+                             [&](const auto &appBuffer) {
+                               return appBuffer.first == ACE_ANIMATOR_NAME;
+                             });
+    if (iter != appBufferList_.end() && frameTimeMap_.empty()) {
+      return iter->second;
+    }
+  }
+
+  for (auto &[surfaceName, _] : frameTimeMap_) {
+    auto iter =
+        std::find_if(appBufferList_.begin(), appBufferList_.end(),
+                     [&surfaceName = surfaceName](
+                         const std::pair<std::string, int32_t> &appBuffer) {
+                       return appBuffer.first == surfaceName;
+                     });
+    if (iter == appBufferList_.end()) {
+      return FPS_MAX;
+    }
+  }
+
+  for (auto &[surfaceName, touchUpExpectedFPS] : appBufferList_) {
+    if ((surfaceName == ACE_ANIMATOR_NAME && !aceAnimatorIdleState_) ||
+        frameTimeMap_.count(surfaceName)) {
+      return touchUpExpectedFPS;
+    }
+  }
+
+  return FPS_MAX;
 }
 
 } // namespace Rosen

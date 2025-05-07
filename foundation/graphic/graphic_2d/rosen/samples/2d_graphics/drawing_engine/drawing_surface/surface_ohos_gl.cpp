@@ -15,82 +15,76 @@
 
 #include "surface_ohos_gl.h"
 
-#include <hilog/log.h>
 #include "window.h"
+#include <hilog/log.h>
 
 namespace OHOS {
 namespace Rosen {
-SurfaceOhosGl::SurfaceOhosGl(const sptr<Surface>& producer)
-    : SurfaceOhos(producer), frame_(nullptr)
-{
+SurfaceOhosGl::SurfaceOhosGl(const sptr<Surface> &producer)
+    : SurfaceOhos(producer), frame_(nullptr) {}
+
+SurfaceOhosGl::~SurfaceOhosGl() { frame_ = nullptr; }
+
+std::unique_ptr<SurfaceFrame> SurfaceOhosGl::RequestFrame(int32_t width,
+                                                          int32_t height) {
+  if (drawingProxy_ == nullptr) {
+    LOGE("drawingProxy_ is nullptr, can not RequestFrame");
+    return nullptr;
+  }
+  struct NativeWindow *nativeWindow = CreateNativeWindowFromSurface(&producer_);
+  if (nativeWindow == nullptr) {
+    return nullptr;
+  }
+
+  frame_ = std::make_unique<SurfaceFrameOhosGl>(width, height);
+  frame_->SetColorSpace(GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB);
+  frame_->SetSurface(static_cast<EGLSurface>(
+      drawingProxy_->CreateSurface((EGLNativeWindowType)nativeWindow)));
+  NativeWindowHandleOpt(nativeWindow, SET_BUFFER_GEOMETRY, frame_->GetWidth(),
+                        frame_->GetHeight());
+  NativeWindowHandleOpt(nativeWindow, SET_COLOR_GAMUT, frame_->GetColorSpace());
+  drawingProxy_->MakeCurrent();
+
+  std::unique_ptr<SurfaceFrame> ret(std::move(frame_));
+  DestoryNativeWindow(nativeWindow);
+  return ret;
 }
 
-SurfaceOhosGl::~SurfaceOhosGl()
-{
-    frame_ = nullptr;
+std::unique_ptr<SurfaceFrame>
+SurfaceOhosGl::NativeRequestFrame(int32_t width, int32_t height) {
+  return RequestFrame(width, height);
 }
 
-std::unique_ptr<SurfaceFrame> SurfaceOhosGl::RequestFrame(int32_t width, int32_t height)
-{
-    if (drawingProxy_ == nullptr) {
-        LOGE("drawingProxy_ is nullptr, can not RequestFrame");
-        return nullptr;
-    }
-    struct NativeWindow* nativeWindow = CreateNativeWindowFromSurface(&producer_);
-    if (nativeWindow == nullptr) {
-        return nullptr;
-    }
-
-    frame_ = std::make_unique<SurfaceFrameOhosGl>(width, height);
-    frame_->SetColorSpace(GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB);
-    frame_->SetSurface(static_cast<EGLSurface>(drawingProxy_->CreateSurface((EGLNativeWindowType)nativeWindow)));
-    NativeWindowHandleOpt(nativeWindow, SET_BUFFER_GEOMETRY, frame_->GetWidth(), frame_->GetHeight());
-    NativeWindowHandleOpt(nativeWindow, SET_COLOR_GAMUT, frame_->GetColorSpace());
-    drawingProxy_->MakeCurrent();
-
-    std::unique_ptr<SurfaceFrame> ret(std::move(frame_));
-    DestoryNativeWindow(nativeWindow);
-    return ret;
+bool SurfaceOhosGl::NativeFlushFrame(std::unique_ptr<SurfaceFrame> &frame) {
+  return FlushFrame(frame);
 }
 
-std::unique_ptr<SurfaceFrame> SurfaceOhosGl::NativeRequestFrame(int32_t width, int32_t height)
-{
-    return RequestFrame(width, height);
+bool SurfaceOhosGl::FlushFrame(std::unique_ptr<SurfaceFrame> &frame) {
+  if (drawingProxy_ == nullptr) {
+    LOGE("drawingProxy_ is nullptr, can not FlushFrame");
+    return false;
+  }
+  // gpu render flush
+  drawingProxy_->RenderFrame();
+  drawingProxy_->SwapBuffers();
+  return true;
 }
 
-bool SurfaceOhosGl::NativeFlushFrame(std::unique_ptr<SurfaceFrame>& frame)
-{
-    return FlushFrame(frame);
+SkCanvas *SurfaceOhosGl::GetSkCanvas(std::unique_ptr<SurfaceFrame> &frame) {
+  if (drawingProxy_ == nullptr) {
+    LOGE("drawingProxy_ is nullptr, can not GetSkCanvas");
+    return nullptr;
+  }
+  return drawingProxy_->AcquireSkCanvas(frame);
 }
 
-bool SurfaceOhosGl::FlushFrame(std::unique_ptr<SurfaceFrame>& frame)
-{
-    if (drawingProxy_ == nullptr) {
-        LOGE("drawingProxy_ is nullptr, can not FlushFrame");
-        return false;
-    }
-    // gpu render flush
-    drawingProxy_->RenderFrame();
-    drawingProxy_->SwapBuffers();
-    return true;
-}
-
-SkCanvas* SurfaceOhosGl::GetSkCanvas(std::unique_ptr<SurfaceFrame>& frame)
-{
-    if (drawingProxy_ == nullptr) {
-        LOGE("drawingProxy_ is nullptr, can not GetSkCanvas");
-        return nullptr;
-    }
-    return drawingProxy_->AcquireSkCanvas(frame);
-}
-
-Drawing::Canvas* SurfaceOhosGl::GetCanvas(std::unique_ptr<SurfaceFrame>& frame)
-{
-    if (drawingProxy_ == nullptr) {
-        LOGE("drawingProxy_ is nullptr, can not GetSkCanvas");
-        return nullptr;
-    }
-    return drawingProxy_->AcquireDrCanvas(frame);
+Drawing::Canvas *
+SurfaceOhosGl::GetCanvas(std::unique_ptr<SurfaceFrame> &frame) {
+  if (drawingProxy_ == nullptr) {
+    LOGE("drawingProxy_ is nullptr, can not GetSkCanvas");
+    return nullptr;
+  }
+  return drawingProxy_->AcquireDrCanvas(frame);
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -28,19 +28,19 @@
 
 namespace OHOS::Ace {
 class FaContext : public Context {
-    DECLARE_ACE_TYPE(FaContext, Context);
+  DECLARE_ACE_TYPE(FaContext, Context);
 
 public:
-    FaContext();
-    ~FaContext() override = default;
-    void Parse(const std::string& contents) override;
-    const RefPtr<FaAppInfo>& GetAppInfo() const;
-    const RefPtr<FaHapModuleInfo>& GetHapModuleInfo() const;
+  FaContext();
+  ~FaContext() override = default;
+  void Parse(const std::string &contents) override;
+  const RefPtr<FaAppInfo> &GetAppInfo() const;
+  const RefPtr<FaHapModuleInfo> &GetHapModuleInfo() const;
 
 private:
-    RefPtr<FaAppInfo> appInfo_;
-    RefPtr<FaHapModuleInfo> hapModuleInfo_;
-    ACE_DISALLOW_COPY_AND_MOVE(FaContext);
+  RefPtr<FaAppInfo> appInfo_;
+  RefPtr<FaHapModuleInfo> hapModuleInfo_;
+  ACE_DISALLOW_COPY_AND_MOVE(FaContext);
 };
 } // namespace OHOS::Ace
 

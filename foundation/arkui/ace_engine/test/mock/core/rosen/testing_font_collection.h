@@ -25,22 +25,21 @@
 namespace OHOS::Ace::Testing {
 class TestingFontCollection {
 public:
-    TestingFontCollection() = default;
-    virtual ~TestingFontCollection() = default;
+  TestingFontCollection() = default;
+  virtual ~TestingFontCollection() = default;
 
-    static std::shared_ptr<TestingFontCollection> GetInstance(bool createWithICU = true)
-    {
-        return std::make_shared<TestingFontCollection>();
-    }
+  static std::shared_ptr<TestingFontCollection>
+  GetInstance(bool createWithICU = true) {
+    return std::make_shared<TestingFontCollection>();
+  }
 
 #ifdef USE_GRAPHIC_TEXT_GINE
-    static std::shared_ptr<TestingFontCollection> Create()
-    {
-        return std::make_shared<TestingFontCollection>();
-    }
+  static std::shared_ptr<TestingFontCollection> Create() {
+    return std::make_shared<TestingFontCollection>();
+  }
 
 private:
-    static std::shared_ptr<TestingFontCollection> instance;
+  static std::shared_ptr<TestingFontCollection> instance;
 #endif
 };
 } // namespace OHOS::Ace::Testing

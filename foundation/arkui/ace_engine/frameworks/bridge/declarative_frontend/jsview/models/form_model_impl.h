@@ -21,22 +21,26 @@
 namespace OHOS::Ace::Framework {
 class FormModelImpl : public OHOS::Ace::FormModel {
 public:
-    void Create(const RequestFormInfo& info) override;
-    void SetSize(const Dimension& width, const Dimension& height) override;
-    void SetDimension(int32_t value) override;
-    void AllowUpdate(bool value) override;
-    void SetModuleName(const std::string& value) override;
-    void SetOnAcquired(std::function<void(const std::string&)>&& onAcquired) override;
-    void SetOnError(std::function<void(const std::string&)>&& onError) override;
-    void SetOnUninstall(std::function<void(const std::string&)>&& onUninstall) override;
-    void SetOnRouter(std::function<void(const std::string&)>&& onRouter) override;
-    void SetOnLoad(std::function<void(const std::string&)>&& onLoad) override;
-    void SetVisible(VisibleType visible) override;
-    void SetVisibility(VisibleType visible) override;
-    void SetObscured(const std::vector<ObscuredReasons>& reasons) override;
-    int32_t RequestPublishFormWithSnapshot(const AAFwk::Want& want,
-        const std::string& formBindingDataStr,
-        std::function<void(int32_t, int64_t&, std::string&)> numCallBack) override;
+  void Create(const RequestFormInfo &info) override;
+  void SetSize(const Dimension &width, const Dimension &height) override;
+  void SetDimension(int32_t value) override;
+  void AllowUpdate(bool value) override;
+  void SetModuleName(const std::string &value) override;
+  void
+  SetOnAcquired(std::function<void(const std::string &)> &&onAcquired) override;
+  void SetOnError(std::function<void(const std::string &)> &&onError) override;
+  void SetOnUninstall(
+      std::function<void(const std::string &)> &&onUninstall) override;
+  void
+  SetOnRouter(std::function<void(const std::string &)> &&onRouter) override;
+  void SetOnLoad(std::function<void(const std::string &)> &&onLoad) override;
+  void SetVisible(VisibleType visible) override;
+  void SetVisibility(VisibleType visible) override;
+  void SetObscured(const std::vector<ObscuredReasons> &reasons) override;
+  int32_t RequestPublishFormWithSnapshot(
+      const AAFwk::Want &want, const std::string &formBindingDataStr,
+      std::function<void(int32_t, int64_t &, std::string &)> numCallBack)
+      override;
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_FORM_MODEL_IMPL_H

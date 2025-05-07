@@ -25,47 +25,45 @@ namespace OHOS::Ace::Framework {
 
 class PipelineContextHolder {
 public:
-    ~PipelineContextHolder()
-    {
-        if (pipelineContext_) {
-            auto taskExecutor = pipelineContext_->GetTaskExecutor();
-            // To guarantee the pipelineContext_ destruct in platform thread
-            auto context = AceType::RawPtr(pipelineContext_);
-            context->IncRefCount();
-            pipelineContext_.Reset();
-            taskExecutor->PostTask(
-                [context] { context->DecRefCount(); }, TaskExecutor::TaskType::PLATFORM, "ArkUIDecRefCount");
-        }
+  ~PipelineContextHolder() {
+    if (pipelineContext_) {
+      auto taskExecutor = pipelineContext_->GetTaskExecutor();
+      // To guarantee the pipelineContext_ destruct in platform thread
+      auto context = AceType::RawPtr(pipelineContext_);
+      context->IncRefCount();
+      pipelineContext_.Reset();
+      taskExecutor->PostTask([context] { context->DecRefCount(); },
+                             TaskExecutor::TaskType::PLATFORM,
+                             "ArkUIDecRefCount");
+    }
+  }
+
+  void Attach(const RefPtr<PipelineBase> &context) {
+    if (attached_) {
+      return;
+    }
+    if (!context) {
+      return;
     }
 
-    void Attach(const RefPtr<PipelineBase>& context)
-    {
-        if (attached_) {
-            return;
-        }
-        if (!context) {
-            return;
-        }
+    attached_ = true;
+    promise_.set_value(context);
+  }
 
-        attached_ = true;
-        promise_.set_value(context);
+  const RefPtr<PipelineBase> &Get() {
+    if (!pipelineContext_) {
+      pipelineContext_ = future_.get();
+      ACE_DCHECK(pipelineContext_);
     }
-
-    const RefPtr<PipelineBase>& Get()
-    {
-        if (!pipelineContext_) {
-            pipelineContext_ = future_.get();
-            ACE_DCHECK(pipelineContext_);
-        }
-        return pipelineContext_;
-    }
+    return pipelineContext_;
+  }
 
 private:
-    bool attached_ = false;
-    std::promise<RefPtr<PipelineBase>> promise_;
-    std::future<RefPtr<PipelineBase>> future_ = promise_.get_future();
-    RefPtr<PipelineBase> pipelineContext_;
+  bool attached_ = false;
+  std::promise<RefPtr<PipelineBase>> promise_;
+  std::future<RefPtr<PipelineBase>> future_ = promise_.get_future();
+  RefPtr<PipelineBase> pipelineContext_;
 };
 
-}
+} // namespace OHOS::Ace::Framework
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_UTILS_PIPELINE_CONTEXT_HOLDER_H

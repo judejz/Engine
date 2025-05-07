@@ -25,50 +25,47 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT RenderMouseListener final : public RenderProxy {
-    DECLARE_ACE_TYPE(RenderMouseListener, RenderProxy);
+  DECLARE_ACE_TYPE(RenderMouseListener, RenderProxy);
 
 public:
-    RenderMouseListener();
-    ~RenderMouseListener() override = default;
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
+  RenderMouseListener();
+  ~RenderMouseListener() override = default;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
 
-    void SetOnMouse(const MouseCallback& onMouse)
-    {
-        if (onMouse) {
-            recognizer_->SetOnMouse(onMouse);
-        }
+  void SetOnMouse(const MouseCallback &onMouse) {
+    if (onMouse) {
+      recognizer_->SetOnMouse(onMouse);
     }
+  }
 
-    void SetOnMouseHover(const MouseHoverCallback& onMouseHover)
-    {
-        if (onMouseHover) {
-            recognizer_->SetOnMouseHover(onMouseHover);
-        }
+  void SetOnMouseHover(const MouseHoverCallback &onMouseHover) {
+    if (onMouseHover) {
+      recognizer_->SetOnMouseHover(onMouseHover);
     }
+  }
 
-    void SetOnHover(const OnHoverCallback& onHover)
-    {
-        if (onHover) {
-            recognizer_->SetOnHover(onHover);
-        }
+  void SetOnHover(const OnHoverCallback &onHover) {
+    if (onHover) {
+      recognizer_->SetOnHover(onHover);
     }
+  }
 
-    void SetOnMouseHoverExit(const MouseHoverCallback& onMouseHoverExit)
-    {
-        if (onMouseHoverExit) {
-            recognizer_->SetOnMouseHoverExit(onMouseHoverExit);
-        }
+  void SetOnMouseHoverExit(const MouseHoverCallback &onMouseHoverExit) {
+    if (onMouseHoverExit) {
+      recognizer_->SetOnMouseHoverExit(onMouseHoverExit);
     }
+  }
 
-    void HandleMouseHoverEvent(MouseState mouseState) override;
-    void UpdateTouchRect() override;
+  void HandleMouseHoverEvent(MouseState mouseState) override;
+  void UpdateTouchRect() override;
 
 protected:
-    void OnMouseTestHit(const Offset& coordinateOffset, MouseRawResult& result) override;
+  void OnMouseTestHit(const Offset &coordinateOffset,
+                      MouseRawResult &result) override;
 
 private:
-    RefPtr<MouseRawRecognizer> recognizer_;
+  RefPtr<MouseRawRecognizer> recognizer_;
 };
 
 } // namespace OHOS::Ace

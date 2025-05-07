@@ -30,113 +30,131 @@
 namespace OHOS::Ace {
 
 class RosenRenderChart : public RenderChart {
-    DECLARE_ACE_TYPE(RosenRenderChart, RenderChart);
+  DECLARE_ACE_TYPE(RosenRenderChart, RenderChart);
 
 public:
-    RosenRenderChart() = default;
+  RosenRenderChart() = default;
 
-    ~RosenRenderChart() override = default;
+  ~RosenRenderChart() override = default;
 
 private:
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
-    void PaintDatas(RenderContext& context, const Rect& paintRect);
+  void PaintDatas(RenderContext &context, const Rect &paintRect);
 
-    void PaintHorizontalAxis(RenderContext& context, const Rect& paintRect);
+  void PaintHorizontalAxis(RenderContext &context, const Rect &paintRect);
 
-    void PaintVerticalAxis(RenderContext& context, const Offset& offset, const Rect& paintRect);
+  void PaintVerticalAxis(RenderContext &context, const Offset &offset,
+                         const Rect &paintRect);
 
-    Offset ConvertDataToPosition(const Rect& paintRegion, const PointInfo& point);
+  Offset ConvertDataToPosition(const Rect &paintRegion, const PointInfo &point);
 #ifndef USE_ROSEN_DRAWING
-    void SetEdgeStyle(const PointInfo& point, SkPaint& paint) const;
+  void SetEdgeStyle(const PointInfo &point, SkPaint &paint) const;
 
-    void PaintStylePoints(SkCanvas* canvas, const Rect& paintRegion, const MainChart& chartData);
+  void PaintStylePoints(SkCanvas *canvas, const Rect &paintRegion,
+                        const MainChart &chartData);
 
-    void PaintPoint(SkCanvas* canvas, const Offset& offset, SkPaint paint, const PointInfo& point);
+  void PaintPoint(SkCanvas *canvas, const Offset &offset, SkPaint paint,
+                  const PointInfo &point);
 
-    void PaintText(SkCanvas* canvas, const Rect& paintRegion, const MainChart& chartData);
+  void PaintText(SkCanvas *canvas, const Rect &paintRegion,
+                 const MainChart &chartData);
 
-    void PaintLinearGraph(SkCanvas* canvas, const Rect& paintRect);
+  void PaintLinearGraph(SkCanvas *canvas, const Rect &paintRect);
 
-    void PaintLineEdge(
-        SkCanvas* canvas, SkPath& path, const SegmentInfo segmentInfo, double thickness, bool drawGradient = false);
+  void PaintLineEdge(SkCanvas *canvas, SkPath &path,
+                     const SegmentInfo segmentInfo, double thickness,
+                     bool drawGradient = false);
 
-    void UpdateLineGradientPoint(const std::vector<LineInfo>& pointInfo, const MainChart& line, const Rect& paintRect);
+  void UpdateLineGradientPoint(const std::vector<LineInfo> &pointInfo,
+                               const MainChart &line, const Rect &paintRect);
 
-    void PaintLineGradient(
-        SkCanvas* canvas, SkPath& path, const Rect& paintRect, Color fillColor, const PointInfo& peekPoint);
+  void PaintLineGradient(SkCanvas *canvas, SkPath &path, const Rect &paintRect,
+                         Color fillColor, const PointInfo &peekPoint);
 
-    int32_t PaintLine(
-        uint32_t index, const std::vector<LineInfo>& line, SkPath& path, const MainChart& data, const Rect& paintRect);
+  int32_t PaintLine(uint32_t index, const std::vector<LineInfo> &line,
+                    SkPath &path, const MainChart &data, const Rect &paintRect);
 
-    void AddCubicPath(
-        SkPath& path, const Rect& paintRect, const std::vector<LineInfo>& line, uint32_t index, bool isEnd);
+  void AddCubicPath(SkPath &path, const Rect &paintRect,
+                    const std::vector<LineInfo> &line, uint32_t index,
+                    bool isEnd);
 
-    sk_sp<SkShader> CreateFillGradientShader(const Rect& paintRect, const Color& fillColor, double top);
+  sk_sp<SkShader> CreateFillGradientShader(const Rect &paintRect,
+                                           const Color &fillColor, double top);
 
-    void PaintBar(SkCanvas* canvas, SkPaint& paint, const std::vector<LineInfo>& barGroupData, const Rect& paintRect,
-        int32_t barGroupNum, int32_t barsAreaNum, int32_t barGroupIndex);
+  void PaintBar(SkCanvas *canvas, SkPaint &paint,
+                const std::vector<LineInfo> &barGroupData,
+                const Rect &paintRect, int32_t barGroupNum, int32_t barsAreaNum,
+                int32_t barGroupIndex);
 #else
-    void SetEdgeStyle(const PointInfo& point, RSPen& pen) const;
+  void SetEdgeStyle(const PointInfo &point, RSPen &pen) const;
 
-    void PaintStylePoints(
-        RSCanvas* canvas, const Rect& paintRegion, const MainChart& chartData);
+  void PaintStylePoints(RSCanvas *canvas, const Rect &paintRegion,
+                        const MainChart &chartData);
 
-    void PaintPoint(RSCanvas* canvas, const Offset& offset, RSPen pen,
-        RSBrush brush, const PointInfo& point);
+  void PaintPoint(RSCanvas *canvas, const Offset &offset, RSPen pen,
+                  RSBrush brush, const PointInfo &point);
 
-    void PaintText(RSCanvas* canvas, const Rect& paintRegion, const MainChart& chartData);
+  void PaintText(RSCanvas *canvas, const Rect &paintRegion,
+                 const MainChart &chartData);
 
-    void PaintLinearGraph(RSCanvas* canvas, const Rect& paintRect);
+  void PaintLinearGraph(RSCanvas *canvas, const Rect &paintRect);
 
-    void PaintLineEdge(RSCanvas* canvas, RSPath& path, const SegmentInfo segmentInfo,
-        double thickness, bool drawGradient = false);
+  void PaintLineEdge(RSCanvas *canvas, RSPath &path,
+                     const SegmentInfo segmentInfo, double thickness,
+                     bool drawGradient = false);
 
-    void UpdateLineGradientPoint(const std::vector<LineInfo>& pointInfo, const MainChart& line, const Rect& paintRect);
+  void UpdateLineGradientPoint(const std::vector<LineInfo> &pointInfo,
+                               const MainChart &line, const Rect &paintRect);
 
-    void PaintLineGradient(RSCanvas* canvas, RSPath& path, const Rect& paintRect,
-        Color fillColor, const PointInfo& peekPoint);
+  void PaintLineGradient(RSCanvas *canvas, RSPath &path, const Rect &paintRect,
+                         Color fillColor, const PointInfo &peekPoint);
 
-    int32_t PaintLine(uint32_t index, const std::vector<LineInfo>& line, RSPath& path,
-        const MainChart& data, const Rect& paintRect);
+  int32_t PaintLine(uint32_t index, const std::vector<LineInfo> &line,
+                    RSPath &path, const MainChart &data, const Rect &paintRect);
 
-    void AddCubicPath(RSPath& path, const Rect& paintRect, const std::vector<LineInfo>& line,
-        uint32_t index, bool isEnd);
+  void AddCubicPath(RSPath &path, const Rect &paintRect,
+                    const std::vector<LineInfo> &line, uint32_t index,
+                    bool isEnd);
 
-    std::shared_ptr<RSShaderEffect> CreateFillGradientShader(
-        const Rect& paintRect, const Color& fillColor, double top);
+  std::shared_ptr<RSShaderEffect>
+  CreateFillGradientShader(const Rect &paintRect, const Color &fillColor,
+                           double top);
 
-    void PaintBar(RSCanvas* canvas, RSPen& pen, RSBrush brush,
-        const std::vector<LineInfo>& barGroupData, const Rect& paintRect, int32_t barGroupNum, int32_t barsAreaNum,
-        int32_t barGroupIndex);
+  void PaintBar(RSCanvas *canvas, RSPen &pen, RSBrush brush,
+                const std::vector<LineInfo> &barGroupData,
+                const Rect &paintRect, int32_t barGroupNum, int32_t barsAreaNum,
+                int32_t barGroupIndex);
 #endif
 
-    Rect GetBarsAreaPaintRect(const Rect& paintRect, int32_t barsAreaIndex);
+  Rect GetBarsAreaPaintRect(const Rect &paintRect, int32_t barsAreaIndex);
 
-    Rect GetBarAreaPaintRect(
-        const Rect& barsAreaPaintRect, int32_t barGroupIndex, int32_t barGroupNumber, double barInterval);
+  Rect GetBarAreaPaintRect(const Rect &barsAreaPaintRect, int32_t barGroupIndex,
+                           int32_t barGroupNumber, double barInterval);
 
-    Offset CalculateControlA(const Offset& prev, const Offset& cur, const Offset& next);
+  Offset CalculateControlA(const Offset &prev, const Offset &cur,
+                           const Offset &next);
 
-    Offset CalculateControlB(const Offset& prev, const Offset& cur, const Offset& next);
+  Offset CalculateControlB(const Offset &prev, const Offset &cur,
+                           const Offset &next);
 
-    double tickOffset_ = 0.0;
-    double tickHorizontalOffset_ = 0.0;
+  double tickOffset_ = 0.0;
+  double tickHorizontalOffset_ = 0.0;
 
-    bool drawLine_ = false;
-    uint32_t startIndex_ = 0;
+  bool drawLine_ = false;
+  uint32_t startIndex_ = 0;
 
-    Offset startGradientPoint_;
-    Offset endGradientPoint_;
-    size_t startGradientIndex_ = 0;
-    size_t endGradientIndex_ = 0;
-    bool gradientOfLine_ = false;
-    Offset startOffset_;
-    double paintWidth_ = 0;
-    Color targetColor_;
-    bool wholeLineGradient_ = false;
+  Offset startGradientPoint_;
+  Offset endGradientPoint_;
+  size_t startGradientIndex_ = 0;
+  size_t endGradientIndex_ = 0;
+  bool gradientOfLine_ = false;
+  Offset startOffset_;
+  double paintWidth_ = 0;
+  Color targetColor_;
+  bool wholeLineGradient_ = false;
 };
 
 } // namespace OHOS::Ace

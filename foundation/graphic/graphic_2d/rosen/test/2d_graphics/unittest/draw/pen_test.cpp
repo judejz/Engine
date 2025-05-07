@@ -25,10 +25,10 @@ namespace Rosen {
 namespace Drawing {
 class PenTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void PenTest::SetUpTestCase() {}
@@ -43,10 +43,9 @@ void PenTest::TearDown() {}
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, CreateAndDestroy001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
+HWTEST_F(PenTest, CreateAndDestroy001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
 }
 
 /**
@@ -56,13 +55,12 @@ HWTEST_F(PenTest, CreateAndDestroy001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, CopyConstructor001, TestSize.Level1)
-{
-    Pen oldPen;
-    Pen pen{oldPen};
-    ASSERT_TRUE(pen == oldPen);
-    pen.SetWidth(1);
-    ASSERT_TRUE(pen != oldPen);
+HWTEST_F(PenTest, CopyConstructor001, TestSize.Level1) {
+  Pen oldPen;
+  Pen pen{oldPen};
+  ASSERT_TRUE(pen == oldPen);
+  pen.SetWidth(1);
+  ASSERT_TRUE(pen != oldPen);
 }
 
 /**
@@ -72,11 +70,10 @@ HWTEST_F(PenTest, CopyConstructor001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, CreateByColor001, TestSize.Level1)
-{
-    Color color = Color(255, 255, 255, 255);
-    auto pen = std::make_unique<Pen>(color);
-    ASSERT_TRUE(pen != nullptr);
+HWTEST_F(PenTest, CreateByColor001, TestSize.Level1) {
+  Color color = Color(255, 255, 255, 255);
+  auto pen = std::make_unique<Pen>(color);
+  ASSERT_TRUE(pen != nullptr);
 }
 
 /**
@@ -86,11 +83,10 @@ HWTEST_F(PenTest, CreateByColor001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, CreateByColor002, TestSize.Level1)
-{
-    Color color = Color(11, 12, 13, 14);
-    auto pen = std::make_unique<Pen>(color);
-    ASSERT_TRUE(pen != nullptr);
+HWTEST_F(PenTest, CreateByColor002, TestSize.Level1) {
+  Color color = Color(11, 12, 13, 14);
+  auto pen = std::make_unique<Pen>(color);
+  ASSERT_TRUE(pen != nullptr);
 }
 
 /**
@@ -100,10 +96,9 @@ HWTEST_F(PenTest, CreateByColor002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, CreateByRGBA001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>(255);
-    ASSERT_TRUE(pen != nullptr);
+HWTEST_F(PenTest, CreateByRGBA001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>(255);
+  ASSERT_TRUE(pen != nullptr);
 }
 
 /**
@@ -113,10 +108,9 @@ HWTEST_F(PenTest, CreateByRGBA001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, CreateByRGBA002, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>(100);
-    ASSERT_TRUE(pen != nullptr);
+HWTEST_F(PenTest, CreateByRGBA002, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>(100);
+  ASSERT_TRUE(pen != nullptr);
 }
 
 /**
@@ -126,14 +120,13 @@ HWTEST_F(PenTest, CreateByRGBA002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfColor001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    Color color;
-    pen->SetColor(color);
-    auto colorNew = pen->GetColor();
-    EXPECT_TRUE(color == colorNew);
+HWTEST_F(PenTest, GetterAndSetterOfColor001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  Color color;
+  pen->SetColor(color);
+  auto colorNew = pen->GetColor();
+  EXPECT_TRUE(color == colorNew);
 }
 
 /**
@@ -143,14 +136,13 @@ HWTEST_F(PenTest, GetterAndSetterOfColor001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfColor002, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    Color color = Color(11, 12, 13, 14);
-    pen->SetColor(color);
-    auto colorNew = pen->GetColor();
-    EXPECT_TRUE(color == colorNew);
+HWTEST_F(PenTest, GetterAndSetterOfColor002, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  Color color = Color(11, 12, 13, 14);
+  pen->SetColor(color);
+  auto colorNew = pen->GetColor();
+  EXPECT_TRUE(color == colorNew);
 }
 
 /**
@@ -160,11 +152,10 @@ HWTEST_F(PenTest, GetterAndSetterOfColor002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, SetColor001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    pen->SetColor(255); // color value
+HWTEST_F(PenTest, SetColor001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  pen->SetColor(255); // color value
 }
 
 /**
@@ -174,11 +165,10 @@ HWTEST_F(PenTest, SetColor001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, SetColor002, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    pen->SetColor(100); // color value
+HWTEST_F(PenTest, SetColor002, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  pen->SetColor(100); // color value
 }
 
 /**
@@ -188,11 +178,10 @@ HWTEST_F(PenTest, SetColor002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, SetARGB001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    pen->SetARGB(100, 100, 10, 1); // color value
+HWTEST_F(PenTest, SetARGB001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  pen->SetARGB(100, 100, 10, 1); // color value
 }
 
 /**
@@ -202,11 +191,10 @@ HWTEST_F(PenTest, SetARGB001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, SetARGB002, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>(11);
-    ASSERT_TRUE(pen != nullptr);
-    pen->SetARGB(100, 2, 10, 0); // color value
+HWTEST_F(PenTest, SetARGB002, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>(11);
+  ASSERT_TRUE(pen != nullptr);
+  pen->SetARGB(100, 2, 10, 0); // color value
 }
 
 /**
@@ -216,18 +204,20 @@ HWTEST_F(PenTest, SetARGB002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetColor4f001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    auto colorSpace = std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::NO_TYPE);
-    Color4f color4f = { 1.5f, 2.5f, 3.5f, 4.5f };
-    pen->SetColor(color4f, colorSpace);
-    Color4f expectColor4f = { 1.0f, 1.0f, 1.0f, 1.0f };
-    EXPECT_TRUE(std::abs(expectColor4f.redF_ - pen->GetColor4f().redF_) < 0.01);
-    EXPECT_TRUE(std::abs(expectColor4f.greenF_ - pen->GetColor4f().greenF_) < 0.01);
-    EXPECT_TRUE(std::abs(expectColor4f.blueF_ - pen->GetColor4f().blueF_) < 0.01);
-    EXPECT_TRUE(std::abs(expectColor4f.alphaF_ - pen->GetColor4f().alphaF_) < 0.01);
+HWTEST_F(PenTest, GetColor4f001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  auto colorSpace =
+      std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::NO_TYPE);
+  Color4f color4f = {1.5f, 2.5f, 3.5f, 4.5f};
+  pen->SetColor(color4f, colorSpace);
+  Color4f expectColor4f = {1.0f, 1.0f, 1.0f, 1.0f};
+  EXPECT_TRUE(std::abs(expectColor4f.redF_ - pen->GetColor4f().redF_) < 0.01);
+  EXPECT_TRUE(std::abs(expectColor4f.greenF_ - pen->GetColor4f().greenF_) <
+              0.01);
+  EXPECT_TRUE(std::abs(expectColor4f.blueF_ - pen->GetColor4f().blueF_) < 0.01);
+  EXPECT_TRUE(std::abs(expectColor4f.alphaF_ - pen->GetColor4f().alphaF_) <
+              0.01);
 }
 
 /**
@@ -237,18 +227,20 @@ HWTEST_F(PenTest, GetColor4f001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetColor4f002, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    auto colorSpace = std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::SRGB);
-    Color4f color4f = { -10.5f, -20.5f, -30.5f, -40.5f };
-    pen->SetColor(color4f, colorSpace);
-    Color4f expectColor4f = { 0.0f, 0.0f, 0.0f, 0.0f };
-    EXPECT_TRUE(std::abs(expectColor4f.redF_ - pen->GetColor4f().redF_) < 0.01);
-    EXPECT_TRUE(std::abs(expectColor4f.greenF_ - pen->GetColor4f().greenF_) < 0.01);
-    EXPECT_TRUE(std::abs(expectColor4f.blueF_ - pen->GetColor4f().blueF_) < 0.01);
-    EXPECT_TRUE(std::abs(expectColor4f.alphaF_ - pen->GetColor4f().alphaF_) < 0.01);
+HWTEST_F(PenTest, GetColor4f002, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  auto colorSpace =
+      std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::SRGB);
+  Color4f color4f = {-10.5f, -20.5f, -30.5f, -40.5f};
+  pen->SetColor(color4f, colorSpace);
+  Color4f expectColor4f = {0.0f, 0.0f, 0.0f, 0.0f};
+  EXPECT_TRUE(std::abs(expectColor4f.redF_ - pen->GetColor4f().redF_) < 0.01);
+  EXPECT_TRUE(std::abs(expectColor4f.greenF_ - pen->GetColor4f().greenF_) <
+              0.01);
+  EXPECT_TRUE(std::abs(expectColor4f.blueF_ - pen->GetColor4f().blueF_) < 0.01);
+  EXPECT_TRUE(std::abs(expectColor4f.alphaF_ - pen->GetColor4f().alphaF_) <
+              0.01);
 }
 
 /**
@@ -258,18 +250,20 @@ HWTEST_F(PenTest, GetColor4f002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetColor4f003, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    auto colorSpace = std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::SRGB);
-    Color4f color4f = { 0.3f, 0.4f, 0.5f, 0.6f };
-    pen->SetColor(color4f, colorSpace);
-    Color4f expectColor4f = { 0.3f, 0.4f, 0.5f, 0.6f };
-    EXPECT_TRUE(std::abs(expectColor4f.redF_ - pen->GetColor4f().redF_) < 0.01);
-    EXPECT_TRUE(std::abs(expectColor4f.greenF_ - pen->GetColor4f().greenF_) < 0.01);
-    EXPECT_TRUE(std::abs(expectColor4f.blueF_ - pen->GetColor4f().blueF_) < 0.01);
-    EXPECT_TRUE(std::abs(expectColor4f.alphaF_ - pen->GetColor4f().alphaF_) < 0.01);
+HWTEST_F(PenTest, GetColor4f003, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  auto colorSpace =
+      std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::SRGB);
+  Color4f color4f = {0.3f, 0.4f, 0.5f, 0.6f};
+  pen->SetColor(color4f, colorSpace);
+  Color4f expectColor4f = {0.3f, 0.4f, 0.5f, 0.6f};
+  EXPECT_TRUE(std::abs(expectColor4f.redF_ - pen->GetColor4f().redF_) < 0.01);
+  EXPECT_TRUE(std::abs(expectColor4f.greenF_ - pen->GetColor4f().greenF_) <
+              0.01);
+  EXPECT_TRUE(std::abs(expectColor4f.blueF_ - pen->GetColor4f().blueF_) < 0.01);
+  EXPECT_TRUE(std::abs(expectColor4f.alphaF_ - pen->GetColor4f().alphaF_) <
+              0.01);
 }
 
 /**
@@ -279,14 +273,14 @@ HWTEST_F(PenTest, GetColor4f003, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetColorSpace001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    auto colorSpace = std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::SRGB_LINEAR);
-    Color4f color4f;
-    pen->SetColor(color4f, colorSpace);
-    ASSERT_EQ(colorSpace, pen->GetColorSpace());
+HWTEST_F(PenTest, GetColorSpace001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  auto colorSpace =
+      std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::SRGB_LINEAR);
+  Color4f color4f;
+  pen->SetColor(color4f, colorSpace);
+  ASSERT_EQ(colorSpace, pen->GetColorSpace());
 }
 
 /**
@@ -296,14 +290,14 @@ HWTEST_F(PenTest, GetColorSpace001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetColorSpace002, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    auto colorSpace = std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::SRGB);
-    Color4f color4f;
-    pen->SetColor(color4f, colorSpace);
-    ASSERT_EQ(colorSpace, pen->GetColorSpace());
+HWTEST_F(PenTest, GetColorSpace002, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  auto colorSpace =
+      std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::SRGB);
+  Color4f color4f;
+  pen->SetColor(color4f, colorSpace);
+  ASSERT_EQ(colorSpace, pen->GetColorSpace());
 }
 
 /**
@@ -313,14 +307,14 @@ HWTEST_F(PenTest, GetColorSpace002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, SetColorWith2001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    Color4f color4f;
-    auto colorSpace = std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::SRGB);
-    ASSERT_TRUE(colorSpace != nullptr);
-    pen->SetColor(color4f, colorSpace);
+HWTEST_F(PenTest, SetColorWith2001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  Color4f color4f;
+  auto colorSpace =
+      std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::SRGB);
+  ASSERT_TRUE(colorSpace != nullptr);
+  pen->SetColor(color4f, colorSpace);
 }
 
 /**
@@ -330,14 +324,14 @@ HWTEST_F(PenTest, SetColorWith2001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, SetColorWith2002, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    Color4f color4f;
-    auto colorSpace = std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::REF_IMAGE);
-    ASSERT_TRUE(colorSpace != nullptr);
-    pen->SetColor(color4f, colorSpace);
+HWTEST_F(PenTest, SetColorWith2002, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  Color4f color4f;
+  auto colorSpace =
+      std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::REF_IMAGE);
+  ASSERT_TRUE(colorSpace != nullptr);
+  pen->SetColor(color4f, colorSpace);
 }
 
 /**
@@ -347,13 +341,12 @@ HWTEST_F(PenTest, SetColorWith2002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfAlpha001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    uint32_t alpha = 1;
-    pen->SetAlpha(alpha);
-    ASSERT_EQ(alpha, pen->GetAlpha());
+HWTEST_F(PenTest, GetterAndSetterOfAlpha001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  uint32_t alpha = 1;
+  pen->SetAlpha(alpha);
+  ASSERT_EQ(alpha, pen->GetAlpha());
 }
 
 /**
@@ -363,13 +356,12 @@ HWTEST_F(PenTest, GetterAndSetterOfAlpha001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfAlpha002, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    uint32_t alpha = 0;
-    pen->SetAlpha(alpha);
-    ASSERT_EQ(alpha, pen->GetAlpha());
+HWTEST_F(PenTest, GetterAndSetterOfAlpha002, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  uint32_t alpha = 0;
+  pen->SetAlpha(alpha);
+  ASSERT_EQ(alpha, pen->GetAlpha());
 }
 
 /**
@@ -379,13 +371,12 @@ HWTEST_F(PenTest, GetterAndSetterOfAlpha002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfAlphaf001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    scalar alpha = 0;
-    pen->SetAlphaF(alpha);
-    ASSERT_TRUE(IsScalarAlmostEqual(alpha, pen->GetAlphaF()));
+HWTEST_F(PenTest, GetterAndSetterOfAlphaf001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  scalar alpha = 0;
+  pen->SetAlphaF(alpha);
+  ASSERT_TRUE(IsScalarAlmostEqual(alpha, pen->GetAlphaF()));
 }
 
 /**
@@ -395,13 +386,12 @@ HWTEST_F(PenTest, GetterAndSetterOfAlphaf001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfWidth001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    scalar w = 0;
-    pen->SetWidth(w);
-    ASSERT_TRUE(IsScalarAlmostEqual(w, pen->GetWidth()));
+HWTEST_F(PenTest, GetterAndSetterOfWidth001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  scalar w = 0;
+  pen->SetWidth(w);
+  ASSERT_TRUE(IsScalarAlmostEqual(w, pen->GetWidth()));
 }
 
 /**
@@ -411,11 +401,10 @@ HWTEST_F(PenTest, GetterAndSetterOfWidth001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, SetAlphaF001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    pen->SetAlphaF(0.5f);
+HWTEST_F(PenTest, SetAlphaF001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  pen->SetAlphaF(0.5f);
 }
 
 /**
@@ -425,11 +414,10 @@ HWTEST_F(PenTest, SetAlphaF001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, SetAlphaF002, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    pen->SetAlphaF(15.0f);
+HWTEST_F(PenTest, SetAlphaF002, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  pen->SetAlphaF(15.0f);
 }
 
 /**
@@ -439,13 +427,12 @@ HWTEST_F(PenTest, SetAlphaF002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfMiterLimit001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    pen->SetMiterLimit(100.0f);
-    auto limit = pen->GetMiterLimit();
-    ASSERT_EQ(limit, 100.0f);
+HWTEST_F(PenTest, GetterAndSetterOfMiterLimit001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  pen->SetMiterLimit(100.0f);
+  auto limit = pen->GetMiterLimit();
+  ASSERT_EQ(limit, 100.0f);
 }
 
 /**
@@ -455,13 +442,12 @@ HWTEST_F(PenTest, GetterAndSetterOfMiterLimit001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfMiterLimit002, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    pen->SetMiterLimit(20.5f);
-    auto limit = pen->GetMiterLimit();
-    ASSERT_EQ(limit, 20.5f);
+HWTEST_F(PenTest, GetterAndSetterOfMiterLimit002, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  pen->SetMiterLimit(20.5f);
+  auto limit = pen->GetMiterLimit();
+  ASSERT_EQ(limit, 20.5f);
 }
 
 /**
@@ -471,12 +457,11 @@ HWTEST_F(PenTest, GetterAndSetterOfMiterLimit002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfCapStyle001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    pen->SetCapStyle(Pen::CapStyle::FLAT_CAP);
-    ASSERT_EQ(Pen::CapStyle::FLAT_CAP, pen->GetCapStyle());
+HWTEST_F(PenTest, GetterAndSetterOfCapStyle001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  pen->SetCapStyle(Pen::CapStyle::FLAT_CAP);
+  ASSERT_EQ(Pen::CapStyle::FLAT_CAP, pen->GetCapStyle());
 }
 
 /**
@@ -486,12 +471,11 @@ HWTEST_F(PenTest, GetterAndSetterOfCapStyle001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfCapStyle002, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    pen->SetCapStyle(Pen::CapStyle::ROUND_CAP);
-    ASSERT_EQ(Pen::CapStyle::ROUND_CAP, pen->GetCapStyle());
+HWTEST_F(PenTest, GetterAndSetterOfCapStyle002, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  pen->SetCapStyle(Pen::CapStyle::ROUND_CAP);
+  ASSERT_EQ(Pen::CapStyle::ROUND_CAP, pen->GetCapStyle());
 }
 
 /**
@@ -501,12 +485,11 @@ HWTEST_F(PenTest, GetterAndSetterOfCapStyle002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfJoinStyle001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    pen->SetJoinStyle(Pen::JoinStyle::ROUND_JOIN);
-    ASSERT_EQ(Pen::JoinStyle::ROUND_JOIN, pen->GetJoinStyle());
+HWTEST_F(PenTest, GetterAndSetterOfJoinStyle001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  pen->SetJoinStyle(Pen::JoinStyle::ROUND_JOIN);
+  ASSERT_EQ(Pen::JoinStyle::ROUND_JOIN, pen->GetJoinStyle());
 }
 
 /**
@@ -516,12 +499,11 @@ HWTEST_F(PenTest, GetterAndSetterOfJoinStyle001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfJoinStyle002, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    pen->SetJoinStyle(Pen::JoinStyle::BEVEL_JOIN);
-    ASSERT_EQ(Pen::JoinStyle::BEVEL_JOIN, pen->GetJoinStyle());
+HWTEST_F(PenTest, GetterAndSetterOfJoinStyle002, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  pen->SetJoinStyle(Pen::JoinStyle::BEVEL_JOIN);
+  ASSERT_EQ(Pen::JoinStyle::BEVEL_JOIN, pen->GetJoinStyle());
 }
 
 /**
@@ -531,12 +513,11 @@ HWTEST_F(PenTest, GetterAndSetterOfJoinStyle002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfBlendMode001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    pen->SetBlendMode(BlendMode::SRC_IN);
-    ASSERT_EQ(BlendMode::SRC_IN, pen->GetBlendMode());
+HWTEST_F(PenTest, GetterAndSetterOfBlendMode001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  pen->SetBlendMode(BlendMode::SRC_IN);
+  ASSERT_EQ(BlendMode::SRC_IN, pen->GetBlendMode());
 }
 
 /**
@@ -546,12 +527,11 @@ HWTEST_F(PenTest, GetterAndSetterOfBlendMode001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfBlendMode002, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    pen->SetBlendMode(BlendMode::SRC_ATOP);
-    ASSERT_EQ(BlendMode::SRC_ATOP, pen->GetBlendMode());
+HWTEST_F(PenTest, GetterAndSetterOfBlendMode002, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  pen->SetBlendMode(BlendMode::SRC_ATOP);
+  ASSERT_EQ(BlendMode::SRC_ATOP, pen->GetBlendMode());
 }
 
 /**
@@ -561,13 +541,12 @@ HWTEST_F(PenTest, GetterAndSetterOfBlendMode002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfBlender001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    std::shared_ptr<Blender> blender = std::make_unique<Blender>();
-    pen->SetBlender(blender);
-    ASSERT_EQ(blender, pen->GetBlender());
+HWTEST_F(PenTest, GetterAndSetterOfBlender001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  std::shared_ptr<Blender> blender = std::make_unique<Blender>();
+  pen->SetBlender(blender);
+  ASSERT_EQ(blender, pen->GetBlender());
 }
 
 /**
@@ -577,13 +556,12 @@ HWTEST_F(PenTest, GetterAndSetterOfBlender001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfBlenderEnabled001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    pen->SetBlenderEnabled(true);
-    auto result = pen->GetBlenderEnabled();
-    EXPECT_TRUE(result == true);
+HWTEST_F(PenTest, GetterAndSetterOfBlenderEnabled001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  pen->SetBlenderEnabled(true);
+  auto result = pen->GetBlenderEnabled();
+  EXPECT_TRUE(result == true);
 }
 
 /**
@@ -593,13 +571,12 @@ HWTEST_F(PenTest, GetterAndSetterOfBlenderEnabled001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfBlenderEnabled002, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    pen->SetBlenderEnabled(false);
-    auto result = pen->GetBlenderEnabled();
-    EXPECT_TRUE(result == false);
+HWTEST_F(PenTest, GetterAndSetterOfBlenderEnabled002, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  pen->SetBlenderEnabled(false);
+  auto result = pen->GetBlenderEnabled();
+  EXPECT_TRUE(result == false);
 }
 
 /**
@@ -609,13 +586,12 @@ HWTEST_F(PenTest, GetterAndSetterOfBlenderEnabled002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfAntiAlias001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    pen->SetAntiAlias(true);
-    auto result = pen->IsAntiAlias();
-    EXPECT_TRUE(result == true);
+HWTEST_F(PenTest, GetterAndSetterOfAntiAlias001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  pen->SetAntiAlias(true);
+  auto result = pen->IsAntiAlias();
+  EXPECT_TRUE(result == true);
 }
 
 /**
@@ -625,13 +601,12 @@ HWTEST_F(PenTest, GetterAndSetterOfAntiAlias001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfAntiAlias002, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    pen->SetAntiAlias(false);
-    auto result = pen->IsAntiAlias();
-    EXPECT_TRUE(result == false);
+HWTEST_F(PenTest, GetterAndSetterOfAntiAlias002, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  pen->SetAntiAlias(false);
+  auto result = pen->IsAntiAlias();
+  EXPECT_TRUE(result == false);
 }
 
 /**
@@ -641,15 +616,15 @@ HWTEST_F(PenTest, GetterAndSetterOfAntiAlias002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfPathEffect001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    auto pathEffect = std::make_shared<PathEffect>(PathEffect::PathEffectType::DASH, 0.2f);
-    ASSERT_TRUE(pathEffect != nullptr);
-    pen->SetPathEffect(pathEffect);
-    auto result = pen->GetPathEffect();
-    EXPECT_TRUE(result == pathEffect);
+HWTEST_F(PenTest, GetterAndSetterOfPathEffect001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  auto pathEffect =
+      std::make_shared<PathEffect>(PathEffect::PathEffectType::DASH, 0.2f);
+  ASSERT_TRUE(pathEffect != nullptr);
+  pen->SetPathEffect(pathEffect);
+  auto result = pen->GetPathEffect();
+  EXPECT_TRUE(result == pathEffect);
 }
 
 /**
@@ -659,15 +634,15 @@ HWTEST_F(PenTest, GetterAndSetterOfPathEffect001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfPathEffect002, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    auto pathEffect = std::make_shared<PathEffect>(PathEffect::PathEffectType::COMPOSE, 0.1f);
-    ASSERT_TRUE(pathEffect != nullptr);
-    pen->SetPathEffect(pathEffect);
-    auto result = pen->GetPathEffect();
-    EXPECT_TRUE(result == pathEffect);
+HWTEST_F(PenTest, GetterAndSetterOfPathEffect002, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  auto pathEffect =
+      std::make_shared<PathEffect>(PathEffect::PathEffectType::COMPOSE, 0.1f);
+  ASSERT_TRUE(pathEffect != nullptr);
+  pen->SetPathEffect(pathEffect);
+  auto result = pen->GetPathEffect();
+  EXPECT_TRUE(result == pathEffect);
 }
 
 /**
@@ -677,15 +652,14 @@ HWTEST_F(PenTest, GetterAndSetterOfPathEffect002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfFilter001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    Filter filter;
-    pen->SetFilter(filter);
-    auto result = pen->GetFilter();
-    EXPECT_EQ(result, filter);
-    EXPECT_TRUE(pen->HasFilter());
+HWTEST_F(PenTest, GetterAndSetterOfFilter001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  Filter filter;
+  pen->SetFilter(filter);
+  auto result = pen->GetFilter();
+  EXPECT_EQ(result, filter);
+  EXPECT_TRUE(pen->HasFilter());
 }
 
 /**
@@ -695,15 +669,14 @@ HWTEST_F(PenTest, GetterAndSetterOfFilter001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfFilter002, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>(255);
-    ASSERT_TRUE(pen != nullptr);
-    Filter filter;
-    pen->SetFilter(filter);
-    auto result = pen->GetFilter();
-    EXPECT_EQ(result, filter);
-    EXPECT_TRUE(pen->HasFilter());
+HWTEST_F(PenTest, GetterAndSetterOfFilter002, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>(255);
+  ASSERT_TRUE(pen != nullptr);
+  Filter filter;
+  pen->SetFilter(filter);
+  auto result = pen->GetFilter();
+  EXPECT_EQ(result, filter);
+  EXPECT_TRUE(pen->HasFilter());
 }
 
 /**
@@ -713,15 +686,14 @@ HWTEST_F(PenTest, GetterAndSetterOfFilter002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfShaderEffect001, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    auto shaderEffect = ShaderEffect::CreateColorShader(1);
-    ASSERT_TRUE(shaderEffect != nullptr);
-    pen->SetShaderEffect(shaderEffect);
-    auto result = pen->GetShaderEffect();
-    EXPECT_EQ(result, shaderEffect);
+HWTEST_F(PenTest, GetterAndSetterOfShaderEffect001, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  auto shaderEffect = ShaderEffect::CreateColorShader(1);
+  ASSERT_TRUE(shaderEffect != nullptr);
+  pen->SetShaderEffect(shaderEffect);
+  auto result = pen->GetShaderEffect();
+  EXPECT_EQ(result, shaderEffect);
 }
 
 /**
@@ -731,16 +703,16 @@ HWTEST_F(PenTest, GetterAndSetterOfShaderEffect001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfPathEffect003, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    auto pathEffect = std::make_shared<PathEffect>(PathEffect::PathEffectType::NO_TYPE, 0.5f);
-    ASSERT_TRUE(pathEffect != nullptr);
-    pen->SetPathEffect(pathEffect);
-    auto result = pen->GetPathEffect();
-    EXPECT_EQ(result, pathEffect);
-    pen->Reset();
+HWTEST_F(PenTest, GetterAndSetterOfPathEffect003, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  auto pathEffect =
+      std::make_shared<PathEffect>(PathEffect::PathEffectType::NO_TYPE, 0.5f);
+  ASSERT_TRUE(pathEffect != nullptr);
+  pen->SetPathEffect(pathEffect);
+  auto result = pen->GetPathEffect();
+  EXPECT_EQ(result, pathEffect);
+  pen->Reset();
 }
 
 /**
@@ -750,16 +722,16 @@ HWTEST_F(PenTest, GetterAndSetterOfPathEffect003, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetterAndSetterOfPathEffect004, TestSize.Level1)
-{
-    auto pen = std::make_unique<Pen>();
-    ASSERT_TRUE(pen != nullptr);
-    auto pathEffect = std::make_shared<PathEffect>(PathEffect::PathEffectType::CORNER, 0.2f);
-    ASSERT_TRUE(pathEffect != nullptr);
-    pen->SetPathEffect(pathEffect);
-    auto result = pen->GetPathEffect();
-    EXPECT_EQ(result, pathEffect);
-    pen->Reset();
+HWTEST_F(PenTest, GetterAndSetterOfPathEffect004, TestSize.Level1) {
+  auto pen = std::make_unique<Pen>();
+  ASSERT_TRUE(pen != nullptr);
+  auto pathEffect =
+      std::make_shared<PathEffect>(PathEffect::PathEffectType::CORNER, 0.2f);
+  ASSERT_TRUE(pathEffect != nullptr);
+  pen->SetPathEffect(pathEffect);
+  auto result = pen->GetPathEffect();
+  EXPECT_EQ(result, pathEffect);
+  pen->Reset();
 }
 
 /**
@@ -769,11 +741,10 @@ HWTEST_F(PenTest, GetterAndSetterOfPathEffect004, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, OverrideEquals001, TestSize.Level1)
-{
-    Pen pen1;
-    Pen pen2 = Pen(255);
-    EXPECT_FALSE(pen1 == pen2);
+HWTEST_F(PenTest, OverrideEquals001, TestSize.Level1) {
+  Pen pen1;
+  Pen pen2 = Pen(255);
+  EXPECT_FALSE(pen1 == pen2);
 }
 
 /**
@@ -783,11 +754,10 @@ HWTEST_F(PenTest, OverrideEquals001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, OverrideEquals002, TestSize.Level1)
-{
-    Pen pen1;
-    Pen pen2 = pen1;
-    EXPECT_TRUE(pen1 == pen2);
+HWTEST_F(PenTest, OverrideEquals002, TestSize.Level1) {
+  Pen pen1;
+  Pen pen2 = pen1;
+  EXPECT_TRUE(pen1 == pen2);
 }
 
 /**
@@ -797,20 +767,20 @@ HWTEST_F(PenTest, OverrideEquals002, TestSize.Level1)
  * @tc.require: AR20240104201189
  * @tc.author:
  */
-HWTEST_F(PenTest, OverrideEquals003, TestSize.Level1)
-{
-    Pen pen1;
-    // 1.f 2.f  3.f and 0x12345678 is setted to compare.
-    float radius = 1.f;
-    Point point{2.f, 3.f};
-    Color color = Color(0x12345678);
-    std::shared_ptr<BlurDrawLooper> blurDrawLooper = BlurDrawLooper::CreateBlurDrawLooper(radius,
-        point.GetX(), point.GetY(), color);
-    pen1.SetLooper(blurDrawLooper);
-    Pen pen2 = pen1;
-    EXPECT_TRUE(pen1 == pen2);
-    pen2.SetLooper(nullptr);
-    EXPECT_TRUE(pen1 != pen2);
+HWTEST_F(PenTest, OverrideEquals003, TestSize.Level1) {
+  Pen pen1;
+  // 1.f 2.f  3.f and 0x12345678 is setted to compare.
+  float radius = 1.f;
+  Point point{2.f, 3.f};
+  Color color = Color(0x12345678);
+  std::shared_ptr<BlurDrawLooper> blurDrawLooper =
+      BlurDrawLooper::CreateBlurDrawLooper(radius, point.GetX(), point.GetY(),
+                                           color);
+  pen1.SetLooper(blurDrawLooper);
+  Pen pen2 = pen1;
+  EXPECT_TRUE(pen1 == pen2);
+  pen2.SetLooper(nullptr);
+  EXPECT_TRUE(pen1 != pen2);
 }
 
 /**
@@ -820,11 +790,10 @@ HWTEST_F(PenTest, OverrideEquals003, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, OverrideNotEquals001, TestSize.Level1)
-{
-    Pen pen1;
-    Pen pen2 = Pen(255);
-    EXPECT_TRUE(pen1 != pen2);
+HWTEST_F(PenTest, OverrideNotEquals001, TestSize.Level1) {
+  Pen pen1;
+  Pen pen2 = Pen(255);
+  EXPECT_TRUE(pen1 != pen2);
 }
 
 /**
@@ -834,11 +803,10 @@ HWTEST_F(PenTest, OverrideNotEquals001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, OverrideNotEquals002, TestSize.Level1)
-{
-    Pen pen1 = Pen(128);
-    Pen pen2 = Pen(0);
-    EXPECT_TRUE(pen1 != pen2);
+HWTEST_F(PenTest, OverrideNotEquals002, TestSize.Level1) {
+  Pen pen1 = Pen(128);
+  Pen pen2 = Pen(0);
+  EXPECT_TRUE(pen1 != pen2);
 }
 
 /**
@@ -848,12 +816,12 @@ HWTEST_F(PenTest, OverrideNotEquals002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, SetLoop001, TestSize.Level1)
-{
-    Pen pen;
-    auto looper = BlurDrawLooper::CreateBlurDrawLooper(1.0, 1, 1, Color::COLOR_BLACK);
-    pen.SetLooper(looper);
-    EXPECT_TRUE(looper == pen.GetLooper());
+HWTEST_F(PenTest, SetLoop001, TestSize.Level1) {
+  Pen pen;
+  auto looper =
+      BlurDrawLooper::CreateBlurDrawLooper(1.0, 1, 1, Color::COLOR_BLACK);
+  pen.SetLooper(looper);
+  EXPECT_TRUE(looper == pen.GetLooper());
 }
 
 /**
@@ -863,21 +831,20 @@ HWTEST_F(PenTest, SetLoop001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PenTest, GetFillPath001, TestSize.Level1)
-{
-    Pen pen;
-    pen.SetWidth(10);
-    pen.SetPathEffect(PathEffect::CreateCornerPathEffect(10));
-    Path srcPath;
-    Path dstPath;
-    srcPath.LineTo(100, 100); // 100: x, y
-    Rect rect(0, 0, 100, 100); // 100: right, bottom
-    Matrix matrix;
-    bool ret = false;
-    ret = pen.GetFillPath(srcPath, dstPath, &rect, matrix);
-    EXPECT_TRUE(ret);
-    ret = pen.GetFillPath(srcPath, dstPath, nullptr, matrix);
-    EXPECT_TRUE(ret);
+HWTEST_F(PenTest, GetFillPath001, TestSize.Level1) {
+  Pen pen;
+  pen.SetWidth(10);
+  pen.SetPathEffect(PathEffect::CreateCornerPathEffect(10));
+  Path srcPath;
+  Path dstPath;
+  srcPath.LineTo(100, 100);  // 100: x, y
+  Rect rect(0, 0, 100, 100); // 100: right, bottom
+  Matrix matrix;
+  bool ret = false;
+  ret = pen.GetFillPath(srcPath, dstPath, &rect, matrix);
+  EXPECT_TRUE(ret);
+  ret = pen.GetFillPath(srcPath, dstPath, nullptr, matrix);
+  EXPECT_TRUE(ret);
 }
 } // namespace Drawing
 } // namespace Rosen

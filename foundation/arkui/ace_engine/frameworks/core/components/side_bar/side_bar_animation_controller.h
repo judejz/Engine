@@ -28,90 +28,86 @@ using AnimationCallback = std::function<void(double)>;
 using StopAnimationCallback = std::function<void()>;
 
 class SideBarAnimation : public AceType {
-    DECLARE_ACE_TYPE(SideBarAnimation, AceType);
+  DECLARE_ACE_TYPE(SideBarAnimation, AceType);
 
 public:
-    SideBarAnimation(const WeakPtr<PipelineContext>& context, double start, double end, int delay,
-        int duration, const RefPtr<Curve>& curve, AnimationCallback&& callback);
-    ~SideBarAnimation() override = default;
+  SideBarAnimation(const WeakPtr<PipelineContext> &context, double start,
+                   double end, int delay, int duration,
+                   const RefPtr<Curve> &curve, AnimationCallback &&callback);
+  ~SideBarAnimation() override = default;
 
-    void Play();
-    void Stop();
+  void Play();
+  void Stop();
 
-    void AddStopListenerCallback(const StopAnimationCallback& callBack)
-    {
-        if (controller_) {
-            controller_->AddStopListener(callBack);
-        }
+  void AddStopListenerCallback(const StopAnimationCallback &callBack) {
+    if (controller_) {
+      controller_->AddStopListener(callBack);
     }
+  }
 
-    void ClearStopListenerCallback()
-    {
-        if (controller_) {
-            controller_->ClearStopListeners();
-        }
+  void ClearStopListenerCallback() {
+    if (controller_) {
+      controller_->ClearStopListeners();
     }
+  }
 
 private:
-    double start_ = 0.0;
-    double end_ = 0.0;
-    int delay_ = 0;
-    int duration_ = 0;
-    WeakPtr<PipelineContext> context_;
-    RefPtr<Curve> curve_;
-    AnimationCallback callback_;
-    RefPtr<CurveAnimation<double>> animation_;
-    RefPtr<Animator> controller_;
+  double start_ = 0.0;
+  double end_ = 0.0;
+  int delay_ = 0;
+  int duration_ = 0;
+  WeakPtr<PipelineContext> context_;
+  RefPtr<Curve> curve_;
+  AnimationCallback callback_;
+  RefPtr<CurveAnimation<double>> animation_;
+  RefPtr<Animator> controller_;
 };
 
 class SideBarAnimationController : public AceType {
-    DECLARE_ACE_TYPE(SideBarAnimationController, AceType);
+  DECLARE_ACE_TYPE(SideBarAnimationController, AceType);
 
 public:
-    explicit SideBarAnimationController(const WeakPtr<PipelineContext>& context) : context_(context) {}
-    ~SideBarAnimationController() override = default;
+  explicit SideBarAnimationController(const WeakPtr<PipelineContext> &context)
+      : context_(context) {}
+  ~SideBarAnimationController() override = default;
 
-    void SetAnimationStopCallback(StopAnimationCallback&& callback)
-    {
-        stopCallback_ = std::move(callback);
-    }
+  void SetAnimationStopCallback(StopAnimationCallback &&callback) {
+    stopCallback_ = std::move(callback);
+  }
 
-    void SetRenderSideBarContainer(const WeakPtr<RenderNode>& node)
-    {
-        sidebar_ = node;
-    }
+  void SetRenderSideBarContainer(const WeakPtr<RenderNode> &node) {
+    sidebar_ = node;
+  }
 
-    const WeakPtr<RenderNode>& GetRenderSideBarContainer() const
-    {
-        return sidebar_;
-    }
+  const WeakPtr<RenderNode> &GetRenderSideBarContainer() const {
+    return sidebar_;
+  }
 
-    void SetSideBarPositon(const SideBarPosition& sidebarposition)
-    {
-        sidebarpositon_ = sidebarposition;
-    }
+  void SetSideBarPositon(const SideBarPosition &sidebarposition) {
+    sidebarpositon_ = sidebarposition;
+  }
 
-    void StopAnimation();
+  void StopAnimation();
 
-    void PlaySideBarContainerToAnimation(SideStatus status);
+  void PlaySideBarContainerToAnimation(SideStatus status);
 
 private:
-    void CreateAnimation();
-    void PlayRightToLeftAnimation();
-    void StopRightToLeftAnimation();
-    void PlayLeftToRightAnimation();
-    void StopLeftToRightAnimation();
+  void CreateAnimation();
+  void PlayRightToLeftAnimation();
+  void StopRightToLeftAnimation();
+  void PlayLeftToRightAnimation();
+  void StopLeftToRightAnimation();
 
-    RefPtr<SideBarAnimation> leftToRightAnimation_;
-    RefPtr<SideBarAnimation> rightToLeftAnimation_;
+  RefPtr<SideBarAnimation> leftToRightAnimation_;
+  RefPtr<SideBarAnimation> rightToLeftAnimation_;
 
-    WeakPtr<PipelineContext> context_;
-    StopAnimationCallback stopCallback_;
-    bool isAnimationCreated_ = false;
-    WeakPtr<RenderNode> sidebar_;
-    SideBarPosition sidebarpositon_ = SideBarPosition::START;
+  WeakPtr<PipelineContext> context_;
+  StopAnimationCallback stopCallback_;
+  bool isAnimationCreated_ = false;
+  WeakPtr<RenderNode> sidebar_;
+  SideBarPosition sidebarpositon_ = SideBarPosition::START;
 };
 
-}
+} // namespace OHOS::Ace
 
 #endif

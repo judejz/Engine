@@ -28,69 +28,69 @@ constexpr bool DEFAULT_CHECKBOX_VALUE = false;
 
 } // namespace
 
-CheckableComponent::CheckableComponent(CheckableType type, const RefPtr<CheckableTheme>& theme) : checkableType_(type)
-{
-    ApplyTheme(theme);
+CheckableComponent::CheckableComponent(CheckableType type,
+                                       const RefPtr<CheckableTheme> &theme)
+    : checkableType_(type) {
+  ApplyTheme(theme);
 }
 
-void CheckableComponent::ApplyTheme(const RefPtr<CheckableTheme>& theme)
-{
-    if (theme) {
-        width_ = theme->GetWidth();
-        height_ = theme->GetHeight();
-        hotZoneHorizontalPadding_ = theme->GetHotZoneHorizontalPadding();
-        hotZoneVerticalPadding_ = theme->GetHotZoneVerticalPadding();
-        aspectRatio_ = theme->GetAspectRatio();
-        pointColor_ = theme->GetPointColor();
-        activeColor_ = theme->GetActiveColor();
-        inactiveColor_ = theme->GetInactiveColor();
-        focusColor_ = theme->GetFocusColor();
-        defaultWidth_ = theme->GetDefaultWidth();
-        defaultHeight_ = theme->GetDefaultHeight();
-        radioInnerSizeRatio_ = theme->GetRadioInnerSizeRatio();
-        needFocus_ = theme->GetNeedFocus();
-        backgroundSolid_ = theme->IsBackgroundSolid();
-        hoverColor_ = theme->GetHoverColor();
-        inactivePointColor_ = theme->GetInactivePointColor();
-        shadowColor_ = theme->GetShadowColor();
-        shadowWidth_ = theme->GetShadowWidth();
-        hoverRadius_ = theme->GetHoverRadius();
-        borderWidth_ = theme->GetBorderWidth();
-    }
+void CheckableComponent::ApplyTheme(const RefPtr<CheckableTheme> &theme) {
+  if (theme) {
+    width_ = theme->GetWidth();
+    height_ = theme->GetHeight();
+    hotZoneHorizontalPadding_ = theme->GetHotZoneHorizontalPadding();
+    hotZoneVerticalPadding_ = theme->GetHotZoneVerticalPadding();
+    aspectRatio_ = theme->GetAspectRatio();
+    pointColor_ = theme->GetPointColor();
+    activeColor_ = theme->GetActiveColor();
+    inactiveColor_ = theme->GetInactiveColor();
+    focusColor_ = theme->GetFocusColor();
+    defaultWidth_ = theme->GetDefaultWidth();
+    defaultHeight_ = theme->GetDefaultHeight();
+    radioInnerSizeRatio_ = theme->GetRadioInnerSizeRatio();
+    needFocus_ = theme->GetNeedFocus();
+    backgroundSolid_ = theme->IsBackgroundSolid();
+    hoverColor_ = theme->GetHoverColor();
+    inactivePointColor_ = theme->GetInactivePointColor();
+    shadowColor_ = theme->GetShadowColor();
+    shadowWidth_ = theme->GetShadowWidth();
+    hoverRadius_ = theme->GetHoverRadius();
+    borderWidth_ = theme->GetBorderWidth();
+  }
 }
 
-RefPtr<RenderNode> CheckableComponent::CreateRenderNode()
-{
-    if (checkableType_ == CheckableType::CHECKBOX) {
-        return RenderCheckbox::Create();
-    } else if (checkableType_ == CheckableType::SWITCH) {
-        return RenderSwitch::Create();
-    } else if (checkableType_ == CheckableType::RADIO) {
-        return RenderRadio::Create();
-    } else {
-        LOGW("Unknown checkable type!");
-        return nullptr;
-    }
+RefPtr<RenderNode> CheckableComponent::CreateRenderNode() {
+  if (checkableType_ == CheckableType::CHECKBOX) {
+    return RenderCheckbox::Create();
+  } else if (checkableType_ == CheckableType::SWITCH) {
+    return RenderSwitch::Create();
+  } else if (checkableType_ == CheckableType::RADIO) {
+    return RenderRadio::Create();
+  } else {
+    LOGW("Unknown checkable type!");
+    return nullptr;
+  }
 }
 
-RefPtr<Element> CheckableComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<CheckableElement>();
+RefPtr<Element> CheckableComponent::CreateElement() {
+  return AceType::MakeRefPtr<CheckableElement>();
 }
 
-std::unordered_map<std::string, std::list<WeakPtr<CheckboxComponent>>> CheckboxComponent::ungroupedCheckboxs_;
-std::unordered_map<std::string, RefPtr<CheckboxComponent>> CheckboxComponent::checkboxGroups_;
+std::unordered_map<std::string, std::list<WeakPtr<CheckboxComponent>>>
+    CheckboxComponent::ungroupedCheckboxs_;
+std::unordered_map<std::string, RefPtr<CheckboxComponent>>
+    CheckboxComponent::checkboxGroups_;
 
-CheckboxComponent::CheckboxComponent(const RefPtr<CheckboxTheme>& theme)
-    : CheckableComponent(CheckableType::CHECKBOX, theme), CheckableValue<bool>(DEFAULT_CHECKBOX_VALUE)
-{}
+CheckboxComponent::CheckboxComponent(const RefPtr<CheckboxTheme> &theme)
+    : CheckableComponent(CheckableType::CHECKBOX, theme),
+      CheckableValue<bool>(DEFAULT_CHECKBOX_VALUE) {}
 
-SwitchComponent::SwitchComponent(const RefPtr<SwitchTheme>& theme)
-    : CheckableComponent(CheckableType::SWITCH, theme), CheckableValue<bool>(DEFAULT_SWITCH_VALUE)
-{
-    if (theme) {
-        backgroundSolid_ = theme->IsBackgroundSolid();
-    }
+SwitchComponent::SwitchComponent(const RefPtr<SwitchTheme> &theme)
+    : CheckableComponent(CheckableType::SWITCH, theme),
+      CheckableValue<bool>(DEFAULT_SWITCH_VALUE) {
+  if (theme) {
+    backgroundSolid_ = theme->IsBackgroundSolid();
+  }
 }
 
 } // namespace OHOS::Ace

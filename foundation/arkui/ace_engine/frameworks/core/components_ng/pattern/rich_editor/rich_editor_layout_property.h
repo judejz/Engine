@@ -20,13 +20,14 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT RichEditorLayoutProperty : public TextLayoutProperty {
-    DECLARE_ACE_TYPE(RichEditorLayoutProperty, TextLayoutProperty);
+  DECLARE_ACE_TYPE(RichEditorLayoutProperty, TextLayoutProperty);
 
 public:
-    RichEditorLayoutProperty();
-    ~RichEditorLayoutProperty() override;
-    ACE_DISALLOW_COPY_AND_MOVE(RichEditorLayoutProperty);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PreviewTextStyle, std::string, PROPERTY_UPDATE_MEASURE);
+  RichEditorLayoutProperty();
+  ~RichEditorLayoutProperty() override;
+  ACE_DISALLOW_COPY_AND_MOVE(RichEditorLayoutProperty);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PreviewTextStyle, std::string,
+                                         PROPERTY_UPDATE_MEASURE);
 };
 } // namespace OHOS::Ace::NG
 

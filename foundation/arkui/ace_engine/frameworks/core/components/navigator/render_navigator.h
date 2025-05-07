@@ -23,73 +23,62 @@
 namespace OHOS::Ace {
 
 class RenderNavigator : public RenderNode {
-    DECLARE_ACE_TYPE(RenderNavigator, RenderNode);
+  DECLARE_ACE_TYPE(RenderNavigator, RenderNode);
 
 public:
-    RenderNavigator();
-    ~RenderNavigator() override = default;
+  RenderNavigator();
+  ~RenderNavigator() override = default;
 
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
-    void PerformLayout() override;
+  void PerformLayout() override;
 
-    void NavigatePage();
+  void NavigatePage();
 
-    void SetTargetContainer(const WeakPtr<StageElement>& targetContainer, bool useSubStage = false)
-    {
-        targetContainer_ = targetContainer;
-        useSubStage_ = useSubStage;
-        if (useSubStage_) {
-            // for navigation case, use replace flag.
-            if (type_ == NavigatorType::DEFAULT || type_ == NavigatorType::PUSH) {
-                type_ = NavigatorType::REPLACE;
-            }
-        }
+  void SetTargetContainer(const WeakPtr<StageElement> &targetContainer,
+                          bool useSubStage = false) {
+    targetContainer_ = targetContainer;
+    useSubStage_ = useSubStage;
+    if (useSubStage_) {
+      // for navigation case, use replace flag.
+      if (type_ == NavigatorType::DEFAULT || type_ == NavigatorType::PUSH) {
+        type_ = NavigatorType::REPLACE;
+      }
     }
+  }
 
-    bool GetActive() const
-    {
-        return active_;
-    }
+  bool GetActive() const { return active_; }
 
-    const std::string& GetTarget() const
-    {
-        return uri_;
-    }
+  const std::string &GetTarget() const { return uri_; }
 
-    NavigatorType GetType() const
-    {
-        return type_;
-    }
+  NavigatorType GetType() const { return type_; }
 
-    const std::string& GetParam() const
-    {
-        return params_;
-    }
+  const std::string &GetParam() const { return params_; }
 
 private:
-    void OnTouchTestHit(
-        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
-    void Initialize();
-    void HandleClickEvent(const ClickInfo& info);
-    void HandleClickEvent();
-    void SetAccessibilityClickImpl();
+  void OnTouchTestHit(const Offset &coordinateOffset,
+                      const TouchRestrict &touchRestrict,
+                      TouchTestResult &result) override;
+  void Initialize();
+  void HandleClickEvent(const ClickInfo &info);
+  void HandleClickEvent();
+  void SetAccessibilityClickImpl();
 
-    RefPtr<ClickRecognizer> clickRecognizer_;
+  RefPtr<ClickRecognizer> clickRecognizer_;
 
-    WeakPtr<StageElement> targetContainer_;
-    std::string uri_;
-    std::string params_;
-    NavigatorType type_ = NavigatorType::DEFAULT;
-    bool active_ = false;
-    bool isDefHeight_ = false;
-    bool isDefWidth_ = false;
-    std::function<void(const ClickInfo&)> onClickWithInfo_;
-    std::function<void()> onClick_;
+  WeakPtr<StageElement> targetContainer_;
+  std::string uri_;
+  std::string params_;
+  NavigatorType type_ = NavigatorType::DEFAULT;
+  bool active_ = false;
+  bool isDefHeight_ = false;
+  bool isDefWidth_ = false;
+  std::function<void(const ClickInfo &)> onClickWithInfo_;
+  std::function<void()> onClick_;
 
-    bool useSubStage_ = false;
+  bool useSubStage_ = false;
 };
 
 } // namespace OHOS::Ace

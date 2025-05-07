@@ -24,194 +24,183 @@ class InputEventHub;
 class FrameNode;
 
 class InputEvent : public virtual AceType {
-    DECLARE_ACE_TYPE(InputEvent, AceType)
+  DECLARE_ACE_TYPE(InputEvent, AceType)
 public:
-    explicit InputEvent(OnMouseEventFunc&& callback) : onMouseCallback_(std::move(callback)) {}
+  explicit InputEvent(OnMouseEventFunc &&callback)
+      : onMouseCallback_(std::move(callback)) {}
 
-    explicit InputEvent(OnHoverEventFunc&& callback) : onHoverCallback_(std::move(callback)) {}
+  explicit InputEvent(OnHoverEventFunc &&callback)
+      : onHoverCallback_(std::move(callback)) {}
 
-    explicit InputEvent(OnHoverFunc&& callback) : onHoverEventCallback_(std::move(callback)) {}
-    
-    explicit InputEvent(OnAxisEventFunc&& callback) : onAxisCallback_(std::move(callback)) {}
+  explicit InputEvent(OnHoverFunc &&callback)
+      : onHoverEventCallback_(std::move(callback)) {}
 
-    explicit InputEvent(OnAccessibilityHoverFunc&& callback) : onAccessibilityHoverFunc_(std::move(callback)) {}
+  explicit InputEvent(OnAxisEventFunc &&callback)
+      : onAxisCallback_(std::move(callback)) {}
 
-    ~InputEvent() override = default;
+  explicit InputEvent(OnAccessibilityHoverFunc &&callback)
+      : onAccessibilityHoverFunc_(std::move(callback)) {}
 
-    const OnMouseEventFunc& GetOnMouseEventFunc() const
-    {
-        return onMouseCallback_;
+  ~InputEvent() override = default;
+
+  const OnMouseEventFunc &GetOnMouseEventFunc() const {
+    return onMouseCallback_;
+  }
+
+  const OnHoverEventFunc &GetOnHoverEventFunc() const {
+    return onHoverCallback_;
+  }
+
+  const OnHoverFunc &GetOnHoverFunc() const { return onHoverEventCallback_; }
+
+  const OnAxisEventFunc &GetOnAxisEventFunc() const { return onAxisCallback_; }
+
+  const OnAccessibilityHoverFunc &GetOnAccessibilityHoverFunc() const {
+    return onAccessibilityHoverFunc_;
+  }
+
+  void operator()(MouseInfo &info) const {
+    if (onMouseCallback_) {
+      onMouseCallback_(info);
     }
+  }
 
-    const OnHoverEventFunc& GetOnHoverEventFunc() const
-    {
-        return onHoverCallback_;
+  void operator()(bool state, HoverInfo &info) const {
+    if (onHoverEventCallback_) {
+      onHoverEventCallback_(state, info);
     }
+  }
+  void operator()(bool state) const {
+    if (onHoverCallback_) {
+      onHoverCallback_(state);
+    }
+  }
 
-    const OnHoverFunc& GetOnHoverFunc() const
-    {
-        return onHoverEventCallback_;
+  void operator()(AxisInfo &info) const {
+    if (onAxisCallback_) {
+      onAxisCallback_(info);
     }
+  }
 
-    const OnAxisEventFunc& GetOnAxisEventFunc() const
-    {
-        return onAxisCallback_;
+  void operator()(bool state, AccessibilityHoverInfo &info) const {
+    if (onAccessibilityHoverFunc_) {
+      onAccessibilityHoverFunc_(state, info);
     }
-
-    const OnAccessibilityHoverFunc& GetOnAccessibilityHoverFunc() const
-    {
-        return onAccessibilityHoverFunc_;
-    }
-
-    void operator()(MouseInfo& info) const
-    {
-        if (onMouseCallback_) {
-            onMouseCallback_(info);
-        }
-    }
-
-    void operator()(bool state, HoverInfo& info) const
-    {
-        if (onHoverEventCallback_) {
-            onHoverEventCallback_(state, info);
-        }
-    }
-    void operator()(bool state) const
-    {
-        if (onHoverCallback_) {
-            onHoverCallback_(state);
-        }
-    }
-
-    void operator()(AxisInfo& info) const
-    {
-        if (onAxisCallback_) {
-            onAxisCallback_(info);
-        }
-    }
-
-    void operator()(bool state, AccessibilityHoverInfo& info) const
-    {
-        if (onAccessibilityHoverFunc_) {
-            onAccessibilityHoverFunc_(state, info);
-        }
-    }
+  }
 
 private:
-    OnMouseEventFunc onMouseCallback_;
-    OnHoverEventFunc onHoverCallback_;
-    OnHoverFunc onHoverEventCallback_;
-    OnAxisEventFunc onAxisCallback_;
-    OnAccessibilityHoverFunc onAccessibilityHoverFunc_;
+  OnMouseEventFunc onMouseCallback_;
+  OnHoverEventFunc onHoverCallback_;
+  OnHoverFunc onHoverEventCallback_;
+  OnAxisEventFunc onAxisCallback_;
+  OnAccessibilityHoverFunc onAccessibilityHoverFunc_;
 };
 
 class ACE_EXPORT InputEventActuator : public virtual AceType {
-    DECLARE_ACE_TYPE(InputEventActuator, AceType)
+  DECLARE_ACE_TYPE(InputEventActuator, AceType)
 public:
-    explicit InputEventActuator(const WeakPtr<InputEventHub>& inputEventHub);
-    ~InputEventActuator() override = default;
+  explicit InputEventActuator(const WeakPtr<InputEventHub> &inputEventHub);
+  ~InputEventActuator() override = default;
 
-    void ClearUserCallback()
-    {
-        if (userCallback_) {
-            userCallback_.Reset();
-        }
+  void ClearUserCallback() {
+    if (userCallback_) {
+      userCallback_.Reset();
     }
+  }
 
-    void ClearJSFrameNodeCallback()
-    {
-        if (userJSFrameNodeCallback_) {
-            userJSFrameNodeCallback_.Reset();
-        }
+  void ClearJSFrameNodeCallback() {
+    if (userJSFrameNodeCallback_) {
+      userJSFrameNodeCallback_.Reset();
     }
+  }
 
-    void ReplaceJSFrameNodeInputEvent(OnMouseEventFunc&& callback)
-    {
-        if (userJSFrameNodeCallback_) {
-            userJSFrameNodeCallback_.Reset();
-        }
-        userJSFrameNodeCallback_ = MakeRefPtr<InputEvent>(std::move(callback));
+  void ReplaceJSFrameNodeInputEvent(OnMouseEventFunc &&callback) {
+    if (userJSFrameNodeCallback_) {
+      userJSFrameNodeCallback_.Reset();
     }
-    void ReplaceJSFrameNodeInputEvent(OnHoverFunc&& callback)
-    {
-        if (userJSFrameNodeCallback_) {
-            userJSFrameNodeCallback_.Reset();
-        }
-        userJSFrameNodeCallback_ = MakeRefPtr<InputEvent>(std::move(callback));
+    userJSFrameNodeCallback_ = MakeRefPtr<InputEvent>(std::move(callback));
+  }
+  void ReplaceJSFrameNodeInputEvent(OnHoverFunc &&callback) {
+    if (userJSFrameNodeCallback_) {
+      userJSFrameNodeCallback_.Reset();
     }
+    userJSFrameNodeCallback_ = MakeRefPtr<InputEvent>(std::move(callback));
+  }
 
-    void ReplaceInputEvent(OnMouseEventFunc&& callback)
-    {
-        if (userCallback_) {
-            userCallback_.Reset();
-        }
-        userCallback_ = MakeRefPtr<InputEvent>(std::move(callback));
+  void ReplaceInputEvent(OnMouseEventFunc &&callback) {
+    if (userCallback_) {
+      userCallback_.Reset();
     }
-    void ReplaceInputEvent(OnHoverFunc&& callback)
-    {
-        if (userCallback_) {
-            userCallback_.Reset();
-        }
-        userCallback_ = MakeRefPtr<InputEvent>(std::move(callback));
+    userCallback_ = MakeRefPtr<InputEvent>(std::move(callback));
+  }
+  void ReplaceInputEvent(OnHoverFunc &&callback) {
+    if (userCallback_) {
+      userCallback_.Reset();
     }
+    userCallback_ = MakeRefPtr<InputEvent>(std::move(callback));
+  }
 
-    void ReplaceInputEvent(OnAxisEventFunc&& callback)
-    {
-        if (userCallback_) {
-            userCallback_.Reset();
-        }
-        userCallback_ = MakeRefPtr<InputEvent>(std::move(callback));
+  void ReplaceInputEvent(OnAxisEventFunc &&callback) {
+    if (userCallback_) {
+      userCallback_.Reset();
     }
+    userCallback_ = MakeRefPtr<InputEvent>(std::move(callback));
+  }
 
-    void ReplaceInputEvent(OnAccessibilityHoverFunc&& callback)
-    {
-        if (userCallback_) {
-            userCallback_.Reset();
-        }
-        userCallback_ = MakeRefPtr<InputEvent>(std::move(callback));
+  void ReplaceInputEvent(OnAccessibilityHoverFunc &&callback) {
+    if (userCallback_) {
+      userCallback_.Reset();
     }
+    userCallback_ = MakeRefPtr<InputEvent>(std::move(callback));
+  }
 
-    void AddInputEvent(const RefPtr<InputEvent>& inputEvent)
-    {
-        if (inputEvents_.empty()) {
-            inputEvents_.emplace_back(inputEvent);
-            return;
-        }
-        if (std::find(inputEvents_.begin(), inputEvents_.end(), inputEvent) == inputEvents_.end()) {
-            inputEvents_.emplace_back(inputEvent);
-        }
+  void AddInputEvent(const RefPtr<InputEvent> &inputEvent) {
+    if (inputEvents_.empty()) {
+      inputEvents_.emplace_back(inputEvent);
+      return;
     }
-
-    void RemoveInputEvent(const RefPtr<InputEvent>& inputEvent)
-    {
-        inputEvents_.remove(inputEvent);
+    if (std::find(inputEvents_.begin(), inputEvents_.end(), inputEvent) ==
+        inputEvents_.end()) {
+      inputEvents_.emplace_back(inputEvent);
     }
+  }
 
-    void OnCollectMouseEvent(const OffsetF& coordinateOffset, const GetEventTargetImpl& getEventTargetImpl,
-        TouchTestResult& result);
+  void RemoveInputEvent(const RefPtr<InputEvent> &inputEvent) {
+    inputEvents_.remove(inputEvent);
+  }
 
-    void OnCollectHoverEvent(
-        const OffsetF& coordinateOffset, const GetEventTargetImpl& getEventTargetImpl, TouchTestResult& result);
+  void OnCollectMouseEvent(const OffsetF &coordinateOffset,
+                           const GetEventTargetImpl &getEventTargetImpl,
+                           TouchTestResult &result);
 
-    void OnCollectHoverEffect(const OffsetF& coordinateOffset, const GetEventTargetImpl& getEventTargetImpl,
-        TouchTestResult& result);
-    
-    void OnCollectAccessibilityHoverEvent(const OffsetF& coordinateOffset, const GetEventTargetImpl& getEventTargetImpl,
-        TouchTestResult& result, const RefPtr<FrameNode>& host);
+  void OnCollectHoverEvent(const OffsetF &coordinateOffset,
+                           const GetEventTargetImpl &getEventTargetImpl,
+                           TouchTestResult &result);
 
-    void OnCollectAxisEvent(
-        const OffsetF& coordinateOffset, const GetEventTargetImpl& getEventTargetImpl, AxisTestResult& onAxisResult);
+  void OnCollectHoverEffect(const OffsetF &coordinateOffset,
+                            const GetEventTargetImpl &getEventTargetImpl,
+                            TouchTestResult &result);
+
+  void
+  OnCollectAccessibilityHoverEvent(const OffsetF &coordinateOffset,
+                                   const GetEventTargetImpl &getEventTargetImpl,
+                                   TouchTestResult &result,
+                                   const RefPtr<FrameNode> &host);
+
+  void OnCollectAxisEvent(const OffsetF &coordinateOffset,
+                          const GetEventTargetImpl &getEventTargetImpl,
+                          AxisTestResult &onAxisResult);
 
 private:
-    WeakPtr<InputEventHub> inputEventHub_;
-    RefPtr<MouseEventTarget> mouseEventTarget_;
-    RefPtr<HoverEventTarget> hoverEventTarget_;
-    RefPtr<HoverEffectTarget> hoverEffectTarget_;
-    RefPtr<HoverEventTarget> accessibilityHoverEventTarget_;
-    RefPtr<AxisEventTarget> axisEventTarget_;
-    std::list<RefPtr<InputEvent>> inputEvents_;
-    RefPtr<InputEvent> userCallback_;
-    RefPtr<InputEvent> userJSFrameNodeCallback_;
+  WeakPtr<InputEventHub> inputEventHub_;
+  RefPtr<MouseEventTarget> mouseEventTarget_;
+  RefPtr<HoverEventTarget> hoverEventTarget_;
+  RefPtr<HoverEffectTarget> hoverEffectTarget_;
+  RefPtr<HoverEventTarget> accessibilityHoverEventTarget_;
+  RefPtr<AxisEventTarget> axisEventTarget_;
+  std::list<RefPtr<InputEvent>> inputEvents_;
+  RefPtr<InputEvent> userCallback_;
+  RefPtr<InputEvent> userJSFrameNodeCallback_;
 };
 
 } // namespace OHOS::Ace::NG

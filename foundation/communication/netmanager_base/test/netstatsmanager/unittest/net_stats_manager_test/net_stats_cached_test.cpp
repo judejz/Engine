@@ -19,12 +19,12 @@
 #define private public
 #define protected public
 #endif
-#include "net_stats_database_defines.h"
 #include "net_manager_constants.h"
 #include "net_stats_cached.h"
-#include "net_stats_history.h"
 #include "net_stats_constants.h"
+#include "net_stats_database_defines.h"
 #include "net_stats_database_helper.h"
+#include "net_stats_history.h"
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
@@ -35,11 +35,11 @@ constexpr int32_t TEST_UID = 1;
 
 class NetStatsCachedTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
-    static inline auto instance_ = std::make_shared<NetStatsCached>();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
+  static inline auto instance_ = std::make_shared<NetStatsCached>();
 };
 
 void NetStatsCachedTest::SetUpTestCase() {}
@@ -50,112 +50,113 @@ void NetStatsCachedTest::SetUp() {}
 
 void NetStatsCachedTest::TearDown() {}
 
-HWTEST_F(NetStatsCachedTest, CacheUidStatsTest001, TestSize.Level1)
-{
-    auto ret = instance_->CheckUidStor();
-    EXPECT_FALSE(ret);
-    ret = instance_->CheckIfaceStor();
-    EXPECT_FALSE(ret);
-    instance_->CacheUidStats();
-    instance_->CacheIfaceStats();
-    NetStatsInfo info;
-    instance_->stats_.PushUidStats(info);
-    instance_->stats_.PushIfaceStats(info);
-    if (instance_->stats_.GetUidStatsInfo().empty()) {
-        EXPECT_EQ(instance_->stats_.GetCurrentUidStats(), static_cast<uint64_t>(0));
-    } else {
-        EXPECT_GT(instance_->stats_.GetCurrentUidStats(), static_cast<uint64_t>(0));
-    }
-    if (instance_->stats_.GetIfaceStatsInfo().empty()) {
-        EXPECT_EQ(instance_->stats_.GetCurrentIfaceStats(), static_cast<uint64_t>(0));
-    } else {
-        EXPECT_GT(instance_->stats_.GetCurrentIfaceStats(), static_cast<uint64_t>(0));
-    }
-
-    instance_->stats_.ResetUidStats();
-    instance_->stats_.ResetIfaceStats();
-    EXPECT_TRUE(instance_->stats_.GetUidStatsInfo().empty());
-    EXPECT_TRUE(instance_->stats_.GetIfaceStatsInfo().empty());
+HWTEST_F(NetStatsCachedTest, CacheUidStatsTest001, TestSize.Level1) {
+  auto ret = instance_->CheckUidStor();
+  EXPECT_FALSE(ret);
+  ret = instance_->CheckIfaceStor();
+  EXPECT_FALSE(ret);
+  instance_->CacheUidStats();
+  instance_->CacheIfaceStats();
+  NetStatsInfo info;
+  instance_->stats_.PushUidStats(info);
+  instance_->stats_.PushIfaceStats(info);
+  if (instance_->stats_.GetUidStatsInfo().empty()) {
     EXPECT_EQ(instance_->stats_.GetCurrentUidStats(), static_cast<uint64_t>(0));
-    EXPECT_EQ(instance_->stats_.GetCurrentIfaceStats(), static_cast<uint64_t>(0));
-    instance_->CacheStats();
+  } else {
+    EXPECT_GT(instance_->stats_.GetCurrentUidStats(), static_cast<uint64_t>(0));
+  }
+  if (instance_->stats_.GetIfaceStatsInfo().empty()) {
+    EXPECT_EQ(instance_->stats_.GetCurrentIfaceStats(),
+              static_cast<uint64_t>(0));
+  } else {
+    EXPECT_GT(instance_->stats_.GetCurrentIfaceStats(),
+              static_cast<uint64_t>(0));
+  }
+
+  instance_->stats_.ResetUidStats();
+  instance_->stats_.ResetIfaceStats();
+  EXPECT_TRUE(instance_->stats_.GetUidStatsInfo().empty());
+  EXPECT_TRUE(instance_->stats_.GetIfaceStatsInfo().empty());
+  EXPECT_EQ(instance_->stats_.GetCurrentUidStats(), static_cast<uint64_t>(0));
+  EXPECT_EQ(instance_->stats_.GetCurrentIfaceStats(), static_cast<uint64_t>(0));
+  instance_->CacheStats();
 }
 
-HWTEST_F(NetStatsCachedTest, StartCachedTest001, TestSize.Level1)
-{
-    instance_->StartCached();
-    std::vector<NetStatsInfo> allInfo;
-    int32_t uid = 4800;
-    int32_t start = 1;
-    int32_t end = 10;
-    auto history = std::make_unique<NetStatsHistory>();
-    int32_t ret = history->GetHistory(allInfo, uid, start, end);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
-    instance_->GetUidStatsCached(allInfo);
-    instance_->GetIfaceStatsCached(allInfo);
-    instance_->CacheIfaceStats();
-    instance_->WriteStats();
-    uint32_t threshold = 1000;
-    instance_->SetCycleThreshold(threshold);
-    instance_->ForceUpdateStats();
-    instance_->Reset();
+HWTEST_F(NetStatsCachedTest, StartCachedTest001, TestSize.Level1) {
+  instance_->StartCached();
+  std::vector<NetStatsInfo> allInfo;
+  int32_t uid = 4800;
+  int32_t start = 1;
+  int32_t end = 10;
+  auto history = std::make_unique<NetStatsHistory>();
+  int32_t ret = history->GetHistory(allInfo, uid, start, end);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  instance_->GetUidStatsCached(allInfo);
+  instance_->GetIfaceStatsCached(allInfo);
+  instance_->CacheIfaceStats();
+  instance_->WriteStats();
+  uint32_t threshold = 1000;
+  instance_->SetCycleThreshold(threshold);
+  instance_->ForceUpdateStats();
+  instance_->Reset();
 }
 
-HWTEST_F(NetStatsCachedTest, WriteIfaceStatsTest001, TestSize.Level1)
-{
-    instance_->isForce_ = true;
-    instance_->stats_.currentIfaceStats_ = 0;
-    instance_->WriteIfaceStats();
-    instance_->stats_.currentIfaceStats_ = NetStatsCached::DEFAULT_TRAFFIC_STATISTICS_THRESHOLD_BYTES + 1;
-    instance_->WriteIfaceStats();
-    instance_->isForce_ = false;
-    instance_->stats_.currentIfaceStats_ = 0;
-    instance_->WriteIfaceStats();
-    instance_->stats_.currentIfaceStats_ = NetStatsCached::DEFAULT_TRAFFIC_STATISTICS_THRESHOLD_BYTES + 1;
-    instance_->WriteIfaceStats();
-    EXPECT_FALSE(instance_->CheckIfaceStor());
+HWTEST_F(NetStatsCachedTest, WriteIfaceStatsTest001, TestSize.Level1) {
+  instance_->isForce_ = true;
+  instance_->stats_.currentIfaceStats_ = 0;
+  instance_->WriteIfaceStats();
+  instance_->stats_.currentIfaceStats_ =
+      NetStatsCached::DEFAULT_TRAFFIC_STATISTICS_THRESHOLD_BYTES + 1;
+  instance_->WriteIfaceStats();
+  instance_->isForce_ = false;
+  instance_->stats_.currentIfaceStats_ = 0;
+  instance_->WriteIfaceStats();
+  instance_->stats_.currentIfaceStats_ =
+      NetStatsCached::DEFAULT_TRAFFIC_STATISTICS_THRESHOLD_BYTES + 1;
+  instance_->WriteIfaceStats();
+  EXPECT_FALSE(instance_->CheckIfaceStor());
 }
 
-HWTEST_F(NetStatsCachedTest, WriteUidStatsTest001, TestSize.Level1)
-{
-    instance_->isForce_ = true;
-    instance_->stats_.currentUidStats_ = 0;
-    instance_->WriteUidStats();
-    instance_->stats_.currentUidStats_ = NetStatsCached::DEFAULT_TRAFFIC_STATISTICS_THRESHOLD_BYTES + 1;
-    instance_->WriteUidStats();
-    instance_->isForce_ = false;
-    instance_->stats_.currentUidStats_ = 0;
-    instance_->WriteUidStats();
-    instance_->stats_.currentUidStats_ = NetStatsCached::DEFAULT_TRAFFIC_STATISTICS_THRESHOLD_BYTES + 1;
-    instance_->WriteUidStats();
-    EXPECT_FALSE(instance_->CheckUidStor());
+HWTEST_F(NetStatsCachedTest, WriteUidStatsTest001, TestSize.Level1) {
+  instance_->isForce_ = true;
+  instance_->stats_.currentUidStats_ = 0;
+  instance_->WriteUidStats();
+  instance_->stats_.currentUidStats_ =
+      NetStatsCached::DEFAULT_TRAFFIC_STATISTICS_THRESHOLD_BYTES + 1;
+  instance_->WriteUidStats();
+  instance_->isForce_ = false;
+  instance_->stats_.currentUidStats_ = 0;
+  instance_->WriteUidStats();
+  instance_->stats_.currentUidStats_ =
+      NetStatsCached::DEFAULT_TRAFFIC_STATISTICS_THRESHOLD_BYTES + 1;
+  instance_->WriteUidStats();
+  EXPECT_FALSE(instance_->CheckUidStor());
 }
 
-HWTEST_F(NetStatsCachedTest, WriteUidSimStatsTest001, TestSize.Level1)
-{
-    instance_->isForce_ = true;
-    instance_->stats_.currentUidSimStats_ = 0;
-    instance_->WriteUidSimStats();
-    instance_->stats_.currentUidSimStats_ = NetStatsCached::DEFAULT_TRAFFIC_STATISTICS_THRESHOLD_BYTES + 1;
-    instance_->WriteUidSimStats();
-    instance_->isForce_ = false;
-    instance_->stats_.currentUidSimStats_ = 0;
-    instance_->WriteUidSimStats();
-    instance_->stats_.currentUidSimStats_ = NetStatsCached::DEFAULT_TRAFFIC_STATISTICS_THRESHOLD_BYTES + 1;
-    instance_->WriteUidSimStats();
-    EXPECT_FALSE(instance_->CheckUidStor());
+HWTEST_F(NetStatsCachedTest, WriteUidSimStatsTest001, TestSize.Level1) {
+  instance_->isForce_ = true;
+  instance_->stats_.currentUidSimStats_ = 0;
+  instance_->WriteUidSimStats();
+  instance_->stats_.currentUidSimStats_ =
+      NetStatsCached::DEFAULT_TRAFFIC_STATISTICS_THRESHOLD_BYTES + 1;
+  instance_->WriteUidSimStats();
+  instance_->isForce_ = false;
+  instance_->stats_.currentUidSimStats_ = 0;
+  instance_->WriteUidSimStats();
+  instance_->stats_.currentUidSimStats_ =
+      NetStatsCached::DEFAULT_TRAFFIC_STATISTICS_THRESHOLD_BYTES + 1;
+  instance_->WriteUidSimStats();
+  EXPECT_FALSE(instance_->CheckUidStor());
 }
 
-HWTEST_F(NetStatsCachedTest, SetAppStatsTest001, TestSize.Level1)
-{
-    PushStatsInfo info;
-    info.uid_ = 1001;
-    instance_->SetAppStats(info);
+HWTEST_F(NetStatsCachedTest, SetAppStatsTest001, TestSize.Level1) {
+  PushStatsInfo info;
+  info.uid_ = 1001;
+  instance_->SetAppStats(info);
 }
 
-HWTEST_F(NetStatsCachedTest, ForceDeleteStatsTest001, TestSize.Level1)
-{
-    instance_->ForceDeleteStats(TEST_UID);
+HWTEST_F(NetStatsCachedTest, ForceDeleteStatsTest001, TestSize.Level1) {
+  instance_->ForceDeleteStats(TEST_UID);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

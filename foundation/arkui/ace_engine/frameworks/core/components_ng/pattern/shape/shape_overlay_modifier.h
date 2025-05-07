@@ -26,19 +26,18 @@ namespace OHOS::Ace::NG {
 class Pattern;
 
 class ShapeOverlayModifier : public OverlayModifier {
-    DECLARE_ACE_TYPE(ShapeOverlayModifier, OverlayModifier)
+  DECLARE_ACE_TYPE(ShapeOverlayModifier, OverlayModifier)
 
 public:
-    static constexpr double SHAPE_OVERLAY_SIZE_DEFAULT = 4096.0f;
-    static constexpr double SHAPE_OVERLAY_SIZE_FACTOR = 1000.0f;
+  static constexpr double SHAPE_OVERLAY_SIZE_DEFAULT = 4096.0f;
+  static constexpr double SHAPE_OVERLAY_SIZE_FACTOR = 1000.0f;
 
-    ShapeOverlayModifier() = default;
-    ~ShapeOverlayModifier() override = default;
-    void onDraw(DrawingContext& drawingContext) override;
+  ShapeOverlayModifier() = default;
+  ~ShapeOverlayModifier() override = default;
+  void onDraw(DrawingContext &drawingContext) override;
 
 private:
-
-    ACE_DISALLOW_COPY_AND_MOVE(ShapeOverlayModifier);
+  ACE_DISALLOW_COPY_AND_MOVE(ShapeOverlayModifier);
 };
 } // namespace OHOS::Ace::NG
 

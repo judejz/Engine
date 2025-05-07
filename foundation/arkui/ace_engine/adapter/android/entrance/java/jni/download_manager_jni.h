@@ -26,17 +26,17 @@ namespace OHOS::Ace::Platform {
 
 class DownloadManagerJni {
 public:
-    DownloadManagerJni() = delete;
-    ~DownloadManagerJni() = delete;
+  DownloadManagerJni() = delete;
+  ~DownloadManagerJni() = delete;
 
-    static bool Register(const std::shared_ptr<JNIEnv>& env);
-    static bool Download(const std::string& url, std::vector<uint8_t>& dataOut);
+  static bool Register(const std::shared_ptr<JNIEnv> &env);
+  static bool Download(const std::string &url, std::vector<uint8_t> &dataOut);
 
 private:
-    static Platform::JniEnvironment::JavaGlobalRef downloadManagerClass_;
-    static jmethodID downloadMethod_;
+  static Platform::JniEnvironment::JavaGlobalRef downloadManagerClass_;
+  static jmethodID downloadMethod_;
 };
 
-}
+} // namespace OHOS::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_DOWNLOAD_MANAGER_JNI_H

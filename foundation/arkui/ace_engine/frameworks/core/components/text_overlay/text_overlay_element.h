@@ -25,29 +25,31 @@
 namespace OHOS::Ace {
 
 class TextOverlayElement : public SoleChildElement, public FocusGroup {
-    DECLARE_ACE_TYPE(TextOverlayElement, SoleChildElement, FocusGroup)
+  DECLARE_ACE_TYPE(TextOverlayElement, SoleChildElement, FocusGroup)
 
 public:
-    void PerformBuild() override;
-    void OnFocus() override;
-    void OnBlur() override;
+  void PerformBuild() override;
+  void OnFocus() override;
+  void OnBlur() override;
 
-    void RebuildChild(bool isSingleHandle, bool hasToolBar, bool hasMenu, bool hasIcon, bool hasAnimation,
-        bool buildToolBarOnly = false);
+  void RebuildChild(bool isSingleHandle, bool hasToolBar, bool hasMenu,
+                    bool hasIcon, bool hasAnimation,
+                    bool buildToolBarOnly = false);
 
 private:
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override;
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect) override;
 
-    void OnStartAnimation(
-        const TweenOption& outerOption, const TweenOption& innerOption, bool isSingleHandle, bool isIn);
-    // Init outer and inner tween element.
-    void InitTween(const RefPtr<Element>& element);
-    void AddListener(bool isSingleHandle, bool isIn);
+  void OnStartAnimation(const TweenOption &outerOption,
+                        const TweenOption &innerOption, bool isSingleHandle,
+                        bool isIn);
+  // Init outer and inner tween element.
+  void InitTween(const RefPtr<Element> &element);
+  void AddListener(bool isSingleHandle, bool isIn);
 
-    bool hasFocusAnimation_ = false;
-    RefPtr<TextOverlayComponent> overlayComponent_;
-    RefPtr<TweenElement> outerTween_;
-    RefPtr<TweenElement> innerTween_;
+  bool hasFocusAnimation_ = false;
+  RefPtr<TextOverlayComponent> overlayComponent_;
+  RefPtr<TweenElement> outerTween_;
+  RefPtr<TweenElement> innerTween_;
 };
 
 } // namespace OHOS::Ace

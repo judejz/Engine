@@ -21,27 +21,25 @@
 namespace OHOS::Ace::NG {
 // PaintProperty are used to set render properties.
 class BlankPaintProperty : public PaintProperty {
-    DECLARE_ACE_TYPE(BlankPaintProperty, PaintProperty)
+  DECLARE_ACE_TYPE(BlankPaintProperty, PaintProperty)
 public:
-    BlankPaintProperty() = default;
-    ~BlankPaintProperty() override = default;
-    RefPtr<PaintProperty> Clone() const override
-    {
-        auto paintProperty = MakeRefPtr<BlankPaintProperty>();
-        paintProperty->UpdatePaintProperty(this);
-        paintProperty->propColor_ = CloneColor();
-        return paintProperty;
-    }
+  BlankPaintProperty() = default;
+  ~BlankPaintProperty() override = default;
+  RefPtr<PaintProperty> Clone() const override {
+    auto paintProperty = MakeRefPtr<BlankPaintProperty>();
+    paintProperty->UpdatePaintProperty(this);
+    paintProperty->propColor_ = CloneColor();
+    return paintProperty;
+  }
 
-    void Reset() override
-    {
-        PaintProperty::Reset();
-        ResetColor();
-    }
+  void Reset() override {
+    PaintProperty::Reset();
+    ResetColor();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Color, Color, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Color, Color, PROPERTY_UPDATE_RENDER);
 
-    ACE_DISALLOW_COPY_AND_MOVE(BlankPaintProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(BlankPaintProperty);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_Blank_Blank_PAINT_PROPERTY_H

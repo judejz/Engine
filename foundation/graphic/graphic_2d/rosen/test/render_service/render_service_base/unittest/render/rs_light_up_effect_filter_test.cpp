@@ -23,10 +23,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSLightUpEffectFilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSLightUpEffectFilterTest::SetUpTestCase() {}
@@ -39,21 +39,22 @@ void RSLightUpEffectFilterTest::TearDown() {}
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSLightUpEffectFilterTest, RSLightUpEffectFilterTest001, TestSize.Level1)
-{
-    float lightUpDegree = 1.0f;
-    auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
-    EXPECT_TRUE(filter != nullptr);
+HWTEST_F(RSLightUpEffectFilterTest, RSLightUpEffectFilterTest001,
+         TestSize.Level1) {
+  float lightUpDegree = 1.0f;
+  auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
+  EXPECT_TRUE(filter != nullptr);
 
-    EXPECT_TRUE(filter->GetLightUpDegree() == 1.0f);
-    filter->GetDescription();
+  EXPECT_TRUE(filter->GetLightUpDegree() == 1.0f);
+  filter->GetDescription();
 
-    auto filter2 = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
-    auto result = filter->Compose(filter2);
-    EXPECT_TRUE(result != nullptr);
+  auto filter2 = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
+  auto result = filter->Compose(filter2);
+  EXPECT_TRUE(result != nullptr);
 
-    RSLightUpEffectFilter rsLightUpEffectFilter = RSLightUpEffectFilter(lightUpDegree);
-    rsLightUpEffectFilter.GetDescription();
+  RSLightUpEffectFilter rsLightUpEffectFilter =
+      RSLightUpEffectFilter(lightUpDegree);
+  rsLightUpEffectFilter.GetDescription();
 }
 
 /**
@@ -61,26 +62,26 @@ HWTEST_F(RSLightUpEffectFilterTest, RSLightUpEffectFilterTest001, TestSize.Level
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSLightUpEffectFilterTest, RSLightUpEffectFilterTest002, TestSize.Level1)
-{
-    float lightUpDegree = 1.0f;
-    auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
-    EXPECT_TRUE(filter != nullptr);
+HWTEST_F(RSLightUpEffectFilterTest, RSLightUpEffectFilterTest002,
+         TestSize.Level1) {
+  float lightUpDegree = 1.0f;
+  auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
+  EXPECT_TRUE(filter != nullptr);
 
-    auto filter2 = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
-    EXPECT_TRUE(filter2 != nullptr);
+  auto filter2 = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
+  EXPECT_TRUE(filter2 != nullptr);
 
-    auto result = filter->Add(filter2);
-    EXPECT_TRUE(result != nullptr);
+  auto result = filter->Add(filter2);
+  EXPECT_TRUE(result != nullptr);
 
-    result = filter->Sub(filter2);
-    EXPECT_TRUE(result != nullptr);
+  result = filter->Sub(filter2);
+  EXPECT_TRUE(result != nullptr);
 
-    result = filter->Multiply(1.0f);
-    EXPECT_TRUE(result != nullptr);
+  result = filter->Multiply(1.0f);
+  EXPECT_TRUE(result != nullptr);
 
-    result = filter->Negate();
-    EXPECT_TRUE(result != nullptr);
+  result = filter->Negate();
+  EXPECT_TRUE(result != nullptr);
 }
 
 /**
@@ -88,11 +89,11 @@ HWTEST_F(RSLightUpEffectFilterTest, RSLightUpEffectFilterTest002, TestSize.Level
  * @tc.desc: Verify function CreateLightUpEffectFilter
  * @tc.type:FUNC
  */
-HWTEST_F(RSLightUpEffectFilterTest, CreateLightUpEffectFilterTest001, TestSize.Level1)
-{
-    float lightUpDegree = 1.0f;
-    auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
-    EXPECT_NE(filter->CreateLightUpEffectFilter(lightUpDegree), nullptr);
+HWTEST_F(RSLightUpEffectFilterTest, CreateLightUpEffectFilterTest001,
+         TestSize.Level1) {
+  float lightUpDegree = 1.0f;
+  auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
+  EXPECT_NE(filter->CreateLightUpEffectFilter(lightUpDegree), nullptr);
 }
 
 /**
@@ -100,13 +101,12 @@ HWTEST_F(RSLightUpEffectFilterTest, CreateLightUpEffectFilterTest001, TestSize.L
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSLightUpEffectFilterTest, GetLightUpDegreeTest, TestSize.Level1)
-{
-    float lightUpDegree = 1.0f;
-    auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
-    EXPECT_TRUE(filter != nullptr);
-    filter->Add(filter);
-    EXPECT_NE(filter->GetLightUpDegree(), 0.f);
+HWTEST_F(RSLightUpEffectFilterTest, GetLightUpDegreeTest, TestSize.Level1) {
+  float lightUpDegree = 1.0f;
+  auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
+  EXPECT_TRUE(filter != nullptr);
+  filter->Add(filter);
+  EXPECT_NE(filter->GetLightUpDegree(), 0.f);
 }
 
 /**
@@ -114,11 +114,12 @@ HWTEST_F(RSLightUpEffectFilterTest, GetLightUpDegreeTest, TestSize.Level1)
  * @tc.desc: Verify function GetDescription
  * @tc.type:FUNC
  */
-HWTEST_F(RSLightUpEffectFilterTest, GetDescriptionTest001, TestSize.Level1)
-{
-    float lightUpDegree = 1.0f;
-    auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
-    EXPECT_EQ(filter->GetDescription(), "RSLightUpEffectFilter light up degree is " + std::to_string(lightUpDegree));
+HWTEST_F(RSLightUpEffectFilterTest, GetDescriptionTest001, TestSize.Level1) {
+  float lightUpDegree = 1.0f;
+  auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
+  EXPECT_EQ(filter->GetDescription(),
+            "RSLightUpEffectFilter light up degree is " +
+                std::to_string(lightUpDegree));
 }
 
 /**
@@ -126,12 +127,11 @@ HWTEST_F(RSLightUpEffectFilterTest, GetDescriptionTest001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSLightUpEffectFilterTest, ComposeTest, TestSize.Level1)
-{
-    float lightUpDegree = 1.0f;
-    auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
-    auto filter_ = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
-    EXPECT_NE(filter->Compose(filter_), nullptr);
+HWTEST_F(RSLightUpEffectFilterTest, ComposeTest, TestSize.Level1) {
+  float lightUpDegree = 1.0f;
+  auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
+  auto filter_ = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
+  EXPECT_NE(filter->Compose(filter_), nullptr);
 }
 
 /**
@@ -139,14 +139,14 @@ HWTEST_F(RSLightUpEffectFilterTest, ComposeTest, TestSize.Level1)
  * @tc.desc: Verify function Add
  * @tc.type:FUNC
  */
-HWTEST_F(RSLightUpEffectFilterTest, GetDescriptAddTest001ionTest001, TestSize.Level1)
-{
-    float lightUpDegree = 1.0f;
-    auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
-    auto rhs = std::make_shared<RSFilter>();
-    EXPECT_NE(filter->Add(rhs), nullptr);
-    rhs->type_ = RSDrawingFilterOriginal::FilterType::LIGHT_UP_EFFECT;
-    EXPECT_NE(filter->Add(rhs), nullptr);
+HWTEST_F(RSLightUpEffectFilterTest, GetDescriptAddTest001ionTest001,
+         TestSize.Level1) {
+  float lightUpDegree = 1.0f;
+  auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
+  auto rhs = std::make_shared<RSFilter>();
+  EXPECT_NE(filter->Add(rhs), nullptr);
+  rhs->type_ = RSDrawingFilterOriginal::FilterType::LIGHT_UP_EFFECT;
+  EXPECT_NE(filter->Add(rhs), nullptr);
 }
 
 /**
@@ -154,11 +154,10 @@ HWTEST_F(RSLightUpEffectFilterTest, GetDescriptAddTest001ionTest001, TestSize.Le
  * @tc.desc: Verify function Add
  * @tc.type:FUNC
  */
-HWTEST_F(RSLightUpEffectFilterTest, AddTest002, TestSize.Level1)
-{
-    float lightUpDegree = 1.0f;
-    auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
-    EXPECT_EQ(filter->Add(nullptr), filter);
+HWTEST_F(RSLightUpEffectFilterTest, AddTest002, TestSize.Level1) {
+  float lightUpDegree = 1.0f;
+  auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
+  EXPECT_EQ(filter->Add(nullptr), filter);
 }
 
 /**
@@ -166,14 +165,13 @@ HWTEST_F(RSLightUpEffectFilterTest, AddTest002, TestSize.Level1)
  * @tc.desc: Verify function Sub
  * @tc.type:FUNC
  */
-HWTEST_F(RSLightUpEffectFilterTest, SubTest001, TestSize.Level1)
-{
-    float lightUpDegree = 1.0f;
-    auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
-    auto rhs = std::make_shared<RSFilter>();
-    EXPECT_NE(filter->Sub(rhs), nullptr);
-    rhs->type_ = RSDrawingFilterOriginal::FilterType::LIGHT_UP_EFFECT;
-    EXPECT_NE(filter->Sub(rhs), nullptr);
+HWTEST_F(RSLightUpEffectFilterTest, SubTest001, TestSize.Level1) {
+  float lightUpDegree = 1.0f;
+  auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
+  auto rhs = std::make_shared<RSFilter>();
+  EXPECT_NE(filter->Sub(rhs), nullptr);
+  rhs->type_ = RSDrawingFilterOriginal::FilterType::LIGHT_UP_EFFECT;
+  EXPECT_NE(filter->Sub(rhs), nullptr);
 }
 
 /**
@@ -181,11 +179,10 @@ HWTEST_F(RSLightUpEffectFilterTest, SubTest001, TestSize.Level1)
  * @tc.desc: Verify function Sub
  * @tc.type:FUNC
  */
-HWTEST_F(RSLightUpEffectFilterTest, SubTest002, TestSize.Level1)
-{
-    float lightUpDegree = 1.0f;
-    auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
-    EXPECT_EQ(filter->Sub(nullptr), filter);
+HWTEST_F(RSLightUpEffectFilterTest, SubTest002, TestSize.Level1) {
+  float lightUpDegree = 1.0f;
+  auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
+  EXPECT_EQ(filter->Sub(nullptr), filter);
 }
 
 /**
@@ -193,12 +190,11 @@ HWTEST_F(RSLightUpEffectFilterTest, SubTest002, TestSize.Level1)
  * @tc.desc: Verify function Sub
  * @tc.type:FUNC
  */
-HWTEST_F(RSLightUpEffectFilterTest, IsEqualTest001, TestSize.Level1)
-{
-    float lightUpDegree = 1.0f;
-    auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
-    auto otherFilter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
-    EXPECT_TRUE(filter->IsEqual(otherFilter));
+HWTEST_F(RSLightUpEffectFilterTest, IsEqualTest001, TestSize.Level1) {
+  float lightUpDegree = 1.0f;
+  auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
+  auto otherFilter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
+  EXPECT_TRUE(filter->IsEqual(otherFilter));
 }
 
 /**
@@ -206,11 +202,10 @@ HWTEST_F(RSLightUpEffectFilterTest, IsEqualTest001, TestSize.Level1)
  * @tc.desc: Verify function Multiply
  * @tc.type:FUNC
  */
-HWTEST_F(RSLightUpEffectFilterTest, MultiplyTest001, TestSize.Level1)
-{
-    float lightUpDegree = 1.0f;
-    auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
-    EXPECT_NE(filter->Multiply(1.0f), nullptr);
+HWTEST_F(RSLightUpEffectFilterTest, MultiplyTest001, TestSize.Level1) {
+  float lightUpDegree = 1.0f;
+  auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
+  EXPECT_NE(filter->Multiply(1.0f), nullptr);
 }
 
 /**
@@ -218,11 +213,10 @@ HWTEST_F(RSLightUpEffectFilterTest, MultiplyTest001, TestSize.Level1)
  * @tc.desc: Verify function Negate
  * @tc.type:FUNC
  */
-HWTEST_F(RSLightUpEffectFilterTest, NegateTest001, TestSize.Level1)
-{
-    float lightUpDegree = 1.0f;
-    auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
-    EXPECT_NE(filter->Negate(), nullptr);
+HWTEST_F(RSLightUpEffectFilterTest, NegateTest001, TestSize.Level1) {
+  float lightUpDegree = 1.0f;
+  auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
+  EXPECT_NE(filter->Negate(), nullptr);
 }
 
 /**
@@ -230,15 +224,15 @@ HWTEST_F(RSLightUpEffectFilterTest, NegateTest001, TestSize.Level1)
  * @tc.desc: Verify function IsNearEqual
  * @tc.type:FUNC
  */
-HWTEST_F(RSLightUpEffectFilterTest, IsNearEqual001, TestSize.Level1)
-{
-    float lightUpDegree = 1.0f;
-    float lightUpDegree1 = 1.2f;
-    float threshold = 0.5f;
-    auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
+HWTEST_F(RSLightUpEffectFilterTest, IsNearEqual001, TestSize.Level1) {
+  float lightUpDegree = 1.0f;
+  float lightUpDegree1 = 1.2f;
+  float threshold = 0.5f;
+  auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
 
-    std::shared_ptr<RSFilter> other1 = std::make_shared<RSLightUpEffectFilter>(lightUpDegree1);
-    EXPECT_TRUE(filter->IsNearEqual(other1, threshold));
+  std::shared_ptr<RSFilter> other1 =
+      std::make_shared<RSLightUpEffectFilter>(lightUpDegree1);
+  EXPECT_TRUE(filter->IsNearEqual(other1, threshold));
 }
 
 /**
@@ -246,11 +240,10 @@ HWTEST_F(RSLightUpEffectFilterTest, IsNearEqual001, TestSize.Level1)
  * @tc.desc: Verify function IsNearZero
  * @tc.type:FUNC
  */
-HWTEST_F(RSLightUpEffectFilterTest, IsNearZero001, TestSize.Level1)
-{
-    float lightUpDegree = 0.2f;
-    float threshold = 0.5f;
-    auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
-    EXPECT_TRUE(filter->IsNearZero(threshold));
+HWTEST_F(RSLightUpEffectFilterTest, IsNearZero001, TestSize.Level1) {
+  float lightUpDegree = 0.2f;
+  float threshold = 0.5f;
+  auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
+  EXPECT_TRUE(filter->IsNearZero(threshold));
 }
 } // namespace OHOS::Rosen

@@ -16,26 +16,26 @@
 #ifndef ROSEN_MODULES_SPTEXT_TEXT_LINE_BASE_H
 #define ROSEN_MODULES_SPTEXT_TEXT_LINE_BASE_H
 
-#include <cstddef>
 #include "draw/canvas.h"
 #include "rosen_text/typography.h"
 #include "run.h"
 #include "utils.h"
+#include <cstddef>
 
 namespace OHOS {
 namespace Rosen {
 namespace SPText {
 class TextLineBase {
 public:
-    virtual ~TextLineBase() = default;
+  virtual ~TextLineBase() = default;
 
-    virtual size_t GetGlyphCount() const = 0;
+  virtual size_t GetGlyphCount() const = 0;
 
-    virtual std::vector<std::unique_ptr<Run>> GetGlyphRuns() const = 0;
+  virtual std::vector<std::unique_ptr<Run>> GetGlyphRuns() const = 0;
 
-    virtual Range<size_t> GetTextRange() const= 0;
+  virtual Range<size_t> GetTextRange() const = 0;
 
-    virtual void Paint(Drawing::Canvas *canvas, double x, double y) = 0;
+  virtual void Paint(Drawing::Canvas *canvas, double x, double y) = 0;
 };
 } // namespace SPText
 } // namespace Rosen

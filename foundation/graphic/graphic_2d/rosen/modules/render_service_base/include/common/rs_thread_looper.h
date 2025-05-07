@@ -24,14 +24,14 @@ namespace OHOS {
 namespace Rosen {
 class RSThreadLooper {
 public:
-    RSThreadLooper() = default;
-    virtual ~RSThreadLooper() = default;
+  RSThreadLooper() = default;
+  virtual ~RSThreadLooper() = default;
 
-    static std::unique_ptr<RSThreadLooper> Create();
+  static std::unique_ptr<RSThreadLooper> Create();
 
-    virtual void ProcessOneMessage(int timeoutMillis) = 0;
-    virtual void ProcessAllMessages(int timeoutMillis) = 0;
-    virtual void WakeUp() = 0;
+  virtual void ProcessOneMessage(int timeoutMillis) = 0;
+  virtual void ProcessAllMessages(int timeoutMillis) = 0;
+  virtual void WakeUp() = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

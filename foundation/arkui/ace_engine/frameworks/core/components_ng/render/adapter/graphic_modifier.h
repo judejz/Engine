@@ -34,96 +34,89 @@ using RSDrawingContext = Rosen::RSDrawingContext;
 // common parent class of graphic effect modifiers
 class GraphicModifier : public Rosen::RSForegroundStyleModifier {
 public:
-    void SetCustomData(float data);
+  void SetCustomData(float data);
 
-    void SetCornerRadius(const Rosen::Vector4f& radius);
+  void SetCornerRadius(const Rosen::Vector4f &radius);
 
 protected:
 #ifndef USE_ROSEN_DRAWING
-    SkRRect MakeRRect(const RSDrawingContext& context) const;
+  SkRRect MakeRRect(const RSDrawingContext &context) const;
 #else
-    RSRoundRect MakeRRect(const RSDrawingContext& context) const;
+  RSRoundRect MakeRRect(const RSDrawingContext &context) const;
 #endif
 
-    std::shared_ptr<Rosen::RSAnimatableProperty<float>> property_;
-    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector4f>> radius_;
+  std::shared_ptr<Rosen::RSAnimatableProperty<float>> property_;
+  std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector4f>> radius_;
 };
 
 class GrayScaleModifier : public GraphicModifier {
 public:
-    void Draw(RSDrawingContext& context) const override;
+  void Draw(RSDrawingContext &context) const override;
 };
 
 class BrightnessModifier : public GraphicModifier {
 public:
-    void Draw(RSDrawingContext& context) const override;
+  void Draw(RSDrawingContext &context) const override;
 };
 
 class ContrastModifier : public GraphicModifier {
 public:
-    void Draw(RSDrawingContext& context) const override;
+  void Draw(RSDrawingContext &context) const override;
 };
 
 class SaturateModifier : public GraphicModifier {
 public:
-    void Draw(RSDrawingContext& context) const override;
+  void Draw(RSDrawingContext &context) const override;
 };
 
 class SepiaModifier : public GraphicModifier {
 public:
-    void Draw(RSDrawingContext& context) const override;
+  void Draw(RSDrawingContext &context) const override;
 };
 
 class InvertModifier : public GraphicModifier {
 public:
-    void Draw(RSDrawingContext& context) const override;
+  void Draw(RSDrawingContext &context) const override;
 };
 
 class HueRotateModifier : public GraphicModifier {
 public:
-    void Draw(RSDrawingContext& context) const override;
+  void Draw(RSDrawingContext &context) const override;
 };
 
 class ColorBlend : public Rosen::RSAnimatableArithmetic<ColorBlend> {
 public:
-    ColorBlend() = default;
-    explicit ColorBlend(const Color& color) : colorBlend_(color) {}
+  ColorBlend() = default;
+  explicit ColorBlend(const Color &color) : colorBlend_(color) {}
 
-    ColorBlend Add(const ColorBlend& value) const override
-    {
-        return ColorBlend(colorBlend_ + value.colorBlend_);
-    }
+  ColorBlend Add(const ColorBlend &value) const override {
+    return ColorBlend(colorBlend_ + value.colorBlend_);
+  }
 
-    ColorBlend Minus(const ColorBlend& value) const override
-    {
-        return ColorBlend(colorBlend_ - value.colorBlend_);
-    }
+  ColorBlend Minus(const ColorBlend &value) const override {
+    return ColorBlend(colorBlend_ - value.colorBlend_);
+  }
 
-    ColorBlend Multiply(const float scale) const override
-    {
-        return ColorBlend(colorBlend_ * scale);
-    }
+  ColorBlend Multiply(const float scale) const override {
+    return ColorBlend(colorBlend_ * scale);
+  }
 
-    bool IsEqual(const ColorBlend& value) const override
-    {
-        return colorBlend_ == value.colorBlend_;
-    }
+  bool IsEqual(const ColorBlend &value) const override {
+    return colorBlend_ == value.colorBlend_;
+  }
 
-    Color GetColor()
-    {
-        return colorBlend_;
-    }
-    Color colorBlend_;
+  Color GetColor() { return colorBlend_; }
+  Color colorBlend_;
 };
 
 class ColorBlendModifier : public GraphicModifier {
 public:
-    void Draw(RSDrawingContext& context) const override;
+  void Draw(RSDrawingContext &context) const override;
 
-    void SetCustomData(const ColorBlend& data);
+  void SetCustomData(const ColorBlend &data);
 
 private:
-    std::shared_ptr<Rosen::RSAnimatableProperty<ColorBlend>> colorProp_;
+  std::shared_ptr<Rosen::RSAnimatableProperty<ColorBlend>> colorProp_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_GRAPHICS_MODIFIER_PAINTER_H

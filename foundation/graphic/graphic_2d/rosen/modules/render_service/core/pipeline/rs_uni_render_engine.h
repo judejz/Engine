@@ -23,24 +23,34 @@ namespace OHOS {
 namespace Rosen {
 class RSUniRenderEngine : public RSBaseRenderEngine {
 public:
-    RSUniRenderEngine() = default;
-    ~RSUniRenderEngine() noexcept = default;
-    RSUniRenderEngine(const RSUniRenderEngine&) = delete;
-    void operator=(const RSUniRenderEngine&) = delete;
-    void DrawSurfaceNodeWithParams(RSPaintFilterCanvas& canvas, RSSurfaceRenderNode& node, BufferDrawParam& params,
-        PreProcessFunc preProcess, PostProcessFunc postProcess) override;
-    void DrawSurfaceNodeWithParams(RSPaintFilterCanvas& canvas,
-        DrawableV2::RSSurfaceRenderNodeDrawable& surfaceDrawable, BufferDrawParam& params, PreProcessFunc preProcess,
-        PostProcessFunc postProcess) override;
-    void DrawLayers(RSPaintFilterCanvas& canvas, const std::vector<LayerInfoPtr>& layers, bool forceCPU,
-        const ScreenInfo& screenInfo = {}) override;
-    void DrawUIFirstCacheWithParams(RSPaintFilterCanvas& canvas, BufferDrawParam& params) override;
+  RSUniRenderEngine() = default;
+  ~RSUniRenderEngine() noexcept = default;
+  RSUniRenderEngine(const RSUniRenderEngine &) = delete;
+  void operator=(const RSUniRenderEngine &) = delete;
+  void DrawSurfaceNodeWithParams(RSPaintFilterCanvas &canvas,
+                                 RSSurfaceRenderNode &node,
+                                 BufferDrawParam &params,
+                                 PreProcessFunc preProcess,
+                                 PostProcessFunc postProcess) override;
+  void DrawSurfaceNodeWithParams(
+      RSPaintFilterCanvas &canvas,
+      DrawableV2::RSSurfaceRenderNodeDrawable &surfaceDrawable,
+      BufferDrawParam &params, PreProcessFunc preProcess,
+      PostProcessFunc postProcess) override;
+  void DrawLayers(RSPaintFilterCanvas &canvas,
+                  const std::vector<LayerInfoPtr> &layers, bool forceCPU,
+                  const ScreenInfo &screenInfo = {}) override;
+  void DrawUIFirstCacheWithParams(RSPaintFilterCanvas &canvas,
+                                  BufferDrawParam &params) override;
+
 private:
 #ifdef USE_VIDEO_PROCESSING_ENGINE
-    GraphicColorGamut ComputeTargetColorGamut(const std::vector<LayerInfoPtr>& layers);
+  GraphicColorGamut
+  ComputeTargetColorGamut(const std::vector<LayerInfoPtr> &layers);
 #endif
-    void DrawHdiLayerWithParams(RSPaintFilterCanvas& canvas, const LayerInfoPtr& layer,
-        BufferDrawParam& params);
+  void DrawHdiLayerWithParams(RSPaintFilterCanvas &canvas,
+                              const LayerInfoPtr &layer,
+                              BufferDrawParam &params);
 };
 } // namespace Rosen
 } // namespace OHOS

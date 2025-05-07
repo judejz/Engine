@@ -23,36 +23,26 @@
 #include <gslogger.h>
 
 Texture::Texture(void *buffer, int32_t width, int32_t height)
-    : buffer_(buffer), width_(width), height_(height)
-{
-    glGenTextures(1, &rendererID_);
-    glBindTexture(GL_TEXTURE_2D, rendererID_);
+    : buffer_(buffer), width_(width), height_(height) {
+  glGenTextures(1, &rendererID_);
+  glBindTexture(GL_TEXTURE_2D, rendererID_);
 
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_BGRA_EXT, width_, height_, 0, GL_BGRA_EXT, GL_UNSIGNED_BYTE, buffer_);
+  glTexImage2D(GL_TEXTURE_2D, 0, GL_BGRA_EXT, width_, height_, 0, GL_BGRA_EXT,
+               GL_UNSIGNED_BYTE, buffer_);
 }
 
-Texture::Texture(uint32_t texture)
-{
-    rendererID_ = texture;
+Texture::Texture(uint32_t texture) { rendererID_ = texture; }
+
+Texture::~Texture() { glDeleteTextures(1, &rendererID_); }
+
+void Texture::Bind(uint32_t slot) const {
+  glActiveTexture(GL_TEXTURE0 + slot);
+  glBindTexture(GL_TEXTURE_2D, rendererID_);
 }
 
-Texture::~Texture()
-{
-    glDeleteTextures(1, &rendererID_);
-}
-
-void Texture::Bind(uint32_t slot) const
-{
-    glActiveTexture(GL_TEXTURE0 + slot);
-    glBindTexture(GL_TEXTURE_2D, rendererID_);
-}
-
-void Texture::Unbind()
-{
-    glBindTexture(GL_TEXTURE_2D, 0);
-}
+void Texture::Unbind() { glBindTexture(GL_TEXTURE_2D, 0); }

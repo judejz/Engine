@@ -21,17 +21,17 @@
 
 namespace OHOS::Ace::NG {
 class NavigationContentLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(NavigationContentLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(NavigationContentLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    NavigationContentLayoutAlgorithm() = default;
-    ~NavigationContentLayoutAlgorithm() override = default;
+  NavigationContentLayoutAlgorithm() = default;
+  ~NavigationContentLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(NavigationContentLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(NavigationContentLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

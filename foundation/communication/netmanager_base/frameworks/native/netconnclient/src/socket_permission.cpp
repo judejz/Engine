@@ -16,7 +16,7 @@
 #include "net_conn_client.h"
 #include <string>
 
-int32_t SetInternetPermission(uint32_t uid, uint8_t allow)
-{
-    return OHOS::NetManagerStandard::NetConnClient::GetInstance().SetInternetPermission(uid, allow);
+int32_t SetInternetPermission(uint32_t uid, uint8_t allow) {
+  return OHOS::NetManagerStandard::NetConnClient::GetInstance()
+      .SetInternetPermission(uid, allow);
 }

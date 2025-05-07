@@ -25,98 +25,101 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    string g_databaseName;
-    string g_identifier;
-    KvDBProperties g_property;
+string g_testDir;
+string g_databaseName;
+string g_identifier;
+KvDBProperties g_property;
 
-    RdSingleVerNaturalStore *g_store = nullptr;
-    RdSingleVerNaturalStoreConnection *g_connection = nullptr;
+RdSingleVerNaturalStore *g_store = nullptr;
+RdSingleVerNaturalStoreConnection *g_connection = nullptr;
 
-    void GetStorageEngine(RdSingleVerStorageEngine *&storageEngine)
-    {
-        int errCode;
-        storageEngine =
-            static_cast<RdSingleVerStorageEngine *>(StorageEngineManager::GetStorageEngine(g_property, errCode));
-        EXPECT_EQ(errCode, E_OK);
-    }
+void GetStorageEngine(RdSingleVerStorageEngine *&storageEngine) {
+  int errCode;
+  storageEngine = static_cast<RdSingleVerStorageEngine *>(
+      StorageEngineManager::GetStorageEngine(g_property, errCode));
+  EXPECT_EQ(errCode, E_OK);
 }
+} // namespace
 
 class DistributedDBStorageRdSingleVerStorageEngineTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
-void DistributedDBStorageRdSingleVerStorageEngineTest::SetUpTestCase(void)
-{
-    DistributedDBToolsUnitTest::TestDirInit(g_testDir);
-    LOGI("DistributedDBStorageRdSingleVerStorageEngineTest dir is %s", g_testDir.c_str());
-    std::string oriIdentifier = APP_ID + "-" + USER_ID + "-" + "TestGeneralNBStorageEngine";
-    std::string identifier = DBCommon::TransferHashString(oriIdentifier);
-    g_identifier = DBCommon::TransferStringToHex(identifier);
+void DistributedDBStorageRdSingleVerStorageEngineTest::SetUpTestCase(void) {
+  DistributedDBToolsUnitTest::TestDirInit(g_testDir);
+  LOGI("DistributedDBStorageRdSingleVerStorageEngineTest dir is %s",
+       g_testDir.c_str());
+  std::string oriIdentifier =
+      APP_ID + "-" + USER_ID + "-" + "TestGeneralNBStorageEngine";
+  std::string identifier = DBCommon::TransferHashString(oriIdentifier);
+  g_identifier = DBCommon::TransferStringToHex(identifier);
 
-    g_databaseName = "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR + "/" + DBConstant::MAINDB_DIR + "/" +
-        DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
-    g_property.SetStringProp(KvDBProperties::DATA_DIR, g_testDir);
-    g_property.SetStringProp(KvDBProperties::STORE_ID, "TestGeneralNBStorageEngine");
-    g_property.SetStringProp(KvDBProperties::IDENTIFIER_DIR, g_identifier);
-    g_property.SetIntProp(KvDBProperties::DATABASE_TYPE, KvDBProperties::SINGLE_VER_TYPE_RD_KERNAL);
+  g_databaseName = "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR + "/" +
+                   DBConstant::MAINDB_DIR + "/" +
+                   DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
+  g_property.SetStringProp(KvDBProperties::DATA_DIR, g_testDir);
+  g_property.SetStringProp(KvDBProperties::STORE_ID,
+                           "TestGeneralNBStorageEngine");
+  g_property.SetStringProp(KvDBProperties::IDENTIFIER_DIR, g_identifier);
+  g_property.SetIntProp(KvDBProperties::DATABASE_TYPE,
+                        KvDBProperties::SINGLE_VER_TYPE_RD_KERNAL);
 }
 
-void DistributedDBStorageRdSingleVerStorageEngineTest::TearDownTestCase(void)
-{
-    DistributedDBToolsUnitTest::RemoveTestDbFiles(g_testDir + "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR);
+void DistributedDBStorageRdSingleVerStorageEngineTest::TearDownTestCase(void) {
+  DistributedDBToolsUnitTest::RemoveTestDbFiles(
+      g_testDir + "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR);
 }
 
-void DistributedDBStorageRdSingleVerStorageEngineTest::SetUp(void)
-{
-    DistributedDBToolsUnitTest::PrintTestCaseInfo();
-    DistributedDBToolsUnitTest::RemoveTestDbFiles(g_testDir + "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR);
-    g_store = new (std::nothrow) RdSingleVerNaturalStore;
-    ASSERT_NE(g_store, nullptr);
-    ASSERT_EQ(g_store->Open(g_property), E_OK);
+void DistributedDBStorageRdSingleVerStorageEngineTest::SetUp(void) {
+  DistributedDBToolsUnitTest::PrintTestCaseInfo();
+  DistributedDBToolsUnitTest::RemoveTestDbFiles(
+      g_testDir + "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR);
+  g_store = new (std::nothrow) RdSingleVerNaturalStore;
+  ASSERT_NE(g_store, nullptr);
+  ASSERT_EQ(g_store->Open(g_property), E_OK);
 
-    int erroCode = E_OK;
-    g_connection = static_cast<RdSingleVerNaturalStoreConnection *>(g_store->GetDBConnection(erroCode));
-    ASSERT_NE(g_connection, nullptr);
-    g_store->DecObjRef(g_store);
-    EXPECT_EQ(erroCode, E_OK);
+  int erroCode = E_OK;
+  g_connection = static_cast<RdSingleVerNaturalStoreConnection *>(
+      g_store->GetDBConnection(erroCode));
+  ASSERT_NE(g_connection, nullptr);
+  g_store->DecObjRef(g_store);
+  EXPECT_EQ(erroCode, E_OK);
 }
 
-void DistributedDBStorageRdSingleVerStorageEngineTest::TearDown(void)
-{
-    if (g_connection != nullptr) {
-        g_connection->Close();
-        g_connection = nullptr;
-    }
-    g_store = nullptr;
+void DistributedDBStorageRdSingleVerStorageEngineTest::TearDown(void) {
+  if (g_connection != nullptr) {
+    g_connection->Close();
+    g_connection = nullptr;
+  }
+  g_store = nullptr;
 }
 
 /**
-  * @tc.name: DataTest001
-  * @tc.desc: Change engine state, execute migrate
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
-HWTEST_F(DistributedDBStorageRdSingleVerStorageEngineTest, DataTest001, TestSize.Level1)
-{
-    RdSingleVerStorageEngine *storageEngine = nullptr;
-    GetStorageEngine(storageEngine);
-    ASSERT_NE(storageEngine, nullptr);
+ * @tc.name: DataTest001
+ * @tc.desc: Change engine state, execute migrate
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
+HWTEST_F(DistributedDBStorageRdSingleVerStorageEngineTest, DataTest001,
+         TestSize.Level1) {
+  RdSingleVerStorageEngine *storageEngine = nullptr;
+  GetStorageEngine(storageEngine);
+  ASSERT_NE(storageEngine, nullptr);
 
-    storageEngine->SetEngineState(EngineState::ENGINE_BUSY);
-    EXPECT_EQ(storageEngine->ExecuteMigrate(), -E_NOT_SUPPORT);
-    storageEngine->SetEngineState(EngineState::ATTACHING);
-    EXPECT_EQ(storageEngine->ExecuteMigrate(), -E_NOT_SUPPORT);
-    storageEngine->SetEngineState(EngineState::MAINDB);
-    EXPECT_EQ(storageEngine->ExecuteMigrate(), -E_NOT_SUPPORT);
-    storageEngine->SetEngineState(EngineState::CACHEDB);
-    EXPECT_EQ(storageEngine->ExecuteMigrate(), -E_NOT_SUPPORT);
-    storageEngine->Release();
-    storageEngine = nullptr;
+  storageEngine->SetEngineState(EngineState::ENGINE_BUSY);
+  EXPECT_EQ(storageEngine->ExecuteMigrate(), -E_NOT_SUPPORT);
+  storageEngine->SetEngineState(EngineState::ATTACHING);
+  EXPECT_EQ(storageEngine->ExecuteMigrate(), -E_NOT_SUPPORT);
+  storageEngine->SetEngineState(EngineState::MAINDB);
+  EXPECT_EQ(storageEngine->ExecuteMigrate(), -E_NOT_SUPPORT);
+  storageEngine->SetEngineState(EngineState::CACHEDB);
+  EXPECT_EQ(storageEngine->ExecuteMigrate(), -E_NOT_SUPPORT);
+  storageEngine->Release();
+  storageEngine = nullptr;
 }
 #endif // USE_RD_KERNEL

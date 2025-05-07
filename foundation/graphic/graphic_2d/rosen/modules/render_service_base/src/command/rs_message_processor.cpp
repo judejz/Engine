@@ -21,68 +21,66 @@
 
 namespace OHOS {
 namespace Rosen {
-RSMessageProcessor& RSMessageProcessor::Instance()
-{
-    static RSMessageProcessor processor;
-    return processor;
+RSMessageProcessor &RSMessageProcessor::Instance() {
+  static RSMessageProcessor processor;
+  return processor;
 }
 
-RSMessageProcessor::~RSMessageProcessor()
-{
-    std::unique_lock<std::mutex> lock(transactionMapMutex_);
-    transactionMap_.clear();
+RSMessageProcessor::~RSMessageProcessor() {
+  std::unique_lock<std::mutex> lock(transactionMapMutex_);
+  transactionMap_.clear();
 }
 
-void RSMessageProcessor::AddUIMessage(uint32_t pid, std::unique_ptr<RSCommand>& command)
-{
-    std::unique_lock<std::mutex> lock(transactionMapMutex_);
-    if (!transactionMap_.count(pid)) {
-        std::shared_ptr<RSTransactionData> transactionData = std::make_shared<RSTransactionData>();
-        transactionMap_[pid] = transactionData;
-    }
-    transactionMap_[pid]->AddCommand(std::move(command), 0, FollowType::NONE);
+void RSMessageProcessor::AddUIMessage(uint32_t pid,
+                                      std::unique_ptr<RSCommand> &command) {
+  std::unique_lock<std::mutex> lock(transactionMapMutex_);
+  if (!transactionMap_.count(pid)) {
+    std::shared_ptr<RSTransactionData> transactionData =
+        std::make_shared<RSTransactionData>();
+    transactionMap_[pid] = transactionData;
+  }
+  transactionMap_[pid]->AddCommand(std::move(command), 0, FollowType::NONE);
 }
 
-void RSMessageProcessor::AddUIMessage(uint32_t pid, std::unique_ptr<RSCommand>&& command)
-{
-    std::unique_lock<std::mutex> lock(transactionMapMutex_);
-    if (!transactionMap_.count(pid)) {
-        std::shared_ptr<RSTransactionData> transactionData = std::make_shared<RSTransactionData>();
-        transactionMap_[pid] = transactionData;
-    }
-    transactionMap_[pid]->AddCommand(std::move(command), 0, FollowType::NONE);
+void RSMessageProcessor::AddUIMessage(uint32_t pid,
+                                      std::unique_ptr<RSCommand> &&command) {
+  std::unique_lock<std::mutex> lock(transactionMapMutex_);
+  if (!transactionMap_.count(pid)) {
+    std::shared_ptr<RSTransactionData> transactionData =
+        std::make_shared<RSTransactionData>();
+    transactionMap_[pid] = transactionData;
+  }
+  transactionMap_[pid]->AddCommand(std::move(command), 0, FollowType::NONE);
 }
 
-bool RSMessageProcessor::HasTransaction() const
-{
-    std::unique_lock<std::mutex> lock(transactionMapMutex_);
-    return !transactionMap_.empty();
+bool RSMessageProcessor::HasTransaction() const {
+  std::unique_lock<std::mutex> lock(transactionMapMutex_);
+  return !transactionMap_.empty();
 }
 
-bool RSMessageProcessor::HasTransaction(uint32_t pid) const
-{
-    std::unique_lock<std::mutex> lock(transactionMapMutex_);
-    auto iter = transactionMap_.find(pid);
-    return iter != transactionMap_.end() && !iter->second->IsEmpty();
+bool RSMessageProcessor::HasTransaction(uint32_t pid) const {
+  std::unique_lock<std::mutex> lock(transactionMapMutex_);
+  auto iter = transactionMap_.find(pid);
+  return iter != transactionMap_.end() && !iter->second->IsEmpty();
 }
 
-std::shared_ptr<RSTransactionData> RSMessageProcessor::GetTransaction(uint32_t pid)
-{
-    std::unique_lock<std::mutex> lock(transactionMapMutex_);
-    auto iter = transactionMap_.find(pid);
-    if (iter != transactionMap_.end()) {
-        auto transactionData = transactionMap_[pid];
-        transactionMap_.erase(pid);
-        return transactionData;
-    } else {
-        return nullptr;
-    }
+std::shared_ptr<RSTransactionData>
+RSMessageProcessor::GetTransaction(uint32_t pid) {
+  std::unique_lock<std::mutex> lock(transactionMapMutex_);
+  auto iter = transactionMap_.find(pid);
+  if (iter != transactionMap_.end()) {
+    auto transactionData = transactionMap_[pid];
+    transactionMap_.erase(pid);
+    return transactionData;
+  } else {
+    return nullptr;
+  }
 }
 
-std::unordered_map<uint32_t, std::shared_ptr<RSTransactionData>>&& RSMessageProcessor::GetAllTransactions()
-{
-    std::unique_lock<std::mutex> lock(transactionMapMutex_);
-    return std::move(transactionMap_);
+std::unordered_map<uint32_t, std::shared_ptr<RSTransactionData>> &&
+RSMessageProcessor::GetAllTransactions() {
+  std::unique_lock<std::mutex> lock(transactionMapMutex_);
+  return std::move(transactionMap_);
 }
 
 } // namespace Rosen

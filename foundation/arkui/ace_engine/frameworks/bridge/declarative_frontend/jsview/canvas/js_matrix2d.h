@@ -25,98 +25,67 @@ namespace OHOS::Ace::Framework {
 
 class JSMatrix2d final : public Referenced {
 public:
-    JSMatrix2d() = default;
-    ~JSMatrix2d() override = default;
+  JSMatrix2d() = default;
+  ~JSMatrix2d() override = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void Constructor(const JSCallbackInfo& info);
-    static void Destructor(JSMatrix2d* matrix2d);
-    static TransformParam GetTransformInfo(const JSRef<JSObject>& obj);
-    void JsSetScaleX(const JSCallbackInfo& info);
-    void JsSetRotateY(const JSCallbackInfo& info);
-    void JsSetRotateX(const JSCallbackInfo& info);
-    void JsSetScaleY(const JSCallbackInfo& info);
-    void JsSetTranslateX(const JSCallbackInfo& info);
-    void JsSetTranslateY(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Constructor(const JSCallbackInfo &info);
+  static void Destructor(JSMatrix2d *matrix2d);
+  static TransformParam GetTransformInfo(const JSRef<JSObject> &obj);
+  void JsSetScaleX(const JSCallbackInfo &info);
+  void JsSetRotateY(const JSCallbackInfo &info);
+  void JsSetRotateX(const JSCallbackInfo &info);
+  void JsSetScaleY(const JSCallbackInfo &info);
+  void JsSetTranslateX(const JSCallbackInfo &info);
+  void JsSetTranslateY(const JSCallbackInfo &info);
 
-    void JsGetScaleX(const JSCallbackInfo& info);
-    void JsGetRotateY(const JSCallbackInfo& info);
-    void JsGetRotateX(const JSCallbackInfo& info);
-    void JsGetScaleY(const JSCallbackInfo& info);
-    void JsGetTranslateX(const JSCallbackInfo& info);
-    void JsGetTranslateY(const JSCallbackInfo& info);
+  void JsGetScaleX(const JSCallbackInfo &info);
+  void JsGetRotateY(const JSCallbackInfo &info);
+  void JsGetRotateX(const JSCallbackInfo &info);
+  void JsGetScaleY(const JSCallbackInfo &info);
+  void JsGetTranslateX(const JSCallbackInfo &info);
+  void JsGetTranslateY(const JSCallbackInfo &info);
 
-    void JsIdentity(const JSCallbackInfo& info);
-    void JsInvert(const JSCallbackInfo& info);
-    void JsRotate(const JSCallbackInfo& info);
-    void JsTranslate(const JSCallbackInfo& info);
-    void JsScale(const JSCallbackInfo& info);
-    void JSMultiply(const JSCallbackInfo& info) {}
+  void JsIdentity(const JSCallbackInfo &info);
+  void JsInvert(const JSCallbackInfo &info);
+  void JsRotate(const JSCallbackInfo &info);
+  void JsTranslate(const JSCallbackInfo &info);
+  void JsScale(const JSCallbackInfo &info);
+  void JSMultiply(const JSCallbackInfo &info) {}
 
-    double JsGetScaleX() const
-    {
-        return transform_.scaleX;
-    }
+  double JsGetScaleX() const { return transform_.scaleX; }
 
-    double JsGetRotateY() const
-    {
-        return transform_.skewY;
-    }
+  double JsGetRotateY() const { return transform_.skewY; }
 
-    double JsGetRotateX() const
-    {
-        return transform_.skewX;
-    }
+  double JsGetRotateX() const { return transform_.skewX; }
 
-    double JsGetScaleY() const
-    {
-        return transform_.scaleY;
-    }
+  double JsGetScaleY() const { return transform_.scaleY; }
 
-    double JsGetTranslateX() const
-    {
-        return transform_.translateX;
-    }
+  double JsGetTranslateX() const { return transform_.translateX; }
 
-    double JsGetTranslateY() const
-    {
-        return transform_.translateY;
-    }
+  double JsGetTranslateY() const { return transform_.translateY; }
 
-    TransformParam GetTransform() const
-    {
-        return transform_;
-    }
+  TransformParam GetTransform() const { return transform_; }
 
-    void SetTransform(const TransformParam& param)
-    {
-        transform_ = param;
-    }
+  void SetTransform(const TransformParam &param) { transform_ = param; }
 
-    void SetUnit(CanvasUnit unit)
-    {
-        unit_ = unit;
-    }
+  void SetUnit(CanvasUnit unit) { unit_ = unit; }
 
-    CanvasUnit GetUnit()
-    {
-        return unit_;
-    }
+  CanvasUnit GetUnit() { return unit_; }
 
-    double GetDensity()
-    {
-        double density = PipelineBase::GetCurrentDensity();
-        return ((GetUnit() == CanvasUnit::DEFAULT) && !NearZero(density)) ? density : 1.0;
-    }
+  double GetDensity() {
+    double density = PipelineBase::GetCurrentDensity();
+    return ((GetUnit() == CanvasUnit::DEFAULT) && !NearZero(density)) ? density
+                                                                      : 1.0;
+  }
 
-    std::string ToString() const;
-    ACE_DISALLOW_COPY_AND_MOVE(JSMatrix2d);
+  std::string ToString() const;
+  ACE_DISALLOW_COPY_AND_MOVE(JSMatrix2d);
 
 private:
-    TransformParam transform_;
-    CanvasUnit unit_ = CanvasUnit::DEFAULT;
+  TransformParam transform_;
+  CanvasUnit unit_ = CanvasUnit::DEFAULT;
 };
 
-} // OHOS::Ace::Framework
+} // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_MATRIX2D_H
-

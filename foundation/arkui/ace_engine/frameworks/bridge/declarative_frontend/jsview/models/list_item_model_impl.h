@@ -22,27 +22,33 @@ namespace OHOS::Ace::Framework {
 
 class ListItemModelImpl : public ListItemModel {
 public:
-    ListItemModelImpl() = default;
-    ~ListItemModelImpl() override = default;
+  ListItemModelImpl() = default;
+  ~ListItemModelImpl() override = default;
 
-    void Create(std::function<void(int32_t)>&& deepRenderFunc, V2::ListItemStyle listItemStyle) override;
-    void Create() override;
-    void OnDidPop() override {}
-    void SetBorderRadius(const Dimension& borderRadius) override;
-    void SetType(const std::string& type) override;
-    void SetIsLazyCreating(bool isLazy) override;
-    void SetSticky(V2::StickyMode stickyMode) override;
-    void SetEditMode(uint32_t editMode) override;
-    void SetSelectable(bool selectable) override;
-    void SetSelected(bool selected) override {};
-    void SetSelectChangeEvent(std::function<void(bool)>&& changeEvent) override {};
-    void SetSwiperAction(std::function<void()>&& startAction, std::function<void()>&& endAction,
-        [[maybe_unused]] OnOffsetChangeFunc&& onOffsetChangeFunc, V2::SwipeEdgeEffect edgeEffect) override;
-    void SetSelectCallback(OnSelectFunc&& selectCallback) override;
-    void SetOnDragStart(NG::OnDragStartFunc&& onDragStart) override;
-    void SetDeleteArea(std::function<void()>&& builderAction, OnDeleteEvent&& onDelete,
-        OnEnterDeleteAreaEvent&& onEnterDeleteArea, OnExitDeleteAreaEvent&& onExitDeleteArea,
-        OnStateChangedEvent&& onStateChange, const Dimension& length, bool isStartArea) override;
+  void Create(std::function<void(int32_t)> &&deepRenderFunc,
+              V2::ListItemStyle listItemStyle) override;
+  void Create() override;
+  void OnDidPop() override {}
+  void SetBorderRadius(const Dimension &borderRadius) override;
+  void SetType(const std::string &type) override;
+  void SetIsLazyCreating(bool isLazy) override;
+  void SetSticky(V2::StickyMode stickyMode) override;
+  void SetEditMode(uint32_t editMode) override;
+  void SetSelectable(bool selectable) override;
+  void SetSelected(bool selected) override{};
+  void SetSelectChangeEvent(std::function<void(bool)> &&changeEvent) override{};
+  void SetSwiperAction(std::function<void()> &&startAction,
+                       std::function<void()> &&endAction,
+                       [[maybe_unused]] OnOffsetChangeFunc &&onOffsetChangeFunc,
+                       V2::SwipeEdgeEffect edgeEffect) override;
+  void SetSelectCallback(OnSelectFunc &&selectCallback) override;
+  void SetOnDragStart(NG::OnDragStartFunc &&onDragStart) override;
+  void SetDeleteArea(std::function<void()> &&builderAction,
+                     OnDeleteEvent &&onDelete,
+                     OnEnterDeleteAreaEvent &&onEnterDeleteArea,
+                     OnExitDeleteAreaEvent &&onExitDeleteArea,
+                     OnStateChangedEvent &&onStateChange,
+                     const Dimension &length, bool isStartArea) override;
 };
 
 } // namespace OHOS::Ace::Framework

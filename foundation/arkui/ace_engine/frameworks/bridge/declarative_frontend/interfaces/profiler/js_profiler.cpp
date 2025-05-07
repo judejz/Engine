@@ -25,46 +25,47 @@
 
 namespace OHOS::Ace::Framework {
 
-void JSProfiler::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSProfiler>::Declare("Profiler");
-    JSClass<JSProfiler>::StaticMethod("registerVsyncCallback", &JSProfiler::JsRegisterVsyncCallback);
-    JSClass<JSProfiler>::StaticMethod("unregisterVsyncCallback", &JSProfiler::JsUnregisterVsyncCallback);
-    JSClass<JSProfiler>::Bind<>(globalObj);
+void JSProfiler::JSBind(BindingTarget globalObj) {
+  JSClass<JSProfiler>::Declare("Profiler");
+  JSClass<JSProfiler>::StaticMethod("registerVsyncCallback",
+                                    &JSProfiler::JsRegisterVsyncCallback);
+  JSClass<JSProfiler>::StaticMethod("unregisterVsyncCallback",
+                                    &JSProfiler::JsUnregisterVsyncCallback);
+  JSClass<JSProfiler>::Bind<>(globalObj);
 }
 
-void JSProfiler::JsRegisterVsyncCallback(const JSCallbackInfo& args)
-{
-    if (!args[0]->IsFunction()) {
-        LOGE("fail to register callback due to args is not function");
-        return;
-    }
-    auto container = Container::Current();
-    auto pipelineContext = container ? container->GetPipelineContext() : nullptr;
-    if (!pipelineContext) {
-        LOGE("fail to register callback due to pipeline is null");
-        return;
-    }
-    auto onVsyncJsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSFunc>::Cast(args[0]));
-    auto onVsyncFunc = [execCtx = args.GetExecutionContext(), func = std::move(onVsyncJsFunc)](
-                           const std::string& value) {
-        JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-        JSRef<JSVal> params[1];
-        params[0] = JSRef<JSVal>::Make(ToJSValue(value));
-        func->ExecuteJS(1, params);
-    };
-    pipelineContext->SetOnVsyncProfiler(onVsyncFunc);
+void JSProfiler::JsRegisterVsyncCallback(const JSCallbackInfo &args) {
+  if (!args[0]->IsFunction()) {
+    LOGE("fail to register callback due to args is not function");
+    return;
+  }
+  auto container = Container::Current();
+  auto pipelineContext = container ? container->GetPipelineContext() : nullptr;
+  if (!pipelineContext) {
+    LOGE("fail to register callback due to pipeline is null");
+    return;
+  }
+  auto onVsyncJsFunc =
+      AceType::MakeRefPtr<JsFunction>(JSRef<JSFunc>::Cast(args[0]));
+  auto onVsyncFunc = [execCtx = args.GetExecutionContext(),
+                      func =
+                          std::move(onVsyncJsFunc)](const std::string &value) {
+    JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+    JSRef<JSVal> params[1];
+    params[0] = JSRef<JSVal>::Make(ToJSValue(value));
+    func->ExecuteJS(1, params);
+  };
+  pipelineContext->SetOnVsyncProfiler(onVsyncFunc);
 }
 
-void JSProfiler::JsUnregisterVsyncCallback()
-{
-    auto container = Container::Current();
-    auto pipelineContext = container ? container->GetPipelineContext() : nullptr;
-    if (!pipelineContext) {
-        LOGE("fail to unregister callback due to pipeline is null");
-        return;
-    }
-    pipelineContext->ResetOnVsyncProfiler();
+void JSProfiler::JsUnregisterVsyncCallback() {
+  auto container = Container::Current();
+  auto pipelineContext = container ? container->GetPipelineContext() : nullptr;
+  if (!pipelineContext) {
+    LOGE("fail to unregister callback due to pipeline is null");
+    return;
+  }
+  pipelineContext->ResetOnVsyncProfiler();
 }
 
 } // namespace OHOS::Ace::Framework

@@ -18,25 +18,26 @@
 
 #include "cj_interface.h"
 
+#include <csignal>
 #include <cstddef>
 #include <cstdint>
-#include <csignal>
 
 namespace OHOS {
-using PostTaskType = bool(*)(void*);
-using HasHigherPriorityType = bool(*)();
+using PostTaskType = bool (*)(void *);
+using HasHigherPriorityType = bool (*)();
 
 struct CJUncaughtExceptionInfo;
 
 struct CJRuntimeAPI {
-    int (*InitCJRuntime)(const struct RuntimeParam*);
-    void* (*InitUIScheduler)();
-    int (*RunUIScheduler)(unsigned long long);
-    int (*FiniCJRuntime)();
-    int (*InitCJLibrary)(const char*);
-    void (*RegisterEventHandlerCallbacks)(PostTaskType, HasHigherPriorityType);
-    void (*RegisterCJUncaughtExceptionHandler)(const CJUncaughtExceptionInfo& handle);
+  int (*InitCJRuntime)(const struct RuntimeParam *);
+  void *(*InitUIScheduler)();
+  int (*RunUIScheduler)(unsigned long long);
+  int (*FiniCJRuntime)();
+  int (*InitCJLibrary)(const char *);
+  void (*RegisterEventHandlerCallbacks)(PostTaskType, HasHigherPriorityType);
+  void (*RegisterCJUncaughtExceptionHandler)(
+      const CJUncaughtExceptionInfo &handle);
 };
-}
+} // namespace OHOS
 
-#endif //OHOS_ABILITY_RUNTIME_CJ_INVOKER_H
+#endif // OHOS_ABILITY_RUNTIME_CJ_INVOKER_H

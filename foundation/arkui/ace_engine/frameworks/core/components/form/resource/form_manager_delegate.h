@@ -40,157 +40,178 @@ namespace OHOS::Ace {
 class FormCallbackClient;
 class FormSurfaceCallbackClient;
 class FormManagerDelegate : public FormManagerResource {
-    DECLARE_ACE_TYPE(FormManagerDelegate, FormManagerResource);
+  DECLARE_ACE_TYPE(FormManagerDelegate, FormManagerResource);
 
 public:
-    using onFormAcquiredCallbackForJava =
-        std::function<void(int64_t, const std::string&, const std::string&, const std::string&)>;
-    using OnFormUpdateCallbackForJava = std::function<void(int64_t, const std::string&)>;
-    using OnFormAcquiredCallback = std::function<void(int64_t, const std::string&, const std::string&,
-        const std::string&, const std::map<std::string, sptr<AppExecFwk::FormAshmem>>&, const AppExecFwk::FormJsInfo&,
-        const FrontendType& frontendType, const FrontendType& uiSyntax)>;
-    using OnFormUpdateCallback =
-        std::function<void(int64_t, const std::string&, const std::map<std::string, sptr<AppExecFwk::FormAshmem>>&)>;
-    using OnFormLinkInfoUpdateCallback = std::function<void(const std::vector<std::string>&)>;
-    using OnGetRectRelativeToWindowCallback = std::function<void(int32_t&, int32_t&)>;
-    using OnFormErrorCallback = std::function<void(const std::string&, const std::string&)>;
-    using OnFormUninstallCallback = std::function<void(int64_t)>;
-    using OnFormSurfaceNodeCallback = std::function<void(const std::shared_ptr<Rosen::RSSurfaceNode>&,
-        const AAFwk::Want&)>;
-    using OnFormSurfaceChangeCallback = std::function<void(float width, float height, float borderWidth)>;
-    using OnFormSurfaceDetachCallback = std::function<void()>;
-    using ActionEventHandle = std::function<void(const std::string&)>;
-    using UnTrustFormCallback = std::function<void()>;
-    using SnapshotCallback = std::function<void(const uint32_t&)>;
-    using EnableFormCallback = std::function<void(const bool enable)>;
+  using onFormAcquiredCallbackForJava = std::function<void(
+      int64_t, const std::string &, const std::string &, const std::string &)>;
+  using OnFormUpdateCallbackForJava =
+      std::function<void(int64_t, const std::string &)>;
+  using OnFormAcquiredCallback = std::function<void(
+      int64_t, const std::string &, const std::string &, const std::string &,
+      const std::map<std::string, sptr<AppExecFwk::FormAshmem>> &,
+      const AppExecFwk::FormJsInfo &, const FrontendType &frontendType,
+      const FrontendType &uiSyntax)>;
+  using OnFormUpdateCallback = std::function<void(
+      int64_t, const std::string &,
+      const std::map<std::string, sptr<AppExecFwk::FormAshmem>> &)>;
+  using OnFormLinkInfoUpdateCallback =
+      std::function<void(const std::vector<std::string> &)>;
+  using OnGetRectRelativeToWindowCallback =
+      std::function<void(int32_t &, int32_t &)>;
+  using OnFormErrorCallback =
+      std::function<void(const std::string &, const std::string &)>;
+  using OnFormUninstallCallback = std::function<void(int64_t)>;
+  using OnFormSurfaceNodeCallback = std::function<void(
+      const std::shared_ptr<Rosen::RSSurfaceNode> &, const AAFwk::Want &)>;
+  using OnFormSurfaceChangeCallback =
+      std::function<void(float width, float height, float borderWidth)>;
+  using OnFormSurfaceDetachCallback = std::function<void()>;
+  using ActionEventHandle = std::function<void(const std::string &)>;
+  using UnTrustFormCallback = std::function<void()>;
+  using SnapshotCallback = std::function<void(const uint32_t &)>;
+  using EnableFormCallback = std::function<void(const bool enable)>;
 
-    enum class State : char {
-        WAITINGFORSIZE,
-        CREATING,
-        CREATED,
-        CREATEFAILED,
-        RELEASED,
-    };
+  enum class State : char {
+    WAITINGFORSIZE,
+    CREATING,
+    CREATED,
+    CREATEFAILED,
+    RELEASED,
+  };
 
-    enum class RecycleStatus {
-        RECYCLED,
-        RECOVERING,
-        RECOVERED,
-    };
+  enum class RecycleStatus {
+    RECYCLED,
+    RECOVERING,
+    RECOVERED,
+  };
 
-    FormManagerDelegate() = delete;
-    ~FormManagerDelegate() override;
-    explicit FormManagerDelegate(const WeakPtr<PipelineBase>& context)
-        : FormManagerResource("formAdaptor", context), state_(State::WAITINGFORSIZE)
-    {}
+  FormManagerDelegate() = delete;
+  ~FormManagerDelegate() override;
+  explicit FormManagerDelegate(const WeakPtr<PipelineBase> &context)
+      : FormManagerResource("formAdaptor", context),
+        state_(State::WAITINGFORSIZE) {}
 
 #if OHOS_STANDARD_SYSTEM
-    void AddForm(const WeakPtr<PipelineBase>& context, const RequestFormInfo& info,
-        const AppExecFwk::FormInfo& formInfo);
+  void AddForm(const WeakPtr<PipelineBase> &context,
+               const RequestFormInfo &info,
+               const AppExecFwk::FormInfo &formInfo);
 #else
-    void AddForm(const WeakPtr<PipelineBase>& context, const RequestFormInfo& info);
+  void AddForm(const WeakPtr<PipelineBase> &context,
+               const RequestFormInfo &info);
 #endif
-    void ReleasePlatformResource();
+  void ReleasePlatformResource();
 
-    void AddFormAcquireCallback(const OnFormAcquiredCallback& callback);
-    void AddFormUpdateCallback(const OnFormUpdateCallback& callback);
-    void AddFormErrorCallback(const OnFormErrorCallback& callback);
-    void AddFormUninstallCallback(const OnFormUninstallCallback& callback);
-    void AddFormSurfaceNodeCallback(const OnFormSurfaceNodeCallback& callback);
-    void AddFormSurfaceChangeCallback(OnFormSurfaceChangeCallback&& callback);
-    void AddFormSurfaceDetachCallback(OnFormSurfaceDetachCallback&& callback);
-    void AddFormLinkInfoUpdateCallback(OnFormLinkInfoUpdateCallback&& callback);
-    void AddGetRectRelativeToWindowCallback(OnGetRectRelativeToWindowCallback&& callback);
-    void AddActionEventHandle(const ActionEventHandle& callback);
-    void AddUnTrustFormCallback(const UnTrustFormCallback& callback);
-    void AddSnapshotCallback(SnapshotCallback&& callback);
-    void AddEnableFormCallback(EnableFormCallback&& callback);
-    void OnActionEventHandle(const std::string& action);
-    void SetAllowUpdate(bool allowUpdate);
-    void OnActionEvent(const std::string& action);
-    void DispatchPointerEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
-        SerializedGesture& serializedGesture);
-    void AddRenderDelegate();
-    void RegisterRenderDelegateEvent();
-    void OnFormError(const std::string& code, const std::string& msg);
-    void OnFormLinkInfoUpdate(const std::vector<std::string>& formLinkInfos);
-    void OnGetRectRelativeToWindow(int32_t &top, int32_t &left);
-    void ReleaseRenderer();
-    void SetObscured(bool isObscured);
-    void OnAccessibilityTransferHoverEvent(float pointX, float pointY, int32_t sourceType,
-        int32_t eventType, int64_t timeMs);
-    void OnAccessibilityChildTreeRegister(uint32_t windowId, int32_t treeId, int64_t accessibilityId);
-    void OnAccessibilityChildTreeDeregister();
-    void OnAccessibilityDumpChildInfo(const std::vector<std::string>& params, std::vector<std::string>& info);
-    bool CheckFormBundleForbidden(const std::string& bundleName);
+  void AddFormAcquireCallback(const OnFormAcquiredCallback &callback);
+  void AddFormUpdateCallback(const OnFormUpdateCallback &callback);
+  void AddFormErrorCallback(const OnFormErrorCallback &callback);
+  void AddFormUninstallCallback(const OnFormUninstallCallback &callback);
+  void AddFormSurfaceNodeCallback(const OnFormSurfaceNodeCallback &callback);
+  void AddFormSurfaceChangeCallback(OnFormSurfaceChangeCallback &&callback);
+  void AddFormSurfaceDetachCallback(OnFormSurfaceDetachCallback &&callback);
+  void AddFormLinkInfoUpdateCallback(OnFormLinkInfoUpdateCallback &&callback);
+  void AddGetRectRelativeToWindowCallback(
+      OnGetRectRelativeToWindowCallback &&callback);
+  void AddActionEventHandle(const ActionEventHandle &callback);
+  void AddUnTrustFormCallback(const UnTrustFormCallback &callback);
+  void AddSnapshotCallback(SnapshotCallback &&callback);
+  void AddEnableFormCallback(EnableFormCallback &&callback);
+  void OnActionEventHandle(const std::string &action);
+  void SetAllowUpdate(bool allowUpdate);
+  void OnActionEvent(const std::string &action);
+  void
+  DispatchPointerEvent(const std::shared_ptr<MMI::PointerEvent> &pointerEvent,
+                       SerializedGesture &serializedGesture);
+  void AddRenderDelegate();
+  void RegisterRenderDelegateEvent();
+  void OnFormError(const std::string &code, const std::string &msg);
+  void OnFormLinkInfoUpdate(const std::vector<std::string> &formLinkInfos);
+  void OnGetRectRelativeToWindow(int32_t &top, int32_t &left);
+  void ReleaseRenderer();
+  void SetObscured(bool isObscured);
+  void OnAccessibilityTransferHoverEvent(float pointX, float pointY,
+                                         int32_t sourceType, int32_t eventType,
+                                         int64_t timeMs);
+  void OnAccessibilityChildTreeRegister(uint32_t windowId, int32_t treeId,
+                                        int64_t accessibilityId);
+  void OnAccessibilityChildTreeDeregister();
+  void OnAccessibilityDumpChildInfo(const std::vector<std::string> &params,
+                                    std::vector<std::string> &info);
+  bool CheckFormBundleForbidden(const std::string &bundleName);
 #ifdef OHOS_STANDARD_SYSTEM
-    void ProcessFormUpdate(const AppExecFwk::FormJsInfo& formJsInfo);
-    void ProcessFormUninstall(const int64_t formId);
-    void OnDeathReceived();
-    void SetFormUtils(const std::shared_ptr<FormUtils>& formUtils);
-    void OnSurfaceCreate(const AppExecFwk::FormJsInfo& formInfo,
-        const std::shared_ptr<Rosen::RSSurfaceNode>& rsSurfaceNode, const AAFwk::Want& want);
-    void OnFormSurfaceChange(float width, float height, float borderWidth = 0.0);
-    void OnFormSurfaceDetach();
-    void ResetForm();
-    void ReleaseForm();
-    void NotifySurfaceChange(float width, float height, float borderWidth = 0.0);
-    static bool GetFormInfo(const std::string& bundleName, const std::string& moduleName,
-        const std::string& cardName, AppExecFwk::FormInfo& formInfo);
-    void ProcessRecycleForm();
-    void ProcessEnableForm(bool enable);
+  void ProcessFormUpdate(const AppExecFwk::FormJsInfo &formJsInfo);
+  void ProcessFormUninstall(const int64_t formId);
+  void OnDeathReceived();
+  void SetFormUtils(const std::shared_ptr<FormUtils> &formUtils);
+  void
+  OnSurfaceCreate(const AppExecFwk::FormJsInfo &formInfo,
+                  const std::shared_ptr<Rosen::RSSurfaceNode> &rsSurfaceNode,
+                  const AAFwk::Want &want);
+  void OnFormSurfaceChange(float width, float height, float borderWidth = 0.0);
+  void OnFormSurfaceDetach();
+  void ResetForm();
+  void ReleaseForm();
+  void NotifySurfaceChange(float width, float height, float borderWidth = 0.0);
+  static bool GetFormInfo(const std::string &bundleName,
+                          const std::string &moduleName,
+                          const std::string &cardName,
+                          AppExecFwk::FormInfo &formInfo);
+  void ProcessRecycleForm();
+  void ProcessEnableForm(bool enable);
 #endif
-    void HandleCachedClickEvents();
+  void HandleCachedClickEvents();
 
 private:
-    void CreatePlatformResource(const WeakPtr<PipelineBase>& context, const RequestFormInfo& info);
-    void Stop();
-    void RegisterEvent();
-    void UnregisterEvent();
-    std::string ConvertRequestInfo(const RequestFormInfo& info) const;
+  void CreatePlatformResource(const WeakPtr<PipelineBase> &context,
+                              const RequestFormInfo &info);
+  void Stop();
+  void RegisterEvent();
+  void UnregisterEvent();
+  std::string ConvertRequestInfo(const RequestFormInfo &info) const;
 
-    void OnFormAcquired(const std::string& param);
-    void OnFormUpdate(const std::string& param);
-    void OnFormError(const std::string& param);
-    void ReAddForm();
-    void HandleUnTrustFormCallback();
-    void HandleSnapshotCallback(const uint32_t& delayTime);
-    bool ParseAction(const std::string& action, const std::string& type, AAFwk::Want& want);
-    void HandleEnableFormCallback(const bool enable);
-    void SetGestureInnerFlag();
+  void OnFormAcquired(const std::string &param);
+  void OnFormUpdate(const std::string &param);
+  void OnFormError(const std::string &param);
+  void ReAddForm();
+  void HandleUnTrustFormCallback();
+  void HandleSnapshotCallback(const uint32_t &delayTime);
+  bool ParseAction(const std::string &action, const std::string &type,
+                   AAFwk::Want &want);
+  void HandleEnableFormCallback(const bool enable);
+  void SetGestureInnerFlag();
 
-    onFormAcquiredCallbackForJava onFormAcquiredCallbackForJava_;
-    OnFormUpdateCallbackForJava onFormUpdateCallbackForJava_;
-    OnFormAcquiredCallback onFormAcquiredCallback_;
-    OnFormUpdateCallback onFormUpdateCallback_;
-    OnFormLinkInfoUpdateCallback onFormLinkInfoUpdateCallback_;
-    OnGetRectRelativeToWindowCallback onGetRectRelativeToWindowCallback_;
-    OnFormErrorCallback onFormErrorCallback_;
-    OnFormUninstallCallback onFormUninstallCallback_;
-    OnFormSurfaceNodeCallback onFormSurfaceNodeCallback_;
-    OnFormSurfaceChangeCallback onFormSurfaceChangeCallback_;
-    OnFormSurfaceDetachCallback onFormSurfaceDetachCallback_;
-    ActionEventHandle actionEventHandle_;
-    UnTrustFormCallback unTrustFormCallback_;
-    SnapshotCallback snapshotCallback_;
-    EnableFormCallback enableFormCallback_;
+  onFormAcquiredCallbackForJava onFormAcquiredCallbackForJava_;
+  OnFormUpdateCallbackForJava onFormUpdateCallbackForJava_;
+  OnFormAcquiredCallback onFormAcquiredCallback_;
+  OnFormUpdateCallback onFormUpdateCallback_;
+  OnFormLinkInfoUpdateCallback onFormLinkInfoUpdateCallback_;
+  OnGetRectRelativeToWindowCallback onGetRectRelativeToWindowCallback_;
+  OnFormErrorCallback onFormErrorCallback_;
+  OnFormUninstallCallback onFormUninstallCallback_;
+  OnFormSurfaceNodeCallback onFormSurfaceNodeCallback_;
+  OnFormSurfaceChangeCallback onFormSurfaceChangeCallback_;
+  OnFormSurfaceDetachCallback onFormSurfaceDetachCallback_;
+  ActionEventHandle actionEventHandle_;
+  UnTrustFormCallback unTrustFormCallback_;
+  SnapshotCallback snapshotCallback_;
+  EnableFormCallback enableFormCallback_;
 
-    State state_ { State::WAITINGFORSIZE };
-    bool isDynamic_ = true;
-    std::mutex recycleMutex_;
-    RecycleStatus recycleStatus_ = RecycleStatus::RECOVERED;
-    std::vector<std::shared_ptr<MMI::PointerEvent>> pointerEventCache_;
+  State state_{State::WAITINGFORSIZE};
+  bool isDynamic_ = true;
+  std::mutex recycleMutex_;
+  RecycleStatus recycleStatus_ = RecycleStatus::RECOVERED;
+  std::vector<std::shared_ptr<MMI::PointerEvent>> pointerEventCache_;
 #ifdef OHOS_STANDARD_SYSTEM
-    int64_t runningCardId_ = -1;
-    std::string runningCompId_;
-    AAFwk::Want wantCache_;
-    bool hasCreated_ = false;
-    std::shared_ptr<FormCallbackClient> formCallbackClient_;
-    std::shared_ptr<FormUtils> formUtils_;
-    std::shared_ptr<FormSurfaceCallbackClient> formSurfaceCallbackClient_;
-    sptr<FormRendererDelegateImpl> renderDelegate_;
-    sptr<IFormRendererDispatcher> formRendererDispatcher_;
-    AppExecFwk::FormJsInfo formJsInfo_;
+  int64_t runningCardId_ = -1;
+  std::string runningCompId_;
+  AAFwk::Want wantCache_;
+  bool hasCreated_ = false;
+  std::shared_ptr<FormCallbackClient> formCallbackClient_;
+  std::shared_ptr<FormUtils> formUtils_;
+  std::shared_ptr<FormSurfaceCallbackClient> formSurfaceCallbackClient_;
+  sptr<FormRendererDelegateImpl> renderDelegate_;
+  sptr<IFormRendererDispatcher> formRendererDispatcher_;
+  AppExecFwk::FormJsInfo formJsInfo_;
 #endif
 };
 

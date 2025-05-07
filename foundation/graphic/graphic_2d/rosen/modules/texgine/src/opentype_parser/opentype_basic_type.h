@@ -23,33 +23,33 @@ namespace Rosen {
 namespace TextEngine {
 namespace OpenTypeBasicType {
 struct Tag {
-    char tags[4];
-    const std::string Get() const;
+  char tags[4];
+  const std::string Get() const;
 };
 
 struct Int16 {
-    int16_t data;
-    int16_t Get() const;
+  int16_t data;
+  int16_t Get() const;
 };
 
 struct Uint16 {
-    uint16_t data;
-    uint16_t Get() const;
+  uint16_t data;
+  uint16_t Get() const;
 };
 
 struct Int32 {
-    int32_t data;
-    int32_t Get() const;
+  int32_t data;
+  int32_t Get() const;
 };
 
 struct Uint32 {
-    uint32_t data;
-    uint32_t Get() const;
+  uint32_t data;
+  uint32_t Get() const;
 };
 
 struct Fixed {
-    Uint32 data;
-    float Get() const;
+  Uint32 data;
+  float Get() const;
 };
 } // namespace OpenTypeBasicType
 } // namespace TextEngine

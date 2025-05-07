@@ -27,21 +27,21 @@
 namespace OHOS::Ace::Framework {
 class JSSecButtonBase : public JSViewAbstract, public JSInteractableView {
 public:
-    static void SetIconSize(const JSCallbackInfo& info);
-    static void SetIconColor(const JSCallbackInfo& info);
-    static void SetFontSize(const JSCallbackInfo& info);
-    static void SetFontStyle(const JSCallbackInfo& info);
-    static void SetFontWeight(const JSCallbackInfo& info);
-    static void SetFontFamily(const JSCallbackInfo& info);
-    static void SetFontColor(const JSCallbackInfo& info);
-    static void SetLayoutDirection(const JSCallbackInfo& info);
-    static void SetBackgroundColor(const JSCallbackInfo& info);
-    static void SetBackgroundPadding(const JSCallbackInfo& info);
-    static void SetTextIconSpace(const JSCallbackInfo& info);
-    static void SetBackgroundBorderStyle(const JSCallbackInfo& info);
-    static void SetBackgroundBorderWidth(const JSCallbackInfo& info);
-    static void SetBackgroundBorderColor(const JSCallbackInfo& info);
-    static void SetBackgroundBorderRadius(const JSCallbackInfo& info);
+  static void SetIconSize(const JSCallbackInfo &info);
+  static void SetIconColor(const JSCallbackInfo &info);
+  static void SetFontSize(const JSCallbackInfo &info);
+  static void SetFontStyle(const JSCallbackInfo &info);
+  static void SetFontWeight(const JSCallbackInfo &info);
+  static void SetFontFamily(const JSCallbackInfo &info);
+  static void SetFontColor(const JSCallbackInfo &info);
+  static void SetLayoutDirection(const JSCallbackInfo &info);
+  static void SetBackgroundColor(const JSCallbackInfo &info);
+  static void SetBackgroundPadding(const JSCallbackInfo &info);
+  static void SetTextIconSpace(const JSCallbackInfo &info);
+  static void SetBackgroundBorderStyle(const JSCallbackInfo &info);
+  static void SetBackgroundBorderWidth(const JSCallbackInfo &info);
+  static void SetBackgroundBorderColor(const JSCallbackInfo &info);
+  static void SetBackgroundBorderRadius(const JSCallbackInfo &info);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_SEC_BUTTON_BASE_H

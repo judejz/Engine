@@ -21,14 +21,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> VideoComponent::CreateRenderNode()
-{
-    return RenderTexture::Create();
+RefPtr<RenderNode> VideoComponent::CreateRenderNode() {
+  return RenderTexture::Create();
 }
 
-RefPtr<Element> VideoComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<VideoElement>();
+RefPtr<Element> VideoComponent::CreateElement() {
+  return AceType::MakeRefPtr<VideoElement>();
 }
 
 } // namespace OHOS::Ace

@@ -24,10 +24,10 @@ namespace Rosen {
 
 class RSPixelMapUtilTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSPixelMapUtilTest::SetUpTestCase() {}
@@ -35,32 +35,32 @@ void RSPixelMapUtilTest::TearDownTestCase() {}
 void RSPixelMapUtilTest::SetUp() {}
 void RSPixelMapUtilTest::TearDown() {}
 
-static std::shared_ptr<Media::PixelMap> CreatePixelMap(int width, int height)
-{
-    Media::InitializationOptions opts;
-    opts.size.width = width;
-    opts.size.height = height;
-    auto pixelmap = Media::PixelMap::Create(opts);
-    auto address = const_cast<uint32_t*>(pixelmap->GetPixel32(0, 0));
-    if (address == nullptr) {
-        return nullptr;
-    }
-    Drawing::Bitmap bitmap;
-    Drawing::BitmapFormat format { Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL };
-    bitmap.Build(pixelmap->GetWidth(), pixelmap->GetHeight(), format);
-    auto surface = std::make_shared<Drawing::Surface>();
-    surface->Bind(bitmap);
-    auto canvas = surface->GetCanvas();
-    canvas->Clear(Drawing::Color::COLOR_YELLOW);
-    Drawing::Brush brush;
-    brush.SetColor(Drawing::Color::COLOR_RED);
-    int w = 50;
-    int h = 50;
-    int half = 25;
-    canvas->AttachBrush(brush);
-    canvas->DrawRect(Drawing::Rect(w, h, half, half));
-    canvas->DetachBrush();
-    return pixelmap;
+static std::shared_ptr<Media::PixelMap> CreatePixelMap(int width, int height) {
+  Media::InitializationOptions opts;
+  opts.size.width = width;
+  opts.size.height = height;
+  auto pixelmap = Media::PixelMap::Create(opts);
+  auto address = const_cast<uint32_t *>(pixelmap->GetPixel32(0, 0));
+  if (address == nullptr) {
+    return nullptr;
+  }
+  Drawing::Bitmap bitmap;
+  Drawing::BitmapFormat format{Drawing::COLORTYPE_RGBA_8888,
+                               Drawing::ALPHATYPE_PREMUL};
+  bitmap.Build(pixelmap->GetWidth(), pixelmap->GetHeight(), format);
+  auto surface = std::make_shared<Drawing::Surface>();
+  surface->Bind(bitmap);
+  auto canvas = surface->GetCanvas();
+  canvas->Clear(Drawing::Color::COLOR_YELLOW);
+  Drawing::Brush brush;
+  brush.SetColor(Drawing::Color::COLOR_RED);
+  int w = 50;
+  int h = 50;
+  int half = 25;
+  canvas->AttachBrush(brush);
+  canvas->DrawRect(Drawing::Rect(w, h, half, half));
+  canvas->DetachBrush();
+  return pixelmap;
 }
 
 /**
@@ -68,40 +68,43 @@ static std::shared_ptr<Media::PixelMap> CreatePixelMap(int width, int height)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSPixelMapUtilTest, ExtractDrawingImage, TestSize.Level1)
-{
-    std::shared_ptr<Media::PixelMap> pixelMap;
-    int width = 200;
-    int height = 300;
-    pixelMap = CreatePixelMap(width, height);
-    pixelMap->imageInfo_.alphaType = OHOS::Media::AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
-    pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::RGB_565;
-    EXPECT_NE(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
-    pixelMap->imageInfo_.alphaType = OHOS::Media::AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
-    pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::RGBA_8888;
-    EXPECT_NE(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
-    pixelMap->imageInfo_.alphaType = OHOS::Media::AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
-    pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::BGRA_8888;
-    EXPECT_NE(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
-    pixelMap->imageInfo_.alphaType = OHOS::Media::AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL;
-    pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::ALPHA_8;
-    EXPECT_NE(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
-    pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::RGBA_F16;
-    EXPECT_EQ(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
-    pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::RGBA_1010102;
-    EXPECT_NE(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
-    pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::UNKNOWN;
-    EXPECT_EQ(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
-    pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::ARGB_8888;
-    EXPECT_EQ(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
-    pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::RGB_888;
-    EXPECT_EQ(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
-    pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::NV21;
-    EXPECT_EQ(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
-    pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::NV12;
-    EXPECT_EQ(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
-    pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::CMYK;
-    EXPECT_EQ(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
+HWTEST_F(RSPixelMapUtilTest, ExtractDrawingImage, TestSize.Level1) {
+  std::shared_ptr<Media::PixelMap> pixelMap;
+  int width = 200;
+  int height = 300;
+  pixelMap = CreatePixelMap(width, height);
+  pixelMap->imageInfo_.alphaType =
+      OHOS::Media::AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
+  pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::RGB_565;
+  EXPECT_NE(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
+  pixelMap->imageInfo_.alphaType =
+      OHOS::Media::AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
+  pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::RGBA_8888;
+  EXPECT_NE(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
+  pixelMap->imageInfo_.alphaType =
+      OHOS::Media::AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
+  pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::BGRA_8888;
+  EXPECT_NE(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
+  pixelMap->imageInfo_.alphaType =
+      OHOS::Media::AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL;
+  pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::ALPHA_8;
+  EXPECT_NE(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
+  pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::RGBA_F16;
+  EXPECT_EQ(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
+  pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::RGBA_1010102;
+  EXPECT_NE(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
+  pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::UNKNOWN;
+  EXPECT_EQ(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
+  pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::ARGB_8888;
+  EXPECT_EQ(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
+  pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::RGB_888;
+  EXPECT_EQ(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
+  pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::NV21;
+  EXPECT_EQ(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
+  pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::NV12;
+  EXPECT_EQ(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
+  pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::CMYK;
+  EXPECT_EQ(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
 }
 
 /**
@@ -109,27 +112,26 @@ HWTEST_F(RSPixelMapUtilTest, ExtractDrawingImage, TestSize.Level1)
  * @tc.desc: Verify function TransformDataSetForAstc
  * @tc.type:FUNC
  */
-HWTEST_F(RSPixelMapUtilTest, TransformDataSetForAstcnTest001, TestSize.Level1)
-{
-    std::shared_ptr<Media::PixelMap> pixelMap;
-    int width = 200;
-    int height = 300;
-    pixelMap = CreatePixelMap(width, height);
-    Drawing::Rect src;
-    Drawing::Rect dst;
-    Drawing::Canvas canvas;
-    pixelMap->transformData_.flipX = true;
-    pixelMap->transformData_.flipY = true;
-    pixelMap->transformData_.cropLeft = 0;
-    pixelMap->transformData_.cropTop = 0;
-    pixelMap->transformData_.cropWidth = 1;
-    pixelMap->transformData_.cropHeight = 1;
-    pixelMap->astcrealSize_.width = 1;
-    pixelMap->astcrealSize_.height = 1;
-    pixelMap->transformData_.scaleX = 1;
-    pixelMap->transformData_.scaleY = 1;
-    RSPixelMapUtil::TransformDataSetForAstc(pixelMap, src, dst, canvas);
-    EXPECT_NE(pixelMap, nullptr);
+HWTEST_F(RSPixelMapUtilTest, TransformDataSetForAstcnTest001, TestSize.Level1) {
+  std::shared_ptr<Media::PixelMap> pixelMap;
+  int width = 200;
+  int height = 300;
+  pixelMap = CreatePixelMap(width, height);
+  Drawing::Rect src;
+  Drawing::Rect dst;
+  Drawing::Canvas canvas;
+  pixelMap->transformData_.flipX = true;
+  pixelMap->transformData_.flipY = true;
+  pixelMap->transformData_.cropLeft = 0;
+  pixelMap->transformData_.cropTop = 0;
+  pixelMap->transformData_.cropWidth = 1;
+  pixelMap->transformData_.cropHeight = 1;
+  pixelMap->astcrealSize_.width = 1;
+  pixelMap->astcrealSize_.height = 1;
+  pixelMap->transformData_.scaleX = 1;
+  pixelMap->transformData_.scaleY = 1;
+  RSPixelMapUtil::TransformDataSetForAstc(pixelMap, src, dst, canvas);
+  EXPECT_NE(pixelMap, nullptr);
 }
 
 /**
@@ -137,14 +139,13 @@ HWTEST_F(RSPixelMapUtilTest, TransformDataSetForAstcnTest001, TestSize.Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSPixelMapUtilTest, IsYUVFormat, TestSize.Level1)
-{
-    std::shared_ptr<Media::PixelMap> pixelmap;
-    int width = 200;
-    int height = 300;
-    pixelmap = CreatePixelMap(width, height);
+HWTEST_F(RSPixelMapUtilTest, IsYUVFormat, TestSize.Level1) {
+  std::shared_ptr<Media::PixelMap> pixelmap;
+  int width = 200;
+  int height = 300;
+  pixelmap = CreatePixelMap(width, height);
 
-    EXPECT_FALSE(RSPixelMapUtil::IsYUVFormat(pixelmap));
+  EXPECT_FALSE(RSPixelMapUtil::IsYUVFormat(pixelmap));
 }
 
 /**
@@ -152,19 +153,25 @@ HWTEST_F(RSPixelMapUtilTest, IsYUVFormat, TestSize.Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSPixelMapUtilTest, ConvertYUVPixelMapToDrawingImage, TestSize.Level1)
-{
-    std::shared_ptr<Media::PixelMap> pixelmap;
-    int width = 200;
-    int height = 300;
-    pixelmap = CreatePixelMap(width, height);
+HWTEST_F(RSPixelMapUtilTest, ConvertYUVPixelMapToDrawingImage,
+         TestSize.Level1) {
+  std::shared_ptr<Media::PixelMap> pixelmap;
+  int width = 200;
+  int height = 300;
+  pixelmap = CreatePixelMap(width, height);
 
-    auto gpuContext = std::make_shared<Drawing::GPUContext>();
-    EXPECT_EQ(RSPixelMapUtil::ConvertYUVPixelMapToDrawingImage(gpuContext, pixelmap), nullptr);
-    pixelmap->imageInfo_.pixelFormat = Media::PixelFormat::NV12;
-    EXPECT_EQ(RSPixelMapUtil::ConvertYUVPixelMapToDrawingImage(gpuContext, pixelmap), nullptr);
-    pixelmap->imageInfo_.pixelFormat = Media::PixelFormat::NV21;
-    EXPECT_EQ(RSPixelMapUtil::ConvertYUVPixelMapToDrawingImage(gpuContext, pixelmap), nullptr);
+  auto gpuContext = std::make_shared<Drawing::GPUContext>();
+  EXPECT_EQ(
+      RSPixelMapUtil::ConvertYUVPixelMapToDrawingImage(gpuContext, pixelmap),
+      nullptr);
+  pixelmap->imageInfo_.pixelFormat = Media::PixelFormat::NV12;
+  EXPECT_EQ(
+      RSPixelMapUtil::ConvertYUVPixelMapToDrawingImage(gpuContext, pixelmap),
+      nullptr);
+  pixelmap->imageInfo_.pixelFormat = Media::PixelFormat::NV21;
+  EXPECT_EQ(
+      RSPixelMapUtil::ConvertYUVPixelMapToDrawingImage(gpuContext, pixelmap),
+      nullptr);
 }
 
 /**
@@ -172,12 +179,11 @@ HWTEST_F(RSPixelMapUtilTest, ConvertYUVPixelMapToDrawingImage, TestSize.Level1)
  * @tc.desc: Verify function DrawPixelMap
  * @tc.type:FUNC
  */
-HWTEST_F(RSPixelMapUtilTest, DrawPixelMapTest001, TestSize.Level1)
-{
-    Media::PixelMap pixelMap;
-    Drawing::Canvas canvas;
-    RSPixelMapUtil::DrawPixelMap(canvas, pixelMap, 1.0f, 1.0f);
-    EXPECT_EQ(pixelMap.rowDataSize_, 0);
+HWTEST_F(RSPixelMapUtilTest, DrawPixelMapTest001, TestSize.Level1) {
+  Media::PixelMap pixelMap;
+  Drawing::Canvas canvas;
+  RSPixelMapUtil::DrawPixelMap(canvas, pixelMap, 1.0f, 1.0f);
+  EXPECT_EQ(pixelMap.rowDataSize_, 0);
 }
 
 /**
@@ -185,17 +191,16 @@ HWTEST_F(RSPixelMapUtilTest, DrawPixelMapTest001, TestSize.Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSPixelMapUtilTest, DrawPixelMap, TestSize.Level1)
-{
-    std::shared_ptr<Media::PixelMap> pixelmap;
-    int width = 200;
-    int height = 300;
-    pixelmap = CreatePixelMap(width, height);
+HWTEST_F(RSPixelMapUtilTest, DrawPixelMap, TestSize.Level1) {
+  std::shared_ptr<Media::PixelMap> pixelmap;
+  int width = 200;
+  int height = 300;
+  pixelmap = CreatePixelMap(width, height);
 
-    auto canvas = std::make_unique<Drawing::Canvas>();
-    EXPECT_NE(nullptr, canvas);
+  auto canvas = std::make_unique<Drawing::Canvas>();
+  EXPECT_NE(nullptr, canvas);
 
-    RSPixelMapUtil::DrawPixelMap(*canvas, *pixelmap, 0.0f, 0.0f);
+  RSPixelMapUtil::DrawPixelMap(*canvas, *pixelmap, 0.0f, 0.0f);
 }
 
 /**
@@ -204,19 +209,20 @@ HWTEST_F(RSPixelMapUtilTest, DrawPixelMap, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9MO9U
  */
-HWTEST_F(RSPixelMapUtilTest, ConvertYUVPixelMapToDrawingImageTest, TestSize.Level1)
-{
-    std::shared_ptr<Drawing::GPUContext> gpuContext;
-    std::shared_ptr<Media::PixelMap> pixelmap;
-    RSPixelMapUtil::ConvertYUVPixelMapToDrawingImage(gpuContext, pixelmap);
-    gpuContext = std::make_shared<Drawing::GPUContext>();
-    EXPECT_NE(nullptr, gpuContext);
-    RSPixelMapUtil::ConvertYUVPixelMapToDrawingImage(gpuContext, pixelmap);
-    int width = 200;
-    int height = 300;
-    pixelmap = CreatePixelMap(width, height);
-    auto image = RSPixelMapUtil::ConvertYUVPixelMapToDrawingImage(gpuContext, pixelmap);
-    EXPECT_EQ(image, nullptr);
+HWTEST_F(RSPixelMapUtilTest, ConvertYUVPixelMapToDrawingImageTest,
+         TestSize.Level1) {
+  std::shared_ptr<Drawing::GPUContext> gpuContext;
+  std::shared_ptr<Media::PixelMap> pixelmap;
+  RSPixelMapUtil::ConvertYUVPixelMapToDrawingImage(gpuContext, pixelmap);
+  gpuContext = std::make_shared<Drawing::GPUContext>();
+  EXPECT_NE(nullptr, gpuContext);
+  RSPixelMapUtil::ConvertYUVPixelMapToDrawingImage(gpuContext, pixelmap);
+  int width = 200;
+  int height = 300;
+  pixelmap = CreatePixelMap(width, height);
+  auto image =
+      RSPixelMapUtil::ConvertYUVPixelMapToDrawingImage(gpuContext, pixelmap);
+  EXPECT_EQ(image, nullptr);
 }
 
 /**
@@ -224,15 +230,14 @@ HWTEST_F(RSPixelMapUtilTest, ConvertYUVPixelMapToDrawingImageTest, TestSize.Leve
  * @tc.desc: Verify function IsSupportZeroCopy
  * @tc.type: FUNC
  */
-HWTEST_F(RSPixelMapUtilTest, IsSupportZeroCopyTest, TestSize.Level1)
-{
-    std::shared_ptr<Media::PixelMap> pixelmap;
-    int width = 200;
-    int height = 300;
-    pixelmap = CreatePixelMap(width, height);
-    Drawing::SamplingOptions sampling;
+HWTEST_F(RSPixelMapUtilTest, IsSupportZeroCopyTest, TestSize.Level1) {
+  std::shared_ptr<Media::PixelMap> pixelmap;
+  int width = 200;
+  int height = 300;
+  pixelmap = CreatePixelMap(width, height);
+  Drawing::SamplingOptions sampling;
 
-    EXPECT_FALSE(RSPixelMapUtil::IsSupportZeroCopy(pixelmap, sampling));
+  EXPECT_FALSE(RSPixelMapUtil::IsSupportZeroCopy(pixelmap, sampling));
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -23,105 +23,118 @@ namespace OHOS::Rosen {
 // ============================================================================
 // alias (reference or soft link) of another drawable
 RSAliasDrawable::RSAliasDrawable(RSPropertyDrawableSlot slot) : slot_(slot) {}
-void RSAliasDrawable::Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const
-{
-    content.DrawPropertyDrawable(slot_, canvas);
+void RSAliasDrawable::Draw(const RSRenderContent &content,
+                           RSPaintFilterCanvas &canvas) const {
+  content.DrawPropertyDrawable(slot_, canvas);
 }
 
 // ============================================================================
 // Save and Restore
-RSSaveDrawable::RSSaveDrawable(std::shared_ptr<uint32_t> content) : content_(std::move(content)) {}
-void RSSaveDrawable::Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const
-{
-    *content_ = canvas.Save();
+RSSaveDrawable::RSSaveDrawable(std::shared_ptr<uint32_t> content)
+    : content_(std::move(content)) {}
+void RSSaveDrawable::Draw(const RSRenderContent &content,
+                          RSPaintFilterCanvas &canvas) const {
+  *content_ = canvas.Save();
 }
 
-RSRestoreDrawable::RSRestoreDrawable(std::shared_ptr<uint32_t> content) : content_(std::move(content)) {}
-void RSRestoreDrawable::Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const
-{
-    canvas.RestoreToCount(*content_);
+RSRestoreDrawable::RSRestoreDrawable(std::shared_ptr<uint32_t> content)
+    : content_(std::move(content)) {}
+void RSRestoreDrawable::Draw(const RSRenderContent &content,
+                             RSPaintFilterCanvas &canvas) const {
+  canvas.RestoreToCount(*content_);
 }
 
 RSCustomSaveDrawable::RSCustomSaveDrawable(
-    std::shared_ptr<RSPaintFilterCanvas::SaveStatus> content, RSPaintFilterCanvas::SaveType type)
-    : content_(std::move(content)), type_(type)
-{}
-void RSCustomSaveDrawable::Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const
-{
-    *content_ = canvas.SaveAllStatus(type_);
+    std::shared_ptr<RSPaintFilterCanvas::SaveStatus> content,
+    RSPaintFilterCanvas::SaveType type)
+    : content_(std::move(content)), type_(type) {}
+void RSCustomSaveDrawable::Draw(const RSRenderContent &content,
+                                RSPaintFilterCanvas &canvas) const {
+  *content_ = canvas.SaveAllStatus(type_);
 }
 
-RSCustomRestoreDrawable::RSCustomRestoreDrawable(std::shared_ptr<RSPaintFilterCanvas::SaveStatus> content)
-    : content_(std::move(content))
-{}
-void RSCustomRestoreDrawable::Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const
-{
-    canvas.RestoreStatus(*content_);
+RSCustomRestoreDrawable::RSCustomRestoreDrawable(
+    std::shared_ptr<RSPaintFilterCanvas::SaveStatus> content)
+    : content_(std::move(content)) {}
+void RSCustomRestoreDrawable::Draw(const RSRenderContent &content,
+                                   RSPaintFilterCanvas &canvas) const {
+  canvas.RestoreStatus(*content_);
 }
 
 // ============================================================================
 // Adapter for RSRenderModifier
 RSModifierDrawable::RSModifierDrawable(RSModifierType type) : type_(type) {}
-void RSModifierDrawable::Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const
-{
-    // single-frame-compose needs to access render node & mutable draw cmd list during the render process
-    // PLANNING: this is a temporarily workaround, should refactor later
-    auto nodePtr = content.GetRenderProperties().backref_.lock();
-    if (nodePtr == nullptr) {
-        return;
+void RSModifierDrawable::Draw(const RSRenderContent &content,
+                              RSPaintFilterCanvas &canvas) const {
+  // single-frame-compose needs to access render node & mutable draw cmd list
+  // during the render process PLANNING: this is a temporarily workaround,
+  // should refactor later
+  auto nodePtr = content.GetRenderProperties().backref_.lock();
+  if (nodePtr == nullptr) {
+    return;
+  }
+  auto &drawCmdModifiers = const_cast<RSRenderContent::DrawCmdContainer &>(
+      content.drawCmdModifiers_);
+  auto itr = drawCmdModifiers.find(type_);
+  if (itr == drawCmdModifiers.end() || itr->second.empty()) {
+    return;
+  }
+  // temporary fix, will refactor RSRenderModifier::Apply to workaround this
+  // issue
+  RSModifierContext context = {
+      const_cast<RSRenderContent &>(content).renderProperties_, &canvas};
+  if (RSSystemProperties::GetSingleFrameComposerEnabled()) {
+    bool needSkip = false;
+    if (nodePtr->GetNodeIsSingleFrameComposer() &&
+        nodePtr->singleFrameComposer_ != nullptr) {
+      needSkip = nodePtr->singleFrameComposer_->SingleFrameModifierAddToList(
+          type_, itr->second);
     }
-    auto& drawCmdModifiers = const_cast<RSRenderContent::DrawCmdContainer&>(content.drawCmdModifiers_);
-    auto itr = drawCmdModifiers.find(type_);
-    if (itr == drawCmdModifiers.end() || itr->second.empty()) {
-        return;
+    for (const auto &modifier : itr->second) {
+      if (nodePtr->singleFrameComposer_ != nullptr &&
+          nodePtr->singleFrameComposer_->SingleFrameIsNeedSkip(needSkip,
+                                                               modifier)) {
+        continue;
+      }
+      modifier->Apply(context);
     }
-    // temporary fix, will refactor RSRenderModifier::Apply to workaround this issue
-    RSModifierContext context = { const_cast<RSRenderContent&>(content).renderProperties_, &canvas };
-    if (RSSystemProperties::GetSingleFrameComposerEnabled()) {
-        bool needSkip = false;
-        if (nodePtr->GetNodeIsSingleFrameComposer() && nodePtr->singleFrameComposer_ != nullptr) {
-            needSkip = nodePtr->singleFrameComposer_->SingleFrameModifierAddToList(type_, itr->second);
-        }
-        for (const auto& modifier : itr->second) {
-            if (nodePtr->singleFrameComposer_ != nullptr &&
-                nodePtr->singleFrameComposer_->SingleFrameIsNeedSkip(needSkip, modifier)) {
-                continue;
-            }
-            modifier->Apply(context);
-        }
-    } else {
-        for (const auto& modifier : itr->second) {
-            if (modifier) {
-                modifier->Apply(context);
-            }
-        }
+  } else {
+    for (const auto &modifier : itr->second) {
+      if (modifier) {
+        modifier->Apply(context);
+      }
     }
+  }
 }
 
 // ============================================================================
 // Alpha
-RSAlphaDrawable::RSAlphaDrawable(float alpha) : RSPropertyDrawable(), alpha_(alpha) {}
-void RSAlphaDrawable::Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const
-{
-    canvas.MultiplyAlpha(alpha_);
+RSAlphaDrawable::RSAlphaDrawable(float alpha)
+    : RSPropertyDrawable(), alpha_(alpha) {}
+void RSAlphaDrawable::Draw(const RSRenderContent &content,
+                           RSPaintFilterCanvas &canvas) const {
+  canvas.MultiplyAlpha(alpha_);
 }
-RSPropertyDrawable::DrawablePtr RSAlphaDrawable::Generate(const RSRenderContent& content)
-{
-    auto alpha = content.GetRenderProperties().GetAlpha();
-    if (alpha == 1) {
-        return nullptr;
-    }
-    return content.GetRenderProperties().GetAlphaOffscreen() ? std::make_unique<RSAlphaOffscreenDrawable>(alpha)
-                                                   : std::make_unique<RSAlphaDrawable>(alpha);
+RSPropertyDrawable::DrawablePtr
+RSAlphaDrawable::Generate(const RSRenderContent &content) {
+  auto alpha = content.GetRenderProperties().GetAlpha();
+  if (alpha == 1) {
+    return nullptr;
+  }
+  return content.GetRenderProperties().GetAlphaOffscreen()
+             ? std::make_unique<RSAlphaOffscreenDrawable>(alpha)
+             : std::make_unique<RSAlphaDrawable>(alpha);
 }
 
-RSAlphaOffscreenDrawable::RSAlphaOffscreenDrawable(float alpha) : RSAlphaDrawable(alpha) {}
-void RSAlphaOffscreenDrawable::Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const
-{
-    auto rect = RSPropertiesPainter::Rect2DrawingRect(content.GetRenderProperties().GetBoundsRect());
-    Drawing::Brush brush;
-    brush.SetAlpha(std::clamp(alpha_, 0.f, 1.f) * UINT8_MAX);
-    Drawing::SaveLayerOps slr(&rect, &brush);
-    canvas.SaveLayer(slr);
+RSAlphaOffscreenDrawable::RSAlphaOffscreenDrawable(float alpha)
+    : RSAlphaDrawable(alpha) {}
+void RSAlphaOffscreenDrawable::Draw(const RSRenderContent &content,
+                                    RSPaintFilterCanvas &canvas) const {
+  auto rect = RSPropertiesPainter::Rect2DrawingRect(
+      content.GetRenderProperties().GetBoundsRect());
+  Drawing::Brush brush;
+  brush.SetAlpha(std::clamp(alpha_, 0.f, 1.f) * UINT8_MAX);
+  Drawing::SaveLayerOps slr(&rect, &brush);
+  canvas.SaveLayer(slr);
 }
 } // namespace OHOS::Rosen

@@ -23,158 +23,116 @@ namespace FileManagement {
 namespace ModuleFileIO {
 class FileFilter {
 public:
-    FileFilter() = default;
-    ~FileFilter() = default;
+  FileFilter() = default;
+  ~FileFilter() = default;
 
-    explicit FileFilter(std::vector<std::string> suffix): suffix_(suffix) {}
-    FileFilter(const FileFilter &filter) = default;
-    FileFilter &operator=(const FileFilter& filter) = default;
+  explicit FileFilter(std::vector<std::string> suffix) : suffix_(suffix) {}
+  FileFilter(const FileFilter &filter) = default;
+  FileFilter &operator=(const FileFilter &filter) = default;
 
-    void SetSuffix(const std::vector<std::string> &suffix)
-    {
-        suffix_ = suffix;
-    }
+  void SetSuffix(const std::vector<std::string> &suffix) { suffix_ = suffix; }
 
-    std::vector<std::string> GetSuffix() const
-    {
-        return suffix_;
-    }
+  std::vector<std::string> GetSuffix() const { return suffix_; }
 
-    void SetDisplayName(const std::vector<std::string> &displayName)
-    {
-        displayName_ = displayName;
-    }
+  void SetDisplayName(const std::vector<std::string> &displayName) {
+    displayName_ = displayName;
+  }
 
-    std::vector<std::string> GetDisplayName() const
-    {
-        return displayName_;
-    }
+  std::vector<std::string> GetDisplayName() const { return displayName_; }
 
-    void SetMimeType(const std::vector<std::string> &mimeType)
-    {
-        mimeType_ = mimeType;
-    }
+  void SetMimeType(const std::vector<std::string> &mimeType) {
+    mimeType_ = mimeType;
+  }
 
-    std::vector<std::string> GetMimeType() const
-    {
-        return mimeType_;
-    }
+  std::vector<std::string> GetMimeType() const { return mimeType_; }
 
-    void SetFileSizeOver(const int64_t &fileSizeOver)
-    {
-        fileSizeOver_ = fileSizeOver;
-    }
+  void SetFileSizeOver(const int64_t &fileSizeOver) {
+    fileSizeOver_ = fileSizeOver;
+  }
 
-    int64_t GetFileSizeOver() const
-    {
-        return fileSizeOver_;
-    }
+  int64_t GetFileSizeOver() const { return fileSizeOver_; }
 
-    void SetLastModifiedAfter(const double &lastModifiedAfter)
-    {
-        lastModifiedAfter_ = lastModifiedAfter;
-    }
+  void SetLastModifiedAfter(const double &lastModifiedAfter) {
+    lastModifiedAfter_ = lastModifiedAfter;
+  }
 
-    double GetLastModifiedAfter() const
-    {
-        return lastModifiedAfter_;
-    }
+  double GetLastModifiedAfter() const { return lastModifiedAfter_; }
 
-    void SetExcludeMedia(const bool &excludeMedia)
-    {
-        excludeMedia_ = excludeMedia;
-    }
+  void SetExcludeMedia(const bool &excludeMedia) {
+    excludeMedia_ = excludeMedia;
+  }
 
-    bool GetExcludeMedia() const
-    {
-        return excludeMedia_;
-    }
+  bool GetExcludeMedia() const { return excludeMedia_; }
 
-    void SetHasFilter(const bool &hasFilter)
-    {
-        hasFilter_ = hasFilter;
-    }
+  void SetHasFilter(const bool &hasFilter) { hasFilter_ = hasFilter; }
 
-    bool GetHasFilter() const
-    {
-        return hasFilter_;
-    }
+  bool GetHasFilter() const { return hasFilter_; }
 
-    void FilterClear()
-    {
-        this->suffix_.clear();
-        this->displayName_.clear();
-        this->mimeType_.clear();
-        this->fileSizeOver_ = 0;
-        this->lastModifiedAfter_ = 0;
-        this->excludeMedia_ = false;
-        this->hasFilter_ = false;
-    }
+  void FilterClear() {
+    this->suffix_.clear();
+    this->displayName_.clear();
+    this->mimeType_.clear();
+    this->fileSizeOver_ = 0;
+    this->lastModifiedAfter_ = 0;
+    this->excludeMedia_ = false;
+    this->hasFilter_ = false;
+  }
 
 private:
-    std::vector<std::string> suffix_ = std::vector<std::string>();
-    std::vector<std::string> displayName_ = std::vector<std::string>();
-    std::vector<std::string> mimeType_ = std::vector<std::string>();
-    int64_t fileSizeOver_ = 0;
-    double lastModifiedAfter_ = 0;
-    bool excludeMedia_ = false;
-    bool hasFilter_ = false;
+  std::vector<std::string> suffix_ = std::vector<std::string>();
+  std::vector<std::string> displayName_ = std::vector<std::string>();
+  std::vector<std::string> mimeType_ = std::vector<std::string>();
+  int64_t fileSizeOver_ = 0;
+  double lastModifiedAfter_ = 0;
+  bool excludeMedia_ = false;
+  bool hasFilter_ = false;
 };
 
 class FileFilterBuilder {
 public:
-    FileFilterBuilder() = default;
-    ~FileFilterBuilder() = default;
+  FileFilterBuilder() = default;
+  ~FileFilterBuilder() = default;
 
-    FileFilterBuilder& SetSuffix(const std::vector<std::string> &suffix)
-    {
-        fileFilter_.SetSuffix(suffix);
-        return *this;
-    }
+  FileFilterBuilder &SetSuffix(const std::vector<std::string> &suffix) {
+    fileFilter_.SetSuffix(suffix);
+    return *this;
+  }
 
-    FileFilterBuilder& SetDisplayName(const std::vector<std::string> &displayName)
-    {
-        fileFilter_.SetDisplayName(displayName);
-        return *this;
-    }
+  FileFilterBuilder &
+  SetDisplayName(const std::vector<std::string> &displayName) {
+    fileFilter_.SetDisplayName(displayName);
+    return *this;
+  }
 
-    FileFilterBuilder& SetMimeType(const std::vector<std::string> &mimeType)
-    {
-        fileFilter_.SetMimeType(mimeType);
-        return *this;
-    }
+  FileFilterBuilder &SetMimeType(const std::vector<std::string> &mimeType) {
+    fileFilter_.SetMimeType(mimeType);
+    return *this;
+  }
 
-    FileFilterBuilder& SetFileSizeOver(const int64_t &fileSizeOver)
-    {
-        fileFilter_.SetFileSizeOver(fileSizeOver);
-        return *this;
-    }
+  FileFilterBuilder &SetFileSizeOver(const int64_t &fileSizeOver) {
+    fileFilter_.SetFileSizeOver(fileSizeOver);
+    return *this;
+  }
 
-    FileFilterBuilder& SetLastModifiedAfter(const double &lastModifiedAfter)
-    {
-        fileFilter_.SetLastModifiedAfter(lastModifiedAfter);
-        return *this;
-    }
+  FileFilterBuilder &SetLastModifiedAfter(const double &lastModifiedAfter) {
+    fileFilter_.SetLastModifiedAfter(lastModifiedAfter);
+    return *this;
+  }
 
-    FileFilterBuilder& SetExcludeMedia(const bool &excludeMedia)
-    {
-        fileFilter_.SetExcludeMedia(excludeMedia);
-        return *this;
-    }
+  FileFilterBuilder &SetExcludeMedia(const bool &excludeMedia) {
+    fileFilter_.SetExcludeMedia(excludeMedia);
+    return *this;
+  }
 
-    FileFilterBuilder& SetHasFilter(const bool &hasFilter)
-    {
-        fileFilter_.SetHasFilter(hasFilter);
-        return *this;
-    }
+  FileFilterBuilder &SetHasFilter(const bool &hasFilter) {
+    fileFilter_.SetHasFilter(hasFilter);
+    return *this;
+  }
 
-    FileFilter Build()
-    {
-        return fileFilter_;
-    }
+  FileFilter Build() { return fileFilter_; }
 
 private:
-    FileFilter fileFilter_;
+  FileFilter fileFilter_;
 };
 } // namespace ModuleFileIO
 } // namespace FileManagement

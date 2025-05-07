@@ -23,25 +23,25 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT RowComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(RowComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(RowComposedElement, InspectorComposedElement)
 
 public:
-    explicit RowComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~RowComposedElement() override = default;
+  explicit RowComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~RowComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetAlignItems() const;
-    std::string GetSpace() const;
-    std::string GetVerticalAlign() const;
-    std::string GetJustifyContent() const;
-    std::string ConvertFlexAlignToString(FlexAlign flexAlign) const;
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<FlexElement>(RowElement::TypeId());
-    }
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetAlignItems() const;
+  std::string GetSpace() const;
+  std::string GetVerticalAlign() const;
+  std::string GetJustifyContent() const;
+  std::string ConvertFlexAlignToString(FlexAlign flexAlign) const;
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<FlexElement>(RowElement::TypeId());
+  }
 };
 
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_ROW_COMPOSED_ELEMENT_H

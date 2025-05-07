@@ -16,16 +16,15 @@
 #include "rosen_render_picker_column.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderPickerColumn::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderPickerColumn::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderPickerColumn>();
+    return AceType::MakeRefPtr<RosenRenderPickerColumn>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

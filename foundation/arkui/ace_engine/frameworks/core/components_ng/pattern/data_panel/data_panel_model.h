@@ -27,19 +27,21 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT DataPanelModel {
 public:
-    static DataPanelModel* GetInstance();
-    virtual ~DataPanelModel() = default;
+  static DataPanelModel *GetInstance();
+  virtual ~DataPanelModel() = default;
 
-    virtual void Create(const std::vector<double>& values, double max, int32_t dataPanelType) = 0;
-    virtual void SetEffect(bool isCloseEffect) = 0;
-    virtual void SetValueColors(const std::vector<NG::Gradient>& valueColors) = 0;
-    virtual void SetTrackBackground(const Color& trackBackgroundColor) = 0;
-    virtual void SetStrokeWidth(const Dimension& strokeWidth) = 0;
-    virtual void SetShadowOption(const OHOS::Ace::NG::DataPanelShadow& shadowOption) = 0;
+  virtual void Create(const std::vector<double> &values, double max,
+                      int32_t dataPanelType) = 0;
+  virtual void SetEffect(bool isCloseEffect) = 0;
+  virtual void SetValueColors(const std::vector<NG::Gradient> &valueColors) = 0;
+  virtual void SetTrackBackground(const Color &trackBackgroundColor) = 0;
+  virtual void SetStrokeWidth(const Dimension &strokeWidth) = 0;
+  virtual void
+  SetShadowOption(const OHOS::Ace::NG::DataPanelShadow &shadowOption) = 0;
 
 private:
-    static std::unique_ptr<DataPanelModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<DataPanelModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

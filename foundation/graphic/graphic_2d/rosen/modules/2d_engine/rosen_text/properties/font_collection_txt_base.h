@@ -22,16 +22,15 @@
 namespace rosen {
 class FontCollectionTxtBase {
 public:
-    FontCollectionTxtBase() {};
+  FontCollectionTxtBase(){};
 
-    virtual ~FontCollectionTxtBase() {};
+  virtual ~FontCollectionTxtBase(){};
 
-    virtual void RegisterTestFonts() = 0;
+  virtual void RegisterTestFonts() = 0;
 
-    virtual void LoadFontFromList(const uint8_t* font_data,
-                                  int length,
-                                  std::string family_name) = 0;
-    virtual void LoadSystemFont() = 0;
+  virtual void LoadFontFromList(const uint8_t *font_data, int length,
+                                std::string family_name) = 0;
+  virtual void LoadSystemFont() = 0;
 };
 } // namespace rosen
 #endif // ROSEN_TEXT_PROPERTIES_FONT_COLLECTION_TXT_BASE_H_

@@ -19,23 +19,24 @@
 #include "stage_asset_manager.h"
 namespace OHOS {
 namespace AbilityRuntime {
-bool JsAotReader::operator()(const std::string &fileName, uint8_t **buff, size_t *buffSize)
-{
-    HILOG_INFO("Called, fileName: %{public}s.", fileName.c_str());
-    if (fileName.empty() || buff == nullptr || buffSize == nullptr) {
-        HILOG_ERROR("Invalid param.");
-        return false;
-    }
-    aotBuffer_.clear();
-    aotBuffer_ = Platform::StageAssetManager::GetInstance()->GetAotBuffer(fileName);
-    if (aotBuffer_.empty()) {
-        HILOG_ERROR("Get aot buffer failed.");
-        return false;
-    }
+bool JsAotReader::operator()(const std::string &fileName, uint8_t **buff,
+                             size_t *buffSize) {
+  HILOG_INFO("Called, fileName: %{public}s.", fileName.c_str());
+  if (fileName.empty() || buff == nullptr || buffSize == nullptr) {
+    HILOG_ERROR("Invalid param.");
+    return false;
+  }
+  aotBuffer_.clear();
+  aotBuffer_ =
+      Platform::StageAssetManager::GetInstance()->GetAotBuffer(fileName);
+  if (aotBuffer_.empty()) {
+    HILOG_ERROR("Get aot buffer failed.");
+    return false;
+  }
 
-    *buff = aotBuffer_.data();
-    *buffSize = aotBuffer_.size();
-    return true;
+  *buff = aotBuffer_.data();
+  *buffSize = aotBuffer_.size();
+  return true;
 }
 } // namespace AbilityRuntime
 } // namespace OHOS

@@ -27,10 +27,10 @@ using namespace Rosen;
 
 class GESystemPropertiesTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void GESystemPropertiesTest::SetUpTestCase(void) {}
@@ -45,9 +45,8 @@ void GESystemPropertiesTest::TearDown() {}
  * @tc.desc: Verify function GetEventProperty
  * @tc.type:FUNC
  */
-HWTEST_F(GESystemPropertiesTest, GetEventProperty001, TestSize.Level1)
-{
-    EXPECT_EQ(GESystemProperties::GetEventProperty(""), "0");
+HWTEST_F(GESystemPropertiesTest, GetEventProperty001, TestSize.Level1) {
+  EXPECT_EQ(GESystemProperties::GetEventProperty(""), "0");
 }
 
 /**
@@ -55,9 +54,8 @@ HWTEST_F(GESystemPropertiesTest, GetEventProperty001, TestSize.Level1)
  * @tc.desc: Verify function GetBoolSystemProperty
  * @tc.type:FUNC
  */
-HWTEST_F(GESystemPropertiesTest, GetBoolSystemProperty001, TestSize.Level1)
-{
-    EXPECT_FALSE(GESystemProperties::GetBoolSystemProperty("", false));
+HWTEST_F(GESystemPropertiesTest, GetBoolSystemProperty001, TestSize.Level1) {
+  EXPECT_FALSE(GESystemProperties::GetBoolSystemProperty("", false));
 }
 
 } // namespace GraphicsEffectEngine

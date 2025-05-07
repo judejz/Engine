@@ -23,17 +23,18 @@ namespace OHOS::Ace::Framework {
 
 class GridItemModelImpl : public OHOS::Ace::GridItemModel {
 public:
-    void Create(NG::GridItemStyle gridItemStyle) override;
-    void Create(std::function<void(int32_t)>&& deepRenderFunc, bool isLazy, NG::GridItemStyle gridItemStyle) override;
-    void SetRowStart(int32_t value) override;
-    void SetRowEnd(int32_t value) override;
-    void SetColumnStart(int32_t value) override;
-    void SetColumnEnd(int32_t value) override;
-    void SetForceRebuild(bool value) override;
-    void SetSelectable(bool value) override;
-    void SetSelected(bool selected) override {};
-    void SetSelectChangeEvent(std::function<void(bool)>&& changeEvent) override {};
-    void SetOnSelect(std::function<void(bool)>&& onSelect) override;
+  void Create(NG::GridItemStyle gridItemStyle) override;
+  void Create(std::function<void(int32_t)> &&deepRenderFunc, bool isLazy,
+              NG::GridItemStyle gridItemStyle) override;
+  void SetRowStart(int32_t value) override;
+  void SetRowEnd(int32_t value) override;
+  void SetColumnStart(int32_t value) override;
+  void SetColumnEnd(int32_t value) override;
+  void SetForceRebuild(bool value) override;
+  void SetSelectable(bool value) override;
+  void SetSelected(bool selected) override{};
+  void SetSelectChangeEvent(std::function<void(bool)> &&changeEvent) override{};
+  void SetOnSelect(std::function<void(bool)> &&onSelect) override;
 };
 
 } // namespace OHOS::Ace::Framework

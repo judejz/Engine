@@ -25,27 +25,30 @@ constexpr float DEFAULT_SNAPSHOT_SCALE = 1.f;
 constexpr int32_t DEFAULT_DELAY_TIME = 300;
 
 struct SnapshotOptions {
-    float scale;
-    bool waitUntilRenderFinished;
-    explicit SnapshotOptions(float scale = DEFAULT_SNAPSHOT_SCALE, bool waitUntilRenderFinished = false)
-        : scale(scale), waitUntilRenderFinished(waitUntilRenderFinished) {}
-    std::string ToString() const
-    {
-        return "{" + std::to_string(scale) + ", " + (waitUntilRenderFinished ? "true}" : "false}");
-    }
+  float scale;
+  bool waitUntilRenderFinished;
+  explicit SnapshotOptions(float scale = DEFAULT_SNAPSHOT_SCALE,
+                           bool waitUntilRenderFinished = false)
+      : scale(scale), waitUntilRenderFinished(waitUntilRenderFinished) {}
+  std::string ToString() const {
+    return "{" + std::to_string(scale) + ", " +
+           (waitUntilRenderFinished ? "true}" : "false}");
+  }
 };
 struct SnapshotParam {
-    int32_t delay;
-    bool checkImageStatus;
-    SnapshotOptions options;
-    explicit SnapshotParam(int32_t delay = DEFAULT_DELAY_TIME, bool checkImageStatus = false,
-        SnapshotOptions options = SnapshotOptions()) : delay(delay), checkImageStatus(checkImageStatus),
-        options(options) {}
-    std::string ToString() const
-    {
-        return "{" + std::to_string(delay) + ", " + (checkImageStatus ? "true" : "false") + ", " +
-            std::to_string(options.scale) + ", " + (options.waitUntilRenderFinished ? "true}" : "false}");
-    }
+  int32_t delay;
+  bool checkImageStatus;
+  SnapshotOptions options;
+  explicit SnapshotParam(int32_t delay = DEFAULT_DELAY_TIME,
+                         bool checkImageStatus = false,
+                         SnapshotOptions options = SnapshotOptions())
+      : delay(delay), checkImageStatus(checkImageStatus), options(options) {}
+  std::string ToString() const {
+    return "{" + std::to_string(delay) + ", " +
+           (checkImageStatus ? "true" : "false") + ", " +
+           std::to_string(options.scale) + ", " +
+           (options.waitUntilRenderFinished ? "true}" : "false}");
+  }
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_LINE_PAINTER_H

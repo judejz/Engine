@@ -23,33 +23,35 @@
 
 namespace OHOS::Ace::Framework {
 
-void IfElseModelImpl::Create()
-{
-    auto component = AceType::MakeRefPtr<IfElseComponent>(std::string(), "IfElse");
-    ViewStackProcessor::GetInstance()->ClaimElementId(component);
-    ViewStackProcessor::GetInstance()->Push(component);
+void IfElseModelImpl::Create() {
+  auto component =
+      AceType::MakeRefPtr<IfElseComponent>(std::string(), "IfElse");
+  ViewStackProcessor::GetInstance()->ClaimElementId(component);
+  ViewStackProcessor::GetInstance()->Push(component);
 }
 
-void IfElseModelImpl::Pop()
-{
-    ViewStackProcessor::GetInstance()->PopContainer();
+void IfElseModelImpl::Pop() {
+  ViewStackProcessor::GetInstance()->PopContainer();
 }
 
-void IfElseModelImpl::SetBranchId(int32_t value, std::list<int32_t>& removedElmtId)
-{
-    auto component = AceType::DynamicCast<IfElseComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    component->SetBranchId(value);
+void IfElseModelImpl::SetBranchId(int32_t value,
+                                  std::list<int32_t> &removedElmtId) {
+  auto component = AceType::DynamicCast<IfElseComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  component->SetBranchId(value);
 }
 
-int32_t IfElseModelImpl::GetBranchId()
-{
-    auto component = AceType::DynamicCast<IfElseComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
+int32_t IfElseModelImpl::GetBranchId() {
+  auto component = AceType::DynamicCast<IfElseComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
 
-    auto forEachElement = (component != nullptr) ? ElementRegister::GetInstance()->GetSpecificItemById<IfElseElement>(
-                                                       component->GetElementId())
-                                                 : nullptr;
+  auto forEachElement =
+      (component != nullptr)
+          ? ElementRegister::GetInstance()->GetSpecificItemById<IfElseElement>(
+                component->GetElementId())
+          : nullptr;
 
-    return (forEachElement != nullptr) ? forEachElement->GetBranchId() : -1;
+  return (forEachElement != nullptr) ? forEachElement->GetBranchId() : -1;
 }
 
 } // namespace OHOS::Ace::Framework

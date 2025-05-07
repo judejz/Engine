@@ -30,18 +30,19 @@ public:
  * @tc.desc: Test TextPattern UpdateCaretRect
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->UpdateCaretRect(true);
+HWTEST_F(TextFieldPatternTest, TextPattern001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->UpdateCaretRect(true);
 }
 
 /**
@@ -49,19 +50,20 @@ HWTEST_F(TextFieldPatternTest, TextPattern001, TestSize.Level1)
  * @tc.desc: Test TextPattern CheckSelectAreaVisible
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    textFieldNode->SetParent(frameNode_);
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->CheckSelectAreaVisible();
+HWTEST_F(TextFieldPatternTest, TextPattern002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  textFieldNode->SetParent(frameNode_);
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->CheckSelectAreaVisible();
 }
 
 /**
@@ -69,18 +71,19 @@ HWTEST_F(TextFieldPatternTest, TextPattern002, TestSize.Level1)
  * @tc.desc: Test TextPattern OnIsFocusActiveUpdate
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    textFieldNode->SetParent(frameNode_);
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextFieldPatternTest, TextPattern003, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  textFieldNode->SetParent(frameNode_);
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
 }
 
 /**
@@ -88,19 +91,20 @@ HWTEST_F(TextFieldPatternTest, TextPattern003, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleExtendAction
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    textFieldNode->SetParent(frameNode_);
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->HandleExtendAction(ACTION_AUTOFILL);
+HWTEST_F(TextFieldPatternTest, TextPattern004, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  textFieldNode->SetParent(frameNode_);
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->HandleExtendAction(ACTION_AUTOFILL);
 }
 
 /**
@@ -108,25 +112,26 @@ HWTEST_F(TextFieldPatternTest, TextPattern004, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleBlurEvent
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    textFieldNode->SetParent(frameNode_);
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->isCustomKeyboardAttached_ = true;
-    auto func1 = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ;
-    auto func2 = [] {};
-    pattern->customKeyboard_ = AceType::Claim<UINode>(func1);
-    pattern->customKeyboardBuilder_ = func2;
-    pattern->HandleBlurEvent();
+HWTEST_F(TextFieldPatternTest, TextPattern005, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  textFieldNode->SetParent(frameNode_);
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->isCustomKeyboardAttached_ = true;
+  auto func1 = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ;
+  auto func2 = [] {};
+  pattern->customKeyboard_ = AceType::Claim<UINode>(func1);
+  pattern->customKeyboardBuilder_ = func2;
+  pattern->HandleBlurEvent();
 }
 
 /**
@@ -134,25 +139,26 @@ HWTEST_F(TextFieldPatternTest, TextPattern005, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleOnUndoAction
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern006, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    textFieldNode->SetParent(frameNode_);
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->HandleOnUndoAction();
-    TextEditingValueNG record {
-        .text = pattern->contentController_->GetTextValue(),
-        .caretPosition = pattern->selectController_->GetCaretIndex(),
-    };
-    pattern->operationRecords_.emplace_back(record);
-    pattern->HandleOnUndoAction();
+HWTEST_F(TextFieldPatternTest, TextPattern006, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  textFieldNode->SetParent(frameNode_);
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->HandleOnUndoAction();
+  TextEditingValueNG record{
+      .text = pattern->contentController_->GetTextValue(),
+      .caretPosition = pattern->selectController_->GetCaretIndex(),
+  };
+  pattern->operationRecords_.emplace_back(record);
+  pattern->HandleOnUndoAction();
 }
 
 /**
@@ -160,27 +166,28 @@ HWTEST_F(TextFieldPatternTest, TextPattern006, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleOnRedoAction
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    textFieldNode->SetParent(frameNode_);
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->HandleOnRedoAction();
-    TextEditingValueNG record {
-        .text = pattern->contentController_->GetTextValue(),
-        .caretPosition = pattern->selectController_->GetCaretIndex(),
-    };
-    pattern->operationRecords_.emplace_back(record);
-    auto textEditingValue = pattern->operationRecords_.back();
-    pattern->redoOperationRecords_.push_back(textEditingValue);
-    pattern->HandleOnRedoAction();
+HWTEST_F(TextFieldPatternTest, TextPattern007, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  textFieldNode->SetParent(frameNode_);
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->HandleOnRedoAction();
+  TextEditingValueNG record{
+      .text = pattern->contentController_->GetTextValue(),
+      .caretPosition = pattern->selectController_->GetCaretIndex(),
+  };
+  pattern->operationRecords_.emplace_back(record);
+  auto textEditingValue = pattern->operationRecords_.back();
+  pattern->redoOperationRecords_.push_back(textEditingValue);
+  pattern->HandleOnRedoAction();
 }
 
 /**
@@ -188,19 +195,20 @@ HWTEST_F(TextFieldPatternTest, TextPattern007, TestSize.Level1)
  * @tc.desc: Test TextPattern CheckAutoFillType
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern008, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    textFieldNode->SetParent(frameNode_);
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->CheckAutoFillType(AceAutoFillType::ACE_UNSPECIFIED, true);
+HWTEST_F(TextFieldPatternTest, TextPattern008, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  textFieldNode->SetParent(frameNode_);
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->CheckAutoFillType(AceAutoFillType::ACE_UNSPECIFIED, true);
 }
 
 /**
@@ -208,20 +216,21 @@ HWTEST_F(TextFieldPatternTest, TextPattern008, TestSize.Level1)
  * @tc.desc: Test TextPattern InitDragDropCallBack
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern009, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    textFieldNode->SetParent(frameNode_);
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->dragStatus_ = DragStatus::ON_DROP;
-    pattern->InitDragDropCallBack();
+HWTEST_F(TextFieldPatternTest, TextPattern009, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  textFieldNode->SetParent(frameNode_);
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->dragStatus_ = DragStatus::ON_DROP;
+  pattern->InitDragDropCallBack();
 }
 
 /**
@@ -229,21 +238,22 @@ HWTEST_F(TextFieldPatternTest, TextPattern009, TestSize.Level1)
  * @tc.desc: Test TextPattern InitDragDropCallBack
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern010, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    textFieldNode->SetParent(frameNode_);
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->dragStatus_ = DragStatus::DRAGGING;
-    pattern->isDetachFromMainTree_ = false;
-    pattern->InitDragDropCallBack();
+HWTEST_F(TextFieldPatternTest, TextPattern010, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  textFieldNode->SetParent(frameNode_);
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->dragStatus_ = DragStatus::DRAGGING;
+  pattern->isDetachFromMainTree_ = false;
+  pattern->InitDragDropCallBack();
 }
 
 /**
@@ -251,21 +261,22 @@ HWTEST_F(TextFieldPatternTest, TextPattern010, TestSize.Level1)
  * @tc.desc: Test TextPattern InitDragDropCallBack
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern011, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    textFieldNode->SetParent(frameNode_);
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->dragStatus_ = DragStatus::DRAGGING;
-    pattern->isDetachFromMainTree_ = true;
-    pattern->InitDragDropCallBack();
+HWTEST_F(TextFieldPatternTest, TextPattern011, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  textFieldNode->SetParent(frameNode_);
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->dragStatus_ = DragStatus::DRAGGING;
+  pattern->isDetachFromMainTree_ = true;
+  pattern->InitDragDropCallBack();
 }
 
 /**
@@ -273,27 +284,28 @@ HWTEST_F(TextFieldPatternTest, TextPattern011, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleDoubleClickEvent
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern012, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    GestureEvent info;
-    info.deviceType_ = SourceType::MOUSE;
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->hasPreviewText_ = true;
-    pattern->HandleDoubleClickEvent(info);
-    pattern->showSelect_ = false;
-    pattern->hasPreviewText_ = false;
-    pattern->selectController_->firstHandleInfo_.index = 1;
-    pattern->selectController_->secondHandleInfo_.index = 2;
-    pattern->HandleDoubleClickEvent(info);
-    info.deviceType_ = SourceType::NONE;
-    pattern->HandleDoubleClickEvent(info);
+HWTEST_F(TextFieldPatternTest, TextPattern012, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  GestureEvent info;
+  info.deviceType_ = SourceType::MOUSE;
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->hasPreviewText_ = true;
+  pattern->HandleDoubleClickEvent(info);
+  pattern->showSelect_ = false;
+  pattern->hasPreviewText_ = false;
+  pattern->selectController_->firstHandleInfo_.index = 1;
+  pattern->selectController_->secondHandleInfo_.index = 2;
+  pattern->HandleDoubleClickEvent(info);
+  info.deviceType_ = SourceType::NONE;
+  pattern->HandleDoubleClickEvent(info);
 }
 
 /**
@@ -301,22 +313,24 @@ HWTEST_F(TextFieldPatternTest, TextPattern012, TestSize.Level1)
  * @tc.desc: Test TextPattern GetAutoFillTriggeredStateByType
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern013, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    textFieldNode->SetParent(frameNode_);
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->GetAutoFillTriggeredStateByType(AceAutoFillType::ACE_USER_NAME);
-    pattern->GetAutoFillTriggeredStateByType(AceAutoFillType::ACE_NEW_PASSWORD);
-    pattern->GetAutoFillTriggeredStateByType(AceAutoFillType::ACE_PASSWORD);
-    pattern->GetAutoFillTriggeredStateByType(AceAutoFillType::ACE_FULL_STREET_ADDRESS);
+HWTEST_F(TextFieldPatternTest, TextPattern013, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  textFieldNode->SetParent(frameNode_);
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->GetAutoFillTriggeredStateByType(AceAutoFillType::ACE_USER_NAME);
+  pattern->GetAutoFillTriggeredStateByType(AceAutoFillType::ACE_NEW_PASSWORD);
+  pattern->GetAutoFillTriggeredStateByType(AceAutoFillType::ACE_PASSWORD);
+  pattern->GetAutoFillTriggeredStateByType(
+      AceAutoFillType::ACE_FULL_STREET_ADDRESS);
 }
 
 /**
@@ -324,21 +338,22 @@ HWTEST_F(TextFieldPatternTest, TextPattern013, TestSize.Level1)
  * @tc.desc: Test TextPattern SetAutoFillTriggeredStateByType
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern014, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    textFieldNode->SetParent(frameNode_);
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->SetAutoFillTriggeredStateByType(AceAutoFillType::ACE_USER_NAME);
-    pattern->SetAutoFillTriggeredStateByType(AceAutoFillType::ACE_PASSWORD);
-    pattern->SetAutoFillTriggeredStateByType(AceAutoFillType::ACE_NEW_PASSWORD);
+HWTEST_F(TextFieldPatternTest, TextPattern014, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  textFieldNode->SetParent(frameNode_);
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->SetAutoFillTriggeredStateByType(AceAutoFillType::ACE_USER_NAME);
+  pattern->SetAutoFillTriggeredStateByType(AceAutoFillType::ACE_PASSWORD);
+  pattern->SetAutoFillTriggeredStateByType(AceAutoFillType::ACE_NEW_PASSWORD);
 }
 
 /**
@@ -346,23 +361,24 @@ HWTEST_F(TextFieldPatternTest, TextPattern014, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleTripleClickEvent
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern015, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    GestureEvent info;
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->hasPreviewText_ = true;
-    pattern->HandleTripleClickEvent(info);
-    pattern->hasPreviewText_ = false;
-    pattern->showSelect_ = false;
-    info.deviceType_ = SourceType::MOUSE;
-    pattern->HandleTripleClickEvent(info);
+HWTEST_F(TextFieldPatternTest, TextPattern015, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  GestureEvent info;
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->hasPreviewText_ = true;
+  pattern->HandleTripleClickEvent(info);
+  pattern->hasPreviewText_ = false;
+  pattern->showSelect_ = false;
+  info.deviceType_ = SourceType::MOUSE;
+  pattern->HandleTripleClickEvent(info);
 }
 
 /**
@@ -370,19 +386,20 @@ HWTEST_F(TextFieldPatternTest, TextPattern015, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleSingleClickEvent
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern016, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    GestureEvent info;
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->mouseStatus_ = MouseStatus::MOVE;
-    pattern->HandleSingleClickEvent(info);
+HWTEST_F(TextFieldPatternTest, TextPattern016, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  GestureEvent info;
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->mouseStatus_ = MouseStatus::MOVE;
+  pattern->HandleSingleClickEvent(info);
 }
 
 /**
@@ -390,20 +407,21 @@ HWTEST_F(TextFieldPatternTest, TextPattern016, TestSize.Level1)
  * @tc.desc: Test TextPattern StartTwinkling
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern017, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    textFieldNode->SetParent(frameNode_);
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->isTransparent_ = true;
-    pattern->StartTwinkling();
+HWTEST_F(TextFieldPatternTest, TextPattern017, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  textFieldNode->SetParent(frameNode_);
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->isTransparent_ = true;
+  pattern->StartTwinkling();
 }
 
 /**
@@ -411,21 +429,22 @@ HWTEST_F(TextFieldPatternTest, TextPattern017, TestSize.Level1)
  * @tc.desc: Test TextPattern FilterInitializeText
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern018, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    textFieldNode->SetParent(frameNode_);
-    ASSERT_NE(textFieldNode, nullptr);
+HWTEST_F(TextFieldPatternTest, TextPattern018, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  textFieldNode->SetParent(frameNode_);
+  ASSERT_NE(textFieldNode, nullptr);
 
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->deleteBackwardOperations_.emplace(10);
-    pattern->FilterInitializeText();
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->deleteBackwardOperations_.emplace(10);
+  pattern->FilterInitializeText();
 }
 
 /**
@@ -433,36 +452,41 @@ HWTEST_F(TextFieldPatternTest, TextPattern018, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleRightMouseReleaseEvent
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern019, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    MouseInfo info1;
-    auto textFieldNode1 = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    RefPtr<TextFieldPattern> pattern1 = textFieldNode1->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern1, nullptr);
-    pattern1->hasPreviewText_ = true;
-    pattern1->HandleRightMouseReleaseEvent(info1);
+HWTEST_F(TextFieldPatternTest, TextPattern019, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  MouseInfo info1;
+  auto textFieldNode1 = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  RefPtr<TextFieldPattern> pattern1 =
+      textFieldNode1->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern1, nullptr);
+  pattern1->hasPreviewText_ = true;
+  pattern1->HandleRightMouseReleaseEvent(info1);
 
-    MouseInfo info2;
-    auto textFieldNode2 = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    RefPtr<TextFieldPattern> pattern2 = textFieldNode2->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern2, nullptr);
-    pattern2->hasPreviewText_ = false;
-    pattern2->HandleRightMouseReleaseEvent(info2);
+  MouseInfo info2;
+  auto textFieldNode2 = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  RefPtr<TextFieldPattern> pattern2 =
+      textFieldNode2->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern2, nullptr);
+  pattern2->hasPreviewText_ = false;
+  pattern2->HandleRightMouseReleaseEvent(info2);
 
-    MouseInfo info3;
-    auto textFieldNode3 = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    RefPtr<TextFieldPattern> pattern3 = textFieldNode3->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern3, nullptr);
-    pattern3->hasPreviewText_ = false;
-    pattern3->GetFocusHub()->currentFocus_ = true;
-    pattern3->HandleRightMouseReleaseEvent(info3);
+  MouseInfo info3;
+  auto textFieldNode3 = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  RefPtr<TextFieldPattern> pattern3 =
+      textFieldNode3->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern3, nullptr);
+  pattern3->hasPreviewText_ = false;
+  pattern3->GetFocusHub()->currentFocus_ = true;
+  pattern3->HandleRightMouseReleaseEvent(info3);
 }
 
 /**
@@ -470,49 +494,56 @@ HWTEST_F(TextFieldPatternTest, TextPattern019, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleLeftMouseMoveEvent
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern020, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    MouseInfo info1;
-    auto textFieldNode1 = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    RefPtr<TextFieldPattern> pattern1 = textFieldNode1->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern1, nullptr);
-    pattern1->leftMouseCanMove_ = true;
-    pattern1->blockPress_ = true;
-    pattern1->HandleLeftMouseMoveEvent(info1);
+HWTEST_F(TextFieldPatternTest, TextPattern020, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  MouseInfo info1;
+  auto textFieldNode1 = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  RefPtr<TextFieldPattern> pattern1 =
+      textFieldNode1->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern1, nullptr);
+  pattern1->leftMouseCanMove_ = true;
+  pattern1->blockPress_ = true;
+  pattern1->HandleLeftMouseMoveEvent(info1);
 
-    MouseInfo info2;
-    auto textFieldNode2 = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    RefPtr<TextFieldPattern> pattern2 = textFieldNode2->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern2, nullptr);
-    pattern2->leftMouseCanMove_ = true;
-    pattern2->blockPress_ = false;
-    pattern2->HandleLeftMouseMoveEvent(info2);
+  MouseInfo info2;
+  auto textFieldNode2 = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  RefPtr<TextFieldPattern> pattern2 =
+      textFieldNode2->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern2, nullptr);
+  pattern2->leftMouseCanMove_ = true;
+  pattern2->blockPress_ = false;
+  pattern2->HandleLeftMouseMoveEvent(info2);
 
-    MouseInfo info3;
-    auto textFieldNode3 = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    RefPtr<TextFieldPattern> pattern3 = textFieldNode3->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern3, nullptr);
-    pattern3->leftMouseCanMove_ = true;
-    pattern3->blockPress_ = false;
-    pattern3->GetFocusHub()->currentFocus_ = true;
-    pattern3->HandleLeftMouseMoveEvent(info3);
+  MouseInfo info3;
+  auto textFieldNode3 = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  RefPtr<TextFieldPattern> pattern3 =
+      textFieldNode3->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern3, nullptr);
+  pattern3->leftMouseCanMove_ = true;
+  pattern3->blockPress_ = false;
+  pattern3->GetFocusHub()->currentFocus_ = true;
+  pattern3->HandleLeftMouseMoveEvent(info3);
 
-    MouseInfo info4;
-    auto textFieldNode4 = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    RefPtr<TextFieldPattern> pattern4 = textFieldNode4->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern4, nullptr);
-    pattern4->leftMouseCanMove_ = true;
-    pattern4->blockPress_ = false;
-    pattern4->GetFocusHub()->currentFocus_ = false;
-    pattern4->HandleLeftMouseMoveEvent(info4);
+  MouseInfo info4;
+  auto textFieldNode4 = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  RefPtr<TextFieldPattern> pattern4 =
+      textFieldNode4->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern4, nullptr);
+  pattern4->leftMouseCanMove_ = true;
+  pattern4->blockPress_ = false;
+  pattern4->GetFocusHub()->currentFocus_ = false;
+  pattern4->HandleLeftMouseMoveEvent(info4);
 }
 
 /**
@@ -520,29 +551,32 @@ HWTEST_F(TextFieldPatternTest, TextPattern020, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleLeftMouseReleaseEvent
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern021, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    MouseInfo info1;
-    auto textFieldNode1 = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    RefPtr<TextFieldPattern> pattern1 = textFieldNode1->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern1, nullptr);
-    pattern1->blockPress_ = true;
-    pattern1->mouseStatus_ = MouseStatus::PRESSED;
-    pattern1->HandleLeftMouseReleaseEvent(info1);
+HWTEST_F(TextFieldPatternTest, TextPattern021, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  MouseInfo info1;
+  auto textFieldNode1 = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  RefPtr<TextFieldPattern> pattern1 =
+      textFieldNode1->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern1, nullptr);
+  pattern1->blockPress_ = true;
+  pattern1->mouseStatus_ = MouseStatus::PRESSED;
+  pattern1->HandleLeftMouseReleaseEvent(info1);
 
-    MouseInfo info2;
-    auto textFieldNode2 = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    RefPtr<TextFieldPattern> pattern2 = textFieldNode2->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern2, nullptr);
-    pattern2->blockPress_ = true;
-    pattern2->mouseStatus_ = MouseStatus::NONE;
-    pattern2->HandleLeftMouseReleaseEvent(info2);
+  MouseInfo info2;
+  auto textFieldNode2 = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  RefPtr<TextFieldPattern> pattern2 =
+      textFieldNode2->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern2, nullptr);
+  pattern2->blockPress_ = true;
+  pattern2->mouseStatus_ = MouseStatus::NONE;
+  pattern2->HandleLeftMouseReleaseEvent(info2);
 }
 
 /**
@@ -550,23 +584,24 @@ HWTEST_F(TextFieldPatternTest, TextPattern021, TestSize.Level1)
  * @tc.desc: Test TextPattern RequestKeyboard
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern022, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->showKeyBoardOnFocus_ = true;
-    pattern->RequestKeyboard(false, true, true);
-    pattern->showKeyBoardOnFocus_ = false;
-    auto func1 = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    pattern->customKeyboard_ = AceType::Claim<UINode>(func1);
-    pattern->RequestKeyboard(false, true, true);
+HWTEST_F(TextFieldPatternTest, TextPattern022, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->showKeyBoardOnFocus_ = true;
+  pattern->RequestKeyboard(false, true, true);
+  pattern->showKeyBoardOnFocus_ = false;
+  auto func1 = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  pattern->customKeyboard_ = AceType::Claim<UINode>(func1);
+  pattern->RequestKeyboard(false, true, true);
 }
 
 /**
@@ -574,26 +609,27 @@ HWTEST_F(TextFieldPatternTest, TextPattern022, TestSize.Level1)
  * @tc.desc: Test TextPattern CloseKeyboard
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern023, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    auto func1 = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ;
-    auto func2 = [] {};
-    pattern->customKeyboard_ = AceType::Claim<UINode>(func1);
-    pattern->customKeyboardBuilder_ = func2;
-    pattern->showKeyBoardOnFocus_ = true;
-    pattern->CloseKeyboard(true, false);
-    pattern->isCustomKeyboardAttached_ = true;
-    pattern->CloseKeyboard(true, false);
+HWTEST_F(TextFieldPatternTest, TextPattern023, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  auto func1 = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ;
+  auto func2 = [] {};
+  pattern->customKeyboard_ = AceType::Claim<UINode>(func1);
+  pattern->customKeyboardBuilder_ = func2;
+  pattern->showKeyBoardOnFocus_ = true;
+  pattern->CloseKeyboard(true, false);
+  pattern->isCustomKeyboardAttached_ = true;
+  pattern->CloseKeyboard(true, false);
 }
 
 /**
@@ -601,19 +637,20 @@ HWTEST_F(TextFieldPatternTest, TextPattern023, TestSize.Level1)
  * @tc.desc: Test TextPattern AutoFillValueChanged
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern024, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->isFillRequestFinish_ = true;
-    pattern->AutoFillValueChanged();
+HWTEST_F(TextFieldPatternTest, TextPattern024, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->isFillRequestFinish_ = true;
+  pattern->AutoFillValueChanged();
 }
 
 /**
@@ -621,23 +658,24 @@ HWTEST_F(TextFieldPatternTest, TextPattern024, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleLongPress
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern025, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    GestureEvent info;
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->GetFocusHub()->focusType_ = FocusType::DISABLE;
-    pattern->HandleLongPress(info);
-    pattern->GetFocusHub()->focusType_ = FocusType::NODE;
-    pattern->hasPreviewText_ = true;
-    pattern->HandleLongPress(info);
+HWTEST_F(TextFieldPatternTest, TextPattern025, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  GestureEvent info;
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->GetFocusHub()->focusType_ = FocusType::DISABLE;
+  pattern->HandleLongPress(info);
+  pattern->GetFocusHub()->focusType_ = FocusType::NODE;
+  pattern->hasPreviewText_ = true;
+  pattern->HandleLongPress(info);
 }
 
 /**
@@ -645,20 +683,21 @@ HWTEST_F(TextFieldPatternTest, TextPattern025, TestSize.Level1)
  * @tc.desc: Test TextPattern InitEditingValueText
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern026, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    GestureEvent info;
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->deleteBackwardOperations_.emplace(10);
-    pattern->InitEditingValueText("");
+HWTEST_F(TextFieldPatternTest, TextPattern026, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  GestureEvent info;
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->deleteBackwardOperations_.emplace(10);
+  pattern->InitEditingValueText("");
 }
 
 /**
@@ -666,22 +705,23 @@ HWTEST_F(TextFieldPatternTest, TextPattern026, TestSize.Level1)
  * @tc.desc: Test TextPattern InitValueText
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern027, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    GestureEvent info;
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->hasPreviewText_ = true;
-    pattern->deleteBackwardOperations_.emplace(10);
-    pattern->InitValueText("");
-    pattern->InitValueText("123");
+HWTEST_F(TextFieldPatternTest, TextPattern027, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  GestureEvent info;
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->hasPreviewText_ = true;
+  pattern->deleteBackwardOperations_.emplace(10);
+  pattern->InitValueText("");
+  pattern->InitValueText("123");
 }
 
 /**
@@ -689,21 +729,22 @@ HWTEST_F(TextFieldPatternTest, TextPattern027, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleRightMouseEvent
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern028, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    MouseInfo info;
-    info.SetAction(OHOS::Ace::MouseAction::RELEASE);
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->hasPreviewText_ = true;
-    pattern->HandleRightMouseEvent(info);
+HWTEST_F(TextFieldPatternTest, TextPattern028, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  MouseInfo info;
+  info.SetAction(OHOS::Ace::MouseAction::RELEASE);
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->hasPreviewText_ = true;
+  pattern->HandleRightMouseEvent(info);
 }
 
 /**
@@ -711,25 +752,26 @@ HWTEST_F(TextFieldPatternTest, TextPattern028, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleRightMousePressEvent
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern029, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    MouseInfo info;
-    info.SetAction(OHOS::Ace::MouseAction::RELEASE);
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->GetFocusHub()->focusType_ = FocusType::DISABLE;
-    pattern->hasPreviewText_ = true;
-    pattern->HandleRightMousePressEvent(info);
-    pattern->selectController_->firstHandleInfo_.index = 1;
-    pattern->selectController_->secondHandleInfo_.index = 2;
-    pattern->HandleRightMousePressEvent(info);
+HWTEST_F(TextFieldPatternTest, TextPattern029, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  MouseInfo info;
+  info.SetAction(OHOS::Ace::MouseAction::RELEASE);
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->GetFocusHub()->focusType_ = FocusType::DISABLE;
+  pattern->hasPreviewText_ = true;
+  pattern->HandleRightMousePressEvent(info);
+  pattern->selectController_->firstHandleInfo_.index = 1;
+  pattern->selectController_->secondHandleInfo_.index = 2;
+  pattern->HandleRightMousePressEvent(info);
 }
 
 /**
@@ -737,18 +779,19 @@ HWTEST_F(TextFieldPatternTest, TextPattern029, TestSize.Level1)
  * @tc.desc: Test TextPattern GetWordLength
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern030, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->GetWordLength(10, 10);
+HWTEST_F(TextFieldPatternTest, TextPattern030, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->GetWordLength(10, 10);
 }
 
 /**
@@ -756,18 +799,19 @@ HWTEST_F(TextFieldPatternTest, TextPattern030, TestSize.Level1)
  * @tc.desc: Test TextPattern GetLineEndPosition
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern031, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->GetLineEndPosition(10, true);
+HWTEST_F(TextFieldPatternTest, TextPattern031, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->GetLineEndPosition(10, true);
 }
 
 /**
@@ -775,18 +819,19 @@ HWTEST_F(TextFieldPatternTest, TextPattern031, TestSize.Level1)
  * @tc.desc: Test TextPattern GetLineBeginPosition
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern032, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->GetLineBeginPosition(10, true);
+HWTEST_F(TextFieldPatternTest, TextPattern032, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->GetLineBeginPosition(10, true);
 }
 
 /**
@@ -794,19 +839,20 @@ HWTEST_F(TextFieldPatternTest, TextPattern032, TestSize.Level1)
  * @tc.desc: Test TextPattern CursorMoveLeftOperation
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern033, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->focusIndex_ = FocuseIndex::CANCEL;
-    pattern->CursorMoveLeftOperation();
+HWTEST_F(TextFieldPatternTest, TextPattern033, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->focusIndex_ = FocuseIndex::CANCEL;
+  pattern->CursorMoveLeftOperation();
 }
 
 /**
@@ -814,19 +860,20 @@ HWTEST_F(TextFieldPatternTest, TextPattern033, TestSize.Level1)
  * @tc.desc: Test TextPattern CursorMoveLeftWord
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern034, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->selectController_->caretInfo_.index = -1;
-    pattern->CursorMoveLeftWord();
+HWTEST_F(TextFieldPatternTest, TextPattern034, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->selectController_->caretInfo_.index = -1;
+  pattern->CursorMoveLeftWord();
 }
 
 /**
@@ -834,21 +881,22 @@ HWTEST_F(TextFieldPatternTest, TextPattern034, TestSize.Level1)
  * @tc.desc: Test TextPattern CursorMoveLineBegin
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern035, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->focusIndex_ = FocuseIndex::TEXT;
-    pattern->selectController_->firstHandleInfo_.index = 1;
-    pattern->selectController_->secondHandleInfo_.index = 2;
-    pattern->CursorMoveRightOperation();
+HWTEST_F(TextFieldPatternTest, TextPattern035, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->focusIndex_ = FocuseIndex::TEXT;
+  pattern->selectController_->firstHandleInfo_.index = 1;
+  pattern->selectController_->secondHandleInfo_.index = 2;
+  pattern->CursorMoveRightOperation();
 }
 
 /**
@@ -856,26 +904,27 @@ HWTEST_F(TextFieldPatternTest, TextPattern035, TestSize.Level1)
  * @tc.desc: Test TextPattern CursorMoveLineBegin
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern036, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->focusIndex_ = FocuseIndex::TEXT;
-    pattern->contentController_->SetTextValue("");
-    pattern->selectController_->caretInfo_.index = 2;
-    pattern->CursorMoveRightWord();
-    pattern->contentController_->SetTextValue("123");
-    pattern->selectController_->caretInfo_.index = 0;
-    pattern->selectController_->firstHandleInfo_.index = 0;
-    pattern->selectController_->secondHandleInfo_.index = 3;
-    pattern->CursorMoveRightWord();
+HWTEST_F(TextFieldPatternTest, TextPattern036, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->focusIndex_ = FocuseIndex::TEXT;
+  pattern->contentController_->SetTextValue("");
+  pattern->selectController_->caretInfo_.index = 2;
+  pattern->CursorMoveRightWord();
+  pattern->contentController_->SetTextValue("123");
+  pattern->selectController_->caretInfo_.index = 0;
+  pattern->selectController_->firstHandleInfo_.index = 0;
+  pattern->selectController_->secondHandleInfo_.index = 3;
+  pattern->CursorMoveRightWord();
 }
 
 /**
@@ -883,22 +932,23 @@ HWTEST_F(TextFieldPatternTest, TextPattern036, TestSize.Level1)
  * @tc.desc: Test TextPattern CursorMoveLineEnd
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern037, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->contentController_->SetTextValue("123");
-    pattern->selectController_->caretInfo_.index = 0;
-    pattern->selectController_->firstHandleInfo_.index = 0;
-    pattern->selectController_->secondHandleInfo_.index = 3;
-    pattern->CursorMoveLineEnd();
+HWTEST_F(TextFieldPatternTest, TextPattern037, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->contentController_->SetTextValue("123");
+  pattern->selectController_->caretInfo_.index = 0;
+  pattern->selectController_->firstHandleInfo_.index = 0;
+  pattern->selectController_->secondHandleInfo_.index = 3;
+  pattern->CursorMoveLineEnd();
 }
 
 /**
@@ -906,19 +956,20 @@ HWTEST_F(TextFieldPatternTest, TextPattern037, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleCounterBorder
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern038, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->showCountBorderStyle_ = true;
-    pattern->HandleCounterBorder();
+HWTEST_F(TextFieldPatternTest, TextPattern038, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->showCountBorderStyle_ = true;
+  pattern->HandleCounterBorder();
 }
 
 /**
@@ -926,24 +977,25 @@ HWTEST_F(TextFieldPatternTest, TextPattern038, TestSize.Level1)
  * @tc.desc: Test TextPattern PerformAction
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern039, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->focusIndex_ = FocuseIndex::CANCEL;
-    pattern->PerformAction(TextInputAction::NEW_LINE, false);
-    pattern->focusIndex_ = FocuseIndex::UNIT;
-    pattern->PerformAction(TextInputAction::NEW_LINE, false);
-    pattern->textInputBlurOnSubmit_ = false;
-    pattern->focusIndex_ = FocuseIndex::TEXT;
-    pattern->PerformAction(TextInputAction::DONE, false);
+HWTEST_F(TextFieldPatternTest, TextPattern039, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->focusIndex_ = FocuseIndex::CANCEL;
+  pattern->PerformAction(TextInputAction::NEW_LINE, false);
+  pattern->focusIndex_ = FocuseIndex::UNIT;
+  pattern->PerformAction(TextInputAction::NEW_LINE, false);
+  pattern->textInputBlurOnSubmit_ = false;
+  pattern->focusIndex_ = FocuseIndex::TEXT;
+  pattern->PerformAction(TextInputAction::DONE, false);
 }
 
 /**
@@ -951,21 +1003,22 @@ HWTEST_F(TextFieldPatternTest, TextPattern039, TestSize.Level1)
  * @tc.desc: Test TextPattern OnHandleAreaChanged
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern040, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->parentGlobalOffset_ = pattern->GetPaintRectGlobalOffset();
-    pattern->OnHandleAreaChanged();
-    pattern->parentGlobalOffset_ = OffsetF(1.0f, 1.0f);
-    pattern->OnHandleAreaChanged();
+HWTEST_F(TextFieldPatternTest, TextPattern040, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->parentGlobalOffset_ = pattern->GetPaintRectGlobalOffset();
+  pattern->OnHandleAreaChanged();
+  pattern->parentGlobalOffset_ = OffsetF(1.0f, 1.0f);
+  pattern->OnHandleAreaChanged();
 }
 
 /**
@@ -973,19 +1026,20 @@ HWTEST_F(TextFieldPatternTest, TextPattern040, TestSize.Level1)
  * @tc.desc: Test TextPattern OnVisibleChange
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern041, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->GetFocusHub()->currentFocus_ = true;
-    pattern->OnVisibleChange(false);
+HWTEST_F(TextFieldPatternTest, TextPattern041, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->GetFocusHub()->currentFocus_ = true;
+  pattern->OnVisibleChange(false);
 }
 
 /**
@@ -993,20 +1047,21 @@ HWTEST_F(TextFieldPatternTest, TextPattern041, TestSize.Level1)
  * @tc.desc: Test TextPattern OnVisibleChange
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern042, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->hasPreviewText_ = true;
-    pattern->DeleteBackwardOperation(1);
-    pattern->DeleteForwardOperation(1);
+HWTEST_F(TextFieldPatternTest, TextPattern042, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->hasPreviewText_ = true;
+  pattern->DeleteBackwardOperation(1);
+  pattern->DeleteForwardOperation(1);
 }
 
 /**
@@ -1014,19 +1069,20 @@ HWTEST_F(TextFieldPatternTest, TextPattern042, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleSelectionLeft
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern043, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->selectController_->caretInfo_.index = 0;
-    pattern->HandleSelectionLeft();
+HWTEST_F(TextFieldPatternTest, TextPattern043, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->selectController_->caretInfo_.index = 0;
+  pattern->HandleSelectionLeft();
 }
 
 /**
@@ -1034,25 +1090,26 @@ HWTEST_F(TextFieldPatternTest, TextPattern043, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleSelectionLeftWord
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern044, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->selectController_->caretInfo_.index = 0;
-    pattern->HandleSelectionLeftWord();
-    pattern->selectController_->caretInfo_.index = -1;
-    pattern->HandleSelectionLeftWord();
-    pattern->selectController_->caretInfo_.index = 1;
-    pattern->selectController_->firstHandleInfo_.index = 1;
-    pattern->selectController_->secondHandleInfo_.index = 2;
-    pattern->HandleSelectionLeftWord();
+HWTEST_F(TextFieldPatternTest, TextPattern044, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->selectController_->caretInfo_.index = 0;
+  pattern->HandleSelectionLeftWord();
+  pattern->selectController_->caretInfo_.index = -1;
+  pattern->HandleSelectionLeftWord();
+  pattern->selectController_->caretInfo_.index = 1;
+  pattern->selectController_->firstHandleInfo_.index = 1;
+  pattern->selectController_->secondHandleInfo_.index = 2;
+  pattern->HandleSelectionLeftWord();
 }
 
 /**
@@ -1060,23 +1117,24 @@ HWTEST_F(TextFieldPatternTest, TextPattern044, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleSelectionLineBegin
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern045, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->selectController_->caretInfo_.index = 0;
-    pattern->HandleSelectionLineBegin();
-    pattern->selectController_->caretInfo_.index = 1;
-    pattern->selectController_->firstHandleInfo_.index = 1;
-    pattern->selectController_->secondHandleInfo_.index = 2;
-    pattern->HandleSelectionLineBegin();
+HWTEST_F(TextFieldPatternTest, TextPattern045, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->selectController_->caretInfo_.index = 0;
+  pattern->HandleSelectionLineBegin();
+  pattern->selectController_->caretInfo_.index = 1;
+  pattern->selectController_->firstHandleInfo_.index = 1;
+  pattern->selectController_->secondHandleInfo_.index = 2;
+  pattern->HandleSelectionLineBegin();
 }
 
 /**
@@ -1084,23 +1142,24 @@ HWTEST_F(TextFieldPatternTest, TextPattern045, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleSelectionHome
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern046, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->selectController_->caretInfo_.index = 0;
-    pattern->HandleSelectionHome();
-    pattern->selectController_->caretInfo_.index = 1;
-    pattern->selectController_->firstHandleInfo_.index = 1;
-    pattern->selectController_->secondHandleInfo_.index = 2;
-    pattern->HandleSelectionHome();
+HWTEST_F(TextFieldPatternTest, TextPattern046, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->selectController_->caretInfo_.index = 0;
+  pattern->HandleSelectionHome();
+  pattern->selectController_->caretInfo_.index = 1;
+  pattern->selectController_->firstHandleInfo_.index = 1;
+  pattern->selectController_->secondHandleInfo_.index = 2;
+  pattern->HandleSelectionHome();
 }
 
 /**
@@ -1108,20 +1167,21 @@ HWTEST_F(TextFieldPatternTest, TextPattern046, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleSelectionRight
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern047, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->selectController_->caretInfo_.index = 1;
-    pattern->contentController_->SetTextValue("");
-    pattern->HandleSelectionRight();
+HWTEST_F(TextFieldPatternTest, TextPattern047, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->selectController_->caretInfo_.index = 1;
+  pattern->contentController_->SetTextValue("");
+  pattern->HandleSelectionRight();
 }
 
 /**
@@ -1129,23 +1189,24 @@ HWTEST_F(TextFieldPatternTest, TextPattern047, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleSelectionRightWord
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern048, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->selectController_->caretInfo_.index = 1;
-    pattern->contentController_->SetTextValue("1");
-    pattern->HandleSelectionRightWord();
-    pattern->selectController_->caretInfo_.index = 4;
-    pattern->contentController_->SetTextValue("1");
-    pattern->HandleSelectionRightWord();
+HWTEST_F(TextFieldPatternTest, TextPattern048, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->selectController_->caretInfo_.index = 1;
+  pattern->contentController_->SetTextValue("1");
+  pattern->HandleSelectionRightWord();
+  pattern->selectController_->caretInfo_.index = 4;
+  pattern->contentController_->SetTextValue("1");
+  pattern->HandleSelectionRightWord();
 }
 
 /**
@@ -1153,23 +1214,24 @@ HWTEST_F(TextFieldPatternTest, TextPattern048, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleSelectionLineEnd
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern049, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->selectController_->caretInfo_.index = 1;
-    pattern->contentController_->SetTextValue("1");
-    pattern->HandleSelectionLineEnd();
-    pattern->selectController_->caretInfo_.index = 0;
-    pattern->contentController_->SetTextValue("1");
-    pattern->HandleSelectionLineEnd();
+HWTEST_F(TextFieldPatternTest, TextPattern049, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->selectController_->caretInfo_.index = 1;
+  pattern->contentController_->SetTextValue("1");
+  pattern->HandleSelectionLineEnd();
+  pattern->selectController_->caretInfo_.index = 0;
+  pattern->contentController_->SetTextValue("1");
+  pattern->HandleSelectionLineEnd();
 }
 
 /**
@@ -1177,25 +1239,26 @@ HWTEST_F(TextFieldPatternTest, TextPattern049, TestSize.Level1)
  * @tc.desc: Test TextPattern HandleSelectionEnd
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern050, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->selectController_->caretInfo_.index = 1;
-    pattern->contentController_->SetTextValue("1");
-    pattern->HandleSelectionEnd();
-    pattern->selectController_->caretInfo_.index = 4;
-    pattern->contentController_->SetTextValue("1");
-    pattern->selectController_->firstHandleInfo_.index = 1;
-    pattern->selectController_->secondHandleInfo_.index = 2;
-    pattern->HandleSelectionEnd();
+HWTEST_F(TextFieldPatternTest, TextPattern050, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->selectController_->caretInfo_.index = 1;
+  pattern->contentController_->SetTextValue("1");
+  pattern->HandleSelectionEnd();
+  pattern->selectController_->caretInfo_.index = 4;
+  pattern->contentController_->SetTextValue("1");
+  pattern->selectController_->firstHandleInfo_.index = 1;
+  pattern->selectController_->secondHandleInfo_.index = 2;
+  pattern->HandleSelectionEnd();
 }
 
 /**
@@ -1203,20 +1266,21 @@ HWTEST_F(TextFieldPatternTest, TextPattern050, TestSize.Level1)
  * @tc.desc: Test TextPattern SetCaretPosition
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern051, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->GetFocusHub()->currentFocus_ = true;
-    pattern->magnifierController_->isShowMagnifier_ = true;
-    pattern->SetCaretPosition(0);
+HWTEST_F(TextFieldPatternTest, TextPattern051, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->GetFocusHub()->currentFocus_ = true;
+  pattern->magnifierController_->isShowMagnifier_ = true;
+  pattern->SetCaretPosition(0);
 }
 
 /**
@@ -1224,20 +1288,21 @@ HWTEST_F(TextFieldPatternTest, TextPattern051, TestSize.Level1)
  * @tc.desc: Test TextPattern SetSelectionFlag
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern052, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->GetFocusHub()->currentFocus_ = true;
-    pattern->hasPreviewText_ = true;
-    pattern->SetSelectionFlag(1, 10, std::nullopt, true);
+HWTEST_F(TextFieldPatternTest, TextPattern052, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->GetFocusHub()->currentFocus_ = true;
+  pattern->hasPreviewText_ = true;
+  pattern->SetSelectionFlag(1, 10, std::nullopt, true);
 }
 
 /**
@@ -1245,18 +1310,19 @@ HWTEST_F(TextFieldPatternTest, TextPattern052, TestSize.Level1)
  * @tc.desc: Test TextPattern OnScrollCallback
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern053, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode and test pattern IsShowHandle
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->OnScrollCallback(1.0f, SCROLL_FROM_START);
+HWTEST_F(TextFieldPatternTest, TextPattern053, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode and test pattern IsShowHandle
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->OnScrollCallback(1.0f, SCROLL_FROM_START);
 }
 
 /**
@@ -1264,26 +1330,28 @@ HWTEST_F(TextFieldPatternTest, TextPattern053, TestSize.Level1)
  * @tc.desc: test testInput text ParseFillContentJsonValue
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern054, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextFieldPatternTest, TextPattern054, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    std::unordered_map<std::string, std::variant<std::string, bool, int32_t>> fillContentMap;
-    auto jsonObj = JsonUtil::ParseJsonString("fillContent");
-    pattern->ParseFillContentJsonValue(jsonObj, fillContentMap);
-    auto jsonObject = JsonUtil::Create(true);
-    pattern->ParseFillContentJsonValue(jsonObject, fillContentMap);
-    const char* a = "a";
-    jsonObject->Put(a, 1);
-    pattern->ParseFillContentJsonValue(jsonObject, fillContentMap);
+  std::unordered_map<std::string, std::variant<std::string, bool, int32_t>>
+      fillContentMap;
+  auto jsonObj = JsonUtil::ParseJsonString("fillContent");
+  pattern->ParseFillContentJsonValue(jsonObj, fillContentMap);
+  auto jsonObject = JsonUtil::Create(true);
+  pattern->ParseFillContentJsonValue(jsonObject, fillContentMap);
+  const char *a = "a";
+  jsonObject->Put(a, 1);
+  pattern->ParseFillContentJsonValue(jsonObject, fillContentMap);
 }
 
 /**
@@ -1291,19 +1359,20 @@ HWTEST_F(TextFieldPatternTest, TextPattern054, TestSize.Level0)
  * @tc.desc: test testInput text GetTextPaintOffset
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern055, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextFieldPatternTest, TextPattern055, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    pattern->GetTextPaintOffset();
+  pattern->GetTextPaintOffset();
 }
 
 /**
@@ -1311,27 +1380,28 @@ HWTEST_F(TextFieldPatternTest, TextPattern055, TestSize.Level0)
  * @tc.desc: test testInput text CreateHandles
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern056, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextFieldPatternTest, TextPattern056, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    pattern->dragStatus_ = DragStatus::DRAGGING;
-    pattern->CreateHandles();
-    pattern->dragStatus_ = DragStatus::NONE;
-    pattern->GetFocusHub()->currentFocus_ = false;
-    pattern->CreateHandles();
-    pattern->dragStatus_ = DragStatus::NONE;
-    pattern->GetFocusHub()->currentFocus_ = true;
-    pattern->selectOverlay_->lastSourceType_ = SourceType::TOUCH;
-    pattern->CreateHandles();
+  pattern->dragStatus_ = DragStatus::DRAGGING;
+  pattern->CreateHandles();
+  pattern->dragStatus_ = DragStatus::NONE;
+  pattern->GetFocusHub()->currentFocus_ = false;
+  pattern->CreateHandles();
+  pattern->dragStatus_ = DragStatus::NONE;
+  pattern->GetFocusHub()->currentFocus_ = true;
+  pattern->selectOverlay_->lastSourceType_ = SourceType::TOUCH;
+  pattern->CreateHandles();
 }
 
 /**
@@ -1339,20 +1409,23 @@ HWTEST_F(TextFieldPatternTest, TextPattern056, TestSize.Level0)
  * @tc.desc: test testInput text ProcessResponseArea
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern057, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    RefPtr<TextInputResponseArea> responseArea = AceType::MakeRefPtr<CleanNodeResponseArea>(pattern);
-    pattern->cleanNodeResponseArea_ = AceType::DynamicCast<CleanNodeResponseArea>(responseArea);
-    pattern->ProcessResponseArea();
+HWTEST_F(TextFieldPatternTest, TextPattern057, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  RefPtr<TextInputResponseArea> responseArea =
+      AceType::MakeRefPtr<CleanNodeResponseArea>(pattern);
+  pattern->cleanNodeResponseArea_ =
+      AceType::DynamicCast<CleanNodeResponseArea>(responseArea);
+  pattern->ProcessResponseArea();
 }
 
 /**
@@ -1360,21 +1433,22 @@ HWTEST_F(TextFieldPatternTest, TextPattern057, TestSize.Level0)
  * @tc.desc: test testInput text UpdateFocusForward
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern058, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->focusIndex_ = FocuseIndex::TEXT;
-    pattern->UpdateFocusForward();
-    pattern->focusIndex_ = FocuseIndex::CANCEL;
-    pattern->UpdateFocusForward();
+HWTEST_F(TextFieldPatternTest, TextPattern058, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->focusIndex_ = FocuseIndex::TEXT;
+  pattern->UpdateFocusForward();
+  pattern->focusIndex_ = FocuseIndex::CANCEL;
+  pattern->UpdateFocusForward();
 }
 
 /**
@@ -1382,19 +1456,20 @@ HWTEST_F(TextFieldPatternTest, TextPattern058, TestSize.Level0)
  * @tc.desc: test testInput text UpdateFocusBackward
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern059, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->focusIndex_ = FocuseIndex::CANCEL;
-    pattern->UpdateFocusBackward();
+HWTEST_F(TextFieldPatternTest, TextPattern059, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->focusIndex_ = FocuseIndex::CANCEL;
+  pattern->UpdateFocusBackward();
 }
 
 /**
@@ -1402,19 +1477,20 @@ HWTEST_F(TextFieldPatternTest, TextPattern059, TestSize.Level0)
  * @tc.desc: test testInput text HandleSpaceEvent
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern060, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->focusIndex_ = FocuseIndex::TEXT;
-    pattern->HandleSpaceEvent();
+HWTEST_F(TextFieldPatternTest, TextPattern060, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->focusIndex_ = FocuseIndex::TEXT;
+  pattern->HandleSpaceEvent();
 }
 
 /**
@@ -1422,20 +1498,21 @@ HWTEST_F(TextFieldPatternTest, TextPattern060, TestSize.Level0)
  * @tc.desc: test testInput text GetInnerFocusPaintRect
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern061, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    RoundRect paintRect;
-    pattern->focusIndex_ = FocuseIndex::CANCEL;
-    pattern->GetInnerFocusPaintRect(paintRect);
+HWTEST_F(TextFieldPatternTest, TextPattern061, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  RoundRect paintRect;
+  pattern->focusIndex_ = FocuseIndex::CANCEL;
+  pattern->GetInnerFocusPaintRect(paintRect);
 }
 
 /**
@@ -1443,18 +1520,19 @@ HWTEST_F(TextFieldPatternTest, TextPattern061, TestSize.Level0)
  * @tc.desc: test testInput text GetAvoidSoftKeyboardOffset
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern064, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->GetAvoidSoftKeyboardOffset();
+HWTEST_F(TextFieldPatternTest, TextPattern064, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->GetAvoidSoftKeyboardOffset();
 }
 
 /**
@@ -1462,20 +1540,21 @@ HWTEST_F(TextFieldPatternTest, TextPattern064, TestSize.Level0)
  * @tc.desc: test testInput text ConvertGlobalToLocalOffset
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern065, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    GestureEvent info;
-    pattern->selectOverlay_->hasTransform_ = false;
-    pattern->ConvertGlobalToLocalOffset(info.GetGlobalLocation());
+HWTEST_F(TextFieldPatternTest, TextPattern065, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  GestureEvent info;
+  pattern->selectOverlay_->hasTransform_ = false;
+  pattern->ConvertGlobalToLocalOffset(info.GetGlobalLocation());
 }
 
 /**
@@ -1483,21 +1562,22 @@ HWTEST_F(TextFieldPatternTest, TextPattern065, TestSize.Level0)
  * @tc.desc: test testInput text FinishTextPreviewOperation
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern066, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->hasPreviewText_ = true;
-    pattern->FinishTextPreviewOperation();
-    pattern->hasPreviewText_ = false;
-    pattern->FinishTextPreviewOperation();
+HWTEST_F(TextFieldPatternTest, TextPattern066, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->hasPreviewText_ = true;
+  pattern->FinishTextPreviewOperation();
+  pattern->hasPreviewText_ = false;
+  pattern->FinishTextPreviewOperation();
 }
 
 /**
@@ -1505,21 +1585,22 @@ HWTEST_F(TextFieldPatternTest, TextPattern066, TestSize.Level0)
  * @tc.desc: test testInput text SetPreviewTextOperation
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern067, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->selectController_->firstHandleInfo_.index = 1;
-    pattern->selectController_->secondHandleInfo_.index = 2;
-    const PreviewTextInfo info = { "ni", { -1, -1 } };
-    pattern->SetPreviewTextOperation(info);
+HWTEST_F(TextFieldPatternTest, TextPattern067, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->selectController_->firstHandleInfo_.index = 1;
+  pattern->selectController_->secondHandleInfo_.index = 2;
+  const PreviewTextInfo info = {"ni", {-1, -1}};
+  pattern->SetPreviewTextOperation(info);
 }
 
 /**
@@ -1527,23 +1608,24 @@ HWTEST_F(TextFieldPatternTest, TextPattern067, TestSize.Level0)
  * @tc.desc: test testInput text GetPreviewTextRects
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern068, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    GestureEvent info;
-    pattern->hasPreviewText_ = false;
-    pattern->GetPreviewTextRects();
-    pattern->hasPreviewText_ = true;
-    pattern->paragraph_ = MockParagraph::GetOrCreateMockParagraph();
-    pattern->GetPreviewTextRects();
+HWTEST_F(TextFieldPatternTest, TextPattern068, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  GestureEvent info;
+  pattern->hasPreviewText_ = false;
+  pattern->GetPreviewTextRects();
+  pattern->hasPreviewText_ = true;
+  pattern->paragraph_ = MockParagraph::GetOrCreateMockParagraph();
+  pattern->GetPreviewTextRects();
 }
 
 /**
@@ -1551,24 +1633,25 @@ HWTEST_F(TextFieldPatternTest, TextPattern068, TestSize.Level0)
  * @tc.desc: test testInput text CheckPreviewTextValidate
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern069, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    PreviewRange previewRange;
-    previewRange.start = -1;
-    previewRange.end = -1;
-    pattern->CheckPreviewTextValidate("", previewRange);
-    previewRange.start = -1;
-    previewRange.end = 0;
-    pattern->CheckPreviewTextValidate("", previewRange);
+HWTEST_F(TextFieldPatternTest, TextPattern069, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  PreviewRange previewRange;
+  previewRange.start = -1;
+  previewRange.end = -1;
+  pattern->CheckPreviewTextValidate("", previewRange);
+  previewRange.start = -1;
+  previewRange.end = 0;
+  pattern->CheckPreviewTextValidate("", previewRange);
 }
 
 /**
@@ -1576,19 +1659,20 @@ HWTEST_F(TextFieldPatternTest, TextPattern069, TestSize.Level0)
  * @tc.desc: test testInput text ReceivePreviewTextStyle
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern070, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->ReceivePreviewTextStyle("");
-    pattern->ReceivePreviewTextStyle("123");
+HWTEST_F(TextFieldPatternTest, TextPattern070, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->ReceivePreviewTextStyle("");
+  pattern->ReceivePreviewTextStyle("123");
 }
 
 /**
@@ -1596,22 +1680,23 @@ HWTEST_F(TextFieldPatternTest, TextPattern070, TestSize.Level0)
  * @tc.desc: test testInput text OnCaretMoveDone
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern071, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    TouchEventInfo Info("");
-    pattern->isMoveCaretAnywhere_ = true;
-    pattern->OnCaretMoveDone(Info);
-    pattern->isMoveCaretAnywhere_ = false;
-    pattern->OnCaretMoveDone(Info);
+HWTEST_F(TextFieldPatternTest, TextPattern071, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  TouchEventInfo Info("");
+  pattern->isMoveCaretAnywhere_ = true;
+  pattern->OnCaretMoveDone(Info);
+  pattern->isMoveCaretAnywhere_ = false;
+  pattern->OnCaretMoveDone(Info);
 }
 
 /**
@@ -1619,22 +1704,23 @@ HWTEST_F(TextFieldPatternTest, TextPattern071, TestSize.Level0)
  * @tc.desc: test testInput text ProcessOverlayAfterLayout
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern072, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->needToRefreshSelectOverlay_ = true;
-    pattern->ProcessOverlayAfterLayout(OffsetF());
-    auto func = [] {};
-    pattern->processOverlayDelayTask_ = func;
-    pattern->ProcessOverlayAfterLayout(OffsetF());
+HWTEST_F(TextFieldPatternTest, TextPattern072, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->needToRefreshSelectOverlay_ = true;
+  pattern->ProcessOverlayAfterLayout(OffsetF());
+  auto func = [] {};
+  pattern->processOverlayDelayTask_ = func;
+  pattern->ProcessOverlayAfterLayout(OffsetF());
 }
 
 /**
@@ -1642,22 +1728,23 @@ HWTEST_F(TextFieldPatternTest, TextPattern072, TestSize.Level0)
  * @tc.desc: test testInput text AdjustTextInReasonableArea
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern073, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->textRect_.height_ = 0;
-    pattern->contentRect_.height_ = 0;
-    pattern->textRect_.y_ = 1;
-    pattern->contentRect_.y_ = -1;
-    pattern->AdjustTextInReasonableArea();
+HWTEST_F(TextFieldPatternTest, TextPattern073, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->textRect_.height_ = 0;
+  pattern->contentRect_.height_ = 0;
+  pattern->textRect_.y_ = 1;
+  pattern->contentRect_.y_ = -1;
+  pattern->AdjustTextInReasonableArea();
 }
 
 /**
@@ -1665,23 +1752,24 @@ HWTEST_F(TextFieldPatternTest, TextPattern073, TestSize.Level0)
  * @tc.desc: test testInput text OnScrollEndCallback
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern074, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->selectOverlay_->isUsingMouse_ = true;
-    pattern->OnScrollEndCallback();
-    pattern->selectOverlay_->isUsingMouse_ = false;
-    pattern->ProcessOverlay();
-    pattern->OnScrollEndCallback();
-    pattern->isTextSelectionMenuShow_ = false;
+HWTEST_F(TextFieldPatternTest, TextPattern074, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->selectOverlay_->isUsingMouse_ = true;
+  pattern->OnScrollEndCallback();
+  pattern->selectOverlay_->isUsingMouse_ = false;
+  pattern->ProcessOverlay();
+  pattern->OnScrollEndCallback();
+  pattern->isTextSelectionMenuShow_ = false;
 }
 
 /**
@@ -1689,23 +1777,24 @@ HWTEST_F(TextFieldPatternTest, TextPattern074, TestSize.Level0)
  * @tc.desc: test testInput text OnTextAreaScroll
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern075, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->OnTextAreaScroll(1.0f);
-    pattern->textRect_.height_ = 1;
-    pattern->contentRect_.height_ = 0;
-    pattern->OnTextAreaScroll(1.0f);
-    pattern->textRect_.y_ = 1;
-    pattern->contentRect_.y_  = 10;
-    pattern->OnTextAreaScroll(1.0f);
+HWTEST_F(TextFieldPatternTest, TextPattern075, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->OnTextAreaScroll(1.0f);
+  pattern->textRect_.height_ = 1;
+  pattern->contentRect_.height_ = 0;
+  pattern->OnTextAreaScroll(1.0f);
+  pattern->textRect_.y_ = 1;
+  pattern->contentRect_.y_ = 10;
+  pattern->OnTextAreaScroll(1.0f);
 }
 
 /**
@@ -1713,24 +1802,25 @@ HWTEST_F(TextFieldPatternTest, TextPattern075, TestSize.Level0)
  * @tc.desc: test testInput text OnTextInputScroll
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern076, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    CreateTextField(DEFAULT_TEXT, DEFAULT_PLACE_HOLDER);
-    pattern = pattern_;
-    pattern->textRect_.width_ = 10;
-    pattern->contentRect_.width_ = 0;
-    pattern->textRect_.x_ = 10;
-    pattern->contentRect_.x_  = 1;
-    pattern->OnTextInputScroll(1.0f);
+HWTEST_F(TextFieldPatternTest, TextPattern076, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  CreateTextField(DEFAULT_TEXT, DEFAULT_PLACE_HOLDER);
+  pattern = pattern_;
+  pattern->textRect_.width_ = 10;
+  pattern->contentRect_.width_ = 0;
+  pattern->textRect_.x_ = 10;
+  pattern->contentRect_.x_ = 1;
+  pattern->OnTextInputScroll(1.0f);
 }
 
 /**
@@ -1738,20 +1828,21 @@ HWTEST_F(TextFieldPatternTest, TextPattern076, TestSize.Level0)
  * @tc.desc: test testInput text ConvertTouchOffsetToCaretPosition
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern077, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField();
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->paragraph_ = MockParagraph::GetOrCreateMockParagraph();
-    Offset offset(1.0, 1.0);
-    pattern->ConvertTouchOffsetToCaretPosition(offset);
+HWTEST_F(TextFieldPatternTest, TextPattern077, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField();
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->paragraph_ = MockParagraph::GetOrCreateMockParagraph();
+  Offset offset(1.0, 1.0);
+  pattern->ConvertTouchOffsetToCaretPosition(offset);
 }
 
 /**
@@ -1759,24 +1850,25 @@ HWTEST_F(TextFieldPatternTest, TextPattern077, TestSize.Level0)
  * @tc.desc: test testInput text HandleSelect
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern078, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    GetFocus();
+HWTEST_F(TextFieldPatternTest, TextPattern078, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  GetFocus();
 
-    /**
-     * @tc.steps: step2. call CreateNodePaintMethod
-     * tc.expected: step2. Check if the value is created.
-     */
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->HandleSelect(CaretMoveIntent::ParagraghEnd);
+  /**
+   * @tc.steps: step2. call CreateNodePaintMethod
+   * tc.expected: step2. Check if the value is created.
+   */
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->HandleSelect(CaretMoveIntent::ParagraghEnd);
 }
 
 /**
@@ -1784,36 +1876,38 @@ HWTEST_F(TextFieldPatternTest, TextPattern078, TestSize.Level0)
  * @tc.desc: test testInput text ProcNormalInlineStateInBlurEvent
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern079, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    GetFocus();
+HWTEST_F(TextFieldPatternTest, TextPattern079, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  GetFocus();
 
-    /**
-     * @tc.steps: step2. call CreateNodePaintMethod
-     * tc.expected: step2. Check if the value is created.
-     */
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    auto paintProperty = textFieldNode->GetPaintProperty<TextFieldPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
+  /**
+   * @tc.steps: step2. call CreateNodePaintMethod
+   * tc.expected: step2. Check if the value is created.
+   */
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  auto paintProperty =
+      textFieldNode->GetPaintProperty<TextFieldPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
 
-    paintProperty->UpdateInputStyle(InputStyle::INLINE);
-    textFieldNode->MarkModifyDone();
-    pattern->OnModifyDone();
-    pattern->ProcNormalInlineStateInBlurEvent();
+  paintProperty->UpdateInputStyle(InputStyle::INLINE);
+  textFieldNode->MarkModifyDone();
+  pattern->OnModifyDone();
+  pattern->ProcNormalInlineStateInBlurEvent();
 
-    paintProperty->UpdateInputStyle(InputStyle::INLINE);
-    textFieldNode->MarkModifyDone();
-    pattern->OnModifyDone();
-    pattern->isTextInput_ = true;
-    pattern->ProcNormalInlineStateInBlurEvent();
+  paintProperty->UpdateInputStyle(InputStyle::INLINE);
+  textFieldNode->MarkModifyDone();
+  pattern->OnModifyDone();
+  pattern->isTextInput_ = true;
+  pattern->ProcNormalInlineStateInBlurEvent();
 }
 
 /**
@@ -1821,35 +1915,36 @@ HWTEST_F(TextFieldPatternTest, TextPattern079, TestSize.Level0)
  * @tc.desc: test testInput text OnKeyEvent
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern080, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    GetFocus();
+HWTEST_F(TextFieldPatternTest, TextPattern080, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  GetFocus();
 
-    /**
-     * @tc.steps: step2. call CreateNodePaintMethod
-     * tc.expected: step2. Check if the value is created.
-     */
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    KeyEvent keyEvent(KeyCode::KEY_TAB, KeyAction::DOWN);
-    pattern->needToRequestKeyboardOnFocus_ = false;
-    pattern->OnKeyEvent(keyEvent);
-    pattern->isFocusedBeforeClick_ = true;
-    pattern->OnKeyEvent(keyEvent);
-    pattern->GetFocusHub()->currentFocus_ = false;
-    pattern->OnKeyEvent(keyEvent);
-    pattern->GetFocusHub()->currentFocus_ = true;
-    pattern->OnKeyEvent(keyEvent);
-    pattern->needToRequestKeyboardOnFocus_ = false;
-    pattern->needToRequestKeyboardInner_ = true;
-    pattern->OnKeyEvent(keyEvent);
+  /**
+   * @tc.steps: step2. call CreateNodePaintMethod
+   * tc.expected: step2. Check if the value is created.
+   */
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  KeyEvent keyEvent(KeyCode::KEY_TAB, KeyAction::DOWN);
+  pattern->needToRequestKeyboardOnFocus_ = false;
+  pattern->OnKeyEvent(keyEvent);
+  pattern->isFocusedBeforeClick_ = true;
+  pattern->OnKeyEvent(keyEvent);
+  pattern->GetFocusHub()->currentFocus_ = false;
+  pattern->OnKeyEvent(keyEvent);
+  pattern->GetFocusHub()->currentFocus_ = true;
+  pattern->OnKeyEvent(keyEvent);
+  pattern->needToRequestKeyboardOnFocus_ = false;
+  pattern->needToRequestKeyboardInner_ = true;
+  pattern->OnKeyEvent(keyEvent);
 }
 
 /**
@@ -1857,29 +1952,30 @@ HWTEST_F(TextFieldPatternTest, TextPattern080, TestSize.Level0)
  * @tc.desc: test testInput text HandleOnSelectAll
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern081, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    GetFocus();
+HWTEST_F(TextFieldPatternTest, TextPattern081, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  GetFocus();
 
-    /**
-     * @tc.steps: step2. call CreateNodePaintMethod
-     * tc.expected: step2. Check if the value is created.
-     */
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->selectController_->firstHandleInfo_.index = 0;
-    pattern->selectController_->secondHandleInfo_.index = 0;
-    pattern->inlineSelectAllFlag_ = true;
-    pattern->HandleOnSelectAll(true, false, false);
-    pattern->selectOverlay_->isUsingMouse_ = true;
-    pattern->HandleOnSelectAll(false, false, false);
+  /**
+   * @tc.steps: step2. call CreateNodePaintMethod
+   * tc.expected: step2. Check if the value is created.
+   */
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->selectController_->firstHandleInfo_.index = 0;
+  pattern->selectController_->secondHandleInfo_.index = 0;
+  pattern->inlineSelectAllFlag_ = true;
+  pattern->HandleOnSelectAll(true, false, false);
+  pattern->selectOverlay_->isUsingMouse_ = true;
+  pattern->HandleOnSelectAll(false, false, false);
 }
 
 /**
@@ -1887,42 +1983,43 @@ HWTEST_F(TextFieldPatternTest, TextPattern081, TestSize.Level0)
  * @tc.desc: test testInput text HandleTouchEvent
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern082, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    GetFocus();
+HWTEST_F(TextFieldPatternTest, TextPattern082, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  GetFocus();
 
-    /**
-     * @tc.steps: step2. call CreateNodePaintMethod
-     * tc.expected: step2. Check if the value is created.
-     */
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. call CreateNodePaintMethod
+   * tc.expected: step2. Check if the value is created.
+   */
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    TouchEventInfo touchEventInfo("onTouch");
-    TouchLocationInfo touchLocationInfo(0);
-    touchLocationInfo.touchType_ = TouchType::MOVE;
-    touchLocationInfo.localLocation_ = Offset(0.0f, 0.0f);
-    touchEventInfo.AddTouchLocationInfo(std::move(touchLocationInfo));
+  TouchEventInfo touchEventInfo("onTouch");
+  TouchLocationInfo touchLocationInfo(0);
+  touchLocationInfo.touchType_ = TouchType::MOVE;
+  touchLocationInfo.localLocation_ = Offset(0.0f, 0.0f);
+  touchEventInfo.AddTouchLocationInfo(std::move(touchLocationInfo));
 
-    pattern->isMoveCaretAnywhere_ = true;
-    pattern->HandleTouchEvent(touchEventInfo);
-    
-    pattern->isMoveCaretAnywhere_ = false;
-    pattern->ProcessOverlay();
-    pattern->moveCaretState_.isTouchCaret = true;
-    pattern->selectOverlay_->isUsingMouse_ = true;
-    pattern->HandleTouchEvent(touchEventInfo);
+  pattern->isMoveCaretAnywhere_ = true;
+  pattern->HandleTouchEvent(touchEventInfo);
 
-    pattern->ProcessOverlay();
-    pattern->moveCaretState_.isTouchCaret = false;
-    pattern->HandleTouchEvent(touchEventInfo);
+  pattern->isMoveCaretAnywhere_ = false;
+  pattern->ProcessOverlay();
+  pattern->moveCaretState_.isTouchCaret = true;
+  pattern->selectOverlay_->isUsingMouse_ = true;
+  pattern->HandleTouchEvent(touchEventInfo);
+
+  pattern->ProcessOverlay();
+  pattern->moveCaretState_.isTouchCaret = false;
+  pattern->HandleTouchEvent(touchEventInfo);
 }
 
 /**
@@ -1930,26 +2027,27 @@ HWTEST_F(TextFieldPatternTest, TextPattern082, TestSize.Level0)
  * @tc.desc: test testInput text HandleTouchEvent
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern083, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextFieldPatternTest, TextPattern083, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    Offset offset(1.0, 1.0);
-    pattern->enableTouchAndHoverEffect_ = false;
-    pattern->HandleTouchDown(offset);
-    pattern->enableTouchAndHoverEffect_ = true;
-    pattern->isMousePressed_ = true;
-    pattern->HandleTouchDown(offset);
-    pattern->isMousePressed_ = false;
-    pattern->moveCaretState_.isTouchCaret = false;
-    pattern->HandleTouchDown(offset);
+  Offset offset(1.0, 1.0);
+  pattern->enableTouchAndHoverEffect_ = false;
+  pattern->HandleTouchDown(offset);
+  pattern->enableTouchAndHoverEffect_ = true;
+  pattern->isMousePressed_ = true;
+  pattern->HandleTouchDown(offset);
+  pattern->isMousePressed_ = false;
+  pattern->moveCaretState_.isTouchCaret = false;
+  pattern->HandleTouchDown(offset);
 }
 
 /**
@@ -1957,23 +2055,24 @@ HWTEST_F(TextFieldPatternTest, TextPattern083, TestSize.Level0)
  * @tc.desc: test testInput text HandleTouchUp
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern084, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextFieldPatternTest, TextPattern084, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    Offset offset(1.0, 1.0);
-    pattern->magnifierController_->isShowMagnifier_ = true;
-    pattern->hasPreviewText_ = true;
-    pattern->HandleTouchUp();
-    pattern->hasPreviewText_ = false;
-    pattern->HandleTouchUp();
+  Offset offset(1.0, 1.0);
+  pattern->magnifierController_->isShowMagnifier_ = true;
+  pattern->hasPreviewText_ = true;
+  pattern->HandleTouchUp();
+  pattern->hasPreviewText_ = false;
+  pattern->HandleTouchUp();
 }
 
 /**
@@ -1981,28 +2080,29 @@ HWTEST_F(TextFieldPatternTest, TextPattern084, TestSize.Level0)
  * @tc.desc: test testInput text HandleTouchMove
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern085, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextFieldPatternTest, TextPattern085, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    TouchEventInfo touchEventInfo("onTouch");
-    TouchLocationInfo touchLocationInfo(0);
-    touchLocationInfo.touchType_ = TouchType::MOVE;
-    touchLocationInfo.localLocation_ = Offset(0.0f, 0.0f);
-    touchEventInfo.AddTouchLocationInfo(std::move(touchLocationInfo));
+  TouchEventInfo touchEventInfo("onTouch");
+  TouchLocationInfo touchLocationInfo(0);
+  touchLocationInfo.touchType_ = TouchType::MOVE;
+  touchLocationInfo.localLocation_ = Offset(0.0f, 0.0f);
+  touchEventInfo.AddTouchLocationInfo(std::move(touchLocationInfo));
 
-    pattern->moveCaretState_.isTouchCaret = true;
-    pattern->hasPreviewText_ = true;
-    pattern->HandleTouchMove(touchLocationInfo);
-    pattern->hasPreviewText_ = false;
-    pattern->HandleTouchMove(touchLocationInfo);
+  pattern->moveCaretState_.isTouchCaret = true;
+  pattern->hasPreviewText_ = true;
+  pattern->HandleTouchMove(touchLocationInfo);
+  pattern->hasPreviewText_ = false;
+  pattern->HandleTouchMove(touchLocationInfo);
 }
 
 /**
@@ -2010,25 +2110,26 @@ HWTEST_F(TextFieldPatternTest, TextPattern085, TestSize.Level0)
  * @tc.desc: test testInput text UpdateCaretByTouchMove
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern086, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextFieldPatternTest, TextPattern086, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    TouchEventInfo touchEventInfo("onTouch");
-    TouchLocationInfo touchLocationInfo(0);
-    touchLocationInfo.touchType_ = TouchType::MOVE;
-    touchLocationInfo.localLocation_ = Offset(0.0f, 0.0f);
-    touchEventInfo.AddTouchLocationInfo(std::move(touchLocationInfo));
+  TouchEventInfo touchEventInfo("onTouch");
+  TouchLocationInfo touchLocationInfo(0);
+  touchLocationInfo.touchType_ = TouchType::MOVE;
+  touchLocationInfo.localLocation_ = Offset(0.0f, 0.0f);
+  touchEventInfo.AddTouchLocationInfo(std::move(touchLocationInfo));
 
-    pattern->hasPreviewText_ = true;
-    pattern->UpdateCaretByTouchMove(touchLocationInfo);
+  pattern->hasPreviewText_ = true;
+  pattern->UpdateCaretByTouchMove(touchLocationInfo);
 }
 
 /**
@@ -2036,19 +2137,20 @@ HWTEST_F(TextFieldPatternTest, TextPattern086, TestSize.Level0)
  * @tc.desc: test testInput text ShowSelectAfterDragEvent
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern087, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextFieldPatternTest, TextPattern087, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    pattern->selectOverlay_->isUsingMouse_ = true;
-    pattern->ShowSelectAfterDragEvent();
+  pattern->selectOverlay_->isUsingMouse_ = true;
+  pattern->ShowSelectAfterDragEvent();
 }
 
 /**
@@ -2056,19 +2158,20 @@ HWTEST_F(TextFieldPatternTest, TextPattern087, TestSize.Level0)
  * @tc.desc: test testInput text HandleClickEvent
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern088, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    GestureEvent info;
-    pattern->GetFocusHub()->focusType_ = FocusType::DISABLE;
-    pattern->HandleClickEvent(info);
+HWTEST_F(TextFieldPatternTest, TextPattern088, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  GestureEvent info;
+  pattern->GetFocusHub()->focusType_ = FocusType::DISABLE;
+  pattern->HandleClickEvent(info);
 }
 
 /**
@@ -2076,21 +2179,22 @@ HWTEST_F(TextFieldPatternTest, TextPattern088, TestSize.Level0)
  * @tc.desc: test testInput text ProcessAutoFill
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern089, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField(DEFAULT_TEXT, DEFAULT_PLACE_HOLDER);
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    bool isPopup1 = true;
-    bool isPopup2 = false;
-    pattern->ProcessAutoFill(isPopup1, true, true);
-    pattern->ProcessAutoFill(isPopup2, false, false);
+HWTEST_F(TextFieldPatternTest, TextPattern089, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField(DEFAULT_TEXT, DEFAULT_PLACE_HOLDER);
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  bool isPopup1 = true;
+  bool isPopup2 = false;
+  pattern->ProcessAutoFill(isPopup1, true, true);
+  pattern->ProcessAutoFill(isPopup2, false, false);
 }
 
 /**
@@ -2098,19 +2202,20 @@ HWTEST_F(TextFieldPatternTest, TextPattern089, TestSize.Level0)
  * @tc.desc: test testInput text ScheduleCursorTwinkling
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern090, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    CreateTextField(DEFAULT_TEXT, DEFAULT_PLACE_HOLDER);
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->isTransparent_ = true;
-    pattern->ScheduleCursorTwinkling();
+HWTEST_F(TextFieldPatternTest, TextPattern090, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  CreateTextField(DEFAULT_TEXT, DEFAULT_PLACE_HOLDER);
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->isTransparent_ = true;
+  pattern->ScheduleCursorTwinkling();
 }
 
 /**
@@ -2118,32 +2223,33 @@ HWTEST_F(TextFieldPatternTest, TextPattern090, TestSize.Level0)
  * @tc.desc: test testInput text ScheduleCursorTwinkling
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern092, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    auto tmpHost = pattern->GetHost();
-    CHECK_NULL_VOID(tmpHost);
-    auto frameId = tmpHost->GetId();
-    auto pipeline = PipelineContext::GetCurrentContextSafely();
-    Offset offset1(1.0, -1.0);
-    pattern->frameRect_ = RectF(0, 0, 0, 0);
-    pattern->ChangeMouseState(offset1, pipeline, frameId, true);
-    Offset offset2(1.0, -1.0);
-    pattern->frameRect_ = RectF(0, 0, 10, 0);
-    pattern->ChangeMouseState(offset2, pipeline, frameId, true);
-    Offset offset3(1.0, 1.0);
-    pattern->frameRect_ = RectF(0, 0, 10, 0);
-    pattern->ChangeMouseState(offset3, pipeline, frameId, true);
-    Offset offset4(1.0, 1.0);
-    pattern->frameRect_ = RectF(0, 0, 10, 50);
-    pattern->ChangeMouseState(offset4, pipeline, frameId, true);
+HWTEST_F(TextFieldPatternTest, TextPattern092, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  auto tmpHost = pattern->GetHost();
+  CHECK_NULL_VOID(tmpHost);
+  auto frameId = tmpHost->GetId();
+  auto pipeline = PipelineContext::GetCurrentContextSafely();
+  Offset offset1(1.0, -1.0);
+  pattern->frameRect_ = RectF(0, 0, 0, 0);
+  pattern->ChangeMouseState(offset1, pipeline, frameId, true);
+  Offset offset2(1.0, -1.0);
+  pattern->frameRect_ = RectF(0, 0, 10, 0);
+  pattern->ChangeMouseState(offset2, pipeline, frameId, true);
+  Offset offset3(1.0, 1.0);
+  pattern->frameRect_ = RectF(0, 0, 10, 0);
+  pattern->ChangeMouseState(offset3, pipeline, frameId, true);
+  Offset offset4(1.0, 1.0);
+  pattern->frameRect_ = RectF(0, 0, 10, 50);
+  pattern->ChangeMouseState(offset4, pipeline, frameId, true);
 }
 
 /**
@@ -2151,17 +2257,18 @@ HWTEST_F(TextFieldPatternTest, TextPattern092, TestSize.Level0)
  * @tc.desc: test testInput text ScheduleCursorTwinkling
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldPatternTest, TextPattern093, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. create target node.
-     */
-    auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
-    ASSERT_NE(textFieldNode, nullptr);
-    RefPtr<TextFieldPattern> pattern = textFieldNode->GetPattern<TextFieldPattern>();
-    ASSERT_NE(pattern, nullptr);
-    pattern->GetFocusHub()->currentFocus_ = false;
-    pattern->TwinklingByFocus();
+HWTEST_F(TextFieldPatternTest, TextPattern093, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. create target node.
+   */
+  auto textFieldNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXTINPUT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+  ASSERT_NE(textFieldNode, nullptr);
+  RefPtr<TextFieldPattern> pattern =
+      textFieldNode->GetPattern<TextFieldPattern>();
+  ASSERT_NE(pattern, nullptr);
+  pattern->GetFocusHub()->currentFocus_ = false;
+  pattern->TwinklingByFocus();
 }
 } // namespace OHOS::Ace::NG

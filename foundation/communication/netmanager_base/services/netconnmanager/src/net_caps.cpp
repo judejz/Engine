@@ -17,56 +17,48 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-NetCaps::NetCaps(const std::set<NetCap> &caps)
-{
-    for (auto cap : caps) {
-        InsertNetCap(cap);
+NetCaps::NetCaps(const std::set<NetCap> &caps) {
+  for (auto cap : caps) {
+    InsertNetCap(cap);
+  }
+}
+
+bool NetCaps::operator==(const NetCaps &netCaps) const {
+  return (caps_ == netCaps.caps_);
+}
+
+bool NetCaps::IsValidNetCap(NetCap cap) {
+  return (cap >= NET_CAPABILITY_MMS) && (cap < NET_CAPABILITY_END);
+}
+
+void NetCaps::InsertNetCap(NetCap cap) {
+  if (IsValidNetCap(cap)) {
+    caps_ |= (1 << cap);
+  }
+}
+
+void NetCaps::RemoveNetCap(NetCap cap) {
+  if (IsValidNetCap(cap)) {
+    caps_ &= ~(1 << cap);
+  }
+}
+
+bool NetCaps::HasNetCap(NetCap cap) const { return (caps_ >> cap) & 1; }
+
+bool NetCaps::HasNetCaps(const std::set<NetCap> &caps) const {
+  return std::all_of(caps.cbegin(), caps.cend(),
+                     [this](const NetCap &cap) { return HasNetCap(cap); });
+}
+
+std::set<NetCap> NetCaps::ToSet() const {
+  std::set<NetCap> ret;
+  for (auto cap = static_cast<NetCap>(0); cap < NET_CAPABILITY_END;
+       cap = static_cast<NetCap>(cap + 1)) {
+    if (HasNetCap(cap)) {
+      ret.insert(cap);
     }
-}
-
-bool NetCaps::operator==(const NetCaps &netCaps) const
-{
-    return (caps_ == netCaps.caps_);
-}
-
-bool NetCaps::IsValidNetCap(NetCap cap)
-{
-    return (cap >= NET_CAPABILITY_MMS) && (cap < NET_CAPABILITY_END);
-}
-
-void NetCaps::InsertNetCap(NetCap cap)
-{
-    if (IsValidNetCap(cap)) {
-        caps_ |= (1 << cap);
-    }
-}
-
-void NetCaps::RemoveNetCap(NetCap cap)
-{
-    if (IsValidNetCap(cap)) {
-        caps_ &= ~(1 << cap);
-    }
-}
-
-bool NetCaps::HasNetCap(NetCap cap) const
-{
-    return (caps_ >> cap) & 1;
-}
-
-bool NetCaps::HasNetCaps(const std::set<NetCap> &caps) const
-{
-    return std::all_of(caps.cbegin(), caps.cend(), [this] (const NetCap &cap) { return HasNetCap(cap); });
-}
-
-std::set<NetCap> NetCaps::ToSet() const
-{
-    std::set<NetCap> ret;
-    for (auto cap = static_cast<NetCap>(0); cap < NET_CAPABILITY_END; cap = static_cast<NetCap>(cap + 1)) {
-        if (HasNetCap(cap)) {
-            ret.insert(cap);
-        }
-    }
-    return ret;
+  }
+  return ret;
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

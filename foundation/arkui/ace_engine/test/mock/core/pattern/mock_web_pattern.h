@@ -18,7 +18,7 @@
 
 namespace OHOS::Ace::NG {
 class WebPattern {
-void Backward();
+  void Backward();
 };
 } // namespace OHOS::Ace::NG
 #endif

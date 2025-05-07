@@ -28,13 +28,13 @@ namespace OHOS::Rosen {
 
 class RSEffectRenderNodeTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    static inline NodeId id;
-    static inline std::weak_ptr<RSContext> context = {};
-    static inline Drawing::Canvas canvas;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+  static inline NodeId id;
+  static inline std::weak_ptr<RSContext> context = {};
+  static inline Drawing::Canvas canvas;
 };
 
 void RSEffectRenderNodeTest::SetUpTestCase() {}
@@ -48,17 +48,17 @@ void RSEffectRenderNodeTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSEffectRenderNodeTest, Prepare, TestSize.Level1)
-{
-    std::shared_ptr<RSNodeVisitor> visitor = nullptr;
-    NodeId nodeId = 0;
-    std::weak_ptr<RSContext> context;
-    RSEffectRenderNode rsEffectRenderNode(nodeId, context);
-    rsEffectRenderNode.Prepare(visitor);
+HWTEST_F(RSEffectRenderNodeTest, Prepare, TestSize.Level1) {
+  std::shared_ptr<RSNodeVisitor> visitor = nullptr;
+  NodeId nodeId = 0;
+  std::weak_ptr<RSContext> context;
+  RSEffectRenderNode rsEffectRenderNode(nodeId, context);
+  rsEffectRenderNode.Prepare(visitor);
 
-    std::shared_ptr<RSNodeVisitor> visitorTwo = std::make_shared<RSRenderThreadVisitor>();
-    rsEffectRenderNode.Prepare(visitorTwo);
-    ASSERT_TRUE(true);
+  std::shared_ptr<RSNodeVisitor> visitorTwo =
+      std::make_shared<RSRenderThreadVisitor>();
+  rsEffectRenderNode.Prepare(visitorTwo);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -67,18 +67,18 @@ HWTEST_F(RSEffectRenderNodeTest, Prepare, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9VAI2
  */
-HWTEST_F(RSEffectRenderNodeTest, Process, TestSize.Level1)
-{
-    std::shared_ptr<RSNodeVisitor> visitor = nullptr;
-    NodeId nodeId = 0;
-    std::weak_ptr<RSContext> context;
-    RSEffectRenderNode rsEffectRenderNode(nodeId, context);
-    rsEffectRenderNode.Process(visitor);
-    rsEffectRenderNode.Prepare(visitor);
-    std::shared_ptr<RSNodeVisitor> visitorTwo = std::make_shared<RSRenderThreadVisitor>();
-    rsEffectRenderNode.Prepare(visitorTwo);
-    rsEffectRenderNode.Process(visitorTwo);
-    ASSERT_TRUE(true);
+HWTEST_F(RSEffectRenderNodeTest, Process, TestSize.Level1) {
+  std::shared_ptr<RSNodeVisitor> visitor = nullptr;
+  NodeId nodeId = 0;
+  std::weak_ptr<RSContext> context;
+  RSEffectRenderNode rsEffectRenderNode(nodeId, context);
+  rsEffectRenderNode.Process(visitor);
+  rsEffectRenderNode.Prepare(visitor);
+  std::shared_ptr<RSNodeVisitor> visitorTwo =
+      std::make_shared<RSRenderThreadVisitor>();
+  rsEffectRenderNode.Prepare(visitorTwo);
+  rsEffectRenderNode.Process(visitorTwo);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -87,16 +87,15 @@ HWTEST_F(RSEffectRenderNodeTest, Process, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9VAI2
  */
-HWTEST_F(RSEffectRenderNodeTest, GetFilterRect, TestSize.Level1)
-{
-    NodeId nodeId = 0;
-    std::weak_ptr<RSContext> context;
-    RSEffectRenderNode rsEffectRenderNode(nodeId, context);
-    Drawing::RectI path;
-    rsEffectRenderNode.SetEffectRegion(path);
-    rsEffectRenderNode.GetFilterRect();
-    rsEffectRenderNode.childHasVisibleEffect_ = true;
-    rsEffectRenderNode.GetFilterRect();
+HWTEST_F(RSEffectRenderNodeTest, GetFilterRect, TestSize.Level1) {
+  NodeId nodeId = 0;
+  std::weak_ptr<RSContext> context;
+  RSEffectRenderNode rsEffectRenderNode(nodeId, context);
+  Drawing::RectI path;
+  rsEffectRenderNode.SetEffectRegion(path);
+  rsEffectRenderNode.GetFilterRect();
+  rsEffectRenderNode.childHasVisibleEffect_ = true;
+  rsEffectRenderNode.GetFilterRect();
 }
 
 /**
@@ -105,26 +104,28 @@ HWTEST_F(RSEffectRenderNodeTest, GetFilterRect, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9VAI2
  */
-HWTEST_F(RSEffectRenderNodeTest, ProcessRenderBeforeChildren, TestSize.Level1)
-{
-    NodeId nodeId = 0;
-    std::weak_ptr<RSContext> context;
-    RSEffectRenderNode rsEffectRenderNode(nodeId, context);
-    Drawing::Canvas canvas(1, 1);
-    RSPaintFilterCanvas paintFilterCanvas(&canvas);
-    rsEffectRenderNode.ProcessRenderBeforeChildren(paintFilterCanvas);
-    rsEffectRenderNode.renderContent_->renderProperties_.SetHaveEffectRegion(true);
-    rsEffectRenderNode.ProcessRenderBeforeChildren(paintFilterCanvas);
-    auto backgroundFilter = RSFilter::CreateBlurFilter(1.f, 1.f);
-    rsEffectRenderNode.renderContent_->renderProperties_.SetBackgroundFilter(backgroundFilter);
-    paintFilterCanvas.SetCacheType(RSPaintFilterCanvas::CacheType::OFFSCREEN);
-    rsEffectRenderNode.ProcessRenderBeforeChildren(paintFilterCanvas);
-    paintFilterCanvas.SetCacheType(RSPaintFilterCanvas::CacheType::UNDEFINED);
-    rsEffectRenderNode.ProcessRenderBeforeChildren(paintFilterCanvas);
-    auto image = std::make_shared<RSImage>();
-    rsEffectRenderNode.renderContent_->renderProperties_.SetBgImage(image);
-    rsEffectRenderNode.ProcessRenderBeforeChildren(paintFilterCanvas);
-    EXPECT_NE(rsEffectRenderNode.renderContent_->renderProperties_.GetBgImage(), nullptr);
+HWTEST_F(RSEffectRenderNodeTest, ProcessRenderBeforeChildren, TestSize.Level1) {
+  NodeId nodeId = 0;
+  std::weak_ptr<RSContext> context;
+  RSEffectRenderNode rsEffectRenderNode(nodeId, context);
+  Drawing::Canvas canvas(1, 1);
+  RSPaintFilterCanvas paintFilterCanvas(&canvas);
+  rsEffectRenderNode.ProcessRenderBeforeChildren(paintFilterCanvas);
+  rsEffectRenderNode.renderContent_->renderProperties_.SetHaveEffectRegion(
+      true);
+  rsEffectRenderNode.ProcessRenderBeforeChildren(paintFilterCanvas);
+  auto backgroundFilter = RSFilter::CreateBlurFilter(1.f, 1.f);
+  rsEffectRenderNode.renderContent_->renderProperties_.SetBackgroundFilter(
+      backgroundFilter);
+  paintFilterCanvas.SetCacheType(RSPaintFilterCanvas::CacheType::OFFSCREEN);
+  rsEffectRenderNode.ProcessRenderBeforeChildren(paintFilterCanvas);
+  paintFilterCanvas.SetCacheType(RSPaintFilterCanvas::CacheType::UNDEFINED);
+  rsEffectRenderNode.ProcessRenderBeforeChildren(paintFilterCanvas);
+  auto image = std::make_shared<RSImage>();
+  rsEffectRenderNode.renderContent_->renderProperties_.SetBgImage(image);
+  rsEffectRenderNode.ProcessRenderBeforeChildren(paintFilterCanvas);
+  EXPECT_NE(rsEffectRenderNode.renderContent_->renderProperties_.GetBgImage(),
+            nullptr);
 }
 
 /**
@@ -133,19 +134,20 @@ HWTEST_F(RSEffectRenderNodeTest, ProcessRenderBeforeChildren, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9VAI2
  */
-HWTEST_F(RSEffectRenderNodeTest, SetEffectRegion, TestSize.Level1)
-{
-    NodeId nodeId = 0;
-    std::weak_ptr<RSContext> context;
-    RSEffectRenderNode rsEffectRenderNode(nodeId, context);
-    Drawing::RectI path(1, 1, 1, 1);
-    rsEffectRenderNode.SetEffectRegion(path);
-    rsEffectRenderNode.SetEffectRegion(std::nullopt);
-    Drawing::RectI rectI(0, 0, 1, 1);
-    rsEffectRenderNode.SetEffectRegion(rectI);
-    rsEffectRenderNode.renderContent_->renderProperties_.boundsGeo_->absRect_.data_[0] = 1.f;
-    rsEffectRenderNode.renderContent_->renderProperties_.boundsGeo_->absRect_.data_[1] = 1.f;
-    rsEffectRenderNode.SetEffectRegion(rectI);
+HWTEST_F(RSEffectRenderNodeTest, SetEffectRegion, TestSize.Level1) {
+  NodeId nodeId = 0;
+  std::weak_ptr<RSContext> context;
+  RSEffectRenderNode rsEffectRenderNode(nodeId, context);
+  Drawing::RectI path(1, 1, 1, 1);
+  rsEffectRenderNode.SetEffectRegion(path);
+  rsEffectRenderNode.SetEffectRegion(std::nullopt);
+  Drawing::RectI rectI(0, 0, 1, 1);
+  rsEffectRenderNode.SetEffectRegion(rectI);
+  rsEffectRenderNode.renderContent_->renderProperties_.boundsGeo_->absRect_
+      .data_[0] = 1.f;
+  rsEffectRenderNode.renderContent_->renderProperties_.boundsGeo_->absRect_
+      .data_[1] = 1.f;
+  rsEffectRenderNode.SetEffectRegion(rectI);
 }
 
 /**
@@ -154,17 +156,18 @@ HWTEST_F(RSEffectRenderNodeTest, SetEffectRegion, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9VAI2
  */
-HWTEST_F(RSEffectRenderNodeTest, CheckBlurFilterCacheNeedForceClearOrSaveTest, TestSize.Level1)
-{
-    NodeId nodeId = 0;
-    RSEffectRenderNode rsEffectRenderNode(nodeId);
-    rsEffectRenderNode.CheckBlurFilterCacheNeedForceClearOrSave(false, false);
-    rsEffectRenderNode.CheckBlurFilterCacheNeedForceClearOrSave(false, true);
-    auto backgroundFilter = RSFilter::CreateBlurFilter(1.f, 1.f);
-    rsEffectRenderNode.renderContent_->renderProperties_.SetBackgroundFilter(backgroundFilter);
-    rsEffectRenderNode.CheckBlurFilterCacheNeedForceClearOrSave(false, false);
-    rsEffectRenderNode.CheckBlurFilterCacheNeedForceClearOrSave(false, true);
-    EXPECT_EQ(rsEffectRenderNode.GetFilterDrawable(false), nullptr);
+HWTEST_F(RSEffectRenderNodeTest, CheckBlurFilterCacheNeedForceClearOrSaveTest,
+         TestSize.Level1) {
+  NodeId nodeId = 0;
+  RSEffectRenderNode rsEffectRenderNode(nodeId);
+  rsEffectRenderNode.CheckBlurFilterCacheNeedForceClearOrSave(false, false);
+  rsEffectRenderNode.CheckBlurFilterCacheNeedForceClearOrSave(false, true);
+  auto backgroundFilter = RSFilter::CreateBlurFilter(1.f, 1.f);
+  rsEffectRenderNode.renderContent_->renderProperties_.SetBackgroundFilter(
+      backgroundFilter);
+  rsEffectRenderNode.CheckBlurFilterCacheNeedForceClearOrSave(false, false);
+  rsEffectRenderNode.CheckBlurFilterCacheNeedForceClearOrSave(false, true);
+  EXPECT_EQ(rsEffectRenderNode.GetFilterDrawable(false), nullptr);
 }
 
 /**
@@ -173,12 +176,12 @@ HWTEST_F(RSEffectRenderNodeTest, CheckBlurFilterCacheNeedForceClearOrSaveTest, T
  * @tc.type:FUNC
  * @tc.require: issueI9VAI2
  */
-HWTEST_F(RSEffectRenderNodeTest, UpdateFilterCacheWithSelfDirtyTest, TestSize.Level1)
-{
-    NodeId nodeId = 0;
-    RSEffectRenderNode rsEffectRenderNode(nodeId);
-    rsEffectRenderNode.UpdateFilterCacheWithSelfDirty();
-    EXPECT_EQ(rsEffectRenderNode.GetFilterDrawable(false), nullptr);
+HWTEST_F(RSEffectRenderNodeTest, UpdateFilterCacheWithSelfDirtyTest,
+         TestSize.Level1) {
+  NodeId nodeId = 0;
+  RSEffectRenderNode rsEffectRenderNode(nodeId);
+  rsEffectRenderNode.UpdateFilterCacheWithSelfDirty();
+  EXPECT_EQ(rsEffectRenderNode.GetFilterDrawable(false), nullptr);
 }
 
 /**
@@ -187,19 +190,18 @@ HWTEST_F(RSEffectRenderNodeTest, UpdateFilterCacheWithSelfDirtyTest, TestSize.Le
  * @tc.type:FUNC
  * @tc.require: issueI9VAI2
  */
-HWTEST_F(RSEffectRenderNodeTest, MarkFilterCacheFlagsTest, TestSize.Level1)
-{
-    NodeId nodeId = 0;
-    RSEffectRenderNode rsEffectRenderNode(nodeId);
-    auto filterDrawable = std::make_shared<DrawableV2::RSFilterDrawable>();
-    RSDirtyRegionManager dirtyManager;
-    rsEffectRenderNode.MarkFilterCacheFlags(filterDrawable, dirtyManager, false);
-    rsEffectRenderNode.isRotationChanged_ = true;
-    rsEffectRenderNode.MarkFilterCacheFlags(filterDrawable, dirtyManager, false);
-    filterDrawable->forceUseCache_ = true;
-    filterDrawable->forceClearCache_ = true;
-    rsEffectRenderNode.MarkFilterCacheFlags(filterDrawable, dirtyManager, false);
-    EXPECT_TRUE(rsEffectRenderNode.isRotationChanged_);
+HWTEST_F(RSEffectRenderNodeTest, MarkFilterCacheFlagsTest, TestSize.Level1) {
+  NodeId nodeId = 0;
+  RSEffectRenderNode rsEffectRenderNode(nodeId);
+  auto filterDrawable = std::make_shared<DrawableV2::RSFilterDrawable>();
+  RSDirtyRegionManager dirtyManager;
+  rsEffectRenderNode.MarkFilterCacheFlags(filterDrawable, dirtyManager, false);
+  rsEffectRenderNode.isRotationChanged_ = true;
+  rsEffectRenderNode.MarkFilterCacheFlags(filterDrawable, dirtyManager, false);
+  filterDrawable->forceUseCache_ = true;
+  filterDrawable->forceClearCache_ = true;
+  rsEffectRenderNode.MarkFilterCacheFlags(filterDrawable, dirtyManager, false);
+  EXPECT_TRUE(rsEffectRenderNode.isRotationChanged_);
 }
 
 /**
@@ -208,17 +210,19 @@ HWTEST_F(RSEffectRenderNodeTest, MarkFilterCacheFlagsTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9VAI2
  */
-HWTEST_F(RSEffectRenderNodeTest, MarkFilterHasEffectChildrenTest, TestSize.Level1)
-{
-    NodeId nodeId = 0;
-    RSEffectRenderNode rsEffectRenderNode(nodeId);
-    rsEffectRenderNode.MarkFilterHasEffectChildren();
-    auto backgroundFilter = RSFilter::CreateBlurFilter(1.f, 1.f);
-    rsEffectRenderNode.renderContent_->renderProperties_.SetBackgroundFilter(backgroundFilter);
-    rsEffectRenderNode.MarkFilterHasEffectChildren();
-    rsEffectRenderNode.stagingRenderParams_ = std::make_unique<RSEffectRenderParams>(rsEffectRenderNode.GetId());
-    rsEffectRenderNode.MarkFilterHasEffectChildren();
-    EXPECT_NE(rsEffectRenderNode.stagingRenderParams_, nullptr);
+HWTEST_F(RSEffectRenderNodeTest, MarkFilterHasEffectChildrenTest,
+         TestSize.Level1) {
+  NodeId nodeId = 0;
+  RSEffectRenderNode rsEffectRenderNode(nodeId);
+  rsEffectRenderNode.MarkFilterHasEffectChildren();
+  auto backgroundFilter = RSFilter::CreateBlurFilter(1.f, 1.f);
+  rsEffectRenderNode.renderContent_->renderProperties_.SetBackgroundFilter(
+      backgroundFilter);
+  rsEffectRenderNode.MarkFilterHasEffectChildren();
+  rsEffectRenderNode.stagingRenderParams_ =
+      std::make_unique<RSEffectRenderParams>(rsEffectRenderNode.GetId());
+  rsEffectRenderNode.MarkFilterHasEffectChildren();
+  EXPECT_NE(rsEffectRenderNode.stagingRenderParams_, nullptr);
 }
 
 /**
@@ -227,14 +231,15 @@ HWTEST_F(RSEffectRenderNodeTest, MarkFilterHasEffectChildrenTest, TestSize.Level
  * @tc.type:FUNC
  * @tc.require: issueI9VAI2
  */
-HWTEST_F(RSEffectRenderNodeTest, OnFilterCacheStateChangedTest, TestSize.Level1)
-{
-    NodeId nodeId = 0;
-    RSEffectRenderNode rsEffectRenderNode(nodeId);
-    rsEffectRenderNode.OnFilterCacheStateChanged();
-    rsEffectRenderNode.stagingRenderParams_ = std::make_unique<RSEffectRenderParams>(rsEffectRenderNode.GetId());
-    rsEffectRenderNode.OnFilterCacheStateChanged();
-    EXPECT_NE(rsEffectRenderNode.stagingRenderParams_, nullptr);
+HWTEST_F(RSEffectRenderNodeTest, OnFilterCacheStateChangedTest,
+         TestSize.Level1) {
+  NodeId nodeId = 0;
+  RSEffectRenderNode rsEffectRenderNode(nodeId);
+  rsEffectRenderNode.OnFilterCacheStateChanged();
+  rsEffectRenderNode.stagingRenderParams_ =
+      std::make_unique<RSEffectRenderParams>(rsEffectRenderNode.GetId());
+  rsEffectRenderNode.OnFilterCacheStateChanged();
+  EXPECT_NE(rsEffectRenderNode.stagingRenderParams_, nullptr);
 }
 
 /**
@@ -243,12 +248,12 @@ HWTEST_F(RSEffectRenderNodeTest, OnFilterCacheStateChangedTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9VAI2
  */
-HWTEST_F(RSEffectRenderNodeTest, MarkClearFilterCacheIfEffectChildrenChangedTest, TestSize.Level1)
-{
-    NodeId nodeId = 0;
-    RSEffectRenderNode rsEffectRenderNode(nodeId);
-    rsEffectRenderNode.MarkClearFilterCacheIfEffectChildrenChanged();
-    EXPECT_EQ(rsEffectRenderNode.GetFilterDrawable(false), nullptr);
+HWTEST_F(RSEffectRenderNodeTest,
+         MarkClearFilterCacheIfEffectChildrenChangedTest, TestSize.Level1) {
+  NodeId nodeId = 0;
+  RSEffectRenderNode rsEffectRenderNode(nodeId);
+  rsEffectRenderNode.MarkClearFilterCacheIfEffectChildrenChanged();
+  EXPECT_EQ(rsEffectRenderNode.GetFilterDrawable(false), nullptr);
 }
 
 /**
@@ -257,19 +262,21 @@ HWTEST_F(RSEffectRenderNodeTest, MarkClearFilterCacheIfEffectChildrenChangedTest
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSEffectRenderNodeTest, UpdateFilterCacheWithBelowDirty, TestSize.Level1)
-{
-    NodeId nodeId = 0;
-    std::weak_ptr<RSContext> context;
-    RSEffectRenderNode rsEffectRenderNode(nodeId, context);
-    RSDirtyRegionManager dirtyManager;
-    bool isForeground = true;
-    rsEffectRenderNode.UpdateFilterCacheWithBelowDirty(dirtyManager, isForeground);
+HWTEST_F(RSEffectRenderNodeTest, UpdateFilterCacheWithBelowDirty,
+         TestSize.Level1) {
+  NodeId nodeId = 0;
+  std::weak_ptr<RSContext> context;
+  RSEffectRenderNode rsEffectRenderNode(nodeId, context);
+  RSDirtyRegionManager dirtyManager;
+  bool isForeground = true;
+  rsEffectRenderNode.UpdateFilterCacheWithBelowDirty(dirtyManager,
+                                                     isForeground);
 
-    rsEffectRenderNode.isRotationChanged_ = true;
-    rsEffectRenderNode.preRotationStatus_ = true;
-    rsEffectRenderNode.UpdateFilterCacheWithBelowDirty(dirtyManager, isForeground);
-    ASSERT_TRUE(true);
+  rsEffectRenderNode.isRotationChanged_ = true;
+  rsEffectRenderNode.preRotationStatus_ = true;
+  rsEffectRenderNode.UpdateFilterCacheWithBelowDirty(dirtyManager,
+                                                     isForeground);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -278,14 +285,13 @@ HWTEST_F(RSEffectRenderNodeTest, UpdateFilterCacheWithBelowDirty, TestSize.Level
  * @tc.type:FUNC
  * @tc.require: issueI9VAI2
  */
-HWTEST_F(RSEffectRenderNodeTest, QuickPrepareTest, TestSize.Level1)
-{
-    NodeId id = 1;
-    RSEffectRenderNode rsEffectRenderNode(id);
-    std::shared_ptr<RSNodeVisitor> visitor = nullptr;
-    rsEffectRenderNode.QuickPrepare(visitor);
-    visitor = std::make_shared<RSRenderThreadVisitor>();
-    rsEffectRenderNode.QuickPrepare(visitor);
-    EXPECT_FALSE(rsEffectRenderNode.preStaticStatus_);
+HWTEST_F(RSEffectRenderNodeTest, QuickPrepareTest, TestSize.Level1) {
+  NodeId id = 1;
+  RSEffectRenderNode rsEffectRenderNode(id);
+  std::shared_ptr<RSNodeVisitor> visitor = nullptr;
+  rsEffectRenderNode.QuickPrepare(visitor);
+  visitor = std::make_shared<RSRenderThreadVisitor>();
+  rsEffectRenderNode.QuickPrepare(visitor);
+  EXPECT_FALSE(rsEffectRenderNode.preStaticStatus_);
 }
 } // namespace OHOS::Rosen

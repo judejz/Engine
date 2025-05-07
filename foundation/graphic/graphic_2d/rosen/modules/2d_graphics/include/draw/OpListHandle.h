@@ -16,59 +16,51 @@
 #ifndef OP_LIST_HANDLE_H
 #define OP_LIST_HANDLE_H
 
-#include <vector>
-#include "utils/rect.h"
 #include "drawing/engine_adapter/impl_interface/OpListHandleImpl.h"
+#include "utils/rect.h"
+#include <vector>
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 
 enum CanDrawOpErrType : int {
-    CANDRAW_SUCCESS = 0,
-    CANDRAW_MULTIPLE = 1,
-    CANDRAW_NOTREUSED = 2,
-    CANDRAW_CHECKTRANS = 3,
-    CANDRAW_CHECKTRANS_TYPE = 4,
-    CANDRAW_NOCLIPRECT = 5,
-    CANDRAW_AFTERCLIP = 6,
-    CANDRAW_EMPTRPTR = 7,
-    CANDRAW_OPLIST_EMPTY = 8,
+  CANDRAW_SUCCESS = 0,
+  CANDRAW_MULTIPLE = 1,
+  CANDRAW_NOTREUSED = 2,
+  CANDRAW_CHECKTRANS = 3,
+  CANDRAW_CHECKTRANS_TYPE = 4,
+  CANDRAW_NOCLIPRECT = 5,
+  CANDRAW_AFTERCLIP = 6,
+  CANDRAW_EMPTRPTR = 7,
+  CANDRAW_OPLIST_EMPTY = 8,
 };
 
 class DRAWING_API OpListHandle {
 public:
-struct OpInfo {
+  struct OpInfo {
     bool canReUseCache = false;
     int num = 0;
     int percent = 0;
     Rect unionRect;
     std::vector<Rect> drawAreaRects;
-};
+  };
 
-    OpListHandle();
-    OpListHandle(OpInfo opinfo);
-    ~OpListHandle() {}
+  OpListHandle();
+  OpListHandle(OpInfo opinfo);
+  ~OpListHandle() {}
 
-    const OpInfo &GetOpInfo() const
-    {
-        return opInfo_;
-    }
+  const OpInfo &GetOpInfo() const { return opInfo_; }
 
-    void ResetOpInfo()
-    {
-        opInfo_.canReUseCache = false;
-    }
+  void ResetOpInfo() { opInfo_.canReUseCache = false; }
 
-template<typename T>
-    T* GetImpl() const
-    {
-        return opImpl_->DowncastingTo<T>();
-    }
+  template <typename T> T *GetImpl() const {
+    return opImpl_->DowncastingTo<T>();
+  }
 
 private:
-    std::shared_ptr<OpListHandleImpl> opImpl_; // for opinc diff
-    OpInfo opInfo_;
+  std::shared_ptr<OpListHandleImpl> opImpl_; // for opinc diff
+  OpInfo opInfo_;
 };
 } // namespace Drawing
 } // namespace Rosen

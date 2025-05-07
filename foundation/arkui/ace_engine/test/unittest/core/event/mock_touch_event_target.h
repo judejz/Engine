@@ -21,18 +21,12 @@
 namespace OHOS::Ace {
 class MockTouchEventTarget : public TouchEventTarget {
 public:
-    MockTouchEventTarget() = default;
+  MockTouchEventTarget() = default;
 
-    // if return false means need to stop event dispatch.
-    bool DispatchEvent(const TouchEvent& point) override
-    {
-        return true;
-    }
-    // if return false means need to stop event bubbling.
-    bool HandleEvent(const TouchEvent& point) override
-    {
-        return true;
-    };
+  // if return false means need to stop event dispatch.
+  bool DispatchEvent(const TouchEvent &point) override { return true; }
+  // if return false means need to stop event bubbling.
+  bool HandleEvent(const TouchEvent &point) override { return true; };
 };
 } // namespace OHOS::Ace
 

@@ -27,45 +27,42 @@
 #include "core/components/xcomponent/xcomponent_element.h"
 
 namespace OHOS::Ace {
-XComponentComponent::XComponentComponent(const std::string& type) : type_(type)
-{
-    ACE_DCHECK(!type_.empty());
-    if (!declaration_) {
-        declaration_ = AceType::MakeRefPtr<XComponentDeclaration>();
-        declaration_->Init();
-    }
-    pool_ = AceType::MakeRefPtr<XComponentTaskPool>();
-    pool_->component_ = AceType::WeakClaim(this);
-    xcomponentController_ = std::make_shared<XComponentControllerImpl>();
+XComponentComponent::XComponentComponent(const std::string &type)
+    : type_(type) {
+  ACE_DCHECK(!type_.empty());
+  if (!declaration_) {
+    declaration_ = AceType::MakeRefPtr<XComponentDeclaration>();
+    declaration_->Init();
+  }
+  pool_ = AceType::MakeRefPtr<XComponentTaskPool>();
+  pool_->component_ = AceType::WeakClaim(this);
+  xcomponentController_ = std::make_shared<XComponentControllerImpl>();
 }
 
-RefPtr<RenderNode> XComponentComponent::CreateRenderNode()
-{
-    RefPtr<RenderNode> renderNode = RenderXComponent::Create();
-    auto renderXComponent = AceType::DynamicCast<RenderXComponent>(renderNode);
-    renderXComponent->SetXComponentId(GetId());
-    return renderNode;
+RefPtr<RenderNode> XComponentComponent::CreateRenderNode() {
+  RefPtr<RenderNode> renderNode = RenderXComponent::Create();
+  auto renderXComponent = AceType::DynamicCast<RenderXComponent>(renderNode);
+  renderXComponent->SetXComponentId(GetId());
+  return renderNode;
 }
 
-RefPtr<Element> XComponentComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<XComponentElement>();
+RefPtr<Element> XComponentComponent::CreateElement() {
+  return AceType::MakeRefPtr<XComponentElement>();
 }
 
-void XComponentTaskPool::SetRenderNode(const WeakPtr<RenderXComponent>& renderNode)
-{
-    renderNode_ = renderNode;
+void XComponentTaskPool::SetRenderNode(
+    const WeakPtr<RenderXComponent> &renderNode) {
+  renderNode_ = renderNode;
 }
 
 void XComponentTaskPool::NativeXComponentInit(
-    OH_NativeXComponent* nativeXComponent,
-    WeakPtr<NativeXComponentImpl> nativeXComponentImpl)
-{
-    auto renderNode = renderNode_.Upgrade();
-    if (!renderNode) {
-        LOGE("XComponentTaskPool::NativeXComponentInit invalid renderNode");
-        return;
-    }
-    renderNode->NativeXComponentInit(nativeXComponent, nativeXComponentImpl);
+    OH_NativeXComponent *nativeXComponent,
+    WeakPtr<NativeXComponentImpl> nativeXComponentImpl) {
+  auto renderNode = renderNode_.Upgrade();
+  if (!renderNode) {
+    LOGE("XComponentTaskPool::NativeXComponentInit invalid renderNode");
+    return;
+  }
+  renderNode->NativeXComponentInit(nativeXComponent, nativeXComponentImpl);
 }
 } // namespace OHOS::Ace

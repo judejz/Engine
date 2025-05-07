@@ -30,33 +30,34 @@ namespace OHOS {
 namespace Rosen {
 class RSRenderSurfaceOhos : public RSRenderSurface {
 public:
-    explicit RSRenderSurfaceOhos(const sptr<Surface>& surface, const std::shared_ptr<DrawingContext>& drawingContext);
-    ~RSRenderSurfaceOhos();
-    bool IsValid() const override;
-    sptr<Surface> GetSurfaceOhos() const;
-    uint32_t GetQueueSize() const override;
-    std::shared_ptr<RSRenderSurfaceFrame> RequestFrame(
-        int32_t width, int32_t height, uint64_t uiTimestamp = 0, bool useAFBC = true) override;
-    bool FlushFrame(uint64_t uiTimestamp = 0) override;
-    void SetUiTimeStamp(uint64_t uiTimestamp = 0) override;
-    void SetDamageRegion(const std::vector<RectI> &rects) override;
-    int32_t GetBufferAge() override;
-    void ClearBuffer() override;
-    SkCanvas* GetCanvas() override;
-    sk_sp<SkSurface> GetSurface() override;
-    GraphicColorGamut GetColorSpace() override;
-    void SetColorSpace(GraphicColorGamut colorSpace) override;
-    void SetSurfaceBufferUsage(uint64_t usage);
-    void SetSurfacePixelFormat(uint64_t pixelFormat);
-    sptr<SurfaceBuffer> GetCurrentBuffer()
-    {
-        return nullptr;
-    }
+  explicit RSRenderSurfaceOhos(
+      const sptr<Surface> &surface,
+      const std::shared_ptr<DrawingContext> &drawingContext);
+  ~RSRenderSurfaceOhos();
+  bool IsValid() const override;
+  sptr<Surface> GetSurfaceOhos() const;
+  uint32_t GetQueueSize() const override;
+  std::shared_ptr<RSRenderSurfaceFrame>
+  RequestFrame(int32_t width, int32_t height, uint64_t uiTimestamp = 0,
+               bool useAFBC = true) override;
+  bool FlushFrame(uint64_t uiTimestamp = 0) override;
+  void SetUiTimeStamp(uint64_t uiTimestamp = 0) override;
+  void SetDamageRegion(const std::vector<RectI> &rects) override;
+  int32_t GetBufferAge() override;
+  void ClearBuffer() override;
+  SkCanvas *GetCanvas() override;
+  sk_sp<SkSurface> GetSurface() override;
+  GraphicColorGamut GetColorSpace() override;
+  void SetColorSpace(GraphicColorGamut colorSpace) override;
+  void SetSurfaceBufferUsage(uint64_t usage);
+  void SetSurfacePixelFormat(uint64_t pixelFormat);
+  sptr<SurfaceBuffer> GetCurrentBuffer() { return nullptr; }
+
 private:
-    void RenderFrame();
-    void SetReleaseFence(const int32_t& fence);
-    int32_t GetReleaseFence() const;
+  void RenderFrame();
+  void SetReleaseFence(const int32_t &fence);
+  int32_t GetReleaseFence() const;
 };
-}
 } // namespace Rosen
+} // namespace OHOS
 #endif

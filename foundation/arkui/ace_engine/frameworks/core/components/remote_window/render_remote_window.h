@@ -21,15 +21,15 @@
 
 namespace OHOS::Ace {
 class RenderRemoteWindow : public RenderNode {
-    DECLARE_ACE_TYPE(RenderRemoteWindow, RenderNode);
+  DECLARE_ACE_TYPE(RenderRemoteWindow, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 
 protected:
-    Size drawSize_;
+  Size drawSize_;
 }; // class RenderRemoteWindow
 } // namespace OHOS::Ace
 

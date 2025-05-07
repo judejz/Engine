@@ -30,55 +30,58 @@ static constexpr size_t DEFAULT_DELAYED_COUNT = 30;
 
 class DnsResolvConfig {
 public:
-    DnsResolvConfig();
+  DnsResolvConfig();
 
-    void SetNetId(uint16_t netId);
-    void SetTimeoutMsec(int32_t baseTimeoutMsec);
-    void SetRetryCount(uint8_t retryCount);
-    void SetServers(const std::vector<std::string> &servers);
-    void SetDomains(const std::vector<std::string> &domains);
+  void SetNetId(uint16_t netId);
+  void SetTimeoutMsec(int32_t baseTimeoutMsec);
+  void SetRetryCount(uint8_t retryCount);
+  void SetServers(const std::vector<std::string> &servers);
+  void SetDomains(const std::vector<std::string> &domains);
 
-    uint16_t GetNetId() const;
-    uint16_t GetTimeoutMsec() const;
-    std::vector<std::string> GetServers() const;
-    std::vector<std::string> GetDomains() const;
-    uint8_t GetRetryCount() const;
+  uint16_t GetNetId() const;
+  uint16_t GetTimeoutMsec() const;
+  std::vector<std::string> GetServers() const;
+  std::vector<std::string> GetDomains() const;
+  uint8_t GetRetryCount() const;
 
-    NetManagerStandard::LRUCache<AddrInfo> &GetCache();
+  NetManagerStandard::LRUCache<AddrInfo> &GetCache();
 
-    void SetCacheDelayed(const std::string &hostName);
+  void SetCacheDelayed(const std::string &hostName);
 
-    bool IsIpv6Enable();
+  bool IsIpv6Enable();
 
-    void EnableIpv6();
+  void EnableIpv6();
 
 private:
-    class DelayedTaskWrapper {
-    public:
-        DelayedTaskWrapper(std::string hostName, NetManagerStandard::LRUCache<AddrInfo> &cache);
+  class DelayedTaskWrapper {
+  public:
+    DelayedTaskWrapper(std::string hostName,
+                       NetManagerStandard::LRUCache<AddrInfo> &cache);
 
-        void Execute() const;
+    void Execute() const;
 
-        bool operator<(const DelayedTaskWrapper &other) const;
+    bool operator<(const DelayedTaskWrapper &other) const;
 
-    private:
-        std::string hostName_;
+  private:
+    std::string hostName_;
 
-        NetManagerStandard::LRUCache<AddrInfo> &cache_;
-    };
+    NetManagerStandard::LRUCache<AddrInfo> &cache_;
+  };
 
-    uint16_t netId_;
-    std::atomic_bool netIdIsSet_;
-    int32_t revisionId_;
-    int32_t timeoutMsec_;
-    uint8_t retryCount_;
-    std::list<std::shared_ptr<DelayedTaskWrapper>> delayedTaskWrapperList_;
-    std::vector<std::string> nameServers_;
-    std::vector<std::string> searchDomains_;
-    NetManagerStandard::LRUCache<AddrInfo> cache_;
-    NetManagerStandard::DelayedQueue<DelayedTaskWrapper, NetManagerStandard::DEFAULT_CAPABILITY, DEFAULT_DELAYED_COUNT>
-        delayedQueue_;
-    bool isIpv6Enable_;
+  uint16_t netId_;
+  std::atomic_bool netIdIsSet_;
+  int32_t revisionId_;
+  int32_t timeoutMsec_;
+  uint8_t retryCount_;
+  std::list<std::shared_ptr<DelayedTaskWrapper>> delayedTaskWrapperList_;
+  std::vector<std::string> nameServers_;
+  std::vector<std::string> searchDomains_;
+  NetManagerStandard::LRUCache<AddrInfo> cache_;
+  NetManagerStandard::DelayedQueue<DelayedTaskWrapper,
+                                   NetManagerStandard::DEFAULT_CAPABILITY,
+                                   DEFAULT_DELAYED_COUNT>
+      delayedQueue_;
+  bool isIpv6Enable_;
 };
 } // namespace OHOS::nmd
 #endif // INCLUDE_DNSRESOLV_CONFIG_H

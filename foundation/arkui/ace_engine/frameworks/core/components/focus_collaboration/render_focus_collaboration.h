@@ -20,13 +20,13 @@
 
 namespace OHOS::Ace {
 
-class RenderFocusCollaboration  : public RenderNode {
-    DECLARE_ACE_TYPE(RenderFocusCollaboration, RenderNode);
+class RenderFocusCollaboration : public RenderNode {
+  DECLARE_ACE_TYPE(RenderFocusCollaboration, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override {};
-    void PerformLayout() override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override{};
+  void PerformLayout() override;
 };
 
 } // namespace OHOS::Ace

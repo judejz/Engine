@@ -24,21 +24,22 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT TextDragPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(TextDragPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(TextDragPaintMethod, NodePaintMethod)
 public:
-    TextDragPaintMethod(const WeakPtr<Pattern>& pattern,
-        const RefPtr<TextDragOverlayModifier>& textDragOverlayModifier);
+  TextDragPaintMethod(
+      const WeakPtr<Pattern> &pattern,
+      const RefPtr<TextDragOverlayModifier> &textDragOverlayModifier);
 
-    ~TextDragPaintMethod() override = default;
+  ~TextDragPaintMethod() override = default;
 
-    RefPtr<Modifier> GetOverlayModifier(PaintWrapper* paintWrapper) override;
+  RefPtr<Modifier> GetOverlayModifier(PaintWrapper *paintWrapper) override;
 
 protected:
-    WeakPtr<Pattern> pattern_;
-    RefPtr<TextDragOverlayModifier> overlayModifier_;
+  WeakPtr<Pattern> pattern_;
+  RefPtr<TextDragOverlayModifier> overlayModifier_;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(TextDragPaintMethod);
+  ACE_DISALLOW_COPY_AND_MOVE(TextDragPaintMethod);
 };
 } // namespace OHOS::Ace::NG
 

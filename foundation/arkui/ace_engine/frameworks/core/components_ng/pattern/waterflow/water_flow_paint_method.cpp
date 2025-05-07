@@ -18,53 +18,54 @@
 #include "core/components_ng/pattern/scroll/inner/scroll_bar_overlay_modifier.h"
 
 namespace OHOS::Ace::NG {
-void WaterFlowPaintMethod::PaintEdgeEffect(PaintWrapper* paintWrapper, RSCanvas& canvas)
-{
-    auto edgeEffect = edgeEffect_.Upgrade();
-    CHECK_NULL_VOID(edgeEffect);
-    CHECK_NULL_VOID(paintWrapper);
-    auto frameSize = paintWrapper->GetGeometryNode()->GetFrameSize();
-    edgeEffect->Paint(canvas, frameSize, { 0.0f, 0.0f });
+void WaterFlowPaintMethod::PaintEdgeEffect(PaintWrapper *paintWrapper,
+                                           RSCanvas &canvas) {
+  auto edgeEffect = edgeEffect_.Upgrade();
+  CHECK_NULL_VOID(edgeEffect);
+  CHECK_NULL_VOID(paintWrapper);
+  auto frameSize = paintWrapper->GetGeometryNode()->GetFrameSize();
+  edgeEffect->Paint(canvas, frameSize, {0.0f, 0.0f});
 }
 
-CanvasDrawFunction WaterFlowPaintMethod::GetForegroundDrawFunction(PaintWrapper* paintWrapper)
-{
-    auto paintFunc = [weak = WeakClaim(this), paintWrapper](RSCanvas& canvas) {
-        auto painter = weak.Upgrade();
-        CHECK_NULL_VOID(painter);
-        painter->PaintEdgeEffect(paintWrapper, canvas);
-    };
-    return paintFunc;
+CanvasDrawFunction
+WaterFlowPaintMethod::GetForegroundDrawFunction(PaintWrapper *paintWrapper) {
+  auto paintFunc = [weak = WeakClaim(this), paintWrapper](RSCanvas &canvas) {
+    auto painter = weak.Upgrade();
+    CHECK_NULL_VOID(painter);
+    painter->PaintEdgeEffect(paintWrapper, canvas);
+  };
+  return paintFunc;
 }
 
-void WaterFlowPaintMethod::UpdateContentModifier(PaintWrapper* paintWrapper)
-{
-    CHECK_NULL_VOID(contentModifier_);
-    const auto& geometryNode = paintWrapper->GetGeometryNode();
-    auto frameSize = geometryNode->GetPaddingSize();
-    OffsetF paddingOffset = geometryNode->GetPaddingOffset() - geometryNode->GetFrameOffset();
-    auto renderContext = paintWrapper->GetRenderContext();
-    bool clip = !renderContext || renderContext->GetClipEdge().value_or(true);
-    contentModifier_->SetClipOffset(paddingOffset);
-    contentModifier_->SetClipSize(frameSize);
-    contentModifier_->SetClip(clip);
+void WaterFlowPaintMethod::UpdateContentModifier(PaintWrapper *paintWrapper) {
+  CHECK_NULL_VOID(contentModifier_);
+  const auto &geometryNode = paintWrapper->GetGeometryNode();
+  auto frameSize = geometryNode->GetPaddingSize();
+  OffsetF paddingOffset =
+      geometryNode->GetPaddingOffset() - geometryNode->GetFrameOffset();
+  auto renderContext = paintWrapper->GetRenderContext();
+  bool clip = !renderContext || renderContext->GetClipEdge().value_or(true);
+  contentModifier_->SetClipOffset(paddingOffset);
+  contentModifier_->SetClipSize(frameSize);
+  contentModifier_->SetClip(clip);
 }
 
-void WaterFlowPaintMethod::UpdateOverlayModifier(PaintWrapper* paintWrapper)
-{
-    CHECK_NULL_VOID(paintWrapper);
-    auto scrollBarOverlayModifier = scrollBarOverlayModifier_.Upgrade();
-    CHECK_NULL_VOID(scrollBarOverlayModifier);
-    auto scrollBar = scrollBar_.Upgrade();
-    CHECK_NULL_VOID(scrollBar);
-    if (scrollBar->GetPositionModeUpdate()) {
-        scrollBarOverlayModifier->SetPositionMode(scrollBar->GetPositionMode());
-    }
-    OffsetF fgOffset(scrollBar->GetActiveRect().Left(), scrollBar->GetActiveRect().Top());
-    scrollBarOverlayModifier->StartBarAnimation(scrollBar->GetHoverAnimationType(),
-        scrollBar->GetOpacityAnimationType(), scrollBar->GetNeedAdaptAnimation(), scrollBar->GetActiveRect());
-    scrollBar->SetHoverAnimationType(HoverAnimationType::NONE);
-    scrollBarOverlayModifier->SetBarColor(scrollBar->GetForegroundColor());
-    scrollBar->SetOpacityAnimationType(OpacityAnimationType::NONE);
+void WaterFlowPaintMethod::UpdateOverlayModifier(PaintWrapper *paintWrapper) {
+  CHECK_NULL_VOID(paintWrapper);
+  auto scrollBarOverlayModifier = scrollBarOverlayModifier_.Upgrade();
+  CHECK_NULL_VOID(scrollBarOverlayModifier);
+  auto scrollBar = scrollBar_.Upgrade();
+  CHECK_NULL_VOID(scrollBar);
+  if (scrollBar->GetPositionModeUpdate()) {
+    scrollBarOverlayModifier->SetPositionMode(scrollBar->GetPositionMode());
+  }
+  OffsetF fgOffset(scrollBar->GetActiveRect().Left(),
+                   scrollBar->GetActiveRect().Top());
+  scrollBarOverlayModifier->StartBarAnimation(
+      scrollBar->GetHoverAnimationType(), scrollBar->GetOpacityAnimationType(),
+      scrollBar->GetNeedAdaptAnimation(), scrollBar->GetActiveRect());
+  scrollBar->SetHoverAnimationType(HoverAnimationType::NONE);
+  scrollBarOverlayModifier->SetBarColor(scrollBar->GetForegroundColor());
+  scrollBar->SetOpacityAnimationType(OpacityAnimationType::NONE);
 }
 } // namespace OHOS::Ace::NG

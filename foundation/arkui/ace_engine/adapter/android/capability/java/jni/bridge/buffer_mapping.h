@@ -27,61 +27,53 @@
 namespace OHOS::Ace::Platform {
 class ACE_EXPORT BufferMapping {
 public:
-    BufferMapping() : data_(nullptr), size_(0) {}
+  BufferMapping() : data_(nullptr), size_(0) {}
 
-    BufferMapping(uint8_t* data, size_t size) : data_(data), size_(size) {}
+  BufferMapping(uint8_t *data, size_t size) : data_(data), size_(size) {}
 
-    BufferMapping(BufferMapping&& mapping) : data_(mapping.data_), size_(mapping.size_)
-    {
-        mapping.data_ = nullptr;
-        mapping.size_ = 0;
+  BufferMapping(BufferMapping &&mapping)
+      : data_(mapping.data_), size_(mapping.size_) {
+    mapping.data_ = nullptr;
+    mapping.size_ = 0;
+  }
+
+  BufferMapping(const BufferMapping &) = delete;
+  BufferMapping &operator=(const BufferMapping &) = delete;
+
+  ~BufferMapping() {
+    if (data_) {
+      free(data_);
+      data_ = nullptr;
+      LOGI("free buffer.");
     }
+  }
 
-    BufferMapping(const BufferMapping&) = delete;
-    BufferMapping& operator=(const BufferMapping&) = delete;
+  size_t GetSize() const { return size_; }
 
-    ~BufferMapping()
-    {
-        if (data_) {
-            free(data_);
-            data_ = nullptr;
-            LOGI("free buffer.");
-        }
+  const uint8_t *GetMapping() const { return data_; }
+
+  static BufferMapping Copy(const void *begin, size_t length) {
+    auto result =
+        BufferMapping(reinterpret_cast<uint8_t *>(malloc(length)), length);
+    if (result.GetMapping() != nullptr) {
+      if (memcpy_s((void *)result.GetMapping(), length, begin, length) != EOK) {
+        LOGE("Copy buffer error.");
+      }
     }
+    return result;
+  }
 
-    size_t GetSize() const
-    {
-        return size_;
-    }
-
-    const uint8_t* GetMapping() const
-    {
-        return data_;
-    }
-
-    static BufferMapping Copy(const void* begin, size_t length)
-    {
-        auto result = BufferMapping(reinterpret_cast<uint8_t*>(malloc(length)), length);
-        if (result.GetMapping() != nullptr) {
-            if (memcpy_s((void*)result.GetMapping(), length, begin, length) != EOK) {
-                LOGE("Copy buffer error.");
-            }
-        }
-        return result;
-    }
-
-    // Removes ownership of the data buffer
-    [[nodiscard]] uint8_t* Release()
-    {
-        uint8_t* result = data_;
-        data_ = nullptr;
-        size_ = 0;
-        return result;
-    }
+  // Removes ownership of the data buffer
+  [[nodiscard]] uint8_t *Release() {
+    uint8_t *result = data_;
+    data_ = nullptr;
+    size_ = 0;
+    return result;
+  }
 
 private:
-    uint8_t* data_;
-    size_t size_;
+  uint8_t *data_;
+  size_t size_;
 };
 } // namespace OHOS::Ace::Platform
 #endif

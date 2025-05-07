@@ -25,35 +25,36 @@ namespace Rosen {
 
 class RSB_EXPORT RSAIBarFilter : public RSDrawingFilterOriginal {
 public:
-    RSAIBarFilter();
-    RSAIBarFilter(const RSAIBarFilter&) = delete;
-    RSAIBarFilter operator=(const RSAIBarFilter&) = delete;
-    ~RSAIBarFilter() override;
+  RSAIBarFilter();
+  RSAIBarFilter(const RSAIBarFilter &) = delete;
+  RSAIBarFilter operator=(const RSAIBarFilter &) = delete;
+  ~RSAIBarFilter() override;
 
-    void DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-        const Drawing::Rect& src, const Drawing::Rect& dst) const override;
+  void DrawImageRect(Drawing::Canvas &canvas,
+                     const std::shared_ptr<Drawing::Image> &image,
+                     const Drawing::Rect &src,
+                     const Drawing::Rect &dst) const override;
 
-    std::shared_ptr<RSDrawingFilterOriginal> Compose(
-        const std::shared_ptr<RSDrawingFilterOriginal>& other) const override
-    {
-        return nullptr;
-    };
-    void PreProcess(std::shared_ptr<Drawing::Image> image) override {};
+  std::shared_ptr<RSDrawingFilterOriginal> Compose(
+      const std::shared_ptr<RSDrawingFilterOriginal> &other) const override {
+    return nullptr;
+  };
+  void PreProcess(std::shared_ptr<Drawing::Image> image) override{};
 
-    void PostProcess(Drawing::Canvas& canvas) override {};
-    std::string GetDescription() override;
-    std::string GetDetailedDescription() override;
+  void PostProcess(Drawing::Canvas &canvas) override{};
+  std::string GetDescription() override;
+  std::string GetDetailedDescription() override;
 
-    bool CanSkipFrame() const override { return false; };
-    static bool IsAiInvertCoefValid(const std::vector<float>& aiInvertCoef);
-    static std::vector<float> GetAiInvertCoef();
-
-private:
-    static std::shared_ptr<Drawing::RuntimeShaderBuilder> MakeBinarizationShader(
-        std::shared_ptr<Drawing::ShaderEffect> imageShader);
+  bool CanSkipFrame() const override { return false; };
+  static bool IsAiInvertCoefValid(const std::vector<float> &aiInvertCoef);
+  static std::vector<float> GetAiInvertCoef();
 
 private:
-    friend class RSMarshallingHelper;
+  static std::shared_ptr<Drawing::RuntimeShaderBuilder>
+  MakeBinarizationShader(std::shared_ptr<Drawing::ShaderEffect> imageShader);
+
+private:
+  friend class RSMarshallingHelper;
 };
 } // namespace Rosen
 } // namespace OHOS

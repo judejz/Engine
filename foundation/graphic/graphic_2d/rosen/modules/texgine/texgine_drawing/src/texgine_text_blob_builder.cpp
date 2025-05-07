@@ -18,28 +18,27 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-std::shared_ptr<RSTextBlobBuilder> TexgineTextBlobBuilder::GetTextBlobBuilder() const
-{
-    return textBlobBuilder_;
+std::shared_ptr<RSTextBlobBuilder>
+TexgineTextBlobBuilder::GetTextBlobBuilder() const {
+  return textBlobBuilder_;
 }
 
-const RSTextBlobBuilder::RunBuffer& TexgineTextBlobBuilder::AllocRunPos(const TexgineFont &font, int count)
-{
-    return textBlobBuilder_->AllocRunPos(*font.GetFont(), count);
+const RSTextBlobBuilder::RunBuffer &
+TexgineTextBlobBuilder::AllocRunPos(const TexgineFont &font, int count) {
+  return textBlobBuilder_->AllocRunPos(*font.GetFont(), count);
 }
 
-std::shared_ptr<TexgineTextBlob> TexgineTextBlobBuilder::Make()
-{
-    if (textBlobBuilder_ == nullptr) {
-        return nullptr;
-    }
-    auto tb = std::make_shared<TexgineTextBlob>();
-    auto blob = textBlobBuilder_->Make();
-    if (blob == nullptr) {
-        return nullptr;
-    }
-    tb->SetTextBlob(blob);
-    return tb;
+std::shared_ptr<TexgineTextBlob> TexgineTextBlobBuilder::Make() {
+  if (textBlobBuilder_ == nullptr) {
+    return nullptr;
+  }
+  auto tb = std::make_shared<TexgineTextBlob>();
+  auto blob = textBlobBuilder_->Make();
+  if (blob == nullptr) {
+    return nullptr;
+  }
+  tb->SetTextBlob(blob);
+  return tb;
 }
 } // namespace TextEngine
 } // namespace Rosen

@@ -29,171 +29,116 @@ namespace OHOS::Ace::NG {
 
 class CustomNodeBase;
 
-using NavDestinationBackButtonEvent = std::function<bool(GestureEvent&)>;
+using NavDestinationBackButtonEvent = std::function<bool(GestureEvent &)>;
 
 class ACE_EXPORT NavDestinationGroupNode : public GroupNode {
-    DECLARE_ACE_TYPE(NavDestinationGroupNode, GroupNode)
+  DECLARE_ACE_TYPE(NavDestinationGroupNode, GroupNode)
 public:
-    NavDestinationGroupNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern)
-        : GroupNode(tag, nodeId, pattern)
-    {}
-    ~NavDestinationGroupNode() override;
-    void AddChildToGroup(const RefPtr<UINode>& child, int32_t slot = DEFAULT_NODE_SLOT) override;
-    void DeleteChildFromGroup(int32_t slot = DEFAULT_NODE_SLOT) override;
-    static RefPtr<NavDestinationGroupNode> GetOrCreateGroupNode(
-        const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
+  NavDestinationGroupNode(const std::string &tag, int32_t nodeId,
+                          const RefPtr<Pattern> &pattern)
+      : GroupNode(tag, nodeId, pattern) {}
+  ~NavDestinationGroupNode() override;
+  void AddChildToGroup(const RefPtr<UINode> &child,
+                       int32_t slot = DEFAULT_NODE_SLOT) override;
+  void DeleteChildFromGroup(int32_t slot = DEFAULT_NODE_SLOT) override;
+  static RefPtr<NavDestinationGroupNode> GetOrCreateGroupNode(
+      const std::string &tag, int32_t nodeId,
+      const std::function<RefPtr<Pattern>(void)> &patternCreator);
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
 
-    void SetTitleBarNode(const RefPtr<UINode>& title)
-    {
-        titleBarNode_ = title;
-    }
+  void SetTitleBarNode(const RefPtr<UINode> &title) { titleBarNode_ = title; }
 
-    const RefPtr<UINode>& GetTitleBarNode() const
-    {
-        return titleBarNode_;
-    }
+  const RefPtr<UINode> &GetTitleBarNode() const { return titleBarNode_; }
 
-    void SetContentNode(const RefPtr<UINode>& contentNode)
-    {
-        contentNode_ = contentNode;
-    }
+  void SetContentNode(const RefPtr<UINode> &contentNode) {
+    contentNode_ = contentNode;
+  }
 
-    const RefPtr<UINode>& GetContentNode() const
-    {
-        return contentNode_;
-    }
+  const RefPtr<UINode> &GetContentNode() const { return contentNode_; }
 
-    void SetNavDestinationBackButtonEvent(const NavDestinationBackButtonEvent& backButtonEvent)
-    {
-        backButtonEvent_ = backButtonEvent;
-    }
+  void SetNavDestinationBackButtonEvent(
+      const NavDestinationBackButtonEvent &backButtonEvent) {
+    backButtonEvent_ = backButtonEvent;
+  }
 
-    NavDestinationBackButtonEvent GetNavDestinationBackButtonEvent() const
-    {
-        return backButtonEvent_;
-    }
+  NavDestinationBackButtonEvent GetNavDestinationBackButtonEvent() const {
+    return backButtonEvent_;
+  }
 
-    // custom node checking
-    ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(PrevTitleIsCustom, bool);
-    void OnPrevTitleIsCustomUpdate(bool value) {}
+  // custom node checking
+  ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(PrevTitleIsCustom, bool);
+  void OnPrevTitleIsCustomUpdate(bool value) {}
 
-    void OnAttachToMainTree(bool recursive) override;
+  void OnAttachToMainTree(bool recursive) override;
 
-    void OnOffscreenProcess(bool recursive) override;
+  void OnOffscreenProcess(bool recursive) override;
 
-    void ProcessShallowBuilder();
+  void ProcessShallowBuilder();
 
-    void SetTransitionType(PageTransitionType type)
-    {
-        transitionType_ = type;
-    }
+  void SetTransitionType(PageTransitionType type) { transitionType_ = type; }
 
-    void SetIsOnAnimation(bool isOnAnimation)
-    {
-        isOnAnimation_ = isOnAnimation;
-    }
+  void SetIsOnAnimation(bool isOnAnimation) { isOnAnimation_ = isOnAnimation; }
 
-    bool IsOnAnimation() const
-    {
-        return isOnAnimation_;
-    }
+  bool IsOnAnimation() const { return isOnAnimation_; }
 
-    PageTransitionType GetTransitionType() const
-    {
-        return transitionType_;
-    }
+  PageTransitionType GetTransitionType() const { return transitionType_; }
 
-    RefPtr<CustomNodeBase> GetNavDestinationCustomNode();
-    
-    void SetNavDestinationCustomNode(WeakPtr<CustomNodeBase> customNode)
-    {
-        customNode_ = customNode;
-    }
+  RefPtr<CustomNodeBase> GetNavDestinationCustomNode();
 
-    void SetNavDestinationMode(NavDestinationMode mode);
+  void SetNavDestinationCustomNode(WeakPtr<CustomNodeBase> customNode) {
+    customNode_ = customNode;
+  }
 
-    NavDestinationMode GetNavDestinationMode() const
-    {
-        return mode_;
-    }
+  void SetNavDestinationMode(NavDestinationMode mode);
 
-    void SetIndex(int32_t index)
-    {
-        index_ = index;
-    }
+  NavDestinationMode GetNavDestinationMode() const { return mode_; }
 
-    int32_t GetIndex() const
-    {
-        return index_;
-    }
+  void SetIndex(int32_t index) { index_ = index; }
 
-    void SetIsCacheNode(bool cache)
-    {
-        isCacheNode_ = cache;
-    }
+  int32_t GetIndex() const { return index_; }
 
-    bool IsCacheNode() const
-    {
-        return isCacheNode_;
-    }
+  void SetIsCacheNode(bool cache) { isCacheNode_ = cache; }
 
-    void SetIsAnimated(const bool isAnimated)
-    {
-        isAnimated_ = isAnimated;
-    }
+  bool IsCacheNode() const { return isCacheNode_; }
 
-    bool GetIsAnimated() const
-    {
-        return isAnimated_;
-    }
+  void SetIsAnimated(const bool isAnimated) { isAnimated_ = isAnimated; }
 
-    void SetCanReused(bool canReused)
-    {
-        canReused_ = canReused;
-    }
+  bool GetIsAnimated() const { return isAnimated_; }
 
-    bool GetCanReused() const
-    {
-        return canReused_;
-    }
+  void SetCanReused(bool canReused) { canReused_ = canReused; }
 
-    void SetNavDestinationPathInfo(const std::string& moduleName, const std::string& pagePath)
-    {
-        navDestinationPathInfo_ = pagePath;
-        navDestinationModuleName_ = moduleName;
-    }
+  bool GetCanReused() const { return canReused_; }
 
-    const std::string& GetNavDestinationPathInfo() const
-    {
-        return navDestinationPathInfo_;
-    }
+  void SetNavDestinationPathInfo(const std::string &moduleName,
+                                 const std::string &pagePath) {
+    navDestinationPathInfo_ = pagePath;
+    navDestinationModuleName_ = moduleName;
+  }
 
-    void SetNeedRemoveInPush(bool need)
-    {
-        needRemoveInPush_ = need;
-    }
+  const std::string &GetNavDestinationPathInfo() const {
+    return navDestinationPathInfo_;
+  }
 
-    bool NeedRemoveInPush() const
-    {
-        return needRemoveInPush_;
-    }
+  void SetNeedRemoveInPush(bool need) { needRemoveInPush_ = need; }
+
+  bool NeedRemoveInPush() const { return needRemoveInPush_; }
 
 private:
-    RefPtr<UINode> titleBarNode_;
-    RefPtr<UINode> contentNode_;
-    WeakPtr<CustomNodeBase> customNode_; // nearest parent customNode
-    NavDestinationBackButtonEvent backButtonEvent_;
-    bool isOnAnimation_ = false;
-    int32_t index_ = -1;
-    PageTransitionType transitionType_ = PageTransitionType::NONE;
-    NavDestinationMode mode_ = NavDestinationMode::STANDARD;
-    bool isCacheNode_ = false;
-    bool isAnimated_ = true;
-    bool canReused_ = true;
-    std::string navDestinationPathInfo_;
-    std::string navDestinationModuleName_;
-    bool needRemoveInPush_ = false;
+  RefPtr<UINode> titleBarNode_;
+  RefPtr<UINode> contentNode_;
+  WeakPtr<CustomNodeBase> customNode_; // nearest parent customNode
+  NavDestinationBackButtonEvent backButtonEvent_;
+  bool isOnAnimation_ = false;
+  int32_t index_ = -1;
+  PageTransitionType transitionType_ = PageTransitionType::NONE;
+  NavDestinationMode mode_ = NavDestinationMode::STANDARD;
+  bool isCacheNode_ = false;
+  bool isAnimated_ = true;
+  bool canReused_ = true;
+  std::string navDestinationPathInfo_;
+  std::string navDestinationModuleName_;
+  bool needRemoveInPush_ = false;
 };
 
 } // namespace OHOS::Ace::NG

@@ -17,66 +17,60 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_DATA_PANEL_DATA_PANEL_PATTERN_H
 
 #include "core/components_ng/pattern/data_panel/data_panel_layout_algorithm.h"
+#include "core/components_ng/pattern/data_panel/data_panel_model_ng.h"
 #include "core/components_ng/pattern/data_panel/data_panel_modifier.h"
 #include "core/components_ng/pattern/data_panel/data_panel_paint_method.h"
-#include "core/components_ng/pattern/data_panel/data_panel_model_ng.h"
 #include "core/components_ng/pattern/data_panel/data_panel_paint_property.h"
 #include "core/components_ng/pattern/pattern.h"
 
 namespace OHOS::Ace::NG {
 
 class DataPanelPattern : public Pattern {
-    DECLARE_ACE_TYPE(DataPanelPattern, Pattern);
+  DECLARE_ACE_TYPE(DataPanelPattern, Pattern);
 
 public:
-    DataPanelPattern() = default;
-    ~DataPanelPattern() override = default;
+  DataPanelPattern() = default;
+  ~DataPanelPattern() override = default;
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override;
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override;
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<DataPanelPaintProperty>();
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<DataPanelPaintProperty>();
+  }
+
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<DataPanelLayoutAlgorithm>();
+  }
+
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::NODE, false, FocusStyleType::OUTER_BORDER};
+  }
+
+  void OnModifyDone() override;
+
+  void SetBuilderFunc(DataPanelMakeCallback &&makeFunc) {
+    if (makeFunc == nullptr) {
+      makeFunc_ = std::nullopt;
+      OnModifyDone();
+      return;
     }
+    makeFunc_ = std::move(makeFunc);
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<DataPanelLayoutAlgorithm>();
-    }
-
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::NODE, false, FocusStyleType::OUTER_BORDER };
-    }
-
-    void OnModifyDone() override;
-
-    void SetBuilderFunc(DataPanelMakeCallback&& makeFunc)
-    {
-        if (makeFunc == nullptr) {
-            makeFunc_ = std::nullopt;
-            OnModifyDone();
-            return;
-        }
-        makeFunc_ = std::move(makeFunc);
-    }
-
-    bool UseContentModifier()
-    {
-        return contentModifierNode_ != nullptr;
-    }
+  bool UseContentModifier() { return contentModifierNode_ != nullptr; }
 
 private:
-    void OnAttachToFrameNode() override;
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, bool skipMeasure, bool skipLayout) override;
-    void FireBuilder();
-    RefPtr<FrameNode> BuildContentModifierNode();
+  void OnAttachToFrameNode() override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                bool skipMeasure, bool skipLayout) override;
+  void FireBuilder();
+  RefPtr<FrameNode> BuildContentModifierNode();
 
-    std::optional<DataPanelMakeCallback> makeFunc_;
-    RefPtr<FrameNode> contentModifierNode_;
-    RefPtr<DataPanelModifier> dataPanelModifier_;
-    RectF boundsRect_;
-    ACE_DISALLOW_COPY_AND_MOVE(DataPanelPattern);
+  std::optional<DataPanelMakeCallback> makeFunc_;
+  RefPtr<FrameNode> contentModifierNode_;
+  RefPtr<DataPanelModifier> dataPanelModifier_;
+  RectF boundsRect_;
+  ACE_DISALLOW_COPY_AND_MOVE(DataPanelPattern);
 };
 
 } // namespace OHOS::Ace::NG

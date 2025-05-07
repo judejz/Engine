@@ -25,17 +25,17 @@
 
 namespace OHOS::Ace {
 class RosenRenderMultimodal : public RenderMultimodal {
-    DECLARE_ACE_TYPE(RosenRenderMultimodal, RenderMultimodal);
+  DECLARE_ACE_TYPE(RosenRenderMultimodal, RenderMultimodal);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
-    void UpdateParagraph(const Offset& offset, const std::string& text);
+  void UpdateParagraph(const Offset &offset, const std::string &text);
 #ifndef USE_GRAPHIC_TEXT_GINE
-    std::unique_ptr<txt::Paragraph> paragraph_;
+  std::unique_ptr<txt::Paragraph> paragraph_;
 #else
-    std::unique_ptr<Rosen::Typography> paragraph_;
+  std::unique_ptr<Rosen::Typography> paragraph_;
 #endif
 };
 } // namespace OHOS::Ace

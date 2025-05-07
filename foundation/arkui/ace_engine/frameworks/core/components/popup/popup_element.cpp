@@ -26,177 +26,182 @@
 
 namespace OHOS::Ace {
 
-void PopupElement::PerformBuild()
-{
-    RefPtr<PopupComponent> popupComponent = AceType::DynamicCast<PopupComponent>(component_);
-    if (!popupComponent) {
-        return;
+void PopupElement::PerformBuild() {
+  RefPtr<PopupComponent> popupComponent =
+      AceType::DynamicCast<PopupComponent>(component_);
+  if (!popupComponent) {
+    return;
+  }
+  popup_ = popupComponent;
+  const auto &popupController = popupComponent->GetPopupController();
+  if (!popupController) {
+    return;
+  }
+  popupController->SetShowPopupImpl([weak = WeakClaim(this)]() {
+    auto popupElement = weak.Upgrade();
+    if (popupElement) {
+      popupElement->ShowPopup();
     }
-    popup_ = popupComponent;
-    const auto& popupController = popupComponent->GetPopupController();
-    if (!popupController) {
-        return;
+  });
+  popupController->SetCancelPopupImpl([weak = WeakClaim(this)]() {
+    auto popupElement = weak.Upgrade();
+    if (popupElement) {
+      popupElement->CancelPopup(popupElement->GetId());
     }
-    popupController->SetShowPopupImpl([weak = WeakClaim(this)]() {
-        auto popupElement = weak.Upgrade();
-        if (popupElement) {
-            popupElement->ShowPopup();
-        }
-    });
-    popupController->SetCancelPopupImpl([weak = WeakClaim(this)]() {
-        auto popupElement = weak.Upgrade();
-        if (popupElement) {
-            popupElement->CancelPopup(popupElement->GetId());
-        }
-    });
+  });
 }
 
-bool PopupElement::ShowPopupInSubWindow()
-{
-    const auto context = context_.Upgrade();
-    if (!context) {
-        return false;
+bool PopupElement::ShowPopupInSubWindow() {
+  const auto context = context_.Upgrade();
+  if (!context) {
+    return false;
+  }
+
+  if (!popup_ || popup_->GetPopupParam()->GetTargetId().empty()) {
+    return false;
+  }
+
+  if (!GetThemeManager() || !GetThemeManager()->GetTheme<PopupTheme>()) {
+    return false;
+  }
+
+  auto theme = GetThemeManager()->GetTheme<PopupTheme>();
+  auto showAlphaAnimation = AceType::MakeRefPtr<CurveAnimation<float>>(
+      0.0f, 1.0f, Curves::FAST_OUT_SLOW_IN);
+
+  TweenOption showOption;
+  showOption.SetDuration(theme->GetShowTime());
+  showOption.SetOpacityAnimation(showAlphaAnimation);
+  RefPtr<TweenComponent> tween =
+      AceType::MakeRefPtr<TweenComponent>(popup_->GetId(), popup_->GetId());
+  tween->SetShadow(ShadowConfig::DefaultShadowM);
+  tween->SetIsFirstFrameShow(false);
+  tween->SetAnimationOperation(AnimationOperation::PLAY);
+  tween->SetTweenOption(showOption);
+
+  RefPtr<BubbleComponent> bubble =
+      AceType::MakeRefPtr<BubbleComponent>(popup_->GetChild());
+  bubble->SetPopupParam(popup_->GetPopupParam());
+  bubble->SetId(popup_->GetId());
+  bubble->SetDisabledStatus(popup_->IsDisabledStatus());
+  bubble->SetStateChangeEvent([weak = WeakClaim(this)](bool isVisible) {
+    auto popup = weak.Upgrade();
+    if (popup) {
+      popup->OnStateChange(isVisible);
     }
-
-    if (!popup_ || popup_->GetPopupParam()->GetTargetId().empty()) {
-        return false;
-    }
-
-    if (!GetThemeManager() || !GetThemeManager()->GetTheme<PopupTheme>()) {
-        return false;
-    }
-
-    auto theme = GetThemeManager()->GetTheme<PopupTheme>();
-    auto showAlphaAnimation = AceType::MakeRefPtr<CurveAnimation<float>>(0.0f, 1.0f, Curves::FAST_OUT_SLOW_IN);
-
-    TweenOption showOption;
-    showOption.SetDuration(theme->GetShowTime());
-    showOption.SetOpacityAnimation(showAlphaAnimation);
-    RefPtr<TweenComponent> tween = AceType::MakeRefPtr<TweenComponent>(popup_->GetId(), popup_->GetId());
-    tween->SetShadow(ShadowConfig::DefaultShadowM);
-    tween->SetIsFirstFrameShow(false);
-    tween->SetAnimationOperation(AnimationOperation::PLAY);
-    tween->SetTweenOption(showOption);
-
-    RefPtr<BubbleComponent> bubble = AceType::MakeRefPtr<BubbleComponent>(popup_->GetChild());
-    bubble->SetPopupParam(popup_->GetPopupParam());
-    bubble->SetId(popup_->GetId());
-    bubble->SetDisabledStatus(popup_->IsDisabledStatus());
-    bubble->SetStateChangeEvent([weak = WeakClaim(this)](bool isVisible) {
-        auto popup = weak.Upgrade();
-        if (popup) {
-            popup->OnStateChange(isVisible);
-        }
-    });
-    tween->SetChild(bubble);
-    SubwindowManager::GetInstance()->ShowPopup(tween, false);
-    weakStack_ = bubble->GetWeakStack();
-    auto stackElement = weakStack_.Upgrade();
-    if (!stackElement) {
-        return false;
-    }
-    return true;
+  });
+  tween->SetChild(bubble);
+  SubwindowManager::GetInstance()->ShowPopup(tween, false);
+  weakStack_ = bubble->GetWeakStack();
+  auto stackElement = weakStack_.Upgrade();
+  if (!stackElement) {
+    return false;
+  }
+  return true;
 }
 
-bool PopupElement::CancelPopupInSubWindow(const ComposeId& id)
-{
-    return SubwindowManager::GetInstance()->CancelPopup(id);
+bool PopupElement::CancelPopupInSubWindow(const ComposeId &id) {
+  return SubwindowManager::GetInstance()->CancelPopup(id);
 }
 
-bool PopupElement::ShowPopup()
-{
-    const auto context = context_.Upgrade();
-    if (!context) {
-        return false;
+bool PopupElement::ShowPopup() {
+  const auto context = context_.Upgrade();
+  if (!context) {
+    return false;
+  }
+
+  if (!popup_ || popup_->GetPopupParam()->GetTargetId().empty()) {
+    return false;
+  }
+
+  if (!GetThemeManager() || !GetThemeManager()->GetTheme<PopupTheme>()) {
+    return false;
+  }
+
+  auto theme = GetThemeManager()->GetTheme<PopupTheme>();
+  auto showAlphaAnimation = AceType::MakeRefPtr<CurveAnimation<float>>(
+      0.0f, 1.0f, Curves::FAST_OUT_SLOW_IN);
+
+  TweenOption showOption;
+  showOption.SetDuration(theme->GetShowTime());
+  showOption.SetOpacityAnimation(showAlphaAnimation);
+  RefPtr<TweenComponent> tween =
+      AceType::MakeRefPtr<TweenComponent>(popup_->GetId(), popup_->GetId());
+  tween->SetShadow(ShadowConfig::DefaultShadowM);
+  tween->SetIsFirstFrameShow(false);
+  tween->SetAnimationOperation(AnimationOperation::PLAY);
+  tween->SetTweenOption(showOption);
+
+  RefPtr<BubbleComponent> bubble =
+      AceType::MakeRefPtr<BubbleComponent>(popup_->GetChild());
+  bubble->SetPopupParam(popup_->GetPopupParam());
+  bubble->SetId(popup_->GetId());
+  bubble->SetDisabledStatus(popup_->IsDisabledStatus());
+  bubble->SetStateChangeEvent([weak = WeakClaim(this)](bool isVisible) {
+    auto popup = weak.Upgrade();
+    if (popup) {
+      popup->OnStateChange(isVisible);
     }
+  });
 
-    if (!popup_ || popup_->GetPopupParam()->GetTargetId().empty()) {
-        return false;
-    }
+  auto stackElement = context->GetLastStack();
+  if (!stackElement) {
+    return false;
+  }
+  weakStack_ = WeakClaim(RawPtr(stackElement));
+  bubble->SetWeakStack(weakStack_);
+  tween->SetChild(bubble);
 
-    if (!GetThemeManager() || !GetThemeManager()->GetTheme<PopupTheme>()) {
-        return false;
-    }
-
-    auto theme = GetThemeManager()->GetTheme<PopupTheme>();
-    auto showAlphaAnimation = AceType::MakeRefPtr<CurveAnimation<float>>(0.0f, 1.0f, Curves::FAST_OUT_SLOW_IN);
-
-    TweenOption showOption;
-    showOption.SetDuration(theme->GetShowTime());
-    showOption.SetOpacityAnimation(showAlphaAnimation);
-    RefPtr<TweenComponent> tween = AceType::MakeRefPtr<TweenComponent>(popup_->GetId(), popup_->GetId());
-    tween->SetShadow(ShadowConfig::DefaultShadowM);
-    tween->SetIsFirstFrameShow(false);
-    tween->SetAnimationOperation(AnimationOperation::PLAY);
-    tween->SetTweenOption(showOption);
-
-    RefPtr<BubbleComponent> bubble = AceType::MakeRefPtr<BubbleComponent>(popup_->GetChild());
-    bubble->SetPopupParam(popup_->GetPopupParam());
-    bubble->SetId(popup_->GetId());
-    bubble->SetDisabledStatus(popup_->IsDisabledStatus());
-    bubble->SetStateChangeEvent([weak = WeakClaim(this)](bool isVisible) {
-        auto popup = weak.Upgrade();
-        if (popup) {
-            popup->OnStateChange(isVisible);
-        }
-    });
-
-    auto stackElement = context->GetLastStack();
-    if (!stackElement) {
-        return false;
-    }
-    weakStack_ = WeakClaim(RawPtr(stackElement));
-    bubble->SetWeakStack(weakStack_);
-    tween->SetChild(bubble);
-
-    stackElement->PushComponent(tween, false);
+  stackElement->PushComponent(tween, false);
 #if defined(PREVIEW)
-    auto manager = context->GetAccessibilityManager();
-    if (manager) {
-        auto node = manager->GetAccessibilityNodeById(StringUtils::StringToInt(popup_->GetId()));
-        if (!node) {
-            return true;
-        }
-        node->SetZIndexToChild(stackElement->GetChildrenSize());
-        manager->ClearNodeRectInfo(node, false);
-        auto children = node->GetChildList();
-        for (auto& child : children) {
-            child->SetVisible(true);
-        }
+  auto manager = context->GetAccessibilityManager();
+  if (manager) {
+    auto node = manager->GetAccessibilityNodeById(
+        StringUtils::StringToInt(popup_->GetId()));
+    if (!node) {
+      return true;
     }
+    node->SetZIndexToChild(stackElement->GetChildrenSize());
+    manager->ClearNodeRectInfo(node, false);
+    auto children = node->GetChildList();
+    for (auto &child : children) {
+      child->SetVisible(true);
+    }
+  }
 #endif
-    return true;
+  return true;
 }
 
-bool PopupElement::CancelPopup(const ComposeId& id)
-{
-    auto stackElement = weakStack_.Upgrade();
-    if (!stackElement) {
-        return false;
-    }
-    stackElement->PopPopup(id);
+bool PopupElement::CancelPopup(const ComposeId &id) {
+  auto stackElement = weakStack_.Upgrade();
+  if (!stackElement) {
+    return false;
+  }
+  stackElement->PopPopup(id);
 
-    auto context = context_.Upgrade();
-    if (context) {
-        const auto& accessibilityManager = context->GetAccessibilityManager();
-        if (accessibilityManager) {
+  auto context = context_.Upgrade();
+  if (context) {
+    const auto &accessibilityManager = context->GetAccessibilityManager();
+    if (accessibilityManager) {
 #if !defined(PREVIEW)
-            accessibilityManager->RemoveAccessibilityNodeById(StringUtils::StringToInt(popup_->GetId()));
+      accessibilityManager->RemoveAccessibilityNodeById(
+          StringUtils::StringToInt(popup_->GetId()));
 #else
-            auto node = accessibilityManager->GetAccessibilityNodeById(StringUtils::StringToInt(popup_->GetId()));
-            if (!node) {
-                return true;
-            }
-            node->SetZIndexToChild(0);
-            accessibilityManager->ClearNodeRectInfo(node, true);
-            auto children = node->GetChildList();
-            for (auto& child : children) {
-                child->SetVisible(true);
-            }
+      auto node = accessibilityManager->GetAccessibilityNodeById(
+          StringUtils::StringToInt(popup_->GetId()));
+      if (!node) {
+        return true;
+      }
+      node->SetZIndexToChild(0);
+      accessibilityManager->ClearNodeRectInfo(node, true);
+      auto children = node->GetChildList();
+      for (auto &child : children) {
+        child->SetVisible(true);
+      }
 #endif
-        }
     }
-    return true;
+  }
+  return true;
 }
 
 } // namespace OHOS::Ace

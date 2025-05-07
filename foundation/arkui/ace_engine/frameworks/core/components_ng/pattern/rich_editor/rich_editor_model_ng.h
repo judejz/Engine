@@ -22,62 +22,95 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT RichEditorModelNG : public OHOS::Ace::RichEditorModel {
 public:
-    void Create(bool isStyledStringMode = false) override;
-    RefPtr<RichEditorBaseControllerBase> GetRichEditorController() override;
-    void SetOnReady(std::function<void()>&& func) override;
-    void SetOnSelect(std::function<void(const BaseEventInfo*)>&& func) override;
-    void SetOnSelectionChange(std::function<void(const BaseEventInfo*)>&& func) override;
-    void SetAboutToIMEInput(std::function<bool(const RichEditorInsertValue&)>&& func) override;
-    void SetOnIMEInputComplete(std::function<void(const RichEditorAbstractSpanResult&)>&& func) override;
-    void SetOnDidIMEInput(std::function<void(const TextRange&)>&& func) override;
-    void SetAboutToDelete(std::function<bool(const RichEditorDeleteValue&)>&& func) override;
-    void SetOnDeleteComplete(std::function<void()>&& func) override;
-    void SetCustomKeyboard(std::function<void()>&& func, bool supportAvoidance) override;
-    void SetCopyOption(CopyOptions& copyOptions) override;
-    void BindSelectionMenu(TextSpanType& editorType, TextResponseType& responseType,
-        std::function<void()>& buildFunc, SelectMenuParam& menuParam) override;
-    void SetOnPaste(std::function<void(NG::TextCommonEvent&)>&& func) override;
-    void SetPlaceholder(PlaceholderOptions& options) override;
-    void SetTextDetectEnable(bool value) override;
-    void SetSupportPreviewText(bool value) override;
-    void SetTextDetectConfig(const TextDetectConfig& textDetectConfig) override;
-    void SetSelectedBackgroundColor(const Color& selectedColor) override;
-    void SetCaretColor(const Color& color) override;
-    void SetOnEditingChange(std::function<void(const bool&)>&& func) override;
-    void SetOnWillChange(std::function<bool(const RichEditorChangeValue&)>&& func) override;
-    void SetOnDidChange(std::function<void(const RichEditorChangeValue&)>&& func) override;
-    void SetOnCut(std::function<void(NG::TextCommonEvent&)>&& func) override;
-    void SetOnCopy(std::function<void(NG::TextCommonEvent&)>&& func) override;
-    void SetSelectionMenuOptions(const OnCreateMenuCallback&& onCreateMenuCallback,
-        const OnMenuItemClickCallback&& onMenuItemClick) override;
-    void SetRequestKeyboardOnFocus(bool needToRequest) override;
+  void Create(bool isStyledStringMode = false) override;
+  RefPtr<RichEditorBaseControllerBase> GetRichEditorController() override;
+  void SetOnReady(std::function<void()> &&func) override;
+  void SetOnSelect(std::function<void(const BaseEventInfo *)> &&func) override;
+  void SetOnSelectionChange(
+      std::function<void(const BaseEventInfo *)> &&func) override;
+  void SetAboutToIMEInput(
+      std::function<bool(const RichEditorInsertValue &)> &&func) override;
+  void SetOnIMEInputComplete(
+      std::function<void(const RichEditorAbstractSpanResult &)> &&func)
+      override;
+  void SetOnDidIMEInput(std::function<void(const TextRange &)> &&func) override;
+  void SetAboutToDelete(
+      std::function<bool(const RichEditorDeleteValue &)> &&func) override;
+  void SetOnDeleteComplete(std::function<void()> &&func) override;
+  void SetCustomKeyboard(std::function<void()> &&func,
+                         bool supportAvoidance) override;
+  void SetCopyOption(CopyOptions &copyOptions) override;
+  void BindSelectionMenu(TextSpanType &editorType,
+                         TextResponseType &responseType,
+                         std::function<void()> &buildFunc,
+                         SelectMenuParam &menuParam) override;
+  void SetOnPaste(std::function<void(NG::TextCommonEvent &)> &&func) override;
+  void SetPlaceholder(PlaceholderOptions &options) override;
+  void SetTextDetectEnable(bool value) override;
+  void SetSupportPreviewText(bool value) override;
+  void SetTextDetectConfig(const TextDetectConfig &textDetectConfig) override;
+  void SetSelectedBackgroundColor(const Color &selectedColor) override;
+  void SetCaretColor(const Color &color) override;
+  void SetOnEditingChange(std::function<void(const bool &)> &&func) override;
+  void SetOnWillChange(
+      std::function<bool(const RichEditorChangeValue &)> &&func) override;
+  void SetOnDidChange(
+      std::function<void(const RichEditorChangeValue &)> &&func) override;
+  void SetOnCut(std::function<void(NG::TextCommonEvent &)> &&func) override;
+  void SetOnCopy(std::function<void(NG::TextCommonEvent &)> &&func) override;
+  void SetSelectionMenuOptions(
+      const OnCreateMenuCallback &&onCreateMenuCallback,
+      const OnMenuItemClickCallback &&onMenuItemClick) override;
+  void SetRequestKeyboardOnFocus(bool needToRequest) override;
 
-    static void SetTextDetectEnable(FrameNode* frameNode, bool value);
-    static void SetTextDetectConfig(FrameNode* frameNode, const TextDetectConfig& textDetectConfig);
-    static void SetOnIMEInputComplete(FrameNode* frameNode,
-        std::function<void(const RichEditorAbstractSpanResult&)>&& callback);
-    static void SetOnDidIMEInput(FrameNode* frameNode, std::function<void(const TextRange&)>&& callback);
-    static void SetCopyOption(FrameNode* frameNode, CopyOptions& copyOptions);
-    static void SetOnSelectionChange(FrameNode* frameNode, std::function<void(const BaseEventInfo*)>&& callback);
-    static void SetCaretColor(FrameNode* frameNode, const Color& color);
-    static void SetOnSelect(FrameNode* frameNode, std::function<void(const BaseEventInfo*)>&& callback);
-    static void SetOnReady(FrameNode* frameNode, std::function<void()>&& callback);
-    static void SetOnDeleteComplete(FrameNode* frameNode, std::function<void()>&& callback);
-    static void SetOnEditingChange(FrameNode* frameNode, std::function<void(const bool&)>&& callback);
-    static void SetSelectedBackgroundColor(FrameNode* frameNode, const Color& selectedColor);
-    static void SetOnPaste(FrameNode* frameNode, std::function<void(NG::TextCommonEvent&)>&& func);
-    static void SetOnCut(FrameNode* frameNode, std::function<void(NG::TextCommonEvent&)>&& func);
-    static void SetOnCopy(FrameNode* frameNode, std::function<void(NG::TextCommonEvent&)>&& func);
-    void SetEnterKeyType(TextInputAction value) override;
-    static void SetEnterKeyType(FrameNode* frameNode, const TextInputAction& action);
-    void SetOnSubmit(std::function<void(int32_t, NG::TextFieldCommonEvent&)>&& func) override;
-    static void SetOnSubmit(FrameNode* frameNode, std::function<void(int32_t, NG::TextFieldCommonEvent&)>&& callback);
-    static void SetAboutToIMEInput(FrameNode* frameNode, std::function<bool(const RichEditorInsertValue&)>&& callback);
-    static void SetRequestKeyboardOnFocus(FrameNode* frameNode, bool needToRequest);
+  static void SetTextDetectEnable(FrameNode *frameNode, bool value);
+  static void SetTextDetectConfig(FrameNode *frameNode,
+                                  const TextDetectConfig &textDetectConfig);
+  static void SetOnIMEInputComplete(
+      FrameNode *frameNode,
+      std::function<void(const RichEditorAbstractSpanResult &)> &&callback);
+  static void
+  SetOnDidIMEInput(FrameNode *frameNode,
+                   std::function<void(const TextRange &)> &&callback);
+  static void SetCopyOption(FrameNode *frameNode, CopyOptions &copyOptions);
+  static void
+  SetOnSelectionChange(FrameNode *frameNode,
+                       std::function<void(const BaseEventInfo *)> &&callback);
+  static void SetCaretColor(FrameNode *frameNode, const Color &color);
+  static void
+  SetOnSelect(FrameNode *frameNode,
+              std::function<void(const BaseEventInfo *)> &&callback);
+  static void SetOnReady(FrameNode *frameNode,
+                         std::function<void()> &&callback);
+  static void SetOnDeleteComplete(FrameNode *frameNode,
+                                  std::function<void()> &&callback);
+  static void SetOnEditingChange(FrameNode *frameNode,
+                                 std::function<void(const bool &)> &&callback);
+  static void SetSelectedBackgroundColor(FrameNode *frameNode,
+                                         const Color &selectedColor);
+  static void SetOnPaste(FrameNode *frameNode,
+                         std::function<void(NG::TextCommonEvent &)> &&func);
+  static void SetOnCut(FrameNode *frameNode,
+                       std::function<void(NG::TextCommonEvent &)> &&func);
+  static void SetOnCopy(FrameNode *frameNode,
+                        std::function<void(NG::TextCommonEvent &)> &&func);
+  void SetEnterKeyType(TextInputAction value) override;
+  static void SetEnterKeyType(FrameNode *frameNode,
+                              const TextInputAction &action);
+  void SetOnSubmit(
+      std::function<void(int32_t, NG::TextFieldCommonEvent &)> &&func) override;
+  static void SetOnSubmit(
+      FrameNode *frameNode,
+      std::function<void(int32_t, NG::TextFieldCommonEvent &)> &&callback);
+  static void SetAboutToIMEInput(
+      FrameNode *frameNode,
+      std::function<bool(const RichEditorInsertValue &)> &&callback);
+  static void SetRequestKeyboardOnFocus(FrameNode *frameNode,
+                                        bool needToRequest);
 
 private:
-    void SetDraggable(bool draggable);
-    bool isStyledStringMode_ = false;
+  void SetDraggable(bool draggable);
+  bool isStyledStringMode_ = false;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RICH_EDITOR_RICH_EDITOR_MODEL_NG_H

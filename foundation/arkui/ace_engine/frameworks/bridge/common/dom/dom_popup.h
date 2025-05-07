@@ -22,44 +22,45 @@
 namespace OHOS::Ace::Framework {
 
 class DOMPopup final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMPopup, DOMNode);
+  DECLARE_ACE_TYPE(DOMPopup, DOMNode);
 
 public:
-    DOMPopup(NodeId nodeId, const std::string& nodeName);
-    ~DOMPopup() override;
+  DOMPopup(NodeId nodeId, const std::string &nodeName);
+  ~DOMPopup() override;
 
-    void BindIdNode(const RefPtr<DOMNode>& idNode);
+  void BindIdNode(const RefPtr<DOMNode> &idNode);
 
-    void CallSpecializedMethod(const std::string& method, const std::string& args) override;
+  void CallSpecializedMethod(const std::string &method,
+                             const std::string &args) override;
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return popupChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override { return popupChild_; }
 
 protected:
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
-    void ResetInitializedStyle() override;
-    void PrepareSpecializedComponent() override;
-    RefPtr<Component> CompositeSpecializedComponent(const std::vector<RefPtr<SingleChild>>& components) override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
+  void ResetInitializedStyle() override;
+  void PrepareSpecializedComponent() override;
+  RefPtr<Component> CompositeSpecializedComponent(
+      const std::vector<RefPtr<SingleChild>> &components) override;
 
 private:
-    void RemoveMarker();
+  void RemoveMarker();
 
-    bool clickable_ = true;
-    bool hasBackground_ = false;
-    Color maskColor_;
-    Color backgroundColor_;
-    RefPtr<PopupComponent> popupChild_;
-    EventMarker clickMarker_;
-    EventMarker visibilityChangeEventId_;
-    RefPtr<SingleChild> lastComponent_;
+  bool clickable_ = true;
+  bool hasBackground_ = false;
+  Color maskColor_;
+  Color backgroundColor_;
+  RefPtr<PopupComponent> popupChild_;
+  EventMarker clickMarker_;
+  EventMarker visibilityChangeEventId_;
+  RefPtr<SingleChild> lastComponent_;
 };
 
 } // namespace OHOS::Ace::Framework

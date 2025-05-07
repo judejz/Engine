@@ -21,45 +21,48 @@
 
 namespace OHOS::Ace::NG {
 namespace {
-    constexpr static int32_t CLICKABLE_AREA_VIEW_INDEX = 2;
-    constexpr static int32_t EXPANDABLE_AREA_VIEW_INDEX = 3;
-}
+constexpr static int32_t CLICKABLE_AREA_VIEW_INDEX = 2;
+constexpr static int32_t EXPANDABLE_AREA_VIEW_INDEX = 3;
+} // namespace
 class ACE_EXPORT MenuItemLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(MenuItemLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(MenuItemLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    MenuItemLayoutAlgorithm() = default;
-    ~MenuItemLayoutAlgorithm() override = default;
+  MenuItemLayoutAlgorithm() = default;
+  ~MenuItemLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    void CheckNeedMatchParent(LayoutWrapper* layoutWrapper,
-        std::optional<LayoutConstraintF>& layoutConstraint);
-    void MeasureItemViews(LayoutConstraintF& childConstraint,
-        std::optional<LayoutConstraintF>& layoutConstraint,
-        PaddingPropertyF padding, LayoutWrapper* layoutWrapper);
-    void MeasureRow(const RefPtr<LayoutWrapper>& row, const LayoutConstraintF& constraint);
-    void CheckNeedExpandContent(LayoutWrapper* layoutWrapper, LayoutConstraintF& childConstraint);
-    void UpdateSelfSize(LayoutWrapper* layoutWrapper, float width, float itemHeight, float expandableHeight);
-    float GetDividerStroke(LayoutWrapper* layoutWrapper);
-    float GetBordersHeight(LayoutWrapper* layoutWrapper);
-    float GetMenuItemVerticalPadding();
+  void CheckNeedMatchParent(LayoutWrapper *layoutWrapper,
+                            std::optional<LayoutConstraintF> &layoutConstraint);
+  void MeasureItemViews(LayoutConstraintF &childConstraint,
+                        std::optional<LayoutConstraintF> &layoutConstraint,
+                        PaddingPropertyF padding, LayoutWrapper *layoutWrapper);
+  void MeasureRow(const RefPtr<LayoutWrapper> &row,
+                  const LayoutConstraintF &constraint);
+  void CheckNeedExpandContent(LayoutWrapper *layoutWrapper,
+                              LayoutConstraintF &childConstraint);
+  void UpdateSelfSize(LayoutWrapper *layoutWrapper, float width,
+                      float itemHeight, float expandableHeight);
+  float GetDividerStroke(LayoutWrapper *layoutWrapper);
+  float GetBordersHeight(LayoutWrapper *layoutWrapper);
+  float GetMenuItemVerticalPadding();
 
-    float horInterval_ = 0.0f;
-    float verInterval_ = 0.0f;
-    float idealWidth_ = 0.0f;
-    float idealHeight_ = 0.0f;
-    float emptyWidth_ = 0.0f;
-    float maxRowWidth_ = 0.0f;
-    float middleSpace_ = 0.0f;
-    float minRowWidth_ = 0.0f;
-    float minItemHeight_ = 0.0f;
-    double iconSize_ = 0.0f;
-    bool needExpandContent_ = false;
+  float horInterval_ = 0.0f;
+  float verInterval_ = 0.0f;
+  float idealWidth_ = 0.0f;
+  float idealHeight_ = 0.0f;
+  float emptyWidth_ = 0.0f;
+  float maxRowWidth_ = 0.0f;
+  float middleSpace_ = 0.0f;
+  float minRowWidth_ = 0.0f;
+  float minItemHeight_ = 0.0f;
+  double iconSize_ = 0.0f;
+  bool needExpandContent_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(MenuItemLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(MenuItemLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MENU_MENU_ITEM_MENU_ITEM_LAYOUT_ALGORITHM_H

@@ -26,150 +26,111 @@
 namespace OHOS::Ace {
 class Offset {
 public:
-    Offset() = default;
-    ~Offset() = default;
-    Offset(double deltaX, double deltaY) : deltaX_(deltaX), deltaY_(deltaY) {}
+  Offset() = default;
+  ~Offset() = default;
+  Offset(double deltaX, double deltaY) : deltaX_(deltaX), deltaY_(deltaY) {}
 
-    void Reset()
-    {
-        deltaX_ = 0.0;
-        deltaY_ = 0.0;
-        deltaXAnimationOption_ = AnimationOption();
-        deltaYAnimationOption_ = AnimationOption();
-    }
+  void Reset() {
+    deltaX_ = 0.0;
+    deltaY_ = 0.0;
+    deltaXAnimationOption_ = AnimationOption();
+    deltaYAnimationOption_ = AnimationOption();
+  }
 
-    static Offset Zero()
-    {
-        return Offset();
-    }
+  static Offset Zero() { return Offset(); }
 
-    static Offset ErrorOffset()
-    {
-        return Offset((std::numeric_limits<double>::max)(), (std::numeric_limits<double>::max)());
-    }
+  static Offset ErrorOffset() {
+    return Offset((std::numeric_limits<double>::max)(),
+                  (std::numeric_limits<double>::max)());
+  }
 
-    bool IsZero() const
-    {
-        return operator==(Offset());
-    }
+  bool IsZero() const { return operator==(Offset()); }
 
-    bool IsErrorOffset() const
-    {
-        return operator==(ErrorOffset());
-    }
+  bool IsErrorOffset() const { return operator==(ErrorOffset()); }
 
-    double GetX() const
-    {
-        return deltaX_;
-    }
+  double GetX() const { return deltaX_; }
 
-    double GetY() const
-    {
-        return deltaY_;
-    }
+  double GetY() const { return deltaY_; }
 
-    void SetX(double x, const AnimationOption& option = AnimationOption())
-    {
-        deltaX_ = x;
-        deltaXAnimationOption_ = option;
-    }
+  void SetX(double x, const AnimationOption &option = AnimationOption()) {
+    deltaX_ = x;
+    deltaXAnimationOption_ = option;
+  }
 
-    void SetY(double y, const AnimationOption& option = AnimationOption())
-    {
-        deltaY_ = y;
-        deltaYAnimationOption_ = option;
-    }
+  void SetY(double y, const AnimationOption &option = AnimationOption()) {
+    deltaY_ = y;
+    deltaYAnimationOption_ = option;
+  }
 
-    AnimationOption GetXAnimationOption() const
-    {
-        return deltaXAnimationOption_;
-    }
+  AnimationOption GetXAnimationOption() const { return deltaXAnimationOption_; }
 
-    AnimationOption GetYAnimationOption() const
-    {
-        return deltaYAnimationOption_;
-    }
+  AnimationOption GetYAnimationOption() const { return deltaYAnimationOption_; }
 
-    double GetDistance() const
-    {
-        return std::sqrt((deltaX_ * deltaX_) + (deltaY_ * deltaY_));
-    }
+  double GetDistance() const {
+    return std::sqrt((deltaX_ * deltaX_) + (deltaY_ * deltaY_));
+  }
 
-    Offset operator+(const Offset& offset) const
-    {
-        return Offset(deltaX_ + offset.deltaX_, deltaY_ + offset.deltaY_);
-    }
+  Offset operator+(const Offset &offset) const {
+    return Offset(deltaX_ + offset.deltaX_, deltaY_ + offset.deltaY_);
+  }
 
-    Offset operator+(const Size& size) const
-    {
-        return Offset(deltaX_ + size.Width(), deltaY_ + size.Height());
-    }
+  Offset operator+(const Size &size) const {
+    return Offset(deltaX_ + size.Width(), deltaY_ + size.Height());
+  }
 
-    Offset operator-(const Offset& offset) const
-    {
-        return Offset(deltaX_ - offset.deltaX_, deltaY_ - offset.deltaY_);
-    }
+  Offset operator-(const Offset &offset) const {
+    return Offset(deltaX_ - offset.deltaX_, deltaY_ - offset.deltaY_);
+  }
 
-    Offset operator-(const Size& size) const
-    {
-        return Offset(deltaX_ - size.Width(), deltaY_ - size.Height());
-    }
+  Offset operator-(const Size &size) const {
+    return Offset(deltaX_ - size.Width(), deltaY_ - size.Height());
+  }
 
-    Offset operator*(double value) const
-    {
-        return Offset(deltaX_ * value, deltaY_ * value);
-    }
+  Offset operator*(double value) const {
+    return Offset(deltaX_ * value, deltaY_ * value);
+  }
 
-    Offset operator/(double value) const
-    {
-        if (NearZero(value)) {
-            return ErrorOffset();
-        }
-        return Offset(deltaX_ / value, deltaY_ / value);
+  Offset operator/(double value) const {
+    if (NearZero(value)) {
+      return ErrorOffset();
     }
+    return Offset(deltaX_ / value, deltaY_ / value);
+  }
 
-    Offset& operator+=(const Offset& offset)
-    {
-        deltaX_ += offset.deltaX_;
-        deltaY_ += offset.deltaY_;
-        return *this;
-    }
+  Offset &operator+=(const Offset &offset) {
+    deltaX_ += offset.deltaX_;
+    deltaY_ += offset.deltaY_;
+    return *this;
+  }
 
-    Offset& operator-=(const Offset& offset)
-    {
-        deltaX_ -= offset.deltaX_;
-        deltaY_ -= offset.deltaY_;
-        return *this;
-    }
+  Offset &operator-=(const Offset &offset) {
+    deltaX_ -= offset.deltaX_;
+    deltaY_ -= offset.deltaY_;
+    return *this;
+  }
 
-    bool operator==(const Offset& offset) const
-    {
-        return NearEqual(deltaX_, offset.deltaX_) && NearEqual(deltaY_, offset.deltaY_);
-    }
+  bool operator==(const Offset &offset) const {
+    return NearEqual(deltaX_, offset.deltaX_) &&
+           NearEqual(deltaY_, offset.deltaY_);
+  }
 
-    bool operator!=(const Offset& offset) const
-    {
-        return !operator==(offset);
-    }
+  bool operator!=(const Offset &offset) const { return !operator==(offset); }
 
-    std::string ToString() const
-    {
-        std::stringstream ss;
-        ss << "Offset (" << std::fixed << std::setprecision(2) << deltaX_ << ", " << deltaY_ << ")";
-        std::string output = ss.str();
-        return output;
-    }
+  std::string ToString() const {
+    std::stringstream ss;
+    ss << "Offset (" << std::fixed << std::setprecision(2) << deltaX_ << ", "
+       << deltaY_ << ")";
+    std::string output = ss.str();
+    return output;
+  }
 
-    bool IsPositiveOffset() const
-    {
-        return deltaX_ >= 0 && deltaY_ >= 0;
-    }
+  bool IsPositiveOffset() const { return deltaX_ >= 0 && deltaY_ >= 0; }
 
 private:
-    double deltaX_ = 0.0;
-    double deltaY_ = 0.0;
-    AnimationOption deltaXAnimationOption_;
-    AnimationOption deltaYAnimationOption_;
+  double deltaX_ = 0.0;
+  double deltaY_ = 0.0;
+  AnimationOption deltaXAnimationOption_;
+  AnimationOption deltaYAnimationOption_;
 };
 } // namespace OHOS::Ace
 

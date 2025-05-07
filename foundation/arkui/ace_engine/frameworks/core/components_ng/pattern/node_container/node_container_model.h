@@ -22,22 +22,24 @@
 namespace OHOS::Ace {
 class ACE_EXPORT NodeContainerModel {
 public:
-    static NodeContainerModel* GetInstance();
-    virtual ~NodeContainerModel() = default;
+  static NodeContainerModel *GetInstance();
+  virtual ~NodeContainerModel() = default;
 
-    virtual void Create() = 0;
-    virtual void SetMakeFunction(std::function<RefPtr<NG::UINode>()>&& makeFunc) = 0;
-    virtual void SetOnResize(std::function<void(const NG::SizeF& size)>&& resizeFunc) = 0;
-    virtual void SetOnAppear(std::function<void()>&& onAppearCallback) = 0;
-    virtual void SetOnDisAppear(std::function<void()>&& onDisAppearCallback) = 0;
-    virtual void SetOnTouchEvent(TouchEventFunc &&touchEventFunc) = 0;
-    virtual void BindController(std::function<void()>&& resetFunc) = 0;
-    virtual void ResetController() = 0;
-    virtual void FireMakeNode() = 0;
+  virtual void Create() = 0;
+  virtual void
+  SetMakeFunction(std::function<RefPtr<NG::UINode>()> &&makeFunc) = 0;
+  virtual void
+  SetOnResize(std::function<void(const NG::SizeF &size)> &&resizeFunc) = 0;
+  virtual void SetOnAppear(std::function<void()> &&onAppearCallback) = 0;
+  virtual void SetOnDisAppear(std::function<void()> &&onDisAppearCallback) = 0;
+  virtual void SetOnTouchEvent(TouchEventFunc &&touchEventFunc) = 0;
+  virtual void BindController(std::function<void()> &&resetFunc) = 0;
+  virtual void ResetController() = 0;
+  virtual void FireMakeNode() = 0;
 
 private:
-    static std::unique_ptr<NodeContainerModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<NodeContainerModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

@@ -35,21 +35,23 @@
 namespace OHOS::Ace {
 class ACE_EXPORT SymbolModel {
 public:
-    static SymbolModel* GetInstance();
-    virtual ~SymbolModel() = default;
+  static SymbolModel *GetInstance();
+  virtual ~SymbolModel() = default;
 
-    virtual void Create(const uint32_t& id) = 0;
-    virtual void SetFontWeight(const Ace::FontWeight& value) = 0;
-    virtual void SetFontSize(const CalcDimension& value) = 0;
-    virtual void SetSymbolRenderingStrategy(const std::uint32_t renderingStrategy) = 0;
-    virtual void SetFontColor(std::vector<Color>& symbolColor) = 0;
-    virtual void SetSymbolEffect(const std::uint32_t effectStrategy) = 0;
-    virtual void SetClipEdge() = 0;
-    virtual void SetSymbolEffectOptions(NG::SymbolEffectOptions& symbolEffectOptions) = 0;
+  virtual void Create(const uint32_t &id) = 0;
+  virtual void SetFontWeight(const Ace::FontWeight &value) = 0;
+  virtual void SetFontSize(const CalcDimension &value) = 0;
+  virtual void
+  SetSymbolRenderingStrategy(const std::uint32_t renderingStrategy) = 0;
+  virtual void SetFontColor(std::vector<Color> &symbolColor) = 0;
+  virtual void SetSymbolEffect(const std::uint32_t effectStrategy) = 0;
+  virtual void SetClipEdge() = 0;
+  virtual void
+  SetSymbolEffectOptions(NG::SymbolEffectOptions &symbolEffectOptions) = 0;
 
 private:
-    static std::unique_ptr<SymbolModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<SymbolModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

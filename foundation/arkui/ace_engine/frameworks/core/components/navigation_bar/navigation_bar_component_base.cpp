@@ -20,74 +20,77 @@
 
 namespace OHOS::Ace {
 
-RefPtr<ButtonComponent> NavigationBarComponentBase::BuildIconButton(const RefPtr<NavigationBarTheme>& theme,
-    const Dimension& width, const Dimension& height, const IconImage& icon, const EventMarker& clickMarker)
-{
-    std::list<RefPtr<Component>> buttonChildren;
-    buttonChildren.emplace_back(icon.image);
-    auto button = AceType::MakeRefPtr<ButtonComponent>(buttonChildren);
-    button->SetType(ButtonType::NORMAL);
-    button->SetWidth(width);
-    button->SetHeight(height);
-    button->SetBackgroundColor(theme->GetButtonNormalColor());
-    button->SetClickedColor(theme->GetButtonPressedColor());
-    button->SetFocusColor(theme->GetButtonFocusColor());
-    button->SetHoverColor(theme->GetButtonHoverColor());
-    button->SetClickedEventId(clickMarker);
-    button->SetRectRadius(theme->GetButtonCornerRadius());
-    return button;
+RefPtr<ButtonComponent> NavigationBarComponentBase::BuildIconButton(
+    const RefPtr<NavigationBarTheme> &theme, const Dimension &width,
+    const Dimension &height, const IconImage &icon,
+    const EventMarker &clickMarker) {
+  std::list<RefPtr<Component>> buttonChildren;
+  buttonChildren.emplace_back(icon.image);
+  auto button = AceType::MakeRefPtr<ButtonComponent>(buttonChildren);
+  button->SetType(ButtonType::NORMAL);
+  button->SetWidth(width);
+  button->SetHeight(height);
+  button->SetBackgroundColor(theme->GetButtonNormalColor());
+  button->SetClickedColor(theme->GetButtonPressedColor());
+  button->SetFocusColor(theme->GetButtonFocusColor());
+  button->SetHoverColor(theme->GetButtonHoverColor());
+  button->SetClickedEventId(clickMarker);
+  button->SetRectRadius(theme->GetButtonCornerRadius());
+  return button;
 }
 
 RefPtr<TextComponent> NavigationBarComponentBase::BuildTitleText(
-    const std::string& value, const Color& color, const Dimension& fontSize, const FontWeight& fontWeight)
-{
-    auto text = AceType::MakeRefPtr<TextComponent>(value);
-    TextStyle textStyle;
-    textStyle.SetTextColor(color);
-    textStyle.SetFontSize(fontSize);
-    textStyle.SetAllowScale(false);
-    textStyle.SetFontWeight(fontWeight);
-    textStyle.SetMaxLines(1);
-    textStyle.SetTextOverflow(TextOverflow::ELLIPSIS);
-    text->SetTextStyle(textStyle);
-    return text;
+    const std::string &value, const Color &color, const Dimension &fontSize,
+    const FontWeight &fontWeight) {
+  auto text = AceType::MakeRefPtr<TextComponent>(value);
+  TextStyle textStyle;
+  textStyle.SetTextColor(color);
+  textStyle.SetFontSize(fontSize);
+  textStyle.SetAllowScale(false);
+  textStyle.SetFontWeight(fontWeight);
+  textStyle.SetMaxLines(1);
+  textStyle.SetTextOverflow(TextOverflow::ELLIPSIS);
+  text->SetTextStyle(textStyle);
+  return text;
 }
 
-RefPtr<PaddingComponent> NavigationBarComponentBase::BuildPadding(double size, bool isVertical)
-{
-    auto padding = AceType::MakeRefPtr<PaddingComponent>();
-    Edge edge;
-    if (isVertical) {
-        edge.SetBottom(Dimension(size, DimensionUnit::VP));
-    } else {
-        edge.SetRight(Dimension(size, DimensionUnit::VP));
-    }
-    padding->SetPadding(edge);
-    return padding;
+RefPtr<PaddingComponent>
+NavigationBarComponentBase::BuildPadding(double size, bool isVertical) {
+  auto padding = AceType::MakeRefPtr<PaddingComponent>();
+  Edge edge;
+  if (isVertical) {
+    edge.SetBottom(Dimension(size, DimensionUnit::VP));
+  } else {
+    edge.SetRight(Dimension(size, DimensionUnit::VP));
+  }
+  padding->SetPadding(edge);
+  return padding;
 }
 
-RefPtr<ComposedComponent> NavigationBarComponentBase::GenerateAccessibilityComposed(
-    int32_t parentId, const std::string& name, const RefPtr<Component>& child)
-{
-    const auto& pipelineContext = context_.Upgrade();
-    if (!pipelineContext) {
-        return nullptr;
-    }
-
-    const auto& accessibilityManager = pipelineContext->GetAccessibilityManager();
-    if (accessibilityManager) {
-        auto composedId = accessibilityManager->GenerateNextAccessibilityId();
-        auto node = accessibilityManager->CreateSpecializedNode(name, composedId, parentId);
-        if (node) {
-            node->SetFocusableState(true);
-        }
-        auto box = AceType::MakeRefPtr<BoxComponent>();
-        box->SetChild(child);
-        auto composed = AceType::MakeRefPtr<ComposedComponent>(std::to_string(composedId), name, box);
-        composed->MarkNeedUpdate();
-        return composed;
-    }
+RefPtr<ComposedComponent>
+NavigationBarComponentBase::GenerateAccessibilityComposed(
+    int32_t parentId, const std::string &name, const RefPtr<Component> &child) {
+  const auto &pipelineContext = context_.Upgrade();
+  if (!pipelineContext) {
     return nullptr;
+  }
+
+  const auto &accessibilityManager = pipelineContext->GetAccessibilityManager();
+  if (accessibilityManager) {
+    auto composedId = accessibilityManager->GenerateNextAccessibilityId();
+    auto node =
+        accessibilityManager->CreateSpecializedNode(name, composedId, parentId);
+    if (node) {
+      node->SetFocusableState(true);
+    }
+    auto box = AceType::MakeRefPtr<BoxComponent>();
+    box->SetChild(child);
+    auto composed = AceType::MakeRefPtr<ComposedComponent>(
+        std::to_string(composedId), name, box);
+    composed->MarkNeedUpdate();
+    return composed;
+  }
+  return nullptr;
 }
 
 } // namespace OHOS::Ace

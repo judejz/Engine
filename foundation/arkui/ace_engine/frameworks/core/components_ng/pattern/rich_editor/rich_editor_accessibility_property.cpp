@@ -17,12 +17,8 @@
 
 #include "core/components_ng/base/frame_node.h"
 
-
 namespace OHOS::Ace::NG {
 
-bool RichEditorAccessibilityProperty::IsEditable() const
-{
-    return true;
-}
+bool RichEditorAccessibilityProperty::IsEditable() const { return true; }
 
 } // namespace OHOS::Ace::NG

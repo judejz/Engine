@@ -20,19 +20,20 @@
 
 namespace OHOS::Ace::NG {
 class SearchTextFieldPattern final : public TextFieldPattern {
-    DECLARE_ACE_TYPE(SearchTextFieldPattern, TextFieldPattern);
+  DECLARE_ACE_TYPE(SearchTextFieldPattern, TextFieldPattern);
 
 public:
-    SearchTextFieldPattern() = default;
-    ~SearchTextFieldPattern() override = default;
+  SearchTextFieldPattern() = default;
+  ~SearchTextFieldPattern() override = default;
 
-    RefPtr<FocusHub> GetFocusHub() const override;
-    void PerformAction(TextInputAction action, bool forceCloseKeyboard = true) override;
-    TextInputAction GetDefaultTextInputAction() const override;
-    void InitDragEvent() override;
-    void ApplyNormalTheme() override;
-    bool IsTextEditableForStylus() const override;
-    bool IsNeedProcessAutoFill() override;
+  RefPtr<FocusHub> GetFocusHub() const override;
+  void PerformAction(TextInputAction action,
+                     bool forceCloseKeyboard = true) override;
+  TextInputAction GetDefaultTextInputAction() const override;
+  void InitDragEvent() override;
+  void ApplyNormalTheme() override;
+  bool IsTextEditableForStylus() const override;
+  bool IsNeedProcessAutoFill() override;
 };
 } // namespace OHOS::Ace::NG
 

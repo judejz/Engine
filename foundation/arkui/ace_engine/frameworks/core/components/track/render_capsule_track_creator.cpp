@@ -16,16 +16,15 @@
 #include "rosen_render_capsule_track.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderCapsuleTrack::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderCapsuleTrack::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderCapsuleTrack>();
+    return AceType::MakeRefPtr<RosenRenderCapsuleTrack>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

@@ -32,56 +32,59 @@ class RSModifierContext;
 
 class RSCanvasRenderNode : public RSRenderNode {
 public:
-    using WeakPtr = std::weak_ptr<RSCanvasRenderNode>;
-    using SharedPtr = std::shared_ptr<RSCanvasRenderNode>;
-    static inline constexpr RSRenderNodeType Type = RSRenderNodeType::CANVAS_NODE;
+  using WeakPtr = std::weak_ptr<RSCanvasRenderNode>;
+  using SharedPtr = std::shared_ptr<RSCanvasRenderNode>;
+  static inline constexpr RSRenderNodeType Type = RSRenderNodeType::CANVAS_NODE;
 
-    virtual ~RSCanvasRenderNode();
+  virtual ~RSCanvasRenderNode();
 
-    void UpdateRecording(std::shared_ptr<Drawing::DrawCmdList> drawCmds,
-        RSModifierType type, bool isSingleFrameComposer = false);
-    void ClearRecording();
+  void UpdateRecording(std::shared_ptr<Drawing::DrawCmdList> drawCmds,
+                       RSModifierType type, bool isSingleFrameComposer = false);
+  void ClearRecording();
 
-    void ProcessRenderBeforeChildren(RSPaintFilterCanvas& canvas) override;
-    void ProcessRenderAfterChildren(RSPaintFilterCanvas& canvas) override;
-    void ProcessTransitionBeforeChildren(RSPaintFilterCanvas& canvas) override;
-    void ProcessAnimatePropertyBeforeChildren(RSPaintFilterCanvas& canvas, bool includeProperty) override;
-    void ProcessRenderContents(RSPaintFilterCanvas& canvas) override;
-    void ProcessAnimatePropertyAfterChildren(RSPaintFilterCanvas& canvas) override;
-    void ProcessTransitionAfterChildren(RSPaintFilterCanvas& canvas) override;
+  void ProcessRenderBeforeChildren(RSPaintFilterCanvas &canvas) override;
+  void ProcessRenderAfterChildren(RSPaintFilterCanvas &canvas) override;
+  void ProcessTransitionBeforeChildren(RSPaintFilterCanvas &canvas) override;
+  void ProcessAnimatePropertyBeforeChildren(RSPaintFilterCanvas &canvas,
+                                            bool includeProperty) override;
+  void ProcessRenderContents(RSPaintFilterCanvas &canvas) override;
+  void
+  ProcessAnimatePropertyAfterChildren(RSPaintFilterCanvas &canvas) override;
+  void ProcessTransitionAfterChildren(RSPaintFilterCanvas &canvas) override;
 
-    void QuickPrepare(const std::shared_ptr<RSNodeVisitor>& visitor) override;
-    void Prepare(const std::shared_ptr<RSNodeVisitor>& visitor) override;
-    void Process(const std::shared_ptr<RSNodeVisitor>& visitor) override;
+  void QuickPrepare(const std::shared_ptr<RSNodeVisitor> &visitor) override;
+  void Prepare(const std::shared_ptr<RSNodeVisitor> &visitor) override;
+  void Process(const std::shared_ptr<RSNodeVisitor> &visitor) override;
 
-    RSB_EXPORT void ProcessShadowBatching(RSPaintFilterCanvas& canvas);
+  RSB_EXPORT void ProcessShadowBatching(RSPaintFilterCanvas &canvas);
 
-    bool OpincGetNodeSupportFlag() override;
+  bool OpincGetNodeSupportFlag() override;
 
-    RSRenderNodeType GetType() const override
-    {
-        return RSRenderNodeType::CANVAS_NODE;
-    }
+  RSRenderNodeType GetType() const override {
+    return RSRenderNodeType::CANVAS_NODE;
+  }
 
-    void OnTreeStateChanged() override;
+  void OnTreeStateChanged() override;
 
 protected:
-    explicit RSCanvasRenderNode(NodeId id,
-        const std::weak_ptr<RSContext>& context = {}, bool isTextureExportNode = false);
+  explicit RSCanvasRenderNode(NodeId id,
+                              const std::weak_ptr<RSContext> &context = {},
+                              bool isTextureExportNode = false);
 
 private:
-    void ApplyDrawCmdModifier(RSModifierContext& context, RSModifierType type);
-    void InternalDrawContent(RSPaintFilterCanvas& canvas, bool needApplyMatrix);
+  void ApplyDrawCmdModifier(RSModifierContext &context, RSModifierType type);
+  void InternalDrawContent(RSPaintFilterCanvas &canvas, bool needApplyMatrix);
 
-    void PropertyDrawableRender(RSPaintFilterCanvas& canvas, bool includeProperty);
-    void DrawShadow(RSModifierContext& context, RSPaintFilterCanvas& canvas);
+  void PropertyDrawableRender(RSPaintFilterCanvas &canvas,
+                              bool includeProperty);
+  void DrawShadow(RSModifierContext &context, RSPaintFilterCanvas &canvas);
 
-    RSPaintFilterCanvas::SaveStatus canvasNodeSaveCount_;
+  RSPaintFilterCanvas::SaveStatus canvasNodeSaveCount_;
 
-    friend class RSCanvasNodeCommandHelper;
-    friend class RSColorfulShadowDrawable;
-    friend class RSRenderTransition;
-    friend class RSPropertiesPainter;
+  friend class RSCanvasNodeCommandHelper;
+  friend class RSColorfulShadowDrawable;
+  friend class RSRenderTransition;
+  friend class RSPropertiesPainter;
 };
 } // namespace Rosen
 } // namespace OHOS

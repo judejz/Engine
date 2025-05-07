@@ -15,20 +15,20 @@
 
 #include "rs_surface_factory.h"
 
+#include "ohos/rs_render_surface_ohos.h"
 #include "render_context_base.h"
 #include "utils/log.h"
-#include "ohos/rs_render_surface_ohos.h"
 
 namespace OHOS {
 namespace Rosen {
-std::shared_ptr<RSRenderSurface> RSSurfaceFactory::CreateRSSurface(const PlatformName& platformName,
-    const sptr<Surface>& surface, std::shared_ptr<DrawingContext> drawingContext)
-{
-    std::shared_ptr<RSRenderSurface> rsSurface;
-    if (platformName == PlatformName::OHOS) {
-        rsSurface = std::make_shared<RSRenderSurfaceOhos>(surface, drawingContext);
-    }
-    return rsSurface;
+std::shared_ptr<RSRenderSurface> RSSurfaceFactory::CreateRSSurface(
+    const PlatformName &platformName, const sptr<Surface> &surface,
+    std::shared_ptr<DrawingContext> drawingContext) {
+  std::shared_ptr<RSRenderSurface> rsSurface;
+  if (platformName == PlatformName::OHOS) {
+    rsSurface = std::make_shared<RSRenderSurfaceOhos>(surface, drawingContext);
+  }
+  return rsSurface;
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

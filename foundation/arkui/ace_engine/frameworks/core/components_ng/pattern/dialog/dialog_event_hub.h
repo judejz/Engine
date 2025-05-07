@@ -25,30 +25,26 @@ namespace OHOS::Ace::NG {
 using DialogOnCancelEvent = std::function<void()>;
 
 class DialogEventHub : public EventHub {
-    DECLARE_ACE_TYPE(DialogEventHub, EventHub)
+  DECLARE_ACE_TYPE(DialogEventHub, EventHub)
 
 public:
-    DialogEventHub() = default;
-    ~DialogEventHub() override = default;
+  DialogEventHub() = default;
+  ~DialogEventHub() override = default;
 
-    void SetOnCancel(const DialogOnCancelEvent& event)
-    {
-        onCancel_ = event;
-    }
+  void SetOnCancel(const DialogOnCancelEvent &event) { onCancel_ = event; }
 
-    void FireCancelEvent() const;
+  void FireCancelEvent() const;
 
-    void SetOnSuccess(const std::function<void(int32_t, int32_t)>& event)
-    {
-        onSuccess_ = event;
-    }
+  void SetOnSuccess(const std::function<void(int32_t, int32_t)> &event) {
+    onSuccess_ = event;
+  }
 
-    void FireSuccessEvent(int32_t buttonIdx);
+  void FireSuccessEvent(int32_t buttonIdx);
 
 private:
-    DialogOnCancelEvent onCancel_;
-    // used in Prompt to return promise
-    std::function<void(int32_t, int32_t)> onSuccess_;
+  DialogOnCancelEvent onCancel_;
+  // used in Prompt to return promise
+  std::function<void(int32_t, int32_t)> onSuccess_;
 };
 
 } // namespace OHOS::Ace::NG

@@ -26,58 +26,60 @@ BroadcastManager::BroadcastManager() {}
 
 BroadcastManager::~BroadcastManager() {}
 
-bool BroadcastManager::SendBroadcast(const BroadcastInfo &info, const std::map<std::string, bool> &param)
-{
-    return SendBroadcastEx(info, param);
+bool BroadcastManager::SendBroadcast(const BroadcastInfo &info,
+                                     const std::map<std::string, bool> &param) {
+  return SendBroadcastEx(info, param);
 }
 
-bool BroadcastManager::SendBroadcast(const BroadcastInfo &info, const std::map<std::string, int32_t> &param)
-{
-    return SendBroadcastEx(info, param);
+bool BroadcastManager::SendBroadcast(
+    const BroadcastInfo &info, const std::map<std::string, int32_t> &param) {
+  return SendBroadcastEx(info, param);
 }
 
-bool BroadcastManager::SendBroadcast(const BroadcastInfo &info, const std::map<std::string, int64_t> &param)
-{
-    return SendBroadcastEx(info, param);
+bool BroadcastManager::SendBroadcast(
+    const BroadcastInfo &info, const std::map<std::string, int64_t> &param) {
+  return SendBroadcastEx(info, param);
 }
 
-bool BroadcastManager::SendBroadcast(const BroadcastInfo &info, const std::map<std::string, std::string> &param)
-{
-    return SendBroadcastEx(info, param);
+bool BroadcastManager::SendBroadcast(
+    const BroadcastInfo &info,
+    const std::map<std::string, std::string> &param) {
+  return SendBroadcastEx(info, param);
 }
 
 template <typename T>
-bool BroadcastManager::SendBroadcastEx(const BroadcastInfo &info, const std::map<std::string, T> &param)
-{
-    if (info.action.empty()) {
-        NETMGR_LOG_E("The parameter of action is empty");
-        return false;
-    }
-    NETMGR_LOG_I("Net Send broadcast: %{public}s", info.action.c_str());
-    AAFwk::Want want;
-    want.SetAction(info.action);
-    for (const auto &x : param) {
-        want.SetParam(x.first, x.second);
-    }
+bool BroadcastManager::SendBroadcastEx(const BroadcastInfo &info,
+                                       const std::map<std::string, T> &param) {
+  if (info.action.empty()) {
+    NETMGR_LOG_E("The parameter of action is empty");
+    return false;
+  }
+  NETMGR_LOG_I("Net Send broadcast: %{public}s", info.action.c_str());
+  AAFwk::Want want;
+  want.SetAction(info.action);
+  for (const auto &x : param) {
+    want.SetParam(x.first, x.second);
+  }
 
-    EventFwk::CommonEventData eventData;
-    eventData.SetWant(want);
-    eventData.SetCode(info.code);
-    eventData.SetData(info.data);
-    EventFwk::CommonEventPublishInfo publishInfo;
-    publishInfo.SetOrdered(info.ordered);
-    if (!info.permission.empty()) {
-        publishInfo.SetSubscriberPermissions({info.permission});
-    }
+  EventFwk::CommonEventData eventData;
+  eventData.SetWant(want);
+  eventData.SetCode(info.code);
+  eventData.SetData(info.data);
+  EventFwk::CommonEventPublishInfo publishInfo;
+  publishInfo.SetOrdered(info.ordered);
+  if (!info.permission.empty()) {
+    publishInfo.SetSubscriberPermissions({info.permission});
+  }
 
-    bool publishResult = EventFwk::CommonEventManager::PublishCommonEvent(eventData, publishInfo, nullptr);
-    if (publishResult) {
-        NETMGR_LOG_D("Send broadcast is successfull");
-    } else {
-        NETMGR_LOG_D("Send broadcast is failed");
-    }
+  bool publishResult = EventFwk::CommonEventManager::PublishCommonEvent(
+      eventData, publishInfo, nullptr);
+  if (publishResult) {
+    NETMGR_LOG_D("Send broadcast is successfull");
+  } else {
+    NETMGR_LOG_D("Send broadcast is failed");
+  }
 
-    return publishResult;
+  return publishResult;
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

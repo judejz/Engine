@@ -24,53 +24,56 @@
 
 namespace OHOS::Ace::NG {
 class RichEditorOverlayModifier : public TextOverlayModifier {
-    DECLARE_ACE_TYPE(RichEditorOverlayModifier, TextOverlayModifier)
+  DECLARE_ACE_TYPE(RichEditorOverlayModifier, TextOverlayModifier)
 
 public:
-    RichEditorOverlayModifier(const WeakPtr<OHOS::Ace::NG::Pattern>& pattern,
-        const WeakPtr<ScrollBarOverlayModifier>& scrollbarOverlayModifier, WeakPtr<ScrollEdgeEffect>&& edgeEffect);
-    void SetCaretOffsetAndHeight(const OffsetF& cursorOffset, float height);
-    void SetCaretColor(uint32_t caretColor);
-    void SetSelectedBackgroundColor(uint32_t selectedBackgroundColor);
-    void SetCaretWidth(float width);
-    void SetCaretVisible(bool value);
-    void SetScrollOffset(float value);
-    void SetScrollBarOpacityType(int32_t type);
-    void SetTextHeight(float value);
-    void SetFrameSize(const SizeF& value);
-    void SetPreviewTextDecorationColor(const Color& value);
-    void SetPreviewTextUnderlineWidth(float value);
-    void SetShowPreviewTextDecoration(bool value);
-    void SetPreviewTextStyle(const PreviewTextStyle& value);
-    float GetCaretHeight() const;
-    float GetCaretWidth() const;
-    OffsetF GetCaretOffset() const;
-    void onDraw(DrawingContext& drawingContext) override;
-    void UpdateScrollBar(PaintWrapper* paintWrapper);
-private:
-    void PaintPreviewTextDecoration(DrawingContext& drawingContext) const;
-    void PaintCaret(DrawingContext& drawingContext) const;
-    void PaintScrollBar(DrawingContext& context);
-    void PaintEdgeEffect(const SizeF& frameSize, RSCanvas& canvas);
+  RichEditorOverlayModifier(
+      const WeakPtr<OHOS::Ace::NG::Pattern> &pattern,
+      const WeakPtr<ScrollBarOverlayModifier> &scrollbarOverlayModifier,
+      WeakPtr<ScrollEdgeEffect> &&edgeEffect);
+  void SetCaretOffsetAndHeight(const OffsetF &cursorOffset, float height);
+  void SetCaretColor(uint32_t caretColor);
+  void SetSelectedBackgroundColor(uint32_t selectedBackgroundColor);
+  void SetCaretWidth(float width);
+  void SetCaretVisible(bool value);
+  void SetScrollOffset(float value);
+  void SetScrollBarOpacityType(int32_t type);
+  void SetTextHeight(float value);
+  void SetFrameSize(const SizeF &value);
+  void SetPreviewTextDecorationColor(const Color &value);
+  void SetPreviewTextUnderlineWidth(float value);
+  void SetShowPreviewTextDecoration(bool value);
+  void SetPreviewTextStyle(const PreviewTextStyle &value);
+  float GetCaretHeight() const;
+  float GetCaretWidth() const;
+  OffsetF GetCaretOffset() const;
+  void onDraw(DrawingContext &drawingContext) override;
+  void UpdateScrollBar(PaintWrapper *paintWrapper);
 
-    RefPtr<PropertyBool> caretVisible_;
-    RefPtr<PropertyOffsetF> caretOffset_;
-    RefPtr<PropertyFloat> caretHeight_;
-    RefPtr<PropertyFloat> caretWidth_;
-    RefPtr<PropertyInt> caretColor_;
-    RefPtr<PropertyInt> selectedBackgroundColor_;
-    RefPtr<PropertyFloat> scrollOffset_;
-    RefPtr<PropertyInt> scrollBarOpacityType_;
-    RefPtr<PropertyFloat> textHeight_;
-    WeakPtr<Pattern> pattern_;
-    WeakPtr<ScrollEdgeEffect> edgeEffect_;
-    WeakPtr<ScrollBarOverlayModifier> scrollBarOverlayModifier_;
-    RefPtr<PropertySizeF> frameSize_;
-    RefPtr<PropertyColor> previewTextDecorationColor_;
-    RefPtr<PropertyFloat> previewTextUnderlineWidth_;
-    RefPtr<PropertyBool> showPreviewTextDecoration_;
-    PreviewTextStyle previewTextStyle_;
-    ACE_DISALLOW_COPY_AND_MOVE(RichEditorOverlayModifier);
+private:
+  void PaintPreviewTextDecoration(DrawingContext &drawingContext) const;
+  void PaintCaret(DrawingContext &drawingContext) const;
+  void PaintScrollBar(DrawingContext &context);
+  void PaintEdgeEffect(const SizeF &frameSize, RSCanvas &canvas);
+
+  RefPtr<PropertyBool> caretVisible_;
+  RefPtr<PropertyOffsetF> caretOffset_;
+  RefPtr<PropertyFloat> caretHeight_;
+  RefPtr<PropertyFloat> caretWidth_;
+  RefPtr<PropertyInt> caretColor_;
+  RefPtr<PropertyInt> selectedBackgroundColor_;
+  RefPtr<PropertyFloat> scrollOffset_;
+  RefPtr<PropertyInt> scrollBarOpacityType_;
+  RefPtr<PropertyFloat> textHeight_;
+  WeakPtr<Pattern> pattern_;
+  WeakPtr<ScrollEdgeEffect> edgeEffect_;
+  WeakPtr<ScrollBarOverlayModifier> scrollBarOverlayModifier_;
+  RefPtr<PropertySizeF> frameSize_;
+  RefPtr<PropertyColor> previewTextDecorationColor_;
+  RefPtr<PropertyFloat> previewTextUnderlineWidth_;
+  RefPtr<PropertyBool> showPreviewTextDecoration_;
+  PreviewTextStyle previewTextStyle_;
+  ACE_DISALLOW_COPY_AND_MOVE(RichEditorOverlayModifier);
 };
 } // namespace OHOS::Ace::NG
 #endif

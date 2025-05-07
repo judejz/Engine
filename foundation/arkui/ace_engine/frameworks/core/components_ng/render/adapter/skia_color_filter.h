@@ -25,15 +25,15 @@ namespace OHOS::Ace::NG {
 
 // Paint is interface for drawing styles.
 class SkiaColorFilter : public ColorFilter {
-    DECLARE_ACE_TYPE(NG::SkiaColorFilter, NG::ColorFilter)
+  DECLARE_ACE_TYPE(NG::SkiaColorFilter, NG::ColorFilter)
 public:
-    explicit SkiaColorFilter(const float rowMajor[20]);
-    ~SkiaColorFilter() override = default;
+  explicit SkiaColorFilter(const float rowMajor[20]);
+  ~SkiaColorFilter() override = default;
 
-    sk_sp<SkColorFilter> GetSkColorFilter() const;
+  sk_sp<SkColorFilter> GetSkColorFilter() const;
 
 private:
-    sk_sp<SkColorFilter> rawColorFilter_;
+  sk_sp<SkColorFilter> rawColorFilter_;
 };
 
 } // namespace OHOS::Ace::NG

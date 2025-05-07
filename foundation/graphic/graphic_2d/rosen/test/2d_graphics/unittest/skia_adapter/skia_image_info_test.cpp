@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
 #include "skia_adapter/skia_image_info.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -25,10 +25,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaImageInfoTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaImageInfoTest::SetUpTestCase() {}
@@ -42,17 +42,16 @@ void SkiaImageInfoTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaImageInfoTest, ConvertToSkColorType001, TestSize.Level1)
-{
-    SkiaImageInfo::ConvertToSkColorType(ColorType::COLORTYPE_UNKNOWN);
-    SkiaImageInfo::ConvertToSkColorType(ColorType::COLORTYPE_ALPHA_8);
-    SkiaImageInfo::ConvertToSkColorType(ColorType::COLORTYPE_RGB_565);
-    SkiaImageInfo::ConvertToSkColorType(ColorType::COLORTYPE_ARGB_4444);
-    SkiaImageInfo::ConvertToSkColorType(ColorType::COLORTYPE_RGBA_8888);
-    SkiaImageInfo::ConvertToSkColorType(ColorType::COLORTYPE_BGRA_8888);
-    SkiaImageInfo::ConvertToSkColorType(ColorType::COLORTYPE_RGBA_F16);
-    SkiaImageInfo::ConvertToSkColorType(ColorType::COLORTYPE_N32);
-    SkiaImageInfo::ConvertToSkColorType(ColorType::COLORTYPE_RGBA_1010102);
+HWTEST_F(SkiaImageInfoTest, ConvertToSkColorType001, TestSize.Level1) {
+  SkiaImageInfo::ConvertToSkColorType(ColorType::COLORTYPE_UNKNOWN);
+  SkiaImageInfo::ConvertToSkColorType(ColorType::COLORTYPE_ALPHA_8);
+  SkiaImageInfo::ConvertToSkColorType(ColorType::COLORTYPE_RGB_565);
+  SkiaImageInfo::ConvertToSkColorType(ColorType::COLORTYPE_ARGB_4444);
+  SkiaImageInfo::ConvertToSkColorType(ColorType::COLORTYPE_RGBA_8888);
+  SkiaImageInfo::ConvertToSkColorType(ColorType::COLORTYPE_BGRA_8888);
+  SkiaImageInfo::ConvertToSkColorType(ColorType::COLORTYPE_RGBA_F16);
+  SkiaImageInfo::ConvertToSkColorType(ColorType::COLORTYPE_N32);
+  SkiaImageInfo::ConvertToSkColorType(ColorType::COLORTYPE_RGBA_1010102);
 }
 
 /**
@@ -61,12 +60,11 @@ HWTEST_F(SkiaImageInfoTest, ConvertToSkColorType001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaImageInfoTest, ConvertToSkAlphaType001, TestSize.Level1)
-{
-    SkiaImageInfo::ConvertToSkAlphaType(AlphaType::ALPHATYPE_UNKNOWN);
-    SkiaImageInfo::ConvertToSkAlphaType(AlphaType::ALPHATYPE_OPAQUE);
-    SkiaImageInfo::ConvertToSkAlphaType(AlphaType::ALPHATYPE_PREMUL);
-    SkiaImageInfo::ConvertToSkAlphaType(AlphaType::ALPHATYPE_UNPREMUL);
+HWTEST_F(SkiaImageInfoTest, ConvertToSkAlphaType001, TestSize.Level1) {
+  SkiaImageInfo::ConvertToSkAlphaType(AlphaType::ALPHATYPE_UNKNOWN);
+  SkiaImageInfo::ConvertToSkAlphaType(AlphaType::ALPHATYPE_OPAQUE);
+  SkiaImageInfo::ConvertToSkAlphaType(AlphaType::ALPHATYPE_PREMUL);
+  SkiaImageInfo::ConvertToSkAlphaType(AlphaType::ALPHATYPE_UNPREMUL);
 }
 
 /**
@@ -75,10 +73,9 @@ HWTEST_F(SkiaImageInfoTest, ConvertToSkAlphaType001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaImageInfoTest, ConvertToSkImageInfo001, TestSize.Level1)
-{
-    ImageInfo info;
-    SkiaImageInfo::ConvertToSkImageInfo(info);
+HWTEST_F(SkiaImageInfoTest, ConvertToSkImageInfo001, TestSize.Level1) {
+  ImageInfo info;
+  SkiaImageInfo::ConvertToSkImageInfo(info);
 }
 
 /**
@@ -87,16 +84,15 @@ HWTEST_F(SkiaImageInfoTest, ConvertToSkImageInfo001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaImageInfoTest, ConvertToColorType001, TestSize.Level1)
-{
-    SkiaImageInfo::ConvertToColorType(SkColorType::kUnknown_SkColorType);
-    SkiaImageInfo::ConvertToColorType(SkColorType::kAlpha_8_SkColorType);
-    SkiaImageInfo::ConvertToColorType(SkColorType::kRGB_565_SkColorType);
-    SkiaImageInfo::ConvertToColorType(SkColorType::kARGB_4444_SkColorType);
-    SkiaImageInfo::ConvertToColorType(SkColorType::kRGBA_8888_SkColorType);
-    SkiaImageInfo::ConvertToColorType(SkColorType::kBGRA_8888_SkColorType);
-    SkiaImageInfo::ConvertToColorType(SkColorType::kRGBA_F16_SkColorType);
-    SkiaImageInfo::ConvertToColorType(SkColorType::kRGBA_1010102_SkColorType);
+HWTEST_F(SkiaImageInfoTest, ConvertToColorType001, TestSize.Level1) {
+  SkiaImageInfo::ConvertToColorType(SkColorType::kUnknown_SkColorType);
+  SkiaImageInfo::ConvertToColorType(SkColorType::kAlpha_8_SkColorType);
+  SkiaImageInfo::ConvertToColorType(SkColorType::kRGB_565_SkColorType);
+  SkiaImageInfo::ConvertToColorType(SkColorType::kARGB_4444_SkColorType);
+  SkiaImageInfo::ConvertToColorType(SkColorType::kRGBA_8888_SkColorType);
+  SkiaImageInfo::ConvertToColorType(SkColorType::kBGRA_8888_SkColorType);
+  SkiaImageInfo::ConvertToColorType(SkColorType::kRGBA_F16_SkColorType);
+  SkiaImageInfo::ConvertToColorType(SkColorType::kRGBA_1010102_SkColorType);
 }
 
 /**
@@ -105,12 +101,11 @@ HWTEST_F(SkiaImageInfoTest, ConvertToColorType001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaImageInfoTest, ConvertToAlphaType001, TestSize.Level1)
-{
-    SkiaImageInfo::ConvertToAlphaType(SkAlphaType::kUnknown_SkAlphaType);
-    SkiaImageInfo::ConvertToAlphaType(SkAlphaType::kOpaque_SkAlphaType);
-    SkiaImageInfo::ConvertToAlphaType(SkAlphaType::kPremul_SkAlphaType);
-    SkiaImageInfo::ConvertToAlphaType(SkAlphaType::kUnpremul_SkAlphaType);
+HWTEST_F(SkiaImageInfoTest, ConvertToAlphaType001, TestSize.Level1) {
+  SkiaImageInfo::ConvertToAlphaType(SkAlphaType::kUnknown_SkAlphaType);
+  SkiaImageInfo::ConvertToAlphaType(SkAlphaType::kOpaque_SkAlphaType);
+  SkiaImageInfo::ConvertToAlphaType(SkAlphaType::kPremul_SkAlphaType);
+  SkiaImageInfo::ConvertToAlphaType(SkAlphaType::kUnpremul_SkAlphaType);
 }
 
 /**
@@ -119,10 +114,9 @@ HWTEST_F(SkiaImageInfoTest, ConvertToAlphaType001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaImageInfoTest, ConvertToRSImageInfo001, TestSize.Level1)
-{
-    SkImageInfo info;
-    SkiaImageInfo::ConvertToRSImageInfo(info);
+HWTEST_F(SkiaImageInfoTest, ConvertToRSImageInfo001, TestSize.Level1) {
+  SkImageInfo info;
+  SkiaImageInfo::ConvertToRSImageInfo(info);
 }
 
 /**
@@ -131,12 +125,11 @@ HWTEST_F(SkiaImageInfoTest, ConvertToRSImageInfo001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaImageInfoTest, ConvertToSkEncodedImageFormat001, TestSize.Level1)
-{
-    SkiaImageInfo::ConvertToSkEncodedImageFormat(EncodedImageFormat::JPEG);
-    SkiaImageInfo::ConvertToSkEncodedImageFormat(EncodedImageFormat::PNG);
-    SkiaImageInfo::ConvertToSkEncodedImageFormat(EncodedImageFormat::WEBP);
-    SkiaImageInfo::ConvertToSkEncodedImageFormat(EncodedImageFormat::UNKNOWN);
+HWTEST_F(SkiaImageInfoTest, ConvertToSkEncodedImageFormat001, TestSize.Level1) {
+  SkiaImageInfo::ConvertToSkEncodedImageFormat(EncodedImageFormat::JPEG);
+  SkiaImageInfo::ConvertToSkEncodedImageFormat(EncodedImageFormat::PNG);
+  SkiaImageInfo::ConvertToSkEncodedImageFormat(EncodedImageFormat::WEBP);
+  SkiaImageInfo::ConvertToSkEncodedImageFormat(EncodedImageFormat::UNKNOWN);
 }
 } // namespace Drawing
 } // namespace Rosen

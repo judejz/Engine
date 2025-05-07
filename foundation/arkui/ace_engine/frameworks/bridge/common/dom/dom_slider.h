@@ -25,53 +25,52 @@
 namespace OHOS::Ace::Framework {
 
 class DOMSlider final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMSlider, DOMNode);
+  DECLARE_ACE_TYPE(DOMSlider, DOMNode);
 
 public:
-    DOMSlider(NodeId nodeId, const std::string& nodeName);
-    ~DOMSlider() override = default;
+  DOMSlider(NodeId nodeId, const std::string &nodeName);
+  ~DOMSlider() override = default;
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
-    void CallSpecializedMethod(const std::string& method, const std::string& args) override;
+  void CallSpecializedMethod(const std::string &method,
+                             const std::string &args) override;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return paddingChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override { return paddingChild_; }
 
 protected:
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
-    void PrepareSpecializedComponent() override;
-    void ResetInitializedStyle() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
+  void PrepareSpecializedComponent() override;
+  void ResetInitializedStyle() override;
 
 private:
+  RefPtr<TrackComponent> trackChild_;
+  RefPtr<BlockComponent> blockChild_;
+  RefPtr<SliderComponent> sliderChild_;
+  RefPtr<WatchSliderComponent> watchSliderChild_;
+  RefPtr<PaddingComponent> paddingChild_;
 
-    RefPtr<TrackComponent> trackChild_;
-    RefPtr<BlockComponent> blockChild_;
-    RefPtr<SliderComponent> sliderChild_;
-    RefPtr<WatchSliderComponent> watchSliderChild_;
-    RefPtr<PaddingComponent> paddingChild_;
+  double min_ = 0.0;
+  double max_ = 100.0;
+  double step_ = 1.0;
+  double val_ = 0.0;
+  Dimension paddingLeft_ = 32.0_vp;
+  Dimension paddingRight_ = 32.0_vp;
+  Color color_;
+  Color selectColor_;
+  Color blockColor_;
+  EventMarker onMoveEndEventId_;
 
-    double min_ = 0.0;
-    double max_ = 100.0;
-    double step_ = 1.0;
-    double val_ = 0.0;
-    Dimension paddingLeft_ = 32.0_vp;
-    Dimension paddingRight_ = 32.0_vp;
-    Color color_;
-    Color selectColor_;
-    Color blockColor_;
-    EventMarker onMoveEndEventId_;
-
-    std::string minIconUrl_;
-    std::string maxIconUrl_;
-    SliderMode mode_ = SliderMode::OUTSET;
-    bool isContinuous_ = true;
-    bool showSteps_ = false;
-    bool showTips_ = false;
+  std::string minIconUrl_;
+  std::string maxIconUrl_;
+  SliderMode mode_ = SliderMode::OUTSET;
+  bool isContinuous_ = true;
+  bool showSteps_ = false;
+  bool showTips_ = false;
 };
 
 } // namespace OHOS::Ace::Framework

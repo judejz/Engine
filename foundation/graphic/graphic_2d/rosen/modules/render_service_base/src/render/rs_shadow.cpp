@@ -23,109 +23,55 @@ RSShadow::RSShadow() {}
 
 RSShadow::~RSShadow() {}
 
-void RSShadow::SetColor(Color color)
-{
-    color_ = color;
+void RSShadow::SetColor(Color color) { color_ = color; }
+
+void RSShadow::SetOffsetX(float offsetX) { offsetX_ = offsetX; }
+
+void RSShadow::SetOffsetY(float offsetY) { offsetY_ = offsetY; }
+
+void RSShadow::SetAlpha(float alpha) {
+  color_.SetAlpha(std::clamp(alpha, 0.0f, 1.0f) * UINT8_MAX);
 }
 
-void RSShadow::SetOffsetX(float offsetX)
-{
-    offsetX_ = offsetX;
+void RSShadow::SetElevation(float elevation) { elevation_ = elevation; }
+
+void RSShadow::SetRadius(float radius) { radius_ = radius; }
+
+void RSShadow::SetPath(const std::shared_ptr<RSPath> &path) { path_ = path; }
+
+void RSShadow::SetMask(bool mask) { imageMask_ = mask; }
+
+void RSShadow::SetIsFilled(bool isFilled) { isFilled_ = isFilled; }
+
+void RSShadow::SetColorStrategy(int colorStrategy) {
+  colorStrategy_ = colorStrategy;
 }
 
-void RSShadow::SetOffsetY(float offsetY)
-{
-    offsetY_ = offsetY;
+const Color &RSShadow::GetColor() const { return color_; }
+
+float RSShadow::GetOffsetX() const { return offsetX_; }
+
+float RSShadow::GetOffsetY() const { return offsetY_; }
+
+float RSShadow::GetAlpha() const {
+  return static_cast<float>(color_.GetAlpha()) / UINT8_MAX;
 }
 
-void RSShadow::SetAlpha(float alpha)
-{
-    color_.SetAlpha(std::clamp(alpha, 0.0f, 1.0f) * UINT8_MAX);
-}
+float RSShadow::GetElevation() const { return elevation_; }
 
-void RSShadow::SetElevation(float elevation)
-{
-    elevation_ = elevation;
-}
+float RSShadow::GetRadius() const { return radius_; }
 
-void RSShadow::SetRadius(float radius)
-{
-    radius_ = radius;
-}
+const std::shared_ptr<RSPath> &RSShadow::GetPath() const { return path_; }
 
-void RSShadow::SetPath(const std::shared_ptr<RSPath>& path)
-{
-    path_ = path;
-}
+bool RSShadow::GetMask() const { return imageMask_; }
 
-void RSShadow::SetMask(bool mask)
-{
-    imageMask_ = mask;
-}
+bool RSShadow::GetIsFilled() const { return isFilled_; }
 
-void RSShadow::SetIsFilled(bool isFilled)
-{
-    isFilled_ = isFilled;
-}
+int RSShadow::GetColorStrategy() const { return colorStrategy_; }
 
-void RSShadow::SetColorStrategy(int colorStrategy)
-{
-    colorStrategy_ = colorStrategy;
-}
-
-const Color& RSShadow::GetColor() const
-{
-    return color_;
-}
-
-float RSShadow::GetOffsetX() const
-{
-    return offsetX_;
-}
-
-float RSShadow::GetOffsetY() const
-{
-    return offsetY_;
-}
-
-float RSShadow::GetAlpha() const
-{
-    return static_cast<float>(color_.GetAlpha()) / UINT8_MAX;
-}
-
-float RSShadow::GetElevation() const
-{
-    return elevation_;
-}
-
-float RSShadow::GetRadius() const
-{
-    return radius_;
-}
-
-const std::shared_ptr<RSPath>& RSShadow::GetPath() const
-{
-    return path_;
-}
-
-bool RSShadow::GetMask() const
-{
-    return imageMask_;
-}
-
-bool RSShadow::GetIsFilled() const
-{
-    return isFilled_;
-}
-
-int RSShadow::GetColorStrategy() const
-{
-    return colorStrategy_;
-}
-
-bool RSShadow::IsValid() const
-{
-    return (ROSEN_GNE(GetElevation(), 0.f) && ROSEN_GNE(GetAlpha(), 0.f)) || (ROSEN_GNE(GetRadius(), 0.f));
+bool RSShadow::IsValid() const {
+  return (ROSEN_GNE(GetElevation(), 0.f) && ROSEN_GNE(GetAlpha(), 0.f)) ||
+         (ROSEN_GNE(GetRadius(), 0.f));
 }
 
 } // namespace Rosen

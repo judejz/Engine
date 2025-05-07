@@ -19,9 +19,8 @@
 
 namespace OHOS::Ace::Platform {
 
-RefPtr<FontPlatform> FontPlatformProxyImpl::GetFontPlatform() const
-{
-    return AceType::MakeRefPtr<FontPlatformImpl>();
+RefPtr<FontPlatform> FontPlatformProxyImpl::GetFontPlatform() const {
+  return AceType::MakeRefPtr<FontPlatformImpl>();
 }
 
 } // namespace OHOS::Ace::Platform

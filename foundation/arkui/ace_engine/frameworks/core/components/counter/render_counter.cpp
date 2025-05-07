@@ -20,25 +20,22 @@
 
 namespace OHOS::Ace {
 
-void RenderCounter::Update(const RefPtr<Component>& component)
-{
-    component_ = component;
-    MarkNeedLayout();
+void RenderCounter::Update(const RefPtr<Component> &component) {
+  component_ = component;
+  MarkNeedLayout();
 }
 
-RefPtr<RenderNode> RenderCounter::Create()
-{
-    return AceType::MakeRefPtr<RenderCounter>();
+RefPtr<RenderNode> RenderCounter::Create() {
+  return AceType::MakeRefPtr<RenderCounter>();
 }
 
-void RenderCounter::PerformLayout()
-{
-    if (!GetChildren().empty()) {
-        const auto& child = GetChildren().front();
-        child->Layout(GetLayoutParam());
-        auto childSize = child->GetLayoutSize();
-        SetLayoutSize(childSize);
-    }
+void RenderCounter::PerformLayout() {
+  if (!GetChildren().empty()) {
+    const auto &child = GetChildren().front();
+    child->Layout(GetLayoutParam());
+    auto childSize = child->GetLayoutSize();
+    SetLayoutSize(childSize);
+  }
 }
 
 } // namespace OHOS::Ace

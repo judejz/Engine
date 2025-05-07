@@ -22,37 +22,35 @@
 namespace OHOS::Ace {
 
 class SvgLineComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(SvgLineComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(SvgLineComponent, ComponentGroup);
 
 public:
-    SvgLineComponent();
-    explicit SvgLineComponent(const std::list<RefPtr<Component>>& children);
-    ~SvgLineComponent() override = default;
-    void InitDeclaration();
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
-    void SetX1(const Dimension& x1);
-    void SetX2(const Dimension& x2);
-    void SetY1(const Dimension& y1);
-    void SetY2(const Dimension& y2);
-    const Dimension& GetX1() const;
-    const Dimension& GetX2() const;
-    const Dimension& GetY1() const;
-    const Dimension& GetY2() const;
-    void SetDeclaration(const RefPtr<SvgLineDeclaration>& declaration);
+  SvgLineComponent();
+  explicit SvgLineComponent(const std::list<RefPtr<Component>> &children);
+  ~SvgLineComponent() override = default;
+  void InitDeclaration();
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  void SetX1(const Dimension &x1);
+  void SetX2(const Dimension &x2);
+  void SetY1(const Dimension &y1);
+  void SetY2(const Dimension &y2);
+  const Dimension &GetX1() const;
+  const Dimension &GetX2() const;
+  const Dimension &GetY1() const;
+  const Dimension &GetY2() const;
+  void SetDeclaration(const RefPtr<SvgLineDeclaration> &declaration);
 
-    const RefPtr<SvgLineDeclaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
+  const RefPtr<SvgLineDeclaration> &GetDeclaration() const {
+    return declaration_;
+  }
 
-    void Inherit(const RefPtr<SvgBaseDeclaration>& parent)
-    {
-        declaration_->Inherit(parent);
-    }
+  void Inherit(const RefPtr<SvgBaseDeclaration> &parent) {
+    declaration_->Inherit(parent);
+  }
 
 private:
-    RefPtr<SvgLineDeclaration> declaration_;
+  RefPtr<SvgLineDeclaration> declaration_;
 };
 
 } // namespace OHOS::Ace

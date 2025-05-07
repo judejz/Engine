@@ -23,147 +23,150 @@
 
 namespace OHOS::Ace {
 
-void ToolBarItemElement::Prepare(const WeakPtr<Element>& parent)
-{
-    RenderElement::Prepare(parent);
-    if (renderNode_) {
-        auto renderToolBarItem = AceType::DynamicCast<RenderToolBarItem>(renderNode_);
-        if (renderToolBarItem) {
-            renderToolBarItem->Initialize();
-            renderToolBarItem->SetTargetMenuCallBack(
-                [weak = WeakClaim(this)](const Offset& leftTop, const Offset& rightBottom) {
-                    auto toolBarItemElement = weak.Upgrade();
-                    if (toolBarItemElement) {
-                        toolBarItemElement->OnTargetCallback(leftTop, rightBottom);
-                    }
-                });
-        }
-    }
-}
-
-void ToolBarItemElement::Update()
-{
-    if (popup_) {
-        popup_->ClearAllOptions();
-        popup_ = nullptr;
-    }
-    RefPtr<ToolBarItemComponent> toolBarItemComponent = AceType::DynamicCast<ToolBarItemComponent>(component_);
-    if (!toolBarItemComponent) {
-        LOGE("ToolBarItemElement::Update: get ToolBarItemComponent failed!");
-        return;
-    }
-    isEndItem_ = toolBarItemComponent->GetIsEndItem();
-    if (isEndItem_) {
-        optionChildrenCallBack_ = toolBarItemComponent->GetOptionChildrenCallBack();
-        if (optionChildrenCallBack_ && renderNode_) {
-            auto renderToolBarItem = AceType::DynamicCast<RenderToolBarItem>(renderNode_);
-            if (renderToolBarItem) {
-                InitSelectPopup();
-                renderToolBarItem->Initialize();
+void ToolBarItemElement::Prepare(const WeakPtr<Element> &parent) {
+  RenderElement::Prepare(parent);
+  if (renderNode_) {
+    auto renderToolBarItem =
+        AceType::DynamicCast<RenderToolBarItem>(renderNode_);
+    if (renderToolBarItem) {
+      renderToolBarItem->Initialize();
+      renderToolBarItem->SetTargetMenuCallBack(
+          [weak = WeakClaim(this)](const Offset &leftTop,
+                                   const Offset &rightBottom) {
+            auto toolBarItemElement = weak.Upgrade();
+            if (toolBarItemElement) {
+              toolBarItemElement->OnTargetCallback(leftTop, rightBottom);
             }
-        }
+          });
     }
-    SoleChildElement::Update();
+  }
 }
 
-void ToolBarItemElement::InitSelectPopup()
-{
-    if (!popup_) {
-        popup_ = AceType::MakeRefPtr<SelectPopupComponent>();
-        popup_->InitTheme(GetThemeManager());
+void ToolBarItemElement::Update() {
+  if (popup_) {
+    popup_->ClearAllOptions();
+    popup_ = nullptr;
+  }
+  RefPtr<ToolBarItemComponent> toolBarItemComponent =
+      AceType::DynamicCast<ToolBarItemComponent>(component_);
+  if (!toolBarItemComponent) {
+    LOGE("ToolBarItemElement::Update: get ToolBarItemComponent failed!");
+    return;
+  }
+  isEndItem_ = toolBarItemComponent->GetIsEndItem();
+  if (isEndItem_) {
+    optionChildrenCallBack_ = toolBarItemComponent->GetOptionChildrenCallBack();
+    if (optionChildrenCallBack_ && renderNode_) {
+      auto renderToolBarItem =
+          AceType::DynamicCast<RenderToolBarItem>(renderNode_);
+      if (renderToolBarItem) {
+        InitSelectPopup();
+        renderToolBarItem->Initialize();
+      }
     }
-    if (optionChildrenCallBack_) {
-        std::list<RefPtr<Component>> children = optionChildrenCallBack_();
-        if (children.empty()) {
+  }
+  SoleChildElement::Update();
+}
+
+void ToolBarItemElement::InitSelectPopup() {
+  if (!popup_) {
+    popup_ = AceType::MakeRefPtr<SelectPopupComponent>();
+    popup_->InitTheme(GetThemeManager());
+  }
+  if (optionChildrenCallBack_) {
+    std::list<RefPtr<Component>> children = optionChildrenCallBack_();
+    if (children.empty()) {
+      return;
+    }
+    for (const auto &pos : children) {
+      RefPtr<OptionComponent> option =
+          AceType::DynamicCast<OptionComponent>(pos);
+      if (option) {
+        option->InitTheme(GetThemeManager());
+        option->SetSelectable(false);
+        popup_->AppendSelectOption(option);
+      }
+    }
+    popup_->SetOptionClickedCallback(
+        [weak = WeakClaim(this)](std::size_t index) {
+          auto refPtr = weak.Upgrade();
+          if (!refPtr) {
             return;
-        }
-        for (const auto& pos : children) {
-            RefPtr<OptionComponent> option = AceType::DynamicCast<OptionComponent>(pos);
-            if (option) {
-                option->InitTheme(GetThemeManager());
-                option->SetSelectable(false);
-                popup_->AppendSelectOption(option);
-            }
-        }
-        popup_->SetOptionClickedCallback([weak = WeakClaim(this)](std::size_t index) {
-            auto refPtr = weak.Upgrade();
-            if (!refPtr) {
-                return;
-            }
-            refPtr->OnOptionCallback(index);
+          }
+          refPtr->OnOptionCallback(index);
         });
-    }
+  }
 }
 
-void ToolBarItemElement::OnOptionCallback(std::size_t index)
-{
-    if (popup_) {
-        auto option = popup_->GetSelectOption(index);
-        if (!option) {
-            LOGE("option of the index is null.");
-            return;
-        }
-        auto onClick = AceAsyncEvent<void()>::Create(option->GetClickEventForToolBarItem(), context_);
-        if (onClick) {
-            onClick();
-        }
+void ToolBarItemElement::OnOptionCallback(std::size_t index) {
+  if (popup_) {
+    auto option = popup_->GetSelectOption(index);
+    if (!option) {
+      LOGE("option of the index is null.");
+      return;
     }
+    auto onClick = AceAsyncEvent<void()>::Create(
+        option->GetClickEventForToolBarItem(), context_);
+    if (onClick) {
+      onClick();
+    }
+  }
 }
 
-void ToolBarItemElement::OnTargetCallback(const Offset& leftTop, const Offset& rightBottom)
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("context is null.");
-        return;
-    }
+void ToolBarItemElement::OnTargetCallback(const Offset &leftTop,
+                                          const Offset &rightBottom) {
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("context is null.");
+    return;
+  }
 
-    auto stack = context->GetLastStack();
-    if (!stack) {
-        LOGE("can not get last stack.");
-        return;
-    }
+  auto stack = context->GetLastStack();
+  if (!stack) {
+    LOGE("can not get last stack.");
+    return;
+  }
 
-    if (!popup_) {
-        LOGE("can not get popup component.");
-        return;
-    }
-    popup_->ShowDialog(stack, leftTop, rightBottom, false);
+  if (!popup_) {
+    LOGE("can not get popup component.");
+    return;
+  }
+  popup_->ShowDialog(stack, leftTop, rightBottom, false);
 }
 
-void ToolBarItemElement::OnFocus()
-{
-    const auto& renderToolBarItem = AceType::DynamicCast<RenderToolBarItem>(renderNode_);
-    if (!renderToolBarItem) {
-        return;
-    }
-    renderToolBarItem->ChangeStatus(RenderStatus::FOCUS);
-    renderToolBarItem->SetFocusEventFlag(true);
-    renderToolBarItem->MarkNeedLayout();
+void ToolBarItemElement::OnFocus() {
+  const auto &renderToolBarItem =
+      AceType::DynamicCast<RenderToolBarItem>(renderNode_);
+  if (!renderToolBarItem) {
+    return;
+  }
+  renderToolBarItem->ChangeStatus(RenderStatus::FOCUS);
+  renderToolBarItem->SetFocusEventFlag(true);
+  renderToolBarItem->MarkNeedLayout();
 }
 
-void ToolBarItemElement::OnBlur()
-{
-    const auto& renderToolBarItem = AceType::DynamicCast<RenderToolBarItem>(renderNode_);
-    if (!renderToolBarItem) {
-        return;
-    }
-    renderToolBarItem->SetFocusEventFlag(false);
-    renderToolBarItem->MarkNeedLayout();
-    auto focusAnimation = renderToolBarItem->GetFocusAnimation();
-    if (!focusAnimation) {
-        return;
-    }
-    focusAnimation->CancelFocusAnimation();
+void ToolBarItemElement::OnBlur() {
+  const auto &renderToolBarItem =
+      AceType::DynamicCast<RenderToolBarItem>(renderNode_);
+  if (!renderToolBarItem) {
+    return;
+  }
+  renderToolBarItem->SetFocusEventFlag(false);
+  renderToolBarItem->MarkNeedLayout();
+  auto focusAnimation = renderToolBarItem->GetFocusAnimation();
+  if (!focusAnimation) {
+    return;
+  }
+  focusAnimation->CancelFocusAnimation();
 }
 
-void ToolBarItemElement::OnClick()
-{
-    const auto& renderToolBarItem = AceType::DynamicCast<RenderToolBarItem>(renderNode_);
-    if (!renderToolBarItem) {
-        return;
-    }
-    renderToolBarItem->HandleClickEvent();
+void ToolBarItemElement::OnClick() {
+  const auto &renderToolBarItem =
+      AceType::DynamicCast<RenderToolBarItem>(renderNode_);
+  if (!renderToolBarItem) {
+    return;
+  }
+  renderToolBarItem->HandleClickEvent();
 }
 
 } // namespace OHOS::Ace

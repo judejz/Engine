@@ -22,60 +22,41 @@
 namespace OHOS {
 class MockIRemoteObject : public IRemoteObject {
 public:
-    MockIRemoteObject() : IRemoteObject(u"mock_i_remote_object") {}
+  MockIRemoteObject() : IRemoteObject(u"mock_i_remote_object") {}
 
-    ~MockIRemoteObject() {}
+  ~MockIRemoteObject() {}
 
-    int32_t GetObjectRefCount() override
-    {
-        return 0;
-    }
+  int32_t GetObjectRefCount() override { return 0; }
 
-    int SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override
-    {
-        return 0;
-    }
+  int SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                  MessageOption &option) override {
+    return 0;
+  }
 
-    bool IsProxyObject() const override
-    {
-        return true;
-    }
+  bool IsProxyObject() const override { return true; }
 
-    bool CheckObjectLegality() const override
-    {
-        return true;
-    }
+  bool CheckObjectLegality() const override { return true; }
 
-    bool AddDeathRecipient(const sptr<DeathRecipient> &recipient) override
-    {
-        return true;
-    }
+  bool AddDeathRecipient(const sptr<DeathRecipient> &recipient) override {
+    return true;
+  }
 
-    bool RemoveDeathRecipient(const sptr<DeathRecipient> &recipient) override
-    {
-        return true;
-    }
+  bool RemoveDeathRecipient(const sptr<DeathRecipient> &recipient) override {
+    return true;
+  }
 
-    bool Marshalling(Parcel &parcel) const override
-    {
-        return true;
-    }
+  bool Marshalling(Parcel &parcel) const override { return true; }
 
-    sptr<IRemoteBroker> AsInterface() override
-    {
-        return nullptr;
-    }
+  sptr<IRemoteBroker> AsInterface() override { return nullptr; }
 
-    int Dump(int fd, const std::vector<std::u16string> &args) override
-    {
-        return 0;
-    }
+  int Dump(int fd, const std::vector<std::u16string> &args) override {
+    return 0;
+  }
 
-    std::u16string GetObjectDescriptor() const
-    {
-        std::u16string descriptor = std::u16string();
-        return descriptor;
-    }
+  std::u16string GetObjectDescriptor() const {
+    std::u16string descriptor = std::u16string();
+    return descriptor;
+  }
 };
 } // namespace OHOS
 #endif // TEST_FUZZTEST_MOCK_MOCK_I_REMOTE_OBJECT_H

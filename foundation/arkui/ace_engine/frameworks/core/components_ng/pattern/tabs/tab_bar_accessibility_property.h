@@ -21,36 +21,30 @@
 
 namespace OHOS::Ace::NG {
 class TabBarAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(TabBarAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(TabBarAccessibilityProperty, AccessibilityProperty);
 
 public:
-    TabBarAccessibilityProperty() = default;
+  TabBarAccessibilityProperty() = default;
 
-    ~TabBarAccessibilityProperty() override = default;
+  ~TabBarAccessibilityProperty() override = default;
 
-    bool IsScrollable() const override;
+  bool IsScrollable() const override;
 
-    int32_t GetCollectionItemCounts() const override;
+  int32_t GetCollectionItemCounts() const override;
 
-    int32_t GetBeginIndex() const override;
+  int32_t GetBeginIndex() const override;
 
-    int32_t GetCurrentIndex() const override;
+  int32_t GetCurrentIndex() const override;
 
-    int32_t GetEndIndex() const override
-    {
-        return GetCollectionItemCounts() - 1;
-    }
+  int32_t GetEndIndex() const override { return GetCollectionItemCounts() - 1; }
 
-    std::string GetAccessibilityLevel() const override
-    {
-        return Level::NO_STR;
-    }
+  std::string GetAccessibilityLevel() const override { return Level::NO_STR; }
 
 protected:
-    void SetSpecificSupportAction() override;
+  void SetSpecificSupportAction() override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(TabBarAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(TabBarAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

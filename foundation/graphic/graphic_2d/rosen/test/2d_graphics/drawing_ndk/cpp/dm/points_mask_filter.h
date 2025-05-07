@@ -24,10 +24,10 @@
 
 class PointsMaskFilter : public TestBase {
 public:
-    PointsMaskFilter();
-    ~PointsMaskFilter() override {};
+  PointsMaskFilter();
+  ~PointsMaskFilter() override{};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
 };
 #endif // POINTS_MASK_FILTER_H

@@ -29,49 +29,49 @@ namespace OHOS {
 namespace Rosen {
 class NClass {
 public:
-    NClass(const NClass &) = delete;
-    NClass &operator = (const NClass &) = delete;
-    ~NClass() {};
-    static NClass &GetInstance();
+  NClass(const NClass &) = delete;
+  NClass &operator=(const NClass &) = delete;
+  ~NClass(){};
+  static NClass &GetInstance();
 
-    static std::tuple<bool, napi_value> DefineClass(napi_env env, std::string className, napi_callback constructor,
-        std::vector<napi_property_descriptor> &&properties);
-    static bool SaveClass(napi_env env, std::string className, napi_value exClass);
-    static napi_value InstantiateClass(napi_env env, std::string className, std::vector<napi_value> args);
+  static std::tuple<bool, napi_value>
+  DefineClass(napi_env env, std::string className, napi_callback constructor,
+              std::vector<napi_property_descriptor> &&properties);
+  static bool SaveClass(napi_env env, std::string className,
+                        napi_value exClass);
+  static napi_value InstantiateClass(napi_env env, std::string className,
+                                     std::vector<napi_value> args);
 
-    template<class T> static T *GetEntityOf(napi_env env, napi_value objStat)
-    {
-        if (!env || !objStat) {
-            return nullptr;
-        }
-        T *t = nullptr;
-        napi_status status = napi_unwrap(env, objStat, (void **)&t);
-        if (status != napi_ok) {
-            return nullptr;
-        }
-        return t;
+  template <class T> static T *GetEntityOf(napi_env env, napi_value objStat) {
+    if (!env || !objStat) {
+      return nullptr;
     }
-
-    template<class T> static bool SetEntityFor(napi_env env, napi_value obj, std::unique_ptr<T> entity)
-    {
-        napi_status status = napi_wrap(
-            env,
-            obj,
-            entity.get(),
-            [](napi_env env, void *data, void *hint) {
-                auto entity = static_cast<T *>(data);
-                delete entity;
-            },
-            nullptr,
-            nullptr);
-        entity.release();
-        return status == napi_ok;
+    T *t = nullptr;
+    napi_status status = napi_unwrap(env, objStat, (void **)&t);
+    if (status != napi_ok) {
+      return nullptr;
     }
+    return t;
+  }
+
+  template <class T>
+  static bool SetEntityFor(napi_env env, napi_value obj,
+                           std::unique_ptr<T> entity) {
+    napi_status status = napi_wrap(
+        env, obj, entity.get(),
+        [](napi_env env, void *data, void *hint) {
+          auto entity = static_cast<T *>(data);
+          delete entity;
+        },
+        nullptr, nullptr);
+    entity.release();
+    return status == napi_ok;
+  }
 
 private:
-    NClass() = default;
-    std::map<std::string, napi_ref> exClassMap;
-    std::mutex exClassMapLock;
+  NClass() = default;
+  std::map<std::string, napi_ref> exClassMap;
+  std::mutex exClassMapLock;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -31,6 +31,7 @@
 #include "core/components_ng/base/geometry_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/layout/layout_wrapper.h"
+#include "core/components_ng/pattern/menu/menu_view.h"
 #include "core/components_ng/pattern/option/option_accessibility_property.h"
 #include "core/components_ng/pattern/option/option_layout_algorithm.h"
 #include "core/components_ng/pattern/option/option_pattern.h"
@@ -42,7 +43,6 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_ng/property/geometry_property.h"
 #include "core/components_ng/property/measure_property.h"
-#include "core/components_ng/pattern/menu/menu_view.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -55,69 +55,67 @@ const Dimension DIVIDER_END_MARGIN = 15.0_vp;
 
 class OptionPaintMethodTestNg : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    bool InitOptionTestNg();
-    RefPtr<FrameNode> frameNode_;
-    RefPtr<OptionPattern> optionPattern_;
-    RefPtr<OptionAccessibilityProperty> optionAccessibilityProperty_;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+  bool InitOptionTestNg();
+  RefPtr<FrameNode> frameNode_;
+  RefPtr<OptionPattern> optionPattern_;
+  RefPtr<OptionAccessibilityProperty> optionAccessibilityProperty_;
 
 protected:
-    PaintWrapper* GetPaintWrapper(RefPtr<OptionPaintProperty> paintProperty);
+  PaintWrapper *GetPaintWrapper(RefPtr<OptionPaintProperty> paintProperty);
 };
 
-void OptionPaintMethodTestNg::SetUp()
-{
-    ASSERT_TRUE(InitOptionTestNg());
+void OptionPaintMethodTestNg::SetUp() { ASSERT_TRUE(InitOptionTestNg()); }
+
+void OptionPaintMethodTestNg::TearDown() {
+  frameNode_ = nullptr;
+  optionPattern_ = nullptr;
+  optionAccessibilityProperty_ = nullptr;
+}
+void OptionPaintMethodTestNg::SetUpTestCase() {
+  MockPipelineContext::SetUp();
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  EXPECT_CALL(*themeManager, GetTheme(_))
+      .WillRepeatedly(Return(AceType::MakeRefPtr<SelectTheme>()));
 }
 
-void OptionPaintMethodTestNg::TearDown()
-{
-    frameNode_ = nullptr;
-    optionPattern_ = nullptr;
-    optionAccessibilityProperty_ = nullptr;
-}
-void OptionPaintMethodTestNg::SetUpTestCase()
-{
-    MockPipelineContext::SetUp();
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<SelectTheme>()));
+void OptionPaintMethodTestNg::TearDownTestCase() {
+  MockPipelineContext::TearDown();
 }
 
-void OptionPaintMethodTestNg::TearDownTestCase()
-{
-    MockPipelineContext::TearDown();
+PaintWrapper *OptionPaintMethodTestNg::GetPaintWrapper(
+    RefPtr<OptionPaintProperty> paintProperty) {
+  WeakPtr<RenderContext> renderContext;
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  PaintWrapper *paintWrapper =
+      new PaintWrapper(renderContext, geometryNode, paintProperty);
+  return paintWrapper;
 }
 
-PaintWrapper* OptionPaintMethodTestNg::GetPaintWrapper(RefPtr<OptionPaintProperty> paintProperty)
-{
-    WeakPtr<RenderContext> renderContext;
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    PaintWrapper* paintWrapper = new PaintWrapper(renderContext, geometryNode, paintProperty);
-    return paintWrapper;
-}
+bool OptionPaintMethodTestNg::InitOptionTestNg() {
+  frameNode_ = FrameNode::GetOrCreateFrameNode(
+      V2::OPTION_ETS_TAG, ViewStackProcessor::GetInstance()->ClaimNodeId(),
+      []() { return AceType::MakeRefPtr<OptionPattern>(0); });
+  CHECK_NULL_RETURN(frameNode_, false);
 
-bool OptionPaintMethodTestNg::InitOptionTestNg()
-{
-    frameNode_ = FrameNode::GetOrCreateFrameNode(V2::OPTION_ETS_TAG, ViewStackProcessor::GetInstance()->ClaimNodeId(),
-        []() { return AceType::MakeRefPtr<OptionPattern>(0); });
-    CHECK_NULL_RETURN(frameNode_, false);
+  optionPattern_ = frameNode_->GetPattern<OptionPattern>();
+  CHECK_NULL_RETURN(optionPattern_, false);
 
-    optionPattern_ = frameNode_->GetPattern<OptionPattern>();
-    CHECK_NULL_RETURN(optionPattern_, false);
+  auto textNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextPattern>(); });
+  CHECK_NULL_RETURN(textNode, false);
 
-    auto textNode = FrameNode::GetOrCreateFrameNode(V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        []() { return AceType::MakeRefPtr<TextPattern>(); });
-    CHECK_NULL_RETURN(textNode, false);
+  optionPattern_->SetTextNode(textNode);
 
-    optionPattern_->SetTextNode(textNode);
-
-    optionAccessibilityProperty_ = frameNode_->GetAccessibilityProperty<OptionAccessibilityProperty>();
-    CHECK_NULL_RETURN(optionAccessibilityProperty_, false);
-    return true;
+  optionAccessibilityProperty_ =
+      frameNode_->GetAccessibilityProperty<OptionAccessibilityProperty>();
+  CHECK_NULL_RETURN(optionAccessibilityProperty_, false);
+  return true;
 }
 
 /**
@@ -125,35 +123,36 @@ bool OptionPaintMethodTestNg::InitOptionTestNg()
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.color = Color::RED;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
-    /**
-     * @tc.steps: step2. Execute GetOverlayDrawFunction.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.color = Color::RED;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
+  /**
+   * @tc.steps: step2. Execute GetOverlayDrawFunction.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -161,35 +160,36 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg001, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.strokeWidth = DIVIDER_STROKE_WIDTH;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
-    /**
-     * @tc.steps: step2. Execute GetOverlayDrawFunction.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.strokeWidth = DIVIDER_STROKE_WIDTH;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
+  /**
+   * @tc.steps: step2. Execute GetOverlayDrawFunction.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -197,35 +197,36 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg002, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.startMargin = DIVIDER_START_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
-    /**
-     * @tc.steps: step2. Execute GetOverlayDrawFunction.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg003, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.startMargin = DIVIDER_START_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
+  /**
+   * @tc.steps: step2. Execute GetOverlayDrawFunction.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -233,35 +234,36 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg003, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.endMargin = DIVIDER_END_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
-    /**
-     * @tc.steps: step2. Execute GetOverlayDrawFunction.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg004, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.endMargin = DIVIDER_END_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
+  /**
+   * @tc.steps: step2. Execute GetOverlayDrawFunction.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -269,36 +271,37 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg004, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.color = Color::RED;
-    divider.strokeWidth = DIVIDER_STROKE_WIDTH;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
-    /**
-     * @tc.steps: step2. Execute GetOverlayDrawFunction.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg005, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.color = Color::RED;
+  divider.strokeWidth = DIVIDER_STROKE_WIDTH;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
+  /**
+   * @tc.steps: step2. Execute GetOverlayDrawFunction.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -306,36 +309,37 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg005, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg006, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.color = Color::RED;
-    divider.startMargin = DIVIDER_START_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
-    /**
-     * @tc.steps: step2. Execute GetOverlayDrawFunction.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg006, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.color = Color::RED;
+  divider.startMargin = DIVIDER_START_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
+  /**
+   * @tc.steps: step2. Execute GetOverlayDrawFunction.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -343,36 +347,37 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg006, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.color = Color::RED;
-    divider.endMargin = DIVIDER_END_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
-    /**
-     * @tc.steps: step2. Execute GetOverlayDrawFunction.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg007, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.color = Color::RED;
+  divider.endMargin = DIVIDER_END_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
+  /**
+   * @tc.steps: step2. Execute GetOverlayDrawFunction.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -380,36 +385,37 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg007, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg008, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.strokeWidth = DIVIDER_STROKE_WIDTH;
-    divider.startMargin = DIVIDER_START_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
-    /**
-     * @tc.steps: step2. Execute GetOverlayDrawFunction.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg008, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.strokeWidth = DIVIDER_STROKE_WIDTH;
+  divider.startMargin = DIVIDER_START_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
+  /**
+   * @tc.steps: step2. Execute GetOverlayDrawFunction.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -417,36 +423,37 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg008, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg009, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.strokeWidth = DIVIDER_STROKE_WIDTH;
-    divider.endMargin = DIVIDER_END_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
-    /**
-     * @tc.steps: step2. Execute GetOverlayDrawFunction.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg009, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.strokeWidth = DIVIDER_STROKE_WIDTH;
+  divider.endMargin = DIVIDER_END_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
+  /**
+   * @tc.steps: step2. Execute GetOverlayDrawFunction.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -454,36 +461,37 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg009, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg010, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.startMargin = DIVIDER_START_MARGIN;
-    divider.endMargin = DIVIDER_END_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
-    /**
-     * @tc.steps: step2. Execute GetOverlayDrawFunction.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg010, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.startMargin = DIVIDER_START_MARGIN;
+  divider.endMargin = DIVIDER_END_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
+  /**
+   * @tc.steps: step2. Execute GetOverlayDrawFunction.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -491,37 +499,38 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg010, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg011, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.color = Color::RED;
-    divider.strokeWidth = DIVIDER_STROKE_WIDTH;
-    divider.startMargin = DIVIDER_START_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
-    /**
-     * @tc.steps: step2. Execute GetOverlayDrawFunction.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg011, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.color = Color::RED;
+  divider.strokeWidth = DIVIDER_STROKE_WIDTH;
+  divider.startMargin = DIVIDER_START_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
+  /**
+   * @tc.steps: step2. Execute GetOverlayDrawFunction.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -529,37 +538,38 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg011, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg012, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.color = Color::RED;
-    divider.strokeWidth = DIVIDER_STROKE_WIDTH;
-    divider.endMargin = DIVIDER_END_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
-    /**
-     * @tc.steps: step2. Execute GetOverlayDrawFunction.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg012, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.color = Color::RED;
+  divider.strokeWidth = DIVIDER_STROKE_WIDTH;
+  divider.endMargin = DIVIDER_END_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
+  /**
+   * @tc.steps: step2. Execute GetOverlayDrawFunction.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -567,37 +577,38 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg012, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg013, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.color = Color::RED;
-    divider.startMargin = DIVIDER_START_MARGIN;
-    divider.endMargin = DIVIDER_END_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
-    /**
-     * @tc.steps: step2. Execute GetOverlayDrawFunction.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg013, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.color = Color::RED;
+  divider.startMargin = DIVIDER_START_MARGIN;
+  divider.endMargin = DIVIDER_END_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
+  /**
+   * @tc.steps: step2. Execute GetOverlayDrawFunction.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -605,37 +616,38 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg013, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg014, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.strokeWidth = DIVIDER_STROKE_WIDTH;
-    divider.startMargin = DIVIDER_START_MARGIN;
-    divider.endMargin = DIVIDER_END_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
-    /**
-     * @tc.steps: step2. Execute GetOverlayDrawFunction.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg014, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.strokeWidth = DIVIDER_STROKE_WIDTH;
+  divider.startMargin = DIVIDER_START_MARGIN;
+  divider.endMargin = DIVIDER_END_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(1));
+  /**
+   * @tc.steps: step2. Execute GetOverlayDrawFunction.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -643,37 +655,38 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg014, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg015, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.color = Color::RED;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
-    /**
-     * @tc.steps: step2. update hover to true.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintProp->UpdateHover(true);
-    paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg015, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.color = Color::RED;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
+  /**
+   * @tc.steps: step2. update hover to true.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintProp->UpdateHover(true);
+  paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -681,37 +694,38 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg015, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg016, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.strokeWidth = DIVIDER_STROKE_WIDTH;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
-    /**
-     * @tc.steps: step2. update hover to true.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintProp->UpdateHover(true);
-    paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg016, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.strokeWidth = DIVIDER_STROKE_WIDTH;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
+  /**
+   * @tc.steps: step2. update hover to true.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintProp->UpdateHover(true);
+  paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -719,37 +733,38 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg016, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg017, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.startMargin = DIVIDER_START_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
-    /**
-     * @tc.steps: step2. update hover to true.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintProp->UpdateHover(true);
-    paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg017, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.startMargin = DIVIDER_START_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
+  /**
+   * @tc.steps: step2. update hover to true.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintProp->UpdateHover(true);
+  paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -757,37 +772,38 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg017, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg018, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.endMargin = DIVIDER_END_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
-    /**
-     * @tc.steps: step2. update hover to true.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintProp->UpdateHover(true);
-    paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg018, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.endMargin = DIVIDER_END_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
+  /**
+   * @tc.steps: step2. update hover to true.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintProp->UpdateHover(true);
+  paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -795,38 +811,39 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg018, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg019, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.color = Color::RED;
-    divider.strokeWidth = DIVIDER_STROKE_WIDTH;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
-    /**
-     * @tc.steps: step2. update hover to true.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintProp->UpdateHover(true);
-    paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg019, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.color = Color::RED;
+  divider.strokeWidth = DIVIDER_STROKE_WIDTH;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
+  /**
+   * @tc.steps: step2. update hover to true.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintProp->UpdateHover(true);
+  paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -834,38 +851,39 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg019, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg020, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.color = Color::RED;
-    divider.startMargin = DIVIDER_START_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
-    /**
-     * @tc.steps: step2. update hover to true.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintProp->UpdateHover(true);
-    paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg020, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.color = Color::RED;
+  divider.startMargin = DIVIDER_START_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
+  /**
+   * @tc.steps: step2. update hover to true.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintProp->UpdateHover(true);
+  paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -873,38 +891,39 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg020, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg021, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.color = Color::RED;
-    divider.endMargin = DIVIDER_END_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
-    /**
-     * @tc.steps: step2. update hover to true.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintProp->UpdateHover(true);
-    paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg021, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.color = Color::RED;
+  divider.endMargin = DIVIDER_END_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
+  /**
+   * @tc.steps: step2. update hover to true.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintProp->UpdateHover(true);
+  paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -912,38 +931,39 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg021, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg022, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.strokeWidth = DIVIDER_STROKE_WIDTH;
-    divider.startMargin = DIVIDER_START_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
-    /**
-     * @tc.steps: step2. update hover to true.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintProp->UpdateHover(true);
-    paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg022, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.strokeWidth = DIVIDER_STROKE_WIDTH;
+  divider.startMargin = DIVIDER_START_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
+  /**
+   * @tc.steps: step2. update hover to true.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintProp->UpdateHover(true);
+  paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -951,38 +971,39 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg022, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg023, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.strokeWidth = DIVIDER_STROKE_WIDTH;
-    divider.endMargin = DIVIDER_END_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
-    /**
-     * @tc.steps: step2. update hover to true.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintProp->UpdateHover(true);
-    paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg023, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.strokeWidth = DIVIDER_STROKE_WIDTH;
+  divider.endMargin = DIVIDER_END_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
+  /**
+   * @tc.steps: step2. update hover to true.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintProp->UpdateHover(true);
+  paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -990,38 +1011,39 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg023, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg024, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.startMargin = DIVIDER_START_MARGIN;
-    divider.endMargin = DIVIDER_END_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
-    /**
-     * @tc.steps: step2. update hover to true.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintProp->UpdateHover(true);
-    paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg024, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.startMargin = DIVIDER_START_MARGIN;
+  divider.endMargin = DIVIDER_END_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
+  /**
+   * @tc.steps: step2. update hover to true.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintProp->UpdateHover(true);
+  paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -1029,39 +1051,40 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg024, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg025, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.color = Color::RED;
-    divider.strokeWidth = DIVIDER_STROKE_WIDTH;
-    divider.startMargin = DIVIDER_START_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
-    /**
-     * @tc.steps: step2. update hover to true.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintProp->UpdateHover(true);
-    paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg025, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.color = Color::RED;
+  divider.strokeWidth = DIVIDER_STROKE_WIDTH;
+  divider.startMargin = DIVIDER_START_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
+  /**
+   * @tc.steps: step2. update hover to true.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintProp->UpdateHover(true);
+  paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -1069,39 +1092,40 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg025, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg026, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.color = Color::RED;
-    divider.strokeWidth = DIVIDER_STROKE_WIDTH;
-    divider.endMargin = DIVIDER_END_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
-    /**
-     * @tc.steps: step2. update hover to true.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintProp->UpdateHover(true);
-    paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg026, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.color = Color::RED;
+  divider.strokeWidth = DIVIDER_STROKE_WIDTH;
+  divider.endMargin = DIVIDER_END_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
+  /**
+   * @tc.steps: step2. update hover to true.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintProp->UpdateHover(true);
+  paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -1109,39 +1133,40 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg026, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg027, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.color = Color::RED;
-    divider.startMargin = DIVIDER_START_MARGIN;
-    divider.endMargin = DIVIDER_END_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
-    /**
-     * @tc.steps: step2. update hover to true.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintProp->UpdateHover(true);
-    paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg027, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.color = Color::RED;
+  divider.startMargin = DIVIDER_START_MARGIN;
+  divider.endMargin = DIVIDER_END_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
+  /**
+   * @tc.steps: step2. update hover to true.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintProp->UpdateHover(true);
+  paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 
 /**
@@ -1149,38 +1174,39 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg027, TestSize.Level1)
  * @tc.desc: Verify ToJsonValue default value.
  * @tc.type: FUNC
  */
-HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg028, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
-     */
-    RefPtr<OptionPaintProperty> paintProp = AceType::MakeRefPtr<OptionPaintProperty>();
-    RefPtr<OptionPaintMethod> paintMethod = AceType::MakeRefPtr<OptionPaintMethod>();
-    paintProp->UpdatePress(false);
-    paintProp->UpdateHover(false);
-    paintProp->UpdateNeedDivider(true);
-    paintProp->UpdateHasIcon(true);
-    SelectDivider divider;
-    divider.strokeWidth = DIVIDER_STROKE_WIDTH;
-    divider.startMargin = DIVIDER_START_MARGIN;
-    divider.endMargin = DIVIDER_END_MARGIN;
-    paintProp->UpdateDivider(divider);
-    EXPECT_TRUE(paintProp->HasDivider());
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
-    /**
-     * @tc.steps: step2. update hover to true.
-     * @tc.expected:  return value are as expected.
-     */
-    PaintWrapper* paintWrapper = GetPaintWrapper(paintProp);
-    paintProp->UpdateHover(true);
-    paintWrapper = GetPaintWrapper(paintProp);
-    paintMethod->PaintDivider(canvas, paintWrapper);
-    auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
-    EXPECT_NE(result, nullptr);
-    delete paintWrapper;
-    paintWrapper = nullptr;
+HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg028, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. prepare paintMethod, paintProp, canvas.
+   */
+  RefPtr<OptionPaintProperty> paintProp =
+      AceType::MakeRefPtr<OptionPaintProperty>();
+  RefPtr<OptionPaintMethod> paintMethod =
+      AceType::MakeRefPtr<OptionPaintMethod>();
+  paintProp->UpdatePress(false);
+  paintProp->UpdateHover(false);
+  paintProp->UpdateNeedDivider(true);
+  paintProp->UpdateHasIcon(true);
+  SelectDivider divider;
+  divider.strokeWidth = DIVIDER_STROKE_WIDTH;
+  divider.startMargin = DIVIDER_START_MARGIN;
+  divider.endMargin = DIVIDER_END_MARGIN;
+  paintProp->UpdateDivider(divider);
+  EXPECT_TRUE(paintProp->HasDivider());
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DrawPath(_)).Times(AtLeast(0));
+  /**
+   * @tc.steps: step2. update hover to true.
+   * @tc.expected:  return value are as expected.
+   */
+  PaintWrapper *paintWrapper = GetPaintWrapper(paintProp);
+  paintProp->UpdateHover(true);
+  paintWrapper = GetPaintWrapper(paintProp);
+  paintMethod->PaintDivider(canvas, paintWrapper);
+  auto result = paintMethod->GetOverlayDrawFunction(paintWrapper);
+  EXPECT_NE(result, nullptr);
+  delete paintWrapper;
+  paintWrapper = nullptr;
 }
 } // namespace OHOS::Ace::NG

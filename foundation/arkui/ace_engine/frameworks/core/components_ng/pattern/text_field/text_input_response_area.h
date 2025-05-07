@@ -26,183 +26,173 @@
 
 namespace OHOS::Ace::NG {
 class TextInputResponseArea : public virtual AceType {
-    DECLARE_ACE_TYPE(TextInputResponseArea, AceType);
+  DECLARE_ACE_TYPE(TextInputResponseArea, AceType);
 
 public:
-    TextInputResponseArea(const WeakPtr<Pattern>& hostPattern) : hostPattern_(hostPattern) {}
-    ~TextInputResponseArea() = default;
+  TextInputResponseArea(const WeakPtr<Pattern> &hostPattern)
+      : hostPattern_(hostPattern) {}
+  ~TextInputResponseArea() = default;
 
-    virtual void InitResponseArea() = 0;
+  virtual void InitResponseArea() = 0;
 
-    virtual SizeF Measure(LayoutWrapper* layoutWrapper, int32_t index) = 0;
+  virtual SizeF Measure(LayoutWrapper *layoutWrapper, int32_t index) = 0;
 
-    virtual void Layout(LayoutWrapper* layoutWrapper, int32_t index, float& nodeWidth) = 0;
+  virtual void Layout(LayoutWrapper *layoutWrapper, int32_t index,
+                      float &nodeWidth) = 0;
 
-    virtual void Refresh() {}
+  virtual void Refresh() {}
 
-    virtual void ClearArea() {}
+  virtual void ClearArea() {}
 
-    virtual OffsetF GetChildOffset(SizeF parentSize, RectF contentRect, SizeF childSize, float nodeWidth);
+  virtual OffsetF GetChildOffset(SizeF parentSize, RectF contentRect,
+                                 SizeF childSize, float nodeWidth);
 
-    RectF GetAreaRect()
-    {
-        return areaRect_;
-    }
+  RectF GetAreaRect() { return areaRect_; }
 
-    virtual const RefPtr<FrameNode> GetFrameNode() = 0;
+  virtual const RefPtr<FrameNode> GetFrameNode() = 0;
 
-    SizeF GetFrameSize(bool withSafeArea = false);
+  SizeF GetFrameSize(bool withSafeArea = false);
 
 protected:
-    Alignment GetStackAlignment(const TextDirection& userDirection);
-    void LayoutChild(LayoutWrapper* layoutWrapper, int32_t index, float& nodeWidth);
-    WeakPtr<Pattern> hostPattern_;
-    RectF areaRect_;
+  Alignment GetStackAlignment(const TextDirection &userDirection);
+  void LayoutChild(LayoutWrapper *layoutWrapper, int32_t index,
+                   float &nodeWidth);
+  WeakPtr<Pattern> hostPattern_;
+  RectF areaRect_;
 };
 
 class PasswordResponseArea : public TextInputResponseArea {
-    DECLARE_ACE_TYPE(PasswordResponseArea, TextInputResponseArea);
+  DECLARE_ACE_TYPE(PasswordResponseArea, TextInputResponseArea);
 
 public:
-    PasswordResponseArea(const WeakPtr<Pattern>& hostPattern, bool isObscured)
-        : TextInputResponseArea(hostPattern), isObscured_(isObscured) {}
-    ~PasswordResponseArea()
-    {
-        ClearArea();
-    }
+  PasswordResponseArea(const WeakPtr<Pattern> &hostPattern, bool isObscured)
+      : TextInputResponseArea(hostPattern), isObscured_(isObscured) {}
+  ~PasswordResponseArea() { ClearArea(); }
 
-    void InitResponseArea() override;
+  void InitResponseArea() override;
 
-    SizeF Measure(LayoutWrapper* layoutWrapper, int32_t index) override;
+  SizeF Measure(LayoutWrapper *layoutWrapper, int32_t index) override;
 
-    void Layout(LayoutWrapper* layoutWrapper, int32_t index, float& nodeWidth) override;
+  void Layout(LayoutWrapper *layoutWrapper, int32_t index,
+              float &nodeWidth) override;
 
-    void AddEvent(const RefPtr<FrameNode>& node);
+  void AddEvent(const RefPtr<FrameNode> &node);
 
-    void SetObscured(bool isObscured)
-    {
-        isObscured_ = isObscured;
-        ChangeObscuredState();
-    }
+  void SetObscured(bool isObscured) {
+    isObscured_ = isObscured;
+    ChangeObscuredState();
+  }
 
-    bool IsObscured() const
-    {
-        return isObscured_;
-    }
+  bool IsObscured() const { return isObscured_; }
 
-    void Refresh() override;
+  void Refresh() override;
 
-    void ClearArea() override
-    {
-        auto hostPattern = hostPattern_.Upgrade();
-        CHECK_NULL_VOID(hostPattern);
-        auto host = hostPattern->GetHost();
-        CHECK_NULL_VOID(host);
-        CHECK_NULL_VOID(stackNode_);
-        host->RemoveChildAndReturnIndex(stackNode_);
-        passwordNode_.Reset();
-        areaRect_.Reset();
-    }
+  void ClearArea() override {
+    auto hostPattern = hostPattern_.Upgrade();
+    CHECK_NULL_VOID(hostPattern);
+    auto host = hostPattern->GetHost();
+    CHECK_NULL_VOID(host);
+    CHECK_NULL_VOID(stackNode_);
+    host->RemoveChildAndReturnIndex(stackNode_);
+    passwordNode_.Reset();
+    areaRect_.Reset();
+  }
 
-    const RefPtr<FrameNode> GetFrameNode() override;
+  const RefPtr<FrameNode> GetFrameNode() override;
 
-    void OnPasswordIconClicked();
+  void OnPasswordIconClicked();
 
 private:
-    void LoadImageSourceInfo();
-    void ChangeObscuredState();
-    ImageSourceInfo GetDefaultSourceInfo(bool isObscured);
-    void UpdateImageSource();
-    bool IsShowPasswordIcon();
-    float GetIconRightOffset();
-    float GetIconSize();
-    RefPtr<FrameNode> CreateNode();
-    std::optional<ImageSourceInfo> GetCurrentSourceInfo()
-    {
-        return isObscured_ ? hideIcon_ : showIcon_;
-    }
-    bool isObscured_ = true;
-    std::optional<ImageSourceInfo> showIcon_;
-    std::optional<ImageSourceInfo> hideIcon_;
-    RefPtr<FrameNode> stackNode_;
-    WeakPtr<FrameNode> passwordNode_;
+  void LoadImageSourceInfo();
+  void ChangeObscuredState();
+  ImageSourceInfo GetDefaultSourceInfo(bool isObscured);
+  void UpdateImageSource();
+  bool IsShowPasswordIcon();
+  float GetIconRightOffset();
+  float GetIconSize();
+  RefPtr<FrameNode> CreateNode();
+  std::optional<ImageSourceInfo> GetCurrentSourceInfo() {
+    return isObscured_ ? hideIcon_ : showIcon_;
+  }
+  bool isObscured_ = true;
+  std::optional<ImageSourceInfo> showIcon_;
+  std::optional<ImageSourceInfo> hideIcon_;
+  RefPtr<FrameNode> stackNode_;
+  WeakPtr<FrameNode> passwordNode_;
 };
 
 class UnitResponseArea : public TextInputResponseArea {
-    DECLARE_ACE_TYPE(UnitResponseArea, TextInputResponseArea);
+  DECLARE_ACE_TYPE(UnitResponseArea, TextInputResponseArea);
 
 public:
-    UnitResponseArea(const WeakPtr<Pattern>& hostPattern, const RefPtr<NG::UINode>& unitNode)
-        : TextInputResponseArea(hostPattern), unitNode_(std::move(unitNode)) {}
-    ~UnitResponseArea()
-    {
-        ClearArea();
-    }
+  UnitResponseArea(const WeakPtr<Pattern> &hostPattern,
+                   const RefPtr<NG::UINode> &unitNode)
+      : TextInputResponseArea(hostPattern), unitNode_(std::move(unitNode)) {}
+  ~UnitResponseArea() { ClearArea(); }
 
-    void InitResponseArea() override;
+  void InitResponseArea() override;
 
-    SizeF Measure(LayoutWrapper* layoutWrapper, int32_t index) override;
+  SizeF Measure(LayoutWrapper *layoutWrapper, int32_t index) override;
 
-    void Layout(LayoutWrapper* layoutWrapper, int32_t index, float& nodeWidth) override;
+  void Layout(LayoutWrapper *layoutWrapper, int32_t index,
+              float &nodeWidth) override;
 
-    const RefPtr<FrameNode> GetFrameNode() override;
+  const RefPtr<FrameNode> GetFrameNode() override;
 
-    void ClearArea() override
-    {
-        auto hostPattern = hostPattern_.Upgrade();
-        CHECK_NULL_VOID(hostPattern);
-        auto host = hostPattern->GetHost();
-        CHECK_NULL_VOID(host);
-        CHECK_NULL_VOID(unitNode_);
-        host->RemoveChildAndReturnIndex(unitNode_);
-        areaRect_.Reset();
-    }
+  void ClearArea() override {
+    auto hostPattern = hostPattern_.Upgrade();
+    CHECK_NULL_VOID(hostPattern);
+    auto host = hostPattern->GetHost();
+    CHECK_NULL_VOID(host);
+    CHECK_NULL_VOID(unitNode_);
+    host->RemoveChildAndReturnIndex(unitNode_);
+    areaRect_.Reset();
+  }
 
 private:
-    bool IsShowUnit();
-    RefPtr<NG::UINode> unitNode_;
+  bool IsShowUnit();
+  RefPtr<NG::UINode> unitNode_;
 };
 
 class CleanNodeResponseArea : public TextInputResponseArea {
-    DECLARE_ACE_TYPE(CleanNodeResponseArea, TextInputResponseArea);
+  DECLARE_ACE_TYPE(CleanNodeResponseArea, TextInputResponseArea);
 
 public:
-    CleanNodeResponseArea(const WeakPtr<Pattern>& hostPattern) : TextInputResponseArea(hostPattern) {}
-    ~CleanNodeResponseArea() = default;
+  CleanNodeResponseArea(const WeakPtr<Pattern> &hostPattern)
+      : TextInputResponseArea(hostPattern) {}
+  ~CleanNodeResponseArea() = default;
 
-    void InitResponseArea() override;
+  void InitResponseArea() override;
 
-    SizeF Measure(LayoutWrapper* layoutWrapper, int32_t index) override;
+  SizeF Measure(LayoutWrapper *layoutWrapper, int32_t index) override;
 
-    void Layout(LayoutWrapper* layoutWrapper, int32_t index, float& nodeWidth) override;
+  void Layout(LayoutWrapper *layoutWrapper, int32_t index,
+              float &nodeWidth) override;
 
-    const RefPtr<FrameNode> GetFrameNode() override;
+  const RefPtr<FrameNode> GetFrameNode() override;
 
-    void UpdateCleanNode(bool isShow);
+  void UpdateCleanNode(bool isShow);
 
-    bool IsShow() const
-    {
-        return isShow_;
-    }
+  bool IsShow() const { return isShow_; }
 
-    void ClearArea() override;
+  void ClearArea() override;
 
-    void Refresh() override;
+  void Refresh() override;
 
 private:
-    bool IsShowClean();
-    void InitClickEvent(const RefPtr<FrameNode>& frameNode);
-    void OnCleanNodeClicked();
-    RefPtr<FrameNode> CreateNode();
-    void LoadingImageProperty();
-    ImageSourceInfo CreateImageSourceInfo();
-    RefPtr<FrameNode> cleanNode_;
-    CalcDimension iconSize_ = 0.0_px;
-    std::string iconSrc_;
-    std::string bundleName_;
-    std::string moduleName_;
-    Color iconColor_;
-    bool isShow_ = false;
+  bool IsShowClean();
+  void InitClickEvent(const RefPtr<FrameNode> &frameNode);
+  void OnCleanNodeClicked();
+  RefPtr<FrameNode> CreateNode();
+  void LoadingImageProperty();
+  ImageSourceInfo CreateImageSourceInfo();
+  RefPtr<FrameNode> cleanNode_;
+  CalcDimension iconSize_ = 0.0_px;
+  std::string iconSrc_;
+  std::string bundleName_;
+  std::string moduleName_;
+  Color iconColor_;
+  bool isShow_ = false;
 };
 } // namespace OHOS::Ace::NG
 

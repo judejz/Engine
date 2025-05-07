@@ -16,10 +16,10 @@
 #include <optional>
 #include <vector>
 
-#include "gtest/gtest.h"
 #include "relative_container_common_ng.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
 #include "test/unittest/core/pattern/test_ng.h"
+#include "gtest/gtest.h"
 
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
@@ -44,17 +44,12 @@ const float CONTAINER_WIDTH = 300.0f;
 const float CONTAINER_HEIGHT = 300.0f;
 
 const std::vector<Dimension> DIMENSIONS = {
-    Dimension(50.0, DimensionUnit::VP),
-    Dimension(-10.0, DimensionUnit::VP),
+    Dimension(50.0, DimensionUnit::VP), Dimension(-10.0, DimensionUnit::VP),
     Dimension(0.5, DimensionUnit::PERCENT),
-    Dimension(-0.1, DimensionUnit::PERCENT)
-};
+    Dimension(-0.1, DimensionUnit::PERCENT)};
 const std::vector<OffsetF> OFFSETS = {
-    OffsetF(50.0f, 0.0f),
-    OffsetF(-10.0f, 0.0f),
-    OffsetF(150.0f, 0.0f),
-    OffsetF(-30.0f, 0.0f)
-};
+    OffsetF(50.0f, 0.0f), OffsetF(-10.0f, 0.0f), OffsetF(150.0f, 0.0f),
+    OffsetF(-30.0f, 0.0f)};
 
 const std::string GUIDELINE_ID = "guideline";
 const std::string CONTAINER_ID = "__container__";
@@ -62,49 +57,48 @@ const std::string CONTAINER_ID = "__container__";
 
 class RelativeContainerGuideTestNg : public testing::Test {
 public:
-    void SetUp() override;
-    void TearDown() override;
-    void CreateInstance(const std::function<void(RelativeContainerModelNG)>& callback = nullptr);
+  void SetUp() override;
+  void TearDown() override;
+  void CreateInstance(
+      const std::function<void(RelativeContainerModelNG)> &callback = nullptr);
 
-    static void SetUpTestCase();
+  static void SetUpTestCase();
 
-    static void TearDownTestSuite();
+  static void TearDownTestSuite();
 
-    RefPtr<FrameNode> frameNode_;
-    RefPtr<RelativeContainerPattern> pattern_;
-    RefPtr<RelativeContainerLayoutProperty> layoutProperty_;
+  RefPtr<FrameNode> frameNode_;
+  RefPtr<RelativeContainerPattern> pattern_;
+  RefPtr<RelativeContainerLayoutProperty> layoutProperty_;
 };
 
 void RelativeContainerGuideTestNg::SetUp() {}
 
-void RelativeContainerGuideTestNg::TearDown()
-{
-    frameNode_ = nullptr;
-    pattern_ = nullptr;
-    layoutProperty_ = nullptr;
+void RelativeContainerGuideTestNg::TearDown() {
+  frameNode_ = nullptr;
+  pattern_ = nullptr;
+  layoutProperty_ = nullptr;
 }
 
-void RelativeContainerGuideTestNg::SetUpTestCase()
-{
-    MockPipelineContext::SetUp();
+void RelativeContainerGuideTestNg::SetUpTestCase() {
+  MockPipelineContext::SetUp();
 }
 
-void RelativeContainerGuideTestNg::TearDownTestSuite()
-{
-    TestNG::TearDownTestSuite();
+void RelativeContainerGuideTestNg::TearDownTestSuite() {
+  TestNG::TearDownTestSuite();
 }
 
-void RelativeContainerGuideTestNg::CreateInstance(const std::function<void(RelativeContainerModelNG)>& callback)
-{
-    RelativeContainerModelNG model;
-    model.Create();
-    if (callback) {
-        callback(model);
-    }
-    RefPtr<UINode> element = ViewStackProcessor::GetInstance()->Finish();
-    frameNode_ = AceType::DynamicCast<FrameNode>(element);
-    pattern_ = frameNode_->GetPattern<RelativeContainerPattern>();
-    layoutProperty_ = frameNode_->GetLayoutProperty<RelativeContainerLayoutProperty>();
+void RelativeContainerGuideTestNg::CreateInstance(
+    const std::function<void(RelativeContainerModelNG)> &callback) {
+  RelativeContainerModelNG model;
+  model.Create();
+  if (callback) {
+    callback(model);
+  }
+  RefPtr<UINode> element = ViewStackProcessor::GetInstance()->Finish();
+  frameNode_ = AceType::DynamicCast<FrameNode>(element);
+  pattern_ = frameNode_->GetPattern<RelativeContainerPattern>();
+  layoutProperty_ =
+      frameNode_->GetLayoutProperty<RelativeContainerLayoutProperty>();
 }
 
 /**
@@ -112,47 +106,48 @@ void RelativeContainerGuideTestNg::CreateInstance(const std::function<void(Relat
  * @tc.desc: Set an item with Guideline with RelativeContainer and check it.
  * @tc.type: FUNC
  */
-HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest001, TestSize.Level1)
-{
-    /**
-     * set pipeline: api = 11
-     */
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    pipeline->SetMinPlatformVersion(11);
-    for (int i = 0; i < 4; i++) {
-        CreateInstance([=](RelativeContainerModelNG model) {
-            ViewAbstract::SetWidth(CalcLength(CONTAINER_WIDTH));
-            ViewAbstract::SetHeight(CalcLength(CONTAINER_HEIGHT));
-            ViewAbstract::SetInspectorId(CONTAINER_ID);
-            TextModelNG textModelFirst;
-            textModelFirst.Create("text1");
-            ViewAbstract::SetWidth(CalcLength(100.0f));
-            ViewAbstract::SetHeight(CalcLength(50.0f));
-            ViewAbstract::SetInspectorId("text1");
-            std::map<AlignDirection, AlignRule> firstTextAlignRules;
-            RelativeContainerTestUtilsNG::AddAlignRule(
-                GUIDELINE_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
-            RelativeContainerTestUtilsNG::AddAlignRule(
-                CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
-            ViewAbstract::SetAlignRules(firstTextAlignRules);
-            ViewStackProcessor::GetInstance()->Pop();
+HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest001, TestSize.Level1) {
+  /**
+   * set pipeline: api = 11
+   */
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  pipeline->SetMinPlatformVersion(11);
+  for (int i = 0; i < 4; i++) {
+    CreateInstance([=](RelativeContainerModelNG model) {
+      ViewAbstract::SetWidth(CalcLength(CONTAINER_WIDTH));
+      ViewAbstract::SetHeight(CalcLength(CONTAINER_HEIGHT));
+      ViewAbstract::SetInspectorId(CONTAINER_ID);
+      TextModelNG textModelFirst;
+      textModelFirst.Create("text1");
+      ViewAbstract::SetWidth(CalcLength(100.0f));
+      ViewAbstract::SetHeight(CalcLength(50.0f));
+      ViewAbstract::SetInspectorId("text1");
+      std::map<AlignDirection, AlignRule> firstTextAlignRules;
+      RelativeContainerTestUtilsNG::AddAlignRule(
+          GUIDELINE_ID, AlignDirection::LEFT, HorizontalAlign::START,
+          firstTextAlignRules);
+      RelativeContainerTestUtilsNG::AddAlignRule(
+          CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
+          firstTextAlignRules);
+      ViewAbstract::SetAlignRules(firstTextAlignRules);
+      ViewStackProcessor::GetInstance()->Pop();
 
-            GuidelineInfo guidelineInfo1;
-            guidelineInfo1.id = GUIDELINE_ID;
-            guidelineInfo1.direction = LineDirection::VERTICAL;
-            guidelineInfo1.start = DIMENSIONS[i];
-            std::vector<GuidelineInfo> GuidelineInfos = {
-                guidelineInfo1
-            };
-            model.SetGuideline(std::vector<GuidelineInfo> { GuidelineInfos });
-        });
-        frameNode_->SetActive();
-        frameNode_->SetLayoutDirtyMarked(true);
-        frameNode_->CreateLayoutTask();
-        frameNode_->SetActive(false);
-        EXPECT_EQ(frameNode_->GetChildByIndex(0)->GetGeometryNode()->GetFrameOffset(), OFFSETS[i]);
-    }
+      GuidelineInfo guidelineInfo1;
+      guidelineInfo1.id = GUIDELINE_ID;
+      guidelineInfo1.direction = LineDirection::VERTICAL;
+      guidelineInfo1.start = DIMENSIONS[i];
+      std::vector<GuidelineInfo> GuidelineInfos = {guidelineInfo1};
+      model.SetGuideline(std::vector<GuidelineInfo>{GuidelineInfos});
+    });
+    frameNode_->SetActive();
+    frameNode_->SetLayoutDirtyMarked(true);
+    frameNode_->CreateLayoutTask();
+    frameNode_->SetActive(false);
+    EXPECT_EQ(
+        frameNode_->GetChildByIndex(0)->GetGeometryNode()->GetFrameOffset(),
+        OFFSETS[i]);
+  }
 }
 
 /**
@@ -160,47 +155,44 @@ HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest001, TestSize.Level1)
  * @tc.desc: Set an item with Guideline with RelativeContainer and check it.
  * @tc.type: FUNC
  */
-HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest002, TestSize.Level1)
-{
-    std::vector<OffsetF> offsets = {
-        OffsetF(250.0f, 0.0f),
-        OffsetF(310.0f, 0.0f),
-        OffsetF(150.0f, 0.0f),
-        OffsetF(330.0f, 0.0f)
-    };
-    for (int i = 0; i < 4; i++) {
-        CreateInstance([=](RelativeContainerModelNG model) {
-            ViewAbstract::SetWidth(CalcLength(CONTAINER_WIDTH));
-            ViewAbstract::SetHeight(CalcLength(CONTAINER_HEIGHT));
-            ViewAbstract::SetInspectorId(CONTAINER_ID);
-            TextModelNG textModelFirst;
-            textModelFirst.Create("text1");
-            ViewAbstract::SetWidth(CalcLength(100.0f));
-            ViewAbstract::SetHeight(CalcLength(50.0f));
-            ViewAbstract::SetInspectorId("text1");
-            std::map<AlignDirection, AlignRule> firstTextAlignRules;
-            RelativeContainerTestUtilsNG::AddAlignRule(
-                GUIDELINE_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
-            RelativeContainerTestUtilsNG::AddAlignRule(
-                CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
-            ViewAbstract::SetAlignRules(firstTextAlignRules);
-            ViewStackProcessor::GetInstance()->Pop();
+HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest002, TestSize.Level1) {
+  std::vector<OffsetF> offsets = {OffsetF(250.0f, 0.0f), OffsetF(310.0f, 0.0f),
+                                  OffsetF(150.0f, 0.0f), OffsetF(330.0f, 0.0f)};
+  for (int i = 0; i < 4; i++) {
+    CreateInstance([=](RelativeContainerModelNG model) {
+      ViewAbstract::SetWidth(CalcLength(CONTAINER_WIDTH));
+      ViewAbstract::SetHeight(CalcLength(CONTAINER_HEIGHT));
+      ViewAbstract::SetInspectorId(CONTAINER_ID);
+      TextModelNG textModelFirst;
+      textModelFirst.Create("text1");
+      ViewAbstract::SetWidth(CalcLength(100.0f));
+      ViewAbstract::SetHeight(CalcLength(50.0f));
+      ViewAbstract::SetInspectorId("text1");
+      std::map<AlignDirection, AlignRule> firstTextAlignRules;
+      RelativeContainerTestUtilsNG::AddAlignRule(
+          GUIDELINE_ID, AlignDirection::LEFT, HorizontalAlign::START,
+          firstTextAlignRules);
+      RelativeContainerTestUtilsNG::AddAlignRule(
+          CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
+          firstTextAlignRules);
+      ViewAbstract::SetAlignRules(firstTextAlignRules);
+      ViewStackProcessor::GetInstance()->Pop();
 
-            GuidelineInfo guidelineInfo1;
-            guidelineInfo1.id = GUIDELINE_ID;
-            guidelineInfo1.direction = LineDirection::VERTICAL;
-            guidelineInfo1.end = DIMENSIONS[i];
-            std::vector<GuidelineInfo> GuidelineInfos = {
-                guidelineInfo1
-            };
-            model.SetGuideline(std::vector<GuidelineInfo> { GuidelineInfos });
-        });
-        frameNode_->SetActive();
-        frameNode_->SetLayoutDirtyMarked(true);
-        frameNode_->CreateLayoutTask();
-        frameNode_->SetActive(false);
-        EXPECT_EQ(frameNode_->GetChildByIndex(0)->GetGeometryNode()->GetFrameOffset(), offsets[i]);
-    }
+      GuidelineInfo guidelineInfo1;
+      guidelineInfo1.id = GUIDELINE_ID;
+      guidelineInfo1.direction = LineDirection::VERTICAL;
+      guidelineInfo1.end = DIMENSIONS[i];
+      std::vector<GuidelineInfo> GuidelineInfos = {guidelineInfo1};
+      model.SetGuideline(std::vector<GuidelineInfo>{GuidelineInfos});
+    });
+    frameNode_->SetActive();
+    frameNode_->SetLayoutDirtyMarked(true);
+    frameNode_->CreateLayoutTask();
+    frameNode_->SetActive(false);
+    EXPECT_EQ(
+        frameNode_->GetChildByIndex(0)->GetGeometryNode()->GetFrameOffset(),
+        offsets[i]);
+  }
 }
 
 /**
@@ -208,37 +200,37 @@ HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest002, TestSize.Level1)
  * @tc.desc: Set Guideline empty and check it.
  * @tc.type: FUNC
  */
-HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest003, TestSize.Level1)
-{
-    CreateInstance([](RelativeContainerModelNG model) {
-        ViewAbstract::SetWidth(CalcLength(CONTAINER_WIDTH));
-        ViewAbstract::SetHeight(CalcLength(CONTAINER_HEIGHT));
-        ViewAbstract::SetInspectorId(CONTAINER_ID);
-        TextModelNG textModelFirst;
-        textModelFirst.Create("text1");
-        ViewAbstract::SetWidth(CalcLength(100.0f));
-        ViewAbstract::SetHeight(CalcLength(50.0f));
-        ViewAbstract::SetInspectorId("text1");
-        std::map<AlignDirection, AlignRule> firstTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(
-            GUIDELINE_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(
-            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
-        ViewAbstract::SetAlignRules(firstTextAlignRules);
-        ViewStackProcessor::GetInstance()->Pop();
+HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest003, TestSize.Level1) {
+  CreateInstance([](RelativeContainerModelNG model) {
+    ViewAbstract::SetWidth(CalcLength(CONTAINER_WIDTH));
+    ViewAbstract::SetHeight(CalcLength(CONTAINER_HEIGHT));
+    ViewAbstract::SetInspectorId(CONTAINER_ID);
+    TextModelNG textModelFirst;
+    textModelFirst.Create("text1");
+    ViewAbstract::SetWidth(CalcLength(100.0f));
+    ViewAbstract::SetHeight(CalcLength(50.0f));
+    ViewAbstract::SetInspectorId("text1");
+    std::map<AlignDirection, AlignRule> firstTextAlignRules;
+    RelativeContainerTestUtilsNG::AddAlignRule(
+        GUIDELINE_ID, AlignDirection::LEFT, HorizontalAlign::START,
+        firstTextAlignRules);
+    RelativeContainerTestUtilsNG::AddAlignRule(
+        CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
+        firstTextAlignRules);
+    ViewAbstract::SetAlignRules(firstTextAlignRules);
+    ViewStackProcessor::GetInstance()->Pop();
 
-        GuidelineInfo guidelineInfo1;
-        guidelineInfo1.id = GUIDELINE_ID;
-        std::vector<GuidelineInfo> GuidelineInfos = {
-            guidelineInfo1
-        };
-        model.SetGuideline(std::vector<GuidelineInfo> { GuidelineInfos });
-    });
-    frameNode_->SetActive();
-    frameNode_->SetLayoutDirtyMarked(true);
-    frameNode_->CreateLayoutTask();
-    frameNode_->SetActive(false);
-    EXPECT_EQ(frameNode_->GetChildByIndex(0)->GetGeometryNode()->GetFrameOffset(), OffsetF(0.0f, 0.0f));
+    GuidelineInfo guidelineInfo1;
+    guidelineInfo1.id = GUIDELINE_ID;
+    std::vector<GuidelineInfo> GuidelineInfos = {guidelineInfo1};
+    model.SetGuideline(std::vector<GuidelineInfo>{GuidelineInfos});
+  });
+  frameNode_->SetActive();
+  frameNode_->SetLayoutDirtyMarked(true);
+  frameNode_->CreateLayoutTask();
+  frameNode_->SetActive(false);
+  EXPECT_EQ(frameNode_->GetChildByIndex(0)->GetGeometryNode()->GetFrameOffset(),
+            OffsetF(0.0f, 0.0f));
 }
 
 /**
@@ -246,39 +238,39 @@ HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest003, TestSize.Level1)
  * @tc.desc: Set Guideline HORIZONTAL and check it.
  * @tc.type: FUNC
  */
-HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest004, TestSize.Level1)
-{
-    CreateInstance([](RelativeContainerModelNG model) {
-        ViewAbstract::SetWidth(CalcLength(CONTAINER_WIDTH));
-        ViewAbstract::SetHeight(CalcLength(CONTAINER_HEIGHT));
-        ViewAbstract::SetInspectorId(CONTAINER_ID);
-        TextModelNG textModelFirst;
-        textModelFirst.Create("text1");
-        ViewAbstract::SetWidth(CalcLength(100.0f));
-        ViewAbstract::SetHeight(CalcLength(50.0f));
-        ViewAbstract::SetInspectorId("text1");
-        std::map<AlignDirection, AlignRule> firstTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(
-            GUIDELINE_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(
-            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
-        ViewAbstract::SetAlignRules(firstTextAlignRules);
-        ViewStackProcessor::GetInstance()->Pop();
+HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest004, TestSize.Level1) {
+  CreateInstance([](RelativeContainerModelNG model) {
+    ViewAbstract::SetWidth(CalcLength(CONTAINER_WIDTH));
+    ViewAbstract::SetHeight(CalcLength(CONTAINER_HEIGHT));
+    ViewAbstract::SetInspectorId(CONTAINER_ID);
+    TextModelNG textModelFirst;
+    textModelFirst.Create("text1");
+    ViewAbstract::SetWidth(CalcLength(100.0f));
+    ViewAbstract::SetHeight(CalcLength(50.0f));
+    ViewAbstract::SetInspectorId("text1");
+    std::map<AlignDirection, AlignRule> firstTextAlignRules;
+    RelativeContainerTestUtilsNG::AddAlignRule(
+        GUIDELINE_ID, AlignDirection::TOP, VerticalAlign::TOP,
+        firstTextAlignRules);
+    RelativeContainerTestUtilsNG::AddAlignRule(
+        CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
+        firstTextAlignRules);
+    ViewAbstract::SetAlignRules(firstTextAlignRules);
+    ViewStackProcessor::GetInstance()->Pop();
 
-        GuidelineInfo guidelineInfo1;
-        guidelineInfo1.id = GUIDELINE_ID;
-        guidelineInfo1.direction = LineDirection::HORIZONTAL;
-        guidelineInfo1.start = Dimension(50.0, DimensionUnit::VP);
-        std::vector<GuidelineInfo> GuidelineInfos = {
-            guidelineInfo1
-        };
-        model.SetGuideline(std::vector<GuidelineInfo> { GuidelineInfos });
-    });
-    frameNode_->SetActive();
-    frameNode_->SetLayoutDirtyMarked(true);
-    frameNode_->CreateLayoutTask();
-    frameNode_->SetActive(false);
-    EXPECT_EQ(frameNode_->GetChildByIndex(0)->GetGeometryNode()->GetFrameOffset(), OffsetF(0.0f, 50.0f));
+    GuidelineInfo guidelineInfo1;
+    guidelineInfo1.id = GUIDELINE_ID;
+    guidelineInfo1.direction = LineDirection::HORIZONTAL;
+    guidelineInfo1.start = Dimension(50.0, DimensionUnit::VP);
+    std::vector<GuidelineInfo> GuidelineInfos = {guidelineInfo1};
+    model.SetGuideline(std::vector<GuidelineInfo>{GuidelineInfos});
+  });
+  frameNode_->SetActive();
+  frameNode_->SetLayoutDirtyMarked(true);
+  frameNode_->CreateLayoutTask();
+  frameNode_->SetActive(false);
+  EXPECT_EQ(frameNode_->GetChildByIndex(0)->GetGeometryNode()->GetFrameOffset(),
+            OffsetF(0.0f, 50.0f));
 }
 
 /**
@@ -286,39 +278,39 @@ HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest004, TestSize.Level1)
  * @tc.desc: Set childNode vertical alignment verticalGuideline.
  * @tc.type: FUNC
  */
-HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest005, TestSize.Level1)
-{
-    CreateInstance([](RelativeContainerModelNG model) {
-        ViewAbstract::SetWidth(CalcLength(CONTAINER_WIDTH));
-        ViewAbstract::SetHeight(CalcLength(CONTAINER_HEIGHT));
-        ViewAbstract::SetInspectorId(CONTAINER_ID);
-        TextModelNG textModelFirst;
-        textModelFirst.Create("text1");
-        ViewAbstract::SetWidth(CalcLength(100.0f));
-        ViewAbstract::SetHeight(CalcLength(50.0f));
-        ViewAbstract::SetInspectorId("text1");
-        std::map<AlignDirection, AlignRule> firstTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(
-            GUIDELINE_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(
-            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
-        ViewAbstract::SetAlignRules(firstTextAlignRules);
-        ViewStackProcessor::GetInstance()->Pop();
+HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest005, TestSize.Level1) {
+  CreateInstance([](RelativeContainerModelNG model) {
+    ViewAbstract::SetWidth(CalcLength(CONTAINER_WIDTH));
+    ViewAbstract::SetHeight(CalcLength(CONTAINER_HEIGHT));
+    ViewAbstract::SetInspectorId(CONTAINER_ID);
+    TextModelNG textModelFirst;
+    textModelFirst.Create("text1");
+    ViewAbstract::SetWidth(CalcLength(100.0f));
+    ViewAbstract::SetHeight(CalcLength(50.0f));
+    ViewAbstract::SetInspectorId("text1");
+    std::map<AlignDirection, AlignRule> firstTextAlignRules;
+    RelativeContainerTestUtilsNG::AddAlignRule(
+        GUIDELINE_ID, AlignDirection::TOP, VerticalAlign::TOP,
+        firstTextAlignRules);
+    RelativeContainerTestUtilsNG::AddAlignRule(
+        CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
+        firstTextAlignRules);
+    ViewAbstract::SetAlignRules(firstTextAlignRules);
+    ViewStackProcessor::GetInstance()->Pop();
 
-        GuidelineInfo guidelineInfo1;
-        guidelineInfo1.id = GUIDELINE_ID;
-        guidelineInfo1.direction = LineDirection::VERTICAL;
-        guidelineInfo1.start = Dimension(50.0, DimensionUnit::VP);
-        std::vector<GuidelineInfo> GuidelineInfos = {
-            guidelineInfo1
-        };
-        model.SetGuideline(std::vector<GuidelineInfo> { GuidelineInfos });
-    });
-    frameNode_->SetActive();
-    frameNode_->SetLayoutDirtyMarked(true);
-    frameNode_->CreateLayoutTask();
-    frameNode_->SetActive(false);
-    EXPECT_EQ(frameNode_->GetChildByIndex(0)->GetGeometryNode()->GetFrameOffset(), OffsetF(0.0f, 0.0f));
+    GuidelineInfo guidelineInfo1;
+    guidelineInfo1.id = GUIDELINE_ID;
+    guidelineInfo1.direction = LineDirection::VERTICAL;
+    guidelineInfo1.start = Dimension(50.0, DimensionUnit::VP);
+    std::vector<GuidelineInfo> GuidelineInfos = {guidelineInfo1};
+    model.SetGuideline(std::vector<GuidelineInfo>{GuidelineInfos});
+  });
+  frameNode_->SetActive();
+  frameNode_->SetLayoutDirtyMarked(true);
+  frameNode_->CreateLayoutTask();
+  frameNode_->SetActive(false);
+  EXPECT_EQ(frameNode_->GetChildByIndex(0)->GetGeometryNode()->GetFrameOffset(),
+            OffsetF(0.0f, 0.0f));
 }
 
 /**
@@ -326,39 +318,39 @@ HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest005, TestSize.Level1)
  * @tc.desc: Set childNode horizontal alignment horizontalGuideline.
  * @tc.type: FUNC
  */
-HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest006, TestSize.Level1)
-{
-    CreateInstance([](RelativeContainerModelNG model) {
-        ViewAbstract::SetWidth(CalcLength(CONTAINER_WIDTH));
-        ViewAbstract::SetHeight(CalcLength(CONTAINER_HEIGHT));
-        ViewAbstract::SetInspectorId(CONTAINER_ID);
-        TextModelNG textModelFirst;
-        textModelFirst.Create("text1");
-        ViewAbstract::SetWidth(CalcLength(100.0f));
-        ViewAbstract::SetHeight(CalcLength(50.0f));
-        ViewAbstract::SetInspectorId("text1");
-        std::map<AlignDirection, AlignRule> firstTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(
-            GUIDELINE_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(
-            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
-        ViewAbstract::SetAlignRules(firstTextAlignRules);
-        ViewStackProcessor::GetInstance()->Pop();
+HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest006, TestSize.Level1) {
+  CreateInstance([](RelativeContainerModelNG model) {
+    ViewAbstract::SetWidth(CalcLength(CONTAINER_WIDTH));
+    ViewAbstract::SetHeight(CalcLength(CONTAINER_HEIGHT));
+    ViewAbstract::SetInspectorId(CONTAINER_ID);
+    TextModelNG textModelFirst;
+    textModelFirst.Create("text1");
+    ViewAbstract::SetWidth(CalcLength(100.0f));
+    ViewAbstract::SetHeight(CalcLength(50.0f));
+    ViewAbstract::SetInspectorId("text1");
+    std::map<AlignDirection, AlignRule> firstTextAlignRules;
+    RelativeContainerTestUtilsNG::AddAlignRule(
+        GUIDELINE_ID, AlignDirection::LEFT, HorizontalAlign::START,
+        firstTextAlignRules);
+    RelativeContainerTestUtilsNG::AddAlignRule(
+        CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
+        firstTextAlignRules);
+    ViewAbstract::SetAlignRules(firstTextAlignRules);
+    ViewStackProcessor::GetInstance()->Pop();
 
-        GuidelineInfo guidelineInfo1;
-        guidelineInfo1.id = GUIDELINE_ID;
-        guidelineInfo1.direction = LineDirection::HORIZONTAL;
-        guidelineInfo1.start = Dimension(50.0, DimensionUnit::VP);
-        std::vector<GuidelineInfo> GuidelineInfos = {
-            guidelineInfo1
-        };
-        model.SetGuideline(std::vector<GuidelineInfo> { GuidelineInfos });
-    });
-    frameNode_->SetActive();
-    frameNode_->SetLayoutDirtyMarked(true);
-    frameNode_->CreateLayoutTask();
-    frameNode_->SetActive(false);
-    EXPECT_EQ(frameNode_->GetChildByIndex(0)->GetGeometryNode()->GetFrameOffset(), OffsetF(0.0f, 0.0f));
+    GuidelineInfo guidelineInfo1;
+    guidelineInfo1.id = GUIDELINE_ID;
+    guidelineInfo1.direction = LineDirection::HORIZONTAL;
+    guidelineInfo1.start = Dimension(50.0, DimensionUnit::VP);
+    std::vector<GuidelineInfo> GuidelineInfos = {guidelineInfo1};
+    model.SetGuideline(std::vector<GuidelineInfo>{GuidelineInfos});
+  });
+  frameNode_->SetActive();
+  frameNode_->SetLayoutDirtyMarked(true);
+  frameNode_->CreateLayoutTask();
+  frameNode_->SetActive(false);
+  EXPECT_EQ(frameNode_->GetChildByIndex(0)->GetGeometryNode()->GetFrameOffset(),
+            OffsetF(0.0f, 0.0f));
 }
 
 /**
@@ -366,46 +358,46 @@ HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest006, TestSize.Level1)
  * @tc.desc: Align childNode to the left/middle/right of verticalGuideline.
  * @tc.type: FUNC
  */
-HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest007, TestSize.Level1)
-{
-    std::vector<HorizontalAlign> horizontalAligns = {
-        HorizontalAlign::START,
-        HorizontalAlign::CENTER,
-        HorizontalAlign::END
-    };
-    for (int i = 0; i < 3; i++) {
-        CreateInstance([=](RelativeContainerModelNG model) {
-            ViewAbstract::SetWidth(CalcLength(CONTAINER_WIDTH));
-            ViewAbstract::SetHeight(CalcLength(CONTAINER_HEIGHT));
-            ViewAbstract::SetInspectorId(CONTAINER_ID);
-            TextModelNG textModelFirst;
-            textModelFirst.Create("text1");
-            ViewAbstract::SetWidth(CalcLength(100.0f));
-            ViewAbstract::SetHeight(CalcLength(50.0f));
-            ViewAbstract::SetInspectorId("text1");
-            std::map<AlignDirection, AlignRule> firstTextAlignRules;
-            RelativeContainerTestUtilsNG::AddAlignRule(
-                GUIDELINE_ID, AlignDirection::LEFT, horizontalAligns[i], firstTextAlignRules);
-            RelativeContainerTestUtilsNG::AddAlignRule(
-                CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
-            ViewAbstract::SetAlignRules(firstTextAlignRules);
-            ViewStackProcessor::GetInstance()->Pop();
+HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest007, TestSize.Level1) {
+  std::vector<HorizontalAlign> horizontalAligns = {
+      HorizontalAlign::START, HorizontalAlign::CENTER, HorizontalAlign::END};
+  for (int i = 0; i < 3; i++) {
+    CreateInstance([=](RelativeContainerModelNG model) {
+      ViewAbstract::SetWidth(CalcLength(CONTAINER_WIDTH));
+      ViewAbstract::SetHeight(CalcLength(CONTAINER_HEIGHT));
+      ViewAbstract::SetInspectorId(CONTAINER_ID);
+      TextModelNG textModelFirst;
+      textModelFirst.Create("text1");
+      ViewAbstract::SetWidth(CalcLength(100.0f));
+      ViewAbstract::SetHeight(CalcLength(50.0f));
+      ViewAbstract::SetInspectorId("text1");
+      std::map<AlignDirection, AlignRule> firstTextAlignRules;
+      RelativeContainerTestUtilsNG::AddAlignRule(
+          GUIDELINE_ID, AlignDirection::LEFT, horizontalAligns[i],
+          firstTextAlignRules);
+      RelativeContainerTestUtilsNG::AddAlignRule(
+          CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
+          firstTextAlignRules);
+      ViewAbstract::SetAlignRules(firstTextAlignRules);
+      ViewStackProcessor::GetInstance()->Pop();
 
-            GuidelineInfo guidelineInfo1;
-            guidelineInfo1.id = GUIDELINE_ID;
-            guidelineInfo1.direction = LineDirection::VERTICAL;
-            guidelineInfo1.start = Dimension(50.0, DimensionUnit::VP);
-            std::vector<GuidelineInfo> GuidelineInfos = {
-                guidelineInfo1
-            };
-            model.SetGuideline(std::vector<GuidelineInfo> { GuidelineInfos });
-        });
-        frameNode_->SetActive();
-        frameNode_->SetLayoutDirtyMarked(true);
-        frameNode_->CreateLayoutTask();
-        frameNode_->SetActive(false);
-        EXPECT_EQ(frameNode_->GetChildByIndex(0)->GetGeometryNode()->GetFrameOffset().GetX(), 50);
-    }
+      GuidelineInfo guidelineInfo1;
+      guidelineInfo1.id = GUIDELINE_ID;
+      guidelineInfo1.direction = LineDirection::VERTICAL;
+      guidelineInfo1.start = Dimension(50.0, DimensionUnit::VP);
+      std::vector<GuidelineInfo> GuidelineInfos = {guidelineInfo1};
+      model.SetGuideline(std::vector<GuidelineInfo>{GuidelineInfos});
+    });
+    frameNode_->SetActive();
+    frameNode_->SetLayoutDirtyMarked(true);
+    frameNode_->CreateLayoutTask();
+    frameNode_->SetActive(false);
+    EXPECT_EQ(frameNode_->GetChildByIndex(0)
+                  ->GetGeometryNode()
+                  ->GetFrameOffset()
+                  .GetX(),
+              50);
+  }
 }
 
 /**
@@ -413,45 +405,45 @@ HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest007, TestSize.Level1)
  * @tc.desc: Align childNode to the center/bottom of horizontalGuideline.
  * @tc.type: FUNC
  */
-HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest008, TestSize.Level1)
-{
-    std::vector<VerticalAlign> verticalAligns = {
-        VerticalAlign::TOP,
-        VerticalAlign::CENTER,
-        VerticalAlign::BOTTOM
-    };
-    for (int i = 0; i < 3; i++) {
-        CreateInstance([=](RelativeContainerModelNG model) {
-            ViewAbstract::SetWidth(CalcLength(CONTAINER_WIDTH));
-            ViewAbstract::SetHeight(CalcLength(CONTAINER_HEIGHT));
-            ViewAbstract::SetInspectorId(CONTAINER_ID);
-            TextModelNG textModelFirst;
-            textModelFirst.Create("text1");
-            ViewAbstract::SetWidth(CalcLength(100.0f));
-            ViewAbstract::SetHeight(CalcLength(50.0f));
-            ViewAbstract::SetInspectorId("text1");
-            std::map<AlignDirection, AlignRule> firstTextAlignRules;
-            RelativeContainerTestUtilsNG::AddAlignRule(
-                GUIDELINE_ID, AlignDirection::TOP, verticalAligns[i], firstTextAlignRules);
-            RelativeContainerTestUtilsNG::AddAlignRule(
-                CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
-            ViewAbstract::SetAlignRules(firstTextAlignRules);
-            ViewStackProcessor::GetInstance()->Pop();
+HWTEST_F(RelativeContainerGuideTestNg, GuidelineTest008, TestSize.Level1) {
+  std::vector<VerticalAlign> verticalAligns = {
+      VerticalAlign::TOP, VerticalAlign::CENTER, VerticalAlign::BOTTOM};
+  for (int i = 0; i < 3; i++) {
+    CreateInstance([=](RelativeContainerModelNG model) {
+      ViewAbstract::SetWidth(CalcLength(CONTAINER_WIDTH));
+      ViewAbstract::SetHeight(CalcLength(CONTAINER_HEIGHT));
+      ViewAbstract::SetInspectorId(CONTAINER_ID);
+      TextModelNG textModelFirst;
+      textModelFirst.Create("text1");
+      ViewAbstract::SetWidth(CalcLength(100.0f));
+      ViewAbstract::SetHeight(CalcLength(50.0f));
+      ViewAbstract::SetInspectorId("text1");
+      std::map<AlignDirection, AlignRule> firstTextAlignRules;
+      RelativeContainerTestUtilsNG::AddAlignRule(
+          GUIDELINE_ID, AlignDirection::TOP, verticalAligns[i],
+          firstTextAlignRules);
+      RelativeContainerTestUtilsNG::AddAlignRule(
+          CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
+          firstTextAlignRules);
+      ViewAbstract::SetAlignRules(firstTextAlignRules);
+      ViewStackProcessor::GetInstance()->Pop();
 
-            GuidelineInfo guidelineInfo1;
-            guidelineInfo1.id = GUIDELINE_ID;
-            guidelineInfo1.direction = LineDirection::HORIZONTAL;
-            guidelineInfo1.start = Dimension(50.0, DimensionUnit::VP);
-            std::vector<GuidelineInfo> GuidelineInfos = {
-                guidelineInfo1
-            };
-            model.SetGuideline(std::vector<GuidelineInfo> { GuidelineInfos });
-        });
-        frameNode_->SetActive();
-        frameNode_->SetLayoutDirtyMarked(true);
-        frameNode_->CreateLayoutTask();
-        frameNode_->SetActive(false);
-        EXPECT_EQ(frameNode_->GetChildByIndex(0)->GetGeometryNode()->GetFrameOffset().GetY(), 50);
-    }
+      GuidelineInfo guidelineInfo1;
+      guidelineInfo1.id = GUIDELINE_ID;
+      guidelineInfo1.direction = LineDirection::HORIZONTAL;
+      guidelineInfo1.start = Dimension(50.0, DimensionUnit::VP);
+      std::vector<GuidelineInfo> GuidelineInfos = {guidelineInfo1};
+      model.SetGuideline(std::vector<GuidelineInfo>{GuidelineInfos});
+    });
+    frameNode_->SetActive();
+    frameNode_->SetLayoutDirtyMarked(true);
+    frameNode_->CreateLayoutTask();
+    frameNode_->SetActive(false);
+    EXPECT_EQ(frameNode_->GetChildByIndex(0)
+                  ->GetGeometryNode()
+                  ->GetFrameOffset()
+                  .GetY(),
+              50);
+  }
 }
 } // namespace OHOS::Ace::NG

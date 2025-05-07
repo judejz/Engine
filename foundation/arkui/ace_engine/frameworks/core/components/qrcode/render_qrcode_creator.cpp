@@ -16,16 +16,15 @@
 #include "rosen_render_qrcode.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderQrcode::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderQrcode::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderQrcode>();
+    return AceType::MakeRefPtr<RosenRenderQrcode>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

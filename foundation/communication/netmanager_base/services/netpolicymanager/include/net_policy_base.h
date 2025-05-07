@@ -33,40 +33,42 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetPolicyBase : public std::enable_shared_from_this<NetPolicyBase> {
 public:
-    NetPolicyBase();
-    virtual ~NetPolicyBase();
-    virtual void Init() = 0;
+  NetPolicyBase();
+  virtual ~NetPolicyBase();
+  virtual void Init() = 0;
 
-    /**
-     * Handle the event from NetPolicyCore
-     *
-     * @param eventId The event id
-     * @param policyEvent The infomations passed from other core
-     */
-    virtual void HandleEvent(int32_t eventId, const std::shared_ptr<PolicyEvent> &policyEvent) = 0;
+  /**
+   * Handle the event from NetPolicyCore
+   *
+   * @param eventId The event id
+   * @param policyEvent The infomations passed from other core
+   */
+  virtual void HandleEvent(int32_t eventId,
+                           const std::shared_ptr<PolicyEvent> &policyEvent) = 0;
 
-    /**
-     * Send events to other policy cores.
-     *
-     * @param eventId The event id
-     * @param delayTime The delay time, if need the message send delay
-     */
-    void SendEvent(int32_t eventId, int64_t delayTime = 0);
+  /**
+   * Send events to other policy cores.
+   *
+   * @param eventId The event id
+   * @param delayTime The delay time, if need the message send delay
+   */
+  void SendEvent(int32_t eventId, int64_t delayTime = 0);
 
-    /**
-     * Send events to other policy cores.
-     *
-     * @param eventId The event id
-     * @param eventData The event data
-     * @param delayTime The delay time, if need the message send delay
-     */
-    void SendEvent(int32_t eventId, std::shared_ptr<PolicyEvent> &policyEvent, int64_t delayTime = 0);
+  /**
+   * Send events to other policy cores.
+   *
+   * @param eventId The event id
+   * @param eventData The event data
+   * @param delayTime The delay time, if need the message send delay
+   */
+  void SendEvent(int32_t eventId, std::shared_ptr<PolicyEvent> &policyEvent,
+                 int64_t delayTime = 0);
 
 protected:
-    std::shared_ptr<NetPolicyCallback> GetCbInst();
-    std::shared_ptr<NetPolicyFile> GetFileInst();
-    std::shared_ptr<NetsysPolicyWrapper> GetNetsysInst();
-    NetManagerCenter &GetNetCenterInst();
+  std::shared_ptr<NetPolicyCallback> GetCbInst();
+  std::shared_ptr<NetPolicyFile> GetFileInst();
+  std::shared_ptr<NetsysPolicyWrapper> GetNetsysInst();
+  NetManagerCenter &GetNetCenterInst();
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

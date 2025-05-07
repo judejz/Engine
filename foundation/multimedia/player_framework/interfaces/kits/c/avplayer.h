@@ -27,8 +27,8 @@
 /**
  * @file avplayer.h
  *
- * @brief Defines the avplayer APIs. Uses the Native APIs provided by Media AVPlayer
- *        to play the media source.
+ * @brief Defines the avplayer APIs. Uses the Native APIs provided by Media
+ * AVPlayer to play the media source.
  *
  * @kit MediaKit
  * @library libavplayer.so
@@ -39,12 +39,11 @@
 #ifndef MULTIMEDIA_PLAYER_FRAMEWORK_NATIVE_AVPLAYER_H
 #define MULTIMEDIA_PLAYER_FRAMEWORK_NATIVE_AVPLAYER_H
 
-#include <stdint.h>
-#include <stdio.h>
-#include "native_averrors.h"
 #include "avplayer_base.h"
 #include "native_audiostream_base.h"
-
+#include "native_averrors.h"
+#include <stdint.h>
+#include <stdio.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -52,7 +51,8 @@ extern "C" {
 
 typedef struct MediaKeySession MediaKeySession;
 typedef struct DRM_MediaKeySystemInfo DRM_MediaKeySystemInfo;
-typedef void (*Player_MediaKeySystemInfoCallback)(OH_AVPlayer *play, DRM_MediaKeySystemInfo* mediaKeySystemInfo);
+typedef void (*Player_MediaKeySystemInfoCallback)(
+    OH_AVPlayer *play, DRM_MediaKeySystemInfo *mediaKeySystemInfo);
 
 /**
  * @brief Create a player
@@ -60,16 +60,17 @@ typedef void (*Player_MediaKeySystemInfoCallback)(OH_AVPlayer *play, DRM_MediaKe
  * @return Returns a pointer to an OH_AVPlayer instance
  * @since 11
  * @version 1.0
-*/
+ */
 OH_AVPlayer *OH_AVPlayer_Create(void);
 
 /**
- * @brief Sets the playback source for the player. The corresponding source can be http url
+ * @brief Sets the playback source for the player. The corresponding source can
+ * be http url
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
  * @param url Indicates the playback source.
- * @return Returns {@link AV_ERR_OK} if the url is set successfully; returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if the url is set successfully; returns an
+ * error code defined in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
  */
@@ -82,12 +83,13 @@ OH_AVErrCode OH_AVPlayer_SetURLSource(OH_AVPlayer *player, const char *url);
  * @param fd Indicates the file descriptor of media source.
  * @param offset Indicates the offset of media source in file descriptor.
  * @param size Indicates the size of media source.
- * @return Returns {@link AV_ERR_OK} if the fd source is set successfully; returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if the fd source is set successfully;
+ * returns an error code defined in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_SetFDSource(OH_AVPlayer *player, int32_t fd, int64_t offset, int64_t size);
+OH_AVErrCode OH_AVPlayer_SetFDSource(OH_AVPlayer *player, int32_t fd,
+                                     int64_t offset, int64_t size);
 
 /**
  * @brief Prepares the playback environment and buffers media data asynchronous.
@@ -96,8 +98,9 @@ OH_AVErrCode OH_AVPlayer_SetFDSource(OH_AVPlayer *player, int32_t fd, int64_t of
  *
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
- * @return Returns {@link AV_ERR_OK} if {@link Prepare} is successfully added to the task queue;
- * returns an error code defined in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if {@link Prepare} is successfully added to
+ * the task queue; returns an error code defined in {@link native_averrors.h}
+ * otherwise.
  * @since 11
  * @version 1.0
  */
@@ -106,13 +109,13 @@ OH_AVErrCode OH_AVPlayer_Prepare(OH_AVPlayer *player);
 /**
  * @brief Start playback.
  *
- * This function must be called after {@link Prepare}. If the player state is <b>Prepared</b>,
- * this function is called to start playback.
+ * This function must be called after {@link Prepare}. If the player state is
+ * <b>Prepared</b>, this function is called to start playback.
  *
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
- * @return Returns {@link AV_ERR_OK} if the playback is started; otherwise returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if the playback is started; otherwise
+ * returns an error code defined in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
  */
@@ -122,8 +125,9 @@ OH_AVErrCode OH_AVPlayer_Play(OH_AVPlayer *player);
  * @brief Pauses playback.
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
- * @return Returns {@link AV_ERR_OK} if {@link Pause} is successfully added to the task queue;
- * returns an error code defined in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if {@link Pause} is successfully added to
+ * the task queue; returns an error code defined in {@link native_averrors.h}
+ * otherwise.
  * @since 11
  * @version 1.0
  */
@@ -133,8 +137,9 @@ OH_AVErrCode OH_AVPlayer_Pause(OH_AVPlayer *player);
  * @brief Stop playback.
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
- * @return Returns {@link AV_ERR_OK} if {@link Stop} is successfully added to the task queue;
- * returns an error code defined in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if {@link Stop} is successfully added to
+ * the task queue; returns an error code defined in {@link native_averrors.h}
+ * otherwise.
  * @since 11
  * @version 1.0
  */
@@ -143,13 +148,15 @@ OH_AVErrCode OH_AVPlayer_Stop(OH_AVPlayer *player);
 /**
  * @brief Restores the player to the initial state.
  *
- * After the function is called, add a playback source by calling {@link SetSource},
- * call {@link Play} to start playback again after {@link Prepare} is called.
+ * After the function is called, add a playback source by calling {@link
+ * SetSource}, call {@link Play} to start playback again after {@link Prepare}
+ * is called.
  *
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
- * @return Returns {@link AV_ERR_OK} if {@link Reset} is successfully added to the task queue;
- * returns an error code defined in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if {@link Reset} is successfully added to
+ * the task queue; returns an error code defined in {@link native_averrors.h}
+ * otherwise.
  * @since 11
  * @version 1.0
  */
@@ -164,8 +171,9 @@ OH_AVErrCode OH_AVPlayer_Reset(OH_AVPlayer *player);
  *
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
- * @return Returns {@link AV_ERR_OK} if {@link Release} is successfully added to the task queue;
- * returns an error code defined in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if {@link Release} is successfully added to
+ * the task queue; returns an error code defined in {@link native_averrors.h}
+ * otherwise.
  * @since 11
  * @version 1.0
  */
@@ -180,8 +188,8 @@ OH_AVErrCode OH_AVPlayer_Release(OH_AVPlayer *player);
  *
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
- * @return Returns {@link AV_ERR_OK} if the playback is released; returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if the playback is released; returns an
+ * error code defined in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
  */
@@ -190,22 +198,23 @@ OH_AVErrCode OH_AVPlayer_ReleaseSync(OH_AVPlayer *player);
 /**
  * @brief Sets the volume of the player.
  *
- * This function can be used during playback or pause. The value <b>0</b> indicates no sound,
- * and <b>1</b> indicates the original volume. If no audio device is started or no audio
- * stream exists, the value <b>-1</b> is returned.
+ * This function can be used during playback or pause. The value <b>0</b>
+ * indicates no sound, and <b>1</b> indicates the original volume. If no audio
+ * device is started or no audio stream exists, the value <b>-1</b> is returned.
  *
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
- * @param leftVolume Indicates the target volume of the left audio channel to set,
- *        ranging from 0 to 1. each step is 0.01.
- * @param rightVolume Indicates the target volume of the right audio channel to set,
- *        ranging from 0 to 1. each step is 0.01.
- * @return Returns {@link AV_ERR_OK} if the volume is set; returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @param leftVolume Indicates the target volume of the left audio channel to
+ * set, ranging from 0 to 1. each step is 0.01.
+ * @param rightVolume Indicates the target volume of the right audio channel to
+ * set, ranging from 0 to 1. each step is 0.01.
+ * @return Returns {@link AV_ERR_OK} if the volume is set; returns an error code
+ * defined in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_SetVolume(OH_AVPlayer *player, float leftVolume, float rightVolume);
+OH_AVErrCode OH_AVPlayer_SetVolume(OH_AVPlayer *player, float leftVolume,
+                                   float rightVolume);
 
 /**
  * @brief Changes the playback position.
@@ -214,128 +223,146 @@ OH_AVErrCode OH_AVPlayer_SetVolume(OH_AVPlayer *player, float leftVolume, float 
  *
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
- * @param mSeconds Indicates the target playback position, accurate to milliseconds.
- * @param mode Indicates the player seek mode. For details, see {@link AVPlayerSeekMode}.
- * @return Returns {@link AV_ERR_OK} if the seek is done; returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @param mSeconds Indicates the target playback position, accurate to
+ * milliseconds.
+ * @param mode Indicates the player seek mode. For details, see {@link
+ * AVPlayerSeekMode}.
+ * @return Returns {@link AV_ERR_OK} if the seek is done; returns an error code
+ * defined in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
-*/
-OH_AVErrCode OH_AVPlayer_Seek(OH_AVPlayer *player, int32_t mSeconds, AVPlayerSeekMode mode);
+ */
+OH_AVErrCode OH_AVPlayer_Seek(OH_AVPlayer *player, int32_t mSeconds,
+                              AVPlayerSeekMode mode);
 
 /**
  * @brief Obtains the playback position, accurate to millisecond.
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
  * @param currentTime Indicates the playback position.
- * @return Returns {@link AV_ERR_OK} if the current position is get; returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if the current position is get; returns an
+ * error code defined in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_GetCurrentTime(OH_AVPlayer *player, int32_t *currentTime);
+OH_AVErrCode OH_AVPlayer_GetCurrentTime(OH_AVPlayer *player,
+                                        int32_t *currentTime);
 
 /**
  * @brief get the video width.
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
  * @param videoWidth The video width
- * @return Returns {@link AV_ERR_OK} if the current position is get; returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if the current position is get; returns an
+ * error code defined in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_GetVideoWidth(OH_AVPlayer *player, int32_t *videoWidth);
+OH_AVErrCode OH_AVPlayer_GetVideoWidth(OH_AVPlayer *player,
+                                       int32_t *videoWidth);
 
 /**
  * @brief get the video height.
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
  * @param videoHeight The video height
- * @return Returns {@link AV_ERR_OK} if the current position is get; returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if the current position is get; returns an
+ * error code defined in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_GetVideoHeight(OH_AVPlayer *player, int32_t *videoHeight);
+OH_AVErrCode OH_AVPlayer_GetVideoHeight(OH_AVPlayer *player,
+                                        int32_t *videoHeight);
 
 /**
  * @brief set the player playback rate
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
  * @param speed the rate mode {@link AVPlaybackSpeed} which can set.
- * @return Returns {@link AV_ERR_OK} if the playback rate is set successful; returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if the playback rate is set successful;
+ * returns an error code defined in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_SetPlaybackSpeed(OH_AVPlayer *player, AVPlaybackSpeed speed);
+OH_AVErrCode OH_AVPlayer_SetPlaybackSpeed(OH_AVPlayer *player,
+                                          AVPlaybackSpeed speed);
 
 /**
  * @brief get the current player playback rate
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
  * @param speed the rate mode {@link AVPlaybackSpeed} which can get.
- * @return Returns {@link AV_ERR_OK} if the current player playback rate is get; returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if the current player playback rate is get;
+ * returns an error code defined in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_GetPlaybackSpeed(OH_AVPlayer *player, AVPlaybackSpeed *speed);
+OH_AVErrCode OH_AVPlayer_GetPlaybackSpeed(OH_AVPlayer *player,
+                                          AVPlaybackSpeed *speed);
 
 /**
  * @brief Set the renderer information of the player's audio renderer
  * @param player Pointer to an OH_AVPlayer instance
- * @param streamUsage The value {@link OH_AudioStream_Usage} used for the stream usage of the player audio render.
+ * @param streamUsage The value {@link OH_AudioStream_Usage} used for the stream
+ * usage of the player audio render.
  * @return Function result code.
  *     {@link AV_ERR_OK} if the execution is successful.
- *     {@link AV_ERR_INVALID_VAL} if input player is nullptr or streamUsage value is invalid.
+ *     {@link AV_ERR_INVALID_VAL} if input player is nullptr or streamUsage
+ * value is invalid.
  * @since 12
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_SetAudioRendererInfo(OH_AVPlayer *player, OH_AudioStream_Usage streamUsage);
+OH_AVErrCode OH_AVPlayer_SetAudioRendererInfo(OH_AVPlayer *player,
+                                              OH_AudioStream_Usage streamUsage);
 
 /**
  * @brief Set the interruption mode of the player's audio stream
  * @param player Pointer to an OH_AVPlayer instance
- * @param interruptMode The value {@link OH_AudioInterrupt_Mode} used for the interruption mode of
- *                      the player audio stream.
+ * @param interruptMode The value {@link OH_AudioInterrupt_Mode} used for the
+ * interruption mode of the player audio stream.
  * @return Function result code.
  *     {@link AV_ERR_OK} if the execution is successful.
- *     {@link AV_ERR_INVALID_VAL} if input player is nullptr or interruptMode value is invalid.
+ *     {@link AV_ERR_INVALID_VAL} if input player is nullptr or interruptMode
+ * value is invalid.
  * @since 12
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_SetAudioInterruptMode(OH_AVPlayer *player, OH_AudioInterrupt_Mode interruptMode);
+OH_AVErrCode
+OH_AVPlayer_SetAudioInterruptMode(OH_AVPlayer *player,
+                                  OH_AudioInterrupt_Mode interruptMode);
 
 /**
  * @brief Set the effect mode of the player's audio stream
  * @param player Pointer to an OH_AVPlayer instance
- * @param effectMode The value {@link OH_AudioStream_AudioEffectMode} used for the effect mode of
- *                   the player audio stream.
+ * @param effectMode The value {@link OH_AudioStream_AudioEffectMode} used for
+ * the effect mode of the player audio stream.
  * @return Function result code.
  *     {@link AV_ERR_OK} if the execution is successful.
- *     {@link AV_ERR_INVALID_VAL} if input player is nullptr or effectMode value is invalid.
+ *     {@link AV_ERR_INVALID_VAL} if input player is nullptr or effectMode value
+ * is invalid.
  * @since 12
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_SetAudioEffectMode(OH_AVPlayer *player, OH_AudioStream_AudioEffectMode effectMode);
+OH_AVErrCode
+OH_AVPlayer_SetAudioEffectMode(OH_AVPlayer *player,
+                               OH_AudioStream_AudioEffectMode effectMode);
 
 /**
  * @brief set the bit rate use for hls player
  *
- * the playback bitrate expressed in bits per second, expressed in bits per second,
- * which is only valid for HLS protocol network flow. By default,
- * the player will select the appropriate bit rate and speed according to the network connection.
- * report the effective bit rate linked list by "INFO_TYPE_BITRATE_COLLECT"
- * set and select the specified bit rate, and select the bit rate that is less than and closest
- * to the specified bit rate for playback. When ready, read it to query the currently selected bit rate.
+ * the playback bitrate expressed in bits per second, expressed in bits per
+ * second, which is only valid for HLS protocol network flow. By default, the
+ * player will select the appropriate bit rate and speed according to the
+ * network connection. report the effective bit rate linked list by
+ * "INFO_TYPE_BITRATE_COLLECT" set and select the specified bit rate, and select
+ * the bit rate that is less than and closest to the specified bit rate for
+ * playback. When ready, read it to query the currently selected bit rate.
  *
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
  * @param bitRate the bit rate, The unit is bps.
- * @return Returns {@link AV_ERR_OK} if the bit rate is set successfully; returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if the bit rate is set successfully;
+ * returns an error code defined in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
  */
@@ -345,21 +372,23 @@ OH_AVErrCode OH_AVPlayer_SelectBitRate(OH_AVPlayer *player, uint32_t bitRate);
  * @brief Method to set the surface.
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
- * @param window A pointer to a OHNativeWindow instance, see {@link OHNativeWindow}
- * @return Returns {@link AV_ERR_OK} if the surface is set; returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @param window A pointer to a OHNativeWindow instance, see {@link
+ * OHNativeWindow}
+ * @return Returns {@link AV_ERR_OK} if the surface is set; returns an error
+ * code defined in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode  OH_AVPlayer_SetVideoSurface(OH_AVPlayer *player, OHNativeWindow *window);
+OH_AVErrCode OH_AVPlayer_SetVideoSurface(OH_AVPlayer *player,
+                                         OHNativeWindow *window);
 
 /**
  * @brief Obtains the total duration of media files, accurate to milliseconds.
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
  * @param duration Indicates the total duration of media files.
- * @return Returns {@link AV_ERR_OK} if the current duration is get; returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if the current duration is get; returns an
+ * error code defined in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
  */
@@ -370,8 +399,8 @@ OH_AVErrCode OH_AVPlayer_GetDuration(OH_AVPlayer *player, int32_t *duration);
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
  * @param state the current playback state
- * @return Returns {@link AV_ERR_OK} if the current duration is get; returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if the current duration is get; returns an
+ * error code defined in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
  */
@@ -402,8 +431,8 @@ bool OH_AVPlayer_IsLooping(OH_AVPlayer *player);
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
  * @param loop The switch to set loop
- * @return Returns {@link AV_ERR_OK} if the single looping is set; returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if the single looping is set; returns an
+ * error code defined in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
  */
@@ -414,47 +443,51 @@ OH_AVErrCode OH_AVPlayer_SetLooping(OH_AVPlayer *player, bool loop);
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
  * @param callback object pointer.
- * @return Returns {@link AV_ERR_OK} if the playercallback is set; returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if the playercallback is set; returns an
+ * error code defined in {@link native_averrors.h} otherwise.
  * @since 11
  * @deprecated since 12
- * @useinstead {@link OH_AVPlayer_SetPlayerOnInfoCallback} {@link OH_AVPlayer_SetPlayerOnErrorCallback}
+ * @useinstead {@link OH_AVPlayer_SetPlayerOnInfoCallback} {@link
+ * OH_AVPlayer_SetPlayerOnErrorCallback}
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_SetPlayerCallback(OH_AVPlayer *player, AVPlayerCallback callback);
+OH_AVErrCode OH_AVPlayer_SetPlayerCallback(OH_AVPlayer *player,
+                                           AVPlayerCallback callback);
 
 /**
  * @brief Select audio or subtitle track.
  *
- * By default, the first audio stream with data is played, and the subtitle track is not played.
- * After the settings take effect, the original track will become invalid. Please set subtitles
- * in prepared/playing/paused/completed state and set audio tracks in prepared state.
+ * By default, the first audio stream with data is played, and the subtitle
+ * track is not played. After the settings take effect, the original track will
+ * become invalid. Please set subtitles in prepared/playing/paused/completed
+ * state and set audio tracks in prepared state.
  *
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
  * @param index Track index
- * @return Returns {@link AV_ERR_OK} if selected successfully; returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if selected successfully; returns an error
+ * code defined in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
-*/
+ */
 OH_AVErrCode OH_AVPlayer_SelectTrack(OH_AVPlayer *player, int32_t index);
 
 /**
  * @brief Deselect the current audio or subtitle track.
  *
- * After audio is deselected, the default track will be played, and after subtitles are deselected,
- * they will not be played. Please set subtitles in prepared/playing/paused/completed state and set
- * audio tracks in prepared state.
+ * After audio is deselected, the default track will be played, and after
+ * subtitles are deselected, they will not be played. Please set subtitles in
+ * prepared/playing/paused/completed state and set audio tracks in prepared
+ * state.
  *
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
  * @param index Track index
- * @return Returns {@link AV_ERR_OK} if selected successfully; returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if selected successfully; returns an error
+ * code defined in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
-*/
+ */
 OH_AVErrCode OH_AVPlayer_DeselectTrack(OH_AVPlayer *player, int32_t index);
 
 /**
@@ -466,37 +499,40 @@ OH_AVErrCode OH_AVPlayer_DeselectTrack(OH_AVPlayer *player, int32_t index);
  * @param player Pointer to an OH_AVPlayer instance
  * @param trackType Media type.
  * @param index Track index
- * @return Returns {@link AV_ERR_OK} if the track index is get; returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if the track index is get; returns an error
+ * code defined in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_GetCurrentTrack(OH_AVPlayer *player, int32_t trackType, int32_t *index);
+OH_AVErrCode OH_AVPlayer_GetCurrentTrack(OH_AVPlayer *player, int32_t trackType,
+                                         int32_t *index);
 
 /**
  * @brief Method to set player media key system info callback.
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
  * @param callback object pointer.
- * @return Returns {@link AV_ERR_OK} if the drm info callback is set; returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if the drm info callback is set; returns an
+ * error code defined in {@link native_averrors.h} otherwise.
  * @since 12
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_SetMediaKeySystemInfoCallback(OH_AVPlayer *player,
-    Player_MediaKeySystemInfoCallback callback);
+OH_AVErrCode OH_AVPlayer_SetMediaKeySystemInfoCallback(
+    OH_AVPlayer *player, Player_MediaKeySystemInfoCallback callback);
 
 /**
  * @brief Obtains media key system info to create media key session.
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance
  * @param mediaKeySystemInfo Media key system info.
- * @return Returns {@link AV_ERR_OK} if the current position is get; returns an error code defined
- * in {@link native_averrors.h} otherwise.
+ * @return Returns {@link AV_ERR_OK} if the current position is get; returns an
+ * error code defined in {@link native_averrors.h} otherwise.
  * @since 12
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_GetMediaKeySystemInfo(OH_AVPlayer *player, DRM_MediaKeySystemInfo *mediaKeySystemInfo);
+OH_AVErrCode
+OH_AVPlayer_GetMediaKeySystemInfo(OH_AVPlayer *player,
+                                  DRM_MediaKeySystemInfo *mediaKeySystemInfo);
 
 /**
  * @brief Set decryption info.
@@ -509,35 +545,44 @@ OH_AVErrCode OH_AVPlayer_GetMediaKeySystemInfo(OH_AVPlayer *player, DRM_MediaKey
  * otherwise returns a specific error code, refer to {@link OH_AVErrCode}
  * @since 12
  * @version 1.0
-*/
-OH_AVErrCode OH_AVPlayer_SetDecryptionConfig(OH_AVPlayer *player, MediaKeySession *mediaKeySession,
-    bool secureVideoPath);
+ */
+OH_AVErrCode OH_AVPlayer_SetDecryptionConfig(OH_AVPlayer *player,
+                                             MediaKeySession *mediaKeySession,
+                                             bool secureVideoPath);
 
 /**
  * @brief Method to set player information notify callback.
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance.
- * @param callback Pointer to callback function, nullptr indicates unregister callback.
+ * @param callback Pointer to callback function, nullptr indicates unregister
+ * callback.
  * @param userData Pointer to user specific data.
  * @return Function result code.
  *         {@link AV_ERR_OK} if the execution is successful.
- *         {@link AV_ERR_INVALID_VAL} if input player is null or player SetOnInfoCallback failed.
+ *         {@link AV_ERR_INVALID_VAL} if input player is null or player
+ * SetOnInfoCallback failed.
  * @since 12
  */
-OH_AVErrCode OH_AVPlayer_SetOnInfoCallback(OH_AVPlayer *player, OH_AVPlayerOnInfoCallback callback, void *userData);
+OH_AVErrCode OH_AVPlayer_SetOnInfoCallback(OH_AVPlayer *player,
+                                           OH_AVPlayerOnInfoCallback callback,
+                                           void *userData);
 
 /**
  * @brief Method to set player error callback.
  * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @param player Pointer to an OH_AVPlayer instance.
- * @param callback Pointer to callback function, nullptr indicates unregister callback.
+ * @param callback Pointer to callback function, nullptr indicates unregister
+ * callback.
  * @param userData Pointer to user specific data.
  * @return Function result code.
  *         {@link AV_ERR_OK} if the execution is successful.
- *         {@link AV_ERR_INVALID_VAL} if input player is null or player SetOnErrorCallback failed.
+ *         {@link AV_ERR_INVALID_VAL} if input player is null or player
+ * SetOnErrorCallback failed.
  * @since 12
  */
-OH_AVErrCode OH_AVPlayer_SetOnErrorCallback(OH_AVPlayer *player, OH_AVPlayerOnErrorCallback callback, void *userData);
+OH_AVErrCode OH_AVPlayer_SetOnErrorCallback(OH_AVPlayer *player,
+                                            OH_AVPlayerOnErrorCallback callback,
+                                            void *userData);
 
 #ifdef __cplusplus
 }

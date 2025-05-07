@@ -22,23 +22,23 @@
 namespace OHOS::Rosen {
 namespace Drawing {
 struct JsRect {
-    float left = 0.0f;
-    float right = 0.0f;
-    float top = 0.0f;
-    float bottom = 0.0f;
+  float left = 0.0f;
+  float right = 0.0f;
+  float top = 0.0f;
+  float bottom = 0.0f;
 };
 
 struct JsColor {
-    uint32_t alpha;
-    uint32_t red;
-    uint32_t green;
-    uint32_t blue;
+  uint32_t alpha;
+  uint32_t red;
+  uint32_t green;
+  uint32_t blue;
 };
 
 struct JsTextBlobRunBuffer {
-    uint16_t glyphs;
-    float positionX;
-    float positionY;
+  uint16_t glyphs;
+  float positionX;
+  float positionY;
 };
 } // namespace Drawing
 } // namespace OHOS::Rosen

@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_QRCODE_QRCODE_PATTERN_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_QRCODE_QRCODE_PATTERN_H
 
-#include <optional>
 #include "core/components_ng/pattern/qrcode/qrcode_modifier.h"
+#include <optional>
 
 #include "base/geometry/axis.h"
 #include "core/components/qrcode/qrcode_theme.h"
@@ -29,39 +29,37 @@
 namespace OHOS::Ace::NG {
 
 class QRCodePattern : public Pattern {
-    DECLARE_ACE_TYPE(QRCodePattern, Pattern);
+  DECLARE_ACE_TYPE(QRCodePattern, Pattern);
 
 public:
-    QRCodePattern() = default;
-    ~QRCodePattern() override = default;
+  QRCodePattern() = default;
+  ~QRCodePattern() override = default;
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<QRCodePaintProperty>();
-    }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<QRCodePaintProperty>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<QRCodeLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<QRCodeLayoutAlgorithm>();
+  }
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        if (!qrCodeModifier_) {
-            qrCodeModifier_ = AceType::MakeRefPtr<QRCodeModifier>();
-        }
-        return MakeRefPtr<QRCodePaintMethod>(qrCodeSize_, qrCodeModifier_);
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    if (!qrCodeModifier_) {
+      qrCodeModifier_ = AceType::MakeRefPtr<QRCodeModifier>();
     }
-    void OnModifyDone() override;
-    void DumpInfo() override;
-    FocusPattern GetFocusPattern() const override;
+    return MakeRefPtr<QRCodePaintMethod>(qrCodeSize_, qrCodeModifier_);
+  }
+  void OnModifyDone() override;
+  void DumpInfo() override;
+  FocusPattern GetFocusPattern() const override;
 
 private:
-    void OnAttachToFrameNode() override;
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, bool skipMeasure, bool skipLayout) override;
+  void OnAttachToFrameNode() override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                bool skipMeasure, bool skipLayout) override;
 
-    float qrCodeSize_ = 0.0f;
-    RefPtr<QRCodeModifier> qrCodeModifier_;
+  float qrCodeSize_ = 0.0f;
+  RefPtr<QRCodeModifier> qrCodeModifier_;
 };
 
 } // namespace OHOS::Ace::NG

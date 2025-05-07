@@ -57,121 +57,123 @@ using namespace rosen;
 using namespace Drawing;
 using namespace Media;
 
-std::u16string TextToUtf16(std::string str)
-{
-    return std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.from_bytes(str);
+std::u16string TextToUtf16(std::string str) {
+  return std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}
+      .from_bytes(str);
 }
 
-void DoDraw(uint8_t *addr, uint32_t width, uint32_t height, size_t index)
-{
-    Bitmap bitmapCache;
-    BitmapFormat format {COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
-    bitmapCache.Build(width, height, format);
+void DoDraw(uint8_t *addr, uint32_t width, uint32_t height, size_t index) {
+  Bitmap bitmapCache;
+  BitmapFormat format{COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+  bitmapCache.Build(width, height, format);
 
-    Canvas canvas;
-    canvas.Bind(bitmapCache);
-    canvas.Clear(Drawing::Color::COLOR_WHITE);
-    TypographyStyle typoStype;
-    typoStype.textDirection_ = TextDirection::LTR;
-    typoStype.textAlign_ = TextAlign::START;
-    typoStype.maxLines_ = 1000; // maxLines 1000
-    typoStype.locale_ = "en";
-    typoStype.wordBreakType_ = WordBreakType::WordBreakTypeBreakWord;
-    std::unique_ptr<TypographyCreate> builder = TypographyCreate::CreateRosenBuilder(
-        typoStype, FontCollection::GetInstance());
-    TextStyle textStyle;
+  Canvas canvas;
+  canvas.Bind(bitmapCache);
+  canvas.Clear(Drawing::Color::COLOR_WHITE);
+  TypographyStyle typoStype;
+  typoStype.textDirection_ = TextDirection::LTR;
+  typoStype.textAlign_ = TextAlign::START;
+  typoStype.maxLines_ = 1000; // maxLines 1000
+  typoStype.locale_ = "en";
+  typoStype.wordBreakType_ = WordBreakType::WordBreakTypeBreakWord;
+  std::unique_ptr<TypographyCreate> builder =
+      TypographyCreate::CreateRosenBuilder(typoStype,
+                                           FontCollection::GetInstance());
+  TextStyle textStyle;
 
-    textStyle.fontFamilies_ = std::vector<std::string>(1, "Roboto");
-    textStyle.color_ = Drawing::Color::COLOR_BLACK;
-    builder->PushStyle(textStyle);
-    const std::string utf8 = "hello world!\n";
+  textStyle.fontFamilies_ = std::vector<std::string>(1, "Roboto");
+  textStyle.color_ = Drawing::Color::COLOR_BLACK;
+  builder->PushStyle(textStyle);
+  const std::string utf8 = "hello world!\n";
 
-    const std::u16string u16Text = TextToUtf16(utf8);
-    builder->AddText(u16Text);
-    builder->Pop();
-    // layout
-    std::unique_ptr<rosen::Typography> typography;
-    typography = builder->Build();
-    if (typography == nullptr) {
-        LOGD("typography == nullptr");
-        return;
-    }
-    double lastLayoutMaxWidth = 1000.0; // width 1000.0
-    typography->Layout(lastLayoutMaxWidth);
-    typography->Paint(&canvas, 10.0, 15.0); // pos to paint 10.0, 15.0
-    constexpr uint32_t stride = 4;
-    int32_t addrSize = width * height * stride;
-    auto ret = memcpy_s(addr, addrSize, bitmapCache.GetPixels(), addrSize);
-    if (ret != EOK) {
-        LOGD("memcpy_s failed");
-    }
+  const std::u16string u16Text = TextToUtf16(utf8);
+  builder->AddText(u16Text);
+  builder->Pop();
+  // layout
+  std::unique_ptr<rosen::Typography> typography;
+  typography = builder->Build();
+  if (typography == nullptr) {
+    LOGD("typography == nullptr");
+    return;
+  }
+  double lastLayoutMaxWidth = 1000.0; // width 1000.0
+  typography->Layout(lastLayoutMaxWidth);
+  typography->Paint(&canvas, 10.0, 15.0); // pos to paint 10.0, 15.0
+  constexpr uint32_t stride = 4;
+  int32_t addrSize = width * height * stride;
+  auto ret = memcpy_s(addr, addrSize, bitmapCache.GetPixels(), addrSize);
+  if (ret != EOK) {
+    LOGD("memcpy_s failed");
+  }
 }
 
-void DrawSurface(std::shared_ptr<RSSurfaceNode> surfaceNode, int32_t width, int32_t height, size_t index)
-{
-    sptr<OHOS::Surface> surface = surfaceNode->GetSurface();
-    if (surface == nullptr) {
-        return;
-    }
+void DrawSurface(std::shared_ptr<RSSurfaceNode> surfaceNode, int32_t width,
+                 int32_t height, size_t index) {
+  sptr<OHOS::Surface> surface = surfaceNode->GetSurface();
+  if (surface == nullptr) {
+    return;
+  }
 
-    sptr<OHOS::SurfaceBuffer> buffer;
-    int32_t releaseFence;
-    OHOS::BufferRequestConfig config = {
-        .width = width,
-        .height = height,
-        .strideAlignment = 0x8,
-        .format = GRAPHIC_PIXEL_FMT_RGBA_8888,
-        .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
-    };
+  sptr<OHOS::SurfaceBuffer> buffer;
+  int32_t releaseFence;
+  OHOS::BufferRequestConfig config = {
+      .width = width,
+      .height = height,
+      .strideAlignment = 0x8,
+      .format = GRAPHIC_PIXEL_FMT_RGBA_8888,
+      .usage =
+          BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
+  };
 
-    OHOS::SurfaceError ret = surface->RequestBuffer(buffer, releaseFence, config);
-    LOGD("request buffer ret is: %{public}s", SurfaceErrorStr(ret).c_str());
+  OHOS::SurfaceError ret = surface->RequestBuffer(buffer, releaseFence, config);
+  LOGD("request buffer ret is: %{public}s", SurfaceErrorStr(ret).c_str());
 
-    if (buffer == nullptr) {
-        LOGD("request buffer failed: buffer is nullptr");
-        return;
-    }
-    if (buffer->GetVirAddr() == nullptr) {
-        LOGD("get virAddr failed: virAddr is nullptr");
-        return;
-    }
+  if (buffer == nullptr) {
+    LOGD("request buffer failed: buffer is nullptr");
+    return;
+  }
+  if (buffer->GetVirAddr() == nullptr) {
+    LOGD("get virAddr failed: virAddr is nullptr");
+    return;
+  }
 
-    auto addr = static_cast<uint8_t *>(buffer->GetVirAddr());
-    LOGD("buffer width:%{public}d, height:%{public}d", buffer->GetWidth(), buffer->GetHeight());
+  auto addr = static_cast<uint8_t *>(buffer->GetVirAddr());
+  LOGD("buffer width:%{public}d, height:%{public}d", buffer->GetWidth(),
+       buffer->GetHeight());
 
-    DoDraw(addr, buffer->GetWidth(), buffer->GetHeight(), index);
-    LOGD("DoDraw end");
+  DoDraw(addr, buffer->GetWidth(), buffer->GetHeight(), index);
+  LOGD("DoDraw end");
 
-    OHOS::BufferFlushConfig flushConfig = {
-        .damage = {
-            .w = buffer->GetWidth(),
-            .h = buffer->GetHeight(),
-        },
-    };
-    ret = surface->FlushBuffer(buffer, -1, flushConfig);
-    LOGD("draw pointer FlushBuffer ret is: %{public}s", SurfaceErrorStr(ret).c_str());
+  OHOS::BufferFlushConfig flushConfig = {
+      .damage =
+          {
+              .w = buffer->GetWidth(),
+              .h = buffer->GetHeight(),
+          },
+  };
+  ret = surface->FlushBuffer(buffer, -1, flushConfig);
+  LOGD("draw pointer FlushBuffer ret is: %{public}s",
+       SurfaceErrorStr(ret).c_str());
 }
 
-std::shared_ptr<RSSurfaceNode> CreateSurface()
-{
-    RSSurfaceNodeConfig config;
-    return RSSurfaceNode::Create(config);
+std::shared_ptr<RSSurfaceNode> CreateSurface() {
+  RSSurfaceNodeConfig config;
+  return RSSurfaceNode::Create(config);
 }
 
-int main(int argc, char** argv)
-{
-    auto surfaceNode = CreateSurface();
-    RSDisplayNodeConfig config;
-    RSDisplayNode::SharedPtr displayNode = RSDisplayNode::Create(config);
-    for (size_t i = 0; i < 5; i++) { // Draw 5 times
-        sleep(2); // delay 2 second
-        displayNode->AddChild(surfaceNode, -1);
-        surfaceNode->SetBounds(0, 0, 2560, 1600); // Draw Range 2560, 1600
-        RSTransactionProxy::GetInstance()->FlushImplicitTransaction();
-        DrawSurface(surfaceNode, 2560, 1600, i); // Draw Range 2560, 1600
-        sleep(4); // delay 4 second
-        displayNode->RemoveChild(surfaceNode);
-        RSTransactionProxy::GetInstance()->FlushImplicitTransaction();
-    }
-    return 0;
+int main(int argc, char **argv) {
+  auto surfaceNode = CreateSurface();
+  RSDisplayNodeConfig config;
+  RSDisplayNode::SharedPtr displayNode = RSDisplayNode::Create(config);
+  for (size_t i = 0; i < 5; i++) { // Draw 5 times
+    sleep(2);                      // delay 2 second
+    displayNode->AddChild(surfaceNode, -1);
+    surfaceNode->SetBounds(0, 0, 2560, 1600); // Draw Range 2560, 1600
+    RSTransactionProxy::GetInstance()->FlushImplicitTransaction();
+    DrawSurface(surfaceNode, 2560, 1600, i); // Draw Range 2560, 1600
+    sleep(4);                                // delay 4 second
+    displayNode->RemoveChild(surfaceNode);
+    RSTransactionProxy::GetInstance()->FlushImplicitTransaction();
+  }
+  return 0;
 }

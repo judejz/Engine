@@ -14,9 +14,9 @@
  */
 
 #include "skia_runtime_effect.h"
-#include <regex>
-#include <fstream>
 #include "effect/runtime_effect.h"
+#include <fstream>
+#include <regex>
 
 #include "skia_adapter/skia_data.h"
 #include "skia_adapter/skia_matrix.h"
@@ -25,110 +25,110 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-void SkiaRuntimeEffect::GlslToSksl(std::string& sksl, std::string& glsl)
-{
-    auto fixup = [&glsl](const char* input, const char* replacement) {
-        glsl = std::regex_replace(glsl, std::regex(input), replacement);
-    };
-    std::vector<std::string> childNames;
+void SkiaRuntimeEffect::GlslToSksl(std::string &sksl, std::string &glsl) {
+  auto fixup = [&glsl](const char *input, const char *replacement) {
+    glsl = std::regex_replace(glsl, std::regex(input), replacement);
+  };
+  std::vector<std::string> childNames;
 
-    std::string pattern(R"(uniform\s+shader\s+(.*);)");
-    std::regex functionRegex(pattern);
-    std::smatch match;
-    std::string::const_iterator searchStart(glsl.cbegin());
-    while (std::regex_search(searchStart, glsl.cend(), match, functionRegex)) {
-        childNames.emplace_back(match[1].str());
-        searchStart = match.suffix().first;
-    }
+  std::string pattern(R"(uniform\s+shader\s+(.*);)");
+  std::regex functionRegex(pattern);
+  std::smatch match;
+  std::string::const_iterator searchStart(glsl.cbegin());
+  while (std::regex_search(searchStart, glsl.cend(), match, functionRegex)) {
+    childNames.emplace_back(match[1].str());
+    searchStart = match.suffix().first;
+  }
 
-    for (const auto& childName : childNames) {
-        std::string pattern(childName + R"(\((.*?)\))");
-        std::string replacement = childName + ".eval($1)";
-        fixup(pattern.c_str(), replacement.c_str());
-    }
-    // change "uniform sampler2D inputTexture" to "uniform shader inputTexture"
-    fixup(R"(\buniform\s+sampler2D\b)", "uniform shader ");
-    // change "texture(inputTexture, drawing_coord)" to "inputTexture.eval(drawing_coord)"
-    fixup(R"(texture\(\s*(\w+)\s*,\s*(\w+)\s*\))", "$01.eval($02)");
-    // Replace possible f characters after floating point numbers
-    fixup(R"((\d+\.\d+)f)", "$1");
-    sksl += glsl;
+  for (const auto &childName : childNames) {
+    std::string pattern(childName + R"(\((.*?)\))");
+    std::string replacement = childName + ".eval($1)";
+    fixup(pattern.c_str(), replacement.c_str());
+  }
+  // change "uniform sampler2D inputTexture" to "uniform shader inputTexture"
+  fixup(R"(\buniform\s+sampler2D\b)", "uniform shader ");
+  // change "texture(inputTexture, drawing_coord)" to
+  // "inputTexture.eval(drawing_coord)"
+  fixup(R"(texture\(\s*(\w+)\s*,\s*(\w+)\s*\))", "$01.eval($02)");
+  // Replace possible f characters after floating point numbers
+  fixup(R"((\d+\.\d+)f)", "$1");
+  sksl += glsl;
 }
 
 SkiaRuntimeEffect::SkiaRuntimeEffect() noexcept : skRuntimeEffect_(nullptr) {}
 
-void SkiaRuntimeEffect::InitForShader(const std::string& sl, const RuntimeEffectOptions& options)
-{
-    std::string sksl;
-    std::string glsl = sl;
-    GlslToSksl(sksl, glsl);
+void SkiaRuntimeEffect::InitForShader(const std::string &sl,
+                                      const RuntimeEffectOptions &options) {
+  std::string sksl;
+  std::string glsl = sl;
+  GlslToSksl(sksl, glsl);
 
-    SkRuntimeEffect::Options skOptions;
-    skOptions.useAF = options.useAF;
-    skOptions.forceNoInline = options.forceNoInline;
-    auto [effect, err] = SkRuntimeEffect::MakeForShader(SkString(sksl.c_str()), skOptions);
-    skRuntimeEffect_ = effect;
+  SkRuntimeEffect::Options skOptions;
+  skOptions.useAF = options.useAF;
+  skOptions.forceNoInline = options.forceNoInline;
+  auto [effect, err] =
+      SkRuntimeEffect::MakeForShader(SkString(sksl.c_str()), skOptions);
+  skRuntimeEffect_ = effect;
 }
 
-void SkiaRuntimeEffect::InitForShader(const std::string& sl)
-{
-    std::string sksl;
-    std::string glsl = sl;
-    GlslToSksl(sksl, glsl);
+void SkiaRuntimeEffect::InitForShader(const std::string &sl) {
+  std::string sksl;
+  std::string glsl = sl;
+  GlslToSksl(sksl, glsl);
 
-    auto [effect, err] = SkRuntimeEffect::MakeForShader(SkString(sksl.c_str()));
-    skRuntimeEffect_ = effect;
+  auto [effect, err] = SkRuntimeEffect::MakeForShader(SkString(sksl.c_str()));
+  skRuntimeEffect_ = effect;
 }
 
-void SkiaRuntimeEffect::InitForES3Shader(const std::string& sl)
-{
-    std::string sksl;
-    std::string glsl = sl;
-    GlslToSksl(sksl, glsl);
+void SkiaRuntimeEffect::InitForES3Shader(const std::string &sl) {
+  std::string sksl;
+  std::string glsl = sl;
+  GlslToSksl(sksl, glsl);
 
-    auto [effect, err] = SkRuntimeEffect::MakeForShader(SkString(sksl.c_str()), SkRuntimeEffectPriv::ES3Options());
-    skRuntimeEffect_ = effect;
+  auto [effect, err] = SkRuntimeEffect::MakeForShader(
+      SkString(sksl.c_str()), SkRuntimeEffectPriv::ES3Options());
+  skRuntimeEffect_ = effect;
 }
 
-void SkiaRuntimeEffect::InitForBlender(const std::string& sl)
-{
-    std::string sksl;
-    std::string glsl(sl);
-    GlslToSksl(sksl, glsl);
-    auto [effect, err] = SkRuntimeEffect::MakeForBlender(SkString(sksl.c_str()));
-    skRuntimeEffect_ = effect;
+void SkiaRuntimeEffect::InitForBlender(const std::string &sl) {
+  std::string sksl;
+  std::string glsl(sl);
+  GlslToSksl(sksl, glsl);
+  auto [effect, err] = SkRuntimeEffect::MakeForBlender(SkString(sksl.c_str()));
+  skRuntimeEffect_ = effect;
 }
 
-std::shared_ptr<ShaderEffect> SkiaRuntimeEffect::MakeShader(std::shared_ptr<Data> uniforms,
-    std::shared_ptr<ShaderEffect> children[], size_t childCount, const Matrix* localMatrix,
-    bool isOpaque)
-{
-    std::shared_ptr<ShaderEffect> shader = std::make_shared<ShaderEffect>();
-    if (skRuntimeEffect_ != nullptr) {
-        auto data = uniforms ? uniforms->GetImpl<SkiaData>()->GetSkData() : SkData::MakeEmpty();
-        sk_sp<SkShader> skChildren[childCount];
-        for (size_t i = 0; i < childCount; ++i) {
-            auto skShaderImpl = children[i]->GetImpl<SkiaShaderEffect>();
-            if (skShaderImpl) {
-                skChildren[i] = sk_sp<SkShader>(skShaderImpl->GetShader());
-            }
-        }
-        sk_sp<SkShader> skShader = skRuntimeEffect_->makeShader(data, skChildren,
-            childCount, localMatrix ? &localMatrix->GetImpl<SkiaMatrix>()->ExportSkiaMatrix() : nullptr,
-            isOpaque);
-        shader->GetImpl<SkiaShaderEffect>()->SetSkShader(skShader);
+std::shared_ptr<ShaderEffect> SkiaRuntimeEffect::MakeShader(
+    std::shared_ptr<Data> uniforms, std::shared_ptr<ShaderEffect> children[],
+    size_t childCount, const Matrix *localMatrix, bool isOpaque) {
+  std::shared_ptr<ShaderEffect> shader = std::make_shared<ShaderEffect>();
+  if (skRuntimeEffect_ != nullptr) {
+    auto data = uniforms ? uniforms->GetImpl<SkiaData>()->GetSkData()
+                         : SkData::MakeEmpty();
+    sk_sp<SkShader> skChildren[childCount];
+    for (size_t i = 0; i < childCount; ++i) {
+      auto skShaderImpl = children[i]->GetImpl<SkiaShaderEffect>();
+      if (skShaderImpl) {
+        skChildren[i] = sk_sp<SkShader>(skShaderImpl->GetShader());
+      }
     }
-    return shader;
+    sk_sp<SkShader> skShader = skRuntimeEffect_->makeShader(
+        data, skChildren, childCount,
+        localMatrix ? &localMatrix->GetImpl<SkiaMatrix>()->ExportSkiaMatrix()
+                    : nullptr,
+        isOpaque);
+    shader->GetImpl<SkiaShaderEffect>()->SetSkShader(skShader);
+  }
+  return shader;
 }
 
-sk_sp<SkRuntimeEffect> SkiaRuntimeEffect::GetRuntimeEffect() const
-{
-    return skRuntimeEffect_;
+sk_sp<SkRuntimeEffect> SkiaRuntimeEffect::GetRuntimeEffect() const {
+  return skRuntimeEffect_;
 }
 
-void SkiaRuntimeEffect::SetRuntimeEffect(const sk_sp<SkRuntimeEffect>& skRuntimeEffect)
-{
-    skRuntimeEffect_ = skRuntimeEffect;
+void SkiaRuntimeEffect::SetRuntimeEffect(
+    const sk_sp<SkRuntimeEffect> &skRuntimeEffect) {
+  skRuntimeEffect_ = skRuntimeEffect;
 }
 } // namespace Drawing
 } // namespace Rosen

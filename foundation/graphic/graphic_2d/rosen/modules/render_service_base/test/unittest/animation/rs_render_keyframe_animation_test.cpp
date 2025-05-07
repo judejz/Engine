@@ -27,13 +27,13 @@ namespace OHOS {
 namespace Rosen {
 class RSRenderKeyframeAnimationTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 
-    static constexpr uint64_t ANIMATION_ID = 12345;
-    static constexpr uint64_t PROPERTY_ID = 54321;
+  static constexpr uint64_t ANIMATION_ID = 12345;
+  static constexpr uint64_t PROPERTY_ID = 54321;
 };
 
 void RSRenderKeyframeAnimationTest::SetUpTestCase() {}
@@ -43,15 +43,14 @@ void RSRenderKeyframeAnimationTest::TearDown() {}
 
 class RSRenderKeyframeAnimationMock : public RSRenderKeyframeAnimation {
 public:
-    RSRenderKeyframeAnimationMock(
-        AnimationId id, const PropertyId& propertyId, const std::shared_ptr<RSRenderPropertyBase>& originValue)
-        : RSRenderKeyframeAnimation(id, propertyId, originValue)
-    {}
-    ~RSRenderKeyframeAnimationMock() {}
-    void OnAnimate(float fraction)
-    {
-        RSRenderKeyframeAnimation::OnAnimate(fraction);
-    }
+  RSRenderKeyframeAnimationMock(
+      AnimationId id, const PropertyId &propertyId,
+      const std::shared_ptr<RSRenderPropertyBase> &originValue)
+      : RSRenderKeyframeAnimation(id, propertyId, originValue) {}
+  ~RSRenderKeyframeAnimationMock() {}
+  void OnAnimate(float fraction) {
+    RSRenderKeyframeAnimation::OnAnimate(fraction);
+  }
 };
 
 /**
@@ -59,25 +58,24 @@ public:
  * @tc.desc: Verify the AddKeyframe
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderKeyframeAnimationTest, AddKeyframe001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderSpringAnimationTest AddKeyframe001 start";
-    auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.1f);
+HWTEST_F(RSRenderKeyframeAnimationTest, AddKeyframe001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSRenderSpringAnimationTest AddKeyframe001 start";
+  auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.1f);
 
-    auto renderKeyframeAnimation = std::make_shared<RSRenderKeyframeAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property);
-    auto interpolator = std::make_shared<RSStepsInterpolator>(0);
-    auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
-    EXPECT_TRUE(renderKeyframeAnimation != nullptr);
-    renderKeyframeAnimation->Attach(renderNode.get());
-    renderKeyframeAnimation->AddKeyframe(-1.0f, property1, interpolator);
-    renderKeyframeAnimation->Start();
-    EXPECT_TRUE(renderKeyframeAnimation->IsRunning());
-    renderKeyframeAnimation->AddKeyframe(2.0f, property1, interpolator);
-    renderKeyframeAnimation->Start();
-    EXPECT_TRUE(renderKeyframeAnimation->IsRunning());
-    GTEST_LOG_(INFO) << "RSRenderSpringAnimationTest AddKeyframe001 end";
+  auto renderKeyframeAnimation = std::make_shared<RSRenderKeyframeAnimation>(
+      ANIMATION_ID, PROPERTY_ID, property);
+  auto interpolator = std::make_shared<RSStepsInterpolator>(0);
+  auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
+  EXPECT_TRUE(renderKeyframeAnimation != nullptr);
+  renderKeyframeAnimation->Attach(renderNode.get());
+  renderKeyframeAnimation->AddKeyframe(-1.0f, property1, interpolator);
+  renderKeyframeAnimation->Start();
+  EXPECT_TRUE(renderKeyframeAnimation->IsRunning());
+  renderKeyframeAnimation->AddKeyframe(2.0f, property1, interpolator);
+  renderKeyframeAnimation->Start();
+  EXPECT_TRUE(renderKeyframeAnimation->IsRunning());
+  GTEST_LOG_(INFO) << "RSRenderSpringAnimationTest AddKeyframe001 end";
 }
 
 /**
@@ -85,23 +83,22 @@ HWTEST_F(RSRenderKeyframeAnimationTest, AddKeyframe001, TestSize.Level1)
  * @tc.desc: Verify the AddKeyframe
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderKeyframeAnimationTest, AddKeyframe002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderSpringAnimationTest AddKeyframe002 start";
-    auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.1f);
+HWTEST_F(RSRenderKeyframeAnimationTest, AddKeyframe002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSRenderSpringAnimationTest AddKeyframe002 start";
+  auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.1f);
 
-    auto renderKeyframeAnimation = std::make_shared<RSRenderKeyframeAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property);
-    auto interpolator = std::make_shared<RSStepsInterpolator>(0);
-    auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
-    renderKeyframeAnimation->AddKeyframe(0.1f, property1, interpolator);
-    EXPECT_TRUE(renderKeyframeAnimation != nullptr);
-    renderKeyframeAnimation->Attach(renderNode.get());
-    renderKeyframeAnimation->Start();
-    EXPECT_TRUE(renderKeyframeAnimation->IsRunning());
-    renderKeyframeAnimation->AddKeyframe(0.2f, property1, interpolator);
-    GTEST_LOG_(INFO) << "RSRenderSpringAnimationTest AddKeyframe002 end";
+  auto renderKeyframeAnimation = std::make_shared<RSRenderKeyframeAnimation>(
+      ANIMATION_ID, PROPERTY_ID, property);
+  auto interpolator = std::make_shared<RSStepsInterpolator>(0);
+  auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
+  renderKeyframeAnimation->AddKeyframe(0.1f, property1, interpolator);
+  EXPECT_TRUE(renderKeyframeAnimation != nullptr);
+  renderKeyframeAnimation->Attach(renderNode.get());
+  renderKeyframeAnimation->Start();
+  EXPECT_TRUE(renderKeyframeAnimation->IsRunning());
+  renderKeyframeAnimation->AddKeyframe(0.2f, property1, interpolator);
+  GTEST_LOG_(INFO) << "RSRenderSpringAnimationTest AddKeyframe002 end";
 }
 
 /**
@@ -109,27 +106,28 @@ HWTEST_F(RSRenderKeyframeAnimationTest, AddKeyframe002, TestSize.Level1)
  * @tc.desc: Verify the AddKeyframes
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderKeyframeAnimationTest, AddKeyframes001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderSpringAnimationTest AddKeyframes001 start";
-    auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.1f);
-    auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
-    std::vector<std::tuple<float, std::shared_ptr<RSRenderPropertyBase>, std::shared_ptr<RSInterpolator>>> keyframes;
-    auto interpolator = std::make_shared<RSStepsInterpolator>(0);
-    keyframes.push_back(std::make_tuple(0.1f, property1, interpolator));
-    keyframes.push_back(std::make_tuple(1.0f, property2, interpolator));
+HWTEST_F(RSRenderKeyframeAnimationTest, AddKeyframes001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSRenderSpringAnimationTest AddKeyframes001 start";
+  auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.1f);
+  auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
+  std::vector<std::tuple<float, std::shared_ptr<RSRenderPropertyBase>,
+                         std::shared_ptr<RSInterpolator>>>
+      keyframes;
+  auto interpolator = std::make_shared<RSStepsInterpolator>(0);
+  keyframes.push_back(std::make_tuple(0.1f, property1, interpolator));
+  keyframes.push_back(std::make_tuple(1.0f, property2, interpolator));
 
-    auto renderKeyframeAnimation = std::make_shared<RSRenderKeyframeAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property);
-    auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
-    renderKeyframeAnimation->AddKeyframe(0.1f, property1, interpolator);
-    EXPECT_TRUE(renderKeyframeAnimation != nullptr);
-    renderKeyframeAnimation->Attach(renderNode.get());
-    renderKeyframeAnimation->Start();
-    EXPECT_TRUE(renderKeyframeAnimation->IsRunning());
-    renderKeyframeAnimation->AddKeyframes(keyframes);
-    GTEST_LOG_(INFO) << "RSRenderSpringAnimationTest AddKeyframes001 end";
+  auto renderKeyframeAnimation = std::make_shared<RSRenderKeyframeAnimation>(
+      ANIMATION_ID, PROPERTY_ID, property);
+  auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
+  renderKeyframeAnimation->AddKeyframe(0.1f, property1, interpolator);
+  EXPECT_TRUE(renderKeyframeAnimation != nullptr);
+  renderKeyframeAnimation->Attach(renderNode.get());
+  renderKeyframeAnimation->Start();
+  EXPECT_TRUE(renderKeyframeAnimation->IsRunning());
+  renderKeyframeAnimation->AddKeyframes(keyframes);
+  GTEST_LOG_(INFO) << "RSRenderSpringAnimationTest AddKeyframes001 end";
 }
 
 /**
@@ -137,26 +135,25 @@ HWTEST_F(RSRenderKeyframeAnimationTest, AddKeyframes001, TestSize.Level1)
  * @tc.desc: Verify the Marshalling
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderKeyframeAnimationTest, Marshalling001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderKeyframeAnimationTest Marshalling001 start";
+HWTEST_F(RSRenderKeyframeAnimationTest, Marshalling001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSRenderKeyframeAnimationTest Marshalling001 start";
 
-    auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.1f);
+  auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.1f);
 
-    auto renderKeyframeAnimation = std::make_shared<RSRenderKeyframeAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property);
-    auto interpolator = std::make_shared<RSStepsInterpolator>(0);
-    auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
-    renderKeyframeAnimation->AddKeyframe(0.1f, property1, interpolator);
+  auto renderKeyframeAnimation = std::make_shared<RSRenderKeyframeAnimation>(
+      ANIMATION_ID, PROPERTY_ID, property);
+  auto interpolator = std::make_shared<RSStepsInterpolator>(0);
+  auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
+  renderKeyframeAnimation->AddKeyframe(0.1f, property1, interpolator);
 
-    Parcel parcel;
-    renderKeyframeAnimation->Marshalling(parcel);
-    EXPECT_TRUE(renderKeyframeAnimation != nullptr);
-    renderKeyframeAnimation->Attach(renderNode.get());
-    renderKeyframeAnimation->Start();
-    EXPECT_TRUE(renderKeyframeAnimation->IsRunning());
-    GTEST_LOG_(INFO) << "RSRenderKeyframeAnimationTest Marshalling001 end";
+  Parcel parcel;
+  renderKeyframeAnimation->Marshalling(parcel);
+  EXPECT_TRUE(renderKeyframeAnimation != nullptr);
+  renderKeyframeAnimation->Attach(renderNode.get());
+  renderKeyframeAnimation->Start();
+  EXPECT_TRUE(renderKeyframeAnimation->IsRunning());
+  GTEST_LOG_(INFO) << "RSRenderKeyframeAnimationTest Marshalling001 end";
 }
 
 /**
@@ -164,27 +161,27 @@ HWTEST_F(RSRenderKeyframeAnimationTest, Marshalling001, TestSize.Level1)
  * @tc.desc: Verify the Unmarshalling
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderKeyframeAnimationTest, Unmarshalling001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderKeyframeAnimationTest Unmarshalling001 start";
+HWTEST_F(RSRenderKeyframeAnimationTest, Unmarshalling001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSRenderKeyframeAnimationTest Unmarshalling001 start";
 
-    auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.1f);
+  auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.1f);
 
-    auto renderKeyframeAnimation = std::make_shared<RSRenderKeyframeAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property);
-    auto interpolator = std::make_shared<RSStepsInterpolator>(0);
-    auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
-    renderKeyframeAnimation->AddKeyframe(0.1f, property1, interpolator);
+  auto renderKeyframeAnimation = std::make_shared<RSRenderKeyframeAnimation>(
+      ANIMATION_ID, PROPERTY_ID, property);
+  auto interpolator = std::make_shared<RSStepsInterpolator>(0);
+  auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
+  renderKeyframeAnimation->AddKeyframe(0.1f, property1, interpolator);
 
-    Parcel parcel;
-    renderKeyframeAnimation->Marshalling(parcel);
-    std::shared_ptr<RSRenderAnimation>(RSRenderKeyframeAnimation::Unmarshalling(parcel));
-    EXPECT_TRUE(renderKeyframeAnimation != nullptr);
-    renderKeyframeAnimation->Attach(renderNode.get());
-    renderKeyframeAnimation->Start();
-    EXPECT_TRUE(renderKeyframeAnimation->IsRunning());
-    GTEST_LOG_(INFO) << "RSRenderKeyframeAnimationTest Unmarshalling001 end";
+  Parcel parcel;
+  renderKeyframeAnimation->Marshalling(parcel);
+  std::shared_ptr<RSRenderAnimation>(
+      RSRenderKeyframeAnimation::Unmarshalling(parcel));
+  EXPECT_TRUE(renderKeyframeAnimation != nullptr);
+  renderKeyframeAnimation->Attach(renderNode.get());
+  renderKeyframeAnimation->Start();
+  EXPECT_TRUE(renderKeyframeAnimation->IsRunning());
+  GTEST_LOG_(INFO) << "RSRenderKeyframeAnimationTest Unmarshalling001 end";
 }
 
 /**
@@ -192,22 +189,22 @@ HWTEST_F(RSRenderKeyframeAnimationTest, Unmarshalling001, TestSize.Level1)
  * @tc.desc: Verify the OnAnimate
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderKeyframeAnimationTest, OnAnimate001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderSpringAnimationTest OnAnimate001 start";
-    auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.1f);
+HWTEST_F(RSRenderKeyframeAnimationTest, OnAnimate001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSRenderSpringAnimationTest OnAnimate001 start";
+  auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.1f);
 
-    auto renderKeyframeAnimationMock =
-        std::make_shared<RSRenderKeyframeAnimationMock>(ANIMATION_ID, PROPERTY_ID, property);
-    float fraction = 0.1f;
-    renderKeyframeAnimationMock->OnAnimate(fraction);
-    EXPECT_TRUE(renderKeyframeAnimationMock != nullptr);
-    auto interpolator = std::make_shared<RSStepsInterpolator>(0);
-    renderKeyframeAnimationMock->AddKeyframe(2.0f, property1, interpolator);
-    renderKeyframeAnimationMock->OnAnimate(fraction);
-    EXPECT_TRUE(renderKeyframeAnimationMock != nullptr);
-    GTEST_LOG_(INFO) << "RSRenderSpringAnimationTest OnAnimate001 end";
+  auto renderKeyframeAnimationMock =
+      std::make_shared<RSRenderKeyframeAnimationMock>(ANIMATION_ID, PROPERTY_ID,
+                                                      property);
+  float fraction = 0.1f;
+  renderKeyframeAnimationMock->OnAnimate(fraction);
+  EXPECT_TRUE(renderKeyframeAnimationMock != nullptr);
+  auto interpolator = std::make_shared<RSStepsInterpolator>(0);
+  renderKeyframeAnimationMock->AddKeyframe(2.0f, property1, interpolator);
+  renderKeyframeAnimationMock->OnAnimate(fraction);
+  EXPECT_TRUE(renderKeyframeAnimationMock != nullptr);
+  GTEST_LOG_(INFO) << "RSRenderSpringAnimationTest OnAnimate001 end";
 }
 
 /**
@@ -215,17 +212,19 @@ HWTEST_F(RSRenderKeyframeAnimationTest, OnAnimate001, TestSize.Level1)
  * @tc.desc: Test valueEstimator_
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderKeyframeAnimationTest, InitValueEstimatorTest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderKeyframeAnimationTest InitValueEstimatorTest001 start";
+HWTEST_F(RSRenderKeyframeAnimationTest, InitValueEstimatorTest001,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "RSRenderKeyframeAnimationTest InitValueEstimatorTest001 start";
 
-    RSRenderKeyframeAnimation animation;
-    auto property = std::make_shared<RSRenderPropertyBase>();
-    animation.property_ = property;
-    animation.InitValueEstimator();
-    EXPECT_TRUE(animation.valueEstimator_ == nullptr);
+  RSRenderKeyframeAnimation animation;
+  auto property = std::make_shared<RSRenderPropertyBase>();
+  animation.property_ = property;
+  animation.InitValueEstimator();
+  EXPECT_TRUE(animation.valueEstimator_ == nullptr);
 
-    GTEST_LOG_(INFO) << "RSRenderKeyframeAnimationTest InitValueEstimatorTest001 end";
+  GTEST_LOG_(INFO)
+      << "RSRenderKeyframeAnimationTest InitValueEstimatorTest001 end";
 }
 } // namespace Rosen
 } // namespace OHOS

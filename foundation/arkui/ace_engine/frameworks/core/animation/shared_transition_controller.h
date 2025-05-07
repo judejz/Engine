@@ -30,33 +30,35 @@ class SharedTransitionElement;
 class SharedTransitionEffect;
 
 class SharedTransitionController : public AceType {
-    DECLARE_ACE_TYPE(SharedTransitionController, AceType);
+  DECLARE_ACE_TYPE(SharedTransitionController, AceType);
 
 public:
-    explicit SharedTransitionController(const WeakPtr<PipelineContext>& context);
-    ~SharedTransitionController() override = default;
-    void RegisterTransitionListener();
-    bool HasSharedTransition(TransitionEvent event);
-    const std::list<RefPtr<Animator>>& GetAnimators() const
-    {
-        return controllers_;
-    }
+  explicit SharedTransitionController(const WeakPtr<PipelineContext> &context);
+  ~SharedTransitionController() override = default;
+  void RegisterTransitionListener();
+  bool HasSharedTransition(TransitionEvent event);
+  const std::list<RefPtr<Animator>> &GetAnimators() const {
+    return controllers_;
+  }
 
 private:
-    void StartSharedTransition();
-    void KickoffSharedTransition(TransitionEvent event, RefPtr<OverlayElement>& overlay);
-    bool PrepareTransition(RefPtr<OverlayElement> overlay, bool preCheck = false);
-    bool CheckAndCreateTransition(
-        std::vector<RefPtr<SharedTransitionEffect>>& effects, RefPtr<OverlayElement>& overlay);
-    bool PrepareEachTransition(
-        const ShareId& shareId, RefPtr<SharedTransitionEffect>& effect, RefPtr<OverlayElement>& overlay);
-    WeakPtr<PipelineContext> context_;
-    WeakPtr<PageElement> pageDest_;
-    WeakPtr<PageElement> pageSrc_;
-    std::list<RefPtr<Animator>> controllers_;
-    int32_t stopControllerCount_ = 0;
-    TransitionEvent event_ { TransitionEvent::PUSH_START };
-    bool hasSharedTransition_ = { false };
+  void StartSharedTransition();
+  void KickoffSharedTransition(TransitionEvent event,
+                               RefPtr<OverlayElement> &overlay);
+  bool PrepareTransition(RefPtr<OverlayElement> overlay, bool preCheck = false);
+  bool
+  CheckAndCreateTransition(std::vector<RefPtr<SharedTransitionEffect>> &effects,
+                           RefPtr<OverlayElement> &overlay);
+  bool PrepareEachTransition(const ShareId &shareId,
+                             RefPtr<SharedTransitionEffect> &effect,
+                             RefPtr<OverlayElement> &overlay);
+  WeakPtr<PipelineContext> context_;
+  WeakPtr<PageElement> pageDest_;
+  WeakPtr<PageElement> pageSrc_;
+  std::list<RefPtr<Animator>> controllers_;
+  int32_t stopControllerCount_ = 0;
+  TransitionEvent event_{TransitionEvent::PUSH_START};
+  bool hasSharedTransition_ = {false};
 };
 
 } // namespace OHOS::Ace

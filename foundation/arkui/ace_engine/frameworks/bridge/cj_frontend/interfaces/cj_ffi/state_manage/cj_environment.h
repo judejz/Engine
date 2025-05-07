@@ -16,17 +16,19 @@
 #ifndef FRAMEWORKS_BRIDGE_CJ_FRONTEND_CJ_EVIRONMENT_H
 #define FRAMEWORKS_BRIDGE_CJ_FRONTEND_CJ_EVIRONMENT_H
 
-#include <string>
 #include "base/memory/referenced.h"
-#include "ffi_remote_data.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
+#include "ffi_remote_data.h"
+#include <string>
 
 extern "C" {
-CJ_EXPORT NativeOptionBool FfiOHOSAceFrameworkEnvironmentGetAccessibilityEnabled();
+CJ_EXPORT NativeOptionBool
+FfiOHOSAceFrameworkEnvironmentGetAccessibilityEnabled();
 CJ_EXPORT NativeOptionInt32 FfiOHOSAceFrameworkEnvironmentGetColorMode();
 CJ_EXPORT NativeOptionFloat32 FfiOHOSAceFrameworkEnvironmentGetFontScale();
-CJ_EXPORT NativeOptionFloat32 FfiOHOSAceFrameworkEnvironmentGetFontWeightScale();
+CJ_EXPORT NativeOptionFloat32
+FfiOHOSAceFrameworkEnvironmentGetFontWeightScale();
 CJ_EXPORT NativeOptionInt32 FfiOHOSAceFrameworkEnvironmentGetLayoutDirection();
 CJ_EXPORT NativeOptionCString FfiOHOSAceFrameworkEnvironmentGetLanguageCode();
 }

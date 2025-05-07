@@ -26,26 +26,27 @@ namespace OHOS::Ace::NG {
 
 class ACE_EXPORT ShapeAbstractModelNG : public ShapeAbstractModel {
 public:
-    void SetStroke(const Color& color) override;
-    void SetFill(const Color& color) override;
-    void SetStrokeDashOffset(const Ace::Dimension& dashOffset) override;
-    void SetStrokeLineCap(int lineCapStyle) override;
-    void SetStrokeLineJoin(int lineJoinStyle) override;
-    void SetStrokeMiterLimit(double miterLimit) override;
-    void SetStrokeOpacity(double opacity) override;
-    void SetFillOpacity(double opacity) override;
-    void SetStrokeWidth(const Ace::Dimension& lineWidth) override;
-    void SetStrokeDashArray(const std::vector<Ace::Dimension>& segments) override;
-    void SetAntiAlias(bool antiAlias) override;
-    void SetWidth(Dimension& width) override;
-    void SetHeight(Dimension& height) override;
-    static void SetWidth(FrameNode* frameNode, Dimension& width);
-    static void ResetWidth(FrameNode* frameNode);
-    static void SetHeight(FrameNode* frameNode, Dimension& height);
-    static void ResetHeight(FrameNode* frameNode);
-    static void SetStroke(FrameNode* frameNode, const Color& color);
-    static void SetFill(FrameNode* frameNode, const Color& color);
-    static void SetStrokeWidth(FrameNode* frameNode, const Ace::Dimension& lineWidth);
+  void SetStroke(const Color &color) override;
+  void SetFill(const Color &color) override;
+  void SetStrokeDashOffset(const Ace::Dimension &dashOffset) override;
+  void SetStrokeLineCap(int lineCapStyle) override;
+  void SetStrokeLineJoin(int lineJoinStyle) override;
+  void SetStrokeMiterLimit(double miterLimit) override;
+  void SetStrokeOpacity(double opacity) override;
+  void SetFillOpacity(double opacity) override;
+  void SetStrokeWidth(const Ace::Dimension &lineWidth) override;
+  void SetStrokeDashArray(const std::vector<Ace::Dimension> &segments) override;
+  void SetAntiAlias(bool antiAlias) override;
+  void SetWidth(Dimension &width) override;
+  void SetHeight(Dimension &height) override;
+  static void SetWidth(FrameNode *frameNode, Dimension &width);
+  static void ResetWidth(FrameNode *frameNode);
+  static void SetHeight(FrameNode *frameNode, Dimension &height);
+  static void ResetHeight(FrameNode *frameNode);
+  static void SetStroke(FrameNode *frameNode, const Color &color);
+  static void SetFill(FrameNode *frameNode, const Color &color);
+  static void SetStrokeWidth(FrameNode *frameNode,
+                             const Ace::Dimension &lineWidth);
 };
 
 } // namespace OHOS::Ace::NG

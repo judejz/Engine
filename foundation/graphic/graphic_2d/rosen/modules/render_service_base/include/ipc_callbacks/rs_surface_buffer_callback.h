@@ -16,8 +16,8 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_ISURFACE_BUFFER_CALLBACK_H
 #define ROSEN_RENDER_SERVICE_BASE_ISURFACE_BUFFER_CALLBACK_H
 
-#include <vector>
 #include <iremote_broker.h>
+#include <vector>
 
 #include "common/rs_common_def.h"
 
@@ -25,15 +25,17 @@ namespace OHOS {
 namespace Rosen {
 class RSISurfaceBufferCallback : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.SurfaceBufferListener");
+  DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.SurfaceBufferListener");
 
-    RSISurfaceBufferCallback() = default;
-    virtual ~RSISurfaceBufferCallback() noexcept = default;
+  RSISurfaceBufferCallback() = default;
+  virtual ~RSISurfaceBufferCallback() noexcept = default;
 
-    // Uid and BufferQueue are a one-to-one mapping relationship. This API is used
-    // when an application has multiple XComponent components, and it notifies ArkUI
-    // which BufferQueue's Buffer can be released after it has been consumed.
-    virtual void OnFinish(uint64_t uid, const std::vector<uint32_t>& surfaceBufferIds) = 0;
+  // Uid and BufferQueue are a one-to-one mapping relationship. This API is used
+  // when an application has multiple XComponent components, and it notifies
+  // ArkUI which BufferQueue's Buffer can be released after it has been
+  // consumed.
+  virtual void OnFinish(uint64_t uid,
+                        const std::vector<uint32_t> &surfaceBufferIds) = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -23,16 +23,15 @@
 namespace OHOS::Ace::Framework {
 class JSMenuTheme {
 public:
-    static void ApplyTheme()
-    {
-        // check whether we have Theme for id or not
-        auto themeColors = JSThemeUtils::GetThemeColors();
-        if (!themeColors) {
-            // no need to apply custom theme colors
-            return;
-        }
-        MenuModel::GetInstance()->SetFontColor(themeColors.value().FontPrimary());
+  static void ApplyTheme() {
+    // check whether we have Theme for id or not
+    auto themeColors = JSThemeUtils::GetThemeColors();
+    if (!themeColors) {
+      // no need to apply custom theme colors
+      return;
     }
+    MenuModel::GetInstance()->SetFontColor(themeColors.value().FontPrimary());
+  }
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_MENU_THEME_H

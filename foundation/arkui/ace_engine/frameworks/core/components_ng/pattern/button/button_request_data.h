@@ -24,26 +24,26 @@
 
 namespace OHOS::Ace {
 struct CreateWithPara {
-    std::optional<bool> parseSuccess;
-    std::optional<std::string> label;
-    std::optional<bool> optionSetFirst;
-    std::optional<ButtonType> type;
-    std::optional<bool> stateEffect;
-    std::optional<ButtonStyleMode> buttonStyleMode;
-    std::optional<ControlSize> controlSize;
-    std::optional<ButtonRole> buttonRole;
+  std::optional<bool> parseSuccess;
+  std::optional<std::string> label;
+  std::optional<bool> optionSetFirst;
+  std::optional<ButtonType> type;
+  std::optional<bool> stateEffect;
+  std::optional<ButtonStyleMode> buttonStyleMode;
+  std::optional<ControlSize> controlSize;
+  std::optional<ButtonRole> buttonRole;
 };
 
 struct ButtonParameters {
-    std::optional<Ace::TextOverflow> textOverflow;
-    std::optional<uint32_t> maxLines;
-    std::optional<Dimension> minFontSize;
-    std::optional<Dimension> maxFontSize;
-    std::optional<Ace::TextHeightAdaptivePolicy> heightAdaptivePolicy;
-    std::optional<Dimension> fontSize;
-    std::optional<Ace::FontWeight> fontWeight;
-    std::optional<std::vector<std::string>> fontFamily;
-    std::optional<Ace::FontStyle> fontStyle;
+  std::optional<Ace::TextOverflow> textOverflow;
+  std::optional<uint32_t> maxLines;
+  std::optional<Dimension> minFontSize;
+  std::optional<Dimension> maxFontSize;
+  std::optional<Ace::TextHeightAdaptivePolicy> heightAdaptivePolicy;
+  std::optional<Dimension> fontSize;
+  std::optional<Ace::FontWeight> fontWeight;
+  std::optional<std::vector<std::string>> fontFamily;
+  std::optional<Ace::FontStyle> fontStyle;
 };
 } // namespace OHOS::Ace
 

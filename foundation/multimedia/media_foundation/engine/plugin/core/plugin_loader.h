@@ -24,27 +24,29 @@ namespace Media {
 namespace Plugin {
 class PluginLoader {
 public:
-    PluginLoader(const PluginLoader &) = delete;
+  PluginLoader(const PluginLoader &) = delete;
 
-    PluginLoader operator=(const PluginLoader &) = delete;
+  PluginLoader operator=(const PluginLoader &) = delete;
 
-    ~PluginLoader() = default;
+  ~PluginLoader() = default;
 
-    static std::shared_ptr<PluginLoader> Create(const std::string &name, const std::string &path);
+  static std::shared_ptr<PluginLoader> Create(const std::string &name,
+                                              const std::string &path);
 
-    RegisterFunc FetchRegisterFunction();
+  RegisterFunc FetchRegisterFunction();
 
-    UnregisterFunc FetchUnregisterFunction();
+  UnregisterFunc FetchUnregisterFunction();
 
 private:
-    PluginLoader() = default;
+  PluginLoader() = default;
 
-    static void* LoadPluginFile(const std::string &path);
+  static void *LoadPluginFile(const std::string &path);
 
-    static std::shared_ptr<PluginLoader> CheckSymbol(void* handler, const std::string &name); // NOLINT: void*
+  static std::shared_ptr<PluginLoader>
+  CheckSymbol(void *handler, const std::string &name); // NOLINT: void*
 private:
-    RegisterFunc registerFunc_ {nullptr};
-    UnregisterFunc unregisterFunc_ {nullptr};
+  RegisterFunc registerFunc_{nullptr};
+  UnregisterFunc unregisterFunc_{nullptr};
 };
 } // namespace Plugin
 } // namespace Media

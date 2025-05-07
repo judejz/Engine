@@ -27,140 +27,119 @@
 #include "frameworks/bridge/common/manifest/manifest_parser.h"
 #include "frameworks/bridge/common/utils/page_id_pool.h"
 #include "frameworks/bridge/declarative_frontend/declarative_frontend.h"
-#include "frameworks/bridge/declarative_frontend/ng/page_router_manager.h"
 #include "frameworks/bridge/declarative_frontend/ng/declarative_frontend_ng.h"
+#include "frameworks/bridge/declarative_frontend/ng/page_router_manager.h"
 #include "frameworks/bridge/js_frontend/frontend_delegate_impl.h"
 
 namespace OHOS::Ace {
 class ACE_EXPORT FormFrontendDeclarative : public DeclarativeFrontend {
-    DECLARE_ACE_TYPE(FormFrontendDeclarative, DeclarativeFrontend);
+  DECLARE_ACE_TYPE(FormFrontendDeclarative, DeclarativeFrontend);
+
 public:
-    FormFrontendDeclarative() = default;
+  FormFrontendDeclarative() = default;
 
-    // Card
-    void UpdateData(const std::string& dataList);
-    void HandleSurfaceChanged(int32_t width, int32_t height);
-    void UpdatePageData(const std::string& dataList);
-    void OnMediaFeatureUpdate();
+  // Card
+  void UpdateData(const std::string &dataList);
+  void HandleSurfaceChanged(int32_t width, int32_t height);
+  void UpdatePageData(const std::string &dataList);
+  void OnMediaFeatureUpdate();
 
-    UIContentErrorCode RunPage(const std::string& url, const std::string& params) override;
-    UIContentErrorCode RunDynamicPage(
-        const std::string& url, const std::string& params, const std::string& entryPoint) override;
+  UIContentErrorCode RunPage(const std::string &url,
+                             const std::string &params) override;
+  UIContentErrorCode RunDynamicPage(const std::string &url,
+                                    const std::string &params,
+                                    const std::string &entryPoint) override;
 
-    void SetErrorEventHandler(
-        std::function<void(const std::string&, const std::string&)>&& errorCallback) override;
+  void SetErrorEventHandler(
+      std::function<void(const std::string &, const std::string &)>
+          &&errorCallback) override;
 
-    void OnSurfaceChanged(int32_t width, int32_t height) override;
-    void SetColorMode(ColorMode colorMode) override;
+  void OnSurfaceChanged(int32_t width, int32_t height) override;
+  void SetColorMode(ColorMode colorMode) override;
 
-    void SetLoadCardCallBack(const WeakPtr<PipelineBase>& outSidePipelineContext)
-    {
-        const auto& loadCallback = [outSidePipelineContext](
-                                       const std::string& url, int64_t cardId, const std::string& entryPoint) -> bool {
-            auto context = outSidePipelineContext.Upgrade();
-            if (!context) {
-                return false;
-            }
+  void
+  SetLoadCardCallBack(const WeakPtr<PipelineBase> &outSidePipelineContext) {
+    const auto &loadCallback =
+        [outSidePipelineContext](const std::string &url, int64_t cardId,
+                                 const std::string &entryPoint) -> bool {
+      auto context = outSidePipelineContext.Upgrade();
+      if (!context) {
+        return false;
+      }
 
-            auto outSidefrontend = AceType::DynamicCast<DeclarativeFrontend>(context->GetFrontend());
-            if (!outSidefrontend) {
-                return false;
-            }
+      auto outSidefrontend =
+          AceType::DynamicCast<DeclarativeFrontend>(context->GetFrontend());
+      if (!outSidefrontend) {
+        return false;
+      }
 
-            // Use the same js engine with host pipeline
-            auto jsEngine = outSidefrontend->GetJsEngine();
-            if (!jsEngine) {
-                return false;
-            }
-            return jsEngine->LoadCard(url, cardId, entryPoint);
-        };
+      // Use the same js engine with host pipeline
+      auto jsEngine = outSidefrontend->GetJsEngine();
+      if (!jsEngine) {
+        return false;
+      }
+      return jsEngine->LoadCard(url, cardId, entryPoint);
+    };
 
-        auto delegate = AceType::DynamicCast<Framework::FormFrontendDelegateDeclarative>(delegate_);
-        if (delegate) {
-            delegate->SetLoadCardCallBack(loadCallback);
-        }
+    auto delegate =
+        AceType::DynamicCast<Framework::FormFrontendDelegateDeclarative>(
+            delegate_);
+    if (delegate) {
+      delegate->SetLoadCardCallBack(loadCallback);
     }
+  }
 
-    RefPtr<Framework::FormFrontendDelegateDeclarative> GetDelegate()
-    {
-        return AceType::DynamicCast<Framework::FormFrontendDelegateDeclarative>(delegate_);
-    }
+  RefPtr<Framework::FormFrontendDelegateDeclarative> GetDelegate() {
+    return AceType::DynamicCast<Framework::FormFrontendDelegateDeclarative>(
+        delegate_);
+  }
 
-    std::string GetFormSrcPath(const std::string& uri, const std::string& suffix) const;
+  std::string GetFormSrcPath(const std::string &uri,
+                             const std::string &suffix) const;
 
-    void SetFormSrc(std::string formSrc)
-    {
-        formSrc_ = formSrc;
-    }
+  void SetFormSrc(std::string formSrc) { formSrc_ = formSrc; }
 
-    std::string GetFormSrc() const
-    {
-        return formSrc_;
-    }
+  std::string GetFormSrc() const { return formSrc_; }
 
-    void SetRunningCardId(int64_t cardId)
-    {
-        cardId_ = cardId;
-    }
+  void SetRunningCardId(int64_t cardId) { cardId_ = cardId; }
 
-    void SetIsFormRender(bool isCardfront)
-    {
-        isFormRender_ = isCardfront;
-    }
+  void SetIsFormRender(bool isCardfront) { isFormRender_ = isCardfront; }
 
-    bool IsFormRender()
-    {
-        return isFormRender_;
-    }
+  bool IsFormRender() { return isFormRender_; }
 
-    void SetTaskExecutor(RefPtr<TaskExecutor> taskExecutor)
-    {
-        taskExecutor_ = taskExecutor;
-    }
+  void SetTaskExecutor(RefPtr<TaskExecutor> taskExecutor) {
+    taskExecutor_ = taskExecutor;
+  }
 
-    void SetModuleName(const std::string& moduleName)
-    {
-        moduleName_ = moduleName;
-    }
-    void SetBundleName(const std::string& bundleName)
-    {
-        bundleName_ = bundleName;
-    }
-    std::string GetModuleName() const
-    {
-        return moduleName_;
-    }
-    std::string GetBundleName() const
-    {
-        return bundleName_;
-    }
-    void SetIsBundle(bool isBundle)
-    {
-        isBundle_ = isBundle;
-    }
-    bool IsBundle() const
-    {
-        return isBundle_;
-    }
+  void SetModuleName(const std::string &moduleName) {
+    moduleName_ = moduleName;
+  }
+  void SetBundleName(const std::string &bundleName) {
+    bundleName_ = bundleName;
+  }
+  std::string GetModuleName() const { return moduleName_; }
+  std::string GetBundleName() const { return bundleName_; }
+  void SetIsBundle(bool isBundle) { isBundle_ = isBundle; }
+  bool IsBundle() const { return isBundle_; }
 
-    ColorMode colorMode_ = ColorMode::LIGHT;
-    bool foregroundFrontend_ = false;
-    double density_ = 1.0;
-    std::string cardHapPath_;
+  ColorMode colorMode_ = ColorMode::LIGHT;
+  bool foregroundFrontend_ = false;
+  double density_ = 1.0;
+  std::string cardHapPath_;
 
-    Framework::PipelineContextHolder holder_;
-    RefPtr<AssetManager> assetManager_;
+  Framework::PipelineContextHolder holder_;
+  RefPtr<AssetManager> assetManager_;
 
-    mutable std::once_flag onceFlag_;
-    RefPtr<TaskExecutor> taskExecutor_;
-    RefPtr<AceEventHandler> eventHandler_;
-    std::string formSrc_;
-    WindowConfig cardWindowConfig_;
-    uint64_t cardId_ = 0; // cardId != formId, cardId is the nodeId of component.
+  mutable std::once_flag onceFlag_;
+  RefPtr<TaskExecutor> taskExecutor_;
+  RefPtr<AceEventHandler> eventHandler_;
+  std::string formSrc_;
+  WindowConfig cardWindowConfig_;
+  uint64_t cardId_ = 0; // cardId != formId, cardId is the nodeId of component.
 
-    std::string bundleName_;
-    std::string moduleName_;
-    bool isBundle_ = false;
+  std::string bundleName_;
+  std::string moduleName_;
+  bool isBundle_ = false;
 };
 } // namespace OHOS::Ace
 

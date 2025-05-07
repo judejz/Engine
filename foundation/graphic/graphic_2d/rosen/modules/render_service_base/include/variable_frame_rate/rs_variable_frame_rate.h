@@ -16,8 +16,8 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_RS_VARIABLE_FRAME_RATE_H
 #define ROSEN_RENDER_SERVICE_BASE_RS_VARIABLE_FRAME_RATE_H
 
-#include <vector>
 #include <parcel.h>
+#include <vector>
 
 #include "common/rs_macros.h"
 
@@ -26,11 +26,12 @@ namespace Rosen {
 
 // Used for refresh rate decisions in the HGM module
 struct EventInfo {
-    std::string eventName;   // unique ID assigned by HGM, e.g."VOTER_THERMAL"
-    bool eventStatus;        // true-enter, false-exit
-    uint32_t minRefreshRate; // the desired min refresh rate, e.g.60
-    uint32_t maxRefreshRate; // the desired max refresh rate, e.g.120
-    std::string description; // the extend description for eventName，e.g."SCENE_APP_START_ANIMATION"
+  std::string eventName;   // unique ID assigned by HGM, e.g."VOTER_THERMAL"
+  bool eventStatus;        // true-enter, false-exit
+  uint32_t minRefreshRate; // the desired min refresh rate, e.g.60
+  uint32_t maxRefreshRate; // the desired max refresh rate, e.g.120
+  std::string description; // the extend description for
+                           // eventName，e.g."SCENE_APP_START_ANIMATION"
 };
 
 } // namespace Rosen

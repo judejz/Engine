@@ -27,70 +27,64 @@ namespace OHOS::Ace {
 using ComposeId = std::string;
 
 // A component can compose others components.
-class ACE_FORCE_EXPORT ComposedComponent : public BaseComposedComponent, public SingleChild {
-    DECLARE_ACE_TYPE(ComposedComponent, BaseComposedComponent, SingleChild);
+class ACE_FORCE_EXPORT ComposedComponent : public BaseComposedComponent,
+                                           public SingleChild {
+  DECLARE_ACE_TYPE(ComposedComponent, BaseComposedComponent, SingleChild);
 
 public:
-    ComposedComponent(const ComposeId& id, const std::string& name, const RefPtr<Component>& child);
-    ComposedComponent(const ComposeId& id, const std::string& name) : BaseComposedComponent(id, name) {}
-    ~ComposedComponent() override = default;
+  ComposedComponent(const ComposeId &id, const std::string &name,
+                    const RefPtr<Component> &child);
+  ComposedComponent(const ComposeId &id, const std::string &name)
+      : BaseComposedComponent(id, name) {}
+  ~ComposedComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 
-    void SetUpdateType(UpdateType updateType) override
-    {
-        BaseComposedComponent::SetUpdateType(updateType);
-        auto child = GetChild();
-        if (child) {
-            child->SetUpdateType(updateType);
-        }
+  void SetUpdateType(UpdateType updateType) override {
+    BaseComposedComponent::SetUpdateType(updateType);
+    auto child = GetChild();
+    if (child) {
+      child->SetUpdateType(updateType);
     }
+  }
 
-    void SetDisabledStatus(bool disabledStatus) override
-    {
-        BaseComposedComponent::SetDisabledStatus(disabledStatus);
-        auto child = GetChild();
-        if (child) {
-            child->SetDisabledStatus(disabledStatus);
-        }
+  void SetDisabledStatus(bool disabledStatus) override {
+    BaseComposedComponent::SetDisabledStatus(disabledStatus);
+    auto child = GetChild();
+    if (child) {
+      child->SetDisabledStatus(disabledStatus);
     }
+  }
 
-    void SetTextDirection(TextDirection direction) override
-    {
-        BaseComposedComponent::SetTextDirection(direction);
-        auto child = GetChild();
-        if (child) {
-            child->SetTextDirection(direction);
-        }
+  void SetTextDirection(TextDirection direction) override {
+    BaseComposedComponent::SetTextDirection(direction);
+    auto child = GetChild();
+    if (child) {
+      child->SetTextDirection(direction);
     }
+  }
 
-    bool HasElementFunction() override
-    {
-        if (elementFunction_) {
-            return true;
-        }
-        return false;
+  bool HasElementFunction() override {
+    if (elementFunction_) {
+      return true;
     }
+    return false;
+  }
 
-    void SetElementFunction(ElementFunction&& func) override;
-    void CallElementFunction(const RefPtr<Element>& element) override;
-    virtual bool IsInspector()
-    {
-        return false;
-    }
+  void SetElementFunction(ElementFunction &&func) override;
+  void CallElementFunction(const RefPtr<Element> &element) override;
+  virtual bool IsInspector() { return false; }
 
-    bool GetNeedReserveChild() {
-        return needReserveChild_;
-    }
+  bool GetNeedReserveChild() { return needReserveChild_; }
 
-    void SetNeedReserveChild(bool needReserve) {
-        needReserveChild_ = needReserve;
-    }
+  void SetNeedReserveChild(bool needReserve) {
+    needReserveChild_ = needReserve;
+  }
 
 private:
-    ElementFunction elementFunction_;
+  ElementFunction elementFunction_;
 
-    bool needReserveChild_ = false;
+  bool needReserveChild_ = false;
 };
 
 } // namespace OHOS::Ace

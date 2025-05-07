@@ -25,30 +25,29 @@
 namespace OHOS {
 namespace Rosen {
 class RSCommand;
-using UnmarshallingFunc = RSCommand* (*)(Parcel& parcel);
+using UnmarshallingFunc = RSCommand *(*)(Parcel &parcel);
 
 class RSB_EXPORT RSCommandFactory {
 public:
-    static RSCommandFactory& Instance();
+  static RSCommandFactory &Instance();
 
-    void Register(uint16_t type, uint16_t subtype, UnmarshallingFunc func);
-    UnmarshallingFunc GetUnmarshallingFunc(uint16_t type, uint16_t subtype);
+  void Register(uint16_t type, uint16_t subtype, UnmarshallingFunc func);
+  UnmarshallingFunc GetUnmarshallingFunc(uint16_t type, uint16_t subtype);
 
 private:
-    RSCommandFactory() = default;
-    ~RSCommandFactory() = default;
+  RSCommandFactory() = default;
+  ~RSCommandFactory() = default;
 
-    std::unordered_map<uint32_t, UnmarshallingFunc> unmarshallingFuncLUT_;
+  std::unordered_map<uint32_t, UnmarshallingFunc> unmarshallingFuncLUT_;
 };
 
 // Helper class for automatically registry
-template<uint16_t commandType, uint16_t commandSubType, UnmarshallingFunc func>
+template <uint16_t commandType, uint16_t commandSubType, UnmarshallingFunc func>
 class RSCommandRegister {
 public:
-    RSCommandRegister()
-    {
-        RSCommandFactory::Instance().Register(commandType, commandSubType, func);
-    }
+  RSCommandRegister() {
+    RSCommandFactory::Instance().Register(commandType, commandSubType, func);
+  }
 };
 
 } // namespace Rosen

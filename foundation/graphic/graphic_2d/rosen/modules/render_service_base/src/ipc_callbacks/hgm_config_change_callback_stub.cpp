@@ -19,47 +19,55 @@
 
 namespace OHOS {
 namespace Rosen {
-int RSHgmConfigChangeCallbackStub::OnRemoteRequest(
-    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
-{
-    if (!securityManager_.IsInterfaceCodeAccessible(code)) {
-        RS_LOGE("RSHgmConfigChangeCallbackStub::OnRemoteRequest no permission to access codeID=%{public}u.", code);
-        return ERR_INVALID_STATE;
-    }
+int RSHgmConfigChangeCallbackStub::OnRemoteRequest(uint32_t code,
+                                                   MessageParcel &data,
+                                                   MessageParcel &reply,
+                                                   MessageOption &option) {
+  if (!securityManager_.IsInterfaceCodeAccessible(code)) {
+    RS_LOGE("RSHgmConfigChangeCallbackStub::OnRemoteRequest no permission to "
+            "access codeID=%{public}u.",
+            code);
+    return ERR_INVALID_STATE;
+  }
 
-    auto token = data.ReadInterfaceToken();
-    if (token != RSIHgmConfigChangeCallback::GetDescriptor()) {
-        return ERR_INVALID_STATE;
-    }
+  auto token = data.ReadInterfaceToken();
+  if (token != RSIHgmConfigChangeCallback::GetDescriptor()) {
+    return ERR_INVALID_STATE;
+  }
 
-    int ret = ERR_NONE;
-    switch (code) {
-        case static_cast<uint32_t>(RSIHgmConfigChangeCallbackInterfaceCode::ON_HGM_CONFIG_CHANGED): {
-            std::shared_ptr<RSHgmConfigData> configData(data.ReadParcelable<RSHgmConfigData>());
-            OnHgmConfigChanged(configData);
-            break;
-        }
-        case static_cast<uint32_t>(RSIHgmConfigChangeCallbackInterfaceCode::
-                                   ON_HGM_REFRESH_RATE_MODE_CHANGED): {
-            int32_t refreshRateMode = data.ReadInt32();
-            OnHgmRefreshRateModeChanged(refreshRateMode);
-            break;
-        }
-        case static_cast<uint32_t>(RSIHgmConfigChangeCallbackInterfaceCode::ON_HGM_REFRESH_RATE_CHANGED): {
-            int32_t refreshRate = data.ReadInt32();
-            OnHgmRefreshRateUpdate(refreshRate);
-            break;
-        }
-        default: {
-            ret = IPCObjectStub::OnRemoteRequest(code, data, reply, option);
-            break;
-        }
-    }
+  int ret = ERR_NONE;
+  switch (code) {
+  case static_cast<uint32_t>(
+      RSIHgmConfigChangeCallbackInterfaceCode::ON_HGM_CONFIG_CHANGED): {
+    std::shared_ptr<RSHgmConfigData> configData(
+        data.ReadParcelable<RSHgmConfigData>());
+    OnHgmConfigChanged(configData);
+    break;
+  }
+  case static_cast<uint32_t>(RSIHgmConfigChangeCallbackInterfaceCode::
+                                 ON_HGM_REFRESH_RATE_MODE_CHANGED): {
+    int32_t refreshRateMode = data.ReadInt32();
+    OnHgmRefreshRateModeChanged(refreshRateMode);
+    break;
+  }
+  case static_cast<uint32_t>(
+      RSIHgmConfigChangeCallbackInterfaceCode::ON_HGM_REFRESH_RATE_CHANGED): {
+    int32_t refreshRate = data.ReadInt32();
+    OnHgmRefreshRateUpdate(refreshRate);
+    break;
+  }
+  default: {
+    ret = IPCObjectStub::OnRemoteRequest(code, data, reply, option);
+    break;
+  }
+  }
 
-    return ret;
+  return ret;
 }
 
-const RSInterfaceCodeSecurityManager RSHgmConfigChangeCallbackStub::securityManager_ = \
-    RSInterfaceCodeSecurityManager::CreateInstance<RSIHgmConfigChangeCallbackInterfaceCodeAccessVerifier>();
+const RSInterfaceCodeSecurityManager
+    RSHgmConfigChangeCallbackStub::securityManager_ =
+        RSInterfaceCodeSecurityManager::CreateInstance<
+            RSIHgmConfigChangeCallbackInterfaceCodeAccessVerifier>();
 } // namespace Rosen
 } // namespace OHOS

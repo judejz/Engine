@@ -29,219 +29,185 @@ using SwipeToWithoutAnimationImpl = std::function<void(const int32_t)>;
 using TurnPageRateFunc = std::function<void(const int32_t, float)>;
 using ChangeIndexImpl = std::function<void(const int32_t, bool)>;
 using PreloadItemsFunc = std::function<void(const std::set<int32_t>)>;
-using PreloadItemsFinishFunc = std::function<void(const int32_t, const std::string)>;
+using PreloadItemsFinishFunc =
+    std::function<void(const int32_t, const std::string)>;
 
 class SwiperController : public virtual AceType {
-    DECLARE_ACE_TYPE(SwiperController, AceType);
+  DECLARE_ACE_TYPE(SwiperController, AceType);
 
 public:
-    void SwipeTo(int32_t index, bool reverse = false)
-    {
-        if (swipeToImpl_) {
-            swipeToImpl_(index, reverse);
-        }
+  void SwipeTo(int32_t index, bool reverse = false) {
+    if (swipeToImpl_) {
+      swipeToImpl_(index, reverse);
     }
+  }
 
-    void SetSwipeToImpl(const SwipeToImpl& swipeToImpl)
-    {
-        swipeToImpl_ = swipeToImpl;
-    }
+  void SetSwipeToImpl(const SwipeToImpl &swipeToImpl) {
+    swipeToImpl_ = swipeToImpl;
+  }
 
-    void SwipeToWithoutAnimation(int32_t index)
-    {
-        if (swipeToWithoutAnimationImpl_) {
-            swipeToWithoutAnimationImpl_(index);
-        }
+  void SwipeToWithoutAnimation(int32_t index) {
+    if (swipeToWithoutAnimationImpl_) {
+      swipeToWithoutAnimationImpl_(index);
     }
+  }
 
-    void SetSwipeToWithoutAnimationImpl(const SwipeToWithoutAnimationImpl& swipeToWithoutAnimationImpl)
-    {
-        swipeToWithoutAnimationImpl_ = swipeToWithoutAnimationImpl;
-    }
+  void SetSwipeToWithoutAnimationImpl(
+      const SwipeToWithoutAnimationImpl &swipeToWithoutAnimationImpl) {
+    swipeToWithoutAnimationImpl_ = swipeToWithoutAnimationImpl;
+  }
 
-    void ShowPrevious()
-    {
-        if (showPrevImpl_) {
-            showPrevImpl_();
-        }
+  void ShowPrevious() {
+    if (showPrevImpl_) {
+      showPrevImpl_();
     }
+  }
 
-    void SetShowPrevImpl(const CommonFunc& showPrevImpl)
-    {
-        showPrevImpl_ = showPrevImpl;
-    }
+  void SetShowPrevImpl(const CommonFunc &showPrevImpl) {
+    showPrevImpl_ = showPrevImpl;
+  }
 
-    void ShowNext()
-    {
-        if (showNextImpl_) {
-            showNextImpl_();
-        }
+  void ShowNext() {
+    if (showNextImpl_) {
+      showNextImpl_();
     }
+  }
 
-    void SetShowNextImpl(const CommonFunc& showNextImpl)
-    {
-        showNextImpl_ = showNextImpl;
-    }
+  void SetShowNextImpl(const CommonFunc &showNextImpl) {
+    showNextImpl_ = showNextImpl;
+  }
 
-    void ChangeIndex(int32_t index, bool useAnimation)
-    {
-        if (changeIndexImpl_) {
-            changeIndexImpl_(index, useAnimation);
-        }
+  void ChangeIndex(int32_t index, bool useAnimation) {
+    if (changeIndexImpl_) {
+      changeIndexImpl_(index, useAnimation);
     }
+  }
 
-    void SetChangeIndexImpl(const ChangeIndexImpl& changeIndexImpl)
-    {
-        changeIndexImpl_ = changeIndexImpl;
-    }
+  void SetChangeIndexImpl(const ChangeIndexImpl &changeIndexImpl) {
+    changeIndexImpl_ = changeIndexImpl;
+  }
 
-    void FinishAnimation() const
-    {
-        if (finishImpl_) {
-            finishImpl_();
-        }
+  void FinishAnimation() const {
+    if (finishImpl_) {
+      finishImpl_();
     }
+  }
 
-    void SetFinishImpl(const CommonFunc& finishImpl)
-    {
-        finishImpl_ = finishImpl;
-    }
+  void SetFinishImpl(const CommonFunc &finishImpl) { finishImpl_ = finishImpl; }
 
-    void SetFinishCallback(const CommonFunc& onFinish)
-    {
-        finishCallback_ = onFinish;
-    }
+  void SetFinishCallback(const CommonFunc &onFinish) {
+    finishCallback_ = onFinish;
+  }
 
-    const CommonFunc& GetFinishCallback() const
-    {
-        return finishCallback_;
-    }
+  const CommonFunc &GetFinishCallback() const { return finishCallback_; }
 
-    bool HasInitialized() const
-    {
-        return showPrevImpl_ && showNextImpl_ && finishImpl_;
-    }
+  bool HasInitialized() const {
+    return showPrevImpl_ && showNextImpl_ && finishImpl_;
+  }
 
-    void SetTabBarFinishCallback(const CommonFunc& onTabBarFinish)
-    {
-        tabBarFinishCallback_ = onTabBarFinish;
-    }
+  void SetTabBarFinishCallback(const CommonFunc &onTabBarFinish) {
+    tabBarFinishCallback_ = onTabBarFinish;
+  }
 
-    const CommonFunc& GetTabBarFinishCallback() const
-    {
-        return tabBarFinishCallback_;
-    }
+  const CommonFunc &GetTabBarFinishCallback() const {
+    return tabBarFinishCallback_;
+  }
 
-    void SetRemoveTabBarEventCallback(const CommonFunc& removeTabBarEventCallback)
-    {
-        removeTabBarEventCallback_ = removeTabBarEventCallback;
-    }
+  void
+  SetRemoveTabBarEventCallback(const CommonFunc &removeTabBarEventCallback) {
+    removeTabBarEventCallback_ = removeTabBarEventCallback;
+  }
 
-    const CommonFunc& GetRemoveTabBarEventCallback() const
-    {
-        return removeTabBarEventCallback_;
-    }
+  const CommonFunc &GetRemoveTabBarEventCallback() const {
+    return removeTabBarEventCallback_;
+  }
 
-    void SetAddTabBarEventCallback(const CommonFunc& addTabBarEventCallback)
-    {
-        addTabBarEventCallback_ = addTabBarEventCallback;
-    }
+  void SetAddTabBarEventCallback(const CommonFunc &addTabBarEventCallback) {
+    addTabBarEventCallback_ = addTabBarEventCallback;
+  }
 
-    const CommonFunc& GetAddTabBarEventCallback() const
-    {
-        return addTabBarEventCallback_;
-    }
+  const CommonFunc &GetAddTabBarEventCallback() const {
+    return addTabBarEventCallback_;
+  }
 
-    void SetRemoveSwiperEventCallback(const CommonFunc& removeSwiperEventCallback)
-    {
-        removeSwiperEventCallback_ = removeSwiperEventCallback;
-    }
+  void
+  SetRemoveSwiperEventCallback(const CommonFunc &removeSwiperEventCallback) {
+    removeSwiperEventCallback_ = removeSwiperEventCallback;
+  }
 
-    const CommonFunc& GetRemoveSwiperEventCallback() const
-    {
-        return removeSwiperEventCallback_;
-    }
+  const CommonFunc &GetRemoveSwiperEventCallback() const {
+    return removeSwiperEventCallback_;
+  }
 
-    void SetAddSwiperEventCallback(const CommonFunc& addSwiperEventCallback)
-    {
-        addSwiperEventCallback_ = addSwiperEventCallback;
-    }
+  void SetAddSwiperEventCallback(const CommonFunc &addSwiperEventCallback) {
+    addSwiperEventCallback_ = addSwiperEventCallback;
+  }
 
-    const CommonFunc& GetAddSwiperEventCallback() const
-    {
-        return addSwiperEventCallback_;
-    }
+  const CommonFunc &GetAddSwiperEventCallback() const {
+    return addSwiperEventCallback_;
+  }
 
-    void SetTurnPageRateCallback(const TurnPageRateFunc& turnPageRateCallback)
-    {
-        turnPageRateCallback_ = turnPageRateCallback;
-    }
+  void SetTurnPageRateCallback(const TurnPageRateFunc &turnPageRateCallback) {
+    turnPageRateCallback_ = turnPageRateCallback;
+  }
 
-    const TurnPageRateFunc& GetTurnPageRateCallback() const
-    {
-        return turnPageRateCallback_;
-    }
+  const TurnPageRateFunc &GetTurnPageRateCallback() const {
+    return turnPageRateCallback_;
+  }
 
-    void SetUpdateCubicCurveCallback(const CommonFunc& updateCubicCurveCallback)
-    {
-        updateCubicCurveCallback_ = updateCubicCurveCallback;
-    }
+  void SetUpdateCubicCurveCallback(const CommonFunc &updateCubicCurveCallback) {
+    updateCubicCurveCallback_ = updateCubicCurveCallback;
+  }
 
-    const CommonFunc& GetUpdateCubicCurveCallback() const
-    {
-        return updateCubicCurveCallback_;
-    }
+  const CommonFunc &GetUpdateCubicCurveCallback() const {
+    return updateCubicCurveCallback_;
+  }
 
-    void SetSurfaceChangeCallback(const CommonFunc& surfaceChangeCallback)
-    {
-        surfaceChangeCallback_ = surfaceChangeCallback;
-    }
+  void SetSurfaceChangeCallback(const CommonFunc &surfaceChangeCallback) {
+    surfaceChangeCallback_ = surfaceChangeCallback;
+  }
 
-    const CommonFunc& GetSurfaceChangeCallback() const
-    {
-        return surfaceChangeCallback_;
-    }
+  const CommonFunc &GetSurfaceChangeCallback() const {
+    return surfaceChangeCallback_;
+  }
 
-    void SetPreloadFinishCallback(const PreloadItemsFinishFunc& preloadFinishCallback)
-    {
-        preloadFinishCallback_ = preloadFinishCallback;
-    }
+  void SetPreloadFinishCallback(
+      const PreloadItemsFinishFunc &preloadFinishCallback) {
+    preloadFinishCallback_ = preloadFinishCallback;
+  }
 
-    const PreloadItemsFinishFunc& GetPreloadFinishCallback() const
-    {
-        return preloadFinishCallback_;
-    }
+  const PreloadItemsFinishFunc &GetPreloadFinishCallback() const {
+    return preloadFinishCallback_;
+  }
 
-    void SetPreloadItemsImpl(const PreloadItemsFunc& preloadItemsImpl)
-    {
-        preloadItemsImpl_ = preloadItemsImpl;
-    }
+  void SetPreloadItemsImpl(const PreloadItemsFunc &preloadItemsImpl) {
+    preloadItemsImpl_ = preloadItemsImpl;
+  }
 
-    void PreloadItems(const std::set<int32_t>& indexSet) const
-    {
-        if (preloadItemsImpl_) {
-            preloadItemsImpl_(indexSet);
-        }
+  void PreloadItems(const std::set<int32_t> &indexSet) const {
+    if (preloadItemsImpl_) {
+      preloadItemsImpl_(indexSet);
     }
+  }
 
 private:
-    SwipeToImpl swipeToImpl_;
-    SwipeToWithoutAnimationImpl swipeToWithoutAnimationImpl_;
-    CommonFunc showPrevImpl_;
-    CommonFunc showNextImpl_;
-    ChangeIndexImpl changeIndexImpl_;
-    CommonFunc finishImpl_;
-    CommonFunc finishCallback_;
-    CommonFunc tabBarFinishCallback_;
-    CommonFunc removeTabBarEventCallback_;
-    CommonFunc addTabBarEventCallback_;
-    CommonFunc removeSwiperEventCallback_;
-    CommonFunc addSwiperEventCallback_;
-    TurnPageRateFunc turnPageRateCallback_;
-    CommonFunc updateCubicCurveCallback_;
-    CommonFunc surfaceChangeCallback_;
-    PreloadItemsFinishFunc preloadFinishCallback_;
-    PreloadItemsFunc preloadItemsImpl_;
+  SwipeToImpl swipeToImpl_;
+  SwipeToWithoutAnimationImpl swipeToWithoutAnimationImpl_;
+  CommonFunc showPrevImpl_;
+  CommonFunc showNextImpl_;
+  ChangeIndexImpl changeIndexImpl_;
+  CommonFunc finishImpl_;
+  CommonFunc finishCallback_;
+  CommonFunc tabBarFinishCallback_;
+  CommonFunc removeTabBarEventCallback_;
+  CommonFunc addTabBarEventCallback_;
+  CommonFunc removeSwiperEventCallback_;
+  CommonFunc addSwiperEventCallback_;
+  TurnPageRateFunc turnPageRateCallback_;
+  CommonFunc updateCubicCurveCallback_;
+  CommonFunc surfaceChangeCallback_;
+  PreloadItemsFinishFunc preloadFinishCallback_;
+  PreloadItemsFunc preloadItemsImpl_;
 };
 
 } // namespace OHOS::Ace

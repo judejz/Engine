@@ -17,11 +17,11 @@
 #include <message_option.h>
 #include <message_parcel.h>
 
-#include "gtest/gtest.h"
 #include "limit_number.h"
-#include "rs_irender_service.h"
 #include "pipeline/rs_render_service.h"
+#include "rs_irender_service.h"
 #include "transaction/rs_render_service_stub.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -29,23 +29,24 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSRenderServiceStubTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    
-    static sptr<RSIConnectionToken> token_;
-    static sptr<RSRenderServiceStub> stub_;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+
+  static sptr<RSIConnectionToken> token_;
+  static sptr<RSRenderServiceStub> stub_;
 };
-sptr<RSIConnectionToken> RSRenderServiceStubTest::token_ = new IRemoteStub<RSIConnectionToken>();
-sptr<RSRenderServiceStub> RSRenderServiceStubTest::stub_ = new RSRenderService();
+sptr<RSIConnectionToken> RSRenderServiceStubTest::token_ =
+    new IRemoteStub<RSIConnectionToken>();
+sptr<RSRenderServiceStub> RSRenderServiceStubTest::stub_ =
+    new RSRenderService();
 
 void RSRenderServiceStubTest::SetUpTestCase() {}
 
-void RSRenderServiceStubTest::TearDownTestCase()
-{
-    token_ = nullptr;
-    stub_ = nullptr;
+void RSRenderServiceStubTest::TearDownTestCase() {
+  token_ = nullptr;
+  stub_ = nullptr;
 }
 
 void RSRenderServiceStubTest::SetUp() {}
@@ -57,15 +58,15 @@ void RSRenderServiceStubTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issueI60KUK
  */
-HWTEST_F(RSRenderServiceStubTest, TestRSRenderServiceStub001, TestSize.Level1)
-{
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+HWTEST_F(RSRenderServiceStubTest, TestRSRenderServiceStub001, TestSize.Level1) {
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    uint32_t code = static_cast<uint32_t>(RSIRenderServiceInterfaceCode::CREATE_CONNECTION);
-    int res = stub_->OnRemoteRequest(code, data, reply, option);
-    ASSERT_EQ(res, ERR_INVALID_STATE);
+  uint32_t code =
+      static_cast<uint32_t>(RSIRenderServiceInterfaceCode::CREATE_CONNECTION);
+  int res = stub_->OnRemoteRequest(code, data, reply, option);
+  ASSERT_EQ(res, ERR_INVALID_STATE);
 }
 
 /**
@@ -74,16 +75,16 @@ HWTEST_F(RSRenderServiceStubTest, TestRSRenderServiceStub001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI60KUK
  */
-HWTEST_F(RSRenderServiceStubTest, TestRSRenderServiceStub002, TestSize.Level1)
-{
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+HWTEST_F(RSRenderServiceStubTest, TestRSRenderServiceStub002, TestSize.Level1) {
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    data.WriteInterfaceToken(RSIRenderService::GetDescriptor());
-    uint32_t code = static_cast<uint32_t>(RSIRenderServiceInterfaceCode::CREATE_CONNECTION);
-    int res = stub_->OnRemoteRequest(code, data, reply, option);
-    ASSERT_EQ(res, ERR_NULL_OBJECT);
+  data.WriteInterfaceToken(RSIRenderService::GetDescriptor());
+  uint32_t code =
+      static_cast<uint32_t>(RSIRenderServiceInterfaceCode::CREATE_CONNECTION);
+  int res = stub_->OnRemoteRequest(code, data, reply, option);
+  ASSERT_EQ(res, ERR_NULL_OBJECT);
 }
 
 /**
@@ -92,13 +93,12 @@ HWTEST_F(RSRenderServiceStubTest, TestRSRenderServiceStub002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI60KUK
  */
-HWTEST_F(RSRenderServiceStubTest, TestRSRenderServiceStub003, TestSize.Level1)
-{
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+HWTEST_F(RSRenderServiceStubTest, TestRSRenderServiceStub003, TestSize.Level1) {
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    int res = stub_->OnRemoteRequest(-1, data, reply, option);
-    ASSERT_EQ(res, IPC_STUB_UNKNOW_TRANS_ERR);
+  int res = stub_->OnRemoteRequest(-1, data, reply, option);
+  ASSERT_EQ(res, IPC_STUB_UNKNOW_TRANS_ERR);
 }
 } // namespace OHOS::Rosen

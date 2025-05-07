@@ -16,27 +16,27 @@
 #ifndef HISTREAMER_MINIMP3_DECODER_PLUGIN_H
 #define HISTREAMER_MINIMP3_DECODER_PLUGIN_H
 
-#include <functional>
-#include <map>
 #include "foundation/osal/thread/mutex.h"
 #include "foundation/osal/thread/scoped_lock.h"
 #include "minimp3_wrapper.h"
 #include "plugin/common/plugin_types.h"
 #include "plugin/interface/codec_plugin.h"
+#include <functional>
+#include <map>
 
 using Mp3DecoderHandle = Minimp3WrapperMp3dec;
 using Mp3DecoderSample = Minimp3WrapperMp3dSample;
 
 struct AudioDecoderRst {
-    uint32_t usedInputLength;
-    uint8_t *packetBuffer;
-    uint32_t packetLength;
+  uint32_t usedInputLength;
+  uint8_t *packetBuffer;
+  uint32_t packetLength;
 };
 
 struct AudioDecoderMp3Attr {
-    Mp3DecoderHandle  mp3DecoderHandle;
-    Mp3DecoderSample *pcm;
-    AudioDecoderRst  *rst;
+  Mp3DecoderHandle mp3DecoderHandle;
+  Mp3DecoderSample *pcm;
+  AudioDecoderRst *rst;
 };
 
 namespace OHOS {
@@ -45,62 +45,65 @@ namespace Plugin {
 namespace Minimp3 {
 class Minimp3DecoderPlugin : public CodecPlugin {
 public:
-    explicit Minimp3DecoderPlugin(std::string name);
+  explicit Minimp3DecoderPlugin(std::string name);
 
-    ~Minimp3DecoderPlugin() override;
+  ~Minimp3DecoderPlugin() override;
 
-    Status Init() override;
+  Status Init() override;
 
-    Status Deinit() override;
+  Status Deinit() override;
 
-    Status Prepare() override;
+  Status Prepare() override;
 
-    Status Reset() override;
+  Status Reset() override;
 
-    Status Start() override;
+  Status Start() override;
 
-    Status Stop() override;
+  Status Stop() override;
 
-    Status GetParameter(Tag tag, ValueType& value) override;
+  Status GetParameter(Tag tag, ValueType &value) override;
 
-    Status SetParameter(Tag tag, const ValueType& value) override;
+  Status SetParameter(Tag tag, const ValueType &value) override;
 
-    std::shared_ptr<Allocator> GetAllocator() override;
+  std::shared_ptr<Allocator> GetAllocator() override;
 
-    Status SetCallback(Callback* cb) override;
+  Status SetCallback(Callback *cb) override;
 
-    Status GetPcmDataProcess(const std::shared_ptr<Buffer>& inputBuffer, std::shared_ptr<Buffer>& outputBuffer);
+  Status GetPcmDataProcess(const std::shared_ptr<Buffer> &inputBuffer,
+                           std::shared_ptr<Buffer> &outputBuffer);
 
-    Status QueueInputBuffer(const std::shared_ptr<Buffer>& inputBuffer, int32_t timeoutMs) override;
+  Status QueueInputBuffer(const std::shared_ptr<Buffer> &inputBuffer,
+                          int32_t timeoutMs) override;
 
-    Status QueueOutputBuffer(const std::shared_ptr<Buffer>& outputBuffers, int32_t timeoutMs) override;
+  Status QueueOutputBuffer(const std::shared_ptr<Buffer> &outputBuffers,
+                           int32_t timeoutMs) override;
 
-    Status Flush() override;
+  Status Flush() override;
 
-    Status SetDataCallback(DataCallback* dataCallback) override;
+  Status SetDataCallback(DataCallback *dataCallback) override;
 
 private:
+  void AudioDecoderMp3Open();
 
-    void AudioDecoderMp3Open();
+  int AudioDecoderMp3Close();
 
-    int  AudioDecoderMp3Close();
+  Status AudioDecoderMp3Process(std::shared_ptr<Buffer> inBuffer,
+                                std::shared_ptr<Buffer> outBuffer);
 
-    Status AudioDecoderMp3Process(std::shared_ptr<Buffer> inBuffer, std::shared_ptr<Buffer> outBuffer);
+  int AudioDecoderMp3FreePacket(uint8_t *packet);
 
-    int  AudioDecoderMp3FreePacket(uint8_t *packet);
+  Status SendOutputBuffer();
 
-    Status SendOutputBuffer();
-
-    mutable OSAL::Mutex         ioMutex_{};
-    uint32_t                    samplesPerFrame_;
-    uint32_t                    channels_;
-    State                       state_{State::CREATED};
-    Minimp3DemuxerOp            minimp3DecoderImpl_{};
-    AudioDecoderMp3Attr         mp3DecoderAttr_{};
-    std::map<Tag, ValueType>    mp3Parameter_ {};
-    std::shared_ptr<Buffer>     inputBuffer_ {nullptr};
-    std::shared_ptr<Buffer>     outputBuffer_ {nullptr};
-    DataCallback* dataCb_ {};
+  mutable OSAL::Mutex ioMutex_{};
+  uint32_t samplesPerFrame_;
+  uint32_t channels_;
+  State state_{State::CREATED};
+  Minimp3DemuxerOp minimp3DecoderImpl_{};
+  AudioDecoderMp3Attr mp3DecoderAttr_{};
+  std::map<Tag, ValueType> mp3Parameter_{};
+  std::shared_ptr<Buffer> inputBuffer_{nullptr};
+  std::shared_ptr<Buffer> outputBuffer_{nullptr};
+  DataCallback *dataCb_{};
 };
 } // namespace Minimp3
 } // namespace Plugin

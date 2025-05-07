@@ -16,50 +16,50 @@
 #ifndef NETMANAGER_BASE_GETTYPE_CONTEXT_H
 #define NETMANAGER_BASE_GETTYPE_CONTEXT_H
 
-#include "napi/native_api.h"
 #include "base_context.h"
-#include "nocopyable.h"
+#include "napi/native_api.h"
 #include "net_all_capabilities.h"
+#include "nocopyable.h"
 
 namespace OHOS::NetManagerStandard {
 class GetTypeContext final : public BaseContext {
 public:
-    DISALLOW_COPY_AND_MOVE(GetTypeContext);
+  DISALLOW_COPY_AND_MOVE(GetTypeContext);
 
-    GetTypeContext() = delete;
+  GetTypeContext() = delete;
 
-    ~GetTypeContext() override;
+  ~GetTypeContext() override;
 
-    explicit GetTypeContext(napi_env env, EventManager *manager);
+  explicit GetTypeContext(napi_env env, EventManager *manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
-    [[nodiscard]] napi_value GetSuccessCallback() const;
+  [[nodiscard]] napi_value GetSuccessCallback() const;
 
-    [[nodiscard]] napi_value GetFailCallback() const;
+  [[nodiscard]] napi_value GetFailCallback() const;
 
-    [[nodiscard]] napi_value GetCompleteCallback() const;
+  [[nodiscard]] napi_value GetCompleteCallback() const;
 
-    void SetCap(const NetAllCapabilities &cap_);
+  void SetCap(const NetAllCapabilities &cap_);
 
-    NetAllCapabilities GetCap();
+  NetAllCapabilities GetCap();
 
 private:
-    bool SetSuccessCallback(napi_value options);
+  bool SetSuccessCallback(napi_value options);
 
-    bool SetFailCallback(napi_value options);
+  bool SetFailCallback(napi_value options);
 
-    bool SetCompleteCallback(napi_value options);
+  bool SetCompleteCallback(napi_value options);
 
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 
-    NetAllCapabilities cap_;
+  NetAllCapabilities cap_;
 
-    napi_ref successCallback_;
+  napi_ref successCallback_;
 
-    napi_ref failCallback_;
+  napi_ref failCallback_;
 
-    napi_ref completeCallback_;
+  napi_ref completeCallback_;
 };
 } // namespace OHOS::NetManagerStandard
 

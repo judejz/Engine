@@ -27,80 +27,65 @@
 
 namespace OHOS::Ace::NG {
 class ContentController : public virtual AceType {
-    DECLARE_ACE_TYPE(ContentController, AceType);
+  DECLARE_ACE_TYPE(ContentController, AceType);
 
 public:
-    explicit ContentController(const WeakPtr<Pattern>& pattern) : pattern_(pattern) {}
-    ~ContentController() override = default;
-    bool InsertValue(int32_t index, const std::string& value);
-    bool ReplaceSelectedValue(int32_t startIndex, int32_t endIndex, const std::string& value);
-    std::string GetSelectedValue(int32_t startIndex, int32_t endIndex);
-    std::string GetValueBeforeIndex(int32_t index);
-    std::string GetValueAfterIndex(int32_t index);
-    void erase(int32_t startIndex, int32_t length);
-    int32_t Delete(int32_t startIndex, int32_t length, bool isBackward);
-    int32_t GetDeleteLength(int32_t startIndex, int32_t length, bool isBackward);
-    bool IsIndexBeforeOrInEmoji(int32_t index);
-    void FilterValue();
-    void FilterValueType(std::string& value);
-    std::string GetSelectedLimitValue(int32_t& index, int32_t& startIndex);
-    void FilterTextInputStyle(bool& textChanged, std::string& result);
+  explicit ContentController(const WeakPtr<Pattern> &pattern)
+      : pattern_(pattern) {}
+  ~ContentController() override = default;
+  bool InsertValue(int32_t index, const std::string &value);
+  bool ReplaceSelectedValue(int32_t startIndex, int32_t endIndex,
+                            const std::string &value);
+  std::string GetSelectedValue(int32_t startIndex, int32_t endIndex);
+  std::string GetValueBeforeIndex(int32_t index);
+  std::string GetValueAfterIndex(int32_t index);
+  void erase(int32_t startIndex, int32_t length);
+  int32_t Delete(int32_t startIndex, int32_t length, bool isBackward);
+  int32_t GetDeleteLength(int32_t startIndex, int32_t length, bool isBackward);
+  bool IsIndexBeforeOrInEmoji(int32_t index);
+  void FilterValue();
+  void FilterValueType(std::string &value);
+  std::string GetSelectedLimitValue(int32_t &index, int32_t &startIndex);
+  void FilterTextInputStyle(bool &textChanged, std::string &result);
 
-    std::wstring GetWideText()
-    {
-        return StringUtils::ToWstring(content_);
-    }
+  std::wstring GetWideText() { return StringUtils::ToWstring(content_); }
 
-    std::string GetTextValue()
-    {
-        return content_;
-    }
+  std::string GetTextValue() { return content_; }
 
-    bool IsEmpty()
-    {
-        return content_.empty();
-    }
+  bool IsEmpty() { return content_.empty(); }
 
-    void SetTextValue(std::string&& value)
-    {
-        content_ = value;
-        FilterValue();
-    }
+  void SetTextValue(std::string &&value) {
+    content_ = value;
+    FilterValue();
+  }
 
-    void SetTextValue(const std::string& value)
-    {
-        content_ = value;
-        FilterValue();
-    }
+  void SetTextValue(const std::string &value) {
+    content_ = value;
+    FilterValue();
+  }
 
-    void SetTextValueOnly(std::string&& value)
-    {
-        content_ = value;
-    }
+  void SetTextValueOnly(std::string &&value) { content_ = value; }
 
-    void Reset()
-    {
-        content_ = "";
-    }
+  void Reset() { content_ = ""; }
 
-    std::string GetInsertValue()
-    {
-        return insertValue_;
-    }
+  std::string GetInsertValue() { return insertValue_; }
 
 private:
-    void FormatIndex(int32_t& startIndex, int32_t& endIndex);
-    bool FilterWithEvent(const std::string& filter, std::string& result);
-    std::string PreprocessString(int32_t startIndex, int32_t endIndex, const std::string& value);
-    static std::string RemoveErrorTextFromValue(const std::string& value, const std::string& errorText);
-    static std::string FilterWithRegex(const std::string& filter, std::string& result);
-    static bool FilterWithEmail(std::string& result);
-    static bool FilterWithAscii(std::string& result);
-    static bool FilterWithDecimal(std::string& result);
+  void FormatIndex(int32_t &startIndex, int32_t &endIndex);
+  bool FilterWithEvent(const std::string &filter, std::string &result);
+  std::string PreprocessString(int32_t startIndex, int32_t endIndex,
+                               const std::string &value);
+  static std::string RemoveErrorTextFromValue(const std::string &value,
+                                              const std::string &errorText);
+  static std::string FilterWithRegex(const std::string &filter,
+                                     std::string &result);
+  static bool FilterWithEmail(std::string &result);
+  static bool FilterWithAscii(std::string &result);
+  static bool FilterWithDecimal(std::string &result);
 
-    std::string insertValue_;
-    std::string content_;
-    WeakPtr<Pattern> pattern_;
+  std::string insertValue_;
+  std::string content_;
+  WeakPtr<Pattern> pattern_;
 };
 } // namespace OHOS::Ace::NG
 

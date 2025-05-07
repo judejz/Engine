@@ -25,157 +25,149 @@
 
 namespace OHOS::Ace::NG {
 namespace {
-FontWeight ConvertStrToFontWeight(ArkUI_CharPtr weight, FontWeight defaultFontWeight = FontWeight::NORMAL)
-{
-    std::string weightStr(weight);
-    return StringUtils::StringToFontWeight(weightStr, defaultFontWeight);
+FontWeight
+ConvertStrToFontWeight(ArkUI_CharPtr weight,
+                       FontWeight defaultFontWeight = FontWeight::NORMAL) {
+  std::string weightStr(weight);
+  return StringUtils::StringToFontWeight(weightStr, defaultFontWeight);
 }
 
-void SetSymbolSpanFontColor(ArkUINodeHandle node, ArkUI_Uint32* color, int32_t size)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    std::vector<Color> colorArray;
-    for (int32_t i = 0; i < size; i++) {
-        colorArray.emplace_back(Color(color[i]));
-    }
-    SymbolSpanModelNG::SetFontColor(frameNode, colorArray);
+void SetSymbolSpanFontColor(ArkUINodeHandle node, ArkUI_Uint32 *color,
+                            int32_t size) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  std::vector<Color> colorArray;
+  for (int32_t i = 0; i < size; i++) {
+    colorArray.emplace_back(Color(color[i]));
+  }
+  SymbolSpanModelNG::SetFontColor(frameNode, colorArray);
 }
 
-void ResetSymbolSpanFontColor(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto theme = GetTheme<TextTheme>();
-    CHECK_NULL_VOID(theme);
-    Color fontColor = theme->GetTextStyle().GetTextColor();
-    std::vector<Color> colorArray = { fontColor };
-    SymbolSpanModelNG::SetFontColor(frameNode, colorArray);
+void ResetSymbolSpanFontColor(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto theme = GetTheme<TextTheme>();
+  CHECK_NULL_VOID(theme);
+  Color fontColor = theme->GetTextStyle().GetTextColor();
+  std::vector<Color> colorArray = {fontColor};
+  SymbolSpanModelNG::SetFontColor(frameNode, colorArray);
 }
 
-void SetSymbolSpanFontSize(ArkUINodeHandle node, ArkUI_Float32 fontSize, ArkUI_Int32 unit)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+void SetSymbolSpanFontSize(ArkUINodeHandle node, ArkUI_Float32 fontSize,
+                           ArkUI_Int32 unit) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
 
-    if (fontSize < 0 || unitEnum < OHOS::Ace::DimensionUnit::PX || unitEnum > OHOS::Ace::DimensionUnit::CALC ||
-        unitEnum == OHOS::Ace::DimensionUnit::PERCENT) {
-        auto theme = GetTheme<TextTheme>();
-        CHECK_NULL_VOID(theme);
-        CalcDimension fontSize = theme->GetTextStyle().GetFontSize();
-        SymbolSpanModelNG::SetFontSize(frameNode, fontSize);
-    } else {
-        SymbolSpanModelNG::SetFontSize(frameNode, Dimension(fontSize, static_cast<OHOS::Ace::DimensionUnit>(unit)));
-    }
-}
-
-void ResetSymbolSpanFontSize(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
+  if (fontSize < 0 || unitEnum < OHOS::Ace::DimensionUnit::PX ||
+      unitEnum > OHOS::Ace::DimensionUnit::CALC ||
+      unitEnum == OHOS::Ace::DimensionUnit::PERCENT) {
     auto theme = GetTheme<TextTheme>();
     CHECK_NULL_VOID(theme);
     CalcDimension fontSize = theme->GetTextStyle().GetFontSize();
     SymbolSpanModelNG::SetFontSize(frameNode, fontSize);
+  } else {
+    SymbolSpanModelNG::SetFontSize(
+        frameNode,
+        Dimension(fontSize, static_cast<OHOS::Ace::DimensionUnit>(unit)));
+  }
 }
 
-void SetSymbolSpanFontWeightStr(ArkUINodeHandle node, ArkUI_CharPtr weight)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SymbolSpanModelNG::SetFontWeight(frameNode, ConvertStrToFontWeight(weight));
+void ResetSymbolSpanFontSize(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto theme = GetTheme<TextTheme>();
+  CHECK_NULL_VOID(theme);
+  CalcDimension fontSize = theme->GetTextStyle().GetFontSize();
+  SymbolSpanModelNG::SetFontSize(frameNode, fontSize);
 }
 
-void SetSymbolSpanFontWeight(ArkUINodeHandle node, ArkUI_Int32 weight)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SymbolSpanModelNG::SetFontWeight(frameNode, static_cast<FontWeight>(weight));
+void SetSymbolSpanFontWeightStr(ArkUINodeHandle node, ArkUI_CharPtr weight) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SymbolSpanModelNG::SetFontWeight(frameNode, ConvertStrToFontWeight(weight));
 }
 
-void ResetSymbolSpanFontWeight(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SymbolSpanModelNG::SetFontWeight(frameNode, Ace::FontWeight::NORMAL);
+void SetSymbolSpanFontWeight(ArkUINodeHandle node, ArkUI_Int32 weight) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SymbolSpanModelNG::SetFontWeight(frameNode, static_cast<FontWeight>(weight));
 }
 
-void SetSymbolSpanRenderingStrategy(ArkUINodeHandle node, ArkUI_Uint32 renderingStrategy)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SymbolSpanModelNG::SetSymbolRenderingStrategy(frameNode, renderingStrategy);
+void ResetSymbolSpanFontWeight(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SymbolSpanModelNG::SetFontWeight(frameNode, Ace::FontWeight::NORMAL);
 }
 
-void ResetSymbolSpanRenderingStrategy(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SymbolSpanModelNG::SetSymbolRenderingStrategy(frameNode, 0);
+void SetSymbolSpanRenderingStrategy(ArkUINodeHandle node,
+                                    ArkUI_Uint32 renderingStrategy) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SymbolSpanModelNG::SetSymbolRenderingStrategy(frameNode, renderingStrategy);
 }
 
-void SetSymbolSpanEffectStrategy(ArkUINodeHandle node, ArkUI_Uint32 effectStrategy)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SymbolSpanModelNG::SetSymbolEffect(frameNode, effectStrategy);
+void ResetSymbolSpanRenderingStrategy(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SymbolSpanModelNG::SetSymbolRenderingStrategy(frameNode, 0);
 }
 
-void ResetSymbolSpanEffectStrategy(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SymbolSpanModelNG::SetSymbolEffect(frameNode, 0);
+void SetSymbolSpanEffectStrategy(ArkUINodeHandle node,
+                                 ArkUI_Uint32 effectStrategy) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SymbolSpanModelNG::SetSymbolEffect(frameNode, effectStrategy);
 }
 
-void SetSymbolSpanId(ArkUINodeHandle node, ArkUI_Uint32 symbolId)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SymbolSpanModelNG::InitialSymbol(frameNode, symbolId);
+void ResetSymbolSpanEffectStrategy(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SymbolSpanModelNG::SetSymbolEffect(frameNode, 0);
 }
+
+void SetSymbolSpanId(ArkUINodeHandle node, ArkUI_Uint32 symbolId) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SymbolSpanModelNG::InitialSymbol(frameNode, symbolId);
 }
+} // namespace
 
 namespace NodeModifier {
-const ArkUISymbolSpanModifier* GetSymbolSpanModifier()
-{
-    static const ArkUISymbolSpanModifier modifier = {
-        SetSymbolSpanFontColor,
-        ResetSymbolSpanFontColor,
-        SetSymbolSpanFontSize,
-        ResetSymbolSpanFontSize,
-        SetSymbolSpanFontWeightStr,
-        SetSymbolSpanFontWeight,
-        ResetSymbolSpanFontWeight,
-        SetSymbolSpanRenderingStrategy,
-        ResetSymbolSpanRenderingStrategy,
-        SetSymbolSpanEffectStrategy,
-        ResetSymbolSpanEffectStrategy,
-        SetSymbolSpanId
-    };
+const ArkUISymbolSpanModifier *GetSymbolSpanModifier() {
+  static const ArkUISymbolSpanModifier modifier = {
+      SetSymbolSpanFontColor,
+      ResetSymbolSpanFontColor,
+      SetSymbolSpanFontSize,
+      ResetSymbolSpanFontSize,
+      SetSymbolSpanFontWeightStr,
+      SetSymbolSpanFontWeight,
+      ResetSymbolSpanFontWeight,
+      SetSymbolSpanRenderingStrategy,
+      ResetSymbolSpanRenderingStrategy,
+      SetSymbolSpanEffectStrategy,
+      ResetSymbolSpanEffectStrategy,
+      SetSymbolSpanId};
 
-    return &modifier;
+  return &modifier;
 }
 
-const CJUISymbolSpanModifier* GetCJUISymbolSpanModifier()
-{
-    static const CJUISymbolSpanModifier modifier = {
-        SetSymbolSpanFontColor,
-        ResetSymbolSpanFontColor,
-        SetSymbolSpanFontSize,
-        ResetSymbolSpanFontSize,
-        SetSymbolSpanFontWeightStr,
-        SetSymbolSpanFontWeight,
-        ResetSymbolSpanFontWeight,
-        SetSymbolSpanRenderingStrategy,
-        ResetSymbolSpanRenderingStrategy,
-        SetSymbolSpanEffectStrategy,
-        ResetSymbolSpanEffectStrategy,
-        SetSymbolSpanId
-    };
+const CJUISymbolSpanModifier *GetCJUISymbolSpanModifier() {
+  static const CJUISymbolSpanModifier modifier = {
+      SetSymbolSpanFontColor,
+      ResetSymbolSpanFontColor,
+      SetSymbolSpanFontSize,
+      ResetSymbolSpanFontSize,
+      SetSymbolSpanFontWeightStr,
+      SetSymbolSpanFontWeight,
+      ResetSymbolSpanFontWeight,
+      SetSymbolSpanRenderingStrategy,
+      ResetSymbolSpanRenderingStrategy,
+      SetSymbolSpanEffectStrategy,
+      ResetSymbolSpanEffectStrategy,
+      SetSymbolSpanId};
 
-    return &modifier;
+  return &modifier;
 }
 } // namespace NodeModifier
 } // namespace OHOS::Ace::NG

@@ -28,50 +28,47 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT TextPickerPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(TextPickerPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(TextPickerPaintMethod, NodePaintMethod)
 public:
-    TextPickerPaintMethod() = default;
-    ~TextPickerPaintMethod() override = default;
+  TextPickerPaintMethod() = default;
+  ~TextPickerPaintMethod() override = default;
 
-    TextPickerPaintMethod(const WeakPtr<Pattern>& pattern)
-    {
-        pattern_ = pattern;
-    }
+  TextPickerPaintMethod(const WeakPtr<Pattern> &pattern) { pattern_ = pattern; }
 
-    double GetDefaultPickerItemHeight() const
-    {
-        return defaultPickerItemHeight_;
-    }
+  double GetDefaultPickerItemHeight() const { return defaultPickerItemHeight_; }
 
-    void SetDefaultPickerItemHeight(double defaultPickerItemHeight)
-    {
-        defaultPickerItemHeight_ = defaultPickerItemHeight;
-    }
+  void SetDefaultPickerItemHeight(double defaultPickerItemHeight) {
+    defaultPickerItemHeight_ = defaultPickerItemHeight;
+  }
 
-    void PaintDisable(RSCanvas& canvas, double X, double Y);
+  void PaintDisable(RSCanvas &canvas, double X, double Y);
 
-    void SetEnabled(bool enabled)
-    {
-        enabled_ = enabled;
-    }
+  void SetEnabled(bool enabled) { enabled_ = enabled; }
 
-    CanvasDrawFunction GetForegroundDrawFunction(PaintWrapper* paintWrapper) override;
-    void PaintDividerLines(RSCanvas& canvas, const RectF& contentRect, const DividerInfo &info,
-        bool isDefaultLine = true);
+  CanvasDrawFunction
+  GetForegroundDrawFunction(PaintWrapper *paintWrapper) override;
+  void PaintDividerLines(RSCanvas &canvas, const RectF &contentRect,
+                         const DividerInfo &info, bool isDefaultLine = true);
 
 private:
-    double defaultPickerItemHeight_ = 0.0;
-    bool enabled_ = true;
+  double defaultPickerItemHeight_ = 0.0;
+  bool enabled_ = true;
 
-    WeakPtr<Pattern> pattern_;
+  WeakPtr<Pattern> pattern_;
 
-    bool NeedPaintDividerLines(const RectF &contentRect, const ItemDivider &divider, double dividerHeight,
-        DividerInfo& info);
-    void PaintDefaultDividerLines(RSCanvas& canvas, const RectF &contentRect, double dividerHeight);
-    void PaintCustomDividerLines(RSCanvas& canvas, const RectF &contentRect, const RectF &frameRect,
-        const ItemDivider &divider, double dividerHeight);
-    void PaintLine(const OffsetF& offset, const DividerInfo &info, RSCanvas& canvas);
-    bool SetStrokeWidth(const ItemDivider &divider, double dividerHeight, DividerInfo& info);
+  bool NeedPaintDividerLines(const RectF &contentRect,
+                             const ItemDivider &divider, double dividerHeight,
+                             DividerInfo &info);
+  void PaintDefaultDividerLines(RSCanvas &canvas, const RectF &contentRect,
+                                double dividerHeight);
+  void PaintCustomDividerLines(RSCanvas &canvas, const RectF &contentRect,
+                               const RectF &frameRect,
+                               const ItemDivider &divider,
+                               double dividerHeight);
+  void PaintLine(const OffsetF &offset, const DividerInfo &info,
+                 RSCanvas &canvas);
+  bool SetStrokeWidth(const ItemDivider &divider, double dividerHeight,
+                      DividerInfo &info);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_PICKER_TEXT_PICKER_PAINT_METHOD_H

@@ -27,129 +27,133 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMStack::DOMStack(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
-{
-    stackChild_ = AceType::MakeRefPtr<StackComponent>(
-        alignment_, stackFit_, Overflow::OBSERVABLE, std::list<RefPtr<Component>>());
+DOMStack::DOMStack(NodeId nodeId, const std::string &nodeName)
+    : DOMNode(nodeId, nodeName) {
+  stackChild_ = AceType::MakeRefPtr<StackComponent>(
+      alignment_, stackFit_, Overflow::OBSERVABLE,
+      std::list<RefPtr<Component>>());
 }
 
-void DOMStack::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
-{
-    ACE_DCHECK(child);
-    // If child has absolute position, the stack should be as large as the box component, so that the position is
-    // correct in front-end.
-    auto childDeclaration = child->GetDeclaration();
-    if (childDeclaration && childDeclaration->HasPositionStyle() &&
-        stackChild_->GetMainStackSize() != MainStackSize::MAX) {
-        stackChild_->SetMainStackSize(MainStackSize::MATCH_CHILDREN);
-    }
-    stackChild_->InsertChild(slot, child->GetRootComponent());
+void DOMStack::OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) {
+  ACE_DCHECK(child);
+  // If child has absolute position, the stack should be as large as the box
+  // component, so that the position is correct in front-end.
+  auto childDeclaration = child->GetDeclaration();
+  if (childDeclaration && childDeclaration->HasPositionStyle() &&
+      stackChild_->GetMainStackSize() != MainStackSize::MAX) {
+    stackChild_->SetMainStackSize(MainStackSize::MATCH_CHILDREN);
+  }
+  stackChild_->InsertChild(slot, child->GetRootComponent());
 }
 
-void DOMStack::OnChildNodeRemoved(const RefPtr<DOMNode>& child)
-{
-    ACE_DCHECK(child);
-    stackChild_->RemoveChild(child->GetRootComponent());
+void DOMStack::OnChildNodeRemoved(const RefPtr<DOMNode> &child) {
+  ACE_DCHECK(child);
+  stackChild_->RemoveChild(child->GetRootComponent());
 }
 
-bool DOMStack::GetAxisOffset(const std::pair<std::string, std::string>& style)
-{
-    static const LinearMapNode<void (*)(const std::string&, DOMStack&)> stackStyleOperators[] = {
-        { DOM_ALIGN_ITEMS,
-            [](const std::string& val, DOMStack& stack) {
-              if (val == DOM_ALIGN_ITEMS_END) {
-                  stack.crossAxisAlign_ = END;
-              } else if (val == DOM_ALIGN_ITEMS_CENTER) {
-                  stack.crossAxisAlign_ = CENTER;
-              } else {
-                  stack.crossAxisAlign_ = START;
-              }
-            } },
-        { DOM_FLEX_DIRECTION,
-            [](const std::string& val, DOMStack& stack) {
-                if (val == DOM_FLEX_COLUMN) {
-                    stack.direction_ = FlexDirection::COLUMN;
-                } else if (val == DOM_FLEX_COLUMN_REVERSE) {
-                    stack.direction_ = FlexDirection::COLUMN_REVERSE;
-                } else if (val == DOM_FLEX_ROW_REVERSE) {
-                    stack.direction_ = FlexDirection::ROW_REVERSE;
-                } else {
-                    stack.direction_ = FlexDirection::ROW;
-                }
-            } },
-        { DOM_JUSTIFY_CONTENT,
-            [](const std::string& val, DOMStack& stack) {
-              if (val == DOM_JUSTIFY_CONTENT_END) {
-                  stack.mainAxisAlign_ = END;
-              } else if (val == DOM_JUSTIFY_CONTENT_CENTER || val == DOM_JUSTIFY_CONTENT_AROUND) {
-                  stack.mainAxisAlign_ = CENTER;
-              } else {
-                  stack.mainAxisAlign_ = START;
-              }
-            } },
-    };
-    auto operatorIter = BinarySearchFindIndex(stackStyleOperators, ArraySize(stackStyleOperators), style.first.c_str());
-    if (operatorIter != -1) {
-        stackStyleOperators[operatorIter].value(style.second, *this);
-        return true;
-    }
-    return false;
+bool DOMStack::GetAxisOffset(const std::pair<std::string, std::string> &style) {
+  static const LinearMapNode<void (*)(const std::string &, DOMStack &)>
+      stackStyleOperators[] = {
+          {DOM_ALIGN_ITEMS,
+           [](const std::string &val, DOMStack &stack) {
+             if (val == DOM_ALIGN_ITEMS_END) {
+               stack.crossAxisAlign_ = END;
+             } else if (val == DOM_ALIGN_ITEMS_CENTER) {
+               stack.crossAxisAlign_ = CENTER;
+             } else {
+               stack.crossAxisAlign_ = START;
+             }
+           }},
+          {DOM_FLEX_DIRECTION,
+           [](const std::string &val, DOMStack &stack) {
+             if (val == DOM_FLEX_COLUMN) {
+               stack.direction_ = FlexDirection::COLUMN;
+             } else if (val == DOM_FLEX_COLUMN_REVERSE) {
+               stack.direction_ = FlexDirection::COLUMN_REVERSE;
+             } else if (val == DOM_FLEX_ROW_REVERSE) {
+               stack.direction_ = FlexDirection::ROW_REVERSE;
+             } else {
+               stack.direction_ = FlexDirection::ROW;
+             }
+           }},
+          {DOM_JUSTIFY_CONTENT,
+           [](const std::string &val, DOMStack &stack) {
+             if (val == DOM_JUSTIFY_CONTENT_END) {
+               stack.mainAxisAlign_ = END;
+             } else if (val == DOM_JUSTIFY_CONTENT_CENTER ||
+                        val == DOM_JUSTIFY_CONTENT_AROUND) {
+               stack.mainAxisAlign_ = CENTER;
+             } else {
+               stack.mainAxisAlign_ = START;
+             }
+           }},
+      };
+  auto operatorIter = BinarySearchFindIndex(
+      stackStyleOperators, ArraySize(stackStyleOperators), style.first.c_str());
+  if (operatorIter != -1) {
+    stackStyleOperators[operatorIter].value(style.second, *this);
+    return true;
+  }
+  return false;
 }
 
-bool DOMStack::SetSpecializedStyle(const std::pair<std::string, std::string>& style)
-{
-    return GetAxisOffset(style);
+bool DOMStack::SetSpecializedStyle(
+    const std::pair<std::string, std::string> &style) {
+  return GetAxisOffset(style);
 }
 
-void DOMStack::PrepareSpecializedComponent()
-{
-    if (FlexDirection::COLUMN == direction_) {
-        alignment_ = AlignArray[mainAxisAlign_][crossAxisAlign_];
-    } else {
-        alignment_ = AlignArray[crossAxisAlign_][mainAxisAlign_];
-    }
-    if (boxComponent_->GetWidthDimension().IsValid() && boxComponent_->GetHeightDimension().IsValid()) {
-        stackChild_->SetMainStackSize(MainStackSize::MAX);
-    } else if (boxComponent_->GetWidthDimension().IsValid()) {
-        stackChild_->SetMainStackSize(MainStackSize::MAX_X);
-    } else if (boxComponent_->GetHeightDimension().IsValid()) {
-        stackChild_->SetMainStackSize(MainStackSize::MAX_Y);
-    }
-    stackChild_->SetAlignment(alignment_);
-    SetAlignment(alignment_);
-    auto& overflowStyle = static_cast<CommonOverflowStyle&>(declaration_->GetStyle(StyleTag::COMMON_OVERFLOW_STYLE));
-    if (!overflowStyle.IsValid()) {
-        return;
-    }
-    if (overflowStyle.overflow == Overflow::SCROLL) {
-        stackChild_->SetMainStackSize(MainStackSize::MATCH_CHILDREN);
-    }
+void DOMStack::PrepareSpecializedComponent() {
+  if (FlexDirection::COLUMN == direction_) {
+    alignment_ = AlignArray[mainAxisAlign_][crossAxisAlign_];
+  } else {
+    alignment_ = AlignArray[crossAxisAlign_][mainAxisAlign_];
+  }
+  if (boxComponent_->GetWidthDimension().IsValid() &&
+      boxComponent_->GetHeightDimension().IsValid()) {
+    stackChild_->SetMainStackSize(MainStackSize::MAX);
+  } else if (boxComponent_->GetWidthDimension().IsValid()) {
+    stackChild_->SetMainStackSize(MainStackSize::MAX_X);
+  } else if (boxComponent_->GetHeightDimension().IsValid()) {
+    stackChild_->SetMainStackSize(MainStackSize::MAX_Y);
+  }
+  stackChild_->SetAlignment(alignment_);
+  SetAlignment(alignment_);
+  auto &overflowStyle = static_cast<CommonOverflowStyle &>(
+      declaration_->GetStyle(StyleTag::COMMON_OVERFLOW_STYLE));
+  if (!overflowStyle.IsValid()) {
+    return;
+  }
+  if (overflowStyle.overflow == Overflow::SCROLL) {
+    stackChild_->SetMainStackSize(MainStackSize::MATCH_CHILDREN);
+  }
 }
 
-void DOMStack::CompositeComponents()
-{
-    DOMNode::CompositeComponents();
+void DOMStack::CompositeComponents() {
+  DOMNode::CompositeComponents();
 
-    if (!declaration_) {
-        return;
-    }
-    scroll_.Reset();
-    auto& overflowStyle = static_cast<CommonOverflowStyle&>(declaration_->GetStyle(StyleTag::COMMON_OVERFLOW_STYLE));
-    if (!overflowStyle.IsValid()) {
-        return;
-    }
+  if (!declaration_) {
+    return;
+  }
+  scroll_.Reset();
+  auto &overflowStyle = static_cast<CommonOverflowStyle &>(
+      declaration_->GetStyle(StyleTag::COMMON_OVERFLOW_STYLE));
+  if (!overflowStyle.IsValid()) {
+    return;
+  }
 
-    bool isRootScroll =
-        isRootNode_ && (!declaration_->HasOverflowStyle() || overflowStyle.overflow == Overflow::SCROLL);
-    bool isCard = AceApplicationInfo::GetInstance().GetIsCardType();
-    if (isRootScroll && !isCard) {
-        auto rootChild = rootComponent_->GetChild();
-        scroll_ = AceType::MakeRefPtr<ScrollComponent>(rootChild);
-        scroll_->InitScrollBar(GetTheme<ScrollBarTheme>(), overflowStyle.scrollBarColor, overflowStyle.scrollBarWidth,
-                               overflowStyle.edgeEffect);
-        declaration_->SetPositionController(scroll_->GetScrollPositionController());
-        rootComponent_->SetChild(scroll_);
-    }
+  bool isRootScroll =
+      isRootNode_ && (!declaration_->HasOverflowStyle() ||
+                      overflowStyle.overflow == Overflow::SCROLL);
+  bool isCard = AceApplicationInfo::GetInstance().GetIsCardType();
+  if (isRootScroll && !isCard) {
+    auto rootChild = rootComponent_->GetChild();
+    scroll_ = AceType::MakeRefPtr<ScrollComponent>(rootChild);
+    scroll_->InitScrollBar(
+        GetTheme<ScrollBarTheme>(), overflowStyle.scrollBarColor,
+        overflowStyle.scrollBarWidth, overflowStyle.edgeEffect);
+    declaration_->SetPositionController(scroll_->GetScrollPositionController());
+    rootComponent_->SetChild(scroll_);
+  }
 }
 
 } // namespace OHOS::Ace::Framework

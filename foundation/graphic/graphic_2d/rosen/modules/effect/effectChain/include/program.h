@@ -16,27 +16,27 @@
 #ifndef PROGRAM_H
 #define PROGRAM_H
 
-#include <string>
 #include <GLES3/gl32.h>
+#include <string>
 
 namespace OHOS {
 namespace Rosen {
 class Program {
 public:
-    void Compile(const std::string& vertexShader, const std::string& fragmentShader);
-    void UseProgram() const;
-    unsigned int programID_;
+  void Compile(const std::string &vertexShader,
+               const std::string &fragmentShader);
+  void UseProgram() const;
+  unsigned int programID_;
 
 private:
-    static constexpr int INFO_LOG_LENGTH = 512;
-    bool initFlag_ = false;
-    unsigned int vertexID_;
-    unsigned int fragmentID_;
-    GLuint CreateShader(GLuint type, const std::string& shaderCode);
-    void CheckShaderCompileErrors(GLuint shader, const std::string& type);
-    void CheckProgramLinkErrors(GLuint program);
+  static constexpr int INFO_LOG_LENGTH = 512;
+  bool initFlag_ = false;
+  unsigned int vertexID_;
+  unsigned int fragmentID_;
+  GLuint CreateShader(GLuint type, const std::string &shaderCode);
+  void CheckShaderCompileErrors(GLuint shader, const std::string &type);
+  void CheckProgramLinkErrors(GLuint program);
 };
 } // namespace Rosen
 } // namespace OHOS
 #endif // PROGRAM_H
-

@@ -46,7 +46,8 @@ const char ROUTE_KEY_PATH[] = "path";
 const char ROUTE_KEY_PARAMS[] = "params";
 const char ROUTE_KEY_DONT_OVERWRITE[] = "dontOverwrite";
 const char ROUTE_ENABLE_ALERT_BEFORE_BACK_PAGE[] = "enableAlertBeforeBackPage";
-const char ROUTE_DISABLE_ALERT_BEFORE_BACK_PAGE[] = "disableAlertBeforeBackPage";
+const char ROUTE_DISABLE_ALERT_BEFORE_BACK_PAGE[] =
+    "disableAlertBeforeBackPage";
 const char ROUTE_POSTPONE[] = "postpone";
 const char ROUTE_LAUNCH[] = "launch";
 
@@ -132,8 +133,10 @@ const char CURVE_INTERPOLATE[] = "interpolate";
 const char SPRING_MOTION[] = "springMotion";
 const char RESPONSIVE_SPRING_MOTION[] = "responsiveSpringMotion";
 const char DOM_ANIMATION_TIMING_FUNCTION_SPRING_MOTION[] = "spring-motion";
-const char DOM_ANIMATION_TIMING_FUNCTION_RESPONSIVE_SPRING_MOTION[] = "responsive-spring-motion";
-const char DOM_ANIMATION_TIMING_FUNCTION_INTERPOLATING_SPRING[] = "interpolating-spring";
+const char DOM_ANIMATION_TIMING_FUNCTION_RESPONSIVE_SPRING_MOTION[] =
+    "responsive-spring-motion";
+const char DOM_ANIMATION_TIMING_FUNCTION_INTERPOLATING_SPRING[] =
+    "interpolating-spring";
 const char CURVES_CUSTOM[] = "customCurve";
 // for grid
 const char GRID_GET_SYSTEM_LAYOUT_INFO[] = "getSystemLayoutInfo";

@@ -29,29 +29,29 @@
 namespace OHOS::Ace {
 
 class RosenRenderTip final : public RenderTip {
-    DECLARE_ACE_TYPE(RosenRenderTip, RenderTip);
+  DECLARE_ACE_TYPE(RosenRenderTip, RenderTip);
 
 public:
-    RosenRenderTip() = default;
-    ~RosenRenderTip() override = default;
+  RosenRenderTip() = default;
+  ~RosenRenderTip() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
 #ifndef USE_ROSEN_DRAWING
-    SkCanvas* GetSkCanvas(RenderContext& context);
-    void PaintTip(RenderContext& context, const Offset& offset);
-    void PaintTopTip(SkCanvas* skCanvas, SkPaint paint, const Offset& offset);
-    void PaintLeftTip(SkCanvas* skCanvas, SkPaint paint, const Offset& offset);
+  SkCanvas *GetSkCanvas(RenderContext &context);
+  void PaintTip(RenderContext &context, const Offset &offset);
+  void PaintTopTip(SkCanvas *skCanvas, SkPaint paint, const Offset &offset);
+  void PaintLeftTip(SkCanvas *skCanvas, SkPaint paint, const Offset &offset);
 
-    SkPath path_;
+  SkPath path_;
 #else
-    RSCanvas* GetCanvas(RenderContext& context);
-    void PaintTip(RenderContext& context, const Offset& offset);
-    void PaintTopTip(RSCanvas* canvas, RSBrush brush, const Offset& offset);
-    void PaintLeftTip(RSCanvas* canvas, RSBrush brush, const Offset& offset);
+  RSCanvas *GetCanvas(RenderContext &context);
+  void PaintTip(RenderContext &context, const Offset &offset);
+  void PaintTopTip(RSCanvas *canvas, RSBrush brush, const Offset &offset);
+  void PaintLeftTip(RSCanvas *canvas, RSBrush brush, const Offset &offset);
 
-    RSPath path_;
+  RSPath path_;
 #endif
 };
 

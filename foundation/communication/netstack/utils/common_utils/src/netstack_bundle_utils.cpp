@@ -22,31 +22,37 @@
 namespace OHOS::NetStack::BundleUtils {
 
 #ifdef __LP64__
-    const std::string LIB_NET_BUNDL_UTILS_SO_PATH = "/system/lib64/libnet_bundle_utils.z.so";
+const std::string LIB_NET_BUNDL_UTILS_SO_PATH =
+    "/system/lib64/libnet_bundle_utils.z.so";
 #else
-    const std::string LIB_NET_BUNDL_UTILS_SO_PATH = "/system/lib/libnet_bundle_utils.z.so";
+const std::string LIB_NET_BUNDL_UTILS_SO_PATH =
+    "/system/lib/libnet_bundle_utils.z.so";
 #endif
 
-using IsAtomicServiceFunc = bool (*)(std::string&);
+using IsAtomicServiceFunc = bool (*)(std::string &);
 
-__attribute__((no_sanitize("cfi"))) bool IsAtomicService(std::string &bundleName)
-{
-    void *handler = dlopen(LIB_NET_BUNDL_UTILS_SO_PATH.c_str(), RTLD_NOW);
-    if (handler == nullptr) {
-        const char *err = dlerror();
-        NETSTACK_LOGE("load failed, reason: %{public}s", err ? err : "unknown");
-        return false;
-    }
-    IsAtomicServiceFunc func = (IsAtomicServiceFunc) dlsym(handler, "IsAtomicService");
-    if (func == nullptr) {
-        const char *err = dlerror();
-        NETSTACK_LOGE("dlsym IsAtomicService failed, reason: %{public}s", err ? err : "unknown");
-        dlclose(handler);
-        return false;
-    }
-    auto ret = func(bundleName);
-    NETSTACK_LOGD("netBundleUtils IsAtomicService result=%{public}d, bundle_name=%{public}s", ret, bundleName.c_str());
+__attribute__((no_sanitize("cfi"))) bool
+IsAtomicService(std::string &bundleName) {
+  void *handler = dlopen(LIB_NET_BUNDL_UTILS_SO_PATH.c_str(), RTLD_NOW);
+  if (handler == nullptr) {
+    const char *err = dlerror();
+    NETSTACK_LOGE("load failed, reason: %{public}s", err ? err : "unknown");
+    return false;
+  }
+  IsAtomicServiceFunc func =
+      (IsAtomicServiceFunc)dlsym(handler, "IsAtomicService");
+  if (func == nullptr) {
+    const char *err = dlerror();
+    NETSTACK_LOGE("dlsym IsAtomicService failed, reason: %{public}s",
+                  err ? err : "unknown");
     dlclose(handler);
-    return ret;
+    return false;
+  }
+  auto ret = func(bundleName);
+  NETSTACK_LOGD("netBundleUtils IsAtomicService result=%{public}d, "
+                "bundle_name=%{public}s",
+                ret, bundleName.c_str());
+  dlclose(handler);
+  return ret;
 }
-}
+} // namespace OHOS::NetStack::BundleUtils

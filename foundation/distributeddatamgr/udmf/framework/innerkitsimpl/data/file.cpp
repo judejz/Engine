@@ -17,56 +17,33 @@
 
 namespace OHOS {
 namespace UDMF {
-File::File() : UnifiedRecord(FILE)
-{
+File::File() : UnifiedRecord(FILE) {}
+
+File::File(const std::string &uri) : UnifiedRecord(FILE) {
+  this->oriUri_ = uri;
 }
 
-File::File(const std::string &uri) : UnifiedRecord(FILE)
-{
-    this->oriUri_ = uri;
+File::File(UDType type, ValueType value) : UnifiedRecord(type, value) {
+  this->dataType_ = FILE;
+  if (std::holds_alternative<std::string>(value)) {
+    oriUri_ = std::get<std::string>(value);
+  }
 }
 
-File::File(UDType type, ValueType value) : UnifiedRecord(type, value)
-{
-    this->dataType_ = FILE;
-    if (std::holds_alternative<std::string>(value)) {
-        oriUri_ = std::get<std::string>(value);
-    }
+int64_t File::GetSize() {
+  return this->oriUri_.size() + this->remoteUri_.size();
 }
 
-int64_t File::GetSize()
-{
-    return this->oriUri_.size() + this->remoteUri_.size();
-}
+std::string File::GetUri() const { return this->oriUri_; }
 
-std::string File::GetUri() const
-{
-    return this->oriUri_;
-}
+void File::SetUri(const std::string &uri) { this->oriUri_ = uri; }
 
-void File::SetUri(const std::string &uri)
-{
-    this->oriUri_ = uri;
-}
+std::string File::GetRemoteUri() const { return this->remoteUri_; }
 
-std::string File::GetRemoteUri() const
-{
-    return this->remoteUri_;
-}
+void File::SetRemoteUri(const std::string &uri) { this->remoteUri_ = uri; }
 
-void File::SetRemoteUri(const std::string &uri)
-{
-    this->remoteUri_ = uri;
-}
+void File::SetDetails(UDDetails &variantMap) { this->details_ = variantMap; }
 
-void File::SetDetails(UDDetails &variantMap)
-{
-    this->details_ = variantMap;
-}
-
-UDDetails File::GetDetails() const
-{
-    return this->details_;
-}
+UDDetails File::GetDetails() const { return this->details_; }
 } // namespace UDMF
 } // namespace OHOS

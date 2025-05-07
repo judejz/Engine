@@ -16,5 +16,6 @@
 #include "core/components_ng/render/adapter/image_painter_utils.h"
 
 namespace OHOS::Ace {
-void NG::ImagePainterUtils::ClipRRect(RSCanvas& canvas, const RSRect& dstRect, const BorderRadiusArray& radiusXY) {}
+void NG::ImagePainterUtils::ClipRRect(RSCanvas &canvas, const RSRect &dstRect,
+                                      const BorderRadiusArray &radiusXY) {}
 } // namespace OHOS::Ace

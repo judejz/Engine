@@ -13,9 +13,8 @@
  * limitations under the License.
  */
 
-
-#include "gtest/gtest.h"
 #include "render/rs_colorful_shadow_filter.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -25,10 +24,10 @@ namespace Rosen {
 
 class RSColorfulShadowFilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSColorfulShadowFilterTest::SetUpTestCase() {}
@@ -42,14 +41,14 @@ void RSColorfulShadowFilterTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSColorfulShadowFilterTest, GetDescriptionTest, TestSize.Level1)
-{
-    float blurRadius = 1.f;
-    float offsetX = 0.1f;
-    float offsetY = 0.1f;
-    RSColorfulShadowFilter shadowFilter(blurRadius, offsetX, offsetY);
-    std::string expectRes = "RSColorfulShadowFilter " + std::to_string(blurRadius);
-    EXPECT_EQ(shadowFilter.GetDescription(), expectRes);
+HWTEST_F(RSColorfulShadowFilterTest, GetDescriptionTest, TestSize.Level1) {
+  float blurRadius = 1.f;
+  float offsetX = 0.1f;
+  float offsetY = 0.1f;
+  RSColorfulShadowFilter shadowFilter(blurRadius, offsetX, offsetY);
+  std::string expectRes =
+      "RSColorfulShadowFilter " + std::to_string(blurRadius);
+  EXPECT_EQ(shadowFilter.GetDescription(), expectRes);
 }
 
 /**
@@ -58,19 +57,18 @@ HWTEST_F(RSColorfulShadowFilterTest, GetDescriptionTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSColorfulShadowFilterTest, DrawImageRectTest001, TestSize.Level1)
-{
-    float blurRadius = 1.f;
-    float offsetX = 0.1f;
-    float offsetY = 0.1f;
-    RSColorfulShadowFilter shadowFilter(blurRadius, offsetX, offsetY);
+HWTEST_F(RSColorfulShadowFilterTest, DrawImageRectTest001, TestSize.Level1) {
+  float blurRadius = 1.f;
+  float offsetX = 0.1f;
+  float offsetY = 0.1f;
+  RSColorfulShadowFilter shadowFilter(blurRadius, offsetX, offsetY);
 
-    Drawing::Canvas canvas;
-    std::shared_ptr<Drawing::Image> image;
-    Drawing::Rect src;
-    Drawing::Rect dst;
-    shadowFilter.DrawImageRect(canvas, image, src, dst);
-    EXPECT_EQ(image, nullptr);
+  Drawing::Canvas canvas;
+  std::shared_ptr<Drawing::Image> image;
+  Drawing::Rect src;
+  Drawing::Rect dst;
+  shadowFilter.DrawImageRect(canvas, image, src, dst);
+  EXPECT_EQ(image, nullptr);
 }
 
 /**
@@ -79,21 +77,21 @@ HWTEST_F(RSColorfulShadowFilterTest, DrawImageRectTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSColorfulShadowFilterTest, DrawImageRectTest002, TestSize.Level1)
-{
-    float blurRadius = 1.f;
-    float offsetX = 0.1f;
-    float offsetY = 0.1f;
-    RSColorfulShadowFilter shadowFilter(blurRadius, offsetX, offsetY);
+HWTEST_F(RSColorfulShadowFilterTest, DrawImageRectTest002, TestSize.Level1) {
+  float blurRadius = 1.f;
+  float offsetX = 0.1f;
+  float offsetY = 0.1f;
+  RSColorfulShadowFilter shadowFilter(blurRadius, offsetX, offsetY);
 
-    Drawing::Canvas canvas;
-    std::shared_ptr<Drawing::Image> image = std::make_shared<Drawing::Image>();;
-    Drawing::Rect src;
-    Drawing::Rect dst;
-    shadowFilter.DrawImageRect(canvas, image, src, dst);
-    shadowFilter.blurRadius_ = 0.998f;
-    EXPECT_FALSE(shadowFilter.IsValid());
-    shadowFilter.DrawImageRect(canvas, image, src, dst);
+  Drawing::Canvas canvas;
+  std::shared_ptr<Drawing::Image> image = std::make_shared<Drawing::Image>();
+  ;
+  Drawing::Rect src;
+  Drawing::Rect dst;
+  shadowFilter.DrawImageRect(canvas, image, src, dst);
+  shadowFilter.blurRadius_ = 0.998f;
+  EXPECT_FALSE(shadowFilter.IsValid());
+  shadowFilter.DrawImageRect(canvas, image, src, dst);
 }
 
 } // namespace Rosen

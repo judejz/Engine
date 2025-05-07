@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_MACROS_H
 #define FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_MACROS_H
 
-#define ACE_WEAK_SYM     __attribute__((weak))
+#define ACE_WEAK_SYM __attribute__((weak))
 
 #ifndef ACE_FORCE_EXPORT
 #ifndef WINDOWS_PLATFORM

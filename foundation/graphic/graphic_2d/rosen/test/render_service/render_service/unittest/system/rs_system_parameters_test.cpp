@@ -16,18 +16,18 @@
 #include <parameter.h>
 #include <parameters.h>
 
-#include "gtest/gtest.h"
 #include "system/rs_system_parameters.h"
+#include "gtest/gtest.h"
 using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS::Rosen {
 class RSSystemParametersTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSSystemParametersTest::SetUpTestCase() {}
@@ -41,14 +41,13 @@ void RSSystemParametersTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issueI6P8EE
  */
-HWTEST_F(RSSystemParametersTest, GetCalcCostEnabledTest1, TestSize.Level1)
-{
-    auto result = RSSystemParameters::GetCalcCostEnabled();
-    ASSERT_FALSE(result);
-    system::SetParameter("rosen.calcCost.enabled", "1");
-    result = RSSystemParameters::GetCalcCostEnabled();
-    ASSERT_TRUE(result);
-    system::SetParameter("rosen.calcCost.enabled", "0");
+HWTEST_F(RSSystemParametersTest, GetCalcCostEnabledTest1, TestSize.Level1) {
+  auto result = RSSystemParameters::GetCalcCostEnabled();
+  ASSERT_FALSE(result);
+  system::SetParameter("rosen.calcCost.enabled", "1");
+  result = RSSystemParameters::GetCalcCostEnabled();
+  ASSERT_TRUE(result);
+  system::SetParameter("rosen.calcCost.enabled", "0");
 }
 
 /**
@@ -57,11 +56,10 @@ HWTEST_F(RSSystemParametersTest, GetCalcCostEnabledTest1, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6P8EE
  */
-HWTEST_F(RSSystemParametersTest, GetDrawingCacheEnabledTest, TestSize.Level1)
-{
-    auto result = RSSystemParameters::GetDrawingCacheEnabled();
-    system::SetParameter("rosen.drawingCache.enabled", "1");
-    ASSERT_TRUE(result);
+HWTEST_F(RSSystemParametersTest, GetDrawingCacheEnabledTest, TestSize.Level1) {
+  auto result = RSSystemParameters::GetDrawingCacheEnabled();
+  system::SetParameter("rosen.drawingCache.enabled", "1");
+  ASSERT_TRUE(result);
 }
 
 /**
@@ -70,11 +68,11 @@ HWTEST_F(RSSystemParametersTest, GetDrawingCacheEnabledTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6P8EE
  */
-HWTEST_F(RSSystemParametersTest, GetDrawingCacheEnabledDfxTest, TestSize.Level1)
-{
-    auto result = RSSystemParameters::GetDrawingCacheEnabledDfx();
-    system::SetParameter("rosen.drawingCache.enabledDfx", "0");
-    ASSERT_FALSE(result);
+HWTEST_F(RSSystemParametersTest, GetDrawingCacheEnabledDfxTest,
+         TestSize.Level1) {
+  auto result = RSSystemParameters::GetDrawingCacheEnabledDfx();
+  system::SetParameter("rosen.drawingCache.enabledDfx", "0");
+  ASSERT_FALSE(result);
 }
 
 /**
@@ -83,9 +81,8 @@ HWTEST_F(RSSystemParametersTest, GetDrawingCacheEnabledDfxTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6P8EE
  */
-HWTEST_F(RSSystemParametersTest, GetQuickSkipPrepareTypeTest, TestSize.Level1)
-{
-    RSSystemParameters::GetQuickSkipPrepareType();
-    system::SetParameter("rosen.quickskipprepare.enabled", "2");
+HWTEST_F(RSSystemParametersTest, GetQuickSkipPrepareTypeTest, TestSize.Level1) {
+  RSSystemParameters::GetQuickSkipPrepareType();
+  system::SetParameter("rosen.quickskipprepare.enabled", "2");
 }
 } // namespace OHOS::Rosen

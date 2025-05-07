@@ -16,27 +16,27 @@
 #ifndef FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_ABILITY_COMPONENT_H
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_ABILITY_COMPONENT_H
 
-#include "frameworks/core/components/ability_component/ability_component.h"
-#include "frameworks/core/components_v2/ability_component/ability_component.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_interactable_view.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_abstract.h"
+#include "frameworks/core/components/ability_component/ability_component.h"
+#include "frameworks/core/components_v2/ability_component/ability_component.h"
 
 namespace OHOS::Ace::Framework {
 
 class JSAbilityComponent : public JSViewAbstract, public JSInteractableView {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
 
-    static void JsOnReady(const JSCallbackInfo& info);
-    static void JsOnDestroy(const JSCallbackInfo& info);
-    static void Height(const JSCallbackInfo& info);
-    static void Width(const JSCallbackInfo& info);
-    static void JsOnAbilityCreated(const JSCallbackInfo& info);
-    static void JsOnAbilityMovedFront(const JSCallbackInfo& info);
-    static void JsOnAbilityWillRemove(const JSCallbackInfo& info);
-    static void JsOnConnect(const JSCallbackInfo& info);
-    static void JsOnDisconnect(const JSCallbackInfo& info);
+  static void JsOnReady(const JSCallbackInfo &info);
+  static void JsOnDestroy(const JSCallbackInfo &info);
+  static void Height(const JSCallbackInfo &info);
+  static void Width(const JSCallbackInfo &info);
+  static void JsOnAbilityCreated(const JSCallbackInfo &info);
+  static void JsOnAbilityMovedFront(const JSCallbackInfo &info);
+  static void JsOnAbilityWillRemove(const JSCallbackInfo &info);
+  static void JsOnConnect(const JSCallbackInfo &info);
+  static void JsOnDisconnect(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

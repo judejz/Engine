@@ -24,30 +24,30 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT ToggleComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(ToggleComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(ToggleComposedElement, InspectorComposedElement)
 
 public:
-    explicit ToggleComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~ToggleComposedElement() override = default;
+  explicit ToggleComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~ToggleComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetChecked() const;
-    std::string GetSelectedColor() const;
-    std::string GetToggleType() const;
+  std::string GetChecked() const;
+  std::string GetSelectedColor() const;
+  std::string GetToggleType() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return ToggleElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return ToggleElement::TypeId();
+  }
 
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<ToggleElement>(ToggleElement::TypeId());
-    }
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<ToggleElement>(ToggleElement::TypeId());
+  }
+
 private:
-    RefPtr<RenderToggle> GetRenderToggle() const;
+  RefPtr<RenderToggle> GetRenderToggle() const;
 };
 
 } // namespace OHOS::Ace::V2

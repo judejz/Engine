@@ -19,14 +19,14 @@
 namespace OHOS::Ace {
 
 enum class DeviceType {
-    PHONE,
-    TV,
-    WATCH,
-    CAR,
-    TABLET,
-    TWO_IN_ONE,
-    WEARABLE,
-    UNKNOWN,
+  PHONE,
+  TV,
+  WATCH,
+  CAR,
+  TABLET,
+  TWO_IN_ONE,
+  WEARABLE,
+  UNKNOWN,
 };
 
 } // namespace OHOS::Ace

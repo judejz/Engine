@@ -23,23 +23,22 @@ namespace OHOS::Ace {
 class PageElement;
 
 class BoxElement : public BoxBaseElement {
-    DECLARE_ACE_TYPE(BoxElement, BoxBaseElement);
+  DECLARE_ACE_TYPE(BoxElement, BoxBaseElement);
 
 public:
-    void PerformBuild() override;
+  void PerformBuild() override;
 
 protected:
-    RefPtr<RenderNode> GetCachedRenderNode() override
-    {
-        auto context = GetContext().Upgrade();
-        if (context) {
-            return context->GetRenderFactory()->GetRenderBoxFactory()->Get();
-        }
-        return nullptr;
+  RefPtr<RenderNode> GetCachedRenderNode() override {
+    auto context = GetContext().Upgrade();
+    if (context) {
+      return context->GetRenderFactory()->GetRenderBoxFactory()->Get();
     }
+    return nullptr;
+  }
 
 private:
-    std::string geometryTransitionId_;
+  std::string geometryTransitionId_;
 };
 
 } // namespace OHOS::Ace

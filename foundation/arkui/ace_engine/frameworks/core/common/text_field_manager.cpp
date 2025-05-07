@@ -22,95 +22,82 @@
 
 namespace OHOS::Ace {
 
-void TextFieldManager::SetClickPosition(const Offset& position)
-{
-    position_ = position;
+void TextFieldManager::SetClickPosition(const Offset &position) {
+  position_ = position;
 }
 
-void TextFieldManager::SetScrollElement(int32_t pageId, const WeakPtr<ScrollElement>& scrollElement)
-{
-    auto iter = scrollMap_.find(pageId);
-    if (iter == scrollMap_.end()) {
-        scrollMap_.try_emplace(pageId, scrollElement);
-    }
+void TextFieldManager::SetScrollElement(
+    int32_t pageId, const WeakPtr<ScrollElement> &scrollElement) {
+  auto iter = scrollMap_.find(pageId);
+  if (iter == scrollMap_.end()) {
+    scrollMap_.try_emplace(pageId, scrollElement);
+  }
 }
 
-void TextFieldManager::MovePage(int32_t pageId, const Offset& rootRect, double offsetHeight)
-{
-    auto iter = scrollMap_.find(pageId);
-    if (iter == scrollMap_.end()) {
-        return;
-    }
-    auto scrollElement = iter->second.Upgrade();
-    CHECK_NULL_VOID(scrollElement);
-    const auto& scroll = AceType::DynamicCast<RenderScroll>(scrollElement->GetRenderNode());
-    CHECK_NULL_VOID(scroll);
-    if (GreatNotEqual(position_.GetY(), rootRect.GetY())) {
-        hasMove_ = true;
-        scroll->SetNeedMove(true);
-    }
+void TextFieldManager::MovePage(int32_t pageId, const Offset &rootRect,
+                                double offsetHeight) {
+  auto iter = scrollMap_.find(pageId);
+  if (iter == scrollMap_.end()) {
+    return;
+  }
+  auto scrollElement = iter->second.Upgrade();
+  CHECK_NULL_VOID(scrollElement);
+  const auto &scroll =
+      AceType::DynamicCast<RenderScroll>(scrollElement->GetRenderNode());
+  CHECK_NULL_VOID(scroll);
+  if (GreatNotEqual(position_.GetY(), rootRect.GetY())) {
+    hasMove_ = true;
+    scroll->SetNeedMove(true);
+  }
 
-    if (LessNotEqual(offsetHeight, 0) && hasMove_) {
-        scroll->SetNeedMove(false);
-        hasMove_ = false;
-    }
+  if (LessNotEqual(offsetHeight, 0) && hasMove_) {
+    scroll->SetNeedMove(false);
+    hasMove_ = false;
+  }
 }
 
-void TextFieldManager::SetHeight(float height)
-{
-    height_ = height;
+void TextFieldManager::SetHeight(float height) { height_ = height; }
+
+float TextFieldManager::GetHeight() const { return height_; }
+
+void TextFieldManager::RemovePageId(int32_t pageId) {
+  scrollMap_.erase(pageId);
 }
 
-float TextFieldManager::GetHeight() const
-{
-    return height_;
-}
+const Offset &TextFieldManager::GetClickPosition() { return position_; }
 
-void TextFieldManager::RemovePageId(int32_t pageId)
-{
-    scrollMap_.erase(pageId);
-}
-
-const Offset& TextFieldManager::GetClickPosition()
-{
-    return position_;
-}
-
-bool TextFieldManager::UpdatePanelForVirtualKeyboard(double offsetY, double fullHeight)
-{
-    auto onFocusTextField = onFocusTextField_.Upgrade();
-    CHECK_NULL_RETURN(onFocusTextField, false);
+bool TextFieldManager::UpdatePanelForVirtualKeyboard(double offsetY,
+                                                     double fullHeight) {
+  auto onFocusTextField = onFocusTextField_.Upgrade();
+  CHECK_NULL_RETURN(onFocusTextField, false);
 #ifndef NG_BUILD
-    auto slidingPanelParent = onFocusTextField->GetSlidingPanelAncest();
-    CHECK_NULL_RETURN(slidingPanelParent, false);
-    if (GreatNotEqual(onFocusTextField->GetPaintRect().Height() +
-        onFocusTextField->GetGlobalOffset().GetY(), fullHeight)) {
-        LOGI("Raising panel with offset %{public}f",
-            onFocusTextField->GetPaintRect().Height() +
-            onFocusTextField->GetGlobalOffset().GetY() - fullHeight);
-        offsetY -= onFocusTextField->GetPaintRect().Height() +
-            onFocusTextField->GetGlobalOffset().GetY() - fullHeight;
-    }
-    slidingPanelParent->LiftPanelForVirtualKeyboard(offsetY);
+  auto slidingPanelParent = onFocusTextField->GetSlidingPanelAncest();
+  CHECK_NULL_RETURN(slidingPanelParent, false);
+  if (GreatNotEqual(onFocusTextField->GetPaintRect().Height() +
+                        onFocusTextField->GetGlobalOffset().GetY(),
+                    fullHeight)) {
+    LOGI("Raising panel with offset %{public}f",
+         onFocusTextField->GetPaintRect().Height() +
+             onFocusTextField->GetGlobalOffset().GetY() - fullHeight);
+    offsetY -= onFocusTextField->GetPaintRect().Height() +
+               onFocusTextField->GetGlobalOffset().GetY() - fullHeight;
+  }
+  slidingPanelParent->LiftPanelForVirtualKeyboard(offsetY);
 #endif
-    return true;
+  return true;
 }
 
-bool TextFieldManager::ResetSlidingPanelParentHeight()
-{
-    auto onFocusTextField = onFocusTextField_.Upgrade();
-    CHECK_NULL_RETURN(onFocusTextField, false);
+bool TextFieldManager::ResetSlidingPanelParentHeight() {
+  auto onFocusTextField = onFocusTextField_.Upgrade();
+  CHECK_NULL_RETURN(onFocusTextField, false);
 #ifndef NG_BUILD
-    auto slidingPanelParent = onFocusTextField->GetSlidingPanelAncest();
-    CHECK_NULL_RETURN(slidingPanelParent, false);
-    slidingPanelParent->UpdatePanelHeightByCurrentMode();
+  auto slidingPanelParent = onFocusTextField->GetSlidingPanelAncest();
+  CHECK_NULL_RETURN(slidingPanelParent, false);
+  slidingPanelParent->UpdatePanelHeightByCurrentMode();
 #endif
-    return true;
+  return true;
 }
 
-void TextFieldManager::ClearOnFocusTextField()
-{
-    onFocusTextField_ = nullptr;
-}
+void TextFieldManager::ClearOnFocusTextField() { onFocusTextField_ = nullptr; }
 
 }; // namespace OHOS::Ace

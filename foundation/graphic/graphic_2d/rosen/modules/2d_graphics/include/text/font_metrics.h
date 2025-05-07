@@ -22,50 +22,44 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 struct FontMetrics {
-    bool operator==(const FontMetrics& that)
-    {
-        return fFlags == that.fFlags &&
-               fTop == that.fTop &&
-               fAscent == that.fAscent &&
-               fDescent == that.fDescent &&
-               fBottom == that.fBottom &&
-               fLeading == that.fLeading &&
-               fAvgCharWidth == that.fAvgCharWidth &&
-               fMaxCharWidth == that.fMaxCharWidth &&
-               fXMin == that.fXMin &&
-               fXMax == that.fXMax &&
-               fXHeight == that.fXHeight &&
-               fCapHeight == that.fCapHeight &&
-               fUnderlineThickness == that.fUnderlineThickness &&
-               fUnderlinePosition == that.fUnderlinePosition &&
-               fStrikeoutThickness == that.fStrikeoutThickness &&
-               fStrikeoutPosition == that.fStrikeoutPosition;
-    }
+  bool operator==(const FontMetrics &that) {
+    return fFlags == that.fFlags && fTop == that.fTop &&
+           fAscent == that.fAscent && fDescent == that.fDescent &&
+           fBottom == that.fBottom && fLeading == that.fLeading &&
+           fAvgCharWidth == that.fAvgCharWidth &&
+           fMaxCharWidth == that.fMaxCharWidth && fXMin == that.fXMin &&
+           fXMax == that.fXMax && fXHeight == that.fXHeight &&
+           fCapHeight == that.fCapHeight &&
+           fUnderlineThickness == that.fUnderlineThickness &&
+           fUnderlinePosition == that.fUnderlinePosition &&
+           fStrikeoutThickness == that.fStrikeoutThickness &&
+           fStrikeoutPosition == that.fStrikeoutPosition;
+  }
 
-    enum FontMetricsFlags {
-        UNDERLINE_THICKNESS_IS_VALID_FLAG = 1 << 0,
-        UNDERLINE_POSITION_IS_VALID_FLAG  = 1 << 1,
-        STRIKEOUT_THICKNESS_IS_VALID_FLAG = 1 << 2,
-        STRIKEOUT_POSITION_IS_VALID_FLAG  = 1 << 3,
-        BOUNDS_INVALID_FLAG               = 1 << 4,
-    };
+  enum FontMetricsFlags {
+    UNDERLINE_THICKNESS_IS_VALID_FLAG = 1 << 0,
+    UNDERLINE_POSITION_IS_VALID_FLAG = 1 << 1,
+    STRIKEOUT_THICKNESS_IS_VALID_FLAG = 1 << 2,
+    STRIKEOUT_POSITION_IS_VALID_FLAG = 1 << 3,
+    BOUNDS_INVALID_FLAG = 1 << 4,
+  };
 
-    uint32_t fFlags;
-    scalar fTop;
-    scalar fAscent;
-    scalar fDescent;
-    scalar fBottom;
-    scalar fLeading;
-    scalar fAvgCharWidth;
-    scalar fMaxCharWidth;
-    scalar fXMin;
-    scalar fXMax;
-    scalar fXHeight;
-    scalar fCapHeight;
-    scalar fUnderlineThickness;
-    scalar fUnderlinePosition;
-    scalar fStrikeoutThickness;
-    scalar fStrikeoutPosition;
+  uint32_t fFlags;
+  scalar fTop;
+  scalar fAscent;
+  scalar fDescent;
+  scalar fBottom;
+  scalar fLeading;
+  scalar fAvgCharWidth;
+  scalar fMaxCharWidth;
+  scalar fXMin;
+  scalar fXMax;
+  scalar fXHeight;
+  scalar fCapHeight;
+  scalar fUnderlineThickness;
+  scalar fUnderlinePosition;
+  scalar fStrikeoutThickness;
+  scalar fStrikeoutPosition;
 };
 } // namespace Drawing
 } // namespace Rosen

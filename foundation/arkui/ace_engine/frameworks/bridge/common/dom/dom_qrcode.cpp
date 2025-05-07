@@ -20,21 +20,20 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMQrcode::DOMQrcode(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
-{
-    qrcodeChild_ = AceType::MakeRefPtr<QrcodeComponent>();
+DOMQrcode::DOMQrcode(NodeId nodeId, const std::string &nodeName)
+    : DOMNode(nodeId, nodeName) {
+  qrcodeChild_ = AceType::MakeRefPtr<QrcodeComponent>();
 }
 
-void DOMQrcode::ResetInitializedStyle()
-{
-    if (declaration_) {
-        declaration_->InitializeStyle();
-    }
+void DOMQrcode::ResetInitializedStyle() {
+  if (declaration_) {
+    declaration_->InitializeStyle();
+  }
 }
 
-void DOMQrcode::PrepareSpecializedComponent()
-{
-    qrcodeChild_->SetDeclaration(AceType::DynamicCast<QrcodeDeclaration>(declaration_));
+void DOMQrcode::PrepareSpecializedComponent() {
+  qrcodeChild_->SetDeclaration(
+      AceType::DynamicCast<QrcodeDeclaration>(declaration_));
 }
 
 } // namespace OHOS::Ace::Framework

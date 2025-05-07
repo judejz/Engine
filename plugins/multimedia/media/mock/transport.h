@@ -29,26 +29,26 @@ constexpr int INVALID_SOCKET_ID = -1;
 
 class Transport {
 public:
-    Transport() {}
-    ~Transport() {}
+  Transport() {}
+  ~Transport() {}
 
 public:
-    static Transport& GetInstance();
-    int SendData(RawData& rawData);
+  static Transport &GetInstance();
+  int SendData(RawData &rawData);
 
 private:
-    void AddFailedData(RawData& rawData);
-    void InitRecvBuffer(int socketId);
-    void RetrySendFailedData();
-    int SendToHiSysEventDataSource(RawData& rawData);
+  void AddFailedData(RawData &rawData);
+  void InitRecvBuffer(int socketId);
+  void RetrySendFailedData();
+  int SendToHiSysEventDataSource(RawData &rawData);
 
 private:
-    static Transport instance_;
-    static constexpr std::size_t RETRY_QUEUE_SIZE = 10;
-    static constexpr int RETRY_TIMES = 3;
-    std::mutex mutex_;
-    std::list<RawData> retryDataList_;
-    int socketId_ = INVALID_SOCKET_ID; // uninit
+  static Transport instance_;
+  static constexpr std::size_t RETRY_QUEUE_SIZE = 10;
+  static constexpr int RETRY_TIMES = 3;
+  std::mutex mutex_;
+  std::list<RawData> retryDataList_;
+  int socketId_ = INVALID_SOCKET_ID; // uninit
 };
 } // namespace HiviewDFX
 } // namespace OHOS

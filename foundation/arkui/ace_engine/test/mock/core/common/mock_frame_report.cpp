@@ -17,37 +17,21 @@
 
 namespace OHOS::Ace {
 
-FrameReport::FrameReport()
-{
-}
-FrameReport::~FrameReport()
-{
+FrameReport::FrameReport() {}
+FrameReport::~FrameReport() {}
+
+FrameReport &FrameReport::GetInstance() {
+  static FrameReport instance;
+  return instance;
 }
 
-FrameReport &FrameReport::GetInstance()
-{
-    static FrameReport instance;
-    return instance;
-}
+int FrameReport::GetEnable() { return true; }
 
-int FrameReport::GetEnable()
-{
-    return true;
-}
+void FrameReport::EndListFling() {}
 
-void FrameReport::EndListFling()
-{
-}
+void FrameReport::BeginListFling() {}
 
-void FrameReport::BeginListFling()
-{
-}
+void FrameReport::EnableSelfRender() {}
 
-void FrameReport::EnableSelfRender()
-{
-}
-
-void FrameReport::DisableSelfRender()
-{
-}
+void FrameReport::DisableSelfRender() {}
 } // namespace OHOS::Ace

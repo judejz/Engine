@@ -16,20 +16,21 @@
 #ifndef I_NETFIREWALL_CALLBACK_H
 #define I_NETFIREWALL_CALLBACK_H
 
-#include "netfirewall_parcel.h"
 #include "iremote_broker.h"
+#include "netfirewall_parcel.h"
 
 namespace OHOS {
 namespace NetsysNative {
 class INetFirewallCallback : public IRemoteBroker {
 public:
-    virtual ~INetFirewallCallback() = default;
+  virtual ~INetFirewallCallback() = default;
 
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetsysNative.INetFirewallCallback");
+  DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetsysNative.INetFirewallCallback");
 
 public:
-    virtual int32_t OnIntercept(sptr<NetManagerStandard::InterceptRecord> &record) = 0;
+  virtual int32_t
+  OnIntercept(sptr<NetManagerStandard::InterceptRecord> &record) = 0;
 };
 } // namespace NetsysNative
 } // namespace OHOS

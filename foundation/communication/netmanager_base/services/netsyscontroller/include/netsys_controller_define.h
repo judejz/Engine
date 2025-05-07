@@ -16,23 +16,23 @@
 #ifndef NETSYS_CONTROLLER_DEFINE_H
 #define NETSYS_CONTROLLER_DEFINE_H
 
-#include <string>
 #include <functional>
+#include <string>
 
 namespace OHOS {
 namespace NetManagerStandard {
 struct NetsysNotifyCallback {
-    std::function<void(const std::string &iface)> NetsysResponseInterfaceAdd;
-    std::function<void(const std::string &iface)> NetsysResponseInterfaceRemoved;
+  std::function<void(const std::string &iface)> NetsysResponseInterfaceAdd;
+  std::function<void(const std::string &iface)> NetsysResponseInterfaceRemoved;
 };
 
 enum NetsysContrlResultCode {
-    ERR_NULLPTR = 0,
-    ERR_NATIVESERVICE_NOTFIND = (-1),
-    ERR_START_DHCPSERVICE_FAILED = (-2),
-    ERR_STOP_DHCPSERVICE_FAILED = (-3),
-    NETSYS_NETSYSSERVICE_NULL = 2105001,
-    NETSYS_ERR_VPN = 2105005,
+  ERR_NULLPTR = 0,
+  ERR_NATIVESERVICE_NOTFIND = (-1),
+  ERR_START_DHCPSERVICE_FAILED = (-2),
+  ERR_STOP_DHCPSERVICE_FAILED = (-3),
+  NETSYS_NETSYSSERVICE_NULL = 2105001,
+  NETSYS_ERR_VPN = 2105005,
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

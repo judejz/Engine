@@ -18,30 +18,29 @@
 #include "core/components_ng/pattern/window_scene/scene/window_scene_model.h"
 
 namespace OHOS::Ace::Framework {
-void JSWindowScene::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSWindowScene>::Declare("WindowScene");
-    JSClass<JSWindowScene>::StaticMethod("create", &JSWindowScene::Create, MethodOptions::NONE);
+void JSWindowScene::JSBind(BindingTarget globalObj) {
+  JSClass<JSWindowScene>::Declare("WindowScene");
+  JSClass<JSWindowScene>::StaticMethod("create", &JSWindowScene::Create,
+                                       MethodOptions::NONE);
 
-    JSClass<JSWindowScene>::Inherit<JSInteractableView>();
-    JSClass<JSWindowScene>::InheritAndBind<JSViewAbstract>(globalObj);
+  JSClass<JSWindowScene>::Inherit<JSInteractableView>();
+  JSClass<JSWindowScene>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 
-void JSWindowScene::Create(const JSCallbackInfo& info)
-{
-    if (!Container::IsCurrentUseNewPipeline()) {
-        return;
-    }
+void JSWindowScene::Create(const JSCallbackInfo &info) {
+  if (!Container::IsCurrentUseNewPipeline()) {
+    return;
+  }
 
-    if (info.Length() != 1) {
-        return;
-    }
+  if (info.Length() != 1) {
+    return;
+  }
 
-    if (!info[0]->IsNumber()) {
-        return;
-    }
+  if (!info[0]->IsNumber()) {
+    return;
+  }
 
-    auto persistentId = static_cast<int32_t>(info[0]->ToNumber<double>());
-    NG::WindowSceneModel::Create(persistentId);
+  auto persistentId = static_cast<int32_t>(info[0]->ToNumber<double>());
+  NG::WindowSceneModel::Create(persistentId);
 }
 } // namespace OHOS::Ace::Framework

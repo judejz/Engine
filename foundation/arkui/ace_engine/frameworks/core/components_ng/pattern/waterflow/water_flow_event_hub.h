@@ -22,21 +22,19 @@ namespace OHOS::Ace::NG {
 using ScrollIndexFunc = std::function<void(int32_t, int32_t)>;
 
 class WaterFlowEventHub : public ScrollableEventHub {
-    DECLARE_ACE_TYPE(WaterFlowEventHub, ScrollableEventHub)
+  DECLARE_ACE_TYPE(WaterFlowEventHub, ScrollableEventHub)
 
 public:
-    void SetOnScrollIndex(ScrollIndexFunc&& onScrollIndex)
-    {
-        onScrollIndexEvent_ = std::move(onScrollIndex);
-    }
+  void SetOnScrollIndex(ScrollIndexFunc &&onScrollIndex) {
+    onScrollIndexEvent_ = std::move(onScrollIndex);
+  }
 
-    const ScrollIndexFunc& GetOnScrollIndex() const
-    {
-        return onScrollIndexEvent_;
-    }
+  const ScrollIndexFunc &GetOnScrollIndex() const {
+    return onScrollIndexEvent_;
+  }
 
 private:
-    ScrollIndexFunc onScrollIndexEvent_;
+  ScrollIndexFunc onScrollIndexEvent_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_WATERFLOW_WATER_FLOW_EVENT_HUB_H

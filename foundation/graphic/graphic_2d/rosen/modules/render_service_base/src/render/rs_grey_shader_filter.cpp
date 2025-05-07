@@ -16,35 +16,28 @@
 
 #include "pipeline/rs_paint_filter_canvas.h"
 
-
 namespace OHOS {
 namespace Rosen {
 RSGreyShaderFilter::RSGreyShaderFilter(float greyCoefLow, float greyCoefHigh)
-    : greyCoefLow_(greyCoefLow), greyCoefHigh_(greyCoefHigh)
-{
-    type_ = ShaderFilterType::GREY;
-    hash_ = SkOpts::hash(&greyCoefLow_, sizeof(greyCoefLow_), hash_);
-    hash_ = SkOpts::hash(&greyCoefHigh_, sizeof(greyCoefHigh_), hash_);
+    : greyCoefLow_(greyCoefLow), greyCoefHigh_(greyCoefHigh) {
+  type_ = ShaderFilterType::GREY;
+  hash_ = SkOpts::hash(&greyCoefLow_, sizeof(greyCoefLow_), hash_);
+  hash_ = SkOpts::hash(&greyCoefHigh_, sizeof(greyCoefHigh_), hash_);
 }
 
-RSGreyShaderFilter::~RSGreyShaderFilter() {};
+RSGreyShaderFilter::~RSGreyShaderFilter(){};
 
-float RSGreyShaderFilter::GetGreyCoefLow() const
-{
-    return greyCoefLow_;
-}
+float RSGreyShaderFilter::GetGreyCoefLow() const { return greyCoefLow_; }
 
-float RSGreyShaderFilter::GetGreyCoefHigh() const
-{
-    return greyCoefHigh_;
-}
+float RSGreyShaderFilter::GetGreyCoefHigh() const { return greyCoefHigh_; }
 
-void RSGreyShaderFilter::GenerateGEVisualEffect(std::shared_ptr<Drawing::GEVisualEffectContainer> visualEffectContainer)
-{
-    auto greyFilter = std::make_shared<Drawing::GEVisualEffect>("GREY", Drawing::DrawingPaintType::BRUSH);
-    greyFilter->SetParam("GREY_COEF_1", greyCoefLow_);
-    greyFilter->SetParam("GREY_COEF_2", greyCoefHigh_);
-    visualEffectContainer->AddToChainedFilter(greyFilter);
+void RSGreyShaderFilter::GenerateGEVisualEffect(
+    std::shared_ptr<Drawing::GEVisualEffectContainer> visualEffectContainer) {
+  auto greyFilter = std::make_shared<Drawing::GEVisualEffect>(
+      "GREY", Drawing::DrawingPaintType::BRUSH);
+  greyFilter->SetParam("GREY_COEF_1", greyCoefLow_);
+  greyFilter->SetParam("GREY_COEF_2", greyCoefHigh_);
+  visualEffectContainer->AddToChainedFilter(greyFilter);
 }
 } // namespace Rosen
 } // namespace OHOS

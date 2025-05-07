@@ -25,10 +25,10 @@ namespace NetManagerStandard {
 using namespace testing::ext;
 class NetSpecifierTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void NetSpecifierTest::SetUpTestCase() {}
@@ -44,14 +44,13 @@ void NetSpecifierTest::TearDown() {}
  * @tc.desc: Test NetSpecifier::SpecifierIsValid
  * @tc.type: FUNC
  */
-HWTEST_F(NetSpecifierTest, SpecifierIsValidTest001, TestSize.Level1)
-{
-    sptr<NetSpecifier> specifier = new (std::nothrow) NetSpecifier();
-    ASSERT_NE(specifier, nullptr);
-    specifier->netCapabilities_.netCaps_.insert(NET_CAPABILITY_INTERNET);
-    specifier->netCapabilities_.bearerTypes_.insert(BEARER_CELLULAR);
-    bool bValid = specifier->SpecifierIsValid();
-    ASSERT_TRUE(bValid);
+HWTEST_F(NetSpecifierTest, SpecifierIsValidTest001, TestSize.Level1) {
+  sptr<NetSpecifier> specifier = new (std::nothrow) NetSpecifier();
+  ASSERT_NE(specifier, nullptr);
+  specifier->netCapabilities_.netCaps_.insert(NET_CAPABILITY_INTERNET);
+  specifier->netCapabilities_.bearerTypes_.insert(BEARER_CELLULAR);
+  bool bValid = specifier->SpecifierIsValid();
+  ASSERT_TRUE(bValid);
 }
 
 /**
@@ -59,12 +58,11 @@ HWTEST_F(NetSpecifierTest, SpecifierIsValidTest001, TestSize.Level1)
  * @tc.desc: Test NetSpecifier::SpecifierIsValid
  * @tc.type: FUNC
  */
-HWTEST_F(NetSpecifierTest, SpecifierIsValidTest002, TestSize.Level1)
-{
-    sptr<NetSpecifier> specifier = new (std::nothrow) NetSpecifier;
-    ASSERT_NE(specifier, nullptr);
-    bool ret = specifier->SpecifierIsValid();
-    ASSERT_FALSE(ret);
+HWTEST_F(NetSpecifierTest, SpecifierIsValidTest002, TestSize.Level1) {
+  sptr<NetSpecifier> specifier = new (std::nothrow) NetSpecifier;
+  ASSERT_NE(specifier, nullptr);
+  bool ret = specifier->SpecifierIsValid();
+  ASSERT_FALSE(ret);
 }
 
 /**
@@ -72,17 +70,16 @@ HWTEST_F(NetSpecifierTest, SpecifierIsValidTest002, TestSize.Level1)
  * @tc.desc: Test NetSpecifier::SpecifierIsValid
  * @tc.type: FUNC
  */
-HWTEST_F(NetSpecifierTest, SpecifierIsValidTest003, TestSize.Level1)
-{
-    std::set<NetCap> caps;
-    sptr<NetSpecifier> specifier = new (std::nothrow) NetSpecifier;
-    ASSERT_NE(specifier, nullptr);
-    specifier->ident_ = "testIdent";
-    bool ret = specifier->SpecifierIsValid();
-    ASSERT_TRUE(ret);
-    specifier->SetCapabilities(caps);
-    NetCap cap = NET_CAPABILITY_NOT_METERED;
-    specifier->SetCapability(cap);
+HWTEST_F(NetSpecifierTest, SpecifierIsValidTest003, TestSize.Level1) {
+  std::set<NetCap> caps;
+  sptr<NetSpecifier> specifier = new (std::nothrow) NetSpecifier;
+  ASSERT_NE(specifier, nullptr);
+  specifier->ident_ = "testIdent";
+  bool ret = specifier->SpecifierIsValid();
+  ASSERT_TRUE(ret);
+  specifier->SetCapabilities(caps);
+  NetCap cap = NET_CAPABILITY_NOT_METERED;
+  specifier->SetCapability(cap);
 }
 
 /**
@@ -90,14 +87,13 @@ HWTEST_F(NetSpecifierTest, SpecifierIsValidTest003, TestSize.Level1)
  * @tc.desc: Test NetSpecifier::SpecifierIsValid
  * @tc.type: FUNC
  */
-HWTEST_F(NetSpecifierTest, SpecifierIsValidTest004, TestSize.Level1)
-{
-    std::set<NetCap> caps;
-    NetSpecifier specifier;
-    specifier.ident_ = "";
-    specifier.SetCapabilities(caps);
-    bool ret = specifier.SpecifierIsValid();
-    ASSERT_FALSE(ret);
+HWTEST_F(NetSpecifierTest, SpecifierIsValidTest004, TestSize.Level1) {
+  std::set<NetCap> caps;
+  NetSpecifier specifier;
+  specifier.ident_ = "";
+  specifier.SetCapabilities(caps);
+  bool ret = specifier.SpecifierIsValid();
+  ASSERT_FALSE(ret);
 }
 
 /**
@@ -105,14 +101,13 @@ HWTEST_F(NetSpecifierTest, SpecifierIsValidTest004, TestSize.Level1)
  * @tc.desc: Test NetSpecifier::SetTypes
  * @tc.type: FUNC
  */
-HWTEST_F(NetSpecifierTest, SetTypesTest, TestSize.Level1)
-{
-    sptr<NetSpecifier> specifier = new (std::nothrow) NetSpecifier;
-    ASSERT_NE(specifier, nullptr);
-    std::set<NetBearType> bearerTypes;
-    NetBearType bearerType = NetBearType::BEARER_WIFI;
-    bearerTypes.insert(bearerType);
-    specifier->SetTypes(bearerTypes);
+HWTEST_F(NetSpecifierTest, SetTypesTest, TestSize.Level1) {
+  sptr<NetSpecifier> specifier = new (std::nothrow) NetSpecifier;
+  ASSERT_NE(specifier, nullptr);
+  std::set<NetBearType> bearerTypes;
+  NetBearType bearerType = NetBearType::BEARER_WIFI;
+  bearerTypes.insert(bearerType);
+  specifier->SetTypes(bearerTypes);
 }
 
 /**
@@ -120,15 +115,14 @@ HWTEST_F(NetSpecifierTest, SetTypesTest, TestSize.Level1)
  * @tc.desc: Test NetSpecifier::SetType
  * @tc.type: FUNC
  */
-HWTEST_F(NetSpecifierTest, SetTypeTest, TestSize.Level1)
-{
-    sptr<NetSpecifier> specifier = new (std::nothrow) NetSpecifier;
-    ASSERT_NE(specifier, nullptr);
-    NetBearType bearerType = NetBearType::BEARER_WIFI;
-    specifier->SetType(bearerType);
-    std::set<NetBearType> bearerTypes;
-    bearerTypes.insert(bearerType);
-    specifier->SetTypes(bearerTypes);
+HWTEST_F(NetSpecifierTest, SetTypeTest, TestSize.Level1) {
+  sptr<NetSpecifier> specifier = new (std::nothrow) NetSpecifier;
+  ASSERT_NE(specifier, nullptr);
+  NetBearType bearerType = NetBearType::BEARER_WIFI;
+  specifier->SetType(bearerType);
+  std::set<NetBearType> bearerTypes;
+  bearerTypes.insert(bearerType);
+  specifier->SetTypes(bearerTypes);
 }
 
 /**
@@ -136,13 +130,12 @@ HWTEST_F(NetSpecifierTest, SetTypeTest, TestSize.Level1)
  * @tc.desc: Test NetSpecifier::Marshalling
  * @tc.type: FUNC
  */
-HWTEST_F(NetSpecifierTest, MarshallingTest01, TestSize.Level1)
-{
-    MessageParcel dataParcel;
-    sptr<NetSpecifier> specifier = new (std::nothrow) NetSpecifier;
-    ASSERT_NE(specifier, nullptr);
-    bool bRet = specifier->Marshalling(dataParcel);
-    ASSERT_TRUE(bRet);
+HWTEST_F(NetSpecifierTest, MarshallingTest01, TestSize.Level1) {
+  MessageParcel dataParcel;
+  sptr<NetSpecifier> specifier = new (std::nothrow) NetSpecifier;
+  ASSERT_NE(specifier, nullptr);
+  bool bRet = specifier->Marshalling(dataParcel);
+  ASSERT_TRUE(bRet);
 }
 
 /**
@@ -150,13 +143,12 @@ HWTEST_F(NetSpecifierTest, MarshallingTest01, TestSize.Level1)
  * @tc.desc: Test static NetSpecifier::Marshalling
  * @tc.type: FUNC
  */
-HWTEST_F(NetSpecifierTest, MarshallingTest02, TestSize.Level1)
-{
-    MessageParcel dataParcel;
-    sptr<NetSpecifier> specifier = new (std::nothrow) NetSpecifier;
-    ASSERT_NE(specifier, nullptr);
-    bool bRet = NetSpecifier::Marshalling(dataParcel, specifier);
-    ASSERT_TRUE(bRet);
+HWTEST_F(NetSpecifierTest, MarshallingTest02, TestSize.Level1) {
+  MessageParcel dataParcel;
+  sptr<NetSpecifier> specifier = new (std::nothrow) NetSpecifier;
+  ASSERT_NE(specifier, nullptr);
+  bool bRet = NetSpecifier::Marshalling(dataParcel, specifier);
+  ASSERT_TRUE(bRet);
 }
 
 /**
@@ -164,13 +156,12 @@ HWTEST_F(NetSpecifierTest, MarshallingTest02, TestSize.Level1)
  * @tc.desc: Test static NetSpecifier::Marshalling
  * @tc.type: FUNC
  */
-HWTEST_F(NetSpecifierTest, MarshallingTest03, TestSize.Level1)
-{
-    MessageParcel dataParcel;
-    NetSpecifier specifier;
-    sptr<NetSpecifier> object = nullptr;
-    bool bRet = specifier.Marshalling(dataParcel, object);
-    ASSERT_FALSE(bRet);
+HWTEST_F(NetSpecifierTest, MarshallingTest03, TestSize.Level1) {
+  MessageParcel dataParcel;
+  NetSpecifier specifier;
+  sptr<NetSpecifier> object = nullptr;
+  bool bRet = specifier.Marshalling(dataParcel, object);
+  ASSERT_FALSE(bRet);
 }
 
 /**
@@ -178,13 +169,12 @@ HWTEST_F(NetSpecifierTest, MarshallingTest03, TestSize.Level1)
  * @tc.desc: Test static NetSpecifier::Marshalling
  * @tc.type: FUNC
  */
-HWTEST_F(NetSpecifierTest, MarshallingTest04, TestSize.Level1)
-{
-    MessageParcel dataParcel;
-    sptr<NetSpecifier> specifier = nullptr;
-    ASSERT_EQ(specifier, nullptr);
-    bool bRet = NetSpecifier::Marshalling(dataParcel, specifier);
-    ASSERT_FALSE(bRet);
+HWTEST_F(NetSpecifierTest, MarshallingTest04, TestSize.Level1) {
+  MessageParcel dataParcel;
+  sptr<NetSpecifier> specifier = nullptr;
+  ASSERT_EQ(specifier, nullptr);
+  bool bRet = NetSpecifier::Marshalling(dataParcel, specifier);
+  ASSERT_FALSE(bRet);
 }
 
 /**
@@ -192,14 +182,14 @@ HWTEST_F(NetSpecifierTest, MarshallingTest04, TestSize.Level1)
  * @tc.desc: Test NetSpecifier::Unmarshalling
  * @tc.type: FUNC
  */
-HWTEST_F(NetSpecifierTest, UnmarshallingTest, TestSize.Level1)
-{
-    MessageParcel dataParcel;
-    sptr<NetSpecifier> specifier = new (std::nothrow) NetSpecifier;
-    bool bRet = NetSpecifier::Marshalling(dataParcel, specifier);
-    ASSERT_TRUE(bRet);
-    sptr<NetSpecifier> specifierUnMarshalling = NetSpecifier::Unmarshalling(dataParcel);
-    ASSERT_NE(specifierUnMarshalling, nullptr);
+HWTEST_F(NetSpecifierTest, UnmarshallingTest, TestSize.Level1) {
+  MessageParcel dataParcel;
+  sptr<NetSpecifier> specifier = new (std::nothrow) NetSpecifier;
+  bool bRet = NetSpecifier::Marshalling(dataParcel, specifier);
+  ASSERT_TRUE(bRet);
+  sptr<NetSpecifier> specifierUnMarshalling =
+      NetSpecifier::Unmarshalling(dataParcel);
+  ASSERT_NE(specifierUnMarshalling, nullptr);
 }
 
 /**
@@ -207,12 +197,11 @@ HWTEST_F(NetSpecifierTest, UnmarshallingTest, TestSize.Level1)
  * @tc.desc: Test NetSpecifier::ToString
  * @tc.type: FUNC
  */
-HWTEST_F(NetSpecifierTest, ToStringTest, TestSize.Level1)
-{
-    sptr<NetSpecifier> specifier = new (std::nothrow) NetSpecifier;
-    ASSERT_NE(specifier, nullptr);
-    std::string str = specifier->ToString("testTab");
-    NETMGR_LOG_D("netLinkInfo.ToString string is : [%{public}s]", str.c_str());
+HWTEST_F(NetSpecifierTest, ToStringTest, TestSize.Level1) {
+  sptr<NetSpecifier> specifier = new (std::nothrow) NetSpecifier;
+  ASSERT_NE(specifier, nullptr);
+  std::string str = specifier->ToString("testTab");
+  NETMGR_LOG_D("netLinkInfo.ToString string is : [%{public}s]", str.c_str());
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -22,28 +22,28 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderMarquee::Update(const RefPtr<Component>& component)
-{
-    RenderMarquee::Update(component);
-    if (auto rsNode = GetRSNode()) {
-        rsNode->SetClipToFrame(true);
-    }
+void RosenRenderMarquee::Update(const RefPtr<Component> &component) {
+  RenderMarquee::Update(component);
+  if (auto rsNode = GetRSNode()) {
+    rsNode->SetClipToFrame(true);
+  }
 }
 
-TextDirection RosenRenderMarquee::GetTextDirection(const std::string& text) const
-{
-    auto wstring = StringUtils::ToWstring(text);
-    // Find first strong direction char.
-    for (const auto& charInStr : wstring) {
-        auto direction = u_charDirection(charInStr);
-        if (direction == UCharDirection::U_LEFT_TO_RIGHT) {
-            return TextDirection::LTR;
-        }
-        if (direction == UCharDirection::U_RIGHT_TO_LEFT || direction == UCharDirection::U_RIGHT_TO_LEFT_ARABIC) {
-            return TextDirection::RTL;
-        }
+TextDirection
+RosenRenderMarquee::GetTextDirection(const std::string &text) const {
+  auto wstring = StringUtils::ToWstring(text);
+  // Find first strong direction char.
+  for (const auto &charInStr : wstring) {
+    auto direction = u_charDirection(charInStr);
+    if (direction == UCharDirection::U_LEFT_TO_RIGHT) {
+      return TextDirection::LTR;
     }
-    return TextDirection::INHERIT;
+    if (direction == UCharDirection::U_RIGHT_TO_LEFT ||
+        direction == UCharDirection::U_RIGHT_TO_LEFT_ARABIC) {
+      return TextDirection::RTL;
+    }
+  }
+  return TextDirection::INHERIT;
 }
 
 } // namespace OHOS::Ace

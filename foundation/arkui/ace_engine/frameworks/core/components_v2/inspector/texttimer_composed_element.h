@@ -24,28 +24,29 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT TextTimerComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(TextTimerComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(TextTimerComposedElement, InspectorComposedElement)
 
 public:
-    explicit TextTimerComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~TextTimerComposedElement() override = default;
+  explicit TextTimerComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~TextTimerComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-
-    std::string GetIsCountDown() const;
-    std::string GetCount() const;
-    std::string GetFormat() const;
-    std::string GetFontColor () const;
-    std::string GetFontSize () const;
-    std::string GetFontWeight() const;
-    std::string GetFontStyle() const;
-    std::string GetFontFamily() const;
+  std::string GetIsCountDown() const;
+  std::string GetCount() const;
+  std::string GetFormat() const;
+  std::string GetFontColor() const;
+  std::string GetFontSize() const;
+  std::string GetFontWeight() const;
+  std::string GetFontStyle() const;
+  std::string GetFontFamily() const;
 
 private:
-    RefPtr<RenderTextTimer> GetRenderTextTimer() const;
-    std::string ConvertFontFamily(const std::vector<std::string>& fontFamily) const;
+  RefPtr<RenderTextTimer> GetRenderTextTimer() const;
+  std::string
+  ConvertFontFamily(const std::vector<std::string> &fontFamily) const;
 };
 
 } // namespace OHOS::Ace::V2

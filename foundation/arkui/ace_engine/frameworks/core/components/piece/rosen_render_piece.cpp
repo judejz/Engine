@@ -27,104 +27,111 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderPiece::Paint(RenderContext& context, const Offset& offset)
-{
-    RenderNode::Paint(context, offset);
-    if (!pieceComponent_) {
-        LOGE("!pieceComponent_");
-        return;
+void RosenRenderPiece::Paint(RenderContext &context, const Offset &offset) {
+  RenderNode::Paint(context, offset);
+  if (!pieceComponent_) {
+    LOGE("!pieceComponent_");
+    return;
+  }
+  auto margin = pieceComponent_->GetMargin();
+  auto parent = GetParent().Upgrade();
+  Size pieceSize = GetLayoutSize();
+  Offset pieceOffset = GetPosition();
+  if (parent && AceType::DynamicCast<RenderBox>(parent)) {
+    pieceSize = parent->GetLayoutSize();
+    pieceOffset = Offset();
+    const auto &context = context_.Upgrade();
+    if (context) {
+      pieceSize -= margin.GetLayoutSizeInPx(context->GetDipScale());
+      pieceOffset += margin.GetOffsetInPx(context->GetDipScale());
     }
-    auto margin = pieceComponent_->GetMargin();
-    auto parent = GetParent().Upgrade();
-    Size pieceSize = GetLayoutSize();
-    Offset pieceOffset = GetPosition();
-    if (parent && AceType::DynamicCast<RenderBox>(parent)) {
-        pieceSize = parent->GetLayoutSize();
-        pieceOffset = Offset();
-        const auto& context = context_.Upgrade();
-        if (context) {
-            pieceSize -= margin.GetLayoutSizeInPx(context->GetDipScale());
-            pieceOffset += margin.GetOffsetInPx(context->GetDipScale());
-        }
-    }
-    auto canvas = static_cast<RosenRenderContext*>(&context)->GetCanvas();
-    auto rsNode = static_cast<RosenRenderContext*>(&context)->GetRSNode();
-    if (!canvas || !rsNode) {
-        LOGE("canvas fetch failed");
-        return;
-    }
-    rsNode->SetPaintOrder(true);
+  }
+  auto canvas = static_cast<RosenRenderContext *>(&context)->GetCanvas();
+  auto rsNode = static_cast<RosenRenderContext *>(&context)->GetRSNode();
+  if (!canvas || !rsNode) {
+    LOGE("canvas fetch failed");
+    return;
+  }
+  rsNode->SetPaintOrder(true);
 #ifndef USE_ROSEN_DRAWING
-    SkPaint paint;
-    canvas->save();
+  SkPaint paint;
+  canvas->save();
 
-    auto contextColor = context_.Upgrade();
-    if (contextColor->GetIsDeclarative()) {
-        paint.setColor(pieceComponent_->GetBackGroundColor().GetValue());
-    } else {
-        paint.setColor(pieceComponent_->GetHoverColor().GetValue());
-    }
-    Rect pieceRect(pieceOffset + offset - GetPosition(), pieceSize);
-    canvas->drawRRect(MakeRRect(pieceRect.GetOffset(), pieceRect.GetSize(), pieceComponent_->GetBorder()), paint);
-    canvas->restore();
+  auto contextColor = context_.Upgrade();
+  if (contextColor->GetIsDeclarative()) {
+    paint.setColor(pieceComponent_->GetBackGroundColor().GetValue());
+  } else {
+    paint.setColor(pieceComponent_->GetHoverColor().GetValue());
+  }
+  Rect pieceRect(pieceOffset + offset - GetPosition(), pieceSize);
+  canvas->drawRRect(MakeRRect(pieceRect.GetOffset(), pieceRect.GetSize(),
+                              pieceComponent_->GetBorder()),
+                    paint);
+  canvas->restore();
 #else
-    RSPen pen;
-    canvas->Save();
+  RSPen pen;
+  canvas->Save();
 
-    auto contextColor = context_.Upgrade();
-    if (contextColor->GetIsDeclarative()) {
-        pen.SetColor(pieceComponent_->GetBackGroundColor().GetValue());
-    } else {
-        pen.SetColor(pieceComponent_->GetHoverColor().GetValue());
-    }
-    Rect pieceRect(pieceOffset + offset - GetPosition(), pieceSize);
-    canvas->AttachPen(pen);
-    canvas->DrawRoundRect(MakeRRect(pieceRect.GetOffset(), pieceRect.GetSize(), pieceComponent_->GetBorder()));
-    canvas->DetachPen();
-    canvas->Restore();
+  auto contextColor = context_.Upgrade();
+  if (contextColor->GetIsDeclarative()) {
+    pen.SetColor(pieceComponent_->GetBackGroundColor().GetValue());
+  } else {
+    pen.SetColor(pieceComponent_->GetHoverColor().GetValue());
+  }
+  Rect pieceRect(pieceOffset + offset - GetPosition(), pieceSize);
+  canvas->AttachPen(pen);
+  canvas->DrawRoundRect(MakeRRect(pieceRect.GetOffset(), pieceRect.GetSize(),
+                                  pieceComponent_->GetBorder()));
+  canvas->DetachPen();
+  canvas->Restore();
 #endif
 }
 
 #ifndef USE_ROSEN_DRAWING
-SkRRect RosenRenderPiece::MakeRRect(const Offset& offset, const Size& size, const Border& border) const
-{
-    SkRect rect = SkRect::MakeXYWH(offset.GetX(), offset.GetY(), size.Width(), size.Height());
-    SkRRect rrect = SkRRect::MakeEmpty();
-    SkVector rectRadii[4] = { { 0.0, 0.0 }, { 0.0, 0.0 }, { 0.0, 0.0 }, { 0.0, 0.0 } };
-    rectRadii[SkRRect::kUpperLeft_Corner] =
-        SkPoint::Make(NormalizeToPx(border.TopLeftRadius().GetX()), NormalizeToPx(border.TopLeftRadius().GetY()));
-    rectRadii[SkRRect::kUpperRight_Corner] =
-        SkPoint::Make(NormalizeToPx(border.TopRightRadius().GetX()), NormalizeToPx(border.TopRightRadius().GetY()));
-    rectRadii[SkRRect::kLowerRight_Corner] = SkPoint::Make(
-        NormalizeToPx(border.BottomRightRadius().GetX()), NormalizeToPx(border.BottomRightRadius().GetY()));
-    rectRadii[SkRRect::kLowerLeft_Corner] =
-        SkPoint::Make(NormalizeToPx(border.BottomLeftRadius().GetX()), NormalizeToPx(border.BottomLeftRadius().GetY()));
-    rrect.setRectRadii(rect, rectRadii);
-    return rrect;
+SkRRect RosenRenderPiece::MakeRRect(const Offset &offset, const Size &size,
+                                    const Border &border) const {
+  SkRect rect = SkRect::MakeXYWH(offset.GetX(), offset.GetY(), size.Width(),
+                                 size.Height());
+  SkRRect rrect = SkRRect::MakeEmpty();
+  SkVector rectRadii[4] = {{0.0, 0.0}, {0.0, 0.0}, {0.0, 0.0}, {0.0, 0.0}};
+  rectRadii[SkRRect::kUpperLeft_Corner] =
+      SkPoint::Make(NormalizeToPx(border.TopLeftRadius().GetX()),
+                    NormalizeToPx(border.TopLeftRadius().GetY()));
+  rectRadii[SkRRect::kUpperRight_Corner] =
+      SkPoint::Make(NormalizeToPx(border.TopRightRadius().GetX()),
+                    NormalizeToPx(border.TopRightRadius().GetY()));
+  rectRadii[SkRRect::kLowerRight_Corner] =
+      SkPoint::Make(NormalizeToPx(border.BottomRightRadius().GetX()),
+                    NormalizeToPx(border.BottomRightRadius().GetY()));
+  rectRadii[SkRRect::kLowerLeft_Corner] =
+      SkPoint::Make(NormalizeToPx(border.BottomLeftRadius().GetX()),
+                    NormalizeToPx(border.BottomLeftRadius().GetY()));
+  rrect.setRectRadii(rect, rectRadii);
+  return rrect;
 }
 #else
-RSRoundRect RosenRenderPiece::MakeRRect(
-    const Offset& offset, const Size& size, const Border& border) const
-{
-    RSRect rect =
-        RSRect(offset.GetX(), offset.GetY(), size.Width() + offset.GetX(), size.Height() + offset.GetY());
+RSRoundRect RosenRenderPiece::MakeRRect(const Offset &offset, const Size &size,
+                                        const Border &border) const {
+  RSRect rect =
+      RSRect(offset.GetX(), offset.GetY(), size.Width() + offset.GetX(),
+             size.Height() + offset.GetY());
 
-    std::vector<RSPoint> rectRadii(4, RSPoint(0.0, 0.0));
-    // kUpperLeft_Corner
-    rectRadii.at(0) = RSPoint(
-        NormalizeToPx(border.TopLeftRadius().GetX()), NormalizeToPx(border.TopLeftRadius().GetY()));
-    // kUpperRight_Corner
-    rectRadii.at(1) = RSPoint(
-        NormalizeToPx(border.TopRightRadius().GetX()), NormalizeToPx(border.TopRightRadius().GetY()));
-    // kLowerRight_Corner
-    rectRadii.at(2) = RSPoint(
-        NormalizeToPx(border.BottomRightRadius().GetX()), NormalizeToPx(border.BottomRightRadius().GetY()));
-    // kLowerLeft_Corner
-    rectRadii.at(3) = RSPoint(
-        NormalizeToPx(border.BottomLeftRadius().GetX()), NormalizeToPx(border.BottomLeftRadius().GetY()));
+  std::vector<RSPoint> rectRadii(4, RSPoint(0.0, 0.0));
+  // kUpperLeft_Corner
+  rectRadii.at(0) = RSPoint(NormalizeToPx(border.TopLeftRadius().GetX()),
+                            NormalizeToPx(border.TopLeftRadius().GetY()));
+  // kUpperRight_Corner
+  rectRadii.at(1) = RSPoint(NormalizeToPx(border.TopRightRadius().GetX()),
+                            NormalizeToPx(border.TopRightRadius().GetY()));
+  // kLowerRight_Corner
+  rectRadii.at(2) = RSPoint(NormalizeToPx(border.BottomRightRadius().GetX()),
+                            NormalizeToPx(border.BottomRightRadius().GetY()));
+  // kLowerLeft_Corner
+  rectRadii.at(3) = RSPoint(NormalizeToPx(border.BottomLeftRadius().GetX()),
+                            NormalizeToPx(border.BottomLeftRadius().GetY()));
 
-    RSRoundRect rrect(rect, rectRadii);
-    return rrect;
+  RSRoundRect rrect(rect, rectRadii);
+  return rrect;
 }
 #endif
 

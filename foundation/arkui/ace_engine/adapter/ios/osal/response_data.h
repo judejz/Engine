@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_ADAPTER_IOS_OSAL_RESPONSEDATA_H
 #define FOUNDATION_ACE_ADAPTER_IOS_OSAL_RESPONSEDATA_H
 
-#include <unordered_map>
 #include <string>
+#include <unordered_map>
 
 #include "base/json/json_util.h"
 
@@ -33,39 +33,27 @@ constexpr int32_t HTTP_OK = 200;
 
 class ResponseData {
 public:
-    int32_t GetCode() const
-    {
-        return code_;
-    }
+  int32_t GetCode() const { return code_; }
 
-    void SetCode(const int32_t code)
-    {
-        code_ = code;
-    }
+  void SetCode(const int32_t code) { code_ = code; }
 
-    std::string GetData() const
-    {
-        return data_;
-    }
+  std::string GetData() const { return data_; }
 
-    void SetData(const std::string data)
-    {
-        data_ = data;
-    }
+  void SetData(const std::string data) { data_ = data; }
 
-    std::unordered_map<std::string, std::string> GetHeaders() const
-    {
-        return headers_;
-    }
+  std::unordered_map<std::string, std::string> GetHeaders() const {
+    return headers_;
+  }
 
-    void SetHeaders(std::string headersStr);
-    std::unique_ptr<JsonValue> GetResultString() const;
+  void SetHeaders(std::string headersStr);
+  std::unique_ptr<JsonValue> GetResultString() const;
+
 private:
-    int32_t code_ = COMMON_ERROR_CODE;
-    std::string data_;
-    std::unordered_map<std::string, std::string> headers_;
+  int32_t code_ = COMMON_ERROR_CODE;
+  std::string data_;
+  std::unordered_map<std::string, std::string> headers_;
 
-    std::unique_ptr<JsonValue> GetStringValue() const;
+  std::unique_ptr<JsonValue> GetStringValue() const;
 };
 } // namespace OHOS::Ace
 

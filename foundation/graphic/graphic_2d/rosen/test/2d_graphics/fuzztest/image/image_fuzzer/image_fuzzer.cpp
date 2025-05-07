@@ -30,31 +30,29 @@ constexpr size_t DATA_MIN_SIZE = 2;
 } // namespace
 
 namespace Drawing {
-bool BuildImageFuzzTest(const uint8_t* data, size_t size)
-{
-    if (data == nullptr || size < DATA_MIN_SIZE) {
-        return false;
-    }
-    Bitmap bitmap;
-    int width = static_cast<int>(data[0]);
-    int height = static_cast<int>(data[1]);
-    BitmapFormat bitmapFormat = { COLORTYPE_ARGB_4444, ALPHATYPE_OPAQUE };
-    bitmap.Build(width, height, bitmapFormat);
-    if (bitmap.GetWidth() != width || bitmap.GetHeight() != height) {
-        return false;
-    }
-    Image image;
-    image.BuildFromBitmap(bitmap);
-    return true;
+bool BuildImageFuzzTest(const uint8_t *data, size_t size) {
+  if (data == nullptr || size < DATA_MIN_SIZE) {
+    return false;
+  }
+  Bitmap bitmap;
+  int width = static_cast<int>(data[0]);
+  int height = static_cast<int>(data[1]);
+  BitmapFormat bitmapFormat = {COLORTYPE_ARGB_4444, ALPHATYPE_OPAQUE};
+  bitmap.Build(width, height, bitmapFormat);
+  if (bitmap.GetWidth() != width || bitmap.GetHeight() != height) {
+    return false;
+  }
+  Image image;
+  image.BuildFromBitmap(bitmap);
+  return true;
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::BuildImageFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::BuildImageFuzzTest(data, size);
+  return 0;
 }

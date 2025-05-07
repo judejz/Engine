@@ -21,74 +21,78 @@
 
 namespace OHOS::Ace::V2 {
 namespace {
-const std::unordered_map<std::string, std::function<std::string(const TextPickerComposedElement&)>> CREATE_JSON_MAP {
-    { "defaultPickerItemHeight", [](const TextPickerComposedElement& inspector)
-        { return inspector.GetDefaultPickerItemHeight(); } },
-    { "selected", [](const TextPickerComposedElement& inspector) { return inspector.GetSelected(); } },
-    { "range", [](const TextPickerComposedElement& inspector) { return inspector.GetRange(); } }
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const TextPickerComposedElement &)>>
+    CREATE_JSON_MAP{{"defaultPickerItemHeight",
+                     [](const TextPickerComposedElement &inspector) {
+                       return inspector.GetDefaultPickerItemHeight();
+                     }},
+                    {"selected",
+                     [](const TextPickerComposedElement &inspector) {
+                       return inspector.GetSelected();
+                     }},
+                    {"range", [](const TextPickerComposedElement &inspector) {
+                       return inspector.GetRange();
+                     }}};
 }
 
-void TextPickerComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(std::string("defaultPickerItemHeight: ").append(GetDefaultPickerItemHeight()));
-    DumpLog::GetInstance().AddDesc(std::string("selected: ").append(GetSelected()));
-    DumpLog::GetInstance().AddDesc(std::string("range: ").append(GetRange()));
+void TextPickerComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(std::string("defaultPickerItemHeight: ")
+                                     .append(GetDefaultPickerItemHeight()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("selected: ").append(GetSelected()));
+  DumpLog::GetInstance().AddDesc(std::string("range: ").append(GetRange()));
 }
 
-std::unique_ptr<JsonValue> TextPickerComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+std::unique_ptr<JsonValue> TextPickerComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
+}
+
+std::string TextPickerComposedElement::GetDefaultPickerItemHeight() const {
+  auto render = GetRenderPickerBase();
+  if (render) {
+    return render->GetColumnHeight().ToString();
+  }
+  return "";
+}
+
+std::string TextPickerComposedElement::GetSelected() const {
+  auto render = GetRenderPickerBase();
+  if (render) {
+    return std::to_string(render->GetSelected());
+  }
+  return "0";
+}
+
+std::string TextPickerComposedElement::GetRange() const {
+  auto render = GetRenderPickerBase();
+  if (render) {
+    auto range = render->GetRange();
+    std::string result = "[";
+    for (const auto &item : range) {
+      result += "\"";
+      result += item;
+      result += "\"";
+      result += ",";
     }
-    return resultJson;
+    result = result.substr(0, result.size() - 1);
+    result += "]";
+    return result;
+  }
+  return "";
 }
 
-std::string TextPickerComposedElement::GetDefaultPickerItemHeight() const
-{
-    auto render = GetRenderPickerBase();
-    if (render) {
-        return render->GetColumnHeight().ToString();
-    }
-    return "";
-}
-
-std::string TextPickerComposedElement::GetSelected() const
-{
-    auto render = GetRenderPickerBase();
-    if (render) {
-        return std::to_string(render->GetSelected());
-    }
-    return "0";
-}
-
-std::string TextPickerComposedElement::GetRange() const
-{
-    auto render = GetRenderPickerBase();
-    if (render) {
-        auto range = render->GetRange();
-        std::string result = "[";
-        for (const auto& item : range) {
-            result += "\"";
-            result += item;
-            result += "\"";
-            result += ",";
-        }
-        result = result.substr(0, result.size() - 1);
-        result += "]";
-        return result;
-    }
-    return "";
-}
-
-RefPtr<RenderPickerBase> TextPickerComposedElement::GetRenderPickerBase() const
-{
-    auto node = GetInspectorNode(PickerBaseElement::TypeId());
-    if (node) {
-        return AceType::DynamicCast<RenderPickerBase>(node);
-    }
-    return nullptr;
+RefPtr<RenderPickerBase>
+TextPickerComposedElement::GetRenderPickerBase() const {
+  auto node = GetInspectorNode(PickerBaseElement::TypeId());
+  if (node) {
+    return AceType::DynamicCast<RenderPickerBase>(node);
+  }
+  return nullptr;
 }
 } // namespace OHOS::Ace::V2

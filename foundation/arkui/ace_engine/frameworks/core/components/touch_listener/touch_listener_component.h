@@ -24,116 +24,93 @@
 
 namespace OHOS::Ace {
 
-using OnTouchEventCallback = std::function<void(const TouchEventInfo&)>;
+using OnTouchEventCallback = std::function<void(const TouchEventInfo &)>;
 
 class TouchListenerComponent final : public SoleChildComponent {
-    DECLARE_ACE_TYPE(TouchListenerComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(TouchListenerComponent, SoleChildComponent);
 
 public:
-    TouchListenerComponent() = default;
-    explicit TouchListenerComponent(const RefPtr<Component>& child) : SoleChildComponent(child) {}
-    ~TouchListenerComponent() override = default;
+  TouchListenerComponent() = default;
+  explicit TouchListenerComponent(const RefPtr<Component> &child)
+      : SoleChildComponent(child) {}
+  ~TouchListenerComponent() override = default;
 
-    RefPtr<Element> CreateElement() override
-    {
-        return MakeRefPtr<TouchListenerElement>();
-    }
+  RefPtr<Element> CreateElement() override {
+    return MakeRefPtr<TouchListenerElement>();
+  }
 
-    RefPtr<RenderNode> CreateRenderNode() override
-    {
-        return RenderTouchListener::Create();
-    }
+  RefPtr<RenderNode> CreateRenderNode() override {
+    return RenderTouchListener::Create();
+  }
 
-    void SetEvent(const EventMarker& eventMarker, uint32_t action, uint32_t stage,
-        uint32_t eventType)
-    {
-        eventIds_[action][stage][eventType] = eventMarker;
-    }
+  void SetEvent(const EventMarker &eventMarker, uint32_t action, uint32_t stage,
+                uint32_t eventType) {
+    eventIds_[action][stage][eventType] = eventMarker;
+  }
 
-    const EventMarker& GetEvent(
-        uint32_t action, uint32_t stage, uint32_t eventType) const
-    {
-        return eventIds_[action][stage][eventType];
-    }
+  const EventMarker &GetEvent(uint32_t action, uint32_t stage,
+                              uint32_t eventType) const {
+    return eventIds_[action][stage][eventType];
+  }
 
-    void SetSwipeEvent(const EventMarker& eventMarker, uint32_t action, uint32_t stage)
-    {
-        swipeIds_[action][stage] = eventMarker;
-    }
+  void SetSwipeEvent(const EventMarker &eventMarker, uint32_t action,
+                     uint32_t stage) {
+    swipeIds_[action][stage] = eventMarker;
+  }
 
-    const EventMarker& GetSwipeEvent(uint32_t action, uint32_t stage) const
-    {
-        return swipeIds_[action][stage];
-    }
+  const EventMarker &GetSwipeEvent(uint32_t action, uint32_t stage) const {
+    return swipeIds_[action][stage];
+  }
 
-    void SetOnTouchDownId(const EventMarker& onTouchDownId)
-    {
-        eventIds_[EventAction::ON][EventStage::BUBBLE][EventType::TOUCH_DOWN] = onTouchDownId;
-    }
-    void SetOnTouchMoveId(const EventMarker& onTouchMoveId)
-    {
-        eventIds_[EventAction::ON][EventStage::BUBBLE][EventType::TOUCH_MOVE] = onTouchMoveId;
-    }
-    void SetOnTouchUpId(const EventMarker& onTouchUpId)
-    {
-        eventIds_[EventAction::ON][EventStage::BUBBLE][EventType::TOUCH_UP] = onTouchUpId;
-    }
-    void SetOnTouchCancel(const EventMarker& onTouchCancel)
-    {
-        eventIds_[EventAction::ON][EventStage::BUBBLE][EventType::TOUCH_CANCEL] = onTouchCancel;
-    }
-    void SetOnSwipeId(const EventMarker& onSwipeId)
-    {
-        onSwipeId_ = onSwipeId;
-    }
+  void SetOnTouchDownId(const EventMarker &onTouchDownId) {
+    eventIds_[EventAction::ON][EventStage::BUBBLE][EventType::TOUCH_DOWN] =
+        onTouchDownId;
+  }
+  void SetOnTouchMoveId(const EventMarker &onTouchMoveId) {
+    eventIds_[EventAction::ON][EventStage::BUBBLE][EventType::TOUCH_MOVE] =
+        onTouchMoveId;
+  }
+  void SetOnTouchUpId(const EventMarker &onTouchUpId) {
+    eventIds_[EventAction::ON][EventStage::BUBBLE][EventType::TOUCH_UP] =
+        onTouchUpId;
+  }
+  void SetOnTouchCancel(const EventMarker &onTouchCancel) {
+    eventIds_[EventAction::ON][EventStage::BUBBLE][EventType::TOUCH_CANCEL] =
+        onTouchCancel;
+  }
+  void SetOnSwipeId(const EventMarker &onSwipeId) { onSwipeId_ = onSwipeId; }
 
-    void SetOnTouchId(const EventMarker& onTouchId)
-    {
-        onTouchId_ = onTouchId;
-    }
+  void SetOnTouchId(const EventMarker &onTouchId) { onTouchId_ = onTouchId; }
 
-    const EventMarker& GetOnTouchDownId() const
-    {
-        return eventIds_[EventAction::ON][EventStage::BUBBLE][EventType::TOUCH_DOWN];
-    }
-    const EventMarker& GetOnTouchMoveId() const
-    {
-        return eventIds_[EventAction::ON][EventStage::BUBBLE][EventType::TOUCH_MOVE];
-    }
-    const EventMarker& GetOnTouchUpId() const
-    {
-        return eventIds_[EventAction::ON][EventStage::BUBBLE][EventType::TOUCH_UP];
-    }
-    const EventMarker& GetOnTouchCancelId() const
-    {
-        return eventIds_[EventAction::ON][EventStage::BUBBLE][EventType::TOUCH_CANCEL];
-    }
-    const EventMarker& GetOnSwipeId() const
-    {
-        return onSwipeId_;
-    }
-    const EventMarker& GetOnTouchId() const
-    {
-        return onTouchId_;
-    }
+  const EventMarker &GetOnTouchDownId() const {
+    return eventIds_[EventAction::ON][EventStage::BUBBLE]
+                    [EventType::TOUCH_DOWN];
+  }
+  const EventMarker &GetOnTouchMoveId() const {
+    return eventIds_[EventAction::ON][EventStage::BUBBLE]
+                    [EventType::TOUCH_MOVE];
+  }
+  const EventMarker &GetOnTouchUpId() const {
+    return eventIds_[EventAction::ON][EventStage::BUBBLE][EventType::TOUCH_UP];
+  }
+  const EventMarker &GetOnTouchCancelId() const {
+    return eventIds_[EventAction::ON][EventStage::BUBBLE]
+                    [EventType::TOUCH_CANCEL];
+  }
+  const EventMarker &GetOnSwipeId() const { return onSwipeId_; }
+  const EventMarker &GetOnTouchId() const { return onTouchId_; }
 
-    bool IsVisible() const
-    {
-        return isVisible_;
-    }
+  bool IsVisible() const { return isVisible_; }
 
-    void SetIsVisible(bool isVisible)
-    {
-        isVisible_ = isVisible;
-    }
+  void SetIsVisible(bool isVisible) { isVisible_ = isVisible; }
 
 private:
-    EventMarker eventIds_[EventAction::SIZE][EventStage::SIZE][EventType::SIZE];
-    EventMarker swipeIds_[EventAction::SIZE][EventStage::SIZE];
-    EventMarker onSwipeId_;
-    EventMarker onTouchId_;
+  EventMarker eventIds_[EventAction::SIZE][EventStage::SIZE][EventType::SIZE];
+  EventMarker swipeIds_[EventAction::SIZE][EventStage::SIZE];
+  EventMarker onSwipeId_;
+  EventMarker onTouchId_;
 
-    bool isVisible_ = true;
+  bool isVisible_ = true;
 };
 
 } // namespace OHOS::Ace

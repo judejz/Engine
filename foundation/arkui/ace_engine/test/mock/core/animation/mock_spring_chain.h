@@ -20,41 +20,26 @@
 
 namespace OHOS::Ace {
 class SpringChainItem : public AceType {
-    DECLARE_ACE_TYPE(SpringChainItem, AceType);
+  DECLARE_ACE_TYPE(SpringChainItem, AceType);
 
 public:
-    explicit SpringChainItem(int32_t index) : index_(index) {}
-    ~SpringChainItem() override = default;
+  explicit SpringChainItem(int32_t index) : index_(index) {}
+  ~SpringChainItem() override = default;
 
-    int32_t GetIndex() const
-    {
-        return index_;
-    }
+  int32_t GetIndex() const { return index_; }
 
-    void SetValue(double value)
-    {
-        value_ = value;
-    }
+  void SetValue(double value) { value_ = value; }
 
-    double Value() const
-    {
-        return value_;
-    }
+  double Value() const { return value_; }
 
-    void SetVelocity(double velocity)
-    {
-        velocity_ = velocity;
-    }
+  void SetVelocity(double velocity) { velocity_ = velocity; }
 
-    double Velocity() const
-    {
-        return velocity_;
-    }
+  double Velocity() const { return velocity_; }
 
 private:
-    int32_t index_ = 0;
-    double value_ = 0.0;
-    double velocity_ = 0.0;
+  int32_t index_ = 0;
+  double value_ = 0.0;
+  double velocity_ = 0.0;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_TEST_MOCK_SPRING_CHAIN_H

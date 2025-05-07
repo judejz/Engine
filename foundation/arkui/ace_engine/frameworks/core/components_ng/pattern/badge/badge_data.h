@@ -26,21 +26,21 @@
 
 namespace OHOS::Ace {
 struct BadgeParameters {
-    std::optional<std::string> badgeValue;
-    std::optional<int> badgeCount;
-    std::optional<int> badgeMaxCount;
-    std::optional<int> badgePosition;
-    std::optional<bool> isPositionXy;
-    std::optional<Dimension> badgePositionX;
-    std::optional<Dimension> badgePositionY;
+  std::optional<std::string> badgeValue;
+  std::optional<int> badgeCount;
+  std::optional<int> badgeMaxCount;
+  std::optional<int> badgePosition;
+  std::optional<bool> isPositionXy;
+  std::optional<Dimension> badgePositionX;
+  std::optional<Dimension> badgePositionY;
 
-    std::optional<Color> badgeColor;
-    std::optional<Color> badgeTextColor;
-    std::optional<Color> badgeBorderColor;
-    std::optional<Dimension> badgeFontSize;
-    std::optional<Dimension> badgeCircleSize;
-    std::optional<Dimension> badgeBorderWidth;
-    std::optional<FontWeight> badgeFontWeight;
+  std::optional<Color> badgeColor;
+  std::optional<Color> badgeTextColor;
+  std::optional<Color> badgeBorderColor;
+  std::optional<Dimension> badgeFontSize;
+  std::optional<Dimension> badgeCircleSize;
+  std::optional<Dimension> badgeBorderWidth;
+  std::optional<FontWeight> badgeFontWeight;
 };
 } // namespace OHOS::Ace
 

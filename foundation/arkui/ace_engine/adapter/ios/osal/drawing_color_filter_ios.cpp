@@ -16,23 +16,20 @@
 #include "drawing_color_filter_ios.h"
 
 namespace OHOS::Ace {
-RefPtr<DrawingColorFilter> DrawingColorFilter::CreateDrawingColorFilter(void* sptrAddr)
-{
-    return nullptr;
+RefPtr<DrawingColorFilter>
+DrawingColorFilter::CreateDrawingColorFilter(void *sptrAddr) {
+  return nullptr;
 }
 
-RefPtr<DrawingColorFilter> DrawingColorFilter::CreateDrawingColorFilter(const std::vector<float>& matrix)
-{
-    return nullptr;
+RefPtr<DrawingColorFilter>
+DrawingColorFilter::CreateDrawingColorFilter(const std::vector<float> &matrix) {
+  return nullptr;
 }
 
-RefPtr<DrawingColorFilter> DrawingColorFilter::CreateDrawingColorFilterFromNative(void* sptrAddr)
-{
-    return nullptr;
+RefPtr<DrawingColorFilter>
+DrawingColorFilter::CreateDrawingColorFilterFromNative(void *sptrAddr) {
+  return nullptr;
 }
 
-void* DrawingColorFilterIos::GetDrawingColorFilterSptrAddr()
-{
-    return nullptr;
-}
+void *DrawingColorFilterIos::GetDrawingColorFilterSptrAddr() { return nullptr; }
 } // namespace OHOS::Ace

@@ -21,22 +21,22 @@
 
 namespace OHOS::Ace::NG {
 class GridItemAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(GridItemAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(GridItemAccessibilityProperty, AccessibilityProperty);
 
 public:
-    GridItemAccessibilityProperty() = default;
+  GridItemAccessibilityProperty() = default;
 
-    ~GridItemAccessibilityProperty() override = default;
+  ~GridItemAccessibilityProperty() override = default;
 
-    bool IsSelected() const override;
+  bool IsSelected() const override;
 
-    AceCollectionItemInfo GetCollectionItemInfo() const override;
+  AceCollectionItemInfo GetCollectionItemInfo() const override;
 
 protected:
-    void SetSpecificSupportAction() override;
+  void SetSpecificSupportAction() override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(GridItemAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(GridItemAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

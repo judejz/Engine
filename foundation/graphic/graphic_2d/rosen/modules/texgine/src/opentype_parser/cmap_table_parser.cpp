@@ -20,20 +20,19 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-const struct CmapTables* CmapTableParser::Parse(const char* data, int32_t size)
-{
-    return reinterpret_cast<const struct CmapTables*>(data);
+const struct CmapTables *CmapTableParser::Parse(const char *data,
+                                                int32_t size) {
+  return reinterpret_cast<const struct CmapTables *>(data);
 }
 
-void CmapTableParser::Dump() const
-{
-    auto cmapTable = reinterpret_cast<const struct CmapTables*>(data_);
-    LOGSO_FUNC_LINE(INFO) << "cmapTable size: " << size_;
-    for (auto i = 0; i < cmapTable->numTables.Get(); ++i) {
-        const auto& record = cmapTable->encodingRecords[i];
-        LOGSO_FUNC_LINE(INFO) << "platformID: " << record.platformID.Get()
-            << ", encodingID: " << record.encodingID.Get();
-    }
+void CmapTableParser::Dump() const {
+  auto cmapTable = reinterpret_cast<const struct CmapTables *>(data_);
+  LOGSO_FUNC_LINE(INFO) << "cmapTable size: " << size_;
+  for (auto i = 0; i < cmapTable->numTables.Get(); ++i) {
+    const auto &record = cmapTable->encodingRecords[i];
+    LOGSO_FUNC_LINE(INFO) << "platformID: " << record.platformID.Get()
+                          << ", encodingID: " << record.encodingID.Get();
+  }
 }
 } // namespace TextEngine
 } // namespace Rosen

@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_INTERFACE_INNERKITS_UI_EXTENSION_PROXY_H
 #define FOUNDATION_ACE_INTERFACE_INNERKITS_UI_EXTENSION_PROXY_H
 
-#include <cstdint>
 #include "macros.h"
+#include <cstdint>
 
 namespace OHOS::AAFwk {
 class WantParams;
@@ -26,15 +26,16 @@ class WantParams;
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT ModalUIExtensionProxy {
 public:
-    ModalUIExtensionProxy() = default;
-    virtual ~ModalUIExtensionProxy() = default;
+  ModalUIExtensionProxy() = default;
+  virtual ~ModalUIExtensionProxy() = default;
 
-    /**
-     * @description: Send real-time data to the UIExtensionAbility through this Proxy object.
-     * @param params Indicates the data to be sent in key-value (K-V) format.
-     * If creation is not successful, it returns 0 by default.
-     */
-    virtual void SendData(const AAFwk::WantParams& params) = 0;
+  /**
+   * @description: Send real-time data to the UIExtensionAbility through this
+   * Proxy object.
+   * @param params Indicates the data to be sent in key-value (K-V) format.
+   * If creation is not successful, it returns 0 by default.
+   */
+  virtual void SendData(const AAFwk::WantParams &params) = 0;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_UI_EXTENSION_PROXY_H

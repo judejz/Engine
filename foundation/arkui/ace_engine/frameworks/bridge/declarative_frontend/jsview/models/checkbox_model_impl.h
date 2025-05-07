@@ -21,16 +21,19 @@
 namespace OHOS::Ace::Framework {
 class ACE_EXPORT CheckBoxModelImpl : public OHOS::Ace::CheckBoxModel {
 public:
-    void Create(const std::optional<std::string>& name, const std::optional<std::string>& groupName,
-        const std::string& tagName) override;
-    void SetSelect(bool isSelected) override;
-    void SetSelectedColor(const Color& color) override;
-    void SetOnChange(NG::ChangeEvent&& onChange) override;
-    void SetWidth(const Dimension& width) override;
-    void SetHeight(const Dimension& height) override;
-    void SetPadding(const NG::PaddingPropertyF& args, const NG::PaddingProperty& newArgs, bool flag) override;
-    void SetChangeEvent(std::function<void(bool)>&& changeEvent) override {};
-    void SetResponseRegion(const std::vector<DimensionRect>& responseRegion) override {};
+  void Create(const std::optional<std::string> &name,
+              const std::optional<std::string> &groupName,
+              const std::string &tagName) override;
+  void SetSelect(bool isSelected) override;
+  void SetSelectedColor(const Color &color) override;
+  void SetOnChange(NG::ChangeEvent &&onChange) override;
+  void SetWidth(const Dimension &width) override;
+  void SetHeight(const Dimension &height) override;
+  void SetPadding(const NG::PaddingPropertyF &args,
+                  const NG::PaddingProperty &newArgs, bool flag) override;
+  void SetChangeEvent(std::function<void(bool)> &&changeEvent) override{};
+  void SetResponseRegion(
+      const std::vector<DimensionRect> &responseRegion) override{};
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_CHECKBOX_MODEL_IMPL_H

@@ -19,14 +19,10 @@
 
 namespace OHOS::Ace {
 
-void SplitContainerElement::Update()
-{
-    RenderElement::Update();
-}
+void SplitContainerElement::Update() { RenderElement::Update(); }
 
-void SplitContainerElement::PerformBuild()
-{
-    ComponentGroupElement::PerformBuild();
+void SplitContainerElement::PerformBuild() {
+  ComponentGroupElement::PerformBuild();
 }
 
 } // namespace OHOS::Ace

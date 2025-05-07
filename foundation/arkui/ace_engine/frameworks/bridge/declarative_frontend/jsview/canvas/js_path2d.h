@@ -24,16 +24,16 @@ namespace OHOS::Ace::Framework {
 
 class JSPath2D : public JSCanvasPath {
 public:
-    JSPath2D();
-    ~JSPath2D() override = default;
+  JSPath2D();
+  ~JSPath2D() override = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void Constructor(const JSCallbackInfo& args);
-    static void Destructor(JSPath2D* scroller);
+  static void JSBind(BindingTarget globalObj);
+  static void Constructor(const JSCallbackInfo &args);
+  static void Destructor(JSPath2D *scroller);
 
-    void JsPath2DAddPath(const JSCallbackInfo& args);
+  void JsPath2DAddPath(const JSCallbackInfo &args);
 
-    ACE_DISALLOW_COPY_AND_MOVE(JSPath2D);
+  ACE_DISALLOW_COPY_AND_MOVE(JSPath2D);
 };
 
 } // namespace OHOS::Ace::Framework

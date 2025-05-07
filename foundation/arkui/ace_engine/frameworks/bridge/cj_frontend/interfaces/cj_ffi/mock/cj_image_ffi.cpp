@@ -19,11 +19,11 @@ using namespace OHOS::Ace::Framework;
 using namespace OHOS::Ace;
 
 extern "C" {
-void FfiOHOSAceFrameworkImageCreateWithUrl(const char* url) {}
+void FfiOHOSAceFrameworkImageCreateWithUrl(const char *url) {}
 
 void FfiOHOSAceFrameworkImageCreateWithPixelMap(int64_t id) {}
 
-void FfiOHOSAceFrameworkImageSetAlt(const char* url) {}
+void FfiOHOSAceFrameworkImageSetAlt(const char *url) {}
 
 void FfiOHOSAceFrameworkImageSetObjectFit(int32_t objectFit) {}
 
@@ -33,7 +33,8 @@ void FfiOHOSAceFrameworkImageSetInterpolation(int32_t interpolation) {}
 
 void FfiOHOSAceFrameworkImageSetRenderMode(int32_t renderMode) {}
 
-void FfiOHOSAceFrameworkImageSetSourceSize(double width, int32_t widthUnit, double height, int32_t heightUnit) {}
+void FfiOHOSAceFrameworkImageSetSourceSize(double width, int32_t widthUnit,
+                                           double height, int32_t heightUnit) {}
 
 void FfiOHOSAceFrameworkImageSetSyncLoad(bool syncLoad) {}
 
@@ -45,9 +46,11 @@ void FfiOHOSAceFrameworkImageSetMatchTextDirection(bool isMatchTextDirection) {}
 
 void FfiOHOSAceFrameworkImageSetFitOriginalSize(bool isFitOriginalSize) {}
 
-void FfiOHOSAceFrameworkImageOnError(void (*callback)(CJImageError errorInfo)) {}
+void FfiOHOSAceFrameworkImageOnError(void (*callback)(CJImageError errorInfo)) {
+}
 
 void FfiOHOSAceFrameworkImageOnFinish(void (*callback)()) {}
 
-void FfiOHOSAceFrameworkImageOnComplete(void (*callback)(CJImageComplete completeInfo)) {}
+void FfiOHOSAceFrameworkImageOnComplete(
+    void (*callback)(CJImageComplete completeInfo)) {}
 }

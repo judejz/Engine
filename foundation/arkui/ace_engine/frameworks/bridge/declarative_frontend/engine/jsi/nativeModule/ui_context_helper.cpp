@@ -20,52 +20,51 @@
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
 
 namespace OHOS::Ace::NG {
-std::unordered_map<int32_t, panda::Global<panda::JSValueRef>> UIContextHelper::uiContextMap_;
+std::unordered_map<int32_t, panda::Global<panda::JSValueRef>>
+    UIContextHelper::uiContextMap_;
 std::shared_mutex UIContextHelper::uiContextMapMutex_;
 
-void UIContextHelper::AddUIContext(EcmaVM* vm, int32_t instanceId, panda::Local<panda::JSValueRef> uiContext)
-{
-    std::unique_lock<std::shared_mutex> lock(uiContextMapMutex_);
-    if (!uiContext->IsUndefined()) {
-        auto uiContextGlobal = panda::Global<panda::JSValueRef>(vm, uiContext);
-        uiContextMap_.emplace(instanceId, uiContextGlobal);
-    }
+void UIContextHelper::AddUIContext(EcmaVM *vm, int32_t instanceId,
+                                   panda::Local<panda::JSValueRef> uiContext) {
+  std::unique_lock<std::shared_mutex> lock(uiContextMapMutex_);
+  if (!uiContext->IsUndefined()) {
+    auto uiContextGlobal = panda::Global<panda::JSValueRef>(vm, uiContext);
+    uiContextMap_.emplace(instanceId, uiContextGlobal);
+  }
 }
 
-void UIContextHelper::RemoveUIContext(int32_t instanceId)
-{
-    std::unique_lock<std::shared_mutex> lock(uiContextMapMutex_);
-    uiContextMap_.erase(instanceId);
+void UIContextHelper::RemoveUIContext(int32_t instanceId) {
+  std::unique_lock<std::shared_mutex> lock(uiContextMapMutex_);
+  uiContextMap_.erase(instanceId);
 }
 
-panda::Local<panda::JSValueRef> UIContextHelper::GetUIContext(EcmaVM* vm, int32_t instanceId)
-{
-    std::shared_lock<std::shared_mutex> lock(uiContextMapMutex_);
-    auto iter = uiContextMap_.find(instanceId);
-    if (iter == uiContextMap_.end()) {
-        ContainerScope scope(instanceId);
-        lock.unlock();
-        auto uiContext = ArkTSUtils::GetContext(vm);
-        AddUIContext(vm, instanceId, uiContext);
-        return uiContext;
-    }
-    auto uiContext = iter->second;
-    return uiContext.ToLocal();
+panda::Local<panda::JSValueRef>
+UIContextHelper::GetUIContext(EcmaVM *vm, int32_t instanceId) {
+  std::shared_lock<std::shared_mutex> lock(uiContextMapMutex_);
+  auto iter = uiContextMap_.find(instanceId);
+  if (iter == uiContextMap_.end()) {
+    ContainerScope scope(instanceId);
+    lock.unlock();
+    auto uiContext = ArkTSUtils::GetContext(vm);
+    AddUIContext(vm, instanceId, uiContext);
+    return uiContext;
+  }
+  auto uiContext = iter->second;
+  return uiContext.ToLocal();
 }
 
-bool UIContextHelper::HasUIContext(int32_t instanceId)
-{
-    std::shared_lock<std::shared_mutex> lock(uiContextMapMutex_);
-    auto iter = uiContextMap_.find(instanceId);
-    return iter != uiContextMap_.end();
+bool UIContextHelper::HasUIContext(int32_t instanceId) {
+  std::shared_lock<std::shared_mutex> lock(uiContextMapMutex_);
+  auto iter = uiContextMap_.find(instanceId);
+  return iter != uiContextMap_.end();
 }
 
-void UIContextHelper::RegisterRemoveUIContextFunc()
-{
-    static std::once_flag onceFlag;
-    std::call_once(onceFlag, []() -> void {
-        std::function<void(int32_t)> removeUIContextFunc = UIContextHelper::RemoveUIContext;
-        EngineHelper::RegisterRemoveUIContextFunc(removeUIContextFunc);
-    });
+void UIContextHelper::RegisterRemoveUIContextFunc() {
+  static std::once_flag onceFlag;
+  std::call_once(onceFlag, []() -> void {
+    std::function<void(int32_t)> removeUIContextFunc =
+        UIContextHelper::RemoveUIContext;
+    EngineHelper::RegisterRemoveUIContextFunc(removeUIContextFunc);
+  });
 }
 } // namespace OHOS::Ace::NG

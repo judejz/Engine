@@ -22,18 +22,22 @@
 
 extern "C" {
 struct CJFlexParams {
-    int32_t direction;
-    int32_t wrap;
-    int32_t justifyContent;
-    int32_t alignItems;
-    int32_t alignContent;
+  int32_t direction;
+  int32_t wrap;
+  int32_t justifyContent;
+  int32_t alignItems;
+  int32_t alignContent;
 };
 
 CJ_EXPORT void FfiOHOSAceFrameworkFlexCreate();
 CJ_EXPORT void FfiOHOSAceFrameworkFlexCreateWithParams(CJFlexParams params);
 CJ_EXPORT void FfiOHOSAceFrameworkFlexSetFlexWidth(double width, int32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkFlexSetFlexHeight(double height, int32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkFlexSetFlexSize(double width, int32_t widthUnit, double height, int32_t heightUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkFlexSetFlexHeight(double height,
+                                                    int32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkFlexSetFlexSize(double width,
+                                                  int32_t widthUnit,
+                                                  double height,
+                                                  int32_t heightUnit);
 }
 
 namespace OHOS::Ace {

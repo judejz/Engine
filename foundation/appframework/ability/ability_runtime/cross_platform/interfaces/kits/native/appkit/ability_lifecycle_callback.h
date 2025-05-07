@@ -20,107 +20,125 @@
 #include <memory>
 
 class NativeReference;
-typedef struct napi_env__* napi_env;
-typedef struct napi_value__* napi_value;
+typedef struct napi_env__ *napi_env;
+typedef struct napi_value__ *napi_value;
 
 namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {
 class AbilityLifecycleCallback {
 public:
-    virtual ~AbilityLifecycleCallback() {}
-    /**
-     * Called back when the ability is started for initialization.
-     *
-     * @since 9
-     * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
-     * @param ability: Indicates the ability to register for listening.
-     * @StageModelOnly
-     */
-    virtual void OnAbilityCreate(const std::shared_ptr<NativeReference>& ability) = 0;
+  virtual ~AbilityLifecycleCallback() {}
+  /**
+   * Called back when the ability is started for initialization.
+   *
+   * @since 9
+   * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
+   * @param ability: Indicates the ability to register for listening.
+   * @StageModelOnly
+   */
+  virtual void
+  OnAbilityCreate(const std::shared_ptr<NativeReference> &ability) = 0;
 
-    /**
-     * Called back when the window stage is created.
-     *
-     * @since 9
-     * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
-     * @param ability: Indicates the ability to register for listening.
-     * @param windowStage: Indicates the window stage to create.
-     * @StageModelOnly
-     */
-    virtual void OnWindowStageCreate(
-        const std::shared_ptr<NativeReference>& ability, const std::shared_ptr<NativeReference>& windowStage) = 0;
+  /**
+   * Called back when the window stage is created.
+   *
+   * @since 9
+   * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
+   * @param ability: Indicates the ability to register for listening.
+   * @param windowStage: Indicates the window stage to create.
+   * @StageModelOnly
+   */
+  virtual void
+  OnWindowStageCreate(const std::shared_ptr<NativeReference> &ability,
+                      const std::shared_ptr<NativeReference> &windowStage) = 0;
 
-    /**
-     * Called back when the window stage is destroy.
-     *
-     * @since 9
-     * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
-     * @param ability: Indicates the ability to register for listening.
-     * @param windowStage: Indicates the window stage to destroy.
-     * @StageModelOnly
-     */
-    virtual void OnWindowStageDestroy(
-        const std::shared_ptr<NativeReference>& ability, const std::shared_ptr<NativeReference>& windowStage) = 0;
+  /**
+   * Called back when the window stage is destroy.
+   *
+   * @since 9
+   * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
+   * @param ability: Indicates the ability to register for listening.
+   * @param windowStage: Indicates the window stage to destroy.
+   * @StageModelOnly
+   */
+  virtual void
+  OnWindowStageDestroy(const std::shared_ptr<NativeReference> &ability,
+                       const std::shared_ptr<NativeReference> &windowStage) = 0;
 
-    /**
-     * Called back when the ability is destroy.
-     *
-     * @since 9
-     * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
-     * @param ability: Indicates the ability to register for listening.
-     * @StageModelOnly
-     */
-    virtual void OnAbilityDestroy(const std::shared_ptr<NativeReference>& ability) = 0;
+  /**
+   * Called back when the ability is destroy.
+   *
+   * @since 9
+   * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
+   * @param ability: Indicates the ability to register for listening.
+   * @StageModelOnly
+   */
+  virtual void
+  OnAbilityDestroy(const std::shared_ptr<NativeReference> &ability) = 0;
 
-    /**
-     * Called back when the ability is foreground.
-     *
-     * @since 9
-     * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
-     * @param ability: Indicates the ability to register for listening.
-     * @StageModelOnly
-     */
-    virtual void OnAbilityForeground(const std::shared_ptr<NativeReference>& ability) = 0;
+  /**
+   * Called back when the ability is foreground.
+   *
+   * @since 9
+   * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
+   * @param ability: Indicates the ability to register for listening.
+   * @StageModelOnly
+   */
+  virtual void
+  OnAbilityForeground(const std::shared_ptr<NativeReference> &ability) = 0;
 
-    /**
-     * Called back when the ability is background.
-     *
-     * @since 9
-     * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
-     * @param ability: Indicates the ability to register for listening.
-     * @StageModelOnly
-     */
-    virtual void OnAbilityBackground(const std::shared_ptr<NativeReference>& ability) = 0;
+  /**
+   * Called back when the ability is background.
+   *
+   * @since 9
+   * @syscap SystemCapability.Ability.AbilityRuntime.AbilityCore
+   * @param ability: Indicates the ability to register for listening.
+   * @StageModelOnly
+   */
+  virtual void
+  OnAbilityBackground(const std::shared_ptr<NativeReference> &ability) = 0;
 };
 
-class JsAbilityLifecycleCallback : public AbilityLifecycleCallback,
-                                   public std::enable_shared_from_this<JsAbilityLifecycleCallback> {
+class JsAbilityLifecycleCallback
+    : public AbilityLifecycleCallback,
+      public std::enable_shared_from_this<JsAbilityLifecycleCallback> {
 public:
-    explicit JsAbilityLifecycleCallback(napi_env env);
-    void OnAbilityCreate(const std::shared_ptr<NativeReference>& ability) override;
-    void OnWindowStageCreate(
-        const std::shared_ptr<NativeReference>& ability, const std::shared_ptr<NativeReference>& windowStage) override;
-    void OnWindowStageDestroy(
-        const std::shared_ptr<NativeReference>& ability, const std::shared_ptr<NativeReference>& windowStage) override;
-    void OnAbilityDestroy(const std::shared_ptr<NativeReference>& ability) override;
-    void OnAbilityForeground(const std::shared_ptr<NativeReference>& ability) override;
-    void OnAbilityBackground(const std::shared_ptr<NativeReference>& ability) override;
-    int32_t Register(napi_value jsCallback);
-    bool UnRegister(int32_t callbackId);
-    bool IsEmpty() const;
-    static int32_t serialNumber_;
+  explicit JsAbilityLifecycleCallback(napi_env env);
+  void
+  OnAbilityCreate(const std::shared_ptr<NativeReference> &ability) override;
+  void OnWindowStageCreate(
+      const std::shared_ptr<NativeReference> &ability,
+      const std::shared_ptr<NativeReference> &windowStage) override;
+  void OnWindowStageDestroy(
+      const std::shared_ptr<NativeReference> &ability,
+      const std::shared_ptr<NativeReference> &windowStage) override;
+  void
+  OnAbilityDestroy(const std::shared_ptr<NativeReference> &ability) override;
+  void
+  OnAbilityForeground(const std::shared_ptr<NativeReference> &ability) override;
+  void
+  OnAbilityBackground(const std::shared_ptr<NativeReference> &ability) override;
+  int32_t Register(napi_value jsCallback);
+  bool UnRegister(int32_t callbackId);
+  bool IsEmpty() const;
+  static int32_t serialNumber_;
 
 private:
-    napi_env env_ = nullptr;
-    std::shared_ptr<NativeReference> jsCallback_;
-    std::map<int32_t, std::shared_ptr<NativeReference>> callbacks_;
-    void CallJsMethod(const std::string& methodName, const std::shared_ptr<NativeReference>& ability);
-    void CallWindowStageJsMethod(const std::string& methodName, const std::shared_ptr<NativeReference>& ability,
-        const std::shared_ptr<NativeReference>& windowStage);
-    void CallJsMethodInnerCommon(const std::string& methodName, const std::shared_ptr<NativeReference>& ability,
-        const std::shared_ptr<NativeReference>& windowStage,
-        const std::map<int32_t, std::shared_ptr<NativeReference>> callbacks);
+  napi_env env_ = nullptr;
+  std::shared_ptr<NativeReference> jsCallback_;
+  std::map<int32_t, std::shared_ptr<NativeReference>> callbacks_;
+  void CallJsMethod(const std::string &methodName,
+                    const std::shared_ptr<NativeReference> &ability);
+  void
+  CallWindowStageJsMethod(const std::string &methodName,
+                          const std::shared_ptr<NativeReference> &ability,
+                          const std::shared_ptr<NativeReference> &windowStage);
+  void CallJsMethodInnerCommon(
+      const std::string &methodName,
+      const std::shared_ptr<NativeReference> &ability,
+      const std::shared_ptr<NativeReference> &windowStage,
+      const std::map<int32_t, std::shared_ptr<NativeReference>> callbacks);
 };
 } // namespace Platform
 } // namespace AbilityRuntime

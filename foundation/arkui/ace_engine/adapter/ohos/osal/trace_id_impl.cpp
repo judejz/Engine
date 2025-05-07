@@ -21,29 +21,24 @@ namespace OHOS::Ace {
 
 class TraceIdImpl : public TraceId {
 public:
-    TraceIdImpl() : traceId_(std::make_unique<OHOS::HiviewDFX::HiTraceId>(OHOS::HiviewDFX::HiTraceChain::GetId())) {}
+  TraceIdImpl()
+      : traceId_(std::make_unique<OHOS::HiviewDFX::HiTraceId>(
+            OHOS::HiviewDFX::HiTraceChain::GetId())) {}
 
-    ~TraceIdImpl() = default;
+  ~TraceIdImpl() = default;
 
-    void SetTraceId() override
-    {
-        if (traceId_ && traceId_->IsValid()) {
-            OHOS::HiviewDFX::HiTraceChain::SetId(*(traceId_.get()));
-        }
+  void SetTraceId() override {
+    if (traceId_ && traceId_->IsValid()) {
+      OHOS::HiviewDFX::HiTraceChain::SetId(*(traceId_.get()));
     }
+  }
 
-    void ClearTraceId() override
-    {
-        OHOS::HiviewDFX::HiTraceChain::ClearId();
-    }
+  void ClearTraceId() override { OHOS::HiviewDFX::HiTraceChain::ClearId(); }
 
 private:
-    std::unique_ptr<OHOS::HiviewDFX::HiTraceId> traceId_;
+  std::unique_ptr<OHOS::HiviewDFX::HiTraceId> traceId_;
 };
 
-TraceId* TraceId::CreateTraceId()
-{
-    return new TraceIdImpl();
-}
+TraceId *TraceId::CreateTraceId() { return new TraceIdImpl(); }
 
 } // namespace OHOS::Ace

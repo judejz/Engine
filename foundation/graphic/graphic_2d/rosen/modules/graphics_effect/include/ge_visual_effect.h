@@ -33,36 +33,36 @@ class GEVisualEffectImpl;
 
 class GEVisualEffect {
 public:
-    GEVisualEffect(const std::string& name, DrawingPaintType type = DrawingPaintType::BRUSH);
-    ~GEVisualEffect();
+  GEVisualEffect(const std::string &name,
+                 DrawingPaintType type = DrawingPaintType::BRUSH);
+  ~GEVisualEffect();
 
-    void SetParam(const std::string& tag, int32_t param);
-    void SetParam(const std::string& tag, int64_t param);
-    void SetParam(const std::string& tag, float param);
-    void SetParam(const std::string& tag, double param);
-    void SetParam(const std::string& tag, const char* const param);
+  void SetParam(const std::string &tag, int32_t param);
+  void SetParam(const std::string &tag, int64_t param);
+  void SetParam(const std::string &tag, float param);
+  void SetParam(const std::string &tag, double param);
+  void SetParam(const std::string &tag, const char *const param);
 
-    void SetParam(const std::string& tag, const std::shared_ptr<Drawing::Image> param) {}
-    void SetParam(const std::string& tag, const std::shared_ptr<Drawing::ColorFilter> param) {}
-    void SetParam(const std::string& tag, const Drawing::Matrix param);
-    void SetParam(const std::string& tag, const std::vector<std::pair<float, float>>);
-    void SetParam(const std::string& tag, bool param);
-    void SetParam(const std::string& tag, uint32_t param);
+  void SetParam(const std::string &tag,
+                const std::shared_ptr<Drawing::Image> param) {}
+  void SetParam(const std::string &tag,
+                const std::shared_ptr<Drawing::ColorFilter> param) {}
+  void SetParam(const std::string &tag, const Drawing::Matrix param);
+  void SetParam(const std::string &tag,
+                const std::vector<std::pair<float, float>>);
+  void SetParam(const std::string &tag, bool param);
+  void SetParam(const std::string &tag, uint32_t param);
 
-    const std::string& GetName() const
-    {
-        return visualEffectName_;
-    }
+  const std::string &GetName() const { return visualEffectName_; }
 
-    const std::shared_ptr<GEVisualEffectImpl> GetImpl() const
-    {
-        return visualEffectImpl_;
-    }
+  const std::shared_ptr<GEVisualEffectImpl> GetImpl() const {
+    return visualEffectImpl_;
+  }
 
 private:
-    std::string visualEffectName_;
-    DrawingPaintType type_;
-    std::shared_ptr<GEVisualEffectImpl> visualEffectImpl_;
+  std::string visualEffectName_;
+  DrawingPaintType type_;
+  std::shared_ptr<GEVisualEffectImpl> visualEffectImpl_;
 };
 
 } // namespace Drawing

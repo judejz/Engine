@@ -21,32 +21,34 @@
 namespace OHOS::Ace::Framework {
 
 class DOMProxy : public DOMNode {
-    DECLARE_ACE_TYPE(DOMProxy, DOMNode);
+  DECLARE_ACE_TYPE(DOMProxy, DOMNode);
 
 public:
-    DOMProxy(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName) {}
-    ~DOMProxy() override = default;
+  DOMProxy(NodeId nodeId, const std::string &nodeName)
+      : DOMNode(nodeId, nodeName) {}
+  ~DOMProxy() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return nullptr;
-    }
+  RefPtr<Component> GetSpecializedComponent() override { return nullptr; }
 
-    void CompositeComponents() override {}
+  void CompositeComponents() override {}
 
-    void Mount(int32_t slot) override;
-    void SetShowAttr(const std::string& showValue) override;
-    void ConnectWith(const WeakPtr<DOMNode>& target);
+  void Mount(int32_t slot) override;
+  void SetShowAttr(const std::string &showValue) override;
+  void ConnectWith(const WeakPtr<DOMNode> &target);
 
-    // proxy node does not need the following actions
-    void SetAttr(const std::vector<std::pair<std::string, std::string>>& attrs) override {}
-    void SetStyle(const std::vector<std::pair<std::string, std::string>>& styles) override {}
-    void AddEvent(int32_t pageId, const std::vector<std::string>& events) override {}
-    void UpdateStyleWithChildren() override;
-    void SetIsIgnored(bool ignore);
+  // proxy node does not need the following actions
+  void SetAttr(
+      const std::vector<std::pair<std::string, std::string>> &attrs) override {}
+  void SetStyle(
+      const std::vector<std::pair<std::string, std::string>> &styles) override {
+  }
+  void AddEvent(int32_t pageId,
+                const std::vector<std::string> &events) override {}
+  void UpdateStyleWithChildren() override;
+  void SetIsIgnored(bool ignore);
 
 private:
-    WeakPtr<DOMNode> targetNode_;
+  WeakPtr<DOMNode> targetNode_;
 };
 
 } // namespace OHOS::Ace::Framework

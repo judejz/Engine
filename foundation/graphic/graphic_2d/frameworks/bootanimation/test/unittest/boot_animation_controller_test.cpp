@@ -23,10 +23,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class BootAnimationControllerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void BootAnimationControllerTest::SetUpTestCase() {}
@@ -39,11 +39,11 @@ void BootAnimationControllerTest::TearDown() {}
  * @tc.desc: Verify the CreateDefaultBootConfig
  * @tc.type:FUNC
  */
-HWTEST_F(BootAnimationControllerTest, BootAnimationControllerTest_001, TestSize.Level1)
-{
-    BootAnimationController controller;
-    controller.CreateDefaultBootConfig();
-    EXPECT_EQ(1, controller.animationConfigs_.size());
+HWTEST_F(BootAnimationControllerTest, BootAnimationControllerTest_001,
+         TestSize.Level1) {
+  BootAnimationController controller;
+  controller.CreateDefaultBootConfig();
+  EXPECT_EQ(1, controller.animationConfigs_.size());
 }
 
 /**
@@ -51,12 +51,12 @@ HWTEST_F(BootAnimationControllerTest, BootAnimationControllerTest_001, TestSize.
  * @tc.desc: Verify the GetBootType
  * @tc.type:FUNC
  */
-HWTEST_F(BootAnimationControllerTest, BootAnimationControllerTest_002, TestSize.Level1)
-{
-    BootAnimationController controller;
-    controller.isCompatible_ = true;
-    BootStrategyType type = controller.GetBootType();
-    EXPECT_EQ(type, BootStrategyType::COMPATIBLE);
+HWTEST_F(BootAnimationControllerTest, BootAnimationControllerTest_002,
+         TestSize.Level1) {
+  BootAnimationController controller;
+  controller.isCompatible_ = true;
+  BootStrategyType type = controller.GetBootType();
+  EXPECT_EQ(type, BootStrategyType::COMPATIBLE);
 }
 
 /**
@@ -64,12 +64,12 @@ HWTEST_F(BootAnimationControllerTest, BootAnimationControllerTest_002, TestSize.
  * @tc.desc: Verify the GetBootType
  * @tc.type:FUNC
  */
-HWTEST_F(BootAnimationControllerTest, BootAnimationControllerTest_003, TestSize.Level1)
-{
-    BootAnimationController controller;
-    controller.isMultiDisplay_ = true;
-    BootStrategyType type = controller.GetBootType();
-    EXPECT_EQ(type, BootStrategyType::INDEPENDENT);
+HWTEST_F(BootAnimationControllerTest, BootAnimationControllerTest_003,
+         TestSize.Level1) {
+  BootAnimationController controller;
+  controller.isMultiDisplay_ = true;
+  BootStrategyType type = controller.GetBootType();
+  EXPECT_EQ(type, BootStrategyType::INDEPENDENT);
 }
 
 /**
@@ -77,13 +77,13 @@ HWTEST_F(BootAnimationControllerTest, BootAnimationControllerTest_003, TestSize.
  * @tc.desc: Verify the GetBootType
  * @tc.type:FUNC
  */
-HWTEST_F(BootAnimationControllerTest, BootAnimationControllerTest_004, TestSize.Level1)
-{
-    BootAnimationController controller;
-    BootAnimationConfig config;
-    controller.animationConfigs_.emplace_back(config);
-    BootStrategyType type = controller.GetBootType();
-    EXPECT_EQ(type, BootStrategyType::INDEPENDENT);
+HWTEST_F(BootAnimationControllerTest, BootAnimationControllerTest_004,
+         TestSize.Level1) {
+  BootAnimationController controller;
+  BootAnimationConfig config;
+  controller.animationConfigs_.emplace_back(config);
+  BootStrategyType type = controller.GetBootType();
+  EXPECT_EQ(type, BootStrategyType::INDEPENDENT);
 }
 
 /**
@@ -91,14 +91,14 @@ HWTEST_F(BootAnimationControllerTest, BootAnimationControllerTest_004, TestSize.
  * @tc.desc: Verify the GetBootType
  * @tc.type:FUNC
  */
-HWTEST_F(BootAnimationControllerTest, BootAnimationControllerTest_005, TestSize.Level1)
-{
-    BootAnimationController controller;
-    BootAnimationConfig first_config;
-    controller.animationConfigs_.emplace_back(first_config);
-    BootAnimationConfig second_config;
-    controller.animationConfigs_.emplace_back(second_config);
-    BootStrategyType type = controller.GetBootType();
-    EXPECT_EQ(type, BootStrategyType::ASSOCIATIVE);
+HWTEST_F(BootAnimationControllerTest, BootAnimationControllerTest_005,
+         TestSize.Level1) {
+  BootAnimationController controller;
+  BootAnimationConfig first_config;
+  controller.animationConfigs_.emplace_back(first_config);
+  BootAnimationConfig second_config;
+  controller.animationConfigs_.emplace_back(second_config);
+  BootStrategyType type = controller.GetBootType();
+  EXPECT_EQ(type, BootStrategyType::ASSOCIATIVE);
 }
-}
+} // namespace OHOS::Rosen

@@ -24,35 +24,23 @@ namespace OHOS::Ace::Framework {
 
 class JSRenderingContextSettings : public Referenced {
 public:
-    JSRenderingContextSettings();
-    ~JSRenderingContextSettings() override = default;
+  JSRenderingContextSettings();
+  ~JSRenderingContextSettings() override = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void Constructor(const JSCallbackInfo& args);
-    static void Destructor(JSRenderingContextSettings* scroller);
+  static void JSBind(BindingTarget globalObj);
+  static void Constructor(const JSCallbackInfo &args);
+  static void Destructor(JSRenderingContextSettings *scroller);
 
-    bool GetAlpha()
-    {
-        return alpha_;
-    }
-    bool GetAntialias()
-    {
-        return antialias_;
-    }
-    void SetAlpha(bool alpha)
-    {
-        alpha_ = alpha;
-    }
-    void SetAntialias(bool anti)
-    {
-        antialias_ = anti;
-    }
+  bool GetAlpha() { return alpha_; }
+  bool GetAntialias() { return antialias_; }
+  void SetAlpha(bool alpha) { alpha_ = alpha; }
+  void SetAntialias(bool anti) { antialias_ = anti; }
 
-    ACE_DISALLOW_COPY_AND_MOVE(JSRenderingContextSettings);
+  ACE_DISALLOW_COPY_AND_MOVE(JSRenderingContextSettings);
 
 private:
-    bool alpha_ = false;
-    bool antialias_ = false;
+  bool alpha_ = false;
+  bool antialias_ = false;
 };
 
 } // namespace OHOS::Ace::Framework

@@ -20,15 +20,14 @@
 #include "core/components_ng/pattern/text_field/text_field_pattern.h"
 namespace OHOS::Ace::NG {
 class TextAreaPattern : public TextFieldPattern {
-    DECLARE_ACE_TYPE(TextAreaPattern, TextFieldPattern);
+  DECLARE_ACE_TYPE(TextAreaPattern, TextFieldPattern);
 
 public:
-    TextAreaPattern();
-    ~TextAreaPattern() override;
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<TextAreaLayoutAlgorithm>();
-    }
+  TextAreaPattern();
+  ~TextAreaPattern() override;
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<TextAreaLayoutAlgorithm>();
+  }
 };
 } // namespace OHOS::Ace::NG
 

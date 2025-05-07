@@ -23,30 +23,32 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT FlexComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(FlexComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(FlexComposedElement, InspectorComposedElement)
 
 public:
-    explicit FlexComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~FlexComposedElement() override = default;
+  explicit FlexComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~FlexComposedElement() override = default;
 
-    void Dump() override;
+  void Dump() override;
 
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::unique_ptr<JsonValue> GetConstructor() const;
-    std::string GetFlexDirection() const;
-    std::string GetWrap() const;
-    std::string GetJustifyContent() const;
-    std::string GetAlignItems() const;
-    std::string GetAlignContent() const;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::unique_ptr<JsonValue> GetConstructor() const;
+  std::string GetFlexDirection() const;
+  std::string GetWrap() const;
+  std::string GetJustifyContent() const;
+  std::string GetAlignItems() const;
+  std::string GetAlignContent() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return FlexElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return FlexElement::TypeId();
+  }
 
-    void AddChildWithSlot(int32_t slot, const RefPtr<Component>& newComponent) override;
-    void UpdateChildWithSlot(int32_t slot, const RefPtr<Component>& newComponent) override;
-    void DeleteChildWithSlot(int32_t slot) override;
+  void AddChildWithSlot(int32_t slot,
+                        const RefPtr<Component> &newComponent) override;
+  void UpdateChildWithSlot(int32_t slot,
+                           const RefPtr<Component> &newComponent) override;
+  void DeleteChildWithSlot(int32_t slot) override;
 };
 
 } // namespace OHOS::Ace::V2

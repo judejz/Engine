@@ -19,19 +19,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> IfElseComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<IfElseElement>(GetId());
+RefPtr<Element> IfElseComponent::CreateElement() {
+  return AceType::MakeRefPtr<IfElseElement>(GetId());
 }
 
-int32_t IfElseComponent::GetBranchId()
-{
-    return branchId_;
-}
+int32_t IfElseComponent::GetBranchId() { return branchId_; }
 
-void IfElseComponent::SetBranchId(int32_t branchId)
-{
-    branchId_ = branchId;
-}
+void IfElseComponent::SetBranchId(int32_t branchId) { branchId_ = branchId; }
 
 } // namespace OHOS::Ace

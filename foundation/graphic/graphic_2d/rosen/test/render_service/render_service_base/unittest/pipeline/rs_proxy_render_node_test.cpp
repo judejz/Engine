@@ -26,10 +26,10 @@ namespace OHOS {
 namespace Rosen {
 class RSProxyRenderNodeTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSProxyRenderNodeTest::SetUpTestCase() {}
@@ -43,25 +43,25 @@ void RSProxyRenderNodeTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require: issueI9H4AD
  */
-HWTEST_F(RSProxyRenderNodeTest, LifeCycel001, TestSize.Level1)
-{
-    NodeId id = 10;
-    NodeId targetId = 11;
-    RSSurfaceRenderNodeConfig config;
-    auto target = std::make_shared<RSSurfaceRenderNode>(config);
-    auto node = std::make_shared<RSProxyRenderNode>(id, target, targetId);
-    std::shared_ptr<RSNodeVisitor> visitor = std::make_shared<RSRenderThreadVisitor>();
-    node->Prepare(visitor);
-    node->Process(visitor);
-    auto matrix = Drawing::Matrix();
-    auto clipRegion = Drawing::Rect();
-    node->SetContextMatrix(matrix);
-    node->SetContextClipRegion(clipRegion);
-    node->ResetContextVariableCache();
-    node->SetContextMatrix(matrix);
-    node->SetContextAlpha(0.0f);
-    clipRegion = Drawing::Rect(0.f, 0.f, 10.f, 10.f);
-    node->SetContextClipRegion(clipRegion);
+HWTEST_F(RSProxyRenderNodeTest, LifeCycel001, TestSize.Level1) {
+  NodeId id = 10;
+  NodeId targetId = 11;
+  RSSurfaceRenderNodeConfig config;
+  auto target = std::make_shared<RSSurfaceRenderNode>(config);
+  auto node = std::make_shared<RSProxyRenderNode>(id, target, targetId);
+  std::shared_ptr<RSNodeVisitor> visitor =
+      std::make_shared<RSRenderThreadVisitor>();
+  node->Prepare(visitor);
+  node->Process(visitor);
+  auto matrix = Drawing::Matrix();
+  auto clipRegion = Drawing::Rect();
+  node->SetContextMatrix(matrix);
+  node->SetContextClipRegion(clipRegion);
+  node->ResetContextVariableCache();
+  node->SetContextMatrix(matrix);
+  node->SetContextAlpha(0.0f);
+  clipRegion = Drawing::Rect(0.f, 0.f, 10.f, 10.f);
+  node->SetContextClipRegion(clipRegion);
 }
 
 /**
@@ -70,16 +70,15 @@ HWTEST_F(RSProxyRenderNodeTest, LifeCycel001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9H4AD
  */
-HWTEST_F(RSProxyRenderNodeTest, Process, TestSize.Level1)
-{
-    NodeId id = 10;
-    NodeId targetId = 11;
-    RSSurfaceRenderNodeConfig config;
-    auto target = std::make_shared<RSSurfaceRenderNode>(config);
-    auto node = std::make_shared<RSProxyRenderNode>(id, target, targetId);
-    std::shared_ptr<RSNodeVisitor> visitor;
-    node->Process(visitor);
-    ASSERT_TRUE(true);
+HWTEST_F(RSProxyRenderNodeTest, Process, TestSize.Level1) {
+  NodeId id = 10;
+  NodeId targetId = 11;
+  RSSurfaceRenderNodeConfig config;
+  auto target = std::make_shared<RSSurfaceRenderNode>(config);
+  auto node = std::make_shared<RSProxyRenderNode>(id, target, targetId);
+  std::shared_ptr<RSNodeVisitor> visitor;
+  node->Process(visitor);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -88,16 +87,15 @@ HWTEST_F(RSProxyRenderNodeTest, Process, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9H4AD
  */
-HWTEST_F(RSProxyRenderNodeTest, Prepare, TestSize.Level1)
-{
-    NodeId id = 10;
-    NodeId targetId = 11;
-    RSSurfaceRenderNodeConfig config;
-    auto target = std::make_shared<RSSurfaceRenderNode>(config);
-    auto node = std::make_shared<RSProxyRenderNode>(id, target, targetId);
-    std::shared_ptr<RSNodeVisitor> visitor;
-    node->Prepare(visitor);
-    ASSERT_TRUE(true);
+HWTEST_F(RSProxyRenderNodeTest, Prepare, TestSize.Level1) {
+  NodeId id = 10;
+  NodeId targetId = 11;
+  RSSurfaceRenderNodeConfig config;
+  auto target = std::make_shared<RSSurfaceRenderNode>(config);
+  auto node = std::make_shared<RSProxyRenderNode>(id, target, targetId);
+  std::shared_ptr<RSNodeVisitor> visitor;
+  node->Prepare(visitor);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -106,16 +104,15 @@ HWTEST_F(RSProxyRenderNodeTest, Prepare, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9H4AD
  */
-HWTEST_F(RSProxyRenderNodeTest, SetContextMatrix, TestSize.Level1)
-{
-    NodeId id = 10;
-    NodeId targetId = 11;
-    std::weak_ptr<RSSurfaceRenderNode> target;
-    auto node = std::make_shared<RSProxyRenderNode>(id, target, targetId);
-    node->SetContextMatrix(node->contextMatrix_);
-    auto matrix = Drawing::Matrix();
-    node->SetContextMatrix(matrix);
-    ASSERT_EQ(node->contextMatrix_, matrix);
+HWTEST_F(RSProxyRenderNodeTest, SetContextMatrix, TestSize.Level1) {
+  NodeId id = 10;
+  NodeId targetId = 11;
+  std::weak_ptr<RSSurfaceRenderNode> target;
+  auto node = std::make_shared<RSProxyRenderNode>(id, target, targetId);
+  node->SetContextMatrix(node->contextMatrix_);
+  auto matrix = Drawing::Matrix();
+  node->SetContextMatrix(matrix);
+  ASSERT_EQ(node->contextMatrix_, matrix);
 }
 
 /**
@@ -124,18 +121,17 @@ HWTEST_F(RSProxyRenderNodeTest, SetContextMatrix, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9H4AD
  */
-HWTEST_F(RSProxyRenderNodeTest, SetContextAlpha, TestSize.Level1)
-{
-    NodeId id = 10;
-    NodeId targetId = 11;
-    RSSurfaceRenderNodeConfig config;
-    auto target = std::make_shared<RSSurfaceRenderNode>(config);
-    auto node = std::make_shared<RSProxyRenderNode>(id, target, targetId);
+HWTEST_F(RSProxyRenderNodeTest, SetContextAlpha, TestSize.Level1) {
+  NodeId id = 10;
+  NodeId targetId = 11;
+  RSSurfaceRenderNodeConfig config;
+  auto target = std::make_shared<RSSurfaceRenderNode>(config);
+  auto node = std::make_shared<RSProxyRenderNode>(id, target, targetId);
 
-    node->SetContextAlpha(1.0f);
-    node->target_.reset();
-    node->SetContextAlpha(1.0f);
-    ASSERT_EQ(node->contextAlpha_, 1.0f);
+  node->SetContextAlpha(1.0f);
+  node->target_.reset();
+  node->SetContextAlpha(1.0f);
+  ASSERT_EQ(node->contextAlpha_, 1.0f);
 }
 
 /**
@@ -144,18 +140,17 @@ HWTEST_F(RSProxyRenderNodeTest, SetContextAlpha, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9H4AD
  */
-HWTEST_F(RSProxyRenderNodeTest, SetContextClipRegion, TestSize.Level1)
-{
-    NodeId id = 10;
-    NodeId targetId = 11;
-    RSSurfaceRenderNodeConfig config;
-    auto target = std::make_shared<RSSurfaceRenderNode>(config);
-    auto node = std::make_shared<RSProxyRenderNode>(id, target, targetId);
-    auto clipRegion = Drawing::Rect();
-    node->SetContextClipRegion(node->contextClipRect_);
-    node->target_.reset();
-    node->SetContextClipRegion(clipRegion);
-    ASSERT_EQ(node->contextClipRect_, clipRegion);
+HWTEST_F(RSProxyRenderNodeTest, SetContextClipRegion, TestSize.Level1) {
+  NodeId id = 10;
+  NodeId targetId = 11;
+  RSSurfaceRenderNodeConfig config;
+  auto target = std::make_shared<RSSurfaceRenderNode>(config);
+  auto node = std::make_shared<RSProxyRenderNode>(id, target, targetId);
+  auto clipRegion = Drawing::Rect();
+  node->SetContextClipRegion(node->contextClipRect_);
+  node->target_.reset();
+  node->SetContextClipRegion(clipRegion);
+  ASSERT_EQ(node->contextClipRect_, clipRegion);
 }
 
 /**
@@ -164,18 +159,17 @@ HWTEST_F(RSProxyRenderNodeTest, SetContextClipRegion, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9H4AD
  */
-HWTEST_F(RSProxyRenderNodeTest, OnTreeStateChanged, TestSize.Level1)
-{
-    NodeId id = 10;
-    NodeId targetId = 11;
-    RSSurfaceRenderNodeConfig config;
-    auto target = std::make_shared<RSSurfaceRenderNode>(config);
-    auto node = std::make_shared<RSProxyRenderNode>(id, target, targetId);
-    auto clipRegion = Drawing::Rect();
-    node->OnTreeStateChanged();
-    node->isOnTheTree_ = true;
-    node->OnTreeStateChanged();
-    ASSERT_EQ(node->contextAlpha_, -1.0f);
+HWTEST_F(RSProxyRenderNodeTest, OnTreeStateChanged, TestSize.Level1) {
+  NodeId id = 10;
+  NodeId targetId = 11;
+  RSSurfaceRenderNodeConfig config;
+  auto target = std::make_shared<RSSurfaceRenderNode>(config);
+  auto node = std::make_shared<RSProxyRenderNode>(id, target, targetId);
+  auto clipRegion = Drawing::Rect();
+  node->OnTreeStateChanged();
+  node->isOnTheTree_ = true;
+  node->OnTreeStateChanged();
+  ASSERT_EQ(node->contextAlpha_, -1.0f);
 }
 
 /**
@@ -184,18 +178,17 @@ HWTEST_F(RSProxyRenderNodeTest, OnTreeStateChanged, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9H4AD
  */
-HWTEST_F(RSProxyRenderNodeTest, CleanUp, TestSize.Level1)
-{
-    NodeId id = 10;
-    NodeId targetId = 11;
-    RSSurfaceRenderNodeConfig config;
-    auto target = std::make_shared<RSSurfaceRenderNode>(config);
-    auto node = std::make_shared<RSProxyRenderNode>(id, target, targetId);
-    bool removeModifiers = true;
-    node->CleanUp(removeModifiers);
-    removeModifiers = false;
-    node->CleanUp(removeModifiers);
-    ASSERT_EQ(node->target_.lock()->contextAlpha_, 1.0f);
+HWTEST_F(RSProxyRenderNodeTest, CleanUp, TestSize.Level1) {
+  NodeId id = 10;
+  NodeId targetId = 11;
+  RSSurfaceRenderNodeConfig config;
+  auto target = std::make_shared<RSSurfaceRenderNode>(config);
+  auto node = std::make_shared<RSProxyRenderNode>(id, target, targetId);
+  bool removeModifiers = true;
+  node->CleanUp(removeModifiers);
+  removeModifiers = false;
+  node->CleanUp(removeModifiers);
+  ASSERT_EQ(node->target_.lock()->contextAlpha_, 1.0f);
 }
 } // namespace Rosen
 } // namespace OHOS

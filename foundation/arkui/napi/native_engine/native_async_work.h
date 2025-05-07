@@ -26,16 +26,10 @@
 #include <uv.h>
 
 struct NativeAsyncWorkDataPointer {
-    NativeAsyncWorkDataPointer()
-    {
-        data_ = nullptr;
-    }
+  NativeAsyncWorkDataPointer() { data_ = nullptr; }
 
-    explicit NativeAsyncWorkDataPointer(void* data)
-    {
-        data_ = data;
-    }
-    void* data_ { nullptr };
+  explicit NativeAsyncWorkDataPointer(void *data) { data_ = data; }
+  void *data_{nullptr};
 };
 
 #ifdef ENABLE_HITRACE
@@ -48,45 +42,44 @@ class HiTraceId;
 
 class NativeAsyncWork {
 public:
-    NativeAsyncWork(NativeEngine* engine,
-                    NativeAsyncExecuteCallback execute,
-                    NativeAsyncCompleteCallback complete,
-                    const std::string &asyncResourceName,
-                    void* data);
+  NativeAsyncWork(NativeEngine *engine, NativeAsyncExecuteCallback execute,
+                  NativeAsyncCompleteCallback complete,
+                  const std::string &asyncResourceName, void *data);
 
-    virtual ~NativeAsyncWork();
-    virtual bool Queue();
-    virtual bool QueueWithQos(napi_qos_t qos);
-    virtual bool Cancel();
-    virtual std::string GetTraceDescription();
-    template<typename Inner, typename Outer>
-    static Outer* DereferenceOf(const Inner Outer::*field, const Inner* pointer)
-    {
-        if (field != nullptr && pointer != nullptr) {
-            auto fieldOffset = reinterpret_cast<uintptr_t>(&(static_cast<Outer*>(0)->*field));
-            auto outPointer = reinterpret_cast<Outer*>(reinterpret_cast<uintptr_t>(pointer) - fieldOffset);
-            return outPointer;
-        }
-        return nullptr;
+  virtual ~NativeAsyncWork();
+  virtual bool Queue();
+  virtual bool QueueWithQos(napi_qos_t qos);
+  virtual bool Cancel();
+  virtual std::string GetTraceDescription();
+  template <typename Inner, typename Outer>
+  static Outer *DereferenceOf(const Inner Outer::*field, const Inner *pointer) {
+    if (field != nullptr && pointer != nullptr) {
+      auto fieldOffset =
+          reinterpret_cast<uintptr_t>(&(static_cast<Outer *>(0)->*field));
+      auto outPointer = reinterpret_cast<Outer *>(
+          reinterpret_cast<uintptr_t>(pointer) - fieldOffset);
+      return outPointer;
     }
+    return nullptr;
+  }
 
 private:
-    static void AsyncWorkCallback(uv_work_t* req);
-    static void AsyncAfterWorkCallback(uv_work_t* req, int status);
+  static void AsyncWorkCallback(uv_work_t *req);
+  static void AsyncAfterWorkCallback(uv_work_t *req, int status);
 
-    uv_work_t work_;
-    NativeEngine* engine_;
-    NativeAsyncExecuteCallback execute_;
-    NativeAsyncCompleteCallback complete_;
-    void* data_;
-    std::mutex workAsyncMutex_;
-    std::queue<NativeAsyncWorkDataPointer> asyncWorkRecvData_;
-    std::string traceDescription_;
+  uv_work_t work_;
+  NativeEngine *engine_;
+  NativeAsyncExecuteCallback execute_;
+  NativeAsyncCompleteCallback complete_;
+  void *data_;
+  std::mutex workAsyncMutex_;
+  std::queue<NativeAsyncWorkDataPointer> asyncWorkRecvData_;
+  std::string traceDescription_;
 #ifdef ENABLE_CONTAINER_SCOPE
-    int32_t containerScopeId_;
+  int32_t containerScopeId_;
 #endif
 #ifdef ENABLE_HITRACE
-    OHOS::HiviewDFX::HiTraceId taskTraceId_;
+  OHOS::HiviewDFX::HiTraceId taskTraceId_;
 #endif
 };
 

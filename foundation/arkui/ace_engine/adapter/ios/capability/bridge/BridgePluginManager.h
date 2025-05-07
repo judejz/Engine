@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ADAPTER_CAPABILITY_BRIDGE_BridgePluginMANAGER_H
 #define FOUNDATION_ADAPTER_CAPABILITY_BRIDGE_BridgePluginMANAGER_H
 
-#import <Foundation/Foundation.h>
 #import "ResultValue.h"
+#import <Foundation/Foundation.h>
 
 NS_ASSUME_NONNULL_BEGIN
 

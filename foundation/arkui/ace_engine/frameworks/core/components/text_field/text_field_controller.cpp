@@ -19,58 +19,52 @@
 
 namespace OHOS::Ace {
 
-void TextFieldController::Focus(bool focus)
-{
-    auto textField = AceType::DynamicCast<TextFieldElement>(element_.Upgrade());
-    if (!textField) {
-        return;
-    }
-    if (focus) {
-        LOGI("On focus request keyboard");
-        textField->RequestKeyboard(true);
-    } else {
-        textField->CloseKeyboard(true);
-        textField->LostSelfFocus();
-    }
+void TextFieldController::Focus(bool focus) {
+  auto textField = AceType::DynamicCast<TextFieldElement>(element_.Upgrade());
+  if (!textField) {
+    return;
+  }
+  if (focus) {
+    LOGI("On focus request keyboard");
+    textField->RequestKeyboard(true);
+  } else {
+    textField->CloseKeyboard(true);
+    textField->LostSelfFocus();
+  }
 }
 
-void TextFieldController::ShowError(const std::string& errorText)
-{
-    auto textField = AceType::DynamicCast<TextFieldElement>(element_.Upgrade());
-    if (!textField) {
-        return;
-    }
-    textField->ShowError(errorText);
+void TextFieldController::ShowError(const std::string &errorText) {
+  auto textField = AceType::DynamicCast<TextFieldElement>(element_.Upgrade());
+  if (!textField) {
+    return;
+  }
+  textField->ShowError(errorText);
 }
 
-void TextFieldController::Delete()
-{
-    auto textField = AceType::DynamicCast<TextFieldElement>(element_.Upgrade());
-    if (!textField) {
-        return;
-    }
-    textField->Delete();
+void TextFieldController::Delete() {
+  auto textField = AceType::DynamicCast<TextFieldElement>(element_.Upgrade());
+  if (!textField) {
+    return;
+  }
+  textField->Delete();
 }
 
-void TextFieldController::CaretPosition(int32_t caretPosition)
-{
-    if (caretPosition < 0) {
-        caretPosition = 0;
-    }
+void TextFieldController::CaretPosition(int32_t caretPosition) {
+  if (caretPosition < 0) {
+    caretPosition = 0;
+  }
 
-    if (setCaretPosition_) {
-        setCaretPosition_(caretPosition);
-    }
+  if (setCaretPosition_) {
+    setCaretPosition_(caretPosition);
+  }
 }
 
-void TextFieldController::Insert(const std::string& args)
-{
-    auto textField = AceType::DynamicCast<TextFieldElement>(element_.Upgrade());
-    if (!textField) {
-        return;
-    }
-    textField->Insert(args);
+void TextFieldController::Insert(const std::string &args) {
+  auto textField = AceType::DynamicCast<TextFieldElement>(element_.Upgrade());
+  if (!textField) {
+    return;
+  }
+  textField->Insert(args);
 }
 
-
-}  // namespace OHOS::Ace
+} // namespace OHOS::Ace

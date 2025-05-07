@@ -20,11 +20,11 @@
 #include "core/pipeline/base/render_element.h"
 namespace OHOS::Ace::V2 {
 class PatternLockElement : public RenderElement {
-    DECLARE_ACE_TYPE(PatternLockElement, RenderElement);
+  DECLARE_ACE_TYPE(PatternLockElement, RenderElement);
 
 public:
-    PatternLockElement() = default;
-    ~PatternLockElement() override = default;
+  PatternLockElement() = default;
+  ~PatternLockElement() override = default;
 };
 } // namespace OHOS::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_PATTERN_LOCK_PATTERN_LOCK_ELEMENT_H

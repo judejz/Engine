@@ -25,23 +25,20 @@ namespace Rosen {
 namespace Drawing {
 class SkiaPicture : public PictureImpl {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
 
-    SkiaPicture() noexcept;
-    ~SkiaPicture() override {}
+  SkiaPicture() noexcept;
+  ~SkiaPicture() override {}
 
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
-    }
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
 
-    const sk_sp<SkPicture> GetPicture() const;
+  const sk_sp<SkPicture> GetPicture() const;
 
-    std::shared_ptr<Data> Serialize() const override;
-    bool Deserialize(std::shared_ptr<Data> data) override;
+  std::shared_ptr<Data> Serialize() const override;
+  bool Deserialize(std::shared_ptr<Data> data) override;
 
 private:
-    sk_sp<SkPicture> skiaPicture_;
+  sk_sp<SkPicture> skiaPicture_;
 };
 } // namespace Drawing
 } // namespace Rosen

@@ -25,19 +25,18 @@ using namespace testing::ext;
 namespace OHOS::Ace::NG {
 class ContainerTest : public testing::Test {
 public:
-    static void SetUpTestSuite()
-    {
-        NG::MockPipelineContext::SetUp();
-        MockContainer::SetUp();
-        MockContainer::Current()->pipelineContext_ = PipelineBase::GetCurrentContext();
-    }
-    static void TearDownTestSuite()
-    {
-        MockContainer::Current()->pipelineContext_ = nullptr;
-        NG::MockPipelineContext::TearDown();
-    }
-    void SetUp() {};
-    void TearDown() {};
+  static void SetUpTestSuite() {
+    NG::MockPipelineContext::SetUp();
+    MockContainer::SetUp();
+    MockContainer::Current()->pipelineContext_ =
+        PipelineBase::GetCurrentContext();
+  }
+  static void TearDownTestSuite() {
+    MockContainer::Current()->pipelineContext_ = nullptr;
+    NG::MockPipelineContext::TearDown();
+  }
+  void SetUp(){};
+  void TearDown(){};
 };
 
 /**
@@ -45,41 +44,42 @@ public:
  * @tc.desc: Test autofill interface with native call
  * @tc.type: FUNC
  */
-HWTEST_F(ContainerTest, ContainerTest001, TestSize.Level1)
-{
-    bool isNative = true;
-    bool isPopup = false;
-    uint32_t autoFillSessionId = 0;
-    AceAutoFillType type = AceAutoFillType::ACE_USER_NAME;
-    bool ret = MockContainer::Current()->RequestAutoFill(nullptr, type, false, isPopup, autoFillSessionId, isNative);
-    EXPECT_EQ(ret, false);
+HWTEST_F(ContainerTest, ContainerTest001, TestSize.Level1) {
+  bool isNative = true;
+  bool isPopup = false;
+  uint32_t autoFillSessionId = 0;
+  AceAutoFillType type = AceAutoFillType::ACE_USER_NAME;
+  bool ret = MockContainer::Current()->RequestAutoFill(
+      nullptr, type, false, isPopup, autoFillSessionId, isNative);
+  EXPECT_EQ(ret, false);
 
-    ret = MockContainer::Current()->UpdatePopupUIExtension(nullptr, autoFillSessionId, isNative);
-    EXPECT_EQ(ret, false);
+  ret = MockContainer::Current()->UpdatePopupUIExtension(
+      nullptr, autoFillSessionId, isNative);
+  EXPECT_EQ(ret, false);
 
-    ret = MockContainer::Current()->ClosePopupUIExtension(autoFillSessionId);
-    EXPECT_EQ(ret, false);
+  ret = MockContainer::Current()->ClosePopupUIExtension(autoFillSessionId);
+  EXPECT_EQ(ret, false);
 }
-
 
 /**
  * @tc.name: ContainerTest002
  * @tc.desc: Test autofill interface with web call
  * @tc.type: FUNC
  */
-HWTEST_F(ContainerTest, ContainerTest002, TestSize.Level1)
-{
-    bool isNative = false;
-    bool isPopup = false;
-    uint32_t autoFillSessionId = 0;
-    AceAutoFillType type = AceAutoFillType::ACE_USER_NAME;
-    bool ret = MockContainer::Current()->RequestAutoFill(nullptr, type, false, isPopup, autoFillSessionId, isNative);
-    EXPECT_EQ(ret, false);
+HWTEST_F(ContainerTest, ContainerTest002, TestSize.Level1) {
+  bool isNative = false;
+  bool isPopup = false;
+  uint32_t autoFillSessionId = 0;
+  AceAutoFillType type = AceAutoFillType::ACE_USER_NAME;
+  bool ret = MockContainer::Current()->RequestAutoFill(
+      nullptr, type, false, isPopup, autoFillSessionId, isNative);
+  EXPECT_EQ(ret, false);
 
-    ret = MockContainer::Current()->UpdatePopupUIExtension(nullptr, autoFillSessionId, isNative);
-    EXPECT_EQ(ret, false);
+  ret = MockContainer::Current()->UpdatePopupUIExtension(
+      nullptr, autoFillSessionId, isNative);
+  EXPECT_EQ(ret, false);
 
-    ret = MockContainer::Current()->ClosePopupUIExtension(autoFillSessionId);
-    EXPECT_EQ(ret, false);
+  ret = MockContainer::Current()->ClosePopupUIExtension(autoFillSessionId);
+  EXPECT_EQ(ret, false);
 }
 } // namespace OHOS::Ace::NG

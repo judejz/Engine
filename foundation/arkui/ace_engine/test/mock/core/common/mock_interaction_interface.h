@@ -24,44 +24,55 @@
 
 namespace OHOS::Ace {
 class MockInteractionInterface : public InteractionInterface {
-    DECLARE_ACE_TYPE(MockInteractionInterface, InteractionInterface);
+  DECLARE_ACE_TYPE(MockInteractionInterface, InteractionInterface);
 
 public:
-    MOCK_METHOD(int32_t, UpdateShadowPic, (const ShadowInfoCore& shadowInfo), (override));
+  MOCK_METHOD(int32_t, UpdateShadowPic, (const ShadowInfoCore &shadowInfo),
+              (override));
 
-    MOCK_METHOD(int32_t, SetDragWindowVisible, (bool visible), (override));
+  MOCK_METHOD(int32_t, SetDragWindowVisible, (bool visible), (override));
 
-    MOCK_METHOD(int32_t, SetMouseDragMonitorState, (bool state), (override));
+  MOCK_METHOD(int32_t, SetMouseDragMonitorState, (bool state), (override));
 
-    MOCK_METHOD(int32_t, StartDrag, (const DragDataCore& dragData,
-        std::function<void(const OHOS::Ace::DragNotifyMsg&)> callback), (override));
+  MOCK_METHOD(int32_t, StartDrag,
+              (const DragDataCore &dragData,
+               std::function<void(const OHOS::Ace::DragNotifyMsg &)> callback),
+              (override));
 
-    MOCK_METHOD(int32_t, UpdateDragStyle, (DragCursorStyleCore style, const int32_t eventId), (override));
-    
-    MOCK_METHOD(int32_t, UpdatePreviewStyle, (const PreviewStyle& previewStyle), (override));
+  MOCK_METHOD(int32_t, UpdateDragStyle,
+              (DragCursorStyleCore style, const int32_t eventId), (override));
 
-    MOCK_METHOD(int32_t, UpdatePreviewStyleWithAnimation, (const PreviewStyle& previewStyle,
-        const PreviewAnimation& animation), (override));
+  MOCK_METHOD(int32_t, UpdatePreviewStyle, (const PreviewStyle &previewStyle),
+              (override));
 
-    MOCK_METHOD(int32_t, StopDrag, (DragDropRet result), (override));
+  MOCK_METHOD(int32_t, UpdatePreviewStyleWithAnimation,
+              (const PreviewStyle &previewStyle,
+               const PreviewAnimation &animation),
+              (override));
 
-    MOCK_METHOD(int32_t, GetUdKey, (std::string& udKey), (override));
+  MOCK_METHOD(int32_t, StopDrag, (DragDropRet result), (override));
 
-    MOCK_METHOD(int32_t, GetShadowOffset, (ShadowOffsetData& shadowOffsetData), (override));
+  MOCK_METHOD(int32_t, GetUdKey, (std::string & udKey), (override));
 
-    MOCK_METHOD(int32_t, GetDragSummary, ((std::map<std::string, int64_t>& summary)), (override));
+  MOCK_METHOD(int32_t, GetShadowOffset, (ShadowOffsetData & shadowOffsetData),
+              (override));
 
-    MOCK_METHOD(int32_t, GetDragExtraInfo, (std::string& extraInfo), (override));
+  MOCK_METHOD(int32_t, GetDragSummary,
+              ((std::map<std::string, int64_t> & summary)), (override));
 
-    MOCK_METHOD(int32_t, GetDragState, (DragState& dragState), (const, override));
+  MOCK_METHOD(int32_t, GetDragExtraInfo, (std::string & extraInfo), (override));
 
-    MOCK_METHOD(int32_t, AddPrivilege, (), (override));
-    
-    MOCK_METHOD(int32_t, EnterTextEditorArea, (bool enable), (override));
+  MOCK_METHOD(int32_t, GetDragState, (DragState & dragState),
+              (const, override));
 
-    MOCK_METHOD(int32_t, RegisterCoordinationListener, (std::function<void()> dragOutCallback), (override));
+  MOCK_METHOD(int32_t, AddPrivilege, (), (override));
 
-    MOCK_METHOD(int32_t, UnRegisterCoordinationListener, (), (override));
+  MOCK_METHOD(int32_t, EnterTextEditorArea, (bool enable), (override));
+
+  MOCK_METHOD(int32_t, RegisterCoordinationListener,
+              (std::function<void()> dragOutCallback), (override));
+
+  MOCK_METHOD(int32_t, UnRegisterCoordinationListener, (), (override));
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_TEST_MOCK_CORE_COMMON_MOCK_INTERACTION_H

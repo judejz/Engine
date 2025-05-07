@@ -16,21 +16,22 @@
 #ifndef ROSEN_UI_TEXT_FONT_COLLECTION_BASE_H_
 #define ROSEN_UI_TEXT_FONT_COLLECTION_BASE_H_
 
+#include "rosen_text/properties/font_collection_txt_base.h"
 #include <memory>
 #include <vector>
-#include "rosen_text/properties/font_collection_txt_base.h"
 
 namespace rosen {
 class FontCollectionBase {
 public:
-    FontCollectionBase() {}
-    virtual ~FontCollectionBase() {}
+  FontCollectionBase() {}
+  virtual ~FontCollectionBase() {}
 
-    virtual std::shared_ptr<FontCollectionTxtBase> GetFontCollection();
-    virtual void RegisterTestFonts();
-    virtual void LoadFontFromList(const uint8_t* font_data, int length, std::string family_name);
-    FontCollectionBase(const FontCollectionBase&) = delete;
-    FontCollectionBase& operator=(const FontCollectionBase&) = delete;
+  virtual std::shared_ptr<FontCollectionTxtBase> GetFontCollection();
+  virtual void RegisterTestFonts();
+  virtual void LoadFontFromList(const uint8_t *font_data, int length,
+                                std::string family_name);
+  FontCollectionBase(const FontCollectionBase &) = delete;
+  FontCollectionBase &operator=(const FontCollectionBase &) = delete;
 };
 } // namespace rosen
 #endif // ROSEN_UI_TEXT_FONT_COLLECTION_BASE_H_

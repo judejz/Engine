@@ -33,117 +33,108 @@ class MouseInfo;
 constexpr int32_t MOUSE_PRESS_LEFT = 1;
 static const int32_t MOUSE_BASE_ID = 1000;
 
-using OnMouseEventFunc = std::function<void(MouseInfo& info)>;
+using OnMouseEventFunc = std::function<void(MouseInfo &info)>;
 
 enum class MouseAction : int32_t {
-    NONE = 0,
-    PRESS = 1,
-    RELEASE = 2,
-    MOVE = 3,
-    WINDOW_ENTER = 4,
-    WINDOW_LEAVE = 5,
-    HOVER,
-    HOVER_ENTER,
-    HOVER_MOVE,
-    HOVER_EXIT,
-    PULL_DOWN,
-    PULL_MOVE,
-    PULL_UP
+  NONE = 0,
+  PRESS = 1,
+  RELEASE = 2,
+  MOVE = 3,
+  WINDOW_ENTER = 4,
+  WINDOW_LEAVE = 5,
+  HOVER,
+  HOVER_ENTER,
+  HOVER_MOVE,
+  HOVER_EXIT,
+  PULL_DOWN,
+  PULL_MOVE,
+  PULL_UP
 };
 
 enum class AccessibilityHoverAction : int32_t {
-    UNKNOWN = -1,
-    HOVER_ENTER,
-    HOVER_MOVE,
-    HOVER_EXIT,
-    HOVER_CANCEL
+  UNKNOWN = -1,
+  HOVER_ENTER,
+  HOVER_MOVE,
+  HOVER_EXIT,
+  HOVER_CANCEL
 };
 
 enum class MouseState : int32_t {
-    NONE = 0,
-    HOVER = 1,
+  NONE = 0,
+  HOVER = 1,
 };
 
 enum class MouseButton : int32_t {
-    NONE_BUTTON = 0,
-    LEFT_BUTTON = 1,
-    RIGHT_BUTTON = 2,
-    MIDDLE_BUTTON = 4,
-    BACK_BUTTON = 8,
-    FORWARD_BUTTON = 16,
-    SIDE_BUTTON = 32,
-    EXTRA_BUTTON = 64,
-    TASK_BUTTON = 128,
+  NONE_BUTTON = 0,
+  LEFT_BUTTON = 1,
+  RIGHT_BUTTON = 2,
+  MIDDLE_BUTTON = 4,
+  BACK_BUTTON = 8,
+  FORWARD_BUTTON = 16,
+  SIDE_BUTTON = 32,
+  EXTRA_BUTTON = 64,
+  TASK_BUTTON = 128,
 };
 
 enum class HoverEffectType : int32_t {
-    NONE,
-    OPACITY,
-    SCALE,
-    BOARD,
-    AUTO,
-    UNKNOWN,
+  NONE,
+  OPACITY,
+  SCALE,
+  BOARD,
+  AUTO,
+  UNKNOWN,
 };
 
 struct MouseEvent final {
-    int32_t id = 0;
-    float x = 0.0f;
-    float y = 0.0f;
-    float z = 0.0f;
-    float deltaX = 0.0f;
-    float deltaY = 0.0f;
-    float deltaZ = 0.0f;
-    float scrollX = 0.0f;
-    float scrollY = 0.0f;
-    float scrollZ = 0.0f;
-    float screenX = 0.0f;
-    float screenY = 0.0f;
-    MouseAction action = MouseAction::NONE;
-    MouseAction pullAction = MouseAction::NONE;
-    MouseButton button = MouseButton::NONE_BUTTON;
-    int32_t pressedButtons = 0; // combined by MouseButtons
-    TimeStamp time;
-    int64_t deviceId = 0;
-    int32_t targetDisplayId = 0;
-    SourceType sourceType = SourceType::NONE;
-    SourceTool sourceTool = SourceTool::UNKNOWN;
-    std::shared_ptr<MMI::PointerEvent> pointerEvent;
-    int32_t touchEventId = 0;
-    int32_t originalId = 0;
-    std::vector<KeyCode> pressedKeyCodes_;
-    bool isInjected = false;
-    bool isPrivacyMode = false;
+  int32_t id = 0;
+  float x = 0.0f;
+  float y = 0.0f;
+  float z = 0.0f;
+  float deltaX = 0.0f;
+  float deltaY = 0.0f;
+  float deltaZ = 0.0f;
+  float scrollX = 0.0f;
+  float scrollY = 0.0f;
+  float scrollZ = 0.0f;
+  float screenX = 0.0f;
+  float screenY = 0.0f;
+  MouseAction action = MouseAction::NONE;
+  MouseAction pullAction = MouseAction::NONE;
+  MouseButton button = MouseButton::NONE_BUTTON;
+  int32_t pressedButtons = 0; // combined by MouseButtons
+  TimeStamp time;
+  int64_t deviceId = 0;
+  int32_t targetDisplayId = 0;
+  SourceType sourceType = SourceType::NONE;
+  SourceTool sourceTool = SourceTool::UNKNOWN;
+  std::shared_ptr<MMI::PointerEvent> pointerEvent;
+  int32_t touchEventId = 0;
+  int32_t originalId = 0;
+  std::vector<KeyCode> pressedKeyCodes_;
+  bool isInjected = false;
+  bool isPrivacyMode = false;
 
-    Offset GetOffset() const
-    {
-        return Offset(x, y);
+  Offset GetOffset() const { return Offset(x, y); }
+
+  Offset GetScreenOffset() const { return Offset(screenX, screenY); }
+
+  int32_t GetId() const {
+    if (pressedButtons > 0) {
+      return pressedButtons + MOUSE_BASE_ID;
+    } else {
+      return (int32_t)button + MOUSE_BASE_ID;
     }
+  }
 
-    Offset GetScreenOffset() const
-    {
-        return Offset(screenX, screenY);
+  int32_t GetPointerId(int32_t pointerId) const {
+    if (pressedButtons > 0) {
+      return pressedButtons + MOUSE_BASE_ID + pointerId;
     }
+    return static_cast<int32_t>(button) + MOUSE_BASE_ID + pointerId;
+  }
 
-    int32_t GetId() const
-    {
-        if (pressedButtons > 0) {
-            return pressedButtons + MOUSE_BASE_ID;
-        } else {
-            return (int32_t)button + MOUSE_BASE_ID;
-        }
-    }
-
-    int32_t GetPointerId(int32_t pointerId) const
-    {
-        if (pressedButtons > 0) {
-            return pressedButtons + MOUSE_BASE_ID + pointerId;
-        }
-        return static_cast<int32_t>(button) + MOUSE_BASE_ID + pointerId;
-    }
-
-    MouseEvent CloneWith(float scale) const
-    {
-        return { .x = x / scale,
+  MouseEvent CloneWith(float scale) const {
+    return {.x = x / scale,
             .y = y / scale,
             .z = z / scale,
             .deltaX = deltaX / scale,
@@ -167,73 +158,69 @@ struct MouseEvent final {
             .originalId = originalId,
             .pressedKeyCodes_ = pressedKeyCodes_,
             .isInjected = isInjected,
-            .isPrivacyMode = isPrivacyMode
-        };
-    }
+            .isPrivacyMode = isPrivacyMode};
+  }
 
-    MouseEvent CreateScaleEvent(float scale) const
-    {
-        if (NearZero(scale)) {
-            return CloneWith(1);
-        }
-        return CloneWith(scale);
+  MouseEvent CreateScaleEvent(float scale) const {
+    if (NearZero(scale)) {
+      return CloneWith(1);
     }
+    return CloneWith(scale);
+  }
 
-    TouchEvent CreateTouchPoint() const
-    {
-        TouchType type = TouchType::UNKNOWN;
-        if (action == MouseAction::PRESS) {
-            type = TouchType::DOWN;
-        } else if (action == MouseAction::RELEASE) {
-            type = TouchType::UP;
-        } else if (action == MouseAction::MOVE) {
-            type = TouchType::MOVE;
-        } else {
-            type = TouchType::UNKNOWN;
-        }
-        int32_t pointId = id;
-        if (sourceType == SourceType::MOUSE) {
-            pointId = GetPointerId(pointId);
-        }
-        auto pointOriginalId = originalId;
-        if (sourceType == SourceType::MOUSE) {
-            pointOriginalId = GetId();
-        }
-        TouchPoint point { .id = pointId,
-            .x = x,
-            .y = y,
-            .screenX = screenX,
-            .screenY = screenY,
-            .downTime = time,
-            .size = 0.0,
-            .isPressed = (type == TouchType::DOWN),
-            .originalId = pointOriginalId };
-        TouchEvent event;
-        event.SetId(pointId)
-            .SetX(x)
-            .SetY(y)
-            .SetScreenX(screenX)
-            .SetScreenY(screenY)
-            .SetType(type)
-            .SetTime(time)
-            .SetSize(0.0)
-            .SetDeviceId(deviceId)
-            .SetTargetDisplayId(targetDisplayId)
-            .SetSourceType(sourceType)
-            .SetSourceTool(sourceTool)
-            .SetPointerEvent(pointerEvent)
-            .SetTouchEventId(touchEventId)
-            .SetOriginalId(pointOriginalId)
-            .SetIsInjected(isInjected);
-        event.isPrivacyMode = isPrivacyMode;
-        event.pointers.emplace_back(std::move(point));
-        event.pressedKeyCodes_ = pressedKeyCodes_;
-        return event;
+  TouchEvent CreateTouchPoint() const {
+    TouchType type = TouchType::UNKNOWN;
+    if (action == MouseAction::PRESS) {
+      type = TouchType::DOWN;
+    } else if (action == MouseAction::RELEASE) {
+      type = TouchType::UP;
+    } else if (action == MouseAction::MOVE) {
+      type = TouchType::MOVE;
+    } else {
+      type = TouchType::UNKNOWN;
     }
+    int32_t pointId = id;
+    if (sourceType == SourceType::MOUSE) {
+      pointId = GetPointerId(pointId);
+    }
+    auto pointOriginalId = originalId;
+    if (sourceType == SourceType::MOUSE) {
+      pointOriginalId = GetId();
+    }
+    TouchPoint point{.id = pointId,
+                     .x = x,
+                     .y = y,
+                     .screenX = screenX,
+                     .screenY = screenY,
+                     .downTime = time,
+                     .size = 0.0,
+                     .isPressed = (type == TouchType::DOWN),
+                     .originalId = pointOriginalId};
+    TouchEvent event;
+    event.SetId(pointId)
+        .SetX(x)
+        .SetY(y)
+        .SetScreenX(screenX)
+        .SetScreenY(screenY)
+        .SetType(type)
+        .SetTime(time)
+        .SetSize(0.0)
+        .SetDeviceId(deviceId)
+        .SetTargetDisplayId(targetDisplayId)
+        .SetSourceType(sourceType)
+        .SetSourceTool(sourceTool)
+        .SetPointerEvent(pointerEvent)
+        .SetTouchEventId(touchEventId)
+        .SetOriginalId(pointOriginalId)
+        .SetIsInjected(isInjected);
+    event.isPrivacyMode = isPrivacyMode;
+    event.pointers.emplace_back(std::move(point));
+    event.pressedKeyCodes_ = pressedKeyCodes_;
+    return event;
+  }
 
-    MouseEvent operator-(const Offset& offset) const
-    {
-        return { .x = x - offset.GetX(),
+  MouseEvent operator-(const Offset &offset) const {
+    return {.x = x - offset.GetX(),
             .y = y - offset.GetY(),
             .z = z,
             .deltaX = deltaX,
@@ -256,315 +243,239 @@ struct MouseEvent final {
             .originalId = originalId,
             .pressedKeyCodes_ = pressedKeyCodes_,
             .isInjected = isInjected,
-            .isPrivacyMode = isPrivacyMode
-        };
-    }
+            .isPrivacyMode = isPrivacyMode};
+  }
 };
 
 class MouseInfo : public BaseEventInfo {
-    DECLARE_RELATIONSHIP_OF_CLASSES(MouseInfo, BaseEventInfo);
+  DECLARE_RELATIONSHIP_OF_CLASSES(MouseInfo, BaseEventInfo);
 
 public:
-    MouseInfo() : BaseEventInfo("onMouse") {}
-    ~MouseInfo() override = default;
+  MouseInfo() : BaseEventInfo("onMouse") {}
+  ~MouseInfo() override = default;
 
-    void SetButton(MouseButton button)
-    {
-        button_ = button;
-    }
+  void SetButton(MouseButton button) { button_ = button; }
 
-    MouseButton GetButton() const
-    {
-        return button_;
-    }
+  MouseButton GetButton() const { return button_; }
 
-    void SetAction(MouseAction action)
-    {
-        action_ = action;
-    }
+  void SetAction(MouseAction action) { action_ = action; }
 
-    MouseAction GetAction() const
-    {
-        return action_;
-    }
+  MouseAction GetAction() const { return action_; }
 
-    void SetPullAction(MouseAction pullAction)
-    {
-        pullAction_ = pullAction;
-    }
+  void SetPullAction(MouseAction pullAction) { pullAction_ = pullAction; }
 
-    MouseAction GetPullAction() const
-    {
-        return pullAction_;
-    }
+  MouseAction GetPullAction() const { return pullAction_; }
 
-    MouseInfo& SetGlobalLocation(const Offset& globalLocation)
-    {
-        globalLocation_ = globalLocation;
-        return *this;
-    }
-    MouseInfo& SetLocalLocation(const Offset& localLocation)
-    {
-        localLocation_ = localLocation;
-        return *this;
-    }
+  MouseInfo &SetGlobalLocation(const Offset &globalLocation) {
+    globalLocation_ = globalLocation;
+    return *this;
+  }
+  MouseInfo &SetLocalLocation(const Offset &localLocation) {
+    localLocation_ = localLocation;
+    return *this;
+  }
 
-    MouseInfo& SetScreenLocation(const Offset& screenLocation)
-    {
-        screenLocation_ = screenLocation;
-        return *this;
-    }
+  MouseInfo &SetScreenLocation(const Offset &screenLocation) {
+    screenLocation_ = screenLocation;
+    return *this;
+  }
 
-    const Offset& GetScreenLocation() const
-    {
-        return screenLocation_;
-    }
+  const Offset &GetScreenLocation() const { return screenLocation_; }
 
-    const Offset& GetLocalLocation() const
-    {
-        return localLocation_;
-    }
-    const Offset& GetGlobalLocation() const
-    {
-        return globalLocation_;
-    }
+  const Offset &GetLocalLocation() const { return localLocation_; }
+  const Offset &GetGlobalLocation() const { return globalLocation_; }
 
-    void SetPointerEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent)
-    {
-        pointerEvent_ = pointerEvent;
-    }
-    const std::shared_ptr<MMI::PointerEvent> GetPointerEvent() const
-    {
-        return pointerEvent_;
-    }
+  void SetPointerEvent(const std::shared_ptr<MMI::PointerEvent> &pointerEvent) {
+    pointerEvent_ = pointerEvent;
+  }
+  const std::shared_ptr<MMI::PointerEvent> GetPointerEvent() const {
+    return pointerEvent_;
+  }
 
 private:
-    std::shared_ptr<MMI::PointerEvent> pointerEvent_;
-    MouseButton button_ = MouseButton::NONE_BUTTON;
-    MouseAction action_ = MouseAction::NONE;
-    MouseAction pullAction_ = MouseAction::NONE;
-    // global position at which the touch point contacts the screen.
-    Offset globalLocation_;
-    // Different from global location, The local location refers to the location of the contact point relative to the
-    // current node which has the recognizer.
-    Offset localLocation_;
-    Offset screenLocation_;
+  std::shared_ptr<MMI::PointerEvent> pointerEvent_;
+  MouseButton button_ = MouseButton::NONE_BUTTON;
+  MouseAction action_ = MouseAction::NONE;
+  MouseAction pullAction_ = MouseAction::NONE;
+  // global position at which the touch point contacts the screen.
+  Offset globalLocation_;
+  // Different from global location, The local location refers to the location
+  // of the contact point relative to the current node which has the recognizer.
+  Offset localLocation_;
+  Offset screenLocation_;
 };
 
 using HoverEffectFunc = std::function<void(bool)>;
 
 class HoverInfo;
 class HoverInfo : public BaseEventInfo {
-    DECLARE_RELATIONSHIP_OF_CLASSES(HoverInfo, BaseEventInfo);
+  DECLARE_RELATIONSHIP_OF_CLASSES(HoverInfo, BaseEventInfo);
 
 public:
-    HoverInfo() : BaseEventInfo("onHover") {}
-    ~HoverInfo() override = default;
+  HoverInfo() : BaseEventInfo("onHover") {}
+  ~HoverInfo() override = default;
 };
 
 class AccessibilityHoverInfo : public BaseEventInfo {
-    DECLARE_RELATIONSHIP_OF_CLASSES(AccessibilityHoverInfo, BaseEventInfo);
+  DECLARE_RELATIONSHIP_OF_CLASSES(AccessibilityHoverInfo, BaseEventInfo);
 
 public:
-    AccessibilityHoverInfo() : BaseEventInfo("onAccessibilityHover") {}
-    ~AccessibilityHoverInfo() override = default;
+  AccessibilityHoverInfo() : BaseEventInfo("onAccessibilityHover") {}
+  ~AccessibilityHoverInfo() override = default;
 
-    AccessibilityHoverInfo& SetGlobalLocation(const Offset& globalLocation)
-    {
-        globalLocation_ = globalLocation;
-        return *this;
-    }
-    AccessibilityHoverInfo& SetLocalLocation(const Offset& localLocation)
-    {
-        localLocation_ = localLocation;
-        return *this;
-    }
+  AccessibilityHoverInfo &SetGlobalLocation(const Offset &globalLocation) {
+    globalLocation_ = globalLocation;
+    return *this;
+  }
+  AccessibilityHoverInfo &SetLocalLocation(const Offset &localLocation) {
+    localLocation_ = localLocation;
+    return *this;
+  }
 
-    AccessibilityHoverInfo& SetScreenLocation(const Offset& screenLocation)
-    {
-        screenLocation_ = screenLocation;
-        return *this;
-    }
+  AccessibilityHoverInfo &SetScreenLocation(const Offset &screenLocation) {
+    screenLocation_ = screenLocation;
+    return *this;
+  }
 
-    const Offset& GetScreenLocation() const
-    {
-        return screenLocation_;
-    }
+  const Offset &GetScreenLocation() const { return screenLocation_; }
 
-    const Offset& GetLocalLocation() const
-    {
-        return localLocation_;
-    }
+  const Offset &GetLocalLocation() const { return localLocation_; }
 
-    const Offset& GetGlobalLocation() const
-    {
-        return globalLocation_;
-    }
+  const Offset &GetGlobalLocation() const { return globalLocation_; }
 
-    AccessibilityHoverAction GetActionType() const
-    {
-        return actionType_;
-    }
+  AccessibilityHoverAction GetActionType() const { return actionType_; }
 
-    void SetActionType(AccessibilityHoverAction type)
-    {
-        actionType_ = type;
-    }
+  void SetActionType(AccessibilityHoverAction type) { actionType_ = type; }
 
 private:
-    // global position at which the touch point contacts the screen.
-    Offset globalLocation_;
-    // Different from global location, The local location refers to the location of the contact point relative to the
-    // current node which has the recognizer.
-    Offset localLocation_;
+  // global position at which the touch point contacts the screen.
+  Offset globalLocation_;
+  // Different from global location, The local location refers to the location
+  // of the contact point relative to the current node which has the recognizer.
+  Offset localLocation_;
 
-    Offset screenLocation_;
+  Offset screenLocation_;
 
-    // touch type
-    AccessibilityHoverAction actionType_ = AccessibilityHoverAction::UNKNOWN;
+  // touch type
+  AccessibilityHoverAction actionType_ = AccessibilityHoverAction::UNKNOWN;
 };
 
-using OnHoverFunc = std::function<void(bool, HoverInfo& info)>;
+using OnHoverFunc = std::function<void(bool, HoverInfo &info)>;
 using OnHoverEventFunc = std::function<void(bool)>;
 
-using OnAccessibilityHoverFunc = std::function<void(bool, AccessibilityHoverInfo& info)>;
+using OnAccessibilityHoverFunc =
+    std::function<void(bool, AccessibilityHoverInfo &info)>;
 
 class MouseEventTarget : public virtual TouchEventTarget {
-    DECLARE_ACE_TYPE(MouseEventTarget, TouchEventTarget);
+  DECLARE_ACE_TYPE(MouseEventTarget, TouchEventTarget);
 
 public:
-    MouseEventTarget(const std::string& nodeName, int32_t nodeId) : TouchEventTarget(nodeName, nodeId) {}
-    ~MouseEventTarget() override = default;
+  MouseEventTarget(const std::string &nodeName, int32_t nodeId)
+      : TouchEventTarget(nodeName, nodeId) {}
+  ~MouseEventTarget() override = default;
 
-    void SetCallback(const OnMouseEventFunc& onMouseCallback)
-    {
-        onMouseCallback_ = onMouseCallback;
-    }
+  void SetCallback(const OnMouseEventFunc &onMouseCallback) {
+    onMouseCallback_ = onMouseCallback;
+  }
 
-    bool HandleMouseEvent(const MouseEvent& event)
-    {
-        if (!onMouseCallback_) {
-            return false;
-        }
-        MouseInfo info;
-        info.SetPointerEvent(event.pointerEvent);
-        info.SetButton(event.button);
-        info.SetAction(event.action);
-        info.SetPullAction(event.pullAction);
-        info.SetGlobalLocation(event.GetOffset());
-        Offset localLocation = Offset(
-            event.GetOffset().GetX() - coordinateOffset_.GetX(), event.GetOffset().GetY() - coordinateOffset_.GetY());
-        info.SetLocalLocation(localLocation);
-        info.SetScreenLocation(event.GetScreenOffset());
-        info.SetTimeStamp(event.time);
-        info.SetDeviceId(event.deviceId);
-        info.SetTargetDisplayId(event.targetDisplayId);
-        info.SetSourceDevice(event.sourceType);
-        info.SetSourceTool(event.sourceTool);
-        info.SetTarget(GetEventTarget().value_or(EventTarget()));
-        info.SetPressedKeyCodes(event.pressedKeyCodes_);
-        onMouseCallback_(info);
-        return info.IsStopPropagation();
+  bool HandleMouseEvent(const MouseEvent &event) {
+    if (!onMouseCallback_) {
+      return false;
     }
+    MouseInfo info;
+    info.SetPointerEvent(event.pointerEvent);
+    info.SetButton(event.button);
+    info.SetAction(event.action);
+    info.SetPullAction(event.pullAction);
+    info.SetGlobalLocation(event.GetOffset());
+    Offset localLocation =
+        Offset(event.GetOffset().GetX() - coordinateOffset_.GetX(),
+               event.GetOffset().GetY() - coordinateOffset_.GetY());
+    info.SetLocalLocation(localLocation);
+    info.SetScreenLocation(event.GetScreenOffset());
+    info.SetTimeStamp(event.time);
+    info.SetDeviceId(event.deviceId);
+    info.SetTargetDisplayId(event.targetDisplayId);
+    info.SetSourceDevice(event.sourceType);
+    info.SetSourceTool(event.sourceTool);
+    info.SetTarget(GetEventTarget().value_or(EventTarget()));
+    info.SetPressedKeyCodes(event.pressedKeyCodes_);
+    onMouseCallback_(info);
+    return info.IsStopPropagation();
+  }
 
-    bool DispatchEvent(const TouchEvent& point) override
-    {
-        return false;
-    }
-    // if return false means need to stop event bubbling.
-    bool HandleEvent(const TouchEvent& point) override
-    {
-        return false;
-    }
+  bool DispatchEvent(const TouchEvent &point) override { return false; }
+  // if return false means need to stop event bubbling.
+  bool HandleEvent(const TouchEvent &point) override { return false; }
 
 private:
-    OnMouseEventFunc onMouseCallback_;
+  OnMouseEventFunc onMouseCallback_;
 };
 
 class HoverEventTarget : public virtual TouchEventTarget {
-    DECLARE_ACE_TYPE(HoverEventTarget, TouchEventTarget);
+  DECLARE_ACE_TYPE(HoverEventTarget, TouchEventTarget);
 
 public:
-    HoverEventTarget(const std::string& nodeName, int32_t nodeId) : TouchEventTarget(nodeName, nodeId) {}
-    ~HoverEventTarget() override = default;
+  HoverEventTarget(const std::string &nodeName, int32_t nodeId)
+      : TouchEventTarget(nodeName, nodeId) {}
+  ~HoverEventTarget() override = default;
 
-    void SetCallback(const OnHoverEventFunc& onHoverCallback)
-    {
-        onHoverCallback_ = onHoverCallback;
+  void SetCallback(const OnHoverEventFunc &onHoverCallback) {
+    onHoverCallback_ = onHoverCallback;
+  }
+  void SetCallback(const OnHoverFunc &onHoverEventCallback) {
+    onHoverEventCallback_ = onHoverEventCallback;
+  }
+
+  void SetAccessibilityHoverCallback(
+      const OnAccessibilityHoverFunc &onAccessibilityHoverCallback) {
+    onAccessibilityHoverCallback_ = onAccessibilityHoverCallback;
+  }
+
+  bool HandleHoverEvent(bool isHovered, const MouseEvent &event);
+
+  void HandleAccessibilityHoverEvent(bool isHovered, const TouchEvent &event);
+
+  bool IsAccessibilityHoverTarget() {
+    return onAccessibilityHoverCallback_ != nullptr;
+  }
+
+  bool HandleHoverEvent(bool isHovered) {
+    if (!onHoverCallback_) {
+      return false;
     }
-    void SetCallback(const OnHoverFunc& onHoverEventCallback)
-    {
-        onHoverEventCallback_ = onHoverEventCallback;
-    }
+    onHoverCallback_(isHovered);
+    return true;
+  }
 
-    void SetAccessibilityHoverCallback(const OnAccessibilityHoverFunc& onAccessibilityHoverCallback)
-    {
-        onAccessibilityHoverCallback_ = onAccessibilityHoverCallback;
-    }
+  bool DispatchEvent(const TouchEvent &point) override { return false; }
+  bool HandleEvent(const TouchEvent &point) override { return false; }
 
-    bool HandleHoverEvent(bool isHovered, const MouseEvent& event);
-
-    void HandleAccessibilityHoverEvent(bool isHovered, const TouchEvent& event);
-
-    bool IsAccessibilityHoverTarget()
-    {
-        return onAccessibilityHoverCallback_ != nullptr;
-    }
-
-    bool HandleHoverEvent(bool isHovered)
-    {
-        if (!onHoverCallback_) {
-            return false;
-        }
-        onHoverCallback_(isHovered);
-        return true;
-    }
-
-    bool DispatchEvent(const TouchEvent& point) override
-    {
-        return false;
-    }
-    bool HandleEvent(const TouchEvent& point) override
-    {
-        return false;
-    }
-
-    AccessibilityHoverAction ConvertAccessibilityHoverAction(TouchType type);
+  AccessibilityHoverAction ConvertAccessibilityHoverAction(TouchType type);
 
 private:
-    OnHoverEventFunc onHoverCallback_;
-    OnHoverFunc onHoverEventCallback_;
-    OnAccessibilityHoverFunc onAccessibilityHoverCallback_;
+  OnHoverEventFunc onHoverCallback_;
+  OnHoverFunc onHoverEventCallback_;
+  OnAccessibilityHoverFunc onAccessibilityHoverCallback_;
 };
 
 class HoverEffectTarget : public virtual TouchEventTarget {
-    DECLARE_ACE_TYPE(HoverEffectTarget, TouchEventTarget);
+  DECLARE_ACE_TYPE(HoverEffectTarget, TouchEventTarget);
 
 public:
-    HoverEffectTarget(const std::string& nodeName, int32_t nodeId) : TouchEventTarget(nodeName, nodeId) {}
-    ~HoverEffectTarget() override = default;
+  HoverEffectTarget(const std::string &nodeName, int32_t nodeId)
+      : TouchEventTarget(nodeName, nodeId) {}
+  ~HoverEffectTarget() override = default;
 
-    void SetHoverNode(const WeakPtr<NG::FrameNode>& node)
-    {
-        hoverNode_ = node;
-    }
-    WeakPtr<NG::FrameNode> GetHoverNode() const
-    {
-        return hoverNode_;
-    }
+  void SetHoverNode(const WeakPtr<NG::FrameNode> &node) { hoverNode_ = node; }
+  WeakPtr<NG::FrameNode> GetHoverNode() const { return hoverNode_; }
 
-    bool DispatchEvent(const TouchEvent& point) override
-    {
-        return false;
-    }
-    // if return false means need to stop event bubbling.
-    bool HandleEvent(const TouchEvent& point) override
-    {
-        return false;
-    }
+  bool DispatchEvent(const TouchEvent &point) override { return false; }
+  // if return false means need to stop event bubbling.
+  bool HandleEvent(const TouchEvent &point) override { return false; }
 
 private:
-    WeakPtr<NG::FrameNode> hoverNode_;
+  WeakPtr<NG::FrameNode> hoverNode_;
 };
 
 using MouseTestResult = std::list<RefPtr<MouseEventTarget>>;

@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <memory>
 #include "gtest/gtest.h"
+#include <memory>
 
 #include "draw/surface.h"
 #include "effect/color_space.h"
@@ -28,10 +28,10 @@ namespace Rosen {
 namespace Drawing {
 class SurfaceTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SurfaceTest::SetUpTestCase() {}
@@ -45,10 +45,9 @@ void SurfaceTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require:I774GD
  */
-HWTEST_F(SurfaceTest, Surface001, TestSize.Level1)
-{
-    auto surface = std::make_unique<Surface>();
-    ASSERT_TRUE(surface != nullptr);
+HWTEST_F(SurfaceTest, Surface001, TestSize.Level1) {
+  auto surface = std::make_unique<Surface>();
+  ASSERT_TRUE(surface != nullptr);
 }
 
 /**
@@ -57,12 +56,11 @@ HWTEST_F(SurfaceTest, Surface001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I774GD
  */
-HWTEST_F(SurfaceTest, SurfaceBind001, TestSize.Level1)
-{
-    auto surface = std::make_unique<Surface>();
-    ASSERT_TRUE(surface != nullptr);
-    Bitmap bitmap;
-    ASSERT_FALSE(surface->Bind(bitmap));
+HWTEST_F(SurfaceTest, SurfaceBind001, TestSize.Level1) {
+  auto surface = std::make_unique<Surface>();
+  ASSERT_TRUE(surface != nullptr);
+  Bitmap bitmap;
+  ASSERT_FALSE(surface->Bind(bitmap));
 }
 
 /**
@@ -71,14 +69,13 @@ HWTEST_F(SurfaceTest, SurfaceBind001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I774GD
  */
-HWTEST_F(SurfaceTest, SurfaceBind002, TestSize.Level1)
-{
-    auto surface = std::make_unique<Surface>();
-    ASSERT_TRUE(surface != nullptr);
-    Bitmap bitmap;
-    BitmapFormat bitmapFormat { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
-    bitmap.Build(10, 10, bitmapFormat);
-    ASSERT_TRUE(surface->Bind(bitmap));
+HWTEST_F(SurfaceTest, SurfaceBind002, TestSize.Level1) {
+  auto surface = std::make_unique<Surface>();
+  ASSERT_TRUE(surface != nullptr);
+  Bitmap bitmap;
+  BitmapFormat bitmapFormat{COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+  bitmap.Build(10, 10, bitmapFormat);
+  ASSERT_TRUE(surface->Bind(bitmap));
 }
 
 #ifdef ACE_ENABLE_GPU
@@ -88,12 +85,11 @@ HWTEST_F(SurfaceTest, SurfaceBind002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I774GD
  */
-HWTEST_F(SurfaceTest, SurfaceBind003, TestSize.Level1)
-{
-    auto surface = std::make_unique<Surface>();
-    ASSERT_TRUE(surface != nullptr);
-    Image image;
-    ASSERT_FALSE(surface->Bind(image));
+HWTEST_F(SurfaceTest, SurfaceBind003, TestSize.Level1) {
+  auto surface = std::make_unique<Surface>();
+  ASSERT_TRUE(surface != nullptr);
+  Image image;
+  ASSERT_FALSE(surface->Bind(image));
 }
 
 /**
@@ -102,18 +98,17 @@ HWTEST_F(SurfaceTest, SurfaceBind003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I774GD
  */
-HWTEST_F(SurfaceTest, SurfaceBind004, TestSize.Level1)
-{
-    auto surface = std::make_unique<Surface>();
-    ASSERT_TRUE(surface != nullptr);
-    FrameBuffer info;
-    ASSERT_FALSE(surface->Bind(info));
+HWTEST_F(SurfaceTest, SurfaceBind004, TestSize.Level1) {
+  auto surface = std::make_unique<Surface>();
+  ASSERT_TRUE(surface != nullptr);
+  FrameBuffer info;
+  ASSERT_FALSE(surface->Bind(info));
 
-    info.gpuContext = std::make_shared<GPUContext>();
-    ASSERT_FALSE(surface->Bind(info));
+  info.gpuContext = std::make_shared<GPUContext>();
+  ASSERT_FALSE(surface->Bind(info));
 
-    info.colorSpace = ColorSpace::CreateSRGB();
-    ASSERT_FALSE(surface->Bind(info));
+  info.colorSpace = ColorSpace::CreateSRGB();
+  ASSERT_FALSE(surface->Bind(info));
 }
 #endif
 
@@ -123,12 +118,11 @@ HWTEST_F(SurfaceTest, SurfaceBind004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I774GD
  */
-HWTEST_F(SurfaceTest, GetCanvas001, TestSize.Level1)
-{
-    auto surface = std::make_unique<Surface>();
-    ASSERT_TRUE(surface != nullptr);
-    auto ret = surface->GetCanvas();
-    ASSERT_EQ(ret, nullptr);
+HWTEST_F(SurfaceTest, GetCanvas001, TestSize.Level1) {
+  auto surface = std::make_unique<Surface>();
+  ASSERT_TRUE(surface != nullptr);
+  auto ret = surface->GetCanvas();
+  ASSERT_EQ(ret, nullptr);
 }
 
 /**
@@ -137,16 +131,15 @@ HWTEST_F(SurfaceTest, GetCanvas001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I774GD
  */
-HWTEST_F(SurfaceTest, GetCanvas002, TestSize.Level1)
-{
-    auto surface = std::make_unique<Surface>();
-    ASSERT_TRUE(surface != nullptr);
-    Bitmap bitmap;
-    BitmapFormat bitmapFormat { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
-    bitmap.Build(10, 10, bitmapFormat);
-    ASSERT_TRUE(surface->Bind(bitmap));
-    auto ret = surface->GetCanvas();
-    ASSERT_TRUE(ret != nullptr);
+HWTEST_F(SurfaceTest, GetCanvas002, TestSize.Level1) {
+  auto surface = std::make_unique<Surface>();
+  ASSERT_TRUE(surface != nullptr);
+  Bitmap bitmap;
+  BitmapFormat bitmapFormat{COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+  bitmap.Build(10, 10, bitmapFormat);
+  ASSERT_TRUE(surface->Bind(bitmap));
+  auto ret = surface->GetCanvas();
+  ASSERT_TRUE(ret != nullptr);
 }
 
 /**
@@ -155,12 +148,11 @@ HWTEST_F(SurfaceTest, GetCanvas002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I774GD
  */
-HWTEST_F(SurfaceTest, GetImageSnapshot001, TestSize.Level1)
-{
-    auto surface = std::make_unique<Surface>();
-    ASSERT_TRUE(surface != nullptr);
-    auto ret = surface->GetImageSnapshot();
-    ASSERT_EQ(ret, nullptr);
+HWTEST_F(SurfaceTest, GetImageSnapshot001, TestSize.Level1) {
+  auto surface = std::make_unique<Surface>();
+  ASSERT_TRUE(surface != nullptr);
+  auto ret = surface->GetImageSnapshot();
+  ASSERT_EQ(ret, nullptr);
 }
 
 /**
@@ -169,16 +161,15 @@ HWTEST_F(SurfaceTest, GetImageSnapshot001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I774GD
  */
-HWTEST_F(SurfaceTest, GetImageSnapshot002, TestSize.Level1)
-{
-    auto surface = std::make_unique<Surface>();
-    ASSERT_TRUE(surface != nullptr);
-    Bitmap bitmap;
-    BitmapFormat bitmapFormat { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
-    bitmap.Build(10, 10, bitmapFormat);
-    ASSERT_TRUE(surface->Bind(bitmap));
-    auto ret = surface->GetImageSnapshot();
-    ASSERT_TRUE(ret != nullptr);
+HWTEST_F(SurfaceTest, GetImageSnapshot002, TestSize.Level1) {
+  auto surface = std::make_unique<Surface>();
+  ASSERT_TRUE(surface != nullptr);
+  Bitmap bitmap;
+  BitmapFormat bitmapFormat{COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+  bitmap.Build(10, 10, bitmapFormat);
+  ASSERT_TRUE(surface->Bind(bitmap));
+  auto ret = surface->GetImageSnapshot();
+  ASSERT_TRUE(ret != nullptr);
 }
 
 /**
@@ -187,13 +178,12 @@ HWTEST_F(SurfaceTest, GetImageSnapshot002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I774GD
  */
-HWTEST_F(SurfaceTest, GetImageSnapshot003, TestSize.Level1)
-{
-    auto surface = std::make_unique<Surface>();
-    ASSERT_TRUE(surface != nullptr);
-    RectI bounds;
-    auto ret = surface->GetImageSnapshot(bounds);
-    ASSERT_EQ(ret, nullptr);
+HWTEST_F(SurfaceTest, GetImageSnapshot003, TestSize.Level1) {
+  auto surface = std::make_unique<Surface>();
+  ASSERT_TRUE(surface != nullptr);
+  RectI bounds;
+  auto ret = surface->GetImageSnapshot(bounds);
+  ASSERT_EQ(ret, nullptr);
 }
 
 /**
@@ -202,36 +192,35 @@ HWTEST_F(SurfaceTest, GetImageSnapshot003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I774GD
  */
-HWTEST_F(SurfaceTest, GetImageSnapshot004, TestSize.Level1)
-{
-    auto surface = std::make_unique<Surface>();
-    ASSERT_TRUE(surface != nullptr);
-    Bitmap bitmap;
-    BitmapFormat bitmapFormat { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
-    bitmap.Build(10, 10, bitmapFormat);
-    ASSERT_TRUE(surface->Bind(bitmap));
-    RectI bounds(1, 1, 15, 20);
-    auto ret = surface->GetImageSnapshot(bounds);
-    ASSERT_TRUE(ret != nullptr);
+HWTEST_F(SurfaceTest, GetImageSnapshot004, TestSize.Level1) {
+  auto surface = std::make_unique<Surface>();
+  ASSERT_TRUE(surface != nullptr);
+  Bitmap bitmap;
+  BitmapFormat bitmapFormat{COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+  bitmap.Build(10, 10, bitmapFormat);
+  ASSERT_TRUE(surface->Bind(bitmap));
+  RectI bounds(1, 1, 15, 20);
+  auto ret = surface->GetImageSnapshot(bounds);
+  ASSERT_TRUE(ret != nullptr);
 }
 
 /**
  * @tc.name: GetImageSnapshot005
- * @tc.desc: Test for geting Image capturing Surface contents, when bounds does not intersect the surface.
+ * @tc.desc: Test for geting Image capturing Surface contents, when bounds does
+ * not intersect the surface.
  * @tc.type: FUNC
  * @tc.require:I774GD
  */
-HWTEST_F(SurfaceTest, GetImageSnapshot005, TestSize.Level1)
-{
-    auto surface = std::make_unique<Surface>();
-    ASSERT_TRUE(surface != nullptr);
-    Bitmap bitmap;
-    BitmapFormat bitmapFormat { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
-    bitmap.Build(10, 10, bitmapFormat);
-    ASSERT_TRUE(surface->Bind(bitmap));
-    RectI bounds(70, 75, 100, 100);
-    auto ret = surface->GetImageSnapshot(bounds);
-    ASSERT_TRUE(ret == nullptr);
+HWTEST_F(SurfaceTest, GetImageSnapshot005, TestSize.Level1) {
+  auto surface = std::make_unique<Surface>();
+  ASSERT_TRUE(surface != nullptr);
+  Bitmap bitmap;
+  BitmapFormat bitmapFormat{COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+  bitmap.Build(10, 10, bitmapFormat);
+  ASSERT_TRUE(surface->Bind(bitmap));
+  RectI bounds(70, 75, 100, 100);
+  auto ret = surface->GetImageSnapshot(bounds);
+  ASSERT_TRUE(ret == nullptr);
 }
 } // namespace Drawing
 } // namespace Rosen

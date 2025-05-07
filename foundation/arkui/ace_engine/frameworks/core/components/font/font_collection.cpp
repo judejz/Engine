@@ -21,12 +21,11 @@
 
 namespace OHOS::Ace {
 
-FontCollection* FontCollection::GetInstance()
-{
+FontCollection *FontCollection::GetInstance() {
 #ifdef ENABLE_ROSEN_BACKEND
-    return &RosenFontCollection::GetInstance();
+  return &RosenFontCollection::GetInstance();
 #else
-    return nullptr;
+  return nullptr;
 #endif
 }
 

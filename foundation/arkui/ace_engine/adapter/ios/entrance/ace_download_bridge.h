@@ -16,16 +16,16 @@
 #ifndef FOUNDATION_ACE_ADAPTER_IOS_ENTRANCE_ACE_DOWNLOAD_BRIDGE_H
 #define FOUNDATION_ACE_ADAPTER_IOS_ENTRANCE_ACE_DOWNLOAD_BRIDGE_H
 
-#include <memory>
 #include <map>
+#include <memory>
 
 namespace OHOS::Ace::Platform {
 class AceDownloadBridge {
 public:
-    AceDownloadBridge() = delete;
-    ~AceDownloadBridge() = delete;
+  AceDownloadBridge() = delete;
+  ~AceDownloadBridge() = delete;
 
-    static bool download(const std::string& url, std::vector<uint8_t>& dataOut);
+  static bool download(const std::string &url, std::vector<uint8_t> &dataOut);
 };
 } // namespace OHOS::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_IOS_ACE_DOWNLOAD_BRIDGE_H

@@ -19,19 +19,17 @@ namespace OHOS {
 namespace Rosen {
 class VisualEffectPara {
 public:
-    enum ParaType {
-        NONE,
-        BACKGROUND_COLOR_EFFECT,
-    };
+  enum ParaType {
+    NONE,
+    BACKGROUND_COLOR_EFFECT,
+  };
 
-    VisualEffectPara()  = default;
-    virtual ~VisualEffectPara() = default;
-    ParaType GetParaType()
-    {
-        return type_;
-    }
+  VisualEffectPara() = default;
+  virtual ~VisualEffectPara() = default;
+  ParaType GetParaType() { return type_; }
+
 protected:
-    ParaType type_;
+  ParaType type_;
 };
 } // namespace Rosen
 } // namespace OHOS

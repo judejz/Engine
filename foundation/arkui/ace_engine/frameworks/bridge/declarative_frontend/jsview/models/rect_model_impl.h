@@ -22,13 +22,14 @@ namespace OHOS::Ace::Framework {
 
 class RectModelImpl : public OHOS::Ace::RectModel {
 public:
-    void Create() override;
-    void SetRadiusWidth(const Dimension& value) override;
-    void SetRadiusHeight(const Dimension& value) override;
-    void SetRadiusValue(const Dimension& radiusX, const Dimension& radiusY, int32_t index) override;
-    void SetShapeRectRadius(
-        const RefPtr<ShapeRect>& shapeRect, const Dimension& radiusX, const Dimension& radiusY, int32_t index) override
-    {}
+  void Create() override;
+  void SetRadiusWidth(const Dimension &value) override;
+  void SetRadiusHeight(const Dimension &value) override;
+  void SetRadiusValue(const Dimension &radiusX, const Dimension &radiusY,
+                      int32_t index) override;
+  void SetShapeRectRadius(const RefPtr<ShapeRect> &shapeRect,
+                          const Dimension &radiusX, const Dimension &radiusY,
+                          int32_t index) override {}
 };
 
 } // namespace OHOS::Ace::Framework

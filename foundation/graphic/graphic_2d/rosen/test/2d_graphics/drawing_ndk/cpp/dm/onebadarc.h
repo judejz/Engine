@@ -19,10 +19,10 @@
 
 class OneBadArc : public TestBase {
 public:
-    OneBadArc();
-    ~OneBadArc() override {};
+  OneBadArc();
+  ~OneBadArc() override{};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
 };
 #endif // ONEBADARC_H

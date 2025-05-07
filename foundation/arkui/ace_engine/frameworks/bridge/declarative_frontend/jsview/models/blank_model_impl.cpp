@@ -20,39 +20,35 @@
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
 namespace OHOS::Ace::Framework {
-void BlankModelImpl::Create()
-{
-    auto specializedBox = AceType::MakeRefPtr<OHOS::Ace::BoxComponent>();
+void BlankModelImpl::Create() {
+  auto specializedBox = AceType::MakeRefPtr<OHOS::Ace::BoxComponent>();
 
-    // specialized component should be firstly pushed.
-    ViewStackProcessor::GetInstance()->ClaimElementId(specializedBox);
-    ViewStackProcessor::GetInstance()->Push(specializedBox);
+  // specialized component should be firstly pushed.
+  ViewStackProcessor::GetInstance()->ClaimElementId(specializedBox);
+  ViewStackProcessor::GetInstance()->Push(specializedBox);
 
-    // Blank fill the remain space.
-    auto flexItem = ViewStackProcessor::GetInstance()->GetFlexItemComponent();
-    flexItem->SetFlexGrow(1);
-    flexItem->SetFlexShrink(0);
-    flexItem->SetMustStretch(true);
+  // Blank fill the remain space.
+  auto flexItem = ViewStackProcessor::GetInstance()->GetFlexItemComponent();
+  flexItem->SetFlexGrow(1);
+  flexItem->SetFlexShrink(0);
+  flexItem->SetMustStretch(true);
 }
 
-void BlankModelImpl::SetBlankMin(const Dimension& blankMin)
-{
-    auto flexItem = ViewStackProcessor::GetInstance()->GetFlexItemComponent();
-    flexItem->SetFlexBasis(blankMin.IsValid() ? blankMin : Dimension());
+void BlankModelImpl::SetBlankMin(const Dimension &blankMin) {
+  auto flexItem = ViewStackProcessor::GetInstance()->GetFlexItemComponent();
+  flexItem->SetFlexBasis(blankMin.IsValid() ? blankMin : Dimension());
 }
 
-void BlankModelImpl::SetHeight(const Dimension& height)
-{
-    auto flexItem = ViewStackProcessor::GetInstance()->GetFlexItemComponent();
-    if (height > flexItem->GetFlexBasis()) {
-        flexItem->SetFlexBasis(height);
-    }
+void BlankModelImpl::SetHeight(const Dimension &height) {
+  auto flexItem = ViewStackProcessor::GetInstance()->GetFlexItemComponent();
+  if (height > flexItem->GetFlexBasis()) {
+    flexItem->SetFlexBasis(height);
+  }
 }
 
-void BlankModelImpl::SetColor(const Color& color)
-{
-    auto blank = ViewStackProcessor::GetInstance()->GetBoxComponent();
-    CHECK_NULL_VOID(blank);
-    blank->SetColor(color);
+void BlankModelImpl::SetColor(const Color &color) {
+  auto blank = ViewStackProcessor::GetInstance()->GetBoxComponent();
+  CHECK_NULL_VOID(blank);
+  blank->SetColor(color);
 }
 } // namespace OHOS::Ace::Framework

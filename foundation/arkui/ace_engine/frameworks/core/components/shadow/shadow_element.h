@@ -21,7 +21,7 @@
 namespace OHOS::Ace {
 
 class ShadowElement : public RenderElement {
-    DECLARE_ACE_TYPE(ShadowElement, RenderElement);
+  DECLARE_ACE_TYPE(ShadowElement, RenderElement);
 };
 
 } // namespace OHOS::Ace

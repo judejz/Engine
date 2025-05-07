@@ -31,19 +31,25 @@
 
 namespace OHOS::Ace {
 class DebugBoundaryPainter : public virtual AceType {
-    DECLARE_ACE_TYPE(DebugBoundaryPainter, AceType);
+  DECLARE_ACE_TYPE(DebugBoundaryPainter, AceType);
+
 public:
 #ifndef USE_ROSEN_DRAWING
-    static void PaintDebugBoundary(SkCanvas* canvas, const Offset& offset, const Size& layoutSize);
-    static void PaintDebugMargin(SkCanvas* canvas, const Offset& offset, const Size& layoutSize, const EdgePx& margin);
-    static void PaintDebugCorner(SkCanvas* canvas, const Offset& offset, const Size& layoutSize);
+  static void PaintDebugBoundary(SkCanvas *canvas, const Offset &offset,
+                                 const Size &layoutSize);
+  static void PaintDebugMargin(SkCanvas *canvas, const Offset &offset,
+                               const Size &layoutSize, const EdgePx &margin);
+  static void PaintDebugCorner(SkCanvas *canvas, const Offset &offset,
+                               const Size &layoutSize);
 #else
-    static void PaintDebugBoundary(RSCanvas* canvas, const Offset& offset, const Size& layoutSize);
-    static void PaintDebugMargin(RSCanvas* canvas, const Offset& offset,
-        const Size& layoutSize, const EdgePx& margin);
-    static void PaintDebugCorner(RSCanvas* canvas, const Offset& offset, const Size& layoutSize);
+  static void PaintDebugBoundary(RSCanvas *canvas, const Offset &offset,
+                                 const Size &layoutSize);
+  static void PaintDebugMargin(RSCanvas *canvas, const Offset &offset,
+                               const Size &layoutSize, const EdgePx &margin);
+  static void PaintDebugCorner(RSCanvas *canvas, const Offset &offset,
+                               const Size &layoutSize);
 #endif
 };
-}
+} // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PAINTER_ROSEN_DEBUG_BOUNDARY_PAINTER_H

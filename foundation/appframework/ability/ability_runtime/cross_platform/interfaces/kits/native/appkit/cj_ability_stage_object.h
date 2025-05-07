@@ -27,51 +27,55 @@
 #define CJ_EXPORT __attribute__((visibility("default")))
 #endif
 
-using AbilityStageHandle = void*;
+using AbilityStageHandle = void *;
 
 extern "C" {
 struct CJConfiguration {
-    int32_t colorMode;
-    int32_t direction;
-    int32_t displayId;
-    int32_t screenDensity;
-    bool isValid;
-    const char* language;
+  int32_t colorMode;
+  int32_t direction;
+  int32_t displayId;
+  int32_t screenDensity;
+  bool isValid;
+  const char *language;
 };
 
 struct CJAbilityStageFuncs {
-    int64_t (*LoadAbilityStage)(const char* moduleName);
-    void (*ReleaseAbilityStage)(int64_t handle);
-    void (*AbilityStageOnCreate)(int64_t handle);
-    char* (*AbilityStageOnAcceptWant)(int64_t handle, OHOS::AAFwk::Want* want);
-    void (*AbilityStageOnConfigurationUpdated)(int64_t id, CJConfiguration configuration);
-    void (*AbilityStageOnMemoryLevel)(int64_t id, int32_t level);
-    void (*AbilityStageInit)(int64_t id, void* abilityStage);
+  int64_t (*LoadAbilityStage)(const char *moduleName);
+  void (*ReleaseAbilityStage)(int64_t handle);
+  void (*AbilityStageOnCreate)(int64_t handle);
+  char *(*AbilityStageOnAcceptWant)(int64_t handle, OHOS::AAFwk::Want *want);
+  void (*AbilityStageOnConfigurationUpdated)(int64_t id,
+                                             CJConfiguration configuration);
+  void (*AbilityStageOnMemoryLevel)(int64_t id, int32_t level);
+  void (*AbilityStageInit)(int64_t id, void *abilityStage);
 };
 
-CJ_EXPORT void RegisterCJAbilityStageFuncs(void (*registerFunc)(CJAbilityStageFuncs* result));
+CJ_EXPORT void
+RegisterCJAbilityStageFuncs(void (*registerFunc)(CJAbilityStageFuncs *result));
 }
 
 namespace OHOS {
 namespace AbilityRuntime {
 class CJAbilityStageObject {
 public:
-    static std::shared_ptr<CJAbilityStageObject> LoadModule(const std::string& moduleName);
+  static std::shared_ptr<CJAbilityStageObject>
+  LoadModule(const std::string &moduleName);
 
-    explicit CJAbilityStageObject(int64_t id) : id_(id) {}
-    ~CJAbilityStageObject();
+  explicit CJAbilityStageObject(int64_t id) : id_(id) {}
+  ~CJAbilityStageObject();
 
-    void Init(AbilityStageHandle abilityStage) const;
-    void OnCreate() const;
-    std::string OnAcceptWant(const AAFwk::Want& want) const;
-    void OnConfigurationUpdated(const std::shared_ptr<AbilityRuntime::Platform::Configuration>& configuration) const;
-    void OnMemoryLevel(int32_t level) const;
+  void Init(AbilityStageHandle abilityStage) const;
+  void OnCreate() const;
+  std::string OnAcceptWant(const AAFwk::Want &want) const;
+  void OnConfigurationUpdated(
+      const std::shared_ptr<AbilityRuntime::Platform::Configuration>
+          &configuration) const;
+  void OnMemoryLevel(int32_t level) const;
 
 private:
-    int64_t id_;
+  int64_t id_;
 };
 } // namespace AbilityRuntime
 } // namespace OHOS
 
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_APPKIT_CJ_ABILITY_STAGE_OBJECT_H
- 

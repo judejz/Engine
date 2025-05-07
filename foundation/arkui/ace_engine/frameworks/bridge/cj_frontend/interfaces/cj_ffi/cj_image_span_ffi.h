@@ -17,27 +17,32 @@
 #define OHOS_ACE_FRAMEWORK_CJ_IMAGE_SPAN_FFI_H
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
-#include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_image_ffi.h"
+#include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 struct CBorderRadiuses {
-    double topLeftRadiuses;
-    int32_t topLeftUnit;
-    double topRightRadiuses;
-    int32_t topRightUnit;
-    double bottomLeftRadiuses;
-    int32_t bottomLeftUnit;
-    double bottomRightRadiuses;
-    int32_t bottomRightUnit;
+  double topLeftRadiuses;
+  int32_t topLeftUnit;
+  double topRightRadiuses;
+  int32_t topRightUnit;
+  double bottomLeftRadiuses;
+  int32_t bottomLeftUnit;
+  double bottomRightRadiuses;
+  int32_t bottomRightUnit;
 };
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkImageSpanCreateWithUrl(const char* url);
-CJ_EXPORT void FfiOHOSAceFrameworkImageSpanCreateWithPixelMap(int64_t pixelMapId);
+CJ_EXPORT void FfiOHOSAceFrameworkImageSpanCreateWithUrl(const char *url);
+CJ_EXPORT void
+FfiOHOSAceFrameworkImageSpanCreateWithPixelMap(int64_t pixelMapId);
 CJ_EXPORT void FfiOHOSAceFrameworkImageSpanVerticalAlign(int32_t value);
 CJ_EXPORT void FfiOHOSAceFrameworkImageSpanObjectFit(int32_t value);
-CJ_EXPORT void FfiOHOSAceFrameworkImageSpanTextBackgroundStyle(uint32_t color, double radius, int32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkImageSpanTextBackgroundStyleBorder(uint32_t color, CBorderRadiuses radius);
+CJ_EXPORT void FfiOHOSAceFrameworkImageSpanTextBackgroundStyle(uint32_t color,
+                                                               double radius,
+                                                               int32_t unit);
+CJ_EXPORT void
+FfiOHOSAceFrameworkImageSpanTextBackgroundStyleBorder(uint32_t color,
+                                                      CBorderRadiuses radius);
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_IMAGE_SPAN_FFI_H

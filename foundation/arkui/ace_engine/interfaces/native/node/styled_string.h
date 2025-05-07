@@ -24,17 +24,17 @@ extern "C" {
 #endif
 
 struct ArkUI_SpanItem {
-    void* textStyle = nullptr;
-    std::string content;
-    void* placeholder = nullptr;
+  void *textStyle = nullptr;
+  std::string content;
+  void *placeholder = nullptr;
 };
 
 struct ArkUI_StyledString {
-    void* builder = nullptr;
-    void* paragraph = nullptr;
-    void* paragraphStyle = nullptr;
-    std::vector<ArkUI_SpanItem*> items;
-    std::stack<void*> styles;
+  void *builder = nullptr;
+  void *paragraph = nullptr;
+  void *paragraphStyle = nullptr;
+  std::vector<ArkUI_SpanItem *> items;
+  std::stack<void *> styles;
 };
 
 #ifdef __cplusplus

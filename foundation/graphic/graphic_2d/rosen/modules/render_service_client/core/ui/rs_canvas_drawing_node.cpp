@@ -26,129 +26,148 @@
 
 namespace OHOS {
 namespace Rosen {
-RSCanvasDrawingNode::RSCanvasDrawingNode(bool isRenderServiceNode, bool isTextureExportNode)
+RSCanvasDrawingNode::RSCanvasDrawingNode(bool isRenderServiceNode,
+                                         bool isTextureExportNode)
     : RSCanvasNode(isRenderServiceNode, isTextureExportNode) {}
 
 RSCanvasDrawingNode::~RSCanvasDrawingNode() {}
 
-RSCanvasDrawingNode::SharedPtr RSCanvasDrawingNode::Create(bool isRenderServiceNode, bool isTextureExportNode)
-{
-    SharedPtr node(new RSCanvasDrawingNode(isRenderServiceNode, isTextureExportNode));
-    RSNodeMap::MutableInstance().RegisterNode(node);
+RSCanvasDrawingNode::SharedPtr
+RSCanvasDrawingNode::Create(bool isRenderServiceNode,
+                            bool isTextureExportNode) {
+  SharedPtr node(
+      new RSCanvasDrawingNode(isRenderServiceNode, isTextureExportNode));
+  RSNodeMap::MutableInstance().RegisterNode(node);
 
-    auto transactionProxy = RSTransactionProxy::GetInstance();
-    if (!transactionProxy) {
-        return node;
-    }
-
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSCanvasDrawingNodeCreate>(node->GetId(), isTextureExportNode);
-    transactionProxy->AddCommand(command, node->IsRenderServiceNode());
+  auto transactionProxy = RSTransactionProxy::GetInstance();
+  if (!transactionProxy) {
     return node;
+  }
+
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSCanvasDrawingNodeCreate>(node->GetId(),
+                                                  isTextureExportNode);
+  transactionProxy->AddCommand(command, node->IsRenderServiceNode());
+  return node;
 }
 
-bool RSCanvasDrawingNode::ResetSurface(int width, int height)
-{
-    auto transactionProxy = RSTransactionProxy::GetInstance();
-    if (!transactionProxy) {
-        return false;
-    }
-    std::unique_ptr<RSCommand> command = std::make_unique<RSCanvasDrawingNodeResetSurface>(GetId(), width, height);
-    transactionProxy->AddCommand(command, IsRenderServiceNode());
-    return true;
+bool RSCanvasDrawingNode::ResetSurface(int width, int height) {
+  auto transactionProxy = RSTransactionProxy::GetInstance();
+  if (!transactionProxy) {
+    return false;
+  }
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSCanvasDrawingNodeResetSurface>(GetId(), width, height);
+  transactionProxy->AddCommand(command, IsRenderServiceNode());
+  return true;
 }
 
-void RSCanvasDrawingNode::CreateTextureExportRenderNodeInRT()
-{
-    std::unique_ptr<RSCommand> command = std::make_unique<RSCanvasDrawingNodeCreate>(GetId(), true);
-    auto transactionProxy = RSTransactionProxy::GetInstance();
-    if (transactionProxy != nullptr) {
-        transactionProxy->AddCommand(command, false);
-    }
+void RSCanvasDrawingNode::CreateTextureExportRenderNodeInRT() {
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSCanvasDrawingNodeCreate>(GetId(), true);
+  auto transactionProxy = RSTransactionProxy::GetInstance();
+  if (transactionProxy != nullptr) {
+    transactionProxy->AddCommand(command, false);
+  }
 }
 
-bool RSCanvasDrawingNode::GetBitmap(Drawing::Bitmap& bitmap,
-    std::shared_ptr<Drawing::DrawCmdList> drawCmdList, const Drawing::Rect* rect)
-{
-    if (IsUniRenderEnabled()) {
-        auto renderServiceClient =
-            std::static_pointer_cast<RSRenderServiceClient>(RSIRenderClient::CreateRenderServiceClient());
-        if (renderServiceClient == nullptr) {
-            ROSEN_LOGE("RSCanvasDrawingNode::GetBitmap renderServiceClient is nullptr!");
-            return false;
-        }
-        bool ret = renderServiceClient->GetBitmap(GetId(), bitmap);
-        if (!ret) {
-            ROSEN_LOGE("RSCanvasDrawingNode::GetBitmap GetBitmap failed");
-            return ret;
-        }
-    } else {
-        auto node =
-            RSRenderThread::Instance().GetContext().GetNodeMap().GetRenderNode<RSCanvasDrawingRenderNode>(GetId());
-        if (node == nullptr) {
-            RS_LOGE("RSCanvasDrawingNode::GetBitmap cannot find NodeId: [%{public}" PRIu64 "]", GetId());
-            return false;
-        }
-        if (node->GetType() != RSRenderNodeType::CANVAS_DRAWING_NODE) {
-            RS_LOGE("RSCanvasDrawingNode::GetBitmap RenderNodeType != RSRenderNodeType::CANVAS_DRAWING_NODE");
-            return false;
-        }
-        auto getBitmapTask = [&node, &bitmap]() { bitmap = node->GetBitmap(); };
-        RSRenderThread::Instance().PostSyncTask(getBitmapTask);
-        if (bitmap.IsValid()) {
-            return false;
-        }
+bool RSCanvasDrawingNode::GetBitmap(
+    Drawing::Bitmap &bitmap, std::shared_ptr<Drawing::DrawCmdList> drawCmdList,
+    const Drawing::Rect *rect) {
+  if (IsUniRenderEnabled()) {
+    auto renderServiceClient = std::static_pointer_cast<RSRenderServiceClient>(
+        RSIRenderClient::CreateRenderServiceClient());
+    if (renderServiceClient == nullptr) {
+      ROSEN_LOGE(
+          "RSCanvasDrawingNode::GetBitmap renderServiceClient is nullptr!");
+      return false;
     }
-    if (drawCmdList == nullptr) {
-        RS_LOGD("RSCanvasDrawingNode::GetBitmap drawCmdList == nullptr");
-    } else {
-        Drawing::Canvas canvas;
-        canvas.Bind(bitmap);
-        drawCmdList->Playback(canvas, rect);
+    bool ret = renderServiceClient->GetBitmap(GetId(), bitmap);
+    if (!ret) {
+      ROSEN_LOGE("RSCanvasDrawingNode::GetBitmap GetBitmap failed");
+      return ret;
     }
-    return true;
+  } else {
+    auto node = RSRenderThread::Instance()
+                    .GetContext()
+                    .GetNodeMap()
+                    .GetRenderNode<RSCanvasDrawingRenderNode>(GetId());
+    if (node == nullptr) {
+      RS_LOGE(
+          "RSCanvasDrawingNode::GetBitmap cannot find NodeId: [%{public}" PRIu64
+          "]",
+          GetId());
+      return false;
+    }
+    if (node->GetType() != RSRenderNodeType::CANVAS_DRAWING_NODE) {
+      RS_LOGE("RSCanvasDrawingNode::GetBitmap RenderNodeType != "
+              "RSRenderNodeType::CANVAS_DRAWING_NODE");
+      return false;
+    }
+    auto getBitmapTask = [&node, &bitmap]() { bitmap = node->GetBitmap(); };
+    RSRenderThread::Instance().PostSyncTask(getBitmapTask);
+    if (bitmap.IsValid()) {
+      return false;
+    }
+  }
+  if (drawCmdList == nullptr) {
+    RS_LOGD("RSCanvasDrawingNode::GetBitmap drawCmdList == nullptr");
+  } else {
+    Drawing::Canvas canvas;
+    canvas.Bind(bitmap);
+    drawCmdList->Playback(canvas, rect);
+  }
+  return true;
 }
 
-bool RSCanvasDrawingNode::GetPixelmap(std::shared_ptr<Media::PixelMap> pixelmap,
-    std::shared_ptr<Drawing::DrawCmdList> drawCmdList, const Drawing::Rect* rect)
-{
-    if (!pixelmap) {
-        RS_LOGE("RSCanvasDrawingNode::GetPixelmap: pixelmap is nullptr");
-        return false;
+bool RSCanvasDrawingNode::GetPixelmap(
+    std::shared_ptr<Media::PixelMap> pixelmap,
+    std::shared_ptr<Drawing::DrawCmdList> drawCmdList,
+    const Drawing::Rect *rect) {
+  if (!pixelmap) {
+    RS_LOGE("RSCanvasDrawingNode::GetPixelmap: pixelmap is nullptr");
+    return false;
+  }
+  if (IsUniRenderEnabled()) {
+    auto renderServiceClient = std::static_pointer_cast<RSRenderServiceClient>(
+        RSIRenderClient::CreateRenderServiceClient());
+    if (renderServiceClient == nullptr) {
+      ROSEN_LOGE(
+          "RSCanvasDrawingNode::GetPixelmap: renderServiceClient is nullptr!");
+      return false;
     }
-    if (IsUniRenderEnabled()) {
-        auto renderServiceClient =
-            std::static_pointer_cast<RSRenderServiceClient>(RSIRenderClient::CreateRenderServiceClient());
-        if (renderServiceClient == nullptr) {
-            ROSEN_LOGE("RSCanvasDrawingNode::GetPixelmap: renderServiceClient is nullptr!");
-            return false;
-        }
-        bool ret = renderServiceClient->GetPixelmap(GetId(), pixelmap, rect, drawCmdList);
-        if (!ret || !pixelmap) {
-            ROSEN_LOGD("RSCanvasDrawingNode::GetPixelmap: GetPixelmap failed");
-            return false;
-        }
-    } else {
-        auto node =
-            RSRenderThread::Instance().GetContext().GetNodeMap().GetRenderNode<RSCanvasDrawingRenderNode>(GetId());
-        if (node == nullptr) {
-            RS_LOGE("RSCanvasDrawingNode::GetPixelmap: cannot find NodeId: [%{public}" PRIu64 "]", GetId());
-            return false;
-        }
-        if (node->GetType() != RSRenderNodeType::CANVAS_DRAWING_NODE) {
-            RS_LOGE("RSCanvasDrawingNode::GetPixelmap: RenderNodeType != RSRenderNodeType::CANVAS_DRAWING_NODE");
-            return false;
-        }
-        bool ret = false;
-        auto getPixelmapTask = [&node, &pixelmap, rect, &ret, &drawCmdList]() {
-            ret = node->GetPixelmap(pixelmap, rect);
-        };
-        RSRenderThread::Instance().PostSyncTask(getPixelmapTask);
-        if (!ret || !pixelmap) {
-            return false;
-        }
+    bool ret =
+        renderServiceClient->GetPixelmap(GetId(), pixelmap, rect, drawCmdList);
+    if (!ret || !pixelmap) {
+      ROSEN_LOGD("RSCanvasDrawingNode::GetPixelmap: GetPixelmap failed");
+      return false;
     }
-    return true;
+  } else {
+    auto node = RSRenderThread::Instance()
+                    .GetContext()
+                    .GetNodeMap()
+                    .GetRenderNode<RSCanvasDrawingRenderNode>(GetId());
+    if (node == nullptr) {
+      RS_LOGE("RSCanvasDrawingNode::GetPixelmap: cannot find NodeId: "
+              "[%{public}" PRIu64 "]",
+              GetId());
+      return false;
+    }
+    if (node->GetType() != RSRenderNodeType::CANVAS_DRAWING_NODE) {
+      RS_LOGE("RSCanvasDrawingNode::GetPixelmap: RenderNodeType != "
+              "RSRenderNodeType::CANVAS_DRAWING_NODE");
+      return false;
+    }
+    bool ret = false;
+    auto getPixelmapTask = [&node, &pixelmap, rect, &ret, &drawCmdList]() {
+      ret = node->GetPixelmap(pixelmap, rect);
+    };
+    RSRenderThread::Instance().PostSyncTask(getPixelmapTask);
+    if (!ret || !pixelmap) {
+      return false;
+    }
+  }
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS

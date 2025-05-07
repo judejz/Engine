@@ -30,77 +30,83 @@ namespace NetManagerStandard {
  * @param permissionName permission name.
  * @return Returns true on success, false on failure.
  */
-bool NetManagerPermission::CheckPermission(const std::string &permissionName)
-{
-    if (permissionName.empty()) {
-        NETMGR_LOG_E("permission check failed,permission name is empty.");
-        return false;
+bool NetManagerPermission::CheckPermission(const std::string &permissionName) {
+  if (permissionName.empty()) {
+    NETMGR_LOG_E("permission check failed,permission name is empty.");
+    return false;
+  }
+  auto callerToken = IPCSkeleton::GetCallingTokenID();
+  int result = Security::AccessToken::AccessTokenKit::VerifyAccessToken(
+      callerToken, permissionName);
+  if (result != Security::AccessToken::PERMISSION_GRANTED) {
+    NETMGR_LOG_E("permission check failed, permission:%{public}s, "
+                 "callerToken:%{public}u",
+                 permissionName.c_str(), callerToken);
+    return false;
+  }
+  return true;
+}
+
+bool NetManagerPermission::CheckPermissionWithCache(
+    const std::string &permissionName) {
+  if (permissionName.empty()) {
+    NETMGR_LOG_E("permission check failed,permission name is empty.");
+    return false;
+  }
+  static std::map<uint32_t, bool> permissionMap;
+  static std::mutex mutex;
+  auto callerToken = IPCSkeleton::GetCallingTokenID();
+  {
+    std::lock_guard<std::mutex> lock(mutex);
+    auto iter = permissionMap.find(callerToken);
+    if (iter != permissionMap.end()) {
+      return iter->second;
     }
-    auto callerToken = IPCSkeleton::GetCallingTokenID();
-    int result = Security::AccessToken::AccessTokenKit::VerifyAccessToken(callerToken, permissionName);
-    if (result != Security::AccessToken::PERMISSION_GRANTED) {
-        NETMGR_LOG_E("permission check failed, permission:%{public}s, callerToken:%{public}u", permissionName.c_str(),
-                     callerToken);
-        return false;
-    }
+  }
+  bool res = Security::AccessToken::AccessTokenKit::VerifyAccessToken(
+                 callerToken, permissionName) ==
+             Security::AccessToken::PERMISSION_GRANTED;
+  {
+    std::lock_guard<std::mutex> lock(mutex);
+    permissionMap[callerToken] = res;
+  }
+  return res;
+}
+
+bool NetManagerPermission::IsSystemCaller() {
+  if (Security::AccessToken::AccessTokenKit::GetTokenTypeFlag(
+          IPCSkeleton::GetCallingTokenID()) !=
+      Security::AccessToken::ATokenTypeEnum::TOKEN_HAP) {
     return true;
+  }
+  bool checkResult =
+      Security::AccessToken::TokenIdKit::IsSystemAppByFullTokenID(
+          IPCSkeleton::GetCallingFullTokenID());
+  if (!checkResult) {
+    NETMGR_LOG_E("Caller is not allowed, need sys permissive");
+  }
+  return checkResult;
 }
 
-bool NetManagerPermission::CheckPermissionWithCache(const std::string &permissionName)
-{
-    if (permissionName.empty()) {
-        NETMGR_LOG_E("permission check failed,permission name is empty.");
-        return false;
-    }
-    static std::map<uint32_t, bool> permissionMap;
-    static std::mutex mutex;
-    auto callerToken = IPCSkeleton::GetCallingTokenID();
-    {
-        std::lock_guard<std::mutex> lock(mutex);
-        auto iter = permissionMap.find(callerToken);
-        if (iter != permissionMap.end()) {
-            return iter->second;
-        }
-    }
-    bool res = Security::AccessToken::AccessTokenKit::VerifyAccessToken(callerToken, permissionName) ==
-               Security::AccessToken::PERMISSION_GRANTED;
-    {
-        std::lock_guard<std::mutex> lock(mutex);
-        permissionMap[callerToken] = res;
-    }
-    return res;
-}
+bool NetManagerPermission::CheckNetSysInternalPermission(
+    const std::string &permissionName) {
+  if (permissionName.empty()) {
+    NETMGR_LOG_E("permission check failed,permission name is empty.");
+    return false;
+  }
 
-bool NetManagerPermission::IsSystemCaller()
-{
-    if (Security::AccessToken::AccessTokenKit::GetTokenTypeFlag(IPCSkeleton::GetCallingTokenID()) !=
-        Security::AccessToken::ATokenTypeEnum::TOKEN_HAP) {
-        return true;
-    }
-    bool checkResult =
-        Security::AccessToken::TokenIdKit::IsSystemAppByFullTokenID(IPCSkeleton::GetCallingFullTokenID());
-    if (!checkResult) {
-        NETMGR_LOG_E("Caller is not allowed, need sys permissive");
-    }
-    return checkResult;
-}
-
-bool NetManagerPermission::CheckNetSysInternalPermission(const std::string &permissionName)
-{
-    if (permissionName.empty()) {
-        NETMGR_LOG_E("permission check failed,permission name is empty.");
-        return false;
-    }
-
-    auto callerToken = IPCSkeleton::GetCallingTokenID();
-    auto tokenType = Security::AccessToken::AccessTokenKit::GetTokenTypeFlag(callerToken);
-    int result = Security::AccessToken::AccessTokenKit::VerifyAccessToken(callerToken, permissionName);
-    if (result != Security::AccessToken::PERMISSION_GRANTED) {
-        NETMGR_LOG_E("permission check failed, permission:%{public}s, callerToken:%{public}u, tokenType:%{public}d",
-                     permissionName.c_str(), callerToken, tokenType);
-        return false;
-    }
-    return true;
+  auto callerToken = IPCSkeleton::GetCallingTokenID();
+  auto tokenType =
+      Security::AccessToken::AccessTokenKit::GetTokenTypeFlag(callerToken);
+  int result = Security::AccessToken::AccessTokenKit::VerifyAccessToken(
+      callerToken, permissionName);
+  if (result != Security::AccessToken::PERMISSION_GRANTED) {
+    NETMGR_LOG_E("permission check failed, permission:%{public}s, "
+                 "callerToken:%{public}u, tokenType:%{public}d",
+                 permissionName.c_str(), callerToken, tokenType);
+    return false;
+  }
+  return true;
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

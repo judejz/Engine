@@ -44,177 +44,175 @@ constexpr int32_t NULL_VALUE = -1;
 
 class TestNG : public testing::Test {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
-    RefPtr<PaintWrapper> FlushLayoutTask(const RefPtr<FrameNode>& frameNode, bool markDirty = false);
-    RefPtr<PaintWrapper> CreateDone(const RefPtr<FrameNode>& frameNode = nullptr);
-    uint64_t GetActions(const RefPtr<AccessibilityProperty>& accessibilityProperty);
-    TouchEventInfo CreateTouchEventInfo(TouchType touchType, Offset location);
-    static RefPtr<ThemeConstants> CreateThemeConstants(const std::string& patternName);
-    void FlushExpandSafeAreaTask();
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+  RefPtr<PaintWrapper> FlushLayoutTask(const RefPtr<FrameNode> &frameNode,
+                                       bool markDirty = false);
+  RefPtr<PaintWrapper> CreateDone(const RefPtr<FrameNode> &frameNode = nullptr);
+  uint64_t
+  GetActions(const RefPtr<AccessibilityProperty> &accessibilityProperty);
+  TouchEventInfo CreateTouchEventInfo(TouchType touchType, Offset location);
+  static RefPtr<ThemeConstants>
+  CreateThemeConstants(const std::string &patternName);
+  void FlushExpandSafeAreaTask();
 
-    AssertionResult IsEqual(const SizeF& actual, const SizeF& expected)
-    {
-        if (NearEqual(actual, expected)) {
-            return AssertionSuccess();
-        }
-        return AssertionFailure() << "Actual: " << actual.ToString() << " Expected: " << expected.ToString();
+  AssertionResult IsEqual(const SizeF &actual, const SizeF &expected) {
+    if (NearEqual(actual, expected)) {
+      return AssertionSuccess();
     }
+    return AssertionFailure() << "Actual: " << actual.ToString()
+                              << " Expected: " << expected.ToString();
+  }
 
-    AssertionResult IsEqual(const OverScrollOffset& actual, const OverScrollOffset& expected)
-    {
-        if (NearEqual(actual.start, expected.start) && NearEqual(actual.end, expected.end)) {
-            return AssertionSuccess();
-        }
-        return AssertionFailure() << "Actual: "
-                                  << "{ " << actual.start << " , " << actual.end << " }"
-                                  << " Expected: "
-                                  << "{ " << expected.start << " , " << expected.end << " }";
+  AssertionResult IsEqual(const OverScrollOffset &actual,
+                          const OverScrollOffset &expected) {
+    if (NearEqual(actual.start, expected.start) &&
+        NearEqual(actual.end, expected.end)) {
+      return AssertionSuccess();
     }
+    return AssertionFailure()
+           << "Actual: "
+           << "{ " << actual.start << " , " << actual.end << " }"
+           << " Expected: "
+           << "{ " << expected.start << " , " << expected.end << " }";
+  }
 
-    AssertionResult IsEqual(const Offset& actual, const Offset& expected)
-    {
-        if (NearEqual(actual, expected)) {
-            return AssertionSuccess();
-        }
-        return AssertionFailure() << "Actual: " << actual.ToString() << " Expected: " << expected.ToString();
+  AssertionResult IsEqual(const Offset &actual, const Offset &expected) {
+    if (NearEqual(actual, expected)) {
+      return AssertionSuccess();
     }
+    return AssertionFailure() << "Actual: " << actual.ToString()
+                              << " Expected: " << expected.ToString();
+  }
 
-    AssertionResult IsEqual(const OffsetF& actual, const OffsetF& expected)
-    {
-        if (NearEqual(actual, expected)) {
-            return AssertionSuccess();
-        }
-        return AssertionFailure() << "Actual: " << actual.ToString() << " Expected: " << expected.ToString();
+  AssertionResult IsEqual(const OffsetF &actual, const OffsetF &expected) {
+    if (NearEqual(actual, expected)) {
+      return AssertionSuccess();
     }
+    return AssertionFailure() << "Actual: " << actual.ToString()
+                              << " Expected: " << expected.ToString();
+  }
 
-    AssertionResult IsEqual(const Rect& actual, const Rect& expected)
-    {
-        if (NearEqual(actual, expected)) {
-            return AssertionSuccess();
-        }
-        return AssertionFailure() << "Actual: " << actual.ToString() << " Expected: " << expected.ToString();
+  AssertionResult IsEqual(const Rect &actual, const Rect &expected) {
+    if (NearEqual(actual, expected)) {
+      return AssertionSuccess();
     }
+    return AssertionFailure() << "Actual: " << actual.ToString()
+                              << " Expected: " << expected.ToString();
+  }
 
-    AssertionResult IsEqual(const RectF& actual, const RectF& expected)
-    {
-        if (NearEqual(actual, expected)) {
-            return AssertionSuccess();
-        }
-        return AssertionFailure() << "Actual: " << actual.ToString() << " Expected: " << expected.ToString();
+  AssertionResult IsEqual(const RectF &actual, const RectF &expected) {
+    if (NearEqual(actual, expected)) {
+      return AssertionSuccess();
     }
+    return AssertionFailure() << "Actual: " << actual.ToString()
+                              << " Expected: " << expected.ToString();
+  }
 
-    AssertionResult IsEqual(const ListItemIndex& actual, const ListItemIndex& expected)
-    {
-        if (actual.index == expected.index && actual.area == expected.area &&
-            actual.indexInGroup == expected.indexInGroup) {
-            return AssertionSuccess();
-        }
-        return AssertionFailure() << "Actual: "
-                                  << "{ " << actual.index << " , " << actual.area << " , " << actual.indexInGroup
-                                  << " }"
-                                  << " Expected: "
-                                  << "{ " << expected.index << " , " << expected.area << " , " << expected.indexInGroup
-                                  << " }";
+  AssertionResult IsEqual(const ListItemIndex &actual,
+                          const ListItemIndex &expected) {
+    if (actual.index == expected.index && actual.area == expected.area &&
+        actual.indexInGroup == expected.indexInGroup) {
+      return AssertionSuccess();
     }
+    return AssertionFailure()
+           << "Actual: "
+           << "{ " << actual.index << " , " << actual.area << " , "
+           << actual.indexInGroup << " }"
+           << " Expected: "
+           << "{ " << expected.index << " , " << expected.area << " , "
+           << expected.indexInGroup << " }";
+  }
 
-    template<typename T>
-    AssertionResult IsEqual(const T& actual, const T& expected)
-    {
-        if (NearEqual(actual, expected)) {
-            return AssertionSuccess();
-        }
-        return AssertionFailure() << "Actual: " << actual << " Expected: " << expected;
+  template <typename T>
+  AssertionResult IsEqual(const T &actual, const T &expected) {
+    if (NearEqual(actual, expected)) {
+      return AssertionSuccess();
     }
+    return AssertionFailure()
+           << "Actual: " << actual << " Expected: " << expected;
+  }
 
-    RefPtr<FrameNode> GetChildFrameNode(const RefPtr<FrameNode>& frameNode, int32_t index)
-    {
-        return AceType::DynamicCast<FrameNode>(frameNode->GetChildByIndex(index));
-    }
+  RefPtr<FrameNode> GetChildFrameNode(const RefPtr<FrameNode> &frameNode,
+                                      int32_t index) {
+    return AceType::DynamicCast<FrameNode>(frameNode->GetChildByIndex(index));
+  }
 
-    RefPtr<FocusHub> GetChildFocusHub(const RefPtr<FrameNode>& frameNode, int32_t index)
-    {
-        return GetChildFrameNode(frameNode, index)->GetOrCreateFocusHub();
-    }
+  RefPtr<FocusHub> GetChildFocusHub(const RefPtr<FrameNode> &frameNode,
+                                    int32_t index) {
+    return GetChildFrameNode(frameNode, index)->GetOrCreateFocusHub();
+  }
 
-    template<typename T>
-    RefPtr<T> GetChildPattern(const RefPtr<FrameNode>& frameNode, int32_t index)
-    {
-        RefPtr<Pattern> pattern = GetChildFrameNode(frameNode, index)->GetPattern();
-        return AceType::DynamicCast<T>(pattern);
-    }
+  template <typename T>
+  RefPtr<T> GetChildPattern(const RefPtr<FrameNode> &frameNode, int32_t index) {
+    RefPtr<Pattern> pattern = GetChildFrameNode(frameNode, index)->GetPattern();
+    return AceType::DynamicCast<T>(pattern);
+  }
 
-    template<typename T>
-    RefPtr<T> GetChildLayoutProperty(const RefPtr<FrameNode>& frameNode, int32_t index)
-    {
-        RefPtr<LayoutProperty> layoutProperty = GetChildFrameNode(frameNode, index)->GetLayoutProperty();
-        return AceType::DynamicCast<T>(layoutProperty);
-    }
+  template <typename T>
+  RefPtr<T> GetChildLayoutProperty(const RefPtr<FrameNode> &frameNode,
+                                   int32_t index) {
+    RefPtr<LayoutProperty> layoutProperty =
+        GetChildFrameNode(frameNode, index)->GetLayoutProperty();
+    return AceType::DynamicCast<T>(layoutProperty);
+  }
 
-    template<typename T>
-    RefPtr<T> GetChildAccessibilityProperty(const RefPtr<FrameNode>& frameNode, int32_t index)
-    {
-        return GetChildFrameNode(frameNode, index)->GetAccessibilityProperty<T>();
-    }
+  template <typename T>
+  RefPtr<T> GetChildAccessibilityProperty(const RefPtr<FrameNode> &frameNode,
+                                          int32_t index) {
+    return GetChildFrameNode(frameNode, index)->GetAccessibilityProperty<T>();
+  }
 
-    template<typename T>
-    RefPtr<T> GetChildEventHub(const RefPtr<FrameNode>& frameNode, int32_t index)
-    {
-        return GetChildFrameNode(frameNode, index)->GetEventHub<T>();
-    }
+  template <typename T>
+  RefPtr<T> GetChildEventHub(const RefPtr<FrameNode> &frameNode,
+                             int32_t index) {
+    return GetChildFrameNode(frameNode, index)->GetEventHub<T>();
+  }
 
-    RectF GetChildRect(const RefPtr<FrameNode>& frameNode, int32_t index)
-    {
-        return GetChildFrameNode(frameNode, index)->GetGeometryNode()->GetFrameRect();
-    }
+  RectF GetChildRect(const RefPtr<FrameNode> &frameNode, int32_t index) {
+    return GetChildFrameNode(frameNode, index)
+        ->GetGeometryNode()
+        ->GetFrameRect();
+  }
 
-    SizeF GetChildSize(const RefPtr<FrameNode>& frameNode, int32_t index)
-    {
-        return GetChildFrameNode(frameNode, index)->GetGeometryNode()->GetFrameSize();
-    }
+  SizeF GetChildSize(const RefPtr<FrameNode> &frameNode, int32_t index) {
+    return GetChildFrameNode(frameNode, index)
+        ->GetGeometryNode()
+        ->GetFrameSize();
+  }
 
-    OffsetF GetChildOffset(const RefPtr<FrameNode>& frameNode, int32_t index)
-    {
-        return GetChildFrameNode(frameNode, index)->GetGeometryNode()->GetFrameOffset();
-    }
+  OffsetF GetChildOffset(const RefPtr<FrameNode> &frameNode, int32_t index) {
+    return GetChildFrameNode(frameNode, index)
+        ->GetGeometryNode()
+        ->GetFrameOffset();
+  }
 
-    float GetChildX(const RefPtr<FrameNode>& frameNode, int32_t index)
-    {
-        return GetChildRect(frameNode, index).GetX();
-    }
+  float GetChildX(const RefPtr<FrameNode> &frameNode, int32_t index) {
+    return GetChildRect(frameNode, index).GetX();
+  }
 
-    float GetChildY(const RefPtr<FrameNode>& frameNode, int32_t index)
-    {
-        return GetChildRect(frameNode, index).GetY();
-    }
+  float GetChildY(const RefPtr<FrameNode> &frameNode, int32_t index) {
+    return GetChildRect(frameNode, index).GetY();
+  }
 
-    float GetChildWidth(const RefPtr<FrameNode>& frameNode, int32_t index)
-    {
-        return GetChildRect(frameNode, index).Width();
-    }
+  float GetChildWidth(const RefPtr<FrameNode> &frameNode, int32_t index) {
+    return GetChildRect(frameNode, index).Width();
+  }
 
-    float GetChildHeight(const RefPtr<FrameNode>& frameNode, int32_t index)
-    {
-        return GetChildRect(frameNode, index).Height();
-    }
+  float GetChildHeight(const RefPtr<FrameNode> &frameNode, int32_t index) {
+    return GetChildRect(frameNode, index).Height();
+  }
 
-    void ClearOldNodes()
-    {
-        ElementRegister::GetInstance()->Clear();
-    }
+  void ClearOldNodes() { ElementRegister::GetInstance()->Clear(); }
 
-    ElementIdType GetElmtId()
-    {
-        elmtId_++;
-        return elmtId_;
-    }
+  ElementIdType GetElmtId() {
+    elmtId_++;
+    return elmtId_;
+  }
 
-    void ResetElmtId()
-    {
-        elmtId_ = ElementRegister::UndefinedElementId;
-    }
+  void ResetElmtId() { elmtId_ = ElementRegister::UndefinedElementId; }
 
-    ElementIdType elmtId_ = ElementRegister::UndefinedElementId;
+  ElementIdType elmtId_ = ElementRegister::UndefinedElementId;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SCROLL_SCROLL_PATTERN_H

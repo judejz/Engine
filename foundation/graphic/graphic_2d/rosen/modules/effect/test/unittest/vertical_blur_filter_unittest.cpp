@@ -28,28 +28,25 @@ namespace Rosen {
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(VerticalBlurFilterUnittest, SetValue001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "VerticalBlurFilterUnittest SetValue001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto verticalBlur = std::make_shared<VerticalBlurFilter>();
-    bool testResult = verticalBlur != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call SetValue to set the necessary values
-     */
-    auto weight = new float[3];
-    std::shared_ptr<float> sWeight(weight, [] (float *ptr) {
-        delete[] ptr;
-    });
-    auto push = sWeight.get();
-    push[0] = 10;
-    push[1] = 100;
-    push[2] = 1000;
-    std::weak_ptr<void> vWeight = sWeight;
-    verticalBlur->SetValue("weight", vWeight.lock(), 3);
+HWTEST_F(VerticalBlurFilterUnittest, SetValue001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "VerticalBlurFilterUnittest SetValue001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto verticalBlur = std::make_shared<VerticalBlurFilter>();
+  bool testResult = verticalBlur != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call SetValue to set the necessary values
+   */
+  auto weight = new float[3];
+  std::shared_ptr<float> sWeight(weight, [](float *ptr) { delete[] ptr; });
+  auto push = sWeight.get();
+  push[0] = 10;
+  push[1] = 100;
+  push[2] = 1000;
+  std::weak_ptr<void> vWeight = sWeight;
+  verticalBlur->SetValue("weight", vWeight.lock(), 3);
 }
 
 /**
@@ -59,28 +56,25 @@ HWTEST_F(VerticalBlurFilterUnittest, SetValue001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(VerticalBlurFilterUnittest, SetValue002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "VerticalBlurFilterUnittest SetValue002 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto verticalBlur = std::make_shared<VerticalBlurFilter>();
-    bool testResult = verticalBlur != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call SetValue to set the necessary values
-     */
-    auto offset = new float[3];
-    std::shared_ptr<float> sOffset(offset, [] (float *ptr) {
-        delete[] ptr;
-    });
-    auto push = sOffset.get();
-    push[0] = 10;
-    push[1] = 100;
-    push[2] = 1000;
-    std::weak_ptr<void> vOffset = sOffset;
-    verticalBlur->SetValue("offset", vOffset.lock(), 3);
+HWTEST_F(VerticalBlurFilterUnittest, SetValue002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "VerticalBlurFilterUnittest SetValue002 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto verticalBlur = std::make_shared<VerticalBlurFilter>();
+  bool testResult = verticalBlur != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call SetValue to set the necessary values
+   */
+  auto offset = new float[3];
+  std::shared_ptr<float> sOffset(offset, [](float *ptr) { delete[] ptr; });
+  auto push = sOffset.get();
+  push[0] = 10;
+  push[1] = 100;
+  push[2] = 1000;
+  std::weak_ptr<void> vOffset = sOffset;
+  verticalBlur->SetValue("offset", vOffset.lock(), 3);
 }
 
 /**
@@ -90,28 +84,25 @@ HWTEST_F(VerticalBlurFilterUnittest, SetValue002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(VerticalBlurFilterUnittest, SetValue003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "VerticalBlurFilterUnittest SetValue003 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto verticalBlur = std::make_shared<VerticalBlurFilter>();
-    bool testResult = verticalBlur != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call SetValue to set the necessary values
-     */
-    auto others = new float[3];
-    std::shared_ptr<float> sOthers(others, [] (float *ptr) {
-        delete[] ptr;
-    });
-    auto push = sOthers.get();
-    push[0] = 10;
-    push[1] = 100;
-    push[2] = 1000;
-    std::weak_ptr<void> vOthers = sOthers;
-    verticalBlur->SetValue("others", vOthers.lock(), 3);
+HWTEST_F(VerticalBlurFilterUnittest, SetValue003, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "VerticalBlurFilterUnittest SetValue003 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto verticalBlur = std::make_shared<VerticalBlurFilter>();
+  bool testResult = verticalBlur != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call SetValue to set the necessary values
+   */
+  auto others = new float[3];
+  std::shared_ptr<float> sOthers(others, [](float *ptr) { delete[] ptr; });
+  auto push = sOthers.get();
+  push[0] = 10;
+  push[1] = 100;
+  push[2] = 1000;
+  std::weak_ptr<void> vOthers = sOthers;
+  verticalBlur->SetValue("others", vOthers.lock(), 3);
 }
 
 /**
@@ -121,19 +112,18 @@ HWTEST_F(VerticalBlurFilterUnittest, SetValue003, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(VerticalBlurFilterUnittest, GetVertexShader001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "VerticalBlurFilterUnittest GetVertexShader001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto verticalBlur = std::make_shared<VerticalBlurFilter>();
-    bool testResult = verticalBlur != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetVertexShader to get the strings
-     */
-    std::string result = R"SHADER(#version 320 es
+HWTEST_F(VerticalBlurFilterUnittest, GetVertexShader001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "VerticalBlurFilterUnittest GetVertexShader001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto verticalBlur = std::make_shared<VerticalBlurFilter>();
+  bool testResult = verticalBlur != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetVertexShader to get the strings
+   */
+  std::string result = R"SHADER(#version 320 es
         precision mediump float;
 
         layout (location = 0) in vec3 vertexCoord;
@@ -146,7 +136,7 @@ HWTEST_F(VerticalBlurFilterUnittest, GetVertexShader001, TestSize.Level1)
             texCoord = inputTexCoord;
         }
     )SHADER";
-    EXPECT_TRUE(verticalBlur->GetVertexShader() == result);
+  EXPECT_TRUE(verticalBlur->GetVertexShader() == result);
 }
 
 /**
@@ -156,20 +146,19 @@ HWTEST_F(VerticalBlurFilterUnittest, GetVertexShader001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(VerticalBlurFilterUnittest, GetVertexShader002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "VerticalBlurFilterUnittest GetVertexShader002 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto verticalBlur = std::make_shared<VerticalBlurFilter>();
-    bool testResult = verticalBlur != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetVertexShader to get the strings
-     */
-    string result = "";
-    EXPECT_TRUE(verticalBlur->GetVertexShader() != result);
+HWTEST_F(VerticalBlurFilterUnittest, GetVertexShader002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "VerticalBlurFilterUnittest GetVertexShader002 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto verticalBlur = std::make_shared<VerticalBlurFilter>();
+  bool testResult = verticalBlur != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetVertexShader to get the strings
+   */
+  string result = "";
+  EXPECT_TRUE(verticalBlur->GetVertexShader() != result);
 }
 
 /**
@@ -179,19 +168,18 @@ HWTEST_F(VerticalBlurFilterUnittest, GetVertexShader002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(VerticalBlurFilterUnittest, GetFragmentShader001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "VerticalBlurFilterUnittest GetFragmentShader001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto verticalBlur = std::make_shared<VerticalBlurFilter>();
-    bool testResult = verticalBlur != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetFragmentShader to get the strings
-     */
-    std::string result = R"SHADER(#version 320 es
+HWTEST_F(VerticalBlurFilterUnittest, GetFragmentShader001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "VerticalBlurFilterUnittest GetFragmentShader001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto verticalBlur = std::make_shared<VerticalBlurFilter>();
+  bool testResult = verticalBlur != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetFragmentShader to get the strings
+   */
+  std::string result = R"SHADER(#version 320 es
         precision mediump float;
         precision mediump int;
 
@@ -217,7 +205,7 @@ HWTEST_F(VerticalBlurFilterUnittest, GetFragmentShader001, TestSize.Level1)
             fragColor = vec4(result, 1.0);
         }
     )SHADER";
-    EXPECT_TRUE(verticalBlur->GetFragmentShader() == result);
+  EXPECT_TRUE(verticalBlur->GetFragmentShader() == result);
 }
 
 /**
@@ -227,20 +215,19 @@ HWTEST_F(VerticalBlurFilterUnittest, GetFragmentShader001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(VerticalBlurFilterUnittest, GetFragmentShader002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "VerticalBlurFilterUnittest GetFragmentShader002 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto verticalBlur = std::make_shared<VerticalBlurFilter>();
-    bool testResult = verticalBlur != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetFragmentShader to get the strings
-     */
-    string result = "";
-    EXPECT_TRUE(verticalBlur->GetFragmentShader() != result);
+HWTEST_F(VerticalBlurFilterUnittest, GetFragmentShader002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "VerticalBlurFilterUnittest GetFragmentShader002 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto verticalBlur = std::make_shared<VerticalBlurFilter>();
+  bool testResult = verticalBlur != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetFragmentShader to get the strings
+   */
+  string result = "";
+  EXPECT_TRUE(verticalBlur->GetFragmentShader() != result);
 }
 } // namespace Rosen
 } // namespace OHOS

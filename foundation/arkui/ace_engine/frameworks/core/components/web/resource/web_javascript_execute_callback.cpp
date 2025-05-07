@@ -13,28 +13,28 @@
  * limitations under the License.
  */
 
+#include "core/components/web/resource/web_javascript_execute_callback.h"
 #include "core/common/container_scope.h"
 #include "core/components/web/resource/web_delegate.h"
-#include "core/components/web/resource/web_javascript_execute_callback.h"
 
 namespace OHOS::Ace {
-void WebJavaScriptExecuteCallBack::OnReceiveValue(std::shared_ptr<NWebMessage> result)
-{
-    auto delegate = webDelegate_.Upgrade();
-    CHECK_NULL_VOID(delegate);
-    ContainerScope scope(delegate->GetInstanceId());
-    if (callback_ && result && result->GetType() == NWebValue::Type::STRING) {
-        callback_(result->GetString());
-    }
+void WebJavaScriptExecuteCallBack::OnReceiveValue(
+    std::shared_ptr<NWebMessage> result) {
+  auto delegate = webDelegate_.Upgrade();
+  CHECK_NULL_VOID(delegate);
+  ContainerScope scope(delegate->GetInstanceId());
+  if (callback_ && result && result->GetType() == NWebValue::Type::STRING) {
+    callback_(result->GetString());
+  }
 }
 
-void WebMessageValueCallBackImpl::OnReceiveValue(std::shared_ptr<NWebMessage> result)
-{
-    auto delegate = webDelegate_.Upgrade();
-    CHECK_NULL_VOID(delegate);
-    ContainerScope scope(delegate->GetInstanceId());
-    if (callback_ && result && result->GetType() == NWebValue::Type::STRING) {
-        callback_(result->GetString());
-    }
+void WebMessageValueCallBackImpl::OnReceiveValue(
+    std::shared_ptr<NWebMessage> result) {
+  auto delegate = webDelegate_.Upgrade();
+  CHECK_NULL_VOID(delegate);
+  ContainerScope scope(delegate->GetInstanceId());
+  if (callback_ && result && result->GetType() == NWebValue::Type::STRING) {
+    callback_(result->GetString());
+  }
 }
-} // OHOS::Ace
+} // namespace OHOS::Ace

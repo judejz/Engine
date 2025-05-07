@@ -25,50 +25,51 @@
 namespace OHOS::NetStack::Http {
 class HttpCacheRequest {
 public:
-    HttpCacheRequest();
+  HttpCacheRequest();
 
-    ~HttpCacheRequest();
+  ~HttpCacheRequest();
 
-    void ParseRequestHeader(const std::map<std::string, std::string> &requestHeader);
+  void
+  ParseRequestHeader(const std::map<std::string, std::string> &requestHeader);
 
-    void SetRequestTime(const std::string &requestTime);
+  void SetRequestTime(const std::string &requestTime);
 
-    [[nodiscard]] time_t GetIfModifiedSince() const;
+  [[nodiscard]] time_t GetIfModifiedSince() const;
 
-    [[nodiscard]] time_t GetRequestTime() const;
+  [[nodiscard]] time_t GetRequestTime() const;
 
-    [[nodiscard]] time_t GetMaxAgeSeconds() const;
+  [[nodiscard]] time_t GetMaxAgeSeconds() const;
 
-    [[nodiscard]] time_t GetMaxStaleSeconds() const;
+  [[nodiscard]] time_t GetMaxStaleSeconds() const;
 
-    [[nodiscard]] time_t GetMinFreshSeconds() const;
+  [[nodiscard]] time_t GetMinFreshSeconds() const;
 
-    [[nodiscard]] bool IsNoCache() const;
+  [[nodiscard]] bool IsNoCache() const;
 
-    [[nodiscard]] bool IsNoStore() const;
+  [[nodiscard]] bool IsNoStore() const;
 
-    [[nodiscard]] bool IsNoTransform() const;
+  [[nodiscard]] bool IsNoTransform() const;
 
-    [[nodiscard]] bool IsOnlyIfCached() const;
+  [[nodiscard]] bool IsOnlyIfCached() const;
 
-    [[nodiscard]] std::string GetIfNoneMatch() const;
-
-private:
-    void ParseCacheControl(const std::string &cacheControl);
+  [[nodiscard]] std::string GetIfNoneMatch() const;
 
 private:
-    std::string requestTime_;
-    std::string ifModifiedSince_;
-    std::string ifNoneMatch_;
+  void ParseCacheControl(const std::string &cacheControl);
 
-    std::string maxAge_;
-    std::string maxStale_;
-    std::string minFresh_;
+private:
+  std::string requestTime_;
+  std::string ifModifiedSince_;
+  std::string ifNoneMatch_;
 
-    bool noCache_ = false;
-    bool noStore_ = false;
-    bool noTransform_ = false;
-    bool onlyIfCached_ = false;
+  std::string maxAge_;
+  std::string maxStale_;
+  std::string minFresh_;
+
+  bool noCache_ = false;
+  bool noStore_ = false;
+  bool noTransform_ = false;
+  bool onlyIfCached_ = false;
 };
 } // namespace OHOS::NetStack::Http
 #endif // HTTP_CACHE_REQUEST_H

@@ -22,31 +22,28 @@
 namespace OHOS::Ace {
 
 class BubbleElement : public SoleChildElement, public FocusGroup {
-    DECLARE_ACE_TYPE(BubbleElement, SoleChildElement, FocusGroup);
+  DECLARE_ACE_TYPE(BubbleElement, SoleChildElement, FocusGroup);
 
 public:
-    using StateChangeEvent = std::function<void(bool)>;
+  using StateChangeEvent = std::function<void(bool)>;
 
-    BubbleElement() = default;
-    ~BubbleElement() override = default;
+  BubbleElement() = default;
+  ~BubbleElement() override = default;
 
-    void PerformBuild() override;
+  void PerformBuild() override;
 
-    const ComposeId& GetId()
-    {
-        return id_;
-    }
+  const ComposeId &GetId() { return id_; }
 
-    void FirePopEvent();
-    bool IsDeclarative();
+  void FirePopEvent();
+  bool IsDeclarative();
 
 protected:
-    bool OnKeyEvent(const KeyEvent& keyEvent) override;
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override;
+  bool OnKeyEvent(const KeyEvent &keyEvent) override;
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect) override;
 
 private:
-    ComposeId id_;
-    StateChangeEvent stateChangeEvent_;
+  ComposeId id_;
+  StateChangeEvent stateChangeEvent_;
 };
 
 } // namespace OHOS::Ace

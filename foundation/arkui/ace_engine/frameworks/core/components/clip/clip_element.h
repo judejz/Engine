@@ -21,11 +21,11 @@
 namespace OHOS::Ace {
 
 class ClipElement : public SoleChildElement {
-    DECLARE_ACE_TYPE(ClipElement, SoleChildElement);
+  DECLARE_ACE_TYPE(ClipElement, SoleChildElement);
 
 public:
-    ClipElement() = default;
-    ~ClipElement() override = default;
+  ClipElement() = default;
+  ~ClipElement() override = default;
 };
 
 } // namespace OHOS::Ace

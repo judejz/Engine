@@ -23,22 +23,23 @@ namespace OHOS::Ace::NG {
 class PipelineContext;
 
 class ACE_EXPORT PlatformViewLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(PlatformViewLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(PlatformViewLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    PlatformViewLayoutAlgorithm() = default;
+  PlatformViewLayoutAlgorithm() = default;
 
-    ~PlatformViewLayoutAlgorithm() override = default;
+  ~PlatformViewLayoutAlgorithm() override = default;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(PlatformViewLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(PlatformViewLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 #endif // PLUGINS_COMPONENT_PLATFORMVIEW_PLATFORMVIEW_LAYOUT_ALGORITHM_H

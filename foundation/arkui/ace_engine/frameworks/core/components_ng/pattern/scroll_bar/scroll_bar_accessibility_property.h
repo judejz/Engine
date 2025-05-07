@@ -21,27 +21,24 @@
 
 namespace OHOS::Ace::NG {
 class ScrollBarAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(ScrollBarAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(ScrollBarAccessibilityProperty, AccessibilityProperty);
 
 public:
-    ScrollBarAccessibilityProperty() = default;
+  ScrollBarAccessibilityProperty() = default;
 
-    ~ScrollBarAccessibilityProperty() override = default;
+  ~ScrollBarAccessibilityProperty() override = default;
 
-    bool IsScrollable() const override;
+  bool IsScrollable() const override;
 
-    bool HasRange() const override
-    {
-        return true;
-    }
+  bool HasRange() const override { return true; }
 
-    AccessibilityValue GetAccessibilityValue() const override;
+  AccessibilityValue GetAccessibilityValue() const override;
 
 protected:
-    void SetSpecificSupportAction() override;
+  void SetSpecificSupportAction() override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(ScrollBarAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(ScrollBarAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

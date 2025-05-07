@@ -24,28 +24,28 @@ constexpr Dimension DEFAULT_FONT_SIZE = Dimension(40);
 
 } // namespace
 
-CoverageComponent::CoverageComponent(const std::list<RefPtr<Component>>& children) : ComponentGroup(children)
-{
-    std::list<RefPtr<Component>> childrenAlign;
-    alignComponent_ = AceType::MakeRefPtr<AlignComponent>(childrenAlign, Alignment::CENTER);
-    textBoxComponent_ = AceType::MakeRefPtr<OHOS::Ace::BoxComponent>();
-    textComponent_ = AceType::MakeRefPtr<OHOS::Ace::TextComponentV2>("");
+CoverageComponent::CoverageComponent(
+    const std::list<RefPtr<Component>> &children)
+    : ComponentGroup(children) {
+  std::list<RefPtr<Component>> childrenAlign;
+  alignComponent_ =
+      AceType::MakeRefPtr<AlignComponent>(childrenAlign, Alignment::CENTER);
+  textBoxComponent_ = AceType::MakeRefPtr<OHOS::Ace::BoxComponent>();
+  textComponent_ = AceType::MakeRefPtr<OHOS::Ace::TextComponentV2>("");
 }
 
-RefPtr<RenderNode> CoverageComponent::CreateRenderNode()
-{
-    return RenderCoverage::Create();
+RefPtr<RenderNode> CoverageComponent::CreateRenderNode() {
+  return RenderCoverage::Create();
 }
 
-void CoverageComponent::Initialization()
-{
-    auto textStyle = textComponent_->GetTextStyle();
-    textStyle.SetFontSize(DEFAULT_FONT_SIZE);
-    textComponent_->SetTextStyle(textStyle);
-    textBoxComponent_->SetChild(textComponent_);
-    alignComponent_->AppendChild(textBoxComponent_);
-    InsertChild(1, alignComponent_);
-    Component::MergeRSNode(alignComponent_, textComponent_);
+void CoverageComponent::Initialization() {
+  auto textStyle = textComponent_->GetTextStyle();
+  textStyle.SetFontSize(DEFAULT_FONT_SIZE);
+  textComponent_->SetTextStyle(textStyle);
+  textBoxComponent_->SetChild(textComponent_);
+  alignComponent_->AppendChild(textBoxComponent_);
+  InsertChild(1, alignComponent_);
+  Component::MergeRSNode(alignComponent_, textComponent_);
 }
 
 } // namespace OHOS::Ace

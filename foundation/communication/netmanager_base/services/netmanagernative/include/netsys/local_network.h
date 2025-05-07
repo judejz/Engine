@@ -24,16 +24,13 @@ namespace OHOS {
 namespace nmd {
 class LocalNetwork : public NetsysNetwork {
 public:
-    explicit LocalNetwork(uint16_t netId);
-    virtual ~LocalNetwork() = default;
+  explicit LocalNetwork(uint16_t netId);
+  virtual ~LocalNetwork() = default;
 
 private:
-    std::string GetNetworkType() const override
-    {
-        return "LOCAL";
-    };
-    int32_t AddInterface(std::string &interfaceName) override;
-    int32_t RemoveInterface(std::string &interfaceName) override;
+  std::string GetNetworkType() const override { return "LOCAL"; };
+  int32_t AddInterface(std::string &interfaceName) override;
+  int32_t RemoveInterface(std::string &interfaceName) override;
 };
 } // namespace nmd
 } // namespace OHOS

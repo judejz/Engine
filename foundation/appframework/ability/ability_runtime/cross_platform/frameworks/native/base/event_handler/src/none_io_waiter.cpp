@@ -31,61 +31,55 @@ const int32_t HOURS_PER_YEAR = HOURS_PER_DAY * DAYS_PER_YEAR;
 // Nothing to do, but used to fix a codex warning.
 NoneIoWaiter::~NoneIoWaiter() {}
 
-bool NoneIoWaiter::WaitFor(std::unique_lock<std::mutex>& lock, int64_t nanoseconds)
-{
-    ++waitingCount_;
-    if (nanoseconds < 0) {
-        condition_.wait(lock, [this] { return this->pred_; });
-    } else {
-        /*
-         * Fix a problem in some versions of STL.
-         * Parameter 'nanoseconds' is too large to cause overflow by adding 'now'.
-         * So limit it to no more than one year.
-         */
-        static const auto oneYear = std::chrono::hours(HOURS_PER_YEAR);
-        auto duration = std::chrono::nanoseconds(nanoseconds);
-        (void)condition_.wait_for(lock, (duration > oneYear) ? oneYear : duration, [this] { return this->pred_; });
-    }
-    --waitingCount_;
-    pred_ = false;
-    return true;
+bool NoneIoWaiter::WaitFor(std::unique_lock<std::mutex> &lock,
+                           int64_t nanoseconds) {
+  ++waitingCount_;
+  if (nanoseconds < 0) {
+    condition_.wait(lock, [this] { return this->pred_; });
+  } else {
+    /*
+     * Fix a problem in some versions of STL.
+     * Parameter 'nanoseconds' is too large to cause overflow by adding 'now'.
+     * So limit it to no more than one year.
+     */
+    static const auto oneYear = std::chrono::hours(HOURS_PER_YEAR);
+    auto duration = std::chrono::nanoseconds(nanoseconds);
+    (void)condition_.wait_for(lock, (duration > oneYear) ? oneYear : duration,
+                              [this] { return this->pred_; });
+  }
+  --waitingCount_;
+  pred_ = false;
+  return true;
 }
 
-void NoneIoWaiter::NotifyOne()
-{
-    if (waitingCount_ > 0) {
-        pred_ = true;
-        condition_.notify_one();
-    }
+void NoneIoWaiter::NotifyOne() {
+  if (waitingCount_ > 0) {
+    pred_ = true;
+    condition_.notify_one();
+  }
 }
 
-void NoneIoWaiter::NotifyAll()
-{
-    if (waitingCount_ > 0) {
-        pred_ = true;
-        condition_.notify_all();
-    }
+void NoneIoWaiter::NotifyAll() {
+  if (waitingCount_ > 0) {
+    pred_ = true;
+    condition_.notify_all();
+  }
 }
 
-bool NoneIoWaiter::SupportListeningFileDescriptor() const
-{
-    return false;
+bool NoneIoWaiter::SupportListeningFileDescriptor() const { return false; }
+
+bool NoneIoWaiter::AddFileDescriptor(int32_t, uint32_t) {
+  HILOG_WARN("AddFileDescriptor: Function is not supported !!!");
+  return false;
 }
 
-bool NoneIoWaiter::AddFileDescriptor(int32_t, uint32_t)
-{
-    HILOG_WARN("AddFileDescriptor: Function is not supported !!!");
-    return false;
+void NoneIoWaiter::RemoveFileDescriptor(int32_t) {
+  HILOG_WARN("RemoveFileDescriptor: Function is not supported !!!");
 }
 
-void NoneIoWaiter::RemoveFileDescriptor(int32_t)
-{
-    HILOG_WARN("RemoveFileDescriptor: Function is not supported !!!");
-}
-
-void NoneIoWaiter::SetFileDescriptorEventCallback(const IoWaiter::FileDescriptorEventCallback&)
-{
-    HILOG_WARN("SetFileDescriptorEventCallback: Function is not supported !!!");
+void NoneIoWaiter::SetFileDescriptorEventCallback(
+    const IoWaiter::FileDescriptorEventCallback &) {
+  HILOG_WARN("SetFileDescriptorEventCallback: Function is not supported !!!");
 }
 } // namespace AppExecFwk
 } // namespace OHOS

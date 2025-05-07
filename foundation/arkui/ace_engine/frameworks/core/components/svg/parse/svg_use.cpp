@@ -19,114 +19,111 @@
 
 namespace OHOS::Ace {
 
-SvgUse::SvgUse() : SvgNode()
-{
-    component_ = AceType::MakeRefPtr<SvgUseComponent>();
+SvgUse::SvgUse() : SvgNode() {
+  component_ = AceType::MakeRefPtr<SvgUseComponent>();
 }
 
-RefPtr<SvgNode> SvgUse::Create()
-{
-    return AceType::MakeRefPtr<SvgUse>();
+RefPtr<SvgNode> SvgUse::Create() { return AceType::MakeRefPtr<SvgUse>(); }
+
+void SvgUse::SetAttr(const std::string &name, const std::string &value) {
+  component_->GetDeclaration()->SetSpecializedAttr(std::make_pair(name, value));
 }
 
-void SvgUse::SetAttr(const std::string& name, const std::string& value)
-{
-    component_->GetDeclaration()->SetSpecializedAttr(std::make_pair(name, value));
+void SvgUse::AppendChild(const RefPtr<SvgNode> &child) {
+  children_.emplace_back(child);
+  component_->AppendChild(child->GetComponent());
 }
 
-void SvgUse::AppendChild(const RefPtr<SvgNode>& child)
-{
-    children_.emplace_back(child);
-    component_->AppendChild(child->GetComponent());
-}
+RefPtr<RenderNode>
+SvgUse::CreateRender(const LayoutParam &layoutParam,
+                     const RefPtr<SvgBaseDeclaration> &parent, bool useBox) {
+  auto svgContext = svgContext_.Upgrade();
+  if (!svgContext) {
+    LOGE("create user render failed, svgContext is null");
+    return nullptr;
+  }
+  auto &declaration = component_->GetDeclaration();
+  if (declaration->GetHref().empty()) {
+    LOGE("href is empty");
+    return nullptr;
+  }
+  auto refSvgNode = svgContext->GetSvgNodeById(declaration->GetHref());
+  if (!refSvgNode) {
+    LOGE("refSvgNode is null");
+    return nullptr;
+  }
+  component_->Inherit(parent);
+  auto href = declaration->GetFillState().GetHref();
+  if (!href.empty()) {
+    auto gradient = GetGradient(href);
+    if (gradient) {
+      declaration->SetGradient(gradient.value());
+    }
+  }
+  auto refRenderNode =
+      refSvgNode->CreateRender(layoutParam, declaration, useBox);
+  if (!refRenderNode) {
+    return nullptr;
+  }
+  auto renderNode =
+      AceType::DynamicCast<RenderSvgUse>(component_->CreateRenderNode());
+  if (!renderNode) {
+    LOGE("create renderNode failed");
+    return nullptr;
+  }
+  renderNode->Attach(context_);
+  renderNode->Update(component_);
+  renderNode->AddChild(refRenderNode, 0);
+  renderNode->Layout(layoutParam);
+  if (!useBox || declaration->GetClipPathHref().empty()) {
+    LOGW("use of svg tag skip box create");
+    return renderNode;
+  }
 
-RefPtr<RenderNode> SvgUse::CreateRender(
-    const LayoutParam& layoutParam, const RefPtr<SvgBaseDeclaration>& parent, bool useBox)
-{
-    auto svgContext = svgContext_.Upgrade();
-    if (!svgContext) {
-        LOGE("create user render failed, svgContext is null");
-        return nullptr;
-    }
-    auto& declaration = component_->GetDeclaration();
-    if (declaration->GetHref().empty()) {
-        LOGE("href is empty");
-        return nullptr;
-    }
-    auto refSvgNode = svgContext->GetSvgNodeById(declaration->GetHref());
-    if (!refSvgNode) {
-        LOGE("refSvgNode is null");
-        return nullptr;
-    }
-    component_->Inherit(parent);
-    auto href = declaration->GetFillState().GetHref();
-    if (!href.empty()) {
-        auto gradient = GetGradient(href);
-        if (gradient) {
-            declaration->SetGradient(gradient.value());
-        }
-    }
-    auto refRenderNode = refSvgNode->CreateRender(layoutParam, declaration, useBox);
-    if (!refRenderNode) {
-        return nullptr;
-    }
-    auto renderNode = AceType::DynamicCast<RenderSvgUse>(component_->CreateRenderNode());
-    if (!renderNode) {
-        LOGE("create renderNode failed");
-        return nullptr;
-    }
-    renderNode->Attach(context_);
-    renderNode->Update(component_);
-    renderNode->AddChild(refRenderNode, 0);
-    renderNode->Layout(layoutParam);
-    if (!useBox || declaration->GetClipPathHref().empty()) {
-        LOGW("use of svg tag skip box create");
-        return renderNode;
-    }
-
-    auto boxComponent = CreateBoxComponent(layoutParam, declaration->GetClipPathHref());
-    auto renderBox = boxComponent->CreateRenderNode();
-    renderBox->Attach(context_);
-    renderBox->Update(boxComponent);
-    renderBox->AddChild(renderNode);
-    return renderBox;
+  auto boxComponent =
+      CreateBoxComponent(layoutParam, declaration->GetClipPathHref());
+  auto renderBox = boxComponent->CreateRenderNode();
+  renderBox->Attach(context_);
+  renderBox->Update(boxComponent);
+  renderBox->AddChild(renderNode);
+  return renderBox;
 }
 
 #ifndef USE_ROSEN_DRAWING
-SkPath SvgUse::AsPath(const Size& viewPort) const
+SkPath SvgUse::AsPath(const Size &viewPort) const
 #else
-RSPath SvgUse::AsPath(const Size& viewPort) const
+RSPath SvgUse::AsPath(const Size &viewPort) const
 #endif
 {
-    auto svgContext = svgContext_.Upgrade();
-    if (!svgContext) {
-        LOGE("asPath failed, svgContext is null");
+  auto svgContext = svgContext_.Upgrade();
+  if (!svgContext) {
+    LOGE("asPath failed, svgContext is null");
 #ifndef USE_ROSEN_DRAWING
-        return SkPath();
+    return SkPath();
 #else
-        return RSPath();
+    return RSPath();
 #endif
-    }
-    auto& declaration = component_->GetDeclaration();
-    if (declaration->GetHref().empty()) {
-        LOGE("href is empty");
+  }
+  auto &declaration = component_->GetDeclaration();
+  if (declaration->GetHref().empty()) {
+    LOGE("href is empty");
 #ifndef USE_ROSEN_DRAWING
-        return SkPath();
+    return SkPath();
 #else
-        return RSPath();
+    return RSPath();
 #endif
-    }
-    auto refSvgNode = svgContext->GetSvgNodeById(declaration->GetHref());
-    if (!refSvgNode) {
-        LOGE("refSvgNode is null");
+  }
+  auto refSvgNode = svgContext->GetSvgNodeById(declaration->GetHref());
+  if (!refSvgNode) {
+    LOGE("refSvgNode is null");
 #ifndef USE_ROSEN_DRAWING
-        return SkPath();
+    return SkPath();
 #else
-        return RSPath();
+    return RSPath();
 #endif
-    }
-    refSvgNode->Inherit(declaration);
-    return refSvgNode->AsPath(viewPort);
+  }
+  refSvgNode->Inherit(declaration);
+  return refSvgNode->AsPath(viewPort);
 }
 
 } // namespace OHOS::Ace

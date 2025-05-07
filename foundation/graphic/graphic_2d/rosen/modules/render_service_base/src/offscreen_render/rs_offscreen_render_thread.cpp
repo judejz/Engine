@@ -26,90 +26,87 @@
 
 namespace OHOS::Rosen {
 
-RSOffscreenRenderThread& RSOffscreenRenderThread::Instance()
-{
-    static RSOffscreenRenderThread instance;
-    return instance;
+RSOffscreenRenderThread &RSOffscreenRenderThread::Instance() {
+  static RSOffscreenRenderThread instance;
+  return instance;
 }
 
-RSOffscreenRenderThread::RSOffscreenRenderThread()
-{
-    runner_ = AppExecFwk::EventRunner::Create("RSOffscreenRender");
-    handler_ = std::make_shared<AppExecFwk::EventHandler>(runner_);
-    if (!RSSystemProperties::GetUniRenderEnabled()) {
-        return;
-    }
+RSOffscreenRenderThread::RSOffscreenRenderThread() {
+  runner_ = AppExecFwk::EventRunner::Create("RSOffscreenRender");
+  handler_ = std::make_shared<AppExecFwk::EventHandler>(runner_);
+  if (!RSSystemProperties::GetUniRenderEnabled()) {
+    return;
+  }
 #ifdef ROSEN_OHOS
-    PostTask([this]() {
-        renderContext_ = std::make_shared<RenderContext>();
+  PostTask([this]() {
+    renderContext_ = std::make_shared<RenderContext>();
 #ifdef RS_ENABLE_GL
-        if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL) {
-            renderContext_->InitializeEglContext();
-        }
+    if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL) {
+      renderContext_->InitializeEglContext();
+    }
 #endif
 
-        renderContext_->SetUpGpuContext(nullptr);
-    });
+    renderContext_->SetUpGpuContext(nullptr);
+  });
 #endif
 
 #ifdef RES_BASE_SCHED_ENABLE
-    PostTask([this]() {
-        auto ret = OHOS::QOS::SetThreadQos(OHOS::QOS::QosLevel::QOS_USER_INTERACTIVE);
-        RS_LOGI("RSOffscreenRenderThread: SetThreadQos retcode = %{public}d", ret);
-    });
+  PostTask([this]() {
+    auto ret =
+        OHOS::QOS::SetThreadQos(OHOS::QOS::QosLevel::QOS_USER_INTERACTIVE);
+    RS_LOGI("RSOffscreenRenderThread: SetThreadQos retcode = %{public}d", ret);
+  });
 #endif
 }
 
-void RSOffscreenRenderThread::PostTask(const std::function<void()>& task)
-{
-    if (handler_) {
-        handler_->PostTask(task, AppExecFwk::EventQueue::Priority::IMMEDIATE);
-    }
+void RSOffscreenRenderThread::PostTask(const std::function<void()> &task) {
+  if (handler_) {
+    handler_->PostTask(task, AppExecFwk::EventQueue::Priority::IMMEDIATE);
+  }
 }
 
-void RSOffscreenRenderThread::InSertCaptureTask(NodeId nodeId, std::function<void()>& task)
-{
-    std::lock_guard<std::mutex> lockGuard(mutex_);
-    taskMap_[nodeId] = task;
+void RSOffscreenRenderThread::InSertCaptureTask(NodeId nodeId,
+                                                std::function<void()> &task) {
+  std::lock_guard<std::mutex> lockGuard(mutex_);
+  taskMap_[nodeId] = task;
 }
 
-const std::function<void()> RSOffscreenRenderThread::GetCaptureTask(NodeId nodeId)
-{
-    std::lock_guard<std::mutex> lockGuard(mutex_);
-    if (!taskMap_.empty()) {
-        auto iter = taskMap_.find(nodeId);
-        if (iter != taskMap_.end()) {
-            auto task = taskMap_[nodeId];
-            taskMap_.erase(nodeId);
-            return task;
-        }
+const std::function<void()>
+RSOffscreenRenderThread::GetCaptureTask(NodeId nodeId) {
+  std::lock_guard<std::mutex> lockGuard(mutex_);
+  if (!taskMap_.empty()) {
+    auto iter = taskMap_.find(nodeId);
+    if (iter != taskMap_.end()) {
+      auto task = taskMap_[nodeId];
+      taskMap_.erase(nodeId);
+      return task;
     }
-    return nullptr;
+  }
+  return nullptr;
 }
 
 #ifdef ROSEN_OHOS
-const std::shared_ptr<RenderContext>& RSOffscreenRenderThread::GetRenderContext()
-{
-    if (!renderContext_) {
-        return nullptr;
-    }
-    return renderContext_;
+const std::shared_ptr<RenderContext> &
+RSOffscreenRenderThread::GetRenderContext() {
+  if (!renderContext_) {
+    return nullptr;
+  }
+  return renderContext_;
 }
 
-void RSOffscreenRenderThread::CleanGrResource()
-{
-    PostTask([this]() {
-        if (!renderContext_) {
-            return;
-        }
-        auto grContext = renderContext_->GetDrGPUContext();
-        if (grContext == nullptr) {
-            RS_LOGE("RSOffscreenRenderThread::grContext is nullptr");
-            return;
-        }
-        grContext->FreeGpuResources();
-        RS_LOGD("RSOffscreenRenderThread::CleanGrResource() finished");
-    });
+void RSOffscreenRenderThread::CleanGrResource() {
+  PostTask([this]() {
+    if (!renderContext_) {
+      return;
+    }
+    auto grContext = renderContext_->GetDrGPUContext();
+    if (grContext == nullptr) {
+      RS_LOGE("RSOffscreenRenderThread::grContext is nullptr");
+      return;
+    }
+    grContext->FreeGpuResources();
+    RS_LOGD("RSOffscreenRenderThread::CleanGrResource() finished");
+  });
 }
 #endif
-}
+} // namespace OHOS::Rosen

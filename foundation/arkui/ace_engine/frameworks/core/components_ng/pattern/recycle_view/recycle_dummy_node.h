@@ -23,17 +23,15 @@
 
 namespace OHOS::Ace::NG {
 class RecycleDummyNode : public UINode {
-    DECLARE_ACE_TYPE(RecycleDummyNode, UINode);
+  DECLARE_ACE_TYPE(RecycleDummyNode, UINode);
 
 public:
-    static RefPtr<RecycleDummyNode> CreateRecycleDummyNode(int32_t nodeId = -1);
-    static RefPtr<AceType> WrapRecycleDummyNode(const RefPtr<AceType>& customNode, int32_t nodeId = -1);
-    explicit RecycleDummyNode(int32_t nodeId);
-    ~RecycleDummyNode() override;
-    bool IsAtomicNode() const override
-    {
-        return true;
-    }
+  static RefPtr<RecycleDummyNode> CreateRecycleDummyNode(int32_t nodeId = -1);
+  static RefPtr<AceType> WrapRecycleDummyNode(const RefPtr<AceType> &customNode,
+                                              int32_t nodeId = -1);
+  explicit RecycleDummyNode(int32_t nodeId);
+  ~RecycleDummyNode() override;
+  bool IsAtomicNode() const override { return true; }
 };
 } // namespace OHOS::Ace::NG
 

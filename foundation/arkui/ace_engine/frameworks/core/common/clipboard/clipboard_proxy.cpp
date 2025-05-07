@@ -19,29 +19,28 @@
 
 namespace OHOS::Ace {
 
-ClipboardProxy* ClipboardProxy::inst_ = nullptr;
+ClipboardProxy *ClipboardProxy::inst_ = nullptr;
 std::mutex ClipboardProxy::mutex_;
 
-ClipboardProxy* ClipboardProxy::GetInstance()
-{
+ClipboardProxy *ClipboardProxy::GetInstance() {
+  if (inst_ == nullptr) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (inst_ == nullptr) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (inst_ == nullptr) {
-            inst_ = new ClipboardProxy();
-        }
+      inst_ = new ClipboardProxy();
     }
-    return inst_;
+  }
+  return inst_;
 }
 
-void ClipboardProxy::SetDelegate(std::unique_ptr<ClipboardInterface>&& delegate)
-{
-    delegate_ = std::move(delegate);
+void ClipboardProxy::SetDelegate(
+    std::unique_ptr<ClipboardInterface> &&delegate) {
+  delegate_ = std::move(delegate);
 }
 
-RefPtr<Clipboard> ClipboardProxy::GetClipboard(const RefPtr<TaskExecutor>& taskExecutor) const
-{
-    CHECK_NULL_RETURN(delegate_, nullptr);
-    return delegate_->GetClipboard(taskExecutor);
+RefPtr<Clipboard>
+ClipboardProxy::GetClipboard(const RefPtr<TaskExecutor> &taskExecutor) const {
+  CHECK_NULL_RETURN(delegate_, nullptr);
+  return delegate_->GetClipboard(taskExecutor);
 }
 
 } // namespace OHOS::Ace

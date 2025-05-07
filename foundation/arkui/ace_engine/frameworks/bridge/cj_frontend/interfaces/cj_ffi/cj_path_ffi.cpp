@@ -20,48 +20,50 @@
 #include "core/common/container.h"
 #include "core/components_ng/pattern/shape/path_model_ng.h"
 
-
 using namespace OHOS::Ace;
 
 extern "C" {
-void FfiOHOSAceFrameworkPathCreate(const char* commands)
-{
-    PathModel::GetInstance()->Create();
-    PathModel::GetInstance()->SetCommands(commands);
+void FfiOHOSAceFrameworkPathCreate(const char *commands) {
+  PathModel::GetInstance()->Create();
+  PathModel::GetInstance()->SetCommands(commands);
 }
 
-void FfiOHOSAceFrameworkPathCreateWithSize(
-    double width, int32_t widthUnit, double height, int32_t heightUnit, const char* commands)
-{
-    PathModel::GetInstance()->Create();
-    if (width > 0.0) {
-        FfiOHOSAceFrameworkShapeSetWidth(width, widthUnit);
-    }
-    if (height > 0.0) {
-        FfiOHOSAceFrameworkShapeSetHeight(height, heightUnit);
-    }
-    PathModel::GetInstance()->SetCommands(commands);
+void FfiOHOSAceFrameworkPathCreateWithSize(double width, int32_t widthUnit,
+                                           double height, int32_t heightUnit,
+                                           const char *commands) {
+  PathModel::GetInstance()->Create();
+  if (width > 0.0) {
+    FfiOHOSAceFrameworkShapeSetWidth(width, widthUnit);
+  }
+  if (height > 0.0) {
+    FfiOHOSAceFrameworkShapeSetHeight(height, heightUnit);
+  }
+  PathModel::GetInstance()->SetCommands(commands);
 }
 
-int64_t FfiOHOSAceFrameworkPathInsCreate(const char* commands)
-{
-    auto nativePath = OHOS::FFI::FFIData::Create<OHOS::Ace::Framework::NativePath>(commands);
-    return nativePath->GetID();
+int64_t FfiOHOSAceFrameworkPathInsCreate(const char *commands) {
+  auto nativePath =
+      OHOS::FFI::FFIData::Create<OHOS::Ace::Framework::NativePath>(commands);
+  return nativePath->GetID();
 }
 
-int64_t FfiOHOSAceFrameworkPathInsCreateWithSize(
-    double width, int32_t widthUnit, double height, int32_t heightUnit, const char* commands)
-{
-    OHOS::Ace::Dimension dWidth(width, static_cast<OHOS::Ace::DimensionUnit>(widthUnit));
-    OHOS::Ace::Dimension dHeight(height, static_cast<OHOS::Ace::DimensionUnit>(heightUnit));
-    auto nativePath = OHOS::FFI::FFIData::Create<OHOS::Ace::Framework::NativePath>(commands);
-    nativePath->SetWidth(dWidth);
-    nativePath->SetHeight(dHeight);
-    return nativePath->GetID();
+int64_t FfiOHOSAceFrameworkPathInsCreateWithSize(double width,
+                                                 int32_t widthUnit,
+                                                 double height,
+                                                 int32_t heightUnit,
+                                                 const char *commands) {
+  OHOS::Ace::Dimension dWidth(width,
+                              static_cast<OHOS::Ace::DimensionUnit>(widthUnit));
+  OHOS::Ace::Dimension dHeight(
+      height, static_cast<OHOS::Ace::DimensionUnit>(heightUnit));
+  auto nativePath =
+      OHOS::FFI::FFIData::Create<OHOS::Ace::Framework::NativePath>(commands);
+  nativePath->SetWidth(dWidth);
+  nativePath->SetHeight(dHeight);
+  return nativePath->GetID();
 }
 
-void FfiOHOSAceFrameworkPathSetCommands(const char* commands)
-{
-    PathModel::GetInstance()->SetCommands(commands);
+void FfiOHOSAceFrameworkPathSetCommands(const char *commands) {
+  PathModel::GetInstance()->SetCommands(commands);
 }
 }

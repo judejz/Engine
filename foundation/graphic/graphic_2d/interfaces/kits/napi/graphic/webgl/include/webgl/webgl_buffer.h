@@ -17,63 +17,48 @@
 #define WEBGL_BUFFER_H
 
 #include "napi/n_exporter.h"
-#include "webgl_object.h"
 #include "webgl_arg.h"
+#include "webgl_object.h"
 
 namespace OHOS {
 namespace Rosen {
 class WebGLBuffer final : public NExporter, public WebGLObject {
 public:
-    inline static const std::string className = "WebGLBuffer";
-    inline static const int objectType = WEBGL_OBJECT_BUFFER;
-    inline static const int DEFAULT_BUFFER = 0;
+  inline static const std::string className = "WebGLBuffer";
+  inline static const int objectType = WEBGL_OBJECT_BUFFER;
+  inline static const int DEFAULT_BUFFER = 0;
 
-    bool Export(napi_env env, napi_value exports) override;
-    std::string GetClassName() override;
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    explicit WebGLBuffer() : bufferId_(0), target_(0) {};
-    WebGLBuffer(napi_env env, napi_value exports) : NExporter(env, exports), bufferId_(0), target_(0) {};
-    ~WebGLBuffer();
-    void SetBufferId(uint32_t bufferId)
-    {
-        bufferId_ = bufferId;
-    }
+  bool Export(napi_env env, napi_value exports) override;
+  std::string GetClassName() override;
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  explicit WebGLBuffer() : bufferId_(0), target_(0){};
+  WebGLBuffer(napi_env env, napi_value exports)
+      : NExporter(env, exports), bufferId_(0), target_(0){};
+  ~WebGLBuffer();
+  void SetBufferId(uint32_t bufferId) { bufferId_ = bufferId; }
 
-    uint32_t GetBufferId() const
-    {
-        return bufferId_;
-    }
+  uint32_t GetBufferId() const { return bufferId_; }
 
-    GLenum GetTarget() const
-    {
-        return target_;
-    }
+  GLenum GetTarget() const { return target_; }
 
-    void SetTarget(GLenum target)
-    {
-        target_ = target;
-    }
+  void SetTarget(GLenum target) { target_ = target; }
 
-    static NVal CreateObjectInstance(napi_env env, WebGLBuffer** instance)
-    {
-        return WebGLObject::CreateObjectInstance<WebGLBuffer>(env, instance);
-    }
+  static NVal CreateObjectInstance(napi_env env, WebGLBuffer **instance) {
+    return WebGLObject::CreateObjectInstance<WebGLBuffer>(env, instance);
+  }
 
-    void SetBuffer(size_t bufferSize, const uint8_t* data)
-    {
-        bufferSize_ = bufferSize;
-        bufferData_ = data;
-    }
+  void SetBuffer(size_t bufferSize, const uint8_t *data) {
+    bufferSize_ = bufferSize;
+    bufferData_ = data;
+  }
 
-    size_t GetBufferSize() const
-    {
-        return bufferSize_;
-    }
-    const uint8_t* bufferData_ { nullptr };
+  size_t GetBufferSize() const { return bufferSize_; }
+  const uint8_t *bufferData_{nullptr};
+
 private:
-    uint32_t bufferId_ { 0 };
-    GLenum target_ { 0 };
-    size_t bufferSize_ { 0 };
+  uint32_t bufferId_{0};
+  GLenum target_{0};
+  size_t bufferSize_{0};
 };
 } // namespace Rosen
 } // namespace OHOS

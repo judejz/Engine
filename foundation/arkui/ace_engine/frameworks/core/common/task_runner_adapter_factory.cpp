@@ -22,10 +22,12 @@
 #endif
 
 namespace OHOS::Ace {
-RefPtr<TaskRunnerAdapter> TaskRunnerAdapterFactory::Create(bool useCurrentEventRunner, const std::string& threadName)
-{
-    RefPtr<TaskRunnerAdapter> taskRunnerAdapterImpl = AceType::MakeRefPtr<TaskRunnerAdapterImpl>();
-    taskRunnerAdapterImpl->Initialize(useCurrentEventRunner, threadName);
-    return taskRunnerAdapterImpl;
+RefPtr<TaskRunnerAdapter>
+TaskRunnerAdapterFactory::Create(bool useCurrentEventRunner,
+                                 const std::string &threadName) {
+  RefPtr<TaskRunnerAdapter> taskRunnerAdapterImpl =
+      AceType::MakeRefPtr<TaskRunnerAdapterImpl>();
+  taskRunnerAdapterImpl->Initialize(useCurrentEventRunner, threadName);
+  return taskRunnerAdapterImpl;
 }
 } // namespace OHOS::Ace

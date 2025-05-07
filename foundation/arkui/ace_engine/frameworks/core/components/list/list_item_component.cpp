@@ -20,38 +20,36 @@
 
 namespace OHOS::Ace {
 
-ListItemComponent::ListItemComponent(const std::string& type, const RefPtr<Component>& child)
-    : SoleChildComponent(child)
-{
-    type_ = type;
+ListItemComponent::ListItemComponent(const std::string &type,
+                                     const RefPtr<Component> &child)
+    : SoleChildComponent(child) {
+  type_ = type;
 }
 
-RefPtr<Element> ListItemComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<ListItemElement>();
+RefPtr<Element> ListItemComponent::CreateElement() {
+  return AceType::MakeRefPtr<ListItemElement>();
 }
 
-RefPtr<RenderNode> ListItemComponent::CreateRenderNode()
-{
-    return RenderListItem::Create();
+RefPtr<RenderNode> ListItemComponent::CreateRenderNode() {
+  return RenderListItem::Create();
 }
 
-RefPtr<ListItemComponent> ListItemComponent::GetListItem(const RefPtr<Component>& component)
-{
-    RefPtr<Component> item = component;
-    while (item) {
-        auto itemComponent = AceType::DynamicCast<ListItemComponent>(item);
-        if (itemComponent) {
-            return itemComponent;
-        }
-
-        auto parent = AceType::DynamicCast<SingleChild>(item);
-        if (!parent) {
-            return nullptr;
-        }
-        item = parent->GetChild();
+RefPtr<ListItemComponent>
+ListItemComponent::GetListItem(const RefPtr<Component> &component) {
+  RefPtr<Component> item = component;
+  while (item) {
+    auto itemComponent = AceType::DynamicCast<ListItemComponent>(item);
+    if (itemComponent) {
+      return itemComponent;
     }
-    return nullptr;
+
+    auto parent = AceType::DynamicCast<SingleChild>(item);
+    if (!parent) {
+      return nullptr;
+    }
+    item = parent->GetChild();
+  }
+  return nullptr;
 }
 
 } // namespace OHOS::Ace

@@ -27,52 +27,48 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 enum class BlurType {
-    NORMAL,
-    SOLID,
-    OUTER,
-    INNER,
+  NORMAL,
+  SOLID,
+  OUTER,
+  INNER,
 };
 
 class DRAWING_API MaskFilter {
 public:
-    enum class FilterType {
-        NO_TYPE,
-        BLUR,
-    };
+  enum class FilterType {
+    NO_TYPE,
+    BLUR,
+  };
 
-    /**
-     * @brief Create a blur Maskfilter.
-     * @param style The Drawing::BlurStyle to use.
-     * @param sigma Standard deviation of the Gaussian blur to apply. Must be > 0.
-     * @param respectCTM if true the blur's sigma is modified by the CTM.
-     * @return A shared pointer to MaskFilter
-     */
-    static std::shared_ptr<MaskFilter> CreateBlurMaskFilter(BlurType blurType, scalar sigma, bool respectCTM = true);
+  /**
+   * @brief Create a blur Maskfilter.
+   * @param style The Drawing::BlurStyle to use.
+   * @param sigma Standard deviation of the Gaussian blur to apply. Must be > 0.
+   * @param respectCTM if true the blur's sigma is modified by the CTM.
+   * @return A shared pointer to MaskFilter
+   */
+  static std::shared_ptr<MaskFilter>
+  CreateBlurMaskFilter(BlurType blurType, scalar sigma, bool respectCTM = true);
 
-    virtual ~MaskFilter() = default;
-    FilterType GetType() const;
-    virtual DrawingType GetDrawingType() const
-    {
-        return DrawingType::COMMON;
-    }
+  virtual ~MaskFilter() = default;
+  FilterType GetType() const;
+  virtual DrawingType GetDrawingType() const { return DrawingType::COMMON; }
 
-    template<typename T>
-    T* GetImpl() const
-    {
-        return impl_->DowncastingTo<T>();
-    }
+  template <typename T> T *GetImpl() const { return impl_->DowncastingTo<T>(); }
 
-    MaskFilter(FilterType t, BlurType blurType, scalar sigma, bool respectCTM = true) noexcept;
-    MaskFilter(FilterType t) noexcept;
+  MaskFilter(FilterType t, BlurType blurType, scalar sigma,
+             bool respectCTM = true) noexcept;
+  MaskFilter(FilterType t) noexcept;
 
-    std::shared_ptr<Data> Serialize() const;
-    bool Deserialize(std::shared_ptr<Data> data);
+  std::shared_ptr<Data> Serialize() const;
+  bool Deserialize(std::shared_ptr<Data> data);
+
 protected:
-    MaskFilter() noexcept;
+  MaskFilter() noexcept;
 
 private:
-    FilterType type_;
-    std::shared_ptr<MaskFilterImpl> impl_;
+  FilterType type_;
+  std::shared_ptr<MaskFilterImpl> impl_;
 };
 } // namespace Drawing
 } // namespace Rosen

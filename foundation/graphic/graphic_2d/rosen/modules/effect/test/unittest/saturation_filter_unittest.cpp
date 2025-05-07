@@ -28,21 +28,20 @@ namespace Rosen {
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SaturationFilterUnittest, SetValue001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SaturationFilterUnittest SetValue001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto saturation = std::make_shared<SaturationFilter>();
-    bool testResult = saturation != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call SetValue to set the necessary values
-     */
-    std::shared_ptr<float> sSaturation = std::make_shared<float>(0.0f);
-    std::weak_ptr<void> vSaturation = sSaturation;
-    saturation->SetValue("saturation", vSaturation.lock(), 1);
+HWTEST_F(SaturationFilterUnittest, SetValue001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "SaturationFilterUnittest SetValue001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto saturation = std::make_shared<SaturationFilter>();
+  bool testResult = saturation != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call SetValue to set the necessary values
+   */
+  std::shared_ptr<float> sSaturation = std::make_shared<float>(0.0f);
+  std::weak_ptr<void> vSaturation = sSaturation;
+  saturation->SetValue("saturation", vSaturation.lock(), 1);
 }
 
 /**
@@ -52,21 +51,20 @@ HWTEST_F(SaturationFilterUnittest, SetValue001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SaturationFilterUnittest, SetValue002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SaturationFilterUnittest SetValue002 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto saturation = std::make_shared<SaturationFilter>();
-    bool testResult = saturation != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call SetValue to set the necessary values
-     */
-    std::shared_ptr<float> sSaturation = std::make_shared<float>(0.5f);
-    std::weak_ptr<void> vSaturation = sSaturation;
-    saturation->SetValue("saturation", vSaturation.lock(), 1);
+HWTEST_F(SaturationFilterUnittest, SetValue002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "SaturationFilterUnittest SetValue002 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto saturation = std::make_shared<SaturationFilter>();
+  bool testResult = saturation != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call SetValue to set the necessary values
+   */
+  std::shared_ptr<float> sSaturation = std::make_shared<float>(0.5f);
+  std::weak_ptr<void> vSaturation = sSaturation;
+  saturation->SetValue("saturation", vSaturation.lock(), 1);
 }
 
 /**
@@ -76,21 +74,20 @@ HWTEST_F(SaturationFilterUnittest, SetValue002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SaturationFilterUnittest, SetValue003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SaturationFilterUnittest SetValue003 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto saturation = std::make_shared<SaturationFilter>();
-    bool testResult = saturation != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call SetValue to set the necessary values
-     */
-    std::shared_ptr<float> sSaturation = std::make_shared<float>(1.0f);
-    std::weak_ptr<void> vSaturation = sSaturation;
-    saturation->SetValue("saturation", vSaturation.lock(), 1);
+HWTEST_F(SaturationFilterUnittest, SetValue003, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "SaturationFilterUnittest SetValue003 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto saturation = std::make_shared<SaturationFilter>();
+  bool testResult = saturation != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call SetValue to set the necessary values
+   */
+  std::shared_ptr<float> sSaturation = std::make_shared<float>(1.0f);
+  std::weak_ptr<void> vSaturation = sSaturation;
+  saturation->SetValue("saturation", vSaturation.lock(), 1);
 }
 
 /**
@@ -100,19 +97,18 @@ HWTEST_F(SaturationFilterUnittest, SetValue003, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SaturationFilterUnittest, GetVertexShader001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SaturationFilterUnittest GetVertexShader001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto saturation = std::make_shared<SaturationFilter>();
-    bool testResult = saturation != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetVertexShader to get the strings
-     */
-    std::string result = R"SHADER(#version 320 es
+HWTEST_F(SaturationFilterUnittest, GetVertexShader001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "SaturationFilterUnittest GetVertexShader001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto saturation = std::make_shared<SaturationFilter>();
+  bool testResult = saturation != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetVertexShader to get the strings
+   */
+  std::string result = R"SHADER(#version 320 es
         precision mediump float;
 
         layout (location = 0) in vec3 vertexCoord;
@@ -125,7 +121,7 @@ HWTEST_F(SaturationFilterUnittest, GetVertexShader001, TestSize.Level1)
             texCoord = inputTexCoord;
         }
     )SHADER";
-    EXPECT_TRUE(saturation->GetVertexShader() == result);
+  EXPECT_TRUE(saturation->GetVertexShader() == result);
 }
 
 /**
@@ -135,20 +131,19 @@ HWTEST_F(SaturationFilterUnittest, GetVertexShader001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SaturationFilterUnittest, GetVertexShader002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SaturationFilterUnittest GetVertexShader002 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto saturation = std::make_shared<SaturationFilter>();
-    bool testResult = saturation != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetVertexShader to get the strings
-     */
-    string result = "";
-    EXPECT_TRUE(saturation->GetVertexShader() != result);
+HWTEST_F(SaturationFilterUnittest, GetVertexShader002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "SaturationFilterUnittest GetVertexShader002 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto saturation = std::make_shared<SaturationFilter>();
+  bool testResult = saturation != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetVertexShader to get the strings
+   */
+  string result = "";
+  EXPECT_TRUE(saturation->GetVertexShader() != result);
 }
 
 /**
@@ -158,19 +153,18 @@ HWTEST_F(SaturationFilterUnittest, GetVertexShader002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SaturationFilterUnittest, GetFragmentShader001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SaturationFilterUnittest GetFragmentShader001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto saturation = std::make_shared<SaturationFilter>();
-    bool testResult = saturation != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetFragmentShader to get the strings
-     */
-    std::string result = R"SHADER(#version 320 es
+HWTEST_F(SaturationFilterUnittest, GetFragmentShader001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "SaturationFilterUnittest GetFragmentShader001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto saturation = std::make_shared<SaturationFilter>();
+  bool testResult = saturation != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetFragmentShader to get the strings
+   */
+  std::string result = R"SHADER(#version 320 es
         precision mediump float;
         in vec2 texCoord;
         out vec4 fragColor;
@@ -186,7 +180,7 @@ HWTEST_F(SaturationFilterUnittest, GetFragmentShader001, TestSize.Level1)
             fragColor = vec4(mix(greyScaleColor, textureColor.rgb, saturation), textureColor.a);
         }
     )SHADER";
-    EXPECT_TRUE(saturation->GetFragmentShader() == result);
+  EXPECT_TRUE(saturation->GetFragmentShader() == result);
 }
 
 /**
@@ -196,20 +190,19 @@ HWTEST_F(SaturationFilterUnittest, GetFragmentShader001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SaturationFilterUnittest, GetFragmentShader002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SaturationFilterUnittest GetFragmentShader002 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto saturation = std::make_shared<SaturationFilter>();
-    bool testResult = saturation != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetFragmentShader to get the strings
-     */
-    string result = "";
-    EXPECT_TRUE(saturation->GetFragmentShader() != result);
+HWTEST_F(SaturationFilterUnittest, GetFragmentShader002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "SaturationFilterUnittest GetFragmentShader002 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto saturation = std::make_shared<SaturationFilter>();
+  bool testResult = saturation != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetFragmentShader to get the strings
+   */
+  string result = "";
+  EXPECT_TRUE(saturation->GetFragmentShader() != result);
 }
 } // namespace Rosen
 } // namespace OHOS

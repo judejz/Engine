@@ -25,118 +25,121 @@ constexpr int32_t ERROR = -1;
 
 void TextFieldController::Focus(bool focus) {}
 
-void TextFieldController::ShowError(const std::string& errorText) {}
+void TextFieldController::ShowError(const std::string &errorText) {}
 
 void TextFieldController::Delete() {}
 
-void TextFieldController::CaretPosition(int32_t caretPosition)
-{
-    auto textFieldPattern = AceType::DynamicCast<TextFieldPattern>(pattern_.Upgrade());
-    if (textFieldPattern) {
-        textFieldPattern->SetCaretPosition(caretPosition);
-    }
-    if (setCaretPosition_) {
-        setCaretPosition_(caretPosition);
-    }
+void TextFieldController::CaretPosition(int32_t caretPosition) {
+  auto textFieldPattern =
+      AceType::DynamicCast<TextFieldPattern>(pattern_.Upgrade());
+  if (textFieldPattern) {
+    textFieldPattern->SetCaretPosition(caretPosition);
+  }
+  if (setCaretPosition_) {
+    setCaretPosition_(caretPosition);
+  }
 }
 
-int32_t TextFieldController::GetCaretIndex()
-{
-    auto textFieldPattern = AceType::DynamicCast<TextFieldPattern>(pattern_.Upgrade());
-    if (textFieldPattern) {
-        return textFieldPattern->GetCaretIndex();
-    }
-    if (getCaretIndex_) {
-        return getCaretIndex_();
-    }
+int32_t TextFieldController::GetCaretIndex() {
+  auto textFieldPattern =
+      AceType::DynamicCast<TextFieldPattern>(pattern_.Upgrade());
+  if (textFieldPattern) {
+    return textFieldPattern->GetCaretIndex();
+  }
+  if (getCaretIndex_) {
+    return getCaretIndex_();
+  }
 
-    return ERROR;
+  return ERROR;
 }
 
-NG::OffsetF TextFieldController::GetCaretPosition()
-{
-    auto textFieldPattern = AceType::DynamicCast<TextFieldPattern>(pattern_.Upgrade());
-    if (textFieldPattern) {
-        return textFieldPattern->GetCaretRect().GetOffset();
-    }
-    if (getCaretPosition_) {
-        return getCaretPosition_();
-    }
+NG::OffsetF TextFieldController::GetCaretPosition() {
+  auto textFieldPattern =
+      AceType::DynamicCast<TextFieldPattern>(pattern_.Upgrade());
+  if (textFieldPattern) {
+    return textFieldPattern->GetCaretRect().GetOffset();
+  }
+  if (getCaretPosition_) {
+    return getCaretPosition_();
+  }
 
-    return OffsetF(ERROR, ERROR);
+  return OffsetF(ERROR, ERROR);
 }
 
 void TextFieldController::SetTextSelection(
-    int32_t selectionStart, int32_t selectionEnd, const std::optional<SelectionOptions>& options)
-{
-    if (selectionEnd < selectionStart) {
-        return;
-    }
-    auto textFieldPattern = AceType::DynamicCast<TextFieldPattern>(pattern_.Upgrade());
-    CHECK_NULL_VOID(textFieldPattern);
-    auto wideText = textFieldPattern->GetWideText();
-    int32_t length = static_cast<int32_t>(wideText.length());
-    selectionStart = std::clamp(selectionStart, 0, length);
-    selectionEnd = std::clamp(selectionEnd, 0, length);
-    textFieldPattern->SetSelectionFlag(selectionStart, selectionEnd, options);
+    int32_t selectionStart, int32_t selectionEnd,
+    const std::optional<SelectionOptions> &options) {
+  if (selectionEnd < selectionStart) {
+    return;
+  }
+  auto textFieldPattern =
+      AceType::DynamicCast<TextFieldPattern>(pattern_.Upgrade());
+  CHECK_NULL_VOID(textFieldPattern);
+  auto wideText = textFieldPattern->GetWideText();
+  int32_t length = static_cast<int32_t>(wideText.length());
+  selectionStart = std::clamp(selectionStart, 0, length);
+  selectionEnd = std::clamp(selectionEnd, 0, length);
+  textFieldPattern->SetSelectionFlag(selectionStart, selectionEnd, options);
 }
 
-Rect TextFieldController::GetTextContentRect()
-{
-    auto textFieldPattern = AceType::DynamicCast<TextFieldPattern>(pattern_.Upgrade());
-    if (textFieldPattern == nullptr) {
-        if (getTextContentRect_) {
-            return getTextContentRect_();
-        }
-    } else {
-        RectF rect = textFieldPattern->GetTextRect();
-        if (textFieldPattern->IsTextArea()) {
-            textFieldPattern->UpdateRectByTextAlign(rect);
-        }
-        if (textFieldPattern->IsOperation()) {
-            return { rect.GetX(), rect.GetY(), rect.Width(), rect.Height() };
-        }
-        auto controller = textFieldPattern->GetTextSelectController();
-        return { controller->GetCaretRect().GetX(), controller->GetCaretRect().GetY(), 0, 0 };
+Rect TextFieldController::GetTextContentRect() {
+  auto textFieldPattern =
+      AceType::DynamicCast<TextFieldPattern>(pattern_.Upgrade());
+  if (textFieldPattern == nullptr) {
+    if (getTextContentRect_) {
+      return getTextContentRect_();
     }
-    return { 0, 0, 0, 0 };
+  } else {
+    RectF rect = textFieldPattern->GetTextRect();
+    if (textFieldPattern->IsTextArea()) {
+      textFieldPattern->UpdateRectByTextAlign(rect);
+    }
+    if (textFieldPattern->IsOperation()) {
+      return {rect.GetX(), rect.GetY(), rect.Width(), rect.Height()};
+    }
+    auto controller = textFieldPattern->GetTextSelectController();
+    return {controller->GetCaretRect().GetX(),
+            controller->GetCaretRect().GetY(), 0, 0};
+  }
+  return {0, 0, 0, 0};
 }
 
-int32_t TextFieldController::GetTextContentLinesNum()
-{
-    auto textFieldPattern = AceType::DynamicCast<TextFieldPattern>(pattern_.Upgrade());
-    int lines = 0;
-    if (textFieldPattern) {
-        if (!textFieldPattern->IsOperation()) {
-            return lines;
-        }
-        lines = textFieldPattern->GetLineCount();
-        return lines;
+int32_t TextFieldController::GetTextContentLinesNum() {
+  auto textFieldPattern =
+      AceType::DynamicCast<TextFieldPattern>(pattern_.Upgrade());
+  int lines = 0;
+  if (textFieldPattern) {
+    if (!textFieldPattern->IsOperation()) {
+      return lines;
     }
-    lines = getTextContentLinesNum_();
+    lines = textFieldPattern->GetLineCount();
     return lines;
+  }
+  lines = getTextContentLinesNum_();
+  return lines;
 }
 
-void TextFieldController::StopEditing()
-{
-    auto textFieldPattern = AceType::DynamicCast<TextFieldPattern>(pattern_.Upgrade());
-    if (textFieldPattern) {
-        textFieldPattern->StopEditing();
-    }
-    if (stopEditing_) {
-        stopEditing_();
-    }
+void TextFieldController::StopEditing() {
+  auto textFieldPattern =
+      AceType::DynamicCast<TextFieldPattern>(pattern_.Upgrade());
+  if (textFieldPattern) {
+    textFieldPattern->StopEditing();
+  }
+  if (stopEditing_) {
+    stopEditing_();
+  }
 }
 
-void TextFieldController::SetPasswordState(bool flag)
-{
-    auto textFieldPattern = AceType::DynamicCast<TextFieldPattern>(pattern_.Upgrade());
-    CHECK_NULL_VOID(textFieldPattern);
-    auto passwordArea = AceType::DynamicCast<PasswordResponseArea>(textFieldPattern->GetResponseArea());
-    CHECK_NULL_VOID(passwordArea);
-    passwordArea->SetObscured(flag);
+void TextFieldController::SetPasswordState(bool flag) {
+  auto textFieldPattern =
+      AceType::DynamicCast<TextFieldPattern>(pattern_.Upgrade());
+  CHECK_NULL_VOID(textFieldPattern);
+  auto passwordArea = AceType::DynamicCast<PasswordResponseArea>(
+      textFieldPattern->GetResponseArea());
+  CHECK_NULL_VOID(passwordArea);
+  passwordArea->SetObscured(flag);
 }
 
-void TextFieldController::Insert(const std::string& args) {}
+void TextFieldController::Insert(const std::string &args) {}
 
 } // namespace OHOS::Ace::NG

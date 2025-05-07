@@ -17,9 +17,6 @@
 
 namespace OHOS::Ace {
 
-ReportDataFunc LoadReportDataFunc()
-{
-    return nullptr;
-}
+ReportDataFunc LoadReportDataFunc() { return nullptr; }
 
 } // namespace OHOS::Ace

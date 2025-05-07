@@ -17,9 +17,9 @@
 
 namespace OHOS::Ace {
 
-// Use DOM_ROOT_NODE_ID_BASE plus page id as the root node id, to ensure it is unique,
-// if not, composedElementMap_ in PipelineContext would have problem when doing page
-// routing, such as pageA --> PageB --> PageA.
+// Use DOM_ROOT_NODE_ID_BASE plus page id as the root node id, to ensure it is
+// unique, if not, composedElementMap_ in PipelineContext would have problem
+// when doing page routing, such as pageA --> PageB --> PageA.
 const NodeId DOM_ROOT_NODE_ID_BASE = 1000000;
 const char DOM_DEFAULT_ROOT_NODE_ID[] = "_root";
 // node tag defines
@@ -318,11 +318,15 @@ const char DOM_ANIMATION_TIMING_FUNCTION_EASE_IN[] = "ease-in";
 const char DOM_ANIMATION_TIMING_FUNCTION_EASE_OUT[] = "ease-out";
 const char DOM_ANIMATION_TIMING_FUNCTION_EASE_IN_OUT[] = "ease-in-out";
 const char DOM_ANIMATION_TIMING_FUNCTION_LINEAR[] = "linear";
-const char DOM_ANIMATION_TIMING_FUNCTION_FAST_OUT_SLOW_IN[] = "fast-out-slow-in";
-const char DOM_ANIMATION_TIMING_FUNCTION_LINEAR_OUT_SLOW_IN[] = "linear-out-slow-in";
-const char DOM_ANIMATION_TIMING_FUNCTION_FAST_OUT_LINEAR_IN[] = "fast-out-linear-in";
+const char DOM_ANIMATION_TIMING_FUNCTION_FAST_OUT_SLOW_IN[] =
+    "fast-out-slow-in";
+const char DOM_ANIMATION_TIMING_FUNCTION_LINEAR_OUT_SLOW_IN[] =
+    "linear-out-slow-in";
+const char DOM_ANIMATION_TIMING_FUNCTION_FAST_OUT_LINEAR_IN[] =
+    "fast-out-linear-in";
 const char DOM_ANIMATION_TIMING_FUNCTION_FRICTION[] = "friction";
-const char DOM_ANIMATION_TIMING_FUNCTION_EXTREME_DECELERATION[] = "extreme-deceleration";
+const char DOM_ANIMATION_TIMING_FUNCTION_EXTREME_DECELERATION[] =
+    "extreme-deceleration";
 const char DOM_ANIMATION_TIMING_FUNCTION_SHARP[] = "sharp";
 const char DOM_ANIMATION_TIMING_FUNCTION_RHYTHM[] = "rhythm";
 const char DOM_ANIMATION_TIMING_FUNCTION_SMOOTH[] = "smooth";
@@ -361,7 +365,8 @@ const char DOM_AUTO[] = "auto";
 const char DOM_TRANSITION_NAME[] = "transition";
 const char DOM_TRANSITION_PROPERTY[] = "transitionProperty";
 const char DOM_TRANSITION_PROPERTY_DURATION[] = "transitionPropertyDuration";
-const char DOM_TRANSITION_PROPERTY_TIMING_FUNCTION[] = "transitionPropertyTimingFunction";
+const char DOM_TRANSITION_PROPERTY_TIMING_FUNCTION[] =
+    "transitionPropertyTimingFunction";
 const char DOM_TRANSITION_PROPERTY_DELAY[] = "transitionPropertyDelay";
 const char DOM_TRANSITION_BACKGROUND_COLOR[] = "background-color";
 const char DOM_TRANSITION_ENTER[] = "transitionEnter";
@@ -372,7 +377,8 @@ const char DOM_TRANSITION_TIMING_FUNCTION[] = "transitionTimingFunction";
 // shared transition style
 const char DOM_SHARED_TRANSITION_EFFECT[] = "sharedTransitionEffect";
 const char DOM_SHARED_TRANSITION_NAME[] = "sharedTransitionName";
-const char DOM_SHARED_TRANSITION_TIMING_FUNCTION[] = "sharedTransitionTimingFunction";
+const char DOM_SHARED_TRANSITION_TIMING_FUNCTION[] =
+    "sharedTransitionTimingFunction";
 
 // display: grid style constants
 const char DOM_GRID_TEMPLATE_COLUMNS[] = "gridTemplateColumns";
@@ -1242,7 +1248,8 @@ const char DOM_SVG_FE_IN[] = "in";
 const char DOM_SVG_FE_IN2[] = "in2";
 const char DOM_SVG_FE_MODE[] = "mode";
 const char DOM_SVG_FE_RESULT[] = "result";
-const char DOM_SVG_FE_COLOR_INTERPOLATION_FILTERS[] = "color-interpolation-filters";
+const char DOM_SVG_FE_COLOR_INTERPOLATION_FILTERS[] =
+    "color-interpolation-filters";
 const char DOM_SVG_FE_TYPE[] = "type";
 const char DOM_SVG_FE_VALUES[] = "values";
 const char DOM_SVG_FE_FLOOD_COLOR[] = "flood-color";

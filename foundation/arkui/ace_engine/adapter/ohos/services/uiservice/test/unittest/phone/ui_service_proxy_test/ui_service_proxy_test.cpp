@@ -24,21 +24,17 @@ namespace OHOS {
 namespace Ace {
 class UIServiceProxyTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
-    std::shared_ptr<UIServiceProxy> proxy_ = nullptr;
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
+  std::shared_ptr<UIServiceProxy> proxy_ = nullptr;
 };
 
-void UIServiceProxyTest::SetUpTestCase(void)
-{}
-void UIServiceProxyTest::TearDownTestCase(void)
-{}
-void UIServiceProxyTest::SetUp()
-{}
-void UIServiceProxyTest::TearDown()
-{}
+void UIServiceProxyTest::SetUpTestCase(void) {}
+void UIServiceProxyTest::TearDownTestCase(void) {}
+void UIServiceProxyTest::SetUp() {}
+void UIServiceProxyTest::TearDown() {}
 
 /*
  * Feature: UIServiceProxy.
@@ -48,22 +44,22 @@ void UIServiceProxyTest::TearDown()
  * EnvConditions: NA.
  * CaseDescription: NA.
  */
-HWTEST_F(UIServiceProxyTest, UIServiceProxy_OnPushCallBack_001, TestSize.Level1)
-{
-    // 1.stub define
-    sptr<MockUIServiceCallBack> mockUIServiceStub(new MockUIServiceCallBack());
+HWTEST_F(UIServiceProxyTest, UIServiceProxy_OnPushCallBack_001,
+         TestSize.Level1) {
+  // 1.stub define
+  sptr<MockUIServiceCallBack> mockUIServiceStub(new MockUIServiceCallBack());
 
-    sptr<UIServiceProxy> proxy(new UIServiceProxy(mockUIServiceStub));
+  sptr<UIServiceProxy> proxy(new UIServiceProxy(mockUIServiceStub));
 
-    AAFwk::Want want;
-    const std::string name = "name";
-    const std::string jsonPath = "jsonPath";
-    const std::string data = "data";
-    const std::string extraData = "extraData";
-    EXPECT_CALL(*mockUIServiceStub, OnPushCallBack(_, _, _, _, _)).Times(1);
-    if (proxy != nullptr) {
-        proxy->OnPushCallBack(want, name, jsonPath, data, extraData);
-    }
+  AAFwk::Want want;
+  const std::string name = "name";
+  const std::string jsonPath = "jsonPath";
+  const std::string data = "data";
+  const std::string extraData = "extraData";
+  EXPECT_CALL(*mockUIServiceStub, OnPushCallBack(_, _, _, _, _)).Times(1);
+  if (proxy != nullptr) {
+    proxy->OnPushCallBack(want, name, jsonPath, data, extraData);
+  }
 }
 
 /*
@@ -74,21 +70,21 @@ HWTEST_F(UIServiceProxyTest, UIServiceProxy_OnPushCallBack_001, TestSize.Level1)
  * EnvConditions: NA.
  * CaseDescription: NA.
  */
-HWTEST_F(UIServiceProxyTest, UIServiceProxy_OnRequestCallBack_001, TestSize.Level1)
-{
-    // 1.stub define
-    sptr<MockUIServiceCallBack> mockUIServiceStub(new MockUIServiceCallBack());
+HWTEST_F(UIServiceProxyTest, UIServiceProxy_OnRequestCallBack_001,
+         TestSize.Level1) {
+  // 1.stub define
+  sptr<MockUIServiceCallBack> mockUIServiceStub(new MockUIServiceCallBack());
 
-    sptr<UIServiceProxy> proxy(new UIServiceProxy(mockUIServiceStub));
+  sptr<UIServiceProxy> proxy(new UIServiceProxy(mockUIServiceStub));
 
-    AAFwk::Want want;
-    const std::string name = "name";
-    const std::string data  = "data";
-    EXPECT_CALL(*mockUIServiceStub, OnRequestCallBack(_, _, _)).Times(1);
+  AAFwk::Want want;
+  const std::string name = "name";
+  const std::string data = "data";
+  EXPECT_CALL(*mockUIServiceStub, OnRequestCallBack(_, _, _)).Times(1);
 
-    if (proxy != nullptr) {
-        proxy->OnRequestCallBack(want, name, data);
-    }
+  if (proxy != nullptr) {
+    proxy->OnRequestCallBack(want, name, data);
+  }
 }
 
 /*
@@ -99,22 +95,22 @@ HWTEST_F(UIServiceProxyTest, UIServiceProxy_OnRequestCallBack_001, TestSize.Leve
  * EnvConditions: NA.
  * CaseDescription: NA.
  */
-HWTEST_F(UIServiceProxyTest, UIServiceProxy_OnReturnRequest_001, TestSize.Level1)
-{
-    // 1.stub define
-    sptr<MockUIServiceCallBack> mockUIServiceStub(new MockUIServiceCallBack());
+HWTEST_F(UIServiceProxyTest, UIServiceProxy_OnReturnRequest_001,
+         TestSize.Level1) {
+  // 1.stub define
+  sptr<MockUIServiceCallBack> mockUIServiceStub(new MockUIServiceCallBack());
 
-    sptr<UIServiceProxy> proxy(new UIServiceProxy(mockUIServiceStub));
+  sptr<UIServiceProxy> proxy(new UIServiceProxy(mockUIServiceStub));
 
-    AAFwk::Want want;
-    const std::string source = "source";
-    const std::string data  = "data";
-    const std::string extraData  = "extraData";
-    EXPECT_CALL(*mockUIServiceStub, OnReturnRequest(_, _, _, _)).Times(1);
+  AAFwk::Want want;
+  const std::string source = "source";
+  const std::string data = "data";
+  const std::string extraData = "extraData";
+  EXPECT_CALL(*mockUIServiceStub, OnReturnRequest(_, _, _, _)).Times(1);
 
-    if (proxy != nullptr) {
-        proxy->OnReturnRequest(want, source, data, extraData);
-    }
+  if (proxy != nullptr) {
+    proxy->OnReturnRequest(want, source, data, extraData);
+  }
 }
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS

@@ -36,87 +36,108 @@ class PipelineContext;
 class TextContentModifier;
 
 struct DragSpanPosition {
-    int32_t dragStart { 0 };
-    int32_t dragEnd { 0 };
-    int32_t spanStart { 0 };
-    int32_t spanEnd { 0 };
+  int32_t dragStart{0};
+  int32_t dragEnd{0};
+  int32_t spanStart{0};
+  int32_t spanEnd{0};
 };
 
 // TextLayoutAlgorithm acts as the underlying text layout.
-class ACE_EXPORT TextLayoutAlgorithm : public MultipleParagraphLayoutAlgorithm, public TextAdaptFontSizer {
-    DECLARE_ACE_TYPE(TextLayoutAlgorithm, BoxLayoutAlgorithm, TextAdaptFontSizer);
+class ACE_EXPORT TextLayoutAlgorithm : public MultipleParagraphLayoutAlgorithm,
+                                       public TextAdaptFontSizer {
+  DECLARE_ACE_TYPE(TextLayoutAlgorithm, BoxLayoutAlgorithm, TextAdaptFontSizer);
 
 public:
-    TextLayoutAlgorithm();
-    explicit TextLayoutAlgorithm(std::list<RefPtr<SpanItem>> spans, RefPtr<ParagraphManager> paragraphManager_,
-        bool isSpanStringMode, bool isMarquee = false);
-    ~TextLayoutAlgorithm() override = default;
+  TextLayoutAlgorithm();
+  explicit TextLayoutAlgorithm(std::list<RefPtr<SpanItem>> spans,
+                               RefPtr<ParagraphManager> paragraphManager_,
+                               bool isSpanStringMode, bool isMarquee = false);
+  ~TextLayoutAlgorithm() override = default;
 
-    void OnReset() override;
+  void OnReset() override;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
-    void GetSuitableSize(SizeF& maxSize, LayoutWrapper* layoutWrapper) override {};
-    bool CreateParagraphAndLayout(const TextStyle& textStyle, const std::string& content,
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper, bool needLayout = true) override;
+  void GetSuitableSize(SizeF &maxSize, LayoutWrapper *layoutWrapper) override{};
+  bool CreateParagraphAndLayout(const TextStyle &textStyle,
+                                const std::string &content,
+                                const LayoutConstraintF &contentConstraint,
+                                LayoutWrapper *layoutWrapper,
+                                bool needLayout = true) override;
 
-    float GetBaselineOffset() const override;
+  float GetBaselineOffset() const override;
 
-    size_t GetLineCount() const;
+  size_t GetLineCount() const;
 
-    std::optional<TextStyle> GetTextStyle() const;
+  std::optional<TextStyle> GetTextStyle() const;
 
-    RefPtr<Paragraph> GetParagraph() const override
-    {
-        CHECK_NULL_RETURN(paragraphManager_, nullptr);
-        CHECK_NULL_RETURN(!paragraphManager_->GetParagraphs().empty(), nullptr);
-        return paragraphManager_->GetParagraphs().front().paragraph;
-    }
+  RefPtr<Paragraph> GetParagraph() const override {
+    CHECK_NULL_RETURN(paragraphManager_, nullptr);
+    CHECK_NULL_RETURN(!paragraphManager_->GetParagraphs().empty(), nullptr);
+    return paragraphManager_->GetParagraphs().front().paragraph;
+  }
 
 protected:
-    virtual int32_t GetPreviousLength() const
-    {
-        return 0;
-    }
+  virtual int32_t GetPreviousLength() const { return 0; }
 
-    virtual void UpdateParagraphForAISpan(
-        const TextStyle& textStyle, LayoutWrapper* layoutWrapper, const RefPtr<Paragraph>& paragraph);
+  virtual void UpdateParagraphForAISpan(const TextStyle &textStyle,
+                                        LayoutWrapper *layoutWrapper,
+                                        const RefPtr<Paragraph> &paragraph);
 
-    void GrayDisplayAISpan(const DragSpanPosition& dragSpanPosition, const std::wstring textForAI,
-        const TextStyle& textStyle, bool isDragging, const RefPtr<Paragraph>& paragraph);
+  void GrayDisplayAISpan(const DragSpanPosition &dragSpanPosition,
+                         const std::wstring textForAI,
+                         const TextStyle &textStyle, bool isDragging,
+                         const RefPtr<Paragraph> &paragraph);
 
-    std::string StringOutBoundProtection(int32_t position, int32_t length, std::wstring wTextForAI);
+  std::string StringOutBoundProtection(int32_t position, int32_t length,
+                                       std::wstring wTextForAI);
 
 private:
-    OffsetF GetContentOffset(LayoutWrapper* layoutWrapper) override;
-    bool UpdateSingleParagraph(LayoutWrapper* layoutWrapper, ParagraphStyle paraStyle, const TextStyle& textStyle,
-        const std::string& content, double maxWidth);
-    bool UpdateSymbolTextStyle(const TextStyle& textStyle, const ParagraphStyle& paraStyle,
-        LayoutWrapper* layoutWrapper, RefPtr<FrameNode>& frameNode);
-    void CreateParagraphDrag(
-        const TextStyle& textStyle, const std::vector<std::string>& contents, const RefPtr<Paragraph>& paragraph);
-    void ConstructParagraphSpanGroup(std::list<RefPtr<SpanItem>>& spans);
-    bool AdaptMinTextSize(TextStyle& textStyle, const std::string& content, const LayoutConstraintF& contentConstraint,
-        LayoutWrapper* layoutWrapper);
-    bool AddPropertiesAndAnimations(TextStyle& textStyle, const RefPtr<TextLayoutProperty>& textLayoutProperty,
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper);
-    bool CreateParagraph(
-        const TextStyle& textStyle, std::string content, LayoutWrapper* layoutWrapper, double maxWidth = 0.0) override;
-    bool BuildParagraph(TextStyle& textStyle, const RefPtr<TextLayoutProperty>& layoutProperty,
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper);
-    bool BuildParagraphAdaptUseMinFontSize(TextStyle& textStyle, const RefPtr<TextLayoutProperty>& layoutProperty,
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper);
-    bool BuildParagraphAdaptUseLayoutConstraint(TextStyle& textStyle, const RefPtr<TextLayoutProperty>& layoutProperty,
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper);
-    std::optional<SizeF> BuildTextRaceParagraph(TextStyle& textStyle, const RefPtr<TextLayoutProperty>& layoutProperty,
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper);
-    bool AdaptMaxTextSize(TextStyle& textStyle, const std::string& content, const LayoutConstraintF& contentConstraint,
-        LayoutWrapper* layoutWrapper);
-    void UpdateSensitiveContent(std::string& content);
+  OffsetF GetContentOffset(LayoutWrapper *layoutWrapper) override;
+  bool UpdateSingleParagraph(LayoutWrapper *layoutWrapper,
+                             ParagraphStyle paraStyle,
+                             const TextStyle &textStyle,
+                             const std::string &content, double maxWidth);
+  bool UpdateSymbolTextStyle(const TextStyle &textStyle,
+                             const ParagraphStyle &paraStyle,
+                             LayoutWrapper *layoutWrapper,
+                             RefPtr<FrameNode> &frameNode);
+  void CreateParagraphDrag(const TextStyle &textStyle,
+                           const std::vector<std::string> &contents,
+                           const RefPtr<Paragraph> &paragraph);
+  void ConstructParagraphSpanGroup(std::list<RefPtr<SpanItem>> &spans);
+  bool AdaptMinTextSize(TextStyle &textStyle, const std::string &content,
+                        const LayoutConstraintF &contentConstraint,
+                        LayoutWrapper *layoutWrapper);
+  bool AddPropertiesAndAnimations(
+      TextStyle &textStyle,
+      const RefPtr<TextLayoutProperty> &textLayoutProperty,
+      const LayoutConstraintF &contentConstraint, LayoutWrapper *layoutWrapper);
+  bool CreateParagraph(const TextStyle &textStyle, std::string content,
+                       LayoutWrapper *layoutWrapper,
+                       double maxWidth = 0.0) override;
+  bool BuildParagraph(TextStyle &textStyle,
+                      const RefPtr<TextLayoutProperty> &layoutProperty,
+                      const LayoutConstraintF &contentConstraint,
+                      LayoutWrapper *layoutWrapper);
+  bool BuildParagraphAdaptUseMinFontSize(
+      TextStyle &textStyle, const RefPtr<TextLayoutProperty> &layoutProperty,
+      const LayoutConstraintF &contentConstraint, LayoutWrapper *layoutWrapper);
+  bool BuildParagraphAdaptUseLayoutConstraint(
+      TextStyle &textStyle, const RefPtr<TextLayoutProperty> &layoutProperty,
+      const LayoutConstraintF &contentConstraint, LayoutWrapper *layoutWrapper);
+  std::optional<SizeF> BuildTextRaceParagraph(
+      TextStyle &textStyle, const RefPtr<TextLayoutProperty> &layoutProperty,
+      const LayoutConstraintF &contentConstraint, LayoutWrapper *layoutWrapper);
+  bool AdaptMaxTextSize(TextStyle &textStyle, const std::string &content,
+                        const LayoutConstraintF &contentConstraint,
+                        LayoutWrapper *layoutWrapper);
+  void UpdateSensitiveContent(std::string &content);
 
-    RefPtr<PropertyBool> showSelect_;
-    ACE_DISALLOW_COPY_AND_MOVE(TextLayoutAlgorithm);
+  RefPtr<PropertyBool> showSelect_;
+  ACE_DISALLOW_COPY_AND_MOVE(TextLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

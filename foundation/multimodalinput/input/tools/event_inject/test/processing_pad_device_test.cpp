@@ -27,8 +27,8 @@ using namespace testing::ext;
 } // namespace
 class ProcessingPadDeviceTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 };
 
 /**
@@ -37,30 +37,31 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(ProcessingPadDeviceTest, Test_TransformJsonDataToInputData, TestSize.Level1)
-{
-    const std::string path = "/data/json/Test_TransformPadJsonDataToInputData.json";
-    std::string startDeviceCmd = "vuinput start touchpad & ";
-    std::string closeDeviceCmd = "vuinput close all";
-    FILE* startDevice = popen(startDeviceCmd.c_str(), "rw");
-    if (!startDevice) {
-        ASSERT_TRUE(false) << "Start device failed";
-    }
-    pclose(startDevice);
-    std::this_thread::sleep_for(std::chrono::seconds(1));
-    std::string jsonBuf = ReadJsonFile(path);
-    if (jsonBuf.empty()) {
-        ASSERT_TRUE(false) << "Read file failed" << path;
-    }
-    ManageInjectDevice manageInjectDevice;
-    auto ret = manageInjectDevice.TransformJsonData(DataInit(jsonBuf, false));
-    FILE* closeDevice = popen(closeDeviceCmd.c_str(), "rw");
-    if (!closeDevice) {
-        ASSERT_TRUE(false) << "Close device failed";
-    }
-    pclose(closeDevice);
-    std::this_thread::sleep_for(std::chrono::seconds(1));
-    EXPECT_EQ(ret, RET_OK);
+HWTEST_F(ProcessingPadDeviceTest, Test_TransformJsonDataToInputData,
+         TestSize.Level1) {
+  const std::string path =
+      "/data/json/Test_TransformPadJsonDataToInputData.json";
+  std::string startDeviceCmd = "vuinput start touchpad & ";
+  std::string closeDeviceCmd = "vuinput close all";
+  FILE *startDevice = popen(startDeviceCmd.c_str(), "rw");
+  if (!startDevice) {
+    ASSERT_TRUE(false) << "Start device failed";
+  }
+  pclose(startDevice);
+  std::this_thread::sleep_for(std::chrono::seconds(1));
+  std::string jsonBuf = ReadJsonFile(path);
+  if (jsonBuf.empty()) {
+    ASSERT_TRUE(false) << "Read file failed" << path;
+  }
+  ManageInjectDevice manageInjectDevice;
+  auto ret = manageInjectDevice.TransformJsonData(DataInit(jsonBuf, false));
+  FILE *closeDevice = popen(closeDeviceCmd.c_str(), "rw");
+  if (!closeDevice) {
+    ASSERT_TRUE(false) << "Close device failed";
+  }
+  pclose(closeDevice);
+  std::this_thread::sleep_for(std::chrono::seconds(1));
+  EXPECT_EQ(ret, RET_OK);
 }
 } // namespace MMI
 } // namespace OHOS

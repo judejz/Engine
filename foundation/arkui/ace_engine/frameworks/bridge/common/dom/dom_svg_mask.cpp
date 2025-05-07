@@ -19,42 +19,39 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMSvgMask::DOMSvgMask(NodeId nodeId, const std::string& nodeName) : DOMSvgBase(nodeId, nodeName) {}
+DOMSvgMask::DOMSvgMask(NodeId nodeId, const std::string &nodeName)
+    : DOMSvgBase(nodeId, nodeName) {}
 
-RefPtr<Component> DOMSvgMask::GetSpecializedComponent()
-{
-    return maskComponent_;
+RefPtr<Component> DOMSvgMask::GetSpecializedComponent() {
+  return maskComponent_;
 }
 
-void DOMSvgMask::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
-{
-    if (maskComponent_) {
-        maskComponent_->InsertChild(slot, child->GetSpecializedComponent());
-    }
+void DOMSvgMask::OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) {
+  if (maskComponent_) {
+    maskComponent_->InsertChild(slot, child->GetSpecializedComponent());
+  }
 }
 
-void DOMSvgMask::OnMounted(const RefPtr<DOMNode>& parentNode)
-{
-    auto declaration = AceType::DynamicCast<SvgMaskDeclaration>(declaration_);
-    if (!declaration) {
-        return;
-    }
-    // inherit presentation attributes
-    auto svgNode = AceType::DynamicCast<DOMSvgBase>(parentNode);
-    if (svgNode) {
-        declaration->Inherit(svgNode->GetDeclaration());
-    }
+void DOMSvgMask::OnMounted(const RefPtr<DOMNode> &parentNode) {
+  auto declaration = AceType::DynamicCast<SvgMaskDeclaration>(declaration_);
+  if (!declaration) {
+    return;
+  }
+  // inherit presentation attributes
+  auto svgNode = AceType::DynamicCast<DOMSvgBase>(parentNode);
+  if (svgNode) {
+    declaration->Inherit(svgNode->GetDeclaration());
+  }
 }
 
-void DOMSvgMask::PrepareSpecializedComponent()
-{
-    if (!maskComponent_) {
-        maskComponent_ = AceType::MakeRefPtr<SvgMaskComponent>();
-    }
-    auto declaration = AceType::DynamicCast<SvgMaskDeclaration>(declaration_);
-    if (declaration) {
-        maskComponent_->SetDeclaration(declaration);
-    }
+void DOMSvgMask::PrepareSpecializedComponent() {
+  if (!maskComponent_) {
+    maskComponent_ = AceType::MakeRefPtr<SvgMaskComponent>();
+  }
+  auto declaration = AceType::DynamicCast<SvgMaskDeclaration>(declaration_);
+  if (declaration) {
+    maskComponent_->SetDeclaration(declaration);
+  }
 }
 
 } // namespace OHOS::Ace::Framework

@@ -32,6 +32,7 @@
 #include "core/components/xcomponent/native_interface_xcomponent_impl.h"
 #include "core/components_ng/event/focus_hub.h"
 #include "core/components_ng/event/input_event.h"
+#include "core/components_ng/manager/display_sync/ui_display_sync.h"
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/xcomponent/inner_xcomponent_controller.h"
 #include "core/components_ng/pattern/xcomponent/xcomponent_event_hub.h"
@@ -40,9 +41,8 @@
 #include "core/components_ng/pattern/xcomponent/xcomponent_paint_method.h"
 #include "core/components_ng/property/property.h"
 #include "core/components_ng/render/render_surface.h"
-#include "core/pipeline_ng/pipeline_context.h"
-#include "core/components_ng/manager/display_sync/ui_display_sync.h"
 #include "core/gestures/velocity.h"
+#include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace {
 class ImageAnalyzerManager;
@@ -50,405 +50,372 @@ class ImageAnalyzerManager;
 namespace OHOS::Ace::NG {
 class XComponentExtSurfaceCallbackClient;
 class XComponentPattern : public Pattern {
-    DECLARE_ACE_TYPE(XComponentPattern, Pattern);
+  DECLARE_ACE_TYPE(XComponentPattern, Pattern);
 
 public:
-    XComponentPattern() = default;
-    XComponentPattern(const std::optional<std::string>& id, XComponentType type,
-        const std::optional<std::string>& libraryname,
-        const std::shared_ptr<InnerXComponentController>& xcomponentController, float initWidth = 0.0f,
-        float initHeight = 0.0f, bool isTypedNode = false);
-    ~XComponentPattern() override = default;
+  XComponentPattern() = default;
+  XComponentPattern(
+      const std::optional<std::string> &id, XComponentType type,
+      const std::optional<std::string> &libraryname,
+      const std::shared_ptr<InnerXComponentController> &xcomponentController,
+      float initWidth = 0.0f, float initHeight = 0.0f,
+      bool isTypedNode = false);
+  ~XComponentPattern() override = default;
 
-    void OnAttachToMainTree() override;
-    void OnDetachFromMainTree() override;
+  void OnAttachToMainTree() override;
+  void OnDetachFromMainTree() override;
 
-    bool IsAtomicNode() const override
-    {
-        return type_ == XComponentType::SURFACE || type_ == XComponentType::TEXTURE || type_ == XComponentType::NODE;
+  bool IsAtomicNode() const override {
+    return type_ == XComponentType::SURFACE ||
+           type_ == XComponentType::TEXTURE || type_ == XComponentType::NODE;
+  }
+
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<XComponentLayoutProperty>();
+  }
+
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<XComponentEventHub>();
+  }
+
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<XComponentLayoutAlgorithm>();
+  }
+
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    if (type_ == XComponentType::TEXTURE) {
+      auto paint = MakeRefPtr<XComponentPaintMethod>(renderSurface_,
+                                                     AceType::Claim(this));
+      return paint;
     }
+    return nullptr;
+  }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<XComponentLayoutProperty>();
+  FocusPattern GetFocusPattern() const override {
+    if (type_ == XComponentType::NODE) {
+      return {FocusType::SCOPE, true};
     }
+    FocusPattern focusPattern = {FocusType::NODE, false};
+    focusPattern.SetIsFocusActiveWhenFocused(true);
+    return focusPattern;
+  }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<XComponentEventHub>();
+  bool NeedSoftKeyboard() const override {
+    return nativeXComponentImpl_ ? nativeXComponentImpl_->IsNeedSoftKeyboard()
+                                 : false;
+  }
+
+  std::pair<RefPtr<OHOS::Ace::NativeXComponentImpl>,
+            std::weak_ptr<OH_NativeXComponent>>
+  GetNativeXComponent() {
+    if (!nativeXComponent_ || !nativeXComponentImpl_) {
+      // for XComponentType::NODE
+      nativeXComponentImpl_ = AceType::MakeRefPtr<NativeXComponentImpl>();
+      nativeXComponent_ = std::make_shared<OH_NativeXComponent>(
+          AceType::RawPtr(nativeXComponentImpl_));
     }
+    return std::make_pair(nativeXComponentImpl_, nativeXComponent_);
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<XComponentLayoutAlgorithm>();
+  void NativeXComponentDispatchTouchEvent(
+      const OH_NativeXComponent_TouchEvent &touchEvent,
+      const std::vector<XComponentTouchPoint> &xComponentTouchPoints);
+  void NativeXComponentDispatchMouseEvent(
+      const OH_NativeXComponent_MouseEvent &mouseEvent);
+  void NativeXComponentDispatchAxisEvent(AxisEvent *axisEvent);
+
+  void InitXComponent();
+  void InitNativeXComponent();
+  void InitNativeWindow(float textureWidth, float textureHeight);
+  void XComponentSizeInit();
+  void XComponentSizeChange(const RectF &surfaceRect, bool needFireNativeEvent);
+  void NativeXComponentInit() {
+    if (!isTypedNode_) {
+      OnSurfaceCreated();
     }
+  }
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        if (type_ == XComponentType::TEXTURE) {
-            auto paint = MakeRefPtr<XComponentPaintMethod>(renderSurface_, AceType::Claim(this));
-            return paint;
-        }
-        return nullptr;
+  std::string GetId() const {
+    if (id_.has_value()) {
+      return id_.value();
     }
+    auto host = GetHost();
+    return "nodeId:" + (host ? std::to_string(host->GetId()) : "-1");
+  }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        if (type_ == XComponentType::NODE) {
-            return { FocusType::SCOPE, true };
-        }
-        FocusPattern focusPattern = { FocusType::NODE, false };
-        focusPattern.SetIsFocusActiveWhenFocused(true);
-        return focusPattern;
-    }
+  void SetId(const std::string &id) { id_ = id; }
 
-    bool NeedSoftKeyboard() const override
-    {
-        return nativeXComponentImpl_ ? nativeXComponentImpl_->IsNeedSoftKeyboard() : false;
-    }
+  const std::optional<std::string> &GetLibraryName() const {
+    return libraryname_;
+  }
 
-    std::pair<RefPtr<OHOS::Ace::NativeXComponentImpl>, std::weak_ptr<OH_NativeXComponent>> GetNativeXComponent()
-    {
-        if (!nativeXComponent_ || !nativeXComponentImpl_) {
-            // for XComponentType::NODE
-            nativeXComponentImpl_ = AceType::MakeRefPtr<NativeXComponentImpl>();
-            nativeXComponent_ = std::make_shared<OH_NativeXComponent>(AceType::RawPtr(nativeXComponentImpl_));
-        }
-        return std::make_pair(nativeXComponentImpl_, nativeXComponent_);
-    }
+  void SetLibraryName(const std::optional<std::string> &libraryname) {
+    libraryname_ = libraryname;
+  }
 
-    void NativeXComponentDispatchTouchEvent(const OH_NativeXComponent_TouchEvent& touchEvent,
-        const std::vector<XComponentTouchPoint>& xComponentTouchPoints);
-    void NativeXComponentDispatchMouseEvent(const OH_NativeXComponent_MouseEvent& mouseEvent);
-    void NativeXComponentDispatchAxisEvent(AxisEvent* axisEvent);
+  const std::optional<std::string> &GetSoPath() const { return soPath_; }
 
-    void InitXComponent();
-    void InitNativeXComponent();
-    void InitNativeWindow(float textureWidth, float textureHeight);
-    void XComponentSizeInit();
-    void XComponentSizeChange(const RectF& surfaceRect, bool needFireNativeEvent);
-    void NativeXComponentInit()
-    {
-        if (!isTypedNode_) {
-            OnSurfaceCreated();
-        }
-    }
+  void SetSoPath(const std::string &soPath) { soPath_ = soPath; }
 
-    std::string GetId() const
-    {
-        if (id_.has_value()) {
-            return id_.value();
-        }
-        auto host = GetHost();
-        return "nodeId:" + (host ? std::to_string(host->GetId()) : "-1");
-    }
+  XComponentType GetType() { return type_; }
 
-    void SetId(const std::string& id)
-    {
-        id_ = id;
-    }
+  void SetType(XComponentType type) { type_ = type; }
 
-    const std::optional<std::string>& GetLibraryName() const
-    {
-        return libraryname_;
-    }
+  const SizeF &GetDrawSize() const { return drawSize_; }
 
-    void SetLibraryName(const std::optional<std::string>& libraryname)
-    {
-        libraryname_ = libraryname;
-    }
+  const SizeF &GetSurfaceSize() const { return surfaceSize_; }
 
-    const std::optional<std::string>& GetSoPath() const
-    {
-        return soPath_;
-    }
+  const OffsetF &GetLocalPosition() const { return localPosition_; }
 
-    void SetSoPath(const std::string& soPath)
-    {
-        soPath_ = soPath;
-    }
+  OffsetF GetOffsetRelativeToWindow();
 
-    XComponentType GetType()
-    {
-        return type_;
-    }
+  const RefPtr<RenderContext> &GetRenderContextForSurface() {
+    return renderContextForSurface_;
+  }
 
-    void SetType(XComponentType type)
-    {
-        type_ = type;
-    }
+  void SetSurfaceRotation(bool isLock);
 
-    const SizeF& GetDrawSize() const
-    {
-        return drawSize_;
-    }
+  bool GetSurfaceRotation() { return isSurfaceLock_; }
 
-    const SizeF& GetSurfaceSize() const
-    {
-        return surfaceSize_;
-    }
+  void SetIsTypeNode(bool isTypeNode) { isTypedNode_ = isTypeNode; }
 
-    const OffsetF& GetLocalPosition() const
-    {
-        return localPosition_;
-    }
+  std::shared_ptr<InnerXComponentController> GetXComponentController() {
+    return xcomponentController_;
+  }
 
-    OffsetF GetOffsetRelativeToWindow();
+  void SetHandlingRenderContextForSurface(
+      const RefPtr<RenderContext> &otherRenderContext);
 
-    const RefPtr<RenderContext>& GetRenderContextForSurface()
-    {
-        return renderContextForSurface_;
-    }
+  void RestoreHandlingRenderContextForSurface();
 
-    void SetSurfaceRotation(bool isLock);
+  XComponentControllerErrorCode
+  SetExtController(const RefPtr<XComponentPattern> &extPattern);
+  XComponentControllerErrorCode
+  ResetExtController(const RefPtr<XComponentPattern> &extPattern);
 
-    bool GetSurfaceRotation()
-    {
-        return isSurfaceLock_;
-    }
-
-    void SetIsTypeNode(bool isTypeNode)
-    {
-        isTypedNode_ = isTypeNode;
-    }
-
-    std::shared_ptr<InnerXComponentController> GetXComponentController()
-    {
-        return xcomponentController_;
-    }
-
-    void SetHandlingRenderContextForSurface(const RefPtr<RenderContext>& otherRenderContext);
-
-    void RestoreHandlingRenderContextForSurface();
-
-    XComponentControllerErrorCode SetExtController(const RefPtr<XComponentPattern>& extPattern);
-    XComponentControllerErrorCode ResetExtController(const RefPtr<XComponentPattern>& extPattern);
-
-    void SetExpectedRateRangeInit()
-    {
-        CHECK_NULL_VOID(nativeXComponentImpl_);
-        nativeXComponentImpl_->SetExpectedRateRangeEventCallback([weak = AceType::WeakClaim(this)]() {
-            auto xComponentPattern = weak.Upgrade();
-            CHECK_NULL_VOID(xComponentPattern);
-            xComponentPattern->HandleSetExpectedRateRangeEvent();
+  void SetExpectedRateRangeInit() {
+    CHECK_NULL_VOID(nativeXComponentImpl_);
+    nativeXComponentImpl_->SetExpectedRateRangeEventCallback(
+        [weak = AceType::WeakClaim(this)]() {
+          auto xComponentPattern = weak.Upgrade();
+          CHECK_NULL_VOID(xComponentPattern);
+          xComponentPattern->HandleSetExpectedRateRangeEvent();
         });
-    }
+  }
 
-    void OnFrameEventInit()
-    {
-        CHECK_NULL_VOID(nativeXComponentImpl_);
-        nativeXComponentImpl_->SetOnFrameEventCallback([weak = AceType::WeakClaim(this)]() {
-            auto xComponentPattern = weak.Upgrade();
-            CHECK_NULL_VOID(xComponentPattern);
-            xComponentPattern->HandleOnFrameEvent();
+  void OnFrameEventInit() {
+    CHECK_NULL_VOID(nativeXComponentImpl_);
+    nativeXComponentImpl_->SetOnFrameEventCallback(
+        [weak = AceType::WeakClaim(this)]() {
+          auto xComponentPattern = weak.Upgrade();
+          CHECK_NULL_VOID(xComponentPattern);
+          xComponentPattern->HandleOnFrameEvent();
         });
-    }
+  }
 
-    void UnregisterOnFrameEventInit()
-    {
-        CHECK_NULL_VOID(nativeXComponentImpl_);
-        nativeXComponentImpl_->SetUnregisterOnFrameEventCallback([weak = AceType::WeakClaim(this)]() {
-            auto xComponentPattern = weak.Upgrade();
-            CHECK_NULL_VOID(xComponentPattern);
-            xComponentPattern->HandleUnregisterOnFrameEvent();
+  void UnregisterOnFrameEventInit() {
+    CHECK_NULL_VOID(nativeXComponentImpl_);
+    nativeXComponentImpl_->SetUnregisterOnFrameEventCallback(
+        [weak = AceType::WeakClaim(this)]() {
+          auto xComponentPattern = weak.Upgrade();
+          CHECK_NULL_VOID(xComponentPattern);
+          xComponentPattern->HandleUnregisterOnFrameEvent();
         });
+  }
+
+  void SetXcomponentInit(bool isInit) { hasXComponentInit_ = isInit; }
+
+  bool ChangeRenderType(NodeRenderType renderType);
+
+  void SetRenderType(NodeRenderType renderType) { renderType_ = renderType; }
+
+  void UpdateTransformHintChangedCallbackId(std::optional<int32_t> id) {
+    transformHintChangedCallbackId_ = id;
+  }
+
+  bool HasTransformHintChangedCallbackId() {
+    return transformHintChangedCallbackId_.has_value();
+  }
+
+  bool NeedTriggerLoadEventImmediately() const {
+    return isTypedNode_ && isNativeXComponent_ && hasLoadNativeDone_;
+  }
+
+  void SetExportTextureSurfaceId(const std::string &surfaceId);
+  void FireExternalEvent(RefPtr<NG::PipelineContext> context,
+                         const std::string &componentId, const uint32_t nodeId,
+                         const bool isDestroy);
+  void ConfigSurface(uint32_t surfaceWidth, uint32_t surfaceHeight);
+
+  void SetIdealSurfaceWidth(float surfaceWidth);
+  void SetIdealSurfaceHeight(float surfaceHeight);
+  void SetIdealSurfaceOffsetX(float offsetX);
+  void SetIdealSurfaceOffsetY(float offsetY);
+  void ClearIdealSurfaceOffset(bool isXAxis);
+  std::tuple<bool, bool, bool> UpdateSurfaceRect();
+  void HandleSurfaceChangeEvent(bool needForceRender, bool offsetChanged,
+                                bool sizeChanged, bool needFireNativeEvent,
+                                bool frameOffsetChange = false);
+  void EnableAnalyzer(bool enable);
+  void SetImageAIOptions(void *options);
+  void StartImageAnalyzer(void *config, OnAnalyzedCallback &onAnalyzed);
+  void StopImageAnalyzer();
+  RectF AdjustPaintRect(float positionX, float positionY, float width,
+                        float height, bool isRound);
+  float RoundValueToPixelGrid(float value, bool isRound, bool forceCeil,
+                              bool forceFloor);
+  void OnSurfaceDestroyed();
+  void SetRenderFit(RenderFit renderFit);
+  void HandleSurfaceCreated();
+  void HandleSurfaceDestroyed();
+  void ChangeSurfaceCallbackMode(SurfaceCallbackMode mode) {
+    if (surfaceCallbackModeChangeEvent_) {
+      surfaceCallbackModeChangeEvent_(mode);
     }
-
-    void SetXcomponentInit(bool isInit)
-    {
-        hasXComponentInit_ = isInit;
-    }
-
-    bool ChangeRenderType(NodeRenderType renderType);
-
-    void SetRenderType(NodeRenderType renderType)
-    {
-        renderType_ = renderType;
-    }
-
-    void UpdateTransformHintChangedCallbackId(std::optional<int32_t> id)
-    {
-        transformHintChangedCallbackId_ = id;
-    }
-
-    bool HasTransformHintChangedCallbackId()
-    {
-        return transformHintChangedCallbackId_.has_value();
-    }
-
-    bool NeedTriggerLoadEventImmediately() const
-    {
-        return isTypedNode_ && isNativeXComponent_ && hasLoadNativeDone_;
-    }
-
-    void SetExportTextureSurfaceId(const std::string& surfaceId);
-    void FireExternalEvent(RefPtr<NG::PipelineContext> context,
-        const std::string& componentId, const uint32_t nodeId, const bool isDestroy);
-    void ConfigSurface(uint32_t surfaceWidth, uint32_t surfaceHeight);
-
-    void SetIdealSurfaceWidth(float surfaceWidth);
-    void SetIdealSurfaceHeight(float surfaceHeight);
-    void SetIdealSurfaceOffsetX(float offsetX);
-    void SetIdealSurfaceOffsetY(float offsetY);
-    void ClearIdealSurfaceOffset(bool isXAxis);
-    std::tuple<bool, bool, bool> UpdateSurfaceRect();
-    void HandleSurfaceChangeEvent(bool needForceRender, bool offsetChanged, bool sizeChanged, bool needFireNativeEvent,
-        bool frameOffsetChange = false);
-    void EnableAnalyzer(bool enable);
-    void SetImageAIOptions(void* options);
-    void StartImageAnalyzer(void* config, OnAnalyzedCallback& onAnalyzed);
-    void StopImageAnalyzer();
-    RectF AdjustPaintRect(float positionX, float positionY, float width, float height, bool isRound);
-    float RoundValueToPixelGrid(float value, bool isRound, bool forceCeil, bool forceFloor);
-    void OnSurfaceDestroyed();
-    void SetRenderFit(RenderFit renderFit);
-    void HandleSurfaceCreated();
-    void HandleSurfaceDestroyed();
-    void ChangeSurfaceCallbackMode(SurfaceCallbackMode mode)
-    {
-        if (surfaceCallbackModeChangeEvent_) {
-            surfaceCallbackModeChangeEvent_(mode);
-        }
-    }
-    void OnSurfaceCallbackModeChange(SurfaceCallbackMode mode);
+  }
+  void OnSurfaceCallbackModeChange(SurfaceCallbackMode mode);
 
 private:
-    void OnAttachToFrameNode() override;
-    void OnDetachFromFrameNode(FrameNode* frameNode) override;
-    void BeforeSyncGeometryProperties(const DirtySwapConfig& config) override;
-    void OnRebuildFrame() override;
-    void OnAreaChangedInner() override;
-    void OnWindowHide() override;
-    void OnWindowShow() override;
-    void OnModifyDone() override;
-    void DumpInfo() override;
-    void DumpAdvanceInfo() override;
-    void OnAttachContext(PipelineContext *context) override;
-    void OnDetachContext(PipelineContext *context) override;
+  void OnAttachToFrameNode() override;
+  void OnDetachFromFrameNode(FrameNode *frameNode) override;
+  void BeforeSyncGeometryProperties(const DirtySwapConfig &config) override;
+  void OnRebuildFrame() override;
+  void OnAreaChangedInner() override;
+  void OnWindowHide() override;
+  void OnWindowShow() override;
+  void OnModifyDone() override;
+  void DumpInfo() override;
+  void DumpAdvanceInfo() override;
+  void OnAttachContext(PipelineContext *context) override;
+  void OnDetachContext(PipelineContext *context) override;
 
-    void NativeXComponentOffset(double x, double y);
+  void NativeXComponentOffset(double x, double y);
 
-    void LoadNative();
-    void OnNativeLoad(FrameNode* frameNode);
-    void OnNativeUnload(FrameNode* frameNode);
+  void LoadNative();
+  void OnNativeLoad(FrameNode *frameNode);
+  void OnNativeUnload(FrameNode *frameNode);
 
-    void OnSurfaceCreated();
-    void OnSurfaceChanged(const RectF& surfaceRect, bool needResizeNativeWindow);
+  void OnSurfaceCreated();
+  void OnSurfaceChanged(const RectF &surfaceRect, bool needResizeNativeWindow);
 
-    void NativeSurfaceShow();
-    void NativeSurfaceHide();
+  void NativeSurfaceShow();
+  void NativeSurfaceHide();
 
-    void Initialize();
-    void InitController();
-    void InitSurface();
-    void InitNativeNodeCallbacks();
-    void InitEvent();
-    void InitTouchEvent(const RefPtr<GestureEventHub>& gestureHub);
-    void InitOnTouchIntercept(const RefPtr<GestureEventHub>& gestureHub);
-    void InitAxisEvent(const RefPtr<InputEventHub>& inputHub);
-    void HandleTouchEvent(const TouchEventInfo& info);
-    void InitMouseEvent(const RefPtr<InputEventHub>& inputHub);
-    void HandleMouseEvent(const MouseInfo& info);
-    void HandleAxisEvent(const AxisInfo& info);
-    void InitMouseHoverEvent(const RefPtr<InputEventHub>& inputHub);
-    void HandleMouseHoverEvent(bool isHover);
-    void InitFocusEvent(const RefPtr<FocusHub>& focusHub);
-    void HandleFocusEvent();
-    bool HandleKeyEvent(const KeyEvent& event);
-    void HandleBlurEvent();
-    ExternalEvent CreateExternalEvent();
+  void Initialize();
+  void InitController();
+  void InitSurface();
+  void InitNativeNodeCallbacks();
+  void InitEvent();
+  void InitTouchEvent(const RefPtr<GestureEventHub> &gestureHub);
+  void InitOnTouchIntercept(const RefPtr<GestureEventHub> &gestureHub);
+  void InitAxisEvent(const RefPtr<InputEventHub> &inputHub);
+  void HandleTouchEvent(const TouchEventInfo &info);
+  void InitMouseEvent(const RefPtr<InputEventHub> &inputHub);
+  void HandleMouseEvent(const MouseInfo &info);
+  void HandleAxisEvent(const AxisInfo &info);
+  void InitMouseHoverEvent(const RefPtr<InputEventHub> &inputHub);
+  void HandleMouseHoverEvent(bool isHover);
+  void InitFocusEvent(const RefPtr<FocusHub> &focusHub);
+  void HandleFocusEvent();
+  bool HandleKeyEvent(const KeyEvent &event);
+  void HandleBlurEvent();
+  ExternalEvent CreateExternalEvent();
 
-    void SetTouchPoint(
-        const std::list<TouchLocationInfo>& touchInfoList, int64_t timeStamp, const TouchType& touchType);
-    void HandleSetExpectedRateRangeEvent();
-    void HandleOnFrameEvent();
-    void HandleUnregisterOnFrameEvent();
-    bool ExportTextureAvailable();
-    void AddAfterLayoutTaskForExportTexture();
-    bool DoTextureExport();
-    bool StopTextureExport();
-    void InitializeRenderContext();
-    void SetSurfaceNodeToGraphic();
-    bool IsSupportImageAnalyzerFeature();
-    void CreateAnalyzerOverlay();
-    void DestroyAnalyzerOverlay();
-    void UpdateAnalyzerOverlay();
-    void UpdateAnalyzerUIConfig(const RefPtr<NG::GeometryNode>& geometryNode);
-    void ReleaseImageAnalyzer();
-    void UpdateTransformHint();
-    void SetRotation(uint32_t rotation);
-    void RegisterSurfaceCallbackModeEvent();
+  void SetTouchPoint(const std::list<TouchLocationInfo> &touchInfoList,
+                     int64_t timeStamp, const TouchType &touchType);
+  void HandleSetExpectedRateRangeEvent();
+  void HandleOnFrameEvent();
+  void HandleUnregisterOnFrameEvent();
+  bool ExportTextureAvailable();
+  void AddAfterLayoutTaskForExportTexture();
+  bool DoTextureExport();
+  bool StopTextureExport();
+  void InitializeRenderContext();
+  void SetSurfaceNodeToGraphic();
+  bool IsSupportImageAnalyzerFeature();
+  void CreateAnalyzerOverlay();
+  void DestroyAnalyzerOverlay();
+  void UpdateAnalyzerOverlay();
+  void UpdateAnalyzerUIConfig(const RefPtr<NG::GeometryNode> &geometryNode);
+  void ReleaseImageAnalyzer();
+  void UpdateTransformHint();
+  void SetRotation(uint32_t rotation);
+  void RegisterSurfaceCallbackModeEvent();
 #ifdef OHOS_PLATFORM
-    float GetUpVelocity(OH_NativeXComponent_TouchEvent lastMoveInfo, OH_NativeXComponent_TouchEvent upEventInfo);
-    int GetFlingDuration(float velocity);
-    void ReportSlideToRss();
+  float GetUpVelocity(OH_NativeXComponent_TouchEvent lastMoveInfo,
+                      OH_NativeXComponent_TouchEvent upEventInfo);
+  int GetFlingDuration(float velocity);
+  void ReportSlideToRss();
 #endif
 
 #ifdef RENDER_EXTRACT_SUPPORTED
-    RenderSurface::RenderSurfaceType CovertToRenderSurfaceType(const XComponentType& hostType);
-    void RegisterRenderContextCallBack();
-    void RequestFocus();
+  RenderSurface::RenderSurfaceType
+  CovertToRenderSurfaceType(const XComponentType &hostType);
+  void RegisterRenderContextCallBack();
+  void RequestFocus();
 #endif
 
-    std::vector<OH_NativeXComponent_HistoricalPoint> SetHistoryPoint(const std::list<TouchLocationInfo>& touchInfoList);
-    std::optional<std::string> id_;
-    XComponentType type_;
-    std::optional<std::string> libraryname_;
-    std::shared_ptr<InnerXComponentController> xcomponentController_;
-    std::optional<std::string> soPath_;
+  std::vector<OH_NativeXComponent_HistoricalPoint>
+  SetHistoryPoint(const std::list<TouchLocationInfo> &touchInfoList);
+  std::optional<std::string> id_;
+  XComponentType type_;
+  std::optional<std::string> libraryname_;
+  std::shared_ptr<InnerXComponentController> xcomponentController_;
+  std::optional<std::string> soPath_;
 
-    RefPtr<RenderSurface> renderSurface_;
-    RefPtr<RenderContext> renderContextForSurface_;
-    RefPtr<RenderContext> handlingSurfaceRenderContext_;
-    WeakPtr<XComponentPattern> extPattern_;
+  RefPtr<RenderSurface> renderSurface_;
+  RefPtr<RenderContext> renderContextForSurface_;
+  RefPtr<RenderContext> handlingSurfaceRenderContext_;
+  WeakPtr<XComponentPattern> extPattern_;
 
-    std::shared_ptr<OH_NativeXComponent> nativeXComponent_;
-    RefPtr<NativeXComponentImpl> nativeXComponentImpl_;
+  std::shared_ptr<OH_NativeXComponent> nativeXComponent_;
+  RefPtr<NativeXComponentImpl> nativeXComponentImpl_;
 
-    bool hasXComponentInit_ = false;
+  bool hasXComponentInit_ = false;
 
-    RefPtr<TouchEventImpl> touchEvent_;
-    OH_NativeXComponent_TouchEvent touchEventPoint_ = {};
-    RefPtr<InputEvent> mouseEvent_;
-    RefPtr<InputEvent> axisEvent_;
-    RefPtr<InputEvent> mouseHoverEvent_;
-    std::vector<XComponentTouchPoint> nativeXComponentTouchPoints_;
-    RefPtr<XComponentExtSurfaceCallbackClient> extSurfaceClient_;
-    SizeF initSize_;
-    OffsetF localPosition_;
-    OffsetF globalPosition_;
-    SizeF drawSize_;
-    SizeF surfaceSize_;
-    RefPtr<UIDisplaySync> displaySync_ = AceType::MakeRefPtr<UIDisplaySync>(UIObjectType::DISPLAYSYNC_XCOMPONENT);
+  RefPtr<TouchEventImpl> touchEvent_;
+  OH_NativeXComponent_TouchEvent touchEventPoint_ = {};
+  RefPtr<InputEvent> mouseEvent_;
+  RefPtr<InputEvent> axisEvent_;
+  RefPtr<InputEvent> mouseHoverEvent_;
+  std::vector<XComponentTouchPoint> nativeXComponentTouchPoints_;
+  RefPtr<XComponentExtSurfaceCallbackClient> extSurfaceClient_;
+  SizeF initSize_;
+  OffsetF localPosition_;
+  OffsetF globalPosition_;
+  SizeF drawSize_;
+  SizeF surfaceSize_;
+  RefPtr<UIDisplaySync> displaySync_ =
+      AceType::MakeRefPtr<UIDisplaySync>(UIObjectType::DISPLAYSYNC_XCOMPONENT);
 
-    std::optional<float> selfIdealSurfaceWidth_;
-    std::optional<float> selfIdealSurfaceHeight_;
-    std::optional<float> selfIdealSurfaceOffsetX_;
-    std::optional<float> selfIdealSurfaceOffsetY_;
-    std::string surfaceId_;
-    void* nativeWindow_ = nullptr;
+  std::optional<float> selfIdealSurfaceWidth_;
+  std::optional<float> selfIdealSurfaceHeight_;
+  std::optional<float> selfIdealSurfaceOffsetX_;
+  std::optional<float> selfIdealSurfaceOffsetY_;
+  std::string surfaceId_;
+  void *nativeWindow_ = nullptr;
 
-    bool isSurfaceLock_ = false;
+  bool isSurfaceLock_ = false;
 
-    // for export texture
-    NodeRenderType renderType_ = NodeRenderType::RENDER_TYPE_DISPLAY;
-    uint64_t exportTextureSurfaceId_ = 0U;
-    bool hasReleasedSurface_ = false;
-    std::shared_ptr<ImageAnalyzerManager> imageAnalyzerManager_;
-    bool isEnableAnalyzer_ = false;
-    std::optional<int32_t> transformHintChangedCallbackId_;
-    uint32_t rotation_ = 0;
+  // for export texture
+  NodeRenderType renderType_ = NodeRenderType::RENDER_TYPE_DISPLAY;
+  uint64_t exportTextureSurfaceId_ = 0U;
+  bool hasReleasedSurface_ = false;
+  std::shared_ptr<ImageAnalyzerManager> imageAnalyzerManager_;
+  bool isEnableAnalyzer_ = false;
+  std::optional<int32_t> transformHintChangedCallbackId_;
+  uint32_t rotation_ = 0;
 #ifdef OHOS_PLATFORM
-    int64_t startIncreaseTime_ = 0;
-    OH_NativeXComponent_TouchEvent lastTouchInfo_ {};
-    int32_t slideCount_  = 0;
-    double physicalCoeff_ = 0.0;
+  int64_t startIncreaseTime_ = 0;
+  OH_NativeXComponent_TouchEvent lastTouchInfo_{};
+  int32_t slideCount_ = 0;
+  double physicalCoeff_ = 0.0;
 #endif
-    bool isTypedNode_ = false;
-    bool isNativeXComponent_ = false;
-    bool hasLoadNativeDone_ = false;
-    SurfaceCallbackMode surfaceCallbackMode_ = SurfaceCallbackMode::DEFAULT;
-    std::function<void(SurfaceCallbackMode)> surfaceCallbackModeChangeEvent_;
+  bool isTypedNode_ = false;
+  bool isNativeXComponent_ = false;
+  bool hasLoadNativeDone_ = false;
+  SurfaceCallbackMode surfaceCallbackMode_ = SurfaceCallbackMode::DEFAULT;
+  std::function<void(SurfaceCallbackMode)> surfaceCallbackModeChangeEvent_;
 };
 } // namespace OHOS::Ace::NG
 

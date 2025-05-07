@@ -26,43 +26,43 @@ namespace Drawing {
 
 class SkiaYUVInfo {
 public:
-    static SkYUVAInfo::PlaneConfig ConvertToSkPlaneConfig(const YUVInfo::PlaneConfig& config)
-    {
-        switch (config) {
-            case YUVInfo::PlaneConfig::Y_UV:
-                return SkYUVAInfo::PlaneConfig::kY_UV;
-            case YUVInfo::PlaneConfig::Y_VU:
-                return SkYUVAInfo::PlaneConfig::kY_VU;
-            case YUVInfo::PlaneConfig::UNKNOWN:
-                return SkYUVAInfo::PlaneConfig::kUnknown;
-            default:
-                return SkYUVAInfo::PlaneConfig::kUnknown;
-        }
+  static SkYUVAInfo::PlaneConfig
+  ConvertToSkPlaneConfig(const YUVInfo::PlaneConfig &config) {
+    switch (config) {
+    case YUVInfo::PlaneConfig::Y_UV:
+      return SkYUVAInfo::PlaneConfig::kY_UV;
+    case YUVInfo::PlaneConfig::Y_VU:
+      return SkYUVAInfo::PlaneConfig::kY_VU;
+    case YUVInfo::PlaneConfig::UNKNOWN:
+      return SkYUVAInfo::PlaneConfig::kUnknown;
+    default:
+      return SkYUVAInfo::PlaneConfig::kUnknown;
     }
+  }
 
-    static SkYUVAInfo::Subsampling ConvertToSkSubSampling(const YUVInfo::SubSampling& sampling)
-    {
-        switch (sampling) {
-            case YUVInfo::SubSampling::K420:
-                return SkYUVAInfo::Subsampling::k420;
-            case YUVInfo::SubSampling::UNKNOWN:
-                return SkYUVAInfo::Subsampling::kUnknown;
-            default:
-                return SkYUVAInfo::Subsampling::kUnknown;
-        }
+  static SkYUVAInfo::Subsampling
+  ConvertToSkSubSampling(const YUVInfo::SubSampling &sampling) {
+    switch (sampling) {
+    case YUVInfo::SubSampling::K420:
+      return SkYUVAInfo::Subsampling::k420;
+    case YUVInfo::SubSampling::UNKNOWN:
+      return SkYUVAInfo::Subsampling::kUnknown;
+    default:
+      return SkYUVAInfo::Subsampling::kUnknown;
     }
+  }
 
-    static SkYUVColorSpace ConvertToSkYUVColorSpace(const YUVInfo::YUVColorSpace& colorspace)
-    {
-        switch (colorspace) {
-            case YUVInfo::YUVColorSpace::JPEG_FULL_YUVCOLORSPACE:
-                return SkYUVColorSpace::kJPEG_Full_SkYUVColorSpace;
-            case YUVInfo::YUVColorSpace::IDENTITY_YUVCOLORSPACE:
-                return SkYUVColorSpace::kIdentity_SkYUVColorSpace;
-            default:
-                return SkYUVColorSpace::kIdentity_SkYUVColorSpace;
-        }
+  static SkYUVColorSpace
+  ConvertToSkYUVColorSpace(const YUVInfo::YUVColorSpace &colorspace) {
+    switch (colorspace) {
+    case YUVInfo::YUVColorSpace::JPEG_FULL_YUVCOLORSPACE:
+      return SkYUVColorSpace::kJPEG_Full_SkYUVColorSpace;
+    case YUVInfo::YUVColorSpace::IDENTITY_YUVCOLORSPACE:
+      return SkYUVColorSpace::kIdentity_SkYUVColorSpace;
+    default:
+      return SkYUVColorSpace::kIdentity_SkYUVColorSpace;
     }
+  }
 };
 } // namespace Drawing
 } // namespace Rosen

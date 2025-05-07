@@ -28,95 +28,82 @@
 
 namespace OHOS::Ace::NG {
 class ToggleButtonPattern : public ButtonPattern {
-    DECLARE_ACE_TYPE(ToggleButtonPattern, ButtonPattern);
+  DECLARE_ACE_TYPE(ToggleButtonPattern, ButtonPattern);
 
 public:
-    ToggleButtonPattern() = default;
+  ToggleButtonPattern() = default;
 
-    ~ToggleButtonPattern() override = default;
+  ~ToggleButtonPattern() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    bool UseContentModifier() const override
-    {
-        return contentModifierNode_ != nullptr;
-    }
+  bool UseContentModifier() const override {
+    return contentModifierNode_ != nullptr;
+  }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<ToggleButtonEventHub>();
-    }
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<ToggleButtonEventHub>();
+  }
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<ToggleButtonPaintProperty>();
-    }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<ToggleButtonPaintProperty>();
+  }
 
-    RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
-    {
-        return MakeRefPtr<ToggleButtonAccessibilityProperty>();
-    }
+  RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override {
+    return MakeRefPtr<ToggleButtonAccessibilityProperty>();
+  }
 
-    RefPtr<TouchEventImpl>& GetTouchListener()
-    {
-        return touchListener_;
-    }
+  RefPtr<TouchEventImpl> &GetTouchListener() { return touchListener_; }
 
-    void SetToggleBuilderFunc(SwitchMakeCallback&& toggleMakeFunc);
+  void SetToggleBuilderFunc(SwitchMakeCallback &&toggleMakeFunc);
 
-    int32_t GetBuilderId() const override
-    {
-        return nodeId_;
-    }
-    std::string ProvideRestoreInfo() override;
-    void OnRestoreInfo(const std::string& restoreInfo) override;
-    void OnClick();
-    void OnColorConfigurationUpdate() override;
-    void MarkIsSelected(bool isSelected);
-    void SetButtonPress(bool value);
+  int32_t GetBuilderId() const override { return nodeId_; }
+  std::string ProvideRestoreInfo() override;
+  void OnRestoreInfo(const std::string &restoreInfo) override;
+  void OnClick();
+  void OnColorConfigurationUpdate() override;
+  void MarkIsSelected(bool isSelected);
+  void SetButtonPress(bool value);
 
 private:
-    void OnAttachToFrameNode() override;
-    void InitParameters();
-    void OnModifyDone() override;
-    void OnAfterModifyDone() override;
-    void InitClickEvent();
-    void InitButtonAndText();
-    void InitOnKeyEvent();
-    bool OnKeyEvent(const KeyEvent& event);
-    void SetAccessibilityAction();
-    void UpdateSelectStatus(bool isSelected);
-    void InitTouchEvent();
-    void OnTouchDown();
-    void OnTouchUp();
-    void FireBuilder();
+  void OnAttachToFrameNode() override;
+  void InitParameters();
+  void OnModifyDone() override;
+  void OnAfterModifyDone() override;
+  void InitClickEvent();
+  void InitButtonAndText();
+  void InitOnKeyEvent();
+  bool OnKeyEvent(const KeyEvent &event);
+  void SetAccessibilityAction();
+  void UpdateSelectStatus(bool isSelected);
+  void InitTouchEvent();
+  void OnTouchDown();
+  void OnTouchUp();
+  void FireBuilder();
 
-    RefPtr<FrameNode> BuildContentModifierNode();
-    std::optional<SwitchMakeCallback> toggleMakeFunc_;
-    RefPtr<FrameNode> contentModifierNode_;
-    RefPtr<TouchEventImpl> touchListener_;
-    int32_t nodeId_ = -1;
+  RefPtr<FrameNode> BuildContentModifierNode();
+  std::optional<SwitchMakeCallback> toggleMakeFunc_;
+  RefPtr<FrameNode> contentModifierNode_;
+  RefPtr<TouchEventImpl> touchListener_;
+  int32_t nodeId_ = -1;
 
-    RefPtr<ClickEvent> clickListener_;
-    std::optional<bool> isOn_;
-    Color checkedColor_;
-    Color unCheckedColor_;
-    Color backgroundColor_;
-    float disabledAlpha_ { 1.0f };
-    Dimension textMargin_;
-    Dimension buttonMargin_;
-    Dimension buttonHeight_;
-    Dimension buttonRadius_;
-    Dimension textFontSize_;
-    Color textColor_;
-    bool isPress_ = false;
-    bool isSetClickedColor_ = false;
-    bool IsNeedToHandleHoverOpacity();
+  RefPtr<ClickEvent> clickListener_;
+  std::optional<bool> isOn_;
+  Color checkedColor_;
+  Color unCheckedColor_;
+  Color backgroundColor_;
+  float disabledAlpha_{1.0f};
+  Dimension textMargin_;
+  Dimension buttonMargin_;
+  Dimension buttonHeight_;
+  Dimension buttonRadius_;
+  Dimension textFontSize_;
+  Color textColor_;
+  bool isPress_ = false;
+  bool isSetClickedColor_ = false;
+  bool IsNeedToHandleHoverOpacity();
 
-    ACE_DISALLOW_COPY_AND_MOVE(ToggleButtonPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(ToggleButtonPattern);
 };
 } // namespace OHOS::Ace::NG
 

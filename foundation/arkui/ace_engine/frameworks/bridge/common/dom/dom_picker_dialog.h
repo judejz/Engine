@@ -21,11 +21,11 @@
 namespace OHOS::Ace::Framework {
 
 class DOMPickerDialog final : public DOMPickerBase {
-    DECLARE_ACE_TYPE(DOMPickerDialog, DOMPickerBase);
+  DECLARE_ACE_TYPE(DOMPickerDialog, DOMPickerBase);
 
 public:
-    DOMPickerDialog(NodeId nodeId, const std::string& nodeName);
-    ~DOMPickerDialog() override = default;
+  DOMPickerDialog(NodeId nodeId, const std::string &nodeName);
+  ~DOMPickerDialog() override = default;
 };
 
 } // namespace OHOS::Ace::Framework

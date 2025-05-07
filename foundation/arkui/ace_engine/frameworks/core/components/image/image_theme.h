@@ -29,65 +29,58 @@ namespace OHOS::Ace {
  * using ImageTheme::Builder.
  */
 class ImageTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(ImageTheme, Theme);
+  DECLARE_ACE_TYPE(ImageTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<ImageTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<ImageTheme> theme = AceType::Claim(new ImageTheme());
-            if (!themeConstants) {
-                return theme;
-            }
-            auto themeStyle = themeConstants->GetThemeStyle();
-            theme->fillColor_ = themeConstants->GetColor(THEME_IMAGE_FILL_COLOR);
-            ParsePattern(themeConstants, theme);
-            return theme;
-        }
-
-    private:
-        void ParsePattern(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<ImageTheme>& theme) const
-        {
-            RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_IMAGE);
-            if (!pattern) {
-                LOGW("find pattern of image fail");
-                return;
-            }
-            theme->fillColor_ = pattern->GetAttr<Color>("fill_color", Color());
-            auto draggable = pattern->GetAttr<std::string>("draggable", "0");
-            theme->draggable_ = StringUtils::StringToInt(draggable);
-            theme->minEdgeAntialiasing_ = pattern->GetAttr<double>("min_edge_antialiasing", 0.0);
-        }
-    };
-
-    ~ImageTheme() override = default;
-
-    const Color& GetFillColor() const
-    {
-        return fillColor_;
+    RefPtr<ImageTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<ImageTheme> theme = AceType::Claim(new ImageTheme());
+      if (!themeConstants) {
+        return theme;
+      }
+      auto themeStyle = themeConstants->GetThemeStyle();
+      theme->fillColor_ = themeConstants->GetColor(THEME_IMAGE_FILL_COLOR);
+      ParsePattern(themeConstants, theme);
+      return theme;
     }
 
-    bool GetDraggable() const
-    {
-        return draggable_;
+  private:
+    void ParsePattern(const RefPtr<ThemeConstants> &themeConstants,
+                      const RefPtr<ImageTheme> &theme) const {
+      RefPtr<ThemeStyle> pattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_IMAGE);
+      if (!pattern) {
+        LOGW("find pattern of image fail");
+        return;
+      }
+      theme->fillColor_ = pattern->GetAttr<Color>("fill_color", Color());
+      auto draggable = pattern->GetAttr<std::string>("draggable", "0");
+      theme->draggable_ = StringUtils::StringToInt(draggable);
+      theme->minEdgeAntialiasing_ =
+          pattern->GetAttr<double>("min_edge_antialiasing", 0.0);
     }
-    
-    float GetMinEdgeAntialiasing() const
-    {
-        return minEdgeAntialiasing_;
-    }
+  };
+
+  ~ImageTheme() override = default;
+
+  const Color &GetFillColor() const { return fillColor_; }
+
+  bool GetDraggable() const { return draggable_; }
+
+  float GetMinEdgeAntialiasing() const { return minEdgeAntialiasing_; }
 
 protected:
-    ImageTheme() = default;
+  ImageTheme() = default;
 
 private:
-    Color fillColor_;
-    bool draggable_ = false;
-    float minEdgeAntialiasing_ = 0.0;
+  Color fillColor_;
+  bool draggable_ = false;
+  float minEdgeAntialiasing_ = 0.0;
 };
 
 } // namespace OHOS::Ace

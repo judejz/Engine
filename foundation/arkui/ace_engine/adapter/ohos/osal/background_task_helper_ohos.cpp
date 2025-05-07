@@ -23,40 +23,45 @@
 
 namespace OHOS::Ace {
 
-BackgroundTaskHelper& BackgroundTaskHelper::GetInstance()
-{
-    static BackgroundTaskHelperOhos instance;
-    return instance;
+BackgroundTaskHelper &BackgroundTaskHelper::GetInstance() {
+  static BackgroundTaskHelperOhos instance;
+  return instance;
 }
 
-bool BackgroundTaskHelperOhos::HasBackgroundTask()
-{
-    int32_t creatorUid = AceApplicationInfo::GetInstance().GetUid();
-    uint32_t backgroundMode = BackgroundTaskMgr::BackgroundMode::AUDIO_PLAYBACK;
+bool BackgroundTaskHelperOhos::HasBackgroundTask() {
+  int32_t creatorUid = AceApplicationInfo::GetInstance().GetUid();
+  uint32_t backgroundMode = BackgroundTaskMgr::BackgroundMode::AUDIO_PLAYBACK;
 
-    std::vector<std::shared_ptr<BackgroundTaskMgr::ContinuousTaskCallbackInfo>> continuousTaskList;
-    ErrCode code = BackgroundTaskMgr::BackgroundTaskMgrHelper::GetContinuousTaskApps(continuousTaskList);
-    if (code != OHOS::ERR_OK) {
-        TAG_LOGW(AceLogTag::ACE_VIDEO, "uid=%{public}d no continuous task list, code=%{public}d", creatorUid, code);
-        return false;
-    }
-
-    for (const auto &task : continuousTaskList) {
-        TAG_LOGW(AceLogTag::ACE_VIDEO, "uid=%{public}d taskCreatorUid=%{public}d", creatorUid, task->GetCreatorUid());
-        if (task->GetCreatorUid() != creatorUid) {
-            continue;
-        }
-
-        std::vector<uint32_t> bgModeIds = task->GetTypeIds();
-        auto it = std::find_if(bgModeIds.begin(), bgModeIds.end(), [ backgroundMode ](auto mode) {
-            return (mode == backgroundMode);
-        });
-        if (it != bgModeIds.end()) {
-            TAG_LOGW(AceLogTag::ACE_VIDEO, "uid=%{public}d is audio playback", creatorUid);
-            return true;
-        }
-    }
+  std::vector<std::shared_ptr<BackgroundTaskMgr::ContinuousTaskCallbackInfo>>
+      continuousTaskList;
+  ErrCode code =
+      BackgroundTaskMgr::BackgroundTaskMgrHelper::GetContinuousTaskApps(
+          continuousTaskList);
+  if (code != OHOS::ERR_OK) {
+    TAG_LOGW(AceLogTag::ACE_VIDEO,
+             "uid=%{public}d no continuous task list, code=%{public}d",
+             creatorUid, code);
     return false;
+  }
+
+  for (const auto &task : continuousTaskList) {
+    TAG_LOGW(AceLogTag::ACE_VIDEO, "uid=%{public}d taskCreatorUid=%{public}d",
+             creatorUid, task->GetCreatorUid());
+    if (task->GetCreatorUid() != creatorUid) {
+      continue;
+    }
+
+    std::vector<uint32_t> bgModeIds = task->GetTypeIds();
+    auto it = std::find_if(
+        bgModeIds.begin(), bgModeIds.end(),
+        [backgroundMode](auto mode) { return (mode == backgroundMode); });
+    if (it != bgModeIds.end()) {
+      TAG_LOGW(AceLogTag::ACE_VIDEO, "uid=%{public}d is audio playback",
+               creatorUid);
+      return true;
+    }
+  }
+  return false;
 }
 
 } // namespace OHOS::Ace

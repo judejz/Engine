@@ -21,24 +21,27 @@
 namespace OHOS::Rosen {
 class HgmTaskHandleThread {
 public:
-    static HgmTaskHandleThread& Instance();
-    const std::shared_ptr<AppExecFwk::EventRunner>& GetRunner() const { return runner_; }
-    std::shared_ptr<AppExecFwk::EventHandler> CreateHandler();
-    void PostTask(const std::function<void()>& task, int64_t delayTime = 0);
-    bool PostSyncTask(const std::function<void()>& task);
-    void PostEvent(std::string eventId, const std::function<void()>& task, int64_t delayTime = 0);
-    void RemoveEvent(std::string eventId);
+  static HgmTaskHandleThread &Instance();
+  const std::shared_ptr<AppExecFwk::EventRunner> &GetRunner() const {
+    return runner_;
+  }
+  std::shared_ptr<AppExecFwk::EventHandler> CreateHandler();
+  void PostTask(const std::function<void()> &task, int64_t delayTime = 0);
+  bool PostSyncTask(const std::function<void()> &task);
+  void PostEvent(std::string eventId, const std::function<void()> &task,
+                 int64_t delayTime = 0);
+  void RemoveEvent(std::string eventId);
 
 private:
-    HgmTaskHandleThread();
-    ~HgmTaskHandleThread() = default;
-    HgmTaskHandleThread(const HgmTaskHandleThread&);
-    HgmTaskHandleThread(const HgmTaskHandleThread&&);
-    HgmTaskHandleThread& operator=(const HgmTaskHandleThread&);
-    HgmTaskHandleThread& operator=(const HgmTaskHandleThread&&);
+  HgmTaskHandleThread();
+  ~HgmTaskHandleThread() = default;
+  HgmTaskHandleThread(const HgmTaskHandleThread &);
+  HgmTaskHandleThread(const HgmTaskHandleThread &&);
+  HgmTaskHandleThread &operator=(const HgmTaskHandleThread &);
+  HgmTaskHandleThread &operator=(const HgmTaskHandleThread &&);
 
-    std::shared_ptr<AppExecFwk::EventRunner> runner_ = nullptr;
-    std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
+  std::shared_ptr<AppExecFwk::EventRunner> runner_ = nullptr;
+  std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
 };
-}
+} // namespace OHOS::Rosen
 #endif // HGM_TASK_HANDLE_THREAD_H

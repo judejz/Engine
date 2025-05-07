@@ -26,134 +26,85 @@
 namespace OHOS::Ace {
 
 class GridComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(GridComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(GridComponent, ComponentGroup);
 
 public:
-    explicit GridComponent(const std::list<RefPtr<Component>>& children)
-        : ComponentGroup(children)
-    {
-        gridController_ = AceType::MakeRefPtr<GridController>();
-    }
+  explicit GridComponent(const std::list<RefPtr<Component>> &children)
+      : ComponentGroup(children) {
+    gridController_ = AceType::MakeRefPtr<GridController>();
+  }
 
-    ~GridComponent() override = default;
+  ~GridComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void SetScrollPage(bool scrollPage);
-    void SetDirection(FlexDirection direction);
-    void SetFlexAlign(FlexAlign flexAlign);
-    void SetColumnCount(int32_t count);
-    void SetColumnExtent(int32_t extent);
-    void SetTotalCount(int32_t totalCount);
-    void SetCachedCount(int32_t cachedCount);
-    void SetWidth(double width);
-    void SetHeight(double height);
-    void SetOnRequestItem(const EventMarker& eventMarker);
-    void SetOnScroll(const EventMarker& onScroll);
-    void SetOnScrollBottom(const EventMarker& onScrollBottom);
-    void SetOnScrollTop(const EventMarker& onScrollTop);
-    void SetOnScrollEnd(const EventMarker& onScrollEnd);
-    void SetOnScrollTouchUp(const EventMarker& onScrollTouchUp);
+  void SetScrollPage(bool scrollPage);
+  void SetDirection(FlexDirection direction);
+  void SetFlexAlign(FlexAlign flexAlign);
+  void SetColumnCount(int32_t count);
+  void SetColumnExtent(int32_t extent);
+  void SetTotalCount(int32_t totalCount);
+  void SetCachedCount(int32_t cachedCount);
+  void SetWidth(double width);
+  void SetHeight(double height);
+  void SetOnRequestItem(const EventMarker &eventMarker);
+  void SetOnScroll(const EventMarker &onScroll);
+  void SetOnScrollBottom(const EventMarker &onScrollBottom);
+  void SetOnScrollTop(const EventMarker &onScrollTop);
+  void SetOnScrollEnd(const EventMarker &onScrollEnd);
+  void SetOnScrollTouchUp(const EventMarker &onScrollTouchUp);
 
-    bool GetScrollPage() const
-    {
-        return scrollPage_;
-    }
+  bool GetScrollPage() const { return scrollPage_; }
 
-    FlexDirection GetDirection() const
-    {
-        return direction_;
-    }
+  FlexDirection GetDirection() const { return direction_; }
 
-    FlexAlign GetFlexAlign() const
-    {
-        return flexAlign_;
-    }
+  FlexAlign GetFlexAlign() const { return flexAlign_; }
 
-    int32_t GetColumnCount() const
-    {
-        return columnCount_;
-    }
+  int32_t GetColumnCount() const { return columnCount_; }
 
-    int32_t GetColumnExtent() const
-    {
-        return columnExtent_;
-    }
+  int32_t GetColumnExtent() const { return columnExtent_; }
 
-    int32_t GetTotalCount() const
-    {
-        return itemCount_;
-    }
+  int32_t GetTotalCount() const { return itemCount_; }
 
-    int32_t GetCachedCount() const
-    {
-        return cachedCount_;
-    }
+  int32_t GetCachedCount() const { return cachedCount_; }
 
-    double GetWidth() const
-    {
-        return width_;
-    }
+  double GetWidth() const { return width_; }
 
-    double GetHeight() const
-    {
-        return height_;
-    }
+  double GetHeight() const { return height_; }
 
-    RefPtr<GridController> GetGridController() const
-    {
-        return gridController_;
-    }
+  RefPtr<GridController> GetGridController() const { return gridController_; }
 
-    const EventMarker& GetOnRequestItem() const
-    {
-        return onRequestItem_;
-    }
+  const EventMarker &GetOnRequestItem() const { return onRequestItem_; }
 
-    const EventMarker& GetOnScroll() const
-    {
-        return onScroll_;
-    }
+  const EventMarker &GetOnScroll() const { return onScroll_; }
 
-    const EventMarker& GetOnScrollBottom() const
-    {
-        return onScrollBottom_;
-    }
+  const EventMarker &GetOnScrollBottom() const { return onScrollBottom_; }
 
-    const EventMarker& GetOnScrollTop() const
-    {
-        return onScrollTop_;
-    }
+  const EventMarker &GetOnScrollTop() const { return onScrollTop_; }
 
-    const EventMarker& GetOnScrollEnd() const
-    {
-        return onScrollEnd_;
-    }
+  const EventMarker &GetOnScrollEnd() const { return onScrollEnd_; }
 
-    const EventMarker& GetOnScrollTouchUp() const
-    {
-        return onScrollTouchUp_;
-    }
+  const EventMarker &GetOnScrollTouchUp() const { return onScrollTouchUp_; }
 
 private:
-    EventMarker onRequestItem_;
-    EventMarker onScroll_;
-    EventMarker onScrollBottom_;
-    EventMarker onScrollTop_;
-    EventMarker onScrollEnd_;
-    EventMarker onScrollTouchUp_;
-    FlexDirection direction_ { FlexDirection::COLUMN };
-    FlexAlign flexAlign_ { FlexAlign::STRETCH };
-    bool scrollPage_ { false };
-    double width_ { DEFAULT_GRID_WIDTH };
-    double height_ { DEFAULT_GRID_HEIGHT };
-    int32_t columnCount_ { DEFAULT_COLUMN_COUNT };
-    int32_t columnExtent_ { DEFAULT_COLUMN_EXTENT };
-    int32_t itemCount_ { DEFAULT_ITEM_COUNT };
-    int32_t cachedCount_ { DEFAULT_CACHED_COUNT };
-    RefPtr<GridController> gridController_;
+  EventMarker onRequestItem_;
+  EventMarker onScroll_;
+  EventMarker onScrollBottom_;
+  EventMarker onScrollTop_;
+  EventMarker onScrollEnd_;
+  EventMarker onScrollTouchUp_;
+  FlexDirection direction_{FlexDirection::COLUMN};
+  FlexAlign flexAlign_{FlexAlign::STRETCH};
+  bool scrollPage_{false};
+  double width_{DEFAULT_GRID_WIDTH};
+  double height_{DEFAULT_GRID_HEIGHT};
+  int32_t columnCount_{DEFAULT_COLUMN_COUNT};
+  int32_t columnExtent_{DEFAULT_COLUMN_EXTENT};
+  int32_t itemCount_{DEFAULT_ITEM_COUNT};
+  int32_t cachedCount_{DEFAULT_CACHED_COUNT};
+  RefPtr<GridController> gridController_;
 };
 
 } // namespace OHOS::Ace

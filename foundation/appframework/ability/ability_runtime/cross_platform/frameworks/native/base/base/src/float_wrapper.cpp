@@ -21,45 +21,42 @@ IINTERFACE_IMPL_1(Float, Object, IFloat);
 
 ErrCode Float::GetValue(float &value) /* [out] */
 {
-    VALIDATE_NOT_NULL(&value);
+  VALIDATE_NOT_NULL(&value);
 
-    value = value_;
-    return ERR_OK;
+  value = value_;
+  return ERR_OK;
 }
 
 bool Float::Equals(IObject &other) /* [in] */
 {
-    Float *otherObj = static_cast<Float *>(IFloat::Query(&other));
-    return otherObj != nullptr && otherObj->value_ == value_;
+  Float *otherObj = static_cast<Float *>(IFloat::Query(&other));
+  return otherObj != nullptr && otherObj->value_ == value_;
 }
 
-std::string Float::ToString()
-{
-    return std::to_string(value_);
-}
+std::string Float::ToString() { return std::to_string(value_); }
 
 sptr<IFloat> Float::Box(float value) /* [in] */
 {
-    sptr<IFloat> object = new Float(value);
-    return object;
+  sptr<IFloat> object = new Float(value);
+  return object;
 }
 
 float Float::Unbox(IFloat *object) /* [in] */
 {
-    float value;
-    object->GetValue(value);
-    return value;
+  float value;
+  object->GetValue(value);
+  return value;
 }
 
 sptr<IFloat> Float::Parse(const std::string &str) /* [in] */
 {
-    sptr<IFloat> object;
-    std::size_t idx;
-    float value = std::stof(str, &idx);
-    if (idx != 0) {
-        object = new Float(value);
-    }
-    return object;
+  sptr<IFloat> object;
+  std::size_t idx;
+  float value = std::stof(str, &idx);
+  if (idx != 0) {
+    object = new Float(value);
+  }
+  return object;
 }
-}  // namespace AAFwk
-}  // namespace OHOS
+} // namespace AAFwk
+} // namespace OHOS

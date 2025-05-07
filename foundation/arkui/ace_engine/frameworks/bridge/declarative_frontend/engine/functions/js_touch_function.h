@@ -24,21 +24,21 @@
 namespace OHOS::Ace::Framework {
 
 class JsTouchFunction : public virtual JsFunction {
-    DECLARE_ACE_TYPE(JsTouchFunction, JsFunction)
+  DECLARE_ACE_TYPE(JsTouchFunction, JsFunction)
 
 public:
-    explicit JsTouchFunction(const JSRef<JSFunc>& jsFunction) : JsFunction(JSRef<JSObject>(), jsFunction) {}
-    JsTouchFunction(const JSRef<JSObject>& jsObject, const JSRef<JSFunc>& jsFunction) : JsFunction(jsObject, jsFunction)
-    {}
-    ~JsTouchFunction() override {};
+  explicit JsTouchFunction(const JSRef<JSFunc> &jsFunction)
+      : JsFunction(JSRef<JSObject>(), jsFunction) {}
+  JsTouchFunction(const JSRef<JSObject> &jsObject,
+                  const JSRef<JSFunc> &jsFunction)
+      : JsFunction(jsObject, jsFunction) {}
+  ~JsTouchFunction() override{};
 
-    void Execute() override
-    {
-        JsFunction::Execute();
-    }
-    void Execute(TouchEventInfo& info);
-    static JSRef<JSObject> CreateTouchInfo(const TouchLocationInfo& touchInfo, TouchEventInfo& info);
-    static JSRef<JSObject> CreateJSEventInfo(TouchEventInfo& info);
+  void Execute() override { JsFunction::Execute(); }
+  void Execute(TouchEventInfo &info);
+  static JSRef<JSObject> CreateTouchInfo(const TouchLocationInfo &touchInfo,
+                                         TouchEventInfo &info);
+  static JSRef<JSObject> CreateJSEventInfo(TouchEventInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

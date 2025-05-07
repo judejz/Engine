@@ -26,366 +26,299 @@
 namespace OHOS::Ace {
 
 /**
- * ProgressTheme defines color and styles of ProgressComponent. ProgressTheme should be built
- * using ProgressTheme::Builder.
+ * ProgressTheme defines color and styles of ProgressComponent. ProgressTheme
+ * should be built using ProgressTheme::Builder.
  */
 class ProgressTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(ProgressTheme, Theme);
+  DECLARE_ACE_TYPE(ProgressTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<ProgressTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<ProgressTheme> theme = AceType::Claim(new ProgressTheme());
-            if (!themeConstants) {
-                return theme;
-            }
-            // Read style from system.
-            RefPtr<ThemeStyle> themeStyle = themeConstants->GetThemeStyle();
-            if (!themeStyle) {
-                return nullptr;
-            }
-            auto pattern = themeStyle->GetAttr<RefPtr<ThemeStyle>>("progress_pattern", nullptr);
-            if (!pattern) {
-                return nullptr;
-            }
-            theme->trackThickness_ = pattern->GetAttr<Dimension>("progress_thickness", 0.0_vp);
-            theme->trackWidth_ = pattern->GetAttr<Dimension>("progress_default_width", 0.0_vp);
-            theme->ringThickness_ = pattern->GetAttr<Dimension>("progress_ring_thickness", 0.0_vp);
-            theme->ringDiameter_ = pattern->GetAttr<Dimension>("progress_default_diameter", 0.0_vp);
-            theme->loadingDiameter_ = pattern->GetAttr<Dimension>("progress_default_diameter", 0.0_vp);
-            theme->scaleNumber_ = static_cast<int32_t>(pattern->GetAttr<double>("progress_scale_number", 0.0));
-            theme->scaleWidth_ = pattern->GetAttr<Dimension>("progress_scale_width", 0.0_vp);
-            theme->scaleLength_ = pattern->GetAttr<Dimension>("progress_stroke_width", 0.0_vp);
-            theme->scaleRingDiameter_ = pattern->GetAttr<Dimension>("progress_scale_default_diameter", 0.0_vp);
-            theme->moonDiameter_ = pattern->GetAttr<Dimension>("progress_moon_diameter", 0.0_vp);
-            theme->moveRatio_ = pattern->GetAttr<double>("progress_loading_move_ratio", 0.0);
-            theme->ringRadius_ = pattern->GetAttr<Dimension>("progress_loading_ring_radius", 0.0_vp);
-            theme->orbitRadius_ = pattern->GetAttr<Dimension>("progress_loading_orbit_radius", 0.0_vp);
-            theme->cometTailLen_ = pattern->GetAttr<double>("progress_loading_comet_tail_len", 0.0);
-            theme->bubbleRadius_ = pattern->GetAttr<Dimension>("progress_bubble_radius", 0.0_vp);
-            theme->bubbleDiameter_ = pattern->GetAttr<Dimension>("progress_bubble_diameter", 0.0_vp);
-            theme->progressHeight_ = pattern->GetAttr<Dimension>("progress_button_download_height", 0.0_vp);
-            theme->trackBgColor_ = pattern->GetAttr<Color>("bg_color", Color::RED);
-            theme->trackSelectedColor_ = pattern->GetAttr<Color>("fg_color", Color::RED);
-            ParsePattern(pattern, theme);
-            return theme;
-        }
-
-        void ParsePattern(const RefPtr<ThemeStyle>& pattern, const RefPtr<ProgressTheme>& theme) const
-        {
-            Color defaultColor = Color::FromRGBO(18, 24, 31, 1.0);
-            theme->trackCachedColor_ = theme->trackSelectedColor_
-                .BlendOpacity(pattern->GetAttr<double>("fg_color_cached_alpha", 0.4)); // 0.4: Default Cached Alpha
-            theme->progressColor_ = pattern->GetAttr<Color>("fg_progress_color", Color::RED);
-            theme->loadingColor_ = pattern->GetAttr<Color>("fg_progress_color", Color::RED);
-            theme->moonFrontColor_ = pattern->GetAttr<Color>("moon_progress_fg_color", Color::RED)
-                .BlendOpacity(pattern->GetAttr<double>("moon_progress_fg_color_alpha", 1.0));
-            theme->moonTrackBackgroundColor_ = pattern->GetAttr<Color>("moon_progress_bg_color", Color::RED)
-                .BlendOpacity(pattern->GetAttr<double>("moon_progress_bg_color_alpha", 1.0))
-                .BlendOpacity(pattern->GetAttr<double>("moon_progress_bg_color_alpha_ex", 1.0));
-            theme->borderColor_ = pattern->GetAttr<Color>("progress_border_color", Color::RED)
-                .BlendOpacity(pattern->GetAttr<double>("progress_border_color_alpha", 1.0));
-            theme->maskColor_ = pattern->GetAttr<Color>("progress_mask_color", Color::RED);
-            theme->borderWidth_ = pattern->GetAttr<Dimension>("progress_border_width", 1.0_vp);
-            theme->fontScalePadding_ = pattern->GetAttr<Dimension>("progress_aging_padding_height", 8.0_vp);
-            theme->fontScale_ = pattern->GetAttr<double>("progress_aging_font_scale", 1.75);
-            theme->textColor_ = pattern->GetAttr<Color>("progress_text_color", defaultColor);
-            theme->textSize_ = pattern->GetAttr<Dimension>("progress_text_size", 12.0_fp);
-            theme->capsuleSelectColor_ = pattern->GetAttr<Color>("capsule_progress_select_color", Color::RED);
-            theme->selectColorAlpha_ = pattern->GetAttr<double>("capsule_progress_default_alpha", 1.0);
-            theme->capsuleSelectColor_ = theme->capsuleSelectColor_.BlendOpacity(theme->selectColorAlpha_);
-            theme->progressDisable_ = pattern->GetAttr<double>("progress_disabled_alpha", 1.0);
-            theme->clickEffect_ = pattern->GetAttr<Color>("progress_click_effect", Color::RED);
-            theme->capsuleBgColor_ = pattern->GetAttr<Color>("capsule_progress_bg_color", Color::RED)
-                .BlendOpacity(pattern->GetAttr<double>("capsule_progress_bg_alpha", 1.0));
-            theme->ringProgressEndSideColor_ =
-                pattern->GetAttr<Color>("ring_progress_fg_color_end", theme->trackSelectedColor_);
-            theme->ringProgressBeginSideColor_ =
-                pattern->GetAttr<Color>("ring_progress_fg_color_begin", theme->trackSelectedColor_);
-            theme->ringProgressBackgroundColor_ =
-                pattern->GetAttr<Color>("ring_progress_bg_color", Color::GRAY);
-
-            if (Container::LessThanAPIVersion(PlatformVersion::VERSION_TEN)) {
-                theme->capsuleBgColor_ = theme->trackBgColor_;
-                theme->capsuleSelectColor_ = theme->trackSelectedColor_;
-                theme->ringProgressBackgroundColor_ = theme->trackBgColor_;
-                theme->ringProgressBeginSideColor_ = theme->trackSelectedColor_;
-                theme->ringProgressEndSideColor_ = theme->trackSelectedColor_;
-            } else if (Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN)) {
-                theme->capsuleSelectColor_ =
-                    pattern->GetAttr<Color>("progress_select_color", Color::RED).BlendOpacity(
-                        theme->selectColorAlpha_);
-                theme->borderColor_ = theme->capsuleSelectColor_;
-                theme->ringProgressBackgroundColor_ =
-                    theme->trackBgColor_.ChangeOpacity(0.03); // 0.03: Default RingBackground Opacity
-                theme->loadingColor_ = theme->loadingColor_.BlendOpacity(
-                    pattern->GetAttr<double>("loading_progress_bg_color_alpha", 0.6)); // 0.6: Default LoadBG Alpha
-            }
-        }
-    };
-
-    ~ProgressTheme() override = default;
-
-    const Dimension& GetTrackThickness() const
-    {
-        return trackThickness_;
+    RefPtr<ProgressTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<ProgressTheme> theme = AceType::Claim(new ProgressTheme());
+      if (!themeConstants) {
+        return theme;
+      }
+      // Read style from system.
+      RefPtr<ThemeStyle> themeStyle = themeConstants->GetThemeStyle();
+      if (!themeStyle) {
+        return nullptr;
+      }
+      auto pattern =
+          themeStyle->GetAttr<RefPtr<ThemeStyle>>("progress_pattern", nullptr);
+      if (!pattern) {
+        return nullptr;
+      }
+      theme->trackThickness_ =
+          pattern->GetAttr<Dimension>("progress_thickness", 0.0_vp);
+      theme->trackWidth_ =
+          pattern->GetAttr<Dimension>("progress_default_width", 0.0_vp);
+      theme->ringThickness_ =
+          pattern->GetAttr<Dimension>("progress_ring_thickness", 0.0_vp);
+      theme->ringDiameter_ =
+          pattern->GetAttr<Dimension>("progress_default_diameter", 0.0_vp);
+      theme->loadingDiameter_ =
+          pattern->GetAttr<Dimension>("progress_default_diameter", 0.0_vp);
+      theme->scaleNumber_ = static_cast<int32_t>(
+          pattern->GetAttr<double>("progress_scale_number", 0.0));
+      theme->scaleWidth_ =
+          pattern->GetAttr<Dimension>("progress_scale_width", 0.0_vp);
+      theme->scaleLength_ =
+          pattern->GetAttr<Dimension>("progress_stroke_width", 0.0_vp);
+      theme->scaleRingDiameter_ = pattern->GetAttr<Dimension>(
+          "progress_scale_default_diameter", 0.0_vp);
+      theme->moonDiameter_ =
+          pattern->GetAttr<Dimension>("progress_moon_diameter", 0.0_vp);
+      theme->moveRatio_ =
+          pattern->GetAttr<double>("progress_loading_move_ratio", 0.0);
+      theme->ringRadius_ =
+          pattern->GetAttr<Dimension>("progress_loading_ring_radius", 0.0_vp);
+      theme->orbitRadius_ =
+          pattern->GetAttr<Dimension>("progress_loading_orbit_radius", 0.0_vp);
+      theme->cometTailLen_ =
+          pattern->GetAttr<double>("progress_loading_comet_tail_len", 0.0);
+      theme->bubbleRadius_ =
+          pattern->GetAttr<Dimension>("progress_bubble_radius", 0.0_vp);
+      theme->bubbleDiameter_ =
+          pattern->GetAttr<Dimension>("progress_bubble_diameter", 0.0_vp);
+      theme->progressHeight_ = pattern->GetAttr<Dimension>(
+          "progress_button_download_height", 0.0_vp);
+      theme->trackBgColor_ = pattern->GetAttr<Color>("bg_color", Color::RED);
+      theme->trackSelectedColor_ =
+          pattern->GetAttr<Color>("fg_color", Color::RED);
+      ParsePattern(pattern, theme);
+      return theme;
     }
 
-    const Dimension& GetTrackWidth() const
-    {
-        return trackWidth_;
-    }
+    void ParsePattern(const RefPtr<ThemeStyle> &pattern,
+                      const RefPtr<ProgressTheme> &theme) const {
+      Color defaultColor = Color::FromRGBO(18, 24, 31, 1.0);
+      theme->trackCachedColor_ =
+          theme->trackSelectedColor_.BlendOpacity(pattern->GetAttr<double>(
+              "fg_color_cached_alpha", 0.4)); // 0.4: Default Cached Alpha
+      theme->progressColor_ =
+          pattern->GetAttr<Color>("fg_progress_color", Color::RED);
+      theme->loadingColor_ =
+          pattern->GetAttr<Color>("fg_progress_color", Color::RED);
+      theme->moonFrontColor_ =
+          pattern->GetAttr<Color>("moon_progress_fg_color", Color::RED)
+              .BlendOpacity(pattern->GetAttr<double>(
+                  "moon_progress_fg_color_alpha", 1.0));
+      theme->moonTrackBackgroundColor_ =
+          pattern->GetAttr<Color>("moon_progress_bg_color", Color::RED)
+              .BlendOpacity(
+                  pattern->GetAttr<double>("moon_progress_bg_color_alpha", 1.0))
+              .BlendOpacity(pattern->GetAttr<double>(
+                  "moon_progress_bg_color_alpha_ex", 1.0));
+      theme->borderColor_ =
+          pattern->GetAttr<Color>("progress_border_color", Color::RED)
+              .BlendOpacity(
+                  pattern->GetAttr<double>("progress_border_color_alpha", 1.0));
+      theme->maskColor_ =
+          pattern->GetAttr<Color>("progress_mask_color", Color::RED);
+      theme->borderWidth_ =
+          pattern->GetAttr<Dimension>("progress_border_width", 1.0_vp);
+      theme->fontScalePadding_ =
+          pattern->GetAttr<Dimension>("progress_aging_padding_height", 8.0_vp);
+      theme->fontScale_ =
+          pattern->GetAttr<double>("progress_aging_font_scale", 1.75);
+      theme->textColor_ =
+          pattern->GetAttr<Color>("progress_text_color", defaultColor);
+      theme->textSize_ =
+          pattern->GetAttr<Dimension>("progress_text_size", 12.0_fp);
+      theme->capsuleSelectColor_ =
+          pattern->GetAttr<Color>("capsule_progress_select_color", Color::RED);
+      theme->selectColorAlpha_ =
+          pattern->GetAttr<double>("capsule_progress_default_alpha", 1.0);
+      theme->capsuleSelectColor_ =
+          theme->capsuleSelectColor_.BlendOpacity(theme->selectColorAlpha_);
+      theme->progressDisable_ =
+          pattern->GetAttr<double>("progress_disabled_alpha", 1.0);
+      theme->clickEffect_ =
+          pattern->GetAttr<Color>("progress_click_effect", Color::RED);
+      theme->capsuleBgColor_ =
+          pattern->GetAttr<Color>("capsule_progress_bg_color", Color::RED)
+              .BlendOpacity(
+                  pattern->GetAttr<double>("capsule_progress_bg_alpha", 1.0));
+      theme->ringProgressEndSideColor_ = pattern->GetAttr<Color>(
+          "ring_progress_fg_color_end", theme->trackSelectedColor_);
+      theme->ringProgressBeginSideColor_ = pattern->GetAttr<Color>(
+          "ring_progress_fg_color_begin", theme->trackSelectedColor_);
+      theme->ringProgressBackgroundColor_ =
+          pattern->GetAttr<Color>("ring_progress_bg_color", Color::GRAY);
 
-    const Dimension& GetRingThickness() const
-    {
-        return ringThickness_;
+      if (Container::LessThanAPIVersion(PlatformVersion::VERSION_TEN)) {
+        theme->capsuleBgColor_ = theme->trackBgColor_;
+        theme->capsuleSelectColor_ = theme->trackSelectedColor_;
+        theme->ringProgressBackgroundColor_ = theme->trackBgColor_;
+        theme->ringProgressBeginSideColor_ = theme->trackSelectedColor_;
+        theme->ringProgressEndSideColor_ = theme->trackSelectedColor_;
+      } else if (Container::LessThanAPIVersion(
+                     PlatformVersion::VERSION_ELEVEN)) {
+        theme->capsuleSelectColor_ =
+            pattern->GetAttr<Color>("progress_select_color", Color::RED)
+                .BlendOpacity(theme->selectColorAlpha_);
+        theme->borderColor_ = theme->capsuleSelectColor_;
+        theme->ringProgressBackgroundColor_ =
+            theme->trackBgColor_.ChangeOpacity(
+                0.03); // 0.03: Default RingBackground Opacity
+        theme->loadingColor_ = theme->loadingColor_.BlendOpacity(
+            pattern->GetAttr<double>("loading_progress_bg_color_alpha",
+                                     0.6)); // 0.6: Default LoadBG Alpha
+      }
     }
+  };
 
-    const Dimension& GetRingDiameter() const
-    {
-        return ringDiameter_;
-    }
+  ~ProgressTheme() override = default;
 
-    const Color& GetTrackBgColor() const
-    {
-        return trackBgColor_;
-    }
+  const Dimension &GetTrackThickness() const { return trackThickness_; }
 
-    const Color& GetTrackSelectedColor() const
-    {
-        return trackSelectedColor_;
-    }
+  const Dimension &GetTrackWidth() const { return trackWidth_; }
 
-    Color GetTrackCachedColor() const
-    {
-        return trackCachedColor_;
-    }
+  const Dimension &GetRingThickness() const { return ringThickness_; }
 
-    const Dimension& GetLoadingDiameter() const
-    {
-        return loadingDiameter_;
-    }
+  const Dimension &GetRingDiameter() const { return ringDiameter_; }
 
-    const Color& GetLoadingColor() const
-    {
-        return loadingColor_;
-    }
+  const Color &GetTrackBgColor() const { return trackBgColor_; }
 
-    const Dimension& GetScaleWidth() const
-    {
-        return scaleWidth_;
-    }
+  const Color &GetTrackSelectedColor() const { return trackSelectedColor_; }
 
-    int32_t GetScaleNumber() const
-    {
-        return scaleNumber_;
-    }
+  Color GetTrackCachedColor() const { return trackCachedColor_; }
 
-    const Dimension& GetScaleLength() const
-    {
-        return scaleLength_;
-    }
+  const Dimension &GetLoadingDiameter() const { return loadingDiameter_; }
 
-    const Color& GetProgressColor() const
-    {
-        return progressColor_;
-    }
+  const Color &GetLoadingColor() const { return loadingColor_; }
 
-    double GetMoveRatio() const
-    {
-        return moveRatio_;
-    }
+  const Dimension &GetScaleWidth() const { return scaleWidth_; }
 
-    const Dimension& GetRingRadius() const
-    {
-        return ringRadius_;
-    }
+  int32_t GetScaleNumber() const { return scaleNumber_; }
 
-    const Dimension& GetOrbitRadius() const
-    {
-        return orbitRadius_;
-    }
+  const Dimension &GetScaleLength() const { return scaleLength_; }
 
-    double GetCometTailLen() const
-    {
-        return cometTailLen_;
-    }
+  const Color &GetProgressColor() const { return progressColor_; }
 
-    const Dimension& GetScaleRingDiameter() const
-    {
-        return scaleRingDiameter_;
-    }
+  double GetMoveRatio() const { return moveRatio_; }
 
-    const Dimension& GetMoonDiameter() const
-    {
-        return moonDiameter_;
-    }
+  const Dimension &GetRingRadius() const { return ringRadius_; }
 
-    const Color& GetMoonBackgroundColor() const
-    {
-        return moonTrackBackgroundColor_;
-    }
+  const Dimension &GetOrbitRadius() const { return orbitRadius_; }
 
-    const Color& GetMoonFrontColor() const
-    {
-        return moonFrontColor_;
-    }
+  double GetCometTailLen() const { return cometTailLen_; }
 
-    const Dimension& GetBubbleDiameter() const
-    {
-        return bubbleDiameter_;
-    }
+  const Dimension &GetScaleRingDiameter() const { return scaleRingDiameter_; }
 
-    const Dimension& GetBubbleRadius() const
-    {
-        return bubbleRadius_;
-    }
+  const Dimension &GetMoonDiameter() const { return moonDiameter_; }
 
-    const Color& GetBorderColor() const
-    {
-        return borderColor_;
-    }
+  const Color &GetMoonBackgroundColor() const {
+    return moonTrackBackgroundColor_;
+  }
 
-    const Dimension& GetBorderWidth() const
-    {
-        return borderWidth_;
-    }
+  const Color &GetMoonFrontColor() const { return moonFrontColor_; }
 
-    const Color& GetMaskColor() const
-    {
-        return maskColor_;
-    }
+  const Dimension &GetBubbleDiameter() const { return bubbleDiameter_; }
 
-    const Color& GetTextColor() const
-    {
-        return textColor_;
-    }
+  const Dimension &GetBubbleRadius() const { return bubbleRadius_; }
 
-    const Dimension& GetTextSize() const
-    {
-        return textSize_;
-    }
+  const Color &GetBorderColor() const { return borderColor_; }
 
-    const Dimension& GetProgressHeight() const
-    {
-        return progressHeight_;
-    }
+  const Dimension &GetBorderWidth() const { return borderWidth_; }
 
-    const Color& GetCapsuleSelectColor() const
-    {
-        return capsuleSelectColor_;
-    }
+  const Color &GetMaskColor() const { return maskColor_; }
 
-    const float& GetProgressDisable() const
-    {
-        return progressDisable_;
-    }
+  const Color &GetTextColor() const { return textColor_; }
 
-    const Color& GetClickEffect() const
-    {
-        return clickEffect_;
-    }
+  const Dimension &GetTextSize() const { return textSize_; }
 
-    const float& GetSelectColorAlpha() const
-    {
-        return selectColorAlpha_;
-    }
+  const Dimension &GetProgressHeight() const { return progressHeight_; }
 
-    const Dimension& GetTextMargin() const
-    {
-        return textMargin_;
-    }
+  const Color &GetCapsuleSelectColor() const { return capsuleSelectColor_; }
 
-    float GetFontScale() const
-    {
-        return fontScale_;
-    }
-    
-    const Dimension& GetfontScalePadding() const
-    {
-        return fontScalePadding_;
-    }
-    
-    const Color& GetCapsuleBgColor() const
-    {
-        return capsuleBgColor_;
-    }
+  const float &GetProgressDisable() const { return progressDisable_; }
 
-    const Color& GetRingProgressEndSideColor() const
-    {
-        return ringProgressEndSideColor_;
-    }
+  const Color &GetClickEffect() const { return clickEffect_; }
 
-    const Color& GetRingProgressBeginSideColor() const
-    {
-        return ringProgressBeginSideColor_;
-    }
+  const float &GetSelectColorAlpha() const { return selectColorAlpha_; }
 
-    const Color& GetRingProgressBgColor() const
-    {
-        return ringProgressBackgroundColor_;
-    }
+  const Dimension &GetTextMargin() const { return textMargin_; }
+
+  float GetFontScale() const { return fontScale_; }
+
+  const Dimension &GetfontScalePadding() const { return fontScalePadding_; }
+
+  const Color &GetCapsuleBgColor() const { return capsuleBgColor_; }
+
+  const Color &GetRingProgressEndSideColor() const {
+    return ringProgressEndSideColor_;
+  }
+
+  const Color &GetRingProgressBeginSideColor() const {
+    return ringProgressBeginSideColor_;
+  }
+
+  const Color &GetRingProgressBgColor() const {
+    return ringProgressBackgroundColor_;
+  }
 
 protected:
-    ProgressTheme() = default;
+  ProgressTheme() = default;
 
 private:
-    Dimension trackThickness_;
-    Dimension trackWidth_;
-    Color trackBgColor_;
-    Color trackSelectedColor_;
-    Color trackCachedColor_;
+  Dimension trackThickness_;
+  Dimension trackWidth_;
+  Color trackBgColor_;
+  Color trackSelectedColor_;
+  Color trackCachedColor_;
 
-    Dimension ringThickness_;
-    Dimension ringDiameter_;
-    Dimension bubbleDiameter_;
-    Dimension bubbleRadius_;
+  Dimension ringThickness_;
+  Dimension ringDiameter_;
+  Dimension bubbleDiameter_;
+  Dimension bubbleRadius_;
 
-    Dimension loadingDiameter_;
-    Color loadingColor_;
+  Dimension loadingDiameter_;
+  Color loadingColor_;
 
-    Dimension scaleWidth_;
-    int32_t scaleNumber_ = 0;
-    Dimension scaleLength_;
-    Dimension scaleRingDiameter_;
+  Dimension scaleWidth_;
+  int32_t scaleNumber_ = 0;
+  Dimension scaleLength_;
+  Dimension scaleRingDiameter_;
 
-    Dimension moonDiameter_;
-    Color moonTrackBackgroundColor_;
-    Color moonFrontColor_;
+  Dimension moonDiameter_;
+  Color moonTrackBackgroundColor_;
+  Color moonFrontColor_;
 
-    // For loading progress in cycle type.
-    Color progressColor_;
-    double moveRatio_ = 0.0;
-    Dimension ringRadius_;
-    Dimension orbitRadius_;
-    double cometTailLen_ = 0.0;
+  // For loading progress in cycle type.
+  Color progressColor_;
+  double moveRatio_ = 0.0;
+  Dimension ringRadius_;
+  Dimension orbitRadius_;
+  double cometTailLen_ = 0.0;
 
-    Color borderColor_;
-    Dimension borderWidth_;
-    Color maskColor_;
+  Color borderColor_;
+  Dimension borderWidth_;
+  Color maskColor_;
 
-    // For capsule progress.
-    Color textColor_;
-    Dimension textSize_;
-    Dimension progressHeight_;
-    Color capsuleSelectColor_;
-    float progressDisable_ = 0.4;
-    Color clickEffect_;
-    float selectColorAlpha_ = 1.0f;
-    const Dimension textMargin_ = 8.0_vp;
-    Color capsuleBgColor_;
+  // For capsule progress.
+  Color textColor_;
+  Dimension textSize_;
+  Dimension progressHeight_;
+  Color capsuleSelectColor_;
+  float progressDisable_ = 0.4;
+  Color clickEffect_;
+  float selectColorAlpha_ = 1.0f;
+  const Dimension textMargin_ = 8.0_vp;
+  Color capsuleBgColor_;
 
-    // For ring progress.
-    Color ringProgressEndSideColor_;
-    Color ringProgressBeginSideColor_;
-    Color ringProgressBackgroundColor_;
-    float fontScale_ = 1.75f;
-    Dimension fontScalePadding_;
+  // For ring progress.
+  Color ringProgressEndSideColor_;
+  Color ringProgressBeginSideColor_;
+  Color ringProgressBackgroundColor_;
+  float fontScale_ = 1.75f;
+  Dimension fontScalePadding_;
 };
 
 } // namespace OHOS::Ace

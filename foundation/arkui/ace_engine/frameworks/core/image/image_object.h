@@ -27,252 +27,223 @@ namespace OHOS::Ace {
 
 class RenderImage;
 class ImageObject : public virtual AceType {
-    DECLARE_ACE_TYPE(ImageObject, AceType);
+  DECLARE_ACE_TYPE(ImageObject, AceType);
 
 public:
 #ifndef USE_ROSEN_DRAWING
-    static RefPtr<ImageObject> BuildImageObject(
-        ImageSourceInfo source, const RefPtr<PipelineBase> context, const sk_sp<SkData>& skData, bool useSkiaSvg);
+  static RefPtr<ImageObject>
+  BuildImageObject(ImageSourceInfo source, const RefPtr<PipelineBase> context,
+                   const sk_sp<SkData> &skData, bool useSkiaSvg);
 #else
-    static RefPtr<ImageObject> BuildImageObject(ImageSourceInfo source, const RefPtr<PipelineBase> context,
-        const std::shared_ptr<RSData>& rsData, bool useSkiaSvg);
+  static RefPtr<ImageObject>
+  BuildImageObject(ImageSourceInfo source, const RefPtr<PipelineBase> context,
+                   const std::shared_ptr<RSData> &rsData, bool useSkiaSvg);
 #endif
 
-    ImageObject() = default;
-    explicit ImageObject(ImageSourceInfo source) : imageSource_(source) {}
+  ImageObject() = default;
+  explicit ImageObject(ImageSourceInfo source) : imageSource_(source) {}
 
-    ImageObject(ImageSourceInfo source, const Size& imageSize, int32_t frameCount, bool isSvg = false)
-        : imageSource_(source), imageSize_(imageSize), frameCount_(frameCount), isSvg_(isSvg)
-    {}
-    virtual ~ImageObject() = default;
+  ImageObject(ImageSourceInfo source, const Size &imageSize, int32_t frameCount,
+              bool isSvg = false)
+      : imageSource_(source), imageSize_(imageSize), frameCount_(frameCount),
+        isSvg_(isSvg) {}
+  virtual ~ImageObject() = default;
 
-    static std::string GenerateCacheKey(const ImageSourceInfo& srcInfo, Size targetSize);
+  static std::string GenerateCacheKey(const ImageSourceInfo &srcInfo,
+                                      Size targetSize);
 
-    Size GetImageSize()
-    {
-        return imageSize_;
-    }
+  Size GetImageSize() { return imageSize_; }
 
-    void SetImageSize(Size& size)
-    {
-        imageSize_ = size;
-    }
+  void SetImageSize(Size &size) { imageSize_ = size; }
 
-    int32_t GetFrameCount()
-    {
-        return frameCount_;
-    }
+  int32_t GetFrameCount() { return frameCount_; }
 
-    void SetFrameCount(int32_t frameCount)
-    {
-        frameCount_ = frameCount;
-    }
+  void SetFrameCount(int32_t frameCount) { frameCount_ = frameCount; }
 
-    bool IsSingleFrame() const
-    {
-        return frameCount_ == 1;
-    }
+  bool IsSingleFrame() const { return frameCount_ == 1; }
 
-    ImageSourceInfo GetSourceInfo()
-    {
-        return imageSource_;
-    }
+  ImageSourceInfo GetSourceInfo() { return imageSource_; }
 
-    bool IsSvg() const
-    {
-        return isSvg_;
-    }
+  bool IsSvg() const { return isSvg_; }
 
-    bool IsAPng() const
-    {
-        return isApng_;
-    }
+  bool IsAPng() const { return isApng_; }
 
-    virtual void UploadToGpuForRender(const WeakPtr<PipelineBase>& context,
-        const UploadSuccessCallback& successCallback, const FailedCallback& failedCallback, const Size& imageSize,
-        bool forceResize, bool syncMode = false)
-    {}
+  virtual void
+  UploadToGpuForRender(const WeakPtr<PipelineBase> &context,
+                       const UploadSuccessCallback &successCallback,
+                       const FailedCallback &failedCallback,
+                       const Size &imageSize, bool forceResize,
+                       bool syncMode = false) {}
 
-    virtual void Pause() {}
-    virtual void Resume() {}
-    virtual void ClearData() {}
+  virtual void Pause() {}
+  virtual void Resume() {}
+  virtual void ClearData() {}
 
-    // this will be called on ui thread when renderImage do perform layout for different image objects.
-    virtual void PerformLayoutImageObject(RefPtr<RenderImage> image) {}
+  // this will be called on ui thread when renderImage do perform layout for
+  // different image objects.
+  virtual void PerformLayoutImageObject(RefPtr<RenderImage> image) {}
 
-    // this will be called on ui thread when renderImage do measure for different image objects.
-    virtual Size MeasureForImage(RefPtr<RenderImage> image);
+  // this will be called on ui thread when renderImage do measure for different
+  // image objects.
+  virtual Size MeasureForImage(RefPtr<RenderImage> image);
 
-    virtual bool CancelBackgroundTasks()
-    {
-        return false;
-    }
+  virtual bool CancelBackgroundTasks() { return false; }
 
-    virtual RefPtr<ImageObject> Clone()
-    {
-        return MakeRefPtr<ImageObject>(imageSource_, imageSize_, frameCount_, isSvg_);
-    }
+  virtual RefPtr<ImageObject> Clone() {
+    return MakeRefPtr<ImageObject>(imageSource_, imageSize_, frameCount_,
+                                   isSvg_);
+  }
 
 protected:
-    ImageSourceInfo imageSource_;
-    Size imageSize_;
-    int32_t frameCount_ = 1;
-    bool isSvg_ = false;
-    bool isApng_ = false;
+  ImageSourceInfo imageSource_;
+  Size imageSize_;
+  int32_t frameCount_ = 1;
+  bool isSvg_ = false;
+  bool isApng_ = false;
 };
 
 class SvgSkiaImageObject : public ImageObject {
-    DECLARE_ACE_TYPE(SvgSkiaImageObject, ImageObject);
+  DECLARE_ACE_TYPE(SvgSkiaImageObject, ImageObject);
 
 public:
-    SvgSkiaImageObject(
-        ImageSourceInfo source, const Size& imageSize, int32_t frameCount, const sk_sp<SkSVGDOM>& skiaDom)
-        : ImageObject(source, imageSize, frameCount, true), skiaDom_(skiaDom)
-    {}
+  SvgSkiaImageObject(ImageSourceInfo source, const Size &imageSize,
+                     int32_t frameCount, const sk_sp<SkSVGDOM> &skiaDom)
+      : ImageObject(source, imageSize, frameCount, true), skiaDom_(skiaDom) {}
 
-    ~SvgSkiaImageObject() override = default;
+  ~SvgSkiaImageObject() override = default;
 
-    const sk_sp<SkSVGDOM>& GetSkiaDom()
-    {
-        return skiaDom_;
-    }
+  const sk_sp<SkSVGDOM> &GetSkiaDom() { return skiaDom_; }
 
-    void PerformLayoutImageObject(RefPtr<RenderImage> image) override;
-    Size MeasureForImage(RefPtr<RenderImage> image) override;
+  void PerformLayoutImageObject(RefPtr<RenderImage> image) override;
+  Size MeasureForImage(RefPtr<RenderImage> image) override;
 
-    RefPtr<ImageObject> Clone() override
-    {
-        return MakeRefPtr<SvgSkiaImageObject>(imageSource_, Size(), frameCount_, skiaDom_);
-    }
+  RefPtr<ImageObject> Clone() override {
+    return MakeRefPtr<SvgSkiaImageObject>(imageSource_, Size(), frameCount_,
+                                          skiaDom_);
+  }
 
 private:
-    sk_sp<SkSVGDOM> skiaDom_;
+  sk_sp<SkSVGDOM> skiaDom_;
 };
 
 class SvgImageObject : public ImageObject {
-    DECLARE_ACE_TYPE(SvgImageObject, ImageObject);
+  DECLARE_ACE_TYPE(SvgImageObject, ImageObject);
 
 public:
-    SvgImageObject(ImageSourceInfo source, const Size& imageSize, int32_t frameCount, const RefPtr<SvgDom>& svgDom)
-        : ImageObject(source, imageSize, frameCount, true), svgDom_(svgDom)
-    {}
+  SvgImageObject(ImageSourceInfo source, const Size &imageSize,
+                 int32_t frameCount, const RefPtr<SvgDom> &svgDom)
+      : ImageObject(source, imageSize, frameCount, true), svgDom_(svgDom) {}
 
-    ~SvgImageObject() override = default;
+  ~SvgImageObject() override = default;
 
-    const RefPtr<SvgDom>& GetSvgDom()
-    {
-        return svgDom_;
-    }
+  const RefPtr<SvgDom> &GetSvgDom() { return svgDom_; }
 
-    void PerformLayoutImageObject(RefPtr<RenderImage> image) override;
-    Size MeasureForImage(RefPtr<RenderImage> image) override;
+  void PerformLayoutImageObject(RefPtr<RenderImage> image) override;
+  Size MeasureForImage(RefPtr<RenderImage> image) override;
 
-    RefPtr<ImageObject> Clone() override
-    {
-        return MakeRefPtr<SvgImageObject>(imageSource_, Size(), frameCount_, svgDom_);
-    }
+  RefPtr<ImageObject> Clone() override {
+    return MakeRefPtr<SvgImageObject>(imageSource_, Size(), frameCount_,
+                                      svgDom_);
+  }
 
 private:
-    RefPtr<SvgDom> svgDom_;
+  RefPtr<SvgDom> svgDom_;
 };
 
 class StaticImageObject : public ImageObject {
-    DECLARE_ACE_TYPE(StaticImageObject, ImageObject);
+  DECLARE_ACE_TYPE(StaticImageObject, ImageObject);
 
 public:
-    using CancelableTask = CancelableCallback<void()>;
+  using CancelableTask = CancelableCallback<void()>;
 #ifndef USE_ROSEN_DRAWING
-    StaticImageObject(ImageSourceInfo source, const Size& imageSize, int32_t frameCount, const sk_sp<SkData>& data)
-        : ImageObject(source, imageSize, frameCount), skData_(data)
-    {}
+  StaticImageObject(ImageSourceInfo source, const Size &imageSize,
+                    int32_t frameCount, const sk_sp<SkData> &data)
+      : ImageObject(source, imageSize, frameCount), skData_(data) {}
 #else
-    StaticImageObject(
-        ImageSourceInfo source, const Size& imageSize, int32_t frameCount, const std::shared_ptr<RSData>& data)
-        : ImageObject(source, imageSize, frameCount), data_(data)
-    {}
+  StaticImageObject(ImageSourceInfo source, const Size &imageSize,
+                    int32_t frameCount, const std::shared_ptr<RSData> &data)
+      : ImageObject(source, imageSize, frameCount), data_(data) {}
 #endif
 
-    ~StaticImageObject() override = default;
+  ~StaticImageObject() override = default;
 
-    void UploadToGpuForRender(const WeakPtr<PipelineBase>& context, const UploadSuccessCallback& successCallback,
-        const FailedCallback& failedCallback, const Size& imageSize, bool forceResize, bool syncMode = false) override;
+  void UploadToGpuForRender(const WeakPtr<PipelineBase> &context,
+                            const UploadSuccessCallback &successCallback,
+                            const FailedCallback &failedCallback,
+                            const Size &imageSize, bool forceResize,
+                            bool syncMode = false) override;
 
-    void ClearData() override
-    {
+  void ClearData() override {
 #ifndef USE_ROSEN_DRAWING
-        skData_ = nullptr;
+    skData_ = nullptr;
 #else
-        data_ = nullptr;
+    data_ = nullptr;
 #endif
-    }
+  }
 
-    bool CancelBackgroundTasks() override;
+  bool CancelBackgroundTasks() override;
 
-    RefPtr<ImageObject> Clone() override
-    {
+  RefPtr<ImageObject> Clone() override {
 #ifndef USE_ROSEN_DRAWING
-        return MakeRefPtr<StaticImageObject>(imageSource_, imageSize_, frameCount_, skData_);
+    return MakeRefPtr<StaticImageObject>(imageSource_, imageSize_, frameCount_,
+                                         skData_);
 #else
-        return MakeRefPtr<StaticImageObject>(imageSource_, imageSize_, frameCount_, data_);
+    return MakeRefPtr<StaticImageObject>(imageSource_, imageSize_, frameCount_,
+                                         data_);
 #endif
-    }
+  }
 
 private:
 #ifndef USE_ROSEN_DRAWING
-    sk_sp<SkData> skData_;
+  sk_sp<SkData> skData_;
 #else
-    std::shared_ptr<RSData> data_;
+  std::shared_ptr<RSData> data_;
 #endif
-    CancelableTask uploadForPaintTask_;
+  CancelableTask uploadForPaintTask_;
 };
 
 #ifndef USE_ROSEN_DRAWING
-RefPtr<ImageObject> CreateAnimatedImageObject(
-    ImageSourceInfo source, const Size& imageSize, int32_t frameCount, const sk_sp<SkData>& data);
+RefPtr<ImageObject> CreateAnimatedImageObject(ImageSourceInfo source,
+                                              const Size &imageSize,
+                                              int32_t frameCount,
+                                              const sk_sp<SkData> &data);
 #else
-RefPtr<ImageObject> CreateAnimatedImageObject(
-    ImageSourceInfo source, const Size& imageSize, int32_t frameCount, const std::shared_ptr<RSData>& data);
+RefPtr<ImageObject>
+CreateAnimatedImageObject(ImageSourceInfo source, const Size &imageSize,
+                          int32_t frameCount,
+                          const std::shared_ptr<RSData> &data);
 #endif
 
 class PixelMapImageObject : public ImageObject {
-    DECLARE_ACE_TYPE(PixelMapImageObject, ImageObject);
+  DECLARE_ACE_TYPE(PixelMapImageObject, ImageObject);
 
 public:
-    explicit PixelMapImageObject(const RefPtr<PixelMap>& pixmap) : pixmap_(pixmap)
-    {
-        imageSize_ = Size(pixmap_->GetWidth(), pixmap_->GetHeight());
-    }
+  explicit PixelMapImageObject(const RefPtr<PixelMap> &pixmap)
+      : pixmap_(pixmap) {
+    imageSize_ = Size(pixmap_->GetWidth(), pixmap_->GetHeight());
+  }
 
-    ~PixelMapImageObject() override = default;
+  ~PixelMapImageObject() override = default;
 
-    void* GetRawPixelMapPtr()
-    {
-        return pixmap_->GetRawPixelMapPtr();
-    }
+  void *GetRawPixelMapPtr() { return pixmap_->GetRawPixelMapPtr(); }
 
-    void PerformLayoutImageObject(RefPtr<RenderImage> image) override;
-    Size MeasureForImage(RefPtr<RenderImage> image) override;
+  void PerformLayoutImageObject(RefPtr<RenderImage> image) override;
+  Size MeasureForImage(RefPtr<RenderImage> image) override;
 
-    void ClearData() override
-    {
-        pixmap_ = nullptr;
-    }
+  void ClearData() override { pixmap_ = nullptr; }
 
-    const RefPtr<PixelMap>& GetPixmap() const
-    {
-        return pixmap_;
-    }
+  const RefPtr<PixelMap> &GetPixmap() const { return pixmap_; }
 
-    RefPtr<ImageObject> Clone() override
-    {
-        return MakeRefPtr<PixelMapImageObject>(pixmap_);
-    }
+  RefPtr<ImageObject> Clone() override {
+    return MakeRefPtr<PixelMapImageObject>(pixmap_);
+  }
 
 private:
-    RefPtr<PixelMap> pixmap_;
+  RefPtr<PixelMap> pixmap_;
 };
-RefPtr<ImageObject> GetImageSvgDomObj(ImageSourceInfo source, const std::unique_ptr<SkMemoryStream>& svgStream,
-    const RefPtr<PipelineBase>& context, std::optional<Color>& color);
+RefPtr<ImageObject> GetImageSvgDomObj(
+    ImageSourceInfo source, const std::unique_ptr<SkMemoryStream> &svgStream,
+    const RefPtr<PipelineBase> &context, std::optional<Color> &color);
 } // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_IMAGE_OBJECT_H

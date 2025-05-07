@@ -29,108 +29,111 @@ namespace OHOS::Ace {
 class GestureRecognizer;
 
 enum class GestureDisposal {
-    ACCEPT = 0,
-    REJECT,
-    PENDING,
+  ACCEPT = 0,
+  REJECT,
+  PENDING,
 };
 
 class GestureScope {
 public:
-    explicit GestureScope(size_t touchId) : touchId_(touchId) {}
-    ~GestureScope() = default;
+  explicit GestureScope(size_t touchId) : touchId_(touchId) {}
+  ~GestureScope() = default;
 
-    void AddMember(const RefPtr<GestureRecognizer>& recognizer);
-    void DelMember(const RefPtr<GestureRecognizer>& recognizer);
+  void AddMember(const RefPtr<GestureRecognizer> &recognizer);
+  void DelMember(const RefPtr<GestureRecognizer> &recognizer);
 
-    void ForceClose();
+  void ForceClose();
 
-    void HandleGestureDisposal(const RefPtr<GestureRecognizer>& recognizer, GestureDisposal disposal);
+  void HandleGestureDisposal(const RefPtr<GestureRecognizer> &recognizer,
+                             GestureDisposal disposal);
 
-    bool IsEmpty() const
-    {
-        return highRecognizers_.empty() && lowRecognizers_.empty() && parallelRecognizers_.empty();
-    }
+  bool IsEmpty() const {
+    return highRecognizers_.empty() && lowRecognizers_.empty() &&
+           parallelRecognizers_.empty();
+  }
 
-    bool IsPending() const;
+  bool IsPending() const;
 
-    void SetQueryStateFunc(const std::function<bool(size_t)>& queryStateFunc)
-    {
-        queryStateFunc_ = queryStateFunc;
-    }
+  void SetQueryStateFunc(const std::function<bool(size_t)> &queryStateFunc) {
+    queryStateFunc_ = queryStateFunc;
+  }
 
-    const std::list<WeakPtr<GestureRecognizer>>& GetHighRecognizers() const
-    {
-        return highRecognizers_;
-    }
+  const std::list<WeakPtr<GestureRecognizer>> &GetHighRecognizers() const {
+    return highRecognizers_;
+  }
 
-    const std::list<WeakPtr<GestureRecognizer>>& GetLowRecognizers() const
-    {
-        return lowRecognizers_;
-    }
+  const std::list<WeakPtr<GestureRecognizer>> &GetLowRecognizers() const {
+    return lowRecognizers_;
+  }
 
-    const std::list<WeakPtr<GestureRecognizer>>& GetParallelRecognizers() const
-    {
-        return parallelRecognizers_;
-    }
+  const std::list<WeakPtr<GestureRecognizer>> &GetParallelRecognizers() const {
+    return parallelRecognizers_;
+  }
 
 private:
-    bool Existed(const RefPtr<GestureRecognizer>& recognizer);
-    const std::list<WeakPtr<GestureRecognizer>>& GetMembersByRecognizer(const RefPtr<GestureRecognizer>& recognizer);
-    bool CheckNeedBlocked(const RefPtr<GestureRecognizer>& recognizer);
-    void AcceptGesture(const RefPtr<GestureRecognizer>& recognizer);
-    void UnBlockGesture(std::list<WeakPtr<GestureRecognizer>>& members);
-    void HandleParallelDisposal(const RefPtr<GestureRecognizer>& recognizer, GestureDisposal disposal);
-    void HandleAcceptDisposal(const RefPtr<GestureRecognizer>& recognizer);
-    void HandlePendingDisposal(const RefPtr<GestureRecognizer>& recognizer);
-    void HandleRejectDisposal(const RefPtr<GestureRecognizer>& recognizer);
-    void RemoveAndUnBlockGesture(bool isPrevPending, const WeakPtr<GestureRecognizer>& recognizer);
+  bool Existed(const RefPtr<GestureRecognizer> &recognizer);
+  const std::list<WeakPtr<GestureRecognizer>> &
+  GetMembersByRecognizer(const RefPtr<GestureRecognizer> &recognizer);
+  bool CheckNeedBlocked(const RefPtr<GestureRecognizer> &recognizer);
+  void AcceptGesture(const RefPtr<GestureRecognizer> &recognizer);
+  void UnBlockGesture(std::list<WeakPtr<GestureRecognizer>> &members);
+  void HandleParallelDisposal(const RefPtr<GestureRecognizer> &recognizer,
+                              GestureDisposal disposal);
+  void HandleAcceptDisposal(const RefPtr<GestureRecognizer> &recognizer);
+  void HandlePendingDisposal(const RefPtr<GestureRecognizer> &recognizer);
+  void HandleRejectDisposal(const RefPtr<GestureRecognizer> &recognizer);
+  void RemoveAndUnBlockGesture(bool isPrevPending,
+                               const WeakPtr<GestureRecognizer> &recognizer);
 
-    size_t touchId_ = 0;
+  size_t touchId_ = 0;
 
-    std::list<WeakPtr<GestureRecognizer>> highRecognizers_;
-    std::list<WeakPtr<GestureRecognizer>> lowRecognizers_;
-    std::list<WeakPtr<GestureRecognizer>> parallelRecognizers_;
+  std::list<WeakPtr<GestureRecognizer>> highRecognizers_;
+  std::list<WeakPtr<GestureRecognizer>> lowRecognizers_;
+  std::list<WeakPtr<GestureRecognizer>> parallelRecognizers_;
 
-    std::function<bool(size_t)> queryStateFunc_;
+  std::function<bool(size_t)> queryStateFunc_;
 };
 
 class GestureReferee : public virtual AceType {
-    DECLARE_ACE_TYPE(GestureReferee, AceType);
+  DECLARE_ACE_TYPE(GestureReferee, AceType);
 
 public:
-    GestureReferee() = default;
-    ~GestureReferee() override = default;
+  GestureReferee() = default;
+  ~GestureReferee() override = default;
 
-    // Each gesture recognizer should add itself to the gesture scope at the beginning of the gesture sequence
-    // (touch down event) for gesture adjudicating.
-    void AddGestureRecognizer(size_t touchId, const RefPtr<GestureRecognizer>& recognizer);
+  // Each gesture recognizer should add itself to the gesture scope at the
+  // beginning of the gesture sequence (touch down event) for gesture
+  // adjudicating.
+  void AddGestureRecognizer(size_t touchId,
+                            const RefPtr<GestureRecognizer> &recognizer);
 
-    // In multi finger recognizers, touch up one finger does not result to the whole gesture failed. Recognizer should
-    // remove the recognizer out of the referee.
-    void DelGestureRecognizer(size_t touchId, const RefPtr<GestureRecognizer>& recognizer);
+  // In multi finger recognizers, touch up one finger does not result to the
+  // whole gesture failed. Recognizer should remove the recognizer out of the
+  // referee.
+  void DelGestureRecognizer(size_t touchId,
+                            const RefPtr<GestureRecognizer> &recognizer);
 
-    // Try to clean gesture scope when receive cancel event.
-    void CleanGestureScope(size_t touchId);
+  // Try to clean gesture scope when receive cancel event.
+  void CleanGestureScope(size_t touchId);
 
-    // Called by the gesture recognizer when the gesture recognizer has completed the recognition of the gesture (accept
-    // or reject)
-    void Adjudicate(size_t touchId, const RefPtr<GestureRecognizer>& recognizer, GestureDisposal disposal);
+  // Called by the gesture recognizer when the gesture recognizer has completed
+  // the recognition of the gesture (accept or reject)
+  void Adjudicate(size_t touchId, const RefPtr<GestureRecognizer> &recognizer,
+                  GestureDisposal disposal);
 
-    void SetQueryStateFunc(std::function<bool(size_t)>&& queryStateFunc)
-    {
-        queryStateFunc_ = queryStateFunc;
-    }
+  void SetQueryStateFunc(std::function<bool(size_t)> &&queryStateFunc) {
+    queryStateFunc_ = queryStateFunc;
+  }
 
-    const std::unordered_map<size_t, GestureScope>& GetGestureScope() const
-    {
-        return gestureScopes_;
-    }
+  const std::unordered_map<size_t, GestureScope> &GetGestureScope() const {
+    return gestureScopes_;
+  }
 
 private:
-    // Stores gesture recognizer collection according to Id.
-    std::unordered_map<size_t, GestureScope> gestureScopes_;
+  // Stores gesture recognizer collection according to Id.
+  std::unordered_map<size_t, GestureScope> gestureScopes_;
 
-    std::function<bool(size_t)> queryStateFunc_;
+  std::function<bool(size_t)> queryStateFunc_;
 };
 
 } // namespace OHOS::Ace

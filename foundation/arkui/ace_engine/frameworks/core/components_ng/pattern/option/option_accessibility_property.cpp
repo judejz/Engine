@@ -18,12 +18,11 @@
 #include "core/components_ng/pattern/option/option_pattern.h"
 
 namespace OHOS::Ace::NG {
-std::string OptionAccessibilityProperty::GetText() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, "");
-    auto optionPattern = frameNode->GetPattern<OptionPattern>();
-    CHECK_NULL_RETURN(optionPattern, "");
-    return optionPattern->GetText();
+std::string OptionAccessibilityProperty::GetText() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, "");
+  auto optionPattern = frameNode->GetPattern<OptionPattern>();
+  CHECK_NULL_RETURN(optionPattern, "");
+  return optionPattern->GetText();
 }
 } // namespace OHOS::Ace::NG

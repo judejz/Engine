@@ -23,43 +23,32 @@ namespace OHOS {
 namespace Rosen {
 class WebGLSampler final : public NExporter, public WebGLObject {
 public:
-    inline static const std::string className = "WebGLSampler";
-    inline static const int objectType = WEBGL_OBJECT_SAMPLE;
+  inline static const std::string className = "WebGLSampler";
+  inline static const int objectType = WEBGL_OBJECT_SAMPLE;
 
-    bool Export(napi_env env, napi_value exports) override;
-    std::string GetClassName() override;
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static NVal CreateObjectInstance(napi_env env, WebGLSampler **instance)
-    {
-        return WebGLObject::CreateObjectInstance<WebGLSampler>(env, instance);
-    }
+  bool Export(napi_env env, napi_value exports) override;
+  std::string GetClassName() override;
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static NVal CreateObjectInstance(napi_env env, WebGLSampler **instance) {
+    return WebGLObject::CreateObjectInstance<WebGLSampler>(env, instance);
+  }
 
-    void SetSampler(GLuint sampler)
-    {
-        samplerId_ = sampler;
-    }
+  void SetSampler(GLuint sampler) { samplerId_ = sampler; }
 
-    GLuint GetSampler() const
-    {
-        return samplerId_;
-    }
+  GLuint GetSampler() const { return samplerId_; }
 
-    explicit WebGLSampler() : samplerId_(0) {};
-    WebGLSampler(napi_env env, napi_value exports) : NExporter(env, exports), samplerId_(0) {};
-    ~WebGLSampler() {};
+  explicit WebGLSampler() : samplerId_(0){};
+  WebGLSampler(napi_env env, napi_value exports)
+      : NExporter(env, exports), samplerId_(0){};
+  ~WebGLSampler(){};
 
-    void SetSampleUnit(GLuint unit)
-    {
-        unit_ = unit;
-    }
+  void SetSampleUnit(GLuint unit) { unit_ = unit; }
 
-    GLuint GetSampleUnit() const
-    {
-        return unit_;
-    }
+  GLuint GetSampleUnit() const { return unit_; }
+
 private:
-    GLuint unit_ {};
-    GLuint samplerId_ {};
+  GLuint unit_{};
+  GLuint samplerId_{};
 };
 } // namespace Rosen
 } // namespace OHOS

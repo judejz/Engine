@@ -27,18 +27,20 @@ namespace OHOS {
 namespace Rosen {
 class HpsBlurFilter {
 public:
-    ~HpsBlurFilter() = default;
-    bool ApplyHpsBlur(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-        const Drawing::HpsBlurParameter& param, float alpha) const;
-    const static HpsBlurFilter& GetHpsBlurFilter()
-    {
-        static HpsBlurFilter filter;
-        return filter;
-    }
+  ~HpsBlurFilter() = default;
+  bool ApplyHpsBlur(Drawing::Canvas &canvas,
+                    const std::shared_ptr<Drawing::Image> &image,
+                    const Drawing::HpsBlurParameter &param, float alpha) const;
+  const static HpsBlurFilter &GetHpsBlurFilter() {
+    static HpsBlurFilter filter;
+    return filter;
+  }
 
 private:
-    HpsBlurFilter() = default;
-    static Drawing::Matrix GetShaderTransform(const Drawing::Rect& blurRect, float scaleW = 1.0f, float scaleH = 1.0f);
+  HpsBlurFilter() = default;
+  static Drawing::Matrix GetShaderTransform(const Drawing::Rect &blurRect,
+                                            float scaleW = 1.0f,
+                                            float scaleH = 1.0f);
 };
 } // namespace Rosen
 } // namespace OHOS

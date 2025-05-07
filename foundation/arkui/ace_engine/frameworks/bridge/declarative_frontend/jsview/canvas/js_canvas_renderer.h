@@ -33,205 +33,184 @@ namespace OHOS::Ace::Framework {
 
 class JSCanvasRenderer : public Referenced {
 public:
-    JSCanvasRenderer();
-    ~JSCanvasRenderer() override;
+  JSCanvasRenderer();
+  ~JSCanvasRenderer() override;
 
-    enum class FunctionCode {
-        FILL_RECT = 0,
-        STROKE_RECT,
-        CLEAR_RECT,
-        FILL_TEXT,
-        STROKE_TEXT,
-        FILL_STYLE_SETTER,
-        STROKE_STYLE_SETTER,
-    };
+  enum class FunctionCode {
+    FILL_RECT = 0,
+    STROKE_RECT,
+    CLEAR_RECT,
+    FILL_TEXT,
+    STROKE_TEXT,
+    FILL_STYLE_SETTER,
+    STROKE_STYLE_SETTER,
+  };
 
-    static RefPtr<CanvasPath2D> JsMakePath2D(const JSCallbackInfo& info);
-    void SetAntiAlias();
-    void SetDensity();
+  static RefPtr<CanvasPath2D> JsMakePath2D(const JSCallbackInfo &info);
+  void SetAntiAlias();
+  void SetDensity();
 
-    void ParseImageData(const JSCallbackInfo& info, ImageData& imageData);
-    void JsCloseImageBitmap(const std::string& src);
+  void ParseImageData(const JSCallbackInfo &info, ImageData &imageData);
+  void JsCloseImageBitmap(const std::string &src);
 
-    void JsFillRect(const JSCallbackInfo& info);
-    void JsStrokeRect(const JSCallbackInfo& info);
-    void JsClearRect(const JSCallbackInfo& info);
-    void JsFillText(const JSCallbackInfo& info);
-    void JsStrokeText(const JSCallbackInfo& info);
-    void JsMeasureText(const JSCallbackInfo& info);
-    void JsMoveTo(const JSCallbackInfo& info);
-    void JsLineTo(const JSCallbackInfo& info);
-    void JsBezierCurveTo(const JSCallbackInfo& info);
-    void JsQuadraticCurveTo(const JSCallbackInfo& info);
-    void JsArcTo(const JSCallbackInfo& info);
-    void JsArc(const JSCallbackInfo& info);
-    void JsEllipse(const JSCallbackInfo& info);
-    void JsFill(const JSCallbackInfo& info);
-    void JsStroke(const JSCallbackInfo& info);
-    void JsClip(const JSCallbackInfo& info);
-    void JsRect(const JSCallbackInfo& info);
-    void JsBeginPath(const JSCallbackInfo& info);
-    void JsClosePath(const JSCallbackInfo& info);
-    void JsRestore(const JSCallbackInfo& info);
-    void JsSave(const JSCallbackInfo& info);
-    void JsRotate(const JSCallbackInfo& info);
-    void JsScale(const JSCallbackInfo& info);
-    void JsGetTransform(const JSCallbackInfo& info);
-    void JsSetTransform(const JSCallbackInfo& info);
-    void JsResetTransform(const JSCallbackInfo& info);
-    void JsTransform(const JSCallbackInfo& info);
-    void JsTranslate(const JSCallbackInfo& info);
-    void JsSetLineDash(const JSCallbackInfo& info);
-    void JsGetLineDash(const JSCallbackInfo& info);
-    void JsToDataUrl(const JSCallbackInfo& info);
-    void JsCreateLinearGradient(const JSCallbackInfo& info);
-    void JsCreateRadialGradient(const JSCallbackInfo& info);
-    void JsCreateConicGradient(const JSCallbackInfo& info);
-    void JsSaveLayer(const JSCallbackInfo& info);
-    void JsRestoreLayer(const JSCallbackInfo& info);
-    void JsSetFont(const JSCallbackInfo& info);
-    void JsSetFillStyle(const JSCallbackInfo& info);
-    void JsSetStrokeStyle(const JSCallbackInfo& info);
-    void JsSetLineCap(const JSCallbackInfo& info);
-    void JsSetLineJoin(const JSCallbackInfo& info);
-    void JsSetMiterLimit(const JSCallbackInfo& info);
-    void JsSetLineWidth(const JSCallbackInfo& info);
-    void JsSetGlobalAlpha(const JSCallbackInfo& info);
-    void JsSetGlobalCompositeOperation(const JSCallbackInfo& info);
-    void JsSetLineDashOffset(const JSCallbackInfo& info);
-    void JsSetShadowBlur(const JSCallbackInfo& info);
-    void JsSetShadowColor(const JSCallbackInfo& info);
-    void JsSetShadowOffsetX(const JSCallbackInfo& info);
-    void JsSetShadowOffsetY(const JSCallbackInfo& info);
-    void JsSetImageSmoothingEnabled(const JSCallbackInfo& info);
-    void JsDrawImage(const JSCallbackInfo& info);
-    void JsCreatePattern(const JSCallbackInfo& info);
-    void JsCreateImageData(const JSCallbackInfo& info);
-    void JsPutImageData(const JSCallbackInfo& info);
-    void JsGetImageData(const JSCallbackInfo& info);
-    void JsGetJsonData(const JSCallbackInfo& info);
-    void JsSetTextAlign(const JSCallbackInfo& info);
-    void JsSetTextBaseline(const JSCallbackInfo& info);
-    void JsSetImageSmoothingQuality(const JSCallbackInfo& info);
-    void JsGetPixelMap(const JSCallbackInfo& info);
-    void JsSetPixelMap(const JSCallbackInfo& info);
-    void JsDrawBitmapMesh(const JSCallbackInfo& info);
-    void JsSetFilter(const JSCallbackInfo& info);
-    void JsSetDirection(const JSCallbackInfo& info);
-    void JsReset(const JSCallbackInfo& info);
+  void JsFillRect(const JSCallbackInfo &info);
+  void JsStrokeRect(const JSCallbackInfo &info);
+  void JsClearRect(const JSCallbackInfo &info);
+  void JsFillText(const JSCallbackInfo &info);
+  void JsStrokeText(const JSCallbackInfo &info);
+  void JsMeasureText(const JSCallbackInfo &info);
+  void JsMoveTo(const JSCallbackInfo &info);
+  void JsLineTo(const JSCallbackInfo &info);
+  void JsBezierCurveTo(const JSCallbackInfo &info);
+  void JsQuadraticCurveTo(const JSCallbackInfo &info);
+  void JsArcTo(const JSCallbackInfo &info);
+  void JsArc(const JSCallbackInfo &info);
+  void JsEllipse(const JSCallbackInfo &info);
+  void JsFill(const JSCallbackInfo &info);
+  void JsStroke(const JSCallbackInfo &info);
+  void JsClip(const JSCallbackInfo &info);
+  void JsRect(const JSCallbackInfo &info);
+  void JsBeginPath(const JSCallbackInfo &info);
+  void JsClosePath(const JSCallbackInfo &info);
+  void JsRestore(const JSCallbackInfo &info);
+  void JsSave(const JSCallbackInfo &info);
+  void JsRotate(const JSCallbackInfo &info);
+  void JsScale(const JSCallbackInfo &info);
+  void JsGetTransform(const JSCallbackInfo &info);
+  void JsSetTransform(const JSCallbackInfo &info);
+  void JsResetTransform(const JSCallbackInfo &info);
+  void JsTransform(const JSCallbackInfo &info);
+  void JsTranslate(const JSCallbackInfo &info);
+  void JsSetLineDash(const JSCallbackInfo &info);
+  void JsGetLineDash(const JSCallbackInfo &info);
+  void JsToDataUrl(const JSCallbackInfo &info);
+  void JsCreateLinearGradient(const JSCallbackInfo &info);
+  void JsCreateRadialGradient(const JSCallbackInfo &info);
+  void JsCreateConicGradient(const JSCallbackInfo &info);
+  void JsSaveLayer(const JSCallbackInfo &info);
+  void JsRestoreLayer(const JSCallbackInfo &info);
+  void JsSetFont(const JSCallbackInfo &info);
+  void JsSetFillStyle(const JSCallbackInfo &info);
+  void JsSetStrokeStyle(const JSCallbackInfo &info);
+  void JsSetLineCap(const JSCallbackInfo &info);
+  void JsSetLineJoin(const JSCallbackInfo &info);
+  void JsSetMiterLimit(const JSCallbackInfo &info);
+  void JsSetLineWidth(const JSCallbackInfo &info);
+  void JsSetGlobalAlpha(const JSCallbackInfo &info);
+  void JsSetGlobalCompositeOperation(const JSCallbackInfo &info);
+  void JsSetLineDashOffset(const JSCallbackInfo &info);
+  void JsSetShadowBlur(const JSCallbackInfo &info);
+  void JsSetShadowColor(const JSCallbackInfo &info);
+  void JsSetShadowOffsetX(const JSCallbackInfo &info);
+  void JsSetShadowOffsetY(const JSCallbackInfo &info);
+  void JsSetImageSmoothingEnabled(const JSCallbackInfo &info);
+  void JsDrawImage(const JSCallbackInfo &info);
+  void JsCreatePattern(const JSCallbackInfo &info);
+  void JsCreateImageData(const JSCallbackInfo &info);
+  void JsPutImageData(const JSCallbackInfo &info);
+  void JsGetImageData(const JSCallbackInfo &info);
+  void JsGetJsonData(const JSCallbackInfo &info);
+  void JsSetTextAlign(const JSCallbackInfo &info);
+  void JsSetTextBaseline(const JSCallbackInfo &info);
+  void JsSetImageSmoothingQuality(const JSCallbackInfo &info);
+  void JsGetPixelMap(const JSCallbackInfo &info);
+  void JsSetPixelMap(const JSCallbackInfo &info);
+  void JsDrawBitmapMesh(const JSCallbackInfo &info);
+  void JsSetFilter(const JSCallbackInfo &info);
+  void JsSetDirection(const JSCallbackInfo &info);
+  void JsReset(const JSCallbackInfo &info);
 
-    void JSGetEmpty(const JSCallbackInfo& info)
-    {
-        return;
+  void JSGetEmpty(const JSCallbackInfo &info) { return; }
+
+  void SetCanvasPattern(const RefPtr<AceType> &canvas) {
+    canvasPattern_ = canvas;
+    renderingContext2DModel_->SetPattern(canvas);
+    if (isInitializeShadow_) {
+      return;
     }
+    isInitializeShadow_ = true;
+    renderingContext2DModel_->SetShadowColor(Color::TRANSPARENT);
+  }
 
-    void SetCanvasPattern(const RefPtr<AceType>& canvas)
-    {
-        canvasPattern_ = canvas;
-        renderingContext2DModel_->SetPattern(canvas);
-        if (isInitializeShadow_) {
-            return;
-        }
-        isInitializeShadow_ = true;
-        renderingContext2DModel_->SetShadowColor(Color::TRANSPARENT);
+  void SetOffscreenPattern(const RefPtr<AceType> &offscreenCanvas) {
+    offscreenPattern_ = offscreenCanvas;
+    renderingContext2DModel_->SetPattern(offscreenCanvas);
+    if (isOffscreenInitializeShadow_) {
+      return;
     }
+    isOffscreenInitializeShadow_ = true;
+    renderingContext2DModel_->SetShadowColor(Color::TRANSPARENT);
+  }
 
-    void SetOffscreenPattern(const RefPtr<AceType>& offscreenCanvas)
-    {
-        offscreenPattern_ = offscreenCanvas;
-        renderingContext2DModel_->SetPattern(offscreenCanvas);
-        if (isOffscreenInitializeShadow_) {
-            return;
-        }
-        isOffscreenInitializeShadow_ = true;
-        renderingContext2DModel_->SetShadowColor(Color::TRANSPARENT);
+  std::vector<uint32_t> GetLineDash() const { return lineDash_; }
+
+  void SetLineDash(const std::vector<uint32_t> lineDash) {
+    lineDash_ = lineDash;
+  }
+
+  void SetAnti(bool anti) { anti_ = anti; }
+
+  bool GetAnti() { return anti_; }
+
+  void SetUnit(CanvasUnit unit) { unit_ = unit; }
+
+  CanvasUnit GetUnit() { return unit_; }
+
+  inline double GetDensity(bool useSystemDensity = false) {
+    if (useSystemDensity) {
+      return !NearZero(density_) ? density_ : 1.0;
+    } else {
+      return ((GetUnit() == CanvasUnit::DEFAULT) && !NearZero(density_))
+                 ? density_
+                 : 1.0;
     }
+  }
 
-    std::vector<uint32_t> GetLineDash() const
-    {
-        return lineDash_;
-    }
+  void SetInstanceId(int32_t id) { instanceId_ = id; }
 
-    void SetLineDash(const std::vector<uint32_t> lineDash)
-    {
-        lineDash_ = lineDash;
-    }
+  void SetTransform(unsigned int id, const TransformParam &);
 
-    void SetAnti(bool anti)
-    {
-        anti_ = anti;
-    }
-
-    bool GetAnti()
-    {
-        return anti_;
-    }
-
-    void SetUnit(CanvasUnit unit)
-    {
-        unit_ = unit;
-    }
-
-    CanvasUnit GetUnit()
-    {
-        return unit_;
-    }
-
-    inline double GetDensity(bool useSystemDensity = false)
-    {
-        if (useSystemDensity) {
-            return !NearZero(density_) ? density_ : 1.0;
-        } else {
-            return ((GetUnit() == CanvasUnit::DEFAULT) && !NearZero(density_)) ? density_ : 1.0;
-        }
-    }
-
-    void SetInstanceId(int32_t id)
-    {
-        instanceId_ = id;
-    }
-
-    void SetTransform(unsigned int id, const TransformParam&);
-
-    ACE_DISALLOW_COPY_AND_MOVE(JSCanvasRenderer);
+  ACE_DISALLOW_COPY_AND_MOVE(JSCanvasRenderer);
 
 protected:
-    void ParseFillGradient(const JSCallbackInfo& info);
-    void ParseFillPattern(const JSCallbackInfo& info);
-    void ParseStorkeGradient(const JSCallbackInfo& info);
-    void ParseStrokePattern(const JSCallbackInfo& info);
-    JSRenderImage* UnwrapNapiImage(const EcmaVM* vm, const JSRef<JSObject> jsObject);
+  void ParseFillGradient(const JSCallbackInfo &info);
+  void ParseFillPattern(const JSCallbackInfo &info);
+  void ParseStorkeGradient(const JSCallbackInfo &info);
+  void ParseStrokePattern(const JSCallbackInfo &info);
+  JSRenderImage *UnwrapNapiImage(const EcmaVM *vm,
+                                 const JSRef<JSObject> jsObject);
 
 protected:
-    RefPtr<RenderingContext2DModel> renderingContext2DModel_;
-    bool anti_ = false;
+  RefPtr<RenderingContext2DModel> renderingContext2DModel_;
+  bool anti_ = false;
 
-    RefPtr<AceType> canvasPattern_;
-    RefPtr<AceType> offscreenPattern_;
+  RefPtr<AceType> canvasPattern_;
+  RefPtr<AceType> offscreenPattern_;
 
-    int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
+  int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
 
 private:
-    void ExtractInfoToImage(CanvasImage& image, const JSCallbackInfo& info, bool isImage);
-    JSRef<JSObject> createGradientObj(const std::shared_ptr<Gradient>& gradient);
-    void DrawSvgImage(const JSCallbackInfo& info, JSRenderImage* jsImage);
-    void DrawImage(const JSCallbackInfo& info, JSRenderImage* jsImage);
-    void DrawPixelMap(const JSCallbackInfo& info);
+  void ExtractInfoToImage(CanvasImage &image, const JSCallbackInfo &info,
+                          bool isImage);
+  JSRef<JSObject> createGradientObj(const std::shared_ptr<Gradient> &gradient);
+  void DrawSvgImage(const JSCallbackInfo &info, JSRenderImage *jsImage);
+  void DrawImage(const JSCallbackInfo &info, JSRenderImage *jsImage);
+  void DrawPixelMap(const JSCallbackInfo &info);
 
-    PaintState paintState_;
-    std::vector<PaintState> savePaintState_;
-    static std::unordered_map<int32_t, std::shared_ptr<Pattern>> pattern_;
-    static unsigned int patternCount_;
-    std::weak_ptr<Ace::Pattern> GetPatternNG(int32_t id);
-    Pattern GetPattern(unsigned int id);
-    std::vector<uint32_t> lineDash_;
-    std::shared_ptr<Pattern> GetPatternPtr(int32_t id);
-    bool isInitializeShadow_ = false;
-    bool isOffscreenInitializeShadow_ = false;
-    Dimension GetDimensionValue(const std::string& str);
-    CanvasUnit unit_ = CanvasUnit::DEFAULT;
-    double density_ = 1.0;
-    int32_t densityCallbackId_ = 0;
+  PaintState paintState_;
+  std::vector<PaintState> savePaintState_;
+  static std::unordered_map<int32_t, std::shared_ptr<Pattern>> pattern_;
+  static unsigned int patternCount_;
+  std::weak_ptr<Ace::Pattern> GetPatternNG(int32_t id);
+  Pattern GetPattern(unsigned int id);
+  std::vector<uint32_t> lineDash_;
+  std::shared_ptr<Pattern> GetPatternPtr(int32_t id);
+  bool isInitializeShadow_ = false;
+  bool isOffscreenInitializeShadow_ = false;
+  Dimension GetDimensionValue(const std::string &str);
+  CanvasUnit unit_ = CanvasUnit::DEFAULT;
+  double density_ = 1.0;
+  int32_t densityCallbackId_ = 0;
 };
 
 } // namespace OHOS::Ace::Framework

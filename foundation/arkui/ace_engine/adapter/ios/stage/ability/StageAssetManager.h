@@ -36,7 +36,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (NSString *_Nullable)getAbilityStageABCWithModuleName:(NSString *)moduleName
                                              modulePath:(NSString **)modulePath
-                                             esmodule:(BOOL)esmodule;
+                                               esmodule:(BOOL)esmodule;
 
 - (void)getModuleResourcesWithModuleName:(NSString *)moduleName
                          appResIndexPath:(NSString **)appResIndexPath
@@ -45,7 +45,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (NSString *_Nullable)getModuleAbilityABCWithModuleName:(NSString *)moduleName
                                              abilityName:(NSString *)abilityName
                                               modulePath:(NSString **)modulePath
-                                              esmodule:(BOOL)esmodule;
+                                                esmodule:(BOOL)esmodule;
 
 @end
 

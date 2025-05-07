@@ -26,77 +26,56 @@
 namespace OHOS::Ace {
 
 struct DrawOffset {
-    Offset svg;
-    Offset current;
-    bool isTspan = false;
+  Offset svg;
+  Offset current;
+  bool isTspan = false;
 };
 
 struct PathOffset {
-    Offset svg;
-    double start = 0.0;
-    double current = 0.0;
-    std::string path;
+  Offset svg;
+  double start = 0.0;
+  double current = 0.0;
+  std::string path;
 };
 
 class RenderSvgText : public RenderSvgBase {
-    DECLARE_ACE_TYPE(RenderSvgText, RenderSvgBase)
+  DECLARE_ACE_TYPE(RenderSvgText, RenderSvgBase)
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    bool PrepareSelfAnimation(const RefPtr<SvgAnimate>& svgAnimate) override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  bool PrepareSelfAnimation(const RefPtr<SvgAnimate> &svgAnimate) override;
 
-    const std::string& GetTextData() const
-    {
-        return textData_;
-    }
+  const std::string &GetTextData() const { return textData_; }
 
-    void SetTextData(const std::string& textData)
-    {
-        textData_ = textData;
-    }
+  void SetTextData(const std::string &textData) { textData_ = textData; }
 
-    const Dimension& GetX() const
-    {
-        return x_;
-    }
+  const Dimension &GetX() const { return x_; }
 
-    const Dimension& GetY() const
-    {
-        return y_;
-    }
+  const Dimension &GetY() const { return y_; }
 
-    const Dimension& GetDx() const
-    {
-        return dx_;
-    }
+  const Dimension &GetDx() const { return dx_; }
 
-    const Dimension& GetDy() const
-    {
-        return dy_;
-    }
+  const Dimension &GetDy() const { return dy_; }
 
-    double GetRotate() const
-    {
-        return rotate_;
-    }
+  double GetRotate() const { return rotate_; }
 
 protected:
-    Dimension x_ = Dimension(0.0);
-    Dimension y_ = Dimension(0.0);
-    Dimension dx_ = Dimension(0.0);
-    Dimension dy_ = Dimension(0.0);
-    std::string textData_;
-    double rotate_ = 0.0;
-    bool hasX_ = false;
-    bool hasY_ = false;
+  Dimension x_ = Dimension(0.0);
+  Dimension y_ = Dimension(0.0);
+  Dimension dx_ = Dimension(0.0);
+  Dimension dy_ = Dimension(0.0);
+  std::string textData_;
+  double rotate_ = 0.0;
+  bool hasX_ = false;
+  bool hasY_ = false;
 
 private:
-    void PrepareAnimations(const RefPtr<Component>& component);
-    bool SetProperty(const std::string& attributeName, const Dimension& value);
-    bool GetProperty(const std::string& attrName, Dimension& dimension) const;
+  void PrepareAnimations(const RefPtr<Component> &component);
+  bool SetProperty(const std::string &attributeName, const Dimension &value);
+  bool GetProperty(const std::string &attrName, Dimension &dimension) const;
 };
 
 } // namespace OHOS::Ace

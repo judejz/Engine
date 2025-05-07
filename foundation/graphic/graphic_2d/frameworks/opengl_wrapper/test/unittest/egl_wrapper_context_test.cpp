@@ -25,10 +25,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class EglWrapperContextTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
-    void SetUp() {}
-    void TearDown() {}
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
+  void SetUp() {}
+  void TearDown() {}
 };
 
 /**
@@ -36,22 +36,21 @@ public:
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperContextTest, GetCurrentSurface001, Level1)
-{
-    EGLDisplay display = nullptr;
-    EglWrapperDisplay *disp = EglWrapperDisplay::GetWrapperDisplay(display);
-    EGLContext context = nullptr;
-    EglWrapperContext ctx(disp, context);
+HWTEST_F(EglWrapperContextTest, GetCurrentSurface001, Level1) {
+  EGLDisplay display = nullptr;
+  EglWrapperDisplay *disp = EglWrapperDisplay::GetWrapperDisplay(display);
+  EGLContext context = nullptr;
+  EglWrapperContext ctx(disp, context);
 
-    EGLSurface draw = nullptr;
-    EGLSurface read = nullptr;
-    ctx.SetCurrentSurface(draw, read);
+  EGLSurface draw = nullptr;
+  EGLSurface read = nullptr;
+  ctx.SetCurrentSurface(draw, read);
 
-    auto result = ctx.GetCurrentSurface(EGL_READ);
-    ASSERT_EQ(read, result);
-    result = ctx.GetCurrentSurface(EGL_DRAW);
-    ASSERT_EQ(draw, result);
-    result = ctx.GetCurrentSurface(0);
-    ASSERT_EQ(EGL_NO_SURFACE, result);
+  auto result = ctx.GetCurrentSurface(EGL_READ);
+  ASSERT_EQ(read, result);
+  result = ctx.GetCurrentSurface(EGL_DRAW);
+  ASSERT_EQ(draw, result);
+  result = ctx.GetCurrentSurface(0);
+  ASSERT_EQ(EGL_NO_SURFACE, result);
 }
-} // OHOS::Rosen
+} // namespace OHOS::Rosen

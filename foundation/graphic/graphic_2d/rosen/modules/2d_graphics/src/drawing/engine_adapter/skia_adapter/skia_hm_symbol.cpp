@@ -23,44 +23,44 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-void SkiaHMSymbol::PathOutlineDecompose(const Path& path, std::vector<Path>& paths)
-{
-    // paths only call push_back, Improve performance!
-    auto skiaPath = path.GetImpl<SkiaPath>();
-    if (!skiaPath) {
-        LOGD("SkiaHMSymbol::PathOutlineDecompose, skiaPath nullptr");
-        return;
-    }
-    const SkPath& skPath = skiaPath->GetPath();
-    std::vector<SkPath> skPaths;
-    HMSymbol::PathOutlineDecompose(skPath, skPaths);
-    for (const SkPath& skPathTmp : skPaths) {
-        Path pathTmp;
-        pathTmp.GetImpl<SkiaPath>()->SetPath(skPathTmp);
-        paths.push_back(pathTmp);
-    }
+void SkiaHMSymbol::PathOutlineDecompose(const Path &path,
+                                        std::vector<Path> &paths) {
+  // paths only call push_back, Improve performance!
+  auto skiaPath = path.GetImpl<SkiaPath>();
+  if (!skiaPath) {
+    LOGD("SkiaHMSymbol::PathOutlineDecompose, skiaPath nullptr");
+    return;
+  }
+  const SkPath &skPath = skiaPath->GetPath();
+  std::vector<SkPath> skPaths;
+  HMSymbol::PathOutlineDecompose(skPath, skPaths);
+  for (const SkPath &skPathTmp : skPaths) {
+    Path pathTmp;
+    pathTmp.GetImpl<SkiaPath>()->SetPath(skPathTmp);
+    paths.push_back(pathTmp);
+  }
 }
 
-void SkiaHMSymbol::MultilayerPath(const std::vector<std::vector<size_t>>& multMap,
-    const std::vector<Path>& paths, std::vector<Path>& multPaths)
-{
-    // multPaths only call push_back, Improve performance!
-    std::vector<SkPath> skMultPaths;
-    std::vector<SkPath> skPaths;
-    for (const Path& pathTmp : paths) {
-        auto skiaPath = pathTmp.GetImpl<SkiaPath>();
-        if (!skiaPath) {
-            LOGD("SkiaHMSymbol::MultilayerPath, skiaPath nullptr");
-            return;
-        }
-        skPaths.push_back(skiaPath->GetPath());
+void SkiaHMSymbol::MultilayerPath(
+    const std::vector<std::vector<size_t>> &multMap,
+    const std::vector<Path> &paths, std::vector<Path> &multPaths) {
+  // multPaths only call push_back, Improve performance!
+  std::vector<SkPath> skMultPaths;
+  std::vector<SkPath> skPaths;
+  for (const Path &pathTmp : paths) {
+    auto skiaPath = pathTmp.GetImpl<SkiaPath>();
+    if (!skiaPath) {
+      LOGD("SkiaHMSymbol::MultilayerPath, skiaPath nullptr");
+      return;
     }
-    HMSymbol::MultilayerPath(multMap, skPaths, skMultPaths);
-    for (const SkPath& skPathTmp : skMultPaths) {
-        Path pathTmp;
-        pathTmp.GetImpl<SkiaPath>()->SetPath(skPathTmp);
-        multPaths.push_back(pathTmp);
-    }
+    skPaths.push_back(skiaPath->GetPath());
+  }
+  HMSymbol::MultilayerPath(multMap, skPaths, skMultPaths);
+  for (const SkPath &skPathTmp : skMultPaths) {
+    Path pathTmp;
+    pathTmp.GetImpl<SkiaPath>()->SetPath(skPathTmp);
+    multPaths.push_back(pathTmp);
+  }
 }
 } // namespace Drawing
 } // namespace Rosen

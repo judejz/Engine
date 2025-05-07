@@ -19,14 +19,11 @@
 
 class BrushReset : public TestBase {
 public:
-    explicit BrushReset(int type) : TestBase(type)
-    {
-        fileName_ = "BrushReset";
-    };
-    ~BrushReset() override {};
+  explicit BrushReset(int type) : TestBase(type) { fileName_ = "BrushReset"; };
+  ~BrushReset() override{};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 
 #endif // INTERFACE_BRUSH_TEST_H

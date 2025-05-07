@@ -18,39 +18,41 @@
 #include "core/components_ng/pattern/scroll/inner/scroll_bar_overlay_modifier.h"
 
 namespace OHOS::Ace::NG {
-void GridPaintMethod::PaintEdgeEffect(PaintWrapper* paintWrapper, RSCanvas& canvas)
-{
-    auto edgeEffect = edgeEffect_.Upgrade();
-    CHECK_NULL_VOID(edgeEffect);
-    CHECK_NULL_VOID(paintWrapper);
-    auto frameSize = paintWrapper->GetGeometryNode()->GetFrameSize();
-    edgeEffect->Paint(canvas, frameSize, { 0.0f, 0.0f });
+void GridPaintMethod::PaintEdgeEffect(PaintWrapper *paintWrapper,
+                                      RSCanvas &canvas) {
+  auto edgeEffect = edgeEffect_.Upgrade();
+  CHECK_NULL_VOID(edgeEffect);
+  CHECK_NULL_VOID(paintWrapper);
+  auto frameSize = paintWrapper->GetGeometryNode()->GetFrameSize();
+  edgeEffect->Paint(canvas, frameSize, {0.0f, 0.0f});
 }
 
-CanvasDrawFunction GridPaintMethod::GetForegroundDrawFunction(PaintWrapper* paintWrapper)
-{
-    return [weak = WeakClaim(this), paintWrapper, weakScrollBar = scrollBar_](RSCanvas& canvas) {
-        auto painter = weak.Upgrade();
-        CHECK_NULL_VOID(painter);
-        painter->PaintEdgeEffect(paintWrapper, canvas);
-    };
+CanvasDrawFunction
+GridPaintMethod::GetForegroundDrawFunction(PaintWrapper *paintWrapper) {
+  return [weak = WeakClaim(this), paintWrapper,
+          weakScrollBar = scrollBar_](RSCanvas &canvas) {
+    auto painter = weak.Upgrade();
+    CHECK_NULL_VOID(painter);
+    painter->PaintEdgeEffect(paintWrapper, canvas);
+  };
 }
 
-void GridPaintMethod::UpdateOverlayModifier(PaintWrapper* paintWrapper)
-{
-    CHECK_NULL_VOID(paintWrapper);
-    auto scrollBarOverlayModifier = scrollBarOverlayModifier_.Upgrade();
-    CHECK_NULL_VOID(scrollBarOverlayModifier);
-    auto scrollBar = scrollBar_.Upgrade();
-    CHECK_NULL_VOID(scrollBar);
-    if (scrollBar->GetPositionModeUpdate()) {
-        scrollBarOverlayModifier->SetPositionMode(scrollBar->GetPositionMode());
-    }
-    OffsetF fgOffset(scrollBar->GetActiveRect().Left(), scrollBar->GetActiveRect().Top());
-    scrollBarOverlayModifier->StartBarAnimation(scrollBar->GetHoverAnimationType(),
-        scrollBar->GetOpacityAnimationType(), scrollBar->GetNeedAdaptAnimation(), scrollBar->GetActiveRect());
-    scrollBar->SetHoverAnimationType(HoverAnimationType::NONE);
-    scrollBarOverlayModifier->SetBarColor(scrollBar->GetForegroundColor());
-    scrollBar->SetOpacityAnimationType(OpacityAnimationType::NONE);
+void GridPaintMethod::UpdateOverlayModifier(PaintWrapper *paintWrapper) {
+  CHECK_NULL_VOID(paintWrapper);
+  auto scrollBarOverlayModifier = scrollBarOverlayModifier_.Upgrade();
+  CHECK_NULL_VOID(scrollBarOverlayModifier);
+  auto scrollBar = scrollBar_.Upgrade();
+  CHECK_NULL_VOID(scrollBar);
+  if (scrollBar->GetPositionModeUpdate()) {
+    scrollBarOverlayModifier->SetPositionMode(scrollBar->GetPositionMode());
+  }
+  OffsetF fgOffset(scrollBar->GetActiveRect().Left(),
+                   scrollBar->GetActiveRect().Top());
+  scrollBarOverlayModifier->StartBarAnimation(
+      scrollBar->GetHoverAnimationType(), scrollBar->GetOpacityAnimationType(),
+      scrollBar->GetNeedAdaptAnimation(), scrollBar->GetActiveRect());
+  scrollBar->SetHoverAnimationType(HoverAnimationType::NONE);
+  scrollBarOverlayModifier->SetBarColor(scrollBar->GetForegroundColor());
+  scrollBar->SetOpacityAnimationType(OpacityAnimationType::NONE);
 }
 } // namespace OHOS::Ace::NG

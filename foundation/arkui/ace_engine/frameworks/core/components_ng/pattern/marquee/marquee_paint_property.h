@@ -25,54 +25,66 @@
 namespace OHOS::Ace::NG {
 constexpr Dimension DEFAULT_MARQUEE_SCROLL_AMOUNT = 6.0_vp;
 class ACE_EXPORT MarqueePaintProperty : public PaintProperty {
-    DECLARE_ACE_TYPE(MarqueePaintProperty, PaintProperty);
+  DECLARE_ACE_TYPE(MarqueePaintProperty, PaintProperty);
 
 public:
-    MarqueePaintProperty() = default;
+  MarqueePaintProperty() = default;
 
-    ~MarqueePaintProperty() override = default;
+  ~MarqueePaintProperty() override = default;
 
-    RefPtr<PaintProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<MarqueePaintProperty>();
-        value->PaintProperty::UpdatePaintProperty(this);
-        value->propPlayerStatus_ = ClonePlayerStatus();
-        value->propScrollAmount_ = CloneScrollAmount();
-        value->propDirection_ = CloneDirection();
-        value->propLoop_ = CloneLoop();
-        return value;
+  RefPtr<PaintProperty> Clone() const override {
+    auto value = MakeRefPtr<MarqueePaintProperty>();
+    value->PaintProperty::UpdatePaintProperty(this);
+    value->propPlayerStatus_ = ClonePlayerStatus();
+    value->propScrollAmount_ = CloneScrollAmount();
+    value->propDirection_ = CloneDirection();
+    value->propLoop_ = CloneLoop();
+    return value;
+  }
+
+  void Reset() override {
+    PaintProperty::Reset();
+    ResetPlayerStatus();
+    ResetScrollAmount();
+    ResetDirection();
+    ResetLoop();
+  }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    PaintProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
-
-    void Reset() override
-    {
-        PaintProperty::Reset();
-        ResetPlayerStatus();
-        ResetScrollAmount();
-        ResetDirection();
-        ResetLoop();
-    }
-
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        PaintProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        json->PutExtAttr("step",
-            std::to_string(propScrollAmount_.value_or(DEFAULT_MARQUEE_SCROLL_AMOUNT.ConvertToPx())).c_str(), filter);
-        json->PutExtAttr("loop", std::to_string(propLoop_.value_or(-1)).c_str(), filter);
-        json->PutExtAttr("start", propPlayerStatus_.value_or(true) ? "true" : "false", filter);
-        json->PutExtAttr("fromStart",
-            propDirection_.value_or(MarqueeDirection::RIGHT) == MarqueeDirection::LEFT ? "true" : "false", filter);
-    }
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PlayerStatus, bool, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ScrollAmount, double, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Loop, int32_t, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Direction, MarqueeDirection, PROPERTY_UPDATE_MEASURE);
+    json->PutExtAttr(
+        "step",
+        std::to_string(propScrollAmount_.value_or(
+                           DEFAULT_MARQUEE_SCROLL_AMOUNT.ConvertToPx()))
+            .c_str(),
+        filter);
+    json->PutExtAttr("loop", std::to_string(propLoop_.value_or(-1)).c_str(),
+                     filter);
+    json->PutExtAttr(
+        "start", propPlayerStatus_.value_or(true) ? "true" : "false", filter);
+    json->PutExtAttr("fromStart",
+                     propDirection_.value_or(MarqueeDirection::RIGHT) ==
+                             MarqueeDirection::LEFT
+                         ? "true"
+                         : "false",
+                     filter);
+  }
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PlayerStatus, bool,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ScrollAmount, double,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Loop, int32_t,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Direction, MarqueeDirection,
+                                         PROPERTY_UPDATE_MEASURE);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(MarqueePaintProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(MarqueePaintProperty);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MARQUEE_PAINT_PROPERTY_H

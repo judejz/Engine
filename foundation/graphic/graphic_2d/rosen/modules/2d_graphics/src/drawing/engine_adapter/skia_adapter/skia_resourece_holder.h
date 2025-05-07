@@ -25,45 +25,37 @@ namespace Rosen {
 namespace Drawing {
 class SkiaResourceHolder : public ResourceHolderImpl {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
 
-    SkiaResourceHolder() noexcept = default;
-    ~SkiaResourceHolder() override {};
+  SkiaResourceHolder() noexcept = default;
+  ~SkiaResourceHolder() override{};
 
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
+
+  void HoldResource(const std::shared_ptr<Image> &img) override {
+    uintptr_t id = uintptr_t(img.get());
+    if (images_.find(id) != images_.end()) {
+      return;
     }
+    images_.emplace(id, img);
+  }
 
-    void HoldResource(const std::shared_ptr<Image>& img) override
-    {
-        uintptr_t id = uintptr_t(img.get());
-        if (images_.find(id) != images_.end()) {
-            return;
-        }
-        images_.emplace(id, img);
+  void ReleaseResource() override {
+    auto iter = images_.begin();
+    while (iter != images_.end()) {
+      if (iter->second.use_count() == 1) {
+        auto tmp = iter++;
+        images_.erase(tmp);
+      } else {
+        ++iter;
+      }
     }
+  }
 
-    void ReleaseResource() override
-    {
-        auto iter = images_.begin();
-        while (iter != images_.end()) {
-            if (iter->second.use_count() == 1) {
-                auto tmp = iter++;
-                images_.erase(tmp);
-            } else {
-                ++iter;
-            }
-        }
-    }
-
-    bool IsEmpty() override
-    {
-        return images_.empty();
-    }
+  bool IsEmpty() override { return images_.empty(); }
 
 private:
-    std::unordered_map<uintptr_t, const std::shared_ptr<Image>> images_;
+  std::unordered_map<uintptr_t, const std::shared_ptr<Image>> images_;
 };
 } // namespace Drawing
 } // namespace Rosen

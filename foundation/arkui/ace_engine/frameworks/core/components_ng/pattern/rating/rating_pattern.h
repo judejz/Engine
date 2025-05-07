@@ -33,166 +33,167 @@
 namespace OHOS::Ace::NG {
 class InspectorFilter;
 
-
 class RatingPattern : public Pattern {
-    DECLARE_ACE_TYPE(RatingPattern, Pattern);
+  DECLARE_ACE_TYPE(RatingPattern, Pattern);
 
 public:
-    RatingPattern() = default;
-    ~RatingPattern() override = default;
+  RatingPattern() = default;
+  ~RatingPattern() override = default;
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override;
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override;
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<RatingLayoutProperty>();
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<RatingLayoutProperty>();
+  }
+
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<RatingLayoutAlgorithm>(foregroundImageLoadingCtx_,
+                                             secondaryImageLoadingCtx_,
+                                             backgroundImageLoadingCtx_);
+  }
+
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<RatingRenderProperty>();
+  }
+
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<RatingEventHub>();
+  }
+
+  RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override {
+    return MakeRefPtr<RatingAccessibilityProperty>();
+  }
+
+  // Called on main thread to check if need rerender of the content.
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
+
+  FocusPattern GetFocusPattern() const override {
+    FocusPaintParam focusPaintParams;
+    focusPaintParams.SetPaintWidth(themeBorderWidth_);
+    return {FocusType::NODE, true, FocusStyleType::CUSTOM_REGION,
+            focusPaintParams};
+  }
+
+  void SetBuilderFunc(RatingMakeCallback &&makeFunc) {
+    if (makeFunc == nullptr) {
+      makeFunc_ = std::nullopt;
+      contentModifierNode_ = nullptr;
+      OnModifyDone();
+      return;
     }
+    makeFunc_ = std::move(makeFunc);
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<RatingLayoutAlgorithm>(
-            foregroundImageLoadingCtx_, secondaryImageLoadingCtx_, backgroundImageLoadingCtx_);
-    }
+  bool UseContentModifier() { return contentModifierNode_ != nullptr; }
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<RatingRenderProperty>();
-    }
-
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<RatingEventHub>();
-    }
-
-    RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
-    {
-        return MakeRefPtr<RatingAccessibilityProperty>();
-    }
-
-    // Called on main thread to check if need rerender of the content.
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
-
-    FocusPattern GetFocusPattern() const override
-    {
-        FocusPaintParam focusPaintParams;
-        focusPaintParams.SetPaintWidth(themeBorderWidth_);
-        return { FocusType::NODE, true, FocusStyleType::CUSTOM_REGION, focusPaintParams };
-    }
-
-    void SetBuilderFunc(RatingMakeCallback&& makeFunc)
-    {
-        if (makeFunc == nullptr) {
-            makeFunc_ = std::nullopt;
-            contentModifierNode_ = nullptr;
-            OnModifyDone();
-            return;
-        }
-        makeFunc_ = std::move(makeFunc);
-    }
-
-    bool UseContentModifier()
-    {
-        return contentModifierNode_ != nullptr;
-    }
-
-    void SetRatingScore(double value);
+  void SetRatingScore(double value);
 
 private:
-    void OnAttachToFrameNode() override;
-    void UpdateRatingScore(double ratingScore);
-    void MarkDirtyNode(const PropertyChangeFlag& flag);
-    void OnModifyDone() override;
-    void ConstrainsRatingScore(const RefPtr<RatingLayoutProperty>& layoutProperty);
-    void LoadForeground(const RefPtr<RatingLayoutProperty>& layoutProperty, const RefPtr<RatingTheme>& ratingTheme,
-        const RefPtr<IconTheme>& iconTheme);
-    void LoadSecondary(const RefPtr<RatingLayoutProperty>& layoutProperty, const RefPtr<RatingTheme>& ratingTheme,
-        const RefPtr<IconTheme>& iconTheme);
-    void LoadBackground(const RefPtr<RatingLayoutProperty>& layoutProperty, const RefPtr<RatingTheme>& ratingTheme,
-        const RefPtr<IconTheme>& iconTheme);
-    void UpdatePaintConfig();
-    void PrepareAnimation(const RefPtr<CanvasImage>& image);
-    void SetRedrawCallback(const RefPtr<CanvasImage>& image);
-    void OnImageDataReady(int32_t imageFlag);
-    void OnImageLoadSuccess(int32_t imageFlag);
-    void CheckImageInfoHasChangedOrNot(
-        int32_t imageFlag, const ImageSourceInfo& sourceInfo, const std::string& lifeCycleTag);
+  void OnAttachToFrameNode() override;
+  void UpdateRatingScore(double ratingScore);
+  void MarkDirtyNode(const PropertyChangeFlag &flag);
+  void OnModifyDone() override;
+  void
+  ConstrainsRatingScore(const RefPtr<RatingLayoutProperty> &layoutProperty);
+  void LoadForeground(const RefPtr<RatingLayoutProperty> &layoutProperty,
+                      const RefPtr<RatingTheme> &ratingTheme,
+                      const RefPtr<IconTheme> &iconTheme);
+  void LoadSecondary(const RefPtr<RatingLayoutProperty> &layoutProperty,
+                     const RefPtr<RatingTheme> &ratingTheme,
+                     const RefPtr<IconTheme> &iconTheme);
+  void LoadBackground(const RefPtr<RatingLayoutProperty> &layoutProperty,
+                      const RefPtr<RatingTheme> &ratingTheme,
+                      const RefPtr<IconTheme> &iconTheme);
+  void UpdatePaintConfig();
+  void PrepareAnimation(const RefPtr<CanvasImage> &image);
+  void SetRedrawCallback(const RefPtr<CanvasImage> &image);
+  void OnImageDataReady(int32_t imageFlag);
+  void OnImageLoadSuccess(int32_t imageFlag);
+  void CheckImageInfoHasChangedOrNot(int32_t imageFlag,
+                                     const ImageSourceInfo &sourceInfo,
+                                     const std::string &lifeCycleTag);
 
-    // Init pan recognizer to update render when drag updates, fire change event when drag ends.
-    void InitPanEvent(const RefPtr<GestureEventHub>& gestureHub);
+  // Init pan recognizer to update render when drag updates, fire change event
+  // when drag ends.
+  void InitPanEvent(const RefPtr<GestureEventHub> &gestureHub);
 
-    // Init touch event, show press effect when touch down, update render when touch up.
-    void InitTouchEvent(const RefPtr<GestureEventHub>& gestureHub);
+  // Init touch event, show press effect when touch down, update render when
+  // touch up.
+  void InitTouchEvent(const RefPtr<GestureEventHub> &gestureHub);
 
-    // Init touch event, update render when click.
-    void InitClickEvent(const RefPtr<GestureEventHub>& gestureHub);
+  // Init touch event, update render when click.
+  void InitClickEvent(const RefPtr<GestureEventHub> &gestureHub);
 
-    // Init key event
-    void InitOnKeyEvent(const RefPtr<FocusHub>& focusHub);
-    void OnBlurEvent();
-    bool OnKeyEvent(const KeyEvent& event);
-    void PaintFocusState(double ratingScore);
-    void GetInnerFocusPaintRect(RoundRect& paintRect);
+  // Init key event
+  void InitOnKeyEvent(const RefPtr<FocusHub> &focusHub);
+  void OnBlurEvent();
+  bool OnKeyEvent(const KeyEvent &event);
+  void PaintFocusState(double ratingScore);
+  void GetInnerFocusPaintRect(RoundRect &paintRect);
 
-    // Init mouse event
-    void InitMouseEvent();
-    void HandleMouseEvent(MouseInfo& info);
-    void HandleHoverEvent(bool isHover);
+  // Init mouse event
+  void InitMouseEvent();
+  void HandleMouseEvent(MouseInfo &info);
+  void HandleHoverEvent(bool isHover);
 
-    void HandleDragUpdate(const GestureEvent& info);
-    void HandleDragEnd();
-    void HandleTouchDown(const Offset& localPosition);
-    void HandleTouchUp();
-    void HandleClick(const GestureEvent& info);
-    void FireChangeEvent();
-    void RecalculatedRatingScoreBasedOnEventPoint(double eventPointX, bool isDrag);
-    bool IsIndicator();
-    void FireBuilder();
-    RefPtr<FrameNode> BuildContentModifierNode();
+  void HandleDragUpdate(const GestureEvent &info);
+  void HandleDragEnd();
+  void HandleTouchDown(const Offset &localPosition);
+  void HandleTouchUp();
+  void HandleClick(const GestureEvent &info);
+  void FireChangeEvent();
+  void RecalculatedRatingScoreBasedOnEventPoint(double eventPointX,
+                                                bool isDrag);
+  bool IsIndicator();
+  void FireBuilder();
+  RefPtr<FrameNode> BuildContentModifierNode();
 
-    std::optional<RatingMakeCallback> makeFunc_;
-    RefPtr<FrameNode> contentModifierNode_;
+  std::optional<RatingMakeCallback> makeFunc_;
+  RefPtr<FrameNode> contentModifierNode_;
 
-    RefPtr<PanEvent> panEvent_;
-    RefPtr<TouchEventImpl> touchEvent_;
-    RefPtr<ClickEvent> clickEvent_;
-    RefPtr<InputEvent> hoverEvent_;
-    RefPtr<InputEvent> mouseEvent_;
+  RefPtr<PanEvent> panEvent_;
+  RefPtr<TouchEventImpl> touchEvent_;
+  RefPtr<ClickEvent> clickEvent_;
+  RefPtr<InputEvent> hoverEvent_;
+  RefPtr<InputEvent> mouseEvent_;
 
-    DataReadyNotifyTask CreateDataReadyCallback(int32_t imageFlag);
-    LoadSuccessNotifyTask CreateLoadSuccessCallback(int32_t imageFlag);
-    LoadFailNotifyTask CreateLoadFailCallback(int32_t imageFlag);
+  DataReadyNotifyTask CreateDataReadyCallback(int32_t imageFlag);
+  LoadSuccessNotifyTask CreateLoadSuccessCallback(int32_t imageFlag);
+  LoadFailNotifyTask CreateLoadFailCallback(int32_t imageFlag);
 
-    RefPtr<ImageLoadingContext> foregroundImageLoadingCtx_;
-    RefPtr<ImageLoadingContext> secondaryImageLoadingCtx_;
-    RefPtr<ImageLoadingContext> backgroundImageLoadingCtx_;
+  RefPtr<ImageLoadingContext> foregroundImageLoadingCtx_;
+  RefPtr<ImageLoadingContext> secondaryImageLoadingCtx_;
+  RefPtr<ImageLoadingContext> backgroundImageLoadingCtx_;
 
-    RefPtr<RatingModifier> ratingModifier_;
-    RefPtr<CanvasImage> foregroundImageCanvas_;
-    RefPtr<CanvasImage> secondaryImageCanvas_;
-    RefPtr<CanvasImage> backgroundImageCanvas_;
-    ImagePaintConfig foregroundConfig_;
-    ImagePaintConfig secondaryConfig_;
-    ImagePaintConfig backgroundConfig_;
-    uint32_t imageReadyStateCode_ = 0;
-    uint32_t imageSuccessStateCode_ = 0;
-    bool hasInit_ = false;
-    bool isHover_ = false;
-    bool isfocus_ = false;
-    double focusRatingScore_ = 0.0;
-    double lastRatingScore_ = 0.0;
-    RatingModifier::RatingAnimationType state_;
-    float singleStarWidth_ = .0f;
-    int32_t themeStarNum_ = OHOS::Ace::DEFAULT_RATING_STAR_NUM;
-    double themeStepSize_ = OHOS::Ace::DEFAULT_RATING_STEP_SIZE;
-    double themeRatingScore_ = OHOS::Ace::DEFAULT_RATING_SCORE;
-    Dimension themeBorderWidth_ = 0.0_vp;
+  RefPtr<RatingModifier> ratingModifier_;
+  RefPtr<CanvasImage> foregroundImageCanvas_;
+  RefPtr<CanvasImage> secondaryImageCanvas_;
+  RefPtr<CanvasImage> backgroundImageCanvas_;
+  ImagePaintConfig foregroundConfig_;
+  ImagePaintConfig secondaryConfig_;
+  ImagePaintConfig backgroundConfig_;
+  uint32_t imageReadyStateCode_ = 0;
+  uint32_t imageSuccessStateCode_ = 0;
+  bool hasInit_ = false;
+  bool isHover_ = false;
+  bool isfocus_ = false;
+  double focusRatingScore_ = 0.0;
+  double lastRatingScore_ = 0.0;
+  RatingModifier::RatingAnimationType state_;
+  float singleStarWidth_ = .0f;
+  int32_t themeStarNum_ = OHOS::Ace::DEFAULT_RATING_STAR_NUM;
+  double themeStepSize_ = OHOS::Ace::DEFAULT_RATING_STEP_SIZE;
+  double themeRatingScore_ = OHOS::Ace::DEFAULT_RATING_SCORE;
+  Dimension themeBorderWidth_ = 0.0_vp;
 
-    bool isForegroundImageInfoFromTheme_ = false;
-    bool isSecondaryImageInfoFromTheme_ = false;
-    bool isBackgroundImageInfoFromTheme_ = false;
-    // get XTS inspector value
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
-    ACE_DISALLOW_COPY_AND_MOVE(RatingPattern);
+  bool isForegroundImageInfoFromTheme_ = false;
+  bool isSecondaryImageInfoFromTheme_ = false;
+  bool isBackgroundImageInfoFromTheme_ = false;
+  // get XTS inspector value
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
+  ACE_DISALLOW_COPY_AND_MOVE(RatingPattern);
 };
 
 } // namespace OHOS::Ace::NG

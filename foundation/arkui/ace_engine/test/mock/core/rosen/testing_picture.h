@@ -19,8 +19,8 @@
 namespace OHOS::Ace::Testing {
 class TestingPicture {
 public:
-    TestingPicture() = default;
-    ~TestingPicture() = default;
+  TestingPicture() = default;
+  ~TestingPicture() = default;
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_PICTURE_H

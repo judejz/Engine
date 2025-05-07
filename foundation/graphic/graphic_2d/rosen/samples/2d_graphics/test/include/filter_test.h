@@ -28,19 +28,18 @@ namespace Rosen {
 namespace Drawing {
 class FilterTest {
 public:
-    using TestFunc = std::function<void(Canvas&, uint32_t, uint32_t)>;
-    inline static FilterTest& GetInstance()
-    {
-        static FilterTest filterTestCase;
-        return filterTestCase;
-    }
+  using TestFunc = std::function<void(Canvas &, uint32_t, uint32_t)>;
+  inline static FilterTest &GetInstance() {
+    static FilterTest filterTestCase;
+    return filterTestCase;
+  }
 
-    static void TestDrawFilter(Canvas& canvas, uint32_t width, uint32_t height);
-    std::vector<TestFunc> FilterTestCase();
+  static void TestDrawFilter(Canvas &canvas, uint32_t width, uint32_t height);
+  std::vector<TestFunc> FilterTestCase();
 
 private:
-    FilterTest() = default;
-    virtual ~FilterTest() = default;
+  FilterTest() = default;
+  virtual ~FilterTest() = default;
 };
 } // namespace Drawing
 } // namespace Rosen

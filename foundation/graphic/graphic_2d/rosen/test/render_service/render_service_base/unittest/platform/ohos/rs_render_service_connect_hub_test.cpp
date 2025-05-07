@@ -25,12 +25,12 @@ namespace OHOS {
 namespace Rosen {
 class RSRenderServiceConnectHubTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 
-    static inline std::shared_ptr<RSRenderServiceClient> rsClient = nullptr;
+  static inline std::shared_ptr<RSRenderServiceClient> rsClient = nullptr;
 };
 
 void RSRenderServiceConnectHubTest::SetUpTestCase() {}
@@ -44,10 +44,9 @@ void RSRenderServiceConnectHubTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require: I6X9V1
  */
-HWTEST_F(RSRenderServiceConnectHubTest, GetRenderService, TestSize.Level1)
-{
-    auto renderService = RSRenderServiceConnectHub::GetRenderService();
-    ASSERT_NE(renderService, nullptr);
+HWTEST_F(RSRenderServiceConnectHubTest, GetRenderService, TestSize.Level1) {
+  auto renderService = RSRenderServiceConnectHub::GetRenderService();
+  ASSERT_NE(renderService, nullptr);
 }
 
 /**
@@ -56,12 +55,16 @@ HWTEST_F(RSRenderServiceConnectHubTest, GetRenderService, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9TOXM
  */
-HWTEST_F(RSRenderServiceConnectHubTest, GetRenderServiceConnectionTest, TestSize.Level1)
-{
-    EXPECT_NE(RSRenderServiceConnectHub::GetInstance()->GetRenderServiceConnection(), nullptr);
-    RSRenderServiceConnectHub::GetInstance()->conn_ = nullptr;
-    RSRenderServiceConnectHub::GetInstance()->renderService_ = nullptr;
-    EXPECT_NE(RSRenderServiceConnectHub::GetInstance()->GetRenderServiceConnection(), nullptr);
+HWTEST_F(RSRenderServiceConnectHubTest, GetRenderServiceConnectionTest,
+         TestSize.Level1) {
+  EXPECT_NE(
+      RSRenderServiceConnectHub::GetInstance()->GetRenderServiceConnection(),
+      nullptr);
+  RSRenderServiceConnectHub::GetInstance()->conn_ = nullptr;
+  RSRenderServiceConnectHub::GetInstance()->renderService_ = nullptr;
+  EXPECT_NE(
+      RSRenderServiceConnectHub::GetInstance()->GetRenderServiceConnection(),
+      nullptr);
 }
 
 /**
@@ -70,11 +73,10 @@ HWTEST_F(RSRenderServiceConnectHubTest, GetRenderServiceConnectionTest, TestSize
  * @tc.type:FUNC
  * @tc.require: issueI9TOXM
  */
-HWTEST_F(RSRenderServiceConnectHubTest, ConnectDiedTest, TestSize.Level1)
-{
-    RSRenderServiceConnectHub::GetInstance()->ConnectDied();
-    RSRenderServiceConnectHub::GetInstance()->conn_ = nullptr;
-    RSRenderServiceConnectHub::GetInstance()->ConnectDied();
+HWTEST_F(RSRenderServiceConnectHubTest, ConnectDiedTest, TestSize.Level1) {
+  RSRenderServiceConnectHub::GetInstance()->ConnectDied();
+  RSRenderServiceConnectHub::GetInstance()->conn_ = nullptr;
+  RSRenderServiceConnectHub::GetInstance()->ConnectDied();
 }
 } // namespace Rosen
 } // namespace OHOS

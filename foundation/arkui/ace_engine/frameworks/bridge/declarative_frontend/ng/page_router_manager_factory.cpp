@@ -16,8 +16,7 @@
 #include "frameworks/bridge/declarative_frontend/ng/page_router_manager_factory.h"
 
 namespace OHOS::Ace::NG {
-RefPtr<PageRouterManager> PageRouterManagerFactory::CreateManager()
-{
-    return AceType::MakeRefPtr<PageRouterManager>();
+RefPtr<PageRouterManager> PageRouterManagerFactory::CreateManager() {
+  return AceType::MakeRefPtr<PageRouterManager>();
 }
 } // namespace OHOS::Ace::NG

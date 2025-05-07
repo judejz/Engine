@@ -21,25 +21,26 @@
 namespace OHOS {
 namespace Ace {
 enum {
-    /**
-     *  Module type: ui Manager Service side
-     */
-    UI_MODULE_TYPE_SERVICE = 2,
+  /**
+   *  Module type: ui Manager Service side
+   */
+  UI_MODULE_TYPE_SERVICE = 2,
 };
 
 // offset of aafwk error, only be used in this file.
-constexpr ErrCode AAFWK_UI_SERVICE_ERR_OFFSET = ErrCodeOffset(SUBSYS_AAFWK, UI_MODULE_TYPE_SERVICE);
+constexpr ErrCode AAFWK_UI_SERVICE_ERR_OFFSET =
+    ErrCodeOffset(SUBSYS_AAFWK, UI_MODULE_TYPE_SERVICE);
 
 enum UiServiceErrorCode {
-    UI_SERVICE_NO_ERROR = NO_ERROR,
-    UI_SERVICE_NOT_CONNECTED = AAFWK_UI_SERVICE_ERR_OFFSET,
-    GET_UI_SERVICE_FAILED,
-    UI_SERVICE_PROXY_INNER_ERR,
-    UI_SERVICE_IS_NULL,
-    UI_SERVICE_HANDLER_IS_NULL,
-    UI_SERVICE_POST_TASK_FAILED,
-    NO_CALLBACK_FOR_KEY,
+  UI_SERVICE_NO_ERROR = NO_ERROR,
+  UI_SERVICE_NOT_CONNECTED = AAFWK_UI_SERVICE_ERR_OFFSET,
+  GET_UI_SERVICE_FAILED,
+  UI_SERVICE_PROXY_INNER_ERR,
+  UI_SERVICE_IS_NULL,
+  UI_SERVICE_HANDLER_IS_NULL,
+  UI_SERVICE_POST_TASK_FAILED,
+  NO_CALLBACK_FOR_KEY,
 };
-}  // namespace Ace
-}  // namespace OHOS
-#endif  // OHOS_AAFWK_UI_SERVICE_MANAGER_ERRORS_H
+} // namespace Ace
+} // namespace OHOS
+#endif // OHOS_AAFWK_UI_SERVICE_MANAGER_ERRORS_H

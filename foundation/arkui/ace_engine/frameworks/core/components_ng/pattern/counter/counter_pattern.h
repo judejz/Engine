@@ -25,63 +25,49 @@
 namespace OHOS::Ace::NG {
 
 class CounterPattern : public LinearLayoutPattern {
-    DECLARE_ACE_TYPE(CounterPattern, LinearLayoutPattern);
+  DECLARE_ACE_TYPE(CounterPattern, LinearLayoutPattern);
 
 public:
-    CounterPattern() : LinearLayoutPattern(false) {};
-    ~CounterPattern() override = default;
+  CounterPattern() : LinearLayoutPattern(false){};
+  ~CounterPattern() override = default;
 
-    bool HasSubNode() const
-    {
-        return subId_.has_value();
+  bool HasSubNode() const { return subId_.has_value(); }
+  int32_t GetSubId() {
+    if (!subId_.has_value()) {
+      subId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
-    int32_t GetSubId()
-    {
-        if (!subId_.has_value()) {
-            subId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return subId_.value();
-    }
+    return subId_.value();
+  }
 
-    bool HasContentNode() const
-    {
-        return contentId_.has_value();
+  bool HasContentNode() const { return contentId_.has_value(); }
+  int32_t GetContentId() {
+    if (!contentId_.has_value()) {
+      contentId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
-    int32_t GetContentId()
-    {
-        if (!contentId_.has_value()) {
-            contentId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return contentId_.value();
-    }
+    return contentId_.value();
+  }
 
-    bool HasAddNode() const
-    {
-        return addId_.has_value();
+  bool HasAddNode() const { return addId_.has_value(); }
+  int32_t GetAddId() {
+    if (!addId_.has_value()) {
+      addId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
-    int32_t GetAddId()
-    {
-        if (!addId_.has_value()) {
-            addId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return addId_.value();
-    }
+    return addId_.value();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<CounterLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<CounterLayoutAlgorithm>();
+  }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::NODE, false, FocusStyleType::OUTER_BORDER };
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::NODE, false, FocusStyleType::OUTER_BORDER};
+  }
 
 private:
-    std::optional<int32_t> subId_;
-    std::optional<int32_t> contentId_;
-    std::optional<int32_t> addId_;
-    ACE_DISALLOW_COPY_AND_MOVE(CounterPattern);
+  std::optional<int32_t> subId_;
+  std::optional<int32_t> contentId_;
+  std::optional<int32_t> addId_;
+  ACE_DISALLOW_COPY_AND_MOVE(CounterPattern);
 };
 
 } // namespace OHOS::Ace::NG

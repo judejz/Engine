@@ -28,20 +28,21 @@ namespace Rosen {
 namespace TextEngine {
 class TexginePath1DPathEffect {
 public:
-    enum Style {
-        K_TRANSLATE_STYLE,
-        K_ROTATE_STYLE,
-        K_MORPH_STYLE,
-        K_LASTENUM_STYLE = K_MORPH_STYLE,
-    };
+  enum Style {
+    K_TRANSLATE_STYLE,
+    K_ROTATE_STYLE,
+    K_MORPH_STYLE,
+    K_LASTENUM_STYLE = K_MORPH_STYLE,
+  };
 
-    /*
-     * @brief Dash by copying the specified path
-     * @param path The path to copying
-     * @param advance Space between path instances
-     * @param style Path transformation style between each point
-     */
-    static std::shared_ptr<TexginePathEffect> Make(const TexginePath& path, float advance, float phase, Style style);
+  /*
+   * @brief Dash by copying the specified path
+   * @param path The path to copying
+   * @param advance Space between path instances
+   * @param style Path transformation style between each point
+   */
+  static std::shared_ptr<TexginePathEffect>
+  Make(const TexginePath &path, float advance, float phase, Style style);
 };
 } // namespace TextEngine
 } // namespace Rosen

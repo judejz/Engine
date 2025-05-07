@@ -25,19 +25,19 @@ namespace OHOS::Ace {
 
 class ACE_EXPORT ShareData {
 public:
+  ShareData() = delete;
+  ~ShareData() = delete;
 
-    ShareData() = delete;
-    ~ShareData() = delete;
+  static void InsertBuffer(int32_t bufferId,
+                           std::shared_ptr<std::vector<uint8_t>> dataArray);
 
-    static void InsertBuffer(int32_t bufferId, std::shared_ptr<std::vector<uint8_t>> dataArray);
+  static std::shared_ptr<std::vector<uint8_t>> GetShareBufferById(int32_t id);
 
-    static std::shared_ptr<std::vector<uint8_t>> GetShareBufferById(int32_t id);
-
-    static void ReleaseShareBufferById(int32_t id);
+  static void ReleaseShareBufferById(int32_t id);
 
 private:
-    static std::map<int32_t, std::shared_ptr<std::vector<uint8_t>>> shareDataMap_;
-    static std::mutex shareDataMapMutex_;
+  static std::map<int32_t, std::shared_ptr<std::vector<uint8_t>>> shareDataMap_;
+  static std::mutex shareDataMapMutex_;
 };
 
 } // namespace OHOS::Ace

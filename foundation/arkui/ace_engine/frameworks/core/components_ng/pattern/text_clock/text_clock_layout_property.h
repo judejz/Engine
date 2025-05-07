@@ -29,61 +29,71 @@ namespace OHOS::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT TextClockLayoutProperty final : public TextLayoutProperty {
-    DECLARE_ACE_TYPE(TextClockLayoutProperty, TextLayoutProperty);
+  DECLARE_ACE_TYPE(TextClockLayoutProperty, TextLayoutProperty);
 
 public:
-    TextClockLayoutProperty() = default;
+  TextClockLayoutProperty() = default;
 
-    ~TextClockLayoutProperty() override = default;
+  ~TextClockLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<TextClockLayoutProperty>();
-        TextLayoutProperty::Clone(value);
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propFormat_ = CloneFormat();
-        value->propHoursWest_ = CloneHoursWest();
-        value->propFontSize_ = CloneFontSize();
-        value->propTextColor_ = CloneTextColor();
-        value->propItalicFontStyle_ = CloneItalicFontStyle();
-        value->propFontWeight_ = CloneFontWeight();
-        value->propFontFamily_ = CloneFontFamily();
-        value->propTextShadow_ = CloneTextShadow();
-        value->propFontFeature_ = CloneFontFeature();
-        value->propPrefixHour_ = ClonePrefixHour();
-        return value;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<TextClockLayoutProperty>();
+    TextLayoutProperty::Clone(value);
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propFormat_ = CloneFormat();
+    value->propHoursWest_ = CloneHoursWest();
+    value->propFontSize_ = CloneFontSize();
+    value->propTextColor_ = CloneTextColor();
+    value->propItalicFontStyle_ = CloneItalicFontStyle();
+    value->propFontWeight_ = CloneFontWeight();
+    value->propFontFamily_ = CloneFontFamily();
+    value->propTextShadow_ = CloneTextShadow();
+    value->propFontFeature_ = CloneFontFeature();
+    value->propPrefixHour_ = ClonePrefixHour();
+    return value;
+  }
 
-    void Reset() override
-    {
-        TextLayoutProperty::Reset();
-        ResetFormat();
-        ResetHoursWest();
-        ResetFontSize();
-        ResetTextColor();
-        ResetItalicFontStyle();
-        ResetFontWeight();
-        ResetFontFamily();
-        ResetTextShadow();
-        ResetFontFeature();
-        ResetPrefixHour();
-    }
+  void Reset() override {
+    TextLayoutProperty::Reset();
+    ResetFormat();
+    ResetHoursWest();
+    ResetFontSize();
+    ResetTextColor();
+    ResetItalicFontStyle();
+    ResetFontWeight();
+    ResetFontFamily();
+    ResetTextShadow();
+    ResetFontFeature();
+    ResetPrefixHour();
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Format, std::string, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(HoursWest, float, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FontSize, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TextColor, Color, PROPERTY_UPDATE_MEASURE_SELF);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ItalicFontStyle, Ace::FontStyle, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FontWeight, FontWeight, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FontFamily, std::vector<std::string>, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TextShadow, std::vector<Shadow>, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FontFeature, FONT_FEATURES_LIST, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PrefixHour, ZeroPrefixType, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Format, std::string,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(HoursWest, float,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FontSize, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TextColor, Color,
+                                         PROPERTY_UPDATE_MEASURE_SELF);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ItalicFontStyle, Ace::FontStyle,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FontWeight, FontWeight,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FontFamily, std::vector<std::string>,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TextShadow, std::vector<Shadow>,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FontFeature, FONT_FEATURES_LIST,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PrefixHour, ZeroPrefixType,
+                                         PROPERTY_UPDATE_MEASURE);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(TextClockLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(TextClockLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 

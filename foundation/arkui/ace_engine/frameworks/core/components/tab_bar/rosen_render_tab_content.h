@@ -21,10 +21,10 @@
 namespace OHOS::Ace {
 
 class RosenRenderTabContent : public RenderTabContent {
-    DECLARE_ACE_TYPE(RosenRenderTabContent, RenderTabContent);
+  DECLARE_ACE_TYPE(RosenRenderTabContent, RenderTabContent);
 
 public:
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
 private:
 };

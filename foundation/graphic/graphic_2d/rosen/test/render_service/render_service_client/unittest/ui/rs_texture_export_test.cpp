@@ -13,24 +13,27 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
-#include "ui/rs_texture_export.h"
 #include "limit_number.h"
 #include "ui/rs_root_node.h"
+#include "ui/rs_texture_export.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSTextureExportTest : public testing::Test {
 public:
-    constexpr static float floatData[] = {
-        0.0f, 485.44f, -34.4f,
-        std::numeric_limits<float>::max(), std::numeric_limits<float>::min(),
-        };
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  constexpr static float floatData[] = {
+      0.0f,
+      485.44f,
+      -34.4f,
+      std::numeric_limits<float>::max(),
+      std::numeric_limits<float>::min(),
+  };
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSTextureExportTest::SetUpTestCase() {}
@@ -38,20 +41,19 @@ void RSTextureExportTest::TearDownTestCase() {}
 void RSTextureExportTest::SetUp() {}
 void RSTextureExportTest::TearDown() {}
 
-
 /**
  * @tc.name: DoTextureExport001
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSTextureExportTest, DoTextureExport001, TestSize.Level1)
-{
-    bool isRenderServiceNode = false;
-    std::shared_ptr<RSNode> rootNode = std::make_shared<RSNode>(isRenderServiceNode);
-    SurfaceId surfaceId = 0;
-    RSTextureExport text(rootNode, surfaceId);
-    bool res = text.DoTextureExport();
-    ASSERT_TRUE(res == true);
+HWTEST_F(RSTextureExportTest, DoTextureExport001, TestSize.Level1) {
+  bool isRenderServiceNode = false;
+  std::shared_ptr<RSNode> rootNode =
+      std::make_shared<RSNode>(isRenderServiceNode);
+  SurfaceId surfaceId = 0;
+  RSTextureExport text(rootNode, surfaceId);
+  bool res = text.DoTextureExport();
+  ASSERT_TRUE(res == true);
 }
 
 /**
@@ -59,15 +61,15 @@ HWTEST_F(RSTextureExportTest, DoTextureExport001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSTextureExportTest, DoTextureExport002, TestSize.Level1)
-{
-    bool isRenderServiceNode = false;
-    std::shared_ptr<RSNode> rootNode = std::make_shared<RSNode>(isRenderServiceNode);
-    SurfaceId surfaceId = 0;
-    RSTextureExport text(rootNode, surfaceId);
-    rootNode->isTextureExportNode_ = true;
-    bool res = text.DoTextureExport();
-    ASSERT_TRUE(res == true);
+HWTEST_F(RSTextureExportTest, DoTextureExport002, TestSize.Level1) {
+  bool isRenderServiceNode = false;
+  std::shared_ptr<RSNode> rootNode =
+      std::make_shared<RSNode>(isRenderServiceNode);
+  SurfaceId surfaceId = 0;
+  RSTextureExport text(rootNode, surfaceId);
+  rootNode->isTextureExportNode_ = true;
+  bool res = text.DoTextureExport();
+  ASSERT_TRUE(res == true);
 }
 
 /**
@@ -75,14 +77,14 @@ HWTEST_F(RSTextureExportTest, DoTextureExport002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSTextureExportTest, DoTextureExport003, TestSize.Level1)
-{
-    bool isRenderServiceNode = false;
-    std::shared_ptr<RSRootNode> RSNode = std::make_shared<RSRootNode>(isRenderServiceNode);
-    SurfaceId surfaceId = 0;
-    RSTextureExport text(RSNode, surfaceId);
-    bool res = text.DoTextureExport();
-    ASSERT_TRUE(res == true);
+HWTEST_F(RSTextureExportTest, DoTextureExport003, TestSize.Level1) {
+  bool isRenderServiceNode = false;
+  std::shared_ptr<RSRootNode> RSNode =
+      std::make_shared<RSRootNode>(isRenderServiceNode);
+  SurfaceId surfaceId = 0;
+  RSTextureExport text(RSNode, surfaceId);
+  bool res = text.DoTextureExport();
+  ASSERT_TRUE(res == true);
 }
 
 /**
@@ -90,16 +92,16 @@ HWTEST_F(RSTextureExportTest, DoTextureExport003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSTextureExportTest, StopTextureExport, TestSize.Level1)
-{
-    bool isRenderServiceNode = false;
-    std::shared_ptr<RSNode> rootNode = std::make_shared<RSNode>(isRenderServiceNode);
-    SurfaceId surfaceId = 0;
-    RSTextureExport text(rootNode, surfaceId);
-    text.StopTextureExport();
-    bool res = true;
-    ASSERT_TRUE(res == true);
-    res = false;
-    ASSERT_TRUE(res == false);
+HWTEST_F(RSTextureExportTest, StopTextureExport, TestSize.Level1) {
+  bool isRenderServiceNode = false;
+  std::shared_ptr<RSNode> rootNode =
+      std::make_shared<RSNode>(isRenderServiceNode);
+  SurfaceId surfaceId = 0;
+  RSTextureExport text(rootNode, surfaceId);
+  text.StopTextureExport();
+  bool res = true;
+  ASSERT_TRUE(res == true);
+  res = false;
+  ASSERT_TRUE(res == false);
 }
-}
+} // namespace OHOS::Rosen

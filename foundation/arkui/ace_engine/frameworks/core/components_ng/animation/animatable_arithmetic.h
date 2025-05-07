@@ -20,84 +20,59 @@
 
 #include "base/memory/ace_type.h"
 namespace OHOS::Ace::NG {
-template<typename T>
-class ACE_EXPORT Arithmetic {
+template <typename T> class ACE_EXPORT Arithmetic {
 public:
-    Arithmetic() = default;
-    virtual ~Arithmetic() = default;
+  Arithmetic() = default;
+  virtual ~Arithmetic() = default;
 
-    virtual bool IsEqual(const T& value) const = 0;
+  virtual bool IsEqual(const T &value) const = 0;
 
-    bool operator==(const T& value) const
-    {
-        return IsEqual(value);
-    }
+  bool operator==(const T &value) const { return IsEqual(value); }
 
-    bool operator!=(const T& value) const
-    {
-        return !IsEqual(value);
-    }
+  bool operator!=(const T &value) const { return !IsEqual(value); }
 };
 
-template<typename T>
+template <typename T>
 class ACE_EXPORT AnimatableArithmetic : public Arithmetic<T> {
 public:
-    AnimatableArithmetic() = default;
-    virtual ~AnimatableArithmetic() = default;
+  AnimatableArithmetic() = default;
+  virtual ~AnimatableArithmetic() = default;
 
-    virtual T Add(const T& value) const = 0;
-    virtual T Minus(const T& value) const = 0;
-    virtual T Multiply(const float scale) const = 0;
+  virtual T Add(const T &value) const = 0;
+  virtual T Minus(const T &value) const = 0;
+  virtual T Multiply(const float scale) const = 0;
 
-    T operator+(const T& value) const
-    {
-        return Add(value);
-    }
-    T operator+=(const T& value) const
-    {
-        return Add(value);
-    }
-    T operator-(const T& value) const
-    {
-        return Minus(value);
-    }
-    T operator-=(const T& value) const
-    {
-        return Minus(value);
-    }
-    T operator*(const float scale) const
-    {
-        return Multiply(scale);
-    }
-    T operator*=(const float scale) const
-    {
-        return Multiply(scale);
-    }
+  T operator+(const T &value) const { return Add(value); }
+  T operator+=(const T &value) const { return Add(value); }
+  T operator-(const T &value) const { return Minus(value); }
+  T operator-=(const T &value) const { return Minus(value); }
+  T operator*(const float scale) const { return Multiply(scale); }
+  T operator*=(const float scale) const { return Multiply(scale); }
 };
 
-class ACE_EXPORT CustomAnimatableArithmetic : public AceType,
-                                              public AnimatableArithmetic<RefPtr<CustomAnimatableArithmetic>> {
-    DECLARE_ACE_TYPE(CustomAnimatableArithmetic, AceType)
+class ACE_EXPORT CustomAnimatableArithmetic
+    : public AceType,
+      public AnimatableArithmetic<RefPtr<CustomAnimatableArithmetic>> {
+  DECLARE_ACE_TYPE(CustomAnimatableArithmetic, AceType)
 public:
-    CustomAnimatableArithmetic() = default;
-    ~CustomAnimatableArithmetic() override = default;
+  CustomAnimatableArithmetic() = default;
+  ~CustomAnimatableArithmetic() override = default;
 
-    RefPtr<CustomAnimatableArithmetic> Add(const RefPtr<CustomAnimatableArithmetic>& value) const override
-    {
-        return {};
-    };
-    RefPtr<CustomAnimatableArithmetic> Minus(const RefPtr<CustomAnimatableArithmetic>& value) const override
-    {
-        return {};
-    }
-    RefPtr<CustomAnimatableArithmetic> Multiply(const float scale) const override
-    {
-        return {};
-    }
-    bool IsEqual(const RefPtr<CustomAnimatableArithmetic>& value) const override
-    {
-        return true;
-    }
+  RefPtr<CustomAnimatableArithmetic>
+  Add(const RefPtr<CustomAnimatableArithmetic> &value) const override {
+    return {};
+  };
+  RefPtr<CustomAnimatableArithmetic>
+  Minus(const RefPtr<CustomAnimatableArithmetic> &value) const override {
+    return {};
+  }
+  RefPtr<CustomAnimatableArithmetic>
+  Multiply(const float scale) const override {
+    return {};
+  }
+  bool IsEqual(const RefPtr<CustomAnimatableArithmetic> &value) const override {
+    return true;
+  }
 };
 } // namespace OHOS::Ace::NG
 

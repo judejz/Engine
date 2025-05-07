@@ -22,18 +22,19 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT IfElseComponent : public MultiComposedComponent {
-    DECLARE_ACE_TYPE(IfElseComponent, MultiComposedComponent);
+  DECLARE_ACE_TYPE(IfElseComponent, MultiComposedComponent);
 
 public:
-    IfElseComponent(const ComposeId& id, const std::string& name) : MultiComposedComponent(id, name) {}
-    ~IfElseComponent() override = default;
+  IfElseComponent(const ComposeId &id, const std::string &name)
+      : MultiComposedComponent(id, name) {}
+  ~IfElseComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
-    int32_t GetBranchId();
-    void SetBranchId(int32_t branchId);
+  RefPtr<Element> CreateElement() override;
+  int32_t GetBranchId();
+  void SetBranchId(int32_t branchId);
 
 private:
-    int32_t branchId_ = -1;
+  int32_t branchId_ = -1;
 };
 
 } // namespace OHOS::Ace

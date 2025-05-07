@@ -21,23 +21,22 @@
 namespace OHOS::Ace {
 class MockResourceRegister final : public PlatformResRegister {
 public:
-    MockResourceRegister() = default;
-    ~MockResourceRegister() override = default;
+  MockResourceRegister() = default;
+  ~MockResourceRegister() override = default;
 
-    int64_t CreateResource(const std::string& resourceType, const std::string& param) override
-    {
-        return -1;
-    }
+  int64_t CreateResource(const std::string &resourceType,
+                         const std::string &param) override {
+    return -1;
+  }
 
-    bool ReleaseResource(const std::string& resourceHash) override
-    {
-        return false;
-    }
+  bool ReleaseResource(const std::string &resourceHash) override {
+    return false;
+  }
 
-    bool OnMethodCall(const std::string& method, const std::string& param, std::string& result) override
-    {
-        return false;
-    }
+  bool OnMethodCall(const std::string &method, const std::string &param,
+                    std::string &result) override {
+    return false;
+  }
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_TEST_MOCK_MOCK_RESOURCE_REGISTER_H

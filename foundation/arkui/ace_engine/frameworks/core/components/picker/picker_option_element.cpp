@@ -20,19 +20,18 @@
 
 namespace OHOS::Ace {
 
-void PickerOptionElement::PerformBuild()
-{
-    auto option = AceType::DynamicCast<PickerOptionComponent>(component_);
-    if (option) {
-        option->Initialize();
-    }
-    SoleChildElement::PerformBuild();
-    auto render = AceType::DynamicCast<RenderPickerOption>(renderNode_);
-    if (!render) {
-        LOGE("render picker option is null.");
-        return;
-    }
-    render->UpdateRenders();
+void PickerOptionElement::PerformBuild() {
+  auto option = AceType::DynamicCast<PickerOptionComponent>(component_);
+  if (option) {
+    option->Initialize();
+  }
+  SoleChildElement::PerformBuild();
+  auto render = AceType::DynamicCast<RenderPickerOption>(renderNode_);
+  if (!render) {
+    LOGE("render picker option is null.");
+    return;
+  }
+  render->UpdateRenders();
 }
 
 } // namespace OHOS::Ace

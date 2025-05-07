@@ -18,7 +18,8 @@
 
 #include "gtest/gtest.h"
 
-// Add the following two macro definitions to test the private and protected method.
+// Add the following two macro definitions to test the private and protected
+// method.
 #define private public
 #define protected public
 #include "test/mock/core/common/mock_theme_manager.h"
@@ -53,20 +54,18 @@ constexpr Dimension DEFAULT_PADDING_SIZE = Dimension(96.0);
 
 class CheckBoxGroupLayoutAlgorithmTestNG : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
-void CheckBoxGroupLayoutAlgorithmTestNG::SetUpTestCase()
-{
-    MockPipelineContext::SetUp();
+void CheckBoxGroupLayoutAlgorithmTestNG::SetUpTestCase() {
+  MockPipelineContext::SetUp();
 }
 
-void CheckBoxGroupLayoutAlgorithmTestNG::TearDownTestCase()
-{
-    MockPipelineContext::TearDown();
+void CheckBoxGroupLayoutAlgorithmTestNG::TearDownTestCase() {
+  MockPipelineContext::TearDown();
 }
 
 void CheckBoxGroupLayoutAlgorithmTestNG::SetUp() {}
@@ -78,32 +77,37 @@ void CheckBoxGroupLayoutAlgorithmTestNG::TearDown() {}
  * @tc.desc: Verify that CheckBoxGroupLayoutAlgorithm's InitializeParam.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG, CheckBoxGroupLayoutAlgorithmTest001, TestSize.Level1)
-{
-    int32_t backupApiVersion = AceApplicationInfo::GetInstance().GetApiTargetVersion();
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
+HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG,
+         CheckBoxGroupLayoutAlgorithmTest001, TestSize.Level1) {
+  int32_t backupApiVersion =
+      AceApplicationInfo::GetInstance().GetApiTargetVersion();
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
 
-    /**
-     * @tc.steps: step1. Create mock theme manager and some parameters.
-     * @tc.expected: create successfully.
-     */
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto theme = AceType::MakeRefPtr<CheckboxTheme>();
-    theme->defaultPaddingSize_ = DEFAULT_PADDING_SIZE;
-    theme->hotZoneHorizontalPadding_ = HORIZONTAL_PADDING;
-    theme->hotZoneVerticalPadding_ = VERTICAL_PADDING;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(theme));
+  /**
+   * @tc.steps: step1. Create mock theme manager and some parameters.
+   * @tc.expected: create successfully.
+   */
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto theme = AceType::MakeRefPtr<CheckboxTheme>();
+  theme->defaultPaddingSize_ = DEFAULT_PADDING_SIZE;
+  theme->hotZoneHorizontalPadding_ = HORIZONTAL_PADDING;
+  theme->hotZoneVerticalPadding_ = VERTICAL_PADDING;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(theme));
 
-    /**
-     * @tc.steps: step2. Call InitializeParam
-     * @tc.expected: The return values are DEFAULT_PADDING_SIZE and DEFAULT_PADDING_SIZE.
-     */
-    CheckBoxGroupLayoutAlgorithm layoutAlgorithm;
-    layoutAlgorithm.InitializeParam();
-    EXPECT_EQ(layoutAlgorithm.horizontalPadding_, DEFAULT_PADDING_SIZE.ConvertToPx());
-    EXPECT_EQ(layoutAlgorithm.verticalPadding_, DEFAULT_PADDING_SIZE.ConvertToPx());
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
+  /**
+   * @tc.steps: step2. Call InitializeParam
+   * @tc.expected: The return values are DEFAULT_PADDING_SIZE and
+   * DEFAULT_PADDING_SIZE.
+   */
+  CheckBoxGroupLayoutAlgorithm layoutAlgorithm;
+  layoutAlgorithm.InitializeParam();
+  EXPECT_EQ(layoutAlgorithm.horizontalPadding_,
+            DEFAULT_PADDING_SIZE.ConvertToPx());
+  EXPECT_EQ(layoutAlgorithm.verticalPadding_,
+            DEFAULT_PADDING_SIZE.ConvertToPx());
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
 }
 
 /**
@@ -111,28 +115,30 @@ HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG, CheckBoxGroupLayoutAlgorithmTest001
  * @tc.desc: Verify that CheckBoxGroupLayoutAlgorithm's InitializeParam.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG, CheckBoxGroupLayoutAlgorithmTest002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create mock theme manager and some parameters.
-     * @tc.expected: create successfully.
-     */
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto theme = AceType::MakeRefPtr<CheckboxTheme>();
-    theme->defaultPaddingSize_ = DEFAULT_PADDING_SIZE;
-    theme->hotZoneHorizontalPadding_ = HORIZONTAL_PADDING;
-    theme->hotZoneVerticalPadding_ = VERTICAL_PADDING;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(theme));
+HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG,
+         CheckBoxGroupLayoutAlgorithmTest002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create mock theme manager and some parameters.
+   * @tc.expected: create successfully.
+   */
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto theme = AceType::MakeRefPtr<CheckboxTheme>();
+  theme->defaultPaddingSize_ = DEFAULT_PADDING_SIZE;
+  theme->hotZoneHorizontalPadding_ = HORIZONTAL_PADDING;
+  theme->hotZoneVerticalPadding_ = VERTICAL_PADDING;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(theme));
 
-    /**
-     * @tc.steps: step2. Call InitializeParam
-     * @tc.expected: The return values are HORIZONTAL_PADDING and VERTICAL_PADDING.
-     */
-    CheckBoxGroupLayoutAlgorithm layoutAlgorithm;
-    layoutAlgorithm.InitializeParam();
-    EXPECT_EQ(layoutAlgorithm.horizontalPadding_, HORIZONTAL_PADDING.ConvertToPx());
-    EXPECT_EQ(layoutAlgorithm.verticalPadding_, VERTICAL_PADDING.ConvertToPx());
+  /**
+   * @tc.steps: step2. Call InitializeParam
+   * @tc.expected: The return values are HORIZONTAL_PADDING and
+   * VERTICAL_PADDING.
+   */
+  CheckBoxGroupLayoutAlgorithm layoutAlgorithm;
+  layoutAlgorithm.InitializeParam();
+  EXPECT_EQ(layoutAlgorithm.horizontalPadding_,
+            HORIZONTAL_PADDING.ConvertToPx());
+  EXPECT_EQ(layoutAlgorithm.verticalPadding_, VERTICAL_PADDING.ConvertToPx());
 }
 
 /**
@@ -140,36 +146,41 @@ HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG, CheckBoxGroupLayoutAlgorithmTest002
  * @tc.desc: Verify that CheckBoxGroupLayoutAlgorithm's InitializeParam.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG, CheckBoxGroupLayoutAlgorithmTest003, TestSize.Level1)
-{
-    int32_t backupApiVersion = AceApplicationInfo::GetInstance().GetApiTargetVersion();
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
+HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG,
+         CheckBoxGroupLayoutAlgorithmTest003, TestSize.Level1) {
+  int32_t backupApiVersion =
+      AceApplicationInfo::GetInstance().GetApiTargetVersion();
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
 
-    /**
-     * @tc.steps: step1. Create mock theme manager and some parameters.
-     * @tc.expected: create successfully.
-     */
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto theme = AceType::MakeRefPtr<CheckboxTheme>();
-    theme->defaultWidth_ = DEFAULT_WIDTH;
-    theme->defaultHeight_ = DEFAULT_HEIGHT;
-    theme->defaultPaddingSize_ = DEFAULT_PADDING_SIZE;
-    theme->hotZoneHorizontalPadding_ = HORIZONTAL_PADDING;
-    theme->hotZoneVerticalPadding_ = VERTICAL_PADDING;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(theme));
+  /**
+   * @tc.steps: step1. Create mock theme manager and some parameters.
+   * @tc.expected: create successfully.
+   */
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto theme = AceType::MakeRefPtr<CheckboxTheme>();
+  theme->defaultWidth_ = DEFAULT_WIDTH;
+  theme->defaultHeight_ = DEFAULT_HEIGHT;
+  theme->defaultPaddingSize_ = DEFAULT_PADDING_SIZE;
+  theme->hotZoneHorizontalPadding_ = HORIZONTAL_PADDING;
+  theme->hotZoneVerticalPadding_ = VERTICAL_PADDING;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(theme));
 
-    /**
-     * @tc.steps: step2. Call InitializeParam
-     * @tc.expected: The return values are DEFAULT_WIDTH, DEFAULT_HEIGHT and DEFAULT_PADDING_SIZE.
-     */
-    CheckBoxGroupLayoutAlgorithm layoutAlgorithm;
-    layoutAlgorithm.InitializeParam();
-    EXPECT_EQ(layoutAlgorithm.defaultWidth_, DEFAULT_WIDTH.ConvertToPx());
-    EXPECT_EQ(layoutAlgorithm.defaultHeight_, DEFAULT_HEIGHT.ConvertToPx());
-    EXPECT_EQ(layoutAlgorithm.horizontalPadding_, DEFAULT_PADDING_SIZE.ConvertToPx());
-    EXPECT_EQ(layoutAlgorithm.verticalPadding_, DEFAULT_PADDING_SIZE.ConvertToPx());
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
+  /**
+   * @tc.steps: step2. Call InitializeParam
+   * @tc.expected: The return values are DEFAULT_WIDTH, DEFAULT_HEIGHT and
+   * DEFAULT_PADDING_SIZE.
+   */
+  CheckBoxGroupLayoutAlgorithm layoutAlgorithm;
+  layoutAlgorithm.InitializeParam();
+  EXPECT_EQ(layoutAlgorithm.defaultWidth_, DEFAULT_WIDTH.ConvertToPx());
+  EXPECT_EQ(layoutAlgorithm.defaultHeight_, DEFAULT_HEIGHT.ConvertToPx());
+  EXPECT_EQ(layoutAlgorithm.horizontalPadding_,
+            DEFAULT_PADDING_SIZE.ConvertToPx());
+  EXPECT_EQ(layoutAlgorithm.verticalPadding_,
+            DEFAULT_PADDING_SIZE.ConvertToPx());
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
 }
 
 /**
@@ -177,32 +188,34 @@ HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG, CheckBoxGroupLayoutAlgorithmTest003
  * @tc.desc: Verify that CheckBoxGroupLayoutAlgorithm's InitializeParam.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG, CheckBoxGroupLayoutAlgorithmTest004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create mock theme manager and some parameters.
-     * @tc.expected: create successfully.
-     */
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto theme = AceType::MakeRefPtr<CheckboxTheme>();
-    theme->defaultWidth_ = DEFAULT_WIDTH;
-    theme->defaultHeight_ = DEFAULT_HEIGHT;
-    theme->defaultPaddingSize_ = DEFAULT_PADDING_SIZE;
-    theme->hotZoneHorizontalPadding_ = HORIZONTAL_PADDING;
-    theme->hotZoneVerticalPadding_ = VERTICAL_PADDING;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(theme));
+HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG,
+         CheckBoxGroupLayoutAlgorithmTest004, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create mock theme manager and some parameters.
+   * @tc.expected: create successfully.
+   */
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto theme = AceType::MakeRefPtr<CheckboxTheme>();
+  theme->defaultWidth_ = DEFAULT_WIDTH;
+  theme->defaultHeight_ = DEFAULT_HEIGHT;
+  theme->defaultPaddingSize_ = DEFAULT_PADDING_SIZE;
+  theme->hotZoneHorizontalPadding_ = HORIZONTAL_PADDING;
+  theme->hotZoneVerticalPadding_ = VERTICAL_PADDING;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(theme));
 
-    /**
-     * @tc.steps: step2. Call InitializeParam
-     * @tc.expected: The return values are DEFAULT_WIDTH, DEFAULT_HEIGHT, HORIZONTAL_PADDING and VERTICAL_PADDING.
-     */
-    CheckBoxGroupLayoutAlgorithm layoutAlgorithm;
-    layoutAlgorithm.InitializeParam();
-    EXPECT_EQ(layoutAlgorithm.defaultWidth_, DEFAULT_WIDTH.ConvertToPx());
-    EXPECT_EQ(layoutAlgorithm.defaultHeight_, DEFAULT_HEIGHT.ConvertToPx());
-    EXPECT_EQ(layoutAlgorithm.horizontalPadding_, HORIZONTAL_PADDING.ConvertToPx());
-    EXPECT_EQ(layoutAlgorithm.verticalPadding_, VERTICAL_PADDING.ConvertToPx());
+  /**
+   * @tc.steps: step2. Call InitializeParam
+   * @tc.expected: The return values are DEFAULT_WIDTH, DEFAULT_HEIGHT,
+   * HORIZONTAL_PADDING and VERTICAL_PADDING.
+   */
+  CheckBoxGroupLayoutAlgorithm layoutAlgorithm;
+  layoutAlgorithm.InitializeParam();
+  EXPECT_EQ(layoutAlgorithm.defaultWidth_, DEFAULT_WIDTH.ConvertToPx());
+  EXPECT_EQ(layoutAlgorithm.defaultHeight_, DEFAULT_HEIGHT.ConvertToPx());
+  EXPECT_EQ(layoutAlgorithm.horizontalPadding_,
+            HORIZONTAL_PADDING.ConvertToPx());
+  EXPECT_EQ(layoutAlgorithm.verticalPadding_, VERTICAL_PADDING.ConvertToPx());
 }
 
 /**
@@ -210,27 +223,30 @@ HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG, CheckBoxGroupLayoutAlgorithmTest004
  * @tc.desc: Verify that CheckBoxGroupLayoutAlgorithm's InitializeParam.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG, CheckBoxGroupLayoutAlgorithmTest005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create mock theme manager
-     * @tc.expected: create successfully.
-     */
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto theme = AceType::MakeRefPtr<CheckboxTheme>();
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(theme));
+HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG,
+         CheckBoxGroupLayoutAlgorithmTest005, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create mock theme manager
+   * @tc.expected: create successfully.
+   */
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto theme = AceType::MakeRefPtr<CheckboxTheme>();
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(theme));
 
-    /**
-     * @tc.steps: step2. Call InitializeParam
-     * @tc.expected: Check the param value
-     */
-    CheckBoxGroupLayoutAlgorithm layoutAlgorithm;
-    layoutAlgorithm.InitializeParam();
-    EXPECT_EQ(layoutAlgorithm.defaultWidth_, theme->defaultWidth_.ConvertToPx());
-    EXPECT_EQ(layoutAlgorithm.defaultHeight_, theme->defaultHeight_.ConvertToPx());
-    EXPECT_EQ(layoutAlgorithm.horizontalPadding_, theme->defaultPaddingSize_.ConvertToPx());
-    EXPECT_EQ(layoutAlgorithm.verticalPadding_, theme->defaultPaddingSize_.ConvertToPx());
+  /**
+   * @tc.steps: step2. Call InitializeParam
+   * @tc.expected: Check the param value
+   */
+  CheckBoxGroupLayoutAlgorithm layoutAlgorithm;
+  layoutAlgorithm.InitializeParam();
+  EXPECT_EQ(layoutAlgorithm.defaultWidth_, theme->defaultWidth_.ConvertToPx());
+  EXPECT_EQ(layoutAlgorithm.defaultHeight_,
+            theme->defaultHeight_.ConvertToPx());
+  EXPECT_EQ(layoutAlgorithm.horizontalPadding_,
+            theme->defaultPaddingSize_.ConvertToPx());
+  EXPECT_EQ(layoutAlgorithm.verticalPadding_,
+            theme->defaultPaddingSize_.ConvertToPx());
 }
 
 /**
@@ -238,30 +254,35 @@ HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG, CheckBoxGroupLayoutAlgorithmTest005
  * @tc.desc: Verify that CheckBoxGroupLayoutAlgorithm's InitializeParam.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG, CheckBoxGroupLayoutAlgorithmTest006, TestSize.Level1)
-{
-    int32_t backupApiVersion = AceApplicationInfo::GetInstance().GetApiTargetVersion();
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
-    /**
-     * @tc.steps: step1. Create mock theme manager
-     * @tc.expected: create successfully.
-     */
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto theme = AceType::MakeRefPtr<CheckboxTheme>();
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(theme));
+HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG,
+         CheckBoxGroupLayoutAlgorithmTest006, TestSize.Level1) {
+  int32_t backupApiVersion =
+      AceApplicationInfo::GetInstance().GetApiTargetVersion();
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
+  /**
+   * @tc.steps: step1. Create mock theme manager
+   * @tc.expected: create successfully.
+   */
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto theme = AceType::MakeRefPtr<CheckboxTheme>();
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(theme));
 
-    /**
-     * @tc.steps: step2. Call InitializeParam
-     * @tc.expected: Check the param value
-     */
-    CheckBoxGroupLayoutAlgorithm layoutAlgorithm;
-    layoutAlgorithm.InitializeParam();
-    EXPECT_EQ(layoutAlgorithm.defaultWidth_, theme->defaultWidth_.ConvertToPx());
-    EXPECT_EQ(layoutAlgorithm.defaultHeight_, theme->defaultHeight_.ConvertToPx());
-    EXPECT_EQ(layoutAlgorithm.horizontalPadding_, theme->defaultPaddingSize_.ConvertToPx());
-    EXPECT_EQ(layoutAlgorithm.verticalPadding_, theme->defaultPaddingSize_.ConvertToPx());
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
+  /**
+   * @tc.steps: step2. Call InitializeParam
+   * @tc.expected: Check the param value
+   */
+  CheckBoxGroupLayoutAlgorithm layoutAlgorithm;
+  layoutAlgorithm.InitializeParam();
+  EXPECT_EQ(layoutAlgorithm.defaultWidth_, theme->defaultWidth_.ConvertToPx());
+  EXPECT_EQ(layoutAlgorithm.defaultHeight_,
+            theme->defaultHeight_.ConvertToPx());
+  EXPECT_EQ(layoutAlgorithm.horizontalPadding_,
+            theme->defaultPaddingSize_.ConvertToPx());
+  EXPECT_EQ(layoutAlgorithm.verticalPadding_,
+            theme->defaultPaddingSize_.ConvertToPx());
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
 }
 
 /**
@@ -269,30 +290,34 @@ HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG, CheckBoxGroupLayoutAlgorithmTest006
  * @tc.desc: Verify that CheckBoxGroupLayoutAlgorithm's InitializeParam.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG, CheckBoxGroupLayoutAlgorithmTest007, TestSize.Level1)
-{
-    int32_t backupApiVersion = AceApplicationInfo::GetInstance().GetApiTargetVersion();
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
-    /**
-     * @tc.steps: step1. Create mock theme manager
-     * @tc.expected: create successfully.
-     */
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto theme = AceType::MakeRefPtr<CheckboxTheme>();
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(theme));
+HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG,
+         CheckBoxGroupLayoutAlgorithmTest007, TestSize.Level1) {
+  int32_t backupApiVersion =
+      AceApplicationInfo::GetInstance().GetApiTargetVersion();
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
+  /**
+   * @tc.steps: step1. Create mock theme manager
+   * @tc.expected: create successfully.
+   */
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto theme = AceType::MakeRefPtr<CheckboxTheme>();
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(theme));
 
-    /**
-     * @tc.steps: step2. Call InitializeParam
-     * @tc.expected: Check the param value
-     */
-    CheckBoxGroupLayoutAlgorithm layoutAlgorithm;
-    layoutAlgorithm.InitializeParam();
-    EXPECT_EQ(layoutAlgorithm.defaultWidth_, theme->GetWidth().ConvertToPx());
-    EXPECT_EQ(layoutAlgorithm.defaultHeight_, theme->GetHeight().ConvertToPx());
-    EXPECT_EQ(layoutAlgorithm.horizontalPadding_, theme->GetDefaultPaddingSize().ConvertToPx());
-    EXPECT_EQ(layoutAlgorithm.verticalPadding_, theme->GetDefaultPaddingSize().ConvertToPx());
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
+  /**
+   * @tc.steps: step2. Call InitializeParam
+   * @tc.expected: Check the param value
+   */
+  CheckBoxGroupLayoutAlgorithm layoutAlgorithm;
+  layoutAlgorithm.InitializeParam();
+  EXPECT_EQ(layoutAlgorithm.defaultWidth_, theme->GetWidth().ConvertToPx());
+  EXPECT_EQ(layoutAlgorithm.defaultHeight_, theme->GetHeight().ConvertToPx());
+  EXPECT_EQ(layoutAlgorithm.horizontalPadding_,
+            theme->GetDefaultPaddingSize().ConvertToPx());
+  EXPECT_EQ(layoutAlgorithm.verticalPadding_,
+            theme->GetDefaultPaddingSize().ConvertToPx());
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
 }
 
 /**
@@ -300,27 +325,29 @@ HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG, CheckBoxGroupLayoutAlgorithmTest007
  * @tc.desc: Verify that CheckBoxGroupLayoutAlgorithm's InitializeParam.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG, CheckBoxGroupLayoutAlgorithmTest008, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create mock theme manager
-     * @tc.expected: create successfully.
-     */
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto theme = AceType::MakeRefPtr<CheckboxTheme>();
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(theme));
+HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG,
+         CheckBoxGroupLayoutAlgorithmTest008, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create mock theme manager
+   * @tc.expected: create successfully.
+   */
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto theme = AceType::MakeRefPtr<CheckboxTheme>();
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(theme));
 
-    /**
-     * @tc.steps: step2. Call InitializeParam
-     * @tc.expected: Check the param value.
-     */
-    CheckBoxGroupLayoutAlgorithm layoutAlgorithm;
-    layoutAlgorithm.InitializeParam();
-    EXPECT_EQ(layoutAlgorithm.defaultWidth_, theme->GetWidth().ConvertToPx());
-    EXPECT_EQ(layoutAlgorithm.defaultHeight_, theme->GetHeight().ConvertToPx());
-    EXPECT_EQ(layoutAlgorithm.horizontalPadding_, theme->GetHotZoneHorizontalPadding().ConvertToPx());
-    EXPECT_EQ(layoutAlgorithm.verticalPadding_, theme->GetHotZoneVerticalPadding().ConvertToPx());
+  /**
+   * @tc.steps: step2. Call InitializeParam
+   * @tc.expected: Check the param value.
+   */
+  CheckBoxGroupLayoutAlgorithm layoutAlgorithm;
+  layoutAlgorithm.InitializeParam();
+  EXPECT_EQ(layoutAlgorithm.defaultWidth_, theme->GetWidth().ConvertToPx());
+  EXPECT_EQ(layoutAlgorithm.defaultHeight_, theme->GetHeight().ConvertToPx());
+  EXPECT_EQ(layoutAlgorithm.horizontalPadding_,
+            theme->GetHotZoneHorizontalPadding().ConvertToPx());
+  EXPECT_EQ(layoutAlgorithm.verticalPadding_,
+            theme->GetHotZoneVerticalPadding().ConvertToPx());
 }
 
 /**
@@ -328,42 +355,47 @@ HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG, CheckBoxGroupLayoutAlgorithmTest008
  * @tc.desc: Test CheckBoxGroupLayoutAlgorithm MeasureContent.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG, CheckBoxGroupLayoutAlgorithmTest009, TestSize.Level1)
-{
-    int32_t backupApiVersion = AceApplicationInfo::GetInstance().GetApiTargetVersion();
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
+HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG,
+         CheckBoxGroupLayoutAlgorithmTest009, TestSize.Level1) {
+  int32_t backupApiVersion =
+      AceApplicationInfo::GetInstance().GetApiTargetVersion();
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
 
-    /**
-     * @tc.steps: step1. Create contentConstraint and layoutWrapper
-     */
-    std::optional<float> nullLength;
-    LayoutConstraintF contentConstraint;
-    contentConstraint.selfIdealSize = OptionalSizeF(nullLength, nullLength);
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(nullptr, nullptr, AccessibilityManager::MakeRefPtr<LayoutProperty>());
+  /**
+   * @tc.steps: step1. Create contentConstraint and layoutWrapper
+   */
+  std::optional<float> nullLength;
+  LayoutConstraintF contentConstraint;
+  contentConstraint.selfIdealSize = OptionalSizeF(nullLength, nullLength);
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      nullptr, nullptr, AccessibilityManager::MakeRefPtr<LayoutProperty>());
 
-    /**
-     * @tc.steps: step2. Create mock theme manager
-     * @tc.expected: create successfully.
-     */
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto theme = AceType::MakeRefPtr<CheckboxTheme>();
-    theme->defaultWidth_ = Dimension(CHECKBOXGROUP_COMPONENT_WIDTH);
-    theme->defaultHeight_ = Dimension(CHECKBOXGROUP_COMPONENT_WIDTH / 2);
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(theme));
-    auto layoutAlgorithm = AceType::MakeRefPtr<CheckBoxGroupLayoutAlgorithm>();
-    ASSERT_NE(layoutAlgorithm, nullptr);
+  /**
+   * @tc.steps: step2. Create mock theme manager
+   * @tc.expected: create successfully.
+   */
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto theme = AceType::MakeRefPtr<CheckboxTheme>();
+  theme->defaultWidth_ = Dimension(CHECKBOXGROUP_COMPONENT_WIDTH);
+  theme->defaultHeight_ = Dimension(CHECKBOXGROUP_COMPONENT_WIDTH / 2);
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(theme));
+  auto layoutAlgorithm = AceType::MakeRefPtr<CheckBoxGroupLayoutAlgorithm>();
+  ASSERT_NE(layoutAlgorithm, nullptr);
 
-    /**
-     * @tc.steps: step3. Call MeasureContent
-     * @tc.expected: Return sizeF and check the param value.
-     */
-    auto size = layoutAlgorithm->MeasureContent(contentConstraint, &layoutWrapper);
-    EXPECT_FLOAT_EQ(size->Width(), CHECKBOXGROUP_COMPONENT_WIDTH / 2);
-    EXPECT_FLOAT_EQ(size->Height(), CHECKBOXGROUP_COMPONENT_WIDTH / 2);
-    EXPECT_EQ(layoutAlgorithm->horizontalPadding_, theme->GetDefaultPaddingSize().ConvertToPx());
-    EXPECT_EQ(layoutAlgorithm->verticalPadding_, theme->GetDefaultPaddingSize().ConvertToPx());
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
+  /**
+   * @tc.steps: step3. Call MeasureContent
+   * @tc.expected: Return sizeF and check the param value.
+   */
+  auto size =
+      layoutAlgorithm->MeasureContent(contentConstraint, &layoutWrapper);
+  EXPECT_FLOAT_EQ(size->Width(), CHECKBOXGROUP_COMPONENT_WIDTH / 2);
+  EXPECT_FLOAT_EQ(size->Height(), CHECKBOXGROUP_COMPONENT_WIDTH / 2);
+  EXPECT_EQ(layoutAlgorithm->horizontalPadding_,
+            theme->GetDefaultPaddingSize().ConvertToPx());
+  EXPECT_EQ(layoutAlgorithm->verticalPadding_,
+            theme->GetDefaultPaddingSize().ConvertToPx());
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
 }
 } // namespace OHOS::Ace::NG

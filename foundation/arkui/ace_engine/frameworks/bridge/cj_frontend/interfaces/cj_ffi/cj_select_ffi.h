@@ -21,42 +21,62 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
-using VectorStringPtr = void*;
-using VectorNativeSelectOptionHandle = void*;
+using VectorStringPtr = void *;
+using VectorNativeSelectOptionHandle = void *;
 
 extern "C" {
 struct NativeSelectOption {
-    char* value;
-    char* icon;
+  char *value;
+  char *icon;
 };
-CJ_EXPORT VectorNativeSelectOptionHandle FFICJCreateVectorNativeSelectOption(int64_t size);
-CJ_EXPORT void FFICJVectorNativeSelectOptionSetElement(
-    VectorNativeSelectOptionHandle vec, int64_t index, NativeSelectOption selectOption);
-CJ_EXPORT void FFICJVectorNativeSelectOptionDelete(VectorNativeSelectOptionHandle vec);
+CJ_EXPORT VectorNativeSelectOptionHandle
+FFICJCreateVectorNativeSelectOption(int64_t size);
+CJ_EXPORT void
+FFICJVectorNativeSelectOptionSetElement(VectorNativeSelectOptionHandle vec,
+                                        int64_t index,
+                                        NativeSelectOption selectOption);
+CJ_EXPORT void
+FFICJVectorNativeSelectOptionDelete(VectorNativeSelectOptionHandle vec);
 
-CJ_EXPORT void FfiOHOSAceFrameworkSelectCreate(VectorNativeSelectOptionHandle values);
+CJ_EXPORT void
+FfiOHOSAceFrameworkSelectCreate(VectorNativeSelectOptionHandle values);
 CJ_EXPORT void FfiOHOSAceFrameworkSelectSetSelected(int32_t value);
-CJ_EXPORT void FfiOHOSAceFrameworkSelectSetValue(const char* value);
-CJ_EXPORT void FfiOHOSAceFrameworkSelectSetFont(
-    int32_t style, const char* weight, double size, int32_t sizeUnit, const char* family);
+CJ_EXPORT void FfiOHOSAceFrameworkSelectSetValue(const char *value);
+CJ_EXPORT void FfiOHOSAceFrameworkSelectSetFont(int32_t style,
+                                                const char *weight, double size,
+                                                int32_t sizeUnit,
+                                                const char *family);
 CJ_EXPORT void FfiOHOSAceFrameworkSelectSetFontColor(uint32_t color);
-CJ_EXPORT void FfiOHOSAceFrameworkSelectSetSelectedOptionBgColor(uint32_t color);
+CJ_EXPORT void
+FfiOHOSAceFrameworkSelectSetSelectedOptionBgColor(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkSelectSetSelectedOptionFont(
-    int32_t style, const char* weight, double size, int32_t sizeUnit, const char* family);
-CJ_EXPORT void FfiOHOSAceFrameworkSelectSetSelectedOptionFontColor(uint32_t color);
+    int32_t style, const char *weight, double size, int32_t sizeUnit,
+    const char *family);
+CJ_EXPORT void
+FfiOHOSAceFrameworkSelectSetSelectedOptionFontColor(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkSelectSetOptionBgColor(uint32_t color);
-CJ_EXPORT void FfiOHOSAceFrameworkSelectSetOptionFont(
-    int32_t style, const char* weight, double size, int32_t sizeUnit, const char* family);
+CJ_EXPORT void FfiOHOSAceFrameworkSelectSetOptionFont(int32_t style,
+                                                      const char *weight,
+                                                      double size,
+                                                      int32_t sizeUnit,
+                                                      const char *family);
 CJ_EXPORT void FfiOHOSAceFrameworkSelectSetOptionFontColor(uint32_t color);
-CJ_EXPORT void FfiOHOSAceFrameworkSelectSetSpace(double width, int32_t widthUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkSelectSetSpace(double width,
+                                                 int32_t widthUnit);
 CJ_EXPORT void FfiOHOSAceFrameworkSelectSetArrowPosition(int32_t value);
-CJ_EXPORT void FfiOHOSAceFrameworkSelectSetMenuAlign(
-    int32_t value, double dx, int32_t dxUnit, double dy, int32_t dyUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkSelectSetOptionWidth(double width, int32_t widthUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkSelectSetOptionWidthWithMode(const char* value);
-CJ_EXPORT void FfiOHOSAceFrameworkSelectSetOptionHeight(double height, int32_t heightUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkSelectSetMenuAlign(int32_t value, double dx,
+                                                     int32_t dxUnit, double dy,
+                                                     int32_t dyUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkSelectSetOptionWidth(double width,
+                                                       int32_t widthUnit);
+CJ_EXPORT void
+FfiOHOSAceFrameworkSelectSetOptionWidthWithMode(const char *value);
+CJ_EXPORT void FfiOHOSAceFrameworkSelectSetOptionHeight(double height,
+                                                        int32_t heightUnit);
 CJ_EXPORT void FfiOHOSAceFrameworkSelectSetMenuBackgroundColor(uint32_t color);
-CJ_EXPORT void FfiOHOSAceFrameworkSelectSetMenuBackgroundBlurStyle(int32_t value);
-CJ_EXPORT void FfiOHOSAceFrameworkSelectOnSelect(void (*callback)(int32_t index, const char* value));
+CJ_EXPORT void
+FfiOHOSAceFrameworkSelectSetMenuBackgroundBlurStyle(int32_t value);
+CJ_EXPORT void FfiOHOSAceFrameworkSelectOnSelect(
+    void (*callback)(int32_t index, const char *value));
 };
 #endif

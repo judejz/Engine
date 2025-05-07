@@ -21,38 +21,41 @@
 
 namespace OHOS {
 namespace AppExecFwk {
-class EGLBundleMgrHelper : public std::enable_shared_from_this<EGLBundleMgrHelper> {
+class EGLBundleMgrHelper
+    : public std::enable_shared_from_this<EGLBundleMgrHelper> {
 public:
-    DISALLOW_COPY_AND_MOVE(EGLBundleMgrHelper);
+  DISALLOW_COPY_AND_MOVE(EGLBundleMgrHelper);
 
-    ErrCode GetBundleInfoForSelf(AppExecFwk::GetBundleInfoFlag flags, BundleInfo& bundleInfo);
-
-private:
-    sptr<IBundleMgr> Connect();
-
-    void OnDeath();
+  ErrCode GetBundleInfoForSelf(AppExecFwk::GetBundleInfoFlag flags,
+                               BundleInfo &bundleInfo);
 
 private:
-    DECLARE_DELAYED_SINGLETON(EGLBundleMgrHelper);
+  sptr<IBundleMgr> Connect();
 
-    std::mutex mutex_;
-    sptr<IBundleMgr> bundleMgr_;
-    sptr<IRemoteObject::DeathRecipient> deathRecipient_ = nullptr;
+  void OnDeath();
+
+private:
+  DECLARE_DELAYED_SINGLETON(EGLBundleMgrHelper);
+
+  std::mutex mutex_;
+  sptr<IBundleMgr> bundleMgr_;
+  sptr<IRemoteObject::DeathRecipient> deathRecipient_ = nullptr;
 };
 
 class EGLBundleMgrServiceDeathRecipient : public IRemoteObject::DeathRecipient {
 public:
-    explicit EGLBundleMgrServiceDeathRecipient(
-        const std::function<void(const wptr<IRemoteObject>& object)>& deathCallback);
-    DISALLOW_COPY_AND_MOVE(EGLBundleMgrServiceDeathRecipient);
-    virtual ~EGLBundleMgrServiceDeathRecipient() = default;
-    void OnRemoteDied(const wptr<IRemoteObject>& object) override;
+  explicit EGLBundleMgrServiceDeathRecipient(
+      const std::function<void(const wptr<IRemoteObject> &object)>
+          &deathCallback);
+  DISALLOW_COPY_AND_MOVE(EGLBundleMgrServiceDeathRecipient);
+  virtual ~EGLBundleMgrServiceDeathRecipient() = default;
+  void OnRemoteDied(const wptr<IRemoteObject> &object) override;
 
 private:
-    std::function<void (const wptr<IRemoteObject>& object)> deathCallback_;
+  std::function<void(const wptr<IRemoteObject> &object)> deathCallback_;
 };
 
-}
-}
+} // namespace AppExecFwk
+} // namespace OHOS
 
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_BUNDLE_MGR_HELPER_H

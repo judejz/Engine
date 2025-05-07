@@ -24,26 +24,24 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT IfElseElement : public MultiComposedElement {
-    DECLARE_ACE_TYPE(IfElseElement, MultiComposedElement);
+  DECLARE_ACE_TYPE(IfElseElement, MultiComposedElement);
 
 public:
-    explicit IfElseElement(const ComposeId& id) : MultiComposedElement(id) {}
-    ~IfElseElement() override = default;
+  explicit IfElseElement(const ComposeId &id) : MultiComposedElement(id) {}
+  ~IfElseElement() override = default;
 
-    bool CanUpdate(const RefPtr<Component>& newComponent) override;
-    void Update() override;
+  bool CanUpdate(const RefPtr<Component> &newComponent) override;
+  void Update() override;
 
-    // added for partial update
-    int32_t GetBranchId()
-    {
-        return branchId_;
-    }
+  // added for partial update
+  int32_t GetBranchId() { return branchId_; }
 
-    static void ComponentToElementLocalizedUpdate(
-        const RefPtr<Component>& component, RefPtr<Element>& element);
-        
+  static void
+  ComponentToElementLocalizedUpdate(const RefPtr<Component> &component,
+                                    RefPtr<Element> &element);
+
 private:
-    int32_t branchId_ = -1;
+  int32_t branchId_ = -1;
 };
 
 } // namespace OHOS::Ace

@@ -21,7 +21,9 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 using namespace testing::ext;
-NetConnEventHandler::Callback g_testCallback = []() { std::cout << "Run event task" << std::endl; };
+NetConnEventHandler::Callback g_testCallback = []() {
+  std::cout << "Run event task" << std::endl;
+};
 constexpr int64_t TEST_DELAY_TIME = 112;
 constexpr const char *TEST_TASK_NAME = "test_task";
 constexpr const char *TEST_RUNNER_CREATE = "RUNNER_CREATE";
@@ -29,13 +31,14 @@ constexpr const char *TEST_RUNNER_CREATE = "RUNNER_CREATE";
 
 class NetConnEventHandlerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
-    static inline std::shared_ptr<AppExecFwk::EventRunner> runner_ =
-        AppExecFwk::EventRunner::Create(TEST_RUNNER_CREATE);
-    static inline std::shared_ptr<NetConnEventHandler> instance_ = std::make_shared<NetConnEventHandler>(runner_);
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
+  static inline std::shared_ptr<AppExecFwk::EventRunner> runner_ =
+      AppExecFwk::EventRunner::Create(TEST_RUNNER_CREATE);
+  static inline std::shared_ptr<NetConnEventHandler> instance_ =
+      std::make_shared<NetConnEventHandler>(runner_);
 };
 
 void NetConnEventHandlerTest::SetUpTestCase() {}
@@ -46,18 +49,16 @@ void NetConnEventHandlerTest::SetUp() {}
 
 void NetConnEventHandlerTest::TearDown() {}
 
-HWTEST_F(NetConnEventHandlerTest, PostAsyncTaskTest001, TestSize.Level1)
-{
-    bool ret = instance_->PostAsyncTask(g_testCallback, TEST_DELAY_TIME);
-    EXPECT_TRUE(ret);
+HWTEST_F(NetConnEventHandlerTest, PostAsyncTaskTest001, TestSize.Level1) {
+  bool ret = instance_->PostAsyncTask(g_testCallback, TEST_DELAY_TIME);
+  EXPECT_TRUE(ret);
 }
 
-HWTEST_F(NetConnEventHandlerTest, PostSyncTaskTest001, TestSize.Level1)
-{
-    instance_->RemoveAsyncTask(TEST_TASK_NAME);
+HWTEST_F(NetConnEventHandlerTest, PostSyncTaskTest001, TestSize.Level1) {
+  instance_->RemoveAsyncTask(TEST_TASK_NAME);
 
-    bool ret = instance_->PostSyncTask(g_testCallback);
-    EXPECT_TRUE(ret);
+  bool ret = instance_->PostSyncTask(g_testCallback);
+  EXPECT_TRUE(ret);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -58,7 +58,9 @@ typedef struct OH_DisplaySoloist OH_DisplaySoloist;
  * @since 12
  * @version 1.0
  */
-typedef void (*OH_DisplaySoloist_FrameCallback)(long long timestamp, long long targetTimestamp, void* data);
+typedef void (*OH_DisplaySoloist_FrameCallback)(long long timestamp,
+                                                long long targetTimestamp,
+                                                void *data);
 
 /**
  * @brief Defines the expected frame rate range struct.
@@ -67,59 +69,65 @@ typedef void (*OH_DisplaySoloist_FrameCallback)(long long timestamp, long long t
  * @version 1.0
  */
 typedef struct {
-    /** The minimum frame rate of dynamical callback rate range. */
-    int32_t min;
-    /** The maximum frame rate of dynamical callback rate range. */
-    int32_t max;
-    /** The expected frame rate of dynamical callback rate range. */
-    int32_t expected;
+  /** The minimum frame rate of dynamical callback rate range. */
+  int32_t min;
+  /** The maximum frame rate of dynamical callback rate range. */
+  int32_t max;
+  /** The expected frame rate of dynamical callback rate range. */
+  int32_t expected;
 } DisplaySoloist_ExpectedRateRange;
 
 /**
  * @brief Creates a <b>OH_DisplaySoloist</b> instance.\n
  *
- * @param useExclusiveThread Indicates whether the vsync run in a exclusive thread.
- * @return Returns the pointer to the <b>OH_DisplaySoloist</b> instance created if the execution is successful.
- * if nullptr is returned, the creation fails.
+ * @param useExclusiveThread Indicates whether the vsync run in a exclusive
+ * thread.
+ * @return Returns the pointer to the <b>OH_DisplaySoloist</b> instance created
+ * if the execution is successful. if nullptr is returned, the creation fails.
  * the possible cause of the failure is that the available memory is empty.
  * @since 12
  * @version 1.0
  */
-OH_DisplaySoloist* OH_DisplaySoloist_Create(bool useExclusiveThread);
+OH_DisplaySoloist *OH_DisplaySoloist_Create(bool useExclusiveThread);
 
 /**
- * @brief Destroys a <b>OH_DisplaySoloist</b> instance and reclaims the memory occupied by the object.
+ * @brief Destroys a <b>OH_DisplaySoloist</b> instance and reclaims the memory
+ * occupied by the object.
  *
  * @param displaySoloist Indicates the pointer to a native displaySoloist.
- * @return Returns int32_t, returns 0 if the execution is successful, returns -1 if displaySoloist is incorrect.
+ * @return Returns int32_t, returns 0 if the execution is successful, returns -1
+ * if displaySoloist is incorrect.
  * @since 12
  * @version 1.0
  */
-int32_t OH_DisplaySoloist_Destroy(OH_DisplaySoloist* displaySoloist);
+int32_t OH_DisplaySoloist_Destroy(OH_DisplaySoloist *displaySoloist);
 
 /**
  * @brief Start to request next vsync with callback.
  *
  * @param displaySoloist Indicates the pointer to a native displaySoloist.
- * @param callback Indicates the OH_DisplaySoloist_FrameCallback which will be called when next vsync coming.
+ * @param callback Indicates the OH_DisplaySoloist_FrameCallback which will be
+ * called when next vsync coming.
  * @param data Indicates data whick will be used in callback.
  * @return Returns int32_t, returns 0 if the execution is successful.
  * returns -1 if displaySoloist or callback is incorrect.
  * @since 12
  * @version 1.0
  */
-int32_t OH_DisplaySoloist_Start(
-    OH_DisplaySoloist* displaySoloist, OH_DisplaySoloist_FrameCallback callback, void* data);
+int32_t OH_DisplaySoloist_Start(OH_DisplaySoloist *displaySoloist,
+                                OH_DisplaySoloist_FrameCallback callback,
+                                void *data);
 
 /**
  * @brief Stop to request next vsync with callback.
  *
  * @param displaySoloist Indicates the pointer to a native displaySoloist.
- * @return Returns int32_t, returns 0 if the execution is successful, returns -1 if displaySoloist is incorrect.
+ * @return Returns int32_t, returns 0 if the execution is successful, returns -1
+ * if displaySoloist is incorrect.
  * @since 12
  * @version 1.0
  */
-int32_t OH_DisplaySoloist_Stop(OH_DisplaySoloist* displaySoloist);
+int32_t OH_DisplaySoloist_Stop(OH_DisplaySoloist *displaySoloist);
 
 /**
  * @brief Set vsync expected frame rate range.
@@ -132,7 +140,7 @@ int32_t OH_DisplaySoloist_Stop(OH_DisplaySoloist* displaySoloist);
  * @version 1.0
  */
 int32_t OH_DisplaySoloist_SetExpectedFrameRateRange(
-    OH_DisplaySoloist* displaySoloist, DisplaySoloist_ExpectedRateRange* range);
+    OH_DisplaySoloist *displaySoloist, DisplaySoloist_ExpectedRateRange *range);
 
 #ifdef __cplusplus
 }

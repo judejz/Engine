@@ -22,27 +22,25 @@ namespace OHOS::Ace::NG {
 using ReadyEvent = std::function<void()>;
 
 class CanvasEventHub : public EventHub {
-    DECLARE_ACE_TYPE(CanvasEventHub, EventHub)
+  DECLARE_ACE_TYPE(CanvasEventHub, EventHub)
 
 public:
-    CanvasEventHub() = default;
-    ~CanvasEventHub() override = default;
+  CanvasEventHub() = default;
+  ~CanvasEventHub() override = default;
 
-    void SetOnReady(ReadyEvent&& readyEvent)
-    {
-        readyEvent_ = std::move(readyEvent);
-    }
+  void SetOnReady(ReadyEvent &&readyEvent) {
+    readyEvent_ = std::move(readyEvent);
+  }
 
-    void FireReadyEvent() const
-    {
-        ACE_SCOPED_TRACE("CanvasEventHub::FireReadyEvent");
-        if (readyEvent_) {
-            readyEvent_();
-        }
+  void FireReadyEvent() const {
+    ACE_SCOPED_TRACE("CanvasEventHub::FireReadyEvent");
+    if (readyEvent_) {
+      readyEvent_();
     }
+  }
 
 private:
-    ReadyEvent readyEvent_;
+  ReadyEvent readyEvent_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CUSTOM_PAINT_CANVAS_EVENT_HUB_H

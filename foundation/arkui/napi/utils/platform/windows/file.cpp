@@ -20,24 +20,23 @@
 #include "utils/file.h"
 #include "utils/log.h"
 
-bool RealPath(const char *path, char *resolvedPath, size_t bufferSize)
-{
-    if (path == nullptr || resolvedPath == nullptr) {
-        return false;
-    }
-    size_t pathLen = strlen(path);
-    if (pathLen == 0 || pathLen > PATH_MAX) {
-        HILOG_WARN("File path is illeage");
-        return false;
-    }
-    char buffer[PATH_MAX + 1] = { 0 };
-    if (_fullpath(buffer, path, PATH_MAX) == NULL) {
-        // Maybe file does not exist.
-        HILOG_WARN("File path: %{public}s full path failure", path);
-        return false;
-    }
-    if (strcpy_s(resolvedPath, bufferSize - 1, buffer) != 0) {
-        return false;
-    }
-    return true;
+bool RealPath(const char *path, char *resolvedPath, size_t bufferSize) {
+  if (path == nullptr || resolvedPath == nullptr) {
+    return false;
+  }
+  size_t pathLen = strlen(path);
+  if (pathLen == 0 || pathLen > PATH_MAX) {
+    HILOG_WARN("File path is illeage");
+    return false;
+  }
+  char buffer[PATH_MAX + 1] = {0};
+  if (_fullpath(buffer, path, PATH_MAX) == NULL) {
+    // Maybe file does not exist.
+    HILOG_WARN("File path: %{public}s full path failure", path);
+    return false;
+  }
+  if (strcpy_s(resolvedPath, bufferSize - 1, buffer) != 0) {
+    return false;
+  }
+  return true;
 }

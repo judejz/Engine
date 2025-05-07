@@ -26,10 +26,10 @@ namespace OHOS {
 namespace Rosen {
 class HgmLRUCacheTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
-    void SetUp() {}
-    void TearDown() {}
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
+  void SetUp() {}
+  void TearDown() {}
 };
 
 /**
@@ -38,50 +38,49 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(HgmLRUCacheTest, Put, Function | SmallTest | Level1)
-{
-    constexpr int32_t cacheSize = 3;
-    constexpr int32_t val0 = 0;
-    constexpr int32_t val1 = 1;
-    constexpr int32_t val2 = 2;
-    constexpr int32_t val3 = 3;
-    constexpr int32_t val4 = 4;
+HWTEST_F(HgmLRUCacheTest, Put, Function | SmallTest | Level1) {
+  constexpr int32_t cacheSize = 3;
+  constexpr int32_t val0 = 0;
+  constexpr int32_t val1 = 1;
+  constexpr int32_t val2 = 2;
+  constexpr int32_t val3 = 3;
+  constexpr int32_t val4 = 4;
 
-    auto cache = HgmLRUCache<int32_t>(cacheSize);
-    cache.Put(val0);
-    ASSERT_TRUE(cache.Existed(val0));
+  auto cache = HgmLRUCache<int32_t>(cacheSize);
+  cache.Put(val0);
+  ASSERT_TRUE(cache.Existed(val0));
 
-    cache.Put(val1);
-    ASSERT_TRUE(cache.Existed(val0));
-    ASSERT_TRUE(cache.Existed(val1));
+  cache.Put(val1);
+  ASSERT_TRUE(cache.Existed(val0));
+  ASSERT_TRUE(cache.Existed(val1));
 
-    cache.Put(val2);
-    ASSERT_TRUE(cache.Existed(val0));
-    ASSERT_TRUE(cache.Existed(val1));
-    ASSERT_TRUE(cache.Existed(val2));
+  cache.Put(val2);
+  ASSERT_TRUE(cache.Existed(val0));
+  ASSERT_TRUE(cache.Existed(val1));
+  ASSERT_TRUE(cache.Existed(val2));
 
-    cache.Put(val3);
-    ASSERT_FALSE(cache.Existed(val0));
-    ASSERT_TRUE(cache.Existed(val1));
-    ASSERT_TRUE(cache.Existed(val2));
-    ASSERT_TRUE(cache.Existed(val3));
+  cache.Put(val3);
+  ASSERT_FALSE(cache.Existed(val0));
+  ASSERT_TRUE(cache.Existed(val1));
+  ASSERT_TRUE(cache.Existed(val2));
+  ASSERT_TRUE(cache.Existed(val3));
 
-    cache.Put(val2);
-    ASSERT_TRUE(cache.Existed(val1));
-    ASSERT_TRUE(cache.Existed(val2));
-    ASSERT_TRUE(cache.Existed(val3));
+  cache.Put(val2);
+  ASSERT_TRUE(cache.Existed(val1));
+  ASSERT_TRUE(cache.Existed(val2));
+  ASSERT_TRUE(cache.Existed(val3));
 
-    cache.Put(val1);
-    ASSERT_TRUE(cache.Existed(val1));
-    ASSERT_TRUE(cache.Existed(val2));
-    ASSERT_TRUE(cache.Existed(val3));
+  cache.Put(val1);
+  ASSERT_TRUE(cache.Existed(val1));
+  ASSERT_TRUE(cache.Existed(val2));
+  ASSERT_TRUE(cache.Existed(val3));
 
-    cache.Put(val4);
-    ASSERT_FALSE(cache.Existed(val0));
-    ASSERT_TRUE(cache.Existed(val1));
-    ASSERT_TRUE(cache.Existed(val2));
-    ASSERT_FALSE(cache.Existed(val3));
-    ASSERT_TRUE(cache.Existed(val4));
+  cache.Put(val4);
+  ASSERT_FALSE(cache.Existed(val0));
+  ASSERT_TRUE(cache.Existed(val1));
+  ASSERT_TRUE(cache.Existed(val2));
+  ASSERT_FALSE(cache.Existed(val3));
+  ASSERT_TRUE(cache.Existed(val4));
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -28,124 +28,113 @@ namespace OHOS::Ace {
  */
 class AnimatableFloat final {
 public:
-    AnimatableFloat() = default;
-    explicit AnimatableFloat(float value, const AnimationOption& option = AnimationOption())
-        : value_(value), animationOption_(option) {}
-    ~AnimatableFloat() = default;
-    using RenderNodeAnimationCallback = std::function<void()>;
+  AnimatableFloat() = default;
+  explicit AnimatableFloat(float value,
+                           const AnimationOption &option = AnimationOption())
+      : value_(value), animationOption_(option) {}
+  ~AnimatableFloat() = default;
+  using RenderNodeAnimationCallback = std::function<void()>;
 
-    void SetContextAndCallback(const WeakPtr<PipelineBase>& context, RenderNodeAnimationCallback&& callback)
-    {
-        context_ = context;
-        animationCallback_ = std::move(callback);
+  void SetContextAndCallback(const WeakPtr<PipelineBase> &context,
+                             RenderNodeAnimationCallback &&callback) {
+    context_ = context;
+    animationCallback_ = std::move(callback);
+  }
+
+  float GetValue() const { return value_; }
+
+  void SetValue(float value) { value_ = value; }
+
+  AnimationOption GetAnimationOption() const { return animationOption_; }
+
+  void SetAnimationOption(const AnimationOption &option) {
+    animationOption_ = option;
+  }
+
+  bool operator==(const AnimatableFloat &animFloat) const {
+    return NearEqual(value_, animFloat.GetValue());
+  }
+
+  bool operator!=(const AnimatableFloat &animFloat) const {
+    return !operator==(animFloat);
+  }
+
+  AnimatableFloat &operator=(const AnimatableFloat &newValue) {
+    SetAnimationOption(newValue.GetAnimationOption());
+    auto pipelineContext = context_.Upgrade();
+    if (NearEqual(value_, std::numeric_limits<float>::max()) ||
+        NearEqual(value_, newValue.GetValue()) || !pipelineContext ||
+        !animationCallback_) {
+      SetValue(newValue.GetValue());
+      return *this;
     }
 
-    float GetValue() const
-    {
-        return value_;
+    AnimationOption explicitAnim;
+    if (pipelineContext) {
+      explicitAnim = pipelineContext->GetExplicitAnimationOption();
     }
 
-    void SetValue(float value)
-    {
-        value_ = value;
+    // Animaiton has started already in previous update call.
+    if (NearEqual(animateToEndValue_, newValue.GetValue()) &&
+        explicitAnim.IsValid()) {
+      LOGW("Previous animateTo end value is same as new value.");
+      return *this;
     }
 
-    AnimationOption GetAnimationOption() const
-    {
-        return animationOption_;
+    if (explicitAnim.IsValid()) {
+      SetAnimationOption(explicitAnim);
+      AnimateTo(newValue.GetValue());
+    } else if (animationOption_.IsValid()) {
+      AnimateTo(newValue.GetValue());
+    } else {
+      SetValue(newValue.GetValue());
     }
-
-    void SetAnimationOption(const AnimationOption& option)
-    {
-        animationOption_ = option;
-    }
-
-    bool operator==(const AnimatableFloat& animFloat) const
-    {
-        return NearEqual(value_, animFloat.GetValue());
-    }
-
-    bool operator!=(const AnimatableFloat& animFloat) const
-    {
-        return !operator==(animFloat);
-    }
-
-    AnimatableFloat& operator=(const AnimatableFloat& newValue)
-    {
-        SetAnimationOption(newValue.GetAnimationOption());
-        auto pipelineContext = context_.Upgrade();
-        if (NearEqual(value_, std::numeric_limits<float>::max()) || NearEqual(value_, newValue.GetValue())
-            || !pipelineContext || !animationCallback_) {
-            SetValue(newValue.GetValue());
-            return *this;
-        }
-
-        AnimationOption explicitAnim;
-        if (pipelineContext) {
-            explicitAnim = pipelineContext->GetExplicitAnimationOption();
-        }
-
-        // Animaiton has started already in previous update call.
-        if (NearEqual(animateToEndValue_, newValue.GetValue()) && explicitAnim.IsValid()) {
-            LOGW("Previous animateTo end value is same as new value.");
-            return *this;
-        }
-
-        if (explicitAnim.IsValid()) {
-            SetAnimationOption(explicitAnim);
-            AnimateTo(newValue.GetValue());
-        } else if (animationOption_.IsValid()) {
-            AnimateTo(newValue.GetValue());
-        } else {
-            SetValue(newValue.GetValue());
-        }
-        return *this;
-    }
+    return *this;
+  }
 
 private:
-    void AnimateTo(float endValue)
-    {
-        animateToEndValue_ = endValue;
-        ResetController();
-        if (!animationController_) {
-            animationController_ = CREATE_ANIMATOR(context_);
-        }
-        RefPtr<CurveAnimation<float>> animation = AceType::MakeRefPtr<CurveAnimation<float>>(
-            GetValue(), endValue, animationOption_.GetCurve());
-        animation->AddListener(std::bind(&AnimatableFloat::OnAnimationCallback, this, std::placeholders::_1));
-
-        animationController_->AddInterpolator(animation);
-        animationController_->SetDuration(animationOption_.GetDuration());
-        animationController_->SetStartDelay(animationOption_.GetDelay());
-        animationController_->Play();
+  void AnimateTo(float endValue) {
+    animateToEndValue_ = endValue;
+    ResetController();
+    if (!animationController_) {
+      animationController_ = CREATE_ANIMATOR(context_);
     }
+    RefPtr<CurveAnimation<float>> animation =
+        AceType::MakeRefPtr<CurveAnimation<float>>(GetValue(), endValue,
+                                                   animationOption_.GetCurve());
+    animation->AddListener(std::bind(&AnimatableFloat::OnAnimationCallback,
+                                     this, std::placeholders::_1));
 
-    void ResetController()
-    {
-        if (animationController_) {
-            if (!animationController_->IsStopped()) {
-                animationController_->Stop();
-            }
-            animationController_->ClearInterpolators();
-            animationController_.Reset();
-        }
-    }
+    animationController_->AddInterpolator(animation);
+    animationController_->SetDuration(animationOption_.GetDuration());
+    animationController_->SetStartDelay(animationOption_.GetDelay());
+    animationController_->Play();
+  }
 
-    void OnAnimationCallback(float value)
-    {
-        SetValue(value);
-        if (animationCallback_) {
-            animationCallback_();
-        }
+  void ResetController() {
+    if (animationController_) {
+      if (!animationController_->IsStopped()) {
+        animationController_->Stop();
+      }
+      animationController_->ClearInterpolators();
+      animationController_.Reset();
     }
+  }
+
+  void OnAnimationCallback(float value) {
+    SetValue(value);
+    if (animationCallback_) {
+      animationCallback_();
+    }
+  }
 
 private:
-    float value_ = std::numeric_limits<float>::max();
-    AnimationOption animationOption_;
-    RefPtr<Animator> animationController_;
-    WeakPtr<PipelineBase> context_;
-    RenderNodeAnimationCallback animationCallback_;
-    float animateToEndValue_ = -1.0f;
+  float value_ = std::numeric_limits<float>::max();
+  AnimationOption animationOption_;
+  RefPtr<Animator> animationController_;
+  WeakPtr<PipelineBase> context_;
+  RenderNodeAnimationCallback animationCallback_;
+  float animateToEndValue_ = -1.0f;
 };
 
 } // namespace OHOS::Ace

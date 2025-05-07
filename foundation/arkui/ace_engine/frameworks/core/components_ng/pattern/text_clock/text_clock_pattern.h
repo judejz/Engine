@@ -34,139 +34,132 @@
 
 namespace OHOS::Ace::NG {
 struct TextClockFormatElement {
-    char elementKey;
-    int32_t formatElementNum = 0;
-    std::string formatElement = "";
+  char elementKey;
+  int32_t formatElementNum = 0;
+  std::string formatElement = "";
 };
 
 using TimeCallback = std::function<void()>;
 class TextClockPattern : public Pattern, public TimeChangeListener {
-    DECLARE_ACE_TYPE(TextClockPattern, Pattern);
+  DECLARE_ACE_TYPE(TextClockPattern, Pattern);
 
 public:
-    TextClockPattern();
-    ~TextClockPattern() override = default;
+  TextClockPattern();
+  ~TextClockPattern() override = default;
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<TextClockLayoutProperty>();
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<TextClockLayoutProperty>();
+  }
+
+  RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override {
+    return MakeRefPtr<TextClockAccessibilityProperty>();
+  }
+
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<TextClockEventHub>();
+  }
+
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<TextClockLayoutAlgorithm>();
+  }
+
+  RefPtr<TextClockController> GetTextClockController() const {
+    return textClockController_;
+  }
+
+  int32_t GetTextId() {
+    if (!textId_.has_value()) {
+      textId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return textId_.value();
+  }
 
-    RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
-    {
-        return MakeRefPtr<TextClockAccessibilityProperty>();
+  void OnVisibleChange(bool isVisible) override;
+
+  void OnTimeChange() override;
+
+  void SetBuilderFunc(TextClockMakeCallback &&makeFunc) {
+    if (makeFunc == nullptr) {
+      makeFunc_ = std::nullopt;
+      contentModifierNode_ = nullptr;
+      OnModifyDone();
+      return;
     }
+    makeFunc_ = std::move(makeFunc);
+  }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<TextClockEventHub>();
-    }
+  bool UseContentModifier() const { return contentModifierNode_ != nullptr; }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<TextClockLayoutAlgorithm>();
-    }
+  int32_t GetBuilderId() { return nodeId_; }
 
-    RefPtr<TextClockController> GetTextClockController() const
-    {
-        return textClockController_;
-    }
-
-    int32_t GetTextId()
-    {
-        if (!textId_.has_value()) {
-            textId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return textId_.value();
-    }
-
-    void OnVisibleChange(bool isVisible) override;
-
-    void OnTimeChange() override;
-
-    void SetBuilderFunc(TextClockMakeCallback&& makeFunc)
-    {
-        if (makeFunc == nullptr) {
-            makeFunc_ = std::nullopt;
-            contentModifierNode_ = nullptr;
-            OnModifyDone();
-            return;
-        }
-        makeFunc_ = std::move(makeFunc);
-    }
-
-    bool UseContentModifier() const
-    {
-        return contentModifierNode_ != nullptr;
-    }
-
-    int32_t GetBuilderId()
-    {
-        return nodeId_;
-    }
-
-    ZeroPrefixType GetPrefixHour()
-    {
-        auto textClockLayoutProperty = GetLayoutProperty<TextClockLayoutProperty>();
-        CHECK_NULL_RETURN(textClockLayoutProperty, prefixHour_);
-        return textClockLayoutProperty->GetPrefixHourValue(ZeroPrefixType::AUTO);
-    }
+  ZeroPrefixType GetPrefixHour() {
+    auto textClockLayoutProperty = GetLayoutProperty<TextClockLayoutProperty>();
+    CHECK_NULL_RETURN(textClockLayoutProperty, prefixHour_);
+    return textClockLayoutProperty->GetPrefixHourValue(ZeroPrefixType::AUTO);
+  }
 
 private:
-    void OnModifyDone() override;
-    void OnAttachToFrameNode() override;
-    void OnDetachFromFrameNode(FrameNode* frameNode) override;
-    void OnLanguageConfigurationUpdate() override;
-    void DumpInfo() override;
-    void InitTextClockController();
+  void OnModifyDone() override;
+  void OnAttachToFrameNode() override;
+  void OnDetachFromFrameNode(FrameNode *frameNode) override;
+  void OnLanguageConfigurationUpdate() override;
+  void DumpInfo() override;
+  void InitTextClockController();
 
-    void InitUpdateTimeTextCallBack();
-    void UpdateTimeText(bool isTimeChange = false);
-    void RequestUpdateForNextSecond();
-    void FireChangeEvent() const;
-    std::string GetCurrentFormatDateTime();
-    std::string ParseDateTime(const std::string& dateTimeValue, int32_t week, int32_t month, int32_t hour);
-    void RegistVisibleAreaChangeCallback();
-    void OnVisibleAreaChange(bool visible);
-    static void UpdateTextLayoutProperty(
-        RefPtr<TextClockLayoutProperty>& layoutProperty, RefPtr<TextLayoutProperty>& textLayoutProperty);
-    void ParseInputFormat();
-    std::vector<std::string> ParseDateTimeValue(const std::string& strDateTimeValue);
-    void GetDateTimeIndex(const char& element, TextClockFormatElement& tempFormatElement);
-    static std::string GetAmPm(int32_t hour);
-    static std::string Abstract(const std::string& strSource, const bool& abstractItem);
-    static int32_t GetDigitNumber(const std::string& strSource);
-    static std::string GetWeek(const bool& isShortType, const int32_t& week);
-    static std::string GetMonth(int32_t month);
-    std::string SpliceDateTime(const std::vector<std::string>& curDateTime);
-    static std::string CheckDateTimeElement(const std::vector<std::string>& curDateTime, const char& element,
-        const int32_t& elementIndex, const bool& oneElement);
-    std::string AddZeroPrefix(const std::string& strTimeValue);
-    std::string RemoveZeroPrefix(const std::string& strTimeValue);
-    std::string GetFormat() const;
-    float GetHoursWest() const;
-    RefPtr<FrameNode> GetTextNode();
-    void FireBuilder();
-    RefPtr<FrameNode> BuildContentModifierNode();
+  void InitUpdateTimeTextCallBack();
+  void UpdateTimeText(bool isTimeChange = false);
+  void RequestUpdateForNextSecond();
+  void FireChangeEvent() const;
+  std::string GetCurrentFormatDateTime();
+  std::string ParseDateTime(const std::string &dateTimeValue, int32_t week,
+                            int32_t month, int32_t hour);
+  void RegistVisibleAreaChangeCallback();
+  void OnVisibleAreaChange(bool visible);
+  static void
+  UpdateTextLayoutProperty(RefPtr<TextClockLayoutProperty> &layoutProperty,
+                           RefPtr<TextLayoutProperty> &textLayoutProperty);
+  void ParseInputFormat();
+  std::vector<std::string>
+  ParseDateTimeValue(const std::string &strDateTimeValue);
+  void GetDateTimeIndex(const char &element,
+                        TextClockFormatElement &tempFormatElement);
+  static std::string GetAmPm(int32_t hour);
+  static std::string Abstract(const std::string &strSource,
+                              const bool &abstractItem);
+  static int32_t GetDigitNumber(const std::string &strSource);
+  static std::string GetWeek(const bool &isShortType, const int32_t &week);
+  static std::string GetMonth(int32_t month);
+  std::string SpliceDateTime(const std::vector<std::string> &curDateTime);
+  static std::string
+  CheckDateTimeElement(const std::vector<std::string> &curDateTime,
+                       const char &element, const int32_t &elementIndex,
+                       const bool &oneElement);
+  std::string AddZeroPrefix(const std::string &strTimeValue);
+  std::string RemoveZeroPrefix(const std::string &strTimeValue);
+  std::string GetFormat() const;
+  float GetHoursWest() const;
+  RefPtr<FrameNode> GetTextNode();
+  void FireBuilder();
+  RefPtr<FrameNode> BuildContentModifierNode();
 
-    std::optional<TextClockMakeCallback> makeFunc_ = std::nullopt;
-    RefPtr<FrameNode> contentModifierNode_ = nullptr;
-    int32_t nodeId_ = -1;
-    RefPtr<TextClockController> textClockController_;
-    float hourWest_ = 0.0f;
-    long timeValue_ = 0.0f;
-    std::optional<int32_t> textId_;
-    bool isStart_ = true;
-    bool is24H_ = SystemProperties::Is24HourClock();
-    bool isSetVisible_ = true;
-    bool isInVisibleArea_ = true;
-    bool isForm_ = false;
-    std::string prevTime_;
-    std::map<int32_t, TextClockFormatElement> formatElementMap_;
-    CancelableCallback<void()> delayTask_;
-    ZeroPrefixType prefixHour_ = ZeroPrefixType::AUTO;
+  std::optional<TextClockMakeCallback> makeFunc_ = std::nullopt;
+  RefPtr<FrameNode> contentModifierNode_ = nullptr;
+  int32_t nodeId_ = -1;
+  RefPtr<TextClockController> textClockController_;
+  float hourWest_ = 0.0f;
+  long timeValue_ = 0.0f;
+  std::optional<int32_t> textId_;
+  bool isStart_ = true;
+  bool is24H_ = SystemProperties::Is24HourClock();
+  bool isSetVisible_ = true;
+  bool isInVisibleArea_ = true;
+  bool isForm_ = false;
+  std::string prevTime_;
+  std::map<int32_t, TextClockFormatElement> formatElementMap_;
+  CancelableCallback<void()> delayTask_;
+  ZeroPrefixType prefixHour_ = ZeroPrefixType::AUTO;
 
-    ACE_DISALLOW_COPY_AND_MOVE(TextClockPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(TextClockPattern);
 };
 } // namespace OHOS::Ace::NG
 

@@ -34,58 +34,67 @@ namespace NetManagerStandard {
 class NetStatsService : public SystemAbility,
                         public NetStatsServiceStub,
                         public std::enable_shared_from_this<NetStatsService> {
-    DECLARE_DELAYED_SINGLETON(NetStatsService)
-    DECLARE_SYSTEM_ABILITY(NetStatsService)
+  DECLARE_DELAYED_SINGLETON(NetStatsService)
+  DECLARE_SYSTEM_ABILITY(NetStatsService)
 
 public:
-    void OnStart() override;
-    void OnStop() override;
-    void OnAddSystemAbility(int32_t systemAbilityId, const std::string &deviceId) override;
-    int32_t Dump(int32_t fd, const std::vector<std::u16string> &args) override;
-    int32_t GetIfaceRxBytes(uint64_t &stats, const std::string &interfaceName) override;
-    int32_t GetIfaceTxBytes(uint64_t &stats, const std::string &interfaceName) override;
-    int32_t GetCellularRxBytes(uint64_t &stats) override;
-    int32_t GetCellularTxBytes(uint64_t &stats) override;
-    int32_t GetAllRxBytes(uint64_t &stats) override;
-    int32_t GetAllTxBytes(uint64_t &stats) override;
-    int32_t GetUidRxBytes(uint64_t &stats, uint32_t uid) override;
-    int32_t GetUidTxBytes(uint64_t &stats, uint32_t uid) override;
-    int32_t GetAllStatsInfo(std::vector<NetStatsInfo> &infos) override;
-    int32_t GetAllSimStatsInfo(std::vector<NetStatsInfo> &infos) override;
-    int32_t GetTrafficStatsByNetwork(std::unordered_map<uint32_t, NetStatsInfo> &infos,
-                                     const sptr<NetStatsNetwork> &network) override;
-    int32_t GetTrafficStatsByUidNetwork(std::vector<NetStatsInfoSequence> &infos, uint32_t uid,
-                                        const sptr<NetStatsNetwork> &network) override;
-    int32_t SetAppStats(const PushStatsInfo &info) override;
-    int32_t RegisterNetStatsCallback(const sptr<INetStatsCallback> &callback) override;
-    int32_t UnregisterNetStatsCallback(const sptr<INetStatsCallback> &callback) override;
-    int32_t GetIfaceStatsDetail(const std::string &iface, uint64_t start, uint64_t end,
-                                NetStatsInfo &statsInfo) override;
-    int32_t GetUidStatsDetail(const std::string &iface, uint32_t uid, uint64_t start, uint64_t end,
-                              NetStatsInfo &statsInfo) override;
-    int32_t UpdateIfacesStats(const std::string &iface, uint64_t start, uint64_t end,
-                              const NetStatsInfo &stats) override;
-    int32_t UpdateStatsData() override;
-    int32_t ResetFactory() override;
-    int32_t GetCookieRxBytes(uint64_t &stats, uint64_t cookie) override;
-    int32_t GetCookieTxBytes(uint64_t &stats, uint64_t cookie) override;
+  void OnStart() override;
+  void OnStop() override;
+  void OnAddSystemAbility(int32_t systemAbilityId,
+                          const std::string &deviceId) override;
+  int32_t Dump(int32_t fd, const std::vector<std::u16string> &args) override;
+  int32_t GetIfaceRxBytes(uint64_t &stats,
+                          const std::string &interfaceName) override;
+  int32_t GetIfaceTxBytes(uint64_t &stats,
+                          const std::string &interfaceName) override;
+  int32_t GetCellularRxBytes(uint64_t &stats) override;
+  int32_t GetCellularTxBytes(uint64_t &stats) override;
+  int32_t GetAllRxBytes(uint64_t &stats) override;
+  int32_t GetAllTxBytes(uint64_t &stats) override;
+  int32_t GetUidRxBytes(uint64_t &stats, uint32_t uid) override;
+  int32_t GetUidTxBytes(uint64_t &stats, uint32_t uid) override;
+  int32_t GetAllStatsInfo(std::vector<NetStatsInfo> &infos) override;
+  int32_t GetAllSimStatsInfo(std::vector<NetStatsInfo> &infos) override;
+  int32_t
+  GetTrafficStatsByNetwork(std::unordered_map<uint32_t, NetStatsInfo> &infos,
+                           const sptr<NetStatsNetwork> &network) override;
+  int32_t
+  GetTrafficStatsByUidNetwork(std::vector<NetStatsInfoSequence> &infos,
+                              uint32_t uid,
+                              const sptr<NetStatsNetwork> &network) override;
+  int32_t SetAppStats(const PushStatsInfo &info) override;
+  int32_t
+  RegisterNetStatsCallback(const sptr<INetStatsCallback> &callback) override;
+  int32_t
+  UnregisterNetStatsCallback(const sptr<INetStatsCallback> &callback) override;
+  int32_t GetIfaceStatsDetail(const std::string &iface, uint64_t start,
+                              uint64_t end, NetStatsInfo &statsInfo) override;
+  int32_t GetUidStatsDetail(const std::string &iface, uint32_t uid,
+                            uint64_t start, uint64_t end,
+                            NetStatsInfo &statsInfo) override;
+  int32_t UpdateIfacesStats(const std::string &iface, uint64_t start,
+                            uint64_t end, const NetStatsInfo &stats) override;
+  int32_t UpdateStatsData() override;
+  int32_t ResetFactory() override;
+  int32_t GetCookieRxBytes(uint64_t &stats, uint64_t cookie) override;
+  int32_t GetCookieTxBytes(uint64_t &stats, uint64_t cookie) override;
 
 private:
-    bool Init();
-    void GetDumpMessage(std::string &message);
-    bool GetIfaceNamesFromManager(std::list<std::string> &ifaceNames);
+  bool Init();
+  void GetDumpMessage(std::string &message);
+  bool GetIfaceNamesFromManager(std::list<std::string> &ifaceNames);
 
 private:
-    enum ServiceRunningState {
-        STATE_STOPPED = 0,
-        STATE_RUNNING,
-    };
+  enum ServiceRunningState {
+    STATE_STOPPED = 0,
+    STATE_RUNNING,
+  };
 
-    bool registerToService_;
-    ServiceRunningState state_;
-    std::shared_ptr<NetStatsCallback> netStatsCallback_ = nullptr;
-    std::shared_ptr<NetStatsListener> subscriber_ = nullptr;
-    std::unique_ptr<NetStatsCached> netStatsCached_ = nullptr;
+  bool registerToService_;
+  ServiceRunningState state_;
+  std::shared_ptr<NetStatsCallback> netStatsCallback_ = nullptr;
+  std::shared_ptr<NetStatsListener> subscriber_ = nullptr;
+  std::unique_ptr<NetStatsCached> netStatsCached_ = nullptr;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

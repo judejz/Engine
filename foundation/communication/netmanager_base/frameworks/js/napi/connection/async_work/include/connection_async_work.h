@@ -22,123 +22,144 @@
 namespace OHOS::NetManagerStandard {
 class ConnectionAsyncWork final {
 public:
-    ConnectionAsyncWork() = delete;
+  ConnectionAsyncWork() = delete;
 
-    ~ConnectionAsyncWork() = delete;
+  ~ConnectionAsyncWork() = delete;
 
-    static void ExecGetDefaultNet(napi_env env, void *data);
+  static void ExecGetDefaultNet(napi_env env, void *data);
 
-    static void GetDefaultNetCallback(napi_env env, napi_status status, void *data);
+  static void GetDefaultNetCallback(napi_env env, napi_status status,
+                                    void *data);
 
-    static void ExecHasDefaultNet(napi_env env, void *data);
+  static void ExecHasDefaultNet(napi_env env, void *data);
 
-    static void HasDefaultNetCallback(napi_env env, napi_status status, void *data);
+  static void HasDefaultNetCallback(napi_env env, napi_status status,
+                                    void *data);
 
-    static void ExecIsDefaultNetMetered(napi_env env, void *data);
+  static void ExecIsDefaultNetMetered(napi_env env, void *data);
 
-    static void IsDefaultNetMeteredCallback(napi_env env, napi_status status, void *data);
+  static void IsDefaultNetMeteredCallback(napi_env env, napi_status status,
+                                          void *data);
 
-    static void ExecGetNetCapabilities(napi_env env, void *data);
+  static void ExecGetNetCapabilities(napi_env env, void *data);
 
-    static void GetNetCapabilitiesCallback(napi_env env, napi_status status, void *data);
+  static void GetNetCapabilitiesCallback(napi_env env, napi_status status,
+                                         void *data);
 
-    static void ExecGetConnectionProperties(napi_env env, void *data);
+  static void ExecGetConnectionProperties(napi_env env, void *data);
 
-    static void GetConnectionPropertiesCallback(napi_env env, napi_status status, void *data);
+  static void GetConnectionPropertiesCallback(napi_env env, napi_status status,
+                                              void *data);
+
+  static void ExecGetAddressesByName(napi_env env, void *data);
+
+  static void GetAddressesByNameCallback(napi_env env, napi_status status,
+                                         void *data);
+
+  static void ExecGetAllNets(napi_env env, void *data);
+
+  static void GetAllNetsCallback(napi_env env, napi_status status, void *data);
+
+  static void ExecEnableAirplaneMode(napi_env env, void *data);
+
+  static void EnableAirplaneModeCallback(napi_env env, napi_status status,
+                                         void *data);
+
+  static void ExecDisableAirplaneMode(napi_env env, void *data);
+
+  static void DisableAirplaneModeCallback(napi_env env, napi_status status,
+                                          void *data);
+
+  static void ExecReportNetConnected(napi_env env, void *data);
+
+  static void ReportNetConnectedCallback(napi_env env, napi_status status,
+                                         void *data);
+
+  static void ExecReportNetDisconnected(napi_env env, void *data);
+
+  static void ReportNetDisconnectedCallback(napi_env env, napi_status status,
+                                            void *data);
+
+  static void ExecGetDefaultHttpProxy(napi_env env, void *data);
+
+  static void GetDefaultHttpProxyCallback(napi_env env, napi_status status,
+                                          void *data);
+
+  static void ExecGetGlobalHttpProxy(napi_env env, void *data);
+
+  static void GetGlobalHttpProxyCallback(napi_env env, napi_status status,
+                                         void *data);
+
+  static void ExecSetGlobalHttpProxy(napi_env env, void *data);
+
+  static void SetGlobalHttpProxyCallback(napi_env env, napi_status status,
+                                         void *data);
+
+  static void ExecGetAppNet(napi_env env, void *data);
+
+  static void GetAppNetCallback(napi_env env, napi_status status, void *data);
+
+  static void ExecSetAppNet(napi_env env, void *data);
+
+  static void SetAppNetCallback(napi_env env, napi_status status, void *data);
+
+  static void ExecSetCustomDNSRule(napi_env env, void *data);
+
+  static void SetCustomDNSRuleCallback(napi_env env, napi_status status,
+                                       void *data);
+
+  static void ExecDeleteCustomDNSRule(napi_env env, void *data);
+
+  static void DeleteCustomDNSRuleCallback(napi_env env, napi_status status,
+                                          void *data);
+
+  static void ExecDeleteCustomDNSRules(napi_env env, void *data);
+
+  static void DeleteCustomDNSRulesCallback(napi_env env, napi_status status,
+                                           void *data);
+
+  static void ExecFactoryResetNetwork(napi_env env, void *data);
+
+  static void FactoryResetNetworkCallback(napi_env env, napi_status status,
+                                          void *data);
+
+  class NetHandleAsyncWork final {
+  public:
+    NetHandleAsyncWork() = delete;
+
+    ~NetHandleAsyncWork() = delete;
+
+    static void ExecGetAddressByName(napi_env env, void *data);
+
+    static void GetAddressByNameCallback(napi_env env, napi_status status,
+                                         void *data);
 
     static void ExecGetAddressesByName(napi_env env, void *data);
 
-    static void GetAddressesByNameCallback(napi_env env, napi_status status, void *data);
+    static void GetAddressesByNameCallback(napi_env env, napi_status status,
+                                           void *data);
 
-    static void ExecGetAllNets(napi_env env, void *data);
+    static void ExecBindSocket(napi_env env, void *data);
 
-    static void GetAllNetsCallback(napi_env env, napi_status status, void *data);
+    static void BindSocketCallback(napi_env env, napi_status status,
+                                   void *data);
+  };
 
-    static void ExecEnableAirplaneMode(napi_env env, void *data);
+  class NetConnectionAsyncWork final {
+  public:
+    NetConnectionAsyncWork() = delete;
 
-    static void EnableAirplaneModeCallback(napi_env env, napi_status status, void *data);
+    ~NetConnectionAsyncWork() = delete;
 
-    static void ExecDisableAirplaneMode(napi_env env, void *data);
+    static void ExecRegister(napi_env env, void *data);
 
-    static void DisableAirplaneModeCallback(napi_env env, napi_status status, void *data);
+    static void RegisterCallback(napi_env env, napi_status status, void *data);
 
-    static void ExecReportNetConnected(napi_env env, void *data);
+    static void ExecUnregister(napi_env env, void *data);
 
-    static void ReportNetConnectedCallback(napi_env env, napi_status status, void *data);
-
-    static void ExecReportNetDisconnected(napi_env env, void *data);
-
-    static void ReportNetDisconnectedCallback(napi_env env, napi_status status, void *data);
-
-    static void ExecGetDefaultHttpProxy(napi_env env, void *data);
-
-    static void GetDefaultHttpProxyCallback(napi_env env, napi_status status, void *data);
-
-    static void ExecGetGlobalHttpProxy(napi_env env, void *data);
-
-    static void GetGlobalHttpProxyCallback(napi_env env, napi_status status, void *data);
-
-    static void ExecSetGlobalHttpProxy(napi_env env, void *data);
-
-    static void SetGlobalHttpProxyCallback(napi_env env, napi_status status, void *data);
-
-    static void ExecGetAppNet(napi_env env, void *data);
-
-    static void GetAppNetCallback(napi_env env, napi_status status, void *data);
-
-    static void ExecSetAppNet(napi_env env, void *data);
-
-    static void SetAppNetCallback(napi_env env, napi_status status, void *data);
-
-    static void ExecSetCustomDNSRule(napi_env env, void *data);
-
-    static void SetCustomDNSRuleCallback(napi_env env, napi_status status, void *data);
-
-    static void ExecDeleteCustomDNSRule(napi_env env, void *data);
-
-    static void DeleteCustomDNSRuleCallback(napi_env env, napi_status status, void *data);
-
-    static void ExecDeleteCustomDNSRules(napi_env env, void *data);
-
-    static void DeleteCustomDNSRulesCallback(napi_env env, napi_status status, void *data);
-
-    static void ExecFactoryResetNetwork(napi_env env, void *data);
-
-    static void FactoryResetNetworkCallback(napi_env env, napi_status status, void *data);
-
-    class NetHandleAsyncWork final {
-    public:
-        NetHandleAsyncWork() = delete;
-
-        ~NetHandleAsyncWork() = delete;
-
-        static void ExecGetAddressByName(napi_env env, void *data);
-
-        static void GetAddressByNameCallback(napi_env env, napi_status status, void *data);
-
-        static void ExecGetAddressesByName(napi_env env, void *data);
-
-        static void GetAddressesByNameCallback(napi_env env, napi_status status, void *data);
-
-        static void ExecBindSocket(napi_env env, void *data);
-
-        static void BindSocketCallback(napi_env env, napi_status status, void *data);
-    };
-
-    class NetConnectionAsyncWork final {
-    public:
-        NetConnectionAsyncWork() = delete;
-
-        ~NetConnectionAsyncWork() = delete;
-
-        static void ExecRegister(napi_env env, void *data);
-
-        static void RegisterCallback(napi_env env, napi_status status, void *data);
-
-        static void ExecUnregister(napi_env env, void *data);
-
-        static void UnregisterCallback(napi_env env, napi_status status, void *data);
-    };
+    static void UnregisterCallback(napi_env env, napi_status status,
+                                   void *data);
+  };
 };
 } // namespace OHOS::NetManagerStandard
 

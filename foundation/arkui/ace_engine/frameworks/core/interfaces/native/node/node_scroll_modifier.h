@@ -19,18 +19,18 @@
 #include "core/interfaces/native/node/node_api.h"
 
 namespace OHOS::Ace::NG::NodeModifier {
-const ArkUIScrollModifier* GetScrollModifier();
-const CJUIScrollModifier* GetCJUIScrollModifier();
+const ArkUIScrollModifier *GetScrollModifier();
+const CJUIScrollModifier *GetCJUIScrollModifier();
 
-void SetOnScroll(ArkUINodeHandle node, void* extraParam);
-void SetOnScrollFrameBegin(ArkUINodeHandle node, void* extraParam);
-void SetScrollOnWillScroll(ArkUINodeHandle node, void* extraParam);
-void SetScrollOnDidScroll(ArkUINodeHandle node, void* extraParam);
-void SetOnScrollStart(ArkUINodeHandle node, void* extraParam);
-void SetOnScrollStop(ArkUINodeHandle node, void* extraParam);
-void SetOnScrollEdge(ArkUINodeHandle node, void* extraParam);
-void SetOnScrollReachStart(ArkUINodeHandle node, void* extraParam);
-void SetOnScrollReachEnd(ArkUINodeHandle node, void* extraParam);
+void SetOnScroll(ArkUINodeHandle node, void *extraParam);
+void SetOnScrollFrameBegin(ArkUINodeHandle node, void *extraParam);
+void SetScrollOnWillScroll(ArkUINodeHandle node, void *extraParam);
+void SetScrollOnDidScroll(ArkUINodeHandle node, void *extraParam);
+void SetOnScrollStart(ArkUINodeHandle node, void *extraParam);
+void SetOnScrollStop(ArkUINodeHandle node, void *extraParam);
+void SetOnScrollEdge(ArkUINodeHandle node, void *extraParam);
+void SetOnScrollReachStart(ArkUINodeHandle node, void *extraParam);
+void SetOnScrollReachEnd(ArkUINodeHandle node, void *extraParam);
 
 void ResetOnScroll(ArkUINodeHandle node);
 void ResetOnScrollFrameBegin(ArkUINodeHandle node);
@@ -41,20 +41,20 @@ void ResetOnScrollStop(ArkUINodeHandle node);
 void ResetOnScrollEdge(ArkUINodeHandle node);
 void ResetOnScrollReachStart(ArkUINodeHandle node);
 void ResetOnScrollReachEnd(ArkUINodeHandle node);
-void SetScrollOnScrollStart(ArkUINodeHandle node, void* callback);
+void SetScrollOnScrollStart(ArkUINodeHandle node, void *callback);
 void ResetScrollOnScrollStart(ArkUINodeHandle node);
-void SetScrollOnScrollEnd(ArkUINodeHandle node, void* callback);
+void SetScrollOnScrollEnd(ArkUINodeHandle node, void *callback);
 void ResetScrollOnScrollEnd(ArkUINodeHandle node);
-void SetScrollOnScrollStop(ArkUINodeHandle node, void* callback);
+void SetScrollOnScrollStop(ArkUINodeHandle node, void *callback);
 void ResetScrollOnScrollStop(ArkUINodeHandle node);
-void SetScrollOnScroll(ArkUINodeHandle node, void* callback);
+void SetScrollOnScroll(ArkUINodeHandle node, void *callback);
 void ResetScrollOnScroll(ArkUINodeHandle node);
-void SetScrollOnScrollEdge(ArkUINodeHandle node, void* callback);
+void SetScrollOnScrollEdge(ArkUINodeHandle node, void *callback);
 void ResetScrollOnScrollEdge(ArkUINodeHandle node);
-void SetScrollOnDidScrollCallBack(ArkUINodeHandle node, void* callback);
-void SetOnScrollFrameBeginCallBack(ArkUINodeHandle node, void* extraParam);
+void SetScrollOnDidScrollCallBack(ArkUINodeHandle node, void *callback);
+void SetOnScrollFrameBeginCallBack(ArkUINodeHandle node, void *extraParam);
 void ResetOnScrollFrameBeginCallBack(ArkUINodeHandle node);
-void SetScrollOnWillScrollCallBack(ArkUINodeHandle node, void* extraParam);
+void SetScrollOnWillScrollCallBack(ArkUINodeHandle node, void *extraParam);
 void ResetScrollOnWillScrollCallBack(ArkUINodeHandle node);
 } // namespace OHOS::Ace::NG::NodeModifier
 #endif // FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_NODE_SCROLL_MODIFIER_H

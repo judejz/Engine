@@ -24,16 +24,15 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT ColumnSplitComponent : public SplitContainerComponent {
-    DECLARE_ACE_TYPE(ColumnSplitComponent, SplitContainerComponent)
+  DECLARE_ACE_TYPE(ColumnSplitComponent, SplitContainerComponent)
 
 public:
-    explicit ColumnSplitComponent(const std::list<RefPtr<Component>>& children)
-        : SplitContainerComponent(children, SplitType::COLUMN_SPLIT)
-    {}
-    ~ColumnSplitComponent() override = default;
+  explicit ColumnSplitComponent(const std::list<RefPtr<Component>> &children)
+      : SplitContainerComponent(children, SplitType::COLUMN_SPLIT) {}
+  ~ColumnSplitComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 };
 
 } // namespace OHOS::Ace

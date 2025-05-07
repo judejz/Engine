@@ -38,11 +38,10 @@ using RSModifier = Rosen::RSModifier;
 using RSNode = Rosen::RSNode;
 using RSAnimationTimingProtocol = Rosen::RSAnimationTimingProtocol;
 using RSAnimationTimingCurve = Rosen::RSAnimationTimingCurve;
-template<typename T>
+template <typename T>
 using RSAnimatableProperty = Rosen::RSAnimatableProperty<T>;
-template<typename T>
-using RSProperty = Rosen::RSProperty<T>;
-template<typename T>
+template <typename T> using RSProperty = Rosen::RSProperty<T>;
+template <typename T>
 using RSAnimatableArithmetic = Rosen::RSAnimatableArithmetic<T>;
 using RSContentStyleModifier = Rosen::RSContentStyleModifier;
 using RSOverlayStyleModifier = Rosen::RSOverlayStyleModifier;
@@ -53,83 +52,82 @@ using RSPropertyBase = Rosen::RSPropertyBase;
 
 class ContentModifierAdapter : public RSContentStyleModifier {
 public:
-    ContentModifierAdapter() = default;
-    explicit ContentModifierAdapter(const RefPtr<Modifier>& modifier)
-        : modifier_(AceType::DynamicCast<ContentModifier>(modifier))
-    {}
-    ~ContentModifierAdapter() override = default;
+  ContentModifierAdapter() = default;
+  explicit ContentModifierAdapter(const RefPtr<Modifier> &modifier)
+      : modifier_(AceType::DynamicCast<ContentModifier>(modifier)) {}
+  ~ContentModifierAdapter() override = default;
 
-    void Draw(RSDrawingContext& context) const override;
+  void Draw(RSDrawingContext &context) const override;
 
-    void AttachProperties();
+  void AttachProperties();
 
 private:
-    WeakPtr<ContentModifier> modifier_;
-    bool hasAttached_ = false;
+  WeakPtr<ContentModifier> modifier_;
+  bool hasAttached_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ContentModifierAdapter);
+  ACE_DISALLOW_COPY_AND_MOVE(ContentModifierAdapter);
 };
 
-std::shared_ptr<RSModifier> ConvertContentModifier(const RefPtr<Modifier>& modifier);
-std::shared_ptr<RSModifier> ConvertOverlayModifier(const RefPtr<Modifier>& modifier);
-std::shared_ptr<RSModifier> ConvertForegroundModifier(const RefPtr<Modifier>& modifier);
+std::shared_ptr<RSModifier>
+ConvertContentModifier(const RefPtr<Modifier> &modifier);
+std::shared_ptr<RSModifier>
+ConvertOverlayModifier(const RefPtr<Modifier> &modifier);
+std::shared_ptr<RSModifier>
+ConvertForegroundModifier(const RefPtr<Modifier> &modifier);
 
 class OverlayModifierAdapter : public RSOverlayStyleModifier {
 public:
-    OverlayModifierAdapter() = default;
-    explicit OverlayModifierAdapter(const RefPtr<Modifier>& modifier)
-        : modifier_(AceType::DynamicCast<OverlayModifier>(modifier))
-    {}
-    ~OverlayModifierAdapter() override = default;
+  OverlayModifierAdapter() = default;
+  explicit OverlayModifierAdapter(const RefPtr<Modifier> &modifier)
+      : modifier_(AceType::DynamicCast<OverlayModifier>(modifier)) {}
+  ~OverlayModifierAdapter() override = default;
 
-    void Draw(RSDrawingContext& context) const override;
+  void Draw(RSDrawingContext &context) const override;
 
-    void AttachProperties();
+  void AttachProperties();
 
 private:
-    WeakPtr<OverlayModifier> modifier_;
-    bool hasAttached_ = false;
+  WeakPtr<OverlayModifier> modifier_;
+  bool hasAttached_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(OverlayModifierAdapter);
+  ACE_DISALLOW_COPY_AND_MOVE(OverlayModifierAdapter);
 };
 
 class ForegroundModifierAdapter : public RSForegroundStyleModifier {
 public:
-    ForegroundModifierAdapter() = default;
-    explicit ForegroundModifierAdapter(const RefPtr<Modifier>& modifier)
-        : modifier_(AceType::DynamicCast<ForegroundModifier>(modifier))
-    {}
-    ~ForegroundModifierAdapter() override = default;
+  ForegroundModifierAdapter() = default;
+  explicit ForegroundModifierAdapter(const RefPtr<Modifier> &modifier)
+      : modifier_(AceType::DynamicCast<ForegroundModifier>(modifier)) {}
+  ~ForegroundModifierAdapter() override = default;
 
-    void Draw(RSDrawingContext& context) const override;
+  void Draw(RSDrawingContext &context) const override;
 
-    void AttachProperties();
+  void AttachProperties();
 
 private:
-    WeakPtr<ForegroundModifier> modifier_;
-    bool hasAttached_ = false;
+  WeakPtr<ForegroundModifier> modifier_;
+  bool hasAttached_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ForegroundModifierAdapter);
+  ACE_DISALLOW_COPY_AND_MOVE(ForegroundModifierAdapter);
 };
 
 class RSNodeModifierImpl : public RSNodeModifier, public ModifierImpl {
 public:
-    RSNodeModifierImpl() = default;
-    virtual ~RSNodeModifierImpl() = default;
+  RSNodeModifierImpl() = default;
+  virtual ~RSNodeModifierImpl() = default;
 
-    void Modify(RSNode& target) const override {}
+  void Modify(RSNode &target) const override {}
 
-    void AddProperty(const RefPtr<PropertyBase>& property);
+  void AddProperty(const RefPtr<PropertyBase> &property);
 
-    std::shared_ptr<RSPropertyBase> GetProperty() const
-    {
-        return attachedProperty_;
-    }
+  std::shared_ptr<RSPropertyBase> GetProperty() const {
+    return attachedProperty_;
+  }
 
 private:
-    std::shared_ptr<RSPropertyBase> attachedProperty_;
+  std::shared_ptr<RSPropertyBase> attachedProperty_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(RSNodeModifierImpl);
+  ACE_DISALLOW_COPY_AND_MOVE(RSNodeModifierImpl);
 };
 
 } // namespace OHOS::Ace::NG

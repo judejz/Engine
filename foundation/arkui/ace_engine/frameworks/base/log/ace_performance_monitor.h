@@ -23,65 +23,70 @@
 namespace OHOS::Ace {
 
 enum class MonitorTag {
-    COMPONENT_CREATION = 0,
-    COMPONENT_LIFECYCLE,
-    COMPONENT_UPDATE,
-    JS_CALLBACK,
-    STATIC_API,
-    OTHER,
+  COMPONENT_CREATION = 0,
+  COMPONENT_LIFECYCLE,
+  COMPONENT_UPDATE,
+  JS_CALLBACK,
+  STATIC_API,
+  OTHER,
 };
 
 enum class MonitorStatus {
-    IDLE = 0,
-    RUNNING,
+  IDLE = 0,
+  RUNNING,
 };
 
-#define COMPONENT_CREATION_DURATION() ScopedMonitor scopedMonitor(MonitorTag::COMPONENT_CREATION)
-#define COMPONENT_LIFECYCLE_DURATION() ScopedMonitor scopedMonitor(MonitorTag::COMPONENT_LIFECYCLE)
-#define COMPONENT_UPDATE_DURATION() ScopedMonitor scopedMonitor(MonitorTag::COMPONENT_UPDATE)
-#define JS_CALLBACK_DURATION() ScopedMonitor scopedMonitor(MonitorTag::JS_CALLBACK)
-#define STATIC_API_DURATION() ScopedMonitor scopedMonitor(MonitorTag::STATIC_API)
+#define COMPONENT_CREATION_DURATION()                                          \
+  ScopedMonitor scopedMonitor(MonitorTag::COMPONENT_CREATION)
+#define COMPONENT_LIFECYCLE_DURATION()                                         \
+  ScopedMonitor scopedMonitor(MonitorTag::COMPONENT_LIFECYCLE)
+#define COMPONENT_UPDATE_DURATION()                                            \
+  ScopedMonitor scopedMonitor(MonitorTag::COMPONENT_UPDATE)
+#define JS_CALLBACK_DURATION()                                                 \
+  ScopedMonitor scopedMonitor(MonitorTag::JS_CALLBACK)
+#define STATIC_API_DURATION()                                                  \
+  ScopedMonitor scopedMonitor(MonitorTag::STATIC_API)
 #define OTHER_DURATION() ScopedMonitor scopedMonitor(MonitorTag::OTHER)
 
 typedef std::chrono::steady_clock::time_point TimePoint;
 
 class ScopedMonitor {
 public:
-    explicit ScopedMonitor(MonitorTag tag);
-    ~ScopedMonitor();
+  explicit ScopedMonitor(MonitorTag tag);
+  ~ScopedMonitor();
 
 private:
-    MonitorTag tag_;
-    TimePoint begin_;
-    TimePoint end_;
+  MonitorTag tag_;
+  TimePoint begin_;
+  TimePoint end_;
 };
 
 class ArkUIPerfMonitor {
 public:
-    static ArkUIPerfMonitor& GetInstance();
-    ArkUIPerfMonitor();
-    void StartPerf();
-    void FinishPerf();
-    void RecordTimeSlice(MonitorTag tag, int64_t duration);
-    void RecordStateMgmtNode(int64_t num);
-    void RecordLayoutNode(int64_t num = 1);
-    void RecordRenderNode(int64_t num = 1);
-    void RecordDisplaySyncRate(int32_t displaySyncRate);
-    void SetRecordingStatus(MonitorTag tag, MonitorStatus status);
+  static ArkUIPerfMonitor &GetInstance();
+  ArkUIPerfMonitor();
+  void StartPerf();
+  void FinishPerf();
+  void RecordTimeSlice(MonitorTag tag, int64_t duration);
+  void RecordStateMgmtNode(int64_t num);
+  void RecordLayoutNode(int64_t num = 1);
+  void RecordRenderNode(int64_t num = 1);
+  void RecordDisplaySyncRate(int32_t displaySyncRate);
+  void SetRecordingStatus(MonitorTag tag, MonitorStatus status);
 
 private:
-    void InitPerfMonitor();
-    void ClearPerfMonitor();
-    void FlushPerfMonitor();
-    std::map<MonitorTag, int64_t> timeSlice_;
-    int64_t propertyNum_;
-    int64_t stateMgmtNodeNum_;
-    int64_t layoutNodeNum_;
-    int64_t renderNodeNum_;
-    TimePoint begin_;
-    TimePoint end_;
-    int64_t monitorStatus_;
-    int32_t displaySyncRate_ = 0;
+  void InitPerfMonitor();
+  void ClearPerfMonitor();
+  void FlushPerfMonitor();
+  std::map<MonitorTag, int64_t> timeSlice_;
+  int64_t propertyNum_;
+  int64_t stateMgmtNodeNum_;
+  int64_t layoutNodeNum_;
+  int64_t renderNodeNum_;
+  TimePoint begin_;
+  TimePoint end_;
+  int64_t monitorStatus_;
+  int32_t displaySyncRate_ = 0;
 };
 } // namespace OHOS::Ace
 

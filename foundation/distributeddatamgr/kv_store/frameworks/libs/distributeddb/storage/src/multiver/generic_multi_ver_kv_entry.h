@@ -27,40 +27,40 @@
 namespace DistributedDB {
 class GenericMultiVerKvEntry : public MultiVerKvEntry {
 public:
-    GenericMultiVerKvEntry();
-    ~GenericMultiVerKvEntry() override;
-    DISABLE_COPY_ASSIGN_MOVE(GenericMultiVerKvEntry);
+  GenericMultiVerKvEntry();
+  ~GenericMultiVerKvEntry() override;
+  DISABLE_COPY_ASSIGN_MOVE(GenericMultiVerKvEntry);
 
-    int GetSerialData(std::vector<uint8_t> &data) const override;
+  int GetSerialData(std::vector<uint8_t> &data) const override;
 
-    int GetValueHash(std::vector<ValueSliceHash> &valueHashes) const override;
+  int GetValueHash(std::vector<ValueSliceHash> &valueHashes) const override;
 
-    void GetTimestamp(uint64_t &timestamp) const override;
-    void SetTimestamp(uint64_t timestamp) override;
+  void GetTimestamp(uint64_t &timestamp) const override;
+  void SetTimestamp(uint64_t timestamp) override;
 
-    void GetOriTimestamp(uint64_t &oriTimestamp) const;
-    void SetOriTimestamp(uint64_t oriTimestamp);
+  void GetOriTimestamp(uint64_t &oriTimestamp) const;
+  void SetOriTimestamp(uint64_t oriTimestamp);
 
-    int DeSerialData(const std::vector<uint8_t> &data);
+  int DeSerialData(const std::vector<uint8_t> &data);
 
-    int SetKey(const Key &key);
-    int GetKey(Key &key) const;
+  int SetKey(const Key &key);
+  int GetKey(Key &key) const;
 
-    int SetValue(const Value &value);
-    int GetValue(Value &value) const;
+  int SetValue(const Value &value);
+  int GetValue(Value &value) const;
 
-    void SetOperFlag(uint64_t flag);
-    void GetOperFlag(uint64_t &flag) const;
+  void SetOperFlag(uint64_t flag);
+  void GetOperFlag(uint64_t &flag) const;
 
-    void SetDataLength(uint32_t length);
-    uint32_t GetDataLength() const;
+  void SetDataLength(uint32_t length);
+  uint32_t GetDataLength() const;
 
 private:
-    std::vector<uint8_t> key_;
-    MultiVerValueObject valueObject_;
-    uint64_t operFlag_;
-    uint64_t timestamp_;
-    uint64_t oriTimestamp_;
+  std::vector<uint8_t> key_;
+  MultiVerValueObject valueObject_;
+  uint64_t operFlag_;
+  uint64_t timestamp_;
+  uint64_t oriTimestamp_;
 };
 } // namespace DistributedDB
 

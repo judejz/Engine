@@ -32,55 +32,54 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT PatternLockPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(PatternLockPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(PatternLockPaintMethod, NodePaintMethod)
 
 public:
-    PatternLockPaintMethod(const OffsetF& cellCenter, bool isMoveEventValid,
-        const std::vector<PatternLockCell>& choosePoint, const RefPtr<PatternLockModifier>& patternlockModifier)
-        : cellCenter_(cellCenter), isMoveEventValid_(isMoveEventValid), choosePoint_(choosePoint),
-          patternlockModifier_(patternlockModifier)
-    {}
+  PatternLockPaintMethod(const OffsetF &cellCenter, bool isMoveEventValid,
+                         const std::vector<PatternLockCell> &choosePoint,
+                         const RefPtr<PatternLockModifier> &patternlockModifier)
+      : cellCenter_(cellCenter), isMoveEventValid_(isMoveEventValid),
+        choosePoint_(choosePoint), patternlockModifier_(patternlockModifier) {}
 
-    ~PatternLockPaintMethod() override = default;
+  ~PatternLockPaintMethod() override = default;
 
-    RefPtr<Modifier> GetContentModifier(PaintWrapper* paintWrapper) override
-    {
-        CHECK_NULL_RETURN(patternlockModifier_, nullptr);
-        return patternlockModifier_;
-    }
+  RefPtr<Modifier> GetContentModifier(PaintWrapper *paintWrapper) override {
+    CHECK_NULL_RETURN(patternlockModifier_, nullptr);
+    return patternlockModifier_;
+  }
 
-    void UpdateContentModifier(PaintWrapper* paintWrapper) override;
+  void UpdateContentModifier(PaintWrapper *paintWrapper) override;
 
 private:
-    void GetThemeProp();
+  void GetThemeProp();
 
-    float sideLength_ = 0.0f;
-    float scaleActiveCircleRadius_ = 1.0f;
-    float scaleBackgroundCircleRadius_ = 1.0f;
-    float scaleWaveCircleRadiusStart_ = 1.0f;
-    float scaleWaveCircleRadiusEnd_ = 1.0f;
-    float hoverRadiusScale_ = 1.0f;
+  float sideLength_ = 0.0f;
+  float scaleActiveCircleRadius_ = 1.0f;
+  float scaleBackgroundCircleRadius_ = 1.0f;
+  float scaleWaveCircleRadiusStart_ = 1.0f;
+  float scaleWaveCircleRadiusEnd_ = 1.0f;
+  float hoverRadiusScale_ = 1.0f;
 
-    Dimension circleRadius_;
-    Color regularColor_;
-    Color selectedColor_;
-    Color activeColor_;
-    Color pathColor_;
-    Color wrongColor_;
-    Color correctColor_;
-    Color hoverColor_;
-    Color activeCircleColor_;
-    Dimension pathStrokeWidth_;
-    Dimension activeCircleRadius_;
-    Dimension backgroundCircleRadius_;
+  Dimension circleRadius_;
+  Color regularColor_;
+  Color selectedColor_;
+  Color activeColor_;
+  Color pathColor_;
+  Color wrongColor_;
+  Color correctColor_;
+  Color hoverColor_;
+  Color activeCircleColor_;
+  Dimension pathStrokeWidth_;
+  Dimension activeCircleRadius_;
+  Dimension backgroundCircleRadius_;
 
-    OffsetF cellCenter_;
-    bool isMoveEventValid_ = false;
-    bool enableWaveEffect_ = true;
-    std::vector<PatternLockCell> choosePoint_;
-    RefPtr<PatternLockModifier> patternlockModifier_;
+  OffsetF cellCenter_;
+  bool isMoveEventValid_ = false;
+  bool enableWaveEffect_ = true;
+  std::vector<PatternLockCell> choosePoint_;
+  RefPtr<PatternLockModifier> patternlockModifier_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(PatternLockPaintMethod);
+  ACE_DISALLOW_COPY_AND_MOVE(PatternLockPaintMethod);
 };
 } // namespace OHOS::Ace::NG
 

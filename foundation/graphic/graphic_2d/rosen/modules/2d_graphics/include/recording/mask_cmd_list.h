@@ -16,119 +16,128 @@
 #ifndef MASK_CMD_LIST_H
 #define MASK_CMD_LIST_H
 
-#include "recording/cmd_list.h"
-#include "draw_cmd.h"
-#include "recording/recording_handle.h"
-#include "draw/path.h"
 #include "draw/brush.h"
+#include "draw/path.h"
+#include "draw_cmd.h"
+#include "recording/cmd_list.h"
+#include "recording/recording_handle.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 
-
 /* OpItem */
 /**
  * @brief  Helper class for mask playback.
- *         Contains the playback context and a static mapping table: { OpItemType， OpItemPlaybackFunc }.
+ *         Contains the playback context and a static mapping table: {
+ * OpItemType， OpItemPlaybackFunc }.
  */
 class MaskPlayer {
 public:
-    MaskPlayer(std::shared_ptr<Path>& path, Brush& brush, const CmdList& cmdList);
-    MaskPlayer(std::shared_ptr<Path>& path, Brush& brush, Pen& pen, const CmdList& cmdList);
-    ~MaskPlayer() = default;
+  MaskPlayer(std::shared_ptr<Path> &path, Brush &brush, const CmdList &cmdList);
+  MaskPlayer(std::shared_ptr<Path> &path, Brush &brush, Pen &pen,
+             const CmdList &cmdList);
+  ~MaskPlayer() = default;
 
-    /**
-     * @brief  Obtain the corresponding func according to the type lookup mapping table
-     *         and then invoke the func to plays opItem back to mask which in context.
-     */
-    bool Playback(uint32_t type, const void* opItem, size_t leftOpAllocatorSize);
+  /**
+   * @brief  Obtain the corresponding func according to the type lookup mapping
+   * table and then invoke the func to plays opItem back to mask which in
+   * context.
+   */
+  bool Playback(uint32_t type, const void *opItem, size_t leftOpAllocatorSize);
 
-    std::shared_ptr<Path>& path_;
-    Brush& brush_;
-    Pen& pen_;
-    const CmdList& cmdList_;
+  std::shared_ptr<Path> &path_;
+  Brush &brush_;
+  Pen &pen_;
+  const CmdList &cmdList_;
 
-    using MaskPlaybackFunc = void(*)(MaskPlayer& palyer, const void* opItem, size_t leftOpAllocatorSize);
+  using MaskPlaybackFunc = void (*)(MaskPlayer &palyer, const void *opItem,
+                                    size_t leftOpAllocatorSize);
+
 private:
-    static std::unordered_map<uint32_t, MaskPlaybackFunc> opPlaybackFuncLUT_;
+  static std::unordered_map<uint32_t, MaskPlaybackFunc> opPlaybackFuncLUT_;
 };
 
 class DRAWING_API MaskCmdList : public CmdList {
 public:
-    MaskCmdList() = default;
-    ~MaskCmdList() override = default;
+  MaskCmdList() = default;
+  ~MaskCmdList() override = default;
 
-    uint32_t GetType() const override
-    {
-        return Type::MASK_CMD_LIST;
-    }
+  uint32_t GetType() const override { return Type::MASK_CMD_LIST; }
 
-    /**
-     * @brief         Creates a MaskCmdList with contiguous buffers.
-     * @param data    A contiguous buffers.
-     * @param isCopy  Whether to copy data or not.
-     */
-    static std::shared_ptr<MaskCmdList> CreateFromData(const CmdListData& data, bool isCopy = false);
+  /**
+   * @brief         Creates a MaskCmdList with contiguous buffers.
+   * @param data    A contiguous buffers.
+   * @param isCopy  Whether to copy data or not.
+   */
+  static std::shared_ptr<MaskCmdList> CreateFromData(const CmdListData &data,
+                                                     bool isCopy = false);
 
-    /**
-     * @brief  Calls the corresponding operations of all opitems in MaskCmdList to the mask.
-     */
-    bool Playback(std::shared_ptr<Path>& path, Brush& brush) const;
+  /**
+   * @brief  Calls the corresponding operations of all opitems in MaskCmdList to
+   * the mask.
+   */
+  bool Playback(std::shared_ptr<Path> &path, Brush &brush) const;
 
-    bool Playback(std::shared_ptr<Path>& path, Pen& pen, Brush& brush) const;
+  bool Playback(std::shared_ptr<Path> &path, Pen &pen, Brush &brush) const;
 
 private:
-    bool Playback(MaskPlayer &player) const;
+  bool Playback(MaskPlayer &player) const;
 };
 
 class MaskOpItem : public OpItem {
 public:
-    MaskOpItem(uint32_t type) : OpItem(type) {}
-    ~MaskOpItem() = default;
+  MaskOpItem(uint32_t type) : OpItem(type) {}
+  ~MaskOpItem() = default;
 
-    enum Type : uint32_t {
-        OPITEM_HEAD,
-        MASK_BRUSH_OPITEM,
-        MASK_PATH_OPITEM,
-        MASK_PEN_OPITEM
-    };
+  enum Type : uint32_t {
+    OPITEM_HEAD,
+    MASK_BRUSH_OPITEM,
+    MASK_PATH_OPITEM,
+    MASK_PEN_OPITEM
+  };
 };
 
 class MaskBrushOpItem : public MaskOpItem {
 public:
-    explicit MaskBrushOpItem(const BrushHandle& brushHandle);
-    ~MaskBrushOpItem() = default;
+  explicit MaskBrushOpItem(const BrushHandle &brushHandle);
+  ~MaskBrushOpItem() = default;
 
-    static void Playback(MaskPlayer& player, const void* opItem, size_t leftOpAllocatorSize);
+  static void Playback(MaskPlayer &player, const void *opItem,
+                       size_t leftOpAllocatorSize);
 
-    void Playback(Brush& brush, const CmdList& cmdList) const;
+  void Playback(Brush &brush, const CmdList &cmdList) const;
+
 private:
-    BrushHandle brushHandle_;
+  BrushHandle brushHandle_;
 };
 
 class MaskPenOpItem : public MaskOpItem {
 public:
-    explicit MaskPenOpItem(const PenHandle& penHandle);
-    ~MaskPenOpItem() = default;
+  explicit MaskPenOpItem(const PenHandle &penHandle);
+  ~MaskPenOpItem() = default;
 
-    static void Playback(MaskPlayer& player, const void* opItem, size_t leftOpAllocatorSize);
+  static void Playback(MaskPlayer &player, const void *opItem,
+                       size_t leftOpAllocatorSize);
 
-    void Playback(Pen& pen, const CmdList& cmdList) const;
+  void Playback(Pen &pen, const CmdList &cmdList) const;
+
 private:
-    PenHandle penHandle_;
+  PenHandle penHandle_;
 };
 
 class MaskPathOpItem : public MaskOpItem {
 public:
-    explicit MaskPathOpItem(const OpDataHandle& pathHandle);
-    ~MaskPathOpItem() = default;
+  explicit MaskPathOpItem(const OpDataHandle &pathHandle);
+  ~MaskPathOpItem() = default;
 
-    static void Playback(MaskPlayer& player, const void* opItem, size_t leftOpAllocatorSize);
+  static void Playback(MaskPlayer &player, const void *opItem,
+                       size_t leftOpAllocatorSize);
 
-    void Playback(std::shared_ptr<Path>& path, const CmdList& cmdList) const;
+  void Playback(std::shared_ptr<Path> &path, const CmdList &cmdList) const;
+
 private:
-    OpDataHandle pathHandle_;
+  OpDataHandle pathHandle_;
 };
 } // namespace Drawing
 } // namespace Rosen

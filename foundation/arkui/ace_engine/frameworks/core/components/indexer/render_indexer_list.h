@@ -21,12 +21,12 @@
 namespace OHOS::Ace {
 
 class RenderIndexerList : public RenderNode {
-    DECLARE_ACE_TYPE(RenderIndexerList, RenderNode);
+  DECLARE_ACE_TYPE(RenderIndexerList, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 }; // class RenderBox
 
 } // namespace OHOS::Ace

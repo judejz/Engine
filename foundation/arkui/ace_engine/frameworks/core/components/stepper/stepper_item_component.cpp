@@ -20,32 +20,30 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> StepperItemComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<StepperItemElement>();
+RefPtr<Element> StepperItemComponent::CreateElement() {
+  return AceType::MakeRefPtr<StepperItemElement>();
 }
 
-RefPtr<RenderNode> StepperItemComponent::CreateRenderNode()
-{
-    return RenderStepperItem::Create();
+RefPtr<RenderNode> StepperItemComponent::CreateRenderNode() {
+  return RenderStepperItem::Create();
 }
 
-RefPtr<StepperItemComponent> StepperItemComponent::GetStepperItem(const RefPtr<Component>& component)
-{
-    // find stepperItem from composed component
-    RefPtr<Component> item = component;
-    while (item) {
-        auto itemComponent = AceType::DynamicCast<StepperItemComponent>(item);
-        if (itemComponent) {
-            return itemComponent;
-        }
-        auto parent = AceType::DynamicCast<SingleChild>(item);
-        if (!parent) {
-            return nullptr;
-        }
-        item = parent->GetChild();
+RefPtr<StepperItemComponent>
+StepperItemComponent::GetStepperItem(const RefPtr<Component> &component) {
+  // find stepperItem from composed component
+  RefPtr<Component> item = component;
+  while (item) {
+    auto itemComponent = AceType::DynamicCast<StepperItemComponent>(item);
+    if (itemComponent) {
+      return itemComponent;
     }
-    return nullptr;
+    auto parent = AceType::DynamicCast<SingleChild>(item);
+    if (!parent) {
+      return nullptr;
+    }
+    item = parent->GetChild();
+  }
+  return nullptr;
 }
 
 } // namespace OHOS::Ace

@@ -21,10 +21,13 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
-using VectorFloat64Ptr = void*;
+using VectorFloat64Ptr = void *;
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkPolygonCreate(double width, int32_t widthUnit, double height, int32_t heightUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkPolygonSetPoints(VectorFloat64Ptr xPointVec, VectorFloat64Ptr yPointVec);
+CJ_EXPORT void FfiOHOSAceFrameworkPolygonCreate(double width, int32_t widthUnit,
+                                                double height,
+                                                int32_t heightUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkPolygonSetPoints(VectorFloat64Ptr xPointVec,
+                                                   VectorFloat64Ptr yPointVec);
 };
 #endif

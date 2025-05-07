@@ -31,69 +31,71 @@ namespace OHOS {
 namespace Rosen {
 
 enum InterpolatorType : uint16_t {
-    LINEAR = 1,
-    CUSTOM,
-    CUBIC_BEZIER,
-    SPRING,
-    STEPS,
+  LINEAR = 1,
+  CUSTOM,
+  CUBIC_BEZIER,
+  SPRING,
+  STEPS,
 };
 
 class RSB_EXPORT RSInterpolator : public Parcelable {
 public:
-    static RSB_EXPORT const std::shared_ptr<RSInterpolator> DEFAULT;
-    ~RSInterpolator() override = default;
+  static RSB_EXPORT const std::shared_ptr<RSInterpolator> DEFAULT;
+  ~RSInterpolator() override = default;
 
-    bool Marshalling(Parcel& parcel) const override = 0;
-    [[nodiscard]] static RSB_EXPORT std::shared_ptr<RSInterpolator> Unmarshalling(Parcel& parcel);
+  bool Marshalling(Parcel &parcel) const override = 0;
+  [[nodiscard]] static RSB_EXPORT std::shared_ptr<RSInterpolator>
+  Unmarshalling(Parcel &parcel);
 
-    float Interpolate(float input);
-    virtual InterpolatorType GetType() = 0;
+  float Interpolate(float input);
+  virtual InterpolatorType GetType() = 0;
+
 protected:
-    RSInterpolator();
-    RSInterpolator(uint64_t id) : id_(id) {};
-    uint64_t id_ { 0 };
+  RSInterpolator();
+  RSInterpolator(uint64_t id) : id_(id){};
+  uint64_t id_{0};
 
 private:
-    virtual float InterpolateImpl(float input) const = 0;
-    static uint64_t GenerateId();
-    float prevInput_ { -1.0f };
-    float prevOutput_ { -1.0f };
+  virtual float InterpolateImpl(float input) const = 0;
+  static uint64_t GenerateId();
+  float prevInput_{-1.0f};
+  float prevOutput_{-1.0f};
 };
 
 class RSB_EXPORT LinearInterpolator : public RSInterpolator {
 public:
-    LinearInterpolator() = default;
-    ~LinearInterpolator() override = default;
+  LinearInterpolator() = default;
+  ~LinearInterpolator() override = default;
 
-    bool Marshalling(Parcel& parcel) const override;
-    [[nodiscard]] static LinearInterpolator* Unmarshalling(Parcel& parcel);
+  bool Marshalling(Parcel &parcel) const override;
+  [[nodiscard]] static LinearInterpolator *Unmarshalling(Parcel &parcel);
 
-    InterpolatorType GetType() override { return InterpolatorType::LINEAR; }
+  InterpolatorType GetType() override { return InterpolatorType::LINEAR; }
+
 private:
-    LinearInterpolator(uint64_t id) : RSInterpolator(id) {}
-    float InterpolateImpl(float input) const override
-    {
-        return input;
-    }
+  LinearInterpolator(uint64_t id) : RSInterpolator(id) {}
+  float InterpolateImpl(float input) const override { return input; }
 };
 
 class RSB_EXPORT RSCustomInterpolator : public RSInterpolator {
 public:
-    RSCustomInterpolator(const std::function<float(float)>& func, int duration);
-    ~RSCustomInterpolator() override = default;
+  RSCustomInterpolator(const std::function<float(float)> &func, int duration);
+  ~RSCustomInterpolator() override = default;
 
-    bool Marshalling(Parcel& parcel) const override;
-    [[nodiscard]] static RSCustomInterpolator* Unmarshalling(Parcel& parcel);
+  bool Marshalling(Parcel &parcel) const override;
+  [[nodiscard]] static RSCustomInterpolator *Unmarshalling(Parcel &parcel);
 
-    InterpolatorType GetType() override { return InterpolatorType::CUSTOM; }
+  InterpolatorType GetType() override { return InterpolatorType::CUSTOM; }
+
 private:
-    RSCustomInterpolator(uint64_t id, const std::vector<float>&& times, const std::vector<float>&& values);
-    float InterpolateImpl(float input) const override;
-    void Convert(int duration);
+  RSCustomInterpolator(uint64_t id, const std::vector<float> &&times,
+                       const std::vector<float> &&values);
+  float InterpolateImpl(float input) const override;
+  void Convert(int duration);
 
-    std::vector<float> times_;
-    std::vector<float> values_;
-    std::function<float(float)> interpolateFunc_;
+  std::vector<float> times_;
+  std::vector<float> values_;
+  std::function<float(float)> interpolateFunc_;
 };
 } // namespace Rosen
 } // namespace OHOS

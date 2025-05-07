@@ -22,33 +22,33 @@ using namespace OHOS::FFI;
 using namespace OHOS::Ace::Framework;
 
 extern "C" {
-void FfiOHOSAceFrameworkDataChangeListenerOnDataReloaded(int64_t listenerId)
-{
-    auto listener = FFIData::GetData<CJDataChangeListener>(listenerId);
-    listener->OnDataReloaded();
+void FfiOHOSAceFrameworkDataChangeListenerOnDataReloaded(int64_t listenerId) {
+  auto listener = FFIData::GetData<CJDataChangeListener>(listenerId);
+  listener->OnDataReloaded();
 }
 
-void FfiOHOSAceFrameworkDataChangeListenerOnDataAdded(int64_t listenerId, int64_t index)
-{
-    auto listener = FFIData::GetData<CJDataChangeListener>(listenerId);
-    listener->OnDataAdded(static_cast<size_t>(index));
+void FfiOHOSAceFrameworkDataChangeListenerOnDataAdded(int64_t listenerId,
+                                                      int64_t index) {
+  auto listener = FFIData::GetData<CJDataChangeListener>(listenerId);
+  listener->OnDataAdded(static_cast<size_t>(index));
 }
 
-void FfiOHOSAceFrameworkDataChangeListenerOnDataDeleted(int64_t listenerId, int64_t index)
-{
-    auto listener = FFIData::GetData<CJDataChangeListener>(listenerId);
-    listener->OnDataDeleted(static_cast<size_t>(index));
+void FfiOHOSAceFrameworkDataChangeListenerOnDataDeleted(int64_t listenerId,
+                                                        int64_t index) {
+  auto listener = FFIData::GetData<CJDataChangeListener>(listenerId);
+  listener->OnDataDeleted(static_cast<size_t>(index));
 }
 
-void FfiOHOSAceFrameworkDataChangeListenerOnDataChanged(int64_t listenerId, int64_t index)
-{
-    auto listener = FFIData::GetData<CJDataChangeListener>(listenerId);
-    listener->OnDataChanged(static_cast<size_t>(index));
+void FfiOHOSAceFrameworkDataChangeListenerOnDataChanged(int64_t listenerId,
+                                                        int64_t index) {
+  auto listener = FFIData::GetData<CJDataChangeListener>(listenerId);
+  listener->OnDataChanged(static_cast<size_t>(index));
 }
 
-void FfiOHOSAceFrameworkDataChangeListenerOnDataMoved(int64_t listenerId, int64_t from, int64_t to)
-{
-    auto listener = FFIData::GetData<CJDataChangeListener>(listenerId);
-    listener->OnDataMoved(static_cast<size_t>(from), static_cast<size_t>(to));
+void FfiOHOSAceFrameworkDataChangeListenerOnDataMoved(int64_t listenerId,
+                                                      int64_t from,
+                                                      int64_t to) {
+  auto listener = FFIData::GetData<CJDataChangeListener>(listenerId);
+  listener->OnDataMoved(static_cast<size_t>(from), static_cast<size_t>(to));
 }
 }

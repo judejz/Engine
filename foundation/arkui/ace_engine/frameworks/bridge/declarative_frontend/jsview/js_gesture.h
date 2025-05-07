@@ -24,139 +24,138 @@
 
 namespace OHOS::Ace::Framework {
 class JSGesture : public virtual AceType {
-    DECLARE_ACE_TYPE(JSGesture, AceType);
+  DECLARE_ACE_TYPE(JSGesture, AceType);
 
 public:
-    JSGesture() = default;
-    ~JSGesture() override = default;
+  JSGesture() = default;
+  ~JSGesture() override = default;
 
-    enum class JSGestureEvent { ACTION, START, UPDATE, END, CANCEL };
+  enum class JSGestureEvent { ACTION, START, UPDATE, END, CANCEL };
 
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 
-    static void Create(const JSCallbackInfo& info);
-    static void Pop();
-    static void Finish();
+  static void Create(const JSCallbackInfo &info);
+  static void Pop();
+  static void Finish();
 
-    static void JsHandlerOnAction(const JSCallbackInfo& args);
-    static void JsHandlerOnActionStart(const JSCallbackInfo& args);
-    static void JsHandlerOnActionUpdate(const JSCallbackInfo& args);
-    static void JsHandlerOnActionEnd(const JSCallbackInfo& args);
-    static void JsHandlerOnActionCancel(const JSCallbackInfo& args);
-    static void JsHandlerOnGestureEvent(Ace::GestureEventAction action, const JSCallbackInfo& args);
-    static void SetTag(const JSCallbackInfo& args);
+  static void JsHandlerOnAction(const JSCallbackInfo &args);
+  static void JsHandlerOnActionStart(const JSCallbackInfo &args);
+  static void JsHandlerOnActionUpdate(const JSCallbackInfo &args);
+  static void JsHandlerOnActionEnd(const JSCallbackInfo &args);
+  static void JsHandlerOnActionCancel(const JSCallbackInfo &args);
+  static void JsHandlerOnGestureEvent(Ace::GestureEventAction action,
+                                      const JSCallbackInfo &args);
+  static void SetTag(const JSCallbackInfo &args);
 }; // JSGesture
 
 class JSTapGesture : public JSGesture {
-    DECLARE_ACE_TYPE(JSTapGesture, JSGesture);
+  DECLARE_ACE_TYPE(JSTapGesture, JSGesture);
 
 public:
-    JSTapGesture() = default;
-    ~JSTapGesture() override = default;
+  JSTapGesture() = default;
+  ~JSTapGesture() override = default;
 
-    static void Create(const JSCallbackInfo& args);
+  static void Create(const JSCallbackInfo &args);
 };
 
 class JSLongPressGesture : public JSGesture {
-    DECLARE_ACE_TYPE(JSLongPressGesture, JSGesture);
+  DECLARE_ACE_TYPE(JSLongPressGesture, JSGesture);
 
 public:
-    JSLongPressGesture() = default;
-    ~JSLongPressGesture() override = default;
+  JSLongPressGesture() = default;
+  ~JSLongPressGesture() override = default;
 
-    static void Create(const JSCallbackInfo& args);
+  static void Create(const JSCallbackInfo &args);
 };
 
 class JSPanGestureOption final : public Referenced {
 public:
-    JSPanGestureOption() = default;
-    ~JSPanGestureOption() override = default;
+  JSPanGestureOption() = default;
+  ~JSPanGestureOption() override = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void Constructor(const JSCallbackInfo& args);
-    static void Destructor(JSPanGestureOption* panGestureOption);
-    void SetDirection(const JSCallbackInfo& args);
-    void SetDistance(const JSCallbackInfo& args);
-    void SetFingers(const JSCallbackInfo& args);
-    void GetDirection(const JSCallbackInfo& args);
+  static void JSBind(BindingTarget globalObj);
+  static void Constructor(const JSCallbackInfo &args);
+  static void Destructor(JSPanGestureOption *panGestureOption);
+  void SetDirection(const JSCallbackInfo &args);
+  void SetDistance(const JSCallbackInfo &args);
+  void SetFingers(const JSCallbackInfo &args);
+  void GetDirection(const JSCallbackInfo &args);
 
-    void SetPanGestureOption(const RefPtr<PanGestureOption>& panGestureOption)
-    {
-        panGestureOption_ = panGestureOption;
-    }
+  void SetPanGestureOption(const RefPtr<PanGestureOption> &panGestureOption) {
+    panGestureOption_ = panGestureOption;
+  }
 
-    RefPtr<PanGestureOption> GetPanGestureOption() const
-    {
-        return panGestureOption_;
-    }
+  RefPtr<PanGestureOption> GetPanGestureOption() const {
+    return panGestureOption_;
+  }
 
 private:
-    RefPtr<PanGestureOption> panGestureOption_;
+  RefPtr<PanGestureOption> panGestureOption_;
 };
 
 class JSPanGesture : public JSGesture {
-    DECLARE_ACE_TYPE(JSPanGesture, JSGesture);
+  DECLARE_ACE_TYPE(JSPanGesture, JSGesture);
 
 public:
-    JSPanGesture() = default;
-    ~JSPanGesture() override = default;
+  JSPanGesture() = default;
+  ~JSPanGesture() override = default;
 
-    static void Create(const JSCallbackInfo& args);
+  static void Create(const JSCallbackInfo &args);
 };
 
 class JSSwipeGesture : public JSGesture {
-    DECLARE_ACE_TYPE(JSSwipeGesture, JSGesture);
-public:
-    JSSwipeGesture() = default;
-    ~JSSwipeGesture() override = default;
+  DECLARE_ACE_TYPE(JSSwipeGesture, JSGesture);
 
-    static void Create(const JSCallbackInfo& args);
+public:
+  JSSwipeGesture() = default;
+  ~JSSwipeGesture() override = default;
+
+  static void Create(const JSCallbackInfo &args);
 };
 
 class JSPinchGesture : public JSGesture {
-    DECLARE_ACE_TYPE(JSPinchGesture, JSGesture);
+  DECLARE_ACE_TYPE(JSPinchGesture, JSGesture);
 
 public:
-    JSPinchGesture() = default;
-    ~JSPinchGesture() override = default;
+  JSPinchGesture() = default;
+  ~JSPinchGesture() override = default;
 
-    static void Create(const JSCallbackInfo& args);
+  static void Create(const JSCallbackInfo &args);
 };
 
 class JSRotationGesture : public JSGesture {
-    DECLARE_ACE_TYPE(JSRotationGesture, JSGesture);
+  DECLARE_ACE_TYPE(JSRotationGesture, JSGesture);
 
 public:
-    JSRotationGesture() = default;
-    ~JSRotationGesture() override = default;
+  JSRotationGesture() = default;
+  ~JSRotationGesture() override = default;
 
-    static void Create(const JSCallbackInfo& args);
+  static void Create(const JSCallbackInfo &args);
 };
 
 class JSGestureGroup : public JSGesture {
-    DECLARE_ACE_TYPE(JSGestureGroup, JSGesture);
+  DECLARE_ACE_TYPE(JSGestureGroup, JSGesture);
 
 public:
-    JSGestureGroup() = default;
-    ~JSGestureGroup() override = default;
+  JSGestureGroup() = default;
+  ~JSGestureGroup() override = default;
 
-    static void Create(const JSCallbackInfo& args);
+  static void Create(const JSCallbackInfo &args);
 };
 
 class JSParallelGesture : public JSGesture {
-    DECLARE_ACE_TYPE(JSParallelGesture, JSGesture)
+  DECLARE_ACE_TYPE(JSParallelGesture, JSGesture)
 public:
-    static void Create();
-    static void JSBind(BindingTarget globalObj);
+  static void Create();
+  static void JSBind(BindingTarget globalObj);
 };
 
 class JSTimeoutGesture : public JSGesture {
-    DECLARE_ACE_TYPE(JSTimeoutGesture, JSGesture)
+  DECLARE_ACE_TYPE(JSTimeoutGesture, JSGesture)
 public:
-    static void Create(const JSCallbackInfo& args);
-    static void Pop();
-    static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &args);
+  static void Pop();
+  static void JSBind(BindingTarget globalObj);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FOUNDATION_ACE_ACE_ENGINE_FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JSVIEW_JS_GESTURE_H
-

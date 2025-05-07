@@ -16,21 +16,22 @@
 #ifndef FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_CONTAINER_SPAN_H
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_CONTAINER_SPAN_H
 
-#include <functional>
-#include <optional>
 #include "base/geometry/calc_dimension.h"
 #include "base/geometry/dimension.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_container_base.h"
 #include "frameworks/core/components/common/properties/text_style.h"
+#include <functional>
+#include <optional>
 
 namespace OHOS::Ace::Framework {
 
 class JSContainerSpan : public JSContainerBase {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void SetTextBackgroundStyle(const JSCallbackInfo& info);
-    static TextBackgroundStyle ParseTextBackgroundStyle(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void SetTextBackgroundStyle(const JSCallbackInfo &info);
+  static TextBackgroundStyle
+  ParseTextBackgroundStyle(const JSCallbackInfo &info);
 };
 } // namespace OHOS::Ace::Framework
 

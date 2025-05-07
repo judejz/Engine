@@ -18,77 +18,70 @@
 #include "core/components_ng/pattern/search/search_event_hub.h"
 
 namespace OHOS::Ace::NG {
-RefPtr<FocusHub> SearchTextFieldPattern::GetFocusHub() const
-{
-    auto host = GetHost();
-    CHECK_NULL_RETURN(host, TextFieldPattern::GetFocusHub());
-    auto parentFrameNode = AceType::DynamicCast<FrameNode>(host->GetParent());
-    CHECK_NULL_RETURN(parentFrameNode, TextFieldPattern::GetFocusHub());
-    return parentFrameNode->GetOrCreateFocusHub();
+RefPtr<FocusHub> SearchTextFieldPattern::GetFocusHub() const {
+  auto host = GetHost();
+  CHECK_NULL_RETURN(host, TextFieldPattern::GetFocusHub());
+  auto parentFrameNode = AceType::DynamicCast<FrameNode>(host->GetParent());
+  CHECK_NULL_RETURN(parentFrameNode, TextFieldPattern::GetFocusHub());
+  return parentFrameNode->GetOrCreateFocusHub();
 }
 
-void SearchTextFieldPattern::PerformAction(TextInputAction action, bool forceCloseKeyboard)
-{
-    TAG_LOGI(AceLogTag::ACE_TEXT_FIELD, "Search PerformAction %{public}d", static_cast<int32_t>(action));
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    auto parentFrameNode = AceType::DynamicCast<FrameNode>(host->GetParent());
-    auto eventHub = parentFrameNode->GetEventHub<SearchEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->UpdateSubmitEvent(GetTextValue());
-    CloseKeyboard(forceCloseKeyboard);
-    FocusHub::LostFocusToViewRoot();
+void SearchTextFieldPattern::PerformAction(TextInputAction action,
+                                           bool forceCloseKeyboard) {
+  TAG_LOGI(AceLogTag::ACE_TEXT_FIELD, "Search PerformAction %{public}d",
+           static_cast<int32_t>(action));
+  auto host = GetHost();
+  CHECK_NULL_VOID(host);
+  auto parentFrameNode = AceType::DynamicCast<FrameNode>(host->GetParent());
+  auto eventHub = parentFrameNode->GetEventHub<SearchEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->UpdateSubmitEvent(GetTextValue());
+  CloseKeyboard(forceCloseKeyboard);
+  FocusHub::LostFocusToViewRoot();
 }
 
-TextInputAction SearchTextFieldPattern::GetDefaultTextInputAction() const
-{
-    return TextInputAction::SEARCH;
+TextInputAction SearchTextFieldPattern::GetDefaultTextInputAction() const {
+  return TextInputAction::SEARCH;
 }
 
-void SearchTextFieldPattern::InitDragEvent()
-{
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    host->SetDraggable(true);
-    TextFieldPattern::InitDragEvent();
+void SearchTextFieldPattern::InitDragEvent() {
+  auto host = GetHost();
+  CHECK_NULL_VOID(host);
+  host->SetDraggable(true);
+  TextFieldPattern::InitDragEvent();
 }
 
-void SearchTextFieldPattern::ApplyNormalTheme()
-{
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    auto renderContext = host->GetRenderContext();
-    CHECK_NULL_VOID(renderContext);
-    auto textFieldTheme = GetTheme();
-    CHECK_NULL_VOID(textFieldTheme);
-    if (!renderContext->HasBackgroundColor()) {
-        renderContext->UpdateBackgroundColor(textFieldTheme->GetBgColor());
-    }
+void SearchTextFieldPattern::ApplyNormalTheme() {
+  auto host = GetHost();
+  CHECK_NULL_VOID(host);
+  auto renderContext = host->GetRenderContext();
+  CHECK_NULL_VOID(renderContext);
+  auto textFieldTheme = GetTheme();
+  CHECK_NULL_VOID(textFieldTheme);
+  if (!renderContext->HasBackgroundColor()) {
+    renderContext->UpdateBackgroundColor(textFieldTheme->GetBgColor());
+  }
 }
 
-bool SearchTextFieldPattern::IsTextEditableForStylus() const
-{
-    auto host = GetHost();
-    CHECK_NULL_RETURN(host, false);
-    auto parentFrameNode = AceType::DynamicCast<FrameNode>(host->GetParent());
-    CHECK_NULL_RETURN(parentFrameNode, false);
-    auto focusHub = parentFrameNode->GetFocusHub();
-    CHECK_NULL_RETURN(focusHub, false);
-    if (!focusHub->IsFocusable() || !parentFrameNode->IsVisible()) {
-        return false;
-    }
-    auto renderContext = parentFrameNode->GetRenderContext();
-    CHECK_NULL_RETURN(renderContext, false);
-    auto opacity = renderContext->GetOpacity();
-    // if opacity is 0.0f, no need to hit frameNode.
-    if (NearZero(opacity.value_or(1.0f))) {
-        return false;
-    }
-    return true;
-}
-
-bool SearchTextFieldPattern::IsNeedProcessAutoFill()
-{
+bool SearchTextFieldPattern::IsTextEditableForStylus() const {
+  auto host = GetHost();
+  CHECK_NULL_RETURN(host, false);
+  auto parentFrameNode = AceType::DynamicCast<FrameNode>(host->GetParent());
+  CHECK_NULL_RETURN(parentFrameNode, false);
+  auto focusHub = parentFrameNode->GetFocusHub();
+  CHECK_NULL_RETURN(focusHub, false);
+  if (!focusHub->IsFocusable() || !parentFrameNode->IsVisible()) {
     return false;
+  }
+  auto renderContext = parentFrameNode->GetRenderContext();
+  CHECK_NULL_RETURN(renderContext, false);
+  auto opacity = renderContext->GetOpacity();
+  // if opacity is 0.0f, no need to hit frameNode.
+  if (NearZero(opacity.value_or(1.0f))) {
+    return false;
+  }
+  return true;
 }
+
+bool SearchTextFieldPattern::IsNeedProcessAutoFill() { return false; }
 } // namespace OHOS::Ace::NG

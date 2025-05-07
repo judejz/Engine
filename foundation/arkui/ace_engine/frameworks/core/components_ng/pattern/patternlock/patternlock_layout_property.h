@@ -23,45 +23,48 @@
 
 namespace OHOS::Ace::NG {
 class PatternLockLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(PatternLockLayoutProperty, LayoutProperty)
+  DECLARE_ACE_TYPE(PatternLockLayoutProperty, LayoutProperty)
 
 public:
-    PatternLockLayoutProperty() = default;
-    ~PatternLockLayoutProperty() override = default;
+  PatternLockLayoutProperty() = default;
+  ~PatternLockLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto LayoutProperty = MakeRefPtr<PatternLockLayoutProperty>();
-        LayoutProperty->UpdateLayoutProperty(this);
-        LayoutProperty->propSideLength_ = CloneSideLength();
-        return LayoutProperty;
+  RefPtr<LayoutProperty> Clone() const override {
+    auto LayoutProperty = MakeRefPtr<PatternLockLayoutProperty>();
+    LayoutProperty->UpdateLayoutProperty(this);
+    LayoutProperty->propSideLength_ = CloneSideLength();
+    return LayoutProperty;
+  }
+
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetSideLength();
+  }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    LayoutProperty::ToJsonValue(json, filter);
+    auto pipeline = PipelineBase::GetCurrentContext();
+    CHECK_NULL_VOID(pipeline);
+    auto patternLockTheme = pipeline->GetTheme<V2::PatternLockTheme>();
+    CHECK_NULL_VOID(patternLockTheme);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    json->PutExtAttr("sideLength",
+                     GetSideLength()
+                         .value_or(patternLockTheme->GetSideLength())
+                         .ToString()
+                         .c_str(),
+                     filter);
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetSideLength();
-    }
-
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        LayoutProperty::ToJsonValue(json, filter);
-        auto pipeline = PipelineBase::GetCurrentContext();
-        CHECK_NULL_VOID(pipeline);
-        auto patternLockTheme = pipeline->GetTheme<V2::PatternLockTheme>();
-        CHECK_NULL_VOID(patternLockTheme);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        json->PutExtAttr("sideLength",
-            GetSideLength().value_or(patternLockTheme->GetSideLength()).ToString().c_str(), filter);
-    }
-
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SideLength, Dimension, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SideLength, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(PatternLockLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(PatternLockLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 

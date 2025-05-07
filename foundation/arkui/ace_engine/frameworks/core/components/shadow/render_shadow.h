@@ -21,30 +21,30 @@
 namespace OHOS::Ace {
 
 class RenderShadow : public RenderNode {
-    DECLARE_ACE_TYPE(RenderShadow, RenderNode);
+  DECLARE_ACE_TYPE(RenderShadow, RenderNode);
 
 public:
-    RenderShadow() : RenderNode(true) {}
-    ~RenderShadow() override = default;
+  RenderShadow() : RenderNode(true) {}
+  ~RenderShadow() override = default;
 
-    static RefPtr<RenderNode> Create();
-    void PerformLayout() override;
-    void Update(const RefPtr<Component>& component) override {};
-    void SetShadowProperties(const RRect& rrect, const Offset& offset);
-    void SetShadowProperties(const RRect& rrect, const Offset& offset, const Rect& clipRect);
-    void CancelShadow();
-    bool MouseHoverTest(const Point& parentLocalPoint) override
-    {
-        // this node is not required hover state.
-        return false;
-    }
+  static RefPtr<RenderNode> Create();
+  void PerformLayout() override;
+  void Update(const RefPtr<Component> &component) override{};
+  void SetShadowProperties(const RRect &rrect, const Offset &offset);
+  void SetShadowProperties(const RRect &rrect, const Offset &offset,
+                           const Rect &clipRect);
+  void CancelShadow();
+  bool MouseHoverTest(const Point &parentLocalPoint) override {
+    // this node is not required hover state.
+    return false;
+  }
 
 protected:
-    Rect clipRect_;
-    RRect rrect_;
-    Offset offset_;
-    bool isDisplay_ = false;
-    bool isNeedClip_ = false;
+  Rect clipRect_;
+  RRect rrect_;
+  Offset offset_;
+  bool isDisplay_ = false;
+  bool isNeedClip_ = false;
 };
 
 } // namespace OHOS::Ace

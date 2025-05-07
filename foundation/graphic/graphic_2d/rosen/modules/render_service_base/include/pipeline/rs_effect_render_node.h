@@ -24,83 +24,78 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSEffectRenderNode : public RSRenderNode {
 public:
-    using WeakPtr = std::weak_ptr<RSEffectRenderNode>;
-    using SharedPtr = std::shared_ptr<RSEffectRenderNode>;
-    static inline constexpr RSRenderNodeType Type = RSRenderNodeType::EFFECT_NODE;
-    RSRenderNodeType GetType() const override
-    {
-        return Type;
-    }
+  using WeakPtr = std::weak_ptr<RSEffectRenderNode>;
+  using SharedPtr = std::shared_ptr<RSEffectRenderNode>;
+  static inline constexpr RSRenderNodeType Type = RSRenderNodeType::EFFECT_NODE;
+  RSRenderNodeType GetType() const override { return Type; }
 
-    bool OpincGetNodeSupportFlag() override
-    {
-        return false;
-    }
+  bool OpincGetNodeSupportFlag() override { return false; }
 
-    ~RSEffectRenderNode() override;
+  ~RSEffectRenderNode() override;
 
-    void ProcessRenderBeforeChildren(RSPaintFilterCanvas& canvas) override;
+  void ProcessRenderBeforeChildren(RSPaintFilterCanvas &canvas) override;
 
-    void QuickPrepare(const std::shared_ptr<RSNodeVisitor>& visitor) override;
-    void Prepare(const std::shared_ptr<RSNodeVisitor>& visitor) override;
-    void Process(const std::shared_ptr<RSNodeVisitor>& visitor) override;
-    void CheckBlurFilterCacheNeedForceClearOrSave(bool rotationChanged = false,
-        bool rotationStatusChanged = false) override;
-    std::optional<Drawing::RectI> InitializeEffectRegion() const { return Drawing::RectI(); }
-    void SetEffectRegion(const std::optional<Drawing::RectI>& effectRegion);
-    // record if there is filter cache for occlusion before this effect node
-    void SetVisitedFilterCacheStatus(bool isEmpty)
-    {
-        isVisitedOcclusionFilterCacheEmpty_ = isEmpty;
-    }
+  void QuickPrepare(const std::shared_ptr<RSNodeVisitor> &visitor) override;
+  void Prepare(const std::shared_ptr<RSNodeVisitor> &visitor) override;
+  void Process(const std::shared_ptr<RSNodeVisitor> &visitor) override;
+  void CheckBlurFilterCacheNeedForceClearOrSave(
+      bool rotationChanged = false,
+      bool rotationStatusChanged = false) override;
+  std::optional<Drawing::RectI> InitializeEffectRegion() const {
+    return Drawing::RectI();
+  }
+  void SetEffectRegion(const std::optional<Drawing::RectI> &effectRegion);
+  // record if there is filter cache for occlusion before this effect node
+  void SetVisitedFilterCacheStatus(bool isEmpty) {
+    isVisitedOcclusionFilterCacheEmpty_ = isEmpty;
+  }
 
-    bool IsVisitedFilterCacheEmpty() const
-    {
-        return isVisitedOcclusionFilterCacheEmpty_;
-    }
+  bool IsVisitedFilterCacheEmpty() const {
+    return isVisitedOcclusionFilterCacheEmpty_;
+  }
 
-    void SetRotationChanged(bool isRotationChanged);
-    bool GetRotationChanged() const;
+  void SetRotationChanged(bool isRotationChanged);
+  bool GetRotationChanged() const;
 
-    void SetCurrentAttachedScreenId(uint64_t screenId);
-    uint64_t GetCurrentAttachedScreenId() const;
-    void SetFoldStatusChanged(bool foldStatusChanged);
+  void SetCurrentAttachedScreenId(uint64_t screenId);
+  uint64_t GetCurrentAttachedScreenId() const;
+  void SetFoldStatusChanged(bool foldStatusChanged);
 
-    bool CheckFilterCacheNeedForceClear();
-    bool CheckFilterCacheNeedForceSave();
+  bool CheckFilterCacheNeedForceClear();
+  bool CheckFilterCacheNeedForceSave();
 
-    // planning: delte when freeze enabled for all nodes.
-    bool IsStaticCached() const override
-    {
-        return isStaticCached_;
-    }
-    void InitRenderParams() override;
-    void MarkFilterHasEffectChildren() override;
-    virtual bool EffectNodeShouldPaint() const override;
-    void OnFilterCacheStateChanged() override;
-    bool FirstFrameHasEffectChildren() const override;
-    void MarkClearFilterCacheIfEffectChildrenChanged() override;
+  // planning: delte when freeze enabled for all nodes.
+  bool IsStaticCached() const override { return isStaticCached_; }
+  void InitRenderParams() override;
+  void MarkFilterHasEffectChildren() override;
+  virtual bool EffectNodeShouldPaint() const override;
+  void OnFilterCacheStateChanged() override;
+  bool FirstFrameHasEffectChildren() const override;
+  void MarkClearFilterCacheIfEffectChildrenChanged() override;
 
 protected:
-    RectI GetFilterRect() const override;
-    void UpdateFilterCacheWithSelfDirty() override;
-    void MarkFilterCacheFlags(std::shared_ptr<DrawableV2::RSFilterDrawable>& filterDrawable,
-        RSDirtyRegionManager& dirtyManager, bool needRequestNextVsync) override;
-    
+  RectI GetFilterRect() const override;
+  void UpdateFilterCacheWithSelfDirty() override;
+  void MarkFilterCacheFlags(
+      std::shared_ptr<DrawableV2::RSFilterDrawable> &filterDrawable,
+      RSDirtyRegionManager &dirtyManager, bool needRequestNextVsync) override;
+
 private:
-    explicit RSEffectRenderNode(NodeId id, const std::weak_ptr<RSContext>& context = {},
-        bool isTextureExportNode = false);
-    bool FirstFrameHasNoEffectChildren() const;
+  explicit RSEffectRenderNode(NodeId id,
+                              const std::weak_ptr<RSContext> &context = {},
+                              bool isTextureExportNode = false);
+  bool FirstFrameHasNoEffectChildren() const;
 
-    bool isVisitedOcclusionFilterCacheEmpty_ = true;
-    bool isRotationChanged_ = false;
-    bool preRotationStatus_ = false;
-    bool preStaticStatus_ = false;
+  bool isVisitedOcclusionFilterCacheEmpty_ = true;
+  bool isRotationChanged_ = false;
+  bool preRotationStatus_ = false;
+  bool preStaticStatus_ = false;
 
-    uint64_t currentAttachedScreenId_ = INVALID_SCREEN_ID; // the current screen this node attached.
-    bool foldStatusChanged_ = false; // fold or expand screen.
+  uint64_t currentAttachedScreenId_ =
+      INVALID_SCREEN_ID;           // the current screen this node attached.
+  bool foldStatusChanged_ = false; // fold or expand screen.
 
-    friend class EffectNodeCommandHelper;
+  friend class EffectNodeCommandHelper;
 };
 } // namespace Rosen
 } // namespace OHOS

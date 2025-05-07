@@ -15,11 +15,11 @@
 
 #include "gtest/gtest.h"
 #define private public
-#include "test/mock/core/common/mock_container.h"
 #include "base/utils/system_properties.h"
 #include "bridge/common/plugin_adapter/plugin_bridge.h"
 #include "core/common/ace_engine.h"
 #include "core/common/container.h"
+#include "test/mock/core/common/mock_container.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -62,10 +62,10 @@ const std::string INFO_STR_DEFAULT = "{\"language\":\"zh-Hans\","
 
 class PluginAdapterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void PluginAdapterTest::SetUpTestCase() {}
@@ -78,16 +78,15 @@ void PluginAdapterTest::TearDown() {}
  * @tc.desc: Initialize device information
  * @tc.type: FUNC
  */
-HWTEST_F(PluginAdapterTest, GetDevInfoTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Use default device information.
-     * @tc.expected: step1. Get the device information as expected.
-     */
-    PluginBridge pluginBridge;
-    auto infoPair = pluginBridge.GetDeviceInfo();
-    EXPECT_EQ(infoPair.first, INFO_STR_DEFAULT);
-    EXPECT_EQ(infoPair.second, false);
+HWTEST_F(PluginAdapterTest, GetDevInfoTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Use default device information.
+   * @tc.expected: step1. Get the device information as expected.
+   */
+  PluginBridge pluginBridge;
+  auto infoPair = pluginBridge.GetDeviceInfo();
+  EXPECT_EQ(infoPair.first, INFO_STR_DEFAULT);
+  EXPECT_EQ(infoPair.second, false);
 }
 
 /**
@@ -95,29 +94,34 @@ HWTEST_F(PluginAdapterTest, GetDevInfoTest001, TestSize.Level1)
  * @tc.desc: Initialize device information
  * @tc.type: FUNC
  */
-HWTEST_F(PluginAdapterTest, GetDevInfoTest002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize device information.
-     * @tc.expected: step1. Get the device information as expected.
-     */
-    SystemProperties systemPro;
-    systemPro.InitDeviceInfo(100, 100, 1, 1.0, true);
-    systemPro.brand_ = "test_brand";
-    systemPro.manufacturer_ = "test_manufacturer";
-    systemPro.product_ = "phone 1.0";
-    systemPro.apiVersion_ = "9";
-    systemPro.releaseType_ = "Beta";
-    systemPro.model_ = "test";
-    systemPro.paramDeviceType_ = "PHONE";
-    PluginBridge pluginBridge;
-    auto container = AceType::MakeRefPtr<MockContainer>();
-    EXPECT_CALL(*container, GetViewWidth()).Times(2).WillOnce(Return(100)).WillOnce(Return(50));
-    EXPECT_CALL(*container, GetViewHeight()).Times(2).WillOnce(Return(100)).WillOnce(Return(50));
-    AceEngine::Get().AddContainer(-1, container);
-    auto infoPair = pluginBridge.GetDeviceInfo();
-    EXPECT_EQ(infoPair.first, INFO_STR_ONE);
-    EXPECT_EQ(infoPair.second, true);
+HWTEST_F(PluginAdapterTest, GetDevInfoTest002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize device information.
+   * @tc.expected: step1. Get the device information as expected.
+   */
+  SystemProperties systemPro;
+  systemPro.InitDeviceInfo(100, 100, 1, 1.0, true);
+  systemPro.brand_ = "test_brand";
+  systemPro.manufacturer_ = "test_manufacturer";
+  systemPro.product_ = "phone 1.0";
+  systemPro.apiVersion_ = "9";
+  systemPro.releaseType_ = "Beta";
+  systemPro.model_ = "test";
+  systemPro.paramDeviceType_ = "PHONE";
+  PluginBridge pluginBridge;
+  auto container = AceType::MakeRefPtr<MockContainer>();
+  EXPECT_CALL(*container, GetViewWidth())
+      .Times(2)
+      .WillOnce(Return(100))
+      .WillOnce(Return(50));
+  EXPECT_CALL(*container, GetViewHeight())
+      .Times(2)
+      .WillOnce(Return(100))
+      .WillOnce(Return(50));
+  AceEngine::Get().AddContainer(-1, container);
+  auto infoPair = pluginBridge.GetDeviceInfo();
+  EXPECT_EQ(infoPair.first, INFO_STR_ONE);
+  EXPECT_EQ(infoPair.second, true);
 }
 
 /**
@@ -125,33 +129,32 @@ HWTEST_F(PluginAdapterTest, GetDevInfoTest002, TestSize.Level1)
  * @tc.desc: Initialize device information
  * @tc.type: FUNC
  */
-HWTEST_F(PluginAdapterTest, GetDevInfoTest003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize device information.
-     * @tc.expected: step1. Get the device information as expected.
-     */
-    SystemProperties systemPro;
-    systemPro.InitDeviceInfo(100, 100, 1, 1.0, false);
-    systemPro.brand_ = "test_brand";
-    systemPro.manufacturer_ = "test_manufacturer";
-    systemPro.product_ = "phone 2.0";
-    systemPro.apiVersion_ = "10";
-    systemPro.releaseType_ = "Beta";
-    systemPro.model_ = "test";
-    systemPro.paramDeviceType_ = "PHONE";
-    PluginBridge pluginBridge;
-    auto container = AceType::MakeRefPtr<MockContainer>();
-    AceEngine::Get().AddContainer(-1, container);
-    auto infoPair = pluginBridge.GetDeviceInfo();
-    EXPECT_EQ(infoPair.first, INFO_STR_TWO);
-    EXPECT_EQ(infoPair.second, true);
+HWTEST_F(PluginAdapterTest, GetDevInfoTest003, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize device information.
+   * @tc.expected: step1. Get the device information as expected.
+   */
+  SystemProperties systemPro;
+  systemPro.InitDeviceInfo(100, 100, 1, 1.0, false);
+  systemPro.brand_ = "test_brand";
+  systemPro.manufacturer_ = "test_manufacturer";
+  systemPro.product_ = "phone 2.0";
+  systemPro.apiVersion_ = "10";
+  systemPro.releaseType_ = "Beta";
+  systemPro.model_ = "test";
+  systemPro.paramDeviceType_ = "PHONE";
+  PluginBridge pluginBridge;
+  auto container = AceType::MakeRefPtr<MockContainer>();
+  AceEngine::Get().AddContainer(-1, container);
+  auto infoPair = pluginBridge.GetDeviceInfo();
+  EXPECT_EQ(infoPair.first, INFO_STR_TWO);
+  EXPECT_EQ(infoPair.second, true);
 }
 
-HWTEST_F(PluginAdapterTest, GetMemConfigProperty001, TestSize.Level1)
-{
-    OHOS::system::SetParameter("persist.ark.mem_config_property", "jsHeap500");
-    std::string ret = SystemProperties::GetMemConfigProperty("persist.ark.mem_config_property", "");
-    EXPECT_EQ(ret, "jsHeap500");
+HWTEST_F(PluginAdapterTest, GetMemConfigProperty001, TestSize.Level1) {
+  OHOS::system::SetParameter("persist.ark.mem_config_property", "jsHeap500");
+  std::string ret = SystemProperties::GetMemConfigProperty(
+      "persist.ark.mem_config_property", "");
+  EXPECT_EQ(ret, "jsHeap500");
 }
 } // namespace OHOS::Ace::Framework

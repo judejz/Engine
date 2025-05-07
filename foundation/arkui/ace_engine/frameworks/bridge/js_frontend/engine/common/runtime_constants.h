@@ -30,10 +30,10 @@ constexpr char JS_LOG_TAG[] = "JSApp";
 #endif
 
 enum class JsLogLevel : int32_t {
-    DEBUG = 0,
-    INFO,
-    WARNING,
-    ERROR,
+  DEBUG = 0,
+  INFO,
+  WARNING,
+  ERROR,
 };
 
 // JsHandleCallback index

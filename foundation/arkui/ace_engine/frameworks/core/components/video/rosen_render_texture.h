@@ -27,36 +27,37 @@
 namespace OHOS::Ace {
 
 class RosenRenderTexture final : public RenderTexture {
-    DECLARE_ACE_TYPE(RosenRenderTexture, RenderTexture);
+  DECLARE_ACE_TYPE(RosenRenderTexture, RenderTexture);
 
 public:
-    RosenRenderTexture() = default;
-    ~RosenRenderTexture() override = default;
+  RosenRenderTexture() = default;
+  ~RosenRenderTexture() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
-    void SyncGeometryProperties() override;
+  void SyncGeometryProperties() override;
 
-    std::shared_ptr<RSNode> CreateRSNode() const override;
+  std::shared_ptr<RSNode> CreateRSNode() const override;
 
-    void Update(const RefPtr<Component>& component) override;
-    void UpdateOpacity(uint8_t opacity) override;
-    void DumpTree(int32_t depth) override;
-    void SetIsAddGaussianFuzzy(bool isAddGaussianFuzzy) override;
+  void Update(const RefPtr<Component> &component) override;
+  void UpdateOpacity(uint8_t opacity) override;
+  void DumpTree(int32_t depth) override;
+  void SetIsAddGaussianFuzzy(bool isAddGaussianFuzzy) override;
 
 #ifdef OHOS_STANDARD_SYSTEM
-    OHOS::sptr<OHOS::Surface> GetSurface();
-    void SyncProperties(const Size& videoSize, ImageFit imagefit, ImageObjectPosition imagePosition);
+  OHOS::sptr<OHOS::Surface> GetSurface();
+  void SyncProperties(const Size &videoSize, ImageFit imagefit,
+                      ImageObjectPosition imagePosition);
 #endif
 
 private:
-    void AddGaussianFuzzy(RenderContext& context, const Offset& offset);
-    void InitGaussianFuzzyParas();
+  void AddGaussianFuzzy(RenderContext &context, const Offset &offset);
+  void InitGaussianFuzzyParas();
 
-    RefPtr<Animator> controller_;
-    RefPtr<CurveAnimation<uint8_t>> moveAnimation_;
-    Color colorValue_;
-    Rect gaussianFuzzySize_;
+  RefPtr<Animator> controller_;
+  RefPtr<CurveAnimation<uint8_t>> moveAnimation_;
+  Color colorValue_;
+  Rect gaussianFuzzySize_;
 };
 
 } // namespace OHOS::Ace

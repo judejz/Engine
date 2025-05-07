@@ -21,11 +21,12 @@
 namespace OHOS::Plugin {
 class WebCookieManagerAndroid final {
 public:
-    WebCookieManagerAndroid() = default;
-    ~WebCookieManagerAndroid() = default;
-    static void ConfigCookie(const std::string& url, const std::string& value, int32_t asyncCallbackInfoId);
-    static void FetchCookie(const std::string& url, int32_t asyncCallbackInfoId);
-    static void ClearAllCookies(int32_t asyncCallbackInfoId);
+  WebCookieManagerAndroid() = default;
+  ~WebCookieManagerAndroid() = default;
+  static void ConfigCookie(const std::string &url, const std::string &value,
+                           int32_t asyncCallbackInfoId);
+  static void FetchCookie(const std::string &url, int32_t asyncCallbackInfoId);
+  static void ClearAllCookies(int32_t asyncCallbackInfoId);
 };
 } // namespace OHOS::Plugin
 

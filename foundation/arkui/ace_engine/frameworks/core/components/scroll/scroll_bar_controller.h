@@ -36,171 +36,141 @@ using ScrollBarEventCallback = std::function<void()>;
 using ScrollBarTouchEventCallback = std::function<void(double)>;
 
 class ScrollBarController : public TouchEventTarget {
-    DECLARE_ACE_TYPE(ScrollBarController, TouchEventTarget);
+  DECLARE_ACE_TYPE(ScrollBarController, TouchEventTarget);
 
 public:
-    ScrollBarController() = default;
-    ~ScrollBarController() override = default;
+  ScrollBarController() = default;
+  ~ScrollBarController() override = default;
 
-    void Initialize(const WeakPtr<PipelineContext>& context, bool isVertical);
-    void HandleScrollBarEnd();
-    void HandleTouchDown();
-    void HandleTouchUp();
-    void HandleDragUpdate(const GestureEvent& info);
-    void HandleDragEnd(const GestureEvent& info);
-    virtual void MarkScrollRender();
-    void Reset();
+  void Initialize(const WeakPtr<PipelineContext> &context, bool isVertical);
+  void HandleScrollBarEnd();
+  void HandleTouchDown();
+  void HandleTouchUp();
+  void HandleDragUpdate(const GestureEvent &info);
+  void HandleDragEnd(const GestureEvent &info);
+  virtual void MarkScrollRender();
+  void Reset();
 
-    bool DispatchEvent(const TouchEvent& point) override
-    {
-        return true;
+  bool DispatchEvent(const TouchEvent &point) override { return true; }
+  bool HandleEvent(const TouchEvent &event) override {
+    if (panRecognizer_) {
+      panRecognizer_->HandleEvent(event);
     }
-    bool HandleEvent(const TouchEvent& event) override
-    {
-        if (panRecognizer_) {
-            panRecognizer_->HandleEvent(event);
-        }
-        if (rawRecognizer_) {
-            return rawRecognizer_->HandleEvent(event);
-        }
-        return true;
+    if (rawRecognizer_) {
+      return rawRecognizer_->HandleEvent(event);
     }
-    bool HandleEvent(const AxisEvent& event) override
-    {
-        if (panRecognizer_) {
-            return panRecognizer_->HandleEvent(event);
-        }
-        return false;
+    return true;
+  }
+  bool HandleEvent(const AxisEvent &event) override {
+    if (panRecognizer_) {
+      return panRecognizer_->HandleEvent(event);
     }
+    return false;
+  }
 
-    void SetCallback(const ScrollBarPositionCallback& callback)
-    {
-        callback_ = callback;
-    }
+  void SetCallback(const ScrollBarPositionCallback &callback) {
+    callback_ = callback;
+  }
 
-    void SetBarEndCallback(const ScrollBarEndCallback& barEndCallback)
-    {
-        barEndCallback_ = barEndCallback;
-    }
+  void SetBarEndCallback(const ScrollBarEndCallback &barEndCallback) {
+    barEndCallback_ = barEndCallback;
+  }
 
-    void SetCoordinateOffset(const Offset& offset) const
-    {
-        if (panRecognizer_) {
-            panRecognizer_->SetCoordinateOffset(offset);
-        }
-        if (rawRecognizer_) {
-            rawRecognizer_->SetCoordinateOffset(offset);
-        }
+  void SetCoordinateOffset(const Offset &offset) const {
+    if (panRecognizer_) {
+      panRecognizer_->SetCoordinateOffset(offset);
     }
-
-    void SetScrollEndCallback(const ScrollBarEventCallback& scrollEndCallback)
-    {
-        scrollEndCallback_ = scrollEndCallback;
+    if (rawRecognizer_) {
+      rawRecognizer_->SetCoordinateOffset(offset);
     }
+  }
 
-    void SetTouchUpCallback(const ScrollBarTouchEventCallback& touchUpCallback)
-    {
-        touchUpCallback_ = touchUpCallback;
+  void SetScrollEndCallback(const ScrollBarEventCallback &scrollEndCallback) {
+    scrollEndCallback_ = scrollEndCallback;
+  }
+
+  void SetTouchUpCallback(const ScrollBarTouchEventCallback &touchUpCallback) {
+    touchUpCallback_ = touchUpCallback;
+  }
+
+  void
+  SetTouchDownCallback(const ScrollBarTouchEventCallback &touchDownCallback) {
+    touchDownCallback_ = touchDownCallback;
+  }
+
+  void SetScrollNode(const WeakPtr<RenderNode> &scroll) { scroll_ = scroll; }
+
+  bool IsActive() const { return isActive_; }
+
+  void SetActive(bool isActive) { isActive_ = isActive; }
+
+  void SetInactiveWidth(const Dimension &inactiveWidth) {
+    inactiveWidth_ = inactiveWidth;
+  }
+
+  void SetActiveWidth(const Dimension &activeWidth) {
+    activeWidth_ = activeWidth;
+  }
+
+  const Dimension &GetInactiveWidth() const { return inactiveWidth_; }
+
+  const Dimension &GetActiveWidth() const { return activeWidth_; }
+
+  bool IsPressed() const { return isPressed_; }
+
+  void SetIsHover(bool isInBarRegion);
+
+  void StopScrollEndAnimator() {
+    if (scrollEndAnimator_ && !scrollEndAnimator_->IsStopped()) {
+      scrollEndAnimator_->Stop();
     }
-
-    void SetTouchDownCallback(const ScrollBarTouchEventCallback& touchDownCallback)
-    {
-        touchDownCallback_ = touchDownCallback;
-    }
-
-    void SetScrollNode(const WeakPtr<RenderNode>& scroll)
-    {
-        scroll_ = scroll;
-    }
-
-    bool IsActive() const
-    {
-        return isActive_;
-    }
-
-    void SetActive(bool isActive)
-    {
-        isActive_ = isActive;
-    }
-
-    void SetInactiveWidth(const Dimension& inactiveWidth)
-    {
-        inactiveWidth_ = inactiveWidth;
-    }
-
-    void SetActiveWidth(const Dimension& activeWidth)
-    {
-        activeWidth_ = activeWidth;
-    }
-
-    const Dimension& GetInactiveWidth() const
-    {
-        return inactiveWidth_;
-    }
-
-    const Dimension& GetActiveWidth() const
-    {
-        return activeWidth_;
-    }
-
-    bool IsPressed() const
-    {
-        return isPressed_;
-    }
-
-    void SetIsHover(bool isInBarRegion);
-
-    void StopScrollEndAnimator()
-    {
-        if (scrollEndAnimator_ && !scrollEndAnimator_->IsStopped()) {
-            scrollEndAnimator_->Stop();
-        }
-    }
-    void OnFlushTouchEventsBegin() override;
-    void OnFlushTouchEventsEnd() override;
+  }
+  void OnFlushTouchEventsBegin() override;
+  void OnFlushTouchEventsEnd() override;
 
 protected:
-    virtual bool UpdateScrollPosition(double offset, int32_t source);
+  virtual bool UpdateScrollPosition(double offset, int32_t source);
 
-    virtual void ProcessScrollMotion(double position);
+  virtual void ProcessScrollMotion(double position);
 
-    virtual bool CheckScroll();
+  virtual bool CheckScroll();
 
-    // Play grow when hover or pressed, from inactive with to active width.
-    void PlayGrowAnimation();
-    // Play shrink animation when lost hover or pressed state, from active with to inactive width.
-    void PlayShrinkAnimation();
+  // Play grow when hover or pressed, from inactive with to active width.
+  void PlayGrowAnimation();
+  // Play shrink animation when lost hover or pressed state, from active with to
+  // inactive width.
+  void PlayShrinkAnimation();
 
-    void InitBarEndAnimation(const WeakPtr<PipelineContext>& context);
+  void InitBarEndAnimation(const WeakPtr<PipelineContext> &context);
 
-    WeakPtr<RenderNode> scroll_;
-    ScrollBarPositionCallback callback_;
-    ScrollBarEventCallback scrollEndCallback_;
-    ScrollBarEndCallback barEndCallback_;
-    ScrollBarTouchEventCallback touchUpCallback_;
-    ScrollBarTouchEventCallback touchDownCallback_;
+  WeakPtr<RenderNode> scroll_;
+  ScrollBarPositionCallback callback_;
+  ScrollBarEventCallback scrollEndCallback_;
+  ScrollBarEndCallback barEndCallback_;
+  ScrollBarTouchEventCallback touchUpCallback_;
+  ScrollBarTouchEventCallback touchDownCallback_;
 
-    RefPtr<PanRecognizer> panRecognizer_;
-    RefPtr<RawRecognizer> rawRecognizer_;
+  RefPtr<PanRecognizer> panRecognizer_;
+  RefPtr<RawRecognizer> rawRecognizer_;
 
-    RefPtr<Animator> scrollEndAnimator_;
-    RefPtr<Animator> touchAnimator_;
-    RefPtr<Animator> dragEndAnimator_;
-    RefPtr<FrictionMotion> dragEndMotion_;
-    RefPtr<Vibrator> vibrator_;
-    WeakPtr<PipelineContext> context_;
+  RefPtr<Animator> scrollEndAnimator_;
+  RefPtr<Animator> touchAnimator_;
+  RefPtr<Animator> dragEndAnimator_;
+  RefPtr<FrictionMotion> dragEndMotion_;
+  RefPtr<Vibrator> vibrator_;
+  WeakPtr<PipelineContext> context_;
 
-    bool isVertical_ = true;
-    bool isActive_ = false;
-    // Whether scroll bar is pressed, use different style when pressed.
-    bool isPressed_ = false;
-    // Whether scroll bar is hover.
-    bool isHover_ = false;
-    // Whether event is in scroll bar region.
-    bool isInBar_ = false;
-    double currentPos_ = 0.0;
-    Dimension activeWidth_;
-    Dimension inactiveWidth_;
+  bool isVertical_ = true;
+  bool isActive_ = false;
+  // Whether scroll bar is pressed, use different style when pressed.
+  bool isPressed_ = false;
+  // Whether scroll bar is hover.
+  bool isHover_ = false;
+  // Whether event is in scroll bar region.
+  bool isInBar_ = false;
+  double currentPos_ = 0.0;
+  Dimension activeWidth_;
+  Dimension inactiveWidth_;
 };
 
 } // namespace OHOS::Ace

@@ -25,62 +25,70 @@ namespace {}
 DividerLayoutAlgorithm::DividerLayoutAlgorithm() = default;
 
 std::optional<SizeF> DividerLayoutAlgorithm::MeasureContent(
-    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
-{
-    auto dividerLayoutProperty = DynamicCast<DividerLayoutProperty>(layoutWrapper->GetLayoutProperty());
-    CHECK_NULL_RETURN(dividerLayoutProperty, std::nullopt);
+    const LayoutConstraintF &contentConstraint, LayoutWrapper *layoutWrapper) {
+  auto dividerLayoutProperty =
+      DynamicCast<DividerLayoutProperty>(layoutWrapper->GetLayoutProperty());
+  CHECK_NULL_RETURN(dividerLayoutProperty, std::nullopt);
 
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_RETURN(pipeline, std::nullopt);
-    auto theme = pipeline->GetTheme<DividerTheme>();
-    CHECK_NULL_RETURN(theme, std::nullopt);
-    auto defaultStrokeWidth =
-        Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_TEN) ? 1.0_px : theme->GetStokeWidth();
-    Dimension strokeWidth = dividerLayoutProperty->GetStrokeWidth().value_or(defaultStrokeWidth);
-    constrainStrokeWidth_ = Positive(strokeWidth.ConvertToPx()) ? static_cast<float>(strokeWidth.ConvertToPx())
-                                                                : static_cast<float>(defaultStrokeWidth.ConvertToPx());
-    vertical_ = dividerLayoutProperty->GetVertical().value_or(false);
-    SizeF constrainSize;
-    strokeWidthLimitation_ = dividerLayoutProperty->GetStrokeWidthLimitation().value_or(true);
-    if (!vertical_) {
-        dividerLength_ = (contentConstraint.selfIdealSize.Width()) ? contentConstraint.selfIdealSize.Width().value()
-                                                                   : contentConstraint.percentReference.Width();
-        if (strokeWidthLimitation_) {
-            constrainStrokeWidth_ = std::min(constrainStrokeWidth_, dividerLength_);
-        }
-        constrainStrokeWidth_ = (contentConstraint.selfIdealSize.Height())
-                                    ? std::min(contentConstraint.selfIdealSize.Height().value(), constrainStrokeWidth_)
-                                    : constrainStrokeWidth_;
-        constrainSize = SizeF(dividerLength_, constrainStrokeWidth_);
-        constrainSize.Constrain(contentConstraint.minSize, contentConstraint.maxSize);
-    } else {
-        dividerLength_ = (contentConstraint.selfIdealSize.Height()) ? contentConstraint.selfIdealSize.Height().value()
-                                                                    : contentConstraint.percentReference.Height();
-        if (strokeWidthLimitation_) {
-            constrainStrokeWidth_ = std::min(constrainStrokeWidth_, dividerLength_);
-        }
-        constrainStrokeWidth_ = (contentConstraint.selfIdealSize.Width())
-                                    ? std::min(contentConstraint.selfIdealSize.Width().value(), constrainStrokeWidth_)
-                                    : constrainStrokeWidth_;
-        constrainSize = SizeF(constrainStrokeWidth_, dividerLength_);
-        constrainSize.Constrain(contentConstraint.minSize, contentConstraint.maxSize);
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_RETURN(pipeline, std::nullopt);
+  auto theme = pipeline->GetTheme<DividerTheme>();
+  CHECK_NULL_RETURN(theme, std::nullopt);
+  auto defaultStrokeWidth =
+      Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_TEN)
+          ? 1.0_px
+          : theme->GetStokeWidth();
+  Dimension strokeWidth =
+      dividerLayoutProperty->GetStrokeWidth().value_or(defaultStrokeWidth);
+  constrainStrokeWidth_ =
+      Positive(strokeWidth.ConvertToPx())
+          ? static_cast<float>(strokeWidth.ConvertToPx())
+          : static_cast<float>(defaultStrokeWidth.ConvertToPx());
+  vertical_ = dividerLayoutProperty->GetVertical().value_or(false);
+  SizeF constrainSize;
+  strokeWidthLimitation_ =
+      dividerLayoutProperty->GetStrokeWidthLimitation().value_or(true);
+  if (!vertical_) {
+    dividerLength_ = (contentConstraint.selfIdealSize.Width())
+                         ? contentConstraint.selfIdealSize.Width().value()
+                         : contentConstraint.percentReference.Width();
+    if (strokeWidthLimitation_) {
+      constrainStrokeWidth_ = std::min(constrainStrokeWidth_, dividerLength_);
     }
-    return constrainSize;
+    constrainStrokeWidth_ =
+        (contentConstraint.selfIdealSize.Height())
+            ? std::min(contentConstraint.selfIdealSize.Height().value(),
+                       constrainStrokeWidth_)
+            : constrainStrokeWidth_;
+    constrainSize = SizeF(dividerLength_, constrainStrokeWidth_);
+    constrainSize.Constrain(contentConstraint.minSize,
+                            contentConstraint.maxSize);
+  } else {
+    dividerLength_ = (contentConstraint.selfIdealSize.Height())
+                         ? contentConstraint.selfIdealSize.Height().value()
+                         : contentConstraint.percentReference.Height();
+    if (strokeWidthLimitation_) {
+      constrainStrokeWidth_ = std::min(constrainStrokeWidth_, dividerLength_);
+    }
+    constrainStrokeWidth_ =
+        (contentConstraint.selfIdealSize.Width())
+            ? std::min(contentConstraint.selfIdealSize.Width().value(),
+                       constrainStrokeWidth_)
+            : constrainStrokeWidth_;
+    constrainSize = SizeF(constrainStrokeWidth_, dividerLength_);
+    constrainSize.Constrain(contentConstraint.minSize,
+                            contentConstraint.maxSize);
+  }
+  return constrainSize;
 }
-float DividerLayoutAlgorithm::GetConstrainStrokeWidth() const
-{
-    return constrainStrokeWidth_;
+float DividerLayoutAlgorithm::GetConstrainStrokeWidth() const {
+  return constrainStrokeWidth_;
 }
-float DividerLayoutAlgorithm::GetDividerLength() const
-{
-    return dividerLength_;
+float DividerLayoutAlgorithm::GetDividerLength() const {
+  return dividerLength_;
 }
-bool DividerLayoutAlgorithm::GetVertical() const
-{
-    return vertical_;
-}
-bool DividerLayoutAlgorithm::GetStrokeWidthLimitation() const
-{
-    return strokeWidthLimitation_;
+bool DividerLayoutAlgorithm::GetVertical() const { return vertical_; }
+bool DividerLayoutAlgorithm::GetStrokeWidthLimitation() const {
+  return strokeWidthLimitation_;
 }
 } // namespace OHOS::Ace::NG

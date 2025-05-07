@@ -22,61 +22,64 @@
 namespace OHOS::Ace {
 
 struct InputAttribute : Attribute {
-    std::pair<std::string, bool> type = { "text", true };
+  std::pair<std::string, bool> type = {"text", true};
 };
 
 class InputDeclaration : public Declaration {
-    DECLARE_ACE_TYPE(InputDeclaration, Declaration);
+  DECLARE_ACE_TYPE(InputDeclaration, Declaration);
 
 public:
-    InputDeclaration() = default;
-    ~InputDeclaration() override = default;
+  InputDeclaration() = default;
+  ~InputDeclaration() override = default;
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
-    void PrepareSpecializedDeclaration();
+  void PrepareSpecializedDeclaration();
 
-    const std::string& GetType() const
-    {
-        static std::string defaultType = "text";
-        auto& attribute = static_cast<InputAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.IsValid() ? attribute.type.first : defaultType;
-    }
+  const std::string &GetType() const {
+    static std::string defaultType = "text";
+    auto &attribute = static_cast<InputAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.IsValid() ? attribute.type.first : defaultType;
+  }
 
-    bool IsTypeChanged() const
-    {
-        auto& attribute = static_cast<InputAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.IsValid() ? attribute.type.second : true;
-    }
+  bool IsTypeChanged() const {
+    auto &attribute = static_cast<InputAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.IsValid() ? attribute.type.second : true;
+  }
 
-    void SetIsTypeChanged(bool isTypeChanged) const
-    {
-        auto& attribute = static_cast<InputAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        attribute.type.second = true;
-    }
+  void SetIsTypeChanged(bool isTypeChanged) const {
+    auto &attribute = static_cast<InputAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    attribute.type.second = true;
+  }
 
-    const RefPtr<Declaration>& GetSpecializedDeclaration() const
-    {
-        return specializedDeclaration_;
-    }
+  const RefPtr<Declaration> &GetSpecializedDeclaration() const {
+    return specializedDeclaration_;
+  }
 
 protected:
-    void InitSpecialized() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool SetSpecializedEvent(int32_t pageId, const std::string& eventId, const std::string& event) override;
-    void CallSpecializedMethod(const std::string& method, const std::string& args) override;
-    void OnRequestFocus(bool shouldFocus) override;
+  void InitSpecialized() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool SetSpecializedEvent(int32_t pageId, const std::string &eventId,
+                           const std::string &event) override;
+  void CallSpecializedMethod(const std::string &method,
+                             const std::string &args) override;
+  void OnRequestFocus(bool shouldFocus) override;
 
 private:
-    void CreateSpecializedDeclaration();
-    void PrepareTextField();
+  void CreateSpecializedDeclaration();
+  void PrepareTextField();
 
-    RefPtr<Declaration> specializedDeclaration_;
-    std::map<std::string, std::string> inputAttrs_;
-    std::map<std::string, std::string> inputStyles_;
-    std::map<std::string, std::string> inputEvents_;
-    int32_t pageId_ = -1; // invalid id.
+  RefPtr<Declaration> specializedDeclaration_;
+  std::map<std::string, std::string> inputAttrs_;
+  std::map<std::string, std::string> inputStyles_;
+  std::map<std::string, std::string> inputEvents_;
+  int32_t pageId_ = -1; // invalid id.
 };
 
 } // namespace OHOS::Ace

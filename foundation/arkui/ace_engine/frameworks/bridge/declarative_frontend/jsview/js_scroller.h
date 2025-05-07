@@ -25,64 +25,54 @@ namespace OHOS::Ace::Framework {
 
 class JSScroller : public Referenced {
 public:
-    JSScroller() = default;
-    ~JSScroller() override = default;
+  JSScroller() = default;
+  ~JSScroller() override = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void Constructor(const JSCallbackInfo& args);
-    static void Destructor(JSScroller* scroller);
+  static void JSBind(BindingTarget globalObj);
+  static void Constructor(const JSCallbackInfo &args);
+  static void Destructor(JSScroller *scroller);
 
-    void ScrollTo(const JSCallbackInfo& args);
-    void ScrollEdge(const JSCallbackInfo& args);
-    void Fling(const JSCallbackInfo& args);
-    void ScrollPage(const JSCallbackInfo& args);
-    void CurrentOffset(const JSCallbackInfo& args);
-    void ScrollToIndex(const JSCallbackInfo& args);
-    void ScrollBy(const JSCallbackInfo& args);
-    void IsAtEnd(const JSCallbackInfo& args);
-    void GetItemRect(const JSCallbackInfo& args);
+  void ScrollTo(const JSCallbackInfo &args);
+  void ScrollEdge(const JSCallbackInfo &args);
+  void Fling(const JSCallbackInfo &args);
+  void ScrollPage(const JSCallbackInfo &args);
+  void CurrentOffset(const JSCallbackInfo &args);
+  void ScrollToIndex(const JSCallbackInfo &args);
+  void ScrollBy(const JSCallbackInfo &args);
+  void IsAtEnd(const JSCallbackInfo &args);
+  void GetItemRect(const JSCallbackInfo &args);
 
-    const WeakPtr<ScrollControllerBase>& GetController() const
-    {
-        return controllerWeak_;
-    }
+  const WeakPtr<ScrollControllerBase> &GetController() const {
+    return controllerWeak_;
+  }
 
-    void SetController(const RefPtr<ScrollControllerBase>& controller)
-    {
-        controllerWeak_ = controller;
-    }
+  void SetController(const RefPtr<ScrollControllerBase> &controller) {
+    controllerWeak_ = controller;
+  }
 
-    void SetScrollBarProxy(const RefPtr<ScrollProxy>& proxy)
-    {
-        scrollBarProxyWeak_ = proxy;
-    }
+  void SetScrollBarProxy(const RefPtr<ScrollProxy> &proxy) {
+    scrollBarProxyWeak_ = proxy;
+  }
 
-    RefPtr<ScrollProxy> GetScrollBarProxy()
-    {
-        return scrollBarProxyWeak_.Upgrade();
-    }
+  RefPtr<ScrollProxy> GetScrollBarProxy() {
+    return scrollBarProxyWeak_.Upgrade();
+  }
 
-    JSRef<JSObject> CreateRectangle(const Rect& info);
+  JSRef<JSObject> CreateRectangle(const Rect &info);
 
-    void SetInstanceId(int32_t instanceId)
-    {
-        instanceId_ = instanceId;
-    }
+  void SetInstanceId(int32_t instanceId) { instanceId_ = instanceId; }
 
-    int32_t GetInstanceId()
-    {
-        return instanceId_;
-    }
+  int32_t GetInstanceId() { return instanceId_; }
 
 private:
-    bool ParseCurveParams(RefPtr<Curve>& curve, const JSRef<JSVal>& jsValue);
+  bool ParseCurveParams(RefPtr<Curve> &curve, const JSRef<JSVal> &jsValue);
 
-    WeakPtr<ScrollControllerBase> controllerWeak_;
-    WeakPtr<ScrollProxy> scrollBarProxyWeak_;
+  WeakPtr<ScrollControllerBase> controllerWeak_;
+  WeakPtr<ScrollProxy> scrollBarProxyWeak_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(JSScroller);
+  ACE_DISALLOW_COPY_AND_MOVE(JSScroller);
 
-    int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
+  int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
 };
 
 } // namespace OHOS::Ace::Framework

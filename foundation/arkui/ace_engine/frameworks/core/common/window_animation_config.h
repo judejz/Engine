@@ -18,22 +18,22 @@
 
 namespace OHOS::Ace {
 enum class WindowSizeChangeReason : uint32_t {
-    UNDEFINED = 0,
-    MAXIMIZE,
-    RECOVER,
-    ROTATION,
-    DRAG,
-    DRAG_START,
-    DRAG_END,
-    RESIZE,
-    MOVE,
-    HIDE,
-    TRANSFORM,
-    CUSTOM_ANIMATION,
-    FULL_TO_SPLIT,
-    SPLIT_TO_FULL,
-    FULL_TO_FLOATING,
-    FLOATING_TO_FULL,
+  UNDEFINED = 0,
+  MAXIMIZE,
+  RECOVER,
+  ROTATION,
+  DRAG,
+  DRAG_START,
+  DRAG_END,
+  RESIZE,
+  MOVE,
+  HIDE,
+  TRANSFORM,
+  CUSTOM_ANIMATION,
+  FULL_TO_SPLIT,
+  SPLIT_TO_FULL,
+  FULL_TO_FLOATING,
+  FLOATING_TO_FULL,
 };
 } // namespace OHOS::Ace
 

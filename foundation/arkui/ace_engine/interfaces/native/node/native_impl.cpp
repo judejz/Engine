@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
+#include "native_animate.h"
 #include "native_interface.h"
 #include "native_node.h"
-#include "native_animate.h"
 #include "node/animate_impl.h"
 #include "node/dialog_model.h"
 #include "node/gesture_impl.h"
@@ -148,97 +148,108 @@ ArkUI_NativeAnimateAPI_1 animateImpl_1 = {
 extern "C" {
 #endif
 
-void* OH_ArkUI_QueryModuleInterface(ArkUI_NativeAPIVariantKind type, int32_t version)
-{
-    if (!OHOS::Ace::NodeModel::InitialFullImpl()) {
-        TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
-            "fail to get %{public}d node api family of %{public}d version, impl library is not found", type, version);
-        return nullptr;
-    }
-    switch (type) {
-        case ARKUI_NATIVE_NODE: {
-            switch (version) {
-                case 0:
-                case 1:
-                    return &nodeImpl_compatible;
-                default: {
-                    TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
-                        "fail to get basic node api family, version is incorrect: %{public}d", version);
-                    return nullptr;
-                }
-            }
-            break;
-        }
-        case ARKUI_NATIVE_DIALOG: {
-            switch (version) {
-                case 0:
-                case 1:
-                    return &dialogImpl_1;
-                default: {
-                    TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
-                        "fail to get dialog api family, version is incorrect: %{public}d", version);
-                    return nullptr;
-                }
-            }
-        }
-        case ARKUI_NATIVE_GESTURE: {
-            switch (version) {
-                case 0:
-                case 1:
-                    return &gestureImpl_1;
-                default: {
-                    TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
-                        "fail to get gesture api family, version is incorrect: %{public}d", version);
-                    return nullptr;
-                }
-            }
-            break;
-        }
-        default: {
-            TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
-                "fail to get %{public}d node api family, version is incorrect: %{public}d", type, version);
-            return nullptr;
-        }
-    }
-}
-
-void* OH_ArkUI_GetNativeAPI(ArkUI_NativeAPIVariantKind type, int32_t version)
-{
-    return OH_ArkUI_QueryModuleInterface(type, version);
-}
-
-void* OH_ArkUI_QueryModuleInterfaceByName(ArkUI_NativeAPIVariantKind type, const char* structName)
-{
-    if (!OHOS::Ace::NodeModel::InitialFullImpl()) {
-        TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
-            "fail to get %{public}d node api family, impl library is not found", type);
-        return nullptr;
-    }
-    switch (type) {
-        case ARKUI_NATIVE_NODE:
-            if (strcmp(structName, "ArkUI_NativeNodeAPI_1") == 0) {
-                return &nodeImpl_1;
-            }
-            break;
-        case ARKUI_NATIVE_DIALOG:
-            if (strcmp(structName, "ArkUI_NativeDialogAPI_1") == 0) {
-                return &dialogImpl_1;
-            }
-            break;
-        case ARKUI_NATIVE_GESTURE:
-            if (strcmp(structName, "ArkUI_NativeGestureAPI_1") == 0) {
-                return &gestureImpl_1;
-            }
-            break;
-        case ARKUI_NATIVE_ANIMATE:
-            if (strcmp(structName, "ArkUI_NativeAnimateAPI_1") == 0) {
-                return &animateImpl_1;
-            }
-            break;
-        default:
-            break;
-    }
+void *OH_ArkUI_QueryModuleInterface(ArkUI_NativeAPIVariantKind type,
+                                    int32_t version) {
+  if (!OHOS::Ace::NodeModel::InitialFullImpl()) {
+    TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+             "fail to get %{public}d node api family of %{public}d version, "
+             "impl library is not found",
+             type, version);
     return nullptr;
+  }
+  switch (type) {
+  case ARKUI_NATIVE_NODE: {
+    switch (version) {
+    case 0:
+    case 1:
+      return &nodeImpl_compatible;
+    default: {
+      TAG_LOGE(
+          OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+          "fail to get basic node api family, version is incorrect: %{public}d",
+          version);
+      return nullptr;
+    }
+    }
+    break;
+  }
+  case ARKUI_NATIVE_DIALOG: {
+    switch (version) {
+    case 0:
+    case 1:
+      return &dialogImpl_1;
+    default: {
+      TAG_LOGE(
+          OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+          "fail to get dialog api family, version is incorrect: %{public}d",
+          version);
+      return nullptr;
+    }
+    }
+  }
+  case ARKUI_NATIVE_GESTURE: {
+    switch (version) {
+    case 0:
+    case 1:
+      return &gestureImpl_1;
+    default: {
+      TAG_LOGE(
+          OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+          "fail to get gesture api family, version is incorrect: %{public}d",
+          version);
+      return nullptr;
+    }
+    }
+    break;
+  }
+  default: {
+    TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+             "fail to get %{public}d node api family, version is incorrect: "
+             "%{public}d",
+             type, version);
+    return nullptr;
+  }
+  }
+}
+
+void *OH_ArkUI_GetNativeAPI(ArkUI_NativeAPIVariantKind type, int32_t version) {
+  return OH_ArkUI_QueryModuleInterface(type, version);
+}
+
+void *OH_ArkUI_QueryModuleInterfaceByName(ArkUI_NativeAPIVariantKind type,
+                                          const char *structName) {
+  if (!OHOS::Ace::NodeModel::InitialFullImpl()) {
+    TAG_LOGE(
+        OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+        "fail to get %{public}d node api family, impl library is not found",
+        type);
+    return nullptr;
+  }
+  switch (type) {
+  case ARKUI_NATIVE_NODE:
+    if (strcmp(structName, "ArkUI_NativeNodeAPI_1") == 0) {
+      return &nodeImpl_1;
+    }
+    break;
+  case ARKUI_NATIVE_DIALOG:
+    if (strcmp(structName, "ArkUI_NativeDialogAPI_1") == 0) {
+      return &dialogImpl_1;
+    }
+    break;
+  case ARKUI_NATIVE_GESTURE:
+    if (strcmp(structName, "ArkUI_NativeGestureAPI_1") == 0) {
+      return &gestureImpl_1;
+    }
+    break;
+  case ARKUI_NATIVE_ANIMATE:
+    if (strcmp(structName, "ArkUI_NativeAnimateAPI_1") == 0) {
+      return &animateImpl_1;
+    }
+    break;
+  default:
+    break;
+  }
+  return nullptr;
 }
 
 #ifdef __cplusplus

@@ -18,69 +18,64 @@
 #include "core/components_ng/pattern/refresh/refresh_pattern.h"
 
 namespace OHOS::Ace::NG {
-RefPtr<FrameNode> RefreshCoordination::FindRefreshNode() const
-{
-    auto scrollableNode = scrollableNode_.Upgrade();
-    CHECK_NULL_RETURN(scrollableNode, nullptr);
-    auto parent = scrollableNode->GetParent();
-    while (parent) {
-        if (InstanceOf<FrameNode>(parent)) {
-            auto parentFrameNode = DynamicCast<FrameNode>(parent);
-            if (InstanceOf<RefreshPattern>(parentFrameNode->GetPattern())) {
-                return DynamicCast<FrameNode>(parent);
-            }
-        }
-        parent = parent->GetParent();
+RefPtr<FrameNode> RefreshCoordination::FindRefreshNode() const {
+  auto scrollableNode = scrollableNode_.Upgrade();
+  CHECK_NULL_RETURN(scrollableNode, nullptr);
+  auto parent = scrollableNode->GetParent();
+  while (parent) {
+    if (InstanceOf<FrameNode>(parent)) {
+      auto parentFrameNode = DynamicCast<FrameNode>(parent);
+      if (InstanceOf<RefreshPattern>(parentFrameNode->GetPattern())) {
+        return DynamicCast<FrameNode>(parent);
+      }
     }
-    return nullptr;
+    parent = parent->GetParent();
+  }
+  return nullptr;
 }
 
-RefPtr<ScrollableCoordinationEvent> RefreshCoordination::CreateCoordinationEvent()
-{
-    if (coordinationEvent_) {
-        return coordinationEvent_;
-    }
-    auto refreshNode = refreshNode_.Upgrade();
-    CHECK_NULL_RETURN(refreshNode, nullptr);
-    auto refreshPattern = DynamicCast<RefreshPattern>(refreshNode->GetPattern());
-    CHECK_NULL_RETURN(refreshPattern, nullptr);
-    auto coordinationEvent = AceType::MakeRefPtr<ScrollableCoordinationEvent>();
-    refreshPattern->InitCoordinationEvent(coordinationEvent);
-    return coordinationEvent;
+RefPtr<ScrollableCoordinationEvent>
+RefreshCoordination::CreateCoordinationEvent() {
+  if (coordinationEvent_) {
+    return coordinationEvent_;
+  }
+  auto refreshNode = refreshNode_.Upgrade();
+  CHECK_NULL_RETURN(refreshNode, nullptr);
+  auto refreshPattern = DynamicCast<RefreshPattern>(refreshNode->GetPattern());
+  CHECK_NULL_RETURN(refreshPattern, nullptr);
+  auto coordinationEvent = AceType::MakeRefPtr<ScrollableCoordinationEvent>();
+  refreshPattern->InitCoordinationEvent(coordinationEvent);
+  return coordinationEvent;
 }
 
-void RefreshCoordination::OnScrollStart(bool isDrag, float mainVelocity) const
-{
-    CHECK_NULL_VOID(coordinationEvent_);
-    auto onScrollStart = coordinationEvent_->GetOnScrollStartEvent();
-    if (onScrollStart) {
-        onScrollStart(isDrag, mainVelocity);
-    }
+void RefreshCoordination::OnScrollStart(bool isDrag, float mainVelocity) const {
+  CHECK_NULL_VOID(coordinationEvent_);
+  auto onScrollStart = coordinationEvent_->GetOnScrollStartEvent();
+  if (onScrollStart) {
+    onScrollStart(isDrag, mainVelocity);
+  }
 }
 
-bool RefreshCoordination::OnScroll(float offset, float mainVelocity) const
-{
-    CHECK_NULL_RETURN(coordinationEvent_, false);
-    auto onScroll = coordinationEvent_->GetOnScroll();
-    CHECK_NULL_RETURN(onScroll, false);
-    return onScroll(offset, mainVelocity);
+bool RefreshCoordination::OnScroll(float offset, float mainVelocity) const {
+  CHECK_NULL_RETURN(coordinationEvent_, false);
+  auto onScroll = coordinationEvent_->GetOnScroll();
+  CHECK_NULL_RETURN(onScroll, false);
+  return onScroll(offset, mainVelocity);
 }
 
-void RefreshCoordination::OnScrollEnd(float mainVelocity) const
-{
-    CHECK_NULL_VOID(coordinationEvent_);
-    auto onScrollEnd = coordinationEvent_->GetOnScrollEndEvent();
-    if (onScrollEnd) {
-        onScrollEnd(mainVelocity);
-    }
+void RefreshCoordination::OnScrollEnd(float mainVelocity) const {
+  CHECK_NULL_VOID(coordinationEvent_);
+  auto onScrollEnd = coordinationEvent_->GetOnScrollEndEvent();
+  if (onScrollEnd) {
+    onScrollEnd(mainVelocity);
+  }
 }
 
-bool RefreshCoordination::IsRefreshInScroll() const
-{
-    auto refreshNode = refreshNode_.Upgrade();
-    CHECK_NULL_RETURN(refreshNode, false);
-    auto pattern = refreshNode->GetPattern<RefreshPattern>();
-    CHECK_NULL_RETURN(pattern, false);
-    return GreatNotEqual(pattern->GetScrollOffsetValue(), 0.0);
+bool RefreshCoordination::IsRefreshInScroll() const {
+  auto refreshNode = refreshNode_.Upgrade();
+  CHECK_NULL_RETURN(refreshNode, false);
+  auto pattern = refreshNode->GetPattern<RefreshPattern>();
+  CHECK_NULL_RETURN(pattern, false);
+  return GreatNotEqual(pattern->GetScrollOffsetValue(), 0.0);
 }
 } // namespace OHOS::Ace::NG

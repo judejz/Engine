@@ -21,23 +21,16 @@
 namespace OHOS::Ace::Testing {
 class TestingData {
 public:
-    TestingData() = default;
-    virtual ~TestingData() = default;
+  TestingData() = default;
+  virtual ~TestingData() = default;
 
-    virtual bool BuildWithCopy(const void* /* data */, size_t /* length */)
-    {
-        return false;
-    }
+  virtual bool BuildWithCopy(const void * /* data */, size_t /* length */) {
+    return false;
+  }
 
-    virtual size_t GetSize() const
-    {
-        return 0;
-    }
+  virtual size_t GetSize() const { return 0; }
 
-    virtual void* GetData() const
-    {
-        return nullptr;
-    }
+  virtual void *GetData() const { return nullptr; }
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_DATA_H

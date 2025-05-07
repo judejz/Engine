@@ -19,82 +19,70 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 Filter::Filter() noexcept
-    : colorFilter_(nullptr), imageFilter_(nullptr), maskFilter_(nullptr), filterQuality_(FilterQuality::NONE)
-{}
+    : colorFilter_(nullptr), imageFilter_(nullptr), maskFilter_(nullptr),
+      filterQuality_(FilterQuality::NONE) {}
 
-void Filter::SetColorFilter(std::shared_ptr<ColorFilter> colorFilter)
-{
-    colorFilter_ = colorFilter;
+void Filter::SetColorFilter(std::shared_ptr<ColorFilter> colorFilter) {
+  colorFilter_ = colorFilter;
 }
 
-std::shared_ptr<ColorFilter> Filter::GetColorFilter() const
-{
-    return colorFilter_;
+std::shared_ptr<ColorFilter> Filter::GetColorFilter() const {
+  return colorFilter_;
 }
 
-const ColorFilter* Filter::GetColorFilterPtr() const
-{
-    return colorFilter_.get();
+const ColorFilter *Filter::GetColorFilterPtr() const {
+  return colorFilter_.get();
 }
 
-void Filter::SetImageFilter(std::shared_ptr<ImageFilter> imageFilter)
-{
-    imageFilter_ = imageFilter;
+void Filter::SetImageFilter(std::shared_ptr<ImageFilter> imageFilter) {
+  imageFilter_ = imageFilter;
 }
 
-std::shared_ptr<ImageFilter> Filter::GetImageFilter() const
-{
-    return imageFilter_;
+std::shared_ptr<ImageFilter> Filter::GetImageFilter() const {
+  return imageFilter_;
 }
 
-const ImageFilter* Filter::GetImageFilterPtr() const
-{
-    return imageFilter_.get();
+const ImageFilter *Filter::GetImageFilterPtr() const {
+  return imageFilter_.get();
 }
 
-void Filter::SetMaskFilter(std::shared_ptr<MaskFilter> maskFilter)
-{
-    maskFilter_ = maskFilter;
+void Filter::SetMaskFilter(std::shared_ptr<MaskFilter> maskFilter) {
+  maskFilter_ = maskFilter;
 }
 
-std::shared_ptr<MaskFilter> Filter::GetMaskFilter() const
-{
-    return maskFilter_;
+std::shared_ptr<MaskFilter> Filter::GetMaskFilter() const {
+  return maskFilter_;
 }
 
-const MaskFilter* Filter::GetMaskFilterPtr() const
-{
-    return maskFilter_.get();
+const MaskFilter *Filter::GetMaskFilterPtr() const { return maskFilter_.get(); }
+
+void Filter::SetFilterQuality(FilterQuality filterQuality) {
+  filterQuality_ = filterQuality;
 }
 
-void Filter::SetFilterQuality(FilterQuality filterQuality)
-{
-    filterQuality_ = filterQuality;
+Filter::FilterQuality Filter::GetFilterQuality() const {
+  return filterQuality_;
 }
 
-Filter::FilterQuality Filter::GetFilterQuality() const
-{
-    return filterQuality_;
+void Filter::Reset() {
+  colorFilter_ = nullptr;
+  imageFilter_ = nullptr;
+  maskFilter_ = nullptr;
+  filterQuality_ = FilterQuality::NONE;
 }
 
-void Filter::Reset()
-{
-    colorFilter_ = nullptr;
-    imageFilter_ = nullptr;
-    maskFilter_ = nullptr;
-    filterQuality_ = FilterQuality::NONE;
+bool operator==(const Filter &f1, const Filter &f2) {
+  return f1.colorFilter_ == f2.colorFilter_ &&
+         f1.imageFilter_ == f2.imageFilter_ &&
+         f1.maskFilter_ == f2.maskFilter_ &&
+         f1.filterQuality_ == f2.filterQuality_;
 }
 
-bool operator==(const Filter& f1, const Filter& f2)
-{
-    return f1.colorFilter_ == f2.colorFilter_ && f1.imageFilter_ == f2.imageFilter_ &&
-        f1.maskFilter_ == f2.maskFilter_ && f1.filterQuality_ == f2.filterQuality_;
-}
-
-bool operator!=(const Filter& f1, const Filter& f2)
-{
-    return f1.colorFilter_ != f2.colorFilter_ || f1.imageFilter_ != f2.imageFilter_ ||
-        f1.maskFilter_ != f2.maskFilter_ || f1.filterQuality_ != f2.filterQuality_;
+bool operator!=(const Filter &f1, const Filter &f2) {
+  return f1.colorFilter_ != f2.colorFilter_ ||
+         f1.imageFilter_ != f2.imageFilter_ ||
+         f1.maskFilter_ != f2.maskFilter_ ||
+         f1.filterQuality_ != f2.filterQuality_;
 }
 } // namespace Drawing
 } // namespace Rosen

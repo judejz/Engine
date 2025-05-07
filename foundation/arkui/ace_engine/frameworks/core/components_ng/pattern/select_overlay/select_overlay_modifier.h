@@ -26,92 +26,78 @@
 
 namespace OHOS::Ace::NG {
 class SelectOverlayModifier : public OverlayModifier {
-    DECLARE_ACE_TYPE(SelectOverlayModifier, OverlayModifier)
+  DECLARE_ACE_TYPE(SelectOverlayModifier, OverlayModifier)
 
 public:
-    SelectOverlayModifier(const OffsetF& menuOptionOffset);
+  SelectOverlayModifier(const OffsetF &menuOptionOffset);
 
-    ~SelectOverlayModifier() override = default;
+  ~SelectOverlayModifier() override = default;
 
-    void onDraw(DrawingContext& drawingContext) override;
+  void onDraw(DrawingContext &drawingContext) override;
 
-    void SetOtherPointRadius(const Dimension& radius, bool noAnimation = false);
+  void SetOtherPointRadius(const Dimension &radius, bool noAnimation = false);
 
-    void SetHeadPointRadius(const Dimension& radius, bool noAnimation = false);
+  void SetHeadPointRadius(const Dimension &radius, bool noAnimation = false);
 
-    void SetMenuOptionOffset(const OffsetF& offset)
-    {
-        if (menuOptionOffset_) {
-            menuOptionOffset_->Set(offset);
-        }
+  void SetMenuOptionOffset(const OffsetF &offset) {
+    if (menuOptionOffset_) {
+      menuOptionOffset_->Set(offset);
     }
+  }
 
-    void SetLineEndOffset(bool isMore, bool noAnimation = false);
+  void SetLineEndOffset(bool isMore, bool noAnimation = false);
 
-    void SetHasExtensionMenu(bool hasExtensionMenu)
-    {
-        hasExtensionMenu_ = hasExtensionMenu;
-    }
+  void SetHasExtensionMenu(bool hasExtensionMenu) {
+    hasExtensionMenu_ = hasExtensionMenu;
+  }
 
-    bool GetHasExtensionMenu()
-    {
-        return hasExtensionMenu_;
-    }
+  bool GetHasExtensionMenu() { return hasExtensionMenu_; }
 
-    void SetCirclesAndBackArrowOpacity(float circlesAndBackArrowOpacity)
-    {
-        CHECK_NULL_VOID(circlesAndBackArrowOpacity_);
-        circlesAndBackArrowOpacity_->Set(circlesAndBackArrowOpacity);
-    }
+  void SetCirclesAndBackArrowOpacity(float circlesAndBackArrowOpacity) {
+    CHECK_NULL_VOID(circlesAndBackArrowOpacity_);
+    circlesAndBackArrowOpacity_->Set(circlesAndBackArrowOpacity);
+  }
 
-    void SetFirstHandleIsShow(bool isShow)
-    {
-        CHECK_NULL_VOID(firstHandleIsShow_);
-        firstHandleIsShow_->Set(isShow);
-    }
+  void SetFirstHandleIsShow(bool isShow) {
+    CHECK_NULL_VOID(firstHandleIsShow_);
+    firstHandleIsShow_->Set(isShow);
+  }
 
-    void SetSecondHandleIsShow(bool isShow)
-    {
-        CHECK_NULL_VOID(secondHandleIsShow_);
-        secondHandleIsShow_->Set(isShow);
-    }
+  void SetSecondHandleIsShow(bool isShow) {
+    CHECK_NULL_VOID(secondHandleIsShow_);
+    secondHandleIsShow_->Set(isShow);
+  }
 
-    void SetIsNewAvoid(bool value)
-    {
-        isNewAvoid_ = value;
-    }
+  void SetIsNewAvoid(bool value) { isNewAvoid_ = value; }
 
-    void SetIsReverse(bool isReverse)
-    {
-        isReverse_ = isReverse;
-    }
+  void SetIsReverse(bool isReverse) { isReverse_ = isReverse; }
 
 private:
-    void SetDefaultCircleAndLineEndOffset();
+  void SetDefaultCircleAndLineEndOffset();
 
-    void DrawbBackArrow(DrawingContext& context);
-    void DrawbCircles(DrawingContext& context);
-    void LineEndOffsetWithAnimation(bool isMore, bool noAnimation);
-    void BackArrowTransitionAnimation(bool noAnimation);
-    void ChangeCircle();
-    void BackArrowTransitionChange(const OffsetF& coordinate, int32_t i);
+  void DrawbBackArrow(DrawingContext &context);
+  void DrawbCircles(DrawingContext &context);
+  void LineEndOffsetWithAnimation(bool isMore, bool noAnimation);
+  void BackArrowTransitionAnimation(bool noAnimation);
+  void ChangeCircle();
+  void BackArrowTransitionChange(const OffsetF &coordinate, int32_t i);
 
-    RefPtr<PropertyBool> firstHandleIsShow_;
-    RefPtr<PropertyBool> secondHandleIsShow_;
-    RefPtr<PropertyOffsetF> menuOptionOffset_;
-    RefPtr<AnimatablePropertyFloat> pointRadius_;
-    RefPtr<AnimatablePropertyFloat> headPointRadius_;
-    RefPtr<AnimatablePropertyFloat> rotationAngle_;
-    RefPtr<AnimatablePropertyFloat> circlesAndBackArrowOpacity_;
-    std::vector<RefPtr<AnimatablePropertyOffsetF>> circleOffset_;
-    std::vector<RefPtr<AnimatablePropertyOffsetF>> lineEndOffset_;
+  RefPtr<PropertyBool> firstHandleIsShow_;
+  RefPtr<PropertyBool> secondHandleIsShow_;
+  RefPtr<PropertyOffsetF> menuOptionOffset_;
+  RefPtr<AnimatablePropertyFloat> pointRadius_;
+  RefPtr<AnimatablePropertyFloat> headPointRadius_;
+  RefPtr<AnimatablePropertyFloat> rotationAngle_;
+  RefPtr<AnimatablePropertyFloat> circlesAndBackArrowOpacity_;
+  std::vector<RefPtr<AnimatablePropertyOffsetF>> circleOffset_;
+  std::vector<RefPtr<AnimatablePropertyOffsetF>> lineEndOffset_;
 
-    Color iconColor_ = Color::BLACK;
-    bool hasExtensionMenu_ = false;
-    bool isNewAvoid_ = false;
-    bool isReverse_ = false;
+  Color iconColor_ = Color::BLACK;
+  bool hasExtensionMenu_ = false;
+  bool isNewAvoid_ = false;
+  bool isReverse_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayModifier);
+  ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayModifier);
 };
 } // namespace OHOS::Ace::NG
 

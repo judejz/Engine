@@ -24,54 +24,59 @@
 
 namespace OHOS::Ace {
 class PluginElement : public RenderElement {
-    DECLARE_ACE_TYPE(PluginElement, RenderElement);
+  DECLARE_ACE_TYPE(PluginElement, RenderElement);
 
 public:
-    using EventCallback = std::function<void(const std::string&)>;
+  using EventCallback = std::function<void(const std::string &)>;
 
-    PluginElement() = default;
-    ~PluginElement() override;
+  PluginElement() = default;
+  ~PluginElement() override;
 
-    void Prepare(const WeakPtr<Element>& parent) override;
-    void Update() override;
-    void PerformBuild() override;
+  void Prepare(const WeakPtr<Element> &parent) override;
+  void Update() override;
+  void PerformBuild() override;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    const RefPtr<PluginSubContainer> GetPluginSubContainer() const
-    {
-        return pluginSubContainer_;
-    }
+  const RefPtr<PluginSubContainer> GetPluginSubContainer() const {
+    return pluginSubContainer_;
+  }
 
-    void SetLoadFailState(bool loadFialState)
-    {
-        loadFailState_ = loadFialState;
-    }
-    void HandleOnCompleteEvent() const;
-    void HandleOnErrorEvent(const std::string& code, const std::string& msg);
-    void OnActionEvent(const std::string& action) const;
+  void SetLoadFailState(bool loadFialState) { loadFailState_ = loadFialState; }
+  void HandleOnCompleteEvent() const;
+  void HandleOnErrorEvent(const std::string &code, const std::string &msg);
+  void OnActionEvent(const std::string &action) const;
 
 private:
-    void RunPluginContainer();
-    void InitEvent(const RefPtr<PluginComponent>& component);
-    void SplitString(const std::string& str, char tag, std::vector<std::string>& strList);
-    void ReplaceAll(std::string& str, const std::string& pattern, const std::string& newPattern);
-    std::string GetPackagePath(const WeakPtr<PluginElement>& weak, RequestPluginInfo& info) const;
-    std::string GetPackagePathByWant(const WeakPtr<PluginElement>& weak, RequestPluginInfo& info) const;
-    std::string GetPackagePathByAbsolutePath(const WeakPtr<PluginElement>& weak, RequestPluginInfo& info) const;
-    void GetModuleNameByWant(const WeakPtr<PluginElement>& weak, RequestPluginInfo& info) const;
-    void RunPluginTask(const WeakPtr<PluginElement>& weak, const RefPtr<PluginComponent>& component);
-    std::string GetPackagePathByBms(const WeakPtr<PluginElement>& weak, RequestPluginInfo& info,
-        const std::vector<std::string>& strList, const std::vector<int32_t>& userIds) const;
+  void RunPluginContainer();
+  void InitEvent(const RefPtr<PluginComponent> &component);
+  void SplitString(const std::string &str, char tag,
+                   std::vector<std::string> &strList);
+  void ReplaceAll(std::string &str, const std::string &pattern,
+                  const std::string &newPattern);
+  std::string GetPackagePath(const WeakPtr<PluginElement> &weak,
+                             RequestPluginInfo &info) const;
+  std::string GetPackagePathByWant(const WeakPtr<PluginElement> &weak,
+                                   RequestPluginInfo &info) const;
+  std::string GetPackagePathByAbsolutePath(const WeakPtr<PluginElement> &weak,
+                                           RequestPluginInfo &info) const;
+  void GetModuleNameByWant(const WeakPtr<PluginElement> &weak,
+                           RequestPluginInfo &info) const;
+  void RunPluginTask(const WeakPtr<PluginElement> &weak,
+                     const RefPtr<PluginComponent> &component);
+  std::string GetPackagePathByBms(const WeakPtr<PluginElement> &weak,
+                                  RequestPluginInfo &info,
+                                  const std::vector<std::string> &strList,
+                                  const std::vector<int32_t> &userIds) const;
 
-    RefPtr<PluginSubContainer> pluginSubContainer_;
-    RefPtr<PluginManagerDelegate> pluginManagerBridge_;
+  RefPtr<PluginSubContainer> pluginSubContainer_;
+  RefPtr<PluginManagerDelegate> pluginManagerBridge_;
 
-    EventCallback onCompleteEvent_;
-    EventCallback onErrorEvent_;
-    RequestPluginInfo pluginInfo_;
-    int64_t pluginSubContainerId_ = 0;
-    bool loadFailState_ = false;
+  EventCallback onCompleteEvent_;
+  EventCallback onErrorEvent_;
+  RequestPluginInfo pluginInfo_;
+  int64_t pluginSubContainerId_ = 0;
+  bool loadFailState_ = false;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PLUGIN_PLUGIN_ELEMENT_H

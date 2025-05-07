@@ -20,24 +20,26 @@
 
 namespace OHOS::Ace::NG {
 class WaterFlowItemNode : public FrameNode {
-    DECLARE_ACE_TYPE(WaterFlowItemNode, FrameNode);
+  DECLARE_ACE_TYPE(WaterFlowItemNode, FrameNode);
 
 public:
-    WaterFlowItemNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern)
-        : FrameNode(tag, nodeId, pattern)
-    {}
+  WaterFlowItemNode(const std::string &tag, int32_t nodeId,
+                    const RefPtr<Pattern> &pattern)
+      : FrameNode(tag, nodeId, pattern) {}
 
-    static RefPtr<FrameNode> GetOrCreateFlowItem(
-        const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
+  static RefPtr<FrameNode> GetOrCreateFlowItem(
+      const std::string &tag, int32_t nodeId,
+      const std::function<RefPtr<Pattern>(void)> &patternCreator);
 
 private:
-    /**
-     * @brief Mark Parent (WaterFlow) dirty with flag PROPERTY_UPDATE_BY_CHILD_REQUEST,
-     * and also notify Parent the index of this child.
-     *
-     * @return true if Parent is marked dirty successfully
-     */
-    bool RequestParentDirty() override;
+  /**
+   * @brief Mark Parent (WaterFlow) dirty with flag
+   * PROPERTY_UPDATE_BY_CHILD_REQUEST, and also notify Parent the index of this
+   * child.
+   *
+   * @return true if Parent is marked dirty successfully
+   */
+  bool RequestParentDirty() override;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_WATERFLOW_WATER_FLOW_ITEM_NODE_H

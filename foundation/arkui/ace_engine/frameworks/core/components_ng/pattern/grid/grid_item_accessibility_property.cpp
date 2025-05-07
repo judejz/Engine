@@ -23,50 +23,54 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 
 namespace OHOS::Ace::NG {
-bool GridItemAccessibilityProperty::IsSelected() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, false);
-    auto gridItemPattern = frameNode->GetPattern<GridItemPattern>();
-    CHECK_NULL_RETURN(gridItemPattern, false);
-    return gridItemPattern->IsSelected();
+bool GridItemAccessibilityProperty::IsSelected() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, false);
+  auto gridItemPattern = frameNode->GetPattern<GridItemPattern>();
+  CHECK_NULL_RETURN(gridItemPattern, false);
+  return gridItemPattern->IsSelected();
 }
 
-AceCollectionItemInfo GridItemAccessibilityProperty::GetCollectionItemInfo() const
-{
-    AceCollectionItemInfo aceCollectionItemInfo;
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, aceCollectionItemInfo);
-    auto gridItemPattern = frameNode->GetPattern<GridItemPattern>();
-    CHECK_NULL_RETURN(gridItemPattern, aceCollectionItemInfo);
-    auto gridItemLayoutProperty = frameNode->GetLayoutProperty<GridItemLayoutProperty>();
-    CHECK_NULL_RETURN(gridItemLayoutProperty, aceCollectionItemInfo);
-    auto uiNode = DynamicCast<UINode>(frameNode);
+AceCollectionItemInfo
+GridItemAccessibilityProperty::GetCollectionItemInfo() const {
+  AceCollectionItemInfo aceCollectionItemInfo;
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, aceCollectionItemInfo);
+  auto gridItemPattern = frameNode->GetPattern<GridItemPattern>();
+  CHECK_NULL_RETURN(gridItemPattern, aceCollectionItemInfo);
+  auto gridItemLayoutProperty =
+      frameNode->GetLayoutProperty<GridItemLayoutProperty>();
+  CHECK_NULL_RETURN(gridItemLayoutProperty, aceCollectionItemInfo);
+  auto uiNode = DynamicCast<UINode>(frameNode);
+  CHECK_NULL_RETURN(uiNode, aceCollectionItemInfo);
+  while (uiNode->GetTag() != V2::GRID_ETS_TAG) {
+    uiNode = uiNode->GetParent();
     CHECK_NULL_RETURN(uiNode, aceCollectionItemInfo);
-    while (uiNode->GetTag() != V2::GRID_ETS_TAG) {
-        uiNode = uiNode->GetParent();
-        CHECK_NULL_RETURN(uiNode, aceCollectionItemInfo);
-    }
-    auto gridNode = DynamicCast<FrameNode>(uiNode);
-    CHECK_NULL_RETURN(gridNode, aceCollectionItemInfo);
-    auto gridPattern = gridNode->GetPattern<GridPattern>();
-    CHECK_NULL_RETURN(gridPattern, aceCollectionItemInfo);
-    auto gridAxis = gridPattern->GetAxis();
-    aceCollectionItemInfo.row = gridItemLayoutProperty->GetMainIndex().value_or(-1);
-    aceCollectionItemInfo.column = gridItemLayoutProperty->GetCrossIndex().value_or(-1);
-    aceCollectionItemInfo.rowSpan = gridItemLayoutProperty->GetMainSpan(gridAxis);
-    aceCollectionItemInfo.columnSpan = gridItemLayoutProperty->GetCrossSpan(gridAxis);
+  }
+  auto gridNode = DynamicCast<FrameNode>(uiNode);
+  CHECK_NULL_RETURN(gridNode, aceCollectionItemInfo);
+  auto gridPattern = gridNode->GetPattern<GridPattern>();
+  CHECK_NULL_RETURN(gridPattern, aceCollectionItemInfo);
+  auto gridAxis = gridPattern->GetAxis();
+  aceCollectionItemInfo.row =
+      gridItemLayoutProperty->GetMainIndex().value_or(-1);
+  aceCollectionItemInfo.column =
+      gridItemLayoutProperty->GetCrossIndex().value_or(-1);
+  aceCollectionItemInfo.rowSpan = gridItemLayoutProperty->GetMainSpan(gridAxis);
+  aceCollectionItemInfo.columnSpan =
+      gridItemLayoutProperty->GetCrossSpan(gridAxis);
 
-    auto gridAccessibilityProperty = gridNode->GetAccessibilityProperty<GridAccessibilityProperty>();
-    if (aceCollectionItemInfo.columnSpan == gridAccessibilityProperty->GetCollectionInfo().columns) {
-        aceCollectionItemInfo.heading = true;
-    }
-    return aceCollectionItemInfo;
+  auto gridAccessibilityProperty =
+      gridNode->GetAccessibilityProperty<GridAccessibilityProperty>();
+  if (aceCollectionItemInfo.columnSpan ==
+      gridAccessibilityProperty->GetCollectionInfo().columns) {
+    aceCollectionItemInfo.heading = true;
+  }
+  return aceCollectionItemInfo;
 }
 
-void GridItemAccessibilityProperty::SetSpecificSupportAction()
-{
-    AddSupportAction(AceAction::ACTION_SELECT);
-    AddSupportAction(AceAction::ACTION_CLEAR_SELECTION);
+void GridItemAccessibilityProperty::SetSpecificSupportAction() {
+  AddSupportAction(AceAction::ACTION_SELECT);
+  AddSupportAction(AceAction::ACTION_CLEAR_SELECTION);
 }
 } // namespace OHOS::Ace::NG

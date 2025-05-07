@@ -21,19 +21,19 @@
 
 namespace OHOS::Ace::NG {
 class TimePickerRowAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(TimePickerRowAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(TimePickerRowAccessibilityProperty, AccessibilityProperty);
 
 public:
-    TimePickerRowAccessibilityProperty() = default;
+  TimePickerRowAccessibilityProperty() = default;
 
-    ~TimePickerRowAccessibilityProperty() override = default;
+  ~TimePickerRowAccessibilityProperty() override = default;
 
-    std::string GetText() const override;
-    void GetMinuteText(std::string& result) const;
-    void GetSecondText(std::string& result) const;
+  std::string GetText() const override;
+  void GetMinuteText(std::string &result) const;
+  void GetSecondText(std::string &result) const;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(TimePickerRowAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(TimePickerRowAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

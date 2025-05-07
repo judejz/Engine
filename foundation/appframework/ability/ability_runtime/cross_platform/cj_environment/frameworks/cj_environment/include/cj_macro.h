@@ -24,4 +24,4 @@
 #endif
 #endif
 
-#endif //OHOS_ABILITY_RUNTIME_CJ_MACRO_H
+#endif // OHOS_ABILITY_RUNTIME_CJ_MACRO_H

@@ -32,59 +32,63 @@ namespace Rosen {
 
 class RSUniUICapture {
 public:
-    RSUniUICapture(NodeId nodeId, const RSSurfaceCaptureConfig& captureConfig);
-    ~RSUniUICapture() = default;
+  RSUniUICapture(NodeId nodeId, const RSSurfaceCaptureConfig &captureConfig);
+  ~RSUniUICapture() = default;
 
-    std::shared_ptr<Media::PixelMap> TakeLocalCapture();
+  std::shared_ptr<Media::PixelMap> TakeLocalCapture();
 
 private:
-    class RSUniUICaptureVisitor : public RSNodeVisitor {
-    public:
-        RSUniUICaptureVisitor(NodeId nodeId, const RSSurfaceCaptureConfig& captureConfig);
-        ~RSUniUICaptureVisitor() noexcept override = default;
-        void PrepareChildren(RSRenderNode& node) override;
-        void PrepareCanvasRenderNode(RSCanvasRenderNode& node) override;
-        void PrepareDisplayRenderNode(RSDisplayRenderNode& node) override {};
-        void PrepareProxyRenderNode(RSProxyRenderNode& node) override {}
-        void PrepareRootRenderNode(RSRootRenderNode& node) override;
-        void PrepareSurfaceRenderNode(RSSurfaceRenderNode& node) override;
-        void PrepareEffectRenderNode(RSEffectRenderNode& node) override;
+  class RSUniUICaptureVisitor : public RSNodeVisitor {
+  public:
+    RSUniUICaptureVisitor(NodeId nodeId,
+                          const RSSurfaceCaptureConfig &captureConfig);
+    ~RSUniUICaptureVisitor() noexcept override = default;
+    void PrepareChildren(RSRenderNode &node) override;
+    void PrepareCanvasRenderNode(RSCanvasRenderNode &node) override;
+    void PrepareDisplayRenderNode(RSDisplayRenderNode &node) override{};
+    void PrepareProxyRenderNode(RSProxyRenderNode &node) override {}
+    void PrepareRootRenderNode(RSRootRenderNode &node) override;
+    void PrepareSurfaceRenderNode(RSSurfaceRenderNode &node) override;
+    void PrepareEffectRenderNode(RSEffectRenderNode &node) override;
 
-        void ProcessChildren(RSRenderNode& node) override;
-        void ProcessCanvasRenderNode(RSCanvasRenderNode& node) override;
-        void ProcessDisplayRenderNode(RSDisplayRenderNode& node) override {};
-        void ProcessProxyRenderNode(RSProxyRenderNode& node) override {}
-        void ProcessRootRenderNode(RSRootRenderNode& node) override;
-        void ProcessSurfaceRenderNode(RSSurfaceRenderNode& node) override;
-        void ProcessEffectRenderNode(RSEffectRenderNode& node) override;
+    void ProcessChildren(RSRenderNode &node) override;
+    void ProcessCanvasRenderNode(RSCanvasRenderNode &node) override;
+    void ProcessDisplayRenderNode(RSDisplayRenderNode &node) override{};
+    void ProcessProxyRenderNode(RSProxyRenderNode &node) override {}
+    void ProcessRootRenderNode(RSRootRenderNode &node) override;
+    void ProcessSurfaceRenderNode(RSSurfaceRenderNode &node) override;
+    void ProcessEffectRenderNode(RSEffectRenderNode &node) override;
 
-        void SetCanvas(std::shared_ptr<ExtendRecordingCanvas> canvas);
-        void SetPaintFilterCanvas(std::shared_ptr<RSPaintFilterCanvas> canvas);
+    void SetCanvas(std::shared_ptr<ExtendRecordingCanvas> canvas);
+    void SetPaintFilterCanvas(std::shared_ptr<RSPaintFilterCanvas> canvas);
 
-    private:
-        void ProcessSurfaceRenderNodeWithUni(RSSurfaceRenderNode& node);
-        void ProcessSurfaceViewWithUni(RSSurfaceRenderNode& node);
-        void ProcessSurfaceViewWithoutUni(RSSurfaceRenderNode& node);
-        std::shared_ptr<RSPaintFilterCanvas> canvas_ = nullptr;
+  private:
+    void ProcessSurfaceRenderNodeWithUni(RSSurfaceRenderNode &node);
+    void ProcessSurfaceViewWithUni(RSSurfaceRenderNode &node);
+    void ProcessSurfaceViewWithoutUni(RSSurfaceRenderNode &node);
+    std::shared_ptr<RSPaintFilterCanvas> canvas_ = nullptr;
 
-        NodeId nodeId_ = INVALID_NODEID;
-        RSSurfaceCaptureConfig captureConfig_;
-
-        Drawing::Matrix captureMatrix_ = Drawing::Matrix();
-        bool isUniRender_ = false;
-        std::shared_ptr<RSBaseRenderEngine> renderEngine_;
-    };
-    std::shared_ptr<Drawing::Surface> CreateSurface(const std::shared_ptr<Media::PixelMap>& pixelmap);
-    void PostTaskToRSRecord(std::shared_ptr<ExtendRecordingCanvas> canvas, std::shared_ptr<RSRenderNode> node,
-        std::shared_ptr<RSUniUICaptureVisitor> visitor);
-    bool CopyDataToPixelMap(std::shared_ptr<Drawing::Image> img,
-        std::shared_ptr<Media::PixelMap> pixelmap);
-    std::shared_ptr<Media::PixelMap> CreatePixelMapByNode(std::shared_ptr<RSRenderNode> node) const;
-
-    NodeId nodeId_;
+    NodeId nodeId_ = INVALID_NODEID;
     RSSurfaceCaptureConfig captureConfig_;
+
+    Drawing::Matrix captureMatrix_ = Drawing::Matrix();
     bool isUniRender_ = false;
-    bool isUseCpuSurface_ = false;
+    std::shared_ptr<RSBaseRenderEngine> renderEngine_;
+  };
+  std::shared_ptr<Drawing::Surface>
+  CreateSurface(const std::shared_ptr<Media::PixelMap> &pixelmap);
+  void PostTaskToRSRecord(std::shared_ptr<ExtendRecordingCanvas> canvas,
+                          std::shared_ptr<RSRenderNode> node,
+                          std::shared_ptr<RSUniUICaptureVisitor> visitor);
+  bool CopyDataToPixelMap(std::shared_ptr<Drawing::Image> img,
+                          std::shared_ptr<Media::PixelMap> pixelmap);
+  std::shared_ptr<Media::PixelMap>
+  CreatePixelMapByNode(std::shared_ptr<RSRenderNode> node) const;
+
+  NodeId nodeId_;
+  RSSurfaceCaptureConfig captureConfig_;
+  bool isUniRender_ = false;
+  bool isUseCpuSurface_ = false;
 };
 } // namespace Rosen
 } // namespace OHOS

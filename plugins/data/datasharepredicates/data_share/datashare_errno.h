@@ -20,88 +20,87 @@ namespace OHOS {
 namespace DataShare {
 
 /**
-* @brief The error code in the correct case.
-*/
+ * @brief The error code in the correct case.
+ */
 constexpr int E_OK = 0;
 
 /**
-* @brief The base code of the exception error code.
-*/
+ * @brief The base code of the exception error code.
+ */
 constexpr int E_BASE = 1000;
 
 /**
-* @brief The error code for common exceptions.
-*/
+ * @brief The error code for common exceptions.
+ */
 constexpr int E_ERROR = (E_BASE + 1);
 
 /**
-* @brief The error code for register exceptions.
-*/
+ * @brief The error code for register exceptions.
+ */
 constexpr int E_REGISTERED_REPEATED = (E_BASE + 2);
 
-
 /**
-* @brief The error code for register exceptions.
-*/
+ * @brief The error code for register exceptions.
+ */
 constexpr int E_UNREGISTERED_EMPTY = (E_BASE + 3);
 
 /**
-* @brief The error code for invalid statement.
-*/
+ * @brief The error code for invalid statement.
+ */
 constexpr int E_INVALID_STATEMENT = (E_BASE + 7);
 
 /**
-* @brief The error code for invalid column index.
-*/
+ * @brief The error code for invalid column index.
+ */
 constexpr int E_INVALID_COLUMN_INDEX = (E_BASE + 8);
 
 /**
-* @brief The error code for invalid object type.
-*/
+ * @brief The error code for invalid object type.
+ */
 constexpr int E_INVALID_OBJECT_TYPE = (E_BASE + 20);
 
 /**
-* @brief The error code for invalid parcel.
-*/
+ * @brief The error code for invalid parcel.
+ */
 constexpr int E_INVALID_PARCEL = (E_BASE + 42);
 
 /**
-* @brief The version is smaller than exist.
-*/
+ * @brief The version is smaller than exist.
+ */
 constexpr int E_VERSION_NOT_NEWER = (E_BASE + 45);
 
 /**
-* @brief Cannot find the template
-*/
+ * @brief Cannot find the template
+ */
 constexpr int E_TEMPLATE_NOT_EXIST = (E_BASE + 46);
 
 /**
-* @brief Cannot find the subscriber
-*/
+ * @brief Cannot find the subscriber
+ */
 constexpr int E_SUBSCRIBER_NOT_EXIST = (E_BASE + 47);
 
 /**
-* @brief Cannot find the uri
-*/
+ * @brief Cannot find the uri
+ */
 constexpr int E_URI_NOT_EXIST = (E_BASE + 48);
 
 /**
-* @brief Cannot find the bundleName
-*/
+ * @brief Cannot find the bundleName
+ */
 constexpr int E_BUNDLE_NAME_NOT_EXIST = (E_BASE + 49);
 
 /**
-* @brief BMS not ready
-*/
+ * @brief BMS not ready
+ */
 constexpr int E_BMS_NOT_READY = (E_BASE + 50);
 
 /**
-* @brief metaData not exists
-*/
+ * @brief metaData not exists
+ */
 constexpr int E_METADATA_NOT_EXISTS = (E_BASE + 51);
 /**
-* @brief silent proxy is disable
-*/
+ * @brief silent proxy is disable
+ */
 constexpr int E_SILENT_PROXY_DISABLE = (E_BASE + 52);
 } // namespace DataShare
 } // namespace OHOS

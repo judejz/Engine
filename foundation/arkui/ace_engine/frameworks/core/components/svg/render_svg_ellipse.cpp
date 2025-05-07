@@ -27,93 +27,93 @@ const char ATTR_RY[] = "ry";
 
 } // namespace
 
-void RenderSvgEllipse::Update(const RefPtr<Component>& component)
-{
-    const RefPtr<SvgEllipseComponent> ellipseComponent = AceType::DynamicCast<SvgEllipseComponent>(component);
-    if (!ellipseComponent) {
-        LOGW("ellipse component is null");
-        return;
-    }
-    cx_ = ellipseComponent->GetCx();
-    cy_ = ellipseComponent->GetCy();
-    rx_ = ellipseComponent->GetRx();
-    ry_ = ellipseComponent->GetRy();
-    RenderSvgBase::SetPresentationAttrs(component, ellipseComponent->GetDeclaration());
-    PrepareAnimations(component);
-    MarkNeedLayout();
+void RenderSvgEllipse::Update(const RefPtr<Component> &component) {
+  const RefPtr<SvgEllipseComponent> ellipseComponent =
+      AceType::DynamicCast<SvgEllipseComponent>(component);
+  if (!ellipseComponent) {
+    LOGW("ellipse component is null");
+    return;
+  }
+  cx_ = ellipseComponent->GetCx();
+  cy_ = ellipseComponent->GetCy();
+  rx_ = ellipseComponent->GetRx();
+  ry_ = ellipseComponent->GetRy();
+  RenderSvgBase::SetPresentationAttrs(component,
+                                      ellipseComponent->GetDeclaration());
+  PrepareAnimations(component);
+  MarkNeedLayout();
 }
 
-void RenderSvgEllipse::PrepareAnimations(const RefPtr<Component> &component)
-{
-    const RefPtr<SvgEllipseComponent> ellipseComponent = AceType::DynamicCast<SvgEllipseComponent>(component);
-    if (!ellipseComponent) {
-        LOGW("ellipse component is null");
-        return;
-    }
-    const auto& componentChildren = ellipseComponent->GetChildren();
-    RenderSvgBase::PrepareAnimation(componentChildren);
+void RenderSvgEllipse::PrepareAnimations(const RefPtr<Component> &component) {
+  const RefPtr<SvgEllipseComponent> ellipseComponent =
+      AceType::DynamicCast<SvgEllipseComponent>(component);
+  if (!ellipseComponent) {
+    LOGW("ellipse component is null");
+    return;
+  }
+  const auto &componentChildren = ellipseComponent->GetChildren();
+  RenderSvgBase::PrepareAnimation(componentChildren);
 }
 
-bool RenderSvgEllipse::PrepareSelfAnimation(const RefPtr<SvgAnimate>& svgAnimate)
-{
-    Dimension originalValue;
-    if (!GetProperty(svgAnimate->GetAttributeName(), originalValue)) {
-        return false;
+bool RenderSvgEllipse::PrepareSelfAnimation(
+    const RefPtr<SvgAnimate> &svgAnimate) {
+  Dimension originalValue;
+  if (!GetProperty(svgAnimate->GetAttributeName(), originalValue)) {
+    return false;
+  }
+  std::function<void(Dimension)> callback;
+  callback = [weak = AceType::WeakClaim(this),
+              attributeName = svgAnimate->GetAttributeName()](Dimension value) {
+    auto ellipse = weak.Upgrade();
+    if (!ellipse) {
+      LOGE("ellipse is null");
+      return;
     }
-    std::function<void(Dimension)> callback;
-    callback = [weak = AceType::WeakClaim(this), attributeName = svgAnimate->GetAttributeName()](
-            Dimension value) {
-        auto ellipse = weak.Upgrade();
-        if (!ellipse) {
-            LOGE("ellipse is null");
-            return;
-        }
-        if (ellipse->SetProperty(attributeName, value)) {
-            ellipse->MarkNeedRender(true);
-        }
-    };
-    CreatePropertyAnimation(svgAnimate, originalValue, std::move(callback));
-    return true;
+    if (ellipse->SetProperty(attributeName, value)) {
+      ellipse->MarkNeedRender(true);
+    }
+  };
+  CreatePropertyAnimation(svgAnimate, originalValue, std::move(callback));
+  return true;
 }
 
-bool RenderSvgEllipse::SetProperty(const std::string& attrName, const Dimension& value)
-{
-    if (attrName == ATTR_CX) {
-        cx_ = value;
-    } else if (attrName == ATTR_CY) {
-        cy_ = value;
-    } else if (attrName == ATTR_RX) {
-        rx_ = value;
-    } else if (attrName == ATTR_RY) {
-        ry_ = value;
-    } else {
-        LOGE("invalid attrName");
-        return false;
-    }
-    return true;
+bool RenderSvgEllipse::SetProperty(const std::string &attrName,
+                                   const Dimension &value) {
+  if (attrName == ATTR_CX) {
+    cx_ = value;
+  } else if (attrName == ATTR_CY) {
+    cy_ = value;
+  } else if (attrName == ATTR_RX) {
+    rx_ = value;
+  } else if (attrName == ATTR_RY) {
+    ry_ = value;
+  } else {
+    LOGE("invalid attrName");
+    return false;
+  }
+  return true;
 }
 
-bool RenderSvgEllipse::GetProperty(const std::string& attrName, Dimension& dimension) const
-{
-    if (attrName == ATTR_CX) {
-        dimension = cx_;
-    } else if (attrName == ATTR_CY) {
-        dimension = cy_;
-    } else if (attrName == ATTR_RX) {
-        dimension = rx_;
-    } else if (attrName == ATTR_RY) {
-        dimension = ry_;
-    } else {
-        LOGE("invalid attrName");
-        return false;
-    }
-    return true;
+bool RenderSvgEllipse::GetProperty(const std::string &attrName,
+                                   Dimension &dimension) const {
+  if (attrName == ATTR_CX) {
+    dimension = cx_;
+  } else if (attrName == ATTR_CY) {
+    dimension = cy_;
+  } else if (attrName == ATTR_RX) {
+    dimension = rx_;
+  } else if (attrName == ATTR_RY) {
+    dimension = ry_;
+  } else {
+    LOGE("invalid attrName");
+    return false;
+  }
+  return true;
 }
 
-void RenderSvgEllipse::PerformLayout()
-{
-    LayoutParam layoutParam = GetLayoutParam();
-    SetLayoutSize(layoutParam.GetMaxSize());
+void RenderSvgEllipse::PerformLayout() {
+  LayoutParam layoutParam = GetLayoutParam();
+  SetLayoutSize(layoutParam.GetMaxSize());
 }
 
 } // namespace OHOS::Ace

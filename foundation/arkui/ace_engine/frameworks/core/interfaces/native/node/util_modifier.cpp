@@ -18,52 +18,47 @@
 
 namespace OHOS::Ace::NG {
 
-ArkUI_Float32 GetDensity(int deviceId)
-{
-    return SystemProperties::GetResolution();
+ArkUI_Float32 GetDensity(int deviceId) {
+  return SystemProperties::GetResolution();
 }
 
-ArkUI_Float32 GetFontScale(int deviceId)
-{
-    auto scale = 0.0;
-    auto density = SystemProperties::GetResolution();
-    auto container = Container::Current();
-    if (container && container->GetPipelineContext()) {
-        scale = container->GetPipelineContext()->GetFontScale() * density;
-    }
-    return scale;
+ArkUI_Float32 GetFontScale(int deviceId) {
+  auto scale = 0.0;
+  auto density = SystemProperties::GetResolution();
+  auto container = Container::Current();
+  if (container && container->GetPipelineContext()) {
+    scale = container->GetPipelineContext()->GetFontScale() * density;
+  }
+  return scale;
 }
 
-ArkUI_Float32 GetDesignWidthScale(int deviceId)
-{
-    auto scale = 0.0;
-    auto container = Container::Current();
-    CHECK_NULL_RETURN(container, scale);
-    auto frontend = container->GetFrontend();
-    CHECK_NULL_RETURN(frontend, scale);
-    auto windowConfig = frontend->GetWindowConfig();
-    return windowConfig.GetDesignWidthScale(SystemProperties::GetDeviceWidth());
+ArkUI_Float32 GetDesignWidthScale(int deviceId) {
+  auto scale = 0.0;
+  auto container = Container::Current();
+  CHECK_NULL_RETURN(container, scale);
+  auto frontend = container->GetFrontend();
+  CHECK_NULL_RETURN(frontend, scale);
+  auto windowConfig = frontend->GetWindowConfig();
+  return windowConfig.GetDesignWidthScale(SystemProperties::GetDeviceWidth());
 }
 
 namespace NodeModifier {
-const ArkUIUtilsModifier* GetUtilsModifier()
-{
-    static const ArkUIUtilsModifier modifier = {
-        GetDensity,
-        GetFontScale,
-        GetDesignWidthScale,
-    };
-    return &modifier;
+const ArkUIUtilsModifier *GetUtilsModifier() {
+  static const ArkUIUtilsModifier modifier = {
+      GetDensity,
+      GetFontScale,
+      GetDesignWidthScale,
+  };
+  return &modifier;
 }
 
-const CJUIUtilsModifier* GetCJUIUtilsModifier()
-{
-    static const CJUIUtilsModifier modifier = {
-        GetDensity,
-        GetFontScale,
-        GetDesignWidthScale,
-    };
-    return &modifier;
+const CJUIUtilsModifier *GetCJUIUtilsModifier() {
+  static const CJUIUtilsModifier modifier = {
+      GetDensity,
+      GetFontScale,
+      GetDesignWidthScale,
+  };
+  return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

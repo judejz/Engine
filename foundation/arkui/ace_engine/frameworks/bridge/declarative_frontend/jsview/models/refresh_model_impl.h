@@ -26,34 +26,38 @@ namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT RefreshModelImpl : public RefreshModel {
 public:
-    void Create() override;
-    void Pop() override;
-    void SetRefreshing(bool isRefreshing) override;
-    void SetRefreshDistance(const Dimension& refreshDistance) override;
-    void SetUseOffset(bool isUseOffset) override;
-    void SetIndicatorOffset(const Dimension& indicatorOffset) override;
-    void SetFriction(int32_t friction) override;
-    void IsRefresh(bool isRefresh) override;
-    void SetLoadingDistance(const Dimension& loadingDistance) override;
-    void SetProgressDistance(const Dimension& progressDistance) override;
-    void SetProgressDiameter(const Dimension& progressDiameter) override;
-    void SetMaxDistance(const Dimension& maxDistance) override;
-    void SetIsShowLastTime(bool IsShowLastTime) override;
-    void SetShowTimeDistance(const Dimension& showTimeDistance) override;
-    void SetTextStyle(const TextStyle& textStyle) override;
-    void SetProgressColor(const Color& progressColor) override;
-    void SetProgressBackgroundColor(const Color& backgroundColor) override;
-    void SetOnStateChange(std::function<void(const int32_t)>&& stateChange) override;
-    void SetOnRefreshing(std::function<void()>&& refreshing) override;
-    void SetOnOffsetChange(std::function<void(const float)>&& offsetChange) override;
-    void ResetOnOffsetChange() override;
-    void SetChangeEvent(std::function<void(const std::string)>&& changeEvent) override;
-    void SetCustomBuilder(const RefPtr<NG::UINode>& customBuilder) override;
-    void SetLoadingText(const std::string& loadingText) override;
-    void SetRefreshOffset(const Dimension& offset) override {};
-    void SetPullToRefresh(bool isPullToRefresh) override {};
+  void Create() override;
+  void Pop() override;
+  void SetRefreshing(bool isRefreshing) override;
+  void SetRefreshDistance(const Dimension &refreshDistance) override;
+  void SetUseOffset(bool isUseOffset) override;
+  void SetIndicatorOffset(const Dimension &indicatorOffset) override;
+  void SetFriction(int32_t friction) override;
+  void IsRefresh(bool isRefresh) override;
+  void SetLoadingDistance(const Dimension &loadingDistance) override;
+  void SetProgressDistance(const Dimension &progressDistance) override;
+  void SetProgressDiameter(const Dimension &progressDiameter) override;
+  void SetMaxDistance(const Dimension &maxDistance) override;
+  void SetIsShowLastTime(bool IsShowLastTime) override;
+  void SetShowTimeDistance(const Dimension &showTimeDistance) override;
+  void SetTextStyle(const TextStyle &textStyle) override;
+  void SetProgressColor(const Color &progressColor) override;
+  void SetProgressBackgroundColor(const Color &backgroundColor) override;
+  void
+  SetOnStateChange(std::function<void(const int32_t)> &&stateChange) override;
+  void SetOnRefreshing(std::function<void()> &&refreshing) override;
+  void
+  SetOnOffsetChange(std::function<void(const float)> &&offsetChange) override;
+  void ResetOnOffsetChange() override;
+  void
+  SetChangeEvent(std::function<void(const std::string)> &&changeEvent) override;
+  void SetCustomBuilder(const RefPtr<NG::UINode> &customBuilder) override;
+  void SetLoadingText(const std::string &loadingText) override;
+  void SetRefreshOffset(const Dimension &offset) override{};
+  void SetPullToRefresh(bool isPullToRefresh) override{};
+
 private:
-    static RefPtr<RefreshComponent> GetComponent();
+  static RefPtr<RefreshComponent> GetComponent();
 };
 
 } // namespace OHOS::Ace::Framework

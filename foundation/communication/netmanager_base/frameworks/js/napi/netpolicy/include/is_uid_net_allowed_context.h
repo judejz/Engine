@@ -28,20 +28,20 @@ namespace OHOS {
 namespace NetManagerStandard {
 class IsUidNetAllowedContext final : public BaseContext {
 public:
-    IsUidNetAllowedContext() = delete;
-    explicit IsUidNetAllowedContext(napi_env env, EventManager *manager);
+  IsUidNetAllowedContext() = delete;
+  explicit IsUidNetAllowedContext(napi_env env, EventManager *manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
 public:
-    int32_t uid_ = 0;
-    bool isMetered_ = false;
-    std::string iface_;
-    bool isBoolean_ = false;
-    bool isUidNet_ = false;
+  int32_t uid_ = 0;
+  bool isMetered_ = false;
+  std::string iface_;
+  bool isBoolean_ = false;
+  bool isUidNet_ = false;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

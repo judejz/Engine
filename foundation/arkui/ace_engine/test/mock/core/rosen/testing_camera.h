@@ -21,35 +21,26 @@
 namespace OHOS::Ace::Testing {
 class TestingCamera {
 public:
-    TestingCamera() = default;
-    ~TestingCamera() = default;
+  TestingCamera() = default;
+  ~TestingCamera() = default;
 
-    virtual void Save() {}
-    virtual void Restore() {}
+  virtual void Save() {}
+  virtual void Restore() {}
 
-    virtual void Translate(float xs, float ys, float zs) {}
-    virtual void RotateXDegrees(float deg) {}
-    virtual void RotateYDegrees(float deg) {}
-    virtual void RotateZDegrees(float deg) {}
+  virtual void Translate(float xs, float ys, float zs) {}
+  virtual void RotateXDegrees(float deg) {}
+  virtual void RotateYDegrees(float deg) {}
+  virtual void RotateZDegrees(float deg) {}
 
-    virtual void SetCameraPos(float xPos, float yPos, float zPos) {}
+  virtual void SetCameraPos(float xPos, float yPos, float zPos) {}
 
-    virtual float GetCameraPosX() const
-    {
-        return 1.0f;
-    }
+  virtual float GetCameraPosX() const { return 1.0f; }
 
-    virtual float GetCameraPosY() const
-    {
-        return 1.0f;
-    }
+  virtual float GetCameraPosY() const { return 1.0f; }
 
-    virtual float GetCameraPosZ() const
-    {
-        return 1.0f;
-    }
+  virtual float GetCameraPosZ() const { return 1.0f; }
 
-    virtual void ApplyToMatrix(TestingMatrix& matrix) {}
+  virtual void ApplyToMatrix(TestingMatrix &matrix) {}
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_CAMERA_H

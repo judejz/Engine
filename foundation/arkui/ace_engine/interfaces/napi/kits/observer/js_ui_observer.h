@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_INTERFACES_JS_OBSERVER_H
 #define FOUNDATION_ACE_INTERFACES_JS_OBSERVER_H
 
-#include <string>
 #include <map>
+#include <string>
 
 #include "napi/native_api.h"
 #include "napi/native_common.h"
@@ -26,38 +26,46 @@
 namespace OHOS::Ace::Napi {
 class ObserverProcess {
 public:
-    ObserverProcess();
-    ~ObserverProcess() = default;
-    static ObserverProcess& GetInstance();
-    napi_value ProcessRegister(napi_env env, napi_callback_info info);
-    napi_value ProcessUnRegister(napi_env env, napi_callback_info info);
+  ObserverProcess();
+  ~ObserverProcess() = default;
+  static ObserverProcess &GetInstance();
+  napi_value ProcessRegister(napi_env env, napi_callback_info info);
+  napi_value ProcessUnRegister(napi_env env, napi_callback_info info);
+
 private:
-    napi_value ProcessNavigationRegister(napi_env env, napi_callback_info info);
-    napi_value ProcessNavigationUnRegister(napi_env env, napi_callback_info info);
-    napi_value ProcessScrollEventRegister(napi_env env, napi_callback_info info);
-    napi_value ProcessScrollEventUnRegister(napi_env env, napi_callback_info info);
-    napi_value ProcessRouterPageRegister(napi_env env, napi_callback_info info);
-    napi_value ProcessRouterPageUnRegister(napi_env env, napi_callback_info info);
-    napi_value ProcessDensityRegister(napi_env env, napi_callback_info info);
-    using Func = napi_value (ObserverProcess::*)(napi_env, napi_callback_info);
-    napi_value ProcessDensityUnRegister(napi_env env, napi_callback_info info);
-    napi_value ProcessDrawCommandSendRegister(napi_env env, napi_callback_info info);
-    napi_value ProcessDrawCommandSendUnRegister(napi_env env, napi_callback_info info);
-    napi_value ProcessLayoutDoneRegister(napi_env env, napi_callback_info info);
-    napi_value ProcessLayoutDoneUnRegister(napi_env env, napi_callback_info info);
-    napi_value ProcessNavDestinationSwitchRegister(napi_env env, napi_callback_info info);
-    napi_value ProcessNavDestinationSwitchUnRegister(napi_env env, napi_callback_info info);
-    napi_value ProcessWillClickRegister(napi_env env, napi_callback_info info);
-    napi_value ProcessWillClickUnRegister(napi_env env, napi_callback_info info);
-    napi_value ProcessDidClickRegister(napi_env env, napi_callback_info info);
-    napi_value ProcessDidClickUnRegister(napi_env env, napi_callback_info info);
-    napi_value ProcessTabContentStateRegister(napi_env env, napi_callback_info info);
-    napi_value ProcessTabContentStateUnRegister(napi_env env, napi_callback_info info);
-    napi_value AddToScrollEventType(napi_env env);
-    napi_value AddToRouterPageState(napi_env env);
-    napi_value CreateNavDestinationState(napi_env env);
-    std::map<std::string, Func> registerProcessMap_;
-    std::map<std::string, Func> unregisterProcessMap_;
+  napi_value ProcessNavigationRegister(napi_env env, napi_callback_info info);
+  napi_value ProcessNavigationUnRegister(napi_env env, napi_callback_info info);
+  napi_value ProcessScrollEventRegister(napi_env env, napi_callback_info info);
+  napi_value ProcessScrollEventUnRegister(napi_env env,
+                                          napi_callback_info info);
+  napi_value ProcessRouterPageRegister(napi_env env, napi_callback_info info);
+  napi_value ProcessRouterPageUnRegister(napi_env env, napi_callback_info info);
+  napi_value ProcessDensityRegister(napi_env env, napi_callback_info info);
+  using Func = napi_value (ObserverProcess::*)(napi_env, napi_callback_info);
+  napi_value ProcessDensityUnRegister(napi_env env, napi_callback_info info);
+  napi_value ProcessDrawCommandSendRegister(napi_env env,
+                                            napi_callback_info info);
+  napi_value ProcessDrawCommandSendUnRegister(napi_env env,
+                                              napi_callback_info info);
+  napi_value ProcessLayoutDoneRegister(napi_env env, napi_callback_info info);
+  napi_value ProcessLayoutDoneUnRegister(napi_env env, napi_callback_info info);
+  napi_value ProcessNavDestinationSwitchRegister(napi_env env,
+                                                 napi_callback_info info);
+  napi_value ProcessNavDestinationSwitchUnRegister(napi_env env,
+                                                   napi_callback_info info);
+  napi_value ProcessWillClickRegister(napi_env env, napi_callback_info info);
+  napi_value ProcessWillClickUnRegister(napi_env env, napi_callback_info info);
+  napi_value ProcessDidClickRegister(napi_env env, napi_callback_info info);
+  napi_value ProcessDidClickUnRegister(napi_env env, napi_callback_info info);
+  napi_value ProcessTabContentStateRegister(napi_env env,
+                                            napi_callback_info info);
+  napi_value ProcessTabContentStateUnRegister(napi_env env,
+                                              napi_callback_info info);
+  napi_value AddToScrollEventType(napi_env env);
+  napi_value AddToRouterPageState(napi_env env);
+  napi_value CreateNavDestinationState(napi_env env);
+  std::map<std::string, Func> registerProcessMap_;
+  std::map<std::string, Func> unregisterProcessMap_;
 };
 } // namespace OHOS::Ace::Napi
 

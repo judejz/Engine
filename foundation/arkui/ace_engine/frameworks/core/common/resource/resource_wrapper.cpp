@@ -23,19 +23,19 @@
 #include "core/components/theme/resource_adapter.h"
 
 namespace OHOS::Ace {
-ResourceWrapper::ResourceWrapper(
-    RefPtr<ThemeConstants>& themeConstants, RefPtr<ResourceAdapter>& resourceAdapter, ColorMode colorMode)
-    : themeConstants_(themeConstants), resourceAdapter_(resourceAdapter), localColorMode_(colorMode)
-{
-    if (resourceAdapter && colorMode != ColorMode::COLOR_MODE_UNDEFINED) {
-        resourceAdapter->UpdateColorMode(colorMode);
-    }
+ResourceWrapper::ResourceWrapper(RefPtr<ThemeConstants> &themeConstants,
+                                 RefPtr<ResourceAdapter> &resourceAdapter,
+                                 ColorMode colorMode)
+    : themeConstants_(themeConstants), resourceAdapter_(resourceAdapter),
+      localColorMode_(colorMode) {
+  if (resourceAdapter && colorMode != ColorMode::COLOR_MODE_UNDEFINED) {
+    resourceAdapter->UpdateColorMode(colorMode);
+  }
 };
 
-ResourceWrapper::~ResourceWrapper()
-{
-    if (localColorMode_ != ColorMode::COLOR_MODE_UNDEFINED) {
-        resourceAdapter_->UpdateColorMode(SystemProperties::GetColorMode());
-    }
+ResourceWrapper::~ResourceWrapper() {
+  if (localColorMode_ != ColorMode::COLOR_MODE_UNDEFINED) {
+    resourceAdapter_->UpdateColorMode(SystemProperties::GetColorMode());
+  }
 }
 } // namespace OHOS::Ace

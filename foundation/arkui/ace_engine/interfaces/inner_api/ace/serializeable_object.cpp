@@ -15,37 +15,36 @@
 
 #include "interfaces/inner_api/ace/serializeable_object.h"
 
-#include "utils.h"
 #include "ace_forward_compatibility.h"
+#include "utils.h"
 
 namespace OHOS::Ace {
 namespace {
 
-using CreateFunction = SerializeableObject* (*)();
+using CreateFunction = SerializeableObject *(*)();
 constexpr char NODE_OBJECT_CREATE_FUNC[] = "OHOS_ACE_CreateNodeObject";
 
-SerializeableObject* CreateNodeObjectInner()
-{
-    LIBHANDLE handle = LOADLIB(AceForwardCompatibility::GetAceLibName());
-    if (handle == nullptr) {
-        return nullptr;
-    }
+SerializeableObject *CreateNodeObjectInner() {
+  LIBHANDLE handle = LOADLIB(AceForwardCompatibility::GetAceLibName());
+  if (handle == nullptr) {
+    return nullptr;
+  }
 
-    auto entry = reinterpret_cast<CreateFunction>(LOADSYM(handle, NODE_OBJECT_CREATE_FUNC));
-    if (entry == nullptr) {
-        FREELIB(handle);
-        return nullptr;
-    }
+  auto entry = reinterpret_cast<CreateFunction>(
+      LOADSYM(handle, NODE_OBJECT_CREATE_FUNC));
+  if (entry == nullptr) {
+    FREELIB(handle);
+    return nullptr;
+  }
 
-    auto nodeObject = entry();
-    return nodeObject;
+  auto nodeObject = entry();
+  return nodeObject;
 }
 } // namespace
 
-std::unique_ptr<SerializeableObject> SerializeableObject::CreateNodeObject()
-{
-    std::unique_ptr<SerializeableObject> obj;
-    obj.reset(CreateNodeObjectInner());
-    return obj;
+std::unique_ptr<SerializeableObject> SerializeableObject::CreateNodeObject() {
+  std::unique_ptr<SerializeableObject> obj;
+  obj.reset(CreateNodeObjectInner());
+  return obj;
 }
 } // namespace OHOS::Ace

@@ -21,9 +21,11 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 extern "C" {
-CJ_EXPORT void FfiFontManagerRegisterFont(const char* familyName, const char* familySrc);
+CJ_EXPORT void FfiFontManagerRegisterFont(const char *familyName,
+                                          const char *familySrc);
 CJ_EXPORT VectorStringHandle FfiFontManagerGetSystemFontList();
-CJ_EXPORT NativeOptionFontInfo FfiFontManagerGetFontByName(const char* fontName);
+CJ_EXPORT NativeOptionFontInfo
+FfiFontManagerGetFontByName(const char *fontName);
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_FONT_MANAGER

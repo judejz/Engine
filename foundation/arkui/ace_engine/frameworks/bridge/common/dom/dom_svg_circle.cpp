@@ -19,33 +19,30 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMSvgCircle::DOMSvgCircle(NodeId nodeId, const std::string& nodeName) : DOMSvgBase(nodeId, nodeName) {}
+DOMSvgCircle::DOMSvgCircle(NodeId nodeId, const std::string &nodeName)
+    : DOMSvgBase(nodeId, nodeName) {}
 
-
-RefPtr<Component> DOMSvgCircle::GetSpecializedComponent()
-{
-    return circleComponent_;
+RefPtr<Component> DOMSvgCircle::GetSpecializedComponent() {
+  return circleComponent_;
 }
 
-void DOMSvgCircle::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
-{
-    circleComponent_->InsertChild(slot, child->GetSpecializedComponent());
+void DOMSvgCircle::OnChildNodeAdded(const RefPtr<DOMNode> &child,
+                                    int32_t slot) {
+  circleComponent_->InsertChild(slot, child->GetSpecializedComponent());
 }
 
-void DOMSvgCircle::OnMounted(const RefPtr<DOMNode>& parentNode)
-{
-    DOMSvgBase::InheritAttrs(parentNode);
+void DOMSvgCircle::OnMounted(const RefPtr<DOMNode> &parentNode) {
+  DOMSvgBase::InheritAttrs(parentNode);
 }
 
-void DOMSvgCircle::PrepareSpecializedComponent()
-{
-    if (!circleComponent_) {
-        circleComponent_ = AceType::MakeRefPtr<SvgCircleComponent>();
-    }
-    auto declaration = AceType::DynamicCast<SvgCircleDeclaration>(declaration_);
-    if (declaration) {
-        circleComponent_->SetDeclaration(declaration);
-    }
+void DOMSvgCircle::PrepareSpecializedComponent() {
+  if (!circleComponent_) {
+    circleComponent_ = AceType::MakeRefPtr<SvgCircleComponent>();
+  }
+  auto declaration = AceType::DynamicCast<SvgCircleDeclaration>(declaration_);
+  if (declaration) {
+    circleComponent_->SetDeclaration(declaration);
+  }
 }
 
 } // namespace OHOS::Ace::Framework

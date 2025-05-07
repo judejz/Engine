@@ -16,24 +16,25 @@
 #ifndef I_NET_DNS_HEALTH_CALLBACK_H
 #define I_NET_DNS_HEALTH_CALLBACK_H
 
-#include <string>
 #include "iremote_stub.h"
 #include "netsys_net_dns_health_data.h"
+#include <string>
 
 namespace OHOS {
 namespace NetsysNative {
 class INetDnsHealthCallback : public IRemoteBroker {
 public:
-    virtual ~INetDnsHealthCallback() = default;
+  virtual ~INetDnsHealthCallback() = default;
 
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetsysNative.INetDnsHealthCallback");
-    enum {
-        ON_DNS_HEALTH_REPORT = 0,
-    };
+  DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetsysNative.INetDnsHealthCallback");
+  enum {
+    ON_DNS_HEALTH_REPORT = 0,
+  };
 
 public:
-    virtual int32_t OnDnsHealthReport(const NetDnsHealthReport &dnsHealthReport) = 0;
+  virtual int32_t
+  OnDnsHealthReport(const NetDnsHealthReport &dnsHealthReport) = 0;
 };
 } // namespace NetsysNative
 } // namespace OHOS

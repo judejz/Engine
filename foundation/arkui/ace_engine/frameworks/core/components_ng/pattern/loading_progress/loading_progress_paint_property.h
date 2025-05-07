@@ -29,56 +29,65 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT LoadingProgressPaintProperty : public PaintProperty {
-    DECLARE_ACE_TYPE(LoadingProgressPaintProperty, PaintProperty);
+  DECLARE_ACE_TYPE(LoadingProgressPaintProperty, PaintProperty);
 
 public:
-    LoadingProgressPaintProperty() = default;
+  LoadingProgressPaintProperty() = default;
 
-    ~LoadingProgressPaintProperty() override = default;
+  ~LoadingProgressPaintProperty() override = default;
 
-    RefPtr<PaintProperty> Clone() const override
-    {
-        auto paintProperty = MakeRefPtr<LoadingProgressPaintProperty>();
-        paintProperty->propColor_ = CloneColor();
-        paintProperty->propEnableLoading_ = CloneEnableLoading();
-        paintProperty->propLoadingProgressOwner_ = CloneLoadingProgressOwner();
-        paintProperty->propRefreshAnimationState_ = CloneRefreshAnimationState();
-        paintProperty->propRefreshSizeScaleRatio_ = CloneRefreshSizeScaleRatio();
-        return paintProperty;
+  RefPtr<PaintProperty> Clone() const override {
+    auto paintProperty = MakeRefPtr<LoadingProgressPaintProperty>();
+    paintProperty->propColor_ = CloneColor();
+    paintProperty->propEnableLoading_ = CloneEnableLoading();
+    paintProperty->propLoadingProgressOwner_ = CloneLoadingProgressOwner();
+    paintProperty->propRefreshAnimationState_ = CloneRefreshAnimationState();
+    paintProperty->propRefreshSizeScaleRatio_ = CloneRefreshSizeScaleRatio();
+    return paintProperty;
+  }
+
+  void Reset() override {
+    PaintProperty::Reset();
+    ResetColor();
+    ResetEnableLoading();
+    ResetLoadingProgressOwner();
+    ResetRefreshAnimationState();
+    ResetRefreshSizeScaleRatio();
+  }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    PaintProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    auto pipeline = PipelineBase::GetCurrentContext();
+    CHECK_NULL_VOID(pipeline);
+    auto progressTheme = pipeline->GetTheme<ProgressTheme>();
+    CHECK_NULL_VOID(progressTheme);
 
-    void Reset() override
-    {
-        PaintProperty::Reset();
-        ResetColor();
-        ResetEnableLoading();
-        ResetLoadingProgressOwner();
-        ResetRefreshAnimationState();
-        ResetRefreshSizeScaleRatio();
-    }
+    json->PutExtAttr("color",
+                     propColor_.value_or(progressTheme->GetLoadingColor())
+                         .ColorToString()
+                         .c_str(),
+                     filter);
+    json->PutExtAttr("enableLoading",
+                     GetEnableLoading().value_or(true) ? "true" : "false",
+                     filter);
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        PaintProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        auto pipeline = PipelineBase::GetCurrentContext();
-        CHECK_NULL_VOID(pipeline);
-        auto progressTheme = pipeline->GetTheme<ProgressTheme>();
-        CHECK_NULL_VOID(progressTheme);
-
-        json->PutExtAttr("color",
-            propColor_.value_or(progressTheme->GetLoadingColor()).ColorToString().c_str(), filter);
-        json->PutExtAttr("enableLoading", GetEnableLoading().value_or(true) ? "true" : "false", filter);
-    }
-
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Color, Color, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(EnableLoading, bool, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(LoadingProgressOwner, LoadingProgressOwner, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(RefreshAnimationState, RefreshAnimationState, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(RefreshSizeScaleRatio, float, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Color, Color, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(EnableLoading, bool,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(LoadingProgressOwner,
+                                         LoadingProgressOwner,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(RefreshAnimationState,
+                                         RefreshAnimationState,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(RefreshSizeScaleRatio, float,
+                                         PROPERTY_UPDATE_RENDER);
 };
 } // namespace OHOS::Ace::NG
 

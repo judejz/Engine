@@ -26,9 +26,9 @@ namespace Rosen {
 namespace TextEngine {
 class MockMeasurer : public Measurer {
 public:
-    MockMeasurer() : Measurer({}, {{}}) {}
-    MOCK_METHOD(int, Measure, (CharGroups &cgs));
-    MOCK_METHOD(const std::vector<Boundary> &, GetWordBoundary, (), (const));
+  MockMeasurer() : Measurer({}, {{}}) {}
+  MOCK_METHOD(int, Measure, (CharGroups & cgs));
+  MOCK_METHOD(const std::vector<Boundary> &, GetWordBoundary, (), (const));
 };
 } // namespace TextEngine
 } // namespace Rosen

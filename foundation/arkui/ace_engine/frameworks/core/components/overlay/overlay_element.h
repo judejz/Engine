@@ -21,14 +21,11 @@
 namespace OHOS::Ace {
 
 class OverlayElement : public StackElement {
-    DECLARE_ACE_TYPE(OverlayElement, StackElement);
+  DECLARE_ACE_TYPE(OverlayElement, StackElement);
 
 public:
-    OverlayElement()
-    {
-        SetFocusable(false);
-    }
-    void Clear();
+  OverlayElement() { SetFocusable(false); }
+  void Clear();
 };
 
 } // namespace OHOS::Ace

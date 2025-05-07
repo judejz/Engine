@@ -23,21 +23,21 @@
 
 namespace OHOS::Ace::NG {
 class MenuItemAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(MenuItemAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(MenuItemAccessibilityProperty, AccessibilityProperty);
 
 public:
-    MenuItemAccessibilityProperty() = default;
+  MenuItemAccessibilityProperty() = default;
 
-    ~MenuItemAccessibilityProperty() override = default;
+  ~MenuItemAccessibilityProperty() override = default;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
-    bool IsSelected() const override;
+  bool IsSelected() const override;
 
-    void SetSpecificSupportAction() override;
+  void SetSpecificSupportAction() override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(MenuItemAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(MenuItemAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

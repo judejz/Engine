@@ -18,9 +18,8 @@
 
 #include "net_access_policy_dialog.h"
 
-#include <mutex>
 #include <iostream>
-
+#include <mutex>
 
 #include "ability_connect_callback_interface.h"
 #include "ability_connect_callback_stub.h"
@@ -29,41 +28,36 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetAccessPolicyDialogImpl : public INetAccessPolicyDialog {
 public:
-    NetAccessPolicyDialogImpl();
-    ~NetAccessPolicyDialogImpl();
-    bool ConnectSystemUi(uint32_t uid) override;
-    static std::string GetBundleName()
-    {
-        return bundleName_;
-    }
+  NetAccessPolicyDialogImpl();
+  ~NetAccessPolicyDialogImpl();
+  bool ConnectSystemUi(uint32_t uid) override;
+  static std::string GetBundleName() { return bundleName_; }
 
-    static std::string GetAbilityName()
-    {
-        return abilityName_;
-    }
+  static std::string GetAbilityName() { return abilityName_; }
 
-    static std::string GetUiExtensionType()
-    {
-        return uiExtensionType_;
-    }
+  static std::string GetUiExtensionType() { return uiExtensionType_; }
+
 private:
-    class DialogAbilityConnection : public OHOS::AAFwk::AbilityConnectionStub {
-    public:
-        void OnAbilityConnectDone(const AppExecFwk::ElementName &element, const sptr<IRemoteObject> &remoteObject,
-                                  int resultCode) override;
-        void OnAbilityDisconnectDone(const AppExecFwk::ElementName &element, int resultCode) override;
+  class DialogAbilityConnection : public OHOS::AAFwk::AbilityConnectionStub {
+  public:
+    void OnAbilityConnectDone(const AppExecFwk::ElementName &element,
+                              const sptr<IRemoteObject> &remoteObject,
+                              int resultCode) override;
+    void OnAbilityDisconnectDone(const AppExecFwk::ElementName &element,
+                                 int resultCode) override;
 
-    private:
-        std::mutex mutex_;
-    };
+  private:
+    std::mutex mutex_;
+  };
 
-    sptr<OHOS::AAFwk::IAbilityConnection> dialogConnectionCallback_{nullptr};
-    static std::string bundleName_;
-    static std::string abilityName_;
-    static std::string uiExtensionType_;
+  sptr<OHOS::AAFwk::IAbilityConnection> dialogConnectionCallback_{nullptr};
+  static std::string bundleName_;
+  static std::string abilityName_;
+  static std::string uiExtensionType_;
 };
 
-extern "C" __attribute__((visibility("default"))) INetAccessPolicyDialog *GetNetAccessPolicyDialog();
+extern "C" __attribute__((visibility("default"))) INetAccessPolicyDialog *
+GetNetAccessPolicyDialog();
 } // namespace NetManagerStandard
 } // namespace OHOS
 

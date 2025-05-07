@@ -15,8 +15,8 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_counter_ffi.h"
 
-#include "cj_lambda.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
+#include "cj_lambda.h"
 #include "core/components_ng/pattern/counter/counter_model.h"
 #include "core/components_ng/pattern/counter/counter_model_ng.h"
 
@@ -24,61 +24,53 @@ using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 extern "C" {
-void FfiOHOSAceFrameworkCounterCreate()
-{
-    CounterModel::GetInstance()->Create();
+void FfiOHOSAceFrameworkCounterCreate() {
+  CounterModel::GetInstance()->Create();
 }
 
-void FfiOHOSAceFrameworkCounterSetWidth(double value, int32_t unit)
-{
-    Dimension dValue(value, static_cast<DimensionUnit>(unit));
-    if (LessNotEqual(dValue.Value(), 0.0)) {
-        dValue.SetValue(0.0);
-    }
-    CounterModel::GetInstance()->SetWidth(dValue);
+void FfiOHOSAceFrameworkCounterSetWidth(double value, int32_t unit) {
+  Dimension dValue(value, static_cast<DimensionUnit>(unit));
+  if (LessNotEqual(dValue.Value(), 0.0)) {
+    dValue.SetValue(0.0);
+  }
+  CounterModel::GetInstance()->SetWidth(dValue);
 }
 
-void FfiOHOSAceFrameworkCounterSetHeight(double value, int32_t unit)
-{
-    Dimension dValue(value, static_cast<DimensionUnit>(unit));
-    if (LessNotEqual(dValue.Value(), 0.0)) {
-        dValue.SetValue(0.0);
-    }
-    CounterModel::GetInstance()->SetHeight(dValue);
+void FfiOHOSAceFrameworkCounterSetHeight(double value, int32_t unit) {
+  Dimension dValue(value, static_cast<DimensionUnit>(unit));
+  if (LessNotEqual(dValue.Value(), 0.0)) {
+    dValue.SetValue(0.0);
+  }
+  CounterModel::GetInstance()->SetHeight(dValue);
 }
 
-void FfiOHOSAceFrameworkCounterSetSize(double width, int32_t widthUnit, double height, int32_t heightUnit)
-{
-    FfiOHOSAceFrameworkCounterSetWidth(width, widthUnit);
-    FfiOHOSAceFrameworkCounterSetHeight(height, heightUnit);
+void FfiOHOSAceFrameworkCounterSetSize(double width, int32_t widthUnit,
+                                       double height, int32_t heightUnit) {
+  FfiOHOSAceFrameworkCounterSetWidth(width, widthUnit);
+  FfiOHOSAceFrameworkCounterSetHeight(height, heightUnit);
 }
 
-void FfiOHOSAceFrameworkCounterSetControlWidth(double value, int32_t unit)
-{
-    Dimension dValue(value, static_cast<DimensionUnit>(unit));
-    if (LessNotEqual(dValue.Value(), 0.0)) {
-        dValue.SetValue(0.0);
-    }
-    CounterModel::GetInstance()->SetControlWidth(dValue);
+void FfiOHOSAceFrameworkCounterSetControlWidth(double value, int32_t unit) {
+  Dimension dValue(value, static_cast<DimensionUnit>(unit));
+  if (LessNotEqual(dValue.Value(), 0.0)) {
+    dValue.SetValue(0.0);
+  }
+  CounterModel::GetInstance()->SetControlWidth(dValue);
 }
 
-void FfiOHOSAceFrameworkCounterSetStateChange(bool state)
-{
-    CounterModel::GetInstance()->SetStateChange(state);
+void FfiOHOSAceFrameworkCounterSetStateChange(bool state) {
+  CounterModel::GetInstance()->SetStateChange(state);
 }
 
-void FfiOHOSAceFrameworkCounterSetBackgroundColor(uint32_t color)
-{
-    CounterModel::GetInstance()->SetBackgroundColor(Color(color));
+void FfiOHOSAceFrameworkCounterSetBackgroundColor(uint32_t color) {
+  CounterModel::GetInstance()->SetBackgroundColor(Color(color));
 }
 
-void FfiOHOSAceFrameworkCounterSetOnInc(void (*callback)())
-{
-    CounterModel::GetInstance()->SetOnInc(CJLambda::Create(callback));
+void FfiOHOSAceFrameworkCounterSetOnInc(void (*callback)()) {
+  CounterModel::GetInstance()->SetOnInc(CJLambda::Create(callback));
 }
 
-void FfiOHOSAceFrameworkCounterSetOnDec(void (*callback)())
-{
-    CounterModel::GetInstance()->SetOnDec(CJLambda::Create(callback));
+void FfiOHOSAceFrameworkCounterSetOnDec(void (*callback)()) {
+  CounterModel::GetInstance()->SetOnDec(CJLambda::Create(callback));
 }
 }

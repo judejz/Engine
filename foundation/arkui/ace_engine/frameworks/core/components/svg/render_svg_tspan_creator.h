@@ -23,7 +23,7 @@ namespace OHOS::Ace {
 
 class RenderSvgTspanCreator {
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 };
 
 } // namespace OHOS::Ace

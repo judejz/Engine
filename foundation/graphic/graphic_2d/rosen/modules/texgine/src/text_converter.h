@@ -27,12 +27,12 @@ using UTF32String = std::vector<uint32_t>;
 
 class TextConverter {
 public:
-    static UTF8String  ToUTF8(const UTF16String &utf16Text);
-    static std::string ToStr(const UTF16String &utf16Text);
-    static UTF16String ToUTF16(const std::string &utf8Text);
-    static UTF16String ToUTF16(const UTF8String &utf8Text);
-    static UTF16String ToUTF16(const UTF32String &utf32Text);
-    static UTF32String ToUTF32(const UTF16String &utf16Text);
+  static UTF8String ToUTF8(const UTF16String &utf16Text);
+  static std::string ToStr(const UTF16String &utf16Text);
+  static UTF16String ToUTF16(const std::string &utf8Text);
+  static UTF16String ToUTF16(const UTF8String &utf8Text);
+  static UTF16String ToUTF16(const UTF32String &utf32Text);
+  static UTF32String ToUTF32(const UTF16String &utf16Text);
 };
 } // namespace TextEngine
 } // namespace Rosen

@@ -25,10 +25,10 @@ namespace Rosen {
 
 class RSMessageProcessorTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSMessageProcessorTest::SetUpTestCase() {}
@@ -41,19 +41,18 @@ void RSMessageProcessorTest::TearDown() {}
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSMessageProcessorTest, testing, TestSize.Level1)
-{
-    uint32_t pid = 1;
-    RSMessageProcessor::Instance().AddUIMessage(pid, nullptr);
-    RSMessageProcessor::Instance().AddUIMessage(pid, nullptr);
-    EXPECT_EQ(true, RSMessageProcessor::Instance().HasTransaction());
+HWTEST_F(RSMessageProcessorTest, testing, TestSize.Level1) {
+  uint32_t pid = 1;
+  RSMessageProcessor::Instance().AddUIMessage(pid, nullptr);
+  RSMessageProcessor::Instance().AddUIMessage(pid, nullptr);
+  EXPECT_EQ(true, RSMessageProcessor::Instance().HasTransaction());
 
-    RSMessageProcessor::Instance().HasTransaction(pid);
-    EXPECT_NE(nullptr, RSMessageProcessor::Instance().GetTransaction(pid));
-    RSMessageProcessor::Instance().GetAllTransactions();
+  RSMessageProcessor::Instance().HasTransaction(pid);
+  EXPECT_NE(nullptr, RSMessageProcessor::Instance().GetTransaction(pid));
+  RSMessageProcessor::Instance().GetAllTransactions();
 
-    RSMessageProcessor::Instance().GetTransaction(0);
-    EXPECT_EQ(nullptr, RSMessageProcessor::Instance().GetTransaction(0));
+  RSMessageProcessor::Instance().GetTransaction(0);
+  EXPECT_EQ(nullptr, RSMessageProcessor::Instance().GetTransaction(0));
 }
 
 /**
@@ -62,9 +61,8 @@ HWTEST_F(RSMessageProcessorTest, testing, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9P2KH
  */
-HWTEST_F(RSMessageProcessorTest, ReInitializeMovedMap001, TestSize.Level1)
-{
-    EXPECT_EQ(false, RSMessageProcessor::Instance().HasTransaction());
+HWTEST_F(RSMessageProcessorTest, ReInitializeMovedMap001, TestSize.Level1) {
+  EXPECT_EQ(false, RSMessageProcessor::Instance().HasTransaction());
 }
 
 /**
@@ -73,18 +71,17 @@ HWTEST_F(RSMessageProcessorTest, ReInitializeMovedMap001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9P2KH
  */
-HWTEST_F(RSMessageProcessorTest, AddUIMessage001, TestSize.Level1)
-{
-    uint32_t pid = 1;
-    RSMessageProcessor::Instance().AddUIMessage(pid, nullptr);
-    EXPECT_EQ(true, RSMessageProcessor::Instance().HasTransaction());
-    EXPECT_EQ(nullptr, RSMessageProcessor::Instance().GetTransaction(0));
+HWTEST_F(RSMessageProcessorTest, AddUIMessage001, TestSize.Level1) {
+  uint32_t pid = 1;
+  RSMessageProcessor::Instance().AddUIMessage(pid, nullptr);
+  EXPECT_EQ(true, RSMessageProcessor::Instance().HasTransaction());
+  EXPECT_EQ(nullptr, RSMessageProcessor::Instance().GetTransaction(0));
 
-    pid = 0;
-    auto transactionData = std::make_shared<RSTransactionData>();
-    RSMessageProcessor::Instance().transactionMap_[pid] = transactionData;
-    RSMessageProcessor::Instance().AddUIMessage(pid, nullptr);
-    EXPECT_EQ(true, RSMessageProcessor::Instance().HasTransaction());
+  pid = 0;
+  auto transactionData = std::make_shared<RSTransactionData>();
+  RSMessageProcessor::Instance().transactionMap_[pid] = transactionData;
+  RSMessageProcessor::Instance().AddUIMessage(pid, nullptr);
+  EXPECT_EQ(true, RSMessageProcessor::Instance().HasTransaction());
 }
 
 /**
@@ -93,19 +90,18 @@ HWTEST_F(RSMessageProcessorTest, AddUIMessage001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9SBEZ
  */
-HWTEST_F(RSMessageProcessorTest, AddUIMessage002, TestSize.Level1)
-{
-    uint32_t pid = 1;
-    std::unique_ptr<RSCommand> command = nullptr;
-    RSMessageProcessor::Instance().AddUIMessage(pid, std::move(command));
-    EXPECT_EQ(true, RSMessageProcessor::Instance().HasTransaction());
+HWTEST_F(RSMessageProcessorTest, AddUIMessage002, TestSize.Level1) {
+  uint32_t pid = 1;
+  std::unique_ptr<RSCommand> command = nullptr;
+  RSMessageProcessor::Instance().AddUIMessage(pid, std::move(command));
+  EXPECT_EQ(true, RSMessageProcessor::Instance().HasTransaction());
 
-    pid = 0;
-    auto transactionData = std::make_shared<RSTransactionData>();
-    RSMessageProcessor::Instance().transactionMap_[pid] = transactionData;
-    RSMessageProcessor::Instance().AddUIMessage(pid, std::move(command));
-    EXPECT_EQ(true, RSMessageProcessor::Instance().HasTransaction());
-    EXPECT_EQ(false, RSMessageProcessor::Instance().HasTransaction(pid));
+  pid = 0;
+  auto transactionData = std::make_shared<RSTransactionData>();
+  RSMessageProcessor::Instance().transactionMap_[pid] = transactionData;
+  RSMessageProcessor::Instance().AddUIMessage(pid, std::move(command));
+  EXPECT_EQ(true, RSMessageProcessor::Instance().HasTransaction());
+  EXPECT_EQ(false, RSMessageProcessor::Instance().HasTransaction(pid));
 }
 
 /**
@@ -114,16 +110,16 @@ HWTEST_F(RSMessageProcessorTest, AddUIMessage002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9SBEZ
  */
-HWTEST_F(RSMessageProcessorTest, GetTransaction001, TestSize.Level1)
-{
-    uint32_t pid = 10;
-    EXPECT_EQ(nullptr, RSMessageProcessor::Instance().GetTransaction(pid));
+HWTEST_F(RSMessageProcessorTest, GetTransaction001, TestSize.Level1) {
+  uint32_t pid = 10;
+  EXPECT_EQ(nullptr, RSMessageProcessor::Instance().GetTransaction(pid));
 
-    pid = 0;
-    auto transactionData = std::make_shared<RSTransactionData>();
-    RSMessageProcessor::Instance().transactionMap_[pid] = transactionData;
-    EXPECT_NE(nullptr, RSMessageProcessor::Instance().GetTransaction(pid));
-    EXPECT_EQ(RSMessageProcessor::Instance().transactionMap_, RSMessageProcessor::Instance().GetAllTransactions());
+  pid = 0;
+  auto transactionData = std::make_shared<RSTransactionData>();
+  RSMessageProcessor::Instance().transactionMap_[pid] = transactionData;
+  EXPECT_NE(nullptr, RSMessageProcessor::Instance().GetTransaction(pid));
+  EXPECT_EQ(RSMessageProcessor::Instance().transactionMap_,
+            RSMessageProcessor::Instance().GetAllTransactions());
 }
 
 /**
@@ -132,20 +128,20 @@ HWTEST_F(RSMessageProcessorTest, GetTransaction001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueIA61E9
  */
-HWTEST_F(RSMessageProcessorTest, AddUIMessageLvalueReferenceTest, TestSize.Level1)
-{
-    uint32_t pid = 1;
-    std::unique_ptr<RSCommand> command = nullptr;
-    RSMessageProcessor::Instance().transactionMap_.clear();
-    RSMessageProcessor::Instance().AddUIMessage(pid, command);
-    EXPECT_EQ(true, RSMessageProcessor::Instance().HasTransaction());
-    EXPECT_EQ(nullptr, RSMessageProcessor::Instance().GetTransaction(0));
+HWTEST_F(RSMessageProcessorTest, AddUIMessageLvalueReferenceTest,
+         TestSize.Level1) {
+  uint32_t pid = 1;
+  std::unique_ptr<RSCommand> command = nullptr;
+  RSMessageProcessor::Instance().transactionMap_.clear();
+  RSMessageProcessor::Instance().AddUIMessage(pid, command);
+  EXPECT_EQ(true, RSMessageProcessor::Instance().HasTransaction());
+  EXPECT_EQ(nullptr, RSMessageProcessor::Instance().GetTransaction(0));
 
-    pid = 0;
-    auto transactionData = std::make_shared<RSTransactionData>();
-    RSMessageProcessor::Instance().transactionMap_[pid] = transactionData;
-    RSMessageProcessor::Instance().AddUIMessage(pid, command);
-    EXPECT_EQ(true, RSMessageProcessor::Instance().HasTransaction());
+  pid = 0;
+  auto transactionData = std::make_shared<RSTransactionData>();
+  RSMessageProcessor::Instance().transactionMap_[pid] = transactionData;
+  RSMessageProcessor::Instance().AddUIMessage(pid, command);
+  EXPECT_EQ(true, RSMessageProcessor::Instance().HasTransaction());
 }
 
 } // namespace Rosen

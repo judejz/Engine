@@ -22,33 +22,33 @@
 #endif
 
 namespace OHOS::Ace {
-UIServiceMgrXCollie::UIServiceMgrXCollie(const std::string& tag, uint32_t timeoutSeconds)
-{
-    tag_ = tag;
+UIServiceMgrXCollie::UIServiceMgrXCollie(const std::string &tag,
+                                         uint32_t timeoutSeconds) {
+  tag_ = tag;
 #ifdef UISERVICE_MGR_XCOLLIE_ENABLE
-    id_ = HiviewDFX::XCollie::GetInstance().SetTimer(tag_, timeoutSeconds, nullptr, nullptr,
-        OHOS::HiviewDFX::XCOLLIE_FLAG_LOG | OHOS::HiviewDFX::XCOLLIE_FLAG_RECOVERY);
+  id_ = HiviewDFX::XCollie::GetInstance().SetTimer(
+      tag_, timeoutSeconds, nullptr, nullptr,
+      OHOS::HiviewDFX::XCOLLIE_FLAG_LOG |
+          OHOS::HiviewDFX::XCOLLIE_FLAG_RECOVERY);
 #else
-    id_ = -1;
+  id_ = -1;
 #endif
-    isCanceled_ = false;
-    LOGI("start UIServiceMgrXCollie, tag:%{public}s, timeout: %{public}u, id: %{public}d", tag_.c_str(),
-        timeoutSeconds, id_);
+  isCanceled_ = false;
+  LOGI("start UIServiceMgrXCollie, tag:%{public}s, timeout: %{public}u, id: "
+       "%{public}d",
+       tag_.c_str(), timeoutSeconds, id_);
 }
 
-UIServiceMgrXCollie::~UIServiceMgrXCollie()
-{
-    CancelUIServiceMgrXCollie();
-}
+UIServiceMgrXCollie::~UIServiceMgrXCollie() { CancelUIServiceMgrXCollie(); }
 
-void UIServiceMgrXCollie::CancelUIServiceMgrXCollie()
-{
-    if (!isCanceled_) {
+void UIServiceMgrXCollie::CancelUIServiceMgrXCollie() {
+  if (!isCanceled_) {
 #ifdef UISERVICE_MGR_XCOLLIE_ENABLE
-        HiviewDFX::XCollie::GetInstance().CancelTimer(id_);
+    HiviewDFX::XCollie::GetInstance().CancelTimer(id_);
 #endif
-        isCanceled_ = true;
-        LOGI("cancel UIServiceMgrXCollie, tag: %{public}s, id: %{public}d", tag_.c_str(), id_);
-    }
+    isCanceled_ = true;
+    LOGI("cancel UIServiceMgrXCollie, tag: %{public}s, id: %{public}d",
+         tag_.c_str(), id_);
+  }
 }
-}  // namespace OHOS::Ace
+} // namespace OHOS::Ace

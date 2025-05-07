@@ -19,14 +19,13 @@
 
 class FontCountText : public TestBase {
 public:
-    explicit FontCountText(int type) : TestBase(type)
-    {
-        fileName_ = "FontCountText";
-    };
-    ~FontCountText() override {};
+  explicit FontCountText(int type) : TestBase(type) {
+    fileName_ = "FontCountText";
+  };
+  ~FontCountText() override{};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 
 #endif // INTERFACE_FONT_TEST_H

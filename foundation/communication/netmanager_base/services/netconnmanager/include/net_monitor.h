@@ -23,100 +23,107 @@
 
 #include "refbase.h"
 
-#include "system_ability.h"
-#include "system_ability_definition.h"
 #include "i_net_monitor_callback.h"
 #include "net_conn_types.h"
 #include "net_datashare_utils.h"
 #include "net_http_probe.h"
 #include "net_link_info.h"
 #include "probe_thread.h"
+#include "system_ability.h"
+#include "system_ability_definition.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
-class NetMonitor : public virtual RefBase, public std::enable_shared_from_this<NetMonitor> {
+class NetMonitor : public virtual RefBase,
+                   public std::enable_shared_from_this<NetMonitor> {
 public:
-    /**
-     * Construct a new NetMonitor to detection a network
-     *
-     * @param netId Detection network's id
-     * @param bearType bearType network type
-     * @param netLinkInfo Network link information
-     * @param callback Network monitor callback weak reference
-     */
-    NetMonitor(uint32_t netId, NetBearType bearType, const NetLinkInfo &netLinkInfo,
-               const std::weak_ptr<INetMonitorCallback> &callback);
+  /**
+   * Construct a new NetMonitor to detection a network
+   *
+   * @param netId Detection network's id
+   * @param bearType bearType network type
+   * @param netLinkInfo Network link information
+   * @param callback Network monitor callback weak reference
+   */
+  NetMonitor(uint32_t netId, NetBearType bearType,
+             const NetLinkInfo &netLinkInfo,
+             const std::weak_ptr<INetMonitorCallback> &callback);
 
-    /**
-     * Destroy the NetMonitor
-     *
-     */
-    virtual ~NetMonitor() = default;
+  /**
+   * Destroy the NetMonitor
+   *
+   */
+  virtual ~NetMonitor() = default;
 
-    /**
-     * Start detection
-     *
-     */
-    void Start();
+  /**
+   * Start detection
+   *
+   */
+  void Start();
 
-    /**
-     * Stop detecting
-     *
-     */
-    void Stop();
+  /**
+   * Stop detecting
+   *
+   */
+  void Stop();
 
-    /**
-     * Is network monitor detecting
-     *
-     * @return Status value of whether the network is detecting
-     */
-    bool IsDetecting();
+  /**
+   * Is network monitor detecting
+   *
+   * @return Status value of whether the network is detecting
+   */
+  bool IsDetecting();
 
-    /**
-     * Network monitor detection
-     *
-     */
-    void Detection();
+  /**
+   * Network monitor detection
+   *
+   */
+  void Detection();
 
-    /**
-     * Update global http proxy
-     *
-     */
-    void UpdateGlobalHttpProxy(const HttpProxy &httpProxy);
-
-private:
-    void LoadGlobalHttpProxy();
-    void ProcessDetection(NetHttpProbeResult& probeResult, NetDetectionStatus& result);
-    NetHttpProbeResult SendProbe();
-    NetHttpProbeResult ProcessThreadDetectResult(NetHttpProbeResult& httpProbeResult,
-        NetHttpProbeResult& httpsProbeResult, NetHttpProbeResult& fallbackHttpProbeResult,
-        NetHttpProbeResult& fallbackHttpsProbeResult);
-    NetHttpProbeResult GetThreadDetectResult(std::shared_ptr<ProbeThread>& probeThread, ProbeType probeType);
-    void GetHttpProbeUrlFromConfig();
-    bool CheckIfSettingsDataReady();
-    void GetDetectUrlConfig();
+  /**
+   * Update global http proxy
+   *
+   */
+  void UpdateGlobalHttpProxy(const HttpProxy &httpProxy);
 
 private:
-    uint32_t netId_ = 0;
-    NetBearType netBearType_;
-    NetLinkInfo netLinkInfo_;
-    std::atomic<bool> isDetecting_ = false;
-    std::mutex detectionMtx_;
-    std::mutex probeMtx_;
-    std::condition_variable detectionCond_;
-    std::mutex primaryDetectMutex_;
-    std::condition_variable primaryDetectionCond_;
-    uint32_t detectionDelay_ = 0;
-    std::weak_ptr<INetMonitorCallback> netMonitorCallback_;
-    bool needDetectionWithoutProxy_ = true;
-    HttpProxy globalHttpProxy_;
-    std::string httpUrl_;
-    std::string httpsUrl_;
-    std::string fallbackHttpUrl_;
-    std::string fallbackHttpsUrl_;
-    std::mutex proxyMtx_;
-    bool isDataShareReady_ = false;
-    bool isNeedSuffix_ = false;
+  void LoadGlobalHttpProxy();
+  void ProcessDetection(NetHttpProbeResult &probeResult,
+                        NetDetectionStatus &result);
+  NetHttpProbeResult SendProbe();
+  NetHttpProbeResult
+  ProcessThreadDetectResult(NetHttpProbeResult &httpProbeResult,
+                            NetHttpProbeResult &httpsProbeResult,
+                            NetHttpProbeResult &fallbackHttpProbeResult,
+                            NetHttpProbeResult &fallbackHttpsProbeResult);
+  NetHttpProbeResult
+  GetThreadDetectResult(std::shared_ptr<ProbeThread> &probeThread,
+                        ProbeType probeType);
+  void GetHttpProbeUrlFromConfig();
+  bool CheckIfSettingsDataReady();
+  void GetDetectUrlConfig();
+
+private:
+  uint32_t netId_ = 0;
+  NetBearType netBearType_;
+  NetLinkInfo netLinkInfo_;
+  std::atomic<bool> isDetecting_ = false;
+  std::mutex detectionMtx_;
+  std::mutex probeMtx_;
+  std::condition_variable detectionCond_;
+  std::mutex primaryDetectMutex_;
+  std::condition_variable primaryDetectionCond_;
+  uint32_t detectionDelay_ = 0;
+  std::weak_ptr<INetMonitorCallback> netMonitorCallback_;
+  bool needDetectionWithoutProxy_ = true;
+  HttpProxy globalHttpProxy_;
+  std::string httpUrl_;
+  std::string httpsUrl_;
+  std::string fallbackHttpUrl_;
+  std::string fallbackHttpsUrl_;
+  std::mutex proxyMtx_;
+  bool isDataShareReady_ = false;
+  bool isNeedSuffix_ = false;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

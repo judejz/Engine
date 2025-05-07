@@ -21,14 +21,14 @@
 namespace OHOS::Ace::Framework {
 class JSFolderStack : public JSContainerBase {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void SetAlignContent(const JSCallbackInfo& info);
-    static void JsEnableAnimation(const JSCallbackInfo& info);
-    static void SetAutoHalfFold(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
-    static void JSOnFolderStateChange(const JSCallbackInfo& info);
-    static void JSOnHoverStatusChange(const JSCallbackInfo& info);
-    static WindowStatus NotifyWindowStatusChange(WindowMode mode);
+  static void Create(const JSCallbackInfo &info);
+  static void SetAlignContent(const JSCallbackInfo &info);
+  static void JsEnableAnimation(const JSCallbackInfo &info);
+  static void SetAutoHalfFold(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
+  static void JSOnFolderStateChange(const JSCallbackInfo &info);
+  static void JSOnHoverStatusChange(const JSCallbackInfo &info);
+  static WindowStatus NotifyWindowStatusChange(WindowMode mode);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FOUNDATION_ACE_FRAMEWORK_JAVASCRIPT_BRIDGE_JS_VIEW_JS_FOLDER_STACK_H

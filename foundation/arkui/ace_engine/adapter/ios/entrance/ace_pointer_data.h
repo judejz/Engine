@@ -21,7 +21,7 @@
 namespace OHOS::Ace::Platform {
 struct alignas(8) AcePointerData {
 
-enum class PointerAction : int64_t {
+  enum class PointerAction : int64_t {
     kCanceled,
     kAdded,
     kRemoved,
@@ -32,34 +32,34 @@ enum class PointerAction : int64_t {
     kPanZoomStarted,
     kPanZoomUpdated,
     kPanZoomEnded,
-};
+  };
 
-enum class ToolType : int64_t {
+  enum class ToolType : int64_t {
     Touch,
     Mouse,
     Stylus,
     InvertedStylus,
     Trackpad,
-};
-    int64_t pointer_id { -1 };
-    int64_t device_id { -1 };
-    double pressure;
-    double display_x;
-    double display_y;
-    double window_x;
-    double window_y;
-    double radius_major;
-    double radius_min;
-    double radius_max;
-    double tilt;
-    double orientation;
-    int64_t time_stamp;
-    int64_t finger_count { 0 };
-    PointerAction pointer_action;
-    ToolType tool_type;
-    bool actionPoint { true };
+  };
+  int64_t pointer_id{-1};
+  int64_t device_id{-1};
+  double pressure;
+  double display_x;
+  double display_y;
+  double window_x;
+  double window_y;
+  double radius_major;
+  double radius_min;
+  double radius_max;
+  double tilt;
+  double orientation;
+  int64_t time_stamp;
+  int64_t finger_count{0};
+  PointerAction pointer_action;
+  ToolType tool_type;
+  bool actionPoint{true};
 
-    void Clear();
+  void Clear();
 }; // namespace OHOS::Ace::Platform
-}
+} // namespace OHOS::Ace::Platform
 #endif // FOUNDATION_ADAPTER_IOS_ENTRANCE_ACE_POINTER_DATA_H

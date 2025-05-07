@@ -27,17 +27,14 @@
 namespace OHOS::Ace::NG {
 // LinearLayoutAlgorithm acts as the underlying linear layout.
 class ACE_EXPORT LinearLayoutAlgorithm : public FlexLayoutAlgorithm {
-    DECLARE_ACE_TYPE(LinearLayoutAlgorithm, FlexLayoutAlgorithm);
+  DECLARE_ACE_TYPE(LinearLayoutAlgorithm, FlexLayoutAlgorithm);
 
 public:
-    LinearLayoutAlgorithm()
-    {
-        SetLinearLayoutFeature();
-    }
-    ~LinearLayoutAlgorithm() override = default;
+  LinearLayoutAlgorithm() { SetLinearLayoutFeature(); }
+  ~LinearLayoutAlgorithm() override = default;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(LinearLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(LinearLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

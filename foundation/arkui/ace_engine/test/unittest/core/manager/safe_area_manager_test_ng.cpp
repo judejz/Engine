@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
+#include "gtest/gtest.h"
 
 #include "base/memory/referenced.h"
 #include "frameworks/core/components_ng/manager/safe_area/safe_area_manager.h"
@@ -38,57 +38,49 @@ constexpr double CUTOUT_BOTTOM_END = DISPLAY_HEIGHT - 20.0f;
 
 class SafeAreaManagerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 
-    RefPtr<SafeAreaManager> safeAreaManager_;
+  RefPtr<SafeAreaManager> safeAreaManager_;
 };
 
-void SafeAreaManagerTest::SetUpTestCase()
-{
-    MockPipelineContext::SetUp();
+void SafeAreaManagerTest::SetUpTestCase() { MockPipelineContext::SetUp(); }
+
+void SafeAreaManagerTest::TearDownTestCase() {
+  MockPipelineContext::TearDown();
 }
 
-void SafeAreaManagerTest::TearDownTestCase()
-{
-    MockPipelineContext::TearDown();
+void SafeAreaManagerTest::SetUp() {
+  safeAreaManager_ = Referenced::MakeRefPtr<SafeAreaManager>();
 }
 
-void SafeAreaManagerTest::SetUp()
-{
-    safeAreaManager_ = Referenced::MakeRefPtr<SafeAreaManager>();
-}
-
-void SafeAreaManagerTest::TearDown()
-{
-    safeAreaManager_ = nullptr;
-}
+void SafeAreaManagerTest::TearDown() { safeAreaManager_ = nullptr; }
 
 /**
  * @tc.name: UpdateCutoutTest
  * @tc.desc: Use UpdateCutoutSafeArea and test.
  * @tc.type: FUNC
  */
-HWTEST_F(SafeAreaManagerTest, UpdateCutoutTest, TestSize.Level1)
-{
-    /**
-     * @tc.steps: call UpdateCutoutSafeArea
-     * @tc.expected: cutout regions need to adjacent to edges.
-     */
+HWTEST_F(SafeAreaManagerTest, UpdateCutoutTest, TestSize.Level1) {
+  /**
+   * @tc.steps: call UpdateCutoutSafeArea
+   * @tc.expected: cutout regions need to adjacent to edges.
+   */
 
-    NG::SafeAreaInsets cutoutArea =
-        NG::SafeAreaInsets({ CUTOUT_LEFT_START, CUTOUT_LEFT_END }, { CUTOUT_TOP_START, CUTOUT_TOP_END },
-            { CUTOUT_RIGHT_START, CUTOUT_RIGHT_END }, { CUTOUT_BOTTOM_START, CUTOUT_BOTTOM_END });
+  NG::SafeAreaInsets cutoutArea = NG::SafeAreaInsets(
+      {CUTOUT_LEFT_START, CUTOUT_LEFT_END}, {CUTOUT_TOP_START, CUTOUT_TOP_END},
+      {CUTOUT_RIGHT_START, CUTOUT_RIGHT_END},
+      {CUTOUT_BOTTOM_START, CUTOUT_BOTTOM_END});
 
-    safeAreaManager_->SetIsFullScreen(true);
-    safeAreaManager_->UpdateCutoutSafeArea(cutoutArea);
-    auto safeArea = safeAreaManager_->GetSafeArea();
+  safeAreaManager_->SetIsFullScreen(true);
+  safeAreaManager_->UpdateCutoutSafeArea(cutoutArea);
+  auto safeArea = safeAreaManager_->GetSafeArea();
 
-    EXPECT_EQ(safeArea.left_.start, 0.0f);
-    EXPECT_EQ(safeArea.right_.end, DISPLAY_WIDTH);
-    EXPECT_EQ(safeArea.top_.start, 0.0f);
-    EXPECT_EQ(safeArea.bottom_.end, DISPLAY_HEIGHT);
+  EXPECT_EQ(safeArea.left_.start, 0.0f);
+  EXPECT_EQ(safeArea.right_.end, DISPLAY_WIDTH);
+  EXPECT_EQ(safeArea.top_.start, 0.0f);
+  EXPECT_EQ(safeArea.bottom_.end, DISPLAY_HEIGHT);
 }
 } // namespace OHOS::Ace::NG

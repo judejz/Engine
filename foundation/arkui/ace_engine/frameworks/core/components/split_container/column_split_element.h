@@ -16,17 +16,17 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SPLIT_CONTAINER_COLUMN_SPLIT_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SPLIT_CONTAINER_COLUMN_SPLIT_ELEMENT_H
 
-#include "core/pipeline/base/component_group_element.h"
 #include "core/components/split_container/split_container_element.h"
+#include "core/pipeline/base/component_group_element.h"
 
 namespace OHOS::Ace {
 
 class ColumnSplitElement : public SplitContainerElement {
-    DECLARE_ACE_TYPE(ColumnSplitElement, SplitContainerElement)
+  DECLARE_ACE_TYPE(ColumnSplitElement, SplitContainerElement)
 
 public:
-    ColumnSplitElement() = default;
-    ~ColumnSplitElement() override = default;
+  ColumnSplitElement() = default;
+  ~ColumnSplitElement() override = default;
 };
 
 } // namespace OHOS::Ace

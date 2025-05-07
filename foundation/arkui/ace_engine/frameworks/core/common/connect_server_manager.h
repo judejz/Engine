@@ -28,35 +28,38 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT ConnectServerManager {
 public:
-    ~ConnectServerManager();
-    static ConnectServerManager& Get();
-    void SetDebugMode();
-    void AddInstance(
-        int32_t instanceId, const std::string& language = "", const std::string& instanceName = "PandaDebugger");
-    void SendInspector(const std::string& jsonTreeStr, const std::string& jsonSnapshotStr);
-    void RemoveInstance(int32_t instanceId);
-    void SetLayoutInspectorCallback(
-        const std::function<void(int32_t)>& createLayoutInfo, const std::function<void(bool)>& setStatus);
-    std::function<void(int32_t)> GetLayoutInspectorCallback();
-    void StartConnectServerWithSocketPair(int32_t socketFd);
-    void StopConnectServer();
+  ~ConnectServerManager();
+  static ConnectServerManager &Get();
+  void SetDebugMode();
+  void AddInstance(int32_t instanceId, const std::string &language = "",
+                   const std::string &instanceName = "PandaDebugger");
+  void SendInspector(const std::string &jsonTreeStr,
+                     const std::string &jsonSnapshotStr);
+  void RemoveInstance(int32_t instanceId);
+  void SetLayoutInspectorCallback(
+      const std::function<void(int32_t)> &createLayoutInfo,
+      const std::function<void(bool)> &setStatus);
+  std::function<void(int32_t)> GetLayoutInspectorCallback();
+  void StartConnectServerWithSocketPair(int32_t socketFd);
+  void StopConnectServer();
 
 private:
-    ConnectServerManager();
-    bool InitFunc();
-    void InitConnectServer();
-    void CloseConnectServerSo();
-    bool CheckDebugVersion();
-    std::string GetInstanceMapMessage(const char* messageType, int32_t instanceId, const std::string& language = "");
+  ConnectServerManager();
+  bool InitFunc();
+  void InitConnectServer();
+  void CloseConnectServerSo();
+  bool CheckDebugVersion();
+  std::string GetInstanceMapMessage(const char *messageType, int32_t instanceId,
+                                    const std::string &language = "");
 
-    mutable std::mutex mutex_;
-    bool isDebugVersion_;
-    void* handlerConnectServerSo_;
-    std::string packageName_;
-    std::unordered_map<int32_t, std::string> instanceMap_;
-    std::function<void(int32_t)> createLayoutInfo_;
-    std::function<void(int32_t)> setStatus_;
-    ACE_DISALLOW_COPY_AND_MOVE(ConnectServerManager);
+  mutable std::mutex mutex_;
+  bool isDebugVersion_;
+  void *handlerConnectServerSo_;
+  std::string packageName_;
+  std::unordered_map<int32_t, std::string> instanceMap_;
+  std::function<void(int32_t)> createLayoutInfo_;
+  std::function<void(int32_t)> setStatus_;
+  ACE_DISALLOW_COPY_AND_MOVE(ConnectServerManager);
 };
 
 } // namespace OHOS::Ace

@@ -21,16 +21,18 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT PasteButtonModelNG : public SecurityComponentModelNG {
 public:
-    static PasteButtonModelNG* GetInstance();
-    void Create(int32_t text, int32_t icon,
-        int32_t backgroundType, bool isArkuiComponent) override;
-    RefPtr<FrameNode> CreateNode(int32_t text, int32_t icon,
-        int32_t backgroundType, bool isArkuiComponent);
-    virtual bool GetIconResource(int32_t iconStyle, InternalResource::ResourceId& id) override;
-    virtual bool GetTextResource(int32_t textStyle, std::string& text) override;
+  static PasteButtonModelNG *GetInstance();
+  void Create(int32_t text, int32_t icon, int32_t backgroundType,
+              bool isArkuiComponent) override;
+  RefPtr<FrameNode> CreateNode(int32_t text, int32_t icon,
+                               int32_t backgroundType, bool isArkuiComponent);
+  virtual bool GetIconResource(int32_t iconStyle,
+                               InternalResource::ResourceId &id) override;
+  virtual bool GetTextResource(int32_t textStyle, std::string &text) override;
+
 private:
-    static std::unique_ptr<PasteButtonModelNG> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<PasteButtonModelNG> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PASTE_BUTTON_PASTE_BUTTON_MODEL_NG_H

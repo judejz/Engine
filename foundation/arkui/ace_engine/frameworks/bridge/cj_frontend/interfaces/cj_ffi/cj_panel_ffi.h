@@ -33,13 +33,17 @@ CJ_EXPORT void FfiOHOSAceFrameworkPanelMiniHeight(double height, int32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkPanelShow(bool isShow);
 CJ_EXPORT void FfiOHOSAceFrameworkPanelShowCloseIcon(bool showCloseIcon);
 CJ_EXPORT void FfiOHOSAceFrameworkPanelBackgroundMask(uint32_t color);
-CJ_EXPORT void FfiOHOSAceFrameworkPanelOnChange(void (*callback)(double width, double height, int32_t mode));
-CJ_EXPORT void FfiOHOSAceFrameworkPanelOnHeightChange(void (*callback)(double height));
+CJ_EXPORT void FfiOHOSAceFrameworkPanelOnChange(void (*callback)(double width,
+                                                                 double height,
+                                                                 int32_t mode));
+CJ_EXPORT void
+FfiOHOSAceFrameworkPanelOnHeightChange(void (*callback)(double height));
 CJ_EXPORT void FfiOHOSAceFrameworkPanelBackgroundColor(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkPanelBorder(CJBorder params);
 CJ_EXPORT void FfiOHOSAceFrameworkPanelBorderWidth(double width, int32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkPanelBorderColor(uint32_t color);
-CJ_EXPORT void FfiOHOSAceFrameworkPanelBorderRadius(double radius, int32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkPanelBorderRadius(double radius,
+                                                    int32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkPanelBorderStyle(int32_t style);
 CJ_EXPORT void FfiOHOSAceFrameworkPanelPop();
 };

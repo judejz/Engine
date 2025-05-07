@@ -29,30 +29,30 @@ constexpr size_t DATA_MIN_SIZE = 2;
 } // namespace
 
 namespace Drawing {
-void NativeDrawingPixelMapTest001(const uint8_t* data, size_t size)
-{
-    if (data == nullptr || size < DATA_MIN_SIZE) {
-        return;
-    }
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void NativeDrawingPixelMapTest001(const uint8_t *data, size_t size) {
+  if (data == nullptr || size < DATA_MIN_SIZE) {
+    return;
+  }
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    OH_Drawing_PixelMap* pixelMap = OH_Drawing_PixelMapGetFromNativePixelMap(nullptr);
-    OH_Drawing_PixelMap* pixelMap2 = OH_Drawing_PixelMapGetFromOhPixelMapNative(nullptr);
+  OH_Drawing_PixelMap *pixelMap =
+      OH_Drawing_PixelMapGetFromNativePixelMap(nullptr);
+  OH_Drawing_PixelMap *pixelMap2 =
+      OH_Drawing_PixelMapGetFromOhPixelMapNative(nullptr);
 
-    OH_Drawing_PixelMapDissolve(pixelMap);
-    OH_Drawing_PixelMapDissolve(pixelMap2);
+  OH_Drawing_PixelMapDissolve(pixelMap);
+  OH_Drawing_PixelMapDissolve(pixelMap2);
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeDrawingPixelMapTest001(data, size);
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::NativeDrawingPixelMapTest001(data, size);
 
-    return 0;
+  return 0;
 }

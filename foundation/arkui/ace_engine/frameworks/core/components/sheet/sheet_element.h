@@ -22,11 +22,11 @@
 namespace OHOS::Ace {
 
 class SheetElement : public FlexElement {
-    DECLARE_ACE_TYPE(SheetElement, FlexElement);
+  DECLARE_ACE_TYPE(SheetElement, FlexElement);
 
 public:
-    SheetElement() = default;
-    ~SheetElement() override = default;
+  SheetElement() = default;
+  ~SheetElement() override = default;
 };
 
 } // namespace OHOS::Ace

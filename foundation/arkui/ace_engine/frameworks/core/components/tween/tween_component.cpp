@@ -18,83 +18,65 @@
 namespace OHOS::Ace {
 namespace {
 
-const char* PREFIX = "BackendTween";
+const char *PREFIX = "BackendTween";
 uint32_t g_tweenComponentId = 0;
 
 } // namespace
 
-void TweenComponent::SetTweenOption(const TweenOption& option)
-{
-    SetOptionCssChanged(true);
-    optionCss_ = std::move(option);
+void TweenComponent::SetTweenOption(const TweenOption &option) {
+  SetOptionCssChanged(true);
+  optionCss_ = std::move(option);
 }
 
-const TweenOption& TweenComponent::GetTweenOption() const
-{
-    return optionCss_;
+const TweenOption &TweenComponent::GetTweenOption() const { return optionCss_; }
+
+void TweenComponent::SetCustomTweenOption(const TweenOption &option) {
+  SetOptionCustomChanged(true);
+  optionCustom_ = std::move(option);
 }
 
-void TweenComponent::SetCustomTweenOption(const TweenOption& option)
-{
-    SetOptionCustomChanged(true);
-    optionCustom_ = std::move(option);
+const TweenOption &TweenComponent::GetCustomTweenOption() const {
+  return optionCustom_;
 }
 
-const TweenOption& TweenComponent::GetCustomTweenOption() const
-{
-    return optionCustom_;
+void TweenComponent::SetAnimationOperation(
+    const AnimationOperation &operation) {
+  SetOperationCssChanged(true);
+  operationCss_ = operation;
 }
 
-void TweenComponent::SetAnimationOperation(const AnimationOperation& operation)
-{
-    SetOperationCssChanged(true);
-    operationCss_ = operation;
+const AnimationOperation &TweenComponent::GetAnimationOperation() const {
+  return operationCss_;
 }
 
-const AnimationOperation& TweenComponent::GetAnimationOperation() const
-{
-    return operationCss_;
+void TweenComponent::SetCustomAnimationOperation(
+    const AnimationOperation &operation) {
+  SetOperationCustomChanged(true);
+  operationCustom_ = operation;
 }
 
-void TweenComponent::SetCustomAnimationOperation(const AnimationOperation& operation)
-{
-    SetOperationCustomChanged(true);
-    operationCustom_ = operation;
+const AnimationOperation &TweenComponent::GetCustomAnimationOperation() const {
+  return operationCustom_;
 }
 
-const AnimationOperation& TweenComponent::GetCustomAnimationOperation() const
-{
-    return operationCustom_;
+RefPtr<Element> TweenComponent::CreateElement() {
+  return AceType::MakeRefPtr<TweenElement>(GetId());
 }
 
-RefPtr<Element> TweenComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<TweenElement>(GetId());
+ComposeId TweenComponent::AllocTweenComponentId() {
+  return PREFIX + (std::to_string(g_tweenComponentId++));
 }
 
-ComposeId TweenComponent::AllocTweenComponentId()
-{
-    return PREFIX + (std::to_string(g_tweenComponentId++));
+void TweenComponent::SetIsFirstFrameShow(bool isFirstFrameShow) {
+  isFirstFrameShow_ = isFirstFrameShow;
 }
 
-void TweenComponent::SetIsFirstFrameShow(bool isFirstFrameShow)
-{
-    isFirstFrameShow_ = isFirstFrameShow;
+bool TweenComponent::GetIsFirstFrameShow() const { return isFirstFrameShow_; }
+
+void TweenComponent::SetAnimator(const RefPtr<Animator> &animator) {
+  animator_ = animator;
 }
 
-bool TweenComponent::GetIsFirstFrameShow() const
-{
-    return isFirstFrameShow_;
-}
-
-void TweenComponent::SetAnimator(const RefPtr<Animator>& animator)
-{
-    animator_ = animator;
-}
-
-RefPtr<Animator> TweenComponent::GetAnimator() const
-{
-    return animator_;
-}
+RefPtr<Animator> TweenComponent::GetAnimator() const { return animator_; }
 
 } // namespace OHOS::Ace

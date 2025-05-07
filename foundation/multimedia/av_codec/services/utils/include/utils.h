@@ -20,27 +20,26 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-inline void SleepFor(unsigned ms)
-{
-    constexpr int factor = 1000;
-    usleep(ms * factor);
+inline void SleepFor(unsigned ms) {
+  constexpr int factor = 1000;
+  usleep(ms * factor);
 }
 
-template <typename T>
-using MakeUnsigned = typename std::make_unsigned<T>::type;
+template <typename T> using MakeUnsigned = typename std::make_unsigned<T>::type;
+
+template <typename T, typename U> constexpr T AlignUp(T num, U alignment) {
+  return (alignment > 0)
+             ? (static_cast<uint64_t>(
+                    (num + static_cast<MakeUnsigned<T>>(alignment) - 1)) &
+                static_cast<uint64_t>(
+                    (~(static_cast<MakeUnsigned<T>>(alignment) - 1))))
+             : num;
+}
 
 template <typename T, typename U>
-constexpr T AlignUp(T num, U alignment)
-{
-    return (alignment > 0) ? (static_cast<uint64_t>((num + static_cast<MakeUnsigned<T>>(alignment) - 1)) &
-                              static_cast<uint64_t>((~(static_cast<MakeUnsigned<T>>(alignment) - 1))))
-                           : num;
-}
-
-template<typename T, typename U>
-inline std::shared_ptr<T> ReinterpretPointerCast(const std::shared_ptr<U>& ptr) noexcept
-{
-    return std::shared_ptr<T>(ptr, reinterpret_cast<T*>(ptr.get()));
+inline std::shared_ptr<T>
+ReinterpretPointerCast(const std::shared_ptr<U> &ptr) noexcept {
+  return std::shared_ptr<T>(ptr, reinterpret_cast<T *>(ptr.get()));
 }
 } // namespace MediaAVCodec
 } // namespace OHOS

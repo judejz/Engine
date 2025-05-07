@@ -23,24 +23,25 @@
 namespace OHOS::Ace {
 class TaskRunners {
 public:
-    TaskRunners(std::string label, RefPtr<TaskRunnerAdapter>& platform, RefPtr<TaskRunnerAdapter>& gpu,
-        RefPtr<TaskRunnerAdapter>& ui, RefPtr<TaskRunnerAdapter>& io);
-    TaskRunners(const TaskRunners& other) = default;
-    ~TaskRunners() = default;
+  TaskRunners(std::string label, RefPtr<TaskRunnerAdapter> &platform,
+              RefPtr<TaskRunnerAdapter> &gpu, RefPtr<TaskRunnerAdapter> &ui,
+              RefPtr<TaskRunnerAdapter> &io);
+  TaskRunners(const TaskRunners &other) = default;
+  ~TaskRunners() = default;
 
-    RefPtr<TaskRunnerAdapter> GetPlatformTaskRunner() const;
-    RefPtr<TaskRunnerAdapter> GetUITaskRunner() const;
-    RefPtr<TaskRunnerAdapter> GetIOTaskRunner() const;
-    RefPtr<TaskRunnerAdapter> GetGPUTaskRunner() const;
-    const std::string& GetLabel() const;
-    bool IsValid() const;
+  RefPtr<TaskRunnerAdapter> GetPlatformTaskRunner() const;
+  RefPtr<TaskRunnerAdapter> GetUITaskRunner() const;
+  RefPtr<TaskRunnerAdapter> GetIOTaskRunner() const;
+  RefPtr<TaskRunnerAdapter> GetGPUTaskRunner() const;
+  const std::string &GetLabel() const;
+  bool IsValid() const;
 
 private:
-    const std::string label_;
-    RefPtr<TaskRunnerAdapter> platform_;
-    RefPtr<TaskRunnerAdapter> gpu_;
-    RefPtr<TaskRunnerAdapter> ui_;
-    RefPtr<TaskRunnerAdapter> io_;
+  const std::string label_;
+  RefPtr<TaskRunnerAdapter> platform_;
+  RefPtr<TaskRunnerAdapter> gpu_;
+  RefPtr<TaskRunnerAdapter> ui_;
+  RefPtr<TaskRunnerAdapter> io_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_COMMON_TASK_RUNNERS_H

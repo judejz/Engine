@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "include/animation/rs_steps_interpolator.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -22,10 +22,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSStepsInterpolatorTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSStepsInterpolatorTest::SetUpTestCase() {}
@@ -38,32 +38,31 @@ void RSStepsInterpolatorTest::TearDown() {}
  * @tc.desc: test results of StepsCurve
  * @tc.type: FUNC
  */
-HWTEST_F(RSStepsInterpolatorTest, StepsCurveTest001, TestSize.Level1)
-{
-    int32_t steps = 4;
-    float stepValue = 1.0f / steps;
-    RSStepsInterpolator stepsCurveStart(steps, StepsCurvePosition::START);
-    /**
-     * @tc.steps: step1. set the testValue of time to test steps Curve.
-     */
-    float testValueFirst = 0.2f;
-    float testValueSecond = 0.5f;
-    float testValueThird = 0.8f;
+HWTEST_F(RSStepsInterpolatorTest, StepsCurveTest001, TestSize.Level1) {
+  int32_t steps = 4;
+  float stepValue = 1.0f / steps;
+  RSStepsInterpolator stepsCurveStart(steps, StepsCurvePosition::START);
+  /**
+   * @tc.steps: step1. set the testValue of time to test steps Curve.
+   */
+  float testValueFirst = 0.2f;
+  float testValueSecond = 0.5f;
+  float testValueThird = 0.8f;
 
-    /**
-     * @tc.steps: step2. set the targetValue of time to test steps Curve.
-     */
-    float targetValueFirst = stepValue;
-    float targetValueSecond = stepValue * 3;
-    float targetValueThird = stepValue * 4;
+  /**
+   * @tc.steps: step2. set the targetValue of time to test steps Curve.
+   */
+  float targetValueFirst = stepValue;
+  float targetValueSecond = stepValue * 3;
+  float targetValueThird = stepValue * 4;
 
-    /**
-     * @tc.steps: step3. verify the result of steps Curve.
-     * @tc.expected: step3. the result is right.
-     */
-    ASSERT_EQ(targetValueFirst, stepsCurveStart.Interpolate(testValueFirst));
-    ASSERT_EQ(targetValueSecond, stepsCurveStart.Interpolate(testValueSecond));
-    ASSERT_EQ(targetValueThird, stepsCurveStart.Interpolate(testValueThird));
+  /**
+   * @tc.steps: step3. verify the result of steps Curve.
+   * @tc.expected: step3. the result is right.
+   */
+  ASSERT_EQ(targetValueFirst, stepsCurveStart.Interpolate(testValueFirst));
+  ASSERT_EQ(targetValueSecond, stepsCurveStart.Interpolate(testValueSecond));
+  ASSERT_EQ(targetValueThird, stepsCurveStart.Interpolate(testValueThird));
 }
 
 /**
@@ -71,32 +70,31 @@ HWTEST_F(RSStepsInterpolatorTest, StepsCurveTest001, TestSize.Level1)
  * @tc.desc: test results of StepsCurve
  * @tc.type: FUNC
  */
-HWTEST_F(RSStepsInterpolatorTest, StepsCurveTest002, TestSize.Level1)
-{
-    int32_t steps = 4;
-    float stepValue = 1.0f / steps;
-    RSStepsInterpolator stepsCurveEnd(steps, StepsCurvePosition::END);
-    /**
-     * @tc.steps: step1. set the testValue of time to test steps Curve.
-     */
-    float testValueFirst = 0.2f;
-    float testValueSecond = 0.5f;
-    float testValueThird = 0.8f;
+HWTEST_F(RSStepsInterpolatorTest, StepsCurveTest002, TestSize.Level1) {
+  int32_t steps = 4;
+  float stepValue = 1.0f / steps;
+  RSStepsInterpolator stepsCurveEnd(steps, StepsCurvePosition::END);
+  /**
+   * @tc.steps: step1. set the testValue of time to test steps Curve.
+   */
+  float testValueFirst = 0.2f;
+  float testValueSecond = 0.5f;
+  float testValueThird = 0.8f;
 
-    /**
-     * @tc.steps: step2. set the targetValue of time to test steps Curve.
-     */
-    float targetValueFirst = 0;
-    float targetValueSecond = stepValue * 2;
-    float targetValueThird = stepValue * 3;
+  /**
+   * @tc.steps: step2. set the targetValue of time to test steps Curve.
+   */
+  float targetValueFirst = 0;
+  float targetValueSecond = stepValue * 2;
+  float targetValueThird = stepValue * 3;
 
-    /**
-     * @tc.steps: step3. verify the result of steps Curve.
-     * @tc.expected: step3. the result is right.
-     */
-    ASSERT_EQ(targetValueFirst, stepsCurveEnd.Interpolate(testValueFirst));
-    ASSERT_EQ(targetValueSecond, stepsCurveEnd.Interpolate(testValueSecond));
-    ASSERT_EQ(targetValueThird, stepsCurveEnd.Interpolate(testValueThird));
+  /**
+   * @tc.steps: step3. verify the result of steps Curve.
+   * @tc.expected: step3. the result is right.
+   */
+  ASSERT_EQ(targetValueFirst, stepsCurveEnd.Interpolate(testValueFirst));
+  ASSERT_EQ(targetValueSecond, stepsCurveEnd.Interpolate(testValueSecond));
+  ASSERT_EQ(targetValueThird, stepsCurveEnd.Interpolate(testValueThird));
 }
 
 /**
@@ -104,21 +102,20 @@ HWTEST_F(RSStepsInterpolatorTest, StepsCurveTest002, TestSize.Level1)
  * @tc.desc: test results of Interpolate
  * @tc.type: FUNC
  */
-HWTEST_F(RSStepsInterpolatorTest, StepsCurveTest003, TestSize.Level1)
-{
-    RSStepsInterpolator stepsCurveStart(0);
-    /**
-     * @tc.steps: step1. set the testValue of time to test steps Curve.
-     */
-    float testValueFirst = 0.2f;
-    float testValueSecond = 0.8f;
+HWTEST_F(RSStepsInterpolatorTest, StepsCurveTest003, TestSize.Level1) {
+  RSStepsInterpolator stepsCurveStart(0);
+  /**
+   * @tc.steps: step1. set the testValue of time to test steps Curve.
+   */
+  float testValueFirst = 0.2f;
+  float testValueSecond = 0.8f;
 
-    /**
-     * @tc.steps: step2. verify the result of steps Curve.
-     * @tc.expected: step2. the result is right.
-     */
-    ASSERT_EQ(1.0f, stepsCurveStart.Interpolate(testValueFirst));
-    ASSERT_EQ(1.0f, stepsCurveStart.Interpolate(testValueSecond));
+  /**
+   * @tc.steps: step2. verify the result of steps Curve.
+   * @tc.expected: step2. the result is right.
+   */
+  ASSERT_EQ(1.0f, stepsCurveStart.Interpolate(testValueFirst));
+  ASSERT_EQ(1.0f, stepsCurveStart.Interpolate(testValueSecond));
 }
 
 /**
@@ -126,24 +123,23 @@ HWTEST_F(RSStepsInterpolatorTest, StepsCurveTest003, TestSize.Level1)
  * @tc.desc: test results of InterpolateImpl
  * @tc.type: FUNC
  */
-HWTEST_F(RSStepsInterpolatorTest, InterpolateImplTest, TestSize.Level1)
-{
-    RSStepsInterpolator stepsCurveStart(0, 0);
-    RSStepsInterpolator stepsCurveStart2(0, 1);
-    float fraction = -1.0f;
-    float res = stepsCurveStart.InterpolateImpl(fraction);
-    EXPECT_EQ(res, 1.0f);
+HWTEST_F(RSStepsInterpolatorTest, InterpolateImplTest, TestSize.Level1) {
+  RSStepsInterpolator stepsCurveStart(0, 0);
+  RSStepsInterpolator stepsCurveStart2(0, 1);
+  float fraction = -1.0f;
+  float res = stepsCurveStart.InterpolateImpl(fraction);
+  EXPECT_EQ(res, 1.0f);
 
-    fraction = 3.0f;
-    res = stepsCurveStart.InterpolateImpl(fraction);
-    EXPECT_EQ(res, 1.0f);
+  fraction = 3.0f;
+  res = stepsCurveStart.InterpolateImpl(fraction);
+  EXPECT_EQ(res, 1.0f);
 
-    fraction = 0.0f;
-    res = stepsCurveStart.InterpolateImpl(fraction);
-    EXPECT_EQ(res, 1.0f);
+  fraction = 0.0f;
+  res = stepsCurveStart.InterpolateImpl(fraction);
+  EXPECT_EQ(res, 1.0f);
 
-    res = stepsCurveStart2.InterpolateImpl(fraction);
-    EXPECT_EQ(res, 1.0f);
+  res = stepsCurveStart2.InterpolateImpl(fraction);
+  EXPECT_EQ(res, 1.0f);
 }
 
 /**
@@ -151,12 +147,11 @@ HWTEST_F(RSStepsInterpolatorTest, InterpolateImplTest, TestSize.Level1)
  * @tc.desc: test results of Marshalling
  * @tc.type: FUNC
  */
-HWTEST_F(RSStepsInterpolatorTest, MarshallingTest, TestSize.Level1)
-{
-    RSStepsInterpolator stepsCurveStart(0);
-    Parcel parcel;
-    bool res = stepsCurveStart.Marshalling(parcel);
-    ASSERT_EQ(res, true);
+HWTEST_F(RSStepsInterpolatorTest, MarshallingTest, TestSize.Level1) {
+  RSStepsInterpolator stepsCurveStart(0);
+  Parcel parcel;
+  bool res = stepsCurveStart.Marshalling(parcel);
+  ASSERT_EQ(res, true);
 }
 
 /**
@@ -164,12 +159,11 @@ HWTEST_F(RSStepsInterpolatorTest, MarshallingTest, TestSize.Level1)
  * @tc.desc: test results of Unmarshalling
  * @tc.type: FUNC
  */
-HWTEST_F(RSStepsInterpolatorTest, UnmarshallingTest, TestSize.Level1)
-{
-    RSStepsInterpolator stepsCurveStart(0);
-    Parcel parcel;
-    RSStepsInterpolator* step;
-    step = stepsCurveStart.Unmarshalling(parcel);
-    ASSERT_EQ(step, nullptr);
+HWTEST_F(RSStepsInterpolatorTest, UnmarshallingTest, TestSize.Level1) {
+  RSStepsInterpolator stepsCurveStart(0);
+  Parcel parcel;
+  RSStepsInterpolator *step;
+  step = stepsCurveStart.Unmarshalling(parcel);
+  ASSERT_EQ(step, nullptr);
 }
 } // namespace OHOS::Rosen

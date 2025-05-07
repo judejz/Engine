@@ -19,8 +19,8 @@
 #include <cstdint>
 #include <securec.h>
 
-#include "get_object.h"
 #include "effect/filter.h"
+#include "get_object.h"
 #include "utils/scalar.h"
 
 namespace OHOS {
@@ -28,53 +28,55 @@ namespace Rosen {
 constexpr size_t BLURTYPE_SIZE = 4;
 constexpr size_t FQ_SIZE = 4;
 namespace Drawing {
-bool FilterFuzzTest(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool FilterFuzzTest(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    Filter filter;
-    std::shared_ptr<ColorFilter> colorFilter = ColorFilter::CreateLinearToSrgbGamma();
-    filter.SetColorFilter(colorFilter);
-    filter.GetColorFilter();
-    filter.GetColorFilterPtr();
-    scalar sigmaX = GetObject<scalar>();
-    scalar sigmaY = GetObject<scalar>();
-    std::shared_ptr<ImageFilter> imageFilter = ImageFilter::CreateColorBlurImageFilter(*colorFilter, sigmaX, sigmaY);
-    filter.SetImageFilter(imageFilter);
-    filter.GetImageFilter();
-    filter.GetImageFilterPtr();
-    uint32_t blurType = GetObject<uint32_t>();
-    scalar sigma = GetObject<scalar>();
-    bool respectCTM = GetObject<bool>();
-    std::shared_ptr<MaskFilter> maskFilter = MaskFilter::CreateBlurMaskFilter(
-        static_cast<BlurType>(blurType % BLURTYPE_SIZE), sigma, respectCTM);
-    filter.SetMaskFilter(maskFilter);
-    filter.GetMaskFilter();
-    filter.GetMaskFilterPtr();
-    filter.GetFilterQuality();
-    uint32_t fq = GetObject<uint32_t>();
-    filter.SetFilterQuality(static_cast<Filter::FilterQuality>(fq % FQ_SIZE));
-    filter.Reset();
-    Filter filterTwo;
-    if (filter == filterTwo) {}
-    if (filter != filterTwo) {}
-    return true;
+  Filter filter;
+  std::shared_ptr<ColorFilter> colorFilter =
+      ColorFilter::CreateLinearToSrgbGamma();
+  filter.SetColorFilter(colorFilter);
+  filter.GetColorFilter();
+  filter.GetColorFilterPtr();
+  scalar sigmaX = GetObject<scalar>();
+  scalar sigmaY = GetObject<scalar>();
+  std::shared_ptr<ImageFilter> imageFilter =
+      ImageFilter::CreateColorBlurImageFilter(*colorFilter, sigmaX, sigmaY);
+  filter.SetImageFilter(imageFilter);
+  filter.GetImageFilter();
+  filter.GetImageFilterPtr();
+  uint32_t blurType = GetObject<uint32_t>();
+  scalar sigma = GetObject<scalar>();
+  bool respectCTM = GetObject<bool>();
+  std::shared_ptr<MaskFilter> maskFilter = MaskFilter::CreateBlurMaskFilter(
+      static_cast<BlurType>(blurType % BLURTYPE_SIZE), sigma, respectCTM);
+  filter.SetMaskFilter(maskFilter);
+  filter.GetMaskFilter();
+  filter.GetMaskFilterPtr();
+  filter.GetFilterQuality();
+  uint32_t fq = GetObject<uint32_t>();
+  filter.SetFilterQuality(static_cast<Filter::FilterQuality>(fq % FQ_SIZE));
+  filter.Reset();
+  Filter filterTwo;
+  if (filter == filterTwo) {
+  }
+  if (filter != filterTwo) {
+  }
+  return true;
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::FilterFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::FilterFuzzTest(data, size);
+  return 0;
 }

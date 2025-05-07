@@ -44,7 +44,7 @@ inline const std::string UTC_1 = "1000000000000";
 inline const std::string UTC_2 = "2000000000000";
 inline const std::string FORMAT_DATA = "08:00:00";
 inline const std::string FORM_FORMAT = "hm";
-inline const std::vector<std::string> FONT_FAMILY_VALUE = { "cursive" };
+inline const std::vector<std::string> FONT_FAMILY_VALUE = {"cursive"};
 const std::string EMPTY_TEXT = "";
 const std::string TEXTCLOCK_CONTENT = "08:00:00";
 const Color TEXT_COLOR_VALUE = Color::FromRGB(255, 100, 100);
@@ -54,54 +54,55 @@ constexpr int NEGATIVE_BIG_INT = -100000000;
 } // namespace
 
 struct TestProperty {
-    std::optional<std::string> format = std::nullopt;
-    std::optional<int32_t> hoursWest = std::nullopt;
-    std::optional<Dimension> fontSize = std::nullopt;
-    std::optional<Color> textColor = std::nullopt;
-    std::optional<Ace::FontStyle> italicFontStyle = std::nullopt;
-    std::optional<Ace::FontWeight> fontWeight = std::nullopt;
-    std::optional<std::vector<std::string>> fontFamily = std::nullopt;
-    std::optional<std::vector<Shadow>> textShadow = std::nullopt;
-    std::optional<FONT_FEATURES_LIST> fontFeature = std::nullopt;
+  std::optional<std::string> format = std::nullopt;
+  std::optional<int32_t> hoursWest = std::nullopt;
+  std::optional<Dimension> fontSize = std::nullopt;
+  std::optional<Color> textColor = std::nullopt;
+  std::optional<Ace::FontStyle> italicFontStyle = std::nullopt;
+  std::optional<Ace::FontWeight> fontWeight = std::nullopt;
+  std::optional<std::vector<std::string>> fontFamily = std::nullopt;
+  std::optional<std::vector<Shadow>> textShadow = std::nullopt;
+  std::optional<FONT_FEATURES_LIST> fontFeature = std::nullopt;
 };
 
 class TextClockContentModifierAddTestNG : public testing::Test {
 protected:
-    static RefPtr<FrameNode> CreateTextClockParagraph(const TestProperty& testProperty);
+  static RefPtr<FrameNode>
+  CreateTextClockParagraph(const TestProperty &testProperty);
 };
 
-RefPtr<FrameNode> TextClockContentModifierAddTestNG::CreateTextClockParagraph(const TestProperty& testProperty)
-{
-    TextClockModelNG textClockModel;
-    textClockModel.Create();
-    if (testProperty.format.has_value()) {
-        textClockModel.SetFormat(testProperty.format.value());
-    }
-    if (testProperty.hoursWest.has_value()) {
-        textClockModel.SetHoursWest(testProperty.hoursWest.value());
-    }
-    if (testProperty.fontSize.has_value()) {
-        textClockModel.SetFontSize(testProperty.fontSize.value());
-    }
-    if (testProperty.textColor.has_value()) {
-        textClockModel.SetTextColor(testProperty.textColor.value());
-    }
-    if (testProperty.italicFontStyle.has_value()) {
-        textClockModel.SetItalicFontStyle(testProperty.italicFontStyle.value());
-    }
-    if (testProperty.fontWeight.has_value()) {
-        textClockModel.SetFontWeight(testProperty.fontWeight.value());
-    }
-    if (testProperty.fontFamily.has_value()) {
-        textClockModel.SetFontFamily(testProperty.fontFamily.value());
-    }
-    if (testProperty.textShadow.has_value()) {
-        textClockModel.SetTextShadow(testProperty.textShadow.value());
-    }
-    if (testProperty.fontFeature.has_value()) {
-        textClockModel.SetFontFeature(testProperty.fontFeature.value());
-    }
-    return AceType::Claim(ViewStackProcessor::GetInstance()->GetMainFrameNode());
+RefPtr<FrameNode> TextClockContentModifierAddTestNG::CreateTextClockParagraph(
+    const TestProperty &testProperty) {
+  TextClockModelNG textClockModel;
+  textClockModel.Create();
+  if (testProperty.format.has_value()) {
+    textClockModel.SetFormat(testProperty.format.value());
+  }
+  if (testProperty.hoursWest.has_value()) {
+    textClockModel.SetHoursWest(testProperty.hoursWest.value());
+  }
+  if (testProperty.fontSize.has_value()) {
+    textClockModel.SetFontSize(testProperty.fontSize.value());
+  }
+  if (testProperty.textColor.has_value()) {
+    textClockModel.SetTextColor(testProperty.textColor.value());
+  }
+  if (testProperty.italicFontStyle.has_value()) {
+    textClockModel.SetItalicFontStyle(testProperty.italicFontStyle.value());
+  }
+  if (testProperty.fontWeight.has_value()) {
+    textClockModel.SetFontWeight(testProperty.fontWeight.value());
+  }
+  if (testProperty.fontFamily.has_value()) {
+    textClockModel.SetFontFamily(testProperty.fontFamily.value());
+  }
+  if (testProperty.textShadow.has_value()) {
+    textClockModel.SetTextShadow(testProperty.textShadow.value());
+  }
+  if (testProperty.fontFeature.has_value()) {
+    textClockModel.SetFontFeature(testProperty.fontFeature.value());
+  }
+  return AceType::Claim(ViewStackProcessor::GetInstance()->GetMainFrameNode());
 }
 
 /**
@@ -109,40 +110,40 @@ RefPtr<FrameNode> TextClockContentModifierAddTestNG::CreateTextClockParagraph(co
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    testProperty.hoursWest = std::make_optional(HOURS_WEST);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  testProperty.hoursWest = std::make_optional(HOURS_WEST);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(0);
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(0);
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(false, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(false, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -150,43 +151,43 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest001, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    testProperty.hoursWest = std::make_optional(HOURS_WEST);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest002,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  testProperty.hoursWest = std::make_optional(HOURS_WEST);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(0);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(0);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(false, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(false, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -194,44 +195,44 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest002, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    testProperty.hoursWest = std::make_optional(HOURS_WEST);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest003,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  testProperty.hoursWest = std::make_optional(HOURS_WEST);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(0);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
-    controller->Stop();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(0);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
+  controller->Stop();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
-        EXPECT_EQ(false, config.started_);
-        EXPECT_EQ(false, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
+    EXPECT_EQ(false, config.started_);
+    EXPECT_EQ(false, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -239,41 +240,41 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest003, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    float hoursWest = 8;
-    testProperty.hoursWest = std::make_optional(hoursWest);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest004,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  float hoursWest = 8;
+  testProperty.hoursWest = std::make_optional(hoursWest);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(0);
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(0);
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(hoursWest, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(false, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(hoursWest, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(false, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -281,44 +282,44 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest004, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    float hoursWest = 8;
-    testProperty.hoursWest = std::make_optional(hoursWest);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest005,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  float hoursWest = 8;
+  testProperty.hoursWest = std::make_optional(hoursWest);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(0);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(0);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(hoursWest, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(false, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(hoursWest, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(false, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -326,45 +327,45 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest005, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest006, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    float hoursWest = 8;
-    testProperty.hoursWest = std::make_optional(hoursWest);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest006,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  float hoursWest = 8;
+  testProperty.hoursWest = std::make_optional(hoursWest);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(0);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
-    controller->Stop();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(0);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
+  controller->Stop();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(hoursWest, config.timeZoneOffset_);
-        EXPECT_EQ(false, config.started_);
-        EXPECT_EQ(false, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(hoursWest, config.timeZoneOffset_);
+    EXPECT_EQ(false, config.started_);
+    EXPECT_EQ(false, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -372,41 +373,41 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest006, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TextClockModelNG model;
-    model.Create();
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest007,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TextClockModelNG model;
+  model.Create();
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    model.SetHoursWest(HOURS_WEST);
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(1);
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  model.SetHoursWest(HOURS_WEST);
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(1);
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -414,44 +415,44 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest007, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest008, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TextClockModelNG model;
-    model.Create();
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest008,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TextClockModelNG model;
+  model.Create();
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    model.SetHoursWest(HOURS_WEST);
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(1);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  model.SetHoursWest(HOURS_WEST);
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(1);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -459,45 +460,45 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest008, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest009, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TextClockModelNG model;
-    model.Create();
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest009,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TextClockModelNG model;
+  model.Create();
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    model.SetHoursWest(HOURS_WEST);
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(1);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
-    controller->Stop();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  model.SetHoursWest(HOURS_WEST);
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(1);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
+  controller->Stop();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
-        EXPECT_EQ(false, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
+    EXPECT_EQ(false, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -505,42 +506,42 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest009, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest010, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TextClockModelNG model;
-    model.Create();
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest010,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TextClockModelNG model;
+  model.Create();
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    float hoursWest = 8;
-    model.SetHoursWest(hoursWest);
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(1);
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  float hoursWest = 8;
+  model.SetHoursWest(hoursWest);
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(1);
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(hoursWest, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(hoursWest, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -548,45 +549,45 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest010, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest011, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TextClockModelNG model;
-    model.Create();
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest011,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TextClockModelNG model;
+  model.Create();
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    float hoursWest = 8;
-    model.SetHoursWest(hoursWest);
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(1);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  float hoursWest = 8;
+  model.SetHoursWest(hoursWest);
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(1);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(hoursWest, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(hoursWest, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -594,46 +595,46 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest011, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest012, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TextClockModelNG model;
-    model.Create();
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest012,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TextClockModelNG model;
+  model.Create();
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    float hoursWest = 8;
-    model.SetHoursWest(hoursWest);
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(1);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
-    controller->Stop();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  float hoursWest = 8;
+  model.SetHoursWest(hoursWest);
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(1);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
+  controller->Stop();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(hoursWest, config.timeZoneOffset_);
-        EXPECT_EQ(false, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(hoursWest, config.timeZoneOffset_);
+    EXPECT_EQ(false, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -641,41 +642,41 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest012, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest013, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TextClockModelNG model;
-    model.Create();
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest013,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TextClockModelNG model;
+  model.Create();
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    model.SetHoursWest(HOURS_WEST);
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(0);
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  model.SetHoursWest(HOURS_WEST);
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(0);
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(false, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(false, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -683,44 +684,44 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest013, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest014, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TextClockModelNG model;
-    model.Create();
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest014,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TextClockModelNG model;
+  model.Create();
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    model.SetHoursWest(HOURS_WEST);
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(0);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  model.SetHoursWest(HOURS_WEST);
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(0);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(false, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(false, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -728,45 +729,45 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest014, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest015, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TextClockModelNG model;
-    model.Create();
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest015,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TextClockModelNG model;
+  model.Create();
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    model.SetHoursWest(HOURS_WEST);
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(0);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
-    controller->Stop();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  model.SetHoursWest(HOURS_WEST);
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(0);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
+  controller->Stop();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
-        EXPECT_EQ(false, config.started_);
-        EXPECT_EQ(false, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
+    EXPECT_EQ(false, config.started_);
+    EXPECT_EQ(false, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -774,42 +775,42 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest015, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest016, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TextClockModelNG model;
-    model.Create();
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest016,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TextClockModelNG model;
+  model.Create();
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    float hoursWest = 8;
-    model.SetHoursWest(hoursWest);
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(0);
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  float hoursWest = 8;
+  model.SetHoursWest(hoursWest);
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(0);
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(hoursWest, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(false, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(hoursWest, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(false, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -817,45 +818,45 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest016, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest017, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TextClockModelNG model;
-    model.Create();
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest017,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TextClockModelNG model;
+  model.Create();
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    float hoursWest = 8;
-    model.SetHoursWest(hoursWest);
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(0);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  float hoursWest = 8;
+  model.SetHoursWest(hoursWest);
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(0);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(hoursWest, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(false, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(hoursWest, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(false, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -863,46 +864,46 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest017, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest018, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TextClockModelNG model;
-    model.Create();
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest018,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TextClockModelNG model;
+  model.Create();
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    float hoursWest = 8;
-    model.SetHoursWest(hoursWest);
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(0);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
-    controller->Stop();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  float hoursWest = 8;
+  model.SetHoursWest(hoursWest);
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(0);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
+  controller->Stop();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(hoursWest, config.timeZoneOffset_);
-        EXPECT_EQ(false, config.started_);
-        EXPECT_EQ(false, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(hoursWest, config.timeZoneOffset_);
+    EXPECT_EQ(false, config.started_);
+    EXPECT_EQ(false, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -910,40 +911,40 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest018, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest019, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    testProperty.hoursWest = std::make_optional(HOURS_WEST);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest019,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  testProperty.hoursWest = std::make_optional(HOURS_WEST);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(BIG_INT);
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(BIG_INT);
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -951,43 +952,43 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest019, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest020, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    testProperty.hoursWest = std::make_optional(HOURS_WEST);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest020,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  testProperty.hoursWest = std::make_optional(HOURS_WEST);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(BIG_INT);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(BIG_INT);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -995,44 +996,44 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest020, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest021, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    testProperty.hoursWest = std::make_optional(HOURS_WEST);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest021,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  testProperty.hoursWest = std::make_optional(HOURS_WEST);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(BIG_INT);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
-    controller->Stop();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(BIG_INT);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
+  controller->Stop();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
-        EXPECT_EQ(false, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
+    EXPECT_EQ(false, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -1040,41 +1041,41 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest021, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest022, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    float hoursWest = 8;
-    testProperty.hoursWest = std::make_optional(hoursWest);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest022,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  float hoursWest = 8;
+  testProperty.hoursWest = std::make_optional(hoursWest);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(BIG_INT);
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(BIG_INT);
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(hoursWest, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(hoursWest, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -1082,44 +1083,44 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest022, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest023, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    float hoursWest = 8;
-    testProperty.hoursWest = std::make_optional(hoursWest);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest023,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  float hoursWest = 8;
+  testProperty.hoursWest = std::make_optional(hoursWest);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(BIG_INT);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(BIG_INT);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(hoursWest, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(hoursWest, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -1127,45 +1128,45 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest023, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest024, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    float hoursWest = 8;
-    testProperty.hoursWest = std::make_optional(hoursWest);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest024,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  float hoursWest = 8;
+  testProperty.hoursWest = std::make_optional(hoursWest);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(BIG_INT);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
-    controller->Stop();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(BIG_INT);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
+  controller->Stop();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(hoursWest, config.timeZoneOffset_);
-        EXPECT_EQ(false, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(hoursWest, config.timeZoneOffset_);
+    EXPECT_EQ(false, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -1173,40 +1174,40 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest024, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest025, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    testProperty.hoursWest = std::make_optional(HOURS_WEST);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest025,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  testProperty.hoursWest = std::make_optional(HOURS_WEST);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(NEGATIVE_BIG_INT);
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(NEGATIVE_BIG_INT);
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -1214,43 +1215,43 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest025, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest026, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    testProperty.hoursWest = std::make_optional(HOURS_WEST);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest026,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  testProperty.hoursWest = std::make_optional(HOURS_WEST);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(NEGATIVE_BIG_INT);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(NEGATIVE_BIG_INT);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -1258,44 +1259,44 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest026, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest027, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    testProperty.hoursWest = std::make_optional(HOURS_WEST);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest027,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  testProperty.hoursWest = std::make_optional(HOURS_WEST);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(NEGATIVE_BIG_INT);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
-    controller->Stop();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(NEGATIVE_BIG_INT);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
+  controller->Stop();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
-        EXPECT_EQ(false, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
+    EXPECT_EQ(false, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -1303,41 +1304,41 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest027, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest028, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    float hoursWest = 8;
-    testProperty.hoursWest = std::make_optional(hoursWest);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest028,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  float hoursWest = 8;
+  testProperty.hoursWest = std::make_optional(hoursWest);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(NEGATIVE_BIG_INT);
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(NEGATIVE_BIG_INT);
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(hoursWest, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(hoursWest, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -1345,44 +1346,44 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest028, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest029, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    float hoursWest = 8;
-    testProperty.hoursWest = std::make_optional(hoursWest);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest029,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  float hoursWest = 8;
+  testProperty.hoursWest = std::make_optional(hoursWest);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(NEGATIVE_BIG_INT);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(NEGATIVE_BIG_INT);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(hoursWest, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(hoursWest, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -1390,45 +1391,45 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest029, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest030, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    float hoursWest = 8;
-    testProperty.hoursWest = std::make_optional(hoursWest);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest030,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  float hoursWest = 8;
+  testProperty.hoursWest = std::make_optional(hoursWest);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(NEGATIVE_BIG_INT);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
-    controller->Stop();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(NEGATIVE_BIG_INT);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
+  controller->Stop();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(hoursWest, config.timeZoneOffset_);
-        EXPECT_EQ(false, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(hoursWest, config.timeZoneOffset_);
+    EXPECT_EQ(false, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -1436,40 +1437,40 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest030, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest031, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    testProperty.hoursWest = std::make_optional(HOURS_WEST);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest031,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  testProperty.hoursWest = std::make_optional(HOURS_WEST);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(1);
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(1);
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -1477,43 +1478,43 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest031, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest032, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    testProperty.hoursWest = std::make_optional(HOURS_WEST);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest032,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  testProperty.hoursWest = std::make_optional(HOURS_WEST);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(1);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(1);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -1521,44 +1522,44 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest032, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest033, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    testProperty.hoursWest = std::make_optional(HOURS_WEST);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest033,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  testProperty.hoursWest = std::make_optional(HOURS_WEST);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(1);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
-    controller->Stop();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(1);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
+  controller->Stop();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
-        EXPECT_EQ(false, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(HOURS_WEST, config.timeZoneOffset_);
+    EXPECT_EQ(false, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -1566,41 +1567,41 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest033, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest034, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    float hoursWest = 8;
-    testProperty.hoursWest = std::make_optional(hoursWest);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest034,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  float hoursWest = 8;
+  testProperty.hoursWest = std::make_optional(hoursWest);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(1);
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(1);
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(hoursWest, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(hoursWest, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -1608,44 +1609,44 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest034, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest035, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    float hoursWest = 8;
-    testProperty.hoursWest = std::make_optional(hoursWest);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest035,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  float hoursWest = 8;
+  testProperty.hoursWest = std::make_optional(hoursWest);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(1);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(1);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(hoursWest, config.timeZoneOffset_);
-        EXPECT_EQ(true, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(hoursWest, config.timeZoneOffset_);
+    EXPECT_EQ(true, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -1653,44 +1654,44 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest035, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest036, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create textClock and get frameNode.
-     */
-    TestProperty testProperty;
-    float hoursWest = 8;
-    testProperty.hoursWest = std::make_optional(hoursWest);
-    auto frameNode = CreateTextClockParagraph(testProperty);
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<TextClockPattern>();
-    ASSERT_NE(pattern, nullptr);
+HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest036,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create textClock and get frameNode.
+   */
+  TestProperty testProperty;
+  float hoursWest = 8;
+  testProperty.hoursWest = std::make_optional(hoursWest);
+  auto frameNode = CreateTextClockParagraph(testProperty);
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<TextClockPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Set TextClockConfiguration
-     */
-    auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(1);
-    auto controller = pattern->GetTextClockController();
-    ASSERT_NE(controller, nullptr);
-    controller->Start();
-    controller->Stop();
+  /**
+   * @tc.steps: step2. Set TextClockConfiguration
+   */
+  auto eventHub = frameNode->GetEventHub<NG::TextClockEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(1);
+  auto controller = pattern->GetTextClockController();
+  ASSERT_NE(controller, nullptr);
+  controller->Start();
+  controller->Stop();
 
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(hoursWest, config.timeZoneOffset_);
-        EXPECT_EQ(false, config.started_);
-        EXPECT_EQ(IS_ON, config.enabled_);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [=](TextClockConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(hoursWest, config.timeZoneOffset_);
+    EXPECT_EQ(false, config.started_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 } // namespace OHOS::Ace::NG

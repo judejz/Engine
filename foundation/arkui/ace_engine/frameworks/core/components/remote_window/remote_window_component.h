@@ -25,26 +25,24 @@ class RSNode;
 
 namespace Ace {
 class ACE_EXPORT RemoteWindowComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(RemoteWindowComponent, RenderComponent);
+  DECLARE_ACE_TYPE(RemoteWindowComponent, RenderComponent);
 
 public:
-    RemoteWindowComponent() = default;
-    ~RemoteWindowComponent() override = default;
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RemoteWindowComponent() = default;
+  ~RemoteWindowComponent() override = default;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void SetExternalRSNode(const std::shared_ptr<Rosen::RSNode>& rsNode)
-    {
-        rsNode_ = rsNode;
-    }
+  void SetExternalRSNode(const std::shared_ptr<Rosen::RSNode> &rsNode) {
+    rsNode_ = rsNode;
+  }
 
-    const std::shared_ptr<Rosen::RSNode>& GetExternalRSNode() const
-    {
-        return rsNode_;
-    }
+  const std::shared_ptr<Rosen::RSNode> &GetExternalRSNode() const {
+    return rsNode_;
+  }
 
 private:
-    std::shared_ptr<Rosen::RSNode> rsNode_;
+  std::shared_ptr<Rosen::RSNode> rsNode_;
 };
 } // namespace Ace
 } // namespace OHOS

@@ -18,22 +18,22 @@
 #include "core/common/task_runner_adapter_factory.h"
 
 namespace OHOS::Ace {
-ThreadContainer::ThreadContainer(std::string namePrefix, uint64_t mask)
-{
-    if (mask & ThreadType::Platform) {
-        platformThread = TaskRunnerAdapterFactory::Create(false, namePrefix + ".platform");
-    }
+ThreadContainer::ThreadContainer(std::string namePrefix, uint64_t mask) {
+  if (mask & ThreadType::Platform) {
+    platformThread =
+        TaskRunnerAdapterFactory::Create(false, namePrefix + ".platform");
+  }
 
-    if (mask & ThreadType::UI) {
-        uiThread = TaskRunnerAdapterFactory::Create(false, namePrefix + ".ui");
-    }
+  if (mask & ThreadType::UI) {
+    uiThread = TaskRunnerAdapterFactory::Create(false, namePrefix + ".ui");
+  }
 
-    if (mask & ThreadType::GPU) {
-        gpuThread = TaskRunnerAdapterFactory::Create(false, namePrefix + ".gpu");
-    }
+  if (mask & ThreadType::GPU) {
+    gpuThread = TaskRunnerAdapterFactory::Create(false, namePrefix + ".gpu");
+  }
 
-    if (mask & ThreadType::IO) {
-        ioThread = TaskRunnerAdapterFactory::Create(false, namePrefix + ".io");
-    }
+  if (mask & ThreadType::IO) {
+    ioThread = TaskRunnerAdapterFactory::Create(false, namePrefix + ".io");
+  }
 }
 } // namespace OHOS::Ace

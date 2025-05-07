@@ -36,33 +36,37 @@ class AcePage;
 
 class ACE_FORCE_EXPORT AceEngine {
 public:
-    ~AceEngine();
+  ~AceEngine();
 
-    void AddContainer(int32_t instanceId, const RefPtr<Container>& container);
-    void RemoveContainer(int32_t instanceId);
-    RefPtr<Container> GetContainer(int32_t instanceId);
-    void RegisterToWatchDog(int32_t instanceId, const RefPtr<TaskExecutor>& taskExecutor, bool useUIAsJSThread = false);
-    void UnRegisterFromWatchDog(int32_t instanceId);
-    void BuriedBomb(int32_t instanceId, uint64_t bombId);
-    void DefusingBomb(int32_t instanceId);
-    static AceEngine& Get();
-    static void InitJsDumpHeadSignal();
-    void DumpJsHeap(bool isPrivate) const;
-    void DestroyHeapProfiler() const;
-    void ForceFullGC() const;
+  void AddContainer(int32_t instanceId, const RefPtr<Container> &container);
+  void RemoveContainer(int32_t instanceId);
+  RefPtr<Container> GetContainer(int32_t instanceId);
+  void RegisterToWatchDog(int32_t instanceId,
+                          const RefPtr<TaskExecutor> &taskExecutor,
+                          bool useUIAsJSThread = false);
+  void UnRegisterFromWatchDog(int32_t instanceId);
+  void BuriedBomb(int32_t instanceId, uint64_t bombId);
+  void DefusingBomb(int32_t instanceId);
+  static AceEngine &Get();
+  static void InitJsDumpHeadSignal();
+  void DumpJsHeap(bool isPrivate) const;
+  void DestroyHeapProfiler() const;
+  void ForceFullGC() const;
 
-    void TriggerGarbageCollection();
-    void NotifyContainers(const std::function<void(const RefPtr<Container>&)>& callback);
-    void NotifyContainersOrderly(const std::function<void(const RefPtr<Container>&)>& callback);
-    bool HasContainer(int32_t containerId) const;
+  void TriggerGarbageCollection();
+  void NotifyContainers(
+      const std::function<void(const RefPtr<Container> &)> &callback);
+  void NotifyContainersOrderly(
+      const std::function<void(const RefPtr<Container> &)> &callback);
+  bool HasContainer(int32_t containerId) const;
 
 private:
-    AceEngine();
+  AceEngine();
 
-    mutable std::shared_mutex mutex_;
-    std::unordered_map<int32_t, RefPtr<Container>> containerMap_;
-    RefPtr<WatchDog> watchDog_;
-    ACE_DISALLOW_COPY_AND_MOVE(AceEngine);
+  mutable std::shared_mutex mutex_;
+  std::unordered_map<int32_t, RefPtr<Container>> containerMap_;
+  RefPtr<WatchDog> watchDog_;
+  ACE_DISALLOW_COPY_AND_MOVE(AceEngine);
 };
 
 } // namespace OHOS::Ace

@@ -20,17 +20,16 @@
 
 namespace OHOS::Ace::NG {
 
-void RootLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
-{
-    PerformLayout(layoutWrapper);
-    for (auto&& child : layoutWrapper->GetAllChildrenWithBuild()) {
-        if (child->GetHostTag() == V2::KEYBOARD_ETS_TAG) {
-            auto rootSize = layoutWrapper->GetGeometryNode()->GetFrameSize();
-            auto size = child->GetGeometryNode()->GetFrameSize();
-            auto offset = OffsetF(0, rootSize.Height() - size.Height());
-            child->GetGeometryNode()->SetFrameOffset(offset);
-        }
-        child->Layout();
+void RootLayoutAlgorithm::Layout(LayoutWrapper *layoutWrapper) {
+  PerformLayout(layoutWrapper);
+  for (auto &&child : layoutWrapper->GetAllChildrenWithBuild()) {
+    if (child->GetHostTag() == V2::KEYBOARD_ETS_TAG) {
+      auto rootSize = layoutWrapper->GetGeometryNode()->GetFrameSize();
+      auto size = child->GetGeometryNode()->GetFrameSize();
+      auto offset = OffsetF(0, rootSize.Height() - size.Height());
+      child->GetGeometryNode()->SetFrameOffset(offset);
     }
+    child->Layout();
+  }
 }
 } // namespace OHOS::Ace::NG

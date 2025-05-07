@@ -21,13 +21,13 @@
 namespace OHOS::Ace {
 
 class RosenRenderPositioned : public RenderPositioned {
-    DECLARE_ACE_TYPE(RosenRenderPositioned, RenderPositioned);
+  DECLARE_ACE_TYPE(RosenRenderPositioned, RenderPositioned);
 
 public:
-    RosenRenderPositioned() = default;
-    ~RosenRenderPositioned() override = default;
+  RosenRenderPositioned() = default;
+  ~RosenRenderPositioned() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
 private:
 };

@@ -26,17 +26,17 @@ namespace OHOS::Ace::Platform {
 
 class EnvironmentJni final {
 public:
-    static bool Register(std::shared_ptr<JNIEnv> env);
-    // Called by Java
-    static void NativeInit(JNIEnv* env, jobject jobj);
+  static bool Register(std::shared_ptr<JNIEnv> env);
+  // Called by Java
+  static void NativeInit(JNIEnv *env, jobject jobj);
 
-    // Called by C++
-    static std::string GetAccessibilityEnabled();
+  // Called by C++
+  static std::string GetAccessibilityEnabled();
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(EnvironmentJni);
+  ACE_DISALLOW_COPY_AND_MOVE(EnvironmentJni);
 
-    static void OnJniRegistered();
+  static void OnJniRegistered();
 };
 
 } // namespace OHOS::Ace::Platform

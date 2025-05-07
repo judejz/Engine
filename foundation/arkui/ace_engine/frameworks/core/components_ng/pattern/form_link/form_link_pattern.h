@@ -22,32 +22,23 @@
 namespace OHOS::Ace::NG {
 
 class FormLinkPattern : public Pattern {
-    DECLARE_ACE_TYPE(FormLinkPattern, Pattern);
+  DECLARE_ACE_TYPE(FormLinkPattern, Pattern);
 
 public:
-    FormLinkPattern() = default;
-    ~FormLinkPattern() override = default;
+  FormLinkPattern() = default;
+  ~FormLinkPattern() override = default;
 
-    bool IsMeasureBoundary() const override
-    {
-        return true;
-    }
+  bool IsMeasureBoundary() const override { return true; }
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    void SetAction(const std::string& action)
-    {
-        formLinkInfo_.SetAction(action);
-    }
+  void SetAction(const std::string &action) { formLinkInfo_.SetAction(action); }
 
 private:
-    void OnAttachToFrameNode() override;
-    void OnAreaChangedInner() override;
+  void OnAttachToFrameNode() override;
+  void OnAreaChangedInner() override;
 
-    FormLinkInfo formLinkInfo_;
+  FormLinkInfo formLinkInfo_;
 };
 
 } // namespace OHOS::Ace::NG

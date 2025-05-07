@@ -34,270 +34,207 @@
 
 namespace OHOS::Ace::NG {
 
-class NavDestinationPattern : public Pattern, public FocusView, public AutoFillTriggerStateHolder {
-    DECLARE_ACE_TYPE(NavDestinationPattern, Pattern, FocusView, AutoFillTriggerStateHolder);
+class NavDestinationPattern : public Pattern,
+                              public FocusView,
+                              public AutoFillTriggerStateHolder {
+  DECLARE_ACE_TYPE(NavDestinationPattern, Pattern, FocusView,
+                   AutoFillTriggerStateHolder);
 
 public:
-    explicit NavDestinationPattern(const RefPtr<ShallowBuilder>& shallowBuilder);
-    NavDestinationPattern();
-    ~NavDestinationPattern() override;
+  explicit NavDestinationPattern(const RefPtr<ShallowBuilder> &shallowBuilder);
+  NavDestinationPattern();
+  ~NavDestinationPattern() override;
 
-    bool IsAtomicNode() const override
-    {
-        return false;
+  bool IsAtomicNode() const override { return false; }
+
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<NavDestinationLayoutProperty>();
+  }
+
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    auto layout = MakeRefPtr<NavDestinationLayoutAlgorithm>();
+    layout->SetIsShown(isOnShow_);
+    return layout;
+  }
+
+  bool CheckCustomAvoidKeyboard() const override {
+    return !NearZero(avoidKeyboardOffset_);
+  }
+
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<NavDestinationEventHub>();
+  }
+
+  void OnActive() override;
+
+  void OnModifyDone() override;
+
+  const RefPtr<ShallowBuilder> &GetShallowBuilder() const {
+    return shallowBuilder_;
+  }
+
+  void SetName(const std::string &name) {
+    name_ = name;
+    auto eventHub = GetEventHub<NavDestinationEventHub>();
+    CHECK_NULL_VOID(eventHub);
+    eventHub->SetName(name);
+  }
+
+  const std::string &GetName() { return name_; }
+
+  void SetNavPathInfo(const RefPtr<NavPathInfo> &pathInfo) {
+    if (navDestinationContext_) {
+      navDestinationContext_->SetNavPathInfo(pathInfo);
     }
+  }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<NavDestinationLayoutProperty>();
+  RefPtr<NavPathInfo> GetNavPathInfo() const {
+    return navDestinationContext_ ? navDestinationContext_->GetNavPathInfo()
+                                  : nullptr;
+  }
+
+  void SetNavigationStack(const WeakPtr<NavigationStack> &stack) {
+    if (navDestinationContext_) {
+      navDestinationContext_->SetNavigationStack(stack);
     }
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        auto layout = MakeRefPtr<NavDestinationLayoutAlgorithm>();
-        layout->SetIsShown(isOnShow_);
-        return layout;
+  WeakPtr<NavigationStack> GetNavigationStack() const {
+    return navDestinationContext_ ? navDestinationContext_->GetNavigationStack()
+                                  : nullptr;
+  }
+
+  void SetIndex(int32_t index) {
+    if (navDestinationContext_) {
+      navDestinationContext_->SetIndex(index);
     }
-    
-    bool CheckCustomAvoidKeyboard() const override
-    {
-        return !NearZero(avoidKeyboardOffset_);
+  }
+
+  void SetNavDestinationContext(const RefPtr<NavDestinationContext> &context) {
+    navDestinationContext_ = context;
+    if (navDestinationContext_) {
+      navDestinationContext_->SetNavDestinationId(navDestinationId_);
     }
+  }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<NavDestinationEventHub>();
+  RefPtr<NavDestinationContext> GetNavDestinationContext() const {
+    return navDestinationContext_;
+  }
+
+  void SetCustomNode(const RefPtr<UINode> &customNode) {
+    customNode_ = customNode;
+  }
+
+  RefPtr<UINode> GetCustomNode() { return customNode_; }
+
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
+
+  std::list<int32_t> GetRouteOfFirstScope() override { return {}; }
+
+  bool IsEntryFocusView() override { return false; }
+
+  void SetIsOnShow(bool isOnShow) { isOnShow_ = isOnShow; }
+
+  bool GetIsOnShow() { return isOnShow_; }
+
+  bool GetBackButtonState();
+
+  RefPtr<UINode> GetNavigationNode() { return navigationNode_.Upgrade(); }
+
+  NavDestinationState GetNavDestinationState() const {
+    auto eventHub = GetEventHub<NavDestinationEventHub>();
+    CHECK_NULL_RETURN(eventHub, NavDestinationState::NONE);
+    auto state = eventHub->GetState();
+    return state;
+  }
+
+  void DumpInfo() override;
+
+  uint64_t GetNavDestinationId() const { return navDestinationId_; }
+
+  void SetNavigationNode(const RefPtr<UINode> &navigationNode) {
+    navigationNode_ = AceType::WeakClaim(RawPtr(navigationNode));
+  }
+
+  void OnDetachFromMainTree() override {
+    backupStyle_.reset();
+    currStyle_.reset();
+  }
+
+  bool OverlayOnBackPressed();
+
+  void CreateOverlayManager(bool isShow) {
+    if (!overlayManager_ && isShow) {
+      overlayManager_ = MakeRefPtr<OverlayManager>(GetHost());
     }
+  }
 
-    void OnActive() override;
+  const RefPtr<OverlayManager> &GetOverlayManager() { return overlayManager_; }
 
-    void OnModifyDone() override;
+  void DeleteOverlayManager() { overlayManager_.Reset(); }
 
-    const RefPtr<ShallowBuilder>& GetShallowBuilder() const
-    {
-        return shallowBuilder_;
-    }
+  int32_t GetTitlebarZIndex() const;
 
-    void SetName(const std::string& name)
-    {
-        name_ = name;
-        auto eventHub = GetEventHub<NavDestinationEventHub>();
-        CHECK_NULL_VOID(eventHub);
-        eventHub->SetName(name);
-    }
+  void SetNavigationId(const std::string &id) { inspectorId_ = id; }
 
-    const std::string& GetName()
-    {
-        return name_;
-    }
+  std::string GetNavigationId() const { return inspectorId_; }
 
-    void SetNavPathInfo(const RefPtr<NavPathInfo>& pathInfo)
-    {
-        if (navDestinationContext_) {
-            navDestinationContext_->SetNavPathInfo(pathInfo);
-        }
-    }
+  void SetIsUserDefinedBgColor(bool isUserDefinedBgColor) {
+    isUserDefinedBgColor_ = isUserDefinedBgColor;
+  }
 
-    RefPtr<NavPathInfo> GetNavPathInfo() const
-    {
-        return navDestinationContext_ ? navDestinationContext_->GetNavPathInfo() : nullptr;
-    }
+  bool IsUserDefinedBgColor() const { return isUserDefinedBgColor_; }
 
-    void SetNavigationStack(const WeakPtr<NavigationStack>& stack)
-    {
-        if (navDestinationContext_) {
-            navDestinationContext_->SetNavigationStack(stack);
-        }
-    }
+  void OnLanguageConfigurationUpdate() override;
+  void SetAvoidKeyboardOffset(float avoidKeyboardOffset) {
+    avoidKeyboardOffset_ = avoidKeyboardOffset;
+  }
 
-    WeakPtr<NavigationStack> GetNavigationStack() const
-    {
-        return navDestinationContext_ ? navDestinationContext_->GetNavigationStack() : nullptr;
-    }
+  float GetAvoidKeyboardOffset() { return avoidKeyboardOffset_; }
 
-    void SetIndex(int32_t index)
-    {
-        if (navDestinationContext_) {
-            navDestinationContext_->SetIndex(index);
-        }
-    }
+  bool NeedIgnoreKeyboard();
 
-    void SetNavDestinationContext(const RefPtr<NavDestinationContext>& context)
-    {
-        navDestinationContext_ = context;
-        if (navDestinationContext_) {
-            navDestinationContext_->SetNavDestinationId(navDestinationId_);
-        }
-    }
+  void SetSystemBarStyle(const RefPtr<SystemBarStyle> &style);
+  const std::optional<RefPtr<SystemBarStyle>> &GetBackupStyle() const {
+    return backupStyle_;
+  }
+  const std::optional<RefPtr<SystemBarStyle>> &GetCurrentStyle() const {
+    return currStyle_;
+  }
 
-    RefPtr<NavDestinationContext> GetNavDestinationContext() const
-    {
-        return navDestinationContext_;
-    }
-
-    void SetCustomNode(const RefPtr<UINode>& customNode)
-    {
-        customNode_ = customNode;
-    }
-
-    RefPtr<UINode> GetCustomNode()
-    {
-        return customNode_;
-    }
-
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
-
-    std::list<int32_t> GetRouteOfFirstScope() override
-    {
-        return {};
-    }
-
-    bool IsEntryFocusView() override
-    {
-        return false;
-    }
-
-    void SetIsOnShow(bool isOnShow)
-    {
-        isOnShow_ = isOnShow;
-    }
-
-    bool GetIsOnShow()
-    {
-        return isOnShow_;
-    }
-
-    bool GetBackButtonState();
-
-    RefPtr<UINode> GetNavigationNode()
-    {
-        return navigationNode_.Upgrade();
-    }
-
-    NavDestinationState GetNavDestinationState() const
-    {
-        auto eventHub = GetEventHub<NavDestinationEventHub>();
-        CHECK_NULL_RETURN(eventHub, NavDestinationState::NONE);
-        auto state = eventHub->GetState();
-        return state;
-    }
-
-    void DumpInfo() override;
-
-    uint64_t GetNavDestinationId() const
-    {
-        return navDestinationId_;
-    }
-    
-    void SetNavigationNode(const RefPtr<UINode>& navigationNode)
-    {
-        navigationNode_ = AceType::WeakClaim(RawPtr(navigationNode));
-    }
-
-    void OnDetachFromMainTree() override
-    {
-        backupStyle_.reset();
-        currStyle_.reset();
-    }
-
-    bool OverlayOnBackPressed();
-
-    void CreateOverlayManager(bool isShow)
-    {
-        if (!overlayManager_ && isShow) {
-            overlayManager_ = MakeRefPtr<OverlayManager>(GetHost());
-        }
-    }
-
-    const RefPtr<OverlayManager>& GetOverlayManager()
-    {
-        return overlayManager_;
-    }
-
-    void DeleteOverlayManager()
-    {
-        overlayManager_.Reset();
-    }
-
-    int32_t GetTitlebarZIndex() const;
-
-    void SetNavigationId(const std::string& id)
-    {
-        inspectorId_= id;
-    }
-
-    std::string GetNavigationId() const
-    {
-        return inspectorId_;
-    }
-
-    void SetIsUserDefinedBgColor(bool isUserDefinedBgColor)
-    {
-        isUserDefinedBgColor_ = isUserDefinedBgColor;
-    }
-
-    bool IsUserDefinedBgColor() const
-    {
-        return isUserDefinedBgColor_;
-    }
-
-    void OnLanguageConfigurationUpdate() override;
-    void SetAvoidKeyboardOffset(float avoidKeyboardOffset)
-    {
-        avoidKeyboardOffset_ = avoidKeyboardOffset;
-    }
-
-    float GetAvoidKeyboardOffset()
-    {
-        return avoidKeyboardOffset_;
-    }
-
-    bool NeedIgnoreKeyboard();
-
-    void SetSystemBarStyle(const RefPtr<SystemBarStyle>& style);
-    const std::optional<RefPtr<SystemBarStyle>>& GetBackupStyle() const
-    {
-        return backupStyle_;
-    }
-    const std::optional<RefPtr<SystemBarStyle>>& GetCurrentStyle() const
-    {
-        return currStyle_;
-    }
-
-    void OnWindowHide() override;
+  void OnWindowHide() override;
 
 private:
-    void UpdateNameIfNeeded(RefPtr<NavDestinationGroupNode>& hostNode);
-    void UpdateBackgroundColorIfNeeded(RefPtr<NavDestinationGroupNode>& hostNode);
-    void UpdateTitlebarVisibility(RefPtr<NavDestinationGroupNode>& hostNode);
-    void InitBackButtonLongPressEvent(RefPtr<NavDestinationGroupNode>& hostNode);
-    void HandleLongPress();
-    void HandleLongPressActionEnd();
-    void OnFontScaleConfigurationUpdate() override;
+  void UpdateNameIfNeeded(RefPtr<NavDestinationGroupNode> &hostNode);
+  void UpdateBackgroundColorIfNeeded(RefPtr<NavDestinationGroupNode> &hostNode);
+  void UpdateTitlebarVisibility(RefPtr<NavDestinationGroupNode> &hostNode);
+  void InitBackButtonLongPressEvent(RefPtr<NavDestinationGroupNode> &hostNode);
+  void HandleLongPress();
+  void HandleLongPressActionEnd();
+  void OnFontScaleConfigurationUpdate() override;
 
-    RefPtr<ShallowBuilder> shallowBuilder_;
-    std::string name_;
-    std::string inspectorId_;
-    RefPtr<NavDestinationContext> navDestinationContext_;
-    RefPtr<UINode> customNode_;
-    WeakPtr<UINode> navigationNode_;
-    RefPtr<OverlayManager> overlayManager_;
-    bool isOnShow_ = false;
-    bool isUserDefinedBgColor_ = false;
-    bool isRightToLeft_ = false;
-    uint64_t navDestinationId_ = 0;
-    void OnAttachToFrameNode() override;
-    void OnDetachFromFrameNode(FrameNode* frameNode) override;
-    float avoidKeyboardOffset_ = 0.0f;
+  RefPtr<ShallowBuilder> shallowBuilder_;
+  std::string name_;
+  std::string inspectorId_;
+  RefPtr<NavDestinationContext> navDestinationContext_;
+  RefPtr<UINode> customNode_;
+  WeakPtr<UINode> navigationNode_;
+  RefPtr<OverlayManager> overlayManager_;
+  bool isOnShow_ = false;
+  bool isUserDefinedBgColor_ = false;
+  bool isRightToLeft_ = false;
+  uint64_t navDestinationId_ = 0;
+  void OnAttachToFrameNode() override;
+  void OnDetachFromFrameNode(FrameNode *frameNode) override;
+  float avoidKeyboardOffset_ = 0.0f;
 
-    RefPtr<LongPressEvent> longPressEvent_;
-    RefPtr<FrameNode> dialogNode_;
+  RefPtr<LongPressEvent> longPressEvent_;
+  RefPtr<FrameNode> dialogNode_;
 
-    std::optional<RefPtr<SystemBarStyle>> backupStyle_;
-    std::optional<RefPtr<SystemBarStyle>> currStyle_;
+  std::optional<RefPtr<SystemBarStyle>> backupStyle_;
+  std::optional<RefPtr<SystemBarStyle>> currStyle_;
 };
 } // namespace OHOS::Ace::NG
 

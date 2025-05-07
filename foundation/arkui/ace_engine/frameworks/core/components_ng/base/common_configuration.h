@@ -20,9 +20,9 @@ namespace OHOS::Ace::NG {
 class CommonConfiguration {
 
 public:
-    CommonConfiguration(bool enable) : enabled_(enable) {};
-    ~CommonConfiguration() = default;
-    bool enabled_ = false;
+  CommonConfiguration(bool enable) : enabled_(enable){};
+  ~CommonConfiguration() = default;
+  bool enabled_ = false;
 };
 
 } // namespace OHOS::Ace::NG

@@ -20,26 +20,21 @@
 #include "core/components_ng/pattern/checkbox/checkbox_pattern.h"
 
 namespace OHOS::Ace::NG {
-bool CheckBoxAccessibilityProperty::IsCheckable() const
-{
-    return true;
+bool CheckBoxAccessibilityProperty::IsCheckable() const { return true; }
+
+bool CheckBoxAccessibilityProperty::IsChecked() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, false);
+  auto paintProperty = frameNode->GetPaintProperty<CheckBoxPaintProperty>();
+  CHECK_NULL_RETURN(paintProperty, false);
+  return paintProperty->GetCheckBoxSelect().value_or(false);
 }
 
-bool CheckBoxAccessibilityProperty::IsChecked() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, false);
-    auto paintProperty = frameNode->GetPaintProperty<CheckBoxPaintProperty>();
-    CHECK_NULL_RETURN(paintProperty, false);
-    return paintProperty->GetCheckBoxSelect().value_or(false);
-}
+std::string CheckBoxAccessibilityProperty::GetText() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, "");
 
-std::string CheckBoxAccessibilityProperty::GetText() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, "");
-
-    auto checkBoxEventHub = frameNode->GetEventHub<NG::CheckBoxEventHub>();
-    return checkBoxEventHub ? checkBoxEventHub->GetName() : "";
+  auto checkBoxEventHub = frameNode->GetEventHub<NG::CheckBoxEventHub>();
+  return checkBoxEventHub ? checkBoxEventHub->GetName() : "";
 }
 } // namespace OHOS::Ace::NG

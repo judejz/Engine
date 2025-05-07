@@ -18,64 +18,35 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-Canvas* Canvas::GetRecordingCanvas() const
-{
-    return nullptr;
+Canvas *Canvas::GetRecordingCanvas() const { return nullptr; }
+
+void Canvas::AddCanvas(Canvas *canvas) {
+  if (canvas != nullptr) {
+    pCanvasList_.push_back(canvas);
+  }
 }
 
-void Canvas::AddCanvas(Canvas* canvas)
-{
-    if (canvas != nullptr) {
-        pCanvasList_.push_back(canvas);
-    }
+void Canvas::RemoveAll() { pCanvasList_.clear(); }
+
+Canvas::~Canvas() { RemoveAll(); }
+
+void Canvas::RestoreToCount(uint32_t count) {
+  for (uint32_t i = this->GetSaveCount(); i > count; i--) {
+    this->Restore();
+  }
 }
 
-void Canvas::RemoveAll()
-{
-    pCanvasList_.clear();
-}
+bool Canvas::GetRecordingState() const { return recordingState_; }
 
-Canvas::~Canvas()
-{
-    RemoveAll();
-}
+void Canvas::SetRecordingState(bool flag) { recordingState_ = flag; }
 
-void Canvas::RestoreToCount(uint32_t count)
-{
-    for (uint32_t i = this->GetSaveCount(); i > count; i--) {
-        this->Restore();
-    }
-}
+void Canvas::SetOffscreen(bool isOffscreen) { isOffscreen_ = isOffscreen; }
 
-bool Canvas::GetRecordingState() const
-{
-    return recordingState_;
-}
+bool Canvas::GetOffscreen() const { return isOffscreen_; }
 
-void Canvas::SetRecordingState(bool flag)
-{
-    recordingState_ = flag;
-}
+void Canvas::SetUICapture(bool isUICapture) { isUICapture_ = isUICapture; }
 
-void Canvas::SetOffscreen(bool isOffscreen)
-{
-    isOffscreen_ = isOffscreen;
-}
-
-bool Canvas::GetOffscreen() const
-{
-    return isOffscreen_;
-}
-
-void Canvas::SetUICapture(bool isUICapture)
-{
-    isUICapture_ = isUICapture;
-}
-
-bool Canvas::GetUICapture() const
-{
-    return isUICapture_;
-}
+bool Canvas::GetUICapture() const { return isUICapture_; }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS

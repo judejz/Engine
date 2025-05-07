@@ -19,33 +19,30 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMSvgFeOffset::DOMSvgFeOffset(NodeId nodeId, const std::string& nodeName) : DOMSvgBase(nodeId, nodeName) {}
+DOMSvgFeOffset::DOMSvgFeOffset(NodeId nodeId, const std::string &nodeName)
+    : DOMSvgBase(nodeId, nodeName) {}
 
-RefPtr<Component> DOMSvgFeOffset::GetSpecializedComponent()
-{
-    return feOffsetComponent_;
+RefPtr<Component> DOMSvgFeOffset::GetSpecializedComponent() {
+  return feOffsetComponent_;
 }
 
-void DOMSvgFeOffset::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
-{
-    feOffsetComponent_->InsertChild(slot, child->GetSpecializedComponent());
+void DOMSvgFeOffset::OnChildNodeAdded(const RefPtr<DOMNode> &child,
+                                      int32_t slot) {
+  feOffsetComponent_->InsertChild(slot, child->GetSpecializedComponent());
 }
 
-void DOMSvgFeOffset::OnMounted(const RefPtr<DOMNode>& parentNode)
-{
-    DOMSvgBase::InheritAttrs(parentNode);
+void DOMSvgFeOffset::OnMounted(const RefPtr<DOMNode> &parentNode) {
+  DOMSvgBase::InheritAttrs(parentNode);
 }
 
-void DOMSvgFeOffset::PrepareSpecializedComponent()
-{
-    if (!feOffsetComponent_) {
-        feOffsetComponent_ = AceType::MakeRefPtr<SvgFeOffsetComponent>();
-    }
-    auto declaration = AceType::DynamicCast<SvgFeOffsetDeclaration>(declaration_);
-    if (declaration) {
-        feOffsetComponent_->SetDeclaration(declaration);
-    }
+void DOMSvgFeOffset::PrepareSpecializedComponent() {
+  if (!feOffsetComponent_) {
+    feOffsetComponent_ = AceType::MakeRefPtr<SvgFeOffsetComponent>();
+  }
+  auto declaration = AceType::DynamicCast<SvgFeOffsetDeclaration>(declaration_);
+  if (declaration) {
+    feOffsetComponent_->SetDeclaration(declaration);
+  }
 }
-
 
 } // namespace OHOS::Ace::Framework

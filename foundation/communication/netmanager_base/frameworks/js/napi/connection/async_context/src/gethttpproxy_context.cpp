@@ -26,35 +26,34 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 
-bool CheckParamsType(napi_env env, napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_NONE) {
-        return true;
-    }
-    if (paramsCount == PARAM_JUST_CALLBACK) {
-        return NapiUtils::GetValueType(env, params[ARG_INDEX_0]) == napi_function;
-    }
-    return false;
+bool CheckParamsType(napi_env env, napi_value *params, size_t paramsCount) {
+  if (paramsCount == PARAM_NONE) {
+    return true;
+  }
+  if (paramsCount == PARAM_JUST_CALLBACK) {
+    return NapiUtils::GetValueType(env, params[ARG_INDEX_0]) == napi_function;
+  }
+  return false;
 }
 } // namespace
 
-GetHttpProxyContext::GetHttpProxyContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+GetHttpProxyContext::GetHttpProxyContext(napi_env env, EventManager *manager)
+    : BaseContext(env, manager) {}
 
-void GetHttpProxyContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(GetEnv(), params, paramsCount)) {
-        NETMANAGER_BASE_LOGE("check params type failed");
-        SetNeedThrowException(true);
-        SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
-        return;
-    }
+void GetHttpProxyContext::ParseParams(napi_value *params, size_t paramsCount) {
+  if (!CheckParamsType(GetEnv(), params, paramsCount)) {
+    NETMANAGER_BASE_LOGE("check params type failed");
+    SetNeedThrowException(true);
+    SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
+    return;
+  }
 
-    if (paramsCount == PARAM_JUST_CALLBACK) {
-        SetParseOK(SetCallback(params[ARG_INDEX_0]) == napi_ok);
-        return;
-    }
+  if (paramsCount == PARAM_JUST_CALLBACK) {
+    SetParseOK(SetCallback(params[ARG_INDEX_0]) == napi_ok);
+    return;
+  }
 
-    SetParseOK(true);
+  SetParseOK(true);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

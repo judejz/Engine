@@ -15,10 +15,10 @@
 
 #include <gtest/gtest.h>
 
-#include "property/rs_property_drawable_frame_geometry.h"
-#include "property/rs_properties.h"
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "pipeline/rs_render_content.h"
+#include "property/rs_properties.h"
+#include "property/rs_property_drawable_frame_geometry.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -27,10 +27,10 @@ namespace OHOS {
 namespace Rosen {
 class RSColorFilterDrawableTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSColorFilterDrawableTest::SetUpTestCase() {}
@@ -44,20 +44,19 @@ void RSColorFilterDrawableTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSColorFilterDrawableTest, Draw001, TestSize.Level1)
-{
-    RSRenderContent content;
-    Drawing::Canvas drawCanvas;
-    RSPaintFilterCanvas canvas(&drawCanvas);
-    Drawing::Brush brush;
-    RSColorFilterDrawable drawable(std::move(brush));
-    drawable.Draw(content, canvas);
-    EXPECT_EQ(canvas.GetSurface(), nullptr);
+HWTEST_F(RSColorFilterDrawableTest, Draw001, TestSize.Level1) {
+  RSRenderContent content;
+  Drawing::Canvas drawCanvas;
+  RSPaintFilterCanvas canvas(&drawCanvas);
+  Drawing::Brush brush;
+  RSColorFilterDrawable drawable(std::move(brush));
+  drawable.Draw(content, canvas);
+  EXPECT_EQ(canvas.GetSurface(), nullptr);
 
-    auto surfacePtr = std::make_unique<Drawing::Surface>();
-    canvas.surface_ = surfacePtr.get();
-    drawable.Draw(content, canvas);
-    EXPECT_NE(canvas.GetSurface(), nullptr);
+  auto surfacePtr = std::make_unique<Drawing::Surface>();
+  canvas.surface_ = surfacePtr.get();
+  drawable.Draw(content, canvas);
+  EXPECT_NE(canvas.GetSurface(), nullptr);
 }
 
 /**
@@ -66,16 +65,15 @@ HWTEST_F(RSColorFilterDrawableTest, Draw001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSColorFilterDrawableTest, Generate001, TestSize.Level1)
-{
-    RSRenderContent content;
-    RSProperties& properties = content.GetMutableRenderProperties();
-    RSColorFilterDrawable::Generate(content);
-    EXPECT_EQ(properties.GetColorFilter(), nullptr);
+HWTEST_F(RSColorFilterDrawableTest, Generate001, TestSize.Level1) {
+  RSRenderContent content;
+  RSProperties &properties = content.GetMutableRenderProperties();
+  RSColorFilterDrawable::Generate(content);
+  EXPECT_EQ(properties.GetColorFilter(), nullptr);
 
-    properties.colorFilter_ = std::make_shared<Drawing::ColorFilter>();
-    RSColorFilterDrawable::Generate(content);
-    EXPECT_NE(properties.GetColorFilter(), nullptr);
+  properties.colorFilter_ = std::make_shared<Drawing::ColorFilter>();
+  RSColorFilterDrawable::Generate(content);
+  EXPECT_NE(properties.GetColorFilter(), nullptr);
 }
 
 /**
@@ -84,18 +82,17 @@ HWTEST_F(RSColorFilterDrawableTest, Generate001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSColorFilterDrawableTest, Update001, TestSize.Level1)
-{
-    RSRenderContent content;
-    RSProperties& properties = content.GetMutableRenderProperties();
-    Drawing::Brush brush;
-    RSColorFilterDrawable drawable(std::move(brush));
-    bool res = drawable.Update(content);
-    EXPECT_EQ(res, false);
+HWTEST_F(RSColorFilterDrawableTest, Update001, TestSize.Level1) {
+  RSRenderContent content;
+  RSProperties &properties = content.GetMutableRenderProperties();
+  Drawing::Brush brush;
+  RSColorFilterDrawable drawable(std::move(brush));
+  bool res = drawable.Update(content);
+  EXPECT_EQ(res, false);
 
-    properties.colorFilter_ = std::make_shared<Drawing::ColorFilter>();
-    res = drawable.Update(content);
-    EXPECT_EQ(res, true);
+  properties.colorFilter_ = std::make_shared<Drawing::ColorFilter>();
+  res = drawable.Update(content);
+  EXPECT_EQ(res, true);
 }
 } // namespace Rosen
 } // namespace OHOS

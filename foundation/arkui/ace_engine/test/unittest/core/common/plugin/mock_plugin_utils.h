@@ -23,14 +23,14 @@
 namespace OHOS::Ace {
 class MockPluginUtils final : public PluginUtils {
 public:
-    MockPluginUtils() = default;
-    ~MockPluginUtils() = default;
+  MockPluginUtils() = default;
+  ~MockPluginUtils() = default;
 
-    int32_t StartAbility(
-        const std::string& bundleName, const std::string& abilityName, const std::string& params) override
-    {
-        return 1;
-    }
+  int32_t StartAbility(const std::string &bundleName,
+                       const std::string &abilityName,
+                       const std::string &params) override {
+    return 1;
+  }
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_TEST_UNITTEST_CORE_COMMON_PLUGIN_MOCK_PLUGIN_TUILS_H

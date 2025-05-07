@@ -26,45 +26,48 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT BlankLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(BlankLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(BlankLayoutProperty, LayoutProperty);
 
 public:
-    BlankLayoutProperty() = default;
+  BlankLayoutProperty() = default;
 
-    ~BlankLayoutProperty() override = default;
+  ~BlankLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto copy = MakeRefPtr<BlankLayoutProperty>();
-        copy->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        copy->propMinSize_ = CloneMinSize();
-        copy->propHeight_ = CloneHeight();
-        return copy;
+  RefPtr<LayoutProperty> Clone() const override {
+    auto copy = MakeRefPtr<BlankLayoutProperty>();
+    copy->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    copy->propMinSize_ = CloneMinSize();
+    copy->propHeight_ = CloneHeight();
+    return copy;
+  }
+
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetMinSize();
+    ResetHeight();
+  }
+
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(
+      MinSize, Dimension, PROPERTY_UPDATE_MEASURE_SELF_AND_PARENT);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(
+      Height, Dimension, PROPERTY_UPDATE_MEASURE_SELF_AND_PARENT);
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    LayoutProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
-
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetMinSize();
-        ResetHeight();
-    }
-
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(MinSize, Dimension, PROPERTY_UPDATE_MEASURE_SELF_AND_PARENT);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Height, Dimension, PROPERTY_UPDATE_MEASURE_SELF_AND_PARENT);
-
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        LayoutProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        json->PutExtAttr("min", GetMinSizeValue(Dimension()).ToString().c_str(), filter);
-        json->PutExtAttr("height", GetHeightValue(Dimension()).ToString().c_str(), filter);
-    }
+    json->PutExtAttr("min", GetMinSizeValue(Dimension()).ToString().c_str(),
+                     filter);
+    json->PutExtAttr("height", GetHeightValue(Dimension()).ToString().c_str(),
+                     filter);
+  }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(BlankLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(BlankLayoutProperty);
 };
 
 } // namespace OHOS::Ace::NG

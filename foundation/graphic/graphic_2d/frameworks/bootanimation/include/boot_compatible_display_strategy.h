@@ -16,20 +16,21 @@
 #ifndef FRAMEWORKS_BOOTANIMATION_INCLUDE_BOOT_COMPATIBLE_DISPLAY_STRATEGY_H
 #define FRAMEWORKS_BOOTANIMATION_INCLUDE_BOOT_COMPATIBLE_DISPLAY_STRATEGY_H
 
-#include "boot_animation_strategy.h"
 #include "boot_animation_operation.h"
+#include "boot_animation_strategy.h"
 
 namespace OHOS {
 class BootCompatibleDisplayStrategy : public BootAnimationStrategy {
 public:
-    BootCompatibleDisplayStrategy() = default;
+  BootCompatibleDisplayStrategy() = default;
 
-    virtual ~BootCompatibleDisplayStrategy() = default;
+  virtual ~BootCompatibleDisplayStrategy() = default;
 
-    void Display(int32_t duration, std::vector<BootAnimationConfig>& configs) override;
+  void Display(int32_t duration,
+               std::vector<BootAnimationConfig> &configs) override;
 
 private:
-    std::shared_ptr<BootAnimationOperation> operator_;
+  std::shared_ptr<BootAnimationOperation> operator_;
 };
 } // namespace OHOS
 

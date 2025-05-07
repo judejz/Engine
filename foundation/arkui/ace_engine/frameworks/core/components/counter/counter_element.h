@@ -23,13 +23,13 @@
 namespace OHOS::Ace {
 
 class CounterElement : public RenderElement {
-    DECLARE_ACE_TYPE(CounterElement, RenderElement);
+  DECLARE_ACE_TYPE(CounterElement, RenderElement);
 
 public:
-    CounterElement() = default;
-    ~CounterElement() override = default;
+  CounterElement() = default;
+  ~CounterElement() override = default;
 
-    void PerformBuild() override;
+  void PerformBuild() override;
 };
 
 } // namespace OHOS::Ace

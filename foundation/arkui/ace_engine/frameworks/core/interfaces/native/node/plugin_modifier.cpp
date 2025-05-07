@@ -24,72 +24,70 @@ namespace OHOS::Ace::NG {
 const DimensionUnit DEFAULT_UNIT = DimensionUnit::VP;
 const double DEFAULT_VALUE = 0.0;
 
-void SetPluginWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 widthUnit)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    Dimension width = Dimension(value, static_cast<DimensionUnit>(widthUnit));
-    PluginModelNG::SetWidth(frameNode, width);
+void SetPluginWidth(ArkUINodeHandle node, ArkUI_Float32 value,
+                    ArkUI_Int32 widthUnit) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  Dimension width = Dimension(value, static_cast<DimensionUnit>(widthUnit));
+  PluginModelNG::SetWidth(frameNode, width);
 }
 
-void SetPluginHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 heightUnit)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    Dimension height = Dimension(value, static_cast<DimensionUnit>(heightUnit));
-    PluginModelNG::SetHeight(frameNode, height);
+void SetPluginHeight(ArkUINodeHandle node, ArkUI_Float32 value,
+                     ArkUI_Int32 heightUnit) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  Dimension height = Dimension(value, static_cast<DimensionUnit>(heightUnit));
+  PluginModelNG::SetHeight(frameNode, height);
 }
 
-void SetPluginSize(ArkUINodeHandle node, ArkUI_Float32 widthVal, ArkUI_Float32 heightVal,
-    ArkUI_Int32 widthUnit, ArkUI_Int32 heightUnit)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    Dimension width = Dimension(widthVal, static_cast<DimensionUnit>(widthUnit));
-    Dimension height = Dimension(heightVal, static_cast<DimensionUnit>(heightUnit));
-    PluginModelNG::SetPluginSize(frameNode, width, height);
+void SetPluginSize(ArkUINodeHandle node, ArkUI_Float32 widthVal,
+                   ArkUI_Float32 heightVal, ArkUI_Int32 widthUnit,
+                   ArkUI_Int32 heightUnit) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  Dimension width = Dimension(widthVal, static_cast<DimensionUnit>(widthUnit));
+  Dimension height =
+      Dimension(heightVal, static_cast<DimensionUnit>(heightUnit));
+  PluginModelNG::SetPluginSize(frameNode, width, height);
 }
 
-void ResetPluginWidth(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    Dimension width = Dimension(DEFAULT_VALUE, DEFAULT_UNIT);
-    PluginModelNG::SetWidth(frameNode, width);
+void ResetPluginWidth(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  Dimension width = Dimension(DEFAULT_VALUE, DEFAULT_UNIT);
+  PluginModelNG::SetWidth(frameNode, width);
 }
 
-void ResetPluginHeight(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    Dimension height = Dimension(DEFAULT_VALUE, DEFAULT_UNIT);
-    PluginModelNG::SetHeight(frameNode, height);
+void ResetPluginHeight(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  Dimension height = Dimension(DEFAULT_VALUE, DEFAULT_UNIT);
+  PluginModelNG::SetHeight(frameNode, height);
 }
 
-void ResetPluginSize(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    Dimension width = Dimension(DEFAULT_VALUE, DEFAULT_UNIT);
-    Dimension height = Dimension(DEFAULT_VALUE, DEFAULT_UNIT);
-    PluginModelNG::SetPluginSize(frameNode, width, height);
+void ResetPluginSize(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  Dimension width = Dimension(DEFAULT_VALUE, DEFAULT_UNIT);
+  Dimension height = Dimension(DEFAULT_VALUE, DEFAULT_UNIT);
+  PluginModelNG::SetPluginSize(frameNode, width, height);
 }
 
 namespace NodeModifier {
-const ArkUIPluginModifier* GetPluginModifier()
-{
-    static const ArkUIPluginModifier modifier = {SetPluginWidth, SetPluginHeight, SetPluginSize,
-        ResetPluginWidth, ResetPluginHeight, ResetPluginSize };
+const ArkUIPluginModifier *GetPluginModifier() {
+  static const ArkUIPluginModifier modifier = {
+      SetPluginWidth,   SetPluginHeight,   SetPluginSize,
+      ResetPluginWidth, ResetPluginHeight, ResetPluginSize};
 
-    return &modifier;
+  return &modifier;
 }
 
-const CJUIPluginModifier* GetCJUIPluginModifier()
-{
-    static const CJUIPluginModifier modifier = {SetPluginWidth, SetPluginHeight, SetPluginSize,
-        ResetPluginWidth, ResetPluginHeight, ResetPluginSize };
+const CJUIPluginModifier *GetCJUIPluginModifier() {
+  static const CJUIPluginModifier modifier = {
+      SetPluginWidth,   SetPluginHeight,   SetPluginSize,
+      ResetPluginWidth, ResetPluginHeight, ResetPluginSize};
 
-    return &modifier;
+  return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

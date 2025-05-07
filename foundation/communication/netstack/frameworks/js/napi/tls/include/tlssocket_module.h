@@ -23,53 +23,60 @@ namespace NetStack {
 namespace TlsSocket {
 class TLSSocketModuleExports {
 public:
-    class TLSSocket {
-    public:
-        static constexpr const char *FUNCTION_GET_CERTIFICATE = "getCertificate";
-        static constexpr const char *FUNCTION_GET_REMOTE_CERTIFICATE = "getRemoteCertificate";
-        static constexpr const char *FUNCTION_GET_SIGNATURE_ALGORITHMS = "getSignatureAlgorithms";
-        static constexpr const char *FUNCTION_GET_PROTOCOL = "getProtocol";
-        static constexpr const char *FUNCTION_CONNECT = "connect";
-        static constexpr const char *FUNCTION_GET_CIPHER_SUITE = "getCipherSuite";
-        static constexpr const char *FUNCTION_SEND = "send";
-        static constexpr const char *FUNCTION_CLOSE = "close";
-        static constexpr const char *FUNCTION_BIND = "bind";
-        static constexpr const char *FUNCTION_GET_REMOTE_ADDRESS = "getRemoteAddress";
-        static constexpr const char *FUNCTION_GET_LOCAL_ADDRESS = "getLocalAddress";
-        static constexpr const char *FUNCTION_GET_STATE = "getState";
-        static constexpr const char *FUNCTION_SET_EXTRA_OPTIONS = "setExtraOptions";
-        static constexpr const char *FUNCTION_ON = "on";
-        static constexpr const char *FUNCTION_OFF = "off";
+  class TLSSocket {
+  public:
+    static constexpr const char *FUNCTION_GET_CERTIFICATE = "getCertificate";
+    static constexpr const char *FUNCTION_GET_REMOTE_CERTIFICATE =
+        "getRemoteCertificate";
+    static constexpr const char *FUNCTION_GET_SIGNATURE_ALGORITHMS =
+        "getSignatureAlgorithms";
+    static constexpr const char *FUNCTION_GET_PROTOCOL = "getProtocol";
+    static constexpr const char *FUNCTION_CONNECT = "connect";
+    static constexpr const char *FUNCTION_GET_CIPHER_SUITE = "getCipherSuite";
+    static constexpr const char *FUNCTION_SEND = "send";
+    static constexpr const char *FUNCTION_CLOSE = "close";
+    static constexpr const char *FUNCTION_BIND = "bind";
+    static constexpr const char *FUNCTION_GET_REMOTE_ADDRESS =
+        "getRemoteAddress";
+    static constexpr const char *FUNCTION_GET_LOCAL_ADDRESS = "getLocalAddress";
+    static constexpr const char *FUNCTION_GET_STATE = "getState";
+    static constexpr const char *FUNCTION_SET_EXTRA_OPTIONS = "setExtraOptions";
+    static constexpr const char *FUNCTION_ON = "on";
+    static constexpr const char *FUNCTION_OFF = "off";
 
-        static napi_value GetCertificate(napi_env env, napi_callback_info info);
-        static napi_value GetProtocol(napi_env env, napi_callback_info info);
-        static napi_value Connect(napi_env env, napi_callback_info info);
-        static napi_value GetCipherSuites(napi_env env, napi_callback_info info);
-        static napi_value GetRemoteCertificate(napi_env env, napi_callback_info info);
-        static napi_value GetSignatureAlgorithms(napi_env env, napi_callback_info info);
-        static napi_value Send(napi_env env, napi_callback_info info);
-        static napi_value Close(napi_env env, napi_callback_info info);
-        static napi_value Bind(napi_env env, napi_callback_info info);
-        static napi_value GetRemoteAddress(napi_env env, napi_callback_info info);
-        static napi_value GetLocalAddress(napi_env env, napi_callback_info info);
-        static napi_value GetState(napi_env env, napi_callback_info info);
-        static napi_value SetExtraOptions(napi_env env, napi_callback_info info);
-        static napi_value On(napi_env env, napi_callback_info info);
-        static napi_value Off(napi_env env, napi_callback_info info);
-    };
+    static napi_value GetCertificate(napi_env env, napi_callback_info info);
+    static napi_value GetProtocol(napi_env env, napi_callback_info info);
+    static napi_value Connect(napi_env env, napi_callback_info info);
+    static napi_value GetCipherSuites(napi_env env, napi_callback_info info);
+    static napi_value GetRemoteCertificate(napi_env env,
+                                           napi_callback_info info);
+    static napi_value GetSignatureAlgorithms(napi_env env,
+                                             napi_callback_info info);
+    static napi_value Send(napi_env env, napi_callback_info info);
+    static napi_value Close(napi_env env, napi_callback_info info);
+    static napi_value Bind(napi_env env, napi_callback_info info);
+    static napi_value GetRemoteAddress(napi_env env, napi_callback_info info);
+    static napi_value GetLocalAddress(napi_env env, napi_callback_info info);
+    static napi_value GetState(napi_env env, napi_callback_info info);
+    static napi_value SetExtraOptions(napi_env env, napi_callback_info info);
+    static napi_value On(napi_env env, napi_callback_info info);
+    static napi_value Off(napi_env env, napi_callback_info info);
+  };
 
 public:
-    static constexpr const char *INTERFACE_TLS_SOCKET = "TLSSocket";
-    static constexpr const char *FUNCTION_CONSTRUCTOR_TLS_SOCKET_INSTANCE = "constructTLSSocketInstance";
-    static constexpr const char *INTERFACE_PROTOCOL = "Protocol";
+  static constexpr const char *INTERFACE_TLS_SOCKET = "TLSSocket";
+  static constexpr const char *FUNCTION_CONSTRUCTOR_TLS_SOCKET_INSTANCE =
+      "constructTLSSocketInstance";
+  static constexpr const char *INTERFACE_PROTOCOL = "Protocol";
 
-    static napi_value InitTLSSocketModule(napi_env env, napi_value exports);
+  static napi_value InitTLSSocketModule(napi_env env, napi_value exports);
 
 private:
-    static napi_value ConstructTLSSocketInstance(napi_env env, napi_callback_info info);
-    static void DefineTLSSocketClass(napi_env env, napi_value exports);
-    static void InitTLSSocketProperties(napi_env env, napi_value exports);
-    static void InitProtocol(napi_env env, napi_value exports);
+  static napi_value ConstructTLSSocketInstance(napi_env env,
+                                               napi_callback_info info);
+  static void DefineTLSSocketClass(napi_env env, napi_value exports);
+  static void InitTLSSocketProperties(napi_env env, napi_value exports);
+  static void InitProtocol(napi_env env, napi_value exports);
 };
 } // namespace TlsSocket
 } // namespace NetStack

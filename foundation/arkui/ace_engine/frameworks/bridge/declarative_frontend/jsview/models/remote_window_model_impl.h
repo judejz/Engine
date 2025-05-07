@@ -23,7 +23,7 @@
 namespace OHOS::Ace::Framework {
 class RemoteWindowModelImpl : public RemoteWindowModel {
 public:
-    void Create(const std::shared_ptr<OHOS::Rosen::RSNode>& rsNode) override;
+  void Create(const std::shared_ptr<OHOS::Rosen::RSNode> &rsNode) override;
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_REMOTE_WINDOW_MODEL_IMPL_H

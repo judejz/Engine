@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "drawable/rs_effect_render_node_drawable.h"
 #include "pipeline/rs_context.h"
 #include "pipeline/rs_effect_render_node.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -25,10 +25,10 @@ using namespace OHOS::Rosen::DrawableV2;
 namespace OHOS::Rosen {
 class RSEffectRenderNodeDrawableTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSEffectRenderNodeDrawableTest::SetUpTestCase() {}
@@ -42,12 +42,13 @@ void RSEffectRenderNodeDrawableTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: #I9NVOG
  */
-HWTEST(RSEffectRenderNodeDrawableTest, CreateEffectRenderNodeDrawable, TestSize.Level1)
-{
-    auto rsContext = std::make_shared<RSContext>();
-    NodeId id = 1;
-    auto effectNode = std::make_shared<RSEffectRenderNode>(id, rsContext->weak_from_this());
-    auto drawable = RSEffectRenderNodeDrawable::OnGenerate(effectNode);
-    ASSERT_NE(drawable, nullptr);
+HWTEST(RSEffectRenderNodeDrawableTest, CreateEffectRenderNodeDrawable,
+       TestSize.Level1) {
+  auto rsContext = std::make_shared<RSContext>();
+  NodeId id = 1;
+  auto effectNode =
+      std::make_shared<RSEffectRenderNode>(id, rsContext->weak_from_this());
+  auto drawable = RSEffectRenderNodeDrawable::OnGenerate(effectNode);
+  ASSERT_NE(drawable, nullptr);
 }
-}
+} // namespace OHOS::Rosen

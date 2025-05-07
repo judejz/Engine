@@ -14,69 +14,68 @@
  */
 
 #include "rs_vsync_client_ohos.h"
-#include <string>
 #include "platform/common/rs_log.h"
-#include "transaction/rs_render_service_client.h"
 #include "sandbox_utils.h"
+#include "transaction/rs_render_service_client.h"
+#include <string>
 
 namespace OHOS {
 namespace Rosen {
-std::unique_ptr<RSVsyncClient> RSVsyncClient::Create()
-{
-    return std::make_unique<RSVsyncClientOhos>();
+std::unique_ptr<RSVsyncClient> RSVsyncClient::Create() {
+  return std::make_unique<RSVsyncClientOhos>();
 }
 
 RSVsyncClientOhos::RSVsyncClientOhos()
-    : runner_(AppExecFwk::EventRunner::Create(true)), handler_(std::make_shared<AppExecFwk::EventHandler>(runner_))
-{
-    static int sequence = 0;
-    std::string name = "RSVsyncClientOhos";
-    name += "_" + std::to_string(GetRealPid()) + "_" + std::to_string(sequence);
-    auto rsClient = std::static_pointer_cast<RSRenderServiceClient>(RSIRenderClient::CreateRenderServiceClient());
-    while (receiver_ == nullptr) {
-        receiver_ = rsClient->CreateVSyncReceiver(name, handler_);
-    }
-    receiver_->Init();
-    if (runner_) {
-        runner_->Run();
-    }
+    : runner_(AppExecFwk::EventRunner::Create(true)),
+      handler_(std::make_shared<AppExecFwk::EventHandler>(runner_)) {
+  static int sequence = 0;
+  std::string name = "RSVsyncClientOhos";
+  name += "_" + std::to_string(GetRealPid()) + "_" + std::to_string(sequence);
+  auto rsClient = std::static_pointer_cast<RSRenderServiceClient>(
+      RSIRenderClient::CreateRenderServiceClient());
+  while (receiver_ == nullptr) {
+    receiver_ = rsClient->CreateVSyncReceiver(name, handler_);
+  }
+  receiver_->Init();
+  if (runner_) {
+    runner_->Run();
+  }
 }
 
-void RSVsyncClientOhos::RequestNextVsync()
-{
-    if (!requestFlag_.load()) {
-        requestFlag_.store(true);
-        handler_->PostTask([this]() {
-            VSyncReceiver::FrameCallback fcb = {
-                .userData_ = this,
-                .callbackWithId_ = OnVsync,
-            };
-            receiver_->RequestNextVSync(fcb);
-        });
-    }
+void RSVsyncClientOhos::RequestNextVsync() {
+  if (!requestFlag_.load()) {
+    requestFlag_.store(true);
+    handler_->PostTask([this]() {
+      VSyncReceiver::FrameCallback fcb = {
+          .userData_ = this,
+          .callbackWithId_ = OnVsync,
+      };
+      receiver_->RequestNextVSync(fcb);
+    });
+  }
 }
 
-void RSVsyncClientOhos::SetVsyncCallback(RSVsyncClient::VsyncCallback callback)
-{
-    vsyncCallback_ = callback;
+void RSVsyncClientOhos::SetVsyncCallback(
+    RSVsyncClient::VsyncCallback callback) {
+  vsyncCallback_ = callback;
 }
 
-void RSVsyncClientOhos::VsyncCallback(int64_t nanoTimestamp, int64_t frameCount)
-{
-    requestFlag_.store(false);
-    if (vsyncCallback_ != nullptr) {
-        vsyncCallback_(nanoTimestamp, frameCount);
-    }
+void RSVsyncClientOhos::VsyncCallback(int64_t nanoTimestamp,
+                                      int64_t frameCount) {
+  requestFlag_.store(false);
+  if (vsyncCallback_ != nullptr) {
+    vsyncCallback_(nanoTimestamp, frameCount);
+  }
 }
 
-void RSVsyncClientOhos::OnVsync(int64_t nanoTimestamp, int64_t frameCount, void* client)
-{
-    auto vsyncClient = static_cast<RSVsyncClientOhos*>(client);
-    if (vsyncClient) {
-        vsyncClient->VsyncCallback(nanoTimestamp, frameCount);
-    } else {
-        ROSEN_LOGE("RSVsyncClientOhos::OnVsync vsyncClient is null");
-    }
+void RSVsyncClientOhos::OnVsync(int64_t nanoTimestamp, int64_t frameCount,
+                                void *client) {
+  auto vsyncClient = static_cast<RSVsyncClientOhos *>(client);
+  if (vsyncClient) {
+    vsyncClient->VsyncCallback(nanoTimestamp, frameCount);
+  } else {
+    ROSEN_LOGE("RSVsyncClientOhos::OnVsync vsyncClient is null");
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

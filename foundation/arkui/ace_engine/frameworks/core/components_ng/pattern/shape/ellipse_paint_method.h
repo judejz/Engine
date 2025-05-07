@@ -19,8 +19,8 @@
 #include "base/geometry/ng/rect_t.h"
 #include "base/geometry/ng/size_t.h"
 #include "core/components_ng/base/geometry_node.h"
-#include "core/components_ng/pattern/shape/shape_paint_method.h"
 #include "core/components_ng/pattern/shape/shape_overlay_modifier.h"
+#include "core/components_ng/pattern/shape/shape_paint_method.h"
 #include "core/components_ng/pattern/shape/shape_paint_property.h"
 #include "core/components_ng/render/ellipse_painter.h"
 #include "core/components_ng/render/node_paint_method.h"
@@ -28,50 +28,51 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT EllipsePaintMethod : public ShapePaintMethod {
-    DECLARE_ACE_TYPE(EllipsePaintMethod, ShapePaintMethod)
+  DECLARE_ACE_TYPE(EllipsePaintMethod, ShapePaintMethod)
 public:
-    EllipsePaintMethod() = default;
-    EllipsePaintMethod(
-        const RefPtr<ShapePaintProperty>& shapePaintProperty,
-        const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
-        : ShapePaintMethod(shapePaintProperty, shapeOverlayModifier)
-    {}
-    ~EllipsePaintMethod() override = default;
+  EllipsePaintMethod() = default;
+  EllipsePaintMethod(const RefPtr<ShapePaintProperty> &shapePaintProperty,
+                     const RefPtr<ShapeOverlayModifier> &shapeOverlayModifier)
+      : ShapePaintMethod(shapePaintProperty, shapeOverlayModifier) {}
+  ~EllipsePaintMethod() override = default;
 
-    CanvasDrawFunction GetContentDrawFunction(PaintWrapper* paintWrapper) override
-    {
-        CHECK_NULL_RETURN(paintWrapper, nullptr);
-        auto shapePaintProperty = DynamicCast<ShapePaintProperty>(paintWrapper->GetPaintProperty()->Clone());
-        CHECK_NULL_RETURN(shapePaintProperty, nullptr);
+  CanvasDrawFunction
+  GetContentDrawFunction(PaintWrapper *paintWrapper) override {
+    CHECK_NULL_RETURN(paintWrapper, nullptr);
+    auto shapePaintProperty = DynamicCast<ShapePaintProperty>(
+        paintWrapper->GetPaintProperty()->Clone());
+    CHECK_NULL_RETURN(shapePaintProperty, nullptr);
 
-        if (propertiesFromAncestor_) {
-            if (!shapePaintProperty->HasFill() && propertiesFromAncestor_->HasFill()) {
-                auto renderContext = paintWrapper->GetRenderContext();
-                renderContext->UpdateForegroundColor(propertiesFromAncestor_->GetFillValue());
-                renderContext->ResetForegroundColorStrategy();
-            }
-            shapePaintProperty->UpdateShapeProperty(propertiesFromAncestor_);
-        }
-        if (paintWrapper->HasForegroundColor()) {
-            shapePaintProperty->UpdateFill(paintWrapper->GetForegroundColor());
-        } else if (paintWrapper->HasForegroundColorStrategy()) {
-            shapePaintProperty->UpdateFill(Color::FOREGROUND);
-            shapePaintProperty->ResetFillOpacity();
-        }
-        float height = paintWrapper->GetContentSize().Height();
-        float width = paintWrapper->GetContentSize().Width();
-        float dx = paintWrapper->GetContentOffset().GetX();
-        float dy = paintWrapper->GetContentOffset().GetY();
-        RectF rect(dx, dy, width, height);
-        return [rect, shapePaintProperty, paintWrapper](RSCanvas& canvas) {
-                    EllipsePainter::DrawEllipse(canvas, rect, *shapePaintProperty);
-                    if (paintWrapper) {
-                        paintWrapper->FlushOverlayModifier();
-                    }
-                };
+    if (propertiesFromAncestor_) {
+      if (!shapePaintProperty->HasFill() &&
+          propertiesFromAncestor_->HasFill()) {
+        auto renderContext = paintWrapper->GetRenderContext();
+        renderContext->UpdateForegroundColor(
+            propertiesFromAncestor_->GetFillValue());
+        renderContext->ResetForegroundColorStrategy();
+      }
+      shapePaintProperty->UpdateShapeProperty(propertiesFromAncestor_);
     }
+    if (paintWrapper->HasForegroundColor()) {
+      shapePaintProperty->UpdateFill(paintWrapper->GetForegroundColor());
+    } else if (paintWrapper->HasForegroundColorStrategy()) {
+      shapePaintProperty->UpdateFill(Color::FOREGROUND);
+      shapePaintProperty->ResetFillOpacity();
+    }
+    float height = paintWrapper->GetContentSize().Height();
+    float width = paintWrapper->GetContentSize().Width();
+    float dx = paintWrapper->GetContentOffset().GetX();
+    float dy = paintWrapper->GetContentOffset().GetY();
+    RectF rect(dx, dy, width, height);
+    return [rect, shapePaintProperty, paintWrapper](RSCanvas &canvas) {
+      EllipsePainter::DrawEllipse(canvas, rect, *shapePaintProperty);
+      if (paintWrapper) {
+        paintWrapper->FlushOverlayModifier();
+      }
+    };
+  }
 
-    ACE_DISALLOW_COPY_AND_MOVE(EllipsePaintMethod);
+  ACE_DISALLOW_COPY_AND_MOVE(EllipsePaintMethod);
 };
 
 } // namespace OHOS::Ace::NG

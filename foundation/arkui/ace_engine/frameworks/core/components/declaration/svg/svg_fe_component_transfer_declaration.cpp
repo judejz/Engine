@@ -21,15 +21,15 @@ namespace OHOS::Ace {
 
 using namespace Framework;
 
-void SvgFeComponentTransferDeclaration::InitSpecialized()
-{
-    AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_FE_COMPONENT_TRANSFER_ATTR);
+void SvgFeComponentTransferDeclaration::InitSpecialized() {
+  AddSpecializedAttribute(
+      DeclarationConstants::DEFAULT_SVG_FE_COMPONENT_TRANSFER_ATTR);
 }
 
-void SvgFeComponentTransferDeclaration::InitializeStyle()
-{
-    // self attribute must be initialized first. Otherwise, may be initialized as a base attribute.
-    MaybeResetAttribute<SvgFeAttribute>(AttributeTag::SPECIALIZED_ATTR);
+void SvgFeComponentTransferDeclaration::InitializeStyle() {
+  // self attribute must be initialized first. Otherwise, may be initialized as
+  // a base attribute.
+  MaybeResetAttribute<SvgFeAttribute>(AttributeTag::SPECIALIZED_ATTR);
 }
 
 } // namespace OHOS::Ace

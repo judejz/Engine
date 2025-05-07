@@ -17,35 +17,30 @@
 
 namespace OHOS::Ace {
 
-void RenderSvgFe::PerformLayout()
-{
-    LayoutParam layoutParam = GetLayoutParam();
-    SetLayoutSize(layoutParam.GetMaxSize());
+void RenderSvgFe::PerformLayout() {
+  LayoutParam layoutParam = GetLayoutParam();
+  SetLayoutSize(layoutParam.GetMaxSize());
 }
 
-void RenderSvgFe::SetFeCommonAttrs(const RefPtr<SvgFeDeclaration>& feDeclaration)
-{
-    if (feDeclaration) {
-        x_ = feDeclaration->GetX();
-        y_ = feDeclaration->GetY();
-        width_ = feDeclaration->GetWidth();
-        height_ = feDeclaration->GetHeight();
-        result_ = feDeclaration->GetResult();
-        in_ = feDeclaration->GetIn().in;
-        colorInterpolationType_ = feDeclaration->GetColorInterpolationType();
+void RenderSvgFe::SetFeCommonAttrs(
+    const RefPtr<SvgFeDeclaration> &feDeclaration) {
+  if (feDeclaration) {
+    x_ = feDeclaration->GetX();
+    y_ = feDeclaration->GetY();
+    width_ = feDeclaration->GetWidth();
+    height_ = feDeclaration->GetHeight();
+    result_ = feDeclaration->GetResult();
+    in_ = feDeclaration->GetIn().in;
+    colorInterpolationType_ = feDeclaration->GetColorInterpolationType();
 
-        SetPresentationAttrs(feDeclaration);
-    }
+    SetPresentationAttrs(feDeclaration);
+  }
 }
 
-FeInType RenderSvgFe::GetInType() const
-{
-    return in_;
-}
+FeInType RenderSvgFe::GetInType() const { return in_; }
 
-ColorInterpolationType RenderSvgFe::GetColorType() const
-{
-    return colorInterpolationType_;
+ColorInterpolationType RenderSvgFe::GetColorType() const {
+  return colorInterpolationType_;
 }
 
 } // namespace OHOS::Ace

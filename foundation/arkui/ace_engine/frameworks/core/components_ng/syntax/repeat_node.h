@@ -29,57 +29,49 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT RepeatNode : public ForEachBaseNode {
-    DECLARE_ACE_TYPE(RepeatNode, ForEachBaseNode);
+  DECLARE_ACE_TYPE(RepeatNode, ForEachBaseNode);
 
 public:
-    static RefPtr<RepeatNode> GetOrCreateRepeatNode(int32_t nodeId);
+  static RefPtr<RepeatNode> GetOrCreateRepeatNode(int32_t nodeId);
 
-    explicit RepeatNode(int32_t nodeId) : ForEachBaseNode(V2::JS_REPEAT_ETS_TAG, nodeId) {}
+  explicit RepeatNode(int32_t nodeId)
+      : ForEachBaseNode(V2::JS_REPEAT_ETS_TAG, nodeId) {}
 
-    ~RepeatNode() override = default;
+  ~RepeatNode() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    void CreateTempItems();
+  void CreateTempItems();
 
-    // RepeatNode only
-    void FinishRepeatRender(std::list<int32_t>& removedElmtId);
+  // RepeatNode only
+  void FinishRepeatRender(std::list<int32_t> &removedElmtId);
 
-    void FlushUpdateAndMarkDirty() override;
+  void FlushUpdateAndMarkDirty() override;
 
-    // RepeatNode only
-    void MoveChild(uint32_t fromIndex);
+  // RepeatNode only
+  void MoveChild(uint32_t fromIndex);
 
-    const std::list<std::string>& GetTempIds() const
-    {
-        return tempIds_;
-    }
+  const std::list<std::string> &GetTempIds() const { return tempIds_; }
 
-    void SetIds(std::list<std::string>&& ids)
-    {
-        ids_ = std::move(ids);
-    }
+  void SetIds(std::list<std::string> &&ids) { ids_ = std::move(ids); }
 
-    void SetOnMove(std::function<void(int32_t, int32_t)>&& onMove);
-    void MoveData(int32_t from, int32_t to) override;
-    RefPtr<FrameNode> GetFrameNode(int32_t index) override;
-    void InitDragManager(const RefPtr<UINode>& childNode);
-    void InitAllChildrenDragManager(bool init);
+  void SetOnMove(std::function<void(int32_t, int32_t)> &&onMove);
+  void MoveData(int32_t from, int32_t to) override;
+  RefPtr<FrameNode> GetFrameNode(int32_t index) override;
+  void InitDragManager(const RefPtr<UINode> &childNode);
+  void InitAllChildrenDragManager(bool init);
 
 private:
-    std::list<std::string> ids_;
+  std::list<std::string> ids_;
 
-    // temp items use to compare each update.
-    std::list<std::string> tempIds_;
-    std::list<RefPtr<UINode>> tempChildren_;
+  // temp items use to compare each update.
+  std::list<std::string> tempIds_;
+  std::list<RefPtr<UINode>> tempChildren_;
 
-    // RepeatNode only
-    std::vector<RefPtr<UINode>> tempChildrenOfRepeat_;
+  // RepeatNode only
+  std::vector<RefPtr<UINode>> tempChildrenOfRepeat_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(RepeatNode);
+  ACE_DISALLOW_COPY_AND_MOVE(RepeatNode);
 };
 
 } // namespace OHOS::Ace::NG

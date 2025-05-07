@@ -26,37 +26,38 @@ constexpr uint32_t QRCODE_START_INDEX = 0;
 constexpr uint32_t QRCODE_VALUE_MAX_LENGTH = 512;
 } // namespace
 
-void QRCodePaintMethod::UpdateContentModifier(PaintWrapper* paintWrapper)
-{
-    CHECK_NULL_VOID(paintWrapper);
-    auto paintProperty = AceType::DynamicCast<QRCodePaintProperty>(paintWrapper->GetPaintProperty());
-    CHECK_NULL_VOID(paintProperty);
-    if (!paintProperty->GetValue().has_value()) {
-        return;
+void QRCodePaintMethod::UpdateContentModifier(PaintWrapper *paintWrapper) {
+  CHECK_NULL_VOID(paintWrapper);
+  auto paintProperty = AceType::DynamicCast<QRCodePaintProperty>(
+      paintWrapper->GetPaintProperty());
+  CHECK_NULL_VOID(paintProperty);
+  if (!paintProperty->GetValue().has_value()) {
+    return;
+  }
+  auto value = paintProperty->GetValueValue();
+  auto renderContext = paintWrapper->GetRenderContext();
+  if (renderContext->HasForegroundColor()) {
+    if (renderContext->GetForegroundColorValue().GetValue() !=
+        paintProperty->GetColorValue().GetValue()) {
+      paintProperty->UpdateColor(Color::FOREGROUND);
     }
-    auto value = paintProperty->GetValueValue();
-    auto renderContext = paintWrapper->GetRenderContext();
-    if (renderContext->HasForegroundColor()) {
-        if (renderContext->GetForegroundColorValue().GetValue() != paintProperty->GetColorValue().GetValue()) {
-            paintProperty->UpdateColor(Color::FOREGROUND);
-        }
-    } else if (renderContext->HasForegroundColorStrategy()) {
-        paintProperty->UpdateColor(Color::FOREGROUND);
-    }
-    auto color = paintProperty->GetColorValue();
-    auto backgroundColor = paintProperty->GetBackgroundColorValue();
-    auto opacity = paintProperty->GetOpacityValue();
+  } else if (renderContext->HasForegroundColorStrategy()) {
+    paintProperty->UpdateColor(Color::FOREGROUND);
+  }
+  auto color = paintProperty->GetColorValue();
+  auto backgroundColor = paintProperty->GetBackgroundColorValue();
+  auto opacity = paintProperty->GetOpacityValue();
 
-    // For the long string, just show the length as 256.
-    if (value.size() > QRCODE_VALUE_MAX_LENGTH) {
-        value = value.substr(QRCODE_START_INDEX, QRCODE_VALUE_MAX_LENGTH);
-    }
-    auto paintOffset = paintWrapper->GetContentOffset();
-    qrCodeModifier_->SetQRCodeOpacity(opacity);
-    qrCodeModifier_->SetQRCodeSize(qrCodeSize_);
-    qrCodeModifier_->SetQRCodeValue(value);
-    qrCodeModifier_->SetPaintOffset(paintOffset);
-    qrCodeModifier_->SetQRCodeColor(color);
-    qrCodeModifier_->SetQRCodeBackgroundColor(backgroundColor);
+  // For the long string, just show the length as 256.
+  if (value.size() > QRCODE_VALUE_MAX_LENGTH) {
+    value = value.substr(QRCODE_START_INDEX, QRCODE_VALUE_MAX_LENGTH);
+  }
+  auto paintOffset = paintWrapper->GetContentOffset();
+  qrCodeModifier_->SetQRCodeOpacity(opacity);
+  qrCodeModifier_->SetQRCodeSize(qrCodeSize_);
+  qrCodeModifier_->SetQRCodeValue(value);
+  qrCodeModifier_->SetPaintOffset(paintOffset);
+  qrCodeModifier_->SetQRCodeColor(color);
+  qrCodeModifier_->SetQRCodeBackgroundColor(backgroundColor);
 }
 } // namespace OHOS::Ace::NG

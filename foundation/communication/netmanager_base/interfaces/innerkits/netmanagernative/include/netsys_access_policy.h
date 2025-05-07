@@ -16,34 +16,34 @@
 #ifndef NET_ACCESS_POLICY_H
 #define NET_ACCESS_POLICY_H
 
-#include <stdint.h>
-#include <map>
 #include "parcel.h"
+#include <map>
+#include <stdint.h>
 
 namespace OHOS {
 namespace NetManagerStandard {
 
 class NetworkAccessPolicy {
 public:
-    NetworkAccessPolicy() = default;
-    bool wifiAllow = true;     // true means allow. false means deny.
-    bool cellularAllow = true;  // true means allow. false means deny.
+  NetworkAccessPolicy() = default;
+  bool wifiAllow = true;     // true means allow. false means deny.
+  bool cellularAllow = true; // true means allow. false means deny.
 };
 
 class AccessPolicyParameter {
 public:
-    AccessPolicyParameter() = default;
-    bool flag = false;
-    uint32_t uid = 0;
-    uint32_t userId = 0;
+  AccessPolicyParameter() = default;
+  bool flag = false;
+  uint32_t uid = 0;
+  uint32_t userId = 0;
 };
 
 class AccessPolicySave {
 public:
-    AccessPolicySave() = default;
+  AccessPolicySave() = default;
 
-    NetworkAccessPolicy policy;
-    std::map<int32_t, NetworkAccessPolicy> uid_policies;
+  NetworkAccessPolicy policy;
+  std::map<int32_t, NetworkAccessPolicy> uid_policies;
 };
 
 } // namespace NetManagerStandard

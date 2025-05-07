@@ -22,13 +22,14 @@ namespace OHOS {
 namespace NetsysNative {
 class NetFirewallCallbackProxy : public IRemoteProxy<INetFirewallCallback> {
 public:
-    explicit NetFirewallCallbackProxy(const sptr<IRemoteObject> &impl);
-    virtual ~NetFirewallCallbackProxy() = default;
+  explicit NetFirewallCallbackProxy(const sptr<IRemoteObject> &impl);
+  virtual ~NetFirewallCallbackProxy() = default;
 
-    int32_t OnIntercept(sptr<NetManagerStandard::InterceptRecord> &record) override;
+  int32_t
+  OnIntercept(sptr<NetManagerStandard::InterceptRecord> &record) override;
 
 private:
-    static inline BrokerDelegator<NetFirewallCallbackProxy> delegator_;
+  static inline BrokerDelegator<NetFirewallCallbackProxy> delegator_;
 };
 } // namespace NetsysNative
 } // namespace OHOS

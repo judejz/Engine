@@ -16,25 +16,25 @@
 #include "core/components_ng/pattern/calendar/calendar_controller_model_ng.h"
 
 namespace OHOS::Ace::NG {
-RefPtr<AceType> CalendarControllerModelNG::GetController()
-{
-    return Referenced::MakeRefPtr<NG::CalendarControllerNg>();
+RefPtr<AceType> CalendarControllerModelNG::GetController() {
+  return Referenced::MakeRefPtr<NG::CalendarControllerNg>();
 }
 
-void CalendarControllerModelNG::BackToToday(RefPtr<AceType>& controller)
-{
-    CHECK_NULL_VOID(controller);
-    auto controllerNG = AceType::DynamicCast<NG::CalendarControllerNg>(controller);
-    CHECK_NULL_VOID(controllerNG);
-    controllerNG->BackToToday();
+void CalendarControllerModelNG::BackToToday(RefPtr<AceType> &controller) {
+  CHECK_NULL_VOID(controller);
+  auto controllerNG =
+      AceType::DynamicCast<NG::CalendarControllerNg>(controller);
+  CHECK_NULL_VOID(controllerNG);
+  controllerNG->BackToToday();
 }
 
-void CalendarControllerModelNG::GoTo(const int32_t& year, const int32_t& month, const int32_t& day,
-    RefPtr<AceType>& controller)
-{
-    CHECK_NULL_VOID(controller);
-    auto controllerNG = AceType::DynamicCast<NG::CalendarControllerNg>(controller);
-    CHECK_NULL_VOID(controllerNG);
-    controllerNG->GoTo(year, month, day);
+void CalendarControllerModelNG::GoTo(const int32_t &year, const int32_t &month,
+                                     const int32_t &day,
+                                     RefPtr<AceType> &controller) {
+  CHECK_NULL_VOID(controller);
+  auto controllerNG =
+      AceType::DynamicCast<NG::CalendarControllerNg>(controller);
+  CHECK_NULL_VOID(controllerNG);
+  controllerNG->GoTo(year, month, day);
 }
 } // namespace OHOS::Ace::NG

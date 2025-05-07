@@ -28,30 +28,32 @@ class RSTransaction;
 
 class RSC_EXPORT RSSyncTransactionController {
 public:
-    static RSSyncTransactionController* GetInstance();
+  static RSSyncTransactionController *GetInstance();
 
-    void OpenSyncTransaction();
-    void CloseSyncTransaction();
+  void OpenSyncTransaction();
+  void CloseSyncTransaction();
 
-    std::shared_ptr<RSTransaction> GetRSTransaction();
+  std::shared_ptr<RSTransaction> GetRSTransaction();
 
 private:
-    RSSyncTransactionController();
-    virtual ~RSSyncTransactionController();
+  RSSyncTransactionController();
+  virtual ~RSSyncTransactionController();
 
-    static void Init();
-    static void Destroy();
+  static void Init();
+  static void Destroy();
 
-    RSSyncTransactionController(const RSSyncTransactionController&) = delete;
-    RSSyncTransactionController(const RSSyncTransactionController&&) = delete;
-    RSSyncTransactionController& operator=(const RSSyncTransactionController&) = delete;
-    RSSyncTransactionController& operator=(const RSSyncTransactionController&&) = delete;
+  RSSyncTransactionController(const RSSyncTransactionController &) = delete;
+  RSSyncTransactionController(const RSSyncTransactionController &&) = delete;
+  RSSyncTransactionController &
+  operator=(const RSSyncTransactionController &) = delete;
+  RSSyncTransactionController &
+  operator=(const RSSyncTransactionController &&) = delete;
 
-    std::mutex mutex_;
-    bool needCloseSync_ { false };
-    std::shared_ptr<RSTransaction> rsTransaction_;
-    static std::once_flag flag_;
-    static RSSyncTransactionController* instance_;
+  std::mutex mutex_;
+  bool needCloseSync_{false};
+  std::shared_ptr<RSTransaction> rsTransaction_;
+  static std::once_flag flag_;
+  static RSSyncTransactionController *instance_;
 };
 } // namespace Rosen
 } // namespace OHOS

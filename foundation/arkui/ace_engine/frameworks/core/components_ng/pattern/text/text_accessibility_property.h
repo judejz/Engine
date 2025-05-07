@@ -20,32 +20,29 @@
 
 namespace OHOS::Ace::NG {
 class TextAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(TextAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(TextAccessibilityProperty, AccessibilityProperty);
 
 public:
-    TextAccessibilityProperty() = default;
+  TextAccessibilityProperty() = default;
 
-    ~TextAccessibilityProperty() override = default;
+  ~TextAccessibilityProperty() override = default;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
-    bool IsSelected() const override;
+  bool IsSelected() const override;
 
-    int32_t GetTextSelectionStart() const override;
+  int32_t GetTextSelectionStart() const override;
 
-    int32_t GetTextSelectionEnd() const override;
+  int32_t GetTextSelectionEnd() const override;
 
-    void SetSelected(bool isSelected)
-    {
-        isSelected_ = isSelected;
-    }
+  void SetSelected(bool isSelected) { isSelected_ = isSelected; }
 
 protected:
-    void SetSpecificSupportAction() override;
+  void SetSpecificSupportAction() override;
 
 private:
-    bool isSelected_ = false;
-    ACE_DISALLOW_COPY_AND_MOVE(TextAccessibilityProperty);
+  bool isSelected_ = false;
+  ACE_DISALLOW_COPY_AND_MOVE(TextAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

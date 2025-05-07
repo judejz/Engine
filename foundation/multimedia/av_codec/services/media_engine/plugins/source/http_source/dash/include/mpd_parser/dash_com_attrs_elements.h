@@ -16,10 +16,10 @@
 #ifndef DASH_COM_ATTRS_ELEMENTS_H
 #define DASH_COM_ATTRS_ELEMENTS_H
 
-#include <cstdint>
-#include <memory>
 #include "mpd_parser_def.h"
 #include "xml_parser.h"
+#include <cstdint>
+#include <memory>
 
 namespace OHOS {
 namespace Media {
@@ -27,27 +27,32 @@ namespace Plugins {
 namespace HttpPlugin {
 class DashComAttrsElements {
 public:
-    DashComAttrsElements();
-    virtual ~DashComAttrsElements();
+  DashComAttrsElements();
+  virtual ~DashComAttrsElements();
 
-    void ParseAttrs(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement);
-    void GetAttr(const std::string &attrName, std::string &sAttrVal) const;
-    void GetAttr(const std::string &attrName, uint32_t &uiAttrVal) const;
-    void GetAttr(const std::string &attrName, int32_t &iAttrVal) const;
-    void GetAttr(const std::string &attrName, uint64_t &ullAttrVal) const;
-    void GetAttr(const std::string &attrName, double &dAttrVal) const;
+  void ParseAttrs(std::shared_ptr<XmlParser> xmlParser,
+                  std::shared_ptr<XmlElement> rootElement);
+  void GetAttr(const std::string &attrName, std::string &sAttrVal) const;
+  void GetAttr(const std::string &attrName, uint32_t &uiAttrVal) const;
+  void GetAttr(const std::string &attrName, int32_t &iAttrVal) const;
+  void GetAttr(const std::string &attrName, uint64_t &ullAttrVal) const;
+  void GetAttr(const std::string &attrName, double &dAttrVal) const;
 
 private:
-    static constexpr int32_t DASH_COMMON_ATTR_NUM = 14;
-    static constexpr const char *commonAttrs_[DASH_COMMON_ATTR_NUM] = {
-        "profiles",          "width",          "height",           "sar",     "frameRate",
-        "audioSamplingRate", "mimeType",       "segmentProfiles",  "codecs",  "maximumSAPPeriod",
-        "startWithSAP",      "maxPlayoutRate", "codingDependency", "scanType"};
+  static constexpr int32_t DASH_COMMON_ATTR_NUM = 14;
+  static constexpr const char *commonAttrs_[DASH_COMMON_ATTR_NUM] = {
+      "profiles",         "width",
+      "height",           "sar",
+      "frameRate",        "audioSamplingRate",
+      "mimeType",         "segmentProfiles",
+      "codecs",           "maximumSAPPeriod",
+      "startWithSAP",     "maxPlayoutRate",
+      "codingDependency", "scanType"};
 
-    NodeAttr commonAttr_[DASH_COMMON_ATTR_NUM];
+  NodeAttr commonAttr_[DASH_COMMON_ATTR_NUM];
 };
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // DASH_COM_ATTRS_ELEMENTS_H

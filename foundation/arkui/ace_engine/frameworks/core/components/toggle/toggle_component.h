@@ -17,134 +17,74 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TOGGLE_TOGGLE_COMPONENT_H
 
 #include "base/geometry/dimension.h"
-#include "core/pipeline/base/sole_child_component.h"
 #include "core/components_v2/common/common_def.h"
+#include "core/pipeline/base/sole_child_component.h"
 
 namespace OHOS::Ace {
 
 class ACE_EXPORT ToggleComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(ToggleComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(ToggleComponent, SoleChildComponent);
 
 public:
-    ToggleComponent() = default;
-    ~ToggleComponent() override = default;
+  ToggleComponent() = default;
+  ~ToggleComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    bool GetCheckedState() const
-    {
-        return isChecked_;
-    }
+  bool GetCheckedState() const { return isChecked_; }
 
-    ACE_DEFINE_COMPONENT_EVENT(OnChange, void(bool));
+  ACE_DEFINE_COMPONENT_EVENT(OnChange, void(bool));
 
-    const Dimension& GetWidth() const
-    {
-        return width_;
-    }
+  const Dimension &GetWidth() const { return width_; }
 
-    const Dimension& GetHeight() const
-    {
-        return height_;
-    }
+  const Dimension &GetHeight() const { return height_; }
 
-    const Color& GetBackgroundColor() const
-    {
-        return backgroundColor_;
-    }
+  const Color &GetBackgroundColor() const { return backgroundColor_; }
 
-    const Color& GetPressedBlendColor() const
-    {
-        return pressedBlendColor_;
-    }
+  const Color &GetPressedBlendColor() const { return pressedBlendColor_; }
 
-    const Color& GetCheckedColor() const
-    {
-        return checkedColor_;
-    }
+  const Color &GetCheckedColor() const { return checkedColor_; }
 
-    const EventMarker& GetClickEvent() const
-    {
-        return clickEvent_;
-    }
+  const EventMarker &GetClickEvent() const { return clickEvent_; }
 
-    const EventMarker& GetChangeEvent() const
-    {
-        return changeEvent_;
-    }
+  const EventMarker &GetChangeEvent() const { return changeEvent_; }
 
-    bool GetFontDefinedState() const
-    {
-        return fontSizeDefined_;
-    }
+  bool GetFontDefinedState() const { return fontSizeDefined_; }
 
-    void SetCheckedState(bool state)
-    {
-        isChecked_ = state;
-    }
+  void SetCheckedState(bool state) { isChecked_ = state; }
 
-    void SetWidth(const Dimension& width)
-    {
-        width_ = width;
-    }
+  void SetWidth(const Dimension &width) { width_ = width; }
 
-    void SetHeight(const Dimension& height)
-    {
-        height_ = height;
-    }
+  void SetHeight(const Dimension &height) { height_ = height; }
 
-    void SetBackgroundColor(const Color& color)
-    {
-        backgroundColor_ = color;
-    }
+  void SetBackgroundColor(const Color &color) { backgroundColor_ = color; }
 
-    void SetCheckedColor(const Color& color)
-    {
-        checkedColor_ = color;
-    }
+  void SetCheckedColor(const Color &color) { checkedColor_ = color; }
 
-    void SetPressedBlendColor(const Color& color)
-    {
-        pressedBlendColor_ = color;
-    }
+  void SetPressedBlendColor(const Color &color) { pressedBlendColor_ = color; }
 
-    void SetClickEvent(const EventMarker& event)
-    {
-        clickEvent_ = event;
-    }
+  void SetClickEvent(const EventMarker &event) { clickEvent_ = event; }
 
-    void SetChangeEvent(const EventMarker& event)
-    {
-        changeEvent_ = event;
-    }
+  void SetChangeEvent(const EventMarker &event) { changeEvent_ = event; }
 
-    void SetFontDefinedState(bool state)
-    {
-        fontSizeDefined_ = state;
-    }
+  void SetFontDefinedState(bool state) { fontSizeDefined_ = state; }
 
-    void SetDisabled(bool disabled)
-    {
-        isDisabled_ = disabled;
-    }
+  void SetDisabled(bool disabled) { isDisabled_ = disabled; }
 
-    bool IsDisabled() const
-    {
-        return isDisabled_;
-    }
+  bool IsDisabled() const { return isDisabled_; }
 
 private:
-    bool isChecked_ = false;
-    bool fontSizeDefined_ = false;
-    bool isDisabled_ = false;
-    Color backgroundColor_;
-    Color checkedColor_;
-    Color pressedBlendColor_;
-    EventMarker clickEvent_;
-    EventMarker changeEvent_;
-    Dimension width_;
-    Dimension height_;
+  bool isChecked_ = false;
+  bool fontSizeDefined_ = false;
+  bool isDisabled_ = false;
+  Color backgroundColor_;
+  Color checkedColor_;
+  Color pressedBlendColor_;
+  EventMarker clickEvent_;
+  EventMarker changeEvent_;
+  Dimension width_;
+  Dimension height_;
 };
 
 } // namespace OHOS::Ace

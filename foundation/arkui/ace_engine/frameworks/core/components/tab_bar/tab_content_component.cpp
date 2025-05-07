@@ -22,23 +22,21 @@
 namespace OHOS::Ace {
 
 TabContentComponent::TabContentComponent(
-    const std::list<RefPtr<Component>>& contents, const RefPtr<TabController>& controller)
-    : ComponentGroup(contents)
-{
-    controller_ = controller;
+    const std::list<RefPtr<Component>> &contents,
+    const RefPtr<TabController> &controller)
+    : ComponentGroup(contents) {
+  controller_ = controller;
 }
 
-RefPtr<Element> TabContentComponent::CreateElement()
-{
-    if (useProxy_) {
-        return AceType::MakeRefPtr<V2::TabContentProxyElement>(GetChildren());
-    }
-    return AceType::MakeRefPtr<TabContentElement>(GetChildren());
+RefPtr<Element> TabContentComponent::CreateElement() {
+  if (useProxy_) {
+    return AceType::MakeRefPtr<V2::TabContentProxyElement>(GetChildren());
+  }
+  return AceType::MakeRefPtr<TabContentElement>(GetChildren());
 }
 
-RefPtr<RenderNode> TabContentComponent::CreateRenderNode()
-{
-    return RenderTabContent::Create();
+RefPtr<RenderNode> TabContentComponent::CreateRenderNode() {
+  return RenderTabContent::Create();
 }
 
 } // namespace OHOS::Ace

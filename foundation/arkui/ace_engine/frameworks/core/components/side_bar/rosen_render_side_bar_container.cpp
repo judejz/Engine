@@ -25,26 +25,28 @@
 #include "core/pipeline/base/rosen_render_context.h"
 
 namespace OHOS::Ace {
-void RosenRenderSideBarContainer::Paint(RenderContext& context, const Offset& offset)
-{
-    auto rsNode = static_cast<RosenRenderContext*>(&context)->GetRSNode();
-    if (rsNode == nullptr) {
-        LOGE("rsNode is null.");
-        return;
-    }
+void RosenRenderSideBarContainer::Paint(RenderContext &context,
+                                        const Offset &offset) {
+  auto rsNode = static_cast<RosenRenderContext *>(&context)->GetRSNode();
+  if (rsNode == nullptr) {
+    LOGE("rsNode is null.");
+    return;
+  }
 
-    rsNode->SetClipToBounds(true);
-    auto paintRect = GetPaintRect();
+  rsNode->SetClipToBounds(true);
+  auto paintRect = GetPaintRect();
 #ifndef USE_ROSEN_DRAWING
-    SkPath skPath;
-    skPath.addRect(SkRect::MakeXYWH(paintRect.Left(), paintRect.Top(), paintRect.Width(), paintRect.Height()));
-    rsNode->SetClipBounds(Rosen::RSPath::CreateRSPath(skPath));
+  SkPath skPath;
+  skPath.addRect(SkRect::MakeXYWH(paintRect.Left(), paintRect.Top(),
+                                  paintRect.Width(), paintRect.Height()));
+  rsNode->SetClipBounds(Rosen::RSPath::CreateRSPath(skPath));
 #else
-    RSRecordingPath dPath;
-    dPath.AddRect(RSRect(paintRect.Left(), paintRect.Top(), paintRect.Right(), paintRect.Bottom()));
-    rsNode->SetClipBounds(Rosen::RSPath::CreateRSPath(dPath));
+  RSRecordingPath dPath;
+  dPath.AddRect(RSRect(paintRect.Left(), paintRect.Top(), paintRect.Right(),
+                       paintRect.Bottom()));
+  rsNode->SetClipBounds(Rosen::RSPath::CreateRSPath(dPath));
 #endif
 
-    RenderNode::Paint(context, offset);
+  RenderNode::Paint(context, offset);
 }
 } // namespace OHOS::Ace

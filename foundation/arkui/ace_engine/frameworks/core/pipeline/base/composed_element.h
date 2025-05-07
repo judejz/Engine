@@ -28,123 +28,99 @@ namespace OHOS::Ace {
 
 // ComposedElement just maintain a child element may have render node.
 class ACE_EXPORT ComposedElement : public Element {
-    DECLARE_ACE_TYPE(ComposedElement, Element);
+  DECLARE_ACE_TYPE(ComposedElement, Element);
 
 public:
-    using RenderFunction = std::function<RefPtr<Component>(const RefPtr<Component>&)>;
-    using RemoveFunction = std::function<void()>;
-    using PageTransitionFunction = std::function<RefPtr<Component>()>;
-    using ApplyFunction = std::function<void(const RefPtr<RenderElement>&)>;
-    explicit ComposedElement(const ComposeId& id);
-    ~ComposedElement() override = default;
+  using RenderFunction =
+      std::function<RefPtr<Component>(const RefPtr<Component> &)>;
+  using RemoveFunction = std::function<void()>;
+  using PageTransitionFunction = std::function<RefPtr<Component>()>;
+  using ApplyFunction = std::function<void(const RefPtr<RenderElement> &)>;
+  explicit ComposedElement(const ComposeId &id);
+  ~ComposedElement() override = default;
 
-    void Detached() override;
-    void Deactivate() override;
-    void PerformBuild() override;
-    void Update() override;
-    RefPtr<Element> UpdateChild(const RefPtr<Element>& child, const RefPtr<Component>& newComponent) final;
+  void Detached() override;
+  void Deactivate() override;
+  void PerformBuild() override;
+  void Update() override;
+  RefPtr<Element> UpdateChild(const RefPtr<Element> &child,
+                              const RefPtr<Component> &newComponent) final;
 
-    void Dump() override;
+  void Dump() override;
 
-    bool CanUpdate(const RefPtr<Component>& newComponent) override;
-    bool NeedUpdateWithComponent(const RefPtr<Component>& newComponent) override;
+  bool CanUpdate(const RefPtr<Component> &newComponent) override;
+  bool NeedUpdateWithComponent(const RefPtr<Component> &newComponent) override;
 
-    void ApplyComposed(ApplyFunction&& applyFunction)
-    {
-        applyFunction_ = std::move(applyFunction);
-        ApplyChildren();
+  void ApplyComposed(ApplyFunction &&applyFunction) {
+    applyFunction_ = std::move(applyFunction);
+    ApplyChildren();
+  }
+
+  void ApplyComposed(const ApplyFunction &applyFunction) {
+    applyFunction_ = applyFunction;
+    ApplyChildren();
+  }
+
+  const ComposeId &GetId() const { return id_; }
+
+  RefPtr<Component> CallRenderFunction(const RefPtr<Component> &component) {
+    if (renderFunction_) {
+      return renderFunction_(component);
     }
+    return nullptr;
+  }
 
-    void ApplyComposed(const ApplyFunction& applyFunction)
-    {
-        applyFunction_ = applyFunction;
-        ApplyChildren();
+  void SetRenderFunction(RenderFunction &&func) {
+    renderFunction_ = std::move(func);
+  }
+
+  bool HasRenderFunction() { return static_cast<bool>(renderFunction_); }
+
+  void CallRemoveFunction() {
+    if (removeFunction_) {
+      return removeFunction_();
     }
+  }
 
-    const ComposeId& GetId() const
-    {
-        return id_;
+  void SetRemoveFunction(RemoveFunction &&func) {
+    removeFunction_ = std::move(func);
+  }
+
+  bool HasRemoveFunction() { return removeFunction_ != nullptr; }
+
+  RefPtr<Component> CallPageTransitionFunction() {
+    if (!pageTransitionFunction_) {
+      return nullptr;
     }
+    return pageTransitionFunction_();
+  }
 
-    RefPtr<Component> CallRenderFunction(const RefPtr<Component>& component)
-    {
-        if (renderFunction_) {
-            return renderFunction_(component);
-        }
-        return nullptr;
-    }
+  void SetPageTransitionFunction(PageTransitionFunction &&func) {
+    pageTransitionFunction_ = std::move(func);
+  }
 
-    void SetRenderFunction(RenderFunction&& func)
-    {
-        renderFunction_ = std::move(func);
-    }
+  bool HasPageTransitionFunction() { return !!pageTransitionFunction_; }
 
-    bool HasRenderFunction()
-    {
-        return static_cast<bool>(renderFunction_);
-    }
+  const std::string &GetName() const { return name_; }
 
-    void CallRemoveFunction()
-    {
-        if (removeFunction_) {
-            return removeFunction_();
-        }
-    }
-
-    void SetRemoveFunction(RemoveFunction&& func)
-    {
-        removeFunction_ = std::move(func);
-    }
-
-    bool HasRemoveFunction()
-    {
-        return removeFunction_ != nullptr;
-    }
-
-    RefPtr<Component> CallPageTransitionFunction()
-    {
-        if (!pageTransitionFunction_) {
-            return nullptr;
-        }
-        return pageTransitionFunction_();
-    }
-
-    void SetPageTransitionFunction(PageTransitionFunction&& func)
-    {
-        pageTransitionFunction_ = std::move(func);
-    }
-
-    bool HasPageTransitionFunction()
-    {
-        return !!pageTransitionFunction_;
-    }
-
-    const std::string& GetName() const
-    {
-        return name_;
-    }
-
-    void UnregisterForPartialUpdates() override;
+  void UnregisterForPartialUpdates() override;
 
 protected:
-    virtual RefPtr<Component> BuildChild();
-    void Apply(const RefPtr<Element>& child) override;
-    void UmountRender() override;
-    void ApplyChildren();
-    int32_t CountRenderNode() const override
-    {
-        return countRenderNode_;
-    }
+  virtual RefPtr<Component> BuildChild();
+  void Apply(const RefPtr<Element> &child) override;
+  void UmountRender() override;
+  void ApplyChildren();
+  int32_t CountRenderNode() const override { return countRenderNode_; }
 
-    ComposeId id_;
-    std::string name_;
-    bool addedToMap_ = false;
-    int32_t countRenderNode_ = -1;
-    RenderFunction renderFunction_;
-    RemoveFunction removeFunction_ = nullptr;
-    PageTransitionFunction pageTransitionFunction_;
+  ComposeId id_;
+  std::string name_;
+  bool addedToMap_ = false;
+  int32_t countRenderNode_ = -1;
+  RenderFunction renderFunction_;
+  RemoveFunction removeFunction_ = nullptr;
+  PageTransitionFunction pageTransitionFunction_;
 
-    ApplyFunction applyFunction_;
+  ApplyFunction applyFunction_;
 };
 
 } // namespace OHOS::Ace

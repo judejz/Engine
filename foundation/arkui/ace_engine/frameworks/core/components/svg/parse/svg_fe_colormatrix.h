@@ -22,25 +22,23 @@
 namespace OHOS::Ace {
 
 class SvgFeColorMatrix : public SvgNode {
-    DECLARE_ACE_TYPE(SvgFeColorMatrix, SvgNode);
+  DECLARE_ACE_TYPE(SvgFeColorMatrix, SvgNode);
 
 public:
-    SvgFeColorMatrix();
-    ~SvgFeColorMatrix() override = default;
-    static RefPtr<SvgNode> Create();
+  SvgFeColorMatrix();
+  ~SvgFeColorMatrix() override = default;
+  static RefPtr<SvgNode> Create();
 
-    void SetAttr(const std::string& name, const std::string& value) override;
-    RefPtr<RenderNode> CreateRender(
-        const LayoutParam& layoutParam, const RefPtr<SvgBaseDeclaration>& parent, bool useBox = true) override;
-    void AppendChild(const RefPtr<SvgNode>& child) override;
+  void SetAttr(const std::string &name, const std::string &value) override;
+  RefPtr<RenderNode> CreateRender(const LayoutParam &layoutParam,
+                                  const RefPtr<SvgBaseDeclaration> &parent,
+                                  bool useBox = true) override;
+  void AppendChild(const RefPtr<SvgNode> &child) override;
 
-    RefPtr<Component> GetComponent() const override
-    {
-        return component_;
-    }
+  RefPtr<Component> GetComponent() const override { return component_; }
 
 private:
-    RefPtr<SvgFeColorMatrixComponent> component_;
+  RefPtr<SvgFeColorMatrixComponent> component_;
 };
 
 } // namespace OHOS::Ace

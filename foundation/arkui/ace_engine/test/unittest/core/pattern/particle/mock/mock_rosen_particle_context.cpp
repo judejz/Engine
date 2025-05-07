@@ -17,14 +17,13 @@
 
 namespace OHOS::Ace::NG {
 void RosenRenderParticle::UpdateDisturbance(
-    const RefPtr<FrameNode>& frameNode, const std::vector<ParticleDisturbance>& disturbanceArray)
-{
-    return;
+    const RefPtr<FrameNode> &frameNode,
+    const std::vector<ParticleDisturbance> &disturbanceArray) {
+  return;
 }
 
 void RosenRenderParticle::updateEmitterPosition(
-    const RefPtr<FrameNode>& frameNode, std::vector<EmitterProperty>& props)
-{
-    return;
+    const RefPtr<FrameNode> &frameNode, std::vector<EmitterProperty> &props) {
+  return;
 }
 } // namespace OHOS::Ace::NG

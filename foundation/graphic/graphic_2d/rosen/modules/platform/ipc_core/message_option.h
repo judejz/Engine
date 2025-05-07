@@ -20,19 +20,19 @@
 namespace OHOS {
 class MessageOption {
 public:
-    enum {
-        TF_SYNC = 0x00,
-        TF_ASYNC = 0x01,
-        TF_STATUS_CODE = 0x08,
-        TF_ACCEPT_FDS = 0x10,
-        TF_WAIT_TIME = 0x4,
-    };
-    MessageOption(int flags = TF_SYNC, int waitTime = TF_WAIT_TIME);
-    ~MessageOption() = default;
-    void SetFlags(int flags);
-    int GetFlags() const;
-    void SetWaitTime(int waitTime);
-    int GetWaitTime() const;
+  enum {
+    TF_SYNC = 0x00,
+    TF_ASYNC = 0x01,
+    TF_STATUS_CODE = 0x08,
+    TF_ACCEPT_FDS = 0x10,
+    TF_WAIT_TIME = 0x4,
+  };
+  MessageOption(int flags = TF_SYNC, int waitTime = TF_WAIT_TIME);
+  ~MessageOption() = default;
+  void SetFlags(int flags);
+  int GetFlags() const;
+  void SetWaitTime(int waitTime);
+  int GetWaitTime() const;
 };
 using MessageOptionPtr = std::shared_ptr<MessageOption>;
 } // namespace OHOS

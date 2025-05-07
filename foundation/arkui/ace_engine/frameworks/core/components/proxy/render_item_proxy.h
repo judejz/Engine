@@ -21,13 +21,13 @@
 namespace OHOS::Ace {
 
 class RenderItemProxy : public RenderProxy {
-    DECLARE_ACE_TYPE(RenderItemProxy, RenderProxy);
+  DECLARE_ACE_TYPE(RenderItemProxy, RenderProxy);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
 private:
-    void OnChildRemoved(const RefPtr<RenderNode>& child) override;
+  void OnChildRemoved(const RefPtr<RenderNode> &child) override;
 };
 
 } // namespace OHOS::Ace

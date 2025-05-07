@@ -21,19 +21,18 @@
 namespace OHOS::Ace::NG {
 
 bool CustomNodePattern::OnDirtyLayoutWrapperSwap(
-    const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config)
-{
-    CHECK_NULL_RETURN(dirty, false);
-    auto host = GetHost();
-    CHECK_NULL_RETURN(host, false);
-    auto customNodeLayoutAlgorithm =
-        DynamicCast<CustomNodeLayoutAlgorithm>(dirty->GetLayoutAlgorithm()->GetLayoutAlgorithm());
-    CHECK_NULL_RETURN(customNodeLayoutAlgorithm, false);
-    auto uiNode = customNodeLayoutAlgorithm->MoveBuildItem();
-    CHECK_NULL_RETURN(uiNode, false);
-    uiNode->MountToParent(host);
-    renderFunction_ = nullptr;
-    return false;
+    const RefPtr<LayoutWrapper> &dirty, const DirtySwapConfig &config) {
+  CHECK_NULL_RETURN(dirty, false);
+  auto host = GetHost();
+  CHECK_NULL_RETURN(host, false);
+  auto customNodeLayoutAlgorithm = DynamicCast<CustomNodeLayoutAlgorithm>(
+      dirty->GetLayoutAlgorithm()->GetLayoutAlgorithm());
+  CHECK_NULL_RETURN(customNodeLayoutAlgorithm, false);
+  auto uiNode = customNodeLayoutAlgorithm->MoveBuildItem();
+  CHECK_NULL_RETURN(uiNode, false);
+  uiNode->MountToParent(host);
+  renderFunction_ = nullptr;
+  return false;
 }
 
 } // namespace OHOS::Ace::NG

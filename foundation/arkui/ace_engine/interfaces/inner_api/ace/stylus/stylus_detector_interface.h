@@ -23,47 +23,55 @@
 
 namespace OHOS::Ace {
 struct NotifyInfo {
-    int componentId;
-    int x;
-    int y;
-    std::string bundleName;
+  int componentId;
+  int x;
+  int y;
+  std::string bundleName;
 };
 
 struct ResultData {
-    int errorCode;
-    std::string errorMessage;
-    std::string resultData;
+  int errorCode;
+  std::string errorMessage;
+  std::string resultData;
 };
 
-enum CommandType { COMMAND_REQUEST_FOCUS, COMMAND_CLEAR_HIT, COMMAND_SET_TEXT, COMMAND_GET_TEXT, COMMAND_INVALID };
+enum CommandType {
+  COMMAND_REQUEST_FOCUS,
+  COMMAND_CLEAR_HIT,
+  COMMAND_SET_TEXT,
+  COMMAND_GET_TEXT,
+  COMMAND_INVALID
+};
 
 struct Command {
-    CommandType commandType;
+  CommandType commandType;
 };
 
 class IAceStylusCallback {
 public:
-    virtual ~IAceStylusCallback() = default;
-    virtual void Callback(ResultData resultData) = 0;
+  virtual ~IAceStylusCallback() = default;
+  virtual void Callback(ResultData resultData) = 0;
 };
 
 class IStylusDetectorCallback {
 public:
-    virtual ~IStylusDetectorCallback() = default;
-    virtual void OnDetector(
-        const CommandType& command, std::string args, std::shared_ptr<IAceStylusCallback> callback);
+  virtual ~IStylusDetectorCallback() = default;
+  virtual void OnDetector(const CommandType &command, std::string args,
+                          std::shared_ptr<IAceStylusCallback> callback);
 };
 
 class StylusDetectorInterface {
 public:
-    virtual bool IsEnable() = 0;
-    virtual bool RegisterStylusInteractionListener(const std::string& bundleName,
-        const std::shared_ptr<IStylusDetectorCallback>& callback) = 0;
-    virtual void UnRegisterStylusInteractionListener(const std::string& bundleName) = 0;
-    virtual bool Notify(const NotifyInfo& notifyInfo) = 0;
+  virtual bool IsEnable() = 0;
+  virtual bool RegisterStylusInteractionListener(
+      const std::string &bundleName,
+      const std::shared_ptr<IStylusDetectorCallback> &callback) = 0;
+  virtual void
+  UnRegisterStylusInteractionListener(const std::string &bundleName) = 0;
+  virtual bool Notify(const NotifyInfo &notifyInfo) = 0;
 
 protected:
-    virtual ~StylusDetectorInterface() {}
+  virtual ~StylusDetectorInterface() {}
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_STYLUS_STYLUS_DETECTOR_INTERFACE_H

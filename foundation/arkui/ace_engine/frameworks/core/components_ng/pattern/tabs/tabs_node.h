@@ -31,136 +31,110 @@ constexpr int32_t TAB_BAR_INDEX = 2;
 class InspectorFilter;
 
 class ACE_EXPORT TabsNode : public GroupNode {
-    DECLARE_ACE_TYPE(TabsNode, GroupNode);
+  DECLARE_ACE_TYPE(TabsNode, GroupNode);
 
 public:
-    TabsNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot = false)
-        : GroupNode(tag, nodeId, pattern, isRoot)
-    {}
-    ~TabsNode() override = default;
-    void AddChildToGroup(const RefPtr<UINode>& child, int32_t slot = DEFAULT_NODE_SLOT) override;
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
+  TabsNode(const std::string &tag, int32_t nodeId,
+           const RefPtr<Pattern> &pattern, bool isRoot = false)
+      : GroupNode(tag, nodeId, pattern, isRoot) {}
+  ~TabsNode() override = default;
+  void AddChildToGroup(const RefPtr<UINode> &child,
+                       int32_t slot = DEFAULT_NODE_SLOT) override;
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
 
-    bool HasSwiperNode() const
-    {
-        return swiperId_.has_value();
-    }
+  bool HasSwiperNode() const { return swiperId_.has_value(); }
 
-    bool HasTabBarNode() const
-    {
-        return tabBarId_.has_value();
-    }
+  bool HasTabBarNode() const { return tabBarId_.has_value(); }
 
-    bool HasDividerNode() const
-    {
-        return dividerId_.has_value();
-    }
+  bool HasDividerNode() const { return dividerId_.has_value(); }
 
-    bool HasSelectedMaskNode() const
-    {
-        return selectedMaskId_.has_value();
-    }
+  bool HasSelectedMaskNode() const { return selectedMaskId_.has_value(); }
 
-    bool HasUnselectedMaskNode() const
-    {
-        return unselectedMaskId_.has_value();
-    }
+  bool HasUnselectedMaskNode() const { return unselectedMaskId_.has_value(); }
 
-    int32_t GetSwiperId()
-    {
-        if (!swiperId_.has_value()) {
-            swiperId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return swiperId_.value();
+  int32_t GetSwiperId() {
+    if (!swiperId_.has_value()) {
+      swiperId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return swiperId_.value();
+  }
 
-    int32_t GetDividerId()
-    {
-        if (!dividerId_.has_value()) {
-            dividerId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return dividerId_.value();
+  int32_t GetDividerId() {
+    if (!dividerId_.has_value()) {
+      dividerId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return dividerId_.value();
+  }
 
-    int32_t GetTabBarId()
-    {
-        if (!tabBarId_.has_value()) {
-            tabBarId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return tabBarId_.value();
+  int32_t GetTabBarId() {
+    if (!tabBarId_.has_value()) {
+      tabBarId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
-	
-    int32_t GetSelectedMaskId()
-    {
-        if (!selectedMaskId_.has_value()) {
-            selectedMaskId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return selectedMaskId_.value();
-    }
+    return tabBarId_.value();
+  }
 
-    int32_t GetUnselectedMaskId()
-    {
-        if (!unselectedMaskId_.has_value()) {
-            unselectedMaskId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return unselectedMaskId_.value();
+  int32_t GetSelectedMaskId() {
+    if (!selectedMaskId_.has_value()) {
+      selectedMaskId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return selectedMaskId_.value();
+  }
 
-    RefPtr<UINode> GetBuilderByContentId(int32_t tabContentId, const RefPtr<UINode>& builderNode)
-    {
-        auto iter = builderNode_.find(tabContentId);
-        if (iter == builderNode_.end()) {
-            builderNode_.try_emplace(tabContentId, builderNode);
-            return nullptr;
-        }
-        auto result = iter->second;
-        iter->second = builderNode;
-        return result;
+  int32_t GetUnselectedMaskId() {
+    if (!unselectedMaskId_.has_value()) {
+      unselectedMaskId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return unselectedMaskId_.value();
+  }
 
-    void RemoveBuilderByContentId(int32_t tabContentId)
-    {
-        builderNode_.erase(tabContentId);
+  RefPtr<UINode> GetBuilderByContentId(int32_t tabContentId,
+                                       const RefPtr<UINode> &builderNode) {
+    auto iter = builderNode_.find(tabContentId);
+    if (iter == builderNode_.end()) {
+      builderNode_.try_emplace(tabContentId, builderNode);
+      return nullptr;
     }
+    auto result = iter->second;
+    iter->second = builderNode;
+    return result;
+  }
 
-    RefPtr<UINode> GetTabBar()
-    {
-        return GetChildAtIndex(TAB_BAR_INDEX);
-    }
+  void RemoveBuilderByContentId(int32_t tabContentId) {
+    builderNode_.erase(tabContentId);
+  }
 
-    RefPtr<UINode> GetTabs()
-    {
-        return GetChildAtIndex(SWIPER_INDEX);
-    }
+  RefPtr<UINode> GetTabBar() { return GetChildAtIndex(TAB_BAR_INDEX); }
 
-    RefPtr<UINode> GetDivider()
-    {
-        return GetChildAtIndex(DIVIDER_INDEX);
-    }
+  RefPtr<UINode> GetTabs() { return GetChildAtIndex(SWIPER_INDEX); }
+
+  RefPtr<UINode> GetDivider() { return GetChildAtIndex(DIVIDER_INDEX); }
 
 private:
-    bool Scrollable() const;
-    int32_t GetAnimationDuration() const;
-    TabBarMode GetTabBarMode() const;
-    Dimension GetBarWidth() const;
-    Dimension GetBarHeight() const;
-    bool GetBarAdaptiveHeight() const;
-    Color GetBarBackgroundColor() const;
-    BlurStyle GetBarBackgroundBlurStyle() const;
-    int32_t GetIndex() const;
-    bool GetFadingEdge() const;
-    BarGridColumnOptions GetBarGridAlign() const;
-    ScrollableBarModeOptions GetScrollableBarModeOptions() const;
-    std::string GetAnimationMode() const;
-    std::string GetEdgeEffect() const;
+  bool Scrollable() const;
+  int32_t GetAnimationDuration() const;
+  TabBarMode GetTabBarMode() const;
+  Dimension GetBarWidth() const;
+  Dimension GetBarHeight() const;
+  bool GetBarAdaptiveHeight() const;
+  Color GetBarBackgroundColor() const;
+  BlurStyle GetBarBackgroundBlurStyle() const;
+  int32_t GetIndex() const;
+  bool GetFadingEdge() const;
+  BarGridColumnOptions GetBarGridAlign() const;
+  ScrollableBarModeOptions GetScrollableBarModeOptions() const;
+  std::string GetAnimationMode() const;
+  std::string GetEdgeEffect() const;
 
-    std::optional<int32_t> swiperId_;
-    std::optional<int32_t> tabBarId_;
-    std::optional<int32_t> dividerId_;
-    std::optional<int32_t> selectedMaskId_;
-    std::optional<int32_t> unselectedMaskId_;
-    std::set<int32_t> swiperChildren_;
-    std::map<int32_t, RefPtr<UINode>> builderNode_; // Key is id of TabContent, value is id of builder of TabBar.
+  std::optional<int32_t> swiperId_;
+  std::optional<int32_t> tabBarId_;
+  std::optional<int32_t> dividerId_;
+  std::optional<int32_t> selectedMaskId_;
+  std::optional<int32_t> unselectedMaskId_;
+  std::set<int32_t> swiperChildren_;
+  std::map<int32_t, RefPtr<UINode>>
+      builderNode_; // Key is id of TabContent, value is id of builder of
+                    // TabBar.
 };
 
 } // namespace OHOS::Ace::NG

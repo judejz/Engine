@@ -19,19 +19,18 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/marquee/marquee_pattern.h"
 namespace OHOS::Ace::NG {
-std::string MarqueeAccessibilityProperty::GetText() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, "");
-    auto textChild = AceType::DynamicCast<FrameNode>(frameNode->GetChildren().front());
-    CHECK_NULL_RETURN(textChild, "");
-    auto textLayoutProperty = textChild->GetLayoutProperty<TextLayoutProperty>();
-    CHECK_NULL_RETURN(textLayoutProperty, "");
-    return textLayoutProperty->GetContent().value_or("");
+std::string MarqueeAccessibilityProperty::GetText() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, "");
+  auto textChild =
+      AceType::DynamicCast<FrameNode>(frameNode->GetChildren().front());
+  CHECK_NULL_RETURN(textChild, "");
+  auto textLayoutProperty = textChild->GetLayoutProperty<TextLayoutProperty>();
+  CHECK_NULL_RETURN(textLayoutProperty, "");
+  return textLayoutProperty->GetContent().value_or("");
 }
 
-std::string MarqueeAccessibilityProperty::GetGroupText(bool) const
-{
-    return GetText();
+std::string MarqueeAccessibilityProperty::GetGroupText(bool) const {
+  return GetText();
 }
 } // namespace OHOS::Ace::NG

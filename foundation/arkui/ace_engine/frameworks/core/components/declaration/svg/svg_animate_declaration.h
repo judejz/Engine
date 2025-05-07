@@ -23,204 +23,205 @@
 namespace OHOS::Ace {
 
 struct SvgAnimateAttribute : Attribute {
-    std::string attributeName;
-    int32_t begin = 0;
-    int32_t dur = 0;
-    int32_t end = 0;
-    int32_t repeatCount = 1;
-    std::string fillMode;
-    std::string calcMode;
-    std::vector<std::string> values;
-    std::vector<double> keyTimes;
-    std::vector<std::string> keySplines;
-    std::string from;
-    std::string to;
-    std::vector<std::string> keyPoints;
-    std::string path;
-    std::string rotate;
-    std::string transformType;
+  std::string attributeName;
+  int32_t begin = 0;
+  int32_t dur = 0;
+  int32_t end = 0;
+  int32_t repeatCount = 1;
+  std::string fillMode;
+  std::string calcMode;
+  std::vector<std::string> values;
+  std::vector<double> keyTimes;
+  std::vector<std::string> keySplines;
+  std::string from;
+  std::string to;
+  std::vector<std::string> keyPoints;
+  std::string path;
+  std::string rotate;
+  std::string transformType;
 };
 
 class SvgAnimateDeclaration : public Declaration {
-    DECLARE_ACE_TYPE(SvgAnimateDeclaration, Declaration);
+  DECLARE_ACE_TYPE(SvgAnimateDeclaration, Declaration);
 
 public:
-    SvgAnimateDeclaration() = default;
-    ~SvgAnimateDeclaration() override = default;
+  SvgAnimateDeclaration() = default;
+  ~SvgAnimateDeclaration() override = default;
 
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
 
-    void SetAttributeName(const std::string& attributeName)
-    {
-        auto& attribute = MaybeResetAttribute<SvgAnimateAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.attributeName = attributeName;
-    }
+  void SetAttributeName(const std::string &attributeName) {
+    auto &attribute = MaybeResetAttribute<SvgAnimateAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.attributeName = attributeName;
+  }
 
-    const std::string& GetAttributeName() const
-    {
-        auto& attribute = static_cast<SvgAnimateAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.attributeName;
-    }
+  const std::string &GetAttributeName() const {
+    auto &attribute = static_cast<SvgAnimateAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.attributeName;
+  }
 
-    void SetBegin(int32_t begin)
-    {
-        auto& attribute = MaybeResetAttribute<SvgAnimateAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.begin = begin;
-    }
+  void SetBegin(int32_t begin) {
+    auto &attribute = MaybeResetAttribute<SvgAnimateAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.begin = begin;
+  }
 
-    int32_t GetBegin() const
-    {
-        auto& attribute = static_cast<SvgAnimateAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.begin;
-    }
+  int32_t GetBegin() const {
+    auto &attribute = static_cast<SvgAnimateAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.begin;
+  }
 
-    void SetDur(int32_t dur)
-    {
-        auto& attribute = MaybeResetAttribute<SvgAnimateAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.dur = dur;
-    }
+  void SetDur(int32_t dur) {
+    auto &attribute = MaybeResetAttribute<SvgAnimateAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.dur = dur;
+  }
 
-    int32_t GetDur() const
-    {
-        auto& attribute = static_cast<SvgAnimateAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.dur;
-    }
+  int32_t GetDur() const {
+    auto &attribute = static_cast<SvgAnimateAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.dur;
+  }
 
-    void SetEnd(int32_t end)
-    {
-        auto& attribute = MaybeResetAttribute<SvgAnimateAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.end = end;
-    }
+  void SetEnd(int32_t end) {
+    auto &attribute = MaybeResetAttribute<SvgAnimateAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.end = end;
+  }
 
-    int32_t GetEnd() const
-    {
-        auto& attribute = static_cast<SvgAnimateAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.end;
-    }
+  int32_t GetEnd() const {
+    auto &attribute = static_cast<SvgAnimateAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.end;
+  }
 
-    void SetRepeatCount(int32_t repeatCount)
-    {
-        auto& attribute = MaybeResetAttribute<SvgAnimateAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.repeatCount = repeatCount;
-    }
+  void SetRepeatCount(int32_t repeatCount) {
+    auto &attribute = MaybeResetAttribute<SvgAnimateAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.repeatCount = repeatCount;
+  }
 
-    int32_t GetRepeatCount() const
-    {
-        auto& attribute = static_cast<SvgAnimateAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.repeatCount;
-    }
+  int32_t GetRepeatCount() const {
+    auto &attribute = static_cast<SvgAnimateAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.repeatCount;
+  }
 
-    void SetFillMode(const std::string& fillMode)
-    {
-        auto& attribute = MaybeResetAttribute<SvgAnimateAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.fillMode = fillMode;
-    }
+  void SetFillMode(const std::string &fillMode) {
+    auto &attribute = MaybeResetAttribute<SvgAnimateAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.fillMode = fillMode;
+  }
 
-    const std::string& GetFillMode() const
-    {
-        auto& attribute = static_cast<SvgAnimateAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.fillMode;
-    }
+  const std::string &GetFillMode() const {
+    auto &attribute = static_cast<SvgAnimateAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.fillMode;
+  }
 
-    void SetCalcMode(const std::string& calcMode)
-    {
-        auto& attribute = MaybeResetAttribute<SvgAnimateAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.calcMode = calcMode;
-    }
+  void SetCalcMode(const std::string &calcMode) {
+    auto &attribute = MaybeResetAttribute<SvgAnimateAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.calcMode = calcMode;
+  }
 
-    const std::string& GetCalcMode() const
-    {
-        auto& attribute = static_cast<SvgAnimateAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.calcMode;
-    }
+  const std::string &GetCalcMode() const {
+    auto &attribute = static_cast<SvgAnimateAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.calcMode;
+  }
 
-    const std::vector<std::string>& GetValues() const
-    {
-        auto& attribute = static_cast<SvgAnimateAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.values;
-    }
+  const std::vector<std::string> &GetValues() const {
+    auto &attribute = static_cast<SvgAnimateAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.values;
+  }
 
-    const std::vector<double>& GetKeyTimes() const
-    {
-        auto& attribute = static_cast<SvgAnimateAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.keyTimes;
-    }
+  const std::vector<double> &GetKeyTimes() const {
+    auto &attribute = static_cast<SvgAnimateAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.keyTimes;
+  }
 
-    const std::vector<std::string>& GetKeySplines() const
-    {
-        auto& attribute = static_cast<SvgAnimateAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.keySplines;
-    }
+  const std::vector<std::string> &GetKeySplines() const {
+    auto &attribute = static_cast<SvgAnimateAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.keySplines;
+  }
 
-    const std::string& GetFrom() const
-    {
-        auto& attribute = static_cast<SvgAnimateAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.from;
-    }
+  const std::string &GetFrom() const {
+    auto &attribute = static_cast<SvgAnimateAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.from;
+  }
 
-    void SetFrom(const std::string& from)
-    {
-        auto& attribute = MaybeResetAttribute<SvgAnimateAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.from = from;
-    }
+  void SetFrom(const std::string &from) {
+    auto &attribute = MaybeResetAttribute<SvgAnimateAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.from = from;
+  }
 
-    const std::string& GetTo() const
-    {
-        auto& attribute = static_cast<SvgAnimateAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.to;
-    }
+  const std::string &GetTo() const {
+    auto &attribute = static_cast<SvgAnimateAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.to;
+  }
 
-    void SetTo(const std::string& to)
-    {
-        auto& attribute = MaybeResetAttribute<SvgAnimateAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.to = to;
-    }
+  void SetTo(const std::string &to) {
+    auto &attribute = MaybeResetAttribute<SvgAnimateAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.to = to;
+  }
 
-    const std::string& GetPath() const
-    {
-        auto& attribute = static_cast<SvgAnimateAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.path;
-    }
+  const std::string &GetPath() const {
+    auto &attribute = static_cast<SvgAnimateAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.path;
+  }
 
-    void SetPath(const std::string& path)
-    {
-        auto& attribute = MaybeResetAttribute<SvgAnimateAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.path = path;
-    }
+  void SetPath(const std::string &path) {
+    auto &attribute = MaybeResetAttribute<SvgAnimateAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.path = path;
+  }
 
-    const std::string& GetRotate() const
-    {
-        auto& attribute = static_cast<SvgAnimateAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.rotate;
-    }
+  const std::string &GetRotate() const {
+    auto &attribute = static_cast<SvgAnimateAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.rotate;
+  }
 
-    void SetRotate(const std::string& rotate)
-    {
-        auto& attribute = MaybeResetAttribute<SvgAnimateAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.rotate = rotate;
-    }
+  void SetRotate(const std::string &rotate) {
+    auto &attribute = MaybeResetAttribute<SvgAnimateAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.rotate = rotate;
+  }
 
-    const std::vector<std::string>& GetKeyPoints() const
-    {
-        auto& attribute = static_cast<SvgAnimateAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.keyPoints;
-    }
+  const std::vector<std::string> &GetKeyPoints() const {
+    auto &attribute = static_cast<SvgAnimateAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.keyPoints;
+  }
 
-    const std::string& GetTransformType() const
-    {
-        auto& attribute = static_cast<SvgAnimateAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.transformType;
-    }
+  const std::string &GetTransformType() const {
+    auto &attribute = static_cast<SvgAnimateAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.transformType;
+  }
 
-    void SetTransformType(const std::string& transformType)
-    {
-        auto& attribute = MaybeResetAttribute<SvgAnimateAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.transformType = transformType;
-    }
+  void SetTransformType(const std::string &transformType) {
+    auto &attribute = MaybeResetAttribute<SvgAnimateAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.transformType = transformType;
+  }
 
 protected:
-    void InitSpecialized() override;
-    bool SetAnimateAttr(const std::pair<std::string, std::string>& attr);
+  void InitSpecialized() override;
+  bool SetAnimateAttr(const std::pair<std::string, std::string> &attr);
 };
 } // namespace OHOS::Ace
 

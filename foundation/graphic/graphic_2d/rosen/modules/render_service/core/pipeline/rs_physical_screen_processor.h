@@ -23,29 +23,30 @@ namespace OHOS {
 namespace Rosen {
 class RSPhysicalScreenProcessor : public RSProcessor {
 public:
-    static inline constexpr RSProcessorType Type = RSProcessorType::PHYSICAL_SCREEN_PROCESSOR;
-    RSProcessorType GetType() const override
-    {
-        return Type;
-    }
-    
-    RSPhysicalScreenProcessor();
-    ~RSPhysicalScreenProcessor() noexcept override;
+  static inline constexpr RSProcessorType Type =
+      RSProcessorType::PHYSICAL_SCREEN_PROCESSOR;
+  RSProcessorType GetType() const override { return Type; }
 
-    bool Init(RSDisplayRenderNode& node, int32_t offsetX, int32_t offsetY, ScreenId mirroredId,
-              std::shared_ptr<RSBaseRenderEngine> renderEngine) override;
-    void ProcessSurface(RSSurfaceRenderNode& node) override;
-    void ProcessDisplaySurface(RSDisplayRenderNode& node) override;
-    void ProcessRcdSurface(RSRcdSurfaceRenderNode& node) override;
-    void PostProcess() override;
+  RSPhysicalScreenProcessor();
+  ~RSPhysicalScreenProcessor() noexcept override;
+
+  bool Init(RSDisplayRenderNode &node, int32_t offsetX, int32_t offsetY,
+            ScreenId mirroredId,
+            std::shared_ptr<RSBaseRenderEngine> renderEngine) override;
+  void ProcessSurface(RSSurfaceRenderNode &node) override;
+  void ProcessDisplaySurface(RSDisplayRenderNode &node) override;
+  void ProcessRcdSurface(RSRcdSurfaceRenderNode &node) override;
+  void PostProcess() override;
+
 private:
-    void Redraw(const sptr<Surface>& surface, const std::vector<LayerInfoPtr>& layers);
-    uint32_t GetLayerLevel(uint32_t layerLevel) const;
-    void ClosePerf(uint32_t layerLevel);
-    void RequestPerf(uint32_t layerLevel);
+  void Redraw(const sptr<Surface> &surface,
+              const std::vector<LayerInfoPtr> &layers);
+  uint32_t GetLayerLevel(uint32_t layerLevel) const;
+  void ClosePerf(uint32_t layerLevel);
+  void RequestPerf(uint32_t layerLevel);
 
-    std::unique_ptr<RSComposerAdapter> composerAdapter_ = nullptr;
-    std::vector<LayerInfoPtr> layers_;
+  std::unique_ptr<RSComposerAdapter> composerAdapter_ = nullptr;
+  std::vector<LayerInfoPtr> layers_;
 };
 } // namespace Rosen
 } // namespace OHOS

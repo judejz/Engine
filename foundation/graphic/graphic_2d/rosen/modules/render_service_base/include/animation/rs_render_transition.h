@@ -25,31 +25,32 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSRenderTransition : public RSRenderAnimation {
 public:
-    RSRenderTransition(
-        AnimationId id, const std::vector<std::shared_ptr<RSRenderTransitionEffect>>& effects, bool isTransitionIn);
+  RSRenderTransition(
+      AnimationId id,
+      const std::vector<std::shared_ptr<RSRenderTransitionEffect>> &effects,
+      bool isTransitionIn);
 
-    void DumpAnimationType(std::string& out) const override;
+  void DumpAnimationType(std::string &out) const override;
 
-    void SetInterpolator(const std::shared_ptr<RSInterpolator>& interpolator)
-    {
-        interpolator_ = interpolator;
-    }
+  void SetInterpolator(const std::shared_ptr<RSInterpolator> &interpolator) {
+    interpolator_ = interpolator;
+  }
 
-    bool Marshalling(Parcel& parcel) const override;
-    [[nodiscard]] static RSRenderTransition* Unmarshalling(Parcel& parcel);
+  bool Marshalling(Parcel &parcel) const override;
+  [[nodiscard]] static RSRenderTransition *Unmarshalling(Parcel &parcel);
 
 protected:
-    bool ParseParam(Parcel& parcel) override;
-    void OnAnimate(float fraction) override;
-    void OnAttach() override;
-    void OnDetach() override;
+  bool ParseParam(Parcel &parcel) override;
+  void OnAnimate(float fraction) override;
+  void OnAttach() override;
+  void OnDetach() override;
 
-    std::vector<std::shared_ptr<RSRenderTransitionEffect>> effects_;
-    std::shared_ptr<RSInterpolator> interpolator_ { RSInterpolator::DEFAULT };
+  std::vector<std::shared_ptr<RSRenderTransitionEffect>> effects_;
+  std::shared_ptr<RSInterpolator> interpolator_{RSInterpolator::DEFAULT};
 
 private:
-    RSRenderTransition() = default;
-    bool isTransitionIn_ { false };
+  RSRenderTransition() = default;
+  bool isTransitionIn_{false};
 };
 } // namespace Rosen
 } // namespace OHOS

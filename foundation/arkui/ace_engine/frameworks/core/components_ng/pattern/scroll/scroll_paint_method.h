@@ -23,42 +23,38 @@
 namespace OHOS::Ace::NG {
 
 class ScrollPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(ScrollPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(ScrollPaintMethod, NodePaintMethod)
 
 public:
-    ScrollPaintMethod() = default;
-    ~ScrollPaintMethod() override = default;
+  ScrollPaintMethod() = default;
+  ~ScrollPaintMethod() override = default;
 
-    CanvasDrawFunction GetForegroundDrawFunction(PaintWrapper* paintWrapper) override;
+  CanvasDrawFunction
+  GetForegroundDrawFunction(PaintWrapper *paintWrapper) override;
 
-    void SetScrollBar(WeakPtr<ScrollBar>&& scrollBar)
-    {
-        scrollBar_ = scrollBar;
-    }
+  void SetScrollBar(WeakPtr<ScrollBar> &&scrollBar) { scrollBar_ = scrollBar; }
 
-    void SetEdgeEffect(WeakPtr<ScrollEdgeEffect>&& edgeEffect)
-    {
-        edgeEffect_ = edgeEffect;
-    }
+  void SetEdgeEffect(WeakPtr<ScrollEdgeEffect> &&edgeEffect) {
+    edgeEffect_ = edgeEffect;
+  }
 
-    void SetScrollBarOverlayModifier(WeakPtr<ScrollBarOverlayModifier>&& scrollBarOverlayModifier)
-    {
-        scrollBarOverlayModifier_ = scrollBarOverlayModifier;
-    }
+  void SetScrollBarOverlayModifier(
+      WeakPtr<ScrollBarOverlayModifier> &&scrollBarOverlayModifier) {
+    scrollBarOverlayModifier_ = scrollBarOverlayModifier;
+  }
 
-    RefPtr<Modifier> GetOverlayModifier(PaintWrapper* paintWrapper) override
-    {
-        return scrollBarOverlayModifier_.Upgrade();
-    }
+  RefPtr<Modifier> GetOverlayModifier(PaintWrapper *paintWrapper) override {
+    return scrollBarOverlayModifier_.Upgrade();
+  }
 
-    void UpdateOverlayModifier(PaintWrapper* paintWrapper) override;
+  void UpdateOverlayModifier(PaintWrapper *paintWrapper) override;
 
 private:
-    void PaintScrollEffect(RSCanvas& canvas, PaintWrapper* paintWrapper) const;
+  void PaintScrollEffect(RSCanvas &canvas, PaintWrapper *paintWrapper) const;
 
-    WeakPtr<ScrollBar> scrollBar_;
-    WeakPtr<ScrollEdgeEffect> edgeEffect_;
-    WeakPtr<ScrollBarOverlayModifier> scrollBarOverlayModifier_;
+  WeakPtr<ScrollBar> scrollBar_;
+  WeakPtr<ScrollEdgeEffect> edgeEffect_;
+  WeakPtr<ScrollBarOverlayModifier> scrollBarOverlayModifier_;
 };
 } // namespace OHOS::Ace::NG
 

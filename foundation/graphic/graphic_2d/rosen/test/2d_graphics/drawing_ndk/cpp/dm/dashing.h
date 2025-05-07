@@ -17,44 +17,44 @@
 #include "test_base.h"
 
 struct Dashings {
-    float finalX = (600);
-    float finalY = (0);
-    float phase = (0);
-    float startX = (0);
-    float startY = (0);
+  float finalX = (600);
+  float finalY = (0);
+  float phase = (0);
+  float startX = (0);
+  float startY = (0);
 };
 
 class Dashing : public TestBase {
 public:
-    Dashing();
-    ~Dashing() override;
+  Dashing();
+  ~Dashing() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas *canvas) override;
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
 };
 
 class Dashing2 : public TestBase {
 public:
-    Dashing2();
-    ~Dashing2() override;
+  Dashing2();
+  ~Dashing2() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas *canvas) override;
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
 };
 
 class Dashing4 : public TestBase {
 public:
-    Dashing4();
-    ~Dashing4() override;
+  Dashing4();
+  ~Dashing4() override;
 
 protected:
-    struct Intervals {
-        int fOnInterval;
-        int fOffInterval;
-    };
-    void OnTestFunction(OH_Drawing_Canvas *canvas) override;
-    void DashingNum(OH_Drawing_Canvas *canvas, OH_Drawing_Pen *pen);
-    void DashingTow(OH_Drawing_Canvas *canvas, OH_Drawing_Pen *pen);
-    void DashingThree(OH_Drawing_Canvas *canvas, OH_Drawing_Pen *pen);
+  struct Intervals {
+    int fOnInterval;
+    int fOffInterval;
+  };
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
+  void DashingNum(OH_Drawing_Canvas *canvas, OH_Drawing_Pen *pen);
+  void DashingTow(OH_Drawing_Canvas *canvas, OH_Drawing_Pen *pen);
+  void DashingThree(OH_Drawing_Canvas *canvas, OH_Drawing_Pen *pen);
 };
 #endif // DASHING_H

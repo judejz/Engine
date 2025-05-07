@@ -21,19 +21,19 @@
 
 namespace OHOS::Ace::NG {
 class MarqueeAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(MarqueeAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(MarqueeAccessibilityProperty, AccessibilityProperty);
 
 public:
-    MarqueeAccessibilityProperty() = default;
+  MarqueeAccessibilityProperty() = default;
 
-    ~MarqueeAccessibilityProperty() override = default;
+  ~MarqueeAccessibilityProperty() override = default;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
-    std::string GetGroupText(bool forceGetChildren = false) const override;
+  std::string GetGroupText(bool forceGetChildren = false) const override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(MarqueeAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(MarqueeAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 #endif

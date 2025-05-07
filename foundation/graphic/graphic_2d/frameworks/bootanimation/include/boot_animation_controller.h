@@ -23,19 +23,19 @@
 namespace OHOS {
 class BootAnimationController {
 public:
-    void Start();
+  void Start();
 
 private:
-    void WaitRenderServiceInit() const;
-    std::string GetConfigFilePath();
-    void CreateDefaultBootConfig();
-    BootStrategyType GetBootType() const;
+  void WaitRenderServiceInit() const;
+  std::string GetConfigFilePath();
+  void CreateDefaultBootConfig();
+  BootStrategyType GetBootType() const;
 
-    int32_t duration_ = 60;
-    bool isMultiDisplay_ = false;
-    bool isCompatible_ = false;
-    std::vector<BootAnimationConfig> animationConfigs_;
-    std::shared_ptr<BootAnimationStrategy> strategy_;
+  int32_t duration_ = 60;
+  bool isMultiDisplay_ = false;
+  bool isCompatible_ = false;
+  std::vector<BootAnimationConfig> animationConfigs_;
+  std::shared_ptr<BootAnimationStrategy> strategy_;
 };
 } // namespace OHOS
 

@@ -22,22 +22,19 @@
 namespace OHOS::Ace {
 
 class BilateralSpringAdapter : public SimpleSpringAdapter {
-    DECLARE_ACE_TYPE(BilateralSpringAdapter, SimpleSpringAdapter);
+  DECLARE_ACE_TYPE(BilateralSpringAdapter, SimpleSpringAdapter);
 
 public:
-    int32_t GetControlIndex() const override
-    {
-        return nodes_.size() / 2;
-    }
+  int32_t GetControlIndex() const override { return nodes_.size() / 2; }
 
-    double ResetControl(int32_t delta);
+  double ResetControl(int32_t delta);
 
-    void FlushAnimation() override;
+  void FlushAnimation() override;
 
-    void SetDeltaValue(double delta) override;
+  void SetDeltaValue(double delta) override;
 
 private:
-    void MoveNode(const RefPtr<SpringNode>& srcNode, int32_t dstIndex);
+  void MoveNode(const RefPtr<SpringNode> &srcNode, int32_t dstIndex);
 };
 
 } // namespace OHOS::Ace

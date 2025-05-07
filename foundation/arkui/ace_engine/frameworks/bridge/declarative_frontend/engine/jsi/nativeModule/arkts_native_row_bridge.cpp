@@ -18,126 +18,134 @@
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
 
 namespace OHOS::Ace::NG {
-ArkUINativeModuleValue RowBridge::SetAlignItems(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> alignItemsArg = runtimeCallInfo->GetCallArgRef(1);
-    auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
-    if (alignItemsArg->IsNumber()) {
-        int32_t alignItems = alignItemsArg->Int32Value(vm);
-        if ((alignItems == static_cast<int32_t>(FlexAlign::FLEX_START)) ||
-            (alignItems == static_cast<int32_t>(FlexAlign::FLEX_END)) ||
-            (alignItems == static_cast<int32_t>(FlexAlign::CENTER)) ||
-            (alignItems == static_cast<int32_t>(FlexAlign::STRETCH))) {
-            GetArkUINodeModifiers()->getRowModifier()->setRowAlignItems(nativeNode, alignItems);
-        } else if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_TEN)) {
-            GetArkUINodeModifiers()->getRowModifier()->resetRowAlignItems(nativeNode);
-        }
-    } else {
-        GetArkUINodeModifiers()->getRowModifier()->resetRowAlignItems(nativeNode);
+ArkUINativeModuleValue
+RowBridge::SetAlignItems(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
+  Local<JSValueRef> alignItemsArg = runtimeCallInfo->GetCallArgRef(1);
+  auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
+  if (alignItemsArg->IsNumber()) {
+    int32_t alignItems = alignItemsArg->Int32Value(vm);
+    if ((alignItems == static_cast<int32_t>(FlexAlign::FLEX_START)) ||
+        (alignItems == static_cast<int32_t>(FlexAlign::FLEX_END)) ||
+        (alignItems == static_cast<int32_t>(FlexAlign::CENTER)) ||
+        (alignItems == static_cast<int32_t>(FlexAlign::STRETCH))) {
+      GetArkUINodeModifiers()->getRowModifier()->setRowAlignItems(nativeNode,
+                                                                  alignItems);
+    } else if (Container::GreatOrEqualAPIVersion(
+                   PlatformVersion::VERSION_TEN)) {
+      GetArkUINodeModifiers()->getRowModifier()->resetRowAlignItems(nativeNode);
     }
-    return panda::JSValueRef::Undefined(vm);
-}
-
-ArkUINativeModuleValue RowBridge::ResetAlignItems(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
+  } else {
     GetArkUINodeModifiers()->getRowModifier()->resetRowAlignItems(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+  }
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue RowBridge::SetJustifyContent(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> justifyContentArg = runtimeCallInfo->GetCallArgRef(1);
-    auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
-    if (justifyContentArg->IsNumber()) {
-        int32_t justifyContent = justifyContentArg->Int32Value(vm);
-        if ((justifyContent == static_cast<int32_t>(FlexAlign::FLEX_START)) ||
-            (justifyContent == static_cast<int32_t>(FlexAlign::FLEX_END)) ||
-            (justifyContent == static_cast<int32_t>(FlexAlign::CENTER)) ||
-            (justifyContent == static_cast<int32_t>(FlexAlign::SPACE_BETWEEN)) ||
-            (justifyContent == static_cast<int32_t>(FlexAlign::SPACE_AROUND)) ||
-            (justifyContent == static_cast<int32_t>(FlexAlign::SPACE_EVENLY))) {
-            GetArkUINodeModifiers()->getRowModifier()->setRowJustifyContent(nativeNode, justifyContent);
-        } else if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_TEN)) {
-            GetArkUINodeModifiers()->getRowModifier()->resetRowJustifyContent(nativeNode);
-        }
-    } else {
-        GetArkUINodeModifiers()->getRowModifier()->resetRowJustifyContent(nativeNode);
+ArkUINativeModuleValue
+RowBridge::ResetAlignItems(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getRowModifier()->resetRowAlignItems(nativeNode);
+  return panda::JSValueRef::Undefined(vm);
+}
+
+ArkUINativeModuleValue
+RowBridge::SetJustifyContent(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
+  Local<JSValueRef> justifyContentArg = runtimeCallInfo->GetCallArgRef(1);
+  auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
+  if (justifyContentArg->IsNumber()) {
+    int32_t justifyContent = justifyContentArg->Int32Value(vm);
+    if ((justifyContent == static_cast<int32_t>(FlexAlign::FLEX_START)) ||
+        (justifyContent == static_cast<int32_t>(FlexAlign::FLEX_END)) ||
+        (justifyContent == static_cast<int32_t>(FlexAlign::CENTER)) ||
+        (justifyContent == static_cast<int32_t>(FlexAlign::SPACE_BETWEEN)) ||
+        (justifyContent == static_cast<int32_t>(FlexAlign::SPACE_AROUND)) ||
+        (justifyContent == static_cast<int32_t>(FlexAlign::SPACE_EVENLY))) {
+      GetArkUINodeModifiers()->getRowModifier()->setRowJustifyContent(
+          nativeNode, justifyContent);
+    } else if (Container::GreatOrEqualAPIVersion(
+                   PlatformVersion::VERSION_TEN)) {
+      GetArkUINodeModifiers()->getRowModifier()->resetRowJustifyContent(
+          nativeNode);
     }
-    return panda::JSValueRef::Undefined(vm);
+  } else {
+    GetArkUINodeModifiers()->getRowModifier()->resetRowJustifyContent(
+        nativeNode);
+  }
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue RowBridge::ResetJustifyContent(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getRowModifier()->resetRowJustifyContent(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+RowBridge::ResetJustifyContent(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getRowModifier()->resetRowJustifyContent(nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue RowBridge::SetSpace(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> secondArg = runtimeCallInfo->GetCallArgRef(1);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    CalcDimension space;
-    ArkTSUtils::ParseJsDimensionVp(vm, secondArg, space, false);
-    if (LessNotEqual(space.Value(), 0.0)) {
-        GetArkUINodeModifiers()->getRowModifier()->resetRowSpace(nativeNode);
-        return panda::JSValueRef::Undefined(vm);
-    }
-    GetArkUINodeModifiers()->getRowModifier()->setRowSpace(nativeNode, space.Value(), static_cast<int>(space.Unit()));
-    return panda::JSValueRef::Undefined(vm);
-}
-
-ArkUINativeModuleValue RowBridge::ResetSpace(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+ArkUINativeModuleValue
+RowBridge::SetSpace(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  Local<JSValueRef> secondArg = runtimeCallInfo->GetCallArgRef(1);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  CalcDimension space;
+  ArkTSUtils::ParseJsDimensionVp(vm, secondArg, space, false);
+  if (LessNotEqual(space.Value(), 0.0)) {
     GetArkUINodeModifiers()->getRowModifier()->resetRowSpace(nativeNode);
     return panda::JSValueRef::Undefined(vm);
+  }
+  GetArkUINodeModifiers()->getRowModifier()->setRowSpace(
+      nativeNode, space.Value(), static_cast<int>(space.Unit()));
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue RowBridge::SetReverse(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::JSValueRef::Undefined(vm));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> secondArg = runtimeCallInfo->GetCallArgRef(1);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    auto hasValue = secondArg->IsBoolean();
-    if (!hasValue) {
-        GetArkUINodeModifiers()->getRowModifier()->setRowReverse(nativeNode, true);
-        return panda::JSValueRef::Undefined(vm);
-    }
-    auto isReverse = secondArg->ToBoolean(vm)->Value();
-    GetArkUINodeModifiers()->getRowModifier()->setRowReverse(nativeNode, isReverse);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+RowBridge::ResetSpace(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getRowModifier()->resetRowSpace(nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue RowBridge::ResetReverse(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::JSValueRef::Undefined(vm));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getRowModifier()->resetRowReverse(nativeNode);
+ArkUINativeModuleValue
+RowBridge::SetReverse(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::JSValueRef::Undefined(vm));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  Local<JSValueRef> secondArg = runtimeCallInfo->GetCallArgRef(1);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  auto hasValue = secondArg->IsBoolean();
+  if (!hasValue) {
+    GetArkUINodeModifiers()->getRowModifier()->setRowReverse(nativeNode, true);
     return panda::JSValueRef::Undefined(vm);
+  }
+  auto isReverse = secondArg->ToBoolean(vm)->Value();
+  GetArkUINodeModifiers()->getRowModifier()->setRowReverse(nativeNode,
+                                                           isReverse);
+  return panda::JSValueRef::Undefined(vm);
+}
+
+ArkUINativeModuleValue
+RowBridge::ResetReverse(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::JSValueRef::Undefined(vm));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getRowModifier()->resetRowReverse(nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
 
 } // namespace OHOS::Ace::NG

@@ -27,76 +27,69 @@ namespace OHOS::Ace::NG {
 using GetItemMainSizeByIndex = std::function<float(int32_t)>;
 
 class WaterFlowSections : public virtual AceType {
-    DECLARE_ACE_TYPE(WaterFlowSections, AceType)
+  DECLARE_ACE_TYPE(WaterFlowSections, AceType)
 public:
-    struct Section {
-        bool operator==(const Section& other) const
-        {
-            return itemsCount == other.itemsCount && crossCount == other.crossCount && columnsGap == other.columnsGap &&
-                   rowsGap == other.rowsGap && margin == other.margin;
-        }
-        bool operator!=(const Section& other) const
-        {
-            return !(*this == other);
-        }
+  struct Section {
+    bool operator==(const Section &other) const {
+      return itemsCount == other.itemsCount && crossCount == other.crossCount &&
+             columnsGap == other.columnsGap && rowsGap == other.rowsGap &&
+             margin == other.margin;
+    }
+    bool operator!=(const Section &other) const { return !(*this == other); }
 
-        bool OnlyCountDiff(const Section& other) const
-        {
-            return crossCount == other.crossCount && columnsGap == other.columnsGap && rowsGap == other.rowsGap &&
-                   margin == other.margin;
-        }
-
-        int32_t itemsCount = 0;
-        std::optional<int32_t> crossCount;
-        GetItemMainSizeByIndex onGetItemMainSizeByIndex;
-        std::optional<Dimension> columnsGap;
-        std::optional<Dimension> rowsGap;
-        std::optional<MarginProperty> margin;
-    };
-
-    WaterFlowSections() = default;
-    ~WaterFlowSections() override = default;
-    void SetOnDataChange(std::function<void(int32_t start)>&& func)
-    {
-        onSectionDataChange_ = func;
+    bool OnlyCountDiff(const Section &other) const {
+      return crossCount == other.crossCount && columnsGap == other.columnsGap &&
+             rowsGap == other.rowsGap && margin == other.margin;
     }
 
-    void NotifySectionChange(
-        int32_t start, int32_t deleteCount, const std::vector<WaterFlowSections::Section>& newSections);
+    int32_t itemsCount = 0;
+    std::optional<int32_t> crossCount;
+    GetItemMainSizeByIndex onGetItemMainSizeByIndex;
+    std::optional<Dimension> columnsGap;
+    std::optional<Dimension> rowsGap;
+    std::optional<MarginProperty> margin;
+  };
 
-    void SetNotifyDataChange(std::function<void(int32_t start, int32_t count)>&& func)
-    {
-        notifyDataChange_ = func;
-    }
+  WaterFlowSections() = default;
+  ~WaterFlowSections() override = default;
+  void SetOnDataChange(std::function<void(int32_t start)> &&func) {
+    onSectionDataChange_ = func;
+  }
 
-    /**
-     * @brief Change section data.
-     *
-     * @param start index of the first modified section.
-     * @param deleteCount number of sections to delete at index [start].
-     * @param newSections to insert at index [start].
-     */
-    void ChangeData(size_t start, size_t deleteCount, const std::vector<Section>& newSections);
+  void NotifySectionChange(
+      int32_t start, int32_t deleteCount,
+      const std::vector<WaterFlowSections::Section> &newSections);
 
-    // replace all sections from start
-    void ReplaceFrom(size_t start, const std::vector<Section>& newSections);
+  void SetNotifyDataChange(
+      std::function<void(int32_t start, int32_t count)> &&func) {
+    notifyDataChange_ = func;
+  }
 
-    const std::vector<Section>& GetSectionInfo() const
-    {
-        return sections_;
-    }
+  /**
+   * @brief Change section data.
+   *
+   * @param start index of the first modified section.
+   * @param deleteCount number of sections to delete at index [start].
+   * @param newSections to insert at index [start].
+   */
+  void ChangeData(size_t start, size_t deleteCount,
+                  const std::vector<Section> &newSections);
 
-    const std::vector<Section>& GetPrevSectionInfo() const
-    {
-        return prevSections_;
-    }
+  // replace all sections from start
+  void ReplaceFrom(size_t start, const std::vector<Section> &newSections);
+
+  const std::vector<Section> &GetSectionInfo() const { return sections_; }
+
+  const std::vector<Section> &GetPrevSectionInfo() const {
+    return prevSections_;
+  }
 
 private:
-    std::vector<Section> sections_;
-    // for comparing and handling special case
-    std::vector<Section> prevSections_;
-    std::function<void(int32_t start)> onSectionDataChange_;
-    std::function<void(int32_t start, int32_t count)> notifyDataChange_;
+  std::vector<Section> sections_;
+  // for comparing and handling special case
+  std::vector<Section> prevSections_;
+  std::function<void(int32_t start)> onSectionDataChange_;
+  std::function<void(int32_t start, int32_t count)> notifyDataChange_;
 };
 
 } // namespace OHOS::Ace::NG

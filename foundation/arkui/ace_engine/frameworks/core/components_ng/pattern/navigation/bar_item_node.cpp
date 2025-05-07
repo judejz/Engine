@@ -21,16 +21,17 @@
 
 namespace OHOS::Ace::NG {
 RefPtr<BarItemNode> BarItemNode::GetOrCreateBarItemNode(
-    const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
-{
-    auto frameNode = GetFrameNode(tag, nodeId);
-    if (frameNode) {
-        return AceType::DynamicCast<BarItemNode>(frameNode);
-    }
-    auto barItemNode = AceType::MakeRefPtr<BarItemNode>(tag, nodeId, MakeRefPtr<BarItemPattern>());
-    barItemNode->InitializePatternAndContext();
-    ElementRegister::GetInstance()->AddUINode(barItemNode);
-    return barItemNode;
+    const std::string &tag, int32_t nodeId,
+    const std::function<RefPtr<Pattern>(void)> &patternCreator) {
+  auto frameNode = GetFrameNode(tag, nodeId);
+  if (frameNode) {
+    return AceType::DynamicCast<BarItemNode>(frameNode);
+  }
+  auto barItemNode = AceType::MakeRefPtr<BarItemNode>(
+      tag, nodeId, MakeRefPtr<BarItemPattern>());
+  barItemNode->InitializePatternAndContext();
+  ElementRegister::GetInstance()->AddUINode(barItemNode);
+  return barItemNode;
 }
 
 } // namespace OHOS::Ace::NG

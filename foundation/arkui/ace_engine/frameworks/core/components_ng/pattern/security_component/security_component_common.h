@@ -16,36 +16,37 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SECURITY_COMPONENT_COMMON_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SECURITY_COMPONENT_COMMON_H
 
-#include <cstdint>
 #include "base/geometry/dimension.h"
 #include "core/components/common/layout/constants.h"
+#include <cstdint>
 
 namespace OHOS::Ace {
 enum class SecurityComponentHandleResult : int32_t {
-    DROP_CLICK = -100, // do not call js function
-    CLICK_SUCCESS = 0,
-    CLICK_GRANT_FAILED = 1,
+  DROP_CLICK = -100, // do not call js function
+  CLICK_SUCCESS = 0,
+  CLICK_GRANT_FAILED = 1,
 
-    GRANT_CANCEL = -64, // Keep consistent with the defined enum of security component service
+  GRANT_CANCEL = -64, // Keep consistent with the defined enum of security
+                      // component service
 };
 
 enum class SecurityComponentIconStyle : int32_t {
-    ICON_NULL = -1,
+  ICON_NULL = -1,
 };
 
 enum class SecurityComponentDescription : int32_t {
-    TEXT_NULL = -1,
+  TEXT_NULL = -1,
 };
 
 enum class SecurityComponentLayoutDirection : int32_t {
-    HORIZONTAL = 0,
-    VERTICAL = 1,
+  HORIZONTAL = 0,
+  VERTICAL = 1,
 };
 
 enum class SecurityComponentRegisterStatus : int32_t {
-    UNREGISTERED = 0,
-    REGISTERING = 1,
-    REGISTERED = 2,
+  UNREGISTERED = 0,
+  REGISTERING = 1,
+  REGISTERED = 2,
 };
 
 static int32_t BUTTON_TYPE_NULL = -1;

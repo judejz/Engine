@@ -18,9 +18,9 @@
 
 #include "base_impl.h"
 
+#include "draw/color.h"
 #include "utils/data.h"
 #include "utils/point.h"
-#include "draw/color.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -30,34 +30,37 @@ enum class VertexMode;
 
 class VerticesImpl : public BaseImpl {
 public:
-    VerticesImpl() noexcept {}
-    ~VerticesImpl() override {}
+  VerticesImpl() noexcept {}
+  ~VerticesImpl() override {}
 
-    virtual bool MakeCopy(VertexMode mode, int vertexCount,
-        const Point positions[], const Point texs[], const ColorQuad colors[],
-        int indexCount, const uint16_t indices[]) = 0;
+  virtual bool MakeCopy(VertexMode mode, int vertexCount,
+                        const Point positions[], const Point texs[],
+                        const ColorQuad colors[], int indexCount,
+                        const uint16_t indices[]) = 0;
 
-    virtual bool MakeCopy(VertexMode mode,
-        int vertexCount, const Point positions[], const Point texs[], const ColorQuad colors[]) = 0;
+  virtual bool MakeCopy(VertexMode mode, int vertexCount,
+                        const Point positions[], const Point texs[],
+                        const ColorQuad colors[]) = 0;
 
-    virtual std::shared_ptr<Data> Serialize() const = 0;
-    virtual bool Deserialize(std::shared_ptr<Data> data) = 0;
+  virtual std::shared_ptr<Data> Serialize() const = 0;
+  virtual bool Deserialize(std::shared_ptr<Data> data) = 0;
 
-    class BuilderImpl : public BaseImpl {
-    public:
-        BuilderImpl() noexcept {}
-        ~BuilderImpl() override {}
+  class BuilderImpl : public BaseImpl {
+  public:
+    BuilderImpl() noexcept {}
+    ~BuilderImpl() override {}
 
-        virtual void Init(VertexMode mode, int vertexCount, int indexCount, uint32_t flags) = 0;
-        virtual bool IsValid() = 0;
+    virtual void Init(VertexMode mode, int vertexCount, int indexCount,
+                      uint32_t flags) = 0;
+    virtual bool IsValid() = 0;
 
-        virtual Point* Positions() = 0;
-        virtual uint16_t* Indices() = 0;
-        virtual Point* TexCoords() = 0;
-        virtual ColorQuad* Colors() = 0;
+    virtual Point *Positions() = 0;
+    virtual uint16_t *Indices() = 0;
+    virtual Point *TexCoords() = 0;
+    virtual ColorQuad *Colors() = 0;
 
-        virtual std::shared_ptr<VerticesImpl> Detach() = 0;
-    };
+    virtual std::shared_ptr<VerticesImpl> Detach() = 0;
+  };
 };
 } // namespace Drawing
 } // namespace Rosen

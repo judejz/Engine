@@ -17,39 +17,36 @@
 
 namespace OHOS::Ace {
 
-void ScrollSpringEffect::InitialEdgeEffect()
-{
-    RegisterSpringCallback();
-}
+void ScrollSpringEffect::InitialEdgeEffect() { RegisterSpringCallback(); }
 
-void ScrollSpringEffect::RegisterSpringCallback()
-{
-    if (scrollable_) {
-        scrollable_->SetScrollOverCallBack([weakEffect = AceType::WeakClaim(this)](double velocity) {
-            auto effect = weakEffect.Upgrade();
-            if (effect) {
-                effect->ProcessScrollOver(velocity);
-            }
+void ScrollSpringEffect::RegisterSpringCallback() {
+  if (scrollable_) {
+    scrollable_->SetScrollOverCallBack(
+        [weakEffect = AceType::WeakClaim(this)](double velocity) {
+          auto effect = weakEffect.Upgrade();
+          if (effect) {
+            effect->ProcessScrollOver(velocity);
+          }
         });
-    }
+  }
 }
 
-void ScrollSpringEffect::ProcessScrollOver(double velocity)
-{
-    if (currentPositionCallback_ && leadingCallback_ && trailingCallback_) {
-        double position = currentPositionCallback_();
-        double minExtent = leadingCallback_();
-        double maxExtent = trailingCallback_();
-        double initMinExtent = initLeadingCallback_();
-        double initMaxExtent = initTrailingCallback_();
-        if (scrollable_) {
-            if (!scrollable_->Available() && minExtent < 0.0) {
-                minExtent = 0.0;
-            }
-            scrollable_->StartSpringMotion(
-                position, velocity, ExtentPair(minExtent, maxExtent), ExtentPair(initMinExtent, initMaxExtent));
-        }
+void ScrollSpringEffect::ProcessScrollOver(double velocity) {
+  if (currentPositionCallback_ && leadingCallback_ && trailingCallback_) {
+    double position = currentPositionCallback_();
+    double minExtent = leadingCallback_();
+    double maxExtent = trailingCallback_();
+    double initMinExtent = initLeadingCallback_();
+    double initMaxExtent = initTrailingCallback_();
+    if (scrollable_) {
+      if (!scrollable_->Available() && minExtent < 0.0) {
+        minExtent = 0.0;
+      }
+      scrollable_->StartSpringMotion(position, velocity,
+                                     ExtentPair(minExtent, maxExtent),
+                                     ExtentPair(initMinExtent, initMaxExtent));
     }
+  }
 }
 
 } // namespace OHOS::Ace

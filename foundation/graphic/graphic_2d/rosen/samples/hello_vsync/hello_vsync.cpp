@@ -20,28 +20,25 @@
 #include <unistd.h>
 
 static bool flag = false;
-static void OnVSync(long long timestamp, void* data)
-{
-    flag = true;
-    std::cout << "OnVSync: " << timestamp << std::endl;
+static void OnVSync(long long timestamp, void *data) {
+  flag = true;
+  std::cout << "OnVSync: " << timestamp << std::endl;
 }
 
-static void ThreadMain(OH_NativeVSync* nativeVSync)
-{
-    OH_NativeVSync_FrameCallback callback = OnVSync;
-    OH_NativeVSync_RequestFrame(nativeVSync, callback, nullptr);
-    while (!flag) {
-        std::cout << "wait for vsync!\n";
-        sleep(1);
-    }
-    std::cout << "vsync come, end this thread\n";
+static void ThreadMain(OH_NativeVSync *nativeVSync) {
+  OH_NativeVSync_FrameCallback callback = OnVSync;
+  OH_NativeVSync_RequestFrame(nativeVSync, callback, nullptr);
+  while (!flag) {
+    std::cout << "wait for vsync!\n";
+    sleep(1);
+  }
+  std::cout << "vsync come, end this thread\n";
 }
-int32_t main(int32_t argc, const char *argv[])
-{
-    char name[] = "hello_vsync";
-    OH_NativeVSync* nativeVSync = OH_NativeVSync_Create(name, strlen(name));
-    std::thread th(ThreadMain, nativeVSync);
-    th.join();
-    OH_NativeVSync_Destroy(nativeVSync);
-    return 0;
+int32_t main(int32_t argc, const char *argv[]) {
+  char name[] = "hello_vsync";
+  OH_NativeVSync *nativeVSync = OH_NativeVSync_Create(name, strlen(name));
+  std::thread th(ThreadMain, nativeVSync);
+  th.join();
+  OH_NativeVSync_Destroy(nativeVSync);
+  return 0;
 }

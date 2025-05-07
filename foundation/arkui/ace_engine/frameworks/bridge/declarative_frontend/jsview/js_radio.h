@@ -22,23 +22,27 @@ namespace OHOS::Ace::Framework {
 
 class JSRadio : public JSViewAbstract {
 public:
-    static void Checked(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void ParseIndicator(const JSCallbackInfo& info, std::optional<int32_t>& indicator,
-        std::function<void()>& customBuilderFunc, JSRef<JSVal>& builderObject);
-    static void JsPadding(const JSCallbackInfo& info);
-    static void JsRadioStyle(const JSCallbackInfo& info);
-    static void JsResponseRegion(const JSCallbackInfo& info);
-    static void JsSize(const JSCallbackInfo& args);
-    static void JsOnClick(const JSCallbackInfo& args);
-    static void OnChange(const JSCallbackInfo& info);
-    static void JsHoverEffect(const JSCallbackInfo& info);
-    static NG::PaddingPropertyF GetOldPadding(const JSCallbackInfo& info);
-    static NG::PaddingProperty GetNewPadding(const JSCallbackInfo& info);
-    static NG::PaddingProperty GetPadding(const std::optional<CalcDimension>& top,
-        const std::optional<CalcDimension>& bottom, const std::optional<CalcDimension>& left,
-        const std::optional<CalcDimension>& right);
+  static void Checked(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void ParseIndicator(const JSCallbackInfo &info,
+                             std::optional<int32_t> &indicator,
+                             std::function<void()> &customBuilderFunc,
+                             JSRef<JSVal> &builderObject);
+  static void JsPadding(const JSCallbackInfo &info);
+  static void JsRadioStyle(const JSCallbackInfo &info);
+  static void JsResponseRegion(const JSCallbackInfo &info);
+  static void JsSize(const JSCallbackInfo &args);
+  static void JsOnClick(const JSCallbackInfo &args);
+  static void OnChange(const JSCallbackInfo &info);
+  static void JsHoverEffect(const JSCallbackInfo &info);
+  static NG::PaddingPropertyF GetOldPadding(const JSCallbackInfo &info);
+  static NG::PaddingProperty GetNewPadding(const JSCallbackInfo &info);
+  static NG::PaddingProperty
+  GetPadding(const std::optional<CalcDimension> &top,
+             const std::optional<CalcDimension> &bottom,
+             const std::optional<CalcDimension> &left,
+             const std::optional<CalcDimension> &right);
 };
 
 } // namespace OHOS::Ace::Framework

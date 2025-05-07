@@ -26,28 +26,28 @@ constexpr uint32_t SIZE_WIDTH = 1;
 constexpr uint32_t SIZE_HEIGHT = 1;
 
 // Switch of watermark.
-int main()
-{
-    const uint32_t color[1] = { 0x6f0000ff };
-    uint32_t colorLength = sizeof(color) / sizeof(color[0]);
-    const int32_t offset = 0;
-    Media::InitializationOptions opts;
-    opts.size.width = SIZE_WIDTH;
-    opts.size.height = SIZE_HEIGHT;
-    opts.pixelFormat = Media::PixelFormat::RGBA_8888;
-    opts.alphaType = Media::AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
-    int32_t stride = opts.size.width;
-    std::unique_ptr<Media::PixelMap> pixelMap1 = Media::PixelMap::Create(color, colorLength, offset, stride, opts);
+int main() {
+  const uint32_t color[1] = {0x6f0000ff};
+  uint32_t colorLength = sizeof(color) / sizeof(color[0]);
+  const int32_t offset = 0;
+  Media::InitializationOptions opts;
+  opts.size.width = SIZE_WIDTH;
+  opts.size.height = SIZE_HEIGHT;
+  opts.pixelFormat = Media::PixelFormat::RGBA_8888;
+  opts.alphaType = Media::AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
+  int32_t stride = opts.size.width;
+  std::unique_ptr<Media::PixelMap> pixelMap1 =
+      Media::PixelMap::Create(color, colorLength, offset, stride, opts);
 
-    cout << "ShowWatermark interface. Open: 1 Close: 0" << endl;
-    cout << "Enter: ";
-    int open;
-    cin >> open;
+  cout << "ShowWatermark interface. Open: 1 Close: 0" << endl;
+  cout << "Enter: ";
+  int open;
+  cin >> open;
 
-    if (open) {
-        RSInterfaces::GetInstance().ShowWatermark(std::move(pixelMap1), true);
-    } else {
-        RSInterfaces::GetInstance().ShowWatermark(nullptr, false);
-    }
-    return 0;
+  if (open) {
+    RSInterfaces::GetInstance().ShowWatermark(std::move(pixelMap1), true);
+  } else {
+    RSInterfaces::GetInstance().ShowWatermark(nullptr, false);
+  }
+  return 0;
 }

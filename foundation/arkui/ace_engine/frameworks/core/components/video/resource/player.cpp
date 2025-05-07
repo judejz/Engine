@@ -63,574 +63,562 @@ const char PLAYER_ERROR_CODE_FILEINVALID[] = "error_video_000002";
 const char PLAYER_ERROR_MSG_FILEINVALID[] = "File invalid.";
 const int32_t DURATION_THOUSAND = 1000;
 
-void Player::Create(const std::function<void(int64_t)>& onCreate)
-{
-    scheduler_ = SchedulerBuilder::Build(
-        [weak = WeakClaim(this)](uint64_t timestamp) {
-            auto player = weak.Upgrade();
-            if (player) {
-                player->OnTick(timestamp);
-            }
-        },
-        context_);
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("fail to get context to create player");
-        return;
-    }
-
-    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
-
-    platformTaskExecutor.PostTask([weak = WeakClaim(this), onCreate] {
+void Player::Create(const std::function<void(int64_t)> &onCreate) {
+  scheduler_ = SchedulerBuilder::Build(
+      [weak = WeakClaim(this)](uint64_t timestamp) {
         auto player = weak.Upgrade();
         if (player) {
-            player->CreatePlayer(onCreate);
+          player->OnTick(timestamp);
         }
-    }, "ArkUIVideoCreatePlayer");
-}
+      },
+      context_);
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("fail to get context to create player");
+    return;
+  }
 
-void Player::CreatePlayer(const std::function<void(int64_t)>& onCreate)
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        return;
-    }
-    auto resRegister = context->GetPlatformResRegister();
-    if (resRegister == nullptr) {
-        return;
-    }
-    std::stringstream paramStream;
-    paramStream << PLAYER_PARAM_TEXTURE << PARAM_EQUALS << textureId_;
-    std::string param = paramStream.str();
-    id_ = resRegister->CreateResource(type_, param);
-    if (id_ == INVALID_ID) {
-        if (onError_) {
-            onError_(PLAYER_ERROR_CODE_CREATEFAIL, PLAYER_ERROR_MSG_CREATEFAIL);
-        }
-        return;
-    }
-    hash_ = MakeResourceHash();
-    resRegister->RegisterEvent(
-        MakeEventHash(PLAYER_EVENT_PREPARED), [weak = WeakClaim(this)](const std::string& param) {
-            auto player = weak.Upgrade();
-            if (player) {
-                player->OnPrepared(param);
-            }
-        });
-    resRegister->RegisterEvent(
-        MakeEventHash(PLAYER_EVENT_COMPLETION), [weak = WeakClaim(this)](const std::string& param) {
-            auto player = weak.Upgrade();
-            if (player) {
-                player->OnCompletion(param);
-            }
-        });
-    resRegister->RegisterEvent(
-        MakeEventHash(PLAYER_EVENT_SEEKCOMPLETE), [weak = WeakClaim(this)](const std::string& param) {
-            auto player = weak.Upgrade();
-            if (player) {
-                player->OnSeekComplete(param);
-            }
-        });
-    resRegister->RegisterEvent(
-        MakeEventHash(PLAYER_EVENT_ONPLAYSTATUS), [weak = WeakClaim(this)](const std::string& param) {
-            auto player = weak.Upgrade();
-            if (player) {
-                player->OnPlayStatus(param);
-            }
-        });
-    resRegister->RegisterEvent(
-        MakeEventHash(PLAYER_EVENT_ONGETCURRENTTIME), [weak = WeakClaim(this)](const std::string& param) {
-            auto player = weak.Upgrade();
-            if (player) {
-                player->OnTimeGetted(param);
-            }
-        });
-    if (onCreate) {
-        onCreate(id_);
-    }
-    InitPlay();
-}
+  auto platformTaskExecutor = SingleTaskExecutor::Make(
+      context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
 
-void Player::InitPlay()
-{
-    std::stringstream paramStream;
-    paramStream << PLAYER_PARAM_SRC << PARAM_EQUALS << src_ << PARAM_AND << PLAYER_PARAM_ISMUTE << PARAM_EQUALS
-                << (isMute_ ? 1 : 0) << PARAM_AND << PLAYER_PARAM_ISAUTOPLAY << PARAM_EQUALS << (isAutoPlay_ ? 1 : 0);
-
-    std::string param = paramStream.str();
-    CallResRegisterMethod(MakeMethodHash(PLAYER_METHOD_INIT), param, [weak = WeakClaim(this)](std::string& result) {
+  platformTaskExecutor.PostTask(
+      [weak = WeakClaim(this), onCreate] {
         auto player = weak.Upgrade();
         if (player) {
-            if (!player->IsResultSuccess(result)) {
-                player->OnError(PLAYER_ERROR_CODE_FILEINVALID, PLAYER_ERROR_MSG_FILEINVALID);
-            }
+          player->CreatePlayer(onCreate);
         }
-    });
-
-    isInit_ = true;
+      },
+      "ArkUIVideoCreatePlayer");
 }
 
-void Player::SetSource(const std::string& src)
-{
-    src_ = src;
-    if (isInit_) {
-        std::stringstream paramStream;
-        paramStream << PLAYER_PARAM_SRC << PARAM_EQUALS << src_;
-        std::string param = paramStream.str();
-        CallResRegisterMethod(MakeMethodHash(PLAYER_METHOD_UPDATERESOURCE), param,
-            [weak = WeakClaim(this)](std::string& result) {
-                auto player = weak.Upgrade();
-                if (player) {
-                    if (!player->IsResultSuccess(result)) {
-                        player->OnError(PLAYER_ERROR_CODE_FILEINVALID, PLAYER_ERROR_MSG_FILEINVALID);
-                    }
-                }
-            });
+void Player::CreatePlayer(const std::function<void(int64_t)> &onCreate) {
+  auto context = context_.Upgrade();
+  if (!context) {
+    return;
+  }
+  auto resRegister = context->GetPlatformResRegister();
+  if (resRegister == nullptr) {
+    return;
+  }
+  std::stringstream paramStream;
+  paramStream << PLAYER_PARAM_TEXTURE << PARAM_EQUALS << textureId_;
+  std::string param = paramStream.str();
+  id_ = resRegister->CreateResource(type_, param);
+  if (id_ == INVALID_ID) {
+    if (onError_) {
+      onError_(PLAYER_ERROR_CODE_CREATEFAIL, PLAYER_ERROR_MSG_CREATEFAIL);
     }
-}
-
-void Player::SetSurfaceId(int64_t id, bool isTexture)
-{
-    textureId_ = id;
-    std::stringstream paramStream;
-    paramStream << PARAM_VALUE << PARAM_EQUALS << textureId_ << PARAM_AND
-        << PLAYER_PARAM_ISTEXTURE << PARAM_EQUALS << (isTexture ? "1" : "0");
-    std::string param = paramStream.str();
-    CallResRegisterMethod(MakeMethodHash(PLAYER_METHOD_SETSURFACE), param);
-}
-
-void Player::OnPrepared(const std::string& param)
-{
-    currentPos_ = 0;
-    width_ = static_cast<uint32_t>(GetIntParam(param, PLAYER_PARAM_WIDTH));
-    height_ = static_cast<uint32_t>(GetIntParam(param, PLAYER_PARAM_HEIGHT));
-    duration_ = static_cast<uint32_t>(GetIntParam(param, PLAYER_PARAM_DURATION) / DURATION_THOUSAND);
-    isPlaying_ = GetIntParam(param, PLAYER_PARAM_ISPLAYING) == 1;
-    isNeedFreshForce_ = GetIntParam(param, PLAYER_PARAM_NEEDFRESHFORCE) == 1;
-    isPrepared_ = true;
-    if (width_ == 0 || height_ == 0 || duration_ == 0) {
-        if (onError_) {
-            onError_(PLAYER_ERROR_CODE_FILEINVALID, PLAYER_ERROR_MSG_FILEINVALID);
-        }
-        return;
-    }
-    getCurrentPosMethod_ = MakeMethodHash(PLAYER_METHOD_GETPOSITION);
-    playMethod_ = MakeMethodHash(PLAYER_METHOD_START);
-    pauseMethod_ = MakeMethodHash(PLAYER_METHOD_PAUSE);
-    seekMethod_ = MakeMethodHash(PLAYER_METHOD_SEEKTO);
-    stopMethod_ = MakeMethodHash(PLAYER_METHOD_STOP);
-    setVolumeMethod_ = MakeMethodHash(PLAYER_METHOD_SETVOLUME);
-    fullscreenMethod_ = MakeMethodHash(PLAYER_METHOD_FULLSCREEN);
-    enableloopingMethod_ = MakeMethodHash(PLAYER_METHOD_ENABLE_LOOPING);
-    setSpeedMethod_ = MakeMethodHash(PLAYER_METHOD_SETSPEED);
-    setDirectionMethod_ = MakeMethodHash(PLAYER_METHOD_SETDIRECTION);
-    setLandsacpeMethod_ = MakeMethodHash(PLAYER_METHOD_SETLANDSCAPE);
-
-    if (isPlaying_) {
-        SetTickActive(true);
-    }
-
-    for (const auto& listener : onPreparedListener_) {
-        listener(width_, height_, isPlaying_, duration_, currentPos_, true);
-    }
-}
-
-void Player::OnCompletion(const std::string& param)
-{
-    isPlaying_ = false;
-    currentPos_ = duration_;
-    SetTickActive(isPlaying_);
-    for (const auto& listener : onCompletionListener_) {
-        listener();
-    }
-}
-
-void Player::OnSeekComplete(const std::string& param)
-{
-    currentPos_ = static_cast<uint32_t>(GetIntParam(param, PLAYER_PARAM_CURRENTPOS));
-    if (!onCurrentPosListener_.empty()) {
-        onCurrentPosListener_.back()(currentPos_);
-    }
-}
-
-void Player::OnPlayStatus(const std::string& param)
-{
-    isPlaying_ = GetIntParam(param, PLAYER_PARAM_ISPLAYING) == 1;
-    SetTickActive(isPlaying_);
-    for (const auto& listener : onPlayStatusListener_) {
-        listener(isPlaying_);
-    }
-}
-
-void Player::SetTickActive(bool isActive)
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("fail to get context to set tick active");
-        return;
-    }
-
-    auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-    uiTaskExecutor.PostSyncTask(
-        [this, isActive] {
-            if (scheduler_) {
-                if (isActive) {
-                    scheduler_->Start();
-                } else {
-                    scheduler_->Stop();
-                }
-            }
-        },
-        "ArkUIVideoSetTickActive");
-}
-
-void Player::OnTick(uint64_t timeStamp)
-{
-    timeStamp_ += timeStamp;
-    if (isNeedFreshForce_) {
-        if (!onRefreshRenderListener_.empty()) {
-            onRefreshRenderListener_.back()();
-        }
-    }
-    if (timeStamp_ > FREAUENCY_GET_CURRENT_TIME) {
-        GetCurrentTime();
-        timeStamp_ -= FREAUENCY_GET_CURRENT_TIME;
-    }
-}
-
-void Player::GetCurrentTime()
-{
-    CallResRegisterMethod(getCurrentPosMethod_, PARAM_NONE);
-}
-
-void Player::OnTimeGetted(const std::string& result)
-{
-    currentPos_ = static_cast<uint32_t>(GetIntParam(result, PLAYER_PARAM_CURRENTPOS));
-    if (!onCurrentPosListener_.empty()) {
-        onCurrentPosListener_.back()(currentPos_);
-    }
-}
-
-void Player::Start()
-{
-    CallResRegisterMethod(playMethod_, PARAM_NONE, [weak = WeakClaim(this)](std::string& result) {
+    return;
+  }
+  hash_ = MakeResourceHash();
+  resRegister->RegisterEvent(
+      MakeEventHash(PLAYER_EVENT_PREPARED),
+      [weak = WeakClaim(this)](const std::string &param) {
         auto player = weak.Upgrade();
         if (player) {
-            player->OnStarted();
+          player->OnPrepared(param);
         }
-    });
-}
-
-void Player::OnStarted()
-{
-    isPlaying_ = true;
-    SetTickActive(isPlaying_);
-
-    for (const auto& listener : onPlayStatusListener_) {
-        listener(isPlaying_);
-    }
-}
-
-void Player::Pause()
-{
-    CallResRegisterMethod(pauseMethod_, PARAM_NONE, [weak = WeakClaim(this)](std::string& result) {
+      });
+  resRegister->RegisterEvent(
+      MakeEventHash(PLAYER_EVENT_COMPLETION),
+      [weak = WeakClaim(this)](const std::string &param) {
         auto player = weak.Upgrade();
         if (player) {
-            player->OnPaused();
+          player->OnCompletion(param);
         }
-    });
-}
-
-void Player::OnPaused()
-{
-    isPlaying_ = false;
-    SetTickActive(isPlaying_);
-
-    for (const auto& listener : onPlayStatusListener_) {
-        listener(isPlaying_);
-    }
-}
-
-void Player::Stop()
-{
-    if (scheduler_) {
-        scheduler_->Stop();
-    }
-
-    CallResRegisterMethod(stopMethod_, PARAM_NONE, [weak = WeakClaim(this)](std::string& result) {
-        LOGI("callback play OnStop.");
+      });
+  resRegister->RegisterEvent(
+      MakeEventHash(PLAYER_EVENT_SEEKCOMPLETE),
+      [weak = WeakClaim(this)](const std::string &param) {
         auto player = weak.Upgrade();
         if (player) {
-            player->OnStop();
+          player->OnSeekComplete(param);
         }
-    });
+      });
+  resRegister->RegisterEvent(
+      MakeEventHash(PLAYER_EVENT_ONPLAYSTATUS),
+      [weak = WeakClaim(this)](const std::string &param) {
+        auto player = weak.Upgrade();
+        if (player) {
+          player->OnPlayStatus(param);
+        }
+      });
+  resRegister->RegisterEvent(
+      MakeEventHash(PLAYER_EVENT_ONGETCURRENTTIME),
+      [weak = WeakClaim(this)](const std::string &param) {
+        auto player = weak.Upgrade();
+        if (player) {
+          player->OnTimeGetted(param);
+        }
+      });
+  if (onCreate) {
+    onCreate(id_);
+  }
+  InitPlay();
 }
 
-void Player::OnStop()
-{
-    isPlaying_ = false;
-    currentPos_ = 0;
-    SetTickActive(isPlaying_);
+void Player::InitPlay() {
+  std::stringstream paramStream;
+  paramStream << PLAYER_PARAM_SRC << PARAM_EQUALS << src_ << PARAM_AND
+              << PLAYER_PARAM_ISMUTE << PARAM_EQUALS << (isMute_ ? 1 : 0)
+              << PARAM_AND << PLAYER_PARAM_ISAUTOPLAY << PARAM_EQUALS
+              << (isAutoPlay_ ? 1 : 0);
 
-    for (const auto& listener : onPlayStatusListener_) {
-        listener(isPlaying_);
-    }
+  std::string param = paramStream.str();
+  CallResRegisterMethod(MakeMethodHash(PLAYER_METHOD_INIT), param,
+                        [weak = WeakClaim(this)](std::string &result) {
+                          auto player = weak.Upgrade();
+                          if (player) {
+                            if (!player->IsResultSuccess(result)) {
+                              player->OnError(PLAYER_ERROR_CODE_FILEINVALID,
+                                              PLAYER_ERROR_MSG_FILEINVALID);
+                            }
+                          }
+                        });
+
+  isInit_ = true;
 }
 
-void Player::UnregisterEvent()
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("fail to get context");
-        return;
-    }
-    auto resRegister = context->GetPlatformResRegister();
-    if (resRegister == nullptr) {
-        return;
-    }
-    resRegister->UnregisterEvent(MakeEventHash(PLAYER_EVENT_PREPARED));
-    resRegister->UnregisterEvent(MakeEventHash(PLAYER_EVENT_COMPLETION));
-    resRegister->UnregisterEvent(MakeEventHash(PLAYER_EVENT_SEEKCOMPLETE));
-    resRegister->UnregisterEvent(MakeEventHash(PLAYER_EVENT_ONPLAYSTATUS));
-}
-
-void Player::EnterFullScreen()
-{
-    CallResRegisterMethod(fullscreenMethod_, PARAM_NONE);
-}
-
-void Player::SeekTo(uint32_t pos)
-{
+void Player::SetSource(const std::string &src) {
+  src_ = src;
+  if (isInit_) {
     std::stringstream paramStream;
-    paramStream << PARAM_VALUE << PARAM_EQUALS << pos;
-
+    paramStream << PLAYER_PARAM_SRC << PARAM_EQUALS << src_;
     std::string param = paramStream.str();
-    CallResRegisterMethod(seekMethod_, param);
+    CallResRegisterMethod(MakeMethodHash(PLAYER_METHOD_UPDATERESOURCE), param,
+                          [weak = WeakClaim(this)](std::string &result) {
+                            auto player = weak.Upgrade();
+                            if (player) {
+                              if (!player->IsResultSuccess(result)) {
+                                player->OnError(PLAYER_ERROR_CODE_FILEINVALID,
+                                                PLAYER_ERROR_MSG_FILEINVALID);
+                              }
+                            }
+                          });
+  }
 }
 
-void Player::SeekTo(uint32_t pos, uint32_t mode)
-{
-    std::stringstream paramStream;
-    paramStream << PARAM_VALUE << PARAM_EQUALS << pos << PARAM_AND <<
-        PLAYER_PARAM_SEEKMODE << PARAM_EQUALS << mode;
-
-    std::string param = paramStream.str();
-    CallResRegisterMethod(seekMethod_, param);
+void Player::SetSurfaceId(int64_t id, bool isTexture) {
+  textureId_ = id;
+  std::stringstream paramStream;
+  paramStream << PARAM_VALUE << PARAM_EQUALS << textureId_ << PARAM_AND
+              << PLAYER_PARAM_ISTEXTURE << PARAM_EQUALS
+              << (isTexture ? "1" : "0");
+  std::string param = paramStream.str();
+  CallResRegisterMethod(MakeMethodHash(PLAYER_METHOD_SETSURFACE), param);
 }
 
-void Player::SetVolume(float volume)
-{
-    std::stringstream paramStream;
-    paramStream << PARAM_VALUE << PARAM_EQUALS << volume;
-
-    std::string param = paramStream.str();
-    CallResRegisterMethod(setVolumeMethod_, param);
-}
-
-void Player::AddPreparedListener(PreparedListener&& listener)
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("fail to get context");
-        return;
+void Player::OnPrepared(const std::string &param) {
+  currentPos_ = 0;
+  width_ = static_cast<uint32_t>(GetIntParam(param, PLAYER_PARAM_WIDTH));
+  height_ = static_cast<uint32_t>(GetIntParam(param, PLAYER_PARAM_HEIGHT));
+  duration_ = static_cast<uint32_t>(GetIntParam(param, PLAYER_PARAM_DURATION) /
+                                    DURATION_THOUSAND);
+  isPlaying_ = GetIntParam(param, PLAYER_PARAM_ISPLAYING) == 1;
+  isNeedFreshForce_ = GetIntParam(param, PLAYER_PARAM_NEEDFRESHFORCE) == 1;
+  isPrepared_ = true;
+  if (width_ == 0 || height_ == 0 || duration_ == 0) {
+    if (onError_) {
+      onError_(PLAYER_ERROR_CODE_FILEINVALID, PLAYER_ERROR_MSG_FILEINVALID);
     }
+    return;
+  }
+  getCurrentPosMethod_ = MakeMethodHash(PLAYER_METHOD_GETPOSITION);
+  playMethod_ = MakeMethodHash(PLAYER_METHOD_START);
+  pauseMethod_ = MakeMethodHash(PLAYER_METHOD_PAUSE);
+  seekMethod_ = MakeMethodHash(PLAYER_METHOD_SEEKTO);
+  stopMethod_ = MakeMethodHash(PLAYER_METHOD_STOP);
+  setVolumeMethod_ = MakeMethodHash(PLAYER_METHOD_SETVOLUME);
+  fullscreenMethod_ = MakeMethodHash(PLAYER_METHOD_FULLSCREEN);
+  enableloopingMethod_ = MakeMethodHash(PLAYER_METHOD_ENABLE_LOOPING);
+  setSpeedMethod_ = MakeMethodHash(PLAYER_METHOD_SETSPEED);
+  setDirectionMethod_ = MakeMethodHash(PLAYER_METHOD_SETDIRECTION);
+  setLandsacpeMethod_ = MakeMethodHash(PLAYER_METHOD_SETLANDSCAPE);
 
-    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
-    platformTaskExecutor.PostTask(
-        [weak = WeakClaim(this), listener = std::move(listener)]() mutable {
-            auto player = weak.Upgrade();
-            if (player) {
-                player->OnAddPreparedListener(std::move(listener));
-            }
-        },
-        "ArkUIVideoAddPreparedListener");
+  if (isPlaying_) {
+    SetTickActive(true);
+  }
+
+  for (const auto &listener : onPreparedListener_) {
+    listener(width_, height_, isPlaying_, duration_, currentPos_, true);
+  }
 }
 
-void Player::OnAddPreparedListener(PreparedListener&& listener)
-{
-    onPreparedListener_.push_back(std::move(listener));
-    if (isPrepared_) {
-        onPreparedListener_.back()(width_, height_, isPlaying_, duration_, currentPos_, false);
+void Player::OnCompletion(const std::string &param) {
+  isPlaying_ = false;
+  currentPos_ = duration_;
+  SetTickActive(isPlaying_);
+  for (const auto &listener : onCompletionListener_) {
+    listener();
+  }
+}
+
+void Player::OnSeekComplete(const std::string &param) {
+  currentPos_ =
+      static_cast<uint32_t>(GetIntParam(param, PLAYER_PARAM_CURRENTPOS));
+  if (!onCurrentPosListener_.empty()) {
+    onCurrentPosListener_.back()(currentPos_);
+  }
+}
+
+void Player::OnPlayStatus(const std::string &param) {
+  isPlaying_ = GetIntParam(param, PLAYER_PARAM_ISPLAYING) == 1;
+  SetTickActive(isPlaying_);
+  for (const auto &listener : onPlayStatusListener_) {
+    listener(isPlaying_);
+  }
+}
+
+void Player::SetTickActive(bool isActive) {
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("fail to get context to set tick active");
+    return;
+  }
+
+  auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(),
+                                                 TaskExecutor::TaskType::UI);
+  uiTaskExecutor.PostSyncTask(
+      [this, isActive] {
+        if (scheduler_) {
+          if (isActive) {
+            scheduler_->Start();
+          } else {
+            scheduler_->Stop();
+          }
+        }
+      },
+      "ArkUIVideoSetTickActive");
+}
+
+void Player::OnTick(uint64_t timeStamp) {
+  timeStamp_ += timeStamp;
+  if (isNeedFreshForce_) {
+    if (!onRefreshRenderListener_.empty()) {
+      onRefreshRenderListener_.back()();
     }
+  }
+  if (timeStamp_ > FREAUENCY_GET_CURRENT_TIME) {
+    GetCurrentTime();
+    timeStamp_ -= FREAUENCY_GET_CURRENT_TIME;
+  }
 }
 
-void Player::AddPlayStatusListener(PlayStatusListener&& listener)
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("fail to get context");
-        return;
-    }
-
-    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
-    platformTaskExecutor.PostTask(
-        [weak = WeakClaim(this), listener = std::move(listener)]() mutable {
-            auto player = weak.Upgrade();
-            if (player) {
-                player->OnAddPlayStatusListener(std::move(listener));
-            }
-        },
-        "ArkUIVideoAddPlayStatusListener");
+void Player::GetCurrentTime() {
+  CallResRegisterMethod(getCurrentPosMethod_, PARAM_NONE);
 }
 
-void Player::OnAddPlayStatusListener(PlayStatusListener&& listener)
-{
-    onPlayStatusListener_.push_back(std::move(listener));
+void Player::OnTimeGetted(const std::string &result) {
+  currentPos_ =
+      static_cast<uint32_t>(GetIntParam(result, PLAYER_PARAM_CURRENTPOS));
+  if (!onCurrentPosListener_.empty()) {
+    onCurrentPosListener_.back()(currentPos_);
+  }
 }
 
-void Player::AddCurrentPosListener(CurrentPosListener&& listener)
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("fail to get context");
-        return;
-    }
-
-    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
-    platformTaskExecutor.PostTask(
-        [weak = WeakClaim(this), listener = std::move(listener)]() mutable {
-            auto player = weak.Upgrade();
-            if (player) {
-                player->OnAddCurrentPosListener(std::move(listener));
-            }
-        },
-        "ArkUIVideoAddCurrentPosListener");
+void Player::Start() {
+  CallResRegisterMethod(playMethod_, PARAM_NONE,
+                        [weak = WeakClaim(this)](std::string &result) {
+                          auto player = weak.Upgrade();
+                          if (player) {
+                            player->OnStarted();
+                          }
+                        });
 }
 
-void Player::OnAddCurrentPosListener(CurrentPosListener&& listener)
-{
-    onCurrentPosListener_.push_back(std::move(listener));
+void Player::OnStarted() {
+  isPlaying_ = true;
+  SetTickActive(isPlaying_);
+
+  for (const auto &listener : onPlayStatusListener_) {
+    listener(isPlaying_);
+  }
 }
 
-void Player::AddCompletionListener(CompletionListener&& listener)
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("fail to get context");
-        return;
-    }
-
-    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
-    platformTaskExecutor.PostTask(
-        [weak = WeakClaim(this), listener = std::move(listener)]() mutable {
-            auto player = weak.Upgrade();
-            if (player) {
-                player->OnAddCompletionListener(std::move(listener));
-            }
-        },
-        "ArkUIVideoAddCompletionListener");
+void Player::Pause() {
+  CallResRegisterMethod(pauseMethod_, PARAM_NONE,
+                        [weak = WeakClaim(this)](std::string &result) {
+                          auto player = weak.Upgrade();
+                          if (player) {
+                            player->OnPaused();
+                          }
+                        });
 }
 
-void Player::OnAddCompletionListener(CompletionListener&& listener)
-{
-    onCompletionListener_.push_back(std::move(listener));
+void Player::OnPaused() {
+  isPlaying_ = false;
+  SetTickActive(isPlaying_);
+
+  for (const auto &listener : onPlayStatusListener_) {
+    listener(isPlaying_);
+  }
 }
 
-void Player::PopListener()
-{
-    onRefreshRenderListener_.pop_back();
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("fail to get context");
-        return;
-    }
+void Player::Stop() {
+  if (scheduler_) {
+    scheduler_->Stop();
+  }
 
-    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
+  CallResRegisterMethod(stopMethod_, PARAM_NONE,
+                        [weak = WeakClaim(this)](std::string &result) {
+                          LOGI("callback play OnStop.");
+                          auto player = weak.Upgrade();
+                          if (player) {
+                            player->OnStop();
+                          }
+                        });
+}
+
+void Player::OnStop() {
+  isPlaying_ = false;
+  currentPos_ = 0;
+  SetTickActive(isPlaying_);
+
+  for (const auto &listener : onPlayStatusListener_) {
+    listener(isPlaying_);
+  }
+}
+
+void Player::UnregisterEvent() {
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("fail to get context");
+    return;
+  }
+  auto resRegister = context->GetPlatformResRegister();
+  if (resRegister == nullptr) {
+    return;
+  }
+  resRegister->UnregisterEvent(MakeEventHash(PLAYER_EVENT_PREPARED));
+  resRegister->UnregisterEvent(MakeEventHash(PLAYER_EVENT_COMPLETION));
+  resRegister->UnregisterEvent(MakeEventHash(PLAYER_EVENT_SEEKCOMPLETE));
+  resRegister->UnregisterEvent(MakeEventHash(PLAYER_EVENT_ONPLAYSTATUS));
+}
+
+void Player::EnterFullScreen() {
+  CallResRegisterMethod(fullscreenMethod_, PARAM_NONE);
+}
+
+void Player::SeekTo(uint32_t pos) {
+  std::stringstream paramStream;
+  paramStream << PARAM_VALUE << PARAM_EQUALS << pos;
+
+  std::string param = paramStream.str();
+  CallResRegisterMethod(seekMethod_, param);
+}
+
+void Player::SeekTo(uint32_t pos, uint32_t mode) {
+  std::stringstream paramStream;
+  paramStream << PARAM_VALUE << PARAM_EQUALS << pos << PARAM_AND
+              << PLAYER_PARAM_SEEKMODE << PARAM_EQUALS << mode;
+
+  std::string param = paramStream.str();
+  CallResRegisterMethod(seekMethod_, param);
+}
+
+void Player::SetVolume(float volume) {
+  std::stringstream paramStream;
+  paramStream << PARAM_VALUE << PARAM_EQUALS << volume;
+
+  std::string param = paramStream.str();
+  CallResRegisterMethod(setVolumeMethod_, param);
+}
+
+void Player::AddPreparedListener(PreparedListener &&listener) {
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("fail to get context");
+    return;
+  }
+
+  auto platformTaskExecutor = SingleTaskExecutor::Make(
+      context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
+  platformTaskExecutor.PostTask(
+      [weak = WeakClaim(this), listener = std::move(listener)]() mutable {
+        auto player = weak.Upgrade();
+        if (player) {
+          player->OnAddPreparedListener(std::move(listener));
+        }
+      },
+      "ArkUIVideoAddPreparedListener");
+}
+
+void Player::OnAddPreparedListener(PreparedListener &&listener) {
+  onPreparedListener_.push_back(std::move(listener));
+  if (isPrepared_) {
+    onPreparedListener_.back()(width_, height_, isPlaying_, duration_,
+                               currentPos_, false);
+  }
+}
+
+void Player::AddPlayStatusListener(PlayStatusListener &&listener) {
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("fail to get context");
+    return;
+  }
+
+  auto platformTaskExecutor = SingleTaskExecutor::Make(
+      context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
+  platformTaskExecutor.PostTask(
+      [weak = WeakClaim(this), listener = std::move(listener)]() mutable {
+        auto player = weak.Upgrade();
+        if (player) {
+          player->OnAddPlayStatusListener(std::move(listener));
+        }
+      },
+      "ArkUIVideoAddPlayStatusListener");
+}
+
+void Player::OnAddPlayStatusListener(PlayStatusListener &&listener) {
+  onPlayStatusListener_.push_back(std::move(listener));
+}
+
+void Player::AddCurrentPosListener(CurrentPosListener &&listener) {
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("fail to get context");
+    return;
+  }
+
+  auto platformTaskExecutor = SingleTaskExecutor::Make(
+      context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
+  platformTaskExecutor.PostTask(
+      [weak = WeakClaim(this), listener = std::move(listener)]() mutable {
+        auto player = weak.Upgrade();
+        if (player) {
+          player->OnAddCurrentPosListener(std::move(listener));
+        }
+      },
+      "ArkUIVideoAddCurrentPosListener");
+}
+
+void Player::OnAddCurrentPosListener(CurrentPosListener &&listener) {
+  onCurrentPosListener_.push_back(std::move(listener));
+}
+
+void Player::AddCompletionListener(CompletionListener &&listener) {
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("fail to get context");
+    return;
+  }
+
+  auto platformTaskExecutor = SingleTaskExecutor::Make(
+      context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
+  platformTaskExecutor.PostTask(
+      [weak = WeakClaim(this), listener = std::move(listener)]() mutable {
+        auto player = weak.Upgrade();
+        if (player) {
+          player->OnAddCompletionListener(std::move(listener));
+        }
+      },
+      "ArkUIVideoAddCompletionListener");
+}
+
+void Player::OnAddCompletionListener(CompletionListener &&listener) {
+  onCompletionListener_.push_back(std::move(listener));
+}
+
+void Player::PopListener() {
+  onRefreshRenderListener_.pop_back();
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("fail to get context");
+    return;
+  }
+
+  auto platformTaskExecutor = SingleTaskExecutor::Make(
+      context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
+  platformTaskExecutor.PostTask(
+      [weak = WeakClaim(this)] {
+        auto player = weak.Upgrade();
+        if (player) {
+          player->OnPopListener();
+        }
+      },
+      "ArkUIVideoPopListener");
+}
+
+void Player::AddRefreshRenderListener(RefreshRenderListener &&listener) {
+  onRefreshRenderListener_.push_back(std::move(listener));
+}
+
+void Player::EnableLooping(bool loop) {
+  std::stringstream paramStream;
+  paramStream << PLAYER_PARAM_LOOP << PARAM_EQUALS << (loop ? "1" : "0");
+
+  std::string param = paramStream.str();
+  CallResRegisterMethod(enableloopingMethod_, param);
+}
+
+void Player::SetSpeed(float speed) {
+  std::stringstream paramStream;
+  paramStream << PARAM_VALUE << PARAM_EQUALS << speed;
+
+  std::string param = paramStream.str();
+  CallResRegisterMethod(setSpeedMethod_, param);
+}
+
+void Player::SetDirection(std::string &direction) {
+  std::stringstream paramStream;
+  paramStream << PARAM_VALUE << PARAM_EQUALS << direction;
+
+  std::string param = paramStream.str();
+  CallResRegisterMethod(setDirectionMethod_, param);
+}
+
+void Player::SetLandscape() {
+  CallResRegisterMethod(setLandsacpeMethod_, PARAM_NONE);
+}
+
+void Player::OnPopListener() {
+  onPreparedListener_.pop_back();
+  onPlayStatusListener_.pop_back();
+  onCurrentPosListener_.pop_back();
+  onCompletionListener_.pop_back();
+  if (!onCurrentPosListener_.empty()) {
+    onCurrentPosListener_.back()(currentPos_);
+  }
+}
+
+void Player::SetFullScreenChange(bool isFullScreen) {
+  std::stringstream paramStream;
+  paramStream << PARAM_VALUE << PARAM_EQUALS << (isFullScreen ? "1" : "0");
+
+  std::string param = paramStream.str();
+  CallResRegisterMethod(fullscreenMethod_, param);
+}
+
+void Player::Release(const std::function<void(bool)> &onRelease) {
+  // The destructor will be executed at platform thread, so destroy scheduler at
+  // here.
+  if (scheduler_) {
+    scheduler_.Reset();
+  }
+
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("fail to get context");
+    return;
+  }
+  auto platformTaskExecutor = SingleTaskExecutor::Make(
+      context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
+  if (platformTaskExecutor.IsRunOnCurrentThread()) {
+    UnregisterEvent();
+  } else {
     platformTaskExecutor.PostTask(
         [weak = WeakClaim(this)] {
-            auto player = weak.Upgrade();
-            if (player) {
-                player->OnPopListener();
-            }
+          auto player = weak.Upgrade();
+          if (player) {
+            player->UnregisterEvent();
+          }
         },
-        "ArkUIVideoPopListener");
-}
+        "ArkUIVideoPlayerUnregisterEvent");
+  }
 
-void Player::AddRefreshRenderListener(RefreshRenderListener&& listener)
-{
-    onRefreshRenderListener_.push_back(std::move(listener));
-}
+  Resource::Release(onRelease);
 
-void Player::EnableLooping(bool loop)
-{
-    std::stringstream paramStream;
-    paramStream << PLAYER_PARAM_LOOP << PARAM_EQUALS << (loop ? "1" : "0");
-
-    std::string param = paramStream.str();
-    CallResRegisterMethod(enableloopingMethod_, param);
-}
-
-void Player::SetSpeed(float speed)
-{
-    std::stringstream paramStream;
-    paramStream << PARAM_VALUE << PARAM_EQUALS << speed;
-
-    std::string param = paramStream.str();
-    CallResRegisterMethod(setSpeedMethod_, param);
-}
-
-void Player::SetDirection(std::string& direction)
-{
-    std::stringstream paramStream;
-    paramStream << PARAM_VALUE << PARAM_EQUALS << direction;
-
-    std::string param = paramStream.str();
-    CallResRegisterMethod(setDirectionMethod_, param);
-}
-
-void Player::SetLandscape()
-{
-    CallResRegisterMethod(setLandsacpeMethod_, PARAM_NONE);
-}
-
-void Player::OnPopListener()
-{
-    onPreparedListener_.pop_back();
-    onPlayStatusListener_.pop_back();
-    onCurrentPosListener_.pop_back();
-    onCompletionListener_.pop_back();
-    if (!onCurrentPosListener_.empty()) {
-        onCurrentPosListener_.back()(currentPos_);
-    }
-}
-
-void Player::SetFullScreenChange(bool isFullScreen)
-{
-    std::stringstream paramStream;
-    paramStream << PARAM_VALUE << PARAM_EQUALS << (isFullScreen ? "1" : "0");
-
-    std::string param = paramStream.str();
-    CallResRegisterMethod(fullscreenMethod_, param);
-}
-
-void Player::Release(const std::function<void(bool)>& onRelease)
-{
-    // The destructor will be executed at platform thread, so destroy scheduler at here.
-    if (scheduler_) {
-        scheduler_.Reset();
-    }
-
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("fail to get context");
-        return;
-    }
-    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
-    if (platformTaskExecutor.IsRunOnCurrentThread()) {
-        UnregisterEvent();
-    } else {
-        platformTaskExecutor.PostTask(
-            [weak = WeakClaim(this)] {
-                auto player = weak.Upgrade();
-                if (player) {
-                    player->UnregisterEvent();
-                }
-            },
-            "ArkUIVideoPlayerUnregisterEvent");
-    }
-
-    Resource::Release(onRelease);
-
-    isInit_ = false;
+  isInit_ = false;
 }
 } // namespace OHOS::Ace

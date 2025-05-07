@@ -28,24 +28,23 @@ constexpr uint8_t DISABLED_ALPHA = 102;
 } // namespace
 
 #ifndef USE_ROSEN_DRAWING
-void RosenCheckablePainter::SetStrokeWidth(double strokeWidth, SkPaint& skPaint) const
-{
-    skPaint.setAntiAlias(true);
-    skPaint.setStyle(SkPaint::Style::kStroke_Style);
-    skPaint.setStrokeWidth(strokeWidth);
+void RosenCheckablePainter::SetStrokeWidth(double strokeWidth,
+                                           SkPaint &skPaint) const {
+  skPaint.setAntiAlias(true);
+  skPaint.setStyle(SkPaint::Style::kStroke_Style);
+  skPaint.setStrokeWidth(strokeWidth);
 }
 #else
-void RosenCheckablePainter::SetStrokeWidth(double strokeWidth, RSPen& pen) const
-{
-    pen.SetAntiAlias(true);
-    pen.SetWidth(strokeWidth);
+void RosenCheckablePainter::SetStrokeWidth(double strokeWidth,
+                                           RSPen &pen) const {
+  pen.SetAntiAlias(true);
+  pen.SetWidth(strokeWidth);
 }
 #endif
 
-float RosenCheckablePainter::ConfigureOpacity(bool disabled)
-{
-    uint8_t opacity = disabled ? DISABLED_ALPHA : ENABLED_ALPHA;
-    return opacity / 255.0;
+float RosenCheckablePainter::ConfigureOpacity(bool disabled) {
+  uint8_t opacity = disabled ? DISABLED_ALPHA : ENABLED_ALPHA;
+  return opacity / 255.0;
 }
 
 } // namespace OHOS::Ace

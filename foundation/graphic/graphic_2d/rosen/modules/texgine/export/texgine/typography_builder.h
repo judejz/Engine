@@ -32,44 +32,46 @@ namespace TextEngine {
  */
 class TypographyBuilder {
 public:
-    /*
-     * @brief Create TypographyBuilder instance.
-     * @param ys             the style used by Typography.
-     * @param fontProviders  the font providers used by Typography.
-     * @return TypographyBuilder
-     */
-    static std::unique_ptr<TypographyBuilder> Create(const TypographyStyle& ys = {},
-        std::shared_ptr<FontProviders> fontProviders = FontProviders::SystemFontOnly());
+  /*
+   * @brief Create TypographyBuilder instance.
+   * @param ys             the style used by Typography.
+   * @param fontProviders  the font providers used by Typography.
+   * @return TypographyBuilder
+   */
+  static std::unique_ptr<TypographyBuilder>
+  Create(const TypographyStyle &ys = {},
+         std::shared_ptr<FontProviders> fontProviders =
+             FontProviders::SystemFontOnly());
 
-    virtual ~TypographyBuilder() = default;
+  virtual ~TypographyBuilder() = default;
 
-    /*
-     * @brief Push TextStyle in style stack.
-     * @param xs The style to be pushed onto the stack.
-     */
-    virtual void PushStyle(const TextStyle& xs) = 0;
+  /*
+   * @brief Push TextStyle in style stack.
+   * @param xs The style to be pushed onto the stack.
+   */
+  virtual void PushStyle(const TextStyle &xs) = 0;
 
-    /*
-     * @brief Pop a style in the style stack.
-     */
-    virtual void PopStyle() = 0;
+  /*
+   * @brief Pop a style in the style stack.
+   */
+  virtual void PopStyle() = 0;
 
-    /*
-     * @brief Append a span.
-     * @param span The appended span.
-     */
-    virtual void AppendSpan(const std::shared_ptr<AnySpan>& span) = 0;
-    virtual void AppendSpan(const std::string& text) = 0;
-    virtual void AppendSpan(const std::u16string& text) = 0;
-    virtual void AppendSpan(const std::u32string& text) = 0;
-    virtual void AppendSpan(const std::vector<uint16_t>& text) = 0;
-    virtual void AppendSpan(const std::vector<uint32_t>& text) = 0;
+  /*
+   * @brief Append a span.
+   * @param span The appended span.
+   */
+  virtual void AppendSpan(const std::shared_ptr<AnySpan> &span) = 0;
+  virtual void AppendSpan(const std::string &text) = 0;
+  virtual void AppendSpan(const std::u16string &text) = 0;
+  virtual void AppendSpan(const std::u32string &text) = 0;
+  virtual void AppendSpan(const std::vector<uint16_t> &text) = 0;
+  virtual void AppendSpan(const std::vector<uint32_t> &text) = 0;
 
-    /*
-     * @brief Use styles and spans to build a Typography.
-     * @return Typography
-     */
-    virtual std::shared_ptr<Typography> Build() = 0;
+  /*
+   * @brief Use styles and spans to build a Typography.
+   * @return Typography
+   */
+  virtual std::shared_ptr<Typography> Build() = 0;
 };
 } // namespace TextEngine
 } // namespace Rosen

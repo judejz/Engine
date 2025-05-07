@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include "image_impl.h"
+#include <gtest/gtest.h>
 
 namespace OHOS {
 namespace Multimedia {
@@ -23,8 +23,8 @@ using namespace OHOS::Media;
 
 class ImageImplTest : public testing::Test {
 public:
-    ImageImplTest() {}
-    ~ImageImplTest() {}
+  ImageImplTest() {}
+  ~ImageImplTest() {}
 };
 
 /**
@@ -32,21 +32,20 @@ public:
  * @tc.desc: test ImageImpl
  * @tc.type: FUNC
  */
-HWTEST_F(ImageImplTest, ImageImplTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageImplTest: ImageImplTest001 start";
-    ImageImpl imageImplNull(nullptr);
-    imageImplNull.GetNativeImage();
-    CRegion region;
-    imageImplNull.GetClipRect(&region);
-    CSize size;
-    imageImplNull.GetSize(&size);
-    int32_t format;
-    imageImplNull.GetFormat(&format);
-    CRetComponent component;
-    imageImplNull.GetComponent(0, &component);
-    imageImplNull.Release();
-    GTEST_LOG_(INFO) << "ImageImplTest: ImageImplTest001 end";
+HWTEST_F(ImageImplTest, ImageImplTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageImplTest: ImageImplTest001 start";
+  ImageImpl imageImplNull(nullptr);
+  imageImplNull.GetNativeImage();
+  CRegion region;
+  imageImplNull.GetClipRect(&region);
+  CSize size;
+  imageImplNull.GetSize(&size);
+  int32_t format;
+  imageImplNull.GetFormat(&format);
+  CRetComponent component;
+  imageImplNull.GetComponent(0, &component);
+  imageImplNull.Release();
+  GTEST_LOG_(INFO) << "ImageImplTest: ImageImplTest001 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

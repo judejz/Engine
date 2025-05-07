@@ -24,26 +24,26 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT QrcodeComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(QrcodeComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(QrcodeComposedElement, InspectorComposedElement)
 
 public:
-    explicit QrcodeComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~QrcodeComposedElement() override = default;
+  explicit QrcodeComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~QrcodeComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetBackgroundColor() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetBackgroundColor() const override;
 
-    std::string GetValue() const;
-    std::string GetQrcodeColor() const;
+  std::string GetValue() const;
+  std::string GetQrcodeColor() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return QrcodeElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return QrcodeElement::TypeId();
+  }
 
 private:
-    RefPtr<RenderQrcode> GetRenderQrcode() const;
+  RefPtr<RenderQrcode> GetRenderQrcode() const;
 };
 
 } // namespace OHOS::Ace::V2

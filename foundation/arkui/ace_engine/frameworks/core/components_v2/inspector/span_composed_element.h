@@ -23,29 +23,29 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT SpanComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(SpanComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(SpanComposedElement, InspectorComposedElement)
 
 public:
-    explicit SpanComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~SpanComposedElement() override = default;
+  explicit SpanComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~SpanComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetRect() override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetRect() override;
 
-    std::string GetSpanData() const;
-    std::string GetSpanTextFontSize() const;
-    std::string GetTextCase() const;
-    std::string GetDeclaration() const;
-    std::string GetLetterSpacing() const;
+  std::string GetSpanData() const;
+  std::string GetSpanTextFontSize() const;
+  std::string GetTextCase() const;
+  std::string GetDeclaration() const;
+  std::string GetLetterSpacing() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return TextSpanElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return TextSpanElement::TypeId();
+  }
 
 private:
-    RefPtr<RenderTextSpan> GetRenderTextSpan() const;
+  RefPtr<RenderTextSpan> GetRenderTextSpan() const;
 };
 
 } // namespace OHOS::Ace::V2

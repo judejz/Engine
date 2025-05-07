@@ -16,44 +16,31 @@
 #ifndef SURFACE_FRAME_OHOS_H
 #define SURFACE_FRAME_OHOS_H
 
-#include <surface.h>
 #include "surface_frame.h"
+#include <surface.h>
 
 namespace OHOS {
 namespace Rosen {
 class SurfaceFrameOhos : public SurfaceFrame {
 public:
-    SurfaceFrameOhos() = default;
-    SurfaceFrameOhos(int32_t width, int32_t height)
-        : width_(width), height_(height), releaseFence_(-1)
-    {
-    }
+  SurfaceFrameOhos() = default;
+  SurfaceFrameOhos(int32_t width, int32_t height)
+      : width_(width), height_(height), releaseFence_(-1) {}
 
-    ~SurfaceFrameOhos() = default;
+  ~SurfaceFrameOhos() = default;
 
-    int32_t GetReleaseFence() const
-    {
-        return releaseFence_;
-    }
+  int32_t GetReleaseFence() const { return releaseFence_; }
 
-    void SetReleaseFence(const int32_t& fence)
-    {
-        releaseFence_ = fence;
-    }
+  void SetReleaseFence(const int32_t &fence) { releaseFence_ = fence; }
 
-    int32_t GetWidth() const
-    {
-        return width_;
-    }
+  int32_t GetWidth() const { return width_; }
 
-    int32_t GetHeight() const
-    {
-        return height_;
-    }
+  int32_t GetHeight() const { return height_; }
+
 protected:
-    int32_t width_ = -1;
-    int32_t height_ = -1;
-    int32_t releaseFence_;
+  int32_t width_ = -1;
+  int32_t height_ = -1;
+  int32_t releaseFence_;
 };
 } // namespace Rosen
 } // namespace OHOS

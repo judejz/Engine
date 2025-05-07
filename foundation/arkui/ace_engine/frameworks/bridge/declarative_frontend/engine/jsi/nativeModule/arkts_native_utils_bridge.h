@@ -21,173 +21,147 @@
 
 namespace OHOS::Ace::NG {
 struct NativeWeakRef {
-    explicit NativeWeakRef(AceType* ptr) : rawPtr(ptr)
-    {
-        weakRef = AceType::WeakClaim(ptr);
-    }
+  explicit NativeWeakRef(AceType *ptr) : rawPtr(ptr) {
+    weakRef = AceType::WeakClaim(ptr);
+  }
 
-    bool Invalid() const
-    {
-        return weakRef.Invalid();
-    }
+  bool Invalid() const { return weakRef.Invalid(); }
 
-    AceType* rawPtr = nullptr;
-    WeakPtr<AceType> weakRef;
+  AceType *rawPtr = nullptr;
+  WeakPtr<AceType> weakRef;
 };
 
 struct NativeStrongRef {
-    explicit NativeStrongRef(const RefPtr<AceType>& ref) : strongRef(ref) {}
+  explicit NativeStrongRef(const RefPtr<AceType> &ref) : strongRef(ref) {}
 
-    AceType* RawPtr() const
-    {
-        return AceType::RawPtr(strongRef);
-    }
+  AceType *RawPtr() const { return AceType::RawPtr(strongRef); }
 
-    RefPtr<AceType> strongRef;
+  RefPtr<AceType> strongRef;
 };
 
-template<typename T>
-void DestructorInterceptor(void* env, void* nativePtr, void* data)
-{
-    auto* typePtr = reinterpret_cast<T*>(nativePtr);
-    auto taskExecutor = TaskRunnerAdapterFactory::Create(true, "");
-    if (!taskExecutor) {
-        delete typePtr;
-        return;
-    }
-    taskExecutor->PostTask([taskExecutor, typePtr]() { delete typePtr; }, "DestructorInterceptor");
+template <typename T>
+void DestructorInterceptor(void *env, void *nativePtr, void *data) {
+  auto *typePtr = reinterpret_cast<T *>(nativePtr);
+  auto taskExecutor = TaskRunnerAdapterFactory::Create(true, "");
+  if (!taskExecutor) {
+    delete typePtr;
+    return;
+  }
+  taskExecutor->PostTask([taskExecutor, typePtr]() { delete typePtr; },
+                         "DestructorInterceptor");
 }
 
-template<typename T>
-T* GetPointerField(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, nullptr);
-    Local<JSValueRef> thisRef = runtimeCallInfo->GetThisRef();
-    if (!thisRef->IsObject(vm)) {
-        return nullptr;
-    }
-    Local<panda::ObjectRef> thisObj = thisRef->ToObject(vm);
-    auto* pointer = reinterpret_cast<T*>(thisObj->GetNativePointerField(vm, 0));
-    return pointer;
+template <typename T>
+T *GetPointerField(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, nullptr);
+  Local<JSValueRef> thisRef = runtimeCallInfo->GetThisRef();
+  if (!thisRef->IsObject(vm)) {
+    return nullptr;
+  }
+  Local<panda::ObjectRef> thisObj = thisRef->ToObject(vm);
+  auto *pointer = reinterpret_cast<T *>(thisObj->GetNativePointerField(vm, 0));
+  return pointer;
 }
 
-template<typename T>
-class JsWeak {
+template <typename T> class JsWeak {
 public:
-    JsWeak() {}
-    ~JsWeak()
-    {
-        value_.Reset();
-    }
+  JsWeak() {}
+  ~JsWeak() { value_.Reset(); }
 
-    JsWeak(const JsWeak<T>& rhs) : value_(rhs.value_)
-    {
-        value_.SetWeakCallback(this, Reset, nullptr);
-    }
+  JsWeak(const JsWeak<T> &rhs) : value_(rhs.value_) {
+    value_.SetWeakCallback(this, Reset, nullptr);
+  }
 
-    JsWeak(JsWeak<T>&& rhs) : value_(std::move(rhs.value_))
-    {
-        value_.SetWeakCallback(this, Reset, nullptr);
-        rhs.value_.Reset();
-    }
+  JsWeak(JsWeak<T> &&rhs) : value_(std::move(rhs.value_)) {
+    value_.SetWeakCallback(this, Reset, nullptr);
+    rhs.value_.Reset();
+  }
 
-    explicit JsWeak(const T& rhs) : value_(rhs)
-    {
-        value_.SetWeakCallback(this, Reset, nullptr);
-    }
+  explicit JsWeak(const T &rhs) : value_(rhs) {
+    value_.SetWeakCallback(this, Reset, nullptr);
+  }
 
-    JsWeak<T>& operator=(const JsWeak<T>& rhs)
-    {
-        value_.Reset();
-        value_ = rhs.value_;
-        value_.SetWeakCallback(this, Reset, nullptr);
-        return *this;
-    }
+  JsWeak<T> &operator=(const JsWeak<T> &rhs) {
+    value_.Reset();
+    value_ = rhs.value_;
+    value_.SetWeakCallback(this, Reset, nullptr);
+    return *this;
+  }
 
-    JsWeak<T>& operator=(const T& rhs)
-    {
-        value_ = rhs;
-        value_.SetWeakCallback(this, Reset, nullptr);
-        return *this;
-    }
+  JsWeak<T> &operator=(const T &rhs) {
+    value_ = rhs;
+    value_.SetWeakCallback(this, Reset, nullptr);
+    return *this;
+  }
 
-    JsWeak<T>& operator=(JsWeak<T>&& rhs)
-    {
-        value_.Reset();
-        value_ = std::move(rhs.value_);
-        value_.SetWeakCallback(this, Reset, nullptr);
+  JsWeak<T> &operator=(JsWeak<T> &&rhs) {
+    value_.Reset();
+    value_ = std::move(rhs.value_);
+    value_.SetWeakCallback(this, Reset, nullptr);
 
-        rhs.value_.Reset();
-        return *this;
-    }
+    rhs.value_.Reset();
+    return *this;
+  }
 
-    bool IsEmpty() const
-    {
-        return value_.IsEmpty();
-    }
+  bool IsEmpty() const { return value_.IsEmpty(); }
 
-    void Reset()
-    {
-        value_.Reset();
-    }
+  void Reset() { value_.Reset(); }
 
-    T Lock() const
-    {
-        return T(value_);
-    }
+  T Lock() const { return T(value_); }
 
-    static void Reset(void* ref)
-    {
-        auto that = reinterpret_cast<JsWeak<T>*>(ref);
-        that->Reset();
-    }
+  static void Reset(void *ref) {
+    auto that = reinterpret_cast<JsWeak<T> *>(ref);
+    that->Reset();
+  }
 
 private:
-    T value_;
+  T value_;
 };
 
-
-template<typename T>
-class JSFuncObjRef {
+template <typename T> class JSFuncObjRef {
 public:
-    ~JSFuncObjRef()
-    {
-        jsStrongObj.Reset();
+  ~JSFuncObjRef() { jsStrongObj.Reset(); }
+  explicit JSFuncObjRef(const T &jsObject, bool isWeak = false)
+      : isWeak_(isWeak) {
+    if (isWeak) {
+      jsWeakObj = JsWeak(jsObject);
+    } else {
+      jsStrongObj = jsObject;
     }
-    explicit JSFuncObjRef(const T& jsObject, bool isWeak = false) : isWeak_(isWeak)
-    {
-        if (isWeak) {
-            jsWeakObj = JsWeak(jsObject);
-        } else {
-            jsStrongObj = jsObject;
-        }
-    }
-    T Lock() const
-    {
-        return isWeak_ ? jsWeakObj.Lock() : jsStrongObj;
-    }
+  }
+  T Lock() const { return isWeak_ ? jsWeakObj.Lock() : jsStrongObj; }
 
 private:
-    bool isWeak_ = false;
-    JsWeak<T> jsWeakObj;
-    T jsStrongObj;
+  bool isWeak_ = false;
+  JsWeak<T> jsWeakObj;
+  T jsStrongObj;
 };
 
 class NativeUtilsBridge {
 public:
-    static ArkUINativeModuleValue CreateNativeWeakRef(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue CreateNativeStrongRef(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue WeakRefInvalid(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue GetNativeHandleForWeak(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue GetNativeHandleForStrong(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue Upgrade(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue Dispose(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue CreateStrongRef(EcmaVM* vm, const RefPtr<AceType>& ref);
-    static ArkUINativeModuleValue ParseResourceColor(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue BlendColor(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResoureToLengthMetrics(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue CreateWeakRef(EcmaVM* vm, const RefPtr<AceType>& ref);
+  static ArkUINativeModuleValue
+  CreateNativeWeakRef(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  CreateNativeStrongRef(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  WeakRefInvalid(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  GetNativeHandleForWeak(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  GetNativeHandleForStrong(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue Upgrade(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue Dispose(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue CreateStrongRef(EcmaVM *vm,
+                                                const RefPtr<AceType> &ref);
+  static ArkUINativeModuleValue
+  ParseResourceColor(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  BlendColor(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResoureToLengthMetrics(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue CreateWeakRef(EcmaVM *vm,
+                                              const RefPtr<AceType> &ref);
 };
 } // namespace OHOS::Ace::NG
 

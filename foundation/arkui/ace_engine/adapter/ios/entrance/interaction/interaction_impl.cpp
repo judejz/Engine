@@ -32,317 +32,319 @@ using namespace OHOS::Msdp::DeviceStatus;
 
 namespace OHOS::Ace {
 #if defined(ENABLE_DRAG_FRAMEWORK)
-Msdp::DeviceStatus::DragCursorStyle TranslateDragCursorStyle(OHOS::Ace::DragCursorStyleCore style);
+Msdp::DeviceStatus::DragCursorStyle
+TranslateDragCursorStyle(OHOS::Ace::DragCursorStyleCore style);
 Msdp::DeviceStatus::DragResult TranslateDragResult(DragRet dragResult);
 DragRet TranslateDragResult(Msdp::DeviceStatus::DragResult dragResult);
-Msdp::DeviceStatus::DragBehavior TranslateDragBehavior(OHOS::Ace::DragBehavior dragBehavior);
-OHOS::Ace::DragBehavior TranslateDragBehavior(Msdp::DeviceStatus::DragBehavior dragBehavior);
+Msdp::DeviceStatus::DragBehavior
+TranslateDragBehavior(OHOS::Ace::DragBehavior dragBehavior);
+OHOS::Ace::DragBehavior
+TranslateDragBehavior(Msdp::DeviceStatus::DragBehavior dragBehavior);
 bool windowCreated_ = false;
-std::function<void(const OHOS::Ace::DragNotifyMsg&)> callback_;
+std::function<void(const OHOS::Ace::DragNotifyMsg &)> callback_;
 #endif
 
-InteractionInterface* InteractionInterface::GetInstance()
-{
-    static InteractionImpl instance;
-    return &instance;
+InteractionInterface *InteractionInterface::GetInstance() {
+  static InteractionImpl instance;
+  return &instance;
 }
 
-int32_t InteractionImpl::UpdateShadowPic(const OHOS::Ace::ShadowInfoCore& shadowInfo)
-{
+int32_t
+InteractionImpl::UpdateShadowPic(const OHOS::Ace::ShadowInfoCore &shadowInfo) {
 #if defined(ENABLE_DRAG_FRAMEWORK)
-    auto pixelMap = shadowInfo.pixelMap;
-    if (!pixelMap) {
-        Msdp::DeviceStatus::ShadowInfo msdpShadowInfo { nullptr, shadowInfo.x, shadowInfo.y };
-        return InteractionManager::GetInstance()->UpdateShadowPic(msdpShadowInfo);
-    }
-    Msdp::DeviceStatus::ShadowInfo msdpShadowInfo { shadowInfo.pixelMap->GetPixelMapSharedPtr(), shadowInfo.x,
-        shadowInfo.y };
+  auto pixelMap = shadowInfo.pixelMap;
+  if (!pixelMap) {
+    Msdp::DeviceStatus::ShadowInfo msdpShadowInfo{nullptr, shadowInfo.x,
+                                                  shadowInfo.y};
     return InteractionManager::GetInstance()->UpdateShadowPic(msdpShadowInfo);
+  }
+  Msdp::DeviceStatus::ShadowInfo msdpShadowInfo{
+      shadowInfo.pixelMap->GetPixelMapSharedPtr(), shadowInfo.x, shadowInfo.y};
+  return InteractionManager::GetInstance()->UpdateShadowPic(msdpShadowInfo);
 #endif
-    return -1;
+  return -1;
 }
 
-int32_t InteractionImpl::SetDragWindowVisible(bool visible)
-{
+int32_t InteractionImpl::SetDragWindowVisible(bool visible) {
 #if defined(ENABLE_DRAG_FRAMEWORK)
-    return InteractionManager::GetInstance()->SetDragWindowVisible(visible);
+  return InteractionManager::GetInstance()->SetDragWindowVisible(visible);
 #endif
-    return -1;
+  return -1;
 }
 
-int32_t InteractionImpl::SetMouseDragMonitorState(bool state)
-{
-    return -1;
-}
+int32_t InteractionImpl::SetMouseDragMonitorState(bool state) { return -1; }
 
 int32_t InteractionImpl::StartDrag(
-    const DragDataCore& dragData, std::function<void(const OHOS::Ace::DragNotifyMsg&)> callback)
-{
+    const DragDataCore &dragData,
+    std::function<void(const OHOS::Ace::DragNotifyMsg &)> callback) {
 #if defined(ENABLE_DRAG_FRAMEWORK)
-    callback_ = callback;
-    auto containerId = Container::CurrentId();
+  callback_ = callback;
+  auto containerId = Container::CurrentId();
+  auto container = Platform::AceContainerSG::GetContainer(containerId);
+  std::string packagePath = container->GetPackagePathStr();
+  std::string filePath = packagePath + "/systemres" + "/resources";
+  InteractionManager::GetInstance()->SetSVGFilePath(filePath);
+  std::shared_ptr<OHOS::Rosen::Window> window = GetDragWindow();
+  surfaceNodeListener_ = new SurfaceNodeListener(window, dragData);
+  window->RegisterSurfaceNodeListener(surfaceNodeListener_);
+  window->ShowWindow();
+#endif
+  return -1;
+}
+
+int32_t InteractionImpl::UpdateDragStyle(OHOS::Ace::DragCursorStyleCore style,
+                                         const int32_t eventId) {
+#if defined(ENABLE_DRAG_FRAMEWORK)
+  return InteractionManager::GetInstance()->UpdateDragStyle(
+      TranslateDragCursorStyle(style));
+#endif
+  return -1;
+}
+
+int32_t InteractionImpl::UpdatePreviewStyle(
+    const OHOS::Ace::PreviewStyle &previewStyle) {
+  return -1;
+}
+
+int32_t InteractionImpl::UpdatePreviewStyleWithAnimation(
+    const OHOS::Ace::PreviewStyle &previewStyle,
+    const OHOS::Ace::PreviewAnimation &animation) {
+  return -1;
+}
+
+int32_t InteractionImpl::StopDrag(DragDropRet result) {
+#if defined(ENABLE_DRAG_FRAMEWORK)
+  LOGI("InteractionImpl::StopDrag");
+  Msdp::DeviceStatus::DragDropResult dragDropResult{
+      TranslateDragResult(result.result), result.hasCustomAnimation,
+      result.mainWindow, TranslateDragBehavior(result.dragBehavior)};
+  auto containerId = Container::CurrentId();
+  auto callback = [this, containerId] {
     auto container = Platform::AceContainerSG::GetContainer(containerId);
-    std::string packagePath = container->GetPackagePathStr();
-    std::string filePath = packagePath + "/systemres" + "/resources";
-    InteractionManager::GetInstance()->SetSVGFilePath(filePath);
-    std::shared_ptr<OHOS::Rosen::Window> window = GetDragWindow();
-    surfaceNodeListener_ = new SurfaceNodeListener(window, dragData);
-    window->RegisterSurfaceNodeListener(surfaceNodeListener_);
-    window->ShowWindow();
-#endif
-    return -1;
-}
-
-int32_t InteractionImpl::UpdateDragStyle(OHOS::Ace::DragCursorStyleCore style, const int32_t eventId)
-{
-#if defined(ENABLE_DRAG_FRAMEWORK)
-    return InteractionManager::GetInstance()->UpdateDragStyle(TranslateDragCursorStyle(style));
-#endif
-    return -1;
-}
-
-int32_t InteractionImpl::UpdatePreviewStyle(const OHOS::Ace::PreviewStyle& previewStyle)
-{
-    return -1;
-}
-
-int32_t InteractionImpl::UpdatePreviewStyleWithAnimation(const OHOS::Ace::PreviewStyle& previewStyle,
-    const OHOS::Ace::PreviewAnimation& animation)
-{
-    return -1;
-}
-
-int32_t InteractionImpl::StopDrag(DragDropRet result)
-{
-#if defined(ENABLE_DRAG_FRAMEWORK)
-    LOGI("InteractionImpl::StopDrag");
-    Msdp::DeviceStatus::DragDropResult dragDropResult { TranslateDragResult(result.result), result.hasCustomAnimation,
-        result.mainWindow, TranslateDragBehavior(result.dragBehavior) };
-    auto containerId = Container::CurrentId();
-    auto callback = [this, containerId] {
-        auto container = Platform::AceContainerSG::GetContainer(containerId);
-        CHECK_NULL_VOID(container);
-        auto taskExecutor = container->GetTaskExecutor();
-        CHECK_NULL_VOID(taskExecutor);
-        ContainerScope scope(containerId);
-        auto task = [weak = AceType::WeakClaim(this)] {
-            auto interaction = weak.Upgrade();
-            auto window = interaction->surfaceNodeListener_->dragWindow_;
-            window->UnregisterSurfaceNodeListener(interaction->surfaceNodeListener_);
-            window->Destroy();
-            interaction->surfaceNodeListener_->dragWindow_ = nullptr;
-            windowCreated_ = false;
-        };
-        taskExecutor->PostTask(task, TaskExecutor::TaskType::UI, "ArkUI-XInteractionImplStopDrag");
+    CHECK_NULL_VOID(container);
+    auto taskExecutor = container->GetTaskExecutor();
+    CHECK_NULL_VOID(taskExecutor);
+    ContainerScope scope(containerId);
+    auto task = [weak = AceType::WeakClaim(this)] {
+      auto interaction = weak.Upgrade();
+      auto window = interaction->surfaceNodeListener_->dragWindow_;
+      window->UnregisterSurfaceNodeListener(interaction->surfaceNodeListener_);
+      window->Destroy();
+      interaction->surfaceNodeListener_->dragWindow_ = nullptr;
+      windowCreated_ = false;
     };
-    OHOS::Ace::DragNotifyMsg msg { 0, 0, InteractionManager::GetInstance()->GetDragTargetPid(),
-            TranslateDragResult(dragDropResult.result), TranslateDragBehavior(dragDropResult.dragBehavior) };
-    if (callback_) {
-        callback_(msg);
-    }
-    InteractionManager::GetInstance()->RegisterDragWindow(callback);
-    int32_t ret = InteractionManager::GetInstance()->StopDrag(dragDropResult);
-    return ret;
+    taskExecutor->PostTask(task, TaskExecutor::TaskType::UI,
+                           "ArkUI-XInteractionImplStopDrag");
+  };
+  OHOS::Ace::DragNotifyMsg msg{
+      0, 0, InteractionManager::GetInstance()->GetDragTargetPid(),
+      TranslateDragResult(dragDropResult.result),
+      TranslateDragBehavior(dragDropResult.dragBehavior)};
+  if (callback_) {
+    callback_(msg);
+  }
+  InteractionManager::GetInstance()->RegisterDragWindow(callback);
+  int32_t ret = InteractionManager::GetInstance()->StopDrag(dragDropResult);
+  return ret;
 #endif
-    return -1;
+  return -1;
 }
 
-int32_t InteractionImpl::GetUdKey(std::string& udKey)
-{
+int32_t InteractionImpl::GetUdKey(std::string &udKey) {
 #if defined(ENABLE_DRAG_FRAMEWORK)
-    return InteractionManager::GetInstance()->GetUdKey(udKey);
+  return InteractionManager::GetInstance()->GetUdKey(udKey);
 #endif
-    return -1;
+  return -1;
 }
 
-int32_t InteractionImpl::GetShadowOffset(ShadowOffsetData& shadowOffsetData)
-{
+int32_t InteractionImpl::GetShadowOffset(ShadowOffsetData &shadowOffsetData) {
 #if defined(ENABLE_DRAG_FRAMEWORK)
-    return InteractionManager::GetInstance()->GetShadowOffset(
-        shadowOffsetData.offsetX, shadowOffsetData.offsetY, shadowOffsetData.width, shadowOffsetData.height);
+  return InteractionManager::GetInstance()->GetShadowOffset(
+      shadowOffsetData.offsetX, shadowOffsetData.offsetY,
+      shadowOffsetData.width, shadowOffsetData.height);
 #endif
-    return -1;
+  return -1;
 }
 
-int32_t InteractionImpl::GetDragState(DragState& dragState) const
-{
+int32_t InteractionImpl::GetDragState(DragState &dragState) const {
 #if defined(ENABLE_DRAG_FRAMEWORK)
-    Msdp::DeviceStatus::DragState state;
-    int32_t ret = InteractionManager::GetInstance()->GetDragState(state);
-    LOGI("InteractionImpl::GetDragState = %{public}d", ret);
-    switch (state) {
-        case Msdp::DeviceStatus::DragState::ERROR:
-            dragState = DragState::ERROR;
-            break;
-        case Msdp::DeviceStatus::DragState::START:
-            dragState = DragState::START;
-            break;
-        case Msdp::DeviceStatus::DragState::STOP:
-            dragState = DragState::STOP;
-            break;
-        case Msdp::DeviceStatus::DragState::CANCEL:
-            dragState = DragState::CANCEL;
-            break;
-        case Msdp::DeviceStatus::DragState::MOTION_DRAGGING:
-            dragState = DragState::MOTION_DRAGGING;
-            break;
-        default:
-            dragState = DragState::ERROR;
-            LOGW("unknow msdp drag state: %d", state);
-            break;
-    }
-    return ret;
+  Msdp::DeviceStatus::DragState state;
+  int32_t ret = InteractionManager::GetInstance()->GetDragState(state);
+  LOGI("InteractionImpl::GetDragState = %{public}d", ret);
+  switch (state) {
+  case Msdp::DeviceStatus::DragState::ERROR:
+    dragState = DragState::ERROR;
+    break;
+  case Msdp::DeviceStatus::DragState::START:
+    dragState = DragState::START;
+    break;
+  case Msdp::DeviceStatus::DragState::STOP:
+    dragState = DragState::STOP;
+    break;
+  case Msdp::DeviceStatus::DragState::CANCEL:
+    dragState = DragState::CANCEL;
+    break;
+  case Msdp::DeviceStatus::DragState::MOTION_DRAGGING:
+    dragState = DragState::MOTION_DRAGGING;
+    break;
+  default:
+    dragState = DragState::ERROR;
+    LOGW("unknow msdp drag state: %d", state);
+    break;
+  }
+  return ret;
 #endif
-    return -1;
+  return -1;
 }
 
-int32_t InteractionImpl::GetDragSummary(std::map<std::string, int64_t>& summary)
-{
+int32_t
+InteractionImpl::GetDragSummary(std::map<std::string, int64_t> &summary) {
 #if defined(ENABLE_DRAG_FRAMEWORK)
-    return InteractionManager::GetInstance()->GetDragSummary(summary);
+  return InteractionManager::GetInstance()->GetDragSummary(summary);
 #endif
-    return -1;
+  return -1;
 }
 
-int32_t InteractionImpl::GetDragExtraInfo(std::string& extraInfo)
-{
+int32_t InteractionImpl::GetDragExtraInfo(std::string &extraInfo) {
 #if defined(ENABLE_DRAG_FRAMEWORK)
-    return InteractionManager::GetInstance()->GetExtraInfo(extraInfo);
+  return InteractionManager::GetInstance()->GetExtraInfo(extraInfo);
 #endif
-    return -1;
+  return -1;
 }
 
-int32_t InteractionImpl::EnterTextEditorArea(bool enable)
-{
+int32_t InteractionImpl::EnterTextEditorArea(bool enable) {
 #if defined(ENABLE_DRAG_FRAMEWORK)
-    return InteractionManager::GetInstance()->EnterTextEditorArea(enable);
+  return InteractionManager::GetInstance()->EnterTextEditorArea(enable);
 #endif
-    return -1;
+  return -1;
 }
 
-int32_t InteractionImpl::AddPrivilege()
-{
-    return -1;
+int32_t InteractionImpl::AddPrivilege() { return -1; }
+
+int32_t InteractionImpl::RegisterCoordinationListener(
+    std::function<void()> dragOutCallback) {
+  return -1;
 }
 
-int32_t InteractionImpl::RegisterCoordinationListener(std::function<void()> dragOutCallback)
-{
-    return -1;
-}
+int32_t InteractionImpl::UnRegisterCoordinationListener() { return -1; }
 
-int32_t InteractionImpl::UnRegisterCoordinationListener()
-{
-    return -1;
-}
-
-int32_t InteractionImpl::UpdatePointAction(const std::shared_ptr<MMI::PointerEvent>& pointerEvent)
-{
+int32_t InteractionImpl::UpdatePointAction(
+    const std::shared_ptr<MMI::PointerEvent> &pointerEvent) {
 #if defined(ENABLE_DRAG_FRAMEWORK)
-    return InteractionManager::GetInstance()->UpdatePointerAction(pointerEvent);
+  return InteractionManager::GetInstance()->UpdatePointerAction(pointerEvent);
 #endif
-    return -1;
+  return -1;
 }
 
-std::shared_ptr<OHOS::Rosen::Window> InteractionImpl::GetDragWindow()
-{
-    auto containerId = Container::CurrentId();
-    auto container = Platform::AceContainerSG::GetContainer(containerId);
-    sptr<Rosen::Window> window = container->GetUIWindow(containerId);
-    auto dragWindow = Rosen::Window::CreateDragWindow(window->GetContext());
-    return dragWindow;
+std::shared_ptr<OHOS::Rosen::Window> InteractionImpl::GetDragWindow() {
+  auto containerId = Container::CurrentId();
+  auto container = Platform::AceContainerSG::GetContainer(containerId);
+  sptr<Rosen::Window> window = container->GetUIWindow(containerId);
+  auto dragWindow = Rosen::Window::CreateDragWindow(window->GetContext());
+  return dragWindow;
 }
 
-void SurfaceNodeListener::OnSurfaceNodeChanged(int32_t width, int32_t height, float density)
-{
+void SurfaceNodeListener::OnSurfaceNodeChanged(int32_t width, int32_t height,
+                                               float density) {
 #ifdef ENABLE_DRAG_FRAMEWORK
-    if (windowCreated_) {
-        return;
+  if (windowCreated_) {
+    return;
+  }
+  InteractionManager::GetInstance()->SetDragWindow(dragWindow_);
+  Msdp::DeviceStatus::DragData msdpDragData{{},
+                                            dragData.buffer,
+                                            dragData.udKey,
+                                            dragData.extraInfo,
+                                            dragData.filterInfo,
+                                            dragData.sourceType,
+                                            dragData.dragNum,
+                                            dragData.pointerId,
+                                            dragData.displayX,
+                                            dragData.displayY,
+                                            dragData.displayId,
+                                            dragData.mainWindow,
+                                            dragData.hasCanceledAnimation,
+                                            dragData.hasCoordinateCorrected,
+                                            dragData.summarys};
+  for (auto &shadowInfo : dragData.shadowInfos) {
+    if (shadowInfo.pixelMap) {
+      msdpDragData.shadowInfos.push_back(
+          {shadowInfo.pixelMap->GetPixelMapSharedPtr(), shadowInfo.x,
+           shadowInfo.y});
+    } else {
+      msdpDragData.shadowInfos.push_back({nullptr, shadowInfo.x, shadowInfo.y});
     }
-    InteractionManager::GetInstance()->SetDragWindow(dragWindow_);
-    Msdp::DeviceStatus::DragData msdpDragData { {}, dragData.buffer, dragData.udKey, dragData.extraInfo,
-        dragData.filterInfo, dragData.sourceType, dragData.dragNum, dragData.pointerId, dragData.displayX,
-        dragData.displayY, dragData.displayId, dragData.mainWindow, dragData.hasCanceledAnimation,
-        dragData.hasCoordinateCorrected, dragData.summarys };
-    for (auto& shadowInfo : dragData.shadowInfos) {
-        if (shadowInfo.pixelMap) {
-            msdpDragData.shadowInfos.push_back(
-                { shadowInfo.pixelMap->GetPixelMapSharedPtr(), shadowInfo.x, shadowInfo.y });
-        } else {
-            msdpDragData.shadowInfos.push_back({ nullptr, shadowInfo.x, shadowInfo.y });
-        }
-    }
-    InteractionManager::GetInstance()->StartDrag(msdpDragData);
-    windowCreated_ = true;
+  }
+  InteractionManager::GetInstance()->StartDrag(msdpDragData);
+  windowCreated_ = true;
 #endif
 }
 
 #if defined(ENABLE_DRAG_FRAMEWORK)
-Msdp::DeviceStatus::DragCursorStyle TranslateDragCursorStyle(OHOS::Ace::DragCursorStyleCore style)
-{
-    switch (style) {
-        case OHOS::Ace::DragCursorStyleCore::DEFAULT:
-            return Msdp::DeviceStatus::DragCursorStyle::DEFAULT;
-        case OHOS::Ace::DragCursorStyleCore::FORBIDDEN:
-            return Msdp::DeviceStatus::DragCursorStyle::FORBIDDEN;
-        case OHOS::Ace::DragCursorStyleCore::COPY:
-            return Msdp::DeviceStatus::DragCursorStyle::COPY;
-        case OHOS::Ace::DragCursorStyleCore::MOVE:
-            return Msdp::DeviceStatus::DragCursorStyle::MOVE;
-        default:
-            return Msdp::DeviceStatus::DragCursorStyle::DEFAULT;
-    }
+Msdp::DeviceStatus::DragCursorStyle
+TranslateDragCursorStyle(OHOS::Ace::DragCursorStyleCore style) {
+  switch (style) {
+  case OHOS::Ace::DragCursorStyleCore::DEFAULT:
+    return Msdp::DeviceStatus::DragCursorStyle::DEFAULT;
+  case OHOS::Ace::DragCursorStyleCore::FORBIDDEN:
+    return Msdp::DeviceStatus::DragCursorStyle::FORBIDDEN;
+  case OHOS::Ace::DragCursorStyleCore::COPY:
+    return Msdp::DeviceStatus::DragCursorStyle::COPY;
+  case OHOS::Ace::DragCursorStyleCore::MOVE:
+    return Msdp::DeviceStatus::DragCursorStyle::MOVE;
+  default:
+    return Msdp::DeviceStatus::DragCursorStyle::DEFAULT;
+  }
 }
 
-Msdp::DeviceStatus::DragResult TranslateDragResult(DragRet dragResult)
-{
-    switch (dragResult) {
-        case DragRet::DRAG_SUCCESS:
-            return Msdp::DeviceStatus::DragResult::DRAG_SUCCESS;
-        case DragRet::DRAG_FAIL:
-            return Msdp::DeviceStatus::DragResult::DRAG_FAIL;
-        case DragRet::DRAG_CANCEL:
-            return Msdp::DeviceStatus::DragResult::DRAG_CANCEL;
-        default:
-            return Msdp::DeviceStatus::DragResult::DRAG_SUCCESS;
-    }
+Msdp::DeviceStatus::DragResult TranslateDragResult(DragRet dragResult) {
+  switch (dragResult) {
+  case DragRet::DRAG_SUCCESS:
+    return Msdp::DeviceStatus::DragResult::DRAG_SUCCESS;
+  case DragRet::DRAG_FAIL:
+    return Msdp::DeviceStatus::DragResult::DRAG_FAIL;
+  case DragRet::DRAG_CANCEL:
+    return Msdp::DeviceStatus::DragResult::DRAG_CANCEL;
+  default:
+    return Msdp::DeviceStatus::DragResult::DRAG_SUCCESS;
+  }
 }
 
-DragRet TranslateDragResult(Msdp::DeviceStatus::DragResult dragResult)
-{
-    switch (dragResult) {
-        case Msdp::DeviceStatus::DragResult::DRAG_SUCCESS:
-            return DragRet::DRAG_SUCCESS;
-        case Msdp::DeviceStatus::DragResult::DRAG_FAIL:
-            return DragRet::DRAG_FAIL;
-        case Msdp::DeviceStatus::DragResult::DRAG_CANCEL:
-            return DragRet::DRAG_CANCEL;
-        default:
-            return DragRet::DRAG_SUCCESS;
-    }
+DragRet TranslateDragResult(Msdp::DeviceStatus::DragResult dragResult) {
+  switch (dragResult) {
+  case Msdp::DeviceStatus::DragResult::DRAG_SUCCESS:
+    return DragRet::DRAG_SUCCESS;
+  case Msdp::DeviceStatus::DragResult::DRAG_FAIL:
+    return DragRet::DRAG_FAIL;
+  case Msdp::DeviceStatus::DragResult::DRAG_CANCEL:
+    return DragRet::DRAG_CANCEL;
+  default:
+    return DragRet::DRAG_SUCCESS;
+  }
 }
 
-Msdp::DeviceStatus::DragBehavior TranslateDragBehavior(OHOS::Ace::DragBehavior dragBehavior)
-{
-    switch (dragBehavior) {
-        case OHOS::Ace::DragBehavior::COPY:
-            return Msdp::DeviceStatus::DragBehavior::COPY;
-        case OHOS::Ace::DragBehavior::MOVE:
-            return Msdp::DeviceStatus::DragBehavior::MOVE;
-        default:
-            return Msdp::DeviceStatus::DragBehavior::UNKNOWN;
-    }
+Msdp::DeviceStatus::DragBehavior
+TranslateDragBehavior(OHOS::Ace::DragBehavior dragBehavior) {
+  switch (dragBehavior) {
+  case OHOS::Ace::DragBehavior::COPY:
+    return Msdp::DeviceStatus::DragBehavior::COPY;
+  case OHOS::Ace::DragBehavior::MOVE:
+    return Msdp::DeviceStatus::DragBehavior::MOVE;
+  default:
+    return Msdp::DeviceStatus::DragBehavior::UNKNOWN;
+  }
 }
 
-OHOS::Ace::DragBehavior TranslateDragBehavior(Msdp::DeviceStatus::DragBehavior dragBehavior)
-{
-    switch (dragBehavior) {
-        case Msdp::DeviceStatus::DragBehavior::COPY:
-            return OHOS::Ace::DragBehavior::COPY;
-        case Msdp::DeviceStatus::DragBehavior::MOVE:
-            return OHOS::Ace::DragBehavior::MOVE;
-        default:
-            return OHOS::Ace::DragBehavior::UNKNOWN;
-    }
+OHOS::Ace::DragBehavior
+TranslateDragBehavior(Msdp::DeviceStatus::DragBehavior dragBehavior) {
+  switch (dragBehavior) {
+  case Msdp::DeviceStatus::DragBehavior::COPY:
+    return OHOS::Ace::DragBehavior::COPY;
+  case Msdp::DeviceStatus::DragBehavior::MOVE:
+    return OHOS::Ace::DragBehavior::MOVE;
+  default:
+    return OHOS::Ace::DragBehavior::UNKNOWN;
+  }
 }
 #endif
 

@@ -13,20 +13,18 @@
  * limitations under the License.
  */
 
-
 #include "rosen_render_list_item_group.h"
 
 namespace OHOS::Ace::V2 {
-RefPtr<RenderNode> RenderListItemGroup::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderListItemGroup::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderListItemGroup>();
+    return AceType::MakeRefPtr<RosenRenderListItemGroup>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace::V2

@@ -26,14 +26,18 @@
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT UIEvent {
 public:
-    static void RegisterUIEventObserver(const std::string& config, const std::shared_ptr<UIEventObserver>& observer);
+  static void
+  RegisterUIEventObserver(const std::string &config,
+                          const std::shared_ptr<UIEventObserver> &observer);
 
-    static void UnregisterUIEventObserver(const std::shared_ptr<UIEventObserver>& observer);
+  static void
+  UnregisterUIEventObserver(const std::shared_ptr<UIEventObserver> &observer);
 
-    static void GetNodeProperty(
-        const std::string& pageUrl, std::unordered_map<std::string, std::string>& nodeProperties);
+  static void
+  GetNodeProperty(const std::string &pageUrl,
+                  std::unordered_map<std::string, std::string> &nodeProperties);
 
-    static void GetSimplifiedInspectorTree(std::string& tree);
+  static void GetSimplifiedInspectorTree(std::string &tree);
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_UI_EVENT_H

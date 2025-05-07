@@ -25,19 +25,19 @@
 namespace OHOS::Ace {
 
 class RosenRenderSelectPopup : public RenderSelectPopup {
-    DECLARE_ACE_TYPE(RosenRenderSelectPopup, RenderSelectPopup);
+  DECLARE_ACE_TYPE(RosenRenderSelectPopup, RenderSelectPopup);
 
 public:
-    RosenRenderSelectPopup() = default;
-    ~RosenRenderSelectPopup() override = default;
+  RosenRenderSelectPopup() = default;
+  ~RosenRenderSelectPopup() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void PaintGradient(RenderContext& context, bool isTop);
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void PaintGradient(RenderContext &context, bool isTop);
 
-    double GetOptionLeft() const;
-    double GetOptionWidth() const;
-    double GetOptionTop() const;
-    double GetOptionBottom() const;
+  double GetOptionLeft() const;
+  double GetOptionWidth() const;
+  double GetOptionTop() const;
+  double GetOptionBottom() const;
 };
 
 } // namespace OHOS::Ace

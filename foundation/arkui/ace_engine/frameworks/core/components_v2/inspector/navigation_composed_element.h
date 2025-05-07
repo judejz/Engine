@@ -25,33 +25,32 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT NavigationComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(NavigationComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(NavigationComposedElement, InspectorComposedElement)
 
 public:
-    explicit NavigationComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~NavigationComposedElement() override = default;
+  explicit NavigationComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~NavigationComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetNavigationTitle() const;
-    std::string GetNavigationSubTitle() const;
-    std::string GetNavigationSubTitleMode() const;
-    std::string GetNavigationToolBar() const;
-    bool GetNavigationHideToolBar() const;
-    bool GetHideNavigationBackButton() const;
-    bool GetHideNavigationBar() const;
-    std::unique_ptr<JsonValue> GetMenus() const;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetNavigationTitle() const;
+  std::string GetNavigationSubTitle() const;
+  std::string GetNavigationSubTitleMode() const;
+  std::string GetNavigationToolBar() const;
+  bool GetNavigationHideToolBar() const;
+  bool GetHideNavigationBackButton() const;
+  bool GetHideNavigationBar() const;
+  std::unique_ptr<JsonValue> GetMenus() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return NavigationContainerElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return NavigationContainerElement::TypeId();
+  }
 
 private:
-    RefPtr<RenderNavigationContainer> GetRenderNavigation() const;
-
+  RefPtr<RenderNavigationContainer> GetRenderNavigation() const;
 };
 
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_NAVIGATION_VIEW_COMPOSED_ELEMENT_H

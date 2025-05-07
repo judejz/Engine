@@ -16,33 +16,32 @@
 #ifndef FOUNDATION_ACE_ADAPTER_OHOS_OSAL_FRAME_TRACE_ADAPTER_IMPL_H
 #define FOUNDATION_ACE_ADAPTER_OHOS_OSAL_FRAME_TRACE_ADAPTER_IMPL_H
 
-#include <functional>
 #include "base/thread/frame_trace_adapter.h"
+#include <functional>
 
 namespace OHOS::Ace {
 class FrameTraceAdapterImpl : public FrameTraceAdapter {
 public:
-    FrameTraceAdapterImpl() = default;
-    ~FrameTraceAdapterImpl() override = default;
-    void QuickExecute(std::function<void()>&& func) override;
-    void SlowExecute(std::function<void()>&& func) override;
-    bool EnableFrameTrace(const std::string& traceTag) override;
-    bool IsEnabled() override;
-    void SetFrameTraceLimit() override;
+  FrameTraceAdapterImpl() = default;
+  ~FrameTraceAdapterImpl() override = default;
+  void QuickExecute(std::function<void()> &&func) override;
+  void SlowExecute(std::function<void()> &&func) override;
+  bool EnableFrameTrace(const std::string &traceTag) override;
+  bool IsEnabled() override;
+  void SetFrameTraceLimit() override;
 
 private:
-    bool AccessFrameTrace();
+  bool AccessFrameTrace();
 };
 
 class FrameTraceAdapterFakeImpl : public FrameTraceAdapter {
 public:
-    FrameTraceAdapterFakeImpl() = default;
-    ~FrameTraceAdapterFakeImpl() override = default;
-    void QuickExecute(std::function<void()>&& func) override;
-    void SlowExecute(std::function<void()>&& func) override;
-    bool EnableFrameTrace(const std::string& traceTag) override;
-    bool IsEnabled() override;
+  FrameTraceAdapterFakeImpl() = default;
+  ~FrameTraceAdapterFakeImpl() override = default;
+  void QuickExecute(std::function<void()> &&func) override;
+  void SlowExecute(std::function<void()> &&func) override;
+  bool EnableFrameTrace(const std::string &traceTag) override;
+  bool IsEnabled() override;
 };
-}
+} // namespace OHOS::Ace
 #endif
-

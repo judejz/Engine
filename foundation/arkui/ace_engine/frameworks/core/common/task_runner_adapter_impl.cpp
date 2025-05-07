@@ -16,60 +16,64 @@
 #include "core/common/task_runner_adapter_impl.h"
 
 namespace OHOS::Ace {
-void TaskRunnerAdapterImpl::Initialize(bool useCurrentEventRunner, const std::string& name)
-{
-    if (useCurrentEventRunner) {
-        eventRunner_ = OHOS::AppExecFwk::EventRunner::Current();
-    } else if (name == "") {
-        eventRunner_ = OHOS::AppExecFwk::EventRunner::GetMainEventRunner();
-    } else {
-        eventRunner_ = OHOS::AppExecFwk::EventRunner::Create(name);
-    }
-    eventHandler_ = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner_);
+void TaskRunnerAdapterImpl::Initialize(bool useCurrentEventRunner,
+                                       const std::string &name) {
+  if (useCurrentEventRunner) {
+    eventRunner_ = OHOS::AppExecFwk::EventRunner::Current();
+  } else if (name == "") {
+    eventRunner_ = OHOS::AppExecFwk::EventRunner::GetMainEventRunner();
+  } else {
+    eventRunner_ = OHOS::AppExecFwk::EventRunner::Create(name);
+  }
+  eventHandler_ =
+      std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner_);
 }
 
-void TaskRunnerAdapterImpl::PostTask(std::function<void()> task, const std::string& name, PriorityType priorityType)
-{
-    eventHandler_->PostTask(std::move(task), name, 0, ConvertPriority(priorityType));
+void TaskRunnerAdapterImpl::PostTask(std::function<void()> task,
+                                     const std::string &name,
+                                     PriorityType priorityType) {
+  eventHandler_->PostTask(std::move(task), name, 0,
+                          ConvertPriority(priorityType));
 }
 
-void TaskRunnerAdapterImpl::PostTaskForTime(std::function<void()> task, uint32_t targetTime, const std::string& caller)
-{
-    eventHandler_->PostTimingTask(std::move(task), targetTime, "");
+void TaskRunnerAdapterImpl::PostTaskForTime(std::function<void()> task,
+                                            uint32_t targetTime,
+                                            const std::string &caller) {
+  eventHandler_->PostTimingTask(std::move(task), targetTime, "");
 }
 
-void TaskRunnerAdapterImpl::PostDelayedTask(
-    std::function<void()> task, uint32_t delay, const std::string& name, PriorityType priorityType)
-{
-    eventHandler_->PostTask(std::move(task), name, delay, ConvertPriority(priorityType));
+void TaskRunnerAdapterImpl::PostDelayedTask(std::function<void()> task,
+                                            uint32_t delay,
+                                            const std::string &name,
+                                            PriorityType priorityType) {
+  eventHandler_->PostTask(std::move(task), name, delay,
+                          ConvertPriority(priorityType));
 }
 
-bool TaskRunnerAdapterImpl::RunsTasksOnCurrentThread()
-{
-    return eventRunner_->IsCurrentRunnerThread();
+bool TaskRunnerAdapterImpl::RunsTasksOnCurrentThread() {
+  return eventRunner_->IsCurrentRunnerThread();
 }
 
-void TaskRunnerAdapterImpl::RemoveTask(const std::string &name)
-{
-    eventHandler_->RemoveTask(name);
+void TaskRunnerAdapterImpl::RemoveTask(const std::string &name) {
+  eventHandler_->RemoveTask(name);
 }
 
-AppExecFwk::EventQueue::Priority TaskRunnerAdapterImpl::ConvertPriority(PriorityType priorityType)
-{
-    switch (priorityType) {
-        case PriorityType::VIP:
-            return AppExecFwk::EventQueue::Priority::VIP;
-        case PriorityType::IMMEDIATE:
-            return AppExecFwk::EventQueue::Priority::IMMEDIATE;
-        case PriorityType::HIGH:
-            return AppExecFwk::EventQueue::Priority::HIGH;
-        case PriorityType::LOW:
-            return AppExecFwk::EventQueue::Priority::LOW;
-        case PriorityType::IDLE:
-            return AppExecFwk::EventQueue::Priority::IDLE;
-        default:
-            LOGW("unknown priority type");
-            return AppExecFwk::EventQueue::Priority::LOW;
-    }
+AppExecFwk::EventQueue::Priority
+TaskRunnerAdapterImpl::ConvertPriority(PriorityType priorityType) {
+  switch (priorityType) {
+  case PriorityType::VIP:
+    return AppExecFwk::EventQueue::Priority::VIP;
+  case PriorityType::IMMEDIATE:
+    return AppExecFwk::EventQueue::Priority::IMMEDIATE;
+  case PriorityType::HIGH:
+    return AppExecFwk::EventQueue::Priority::HIGH;
+  case PriorityType::LOW:
+    return AppExecFwk::EventQueue::Priority::LOW;
+  case PriorityType::IDLE:
+    return AppExecFwk::EventQueue::Priority::IDLE;
+  default:
+    LOGW("unknown priority type");
+    return AppExecFwk::EventQueue::Priority::LOW;
+  }
 }
 } // namespace OHOS::Ace

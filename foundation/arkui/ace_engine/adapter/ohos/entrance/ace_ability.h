@@ -36,97 +36,114 @@ class AceWindowListener : public OHOS::Rosen::IWindowDragListener,
                           public OHOS::Rosen::IInputEventConsumer,
                           public OHOS::Rosen::IAvoidAreaChangedListener {
 public:
-    explicit AceWindowListener(std::shared_ptr<AceAbility> owner) : callbackOwner_(owner) {}
-    ~AceWindowListener() = default;
-    // override Rosen::IWindowDragListener virtual callback function
-    void OnDrag(int32_t x, int32_t y, OHOS::Rosen::DragEvent event) override;
+  explicit AceWindowListener(std::shared_ptr<AceAbility> owner)
+      : callbackOwner_(owner) {}
+  ~AceWindowListener() = default;
+  // override Rosen::IWindowDragListener virtual callback function
+  void OnDrag(int32_t x, int32_t y, OHOS::Rosen::DragEvent event) override;
 
-    // override Rosen::IOccupiedAreaChangeListener virtual callback function
-    void OnSizeChange(const sptr<OHOS::Rosen::OccupiedAreaChangeInfo>& info,
-        const std::shared_ptr<OHOS::Rosen::RSTransaction>& rsTransaction = nullptr) override;
+  // override Rosen::IOccupiedAreaChangeListener virtual callback function
+  void OnSizeChange(const sptr<OHOS::Rosen::OccupiedAreaChangeInfo> &info,
+                    const std::shared_ptr<OHOS::Rosen::RSTransaction>
+                        &rsTransaction = nullptr) override;
 
-    // override Rosen::IAceAbilityHandler virtual callback function
-    void SetBackgroundColor(uint32_t color) override;
-    uint32_t GetBackgroundColor() override;
+  // override Rosen::IAceAbilityHandler virtual callback function
+  void SetBackgroundColor(uint32_t color) override;
+  uint32_t GetBackgroundColor() override;
 
-    // override Rosen::IWindowChangeListener virtual callback function
-    void OnSizeChange(OHOS::Rosen::Rect rect, OHOS::Rosen::WindowSizeChangeReason reason,
-        const std::shared_ptr<OHOS::Rosen::RSTransaction>& rsTransaction = nullptr) override;
-    void OnModeChange(OHOS::Rosen::WindowMode mode, bool hasDeco = true) override;
+  // override Rosen::IWindowChangeListener virtual callback function
+  void OnSizeChange(OHOS::Rosen::Rect rect,
+                    OHOS::Rosen::WindowSizeChangeReason reason,
+                    const std::shared_ptr<OHOS::Rosen::RSTransaction>
+                        &rsTransaction = nullptr) override;
+  void OnModeChange(OHOS::Rosen::WindowMode mode, bool hasDeco = true) override;
 
-    // override Rosen::IInputEventConsumer virtual callback function
-    bool OnInputEvent(const std::shared_ptr<MMI::KeyEvent>& keyEvent) const override;
-    bool OnInputEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent) const override;
-    bool OnInputEvent(const std::shared_ptr<MMI::AxisEvent>& axisEvent) const override;
+  // override Rosen::IInputEventConsumer virtual callback function
+  bool
+  OnInputEvent(const std::shared_ptr<MMI::KeyEvent> &keyEvent) const override;
+  bool OnInputEvent(
+      const std::shared_ptr<MMI::PointerEvent> &pointerEvent) const override;
+  bool
+  OnInputEvent(const std::shared_ptr<MMI::AxisEvent> &axisEvent) const override;
 
-    // override Rosen::IAvoidAreaChangedListener virtual callback function
-    void OnAvoidAreaChanged(const OHOS::Rosen::AvoidArea avoidArea, OHOS::Rosen::AvoidAreaType type) override;
+  // override Rosen::IAvoidAreaChangedListener virtual callback function
+  void OnAvoidAreaChanged(const OHOS::Rosen::AvoidArea avoidArea,
+                          OHOS::Rosen::AvoidAreaType type) override;
 
 private:
-    std::shared_ptr<AceAbility> callbackOwner_;
+  std::shared_ptr<AceAbility> callbackOwner_;
 };
 
 class AceAbility final : public OHOS::AppExecFwk::Ability {
 public:
-    AceAbility();
-    ~AceAbility() override = default;
+  AceAbility();
+  ~AceAbility() override = default;
 
-    void OnStart(const OHOS::AAFwk::Want& want, sptr<AAFwk::SessionInfo> sessionInfo = nullptr) override;
-    void OnStop() override;
-    void OnActive() override;
-    void OnInactive() override;
-    void OnForeground(const OHOS::AAFwk::Want& want) override;
-    void OnBackground() override;
-    void OnBackPressed() override;
-    void OnNewWant(const OHOS::AAFwk::Want& want) override;
-    void OnRestoreAbilityState(const OHOS::AppExecFwk::PacMap& inState) override;
-    void OnSaveAbilityState(OHOS::AppExecFwk::PacMap& outState) override;
-    void OnConfigurationUpdated(const OHOS::AppExecFwk::Configuration& configuration) override;
-    void OnAbilityResult(int requestCode, int resultCode, const OHOS::AAFwk::Want& resultData) override;
+  void OnStart(const OHOS::AAFwk::Want &want,
+               sptr<AAFwk::SessionInfo> sessionInfo = nullptr) override;
+  void OnStop() override;
+  void OnActive() override;
+  void OnInactive() override;
+  void OnForeground(const OHOS::AAFwk::Want &want) override;
+  void OnBackground() override;
+  void OnBackPressed() override;
+  void OnNewWant(const OHOS::AAFwk::Want &want) override;
+  void OnRestoreAbilityState(const OHOS::AppExecFwk::PacMap &inState) override;
+  void OnSaveAbilityState(OHOS::AppExecFwk::PacMap &outState) override;
+  void OnConfigurationUpdated(
+      const OHOS::AppExecFwk::Configuration &configuration) override;
+  void OnAbilityResult(int requestCode, int resultCode,
+                       const OHOS::AAFwk::Want &resultData) override;
 
-    bool OnStartContinuation() override;
-    bool OnSaveData(OHOS::AAFwk::WantParams& saveData) override;
-    bool OnRestoreData(OHOS::AAFwk::WantParams& restoreData) override;
-    void OnCompleteContinuation(int result) override;
-    void OnRemoteTerminated() override;
+  bool OnStartContinuation() override;
+  bool OnSaveData(OHOS::AAFwk::WantParams &saveData) override;
+  bool OnRestoreData(OHOS::AAFwk::WantParams &restoreData) override;
+  void OnCompleteContinuation(int result) override;
+  void OnRemoteTerminated() override;
 
-    // handle window Rosen::IWindowDragListener
-    void OnDrag(int32_t x, int32_t y, OHOS::Rosen::DragEvent event);
+  // handle window Rosen::IWindowDragListener
+  void OnDrag(int32_t x, int32_t y, OHOS::Rosen::DragEvent event);
 
-    // handle window Rosen::IWindowChangeListener
-    void OnSizeChange(const OHOS::Rosen::Rect& rect, OHOS::Rosen::WindowSizeChangeReason reason,
-        const std::shared_ptr<OHOS::Rosen::RSTransaction>& rsTransaction = nullptr);
-    void OnModeChange(OHOS::Rosen::WindowMode mode, bool hasDeco = true);
+  // handle window Rosen::IWindowChangeListener
+  void OnSizeChange(const OHOS::Rosen::Rect &rect,
+                    OHOS::Rosen::WindowSizeChangeReason reason,
+                    const std::shared_ptr<OHOS::Rosen::RSTransaction>
+                        &rsTransaction = nullptr);
+  void OnModeChange(OHOS::Rosen::WindowMode mode, bool hasDeco = true);
 
-    // handle window Rosen::IOccupiedAreaChangeListener
-    void OnSizeChange(const sptr<OHOS::Rosen::OccupiedAreaChangeInfo>& info,
-        const std::shared_ptr<OHOS::Rosen::RSTransaction>& rsTransaction = nullptr);
+  // handle window Rosen::IOccupiedAreaChangeListener
+  void OnSizeChange(const sptr<OHOS::Rosen::OccupiedAreaChangeInfo> &info,
+                    const std::shared_ptr<OHOS::Rosen::RSTransaction>
+                        &rsTransaction = nullptr);
 
-    // handle window Rosen::IInputEventConsumer
-    bool OnInputEvent(const std::shared_ptr<MMI::KeyEvent>& keyEvent) const;
-    bool OnInputEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent) const;
-    bool OnInputEvent(const std::shared_ptr<MMI::AxisEvent>& axisEvent) const;
+  // handle window Rosen::IInputEventConsumer
+  bool OnInputEvent(const std::shared_ptr<MMI::KeyEvent> &keyEvent) const;
+  bool
+  OnInputEvent(const std::shared_ptr<MMI::PointerEvent> &pointerEvent) const;
+  bool OnInputEvent(const std::shared_ptr<MMI::AxisEvent> &axisEvent) const;
 
-    // handle window Rosen::IAceAbilityHandler
-    void SetBackgroundColor(uint32_t color);
-    uint32_t GetBackgroundColor();
+  // handle window Rosen::IAceAbilityHandler
+  void SetBackgroundColor(uint32_t color);
+  uint32_t GetBackgroundColor();
 
-    // handle window Rosen::IAvoidAreaChangedListener
-    void OnAvoidAreaChanged(const OHOS::Rosen::AvoidArea& avoidArea, OHOS::Rosen::AvoidAreaType type);
+  // handle window Rosen::IAvoidAreaChangedListener
+  void OnAvoidAreaChanged(const OHOS::Rosen::AvoidArea &avoidArea,
+                          OHOS::Rosen::AvoidAreaType type);
 
-    void Dump(const std::vector<std::string>& params, std::vector<std::string>& info) override;
+  void Dump(const std::vector<std::string> &params,
+            std::vector<std::string> &info) override;
 
 private:
-    static const std::string START_PARAMS_KEY;
-    static const std::string PAGE_URI;
-    static const std::string CONTINUE_PARAMS_KEY;
+  static const std::string START_PARAMS_KEY;
+  static const std::string PAGE_URI;
+  static const std::string CONTINUE_PARAMS_KEY;
 
-    int32_t abilityId_ = -1;
-    float density_ = 1.0f;
-    std::string remotePageUrl_;
-    std::string remoteData_;
-    std::string pageUrl_;
-    bool isFirstActive_ = true;
+  int32_t abilityId_ = -1;
+  float density_ = 1.0f;
+  std::string remotePageUrl_;
+  std::string remoteData_;
+  std::string pageUrl_;
+  bool isFirstActive_ = true;
 };
 
 } // namespace OHOS::Ace

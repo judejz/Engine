@@ -18,8 +18,8 @@
 
 #include <mutex>
 
-#include "iremote_object.h"
 #include "dialog_callback.h"
+#include "iremote_object.h"
 #include "ui_service_interface.h"
 #include "ui_service_mgr_errors.h"
 #include "ui_service_mgr_interface.h"
@@ -34,47 +34,45 @@ namespace OHOS::Ace {
  */
 class ACE_FORCE_EXPORT UIServiceMgrClient {
 public:
-    UIServiceMgrClient();
-    virtual ~UIServiceMgrClient();
-    static std::shared_ptr<UIServiceMgrClient> GetInstance();
+  UIServiceMgrClient();
+  virtual ~UIServiceMgrClient();
+  static std::shared_ptr<UIServiceMgrClient> GetInstance();
 
-    ErrCode RegisterCallBack(const AAFwk::Want& want, const sptr<IUIService>& uiService);
+  ErrCode RegisterCallBack(const AAFwk::Want &want,
+                           const sptr<IUIService> &uiService);
 
-    ErrCode UnregisterCallBack(const AAFwk::Want& want);
+  ErrCode UnregisterCallBack(const AAFwk::Want &want);
 
-    ErrCode Push(const AAFwk::Want& want,
-        const std::string& name, const std::string& jsonPath, const std::string& data, const std::string& extraData);
+  ErrCode Push(const AAFwk::Want &want, const std::string &name,
+               const std::string &jsonPath, const std::string &data,
+               const std::string &extraData);
 
-    ErrCode Request(const AAFwk::Want& want, const std::string& name, const std::string& data);
+  ErrCode Request(const AAFwk::Want &want, const std::string &name,
+                  const std::string &data);
 
-    ErrCode ReturnRequest(
-        const AAFwk::Want& want, const std::string& source,  const std::string& data,  const std::string& extraData);
+  ErrCode ReturnRequest(const AAFwk::Want &want, const std::string &source,
+                        const std::string &data, const std::string &extraData);
 
-    ErrCode ShowDialog(const std::string& name,
-                       const std::string& params,
-                       OHOS::Rosen::WindowType windowType,
-                       int32_t x,
-                       int32_t y,
-                       int32_t width,
-                       int32_t height,
-                       DialogCallback callback,
-                       int32_t* id = nullptr);
+  ErrCode ShowDialog(const std::string &name, const std::string &params,
+                     OHOS::Rosen::WindowType windowType, int32_t x, int32_t y,
+                     int32_t width, int32_t height, DialogCallback callback,
+                     int32_t *id = nullptr);
 
-    ErrCode CancelDialog(int32_t id);
+  ErrCode CancelDialog(int32_t id);
 
-    ErrCode UpdateDialog(int32_t id, const std::string& data);
+  ErrCode UpdateDialog(int32_t id, const std::string &data);
 
 private:
-    /**
-     * Connect UIService manager service.
-     *
-     * @return Returns ERR_OK on success, others on failure.
-     */
-    ErrCode Connect();
+  /**
+   * Connect UIService manager service.
+   *
+   * @return Returns ERR_OK on success, others on failure.
+   */
+  ErrCode Connect();
 
-    static std::mutex mutex_;
-    static std::shared_ptr<UIServiceMgrClient> instance_;
-    sptr<IRemoteObject> remoteObject_;
+  static std::mutex mutex_;
+  static std::shared_ptr<UIServiceMgrClient> instance_;
+  sptr<IRemoteObject> remoteObject_;
 };
 } // namespace OHOS::Ace
-#endif  // OHOS_AAFWK_UI_SERVICE_MANAGER_CLIENT_H
+#endif // OHOS_AAFWK_UI_SERVICE_MANAGER_CLIENT_H

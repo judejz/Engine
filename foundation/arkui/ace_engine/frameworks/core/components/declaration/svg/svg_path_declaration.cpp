@@ -23,34 +23,33 @@ namespace OHOS::Ace {
 
 using namespace Framework;
 
-void SvgPathDeclaration::InitSpecialized()
-{
-    AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_PATH_ATTR);
+void SvgPathDeclaration::InitSpecialized() {
+  AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_PATH_ATTR);
 }
 
-void SvgPathDeclaration::InitializeStyle()
-{
-    // self attribute must be initialized first. Otherwise, may be initialized as a base attribute.
-    MaybeResetAttribute<SvgPathAttribute>(AttributeTag::SPECIALIZED_ATTR);
+void SvgPathDeclaration::InitializeStyle() {
+  // self attribute must be initialized first. Otherwise, may be initialized as
+  // a base attribute.
+  MaybeResetAttribute<SvgPathAttribute>(AttributeTag::SPECIALIZED_ATTR);
 }
 
-bool SvgPathDeclaration::SetSpecializedAttr(const std::pair<std::string, std::string>& attr)
-{
-    return SetSpecializedValue(attr);
+bool SvgPathDeclaration::SetSpecializedAttr(
+    const std::pair<std::string, std::string> &attr) {
+  return SetSpecializedValue(attr);
 }
 
-bool SvgPathDeclaration::SetSpecializedStyle(const std::pair<std::string, std::string>& style)
-{
-    return SetSpecializedValue(style);
+bool SvgPathDeclaration::SetSpecializedStyle(
+    const std::pair<std::string, std::string> &style) {
+  return SetSpecializedValue(style);
 }
 
-bool SvgPathDeclaration::SetSpecializedValue(const std::pair<std::string, std::string>& attr)
-{
-    if (attr.first == DOM_SVG_D) {
-        SetD(attr.second);
-        return true;
-    }
-    return SetPresentationAttr(attr);
+bool SvgPathDeclaration::SetSpecializedValue(
+    const std::pair<std::string, std::string> &attr) {
+  if (attr.first == DOM_SVG_D) {
+    SetD(attr.second);
+    return true;
+  }
+  return SetPresentationAttr(attr);
 }
 
 } // namespace OHOS::Ace

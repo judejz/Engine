@@ -26,37 +26,34 @@
 namespace OHOS::Ace::NG {
 
 class ImageOverlayModifier : public OverlayModifier {
-    DECLARE_ACE_TYPE(ImageOverlayModifier, OverlayModifier)
+  DECLARE_ACE_TYPE(ImageOverlayModifier, OverlayModifier)
 
 public:
-    ImageOverlayModifier();
+  ImageOverlayModifier();
 
-    void onDraw(DrawingContext& drawingContext) override;
-    
-    void SetIsSelected(bool isSelected)
-    {
-        CHECK_NULL_VOID(isSelected_);
-        isSelected_->Set(isSelected);
-    }
-    
-    void SetSize(const SizeF& size)
-    {
-        CHECK_NULL_VOID(size_);
-        size_->Set(size);
-    }
+  void onDraw(DrawingContext &drawingContext) override;
 
-    void SetOffset(const OffsetF& offset)
-    {
-        CHECK_NULL_VOID(offset_);
-        offset_->Set(offset);
-    }
+  void SetIsSelected(bool isSelected) {
+    CHECK_NULL_VOID(isSelected_);
+    isSelected_->Set(isSelected);
+  }
+
+  void SetSize(const SizeF &size) {
+    CHECK_NULL_VOID(size_);
+    size_->Set(size);
+  }
+
+  void SetOffset(const OffsetF &offset) {
+    CHECK_NULL_VOID(offset_);
+    offset_->Set(offset);
+  }
 
 private:
-    RefPtr<PropertyBool> isSelected_;
-    RefPtr<PropertySizeF> size_;
-    RefPtr<PropertyOffsetF> offset_;
+  RefPtr<PropertyBool> isSelected_;
+  RefPtr<PropertySizeF> size_;
+  RefPtr<PropertyOffsetF> offset_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ImageOverlayModifier);
+  ACE_DISALLOW_COPY_AND_MOVE(ImageOverlayModifier);
 };
 } // namespace OHOS::Ace::NG
 

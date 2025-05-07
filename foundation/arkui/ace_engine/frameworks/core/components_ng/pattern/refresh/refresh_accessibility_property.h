@@ -21,20 +21,20 @@
 
 namespace OHOS::Ace::NG {
 class RefreshAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(RefreshAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(RefreshAccessibilityProperty, AccessibilityProperty);
 
 public:
-    RefreshAccessibilityProperty() = default;
+  RefreshAccessibilityProperty() = default;
 
-    ~RefreshAccessibilityProperty() override = default;
+  ~RefreshAccessibilityProperty() override = default;
 
-    bool IsScrollable() const override;
+  bool IsScrollable() const override;
 
 protected:
-    void SetSpecificSupportAction() override;
+  void SetSpecificSupportAction() override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(RefreshAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(RefreshAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

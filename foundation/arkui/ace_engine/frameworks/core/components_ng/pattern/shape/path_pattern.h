@@ -16,7 +16,6 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_PATH_PATTERN_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_PATH_PATTERN_H
 
-#include <string>
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
 #include "base/utils/noncopyable.h"
@@ -27,51 +26,49 @@
 #include "core/components_ng/pattern/shape/shape_layout_algorithm.h"
 #include "core/components_ng/pattern/shape/shape_paint_property.h"
 #include "core/components_ng/pattern/shape/shape_pattern.h"
+#include <string>
 
 namespace OHOS::Ace::NG {
 class PathPattern : public ShapePattern {
-    DECLARE_ACE_TYPE(PathPattern, ShapePattern);
+  DECLARE_ACE_TYPE(PathPattern, ShapePattern);
 
 public:
-    PathPattern() = default;
-    ~PathPattern() override = default;
+  PathPattern() = default;
+  ~PathPattern() override = default;
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        if (!shapeOverlayModifier_) {
-            shapeOverlayModifier_ = MakeRefPtr<ShapeOverlayModifier>();
-        }
-        return MakeRefPtr<PathPaintMethod>(GetAncestorPaintProperty(), shapeOverlayModifier_);
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    if (!shapeOverlayModifier_) {
+      shapeOverlayModifier_ = MakeRefPtr<ShapeOverlayModifier>();
     }
+    return MakeRefPtr<PathPaintMethod>(GetAncestorPaintProperty(),
+                                       shapeOverlayModifier_);
+  }
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<PathPaintProperty>();
-    }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<PathPaintProperty>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<PathLayoutAlgorithm>(GetAncestorPaintProperty());
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<PathLayoutAlgorithm>(GetAncestorPaintProperty());
+  }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(PathPattern);
-    void SetClipBounds()
-    {
-        auto host = GetHost();
-        CHECK_NULL_VOID(host);
-        auto paintProperty = host->GetPaintProperty<PathPaintProperty>();
-        CHECK_NULL_VOID(host);
-        auto cmdStr = paintProperty->GetCommands().value_or("");
-        if (cmdStr != lastCommands_) {
-            lastCommands_ = cmdStr;
-            auto renderContext = host->GetRenderContext();
-            CHECK_NULL_VOID(renderContext);
-            renderContext->SetClipBoundsWithCommands(cmdStr);
-        }
+  ACE_DISALLOW_COPY_AND_MOVE(PathPattern);
+  void SetClipBounds() {
+    auto host = GetHost();
+    CHECK_NULL_VOID(host);
+    auto paintProperty = host->GetPaintProperty<PathPaintProperty>();
+    CHECK_NULL_VOID(host);
+    auto cmdStr = paintProperty->GetCommands().value_or("");
+    if (cmdStr != lastCommands_) {
+      lastCommands_ = cmdStr;
+      auto renderContext = host->GetRenderContext();
+      CHECK_NULL_VOID(renderContext);
+      renderContext->SetClipBoundsWithCommands(cmdStr);
     }
+  }
 
-    std::string lastCommands_ = "";
+  std::string lastCommands_ = "";
 };
 } // namespace OHOS::Ace::NG
 

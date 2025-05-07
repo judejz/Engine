@@ -28,14 +28,14 @@
 namespace OHOS::Ace {
 class ACE_EXPORT PreviewMockModel {
 public:
-    static PreviewMockModel* GetInstance();
-    virtual ~PreviewMockModel() = default;
+  static PreviewMockModel *GetInstance();
+  virtual ~PreviewMockModel() = default;
 
-    virtual void Create(const std::string& content) = 0;
+  virtual void Create(const std::string &content) = 0;
 
 private:
-    static std::unique_ptr<PreviewMockModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<PreviewMockModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

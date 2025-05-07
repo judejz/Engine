@@ -17,19 +17,19 @@
 
 namespace OHOS::Ace::NG {
 
-void SlidingPanelNode::AddChildToGroup(const RefPtr<UINode>& child, int32_t slot)
-{
-    if (columnChildren_.find(child->GetId()) != columnChildren_.end()) {
-        return;
-    }
+void SlidingPanelNode::AddChildToGroup(const RefPtr<UINode> &child,
+                                       int32_t slot) {
+  if (columnChildren_.find(child->GetId()) != columnChildren_.end()) {
+    return;
+  }
 
-    columnChildren_.emplace(child->GetId());
-    auto columnNode = GetChildren().back();
-    CHECK_NULL_VOID(columnNode);
-    auto contentNode = columnNode->GetChildren().back();
-    if (contentNode) {
-        child->MountToParent(contentNode);
-    }
+  columnChildren_.emplace(child->GetId());
+  auto columnNode = GetChildren().back();
+  CHECK_NULL_VOID(columnNode);
+  auto contentNode = columnNode->GetChildren().back();
+  if (contentNode) {
+    child->MountToParent(contentNode);
+  }
 }
 
 } // namespace OHOS::Ace::NG

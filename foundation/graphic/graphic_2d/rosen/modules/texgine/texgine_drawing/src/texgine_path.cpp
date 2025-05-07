@@ -18,48 +18,40 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-std::shared_ptr<RSPath> TexginePath::GetPath() const
-{
-    return path_;
+std::shared_ptr<RSPath> TexginePath::GetPath() const { return path_; }
+
+void TexginePath::SetPath(const std::shared_ptr<RSPath> path) { path_ = path; }
+
+TexginePath &TexginePath::AddOval(const TexgineRect &oval,
+                                  TexginePathDirection dir) {
+  if (path_ != nullptr && oval.GetRect() != nullptr) {
+    path_->AddOval(*oval.GetRect(), static_cast<Drawing::PathDirection>(dir));
+  }
+  return *this;
 }
 
-void TexginePath::SetPath(const std::shared_ptr<RSPath> path)
-{
-    path_ = path;
+TexginePath &TexginePath::MoveTo(const TexginePoint &p) {
+  if (path_ != nullptr) {
+    path_->MoveTo(p.fX, p.fY);
+  }
+  return *this;
 }
 
-TexginePath &TexginePath::AddOval(const TexgineRect &oval, TexginePathDirection dir)
-{
-    if (path_ != nullptr && oval.GetRect() != nullptr) {
-        path_->AddOval(*oval.GetRect(), static_cast<Drawing::PathDirection>(dir));
-    }
-    return *this;
+TexginePath &TexginePath::QuadTo(const TexginePoint &p1,
+                                 const TexginePoint &p2) {
+  RSPoint pointL(p1.fX, p1.fY);
+  RSPoint pointR(p2.fX, p2.fY);
+  if (path_ != nullptr) {
+    path_->QuadTo(pointL, pointR);
+  }
+  return *this;
 }
 
-TexginePath &TexginePath::MoveTo(const TexginePoint &p)
-{
-    if (path_ != nullptr) {
-        path_->MoveTo(p.fX, p.fY);
-    }
-    return *this;
-}
-
-TexginePath &TexginePath::QuadTo(const TexginePoint &p1, const TexginePoint &p2)
-{
-    RSPoint pointL(p1.fX, p1.fY);
-    RSPoint pointR(p2.fX, p2.fY);
-    if (path_ != nullptr) {
-        path_->QuadTo(pointL, pointR);
-    }
-    return *this;
-}
-
-TexginePath &TexginePath::LineTo(const TexginePoint &p)
-{
-    if (path_ != nullptr) {
-        path_->LineTo(p.fX, p.fY);
-    }
-    return *this;
+TexginePath &TexginePath::LineTo(const TexginePoint &p) {
+  if (path_ != nullptr) {
+    path_->LineTo(p.fX, p.fY);
+  }
+  return *this;
 }
 } // namespace TextEngine
 } // namespace Rosen

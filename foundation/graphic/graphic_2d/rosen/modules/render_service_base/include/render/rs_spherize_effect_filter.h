@@ -25,30 +25,31 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSSpherizeEffectFilter : public RSDrawingFilterOriginal {
 public:
-    RSSpherizeEffectFilter(float spherizeDegree);
-    RSSpherizeEffectFilter(const RSSpherizeEffectFilter&) = delete;
-    RSSpherizeEffectFilter operator=(const RSSpherizeEffectFilter&) = delete;
-    ~RSSpherizeEffectFilter() override;
+  RSSpherizeEffectFilter(float spherizeDegree);
+  RSSpherizeEffectFilter(const RSSpherizeEffectFilter &) = delete;
+  RSSpherizeEffectFilter operator=(const RSSpherizeEffectFilter &) = delete;
+  ~RSSpherizeEffectFilter() override;
 
-    bool IsValid() const override;
-    std::string GetDescription() override;
-    Drawing::Brush GetBrush(const std::shared_ptr<Drawing::Image>& image) const;
-    void DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-        const Drawing::Rect& src, const Drawing::Rect& dst) const override;
-    void PreProcess(std::shared_ptr<Drawing::Image> image) override {};
-    void PostProcess(Drawing::Canvas& canvas) override {};
-    float GetSpherizeDegree() const;
+  bool IsValid() const override;
+  std::string GetDescription() override;
+  Drawing::Brush GetBrush(const std::shared_ptr<Drawing::Image> &image) const;
+  void DrawImageRect(Drawing::Canvas &canvas,
+                     const std::shared_ptr<Drawing::Image> &image,
+                     const Drawing::Rect &src,
+                     const Drawing::Rect &dst) const override;
+  void PreProcess(std::shared_ptr<Drawing::Image> image) override{};
+  void PostProcess(Drawing::Canvas &canvas) override{};
+  float GetSpherizeDegree() const;
 
-    std::shared_ptr<RSDrawingFilterOriginal> Compose(
-        const std::shared_ptr<RSDrawingFilterOriginal>& other) const override
-    {
-        return nullptr;
-    }
+  std::shared_ptr<RSDrawingFilterOriginal> Compose(
+      const std::shared_ptr<RSDrawingFilterOriginal> &other) const override {
+    return nullptr;
+  }
 
 private:
-    float spherizeDegree_;
+  float spherizeDegree_;
 
-    friend class RSMarshallingHelper;
+  friend class RSMarshallingHelper;
 };
 } // namespace Rosen
 } // namespace OHOS

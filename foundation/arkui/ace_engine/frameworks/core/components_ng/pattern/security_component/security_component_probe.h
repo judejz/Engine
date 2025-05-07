@@ -16,24 +16,25 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SECURITY_COMPONENT_SECURITY_COMPONENT_PROBE_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SECURITY_COMPONENT_SECURITY_COMPONENT_PROBE_H
 
+#include "base/thread/task_executor.h"
+#include "i_sec_comp_probe.h"
 #include <memory>
 #include <mutex>
 #include <string>
-#include "base/thread/task_executor.h"
-#include "i_sec_comp_probe.h"
 
 namespace OHOS::Ace::NG {
-class SecurityComponentProbe : public OHOS::Security::SecurityComponent::ISecCompProbe {
+class SecurityComponentProbe
+    : public OHOS::Security::SecurityComponent::ISecCompProbe {
 public:
-    SecurityComponentProbe() = default;
-    ~SecurityComponentProbe() = default;
+  SecurityComponentProbe() = default;
+  ~SecurityComponentProbe() = default;
 
-    int32_t GetComponentInfo(int32_t nodeId, std::string& compInfoStr) override;
-    void InitProbeTask();
+  int32_t GetComponentInfo(int32_t nodeId, std::string &compInfoStr) override;
+  void InitProbeTask();
 
 private:
-    std::timed_mutex tmux_;
-    std::optional<SingleTaskExecutor> taskExec_;
+  std::timed_mutex tmux_;
+  std::optional<SingleTaskExecutor> taskExec_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SECURITY_COMPONENT_SECURITY_COMPONENT_PROBE_H

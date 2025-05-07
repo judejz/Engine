@@ -23,19 +23,20 @@ namespace OHOS {
 namespace Rosen {
 RSUniRenderListener::~RSUniRenderListener() {}
 
-RSUniRenderListener::RSUniRenderListener(std::weak_ptr<RSSurfaceHandler> surfaceHandler)
+RSUniRenderListener::RSUniRenderListener(
+    std::weak_ptr<RSSurfaceHandler> surfaceHandler)
     : surfaceHandler_(surfaceHandler) {}
 
-void RSUniRenderListener::OnBufferAvailable()
-{
-    auto surfaceHandler = surfaceHandler_.lock();
-    if (surfaceHandler == nullptr) {
-        RS_LOGE("RSUniRenderListener::OnBufferAvailable surfaceHandler is nullptr");
-        return;
-    }
-    RS_LOGD("RSUniRenderListener::OnBufferAvailable node id:%{public}" PRIu64, surfaceHandler->GetNodeId());
-    surfaceHandler->IncreaseAvailableBuffer();
-    RSMainThread::Instance()->NotifyUniRenderFinish();
+void RSUniRenderListener::OnBufferAvailable() {
+  auto surfaceHandler = surfaceHandler_.lock();
+  if (surfaceHandler == nullptr) {
+    RS_LOGE("RSUniRenderListener::OnBufferAvailable surfaceHandler is nullptr");
+    return;
+  }
+  RS_LOGD("RSUniRenderListener::OnBufferAvailable node id:%{public}" PRIu64,
+          surfaceHandler->GetNodeId());
+  surfaceHandler->IncreaseAvailableBuffer();
+  RSMainThread::Instance()->NotifyUniRenderFinish();
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

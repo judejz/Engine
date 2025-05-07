@@ -31,114 +31,104 @@ namespace OHOS::Ace::V2 {
 class ElementProxyHost;
 
 class ElementProxy : public virtual AceType {
-    DECLARE_ACE_TYPE(ElementProxy, AceType);
+  DECLARE_ACE_TYPE(ElementProxy, AceType);
 
 public:
-    static constexpr size_t INVALID_INDEX = std::numeric_limits<size_t>::max();
+  static constexpr size_t INVALID_INDEX = std::numeric_limits<size_t>::max();
 
-    static RefPtr<ElementProxy> Create(const WeakPtr<ElementProxyHost>& host, const RefPtr<Component>& component);
+  static RefPtr<ElementProxy> Create(const WeakPtr<ElementProxyHost> &host,
+                                     const RefPtr<Component> &component);
 
-    explicit ElementProxy(const WeakPtr<ElementProxyHost>& host) : Referenced(false), host_(host) {}
-    ~ElementProxy() override = default;
+  explicit ElementProxy(const WeakPtr<ElementProxyHost> &host)
+      : Referenced(false), host_(host) {}
+  ~ElementProxy() override = default;
 
-    virtual void Update(const RefPtr<Component>& component, size_t startIndex) = 0;
-    virtual void UpdateIndex(size_t startIndex) = 0;
-    virtual RefPtr<Component> GetComponentByIndex(size_t index) = 0;
-    virtual RefPtr<Element> GetElementByIndex(size_t index) = 0;
-    virtual void ReleaseElementByIndex(size_t index) = 0;
-    virtual void ReleaseElementById(const ComposeId& composeId) = 0;
-    virtual void RefreshActiveComposeIds() = 0;
+  virtual void Update(const RefPtr<Component> &component,
+                      size_t startIndex) = 0;
+  virtual void UpdateIndex(size_t startIndex) = 0;
+  virtual RefPtr<Component> GetComponentByIndex(size_t index) = 0;
+  virtual RefPtr<Element> GetElementByIndex(size_t index) = 0;
+  virtual void ReleaseElementByIndex(size_t index) = 0;
+  virtual void ReleaseElementById(const ComposeId &composeId) = 0;
+  virtual void RefreshActiveComposeIds() = 0;
 
-    size_t RenderCount() const
-    {
-        return count_;
-    }
+  size_t RenderCount() const { return count_; }
 
-    const ComposeId& GetId() const
-    {
-        return composedId_;
-    }
+  const ComposeId &GetId() const { return composedId_; }
 
-    bool IndexInRange(size_t index) const
-    {
-        return (index >= startIndex_) && (index < startIndex_ + count_);
-    }
+  bool IndexInRange(size_t index) const {
+    return (index >= startIndex_) && (index < startIndex_ + count_);
+  }
 
-    virtual void Dump(const std::string& prefix) const;
+  virtual void Dump(const std::string &prefix) const;
 
-    int32_t GetElementId()
-    {
-        return elmtId_;
-    }
-    void SetElementId(int32_t id)
-    {
-        elmtId_ = id;
-    }
+  int32_t GetElementId() { return elmtId_; }
+  void SetElementId(int32_t id) { elmtId_ = id; }
 
-    /**
-     * method needs to be called after localized update
-     * to the proxied Element
-     */
-    virtual void LocalizedUpdate(
-        const RefPtr<Component>& newComponent, const RefPtr<Component>& outmostWrappingComponent)
-    {}
+  /**
+   * method needs to be called after localized update
+   * to the proxied Element
+   */
+  virtual void
+  LocalizedUpdate(const RefPtr<Component> &newComponent,
+                  const RefPtr<Component> &outmostWrappingComponent) {}
 
 protected:
-    void AddSelfToElementRegistry();
-    void RemoveSelfFromElementRegistry();
+  void AddSelfToElementRegistry();
+  void RemoveSelfFromElementRegistry();
 
-    WeakPtr<ElementProxyHost> host_;
+  WeakPtr<ElementProxyHost> host_;
 
-    ComposeId composedId_;
-    size_t startIndex_ = INVALID_INDEX;
-    size_t count_ = 0;
+  ComposeId composedId_;
+  size_t startIndex_ = INVALID_INDEX;
+  size_t count_ = 0;
 
 private:
-    ElementIdType elmtId_ = ElementRegister::UndefinedElementId;
+  ElementIdType elmtId_ = ElementRegister::UndefinedElementId;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ElementProxy);
+  ACE_DISALLOW_COPY_AND_MOVE(ElementProxy);
 };
 
 class ElementProxyHost : virtual public AceType {
-    DECLARE_ACE_TYPE(ElementProxyHost, AceType);
+  DECLARE_ACE_TYPE(ElementProxyHost, AceType);
 
 public:
-    size_t TotalCount() const;
+  size_t TotalCount() const;
 
-    void UpdateChildren(const std::list<RefPtr<Component>>& components);
-    virtual void UpdateIndex();
+  void UpdateChildren(const std::list<RefPtr<Component>> &components);
+  virtual void UpdateIndex();
 
-    RefPtr<Component> GetComponentByIndex(size_t index);
-    RefPtr<Element> GetElementByIndex(size_t index);
-    void ReleaseElementByIndex(size_t index);
-    void ReleaseElementById(const ComposeId& id);
-    void AddComposeId(const ComposeId& id);
-    void AddActiveComposeId(ComposeId& id);
-    void ReleaseRedundantComposeIds();
-    void DumpProxy();
+  RefPtr<Component> GetComponentByIndex(size_t index);
+  RefPtr<Element> GetElementByIndex(size_t index);
+  void ReleaseElementByIndex(size_t index);
+  void ReleaseElementById(const ComposeId &id);
+  void AddComposeId(const ComposeId &id);
+  void AddActiveComposeId(ComposeId &id);
+  void ReleaseRedundantComposeIds();
+  void DumpProxy();
 
-    virtual RefPtr<Element> OnUpdateElement(const RefPtr<Element>& element, const RefPtr<Component>& component) = 0;
-    virtual RefPtr<Component> OnMakeEmptyComponent() = 0;
-    virtual void OnDataSourceUpdated(size_t startIndex)
-    {
+  virtual RefPtr<Element>
+  OnUpdateElement(const RefPtr<Element> &element,
+                  const RefPtr<Component> &component) = 0;
+  virtual RefPtr<Component> OnMakeEmptyComponent() = 0;
+  virtual void OnDataSourceUpdated(size_t startIndex) {
 #if !defined(PREVIEW)
     LayoutInspector::SupportInspector();
 #endif
-    }
-    virtual size_t GetReloadedCheckNum();
+  }
+  virtual size_t GetReloadedCheckNum();
 
 private:
-    RefPtr<ElementProxy> proxy_;
-    std::set<ComposeId> composeIds_;
-    std::set<ComposeId> activeComposeIds_;
+  RefPtr<ElementProxy> proxy_;
+  std::set<ComposeId> composeIds_;
+  std::set<ComposeId> activeComposeIds_;
 };
 
 class ACE_EXPORT ForEachElementLookup {
 public:
-    static std::list<std::string> GetIdArray(int32_t elmtId);
+  static std::list<std::string> GetIdArray(int32_t elmtId);
 };
 
 } // namespace OHOS::Ace::V2
-
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_COMMON_ELEMENT_PROXY_H

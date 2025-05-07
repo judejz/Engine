@@ -26,15 +26,15 @@ class RuntimeEffect;
 
 class DRAWING_API RuntimeBlenderBuilder {
 public:
-    RuntimeBlenderBuilder(std::shared_ptr<RuntimeEffect> runtimeEffect) noexcept;
-    virtual ~RuntimeBlenderBuilder() = default;
-    
-    std::shared_ptr<Blender> MakeBlender();
+  RuntimeBlenderBuilder(std::shared_ptr<RuntimeEffect> runtimeEffect) noexcept;
+  virtual ~RuntimeBlenderBuilder() = default;
 
-    void SetUniform(const std::string& name, float val);
+  std::shared_ptr<Blender> MakeBlender();
+
+  void SetUniform(const std::string &name, float val);
 
 private:
-    std::shared_ptr<RuntimeBlenderBuilderImpl> impl_;
+  std::shared_ptr<RuntimeBlenderBuilderImpl> impl_;
 };
 } // namespace Drawing
 } // namespace Rosen

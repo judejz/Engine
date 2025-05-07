@@ -23,27 +23,24 @@ using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 namespace {
-const std::vector<std::string> ITEM_STATUS = { "normal", "disabled", "waiting", "skip" };
+const std::vector<std::string> ITEM_STATUS = {"normal", "disabled", "waiting",
+                                              "skip"};
 }
 
 extern "C" {
-void FfiOHOSAceFrameworkStepperItemCreate()
-{
-    StepperItemModel::GetInstance()->Create();
+void FfiOHOSAceFrameworkStepperItemCreate() {
+  StepperItemModel::GetInstance()->Create();
 }
 
-void FfiOHOSAceFrameworkStepperItemSetPrevLabel(const char* value)
-{
-    StepperItemModel::GetInstance()->SetPrevLabel(value);
+void FfiOHOSAceFrameworkStepperItemSetPrevLabel(const char *value) {
+  StepperItemModel::GetInstance()->SetPrevLabel(value);
 }
 
-void FfiOHOSAceFrameworkStepperItemSetNextLabel(const char* value)
-{
-    StepperItemModel::GetInstance()->SetNextLabel(value);
+void FfiOHOSAceFrameworkStepperItemSetNextLabel(const char *value) {
+  StepperItemModel::GetInstance()->SetNextLabel(value);
 }
 
-void FfiOHOSAceFrameworkStepperItemSetStatus(uint32_t value)
-{
-    StepperItemModel::GetInstance()->SetStatus(ITEM_STATUS[value]);
+void FfiOHOSAceFrameworkStepperItemSetStatus(uint32_t value) {
+  StepperItemModel::GetInstance()->SetStatus(ITEM_STATUS[value]);
 }
 }

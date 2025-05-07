@@ -29,34 +29,34 @@
 namespace OHOS::Ace {
 
 class RosenRenderLoadingProgress final : public RenderLoadingProgress {
-    DECLARE_ACE_TYPE(RosenRenderLoadingProgress, RenderLoadingProgress);
+  DECLARE_ACE_TYPE(RosenRenderLoadingProgress, RenderLoadingProgress);
 
 public:
-    RosenRenderLoadingProgress() = default;
-    ~RosenRenderLoadingProgress() override = default;
+  RosenRenderLoadingProgress() = default;
+  ~RosenRenderLoadingProgress() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 #ifndef USE_ROSEN_DRAWING
-    void PaintRing(SkCanvas* canvas, const Offset& offset);
+  void PaintRing(SkCanvas *canvas, const Offset &offset);
 
-    void PaintComet(SkCanvas* canvas, const Offset& offset);
+  void PaintComet(SkCanvas *canvas, const Offset &offset);
 #else
-    void PaintRing(RSCanvas* canvas, const Offset& offset);
+  void PaintRing(RSCanvas *canvas, const Offset &offset);
 
-    void PaintComet(RSCanvas* canvas, const Offset& offset);
+  void PaintComet(RSCanvas *canvas, const Offset &offset);
 #endif
 
 private:
-    void RotateCalculate(const Offset& src, Offset& dst, float degrees);
+  void RotateCalculate(const Offset &src, Offset &dst, float degrees);
 
 #ifndef USE_ROSEN_DRAWING
-    Sk3DView* camera_ = nullptr;
+  Sk3DView *camera_ = nullptr;
 #else
-    RSCamera3D* camera_ = nullptr;
+  RSCamera3D *camera_ = nullptr;
 #endif
-    double locationOffsetY_ = 0.0;
-    Offset cometCenter_;
+  double locationOffsetY_ = 0.0;
+  Offset cometCenter_;
 };
 
 } // namespace OHOS::Ace

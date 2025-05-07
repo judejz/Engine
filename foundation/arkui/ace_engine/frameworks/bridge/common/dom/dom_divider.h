@@ -23,27 +23,26 @@
 namespace OHOS::Ace::Framework {
 
 class DOMDivider final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMDivider, DOMNode);
+  DECLARE_ACE_TYPE(DOMDivider, DOMNode);
 
 public:
-    DOMDivider(NodeId nodeId, const std::string& nodeName);
-    ~DOMDivider() override = default;
+  DOMDivider(NodeId nodeId, const std::string &nodeName);
+  ~DOMDivider() override = default;
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return dividerChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override { return dividerChild_; }
 
 protected:
-    void PrepareSpecializedComponent() override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    void ResetInitializedStyle() override;
+  void PrepareSpecializedComponent() override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  void ResetInitializedStyle() override;
 
 private:
-    RefPtr<DividerComponent> dividerChild_;
+  RefPtr<DividerComponent> dividerChild_;
 };
 
 } // namespace OHOS::Ace::Framework

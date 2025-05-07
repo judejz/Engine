@@ -20,57 +20,54 @@
 
 namespace OHOS::Ace {
 
-SliderComponent::SliderComponent(const double value, const double step, const double min, const double max)
-    : block_(AceType::MakeRefPtr<CircleBlock>()), track_(AceType::MakeRefPtr<LinearTrack>()),
-      rotationController_(AceType::MakeRefPtr<RotationController>())
-{
-    data_.SetValue(value);
-    data_.SetMaxValue(max);
-    data_.SetMinValue(min);
-    data_.SetStepValue(step);
+SliderComponent::SliderComponent(const double value, const double step,
+                                 const double min, const double max)
+    : block_(AceType::MakeRefPtr<CircleBlock>()),
+      track_(AceType::MakeRefPtr<LinearTrack>()),
+      rotationController_(AceType::MakeRefPtr<RotationController>()) {
+  data_.SetValue(value);
+  data_.SetMaxValue(max);
+  data_.SetMinValue(min);
+  data_.SetStepValue(step);
 }
 
-void SliderComponent::SetThemeStyle(const RefPtr<SliderTheme>& theme)
-{
-    if (!theme) {
-        return;
-    }
-    theme_ = theme;
-    block_->SetBlockColor(theme->GetBlockColor());
-    track_->SetBackgroundColor(theme->GetTrackBgColor());
-    track_->SetSelectColor(theme->GetTrackSelectedColor());
-    InitStyle(theme);
+void SliderComponent::SetThemeStyle(const RefPtr<SliderTheme> &theme) {
+  if (!theme) {
+    return;
+  }
+  theme_ = theme;
+  block_->SetBlockColor(theme->GetBlockColor());
+  track_->SetBackgroundColor(theme->GetTrackBgColor());
+  track_->SetSelectColor(theme->GetTrackSelectedColor());
+  InitStyle(theme);
 }
 
-void SliderComponent::InitStyle(const RefPtr<SliderTheme>& theme)
-{
-    if (!theme) {
-        return;
-    }
-    block_->SetHoverColor(theme->GetBlockHoverColor());
-    if (mode_ == SliderMode::INSET) {
-        track_->SetTrackThickness(theme->GetInsetTrackThickness());
-        block_->SetBlockSize(theme->GetInsetBlockSize());
-        block_->SetHotRegionWidth(theme->GetInsetBlockHotSize());
-        block_->SetHotRegionHeight(theme->GetInsetBlockHotSize());
-    } else if (mode_ == SliderMode::OUTSET) {
-        track_->SetTrackThickness(theme->GetOutsetTrackThickness());
-        block_->SetBlockSize(theme->GetOutsetBlockSize());
-        block_->SetHotRegionWidth(theme->GetOutsetBlockHotSize());
-        block_->SetHotRegionHeight(theme->GetOutsetBlockHotSize());
-    } else {
-        LOGW("slider: invalid mode");
-    }
+void SliderComponent::InitStyle(const RefPtr<SliderTheme> &theme) {
+  if (!theme) {
+    return;
+  }
+  block_->SetHoverColor(theme->GetBlockHoverColor());
+  if (mode_ == SliderMode::INSET) {
+    track_->SetTrackThickness(theme->GetInsetTrackThickness());
+    block_->SetBlockSize(theme->GetInsetBlockSize());
+    block_->SetHotRegionWidth(theme->GetInsetBlockHotSize());
+    block_->SetHotRegionHeight(theme->GetInsetBlockHotSize());
+  } else if (mode_ == SliderMode::OUTSET) {
+    track_->SetTrackThickness(theme->GetOutsetTrackThickness());
+    block_->SetBlockSize(theme->GetOutsetBlockSize());
+    block_->SetHotRegionWidth(theme->GetOutsetBlockHotSize());
+    block_->SetHotRegionHeight(theme->GetOutsetBlockHotSize());
+  } else {
+    LOGW("slider: invalid mode");
+  }
 }
 
-RefPtr<Element> SliderComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<SliderElement>();
+RefPtr<Element> SliderComponent::CreateElement() {
+  return AceType::MakeRefPtr<SliderElement>();
 }
 
-RefPtr<RenderNode> SliderComponent::CreateRenderNode()
-{
-    return RenderSlider::Create();
+RefPtr<RenderNode> SliderComponent::CreateRenderNode() {
+  return RenderSlider::Create();
 }
 
 } // namespace OHOS::Ace

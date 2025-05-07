@@ -23,15 +23,14 @@ FontPlatformProxy::FontPlatformProxy() = default;
 
 FontPlatformProxy::~FontPlatformProxy() = default;
 
-void FontPlatformProxy::SetDelegate(std::unique_ptr<FontPlatformInterface>&& delegate)
-{
-    delegate_ = std::move(delegate);
+void FontPlatformProxy::SetDelegate(
+    std::unique_ptr<FontPlatformInterface> &&delegate) {
+  delegate_ = std::move(delegate);
 }
 
-RefPtr<FontPlatform> FontPlatformProxy::GetFontPlatform() const
-{
-    CHECK_NULL_RETURN(delegate_, nullptr);
-    return delegate_->GetFontPlatform();
+RefPtr<FontPlatform> FontPlatformProxy::GetFontPlatform() const {
+  CHECK_NULL_RETURN(delegate_, nullptr);
+  return delegate_->GetFontPlatform();
 }
 
 } // namespace OHOS::Ace

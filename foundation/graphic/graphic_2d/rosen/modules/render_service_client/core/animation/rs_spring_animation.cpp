@@ -27,120 +27,128 @@
 
 namespace OHOS {
 namespace Rosen {
-RSSpringAnimation::RSSpringAnimation(std::shared_ptr<RSPropertyBase> property,
-    const std::shared_ptr<RSPropertyBase>& byValue) : RSPropertyAnimation(property)
-{
-    isDelta_ = true;
-    byValue_ = byValue;
+RSSpringAnimation::RSSpringAnimation(
+    std::shared_ptr<RSPropertyBase> property,
+    const std::shared_ptr<RSPropertyBase> &byValue)
+    : RSPropertyAnimation(property) {
+  isDelta_ = true;
+  byValue_ = byValue;
 }
 
-RSSpringAnimation::RSSpringAnimation(std::shared_ptr<RSPropertyBase> property,
-    const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue)
-    : RSPropertyAnimation(property)
-{
-    isDelta_ = false;
-    startValue_ = startValue;
-    endValue_ = endValue;
+RSSpringAnimation::RSSpringAnimation(
+    std::shared_ptr<RSPropertyBase> property,
+    const std::shared_ptr<RSPropertyBase> &startValue,
+    const std::shared_ptr<RSPropertyBase> &endValue)
+    : RSPropertyAnimation(property) {
+  isDelta_ = false;
+  startValue_ = startValue;
+  endValue_ = endValue;
 }
 
-void RSSpringAnimation::SetTimingCurve(const RSAnimationTimingCurve& timingCurve)
-{
-    if (timingCurve.type_ != RSAnimationTimingCurve::CurveType::SPRING) {
-        ROSEN_LOGE("RSSpringAnimation::SetTimingCurve: invalid timing curve type");
-        return;
-    }
-    timingCurve_ = timingCurve;
+void RSSpringAnimation::SetTimingCurve(
+    const RSAnimationTimingCurve &timingCurve) {
+  if (timingCurve.type_ != RSAnimationTimingCurve::CurveType::SPRING) {
+    ROSEN_LOGE("RSSpringAnimation::SetTimingCurve: invalid timing curve type");
+    return;
+  }
+  timingCurve_ = timingCurve;
 }
 
-const RSAnimationTimingCurve& RSSpringAnimation::GetTimingCurve() const
-{
-    return timingCurve_;
+const RSAnimationTimingCurve &RSSpringAnimation::GetTimingCurve() const {
+  return timingCurve_;
 }
 
-void RSSpringAnimation::SetZeroThreshold(const float zeroThreshold)
-{
-    constexpr float ZERO = 0.0f;
-    if (zeroThreshold_ < ZERO) {
-        ROSEN_LOGE("RSSpringAnimation::SetZeroThreshold: invalid threshold.");
-        return;
-    }
-    zeroThreshold_ = zeroThreshold;
-    isLogicallyFinishCallback_ = true;
+void RSSpringAnimation::SetZeroThreshold(const float zeroThreshold) {
+  constexpr float ZERO = 0.0f;
+  if (zeroThreshold_ < ZERO) {
+    ROSEN_LOGE("RSSpringAnimation::SetZeroThreshold: invalid threshold.");
+    return;
+  }
+  zeroThreshold_ = zeroThreshold;
+  isLogicallyFinishCallback_ = true;
 }
 
-void RSSpringAnimation::OnStart()
-{
-    RSPropertyAnimation::OnStart();
-    auto animation = std::make_shared<RSRenderSpringAnimation>(GetId(), GetPropertyId(),
-        originValue_->GetRenderProperty(), startValue_->GetRenderProperty(), endValue_->GetRenderProperty());
-    // 300: placeholder for estimated duration, will be replaced by real duration on animation start.
-    SetDuration(300);
-    UpdateParamToRenderAnimation(animation);
-    animation->SetSpringParameters(timingCurve_.response_, timingCurve_.dampingRatio_, timingCurve_.blendDuration_);
-    animation->SetAdditive(GetAdditive());
-    if (GetIsLogicallyFinishCallback()) {
-        animation->SetZeroThreshold(zeroThreshold_);
-    }
-    if (initialVelocity_) {
-        animation->SetInitialVelocity(initialVelocity_->GetRenderProperty());
-    }
-    if (isCustom_) {
-        animation->AttachRenderProperty(property_->GetRenderProperty());
-        StartUIAnimation(animation);
-    } else {
-        StartRenderAnimation(animation);
-    }
+void RSSpringAnimation::OnStart() {
+  RSPropertyAnimation::OnStart();
+  auto animation = std::make_shared<RSRenderSpringAnimation>(
+      GetId(), GetPropertyId(), originValue_->GetRenderProperty(),
+      startValue_->GetRenderProperty(), endValue_->GetRenderProperty());
+  // 300: placeholder for estimated duration, will be replaced by real duration
+  // on animation start.
+  SetDuration(300);
+  UpdateParamToRenderAnimation(animation);
+  animation->SetSpringParameters(timingCurve_.response_,
+                                 timingCurve_.dampingRatio_,
+                                 timingCurve_.blendDuration_);
+  animation->SetAdditive(GetAdditive());
+  if (GetIsLogicallyFinishCallback()) {
+    animation->SetZeroThreshold(zeroThreshold_);
+  }
+  if (initialVelocity_) {
+    animation->SetInitialVelocity(initialVelocity_->GetRenderProperty());
+  }
+  if (isCustom_) {
+    animation->AttachRenderProperty(property_->GetRenderProperty());
+    StartUIAnimation(animation);
+  } else {
+    StartRenderAnimation(animation);
+  }
 }
 
-void RSSpringAnimation::StartRenderAnimation(const std::shared_ptr<RSRenderSpringAnimation>& animation)
-{
-    auto target = GetTarget().lock();
-    if (target == nullptr) {
-        ROSEN_LOGD("Failed to start spring animation, target is null!");
-        return;
-    }
-    auto transactionProxy = RSTransactionProxy::GetInstance();
-    if (transactionProxy == nullptr) {
-        return;
-    }
+void RSSpringAnimation::StartRenderAnimation(
+    const std::shared_ptr<RSRenderSpringAnimation> &animation) {
+  auto target = GetTarget().lock();
+  if (target == nullptr) {
+    ROSEN_LOGD("Failed to start spring animation, target is null!");
+    return;
+  }
+  auto transactionProxy = RSTransactionProxy::GetInstance();
+  if (transactionProxy == nullptr) {
+    return;
+  }
 
-    std::unique_ptr<RSCommand> command = std::make_unique<RSAnimationCreateSpring>(target->GetId(), animation);
-    transactionProxy->AddCommand(command, target->IsRenderServiceNode(), target->GetFollowType(), target->GetId());
-    if (target->NeedForcedSendToRemote()) {
-        std::unique_ptr<RSCommand> commandForRemote =
-            std::make_unique<RSAnimationCreateSpring>(target->GetId(), animation);
-        transactionProxy->AddCommand(commandForRemote, true, target->GetFollowType(), target->GetId());
-    }
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSAnimationCreateSpring>(target->GetId(), animation);
+  transactionProxy->AddCommand(command, target->IsRenderServiceNode(),
+                               target->GetFollowType(), target->GetId());
+  if (target->NeedForcedSendToRemote()) {
+    std::unique_ptr<RSCommand> commandForRemote =
+        std::make_unique<RSAnimationCreateSpring>(target->GetId(), animation);
+    transactionProxy->AddCommand(commandForRemote, true,
+                                 target->GetFollowType(), target->GetId());
+  }
 }
 
-void RSSpringAnimation::StartUIAnimation(const std::shared_ptr<RSRenderSpringAnimation>& animation)
-{
-    StartCustomAnimation(animation);
-    auto& modifierManager = RSModifierManagerMap::Instance()->GetModifierManager(gettid());
-    if (modifierManager == nullptr) {
-        ROSEN_LOGE("RSSpringAnimation::StartUIAnimation: failed to get modifier manager, "
-            "animationId: %{public}" PRIu64 "!", GetId());
-        return;
-    }
+void RSSpringAnimation::StartUIAnimation(
+    const std::shared_ptr<RSRenderSpringAnimation> &animation) {
+  StartCustomAnimation(animation);
+  auto &modifierManager =
+      RSModifierManagerMap::Instance()->GetModifierManager(gettid());
+  if (modifierManager == nullptr) {
+    ROSEN_LOGE(
+        "RSSpringAnimation::StartUIAnimation: failed to get modifier manager, "
+        "animationId: %{public}" PRIu64 "!",
+        GetId());
+    return;
+  }
 
-    auto propertyId = GetPropertyId();
-    auto prevAnimation = modifierManager->QuerySpringAnimation(propertyId);
-    modifierManager->RegisterSpringAnimation(propertyId, GetId());
-    // stop running the previous animation and inherit velocity from it
-    animation->InheritSpringAnimation(prevAnimation);
+  auto propertyId = GetPropertyId();
+  auto prevAnimation = modifierManager->QuerySpringAnimation(propertyId);
+  modifierManager->RegisterSpringAnimation(propertyId, GetId());
+  // stop running the previous animation and inherit velocity from it
+  animation->InheritSpringAnimation(prevAnimation);
 }
 
-bool RSSpringAnimation::GetIsLogicallyFinishCallback() const
-{
-    return isLogicallyFinishCallback_;
+bool RSSpringAnimation::GetIsLogicallyFinishCallback() const {
+  return isLogicallyFinishCallback_;
 }
 
-void RSSpringAnimation::SetInitialVelocity(const std::shared_ptr<RSPropertyBase>& velocity)
-{
-    if (!velocity) {
-        ROSEN_LOGE("RSSpringAnimation::SetInitialVelocity: velocity is a nullptr.");
-    }
-    initialVelocity_ = velocity;
+void RSSpringAnimation::SetInitialVelocity(
+    const std::shared_ptr<RSPropertyBase> &velocity) {
+  if (!velocity) {
+    ROSEN_LOGE("RSSpringAnimation::SetInitialVelocity: velocity is a nullptr.");
+  }
+  initialVelocity_ = velocity;
 }
 } // namespace Rosen
 } // namespace OHOS

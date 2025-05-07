@@ -16,22 +16,23 @@
 #ifndef FRAMEWORKS_BOOTANIMATION_INCLUDE_BOOT_ASSOCIATIVE_DISPLAY_STRATEGY_H
 #define FRAMEWORKS_BOOTANIMATION_INCLUDE_BOOT_ASSOCIATIVE_DISPLAY_STRATEGY_H
 
-#include "boot_animation_strategy.h"
 #include "boot_animation_operation.h"
+#include "boot_animation_strategy.h"
 
 namespace OHOS {
 class BootAssociativeDisplayStrategy : public BootAnimationStrategy {
 public:
-    BootAssociativeDisplayStrategy() = default;
+  BootAssociativeDisplayStrategy() = default;
 
-    virtual ~BootAssociativeDisplayStrategy() = default;
+  virtual ~BootAssociativeDisplayStrategy() = default;
 
-    void Display(int32_t duration, std::vector<BootAnimationConfig>& configs) override;
+  void Display(int32_t duration,
+               std::vector<BootAnimationConfig> &configs) override;
 
 private:
-    bool IsExtraVideoExist(const std::vector<BootAnimationConfig>& configs);
+  bool IsExtraVideoExist(const std::vector<BootAnimationConfig> &configs);
 
-    std::shared_ptr<BootAnimationOperation> operator_;
+  std::shared_ptr<BootAnimationOperation> operator_;
 };
 } // namespace OHOS
 

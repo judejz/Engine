@@ -28,96 +28,100 @@ namespace OHOS::Ace {
 namespace V2 {
 
 enum class ListItemAlign {
-    /*
-     * display list item at start of cross axis.
-     */
-    START = 0,
+  /*
+   * display list item at start of cross axis.
+   */
+  START = 0,
 
-    /*
-     * display list item at center of cross axis.
-     */
-    CENTER,
+  /*
+   * display list item at center of cross axis.
+   */
+  CENTER,
 
-    /*
-     * display list item at center of cross axis.
-     */
-    END,
+  /*
+   * display list item at center of cross axis.
+   */
+  END,
 };
 
 enum class StickyStyle : uint32_t {
-    NONE = 0,
-    HEADER = 1,
-    FOOTER = 2,
-    BOTH = 3,
+  NONE = 0,
+  HEADER = 1,
+  FOOTER = 2,
+  BOTH = 3,
 };
 
 enum class StickyMode {
-    NONE = 0,
-    NORMAL,
-    OPACITY,
+  NONE = 0,
+  NORMAL,
+  OPACITY,
 };
 
 enum class ScrollSnapAlign {
-    NONE = 0,
-    START,
-    CENTER,
-    END,
+  NONE = 0,
+  START,
+  CENTER,
+  END,
 };
 
 enum class SwipeEdgeEffect {
-    Spring = 0,
-    None,
+  Spring = 0,
+  None,
 };
 
 enum class ListItemStyle {
-    NONE = 0,
-    CARD,
+  NONE = 0,
+  CARD,
 };
 
 enum class ListItemGroupStyle {
-    NONE = 0,
-    CARD,
+  NONE = 0,
+  CARD,
 };
 
 struct EditMode {
-    enum : uint32_t {
-        NONE = 0,
-        DELETABLE = (1 << 0),
-        MOVABLE = (1 << 1),
-        SHAM = (1 << 2), // this enum value [SHAM] is added for inspector use, it works as [NONE]
-    };
+  enum : uint32_t {
+    NONE = 0,
+    DELETABLE = (1 << 0),
+    MOVABLE = (1 << 1),
+    SHAM = (1 << 2), // this enum value [SHAM] is added for inspector use, it
+                     // works as [NONE]
+  };
 };
 
 struct ItemDivider final {
-    Dimension strokeWidth = 0.0_vp;
-    Dimension startMargin = 0.0_vp;
-    Dimension endMargin = 0.0_vp;
-    Color color = Color::TRANSPARENT;
-    bool operator==(const ItemDivider& itemDivider) const
-    {
-        return (strokeWidth == itemDivider.strokeWidth) && (startMargin == itemDivider.startMargin) &&
-               (endMargin == itemDivider.endMargin) && (color == itemDivider.color);
-    }
+  Dimension strokeWidth = 0.0_vp;
+  Dimension startMargin = 0.0_vp;
+  Dimension endMargin = 0.0_vp;
+  Color color = Color::TRANSPARENT;
+  bool operator==(const ItemDivider &itemDivider) const {
+    return (strokeWidth == itemDivider.strokeWidth) &&
+           (startMargin == itemDivider.startMargin) &&
+           (endMargin == itemDivider.endMargin) && (color == itemDivider.color);
+  }
 };
 } // namespace V2
 
 struct ChainAnimationOptions {
-    CalcDimension minSpace;
-    CalcDimension maxSpace;
-    double conductivity = 0;
-    double intensity = 0;
-    int32_t edgeEffect = 0;
-    double stiffness = 0;
-    double damping = 0;
+  CalcDimension minSpace;
+  CalcDimension maxSpace;
+  double conductivity = 0;
+  double intensity = 0;
+  int32_t edgeEffect = 0;
+  double stiffness = 0;
+  double damping = 0;
 };
 
 using OnItemDeleteEvent = std::function<bool(int32_t)>;
 using OnItemMoveEvent = std::function<bool(int32_t, int32_t)>;
-using OnItemDragStartFunc = std::function<RefPtr<AceType>(const ItemDragInfo&, int32_t)>;
-using OnItemDragEnterFunc = std::function<void(const ItemDragInfo&)>;
-using OnItemDragMoveFunc = std::function<void(const ItemDragInfo&, int32_t, int32_t)>;
-using OnItemDragLeaveFunc = std::function<void(const ItemDragInfo&, int32_t)>;
-using OnItemDropFunc = std::function<void(const ItemDragInfo&, int32_t, int32_t, bool)>;
+using OnItemDragStartFunc =
+    std::function<RefPtr<AceType>(const ItemDragInfo &, int32_t)>;
+using OnItemDragEnterFunc = std::function<void(const ItemDragInfo &)>;
+using OnItemDragMoveFunc =
+    std::function<void(const ItemDragInfo &, int32_t, int32_t)>;
+using OnItemDragLeaveFunc = std::function<void(const ItemDragInfo &, int32_t)>;
+using OnItemDropFunc =
+    std::function<void(const ItemDragInfo &, int32_t, int32_t, bool)>;
 using OnSelectFunc = std::function<void(bool)>;
 using OnDeleteEvent = std::function<void()>;
 using OnEnterDeleteAreaEvent = std::function<void()>;

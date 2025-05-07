@@ -28,60 +28,42 @@ constexpr double PROGRESS_DEFAULT_MIN = 0.0;
 constexpr double PROGRESS_DEFAULT_CACHED_VALUE = 0.0;
 
 class RenderProgress : public RenderNode {
-    DECLARE_ACE_TYPE(RenderProgress, RenderNode);
+  DECLARE_ACE_TYPE(RenderProgress, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    void OnPaintFinish() override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  void OnPaintFinish() override;
 
-    bool GetErrorBit() const
-    {
-        return isError_;
-    }
-    double GetMaxValue() const
-    {
-        return max_;
-    }
-    double GetMinValue() const
-    {
-        return min_;
-    }
-    double GetValue() const
-    {
-        return value_;
-    }
-    ProgressType GetProgressType() const
-    {
-        return type_;
-    }
-    RefPtr<ProgressComponent> GetProgressComponent() const
-    {
-        return component_;
-    }
+  bool GetErrorBit() const { return isError_; }
+  double GetMaxValue() const { return max_; }
+  double GetMinValue() const { return min_; }
+  double GetValue() const { return value_; }
+  ProgressType GetProgressType() const { return type_; }
+  RefPtr<ProgressComponent> GetProgressComponent() const { return component_; }
 
 protected:
-    Size Measure();
-    // TRACK length
-    double totalRatio_ = 0.0;
-    double cachedRatio_ = 0.0;
-    double trackThickness_ = 0.0;
+  Size Measure();
+  // TRACK length
+  double totalRatio_ = 0.0;
+  double cachedRatio_ = 0.0;
+  double trackThickness_ = 0.0;
 
-    // vp to logical pixel
-    double scale_ = 0.0;
-    ProgressType type_ = ProgressType::LINEAR;
+  // vp to logical pixel
+  double scale_ = 0.0;
+  ProgressType type_ = ProgressType::LINEAR;
 
 private:
-    void UpdateAccessibilityAttr();
+  void UpdateAccessibilityAttr();
 
-    RefPtr<ProgressComponent> component_;
-    double value_ = PROGRESS_DEFAULT_VALUE;
-    double max_ = PROGRESS_DEFAULT_MAX;
-    double min_ = PROGRESS_DEFAULT_MIN;
-    double cachedValue_ = PROGRESS_DEFAULT_CACHED_VALUE;
+  RefPtr<ProgressComponent> component_;
+  double value_ = PROGRESS_DEFAULT_VALUE;
+  double max_ = PROGRESS_DEFAULT_MAX;
+  double min_ = PROGRESS_DEFAULT_MIN;
+  double cachedValue_ = PROGRESS_DEFAULT_CACHED_VALUE;
 
-    bool isError_ = false;
+  bool isError_ = false;
 };
 
 } // namespace OHOS::Ace

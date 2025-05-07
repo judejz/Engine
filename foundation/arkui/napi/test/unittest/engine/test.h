@@ -21,13 +21,14 @@
 
 class NativeEngineTest : public testing::Test {
 public:
-    NativeEngineTest();
-    virtual ~NativeEngineTest();
-    static void *Run(void *args);
+  NativeEngineTest();
+  virtual ~NativeEngineTest();
+  static void *Run(void *args);
+
 protected:
-    NativeEngine* engine_;
-    NativeEngine* moduleNameEngine_;
-    std::shared_ptr<OHOS::AppExecFwk::EventHandler> eventHandler_ = nullptr;
+  NativeEngine *engine_;
+  NativeEngine *moduleNameEngine_;
+  std::shared_ptr<OHOS::AppExecFwk::EventHandler> eventHandler_ = nullptr;
 };
 
 #endif /* FOUNDATION_ACE_NAPI_TEST_UNITTEST_TEST_H */

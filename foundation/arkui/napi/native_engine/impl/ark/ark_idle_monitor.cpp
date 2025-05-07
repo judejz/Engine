@@ -19,148 +19,145 @@
 
 #include "utils/log.h"
 #if defined(ENABLE_FFRT)
-#include "ffrt_inner.h"
 #include "c/executor_task.h"
+#include "ffrt_inner.h"
 #endif
 
 namespace panda::ecmascript {
 
-void ArkIdleMonitor::NotifyLooperIdleStart(int64_t timestamp, int idleTime)
-{
-    SetIdleState(true);
-    AddIdleNotifyCount();
-    if (idleTime < MIN_TRIGGER_GC_IDLE_INTERVAL || !ShouldTryTriggerGC(timestamp)) {
-        return;
-    }
-    JSNApi::NotifyLooperIdleStart(vm_, timestamp, idleTime);
+void ArkIdleMonitor::NotifyLooperIdleStart(int64_t timestamp, int idleTime) {
+  SetIdleState(true);
+  AddIdleNotifyCount();
+  if (idleTime < MIN_TRIGGER_GC_IDLE_INTERVAL ||
+      !ShouldTryTriggerGC(timestamp)) {
+    return;
+  }
+  JSNApi::NotifyLooperIdleStart(vm_, timestamp, idleTime);
 }
 
-bool ArkIdleMonitor::ShouldTryTriggerGC(int64_t timestamp)
-{
-    int64_t notifyInterval = timestamp - GetNotifyTimestamp();
-    recordedIdleNotifyInterval_.Push(notifyInterval);
-    SetNotifyTimestamp(timestamp);
-    if (notifyInterval < MIN_TRIGGER_GC_IDLE_INTERVAL ||
-        recordedIdleNotifyInterval_.Count() != IDLE_CHECK_INTERVAL_LENGTH) {
-        return false;
-    }
-    int64_t sumInterval = recordedIdleNotifyInterval_.Sum([](int64_t a, int64_t b) {return a + b;}, 0);
-    int64_t averageInterval = sumInterval / recordedIdleNotifyInterval_.Count();
-    if (averageInterval > MIN_TRIGGER_GC_IDLE_INTERVAL && notifyInterval < averageInterval * DOUBLE_INTERVAL_CHECK) {
-        return true;
-    }
+bool ArkIdleMonitor::ShouldTryTriggerGC(int64_t timestamp) {
+  int64_t notifyInterval = timestamp - GetNotifyTimestamp();
+  recordedIdleNotifyInterval_.Push(notifyInterval);
+  SetNotifyTimestamp(timestamp);
+  if (notifyInterval < MIN_TRIGGER_GC_IDLE_INTERVAL ||
+      recordedIdleNotifyInterval_.Count() != IDLE_CHECK_INTERVAL_LENGTH) {
     return false;
+  }
+  int64_t sumInterval = recordedIdleNotifyInterval_.Sum(
+      [](int64_t a, int64_t b) { return a + b; }, 0);
+  int64_t averageInterval = sumInterval / recordedIdleNotifyInterval_.Count();
+  if (averageInterval > MIN_TRIGGER_GC_IDLE_INTERVAL &&
+      notifyInterval < averageInterval * DOUBLE_INTERVAL_CHECK) {
+    return true;
+  }
+  return false;
 }
 
-void ArkIdleMonitor::NotifyLooperIdleEnd(int64_t timestamp)
-{
-    SetIdleState(false);
-    AddIdleDuration(timestamp - GetNotifyTimestamp());
-    JSNApi::NotifyLooperIdleEnd(vm_, timestamp);
+void ArkIdleMonitor::NotifyLooperIdleEnd(int64_t timestamp) {
+  SetIdleState(false);
+  AddIdleDuration(timestamp - GetNotifyTimestamp());
+  JSNApi::NotifyLooperIdleEnd(vm_, timestamp);
 }
 
-bool ArkIdleMonitor::CheckLowNotifyState() const
-{
-    int checkCounts = IsInBackground() ? IDLE_INBACKGROUND_CHECK_LENGTH : IDLE_CHECK_LENGTH;
-    HILOG_DEBUG("ArkIdleMonitor: low Notify checkCounts '%{public}d', result '%{public}d' ",
-        checkCounts, static_cast<int>(numberOfLowIdleNotifyCycles_));
-    return numberOfLowIdleNotifyCycles_ >= static_cast<int64_t>(checkCounts);
+bool ArkIdleMonitor::CheckLowNotifyState() const {
+  int checkCounts =
+      IsInBackground() ? IDLE_INBACKGROUND_CHECK_LENGTH : IDLE_CHECK_LENGTH;
+  HILOG_DEBUG("ArkIdleMonitor: low Notify checkCounts '%{public}d', result "
+              "'%{public}d' ",
+              checkCounts, static_cast<int>(numberOfLowIdleNotifyCycles_));
+  return numberOfLowIdleNotifyCycles_ >= static_cast<int64_t>(checkCounts);
 }
 
-bool ArkIdleMonitor::CheckLowRunningDurationState() const
-{
-    int checkCounts = IsInBackground() ? IDLE_INBACKGROUND_CHECK_LENGTH : IDLE_CHECK_LENGTH;
-    HILOG_DEBUG("ArkIdleMonitor: low Duration checkCounts '%{public}d', result '%{public}d' ",
-        checkCounts, static_cast<int>(numberOfHighIdleTimeRatio_));
-    return numberOfHighIdleTimeRatio_ >= static_cast<int64_t>(checkCounts);
+bool ArkIdleMonitor::CheckLowRunningDurationState() const {
+  int checkCounts =
+      IsInBackground() ? IDLE_INBACKGROUND_CHECK_LENGTH : IDLE_CHECK_LENGTH;
+  HILOG_DEBUG("ArkIdleMonitor: low Duration checkCounts '%{public}d', result "
+              "'%{public}d' ",
+              checkCounts, static_cast<int>(numberOfHighIdleTimeRatio_));
+  return numberOfHighIdleTimeRatio_ >= static_cast<int64_t>(checkCounts);
 }
 
-void ArkIdleMonitor::IntervalMonitor()
-{
-    auto nowTimestamp = std::chrono::time_point_cast<std::chrono::milliseconds>(
-        std::chrono::high_resolution_clock::now()).time_since_epoch().count();
-    if (IsIdleState()) {
-        AddIdleDuration(nowTimestamp - GetNotifyTimestamp());
-        SetNotifyTimestamp(nowTimestamp);
-    }
-    if (GetIdleNotifyCount() <= LOW_IDLE_NOTIFY_THRESHOLD) {
-        numberOfLowIdleNotifyCycles_++;
-    } else {
-        numberOfLowIdleNotifyCycles_ = 0;
-    }
-    ResetIdleNotifyCount();
-    int64_t recordTotalDuration = nowTimestamp - startRecordTimestamp_;
-    if (recordTotalDuration <= 0) {
-        numberOfHighIdleTimeRatio_ = 0;
-        HILOG_ERROR("ArkIdleMonitor: recordTotalDuration <= 0");
-    } else {
-        double idleTimeRatio = static_cast<double>(GetTotalIdleDuration()) / recordTotalDuration;
-        idleTimeRatio >= IDLE_RATIO ? numberOfHighIdleTimeRatio_++ : (numberOfHighIdleTimeRatio_ = 0);
-    }
-    startRecordTimestamp_ = nowTimestamp;
-    ResetTotalIdleDuration();
-
-    if (CheckLowNotifyState() && CheckLowRunningDurationState()) {
-        NotifyTryCompressGC();
-        PostMonitorTask(SLEEP_MONITORING_INTERVAL);
-        ClearIdleStats();
-    } else {
-        PostMonitorTask(IDLE_MONITORING_INTERVAL);
-    }
-}
-
-void ArkIdleMonitor::PostMonitorTask(uint64_t delay_us)
-{
-#if defined(ENABLE_FFRT)
-    constexpr uint32_t FFRT_TASK_STACK_SIZE = 8 * 1024 * 1024; // 8MB
-    ffrt::task_attr taskAttr;
-    ffrt_task_attr_init(&taskAttr);
-    ffrt_task_attr_set_name(&taskAttr, "Ark_FFRTTaskpool_Task");
-    ffrt_task_attr_set_qos(&taskAttr, ffrt_qos_user_initiated);
-    ffrt_task_attr_set_delay(&taskAttr, delay_us);
-    ffrt_task_attr_set_stack_size(&taskAttr, FFRT_TASK_STACK_SIZE);
-    auto task = [this]() {
-        IntervalMonitor();
-    };
-    ffrt::submit(task, {}, {}, taskAttr);
-#endif
-}
-
-void ArkIdleMonitor::ClearIdleStats()
-{
-    ResetIdleNotifyCount();
-    ResetTotalIdleDuration();
-    startRecordTimestamp_ = 0;
+void ArkIdleMonitor::IntervalMonitor() {
+  auto nowTimestamp = std::chrono::time_point_cast<std::chrono::milliseconds>(
+                          std::chrono::high_resolution_clock::now())
+                          .time_since_epoch()
+                          .count();
+  if (IsIdleState()) {
+    AddIdleDuration(nowTimestamp - GetNotifyTimestamp());
+    SetNotifyTimestamp(nowTimestamp);
+  }
+  if (GetIdleNotifyCount() <= LOW_IDLE_NOTIFY_THRESHOLD) {
+    numberOfLowIdleNotifyCycles_++;
+  } else {
     numberOfLowIdleNotifyCycles_ = 0;
+  }
+  ResetIdleNotifyCount();
+  int64_t recordTotalDuration = nowTimestamp - startRecordTimestamp_;
+  if (recordTotalDuration <= 0) {
     numberOfHighIdleTimeRatio_ = 0;
+    HILOG_ERROR("ArkIdleMonitor: recordTotalDuration <= 0");
+  } else {
+    double idleTimeRatio =
+        static_cast<double>(GetTotalIdleDuration()) / recordTotalDuration;
+    idleTimeRatio >= IDLE_RATIO ? numberOfHighIdleTimeRatio_++
+                                : (numberOfHighIdleTimeRatio_ = 0);
+  }
+  startRecordTimestamp_ = nowTimestamp;
+  ResetTotalIdleDuration();
+
+  if (CheckLowNotifyState() && CheckLowRunningDurationState()) {
+    NotifyTryCompressGC();
+    PostMonitorTask(SLEEP_MONITORING_INTERVAL);
+    ClearIdleStats();
+  } else {
+    PostMonitorTask(IDLE_MONITORING_INTERVAL);
+  }
 }
 
-void ArkIdleMonitor::NotifyTryCompressGC()
-{
-#if defined(ENABLE_EVENT_HANDLER)
-    if (mainThreadHandler_ == nullptr) {
-        mainThreadHandler_ = std::make_shared<OHOS::AppExecFwk::EventHandler>(
-            OHOS::AppExecFwk::EventRunner::GetMainEventRunner());
-    };
-    auto task = [this]() {
-        JSNApi::TriggerIdleGC(vm_, TRIGGER_IDLE_GC_TYPE::FULL_GC);
-        JSNApi::TriggerIdleGC(vm_, TRIGGER_IDLE_GC_TYPE::SHARED_FULL_GC);
-    };
-    mainThreadHandler_->PostTask(task, "ARKTS_IDLE_COMPRESS", 0, OHOS::AppExecFwk::EventQueue::Priority::IMMEDIATE);
+void ArkIdleMonitor::PostMonitorTask(uint64_t delay_us) {
+#if defined(ENABLE_FFRT)
+  constexpr uint32_t FFRT_TASK_STACK_SIZE = 8 * 1024 * 1024; // 8MB
+  ffrt::task_attr taskAttr;
+  ffrt_task_attr_init(&taskAttr);
+  ffrt_task_attr_set_name(&taskAttr, "Ark_FFRTTaskpool_Task");
+  ffrt_task_attr_set_qos(&taskAttr, ffrt_qos_user_initiated);
+  ffrt_task_attr_set_delay(&taskAttr, delay_us);
+  ffrt_task_attr_set_stack_size(&taskAttr, FFRT_TASK_STACK_SIZE);
+  auto task = [this]() { IntervalMonitor(); };
+  ffrt::submit(task, {}, {}, taskAttr);
 #endif
 }
 
-void ArkIdleMonitor::SetStartTimerCallback()
-{
-    JSNApi::SetStartIdleMonitorCallback([this]() {
-        this->PostMonitorTask();
-    });
+void ArkIdleMonitor::ClearIdleStats() {
+  ResetIdleNotifyCount();
+  ResetTotalIdleDuration();
+  startRecordTimestamp_ = 0;
+  numberOfLowIdleNotifyCycles_ = 0;
+  numberOfHighIdleTimeRatio_ = 0;
 }
 
-void ArkIdleMonitor::NotifyChangeBackgroundState(bool inBackground)
-{
-    inBackground_.store(inBackground, std::memory_order_relaxed);
-    ClearIdleStats();
-}
+void ArkIdleMonitor::NotifyTryCompressGC() {
+#if defined(ENABLE_EVENT_HANDLER)
+  if (mainThreadHandler_ == nullptr) {
+    mainThreadHandler_ = std::make_shared<OHOS::AppExecFwk::EventHandler>(
+        OHOS::AppExecFwk::EventRunner::GetMainEventRunner());
+  };
+  auto task = [this]() {
+    JSNApi::TriggerIdleGC(vm_, TRIGGER_IDLE_GC_TYPE::FULL_GC);
+    JSNApi::TriggerIdleGC(vm_, TRIGGER_IDLE_GC_TYPE::SHARED_FULL_GC);
+  };
+  mainThreadHandler_->PostTask(
+      task, "ARKTS_IDLE_COMPRESS", 0,
+      OHOS::AppExecFwk::EventQueue::Priority::IMMEDIATE);
+#endif
 }
 
+void ArkIdleMonitor::SetStartTimerCallback() {
+  JSNApi::SetStartIdleMonitorCallback([this]() { this->PostMonitorTask(); });
+}
+
+void ArkIdleMonitor::NotifyChangeBackgroundState(bool inBackground) {
+  inBackground_.store(inBackground, std::memory_order_relaxed);
+  ClearIdleStats();
+}
+} // namespace panda::ecmascript

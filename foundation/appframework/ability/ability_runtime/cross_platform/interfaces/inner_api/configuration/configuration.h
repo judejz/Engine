@@ -25,32 +25,33 @@ namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {
 namespace ConfigurationInner {
-constexpr const char* EMPTY_STRING = "";
-constexpr const char* SYSTEM_COLORMODE = "ohos.system.colorMode";
-constexpr const char* APPLICATION_DIRECTION = "ohos.application.direction";
-constexpr const char* APPLICATION_DENSITYDPI = "ohos.application.densitydpi";
-constexpr const char* APPLICATION_LANGUAGE = "ohos.system.language";
-constexpr const char* DEVICE_TYPE = "const.build.characteristics";
-constexpr const char* COLOR_MODE_LIGHT = "light";
-constexpr const char* COLOR_MODE_DARK = "dark";
-constexpr const char* DIRECTION_VERTICAL = "vertical";
-constexpr const char* DIRECTION_HORIZONTAL = "horizontal";
-constexpr const char* DEVICE_TYPE_PHONE = "Phone";
-constexpr const char* DEVICE_TYPE_TABLET = "Tablet";
+constexpr const char *EMPTY_STRING = "";
+constexpr const char *SYSTEM_COLORMODE = "ohos.system.colorMode";
+constexpr const char *APPLICATION_DIRECTION = "ohos.application.direction";
+constexpr const char *APPLICATION_DENSITYDPI = "ohos.application.densitydpi";
+constexpr const char *APPLICATION_LANGUAGE = "ohos.system.language";
+constexpr const char *DEVICE_TYPE = "const.build.characteristics";
+constexpr const char *COLOR_MODE_LIGHT = "light";
+constexpr const char *COLOR_MODE_DARK = "dark";
+constexpr const char *DIRECTION_VERTICAL = "vertical";
+constexpr const char *DIRECTION_HORIZONTAL = "horizontal";
+constexpr const char *DEVICE_TYPE_PHONE = "Phone";
+constexpr const char *DEVICE_TYPE_TABLET = "Tablet";
 }; // namespace ConfigurationInner
 
 class Configuration {
 public:
-    Configuration();
-    void UpdateConfigurationInfo(const Configuration& other);
-    std::string GetItem(const std::string& key) const;
-    void ReadFromJsonConfiguration(const std::string& jsonConfiguration);
-    Global::Resource::ColorMode ConvertColorMode(std::string colormode) const;
-    Global::Resource::Direction ConvertDirection(std::string direction) const;
+  Configuration();
+  void UpdateConfigurationInfo(const Configuration &other);
+  std::string GetItem(const std::string &key) const;
+  void ReadFromJsonConfiguration(const std::string &jsonConfiguration);
+  Global::Resource::ColorMode ConvertColorMode(std::string colormode) const;
+  Global::Resource::Direction ConvertDirection(std::string direction) const;
 
 private:
-    std::unordered_map<std::string, std::string> ConvertJsonStrToUnorderedMap(const std::string& json);
-    std::unordered_map<std::string, std::string> configParameter_;
+  std::unordered_map<std::string, std::string>
+  ConvertJsonStrToUnorderedMap(const std::string &json);
+  std::unordered_map<std::string, std::string> configParameter_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

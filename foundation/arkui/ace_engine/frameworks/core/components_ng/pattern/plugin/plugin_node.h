@@ -23,18 +23,19 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT PluginNode : public FrameNode {
-    DECLARE_ACE_TYPE(PluginNode, FrameNode);
+  DECLARE_ACE_TYPE(PluginNode, FrameNode);
 
 public:
-    PluginNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot = false)
-        : FrameNode(tag, nodeId, pattern, isRoot)
-    {}
-    ~PluginNode() override = default;
+  PluginNode(const std::string &tag, int32_t nodeId,
+             const RefPtr<Pattern> &pattern, bool isRoot = false)
+      : FrameNode(tag, nodeId, pattern, isRoot) {}
+  ~PluginNode() override = default;
 
-    static RefPtr<PluginNode> GetOrCreatePluginNode(
-        const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
-        
-    ACE_DISALLOW_COPY_AND_MOVE(PluginNode);
+  static RefPtr<PluginNode> GetOrCreatePluginNode(
+      const std::string &tag, int32_t nodeId,
+      const std::function<RefPtr<Pattern>(void)> &patternCreator);
+
+  ACE_DISALLOW_COPY_AND_MOVE(PluginNode);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PLUGIN_PLUGIN_NODE_H

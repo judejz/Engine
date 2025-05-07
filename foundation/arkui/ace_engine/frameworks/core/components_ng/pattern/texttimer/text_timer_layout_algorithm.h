@@ -21,15 +21,15 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT TextTimerLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(TextTimerLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(TextTimerLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    TextTimerLayoutAlgorithm() = default;
-    ~TextTimerLayoutAlgorithm() override = default;
+  TextTimerLayoutAlgorithm() = default;
+  ~TextTimerLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
-    ACE_DISALLOW_COPY_AND_MOVE(TextTimerLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(TextTimerLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_TIMER_TEXT_TIMER_LAYOUT_ALGORITHM_H

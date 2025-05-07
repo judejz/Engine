@@ -28,20 +28,19 @@ namespace Rosen {
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(FilterFactoryUnittest, GetFilter001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "FilterFactoryUnittest GetFilter001 start";
-    /**
-     * @tc.steps: step1. Create a FilterFactory instance
-     */
+HWTEST_F(FilterFactoryUnittest, GetFilter001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "FilterFactoryUnittest GetFilter001 start";
+  /**
+   * @tc.steps: step1. Create a FilterFactory instance
+   */
 
-    FilterFactory filterFactory;
-    /**
-     * @tc.steps: step2. Call GetFilter to get a Filter pointer
-     */
-    auto input = filterFactory.GetFilter("Input");
-    bool testResult = input != nullptr;
-    EXPECT_TRUE(testResult);
+  FilterFactory filterFactory;
+  /**
+   * @tc.steps: step2. Call GetFilter to get a Filter pointer
+   */
+  auto input = filterFactory.GetFilter("Input");
+  bool testResult = input != nullptr;
+  EXPECT_TRUE(testResult);
 }
 
 /**
@@ -51,20 +50,19 @@ HWTEST_F(FilterFactoryUnittest, GetFilter001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(FilterFactoryUnittest, GetFilter002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "FilterFactoryUnittest GetFilter002 start";
-    /**
-     * @tc.steps: step1. Create a FilterFactory instance
-     */
+HWTEST_F(FilterFactoryUnittest, GetFilter002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "FilterFactoryUnittest GetFilter002 start";
+  /**
+   * @tc.steps: step1. Create a FilterFactory instance
+   */
 
-    FilterFactory filterFactory;
-    /**
-     * @tc.steps: step2. Call GetFilter to get a Filter pointer
-     */
-    auto output = filterFactory.GetFilter("Output");
-    bool testResult = output != nullptr;
-    EXPECT_TRUE(testResult);
+  FilterFactory filterFactory;
+  /**
+   * @tc.steps: step2. Call GetFilter to get a Filter pointer
+   */
+  auto output = filterFactory.GetFilter("Output");
+  bool testResult = output != nullptr;
+  EXPECT_TRUE(testResult);
 }
 
 /**
@@ -74,20 +72,19 @@ HWTEST_F(FilterFactoryUnittest, GetFilter002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(FilterFactoryUnittest, GetFilter003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "FilterFactoryUnittest GetFilter003 start";
-    /**
-     * @tc.steps: step1. Create a FilterFactory instance
-     */
+HWTEST_F(FilterFactoryUnittest, GetFilter003, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "FilterFactoryUnittest GetFilter003 start";
+  /**
+   * @tc.steps: step1. Create a FilterFactory instance
+   */
 
-    FilterFactory filterFactory;
-    /**
-     * @tc.steps: step2. Call GetFilter to get a Filter pointer
-     */
-    auto gaussianBlur = filterFactory.GetFilter("GaussianBlur");
-    bool testResult = gaussianBlur != nullptr;
-    EXPECT_TRUE(testResult);
+  FilterFactory filterFactory;
+  /**
+   * @tc.steps: step2. Call GetFilter to get a Filter pointer
+   */
+  auto gaussianBlur = filterFactory.GetFilter("GaussianBlur");
+  bool testResult = gaussianBlur != nullptr;
+  EXPECT_TRUE(testResult);
 }
 } // namespace Rosen
 } // namespace OHOS

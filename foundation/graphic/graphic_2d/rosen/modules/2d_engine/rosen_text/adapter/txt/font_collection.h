@@ -30,19 +30,22 @@ namespace Rosen {
 namespace AdapterTxt {
 class FontCollection : public ::OHOS::Rosen::FontCollection {
 public:
-    explicit FontCollection(std::shared_ptr<txt::FontCollection> fontCollection = nullptr);
+  explicit FontCollection(
+      std::shared_ptr<txt::FontCollection> fontCollection = nullptr);
 
-    std::shared_ptr<txt::FontCollection> Get();
+  std::shared_ptr<txt::FontCollection> Get();
 
-    void DisableFallback() override;
-    void DisableSystemFont() override;
-    void LoadFont(const std::string &familyName, const uint8_t *data, size_t datalen) override;
-    void LoadThemeFont(const std::string &familyName, const uint8_t *data, size_t datalen) override;
+  void DisableFallback() override;
+  void DisableSystemFont() override;
+  void LoadFont(const std::string &familyName, const uint8_t *data,
+                size_t datalen) override;
+  void LoadThemeFont(const std::string &familyName, const uint8_t *data,
+                     size_t datalen) override;
 
 private:
-    std::shared_ptr<txt::FontCollection> fontCollection_ = nullptr;
-    std::shared_ptr<Drawing::FontMgr> dfmanager_ = nullptr;
-    bool disableSystemFont_ = false;
+  std::shared_ptr<txt::FontCollection> fontCollection_ = nullptr;
+  std::shared_ptr<Drawing::FontMgr> dfmanager_ = nullptr;
+  bool disableSystemFont_ = false;
 };
 } // namespace AdapterTxt
 } // namespace Rosen

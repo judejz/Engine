@@ -16,16 +16,15 @@
 #include "rosen_render_watch_slider.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderWatchSlider::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderWatchSlider::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderWatchSlider>();
+    return AceType::MakeRefPtr<RosenRenderWatchSlider>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

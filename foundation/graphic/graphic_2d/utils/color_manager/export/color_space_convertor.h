@@ -22,32 +22,24 @@ namespace OHOS {
 namespace ColorManager {
 class ColorSpaceConvertor {
 public:
-    ColorSpaceConvertor(const ColorSpace &src, const ColorSpace &dst, GamutMappingMode mappingMode);
+  ColorSpaceConvertor(const ColorSpace &src, const ColorSpace &dst,
+                      GamutMappingMode mappingMode);
 
-    ColorSpace GetSrcColorSpace() const
-    {
-        return srcColorSpace;
-    }
+  ColorSpace GetSrcColorSpace() const { return srcColorSpace; }
 
-    ColorSpace GetDstColorSpace() const
-    {
-        return dstColorSpace;
-    }
+  ColorSpace GetDstColorSpace() const { return dstColorSpace; }
 
-    Matrix3x3 GetTransform() const
-    {
-        return transferMatrix;
-    }
-    
-    Vector3 Convert(const Vector3& v) const;
-    Vector3 ConvertLinear(const Vector3& v) const;
+  Matrix3x3 GetTransform() const { return transferMatrix; }
+
+  Vector3 Convert(const Vector3 &v) const;
+  Vector3 ConvertLinear(const Vector3 &v) const;
 
 private:
-    ColorSpace srcColorSpace;
-    ColorSpace dstColorSpace;
-    [[maybe_unused]]GamutMappingMode mappingMode;
-    Matrix3x3 transferMatrix;
+  ColorSpace srcColorSpace;
+  ColorSpace dstColorSpace;
+  [[maybe_unused]] GamutMappingMode mappingMode;
+  Matrix3x3 transferMatrix;
 };
-}  // namespace ColorManager
-}  // namespace OHOS
+} // namespace ColorManager
+} // namespace OHOS
 #endif

@@ -27,14 +27,15 @@
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 namespace OHOS::Ace::NG {
 class ACE_EXPORT HoverStackNode : public GroupNode {
-    DECLARE_ACE_TYPE(HoverStackNode, GroupNode)
+  DECLARE_ACE_TYPE(HoverStackNode, GroupNode)
 public:
-    HoverStackNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern)
-        : GroupNode(tag, nodeId, pattern)
-    {}
-    ~HoverStackNode() override = default;
-    static RefPtr<HoverStackNode> GetOrCreateHoverStackNode(
-        const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
+  HoverStackNode(const std::string &tag, int32_t nodeId,
+                 const RefPtr<Pattern> &pattern)
+      : GroupNode(tag, nodeId, pattern) {}
+  ~HoverStackNode() override = default;
+  static RefPtr<HoverStackNode> GetOrCreateHoverStackNode(
+      const std::string &tag, int32_t nodeId,
+      const std::function<RefPtr<Pattern>(void)> &patternCreator);
 };
 } // namespace OHOS::Ace::NG
 #endif

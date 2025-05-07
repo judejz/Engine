@@ -22,14 +22,16 @@
 
 namespace OHOS::Ace::NG {
 RefPtr<HoverStackNode> HoverStackNode::GetOrCreateHoverStackNode(
-    const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
-{
-    auto frameNode = GetFrameNode(tag, nodeId);
-    CHECK_NULL_RETURN(!frameNode, AceType::DynamicCast<HoverStackNode>(frameNode));
-    auto pattern = patternCreator ? patternCreator() : MakeRefPtr<Pattern>();
-    auto hoverStackNode = AceType::MakeRefPtr<HoverStackNode>(tag, nodeId, pattern);
-    hoverStackNode->InitializePatternAndContext();
-    ElementRegister::GetInstance()->AddUINode(hoverStackNode);
-    return hoverStackNode;
+    const std::string &tag, int32_t nodeId,
+    const std::function<RefPtr<Pattern>(void)> &patternCreator) {
+  auto frameNode = GetFrameNode(tag, nodeId);
+  CHECK_NULL_RETURN(!frameNode,
+                    AceType::DynamicCast<HoverStackNode>(frameNode));
+  auto pattern = patternCreator ? patternCreator() : MakeRefPtr<Pattern>();
+  auto hoverStackNode =
+      AceType::MakeRefPtr<HoverStackNode>(tag, nodeId, pattern);
+  hoverStackNode->InitializePatternAndContext();
+  ElementRegister::GetInstance()->AddUINode(hoverStackNode);
+  return hoverStackNode;
 }
 } // namespace OHOS::Ace::NG

@@ -22,17 +22,16 @@
 #include "core/components_ng/render/render_context.h"
 
 namespace OHOS::Ace::NG {
-RefPtr<RenderContext> RenderContext::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderContext> RenderContext::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return MakeRefPtr<RosenRenderContext>();
+    return MakeRefPtr<RosenRenderContext>();
 #endif
-    }
+  }
 #ifdef FLUTTER_2_5
-    return MakeRefPtr<FlutterRenderContext>();
+  return MakeRefPtr<FlutterRenderContext>();
 #else
-    return nullptr;
+  return nullptr;
 #endif
 }
 } // namespace OHOS::Ace::NG

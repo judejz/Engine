@@ -23,9 +23,9 @@
 namespace OHOS::Ace::Framework {
 class JSRecycleView : public JSContainerBase {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void Pop(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void Pop(const JSCallbackInfo &info);
 };
 } // namespace OHOS::Ace::Framework
 

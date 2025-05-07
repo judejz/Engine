@@ -22,39 +22,39 @@ namespace OHOS::Ace::Framework {
 
 class JSTabs : public JSContainerBase {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void Pop();
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void Pop();
 
 protected:
-    static void CreateForNG(const JSCallbackInfo& info);
-    static void SetIndex(int32_t index);
-    static void SetVertical(const std::string& value);
-    static void SetBarPosition(const JSCallbackInfo& info);
-    static void SetScrollable(const std::string& value);
-    static void SetBarMode(const JSCallbackInfo& info);
-    static void SetBarWidth(const JSCallbackInfo& info);
-    static void SetBarHeight(const JSCallbackInfo& info);
-    static void SetWidth(const JSCallbackInfo& info);
-    static void SetHeight(const JSCallbackInfo& info);
-    static void SetOnChange(const JSCallbackInfo& info);
-    static void SetOnTabBarClick(const JSCallbackInfo& info);
-    static void SetOnAnimationStart(const JSCallbackInfo& info);
-    static void SetOnAnimationEnd(const JSCallbackInfo& info);
-    static void SetOnGestureSwipe(const JSCallbackInfo& info);
-    static void SetAnimationDuration(const JSCallbackInfo& info);
-    static void SetFadingEdge(const JSCallbackInfo& info);
-    static void SetDivider(const JSCallbackInfo& info);
-    static void SetBarOverlap(const JSCallbackInfo& info);
-    static void SetBarBackgroundColor(const JSCallbackInfo& info);
-    static void SetBarBackgroundBlurStyle(const JSCallbackInfo& info);
-    static void SetClip(const JSCallbackInfo& info);
-    static void SetBarGridAlign(const JSCallbackInfo& info);
-    static void SetScrollableBarModeOptions(const JSRef<JSVal>& info);
-    static void SetCustomContentTransition(const JSCallbackInfo& info);
-    static void SetOnContentWillChange(const JSCallbackInfo& info);
-    static void SetAnimateMode(const JSCallbackInfo& info);
-    static void SetEdgeEffect(const JSCallbackInfo& info);
+  static void CreateForNG(const JSCallbackInfo &info);
+  static void SetIndex(int32_t index);
+  static void SetVertical(const std::string &value);
+  static void SetBarPosition(const JSCallbackInfo &info);
+  static void SetScrollable(const std::string &value);
+  static void SetBarMode(const JSCallbackInfo &info);
+  static void SetBarWidth(const JSCallbackInfo &info);
+  static void SetBarHeight(const JSCallbackInfo &info);
+  static void SetWidth(const JSCallbackInfo &info);
+  static void SetHeight(const JSCallbackInfo &info);
+  static void SetOnChange(const JSCallbackInfo &info);
+  static void SetOnTabBarClick(const JSCallbackInfo &info);
+  static void SetOnAnimationStart(const JSCallbackInfo &info);
+  static void SetOnAnimationEnd(const JSCallbackInfo &info);
+  static void SetOnGestureSwipe(const JSCallbackInfo &info);
+  static void SetAnimationDuration(const JSCallbackInfo &info);
+  static void SetFadingEdge(const JSCallbackInfo &info);
+  static void SetDivider(const JSCallbackInfo &info);
+  static void SetBarOverlap(const JSCallbackInfo &info);
+  static void SetBarBackgroundColor(const JSCallbackInfo &info);
+  static void SetBarBackgroundBlurStyle(const JSCallbackInfo &info);
+  static void SetClip(const JSCallbackInfo &info);
+  static void SetBarGridAlign(const JSCallbackInfo &info);
+  static void SetScrollableBarModeOptions(const JSRef<JSVal> &info);
+  static void SetCustomContentTransition(const JSCallbackInfo &info);
+  static void SetOnContentWillChange(const JSCallbackInfo &info);
+  static void SetAnimateMode(const JSCallbackInfo &info);
+  static void SetEdgeEffect(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

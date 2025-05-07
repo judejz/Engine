@@ -24,10 +24,10 @@ namespace NetManagerStandard {
 using namespace testing::ext;
 class NetSupplierInfoTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void NetSupplierInfoTest::SetUpTestCase() {}
@@ -43,14 +43,13 @@ void NetSupplierInfoTest::TearDown() {}
  * @tc.desc: Test NetSupplierInfo::Marshalling
  * @tc.type: FUNC
  */
-HWTEST_F(NetSupplierInfoTest, MarshallingTest001, TestSize.Level1)
-{
-    MessageParcel data;
-    sptr<NetSupplierInfo> info = nullptr;
-    bool bRet = NetSupplierInfo::Marshalling(data, info);
-    ASSERT_FALSE(bRet);
-    sptr<NetSupplierInfo> retInf = NetSupplierInfo::Unmarshalling(data);
-    ASSERT_EQ(retInf, nullptr);
+HWTEST_F(NetSupplierInfoTest, MarshallingTest001, TestSize.Level1) {
+  MessageParcel data;
+  sptr<NetSupplierInfo> info = nullptr;
+  bool bRet = NetSupplierInfo::Marshalling(data, info);
+  ASSERT_FALSE(bRet);
+  sptr<NetSupplierInfo> retInf = NetSupplierInfo::Unmarshalling(data);
+  ASSERT_EQ(retInf, nullptr);
 }
 
 /**
@@ -58,15 +57,14 @@ HWTEST_F(NetSupplierInfoTest, MarshallingTest001, TestSize.Level1)
  * @tc.desc: Test NetSupplierInfo::Marshalling
  * @tc.type: FUNC
  */
-HWTEST_F(NetSupplierInfoTest, MarshallingTest002, TestSize.Level1)
-{
-    MessageParcel data;
-    sptr<NetSupplierInfo> info = new (std::nothrow) NetSupplierInfo();
-    ASSERT_NE(info, nullptr);
-    bool bRet = info->Marshalling(data);
-    ASSERT_TRUE(bRet);
-    sptr<NetSupplierInfo> retInf = NetSupplierInfo::Unmarshalling(data);
-    ASSERT_NE(retInf, nullptr);
+HWTEST_F(NetSupplierInfoTest, MarshallingTest002, TestSize.Level1) {
+  MessageParcel data;
+  sptr<NetSupplierInfo> info = new (std::nothrow) NetSupplierInfo();
+  ASSERT_NE(info, nullptr);
+  bool bRet = info->Marshalling(data);
+  ASSERT_TRUE(bRet);
+  sptr<NetSupplierInfo> retInf = NetSupplierInfo::Unmarshalling(data);
+  ASSERT_NE(retInf, nullptr);
 }
 
 /**
@@ -74,12 +72,11 @@ HWTEST_F(NetSupplierInfoTest, MarshallingTest002, TestSize.Level1)
  * @tc.desc: Test NetSupplierInfo::Marshalling
  * @tc.type: FUNC
  */
-HWTEST_F(NetSupplierInfoTest, MarshallingTest003, TestSize.Level1)
-{
-    MessageParcel data;
-    NetSupplierInfo info;
-    bool bRet = info.Marshalling(data);
-    ASSERT_TRUE(bRet);
+HWTEST_F(NetSupplierInfoTest, MarshallingTest003, TestSize.Level1) {
+  MessageParcel data;
+  NetSupplierInfo info;
+  bool bRet = info.Marshalling(data);
+  ASSERT_TRUE(bRet);
 }
 
 /**
@@ -87,18 +84,17 @@ HWTEST_F(NetSupplierInfoTest, MarshallingTest003, TestSize.Level1)
  * @tc.desc: Test NetSupplierInfo::UnmarshallingTest
  * @tc.type: FUNC
  */
-HWTEST_F(NetSupplierInfoTest, UnmarshallingTest001, TestSize.Level1)
-{
-    MessageParcel data;
-    sptr<NetSupplierInfo> info = new (std::nothrow) NetSupplierInfo();
-    ASSERT_NE(info, nullptr);
-    bool bRet = NetSupplierInfo::Marshalling(data, info);
-    ASSERT_TRUE(bRet == true);
-    sptr<NetSupplierInfo> retInf = NetSupplierInfo::Unmarshalling(data);
-    ASSERT_TRUE(retInf != nullptr);
+HWTEST_F(NetSupplierInfoTest, UnmarshallingTest001, TestSize.Level1) {
+  MessageParcel data;
+  sptr<NetSupplierInfo> info = new (std::nothrow) NetSupplierInfo();
+  ASSERT_NE(info, nullptr);
+  bool bRet = NetSupplierInfo::Marshalling(data, info);
+  ASSERT_TRUE(bRet == true);
+  sptr<NetSupplierInfo> retInf = NetSupplierInfo::Unmarshalling(data);
+  ASSERT_TRUE(retInf != nullptr);
 
-    bRet = info->Marshalling(data);
-    ASSERT_TRUE(bRet == true);
+  bRet = info->Marshalling(data);
+  ASSERT_TRUE(bRet == true);
 }
 
 /**
@@ -106,12 +102,12 @@ HWTEST_F(NetSupplierInfoTest, UnmarshallingTest001, TestSize.Level1)
  * @tc.desc: Test NetSupplierInfo::ToString
  * @tc.type: FUNC
  */
-HWTEST_F(NetSupplierInfoTest, ToStringTest, TestSize.Level1)
-{
-    sptr<NetSupplierInfo> info = new (std::nothrow) NetSupplierInfo();
-    ASSERT_NE(info, nullptr);
-    std::string str = info->ToString("testTab");
-    NETMGR_LOG_D("NetSupplierInfoTest.ToString string is : [%{public}s]", str.c_str());
+HWTEST_F(NetSupplierInfoTest, ToStringTest, TestSize.Level1) {
+  sptr<NetSupplierInfo> info = new (std::nothrow) NetSupplierInfo();
+  ASSERT_NE(info, nullptr);
+  std::string str = info->ToString("testTab");
+  NETMGR_LOG_D("NetSupplierInfoTest.ToString string is : [%{public}s]",
+               str.c_str());
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

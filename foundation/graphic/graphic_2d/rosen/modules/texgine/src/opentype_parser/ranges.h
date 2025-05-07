@@ -26,33 +26,34 @@ namespace Rosen {
 namespace TextEngine {
 class Ranges {
 public:
-    struct Range {
-        uint32_t start;
-        uint32_t end;
-        int32_t gid;
-    };
-    static constexpr int32_t INVALID_GLYPH_ID = -1;
+  struct Range {
+    uint32_t start;
+    uint32_t end;
+    int32_t gid;
+  };
+  static constexpr int32_t INVALID_GLYPH_ID = -1;
 
-    /*
-     * @brief Add a new range
-     */
-    void AddRange(const struct Range &range);
+  /*
+   * @brief Add a new range
+   */
+  void AddRange(const struct Range &range);
 
-    /*
-     * @brief Return the glyph id of the codepoint in ranges_
-     */
-    int32_t GetGlyphId(uint32_t codepoint) const;
+  /*
+   * @brief Return the glyph id of the codepoint in ranges_
+   */
+  int32_t GetGlyphId(uint32_t codepoint) const;
 
-    /*
-     * @brief Print the dump info
-     */
-    void Dump() const;
+  /*
+   * @brief Print the dump info
+   */
+  void Dump() const;
 
 private:
-    friend void ReportMemoryUsage(const std::string &member, const Ranges &that, bool needThis);
+  friend void ReportMemoryUsage(const std::string &member, const Ranges &that,
+                                bool needThis);
 
-    std::vector<struct Range> ranges_;
-    std::map<uint32_t, int32_t> singles_;
+  std::vector<struct Range> ranges_;
+  std::map<uint32_t, int32_t> singles_;
 };
 } // namespace TextEngine
 } // namespace Rosen

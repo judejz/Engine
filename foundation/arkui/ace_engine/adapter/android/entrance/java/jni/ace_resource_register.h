@@ -29,25 +29,28 @@ namespace OHOS::Ace::Platform {
 
 class AceResourceRegister final : public PlatformResRegister {
 public:
-    AceResourceRegister(jobject object, int32_t id);
-    ~AceResourceRegister() override = default;
+  AceResourceRegister(jobject object, int32_t id);
+  ~AceResourceRegister() override = default;
 
-    static void OnCallEvent(JNIEnv* env, jclass clazz, jlong resRegisterPtr, jstring evnetId, jstring param);
+  static void OnCallEvent(JNIEnv *env, jclass clazz, jlong resRegisterPtr,
+                          jstring evnetId, jstring param);
 
-    int64_t CreateResource(const std::string& resourceType, const std::string& param) override;
-    bool ReleaseResource(const std::string& resourceHash) override;
-    bool OnMethodCall(const std::string& method, const std::string& param, std::string& result) override;
-    bool Initialize(JNIEnv* env);
+  int64_t CreateResource(const std::string &resourceType,
+                         const std::string &param) override;
+  bool ReleaseResource(const std::string &resourceHash) override;
+  bool OnMethodCall(const std::string &method, const std::string &param,
+                    std::string &result) override;
+  bool Initialize(JNIEnv *env);
 
 private:
-    static void CreateResouceRegister(JNIEnv* env, jclass clazz, jobject object);
-    bool IsRunOnPlatfromThread();
+  static void CreateResouceRegister(JNIEnv *env, jclass clazz, jobject object);
+  bool IsRunOnPlatfromThread();
 
-    JniEnvironment::JavaGlobalRef object_;
-    jmethodID registerResourceMethod_ = nullptr;
-    jmethodID releaseResourceMethod_ = nullptr;
-    jmethodID onCallMethod_ = nullptr;
-    int32_t instanceId_ = 0;
+  JniEnvironment::JavaGlobalRef object_;
+  jmethodID registerResourceMethod_ = nullptr;
+  jmethodID releaseResourceMethod_ = nullptr;
+  jmethodID onCallMethod_ = nullptr;
+  int32_t instanceId_ = 0;
 };
 
 } // namespace OHOS::Ace::Platform

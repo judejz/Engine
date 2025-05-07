@@ -24,39 +24,46 @@ namespace OHOS::Ace {
 
 using namespace Framework;
 
-void SvgFeGaussianBlurDeclaration::InitSpecialized()
-{
-    AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_FE_GAUSSIAN_BLUR_ATTR);
+void SvgFeGaussianBlurDeclaration::InitSpecialized() {
+  AddSpecializedAttribute(
+      DeclarationConstants::DEFAULT_SVG_FE_GAUSSIAN_BLUR_ATTR);
 }
 
-void SvgFeGaussianBlurDeclaration::InitializeStyle()
-{
-    // self attribute must be initialized first. Otherwise, may be initialized as a base attribute.
-    MaybeResetAttribute<SvgFeGaussianBlurAttribute>(AttributeTag::SPECIALIZED_ATTR);
+void SvgFeGaussianBlurDeclaration::InitializeStyle() {
+  // self attribute must be initialized first. Otherwise, may be initialized as
+  // a base attribute.
+  MaybeResetAttribute<SvgFeGaussianBlurAttribute>(
+      AttributeTag::SPECIALIZED_ATTR);
 }
 
-bool SvgFeGaussianBlurDeclaration::SetSpecializedValue(const std::pair<std::string, std::string>& attr)
-{
-    static const LinearMapNode<void (*)(const std::string&, SvgFeGaussianBlurDeclaration&)> attrs[] = {
-        { DOM_SVG_FE_EDGE_MODE,
-            [](const std::string& val, SvgFeGaussianBlurDeclaration& declaration) { declaration.SetEdgeMode(val); } },
-        { DOM_SVG_FE_STD_DEVIATION,
-            [](const std::string& val, SvgFeGaussianBlurDeclaration& declaration) {
-                std::vector<float> parsedValues;
-                if (!StringUtils::ParseStringToArray(val, parsedValues)) {
-                    return;
-                }
-                declaration.SetStdDeviation(parsedValues);
-            } },
-    };
-    std::string key = attr.first;
-    StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);
-    auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), key.c_str());
-    if (attrIter != -1) {
-        attrs[attrIter].value(attr.second, *this);
-        return true;
-    }
-    return SvgFeDeclaration::SetSpecializedValue(attr);
+bool SvgFeGaussianBlurDeclaration::SetSpecializedValue(
+    const std::pair<std::string, std::string> &attr) {
+  static const LinearMapNode<void (*)(const std::string &,
+                                      SvgFeGaussianBlurDeclaration &)>
+      attrs[] = {
+          {DOM_SVG_FE_EDGE_MODE,
+           [](const std::string &val,
+              SvgFeGaussianBlurDeclaration &declaration) {
+             declaration.SetEdgeMode(val);
+           }},
+          {DOM_SVG_FE_STD_DEVIATION,
+           [](const std::string &val,
+              SvgFeGaussianBlurDeclaration &declaration) {
+             std::vector<float> parsedValues;
+             if (!StringUtils::ParseStringToArray(val, parsedValues)) {
+               return;
+             }
+             declaration.SetStdDeviation(parsedValues);
+           }},
+      };
+  std::string key = attr.first;
+  StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);
+  auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), key.c_str());
+  if (attrIter != -1) {
+    attrs[attrIter].value(attr.second, *this);
+    return true;
+  }
+  return SvgFeDeclaration::SetSpecializedValue(attr);
 }
 
 } // namespace OHOS::Ace

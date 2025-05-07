@@ -22,16 +22,20 @@ namespace OHOS {
 namespace NetsysNative {
 class TestNotifyCallback : public NotifyCallbackStub {
 public:
-    TestNotifyCallback();
-    ~TestNotifyCallback() override;
-    int32_t OnInterfaceAddressUpdated(const std::string &, const std::string &, int, int) override;
-    int32_t OnInterfaceAddressRemoved(const std::string &, const std::string &, int, int) override;
-    int32_t OnInterfaceAdded(const std::string &) override;
-    int32_t OnInterfaceRemoved(const std::string &) override;
-    int32_t OnInterfaceChanged(const std::string &, bool) override;
-    int32_t OnInterfaceLinkStateChanged(const std::string &, bool) override;
-    int32_t OnRouteChanged(bool, const std::string &, const std::string &, const std::string &) override;
-    int32_t OnDhcpSuccess(sptr<OHOS::NetsysNative::DhcpResultParcel> &dhcpResult) override;
+  TestNotifyCallback();
+  ~TestNotifyCallback() override;
+  int32_t OnInterfaceAddressUpdated(const std::string &, const std::string &,
+                                    int, int) override;
+  int32_t OnInterfaceAddressRemoved(const std::string &, const std::string &,
+                                    int, int) override;
+  int32_t OnInterfaceAdded(const std::string &) override;
+  int32_t OnInterfaceRemoved(const std::string &) override;
+  int32_t OnInterfaceChanged(const std::string &, bool) override;
+  int32_t OnInterfaceLinkStateChanged(const std::string &, bool) override;
+  int32_t OnRouteChanged(bool, const std::string &, const std::string &,
+                         const std::string &) override;
+  int32_t OnDhcpSuccess(
+      sptr<OHOS::NetsysNative::DhcpResultParcel> &dhcpResult) override;
 };
 } // namespace NetsysNative
 } // namespace OHOS

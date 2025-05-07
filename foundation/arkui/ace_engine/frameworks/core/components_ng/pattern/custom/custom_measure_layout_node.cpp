@@ -26,44 +26,43 @@
 
 namespace OHOS::Ace::NG {
 
-RefPtr<CustomMeasureLayoutNode> CustomMeasureLayoutNode::CreateCustomMeasureLayoutNode(
-    int32_t nodeId, const std::string& viewKey)
-{
-    auto node = MakeRefPtr<CustomMeasureLayoutNode>(nodeId, viewKey);
-    node->InitializePatternAndContext();
-    ElementRegister::GetInstance()->AddUINode(node);
-    return node;
+RefPtr<CustomMeasureLayoutNode>
+CustomMeasureLayoutNode::CreateCustomMeasureLayoutNode(
+    int32_t nodeId, const std::string &viewKey) {
+  auto node = MakeRefPtr<CustomMeasureLayoutNode>(nodeId, viewKey);
+  node->InitializePatternAndContext();
+  ElementRegister::GetInstance()->AddUINode(node);
+  return node;
 }
 
-CustomMeasureLayoutNode::CustomMeasureLayoutNode(int32_t nodeId, const std::string& viewKey)
-    : FrameNode(V2::JS_VIEW_ETS_TAG, nodeId, MakeRefPtr<CustomNodePattern>()), viewKey_(viewKey)
-{}
+CustomMeasureLayoutNode::CustomMeasureLayoutNode(int32_t nodeId,
+                                                 const std::string &viewKey)
+    : FrameNode(V2::JS_VIEW_ETS_TAG, nodeId, MakeRefPtr<CustomNodePattern>()),
+      viewKey_(viewKey) {}
 
-bool CustomMeasureLayoutNode::FireOnMeasure(NG::LayoutWrapper* layoutWrapper)
-{
-    if (measureFunc_) {
-        measureFunc_(layoutWrapper);
-        return true;
-    }
-    return false;
+bool CustomMeasureLayoutNode::FireOnMeasure(NG::LayoutWrapper *layoutWrapper) {
+  if (measureFunc_) {
+    measureFunc_(layoutWrapper);
+    return true;
+  }
+  return false;
 }
 
-bool CustomMeasureLayoutNode::FireOnLayout(NG::LayoutWrapper* layoutWrapper)
-{
-    if (layoutFunc_) {
-        layoutFunc_(layoutWrapper);
-        return true;
-    }
-    return false;
+bool CustomMeasureLayoutNode::FireOnLayout(NG::LayoutWrapper *layoutWrapper) {
+  if (layoutFunc_) {
+    layoutFunc_(layoutWrapper);
+    return true;
+  }
+  return false;
 }
 
-bool CustomMeasureLayoutNode::FireOnUpdateParam(NG::LayoutWrapper* layoutWrapper)
-{
-    if (updateParamFunc_) {
-        updateParamFunc_(layoutWrapper);
-        return true;
-    }
-    return false;
+bool CustomMeasureLayoutNode::FireOnUpdateParam(
+    NG::LayoutWrapper *layoutWrapper) {
+  if (updateParamFunc_) {
+    updateParamFunc_(layoutWrapper);
+    return true;
+  }
+  return false;
 }
 
 } // namespace OHOS::Ace::NG

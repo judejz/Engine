@@ -16,27 +16,27 @@
 #ifndef IMAGE_CHAIN_H
 #define IMAGE_CHAIN_H
 
-#include <memory>
 #include "algo_filter.h"
 #include "input.h"
+#include <memory>
 
 namespace OHOS {
 namespace Rosen {
 class ImageChain {
 public:
-    ImageChain(std::vector<std::shared_ptr<Input>> inputs);
-    virtual ~ImageChain() {};
-    bool Render();
+  ImageChain(std::vector<std::shared_ptr<Input>> inputs);
+  virtual ~ImageChain(){};
+  bool Render();
 
 private:
-    void CreatTexture(unsigned int& TextureID);
-    bool SeriesRendering(ProcessData& data);
-    bool ParallelRendering();
-    bool flagSeries_ = false;
-    unsigned int frameBufferID_;
-    unsigned int srcTextureID_;
-    unsigned int dstTextureID_;
-    std::vector<std::shared_ptr<Input>> inputs_;
+  void CreatTexture(unsigned int &TextureID);
+  bool SeriesRendering(ProcessData &data);
+  bool ParallelRendering();
+  bool flagSeries_ = false;
+  unsigned int frameBufferID_;
+  unsigned int srcTextureID_;
+  unsigned int dstTextureID_;
+  std::vector<std::shared_ptr<Input>> inputs_;
 };
 } // namespace Rosen
 } // namespace OHOS

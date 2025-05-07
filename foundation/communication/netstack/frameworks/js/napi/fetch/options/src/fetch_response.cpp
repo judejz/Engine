@@ -22,51 +22,41 @@
 namespace OHOS::NetStack::Fetch {
 FetchResponse::FetchResponse() : responseCode_(0) {}
 
-void FetchResponse::AppendData(const void *data, size_t length)
-{
-    data_.append(static_cast<const char *>(data), length);
+void FetchResponse::AppendData(const void *data, size_t length) {
+  data_.append(static_cast<const char *>(data), length);
 }
 
-void FetchResponse::AppendRawHeader(const void *data, size_t length)
-{
-    rawHeader_.append(static_cast<const char *>(data), length);
+void FetchResponse::AppendRawHeader(const void *data, size_t length) {
+  rawHeader_.append(static_cast<const char *>(data), length);
 }
 
-void FetchResponse::SetResponseCode(uint32_t responseCode)
-{
-    responseCode_ = responseCode;
+void FetchResponse::SetResponseCode(uint32_t responseCode) {
+  responseCode_ = responseCode;
 }
 
-void FetchResponse::ParseHeaders()
-{
-    std::vector<std::string> vec = CommonUtils::Split(rawHeader_, FetchConstant::HTTP_LINE_SEPARATOR);
-    for (const auto &header : vec) {
-        if (CommonUtils::Strip(header).empty()) {
-            continue;
-        }
-        auto index = header.find(FetchConstant::HTTP_HEADER_SEPARATOR);
-        if (index == std::string::npos) {
-            header_[CommonUtils::Strip(header)] = "";
-            NETSTACK_LOGI("HEAD: %{public}s", CommonUtils::Strip(header).c_str());
-            continue;
-        }
-        header_[CommonUtils::ToLower(CommonUtils::Strip(header.substr(0, index)))] =
-            CommonUtils::Strip(header.substr(index + 1));
+void FetchResponse::ParseHeaders() {
+  std::vector<std::string> vec =
+      CommonUtils::Split(rawHeader_, FetchConstant::HTTP_LINE_SEPARATOR);
+  for (const auto &header : vec) {
+    if (CommonUtils::Strip(header).empty()) {
+      continue;
     }
+    auto index = header.find(FetchConstant::HTTP_HEADER_SEPARATOR);
+    if (index == std::string::npos) {
+      header_[CommonUtils::Strip(header)] = "";
+      NETSTACK_LOGI("HEAD: %{public}s", CommonUtils::Strip(header).c_str());
+      continue;
+    }
+    header_[CommonUtils::ToLower(CommonUtils::Strip(header.substr(0, index)))] =
+        CommonUtils::Strip(header.substr(index + 1));
+  }
 }
 
-const std::string &FetchResponse::GetData() const
-{
-    return data_;
-}
+const std::string &FetchResponse::GetData() const { return data_; }
 
-uint32_t FetchResponse::GetResponseCode() const
-{
-    return responseCode_;
-}
+uint32_t FetchResponse::GetResponseCode() const { return responseCode_; }
 
-const std::map<std::string, std::string> &FetchResponse::GetHeader() const
-{
-    return header_;
+const std::map<std::string, std::string> &FetchResponse::GetHeader() const {
+  return header_;
 }
 } // namespace OHOS::NetStack::Fetch

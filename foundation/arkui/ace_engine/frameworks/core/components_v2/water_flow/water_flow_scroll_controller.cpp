@@ -18,54 +18,51 @@
 #include "core/components_v2/water_flow/render_water_flow.h"
 
 namespace OHOS::Ace::V2 {
-void WaterFlowScrollController::MarkScrollRender()
-{
-    auto waterFlow = AceType::DynamicCast<RenderWaterFlow>(scroll_.Upgrade());
-    if (waterFlow) {
-        waterFlow->MarkNeedLayout();
-    }
+void WaterFlowScrollController::MarkScrollRender() {
+  auto waterFlow = AceType::DynamicCast<RenderWaterFlow>(scroll_.Upgrade());
+  if (waterFlow) {
+    waterFlow->MarkNeedLayout();
+  }
 }
 
-bool WaterFlowScrollController::CheckScroll()
-{
-    auto waterFlow = AceType::DynamicCast<RenderWaterFlow>(scroll_.Upgrade());
-    return waterFlow != nullptr;
+bool WaterFlowScrollController::CheckScroll() {
+  auto waterFlow = AceType::DynamicCast<RenderWaterFlow>(scroll_.Upgrade());
+  return waterFlow != nullptr;
 }
 
-bool WaterFlowScrollController::UpdateScrollPosition(const double offset, int32_t source)
-{
-    if (!callback_) {
-        return true;
-    }
-    auto waterFlow = AceType::DynamicCast<RenderWaterFlow>(scroll_.Upgrade());
-    if (!waterFlow || NearZero(waterFlow->GetEstimatedHeight())) {
-        return true;
-    }
-    double height = waterFlow->GetLayoutSize().Height();
-    double estimateHeight = waterFlow->GetEstimatedHeight();
-    if (NearZero(estimateHeight)) {
-        return false;
-    }
-    double activeHeight = height * height / estimateHeight;
-    if (!NearEqual(activeHeight, height)) {
-        if (NearZero(height)) {
-            return false;
-        }
-        double value = offset * estimateHeight / height;
-        return callback_(value, source);
-    }
+bool WaterFlowScrollController::UpdateScrollPosition(const double offset,
+                                                     int32_t source) {
+  if (!callback_) {
     return true;
+  }
+  auto waterFlow = AceType::DynamicCast<RenderWaterFlow>(scroll_.Upgrade());
+  if (!waterFlow || NearZero(waterFlow->GetEstimatedHeight())) {
+    return true;
+  }
+  double height = waterFlow->GetLayoutSize().Height();
+  double estimateHeight = waterFlow->GetEstimatedHeight();
+  if (NearZero(estimateHeight)) {
+    return false;
+  }
+  double activeHeight = height * height / estimateHeight;
+  if (!NearEqual(activeHeight, height)) {
+    if (NearZero(height)) {
+      return false;
+    }
+    double value = offset * estimateHeight / height;
+    return callback_(value, source);
+  }
+  return true;
 }
 
-void WaterFlowScrollController::ProcessScrollMotion(double position)
-{
-    if (!NearEqual(currentPos_, position)) {
-        UpdateScrollPosition(0.0, SCROLL_FROM_ANIMATION);
-    } else {
-        if (!UpdateScrollPosition(currentPos_ - position, SCROLL_FROM_BAR)) {
-            dragEndAnimator_->Stop();
-        }
+void WaterFlowScrollController::ProcessScrollMotion(double position) {
+  if (!NearEqual(currentPos_, position)) {
+    UpdateScrollPosition(0.0, SCROLL_FROM_ANIMATION);
+  } else {
+    if (!UpdateScrollPosition(currentPos_ - position, SCROLL_FROM_BAR)) {
+      dragEndAnimator_->Stop();
     }
-    currentPos_ = position;
+  }
+  currentPos_ = position;
 }
 } // namespace OHOS::Ace::V2

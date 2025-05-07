@@ -27,19 +27,19 @@
 namespace OHOS::Ace {
 
 class LazyForEachActuator : public AceType {
-    DECLARE_ACE_TYPE(LazyForEachActuator, AceType)
+  DECLARE_ACE_TYPE(LazyForEachActuator, AceType)
 public:
-    LazyForEachActuator() = default;
-    ~LazyForEachActuator() override = default;
+  LazyForEachActuator() = default;
+  ~LazyForEachActuator() override = default;
 };
 
 class ACE_FORCE_EXPORT LazyForEachModel {
 public:
-    static LazyForEachModel* GetInstance();
-    virtual ~LazyForEachModel() = default;
+  static LazyForEachModel *GetInstance();
+  virtual ~LazyForEachModel() = default;
 
-    virtual void Create(const RefPtr<LazyForEachActuator>& actuator) = 0;
-    virtual void OnMove(std::function<void(int32_t, int32_t)>&& onMove) = 0;
+  virtual void Create(const RefPtr<LazyForEachActuator> &actuator) = 0;
+  virtual void OnMove(std::function<void(int32_t, int32_t)> &&onMove) = 0;
 };
 
 } // namespace OHOS::Ace

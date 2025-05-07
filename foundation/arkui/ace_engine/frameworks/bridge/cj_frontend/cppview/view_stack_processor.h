@@ -24,10 +24,10 @@ namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT CJViewStackProcessor {
 public:
-    static void StartGetAccessRecordingFor(int32_t elmtId);
-    static int32_t GetElmtIdToAccountFor();
-    static void StopGetAccessRecording();
-    static void ImplicitPopBeforeContinue();
+  static void StartGetAccessRecordingFor(int32_t elmtId);
+  static int32_t GetElmtIdToAccountFor();
+  static void StopGetAccessRecording();
+  static void ImplicitPopBeforeContinue();
 };
 
 } // namespace OHOS::Ace::Framework

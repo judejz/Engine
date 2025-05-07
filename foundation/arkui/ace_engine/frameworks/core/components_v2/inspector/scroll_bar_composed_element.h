@@ -24,24 +24,24 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT ScrollBarComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(ScrollBarComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(ScrollBarComposedElement, InspectorComposedElement)
 
 public:
-    explicit ScrollBarComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~ScrollBarComposedElement() override = default;
+  explicit ScrollBarComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~ScrollBarComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetScrollBarDirection() const;
-    std::string GetBarState() const;
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<ScrollBarElement>(ScrollBarElement::TypeId());
-    }
+  std::string GetScrollBarDirection() const;
+  std::string GetBarState() const;
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<ScrollBarElement>(ScrollBarElement::TypeId());
+  }
 
 private:
-    RefPtr<RenderScrollBar> GetRenderScrollBar() const;
+  RefPtr<RenderScrollBar> GetRenderScrollBar() const;
 };
 
 } // namespace OHOS::Ace::V2

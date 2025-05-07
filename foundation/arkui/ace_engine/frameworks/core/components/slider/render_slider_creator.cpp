@@ -16,16 +16,15 @@
 #include "rosen_render_slider.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderSlider::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderSlider::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderSlider>();
+    return AceType::MakeRefPtr<RosenRenderSlider>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

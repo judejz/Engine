@@ -23,65 +23,45 @@ namespace Rosen {
 namespace Drawing {
 Data::Data() noexcept : impl_(ImplFactory::CreateDataImpl()) {}
 
-bool Data::BuildFromMalloc(const void* data, size_t length)
-{
-    return impl_->BuildFromMalloc(data, length);
+bool Data::BuildFromMalloc(const void *data, size_t length) {
+  return impl_->BuildFromMalloc(data, length);
 }
 
-bool Data::BuildFromOHNativeBuffer(OH_NativeBuffer *nativeBuffer, size_t length)
-{
-    return impl_->BuildFromOHNativeBuffer(nativeBuffer, length);
+bool Data::BuildFromOHNativeBuffer(OH_NativeBuffer *nativeBuffer,
+                                   size_t length) {
+  return impl_->BuildFromOHNativeBuffer(nativeBuffer, length);
 }
 
-bool Data::BuildWithCopy(const void* data, size_t length)
-{
-    return impl_->BuildWithCopy(data, length);
+bool Data::BuildWithCopy(const void *data, size_t length) {
+  return impl_->BuildWithCopy(data, length);
 }
 
-bool Data::BuildWithProc(const void* ptr, size_t length, DataReleaseProc proc, void* ctx)
-{
-    return impl_->BuildWithProc(ptr, length, proc, ctx);
+bool Data::BuildWithProc(const void *ptr, size_t length, DataReleaseProc proc,
+                         void *ctx) {
+  return impl_->BuildWithProc(ptr, length, proc, ctx);
 }
 
-bool Data::BuildWithoutCopy(const void* data, size_t length)
-{
-    return impl_->BuildWithoutCopy(data, length);
+bool Data::BuildWithoutCopy(const void *data, size_t length) {
+  return impl_->BuildWithoutCopy(data, length);
 }
 
-bool Data::BuildUninitialized(size_t length)
-{
-    return impl_->BuildUninitialized(length);
+bool Data::BuildUninitialized(size_t length) {
+  return impl_->BuildUninitialized(length);
 }
 
-bool Data::BuildEmpty()
-{
-    return impl_->BuildEmpty();
+bool Data::BuildEmpty() { return impl_->BuildEmpty(); }
+
+size_t Data::GetSize() const { return impl_->GetSize(); }
+
+const void *Data::GetData() const { return impl_->GetData(); }
+
+std::shared_ptr<Data> Data::MakeFromFileName(const char path[]) {
+  return StaticFactory::MakeDataFromFileName(path);
 }
 
-size_t Data::GetSize() const
-{
-    return impl_->GetSize();
-}
+void *Data::WritableData() { return impl_->WritableData(); }
 
-const void* Data::GetData() const
-{
-    return impl_->GetData();
-}
-
-std::shared_ptr<Data> Data::MakeFromFileName(const char path[])
-{
-    return StaticFactory::MakeDataFromFileName(path);
-}
-
-void* Data::WritableData()
-{
-    return impl_->WritableData();
-}
-
-std::shared_ptr<Data> Data::Serialize() const
-{
-    return impl_->Serialize();
-}
+std::shared_ptr<Data> Data::Serialize() const { return impl_->Serialize(); }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS

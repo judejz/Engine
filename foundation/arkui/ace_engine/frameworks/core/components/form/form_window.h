@@ -27,42 +27,36 @@
 namespace OHOS::Ace {
 class ACE_EXPORT FormWindow : public Window {
 public:
-    explicit FormWindow(const WeakPtr<PipelineBase>& context) : Window(nullptr), outSidePipelineContext_(context) {}
-    ~FormWindow()
-    {
-        auto context = outSidePipelineContext_.Upgrade();
-        if (!context) {
-            LOGE("form remove vsync callback fail due to null context");
-            return;
-        }
-        context->RemoveJsFormVsyncCallback(formWindowId_);
-    };
+  explicit FormWindow(const WeakPtr<PipelineBase> &context)
+      : Window(nullptr), outSidePipelineContext_(context) {}
+  ~FormWindow() {
+    auto context = outSidePipelineContext_.Upgrade();
+    if (!context) {
+      LOGE("form remove vsync callback fail due to null context");
+      return;
+    }
+    context->RemoveJsFormVsyncCallback(formWindowId_);
+  };
 
-    void RequestFrame() override;
+  void RequestFrame() override;
 
-    void Destroy() override {}
+  void Destroy() override {}
 
-    void SetRootRenderNode(const RefPtr<RenderNode>& root) override {}
+  void SetRootRenderNode(const RefPtr<RenderNode> &root) override {}
 
-    void SetVsyncCallback(AceVsyncCallback&& callback) override;
+  void SetVsyncCallback(AceVsyncCallback &&callback) override;
 
-    void SetFormWindowId(int64_t formWindowId)
-    {
-        formWindowId_ = formWindowId;
-    };
+  void SetFormWindowId(int64_t formWindowId) { formWindowId_ = formWindowId; };
 
-    void SetId(int32_t instanceId)
-    {
-        instanceId_ = instanceId;
-    };
+  void SetId(int32_t instanceId) { instanceId_ = instanceId; };
 
 private:
-    WeakPtr<PipelineBase> outSidePipelineContext_;
-    int64_t formWindowId_ = -1;
-    int32_t instanceId_ = -1;
+  WeakPtr<PipelineBase> outSidePipelineContext_;
+  int64_t formWindowId_ = -1;
+  int32_t instanceId_ = -1;
 
-    AceVsyncCallback callback_ = nullptr;
-    ACE_DISALLOW_COPY_AND_MOVE(FormWindow);
+  AceVsyncCallback callback_ = nullptr;
+  ACE_DISALLOW_COPY_AND_MOVE(FormWindow);
 };
 
 } // namespace OHOS::Ace

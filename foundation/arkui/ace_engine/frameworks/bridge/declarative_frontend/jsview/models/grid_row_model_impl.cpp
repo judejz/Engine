@@ -20,37 +20,38 @@
 
 namespace OHOS::Ace::Framework {
 
-void GridRowModelImpl::Create()
-{
-    auto component = AceType::MakeRefPtr<V2::GridRowComponent>();
-    ViewStackProcessor::GetInstance()->Push(component);
+void GridRowModelImpl::Create() {
+  auto component = AceType::MakeRefPtr<V2::GridRowComponent>();
+  ViewStackProcessor::GetInstance()->Push(component);
 }
 
-void GridRowModelImpl::Create(const RefPtr<V2::GridContainerSize>& col, const RefPtr<V2::Gutter>& gutter,
-    const RefPtr<V2::BreakPoints>& breakpoints, V2::GridRowDirection direction)
-{
-    auto component = AceType::MakeRefPtr<V2::GridRowComponent>();
-    component->SetTotalCol(col);
-    component->SetGutter(gutter);
-    component->SetBreakPoints(breakpoints);
-    component->SetDirection(direction);
-    ViewStackProcessor::GetInstance()->Push(component);
+void GridRowModelImpl::Create(const RefPtr<V2::GridContainerSize> &col,
+                              const RefPtr<V2::Gutter> &gutter,
+                              const RefPtr<V2::BreakPoints> &breakpoints,
+                              V2::GridRowDirection direction) {
+  auto component = AceType::MakeRefPtr<V2::GridRowComponent>();
+  component->SetTotalCol(col);
+  component->SetGutter(gutter);
+  component->SetBreakPoints(breakpoints);
+  component->SetDirection(direction);
+  ViewStackProcessor::GetInstance()->Push(component);
 }
 
-void GridRowModelImpl::SetOnBreakPointChange(std::function<void(const std::string)>&& onChange)
-{
-    auto component = AceType::DynamicCast<V2::GridRowComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (component) {
-        component->SetbreakPointChange(std::move(onChange));
-    }
+void GridRowModelImpl::SetOnBreakPointChange(
+    std::function<void(const std::string)> &&onChange) {
+  auto component = AceType::DynamicCast<V2::GridRowComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (component) {
+    component->SetbreakPointChange(std::move(onChange));
+  }
 }
 
-void GridRowModelImpl::SetHeight()
-{
-    auto component = AceType::DynamicCast<V2::GridRowComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (component) {
-        component->SetHasContainerHeight(true);
-    }
+void GridRowModelImpl::SetHeight() {
+  auto component = AceType::DynamicCast<V2::GridRowComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (component) {
+    component->SetHasContainerHeight(true);
+  }
 }
 
 } // namespace OHOS::Ace::Framework

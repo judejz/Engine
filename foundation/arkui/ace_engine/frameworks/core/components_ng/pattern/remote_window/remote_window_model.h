@@ -27,14 +27,14 @@
 namespace OHOS::Ace {
 class RemoteWindowModel {
 public:
-    static RemoteWindowModel* GetInstance();
-    virtual ~RemoteWindowModel() = default;
+  static RemoteWindowModel *GetInstance();
+  virtual ~RemoteWindowModel() = default;
 
-    virtual void Create(const std::shared_ptr<OHOS::Rosen::RSNode>& rsNode);
-    
+  virtual void Create(const std::shared_ptr<OHOS::Rosen::RSNode> &rsNode);
+
 private:
-    static std::unique_ptr<RemoteWindowModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<RemoteWindowModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_REMOTE_WINDOW_MODEL_H

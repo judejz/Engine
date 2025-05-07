@@ -28,22 +28,24 @@ enum class AccessibilityHoverEventType;
 class FrameNode;
 
 class AccessibilitySessionAdapter : public AceType {
-    DECLARE_ACE_TYPE(AccessibilitySessionAdapter, AceType);
+  DECLARE_ACE_TYPE(AccessibilitySessionAdapter, AceType);
 
 public:
-    AccessibilitySessionAdapter() = default;
-    ~AccessibilitySessionAdapter() override = default;
+  AccessibilitySessionAdapter() = default;
+  ~AccessibilitySessionAdapter() override = default;
 
-    virtual void TransferHoverEvent(const PointF& point, SourceType source,
-        AccessibilityHoverEventType eventType, TimeStamp time) { }
+  virtual void TransferHoverEvent(const PointF &point, SourceType source,
+                                  AccessibilityHoverEventType eventType,
+                                  TimeStamp time) {}
 
-    virtual bool IgnoreHostNode() const;
+  virtual bool IgnoreHostNode() const;
 
-    /*
-    * Get session adapter of node if node type is in ${SESSION_ADAPTER_MAP}
-    * {param} node: not-null
-    */
-    static RefPtr<AccessibilitySessionAdapter> GetSessionAdapter(const RefPtr<FrameNode>& node);
+  /*
+   * Get session adapter of node if node type is in ${SESSION_ADAPTER_MAP}
+   * {param} node: not-null
+   */
+  static RefPtr<AccessibilitySessionAdapter>
+  GetSessionAdapter(const RefPtr<FrameNode> &node);
 };
 } // namespace NG
 } // namespace OHOS::Ace

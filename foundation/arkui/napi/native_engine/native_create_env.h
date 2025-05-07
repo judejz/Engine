@@ -23,15 +23,15 @@
 
 class NativeCreateEnv {
 public:
-    using CreateNapiEnvCallback = std::function<napi_status(napi_env *env)>;
-    using DestroyNapiEnvCallback = std::function<napi_status(napi_env *env)>;
+  using CreateNapiEnvCallback = std::function<napi_status(napi_env *env)>;
+  using DestroyNapiEnvCallback = std::function<napi_status(napi_env *env)>;
 
-    static std::mutex g_callbackMutex;
-    static CreateNapiEnvCallback g_createNapiEnvCallback;
-    static DestroyNapiEnvCallback g_destroyNapiEnvCallback;
+  static std::mutex g_callbackMutex;
+  static CreateNapiEnvCallback g_createNapiEnvCallback;
+  static DestroyNapiEnvCallback g_destroyNapiEnvCallback;
 
-    static void RegCreateNapiEnvCallback(CreateNapiEnvCallback callback);
-    static void RegDestroyNapiEnvCallback(DestroyNapiEnvCallback callback);
+  static void RegCreateNapiEnvCallback(CreateNapiEnvCallback callback);
+  static void RegDestroyNapiEnvCallback(DestroyNapiEnvCallback callback);
 };
 
 #endif /* FOUNDATION_ACE_NAPI_NATIVE_CREATE_ENV_H */

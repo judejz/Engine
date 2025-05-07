@@ -21,26 +21,26 @@
 namespace OHOS::Ace {
 
 class RenderFactory : public virtual AceType {
-    DECLARE_ACE_TYPE(RenderFactory, AceType);
+  DECLARE_ACE_TYPE(RenderFactory, AceType);
 
 public:
-    RenderFactory() = default;
-    ~RenderFactory() override = default;
+  RenderFactory() = default;
+  ~RenderFactory() override = default;
 
-    virtual RefPtr<RenderNodeFactory>& GetRenderTextFactory() = 0;
+  virtual RefPtr<RenderNodeFactory> &GetRenderTextFactory() = 0;
 
-    virtual RefPtr<RenderNodeFactory>& GetRenderImageFactory() = 0;
+  virtual RefPtr<RenderNodeFactory> &GetRenderImageFactory() = 0;
 
-    virtual RefPtr<RenderNodeFactory>& GetRenderBoxFactory() = 0;
+  virtual RefPtr<RenderNodeFactory> &GetRenderBoxFactory() = 0;
 
-    virtual RefPtr<RenderNodeFactory>& GetRenderFlexFactory() = 0;
+  virtual RefPtr<RenderNodeFactory> &GetRenderFlexFactory() = 0;
 
-    virtual RefPtr<RenderNodeFactory>& GetRenderFlexItemFactory() = 0;
+  virtual RefPtr<RenderNodeFactory> &GetRenderFlexItemFactory() = 0;
 
-    virtual RefPtr<RenderNodeFactory>& GetRenderWrapFactory() = 0;
+  virtual RefPtr<RenderNodeFactory> &GetRenderWrapFactory() = 0;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(RenderFactory);
+  ACE_DISALLOW_COPY_AND_MOVE(RenderFactory);
 };
 
 } // namespace OHOS::Ace

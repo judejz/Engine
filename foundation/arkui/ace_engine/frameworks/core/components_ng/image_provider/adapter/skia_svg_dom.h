@@ -25,36 +25,39 @@
 namespace OHOS::Ace::NG {
 
 class SkiaSvgDom : public SvgDomBase {
-    DECLARE_ACE_TYPE(SkiaSvgDom, SvgDomBase);
+  DECLARE_ACE_TYPE(SkiaSvgDom, SvgDomBase);
 
 public:
-    SkiaSvgDom() = default;
-    explicit SkiaSvgDom(const sk_sp<SkSVGDOM>& skiaDom) : skiaDom_(skiaDom)
-    {
-        const SkSize& size = skiaDom_->containerSize();
-        svgSize_.SetWidth(size.width());
-        svgSize_.SetHeight(size.height());
-    }
+  SkiaSvgDom() = default;
+  explicit SkiaSvgDom(const sk_sp<SkSVGDOM> &skiaDom) : skiaDom_(skiaDom) {
+    const SkSize &size = skiaDom_->containerSize();
+    svgSize_.SetWidth(size.width());
+    svgSize_.SetHeight(size.height());
+  }
 
-    static RefPtr<SkiaSvgDom> CreateSkiaSvgDom(SkStream& svgStream, const std::optional<Color>& svgFillColor);
+  static RefPtr<SkiaSvgDom>
+  CreateSkiaSvgDom(SkStream &svgStream,
+                   const std::optional<Color> &svgFillColor);
 
-    void OffScreenDraw(RSCanvas& canvas, const ImageFit& imageFit, const Size& layout);
-    void DrawImage(RSCanvas& canvas, const ImageFit& imageFit, const Size& layout) override;
+  void OffScreenDraw(RSCanvas &canvas, const ImageFit &imageFit,
+                     const Size &layout);
+  void DrawImage(RSCanvas &canvas, const ImageFit &imageFit,
+                 const Size &layout) override;
 
-    const sk_sp<SkSVGDOM>& GetSkiaSvgDom() const;
+  const sk_sp<SkSVGDOM> &GetSkiaSvgDom() const;
 
-    void Render(SkCanvas* skCanvas);
+  void Render(SkCanvas *skCanvas);
 
-    SizeF GetContainerSize() const override;
-    void SetContainerSize(const SizeF& containerSize) override;
+  SizeF GetContainerSize() const override;
+  void SetContainerSize(const SizeF &containerSize) override;
 
-    // skia SVG doesn't support <animate> element
+  // skia SVG doesn't support <animate> element
 
 private:
-    void FitImage(SkCanvas* canvas, const ImageFit& imageFit, const Size& layout);
-    void FitViewPort(const Size& layout);
+  void FitImage(SkCanvas *canvas, const ImageFit &imageFit, const Size &layout);
+  void FitViewPort(const Size &layout);
 
-    sk_sp<SkSVGDOM> skiaDom_;
+  sk_sp<SkSVGDOM> skiaDom_;
 };
 
 } // namespace OHOS::Ace::NG

@@ -22,13 +22,14 @@
 namespace OHOS::Ace::Framework {
 
 class JSPolyline : public JSShapeAbstract {
-    DECLARE_ACE_TYPE(JSPolyline, JSShapeAbstract);
-public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
+  DECLARE_ACE_TYPE(JSPolyline, JSShapeAbstract);
 
-    // parse and set attributes to PolylineComponent
-    static void JSPoints(const JSCallbackInfo& info);
+public:
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+
+  // parse and set attributes to PolylineComponent
+  static void JSPoints(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

@@ -21,28 +21,25 @@
 namespace OHOS {
 class EglPreInitializer {
 public:
-    EglPreInitializer() noexcept
-    {
-        WLOGD("");
-        int numApis = sizeof(gGlHookNoContext) / sizeof(EglWrapperFuncPointer);
-        EglWrapperFuncPointer *iter = reinterpret_cast<EglWrapperFuncPointer*>(&gGlHookNoContext);
-        for (int i = 0; i < numApis; ++i) {
-            *(iter++) = reinterpret_cast<EglWrapperFuncPointer>(CallGlApiNoContext);
-        }
-        ThreadPrivateDataCtl::SetGlHookTable(&gGlHookNoContext);
-        preInitFlag = true;
+  EglPreInitializer() noexcept {
+    WLOGD("");
+    int numApis = sizeof(gGlHookNoContext) / sizeof(EglWrapperFuncPointer);
+    EglWrapperFuncPointer *iter =
+        reinterpret_cast<EglWrapperFuncPointer *>(&gGlHookNoContext);
+    for (int i = 0; i < numApis; ++i) {
+      *(iter++) = reinterpret_cast<EglWrapperFuncPointer>(CallGlApiNoContext);
     }
-    static void CallGlApiNoContext(void)
-    {
-        WLOGE("Call To OpenGL ES API With No Current Context.");
-        return;
-    }
-    bool InitStat() const
-    {
-        return preInitFlag;
-    }
+    ThreadPrivateDataCtl::SetGlHookTable(&gGlHookNoContext);
+    preInitFlag = true;
+  }
+  static void CallGlApiNoContext(void) {
+    WLOGE("Call To OpenGL ES API With No Current Context.");
+    return;
+  }
+  bool InitStat() const { return preInitFlag; }
+
 private:
-    bool preInitFlag = false;
+  bool preInitFlag = false;
 };
-}; // namespace OHOS
+};     // namespace OHOS
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_PRE_INITIALIZER_H

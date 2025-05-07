@@ -21,46 +21,47 @@
 namespace OHOS {
 namespace Rosen {
 using namespace std;
-napi_value WebGLUniformLocation::Constructor(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
-        return nullptr;
-    }
+napi_value WebGLUniformLocation::Constructor(napi_env env,
+                                             napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
+    return nullptr;
+  }
 
-    unique_ptr<WebGLUniformLocation> webGlUniformLocation = make_unique<WebGLUniformLocation>();
-    if (!NClass::SetEntityFor<WebGLUniformLocation>(env, funcArg.GetThisVar(), move(webGlUniformLocation))) {
-        LOGE("SetEntityFor webGlUniformLocation failed.");
-        return nullptr;
-    }
-    return funcArg.GetThisVar();
+  unique_ptr<WebGLUniformLocation> webGlUniformLocation =
+      make_unique<WebGLUniformLocation>();
+  if (!NClass::SetEntityFor<WebGLUniformLocation>(env, funcArg.GetThisVar(),
+                                                  move(webGlUniformLocation))) {
+    LOGE("SetEntityFor webGlUniformLocation failed.");
+    return nullptr;
+  }
+  return funcArg.GetThisVar();
 }
 
-bool WebGLUniformLocation::Export(napi_env env, napi_value exports)
-{
-    vector<napi_property_descriptor> props = {};
+bool WebGLUniformLocation::Export(napi_env env, napi_value exports) {
+  vector<napi_property_descriptor> props = {};
 
-    string className = GetClassName();
-    bool succ = false;
-    napi_value clas = nullptr;
-    tie(succ, clas) =
-        NClass::DefineClass(exports_.env_, className, WebGLUniformLocation::Constructor, std::move(props));
-    if (!succ) {
-        LOGE("WebGLUniformLocation defineClass failed.");
-        return false;
-    }
-    succ = NClass::SaveClass(exports_.env_, className, clas);
-    if (!succ) {
-        LOGE("WebGLUniformLocation saveClass failed.");
-        return false;
-    }
+  string className = GetClassName();
+  bool succ = false;
+  napi_value clas = nullptr;
+  tie(succ, clas) =
+      NClass::DefineClass(exports_.env_, className,
+                          WebGLUniformLocation::Constructor, std::move(props));
+  if (!succ) {
+    LOGE("WebGLUniformLocation defineClass failed.");
+    return false;
+  }
+  succ = NClass::SaveClass(exports_.env_, className, clas);
+  if (!succ) {
+    LOGE("WebGLUniformLocation saveClass failed.");
+    return false;
+  }
 
-    return exports_.AddProp(className, clas);
+  return exports_.AddProp(className, clas);
 }
 
-string WebGLUniformLocation::GetClassName()
-{
-    return WebGLUniformLocation::className;
+string WebGLUniformLocation::GetClassName() {
+  return WebGLUniformLocation::className;
 }
 } // namespace Rosen
 } // namespace OHOS

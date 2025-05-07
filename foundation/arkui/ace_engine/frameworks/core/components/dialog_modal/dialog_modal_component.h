@@ -21,19 +21,19 @@
 namespace OHOS::Ace {
 
 class DialogModalComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(DialogModalComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(DialogModalComponent, SoleChildComponent);
 
 public:
-    DialogModalComponent() = default;
-    ~DialogModalComponent() override = default;
+  DialogModalComponent() = default;
+  ~DialogModalComponent() override = default;
 
-    static RefPtr<Component> Create(RefPtr<Component> child);
+  static RefPtr<Component> Create(RefPtr<Component> child);
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void BuildInnerChild();
+  void BuildInnerChild();
 };
 
 } // namespace OHOS::Ace

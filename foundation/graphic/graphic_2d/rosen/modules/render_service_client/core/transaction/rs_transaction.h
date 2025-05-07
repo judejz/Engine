@@ -29,59 +29,47 @@ namespace Rosen {
 
 class RSC_EXPORT RSTransaction : public Parcelable {
 public:
-    RSTransaction() = default;
-    RSTransaction(const RSTransaction&) = delete;
-    RSTransaction(const RSTransaction&&) = delete;
-    RSTransaction& operator=(const RSTransaction&) = delete;
-    RSTransaction& operator=(const RSTransaction&&) = delete;
-    ~RSTransaction() override = default;
+  RSTransaction() = default;
+  RSTransaction(const RSTransaction &) = delete;
+  RSTransaction(const RSTransaction &&) = delete;
+  RSTransaction &operator=(const RSTransaction &) = delete;
+  RSTransaction &operator=(const RSTransaction &&) = delete;
+  ~RSTransaction() override = default;
 
-    static RSTransaction* Unmarshalling(Parcel& parcel);
-    bool Marshalling(Parcel& parcel) const override;
+  static RSTransaction *Unmarshalling(Parcel &parcel);
+  bool Marshalling(Parcel &parcel) const override;
 
-    static void FlushImplicitTransaction();
-    void OpenSyncTransaction();
-    void CloseSyncTransaction();
+  static void FlushImplicitTransaction();
+  void OpenSyncTransaction();
+  void CloseSyncTransaction();
 
-    void Begin();
-    void Commit();
+  void Begin();
+  void Commit();
 
-    void SetDuration(int32_t duration) { duration_ = duration; }
-    int32_t GetDuration() const { return duration_; }
+  void SetDuration(int32_t duration) { duration_ = duration; }
+  int32_t GetDuration() const { return duration_; }
 
-    void SetParentPid(int32_t parentPid)
-    {
-        parentPid_ = parentPid;
-    }
+  void SetParentPid(int32_t parentPid) { parentPid_ = parentPid; }
 
-    int32_t GetParentPid() const
-    {
-        return parentPid_;
-    }
+  int32_t GetParentPid() const { return parentPid_; }
 
-    bool IsOpenSyncTransaction() const
-    {
-        return isOpenSyncTransaction_;
-    }
+  bool IsOpenSyncTransaction() const { return isOpenSyncTransaction_; }
 
-    uint64_t GetSyncId() const
-    {
-        return syncId_;
-    }
+  uint64_t GetSyncId() const { return syncId_; }
 
 private:
-    uint64_t GenerateSyncId();
-    void ResetSyncTransactionInfo();
-    bool UnmarshallingParam(Parcel& parcel);
+  uint64_t GenerateSyncId();
+  void ResetSyncTransactionInfo();
+  bool UnmarshallingParam(Parcel &parcel);
 
-    uint64_t syncId_ { 0 };
-    std::mutex mutex_;
-    mutable int32_t transactionCount_ { 0 };
-    int32_t duration_ = 0;
-    int32_t parentPid_ { -1 };
-    bool isOpenSyncTransaction_ = false;
+  uint64_t syncId_{0};
+  std::mutex mutex_;
+  mutable int32_t transactionCount_{0};
+  int32_t duration_ = 0;
+  int32_t parentPid_{-1};
+  bool isOpenSyncTransaction_ = false;
 
-    friend class RSSyncTransactionController;
+  friend class RSSyncTransactionController;
 };
 
 } // namespace Rosen

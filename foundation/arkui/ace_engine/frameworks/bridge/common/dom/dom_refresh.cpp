@@ -22,125 +22,119 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMRefresh::DOMRefresh(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
-{
-    refreshChild_ = AceType::MakeRefPtr<RefreshComponent>();
-    columnChild_ = AceType::MakeRefPtr<ColumnComponent>(
-        FlexAlign::FLEX_START, FlexAlign::FLEX_START, std::list<RefPtr<Component>>());
+DOMRefresh::DOMRefresh(NodeId nodeId, const std::string &nodeName)
+    : DOMNode(nodeId, nodeName) {
+  refreshChild_ = AceType::MakeRefPtr<RefreshComponent>();
+  columnChild_ = AceType::MakeRefPtr<ColumnComponent>(
+      FlexAlign::FLEX_START, FlexAlign::FLEX_START,
+      std::list<RefPtr<Component>>());
 }
 
-void DOMRefresh::InitializeStyle()
-{
-    ResetInitializedStyle();
+void DOMRefresh::InitializeStyle() { ResetInitializedStyle(); }
+
+void DOMRefresh::ResetInitializedStyle() {
+  RefPtr<RefreshTheme> theme = GetTheme<RefreshTheme>();
+  if (theme) {
+    refreshChild_->SetLoadingDistance(theme->GetLoadingDistance());
+    refreshChild_->SetRefreshDistance(theme->GetRefreshDistance());
+    refreshChild_->SetProgressDistance(theme->GetProgressDistance());
+    refreshChild_->SetProgressDiameter(theme->GetProgressDiameter());
+    refreshChild_->SetMaxDistance(theme->GetMaxDistance());
+    refreshChild_->SetShowTimeDistance(theme->GetShowTimeDistance());
+    refreshChild_->SetTextStyle(theme->GetTextStyle());
+    refreshChild_->SetProgressColor(theme->GetProgressColor());
+    refreshChild_->SetBackgroundColor(theme->GetBackgroundColor());
+  }
 }
 
-void DOMRefresh::ResetInitializedStyle()
-{
-    RefPtr<RefreshTheme> theme = GetTheme<RefreshTheme>();
-    if (theme) {
-        refreshChild_->SetLoadingDistance(theme->GetLoadingDistance());
-        refreshChild_->SetRefreshDistance(theme->GetRefreshDistance());
-        refreshChild_->SetProgressDistance(theme->GetProgressDistance());
-        refreshChild_->SetProgressDiameter(theme->GetProgressDiameter());
-        refreshChild_->SetMaxDistance(theme->GetMaxDistance());
-        refreshChild_->SetShowTimeDistance(theme->GetShowTimeDistance());
-        refreshChild_->SetTextStyle(theme->GetTextStyle());
-        refreshChild_->SetProgressColor(theme->GetProgressColor());
-        refreshChild_->SetBackgroundColor(theme->GetBackgroundColor());
-    }
-}
-
-bool DOMRefresh::SetSpecializedAttr(const std::pair<std::string, std::string>& attr)
-{
-    if (attr.first == DOM_REFRESH_OFFSET) {
-        Dimension offset = ParseDimension(attr.second);
-        refreshChild_->SetUseOffset(true);
-        refreshChild_->SetIndicatorOffset(offset);
-    } else if (attr.first == DOM_REFRESH_REFRESHING) {
-        refreshing_ = StringToBool(attr.second);
-        refreshChild_->SetRefreshing(refreshing_);
-    } else if (attr.first == DOM_REFRESH_TYPE) {
-        if (attr.second == "pulldown") {
-            refreshType_ = RefreshType::PULL_DOWN;
-        } else {
-            refreshType_ = RefreshType::AUTO;
-        }
-        refreshChild_->SetRefreshType(refreshType_);
-    } else if (attr.first == DOM_REFRESH_LASTTIME) {
-        showLastTime_ = StringToBool(attr.second);
-        refreshChild_->SetShowLastTime(showLastTime_);
-    } else if (attr.first == DOM_REFRESH_FRICTION) {
-        friction_ = StringToInt(attr.second);
-        refreshChild_->SetFriction(friction_);
-    } else if (attr.first == DOM_REFRESH_TIME_OFFSET) {
-        refreshChild_->SetTimeOffset(ParseDimension(attr.second));
+bool DOMRefresh::SetSpecializedAttr(
+    const std::pair<std::string, std::string> &attr) {
+  if (attr.first == DOM_REFRESH_OFFSET) {
+    Dimension offset = ParseDimension(attr.second);
+    refreshChild_->SetUseOffset(true);
+    refreshChild_->SetIndicatorOffset(offset);
+  } else if (attr.first == DOM_REFRESH_REFRESHING) {
+    refreshing_ = StringToBool(attr.second);
+    refreshChild_->SetRefreshing(refreshing_);
+  } else if (attr.first == DOM_REFRESH_TYPE) {
+    if (attr.second == "pulldown") {
+      refreshType_ = RefreshType::PULL_DOWN;
     } else {
-        return false;
+      refreshType_ = RefreshType::AUTO;
     }
+    refreshChild_->SetRefreshType(refreshType_);
+  } else if (attr.first == DOM_REFRESH_LASTTIME) {
+    showLastTime_ = StringToBool(attr.second);
+    refreshChild_->SetShowLastTime(showLastTime_);
+  } else if (attr.first == DOM_REFRESH_FRICTION) {
+    friction_ = StringToInt(attr.second);
+    refreshChild_->SetFriction(friction_);
+  } else if (attr.first == DOM_REFRESH_TIME_OFFSET) {
+    refreshChild_->SetTimeOffset(ParseDimension(attr.second));
+  } else {
+    return false;
+  }
+  return true;
+}
+
+bool DOMRefresh::SetSpecializedStyle(
+    const std::pair<std::string, std::string> &style) {
+  if (style.first == DOM_REFRESH_PROGRESS_COLOR) {
+    progressColor_.first = ParseColor(style.second);
+    progressColor_.second = true;
     return true;
+  }
+  if (style.first == DOM_REFRESH_BACKGROUND_COLOR) {
+    backgroundColor_ = ParseColor(style.second);
+    refreshChild_->SetBackgroundColor(backgroundColor_);
+    return true;
+  }
+  return false;
 }
 
-bool DOMRefresh::SetSpecializedStyle(const std::pair<std::string, std::string>& style)
-{
-    if (style.first == DOM_REFRESH_PROGRESS_COLOR) {
-        progressColor_.first = ParseColor(style.second);
-        progressColor_.second = true;
-        return true;
-    }
-    if (style.first == DOM_REFRESH_BACKGROUND_COLOR) {
-        backgroundColor_ = ParseColor(style.second);
-        refreshChild_->SetBackgroundColor(backgroundColor_);
-        return true;
-    }
-    return false;
+void DOMRefresh::OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) {
+  if (columnChild_) {
+    columnChild_->AppendChild(child->GetRootComponent());
+  }
 }
 
-void DOMRefresh::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
-{
-    if (columnChild_) {
-        columnChild_->AppendChild(child->GetRootComponent());
-    }
+void DOMRefresh::OnChildNodeRemoved(const RefPtr<DOMNode> &child) {
+  if (columnChild_) {
+    columnChild_->RemoveChild(child->GetRootComponent());
+  }
 }
 
-void DOMRefresh::OnChildNodeRemoved(const RefPtr<DOMNode>& child)
-{
-    if (columnChild_) {
-        columnChild_->RemoveChild(child->GetRootComponent());
-    }
+bool DOMRefresh::AddSpecializedEvent(int32_t pageId, const std::string &event) {
+  if (event == DOM_REFRESH) {
+    refreshEventId_ = EventMarker(GetNodeIdForEvent(), event, pageId);
+    refreshChild_->SetRefreshEventId(refreshEventId_);
+    return true;
+  }
+  if (event == DOM_REFRESH_EVENT_PULL_DOWN) {
+    pullDownEventId_ = EventMarker(GetNodeIdForEvent(), event, pageId);
+    refreshChild_->SetPulldownEventId(pullDownEventId_);
+    return true;
+  }
+  return false;
 }
 
-bool DOMRefresh::AddSpecializedEvent(int32_t pageId, const std::string& event)
-{
-    if (event == DOM_REFRESH) {
-        refreshEventId_ = EventMarker(GetNodeIdForEvent(), event, pageId);
-        refreshChild_->SetRefreshEventId(refreshEventId_);
-        return true;
+RefPtr<Component> DOMRefresh::GetSpecializedComponent() {
+  if (refreshChild_) {
+    refreshChild_->SetChild(columnChild_);
+    if (!progressColor_.second) {
+      auto theme = GetTheme<ProgressTheme>();
+      progressColor_.first = theme->GetProgressColor();
     }
-    if (event == DOM_REFRESH_EVENT_PULL_DOWN) {
-        pullDownEventId_ = EventMarker(GetNodeIdForEvent(), event, pageId);
-        refreshChild_->SetPulldownEventId(pullDownEventId_);
-        return true;
-    }
-    return false;
+    refreshChild_->SetProgressColor(progressColor_.first);
+  }
+  return refreshChild_;
 }
 
-RefPtr<Component> DOMRefresh::GetSpecializedComponent()
-{
-    if (refreshChild_) {
-        refreshChild_->SetChild(columnChild_);
-        if (!progressColor_.second) {
-            auto theme = GetTheme<ProgressTheme>();
-            progressColor_.first = theme->GetProgressColor();
-        }
-        refreshChild_->SetProgressColor(progressColor_.first);
-    }
-    return refreshChild_;
-}
-
-void DOMRefresh::PrepareSpecializedComponent()
-{
-    refreshChild_->SetTextDirection(IsRightToLeft() ? TextDirection::RTL : TextDirection::LTR);
-    columnChild_->SetTextDirection(IsRightToLeft() ? TextDirection::RTL : TextDirection::LTR);
+void DOMRefresh::PrepareSpecializedComponent() {
+  refreshChild_->SetTextDirection(IsRightToLeft() ? TextDirection::RTL
+                                                  : TextDirection::LTR);
+  columnChild_->SetTextDirection(IsRightToLeft() ? TextDirection::RTL
+                                                 : TextDirection::LTR);
 }
 
 } // namespace OHOS::Ace::Framework

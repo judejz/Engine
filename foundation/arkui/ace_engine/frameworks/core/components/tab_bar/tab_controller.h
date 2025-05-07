@@ -26,72 +26,59 @@ namespace OHOS::Ace {
 using TabBarChangeListener = std::function<void(int32_t)>;
 
 class ACE_FORCE_EXPORT TabController : public AceType {
-    DECLARE_ACE_TYPE(TabController, AceType);
+  DECLARE_ACE_TYPE(TabController, AceType);
 
 public:
-    explicit TabController(int32_t id);
-    ~TabController() override = default;
+  explicit TabController(int32_t id);
+  ~TabController() override = default;
 
-    static RefPtr<TabController> GetController(int32_t id);
+  static RefPtr<TabController> GetController(int32_t id);
 
-    int32_t GetId() const;
-    int32_t GetIndex() const;
+  int32_t GetId() const;
+  int32_t GetIndex() const;
 
-    void SetTotalCount(int32_t totalCount)
-    {
-        totalCount_ = totalCount;
+  void SetTotalCount(int32_t totalCount) { totalCount_ = totalCount; }
+  int32_t GetTotalCount() const { return totalCount_; }
+
+  int32_t GetInitialIndex() const { return initialIndex_; }
+
+  int32_t GetPendingIndex() const { return pendingIndex_; }
+
+  void ValidateIndex(int32_t maxIndex);
+  void SetPageReady(bool ready);
+  void SetIndex(int32_t index);
+  void SetInitialIndex(int32_t index);
+  void SetPendingIndex(int32_t index);
+  void SetIndexWithoutChangeContent(int32_t index);
+  void SetIndexByController(int32_t index, bool blockEvent = true);
+  void SetIndicatorByScrollContent(double percent, int32_t newIndex,
+                                   bool needChange);
+  void SetIndexByScrollContent(int32_t index);
+  void SetContentElement(const RefPtr<Element> &contentElement);
+  void SetBarElement(const RefPtr<Element> &barElement);
+  void ChangeDispatch(int32_t index);
+  bool IsIndexDefined() const;
+
+  void OnTabBarChanged(int32_t index) {
+    if (tabBarChangeListener_) {
+      tabBarChangeListener_(index);
     }
-    int32_t GetTotalCount() const
-    {
-        return totalCount_;
-    }
-
-    int32_t GetInitialIndex() const
-    {
-        return initialIndex_;
-    }
-
-    int32_t GetPendingIndex() const
-    {
-        return pendingIndex_;
-    }
-
-    void ValidateIndex(int32_t maxIndex);
-    void SetPageReady(bool ready);
-    void SetIndex(int32_t index);
-    void SetInitialIndex(int32_t index);
-    void SetPendingIndex(int32_t index);
-    void SetIndexWithoutChangeContent(int32_t index);
-    void SetIndexByController(int32_t index, bool blockEvent = true);
-    void SetIndicatorByScrollContent(double percent, int32_t newIndex, bool needChange);
-    void SetIndexByScrollContent(int32_t index);
-    void SetContentElement(const RefPtr<Element>& contentElement);
-    void SetBarElement(const RefPtr<Element>& barElement);
-    void ChangeDispatch(int32_t index);
-    bool IsIndexDefined() const;
-
-    void OnTabBarChanged(int32_t index)
-    {
-        if (tabBarChangeListener_) {
-            tabBarChangeListener_(index);
-        }
-    }
-    void SetTabBarChangeListener(const TabBarChangeListener& listener)
-    {
-        tabBarChangeListener_ = listener;
-    }
+  }
+  void SetTabBarChangeListener(const TabBarChangeListener &listener) {
+    tabBarChangeListener_ = listener;
+  }
 
 private:
-    int32_t id_ = -1;
-    int32_t index_ = 0;
-    int32_t initialIndex_ = -1;
-    int32_t pendingIndex_ = -1;
-    int32_t totalCount_ = 0;
-    bool pageReady_ = false;
-    bool indexDefined_ = false;
-    WeakPtr<Element> contentElement_;
-    WeakPtr<Element> barElement_;
-    TabBarChangeListener tabBarChangeListener_;
+  int32_t id_ = -1;
+  int32_t index_ = 0;
+  int32_t initialIndex_ = -1;
+  int32_t pendingIndex_ = -1;
+  int32_t totalCount_ = 0;
+  bool pageReady_ = false;
+  bool indexDefined_ = false;
+  WeakPtr<Element> contentElement_;
+  WeakPtr<Element> barElement_;
+  TabBarChangeListener tabBarChangeListener_;
 };
 } // namespace OHOS::Ace
 

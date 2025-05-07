@@ -21,12 +21,13 @@
 namespace OHOS::Ace::Framework {
 class CalendarPickerModelImpl : public OHOS::Ace::CalendarPickerModel {
 public:
-    void Create(const NG::CalendarSettingData& settingData) override {};
-    void SetEdgeAlign(const NG::CalendarEdgeAlign& alignType, const DimensionOffset& offset) override {};
-    void SetTextStyle(const NG::PickerTextStyle& textStyle) override {};
-    void SetOnChange(NG::SelectedChangeEvent&& onChange) override {};
-    void SetChangeEvent(NG::SelectedChangeEvent&& onChange) override {};
-    void SetPadding(const NG::PaddingProperty& padding) override {};
+  void Create(const NG::CalendarSettingData &settingData) override{};
+  void SetEdgeAlign(const NG::CalendarEdgeAlign &alignType,
+                    const DimensionOffset &offset) override{};
+  void SetTextStyle(const NG::PickerTextStyle &textStyle) override{};
+  void SetOnChange(NG::SelectedChangeEvent &&onChange) override{};
+  void SetChangeEvent(NG::SelectedChangeEvent &&onChange) override{};
+  void SetPadding(const NG::PaddingProperty &padding) override{};
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_CALENDAR_PICKER_MODEL_IMPL_H

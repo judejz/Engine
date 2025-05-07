@@ -28,9 +28,11 @@ namespace Rosen {
 class RSB_EXPORT RSSurfaceConverter {
 public:
 #ifdef NEW_RENDER_CONTEXT
-    static RSB_EXPORT sptr<Surface> ConvertToOhosSurface(std::shared_ptr<RSRenderSurface> surface);
+  static RSB_EXPORT sptr<Surface>
+  ConvertToOhosSurface(std::shared_ptr<RSRenderSurface> surface);
 #else
-    static RSB_EXPORT sptr<Surface> ConvertToOhosSurface(std::shared_ptr<RSSurface> surface);
+  static RSB_EXPORT sptr<Surface>
+  ConvertToOhosSurface(std::shared_ptr<RSSurface> surface);
 #endif
 };
 } // namespace Rosen

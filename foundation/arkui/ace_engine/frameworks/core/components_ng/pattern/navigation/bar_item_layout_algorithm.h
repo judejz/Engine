@@ -26,32 +26,40 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT BarItemLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(BarItemLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(BarItemLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    BarItemLayoutAlgorithm() = default;
-    ~BarItemLayoutAlgorithm() override = default;
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  BarItemLayoutAlgorithm() = default;
+  ~BarItemLayoutAlgorithm() override = default;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    void MeasureIcon(LayoutWrapper* layoutWrapper, const RefPtr<BarItemNode>& hostNode,
-        const RefPtr<LayoutProperty>& barItemLayoutProperty);
+  void MeasureIcon(LayoutWrapper *layoutWrapper,
+                   const RefPtr<BarItemNode> &hostNode,
+                   const RefPtr<LayoutProperty> &barItemLayoutProperty);
 
-    void MeasureText(LayoutWrapper* layoutWrapper, const RefPtr<BarItemNode>& hostNode,
-        const RefPtr<LayoutProperty>& barItemLayoutProperty);
+  void MeasureText(LayoutWrapper *layoutWrapper,
+                   const RefPtr<BarItemNode> &hostNode,
+                   const RefPtr<LayoutProperty> &barItemLayoutProperty);
 
-    void MeasureToolbarItemText(LayoutWrapper* layoutWrapper, const RefPtr<BarItemNode>& hostNode,
-        const RefPtr<LayoutProperty>& barItemLayoutProperty);
+  void
+  MeasureToolbarItemText(LayoutWrapper *layoutWrapper,
+                         const RefPtr<BarItemNode> &hostNode,
+                         const RefPtr<LayoutProperty> &barItemLayoutProperty);
 
-    float LayoutIcon(LayoutWrapper* layoutWrapper, const RefPtr<BarItemNode>& hostNode,
-        const RefPtr<LayoutProperty>& barItemLayoutProperty, float barItemHeight);
+  float LayoutIcon(LayoutWrapper *layoutWrapper,
+                   const RefPtr<BarItemNode> &hostNode,
+                   const RefPtr<LayoutProperty> &barItemLayoutProperty,
+                   float barItemHeight);
 
-    void LayoutText(LayoutWrapper* layoutWrapper, const RefPtr<BarItemNode>& hostNode,
-        const RefPtr<LayoutProperty>& barItemLayoutProperty, float iconOffsetY);
+  void LayoutText(LayoutWrapper *layoutWrapper,
+                  const RefPtr<BarItemNode> &hostNode,
+                  const RefPtr<LayoutProperty> &barItemLayoutProperty,
+                  float iconOffsetY);
 
-    Dimension iconSize_;
-    Dimension menuHeight_;
+  Dimension iconSize_;
+  Dimension menuHeight_;
 };
 
 } // namespace OHOS::Ace::NG

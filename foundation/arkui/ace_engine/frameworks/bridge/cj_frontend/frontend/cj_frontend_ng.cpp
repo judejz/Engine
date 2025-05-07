@@ -19,12 +19,11 @@
 #include "core/components_ng/pattern/stage/page_pattern.h"
 
 namespace OHOS::Ace::Framework {
-void CJFrontendNG::InternalInitialize()
-{
-    LOGD("CJFrontendNG InternalInitialize begin.");
-    ngRouter_ = MakeRefPtr<CJPageRouterNG>(WeakClaim(this));
-    pageRouterManager_ = ngRouter_;
-    pageRouterManager_->SetManifestParser(manifestParser_);
+void CJFrontendNG::InternalInitialize() {
+  LOGD("CJFrontendNG InternalInitialize begin.");
+  ngRouter_ = MakeRefPtr<CJPageRouterNG>(WeakClaim(this));
+  pageRouterManager_ = ngRouter_;
+  pageRouterManager_->SetManifestParser(manifestParser_);
 }
 
 } // namespace OHOS::Ace::Framework

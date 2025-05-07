@@ -29,64 +29,63 @@ namespace {
 constexpr int32_t DEFAULT_PREKEY_COUNT = 5;
 } // namespace
 
-template<class T>
-size_t GetObject(T &object, const uint8_t *data, size_t size)
-{
-    size_t objectSize = sizeof(object);
-    if (objectSize > size) {
-        return 0;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, data, objectSize);
-    if (ret != EOK) {
-        return 0;
-    }
-    return objectSize;
+template <class T>
+size_t GetObject(T &object, const uint8_t *data, size_t size) {
+  size_t objectSize = sizeof(object);
+  if (objectSize > size) {
+    return 0;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, data, objectSize);
+  if (ret != EOK) {
+    return 0;
+  }
+  return objectSize;
 }
 
-size_t GetString(const uint8_t *data, size_t size, char *object, size_t objectSize)
-{
-    if (objectSize > size) {
-        return 0;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, data, objectSize);
-    if (ret != EOK) {
-        return 0;
-    }
-    return objectSize;
+size_t GetString(const uint8_t *data, size_t size, char *object,
+                 size_t objectSize) {
+  if (objectSize > size) {
+    return 0;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, data, objectSize);
+  if (ret != EOK) {
+    return 0;
+  }
+  return objectSize;
 }
 
-void GetDisplayBindInfoFuzzTest(const uint8_t* data, size_t size)
-{
-    std::vector<DisplayBindInfo> displayBindInfos;
-    size_t startPos = 0;
-    size_t stringSize = 4;
-    for (int32_t i = 0; i < DEFAULT_PREKEY_COUNT; i++) {
-        DisplayBindInfo displayBindInfo;
-        int32_t inputDeviceId;
-        startPos += GetObject<int32_t>(inputDeviceId, data + startPos, size - startPos);
-        displayBindInfo.inputDeviceId = inputDeviceId;
-        int32_t displayId;
-        startPos += GetObject<int32_t>(displayId, data + startPos, size - startPos);
-        displayBindInfo.displayId = displayId;
-        char inputDeviceName[] = "inputDeviceName";
-        startPos += GetString(data + startPos, size - startPos, inputDeviceName, stringSize);
-        displayBindInfo.inputDeviceName = inputDeviceName;
-        char displayName[] = "displayName";
-        startPos += GetString(data + startPos, size - startPos, displayName, stringSize);
-        displayBindInfo.displayName = displayName;
-        displayBindInfos.push_back(displayBindInfo);
-    }
-    MMI_HILOGD("GetDisplayBindInfo start");
-    InputManager::GetInstance()->GetDisplayBindInfo(displayBindInfos);
+void GetDisplayBindInfoFuzzTest(const uint8_t *data, size_t size) {
+  std::vector<DisplayBindInfo> displayBindInfos;
+  size_t startPos = 0;
+  size_t stringSize = 4;
+  for (int32_t i = 0; i < DEFAULT_PREKEY_COUNT; i++) {
+    DisplayBindInfo displayBindInfo;
+    int32_t inputDeviceId;
+    startPos +=
+        GetObject<int32_t>(inputDeviceId, data + startPos, size - startPos);
+    displayBindInfo.inputDeviceId = inputDeviceId;
+    int32_t displayId;
+    startPos += GetObject<int32_t>(displayId, data + startPos, size - startPos);
+    displayBindInfo.displayId = displayId;
+    char inputDeviceName[] = "inputDeviceName";
+    startPos += GetString(data + startPos, size - startPos, inputDeviceName,
+                          stringSize);
+    displayBindInfo.inputDeviceName = inputDeviceName;
+    char displayName[] = "displayName";
+    startPos +=
+        GetString(data + startPos, size - startPos, displayName, stringSize);
+    displayBindInfo.displayName = displayName;
+    displayBindInfos.push_back(displayBindInfo);
+  }
+  MMI_HILOGD("GetDisplayBindInfo start");
+  InputManager::GetInstance()->GetDisplayBindInfo(displayBindInfos);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::MMI::GetDisplayBindInfoFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::MMI::GetDisplayBindInfoFuzzTest(data, size);
+  return 0;
 }
-

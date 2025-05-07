@@ -21,14 +21,14 @@
 
 namespace OHOS::Ace {
 class RosenRenderTextClock final : public RenderTextClock {
-    DECLARE_ACE_TYPE(RosenRenderTextClock, RenderTextClock);
+  DECLARE_ACE_TYPE(RosenRenderTextClock, RenderTextClock);
 
 public:
-    RosenRenderTextClock() = default;
-    ~RosenRenderTextClock() override = default;
+  RosenRenderTextClock() = default;
+  ~RosenRenderTextClock() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void RequestRenderForNextSecond();
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void RequestRenderForNextSecond();
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXT_CLOCK_ROSEN_RENDER_TEXT_CLOCK_H

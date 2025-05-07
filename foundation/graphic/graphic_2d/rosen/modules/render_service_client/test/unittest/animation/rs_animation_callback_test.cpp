@@ -25,10 +25,10 @@ namespace Rosen {
 
 class AnimationCallbackTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void AnimationCallbackTest::SetUpTestCase() {}
@@ -41,20 +41,19 @@ void AnimationCallbackTest::TearDown() {}
  * @tc.desc: Verify the Execute of AnimationFinishCallback
  * @tc.type:FUNC
  */
-HWTEST_F(AnimationCallbackTest, Execute001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "AnimationCallbackTest Marshalling001 start";
-    bool flag = false;
-    std::function<void()> func = [&]() { flag = true; };
-    auto finishCallback = std::make_shared<AnimationFinishCallback>(func);
-    finishCallback->Execute();
-    EXPECT_TRUE(flag);
+HWTEST_F(AnimationCallbackTest, Execute001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "AnimationCallbackTest Marshalling001 start";
+  bool flag = false;
+  std::function<void()> func = [&]() { flag = true; };
+  auto finishCallback = std::make_shared<AnimationFinishCallback>(func);
+  finishCallback->Execute();
+  EXPECT_TRUE(flag);
 
-    std::function<void()> func1 = nullptr;
-    auto finishCallback1 = std::make_shared<AnimationFinishCallback>(func1);
-    finishCallback1->Execute();
-    EXPECT_TRUE(finishCallback1 != nullptr);
-    GTEST_LOG_(INFO) << "AnimationCallbackTest Execute001 end";
+  std::function<void()> func1 = nullptr;
+  auto finishCallback1 = std::make_shared<AnimationFinishCallback>(func1);
+  finishCallback1->Execute();
+  EXPECT_TRUE(finishCallback1 != nullptr);
+  GTEST_LOG_(INFO) << "AnimationCallbackTest Execute001 end";
 }
 
 /**
@@ -62,20 +61,19 @@ HWTEST_F(AnimationCallbackTest, Execute001, TestSize.Level1)
  * @tc.desc: Verify the Execute of AnimationRepeatCallback
  * @tc.type:FUNC
  */
-HWTEST_F(AnimationCallbackTest, Execute002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "AnimationCallbackTest Marshalling001 start";
-    bool flag = false;
-    std::function<void()> func = [&]() { flag = true; };
-    auto finishCallback = std::make_shared<AnimationRepeatCallback>(func);
-    finishCallback->Execute();
-    EXPECT_TRUE(flag);
+HWTEST_F(AnimationCallbackTest, Execute002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "AnimationCallbackTest Marshalling001 start";
+  bool flag = false;
+  std::function<void()> func = [&]() { flag = true; };
+  auto finishCallback = std::make_shared<AnimationRepeatCallback>(func);
+  finishCallback->Execute();
+  EXPECT_TRUE(flag);
 
-    std::function<void()> func1 = nullptr;
-    auto finishCallback1 = std::make_shared<AnimationRepeatCallback>(func1);
-    finishCallback1->Execute();
-    EXPECT_TRUE(finishCallback1 != nullptr);
-    GTEST_LOG_(INFO) << "AnimationCallbackTest Execute002 end";
+  std::function<void()> func1 = nullptr;
+  auto finishCallback1 = std::make_shared<AnimationRepeatCallback>(func1);
+  finishCallback1->Execute();
+  EXPECT_TRUE(finishCallback1 != nullptr);
+  GTEST_LOG_(INFO) << "AnimationCallbackTest Execute002 end";
 }
 } // namespace Rosen
 } // namespace OHOS

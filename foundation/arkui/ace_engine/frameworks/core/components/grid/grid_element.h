@@ -21,24 +21,24 @@
 namespace OHOS::Ace {
 
 class GridElement : public ComponentGroupElement, public FocusGroup {
-    DECLARE_ACE_TYPE(GridElement, ComponentGroupElement, FocusGroup);
+  DECLARE_ACE_TYPE(GridElement, ComponentGroupElement, FocusGroup);
 
 public:
-    void PerformBuild() override;
-    void Update() override;
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override;
-    void HandleOnFocus();
-    void HandleOnBlur();
+  void PerformBuild() override;
+  void Update() override;
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect) override;
+  void HandleOnFocus();
+  void HandleOnBlur();
 
 private:
-    RefPtr<RenderNode> CreateRenderNode() override;
-    void ApplyRenderChild(const RefPtr<RenderElement>& renderChild) override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  void ApplyRenderChild(const RefPtr<RenderElement> &renderChild) override;
 
-    void BuildGridData(int32_t index, int32_t count);
+  void BuildGridData(int32_t index, int32_t count);
 
-    std::list<RefPtr<Component>> newGridItems_;
-    using RequestItem = std::function<void(const std::string&, std::string&)>;
-    RequestItem requestItem_;
+  std::list<RefPtr<Component>> newGridItems_;
+  using RequestItem = std::function<void(const std::string &, std::string &)>;
+  RequestItem requestItem_;
 };
 
 } // namespace OHOS::Ace

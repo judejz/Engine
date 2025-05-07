@@ -31,74 +31,58 @@ namespace MMI {
 using DTaskCallback = std::function<int32_t()>;
 class DelegateTasks final : public IdFactory<int32_t> {
 public:
-    struct TaskData {
-        uint64_t tid { 0 };
-        int32_t taskId { 0 };
-    };
-    class Task : public std::enable_shared_from_this<Task> {
-    public:
-        using Promise = std::promise<int32_t>;
-        using Future = std::future<int32_t>;
-        using TaskPtr = std::shared_ptr<DelegateTasks::Task>;
-        Task(int32_t id, DTaskCallback fun, Promise *promise = nullptr)
-            : id_(id), fun_(fun), promise_(promise) {}
-        ~Task() = default;
-        void ProcessTask();
+  struct TaskData {
+    uint64_t tid{0};
+    int32_t taskId{0};
+  };
+  class Task : public std::enable_shared_from_this<Task> {
+  public:
+    using Promise = std::promise<int32_t>;
+    using Future = std::future<int32_t>;
+    using TaskPtr = std::shared_ptr<DelegateTasks::Task>;
+    Task(int32_t id, DTaskCallback fun, Promise *promise = nullptr)
+        : id_(id), fun_(fun), promise_(promise) {}
+    ~Task() = default;
+    void ProcessTask();
 
-        int32_t GetId() const
-        {
-            return id_;
-        }
-        TaskPtr GetSharedPtr()
-        {
-            return shared_from_this();
-        }
-        void SetWaited()
-        {
-            hasWaited_ = true;
-        }
+    int32_t GetId() const { return id_; }
+    TaskPtr GetSharedPtr() { return shared_from_this(); }
+    void SetWaited() { hasWaited_ = true; }
 
-    private:
-        std::atomic_bool hasWaited_ { false };
-        int32_t id_ { 0 };
-        DTaskCallback fun_;
-        Promise* promise_ { nullptr };
-    };
-    using TaskPtr = Task::TaskPtr;
-    using Promise = Task::Promise;
-    using Future = Task::Future;
+  private:
+    std::atomic_bool hasWaited_{false};
+    int32_t id_{0};
+    DTaskCallback fun_;
+    Promise *promise_{nullptr};
+  };
+  using TaskPtr = Task::TaskPtr;
+  using Promise = Task::Promise;
+  using Future = Task::Future;
 
 public:
-    DelegateTasks() = default;
-    ~DelegateTasks();
+  DelegateTasks() = default;
+  ~DelegateTasks();
 
-    bool Init();
-    void ProcessTasks();
-    int32_t PostSyncTask(DTaskCallback callback);
-    int32_t PostAsyncTask(DTaskCallback callback);
+  bool Init();
+  void ProcessTasks();
+  int32_t PostSyncTask(DTaskCallback callback);
+  int32_t PostAsyncTask(DTaskCallback callback);
 
-    int32_t GetReadFd() const
-    {
-        return fds_[0];
-    }
-    void SetWorkerThreadId(uint64_t tid)
-    {
-        workerThreadId_ = tid;
-    }
-    bool IsCallFromWorkerThread() const
-    {
-        return (GetThisThreadId() == workerThreadId_);
-    }
+  int32_t GetReadFd() const { return fds_[0]; }
+  void SetWorkerThreadId(uint64_t tid) { workerThreadId_ = tid; }
+  bool IsCallFromWorkerThread() const {
+    return (GetThisThreadId() == workerThreadId_);
+  }
 
 private:
-    void PopPendingTaskList(std::vector<TaskPtr> &tasks);
-    TaskPtr PostTask(DTaskCallback callback, Promise *promise = nullptr);
+  void PopPendingTaskList(std::vector<TaskPtr> &tasks);
+  TaskPtr PostTask(DTaskCallback callback, Promise *promise = nullptr);
 
 private:
-    uint64_t workerThreadId_ { 0 };
-    int32_t fds_[2] = {};
-    std::mutex mux_;
-    std::queue<TaskPtr> tasks_;
+  uint64_t workerThreadId_{0};
+  int32_t fds_[2] = {};
+  std::mutex mux_;
+  std::queue<TaskPtr> tasks_;
 };
 } // namespace MMI
 } // namespace OHOS

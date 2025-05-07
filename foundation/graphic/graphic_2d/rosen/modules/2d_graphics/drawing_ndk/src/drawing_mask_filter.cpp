@@ -21,21 +21,21 @@ using namespace OHOS;
 using namespace Rosen;
 using namespace Drawing;
 
-static MaskFilter* CastToMaskFilter(OH_Drawing_MaskFilter* cMaskFilter)
-{
-    return reinterpret_cast<MaskFilter*>(cMaskFilter);
+static MaskFilter *CastToMaskFilter(OH_Drawing_MaskFilter *cMaskFilter) {
+  return reinterpret_cast<MaskFilter *>(cMaskFilter);
 }
 
-OH_Drawing_MaskFilter* OH_Drawing_MaskFilterCreateBlur(OH_Drawing_BlurType blurType, float sigma, bool respectCTM)
-{
-    return (OH_Drawing_MaskFilter*)new MaskFilter(MaskFilter::FilterType::BLUR,
-        static_cast<BlurType>(blurType), sigma, respectCTM);
+OH_Drawing_MaskFilter *
+OH_Drawing_MaskFilterCreateBlur(OH_Drawing_BlurType blurType, float sigma,
+                                bool respectCTM) {
+  return (OH_Drawing_MaskFilter *)new MaskFilter(
+      MaskFilter::FilterType::BLUR, static_cast<BlurType>(blurType), sigma,
+      respectCTM);
 }
 
-void OH_Drawing_MaskFilterDestroy(OH_Drawing_MaskFilter* cMaskFilter)
-{
-    if (!cMaskFilter) {
-        return;
-    }
-    delete CastToMaskFilter(cMaskFilter);
+void OH_Drawing_MaskFilterDestroy(OH_Drawing_MaskFilter *cMaskFilter) {
+  if (!cMaskFilter) {
+    return;
+  }
+  delete CastToMaskFilter(cMaskFilter);
 }

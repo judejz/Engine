@@ -22,41 +22,34 @@
 namespace OHOS::Ace {
 
 class PositionedElement : public SoleChildElement, public FocusGroup {
-    DECLARE_ACE_TYPE(PositionedElement, SoleChildElement, FocusGroup);
+  DECLARE_ACE_TYPE(PositionedElement, SoleChildElement, FocusGroup);
 
 public:
-    bool GetIsAutoFocus() const
-    {
-        return isAutoFocus_;
+  bool GetIsAutoFocus() const { return isAutoFocus_; }
+
+  void SetIsAutoFocus(bool isAutoFocus) { isAutoFocus_ = isAutoFocus; }
+
+  void PerformBuild() override {
+    SoleChildElement::PerformBuild();
+    auto focusScope = AceType::DynamicCast<PositionedElement>(this);
+    if (!focusScope) {
+      LOGE("PositionedElement can not DynamicCast to FocusGroup");
+      return;
     }
 
-    void SetIsAutoFocus(bool isAutoFocus)
-    {
-        isAutoFocus_ = isAutoFocus;
+    if (focusScope->GetIsAutoFocus()) {
+      RequestFocusImmediately();
     }
-
-    void PerformBuild() override
-    {
-        SoleChildElement::PerformBuild();
-        auto focusScope = AceType::DynamicCast<PositionedElement>(this);
-        if (!focusScope) {
-            LOGE("PositionedElement can not DynamicCast to FocusGroup");
-            return;
-        }
-
-        if (focusScope->GetIsAutoFocus()) {
-            RequestFocusImmediately();
-        }
-    }
+  }
 
 protected:
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override
-    {
-        return false;
-    }
+  bool RequestNextFocus(bool vertical, bool reverse,
+                        const Rect &rect) override {
+    return false;
+  }
 
 private:
-    bool isAutoFocus_ { false };
+  bool isAutoFocus_{false};
 };
 
 } // namespace OHOS::Ace

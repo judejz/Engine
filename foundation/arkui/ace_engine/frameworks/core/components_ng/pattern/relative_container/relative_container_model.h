@@ -26,15 +26,17 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT RelativeContainerModel {
 public:
-    static RelativeContainerModel* GetInstance();
-    virtual ~RelativeContainerModel() = default;
+  static RelativeContainerModel *GetInstance();
+  virtual ~RelativeContainerModel() = default;
 
-    virtual void Create();
-    virtual void SetBarrier(const std::vector<BarrierInfo>& barrierInfo) = 0;
-    virtual void SetGuideline(const std::vector<GuidelineInfo>& guidelineInfo) = 0;
+  virtual void Create();
+  virtual void SetBarrier(const std::vector<BarrierInfo> &barrierInfo) = 0;
+  virtual void
+  SetGuideline(const std::vector<GuidelineInfo> &guidelineInfo) = 0;
+
 private:
-    static std::unique_ptr<RelativeContainerModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<RelativeContainerModel> instance_;
+  static std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace

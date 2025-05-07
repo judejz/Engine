@@ -16,38 +16,40 @@
 #ifndef FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_SIDE_BAR_H
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_SIDE_BAR_H
 
-#include "frameworks/bridge/declarative_frontend/jsview/js_stack.h"
 #include "core/components/side_bar/side_bar_container_component.h"
+#include "frameworks/bridge/declarative_frontend/jsview/js_stack.h"
 
 namespace OHOS::Ace::Framework {
 
 enum class SideBarControlButtonType {
-    SHOWN = 0,
-    HIDDEN,
-    SWITCHING,
+  SHOWN = 0,
+  HIDDEN,
+  SWITCHING,
 };
 
 class JSSideBar : public JSStack {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void SetShowControlButton(const JSCallbackInfo& info);
-    static void OnChange(const JSCallbackInfo& info);
-    static void JsSideBarWidth(const JSCallbackInfo& info);
-    static void JsMaxSideBarWidth(const JSCallbackInfo& info);
-    static void JsMinSideBarWidth(const JSCallbackInfo& info);
-    static void JsShowSideBar(const JSCallbackInfo& info);
-    static void JsControlButton(const JSCallbackInfo& info);
-    static void JsDivider(const JSCallbackInfo& info);
-    static void JsMinContentWidth(const JSCallbackInfo& info);
-    static void JsAutoHide(bool autoHide);
-    static void JsSideBarPosition(const JSCallbackInfo& info);
-    static void CreateForNG(const JSCallbackInfo& info);
-    static void JsControlButtonForNG(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void SetShowControlButton(const JSCallbackInfo &info);
+  static void OnChange(const JSCallbackInfo &info);
+  static void JsSideBarWidth(const JSCallbackInfo &info);
+  static void JsMaxSideBarWidth(const JSCallbackInfo &info);
+  static void JsMinSideBarWidth(const JSCallbackInfo &info);
+  static void JsShowSideBar(const JSCallbackInfo &info);
+  static void JsControlButton(const JSCallbackInfo &info);
+  static void JsDivider(const JSCallbackInfo &info);
+  static void JsMinContentWidth(const JSCallbackInfo &info);
+  static void JsAutoHide(bool autoHide);
+  static void JsSideBarPosition(const JSCallbackInfo &info);
+  static void CreateForNG(const JSCallbackInfo &info);
+  static void JsControlButtonForNG(const JSCallbackInfo &info);
+
 private:
-    static void SetControlButtonIcon(SideBarControlButtonType iconType, JSRef<JSVal> icon);
-    static void ParseControlButtonOG(JSRef<JSObject> value);
-    static void ParseControlButtonNG(JSRef<JSObject> value);
+  static void SetControlButtonIcon(SideBarControlButtonType iconType,
+                                   JSRef<JSVal> icon);
+  static void ParseControlButtonOG(JSRef<JSObject> value);
+  static void ParseControlButtonNG(JSRef<JSObject> value);
 };
 
 } // namespace OHOS::Ace::Framework

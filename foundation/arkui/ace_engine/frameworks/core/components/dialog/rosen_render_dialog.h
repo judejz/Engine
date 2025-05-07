@@ -21,11 +21,11 @@
 namespace OHOS::Ace {
 
 class RosenRenderDialog : public RenderDialog {
-    DECLARE_ACE_TYPE(RosenRenderDialog, RenderDialog);
+  DECLARE_ACE_TYPE(RosenRenderDialog, RenderDialog);
 
 public:
-    RosenRenderDialog() = default;
-    ~RosenRenderDialog() override = default;
+  RosenRenderDialog() = default;
+  ~RosenRenderDialog() override = default;
 };
 
 } // namespace OHOS::Ace

@@ -26,8 +26,8 @@ namespace OHOS::Ace::Framework {
 
 class ViewFullUpdateModelImpl : public ViewFullUpdateModel {
 public:
-    RefPtr<AceType> CreateNode(NodeInfo&& info) override;
-    bool MarkNeedUpdate(const WeakPtr<AceType>& node) override;
+  RefPtr<AceType> CreateNode(NodeInfo &&info) override;
+  bool MarkNeedUpdate(const WeakPtr<AceType> &node) override;
 };
 
 } // namespace OHOS::Ace::Framework

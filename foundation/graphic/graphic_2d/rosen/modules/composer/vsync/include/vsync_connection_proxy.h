@@ -25,21 +25,22 @@ namespace OHOS {
 namespace Rosen {
 class VSyncConnectionProxy : public IRemoteProxy<IVSyncConnection> {
 public:
-    explicit VSyncConnectionProxy(const sptr<IRemoteObject>& impl);
-    virtual ~VSyncConnectionProxy() = default;
+  explicit VSyncConnectionProxy(const sptr<IRemoteObject> &impl);
+  virtual ~VSyncConnectionProxy() = default;
 
-    virtual VsyncError RequestNextVSync() override;
-    virtual VsyncError RequestNextVSync(const std::string& fromWhom, int64_t lastVSyncTS) override;
-    virtual VsyncError GetReceiveFd(int32_t &fd) override;
-    virtual VsyncError SetVSyncRate(int32_t rate) override;
-    virtual VsyncError Destroy() override;
-    virtual VsyncError SetUiDvsyncSwitch(bool dvsyncSwitch) override;
-    virtual VsyncError SetUiDvsyncConfig(int32_t bufferCount) override;
+  virtual VsyncError RequestNextVSync() override;
+  virtual VsyncError RequestNextVSync(const std::string &fromWhom,
+                                      int64_t lastVSyncTS) override;
+  virtual VsyncError GetReceiveFd(int32_t &fd) override;
+  virtual VsyncError SetVSyncRate(int32_t rate) override;
+  virtual VsyncError Destroy() override;
+  virtual VsyncError SetUiDvsyncSwitch(bool dvsyncSwitch) override;
+  virtual VsyncError SetUiDvsyncConfig(int32_t bufferCount) override;
 
 private:
-    static inline BrokerDelegator<VSyncConnectionProxy> delegator_;
+  static inline BrokerDelegator<VSyncConnectionProxy> delegator_;
 };
-} // namespace Vsync
+} // namespace Rosen
 } // namespace OHOS
 
 #endif // VSYNC_VSYNC_CONNECTION_PROXY_H

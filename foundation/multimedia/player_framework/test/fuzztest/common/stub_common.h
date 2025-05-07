@@ -23,21 +23,26 @@
 
 namespace OHOS {
 namespace Media {
-class MediaListenerStubFuzzer : public IRemoteStub<IStandardMediaListener>, public NoCopyable {
+class MediaListenerStubFuzzer : public IRemoteStub<IStandardMediaListener>,
+                                public NoCopyable {
 public:
-    MediaListenerStubFuzzer() = default;
-    ~MediaListenerStubFuzzer() = default;
+  MediaListenerStubFuzzer() = default;
+  ~MediaListenerStubFuzzer() = default;
 };
 
-class MediaServiceProxyFuzzer : public IRemoteProxy<IStandardMediaService>, public NoCopyable {
+class MediaServiceProxyFuzzer : public IRemoteProxy<IStandardMediaService>,
+                                public NoCopyable {
 public:
-    explicit MediaServiceProxyFuzzer(const sptr<IRemoteObject> &impl) : IRemoteProxy<IStandardMediaService>(impl) {}
-    virtual ~MediaServiceProxyFuzzer() {}
-    sptr<IRemoteObject> GetSubSystemAbility(IStandardMediaService::MediaSystemAbility subSystemId,
-        const sptr<IRemoteObject> &listener);
+  explicit MediaServiceProxyFuzzer(const sptr<IRemoteObject> &impl)
+      : IRemoteProxy<IStandardMediaService>(impl) {}
+  virtual ~MediaServiceProxyFuzzer() {}
+  sptr<IRemoteObject>
+  GetSubSystemAbility(IStandardMediaService::MediaSystemAbility subSystemId,
+                      const sptr<IRemoteObject> &listener);
+
 private:
-    static inline BrokerDelegator<MediaServiceProxyFuzzer> delegator_;
+  static inline BrokerDelegator<MediaServiceProxyFuzzer> delegator_;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif // STUB_COMMON_H

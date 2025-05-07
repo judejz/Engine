@@ -19,16 +19,18 @@
 
 namespace OHOS::Ace::Platform {
 
-EnvironmentImpl::EnvironmentImpl(const RefPtr<TaskExecutor>& taskExecutor) : Environment(taskExecutor) {}
+EnvironmentImpl::EnvironmentImpl(const RefPtr<TaskExecutor> &taskExecutor)
+    : Environment(taskExecutor) {}
 
-std::string EnvironmentImpl::GetAccessibilityEnabled()
-{
-    std::string result;
-    if (taskExecutor_) {
-        taskExecutor_->PostSyncTask([&result] { result = EnvironmentJni::GetAccessibilityEnabled(); },
-            TaskExecutor::TaskType::JS, "ArkUI-XEnvironmentImplGetAccessibilityEnabled");
-    }
-    return result;
+std::string EnvironmentImpl::GetAccessibilityEnabled() {
+  std::string result;
+  if (taskExecutor_) {
+    taskExecutor_->PostSyncTask(
+        [&result] { result = EnvironmentJni::GetAccessibilityEnabled(); },
+        TaskExecutor::TaskType::JS,
+        "ArkUI-XEnvironmentImplGetAccessibilityEnabled");
+  }
+  return result;
 }
 
 } // namespace OHOS::Ace::Platform

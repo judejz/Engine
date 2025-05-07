@@ -21,69 +21,63 @@
 #include "base/utils/utils.h"
 
 namespace OHOS::Ace {
-RefPtr<WantParamsWrap> WantParamsWrap::CreateWantWrap(napi_env env, napi_value value)
-{
-    return AceType::MakeRefPtr<WantParamsWrapOhos>(env, value);
+RefPtr<WantParamsWrap> WantParamsWrap::CreateWantWrap(napi_env env,
+                                                      napi_value value) {
+  return AceType::MakeRefPtr<WantParamsWrapOhos>(env, value);
 }
-WantParamsWrapOhos::WantParamsWrapOhos(napi_env env, napi_value value)
-{
-    AppExecFwk::UnwrapWantParams(env, value, params_);
-}
-
-napi_value WantWrap::ConvertToNativeValue(const OHOS::AAFwk::Want& want, napi_env env)
-{
-    return OHOS::AppExecFwk::WrapWant(env, want);
+WantParamsWrapOhos::WantParamsWrapOhos(napi_env env, napi_value value) {
+  AppExecFwk::UnwrapWantParams(env, value, params_);
 }
 
-napi_value WantWrap::ConvertParamsToNativeValue(const OHOS::AAFwk::WantParams& wantParams, napi_env env)
-{
-    return OHOS::AppExecFwk::WrapWantParams(env, wantParams);
+napi_value WantWrap::ConvertToNativeValue(const OHOS::AAFwk::Want &want,
+                                          napi_env env) {
+  return OHOS::AppExecFwk::WrapWant(env, want);
 }
 
-RefPtr<WantWrap> WantWrap::CreateWantWrap(napi_env env, napi_value value)
-{
-    if (env == nullptr || value == nullptr) {
-        LOGW("engine or value is nullptr when CreateWantWrap.");
-        return nullptr;
-    }
-
-    return AceType::MakeRefPtr<WantWrapOhos>(env, value);
+napi_value
+WantWrap::ConvertParamsToNativeValue(const OHOS::AAFwk::WantParams &wantParams,
+                                     napi_env env) {
+  return OHOS::AppExecFwk::WrapWantParams(env, wantParams);
 }
 
-RefPtr<WantWrap> WantWrap::CreateWantWrap(const std::string& bundleName, const std::string& abilityName)
-{
-    return AceType::MakeRefPtr<WantWrapOhos>(bundleName, abilityName);
+RefPtr<WantWrap> WantWrap::CreateWantWrap(napi_env env, napi_value value) {
+  if (env == nullptr || value == nullptr) {
+    LOGW("engine or value is nullptr when CreateWantWrap.");
+    return nullptr;
+  }
+
+  return AceType::MakeRefPtr<WantWrapOhos>(env, value);
 }
 
-WantWrapOhos::WantWrapOhos(const AAFwk::Want& want) : want_(want) {}
-
-WantWrapOhos::WantWrapOhos(napi_env env, napi_value value)
-{
-    OHOS::AppExecFwk::UnwrapWant(env, value, want_);
+RefPtr<WantWrap> WantWrap::CreateWantWrap(const std::string &bundleName,
+                                          const std::string &abilityName) {
+  return AceType::MakeRefPtr<WantWrapOhos>(bundleName, abilityName);
 }
 
-WantWrapOhos::WantWrapOhos(const std::string& bundleName, const std::string& abilityName)
-{
-    want_.SetElementName(bundleName, abilityName);
+WantWrapOhos::WantWrapOhos(const AAFwk::Want &want) : want_(want) {}
+
+WantWrapOhos::WantWrapOhos(napi_env env, napi_value value) {
+  OHOS::AppExecFwk::UnwrapWant(env, value, want_);
 }
 
-void WantWrapOhos::SetWantParamsFromWantWrap(void* want)
-{
-    auto destWant = reinterpret_cast<AAFwk::Want*>(want);
-    CHECK_NULL_VOID(destWant);
-    auto params = want_.GetParams();
-    destWant->SetParams(params);
+WantWrapOhos::WantWrapOhos(const std::string &bundleName,
+                           const std::string &abilityName) {
+  want_.SetElementName(bundleName, abilityName);
 }
 
-void WantWrapOhos::SetWantParam(const std::map<std::string, std::string>& params)
-{
-    for (const auto& param : params) {
-        want_.SetParam(param.first, param.second);
-    }
+void WantWrapOhos::SetWantParamsFromWantWrap(void *want) {
+  auto destWant = reinterpret_cast<AAFwk::Want *>(want);
+  CHECK_NULL_VOID(destWant);
+  auto params = want_.GetParams();
+  destWant->SetParams(params);
 }
 
-std::string WantWrapOhos::ToString() const
-{
-    return want_.ToString();
+void WantWrapOhos::SetWantParam(
+    const std::map<std::string, std::string> &params) {
+  for (const auto &param : params) {
+    want_.SetParam(param.first, param.second);
+  }
 }
+
+std::string WantWrapOhos::ToString() const { return want_.ToString(); }
 } // namespace OHOS::Ace

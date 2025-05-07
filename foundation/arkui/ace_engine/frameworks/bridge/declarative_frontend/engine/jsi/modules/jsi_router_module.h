@@ -23,7 +23,8 @@
 
 namespace OHOS::Ace::Framework {
 
-void InitRouterModule(const shared_ptr<JsRuntime>& runtime, shared_ptr<JsValue>& moduleObj);
+void InitRouterModule(const shared_ptr<JsRuntime> &runtime,
+                      shared_ptr<JsValue> &moduleObj);
 
 } // namespace OHOS::Ace::Framework
 

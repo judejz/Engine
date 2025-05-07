@@ -31,7 +31,8 @@ napi_value RegularColor(napi_env env, napi_callback_info info);
 napi_value AutoReset(napi_env env, napi_callback_info info);
 napi_value OnPatternComplete(napi_env env, napi_callback_info info);
 napi_value Reset(napi_env env, napi_callback_info info);
-napi_value PatternLockControllerConstructor(napi_env env, napi_callback_info info);
+napi_value PatternLockControllerConstructor(napi_env env,
+                                            napi_callback_info info);
 static napi_value Init(napi_env env, napi_value exports);
 static napi_value InitController(napi_env env, napi_value exports);
 } // namespace OHOS::Ace

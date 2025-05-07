@@ -28,10 +28,10 @@ namespace NetManagerStandard {
 using namespace testing::ext;
 class NetScoreTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void NetScoreTest::SetUpTestCase() {}
@@ -42,47 +42,47 @@ void NetScoreTest::SetUp() {}
 
 void NetScoreTest::TearDown() {}
 
-HWTEST_F(NetScoreTest, NetSupplierBranchTest, TestSize.Level1)
-{
-    std::set<NetCap> netCaps{NET_CAPABILITY_MMS, NET_CAPABILITY_INTERNET};
-    std::string ident = "ident";
-    NetBearType bearerType = BEARER_CELLULAR;
-    sptr<NetSupplier> supplier = (std::make_unique<NetSupplier>(bearerType, ident, netCaps)).release();
+HWTEST_F(NetScoreTest, NetSupplierBranchTest, TestSize.Level1) {
+  std::set<NetCap> netCaps{NET_CAPABILITY_MMS, NET_CAPABILITY_INTERNET};
+  std::string ident = "ident";
+  NetBearType bearerType = BEARER_CELLULAR;
+  sptr<NetSupplier> supplier =
+      (std::make_unique<NetSupplier>(bearerType, ident, netCaps)).release();
 
-    HttpProxy httpProxy;
-    supplier->ClearDefault();
-    supplier->UpdateGlobalHttpProxy(httpProxy);
-    uint32_t reqId = 0;
-    supplier->RemoveBestRequest(reqId);
-    supplier->IsConnecting();
+  HttpProxy httpProxy;
+  supplier->ClearDefault();
+  supplier->UpdateGlobalHttpProxy(httpProxy);
+  uint32_t reqId = 0;
+  supplier->RemoveBestRequest(reqId);
+  supplier->IsConnecting();
 
-    NetSupplierInfo netSupplierInfo = {};
-    supplier->network_ = nullptr;
-    supplier->UpdateNetSupplierInfo(netSupplierInfo);
+  NetSupplierInfo netSupplierInfo = {};
+  supplier->network_ = nullptr;
+  supplier->UpdateNetSupplierInfo(netSupplierInfo);
 
-    NetLinkInfo netLinkInfo = {};
-    supplier->UpdateNetLinkInfo(netLinkInfo);
-    supplier->GetHttpProxy(httpProxy);
-    supplier->ClearDefault();
-    supplier->UpdateGlobalHttpProxy(httpProxy);
+  NetLinkInfo netLinkInfo = {};
+  supplier->UpdateNetLinkInfo(netLinkInfo);
+  supplier->GetHttpProxy(httpProxy);
+  supplier->ClearDefault();
+  supplier->UpdateGlobalHttpProxy(httpProxy);
 
-    std::set<NetCap> caps;
-    bool ret = supplier->CompareNetCaps(caps);
-    ASSERT_TRUE(ret);
+  std::set<NetCap> caps;
+  bool ret = supplier->CompareNetCaps(caps);
+  ASSERT_TRUE(ret);
 
-    ret = supplier->HasNetCaps(caps);
-    ASSERT_TRUE(ret);
+  ret = supplier->HasNetCaps(caps);
+  ASSERT_TRUE(ret);
 
-    ret = supplier->IsConnecting();
-    ASSERT_FALSE(ret);
+  ret = supplier->IsConnecting();
+  ASSERT_FALSE(ret);
 
-    supplier->netController_ = nullptr;
-    supplier->netSupplierInfo_.isAvailable_ = true;
-    ret = supplier->SupplierDisconnection(caps);
-    ASSERT_FALSE(ret);
+  supplier->netController_ = nullptr;
+  supplier->netSupplierInfo_.isAvailable_ = true;
+  ret = supplier->SupplierDisconnection(caps);
+  ASSERT_FALSE(ret);
 
-    int32_t result = supplier->GetNetId();
-    EXPECT_EQ(result, INVALID_NET_ID);
+  int32_t result = supplier->GetNetId();
+  EXPECT_EQ(result, INVALID_NET_ID);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

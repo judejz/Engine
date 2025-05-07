@@ -22,18 +22,16 @@
 namespace OHOS {
 namespace Rosen {
 namespace SPText {
-std::vector<std::string> GetDefaultFontFamilies()
-{
+std::vector<std::string> GetDefaultFontFamilies() {
 #ifdef OHOS_STANDARD_SYSTEM
-    return { "OhosThemeFont", "HarmonyOS-Sans" };
+  return {"OhosThemeFont", "HarmonyOS-Sans"};
 #else
-    return "sans-serif";
+  return "sans-serif";
 #endif
 }
 
-std::shared_ptr<Drawing::FontMgr> GetDefaultFontManager()
-{
-    return Drawing::FontMgr::CreateDefaultFontMgr();
+std::shared_ptr<Drawing::FontMgr> GetDefaultFontManager() {
+  return Drawing::FontMgr::CreateDefaultFontMgr();
 }
 } // namespace SPText
 } // namespace Rosen

@@ -12,28 +12,28 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#ifndef  DHCP_RESULT_PARCEL_H
-#define  DHCP_RESULT_PARCEL_H
+#ifndef DHCP_RESULT_PARCEL_H
+#define DHCP_RESULT_PARCEL_H
 
-#include <string>
 #include "parcel.h"
+#include <string>
 
 namespace OHOS {
 namespace NetsysNative {
 struct DhcpResultParcel : public Parcelable {
-    DhcpResultParcel();
-    ~DhcpResultParcel() {}
+  DhcpResultParcel();
+  ~DhcpResultParcel() {}
 
-    std::string iface_;
-    std::string ipAddr_;
-    std::string gateWay_;
-    std::string subNet_;
-    std::string route1_;
-    std::string route2_;
-    std::string dns1_;
-    std::string dns2_;
-    bool Marshalling(Parcel &parcel) const override;
-    static sptr<DhcpResultParcel> Unmarshalling(Parcel &parcel);
+  std::string iface_;
+  std::string ipAddr_;
+  std::string gateWay_;
+  std::string subNet_;
+  std::string route1_;
+  std::string route2_;
+  std::string dns1_;
+  std::string dns2_;
+  bool Marshalling(Parcel &parcel) const override;
+  static sptr<DhcpResultParcel> Unmarshalling(Parcel &parcel);
 };
 } // namespace NetsysNative
 } // namespace OHOS

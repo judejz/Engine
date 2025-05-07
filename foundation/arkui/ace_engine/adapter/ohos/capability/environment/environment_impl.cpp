@@ -17,10 +17,11 @@
 #include "core/common/ace_application_info.h"
 
 namespace OHOS::Ace {
-EnvironmentImpl::EnvironmentImpl(const RefPtr<TaskExecutor>& taskExecutor) : Environment(taskExecutor) {}
+EnvironmentImpl::EnvironmentImpl(const RefPtr<TaskExecutor> &taskExecutor)
+    : Environment(taskExecutor) {}
 
-std::string EnvironmentImpl::GetAccessibilityEnabled()
-{
-    return AceApplicationInfo::GetInstance().IsAccessibilityEnabled() ? "true" : "false";
+std::string EnvironmentImpl::GetAccessibilityEnabled() {
+  return AceApplicationInfo::GetInstance().IsAccessibilityEnabled() ? "true"
+                                                                    : "false";
 }
 } // namespace OHOS::Ace

@@ -21,45 +21,42 @@ IINTERFACE_IMPL_1(Short, Object, IShort);
 
 ErrCode Short::GetValue(short &value) /* [out] */
 {
-    VALIDATE_NOT_NULL(&value);
+  VALIDATE_NOT_NULL(&value);
 
-    value = value_;
-    return ERR_OK;
+  value = value_;
+  return ERR_OK;
 }
 
 bool Short::Equals(IObject &other) /* [in] */
 {
-    Short *otherObj = static_cast<Short *>(IShort::Query(&other));
-    return otherObj != nullptr && otherObj->value_ == value_;
+  Short *otherObj = static_cast<Short *>(IShort::Query(&other));
+  return otherObj != nullptr && otherObj->value_ == value_;
 }
 
-std::string Short::ToString()
-{
-    return std::to_string(value_);
-}
+std::string Short::ToString() { return std::to_string(value_); }
 
 sptr<IShort> Short::Box(short value) /* [in] */
 {
-    sptr<IShort> object = new Short(value);
-    return object;
+  sptr<IShort> object = new Short(value);
+  return object;
 }
 
 short Short::Unbox(IShort *object) /* [in] */
 {
-    short value;
-    object->GetValue(value);
-    return value;
+  short value;
+  object->GetValue(value);
+  return value;
 }
 
 sptr<IShort> Short::Parse(const std::string &str) /* [in] */
 {
-    sptr<IShort> object;
-    std::size_t idx;
-    short value = (short)std::stoi(str, &idx);
-    if (idx != 0) {
-        object = new Short(value);
-    }
-    return object;
+  sptr<IShort> object;
+  std::size_t idx;
+  short value = (short)std::stoi(str, &idx);
+  if (idx != 0) {
+    object = new Short(value);
+  }
+  return object;
 }
-}  // namespace AAFwk
-}  // namespace OHOS
+} // namespace AAFwk
+} // namespace OHOS

@@ -60,10 +60,10 @@ namespace OHOS::Ace::NG {
 class InspectorFilter;
 enum class Status { DRAGGING, ON_DROP, NONE };
 using CalculateHandleFunc = std::function<void()>;
-using ShowSelectOverlayFunc = std::function<void(const RectF&, const RectF&)>;
+using ShowSelectOverlayFunc = std::function<void(const RectF &, const RectF &)>;
 struct SpanNodeInfo {
-    RefPtr<UINode> node;
-    RefPtr<UINode> containerSpanNode;
+  RefPtr<UINode> node;
+  RefPtr<UINode> containerSpanNode;
 };
 
 // TextPattern is the base class for text render node to perform paint text.
@@ -73,829 +73,709 @@ class TextPattern : public virtual Pattern,
                     public TextGestureSelector,
                     public Magnifier,
                     public LayoutInfoInterface {
-    DECLARE_ACE_TYPE(TextPattern, Pattern, TextDragBase, TextBase, TextGestureSelector, Magnifier);
+  DECLARE_ACE_TYPE(TextPattern, Pattern, TextDragBase, TextBase,
+                   TextGestureSelector, Magnifier);
 
 public:
-    TextPattern()
-    {
-        selectOverlay_ = AceType::MakeRefPtr<TextSelectOverlay>(WeakClaim(this));
-        pManager_ = AceType::MakeRefPtr<ParagraphManager>();
-        magnifierController_ = MakeRefPtr<MagnifierController>(WeakClaim(this));
-    }
-
-    ~TextPattern() override;
-
-    SelectionInfo GetSpansInfo(int32_t start, int32_t end, GetSpansMethod method);
-    std::list<ResultObject> GetSpansInfoInStyledString(int32_t start, int32_t end);
-
-    virtual int32_t GetTextContentLength();
-
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override;
-
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<TextLayoutProperty>();
-    }
-
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        auto textLayoutProperty = GetLayoutProperty<TextLayoutProperty>();
-        if (textLayoutProperty &&
-            textLayoutProperty->GetTextOverflowValue(TextOverflow::CLIP) == TextOverflow::MARQUEE) {
-            return MakeRefPtr<TextLayoutAlgorithm>(spans_, pManager_, isSpanStringMode_, true);
-        } else {
-            return MakeRefPtr<TextLayoutAlgorithm>(spans_, pManager_, isSpanStringMode_);
-        }
-    }
-
-    RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
-    {
-        return MakeRefPtr<TextAccessibilityProperty>();
-    }
-
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<TextEventHub>();
-    }
-
-    bool IsDragging() const
-    {
-        return status_ == Status::DRAGGING;
-    }
-
-    bool IsAtomicNode() const override
-    {
-        auto host = GetHost();
-        CHECK_NULL_RETURN(host, false);
-        return host->GetTag() == V2::SYMBOL_ETS_TAG;
-    }
-
-    bool DefaultSupportDrag() override
-    {
-        return true;
-    }
-
-    void OnModifyDone() override;
-
-    void OnWindowHide() override;
-
-    void OnWindowShow() override;
-
-    void PreCreateLayoutWrapper();
-
-    void BeforeCreateLayoutWrapper() override;
-
-    void AddChildSpanItem(const RefPtr<UINode>& child);
-    void AddImageToSpanItem(const RefPtr<UINode>& child);
-
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::NODE, false };
-    }
-
-    void DumpAdvanceInfo() override;
-
-    void DumpInfo() override;
-    void DumpScaleInfo();
-    void DumpTextEngineInfo();
-
-    TextSelector GetTextSelector() const
-    {
-        return textSelector_;
-    }
-
-    std::string GetTextForDisplay() const
-    {
-        return textForDisplay_;
-    }
-
-    const OffsetF& GetStartOffset() const
-    {
-        return textSelector_.selectionBaseOffset;
-    }
-
-    const OffsetF& GetEndOffset() const
-    {
-        return textSelector_.selectionDestinationOffset;
-    }
-
-    double GetSelectHeight() const
-    {
-        return textSelector_.GetSelectHeight();
-    }
-
-    void GetGlobalOffset(Offset& offset);
-
-    RectF GetTextContentRect(bool isActualText = false) const override;
-
-    float GetBaselineOffset() const
-    {
-        return baselineOffset_;
-    }
-
-    RefPtr<TextContentModifier> GetContentModifier()
-    {
-        return contentMod_;
-    }
-
-    void SetTextDetectEnable(bool enable)
-    {
-        auto host = GetHost();
-        CHECK_NULL_VOID(host);
-        dataDetectorAdapter_->frameNode_ = host;
-        bool cache = textDetectEnable_;
-        textDetectEnable_ = enable;
-        if (cache != textDetectEnable_) {
-            host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
-        }
-    }
-    bool GetTextDetectEnable()
-    {
-        return textDetectEnable_;
-    }
-    void SetTextDetectTypes(const std::string& types)
-    {
-        dataDetectorAdapter_->SetTextDetectTypes(types);
-    }
-    std::string GetTextDetectTypes()
-    {
-        return dataDetectorAdapter_->textDetectTypes_;
-    }
-    RefPtr<DataDetectorAdapter> GetDataDetectorAdapter()
-    {
-        return dataDetectorAdapter_;
-    }
-    const std::map<int32_t, AISpan>& GetAISpanMap()
-    {
-        return dataDetectorAdapter_->aiSpanMap_;
-    }
-    const std::string& GetTextForAI()
-    {
-        return dataDetectorAdapter_->textForAI_;
-    }
-    void SetOnResult(std::function<void(const std::string&)>&& onResult)
-    {
-        dataDetectorAdapter_->onResult_ = std::move(onResult);
-    }
-    TextDataDetectResult GetTextDetectResult()
-    {
-        return dataDetectorAdapter_->textDetectResult_;
-    }
-    void SetTextDetectConfig(const TextDetectConfig& textDetectConfig)
-    {
-        dataDetectorAdapter_->SetTextDetectTypes(textDetectConfig.types);
-        dataDetectorAdapter_->onResult_ = std::move(textDetectConfig.onResult);
-        dataDetectorAdapter_->entityColor_ = textDetectConfig.entityColor;
-        dataDetectorAdapter_->entityDecorationType_ = textDetectConfig.entityDecorationType;
-        dataDetectorAdapter_->entityDecorationColor_ = textDetectConfig.entityDecorationColor;
-        dataDetectorAdapter_->entityDecorationStyle_ = textDetectConfig.entityDecorationStyle;
-        auto textDetectConfigCache = dataDetectorAdapter_->textDetectConfigStr_;
-        dataDetectorAdapter_->textDetectConfigStr_ = textDetectConfig.ToString();
-        if (textDetectConfigCache != dataDetectorAdapter_->textDetectConfigStr_) {
-            auto host = GetHost();
-            CHECK_NULL_VOID(host);
-            host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
-        }
-    }
-    void ModifyAISpanStyle(TextStyle& aiSpanStyle)
-    {
-        TextDetectConfig textDetectConfig;
-        aiSpanStyle.SetTextColor(dataDetectorAdapter_->entityColor_.value_or(textDetectConfig.entityColor));
-        aiSpanStyle.SetTextDecoration(
-            dataDetectorAdapter_->entityDecorationType_.value_or(textDetectConfig.entityDecorationType));
-        aiSpanStyle.SetTextDecorationColor(
-            dataDetectorAdapter_->entityDecorationColor_.value_or(textDetectConfig.entityColor));
-        aiSpanStyle.SetTextDecorationStyle(
-            dataDetectorAdapter_->entityDecorationStyle_.value_or(textDetectConfig.entityDecorationStyle));
-    }
-
-    void OnVisibleChange(bool isVisible) override;
-
-    std::list<RefPtr<SpanItem>> GetSpanItemChildren()
-    {
-        return spans_;
-    }
-
-    int32_t GetDisplayWideTextLength()
-    {
-        return StringUtils::ToWstring(textForDisplay_).length();
-    }
-
-    // ===========================================================
-    // TextDragBase implementations
-
-    bool IsTextArea() const override
-    {
-        return false;
-    }
-
-    const RectF& GetTextRect() override
-    {
-        return contentRect_;
-    }
-    float GetLineHeight() const override;
-
-    std::vector<RectF> GetTextBoxes() override;
-    OffsetF GetParentGlobalOffset() const override;
-
-    const RefPtr<FrameNode>& MoveDragNode() override
-    {
-        return dragNode_;
-    }
-
-    const RefPtr<Paragraph>& GetDragParagraph() const override
-    {
-        return pManager_->GetParagraphs().front().paragraph;
-    }
-
-    bool CloseKeyboard(bool /* forceClose */) override
-    {
-        return true;
-    }
-    virtual void CloseSelectOverlay() override;
-    void CloseSelectOverlay(bool animation);
-    void CreateHandles() override;
-    bool BetweenSelectedPosition(const Offset& globalOffset) override;
-
-    // end of TextDragBase implementations
-    // ===========================================================
-
-    void InitSurfaceChangedCallback();
-    void InitSurfacePositionChangedCallback();
-    virtual void HandleSurfaceChanged(int32_t newWidth, int32_t newHeight, int32_t prevWidth, int32_t prevHeight);
-    virtual void HandleSurfacePositionChanged(int32_t posX, int32_t posY) {};
-    bool HasSurfaceChangedCallback()
-    {
-        return surfaceChangedCallbackId_.has_value();
-    }
-    void UpdateSurfaceChangedCallbackId(int32_t id)
-    {
-        surfaceChangedCallbackId_ = id;
-    }
-
-    bool HasSurfacePositionChangedCallback()
-    {
-        return surfacePositionChangedCallbackId_.has_value();
-    }
-    void UpdateSurfacePositionChangedCallbackId(int32_t id)
-    {
-        surfacePositionChangedCallbackId_ = id;
-    }
-
-    void SetOnClickEvent(GestureEventFunc&& onClick)
-    {
-        onClick_ = std::move(onClick);
-    }
-    virtual void OnColorConfigurationUpdate() override;
-
-    NG::DragDropInfo OnDragStart(const RefPtr<Ace::DragEvent>& event, const std::string& extraParams);
-    DragDropInfo OnDragStartNoChild(const RefPtr<Ace::DragEvent>& event, const std::string& extraParams);
-    void InitDragEvent();
-    void UpdateSpanItemDragStatus(const std::list<ResultObject>& resultObjects, bool IsDragging);
-    void OnDragMove(const RefPtr<Ace::DragEvent>& event);
-    virtual std::function<void(Offset)> GetThumbnailCallback();
-    std::list<ResultObject> dragResultObjects_;
-    std::list<ResultObject> recoverDragResultObjects_;
-    std::vector<RefPtr<SpanItem>> dragSpanItems_;
-    void OnDragEnd(const RefPtr<Ace::DragEvent>& event);
-    void OnDragEndNoChild(const RefPtr<Ace::DragEvent>& event);
-    void CloseOperate();
-    virtual void AddUdmfData(const RefPtr<Ace::DragEvent>& event);
-    void ProcessNormalUdmfData(const RefPtr<UnifiedData>& unifiedData);
-    void AddPixelMapToUdmfData(const RefPtr<PixelMap>& pixelMap, const RefPtr<UnifiedData>& unifiedData);
-    std::string GetSelectedSpanText(std::wstring value, int32_t start, int32_t end) const;
-
-    TextStyleResult GetTextStyleObject(const RefPtr<SpanNode>& node);
-    SymbolSpanStyle GetSymbolSpanStyleObject(const RefPtr<SpanNode>& node);
-    RefPtr<UINode> GetChildByIndex(int32_t index) const;
-    RefPtr<SpanItem> GetSpanItemByIndex(int32_t index) const;
-    ResultObject GetTextResultObject(RefPtr<UINode> uinode, int32_t index, int32_t start, int32_t end);
-    virtual void SetResultObjectText(ResultObject& resultObject, const RefPtr<SpanItem>& spanItem);
-    ResultObject GetSymbolSpanResultObject(RefPtr<UINode> uinode, int32_t index, int32_t start, int32_t end);
-    ResultObject GetImageResultObject(RefPtr<UINode> uinode, int32_t index, int32_t start, int32_t end);
-    std::string GetFontInJson() const;
-
-    const std::vector<std::string>& GetDragContents() const
-    {
-        return dragContents_;
-    }
-
-    void InitSpanImageLayout(const std::vector<int32_t>& placeholderIndex,
-        const std::vector<RectF>& rectsForPlaceholders, OffsetF contentOffset) override
-    {
-        placeholderIndex_ = placeholderIndex;
-        imageOffset_ = contentOffset;
-        rectsForPlaceholders_ = rectsForPlaceholders;
-    }
-
-    const std::vector<int32_t>& GetPlaceHolderIndex()
-    {
-        return placeholderIndex_;
-    }
-
-    const std::vector<RectF>& GetRectsForPlaceholders()
-    {
-        return rectsForPlaceholders_;
-    }
+  TextPattern() {
+    selectOverlay_ = AceType::MakeRefPtr<TextSelectOverlay>(WeakClaim(this));
+    pManager_ = AceType::MakeRefPtr<ParagraphManager>();
+    magnifierController_ = MakeRefPtr<MagnifierController>(WeakClaim(this));
+  }
 
-    OffsetF GetContentOffset() override
-    {
-        return imageOffset_;
-    }
-
-    bool IsMeasureBoundary() const override
-    {
-        return isMeasureBoundary_;
-    }
-
-    void SetIsMeasureBoundary(bool isMeasureBoundary)
-    {
-        isMeasureBoundary_ = isMeasureBoundary;
-    }
-
-    void SetIsCustomFont(bool isCustomFont)
-    {
-        isCustomFont_ = isCustomFont;
-    }
-
-    bool GetIsCustomFont()
-    {
-        return isCustomFont_;
-    }
-
-    void SetImageSpanNodeList(std::vector<WeakPtr<FrameNode>> imageNodeList)
-    {
-        imageNodeList_ = imageNodeList;
-    }
-
-    std::vector<WeakPtr<FrameNode>> GetImageSpanNodeList()
-    {
-        return imageNodeList_;
-    }
-    // Deprecated: Use the TextSelectOverlay::ProcessOverlay() instead.
-    // It is currently used by RichEditorPattern.
-    virtual void UpdateSelectOverlayOrCreate(SelectOverlayInfo& selectInfo, bool animation = false);
-    // Deprecated: Use the TextSelectOverlay::CheckHandleVisible() instead.
-    // It is currently used by RichEditorPattern.
-    virtual void CheckHandles(SelectHandleInfo& handleInfo) {};
-    OffsetF GetDragUpperLeftCoordinates() override;
-    void SetTextSelection(int32_t selectionStart, int32_t selectionEnd);
-
-    // Deprecated: Use the TextSelectOverlay::OnHandleMove() instead.
-    // It is currently used by RichEditorPattern.
-    void OnHandleMove(const RectF& handleRect, bool isFirstHandle) override;
-
-    virtual std::list<ParagraphManager::ParagraphInfo> GetParagraphs() const
-    {
-        std::list<ParagraphManager::ParagraphInfo> res;
-        CHECK_NULL_RETURN(pManager_, res);
-        return pManager_->GetParagraphs();
-    }
-
-    const RefPtr<ParagraphManager>& GetParagraphManager() const
-    {
-        return pManager_;
-    }
-
-    void MarkContentChange()
-    {
-        contChange_ = true;
-    }
-
-    void ResetContChange()
-    {
-        contChange_ = false;
-    }
-
-    bool GetContChange() const
-    {
-        return contChange_;
-    }
-
-    bool GetShowSelect() const
-    {
-        return showSelect_;
-    }
-
-    int32_t GetRecoverStart() const
-    {
-        return recoverStart_;
-    }
-
-    int32_t GetRecoverEnd() const
-    {
-        return recoverEnd_;
-    }
-
-    void OnHandleAreaChanged() override;
-    void RemoveAreaChangeInner();
-
-    void ResetDragOption() override
-    {
-        CloseSelectOverlay();
-        ResetSelection();
-    }
-
-    virtual bool NeedShowAIDetect();
-
-    int32_t GetDragRecordSize() override
-    {
-        return dragRecordSize_;
-    }
-
-    void ResetDragRecordSize(int32_t size)
-    {
-        dragRecordSize_ = size;
-    }
-
-    void BindSelectionMenu(TextSpanType spanType, TextResponseType responseType, std::function<void()>& menuBuilder,
-        std::function<void(int32_t, int32_t)>& onAppear, std::function<void()>& onDisappear);
-
-    void SetTextController(const RefPtr<TextController>& controller)
-    {
-        textController_ = controller;
-    }
-
-    const RefPtr<TextController>& GetTextController()
-    {
-        return textController_;
-    }
-
-    void CloseSelectionMenu();
-
-    void ClearSelectionMenu()
-    {
-        selectionMenuMap_.clear();
-    }
+  ~TextPattern() override;
 
-    virtual const std::list<RefPtr<UINode>>& GetAllChildren() const;
+  SelectionInfo GetSpansInfo(int32_t start, int32_t end, GetSpansMethod method);
+  std::list<ResultObject> GetSpansInfoInStyledString(int32_t start,
+                                                     int32_t end);
 
-    void HandleSelectionChange(int32_t start, int32_t end);
+  virtual int32_t GetTextContentLength();
 
-    CopyOptions GetCopyOptions() const
-    {
-        return copyOption_;
-    }
-    bool CheckClickedOnSpanOrText(RectF textContentRect, const Offset& localLocation);
-
-    // style string
-    void SetSpanItemChildren(const std::list<RefPtr<SpanItem>>& spans)
-    {
-        spans_ = spans;
-    }
-    void SetSpanStringMode(bool isSpanStringMode)
-    {
-        isSpanStringMode_ = isSpanStringMode;
-    }
-    bool GetSpanStringMode() const
-    {
-        return isSpanStringMode_;
-    }
-    void SetStyledString(const RefPtr<SpanString>& value);
-    // select overlay
-    virtual int32_t GetHandleIndex(const Offset& offset) const;
-    std::string GetSelectedText(int32_t start, int32_t end) const;
-    void UpdateSelectionSpanType(int32_t selectStart, int32_t selectEnd);
-    void CalculateHandleOffsetAndShowOverlay(bool isUsingMouse = false);
-    void ResetSelection();
-    bool IsSelectAll();
-    void HandleOnCopy();
-    void HandleOnCopySpanString();
-    virtual void HandleOnSelectAll();
-    void SetTextSelectableMode(TextSelectableMode value);
-
-    OffsetF GetTextPaintOffset() const override
-    {
-        return parentGlobalOffset_;
-    }
-
-    void SetTextResponseType(TextResponseType type)
-    {
-        textResponseType_ = type;
-    }
-
-    bool CheckSelectedTypeChange()
-    {
-        auto changed = selectedType_.has_value() && oldSelectedType_ != selectedType_.value();
-        if (changed) {
-            oldSelectedType_ = selectedType_.value();
-        }
-        return changed;
-    }
-
-    bool IsUsingMouse()
-    {
-        return sourceType_ == SourceType::MOUSE;
-    }
-
-    void OnSensitiveStyleChange(bool isSensitive) override;
-
-    bool IsSetObscured();
-    bool IsSensitiveEnalbe();
-
-    void CopySelectionMenuParams(SelectOverlayInfo& selectInfo)
-    {
-        CopySelectionMenuParams(selectInfo, textResponseType_.value_or(TextResponseType::NONE));
-    }
-
-    void InitCustomSpanPlaceholderInfo(const std::vector<CustomSpanPlaceholderInfo>& customSpanPlaceholder)
-    {
-        customSpanPlaceholder_ = customSpanPlaceholder;
-    }
-
-    std::vector<CustomSpanPlaceholderInfo> GetCustomSpanPlaceholderInfo()
-    {
-        return customSpanPlaceholder_;
-    }
-
-    void ClearCustomSpanPlaceholderInfo()
-    {
-        customSpanPlaceholder_.clear();
-    }
-
-    const std::list<RefPtr<UINode>>& GetChildNodes() const
-    {
-        return childNodes_;
-    }
-
-    // add for capi NODE_TEXT_CONTENT_WITH_STYLED_STRING
-    void SetExternalParagraph(void* paragraph)
-    {
-        externalParagraph_ = paragraph;
-    }
-
-    const std::optional<void*>& GetExternalParagraph()
-    {
-        return externalParagraph_;
-    }
-
-    void SetExternalSpanItem(const std::list<RefPtr<SpanItem>>& spans);
-
-    void SetExternalParagraphStyle(std::optional<ParagraphStyle> paragraphStyle)
-    {
-        externalParagraphStyle_ = paragraphStyle;
-    }
-
-    TextStyle GetTextStyle()
-    {
-        return textStyle_.value_or(TextStyle());
-    }
-
-    std::optional<ParagraphStyle> GetExternalParagraphStyle()
-    {
-        return externalParagraphStyle_;
-    }
-
-    size_t GetLineCount() const override;
-    TextLineMetrics GetLineMetrics(int32_t lineNumber) override;
-    PositionWithAffinity GetGlyphPositionAtCoordinate(int32_t x, int32_t y) override;
-
-    void OnSelectionMenuOptionsUpdate(
-        const NG::OnCreateMenuCallback&& onCreateMenuCallback, const NG::OnMenuItemClickCallback&& onMenuItemClick);
-    void OnFrameNodeChanged(FrameNodeChangeInfoFlag flag) override;
-
-    void UpdateParentGlobalOffset()
-    {
-        parentGlobalOffset_ = GetParentGlobalOffset();
-    }
-
-    void SetPrintInfo(const std::string& area, const OffsetF& paintOffset)
-    {
-        paintInfo_ = area + paintOffset.ToString();
-    }
-
-    void DumpRecord(const std::string& record)
-    {
-        frameRecord_ = record;
-    }
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override;
 
-    void SetIsUserSetResponseRegion(bool isUserSetResponseRegion)
-    {
-        isUserSetResponseRegion_ = isUserSetResponseRegion;
-    }
-
-    void UpdateFontColor(const Color& value);
-    void BeforeCreatePaintWrapper() override;
-    void ChangeHandleHeight(const GestureEvent& event, bool isFirst);
-    void ChangeFirstHandleHeight(const Offset& touchOffset, RectF& handleRect);
-    void ChangeSecondHandleHeight(const Offset& touchOffset, RectF& handleRect);
-    virtual void CalculateDefaultHandleHeight(float& height);
-    uint64_t GetSystemTimestamp()
-    {
-        return static_cast<uint64_t>(
-            std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch())
-                .count());
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<TextLayoutProperty>();
+  }
 
-    void OnTextOverflowChanged();
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    auto textLayoutProperty = GetLayoutProperty<TextLayoutProperty>();
+    if (textLayoutProperty &&
+        textLayoutProperty->GetTextOverflowValue(TextOverflow::CLIP) ==
+            TextOverflow::MARQUEE) {
+      return MakeRefPtr<TextLayoutAlgorithm>(spans_, pManager_,
+                                             isSpanStringMode_, true);
+    } else {
+      return MakeRefPtr<TextLayoutAlgorithm>(spans_, pManager_,
+                                             isSpanStringMode_);
+    }
+  }
+
+  RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override {
+    return MakeRefPtr<TextAccessibilityProperty>();
+  }
+
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<TextEventHub>();
+  }
+
+  bool IsDragging() const { return status_ == Status::DRAGGING; }
+
+  bool IsAtomicNode() const override {
+    auto host = GetHost();
+    CHECK_NULL_RETURN(host, false);
+    return host->GetTag() == V2::SYMBOL_ETS_TAG;
+  }
+
+  bool DefaultSupportDrag() override { return true; }
+
+  void OnModifyDone() override;
+
+  void OnWindowHide() override;
+
+  void OnWindowShow() override;
+
+  void PreCreateLayoutWrapper();
+
+  void BeforeCreateLayoutWrapper() override;
+
+  void AddChildSpanItem(const RefPtr<UINode> &child);
+  void AddImageToSpanItem(const RefPtr<UINode> &child);
+
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::NODE, false};
+  }
+
+  void DumpAdvanceInfo() override;
+
+  void DumpInfo() override;
+  void DumpScaleInfo();
+  void DumpTextEngineInfo();
+
+  TextSelector GetTextSelector() const { return textSelector_; }
+
+  std::string GetTextForDisplay() const { return textForDisplay_; }
+
+  const OffsetF &GetStartOffset() const {
+    return textSelector_.selectionBaseOffset;
+  }
+
+  const OffsetF &GetEndOffset() const {
+    return textSelector_.selectionDestinationOffset;
+  }
+
+  double GetSelectHeight() const { return textSelector_.GetSelectHeight(); }
+
+  void GetGlobalOffset(Offset &offset);
+
+  RectF GetTextContentRect(bool isActualText = false) const override;
+
+  float GetBaselineOffset() const { return baselineOffset_; }
+
+  RefPtr<TextContentModifier> GetContentModifier() { return contentMod_; }
+
+  void SetTextDetectEnable(bool enable) {
+    auto host = GetHost();
+    CHECK_NULL_VOID(host);
+    dataDetectorAdapter_->frameNode_ = host;
+    bool cache = textDetectEnable_;
+    textDetectEnable_ = enable;
+    if (cache != textDetectEnable_) {
+      host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+    }
+  }
+  bool GetTextDetectEnable() { return textDetectEnable_; }
+  void SetTextDetectTypes(const std::string &types) {
+    dataDetectorAdapter_->SetTextDetectTypes(types);
+  }
+  std::string GetTextDetectTypes() {
+    return dataDetectorAdapter_->textDetectTypes_;
+  }
+  RefPtr<DataDetectorAdapter> GetDataDetectorAdapter() {
+    return dataDetectorAdapter_;
+  }
+  const std::map<int32_t, AISpan> &GetAISpanMap() {
+    return dataDetectorAdapter_->aiSpanMap_;
+  }
+  const std::string &GetTextForAI() { return dataDetectorAdapter_->textForAI_; }
+  void SetOnResult(std::function<void(const std::string &)> &&onResult) {
+    dataDetectorAdapter_->onResult_ = std::move(onResult);
+  }
+  TextDataDetectResult GetTextDetectResult() {
+    return dataDetectorAdapter_->textDetectResult_;
+  }
+  void SetTextDetectConfig(const TextDetectConfig &textDetectConfig) {
+    dataDetectorAdapter_->SetTextDetectTypes(textDetectConfig.types);
+    dataDetectorAdapter_->onResult_ = std::move(textDetectConfig.onResult);
+    dataDetectorAdapter_->entityColor_ = textDetectConfig.entityColor;
+    dataDetectorAdapter_->entityDecorationType_ =
+        textDetectConfig.entityDecorationType;
+    dataDetectorAdapter_->entityDecorationColor_ =
+        textDetectConfig.entityDecorationColor;
+    dataDetectorAdapter_->entityDecorationStyle_ =
+        textDetectConfig.entityDecorationStyle;
+    auto textDetectConfigCache = dataDetectorAdapter_->textDetectConfigStr_;
+    dataDetectorAdapter_->textDetectConfigStr_ = textDetectConfig.ToString();
+    if (textDetectConfigCache != dataDetectorAdapter_->textDetectConfigStr_) {
+      auto host = GetHost();
+      CHECK_NULL_VOID(host);
+      host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+    }
+  }
+  void ModifyAISpanStyle(TextStyle &aiSpanStyle) {
+    TextDetectConfig textDetectConfig;
+    aiSpanStyle.SetTextColor(dataDetectorAdapter_->entityColor_.value_or(
+        textDetectConfig.entityColor));
+    aiSpanStyle.SetTextDecoration(
+        dataDetectorAdapter_->entityDecorationType_.value_or(
+            textDetectConfig.entityDecorationType));
+    aiSpanStyle.SetTextDecorationColor(
+        dataDetectorAdapter_->entityDecorationColor_.value_or(
+            textDetectConfig.entityColor));
+    aiSpanStyle.SetTextDecorationStyle(
+        dataDetectorAdapter_->entityDecorationStyle_.value_or(
+            textDetectConfig.entityDecorationStyle));
+  }
+
+  void OnVisibleChange(bool isVisible) override;
+
+  std::list<RefPtr<SpanItem>> GetSpanItemChildren() { return spans_; }
+
+  int32_t GetDisplayWideTextLength() {
+    return StringUtils::ToWstring(textForDisplay_).length();
+  }
+
+  // ===========================================================
+  // TextDragBase implementations
+
+  bool IsTextArea() const override { return false; }
+
+  const RectF &GetTextRect() override { return contentRect_; }
+  float GetLineHeight() const override;
+
+  std::vector<RectF> GetTextBoxes() override;
+  OffsetF GetParentGlobalOffset() const override;
+
+  const RefPtr<FrameNode> &MoveDragNode() override { return dragNode_; }
+
+  const RefPtr<Paragraph> &GetDragParagraph() const override {
+    return pManager_->GetParagraphs().front().paragraph;
+  }
+
+  bool CloseKeyboard(bool /* forceClose */) override { return true; }
+  virtual void CloseSelectOverlay() override;
+  void CloseSelectOverlay(bool animation);
+  void CreateHandles() override;
+  bool BetweenSelectedPosition(const Offset &globalOffset) override;
+
+  // end of TextDragBase implementations
+  // ===========================================================
+
+  void InitSurfaceChangedCallback();
+  void InitSurfacePositionChangedCallback();
+  virtual void HandleSurfaceChanged(int32_t newWidth, int32_t newHeight,
+                                    int32_t prevWidth, int32_t prevHeight);
+  virtual void HandleSurfacePositionChanged(int32_t posX, int32_t posY){};
+  bool HasSurfaceChangedCallback() {
+    return surfaceChangedCallbackId_.has_value();
+  }
+  void UpdateSurfaceChangedCallbackId(int32_t id) {
+    surfaceChangedCallbackId_ = id;
+  }
+
+  bool HasSurfacePositionChangedCallback() {
+    return surfacePositionChangedCallbackId_.has_value();
+  }
+  void UpdateSurfacePositionChangedCallbackId(int32_t id) {
+    surfacePositionChangedCallbackId_ = id;
+  }
+
+  void SetOnClickEvent(GestureEventFunc &&onClick) {
+    onClick_ = std::move(onClick);
+  }
+  virtual void OnColorConfigurationUpdate() override;
+
+  NG::DragDropInfo OnDragStart(const RefPtr<Ace::DragEvent> &event,
+                               const std::string &extraParams);
+  DragDropInfo OnDragStartNoChild(const RefPtr<Ace::DragEvent> &event,
+                                  const std::string &extraParams);
+  void InitDragEvent();
+  void UpdateSpanItemDragStatus(const std::list<ResultObject> &resultObjects,
+                                bool IsDragging);
+  void OnDragMove(const RefPtr<Ace::DragEvent> &event);
+  virtual std::function<void(Offset)> GetThumbnailCallback();
+  std::list<ResultObject> dragResultObjects_;
+  std::list<ResultObject> recoverDragResultObjects_;
+  std::vector<RefPtr<SpanItem>> dragSpanItems_;
+  void OnDragEnd(const RefPtr<Ace::DragEvent> &event);
+  void OnDragEndNoChild(const RefPtr<Ace::DragEvent> &event);
+  void CloseOperate();
+  virtual void AddUdmfData(const RefPtr<Ace::DragEvent> &event);
+  void ProcessNormalUdmfData(const RefPtr<UnifiedData> &unifiedData);
+  void AddPixelMapToUdmfData(const RefPtr<PixelMap> &pixelMap,
+                             const RefPtr<UnifiedData> &unifiedData);
+  std::string GetSelectedSpanText(std::wstring value, int32_t start,
+                                  int32_t end) const;
+
+  TextStyleResult GetTextStyleObject(const RefPtr<SpanNode> &node);
+  SymbolSpanStyle GetSymbolSpanStyleObject(const RefPtr<SpanNode> &node);
+  RefPtr<UINode> GetChildByIndex(int32_t index) const;
+  RefPtr<SpanItem> GetSpanItemByIndex(int32_t index) const;
+  ResultObject GetTextResultObject(RefPtr<UINode> uinode, int32_t index,
+                                   int32_t start, int32_t end);
+  virtual void SetResultObjectText(ResultObject &resultObject,
+                                   const RefPtr<SpanItem> &spanItem);
+  ResultObject GetSymbolSpanResultObject(RefPtr<UINode> uinode, int32_t index,
+                                         int32_t start, int32_t end);
+  ResultObject GetImageResultObject(RefPtr<UINode> uinode, int32_t index,
+                                    int32_t start, int32_t end);
+  std::string GetFontInJson() const;
+
+  const std::vector<std::string> &GetDragContents() const {
+    return dragContents_;
+  }
+
+  void InitSpanImageLayout(const std::vector<int32_t> &placeholderIndex,
+                           const std::vector<RectF> &rectsForPlaceholders,
+                           OffsetF contentOffset) override {
+    placeholderIndex_ = placeholderIndex;
+    imageOffset_ = contentOffset;
+    rectsForPlaceholders_ = rectsForPlaceholders;
+  }
+
+  const std::vector<int32_t> &GetPlaceHolderIndex() {
+    return placeholderIndex_;
+  }
+
+  const std::vector<RectF> &GetRectsForPlaceholders() {
+    return rectsForPlaceholders_;
+  }
+
+  OffsetF GetContentOffset() override { return imageOffset_; }
+
+  bool IsMeasureBoundary() const override { return isMeasureBoundary_; }
+
+  void SetIsMeasureBoundary(bool isMeasureBoundary) {
+    isMeasureBoundary_ = isMeasureBoundary;
+  }
+
+  void SetIsCustomFont(bool isCustomFont) { isCustomFont_ = isCustomFont; }
+
+  bool GetIsCustomFont() { return isCustomFont_; }
+
+  void SetImageSpanNodeList(std::vector<WeakPtr<FrameNode>> imageNodeList) {
+    imageNodeList_ = imageNodeList;
+  }
+
+  std::vector<WeakPtr<FrameNode>> GetImageSpanNodeList() {
+    return imageNodeList_;
+  }
+  // Deprecated: Use the TextSelectOverlay::ProcessOverlay() instead.
+  // It is currently used by RichEditorPattern.
+  virtual void UpdateSelectOverlayOrCreate(SelectOverlayInfo &selectInfo,
+                                           bool animation = false);
+  // Deprecated: Use the TextSelectOverlay::CheckHandleVisible() instead.
+  // It is currently used by RichEditorPattern.
+  virtual void CheckHandles(SelectHandleInfo &handleInfo){};
+  OffsetF GetDragUpperLeftCoordinates() override;
+  void SetTextSelection(int32_t selectionStart, int32_t selectionEnd);
+
+  // Deprecated: Use the TextSelectOverlay::OnHandleMove() instead.
+  // It is currently used by RichEditorPattern.
+  void OnHandleMove(const RectF &handleRect, bool isFirstHandle) override;
+
+  virtual std::list<ParagraphManager::ParagraphInfo> GetParagraphs() const {
+    std::list<ParagraphManager::ParagraphInfo> res;
+    CHECK_NULL_RETURN(pManager_, res);
+    return pManager_->GetParagraphs();
+  }
+
+  const RefPtr<ParagraphManager> &GetParagraphManager() const {
+    return pManager_;
+  }
+
+  void MarkContentChange() { contChange_ = true; }
+
+  void ResetContChange() { contChange_ = false; }
+
+  bool GetContChange() const { return contChange_; }
+
+  bool GetShowSelect() const { return showSelect_; }
+
+  int32_t GetRecoverStart() const { return recoverStart_; }
+
+  int32_t GetRecoverEnd() const { return recoverEnd_; }
+
+  void OnHandleAreaChanged() override;
+  void RemoveAreaChangeInner();
+
+  void ResetDragOption() override {
+    CloseSelectOverlay();
+    ResetSelection();
+  }
+
+  virtual bool NeedShowAIDetect();
+
+  int32_t GetDragRecordSize() override { return dragRecordSize_; }
+
+  void ResetDragRecordSize(int32_t size) { dragRecordSize_ = size; }
+
+  void BindSelectionMenu(TextSpanType spanType, TextResponseType responseType,
+                         std::function<void()> &menuBuilder,
+                         std::function<void(int32_t, int32_t)> &onAppear,
+                         std::function<void()> &onDisappear);
+
+  void SetTextController(const RefPtr<TextController> &controller) {
+    textController_ = controller;
+  }
+
+  const RefPtr<TextController> &GetTextController() { return textController_; }
+
+  void CloseSelectionMenu();
+
+  void ClearSelectionMenu() { selectionMenuMap_.clear(); }
+
+  virtual const std::list<RefPtr<UINode>> &GetAllChildren() const;
+
+  void HandleSelectionChange(int32_t start, int32_t end);
+
+  CopyOptions GetCopyOptions() const { return copyOption_; }
+  bool CheckClickedOnSpanOrText(RectF textContentRect,
+                                const Offset &localLocation);
+
+  // style string
+  void SetSpanItemChildren(const std::list<RefPtr<SpanItem>> &spans) {
+    spans_ = spans;
+  }
+  void SetSpanStringMode(bool isSpanStringMode) {
+    isSpanStringMode_ = isSpanStringMode;
+  }
+  bool GetSpanStringMode() const { return isSpanStringMode_; }
+  void SetStyledString(const RefPtr<SpanString> &value);
+  // select overlay
+  virtual int32_t GetHandleIndex(const Offset &offset) const;
+  std::string GetSelectedText(int32_t start, int32_t end) const;
+  void UpdateSelectionSpanType(int32_t selectStart, int32_t selectEnd);
+  void CalculateHandleOffsetAndShowOverlay(bool isUsingMouse = false);
+  void ResetSelection();
+  bool IsSelectAll();
+  void HandleOnCopy();
+  void HandleOnCopySpanString();
+  virtual void HandleOnSelectAll();
+  void SetTextSelectableMode(TextSelectableMode value);
+
+  OffsetF GetTextPaintOffset() const override { return parentGlobalOffset_; }
+
+  void SetTextResponseType(TextResponseType type) { textResponseType_ = type; }
+
+  bool CheckSelectedTypeChange() {
+    auto changed =
+        selectedType_.has_value() && oldSelectedType_ != selectedType_.value();
+    if (changed) {
+      oldSelectedType_ = selectedType_.value();
+    }
+    return changed;
+  }
+
+  bool IsUsingMouse() { return sourceType_ == SourceType::MOUSE; }
+
+  void OnSensitiveStyleChange(bool isSensitive) override;
+
+  bool IsSetObscured();
+  bool IsSensitiveEnalbe();
+
+  void CopySelectionMenuParams(SelectOverlayInfo &selectInfo) {
+    CopySelectionMenuParams(selectInfo,
+                            textResponseType_.value_or(TextResponseType::NONE));
+  }
+
+  void InitCustomSpanPlaceholderInfo(
+      const std::vector<CustomSpanPlaceholderInfo> &customSpanPlaceholder) {
+    customSpanPlaceholder_ = customSpanPlaceholder;
+  }
+
+  std::vector<CustomSpanPlaceholderInfo> GetCustomSpanPlaceholderInfo() {
+    return customSpanPlaceholder_;
+  }
+
+  void ClearCustomSpanPlaceholderInfo() { customSpanPlaceholder_.clear(); }
+
+  const std::list<RefPtr<UINode>> &GetChildNodes() const { return childNodes_; }
+
+  // add for capi NODE_TEXT_CONTENT_WITH_STYLED_STRING
+  void SetExternalParagraph(void *paragraph) { externalParagraph_ = paragraph; }
+
+  const std::optional<void *> &GetExternalParagraph() {
+    return externalParagraph_;
+  }
+
+  void SetExternalSpanItem(const std::list<RefPtr<SpanItem>> &spans);
+
+  void SetExternalParagraphStyle(std::optional<ParagraphStyle> paragraphStyle) {
+    externalParagraphStyle_ = paragraphStyle;
+  }
+
+  TextStyle GetTextStyle() { return textStyle_.value_or(TextStyle()); }
+
+  std::optional<ParagraphStyle> GetExternalParagraphStyle() {
+    return externalParagraphStyle_;
+  }
+
+  size_t GetLineCount() const override;
+  TextLineMetrics GetLineMetrics(int32_t lineNumber) override;
+  PositionWithAffinity GetGlyphPositionAtCoordinate(int32_t x,
+                                                    int32_t y) override;
+
+  void OnSelectionMenuOptionsUpdate(
+      const NG::OnCreateMenuCallback &&onCreateMenuCallback,
+      const NG::OnMenuItemClickCallback &&onMenuItemClick);
+  void OnFrameNodeChanged(FrameNodeChangeInfoFlag flag) override;
+
+  void UpdateParentGlobalOffset() {
+    parentGlobalOffset_ = GetParentGlobalOffset();
+  }
+
+  void SetPrintInfo(const std::string &area, const OffsetF &paintOffset) {
+    paintInfo_ = area + paintOffset.ToString();
+  }
+
+  void DumpRecord(const std::string &record) { frameRecord_ = record; }
+
+  void SetIsUserSetResponseRegion(bool isUserSetResponseRegion) {
+    isUserSetResponseRegion_ = isUserSetResponseRegion;
+  }
+
+  void UpdateFontColor(const Color &value);
+  void BeforeCreatePaintWrapper() override;
+  void ChangeHandleHeight(const GestureEvent &event, bool isFirst);
+  void ChangeFirstHandleHeight(const Offset &touchOffset, RectF &handleRect);
+  void ChangeSecondHandleHeight(const Offset &touchOffset, RectF &handleRect);
+  virtual void CalculateDefaultHandleHeight(float &height);
+  uint64_t GetSystemTimestamp() {
+    return static_cast<uint64_t>(
+        std::chrono::duration_cast<std::chrono::milliseconds>(
+            std::chrono::system_clock::now().time_since_epoch())
+            .count());
+  }
+
+  void OnTextOverflowChanged();
 
 protected:
-    void OnAttachToFrameNode() override;
-    void OnDetachFromFrameNode(FrameNode* node) override;
-    void OnAfterModifyDone() override;
-    virtual bool ClickAISpan(const PointF& textOffset, const AISpan& aiSpan);
-    void InitMouseEvent();
-    void RecoverSelection();
-    virtual void HandleOnCameraInput() {};
-    void InitSelection(const Offset& pos);
-    void HandleLongPress(GestureEvent& info);
-    void HandleClickEvent(GestureEvent& info);
-    void HandleSingleClickEvent(GestureEvent& info);
-    void HandleClickAISpanEvent(const PointF& info);
-    void HandleSpanSingleClickEvent(GestureEvent& info, RectF textContentRect, bool& isClickOnSpan);
-    void HandleDoubleClickEvent(GestureEvent& info);
-    void CheckOnClickEvent(GestureEvent& info);
-    bool ShowAIEntityMenu(const AISpan& aiSpan, const CalculateHandleFunc& calculateHandleFunc = nullptr,
-        const ShowSelectOverlayFunc& showSelectOverlayFunc = nullptr);
-    void SetOnClickMenu(const AISpan& aiSpan, const CalculateHandleFunc& calculateHandleFunc,
-        const ShowSelectOverlayFunc& showSelectOverlayFunc);
-    bool IsDraggable(const Offset& localOffset);
-    virtual void InitClickEvent(const RefPtr<GestureEventHub>& gestureHub);
-    void ShowSelectOverlay(const OverlayRequest& = OverlayRequest());
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
-    std::wstring GetWideText() const;
-    void CalcCaretMetricsByPosition(
-        int32_t extent, CaretMetricsF& caretCaretMetric, TextAffinity textAffinity = TextAffinity::DOWNSTREAM);
-    void UpdateSelectionType(const SelectionInfo& selection);
-    void CopyBindSelectionMenuParams(SelectOverlayInfo& selectInfo, std::shared_ptr<SelectionMenuParams> menuParams);
-    bool IsSelectedBindSelectionMenu();
-    bool CalculateClickedSpanPosition(const PointF& textOffset);
-    void HiddenMenu();
-    std::shared_ptr<SelectionMenuParams> GetMenuParams(TextSpanType type, TextResponseType responseType);
-    bool MaxLinesZero();
-    void AddUdmfTxtPreProcessor(const ResultObject src, ResultObject& result, bool isAppend);
-    void InitKeyEvent();
-    bool HandleKeyEvent(const KeyEvent& keyEvent);
-    void HandleOnSelect(KeyCode code);
-    void HandleSelectionUp();
-    void HandleSelectionDown();
-    void HandleSelection(bool isEmojiStart, int32_t end);
-    double GetTextHeight(int32_t index, bool isNextLine);
-    int32_t GetActualTextLength();
-    bool IsSelectableAndCopy();
-    void SetResponseRegion(const SizeF& frameSize, const SizeF& boundsSize);
+  void OnAttachToFrameNode() override;
+  void OnDetachFromFrameNode(FrameNode *node) override;
+  void OnAfterModifyDone() override;
+  virtual bool ClickAISpan(const PointF &textOffset, const AISpan &aiSpan);
+  void InitMouseEvent();
+  void RecoverSelection();
+  virtual void HandleOnCameraInput(){};
+  void InitSelection(const Offset &pos);
+  void HandleLongPress(GestureEvent &info);
+  void HandleClickEvent(GestureEvent &info);
+  void HandleSingleClickEvent(GestureEvent &info);
+  void HandleClickAISpanEvent(const PointF &info);
+  void HandleSpanSingleClickEvent(GestureEvent &info, RectF textContentRect,
+                                  bool &isClickOnSpan);
+  void HandleDoubleClickEvent(GestureEvent &info);
+  void CheckOnClickEvent(GestureEvent &info);
+  bool ShowAIEntityMenu(
+      const AISpan &aiSpan,
+      const CalculateHandleFunc &calculateHandleFunc = nullptr,
+      const ShowSelectOverlayFunc &showSelectOverlayFunc = nullptr);
+  void SetOnClickMenu(const AISpan &aiSpan,
+                      const CalculateHandleFunc &calculateHandleFunc,
+                      const ShowSelectOverlayFunc &showSelectOverlayFunc);
+  bool IsDraggable(const Offset &localOffset);
+  virtual void InitClickEvent(const RefPtr<GestureEventHub> &gestureHub);
+  void ShowSelectOverlay(const OverlayRequest & = OverlayRequest());
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
+  std::wstring GetWideText() const;
+  void CalcCaretMetricsByPosition(
+      int32_t extent, CaretMetricsF &caretCaretMetric,
+      TextAffinity textAffinity = TextAffinity::DOWNSTREAM);
+  void UpdateSelectionType(const SelectionInfo &selection);
+  void
+  CopyBindSelectionMenuParams(SelectOverlayInfo &selectInfo,
+                              std::shared_ptr<SelectionMenuParams> menuParams);
+  bool IsSelectedBindSelectionMenu();
+  bool CalculateClickedSpanPosition(const PointF &textOffset);
+  void HiddenMenu();
+  std::shared_ptr<SelectionMenuParams>
+  GetMenuParams(TextSpanType type, TextResponseType responseType);
+  bool MaxLinesZero();
+  void AddUdmfTxtPreProcessor(const ResultObject src, ResultObject &result,
+                              bool isAppend);
+  void InitKeyEvent();
+  bool HandleKeyEvent(const KeyEvent &keyEvent);
+  void HandleOnSelect(KeyCode code);
+  void HandleSelectionUp();
+  void HandleSelectionDown();
+  void HandleSelection(bool isEmojiStart, int32_t end);
+  double GetTextHeight(int32_t index, bool isNextLine);
+  int32_t GetActualTextLength();
+  bool IsSelectableAndCopy();
+  void SetResponseRegion(const SizeF &frameSize, const SizeF &boundsSize);
 
-    virtual bool CanStartAITask()
-    {
-        auto textLayoutProperty = GetLayoutProperty<TextLayoutProperty>();
-        if (textLayoutProperty) {
-            return textDetectEnable_ && enabled_ &&
-                   textLayoutProperty->GetTextOverflowValue(TextOverflow::CLIP) != TextOverflow::MARQUEE;
-        } else {
-            return textDetectEnable_ && enabled_;
-        }
-    };
-
-    void OnAttachToMainTree() override
-    {
-        isDetachFromMainTree_ = false;
+  virtual bool CanStartAITask() {
+    auto textLayoutProperty = GetLayoutProperty<TextLayoutProperty>();
+    if (textLayoutProperty) {
+      return textDetectEnable_ && enabled_ &&
+             textLayoutProperty->GetTextOverflowValue(TextOverflow::CLIP) !=
+                 TextOverflow::MARQUEE;
+    } else {
+      return textDetectEnable_ && enabled_;
     }
+  };
 
-    void OnDetachFromMainTree() override
-    {
-        isDetachFromMainTree_ = true;
-    }
-    bool IsEnabled();
+  void OnAttachToMainTree() override { isDetachFromMainTree_ = false; }
 
-    int32_t GetTouchIndex(const OffsetF& offset) override;
-    void OnTextGestureSelectionUpdate(int32_t start, int32_t end, const TouchEventInfo& info) override;
-    void OnTextGenstureSelectionEnd() override;
+  void OnDetachFromMainTree() override { isDetachFromMainTree_ = true; }
+  bool IsEnabled();
 
-    bool enabled_ = true;
-    Status status_ = Status::NONE;
-    bool contChange_ = false;
-    int32_t recoverStart_ = 0;
-    int32_t recoverEnd_ = 0;
-    bool mouseEventInitialized_ = false;
-    bool panEventInitialized_ = false;
-    bool clickEventInitialized_ = false;
-    bool touchEventInitialized_ = false;
-    bool isSpanStringMode_ = false;
-    RefPtr<MutableSpanString> styledString_ = MakeRefPtr<MutableSpanString>("");
-    bool keyEventInitialized_ = false;
+  int32_t GetTouchIndex(const OffsetF &offset) override;
+  void OnTextGestureSelectionUpdate(int32_t start, int32_t end,
+                                    const TouchEventInfo &info) override;
+  void OnTextGenstureSelectionEnd() override;
 
-    RefPtr<FrameNode> dragNode_;
-    RefPtr<LongPressEvent> longPressEvent_;
-    // Deprecated: Use the selectOverlay_ instead.
-    RefPtr<SelectOverlayProxy> selectOverlayProxy_;
-    RefPtr<Clipboard> clipboard_;
-    RefPtr<TextContentModifier> contentMod_;
-    RefPtr<TextOverlayModifier> overlayMod_;
-    CopyOptions copyOption_ = CopyOptions::None;
+  bool enabled_ = true;
+  Status status_ = Status::NONE;
+  bool contChange_ = false;
+  int32_t recoverStart_ = 0;
+  int32_t recoverEnd_ = 0;
+  bool mouseEventInitialized_ = false;
+  bool panEventInitialized_ = false;
+  bool clickEventInitialized_ = false;
+  bool touchEventInitialized_ = false;
+  bool isSpanStringMode_ = false;
+  RefPtr<MutableSpanString> styledString_ = MakeRefPtr<MutableSpanString>("");
+  bool keyEventInitialized_ = false;
 
-    std::string textForDisplay_;
-    std::string paintInfo_ = "NA";
-    std::string frameRecord_ = "NA";
-    std::optional<TextStyle> textStyle_;
-    std::list<RefPtr<SpanItem>> spans_;
-    mutable std::list<RefPtr<UINode>> childNodes_;
-    float baselineOffset_ = 0.0f;
-    int32_t placeholderCount_ = 0;
-    SelectMenuInfo selectMenuInfo_;
-    std::vector<RectF> dragBoxes_;
-    std::map<std::pair<TextSpanType, TextResponseType>, std::shared_ptr<SelectionMenuParams>> selectionMenuMap_;
-    std::optional<TextSpanType> selectedType_;
-    SourceType sourceType_ = SourceType::NONE;
+  RefPtr<FrameNode> dragNode_;
+  RefPtr<LongPressEvent> longPressEvent_;
+  // Deprecated: Use the selectOverlay_ instead.
+  RefPtr<SelectOverlayProxy> selectOverlayProxy_;
+  RefPtr<Clipboard> clipboard_;
+  RefPtr<TextContentModifier> contentMod_;
+  RefPtr<TextOverlayModifier> overlayMod_;
+  CopyOptions copyOption_ = CopyOptions::None;
 
-    // properties for AI
-    bool textDetectEnable_ = false;
-    RefPtr<DataDetectorAdapter> dataDetectorAdapter_ = MakeRefPtr<DataDetectorAdapter>();
+  std::string textForDisplay_;
+  std::string paintInfo_ = "NA";
+  std::string frameRecord_ = "NA";
+  std::optional<TextStyle> textStyle_;
+  std::list<RefPtr<SpanItem>> spans_;
+  mutable std::list<RefPtr<UINode>> childNodes_;
+  float baselineOffset_ = 0.0f;
+  int32_t placeholderCount_ = 0;
+  SelectMenuInfo selectMenuInfo_;
+  std::vector<RectF> dragBoxes_;
+  std::map<std::pair<TextSpanType, TextResponseType>,
+           std::shared_ptr<SelectionMenuParams>>
+      selectionMenuMap_;
+  std::optional<TextSpanType> selectedType_;
+  SourceType sourceType_ = SourceType::NONE;
 
-    OffsetF parentGlobalOffset_;
-    std::optional<TextResponseType> textResponseType_;
+  // properties for AI
+  bool textDetectEnable_ = false;
+  RefPtr<DataDetectorAdapter> dataDetectorAdapter_ =
+      MakeRefPtr<DataDetectorAdapter>();
+
+  OffsetF parentGlobalOffset_;
+  std::optional<TextResponseType> textResponseType_;
 
 private:
-    void InitLongPressEvent(const RefPtr<GestureEventHub>& gestureHub);
-    void HandleSpanLongPressEvent(GestureEvent& info);
-    void HandleMouseEvent(const MouseInfo& info);
-    void OnHandleTouchUp();
-    void InitTouchEvent();
-    void HandleTouchEvent(const TouchEventInfo& info);
-    void UpdateChildProperty(const RefPtr<SpanNode>& child) const;
-    void ActSetSelection(int32_t start, int32_t end);
-    bool IsShowHandle();
-    void SetAccessibilityAction();
-    void CollectSpanNodes(std::stack<SpanNodeInfo> nodes, bool& isSpanHasClick);
-    void CollectTextSpanNodes(const RefPtr<SpanNode>& child, bool& isSpanHasClick);
-    void UpdateContainerChildren(const RefPtr<UINode>& parent, const RefPtr<UINode>& child);
-    RefPtr<RenderContext> GetRenderContext();
-    void ProcessBoundRectByTextShadow(RectF& rect);
-    void FireOnSelectionChange(int32_t start, int32_t end);
-    void HandleMouseLeftButton(const MouseInfo& info, const Offset& textOffset);
-    void HandleMouseRightButton(const MouseInfo& info, const Offset& textOffset);
-    void HandleMouseLeftPressAction(const MouseInfo& info, const Offset& textOffset);
-    void HandleMouseLeftReleaseAction(const MouseInfo& info, const Offset& textOffset);
-    void HandleMouseLeftMoveAction(const MouseInfo& info, const Offset& textOffset);
-    void InitSpanItem(std::stack<SpanNodeInfo> nodes);
-    int32_t GetSelectionSpanItemIndex(const MouseInfo& info);
-    void CopySelectionMenuParams(SelectOverlayInfo& selectInfo, TextResponseType responseType);
-    void ProcessBoundRectByTextMarquee(RectF& rect);
-    ResultObject GetBuilderResultObject(RefPtr<UINode> uiNode, int32_t index, int32_t start, int32_t end);
-    void CreateModifier();
-    bool DidExceedMaxLines() const override;
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
-    void ProcessOverlayAfterLayout();
-    // SpanString
-    void MountImageNode(const RefPtr<ImageSpanItem>& imageItem);
-    ImageSourceInfo CreateImageSourceInfo(const ImageSpanOptions& options);
-    void ProcessSpanString();
-    // to check if drag is in progress
-    void SetCurrentDragTool(SourceTool tool)
-    {
-        lastDragTool_ = tool;
-    }
+  void InitLongPressEvent(const RefPtr<GestureEventHub> &gestureHub);
+  void HandleSpanLongPressEvent(GestureEvent &info);
+  void HandleMouseEvent(const MouseInfo &info);
+  void OnHandleTouchUp();
+  void InitTouchEvent();
+  void HandleTouchEvent(const TouchEventInfo &info);
+  void UpdateChildProperty(const RefPtr<SpanNode> &child) const;
+  void ActSetSelection(int32_t start, int32_t end);
+  bool IsShowHandle();
+  void SetAccessibilityAction();
+  void CollectSpanNodes(std::stack<SpanNodeInfo> nodes, bool &isSpanHasClick);
+  void CollectTextSpanNodes(const RefPtr<SpanNode> &child,
+                            bool &isSpanHasClick);
+  void UpdateContainerChildren(const RefPtr<UINode> &parent,
+                               const RefPtr<UINode> &child);
+  RefPtr<RenderContext> GetRenderContext();
+  void ProcessBoundRectByTextShadow(RectF &rect);
+  void FireOnSelectionChange(int32_t start, int32_t end);
+  void HandleMouseLeftButton(const MouseInfo &info, const Offset &textOffset);
+  void HandleMouseRightButton(const MouseInfo &info, const Offset &textOffset);
+  void HandleMouseLeftPressAction(const MouseInfo &info,
+                                  const Offset &textOffset);
+  void HandleMouseLeftReleaseAction(const MouseInfo &info,
+                                    const Offset &textOffset);
+  void HandleMouseLeftMoveAction(const MouseInfo &info,
+                                 const Offset &textOffset);
+  void InitSpanItem(std::stack<SpanNodeInfo> nodes);
+  int32_t GetSelectionSpanItemIndex(const MouseInfo &info);
+  void CopySelectionMenuParams(SelectOverlayInfo &selectInfo,
+                               TextResponseType responseType);
+  void ProcessBoundRectByTextMarquee(RectF &rect);
+  ResultObject GetBuilderResultObject(RefPtr<UINode> uiNode, int32_t index,
+                                      int32_t start, int32_t end);
+  void CreateModifier();
+  bool DidExceedMaxLines() const override;
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
+  void ProcessOverlayAfterLayout();
+  // SpanString
+  void MountImageNode(const RefPtr<ImageSpanItem> &imageItem);
+  ImageSourceInfo CreateImageSourceInfo(const ImageSpanOptions &options);
+  void ProcessSpanString();
+  // to check if drag is in progress
+  void SetCurrentDragTool(SourceTool tool) { lastDragTool_ = tool; }
 
-    std::optional<RenderContext::ContextParam> GetContextParam() const override
-    {
-        return RenderContext::ContextParam { RenderContext::ContextType::CANVAS };
-    }
+  std::optional<RenderContext::ContextParam> GetContextParam() const override {
+    return RenderContext::ContextParam{RenderContext::ContextType::CANVAS};
+  }
 
-    SourceTool GetCurrentDragTool() const
-    {
-        return lastDragTool_;
-    }
-    Offset ConvertGlobalToLocalOffset(const Offset& globalOffset);
-    Offset ConvertLocalOffsetToParagraphOffset(const Offset& offset);
-    void ProcessMarqueeVisibleAreaCallback();
-    void ParseOriText(const std::string& currentText);
-    bool IsMarqueeOverflow() const;
+  SourceTool GetCurrentDragTool() const { return lastDragTool_; }
+  Offset ConvertGlobalToLocalOffset(const Offset &globalOffset);
+  Offset ConvertLocalOffsetToParagraphOffset(const Offset &offset);
+  void ProcessMarqueeVisibleAreaCallback();
+  void ParseOriText(const std::string &currentText);
+  bool IsMarqueeOverflow() const;
 
-    bool isMeasureBoundary_ = false;
-    bool isMousePressed_ = false;
-    bool leftMousePressed_ = false;
-    bool isCustomFont_ = false;
-    bool blockPress_ = false;
-    bool isDoubleClick_ = false;
-    bool isSensitive_ = false;
-    int32_t clickedSpanPosition_ = -1;
+  bool isMeasureBoundary_ = false;
+  bool isMousePressed_ = false;
+  bool leftMousePressed_ = false;
+  bool isCustomFont_ = false;
+  bool blockPress_ = false;
+  bool isDoubleClick_ = false;
+  bool isSensitive_ = false;
+  int32_t clickedSpanPosition_ = -1;
 
-    RefPtr<ParagraphManager> pManager_;
-    std::vector<int32_t> placeholderIndex_;
-    std::vector<int32_t> customSpanIndex_;
-    std::vector<RectF> rectsForPlaceholders_;
-    OffsetF imageOffset_;
+  RefPtr<ParagraphManager> pManager_;
+  std::vector<int32_t> placeholderIndex_;
+  std::vector<int32_t> customSpanIndex_;
+  std::vector<RectF> rectsForPlaceholders_;
+  OffsetF imageOffset_;
 
-    OffsetF contentOffset_;
-    GestureEventFunc onClick_;
-    RefPtr<DragWindow> dragWindow_;
-    RefPtr<DragDropProxy> dragDropProxy_;
-    std::optional<int32_t> surfaceChangedCallbackId_;
-    SourceTool lastDragTool_ = SourceTool::UNKNOWN;
-    std::optional<int32_t> surfacePositionChangedCallbackId_;
-    int32_t dragRecordSize_ = -1;
-    RefPtr<TextController> textController_;
-    TextSpanType oldSelectedType_ = TextSpanType::NONE;
-    bool isShowMenu_ = true;
-    RefPtr<TextSelectOverlay> selectOverlay_;
-    std::vector<WeakPtr<FrameNode>> imageNodeList_;
-    bool isDetachFromMainTree_ = false;
-    std::vector<CustomSpanPlaceholderInfo> customSpanPlaceholder_;
-    std::optional<void*> externalParagraph_;
-    std::optional<ParagraphStyle> externalParagraphStyle_;
-    bool isUserSetResponseRegion_ = false;
-    RefPtr<MultipleClickRecognizer> multipleClickRecognizer_ = MakeRefPtr<MultipleClickRecognizer>();
-    WeakPtr<PipelineContext> pipeline_;
-    ACE_DISALLOW_COPY_AND_MOVE(TextPattern);
+  OffsetF contentOffset_;
+  GestureEventFunc onClick_;
+  RefPtr<DragWindow> dragWindow_;
+  RefPtr<DragDropProxy> dragDropProxy_;
+  std::optional<int32_t> surfaceChangedCallbackId_;
+  SourceTool lastDragTool_ = SourceTool::UNKNOWN;
+  std::optional<int32_t> surfacePositionChangedCallbackId_;
+  int32_t dragRecordSize_ = -1;
+  RefPtr<TextController> textController_;
+  TextSpanType oldSelectedType_ = TextSpanType::NONE;
+  bool isShowMenu_ = true;
+  RefPtr<TextSelectOverlay> selectOverlay_;
+  std::vector<WeakPtr<FrameNode>> imageNodeList_;
+  bool isDetachFromMainTree_ = false;
+  std::vector<CustomSpanPlaceholderInfo> customSpanPlaceholder_;
+  std::optional<void *> externalParagraph_;
+  std::optional<ParagraphStyle> externalParagraphStyle_;
+  bool isUserSetResponseRegion_ = false;
+  RefPtr<MultipleClickRecognizer> multipleClickRecognizer_ =
+      MakeRefPtr<MultipleClickRecognizer>();
+  WeakPtr<PipelineContext> pipeline_;
+  ACE_DISALLOW_COPY_AND_MOVE(TextPattern);
 };
 } // namespace OHOS::Ace::NG
 

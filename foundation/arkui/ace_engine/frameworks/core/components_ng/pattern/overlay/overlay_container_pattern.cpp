@@ -19,30 +19,32 @@
 #include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
-void OverlayContainerPattern::BeforeCreateLayoutWrapper()
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
+void OverlayContainerPattern::BeforeCreateLayoutWrapper() {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
 
-    auto inset = pipeline->GetSafeArea();
-    // not full-screen in floating window mode, calculate real inset
-    if (inset.bottom_.IsValid() && pipeline->GetWindowModal() == WindowModal::CONTAINER_MODAL &&
-        pipeline->GetWindowManager()->GetWindowMode() == WindowMode::WINDOW_MODE_FLOATING) {
-        auto titleHeight = pipeline->GetCustomTitleHeight().ConvertToPx();
-        auto borderWidth = CONTAINER_BORDER_WIDTH.ConvertToPx();
-        auto botPadding = CONTENT_PADDING.ConvertToPx();
-        inset.bottom_.start -= std::round(titleHeight + borderWidth);
-        inset.bottom_.end -= std::round(titleHeight + borderWidth + borderWidth + botPadding);
-    }
+  auto inset = pipeline->GetSafeArea();
+  // not full-screen in floating window mode, calculate real inset
+  if (inset.bottom_.IsValid() &&
+      pipeline->GetWindowModal() == WindowModal::CONTAINER_MODAL &&
+      pipeline->GetWindowManager()->GetWindowMode() ==
+          WindowMode::WINDOW_MODE_FLOATING) {
+    auto titleHeight = pipeline->GetCustomTitleHeight().ConvertToPx();
+    auto borderWidth = CONTAINER_BORDER_WIDTH.ConvertToPx();
+    auto botPadding = CONTENT_PADDING.ConvertToPx();
+    inset.bottom_.start -= std::round(titleHeight + borderWidth);
+    inset.bottom_.end -=
+        std::round(titleHeight + borderWidth + borderWidth + botPadding);
+  }
 
-    LOGD("create overlay container safeAreaInsets: inset %{public}s", inset.ToString().c_str());
+  LOGD("create overlay container safeAreaInsets: inset %{public}s",
+       inset.ToString().c_str());
 
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    auto props = host->GetLayoutProperty();
-    if (inset.IsValid() || props->GetSafeAreaInsets()) {
-        props->UpdateSafeAreaInsets(inset);
-    }
+  auto host = GetHost();
+  CHECK_NULL_VOID(host);
+  auto props = host->GetLayoutProperty();
+  if (inset.IsValid() || props->GetSafeAreaInsets()) {
+    props->UpdateSafeAreaInsets(inset);
+  }
 }
 } // namespace OHOS::Ace::NG
-

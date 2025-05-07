@@ -30,129 +30,119 @@ namespace OHOS::Ace::NG {
 class NGGestureRecognizer;
 
 enum class GestureDisposal {
-    ACCEPT = 0,
-    REJECT,
-    PENDING,
-    NONE,
+  ACCEPT = 0,
+  REJECT,
+  PENDING,
+  NONE,
 };
 
-inline std::string TransGestureDisposal(GestureDisposal disposal)
-{
-    const char *str[] = { "ACCEPT", "REJECT", "PENDING", "NONE" };
-    if (disposal >= GestureDisposal::ACCEPT && disposal <= GestureDisposal::NONE) {
-        return str[static_cast<int32_t>(disposal)];
-    }
-    return std::string("Disposal:").append(std::to_string(static_cast<int32_t>(disposal)));
+inline std::string TransGestureDisposal(GestureDisposal disposal) {
+  const char *str[] = {"ACCEPT", "REJECT", "PENDING", "NONE"};
+  if (disposal >= GestureDisposal::ACCEPT &&
+      disposal <= GestureDisposal::NONE) {
+    return str[static_cast<int32_t>(disposal)];
+  }
+  return std::string("Disposal:")
+      .append(std::to_string(static_cast<int32_t>(disposal)));
 }
 
 class GestureScope : public AceType {
-    DECLARE_ACE_TYPE(GestureScope, AceType);
+  DECLARE_ACE_TYPE(GestureScope, AceType);
 
 public:
-    explicit GestureScope(size_t touchId) : touchId_(touchId) {}
-    ~GestureScope() override = default;
+  explicit GestureScope(size_t touchId) : touchId_(touchId) {}
+  ~GestureScope() override = default;
 
-    void AddMember(const RefPtr<NGGestureRecognizer>& recognizer);
-    void DelMember(const RefPtr<NGGestureRecognizer>& recognizer);
+  void AddMember(const RefPtr<NGGestureRecognizer> &recognizer);
+  void DelMember(const RefPtr<NGGestureRecognizer> &recognizer);
 
-    void Close(bool isBlocked = false);
+  void Close(bool isBlocked = false);
 
-    bool IsPending(size_t touchId);
+  bool IsPending(size_t touchId);
 
-    bool IsEmpty() const
-    {
-        return recognizers_.empty();
-    }
+  bool IsEmpty() const { return recognizers_.empty(); }
 
-    bool CheckNeedBlocked(const RefPtr<NGGestureRecognizer>& recognizer);
+  bool CheckNeedBlocked(const RefPtr<NGGestureRecognizer> &recognizer);
 
-    void OnAcceptGesture(const RefPtr<NGGestureRecognizer>& recognizer);
+  void OnAcceptGesture(const RefPtr<NGGestureRecognizer> &recognizer);
 
-    RefPtr<NGGestureRecognizer> UnBlockGesture();
+  RefPtr<NGGestureRecognizer> UnBlockGesture();
 
-    bool IsDelayClosed() const
-    {
-        return isDelay_;
-    }
+  bool IsDelayClosed() const { return isDelay_; }
 
-    void SetDelayClose()
-    {
-        isDelay_ = true;
-    }
+  void SetDelayClose() { isDelay_ = true; }
 
-    bool HasGestureAccepted() const
-    {
-        return hasGestureAccepted_;
-    }
+  bool HasGestureAccepted() const { return hasGestureAccepted_; }
 
-    void SetQueryStateFunc(const std::function<void(size_t)>& queryStateFunc)
-    {
-        queryStateFunc_ = queryStateFunc;
-    }
-    bool QueryAllDone(size_t touchId);
-    bool CheckRecognizerState();
+  void SetQueryStateFunc(const std::function<void(size_t)> &queryStateFunc) {
+    queryStateFunc_ = queryStateFunc;
+  }
+  bool QueryAllDone(size_t touchId);
+  bool CheckRecognizerState();
 
-    bool IsReady();
-    bool HasFailRecognizer();
-    void ForceCleanGestureScope();
-    void ForceCleanGestureScopeState();
-    void CleanGestureScopeState();
+  bool IsReady();
+  bool HasFailRecognizer();
+  void ForceCleanGestureScope();
+  void ForceCleanGestureScopeState();
+  void CleanGestureScopeState();
+
 private:
-    bool Existed(const RefPtr<NGGestureRecognizer>& recognizer);
-    std::list<WeakPtr<NGGestureRecognizer>> recognizers_;
+  bool Existed(const RefPtr<NGGestureRecognizer> &recognizer);
+  std::list<WeakPtr<NGGestureRecognizer>> recognizers_;
 
-    size_t touchId_ = 0;
-    bool isDelay_ = false;
-    bool hasGestureAccepted_ = false;
+  size_t touchId_ = 0;
+  bool isDelay_ = false;
+  bool hasGestureAccepted_ = false;
 
-    std::function<void(size_t)> queryStateFunc_;
+  std::function<void(size_t)> queryStateFunc_;
 };
 
 class GestureReferee : public virtual AceType {
-    DECLARE_ACE_TYPE(GestureReferee, AceType);
+  DECLARE_ACE_TYPE(GestureReferee, AceType);
 
 public:
-    GestureReferee() = default;
-    ~GestureReferee() override = default;
+  GestureReferee() = default;
+  ~GestureReferee() override = default;
 
-    void AddGestureToScope(size_t touchId, const TouchTestResult& result);
+  void AddGestureToScope(size_t touchId, const TouchTestResult &result);
 
-    // Try to clean gesture scope when receive cancel event.
-    void CleanGestureScope(size_t touchId);
+  // Try to clean gesture scope when receive cancel event.
+  void CleanGestureScope(size_t touchId);
 
-    // Called by the gesture recognizer when the gesture recognizer has completed the recognition of the gesture (accept
-    // or reject)
-    void Adjudicate(const RefPtr<NGGestureRecognizer>& recognizer, GestureDisposal disposal);
+  // Called by the gesture recognizer when the gesture recognizer has completed
+  // the recognition of the gesture (accept or reject)
+  void Adjudicate(const RefPtr<NGGestureRecognizer> &recognizer,
+                  GestureDisposal disposal);
 
-    bool HasGestureAccepted(size_t touchId) const;
+  bool HasGestureAccepted(size_t touchId) const;
 
-    void SetQueryStateFunc(std::function<void(size_t)>&& queryStateFunc)
-    {
-        queryStateFunc_ = queryStateFunc;
-    }
-    bool QueryAllDone(size_t touchId);
-    bool QueryAllDone();
-    bool CheckEventTypeChange(SourceType type, bool isAxis = false) const;
-    bool CheckSourceTypeChange(SourceType type, bool isAxis = false);
-    void CleanAll(bool isBlocked = false);
-    void CleanRedundanceScope();
+  void SetQueryStateFunc(std::function<void(size_t)> &&queryStateFunc) {
+    queryStateFunc_ = queryStateFunc;
+  }
+  bool QueryAllDone(size_t touchId);
+  bool QueryAllDone();
+  bool CheckEventTypeChange(SourceType type, bool isAxis = false) const;
+  bool CheckSourceTypeChange(SourceType type, bool isAxis = false);
+  void CleanAll(bool isBlocked = false);
+  void CleanRedundanceScope();
 
-    bool IsReady();
-    bool HasFailRecognizer(int32_t touchId);
-    void ForceCleanGestureReferee();
-    void ForceCleanGestureRefereeState();
-    void CleanGestureRefereeState(int32_t touchId);
+  bool IsReady();
+  bool HasFailRecognizer(int32_t touchId);
+  void ForceCleanGestureReferee();
+  void ForceCleanGestureRefereeState();
+  void CleanGestureRefereeState(int32_t touchId);
+
 private:
-    void HandleAcceptDisposal(const RefPtr<NGGestureRecognizer>& recognizer);
-    void HandlePendingDisposal(const RefPtr<NGGestureRecognizer>& recognizer);
-    void HandleRejectDisposal(const RefPtr<NGGestureRecognizer>& recognizer);
+  void HandleAcceptDisposal(const RefPtr<NGGestureRecognizer> &recognizer);
+  void HandlePendingDisposal(const RefPtr<NGGestureRecognizer> &recognizer);
+  void HandleRejectDisposal(const RefPtr<NGGestureRecognizer> &recognizer);
 
-    // Stores gesture recognizer collection according to Id.
-    std::unordered_map<size_t, RefPtr<GestureScope>> gestureScopes_;
+  // Stores gesture recognizer collection according to Id.
+  std::unordered_map<size_t, RefPtr<GestureScope>> gestureScopes_;
 
-    std::function<void(size_t)> queryStateFunc_;
-    SourceType lastSourceType_ = SourceType::NONE;
-    bool lastIsAxis_ = false;
+  std::function<void(size_t)> queryStateFunc_;
+  SourceType lastSourceType_ = SourceType::NONE;
+  bool lastIsAxis_ = false;
 };
 
 } // namespace OHOS::Ace::NG

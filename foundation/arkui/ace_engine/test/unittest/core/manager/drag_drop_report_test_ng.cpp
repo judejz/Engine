@@ -61,22 +61,20 @@ RefPtr<DragWindow> MOCK_DRAG_WINDOW;
 
 class DragDropReportTestNg : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
 };
 
-void DragDropReportTestNg::SetUpTestCase()
-{
-    MockPipelineContext::SetUp();
-    MockContainer::SetUp();
-    MOCK_DRAG_WINDOW = DragWindow::CreateDragWindow("", 0, 0, 0, 0);
+void DragDropReportTestNg::SetUpTestCase() {
+  MockPipelineContext::SetUp();
+  MockContainer::SetUp();
+  MOCK_DRAG_WINDOW = DragWindow::CreateDragWindow("", 0, 0, 0, 0);
 }
 
-void DragDropReportTestNg::TearDownTestCase()
-{
-    MockPipelineContext::TearDown();
-    MockContainer::TearDown();
-    MOCK_DRAG_WINDOW = nullptr;
+void DragDropReportTestNg::TearDownTestCase() {
+  MockPipelineContext::TearDown();
+  MockContainer::TearDown();
+  MOCK_DRAG_WINDOW = nullptr;
 }
 
 /**
@@ -85,64 +83,70 @@ void DragDropReportTestNg::TearDownTestCase()
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_1 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_1}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_1 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_1 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_1}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_1}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -151,64 +155,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_2 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_2}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -217,64 +227,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest003, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_1 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_1}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_1 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_1 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_1}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_1}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -283,64 +299,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest004, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_2 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_2}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -349,64 +371,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest005, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -415,64 +443,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest005, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest006, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest006, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -481,64 +515,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest006, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest007, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -547,64 +587,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest007, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest008, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest008, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_1 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_1}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_1 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_1 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_1}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_1}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -613,64 +659,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest008, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest009, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest009, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_2 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_2}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -679,64 +731,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest009, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest010, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest010, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_2 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_2}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -745,64 +803,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest010, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest011, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest011, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_3 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_3}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -811,64 +875,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest011, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest012, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest012, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_2 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_2}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -877,64 +947,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest012, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest013, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest013, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_1 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_1}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_1 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_1 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_1}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_1}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -943,64 +1019,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest013, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest014, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest014, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_2 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_2}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -1009,64 +1091,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest014, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest015, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest015, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_3 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_3}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -1075,64 +1163,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest015, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest016, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest016, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_3 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_3}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -1141,66 +1235,72 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest016, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest017, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest017, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_1 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_1}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_1 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_1 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_1}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_1}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
+  preTargetNode.Reset();
+  frameNode.Reset();
 }
 
 /**
@@ -1209,64 +1309,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest017, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest018, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest018, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_1 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_1}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_1 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_1 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_1}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_1}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -1275,64 +1381,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest018, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest019, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest019, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_2 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_2}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -1341,64 +1453,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest019, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest020, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest020, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_1 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_1}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_1 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_1 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_1}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_1}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -1407,64 +1525,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest020, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest021, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest021, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_2 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_2}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -1473,64 +1597,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest021, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest022, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest022, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_1 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_1}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_1 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_1 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_1}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_1}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -1539,66 +1669,72 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest022, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest023, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest023, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_2 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_2}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    ASSERT_TRUE(variableTrue);
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    ASSERT_FALSE(variableFalse);
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  ASSERT_TRUE(variableTrue);
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  ASSERT_FALSE(variableFalse);
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -1607,64 +1743,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest023, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest024, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest024, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_2 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_2}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -1673,64 +1815,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest024, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest025, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest025, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_3 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_3}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -1739,64 +1887,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest025, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest026, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest026, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_2 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_2}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -1805,64 +1959,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest026, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest027, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest027, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_2 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_2}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -1871,64 +2031,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest027, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest028, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest028, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_2 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_2}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -1937,64 +2103,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest028, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest029, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest029, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_1 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_1}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_1 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_1, GLOBAL_1 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_1}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_1, GLOBAL_1}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -2003,64 +2175,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest029, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest030, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest030, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_1 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_1}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_1 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_2, GLOBAL_1 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_1}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_2, GLOBAL_1}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -2069,64 +2247,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest030, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest031, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest031, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_2 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_2}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_2 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_2}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -2135,64 +2319,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest031, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest032, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest032, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -2201,64 +2391,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest032, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest033, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest033, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_2 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_2},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -2267,64 +2463,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest033, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest034, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest034, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_2, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_2, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -2333,64 +2535,70 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest034, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest035, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest035, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_3, GLOBAL_1 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_3, GLOBAL_1},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 
 /**
@@ -2399,63 +2607,69 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest035, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropReportTestNg, DragDropReportTest036, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a DragDropManager.
-     * @tc.expected: dragDropManager is not null.
-     */
-    auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    ASSERT_NE(dragDropManager, nullptr);
+HWTEST_F(DragDropReportTestNg, DragDropReportTest036, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a DragDropManager.
+   * @tc.expected: dragDropManager is not null.
+   */
+  auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
+  ASSERT_NE(dragDropManager, nullptr);
 
-    /**
-     * @tc.steps: step2. ReportingEnable is not set.
-     * @tc.expected: reportingEnabledDefault is false.
-     */
-    bool reportingEnabledDefault = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledDefault);
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledDefault);
-    preTargetNode.Reset();
-    frameNode.Reset();
+  /**
+   * @tc.steps: step2. ReportingEnable is not set.
+   * @tc.expected: reportingEnabledDefault is false.
+   */
+  bool reportingEnabledDefault =
+      dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledDefault);
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  auto preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledDefault);
+  preTargetNode.Reset();
+  frameNode.Reset();
 
-    /**
-     * @tc.steps: step3. ReportingSupported is set to true.
-     * @tc.expected: reportingEnabledTrue is true.
-     */
-    bool variableTrue = true;
-    dragDropManager->SetEventStrictReportingEnabled(variableTrue);
-    bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_TRUE(reportingEnabledTrue);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_TRUE(reportingEnabledTrue);
-    preTargetNode.Reset();
-    frameNode.Reset();
-    
-    /**
-     * @tc.steps: step4. ReportingSupported is set to false.
-     * @tc.expected: reportingEnabledFalse is false.
-     */
-    bool variableFalse = false;
-    dragDropManager->SetEventStrictReportingEnabled(variableFalse);
-    bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
-    ASSERT_FALSE(reportingEnabledFalse);
-    frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    dragDropManager->OnDragStart({ GLOBAL_3, GLOBAL_3 }, frameNode);
-    preTargetNode = dragDropManager->preTargetFrameNode_;
-    ASSERT_TRUE(preTargetNode);
-    dragDropManager->FireOnDragLeave(preTargetNode, { GLOBAL_1, GLOBAL_3 }, EXTRA_INFO);
-    ASSERT_TRUE(preTargetNode);
-    ASSERT_FALSE(reportingEnabledFalse);
+  /**
+   * @tc.steps: step3. ReportingSupported is set to true.
+   * @tc.expected: reportingEnabledTrue is true.
+   */
+  bool variableTrue = true;
+  dragDropManager->SetEventStrictReportingEnabled(variableTrue);
+  bool reportingEnabledTrue = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_TRUE(reportingEnabledTrue);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_TRUE(reportingEnabledTrue);
+  preTargetNode.Reset();
+  frameNode.Reset();
+
+  /**
+   * @tc.steps: step4. ReportingSupported is set to false.
+   * @tc.expected: reportingEnabledFalse is false.
+   */
+  bool variableFalse = false;
+  dragDropManager->SetEventStrictReportingEnabled(variableFalse);
+  bool reportingEnabledFalse = dragDropManager->IsEventStrictReportingEnabled();
+  ASSERT_FALSE(reportingEnabledFalse);
+  frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  dragDropManager->OnDragStart({GLOBAL_3, GLOBAL_3}, frameNode);
+  preTargetNode = dragDropManager->preTargetFrameNode_;
+  ASSERT_TRUE(preTargetNode);
+  dragDropManager->FireOnDragLeave(preTargetNode, {GLOBAL_1, GLOBAL_3},
+                                   EXTRA_INFO);
+  ASSERT_TRUE(preTargetNode);
+  ASSERT_FALSE(reportingEnabledFalse);
 }
 } // namespace OHOS::Ace::NG

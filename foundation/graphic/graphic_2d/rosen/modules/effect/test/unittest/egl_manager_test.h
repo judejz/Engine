@@ -23,10 +23,10 @@ namespace Rosen {
 
 class EglManagerTest : public testing::Test {
 public:
-    static void SetUpTestCase() {};
-    static void TearDownTestCase() {};
-    void SetUp() override {};
-    void TearDown() override {};
+  static void SetUpTestCase(){};
+  static void TearDownTestCase(){};
+  void SetUp() override{};
+  void TearDown() override{};
 };
 
 } // namespace Rosen

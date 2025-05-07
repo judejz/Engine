@@ -23,51 +23,53 @@ namespace OHOS::Ace {
 std::unique_ptr<RemoteWindowModel> RemoteWindowModel::instance_ = nullptr;
 std::mutex RemoteWindowModel::mutex_;
 
-RemoteWindowModel* RemoteWindowModel::GetInstance()
-{
+RemoteWindowModel *RemoteWindowModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::RemoteWindowModelNG());
+      instance_.reset(new NG::RemoteWindowModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::RemoteWindowModelNG());
-            } else {
-                instance_.reset(new Framework::RemoteWindowModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::RemoteWindowModelNG());
+      } else {
+        instance_.reset(new Framework::RemoteWindowModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
-void JSRemoteWindow::Create(const JSCallbackInfo& info)
-{
-    std::shared_ptr<Rosen::RSNode> rsNode;
+void JSRemoteWindow::Create(const JSCallbackInfo &info) {
+  std::shared_ptr<Rosen::RSNode> rsNode;
 #ifdef ENABLE_ROSEN_BACKEND
-    if (info.Length() < 1) {
-        return;
-    }
-    rsNode = CreateRSNodeFromNapiValue(info[0]);
+  if (info.Length() < 1) {
+    return;
+  }
+  rsNode = CreateRSNodeFromNapiValue(info[0]);
 #endif
-    RemoteWindowModel::GetInstance()->Create(rsNode);
+  RemoteWindowModel::GetInstance()->Create(rsNode);
 }
 
-void JSRemoteWindow::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSRemoteWindow>::Declare("RemoteWindow");
-    MethodOptions opt = MethodOptions::NONE;
-    JSClass<JSRemoteWindow>::StaticMethod("create", &JSRemoteWindow::Create, opt);
+void JSRemoteWindow::JSBind(BindingTarget globalObj) {
+  JSClass<JSRemoteWindow>::Declare("RemoteWindow");
+  MethodOptions opt = MethodOptions::NONE;
+  JSClass<JSRemoteWindow>::StaticMethod("create", &JSRemoteWindow::Create, opt);
 
-    JSClass<JSRemoteWindow>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
-    JSClass<JSRemoteWindow>::StaticMethod("onHover", &JSInteractableView::JsOnHover);
-    JSClass<JSRemoteWindow>::StaticMethod("onKeyEvent", &JSInteractableView::JsOnKey);
-    JSClass<JSRemoteWindow>::StaticMethod("onDeleteEvent", &JSInteractableView::JsOnDelete);
-    JSClass<JSRemoteWindow>::StaticMethod("onClick", &JSInteractableView::JsOnClick);
+  JSClass<JSRemoteWindow>::StaticMethod("onTouch",
+                                        &JSInteractableView::JsOnTouch);
+  JSClass<JSRemoteWindow>::StaticMethod("onHover",
+                                        &JSInteractableView::JsOnHover);
+  JSClass<JSRemoteWindow>::StaticMethod("onKeyEvent",
+                                        &JSInteractableView::JsOnKey);
+  JSClass<JSRemoteWindow>::StaticMethod("onDeleteEvent",
+                                        &JSInteractableView::JsOnDelete);
+  JSClass<JSRemoteWindow>::StaticMethod("onClick",
+                                        &JSInteractableView::JsOnClick);
 
-    JSClass<JSRemoteWindow>::InheritAndBind<JSViewAbstract>(globalObj);
+  JSClass<JSRemoteWindow>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 } // namespace OHOS::Ace::Framework

@@ -19,64 +19,60 @@
 
 namespace OHOS::Ace {
 
-SvgFilter::SvgFilter() : SvgNode()
-{
-    component_ = AceType::MakeRefPtr<SvgFilterComponent>();
+SvgFilter::SvgFilter() : SvgNode() {
+  component_ = AceType::MakeRefPtr<SvgFilterComponent>();
 }
 
-RefPtr<SvgNode> SvgFilter::Create()
-{
-    return AceType::MakeRefPtr<SvgFilter>();
+RefPtr<SvgNode> SvgFilter::Create() { return AceType::MakeRefPtr<SvgFilter>(); }
+
+void SvgFilter::SetAttr(const std::string &name, const std::string &value) {
+  if (!component_->GetDeclaration()->SetSpecializedAttr(
+          std::make_pair(name, value))) {
+    component_->GetDeclaration()->SetAttr({std::make_pair(name, value)});
+  }
 }
 
-void SvgFilter::SetAttr(const std::string& name, const std::string& value)
-{
-    if (!component_->GetDeclaration()->SetSpecializedAttr(std::make_pair(name, value))) {
-        component_->GetDeclaration()->SetAttr({ std::make_pair(name, value) });
-    }
+void SvgFilter::AppendChild(const RefPtr<SvgNode> &child) {
+  children_.emplace_back(child);
+  component_->AppendChild(child->GetComponent());
 }
 
-void SvgFilter::AppendChild(const RefPtr<SvgNode>& child)
-{
-    children_.emplace_back(child);
-    component_->AppendChild(child->GetComponent());
+void SvgFilter::Update(RefPtr<RenderNode> &node) {
+  if (node) {
+    node->Update(component_);
+  }
 }
 
-void SvgFilter::Update(RefPtr<RenderNode>& node)
-{
-    if (node) {
-        node->Update(component_);
-    }
-}
+RefPtr<RenderNode>
+SvgFilter::CreateRender(const LayoutParam &layoutParam,
+                        const RefPtr<SvgBaseDeclaration> &parent, bool useBox) {
+  auto svgContext = svgContext_.Upgrade();
+  if (!svgContext) {
+    LOGW("svgContext is null.");
+    return nullptr;
+  }
 
-RefPtr<RenderNode> SvgFilter::CreateRender(
-    const LayoutParam& layoutParam, const RefPtr<SvgBaseDeclaration>& parent, bool useBox)
-{
-    auto svgContext = svgContext_.Upgrade();
-    if (!svgContext) {
-        LOGW("svgContext is null.");
-        return nullptr;
-    }
+  component_->Inherit(parent);
+  auto renderNode =
+      AceType::DynamicCast<RenderSvgFilter>(component_->CreateRenderNode());
+  if (renderNode) {
+    renderNode->Attach(context_);
+    renderNode->SetSvgRoot(svgContext->GetSvgRoot());
+  } else {
+    LOGE("renderNode is null");
+    return nullptr;
+  }
 
-    component_->Inherit(parent);
-    auto renderNode = AceType::DynamicCast<RenderSvgFilter>(component_->CreateRenderNode());
-    if (renderNode) {
-        renderNode->Attach(context_);
-        renderNode->SetSvgRoot(svgContext->GetSvgRoot());
-    } else {
-        LOGE("renderNode is null");
-        return nullptr;
+  for (auto &child : children_) {
+    auto childRender =
+        child->CreateRender(layoutParam, component_->GetDeclaration(), useBox);
+    if (childRender) {
+      renderNode->AddChild(childRender, renderNode->GetChildren().size());
+      child->Update(childRender);
     }
+  }
 
-    for (auto& child : children_) {
-        auto childRender = child->CreateRender(layoutParam, component_->GetDeclaration(), useBox);
-        if (childRender) {
-            renderNode->AddChild(childRender, renderNode->GetChildren().size());
-            child->Update(childRender);
-        }
-    }
-
-    return renderNode;
+  return renderNode;
 }
 
 } // namespace OHOS::Ace

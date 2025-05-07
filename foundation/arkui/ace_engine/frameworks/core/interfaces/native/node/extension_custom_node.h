@@ -22,30 +22,32 @@
 namespace OHOS::Ace::NG {
 
 class ExtensionCustomNode : public ExtensionHandler {
-    DECLARE_ACE_TYPE(ExtensionCustomNode, ExtensionHandler);
+  DECLARE_ACE_TYPE(ExtensionCustomNode, ExtensionHandler);
 
 public:
-    ~ExtensionCustomNode() = default;
+  ~ExtensionCustomNode() = default;
 
-    void SetMeasureCallback(std::function<void(LayoutConstraintF& layoutConstraint)> measureCallback)
-    {
-        measureCallback_ = measureCallback;
-    }
+  void
+  SetMeasureCallback(std::function<void(LayoutConstraintF &layoutConstraint)>
+                         measureCallback) {
+    measureCallback_ = measureCallback;
+  }
 
-    void SetLayoutCallback(std::function<void(OffsetF& position)> layoutCallback)
-    {
-        layoutCallback_ = layoutCallback;
-    }
+  void
+  SetLayoutCallback(std::function<void(OffsetF &position)> layoutCallback) {
+    layoutCallback_ = layoutCallback;
+  }
 
 protected:
-    // FrameNode measure, layout, custom function.
-    // call InnerMeasure InnerLayout to process origin logic.
-    void OnMeasure(const ExtensionLayoutConstraint& layoutConstraint) override;
-    void OnLayout(int32_t width, int32_t height, int32_t positionX, int32_t positionY) override;
+  // FrameNode measure, layout, custom function.
+  // call InnerMeasure InnerLayout to process origin logic.
+  void OnMeasure(const ExtensionLayoutConstraint &layoutConstraint) override;
+  void OnLayout(int32_t width, int32_t height, int32_t positionX,
+                int32_t positionY) override;
 
 private:
-    std::function<void(LayoutConstraintF& layoutConstraint)> measureCallback_;
-    std::function<void(OffsetF& position)> layoutCallback_;
+  std::function<void(LayoutConstraintF &layoutConstraint)> measureCallback_;
+  std::function<void(OffsetF &position)> layoutCallback_;
 };
 
 } // namespace OHOS::Ace::NG

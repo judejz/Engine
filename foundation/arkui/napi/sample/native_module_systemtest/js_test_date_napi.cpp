@@ -19,67 +19,66 @@
 namespace ACE {
 namespace NAPI {
 namespace SYSTEM_TEST_NAPI {
-static napi_value CreateDateFun(napi_env env, napi_callback_info info)
-{
-    HILOG_INFO("%{public}s,called", __func__);
-    size_t argc = 1;
-    napi_value args[1] = { nullptr };
-    NAPI_CALL(env, napi_get_cb_info(env, info, &argc, args, nullptr, nullptr));
+static napi_value CreateDateFun(napi_env env, napi_callback_info info) {
+  HILOG_INFO("%{public}s,called", __func__);
+  size_t argc = 1;
+  napi_value args[1] = {nullptr};
+  NAPI_CALL(env, napi_get_cb_info(env, info, &argc, args, nullptr, nullptr));
 
-    NAPI_ASSERT(env, argc >= 1, "Wrong number of arguments");
+  NAPI_ASSERT(env, argc >= 1, "Wrong number of arguments");
 
-    napi_valuetype valuetype;
-    NAPI_CALL(env, napi_typeof(env, args[0], &valuetype));
-    NAPI_ASSERT(env, valuetype == napi_number, "Wrong type of arguments. Expects a number as first argument.");
+  napi_valuetype valuetype;
+  NAPI_CALL(env, napi_typeof(env, args[0], &valuetype));
+  NAPI_ASSERT(env, valuetype == napi_number,
+              "Wrong type of arguments. Expects a number as first argument.");
 
-    double time = 0;
-    NAPI_CALL(env, napi_get_value_double(env, args[0], &time));
+  double time = 0;
+  NAPI_CALL(env, napi_get_value_double(env, args[0], &time));
 
-    napi_value date = nullptr;
-    NAPI_CALL(env, napi_create_date(env, time, &date));
+  napi_value date = nullptr;
+  NAPI_CALL(env, napi_create_date(env, time, &date));
 
-    return date;
+  return date;
 }
 
-static napi_value IsDateFun(napi_env env, napi_callback_info info)
-{
-    HILOG_INFO("%{public}s,called", __func__);
-    napi_value date = nullptr, result = nullptr;
-    size_t argc = 1;
-    bool is_date = false;
+static napi_value IsDateFun(napi_env env, napi_callback_info info) {
+  HILOG_INFO("%{public}s,called", __func__);
+  napi_value date = nullptr, result = nullptr;
+  size_t argc = 1;
+  bool is_date = false;
 
-    NAPI_CALL(env, napi_get_cb_info(env, info, &argc, &date, nullptr, nullptr));
-    NAPI_CALL(env, napi_is_date(env, date, &is_date));
-    NAPI_CALL(env, napi_get_boolean(env, is_date, &result));
+  NAPI_CALL(env, napi_get_cb_info(env, info, &argc, &date, nullptr, nullptr));
+  NAPI_CALL(env, napi_is_date(env, date, &is_date));
+  NAPI_CALL(env, napi_get_boolean(env, is_date, &result));
 
-    return result;
+  return result;
 }
 
-static napi_value GetDateValueFun(napi_env env, napi_callback_info info)
-{
-    HILOG_INFO("%{public}s,called", __func__);
-    napi_value date = nullptr, result = nullptr;
-    size_t argc = 1;
-    double value = 0;
-    NAPI_CALL(env, napi_get_cb_info(env, info, &argc, &date, nullptr, nullptr));
-    NAPI_CALL(env, napi_get_date_value(env, date, &value));
-    NAPI_CALL(env, napi_create_double(env, value, &result));
+static napi_value GetDateValueFun(napi_env env, napi_callback_info info) {
+  HILOG_INFO("%{public}s,called", __func__);
+  napi_value date = nullptr, result = nullptr;
+  size_t argc = 1;
+  double value = 0;
+  NAPI_CALL(env, napi_get_cb_info(env, info, &argc, &date, nullptr, nullptr));
+  NAPI_CALL(env, napi_get_date_value(env, date, &value));
+  NAPI_CALL(env, napi_create_double(env, value, &result));
 
-    return result;
+  return result;
 }
 
-napi_value JsDateInit(napi_env env, napi_value exports)
-{
-    HILOG_INFO("%{public}s,called", __func__);
-    
-    napi_property_descriptor descriptors[] = {
-        DECLARE_NAPI_FUNCTION("testCreateDateFun", CreateDateFun),
-        DECLARE_NAPI_FUNCTION("testIsDateFun", IsDateFun),
-        DECLARE_NAPI_FUNCTION("testGetDateValueFun", GetDateValueFun),
-    };
+napi_value JsDateInit(napi_env env, napi_value exports) {
+  HILOG_INFO("%{public}s,called", __func__);
 
-    NAPI_CALL(env, napi_define_properties(env, exports, sizeof(descriptors) / sizeof(descriptors[0]), descriptors));
-    return exports;
+  napi_property_descriptor descriptors[] = {
+      DECLARE_NAPI_FUNCTION("testCreateDateFun", CreateDateFun),
+      DECLARE_NAPI_FUNCTION("testIsDateFun", IsDateFun),
+      DECLARE_NAPI_FUNCTION("testGetDateValueFun", GetDateValueFun),
+  };
+
+  NAPI_CALL(env, napi_define_properties(
+                     env, exports, sizeof(descriptors) / sizeof(descriptors[0]),
+                     descriptors));
+  return exports;
 }
 } // namespace SYSTEM_TEST_NAPI
 } // namespace NAPI

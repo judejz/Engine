@@ -21,68 +21,65 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMBadge::DOMBadge(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
-{
-    badgeChild_ = AceType::MakeRefPtr<BadgeComponent>();
+DOMBadge::DOMBadge(NodeId nodeId, const std::string &nodeName)
+    : DOMNode(nodeId, nodeName) {
+  badgeChild_ = AceType::MakeRefPtr<BadgeComponent>();
 }
 
-void DOMBadge::ResetInitializedStyle()
-{
-    if (declaration_) {
-        declaration_->InitializeStyle();
-    }
+void DOMBadge::ResetInitializedStyle() {
+  if (declaration_) {
+    declaration_->InitializeStyle();
+  }
 }
 
-void DOMBadge::PrepareSpecializedComponent()
-{
-    auto declaration = AceType::DynamicCast<BadgeDeclaration>(declaration_);
-    badgeChild_->SetDeclaration(AceType::DynamicCast<BadgeDeclaration>(declaration));
-    if (!boxComponent_ || !declaration) {
-        return;
-    }
-    badgeChild_->SetTextDirection(declaration->IsRightToLeft() ? TextDirection::RTL : TextDirection::LTR);
-    boxComponent_->SetAlignment(Alignment::TOP_LEFT);
-    auto edge = boxComponent_->GetPadding();
-    if (edge == Edge::NONE) {
-        return;
-    }
-    declaration->SetPadding(edge);
-    boxComponent_->SetPadding(Edge());
+void DOMBadge::PrepareSpecializedComponent() {
+  auto declaration = AceType::DynamicCast<BadgeDeclaration>(declaration_);
+  badgeChild_->SetDeclaration(
+      AceType::DynamicCast<BadgeDeclaration>(declaration));
+  if (!boxComponent_ || !declaration) {
+    return;
+  }
+  badgeChild_->SetTextDirection(
+      declaration->IsRightToLeft() ? TextDirection::RTL : TextDirection::LTR);
+  boxComponent_->SetAlignment(Alignment::TOP_LEFT);
+  auto edge = boxComponent_->GetPadding();
+  if (edge == Edge::NONE) {
+    return;
+  }
+  declaration->SetPadding(edge);
+  boxComponent_->SetPadding(Edge());
 }
 
-void DOMBadge::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
-{
-    ACE_DCHECK(child);
-    if (badgeChild_->GetChild()) {
-        return;
-    }
-    badgeChild_->SetChild(child->GetRootComponent());
+void DOMBadge::OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) {
+  ACE_DCHECK(child);
+  if (badgeChild_->GetChild()) {
+    return;
+  }
+  badgeChild_->SetChild(child->GetRootComponent());
 }
 
-void DOMBadge::OnChildNodeRemoved(const RefPtr<DOMNode>& child)
-{
-    badgeChild_->SetChild(nullptr);
+void DOMBadge::OnChildNodeRemoved(const RefPtr<DOMNode> &child) {
+  badgeChild_->SetChild(nullptr);
 }
 
-void DOMBadge::SetBadgeConfig(const BadgeConfig& badgeConfig)
-{
-    auto declaration = AceType::DynamicCast<BadgeDeclaration>(declaration_);
-    if (!declaration) {
-        return;
-    }
+void DOMBadge::SetBadgeConfig(const BadgeConfig &badgeConfig) {
+  auto declaration = AceType::DynamicCast<BadgeDeclaration>(declaration_);
+  if (!declaration) {
+    return;
+  }
 
-    if (badgeConfig.badgeColor.second) {
-        declaration->SetBadgeColor(badgeConfig.badgeColor.first);
-    }
-    if (badgeConfig.badgeSize.second) {
-        declaration->SetBadgeCircleSize(badgeConfig.badgeSize.first);
-    }
-    if (badgeConfig.textColor.second) {
-        declaration->SetBadgeTextColor(badgeConfig.textColor.first);
-    }
-    if (badgeConfig.textSize.second) {
-        declaration->SetBadgeFontSize(badgeConfig.textSize.first);
-    }
+  if (badgeConfig.badgeColor.second) {
+    declaration->SetBadgeColor(badgeConfig.badgeColor.first);
+  }
+  if (badgeConfig.badgeSize.second) {
+    declaration->SetBadgeCircleSize(badgeConfig.badgeSize.first);
+  }
+  if (badgeConfig.textColor.second) {
+    declaration->SetBadgeTextColor(badgeConfig.textColor.first);
+  }
+  if (badgeConfig.textSize.second) {
+    declaration->SetBadgeFontSize(badgeConfig.textSize.first);
+  }
 }
 
 } // namespace OHOS::Ace::Framework

@@ -16,17 +16,17 @@
 #ifndef FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_RICHTEXT_H
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_RICHTEXT_H
 
-#include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 #include "bridge/declarative_frontend/jsview/js_interactable_view.h"
+#include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 
 namespace OHOS::Ace::Framework {
 class JSRichText : public JSViewAbstract {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
 
-    static void OnStart(const JSCallbackInfo& info);
-    static void OnComplete(const JSCallbackInfo& info);
+  static void OnStart(const JSCallbackInfo &info);
+  static void OnComplete(const JSCallbackInfo &info);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_RICHTEXT_H

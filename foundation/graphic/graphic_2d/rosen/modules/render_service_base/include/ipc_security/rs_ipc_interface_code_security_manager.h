@@ -22,75 +22,86 @@ namespace OHOS {
 namespace Rosen {
 class RSInterfaceCodeSecurityManager {
 public:
-    RSInterfaceCodeSecurityManager(RSInterfaceCodeSecurityManager&&) noexcept = default;
-    RSInterfaceCodeSecurityManager& operator=(RSInterfaceCodeSecurityManager&&) noexcept = default;
-    ~RSInterfaceCodeSecurityManager() noexcept = default;
+  RSInterfaceCodeSecurityManager(RSInterfaceCodeSecurityManager &&) noexcept =
+      default;
+  RSInterfaceCodeSecurityManager &
+  operator=(RSInterfaceCodeSecurityManager &&) noexcept = default;
+  ~RSInterfaceCodeSecurityManager() noexcept = default;
 
-    /*
-     * specify a customized access verifier to create the corresponding security manager;
-     * RSInterfaceCodeAccessVerifierDerived should inherit from RSInterfaceCodeAccessVerifierBase
-     */
-    template<typename RSInterfaceCodeAccessVerifierDerived, typename... AccessVerifierDerivedConstructorArgs>
-    static RSInterfaceCodeSecurityManager CreateInstance(AccessVerifierDerivedConstructorArgs&&... constructorArgs)
-    {
-        RSInterfaceCodeSecurityManager securityManager;
+  /*
+   * specify a customized access verifier to create the corresponding security
+   * manager; RSInterfaceCodeAccessVerifierDerived should inherit from
+   * RSInterfaceCodeAccessVerifierBase
+   */
+  template <typename RSInterfaceCodeAccessVerifierDerived,
+            typename... AccessVerifierDerivedConstructorArgs>
+  static RSInterfaceCodeSecurityManager
+  CreateInstance(AccessVerifierDerivedConstructorArgs &&...constructorArgs) {
+    RSInterfaceCodeSecurityManager securityManager;
 #ifdef ENABLE_IPC_SECURITY
-        auto accessVerifier = std::make_unique<RSInterfaceCodeAccessVerifierDerived>(
-            std::forward<AccessVerifierDerivedConstructorArgs>(constructorArgs)...);
-        securityManager.InitializeAccessVerifier(std::move(accessVerifier));
+    auto accessVerifier =
+        std::make_unique<RSInterfaceCodeAccessVerifierDerived>(
+            std::forward<AccessVerifierDerivedConstructorArgs>(
+                constructorArgs)...);
+    securityManager.InitializeAccessVerifier(std::move(accessVerifier));
 #endif
-        return securityManager;
-    }
+    return securityManager;
+  }
 
-    /* decide whether the designated ipc interface code is accessible for the visitor */
-    bool IsInterfaceCodeAccessible(CodeUnderlyingType code) const
-    {
+  /* decide whether the designated ipc interface code is accessible for the
+   * visitor */
+  bool IsInterfaceCodeAccessible(CodeUnderlyingType code) const {
 #ifdef ENABLE_IPC_SECURITY
-        if (accessVerifier_ == nullptr) {
-            RS_LOGE("RSInterfaceCodeSecurityManager::IsInterfaceCodeAccessible access verifier is nullptr.");
-            return false;
-        }
-        if (!accessVerifier_->IsInterfaceCodeAccessible(code)) {
-            RS_LOGE("RSInterfaceCodeSecurityManager::IsInterfaceCodeAccessible verification failed.");
-            return false;
-        }
-#endif
-        return true;
+    if (accessVerifier_ == nullptr) {
+      RS_LOGE("RSInterfaceCodeSecurityManager::IsInterfaceCodeAccessible "
+              "access verifier is nullptr.");
+      return false;
     }
-    
-    bool IsAccessTimesRestricted(CodeUnderlyingType code, uint32_t times) const
-    {
+    if (!accessVerifier_->IsInterfaceCodeAccessible(code)) {
+      RS_LOGE("RSInterfaceCodeSecurityManager::IsInterfaceCodeAccessible "
+              "verification failed.");
+      return false;
+    }
+#endif
+    return true;
+  }
+
+  bool IsAccessTimesRestricted(CodeUnderlyingType code, uint32_t times) const {
 #ifdef ENABLE_IPC_SECURITY
-        if (accessVerifier_ == nullptr) {
-            RS_LOGE("RSInterfaceCodeSecurityManager::IsAccessTimesRestricted access verifier is nullptr.");
-            return false;
-        }
-        if (!accessVerifier_->IsAccessTimesVerificationPassed(code, times)) {
-            RS_LOGE("RSInterfaceCodeSecurityManager::IsAccessTimesRestricted verification failed.");
-            return false;
-        }
-#endif
-        return true;
+    if (accessVerifier_ == nullptr) {
+      RS_LOGE("RSInterfaceCodeSecurityManager::IsAccessTimesRestricted access "
+              "verifier is nullptr.");
+      return false;
     }
+    if (!accessVerifier_->IsAccessTimesVerificationPassed(code, times)) {
+      RS_LOGE("RSInterfaceCodeSecurityManager::IsAccessTimesRestricted "
+              "verification failed.");
+      return false;
+    }
+#endif
+    return true;
+  }
 
 private:
-    RSInterfaceCodeSecurityManager() = default;
-    DISALLOW_COPY(RSInterfaceCodeSecurityManager);
+  RSInterfaceCodeSecurityManager() = default;
+  DISALLOW_COPY(RSInterfaceCodeSecurityManager);
 
-    /* specify a customized access verifier for the designated ipc interface code */
-    void InitializeAccessVerifier(std::unique_ptr<RSInterfaceCodeAccessVerifierBase> accessVerifier)
-    {
+  /* specify a customized access verifier for the designated ipc interface code
+   */
+  void InitializeAccessVerifier(
+      std::unique_ptr<RSInterfaceCodeAccessVerifierBase> accessVerifier) {
 #ifdef ENABLE_IPC_SECURITY
-        if (accessVerifier == nullptr) {
-            RS_LOGE("RSInterfaceCodeSecurityManager::InitializeAccessVerifier access verifier is nullptr.");
-            return;
-        }
-        accessVerifier_.reset();
-        accessVerifier_ = std::move(accessVerifier);
-#endif
+    if (accessVerifier == nullptr) {
+      RS_LOGE("RSInterfaceCodeSecurityManager::InitializeAccessVerifier access "
+              "verifier is nullptr.");
+      return;
     }
+    accessVerifier_.reset();
+    accessVerifier_ = std::move(accessVerifier);
+#endif
+  }
 
-    std::unique_ptr<RSInterfaceCodeAccessVerifierBase> accessVerifier_{nullptr};
+  std::unique_ptr<RSInterfaceCodeAccessVerifierBase> accessVerifier_{nullptr};
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "text_style.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -23,33 +23,30 @@ using namespace OHOS::Rosen::SPText;
 namespace txt {
 class TextStyleTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    static inline std::shared_ptr<TextStyle> textStyle_ = nullptr;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  static inline std::shared_ptr<TextStyle> textStyle_ = nullptr;
 };
 
-void TextStyleTest::SetUpTestCase()
-{
-    textStyle_ = std::make_shared<TextStyle>();
-    if (!textStyle_) {
-        std::cout << "TextStyleTest::SetUpTestCase error textStyle_ is nullptr" << std::endl;
-    }
+void TextStyleTest::SetUpTestCase() {
+  textStyle_ = std::make_shared<TextStyle>();
+  if (!textStyle_) {
+    std::cout << "TextStyleTest::SetUpTestCase error textStyle_ is nullptr"
+              << std::endl;
+  }
 }
 
-void TextStyleTest::TearDownTestCase()
-{
-}
+void TextStyleTest::TearDownTestCase() {}
 
 /*
  * @tc.name: TextStyleTest001
  * @tc.desc: test for Equal
  * @tc.type: FUNC
  */
-HWTEST_F(TextStyleTest, TextStyleTest001, TestSize.Level1)
-{
-    EXPECT_EQ(textStyle_ != nullptr, true);
-    TextStyle textStyle;
-    EXPECT_EQ((*textStyle_) == textStyle, true);
+HWTEST_F(TextStyleTest, TextStyleTest001, TestSize.Level1) {
+  EXPECT_EQ(textStyle_ != nullptr, true);
+  TextStyle textStyle;
+  EXPECT_EQ((*textStyle_) == textStyle, true);
 }
 
 /*
@@ -57,14 +54,13 @@ HWTEST_F(TextStyleTest, TextStyleTest001, TestSize.Level1)
  * @tc.desc: test for change fontFeatures
  * @tc.type: FUNC
  */
-HWTEST_F(TextStyleTest, TextStyleTest002, TestSize.Level1)
-{
-    EXPECT_EQ(textStyle_ != nullptr, true);
-    FontFeatures fontFeatures;
-    fontFeatures.SetFeature("tag", 0);
-    textStyle_->fontFeatures = fontFeatures;
-    EXPECT_EQ(textStyle_->fontFeatures.GetFeatureSettings().empty(), false);
-    EXPECT_EQ(textStyle_->fontFeatures.GetFontFeatures().size() > 0, true);
+HWTEST_F(TextStyleTest, TextStyleTest002, TestSize.Level1) {
+  EXPECT_EQ(textStyle_ != nullptr, true);
+  FontFeatures fontFeatures;
+  fontFeatures.SetFeature("tag", 0);
+  textStyle_->fontFeatures = fontFeatures;
+  EXPECT_EQ(textStyle_->fontFeatures.GetFeatureSettings().empty(), false);
+  EXPECT_EQ(textStyle_->fontFeatures.GetFontFeatures().size() > 0, true);
 }
 
 /*
@@ -72,13 +68,12 @@ HWTEST_F(TextStyleTest, TextStyleTest002, TestSize.Level1)
  * @tc.desc: test for change fontVariations
  * @tc.type: FUNC
  */
-HWTEST_F(TextStyleTest, TextStyleTest003, TestSize.Level1)
-{
-    EXPECT_EQ(textStyle_ != nullptr, true);
-    FontVariations fontVariations;
-    fontVariations.SetAxisValue("tag", 0.0);
-    textStyle_->fontVariations = fontVariations;
-    EXPECT_EQ(textStyle_->fontVariations.GetAxisValues().size() > 0, true);
+HWTEST_F(TextStyleTest, TextStyleTest003, TestSize.Level1) {
+  EXPECT_EQ(textStyle_ != nullptr, true);
+  FontVariations fontVariations;
+  fontVariations.SetAxisValue("tag", 0.0);
+  textStyle_->fontVariations = fontVariations;
+  EXPECT_EQ(textStyle_->fontVariations.GetAxisValues().size() > 0, true);
 }
 
 /*
@@ -86,22 +81,21 @@ HWTEST_F(TextStyleTest, TextStyleTest003, TestSize.Level1)
  * @tc.desc: test for change textShadows
  * @tc.type: FUNC
  */
-HWTEST_F(TextStyleTest, TextStyleTest004, TestSize.Level1)
-{
-    EXPECT_EQ(textStyle_ != nullptr, true);
-    TextShadow textShadowDefault;
-    SkColor color = 255; // 255 just fot test
-    SkPoint offset{0, 0};
-    TextShadow textShadow(color, offset, 0.0);
-    EXPECT_EQ(textShadowDefault == textShadow, false);
-    EXPECT_EQ(textShadowDefault != textShadow, true);
-    EXPECT_EQ(textShadow.HasShadow(), false);
+HWTEST_F(TextStyleTest, TextStyleTest004, TestSize.Level1) {
+  EXPECT_EQ(textStyle_ != nullptr, true);
+  TextShadow textShadowDefault;
+  SkColor color = 255; // 255 just fot test
+  SkPoint offset{0, 0};
+  TextShadow textShadow(color, offset, 0.0);
+  EXPECT_EQ(textShadowDefault == textShadow, false);
+  EXPECT_EQ(textShadowDefault != textShadow, true);
+  EXPECT_EQ(textShadow.HasShadow(), false);
 
-    std::vector<TextShadow> textShadows;
-    textShadows.emplace_back(textShadowDefault);
-    textShadows.emplace_back(textShadow);
-    textStyle_->textShadows = textShadows;
-    EXPECT_EQ(textStyle_->textShadows.size() > 0, true);
+  std::vector<TextShadow> textShadows;
+  textShadows.emplace_back(textShadowDefault);
+  textShadows.emplace_back(textShadow);
+  textStyle_->textShadows = textShadows;
+  EXPECT_EQ(textStyle_->textShadows.size() > 0, true);
 }
 
 /*
@@ -109,12 +103,11 @@ HWTEST_F(TextStyleTest, TextStyleTest004, TestSize.Level1)
  * @tc.desc: test for change backgroundRect
  * @tc.type: FUNC
  */
-HWTEST_F(TextStyleTest, TextStyleTest005, TestSize.Level1)
-{
-    EXPECT_EQ(textStyle_ != nullptr, true);
-    RectStyle backgroundRect = {0, 1.0f, 0.0f, 0.0f, 0.0f};
-    EXPECT_EQ(textStyle_->backgroundRect != backgroundRect, true);
-    textStyle_->backgroundRect = backgroundRect;
-    EXPECT_EQ(textStyle_->backgroundRect == backgroundRect, true);
+HWTEST_F(TextStyleTest, TextStyleTest005, TestSize.Level1) {
+  EXPECT_EQ(textStyle_ != nullptr, true);
+  RectStyle backgroundRect = {0, 1.0f, 0.0f, 0.0f, 0.0f};
+  EXPECT_EQ(textStyle_->backgroundRect != backgroundRect, true);
+  textStyle_->backgroundRect = backgroundRect;
+  EXPECT_EQ(textStyle_->backgroundRect == backgroundRect, true);
 }
 } // namespace txt

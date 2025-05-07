@@ -15,8 +15,8 @@
 
 #include <gtest/gtest.h>
 
-#include "netsys_network.h"
 #include "net_manager_constants.h"
+#include "netsys_network.h"
 #include "network_permission.h"
 #include "physical_network.h"
 
@@ -31,10 +31,10 @@ const uint16_t NET_ID = 2;
 
 class NetsysNetworkTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void NetsysNetworkTest::SetUpTestCase() {}
@@ -45,26 +45,24 @@ void NetsysNetworkTest::SetUp() {}
 
 void NetsysNetworkTest::TearDown() {}
 
-HWTEST_F(NetsysNetworkTest, InterfaceTest001, TestSize.Level1)
-{
-    PhysicalNetwork physicNetwork(NET_ID, NetworkPermission::PERMISSION_NETWORK);
-    NetsysNetwork *netsysNetwork = &physicNetwork;
-    bool isExisted = netsysNetwork->ExistInterface(INTERFACE_NAME);
-    EXPECT_FALSE(isExisted);
+HWTEST_F(NetsysNetworkTest, InterfaceTest001, TestSize.Level1) {
+  PhysicalNetwork physicNetwork(NET_ID, NetworkPermission::PERMISSION_NETWORK);
+  NetsysNetwork *netsysNetwork = &physicNetwork;
+  bool isExisted = netsysNetwork->ExistInterface(INTERFACE_NAME);
+  EXPECT_FALSE(isExisted);
 
-    int32_t ret = netsysNetwork->ClearInterfaces();
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  int32_t ret = netsysNetwork->ClearInterfaces();
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
-HWTEST_F(NetsysNetworkTest, InterfaceTest002, TestSize.Level1)
-{
-    PhysicalNetwork physicNetwork(NET_ID, NetworkPermission::PERMISSION_SYSTEM);
-    NetsysNetwork *netsysNetwork = &physicNetwork;
-    bool isExisted = netsysNetwork->ExistInterface(INTERFACE_NAME);
-    EXPECT_FALSE(isExisted);
+HWTEST_F(NetsysNetworkTest, InterfaceTest002, TestSize.Level1) {
+  PhysicalNetwork physicNetwork(NET_ID, NetworkPermission::PERMISSION_SYSTEM);
+  NetsysNetwork *netsysNetwork = &physicNetwork;
+  bool isExisted = netsysNetwork->ExistInterface(INTERFACE_NAME);
+  EXPECT_FALSE(isExisted);
 
-    int32_t ret = netsysNetwork->ClearInterfaces();
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  int32_t ret = netsysNetwork->ClearInterfaces();
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 } // namespace nmd
 } // namespace OHOS

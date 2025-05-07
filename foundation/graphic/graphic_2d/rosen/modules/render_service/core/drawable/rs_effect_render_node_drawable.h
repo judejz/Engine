@@ -25,18 +25,23 @@ class RSEffectRenderNode;
 namespace DrawableV2 {
 class RSEffectRenderNodeDrawable : public RSRenderNodeDrawable {
 public:
-    ~RSEffectRenderNodeDrawable() override = default;
+  ~RSEffectRenderNodeDrawable() override = default;
 
-    static RSRenderNodeDrawable::Ptr OnGenerate(std::shared_ptr<const RSRenderNode> node);
-    void OnDraw(Drawing::Canvas& canvas) override;
-    void OnCapture(Drawing::Canvas& canvas) override;
+  static RSRenderNodeDrawable::Ptr
+  OnGenerate(std::shared_ptr<const RSRenderNode> node);
+  void OnDraw(Drawing::Canvas &canvas) override;
+  void OnCapture(Drawing::Canvas &canvas) override;
 
 private:
-    explicit RSEffectRenderNodeDrawable(std::shared_ptr<const RSRenderNode>&& node);
-    using Registrar = RenderNodeDrawableRegistrar<RSRenderNodeType::EFFECT_NODE, OnGenerate>;
-    static Registrar instance_;
-    bool GenerateEffectDataOnDemand(RSEffectRenderParams* effectParams,
-        Drawing::Canvas& canvas, const Drawing::Rect& bounds, RSPaintFilterCanvas* paintFilterCanvas);
+  explicit RSEffectRenderNodeDrawable(
+      std::shared_ptr<const RSRenderNode> &&node);
+  using Registrar =
+      RenderNodeDrawableRegistrar<RSRenderNodeType::EFFECT_NODE, OnGenerate>;
+  static Registrar instance_;
+  bool GenerateEffectDataOnDemand(RSEffectRenderParams *effectParams,
+                                  Drawing::Canvas &canvas,
+                                  const Drawing::Rect &bounds,
+                                  RSPaintFilterCanvas *paintFilterCanvas);
 };
 } // namespace DrawableV2
 } // namespace OHOS::Rosen

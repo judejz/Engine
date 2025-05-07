@@ -21,7 +21,7 @@
 namespace OHOS::Ace::V2 {
 
 class GridRowElement : public ComponentGroupElement, public FocusNode {
-    DECLARE_ACE_TYPE(GridRowElement, ComponentGroupElement, FocusNode);
+  DECLARE_ACE_TYPE(GridRowElement, ComponentGroupElement, FocusNode);
 };
 } // namespace OHOS::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_GRID_LAYOUT_GRID_ROW_ELEMENT_H

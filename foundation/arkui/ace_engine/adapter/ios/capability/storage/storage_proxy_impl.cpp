@@ -19,9 +19,8 @@
 
 namespace OHOS::Ace::Platform {
 
-RefPtr<Storage> StorageProxyImpl::GetStorage() const
-{
-    return AceType::MakeRefPtr<StorageImpl>();
+RefPtr<Storage> StorageProxyImpl::GetStorage() const {
+  return AceType::MakeRefPtr<StorageImpl>();
 }
 
 } // namespace OHOS::Ace::Platform

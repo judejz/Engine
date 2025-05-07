@@ -16,34 +16,33 @@
 #ifndef NET_MANAGER_BASE_TINY_COUNT_DOWN_LATCH_H
 #define NET_MANAGER_BASE_TINY_COUNT_DOWN_LATCH_H
 
-#include <mutex>
-#include <condition_variable>
 #include <chrono>
+#include <condition_variable>
+#include <mutex>
 
 namespace OHOS {
 namespace NetManagerStandard {
 
 class TinyCountDownLatch {
 public:
-    explicit TinyCountDownLatch(int32_t count);
-    void CountDown();
-    int32_t GetCount();
-    void Await();
-    template<class Rep, class Period>
-    bool Await(const std::chrono::duration<Rep, Period>& time)
-    {
-        std::unique_lock<std::mutex> lk(mtx_);
-        if (count_ > 0) {
-            return conditionVar_.wait_for(lk, time, [this] { return count_ == 0; });
-        }
-        return true;
+  explicit TinyCountDownLatch(int32_t count);
+  void CountDown();
+  int32_t GetCount();
+  void Await();
+  template <class Rep, class Period>
+  bool Await(const std::chrono::duration<Rep, Period> &time) {
+    std::unique_lock<std::mutex> lk(mtx_);
+    if (count_ > 0) {
+      return conditionVar_.wait_for(lk, time, [this] { return count_ == 0; });
     }
+    return true;
+  }
 
 private:
-    std::mutex mtx_;
-    std::condition_variable conditionVar_;
-    int32_t count_ = 0;
+  std::mutex mtx_;
+  std::condition_variable conditionVar_;
+  int32_t count_ = 0;
 };
-} // NetManagerStandard
-} // OHOS
+} // namespace NetManagerStandard
+} // namespace OHOS
 #endif

@@ -22,19 +22,19 @@ namespace OHOS::Ace::Framework {
 
 class RatingModelImpl : public RatingModel {
 public:
-    RatingModelImpl() = default;
-    ~RatingModelImpl() override = default;
+  RatingModelImpl() = default;
+  ~RatingModelImpl() override = default;
 
-    void Create(double rating = .0, bool indicator = false) override;
-    void SetRatingScore(double value) override;
-    void SetIndicator(bool value) override;
-    void SetStars(int32_t value) override;
-    void SetStepSize(double value) override;
-    void SetForegroundSrc(const std::string& value, bool flag = false) override;
-    void SetSecondarySrc(const std::string& value, bool flag = false) override;
-    void SetBackgroundSrc(const std::string& value, bool flag = false) override;
-    void SetOnChange(ChangeEvent&& onChange) override;
-    void SetOnChangeEvent(ChangeEvent&& onChangeEvent) override {};
+  void Create(double rating = .0, bool indicator = false) override;
+  void SetRatingScore(double value) override;
+  void SetIndicator(bool value) override;
+  void SetStars(int32_t value) override;
+  void SetStepSize(double value) override;
+  void SetForegroundSrc(const std::string &value, bool flag = false) override;
+  void SetSecondarySrc(const std::string &value, bool flag = false) override;
+  void SetBackgroundSrc(const std::string &value, bool flag = false) override;
+  void SetOnChange(ChangeEvent &&onChange) override;
+  void SetOnChangeEvent(ChangeEvent &&onChangeEvent) override{};
 };
 } // namespace OHOS::Ace::Framework
 

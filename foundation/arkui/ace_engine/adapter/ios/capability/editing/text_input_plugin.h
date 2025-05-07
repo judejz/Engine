@@ -23,15 +23,17 @@ namespace OHOS::Ace::Platform {
 
 class TextInputPlugin final : public TextInput {
 public:
-    TextInputPlugin() = default;
-    ~TextInputPlugin() = default;
+  TextInputPlugin() = default;
+  ~TextInputPlugin() = default;
 
-    // Implement TextInput
-    RefPtr<TextInputConnection> Attach(const WeakPtr<TextInputClient>& client, const TextInputConfiguration& config,
-        const RefPtr<TaskExecutor>& taskExecutor, int32_t instanceId) override;
+  // Implement TextInput
+  RefPtr<TextInputConnection> Attach(const WeakPtr<TextInputClient> &client,
+                                     const TextInputConfiguration &config,
+                                     const RefPtr<TaskExecutor> &taskExecutor,
+                                     int32_t instanceId) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(TextInputPlugin);
+  ACE_DISALLOW_COPY_AND_MOVE(TextInputPlugin);
 };
 
 } // namespace OHOS::Ace::Platform

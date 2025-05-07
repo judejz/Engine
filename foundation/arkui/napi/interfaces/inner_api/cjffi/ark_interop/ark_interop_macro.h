@@ -43,7 +43,7 @@
 #endif // COV_EXPORT
 
 // can not quote 'TYPE' in 'TYPE*', be careful on usage
-#define BIT_CAST(VALUE, TYPE) (*reinterpret_cast<TYPE*>(&(VALUE)))
+#define BIT_CAST(VALUE, TYPE) (*reinterpret_cast<TYPE *>(&(VALUE)))
 #define P_CAST(VALUE, TYPE) (reinterpret_cast<TYPE>(VALUE))
 
 #define ARKTS_INLINE inline __attribute__((always_inline))

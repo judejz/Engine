@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "include/render/rs_color_picker.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -22,24 +22,20 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSColorPickerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    std::shared_ptr<Drawing::Pixmap> pixmap = nullptr;
-    std::shared_ptr<RSColorPicker> picker;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+  std::shared_ptr<Drawing::Pixmap> pixmap = nullptr;
+  std::shared_ptr<RSColorPicker> picker;
 };
 
 void RSColorPickerTest::SetUpTestCase() {}
 void RSColorPickerTest::TearDownTestCase() {}
-void RSColorPickerTest::SetUp()
-{
-    picker = std::make_shared<RSColorPicker>(pixmap);
+void RSColorPickerTest::SetUp() {
+  picker = std::make_shared<RSColorPicker>(pixmap);
 }
-void RSColorPickerTest::TearDown()
-{
-    picker.reset();
-}
+void RSColorPickerTest::TearDown() { picker.reset(); }
 
 /**
  * @tc.name: CreateColorPickerTest
@@ -47,17 +43,16 @@ void RSColorPickerTest::TearDown()
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorPickerTest, CreateColorPickerTest, TestSize.Level1)
-{
-    uint32_t errorCode = 0;
-    EXPECT_EQ(picker->CreateColorPicker(pixmap, errorCode), nullptr);
-    Drawing::ImageInfo imageInfo(
-        1, 1, Drawing::ColorType::COLORTYPE_UNKNOWN, Drawing::AlphaType::ALPHATYPE_UNKNOWN, nullptr);
-    int addr = 1;
-    size_t rowBytes = 1;
-    pixmap = std::make_shared<Drawing::Pixmap>(imageInfo, &addr, rowBytes);
-    auto picker2 = std::make_shared<RSColorPicker>(pixmap);
-    EXPECT_NE(picker2->CreateColorPicker(pixmap, errorCode), nullptr);
+HWTEST_F(RSColorPickerTest, CreateColorPickerTest, TestSize.Level1) {
+  uint32_t errorCode = 0;
+  EXPECT_EQ(picker->CreateColorPicker(pixmap, errorCode), nullptr);
+  Drawing::ImageInfo imageInfo(1, 1, Drawing::ColorType::COLORTYPE_UNKNOWN,
+                               Drawing::AlphaType::ALPHATYPE_UNKNOWN, nullptr);
+  int addr = 1;
+  size_t rowBytes = 1;
+  pixmap = std::make_shared<Drawing::Pixmap>(imageInfo, &addr, rowBytes);
+  auto picker2 = std::make_shared<RSColorPicker>(pixmap);
+  EXPECT_NE(picker2->CreateColorPicker(pixmap, errorCode), nullptr);
 }
 
 /**
@@ -66,18 +61,19 @@ HWTEST_F(RSColorPickerTest, CreateColorPickerTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorPickerTest, CreateColorPickerTest002, TestSize.Level1)
-{
-    uint32_t errorCode = 0;
-    double coordinates = 1.0;
-    EXPECT_EQ(picker->CreateColorPicker(pixmap, &coordinates, errorCode), nullptr);
-    Drawing::ImageInfo imageInfo(
-        1, 1, Drawing::ColorType::COLORTYPE_UNKNOWN, Drawing::AlphaType::ALPHATYPE_UNKNOWN, nullptr);
-    int addr = 1;
-    size_t rowBytes = 1;
-    pixmap = std::make_shared<Drawing::Pixmap>(imageInfo, &addr, rowBytes);
-    auto picker2 = std::make_shared<RSColorPicker>(pixmap);
-    EXPECT_NE(picker2->CreateColorPicker(pixmap, &coordinates, errorCode), nullptr);
+HWTEST_F(RSColorPickerTest, CreateColorPickerTest002, TestSize.Level1) {
+  uint32_t errorCode = 0;
+  double coordinates = 1.0;
+  EXPECT_EQ(picker->CreateColorPicker(pixmap, &coordinates, errorCode),
+            nullptr);
+  Drawing::ImageInfo imageInfo(1, 1, Drawing::ColorType::COLORTYPE_UNKNOWN,
+                               Drawing::AlphaType::ALPHATYPE_UNKNOWN, nullptr);
+  int addr = 1;
+  size_t rowBytes = 1;
+  pixmap = std::make_shared<Drawing::Pixmap>(imageInfo, &addr, rowBytes);
+  auto picker2 = std::make_shared<RSColorPicker>(pixmap);
+  EXPECT_NE(picker2->CreateColorPicker(pixmap, &coordinates, errorCode),
+            nullptr);
 }
 
 /**
@@ -86,18 +82,17 @@ HWTEST_F(RSColorPickerTest, CreateColorPickerTest002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorPickerTest, GetLargestProportionColorTest, TestSize.Level1)
-{
-    Drawing::ColorQuad color;
-    EXPECT_EQ(picker->GetLargestProportionColor(color), 2);
-    Drawing::ImageInfo imageInfo(
-        1, 1, Drawing::ColorType::COLORTYPE_UNKNOWN, Drawing::AlphaType::ALPHATYPE_UNKNOWN, nullptr);
-    int addr = 1;
-    size_t rowBytes = 1;
-    pixmap = std::make_shared<Drawing::Pixmap>(imageInfo, &addr, rowBytes);
-    auto picker2 = std::make_shared<RSColorPicker>(pixmap);
-    picker2->GetNFeatureColors(1);
-    EXPECT_EQ(picker2->GetLargestProportionColor(color), 0);
+HWTEST_F(RSColorPickerTest, GetLargestProportionColorTest, TestSize.Level1) {
+  Drawing::ColorQuad color;
+  EXPECT_EQ(picker->GetLargestProportionColor(color), 2);
+  Drawing::ImageInfo imageInfo(1, 1, Drawing::ColorType::COLORTYPE_UNKNOWN,
+                               Drawing::AlphaType::ALPHATYPE_UNKNOWN, nullptr);
+  int addr = 1;
+  size_t rowBytes = 1;
+  pixmap = std::make_shared<Drawing::Pixmap>(imageInfo, &addr, rowBytes);
+  auto picker2 = std::make_shared<RSColorPicker>(pixmap);
+  picker2->GetNFeatureColors(1);
+  EXPECT_EQ(picker2->GetLargestProportionColor(color), 0);
 }
 
 /**
@@ -106,19 +101,18 @@ HWTEST_F(RSColorPickerTest, GetLargestProportionColorTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorPickerTest, GetHighestSaturationColorTest, TestSize.Level1)
-{
-    Drawing::ColorQuad color;
-    // for test
-    EXPECT_EQ(picker->GetHighestSaturationColor(color), 2);
-    Drawing::ImageInfo imageInfo(
-        1, 1, Drawing::ColorType::COLORTYPE_UNKNOWN, Drawing::AlphaType::ALPHATYPE_UNKNOWN, nullptr);
-    int addr = 1;
-    size_t rowBytes = 1;
-    pixmap = std::make_shared<Drawing::Pixmap>(imageInfo, &addr, rowBytes);
-    auto picker2 = std::make_shared<RSColorPicker>(pixmap);
-    picker2->GetNFeatureColors(1);
-    EXPECT_EQ(picker2->GetHighestSaturationColor(color), 0);
+HWTEST_F(RSColorPickerTest, GetHighestSaturationColorTest, TestSize.Level1) {
+  Drawing::ColorQuad color;
+  // for test
+  EXPECT_EQ(picker->GetHighestSaturationColor(color), 2);
+  Drawing::ImageInfo imageInfo(1, 1, Drawing::ColorType::COLORTYPE_UNKNOWN,
+                               Drawing::AlphaType::ALPHATYPE_UNKNOWN, nullptr);
+  int addr = 1;
+  size_t rowBytes = 1;
+  pixmap = std::make_shared<Drawing::Pixmap>(imageInfo, &addr, rowBytes);
+  auto picker2 = std::make_shared<RSColorPicker>(pixmap);
+  picker2->GetNFeatureColors(1);
+  EXPECT_EQ(picker2->GetHighestSaturationColor(color), 0);
 }
 
 /**
@@ -127,18 +121,18 @@ HWTEST_F(RSColorPickerTest, GetHighestSaturationColorTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorPickerTest, GetAverageColorTest, TestSize.Level1)
-{
-    Drawing::ColorQuad color;
-    EXPECT_EQ(picker->GetAverageColor(color), RS_COLOR_PICKER_ERR_EFFECT_INVALID_VALUE);
-    Drawing::ImageInfo imageInfo(
-        1, 1, Drawing::ColorType::COLORTYPE_UNKNOWN, Drawing::AlphaType::ALPHATYPE_UNKNOWN, nullptr);
-    int addr = 1;
-    size_t rowBytes = 1;
-    pixmap = std::make_shared<Drawing::Pixmap>(imageInfo, &addr, rowBytes);
-    auto picker2 = std::make_shared<RSColorPicker>(pixmap);
-    picker2->GetNFeatureColors(1);
-    EXPECT_EQ(picker2->GetAverageColor(color), RS_COLOR_PICKER_SUCCESS);
+HWTEST_F(RSColorPickerTest, GetAverageColorTest, TestSize.Level1) {
+  Drawing::ColorQuad color;
+  EXPECT_EQ(picker->GetAverageColor(color),
+            RS_COLOR_PICKER_ERR_EFFECT_INVALID_VALUE);
+  Drawing::ImageInfo imageInfo(1, 1, Drawing::ColorType::COLORTYPE_UNKNOWN,
+                               Drawing::AlphaType::ALPHATYPE_UNKNOWN, nullptr);
+  int addr = 1;
+  size_t rowBytes = 1;
+  pixmap = std::make_shared<Drawing::Pixmap>(imageInfo, &addr, rowBytes);
+  auto picker2 = std::make_shared<RSColorPicker>(pixmap);
+  picker2->GetNFeatureColors(1);
+  EXPECT_EQ(picker2->GetAverageColor(color), RS_COLOR_PICKER_SUCCESS);
 }
 
 /**
@@ -147,11 +141,10 @@ HWTEST_F(RSColorPickerTest, GetAverageColorTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorPickerTest, IsBlackOrWhiteOrGrayColorTest, TestSize.Level1)
-{
-    // for test
-    EXPECT_FALSE(picker->IsBlackOrWhiteOrGrayColor(255));
-    EXPECT_TRUE(picker->IsBlackOrWhiteOrGrayColor(1));
+HWTEST_F(RSColorPickerTest, IsBlackOrWhiteOrGrayColorTest, TestSize.Level1) {
+  // for test
+  EXPECT_FALSE(picker->IsBlackOrWhiteOrGrayColor(255));
+  EXPECT_TRUE(picker->IsBlackOrWhiteOrGrayColor(1));
 }
 
 /**
@@ -160,9 +153,8 @@ HWTEST_F(RSColorPickerTest, IsBlackOrWhiteOrGrayColorTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorPickerTest, IsEqualsTest, TestSize.Level1)
-{
-    EXPECT_FALSE(picker->IsEquals(0.0, 1.0));
+HWTEST_F(RSColorPickerTest, IsEqualsTest, TestSize.Level1) {
+  EXPECT_FALSE(picker->IsEquals(0.0, 1.0));
 }
 
 /**
@@ -171,13 +163,12 @@ HWTEST_F(RSColorPickerTest, IsEqualsTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorPickerTest, RGB2HSVTest, TestSize.Level1)
-{
-    HSV hsv = picker->RGB2HSV(0);
-    EXPECT_EQ(hsv.s, 0);
-    hsv = picker->RGB2HSV(1);
-    // for test
-    EXPECT_EQ(hsv.s, 100);
+HWTEST_F(RSColorPickerTest, RGB2HSVTest, TestSize.Level1) {
+  HSV hsv = picker->RGB2HSV(0);
+  EXPECT_EQ(hsv.s, 0);
+  hsv = picker->RGB2HSV(1);
+  // for test
+  EXPECT_EQ(hsv.s, 100);
 }
 
 /**
@@ -186,19 +177,18 @@ HWTEST_F(RSColorPickerTest, RGB2HSVTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorPickerTest, AdjustHSVToDefinedItervalTest, TestSize.Level1)
-{
-    HSV hsv;
-    // for test
-    hsv.h = 361;
-    hsv.s = 101;
-    hsv.v = 101;
-    picker->AdjustHSVToDefinedIterval(hsv);
-    hsv.h = -1;
-    hsv.s = -1;
-    hsv.v = -1;
-    picker->AdjustHSVToDefinedIterval(hsv);
-    EXPECT_EQ(hsv.v, 0);
+HWTEST_F(RSColorPickerTest, AdjustHSVToDefinedItervalTest, TestSize.Level1) {
+  HSV hsv;
+  // for test
+  hsv.h = 361;
+  hsv.s = 101;
+  hsv.v = 101;
+  picker->AdjustHSVToDefinedIterval(hsv);
+  hsv.h = -1;
+  hsv.s = -1;
+  hsv.v = -1;
+  picker->AdjustHSVToDefinedIterval(hsv);
+  EXPECT_EQ(hsv.v, 0);
 }
 
 /**
@@ -207,27 +197,26 @@ HWTEST_F(RSColorPickerTest, AdjustHSVToDefinedItervalTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorPickerTest, HSVtoRGBTest, TestSize.Level1)
-{
-    HSV hsv;
-    hsv.h = -1;
-    hsv.s = -1;
-    hsv.v = -1;
-    EXPECT_EQ(picker->HSVtoRGB(hsv), 0);
-    // for test
-    hsv.h = 60;
-    EXPECT_EQ(picker->HSVtoRGB(hsv), 0);
-    // for test
-    hsv.h = 120;
-    EXPECT_EQ(picker->HSVtoRGB(hsv), 0);
-    // for test
-    hsv.h = 180;
-    EXPECT_EQ(picker->HSVtoRGB(hsv), 0);
-    // for test
-    hsv.h = 240;
-    EXPECT_EQ(picker->HSVtoRGB(hsv), 0);
-    // for test
-    hsv.h = 300;
-    EXPECT_EQ(picker->HSVtoRGB(hsv), 0);
+HWTEST_F(RSColorPickerTest, HSVtoRGBTest, TestSize.Level1) {
+  HSV hsv;
+  hsv.h = -1;
+  hsv.s = -1;
+  hsv.v = -1;
+  EXPECT_EQ(picker->HSVtoRGB(hsv), 0);
+  // for test
+  hsv.h = 60;
+  EXPECT_EQ(picker->HSVtoRGB(hsv), 0);
+  // for test
+  hsv.h = 120;
+  EXPECT_EQ(picker->HSVtoRGB(hsv), 0);
+  // for test
+  hsv.h = 180;
+  EXPECT_EQ(picker->HSVtoRGB(hsv), 0);
+  // for test
+  hsv.h = 240;
+  EXPECT_EQ(picker->HSVtoRGB(hsv), 0);
+  // for test
+  hsv.h = 300;
+  EXPECT_EQ(picker->HSVtoRGB(hsv), 0);
 }
 } // namespace OHOS::Rosen

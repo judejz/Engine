@@ -25,22 +25,21 @@ namespace Rosen {
 
 class RSRenderParticleEmitter {
 public:
-    RSRenderParticleEmitter(std::shared_ptr<ParticleRenderParams> particleParams);
-    void PreEmit();
-    void EmitParticle(int64_t deltaTime);
-    const std::vector<std::shared_ptr<RSRenderParticle>>& GetParticles();
-    bool IsEmitterFinish();
-    const std::shared_ptr<ParticleRenderParams>& GetParticleParams()
-    {
-        return particleParams_;
-    }
+  RSRenderParticleEmitter(std::shared_ptr<ParticleRenderParams> particleParams);
+  void PreEmit();
+  void EmitParticle(int64_t deltaTime);
+  const std::vector<std::shared_ptr<RSRenderParticle>> &GetParticles();
+  bool IsEmitterFinish();
+  const std::shared_ptr<ParticleRenderParams> &GetParticleParams() {
+    return particleParams_;
+  }
 
 private:
-    std::vector<std::shared_ptr<RSRenderParticle>> particles_ = {};
-    std::shared_ptr<ParticleRenderParams> particleParams_ = {};
-    float particleCount_ = 0.f;
-    float spawnNum_ = 0.f;
-    bool emitFinish_ = false;
+  std::vector<std::shared_ptr<RSRenderParticle>> particles_ = {};
+  std::shared_ptr<ParticleRenderParams> particleParams_ = {};
+  float particleCount_ = 0.f;
+  float spawnNum_ = 0.f;
+  bool emitFinish_ = false;
 };
 
 } // namespace Rosen

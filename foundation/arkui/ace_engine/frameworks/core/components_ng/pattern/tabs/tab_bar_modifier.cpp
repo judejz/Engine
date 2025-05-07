@@ -26,118 +26,110 @@
 
 namespace OHOS::Ace::NG {
 TabBarModifier::TabBarModifier()
-    :indicatorColor_(AceType::MakeRefPtr<AnimatablePropertyColor>(LinearColor::BLACK)),
-    indicatorLeft_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
-    indicatorTop_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
-    indicatorWidth_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
-    indicatorHeight_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
-    indicatorBorderRadius_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
-    indicatorMarginTop_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
-    hasIndicator_(AceType::MakeRefPtr<PropertyBool>(true))
-{
-    AttachProperty(indicatorColor_);
-    AttachProperty(indicatorLeft_);
-    AttachProperty(indicatorTop_);
-    AttachProperty(indicatorWidth_);
-    AttachProperty(indicatorHeight_);
-    AttachProperty(indicatorBorderRadius_);
-    AttachProperty(indicatorMarginTop_);
-    AttachProperty(hasIndicator_);
+    : indicatorColor_(
+          AceType::MakeRefPtr<AnimatablePropertyColor>(LinearColor::BLACK)),
+      indicatorLeft_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
+      indicatorTop_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
+      indicatorWidth_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
+      indicatorHeight_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
+      indicatorBorderRadius_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
+      indicatorMarginTop_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
+      hasIndicator_(AceType::MakeRefPtr<PropertyBool>(true)) {
+  AttachProperty(indicatorColor_);
+  AttachProperty(indicatorLeft_);
+  AttachProperty(indicatorTop_);
+  AttachProperty(indicatorWidth_);
+  AttachProperty(indicatorHeight_);
+  AttachProperty(indicatorBorderRadius_);
+  AttachProperty(indicatorMarginTop_);
+  AttachProperty(hasIndicator_);
 }
 
-void TabBarModifier::onDraw(DrawingContext& context)
-{
-    if (!hasIndicator_ || hasIndicator_->Get()) {
-        PaintIndicator(context);
-    }
+void TabBarModifier::onDraw(DrawingContext &context) {
+  if (!hasIndicator_ || hasIndicator_->Get()) {
+    PaintIndicator(context);
+  }
 }
 
-void TabBarModifier::SetIndicatorOffset(const OffsetF& indicatorOffset)
-{
-    if (indicatorLeft_) {
-        indicatorLeft_->Set(indicatorOffset.GetX());
-    }
-    if (indicatorTop_) {
-        indicatorTop_->Set(indicatorOffset.GetY());
-    }
+void TabBarModifier::SetIndicatorOffset(const OffsetF &indicatorOffset) {
+  if (indicatorLeft_) {
+    indicatorLeft_->Set(indicatorOffset.GetX());
+  }
+  if (indicatorTop_) {
+    indicatorTop_->Set(indicatorOffset.GetY());
+  }
 }
 
-void TabBarModifier::SetIndicatorColor(const LinearColor& indicatorColor)
-{
-    if (indicatorColor_) {
-        indicatorColor_->Set(indicatorColor);
-    }
+void TabBarModifier::SetIndicatorColor(const LinearColor &indicatorColor) {
+  if (indicatorColor_) {
+    indicatorColor_->Set(indicatorColor);
+  }
 }
 
-void TabBarModifier::SetIndicatorWidth(float indicatorWidth)
-{
-    if (indicatorWidth_) {
-        indicatorWidth_->Set(indicatorWidth);
-    }
+void TabBarModifier::SetIndicatorWidth(float indicatorWidth) {
+  if (indicatorWidth_) {
+    indicatorWidth_->Set(indicatorWidth);
+  }
 }
 
-void TabBarModifier::SetIndicatorHeight(float indicatorHeight)
-{
-    if (indicatorHeight_) {
-        indicatorHeight_->Set(indicatorHeight);
-    }
+void TabBarModifier::SetIndicatorHeight(float indicatorHeight) {
+  if (indicatorHeight_) {
+    indicatorHeight_->Set(indicatorHeight);
+  }
 }
 
-void TabBarModifier::SetIndicatorBorderRadius(float indicatorBorderRadius)
-{
-    if (indicatorBorderRadius_) {
-        indicatorBorderRadius_->Set(indicatorBorderRadius);
-    }
+void TabBarModifier::SetIndicatorBorderRadius(float indicatorBorderRadius) {
+  if (indicatorBorderRadius_) {
+    indicatorBorderRadius_->Set(indicatorBorderRadius);
+  }
 }
 
-void TabBarModifier::SetIndicatorMarginTop(float indicatorMarginTop)
-{
-    if (indicatorMarginTop_) {
-        indicatorMarginTop_->Set(indicatorMarginTop);
-    }
+void TabBarModifier::SetIndicatorMarginTop(float indicatorMarginTop) {
+  if (indicatorMarginTop_) {
+    indicatorMarginTop_->Set(indicatorMarginTop);
+  }
 }
 
-void TabBarModifier::SetHasIndicator(bool hasIndicator)
-{
-    if (hasIndicator_) {
-        hasIndicator_->Set(hasIndicator);
-    }
+void TabBarModifier::SetHasIndicator(bool hasIndicator) {
+  if (hasIndicator_) {
+    hasIndicator_->Set(hasIndicator);
+  }
 }
 
-void TabBarModifier::PaintIndicator(DrawingContext& context)
-{
-    auto& canvas = context.canvas;
-    auto pipelineContext = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipelineContext);
-    auto tabTheme = pipelineContext->GetTheme<TabTheme>();
-    CHECK_NULL_VOID(tabTheme);
+void TabBarModifier::PaintIndicator(DrawingContext &context) {
+  auto &canvas = context.canvas;
+  auto pipelineContext = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipelineContext);
+  auto tabTheme = pipelineContext->GetTheme<TabTheme>();
+  CHECK_NULL_VOID(tabTheme);
 
-    RectF indicator;
-    if (GreatNotEqual(indicatorHeight_->Get(), 0.0f)) {
-        indicator.SetHeight(indicatorHeight_->Get());
-    } else {
-        indicator.SetHeight(tabTheme->GetSubTabIndicatorHeight().ConvertToPx());
-    }
-    indicator.SetWidth(indicatorWidth_->Get());
-    indicator.SetLeft(indicatorLeft_->Get());
-    if (GreatNotEqual(indicatorMarginTop_->Get(), 0.0f)) {
-        indicator.SetTop(indicatorTop_->Get() + indicatorMarginTop_->Get());
-    } else {
-        indicator.SetTop(indicatorTop_->Get());
-    }
+  RectF indicator;
+  if (GreatNotEqual(indicatorHeight_->Get(), 0.0f)) {
+    indicator.SetHeight(indicatorHeight_->Get());
+  } else {
+    indicator.SetHeight(tabTheme->GetSubTabIndicatorHeight().ConvertToPx());
+  }
+  indicator.SetWidth(indicatorWidth_->Get());
+  indicator.SetLeft(indicatorLeft_->Get());
+  if (GreatNotEqual(indicatorMarginTop_->Get(), 0.0f)) {
+    indicator.SetTop(indicatorTop_->Get() + indicatorMarginTop_->Get());
+  } else {
+    indicator.SetTop(indicatorTop_->Get());
+  }
 
-    RSBrush brush;
-    brush.SetAntiAlias(true);
-    brush.SetColor(ToRSColor(indicatorColor_->Get()));
-    brush.SetBlendMode(RSBlendMode::SRC_OVER);
-    canvas.AttachBrush(brush);
-    if (indicatorBorderRadius_->Get() > 0) {
-        RSRoundRect rect(ToRSRect(indicator), indicatorBorderRadius_->Get(), indicatorBorderRadius_->Get());
-        canvas.DrawRoundRect(rect);
-    } else {
-        canvas.DrawRect(ToRSRect(indicator));
-    }
-    canvas.DetachBrush();
-    canvas.Restore();
+  RSBrush brush;
+  brush.SetAntiAlias(true);
+  brush.SetColor(ToRSColor(indicatorColor_->Get()));
+  brush.SetBlendMode(RSBlendMode::SRC_OVER);
+  canvas.AttachBrush(brush);
+  if (indicatorBorderRadius_->Get() > 0) {
+    RSRoundRect rect(ToRSRect(indicator), indicatorBorderRadius_->Get(),
+                     indicatorBorderRadius_->Get());
+    canvas.DrawRoundRect(rect);
+  } else {
+    canvas.DrawRect(ToRSRect(indicator));
+  }
+  canvas.DetachBrush();
+  canvas.Restore();
 }
 } // namespace OHOS::Ace::NG

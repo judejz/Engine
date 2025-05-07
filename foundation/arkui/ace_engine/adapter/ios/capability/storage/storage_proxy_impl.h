@@ -23,12 +23,12 @@ namespace OHOS::Ace::Platform {
 
 class StorageProxyImpl final : public StorageInterface {
 public:
-    StorageProxyImpl() = default;
-    ~StorageProxyImpl() = default;
+  StorageProxyImpl() = default;
+  ~StorageProxyImpl() = default;
 
-    RefPtr<Storage> GetStorage() const override;
+  RefPtr<Storage> GetStorage() const override;
 
-    ACE_DISALLOW_COPY_AND_MOVE(StorageProxyImpl);
+  ACE_DISALLOW_COPY_AND_MOVE(StorageProxyImpl);
 };
 
 } // namespace OHOS::Ace::Platform

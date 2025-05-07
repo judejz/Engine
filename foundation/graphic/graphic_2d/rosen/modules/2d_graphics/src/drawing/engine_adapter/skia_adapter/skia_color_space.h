@@ -25,28 +25,28 @@ namespace Rosen {
 namespace Drawing {
 class DRAWING_API SkiaColorSpace : public ColorSpaceImpl {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
 
-    SkiaColorSpace() noexcept;
-    ~SkiaColorSpace() override {};
+  SkiaColorSpace() noexcept;
+  ~SkiaColorSpace() override{};
 
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
-    }
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
 
-    void InitWithSRGB() override;
-    void InitWithSRGBLinear() override;
-    void InitWithImage(const Image& image) override;
-    void InitWithRGB(const CMSTransferFuncType& func, const CMSMatrixType& matrix) override;
-    void InitWithCustomRGB(const CMSTransferFunction& func, const CMSMatrix3x3& matrix) override;
-    sk_sp<SkColorSpace> GetColorSpace() const;
-    void SetColorSpace(sk_sp<SkColorSpace> skColorSpace);
-    sk_sp<SkColorSpace> GetSkColorSpace() const override;
-    std::shared_ptr<Data> Serialize() const override;
-    bool Deserialize(std::shared_ptr<Data> data) override;
+  void InitWithSRGB() override;
+  void InitWithSRGBLinear() override;
+  void InitWithImage(const Image &image) override;
+  void InitWithRGB(const CMSTransferFuncType &func,
+                   const CMSMatrixType &matrix) override;
+  void InitWithCustomRGB(const CMSTransferFunction &func,
+                         const CMSMatrix3x3 &matrix) override;
+  sk_sp<SkColorSpace> GetColorSpace() const;
+  void SetColorSpace(sk_sp<SkColorSpace> skColorSpace);
+  sk_sp<SkColorSpace> GetSkColorSpace() const override;
+  std::shared_ptr<Data> Serialize() const override;
+  bool Deserialize(std::shared_ptr<Data> data) override;
+
 private:
-    sk_sp<SkColorSpace> colorSpace_;
+  sk_sp<SkColorSpace> colorSpace_;
 };
 } // namespace Drawing
 } // namespace Rosen

@@ -22,10 +22,10 @@
 
 extern "C" {
 struct DividerParam {
-    double startMargin;
-    int32_t startMarginUnit;
-    double endMargin;
-    int32_t endMarginUnit;
+  double startMargin;
+  int32_t startMarginUnit;
+  double endMargin;
+  int32_t endMarginUnit;
 };
 
 CJ_EXPORT void FfiOHOSAceFrameworkColumnSplitCreate();

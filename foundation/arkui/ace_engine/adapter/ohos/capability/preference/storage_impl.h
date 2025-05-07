@@ -16,53 +16,51 @@
 #define FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CAPABILITY_PERFERENCE_STORAGE_IMPL_H
 
 #include "base/thread/task_executor.h"
+#include "base/utils/string_utils.h"
+#include "core/common/container.h"
+#include "core/common/storage/storage_interface.h"
 #include "preferences.h"
 #include "preferences_helper.h"
-#include "base/utils/string_utils.h"
-#include "core/common/storage/storage_interface.h"
-#include "core/common/container.h"
 
 namespace OHOS::Ace {
 class StorageImpl : public Storage {
-    DECLARE_ACE_TYPE(StorageImpl, Storage);
+  DECLARE_ACE_TYPE(StorageImpl, Storage);
 
 public:
-    StorageImpl() : Storage()
-    {
-        auto fileName = AceApplicationInfo::GetInstance().GetDataFileDirPath();
-        if (fileName.empty()) {
-            LOGW("Cannot get storage date file path.");
-        }
-        fileName_ = fileName + "/persistent_storage";
-    };
-    ~StorageImpl() override = default;
+  StorageImpl() : Storage() {
+    auto fileName = AceApplicationInfo::GetInstance().GetDataFileDirPath();
+    if (fileName.empty()) {
+      LOGW("Cannot get storage date file path.");
+    }
+    fileName_ = fileName + "/persistent_storage";
+  };
+  ~StorageImpl() override = default;
 
-    void SetString(const std::string& key, const std::string& value) override;
-    std::string GetString(const std::string& key) override;
-    void SetDouble(const std::string& key, const double value) override
-    {}
-    bool GetDouble(const std::string& key, double& value) override
-    {
-        return false;
-    }
-    void SetBoolean(const std::string& key, const bool value) override
-    {}
-    bool GetBoolean(const std::string& key, bool& value) override
-    {
-        return false;
-    }
-    void Clear() override;
-    void Delete(const std::string& key) override;
+  void SetString(const std::string &key, const std::string &value) override;
+  std::string GetString(const std::string &key) override;
+  void SetDouble(const std::string &key, const double value) override {}
+  bool GetDouble(const std::string &key, double &value) override {
+    return false;
+  }
+  void SetBoolean(const std::string &key, const bool value) override {}
+  bool GetBoolean(const std::string &key, bool &value) override {
+    return false;
+  }
+  void Clear() override;
+  void Delete(const std::string &key) override;
 
 private:
-    std::shared_ptr<NativePreferences::Preferences> GetPreference(const std::string& fileName);
-    int errCode_ = 0;
-    std::string fileName_;
-    std::unordered_map<std::string, std::shared_ptr<NativePreferences::Preferences>> preferences_;
+  std::shared_ptr<NativePreferences::Preferences>
+  GetPreference(const std::string &fileName);
+  int errCode_ = 0;
+  std::string fileName_;
+  std::unordered_map<std::string,
+                     std::shared_ptr<NativePreferences::Preferences>>
+      preferences_;
 };
 
 class StorageProxyImpl : public StorageInterface {
-    RefPtr<Storage> GetStorage() const override;
+  RefPtr<Storage> GetStorage() const override;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CAPABILITY_PERFERENCE_STORAGE_IMPL_H

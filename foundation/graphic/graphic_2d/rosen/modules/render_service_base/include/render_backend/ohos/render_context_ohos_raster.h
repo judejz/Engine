@@ -25,13 +25,14 @@ namespace OHOS {
 namespace Rosen {
 class RenderContextOhosRaster : public RenderContextBase {
 public:
-    explicit RenderContextOhosRaster() noexcept = default;
-    ~RenderContextOhosRaster();
-    void Init() override;
-    bool CreateSurface(const std::shared_ptr<RSRenderSurfaceFrame>& frame) override;
-    void DamageFrame(const std::shared_ptr<RSRenderSurfaceFrame>& frame) override;
-    void SwapBuffers(const std::shared_ptr<RSRenderSurfaceFrame>& frame) override;
+  explicit RenderContextOhosRaster() noexcept = default;
+  ~RenderContextOhosRaster();
+  void Init() override;
+  bool
+  CreateSurface(const std::shared_ptr<RSRenderSurfaceFrame> &frame) override;
+  void DamageFrame(const std::shared_ptr<RSRenderSurfaceFrame> &frame) override;
+  void SwapBuffers(const std::shared_ptr<RSRenderSurfaceFrame> &frame) override;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

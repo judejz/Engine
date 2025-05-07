@@ -21,37 +21,32 @@ using namespace OHOS::Sensors;
 
 namespace OHOS::Ace::NG {
 namespace {
-    static std::vector<const char*> effectIdNames = {
-        VIBRATOR_TYPE_SLIDE,
-        VIBRATOR_TYPE_SLIDE_LIGHT,
-        VIBRATOR_TYPE_CHARGING,
-        VIBRATOR_TYPE_CLOCK_TIMER
-    };
+static std::vector<const char *> effectIdNames = {
+    VIBRATOR_TYPE_SLIDE, VIBRATOR_TYPE_SLIDE_LIGHT, VIBRATOR_TYPE_CHARGING,
+    VIBRATOR_TYPE_CLOCK_TIMER};
 };
 
-const char* VibratorImpl::supportedEffectId = nullptr;
+const char *VibratorImpl::supportedEffectId = nullptr;
 
-const char* VibratorImpl::GetFirstSupportedId()
-{
-    bool state = false;
-    for (auto item : effectIdNames) {
-        Sensors::IsSupportEffect(item, &state);
-        if (state) {
-            return item;
-        }
+const char *VibratorImpl::GetFirstSupportedId() {
+  bool state = false;
+  for (auto item : effectIdNames) {
+    Sensors::IsSupportEffect(item, &state);
+    if (state) {
+      return item;
     }
-    return nullptr;
+  }
+  return nullptr;
 }
 
-void VibratorImpl::StartVibraFeedback()
-{
+void VibratorImpl::StartVibraFeedback() {
 #ifdef INDEXER_SUPPORT_VIBRATOR
-    if (supportedEffectId == nullptr) {
-        supportedEffectId = VibratorImpl::GetFirstSupportedId();
-    }
-    if (supportedEffectId != nullptr) {
-        Sensors::StartVibrator(supportedEffectId);
-    }
+  if (supportedEffectId == nullptr) {
+    supportedEffectId = VibratorImpl::GetFirstSupportedId();
+  }
+  if (supportedEffectId != nullptr) {
+    Sensors::StartVibrator(supportedEffectId);
+  }
 #endif
 }
 } // namespace OHOS::Ace::NG

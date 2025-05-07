@@ -24,32 +24,33 @@
 
 namespace OHOS::Ace::V2 {
 
-class ACE_EXPORT RelativeContainerComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(RelativeContainerComposedElement, InspectorComposedElement)
+class ACE_EXPORT RelativeContainerComposedElement
+    : public InspectorComposedElement {
+  DECLARE_ACE_TYPE(RelativeContainerComposedElement, InspectorComposedElement)
 
 public:
-    explicit RelativeContainerComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~RelativeContainerComposedElement() override = default;
+  explicit RelativeContainerComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~RelativeContainerComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetAlignRulesMap() const;
-    std::string GetAlignDirectionStr(AlignDirection alignDirection) const;
-    std::string GetAlignRuleStr(AlignRule alignRule) const;
+  std::string GetAlignRulesMap() const;
+  std::string GetAlignDirectionStr(AlignDirection alignDirection) const;
+  std::string GetAlignRuleStr(AlignRule alignRule) const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return RelativeContainerComposedElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return RelativeContainerComposedElement::TypeId();
+  }
 
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<RelativeContainerElement>(RelativeContainerElement::TypeId());
-    }
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<RelativeContainerElement>(
+        RelativeContainerElement::TypeId());
+  }
 
 private:
-    RefPtr<RenderRelativeContainer> GetRenderRelativeContainer() const;
+  RefPtr<RenderRelativeContainer> GetRenderRelativeContainer() const;
 };
 
 } // namespace OHOS::Ace::V2

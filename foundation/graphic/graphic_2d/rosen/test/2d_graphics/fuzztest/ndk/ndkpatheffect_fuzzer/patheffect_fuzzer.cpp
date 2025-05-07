@@ -31,41 +31,41 @@ constexpr uint32_t MAX_ARRAY_SIZE = 5000;
 } // namespace
 
 namespace Drawing {
-void NativePathEffectTest(const uint8_t* data, size_t size)
-{
-    if (data == nullptr || size < DATA_MIN_SIZE) {
-        return;
-    }
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void NativePathEffectTest(const uint8_t *data, size_t size) {
+  if (data == nullptr || size < DATA_MIN_SIZE) {
+    return;
+  }
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    uint32_t number = GetObject<uint32_t>() % MAX_ARRAY_SIZE;
-    float* intervals = new float[number];
-    for (size_t i = 0; i < number; i++) {
-        intervals[i] = GetObject<float>();
-    }
+  uint32_t number = GetObject<uint32_t>() % MAX_ARRAY_SIZE;
+  float *intervals = new float[number];
+  for (size_t i = 0; i < number; i++) {
+    intervals[i] = GetObject<float>();
+  }
 
-    float phase = GetObject<float>();
-    OH_Drawing_PathEffect* pathEffectError = OH_Drawing_CreateDashPathEffect(nullptr, number, phase);
-    OH_Drawing_PathEffect* pathEffect = OH_Drawing_CreateDashPathEffect(intervals, number, phase);
-    if (intervals != nullptr) {
-        delete[] intervals;
-        intervals = nullptr;
-    }
+  float phase = GetObject<float>();
+  OH_Drawing_PathEffect *pathEffectError =
+      OH_Drawing_CreateDashPathEffect(nullptr, number, phase);
+  OH_Drawing_PathEffect *pathEffect =
+      OH_Drawing_CreateDashPathEffect(intervals, number, phase);
+  if (intervals != nullptr) {
+    delete[] intervals;
+    intervals = nullptr;
+  }
 
-    OH_Drawing_PathEffectDestroy(pathEffectError);
-    OH_Drawing_PathEffectDestroy(pathEffect);
+  OH_Drawing_PathEffectDestroy(pathEffectError);
+  OH_Drawing_PathEffectDestroy(pathEffect);
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::NativePathEffectTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::NativePathEffectTest(data, size);
+  return 0;
 }

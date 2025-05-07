@@ -25,20 +25,21 @@ namespace Rosen {
 namespace SPText {
 class RunImpl : public Run {
 public:
-    RunImpl(std::unique_ptr<skia::textlayout::RunBase> runBase, const std::vector<PaintRecord>& paints);
+  RunImpl(std::unique_ptr<skia::textlayout::RunBase> runBase,
+          const std::vector<PaintRecord> &paints);
 
-    virtual ~RunImpl() = default;
+  virtual ~RunImpl() = default;
 
-    Drawing::Font GetFont() const override;
-    size_t GetGlyphCount() const override;
-    std::vector<uint16_t> GetGlyphs() const override;
-    std::vector<Drawing::Point> GetPositions() override;
-    std::vector<Drawing::Point> GetOffsets() override;
-    void Paint(Drawing::Canvas* canvas, double x, double y) override;
+  Drawing::Font GetFont() const override;
+  size_t GetGlyphCount() const override;
+  std::vector<uint16_t> GetGlyphs() const override;
+  std::vector<Drawing::Point> GetPositions() override;
+  std::vector<Drawing::Point> GetOffsets() override;
+  void Paint(Drawing::Canvas *canvas, double x, double y) override;
 
 private:
-    std::unique_ptr<skia::textlayout::RunBase> runBase_;
-    const std::vector<PaintRecord>& paints_;
+  std::unique_ptr<skia::textlayout::RunBase> runBase_;
+  const std::vector<PaintRecord> &paints_;
 };
 } // namespace SPText
 } // namespace Rosen

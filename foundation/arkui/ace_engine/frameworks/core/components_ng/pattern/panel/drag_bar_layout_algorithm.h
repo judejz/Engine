@@ -26,26 +26,24 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT DragBarLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(DragBarLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(DragBarLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    DragBarLayoutAlgorithm() = default;
-    ~DragBarLayoutAlgorithm() override = default;
+  DragBarLayoutAlgorithm() = default;
+  ~DragBarLayoutAlgorithm() override = default;
 
-    void OnReset() override {}
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  void OnReset() override {}
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
-    OffsetF GetIconOffset() const
-    {
-        return iconOffset_;
-    }
+  OffsetF GetIconOffset() const { return iconOffset_; }
 
 protected:
-    OffsetF iconOffset_;
+  OffsetF iconOffset_;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(DragBarLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(DragBarLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

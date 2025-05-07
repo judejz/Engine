@@ -18,11 +18,11 @@
 
 using namespace OHOS;
 
-int main(int argc, const char *argv[])
-{
-    LOGI("main enter");
-    std::shared_ptr<BootAnimationController> controller = std::make_shared<BootAnimationController>();
-    controller->Start();
-    LOGI("main exit");
-    return 0;
+int main(int argc, const char *argv[]) {
+  LOGI("main enter");
+  std::shared_ptr<BootAnimationController> controller =
+      std::make_shared<BootAnimationController>();
+  controller->Start();
+  LOGI("main exit");
+  return 0;
 }

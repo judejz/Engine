@@ -16,66 +16,58 @@
 #include "combine_status.h"
 
 namespace DistributedDB {
-void CombineStatus::UpdateProgressId(uint64_t inProgressId)
-{
-    progressId_ = inProgressId;
-    hasProgressFlag_ = true;
+void CombineStatus::UpdateProgressId(uint64_t inProgressId) {
+  progressId_ = inProgressId;
+  hasProgressFlag_ = true;
 }
 
-uint64_t CombineStatus::GetProgressId() const
-{
-    return progressId_;
+uint64_t CombineStatus::GetProgressId() const { return progressId_; }
+
+bool CombineStatus::CheckProgress() {
+  bool preFlag = hasProgressFlag_;
+  hasProgressFlag_ = false;
+  return preFlag;
 }
 
-bool CombineStatus::CheckProgress()
-{
-    bool preFlag = hasProgressFlag_;
-    hasProgressFlag_ = false;
-    return preFlag;
+void CombineStatus::SetFragmentLen(uint32_t inFragLen) {
+  fragmentLen_ = inFragLen;
 }
 
-void CombineStatus::SetFragmentLen(uint32_t inFragLen)
-{
-    fragmentLen_ = inFragLen;
+void CombineStatus::SetLastFragmentLen(uint32_t inLastFragLen) {
+  lastFragmentLen_ = inLastFragLen;
 }
 
-void CombineStatus::SetLastFragmentLen(uint32_t inLastFragLen)
-{
-    lastFragmentLen_ = inLastFragLen;
+uint32_t CombineStatus::GetThisFragmentLength(uint16_t inFragNo) const {
+  // It had already been checked outside that inFragNo smaller than
+  // fragmentCount_
+  return ((inFragNo != fragmentCount_ - 1)
+              ? fragmentLen_
+              : lastFragmentLen_); // subtract by 1 for index
 }
 
-uint32_t CombineStatus::GetThisFragmentLength(uint16_t inFragNo) const
-{
-    // It had already been checked outside that inFragNo smaller than fragmentCount_
-    return ((inFragNo != fragmentCount_ - 1) ? fragmentLen_ : lastFragmentLen_); // subtract by 1 for index
+uint32_t CombineStatus::GetThisFragmentOffset(uint16_t inFragNo) const {
+  // It had already been checked outside that inFragNo smaller than
+  // fragmentCount_
+  return fragmentLen_ *
+         inFragNo; // It can be guaranteed no overflow will happen by multiply
 }
 
-uint32_t CombineStatus::GetThisFragmentOffset(uint16_t inFragNo) const
-{
-    // It had already been checked outside that inFragNo smaller than fragmentCount_
-    return fragmentLen_ * inFragNo; // It can be guaranteed no overflow will happen by multiply
+void CombineStatus::SetFragmentCount(uint16_t inFragCount) {
+  fragmentCount_ = inFragCount;
 }
 
-void CombineStatus::SetFragmentCount(uint16_t inFragCount)
-{
-    fragmentCount_ = inFragCount;
+bool CombineStatus::IsFragNoAlreadyExist(uint16_t inFragNo) const {
+  return (combinedFragmentNo_.count(inFragNo) != 0);
 }
 
-bool CombineStatus::IsFragNoAlreadyExist(uint16_t inFragNo) const
-{
-    return (combinedFragmentNo_.count(inFragNo) != 0);
+void CombineStatus::CheckInFragmentNo(uint16_t inFragNo) {
+  if (inFragNo >= fragmentCount_) {
+    return;
+  }
+  combinedFragmentNo_.insert(inFragNo);
 }
 
-void CombineStatus::CheckInFragmentNo(uint16_t inFragNo)
-{
-    if (inFragNo >= fragmentCount_) {
-        return;
-    }
-    combinedFragmentNo_.insert(inFragNo);
-}
-
-bool CombineStatus::IsCombineDone() const
-{
-    return (combinedFragmentNo_.size() >= fragmentCount_);
+bool CombineStatus::IsCombineDone() const {
+  return (combinedFragmentNo_.size() >= fragmentCount_);
 }
 } // namespace DistributedDB

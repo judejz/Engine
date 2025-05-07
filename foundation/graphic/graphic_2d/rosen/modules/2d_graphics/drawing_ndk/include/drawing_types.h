@@ -20,7 +20,8 @@
  * @addtogroup Drawing
  * @{
  *
- * @brief Provides functions such as 2D graphics rendering, text drawing, and image display.
+ * @brief Provides functions such as 2D graphics rendering, text drawing, and
+ * image display.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  *
@@ -31,14 +32,15 @@
 /**
  * @file drawing_types.h
  *
- * @brief Declares the data types for drawing 2D graphics, including the canvas, brush, pen, bitmap, and path.
+ * @brief Declares the data types for drawing 2D graphics, including the canvas,
+ * brush, pen, bitmap, and path.
  *
  * @since 8
  * @version 1.0
  */
 
-#include <stdint.h>
 #include <stddef.h>
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -54,7 +56,8 @@ extern "C" {
 typedef struct OH_Drawing_Canvas OH_Drawing_Canvas;
 
 /**
- * @brief Defines a pen, which is used to describe the style and color to outline a shape.
+ * @brief Defines a pen, which is used to describe the style and color to
+ * outline a shape.
  *
  * @since 8
  * @version 1.0
@@ -62,7 +65,8 @@ typedef struct OH_Drawing_Canvas OH_Drawing_Canvas;
 typedef struct OH_Drawing_Pen OH_Drawing_Pen;
 
 /**
- * @brief Defines a region, which is used to represent an enclosed area on the canvas layer.
+ * @brief Defines a region, which is used to represent an enclosed area on the
+ * canvas layer.
  *
  * @since 12
  * @version 1.0
@@ -70,7 +74,8 @@ typedef struct OH_Drawing_Pen OH_Drawing_Pen;
 typedef struct OH_Drawing_Region OH_Drawing_Region;
 
 /**
- * @brief Defines as a brush, which is used to describe the style and color to fill in a shape.
+ * @brief Defines as a brush, which is used to describe the style and color to
+ * fill in a shape.
  *
  * @since 8
  * @version 1.0
@@ -86,7 +91,8 @@ typedef struct OH_Drawing_Brush OH_Drawing_Brush;
 typedef struct OH_Drawing_Path OH_Drawing_Path;
 
 /**
- * @brief Defines a bitmap, which is a memory that contains the pixel data of a shape.
+ * @brief Defines a bitmap, which is a memory that contains the pixel data of a
+ * shape.
  *
  * @since 8
  * @version 1.0
@@ -110,7 +116,8 @@ typedef struct OH_Drawing_Point OH_Drawing_Point;
 typedef struct OH_Drawing_ColorSpace OH_Drawing_ColorSpace;
 
 /**
- * @brief Defines a pixelmap, which is used to wrap real pixelmap supported by image framework.
+ * @brief Defines a pixelmap, which is used to wrap real pixelmap supported by
+ * image framework.
  *
  * @since 12
  * @version 1.0
@@ -124,8 +131,8 @@ typedef struct OH_Drawing_PixelMap OH_Drawing_PixelMap;
  * @version 1.0
  */
 typedef struct {
-    float x;
-    float y;
+  float x;
+  float y;
 } OH_Drawing_Point2D;
 
 /**
@@ -143,9 +150,9 @@ typedef OH_Drawing_Point2D OH_Drawing_Corner_Radii;
  * @version 1.0
  */
 typedef struct {
-    float x;
-    float y;
-    float z;
+  float x;
+  float y;
+  float z;
 } OH_Drawing_Point3D;
 
 /**
@@ -173,7 +180,8 @@ typedef struct OH_Drawing_Rect OH_Drawing_Rect;
 typedef struct OH_Drawing_RoundRect OH_Drawing_RoundRect;
 
 /**
- * @brief Defines a matrix, which is used to describe the transforming coordinates.
+ * @brief Defines a matrix, which is used to describe the transforming
+ * coordinates.
  *
  * @since 11
  * @version 1.0
@@ -181,7 +189,8 @@ typedef struct OH_Drawing_RoundRect OH_Drawing_RoundRect;
 typedef struct OH_Drawing_Matrix OH_Drawing_Matrix;
 
 /**
- * @brief Defines a shaderEffect, which is used to describe the source color(s) for what is being drawn.
+ * @brief Defines a shaderEffect, which is used to describe the source color(s)
+ * for what is being drawn.
  *
  * @since 11
  * @version 1.0
@@ -197,7 +206,8 @@ typedef struct OH_Drawing_ShaderEffect OH_Drawing_ShaderEffect;
 typedef struct OH_Drawing_ShadowLayer OH_Drawing_ShadowLayer;
 
 /**
- * @brief Defines a filter, which is used to store maskFilter, colorFilter and imageFilter.
+ * @brief Defines a filter, which is used to store maskFilter, colorFilter and
+ * imageFilter.
  *
  * @since 11
  * @version 1.0
@@ -205,7 +215,8 @@ typedef struct OH_Drawing_ShadowLayer OH_Drawing_ShadowLayer;
 typedef struct OH_Drawing_Filter OH_Drawing_Filter;
 
 /**
- * @brief Defines a maskFilter, which is used to perform transformations on the mask before drawing it.
+ * @brief Defines a maskFilter, which is used to perform transformations on the
+ * mask before drawing it.
  *
  * @since 11
  * @version 1.0
@@ -213,7 +224,8 @@ typedef struct OH_Drawing_Filter OH_Drawing_Filter;
 typedef struct OH_Drawing_MaskFilter OH_Drawing_MaskFilter;
 
 /**
- * @brief Defines a colorFilter, which is called a color and returns a new color.
+ * @brief Defines a colorFilter, which is called a color and returns a new
+ * color.
  *
  * @since 11
  * @version 1.0
@@ -245,8 +257,8 @@ typedef struct OH_Drawing_MemoryStream OH_Drawing_MemoryStream;
 typedef struct OH_Drawing_Typeface OH_Drawing_Typeface;
 
 /**
- * @brief Defines a textBlob, which combines multiple text runs into an immutable container.
- * Each text run consists of glyphs and positions.
+ * @brief Defines a textBlob, which combines multiple text runs into an
+ * immutable container. Each text run consists of glyphs and positions.
  *
  * @since 11
  * @version 1.0
@@ -254,7 +266,8 @@ typedef struct OH_Drawing_Typeface OH_Drawing_Typeface;
 typedef struct OH_Drawing_TextBlob OH_Drawing_TextBlob;
 
 /**
- * @brief Defines a image, which is used to describe a two dimensional array of pixels to draw.
+ * @brief Defines a image, which is used to describe a two dimensional array of
+ * pixels to draw.
  *
  * @since 12
  * @version 1.0
@@ -262,7 +275,8 @@ typedef struct OH_Drawing_TextBlob OH_Drawing_TextBlob;
 typedef struct OH_Drawing_Image OH_Drawing_Image;
 
 /**
- * @brief Defines a image filter, which is used to operate on all the color bits of pixels that make up an image.
+ * @brief Defines a image filter, which is used to operate on all the color bits
+ * of pixels that make up an image.
  *
  * @since 12
  * @version 1.0
@@ -270,7 +284,8 @@ typedef struct OH_Drawing_Image OH_Drawing_Image;
 typedef struct OH_Drawing_ImageFilter OH_Drawing_ImageFilter;
 
 /**
- * @brief Defines a sampling options, which is used to describe the sampling mode.
+ * @brief Defines a sampling options, which is used to describe the sampling
+ * mode.
  *
  * @since 12
  * @version 1.0
@@ -286,7 +301,8 @@ typedef struct OH_Drawing_SamplingOptions OH_Drawing_SamplingOptions;
 typedef struct OH_Drawing_TextBlobBuilder OH_Drawing_TextBlobBuilder;
 
 /**
- * @brief Defines a GPU context, which is used to describe the GPU backend context.
+ * @brief Defines a GPU context, which is used to describe the GPU backend
+ * context.
  *
  * @since 12
  * @version 1.0
@@ -294,7 +310,8 @@ typedef struct OH_Drawing_TextBlobBuilder OH_Drawing_TextBlobBuilder;
 typedef struct OH_Drawing_GpuContext OH_Drawing_GpuContext;
 
 /**
- * @brief Defines a surface, which is used to manage the pixels that a canvas draws into.
+ * @brief Defines a surface, which is used to manage the pixels that a canvas
+ * draws into.
  *
  * @since 12
  * @version 1.0
@@ -308,30 +325,34 @@ typedef struct OH_Drawing_Surface OH_Drawing_Surface;
  * @version 1.0
  */
 typedef enum {
-    /** Unknown format. */
-    COLOR_FORMAT_UNKNOWN,
-    /** Each pixel is represented by 8 bits, which together indicate alpha. */
-    COLOR_FORMAT_ALPHA_8,
-    /**
-     * Each pixel is represented by 16 bits. From the most significant bit to the least significant bit,
-     * the first 5 bits indicate red, the subsequent 6 bits indicate green, and the last 5 bits indicate blue.
-     */
-    COLOR_FORMAT_RGB_565,
-    /**
-     * Each pixel is represented by 16 bits. From the most significant bit to the least significant bit,
-     * every 4 bits indicate alpha, red, green, and blue, respectively.
-     */
-    COLOR_FORMAT_ARGB_4444,
-    /**
-     * Each pixel is represented by 32 bits. From the most significant bit to the least significant bit,
-     * every 8 bits indicate alpha, red, green, and blue, respectively.
-     */
-    COLOR_FORMAT_RGBA_8888,
-    /**
-     * Each pixel is represented by 32 bits. From the most significant bit to the least significant bit,
-     * every 8 bits indicate blue, green, red, and alpha, respectively.
-     */
-    COLOR_FORMAT_BGRA_8888
+  /** Unknown format. */
+  COLOR_FORMAT_UNKNOWN,
+  /** Each pixel is represented by 8 bits, which together indicate alpha. */
+  COLOR_FORMAT_ALPHA_8,
+  /**
+   * Each pixel is represented by 16 bits. From the most significant bit to the
+   * least significant bit, the first 5 bits indicate red, the subsequent 6 bits
+   * indicate green, and the last 5 bits indicate blue.
+   */
+  COLOR_FORMAT_RGB_565,
+  /**
+   * Each pixel is represented by 16 bits. From the most significant bit to the
+   * least significant bit, every 4 bits indicate alpha, red, green, and blue,
+   * respectively.
+   */
+  COLOR_FORMAT_ARGB_4444,
+  /**
+   * Each pixel is represented by 32 bits. From the most significant bit to the
+   * least significant bit, every 8 bits indicate alpha, red, green, and blue,
+   * respectively.
+   */
+  COLOR_FORMAT_RGBA_8888,
+  /**
+   * Each pixel is represented by 32 bits. From the most significant bit to the
+   * least significant bit, every 8 bits indicate blue, green, red, and alpha,
+   * respectively.
+   */
+  COLOR_FORMAT_BGRA_8888
 } OH_Drawing_ColorFormat;
 
 /**
@@ -341,20 +362,23 @@ typedef enum {
  * @version 1.0
  */
 typedef enum {
-    /** Unknown format. */
-    ALPHA_FORMAT_UNKNOWN,
-    /** The bitmap does not have the alpha component. */
-    ALPHA_FORMAT_OPAQUE,
-    /** The color component of each pixel is premultiplied by the alpha component. */
-    ALPHA_FORMAT_PREMUL,
-    /** The color component of each pixel is not premultiplied by the alpha component. */
-    ALPHA_FORMAT_UNPREMUL
+  /** Unknown format. */
+  ALPHA_FORMAT_UNKNOWN,
+  /** The bitmap does not have the alpha component. */
+  ALPHA_FORMAT_OPAQUE,
+  /** The color component of each pixel is premultiplied by the alpha component.
+   */
+  ALPHA_FORMAT_PREMUL,
+  /** The color component of each pixel is not premultiplied by the alpha
+     component. */
+  ALPHA_FORMAT_UNPREMUL
 } OH_Drawing_AlphaFormat;
 
 /**
- * @brief The blending operation generates a new color for the two colors (source, destination).
- * These operations are the same on the 4 color channels: red, green, blue, alpha.
- * For these, we use alpha channel as an example, rather than naming each channel individually.
+ * @brief The blending operation generates a new color for the two colors
+ * (source, destination). These operations are the same on the 4 color channels:
+ * red, green, blue, alpha. For these, we use alpha channel as an example,
+ * rather than naming each channel individually.
  *
  * For brevity, we use the following abbreviations.
  * s  : source
@@ -371,64 +395,64 @@ typedef enum {
  * @version 1.0
  */
 typedef enum {
-    /** r = 0. */
-    BLEND_MODE_CLEAR,
-    /** r = s. */
-    BLEND_MODE_SRC,
-    /** r = d. */
-    BLEND_MODE_DST,
-    /** r = s + (1-sa)*d. */
-    BLEND_MODE_SRC_OVER,
-    /** r = d + (1-da)*s. */
-    BLEND_MODE_DST_OVER,
-    /** r = s * da. */
-    BLEND_MODE_SRC_IN,
-    /** r = d * sa. */
-    BLEND_MODE_DST_IN,
-    /** r = s * (1-da). */
-    BLEND_MODE_SRC_OUT,
-    /** r = d * (1-sa). */
-    BLEND_MODE_DST_OUT,
-    /** r = s*da + d*(1-sa). */
-    BLEND_MODE_SRC_ATOP,
-    /** r = d*sa + s*(1-da). */
-    BLEND_MODE_DST_ATOP,
-    /** r = s*(1-da) + d*(1-sa). */
-    BLEND_MODE_XOR,
-    /** r = min(s + d, 1). */
-    BLEND_MODE_PLUS,
-    /** r = s*d. */
-    BLEND_MODE_MODULATE,
-    /** r = s + d - s*d. */
-    BLEND_MODE_SCREEN,
-    /** multiply or screen, depending on destination. */
-    BLEND_MODE_OVERLAY,
-    /** rc = s + d - max(s*da, d*sa), ra = s + (1-sa)*d. */
-    BLEND_MODE_DARKEN,
-    /** rc = s + d - min(s*da, d*sa), ra = s + (1-sa)*d. */
-    BLEND_MODE_LIGHTEN,
-    /** brighten destination to reflect source. */
-    BLEND_MODE_COLOR_DODGE,
-    /** darken destination to reflect source. */
-    BLEND_MODE_COLOR_BURN,
-    /** multiply or screen, depending on source. */
-    BLEND_MODE_HARD_LIGHT,
-    /** lighten or darken, depending on source. */
-    BLEND_MODE_SOFT_LIGHT,
-    /** rc = s + d - 2*(min(s*da, d*sa)), ra = s + (1-sa)*d. */
-    BLEND_MODE_DIFFERENCE,
-    /** rc = s + d - two(s*d), ra = s + (1-sa)*d. */
-    BLEND_MODE_EXCLUSION,
-    /** r = s*(1-da) + d*(1-sa) + s*d. */
-    BLEND_MODE_MULTIPLY,
-    /** hue of source with saturation and luminosity of destination. */
-    BLEND_MODE_HUE,
-    /** saturation of source with hue and luminosity of destination. */
-    BLEND_MODE_SATURATION,
-    /** hue and saturation of source with luminosity of destination. */
-    BLEND_MODE_COLOR,
-    /** luminosity of source with hue and saturation of destination. */
-    BLEND_MODE_LUMINOSITY,
+  /** r = 0. */
+  BLEND_MODE_CLEAR,
+  /** r = s. */
+  BLEND_MODE_SRC,
+  /** r = d. */
+  BLEND_MODE_DST,
+  /** r = s + (1-sa)*d. */
+  BLEND_MODE_SRC_OVER,
+  /** r = d + (1-da)*s. */
+  BLEND_MODE_DST_OVER,
+  /** r = s * da. */
+  BLEND_MODE_SRC_IN,
+  /** r = d * sa. */
+  BLEND_MODE_DST_IN,
+  /** r = s * (1-da). */
+  BLEND_MODE_SRC_OUT,
+  /** r = d * (1-sa). */
+  BLEND_MODE_DST_OUT,
+  /** r = s*da + d*(1-sa). */
+  BLEND_MODE_SRC_ATOP,
+  /** r = d*sa + s*(1-da). */
+  BLEND_MODE_DST_ATOP,
+  /** r = s*(1-da) + d*(1-sa). */
+  BLEND_MODE_XOR,
+  /** r = min(s + d, 1). */
+  BLEND_MODE_PLUS,
+  /** r = s*d. */
+  BLEND_MODE_MODULATE,
+  /** r = s + d - s*d. */
+  BLEND_MODE_SCREEN,
+  /** multiply or screen, depending on destination. */
+  BLEND_MODE_OVERLAY,
+  /** rc = s + d - max(s*da, d*sa), ra = s + (1-sa)*d. */
+  BLEND_MODE_DARKEN,
+  /** rc = s + d - min(s*da, d*sa), ra = s + (1-sa)*d. */
+  BLEND_MODE_LIGHTEN,
+  /** brighten destination to reflect source. */
+  BLEND_MODE_COLOR_DODGE,
+  /** darken destination to reflect source. */
+  BLEND_MODE_COLOR_BURN,
+  /** multiply or screen, depending on source. */
+  BLEND_MODE_HARD_LIGHT,
+  /** lighten or darken, depending on source. */
+  BLEND_MODE_SOFT_LIGHT,
+  /** rc = s + d - 2*(min(s*da, d*sa)), ra = s + (1-sa)*d. */
+  BLEND_MODE_DIFFERENCE,
+  /** rc = s + d - two(s*d), ra = s + (1-sa)*d. */
+  BLEND_MODE_EXCLUSION,
+  /** r = s*(1-da) + d*(1-sa) + s*d. */
+  BLEND_MODE_MULTIPLY,
+  /** hue of source with saturation and luminosity of destination. */
+  BLEND_MODE_HUE,
+  /** saturation of source with hue and luminosity of destination. */
+  BLEND_MODE_SATURATION,
+  /** hue and saturation of source with luminosity of destination. */
+  BLEND_MODE_COLOR,
+  /** luminosity of source with hue and saturation of destination. */
+  BLEND_MODE_LUMINOSITY,
 } OH_Drawing_BlendMode;
 
 /**
@@ -438,14 +462,14 @@ typedef enum {
  * @version 1.0
  */
 typedef struct {
-    /** storage for width of image */
-    int32_t width;
-    /** storage for height of image */
-    int32_t height;
-    /** storage for color formats */
-    OH_Drawing_ColorFormat colorType;
-    /** storage for alpha formats */
-    OH_Drawing_AlphaFormat alphaType;
+  /** storage for width of image */
+  int32_t width;
+  /** storage for height of image */
+  int32_t height;
+  /** storage for color formats */
+  OH_Drawing_ColorFormat colorType;
+  /** storage for alpha formats */
+  OH_Drawing_AlphaFormat alphaType;
 } OH_Drawing_Image_Info;
 
 /**
@@ -455,16 +479,16 @@ typedef struct {
  * @version 1.0
  */
 typedef struct {
-    /** color of rectstyle */
-    uint32_t color;
-    /** radius in left top of rectstyle */
-    double leftTopRadius;
-    /** radius in right top of rectstyle */
-    double rightTopRadius;
-    /** radius in right bottom of rectstyle */
-    double rightBottomRadius;
-    /** radius in left bottom of rectstyle */
-    double leftBottomRadius;
+  /** color of rectstyle */
+  uint32_t color;
+  /** radius in left top of rectstyle */
+  double leftTopRadius;
+  /** radius in right top of rectstyle */
+  double rightTopRadius;
+  /** radius in right bottom of rectstyle */
+  double rightBottomRadius;
+  /** radius in left bottom of rectstyle */
+  double leftBottomRadius;
 } OH_Drawing_RectStyle_Info;
 
 /**
@@ -473,14 +497,14 @@ typedef struct {
  * @version 1.0
  */
 typedef enum {
-    /** uses bytes to represent UTF-8 or ASCII */
-    TEXT_ENCODING_UTF8,
-    /** uses two byte words to represent most of Unicode */
-    TEXT_ENCODING_UTF16,
-    /** uses four byte words to represent all of Unicode */
-    TEXT_ENCODING_UTF32,
-    /** uses two byte words to represent glyph indices */
-    TEXT_ENCODING_GLYPH_ID,
+  /** uses bytes to represent UTF-8 or ASCII */
+  TEXT_ENCODING_UTF8,
+  /** uses two byte words to represent most of Unicode */
+  TEXT_ENCODING_UTF16,
+  /** uses four byte words to represent all of Unicode */
+  TEXT_ENCODING_UTF32,
+  /** uses two byte words to represent glyph indices */
+  TEXT_ENCODING_GLYPH_ID,
 } OH_Drawing_TextEncoding;
 
 /**

@@ -16,9 +16,9 @@
 #ifndef FOUNDATION_ACE_ADAPTER_IOS_CAPABILITY_FONT_SYSTEM_FONT_MANAGER_H
 #define FOUNDATION_ACE_ADAPTER_IOS_CAPABILITY_FONT_SYSTEM_FONT_MANAGER_H
 
+#include <map>
 #include <string>
 #include <vector>
-#include <map>
 
 #include "core/common/font_manager.h"
 
@@ -28,16 +28,18 @@ using FontNameFamilyMap = std::map<std::string, std::string>;
 
 class SystemFontManager {
 public:
-    SystemFontManager() = default;
-    virtual ~SystemFontManager() = default;
+  SystemFontManager() = default;
+  virtual ~SystemFontManager() = default;
 
-    void GetSystemFontList(std::vector<std::string>& fontList);
-    bool GetSystemFont(const std::string& fontName, FontInfo& fontInfo);
+  void GetSystemFontList(std::vector<std::string> &fontList);
+  bool GetSystemFont(const std::string &fontName, FontInfo &fontInfo);
+
 private:
-    void GetSystemFontNameFamilyMap();
-    bool GetSystemFontDetailByName(const std::string& fontName, FontInfo& fontInfo);
+  void GetSystemFontNameFamilyMap();
+  bool GetSystemFontDetailByName(const std::string &fontName,
+                                 FontInfo &fontInfo);
 
-    static std::unique_ptr<FontNameFamilyMap> fontNameFamilyMap_;
+  static std::unique_ptr<FontNameFamilyMap> fontNameFamilyMap_;
 };
 } // namespace OHOS::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_IOS_CAPABILITY_FONT_SYSTEM_FONT_MANAGER_H

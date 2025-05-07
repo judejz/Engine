@@ -23,24 +23,27 @@
 namespace OHOS::Ace::Framework {
 
 class DomGridContainer : public DOMDiv {
-    DECLARE_ACE_TYPE(DomGridContainer, DOMDiv);
+  DECLARE_ACE_TYPE(DomGridContainer, DOMDiv);
 
 public:
-    DomGridContainer(NodeId nodeId, const std::string& nodeName);
-    ~DomGridContainer() override = default;
+  DomGridContainer(NodeId nodeId, const std::string &nodeName);
+  ~DomGridContainer() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override;
+  RefPtr<Component> GetSpecializedComponent() override;
 
 protected:
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
-    void CallSpecializedMethod(const std::string& method, const std::string& args) override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
+  void CallSpecializedMethod(const std::string &method,
+                             const std::string &args) override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
 
 private:
-    RefPtr<GridContainerInfo> gridContainerInfo_;
-    GridContainerInfo::Builder infoBuilder_;
+  RefPtr<GridContainerInfo> gridContainerInfo_;
+  GridContainerInfo::Builder infoBuilder_;
 };
 
 } // namespace OHOS::Ace::Framework

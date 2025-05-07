@@ -22,51 +22,42 @@
 namespace OHOS::Ace {
 
 class SvgSvg : public SvgNode {
-    DECLARE_ACE_TYPE(SvgSvg, SvgNode);
+  DECLARE_ACE_TYPE(SvgSvg, SvgNode);
 
 public:
-    SvgSvg();
-    ~SvgSvg() override = default;
-    static RefPtr<SvgNode> Create();
+  SvgSvg();
+  ~SvgSvg() override = default;
+  static RefPtr<SvgNode> Create();
 
-    void SetAttr(const std::string& name, const std::string& value) override;
-    RefPtr<RenderNode> CreateRender(
-        const LayoutParam& layoutParam, const RefPtr<SvgBaseDeclaration>& parent, bool useBox = true) override;
-    void AppendChild(const RefPtr<SvgNode>& child) override;
+  void SetAttr(const std::string &name, const std::string &value) override;
+  RefPtr<RenderNode> CreateRender(const LayoutParam &layoutParam,
+                                  const RefPtr<SvgBaseDeclaration> &parent,
+                                  bool useBox = true) override;
+  void AppendChild(const RefPtr<SvgNode> &child) override;
 
-    void Inherit(const RefPtr<SvgBaseDeclaration>& parent) override
-    {
-        component_->Inherit(parent);
-    }
+  void Inherit(const RefPtr<SvgBaseDeclaration> &parent) override {
+    component_->Inherit(parent);
+  }
 
-    RefPtr<Component> GetComponent() const override
-    {
-        return component_;
-    }
+  RefPtr<Component> GetComponent() const override { return component_; }
 
-    Size GetSize() const
-    {
-        return Size(component_->GetWidth().Value(), component_->GetHeight().Value());
-    }
+  Size GetSize() const {
+    return Size(component_->GetWidth().Value(),
+                component_->GetHeight().Value());
+  }
 
-    void MarkIsRoot(bool isRoot)
-    {
-        component_->MarkIsRoot(isRoot);
-    }
+  void MarkIsRoot(bool isRoot) { component_->MarkIsRoot(isRoot); }
 
 #ifndef USE_ROSEN_DRAWING
-    SkPath AsPath(const Size& viewPort) const override;
+  SkPath AsPath(const Size &viewPort) const override;
 #else
-    RSPath AsPath(const Size& viewPort) const override;
+  RSPath AsPath(const Size &viewPort) const override;
 #endif
 
-    bool IsRoot() const
-    {
-        return component_->IsRoot();
-    }
+  bool IsRoot() const { return component_->IsRoot(); }
 
 private:
-    RefPtr<SvgComponent> component_;
+  RefPtr<SvgComponent> component_;
 };
 
 } // namespace OHOS::Ace

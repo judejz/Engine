@@ -19,9 +19,9 @@
 #define private public
 #endif
 #include "net_manager_constants.h"
+#include "net_policy_service.h"
 #include "net_policy_service_common.h"
 #include "net_settings.h"
-#include "net_policy_service.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -31,11 +31,11 @@ using namespace testing::ext;
 
 class UtNetPolicyServiceCommonTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
-    static inline auto instance_ = std::make_shared<NetPolicyServiceCommon>();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
+  static inline auto instance_ = std::make_shared<NetPolicyServiceCommon>();
 };
 
 void UtNetPolicyServiceCommonTest::SetUpTestCase() {}
@@ -46,26 +46,24 @@ void UtNetPolicyServiceCommonTest::SetUp() {}
 
 void UtNetPolicyServiceCommonTest::TearDown() {}
 
-HWTEST_F(UtNetPolicyServiceCommonTest, ResetPoliciesTest001, TestSize.Level1)
-{
-    auto ret = instance_->ResetPolicies();
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(UtNetPolicyServiceCommonTest, ResetPoliciesTest001, TestSize.Level1) {
+  auto ret = instance_->ResetPolicies();
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
-HWTEST_F(UtNetPolicyServiceCommonTest, ResetPoliciesTest002, TestSize.Level1)
-{
-    DelayedSingleton<NetPolicyService>::GetInstance()->netPolicyRule_ = nullptr;
-    auto ret = instance_->ResetPolicies();
-    EXPECT_EQ(ret, NETMANAGER_ERR_LOCAL_PTR_NULL);
+HWTEST_F(UtNetPolicyServiceCommonTest, ResetPoliciesTest002, TestSize.Level1) {
+  DelayedSingleton<NetPolicyService>::GetInstance()->netPolicyRule_ = nullptr;
+  auto ret = instance_->ResetPolicies();
+  EXPECT_EQ(ret, NETMANAGER_ERR_LOCAL_PTR_NULL);
 }
 
-HWTEST_F(UtNetPolicyServiceCommonTest, IsUidNetAllowedTest001, TestSize.Level1)
-{
-    uint32_t uid = 1251;
-    bool metered = true;
-    NetSettings::GetInstance().AddSystemUid(uid);
-    auto ret = instance_->IsUidNetAllowed(uid, metered);
-    EXPECT_TRUE(ret);
+HWTEST_F(UtNetPolicyServiceCommonTest, IsUidNetAllowedTest001,
+         TestSize.Level1) {
+  uint32_t uid = 1251;
+  bool metered = true;
+  NetSettings::GetInstance().AddSystemUid(uid);
+  auto ret = instance_->IsUidNetAllowed(uid, metered);
+  EXPECT_TRUE(ret);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

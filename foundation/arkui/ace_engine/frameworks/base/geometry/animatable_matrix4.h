@@ -27,68 +27,61 @@ using RenderNodeAnimationCallback = std::function<void()>;
 
 class ACE_EXPORT AnimatableMatrix4 : public Matrix4 {
 public:
-    AnimatableMatrix4() = default;
-    ~AnimatableMatrix4() = default;
+  AnimatableMatrix4() = default;
+  ~AnimatableMatrix4() = default;
 
-    explicit AnimatableMatrix4(Matrix4 matrix4, const AnimationOption& option = AnimationOption())
-        : Matrix4(matrix4), animationOption_(option)
-    {}
+  explicit AnimatableMatrix4(Matrix4 matrix4,
+                             const AnimationOption &option = AnimationOption())
+      : Matrix4(matrix4), animationOption_(option) {}
 
-    void SetContextAndCallback(const WeakPtr<PipelineBase>& context, const RenderNodeAnimationCallback& callback)
-    {
-        context_ = context;
-        animationCallback_ = callback;
+  void SetContextAndCallback(const WeakPtr<PipelineBase> &context,
+                             const RenderNodeAnimationCallback &callback) {
+    context_ = context;
+    animationCallback_ = callback;
+  }
+
+  const AnimationOption &GetAnimationOption() const { return animationOption_; }
+
+  void SetAnimationOption(const AnimationOption &option) {
+    animationOption_ = option;
+  }
+
+  void SetAnimationStopCallback(const RenderNodeAnimationCallback &callback) {
+    stopCallback_ = callback;
+  }
+
+  Animator::Status GetAnimationStatus() const {
+    if (!animationController_) {
+      return Animator::Status::IDLE;
     }
+    return animationController_->GetStatus();
+  }
 
-    const AnimationOption& GetAnimationOption() const
-    {
-        return animationOption_;
-    }
+  AnimatableMatrix4 &operator=(const Matrix4 &matrix4);
 
-    void SetAnimationOption(const AnimationOption& option)
-    {
-        animationOption_ = option;
-    }
+  AnimatableMatrix4 &operator=(const AnimatableMatrix4 &newMatrix4);
 
-    void SetAnimationStopCallback(const RenderNodeAnimationCallback& callback)
-    {
-        stopCallback_ = callback;
-    }
+  void MoveTo(const Matrix4 &target);
 
-    Animator::Status GetAnimationStatus() const
-    {
-        if (!animationController_) {
-            return Animator::Status::IDLE;
-        }
-        return animationController_->GetStatus();
-    }
-
-    AnimatableMatrix4& operator=(const Matrix4& matrix4);
-
-    AnimatableMatrix4& operator=(const AnimatableMatrix4& newMatrix4);
-
-    void MoveTo(const Matrix4& target);
-
-    void SetEvaluator(const RefPtr<Evaluator<TransformOperation>>& evaluator)
-    {
-        evaluator_ = evaluator;
-    }
+  void SetEvaluator(const RefPtr<Evaluator<TransformOperation>> &evaluator) {
+    evaluator_ = evaluator;
+  }
 
 private:
-    void AnimateTo(const Matrix4& endValue);
-    void ResetController();
-    void OnAnimationCallback(const TransformOperation& value);
-    void ResetAnimatableMatrix();
+  void AnimateTo(const Matrix4 &endValue);
+  void ResetController();
+  void OnAnimationCallback(const TransformOperation &value);
+  void ResetAnimatableMatrix();
 
 private:
-    bool isFirstAssign_ = true;
-    AnimationOption animationOption_;
-    RefPtr<Animator> animationController_;
-    WeakPtr<PipelineBase> context_;
-    RenderNodeAnimationCallback animationCallback_;
-    RenderNodeAnimationCallback stopCallback_;
+  bool isFirstAssign_ = true;
+  AnimationOption animationOption_;
+  RefPtr<Animator> animationController_;
+  WeakPtr<PipelineBase> context_;
+  RenderNodeAnimationCallback animationCallback_;
+  RenderNodeAnimationCallback stopCallback_;
 
-    RefPtr<Evaluator<TransformOperation>> evaluator_;
+  RefPtr<Evaluator<TransformOperation>> evaluator_;
 };
 
 } // namespace OHOS::Ace

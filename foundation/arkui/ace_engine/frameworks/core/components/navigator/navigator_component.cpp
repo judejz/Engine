@@ -20,14 +20,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> NavigatorComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<NavigatorElement>();
+RefPtr<Element> NavigatorComponent::CreateElement() {
+  return AceType::MakeRefPtr<NavigatorElement>();
 }
 
-RefPtr<RenderNode> NavigatorComponent::CreateRenderNode()
-{
-    return RenderNavigator::Create();
+RefPtr<RenderNode> NavigatorComponent::CreateRenderNode() {
+  return RenderNavigator::Create();
 }
 
 } // namespace OHOS::Ace

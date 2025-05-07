@@ -22,58 +22,65 @@
 
 namespace OHOS::Ace::NG {
 class CheckBoxConfiguration : public CommonConfiguration {
-    public:
-        CheckBoxConfiguration(const std::string& name, bool selected, bool enabled)
-            : CommonConfiguration(enabled), name_(name), selected_(selected)
-        {}
-        std::string name_;
-        bool selected_;
+public:
+  CheckBoxConfiguration(const std::string &name, bool selected, bool enabled)
+      : CommonConfiguration(enabled), name_(name), selected_(selected) {}
+  std::string name_;
+  bool selected_;
 };
-using CheckBoxMakeCallback =
-    std::function<RefPtr<FrameNode>(const CheckBoxConfiguration& checkBoxConfiguration)>;
+using CheckBoxMakeCallback = std::function<RefPtr<FrameNode>(
+    const CheckBoxConfiguration &checkBoxConfiguration)>;
 class ACE_EXPORT CheckBoxModelNG : public OHOS::Ace::CheckBoxModel {
 public:
-    void Create(const std::optional<std::string>& name, const std::optional<std::string>& groupName,
-        const std::string& tagName) override;
-    void SetSelect(bool isSelected) override;
-    void SetSelectedColor(const Color& color) override;
-    void SetUnSelectedColor(const Color& color) override;
-    void SetBuilder(std::optional<std::function<void(void)>>& buildFunc) override;
-    void SetCheckMarkColor(const Color& color) override;
-    void SetCheckMarkSize(const Dimension& size) override;
-    void SetCheckMarkWidth(const Dimension& width) override;
-    void SetOnChange(ChangeEvent&& onChange) override;
-    void SetWidth(const Dimension& width) override;
-    void SetHeight(const Dimension& height) override;
-    void SetPadding(const NG::PaddingPropertyF& args, const NG::PaddingProperty& newArgs, bool flag) override;
-    void SetChangeEvent(ChangeEvent&& changeEvent) override;
-    void SetResponseRegion(const std::vector<DimensionRect>& responseRegion) override;
-    void SetCheckboxStyle(CheckBoxStyle checkboxStyle) override;
-    
-    static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
-    static void SetSelect(FrameNode* frameNode, bool isSelected);
-    static void SetSelectedColor(FrameNode* frameNode, const Color& color);
-    static void SetUnSelectedColor(FrameNode* frameNode, const Color& color);
-    static void SetWidth(FrameNode* frameNode, const Dimension& width);
-    static void SetHeight(FrameNode* frameNode, const Dimension& height);
-    static void SetCheckMarkColor(FrameNode* frameNode, const Color& color);
-    static void SetCheckMarkSize(FrameNode* frameNode, const Dimension& size);
-    static void SetCheckMarkWidth(FrameNode* frameNode, const Dimension& width);
-    static void SetPadding(FrameNode* frameNode, const NG::PaddingProperty& padding);
-    static void SetResponseRegion(FrameNode* frameNode, const std::vector<DimensionRect>& responseRegion);
-    static void SetBuilderFunc(FrameNode* frameNode, NG::CheckBoxMakeCallback&& jsMake);
-    static void SetChangeValue(FrameNode* frameNode, bool value);
-    static void SetCheckboxStyle(FrameNode* frameNode, CheckBoxStyle checkboxStyle);
+  void Create(const std::optional<std::string> &name,
+              const std::optional<std::string> &groupName,
+              const std::string &tagName) override;
+  void SetSelect(bool isSelected) override;
+  void SetSelectedColor(const Color &color) override;
+  void SetUnSelectedColor(const Color &color) override;
+  void SetBuilder(std::optional<std::function<void(void)>> &buildFunc) override;
+  void SetCheckMarkColor(const Color &color) override;
+  void SetCheckMarkSize(const Dimension &size) override;
+  void SetCheckMarkWidth(const Dimension &width) override;
+  void SetOnChange(ChangeEvent &&onChange) override;
+  void SetWidth(const Dimension &width) override;
+  void SetHeight(const Dimension &height) override;
+  void SetPadding(const NG::PaddingPropertyF &args,
+                  const NG::PaddingProperty &newArgs, bool flag) override;
+  void SetChangeEvent(ChangeEvent &&changeEvent) override;
+  void
+  SetResponseRegion(const std::vector<DimensionRect> &responseRegion) override;
+  void SetCheckboxStyle(CheckBoxStyle checkboxStyle) override;
 
-    static bool GetSelect(FrameNode* frameNode);
-    static Color GetSelectedColor(FrameNode* frameNode);
-    static Color GetUnSelectedColor(FrameNode* frameNode);
-    static Color GetCheckMarkColor(FrameNode* frameNode);
-    static Dimension GetCheckMarkSize(FrameNode* frameNode);
-    static Dimension GetCheckMarkWidth(FrameNode* frameNode);
-    static CheckBoxStyle GetCheckboxStyle(FrameNode* frameNode);
+  static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
+  static void SetSelect(FrameNode *frameNode, bool isSelected);
+  static void SetSelectedColor(FrameNode *frameNode, const Color &color);
+  static void SetUnSelectedColor(FrameNode *frameNode, const Color &color);
+  static void SetWidth(FrameNode *frameNode, const Dimension &width);
+  static void SetHeight(FrameNode *frameNode, const Dimension &height);
+  static void SetCheckMarkColor(FrameNode *frameNode, const Color &color);
+  static void SetCheckMarkSize(FrameNode *frameNode, const Dimension &size);
+  static void SetCheckMarkWidth(FrameNode *frameNode, const Dimension &width);
+  static void SetPadding(FrameNode *frameNode,
+                         const NG::PaddingProperty &padding);
+  static void
+  SetResponseRegion(FrameNode *frameNode,
+                    const std::vector<DimensionRect> &responseRegion);
+  static void SetBuilderFunc(FrameNode *frameNode,
+                             NG::CheckBoxMakeCallback &&jsMake);
+  static void SetChangeValue(FrameNode *frameNode, bool value);
+  static void SetCheckboxStyle(FrameNode *frameNode,
+                               CheckBoxStyle checkboxStyle);
 
-    static void SetOnChange(FrameNode* frameNode, ChangeEvent&& onChange);
+  static bool GetSelect(FrameNode *frameNode);
+  static Color GetSelectedColor(FrameNode *frameNode);
+  static Color GetUnSelectedColor(FrameNode *frameNode);
+  static Color GetCheckMarkColor(FrameNode *frameNode);
+  static Dimension GetCheckMarkSize(FrameNode *frameNode);
+  static Dimension GetCheckMarkWidth(FrameNode *frameNode);
+  static CheckBoxStyle GetCheckboxStyle(FrameNode *frameNode);
+
+  static void SetOnChange(FrameNode *frameNode, ChangeEvent &&onChange);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CHECKBOX_CHECKBOX_MODEL_NG_H

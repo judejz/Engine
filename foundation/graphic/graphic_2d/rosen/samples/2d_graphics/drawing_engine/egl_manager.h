@@ -25,22 +25,24 @@ namespace OHOS {
 namespace Rosen {
 class EGLManager {
 public:
-    EGLManager() noexcept;
-    virtual ~EGLManager();
-    void Init();
-    bool IsEglContextReady();
-    void DestroySurface();
-    void MakeCurrent();
-    void SwapBuffers();
-    static void SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height);
-    EGLSurface CreateSurface(EGLNativeWindowType eglNativeWindow);
+  EGLManager() noexcept;
+  virtual ~EGLManager();
+  void Init();
+  bool IsEglContextReady();
+  void DestroySurface();
+  void MakeCurrent();
+  void SwapBuffers();
+  static void SetDamageRegion(int32_t left, int32_t top, int32_t width,
+                              int32_t height);
+  EGLSurface CreateSurface(EGLNativeWindowType eglNativeWindow);
+
 private:
-    struct NativeWindow* nativeWindow_;
-    EGLDisplay eglDisplay_;
-    EGLContext eglContext_;
-    EGLSurface eglSurface_;
-    EGLConfig eglConfig_;
+  struct NativeWindow *nativeWindow_;
+  EGLDisplay eglDisplay_;
+  EGLContext eglContext_;
+  EGLSurface eglSurface_;
+  EGLConfig eglConfig_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

@@ -17,15 +17,17 @@
 
 namespace OHOS::Ace::NG {
 
-RefPtr<ContentSlotNode> ContentSlotNode::GetOrCreateContentSlot(int32_t nodeId)
-{
-    auto node = ElementRegister::GetInstance()->GetSpecificItemById<ContentSlotNode>(nodeId);
-    if (node) {
-        return node;
-    }
-    node = MakeRefPtr<ContentSlotNode>(nodeId);
-    ElementRegister::GetInstance()->AddUINode(node);
+RefPtr<ContentSlotNode>
+ContentSlotNode::GetOrCreateContentSlot(int32_t nodeId) {
+  auto node =
+      ElementRegister::GetInstance()->GetSpecificItemById<ContentSlotNode>(
+          nodeId);
+  if (node) {
     return node;
+  }
+  node = MakeRefPtr<ContentSlotNode>(nodeId);
+  ElementRegister::GetInstance()->AddUINode(node);
+  return node;
 }
 
 } // namespace OHOS::Ace::NG

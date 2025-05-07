@@ -14,11 +14,11 @@
  */
 
 #include "ark_interop_internal.h"
-#include "ark_interop_napi.h"
 #include "ark_interop_log.h"
+#include "ark_interop_napi.h"
 
-#include <unordered_map>
 #include <mutex>
+#include <unordered_map>
 
 using namespace panda::ecmascript;
 
@@ -28,75 +28,69 @@ using namespace OHOS::AppExecFwk;
 namespace {
 std::unordered_map<ARKTS_Env, ARKTS_Loop> g_eventHandlers_;
 std::mutex g_eventHandlerMutex_;
-}
+} // namespace
 #endif
 
-ARKTS_Loop ARKTS_GetOrCreateEventHandler(ARKTS_Env env)
-{
-    if (!env) {
-        return nullptr;
-    }
+ARKTS_Loop ARKTS_GetOrCreateEventHandler(ARKTS_Env env) {
+  if (!env) {
+    return nullptr;
+  }
 #ifdef __OHOS__
-    std::lock_guard lock(g_eventHandlerMutex_);
-    auto searchRet = g_eventHandlers_.find(env);
-    if (searchRet != g_eventHandlers_.end()) {
-        return searchRet->second;
-    }
-    auto handler = std::make_shared<EventHandler>(EventRunner::Current());
-    g_eventHandlers_[env] = handler;
-    return handler;
+  std::lock_guard lock(g_eventHandlerMutex_);
+  auto searchRet = g_eventHandlers_.find(env);
+  if (searchRet != g_eventHandlers_.end()) {
+    return searchRet->second;
+  }
+  auto handler = std::make_shared<EventHandler>(EventRunner::Current());
+  g_eventHandlers_[env] = handler;
+  return handler;
 #else
+  return nullptr;
+#endif
+}
+
+#ifdef __OHOS__
+static ARKTS_Loop ARKTS_GetEventHandler(ARKTS_Env env) {
+  if (!env) {
     return nullptr;
+  }
+  std::lock_guard lock(g_eventHandlerMutex_);
+  auto searchRet = g_eventHandlers_.find(env);
+  if (searchRet != g_eventHandlers_.end()) {
+    return searchRet->second;
+  }
+  return nullptr;
+}
 #endif
+
+void ARKTS_InitEventHandle(ARKTS_Env env) {
+  ARKTS_ASSERT_V(env, "env is null");
+  void(ARKTS_GetOrCreateEventHandler(env));
 }
 
+void ARKTS_DisposeEventHandler(ARKTS_Env env) {
+  if (!env) {
+    return;
+  }
 #ifdef __OHOS__
-static ARKTS_Loop ARKTS_GetEventHandler(ARKTS_Env env)
-{
-    if (!env) {
-        return nullptr;
-    }
-    std::lock_guard lock(g_eventHandlerMutex_);
-    auto searchRet = g_eventHandlers_.find(env);
-    if (searchRet != g_eventHandlers_.end()) {
-        return searchRet->second;
-    }
-    return nullptr;
-}
+  std::lock_guard lock(g_eventHandlerMutex_);
+  g_eventHandlers_.erase(env);
 #endif
-
-void ARKTS_InitEventHandle(ARKTS_Env env)
-{
-    ARKTS_ASSERT_V(env, "env is null");
-    void (ARKTS_GetOrCreateEventHandler(env));
 }
 
-void ARKTS_DisposeEventHandler(ARKTS_Env env)
-{
-    if (!env) {
-        return;
-    }
+void ARKTSInner_CreateAsyncTask(ARKTS_Env env, ARKTS_AsyncCallback callback,
+                                void *data) {
 #ifdef __OHOS__
-    std::lock_guard lock(g_eventHandlerMutex_);
-    g_eventHandlers_.erase(env);
+  auto handler = ARKTS_GetEventHandler(env);
+  if (!handler) {
+    LOGE("event handler not initialized");
+    return;
+  }
+  handler->PostTask([env, callback, data] { callback(env, data); });
 #endif
 }
 
-void ARKTSInner_CreateAsyncTask(ARKTS_Env env, ARKTS_AsyncCallback callback, void* data)
-{
-#ifdef __OHOS__
-    auto handler = ARKTS_GetEventHandler(env);
-    if (!handler) {
-        LOGE("event handler not initialized");
-        return;
-    }
-    handler->PostTask([env, callback, data] {
-        callback(env, data);
-    });
-#endif
-}
-
-void ARKTS_CreateAsyncTask(ARKTS_Env env, int64_t callbackId)
-{
-    ARKTSInner_CreateAsyncTask(env, ARKTSInner_CJAsyncCallback, reinterpret_cast<void*>(callbackId));
+void ARKTS_CreateAsyncTask(ARKTS_Env env, int64_t callbackId) {
+  ARKTSInner_CreateAsyncTask(env, ARKTSInner_CJAsyncCallback,
+                             reinterpret_cast<void *>(callbackId));
 }

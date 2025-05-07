@@ -23,15 +23,15 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetStatsListener : public EventFwk::CommonEventSubscriber {
 public:
-    using StatsCallback = std::function<int32_t(const EventFwk::Want &want)>;
-    explicit NetStatsListener(const EventFwk::CommonEventSubscribeInfo &sp);
+  using StatsCallback = std::function<int32_t(const EventFwk::Want &want)>;
+  explicit NetStatsListener(const EventFwk::CommonEventSubscribeInfo &sp);
 
-    void RegisterStatsCallback(const std::string &event, StatsCallback callback);
+  void RegisterStatsCallback(const std::string &event, StatsCallback callback);
 
-    void OnReceiveEvent(const EventFwk::CommonEventData &data) override;
+  void OnReceiveEvent(const EventFwk::CommonEventData &data) override;
 
 private:
-    std::map<std::string, StatsCallback> callbackMap_;
+  std::map<std::string, StatsCallback> callbackMap_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

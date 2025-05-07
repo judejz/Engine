@@ -23,15 +23,17 @@
 
 namespace OHOS {
 namespace Rosen {
-class RSWindowAnimationFinishedCallbackStub : public IRemoteStub<RSIWindowAnimationFinishedCallback> {
+class RSWindowAnimationFinishedCallbackStub
+    : public IRemoteStub<RSIWindowAnimationFinishedCallback> {
 public:
-    RSWindowAnimationFinishedCallbackStub() = default;
-    virtual ~RSWindowAnimationFinishedCallbackStub() = default;
+  RSWindowAnimationFinishedCallbackStub() = default;
+  virtual ~RSWindowAnimationFinishedCallbackStub() = default;
 
-    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
+  int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option) override;
 
 private:
-    DISALLOW_COPY_AND_MOVE(RSWindowAnimationFinishedCallbackStub);
+  DISALLOW_COPY_AND_MOVE(RSWindowAnimationFinishedCallbackStub);
 };
 } // namespace Rosen
 } // namespace OHOS

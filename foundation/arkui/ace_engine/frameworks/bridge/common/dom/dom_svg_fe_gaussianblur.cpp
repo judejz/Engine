@@ -19,33 +19,33 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMSvgFeGaussianBlur::DOMSvgFeGaussianBlur(NodeId nodeId, const std::string& nodeName) : DOMSvgBase(nodeId, nodeName) {}
+DOMSvgFeGaussianBlur::DOMSvgFeGaussianBlur(NodeId nodeId,
+                                           const std::string &nodeName)
+    : DOMSvgBase(nodeId, nodeName) {}
 
-RefPtr<Component> DOMSvgFeGaussianBlur::GetSpecializedComponent()
-{
-    return feGaussianBlurComponent_;
+RefPtr<Component> DOMSvgFeGaussianBlur::GetSpecializedComponent() {
+  return feGaussianBlurComponent_;
 }
 
-void DOMSvgFeGaussianBlur::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
-{
-    feGaussianBlurComponent_->InsertChild(slot, child->GetSpecializedComponent());
+void DOMSvgFeGaussianBlur::OnChildNodeAdded(const RefPtr<DOMNode> &child,
+                                            int32_t slot) {
+  feGaussianBlurComponent_->InsertChild(slot, child->GetSpecializedComponent());
 }
 
-void DOMSvgFeGaussianBlur::OnMounted(const RefPtr<DOMNode>& parentNode)
-{
-    DOMSvgBase::InheritAttrs(parentNode);
+void DOMSvgFeGaussianBlur::OnMounted(const RefPtr<DOMNode> &parentNode) {
+  DOMSvgBase::InheritAttrs(parentNode);
 }
 
-void DOMSvgFeGaussianBlur::PrepareSpecializedComponent()
-{
-    if (!feGaussianBlurComponent_) {
-        feGaussianBlurComponent_ = AceType::MakeRefPtr<SvgFeGaussianBlurComponent>();
-    }
-    auto declaration = AceType::DynamicCast<SvgFeGaussianBlurDeclaration>(declaration_);
-    if (declaration) {
-        feGaussianBlurComponent_->SetDeclaration(declaration);
-    }
+void DOMSvgFeGaussianBlur::PrepareSpecializedComponent() {
+  if (!feGaussianBlurComponent_) {
+    feGaussianBlurComponent_ =
+        AceType::MakeRefPtr<SvgFeGaussianBlurComponent>();
+  }
+  auto declaration =
+      AceType::DynamicCast<SvgFeGaussianBlurDeclaration>(declaration_);
+  if (declaration) {
+    feGaussianBlurComponent_->SetDeclaration(declaration);
+  }
 }
-
 
 } // namespace OHOS::Ace::Framework

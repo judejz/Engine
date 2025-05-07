@@ -26,53 +26,51 @@ namespace OHOS::Ace::NG {
 
 // ExclusiveRecognizer identifies gesture exclusive.
 class ACE_EXPORT ExclusiveRecognizer : public RecognizerGroup {
-    DECLARE_ACE_TYPE(ExclusiveRecognizer, RecognizerGroup);
+  DECLARE_ACE_TYPE(ExclusiveRecognizer, RecognizerGroup);
 
 public:
-    explicit ExclusiveRecognizer(const std::vector<RefPtr<NGGestureRecognizer>>& recognizers)
-        : RecognizerGroup(recognizers)
-    {}
+  explicit ExclusiveRecognizer(
+      const std::vector<RefPtr<NGGestureRecognizer>> &recognizers)
+      : RecognizerGroup(recognizers) {}
 
-    explicit ExclusiveRecognizer(std::list<RefPtr<NGGestureRecognizer>>&& recognizers)
-        : RecognizerGroup(std::move(recognizers))
-    {}
+  explicit ExclusiveRecognizer(
+      std::list<RefPtr<NGGestureRecognizer>> &&recognizers)
+      : RecognizerGroup(std::move(recognizers)) {}
 
-    ~ExclusiveRecognizer() override = default;
+  ~ExclusiveRecognizer() override = default;
 
-    void OnAccepted() override;
-    void OnRejected() override;
-    void OnPending() override;
-    void OnBlocked() override;
+  void OnAccepted() override;
+  void OnRejected() override;
+  void OnPending() override;
+  void OnBlocked() override;
 
-    bool HandleEvent(const TouchEvent& point) override;
-    bool HandleEvent(const AxisEvent& event) override;
-    GestureMode GetGestureMode() const override
-    {
-        return GestureMode::Exclusive;
-    }
+  bool HandleEvent(const TouchEvent &point) override;
+  bool HandleEvent(const AxisEvent &event) override;
+  GestureMode GetGestureMode() const override { return GestureMode::Exclusive; }
 
-    void CleanRecognizerState() override;
-    void ForceCleanRecognizer() override;
+  void CleanRecognizerState() override;
+  void ForceCleanRecognizer() override;
 
 private:
-    bool CheckNeedBlocked(const RefPtr<NGGestureRecognizer>& recognizer);
-    void HandleTouchDownEvent(const TouchEvent& event) override {};
-    void HandleTouchUpEvent(const TouchEvent& event) override {};
-    void HandleTouchMoveEvent(const TouchEvent& event) override {};
-    void HandleTouchCancelEvent(const TouchEvent& event) override {};
-    void BatchAdjudicate(const RefPtr<NGGestureRecognizer>& recognizer, GestureDisposal disposal) override;
-    void HandleAcceptDisposal(const RefPtr<NGGestureRecognizer>& recognizer);
-    void HandlePendingDisposal(const RefPtr<NGGestureRecognizer>& recognizer);
-    void HandleRejectDisposal(const RefPtr<NGGestureRecognizer>& recognizer);
-    RefPtr<NGGestureRecognizer> UnBlockGesture();
+  bool CheckNeedBlocked(const RefPtr<NGGestureRecognizer> &recognizer);
+  void HandleTouchDownEvent(const TouchEvent &event) override{};
+  void HandleTouchUpEvent(const TouchEvent &event) override{};
+  void HandleTouchMoveEvent(const TouchEvent &event) override{};
+  void HandleTouchCancelEvent(const TouchEvent &event) override{};
+  void BatchAdjudicate(const RefPtr<NGGestureRecognizer> &recognizer,
+                       GestureDisposal disposal) override;
+  void HandleAcceptDisposal(const RefPtr<NGGestureRecognizer> &recognizer);
+  void HandlePendingDisposal(const RefPtr<NGGestureRecognizer> &recognizer);
+  void HandleRejectDisposal(const RefPtr<NGGestureRecognizer> &recognizer);
+  RefPtr<NGGestureRecognizer> UnBlockGesture();
 
-    bool ReconcileFrom(const RefPtr<NGGestureRecognizer>& recognizer) override;
-    void OnResetStatus() override;
+  bool ReconcileFrom(const RefPtr<NGGestureRecognizer> &recognizer) override;
+  void OnResetStatus() override;
 
-    void DispatchEventToActiveRecognizers(const TouchEvent& point);
-    void DispatchEventToAllRecognizers(const TouchEvent& point);
+  void DispatchEventToActiveRecognizers(const TouchEvent &point);
+  void DispatchEventToAllRecognizers(const TouchEvent &point);
 
-    RefPtr<NGGestureRecognizer> activeRecognizer_;
+  RefPtr<NGGestureRecognizer> activeRecognizer_;
 };
 
 } // namespace OHOS::Ace::NG

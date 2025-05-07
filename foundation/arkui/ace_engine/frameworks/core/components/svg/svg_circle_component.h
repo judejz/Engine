@@ -22,36 +22,34 @@
 namespace OHOS::Ace {
 
 class SvgCircleComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(SvgCircleComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(SvgCircleComponent, ComponentGroup);
 
 public:
-    SvgCircleComponent();
-    explicit SvgCircleComponent(const std::list<RefPtr<Component>>& children);
-    ~SvgCircleComponent() override = default;
-    void InitDeclaration();
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
-    void SetCx(const Dimension& cx);
-    const Dimension& GetCx() const;
-    void SetCy(const Dimension& cy);
-    const Dimension& GetCy() const;
-    void SetR(const Dimension& r);
-    const Dimension& GetR() const;
+  SvgCircleComponent();
+  explicit SvgCircleComponent(const std::list<RefPtr<Component>> &children);
+  ~SvgCircleComponent() override = default;
+  void InitDeclaration();
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  void SetCx(const Dimension &cx);
+  const Dimension &GetCx() const;
+  void SetCy(const Dimension &cy);
+  const Dimension &GetCy() const;
+  void SetR(const Dimension &r);
+  const Dimension &GetR() const;
 
-    void SetDeclaration(const RefPtr<SvgCircleDeclaration>& declaration);
+  void SetDeclaration(const RefPtr<SvgCircleDeclaration> &declaration);
 
-    const RefPtr<SvgCircleDeclaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
+  const RefPtr<SvgCircleDeclaration> &GetDeclaration() const {
+    return declaration_;
+  }
 
-    void Inherit(const RefPtr<SvgBaseDeclaration>& parent)
-    {
-        declaration_->Inherit(parent);
-    }
+  void Inherit(const RefPtr<SvgBaseDeclaration> &parent) {
+    declaration_->Inherit(parent);
+  }
 
 private:
-    RefPtr<SvgCircleDeclaration> declaration_;
+  RefPtr<SvgCircleDeclaration> declaration_;
 };
 
 } // namespace OHOS::Ace

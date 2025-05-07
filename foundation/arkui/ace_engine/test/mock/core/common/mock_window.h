@@ -23,27 +23,28 @@
 namespace OHOS::Ace {
 class ACE_EXPORT MockWindow : public Window {
 public:
-    MockWindow() = default;
-    ~MockWindow() override = default;
+  MockWindow() = default;
+  ~MockWindow() override = default;
 
-    MOCK_METHOD0(RequestFrame, void());
-    MOCK_METHOD0(Destroy, void());
-    MOCK_METHOD0(Init, void());
-    MOCK_METHOD0(OnShow, void());
-    MOCK_METHOD0(OnHide, void());
-    MOCK_METHOD0(FlushTasks, void());
-    MOCK_METHOD0(FlushModifier, void());
-    MOCK_CONST_METHOD0(GetRefreshRate, float());
-    MOCK_CONST_METHOD0(GetCurrentWindowRect, Rect());
-    MOCK_CONST_METHOD0(GetRSUIDirector, std::shared_ptr<Rosen::RSUIDirector>());
-    MOCK_METHOD1(SetDrawTextAsBitmap, void(bool useBitmap));
-    MOCK_METHOD1(SetRootFrameNode, void(const RefPtr<NG::FrameNode>& root));
-    MOCK_METHOD1(SetInstanceId, void(int32_t instanceId));
-    MOCK_METHOD1(SetTaskExecutor, void(const RefPtr<TaskExecutor>& taskExecutor));
-    MOCK_METHOD1(SetVsyncCallback, void(AceVsyncCallback&& callback));
-    MOCK_METHOD1(SetRootRenderNode, void(const RefPtr<RenderNode>& root));
-    MOCK_METHOD1(FlushAnimation, bool(uint64_t timeStamp));
-    MOCK_METHOD2(RecordFrameTime, void(uint64_t timeStamp, const std::string& name));
+  MOCK_METHOD0(RequestFrame, void());
+  MOCK_METHOD0(Destroy, void());
+  MOCK_METHOD0(Init, void());
+  MOCK_METHOD0(OnShow, void());
+  MOCK_METHOD0(OnHide, void());
+  MOCK_METHOD0(FlushTasks, void());
+  MOCK_METHOD0(FlushModifier, void());
+  MOCK_CONST_METHOD0(GetRefreshRate, float());
+  MOCK_CONST_METHOD0(GetCurrentWindowRect, Rect());
+  MOCK_CONST_METHOD0(GetRSUIDirector, std::shared_ptr<Rosen::RSUIDirector>());
+  MOCK_METHOD1(SetDrawTextAsBitmap, void(bool useBitmap));
+  MOCK_METHOD1(SetRootFrameNode, void(const RefPtr<NG::FrameNode> &root));
+  MOCK_METHOD1(SetInstanceId, void(int32_t instanceId));
+  MOCK_METHOD1(SetTaskExecutor, void(const RefPtr<TaskExecutor> &taskExecutor));
+  MOCK_METHOD1(SetVsyncCallback, void(AceVsyncCallback &&callback));
+  MOCK_METHOD1(SetRootRenderNode, void(const RefPtr<RenderNode> &root));
+  MOCK_METHOD1(FlushAnimation, bool(uint64_t timeStamp));
+  MOCK_METHOD2(RecordFrameTime,
+               void(uint64_t timeStamp, const std::string &name));
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PIPELINE_NG_TEST_MOCK_MOCK_WINDOW_H

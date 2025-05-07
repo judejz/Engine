@@ -21,22 +21,23 @@
 
 namespace OHOS::Ace {
 
-void StackComponent::SetNavigationBar(const RefPtr<Component>& navigationBar)
-{
-    navigationBar_ = navigationBar;
-    auto rootChild = GetChildren().front();
+void StackComponent::SetNavigationBar(const RefPtr<Component> &navigationBar) {
+  navigationBar_ = navigationBar;
+  auto rootChild = GetChildren().front();
 #ifndef WEARABLE_PRODUCT
-    auto container = AceType::MakeRefPtr<NavigationContainerComponent>(navigationBar, rootChild);
+  auto container = AceType::MakeRefPtr<NavigationContainerComponent>(
+      navigationBar, rootChild);
 #else
-    auto container = AceType::MakeRefPtr<ColumnComponent>(
-        FlexAlign::FLEX_START, FlexAlign::STRETCH, std::list<RefPtr<Component>>());
-    container->SetContainsNavigation(true);
-    container->SetMainAxisSize(MainAxisSize::MIN);
-    container->AppendChild(navigationBar_);
-    container->AppendChild(rootChild);
+  auto container = AceType::MakeRefPtr<ColumnComponent>(
+      FlexAlign::FLEX_START, FlexAlign::STRETCH,
+      std::list<RefPtr<Component>>());
+  container->SetContainsNavigation(true);
+  container->SetMainAxisSize(MainAxisSize::MIN);
+  container->AppendChild(navigationBar_);
+  container->AppendChild(rootChild);
 #endif
-    RemoveChild(rootChild);
-    InsertChild(0, container);
+  RemoveChild(rootChild);
+  InsertChild(0, container);
 }
 
 } // namespace OHOS::Ace

@@ -27,15 +27,15 @@ using namespace testing::ext;
 
 class ScrollableTestNg : public TestNG {
 public:
-    void SetUp() override;
-    void TearDown() override;
-    
+  void SetUp() override;
+  void TearDown() override;
+
 protected:
-    virtual void InitNestedScrolls();
+  virtual void InitNestedScrolls();
 
 private:
-    RefPtr<FrameNode> scroll_;
-    RefPtr<FrameNode> mockScroll_;
+  RefPtr<FrameNode> scroll_;
+  RefPtr<FrameNode> mockScroll_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_TEST_CORE_PATTERN_SCROLLABLE_SCROLLABLE_TEST_NG_H

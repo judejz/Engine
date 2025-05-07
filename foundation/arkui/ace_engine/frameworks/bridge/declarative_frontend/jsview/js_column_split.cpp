@@ -23,66 +23,77 @@
 
 namespace OHOS::Ace::Framework {
 
-void JSColumnSplit::Create()
-{
-    LinearSplitModel::GetInstance()->Create(NG::SplitType::COLUMN_SPLIT);
+void JSColumnSplit::Create() {
+  LinearSplitModel::GetInstance()->Create(NG::SplitType::COLUMN_SPLIT);
 }
 
-void JSColumnSplit::JsResizable(bool resizable)
-{
-    LinearSplitModel::GetInstance()->SetResizable(NG::SplitType::COLUMN_SPLIT, resizable);
+void JSColumnSplit::JsResizable(bool resizable) {
+  LinearSplitModel::GetInstance()->SetResizable(NG::SplitType::COLUMN_SPLIT,
+                                                resizable);
 }
 
-void JSColumnSplit::JsDivider(const JSCallbackInfo& args)
-{
-    if (args.Length() < 1 || !args[0]->IsObject()) {
-        return;
+void JSColumnSplit::JsDivider(const JSCallbackInfo &args) {
+  if (args.Length() < 1 || !args[0]->IsObject()) {
+    return;
+  }
+
+  JSRef<JSObject> obj = JSRef<JSObject>::Cast(args[0]);
+  NG::ItemDivider divider;
+  ConvertFromJSValue(obj->GetProperty("startMargin"), divider.startMargin);
+  ConvertFromJSValue(obj->GetProperty("endMargin"), divider.endMargin);
+  LinearSplitModel::GetInstance()->SetDivider(NG::SplitType::COLUMN_SPLIT,
+                                              divider);
+
+  args.ReturnSelf();
+}
+
+void JSColumnSplit::JsClip(const JSCallbackInfo &info) {
+  if (info[0]->IsUndefined()) {
+    ViewAbstractModel::GetInstance()->SetClipEdge(true);
+    return;
+  }
+  if (info[0]->IsObject()) {
+    JSShapeAbstract *clipShape =
+        JSRef<JSObject>::Cast(info[0])->Unwrap<JSShapeAbstract>();
+    if (clipShape == nullptr) {
+      return;
     }
-
-    JSRef<JSObject> obj = JSRef<JSObject>::Cast(args[0]);
-    NG::ItemDivider divider;
-    ConvertFromJSValue(obj->GetProperty("startMargin"), divider.startMargin);
-    ConvertFromJSValue(obj->GetProperty("endMargin"), divider.endMargin);
-    LinearSplitModel::GetInstance()->SetDivider(NG::SplitType::COLUMN_SPLIT, divider);
-
-    args.ReturnSelf();
+    ViewAbstractModel::GetInstance()->SetClipShape(clipShape->GetBasicShape());
+  } else if (info[0]->IsBoolean()) {
+    ViewAbstractModel::GetInstance()->SetClipEdge(info[0]->ToBoolean());
+  }
 }
 
-void JSColumnSplit::JsClip(const JSCallbackInfo& info)
-{
-    if (info[0]->IsUndefined()) {
-        ViewAbstractModel::GetInstance()->SetClipEdge(true);
-        return;
-    }
-    if (info[0]->IsObject()) {
-        JSShapeAbstract* clipShape = JSRef<JSObject>::Cast(info[0])->Unwrap<JSShapeAbstract>();
-        if (clipShape == nullptr) {
-            return;
-        }
-        ViewAbstractModel::GetInstance()->SetClipShape(clipShape->GetBasicShape());
-    } else if (info[0]->IsBoolean()) {
-        ViewAbstractModel::GetInstance()->SetClipEdge(info[0]->ToBoolean());
-    }
-}
-
-void JSColumnSplit::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSColumnSplit>::Declare("ColumnSplit");
-    JSClass<JSColumnSplit>::StaticMethod("create", &JSColumnSplit::Create, MethodOptions::NONE);
-    JSClass<JSColumnSplit>::StaticMethod("resizeable", &JSColumnSplit::JsResizable, MethodOptions::NONE);
-    JSClass<JSColumnSplit>::StaticMethod("divider", &JSColumnSplit::JsDivider, MethodOptions::NONE);
-    JSClass<JSColumnSplit>::StaticMethod("onClick", &JSInteractableView::JsOnClick);
-    JSClass<JSColumnSplit>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
-    JSClass<JSColumnSplit>::StaticMethod("onHover", &JSInteractableView::JsOnHover);
-    JSClass<JSColumnSplit>::StaticMethod("onKeyEvent", &JSInteractableView::JsOnKey);
-    JSClass<JSColumnSplit>::StaticMethod("onDeleteEvent", &JSInteractableView::JsOnDelete);
-    JSClass<JSColumnSplit>::StaticMethod("onAttach", &JSInteractableView::JsOnAttach);
-    JSClass<JSColumnSplit>::StaticMethod("onAppear", &JSInteractableView::JsOnAppear);
-    JSClass<JSColumnSplit>::StaticMethod("onDetach", &JSInteractableView::JsOnDetach);
-    JSClass<JSColumnSplit>::StaticMethod("onDisAppear", &JSInteractableView::JsOnDisAppear);
-    JSClass<JSColumnSplit>::StaticMethod("remoteMessage", &JSInteractableView::JsCommonRemoteMessage);
-    JSClass<JSColumnSplit>::StaticMethod("clip", &JSColumnSplit::JsClip);
-    JSClass<JSColumnSplit>::InheritAndBind<JSContainerBase>(globalObj);
+void JSColumnSplit::JSBind(BindingTarget globalObj) {
+  JSClass<JSColumnSplit>::Declare("ColumnSplit");
+  JSClass<JSColumnSplit>::StaticMethod("create", &JSColumnSplit::Create,
+                                       MethodOptions::NONE);
+  JSClass<JSColumnSplit>::StaticMethod(
+      "resizeable", &JSColumnSplit::JsResizable, MethodOptions::NONE);
+  JSClass<JSColumnSplit>::StaticMethod("divider", &JSColumnSplit::JsDivider,
+                                       MethodOptions::NONE);
+  JSClass<JSColumnSplit>::StaticMethod("onClick",
+                                       &JSInteractableView::JsOnClick);
+  JSClass<JSColumnSplit>::StaticMethod("onTouch",
+                                       &JSInteractableView::JsOnTouch);
+  JSClass<JSColumnSplit>::StaticMethod("onHover",
+                                       &JSInteractableView::JsOnHover);
+  JSClass<JSColumnSplit>::StaticMethod("onKeyEvent",
+                                       &JSInteractableView::JsOnKey);
+  JSClass<JSColumnSplit>::StaticMethod("onDeleteEvent",
+                                       &JSInteractableView::JsOnDelete);
+  JSClass<JSColumnSplit>::StaticMethod("onAttach",
+                                       &JSInteractableView::JsOnAttach);
+  JSClass<JSColumnSplit>::StaticMethod("onAppear",
+                                       &JSInteractableView::JsOnAppear);
+  JSClass<JSColumnSplit>::StaticMethod("onDetach",
+                                       &JSInteractableView::JsOnDetach);
+  JSClass<JSColumnSplit>::StaticMethod("onDisAppear",
+                                       &JSInteractableView::JsOnDisAppear);
+  JSClass<JSColumnSplit>::StaticMethod(
+      "remoteMessage", &JSInteractableView::JsCommonRemoteMessage);
+  JSClass<JSColumnSplit>::StaticMethod("clip", &JSColumnSplit::JsClip);
+  JSClass<JSColumnSplit>::InheritAndBind<JSContainerBase>(globalObj);
 }
 
 } // namespace OHOS::Ace::Framework

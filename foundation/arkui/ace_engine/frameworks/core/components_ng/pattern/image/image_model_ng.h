@@ -28,111 +28,137 @@ namespace OHOS::Ace::NG {
 
 class ACE_EXPORT ImageModelNG : public OHOS::Ace::ImageModel {
 public:
-    void Create(const ImageInfoConfig& imageInfoConfig, RefPtr<PixelMap>& pixMap) override;
-    void ResetImage() override;
-    void CreateAnimation(const std::vector<ImageProperties>& imageList, int32_t duration, int32_t iteration) override;
-    bool GetIsAnimation() override;
-    void SetAlt(const ImageSourceInfo& src) override;
-    void SetBorder(const Border& border) override;
-    void SetBackBorder() override;
-    void SetBlur(double blur) override;
-    void SetImageFit(ImageFit value) override;
-    void SetMatchTextDirection(bool value) override;
-    void SetFitOriginSize(bool value) override;
-    void SetOnComplete(std::function<void(const LoadImageSuccessEvent& info)>&& callback) override;
-    void SetOnError(std::function<void(const LoadImageFailEvent& info)>&& callback) override;
-    void SetSvgAnimatorFinishEvent(std::function<void()>&& callback) override;
-    void SetImageSourceSize(const std::pair<Dimension, Dimension>& size) override;
-    void SetImageFill(const Color& color) override;
-    void SetImageInterpolation(ImageInterpolation interpolation) override;
-    void SetImageRepeat(ImageRepeat imageRepeat) override;
-    void SetImageRenderMode(ImageRenderMode imageRenderMode) override;
-    bool IsSrcSvgImage() override;
-    void SetAutoResize(bool autoResize) override;
-    void SetSyncMode(bool syncMode) override;
-    void SetColorFilterMatrix(const std::vector<float> &matrix) override;
-    void SetDrawingColorFilter(RefPtr<DrawingColorFilter> &colorFilter) override;
-    void SetDraggable(bool draggable) override;
-    void SetOnDragStart(OnDragStartFunc &&onDragStart) override;
-    void SetOnDragEnter(OnDragDropFunc &&onDragEnter) override;
-    void SetOnDragLeave(OnDragDropFunc &&onDragLeave) override;
-    void SetOnDragMove(OnDragDropFunc &&onDragMove) override;
-    void SetOnDrop(OnDragDropFunc &&onDrop) override;
-    void SetCopyOption(const CopyOptions &copyOption) override;
-    void SetSmoothEdge(float value) override;
-    void SetDynamicRangeMode(DynamicRangeMode dynamicRangeMode) override;
-    void SetEnhancedImageQuality(AIImageQuality imageQuality) override;
-    bool UpdateDragItemInfo(DragItemInfo &itemInfo) override;
-    void EnableAnalyzer(bool isEnableAnalyzer) override;
-    void SetImageAnalyzerConfig(const ImageAnalyzerConfig& config) override;
-    void SetImageAnalyzerConfig(void* config) override;
-    void SetImageAIOptions(void* options) override;
-    void SetResizableSlice(const ImageResizableSlice& slice) override;
-    void SetResizableLattice(const RefPtr<DrawingLattice>& lattice) override;
-    void ResetResizableLattice() override;
-    static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId, const std::string& src, RefPtr<PixelMap>& pixMap,
-        const std::string& bundleName, const std::string& moduleName, bool isUriPureNumber = false);
-    static void InitImage(FrameNode *frameNode, std::string& src);
-    static void SetDraggableForFrameNode(RefPtr<FrameNode> frameNode);
-    static void ResetImage(FrameNode* frameNode);
-    static void SetInitialSrc(FrameNode* frameNode, const std::string& src, const std::string& bundleName,
-        const std::string& moduleName, bool isUriPureNumber = false);
-    static void SetInitialPixelMap(FrameNode* frameNode, RefPtr<PixelMap>& pixMap);
-    static void SetSmoothEdge(FrameNode *frameNode, float value);
-    static void SetCopyOption(FrameNode *frameNode, CopyOptions copyOption);
-    static void SetAutoResize(FrameNode *frameNode, bool autoResize);
-    static void ResetAutoResize(FrameNode *frameNode);
-    static void SetImageRepeat(FrameNode *frameNode, ImageRepeat imageRepeat);
-    static void SetImageRenderMode(FrameNode *frameNode, ImageRenderMode imageRenderMode);
-    static void SetSyncMode(FrameNode *frameNode, bool syncMode);
-    static void SetImageFit(FrameNode *frameNode, ImageFit value);
-    static void SetDrawingColorFilter(FrameNode *frameNode, RefPtr<DrawingColorFilter> &colorFilter);
-    static void SetFitOriginSize(FrameNode *framNode, bool value);
-    static void SetImageSourceSize(FrameNode *frameNode, const std::pair<Dimension, Dimension> &size);
-    static void SetMatchTextDirection(FrameNode *frameNode, bool value);
-    static void SetImageFill(FrameNode *frameNode, const Color &color);
-    static void SetAlt(FrameNode *frameNode, const ImageSourceInfo &src);
-    static void SetImageInterpolation(FrameNode *frameNode, ImageInterpolation interpolation);
-    static void ResetImageInterpolation(FrameNode *frameNode);
-    static void SetColorFilterMatrix(FrameNode *frameNode, const std::vector<float> &matrix);
-    static void SetDraggable(FrameNode *frameNode, bool draggable);
-    static void SetBackBorder(FrameNode *frameNode);
-    static bool IsSrcSvgImage(FrameNode* frameNode);
-    static void SetOnComplete(FrameNode* frameNode, std::function<void(const LoadImageSuccessEvent& info)>&& callback);
-    static void SetOnError(FrameNode* frameNode, std::function<void(const LoadImageFailEvent& info)>&& callback);
-    static void SetOnSvgPlayFinish(FrameNode* frameNode, std::function<void()>&& callback);
-    static void SetOnDownloadProgress(FrameNode* frameNode,
-        std::function<void(const uint32_t& dlNow, const uint32_t& dlTotal)>&& callback);
-    static ImageSourceInfo GetSrc(FrameNode* frameNode);
-    static ImageFit GetObjectFit(FrameNode* frameNode);
-    static ImageInterpolation GetInterpolation(FrameNode* frameNode);
-    static ImageRepeat GetObjectRepeat(FrameNode* frameNode);
-    static std::vector<float> GetColorFilter(FrameNode* frameNode);
-    static bool GetAutoResize(FrameNode* frameNode);
-    static ImageSourceInfo GetAlt(FrameNode* frameNode);
-    static bool GetDraggable(FrameNode* frameNode);
-    static ImageRenderMode GetImageRenderMode(FrameNode* frameNode);
-    static void SetResizableSlice(FrameNode* frameNode, const ImageResizableSlice& slice);
-    static void SetResizableLattice(FrameNode* frameNode, const RefPtr<DrawingLattice>& lattice);
-    static void ResetResizableLattice(FrameNode *frameNode);
-    static ImageResizableSlice GetResizableSlice(FrameNode *frameNode);
-    static bool GetFitOriginalSize(FrameNode *frameNode);
-    static uint32_t GetFillColor(FrameNode *frameNode);
-    static void SetPixelMap(FrameNode* frameNode, void* drawableDescriptor);
-    static void SetPixelMapArray(FrameNode* frameNode, void* animatedDrawableDescriptor);
-    static void SetResource(FrameNode* frameNode, void* resource);
-    static void SetDynamicRangeMode(FrameNode* frameNode, DynamicRangeMode dynamicRangeMode);
-    static void SetEnhancedImageQuality(FrameNode* frameNode, AIImageQuality imageQuality);
-    static void EnableAnalyzer(FrameNode* frameNode, bool isEnableAnalyzer);
-    static void SetImageAnalyzerConfig(FrameNode* frameNode, void* config);
-    static RefPtr<DrawingColorFilter> GetDrawingColorFilter(FrameNode* frameNode);
-    static void ResetImageSrc(FrameNode* frameNode);
-    static void ResetImageAlt(FrameNode* frameNode);
-    static void SetAltPixelMap(FrameNode* frameNode, void* pixelMap);
-    static void SetAltResource(FrameNode* frameNode, void* resource);
+  void Create(const ImageInfoConfig &imageInfoConfig,
+              RefPtr<PixelMap> &pixMap) override;
+  void ResetImage() override;
+  void CreateAnimation(const std::vector<ImageProperties> &imageList,
+                       int32_t duration, int32_t iteration) override;
+  bool GetIsAnimation() override;
+  void SetAlt(const ImageSourceInfo &src) override;
+  void SetBorder(const Border &border) override;
+  void SetBackBorder() override;
+  void SetBlur(double blur) override;
+  void SetImageFit(ImageFit value) override;
+  void SetMatchTextDirection(bool value) override;
+  void SetFitOriginSize(bool value) override;
+  void SetOnComplete(std::function<void(const LoadImageSuccessEvent &info)>
+                         &&callback) override;
+  void SetOnError(
+      std::function<void(const LoadImageFailEvent &info)> &&callback) override;
+  void SetSvgAnimatorFinishEvent(std::function<void()> &&callback) override;
+  void SetImageSourceSize(const std::pair<Dimension, Dimension> &size) override;
+  void SetImageFill(const Color &color) override;
+  void SetImageInterpolation(ImageInterpolation interpolation) override;
+  void SetImageRepeat(ImageRepeat imageRepeat) override;
+  void SetImageRenderMode(ImageRenderMode imageRenderMode) override;
+  bool IsSrcSvgImage() override;
+  void SetAutoResize(bool autoResize) override;
+  void SetSyncMode(bool syncMode) override;
+  void SetColorFilterMatrix(const std::vector<float> &matrix) override;
+  void SetDrawingColorFilter(RefPtr<DrawingColorFilter> &colorFilter) override;
+  void SetDraggable(bool draggable) override;
+  void SetOnDragStart(OnDragStartFunc &&onDragStart) override;
+  void SetOnDragEnter(OnDragDropFunc &&onDragEnter) override;
+  void SetOnDragLeave(OnDragDropFunc &&onDragLeave) override;
+  void SetOnDragMove(OnDragDropFunc &&onDragMove) override;
+  void SetOnDrop(OnDragDropFunc &&onDrop) override;
+  void SetCopyOption(const CopyOptions &copyOption) override;
+  void SetSmoothEdge(float value) override;
+  void SetDynamicRangeMode(DynamicRangeMode dynamicRangeMode) override;
+  void SetEnhancedImageQuality(AIImageQuality imageQuality) override;
+  bool UpdateDragItemInfo(DragItemInfo &itemInfo) override;
+  void EnableAnalyzer(bool isEnableAnalyzer) override;
+  void SetImageAnalyzerConfig(const ImageAnalyzerConfig &config) override;
+  void SetImageAnalyzerConfig(void *config) override;
+  void SetImageAIOptions(void *options) override;
+  void SetResizableSlice(const ImageResizableSlice &slice) override;
+  void SetResizableLattice(const RefPtr<DrawingLattice> &lattice) override;
+  void ResetResizableLattice() override;
+  static RefPtr<FrameNode>
+  CreateFrameNode(int32_t nodeId, const std::string &src,
+                  RefPtr<PixelMap> &pixMap, const std::string &bundleName,
+                  const std::string &moduleName, bool isUriPureNumber = false);
+  static void InitImage(FrameNode *frameNode, std::string &src);
+  static void SetDraggableForFrameNode(RefPtr<FrameNode> frameNode);
+  static void ResetImage(FrameNode *frameNode);
+  static void SetInitialSrc(FrameNode *frameNode, const std::string &src,
+                            const std::string &bundleName,
+                            const std::string &moduleName,
+                            bool isUriPureNumber = false);
+  static void SetInitialPixelMap(FrameNode *frameNode,
+                                 RefPtr<PixelMap> &pixMap);
+  static void SetSmoothEdge(FrameNode *frameNode, float value);
+  static void SetCopyOption(FrameNode *frameNode, CopyOptions copyOption);
+  static void SetAutoResize(FrameNode *frameNode, bool autoResize);
+  static void ResetAutoResize(FrameNode *frameNode);
+  static void SetImageRepeat(FrameNode *frameNode, ImageRepeat imageRepeat);
+  static void SetImageRenderMode(FrameNode *frameNode,
+                                 ImageRenderMode imageRenderMode);
+  static void SetSyncMode(FrameNode *frameNode, bool syncMode);
+  static void SetImageFit(FrameNode *frameNode, ImageFit value);
+  static void SetDrawingColorFilter(FrameNode *frameNode,
+                                    RefPtr<DrawingColorFilter> &colorFilter);
+  static void SetFitOriginSize(FrameNode *framNode, bool value);
+  static void SetImageSourceSize(FrameNode *frameNode,
+                                 const std::pair<Dimension, Dimension> &size);
+  static void SetMatchTextDirection(FrameNode *frameNode, bool value);
+  static void SetImageFill(FrameNode *frameNode, const Color &color);
+  static void SetAlt(FrameNode *frameNode, const ImageSourceInfo &src);
+  static void SetImageInterpolation(FrameNode *frameNode,
+                                    ImageInterpolation interpolation);
+  static void ResetImageInterpolation(FrameNode *frameNode);
+  static void SetColorFilterMatrix(FrameNode *frameNode,
+                                   const std::vector<float> &matrix);
+  static void SetDraggable(FrameNode *frameNode, bool draggable);
+  static void SetBackBorder(FrameNode *frameNode);
+  static bool IsSrcSvgImage(FrameNode *frameNode);
+  static void SetOnComplete(
+      FrameNode *frameNode,
+      std::function<void(const LoadImageSuccessEvent &info)> &&callback);
+  static void
+  SetOnError(FrameNode *frameNode,
+             std::function<void(const LoadImageFailEvent &info)> &&callback);
+  static void SetOnSvgPlayFinish(FrameNode *frameNode,
+                                 std::function<void()> &&callback);
+  static void SetOnDownloadProgress(
+      FrameNode *frameNode,
+      std::function<void(const uint32_t &dlNow, const uint32_t &dlTotal)>
+          &&callback);
+  static ImageSourceInfo GetSrc(FrameNode *frameNode);
+  static ImageFit GetObjectFit(FrameNode *frameNode);
+  static ImageInterpolation GetInterpolation(FrameNode *frameNode);
+  static ImageRepeat GetObjectRepeat(FrameNode *frameNode);
+  static std::vector<float> GetColorFilter(FrameNode *frameNode);
+  static bool GetAutoResize(FrameNode *frameNode);
+  static ImageSourceInfo GetAlt(FrameNode *frameNode);
+  static bool GetDraggable(FrameNode *frameNode);
+  static ImageRenderMode GetImageRenderMode(FrameNode *frameNode);
+  static void SetResizableSlice(FrameNode *frameNode,
+                                const ImageResizableSlice &slice);
+  static void SetResizableLattice(FrameNode *frameNode,
+                                  const RefPtr<DrawingLattice> &lattice);
+  static void ResetResizableLattice(FrameNode *frameNode);
+  static ImageResizableSlice GetResizableSlice(FrameNode *frameNode);
+  static bool GetFitOriginalSize(FrameNode *frameNode);
+  static uint32_t GetFillColor(FrameNode *frameNode);
+  static void SetPixelMap(FrameNode *frameNode, void *drawableDescriptor);
+  static void SetPixelMapArray(FrameNode *frameNode,
+                               void *animatedDrawableDescriptor);
+  static void SetResource(FrameNode *frameNode, void *resource);
+  static void SetDynamicRangeMode(FrameNode *frameNode,
+                                  DynamicRangeMode dynamicRangeMode);
+  static void SetEnhancedImageQuality(FrameNode *frameNode,
+                                      AIImageQuality imageQuality);
+  static void EnableAnalyzer(FrameNode *frameNode, bool isEnableAnalyzer);
+  static void SetImageAnalyzerConfig(FrameNode *frameNode, void *config);
+  static RefPtr<DrawingColorFilter> GetDrawingColorFilter(FrameNode *frameNode);
+  static void ResetImageSrc(FrameNode *frameNode);
+  static void ResetImageAlt(FrameNode *frameNode);
+  static void SetAltPixelMap(FrameNode *frameNode, void *pixelMap);
+  static void SetAltResource(FrameNode *frameNode, void *resource);
 
 private:
-    ImagePattern* GetImagePattern();
+  ImagePattern *GetImagePattern();
 };
 
 } // namespace OHOS::Ace::NG

@@ -24,49 +24,45 @@
 namespace OHOS::Ace {
 
 class DividerTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(DividerTheme, Theme);
+  DECLARE_ACE_TYPE(DividerTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<DividerTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<DividerTheme> theme = AceType::Claim(new DividerTheme());
-            if (!themeConstants) {
-                return theme;
-            }
-            RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_DIVIDER);
-            if (pattern) {
-                theme->color_ = pattern->GetAttr<Color>("divider_color", Color::BLACK);
-                theme->stokeWidth_ = pattern->GetAttr<Dimension>("divider_stroke_width", 1.0_vp);
-            } else {
-                LOGW("find pattern of divider fail");
-            }
-            return theme;
-        }
-    };
-
-    ~DividerTheme() override = default;
-
-    const Color& GetColor() const
-    {
-        return color_;
+    RefPtr<DividerTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<DividerTheme> theme = AceType::Claim(new DividerTheme());
+      if (!themeConstants) {
+        return theme;
+      }
+      RefPtr<ThemeStyle> pattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_DIVIDER);
+      if (pattern) {
+        theme->color_ = pattern->GetAttr<Color>("divider_color", Color::BLACK);
+        theme->stokeWidth_ =
+            pattern->GetAttr<Dimension>("divider_stroke_width", 1.0_vp);
+      } else {
+        LOGW("find pattern of divider fail");
+      }
+      return theme;
     }
+  };
 
-    const Dimension& GetStokeWidth() const
-    {
-        return stokeWidth_;
-    }
+  ~DividerTheme() override = default;
+
+  const Color &GetColor() const { return color_; }
+
+  const Dimension &GetStokeWidth() const { return stokeWidth_; }
 
 protected:
-    DividerTheme() = default;
+  DividerTheme() = default;
 
 private:
-    Color color_;
-    Dimension stokeWidth_;
+  Color color_;
+  Dimension stokeWidth_;
 };
 
 } // namespace OHOS::Ace

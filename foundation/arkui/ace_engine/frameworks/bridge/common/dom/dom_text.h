@@ -24,29 +24,27 @@
 namespace OHOS::Ace::Framework {
 
 class DOMText : public DOMNode {
-    DECLARE_ACE_TYPE(DOMText, DOMNode);
+  DECLARE_ACE_TYPE(DOMText, DOMNode);
 
 public:
-    DOMText(NodeId nodeId, const std::string& nodeName);
-    ~DOMText() override = default;
+  DOMText(NodeId nodeId, const std::string &nodeName);
+  ~DOMText() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return textChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override { return textChild_; }
 
 protected:
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
-    void PrepareSpecializedComponent() override;
-    void ResetInitializedStyle() override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
+  void PrepareSpecializedComponent() override;
+  void ResetInitializedStyle() override;
 
-    RefPtr<TextComponent> textChild_;
+  RefPtr<TextComponent> textChild_;
 
 private:
-    void CheckAndSetAllSpanStyle();
-    void CheckAndSetSpanStyle(const RefPtr<DOMSpan>& dmoSpan, TextStyle& spanStyle);
-    void SetBoxAlignForText();
+  void CheckAndSetAllSpanStyle();
+  void CheckAndSetSpanStyle(const RefPtr<DOMSpan> &dmoSpan,
+                            TextStyle &spanStyle);
+  void SetBoxAlignForText();
 };
 
 } // namespace OHOS::Ace::Framework

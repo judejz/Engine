@@ -25,28 +25,26 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-void ResourceHolderFuzzTest000(const uint8_t* data, size_t size)
-{
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void ResourceHolderFuzzTest000(const uint8_t *data, size_t size) {
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    ResourceHolder resource;
-    std::shared_ptr<Drawing::Image> img;
-    resource.HoldResource(img);
-    resource.ReleaseResource();
-    resource.IsEmpty();
+  ResourceHolder resource;
+  std::shared_ptr<Drawing::Image> img;
+  resource.HoldResource(img);
+  resource.ReleaseResource();
+  resource.IsEmpty();
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::ResourceHolderFuzzTest000(data, size);
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::ResourceHolderFuzzTest000(data, size);
 
-    return 0;
+  return 0;
 }

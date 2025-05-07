@@ -20,16 +20,16 @@
 #include "frameworks/bridge/declarative_frontend/engine/js_object_template.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_view.h"
 
-
 namespace OHOS::Ace::Framework {
 
 /**
  * register C++ classes that are to be exposed to JS
  */
-void JsRegisterViews(BindingTarget globalObj, void* nativeEngine = nullptr);
-void JsRegisterFormViews(BindingTarget globalObj, const std::unordered_set<std::string>& formModuleList,
-    bool isReload = false, void* nativeEngine = nullptr);
-void JsRegisterWorkerViews(BindingTarget globalObj, void* nativeEngine);
+void JsRegisterViews(BindingTarget globalObj, void *nativeEngine = nullptr);
+void JsRegisterFormViews(BindingTarget globalObj,
+                         const std::unordered_set<std::string> &formModuleList,
+                         bool isReload = false, void *nativeEngine = nullptr);
+void JsRegisterWorkerViews(BindingTarget globalObj, void *nativeEngine);
 
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_VIEW_REGISTER_H

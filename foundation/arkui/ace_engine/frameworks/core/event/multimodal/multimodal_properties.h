@@ -23,15 +23,12 @@
 namespace OHOS::Ace {
 
 struct MultimodalProperties {
-    std::string voiceLabel;
-    std::string subscriptLabel;
-    bool useSubscript = false;
-    SceneLabel scene = SceneLabel::PAGE;
+  std::string voiceLabel;
+  std::string subscriptLabel;
+  bool useSubscript = false;
+  SceneLabel scene = SceneLabel::PAGE;
 
-    bool IsUnavailable() const
-    {
-        return voiceLabel.empty() && !useSubscript;
-    }
+  bool IsUnavailable() const { return voiceLabel.empty() && !useSubscript; }
 };
 
 } // namespace OHOS::Ace

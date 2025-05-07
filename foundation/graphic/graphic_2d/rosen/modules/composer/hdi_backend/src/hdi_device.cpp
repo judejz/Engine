@@ -13,26 +13,25 @@
  * limitations under the License.
  */
 
-#include <mutex>
-#include <scoped_bytrace.h>
 #include "hdi_device.h"
 #include "hdi_device_impl.h"
 #include "hdi_log.h"
+#include <mutex>
+#include <scoped_bytrace.h>
 
 namespace OHOS {
 namespace Rosen {
-HdiDevice* HdiDevice::GetInstance()
-{
-    static HdiDeviceImpl instance;
-    static std::mutex mutex;
-    std::lock_guard<std::mutex> lock(mutex);
-    {
-        if (!instance.Init()) {
-            HLOGE("hdi device get instances failed.");
-            return nullptr;
-        }
+HdiDevice *HdiDevice::GetInstance() {
+  static HdiDeviceImpl instance;
+  static std::mutex mutex;
+  std::lock_guard<std::mutex> lock(mutex);
+  {
+    if (!instance.Init()) {
+      HLOGE("hdi device get instances failed.");
+      return nullptr;
     }
-    return &instance;
+  }
+  return &instance;
 }
 } // namespace Rosen
 } // namespace OHOS

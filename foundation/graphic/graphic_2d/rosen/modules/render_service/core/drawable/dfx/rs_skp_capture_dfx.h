@@ -24,21 +24,18 @@ namespace OHOS::Rosen {
 
 class RSSkpCaptureDfx {
 public:
-    RSSkpCaptureDfx(std::shared_ptr<RSPaintFilterCanvas>& curCanvas) : curCanvas_(curCanvas)
-    {
-        TryCapture();
-    }
-    ~RSSkpCaptureDfx()
-    {
-        EndCapture();
-    }
+  RSSkpCaptureDfx(std::shared_ptr<RSPaintFilterCanvas> &curCanvas)
+      : curCanvas_(curCanvas) {
+    TryCapture();
+  }
+  ~RSSkpCaptureDfx() { EndCapture(); }
 
 private:
-    void TryCapture() const;
-    void EndCapture() const;
+  void TryCapture() const;
+  void EndCapture() const;
 
-    mutable std::shared_ptr<RSPaintFilterCanvas> curCanvas_;
-    mutable std::shared_ptr<ExtendRecordingCanvas> recordingCanvas_;
+  mutable std::shared_ptr<RSPaintFilterCanvas> curCanvas_;
+  mutable std::shared_ptr<ExtendRecordingCanvas> recordingCanvas_;
 };
 
 } // namespace OHOS::Rosen

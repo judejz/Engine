@@ -18,11 +18,11 @@
 
 class BlurCircles : public TestBase {
 public:
-    BlurCircles();
-    ~BlurCircles() override;
+  BlurCircles();
+  ~BlurCircles() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas *canvas) override;
-    float ConvertRadiusToSigma(float radius);
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
+  float ConvertRadiusToSigma(float radius);
 };
 #endif // BLUR_CIRCLES_GM_H

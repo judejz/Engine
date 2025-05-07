@@ -19,40 +19,36 @@
 
 namespace OHOS {
 namespace Rosen {
-RSSuperRenderTask::~RSSuperRenderTask()
-{
-    while (GetTaskSize() > 0) {
-        tasks_.pop();
-    }
-}
-
-void RSSuperRenderTask::AddTask(std::unique_ptr<RSRenderTask> &&task)
-{
-    if (task == nullptr) {
-        RS_LOGE("task is nullptr");
-        return;
-    }
-    tasks_.push(std::move(task));
-}
-
-std::shared_ptr<RSBaseRenderNode> RSSuperRenderTask::GetSurfaceNode()
-{
-    if (GetTaskSize() == 0) {
-        return nullptr;
-    }
-    auto surfaceNode = tasks_.front()->GetNode();
+RSSuperRenderTask::~RSSuperRenderTask() {
+  while (GetTaskSize() > 0) {
     tasks_.pop();
-    return surfaceNode;
+  }
 }
 
-std::unique_ptr<RSRenderTask> RSSuperRenderTask::GetNextRenderTask()
-{
-    if (GetTaskSize() == 0) {
-        return std::unique_ptr<RSRenderTask>();
-    }
-    auto task = std::move(tasks_.front());
-    tasks_.pop();
-    return task;
+void RSSuperRenderTask::AddTask(std::unique_ptr<RSRenderTask> &&task) {
+  if (task == nullptr) {
+    RS_LOGE("task is nullptr");
+    return;
+  }
+  tasks_.push(std::move(task));
+}
+
+std::shared_ptr<RSBaseRenderNode> RSSuperRenderTask::GetSurfaceNode() {
+  if (GetTaskSize() == 0) {
+    return nullptr;
+  }
+  auto surfaceNode = tasks_.front()->GetNode();
+  tasks_.pop();
+  return surfaceNode;
+}
+
+std::unique_ptr<RSRenderTask> RSSuperRenderTask::GetNextRenderTask() {
+  if (GetTaskSize() == 0) {
+    return std::unique_ptr<RSRenderTask>();
+  }
+  auto task = std::move(tasks_.front());
+  tasks_.pop();
+  return task;
 }
 
 } // namespace Rosen

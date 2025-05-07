@@ -19,28 +19,27 @@
 #include <map>
 #include <memory>
 #include <mutex>
-#include <vector>
 #include <unordered_map>
-
+#include <vector>
 
 namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {
 class WindowViewAdapter {
 public:
-    WindowViewAdapter();
-    ~WindowViewAdapter();
+  WindowViewAdapter();
+  ~WindowViewAdapter();
 
-    static std::shared_ptr<WindowViewAdapter> GetInstance();
-    void AddWindowView(const std::string& instanceName, void* windowView);
-    void* GetWindowView(const std::string& instanceName);
-    void RemoveWindowView(const std::string& instanceName);
+  static std::shared_ptr<WindowViewAdapter> GetInstance();
+  void AddWindowView(const std::string &instanceName, void *windowView);
+  void *GetWindowView(const std::string &instanceName);
+  void RemoveWindowView(const std::string &instanceName);
 
-    std::string GetWindowName(void* windowView);
+  std::string GetWindowName(void *windowView);
 
 private:
-    std::mutex mutex_;
-    std::unordered_map<std::string, void*> windowViewObjects_;
+  std::mutex mutex_;
+  std::unordered_map<std::string, void *> windowViewObjects_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

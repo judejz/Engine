@@ -17,41 +17,41 @@
 #define WRAPPER_LISTENER_H
 
 #include "ffrt.h"
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 
 namespace OHOS {
 namespace nmd {
 class NET_SYMBOL_VISIBLE WrapperListener {
 public:
-    using RecvFunc = std::function<void(int32_t)>;
-    WrapperListener(int32_t socketFd, RecvFunc recvFunc);
-    WrapperListener() = delete;
-    ~WrapperListener();
+  using RecvFunc = std::function<void(int32_t)>;
+  WrapperListener(int32_t socketFd, RecvFunc recvFunc);
+  WrapperListener() = delete;
+  ~WrapperListener();
 
-    /**
-     * Start listen event message
-     * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
-     */
-    int32_t Start();
+  /**
+   * Start listen event message
+   * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
+   */
+  int32_t Start();
 
-    /**
-     * Stop listen event message
-     * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
-     */
-    int32_t Stop();
+  /**
+   * Stop listen event message
+   * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
+   */
+  int32_t Stop();
 
 private:
-    static constexpr int32_t BACK_LOG = 4;
-    static constexpr int32_t PIPE_SHUTDOWN = 0;
-    static constexpr int32_t PIPE_WAKEUP = 1;
-    static constexpr uint32_t PIPE_SIZE = 2;
-    int32_t socket_;
-    ffrt::mutex clientsLock_;
-    int32_t pipe_[PIPE_SIZE] = {0};
-    RecvFunc startReceiveFunc_;
+  static constexpr int32_t BACK_LOG = 4;
+  static constexpr int32_t PIPE_SHUTDOWN = 0;
+  static constexpr int32_t PIPE_WAKEUP = 1;
+  static constexpr uint32_t PIPE_SIZE = 2;
+  int32_t socket_;
+  ffrt::mutex clientsLock_;
+  int32_t pipe_[PIPE_SIZE] = {0};
+  RecvFunc startReceiveFunc_;
 
-    void Listen();
-    static void ListenThread(WrapperListener *listener);
+  void Listen();
+  static void ListenThread(WrapperListener *listener);
 };
 } // namespace nmd
 } // namespace OHOS

@@ -48,32 +48,34 @@ constexpr float BIG_ITEM_HEIGHT = ITEM_HEIGHT * 2;
 
 class WaterFlowTestNg : public TestNG {
 protected:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
-    void SetUp() override;
-    void TearDown() override;
-    virtual void GetInstance();
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+  void SetUp() override;
+  void TearDown() override;
+  virtual void GetInstance();
 
-    void Create(const std::function<void(WaterFlowModelNG)>& callback = nullptr, bool flushLayout = true);
-    void CreateWithItem(const std::function<void(WaterFlowModelNG)>& callback = nullptr);
-    static void CreateItem(int32_t number = 10);
-    static void CreateRandomItem(int32_t number);
-    static void CreateFocusableItem(int32_t number);
-    static void CreateItemWithHeight(float height);
-    void UpdateCurrentOffset(float offset, int32_t source = SCROLL_FROM_UPDATE);
-    void MouseSelect(Offset start, Offset end);
-    void MouseSelectRelease();
-    static std::function<void()> GetDefaultHeaderBuilder();
-    void AddItems(int32_t number);
-    void AddItemsAtSlot(int32_t number, float height, int32_t slotIdx);
-    AssertionResult IsEqualTotalOffset(float expectOffset);
-    void HandleDrag(float offset);
+  void Create(const std::function<void(WaterFlowModelNG)> &callback = nullptr,
+              bool flushLayout = true);
+  void CreateWithItem(
+      const std::function<void(WaterFlowModelNG)> &callback = nullptr);
+  static void CreateItem(int32_t number = 10);
+  static void CreateRandomItem(int32_t number);
+  static void CreateFocusableItem(int32_t number);
+  static void CreateItemWithHeight(float height);
+  void UpdateCurrentOffset(float offset, int32_t source = SCROLL_FROM_UPDATE);
+  void MouseSelect(Offset start, Offset end);
+  void MouseSelectRelease();
+  static std::function<void()> GetDefaultHeaderBuilder();
+  void AddItems(int32_t number);
+  void AddItemsAtSlot(int32_t number, float height, int32_t slotIdx);
+  AssertionResult IsEqualTotalOffset(float expectOffset);
+  void HandleDrag(float offset);
 
-    RefPtr<FrameNode> frameNode_;
-    RefPtr<WaterFlowPattern> pattern_;
-    RefPtr<WaterFlowEventHub> eventHub_;
-    RefPtr<WaterFlowLayoutProperty> layoutProperty_;
-    RefPtr<WaterFlowAccessibilityProperty> accessibilityProperty_;
+  RefPtr<FrameNode> frameNode_;
+  RefPtr<WaterFlowPattern> pattern_;
+  RefPtr<WaterFlowEventHub> eventHub_;
+  RefPtr<WaterFlowLayoutProperty> layoutProperty_;
+  RefPtr<WaterFlowAccessibilityProperty> accessibilityProperty_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_PATTERN_WATER_FLOW_TEST_NG_H

@@ -19,44 +19,40 @@
 namespace OHOS::Rosen {
 RSEffectRenderParams::RSEffectRenderParams(NodeId id) : RSRenderParams(id) {}
 
-void RSEffectRenderParams::OnSync(const std::unique_ptr<RSRenderParams>& target)
-{
-    auto targetEffectRenderParam = static_cast<RSEffectRenderParams*>(target.get());
-    if (targetEffectRenderParam == nullptr) {
-        RS_LOGE("targetCanvasDrawingParam::OnSync targetCanvasDrawingParam is null");
-        return;
-    }
-    targetEffectRenderParam->cacheValid_ = cacheValid_;
-    targetEffectRenderParam->hasEffectChildren_ = hasEffectChildren_;
+void RSEffectRenderParams::OnSync(
+    const std::unique_ptr<RSRenderParams> &target) {
+  auto targetEffectRenderParam =
+      static_cast<RSEffectRenderParams *>(target.get());
+  if (targetEffectRenderParam == nullptr) {
+    RS_LOGE(
+        "targetCanvasDrawingParam::OnSync targetCanvasDrawingParam is null");
+    return;
+  }
+  targetEffectRenderParam->cacheValid_ = cacheValid_;
+  targetEffectRenderParam->hasEffectChildren_ = hasEffectChildren_;
 
-    RSRenderParams::OnSync(target);
+  RSRenderParams::OnSync(target);
 }
-void RSEffectRenderParams::SetCacheValid(bool valid)
-{
-    if (cacheValid_ == valid) {
-        return;
-    }
-    cacheValid_ = valid;
-    needSync_ = true;
-}
-
-bool RSEffectRenderParams::GetCacheValid() const
-{
-    return cacheValid_;
+void RSEffectRenderParams::SetCacheValid(bool valid) {
+  if (cacheValid_ == valid) {
+    return;
+  }
+  cacheValid_ = valid;
+  needSync_ = true;
 }
 
-void RSEffectRenderParams::SetHasEffectChildren(bool hasEffectChildren)
-{
-    if (hasEffectChildren_ == hasEffectChildren) {
-        return;
-    }
-    hasEffectChildren_ = hasEffectChildren;
-    needSync_ = true;
+bool RSEffectRenderParams::GetCacheValid() const { return cacheValid_; }
+
+void RSEffectRenderParams::SetHasEffectChildren(bool hasEffectChildren) {
+  if (hasEffectChildren_ == hasEffectChildren) {
+    return;
+  }
+  hasEffectChildren_ = hasEffectChildren;
+  needSync_ = true;
 }
 
-bool RSEffectRenderParams::GetHasEffectChildren() const
-{
-    return hasEffectChildren_;
+bool RSEffectRenderParams::GetHasEffectChildren() const {
+  return hasEffectChildren_;
 }
 
 } // namespace OHOS::Rosen

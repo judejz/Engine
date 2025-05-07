@@ -18,16 +18,15 @@
 #include "core/components/text_overlay/text_overlay_component.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderText::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderText::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderText>();
+    return AceType::MakeRefPtr<RosenRenderText>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

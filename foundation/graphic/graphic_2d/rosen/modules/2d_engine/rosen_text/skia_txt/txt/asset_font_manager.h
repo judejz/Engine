@@ -19,72 +19,80 @@
 #include <memory>
 #include <utility>
 
-#include "utils.h"
 #include "include/core/SkFontMgr.h"
 #include "include/core/SkStream.h"
 #include "txt/font_asset_provider.h"
 #include "txt/typeface_font_asset_provider.h"
+#include "utils.h"
 
 namespace txt {
 class AssetFontManager : public SkFontMgr {
 public:
-    explicit AssetFontManager(std::unique_ptr<FontAssetProvider> fontProvider);
+  explicit AssetFontManager(std::unique_ptr<FontAssetProvider> fontProvider);
 
-    ~AssetFontManager() override;
+  ~AssetFontManager() override;
 
 protected:
-    SkFontStyleSet* onMatchFamily(const char familyName[]) const override;
+  SkFontStyleSet *onMatchFamily(const char familyName[]) const override;
 
-    std::unique_ptr<FontAssetProvider> fontProvider_;
+  std::unique_ptr<FontAssetProvider> fontProvider_;
 
 private:
-    int onCountFamilies() const override;
+  int onCountFamilies() const override;
 
-    void onGetFamilyName(int index, SkString* familyName) const override;
+  void onGetFamilyName(int index, SkString *familyName) const override;
 
-    SkFontStyleSet* onCreateStyleSet(int index) const override;
+  SkFontStyleSet *onCreateStyleSet(int index) const override;
 
-    SkTypeface* onMatchFamilyStyle(const char familyName[], const SkFontStyle&) const override;
+  SkTypeface *onMatchFamilyStyle(const char familyName[],
+                                 const SkFontStyle &) const override;
 
-    SkTypeface* onMatchFamilyStyleCharacter(const char familyName[], const SkFontStyle&, const char* bcp47[],
-        int bcp47Count, SkUnichar character) const override;
+  SkTypeface *onMatchFamilyStyleCharacter(const char familyName[],
+                                          const SkFontStyle &,
+                                          const char *bcp47[], int bcp47Count,
+                                          SkUnichar character) const override;
 
-    sk_sp<SkTypeface> onMakeFromData(sk_sp<SkData>, int ttcIndex) const override;
+  sk_sp<SkTypeface> onMakeFromData(sk_sp<SkData>, int ttcIndex) const override;
 
-    sk_sp<SkTypeface> onMakeFromStreamIndex(std::unique_ptr<SkStreamAsset>, int ttcIndex) const override;
+  sk_sp<SkTypeface> onMakeFromStreamIndex(std::unique_ptr<SkStreamAsset>,
+                                          int ttcIndex) const override;
 
-    sk_sp<SkTypeface> onMakeFromStreamArgs(std::unique_ptr<SkStreamAsset>, const SkFontArguments&) const override;
+  sk_sp<SkTypeface>
+  onMakeFromStreamArgs(std::unique_ptr<SkStreamAsset>,
+                       const SkFontArguments &) const override;
 
-    sk_sp<SkTypeface> onMakeFromFile(const char path[], int ttcIndex) const override;
+  sk_sp<SkTypeface> onMakeFromFile(const char path[],
+                                   int ttcIndex) const override;
 
-    sk_sp<SkTypeface> onLegacyMakeTypeface(const char familyName[], SkFontStyle) const override;
+  sk_sp<SkTypeface> onLegacyMakeTypeface(const char familyName[],
+                                         SkFontStyle) const override;
 
-    DISALLOW_COPY_AND_ASSIGN(AssetFontManager);
+  DISALLOW_COPY_AND_ASSIGN(AssetFontManager);
 };
 
 class DynamicFontManager : public AssetFontManager {
 public:
-    DynamicFontManager() : AssetFontManager(
-        std::make_unique<TypefaceFontAssetProvider>()) {}
+  DynamicFontManager()
+      : AssetFontManager(std::make_unique<TypefaceFontAssetProvider>()) {}
 
-    TypefaceFontAssetProvider& font_provider() const
-    {
-        return static_cast<TypefaceFontAssetProvider&>(*fontProvider_);
-    }
+  TypefaceFontAssetProvider &font_provider() const {
+    return static_cast<TypefaceFontAssetProvider &>(*fontProvider_);
+  }
 };
 
 class TestFontManager : public AssetFontManager {
 public:
-    TestFontManager(std::unique_ptr<FontAssetProvider> fontProvider, std::vector<std::string> familyNames);
+  TestFontManager(std::unique_ptr<FontAssetProvider> fontProvider,
+                  std::vector<std::string> familyNames);
 
-    ~TestFontManager() override;
+  ~TestFontManager() override;
 
 private:
-    std::vector<std::string> testFontFamilyNames_;
+  std::vector<std::string> testFontFamilyNames_;
 
-    SkFontStyleSet* onMatchFamily(const char familyName[]) const override;
+  SkFontStyleSet *onMatchFamily(const char familyName[]) const override;
 
-    DISALLOW_COPY_AND_ASSIGN(TestFontManager);
+  DISALLOW_COPY_AND_ASSIGN(TestFontManager);
 };
 } // namespace txt
 

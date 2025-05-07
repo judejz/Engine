@@ -15,49 +15,50 @@
 
 #ifndef BPF_RING_BUFFER_H
 #define BPF_RING_BUFFER_H
-#include <iostream>
-#include <stdlib.h>
-#include <stdio.h>
 #include <errno.h>
-#include <unistd.h>
+#include <functional>
+#include <iostream>
 #include <linux/bpf.h>
-#include <sys/mman.h>
-#include <sys/epoll.h>
-#include <time.h>
 #include <linux/if_ether.h>
 #include <linux/unistd.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include <string>
-#include <functional>
+#include <sys/epoll.h>
+#include <sys/mman.h>
+#include <time.h>
+#include <unistd.h>
 
-#include "bpf_path.h"
 #include "bpf_def.h"
-#include "bpf_stats.h"
 #include "bpf_mapper.h"
+#include "bpf_path.h"
+#include "bpf_stats.h"
 #include "securec.h"
 
 namespace OHOS::NetManagerStandard {
 
 enum RingBufferError {
-    RING_BUFFER_ERR_NONE = 0,
-    RING_BUFFER_ERR_INTERNAL,
+  RING_BUFFER_ERR_NONE = 0,
+  RING_BUFFER_ERR_INTERNAL,
 };
 
 class NetsysBpfRingBuffer {
 public:
-    NetsysBpfRingBuffer() = default;
-    ~NetsysBpfRingBuffer() = default;
+  NetsysBpfRingBuffer() = default;
+  ~NetsysBpfRingBuffer() = default;
 
-    static uint64_t BpfMapPathNameToU64(const std::string &pathName);
-    static int32_t BpfSyscall(int32_t cmd, const bpf_attr &attr);
-    static int GetRingbufFd(const std::string &path, uint32_t fileFlags);
+  static uint64_t BpfMapPathNameToU64(const std::string &pathName);
+  static int32_t BpfSyscall(int32_t cmd, const bpf_attr &attr);
+  static int GetRingbufFd(const std::string &path, uint32_t fileFlags);
 
-    static int HandleNetworkPolicyEventCallback(void *ctx, void *data, size_t data_sz);
-    static void ListenRingBufferThread(void);
-    static void ListenNetworkAccessPolicyEvent();
-    static void ExistRingBufferPoll(void);
+  static int HandleNetworkPolicyEventCallback(void *ctx, void *data,
+                                              size_t data_sz);
+  static void ListenRingBufferThread(void);
+  static void ListenNetworkAccessPolicyEvent();
+  static void ExistRingBufferPoll(void);
 
 private:
-    static bool existThread_;
+  static bool existThread_;
 };
 } // namespace OHOS::NetManagerStandard
 #endif // BPF_RING_BUFFER_H

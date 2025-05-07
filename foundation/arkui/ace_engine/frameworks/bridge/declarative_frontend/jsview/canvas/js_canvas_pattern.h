@@ -25,57 +25,43 @@
 namespace OHOS::Ace::Framework {
 class JSCanvasPattern : public Referenced {
 public:
-    JSCanvasPattern() = default;
-    ~JSCanvasPattern() override = default;
+  JSCanvasPattern() = default;
+  ~JSCanvasPattern() override = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void Constructor(const JSCallbackInfo& info);
-    static void Destructor(JSCanvasPattern* canvasPattern);
+  static void JSBind(BindingTarget globalObj);
+  static void Constructor(const JSCallbackInfo &info);
+  static void Destructor(JSCanvasPattern *canvasPattern);
 
-    void JSSetTransform(const JSCallbackInfo& info);
+  void JSSetTransform(const JSCallbackInfo &info);
 
-    TransformParam GetTransform() const;
-    void SetTransform(const TransformParam& transform);
+  TransformParam GetTransform() const;
+  void SetTransform(const TransformParam &transform);
 
-    void SetCanvasRenderer(const WeakPtr<JSCanvasRenderer>& canvasRenderer)
-    {
-        canvasRenderWeak_ = canvasRenderer;
-    }
+  void SetCanvasRenderer(const WeakPtr<JSCanvasRenderer> &canvasRenderer) {
+    canvasRenderWeak_ = canvasRenderer;
+  }
 
-    void SetId(int32_t id)
-    {
-        id_ = id;
-    }
+  void SetId(int32_t id) { id_ = id; }
 
-    int32_t GetId() const
-    {
-        return id_;
-    }
+  int32_t GetId() const { return id_; }
 
-    void SetUnit(CanvasUnit unit)
-    {
-        unit_ = unit;
-    }
+  void SetUnit(CanvasUnit unit) { unit_ = unit; }
 
-    CanvasUnit GetUnit()
-    {
-        return unit_;
-    }
+  CanvasUnit GetUnit() { return unit_; }
 
-    double GetDensity()
-    {
-        double density = PipelineBase::GetCurrentDensity();
-        return ((GetUnit() == CanvasUnit::DEFAULT) && !NearZero(density)) ? density : 1.0;
-    }
+  double GetDensity() {
+    double density = PipelineBase::GetCurrentDensity();
+    return ((GetUnit() == CanvasUnit::DEFAULT) && !NearZero(density)) ? density
+                                                                      : 1.0;
+  }
 
-    ACE_DISALLOW_COPY_AND_MOVE(JSCanvasPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(JSCanvasPattern);
 
 private:
-    int32_t id_ = 0;
-    TransformParam transform_;
-    WeakPtr<JSCanvasRenderer> canvasRenderWeak_;
-    CanvasUnit unit_ = CanvasUnit::DEFAULT;
+  int32_t id_ = 0;
+  TransformParam transform_;
+  WeakPtr<JSCanvasRenderer> canvasRenderWeak_;
+  CanvasUnit unit_ = CanvasUnit::DEFAULT;
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_CANVAS_PATTERN_H
-

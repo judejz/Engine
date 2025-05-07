@@ -23,101 +23,57 @@
 
 namespace OHOS::Ace {
 
-enum class NavigatorType {
-    DEFAULT = 0,
-    PUSH,
-    REPLACE,
-    BACK
-};
+enum class NavigatorType { DEFAULT = 0, PUSH, REPLACE, BACK };
 
 class ACE_EXPORT NavigatorComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(NavigatorComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(NavigatorComponent, SoleChildComponent);
 
 public:
-    explicit NavigatorComponent(const RefPtr<Component>& child) : SoleChildComponent(child) {}
-    ~NavigatorComponent() override = default;
+  explicit NavigatorComponent(const RefPtr<Component> &child)
+      : SoleChildComponent(child) {}
+  ~NavigatorComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    std::string GetUri() const
-    {
-        return uri_;
-    }
+  std::string GetUri() const { return uri_; }
 
-    void SetUri(const std::string& uri)
-    {
-        uri_ = uri;
-    }
+  void SetUri(const std::string &uri) { uri_ = uri; }
 
-    NavigatorType GetType() const
-    {
-        return type_;
-    }
+  NavigatorType GetType() const { return type_; }
 
-    void SetType(NavigatorType type)
-    {
-        type_ = type;
-    }
+  void SetType(NavigatorType type) { type_ = type; }
 
-    bool GetActive() const
-    {
-        return active_;
-    }
+  bool GetActive() const { return active_; }
 
-    void SetParams(const std::string& params)
-    {
-        params_ = params;
-    }
+  void SetParams(const std::string &params) { params_ = params; }
 
-    const std::string& GetParams() const
-    {
-        return params_;
-    }
+  const std::string &GetParams() const { return params_; }
 
-    void SetActive(bool active)
-    {
-        active_ = active;
-    }
+  void SetActive(bool active) { active_ = active; }
 
-    bool IsDefHeight() const
-    {
-        return isDefHeight_;
-    }
+  bool IsDefHeight() const { return isDefHeight_; }
 
-    void SetIsDefHeight(bool isDefHeight)
-    {
-        isDefHeight_ = isDefHeight;
-    }
+  void SetIsDefHeight(bool isDefHeight) { isDefHeight_ = isDefHeight; }
 
-    bool IsDefWidth() const
-    {
-        return isDefWidth_;
-    }
+  bool IsDefWidth() const { return isDefWidth_; }
 
-    void SetIsDefWidth(bool isDefWidth)
-    {
-        isDefWidth_ = isDefWidth;
-    }
+  void SetIsDefWidth(bool isDefWidth) { isDefWidth_ = isDefWidth; }
 
-    const EventMarker& GetClickedEventId() const
-    {
-        return clickEventId_;
-    }
+  const EventMarker &GetClickedEventId() const { return clickEventId_; }
 
-    void SetClickedEventId(const EventMarker& eventId)
-    {
-        clickEventId_ = eventId;
-    }
+  void SetClickedEventId(const EventMarker &eventId) {
+    clickEventId_ = eventId;
+  }
 
 private:
-    std::string uri_;
-    std::string params_;
-    NavigatorType type_ = NavigatorType::PUSH;
-    bool active_ = false;
-    bool isDefHeight_ = false;
-    bool isDefWidth_ = false;
-    EventMarker clickEventId_;
+  std::string uri_;
+  std::string params_;
+  NavigatorType type_ = NavigatorType::PUSH;
+  bool active_ = false;
+  bool isDefHeight_ = false;
+  bool isDefWidth_ = false;
+  EventMarker clickEventId_;
 };
 
 } // namespace OHOS::Ace

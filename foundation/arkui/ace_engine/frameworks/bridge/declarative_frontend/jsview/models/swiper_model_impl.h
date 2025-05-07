@@ -22,34 +22,40 @@ namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT SwiperModelImpl : public OHOS::Ace::SwiperModel {
 public:
-    RefPtr<SwiperController> Create() override;
-    void SetDirection(Axis axis) override;
-    void SetIndex(uint32_t index) override;
-    void SetAutoPlay(bool autoPlay) override;
-    void SetAutoPlayInterval(uint32_t interval) override;
-    void SetDuration(uint32_t duration) override;
-    void SetCurve(const RefPtr<Curve>& curve) override;
-    void SetLoop(bool loop) override;
-    void SetEnabled(bool enabled) override;
-    void SetDisableSwipe(bool disableSwipe) override;
-    void SetEdgeEffect(EdgeEffect EdgeEffect) override;
-    void SetDisplayMode(SwiperDisplayMode displayMode) override;
-    void SetDisplayCount(int32_t displayCount) override;
-    void SetMinSize(const Dimension& minSize) override {};
-    void SetShowIndicator(bool showIndicator) override;
-    void SetItemSpace(const Dimension& itemSpace) override;
-    void SetCachedCount(int32_t cachedCount) override;
-    void SetOnChange(std::function<void(const BaseEventInfo* info)>&& onChange) override;
-    void SetOnAnimationStart(std::function<void(const BaseEventInfo* info)>&& onAnimationStart) override;
-    void SetOnAnimationEnd(std::function<void(const BaseEventInfo* info)>&& onAnimationEnd) override;
+  RefPtr<SwiperController> Create() override;
+  void SetDirection(Axis axis) override;
+  void SetIndex(uint32_t index) override;
+  void SetAutoPlay(bool autoPlay) override;
+  void SetAutoPlayInterval(uint32_t interval) override;
+  void SetDuration(uint32_t duration) override;
+  void SetCurve(const RefPtr<Curve> &curve) override;
+  void SetLoop(bool loop) override;
+  void SetEnabled(bool enabled) override;
+  void SetDisableSwipe(bool disableSwipe) override;
+  void SetEdgeEffect(EdgeEffect EdgeEffect) override;
+  void SetDisplayMode(SwiperDisplayMode displayMode) override;
+  void SetDisplayCount(int32_t displayCount) override;
+  void SetMinSize(const Dimension &minSize) override{};
+  void SetShowIndicator(bool showIndicator) override;
+  void SetItemSpace(const Dimension &itemSpace) override;
+  void SetCachedCount(int32_t cachedCount) override;
+  void SetOnChange(
+      std::function<void(const BaseEventInfo *info)> &&onChange) override;
+  void SetOnAnimationStart(std::function<void(const BaseEventInfo *info)>
+                               &&onAnimationStart) override;
+  void SetOnAnimationEnd(
+      std::function<void(const BaseEventInfo *info)> &&onAnimationEnd) override;
 
-    void SetRemoteMessageEventId(RemoteCallback&& remoteCallback) override;
-    void SetOnClick(
-        std::function<void(const BaseEventInfo* info, const RefPtr<V2::InspectorFunctionImpl>& impl)>&& value) override;
-    void SetMainSwiperSizeWidth() override;
-    void SetMainSwiperSizeHeight() override;
-    void SetIndicatorStyle(const SwiperParameters& swiperParameters) override;
-    void SetOnChangeEvent(std::function<void(const BaseEventInfo* info)>&& onChangeEvent) override {};
+  void SetRemoteMessageEventId(RemoteCallback &&remoteCallback) override;
+  void
+  SetOnClick(std::function<void(const BaseEventInfo *info,
+                                const RefPtr<V2::InspectorFunctionImpl> &impl)>
+                 &&value) override;
+  void SetMainSwiperSizeWidth() override;
+  void SetMainSwiperSizeHeight() override;
+  void SetIndicatorStyle(const SwiperParameters &swiperParameters) override;
+  void SetOnChangeEvent(std::function<void(const BaseEventInfo *info)>
+                            &&onChangeEvent) override{};
 };
 
 } // namespace OHOS::Ace::Framework

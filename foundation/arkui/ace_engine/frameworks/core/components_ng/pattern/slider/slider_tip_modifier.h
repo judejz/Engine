@@ -22,147 +22,121 @@
 
 namespace OHOS::Ace::NG {
 class SliderTipModifier : public OverlayModifier {
-    DECLARE_ACE_TYPE(SliderTipModifier, OverlayModifier);
+  DECLARE_ACE_TYPE(SliderTipModifier, OverlayModifier);
 
 public:
-    explicit SliderTipModifier(std::function<std::pair<OffsetF, float>()> getBubbleVertexFunc);
-    ~SliderTipModifier() override;
+  explicit SliderTipModifier(
+      std::function<std::pair<OffsetF, float>()> getBubbleVertexFunc);
+  ~SliderTipModifier() override;
 
-    void PaintTip(DrawingContext& context);
-    void PaintBubble(DrawingContext& context);
+  void PaintTip(DrawingContext &context);
+  void PaintBubble(DrawingContext &context);
 
-    void onDraw(DrawingContext& context) override;
+  void onDraw(DrawingContext &context) override;
 
-    void SetParagraph(const RefPtr<NG::Paragraph>& paragraph)
-    {
-        paragraph_ = paragraph;
+  void SetParagraph(const RefPtr<NG::Paragraph> &paragraph) {
+    paragraph_ = paragraph;
+  }
+
+  void SetBubbleVertex(const OffsetF &bubbleVertex) {
+    if (bubbleVertex_) {
+      bubbleVertex_->Set(bubbleVertex);
     }
+  }
 
-    void SetBubbleVertex(const OffsetF& bubbleVertex)
-    {
-        if (bubbleVertex_) {
-            bubbleVertex_->Set(bubbleVertex);
-        }
+  void SetTextFont(const Dimension &fontSize) { textFontSize_ = fontSize; }
+
+  void SetContent(const std::string &content) {
+    if (content_) {
+      content_->Set(content);
     }
+  }
 
-    void SetTextFont(const Dimension& fontSize)
-    {
-        textFontSize_ = fontSize;
+  void SetTextColor(const Color &textColor) { textColor_ = textColor; }
+
+  void SetDirection(const Axis &axis) { axis_ = axis; }
+
+  void SetTipColor(const Color &color) { tipColor_ = color; }
+
+  void SetTipFlag(bool flag);
+
+  void SetContentOffset(const OffsetF &contentOffset) {
+    if (contentOffset_) {
+      contentOffset_->Set(contentOffset);
     }
+  }
 
-    void SetContent(const std::string& content)
-    {
-        if (content_) {
-            content_->Set(content);
-        }
+  void SetContentSize(const SizeF &contentSize) {
+    if (contentSize_) {
+      contentSize_->Set(contentSize);
     }
+  }
 
-    void SetTextColor(const Color& textColor)
-    {
-        textColor_ = textColor;
+  void SetBubbleSize(const SizeF &bubbleSize) { bubbleSize_ = bubbleSize; }
+
+  void SetSliderGlobalOffset(const OffsetF &sliderGlobalOffset) {
+    if (sliderGlobalOffset_) {
+      sliderGlobalOffset_->Set(sliderGlobalOffset);
     }
+  }
 
-    void SetDirection(const Axis& axis)
-    {
-        axis_ = axis;
-    }
+  void SetBubbleOffset(const OffsetF &bubbleOffset) {
+    bubbleOffset_ = bubbleOffset;
+  }
 
-    void SetTipColor(const Color& color)
-    {
-        tipColor_ = color;
-    }
+  void SetTextOffset(const OffsetF &textOffset) { textOffset_ = textOffset; }
 
-    void SetTipFlag(bool flag);
+  void SetSliderMode(const SliderModel::SliderMode &sliderMode) {
+    sliderMode_ = sliderMode;
+  }
 
-    void SetContentOffset(const OffsetF& contentOffset)
-    {
-        if (contentOffset_) {
-            contentOffset_->Set(contentOffset);
-        }
-    }
+  void SetBlockSize(const SizeF &blockSize) { blockSize_ = blockSize; }
 
-    void SetContentSize(const SizeF& contentSize)
-    {
-        if (contentSize_) {
-            contentSize_->Set(contentSize);
-        }
-    }
-
-    void SetBubbleSize(const SizeF& bubbleSize)
-    {
-        bubbleSize_ = bubbleSize;
-    }
-
-    void SetSliderGlobalOffset(const OffsetF& sliderGlobalOffset)
-    {
-        if (sliderGlobalOffset_) {
-            sliderGlobalOffset_->Set(sliderGlobalOffset);
-        }
-    }
-
-    void SetBubbleOffset(const OffsetF& bubbleOffset)
-    {
-        bubbleOffset_ = bubbleOffset;
-    }
-
-    void SetTextOffset(const OffsetF& textOffset)
-    {
-        textOffset_ = textOffset;
-    }
-
-    void SetSliderMode(const SliderModel::SliderMode& sliderMode)
-    {
-        sliderMode_ = sliderMode;
-    }
-
-    void SetBlockSize(const SizeF& blockSize)
-    {
-        blockSize_ = blockSize;
-    }
-
-    void BuildParagraph();
-    void UpdateBubbleSize();
-    bool UpdateOverlayRect(const SizeF& frameSize);
+  void BuildParagraph();
+  void UpdateBubbleSize();
+  bool UpdateOverlayRect(const SizeF &frameSize);
 
 private:
-    void PaintHorizontalBubble(float vertexOffsetFromBlock, RSPath& path);
-    void PaintVerticalBubble(float vertexOffsetFromBlock, RSPath& path);
-    void PaintHorizontalBubbleSuitableAging(float vertexOffsetFromBlock, RSPath& path);
-    void PaintVerticalBubbleSuitableAging(float vertexOffsetFromBlock, RSPath& path);
-    void PaintText(DrawingContext& context);
-    void SetBubbleDisplayAnimation();
-    void SetBubbleDisappearAnimation();
-    void CreateParagraphAndLayout(
-        const TextStyle& textStyle, const std::string& content);
-    bool CreateParagraph(const TextStyle& textStyle, std::string content);
-    std::pair<OffsetF, float> GetBubbleVertex();
+  void PaintHorizontalBubble(float vertexOffsetFromBlock, RSPath &path);
+  void PaintVerticalBubble(float vertexOffsetFromBlock, RSPath &path);
+  void PaintHorizontalBubbleSuitableAging(float vertexOffsetFromBlock,
+                                          RSPath &path);
+  void PaintVerticalBubbleSuitableAging(float vertexOffsetFromBlock,
+                                        RSPath &path);
+  void PaintText(DrawingContext &context);
+  void SetBubbleDisplayAnimation();
+  void SetBubbleDisappearAnimation();
+  void CreateParagraphAndLayout(const TextStyle &textStyle,
+                                const std::string &content);
+  bool CreateParagraph(const TextStyle &textStyle, std::string content);
+  std::pair<OffsetF, float> GetBubbleVertex();
 
 private:
-    RefPtr<PropertyBool> tipFlag_;
-    RefPtr<PropertyOffsetF> contentOffset_;
-    RefPtr<PropertySizeF> contentSize_;
-    RefPtr<NG::Paragraph> paragraph_;
+  RefPtr<PropertyBool> tipFlag_;
+  RefPtr<PropertyOffsetF> contentOffset_;
+  RefPtr<PropertySizeF> contentSize_;
+  RefPtr<NG::Paragraph> paragraph_;
 
-    RefPtr<AnimatablePropertyFloat> sizeScale_;
-    RefPtr<AnimatablePropertyFloat> opacityScale_;
-    RefPtr<PropertyString> content_;
-    RefPtr<PropertyOffsetF> bubbleVertex_;
-    SizeF blockSize_;
-    SizeF bubbleSize_;
-    RefPtr<PropertyOffsetF> sliderGlobalOffset_;
-    OffsetF bubbleOffset_;
-    OffsetF textOffset_;
-    OffsetF vertex_;
-    bool isMask_ = false;
-    Axis axis_ = Axis::HORIZONTAL;
-    SliderModel::SliderMode sliderMode_ = SliderModelNG::SliderMode::OUTSET;
-    Color tipColor_ = Color::BLACK;
-    Color textColor_ = Color::TRANSPARENT;
-    Dimension textFontSize_;
-    std::function<std::pair<OffsetF, float>()> getBubbleVertexFunc_;
-    int32_t taskId_ = 0;
+  RefPtr<AnimatablePropertyFloat> sizeScale_;
+  RefPtr<AnimatablePropertyFloat> opacityScale_;
+  RefPtr<PropertyString> content_;
+  RefPtr<PropertyOffsetF> bubbleVertex_;
+  SizeF blockSize_;
+  SizeF bubbleSize_;
+  RefPtr<PropertyOffsetF> sliderGlobalOffset_;
+  OffsetF bubbleOffset_;
+  OffsetF textOffset_;
+  OffsetF vertex_;
+  bool isMask_ = false;
+  Axis axis_ = Axis::HORIZONTAL;
+  SliderModel::SliderMode sliderMode_ = SliderModelNG::SliderMode::OUTSET;
+  Color tipColor_ = Color::BLACK;
+  Color textColor_ = Color::TRANSPARENT;
+  Dimension textFontSize_;
+  std::function<std::pair<OffsetF, float>()> getBubbleVertexFunc_;
+  int32_t taskId_ = 0;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SliderTipModifier);
+  ACE_DISALLOW_COPY_AND_MOVE(SliderTipModifier);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SLIDER_TIP_MODIFIER_H

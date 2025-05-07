@@ -27,15 +27,15 @@ public:
  * @tc.desc: Test PlaySpringAnimation
  * @tc.type: FUNC
  */
-HWTEST_F(ScrolleAnimationTestNg, PlaySpringAnimation001, TestSize.Level1)
-{
-    CreateScroll();
-    CreateContent(TOTAL_ITEM_NUMBER);
-    CreateDone(frameNode_);
-    auto smooth = false;
-    pattern_->isAnimationStop_ = false;
-    pattern_->AnimateTo(ITEM_HEIGHT * TOTAL_ITEM_NUMBER, 1.f, Curves::LINEAR, smooth);
-    EXPECT_FALSE(pattern_->isAnimationStop_);
+HWTEST_F(ScrolleAnimationTestNg, PlaySpringAnimation001, TestSize.Level1) {
+  CreateScroll();
+  CreateContent(TOTAL_ITEM_NUMBER);
+  CreateDone(frameNode_);
+  auto smooth = false;
+  pattern_->isAnimationStop_ = false;
+  pattern_->AnimateTo(ITEM_HEIGHT * TOTAL_ITEM_NUMBER, 1.f, Curves::LINEAR,
+                      smooth);
+  EXPECT_FALSE(pattern_->isAnimationStop_);
 }
 
 /**
@@ -43,14 +43,13 @@ HWTEST_F(ScrolleAnimationTestNg, PlaySpringAnimation001, TestSize.Level1)
  * @tc.desc: Test StopAnimation
  * @tc.type: FUNC
  */
-HWTEST_F(ScrolleAnimationTestNg, StopAnimation001, TestSize.Level1)
-{
-    CreateScroll();
-    CreateContent(TOTAL_ITEM_NUMBER);
-    CreateDone(frameNode_);
-    std::shared_ptr<AnimationUtils::Animation> animation;
-    pattern_->StopAnimation(animation);
-    EXPECT_TRUE(pattern_->isAnimationStop_);
+HWTEST_F(ScrolleAnimationTestNg, StopAnimation001, TestSize.Level1) {
+  CreateScroll();
+  CreateContent(TOTAL_ITEM_NUMBER);
+  CreateDone(frameNode_);
+  std::shared_ptr<AnimationUtils::Animation> animation;
+  pattern_->StopAnimation(animation);
+  EXPECT_TRUE(pattern_->isAnimationStop_);
 }
 
 /**
@@ -58,21 +57,21 @@ HWTEST_F(ScrolleAnimationTestNg, StopAnimation001, TestSize.Level1)
  * @tc.desc: Test StartHoverAnimation
  * @tc.type: FUNC
  */
-HWTEST_F(ScrolleAnimationTestNg, StartHoverAnimation001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create scrollBarOverlayModifier, set hoverAnimationType is GROW
-     * @tc.expected: modifer's hoverAnimatingType_ is equal to the hoverType
-     */
-    ScrollBarOverlayModifier modifer;
-    auto hoverType = HoverAnimationType::GROW;
-    double x = 1.00;
-    double y = 1.25;
-    double width = 1.00;
-    double height = 2.00;
-    Rect rect(x, y, width, height);
-    modifer.StartHoverAnimation(rect, HoverAnimationType::GROW);
-    EXPECT_EQ(modifer.hoverAnimatingType_, hoverType);
+HWTEST_F(ScrolleAnimationTestNg, StartHoverAnimation001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create scrollBarOverlayModifier, set hoverAnimationType
+   * is GROW
+   * @tc.expected: modifer's hoverAnimatingType_ is equal to the hoverType
+   */
+  ScrollBarOverlayModifier modifer;
+  auto hoverType = HoverAnimationType::GROW;
+  double x = 1.00;
+  double y = 1.25;
+  double width = 1.00;
+  double height = 2.00;
+  Rect rect(x, y, width, height);
+  modifer.StartHoverAnimation(rect, HoverAnimationType::GROW);
+  EXPECT_EQ(modifer.hoverAnimatingType_, hoverType);
 }
 
 /**
@@ -80,21 +79,21 @@ HWTEST_F(ScrolleAnimationTestNg, StartHoverAnimation001, TestSize.Level1)
  * @tc.desc: Test StartHoverAnimation
  * @tc.type: FUNC
  */
-HWTEST_F(ScrolleAnimationTestNg, StartHoverAnimation002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create scrollBarOverlayModifier, set hoverAnimationType is GROW
-     * @tc.expected: modifer's hoverAnimatingType_ is equal to the hoverType
-     */
-    ScrollBarOverlayModifier modifer;
-    auto hoverType = HoverAnimationType::SHRINK;
-    double x = 1.00;
-    double y = 1.25;
-    double width = 1.00;
-    double height = 2.00;
-    Rect rect(x, y, width, height);
-    modifer.StartHoverAnimation(rect, HoverAnimationType::SHRINK);
-    EXPECT_EQ(modifer.hoverAnimatingType_, hoverType);
+HWTEST_F(ScrolleAnimationTestNg, StartHoverAnimation002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create scrollBarOverlayModifier, set hoverAnimationType
+   * is GROW
+   * @tc.expected: modifer's hoverAnimatingType_ is equal to the hoverType
+   */
+  ScrollBarOverlayModifier modifer;
+  auto hoverType = HoverAnimationType::SHRINK;
+  double x = 1.00;
+  double y = 1.25;
+  double width = 1.00;
+  double height = 2.00;
+  Rect rect(x, y, width, height);
+  modifer.StartHoverAnimation(rect, HoverAnimationType::SHRINK);
+  EXPECT_EQ(modifer.hoverAnimatingType_, hoverType);
 }
 
 /**
@@ -102,24 +101,24 @@ HWTEST_F(ScrolleAnimationTestNg, StartHoverAnimation002, TestSize.Level1)
  * @tc.desc: Test StopHoverAnimation
  * @tc.type: FUNC
  */
-HWTEST_F(ScrolleAnimationTestNg, StopHoverAnimation001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create scrollBarOverlayModifier, start hover animation
-     * @tc.expected: modifer's hoverAnimation_ is initialized and stopped
-     */
-    ScrollBarOverlayModifier modifer;
-    AnimationOption option;
-    auto motion = AceType::MakeRefPtr<ResponsiveSpringMotion>(0.314f, 0.95f);
-    option.SetCurve(motion);
-    std::shared_ptr<AnimationUtils::Animation> hoverAnimation_ = AnimationUtils::StartAnimation(option, [&]() {});
-    double x = 1.00;
-    double y = 1.25;
-    double width = 1.00;
-    double height = 2.00;
-    Rect rect(x, y, width, height);
-    modifer.StartHoverAnimation(rect, HoverAnimationType::SHRINK);
-    modifer.StopHoverAnimation();
-    EXPECT_NE(modifer.hoverAnimation_, nullptr);
+HWTEST_F(ScrolleAnimationTestNg, StopHoverAnimation001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create scrollBarOverlayModifier, start hover animation
+   * @tc.expected: modifer's hoverAnimation_ is initialized and stopped
+   */
+  ScrollBarOverlayModifier modifer;
+  AnimationOption option;
+  auto motion = AceType::MakeRefPtr<ResponsiveSpringMotion>(0.314f, 0.95f);
+  option.SetCurve(motion);
+  std::shared_ptr<AnimationUtils::Animation> hoverAnimation_ =
+      AnimationUtils::StartAnimation(option, [&]() {});
+  double x = 1.00;
+  double y = 1.25;
+  double width = 1.00;
+  double height = 2.00;
+  Rect rect(x, y, width, height);
+  modifer.StartHoverAnimation(rect, HoverAnimationType::SHRINK);
+  modifer.StopHoverAnimation();
+  EXPECT_NE(modifer.hoverAnimation_, nullptr);
 }
 } // namespace OHOS::Ace::NG

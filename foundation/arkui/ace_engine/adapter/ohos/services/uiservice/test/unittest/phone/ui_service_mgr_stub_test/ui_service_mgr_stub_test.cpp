@@ -14,8 +14,8 @@
  */
 #include <memory>
 
-#include "gtest/gtest.h"
 #include "gmock/gmock.h"
+#include "gtest/gtest.h"
 
 #include "mock_ui_service_mgr_stub.h"
 
@@ -26,25 +26,21 @@ namespace Ace {
 using namespace testing::ext;
 class UIServiceMgrStubTest : public testing::Test {
 public:
-    UIServiceMgrStubTest() = default;
-    virtual ~UIServiceMgrStubTest() = default;
+  UIServiceMgrStubTest() = default;
+  virtual ~UIServiceMgrStubTest() = default;
 
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 
 private:
-    constexpr int TEST_RETVAL_ONREMOTEREQUEST = 1000;
+  constexpr int TEST_RETVAL_ONREMOTEREQUEST = 1000;
 };
-void UIServiceMgrStubTest::SetUpTestCase(void)
-{}
-void UIServiceMgrStubTest::TearDownTestCase(void)
-{}
-void UIServiceMgrStubTest::SetUp()
-{}
-void UIServiceMgrStubTest::TearDown()
-{}
+void UIServiceMgrStubTest::SetUpTestCase(void) {}
+void UIServiceMgrStubTest::TearDownTestCase(void) {}
+void UIServiceMgrStubTest::SetUp() {}
+void UIServiceMgrStubTest::TearDown() {}
 
 /*
  * Feature: UIServiceMgrStub
@@ -54,25 +50,26 @@ void UIServiceMgrStubTest::TearDown()
  * EnvConditions: NA
  * CaseDescription: Verify that the UIServiceMgrStub OnRemoteRequest is normal.
  */
-HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_OnRemoteRequest_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIServiceMgrStubTest_OnRemoteRequest_0100 start";
-    std::shared_ptr<MockUIServiceMgrStub> uiService = std::make_shared<MockUIServiceMgrStub>();
-    const int testVal = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
-    uint32_t code = IUIServiceMgr::RETURN_REQUEST + 1;
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_OnRemoteRequest_0100,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIServiceMgrStubTest_OnRemoteRequest_0100 start";
+  std::shared_ptr<MockUIServiceMgrStub> uiService =
+      std::make_shared<MockUIServiceMgrStub>();
+  const int testVal = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
+  uint32_t code = IUIServiceMgr::RETURN_REQUEST + 1;
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    if (!data.WriteInterfaceToken(UIServiceMgrProxy::GetDescriptor())) {
-        GTEST_LOG_(ERROR) << "WriteInterfaceToken(data) retval is false end";
-        return;
-    }
+  if (!data.WriteInterfaceToken(UIServiceMgrProxy::GetDescriptor())) {
+    GTEST_LOG_(ERROR) << "WriteInterfaceToken(data) retval is false end";
+    return;
+  }
 
-    const int retval = uiService->OnRemoteRequest(code, data, reply, option);
+  const int retval = uiService->OnRemoteRequest(code, data, reply, option);
 
-    EXPECT_EQ(testVal, retval);
-    GTEST_LOG_(INFO) << "UIServiceMgrStubTest_OnRemoteRequest_0100 end";
+  EXPECT_EQ(testVal, retval);
+  GTEST_LOG_(INFO) << "UIServiceMgrStubTest_OnRemoteRequest_0100 end";
 }
 
 /*
@@ -83,40 +80,44 @@ HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_OnRemoteRequest_0100, TestSi
  * EnvConditions: NA
  * CaseDescription: Verify that the UIServiceMgrStub RegisterCallBack is normal.
  */
-HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_RegisterCallBack_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIServiceMgrStubTest_RegisterCallBack_0100 start";
-    const int testVal1 = static_cast<int>(NO_ERROR);
-    const int testVal2 = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
-    std::shared_ptr<MockUIServiceMgrStub> uiService = std::make_shared<MockUIServiceMgrStub>();
-    sptr<Ace::IUIService> iUIService(new (std::nothrow) MockUIServiceStub());
-    uint32_t code = IUIServiceMgr::REGISTER_CALLBACK;
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-    if (!data.WriteInterfaceToken(UIServiceMgrProxy::GetDescriptor())) {
-        GTEST_LOG_(ERROR) << "WriteInterfaceToken(data) retval is false end";
-        return;
-    }
+HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_RegisterCallBack_0100,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIServiceMgrStubTest_RegisterCallBack_0100 start";
+  const int testVal1 = static_cast<int>(NO_ERROR);
+  const int testVal2 = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
+  std::shared_ptr<MockUIServiceMgrStub> uiService =
+      std::make_shared<MockUIServiceMgrStub>();
+  sptr<Ace::IUIService> iUIService(new (std::nothrow) MockUIServiceStub());
+  uint32_t code = IUIServiceMgr::REGISTER_CALLBACK;
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+  if (!data.WriteInterfaceToken(UIServiceMgrProxy::GetDescriptor())) {
+    GTEST_LOG_(ERROR) << "WriteInterfaceToken(data) retval is false end";
+    return;
+  }
 
-    AAFwk::Want want;
-    data.WriteParcelable(&want);
-    if (uiService == nullptr) {
-        return;
-    }
-    if (!data.WriteRemoteObject(iUIService->AsObject())) {
-        GTEST_LOG_(ERROR) << "data.WriteRemoteObject(iUIService->AsObject()) retval is false end";
-        return;
-    }
+  AAFwk::Want want;
+  data.WriteParcelable(&want);
+  if (uiService == nullptr) {
+    return;
+  }
+  if (!data.WriteRemoteObject(iUIService->AsObject())) {
+    GTEST_LOG_(ERROR)
+        << "data.WriteRemoteObject(iUIService->AsObject()) retval is false end";
+    return;
+  }
 
-    EXPECT_CALL(*uiService, RegisterCallBack(testing::_, testing::_)).Times(1).WillOnce(testing::Return(testVal2));
+  EXPECT_CALL(*uiService, RegisterCallBack(testing::_, testing::_))
+      .Times(1)
+      .WillOnce(testing::Return(testVal2));
 
-    const int retval1 = uiService->OnRemoteRequest(code, data, reply, option);
-    const int retval2 = reply.ReadInt32();
+  const int retval1 = uiService->OnRemoteRequest(code, data, reply, option);
+  const int retval2 = reply.ReadInt32();
 
-    EXPECT_EQ(testVal1, retval1);
-    EXPECT_EQ(testVal2, retval2);
-    GTEST_LOG_(INFO) << "UIServiceMgrStubTest_RegisterCallBack_0100 end";
+  EXPECT_EQ(testVal1, retval1);
+  EXPECT_EQ(testVal2, retval2);
+  GTEST_LOG_(INFO) << "UIServiceMgrStubTest_RegisterCallBack_0100 end";
 }
 
 /*
@@ -125,42 +126,47 @@ HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_RegisterCallBack_0100, TestS
  * SubFunction: NA
  * FunctionPoints: UIServiceMgrStub UnregisterCallBack
  * EnvConditions: NA
- * CaseDescription: Verify that the UIServiceMgrStub UnregisterCallBack is normal.
+ * CaseDescription: Verify that the UIServiceMgrStub UnregisterCallBack is
+ * normal.
  */
-HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_UnregisterCallBack_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIServiceMgrStubTest_UnregisterCallBack_0100 start";
-    const int testVal1 = static_cast<int>(NO_ERROR);
-    const int testVal2 = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
-    std::shared_ptr<MockUIServiceMgrStub> uiService = std::make_shared<MockUIServiceMgrStub>();
-    sptr<Ace::IUIService> iUIService(new (std::nothrow) MockUIServiceStub());
-    uint32_t code = IUIServiceMgr::UNREGISTER_CALLBACK;
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_UnregisterCallBack_0100,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIServiceMgrStubTest_UnregisterCallBack_0100 start";
+  const int testVal1 = static_cast<int>(NO_ERROR);
+  const int testVal2 = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
+  std::shared_ptr<MockUIServiceMgrStub> uiService =
+      std::make_shared<MockUIServiceMgrStub>();
+  sptr<Ace::IUIService> iUIService(new (std::nothrow) MockUIServiceStub());
+  uint32_t code = IUIServiceMgr::UNREGISTER_CALLBACK;
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    if (!data.WriteInterfaceToken(UIServiceMgrProxy::GetDescriptor())) {
-        GTEST_LOG_(ERROR) << "WriteInterfaceToken(data) retval is false end";
-        return;
-    }
-    AAFwk::Want want;
-    data.WriteParcelable(&want);
-    if (uiService == nullptr) {
-        return;
-    }
-    if (!data.WriteRemoteObject(iUIService->AsObject())) {
-        GTEST_LOG_(ERROR) << "data.WriteRemoteObject(iUIService->AsObject()) retval is false end";
-        return;
-    }
+  if (!data.WriteInterfaceToken(UIServiceMgrProxy::GetDescriptor())) {
+    GTEST_LOG_(ERROR) << "WriteInterfaceToken(data) retval is false end";
+    return;
+  }
+  AAFwk::Want want;
+  data.WriteParcelable(&want);
+  if (uiService == nullptr) {
+    return;
+  }
+  if (!data.WriteRemoteObject(iUIService->AsObject())) {
+    GTEST_LOG_(ERROR)
+        << "data.WriteRemoteObject(iUIService->AsObject()) retval is false end";
+    return;
+  }
 
-    EXPECT_CALL(*uiService, UnregisterCallBack(testing::_)).Times(1).WillOnce(testing::Return(testVal2));
+  EXPECT_CALL(*uiService, UnregisterCallBack(testing::_))
+      .Times(1)
+      .WillOnce(testing::Return(testVal2));
 
-    const int retval1 = uiService->OnRemoteRequest(code, data, reply, option);
-    const int retval2 = reply.ReadInt32();
+  const int retval1 = uiService->OnRemoteRequest(code, data, reply, option);
+  const int retval2 = reply.ReadInt32();
 
-    EXPECT_EQ(testVal1, retval1);
-    EXPECT_EQ(testVal2, retval2);
-    GTEST_LOG_(INFO) << "UIServiceMgrStubTest_UnregisterCallBack_0100 end";
+  EXPECT_EQ(testVal1, retval1);
+  EXPECT_EQ(testVal2, retval2);
+  GTEST_LOG_(INFO) << "UIServiceMgrStubTest_UnregisterCallBack_0100 end";
 }
 /*
  * Feature: UIServiceMgrStub
@@ -170,51 +176,54 @@ HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_UnregisterCallBack_0100, Tes
  * EnvConditions: NA
  * CaseDescription: Verify that the UIServiceMgrStub Push is normal.
  */
-HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_Push_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIServiceMgrStubTest_Push_0100 start";
-    const int testVal1 = static_cast<int>(NO_ERROR);
-    const int testVal2 = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
-    std::shared_ptr<MockUIServiceMgrStub> uiService = std::make_shared<MockUIServiceMgrStub>();
-    sptr<Ace::IUIService> iUIService(new (std::nothrow) MockUIServiceStub());
-    uint32_t code = IUIServiceMgr::PUSH;
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_Push_0100,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIServiceMgrStubTest_Push_0100 start";
+  const int testVal1 = static_cast<int>(NO_ERROR);
+  const int testVal2 = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
+  std::shared_ptr<MockUIServiceMgrStub> uiService =
+      std::make_shared<MockUIServiceMgrStub>();
+  sptr<Ace::IUIService> iUIService(new (std::nothrow) MockUIServiceStub());
+  uint32_t code = IUIServiceMgr::PUSH;
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    if (!data.WriteInterfaceToken(UIServiceMgrProxy::GetDescriptor())) {
-        GTEST_LOG_(ERROR) << "WriteInterfaceToken(data) retval is false end";
-        return;
-    }
-    AAFwk::Want want;
-    const std::string name = "name";
-    const std::string jsonPath = "jsonPath";
-    const std::string dataStr = "data";
-    const std::string extraData = "extraData";
-    data.WriteParcelable(&want);
+  if (!data.WriteInterfaceToken(UIServiceMgrProxy::GetDescriptor())) {
+    GTEST_LOG_(ERROR) << "WriteInterfaceToken(data) retval is false end";
+    return;
+  }
+  AAFwk::Want want;
+  const std::string name = "name";
+  const std::string jsonPath = "jsonPath";
+  const std::string dataStr = "data";
+  const std::string extraData = "extraData";
+  data.WriteParcelable(&want);
 
-    if (!data.WriteString(name)) {
-        return;
-    }
+  if (!data.WriteString(name)) {
+    return;
+  }
 
-    if (!data.WriteString(jsonPath)) {
-        return;
-    }
-    if (!data.WriteString(dataStr)) {
-        return;
-    }
-    if (!data.WriteString(extraData)) {
-        return;
-    }
-    EXPECT_CALL(*uiService, Push(testing::_, testing::_, testing::_, testing::_,
-        testing::_)).Times(1).WillOnce(testing::Return(testVal2));
+  if (!data.WriteString(jsonPath)) {
+    return;
+  }
+  if (!data.WriteString(dataStr)) {
+    return;
+  }
+  if (!data.WriteString(extraData)) {
+    return;
+  }
+  EXPECT_CALL(*uiService,
+              Push(testing::_, testing::_, testing::_, testing::_, testing::_))
+      .Times(1)
+      .WillOnce(testing::Return(testVal2));
 
-    const int retval1 = uiService->OnRemoteRequest(code, data, reply, option);
-    const int retval2 = reply.ReadInt32();
+  const int retval1 = uiService->OnRemoteRequest(code, data, reply, option);
+  const int retval2 = reply.ReadInt32();
 
-    EXPECT_EQ(testVal1, retval1);
-    EXPECT_EQ(testVal2, retval2);
-    GTEST_LOG_(INFO) << "UIServiceMgrStubTest_Push_0100 end";
+  EXPECT_EQ(testVal1, retval1);
+  EXPECT_EQ(testVal2, retval2);
+  GTEST_LOG_(INFO) << "UIServiceMgrStubTest_Push_0100 end";
 }
 /*
  * Feature: UIServiceMgrStub
@@ -224,42 +233,44 @@ HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_Push_0100, TestSize.Level1)
  * EnvConditions: NA
  * CaseDescription: Verify that the UIServiceMgrStub Request is normal.
  */
-HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_Request_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIServiceMgrStubTest_Request_0100 start";
-    const int testVal1 = static_cast<int>(NO_ERROR);
-    const int testVal2 = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
-    std::shared_ptr<MockUIServiceMgrStub> uiService = std::make_shared<MockUIServiceMgrStub>();
-    sptr<Ace::IUIService> iUIService(new (std::nothrow) MockUIServiceStub());
-    uint32_t code = IUIServiceMgr::REQUEST;
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_Request_0100,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIServiceMgrStubTest_Request_0100 start";
+  const int testVal1 = static_cast<int>(NO_ERROR);
+  const int testVal2 = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
+  std::shared_ptr<MockUIServiceMgrStub> uiService =
+      std::make_shared<MockUIServiceMgrStub>();
+  sptr<Ace::IUIService> iUIService(new (std::nothrow) MockUIServiceStub());
+  uint32_t code = IUIServiceMgr::REQUEST;
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    if (!data.WriteInterfaceToken(UIServiceMgrProxy::GetDescriptor())) {
-        GTEST_LOG_(ERROR) << "WriteInterfaceToken(data) retval is false end";
-        return;
-    }
-    AAFwk::Want want;
-    const std::string name = "name";
-    const std::string dataStr = "data";
-    data.WriteParcelable(&want);
+  if (!data.WriteInterfaceToken(UIServiceMgrProxy::GetDescriptor())) {
+    GTEST_LOG_(ERROR) << "WriteInterfaceToken(data) retval is false end";
+    return;
+  }
+  AAFwk::Want want;
+  const std::string name = "name";
+  const std::string dataStr = "data";
+  data.WriteParcelable(&want);
 
-    if (!data.WriteString(name)) {
-        return;
-    }
-    if (!data.WriteString(dataStr)) {
-        return;
-    }
-    EXPECT_CALL(*uiService, Request(testing::_, testing::_,
-        testing::_)).Times(1).WillOnce(testing::Return(testVal2));
+  if (!data.WriteString(name)) {
+    return;
+  }
+  if (!data.WriteString(dataStr)) {
+    return;
+  }
+  EXPECT_CALL(*uiService, Request(testing::_, testing::_, testing::_))
+      .Times(1)
+      .WillOnce(testing::Return(testVal2));
 
-    const int retval1 = uiService->OnRemoteRequest(code, data, reply, option);
-    const int retval2 = reply.ReadInt32();
+  const int retval1 = uiService->OnRemoteRequest(code, data, reply, option);
+  const int retval2 = reply.ReadInt32();
 
-    EXPECT_EQ(testVal1, retval1);
-    EXPECT_EQ(testVal2, retval2);
-    GTEST_LOG_(INFO) << "UIServiceMgrStubTest_Request_0100 end";
+  EXPECT_EQ(testVal1, retval1);
+  EXPECT_EQ(testVal2, retval2);
+  GTEST_LOG_(INFO) << "UIServiceMgrStubTest_Request_0100 end";
 }
 /*
  * Feature: UIServiceMgrStub
@@ -269,46 +280,49 @@ HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_Request_0100, TestSize.Level
  * EnvConditions: NA
  * CaseDescription: Verify that the UIServiceMgrStub ReturnRequest is normal.
  */
-HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_ReturnRequest_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIServiceMgrStubTest_ReturnRequest_0100 start";
-    const int testVal1 = static_cast<int>(NO_ERROR);
-    const int testVal2 = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
-    std::shared_ptr<MockUIServiceMgrStub> uiService = std::make_shared<MockUIServiceMgrStub>();
-    sptr<Ace::IUIService> iUIService(new (std::nothrow) MockUIServiceStub());
-    uint32_t code = IUIServiceMgr::RETURN_REQUEST;
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_ReturnRequest_0100,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIServiceMgrStubTest_ReturnRequest_0100 start";
+  const int testVal1 = static_cast<int>(NO_ERROR);
+  const int testVal2 = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
+  std::shared_ptr<MockUIServiceMgrStub> uiService =
+      std::make_shared<MockUIServiceMgrStub>();
+  sptr<Ace::IUIService> iUIService(new (std::nothrow) MockUIServiceStub());
+  uint32_t code = IUIServiceMgr::RETURN_REQUEST;
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    if (!data.WriteInterfaceToken(UIServiceMgrProxy::GetDescriptor())) {
-        GTEST_LOG_(ERROR) << "WriteInterfaceToken(data) retval is false end";
-        return;
-    }
-    AAFwk::Want want;
-    const std::string source = "source";
-    const std::string dataStr = "data";
-    const std::string extraData = "extraData";
-    data.WriteParcelable(&want);
+  if (!data.WriteInterfaceToken(UIServiceMgrProxy::GetDescriptor())) {
+    GTEST_LOG_(ERROR) << "WriteInterfaceToken(data) retval is false end";
+    return;
+  }
+  AAFwk::Want want;
+  const std::string source = "source";
+  const std::string dataStr = "data";
+  const std::string extraData = "extraData";
+  data.WriteParcelable(&want);
 
-    if (!data.WriteString(source)) {
-        return;
-    }
-    if (!data.WriteString(dataStr)) {
-        return;
-    }
-    if (!data.WriteString(extraData)) {
-        return;
-    }
-    EXPECT_CALL(*uiService, ReturnRequest(testing::_, testing::_, testing::_,
-        testing::_)).Times(1).WillOnce(testing::Return(testVal2));
+  if (!data.WriteString(source)) {
+    return;
+  }
+  if (!data.WriteString(dataStr)) {
+    return;
+  }
+  if (!data.WriteString(extraData)) {
+    return;
+  }
+  EXPECT_CALL(*uiService,
+              ReturnRequest(testing::_, testing::_, testing::_, testing::_))
+      .Times(1)
+      .WillOnce(testing::Return(testVal2));
 
-    const int retval1 = uiService->OnRemoteRequest(code, data, reply, option);
-    const int retval2 = reply.ReadInt32();
+  const int retval1 = uiService->OnRemoteRequest(code, data, reply, option);
+  const int retval2 = reply.ReadInt32();
 
-    EXPECT_EQ(testVal1, retval1);
-    EXPECT_EQ(testVal2, retval2);
-    GTEST_LOG_(INFO) << "UIServiceMgrStubTest_ReturnRequest_0100 end";
+  EXPECT_EQ(testVal1, retval1);
+  EXPECT_EQ(testVal2, retval2);
+  GTEST_LOG_(INFO) << "UIServiceMgrStubTest_ReturnRequest_0100 end";
 }
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS

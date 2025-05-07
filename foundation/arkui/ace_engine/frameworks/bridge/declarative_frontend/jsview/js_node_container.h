@@ -22,17 +22,24 @@
 namespace OHOS::Ace::Framework {
 class JSNodeContainer : public JSViewAbstract, public JSInteractableView {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void SetNodeController(const JSRef<JSObject>& object, JsiExecutionContext execCtx);
-    static void ResetNodeController();
-    static JSRef<JSVal> GetCurrentContext();
-    static void SetOnAppearFunc(const JSRef<JSObject>& object, JsiExecutionContext execCtx);
-    static void SetOnDisappearFunc(const JSRef<JSObject>& object, JsiExecutionContext execCtx);
-    static void SetOnAttachFunc(const JSRef<JSObject>& object, JsiExecutionContext execCtx);
-    static void SetOnDetachFunc(const JSRef<JSObject>& object, JsiExecutionContext execCtx);
-    static void SetOnResizeFunc(const JSRef<JSObject>& object, JsiExecutionContext execCtx);
-    static void SetOnTouchEventFunc(const JSRef<JSObject>& object, JsiExecutionContext execCtx);
-    static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void SetNodeController(const JSRef<JSObject> &object,
+                                JsiExecutionContext execCtx);
+  static void ResetNodeController();
+  static JSRef<JSVal> GetCurrentContext();
+  static void SetOnAppearFunc(const JSRef<JSObject> &object,
+                              JsiExecutionContext execCtx);
+  static void SetOnDisappearFunc(const JSRef<JSObject> &object,
+                                 JsiExecutionContext execCtx);
+  static void SetOnAttachFunc(const JSRef<JSObject> &object,
+                              JsiExecutionContext execCtx);
+  static void SetOnDetachFunc(const JSRef<JSObject> &object,
+                              JsiExecutionContext execCtx);
+  static void SetOnResizeFunc(const JSRef<JSObject> &object,
+                              JsiExecutionContext execCtx);
+  static void SetOnTouchEventFunc(const JSRef<JSObject> &object,
+                                  JsiExecutionContext execCtx);
+  static void JSBind(BindingTarget globalObj);
 };
 
 } // namespace OHOS::Ace::Framework

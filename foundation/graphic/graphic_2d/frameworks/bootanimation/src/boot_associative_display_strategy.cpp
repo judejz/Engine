@@ -20,59 +20,62 @@
 
 using namespace OHOS;
 
-void BootAssociativeDisplayStrategy::Display(int32_t duration, std::vector<BootAnimationConfig>& configs)
-{
-    LOGI("BootAssociativeDisplayStrategy START");
-    if (configs.size() <= 1) {
-        LOGE("config size error");
-        return;
+void BootAssociativeDisplayStrategy::Display(
+    int32_t duration, std::vector<BootAnimationConfig> &configs) {
+  LOGI("BootAssociativeDisplayStrategy START");
+  if (configs.size() <= 1) {
+    LOGE("config size error");
+    return;
+  }
+
+  if (IsExtraVideoExist(configs)) {
+    LOGI("not support play extra video for multi screen now");
+    return;
+  }
+
+  Rosen::RSInterfaces &interface = Rosen::RSInterfaces::GetInstance();
+  Rosen::ScreenId defaultId = interface.GetDefaultScreenId();
+  Rosen::ScreenId activeId = interface.GetActiveScreenId();
+  LOGI("defaultId: " BPUBU64 ", activeId: " BPUBU64 "", defaultId, activeId);
+  if (defaultId != activeId) {
+    LOGD("SetScreenPowerStatus POWER_STATUS_OFF_FAKE: " BPUBU64 "", defaultId);
+    interface.SetScreenPowerStatus(
+        defaultId, Rosen::ScreenPowerStatus::POWER_STATUS_OFF_FAKE);
+    LOGD("SetScreenPowerStatus POWER_STATUS_ON: " BPUBU64 "", activeId);
+    interface.SetScreenPowerStatus(activeId,
+                                   Rosen::ScreenPowerStatus::POWER_STATUS_ON);
+  }
+
+  for (const auto &config : configs) {
+    if (config.screenId != activeId) {
+      continue;
     }
 
-    if (IsExtraVideoExist(configs)) {
-        LOGI("not support play extra video for multi screen now");
-        return;
+    Rosen::RSScreenModeInfo modeInfo =
+        interface.GetScreenActiveMode(config.screenId);
+    int screenWidth = modeInfo.GetScreenWidth();
+    int screenHeight = modeInfo.GetScreenHeight();
+    operator_ = std::make_shared<BootAnimationOperation>();
+    operator_->Init(config, screenWidth, screenHeight, duration);
+    operator_->GetThread().join();
+
+    if (CheckNeedOtaCompile()) {
+      bootCompileProgress_ = std::make_shared<BootCompileProgress>();
+      bootCompileProgress_->Init(config);
     }
 
-    Rosen::RSInterfaces& interface = Rosen::RSInterfaces::GetInstance();
-    Rosen::ScreenId defaultId = interface.GetDefaultScreenId();
-    Rosen::ScreenId activeId = interface.GetActiveScreenId();
-    LOGI("defaultId: " BPUBU64 ", activeId: " BPUBU64 "", defaultId, activeId);
-    if (defaultId != activeId) {
-        LOGD("SetScreenPowerStatus POWER_STATUS_OFF_FAKE: " BPUBU64 "", defaultId);
-        interface.SetScreenPowerStatus(defaultId, Rosen::ScreenPowerStatus::POWER_STATUS_OFF_FAKE);
-        LOGD("SetScreenPowerStatus POWER_STATUS_ON: " BPUBU64 "", activeId);
-        interface.SetScreenPowerStatus(activeId, Rosen::ScreenPowerStatus::POWER_STATUS_ON);
+    while (!CheckExitAnimation()) {
+      usleep(SLEEP_TIME_US);
     }
-
-    for (const auto& config : configs) {
-        if (config.screenId != activeId) {
-            continue;
-        }
-
-        Rosen::RSScreenModeInfo modeInfo = interface.GetScreenActiveMode(config.screenId);
-        int screenWidth = modeInfo.GetScreenWidth();
-        int screenHeight = modeInfo.GetScreenHeight();
-        operator_ = std::make_shared<BootAnimationOperation>();
-        operator_->Init(config, screenWidth, screenHeight, duration);
-        operator_->GetThread().join();
-
-        if (CheckNeedOtaCompile()) {
-            bootCompileProgress_ = std::make_shared<BootCompileProgress>();
-            bootCompileProgress_->Init(config);
-        }
-
-        while (!CheckExitAnimation()) {
-            usleep(SLEEP_TIME_US);
-        }
-    }
+  }
 }
 
-bool BootAssociativeDisplayStrategy::IsExtraVideoExist(const std::vector<BootAnimationConfig>& configs)
-{
-    for (const auto& config : configs) {
-        if (config.videoExtPath.size() != 0) {
-            return true;
-        }
+bool BootAssociativeDisplayStrategy::IsExtraVideoExist(
+    const std::vector<BootAnimationConfig> &configs) {
+  for (const auto &config : configs) {
+    if (config.videoExtPath.size() != 0) {
+      return true;
     }
-    return false;
+  }
+  return false;
 }

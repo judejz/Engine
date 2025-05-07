@@ -16,26 +16,27 @@
 #ifndef FOUNDATION_ACE_ADAPTER_IOS_STAGE_ABILITY_STAGEVIEWCONTROLLER_H
 #define FOUNDATION_ACE_ADAPTER_IOS_STAGE_ABILITY_STAGEVIEWCONTROLLER_H
 
-#import <UIKit/UIKit.h>
 #import "PlatformViewFactory.h"
+#import <UIKit/UIKit.h>
 
 @interface StageViewController : UIViewController
 
-@property (nonatomic, readonly) NSString *instanceName;
-@property (nonatomic, assign) BOOL statusBarHidden;
-@property (nonatomic, assign) BOOL homeIndicatorHidden;
-@property (nonatomic, strong) NSString *params;
+@property(nonatomic, readonly) NSString *instanceName;
+@property(nonatomic, assign) BOOL statusBarHidden;
+@property(nonatomic, assign) BOOL homeIndicatorHidden;
+@property(nonatomic, strong) NSString *params;
 
 - (instancetype)init NS_UNAVAILABLE;
 - (instancetype)initWithCoder:(NSCoder *)coder NS_UNAVAILABLE;
-- (instancetype)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil NS_UNAVAILABLE;
+- (instancetype)initWithNibName:(NSString *)nibNameOrNil
+                         bundle:(NSBundle *)nibBundleOrNil NS_UNAVAILABLE;
 
 /**
  * Initializes this StageViewController with the specified instance name.
  *
  *  instanceName(bundleName:moduleName:abilityName)
- *  This is used for pure stage application. It will combine the instanceName as the
- *  abilityDirectory.
+ *  This is used for pure stage application. It will combine the instanceName as
+ * the abilityDirectory.
  *
  * @param instanceName instance name.
  * @since 10
@@ -80,7 +81,8 @@
  * Register the factory of platform view.
  * @return void
  */
-- (void)registerPlatformViewFactory:(NSObject<PlatformViewFactory> *)platformViewFactory;
+- (void)registerPlatformViewFactory:
+    (NSObject<PlatformViewFactory> *)platformViewFactory;
 
 /**
  * destroy keels data in iOS 18 or later

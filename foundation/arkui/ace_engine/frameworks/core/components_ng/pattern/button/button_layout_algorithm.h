@@ -24,33 +24,39 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ButtonLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(ButtonLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(ButtonLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    ButtonLayoutAlgorithm() = default;
+  ButtonLayoutAlgorithm() = default;
 
-    ~ButtonLayoutAlgorithm() override = default;
+  ~ButtonLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void OnReset() override {}
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void OnReset() override {}
 
 private:
-    void HandleAdaptiveText(LayoutWrapper* layoutWrapper, LayoutConstraintF& layoutConstraint);
-    void PerformMeasureSelf(LayoutWrapper* layoutWrapper);
-    void MarkNeedFlushMouseEvent(LayoutWrapper* layoutWrapper);
-    bool NeedAgingMeasure(LayoutWrapper* layoutWrapper);
-    static bool IsAging(LayoutWrapper* layoutWrapper);
-    static void HandleChildLayoutConstraint(LayoutWrapper* layoutWrapper, LayoutConstraintF& layoutConstraint);
-    static std::optional<SizeF> HandleLabelCircleButtonConstraint(LayoutWrapper* layoutWrapper);
-    static void HandleBorderRadius(LayoutWrapper* layoutWrapper);
-    static void HandleLabelCircleButtonFrameSize(
-        const LayoutConstraintF& layoutConstraint, SizeF& frameSize, const float& defaultHeight);
-    static void MeasureCircleButton(LayoutWrapper* layoutWrapper);
-    static Dimension GetFirstValidRadius(const BorderRadiusProperty& borderRadius);
-    static float GetDefaultHeight(LayoutWrapper* layoutWrapper);
-    SizeF childSize_;
+  void HandleAdaptiveText(LayoutWrapper *layoutWrapper,
+                          LayoutConstraintF &layoutConstraint);
+  void PerformMeasureSelf(LayoutWrapper *layoutWrapper);
+  void MarkNeedFlushMouseEvent(LayoutWrapper *layoutWrapper);
+  bool NeedAgingMeasure(LayoutWrapper *layoutWrapper);
+  static bool IsAging(LayoutWrapper *layoutWrapper);
+  static void HandleChildLayoutConstraint(LayoutWrapper *layoutWrapper,
+                                          LayoutConstraintF &layoutConstraint);
+  static std::optional<SizeF>
+  HandleLabelCircleButtonConstraint(LayoutWrapper *layoutWrapper);
+  static void HandleBorderRadius(LayoutWrapper *layoutWrapper);
+  static void
+  HandleLabelCircleButtonFrameSize(const LayoutConstraintF &layoutConstraint,
+                                   SizeF &frameSize,
+                                   const float &defaultHeight);
+  static void MeasureCircleButton(LayoutWrapper *layoutWrapper);
+  static Dimension
+  GetFirstValidRadius(const BorderRadiusProperty &borderRadius);
+  static float GetDefaultHeight(LayoutWrapper *layoutWrapper);
+  SizeF childSize_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ButtonLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(ButtonLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

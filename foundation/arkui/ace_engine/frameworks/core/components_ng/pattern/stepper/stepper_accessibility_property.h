@@ -21,28 +21,28 @@
 
 namespace OHOS::Ace::NG {
 class StepperAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(StepperAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(StepperAccessibilityProperty, AccessibilityProperty);
 
 public:
-    StepperAccessibilityProperty() = default;
+  StepperAccessibilityProperty() = default;
 
-    ~StepperAccessibilityProperty() override = default;
+  ~StepperAccessibilityProperty() override = default;
 
-    int32_t GetCurrentIndex() const override;
+  int32_t GetCurrentIndex() const override;
 
-    int32_t GetBeginIndex() const override;
+  int32_t GetBeginIndex() const override;
 
-    int32_t GetEndIndex() const override;
+  int32_t GetEndIndex() const override;
 
-    bool IsScrollable() const override;
+  bool IsScrollable() const override;
 
-    int32_t GetCollectionItemCounts() const override;
+  int32_t GetCollectionItemCounts() const override;
 
 protected:
-    void SetSpecificSupportAction() override;
+  void SetSpecificSupportAction() override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(StepperAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(StepperAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

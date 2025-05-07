@@ -16,29 +16,33 @@
 #include "core/components_ng/render/image_painter.h"
 
 namespace OHOS::Ace::NG {
-void ImagePainter::DrawImage(RSCanvas& canvas, const OffsetF& offset, const SizeF& contentSize) const {}
+void ImagePainter::DrawImage(RSCanvas &canvas, const OffsetF &offset,
+                             const SizeF &contentSize) const {}
 
-void ImagePainter::DrawSVGImage(RSCanvas& canvas, const OffsetF& offset, const SizeF& svgContainerSize) const {}
+void ImagePainter::DrawSVGImage(RSCanvas &canvas, const OffsetF &offset,
+                                const SizeF &svgContainerSize) const {}
 
-void ImagePainter::DrawStaticImage(RSCanvas& canvas, const OffsetF& offset, const SizeF& contentSize) const {}
+void ImagePainter::DrawStaticImage(RSCanvas &canvas, const OffsetF &offset,
+                                   const SizeF &contentSize) const {}
 
-void ImagePainter::FlipHorizontal(RSCanvas& canvas, const SizeF& contentSize) {}
+void ImagePainter::FlipHorizontal(RSCanvas &canvas, const SizeF &contentSize) {}
 
-void ImagePainter::DrawImageWithRepeat(RSCanvas& canvas, const RectF& contentRect) const {}
+void ImagePainter::DrawImageWithRepeat(RSCanvas &canvas,
+                                       const RectF &contentRect) const {}
 
-void ImagePainter::ApplyImageFit(
-    ImageFit imageFit, const SizeF& rawPicSize, const SizeF& dstSize, RectF& srcRect, RectF& dstRect)
-{}
+void ImagePainter::ApplyImageFit(ImageFit imageFit, const SizeF &rawPicSize,
+                                 const SizeF &dstSize, RectF &srcRect,
+                                 RectF &dstRect) {}
 
-OffsetF ImagePainter::CalculateBgImagePosition(const SizeF& boxPaintSize_, const SizeF& imageRenderSize_,
-    const std::optional<BackgroundImagePosition>& bgImgPositionOpt)
-{
-    return { 0.0f, 0.0f };
+OffsetF ImagePainter::CalculateBgImagePosition(
+    const SizeF &boxPaintSize_, const SizeF &imageRenderSize_,
+    const std::optional<BackgroundImagePosition> &bgImgPositionOpt) {
+  return {0.0f, 0.0f};
 }
 
 SizeF ImagePainter::CalculateBgImageSize(
-    const SizeF& boxPaintSize_, const SizeF& srcSize, const std::optional<BackgroundImageSize>& bgImageSizeOpt)
-{
-    return { 0.0f, 0.0f };
+    const SizeF &boxPaintSize_, const SizeF &srcSize,
+    const std::optional<BackgroundImageSize> &bgImageSizeOpt) {
+  return {0.0f, 0.0f};
 }
 } // namespace OHOS::Ace::NG

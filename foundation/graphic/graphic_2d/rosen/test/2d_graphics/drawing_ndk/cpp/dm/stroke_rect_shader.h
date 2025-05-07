@@ -16,23 +16,22 @@
 #ifndef STROKE_RECT_SHADER_H
 #define STROKE_RECT_SHADER_H
 
+#include "test_base.h"
 #include <bits/alltypes.h>
 #include <native_drawing/drawing_canvas.h>
-#include "test_base.h"
 
 enum { K_W = 690, K_H = 300 };
 class StrokeRectShader : public TestBase {
 public:
-    StrokeRectShader()
-    {
-        bitmapWidth_ = K_W;
-        bitmapHeight_ = K_H;
-        fileName_ = "stroke_rect_shader"; // 对标 stroke_rect_shader.cpp
-    }
-    ~StrokeRectShader() override {};
+  StrokeRectShader() {
+    bitmapWidth_ = K_W;
+    bitmapHeight_ = K_H;
+    fileName_ = "stroke_rect_shader"; // 对标 stroke_rect_shader.cpp
+  }
+  ~StrokeRectShader() override{};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
 };
 
 #endif // STROKE_RECT_SHADER

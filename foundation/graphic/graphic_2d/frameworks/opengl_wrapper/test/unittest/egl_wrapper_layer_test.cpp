@@ -25,10 +25,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class EglWrapperLayerTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
-    void SetUp() {}
-    void TearDown() {}
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
+  void SetUp() {}
+  void TearDown() {}
 };
 
 /**
@@ -36,12 +36,11 @@ public:
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperLayerTest, Init001, Level1)
-{
-    EglWrapperDispatchTable dispatchTable;
+HWTEST_F(EglWrapperLayerTest, Init001, Level1) {
+  EglWrapperDispatchTable dispatchTable;
 
-    auto result = EglWrapperLayer::GetInstance().Init(&dispatchTable);
-    ASSERT_TRUE(result);
+  auto result = EglWrapperLayer::GetInstance().Init(&dispatchTable);
+  ASSERT_TRUE(result);
 }
 
 /**
@@ -49,13 +48,12 @@ HWTEST_F(EglWrapperLayerTest, Init001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperLayerTest, Init002, Level2)
-{
-    EglWrapperDispatchTable dispatchTable;
-    auto result = EglWrapperLayer::GetInstance().Init(&dispatchTable);
-    ASSERT_TRUE(result);
-    result = EglWrapperLayer::GetInstance().Init(&dispatchTable);
-    ASSERT_TRUE(result);
+HWTEST_F(EglWrapperLayerTest, Init002, Level2) {
+  EglWrapperDispatchTable dispatchTable;
+  auto result = EglWrapperLayer::GetInstance().Init(&dispatchTable);
+  ASSERT_TRUE(result);
+  result = EglWrapperLayer::GetInstance().Init(&dispatchTable);
+  ASSERT_TRUE(result);
 }
 
 /**
@@ -63,12 +61,11 @@ HWTEST_F(EglWrapperLayerTest, Init002, Level2)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperLayerTest, InitLayers001, Level1)
-{
-    EglWrapperDispatchTable dispatchTable;
-    bool result = true;
-    EglWrapperLayer::GetInstance().InitLayers(&dispatchTable);
-    ASSERT_TRUE(result);
+HWTEST_F(EglWrapperLayerTest, InitLayers001, Level1) {
+  EglWrapperDispatchTable dispatchTable;
+  bool result = true;
+  EglWrapperLayer::GetInstance().InitLayers(&dispatchTable);
+  ASSERT_TRUE(result);
 }
 
 /**
@@ -76,12 +73,11 @@ HWTEST_F(EglWrapperLayerTest, InitLayers001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperLayerTest, LoadLayers001, Level1)
-{
-    EglWrapperDispatchTable dispatchTable;
+HWTEST_F(EglWrapperLayerTest, LoadLayers001, Level1) {
+  EglWrapperDispatchTable dispatchTable;
 
-    bool result = EglWrapperLayer::GetInstance().LoadLayers();
-    ASSERT_TRUE(result);
+  bool result = EglWrapperLayer::GetInstance().LoadLayers();
+  ASSERT_TRUE(result);
 }
 
 /**
@@ -89,11 +85,10 @@ HWTEST_F(EglWrapperLayerTest, LoadLayers001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperLayerTest, InitBundleInfo001, Level1)
-{
-    EglWrapperDispatchTable dispatchTable;
+HWTEST_F(EglWrapperLayerTest, InitBundleInfo001, Level1) {
+  EglWrapperDispatchTable dispatchTable;
 
-    bool result = EglWrapperLayer::GetInstance().InitBundleInfo();
-    ASSERT_FALSE(result);
+  bool result = EglWrapperLayer::GetInstance().InitBundleInfo();
+  ASSERT_FALSE(result);
 }
-} // OHOS::Rosen
+} // namespace OHOS::Rosen

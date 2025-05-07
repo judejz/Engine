@@ -21,130 +21,117 @@
 namespace OHOS::Ace {
 
 struct SvgTextAttribute : SvgBaseAttribute {
-    Dimension x;
-    Dimension y;
-    Dimension dx;
-    Dimension dy;
-    double rotate = 0.0;
-    std::string value;
+  Dimension x;
+  Dimension y;
+  Dimension dx;
+  Dimension dy;
+  double rotate = 0.0;
+  std::string value;
 };
 
 class SvgTextDeclaration : public SvgBaseDeclaration {
-    DECLARE_ACE_TYPE(SvgTextDeclaration, SvgBaseDeclaration);
+  DECLARE_ACE_TYPE(SvgTextDeclaration, SvgBaseDeclaration);
 
 public:
-    SvgTextDeclaration() = default;
-    ~SvgTextDeclaration() override = default;
-    void InitializeStyle() override;
+  SvgTextDeclaration() = default;
+  ~SvgTextDeclaration() override = default;
+  void InitializeStyle() override;
 
-    void SetRotate(double rotate)
-    {
-        auto& attribute = MaybeResetAttribute<SvgTextAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.rotate = rotate;
-    }
+  void SetRotate(double rotate) {
+    auto &attribute =
+        MaybeResetAttribute<SvgTextAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.rotate = rotate;
+  }
 
-    double GetRotate() const
-    {
-        auto& attribute = static_cast<SvgTextAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.rotate;
-    }
+  double GetRotate() const {
+    auto &attribute = static_cast<SvgTextAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.rotate;
+  }
 
-    const std::string& GetTextData() const
-    {
-        auto& attribute = static_cast<SvgTextAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.value;
-    }
+  const std::string &GetTextData() const {
+    auto &attribute = static_cast<SvgTextAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.value;
+  }
 
-    void SetTextData(const std::string& textData)
-    {
-        auto& attribute = MaybeResetAttribute<SvgTextAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.value = textData;
-    }
+  void SetTextData(const std::string &textData) {
+    auto &attribute =
+        MaybeResetAttribute<SvgTextAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.value = textData;
+  }
 
-    void SetX(const Dimension& x)
-    {
-        auto& attribute = MaybeResetAttribute<SvgTextAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.x = x;
-    }
+  void SetX(const Dimension &x) {
+    auto &attribute =
+        MaybeResetAttribute<SvgTextAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.x = x;
+  }
 
-    const Dimension& GetX() const
-    {
-        auto& attribute = static_cast<SvgTextAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.x;
-    }
+  const Dimension &GetX() const {
+    auto &attribute = static_cast<SvgTextAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.x;
+  }
 
-    void SetY(const Dimension& y)
-    {
-        auto& attribute = MaybeResetAttribute<SvgTextAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.y = y;
-    }
+  void SetY(const Dimension &y) {
+    auto &attribute =
+        MaybeResetAttribute<SvgTextAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.y = y;
+  }
 
-    const Dimension& GetY() const
-    {
-        auto& attribute = static_cast<SvgTextAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.y;
-    }
+  const Dimension &GetY() const {
+    auto &attribute = static_cast<SvgTextAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.y;
+  }
 
-    void SetDx(const Dimension& dx)
-    {
-        auto& attribute = MaybeResetAttribute<SvgTextAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.dx = dx;
-    }
+  void SetDx(const Dimension &dx) {
+    auto &attribute =
+        MaybeResetAttribute<SvgTextAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.dx = dx;
+  }
 
-    const Dimension& GetDx() const
-    {
-        auto& attribute = static_cast<SvgTextAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.dx;
-    }
+  const Dimension &GetDx() const {
+    auto &attribute = static_cast<SvgTextAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.dx;
+  }
 
-    void SetDy(const Dimension& dy)
-    {
-        auto& attribute = MaybeResetAttribute<SvgTextAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.dy = dy;
-    }
+  void SetDy(const Dimension &dy) {
+    auto &attribute =
+        MaybeResetAttribute<SvgTextAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.dy = dy;
+  }
 
-    const Dimension& GetDy() const
-    {
-        auto& attribute = static_cast<SvgTextAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.dy;
-    }
+  const Dimension &GetDy() const {
+    auto &attribute = static_cast<SvgTextAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.dy;
+  }
 
-    void SetHasX(bool hasX)
-    {
-        hasX_ = hasX;
-    }
+  void SetHasX(bool hasX) { hasX_ = hasX; }
 
-    void SetHasY(bool hasY)
-    {
-        hasY_ = hasY;
-    }
+  void SetHasY(bool hasY) { hasY_ = hasY; }
 
-    bool HasX() const
-    {
-        return hasX_;
-    }
+  bool HasX() const { return hasX_; }
 
-    bool HasY() const
-    {
-        return hasY_;
-    }
+  bool HasY() const { return hasY_; }
 
-    bool HasRotate() const
-    {
-        return hasRotate_;
-    }
+  bool HasRotate() const { return hasRotate_; }
 
 protected:
-    void InitSpecialized() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
+  void InitSpecialized() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
 
 private:
-    bool SetSpecializedValue(const std::pair<std::string, std::string>& attr);
+  bool SetSpecializedValue(const std::pair<std::string, std::string> &attr);
 
-    bool hasX_ = false;
-    bool hasY_ = false;
-    bool hasRotate_ = false;
+  bool hasX_ = false;
+  bool hasY_ = false;
+  bool hasRotate_ = false;
 };
 
 } // namespace OHOS::Ace

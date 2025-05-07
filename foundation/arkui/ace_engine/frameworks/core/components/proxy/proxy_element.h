@@ -22,7 +22,7 @@
 namespace OHOS::Ace {
 
 class ProxyElement : public SoleChildElement {
-    DECLARE_ACE_TYPE(ProxyElement, SoleChildElement);
+  DECLARE_ACE_TYPE(ProxyElement, SoleChildElement);
 };
 
 } // namespace OHOS::Ace

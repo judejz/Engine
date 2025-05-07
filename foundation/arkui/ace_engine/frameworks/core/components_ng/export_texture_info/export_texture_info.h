@@ -27,32 +27,22 @@ namespace OHOS::Ace::NG {
 
 class ACE_EXPORT ExportTextureInfo : public virtual AceType {
 public:
-    ExportTextureInfo() = default;
-    ~ExportTextureInfo() override = default;
+  ExportTextureInfo() = default;
+  ~ExportTextureInfo() override = default;
 
-    std::string GetSurfaceId() const
-    {
-        return surfaceId_.value_or("");
-    }
+  std::string GetSurfaceId() const { return surfaceId_.value_or(""); }
 
-    void SetSurfaceId(const std::string& surfaceId)
-    {
-        surfaceId_ = surfaceId;
-    }
+  void SetSurfaceId(const std::string &surfaceId) { surfaceId_ = surfaceId; }
 
-    NodeRenderType GetCurrentRenderType() const
-    {
-        return curRenderType_;
-    }
+  NodeRenderType GetCurrentRenderType() const { return curRenderType_; }
 
-    void SetCurrentRenderType(NodeRenderType renderType)
-    {
-        curRenderType_ = renderType;
-    }
+  void SetCurrentRenderType(NodeRenderType renderType) {
+    curRenderType_ = renderType;
+  }
 
 private:
-    std::optional<std::string> surfaceId_;
-    NodeRenderType curRenderType_ = NodeRenderType::RENDER_TYPE_DISPLAY;
+  std::optional<std::string> surfaceId_;
+  NodeRenderType curRenderType_ = NodeRenderType::RENDER_TYPE_DISPLAY;
 };
 } // namespace OHOS::Ace::NG
 

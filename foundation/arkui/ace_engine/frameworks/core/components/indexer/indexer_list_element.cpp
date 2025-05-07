@@ -17,9 +17,9 @@
 
 namespace OHOS::Ace {
 
-bool IndexerListElement::RequestNextFocus(bool vertical, bool reverse, const Rect& rect)
-{
-    return GoToNextFocus(reverse, rect);
+bool IndexerListElement::RequestNextFocus(bool vertical, bool reverse,
+                                          const Rect &rect) {
+  return GoToNextFocus(reverse, rect);
 }
 
 } // namespace OHOS::Ace

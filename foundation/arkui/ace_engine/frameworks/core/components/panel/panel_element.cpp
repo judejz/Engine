@@ -21,80 +21,81 @@
 
 namespace OHOS::Ace {
 
-void PanelElement::PerformBuild()
-{
-    RefPtr<PanelComponent> panel = AceType::DynamicCast<PanelComponent>(component_);
-    if (!panel) {
-        return;
+void PanelElement::PerformBuild() {
+  RefPtr<PanelComponent> panel =
+      AceType::DynamicCast<PanelComponent>(component_);
+  if (!panel) {
+    return;
+  }
+  panel_ = panel;
+  const auto &controller = panel->GetPanelController();
+  if (!controller) {
+    return;
+  }
+  controller->SetShowPanelImpl([weak = AceType::WeakClaim(this)]() {
+    auto panel = weak.Upgrade();
+    if (panel) {
+      panel->ShowPanel();
     }
-    panel_ = panel;
-    const auto& controller = panel->GetPanelController();
-    if (!controller) {
-        return;
+  });
+  controller->SetClosePanelImpl([weak = AceType::WeakClaim(this)]() {
+    auto panel = weak.Upgrade();
+    if (panel) {
+      panel->ClosePanel();
     }
-    controller->SetShowPanelImpl([weak = AceType::WeakClaim(this)]() {
-        auto panel = weak.Upgrade();
-        if (panel) {
-            panel->ShowPanel();
-        }
-    });
-    controller->SetClosePanelImpl([weak = AceType::WeakClaim(this)]() {
-        auto panel = weak.Upgrade();
-        if (panel) {
-            panel->ClosePanel();
-        }
-    });
+  });
 }
 
-void PanelElement::ShowPanel()
-{
-    if (!panel_) {
-        return;
-    }
-    const auto context = context_.Upgrade();
-    if (!context) {
-        return;
-    }
-    auto stackElement = context->GetLastStack();
-    if (!stackElement) {
-        return;
-    }
-    auto slidingPanel = SlidingPanelComponent::Create(panel_);
-    stackElement->PushPanel(slidingPanel, panel_->GetPanelType() == PanelType::TEMP_DISPLAY);
+void PanelElement::ShowPanel() {
+  if (!panel_) {
+    return;
+  }
+  const auto context = context_.Upgrade();
+  if (!context) {
+    return;
+  }
+  auto stackElement = context->GetLastStack();
+  if (!stackElement) {
+    return;
+  }
+  auto slidingPanel = SlidingPanelComponent::Create(panel_);
+  stackElement->PushPanel(slidingPanel,
+                          panel_->GetPanelType() == PanelType::TEMP_DISPLAY);
 #if defined(PREVIEW)
-    auto manager = context->GetAccessibilityManager();
-    if (manager) {
-        auto node = manager->GetAccessibilityNodeById(StringUtils::StringToInt(panel_->GetId()));
-        if (!node) {
-            return;
-        }
-        node->SetZIndexToChild(stackElement->GetChildrenSize());
-        manager->ClearNodeRectInfo(node, false);
+  auto manager = context->GetAccessibilityManager();
+  if (manager) {
+    auto node = manager->GetAccessibilityNodeById(
+        StringUtils::StringToInt(panel_->GetId()));
+    if (!node) {
+      return;
     }
+    node->SetZIndexToChild(stackElement->GetChildrenSize());
+    manager->ClearNodeRectInfo(node, false);
+  }
 #endif
 }
 
-void PanelElement::ClosePanel()
-{
-    const auto context = context_.Upgrade();
-    if (!context) {
-        return;
-    }
-    const auto& lastStack = context->GetLastStack();
-    if (!lastStack) {
-        return;
-    }
-    lastStack->PopPanel();
+void PanelElement::ClosePanel() {
+  const auto context = context_.Upgrade();
+  if (!context) {
+    return;
+  }
+  const auto &lastStack = context->GetLastStack();
+  if (!lastStack) {
+    return;
+  }
+  lastStack->PopPanel();
 #if defined(PREVIEW)
-    auto manager = context->GetAccessibilityManager();
-    if (manager) {
-        auto node = manager->GetAccessibilityNodeById(StringUtils::StringToInt(panel_->GetId()));
-        if (!node) {
-            return;
-        }
-        node->SetZIndexToChild(0);
-        manager->ClearNodeRectInfo(node, true);
+  auto manager = context->GetAccessibilityManager();
+  if (manager) {
+    auto node = manager->GetAccessibilityNodeById(
+        StringUtils::StringToInt(panel_->GetId()));
+    if (!node) {
+      return;
     }
+    node->SetZIndexToChild(0);
+    manager->ClearNodeRectInfo(node, true);
+  }
 #endif
 }
 

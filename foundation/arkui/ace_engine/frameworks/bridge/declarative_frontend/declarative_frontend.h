@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_DECLARATIVE_FRONTEND_H
 #define FOUNDATION_ACE_FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_DECLARATIVE_FRONTEND_H
 
-#include <string>
 #include <map>
+#include <string>
 #include <unordered_map>
 
 #include "base/memory/ace_type.h"
@@ -35,278 +35,283 @@
 namespace OHOS::Ace {
 
 // DeclarativeFrontend is the unique entrance from ACE backend to frontend.
-// The relationship between AceActivity, AceContainer and DeclarativeFrontend is 1:1:1.
-// So DeclarativeFrontend would be responsible for below things:
+// The relationship between AceActivity, AceContainer and DeclarativeFrontend is
+// 1:1:1. So DeclarativeFrontend would be responsible for below things:
 // - Create and initialize JS engine.
-// - Load pages of a JS app, and parse the manifest.json before loading main page.
+// - Load pages of a JS app, and parse the manifest.json before loading main
+// page.
 // - Maintain the page stack of JS app by FrontendDelegateDeclarative.
 // - Lifecycle of JS app (also AceActivity).
 class ACE_EXPORT DeclarativeFrontend : public Frontend {
-    DECLARE_ACE_TYPE(DeclarativeFrontend, Frontend);
+  DECLARE_ACE_TYPE(DeclarativeFrontend, Frontend);
 
 public:
-    DeclarativeFrontend() = default;
-    ~DeclarativeFrontend() override;
+  DeclarativeFrontend() = default;
+  ~DeclarativeFrontend() override;
 
-    bool Initialize(FrontendType type, const RefPtr<TaskExecutor>& taskExecutor) override;
+  bool Initialize(FrontendType type,
+                  const RefPtr<TaskExecutor> &taskExecutor) override;
 
-    void Destroy() override;
+  void Destroy() override;
 
-    void AttachPipelineContext(const RefPtr<PipelineBase>& context) override;
+  void AttachPipelineContext(const RefPtr<PipelineBase> &context) override;
 
-    void SetAssetManager(const RefPtr<AssetManager>& assetManager) override;
+  void SetAssetManager(const RefPtr<AssetManager> &assetManager) override;
 
-    UIContentErrorCode RunPage(const std::string& url, const std::string& params) override;
-    UIContentErrorCode RunPage(
-        const std::shared_ptr<std::vector<uint8_t>>& content, const std::string& params) override;
+  UIContentErrorCode RunPage(const std::string &url,
+                             const std::string &params) override;
+  UIContentErrorCode
+  RunPage(const std::shared_ptr<std::vector<uint8_t>> &content,
+          const std::string &params) override;
 
-    UIContentErrorCode RunPageByNamedRouter(const std::string& name) override;
+  UIContentErrorCode RunPageByNamedRouter(const std::string &name) override;
 
-    void ReplacePage(const std::string& url, const std::string& params) override;
+  void ReplacePage(const std::string &url, const std::string &params) override;
 
-    void PushPage(const std::string& url, const std::string& params) override;
+  void PushPage(const std::string &url, const std::string &params) override;
 
-    // Js frontend manages all pages self.
-    void AddPage(const RefPtr<AcePage>& page) override {}
+  // Js frontend manages all pages self.
+  void AddPage(const RefPtr<AcePage> &page) override {}
 
-    RefPtr<AcePage> GetPage(int32_t /*pageId*/) const override
-    {
-        return nullptr;
-    }
+  RefPtr<AcePage> GetPage(int32_t /*pageId*/) const override { return nullptr; }
 
-    std::string GetCurrentPageUrl() const override;
+  std::string GetCurrentPageUrl() const override;
 
-    // Get the currently running JS page information in NG structure.
-    RefPtr<Framework::RevSourceMap> GetCurrentPageSourceMap() const override;
+  // Get the currently running JS page information in NG structure.
+  RefPtr<Framework::RevSourceMap> GetCurrentPageSourceMap() const override;
 
-    // Get the currently running JS page information in NG structure.
-    RefPtr<Framework::RevSourceMap> GetFaAppSourceMap() const override;
+  // Get the currently running JS page information in NG structure.
+  RefPtr<Framework::RevSourceMap> GetFaAppSourceMap() const override;
 
-    void GetStageSourceMap(
-        std::unordered_map<std::string, RefPtr<Framework::RevSourceMap>>& sourceMap) const override;
+  void GetStageSourceMap(
+      std::unordered_map<std::string, RefPtr<Framework::RevSourceMap>>
+          &sourceMap) const override;
 
-    RefPtr<NG::PageRouterManager> GetPageRouterManager() const;
+  RefPtr<NG::PageRouterManager> GetPageRouterManager() const;
 
-    void SendCallbackMessage(const std::string& callbackId, const std::string& data) const override;
-    // platform channel.
-    void SetJsMessageDispatcher(const RefPtr<JsMessageDispatcher>& dispatcher) const override;
-    void TransferComponentResponseData(int32_t callbackId, int32_t code, std::vector<uint8_t>&& data) const override;
-    void TransferJsResponseData(int32_t callbackId, int32_t code, std::vector<uint8_t>&& data) const override;
-    napi_value GetContextValue() override;
-    napi_value GetFrameNodeValueByNodeId(int32_t nodeId) override;
+  void SendCallbackMessage(const std::string &callbackId,
+                           const std::string &data) const override;
+  // platform channel.
+  void SetJsMessageDispatcher(
+      const RefPtr<JsMessageDispatcher> &dispatcher) const override;
+  void
+  TransferComponentResponseData(int32_t callbackId, int32_t code,
+                                std::vector<uint8_t> &&data) const override;
+  void TransferJsResponseData(int32_t callbackId, int32_t code,
+                              std::vector<uint8_t> &&data) const override;
+  napi_value GetContextValue() override;
+  napi_value GetFrameNodeValueByNodeId(int32_t nodeId) override;
 #if defined(PREVIEW)
-    void SetPkgNameList(const std::map<std::string, std::string>& map)
-    {
-        pkgNameMap_ = map;
-    }
+  void SetPkgNameList(const std::map<std::string, std::string> &map) {
+    pkgNameMap_ = map;
+  }
 
-    void SetPkgAliasList(const std::map<std::string, std::string>& map)
-    {
-        pkgAliasMap_ = map;
-    }
+  void SetPkgAliasList(const std::map<std::string, std::string> &map) {
+    pkgAliasMap_ = map;
+  }
 
-    void SetpkgContextInfoList(const std::map<std::string, std::vector<std::vector<std::string>>>& map)
-    {
-        pkgContextInfoMap_ = map;
-    }
+  void SetpkgContextInfoList(
+      const std::map<std::string, std::vector<std::vector<std::string>>> &map) {
+    pkgContextInfoMap_ = map;
+  }
 
-    void SetPagePath(const std::string& pagePath)
-    {
-        if (delegate_) {
-            delegate_->SetPagePath(pagePath);
-        }
+  void SetPagePath(const std::string &pagePath) {
+    if (delegate_) {
+      delegate_->SetPagePath(pagePath);
     }
-    void RunNativeEngineLoop() override
-    {
-        if (jsEngine_) {
-            jsEngine_->RunNativeEngineLoop();
-        }
+  }
+  void RunNativeEngineLoop() override {
+    if (jsEngine_) {
+      jsEngine_->RunNativeEngineLoop();
     }
+  }
 
-    void TransferJsResponseDataPreview(int32_t callbackId, int32_t code, ResponseData responseData) const;
-    RefPtr<Component> GetNewComponentWithJsCode(const std::string& jsCode, const std::string& viewID);
-    void InitializeModuleSearcher(const std::string& bundleName, const std::string& moduleName,
-                                  const std::string& assetPath, bool isBundle)
-    {
-        if (jsEngine_) {
-            jsEngine_->InitializeModuleSearcher(bundleName, moduleName, assetPath, isBundle);
-        }
+  void TransferJsResponseDataPreview(int32_t callbackId, int32_t code,
+                                     ResponseData responseData) const;
+  RefPtr<Component> GetNewComponentWithJsCode(const std::string &jsCode,
+                                              const std::string &viewID);
+  void InitializeModuleSearcher(const std::string &bundleName,
+                                const std::string &moduleName,
+                                const std::string &assetPath, bool isBundle) {
+    if (jsEngine_) {
+      jsEngine_->InitializeModuleSearcher(bundleName, moduleName, assetPath,
+                                          isBundle);
     }
+  }
 #endif
-    void TransferJsPluginGetError(int32_t callbackId, int32_t errorCode, std::string&& errorMessage) const override;
-    void TransferJsEventData(int32_t callbackId, int32_t code, std::vector<uint8_t>&& data) const override;
-    void LoadPluginJsCode(std::string&& jsCode) const override;
-    void LoadPluginJsByteCode(std::vector<uint8_t>&& jsCode, std::vector<int32_t>&& jsCodeLen) const override;
+  void TransferJsPluginGetError(int32_t callbackId, int32_t errorCode,
+                                std::string &&errorMessage) const override;
+  void TransferJsEventData(int32_t callbackId, int32_t code,
+                           std::vector<uint8_t> &&data) const override;
+  void LoadPluginJsCode(std::string &&jsCode) const override;
+  void LoadPluginJsByteCode(std::vector<uint8_t> &&jsCode,
+                            std::vector<int32_t> &&jsCodeLen) const override;
 
-    // application lifecycle.
-    void UpdateState(Frontend::State state) override;
+  // application lifecycle.
+  void UpdateState(Frontend::State state) override;
 
-    // page lifecycle.
-    bool OnBackPressed() override;
-    void OnShow() override;
-    void OnHide() override;
-    void OnConfigurationUpdated(const std::string& data) override;
-    void OnSaveAbilityState(std::string& data) override;
-    void OnRestoreAbilityState(const std::string& data) override;
-    void OnNewWant(const std::string& data) override;
-    void OnActive() override;
-    void OnInactive() override;
-    bool OnStartContinuation() override;
-    void OnCompleteContinuation(int32_t code) override;
-    void OnSaveData(std::string& data) override;
-    void GetPluginsUsed(std::string& data) override;
-    bool OnRestoreData(const std::string& data) override;
-    void OnRemoteTerminated() override;
-    void OnNewRequest(const std::string& data) override;
-    void OnMemoryLevel(const int32_t level) override;
-    void CallRouterBack() override;
-    void OnSurfaceChanged(int32_t width, int32_t height) override;
-    void OnLayoutCompleted(const std::string& componentId) override;
-    void OnDrawCompleted(const std::string& componentId) override;
+  // page lifecycle.
+  bool OnBackPressed() override;
+  void OnShow() override;
+  void OnHide() override;
+  void OnConfigurationUpdated(const std::string &data) override;
+  void OnSaveAbilityState(std::string &data) override;
+  void OnRestoreAbilityState(const std::string &data) override;
+  void OnNewWant(const std::string &data) override;
+  void OnActive() override;
+  void OnInactive() override;
+  bool OnStartContinuation() override;
+  void OnCompleteContinuation(int32_t code) override;
+  void OnSaveData(std::string &data) override;
+  void GetPluginsUsed(std::string &data) override;
+  bool OnRestoreData(const std::string &data) override;
+  void OnRemoteTerminated() override;
+  void OnNewRequest(const std::string &data) override;
+  void OnMemoryLevel(const int32_t level) override;
+  void CallRouterBack() override;
+  void OnSurfaceChanged(int32_t width, int32_t height) override;
+  void OnLayoutCompleted(const std::string &componentId) override;
+  void OnDrawCompleted(const std::string &componentId) override;
 
-    void DumpFrontend() const override;
-    std::string GetPagePath() const override;
-    void TriggerGarbageCollection() override;
-    void DumpHeapSnapshot(bool isPrivate) override;
-    void NotifyUIIdle() override;
-    void SetColorMode(ColorMode colorMode) override;
-    void RebuildAllPages() override;
-    void NotifyAppStorage(const std::string& key, const std::string& value) override;
-    RefPtr<AceEventHandler> GetEventHandler() override
-    {
-        return handler_;
+  void DumpFrontend() const override;
+  std::string GetPagePath() const override;
+  void TriggerGarbageCollection() override;
+  void DumpHeapSnapshot(bool isPrivate) override;
+  void NotifyUIIdle() override;
+  void SetColorMode(ColorMode colorMode) override;
+  void RebuildAllPages() override;
+  void NotifyAppStorage(const std::string &key,
+                        const std::string &value) override;
+  RefPtr<AceEventHandler> GetEventHandler() override { return handler_; }
+
+  // judge frontend is foreground frontend.
+  bool IsForeground() override { return foregroundFrontend_; }
+
+  RefPtr<AccessibilityManager> GetAccessibilityManager() const override;
+  WindowConfig &GetWindowConfig() override;
+
+  // navigator component call router
+  void NavigatePage(uint8_t type, const PageTarget &target,
+                    const std::string &params) override;
+
+  // distribute
+  std::pair<std::string, UIContentErrorCode>
+  RestoreRouterStack(const std::string &contentInfo) override;
+  std::string GetContentInfo() const override;
+  int32_t GetRouterSize() const override;
+
+  void OnWindowDisplayModeChanged(bool isShownInMultiWindow,
+                                  const std::string &data);
+
+  void SetJsEngine(const RefPtr<Framework::JsEngine> &jsEngine) {
+    jsEngine_ = jsEngine;
+  }
+
+  void SetNeedDebugBreakPoint(bool value) {
+    if (jsEngine_) {
+      jsEngine_->SetNeedDebugBreakPoint(value);
     }
+  }
 
-    // judge frontend is foreground frontend.
-    bool IsForeground() override
-    {
-        return foregroundFrontend_;
+  void SetDebugVersion(bool value) {
+    if (jsEngine_) {
+      jsEngine_->SetDebugVersion(value);
     }
+  }
 
-    RefPtr<AccessibilityManager> GetAccessibilityManager() const override;
-    WindowConfig& GetWindowConfig() override;
-
-    // navigator component call router
-    void NavigatePage(uint8_t type, const PageTarget& target, const std::string& params) override;
-
-    // distribute
-    std::pair<std::string, UIContentErrorCode> RestoreRouterStack(const std::string& contentInfo) override;
-    std::string GetContentInfo() const override;
-    int32_t GetRouterSize() const override;
-
-    void OnWindowDisplayModeChanged(bool isShownInMultiWindow, const std::string& data);
-
-    void SetJsEngine(const RefPtr<Framework::JsEngine>& jsEngine)
-    {
-        jsEngine_ = jsEngine;
+  void SetInstanceName(const std::string &name) {
+    if (jsEngine_) {
+      jsEngine_->SetInstanceName(name);
     }
+  }
 
-    void SetNeedDebugBreakPoint(bool value)
-    {
-        if (jsEngine_) {
-            jsEngine_->SetNeedDebugBreakPoint(value);
-        }
-    }
+  void SetPageProfile(const std::string &pageProfile) {
+    pageProfile_ = pageProfile;
+  }
 
-    void SetDebugVersion(bool value)
-    {
-        if (jsEngine_) {
-            jsEngine_->SetDebugVersion(value);
-        }
-    }
+  void MarkIsSubWindow(bool isSubWindow) { isSubWindow_ = isSubWindow; }
 
-    void SetInstanceName(const std::string& name)
-    {
-        if (jsEngine_) {
-            jsEngine_->SetInstanceName(name);
-        }
-    }
+  RefPtr<Framework::JsEngine> GetJsEngine() { return jsEngine_; }
 
-    void SetPageProfile(const std::string& pageProfile)
-    {
-        pageProfile_ = pageProfile;
-    }
+  void AttachSubPipelineContext(const RefPtr<PipelineBase> &context);
 
-    void MarkIsSubWindow(bool isSubWindow)
-    {
-        isSubWindow_ = isSubWindow;
-    }
+  void FlushReload() override;
+  void HotReload() override;
 
-    RefPtr<Framework::JsEngine> GetJsEngine()
-    {
-        return jsEngine_;
-    }
-
-    void AttachSubPipelineContext(const RefPtr<PipelineBase>& context);
-
-    void FlushReload() override;
-    void HotReload() override;
-
-    RefPtr<Framework::FrontendDelegate> GetDelegate() const
-    {
-        return AceType::DynamicCast<Framework::FrontendDelegate>(delegate_);
-    }
+  RefPtr<Framework::FrontendDelegate> GetDelegate() const {
+    return AceType::DynamicCast<Framework::FrontendDelegate>(delegate_);
+  }
 
 protected:
-    bool isFormRender_ = false;
-    RefPtr<Framework::FrontendDelegateDeclarative> delegate_;
+  bool isFormRender_ = false;
+  RefPtr<Framework::FrontendDelegateDeclarative> delegate_;
 
 private:
-    void InitializeFrontendDelegate(const RefPtr<TaskExecutor>& taskExecutor);
+  void InitializeFrontendDelegate(const RefPtr<TaskExecutor> &taskExecutor);
 
-    RefPtr<AceEventHandler> handler_;
-    RefPtr<Framework::JsEngine> jsEngine_;
-    RefPtr<AccessibilityManager> accessibilityManager_;
-    std::string pageProfile_;
+  RefPtr<AceEventHandler> handler_;
+  RefPtr<Framework::JsEngine> jsEngine_;
+  RefPtr<AccessibilityManager> accessibilityManager_;
+  std::string pageProfile_;
 #if defined(PREVIEW)
-    std::map<std::string, std::string> pkgNameMap_;
-    std::map<std::string, std::string> pkgAliasMap_;
-    std::map<std::string, std::vector<std::vector<std::string>>> pkgContextInfoMap_;
+  std::map<std::string, std::string> pkgNameMap_;
+  std::map<std::string, std::string> pkgAliasMap_;
+  std::map<std::string, std::vector<std::vector<std::string>>>
+      pkgContextInfoMap_;
 #endif
-    bool foregroundFrontend_ = false;
-    bool isSubWindow_ = false;
+  bool foregroundFrontend_ = false;
+  bool isSubWindow_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(DeclarativeFrontend);
+  ACE_DISALLOW_COPY_AND_MOVE(DeclarativeFrontend);
 };
 
 class DeclarativeEventHandler : public AceEventHandler {
 public:
-    explicit DeclarativeEventHandler(const RefPtr<Framework::FrontendDelegateDeclarative>& delegate)
-        : delegate_(delegate)
-    {
-        ACE_DCHECK(delegate_);
-    }
-    DeclarativeEventHandler() {}
+  explicit DeclarativeEventHandler(
+      const RefPtr<Framework::FrontendDelegateDeclarative> &delegate)
+      : delegate_(delegate) {
+    ACE_DCHECK(delegate_);
+  }
+  DeclarativeEventHandler() {}
 
-    ~DeclarativeEventHandler() override = default;
+  ~DeclarativeEventHandler() override = default;
 
-    void HandleAsyncEvent(const EventMarker& eventMarker) override;
+  void HandleAsyncEvent(const EventMarker &eventMarker) override;
 
-    void HandleAsyncEvent(const EventMarker& eventMarker, int32_t param) override;
+  void HandleAsyncEvent(const EventMarker &eventMarker, int32_t param) override;
 
-    void HandleAsyncEvent(const EventMarker& eventMarker, const BaseEventInfo& info) override;
+  void HandleAsyncEvent(const EventMarker &eventMarker,
+                        const BaseEventInfo &info) override;
 
-    void HandleAsyncEvent(const EventMarker& eventMarker, const std::shared_ptr<BaseEventInfo>& info) override;
+  void HandleAsyncEvent(const EventMarker &eventMarker,
+                        const std::shared_ptr<BaseEventInfo> &info) override;
 
-    void HandleAsyncEvent(const EventMarker& eventMarker, const KeyEvent& info) override;
+  void HandleAsyncEvent(const EventMarker &eventMarker,
+                        const KeyEvent &info) override;
 
-    void HandleAsyncEvent(const EventMarker& eventMarker, const std::string& param) override;
+  void HandleAsyncEvent(const EventMarker &eventMarker,
+                        const std::string &param) override;
 
-    void HandleSyncEvent(const EventMarker& eventMarker, bool& result) override;
+  void HandleSyncEvent(const EventMarker &eventMarker, bool &result) override;
 
-    void HandleSyncEvent(const EventMarker& eventMarker, const BaseEventInfo& info, bool& result) override;
+  void HandleSyncEvent(const EventMarker &eventMarker,
+                       const BaseEventInfo &info, bool &result) override;
 
-    void HandleSyncEvent(const EventMarker& eventMarker, const KeyEvent& info, bool& result) override;
+  void HandleSyncEvent(const EventMarker &eventMarker, const KeyEvent &info,
+                       bool &result) override;
 
-    void HandleSyncEvent(const EventMarker& eventMarker, const std::string& param, std::string& result) override;
+  void HandleSyncEvent(const EventMarker &eventMarker, const std::string &param,
+                       std::string &result) override;
 
-    void HandleSyncEvent(const EventMarker& eventMarker, const std::shared_ptr<BaseEventInfo>& info) override;
+  void HandleSyncEvent(const EventMarker &eventMarker,
+                       const std::shared_ptr<BaseEventInfo> &info) override;
 
-    void HandleSyncEvent(const EventMarker& eventMarker, const std::string& componentId, const int32_t nodeId,
-        const bool isDestroy) override;
+  void HandleSyncEvent(const EventMarker &eventMarker,
+                       const std::string &componentId, const int32_t nodeId,
+                       const bool isDestroy) override;
 
 private:
-    RefPtr<Framework::FrontendDelegateDeclarative> delegate_;
+  RefPtr<Framework::FrontendDelegateDeclarative> delegate_;
 };
 
 } // namespace OHOS::Ace

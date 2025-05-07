@@ -22,31 +22,33 @@
 namespace OHOS::Ace::NG {
 // BoxLayout is the class for box type measure, layout.
 class ACE_FORCE_EXPORT BoxLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(BoxLayoutAlgorithm, LayoutAlgorithm)
+  DECLARE_ACE_TYPE(BoxLayoutAlgorithm, LayoutAlgorithm)
 public:
-    BoxLayoutAlgorithm() = default;
-    ~BoxLayoutAlgorithm() override = default;
+  BoxLayoutAlgorithm() = default;
+  ~BoxLayoutAlgorithm() override = default;
 
-    // override measureSelf and measureChildren.
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  // override measureSelf and measureChildren.
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
-    // Called to perform measure current render node.
-    static void PerformMeasureSelf(LayoutWrapper* layoutWrapper);
+  // Called to perform measure current render node.
+  static void PerformMeasureSelf(LayoutWrapper *layoutWrapper);
 
-    // Called to perform layout render node.
-    static void PerformLayout(LayoutWrapper* layoutWrapper);
+  // Called to perform layout render node.
+  static void PerformLayout(LayoutWrapper *layoutWrapper);
 
-    // Called to perform measure current render node.
-    static void PerformMeasureSelfWithChildList(
-        LayoutWrapper* layoutWrapper, const std::list<RefPtr<LayoutWrapper>>& childList);
+  // Called to perform measure current render node.
+  static void PerformMeasureSelfWithChildList(
+      LayoutWrapper *layoutWrapper,
+      const std::list<RefPtr<LayoutWrapper>> &childList);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(BoxLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(BoxLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

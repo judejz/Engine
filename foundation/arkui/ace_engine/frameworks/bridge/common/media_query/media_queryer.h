@@ -28,29 +28,25 @@ using MediaFeature = std::unique_ptr<JsonValue>;
 
 class ACE_FORCE_EXPORT MediaQueryer {
 public:
-    bool MatchCondition(const std::string& condition, const MediaFeature& mediaFeature);
-    std::unique_ptr<JsonValue> GetMediaFeature() const;
-    void SetColorMode(ColorMode colorMode)
-    {
-        colorMode_ = colorMode;
-    }
+  bool MatchCondition(const std::string &condition,
+                      const MediaFeature &mediaFeature);
+  std::unique_ptr<JsonValue> GetMediaFeature() const;
+  void SetColorMode(ColorMode colorMode) { colorMode_ = colorMode; }
 
-    void SetSurfaceSize(int32_t width, int32_t height)
-    {
-        width_ = width;
-        height_ = height;
-    }
+  void SetSurfaceSize(int32_t width, int32_t height) {
+    width_ = width;
+    height_ = height;
+  }
 
 private:
-    struct QueryHistory {
-        std::string mediaFeatureValue;
-        bool result = false;
-    };
-    std::unordered_map<std::string, QueryHistory> queryHistories;
-    int32_t width_ = 0;
-    int32_t height_ = 0;
-    ColorMode colorMode_ = ColorMode::LIGHT;
-
+  struct QueryHistory {
+    std::string mediaFeatureValue;
+    bool result = false;
+  };
+  std::unordered_map<std::string, QueryHistory> queryHistories;
+  int32_t width_ = 0;
+  int32_t height_ = 0;
+  ColorMode colorMode_ = ColorMode::LIGHT;
 };
 
 } // namespace OHOS::Ace::Framework

@@ -21,22 +21,21 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-TextBlobBuilder::TextBlobBuilder() : textBlobBuilderImpl_(ImplFactory::CreateTextBlobBuilderImpl()) {}
+TextBlobBuilder::TextBlobBuilder()
+    : textBlobBuilderImpl_(ImplFactory::CreateTextBlobBuilderImpl()) {}
 
-std::shared_ptr<TextBlob> TextBlobBuilder::Make()
-{
-    return textBlobBuilderImpl_->Make();
+std::shared_ptr<TextBlob> TextBlobBuilder::Make() {
+  return textBlobBuilderImpl_->Make();
 }
 
-const TextBlobBuilder::RunBuffer& TextBlobBuilder::AllocRunPos(const Font& font, int count,
-                                                               const Rect* bounds)
-{
-    return textBlobBuilderImpl_->AllocRunPos(font, count, bounds);
+const TextBlobBuilder::RunBuffer &
+TextBlobBuilder::AllocRunPos(const Font &font, int count, const Rect *bounds) {
+  return textBlobBuilderImpl_->AllocRunPos(font, count, bounds);
 }
 
-const TextBlobBuilder::RunBuffer& TextBlobBuilder::AllocRunRSXform(const Font& font, int count)
-{
-    return textBlobBuilderImpl_->AllocRunRSXform(font, count);
+const TextBlobBuilder::RunBuffer &
+TextBlobBuilder::AllocRunRSXform(const Font &font, int count) {
+  return textBlobBuilderImpl_->AllocRunRSXform(font, count);
 }
 } // namespace Drawing
 } // namespace Rosen

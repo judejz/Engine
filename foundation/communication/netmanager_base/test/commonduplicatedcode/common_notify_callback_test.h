@@ -22,53 +22,47 @@ namespace OHOS {
 namespace NetsysNative {
 class NotifyCallbackTest : public NotifyCallbackStub {
 public:
-    NotifyCallbackTest() = default;
-    ~NotifyCallbackTest() override {};
-    int32_t OnInterfaceAddressUpdated(const std::string &addr, const std::string &ifName, int flags, int scope) override
-    {
-        return 0;
-    }
+  NotifyCallbackTest() = default;
+  ~NotifyCallbackTest() override{};
+  int32_t OnInterfaceAddressUpdated(const std::string &addr,
+                                    const std::string &ifName, int flags,
+                                    int scope) override {
+    return 0;
+  }
 
-    int32_t OnInterfaceAddressRemoved(const std::string &addr, const std::string &ifName, int flags, int scope) override
-    {
-        return 0;
-    }
+  int32_t OnInterfaceAddressRemoved(const std::string &addr,
+                                    const std::string &ifName, int flags,
+                                    int scope) override {
+    return 0;
+  }
 
-    int32_t OnInterfaceAdded(const std::string &ifName) override
-    {
-        return 0;
-    }
+  int32_t OnInterfaceAdded(const std::string &ifName) override { return 0; }
 
-    int32_t OnInterfaceRemoved(const std::string &ifName) override
-    {
-        return 0;
-    }
+  int32_t OnInterfaceRemoved(const std::string &ifName) override { return 0; }
 
-    int32_t OnInterfaceChanged(const std::string &ifName, bool up) override
-    {
-        return 0;
-    }
+  int32_t OnInterfaceChanged(const std::string &ifName, bool up) override {
+    return 0;
+  }
 
-    int32_t OnInterfaceLinkStateChanged(const std::string &ifName, bool up) override
-    {
-        return 0;
-    }
+  int32_t OnInterfaceLinkStateChanged(const std::string &ifName,
+                                      bool up) override {
+    return 0;
+  }
 
-    int32_t OnRouteChanged(
-        bool updated, const std::string &route, const std::string &gateway, const std::string &ifName) override
-    {
-        return 0;
-    }
+  int32_t OnRouteChanged(bool updated, const std::string &route,
+                         const std::string &gateway,
+                         const std::string &ifName) override {
+    return 0;
+  }
 
-    int32_t OnDhcpSuccess(sptr<DhcpResultParcel> &dhcpResult) override
-    {
-        return 0;
-    }
+  int32_t OnDhcpSuccess(sptr<DhcpResultParcel> &dhcpResult) override {
+    return 0;
+  }
 
-    int32_t OnBandwidthReachedLimit(const std::string &limitName, const std::string &iface) override
-    {
-        return 0;
-    }
+  int32_t OnBandwidthReachedLimit(const std::string &limitName,
+                                  const std::string &iface) override {
+    return 0;
+  }
 };
 } // namespace NetsysNative
 } // namespace OHOS

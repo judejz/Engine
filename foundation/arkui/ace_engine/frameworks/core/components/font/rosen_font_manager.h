@@ -21,15 +21,15 @@
 namespace OHOS::Ace {
 
 class RosenFontManager : public FontManager {
-DECLARE_ACE_TYPE(RosenFontManager, FontManager);
+  DECLARE_ACE_TYPE(RosenFontManager, FontManager);
 
 public:
-    RosenFontManager() = default;
-    ~RosenFontManager() override = default;
+  RosenFontManager() = default;
+  ~RosenFontManager() override = default;
 
-    void VaryFontCollectionWithFontWeightScale() override;
+  void VaryFontCollectionWithFontWeightScale() override;
 
-    void LoadSystemFont() override;
+  void LoadSystemFont() override;
 };
 
 } // namespace OHOS::Ace

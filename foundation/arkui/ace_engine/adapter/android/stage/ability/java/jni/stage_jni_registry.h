@@ -21,7 +21,7 @@ namespace AbilityRuntime {
 namespace Platform {
 class StageJniRegistry {
 public:
-    static bool Register();
+  static bool Register();
 };
 } // namespace Platform
 } // namespace AbilityRuntime

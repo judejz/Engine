@@ -21,56 +21,56 @@
 namespace OHOS {
 namespace Rosen {
 
-void RSCanvasNodeCommandHelper::Create(RSContext& context, NodeId id, bool isTextureExportNode)
-{
-    auto node = std::shared_ptr<RSCanvasRenderNode>(new RSCanvasRenderNode(id,
-        context.weak_from_this(), isTextureExportNode), RSRenderNodeGC::NodeDestructor);
-    context.GetMutableNodeMap().RegisterRenderNode(node);
+void RSCanvasNodeCommandHelper::Create(RSContext &context, NodeId id,
+                                       bool isTextureExportNode) {
+  auto node = std::shared_ptr<RSCanvasRenderNode>(
+      new RSCanvasRenderNode(id, context.weak_from_this(), isTextureExportNode),
+      RSRenderNodeGC::NodeDestructor);
+  context.GetMutableNodeMap().RegisterRenderNode(node);
 }
 
-bool RSCanvasNodeCommandHelper::AddCmdToSingleFrameComposer(std::shared_ptr<RSCanvasRenderNode> node,
-    std::shared_ptr<Drawing::DrawCmdList> drawCmds, RSModifierType type)
-{
-    if (node->GetNodeIsSingleFrameComposer()) {
-        if (RSSingleFrameComposer::IsShouldSingleFrameComposer()) {
-            node->UpdateRecording(drawCmds, type, true);
-        } else {
-            node->UpdateRecording(drawCmds, type);
-        }
+bool RSCanvasNodeCommandHelper::AddCmdToSingleFrameComposer(
+    std::shared_ptr<RSCanvasRenderNode> node,
+    std::shared_ptr<Drawing::DrawCmdList> drawCmds, RSModifierType type) {
+  if (node->GetNodeIsSingleFrameComposer()) {
+    if (RSSingleFrameComposer::IsShouldSingleFrameComposer()) {
+      node->UpdateRecording(drawCmds, type, true);
     } else {
-        if (RSSingleFrameComposer::IsShouldSingleFrameComposer()) {
-            return true;
-        } else {
-            node->UpdateRecording(drawCmds, type);
-        }
+      node->UpdateRecording(drawCmds, type);
     }
-    return false;
+  } else {
+    if (RSSingleFrameComposer::IsShouldSingleFrameComposer()) {
+      return true;
+    } else {
+      node->UpdateRecording(drawCmds, type);
+    }
+  }
+  return false;
 }
 
 void RSCanvasNodeCommandHelper::UpdateRecording(
-    RSContext& context, NodeId id, std::shared_ptr<Drawing::DrawCmdList> drawCmds, uint16_t modifierType)
-{
-    auto type = static_cast<RSModifierType>(modifierType);
-    if (auto node = context.GetNodeMap().GetRenderNode<RSCanvasRenderNode>(id)) {
-        if (RSSystemProperties::GetSingleFrameComposerEnabled()) {
-            if (AddCmdToSingleFrameComposer(node, drawCmds, type)) {
-                return;
-            }
-        } else {
-            node->UpdateRecording(drawCmds, type);
-        }
-        if (!drawCmds) {
-            return;
-        }
-        drawCmds->UpdateNodeIdToPicture(id);
+    RSContext &context, NodeId id,
+    std::shared_ptr<Drawing::DrawCmdList> drawCmds, uint16_t modifierType) {
+  auto type = static_cast<RSModifierType>(modifierType);
+  if (auto node = context.GetNodeMap().GetRenderNode<RSCanvasRenderNode>(id)) {
+    if (RSSystemProperties::GetSingleFrameComposerEnabled()) {
+      if (AddCmdToSingleFrameComposer(node, drawCmds, type)) {
+        return;
+      }
+    } else {
+      node->UpdateRecording(drawCmds, type);
     }
+    if (!drawCmds) {
+      return;
+    }
+    drawCmds->UpdateNodeIdToPicture(id);
+  }
 }
 
-void RSCanvasNodeCommandHelper::ClearRecording(RSContext& context, NodeId id)
-{
-    if (auto node = context.GetNodeMap().GetRenderNode<RSCanvasRenderNode>(id)) {
-        node->ClearRecording();
-    }
+void RSCanvasNodeCommandHelper::ClearRecording(RSContext &context, NodeId id) {
+  if (auto node = context.GetNodeMap().GetRenderNode<RSCanvasRenderNode>(id)) {
+    node->ClearRecording();
+  }
 }
 
 } // namespace Rosen

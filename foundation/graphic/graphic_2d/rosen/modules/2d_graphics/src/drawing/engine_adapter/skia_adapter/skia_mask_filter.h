@@ -25,25 +25,23 @@ namespace Rosen {
 namespace Drawing {
 class SkiaMaskFilter : public MaskFilterImpl {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
-    SkiaMaskFilter() noexcept;
-    ~SkiaMaskFilter() override {};
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
-    }
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+  SkiaMaskFilter() noexcept;
+  ~SkiaMaskFilter() override{};
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
 
-    void InitWithBlur(BlurType t, scalar sigma, bool respectCTM) override;
-    sk_sp<SkMaskFilter> GetMaskFilter() const;
-    /*
-     * @brief  Update the member variable to filter, adaptation layer calls.
-     */
-    void SetSkMaskFilter(const sk_sp<SkMaskFilter>& filter);
+  void InitWithBlur(BlurType t, scalar sigma, bool respectCTM) override;
+  sk_sp<SkMaskFilter> GetMaskFilter() const;
+  /*
+   * @brief  Update the member variable to filter, adaptation layer calls.
+   */
+  void SetSkMaskFilter(const sk_sp<SkMaskFilter> &filter);
 
-    std::shared_ptr<Data> Serialize() const override;
-    bool Deserialize(std::shared_ptr<Data> data) override;
+  std::shared_ptr<Data> Serialize() const override;
+  bool Deserialize(std::shared_ptr<Data> data) override;
+
 private:
-    sk_sp<SkMaskFilter> filter_;
+  sk_sp<SkMaskFilter> filter_;
 };
 } // namespace Drawing
 } // namespace Rosen

@@ -35,17 +35,18 @@ class NativeEngine;
 #define NATIVE_INSTANCE_OBJECT 1 << 11
 #define NATIVE_INSTANCE_GENERIC 1 << 12
 #define NATIVE_DEFAULT_METHOD NATIVE_WRITABLE | NATIVE_CONFIGURABLE,
-#define NATIVE_DEFAULT_PROPERTY (NATIVE_WRITABLE | NATIVE_ENUMERABLE | NATIVE_CONFIGURABLE)
+#define NATIVE_DEFAULT_PROPERTY                                                \
+  (NATIVE_WRITABLE | NATIVE_ENUMERABLE | NATIVE_CONFIGURABLE)
 
 struct NapiPropertyDescriptor {
-    const char* utf8name = nullptr;
-    napi_value name = nullptr;
-    NapiNativeCallback method = nullptr;
-    NapiNativeCallback getter = nullptr;
-    NapiNativeCallback setter = nullptr;
-    napi_value value = nullptr;
-    uint32_t attributes = NATIVE_DEFAULT;
-    void* data = nullptr;
+  const char *utf8name = nullptr;
+  napi_value name = nullptr;
+  NapiNativeCallback method = nullptr;
+  NapiNativeCallback getter = nullptr;
+  NapiNativeCallback setter = nullptr;
+  napi_value value = nullptr;
+  uint32_t attributes = NATIVE_DEFAULT;
+  void *data = nullptr;
 };
 
 #endif /* FOUNDATION_ACE_NAPI_NATIVE_ENGINE_NATIVE_PROPERTY_H */

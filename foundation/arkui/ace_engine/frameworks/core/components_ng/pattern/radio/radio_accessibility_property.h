@@ -21,21 +21,21 @@
 
 namespace OHOS::Ace::NG {
 class RadioAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(RadioAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(RadioAccessibilityProperty, AccessibilityProperty);
 
 public:
-    RadioAccessibilityProperty() = default;
+  RadioAccessibilityProperty() = default;
 
-    ~RadioAccessibilityProperty() override = default;
+  ~RadioAccessibilityProperty() override = default;
 
-    bool IsCheckable() const override;
+  bool IsCheckable() const override;
 
-    bool IsChecked() const override;
+  bool IsChecked() const override;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(RadioAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(RadioAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

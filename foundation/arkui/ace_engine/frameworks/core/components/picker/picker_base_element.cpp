@@ -20,56 +20,54 @@
 
 namespace OHOS::Ace {
 
-void PickerBaseElement::Update()
-{
-    SoleChildElement::Update();
-    auto context = context_.Upgrade();
-    if (!context) {
-        return;
-    }
-    context->AddPostFlushListener(AceType::Claim(this));
+void PickerBaseElement::Update() {
+  SoleChildElement::Update();
+  auto context = context_.Upgrade();
+  if (!context) {
+    return;
+  }
+  context->AddPostFlushListener(AceType::Claim(this));
 }
 
-void PickerBaseElement::OnPostFlush()
-{
-    auto render = AceType::DynamicCast<RenderPickerBase>(renderNode_);
-    if (!render) {
-        return;
-    }
-    render->StartAnimation();
+void PickerBaseElement::OnPostFlush() {
+  auto render = AceType::DynamicCast<RenderPickerBase>(renderNode_);
+  if (!render) {
+    return;
+  }
+  render->StartAnimation();
 }
 
-void PickerBaseElement::PerformBuild()
-{
-    auto context = context_.Upgrade();
-    if (context) {
-        auto picker = AceType::DynamicCast<PickerBaseComponent>(component_);
-        auto accessibilityManager = context->GetAccessibilityManager();
-        if (picker && accessibilityManager) {
-            picker->Initialize(accessibilityManager, GetThemeManager());
-        } else {
-            LOGE("can not get accessibility manager or picker is null.");
-        }
-#if defined(PREVIEW)
-        if (accessibilityManager && picker) {
-            auto node = accessibilityManager->GetAccessibilityNodeById(picker->GetPickerBaseId());
-            auto stack = picker->GetStack();
-            if (node && stack) {
-                node->SetZIndexToChild(stack->GetChildrenSize());
-                accessibilityManager->ClearNodeRectInfo(node, false);
-            }
-        }
-#endif
-    }
-
-    SoleChildElement::PerformBuild();
-    auto render = AceType::DynamicCast<RenderPickerBase>(renderNode_);
-    if (render) {
-        render->UpdateRenders();
-        render->FlushColumnsOptions();
+void PickerBaseElement::PerformBuild() {
+  auto context = context_.Upgrade();
+  if (context) {
+    auto picker = AceType::DynamicCast<PickerBaseComponent>(component_);
+    auto accessibilityManager = context->GetAccessibilityManager();
+    if (picker && accessibilityManager) {
+      picker->Initialize(accessibilityManager, GetThemeManager());
     } else {
-        LOGE("render picker base is null.");
+      LOGE("can not get accessibility manager or picker is null.");
     }
+#if defined(PREVIEW)
+    if (accessibilityManager && picker) {
+      auto node = accessibilityManager->GetAccessibilityNodeById(
+          picker->GetPickerBaseId());
+      auto stack = picker->GetStack();
+      if (node && stack) {
+        node->SetZIndexToChild(stack->GetChildrenSize());
+        accessibilityManager->ClearNodeRectInfo(node, false);
+      }
+    }
+#endif
+  }
+
+  SoleChildElement::PerformBuild();
+  auto render = AceType::DynamicCast<RenderPickerBase>(renderNode_);
+  if (render) {
+    render->UpdateRenders();
+    render->FlushColumnsOptions();
+  } else {
+    LOGE("render picker base is null.");
+  }
 }
 
 } // namespace OHOS::Ace

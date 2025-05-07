@@ -31,83 +31,73 @@ namespace OHOS::Ace {
 using PopupImpl = std::function<void()>;
 
 class PopupController : public virtual AceType {
-    DECLARE_ACE_TYPE(PopupController, AceType);
+  DECLARE_ACE_TYPE(PopupController, AceType);
 
 public:
-    void ShowPopup()
-    {
-        if (showPopupImpl_) {
-            showPopupImpl_();
-        }
+  void ShowPopup() {
+    if (showPopupImpl_) {
+      showPopupImpl_();
     }
+  }
 
-    void SetShowPopupImpl(const PopupImpl& showPopupImpl)
-    {
-        showPopupImpl_ = showPopupImpl;
-    }
+  void SetShowPopupImpl(const PopupImpl &showPopupImpl) {
+    showPopupImpl_ = showPopupImpl;
+  }
 
-    void CancelPopup()
-    {
-        if (cancelPopupImpl_) {
-            cancelPopupImpl_();
-        }
+  void CancelPopup() {
+    if (cancelPopupImpl_) {
+      cancelPopupImpl_();
     }
+  }
 
-    void SetCancelPopupImpl(const PopupImpl& cancelPopupImpl)
-    {
-        cancelPopupImpl_ = cancelPopupImpl;
-    }
+  void SetCancelPopupImpl(const PopupImpl &cancelPopupImpl) {
+    cancelPopupImpl_ = cancelPopupImpl;
+  }
 
 private:
-    PopupImpl showPopupImpl_;
-    PopupImpl cancelPopupImpl_;
+  PopupImpl showPopupImpl_;
+  PopupImpl cancelPopupImpl_;
 };
 
 class PopupComponent : public ComposedComponent {
-    DECLARE_ACE_TYPE(PopupComponent, ComposedComponent);
+  DECLARE_ACE_TYPE(PopupComponent, ComposedComponent);
 
 public:
-    PopupComponent(const ComposeId& id, const std::string& name, const RefPtr<Component>& child)
-        : ComposedComponent(id, name, child)
-    {
-        popupParam_ = MakeRefPtr<PopupParam>();
-        popupController_ = MakeRefPtr<PopupController>();
-    };
-    PopupComponent(const ComposeId& id, const std::string& name) : ComposedComponent(id, name)
-    {
-        popupParam_ = MakeRefPtr<PopupParam>();
-        popupController_ = MakeRefPtr<PopupController>();
-    };
-    ~PopupComponent() override = default;
+  PopupComponent(const ComposeId &id, const std::string &name,
+                 const RefPtr<Component> &child)
+      : ComposedComponent(id, name, child) {
+    popupParam_ = MakeRefPtr<PopupParam>();
+    popupController_ = MakeRefPtr<PopupController>();
+  };
+  PopupComponent(const ComposeId &id, const std::string &name)
+      : ComposedComponent(id, name) {
+    popupParam_ = MakeRefPtr<PopupParam>();
+    popupController_ = MakeRefPtr<PopupController>();
+  };
+  ~PopupComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 
-    const RefPtr<PopupController>& GetPopupController() const
-    {
-        return popupController_;
+  const RefPtr<PopupController> &GetPopupController() const {
+    return popupController_;
+  }
+
+  void SetPopupParam(const RefPtr<PopupParam> &popupParam) {
+    popupParam_ = popupParam;
+  }
+
+  const RefPtr<PopupParam> &GetPopupParam() const { return popupParam_; }
+
+  bool IsShow() const {
+    if (popupParam_) {
+      return popupParam_->IsShow();
     }
-
-    void SetPopupParam(const RefPtr<PopupParam>& popupParam)
-    {
-        popupParam_ = popupParam;
-    }
-
-    const RefPtr<PopupParam>& GetPopupParam() const
-    {
-        return popupParam_;
-    }
-
-    bool IsShow() const
-    {
-        if (popupParam_) {
-            return popupParam_->IsShow();
-        }
-        return true;
-    }
+    return true;
+  }
 
 private:
-    RefPtr<PopupParam> popupParam_;
-    RefPtr<PopupController> popupController_;
+  RefPtr<PopupParam> popupParam_;
+  RefPtr<PopupController> popupController_;
 };
 
 } // namespace OHOS::Ace

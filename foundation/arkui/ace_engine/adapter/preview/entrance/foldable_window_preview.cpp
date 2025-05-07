@@ -15,8 +15,8 @@
 
 #include "base/window/foldable_window.h"
 namespace OHOS::Ace {
-RefPtr<FoldableWindow> FoldableWindow::CreateFoldableWindow(int32_t instanceId)
-{
-    return nullptr;
+RefPtr<FoldableWindow>
+FoldableWindow::CreateFoldableWindow(int32_t instanceId) {
+  return nullptr;
 }
 } // namespace OHOS::Ace

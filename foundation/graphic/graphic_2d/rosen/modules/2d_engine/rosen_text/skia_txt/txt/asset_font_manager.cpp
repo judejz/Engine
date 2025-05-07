@@ -21,95 +21,96 @@
 #include "include/core/SkTypeface.h"
 
 namespace txt {
-AssetFontManager::AssetFontManager(std::unique_ptr<FontAssetProvider> fontProvider)
-    : fontProvider_(std::move(fontProvider))
-{
-    SkASSERT(fontProvider_ != nullptr);
+AssetFontManager::AssetFontManager(
+    std::unique_ptr<FontAssetProvider> fontProvider)
+    : fontProvider_(std::move(fontProvider)) {
+  SkASSERT(fontProvider_ != nullptr);
 }
 
 AssetFontManager::~AssetFontManager() = default;
 
-int AssetFontManager::onCountFamilies() const
-{
-    return fontProvider_->GetFamilyCount();
+int AssetFontManager::onCountFamilies() const {
+  return fontProvider_->GetFamilyCount();
 }
 
-void AssetFontManager::onGetFamilyName(int index, SkString* familyName) const
-{
-    familyName->set(fontProvider_->GetFamilyName(index).c_str());
+void AssetFontManager::onGetFamilyName(int index, SkString *familyName) const {
+  familyName->set(fontProvider_->GetFamilyName(index).c_str());
 }
 
-SkFontStyleSet* AssetFontManager::onCreateStyleSet(int index) const
-{
-    SkASSERT(false);
+SkFontStyleSet *AssetFontManager::onCreateStyleSet(int index) const {
+  SkASSERT(false);
+  return nullptr;
+}
+
+SkFontStyleSet *AssetFontManager::onMatchFamily(const char name[]) const {
+  std::string familyName(name);
+  return fontProvider_->MatchFamily(familyName);
+}
+
+SkTypeface *
+AssetFontManager::onMatchFamilyStyle(const char familyName[],
+                                     const SkFontStyle &style) const {
+  SkFontStyleSet *fontStyleSet =
+      fontProvider_->MatchFamily(std::string(familyName ? familyName : ""));
+  if (fontStyleSet == nullptr)
     return nullptr;
+  return fontStyleSet->matchStyle(style);
 }
 
-SkFontStyleSet* AssetFontManager::onMatchFamily(const char name[]) const
-{
-    std::string familyName(name);
-    return fontProvider_->MatchFamily(familyName);
+SkTypeface *AssetFontManager::onMatchFamilyStyleCharacter(
+    const char familyName[], const SkFontStyle &, const char *bcp47[],
+    int bcp47Count, SkUnichar character) const {
+  return nullptr;
 }
 
-SkTypeface* AssetFontManager::onMatchFamilyStyle(const char familyName[], const SkFontStyle& style) const
-{
-    SkFontStyleSet* fontStyleSet = fontProvider_->MatchFamily(std::string(familyName ? familyName : ""));
-    if (fontStyleSet == nullptr)
-        return nullptr;
-    return fontStyleSet->matchStyle(style);
+sk_sp<SkTypeface> AssetFontManager::onMakeFromData(sk_sp<SkData>,
+                                                   int ttcIndex) const {
+  SkASSERT(false);
+  return nullptr;
 }
 
-SkTypeface* AssetFontManager::onMatchFamilyStyleCharacter(
-    const char familyName[], const SkFontStyle&, const char* bcp47[], int bcp47Count, SkUnichar character) const
-{
-    return nullptr;
+sk_sp<SkTypeface>
+AssetFontManager::onMakeFromStreamIndex(std::unique_ptr<SkStreamAsset>,
+                                        int ttcIndex) const {
+  SkASSERT(false);
+  return nullptr;
 }
 
-sk_sp<SkTypeface> AssetFontManager::onMakeFromData(sk_sp<SkData>, int ttcIndex) const
-{
-    SkASSERT(false);
-    return nullptr;
+sk_sp<SkTypeface>
+AssetFontManager::onMakeFromStreamArgs(std::unique_ptr<SkStreamAsset>,
+                                       const SkFontArguments &) const {
+  SkASSERT(false);
+  return nullptr;
 }
 
-sk_sp<SkTypeface> AssetFontManager::onMakeFromStreamIndex(std::unique_ptr<SkStreamAsset>, int ttcIndex) const
-{
-    SkASSERT(false);
-    return nullptr;
+sk_sp<SkTypeface> AssetFontManager::onMakeFromFile(const char path[],
+                                                   int ttcIndex) const {
+  SkASSERT(false);
+  return nullptr;
 }
 
-sk_sp<SkTypeface> AssetFontManager::onMakeFromStreamArgs(std::unique_ptr<SkStreamAsset>, const SkFontArguments&) const
-{
-    SkASSERT(false);
-    return nullptr;
-}
-
-sk_sp<SkTypeface> AssetFontManager::onMakeFromFile(const char path[], int ttcIndex) const
-{
-    SkASSERT(false);
-    return nullptr;
-}
-
-sk_sp<SkTypeface> AssetFontManager::onLegacyMakeTypeface(const char familyName[], SkFontStyle) const
-{
-    return nullptr;
+sk_sp<SkTypeface>
+AssetFontManager::onLegacyMakeTypeface(const char familyName[],
+                                       SkFontStyle) const {
+  return nullptr;
 }
 
 TestFontManager::TestFontManager(
-    std::unique_ptr<FontAssetProvider> fontProvider, std::vector<std::string> familyNames)
-    : AssetFontManager(std::move(fontProvider)), testFontFamilyNames_(familyNames)
-{}
+    std::unique_ptr<FontAssetProvider> fontProvider,
+    std::vector<std::string> familyNames)
+    : AssetFontManager(std::move(fontProvider)),
+      testFontFamilyNames_(familyNames) {}
 
 TestFontManager::~TestFontManager() = default;
 
-SkFontStyleSet* TestFontManager::onMatchFamily(const char familyName[]) const
-{
-    std::string requestedName(familyName);
-    std::string sanitizedName = testFontFamilyNames_[0];
-    for (const std::string& family : testFontFamilyNames_) {
-        if (requestedName == family) {
-            sanitizedName = family;
-        }
+SkFontStyleSet *TestFontManager::onMatchFamily(const char familyName[]) const {
+  std::string requestedName(familyName);
+  std::string sanitizedName = testFontFamilyNames_[0];
+  for (const std::string &family : testFontFamilyNames_) {
+    if (requestedName == family) {
+      sanitizedName = family;
     }
-    return AssetFontManager::onMatchFamily(sanitizedName.c_str());
+  }
+  return AssetFontManager::onMatchFamily(sanitizedName.c_str());
 }
 } // namespace txt

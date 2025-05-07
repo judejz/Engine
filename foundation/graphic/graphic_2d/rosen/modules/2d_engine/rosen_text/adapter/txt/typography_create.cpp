@@ -20,52 +20,45 @@
 
 namespace OHOS {
 namespace Rosen {
-std::unique_ptr<TypographyCreate> TypographyCreate::Create(const TypographyStyle& style,
-    std::shared_ptr<FontCollection> collection)
-{
-    return std::make_unique<AdapterTxt::TypographyCreate>(style, collection);
+std::unique_ptr<TypographyCreate>
+TypographyCreate::Create(const TypographyStyle &style,
+                         std::shared_ptr<FontCollection> collection) {
+  return std::make_unique<AdapterTxt::TypographyCreate>(style, collection);
 }
 
 namespace AdapterTxt {
-TypographyCreate::TypographyCreate(const TypographyStyle& style,
-    std::shared_ptr<OHOS::Rosen::FontCollection> collection)
-{
-    auto paragraphStyle = Convert(style);
-    auto txtFontCollection = Convert(collection)->Get();
-    builder_ = txt::ParagraphBuilder::CreateTxtBuilder(paragraphStyle, txtFontCollection);
+TypographyCreate::TypographyCreate(
+    const TypographyStyle &style,
+    std::shared_ptr<OHOS::Rosen::FontCollection> collection) {
+  auto paragraphStyle = Convert(style);
+  auto txtFontCollection = Convert(collection)->Get();
+  builder_ = txt::ParagraphBuilder::CreateTxtBuilder(paragraphStyle,
+                                                     txtFontCollection);
 }
 
-void TypographyCreate::PushStyle(const TextStyle& style)
-{
-    auto txtTextStyle = Convert(style);
-    builder_->PushStyle(txtTextStyle);
+void TypographyCreate::PushStyle(const TextStyle &style) {
+  auto txtTextStyle = Convert(style);
+  builder_->PushStyle(txtTextStyle);
 }
 
-void TypographyCreate::PopStyle()
-{
-    builder_->Pop();
+void TypographyCreate::PopStyle() { builder_->Pop(); }
+
+void TypographyCreate::AppendText(const std::u16string &text) {
+  builder_->AddText(text);
 }
 
-void TypographyCreate::AppendText(const std::u16string& text)
-{
-    builder_->AddText(text);
+void TypographyCreate::AppendSymbol(const uint32_t &symbolId) {
+  builder_->AddSymbol(symbolId);
 }
 
-void TypographyCreate::AppendSymbol(const uint32_t& symbolId)
-{
-    builder_->AddSymbol(symbolId);
+void TypographyCreate::AppendPlaceholder(const PlaceholderSpan &span) {
+  auto txtPlaceholderRun = Convert(span);
+  builder_->AddPlaceholder(txtPlaceholderRun);
 }
 
-void TypographyCreate::AppendPlaceholder(const PlaceholderSpan& span)
-{
-    auto txtPlaceholderRun = Convert(span);
-    builder_->AddPlaceholder(txtPlaceholderRun);
-}
-
-std::unique_ptr<OHOS::Rosen::Typography> TypographyCreate::CreateTypography()
-{
-    auto paragraph = builder_->Build();
-    return std::make_unique<Typography>(std::move(paragraph));
+std::unique_ptr<OHOS::Rosen::Typography> TypographyCreate::CreateTypography() {
+  auto paragraph = builder_->Build();
+  return std::make_unique<Typography>(std::move(paragraph));
 }
 } // namespace AdapterTxt
 } // namespace Rosen

@@ -30,47 +30,49 @@ using ParagraphPainter = skia::textlayout::ParagraphPainter;
 
 class RSCanvasParagraphPainter : public ParagraphPainter {
 public:
-    RSCanvasParagraphPainter(Drawing::Canvas* canvas, const std::vector<PaintRecord>& paints);
+  RSCanvasParagraphPainter(Drawing::Canvas *canvas,
+                           const std::vector<PaintRecord> &paints);
 
-    void drawTextBlob(const std::shared_ptr<RSTextBlob>& blob, SkScalar x, SkScalar y,
-        const SkPaintOrID& paint) override;
-    void drawTextShadow(const std::shared_ptr<RSTextBlob>& blob, SkScalar x, SkScalar y, SkColor color,
-        SkScalar blurSigma) override;
-    void drawRect(const SkRect& rect, const SkPaintOrID& paint) override;
-    void drawRRect(const SkRRect& rrect, const SkColor color) override;
-    void drawFilledRect(const SkRect& rect, const DecorationStyle& decorStyle) override;
-    void drawPath(const RSPath& path, const DecorationStyle& decorStyle) override;
-    void drawLine(SkScalar x0, SkScalar y0, SkScalar x1, SkScalar y1, const DecorationStyle& decorStyle) override;
-    void SymbolAnimation(const PaintRecord &pr);
-    void DrawSymbolSkiaTxt(RSTextBlob* blob, const RSPoint& offset, const PaintRecord &pr);
+  void drawTextBlob(const std::shared_ptr<RSTextBlob> &blob, SkScalar x,
+                    SkScalar y, const SkPaintOrID &paint) override;
+  void drawTextShadow(const std::shared_ptr<RSTextBlob> &blob, SkScalar x,
+                      SkScalar y, SkColor color, SkScalar blurSigma) override;
+  void drawRect(const SkRect &rect, const SkPaintOrID &paint) override;
+  void drawRRect(const SkRRect &rrect, const SkColor color) override;
+  void drawFilledRect(const SkRect &rect,
+                      const DecorationStyle &decorStyle) override;
+  void drawPath(const RSPath &path, const DecorationStyle &decorStyle) override;
+  void drawLine(SkScalar x0, SkScalar y0, SkScalar x1, SkScalar y1,
+                const DecorationStyle &decorStyle) override;
+  void SymbolAnimation(const PaintRecord &pr);
+  void DrawSymbolSkiaTxt(RSTextBlob *blob, const RSPoint &offset,
+                         const PaintRecord &pr);
 
-    void clipRect(const SkRect& rect) override;
-    void translate(SkScalar dx, SkScalar dy) override;
+  void clipRect(const SkRect &rect) override;
+  void translate(SkScalar dx, SkScalar dy) override;
 
-    void save() override;
-    void restore() override;
+  void save() override;
+  void restore() override;
 
-    void SetAnimation(
-        std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>& animationFunc
-    )
-    {
-        if (animationFunc != nullptr) {
-            animationFunc_ = animationFunc;
-        }
+  void SetAnimation(
+      std::function<bool(const std::shared_ptr<
+                         OHOS::Rosen::TextEngine::SymbolAnimationConfig> &)>
+          &animationFunc) {
+    if (animationFunc != nullptr) {
+      animationFunc_ = animationFunc;
     }
+  }
 
-    void SetParagraphId(uint32_t id)
-    {
-        paragraphId_ = id;
-    }
+  void SetParagraphId(uint32_t id) { paragraphId_ = id; }
 
 private:
-    Drawing::Canvas* canvas_;
-    const std::vector<PaintRecord>& paints_;
-    std::function<bool(
-        const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc_ = nullptr;
-    uint64_t symbolCount_ = 0;
-    uint32_t paragraphId_ = 0;
+  Drawing::Canvas *canvas_;
+  const std::vector<PaintRecord> &paints_;
+  std::function<bool(
+      const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig> &)>
+      animationFunc_ = nullptr;
+  uint64_t symbolCount_ = 0;
+  uint32_t paragraphId_ = 0;
 };
 } // namespace SPText
 } // namespace Rosen

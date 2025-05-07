@@ -16,8 +16,8 @@
 #ifndef NATIVE_AVMEMORY_H
 #define NATIVE_AVMEMORY_H
 
-#include <stdint.h>
 #include "native_averrors.h"
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -29,7 +29,8 @@ typedef struct OH_AVMemory OH_AVMemory;
  * @brief Create an OH_AVMemory instance
  * @syscap SystemCapability.Multimedia.Media.Core
  * @param size the memory's size, bytes.
- * @return Returns a pointer to an OH_AVMemory instance, needs to be freed by OH_AVMemory_Destroy.
+ * @return Returns a pointer to an OH_AVMemory instance, needs to be freed by
+ * OH_AVMemory_Destroy.
  * @deprecated since 11
  * @useinstead OH_AVBuffer_Create
  * @since 10
@@ -40,7 +41,8 @@ OH_AVMemory *OH_AVMemory_Create(int32_t size);
  * @brief Get the memory's virtual address
  * @syscap SystemCapability.Multimedia.Media.Core
  * @param mem Encapsulate OH_AVMemory structure instance pointer
- * @return the memory's virtual address if the memory is valid, otherwise nullptr.
+ * @return the memory's virtual address if the memory is valid, otherwise
+ * nullptr.
  * @deprecated since 11
  * @useinstead OH_AVBuffer_GetAddr
  * @since 9

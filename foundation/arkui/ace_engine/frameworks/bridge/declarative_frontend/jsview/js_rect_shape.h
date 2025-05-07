@@ -22,29 +22,37 @@
 namespace OHOS::Ace::Framework {
 
 class JSRectShape : public JSShapeAbstract {
-    DECLARE_ACE_TYPE(JSRectShape, JSShapeAbstract);
+  DECLARE_ACE_TYPE(JSRectShape, JSShapeAbstract);
 
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void JsRadiusWidth(const JSCallbackInfo& info);
-    static void JsRadiusHeight(const JSCallbackInfo& info);
-    static void SetRadius(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void JsRadiusWidth(const JSCallbackInfo &info);
+  static void JsRadiusHeight(const JSCallbackInfo &info);
+  static void SetRadius(const JSCallbackInfo &info);
 
-    static void ConstructorCallback(const JSCallbackInfo& info);
-    static void DestructorCallback(JSRectShape* obj);
+  static void ConstructorCallback(const JSCallbackInfo &info);
+  static void DestructorCallback(JSRectShape *obj);
 
-    void ObjectRadiusWidth(const JSCallbackInfo& info);
-    void ObjectRadiusHeight(const JSCallbackInfo& info);
-    void ObjectRadius(const JSCallbackInfo& info);
+  void ObjectRadiusWidth(const JSCallbackInfo &info);
+  void ObjectRadiusHeight(const JSCallbackInfo &info);
+  void ObjectRadius(const JSCallbackInfo &info);
 
 protected:
-    enum RADIUS { TOP_LEFT_RADIUS = 0, TOP_RIGHT_RADIUS = 1, BOTTOM_RIGHT_RADIUS = 2, BOTTOM_LEFT_RADIUS = 3 };
+  enum RADIUS {
+    TOP_LEFT_RADIUS = 0,
+    TOP_RIGHT_RADIUS = 1,
+    BOTTOM_RIGHT_RADIUS = 2,
+    BOTTOM_LEFT_RADIUS = 3
+  };
 
 private:
-    static void SetRadiusValue(
-        const RefPtr<ShapeRect>& shapeRect, const CalcDimension& radiusX, const CalcDimension& radiusY, int32_t index);
-    static void SetRadiusWithArrayValue(const RefPtr<ShapeRect>& shapeRect, const JSRef<JSVal>& jsVal);
-    static void SetRadiusWithJsVal(const RefPtr<ShapeRect>& shapeRect, const JSRef<JSVal>& jsVal);
+  static void SetRadiusValue(const RefPtr<ShapeRect> &shapeRect,
+                             const CalcDimension &radiusX,
+                             const CalcDimension &radiusY, int32_t index);
+  static void SetRadiusWithArrayValue(const RefPtr<ShapeRect> &shapeRect,
+                                      const JSRef<JSVal> &jsVal);
+  static void SetRadiusWithJsVal(const RefPtr<ShapeRect> &shapeRect,
+                                 const JSRef<JSVal> &jsVal);
 };
 
 } // namespace OHOS::Ace::Framework

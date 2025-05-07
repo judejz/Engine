@@ -24,69 +24,76 @@
 
 namespace OHOS::Ace::V2 {
 
-const std::unordered_map<std::string, std::function<std::string(const SearchComposedElement&)>> CREATE_JSON_MAP {
-    { "icon", [](const SearchComposedElement& inspector) { return inspector.GetIcon(); } },
-    { "searchButton", [](const SearchComposedElement& inspector) { return inspector.GetSearchButton(); } },
-    { "placeholderColor", [](const SearchComposedElement& inspector) { return inspector.GetColor(); } }
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const SearchComposedElement &)>>
+    CREATE_JSON_MAP{
+        {"icon",
+         [](const SearchComposedElement &inspector) {
+           return inspector.GetIcon();
+         }},
+        {"searchButton",
+         [](const SearchComposedElement &inspector) {
+           return inspector.GetSearchButton();
+         }},
+        {"placeholderColor", [](const SearchComposedElement &inspector) {
+           return inspector.GetColor();
+         }}};
 
-void SearchComposedElement::Dump(void)
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(std::string("search_composed_element"));
-    DumpLog::GetInstance().AddDesc(
-        std::string("icon: ").append(GetIcon()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("searchButton: ").append(GetSearchButton()));
+void SearchComposedElement::Dump(void) {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(std::string("search_composed_element"));
+  DumpLog::GetInstance().AddDesc(std::string("icon: ").append(GetIcon()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("searchButton: ").append(GetSearchButton()));
 }
 
-std::unique_ptr<OHOS::Ace::JsonValue> SearchComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    return resultJson;
+std::unique_ptr<OHOS::Ace::JsonValue>
+SearchComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
 }
 
-std::string SearchComposedElement::GetIcon(void) const
-{
-    auto renderSearch = GetRenderSearch();
-    std::string icon = renderSearch ? renderSearch->GetSearchComponent()->GetCloseIconSrc() : "";
-    return icon;
+std::string SearchComposedElement::GetIcon(void) const {
+  auto renderSearch = GetRenderSearch();
+  std::string icon =
+      renderSearch ? renderSearch->GetSearchComponent()->GetCloseIconSrc() : "";
+  return icon;
 }
 
-std::string SearchComposedElement::GetSearchButton(void) const
-{
-    auto renderSearch = GetRenderSearch();
-    std::string searchButton = renderSearch ? renderSearch->GetSearchComponent()->GetSearchText() : "";
-    return searchButton;
+std::string SearchComposedElement::GetSearchButton(void) const {
+  auto renderSearch = GetRenderSearch();
+  std::string searchButton =
+      renderSearch ? renderSearch->GetSearchComponent()->GetSearchText() : "";
+  return searchButton;
 }
 
-std::string SearchComposedElement::GetColor(void) const
-{
-    auto renderSearch = GetRenderSearch();
-    if (!renderSearch) {
-        return "";
-    }
-    auto component = renderSearch->GetSearchComponent();
-    if (!component) {
-        return "";
-    }
-    auto textFieldComponent = AceType::DynamicCast<TextFieldComponent>(component->GetChild());
-    if (!textFieldComponent) {
-        return "";
-    }
-    return textFieldComponent->GetPlaceholderColor().ColorToString();
+std::string SearchComposedElement::GetColor(void) const {
+  auto renderSearch = GetRenderSearch();
+  if (!renderSearch) {
+    return "";
+  }
+  auto component = renderSearch->GetSearchComponent();
+  if (!component) {
+    return "";
+  }
+  auto textFieldComponent =
+      AceType::DynamicCast<TextFieldComponent>(component->GetChild());
+  if (!textFieldComponent) {
+    return "";
+  }
+  return textFieldComponent->GetPlaceholderColor().ColorToString();
 }
 
-OHOS::Ace::RefPtr<OHOS::Ace::RenderSearch> SearchComposedElement::GetRenderSearch() const
-{
-    auto node = GetInspectorNode(SearchElement::TypeId());
-    if (node) {
-        return AceType::DynamicCast<RenderSearch>(node);
-    }
-    return nullptr;
+OHOS::Ace::RefPtr<OHOS::Ace::RenderSearch>
+SearchComposedElement::GetRenderSearch() const {
+  auto node = GetInspectorNode(SearchElement::TypeId());
+  if (node) {
+    return AceType::DynamicCast<RenderSearch>(node);
+  }
+  return nullptr;
 }
 
 } // namespace OHOS::Ace::V2

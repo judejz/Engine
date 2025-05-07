@@ -25,128 +25,127 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-void RectFuzzTest000(const uint8_t* data, size_t size)
-{
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void RectFuzzTest000(const uint8_t *data, size_t size) {
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    int pos = GetObject<int>();
+  int pos = GetObject<int>();
 
-    RectI rect;
+  RectI rect;
 
-    rect.SetLeft(pos);
-    rect.GetLeft();
-    rect.SetTop(pos);
-    rect.GetTop();
-    rect.SetRight(pos);
-    rect.GetRight();
-    rect.SetBottom(pos);
-    rect.GetBottom();
-    rect.GetHeight();
-    rect.GetWidth();
+  rect.SetLeft(pos);
+  rect.GetLeft();
+  rect.SetTop(pos);
+  rect.GetTop();
+  rect.SetRight(pos);
+  rect.GetRight();
+  rect.SetBottom(pos);
+  rect.GetBottom();
+  rect.GetHeight();
+  rect.GetWidth();
 
-    rect.IsEmpty();
-    rect.IsValid();
+  rect.IsEmpty();
+  rect.IsValid();
 }
 
-void RectFuzzTest001(const uint8_t* data, size_t size)
-{
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void RectFuzzTest001(const uint8_t *data, size_t size) {
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    int dx = GetObject<int>();
-    int dy = GetObject<int>();
-    int l = GetObject<int>();
-    int t = GetObject<int>();
-    int r = GetObject<int>();
-    int b = GetObject<int>();
+  int dx = GetObject<int>();
+  int dy = GetObject<int>();
+  int l = GetObject<int>();
+  int t = GetObject<int>();
+  int r = GetObject<int>();
+  int b = GetObject<int>();
 
-    RectI rect1 = RectI(l, t, r, b);
-    RectI rect2 = RectI(rect1);
+  RectI rect1 = RectI(l, t, r, b);
+  RectI rect2 = RectI(rect1);
 
-    rect1.Offset(dx, dy);
-    rect1.MakeOutset(dx, dy);
+  rect1.Offset(dx, dy);
+  rect1.MakeOutset(dx, dy);
 
-    rect1.Contains(rect2);
-    rect1.Join(rect2);
-    rect1.ToString();
-    if (rect1 == rect2) {}
-    if (rect1 != rect2) {}
+  rect1.Contains(rect2);
+  rect1.Join(rect2);
+  rect1.ToString();
+  if (rect1 == rect2) {
+  }
+  if (rect1 != rect2) {
+  }
 }
 
-void RectFuzzTest002(const uint8_t* data, size_t size)
-{
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void RectFuzzTest002(const uint8_t *data, size_t size) {
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    scalar pos = GetObject<scalar>();
-    scalar l = GetObject<scalar>();
-    scalar t = GetObject<scalar>();
-    scalar r = GetObject<scalar>();
-    scalar b = GetObject<scalar>();
+  scalar pos = GetObject<scalar>();
+  scalar l = GetObject<scalar>();
+  scalar t = GetObject<scalar>();
+  scalar r = GetObject<scalar>();
+  scalar b = GetObject<scalar>();
 
-    RectF rectf;
-    RectI recti;
-    RectF rectf1 = RectF(l, t, r, b);
-    RectF rectf2 = RectF(rectf1);
-    RectF rectf3 = RectF(recti);
+  RectF rectf;
+  RectI recti;
+  RectF rectf1 = RectF(l, t, r, b);
+  RectF rectf2 = RectF(rectf1);
+  RectF rectf3 = RectF(recti);
 
-    rectf.SetLeft(pos);
-    rectf.GetLeft();
-    rectf.SetTop(pos);
-    rectf.GetTop();
-    rectf.SetRight(pos);
-    rectf.GetRight();
-    rectf.SetBottom(pos);
-    rectf.GetBottom();
-    rectf.GetWidth();
-    rectf.GetHeight();
-    rectf.IsValid();
-    rectf.IsEmpty();
+  rectf.SetLeft(pos);
+  rectf.GetLeft();
+  rectf.SetTop(pos);
+  rectf.GetTop();
+  rectf.SetRight(pos);
+  rectf.GetRight();
+  rectf.SetBottom(pos);
+  rectf.GetBottom();
+  rectf.GetWidth();
+  rectf.GetHeight();
+  rectf.IsValid();
+  rectf.IsEmpty();
 
-    rectf.Intersect(rectf1);
-    rectf.Join(rectf1);
+  rectf.Intersect(rectf1);
+  rectf.Join(rectf1);
 
-    if (rectf == rectf1) {}
-    if (rectf != rectf1) {}
+  if (rectf == rectf1) {
+  }
+  if (rectf != rectf1) {
+  }
 }
 
-void RectFuzzTest003(const uint8_t* data, size_t size)
-{
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void RectFuzzTest003(const uint8_t *data, size_t size) {
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    scalar dx = GetObject<scalar>();
-    scalar dy = GetObject<scalar>();
-    scalar l = GetObject<scalar>();
-    scalar t = GetObject<scalar>();
-    scalar r = GetObject<scalar>();
-    scalar b = GetObject<scalar>();
+  scalar dx = GetObject<scalar>();
+  scalar dy = GetObject<scalar>();
+  scalar l = GetObject<scalar>();
+  scalar t = GetObject<scalar>();
+  scalar r = GetObject<scalar>();
+  scalar b = GetObject<scalar>();
 
-    RectF rectf = RectF(l, t, r, b);
-    rectf.Offset(dx, dy);
-    rectf.MakeOutset(dx, dy);
-    rectf.Round();
-    rectf.RoundOut();
-    rectf.ToString();
+  RectF rectf = RectF(l, t, r, b);
+  rectf.Offset(dx, dy);
+  rectf.MakeOutset(dx, dy);
+  rectf.Round();
+  rectf.RoundOut();
+  rectf.ToString();
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::RectFuzzTest000(data, size);
-    OHOS::Rosen::Drawing::RectFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::RectFuzzTest002(data, size);
-    OHOS::Rosen::Drawing::RectFuzzTest003(data, size);
-    
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::RectFuzzTest000(data, size);
+  OHOS::Rosen::Drawing::RectFuzzTest001(data, size);
+  OHOS::Rosen::Drawing::RectFuzzTest002(data, size);
+  OHOS::Rosen::Drawing::RectFuzzTest003(data, size);
+
+  return 0;
 }

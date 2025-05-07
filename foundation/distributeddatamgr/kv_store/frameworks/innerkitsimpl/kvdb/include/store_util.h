@@ -15,43 +15,44 @@
 
 #ifndef OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_STORE_UTIL_H
 #define OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_STORE_UTIL_H
-#include <atomic>
 #include "kv_store_delegate_manager.h"
 #include "store_errno.h"
 #include "store_types.h"
 #include "types.h"
+#include <atomic>
 namespace OHOS::DistributedKv {
 class StoreUtil final {
 public:
-    using DBSecurity = DistributedDB::SecurityOption;
-    using DBStatus = DistributedDB::DBStatus;
-    using DBMode = DistributedDB::SyncMode;
-    using DBIndexType = DistributedDB::IndexType;
-    struct FileInfo {
-        std::string name;
-        size_t size;
-        time_t modifyTime;
-    };
-    static DBSecurity GetDBSecurity(int32_t secLevel);
-    static DBIndexType GetDBIndexType(IndexType type);
-    static int32_t GetSecLevel(DBSecurity dbSec);
-    static DBMode GetDBMode(SyncMode syncMode);
-    static uint32_t GetObserverMode(SubscribeType subType);
-    static std::string Anonymous(const std::string &name);
-    static uint32_t Anonymous(const void *ptr);
-    static Status ConvertStatus(DBStatus status);
-    static bool InitPath(const std::string &path);
-    static bool CreateFile(const std::string &name);
-    static std::vector<std::string> GetSubPath(const std::string &path);
-    static std::vector<FileInfo> GetFiles(const std::string &path);
-    static bool Rename(const std::string &oldName, const std::string &newName);
-    static bool IsFileExist(const std::string &name);
-    static bool Remove(const std::string &path);
-    static void Flush();
-    static uint64_t GenSequenceId();
-    static bool RemoveRWXForOthers(const std::string &path);
+  using DBSecurity = DistributedDB::SecurityOption;
+  using DBStatus = DistributedDB::DBStatus;
+  using DBMode = DistributedDB::SyncMode;
+  using DBIndexType = DistributedDB::IndexType;
+  struct FileInfo {
+    std::string name;
+    size_t size;
+    time_t modifyTime;
+  };
+  static DBSecurity GetDBSecurity(int32_t secLevel);
+  static DBIndexType GetDBIndexType(IndexType type);
+  static int32_t GetSecLevel(DBSecurity dbSec);
+  static DBMode GetDBMode(SyncMode syncMode);
+  static uint32_t GetObserverMode(SubscribeType subType);
+  static std::string Anonymous(const std::string &name);
+  static uint32_t Anonymous(const void *ptr);
+  static Status ConvertStatus(DBStatus status);
+  static bool InitPath(const std::string &path);
+  static bool CreateFile(const std::string &name);
+  static std::vector<std::string> GetSubPath(const std::string &path);
+  static std::vector<FileInfo> GetFiles(const std::string &path);
+  static bool Rename(const std::string &oldName, const std::string &newName);
+  static bool IsFileExist(const std::string &name);
+  static bool Remove(const std::string &path);
+  static void Flush();
+  static uint64_t GenSequenceId();
+  static bool RemoveRWXForOthers(const std::string &path);
+
 private:
-    static std::atomic<uint64_t> sequenceId_;
+  static std::atomic<uint64_t> sequenceId_;
 };
 } // namespace OHOS::DistributedKv
 #endif // OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_STORE_UTIL_H

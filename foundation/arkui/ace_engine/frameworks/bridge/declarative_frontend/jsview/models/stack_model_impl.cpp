@@ -21,73 +21,73 @@
 
 namespace OHOS::Ace::Framework {
 
-void StackModelImpl::Create()
-{
-    Alignment alignment = Alignment::CENTER;
-    std::list<RefPtr<Component>> children;
-    RefPtr<StackComponent> component =
-        AceType::MakeRefPtr<StackComponent>(alignment, StackFit::KEEP, Overflow::OBSERVABLE, children);
-    ViewStackProcessor::GetInstance()->ClaimElementId(component);
-    ViewStackProcessor::GetInstance()->Push(component);
-    JSInteractableView::SetFocusNode(true);
+void StackModelImpl::Create() {
+  Alignment alignment = Alignment::CENTER;
+  std::list<RefPtr<Component>> children;
+  RefPtr<StackComponent> component = AceType::MakeRefPtr<StackComponent>(
+      alignment, StackFit::KEEP, Overflow::OBSERVABLE, children);
+  ViewStackProcessor::GetInstance()->ClaimElementId(component);
+  ViewStackProcessor::GetInstance()->Push(component);
+  JSInteractableView::SetFocusNode(true);
 }
 
-void StackModelImpl::Create(Alignment alignment)
-{
-    std::list<RefPtr<Component>> children;
-    RefPtr<StackComponent> component =
-        AceType::MakeRefPtr<StackComponent>(alignment, StackFit::KEEP, Overflow::OBSERVABLE, children);
-    ViewStackProcessor::GetInstance()->ClaimElementId(component);
-    ViewStackProcessor::GetInstance()->Push(component);
-    JSInteractableView::SetFocusNode(true);
+void StackModelImpl::Create(Alignment alignment) {
+  std::list<RefPtr<Component>> children;
+  RefPtr<StackComponent> component = AceType::MakeRefPtr<StackComponent>(
+      alignment, StackFit::KEEP, Overflow::OBSERVABLE, children);
+  ViewStackProcessor::GetInstance()->ClaimElementId(component);
+  ViewStackProcessor::GetInstance()->Push(component);
+  JSInteractableView::SetFocusNode(true);
 }
 
-void StackModelImpl::SetStackFit(StackFit fit)
-{
-    auto stack = AceType::DynamicCast<StackComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (stack) {
-        stack->SetStackFit(fit);
+void StackModelImpl::SetStackFit(StackFit fit) {
+  auto stack = AceType::DynamicCast<StackComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (stack) {
+    stack->SetStackFit(fit);
+  }
+}
+
+void StackModelImpl::SetOverflow(Overflow overflow) {
+  auto stack = AceType::DynamicCast<StackComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (stack) {
+    stack->SetOverflow(overflow);
+  }
+}
+
+void StackModelImpl::SetAlignment(Alignment alignment) {
+  auto stack = AceType::DynamicCast<StackComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (stack) {
+    stack->SetAlignment(alignment);
+  }
+}
+
+void StackModelImpl::SetHasWidth() {
+  auto stack = AceType::DynamicCast<StackComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (stack) {
+    if (stack->GetMainStackSize() == MainStackSize::MAX ||
+        stack->GetMainStackSize() == MainStackSize::MAX_Y) {
+      stack->SetMainStackSize(MainStackSize::MAX);
+    } else {
+      stack->SetMainStackSize(MainStackSize::MAX_X);
     }
+  }
 }
 
-void StackModelImpl::SetOverflow(Overflow overflow)
-{
-    auto stack = AceType::DynamicCast<StackComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (stack) {
-        stack->SetOverflow(overflow);
+void StackModelImpl::SetHasHeight() {
+  auto stack = AceType::DynamicCast<StackComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (stack) {
+    if (stack->GetMainStackSize() == MainStackSize::MAX ||
+        stack->GetMainStackSize() == MainStackSize::MAX_X) {
+      stack->SetMainStackSize(MainStackSize::MAX);
+    } else {
+      stack->SetMainStackSize(MainStackSize::MAX_Y);
     }
-}
-
-void StackModelImpl::SetAlignment(Alignment alignment)
-{
-    auto stack = AceType::DynamicCast<StackComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (stack) {
-        stack->SetAlignment(alignment);
-    }
-}
-
-void StackModelImpl::SetHasWidth()
-{
-    auto stack = AceType::DynamicCast<StackComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (stack) {
-        if (stack->GetMainStackSize() == MainStackSize::MAX || stack->GetMainStackSize() == MainStackSize::MAX_Y) {
-            stack->SetMainStackSize(MainStackSize::MAX);
-        } else {
-            stack->SetMainStackSize(MainStackSize::MAX_X);
-        }
-    }
-}
-
-void StackModelImpl::SetHasHeight()
-{
-    auto stack = AceType::DynamicCast<StackComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (stack) {
-        if (stack->GetMainStackSize() == MainStackSize::MAX || stack->GetMainStackSize() == MainStackSize::MAX_X) {
-            stack->SetMainStackSize(MainStackSize::MAX);
-        } else {
-            stack->SetMainStackSize(MainStackSize::MAX_Y);
-        }
-    }
+  }
 }
 
 } // namespace OHOS::Ace::Framework

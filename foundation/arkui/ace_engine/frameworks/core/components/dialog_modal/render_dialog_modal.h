@@ -24,46 +24,44 @@
 namespace OHOS::Ace {
 
 class RenderDialogModal : public RenderNode {
-    DECLARE_ACE_TYPE(RenderDialogModal, RenderNode);
+  DECLARE_ACE_TYPE(RenderDialogModal, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
-    void PerformLayout() override;
+  void PerformLayout() override;
 
-    void UpdateSystemBarHeight(double statusBar, double navigationBar);
+  void UpdateSystemBarHeight(double statusBar, double navigationBar);
 
-    void AnimateTo(double childHeight, bool reverse);
+  void AnimateTo(double childHeight, bool reverse);
 
-    RefPtr<RenderClip> GetRenderClip() const;
+  RefPtr<RenderClip> GetRenderClip() const;
 
-    using LayoutNotify = std::function<void()>;
-    void SetLayoutNotify(LayoutNotify&& layoutNotify)
-    {
-        notify_ = std::move(layoutNotify);
-    }
+  using LayoutNotify = std::function<void()>;
+  void SetLayoutNotify(LayoutNotify &&layoutNotify) {
+    notify_ = std::move(layoutNotify);
+  }
 
 private:
-    void PerformClip();
-    double PerformClipAnimation(const RefPtr<RenderClip>& clip);
-    bool CanRouterPage() const;
-    Size GetTopPageLayoutSize() const;
-    bool IsAnimating() const
-    {
-        return controller_->IsRunning() || lastAnimateFrame_;
-    }
-    void MovePage(double delta);
+  void PerformClip();
+  double PerformClipAnimation(const RefPtr<RenderClip> &clip);
+  bool CanRouterPage() const;
+  Size GetTopPageLayoutSize() const;
+  bool IsAnimating() const {
+    return controller_->IsRunning() || lastAnimateFrame_;
+  }
+  void MovePage(double delta);
 
-    RefPtr<Animator> controller_;
-    bool lastAnimateFrame_ = false;
-    double animatingPageHeight_ = 0.0;
-    double animateTargetHeight_ = 0.0;
-    bool animatingPush_ = true;
-    double statusBarHeight_ = 0.0;
-    double navigationBarHeight_ = 0.0;
-    LayoutNotify notify_;
+  RefPtr<Animator> controller_;
+  bool lastAnimateFrame_ = false;
+  double animatingPageHeight_ = 0.0;
+  double animateTargetHeight_ = 0.0;
+  bool animatingPush_ = true;
+  double statusBarHeight_ = 0.0;
+  double navigationBarHeight_ = 0.0;
+  LayoutNotify notify_;
 };
 
 } // namespace OHOS::Ace

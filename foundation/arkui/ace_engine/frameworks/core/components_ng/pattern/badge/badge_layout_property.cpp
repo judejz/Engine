@@ -34,39 +34,66 @@ const Dimension DEFAULT_CIRCLE_SIZE = 16.0_vp;
 
 } // namespace
 
-void BadgeLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
-{
-    LayoutProperty::ToJsonValue(json, filter);
-    /* no fixed attr below, just return */
-    if (filter.IsFastFilter()) {
-        return;
-    }
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto badgeTheme = pipeline->GetTheme<BadgeTheme>();
-    CHECK_NULL_VOID(badgeTheme);
+void BadgeLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue> &json,
+                                      const InspectorFilter &filter) const {
+  LayoutProperty::ToJsonValue(json, filter);
+  /* no fixed attr below, just return */
+  if (filter.IsFastFilter()) {
+    return;
+  }
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto badgeTheme = pipeline->GetTheme<BadgeTheme>();
+  CHECK_NULL_VOID(badgeTheme);
 
-    json->PutExtAttr("position",
-        GetBadgePositionString(GetBadgePosition().value_or(badgeTheme->GetBadgePosition())).c_str(), filter);
-    json->PutExtAttr("count", std::to_string(GetBadgeCount().value_or(DEFAULT_COUNT)).c_str(), filter);
-    json->PutExtAttr("maxCount", std::to_string(GetBadgeMaxCount().value_or(DEFAULT_MAX_COUNT)).c_str(), filter);
-    json->PutExtAttr("value", GetBadgeValue().value_or("").c_str(), filter);
+  json->PutExtAttr("position",
+                   GetBadgePositionString(GetBadgePosition().value_or(
+                                              badgeTheme->GetBadgePosition()))
+                       .c_str(),
+                   filter);
+  json->PutExtAttr(
+      "count", std::to_string(GetBadgeCount().value_or(DEFAULT_COUNT)).c_str(),
+      filter);
+  json->PutExtAttr(
+      "maxCount",
+      std::to_string(GetBadgeMaxCount().value_or(DEFAULT_MAX_COUNT)).c_str(),
+      filter);
+  json->PutExtAttr("value", GetBadgeValue().value_or("").c_str(), filter);
 
-    auto jsonValue = JsonUtil::Create(true);
-    jsonValue->Put("x", GetBadgePositionX().value_or(DEFAULT_POSITION_SIZE).ToString().c_str());
-    jsonValue->Put("y", GetBadgePositionY().value_or(DEFAULT_POSITION_SIZE).ToString().c_str());
+  auto jsonValue = JsonUtil::Create(true);
+  jsonValue->Put(
+      "x",
+      GetBadgePositionX().value_or(DEFAULT_POSITION_SIZE).ToString().c_str());
+  jsonValue->Put(
+      "y",
+      GetBadgePositionY().value_or(DEFAULT_POSITION_SIZE).ToString().c_str());
 
-    jsonValue->Put("color", GetBadgeTextColor().value_or(DEFAULT_TEXT_COLOR).ColorToString().c_str());
-    jsonValue->Put("fontSize", GetBadgeFontSize().value_or(DEFAULT_FONT_SIZE).ToString().c_str());
-    jsonValue->Put("badgeColor", GetBadgeColor().value_or(DEFAULT_BADGE_COLOR).ColorToString().c_str());
-    jsonValue->Put("badgeSize", GetBadgeCircleSize().value_or(DEFAULT_CIRCLE_SIZE).ToString().c_str());
-    jsonValue->Put(
-        "borderColor", GetBadgeBorderColor().value_or(badgeTheme->GetBadgeBorderColor()).ColorToString().c_str());
-    jsonValue->Put("borderWidth", GetBadgeBorderWidth().value_or(badgeTheme->GetBadgeBorderWidth()).ToString().c_str());
-    jsonValue->Put(
-        "fontWeight", V2::ConvertWrapFontWeightToStirng(GetBadgeFontWeight().value_or(FontWeight::NORMAL)).c_str());
+  jsonValue->Put(
+      "color",
+      GetBadgeTextColor().value_or(DEFAULT_TEXT_COLOR).ColorToString().c_str());
+  jsonValue->Put(
+      "fontSize",
+      GetBadgeFontSize().value_or(DEFAULT_FONT_SIZE).ToString().c_str());
+  jsonValue->Put(
+      "badgeColor",
+      GetBadgeColor().value_or(DEFAULT_BADGE_COLOR).ColorToString().c_str());
+  jsonValue->Put(
+      "badgeSize",
+      GetBadgeCircleSize().value_or(DEFAULT_CIRCLE_SIZE).ToString().c_str());
+  jsonValue->Put("borderColor", GetBadgeBorderColor()
+                                    .value_or(badgeTheme->GetBadgeBorderColor())
+                                    .ColorToString()
+                                    .c_str());
+  jsonValue->Put("borderWidth", GetBadgeBorderWidth()
+                                    .value_or(badgeTheme->GetBadgeBorderWidth())
+                                    .ToString()
+                                    .c_str());
+  jsonValue->Put("fontWeight",
+                 V2::ConvertWrapFontWeightToStirng(
+                     GetBadgeFontWeight().value_or(FontWeight::NORMAL))
+                     .c_str());
 
-    json->PutExtAttr("style", jsonValue->ToString().c_str(), filter);
+  json->PutExtAttr("style", jsonValue->ToString().c_str(), filter);
 }
 
 } // namespace OHOS::Ace::NG

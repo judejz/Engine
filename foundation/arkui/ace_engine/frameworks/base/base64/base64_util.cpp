@@ -20,22 +20,22 @@
 
 namespace OHOS::Ace {
 
-bool Base64Util::Decode(const std::string& src, std::string& dst)
-{
-    size_t outputLen = 0;
-    SkBase64::Error error = SkBase64::Decode(src.data(), src.size(), nullptr, &outputLen);
-    if (error != SkBase64::Error::kNoError) {
-        return false;
-    }
+bool Base64Util::Decode(const std::string &src, std::string &dst) {
+  size_t outputLen = 0;
+  SkBase64::Error error =
+      SkBase64::Decode(src.data(), src.size(), nullptr, &outputLen);
+  if (error != SkBase64::Error::kNoError) {
+    return false;
+  }
 
-    sk_sp<SkData> resData = SkData::MakeUninitialized(outputLen);
-    void* output = resData->writable_data();
-    error = SkBase64::Decode(src.data(), src.size(), output, &outputLen);
-    if (error != SkBase64::Error::kNoError) {
-        return false;
-    }
-    dst.assign(static_cast<const char*>(resData->data()), resData->size());
-    return true;
+  sk_sp<SkData> resData = SkData::MakeUninitialized(outputLen);
+  void *output = resData->writable_data();
+  error = SkBase64::Decode(src.data(), src.size(), output, &outputLen);
+  if (error != SkBase64::Error::kNoError) {
+    return false;
+  }
+  dst.assign(static_cast<const char *>(resData->data()), resData->size());
+  return true;
 }
 
 } // namespace OHOS::Ace

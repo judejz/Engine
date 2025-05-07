@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "test/mock/core/common/mock_theme_manager.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
+#include "gtest/gtest.h"
 
 #include "core/components/common/properties/color.h"
 #include "core/components_ng/base/frame_node.h"
@@ -34,10 +34,10 @@ const std::string RESULT_SUCCESS_TWO = "sucess2";
 
 class FocusBoxTestNg : public testing::Test {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+  void SetUp() override;
+  void TearDown() override;
 };
 } // namespace OHOS::Ace::NG
 
@@ -45,15 +45,9 @@ using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS::Ace::NG {
-void FocusBoxTestNg::SetUpTestSuite()
-{
-    MockPipelineContext::SetUp();
-}
+void FocusBoxTestNg::SetUpTestSuite() { MockPipelineContext::SetUp(); }
 
-void FocusBoxTestNg::TearDownTestSuite()
-{
-    MockPipelineContext::TearDown();
-}
+void FocusBoxTestNg::TearDownTestSuite() { MockPipelineContext::TearDown(); }
 
 void FocusBoxTestNg::SetUp() {}
 
@@ -64,16 +58,15 @@ void FocusBoxTestNg::TearDown() {}
  * @tc.desc: Create SetStyle.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusBoxTestNg, FocusBoxTest001, TestSize.Level1)
-{
-    auto focusBox = AceType::MakeRefPtr<FocusBox>();
-    NG::FocusBoxStyle style;
-    style.margin = 1.0f;
-    style.strokeWidth = 1.0f;
+HWTEST_F(FocusBoxTestNg, FocusBoxTest001, TestSize.Level1) {
+  auto focusBox = AceType::MakeRefPtr<FocusBox>();
+  NG::FocusBoxStyle style;
+  style.margin = 1.0f;
+  style.strokeWidth = 1.0f;
 
-    focusBox->SetStyle(style);
+  focusBox->SetStyle(style);
 
-    EXPECT_EQ(RESULT_SUCCESS_ONE, "sucess1");
+  EXPECT_EQ(RESULT_SUCCESS_ONE, "sucess1");
 }
 
 /**
@@ -81,16 +74,15 @@ HWTEST_F(FocusBoxTestNg, FocusBoxTest001, TestSize.Level1)
  * @tc.desc: Create SetStyle.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusBoxTestNg, FocusBoxTest002, TestSize.Level1)
-{
-    auto focusBox = AceType::MakeRefPtr<FocusBox>();
-    NG::FocusBoxStyle style;
-    style.margin = 1.0f;
-    style.strokeWidth = -1.0f;
+HWTEST_F(FocusBoxTestNg, FocusBoxTest002, TestSize.Level1) {
+  auto focusBox = AceType::MakeRefPtr<FocusBox>();
+  NG::FocusBoxStyle style;
+  style.margin = 1.0f;
+  style.strokeWidth = -1.0f;
 
-    focusBox->SetStyle(style);
+  focusBox->SetStyle(style);
 
-    EXPECT_EQ(RESULT_SUCCESS_ONE, "sucess1");
+  EXPECT_EQ(RESULT_SUCCESS_ONE, "sucess1");
 }
 
 /**
@@ -98,14 +90,13 @@ HWTEST_F(FocusBoxTestNg, FocusBoxTest002, TestSize.Level1)
  * @tc.desc: Create SetStyle.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusBoxTestNg, FocusBoxTest003, TestSize.Level1)
-{
-    auto focusBox = AceType::MakeRefPtr<FocusBox>();
-    NG::FocusBoxStyle style;
+HWTEST_F(FocusBoxTestNg, FocusBoxTest003, TestSize.Level1) {
+  auto focusBox = AceType::MakeRefPtr<FocusBox>();
+  NG::FocusBoxStyle style;
 
-    focusBox->SetStyle(style);
+  focusBox->SetStyle(style);
 
-    EXPECT_EQ(RESULT_SUCCESS_ONE, "sucess1");
+  EXPECT_EQ(RESULT_SUCCESS_ONE, "sucess1");
 }
 
 /**
@@ -113,15 +104,14 @@ HWTEST_F(FocusBoxTestNg, FocusBoxTest003, TestSize.Level1)
  * @tc.desc: Create SetStyle.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusBoxTestNg, FocusBoxTest004, TestSize.Level1)
-{
-    auto focusBox = AceType::MakeRefPtr<FocusBox>();
-    NG::FocusBoxStyle style;
-    style.margin = 1.0f;
+HWTEST_F(FocusBoxTestNg, FocusBoxTest004, TestSize.Level1) {
+  auto focusBox = AceType::MakeRefPtr<FocusBox>();
+  NG::FocusBoxStyle style;
+  style.margin = 1.0f;
 
-    focusBox->SetStyle(style);
+  focusBox->SetStyle(style);
 
-    EXPECT_EQ(RESULT_SUCCESS_ONE, "sucess1");
+  EXPECT_EQ(RESULT_SUCCESS_ONE, "sucess1");
 }
 
 /**
@@ -129,14 +119,13 @@ HWTEST_F(FocusBoxTestNg, FocusBoxTest004, TestSize.Level1)
  * @tc.desc: Create SetStyle.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusBoxTestNg, FocusBoxTest005, TestSize.Level1)
-{
-    auto focusBox = AceType::MakeRefPtr<FocusBox>();
-    NG::FocusBoxStyle style;
-    style.strokeColor = Color::WHITE;
-    focusBox->SetStyle(style);
+HWTEST_F(FocusBoxTestNg, FocusBoxTest005, TestSize.Level1) {
+  auto focusBox = AceType::MakeRefPtr<FocusBox>();
+  NG::FocusBoxStyle style;
+  style.strokeColor = Color::WHITE;
+  focusBox->SetStyle(style);
 
-    EXPECT_EQ(RESULT_SUCCESS_ONE, "sucess1");
+  EXPECT_EQ(RESULT_SUCCESS_ONE, "sucess1");
 }
 
 /**
@@ -144,13 +133,12 @@ HWTEST_F(FocusBoxTestNg, FocusBoxTest005, TestSize.Level1)
  * @tc.desc: Create SetStyle.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusBoxTestNg, FocusBoxTest006, TestSize.Level1)
-{
-    auto focusBox = AceType::MakeRefPtr<FocusBox>();
-    NG::FocusBoxStyle style;
-    style.strokeWidth = 0.0f;
-    focusBox->SetStyle(style);
-    EXPECT_EQ(RESULT_SUCCESS_ONE, "sucess1");
+HWTEST_F(FocusBoxTestNg, FocusBoxTest006, TestSize.Level1) {
+  auto focusBox = AceType::MakeRefPtr<FocusBox>();
+  NG::FocusBoxStyle style;
+  style.strokeWidth = 0.0f;
+  focusBox->SetStyle(style);
+  EXPECT_EQ(RESULT_SUCCESS_ONE, "sucess1");
 }
 
 /**
@@ -158,16 +146,15 @@ HWTEST_F(FocusBoxTestNg, FocusBoxTest006, TestSize.Level1)
  * @tc.desc: Create ToJsonValue.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusBoxTestNg, FocusBoxTest007, TestSize.Level1)
-{
-    auto focusBox = AceType::MakeRefPtr<FocusBox>();
-    NG::FocusBoxStyle style;
-    style.strokeColor = Color::WHITE;
-    style.margin = 1.0f;
-    style.strokeWidth = 1.0f;
-    focusBox->SetStyle(style);
-    focusBox->ToJsonValue(*focusBox);
-    EXPECT_EQ(RESULT_SUCCESS_ONE, "sucess1");
+HWTEST_F(FocusBoxTestNg, FocusBoxTest007, TestSize.Level1) {
+  auto focusBox = AceType::MakeRefPtr<FocusBox>();
+  NG::FocusBoxStyle style;
+  style.strokeColor = Color::WHITE;
+  style.margin = 1.0f;
+  style.strokeWidth = 1.0f;
+  focusBox->SetStyle(style);
+  focusBox->ToJsonValue(*focusBox);
+  EXPECT_EQ(RESULT_SUCCESS_ONE, "sucess1");
 }
 
 /**
@@ -175,14 +162,13 @@ HWTEST_F(FocusBoxTestNg, FocusBoxTest007, TestSize.Level1)
  * @tc.desc: Create ToJsonValue.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusBoxTestNg, FocusBoxTest008, TestSize.Level1)
-{
-    auto focusBox = AceType::MakeRefPtr<FocusBox>();
-    NG::FocusBoxStyle style;
-    style.strokeColor = Color::WHITE;
-    focusBox->SetStyle(style);
-    focusBox->ToJsonValue(*focusBox);
-    EXPECT_EQ(RESULT_SUCCESS_ONE, "sucess1");
+HWTEST_F(FocusBoxTestNg, FocusBoxTest008, TestSize.Level1) {
+  auto focusBox = AceType::MakeRefPtr<FocusBox>();
+  NG::FocusBoxStyle style;
+  style.strokeColor = Color::WHITE;
+  focusBox->SetStyle(style);
+  focusBox->ToJsonValue(*focusBox);
+  EXPECT_EQ(RESULT_SUCCESS_ONE, "sucess1");
 }
 
 /**
@@ -190,14 +176,13 @@ HWTEST_F(FocusBoxTestNg, FocusBoxTest008, TestSize.Level1)
  * @tc.desc: Create ToJsonValue.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusBoxTestNg, FocusBoxTest009, TestSize.Level1)
-{
-    auto focusBox = AceType::MakeRefPtr<FocusBox>();
-    NG::FocusBoxStyle style;
-    style.strokeWidth = 1.0f;
-    focusBox->SetStyle(style);
-    focusBox->ToJsonValue(*focusBox);
-    EXPECT_EQ(RESULT_SUCCESS_ONE, "sucess1");
+HWTEST_F(FocusBoxTestNg, FocusBoxTest009, TestSize.Level1) {
+  auto focusBox = AceType::MakeRefPtr<FocusBox>();
+  NG::FocusBoxStyle style;
+  style.strokeWidth = 1.0f;
+  focusBox->SetStyle(style);
+  focusBox->ToJsonValue(*focusBox);
+  EXPECT_EQ(RESULT_SUCCESS_ONE, "sucess1");
 }
 
 /**
@@ -205,10 +190,9 @@ HWTEST_F(FocusBoxTestNg, FocusBoxTest009, TestSize.Level1)
  * @tc.desc: Create ToJsonValue.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusBoxTestNg, FocusBoxTest010, TestSize.Level1)
-{
-    auto focusBox = AceType::MakeRefPtr<FocusBox>();
-    focusBox->ToJsonValue(*focusBox);
-    EXPECT_EQ(RESULT_SUCCESS_ONE, "sucess1");
+HWTEST_F(FocusBoxTestNg, FocusBoxTest010, TestSize.Level1) {
+  auto focusBox = AceType::MakeRefPtr<FocusBox>();
+  focusBox->ToJsonValue(*focusBox);
+  EXPECT_EQ(RESULT_SUCCESS_ONE, "sucess1");
 }
 } // namespace OHOS::Ace::NG

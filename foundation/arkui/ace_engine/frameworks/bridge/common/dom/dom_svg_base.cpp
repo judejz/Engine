@@ -21,18 +21,19 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMSvgBase::DOMSvgBase(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName) {}
+DOMSvgBase::DOMSvgBase(NodeId nodeId, const std::string &nodeName)
+    : DOMNode(nodeId, nodeName) {}
 
-void DOMSvgBase::InheritAttrs(const RefPtr<DOMNode>& parentNode)
-{
-    if (!AceType::InstanceOf<DOMSvg>(parentNode) && !AceType::InstanceOf<DOMSvgG>(parentNode)) {
-        return;
-    }
-    auto declaration = AceType::DynamicCast<SvgBaseDeclaration>(declaration_);
-    if (!declaration) {
-        return;
-    }
-    declaration->Inherit(parentNode->GetDeclaration());
+void DOMSvgBase::InheritAttrs(const RefPtr<DOMNode> &parentNode) {
+  if (!AceType::InstanceOf<DOMSvg>(parentNode) &&
+      !AceType::InstanceOf<DOMSvgG>(parentNode)) {
+    return;
+  }
+  auto declaration = AceType::DynamicCast<SvgBaseDeclaration>(declaration_);
+  if (!declaration) {
+    return;
+  }
+  declaration->Inherit(parentNode->GetDeclaration());
 }
 
 } // namespace OHOS::Ace::Framework

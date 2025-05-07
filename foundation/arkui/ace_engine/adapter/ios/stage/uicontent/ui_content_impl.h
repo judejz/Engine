@@ -21,13 +21,13 @@
 #include "base/utils/macros.h"
 #include "core/accessibility/accessibility_node.h"
 #include "core/event/key_event.h"
+#include "core/event/touch_event.h"
 #include "foundation/appframework/arkui/uicontent/component_info.h"
 #include "foundation/appframework/arkui/uicontent/ui_content.h"
 #include "interfaces/inner_api/ace/viewport_config.h"
 #include "native_engine/native_engine.h"
 #include "native_engine/native_value.h"
 #include "refbase.h"
-#include "core/event/touch_event.h"
 
 namespace OHOS {
 class Window;
@@ -36,83 +36,101 @@ class Window;
 namespace OHOS::Ace::Platform {
 class ACE_FORCE_EXPORT UIContentImpl : public UIContent {
 public:
-    UIContentImpl(OHOS::AbilityRuntime::Platform::Context* context, NativeEngine* runtime);
-    ~UIContentImpl()
-    {
-        DestroyCallback();
-        Ace::Platform::UIContent::RemoveUIContent(instanceId_);
-    }
-    std::unique_ptr<NativeEngine> nativeEngine_;
-    // UI content lifecycles
-    void Initialize(OHOS::Rosen::Window* window, const std::string& url, napi_value storage) override;
-    void InitializeByName(OHOS::Rosen::Window* window, const std::string& name, napi_value storage) override;
-    napi_value GetUINapiContext() override;
-    void Foreground() override;
-    void Background() override;
-    void Focus() override;
-    void UnFocus() override;
-    void Destroy() override;
-    void OnNewWant(const OHOS::AAFwk::Want& want) override;
-    void Finish() override;
+  UIContentImpl(OHOS::AbilityRuntime::Platform::Context *context,
+                NativeEngine *runtime);
+  ~UIContentImpl() {
+    DestroyCallback();
+    Ace::Platform::UIContent::RemoveUIContent(instanceId_);
+  }
+  std::unique_ptr<NativeEngine> nativeEngine_;
+  // UI content lifecycles
+  void Initialize(OHOS::Rosen::Window *window, const std::string &url,
+                  napi_value storage) override;
+  void InitializeByName(OHOS::Rosen::Window *window, const std::string &name,
+                        napi_value storage) override;
+  napi_value GetUINapiContext() override;
+  void Foreground() override;
+  void Background() override;
+  void Focus() override;
+  void UnFocus() override;
+  void Destroy() override;
+  void OnNewWant(const OHOS::AAFwk::Want &want) override;
+  void Finish() override;
 
-    // UI content event process
-    bool ProcessBackPressed() override;
-    bool ProcessPointerEvent(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent) override;
-    bool ProcessPointerEventWithCallback(
-        const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, const std::function<void()>& callback) override;
-    bool ProcessPointerEventTargetHitTest(
-        const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, const std::string& target) override;
-    bool ProcessMouseEvent(const std::vector<uint8_t>& data) override { return true; };
-    bool ProcessKeyEvent(int32_t keyCode, int32_t keyAction, int32_t repeatTime, int64_t timeStamp = 0,
-        int64_t timeStampStart = 0, int32_t metaKey = 0, int32_t sourceDevice = 0, int32_t deviceId = 0,
-        std::string msg = "") override;
+  // UI content event process
+  bool ProcessBackPressed() override;
+  bool ProcessPointerEvent(
+      const std::shared_ptr<OHOS::MMI::PointerEvent> &pointerEvent) override;
+  bool ProcessPointerEventWithCallback(
+      const std::shared_ptr<OHOS::MMI::PointerEvent> &pointerEvent,
+      const std::function<void()> &callback) override;
+  bool ProcessPointerEventTargetHitTest(
+      const std::shared_ptr<OHOS::MMI::PointerEvent> &pointerEvent,
+      const std::string &target) override;
+  bool ProcessMouseEvent(const std::vector<uint8_t> &data) override {
+    return true;
+  };
+  bool ProcessKeyEvent(int32_t keyCode, int32_t keyAction, int32_t repeatTime,
+                       int64_t timeStamp = 0, int64_t timeStampStart = 0,
+                       int32_t metaKey = 0, int32_t sourceDevice = 0,
+                       int32_t deviceId = 0, std::string msg = "") override;
 
-    void NotifySurfaceCreated() override;
-    void NotifySurfaceDestroyed() override;
-    void UpdateViewportConfig(const ViewportConfig& config, OHOS::Rosen::WindowSizeChangeReason reason) override;
+  void NotifySurfaceCreated() override;
+  void NotifySurfaceDestroyed() override;
+  void
+  UpdateViewportConfig(const ViewportConfig &config,
+                       OHOS::Rosen::WindowSizeChangeReason reason) override;
 
-    void UpdateConfiguration(const std::shared_ptr<OHOS::AbilityRuntime::Platform::Configuration>& config) override;
+  void UpdateConfiguration(
+      const std::shared_ptr<OHOS::AbilityRuntime::Platform::Configuration>
+          &config) override;
 
-    // Window color
-    uint32_t GetBackgroundColor() override;
-    void SetBackgroundColor(uint32_t color) override;
+  // Window color
+  uint32_t GetBackgroundColor() override;
+  void SetBackgroundColor(uint32_t color) override;
 
-    // Control filtering
-    bool GetAllComponents(NodeId nodeID, OHOS::Ace::Platform::ComponentInfo& components) override;
+  // Control filtering
+  bool
+  GetAllComponents(NodeId nodeID,
+                   OHOS::Ace::Platform::ComponentInfo &components) override;
 
-    void DumpInfo(const std::vector<std::string>& params, std::vector<std::string>& info) override;
+  void DumpInfo(const std::vector<std::string> &params,
+                std::vector<std::string> &info) override;
 
-    // Set UIContent callback for custom window animation
-    void SetNextFrameLayoutCallback(std::function<void()>&& callback) override;
+  // Set UIContent callback for custom window animation
+  void SetNextFrameLayoutCallback(std::function<void()> &&callback) override;
 
-    // Receive memory level notification
-    void NotifyMemoryLevel(int32_t level) override;
+  // Receive memory level notification
+  void NotifyMemoryLevel(int32_t level) override;
 
-    bool ProcessBasicEvent(const std::vector<TouchEvent>& touchEvents) override;
+  bool ProcessBasicEvent(const std::vector<TouchEvent> &touchEvents) override;
 
 private:
-    void InitializeInner(
-        OHOS::Rosen::Window* window, const std::string& url, napi_value storage, bool isNamedRouter);
-    void CommonInitialize(OHOS::Rosen::Window* window, const std::string& url, napi_value storage);
-    void InitializeSafeArea(const RefPtr<Platform::AceContainerSG>& container);
-    NG::SafeAreaInsets GetViewSafeAreaByType(OHOS::Rosen::AvoidAreaType type);
+  void InitializeInner(OHOS::Rosen::Window *window, const std::string &url,
+                       napi_value storage, bool isNamedRouter);
+  void CommonInitialize(OHOS::Rosen::Window *window, const std::string &url,
+                        napi_value storage);
+  void InitializeSafeArea(const RefPtr<Platform::AceContainerSG> &container);
+  NG::SafeAreaInsets GetViewSafeAreaByType(OHOS::Rosen::AvoidAreaType type);
 
-    void InitializeSubWindow();
-    void DestroyCallback() const;
+  void InitializeSubWindow();
+  void DestroyCallback() const;
 
-    void InitOnceAceInfo();
-    void InitAceInfoFromResConfig();
+  void InitOnceAceInfo();
+  void InitAceInfoFromResConfig();
 
-    std::weak_ptr<OHOS::AbilityRuntime::Platform::Context> context_;
+  std::weak_ptr<OHOS::AbilityRuntime::Platform::Context> context_;
 
-    void* runtime_ = nullptr;
-    sptr<OHOS::Rosen::Window> window_ = nullptr;
-    std::string startUrl_;
-    std::string lastConfig_;
-    int32_t instanceId_ = -1;
-    OHOS::Rosen::IOccupiedAreaChangeListener *occupiedAreaChangeListener_ = nullptr;
-    OHOS::sptr<OHOS::Rosen::IAvoidAreaChangedListener> avoidAreaChangedListener_ = nullptr;
-    OHOS::Rosen::ITouchOutsideListener* touchOutsideListener_ = nullptr;
+  void *runtime_ = nullptr;
+  sptr<OHOS::Rosen::Window> window_ = nullptr;
+  std::string startUrl_;
+  std::string lastConfig_;
+  int32_t instanceId_ = -1;
+  OHOS::Rosen::IOccupiedAreaChangeListener *occupiedAreaChangeListener_ =
+      nullptr;
+  OHOS::sptr<OHOS::Rosen::IAvoidAreaChangedListener> avoidAreaChangedListener_ =
+      nullptr;
+  OHOS::Rosen::ITouchOutsideListener *touchOutsideListener_ = nullptr;
 };
 } // namespace OHOS::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_IOS_STAGE_UI_CONTENT_IMPL_H

@@ -39,34 +39,33 @@ static constexpr const int32_t ERROR_CODE_CONNECT_FAILED = -2;
 static constexpr const int32_t ERROR_CODE_SENDMSG_FAILED = -3;
 static constexpr const int32_t ERROR_CODE_READ_FAILED = -4;
 class ManagerNative : public std::enable_shared_from_this<ManagerNative> {
-    DECLARE_DELAYED_SINGLETON(ManagerNative);
+  DECLARE_DELAYED_SINGLETON(ManagerNative);
 
 public:
-    std::shared_ptr<FwmarkClient> GetFwmarkClient();
+  std::shared_ptr<FwmarkClient> GetFwmarkClient();
 
 private:
-    std::shared_ptr<FwmarkClient> fwmarkClient_ = nullptr;
+  std::shared_ptr<FwmarkClient> fwmarkClient_ = nullptr;
 };
 
-ManagerNative::ManagerNative()
-{
-    fwmarkClient_ = std::make_shared<FwmarkClient>();
+ManagerNative::ManagerNative() {
+  fwmarkClient_ = std::make_shared<FwmarkClient>();
 }
 
-std::shared_ptr<FwmarkClient> ManagerNative::GetFwmarkClient()
-{
-    return fwmarkClient_;
+std::shared_ptr<FwmarkClient> ManagerNative::GetFwmarkClient() {
+  return fwmarkClient_;
 }
 
 ManagerNative::~ManagerNative() {}
 } // namespace
 class UnitTestFwmarkClient : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
-    std::shared_ptr<FwmarkClient> fwmarkClient = DelayedSingleton<ManagerNative>::GetInstance()->GetFwmarkClient();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
+  std::shared_ptr<FwmarkClient> fwmarkClient =
+      DelayedSingleton<ManagerNative>::GetInstance()->GetFwmarkClient();
 };
 
 void UnitTestFwmarkClient::SetUpTestCase() {}
@@ -82,14 +81,13 @@ void UnitTestFwmarkClient::TearDown() {}
  * @tc.desc: Test FwmarkClient BindSocket.
  * @tc.type: FUNC
  */
-HWTEST_F(UnitTestFwmarkClient, BindSocketTest001, TestSize.Level1)
-{
-    int32_t udpSocket = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
-    int32_t ret = fwmarkClient->BindSocket(udpSocket, NETID_FIRST);
-    NETNATIVE_LOGI("UnitTestFwmarkClient BindSocketTest001 ret=%{public}d", ret);
-    close(udpSocket);
-    udpSocket = -1;
-    EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
+HWTEST_F(UnitTestFwmarkClient, BindSocketTest001, TestSize.Level1) {
+  int32_t udpSocket = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+  int32_t ret = fwmarkClient->BindSocket(udpSocket, NETID_FIRST);
+  NETNATIVE_LOGI("UnitTestFwmarkClient BindSocketTest001 ret=%{public}d", ret);
+  close(udpSocket);
+  udpSocket = -1;
+  EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 
 /**
@@ -97,14 +95,13 @@ HWTEST_F(UnitTestFwmarkClient, BindSocketTest001, TestSize.Level1)
  * @tc.desc: Test FwmarkClient BindSocket.
  * @tc.type: FUNC
  */
-HWTEST_F(UnitTestFwmarkClient, BindSocketTest002, TestSize.Level1)
-{
-    int32_t tcpSocket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
-    int32_t ret = fwmarkClient->BindSocket(tcpSocket, NETID_SECOND);
-    NETNATIVE_LOGI("UnitTestFwmarkClient BindSocketTest002 ret=%{public}d", ret);
-    close(tcpSocket);
-    tcpSocket = -1;
-    EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
+HWTEST_F(UnitTestFwmarkClient, BindSocketTest002, TestSize.Level1) {
+  int32_t tcpSocket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+  int32_t ret = fwmarkClient->BindSocket(tcpSocket, NETID_SECOND);
+  NETNATIVE_LOGI("UnitTestFwmarkClient BindSocketTest002 ret=%{public}d", ret);
+  close(tcpSocket);
+  tcpSocket = -1;
+  EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 
 /**
@@ -112,14 +109,13 @@ HWTEST_F(UnitTestFwmarkClient, BindSocketTest002, TestSize.Level1)
  * @tc.desc: Test FwmarkClient BindSocket.
  * @tc.type: FUNC
  */
-HWTEST_F(UnitTestFwmarkClient, BindSocketTest003, TestSize.Level1)
-{
-    int32_t tcpSocket = -1;
-    int32_t ret = fwmarkClient->BindSocket(tcpSocket, NETID_SECOND);
-    NETNATIVE_LOGI("UnitTestFwmarkClient BindSocketTest002 ret=%{public}d", ret);
-    close(tcpSocket);
-    tcpSocket = -1;
-    EXPECT_EQ(ret, -1);
+HWTEST_F(UnitTestFwmarkClient, BindSocketTest003, TestSize.Level1) {
+  int32_t tcpSocket = -1;
+  int32_t ret = fwmarkClient->BindSocket(tcpSocket, NETID_SECOND);
+  NETNATIVE_LOGI("UnitTestFwmarkClient BindSocketTest002 ret=%{public}d", ret);
+  close(tcpSocket);
+  tcpSocket = -1;
+  EXPECT_EQ(ret, -1);
 }
 
 /**
@@ -127,29 +123,28 @@ HWTEST_F(UnitTestFwmarkClient, BindSocketTest003, TestSize.Level1)
  * @tc.desc: Test FwmarkClient BindSocket.
  * @tc.type: FUNC
  */
-HWTEST_F(UnitTestFwmarkClient, HandleErrorTest, TestSize.Level1)
-{
-    int32_t ret = -1;
-    int32_t sock = -1;
-    int32_t errorCode = ERROR_CODE_SOCKETFD_INVALID;
-    ret = fwmarkClient->HandleError(ret, errorCode, sock);
-    EXPECT_EQ(ret, -1);
+HWTEST_F(UnitTestFwmarkClient, HandleErrorTest, TestSize.Level1) {
+  int32_t ret = -1;
+  int32_t sock = -1;
+  int32_t errorCode = ERROR_CODE_SOCKETFD_INVALID;
+  ret = fwmarkClient->HandleError(ret, errorCode, sock);
+  EXPECT_EQ(ret, -1);
 
-    errorCode = ERROR_CODE_CONNECT_FAILED;
-    ret = fwmarkClient->HandleError(ret, errorCode, sock);
-    EXPECT_EQ(ret, -1);
+  errorCode = ERROR_CODE_CONNECT_FAILED;
+  ret = fwmarkClient->HandleError(ret, errorCode, sock);
+  EXPECT_EQ(ret, -1);
 
-    errorCode = ERROR_CODE_SENDMSG_FAILED;
-    ret = fwmarkClient->HandleError(ret, errorCode, sock);
-    EXPECT_EQ(ret, -1);
+  errorCode = ERROR_CODE_SENDMSG_FAILED;
+  ret = fwmarkClient->HandleError(ret, errorCode, sock);
+  EXPECT_EQ(ret, -1);
 
-    errorCode = ERROR_CODE_READ_FAILED;
-    ret = fwmarkClient->HandleError(ret, errorCode, sock);
-    EXPECT_EQ(ret, -1);
+  errorCode = ERROR_CODE_READ_FAILED;
+  ret = fwmarkClient->HandleError(ret, errorCode, sock);
+  EXPECT_EQ(ret, -1);
 
-    errorCode = 100;
-    ret = fwmarkClient->HandleError(ret, errorCode, sock);
-    EXPECT_EQ(ret, -1);
+  errorCode = 100;
+  ret = fwmarkClient->HandleError(ret, errorCode, sock);
+  EXPECT_EQ(ret, -1);
 }
 
 /**
@@ -157,18 +152,17 @@ HWTEST_F(UnitTestFwmarkClient, HandleErrorTest, TestSize.Level1)
  * @tc.desc: Test FwmarkNetwork CloseSocket.
  * @tc.type: FUNC
  */
-HWTEST_F(UnitTestFwmarkClient, CloseSocketTest001, TestSize.Level1)
-{
-    int32_t socket = 32;
-    int32_t ret = -1;
-    CloseSocket(nullptr, ret, NO_ERROR_CODE);
-    CloseSocket(&socket, ret, ERROR_CODE_RECVMSG_FAILED);
-    CloseSocket(&socket, ret, ERROR_CODE_SOCKETFD_INVALID);
-    CloseSocket(&socket, ret, ERROR_CODE_WRITE_FAILED);
-    CloseSocket(&socket, ret, ERROR_CODE_GETSOCKOPT_FAILED);
-    CloseSocket(&socket, ret, ERROR_CODE_SETSOCKOPT_FAILED);
-    CloseSocket(&socket, ret, ERROR_CODE_SETSOCKOPT_FAILED - 1);
-    EXPECT_EQ(socket, -1);
+HWTEST_F(UnitTestFwmarkClient, CloseSocketTest001, TestSize.Level1) {
+  int32_t socket = 32;
+  int32_t ret = -1;
+  CloseSocket(nullptr, ret, NO_ERROR_CODE);
+  CloseSocket(&socket, ret, ERROR_CODE_RECVMSG_FAILED);
+  CloseSocket(&socket, ret, ERROR_CODE_SOCKETFD_INVALID);
+  CloseSocket(&socket, ret, ERROR_CODE_WRITE_FAILED);
+  CloseSocket(&socket, ret, ERROR_CODE_GETSOCKOPT_FAILED);
+  CloseSocket(&socket, ret, ERROR_CODE_SETSOCKOPT_FAILED);
+  CloseSocket(&socket, ret, ERROR_CODE_SETSOCKOPT_FAILED - 1);
+  EXPECT_EQ(socket, -1);
 }
 
 /**
@@ -176,11 +170,10 @@ HWTEST_F(UnitTestFwmarkClient, CloseSocketTest001, TestSize.Level1)
  * @tc.desc: Test FwmarkNetwork SetMark.
  * @tc.type: FUNC
  */
-HWTEST_F(UnitTestFwmarkClient, SetMarkTest001, TestSize.Level1)
-{
-    FwmarkCommand cmd;
-    auto ret = SetMark(nullptr, &cmd);
-    EXPECT_EQ(ret, -1);
+HWTEST_F(UnitTestFwmarkClient, SetMarkTest001, TestSize.Level1) {
+  FwmarkCommand cmd;
+  auto ret = SetMark(nullptr, &cmd);
+  EXPECT_EQ(ret, -1);
 }
 
 /**
@@ -188,11 +181,10 @@ HWTEST_F(UnitTestFwmarkClient, SetMarkTest001, TestSize.Level1)
  * @tc.desc: Test FwmarkNetwork SetMark.
  * @tc.type: FUNC
  */
-HWTEST_F(UnitTestFwmarkClient, SetMarkTest002, TestSize.Level1)
-{
-    int32_t socketFd = 0;
-    auto ret = SetMark(&socketFd, nullptr);
-    EXPECT_EQ(ret, -1);
+HWTEST_F(UnitTestFwmarkClient, SetMarkTest002, TestSize.Level1) {
+  int32_t socketFd = 0;
+  auto ret = SetMark(&socketFd, nullptr);
+  EXPECT_EQ(ret, -1);
 }
 
 /**
@@ -200,13 +192,12 @@ HWTEST_F(UnitTestFwmarkClient, SetMarkTest002, TestSize.Level1)
  * @tc.desc: Test FwmarkNetwork SetMark.
  * @tc.type: FUNC
  */
-HWTEST_F(UnitTestFwmarkClient, SetMarkTest003, TestSize.Level1)
-{
-    int32_t socketFd = 1111;
-    FwmarkCommand cmd;
-    auto ret = SetMark(&socketFd, &cmd);
-    EXPECT_NE(ret, 0);
-    EXPECT_EQ(socketFd, -1);
+HWTEST_F(UnitTestFwmarkClient, SetMarkTest003, TestSize.Level1) {
+  int32_t socketFd = 1111;
+  FwmarkCommand cmd;
+  auto ret = SetMark(&socketFd, &cmd);
+  EXPECT_NE(ret, 0);
+  EXPECT_EQ(socketFd, -1);
 }
 
 /**
@@ -214,18 +205,17 @@ HWTEST_F(UnitTestFwmarkClient, SetMarkTest003, TestSize.Level1)
  * @tc.desc: Test FwmarkNetwork SetMark.
  * @tc.type: FUNC
  */
-HWTEST_F(UnitTestFwmarkClient, SetMarkTest004, TestSize.Level1)
-{
-    FwmarkCommand cmd;
-    int32_t tcpSocket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
-    int32_t ret = fwmarkClient->BindSocket(tcpSocket, NETID_SECOND);
-    ASSERT_EQ(ret, 0);
-    cmd.cmdId = FwmarkCommand::SELECT_NETWORK;
-    cmd.netId = NETID_UNSET;
-    ret = SetMark(&tcpSocket, &cmd);
-    close(tcpSocket);
-    tcpSocket = -1;
-    EXPECT_EQ(ret, 0);
+HWTEST_F(UnitTestFwmarkClient, SetMarkTest004, TestSize.Level1) {
+  FwmarkCommand cmd;
+  int32_t tcpSocket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+  int32_t ret = fwmarkClient->BindSocket(tcpSocket, NETID_SECOND);
+  ASSERT_EQ(ret, 0);
+  cmd.cmdId = FwmarkCommand::SELECT_NETWORK;
+  cmd.netId = NETID_UNSET;
+  ret = SetMark(&tcpSocket, &cmd);
+  close(tcpSocket);
+  tcpSocket = -1;
+  EXPECT_EQ(ret, 0);
 }
 
 /**
@@ -233,18 +223,17 @@ HWTEST_F(UnitTestFwmarkClient, SetMarkTest004, TestSize.Level1)
  * @tc.desc: Test FwmarkNetwork SetMark.
  * @tc.type: FUNC
  */
-HWTEST_F(UnitTestFwmarkClient, SetMarkTest005, TestSize.Level1)
-{
-    FwmarkCommand cmd;
-    int32_t tcpSocket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
-    int32_t ret = fwmarkClient->BindSocket(tcpSocket, NETID_SECOND);
-    ASSERT_EQ(ret, 0);
-    cmd.cmdId = FwmarkCommand::SELECT_NETWORK;
-    cmd.netId = 100;
-    ret = SetMark(&tcpSocket, &cmd);
-    close(tcpSocket);
-    tcpSocket = -1;
-    EXPECT_EQ(ret, 0);
+HWTEST_F(UnitTestFwmarkClient, SetMarkTest005, TestSize.Level1) {
+  FwmarkCommand cmd;
+  int32_t tcpSocket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+  int32_t ret = fwmarkClient->BindSocket(tcpSocket, NETID_SECOND);
+  ASSERT_EQ(ret, 0);
+  cmd.cmdId = FwmarkCommand::SELECT_NETWORK;
+  cmd.netId = 100;
+  ret = SetMark(&tcpSocket, &cmd);
+  close(tcpSocket);
+  tcpSocket = -1;
+  EXPECT_EQ(ret, 0);
 }
 
 /**
@@ -252,18 +241,17 @@ HWTEST_F(UnitTestFwmarkClient, SetMarkTest005, TestSize.Level1)
  * @tc.desc: Test FwmarkNetwork SetMark.
  * @tc.type: FUNC
  */
-HWTEST_F(UnitTestFwmarkClient, SetMarkTest006, TestSize.Level1)
-{
-    FwmarkCommand cmd;
-    int32_t tcpSocket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
-    int32_t ret = fwmarkClient->BindSocket(tcpSocket, NETID_SECOND);
-    ASSERT_EQ(ret, 0);
-    cmd.cmdId = FwmarkCommand::PROTECT_FROM_VPN;
-    cmd.netId = 100;
-    ret = SetMark(&tcpSocket, &cmd);
-    close(tcpSocket);
-    tcpSocket = -1;
-    EXPECT_EQ(ret, 0);
+HWTEST_F(UnitTestFwmarkClient, SetMarkTest006, TestSize.Level1) {
+  FwmarkCommand cmd;
+  int32_t tcpSocket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+  int32_t ret = fwmarkClient->BindSocket(tcpSocket, NETID_SECOND);
+  ASSERT_EQ(ret, 0);
+  cmd.cmdId = FwmarkCommand::PROTECT_FROM_VPN;
+  cmd.netId = 100;
+  ret = SetMark(&tcpSocket, &cmd);
+  close(tcpSocket);
+  tcpSocket = -1;
+  EXPECT_EQ(ret, 0);
 }
 
 /**
@@ -271,19 +259,18 @@ HWTEST_F(UnitTestFwmarkClient, SetMarkTest006, TestSize.Level1)
  * @tc.desc: Test FwmarkNetwork SetMark.
  * @tc.type: FUNC
  */
-HWTEST_F(UnitTestFwmarkClient, SetMarkTest007, TestSize.Level1)
-{
-    FwmarkCommand cmd;
-    int32_t tcpSocket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
-    int32_t ret = fwmarkClient->BindSocket(tcpSocket, NETID_SECOND);
-    ASSERT_EQ(ret, 0);
-    cmd.cmdId = FwmarkCommand::PROTECT_FROM_VPN;
-    cmd.netId = 9999;
-    ret = SetMark(&tcpSocket, &cmd);
-    close(tcpSocket);
-    tcpSocket = -1;
-    SendMessage(nullptr);
-    EXPECT_EQ(ret, 0);
+HWTEST_F(UnitTestFwmarkClient, SetMarkTest007, TestSize.Level1) {
+  FwmarkCommand cmd;
+  int32_t tcpSocket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+  int32_t ret = fwmarkClient->BindSocket(tcpSocket, NETID_SECOND);
+  ASSERT_EQ(ret, 0);
+  cmd.cmdId = FwmarkCommand::PROTECT_FROM_VPN;
+  cmd.netId = 9999;
+  ret = SetMark(&tcpSocket, &cmd);
+  close(tcpSocket);
+  tcpSocket = -1;
+  SendMessage(nullptr);
+  EXPECT_EQ(ret, 0);
 }
 
 /**
@@ -291,11 +278,10 @@ HWTEST_F(UnitTestFwmarkClient, SetMarkTest007, TestSize.Level1)
  * @tc.desc: Test FwmarkNetwork ProtectFromVpn.
  * @tc.type: FUNC
  */
-HWTEST_F(UnitTestFwmarkClient, SetMarkTest008, TestSize.Level1)
-{
-    int32_t socketFd = 1111;
-    auto ret = fwmarkClient->ProtectFromVpn(socketFd);
-    EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_ERROR);
+HWTEST_F(UnitTestFwmarkClient, SetMarkTest008, TestSize.Level1) {
+  int32_t socketFd = 1111;
+  auto ret = fwmarkClient->ProtectFromVpn(socketFd);
+  EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_ERROR);
 }
 } // namespace NetsysNative
 } // namespace OHOS

@@ -15,8 +15,8 @@
 
 #include <gtest/gtest.h>
 
-#include "dns_manager.h"
 #include "dns_config_client.h"
+#include "dns_manager.h"
 
 namespace OHOS {
 namespace nmd {
@@ -31,10 +31,10 @@ uint8_t RETRY_COUNT = 3;
 
 class DnsManagerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void DnsManagerTest::SetUpTestCase() {}
@@ -45,38 +45,39 @@ void DnsManagerTest::SetUp() {}
 
 void DnsManagerTest::TearDown() {}
 
-HWTEST_F(DnsManagerTest, InterfaceTest001, TestSize.Level1)
-{
-    DnsManager dnsManager;
-    std::vector<std::string> servers;
-    std::vector<std::string> domains;
-    int32_t ret = dnsManager.SetResolverConfig(NET_ID, BASE_TIMEOUT_MILLIS, RETRY_COUNT, servers, domains);
-    EXPECT_NE(ret, 0);
+HWTEST_F(DnsManagerTest, InterfaceTest001, TestSize.Level1) {
+  DnsManager dnsManager;
+  std::vector<std::string> servers;
+  std::vector<std::string> domains;
+  int32_t ret = dnsManager.SetResolverConfig(NET_ID, BASE_TIMEOUT_MILLIS,
+                                             RETRY_COUNT, servers, domains);
+  EXPECT_NE(ret, 0);
 
-    ret = dnsManager.GetResolverConfig(NET_ID, servers, domains, BASE_TIMEOUT_MILLIS, RETRY_COUNT);
-    EXPECT_NE(ret, 0);
+  ret = dnsManager.GetResolverConfig(NET_ID, servers, domains,
+                                     BASE_TIMEOUT_MILLIS, RETRY_COUNT);
+  EXPECT_NE(ret, 0);
 
-    ret = dnsManager.CreateNetworkCache(NET_ID);
-    EXPECT_EQ(ret, 0);
+  ret = dnsManager.CreateNetworkCache(NET_ID);
+  EXPECT_EQ(ret, 0);
 
-    dnsManager.SetDefaultNetwork(NET_ID);
+  dnsManager.SetDefaultNetwork(NET_ID);
 
-    dnsManager.ShareDnsSet(NET_ID);
+  dnsManager.ShareDnsSet(NET_ID);
 
-    dnsManager.StartDnsProxyListen();
+  dnsManager.StartDnsProxyListen();
 
-    dnsManager.StopDnsProxyListen();
+  dnsManager.StopDnsProxyListen();
 
-    dnsManager.GetDumpInfo(INFO);
+  dnsManager.GetDumpInfo(INFO);
 
-    ret = dnsManager.DestroyNetworkCache(NET_ID);
-    EXPECT_EQ(ret, 0);
+  ret = dnsManager.DestroyNetworkCache(NET_ID);
+  EXPECT_EQ(ret, 0);
 
-    std::string hostName = "www.baidu.com";
-    std::string serverName;
-    AddrInfo hints;
-    std::vector<AddrInfo> res;
-    dnsManager.GetAddrInfo(hostName, serverName, hints, NET_ID, res);
+  std::string hostName = "www.baidu.com";
+  std::string serverName;
+  AddrInfo hints;
+  std::vector<AddrInfo> res;
+  dnsManager.GetAddrInfo(hostName, serverName, hints, NET_ID, res);
 }
 } // namespace nmd
 } // namespace OHOS

@@ -21,10 +21,10 @@
 namespace OHOS::Ace {
 
 class ScheduleTask : public AceType {
-    DECLARE_ACE_TYPE(ScheduleTask, AceType);
+  DECLARE_ACE_TYPE(ScheduleTask, AceType);
 
 public:
-    virtual void OnFrame(uint64_t nanoTimestamp) = 0;
+  virtual void OnFrame(uint64_t nanoTimestamp) = 0;
 };
 
 } // namespace OHOS::Ace

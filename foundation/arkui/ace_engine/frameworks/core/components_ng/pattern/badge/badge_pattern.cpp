@@ -24,119 +24,135 @@
 
 namespace OHOS::Ace::NG {
 
-void BadgePattern::OnModifyDone()
-{
-    Pattern::OnModifyDone();
-    auto frameNode = GetHost();
-    CHECK_NULL_VOID(frameNode);
-    if (frameNode->GetChildren().empty()) {
-        return;
-    }
+void BadgePattern::OnModifyDone() {
+  Pattern::OnModifyDone();
+  auto frameNode = GetHost();
+  CHECK_NULL_VOID(frameNode);
+  if (frameNode->GetChildren().empty()) {
+    return;
+  }
 
-    auto lastFrameNode = AceType::DynamicCast<FrameNode>(frameNode->GetChildren().back());
+  auto lastFrameNode =
+      AceType::DynamicCast<FrameNode>(frameNode->GetChildren().back());
+  CHECK_NULL_VOID(lastFrameNode);
+  if (lastFrameNode->GetId() != textNodeId_) {
+    textNodeId_ = ElementRegister::GetInstance()->MakeUniqueId();
+    lastFrameNode =
+        FrameNode::GetOrCreateFrameNode(V2::TEXT_ETS_TAG, textNodeId_, []() {
+          return AceType::MakeRefPtr<TextPattern>();
+        });
     CHECK_NULL_VOID(lastFrameNode);
-    if (lastFrameNode->GetId() != textNodeId_) {
-        textNodeId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        lastFrameNode = FrameNode::GetOrCreateFrameNode(
-            V2::TEXT_ETS_TAG, textNodeId_, []() { return AceType::MakeRefPtr<TextPattern>(); });
-        CHECK_NULL_VOID(lastFrameNode);
-        lastFrameNode->MountToParent(frameNode);
+    lastFrameNode->MountToParent(frameNode);
+  }
+
+  auto textLayoutProperty =
+      lastFrameNode->GetLayoutProperty<TextLayoutProperty>();
+  CHECK_NULL_VOID(textLayoutProperty);
+  auto layoutProperty = frameNode->GetLayoutProperty<BadgeLayoutProperty>();
+  CHECK_NULL_VOID(layoutProperty);
+  auto badgeCount = layoutProperty->GetBadgeCount();
+  auto badgeValue = layoutProperty->GetBadgeValue();
+  bool badgeVisible = false;
+  if (badgeCount.has_value()) {
+    if (badgeCount.value() > 0) {
+      const int32_t maxCountNum = 99;
+      auto badgeMaxCount =
+          layoutProperty->GetBadgeMaxCount().value_or(maxCountNum);
+      auto maxCount = badgeMaxCount;
+      if (badgeCount.value() > maxCount) {
+        badgeCount.value() = maxCount;
+        textLayoutProperty->UpdateContent(std::to_string(badgeCount.value()) +
+                                          "+");
+      } else {
+        textLayoutProperty->UpdateContent(std::to_string(badgeCount.value()));
+      }
+      badgeVisible = true;
+    } else {
+      textLayoutProperty->ResetContent();
     }
+  }
 
-    auto textLayoutProperty = lastFrameNode->GetLayoutProperty<TextLayoutProperty>();
-    CHECK_NULL_VOID(textLayoutProperty);
-    auto layoutProperty = frameNode->GetLayoutProperty<BadgeLayoutProperty>();
-    CHECK_NULL_VOID(layoutProperty);
-    auto badgeCount = layoutProperty->GetBadgeCount();
-    auto badgeValue = layoutProperty->GetBadgeValue();
-    bool badgeVisible = false;
-    if (badgeCount.has_value()) {
-        if (badgeCount.value() > 0) {
-            const int32_t maxCountNum = 99;
-            auto badgeMaxCount = layoutProperty->GetBadgeMaxCount().value_or(maxCountNum);
-            auto maxCount = badgeMaxCount;
-            if (badgeCount.value() > maxCount) {
-                badgeCount.value() = maxCount;
-                textLayoutProperty->UpdateContent(std::to_string(badgeCount.value()) + "+");
-            } else {
-                textLayoutProperty->UpdateContent(std::to_string(badgeCount.value()));
-            }
-            badgeVisible = true;
-        } else {
-            textLayoutProperty->ResetContent();
-        }
+  if (layoutProperty->GetBadgeFontWeight().has_value()) {
+    textLayoutProperty->UpdateFontWeight(
+        layoutProperty->GetBadgeFontWeightValue());
+  }
+
+  if (badgeValue.has_value()) {
+    textLayoutProperty->UpdateContent(badgeValue.value());
+    if (badgeValue.value().empty()) {
+      textLayoutProperty->UpdateContent(" ");
     }
+    badgeVisible = true;
+  }
+  auto circleSize = layoutProperty->GetBadgeCircleSize();
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto badgeTheme = pipeline->GetTheme<BadgeTheme>();
+  CHECK_NULL_VOID(badgeTheme);
+  Dimension width = layoutProperty->GetBadgeBorderWidthValue(
+      badgeTheme->GetBadgeBorderWidth());
+  if (LessOrEqual(circleSize->ConvertToPx(), 0)) {
+    badgeVisible = true;
+    width.Reset();
+  }
+  auto badgeTextColor = layoutProperty->GetBadgeTextColor();
+  textLayoutProperty->UpdateTextColor(badgeTextColor.value());
 
-    if (layoutProperty->GetBadgeFontWeight().has_value()) {
-        textLayoutProperty->UpdateFontWeight(layoutProperty->GetBadgeFontWeightValue());
-    }
+  auto badgeFontSize = layoutProperty->GetBadgeFontSize();
+  if (badgeFontSize.has_value()) {
+    textLayoutProperty->UpdateFontSize(badgeFontSize.value());
+  }
 
-    if (badgeValue.has_value()) {
-        textLayoutProperty->UpdateContent(badgeValue.value());
-        if (badgeValue.value().empty()) {
-            textLayoutProperty->UpdateContent(" ");
-        }
-        badgeVisible = true;
-    }
-    auto circleSize = layoutProperty->GetBadgeCircleSize();
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto badgeTheme = pipeline->GetTheme<BadgeTheme>();
-    CHECK_NULL_VOID(badgeTheme);
-    Dimension width = layoutProperty->GetBadgeBorderWidthValue(badgeTheme->GetBadgeBorderWidth());
-    if (LessOrEqual(circleSize->ConvertToPx(), 0)) {
-        badgeVisible = true;
-        width.Reset();
-    }
-    auto badgeTextColor = layoutProperty->GetBadgeTextColor();
-    textLayoutProperty->UpdateTextColor(badgeTextColor.value());
+  textLayoutProperty->UpdateMaxLines(1);
+  textLayoutProperty->UpdateTextAlign(TextAlign::CENTER);
 
-    auto badgeFontSize = layoutProperty->GetBadgeFontSize();
-    if (badgeFontSize.has_value()) {
-        textLayoutProperty->UpdateFontSize(badgeFontSize.value());
-    }
+  BorderWidthProperty borderWidth;
+  borderWidth.SetBorderWidth(width);
+  textLayoutProperty->UpdateBorderWidth(borderWidth);
+  auto badgeColor = layoutProperty->GetBadgeColorValue();
+  auto textRenderContext = lastFrameNode->GetRenderContext();
+  textRenderContext->SetVisible(badgeVisible);
+  textRenderContext->UpdateBackgroundColor(badgeColor);
 
-    textLayoutProperty->UpdateMaxLines(1);
-    textLayoutProperty->UpdateTextAlign(TextAlign::CENTER);
-
-    BorderWidthProperty borderWidth;
-    borderWidth.SetBorderWidth(width);
-    textLayoutProperty->UpdateBorderWidth(borderWidth);
-    auto badgeColor = layoutProperty->GetBadgeColorValue();
-    auto textRenderContext = lastFrameNode->GetRenderContext();
-    textRenderContext->SetVisible(badgeVisible);
-    textRenderContext->UpdateBackgroundColor(badgeColor);
-
-    Color color = layoutProperty->GetBadgeBorderColorValue(badgeTheme->GetBadgeBorderColor());
-    BorderColorProperty borderColor;
-    borderColor.SetColor(color);
-    textRenderContext->UpdateBorderColor(borderColor);
-    lastFrameNode->MarkModifyDone();
+  Color color = layoutProperty->GetBadgeBorderColorValue(
+      badgeTheme->GetBadgeBorderColor());
+  BorderColorProperty borderColor;
+  borderColor.SetColor(color);
+  textRenderContext->UpdateBorderColor(borderColor);
+  lastFrameNode->MarkModifyDone();
 }
 
-void BadgePattern::DumpInfo()
-{
-    auto layoutProperty = GetLayoutProperty<BadgeLayoutProperty>();
-    auto badgeCount = layoutProperty->GetBadgeCount();
-    auto badgeValue = layoutProperty->GetBadgeValue();
-    auto circleSize = layoutProperty->GetBadgeCircleSize();
-    auto badgeTextColor = layoutProperty->GetBadgeTextColor();
-    auto badgeFontSize = layoutProperty->GetBadgeFontSize();
-    if (badgeCount.has_value()) {
-        const int32_t maxCountNum = 99;
-        auto badgeMaxCount = layoutProperty->GetBadgeMaxCount().value_or(maxCountNum);
-        DumpLog::GetInstance().AddDesc(std::string("badgeCount: ").append(std::to_string(badgeCount.value())));
-        DumpLog::GetInstance().AddDesc(std::string("badgeMaxCount: ").append(std::to_string(badgeMaxCount)));
+void BadgePattern::DumpInfo() {
+  auto layoutProperty = GetLayoutProperty<BadgeLayoutProperty>();
+  auto badgeCount = layoutProperty->GetBadgeCount();
+  auto badgeValue = layoutProperty->GetBadgeValue();
+  auto circleSize = layoutProperty->GetBadgeCircleSize();
+  auto badgeTextColor = layoutProperty->GetBadgeTextColor();
+  auto badgeFontSize = layoutProperty->GetBadgeFontSize();
+  if (badgeCount.has_value()) {
+    const int32_t maxCountNum = 99;
+    auto badgeMaxCount =
+        layoutProperty->GetBadgeMaxCount().value_or(maxCountNum);
+    DumpLog::GetInstance().AddDesc(
+        std::string("badgeCount: ").append(std::to_string(badgeCount.value())));
+    DumpLog::GetInstance().AddDesc(
+        std::string("badgeMaxCount: ").append(std::to_string(badgeMaxCount)));
+  }
+  if (badgeValue.has_value()) {
+    if (badgeValue.value().empty()) {
+      DumpLog::GetInstance().AddDesc(std::string("badgeValue is empty"));
+    } else {
+      DumpLog::GetInstance().AddDesc(
+          std::string("badgeValue: ").append(badgeValue.value()));
     }
-    if (badgeValue.has_value()) {
-        if (badgeValue.value().empty()) {
-            DumpLog::GetInstance().AddDesc(std::string("badgeValue is empty"));
-        } else {
-            DumpLog::GetInstance().AddDesc(std::string("badgeValue: ").append(badgeValue.value()));
-        }
-    }
-    DumpLog::GetInstance().AddDesc(std::string("badgeTextColor: ").append(badgeTextColor.value().ToString()));
-    DumpLog::GetInstance().AddDesc(std::string("circleSize: ").append(std::to_string(circleSize->ConvertToPx())));
-    DumpLog::GetInstance().AddDesc(std::string("badgeFontSize: ").append(badgeFontSize.value().ToString()));
+  }
+  DumpLog::GetInstance().AddDesc(
+      std::string("badgeTextColor: ")
+          .append(badgeTextColor.value().ToString()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("circleSize: ")
+          .append(std::to_string(circleSize->ConvertToPx())));
+  DumpLog::GetInstance().AddDesc(
+      std::string("badgeFontSize: ").append(badgeFontSize.value().ToString()));
 }
 } // namespace OHOS::Ace::NG

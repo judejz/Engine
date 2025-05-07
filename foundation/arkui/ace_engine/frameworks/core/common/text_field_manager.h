@@ -26,43 +26,41 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT TextFieldManager : public ManagerInterface {
-    DECLARE_ACE_TYPE(TextFieldManager, ManagerInterface);
+  DECLARE_ACE_TYPE(TextFieldManager, ManagerInterface);
 
 public:
-    TextFieldManager() = default;
-    ~TextFieldManager() override = default;
+  TextFieldManager() = default;
+  ~TextFieldManager() override = default;
 
-    void SetClickPosition(const Offset& position) override;
-    const Offset& GetClickPosition() override;
-    void MovePage(int32_t pageId, const Offset& rootRect, double offsetHeight) override;
-    void SetScrollElement(int32_t pageId, const WeakPtr<ScrollElement>& scrollElement) override;
-    void RemovePageId(int32_t pageId) override;
+  void SetClickPosition(const Offset &position) override;
+  const Offset &GetClickPosition() override;
+  void MovePage(int32_t pageId, const Offset &rootRect,
+                double offsetHeight) override;
+  void SetScrollElement(int32_t pageId,
+                        const WeakPtr<ScrollElement> &scrollElement) override;
+  void RemovePageId(int32_t pageId) override;
 
-    WeakPtr<RenderTextField>& GetOnFocusTextField()
-    {
-        return onFocusTextField_;
-    }
+  WeakPtr<RenderTextField> &GetOnFocusTextField() { return onFocusTextField_; }
 
-    void SetOnFocusTextField(const WeakPtr<RenderTextField>& onFocusTextField)
-    {
-        onFocusTextField_ = onFocusTextField;
-    }
+  void SetOnFocusTextField(const WeakPtr<RenderTextField> &onFocusTextField) {
+    onFocusTextField_ = onFocusTextField;
+  }
 
-    void ClearOnFocusTextField();
+  void ClearOnFocusTextField();
 
-    bool ResetSlidingPanelParentHeight();
+  bool ResetSlidingPanelParentHeight();
 
-    bool UpdatePanelForVirtualKeyboard(double offsetY, double fullHeight);
-    void SetHeight(float height);
+  bool UpdatePanelForVirtualKeyboard(double offsetY, double fullHeight);
+  void SetHeight(float height);
 
-    float GetHeight() const;
+  float GetHeight() const;
 
 private:
-    bool hasMove_ = false;
-    Offset position_;
-    float height_ = 0.0f;
-    std::unordered_map<int32_t, WeakPtr<ScrollElement>> scrollMap_;
-    WeakPtr<RenderTextField> onFocusTextField_;
+  bool hasMove_ = false;
+  Offset position_;
+  float height_ = 0.0f;
+  std::unordered_map<int32_t, WeakPtr<ScrollElement>> scrollMap_;
+  WeakPtr<RenderTextField> onFocusTextField_;
 };
 
 } // namespace OHOS::Ace

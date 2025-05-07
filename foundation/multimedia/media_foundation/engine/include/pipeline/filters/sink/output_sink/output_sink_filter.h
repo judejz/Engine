@@ -27,38 +27,40 @@ namespace Pipeline {
 using MediaSink = OHOS::Media::Plugin::MediaSink;
 class OutputSinkFilter : public FilterBase {
 public:
-    explicit OutputSinkFilter(std::string name);
-    ~OutputSinkFilter() override;
+  explicit OutputSinkFilter(std::string name);
+  ~OutputSinkFilter() override;
 
-    void Init(EventReceiver *receiver, FilterCallback *callback) override;
+  void Init(EventReceiver *receiver, FilterCallback *callback) override;
 
-    bool Negotiate(const std::string &inPort,
-                   const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                   Plugin::Capability& negotiatedCap,
-                   const Plugin::Meta& upstreamParams,
-                   Plugin::Meta& downstreamParams) override;
+  bool Negotiate(const std::string &inPort,
+                 const std::shared_ptr<const Plugin::Capability> &upstreamCap,
+                 Plugin::Capability &negotiatedCap,
+                 const Plugin::Meta &upstreamParams,
+                 Plugin::Meta &downstreamParams) override;
 
-    bool Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                   Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
+  bool Configure(const std::string &inPort,
+                 const std::shared_ptr<const Plugin::Meta> &upstreamMeta,
+                 Plugin::Meta &upstreamParams,
+                 Plugin::Meta &downstreamParams) override;
 
-    ErrorCode Prepare() override;
-    ErrorCode Start() override;
-    ErrorCode Stop() override;
-    ErrorCode SetSink(const MediaSink& sink);
-    ErrorCode PushData(const std::string &inPort, const AVBufferPtr& buffer, int64_t offset) override;
+  ErrorCode Prepare() override;
+  ErrorCode Start() override;
+  ErrorCode Stop() override;
+  ErrorCode SetSink(const MediaSink &sink);
+  ErrorCode PushData(const std::string &inPort, const AVBufferPtr &buffer,
+                     int64_t offset) override;
 
 private:
-    ErrorCode ConfigureToPreparePlugin();
+  ErrorCode ConfigureToPreparePlugin();
 
-    std::shared_ptr<Plugin::OutputSink> plugin_;
-    Plugin::ProtocolType protocolType_ {Plugin::ProtocolType::UNKNOWN};
-    int64_t currentPos_ {0};
-    MediaSink sink_ {Plugin::ProtocolType::UNKNOWN};
-    bool bufferEos_ {true};
+  std::shared_ptr<Plugin::OutputSink> plugin_;
+  Plugin::ProtocolType protocolType_{Plugin::ProtocolType::UNKNOWN};
+  int64_t currentPos_{0};
+  MediaSink sink_{Plugin::ProtocolType::UNKNOWN};
+  bool bufferEos_{true};
 };
-} // Pipeline
-} // Media
-} // OHOS
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS
 #endif
 #endif // HISTREAMER_PIPELINE_OUTPUT_SINK_FILTER_H
-

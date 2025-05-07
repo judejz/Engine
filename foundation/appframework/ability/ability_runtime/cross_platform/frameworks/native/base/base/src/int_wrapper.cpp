@@ -21,45 +21,42 @@ IINTERFACE_IMPL_1(Integer, Object, IInteger);
 
 ErrCode Integer::GetValue(int &value) /* [out] */
 {
-    VALIDATE_NOT_NULL(&value);
+  VALIDATE_NOT_NULL(&value);
 
-    value = value_;
-    return ERR_OK;
+  value = value_;
+  return ERR_OK;
 }
 
 bool Integer::Equals(IObject &other) /* [in] */
 {
-    Integer *otherObj = static_cast<Integer *>(IInteger::Query(&other));
-    return otherObj != nullptr && otherObj->value_ == value_;
+  Integer *otherObj = static_cast<Integer *>(IInteger::Query(&other));
+  return otherObj != nullptr && otherObj->value_ == value_;
 }
 
-std::string Integer::ToString()
-{
-    return std::to_string(value_);
-}
+std::string Integer::ToString() { return std::to_string(value_); }
 
 sptr<IInteger> Integer::Box(int value) /* [in] */
 {
-    sptr<IInteger> object = new Integer(value);
-    return object;
+  sptr<IInteger> object = new Integer(value);
+  return object;
 }
 
 int Integer::Unbox(IInteger *object) /* [in] */
 {
-    int value;
-    object->GetValue(value);
-    return value;
+  int value;
+  object->GetValue(value);
+  return value;
 }
 
 sptr<IInteger> Integer::Parse(const std::string &str) /* [in] */
 {
-    sptr<IInteger> object;
-    std::size_t idx;
-    int value = std::stoi(str, &idx);
-    if (idx != 0) {
-        object = new Integer(value);
-    }
-    return object;
+  sptr<IInteger> object;
+  std::size_t idx;
+  int value = std::stoi(str, &idx);
+  if (idx != 0) {
+    object = new Integer(value);
+  }
+  return object;
 }
-}  // namespace AAFwk
-}  // namespace OHOS
+} // namespace AAFwk
+} // namespace OHOS

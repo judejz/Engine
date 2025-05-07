@@ -27,19 +27,19 @@
 namespace OHOS {
 namespace Rosen {
 struct RSWindowAnimationTarget : Parcelable {
-    [[nodiscard]] static RSWindowAnimationTarget* Unmarshalling(Parcel& parcel);
+  [[nodiscard]] static RSWindowAnimationTarget *Unmarshalling(Parcel &parcel);
 
-    bool Marshalling(Parcel& parcel) const override;
+  bool Marshalling(Parcel &parcel) const override;
 
-    bool ReadFromParcel(Parcel& parcel);
+  bool ReadFromParcel(Parcel &parcel);
 
-    std::string bundleName_;
-    std::string abilityName_;
-    RRect windowBounds_;
-    std::shared_ptr<RSNode> surfaceNode_;
-    uint32_t windowId_ { 0 };
-    uint64_t displayId_ { 0 };
-    int32_t missionId_ { 0 };
+  std::string bundleName_;
+  std::string abilityName_;
+  RRect windowBounds_;
+  std::shared_ptr<RSNode> surfaceNode_;
+  uint32_t windowId_{0};
+  uint64_t displayId_{0};
+  int32_t missionId_{0};
 };
 } // namespace Rosen
 } // namespace OHOS

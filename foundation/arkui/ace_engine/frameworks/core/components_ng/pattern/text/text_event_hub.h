@@ -24,40 +24,36 @@
 
 namespace OHOS::Ace::NG {
 class TextEventHub : public EventHub {
-    DECLARE_ACE_TYPE(TextEventHub, EventHub)
+  DECLARE_ACE_TYPE(TextEventHub, EventHub)
 
 public:
-    TextEventHub() = default;
-    ~TextEventHub() override = default;
+  TextEventHub() = default;
+  ~TextEventHub() override = default;
 
-    void SetOnCopy(std::function<void(const std::string&)>&& func)
-    {
-        onCopy_ = std::move(func);
-    }
+  void SetOnCopy(std::function<void(const std::string &)> &&func) {
+    onCopy_ = std::move(func);
+  }
 
-    void FireOnCopy(const std::string& value)
-    {
-        if (onCopy_) {
-            onCopy_(value);
-        }
+  void FireOnCopy(const std::string &value) {
+    if (onCopy_) {
+      onCopy_(value);
     }
+  }
 
-    void SetOnSelectionChange(std::function<void(int32_t, int32_t)>&& func)
-    {
-        onSelectionChange_ = std::move(func);
-    }
+  void SetOnSelectionChange(std::function<void(int32_t, int32_t)> &&func) {
+    onSelectionChange_ = std::move(func);
+  }
 
-    void FireOnSelectionChange(int32_t selectionStart, int32_t selectionEnd)
-    {
-        if (onSelectionChange_) {
-            onSelectionChange_(selectionStart, selectionEnd);
-        }
+  void FireOnSelectionChange(int32_t selectionStart, int32_t selectionEnd) {
+    if (onSelectionChange_) {
+      onSelectionChange_(selectionStart, selectionEnd);
     }
+  }
 
 private:
-    std::function<void(const std::string&)> onCopy_;
-    std::function<void(int32_t, int32_t)> onSelectionChange_;
-    ACE_DISALLOW_COPY_AND_MOVE(TextEventHub);
+  std::function<void(const std::string &)> onCopy_;
+  std::function<void(int32_t, int32_t)> onSelectionChange_;
+  ACE_DISALLOW_COPY_AND_MOVE(TextEventHub);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_TEXT_EVENT_HUB_H

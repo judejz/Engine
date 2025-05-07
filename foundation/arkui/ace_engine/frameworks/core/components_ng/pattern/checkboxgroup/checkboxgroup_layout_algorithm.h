@@ -24,28 +24,29 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT CheckBoxGroupLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(CheckBoxGroupLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(CheckBoxGroupLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    CheckBoxGroupLayoutAlgorithm() = default;
+  CheckBoxGroupLayoutAlgorithm() = default;
 
-    ~CheckBoxGroupLayoutAlgorithm() override = default;
+  ~CheckBoxGroupLayoutAlgorithm() override = default;
 
-    void OnReset() override {}
+  void OnReset() override {}
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
 private:
-    float defaultWidth_ = 0.0f;
-    float defaultHeight_ = 0.0f;
-    float horizontalPadding_ = 0.0f;
-    float verticalPadding_ = 0.0f;
-    Dimension defaultPaddingSize_;
+  float defaultWidth_ = 0.0f;
+  float defaultHeight_ = 0.0f;
+  float horizontalPadding_ = 0.0f;
+  float verticalPadding_ = 0.0f;
+  Dimension defaultPaddingSize_;
 
-    void InitializeParam();
+  void InitializeParam();
 
-    ACE_DISALLOW_COPY_AND_MOVE(CheckBoxGroupLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(CheckBoxGroupLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

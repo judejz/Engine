@@ -21,65 +21,37 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT SvgShape : public AceType {
-    DECLARE_ACE_TYPE(SvgShape, AceType);
+  DECLARE_ACE_TYPE(SvgShape, AceType);
 
 public:
-    void SetOpacity(double opacity)
-    {
-        opacity_ = opacity;
-    }
+  void SetOpacity(double opacity) { opacity_ = opacity; }
 
-    double GetOpacity() const
-    {
-        return opacity_;
-    }
+  double GetOpacity() const { return opacity_; }
 
-    void SetFillState(const FillState& fillState)
-    {
-        fillState_ = fillState;
-    }
+  void SetFillState(const FillState &fillState) { fillState_ = fillState; }
 
-    const FillState& GetFillState() const
-    {
-        return fillState_;
-    }
+  const FillState &GetFillState() const { return fillState_; }
 
-    void SetStrokeState(const StrokeState& strokeState)
-    {
-        strokeState_ = strokeState;
-    }
+  void SetStrokeState(const StrokeState &strokeState) {
+    strokeState_ = strokeState;
+  }
 
-    const StrokeState& GetStrokeState() const
-    {
-        return strokeState_;
-    }
+  const StrokeState &GetStrokeState() const { return strokeState_; }
 
-    void SetTextStyle(const SvgTextStyle& textStyle)
-    {
-        textStyle_ = textStyle;
-    }
+  void SetTextStyle(const SvgTextStyle &textStyle) { textStyle_ = textStyle; }
 
-    const SvgTextStyle& GetTextStyle() const
-    {
-        return textStyle_;
-    }
+  const SvgTextStyle &GetTextStyle() const { return textStyle_; }
 
-    void SetTransform(const std::string& transform)
-    {
-        transform_ = transform;
-    }
+  void SetTransform(const std::string &transform) { transform_ = transform; }
 
-    const std::string& GetTransform() const
-    {
-        return transform_;
-    }
+  const std::string &GetTransform() const { return transform_; }
 
 protected:
-    double opacity_ = 1.0;
-    std::string transform_;
-    FillState fillState_;
-    StrokeState strokeState_;
-    SvgTextStyle textStyle_;
+  double opacity_ = 1.0;
+  std::string transform_;
+  FillState fillState_;
+  StrokeState strokeState_;
+  SvgTextStyle textStyle_;
 };
 
 } // namespace OHOS::Ace

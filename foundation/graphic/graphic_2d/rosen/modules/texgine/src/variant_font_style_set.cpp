@@ -15,110 +15,104 @@
 
 #include "variant_font_style_set.h"
 
-#include "texgine_exception.h"
 #include "texgine/utils/exlog.h"
+#include "texgine_exception.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-VariantFontStyleSet::VariantFontStyleSet(const std::shared_ptr<TexgineFontStyleSet> &tfss) noexcept(true): tfss_(tfss)
-{
-}
-
-VariantFontStyleSet::VariantFontStyleSet(const std::shared_ptr<DynamicFontStyleSet> &dfss) noexcept(true): dfss_(dfss)
-{
-}
+VariantFontStyleSet::VariantFontStyleSet(
+    const std::shared_ptr<TexgineFontStyleSet> &tfss) noexcept(true)
+    : tfss_(tfss) {}
 
 VariantFontStyleSet::VariantFontStyleSet(
-    std::shared_ptr<TexgineFontStyleSet> &tfss) noexcept(true): tfss_(std::move(tfss))
-{
-}
+    const std::shared_ptr<DynamicFontStyleSet> &dfss) noexcept(true)
+    : dfss_(dfss) {}
 
 VariantFontStyleSet::VariantFontStyleSet(
-    std::shared_ptr<DynamicFontStyleSet> &dfss) noexcept(true): dfss_(std::move(dfss))
-{
+    std::shared_ptr<TexgineFontStyleSet> &tfss) noexcept(true)
+    : tfss_(std::move(tfss)) {}
+
+VariantFontStyleSet::VariantFontStyleSet(
+    std::shared_ptr<DynamicFontStyleSet> &dfss) noexcept(true)
+    : dfss_(std::move(dfss)) {}
+
+VariantFontStyleSet::VariantFontStyleSet(std::nullptr_t) noexcept(true) {}
+
+std::shared_ptr<TexgineFontStyleSet>
+VariantFontStyleSet::TryToTexgineFontStyleSet() const noexcept(false) {
+  CheckPointer(true);
+  return tfss_;
 }
 
-VariantFontStyleSet::VariantFontStyleSet(std::nullptr_t) noexcept(true)
-{
+std::shared_ptr<DynamicFontStyleSet>
+VariantFontStyleSet::TryToDynamicFontStyleSet() const noexcept(false) {
+  CheckPointer(true);
+  return dfss_;
 }
 
-std::shared_ptr<TexgineFontStyleSet> VariantFontStyleSet::TryToTexgineFontStyleSet() const noexcept(false)
-{
-    CheckPointer(true);
-    return tfss_;
+int VariantFontStyleSet::Count() {
+  CheckPointer();
+  if (tfss_) {
+    return tfss_->Count();
+  }
+
+  if (dfss_) {
+    return dfss_->Count();
+  }
+
+  return 0;
 }
 
-std::shared_ptr<DynamicFontStyleSet> VariantFontStyleSet::TryToDynamicFontStyleSet() const noexcept(false)
-{
-    CheckPointer(true);
-    return dfss_;
+void VariantFontStyleSet::GetStyle(int index,
+                                   std::shared_ptr<TexgineFontStyle> style,
+                                   std::shared_ptr<TexgineString> name) {
+  CheckPointer();
+  if (tfss_) {
+    return tfss_->GetStyle(index, style, name);
+  }
+
+  if (dfss_) {
+    return dfss_->GetStyle(index, style, name);
+  }
 }
 
-int VariantFontStyleSet::Count()
-{
-    CheckPointer();
-    if (tfss_) {
-        return tfss_->Count();
-    }
+std::shared_ptr<TexgineTypeface>
+VariantFontStyleSet::CreateTypeface(int index) {
+  CheckPointer();
+  if (tfss_) {
+    return tfss_->CreateTypeface(index);
+  }
 
-    if (dfss_) {
-        return dfss_->Count();
-    }
+  if (dfss_) {
+    return dfss_->CreateTypeface(index);
+  }
 
-    return 0;
+  return nullptr;
 }
 
-void VariantFontStyleSet::GetStyle(int index, std::shared_ptr<TexgineFontStyle> style,
-    std::shared_ptr<TexgineString> name)
-{
-    CheckPointer();
-    if (tfss_) {
-        return tfss_->GetStyle(index, style, name);
-    }
+std::shared_ptr<TexgineTypeface>
+VariantFontStyleSet::MatchStyle(std::shared_ptr<TexgineFontStyle> pattern) {
+  CheckPointer();
+  if (tfss_) {
+    return tfss_->MatchStyle(pattern);
+  }
 
-    if (dfss_) {
-        return dfss_->GetStyle(index, style, name);
-    }
+  if (dfss_) {
+    return dfss_->MatchStyle(pattern);
+  }
+
+  return nullptr;
 }
 
-std::shared_ptr<TexgineTypeface> VariantFontStyleSet::CreateTypeface(int index)
-{
-    CheckPointer();
-    if (tfss_) {
-        return tfss_->CreateTypeface(index);
-    }
+void VariantFontStyleSet::CheckPointer(bool nullable) const noexcept(false) {
+  if (!nullable && tfss_ == nullptr && dfss_ == nullptr) {
+    throw TEXGINE_EXCEPTION(NULLPTR);
+  }
 
-    if (dfss_) {
-        return dfss_->CreateTypeface(index);
-    }
-
-    return nullptr;
-}
-
-std::shared_ptr<TexgineTypeface> VariantFontStyleSet::MatchStyle(std::shared_ptr<TexgineFontStyle> pattern)
-{
-    CheckPointer();
-    if (tfss_) {
-        return tfss_->MatchStyle(pattern);
-    }
-
-    if (dfss_) {
-        return dfss_->MatchStyle(pattern);
-    }
-
-    return nullptr;
-}
-
-void VariantFontStyleSet::CheckPointer(bool nullable) const noexcept(false)
-{
-    if (!nullable && tfss_ == nullptr && dfss_ == nullptr) {
-        throw TEXGINE_EXCEPTION(NULLPTR);
-    }
-
-    if (tfss_ != nullptr && dfss_ != nullptr) {
-        throw TEXGINE_EXCEPTION(ERROR_STATUS);
-    }
+  if (tfss_ != nullptr && dfss_ != nullptr) {
+    throw TEXGINE_EXCEPTION(ERROR_STATUS);
+  }
 }
 } // namespace TextEngine
 } // namespace Rosen

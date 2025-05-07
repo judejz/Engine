@@ -24,20 +24,22 @@
 
 namespace OHOS::Ace::V2 {
 class RosenRenderPatternLock final : public RenderPatternLock {
-    DECLARE_ACE_TYPE(RosenRenderPatternLock, RenderPatternLock);
+  DECLARE_ACE_TYPE(RosenRenderPatternLock, RenderPatternLock);
 
 public:
-    RosenRenderPatternLock() = default;
-    ~RosenRenderPatternLock() override = default;
-    void Paint(RenderContext& context, const Offset& offset) override;
+  RosenRenderPatternLock() = default;
+  ~RosenRenderPatternLock() override = default;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
 #ifndef USE_ROSEN_DRAWING
-    void PaintLockCircle(SkCanvas* canvas, const Offset& offset, int16_t x, int16_t y);
-    void PaintLockLine(SkCanvas* canvas, const Offset& offset);
+  void PaintLockCircle(SkCanvas *canvas, const Offset &offset, int16_t x,
+                       int16_t y);
+  void PaintLockLine(SkCanvas *canvas, const Offset &offset);
 #else
-    void PaintLockCircle(RSCanvas* canvas, const Offset& offset, int16_t x, int16_t y);
-    void PaintLockLine(RSCanvas* canvas, const Offset& offset);
+  void PaintLockCircle(RSCanvas *canvas, const Offset &offset, int16_t x,
+                       int16_t y);
+  void PaintLockLine(RSCanvas *canvas, const Offset &offset);
 #endif
 };
 } // namespace OHOS::Ace::V2

@@ -32,48 +32,48 @@ class Archive;
 
 struct Image final {
 public:
-    static constexpr size_t maxSize = 600 * 1024 * 1024; // NOLINT
+  static constexpr size_t maxSize = 600 * 1024 * 1024; // NOLINT
 
 public:
-    explicit Image() = default;
+  explicit Image() = default;
 
-    void Serialize(Archive& archive);
-    bool IsValid() const;
+  void Serialize(Archive &archive);
+  bool IsValid() const;
 
 public:
-    std::vector<uint8_t> data;
-    uint64_t parcelSkipBytes = 0u;
-    int32_t dmaWidth = 0;
-    int32_t dmaHeight = 0;
-    int32_t dmaStride = 0;
-    int32_t dmaFormat = 0;
-    uint64_t dmaUsage = 0u;
-    size_t dmaSize = 0u;
+  std::vector<uint8_t> data;
+  uint64_t parcelSkipBytes = 0u;
+  int32_t dmaWidth = 0;
+  int32_t dmaHeight = 0;
+  int32_t dmaStride = 0;
+  int32_t dmaFormat = 0;
+  uint64_t dmaUsage = 0u;
+  size_t dmaSize = 0u;
 };
 
 class RSB_EXPORT ImageCache final {
 public:
-    static uint64_t New();
-    static bool Add(uint64_t id, Image&& image);
-    static bool Exists(uint64_t id);
-    static Image* Get(uint64_t id);
-    static size_t Size();
-    static void Reset();
+  static uint64_t New();
+  static bool Add(uint64_t id, Image &&image);
+  static bool Exists(uint64_t id);
+  static Image *Get(uint64_t id);
+  static size_t Size();
+  static void Reset();
 
-    static std::string Dump();
+  static std::string Dump();
 
-    static void Serialize(Archive& archive);
-    static void Deserialize(Archive& archive);
+  static void Serialize(Archive &archive);
+  static void Deserialize(Archive &archive);
 
-    // deprecated
-    static void Serialize(FILE* file);
-    static void Deserialize(FILE* file);
-    static void Serialize(std::stringstream& stream);
-    static void Deserialize(std::stringstream& stream);
+  // deprecated
+  static void Serialize(FILE *file);
+  static void Deserialize(FILE *file);
+  static void Serialize(std::stringstream &stream);
+  static void Deserialize(std::stringstream &stream);
 
 private:
-    static std::mutex mutex_;
-    static std::map<uint64_t, Image> cache_;
+  static std::mutex mutex_;
+  static std::map<uint64_t, Image> cache_;
 };
 
 } // namespace OHOS::Rosen

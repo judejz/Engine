@@ -20,24 +20,22 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> ShapeContainerComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<ShapeContainerElement>();
+RefPtr<Element> ShapeContainerComponent::CreateElement() {
+  return AceType::MakeRefPtr<ShapeContainerElement>();
 }
 
-RefPtr<RenderNode> ShapeContainerComponent::CreateRenderNode()
-{
-    return RenderShapeContainer::Create();
+RefPtr<RenderNode> ShapeContainerComponent::CreateRenderNode() {
+  return RenderShapeContainer::Create();
 }
 
-void ShapeContainerComponent::InheritShapeStyle(const FillState& fillState, const StrokeState& strokeState,
-    bool antiAlias)
-{
-    fillState_.Inherit(fillState);
-    strokeState_.Inherit(strokeState);
-    if (!antiAlias_.first) {
-        antiAlias_.second = antiAlias;
-    }
+void ShapeContainerComponent::InheritShapeStyle(const FillState &fillState,
+                                                const StrokeState &strokeState,
+                                                bool antiAlias) {
+  fillState_.Inherit(fillState);
+  strokeState_.Inherit(strokeState);
+  if (!antiAlias_.first) {
+    antiAlias_.second = antiAlias;
+  }
 }
 
 } // namespace OHOS::Ace

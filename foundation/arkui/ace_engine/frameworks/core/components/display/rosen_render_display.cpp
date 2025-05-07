@@ -22,84 +22,76 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderDisplay::Update(const RefPtr<Component>& component)
-{
-    RenderDisplay::Update(component);
-    if (auto rsNode = GetRSNode()) {
-        rsNode->SetAlpha(opacity_ / 255.0);
-        if (pendingAppearingTransition_ && hasAppearTransition_) {
-            OnRSTransition(TransitionType::APPEARING);
-            pendingAppearingTransition_ = false;
-        }
+void RosenRenderDisplay::Update(const RefPtr<Component> &component) {
+  RenderDisplay::Update(component);
+  if (auto rsNode = GetRSNode()) {
+    rsNode->SetAlpha(opacity_ / 255.0);
+    if (pendingAppearingTransition_ && hasAppearTransition_) {
+      OnRSTransition(TransitionType::APPEARING);
+      pendingAppearingTransition_ = false;
     }
+  }
 }
 
-void RosenRenderDisplay::OnHiddenChanged(bool hidden)
-{
-    RenderDisplay::OnHiddenChanged(hidden);
-    if (auto rsNode = GetRSNode()) {
-        rsNode->SetVisible(RenderDisplay::GetVisible() && !GetHidden());
-    }
+void RosenRenderDisplay::OnHiddenChanged(bool hidden) {
+  RenderDisplay::OnHiddenChanged(hidden);
+  if (auto rsNode = GetRSNode()) {
+    rsNode->SetVisible(RenderDisplay::GetVisible() && !GetHidden());
+  }
 }
 
-void RosenRenderDisplay::OnVisibleChanged()
-{
-    if (auto rsNode = GetRSNode()) {
-        rsNode->SetVisible(RenderDisplay::GetVisible() && !GetHidden());
-    }
+void RosenRenderDisplay::OnVisibleChanged() {
+  if (auto rsNode = GetRSNode()) {
+    rsNode->SetVisible(RenderDisplay::GetVisible() && !GetHidden());
+  }
 }
 
-void RosenRenderDisplay::OnOpacityAnimationCallback()
-{
-    double value = animatableOpacity_.GetValue();
-    opacity_ = static_cast<uint8_t>(round(value * UINT8_MAX));
+void RosenRenderDisplay::OnOpacityAnimationCallback() {
+  double value = animatableOpacity_.GetValue();
+  opacity_ = static_cast<uint8_t>(round(value * UINT8_MAX));
 
-    if (auto rsNode = GetRSNode()) {
-        rsNode->SetAlpha(value);
-    }
+  if (auto rsNode = GetRSNode()) {
+    rsNode->SetAlpha(value);
+  }
 }
 
-void RosenRenderDisplay::Paint(RenderContext& context, const Offset& offset)
-{
-    if (visible_ == VisibleType::VISIBLE) {
-        RenderNode::Paint(context, offset);
+void RosenRenderDisplay::Paint(RenderContext &context, const Offset &offset) {
+  if (visible_ == VisibleType::VISIBLE) {
+    RenderNode::Paint(context, offset);
+  }
+  if (auto rsNode = static_cast<RosenRenderContext *>(&context)->GetRSNode()) {
+    rsNode->SetVisible(RenderDisplay::GetVisible());
+    if (HasBackgroundMask()) {
+      rsNode->SetBackgroundColor(GetBackgroundMask().GetValue());
     }
-    if (auto rsNode = static_cast<RosenRenderContext*>(&context)->GetRSNode()) {
-        rsNode->SetVisible(RenderDisplay::GetVisible());
-        if (HasBackgroundMask()) {
-            rsNode->SetBackgroundColor(GetBackgroundMask().GetValue());
-        }
-    }
+  }
 }
 
-void RosenRenderDisplay::OnRSTransition(TransitionType type)
-{
-    if (GetRSNode() == nullptr) {
-        return;
-    }
-    if (type == TransitionType::APPEARING && hasAppearTransition_) {
-        GetRSNode()->NotifyTransition(Rosen::RSTransitionEffect::OPACITY, true);
-    } else if (type == TransitionType::DISAPPEARING && hasDisappearTransition_) {
-        GetRSNode()->NotifyTransition(Rosen::RSTransitionEffect::OPACITY, false);
-    }
+void RosenRenderDisplay::OnRSTransition(TransitionType type) {
+  if (GetRSNode() == nullptr) {
+    return;
+  }
+  if (type == TransitionType::APPEARING && hasAppearTransition_) {
+    GetRSNode()->NotifyTransition(Rosen::RSTransitionEffect::OPACITY, true);
+  } else if (type == TransitionType::DISAPPEARING && hasDisappearTransition_) {
+    GetRSNode()->NotifyTransition(Rosen::RSTransitionEffect::OPACITY, false);
+  }
 }
 
-void RosenRenderDisplay::OnRemove()
-{
-    if (auto rsNodePtr = GetRSNode()) {
-        rsNodePtr->SetAlpha(1);
-        rsNodePtr->SetVisible(true);
-    }
-    RenderDisplay::OnRemove();
+void RosenRenderDisplay::OnRemove() {
+  if (auto rsNodePtr = GetRSNode()) {
+    rsNodePtr->SetAlpha(1);
+    rsNodePtr->SetVisible(true);
+  }
+  RenderDisplay::OnRemove();
 }
 
-void RosenRenderDisplay::ClearRenderObject()
-{
-    if (auto rsNode = GetRSNode()) {
-        rsNode->SetAlpha(1);
-        rsNode->SetVisible(true);
-    }
-    RenderDisplay::ClearRenderObject();
-    pendingAppearingTransition_ = false;
+void RosenRenderDisplay::ClearRenderObject() {
+  if (auto rsNode = GetRSNode()) {
+    rsNode->SetAlpha(1);
+    rsNode->SetVisible(true);
+  }
+  RenderDisplay::ClearRenderObject();
+  pendingAppearingTransition_ = false;
 }
 } // namespace OHOS::Ace

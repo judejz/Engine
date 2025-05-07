@@ -21,17 +21,17 @@
 namespace OHOS::Ace::NG {
 
 class SvgG : public SvgGroup {
-    DECLARE_ACE_TYPE(SvgG, SvgGroup);
+  DECLARE_ACE_TYPE(SvgG, SvgGroup);
 
 public:
-    SvgG();
-    ~SvgG() override = default;
-    static RefPtr<SvgNode> Create();
+  SvgG();
+  ~SvgG() override = default;
+  static RefPtr<SvgNode> Create();
 
 #ifndef USE_ROSEN_DRAWING
-    SkPath AsPath(const Size& viewPort) const override;
+  SkPath AsPath(const Size &viewPort) const override;
 #else
-    RSRecordingPath AsPath(const Size& viewPort) const override;
+  RSRecordingPath AsPath(const Size &viewPort) const override;
 #endif
 };
 

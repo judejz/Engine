@@ -84,7 +84,8 @@ constexpr int32_t DEFAULT_SPACE = 0;
 constexpr float DEFAULT_STARTOFFSET = 0.f;
 constexpr float SPACE = 10.f;
 constexpr float STROKE_WIDTH = 5.f;
-const V2::ItemDivider ITEM_DIVIDER = { Dimension(STROKE_WIDTH), Dimension(10), Dimension(20), Color(0x000000) };
+const V2::ItemDivider ITEM_DIVIDER = {Dimension(STROKE_WIDTH), Dimension(10),
+                                      Dimension(20), Color(0x000000)};
 constexpr int32_t HEADER_INDEX = 0;
 constexpr int32_t FOOTER_INDEX = 1;
 const Color ITEMDEFAULT_COLOR = Color::WHITE;
@@ -94,54 +95,69 @@ constexpr double DISABLED_ALPHA = 0.4;
 
 class ListTestNg : public TestNG {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
-    void SetUp() override;
-    void TearDown() override;
-    void GetList();
-    ListModelNG CreateList();
-    ListItemModelNG CreateListItem(V2::ListItemStyle listItemStyle = V2::ListItemStyle::NONE);
-    void CreateListItems(int32_t itemNumber, V2::ListItemStyle listItemStyle = V2::ListItemStyle::NONE);
-    ListItemGroupModelNG CreateListItemGroup(V2::ListItemGroupStyle listItemGroupStyle = V2::ListItemGroupStyle::NONE);
-    void CreateListItemGroups(
-        int32_t groupNumber, V2::ListItemGroupStyle listItemGroupStyle = V2::ListItemGroupStyle::NONE);
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+  void SetUp() override;
+  void TearDown() override;
+  void GetList();
+  ListModelNG CreateList();
+  ListItemModelNG
+  CreateListItem(V2::ListItemStyle listItemStyle = V2::ListItemStyle::NONE);
+  void
+  CreateListItems(int32_t itemNumber,
+                  V2::ListItemStyle listItemStyle = V2::ListItemStyle::NONE);
+  ListItemGroupModelNG CreateListItemGroup(
+      V2::ListItemGroupStyle listItemGroupStyle = V2::ListItemGroupStyle::NONE);
+  void CreateListItemGroups(
+      int32_t groupNumber,
+      V2::ListItemGroupStyle listItemGroupStyle = V2::ListItemGroupStyle::NONE);
 
-    void CreateItemWithSize(int32_t itemNumber, SizeT<Dimension> itemSize);
-    void CreateGroupChildrenMainSize(int32_t groupNumber);
-    void CreateGroupWithItem(int32_t groupNumber, Axis axis = Axis::VERTICAL);
-    void CreateGroupWithSetting(int32_t groupNumber, V2::ListItemGroupStyle listItemGroupStyle,
-        int32_t itemNumber = GROUP_ITEM_NUMBER);
-    void CreateGroupWithSettingChildrenMainSize(int32_t groupNumber);
-    void CreateSwipeItems(std::function<void()> startAction, std::function<void()> endAction,
-        V2::SwipeEdgeEffect effect, int32_t itemNumber = TOTAL_ITEM_NUMBER);
-    void CreateRepeatVirtualScrollNode(int32_t itemNumber, const std::function<void(uint32_t)>& createFunc);
-    std::function<void()> GetRowOrColBuilder(float crossSize, float mainSize);
-    std::function<void()> GetRowOrColBuilder(Dimension crossSize, Dimension mainSize);
+  void CreateItemWithSize(int32_t itemNumber, SizeT<Dimension> itemSize);
+  void CreateGroupChildrenMainSize(int32_t groupNumber);
+  void CreateGroupWithItem(int32_t groupNumber, Axis axis = Axis::VERTICAL);
+  void CreateGroupWithSetting(int32_t groupNumber,
+                              V2::ListItemGroupStyle listItemGroupStyle,
+                              int32_t itemNumber = GROUP_ITEM_NUMBER);
+  void CreateGroupWithSettingChildrenMainSize(int32_t groupNumber);
+  void CreateSwipeItems(std::function<void()> startAction,
+                        std::function<void()> endAction,
+                        V2::SwipeEdgeEffect effect,
+                        int32_t itemNumber = TOTAL_ITEM_NUMBER);
+  void CreateRepeatVirtualScrollNode(
+      int32_t itemNumber, const std::function<void(uint32_t)> &createFunc);
+  std::function<void()> GetRowOrColBuilder(float crossSize, float mainSize);
+  std::function<void()> GetRowOrColBuilder(Dimension crossSize,
+                                           Dimension mainSize);
 
-    void UpdateCurrentOffset(float offset, int32_t source = SCROLL_FROM_UPDATE);
-    void ScrollToEdge(ScrollEdgeType scrollEdgeType);
-    void ScrollToIndex(int32_t index, bool smooth, ScrollAlign align, std::optional<float> extraOffset = std::nullopt);
-    void ScrollToItemInGroup(int32_t index, int32_t indexInGroup, bool smooth, ScrollAlign align);
-    void DragSwiperItem(int32_t index, float mainDelta, float mainVelocity = SWIPER_SPEED_TH);
-    void HandleDragStart(int32_t index);
-    void HandleDragUpdate(int32_t index, float mainDelta);
-    void HandleDragEnd(int32_t index, float mainVelocity = SWIPER_SPEED_TH);
-    void ScrollSnap(double offset, double velocity);
-    void FlushIdleTask(const RefPtr<ListPattern>& listPattern);
+  void UpdateCurrentOffset(float offset, int32_t source = SCROLL_FROM_UPDATE);
+  void ScrollToEdge(ScrollEdgeType scrollEdgeType);
+  void ScrollToIndex(int32_t index, bool smooth, ScrollAlign align,
+                     std::optional<float> extraOffset = std::nullopt);
+  void ScrollToItemInGroup(int32_t index, int32_t indexInGroup, bool smooth,
+                           ScrollAlign align);
+  void DragSwiperItem(int32_t index, float mainDelta,
+                      float mainVelocity = SWIPER_SPEED_TH);
+  void HandleDragStart(int32_t index);
+  void HandleDragUpdate(int32_t index, float mainDelta);
+  void HandleDragEnd(int32_t index, float mainVelocity = SWIPER_SPEED_TH);
+  void ScrollSnap(double offset, double velocity);
+  void FlushIdleTask(const RefPtr<ListPattern> &listPattern);
 
-    AssertionResult ScrollToIndex(int32_t index, bool smooth, ScrollAlign align, float expectOffset);
-    AssertionResult JumpToItemInGroup(
-        int32_t index, int32_t indexInGroup, bool smooth, ScrollAlign align, float expectOffset);
-    std::vector<RefPtr<FrameNode>> GetALLItem();
-    int32_t findFocusNodeIndex(RefPtr<FocusHub>& focusNode);
-    void ScrollTo(float position);
+  AssertionResult ScrollToIndex(int32_t index, bool smooth, ScrollAlign align,
+                                float expectOffset);
+  AssertionResult JumpToItemInGroup(int32_t index, int32_t indexInGroup,
+                                    bool smooth, ScrollAlign align,
+                                    float expectOffset);
+  std::vector<RefPtr<FrameNode>> GetALLItem();
+  int32_t findFocusNodeIndex(RefPtr<FocusHub> &focusNode);
+  void ScrollTo(float position);
 
-    RefPtr<FrameNode> frameNode_;
-    RefPtr<ListPattern> pattern_;
-    RefPtr<ListEventHub> eventHub_;
-    RefPtr<ListLayoutProperty> layoutProperty_;
-    RefPtr<ScrollablePaintProperty> paintProperty_;
-    RefPtr<ListAccessibilityProperty> accessibilityProperty_;
+  RefPtr<FrameNode> frameNode_;
+  RefPtr<ListPattern> pattern_;
+  RefPtr<ListEventHub> eventHub_;
+  RefPtr<ListLayoutProperty> layoutProperty_;
+  RefPtr<ScrollablePaintProperty> paintProperty_;
+  RefPtr<ListAccessibilityProperty> accessibilityProperty_;
 };
 } // namespace OHOS::Ace::NG
 

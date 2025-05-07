@@ -19,40 +19,42 @@
 #include "core/components/navigation_bar/navigation_bar_component.h"
 #include "frameworks/bridge/common/dom/dom_node.h"
 
-namespace OHOS::Ace::Framework  {
+namespace OHOS::Ace::Framework {
 
 class DomNavigationBar final : public DOMNode {
-    DECLARE_ACE_TYPE(DomNavigationBar, DOMNode);
+  DECLARE_ACE_TYPE(DomNavigationBar, DOMNode);
 
 public:
-    DomNavigationBar(NodeId nodeId, const std::string& nodeName);
-    ~DomNavigationBar() override = default;
+  DomNavigationBar(NodeId nodeId, const std::string &nodeName);
+  ~DomNavigationBar() override = default;
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
-    void ResetInitializedStyle() override;
+  void ResetInitializedStyle() override;
 
-    void CallSpecializedMethod(const std::string& method, const std::string& args) override;
+  void CallSpecializedMethod(const std::string &method,
+                             const std::string &args) override;
 
-    void PrepareSpecializedComponent() override;
+  void PrepareSpecializedComponent() override;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return navigationBarComponent_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override {
+    return navigationBarComponent_;
+  }
 
 protected:
 #ifndef WEARABLE_PRODUCT
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
 #endif
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
 
 private:
-    RefPtr<NavigationBarComponent> navigationBarComponent_;
-    RefPtr<NavigationBarData> navigationBarData_;
+  RefPtr<NavigationBarComponent> navigationBarComponent_;
+  RefPtr<NavigationBarData> navigationBarData_;
 };
 
 } // namespace OHOS::Ace::Framework

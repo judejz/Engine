@@ -23,21 +23,25 @@
 namespace OHOS::Ace::NG {
 
 class SvgFeComposite : public SvgFe {
-    DECLARE_ACE_TYPE(SvgFeComposite, SvgFe);
+  DECLARE_ACE_TYPE(SvgFeComposite, SvgFe);
 
 public:
-    SvgFeComposite();
-    ~SvgFeComposite() override = default;
-    static RefPtr<SvgNode> Create();
+  SvgFeComposite();
+  ~SvgFeComposite() override = default;
+  static RefPtr<SvgNode> Create();
 
-    void OnAsImageFilter(std::shared_ptr<RSImageFilter>& imageFilter,
-        const SvgColorInterpolationType& srcColor, SvgColorInterpolationType& currentColor,
-        std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>& resultHash) const override;
-    RSBlendMode BlendModeForOperator(SvgFeOperatorType op) const;
-    bool ParseAndSetSpecializedAttr(const std::string& name, const std::string& value) override;
+  void OnAsImageFilter(
+      std::shared_ptr<RSImageFilter> &imageFilter,
+      const SvgColorInterpolationType &srcColor,
+      SvgColorInterpolationType &currentColor,
+      std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>
+          &resultHash) const override;
+  RSBlendMode BlendModeForOperator(SvgFeOperatorType op) const;
+  bool ParseAndSetSpecializedAttr(const std::string &name,
+                                  const std::string &value) override;
 
 private:
-    SvgFeCompositeAttribute feCompositeAttr_;
+  SvgFeCompositeAttribute feCompositeAttr_;
 };
 
 } // namespace OHOS::Ace::NG

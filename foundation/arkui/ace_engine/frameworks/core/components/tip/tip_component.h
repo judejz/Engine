@@ -25,38 +25,27 @@
 namespace OHOS::Ace {
 
 class TipComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(TipComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(TipComponent, SoleChildComponent);
 
 public:
-    explicit TipComponent(const RefPtr<Component>& child) : SoleChildComponent(child) {}
+  explicit TipComponent(const RefPtr<Component> &child)
+      : SoleChildComponent(child) {}
 
-    ~TipComponent() override = default;
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  ~TipComponent() override = default;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    const Color& GetBgColor() const
-    {
-        return bgColor_;
-    }
+  const Color &GetBgColor() const { return bgColor_; }
 
-    void SetBgColor(const Color& color)
-    {
-        bgColor_ = color;
-    }
+  void SetBgColor(const Color &color) { bgColor_ = color; }
 
-    Axis GetDirection() const
-    {
-        return axis_;
-    }
+  Axis GetDirection() const { return axis_; }
 
-    void SetDirection(Axis axis)
-    {
-        axis_ = axis;
-    }
+  void SetDirection(Axis axis) { axis_ = axis; }
 
 private:
-    Color bgColor_ = Color::BLACK;
-    Axis axis_ = Axis::HORIZONTAL;
+  Color bgColor_ = Color::BLACK;
+  Axis axis_ = Axis::HORIZONTAL;
 };
 
 } // namespace OHOS::Ace

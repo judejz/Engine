@@ -24,12 +24,15 @@ constexpr int32_t IME_CLIENT_ID_NONE = 0;
 constexpr int32_t IME_CLIENT_ID_START = 1;
 
 enum class TextAffinity {
-    // The affinity of [upstream], which means the caret is tightly beside prev glyphs.
-    // For example, we have a text named "abcde", and assume extent=3, it will result in the offset after 'c'
-    // rather than before 'd'.
-    // In most cases it doesn't matter much, but it matters if 'c' and 'd' have different style.
-    UPSTREAM,
-    DOWNSTREAM,
+  // The affinity of [upstream], which means the caret is tightly beside prev
+  // glyphs.
+  // For example, we have a text named "abcde", and assume extent=3, it will
+  // result in the offset after 'c'
+  // rather than before 'd'.
+  // In most cases it doesn't matter much, but it matters if 'c' and 'd' have
+  // different style.
+  UPSTREAM,
+  DOWNSTREAM,
 };
 
 } // namespace OHOS::Ace

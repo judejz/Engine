@@ -15,21 +15,19 @@
 
 #ifndef FOUNDATION_ACE_NAPI_TEST_UNITTEST_TEST_COMMON_H
 #define FOUNDATION_ACE_NAPI_TEST_UNITTEST_TEST_COMMON_H
-#include "gtest/gtest.h"
 #include "utils/log.h"
-#define ASSERT_CHECK_CALL(call)   \
-    {                             \
-        ASSERT_EQ(call, napi_ok); \
-    }
+#include "gtest/gtest.h"
+#define ASSERT_CHECK_CALL(call)                                                \
+  { ASSERT_EQ(call, napi_ok); }
 
-#define ASSERT_CHECK_VALUE_TYPE(env, value, type)                   \
-    {                                                               \
-        do {                                                        \
-            napi_valuetype valueType = napi_undefined;              \
-            ASSERT_TRUE((value) != nullptr);                        \
-            ASSERT_CHECK_CALL(napi_typeof(env, value, &valueType)); \
-            ASSERT_EQ(valueType, type);                             \
-        } while (0);                                                \
-    }
+#define ASSERT_CHECK_VALUE_TYPE(env, value, type)                              \
+  {                                                                            \
+    do {                                                                       \
+      napi_valuetype valueType = napi_undefined;                               \
+      ASSERT_TRUE((value) != nullptr);                                         \
+      ASSERT_CHECK_CALL(napi_typeof(env, value, &valueType));                  \
+      ASSERT_EQ(valueType, type);                                              \
+    } while (0);                                                               \
+  }
 
 #endif /* FOUNDATION_ACE_NAPI_TEST_UNITTEST_TEST_COMMON_H */

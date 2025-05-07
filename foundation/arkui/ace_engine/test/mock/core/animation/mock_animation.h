@@ -26,58 +26,57 @@
 
 namespace OHOS::Ace {
 class MockAnimation : public FlushEvent {
-    DECLARE_ACE_TYPE(MockAnimation, FlushEvent);
+  DECLARE_ACE_TYPE(MockAnimation, FlushEvent);
 
 public:
-    MockAnimation() = default;
-    ~MockAnimation() override = default;
+  MockAnimation() = default;
+  ~MockAnimation() override = default;
 
-    void OnPostFlush() override;
+  void OnPostFlush() override;
 
-    void InitController(const WeakPtr<PipelineContext>& context)
-    {
-        animator_ = CREATE_ANIMATOR(context);
-    }
+  void InitController(const WeakPtr<PipelineContext> &context) {
+    animator_ = CREATE_ANIMATOR(context);
+  }
 
-    double GetPositionResult() const;
-    const RefPtr<Animator>& GetAnimator() const;
+  double GetPositionResult() const;
+  const RefPtr<Animator> &GetAnimator() const;
 
-    void SetPositionResult(double positionResult);
-    bool animationStartStatus_ { false };
-    bool animationStopStatus_ { false };
-    bool animationIdleStatus_ { false };
-    bool animationPauseStatus_ { false };
-    AnimationOperation operation_ { AnimationOperation::PLAY };
+  void SetPositionResult(double positionResult);
+  bool animationStartStatus_{false};
+  bool animationStopStatus_{false};
+  bool animationIdleStatus_{false};
+  bool animationPauseStatus_{false};
+  AnimationOperation operation_{AnimationOperation::PLAY};
 
-    bool setRepeatSucc_ { false };
-    int32_t postFlushCallTimes_ { 0 };
-    int32_t iteration_ { 1 };
-    int32_t repeatDoneTimes_ { 0 };
-    int32_t animationIntValue_ { 0 };
-    int32_t animationIntStopValue_ { 0 };
+  bool setRepeatSucc_{false};
+  int32_t postFlushCallTimes_{0};
+  int32_t iteration_{1};
+  int32_t repeatDoneTimes_{0};
+  int32_t animationIntValue_{0};
+  int32_t animationIntStopValue_{0};
 
-    int32_t pictureIntValue_ { 0 };
-    int32_t animationDuration_ { 0 };
-    int32_t startDelay_ { 0 };
-    float animationFloatValue_ { 0.0f };
-    Color animationColorValue_ { Color::WHITE };
+  int32_t pictureIntValue_{0};
+  int32_t animationDuration_{0};
+  int32_t startDelay_{0};
+  float animationFloatValue_{0.0f};
+  Color animationColorValue_{Color::WHITE};
 
-    float keyframeAnimationValue_ { 0.0f };
-    std::string pictureStringValue_;
-    RefPtr<CurveAnimation<int32_t>> animationInt_;
-    RefPtr<CurveAnimation<Color>> animationColor_;
-    RefPtr<CurveAnimation<float>> animationFloat_;
-    RefPtr<PictureAnimation<int32_t>> pictureInt_;
-    RefPtr<PictureAnimation<std::string>> pictureString_;
-    RefPtr<KeyframeAnimation<float>> keyframeAnimation_;
+  float keyframeAnimationValue_{0.0f};
+  std::string pictureStringValue_;
+  RefPtr<CurveAnimation<int32_t>> animationInt_;
+  RefPtr<CurveAnimation<Color>> animationColor_;
+  RefPtr<CurveAnimation<float>> animationFloat_;
+  RefPtr<PictureAnimation<int32_t>> pictureInt_;
+  RefPtr<PictureAnimation<std::string>> pictureString_;
+  RefPtr<KeyframeAnimation<float>> keyframeAnimation_;
 
 private:
-    void CreatePictureInterpolators();
-    void CreateInterpolators();
-    void AddListeners();
-    void ExecuteOperation();
-    RefPtr<Animator> animator_;
-    double positionResult_ { 0.0 };
+  void CreatePictureInterpolators();
+  void CreateInterpolators();
+  void AddListeners();
+  void ExecuteOperation();
+  RefPtr<Animator> animator_;
+  double positionResult_{0.0};
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_TEST_MOCK_MOCK_ANIMATION_H

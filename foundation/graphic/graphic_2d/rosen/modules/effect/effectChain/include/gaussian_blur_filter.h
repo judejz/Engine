@@ -16,32 +16,33 @@
 #ifndef GAUSSIAN_BLUR_FILTER_H
 #define GAUSSIAN_BLUR_FILTER_H
 
-#include <algorithm>
 #include "algo_filter.h"
 #include "horizontal_blur_filter.h"
-#include "vertical_blur_filter.h"
 #include "scale_filter.h"
+#include "vertical_blur_filter.h"
+#include <algorithm>
 
 namespace OHOS {
 namespace Rosen {
 class GaussianBlurFilter : public AlgoFilter {
 public:
-    static constexpr float DOWNSAMPLE_FACTOR = 0.25f;
-    static constexpr float INVERSE_DOWNSAMPLE_FACTOR = 1.0f / DOWNSAMPLE_FACTOR;
-    GaussianBlurFilter();
-    virtual ~GaussianBlurFilter();
-    void SetValue(const std::string& key, std::shared_ptr<void> value, int size) override;
-    std::string GetVertexShader() override;
-    std::string GetFragmentShader() override;
+  static constexpr float DOWNSAMPLE_FACTOR = 0.25f;
+  static constexpr float INVERSE_DOWNSAMPLE_FACTOR = 1.0f / DOWNSAMPLE_FACTOR;
+  GaussianBlurFilter();
+  virtual ~GaussianBlurFilter();
+  void SetValue(const std::string &key, std::shared_ptr<void> value,
+                int size) override;
+  std::string GetVertexShader() override;
+  std::string GetFragmentShader() override;
+
 private:
-    void DoProcess(ProcessData& data) override;
-    void LoadFilterParams() override {};
-    ScaleFilter* upSampleFilter_ = nullptr;
-    ScaleFilter* downSampleFilter_ = nullptr;
-    HorizontalBlurFilter* horizontalBlurFilter_ = nullptr;
-    VerticalBlurFilter* verticalBlurFilter_ = nullptr;
+  void DoProcess(ProcessData &data) override;
+  void LoadFilterParams() override{};
+  ScaleFilter *upSampleFilter_ = nullptr;
+  ScaleFilter *downSampleFilter_ = nullptr;
+  HorizontalBlurFilter *horizontalBlurFilter_ = nullptr;
+  VerticalBlurFilter *verticalBlurFilter_ = nullptr;
 };
 } // namespace Rosen
 } // namespace OHOS
 #endif // GAUSSIAN_BLUR_FILTER_H
-

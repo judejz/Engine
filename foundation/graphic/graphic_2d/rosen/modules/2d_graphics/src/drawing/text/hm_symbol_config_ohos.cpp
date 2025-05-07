@@ -20,15 +20,18 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-DrawingSymbolLayersGroups HmSymbolConfigOhos::GetSymbolLayersGroups(uint16_t glyphId)
-{
-    return StaticFactory::GetSymbolLayersGroups(glyphId);
+DrawingSymbolLayersGroups
+HmSymbolConfigOhos::GetSymbolLayersGroups(uint16_t glyphId) {
+  return StaticFactory::GetSymbolLayersGroups(glyphId);
 }
 
-std::vector<std::vector<DrawingPiecewiseParameter>> HmSymbolConfigOhos::GetGroupParameters(
-    DrawingAnimationType type, uint16_t groupSum, uint16_t animationMode, DrawingCommonSubType commonSubType)
-{
-    return StaticFactory::GetGroupParameters(type, groupSum, animationMode, commonSubType);
+std::vector<std::vector<DrawingPiecewiseParameter>>
+HmSymbolConfigOhos::GetGroupParameters(DrawingAnimationType type,
+                                       uint16_t groupSum,
+                                       uint16_t animationMode,
+                                       DrawingCommonSubType commonSubType) {
+  return StaticFactory::GetGroupParameters(type, groupSum, animationMode,
+                                           commonSubType);
 }
 
 } // namespace Drawing

@@ -22,20 +22,21 @@
 namespace OHOS::Ace {
 
 class RosenRenderSceneViewer : public RenderSceneViewer {
-    DECLARE_ACE_TYPE(RosenRenderSceneViewer, RenderSceneViewer);
+  DECLARE_ACE_TYPE(RosenRenderSceneViewer, RenderSceneViewer);
 
 public:
-    explicit RosenRenderSceneViewer(uint32_t key);
-    ~RosenRenderSceneViewer() override = default;
-    void PrepareTextureLayer(const OHOS::Render3D::TextureInfo& info) override;
-    OHOS::Render3D::TextureInfo CreateRenderTarget(uint32_t width, uint32_t height) override;
-    EGLContext GetRenderContext() override;
-    void PaintTextureLayer(RenderContext& context, const Offset& offset) override;
+  explicit RosenRenderSceneViewer(uint32_t key);
+  ~RosenRenderSceneViewer() override = default;
+  void PrepareTextureLayer(const OHOS::Render3D::TextureInfo &info) override;
+  OHOS::Render3D::TextureInfo CreateRenderTarget(uint32_t width,
+                                                 uint32_t height) override;
+  EGLContext GetRenderContext() override;
+  void PaintTextureLayer(RenderContext &context, const Offset &offset) override;
 
 private:
-    std::shared_ptr<Render3D::TextureLayer> textureLayer_;
-    uint32_t width_ = 0;
-    uint32_t height_ = 0;
+  std::shared_ptr<Render3D::TextureLayer> textureLayer_;
+  uint32_t width_ = 0;
+  uint32_t height_ = 0;
 };
 
 } // namespace OHOS::Ace

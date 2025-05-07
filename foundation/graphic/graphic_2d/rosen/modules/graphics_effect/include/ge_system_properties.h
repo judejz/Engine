@@ -21,10 +21,10 @@
 #include <vector>
 
 #ifdef GE_OHOS
-#include <parameter.h>
-#include <parameters.h>
 #include "param/sys_param.h"
 #include "utils/system_properties.h"
+#include <parameter.h>
+#include <parameters.h>
 #endif
 
 namespace OHOS {
@@ -32,14 +32,14 @@ namespace Rosen {
 
 class GESystemProperties final {
 public:
-    ~GESystemProperties() = default;
+  ~GESystemProperties() = default;
 
-    static std::string GetEventProperty(const std::string& paraName);
-    static bool GetBoolSystemProperty(const char* name, bool defaultValue);
-    static int ConvertToInt(const char* originValue, int defaultValue);
+  static std::string GetEventProperty(const std::string &paraName);
+  static bool GetBoolSystemProperty(const char *name, bool defaultValue);
+  static int ConvertToInt(const char *originValue, int defaultValue);
 
 private:
-    GESystemProperties() = default;
+  GESystemProperties() = default;
 };
 
 } // namespace Rosen

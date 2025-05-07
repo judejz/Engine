@@ -22,15 +22,17 @@
 
 namespace OHOS::Ace {
 
-class VibratorProxy : public Singleton<VibratorProxy>, public VibratorInterface {
-    DECLARE_SINGLETON(VibratorProxy);
+class VibratorProxy : public Singleton<VibratorProxy>,
+                      public VibratorInterface {
+  DECLARE_SINGLETON(VibratorProxy);
 
 public:
-    void SetDelegate(std::unique_ptr<VibratorInterface>&& delegate);
-    RefPtr<Vibrator> GetVibrator(const RefPtr<TaskExecutor>& taskExecutor) override;
+  void SetDelegate(std::unique_ptr<VibratorInterface> &&delegate);
+  RefPtr<Vibrator>
+  GetVibrator(const RefPtr<TaskExecutor> &taskExecutor) override;
 
 private:
-    std::unique_ptr<VibratorInterface> delegate_;
+  std::unique_ptr<VibratorInterface> delegate_;
 };
 
 } // namespace OHOS::Ace

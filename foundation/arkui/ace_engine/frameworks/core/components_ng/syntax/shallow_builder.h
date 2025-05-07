@@ -27,36 +27,32 @@ namespace OHOS::Ace::NG {
 // ShallowBuilder对象用于ListItem和GridItem内部内容懒加载能力。
 // 在最小化更新场景下，ListItem、GridItem这些组件采用懒加载方式，内部内容在js执行时不会创建仅保存创建方法。
 class ACE_EXPORT ShallowBuilder : public virtual AceType {
-    DECLARE_ACE_TYPE(ShallowBuilder, AceType);
+  DECLARE_ACE_TYPE(ShallowBuilder, AceType);
 
 public:
-    using DeepRenderFunc = std::function<RefPtr<UINode>()>;
+  using DeepRenderFunc = std::function<RefPtr<UINode>()>;
 
-    explicit ShallowBuilder(DeepRenderFunc&& deepRenderFunc) : deepRenderFunc_(std::move(deepRenderFunc)) {}
-    ~ShallowBuilder() override = default;
+  explicit ShallowBuilder(DeepRenderFunc &&deepRenderFunc)
+      : deepRenderFunc_(std::move(deepRenderFunc)) {}
+  ~ShallowBuilder() override = default;
 
-    bool IsExecuteDeepRenderDone() const
-    {
-        return executeDeepRenderDone_;
-    }
+  bool IsExecuteDeepRenderDone() const { return executeDeepRenderDone_; }
 
-    void MarkIsExecuteDeepRenderDone(bool executeDeepRenderDone)
-    {
-        executeDeepRenderDone_ = executeDeepRenderDone;
-    }
+  void MarkIsExecuteDeepRenderDone(bool executeDeepRenderDone) {
+    executeDeepRenderDone_ = executeDeepRenderDone;
+  }
 
-    RefPtr<UINode> ExecuteDeepRender()
-    {
-        CHECK_NULL_RETURN(deepRenderFunc_, nullptr);
-        executeDeepRenderDone_ = true;
-        return deepRenderFunc_();
-    }
+  RefPtr<UINode> ExecuteDeepRender() {
+    CHECK_NULL_RETURN(deepRenderFunc_, nullptr);
+    executeDeepRenderDone_ = true;
+    return deepRenderFunc_();
+  }
 
 private:
-    DeepRenderFunc deepRenderFunc_;
-    bool executeDeepRenderDone_ = false;
+  DeepRenderFunc deepRenderFunc_;
+  bool executeDeepRenderDone_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ShallowBuilder);
+  ACE_DISALLOW_COPY_AND_MOVE(ShallowBuilder);
 };
 
 } // namespace OHOS::Ace::NG

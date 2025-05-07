@@ -25,13 +25,13 @@ enum class FrameEventType;
 
 class FrameSaver {
 public:
-    FrameSaver();
-    ~FrameSaver();
+  FrameSaver();
+  ~FrameSaver();
 
-    void SaveFrameEvent(const FrameEventType &type, int64_t timeNs);
+  void SaveFrameEvent(const FrameEventType &type, int64_t timeNs);
 
 private:
-    std::ofstream ofs_;
+  std::ofstream ofs_;
 };
 } // namespace Rosen
 } // namespace OHOS

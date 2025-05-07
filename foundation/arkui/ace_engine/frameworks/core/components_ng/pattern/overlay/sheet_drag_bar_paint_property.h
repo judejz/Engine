@@ -27,50 +27,55 @@
 
 namespace OHOS::Ace::NG {
 struct DragBarProperty {
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(DragBarWidth, Dimension);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(DragBarHeight, Dimension);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(DragBarWidth, Dimension);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(DragBarHeight, Dimension);
 };
 
 class ACE_EXPORT SheetDragBarPaintProperty : public PaintProperty {
-    DECLARE_ACE_TYPE(SheetDragBarPaintProperty, PaintProperty);
+  DECLARE_ACE_TYPE(SheetDragBarPaintProperty, PaintProperty);
 
 public:
-    SheetDragBarPaintProperty() = default;
-    ~SheetDragBarPaintProperty() override = default;
+  SheetDragBarPaintProperty() = default;
+  ~SheetDragBarPaintProperty() override = default;
 
-    RefPtr<PaintProperty> Clone() const override
-    {
-        auto paintProperty = MakeRefPtr<SheetDragBarPaintProperty>();
-        paintProperty->PaintProperty::UpdatePaintProperty(AceType::DynamicCast<PaintProperty>(this));
-        paintProperty->propBarLeftPoint_ = CloneBarLeftPoint();
-        paintProperty->propBarCenterPoint_ = CloneBarCenterPoint();
-        paintProperty->propBarRightPoint_ = CloneBarRightPoint();
-        paintProperty->propDragOffset_ = CloneDragOffset();
-        paintProperty->propOpacity_ = CloneOpacity();
-        paintProperty->propBarWidth_ = CloneBarWidth();
-        return paintProperty;
-    }
+  RefPtr<PaintProperty> Clone() const override {
+    auto paintProperty = MakeRefPtr<SheetDragBarPaintProperty>();
+    paintProperty->PaintProperty::UpdatePaintProperty(
+        AceType::DynamicCast<PaintProperty>(this));
+    paintProperty->propBarLeftPoint_ = CloneBarLeftPoint();
+    paintProperty->propBarCenterPoint_ = CloneBarCenterPoint();
+    paintProperty->propBarRightPoint_ = CloneBarRightPoint();
+    paintProperty->propDragOffset_ = CloneDragOffset();
+    paintProperty->propOpacity_ = CloneOpacity();
+    paintProperty->propBarWidth_ = CloneBarWidth();
+    return paintProperty;
+  }
 
-    void Reset() override
-    {
-        PaintProperty::Reset();
-        ResetBarLeftPoint();
-        ResetBarCenterPoint();
-        ResetBarRightPoint();
-        ResetDragOffset();
-        ResetOpacity();
-        ResetBarWidth();
-    }
+  void Reset() override {
+    PaintProperty::Reset();
+    ResetBarLeftPoint();
+    ResetBarCenterPoint();
+    ResetBarRightPoint();
+    ResetDragOffset();
+    ResetOpacity();
+    ResetBarWidth();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BarLeftPoint, OffsetT<Dimension>, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BarCenterPoint, OffsetT<Dimension>, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BarRightPoint, OffsetT<Dimension>, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(DragOffset, OffsetF, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Opacity, float, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BarWidth, Dimension, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BarLeftPoint, OffsetT<Dimension>,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BarCenterPoint, OffsetT<Dimension>,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BarRightPoint, OffsetT<Dimension>,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(DragOffset, OffsetF,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Opacity, float,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BarWidth, Dimension,
+                                         PROPERTY_UPDATE_RENDER);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(SheetDragBarPaintProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(SheetDragBarPaintProperty);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_OVERLAY_SHEET_DRAG_BAR_PAINT_PROPERTY_H

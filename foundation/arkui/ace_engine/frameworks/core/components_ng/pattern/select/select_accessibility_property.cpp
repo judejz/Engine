@@ -19,60 +19,55 @@
 #include "core/components_ng/pattern/select/select_pattern.h"
 
 namespace OHOS::Ace::NG {
-int32_t SelectAccessibilityProperty::GetCurrentIndex() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, -1);
-    auto selectPattern = frameNode->GetPattern<SelectPattern>();
-    CHECK_NULL_RETURN(selectPattern, -1);
-    return selectPattern->GetSelected();
+int32_t SelectAccessibilityProperty::GetCurrentIndex() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, -1);
+  auto selectPattern = frameNode->GetPattern<SelectPattern>();
+  CHECK_NULL_RETURN(selectPattern, -1);
+  return selectPattern->GetSelected();
 }
 
-int32_t SelectAccessibilityProperty::GetBeginIndex() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, -1);
-    auto selectPattern = frameNode->GetPattern<SelectPattern>();
-    CHECK_NULL_RETURN(selectPattern, -1);
-    auto options = selectPattern->GetOptions();
-    if (options.empty()) {
-        return -1;
-    }
-    return 0;
+int32_t SelectAccessibilityProperty::GetBeginIndex() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, -1);
+  auto selectPattern = frameNode->GetPattern<SelectPattern>();
+  CHECK_NULL_RETURN(selectPattern, -1);
+  auto options = selectPattern->GetOptions();
+  if (options.empty()) {
+    return -1;
+  }
+  return 0;
 }
 
-int32_t SelectAccessibilityProperty::GetEndIndex() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, -1);
-    auto selectPattern = frameNode->GetPattern<SelectPattern>();
-    CHECK_NULL_RETURN(selectPattern, -1);
-    auto options = selectPattern->GetOptions();
-    if (options.empty()) {
-        return -1;
-    }
-    return static_cast<int32_t>(options.size()) - 1;
+int32_t SelectAccessibilityProperty::GetEndIndex() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, -1);
+  auto selectPattern = frameNode->GetPattern<SelectPattern>();
+  CHECK_NULL_RETURN(selectPattern, -1);
+  auto options = selectPattern->GetOptions();
+  if (options.empty()) {
+    return -1;
+  }
+  return static_cast<int32_t>(options.size()) - 1;
 }
 
-std::string SelectAccessibilityProperty::GetText() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, "");
-    auto selectPattern = frameNode->GetPattern<SelectPattern>();
-    CHECK_NULL_RETURN(selectPattern, "");
-    return selectPattern->GetValue();
+std::string SelectAccessibilityProperty::GetText() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, "");
+  auto selectPattern = frameNode->GetPattern<SelectPattern>();
+  CHECK_NULL_RETURN(selectPattern, "");
+  return selectPattern->GetValue();
 }
 
-int32_t SelectAccessibilityProperty::GetCollectionItemCounts() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, -1);
-    auto selectPattern = frameNode->GetPattern<SelectPattern>();
-    CHECK_NULL_RETURN(selectPattern, -1);
-    auto options = selectPattern->GetOptions();
-    if (options.empty()) {
-        return -1;
-    }
-    return options.size();
+int32_t SelectAccessibilityProperty::GetCollectionItemCounts() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, -1);
+  auto selectPattern = frameNode->GetPattern<SelectPattern>();
+  CHECK_NULL_RETURN(selectPattern, -1);
+  auto options = selectPattern->GetOptions();
+  if (options.empty()) {
+    return -1;
+  }
+  return options.size();
 }
 } // namespace OHOS::Ace::NG

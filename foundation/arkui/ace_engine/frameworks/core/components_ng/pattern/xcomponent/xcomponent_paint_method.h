@@ -22,18 +22,19 @@
 namespace OHOS::Ace::NG {
 class XComponentPattern;
 class ACE_EXPORT XComponentPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(XComponentPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(XComponentPaintMethod, NodePaintMethod)
 public:
-    XComponentPaintMethod(const RefPtr<NG::RenderSurface>& surface, const RefPtr<XComponentPattern>& pattern)
-        : renderSuface_(surface), pattern_(pattern)
-    {}
-    ~XComponentPaintMethod() override = default;
+  XComponentPaintMethod(const RefPtr<NG::RenderSurface> &surface,
+                        const RefPtr<XComponentPattern> &pattern)
+      : renderSuface_(surface), pattern_(pattern) {}
+  ~XComponentPaintMethod() override = default;
 
-    CanvasDrawFunction GetContentDrawFunction(PaintWrapper* paintWrapper) override;
+  CanvasDrawFunction
+  GetContentDrawFunction(PaintWrapper *paintWrapper) override;
 
 private:
-    RefPtr<NG::RenderSurface> renderSuface_;
-    WeakPtr<XComponentPattern> pattern_;
+  RefPtr<NG::RenderSurface> renderSuface_;
+  WeakPtr<XComponentPattern> pattern_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_XCOMPONENT_PAINT_METHOD_H

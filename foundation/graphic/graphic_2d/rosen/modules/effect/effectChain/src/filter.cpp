@@ -13,78 +13,57 @@
  * limitations under the License.
  */
 
-#include "rs_trace.h"
 #include "filter.h"
+#include "rs_trace.h"
 
 namespace OHOS {
 namespace Rosen {
-bool Filter::Process(ProcessData& data)
-{
-    ROSEN_TRACE_BEGIN(HITRACE_TAG_GRAPHIC_AGP, "Filter::DoProcess");
-    DoProcess(data);
-    ROSEN_TRACE_END(HITRACE_TAG_GRAPHIC_AGP);
-    if (this->GetFilterType() == FILTER_TYPE::ALGOFILTER) {
-        std::swap(data.srcTextureID, data.dstTextureID);
-    }
-    if (data.textureWidth == 0 || data.textureHeight == 0) {
-        return false;
-    }
-    if (GetNextFilter() != nullptr) {
-        GetNextFilter()->Process(data);
-    }
-    return true;
+bool Filter::Process(ProcessData &data) {
+  ROSEN_TRACE_BEGIN(HITRACE_TAG_GRAPHIC_AGP, "Filter::DoProcess");
+  DoProcess(data);
+  ROSEN_TRACE_END(HITRACE_TAG_GRAPHIC_AGP);
+  if (this->GetFilterType() == FILTER_TYPE::ALGOFILTER) {
+    std::swap(data.srcTextureID, data.dstTextureID);
+  }
+  if (data.textureWidth == 0 || data.textureHeight == 0) {
+    return false;
+  }
+  if (GetNextFilter() != nullptr) {
+    GetNextFilter()->Process(data);
+  }
+  return true;
 }
 
-void Filter::AddNextFilter(std::shared_ptr<Filter> next)
-{
-    if (nextNum_ < nextPtrMax_) {
-        next_ = next;
-    }
-    if (nextNum_ == nextPtrMax_) {
-        return;
-    }
-    nextNum_++;
+void Filter::AddNextFilter(std::shared_ptr<Filter> next) {
+  if (nextNum_ < nextPtrMax_) {
+    next_ = next;
+  }
+  if (nextNum_ == nextPtrMax_) {
+    return;
+  }
+  nextNum_++;
 }
 
-void Filter::AddPreviousFilter(std::shared_ptr<Filter> previous)
-{
-    if (preNum_ < prePtrMax_) {
-        previous_ = previous;
-    }
-    if (preNum_ == prePtrMax_) {
-        return;
-    }
-    preNum_++;
+void Filter::AddPreviousFilter(std::shared_ptr<Filter> previous) {
+  if (preNum_ < prePtrMax_) {
+    previous_ = previous;
+  }
+  if (preNum_ == prePtrMax_) {
+    return;
+  }
+  preNum_++;
 }
 
-std::shared_ptr<Filter> Filter::GetNextFilter()
-{
-    return next_;
-}
+std::shared_ptr<Filter> Filter::GetNextFilter() { return next_; }
 
-std::shared_ptr<Filter> Filter::GetPreviousFilter()
-{
-    return previous_;
-}
+std::shared_ptr<Filter> Filter::GetPreviousFilter() { return previous_; }
 
-int Filter::GetInputNumber()
-{
-    return preNum_;
-}
+int Filter::GetInputNumber() { return preNum_; }
 
-int Filter::GetOutputNumber()
-{
-    return nextNum_;
-}
+int Filter::GetOutputNumber() { return nextNum_; }
 
-int Filter::GetMaxInputNumber()
-{
-    return prePtrMax_;
-}
+int Filter::GetMaxInputNumber() { return prePtrMax_; }
 
-int Filter::GetMaxOutputNumber()
-{
-    return nextPtrMax_;
-}
-} // namespcae Rosen
+int Filter::GetMaxOutputNumber() { return nextPtrMax_; }
+} // namespace Rosen
 } // namespace OHOS

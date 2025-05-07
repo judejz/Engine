@@ -23,11 +23,11 @@
 namespace OHOS {
 class WindowManagerServiceClient : public RefBase {
 public:
-    virtual ~WindowManagerServiceClient() = default;
-    static sptr<WindowManagerServiceClient> GetInstance();
+  virtual ~WindowManagerServiceClient() = default;
+  static sptr<WindowManagerServiceClient> GetInstance();
 
-    virtual GSError Init() = 0;
-    virtual sptr<IWindowManagerService> GetService() const = 0;
+  virtual GSError Init() = 0;
+  virtual sptr<IWindowManagerService> GetService() const = 0;
 };
 } // namespace OHOS
 

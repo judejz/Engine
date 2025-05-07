@@ -24,31 +24,31 @@
 
 namespace OHOS::Ace {
 struct MeasureContext {
-    std::string textContent;
-    std::string fontWeight;
-    std::string fontFamily;
-    bool isFontSizeUseDefaultUnit = false;
-    bool isReturnActualWidth = false;
-    std::optional<Dimension> constraintWidth = std::nullopt;
-    std::optional<Dimension> fontSize = std::nullopt;
-    std::optional<Dimension> lineHeight = std::nullopt;
-    std::optional<Dimension> baselineOffset = std::nullopt;
-    std::optional<Dimension> letterSpacing = std::nullopt;
-    std::optional<Dimension> lineSpacing = std::nullopt;
-    std::optional<Dimension> textIndent = std::nullopt;
-    int32_t maxlines = 0;
-    TextAlign textAlign = TextAlign::START;
-    FontStyle fontStyle = FontStyle::NORMAL;
-    TextOverflow textOverlayFlow = TextOverflow::CLIP;
-    TextCase textCase = TextCase::NORMAL;
-    WordBreak wordBreak = WordBreak::BREAK_WORD;
-    LineBreakStrategy lineBreakStrategy = LineBreakStrategy::GREEDY;
+  std::string textContent;
+  std::string fontWeight;
+  std::string fontFamily;
+  bool isFontSizeUseDefaultUnit = false;
+  bool isReturnActualWidth = false;
+  std::optional<Dimension> constraintWidth = std::nullopt;
+  std::optional<Dimension> fontSize = std::nullopt;
+  std::optional<Dimension> lineHeight = std::nullopt;
+  std::optional<Dimension> baselineOffset = std::nullopt;
+  std::optional<Dimension> letterSpacing = std::nullopt;
+  std::optional<Dimension> lineSpacing = std::nullopt;
+  std::optional<Dimension> textIndent = std::nullopt;
+  int32_t maxlines = 0;
+  TextAlign textAlign = TextAlign::START;
+  FontStyle fontStyle = FontStyle::NORMAL;
+  TextOverflow textOverlayFlow = TextOverflow::CLIP;
+  TextCase textCase = TextCase::NORMAL;
+  WordBreak wordBreak = WordBreak::BREAK_WORD;
+  LineBreakStrategy lineBreakStrategy = LineBreakStrategy::GREEDY;
 };
 
 class ACE_FORCE_EXPORT MeasureUtil {
 public:
-    static double MeasureText(const MeasureContext& context);
-    static Size MeasureTextSize(const MeasureContext& context);
+  static double MeasureText(const MeasureContext &context);
+  static Size MeasureTextSize(const MeasureContext &context);
 };
 } // namespace OHOS::Ace
 

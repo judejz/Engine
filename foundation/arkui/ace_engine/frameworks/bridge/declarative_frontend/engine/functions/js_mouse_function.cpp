@@ -17,10 +17,9 @@
 
 namespace OHOS::Ace::Framework {
 
-void JsMouseFunction::SelectExecute(bool isSelected)
-{
-    JSRef<JSVal> isSelectedParam = JSRef<JSVal>::Make(ToJSValue(isSelected));
-    JsFunction::ExecuteJS(1, &isSelectedParam);
+void JsMouseFunction::SelectExecute(bool isSelected) {
+  JSRef<JSVal> isSelectedParam = JSRef<JSVal>::Make(ToJSValue(isSelected));
+  JsFunction::ExecuteJS(1, &isSelectedParam);
 }
 
 } // namespace OHOS::Ace::Framework

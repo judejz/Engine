@@ -19,8 +19,8 @@
 namespace OHOS::Ace {
 
 struct InputOption {
-    std::string image;
-    std::string text;
+  std::string image;
+  std::string text;
 };
 
 } // namespace OHOS::Ace

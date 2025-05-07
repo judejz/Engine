@@ -23,15 +23,17 @@
 
 namespace OHOS {
 namespace Rosen {
-class RSSurfaceBufferCallbackProxy : public IRemoteProxy<RSISurfaceBufferCallback> {
+class RSSurfaceBufferCallbackProxy
+    : public IRemoteProxy<RSISurfaceBufferCallback> {
 public:
-    explicit RSSurfaceBufferCallbackProxy(const sptr<IRemoteObject>& impl);
-    virtual ~RSSurfaceBufferCallbackProxy() noexcept = default;
+  explicit RSSurfaceBufferCallbackProxy(const sptr<IRemoteObject> &impl);
+  virtual ~RSSurfaceBufferCallbackProxy() noexcept = default;
 
-    void OnFinish(uint64_t uid, const std::vector<uint32_t>& surfaceBufferIds) override;
+  void OnFinish(uint64_t uid,
+                const std::vector<uint32_t> &surfaceBufferIds) override;
 
 private:
-    static inline BrokerDelegator<RSSurfaceBufferCallbackProxy> delegator_;
+  static inline BrokerDelegator<RSSurfaceBufferCallbackProxy> delegator_;
 };
 } // namespace Rosen
 } // namespace OHOS

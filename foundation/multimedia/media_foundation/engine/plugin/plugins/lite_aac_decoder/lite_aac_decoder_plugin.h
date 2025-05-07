@@ -16,12 +16,12 @@
 #ifndef HISTREAMER_AUDIO_AAC_DECODER_PLUGIN_H
 #define HISTREAMER_AUDIO_AAC_DECODER_PLUGIN_H
 
-#include <functional>
-#include <map>
 #include "aac_wrapper.h"
 #include "foundation/osal/thread/scoped_lock.h"
 #include "plugin/common/plugin_types.h"
 #include "plugin/interface/codec_plugin.h"
+#include <functional>
+#include <map>
 
 namespace OHOS {
 namespace Media {
@@ -29,61 +29,63 @@ namespace Plugin {
 namespace LiteAacPlugin {
 class LiteAACDecoderPlugin : public CodecPlugin {
 public:
-    explicit LiteAACDecoderPlugin(std::string name);
+  explicit LiteAACDecoderPlugin(std::string name);
 
-    ~LiteAACDecoderPlugin() override;
+  ~LiteAACDecoderPlugin() override;
 
-    Status Init() override;
+  Status Init() override;
 
-    Status Deinit() override;
+  Status Deinit() override;
 
-    Status Prepare() override;
+  Status Prepare() override;
 
-    Status Reset() override;
+  Status Reset() override;
 
-    Status Start() override;
+  Status Start() override;
 
-    Status Stop() override;
+  Status Stop() override;
 
-    Status GetParameter(Tag tag, ValueType& value) override;
+  Status GetParameter(Tag tag, ValueType &value) override;
 
-    Status SetParameter(Tag tag, const ValueType& value) override;
+  Status SetParameter(Tag tag, const ValueType &value) override;
 
-    std::shared_ptr<Allocator> GetAllocator() override;
+  std::shared_ptr<Allocator> GetAllocator() override;
 
-    Status SetCallback(Callback* cb) override;
+  Status SetCallback(Callback *cb) override;
 
-    Status QueueInputBuffer(const std::shared_ptr<Buffer>& inputBuffer, int32_t timeoutMs) override;
+  Status QueueInputBuffer(const std::shared_ptr<Buffer> &inputBuffer,
+                          int32_t timeoutMs) override;
 
-    Status QueueOutputBuffer(const std::shared_ptr<Buffer>& outputBuffers, int32_t timeoutMs) override;
+  Status QueueOutputBuffer(const std::shared_ptr<Buffer> &outputBuffers,
+                           int32_t timeoutMs) override;
 
-    Status Flush() override;
+  Status Flush() override;
 
-    Status SetDataCallback(DataCallback* dataCallback) override;
+  Status SetDataCallback(DataCallback *dataCallback) override;
 
-    Status SendOutputBuffer();
+  Status SendOutputBuffer();
 
 private:
-    Status ReceiveBuffer();
+  Status ReceiveBuffer();
 
-    Status ReceiveBufferLocked(const std::shared_ptr<Buffer> &ioInfo);
+  Status ReceiveBufferLocked(const std::shared_ptr<Buffer> &ioInfo);
 
-    Status AudioDecoderAACMp4Open();
+  Status AudioDecoderAACMp4Open();
 
-    void  AudioDecoderAACMp4Close();
+  void AudioDecoderAACMp4Close();
 
-    Status  AudioDecoderAACMp4Process(std::shared_ptr<Buffer> inBuffer, std::shared_ptr<Buffer> outBuffer);
+  Status AudioDecoderAACMp4Process(std::shared_ptr<Buffer> inBuffer,
+                                   std::shared_ptr<Buffer> outBuffer);
 
-    std::map<Tag, ValueType> audioParameter_ {};
-    mutable OSAL::Mutex avMutex_ {};
-    DataCallback* dataCb_ {};
-    std::shared_ptr<Buffer> inBuffer_ {nullptr};
-    std::shared_ptr<Buffer> outBuffer_ {nullptr};
+  std::map<Tag, ValueType> audioParameter_{};
+  mutable OSAL::Mutex avMutex_{};
+  DataCallback *dataCb_{};
+  std::shared_ptr<Buffer> inBuffer_{nullptr};
+  std::shared_ptr<Buffer> outBuffer_{nullptr};
 };
-} // LiteAacPlugin
+} // namespace LiteAacPlugin
 } // namespace Plugin
 } // namespace Media
 } // namespace OHOS
 
 #endif // HISTREAMER_MINIMP4_AAC_DECODER_PLUGIN_H
-

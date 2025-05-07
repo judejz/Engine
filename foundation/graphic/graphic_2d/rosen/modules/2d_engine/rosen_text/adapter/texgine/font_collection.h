@@ -40,21 +40,23 @@ namespace Rosen {
 namespace AdapterTextEngine {
 class FontCollection : public ::OHOS::Rosen::FontCollection {
 public:
-    FontCollection();
-    std::shared_ptr<TextEngine::FontProviders> Get();
+  FontCollection();
+  std::shared_ptr<TextEngine::FontProviders> Get();
 
-    void DisableFallback() override;
-    void DisableSystemFont() override;
-    void LoadFont(const std::string &familyName, const uint8_t *data, size_t datalen) override;
-    void LoadThemeFont(const std::string &familyName, const uint8_t *data, size_t datalen) override;
+  void DisableFallback() override;
+  void DisableSystemFont() override;
+  void LoadFont(const std::string &familyName, const uint8_t *data,
+                size_t datalen) override;
+  void LoadThemeFont(const std::string &familyName, const uint8_t *data,
+                     size_t datalen) override;
 
 private:
-    std::shared_ptr<TextEngine::FontProviders> fontProviders_ = nullptr;
-    std::shared_ptr<TextEngine::DynamicFontProvider> dfprovider_ = nullptr;
-    std::shared_ptr<TextEngine::ThemeFontProvider> tfprovider_ = nullptr;
-    std::shared_ptr<TextEngine::SystemFontProvider> sysprovider_ = nullptr;
-    bool disableSystemFont_ = false;
-    std::mutex mutex_;
+  std::shared_ptr<TextEngine::FontProviders> fontProviders_ = nullptr;
+  std::shared_ptr<TextEngine::DynamicFontProvider> dfprovider_ = nullptr;
+  std::shared_ptr<TextEngine::ThemeFontProvider> tfprovider_ = nullptr;
+  std::shared_ptr<TextEngine::SystemFontProvider> sysprovider_ = nullptr;
+  bool disableSystemFont_ = false;
+  std::mutex mutex_;
 };
 } // namespace AdapterTextEngine
 } // namespace Rosen

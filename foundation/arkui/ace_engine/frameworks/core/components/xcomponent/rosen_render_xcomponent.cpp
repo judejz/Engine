@@ -29,75 +29,75 @@
 #include "core/pipeline/base/rosen_render_context.h"
 
 namespace OHOS::Ace {
-void RosenRenderXComponent::Update(const RefPtr<Component>& component)
-{
-    RenderXComponent::Update(component);
+void RosenRenderXComponent::Update(const RefPtr<Component> &component) {
+  RenderXComponent::Update(component);
 
-    if (GetRSNode()) {
-        GetRSNode()->SetBackgroundColor(Color::BLACK.GetValue());
-    }
+  if (GetRSNode()) {
+    GetRSNode()->SetBackgroundColor(Color::BLACK.GetValue());
+  }
 }
 
-void RosenRenderXComponent::Paint(RenderContext& context, const Offset& offset)
-{
-    if (!SystemProperties::GetExtSurfaceEnabled()) {
-        SyncGeometryProperties();
-    }
-    RenderXComponent::Paint(context, offset);
+void RosenRenderXComponent::Paint(RenderContext &context,
+                                  const Offset &offset) {
+  if (!SystemProperties::GetExtSurfaceEnabled()) {
+    SyncGeometryProperties();
+  }
+  RenderXComponent::Paint(context, offset);
 }
 
-void RosenRenderXComponent::SyncGeometryProperties()
-{
-    if (!IsTailRenderNode()) {
-        return;
-    }
-    auto rsNode = GetRSNode();
-    if (!rsNode) {
-        return;
-    }
-    Offset paintOffset = GetPaintOffset();
-    rsNode->SetBounds(paintOffset.GetX(), paintOffset.GetY(),
-        drawSize_.Width(), drawSize_.Height());
+void RosenRenderXComponent::SyncGeometryProperties() {
+  if (!IsTailRenderNode()) {
+    return;
+  }
+  auto rsNode = GetRSNode();
+  if (!rsNode) {
+    return;
+  }
+  Offset paintOffset = GetPaintOffset();
+  rsNode->SetBounds(paintOffset.GetX(), paintOffset.GetY(), drawSize_.Width(),
+                    drawSize_.Height());
 }
 
-void RosenRenderXComponent::UpdateOpacity(uint8_t opacity)
-{
-    RenderNode::UpdateOpacity(opacity);
+void RosenRenderXComponent::UpdateOpacity(uint8_t opacity) {
+  RenderNode::UpdateOpacity(opacity);
 }
 
-void RosenRenderXComponent::DumpTree(int32_t depth)
-{
-    auto children = GetChildren();
+void RosenRenderXComponent::DumpTree(int32_t depth) {
+  auto children = GetChildren();
 
-    if (DumpLog::GetInstance().GetDumpFile() > 0) {
-        DumpLog::GetInstance().AddDesc("textureId:", textureId_);
-        DumpLog::GetInstance().AddDesc("drawSize:", "width = ", drawSize_.Width(), " height = ", drawSize_.Height());
-        DumpLog::GetInstance().AddDesc("sourceSize:", "width = ", drawSize_.Width(), " height = ", drawSize_.Height());
-        DumpLog::GetInstance().Print(depth, AceType::TypeName(this), children.size());
-    }
+  if (DumpLog::GetInstance().GetDumpFile() > 0) {
+    DumpLog::GetInstance().AddDesc("textureId:", textureId_);
+    DumpLog::GetInstance().AddDesc("drawSize:", "width = ", drawSize_.Width(),
+                                   " height = ", drawSize_.Height());
+    DumpLog::GetInstance().AddDesc("sourceSize:", "width = ", drawSize_.Width(),
+                                   " height = ", drawSize_.Height());
+    DumpLog::GetInstance().Print(depth, AceType::TypeName(this),
+                                 children.size());
+  }
 
-    for (const auto& item : children) {
-        item->DumpTree(depth + 1);
-    }
+  for (const auto &item : children) {
+    item->DumpTree(depth + 1);
+  }
 }
 
-std::shared_ptr<RSNode> RosenRenderXComponent::CreateRSNode() const
-{
-    std::string renderNodeName = "RosenRenderXComponent";
-    std::string surfaceNodeName =  renderNodeName + id_;
-    struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = {.SurfaceNodeName = surfaceNodeName};
-    return OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, false);
+std::shared_ptr<RSNode> RosenRenderXComponent::CreateRSNode() const {
+  std::string renderNodeName = "RosenRenderXComponent";
+  std::string surfaceNodeName = renderNodeName + id_;
+  struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = {.SurfaceNodeName =
+                                                             surfaceNodeName};
+  return OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, false);
 }
 
 #ifdef OHOS_STANDARD_SYSTEM
-OHOS::sptr<OHOS::Surface> RosenRenderXComponent::GetSurface()
-{
-    auto surfaceNode = OHOS::Rosen::RSBaseNode::ReinterpretCast<OHOS::Rosen::RSSurfaceNode>(GetRSNode());
-    if (surfaceNode) {
-        auto surface = surfaceNode->GetSurface();
-        return surface;
-    }
-    return nullptr;
+OHOS::sptr<OHOS::Surface> RosenRenderXComponent::GetSurface() {
+  auto surfaceNode =
+      OHOS::Rosen::RSBaseNode::ReinterpretCast<OHOS::Rosen::RSSurfaceNode>(
+          GetRSNode());
+  if (surfaceNode) {
+    auto surface = surfaceNode->GetSurface();
+    return surface;
+  }
+  return nullptr;
 }
 #endif
 } // namespace OHOS::Ace

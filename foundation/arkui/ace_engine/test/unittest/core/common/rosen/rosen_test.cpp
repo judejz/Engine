@@ -44,10 +44,10 @@ AceVsyncCallback callback_;
 
 class RosenTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
-    void SetUp() {}
-    void TearDown() {}
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
+  void SetUp() {}
+  void TearDown() {}
 };
 
 /**
@@ -55,25 +55,24 @@ public:
  * @tc.desc: Test cast to rosen.
  * @tc.type: FUNC
  */
-HWTEST_F(RosenTest, CastToRosenTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Build a object RSWindow.
-     */
-    Platform::RSWindow object;
+HWTEST_F(RosenTest, CastToRosenTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Build a object RSWindow.
+   */
+  Platform::RSWindow object;
 
-    /**
-     * @tc.steps: step2. callback Create.
-     * @tc.expected: step2. Return expected results..
-     */
-    auto result1 = PlatformWindow::Create(nullptr);
-    EXPECT_EQ(result1, nullptr);
+  /**
+   * @tc.steps: step2. callback Create.
+   * @tc.expected: step2. Return expected results..
+   */
+  auto result1 = PlatformWindow::Create(nullptr);
+  EXPECT_EQ(result1, nullptr);
 
-    /**
-     * @tc.steps: step3. callback SetRootRenderNode.
-     * @tc.expected: step3. SetRootRenderNode success.
-     */
-    object.SetRootRenderNode(nullptr);
+  /**
+   * @tc.steps: step3. callback SetRootRenderNode.
+   * @tc.expected: step3. SetRootRenderNode success.
+   */
+  object.SetRootRenderNode(nullptr);
 }
 
 /**
@@ -81,26 +80,25 @@ HWTEST_F(RosenTest, CastToRosenTest001, TestSize.Level1)
  * @tc.desc: Test cast to rosen.
  * @tc.type: FUNC
  */
-HWTEST_F(RosenTest, CastToRosenTest002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Build a object RSWindow.
-     */
-    Platform::RSWindow object;
+HWTEST_F(RosenTest, CastToRosenTest002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Build a object RSWindow.
+   */
+  Platform::RSWindow object;
 
-    /**
-     * @tc.steps: step2. callback RegisterVsyncCallback.
-     * @tc.expected: step2. Return expected results.
-     */
-    auto callback = [](uint64_t deltaNanoTimestamp, uint32_t deltaFrameCount) {
-        nanoTimestamp_ += deltaNanoTimestamp;
-        frameCount_ += deltaFrameCount;
-        if (callback_) {
-            callback_(nanoTimestamp_, frameCount_);
-        }
-    };
-    object.RegisterVsyncCallback(callback);
-    EXPECT_EQ(nanoTimestamp_, 0);
+  /**
+   * @tc.steps: step2. callback RegisterVsyncCallback.
+   * @tc.expected: step2. Return expected results.
+   */
+  auto callback = [](uint64_t deltaNanoTimestamp, uint32_t deltaFrameCount) {
+    nanoTimestamp_ += deltaNanoTimestamp;
+    frameCount_ += deltaFrameCount;
+    if (callback_) {
+      callback_(nanoTimestamp_, frameCount_);
+    }
+  };
+  object.RegisterVsyncCallback(callback);
+  EXPECT_EQ(nanoTimestamp_, 0);
 }
 
 /**
@@ -108,43 +106,42 @@ HWTEST_F(RosenTest, CastToRosenTest002, TestSize.Level1)
  * @tc.desc: Test cast to rosen.
  * @tc.type: FUNC
  */
-HWTEST_F(RosenTest, CastToRosenTest004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Build a object RSWindow.
-     */
-    Platform::RSWindow object;
+HWTEST_F(RosenTest, CastToRosenTest004, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Build a object RSWindow.
+   */
+  Platform::RSWindow object;
 
-    /**
-     * @tc.steps: step2. callback RequestFrame.vsyncThread_ is null.
-     * @tc.expected: step2. Return expected results.
-     */
-    auto callback = [](uint64_t deltaNanoTimestamp, uint32_t deltaFrameCount) {
-        nanoTimestamp_ += deltaNanoTimestamp;
-        frameCount_ += deltaFrameCount;
-        if (callback_) {
-            callback_(nanoTimestamp_, frameCount_);
-        }
-    };
-    object.RegisterVsyncCallback(callback);
-    object.vsyncRequests_.Push(true);
-    object.RequestFrame();
-    EXPECT_EQ(object.vsyncRequests_.queue_.size(), 2);
+  /**
+   * @tc.steps: step2. callback RequestFrame.vsyncThread_ is null.
+   * @tc.expected: step2. Return expected results.
+   */
+  auto callback = [](uint64_t deltaNanoTimestamp, uint32_t deltaFrameCount) {
+    nanoTimestamp_ += deltaNanoTimestamp;
+    frameCount_ += deltaFrameCount;
+    if (callback_) {
+      callback_(nanoTimestamp_, frameCount_);
+    }
+  };
+  object.RegisterVsyncCallback(callback);
+  object.vsyncRequests_.Push(true);
+  object.RequestFrame();
+  EXPECT_EQ(object.vsyncRequests_.queue_.size(), 2);
 
-    /**
-     * @tc.steps: step3. callback Destroy.
-     * @tc.expected: step3. Return expected results.
-     */
-    object.Destroy();
-    EXPECT_EQ(object.vsyncRequests_.queue_.size(), 0);
+  /**
+   * @tc.steps: step3. callback Destroy.
+   * @tc.expected: step3. Return expected results.
+   */
+  object.Destroy();
+  EXPECT_EQ(object.vsyncRequests_.queue_.size(), 0);
 
-    /**
-     * @tc.steps: step4. callback RequestFrame.vsyncThread_ is not null.
-     * @tc.expected: step4. Return expected results.
-     */
-    object.vsyncThread_ = std::make_unique<std::thread>();
-    object.RequestFrame();
-    EXPECT_EQ(object.vsyncRequests_.queue_.size(), 1);
+  /**
+   * @tc.steps: step4. callback RequestFrame.vsyncThread_ is not null.
+   * @tc.expected: step4. Return expected results.
+   */
+  object.vsyncThread_ = std::make_unique<std::thread>();
+  object.RequestFrame();
+  EXPECT_EQ(object.vsyncRequests_.queue_.size(), 1);
 }
 
 /**
@@ -152,78 +149,85 @@ HWTEST_F(RosenTest, CastToRosenTest004, TestSize.Level1)
  * @tc.desc: Test cast to rosen.
  * @tc.type: FUNC
  */
-HWTEST_F(RosenTest, CastToRosenTest005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. callback GetRosenBlurStyleValue.The blurStyleOption parameter is the default value.
-     * @tc.expected: step1. Return expected results.
-     */
-    auto result = GetRosenBlurStyleValue(BlurStyleOption());
-    EXPECT_EQ(result, MATERIAL_BLUR_STYLE::NO_MATERIAL);
+HWTEST_F(RosenTest, CastToRosenTest005, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. callback GetRosenBlurStyleValue.The blurStyleOption
+   * parameter is the default value.
+   * @tc.expected: step1. Return expected results.
+   */
+  auto result = GetRosenBlurStyleValue(BlurStyleOption());
+  EXPECT_EQ(result, MATERIAL_BLUR_STYLE::NO_MATERIAL);
 
-    /**
-     * @tc.steps: step2. callback GetRosenBlurStyleValue.The blurStyleOption parameter is new value.
-     * @tc.expected: step2. Return expected results.
-     */
-    BlurStyleOption blurStyleOption;
-    blurStyleOption.blurStyle = BlurStyle::THIN;
-    blurStyleOption.colorMode = ThemeColorMode::DARK;
-    auto retDark = GetRosenBlurStyleValue(blurStyleOption);
-    EXPECT_EQ(retDark, MATERIAL_BLUR_STYLE::STYLE_CARD_THIN_DARK);
+  /**
+   * @tc.steps: step2. callback GetRosenBlurStyleValue.The blurStyleOption
+   * parameter is new value.
+   * @tc.expected: step2. Return expected results.
+   */
+  BlurStyleOption blurStyleOption;
+  blurStyleOption.blurStyle = BlurStyle::THIN;
+  blurStyleOption.colorMode = ThemeColorMode::DARK;
+  auto retDark = GetRosenBlurStyleValue(blurStyleOption);
+  EXPECT_EQ(retDark, MATERIAL_BLUR_STYLE::STYLE_CARD_THIN_DARK);
 
-    /**
-     * @tc.steps: step3. callback GetRosenBlurStyleValue.The blurStyleOption parameter is new value.
-     * @tc.expected: step3. Return expected results.
-     */
-    blurStyleOption.blurStyle = BlurStyle::REGULAR;
-    blurStyleOption.colorMode = ThemeColorMode::DARK;
-    auto retDark1 = GetRosenBlurStyleValue(blurStyleOption);
-    EXPECT_EQ(retDark1, MATERIAL_BLUR_STYLE::STYLE_CARD_DARK);
+  /**
+   * @tc.steps: step3. callback GetRosenBlurStyleValue.The blurStyleOption
+   * parameter is new value.
+   * @tc.expected: step3. Return expected results.
+   */
+  blurStyleOption.blurStyle = BlurStyle::REGULAR;
+  blurStyleOption.colorMode = ThemeColorMode::DARK;
+  auto retDark1 = GetRosenBlurStyleValue(blurStyleOption);
+  EXPECT_EQ(retDark1, MATERIAL_BLUR_STYLE::STYLE_CARD_DARK);
 
-    /**
-     * @tc.steps: step4. callback GetRosenBlurStyleValue.The blurStyleOption parameter is new value.
-     * @tc.expected: step4. Return expected results.
-     */
-    blurStyleOption.blurStyle = BlurStyle::THICK;
-    blurStyleOption.colorMode = ThemeColorMode::DARK;
-    auto retDark2 = GetRosenBlurStyleValue(blurStyleOption);
-    EXPECT_EQ(retDark2, MATERIAL_BLUR_STYLE::STYLE_CARD_THICK_DARK);
+  /**
+   * @tc.steps: step4. callback GetRosenBlurStyleValue.The blurStyleOption
+   * parameter is new value.
+   * @tc.expected: step4. Return expected results.
+   */
+  blurStyleOption.blurStyle = BlurStyle::THICK;
+  blurStyleOption.colorMode = ThemeColorMode::DARK;
+  auto retDark2 = GetRosenBlurStyleValue(blurStyleOption);
+  EXPECT_EQ(retDark2, MATERIAL_BLUR_STYLE::STYLE_CARD_THICK_DARK);
 
-    /**
-     * @tc.steps: step5. callback GetRosenBlurStyleValue.The blurStyleOption parameter is new value.
-     * @tc.expected: step5. Return expected results.
-     */
-    blurStyleOption.blurStyle = BlurStyle::BACKGROUND_THIN;
-    blurStyleOption.colorMode = ThemeColorMode::DARK;
-    auto retDark3 = GetRosenBlurStyleValue(blurStyleOption);
-    EXPECT_EQ(retDark3, MATERIAL_BLUR_STYLE::STYLE_BACKGROUND_SMALL_DARK);
+  /**
+   * @tc.steps: step5. callback GetRosenBlurStyleValue.The blurStyleOption
+   * parameter is new value.
+   * @tc.expected: step5. Return expected results.
+   */
+  blurStyleOption.blurStyle = BlurStyle::BACKGROUND_THIN;
+  blurStyleOption.colorMode = ThemeColorMode::DARK;
+  auto retDark3 = GetRosenBlurStyleValue(blurStyleOption);
+  EXPECT_EQ(retDark3, MATERIAL_BLUR_STYLE::STYLE_BACKGROUND_SMALL_DARK);
 
-    /**
-     * @tc.steps: step6. callback GetRosenBlurStyleValue.The blurStyleOption parameter is new value.
-     * @tc.expected: step6. Return expected results.
-     */
-    blurStyleOption.blurStyle = BlurStyle::BACKGROUND_REGULAR;
-    blurStyleOption.colorMode = ThemeColorMode::DARK;
-    auto retDark4 = GetRosenBlurStyleValue(blurStyleOption);
-    EXPECT_EQ(retDark4, MATERIAL_BLUR_STYLE::STYLE_BACKGROUND_MEDIUM_DARK);
+  /**
+   * @tc.steps: step6. callback GetRosenBlurStyleValue.The blurStyleOption
+   * parameter is new value.
+   * @tc.expected: step6. Return expected results.
+   */
+  blurStyleOption.blurStyle = BlurStyle::BACKGROUND_REGULAR;
+  blurStyleOption.colorMode = ThemeColorMode::DARK;
+  auto retDark4 = GetRosenBlurStyleValue(blurStyleOption);
+  EXPECT_EQ(retDark4, MATERIAL_BLUR_STYLE::STYLE_BACKGROUND_MEDIUM_DARK);
 
-    /**
-     * @tc.steps: step7. callback GetRosenBlurStyleValue.The blurStyleOption parameter is new value.
-     * @tc.expected: step7. Return expected results.
-     */
-    blurStyleOption.blurStyle = BlurStyle::BACKGROUND_THICK;
-    blurStyleOption.colorMode = ThemeColorMode::DARK;
-    auto retDark5 = GetRosenBlurStyleValue(blurStyleOption);
-    EXPECT_EQ(retDark5, MATERIAL_BLUR_STYLE::STYLE_BACKGROUND_LARGE_DARK);
+  /**
+   * @tc.steps: step7. callback GetRosenBlurStyleValue.The blurStyleOption
+   * parameter is new value.
+   * @tc.expected: step7. Return expected results.
+   */
+  blurStyleOption.blurStyle = BlurStyle::BACKGROUND_THICK;
+  blurStyleOption.colorMode = ThemeColorMode::DARK;
+  auto retDark5 = GetRosenBlurStyleValue(blurStyleOption);
+  EXPECT_EQ(retDark5, MATERIAL_BLUR_STYLE::STYLE_BACKGROUND_LARGE_DARK);
 
-    /**
-     * @tc.steps: step8. callback GetRosenBlurStyleValue.The blurStyleOption parameter is new value.
-     * @tc.expected: step8. Return expected results.
-     */
-    blurStyleOption.blurStyle = BlurStyle::BACKGROUND_ULTRA_THICK;
-    blurStyleOption.colorMode = ThemeColorMode::DARK;
-    auto retDark6 = GetRosenBlurStyleValue(blurStyleOption);
-    EXPECT_EQ(retDark6, MATERIAL_BLUR_STYLE::STYLE_BACKGROUND_XLARGE_DARK);
+  /**
+   * @tc.steps: step8. callback GetRosenBlurStyleValue.The blurStyleOption
+   * parameter is new value.
+   * @tc.expected: step8. Return expected results.
+   */
+  blurStyleOption.blurStyle = BlurStyle::BACKGROUND_ULTRA_THICK;
+  blurStyleOption.colorMode = ThemeColorMode::DARK;
+  auto retDark6 = GetRosenBlurStyleValue(blurStyleOption);
+  EXPECT_EQ(retDark6, MATERIAL_BLUR_STYLE::STYLE_BACKGROUND_XLARGE_DARK);
 }
 
 /**
@@ -231,53 +235,57 @@ HWTEST_F(RosenTest, CastToRosenTest005, TestSize.Level1)
  * @tc.desc: Test cast to rosen.
  * @tc.type: FUNC
  */
-HWTEST_F(RosenTest, CastToRosenTest006, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. callback GetRosenBlurStyleValue.The blurStyleOption parameter is new value.
-     * @tc.expected: step1. Return expected results.
-     */
-    BlurStyleOption blurStyleOption;
-    blurStyleOption.blurStyle = BlurStyle::NO_MATERIAL;
-    blurStyleOption.colorMode = ThemeColorMode::LIGHT;
-    auto retLight = GetRosenBlurStyleValue(blurStyleOption);
-    EXPECT_EQ(retLight, MATERIAL_BLUR_STYLE::NO_MATERIAL);
+HWTEST_F(RosenTest, CastToRosenTest006, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. callback GetRosenBlurStyleValue.The blurStyleOption
+   * parameter is new value.
+   * @tc.expected: step1. Return expected results.
+   */
+  BlurStyleOption blurStyleOption;
+  blurStyleOption.blurStyle = BlurStyle::NO_MATERIAL;
+  blurStyleOption.colorMode = ThemeColorMode::LIGHT;
+  auto retLight = GetRosenBlurStyleValue(blurStyleOption);
+  EXPECT_EQ(retLight, MATERIAL_BLUR_STYLE::NO_MATERIAL);
 
-    /**
-     * @tc.steps: step2. callback GetRosenBlurStyleValue.The blurStyleOption parameter is new value.
-     * @tc.expected: step2. Return expected results.
-     */
-    blurStyleOption.blurStyle = BlurStyle::THIN;
-    blurStyleOption.colorMode = ThemeColorMode::LIGHT;
-    auto retLight1 = GetRosenBlurStyleValue(blurStyleOption);
-    EXPECT_EQ(retLight1, MATERIAL_BLUR_STYLE::STYLE_CARD_THIN_LIGHT);
+  /**
+   * @tc.steps: step2. callback GetRosenBlurStyleValue.The blurStyleOption
+   * parameter is new value.
+   * @tc.expected: step2. Return expected results.
+   */
+  blurStyleOption.blurStyle = BlurStyle::THIN;
+  blurStyleOption.colorMode = ThemeColorMode::LIGHT;
+  auto retLight1 = GetRosenBlurStyleValue(blurStyleOption);
+  EXPECT_EQ(retLight1, MATERIAL_BLUR_STYLE::STYLE_CARD_THIN_LIGHT);
 
-    /**
-     * @tc.steps: step3. callback GetRosenBlurStyleValue.The blurStyleOption parameter is new value.
-     * @tc.expected: step3. Return expected results.
-     */
-    blurStyleOption.blurStyle = BlurStyle::REGULAR;
-    blurStyleOption.colorMode = ThemeColorMode::LIGHT;
-    auto retLight2 = GetRosenBlurStyleValue(blurStyleOption);
-    EXPECT_EQ(retLight2, MATERIAL_BLUR_STYLE::STYLE_CARD_LIGHT);
+  /**
+   * @tc.steps: step3. callback GetRosenBlurStyleValue.The blurStyleOption
+   * parameter is new value.
+   * @tc.expected: step3. Return expected results.
+   */
+  blurStyleOption.blurStyle = BlurStyle::REGULAR;
+  blurStyleOption.colorMode = ThemeColorMode::LIGHT;
+  auto retLight2 = GetRosenBlurStyleValue(blurStyleOption);
+  EXPECT_EQ(retLight2, MATERIAL_BLUR_STYLE::STYLE_CARD_LIGHT);
 
-    /**
-     * @tc.steps: step4. callback GetRosenBlurStyleValue.The blurStyleOption parameter is new value.
-     * @tc.expected: step4. Return expected results.
-     */
-    blurStyleOption.blurStyle = BlurStyle::THICK;
-    blurStyleOption.colorMode = ThemeColorMode::LIGHT;
-    auto retLight3 = GetRosenBlurStyleValue(blurStyleOption);
-    EXPECT_EQ(retLight3, MATERIAL_BLUR_STYLE::STYLE_CARD_THICK_LIGHT);
+  /**
+   * @tc.steps: step4. callback GetRosenBlurStyleValue.The blurStyleOption
+   * parameter is new value.
+   * @tc.expected: step4. Return expected results.
+   */
+  blurStyleOption.blurStyle = BlurStyle::THICK;
+  blurStyleOption.colorMode = ThemeColorMode::LIGHT;
+  auto retLight3 = GetRosenBlurStyleValue(blurStyleOption);
+  EXPECT_EQ(retLight3, MATERIAL_BLUR_STYLE::STYLE_CARD_THICK_LIGHT);
 
-    /**
-     * @tc.steps: step5. callback GetRosenBlurStyleValue.The blurStyleOption parameter is new value.
-     * @tc.expected: step5. Return expected results.
-     */
-    blurStyleOption.blurStyle = BlurStyle::BACKGROUND_ULTRA_THICK;
-    blurStyleOption.colorMode = ThemeColorMode::LIGHT;
-    auto retLight4 = GetRosenBlurStyleValue(blurStyleOption);
-    EXPECT_EQ(retLight4, MATERIAL_BLUR_STYLE::STYLE_BACKGROUND_XLARGE_LIGHT);
+  /**
+   * @tc.steps: step5. callback GetRosenBlurStyleValue.The blurStyleOption
+   * parameter is new value.
+   * @tc.expected: step5. Return expected results.
+   */
+  blurStyleOption.blurStyle = BlurStyle::BACKGROUND_ULTRA_THICK;
+  blurStyleOption.colorMode = ThemeColorMode::LIGHT;
+  auto retLight4 = GetRosenBlurStyleValue(blurStyleOption);
+  EXPECT_EQ(retLight4, MATERIAL_BLUR_STYLE::STYLE_BACKGROUND_XLARGE_LIGHT);
 }
 
 /**
@@ -285,23 +293,22 @@ HWTEST_F(RosenTest, CastToRosenTest006, TestSize.Level1)
  * @tc.desc: Test cast to rosen.
  * @tc.type: FUNC
  */
-HWTEST_F(RosenTest, CastToRosenTest007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Build a object.
-     * @tc.steps: step2. callback GetAssetPath input provider is null.
-     * @tc.expected: step2. Return expected results.
-     */
-    RSAssetManager object;
-    auto assetProvider = AceType::MakeRefPtr<Ace::FileAssetProviderImpl>();
-    std::string hapPath = "/system/app/com.ohos.photos/Photos.hap";
-    std::vector<std::string> assetBasePaths;
-    assetBasePaths.push_back("resources/base/profile/");
-    assetProvider->Initialize(hapPath, assetBasePaths);
-    object.PushBack(std::move(assetProvider));
-    std::string assetName = RET_TEST;
-    std::string result = object.GetAssetPath(assetName, true);
-    EXPECT_EQ(result, "");
+HWTEST_F(RosenTest, CastToRosenTest007, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Build a object.
+   * @tc.steps: step2. callback GetAssetPath input provider is null.
+   * @tc.expected: step2. Return expected results.
+   */
+  RSAssetManager object;
+  auto assetProvider = AceType::MakeRefPtr<Ace::FileAssetProviderImpl>();
+  std::string hapPath = "/system/app/com.ohos.photos/Photos.hap";
+  std::vector<std::string> assetBasePaths;
+  assetBasePaths.push_back("resources/base/profile/");
+  assetProvider->Initialize(hapPath, assetBasePaths);
+  object.PushBack(std::move(assetProvider));
+  std::string assetName = RET_TEST;
+  std::string result = object.GetAssetPath(assetName, true);
+  EXPECT_EQ(result, "");
 }
 
 /**
@@ -309,29 +316,30 @@ HWTEST_F(RosenTest, CastToRosenTest007, TestSize.Level1)
  * @tc.desc: Test cast to rosen.
  * @tc.type: FUNC
  */
-HWTEST_F(RosenTest, CastToRosenTest008, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Build a object.
-     * @tc.steps: step2. callback GetAssetPath input provider is null.
-     * @tc.expected: step2. Return expected results..
-     */
-    RSAssetManager object;
-    std::string assetName = RET_TEST;
-    std::string ret = object.GetAssetPath(assetName, true);
-    EXPECT_EQ(ret, "");
+HWTEST_F(RosenTest, CastToRosenTest008, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Build a object.
+   * @tc.steps: step2. callback GetAssetPath input provider is null.
+   * @tc.expected: step2. Return expected results..
+   */
+  RSAssetManager object;
+  std::string assetName = RET_TEST;
+  std::string ret = object.GetAssetPath(assetName, true);
+  EXPECT_EQ(ret, "");
 
-    /**
-     * @tc.steps: step3. callback GetAssetPath input provider is not null.
-     * @tc.expected: step3. Return expected results.
-     */
-    std::string hapPath = "test";
-    auto assetProvider = AceType::MakeRefPtr<MockAssetProvider>();
-    EXPECT_CALL(*assetProvider, IsValid()).Times(1).WillOnce(Return(true));
-    EXPECT_CALL(*assetProvider, GetAssetPath(hapPath, true)).Times(1).WillOnce(Return("test"));
-    object.PushBack(std::move(assetProvider));
-    std::string result = object.GetAssetPath(hapPath, true);
-    EXPECT_EQ(result, "test");
+  /**
+   * @tc.steps: step3. callback GetAssetPath input provider is not null.
+   * @tc.expected: step3. Return expected results.
+   */
+  std::string hapPath = "test";
+  auto assetProvider = AceType::MakeRefPtr<MockAssetProvider>();
+  EXPECT_CALL(*assetProvider, IsValid()).Times(1).WillOnce(Return(true));
+  EXPECT_CALL(*assetProvider, GetAssetPath(hapPath, true))
+      .Times(1)
+      .WillOnce(Return("test"));
+  object.PushBack(std::move(assetProvider));
+  std::string result = object.GetAssetPath(hapPath, true);
+  EXPECT_EQ(result, "test");
 }
 
 /**
@@ -339,22 +347,21 @@ HWTEST_F(RosenTest, CastToRosenTest008, TestSize.Level1)
  * @tc.desc: Test cast to rosen.
  * @tc.type: FUNC
  */
-HWTEST_F(RosenTest, CastToRosenTest009, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Build a object.
-     * @tc.steps: step2. callback GetAssetList input provider is not null.
-     * @tc.expected: step2. Return expected results.
-     */
-    RSAssetManager object;
-    std::string path = RET_TEST;
-    std::vector<std::string> assetList;
-    auto assetProvider = AceType::MakeRefPtr<MockAssetProvider>();
-    EXPECT_CALL(*assetProvider, IsValid()).Times(1).WillOnce(Return(true));
-    EXPECT_CALL(*assetProvider, GetAssetList(path, assetList)).WillOnce(Return());
-    object.PushBack(std::move(assetProvider));
-    object.GetAssetList(path, assetList);
-    EXPECT_TRUE(assetList.empty());
+HWTEST_F(RosenTest, CastToRosenTest009, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Build a object.
+   * @tc.steps: step2. callback GetAssetList input provider is not null.
+   * @tc.expected: step2. Return expected results.
+   */
+  RSAssetManager object;
+  std::string path = RET_TEST;
+  std::vector<std::string> assetList;
+  auto assetProvider = AceType::MakeRefPtr<MockAssetProvider>();
+  EXPECT_CALL(*assetProvider, IsValid()).Times(1).WillOnce(Return(true));
+  EXPECT_CALL(*assetProvider, GetAssetList(path, assetList)).WillOnce(Return());
+  object.PushBack(std::move(assetProvider));
+  object.GetAssetList(path, assetList);
+  EXPECT_TRUE(assetList.empty());
 }
 
 /**
@@ -362,24 +369,27 @@ HWTEST_F(RosenTest, CastToRosenTest009, TestSize.Level1)
  * @tc.desc: Test cast to rosen.
  * @tc.type: FUNC
  */
-HWTEST_F(RosenTest, CastToRosenTest0010, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Build a object.
-     * @tc.steps: step2. callback GetFileInfo input assetName is null.
-     * @tc.expected: step2. Return results is false.
-     */
-    RSAssetManager object;
-    std::string hapPath = "test";
-    MediaFileInfo fileInfo = { .fileName = hapPath, .offset = 1, .length = 1, .lastModTime = 1, .lastModDate = 1 };
-    auto assetProvider = AceType::MakeRefPtr<Ace::FileAssetProviderImpl>();
-    std::vector<std::string> assetBasePaths;
-    assetBasePaths.push_back("resources/base/profile/");
-    assetProvider->Initialize(hapPath, assetBasePaths);
-    assetProvider->GetFileInfo(hapPath, fileInfo);
-    object.PushBack(std::move(assetProvider));
-    bool result = object.GetFileInfo(hapPath, fileInfo);
-    EXPECT_FALSE(result);
+HWTEST_F(RosenTest, CastToRosenTest0010, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Build a object.
+   * @tc.steps: step2. callback GetFileInfo input assetName is null.
+   * @tc.expected: step2. Return results is false.
+   */
+  RSAssetManager object;
+  std::string hapPath = "test";
+  MediaFileInfo fileInfo = {.fileName = hapPath,
+                            .offset = 1,
+                            .length = 1,
+                            .lastModTime = 1,
+                            .lastModDate = 1};
+  auto assetProvider = AceType::MakeRefPtr<Ace::FileAssetProviderImpl>();
+  std::vector<std::string> assetBasePaths;
+  assetBasePaths.push_back("resources/base/profile/");
+  assetProvider->Initialize(hapPath, assetBasePaths);
+  assetProvider->GetFileInfo(hapPath, fileInfo);
+  object.PushBack(std::move(assetProvider));
+  bool result = object.GetFileInfo(hapPath, fileInfo);
+  EXPECT_FALSE(result);
 }
 
 /**
@@ -387,24 +397,23 @@ HWTEST_F(RosenTest, CastToRosenTest0010, TestSize.Level1)
  * @tc.desc: Test cast to rosen.
  * @tc.type: FUNC
  */
-HWTEST_F(RosenTest, CastToRosenTest0011, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Build a object.
-     * @tc.steps: step2. callback GetAsset input assetName is null.
-     * @tc.expected: step2. The expected result is null.
-     */
-    RSAssetManager object;
-    auto result = object.GetAsset("");
-    EXPECT_EQ(result, nullptr);
+HWTEST_F(RosenTest, CastToRosenTest0011, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Build a object.
+   * @tc.steps: step2. callback GetAsset input assetName is null.
+   * @tc.expected: step2. The expected result is null.
+   */
+  RSAssetManager object;
+  auto result = object.GetAsset("");
+  EXPECT_EQ(result, nullptr);
 
-    /**
-     * @tc.steps: step3. callback GetAsset input assetName is not null.
-     * @tc.expected: step3. The expected result is null.
-     */
-    std::string assetName = RET_TEST;
-    auto testAsset = object.GetAsset(assetName);
-    EXPECT_EQ(testAsset, nullptr);
+  /**
+   * @tc.steps: step3. callback GetAsset input assetName is not null.
+   * @tc.expected: step3. The expected result is null.
+   */
+  std::string assetName = RET_TEST;
+  auto testAsset = object.GetAsset(assetName);
+  EXPECT_EQ(testAsset, nullptr);
 }
 
 /**
@@ -412,21 +421,22 @@ HWTEST_F(RosenTest, CastToRosenTest0011, TestSize.Level1)
  * @tc.desc: Test cast to rosen.
  * @tc.type: FUNC
  */
-HWTEST_F(RosenTest, CastToRosenTest0012, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Build a object.
-     * @tc.steps: step2. callback GetAsset input provider is not null.
-     * @tc.expected: step2. The expected result is null.
-     */
-    RSAssetManager object;
-    std::string hapPath = "core/common/test/unittest/rosen/BUILD.gn";
-    auto assetProvider = AceType::MakeRefPtr<MockAssetProvider>();
-    EXPECT_CALL(*assetProvider, IsValid()).Times(1).WillOnce(Return(true));
-    EXPECT_CALL(*assetProvider, GetAsset(hapPath)).Times(1).WillOnce(Return(nullptr));
-    assetProvider->GetAsset(hapPath);
-    object.PushBack(std::move(assetProvider));
-    auto ret = object.GetAsset(hapPath);
-    EXPECT_EQ(ret, nullptr);
+HWTEST_F(RosenTest, CastToRosenTest0012, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Build a object.
+   * @tc.steps: step2. callback GetAsset input provider is not null.
+   * @tc.expected: step2. The expected result is null.
+   */
+  RSAssetManager object;
+  std::string hapPath = "core/common/test/unittest/rosen/BUILD.gn";
+  auto assetProvider = AceType::MakeRefPtr<MockAssetProvider>();
+  EXPECT_CALL(*assetProvider, IsValid()).Times(1).WillOnce(Return(true));
+  EXPECT_CALL(*assetProvider, GetAsset(hapPath))
+      .Times(1)
+      .WillOnce(Return(nullptr));
+  assetProvider->GetAsset(hapPath);
+  object.PushBack(std::move(assetProvider));
+  auto ret = object.GetAsset(hapPath);
+  EXPECT_EQ(ret, nullptr);
 }
 } // namespace OHOS::Ace

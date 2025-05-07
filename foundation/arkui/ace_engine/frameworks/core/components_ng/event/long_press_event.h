@@ -28,81 +28,85 @@ namespace OHOS::Ace::NG {
 class GestureEventHub;
 
 class LongPressEvent : public virtual AceType {
-    DECLARE_ACE_TYPE(LongPressEvent, AceType)
+  DECLARE_ACE_TYPE(LongPressEvent, AceType)
 public:
-    explicit LongPressEvent(GestureEventFunc&& callback) : callback_(std::move(callback)) {}
-    ~LongPressEvent() override = default;
+  explicit LongPressEvent(GestureEventFunc &&callback)
+      : callback_(std::move(callback)) {}
+  ~LongPressEvent() override = default;
 
-    const GestureEventFunc& GetGestureEventFunc() const
-    {
-        return callback_;
-    }
+  const GestureEventFunc &GetGestureEventFunc() const { return callback_; }
 
-    void operator()(GestureEvent& info) const
-    {
-        if (callback_) {
-            callback_(info);
-        }
+  void operator()(GestureEvent &info) const {
+    if (callback_) {
+      callback_(info);
     }
+  }
 
 private:
-    GestureEventFunc callback_;
+  GestureEventFunc callback_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(LongPressEvent);
+  ACE_DISALLOW_COPY_AND_MOVE(LongPressEvent);
 };
 
 class ACE_FORCE_EXPORT LongPressEventActuator : public GestureEventActuator {
-    DECLARE_ACE_TYPE(LongPressEventActuator, GestureEventActuator)
+  DECLARE_ACE_TYPE(LongPressEventActuator, GestureEventActuator)
 public:
-    explicit LongPressEventActuator(const WeakPtr<GestureEventHub>& gestureEventHub);
-    ~LongPressEventActuator() override = default;
+  explicit LongPressEventActuator(
+      const WeakPtr<GestureEventHub> &gestureEventHub);
+  ~LongPressEventActuator() override = default;
 
-    void SetLongPressEvent(const RefPtr<LongPressEvent>& event, bool isForDrag = false, bool isDisableMouseLeft = false)
-    {
-        longPressEvent_ = event;
-        isForDrag_ = isForDrag;
-        isDisableMouseLeft_ = isDisableMouseLeft;
+  void SetLongPressEvent(const RefPtr<LongPressEvent> &event,
+                         bool isForDrag = false,
+                         bool isDisableMouseLeft = false) {
+    longPressEvent_ = event;
+    isForDrag_ = isForDrag;
+    isDisableMouseLeft_ = isDisableMouseLeft;
+  }
+
+  RefPtr<LongPressRecognizer> GetLongPressRecognizer() const {
+    return longPressRecognizer_;
+  }
+
+  void SetDuration(int32_t duration) {
+    if (!longPressRecognizer_) {
+      longPressRecognizer_ =
+          MakeRefPtr<LongPressRecognizer>(isForDrag_, isDisableMouseLeft_);
     }
+    longPressRecognizer_->SetDuration(duration);
+  }
 
-    RefPtr<LongPressRecognizer> GetLongPressRecognizer() const
-    {
-        return longPressRecognizer_;
+  void OnCollectTouchTarget(const OffsetF &coordinateOffset,
+                            const TouchRestrict &touchRestrict,
+                            const GetEventTargetImpl &getEventTargetImpl,
+                            TouchTestResult &result,
+                            ResponseLinkResult &responseLinkResult) override;
+
+  GestureEventFunc GetGestureEventFunc();
+
+  void CopyLongPressEvent(
+      const RefPtr<LongPressEventActuator> &longPressEventActuator) {
+    isForDrag_ = longPressEventActuator->isForDrag_;
+    isDisableMouseLeft_ = longPressEventActuator->isDisableMouseLeft_;
+    auto originalLongPressRecognizer =
+        longPressEventActuator->longPressRecognizer_;
+    if (originalLongPressRecognizer) {
+      if (!longPressRecognizer_) {
+        longPressRecognizer_ =
+            MakeRefPtr<LongPressRecognizer>(isForDrag_, isDisableMouseLeft_);
+      }
+      longPressRecognizer_->SetDuration(
+          originalLongPressRecognizer->GetDuration());
     }
+  }
 
-    void SetDuration(int32_t duration)
-    {
-        if (!longPressRecognizer_) {
-            longPressRecognizer_ = MakeRefPtr<LongPressRecognizer>(isForDrag_, isDisableMouseLeft_);
-        }
-        longPressRecognizer_->SetDuration(duration);
-    }
-
-    void OnCollectTouchTarget(const OffsetF& coordinateOffset, const TouchRestrict& touchRestrict,
-        const GetEventTargetImpl& getEventTargetImpl, TouchTestResult& result,
-        ResponseLinkResult& responseLinkResult) override;
-
-    GestureEventFunc GetGestureEventFunc();
-
-    void CopyLongPressEvent(const RefPtr<LongPressEventActuator>& longPressEventActuator)
-    {
-        isForDrag_ = longPressEventActuator->isForDrag_;
-        isDisableMouseLeft_ = longPressEventActuator->isDisableMouseLeft_;
-        auto originalLongPressRecognizer = longPressEventActuator->longPressRecognizer_;
-        if (originalLongPressRecognizer) {
-            if (!longPressRecognizer_) {
-                longPressRecognizer_ = MakeRefPtr<LongPressRecognizer>(isForDrag_, isDisableMouseLeft_);
-            }
-            longPressRecognizer_->SetDuration(originalLongPressRecognizer->GetDuration());
-        }
-    }
 private:
-    bool isForDrag_ = false;
-    bool isDisableMouseLeft_ = false;
-    WeakPtr<GestureEventHub> gestureEventHub_;
-    RefPtr<LongPressRecognizer> longPressRecognizer_;
-    RefPtr<LongPressEvent> longPressEvent_;
+  bool isForDrag_ = false;
+  bool isDisableMouseLeft_ = false;
+  WeakPtr<GestureEventHub> gestureEventHub_;
+  RefPtr<LongPressRecognizer> longPressRecognizer_;
+  RefPtr<LongPressEvent> longPressEvent_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(LongPressEventActuator);
+  ACE_DISALLOW_COPY_AND_MOVE(LongPressEventActuator);
 };
 
 } // namespace OHOS::Ace::NG

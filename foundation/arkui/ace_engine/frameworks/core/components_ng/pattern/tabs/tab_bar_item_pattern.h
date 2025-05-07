@@ -21,20 +21,19 @@
 
 namespace OHOS::Ace::NG {
 class TabBarItemPattern : public LinearLayoutPattern {
-    DECLARE_ACE_TYPE(TabBarItemPattern, Pattern);
+  DECLARE_ACE_TYPE(TabBarItemPattern, Pattern);
 
 public:
-    TabBarItemPattern() : LinearLayoutPattern(true) {}
+  TabBarItemPattern() : LinearLayoutPattern(true) {}
 
-    ~TabBarItemPattern() override = default;
+  ~TabBarItemPattern() override = default;
 
-    RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
-    {
-        return MakeRefPtr<TabBarItemAccessibilityProperty>();
-    }
+  RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override {
+    return MakeRefPtr<TabBarItemAccessibilityProperty>();
+  }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(TabBarItemPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(TabBarItemPattern);
 };
 } // namespace OHOS::Ace::NG
 

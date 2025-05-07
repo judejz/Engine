@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "command/rs_command_factory.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -22,10 +22,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSCommandFactoryTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSCommandFactoryTest::SetUpTestCase() {}
@@ -39,18 +39,17 @@ void RSCommandFactoryTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issueI9P2KH
  */
-HWTEST_F(RSCommandFactoryTest, Register001, TestSize.Level1)
-{
-    RSCommandFactory& factory = RSCommandFactory::Instance();
-    UnmarshallingFunc func = nullptr;
-    factory.Register(0, 0, func);
-    EXPECT_TRUE(func == nullptr);
+HWTEST_F(RSCommandFactoryTest, Register001, TestSize.Level1) {
+  RSCommandFactory &factory = RSCommandFactory::Instance();
+  UnmarshallingFunc func = nullptr;
+  factory.Register(0, 0, func);
+  EXPECT_TRUE(func == nullptr);
 
-    uint16_t type = 65535; // for test
-    uint16_t subtype = 65535; // for test
-    func = factory.GetUnmarshallingFunc(type, subtype);
-    factory.Register(type, subtype, func);
-    EXPECT_TRUE(func == nullptr);
+  uint16_t type = 65535;    // for test
+  uint16_t subtype = 65535; // for test
+  func = factory.GetUnmarshallingFunc(type, subtype);
+  factory.Register(type, subtype, func);
+  EXPECT_TRUE(func == nullptr);
 }
 
 /**
@@ -59,16 +58,15 @@ HWTEST_F(RSCommandFactoryTest, Register001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9P2KH
  */
-HWTEST_F(RSCommandFactoryTest, GetUnmarshallingFunc001, TestSize.Level1)
-{
-    RSCommandFactory& factory = RSCommandFactory::Instance();
-    UnmarshallingFunc func = factory.GetUnmarshallingFunc(0, 0);
-    EXPECT_TRUE(func != nullptr);
+HWTEST_F(RSCommandFactoryTest, GetUnmarshallingFunc001, TestSize.Level1) {
+  RSCommandFactory &factory = RSCommandFactory::Instance();
+  UnmarshallingFunc func = factory.GetUnmarshallingFunc(0, 0);
+  EXPECT_TRUE(func != nullptr);
 
-    factory.unmarshallingFuncLUT_.clear();
-    uint16_t type = 65535; // for test
-    uint16_t subtype = 65535; // for test
-    func = factory.GetUnmarshallingFunc(type, subtype);
-    EXPECT_TRUE(func == nullptr);
+  factory.unmarshallingFuncLUT_.clear();
+  uint16_t type = 65535;    // for test
+  uint16_t subtype = 65535; // for test
+  func = factory.GetUnmarshallingFunc(type, subtype);
+  EXPECT_TRUE(func == nullptr);
 }
 } // namespace OHOS::Rosen

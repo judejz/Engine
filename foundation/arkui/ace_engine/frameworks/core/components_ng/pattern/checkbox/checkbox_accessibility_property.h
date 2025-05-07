@@ -21,21 +21,21 @@
 
 namespace OHOS::Ace::NG {
 class CheckBoxAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(CheckBoxAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(CheckBoxAccessibilityProperty, AccessibilityProperty);
 
 public:
-    CheckBoxAccessibilityProperty() = default;
+  CheckBoxAccessibilityProperty() = default;
 
-    ~CheckBoxAccessibilityProperty() override = default;
+  ~CheckBoxAccessibilityProperty() override = default;
 
-    bool IsCheckable() const override;
+  bool IsCheckable() const override;
 
-    bool IsChecked() const override;
+  bool IsChecked() const override;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(CheckBoxAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(CheckBoxAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

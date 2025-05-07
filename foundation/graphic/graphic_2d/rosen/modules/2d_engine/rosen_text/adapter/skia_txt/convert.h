@@ -17,8 +17,8 @@
 #define ROSEN_TEXT_ADAPTER_TXT_CONVERT_H
 
 #include "font_collection.h"
-#include "rosen_text/typography_create.h"
 #include "rosen_text/typography.h"
+#include "rosen_text/typography_create.h"
 #include "rosen_text/typography_style.h"
 #include "rosen_text/typography_types.h"
 #include "txt/paragraph.h"
@@ -29,9 +29,11 @@ namespace Rosen {
 namespace AdapterTxt {
 #define DEFINE_CONVERT_FUNC(from, to) to Convert(const from &)
 
-#define FONT_COLLECTION_RET std::shared_ptr<OHOS::Rosen::AdapterTxt::FontCollection>
+#define FONT_COLLECTION_RET                                                    \
+  std::shared_ptr<OHOS::Rosen::AdapterTxt::FontCollection>
 // from interface to adapter txt
-DEFINE_CONVERT_FUNC(std::shared_ptr<OHOS::Rosen::FontCollection>, FONT_COLLECTION_RET);
+DEFINE_CONVERT_FUNC(std::shared_ptr<OHOS::Rosen::FontCollection>,
+                    FONT_COLLECTION_RET);
 #undef FONT_COLLECTION_RET
 
 // from txt to rosen_text

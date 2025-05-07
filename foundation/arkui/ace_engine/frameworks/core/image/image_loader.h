@@ -36,212 +36,248 @@
 namespace OHOS::Ace {
 
 class ImageLoader : public virtual AceType {
-    DECLARE_ACE_TYPE(ImageLoader, AceType);
+  DECLARE_ACE_TYPE(ImageLoader, AceType);
 
 public:
 #ifndef USE_ROSEN_DRAWING
-    virtual sk_sp<SkData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context) = 0;
+  virtual sk_sp<SkData> LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                                      const WeakPtr<PipelineBase> &context) = 0;
 #else
-    virtual std::shared_ptr<RSData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context) = 0;
+  virtual std::shared_ptr<RSData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context) = 0;
 #endif
-    virtual RefPtr<NG::ImageData> LoadDecodedImageData(
-        const ImageSourceInfo& /*imageSourceInfo*/, const WeakPtr<PipelineBase>& /*context*/)
-    {
-        return nullptr;
-    }
+  virtual RefPtr<NG::ImageData>
+  LoadDecodedImageData(const ImageSourceInfo & /*imageSourceInfo*/,
+                       const WeakPtr<PipelineBase> & /*context*/) {
+    return nullptr;
+  }
 
-    RefPtr<NG::ImageData> GetImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr);
+  RefPtr<NG::ImageData>
+  GetImageData(const ImageSourceInfo &imageSourceInfo,
+               const WeakPtr<PipelineBase> &context = nullptr);
 
-    static std::string RemovePathHead(const std::string& uri);
-    static RefPtr<ImageLoader> CreateImageLoader(const ImageSourceInfo& imageSourceInfo);
+  static std::string RemovePathHead(const std::string &uri);
+  static RefPtr<ImageLoader>
+  CreateImageLoader(const ImageSourceInfo &imageSourceInfo);
 
 #ifndef USE_ROSEN_DRAWING
-    static sk_sp<SkData> LoadDataFromCachedFile(const std::string& uri);
+  static sk_sp<SkData> LoadDataFromCachedFile(const std::string &uri);
 #else
-    static std::shared_ptr<RSData> LoadDataFromCachedFile(const std::string& uri);
+  static std::shared_ptr<RSData> LoadDataFromCachedFile(const std::string &uri);
 #endif
 
-    static std::shared_ptr<RSData> QueryImageDataFromImageCache(const ImageSourceInfo& sourceInfo);
-    static void CacheImageData(const std::string& key, const RefPtr<NG::ImageData>& data);
-    static RefPtr<NG::ImageData> LoadImageDataFromFileCache(const std::string& key, const std::string& suffix);
+  static std::shared_ptr<RSData>
+  QueryImageDataFromImageCache(const ImageSourceInfo &sourceInfo);
+  static void CacheImageData(const std::string &key,
+                             const RefPtr<NG::ImageData> &data);
+  static RefPtr<NG::ImageData>
+  LoadImageDataFromFileCache(const std::string &key, const std::string &suffix);
 
-    static void WriteCacheToFile(const std::string& uri, const std::vector<uint8_t>& imageData);
-    static void WriteCacheToFile(const std::string& uri, const std::string& imageData);
+  static void WriteCacheToFile(const std::string &uri,
+                               const std::vector<uint8_t> &imageData);
+  static void WriteCacheToFile(const std::string &uri,
+                               const std::string &imageData);
 };
 
 // File image provider: read image from file.
 class FileImageLoader : public ImageLoader {
 public:
-    FileImageLoader() = default;
-    ~FileImageLoader() override = default;
+  FileImageLoader() = default;
+  ~FileImageLoader() override = default;
 #ifndef USE_ROSEN_DRAWING
-    sk_sp<SkData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  sk_sp<SkData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context = nullptr) override;
 #else
-    std::shared_ptr<RSData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  std::shared_ptr<RSData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context = nullptr) override;
 #endif
 };
 
 // data provider image loader.
 class DataProviderImageLoader : public ImageLoader {
 public:
-    DataProviderImageLoader() = default;
-    ~DataProviderImageLoader() override = default;
+  DataProviderImageLoader() = default;
+  ~DataProviderImageLoader() override = default;
 #ifndef USE_ROSEN_DRAWING
-    sk_sp<SkData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  sk_sp<SkData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context = nullptr) override;
 #else
-    std::shared_ptr<RSData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  std::shared_ptr<RSData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context = nullptr) override;
 #endif
 };
 
 class DecodedDataProviderImageLoader : public ImageLoader {
 public:
-    DecodedDataProviderImageLoader() = default;
-    ~DecodedDataProviderImageLoader() override = default;
+  DecodedDataProviderImageLoader() = default;
+  ~DecodedDataProviderImageLoader() override = default;
 #ifndef USE_ROSEN_DRAWING
-    sk_sp<SkData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  sk_sp<SkData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context = nullptr) override;
 #else
-    std::shared_ptr<RSData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  std::shared_ptr<RSData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context = nullptr) override;
 #endif
-    RefPtr<NG::ImageData> LoadDecodedImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  RefPtr<NG::ImageData>
+  LoadDecodedImageData(const ImageSourceInfo &imageSourceInfo,
+                       const WeakPtr<PipelineBase> &context = nullptr) override;
 
 private:
-    static std::string GetThumbnailOrientation(const ImageSourceInfo& src);
+  static std::string GetThumbnailOrientation(const ImageSourceInfo &src);
 };
 
 class AssetImageLoader final : public ImageLoader {
 public:
-    AssetImageLoader() = default;
-    ~AssetImageLoader() override = default;
+  AssetImageLoader() = default;
+  ~AssetImageLoader() override = default;
 #ifndef USE_ROSEN_DRAWING
-    sk_sp<SkData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  sk_sp<SkData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context = nullptr) override;
 #else
-    std::shared_ptr<RSData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  std::shared_ptr<RSData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context = nullptr) override;
 #endif
-    std::string LoadJsonData(const std::string& src, const WeakPtr<PipelineBase> context = nullptr);
+  std::string LoadJsonData(const std::string &src,
+                           const WeakPtr<PipelineBase> context = nullptr);
 };
 
 // Network image provider: read image from network.
 class NetworkImageLoader final : public ImageLoader {
 public:
-    NetworkImageLoader() = default;
-    ~NetworkImageLoader() override = default;
+  NetworkImageLoader() = default;
+  ~NetworkImageLoader() override = default;
 #ifndef USE_ROSEN_DRAWING
-    sk_sp<SkData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  sk_sp<SkData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context = nullptr) override;
 #else
-    std::shared_ptr<RSData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  std::shared_ptr<RSData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context = nullptr) override;
 #endif
-    static bool DownloadImage(DownloadCallback&& downloadCallback, const std::string& src, bool sync, int32_t nodeId);
+  static bool DownloadImage(DownloadCallback &&downloadCallback,
+                            const std::string &src, bool sync, int32_t nodeId);
 };
 
 class InternalImageLoader final : public ImageLoader {
 public:
-    InternalImageLoader() = default;
-    ~InternalImageLoader() override = default;
+  InternalImageLoader() = default;
+  ~InternalImageLoader() override = default;
 #ifndef USE_ROSEN_DRAWING
-    sk_sp<SkData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  sk_sp<SkData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context = nullptr) override;
 #else
-    std::shared_ptr<RSData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  std::shared_ptr<RSData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context = nullptr) override;
 #endif
 };
 
 class Base64ImageLoader final : public ImageLoader {
 public:
-    Base64ImageLoader() = default;
-    ~Base64ImageLoader() override = default;
-    static std::string_view GetBase64ImageCode(const std::string& uri);
+  Base64ImageLoader() = default;
+  ~Base64ImageLoader() override = default;
+  static std::string_view GetBase64ImageCode(const std::string &uri);
 #ifndef USE_ROSEN_DRAWING
-    sk_sp<SkData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  sk_sp<SkData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context = nullptr) override;
 #else
-    std::shared_ptr<RSData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  std::shared_ptr<RSData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context = nullptr) override;
 #endif
 };
 
 class ResourceImageLoader final : public ImageLoader {
 public:
-    ResourceImageLoader() = default;
-    ~ResourceImageLoader() override = default;
+  ResourceImageLoader() = default;
+  ~ResourceImageLoader() override = default;
 #ifndef USE_ROSEN_DRAWING
-    sk_sp<SkData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  sk_sp<SkData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context = nullptr) override;
 #else
-    std::shared_ptr<RSData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  std::shared_ptr<RSData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context = nullptr) override;
 #endif
 
 private:
-    bool GetResourceId(const std::string& uri, uint32_t& resId) const;
-    bool GetResourceId(const std::string& uri, std::string& path) const;
-    bool GetResourceName(const std::string& uri, std::string& resName) const;
+  bool GetResourceId(const std::string &uri, uint32_t &resId) const;
+  bool GetResourceId(const std::string &uri, std::string &path) const;
+  bool GetResourceName(const std::string &uri, std::string &resName) const;
 };
 
 class PixelMapImageLoader : public ImageLoader {
 public:
-    PixelMapImageLoader() = default;
-    ~PixelMapImageLoader() override = default;
+  PixelMapImageLoader() = default;
+  ~PixelMapImageLoader() override = default;
 #ifndef USE_ROSEN_DRAWING
-    sk_sp<SkData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  sk_sp<SkData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context = nullptr) override;
 #else
-    std::shared_ptr<RSData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  std::shared_ptr<RSData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context = nullptr) override;
 #endif
-    RefPtr<NG::ImageData> LoadDecodedImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  RefPtr<NG::ImageData>
+  LoadDecodedImageData(const ImageSourceInfo &imageSourceInfo,
+                       const WeakPtr<PipelineBase> &context = nullptr) override;
 };
 
 class SharedMemoryImageLoader : public ImageLoader, public ImageProviderLoader {
-    DECLARE_ACE_TYPE(SharedMemoryImageLoader, ImageLoader);
+  DECLARE_ACE_TYPE(SharedMemoryImageLoader, ImageLoader);
 
 public:
-    SharedMemoryImageLoader() = default;
-    ~SharedMemoryImageLoader() override = default;
+  SharedMemoryImageLoader() = default;
+  ~SharedMemoryImageLoader() override = default;
 #ifndef USE_ROSEN_DRAWING
-    sk_sp<SkData> LoadImageData(const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context) override;
+  sk_sp<SkData> LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                              const WeakPtr<PipelineBase> &context) override;
 #else
-    std::shared_ptr<RSData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context) override;
+  std::shared_ptr<RSData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context) override;
 #endif
-    void UpdateData(const std::string& uri, const std::vector<uint8_t>& memData) override;
+  void UpdateData(const std::string &uri,
+                  const std::vector<uint8_t> &memData) override;
 
 private:
-    std::condition_variable cv_;
-    std::mutex mtx_;
-    std::vector<uint8_t> data_;
+  std::condition_variable cv_;
+  std::mutex mtx_;
+  std::vector<uint8_t> data_;
 };
 class AstcImageLoader : public ImageLoader {
 public:
-    AstcImageLoader() = default;
-    ~AstcImageLoader() override = default;
+  AstcImageLoader() = default;
+  ~AstcImageLoader() override = default;
 #ifndef USE_ROSEN_DRAWING
-    sk_sp<SkData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  sk_sp<SkData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context = nullptr) override;
 #else
-    std::shared_ptr<RSData> LoadImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  std::shared_ptr<RSData>
+  LoadImageData(const ImageSourceInfo &imageSourceInfo,
+                const WeakPtr<PipelineBase> &context = nullptr) override;
 #endif
-    RefPtr<NG::ImageData> LoadDecodedImageData(
-        const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context = nullptr) override;
+  RefPtr<NG::ImageData>
+  LoadDecodedImageData(const ImageSourceInfo &imageSourceInfo,
+                       const WeakPtr<PipelineBase> &context = nullptr) override;
 
 private:
-    static std::string GetThumbnailOrientation(const ImageSourceInfo& src);
+  static std::string GetThumbnailOrientation(const ImageSourceInfo &src);
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_IMAGE_LOADER_H

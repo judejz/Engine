@@ -21,7 +21,7 @@
 namespace OHOS {
 namespace Rosen {
 enum class RSIUIExtensionCallbackInterfaceCode : CodeUnderlyingType {
-    ON_UIEXTENSION,
+  ON_UIEXTENSION,
 };
 } // namespace Rosen
 } // namespace OHOS

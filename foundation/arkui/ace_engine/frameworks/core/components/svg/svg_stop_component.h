@@ -22,30 +22,28 @@
 namespace OHOS::Ace {
 
 class SvgStopComponent : public ComposedComponent {
-    DECLARE_ACE_TYPE(SvgStopComponent, ComposedComponent);
+  DECLARE_ACE_TYPE(SvgStopComponent, ComposedComponent);
 
 public:
-    SvgStopComponent(const ComposeId& id, const std::string& name) : ComposedComponent(id, name)
-    {
-        declaration_ = AceType::MakeRefPtr<SvgStopDeclaration>();
-        declaration_->Init();
-        declaration_->InitializeStyle();
-    }
+  SvgStopComponent(const ComposeId &id, const std::string &name)
+      : ComposedComponent(id, name) {
+    declaration_ = AceType::MakeRefPtr<SvgStopDeclaration>();
+    declaration_->Init();
+    declaration_->InitializeStyle();
+  }
 
-    ~SvgStopComponent() override = default;
+  ~SvgStopComponent() override = default;
 
-    const GradientColor& GetGradientColor() const
-    {
-        return declaration_->GetGradientColor();
-    }
+  const GradientColor &GetGradientColor() const {
+    return declaration_->GetGradientColor();
+  }
 
-    const RefPtr<SvgStopDeclaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
+  const RefPtr<SvgStopDeclaration> &GetDeclaration() const {
+    return declaration_;
+  }
 
 private:
-    RefPtr<SvgStopDeclaration> declaration_;
+  RefPtr<SvgStopDeclaration> declaration_;
 };
 
 } // namespace OHOS::Ace

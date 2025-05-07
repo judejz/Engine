@@ -26,55 +26,61 @@
 
 namespace OHOS::Ace::Testing {
 enum class TileMode {
-    CLAMP,
-    REPEAT,
-    MIRROR,
-    DECAL,
+  CLAMP,
+  REPEAT,
+  MIRROR,
+  DECAL,
 };
 class TestingShaderEffect {
 public:
-    typedef uint32_t ColorQuad;
-    typedef float scalar;
-    TestingShaderEffect() = default;
-    ~TestingShaderEffect() = default;
+  typedef uint32_t ColorQuad;
+  typedef float scalar;
+  TestingShaderEffect() = default;
+  ~TestingShaderEffect() = default;
 
-    static std::shared_ptr<TestingShaderEffect> CreateSweepGradient(const TestingPoint& /* centerPt */,
-        const std::vector<uint32_t>& /* colors */, const std::vector<float>& /* pos */, TileMode /* mode */,
-        float /* startAngle */, float /* endAngle */, const TestingMatrix* /* matrix */)
-    {
-        return std::make_shared<TestingShaderEffect>();
-    }
+  static std::shared_ptr<TestingShaderEffect>
+  CreateSweepGradient(const TestingPoint & /* centerPt */,
+                      const std::vector<uint32_t> & /* colors */,
+                      const std::vector<float> & /* pos */, TileMode /* mode */,
+                      float /* startAngle */, float /* endAngle */,
+                      const TestingMatrix * /* matrix */) {
+    return std::make_shared<TestingShaderEffect>();
+  }
 
-    static std::shared_ptr<TestingShaderEffect> CreateLinearGradient(const TestingPoint& /* startPt */,
-        const TestingPoint& /* endPt */, const std::vector<uint32_t>& /* colors */, const std::vector<float>& /* pos */,
-        TileMode /* mode */)
-    {
-        return std::make_shared<TestingShaderEffect>();
-    }
+  static std::shared_ptr<TestingShaderEffect> CreateLinearGradient(
+      const TestingPoint & /* startPt */, const TestingPoint & /* endPt */,
+      const std::vector<uint32_t> & /* colors */,
+      const std::vector<float> & /* pos */, TileMode /* mode */) {
+    return std::make_shared<TestingShaderEffect>();
+  }
 
-    static std::shared_ptr<TestingShaderEffect> CreateRadialGradient(const TestingPoint& centerPt, scalar radius,
-        const std::vector<ColorQuad>& colors, const std::vector<scalar>& pos, TileMode mode)
-    {
-        return std::make_shared<TestingShaderEffect>();
-    }
+  static std::shared_ptr<TestingShaderEffect>
+  CreateRadialGradient(const TestingPoint &centerPt, scalar radius,
+                       const std::vector<ColorQuad> &colors,
+                       const std::vector<scalar> &pos, TileMode mode) {
+    return std::make_shared<TestingShaderEffect>();
+  }
 
-    static std::shared_ptr<TestingShaderEffect> CreateTwoPointConical(const TestingPoint& startPt, scalar startRadius,
-        const TestingPoint& endPt, scalar endRadius, const std::vector<ColorQuad>& colors,
-        const std::vector<scalar>& pos, TileMode mode, const TestingMatrix* matrix)
-    {
-        return std::make_shared<TestingShaderEffect>();
-    }
+  static std::shared_ptr<TestingShaderEffect>
+  CreateTwoPointConical(const TestingPoint &startPt, scalar startRadius,
+                        const TestingPoint &endPt, scalar endRadius,
+                        const std::vector<ColorQuad> &colors,
+                        const std::vector<scalar> &pos, TileMode mode,
+                        const TestingMatrix *matrix) {
+    return std::make_shared<TestingShaderEffect>();
+  }
 
-    static std::shared_ptr<TestingShaderEffect> CreateColorShader(ColorQuad color)
-    {
-        return std::make_shared<TestingShaderEffect>();
-    }
+  static std::shared_ptr<TestingShaderEffect>
+  CreateColorShader(ColorQuad color) {
+    return std::make_shared<TestingShaderEffect>();
+  }
 
-    static std::shared_ptr<TestingShaderEffect> CreateImageShader(const TestingImage& image, TileMode tileX,
-        TileMode tileY, const TestingSamplingOptions& sampling, const TestingMatrix& matrix)
-    {
-        return std::make_shared<TestingShaderEffect>();
-    }
+  static std::shared_ptr<TestingShaderEffect>
+  CreateImageShader(const TestingImage &image, TileMode tileX, TileMode tileY,
+                    const TestingSamplingOptions &sampling,
+                    const TestingMatrix &matrix) {
+    return std::make_shared<TestingShaderEffect>();
+  }
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_SHADER_EFFECT_H

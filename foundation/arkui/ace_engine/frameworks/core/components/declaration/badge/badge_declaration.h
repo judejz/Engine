@@ -22,224 +22,220 @@
 namespace OHOS::Ace {
 
 struct BadgeAttribute : Attribute {
-    bool showMessage = true;
-    bool isPositionXy = false;
-    BadgePosition badgePosition { BadgePosition::RIGHT_TOP };
-    Dimension badgePositionX;
-    Dimension badgePositionY;
-    int64_t messageCount = 0;
-    int64_t maxCount = 99;
-    std::optional<std::string> badgeLabel;
+  bool showMessage = true;
+  bool isPositionXy = false;
+  BadgePosition badgePosition{BadgePosition::RIGHT_TOP};
+  Dimension badgePositionX;
+  Dimension badgePositionY;
+  int64_t messageCount = 0;
+  int64_t maxCount = 99;
+  std::optional<std::string> badgeLabel;
 };
 
 struct BadgeStyle : Style {
-    Color badgeColor;
-    Color badgeTextColor;
-    Edge padding;
-    Dimension badgeFontSize;
-    Dimension badgeCircleSize;
-    bool badgeCircleSizeDefined = false;
+  Color badgeColor;
+  Color badgeTextColor;
+  Edge padding;
+  Dimension badgeFontSize;
+  Dimension badgeCircleSize;
+  bool badgeCircleSizeDefined = false;
 };
 
 struct BadgeEvent : Event {
-    EventMarker clickEvent;
+  EventMarker clickEvent;
 };
 
 class BadgeDeclaration : public Declaration {
-    DECLARE_ACE_TYPE(BadgeDeclaration, Declaration);
+  DECLARE_ACE_TYPE(BadgeDeclaration, Declaration);
 
 public:
-    BadgeDeclaration() = default;
-    ~BadgeDeclaration() override = default;
+  BadgeDeclaration() = default;
+  ~BadgeDeclaration() override = default;
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
-    BadgePosition GetBadgePosition() const
-    {
-        auto& attribute = static_cast<BadgeAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.badgePosition;
-    }
+  BadgePosition GetBadgePosition() const {
+    auto &attribute = static_cast<BadgeAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.badgePosition;
+  }
 
-    const Dimension& GetBadgePositionX() const
-    {
-        auto& attribute = static_cast<BadgeAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.badgePositionX;
-    }
+  const Dimension &GetBadgePositionX() const {
+    auto &attribute = static_cast<BadgeAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.badgePositionX;
+  }
 
-    const Dimension& GetBadgePositionY() const
-    {
-        auto& attribute = static_cast<BadgeAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.badgePositionY;
-    }
+  const Dimension &GetBadgePositionY() const {
+    auto &attribute = static_cast<BadgeAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.badgePositionY;
+  }
 
-    bool IsPositionXy() const
-    {
-        auto& attribute = static_cast<BadgeAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.isPositionXy;
-    }
+  bool IsPositionXy() const {
+    auto &attribute = static_cast<BadgeAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.isPositionXy;
+  }
 
-    const std::optional<std::string>& GetBadgeLabel() const
-    {
-        auto& attribute = static_cast<BadgeAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.badgeLabel;
-    }
+  const std::optional<std::string> &GetBadgeLabel() const {
+    auto &attribute = static_cast<BadgeAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.badgeLabel;
+  }
 
-    int64_t GetMessageCount() const
-    {
-        auto& attribute = static_cast<BadgeAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.messageCount;
-    }
+  int64_t GetMessageCount() const {
+    auto &attribute = static_cast<BadgeAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.messageCount;
+  }
 
-    bool IsShowMessage() const
-    {
-        auto& attribute = static_cast<BadgeAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.showMessage;
-    }
+  bool IsShowMessage() const {
+    auto &attribute = static_cast<BadgeAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.showMessage;
+  }
 
-    int64_t GetMaxCount() const
-    {
-        auto& attribute = static_cast<BadgeAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.maxCount;
-    }
+  int64_t GetMaxCount() const {
+    auto &attribute = static_cast<BadgeAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.maxCount;
+  }
 
-    const Color& GetBadgeColor() const
-    {
-        auto& style = static_cast<BadgeStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.badgeColor;
-    }
+  const Color &GetBadgeColor() const {
+    auto &style =
+        static_cast<BadgeStyle &>(GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.badgeColor;
+  }
 
-    const Color& GetBadgeTextColor() const
-    {
-        auto& style = static_cast<BadgeStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.badgeTextColor;
-    }
+  const Color &GetBadgeTextColor() const {
+    auto &style =
+        static_cast<BadgeStyle &>(GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.badgeTextColor;
+  }
 
-    const Dimension& GetBadgeFontSize() const
-    {
-        auto& style = static_cast<BadgeStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.badgeFontSize;
-    }
+  const Dimension &GetBadgeFontSize() const {
+    auto &style =
+        static_cast<BadgeStyle &>(GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.badgeFontSize;
+  }
 
-    const Edge& GetPadding() const
-    {
-        auto& style = static_cast<BadgeStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.padding;
-    }
+  const Edge &GetPadding() const {
+    auto &style =
+        static_cast<BadgeStyle &>(GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.padding;
+  }
 
-    const Dimension& GetBadgeCircleSize() const
-    {
-        auto& style = static_cast<BadgeStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.badgeCircleSize;
-    }
+  const Dimension &GetBadgeCircleSize() const {
+    auto &style =
+        static_cast<BadgeStyle &>(GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.badgeCircleSize;
+  }
 
-    bool IsBadgeCircleSizeDefined() const
-    {
-        auto& style = static_cast<BadgeStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.badgeCircleSizeDefined;
-    }
+  bool IsBadgeCircleSizeDefined() const {
+    auto &style =
+        static_cast<BadgeStyle &>(GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.badgeCircleSizeDefined;
+  }
 
-    const EventMarker& GetClickEvent() const
-    {
-        auto& event = static_cast<BadgeEvent&>(GetEvent(EventTag::SPECIALIZED_EVENT));
-        return event.clickEvent;
-    }
+  const EventMarker &GetClickEvent() const {
+    auto &event =
+        static_cast<BadgeEvent &>(GetEvent(EventTag::SPECIALIZED_EVENT));
+    return event.clickEvent;
+  }
 
-    void SetMaxCount(int64_t maxCount)
-    {
-        auto& attribute = MaybeResetAttribute<BadgeAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.maxCount = maxCount;
-    }
+  void SetMaxCount(int64_t maxCount) {
+    auto &attribute =
+        MaybeResetAttribute<BadgeAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.maxCount = maxCount;
+  }
 
-    void SetShowMessage(bool showMessage)
-    {
-        auto& attribute = MaybeResetAttribute<BadgeAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.showMessage = showMessage;
-    }
+  void SetShowMessage(bool showMessage) {
+    auto &attribute =
+        MaybeResetAttribute<BadgeAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.showMessage = showMessage;
+  }
 
-    void SetMessageCount(int64_t messageCount)
-    {
-        auto& attribute = MaybeResetAttribute<BadgeAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.messageCount = messageCount;
-    }
+  void SetMessageCount(int64_t messageCount) {
+    auto &attribute =
+        MaybeResetAttribute<BadgeAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.messageCount = messageCount;
+  }
 
-    void SetBadgePosition(BadgePosition badgePostion)
-    {
-        auto& attribute = MaybeResetAttribute<BadgeAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.badgePosition = badgePostion;
-    }
+  void SetBadgePosition(BadgePosition badgePostion) {
+    auto &attribute =
+        MaybeResetAttribute<BadgeAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.badgePosition = badgePostion;
+  }
 
-    void SetBadgePositionX(const Dimension& badgePostionX)
-    {
-        auto& attribute = MaybeResetAttribute<BadgeAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.badgePositionX = badgePostionX;
-    }
+  void SetBadgePositionX(const Dimension &badgePostionX) {
+    auto &attribute =
+        MaybeResetAttribute<BadgeAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.badgePositionX = badgePostionX;
+  }
 
-    void SetBadgePositionY(const Dimension& badgePostionY)
-    {
-        auto& attribute = MaybeResetAttribute<BadgeAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.badgePositionY = badgePostionY;
-    }
+  void SetBadgePositionY(const Dimension &badgePostionY) {
+    auto &attribute =
+        MaybeResetAttribute<BadgeAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.badgePositionY = badgePostionY;
+  }
 
-    void SetIsPositionXy(bool isPositionXy)
-    {
-        auto& attribute = MaybeResetAttribute<BadgeAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.isPositionXy = isPositionXy;
-    }
+  void SetIsPositionXy(bool isPositionXy) {
+    auto &attribute =
+        MaybeResetAttribute<BadgeAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.isPositionXy = isPositionXy;
+  }
 
-    void SetBadgeCircleSizeDefined(bool badgeCircleSizeDefined)
-    {
-        auto& style = MaybeResetStyle<BadgeStyle>(StyleTag::SPECIALIZED_STYLE);
-        style.badgeCircleSizeDefined = badgeCircleSizeDefined;
-    }
+  void SetBadgeCircleSizeDefined(bool badgeCircleSizeDefined) {
+    auto &style = MaybeResetStyle<BadgeStyle>(StyleTag::SPECIALIZED_STYLE);
+    style.badgeCircleSizeDefined = badgeCircleSizeDefined;
+  }
 
-    void SetPadding(const Edge& padding)
-    {
-        auto& style = MaybeResetStyle<BadgeStyle>(StyleTag::SPECIALIZED_STYLE);
-        style.padding = padding;
-    }
+  void SetPadding(const Edge &padding) {
+    auto &style = MaybeResetStyle<BadgeStyle>(StyleTag::SPECIALIZED_STYLE);
+    style.padding = padding;
+  }
 
-    void SetBadgeTextColor(const Color& badgeTextColor)
-    {
-        auto& style = MaybeResetStyle<BadgeStyle>(StyleTag::SPECIALIZED_STYLE);
-        style.badgeTextColor = badgeTextColor;
-    }
+  void SetBadgeTextColor(const Color &badgeTextColor) {
+    auto &style = MaybeResetStyle<BadgeStyle>(StyleTag::SPECIALIZED_STYLE);
+    style.badgeTextColor = badgeTextColor;
+  }
 
-    void SetBadgeFontSize(const Dimension& badgeFontSize)
-    {
-        auto& style = MaybeResetStyle<BadgeStyle>(StyleTag::SPECIALIZED_STYLE);
-        style.badgeFontSize = badgeFontSize;
-    }
+  void SetBadgeFontSize(const Dimension &badgeFontSize) {
+    auto &style = MaybeResetStyle<BadgeStyle>(StyleTag::SPECIALIZED_STYLE);
+    style.badgeFontSize = badgeFontSize;
+  }
 
-    void SetBadgeColor(const Color& color)
-    {
-        auto& style = MaybeResetStyle<BadgeStyle>(StyleTag::SPECIALIZED_STYLE);
-        style.badgeColor = color;
-    }
+  void SetBadgeColor(const Color &color) {
+    auto &style = MaybeResetStyle<BadgeStyle>(StyleTag::SPECIALIZED_STYLE);
+    style.badgeColor = color;
+  }
 
-    void SetBadgeCircleSize(const Dimension& badgeCircleSize)
-    {
-        auto& style = MaybeResetStyle<BadgeStyle>(StyleTag::SPECIALIZED_STYLE);
-        style.badgeCircleSize = badgeCircleSize;
-        style.badgeCircleSizeDefined = true;
-    }
+  void SetBadgeCircleSize(const Dimension &badgeCircleSize) {
+    auto &style = MaybeResetStyle<BadgeStyle>(StyleTag::SPECIALIZED_STYLE);
+    style.badgeCircleSize = badgeCircleSize;
+    style.badgeCircleSizeDefined = true;
+  }
 
-    void SetBadgeLabel(const std::string& badgeLabel)
-    {
-        auto& attribute = MaybeResetAttribute<BadgeAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.badgeLabel = badgeLabel;
-    }
+  void SetBadgeLabel(const std::string &badgeLabel) {
+    auto &attribute =
+        MaybeResetAttribute<BadgeAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.badgeLabel = badgeLabel;
+  }
 
-    void SetClickEvent(const EventMarker& event)
-    {
-        auto& badgeEvent = MaybeResetEvent<BadgeEvent>(EventTag::SPECIALIZED_EVENT);
-        badgeEvent.clickEvent = event;
-    }
+  void SetClickEvent(const EventMarker &event) {
+    auto &badgeEvent = MaybeResetEvent<BadgeEvent>(EventTag::SPECIALIZED_EVENT);
+    badgeEvent.clickEvent = event;
+  }
 
 protected:
-    void InitSpecialized() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool SetSpecializedEvent(int32_t pageId, const std::string& eventId, const std::string& event) override;
+  void InitSpecialized() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool SetSpecializedEvent(int32_t pageId, const std::string &eventId,
+                           const std::string &event) override;
 };
 
 } // namespace OHOS::Ace

@@ -31,36 +31,46 @@ namespace OHOS {
 namespace NetManagerStandard {
 class INetStatsService : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetManagerStandard.INetStatsService");
+  DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetManagerStandard.INetStatsService");
 
 public:
-    virtual int32_t GetIfaceRxBytes(uint64_t &stats, const std::string &interfaceName) = 0;
-    virtual int32_t GetIfaceTxBytes(uint64_t &stats, const std::string &interfaceName) = 0;
-    virtual int32_t GetCellularRxBytes(uint64_t &stats) = 0;
-    virtual int32_t GetCellularTxBytes(uint64_t &stats) = 0;
-    virtual int32_t GetAllRxBytes(uint64_t &stats) = 0;
-    virtual int32_t GetAllTxBytes(uint64_t &stats) = 0;
-    virtual int32_t GetUidRxBytes(uint64_t &stats, uint32_t uid) = 0;
-    virtual int32_t GetUidTxBytes(uint64_t &stats, uint32_t uid) = 0;
-    virtual int32_t GetAllStatsInfo(std::vector<NetStatsInfo> &info) = 0;
-    virtual int32_t GetAllSimStatsInfo(std::vector<NetStatsInfo> &infos) = 0;
-    virtual int32_t GetTrafficStatsByNetwork(std::unordered_map<uint32_t, NetStatsInfo> &infos,
-                                             const sptr<NetStatsNetwork> &network) = 0;
-    virtual int32_t GetTrafficStatsByUidNetwork(std::vector<NetStatsInfoSequence> &infos, uint32_t uid,
-                                                const sptr<NetStatsNetwork> &network) = 0;
-    virtual int32_t SetAppStats(const PushStatsInfo &info) = 0;
-    virtual int32_t RegisterNetStatsCallback(const sptr<INetStatsCallback> &callback) = 0;
-    virtual int32_t UnregisterNetStatsCallback(const sptr<INetStatsCallback> &callback) = 0;
-    virtual int32_t GetIfaceStatsDetail(const std::string &iface, uint64_t start, uint64_t end,
-                                        NetStatsInfo &statsInfo) = 0;
-    virtual int32_t GetUidStatsDetail(const std::string &iface, uint32_t uid, uint64_t start, uint64_t end,
+  virtual int32_t GetIfaceRxBytes(uint64_t &stats,
+                                  const std::string &interfaceName) = 0;
+  virtual int32_t GetIfaceTxBytes(uint64_t &stats,
+                                  const std::string &interfaceName) = 0;
+  virtual int32_t GetCellularRxBytes(uint64_t &stats) = 0;
+  virtual int32_t GetCellularTxBytes(uint64_t &stats) = 0;
+  virtual int32_t GetAllRxBytes(uint64_t &stats) = 0;
+  virtual int32_t GetAllTxBytes(uint64_t &stats) = 0;
+  virtual int32_t GetUidRxBytes(uint64_t &stats, uint32_t uid) = 0;
+  virtual int32_t GetUidTxBytes(uint64_t &stats, uint32_t uid) = 0;
+  virtual int32_t GetAllStatsInfo(std::vector<NetStatsInfo> &info) = 0;
+  virtual int32_t GetAllSimStatsInfo(std::vector<NetStatsInfo> &infos) = 0;
+  virtual int32_t
+  GetTrafficStatsByNetwork(std::unordered_map<uint32_t, NetStatsInfo> &infos,
+                           const sptr<NetStatsNetwork> &network) = 0;
+  virtual int32_t
+  GetTrafficStatsByUidNetwork(std::vector<NetStatsInfoSequence> &infos,
+                              uint32_t uid,
+                              const sptr<NetStatsNetwork> &network) = 0;
+  virtual int32_t SetAppStats(const PushStatsInfo &info) = 0;
+  virtual int32_t
+  RegisterNetStatsCallback(const sptr<INetStatsCallback> &callback) = 0;
+  virtual int32_t
+  UnregisterNetStatsCallback(const sptr<INetStatsCallback> &callback) = 0;
+  virtual int32_t GetIfaceStatsDetail(const std::string &iface, uint64_t start,
+                                      uint64_t end,
                                       NetStatsInfo &statsInfo) = 0;
-    virtual int32_t UpdateIfacesStats(const std::string &iface, uint64_t start, uint64_t end,
-                                      const NetStatsInfo &stats) = 0;
-    virtual int32_t UpdateStatsData() = 0;
-    virtual int32_t ResetFactory() = 0;
-    virtual int32_t GetCookieRxBytes(uint64_t &stats, uint64_t cookie) = 0;
-    virtual int32_t GetCookieTxBytes(uint64_t &stats, uint64_t cookie) = 0;
+  virtual int32_t GetUidStatsDetail(const std::string &iface, uint32_t uid,
+                                    uint64_t start, uint64_t end,
+                                    NetStatsInfo &statsInfo) = 0;
+  virtual int32_t UpdateIfacesStats(const std::string &iface, uint64_t start,
+                                    uint64_t end,
+                                    const NetStatsInfo &stats) = 0;
+  virtual int32_t UpdateStatsData() = 0;
+  virtual int32_t ResetFactory() = 0;
+  virtual int32_t GetCookieRxBytes(uint64_t &stats, uint64_t cookie) = 0;
+  virtual int32_t GetCookieTxBytes(uint64_t &stats, uint64_t cookie) = 0;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

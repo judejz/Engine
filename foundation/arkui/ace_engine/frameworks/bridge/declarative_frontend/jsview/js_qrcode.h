@@ -25,11 +25,11 @@ namespace OHOS::Ace::Framework {
 
 class JSQRCode : public JSViewAbstract, public JSInteractableView {
 public:
-    static void Create(const std::string& value);
-    static void JSBind(BindingTarget globalObj);
-    static void SetQRCodeColor(const JSCallbackInfo& info);
-    static void SetBackgroundColor(const JSCallbackInfo& info);
-    static void SetContentOpacity(const JSCallbackInfo& info);
+  static void Create(const std::string &value);
+  static void JSBind(BindingTarget globalObj);
+  static void SetQRCodeColor(const JSCallbackInfo &info);
+  static void SetBackgroundColor(const JSCallbackInfo &info);
+  static void SetContentOpacity(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

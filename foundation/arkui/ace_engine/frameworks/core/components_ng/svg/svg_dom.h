@@ -31,58 +31,70 @@
 
 namespace OHOS::Ace::NG {
 class SvgDom : public SvgDomBase {
-    DECLARE_ACE_TYPE(SvgDom, SvgDomBase);
+  DECLARE_ACE_TYPE(SvgDom, SvgDomBase);
 
 public:
-    SvgDom();
-    ~SvgDom() override;
+  SvgDom();
+  ~SvgDom() override;
 
-    static RefPtr<SvgDom> CreateSvgDom(SkStream& svgStream, const ImageSourceInfo& src);
+  static RefPtr<SvgDom> CreateSvgDom(SkStream &svgStream,
+                                     const ImageSourceInfo &src);
 
-    void SetFuncNormalizeToPx(FuncNormalizeToPx&& funcNormalizeToPx);
-    void SetAnimationCallback(std::function<void()>&& funcAnimateFlush, const WeakPtr<CanvasImage>& imagePtr) override;
-    void SetAnimationOnFinishCallback(const std::function<void()>& onFinishCallback) override;
-    void ControlAnimation(bool play) override;
-    bool IsStatic() override;
+  void SetFuncNormalizeToPx(FuncNormalizeToPx &&funcNormalizeToPx);
+  void SetAnimationCallback(std::function<void()> &&funcAnimateFlush,
+                            const WeakPtr<CanvasImage> &imagePtr) override;
+  void SetAnimationOnFinishCallback(
+      const std::function<void()> &onFinishCallback) override;
+  void ControlAnimation(bool play) override;
+  bool IsStatic() override;
 
-    bool ParseSvg(SkStream& svgStream);
+  bool ParseSvg(SkStream &svgStream);
 
-    void SetFillColor(const std::optional<Color>& color) override;
-    void SetSmoothEdge(float value) override;
-    void SetColorFilter(const std::optional<ImageColorFilter>& colorFilter) override;
+  void SetFillColor(const std::optional<Color> &color) override;
+  void SetSmoothEdge(float value) override;
+  void
+  SetColorFilter(const std::optional<ImageColorFilter> &colorFilter) override;
 
-    void DrawImage(
-        RSCanvas& canvas, const ImageFit& imageFit, const Size& layout) override;
+  void DrawImage(RSCanvas &canvas, const ImageFit &imageFit,
+                 const Size &layout) override;
 
-    SizeF GetContainerSize() const override;
-    void SetContainerSize(const SizeF& containerSize) override {}
+  SizeF GetContainerSize() const override;
+  void SetContainerSize(const SizeF &containerSize) override {}
 
-    void PushAnimatorOnFinishCallback(const RefPtr<SvgNode>& root, std::function<void()> onFinishCallback);
-    std::string GetDumpInfo() override;
+  void PushAnimatorOnFinishCallback(const RefPtr<SvgNode> &root,
+                                    std::function<void()> onFinishCallback);
+  std::string GetDumpInfo() override;
 
 protected:
-    void FitImage(RSCanvas& canvas, const ImageFit& imageFit, const Size& layout);
-    void FitViewPort(const Size& layout);
+  void FitImage(RSCanvas &canvas, const ImageFit &imageFit, const Size &layout);
+  void FitViewPort(const Size &layout);
 
 private:
-    RefPtr<SvgNode> TranslateSvgNode(const SkDOM& dom, const SkDOM::Node* xmlNode, const RefPtr<SvgNode>& parent);
-    void ParseAttrs(const SkDOM& xmlDom, const SkDOM::Node* xmlNode, const RefPtr<SvgNode>& svgNode);
-    void SetAttrValue(const std::string& name, const std::string& value, const RefPtr<SvgNode>& svgNode);
-    void ParseIdAttr(const WeakPtr<SvgNode>& weakSvgNode, const std::string& value);
-    void ParseFillAttr(const WeakPtr<SvgNode>& weakSvgNode, const std::string& value);
-    void ParseClassAttr(const WeakPtr<SvgNode>& weakSvgNode, const std::string& value);
-    void ParseStyleAttr(const WeakPtr<SvgNode>& weakSvgNode, const std::string& value);
-    void SyncRSNode(const RefPtr<RenderNode>& renderNode);
+  RefPtr<SvgNode> TranslateSvgNode(const SkDOM &dom, const SkDOM::Node *xmlNode,
+                                   const RefPtr<SvgNode> &parent);
+  void ParseAttrs(const SkDOM &xmlDom, const SkDOM::Node *xmlNode,
+                  const RefPtr<SvgNode> &svgNode);
+  void SetAttrValue(const std::string &name, const std::string &value,
+                    const RefPtr<SvgNode> &svgNode);
+  void ParseIdAttr(const WeakPtr<SvgNode> &weakSvgNode,
+                   const std::string &value);
+  void ParseFillAttr(const WeakPtr<SvgNode> &weakSvgNode,
+                     const std::string &value);
+  void ParseClassAttr(const WeakPtr<SvgNode> &weakSvgNode,
+                      const std::string &value);
+  void ParseStyleAttr(const WeakPtr<SvgNode> &weakSvgNode,
+                      const std::string &value);
+  void SyncRSNode(const RefPtr<RenderNode> &renderNode);
 
-    RefPtr<SvgContext> svgContext_;
-    RefPtr<SvgNode> root_;
-    Rect viewBox_;
-    PushAttr attrCallback_;
-    std::optional<Color> fillColor_;
-    std::string path_;
-    float smoothEdge_ = 0.0f;
-    std::optional<ImageColorFilter> colorFilter_;
-    std::function<void()> onFinishCallback_;
+  RefPtr<SvgContext> svgContext_;
+  RefPtr<SvgNode> root_;
+  Rect viewBox_;
+  PushAttr attrCallback_;
+  std::optional<Color> fillColor_;
+  std::string path_;
+  float smoothEdge_ = 0.0f;
+  std::optional<ImageColorFilter> colorFilter_;
+  std::function<void()> onFinishCallback_;
 };
 } // namespace OHOS::Ace::NG
 

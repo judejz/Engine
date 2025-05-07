@@ -23,37 +23,37 @@
 
 namespace OHOS::Ace::NG {
 class SvgAnimation : public SvgNode, public SvgAnimate {
-    DECLARE_ACE_TYPE(SvgAnimation, SvgNode, SvgAnimate);
+  DECLARE_ACE_TYPE(SvgAnimation, SvgNode, SvgAnimate);
 
 public:
-    explicit SvgAnimation(SvgAnimateType svgAnimateType);
-    ~SvgAnimation() override = default;
+  explicit SvgAnimation(SvgAnimateType svgAnimateType);
+  ~SvgAnimation() override = default;
 
-    static RefPtr<SvgNode> Create();
-    static RefPtr<SvgNode> CreateAnimateMotion();
-    static RefPtr<SvgNode> CreateAnimateTransform();
+  static RefPtr<SvgNode> Create();
+  static RefPtr<SvgNode> CreateAnimateMotion();
+  static RefPtr<SvgNode> CreateAnimateTransform();
 
-    void AddOnFinishCallBack(const std::function<void()>& onFinishCallback)
-    {
-        CHECK_NULL_VOID(animator_);
-        animator_->AddStopListener(onFinishCallback);
-    }
+  void AddOnFinishCallBack(const std::function<void()> &onFinishCallback) {
+    CHECK_NULL_VOID(animator_);
+    animator_->AddStopListener(onFinishCallback);
+  }
 
-    void SetAttr(const std::string& name, const std::string& value) override;
-    void UpdateAttr();
+  void SetAttr(const std::string &name, const std::string &value) override;
+  void UpdateAttr();
 
-    template<typename T>
-    void CreatePropertyAnimation(const T& originalValue, std::function<void(T)>&& callback);
+  template <typename T>
+  void CreatePropertyAnimation(const T &originalValue,
+                               std::function<void(T)> &&callback);
 
 private:
-    void OnInitStyle() override;
+  void OnInitStyle() override;
 
-    static CalcMode ConvertCalcMode(const std::string& val);
+  static CalcMode ConvertCalcMode(const std::string &val);
 
-    RefPtr<Animator> animator_;
-    SvgAnimateAttribute animateAttr_;
+  RefPtr<Animator> animator_;
+  SvgAnimateAttribute animateAttr_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SvgAnimation);
+  ACE_DISALLOW_COPY_AND_MOVE(SvgAnimation);
 };
 } // namespace OHOS::Ace::NG
 

@@ -16,16 +16,15 @@
 #include "rosen_render_bubble_progress.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderBubbleProgress::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderBubbleProgress::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderBubbleProgress>();
+    return AceType::MakeRefPtr<RosenRenderBubbleProgress>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

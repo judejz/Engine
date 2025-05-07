@@ -25,45 +25,46 @@ namespace OHOS {
 namespace Rosen {
 
 enum HgmScreenType {
-    LTPS = 0,
-    LTPS1,
-    LTPS2,
-    LTPO = 10,
-    LTPO1, // First-generation LTPO screen
-    LTPO2, // Second-generation LTPO screen
-    LTPO3,
+  LTPS = 0,
+  LTPS1,
+  LTPS2,
+  LTPO = 10,
+  LTPO1, // First-generation LTPO screen
+  LTPO2, // Second-generation LTPO screen
+  LTPO3,
 };
 
 struct HgmPanelInfo {
-    int32_t panelId;
-    HgmScreenType panelType;
-    std::vector<int32_t> supportFps;
+  int32_t panelId;
+  HgmScreenType panelType;
+  std::vector<int32_t> supportFps;
 };
 
-using ConvertHandle = void*;
+using ConvertHandle = void *;
 using ConvertFuncGet = int (*)(std::string &);
 
 class HgmScreenInfo {
 public:
-    static HgmScreenInfo& GetInstance();
+  static HgmScreenInfo &GetInstance();
 
-    HgmScreenType GetScreenType(ScreenId screenId);
-    bool IsLtpoType(HgmScreenType screenType);
+  HgmScreenType GetScreenType(ScreenId screenId);
+  bool IsLtpoType(HgmScreenType screenType);
+
 private:
-    HgmScreenInfo() = default;
-    virtual ~HgmScreenInfo();
-    
-    void Init();
-    int32_t GetPanelInfo(std::string& panelInfo);
-    int32_t InitPanelTypeMap(std::string& panelInfo);
+  HgmScreenInfo() = default;
+  virtual ~HgmScreenInfo();
 
-    // key: panel id
-    std::unordered_map<int32_t, HgmPanelInfo> panelInfo_;
+  void Init();
+  int32_t GetPanelInfo(std::string &panelInfo);
+  int32_t InitPanelTypeMap(std::string &panelInfo);
 
-    static const std::string HGM_EXT_SO_PATH;
-    static const std::string GET_PANEL_INFO_SYMBOL;
-    ConvertHandle handle_ { nullptr };
-    ConvertFuncGet func_ { nullptr };
+  // key: panel id
+  std::unordered_map<int32_t, HgmPanelInfo> panelInfo_;
+
+  static const std::string HGM_EXT_SO_PATH;
+  static const std::string GET_PANEL_INFO_SYMBOL;
+  ConvertHandle handle_{nullptr};
+  ConvertFuncGet func_{nullptr};
 };
 
 } // namespace Rosen

@@ -26,48 +26,45 @@
 namespace OHOS::Ace {
 
 class TabContentElement : public ComponentGroupElement, public FocusGroup {
-    DECLARE_ACE_TYPE(TabContentElement, ComponentGroupElement, FocusGroup);
+  DECLARE_ACE_TYPE(TabContentElement, ComponentGroupElement, FocusGroup);
 
 public:
-    explicit TabContentElement(const std::list<RefPtr<Component>>& contents);
-    ~TabContentElement() override = default;
+  explicit TabContentElement(const std::list<RefPtr<Component>> &contents);
+  ~TabContentElement() override = default;
 
-    void PerformBuild() override;
-    void Update() override;
-    void ChangeByContent(int32_t index);
-    virtual void ChangeByBar(int32_t index, bool isFromController = false);
-    virtual void PrepareContent(int32_t index);
-    void IndicatorByContent(double percent, int32_t newIndex, bool needChange);
-    void ChangeDispatch(int32_t index);
-    RefPtr<Element> GetTabContentChild(int32_t index) const;
+  void PerformBuild() override;
+  void Update() override;
+  void ChangeByContent(int32_t index);
+  virtual void ChangeByBar(int32_t index, bool isFromController = false);
+  virtual void PrepareContent(int32_t index);
+  void IndicatorByContent(double percent, int32_t newIndex, bool needChange);
+  void ChangeDispatch(int32_t index);
+  RefPtr<Element> GetTabContentChild(int32_t index) const;
 
-    void OnFocus() override;
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override;
-    bool IsFocusable() const override;
+  void OnFocus() override;
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect) override;
+  bool IsFocusable() const override;
 
-    RefPtr<TabController> GetTabController() const
-    {
-        return controller_;
-    }
+  RefPtr<TabController> GetTabController() const { return controller_; }
 
 protected:
-    RefPtr<RenderNode> CreateRenderNode() override;
-    void UpdateLastFocusNode();
-    RefPtr<FocusNode> GetCurrentFocusNode() const;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  void UpdateLastFocusNode();
+  RefPtr<FocusNode> GetCurrentFocusNode() const;
 
-    std::list<RefPtr<Component>> contents_;
-    std::unordered_map<int32_t, RefPtr<Element>> childMap_;
-    std::unordered_map<int32_t, RefPtr<FocusNode>> focusChildMap_;
-    std::unordered_set<int32_t> focusIndexMap_;
-    RefPtr<TabController> controller_;
+  std::list<RefPtr<Component>> contents_;
+  std::unordered_map<int32_t, RefPtr<Element>> childMap_;
+  std::unordered_map<int32_t, RefPtr<FocusNode>> focusChildMap_;
+  std::unordered_set<int32_t> focusIndexMap_;
+  RefPtr<TabController> controller_;
 
-    // new content index, requested by tab bar
-    int32_t newBarIndex_ = -1;
-    // new content index, requested by drag
-    int32_t newIndex_ = -1;
-    int32_t lastIndex_ = -1;
-    bool fromController_ = false;
-    bool newComponentBuild_ = false;
+  // new content index, requested by tab bar
+  int32_t newBarIndex_ = -1;
+  // new content index, requested by drag
+  int32_t newIndex_ = -1;
+  int32_t lastIndex_ = -1;
+  bool fromController_ = false;
+  bool newComponentBuild_ = false;
 };
 
 } // namespace OHOS::Ace

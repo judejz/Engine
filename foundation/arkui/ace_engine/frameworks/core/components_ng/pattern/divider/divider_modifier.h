@@ -25,58 +25,42 @@
 
 namespace OHOS::Ace::NG {
 class DividerModifier : public ContentModifier {
-    DECLARE_ACE_TYPE(DividerModifier, ContentModifier);
+  DECLARE_ACE_TYPE(DividerModifier, ContentModifier);
+
 public:
-    DividerModifier();
-    ~DividerModifier() override = default;
-    void PaintDivider(DrawingContext& context) const;
-    void onDraw(DrawingContext& context) override;
-    
-    void SetColor(LinearColor color)
-    {
-        color_->Set(color);
-    }
+  DividerModifier();
+  ~DividerModifier() override = default;
+  void PaintDivider(DrawingContext &context) const;
+  void onDraw(DrawingContext &context) override;
 
-    void SetStrokeWidth(float strokeWidth)
-    {
-        strokeWidth_->Set(strokeWidth);
-    }
+  void SetColor(LinearColor color) { color_->Set(color); }
 
-    void SetDividerLength(float dividerLength)
-    {
-        dividerLength_->Set(dividerLength);
-    }
+  void SetStrokeWidth(float strokeWidth) { strokeWidth_->Set(strokeWidth); }
 
-    void SetLineCap(LineCap lineCap)
-    {
-        lineCap_->Set(static_cast<int>(lineCap));
-    }
+  void SetDividerLength(float dividerLength) {
+    dividerLength_->Set(dividerLength);
+  }
 
-    void SetVertical(bool vertical)
-    {
-        vertical_->Set(vertical);
-    }
+  void SetLineCap(LineCap lineCap) { lineCap_->Set(static_cast<int>(lineCap)); }
 
-    void SetOffset(OffsetF offset)
-    {
-        offset_->Set(offset);
-    }
+  void SetVertical(bool vertical) { vertical_->Set(vertical); }
 
-    void SetStrokeWidthLimitation(bool limite)
-    {
-        strokeWidthLimitation_->Set(limite);
-    }
+  void SetOffset(OffsetF offset) { offset_->Set(offset); }
+
+  void SetStrokeWidthLimitation(bool limite) {
+    strokeWidthLimitation_->Set(limite);
+  }
 
 private:
-    RefPtr<AnimatablePropertyFloat> strokeWidth_;
-    RefPtr<AnimatablePropertyColor> color_;
-    RefPtr<PropertyFloat> dividerLength_;
-    RefPtr<PropertyInt> lineCap_;
-    RefPtr<PropertyBool> vertical_;
-    RefPtr<PropertyOffsetF> offset_;
-    RefPtr<PropertyBool> strokeWidthLimitation_;
+  RefPtr<AnimatablePropertyFloat> strokeWidth_;
+  RefPtr<AnimatablePropertyColor> color_;
+  RefPtr<PropertyFloat> dividerLength_;
+  RefPtr<PropertyInt> lineCap_;
+  RefPtr<PropertyBool> vertical_;
+  RefPtr<PropertyOffsetF> offset_;
+  RefPtr<PropertyBool> strokeWidthLimitation_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(DividerModifier);
+  ACE_DISALLOW_COPY_AND_MOVE(DividerModifier);
 };
 } // namespace OHOS::Ace::NG
 

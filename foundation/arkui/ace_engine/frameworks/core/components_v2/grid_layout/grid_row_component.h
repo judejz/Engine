@@ -35,78 +35,53 @@ namespace OHOS::Ace::V2 {
 using ColumnInfo = GridContainerSize;
 
 class ACE_EXPORT GridRowComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(GridRowComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(GridRowComponent, ComponentGroup);
 
 public:
-    const RefPtr<ColumnInfo>& GetTotalCol() const
-    {
-        return totalCol_;
+  const RefPtr<ColumnInfo> &GetTotalCol() const { return totalCol_; }
+
+  void SetTotalCol(const RefPtr<ColumnInfo> &cols) { totalCol_ = cols; }
+
+  const RefPtr<BreakPoints> &GetBreakPoints() const { return breakPoints_; }
+
+  void SetBreakPoints(const RefPtr<BreakPoints> &breakpoints) {
+    breakPoints_ = breakpoints;
+  }
+
+  const RefPtr<Gutter> &GetGutter() const { return gutter_; }
+
+  void SetGutter(const RefPtr<Gutter> &gutter) { gutter_ = gutter; }
+
+  void SetHasContainerHeight(bool hasContainerHeight) {
+    hasContainerHeight_ = hasContainerHeight;
+  }
+
+  bool HasContainerHeight() { return hasContainerHeight_; }
+
+  RefPtr<Element> CreateElement() override;
+
+  RefPtr<RenderNode> CreateRenderNode() override;
+
+  void SetDirection(const GridRowDirection direction) {
+    direction_ = direction;
+  }
+
+  GridRowDirection GetDirection() const { return direction_; }
+
+  ACE_DEFINE_COMPONENT_EVENT(breakPointChange, void(std::string));
+
+  void FirebreakPointEvent(const std::string &sizeType) {
+    if (eventbreakPointChange_) {
+      (*eventbreakPointChange_)(sizeType);
     }
-
-    void SetTotalCol(const RefPtr<ColumnInfo>& cols)
-    {
-        totalCol_ = cols;
-    }
-
-    const RefPtr<BreakPoints>& GetBreakPoints() const
-    {
-        return breakPoints_;
-    }
-
-    void SetBreakPoints(const RefPtr<BreakPoints>& breakpoints)
-    {
-        breakPoints_ = breakpoints;
-    }
-
-    const RefPtr<Gutter>& GetGutter() const
-    {
-        return gutter_;
-    }
-
-    void SetGutter(const RefPtr<Gutter>& gutter)
-    {
-        gutter_ = gutter;
-    }
-
-    void SetHasContainerHeight(bool hasContainerHeight)
-    {
-        hasContainerHeight_ = hasContainerHeight;
-    }
-
-    bool HasContainerHeight()
-    {
-        return hasContainerHeight_;
-    }
-
-    RefPtr<Element> CreateElement() override;
-
-    RefPtr<RenderNode> CreateRenderNode() override;
-
-    void SetDirection(const GridRowDirection direction)
-    {
-        direction_ = direction;
-    }
-
-    GridRowDirection GetDirection() const
-    {
-        return direction_;
-    }
-
-    ACE_DEFINE_COMPONENT_EVENT(breakPointChange, void(std::string));
-
-    void FirebreakPointEvent(const std::string& sizeType)
-    {
-        if (eventbreakPointChange_) {
-            (*eventbreakPointChange_)(sizeType);
-        }
-    }
+  }
 
 private:
-    RefPtr<ColumnInfo> totalCol_ = AceType::MakeRefPtr<ColumnInfo>();
-    RefPtr<BreakPoints> breakPoints_ = AceType::MakeRefPtr<BreakPoints>();
-    RefPtr<Gutter> gutter_ = AceType::MakeRefPtr<Gutter>();
-    GridRowDirection direction_ = GridRowDirection::Row;
-    bool hasContainerHeight_ = false;
+  RefPtr<ColumnInfo> totalCol_ = AceType::MakeRefPtr<ColumnInfo>();
+  RefPtr<BreakPoints> breakPoints_ = AceType::MakeRefPtr<BreakPoints>();
+  RefPtr<Gutter> gutter_ = AceType::MakeRefPtr<Gutter>();
+  GridRowDirection direction_ = GridRowDirection::Row;
+  bool hasContainerHeight_ = false;
 };
 
 } // namespace OHOS::Ace::V2

@@ -30,24 +30,24 @@ namespace OHOS {
 namespace Rosen {
 class RSVsyncClientAndroid : public RSVsyncClient {
 public:
-    RSVsyncClientAndroid();
-    ~RSVsyncClientAndroid() override;
+  RSVsyncClientAndroid();
+  ~RSVsyncClientAndroid() override;
 
-    void RequestNextVsync() override;
-    void SetVsyncCallback(VsyncCallback callback) override;
-    static void OnVsync(long frameTimeNanos, void* data);
+  void RequestNextVsync() override;
+  void SetVsyncCallback(VsyncCallback callback) override;
+  static void OnVsync(long frameTimeNanos, void *data);
 
 private:
-    void VsyncThreadMain();
+  void VsyncThreadMain();
 
-    VsyncCallback vsyncCallback_ = nullptr;
-    std::unique_ptr<std::thread> vsyncThread_ = nullptr;
-    std::atomic<bool> running_ {false};
-    std::atomic<bool> having_ {false};
-    ALooper* looper_ = nullptr;
-    AChoreographer* grapher_ = nullptr;
-    std::mutex mutex_;
-    bool needVsyncOnce_ = false;
+  VsyncCallback vsyncCallback_ = nullptr;
+  std::unique_ptr<std::thread> vsyncThread_ = nullptr;
+  std::atomic<bool> running_{false};
+  std::atomic<bool> having_{false};
+  ALooper *looper_ = nullptr;
+  AChoreographer *grapher_ = nullptr;
+  std::mutex mutex_;
+  bool needVsyncOnce_ = false;
 };
 } // namespace Rosen
 } // namespace OHOS

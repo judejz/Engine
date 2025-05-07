@@ -28,54 +28,69 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSCPUOverdrawCanvasListener : public RSCanvasListener {
 public:
-    explicit RSCPUOverdrawCanvasListener(Drawing::Canvas &canvas);
+  explicit RSCPUOverdrawCanvasListener(Drawing::Canvas &canvas);
 
-    void Draw() override;
-    bool IsValid() const override { return true; }
-    const char *Name() const override { return "RSCPUOverdrawCanvasListener"; }
+  void Draw() override;
+  bool IsValid() const override { return true; }
+  const char *Name() const override { return "RSCPUOverdrawCanvasListener"; }
 
-    // shapes
-    void DrawPoint(const Drawing::Point& point) override;
-    void DrawLine(const Drawing::Point& startPt, const Drawing::Point& endPt) override;
-    void DrawRect(const Drawing::Rect& rect) override;
-    void DrawRoundRect(const Drawing::RoundRect& roundRect) override;
-    void DrawNestedRoundRect(const Drawing::RoundRect& outer, const Drawing::RoundRect& inner) override;
-    void DrawArc(const Drawing::Rect& oval, Drawing::scalar startAngle, Drawing::scalar sweepAngle) override;
-    void DrawPie(const Drawing::Rect& oval, Drawing::scalar startAngle, Drawing::scalar sweepAngle) override;
-    void DrawOval(const Drawing::Rect& oval) override;
-    void DrawCircle(const Drawing::Point& centerPt, Drawing::scalar radius) override;
-    void DrawPath(const Drawing::Path& path) override;
-    void DrawBackground(const Drawing::Brush& brush) override;
-    void DrawShadow(const Drawing::Path& path, const Drawing::Point3& planeParams,
-        const Drawing::Point3& devLightPos, Drawing::scalar lightRadius,
-        Drawing::Color ambientColor, Drawing::Color spotColor, Drawing::ShadowFlags flag) override;
-    void DrawShadowStyle(const Drawing::Path& path, const Drawing::Point3& planeParams,
-        const Drawing::Point3& devLightPos, Drawing::scalar lightRadius, Drawing::Color ambientColor,
-        Drawing::Color spotColor, Drawing::ShadowFlags flag, bool isLimitElevation) override;
-    void DrawRegion(const Drawing::Region& region) override;
-    void DrawTextBlob(const Drawing::TextBlob* blob, const Drawing::scalar x, const Drawing::scalar y) override;
+  // shapes
+  void DrawPoint(const Drawing::Point &point) override;
+  void DrawLine(const Drawing::Point &startPt,
+                const Drawing::Point &endPt) override;
+  void DrawRect(const Drawing::Rect &rect) override;
+  void DrawRoundRect(const Drawing::RoundRect &roundRect) override;
+  void DrawNestedRoundRect(const Drawing::RoundRect &outer,
+                           const Drawing::RoundRect &inner) override;
+  void DrawArc(const Drawing::Rect &oval, Drawing::scalar startAngle,
+               Drawing::scalar sweepAngle) override;
+  void DrawPie(const Drawing::Rect &oval, Drawing::scalar startAngle,
+               Drawing::scalar sweepAngle) override;
+  void DrawOval(const Drawing::Rect &oval) override;
+  void DrawCircle(const Drawing::Point &centerPt,
+                  Drawing::scalar radius) override;
+  void DrawPath(const Drawing::Path &path) override;
+  void DrawBackground(const Drawing::Brush &brush) override;
+  void DrawShadow(const Drawing::Path &path, const Drawing::Point3 &planeParams,
+                  const Drawing::Point3 &devLightPos,
+                  Drawing::scalar lightRadius, Drawing::Color ambientColor,
+                  Drawing::Color spotColor, Drawing::ShadowFlags flag) override;
+  void DrawShadowStyle(const Drawing::Path &path,
+                       const Drawing::Point3 &planeParams,
+                       const Drawing::Point3 &devLightPos,
+                       Drawing::scalar lightRadius, Drawing::Color ambientColor,
+                       Drawing::Color spotColor, Drawing::ShadowFlags flag,
+                       bool isLimitElevation) override;
+  void DrawRegion(const Drawing::Region &region) override;
+  void DrawTextBlob(const Drawing::TextBlob *blob, const Drawing::scalar x,
+                    const Drawing::scalar y) override;
 
-    // image
-    void DrawBitmap(const Drawing::Bitmap& bitmap, const Drawing::scalar px, const Drawing::scalar py) override;
-    void DrawImage(const Drawing::Image& image,
-        const Drawing::scalar px, const Drawing::scalar py, const Drawing::SamplingOptions& sampling) override;
-    void DrawImageRect(const Drawing::Image& image,
-        const Drawing::Rect& src, const Drawing::Rect& dst, const Drawing::SamplingOptions& sampling,
-        Drawing::SrcRectConstraint constraint = Drawing::SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT) override;
-    void DrawImageRect(const Drawing::Image& image,
-        const Drawing::Rect& dst, const Drawing::SamplingOptions& sampling) override;
-    void DrawPicture(const Drawing::Picture& picture) override;
+  // image
+  void DrawBitmap(const Drawing::Bitmap &bitmap, const Drawing::scalar px,
+                  const Drawing::scalar py) override;
+  void DrawImage(const Drawing::Image &image, const Drawing::scalar px,
+                 const Drawing::scalar py,
+                 const Drawing::SamplingOptions &sampling) override;
+  void DrawImageRect(
+      const Drawing::Image &image, const Drawing::Rect &src,
+      const Drawing::Rect &dst, const Drawing::SamplingOptions &sampling,
+      Drawing::SrcRectConstraint constraint =
+          Drawing::SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT) override;
+  void DrawImageRect(const Drawing::Image &image, const Drawing::Rect &dst,
+                     const Drawing::SamplingOptions &sampling) override;
+  void DrawPicture(const Drawing::Picture &picture) override;
 
-    void Clear(Drawing::ColorQuad color) override;
+  void Clear(Drawing::ColorQuad color) override;
 
-    // paint
-    void AttachPen(const Drawing::Pen& pen) override {};
-    void AttachBrush(const Drawing::Brush& brush) override {};
-    void DetachPen() override {};
-    void DetachBrush() override {};
+  // paint
+  void AttachPen(const Drawing::Pen &pen) override{};
+  void AttachBrush(const Drawing::Brush &brush) override{};
+  void DetachPen() override{};
+  void DetachBrush() override{};
+
 private:
-    void AppendRegion(Drawing::Path& path);
-    std::map<int, Drawing::Region> regions_;
+  void AppendRegion(Drawing::Path &path);
+  std::map<int, Drawing::Region> regions_;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -25,36 +25,30 @@
 namespace OHOS::Ace::NG {
 
 class BadgePattern : public Pattern {
-    DECLARE_ACE_TYPE(BadgePattern, Pattern);
+  DECLARE_ACE_TYPE(BadgePattern, Pattern);
 
 public:
-    BadgePattern() = default;
-    ~BadgePattern() override = default;
+  BadgePattern() = default;
+  ~BadgePattern() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<BadgeLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<BadgeLayoutProperty>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<BadgeLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<BadgeLayoutAlgorithm>();
+  }
 
-    RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
-    {
-        return MakeRefPtr<BadgeAccessibilityProperty>();
-    }
+  RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override {
+    return MakeRefPtr<BadgeAccessibilityProperty>();
+  }
 
 private:
-    void OnModifyDone() override;
-    void DumpInfo() override;
-    int32_t textNodeId_ = -2;
+  void OnModifyDone() override;
+  void DumpInfo() override;
+  int32_t textNodeId_ = -2;
 };
 } // namespace OHOS::Ace::NG
 

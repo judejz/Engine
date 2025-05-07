@@ -27,43 +27,43 @@
 namespace OHOS::Ace {
 
 class MultiModalScene final : public AceType {
-    DECLARE_ACE_TYPE(MultiModalScene, AceType)
+  DECLARE_ACE_TYPE(MultiModalScene, AceType)
 
 public:
-    MultiModalScene(int32_t pageId, const RefPtr<MultimodalSubscriber>& subscriber)
-        : subscriber_(subscriber), pageId_(pageId) {}
-    ~MultiModalScene() override;
+  MultiModalScene(int32_t pageId,
+                  const RefPtr<MultimodalSubscriber> &subscriber)
+      : subscriber_(subscriber), pageId_(pageId) {}
+  ~MultiModalScene() override;
 
-    std::string GetAvailableSubscriptId();
-    std::string GetCurrentMaxSubscriptId();
-    void RemoveSubscriptId(const std::string& subscriptId);
+  std::string GetAvailableSubscriptId();
+  std::string GetCurrentMaxSubscriptId();
+  void RemoveSubscriptId(const std::string &subscriptId);
 
-    bool SubscribeVoiceEvent(const VoiceEvent& voiceEvent, const MultimodalEventCallback& callback);
-    void UnSubscribeVoiceEvent(const VoiceEvent& voiceEvent);
-    void SubscribeSubscriptSwitchEvent(const EventCallback<void(bool)>& callback);
-    void UnSubscribeSubscriptSwitchEvent(const EventCallback<void(bool)>& callback);
-    void OnNotifyMultimodalEvent(const AceMultimodalEvent& event);
-    void UnSubscribeAllEvents();
+  bool SubscribeVoiceEvent(const VoiceEvent &voiceEvent,
+                           const MultimodalEventCallback &callback);
+  void UnSubscribeVoiceEvent(const VoiceEvent &voiceEvent);
+  void SubscribeSubscriptSwitchEvent(const EventCallback<void(bool)> &callback);
+  void
+  UnSubscribeSubscriptSwitchEvent(const EventCallback<void(bool)> &callback);
+  void OnNotifyMultimodalEvent(const AceMultimodalEvent &event);
+  void UnSubscribeAllEvents();
 
-    void Hide();
-    void Resume();
+  void Hide();
+  void Resume();
 
-    int32_t GetPageId() const
-    {
-        return pageId_;
-    }
+  int32_t GetPageId() const { return pageId_; }
 
-    void Dump() const;
+  void Dump() const;
 
 private:
-    std::unordered_set<std::string> cachedIds_;
-    std::vector<VoiceEvent> voiceEvents_;
-    std::vector<EventCallback<void(bool)>> subscriptSwitchListeners_;
-    std::unordered_map<std::string, MultimodalEventCallback> voiceEventCallbacks_;
-    RefPtr<MultimodalSubscriber> subscriber_;
-    int32_t currentAvailableId_ = 1;
-    int32_t pageId_ = -1;
-    bool badgeFlag_ = false;
+  std::unordered_set<std::string> cachedIds_;
+  std::vector<VoiceEvent> voiceEvents_;
+  std::vector<EventCallback<void(bool)>> subscriptSwitchListeners_;
+  std::unordered_map<std::string, MultimodalEventCallback> voiceEventCallbacks_;
+  RefPtr<MultimodalSubscriber> subscriber_;
+  int32_t currentAvailableId_ = 1;
+  int32_t pageId_ = -1;
+  bool badgeFlag_ = false;
 };
 
 } // namespace OHOS::Ace

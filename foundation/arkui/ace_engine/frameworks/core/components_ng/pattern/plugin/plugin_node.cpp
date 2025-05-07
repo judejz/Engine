@@ -24,25 +24,27 @@
 namespace OHOS::Ace::NG {
 
 RefPtr<PluginNode> PluginNode::GetOrCreatePluginNode(
-    const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
-{
-    auto pluginNode = ElementRegister::GetInstance()->GetSpecificItemById<PluginNode>(nodeId);
-    if (pluginNode) {
-        if (pluginNode->GetTag() == tag) {
-            return pluginNode;
-        }
-        ElementRegister::GetInstance()->RemoveItemSilently(nodeId);
-        auto parent = pluginNode->GetParent();
-        if (parent) {
-            parent->RemoveChild(pluginNode);
-        }
+    const std::string &tag, int32_t nodeId,
+    const std::function<RefPtr<Pattern>(void)> &patternCreator) {
+  auto pluginNode =
+      ElementRegister::GetInstance()->GetSpecificItemById<PluginNode>(nodeId);
+  if (pluginNode) {
+    if (pluginNode->GetTag() == tag) {
+      return pluginNode;
     }
+    ElementRegister::GetInstance()->RemoveItemSilently(nodeId);
+    auto parent = pluginNode->GetParent();
+    if (parent) {
+      parent->RemoveChild(pluginNode);
+    }
+  }
 
-    auto pattern = patternCreator ? patternCreator() : AceType::MakeRefPtr<Pattern>();
-    pluginNode = AceType::MakeRefPtr<PluginNode>(tag, nodeId, pattern, false);
-    pluginNode->InitializePatternAndContext();
-    ElementRegister::GetInstance()->AddUINode(pluginNode);
-    return pluginNode;
+  auto pattern =
+      patternCreator ? patternCreator() : AceType::MakeRefPtr<Pattern>();
+  pluginNode = AceType::MakeRefPtr<PluginNode>(tag, nodeId, pattern, false);
+  pluginNode->InitializePatternAndContext();
+  ElementRegister::GetInstance()->AddUINode(pluginNode);
+  return pluginNode;
 }
 
 } // namespace OHOS::Ace::NG

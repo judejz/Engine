@@ -20,97 +20,106 @@ namespace OHOS {
 namespace Media {
 namespace Plugins {
 namespace HttpPlugin {
-DashRepresentationNode::DashRepresentationNode()
-{
-    for (uint32_t index = 0; index < DASH_REPRESENTATION_ATTR_NUM; index++) {
-        representationAttr_[index].attr_.assign(representationAttrs_[index]);
-        representationAttr_[index].val_.assign("");
-    }
+DashRepresentationNode::DashRepresentationNode() {
+  for (uint32_t index = 0; index < DASH_REPRESENTATION_ATTR_NUM; index++) {
+    representationAttr_[index].attr_.assign(representationAttrs_[index]);
+    representationAttr_[index].val_.assign("");
+  }
 }
 
 DashRepresentationNode::~DashRepresentationNode() {}
 
-void DashRepresentationNode::ParseNode(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement)
-{
-    if (xmlParser != nullptr) {
-        comAttrsElements_.ParseAttrs(xmlParser, rootElement);
+void DashRepresentationNode::ParseNode(
+    std::shared_ptr<XmlParser> xmlParser,
+    std::shared_ptr<XmlElement> rootElement) {
+  if (xmlParser != nullptr) {
+    comAttrsElements_.ParseAttrs(xmlParser, rootElement);
 
-        for (uint32_t index = 0; index < DASH_REPRESENTATION_ATTR_NUM; index++) {
-            xmlParser->GetAttribute(rootElement, representationAttr_[index].attr_, representationAttr_[index].val_);
-        }
+    for (uint32_t index = 0; index < DASH_REPRESENTATION_ATTR_NUM; index++) {
+      xmlParser->GetAttribute(rootElement, representationAttr_[index].attr_,
+                              representationAttr_[index].val_);
     }
+  }
 }
 
-void DashRepresentationNode::GetAttr(const std::string &attrName, std::string &sAttrVal)
-{
-    uint32_t index = DashGetAttrIndex(attrName, representationAttrs_, DASH_REPRESENTATION_ATTR_NUM);
-    if (index < DASH_REPRESENTATION_ATTR_NUM) {
-        if (representationAttr_[index].val_.length() > 0) {
-            sAttrVal = representationAttr_[index].val_;
-        } else {
-            sAttrVal.assign("");
-        }
+void DashRepresentationNode::GetAttr(const std::string &attrName,
+                                     std::string &sAttrVal) {
+  uint32_t index = DashGetAttrIndex(attrName, representationAttrs_,
+                                    DASH_REPRESENTATION_ATTR_NUM);
+  if (index < DASH_REPRESENTATION_ATTR_NUM) {
+    if (representationAttr_[index].val_.length() > 0) {
+      sAttrVal = representationAttr_[index].val_;
     } else {
-        comAttrsElements_.GetAttr(attrName, sAttrVal);
+      sAttrVal.assign("");
     }
+  } else {
+    comAttrsElements_.GetAttr(attrName, sAttrVal);
+  }
 }
 
-void DashRepresentationNode::GetAttr(const std::string &attrName, uint32_t &uiAttrVal)
-{
-    uint32_t index = DashGetAttrIndex(attrName, representationAttrs_, DASH_REPRESENTATION_ATTR_NUM);
-    if (index < DASH_REPRESENTATION_ATTR_NUM) {
-        if (representationAttr_[index].val_.length() > 0) {
-            uiAttrVal = static_cast<uint32_t>(std::atoll(representationAttr_[index].val_.c_str()));
-        } else {
-            uiAttrVal = 0;
-        }
+void DashRepresentationNode::GetAttr(const std::string &attrName,
+                                     uint32_t &uiAttrVal) {
+  uint32_t index = DashGetAttrIndex(attrName, representationAttrs_,
+                                    DASH_REPRESENTATION_ATTR_NUM);
+  if (index < DASH_REPRESENTATION_ATTR_NUM) {
+    if (representationAttr_[index].val_.length() > 0) {
+      uiAttrVal = static_cast<uint32_t>(
+          std::atoll(representationAttr_[index].val_.c_str()));
     } else {
-        comAttrsElements_.GetAttr(attrName, uiAttrVal);
+      uiAttrVal = 0;
     }
+  } else {
+    comAttrsElements_.GetAttr(attrName, uiAttrVal);
+  }
 }
 
-void DashRepresentationNode::GetAttr(const std::string &attrName, int32_t &iAttrVal)
-{
-    uint32_t index = DashGetAttrIndex(attrName, representationAttrs_, DASH_REPRESENTATION_ATTR_NUM);
-    if (index < DASH_REPRESENTATION_ATTR_NUM) {
-        if (representationAttr_[index].val_.length() > 0) {
-            iAttrVal = static_cast<int32_t>(std::atoll(representationAttr_[index].val_.c_str()));
-        } else {
-            iAttrVal = 0;
-        }
+void DashRepresentationNode::GetAttr(const std::string &attrName,
+                                     int32_t &iAttrVal) {
+  uint32_t index = DashGetAttrIndex(attrName, representationAttrs_,
+                                    DASH_REPRESENTATION_ATTR_NUM);
+  if (index < DASH_REPRESENTATION_ATTR_NUM) {
+    if (representationAttr_[index].val_.length() > 0) {
+      iAttrVal = static_cast<int32_t>(
+          std::atoll(representationAttr_[index].val_.c_str()));
     } else {
-        comAttrsElements_.GetAttr(attrName, iAttrVal);
+      iAttrVal = 0;
     }
+  } else {
+    comAttrsElements_.GetAttr(attrName, iAttrVal);
+  }
 }
 
-void DashRepresentationNode::GetAttr(const std::string &attrName, uint64_t &ullAttrVal)
-{
-    uint32_t index = DashGetAttrIndex(attrName, representationAttrs_, DASH_REPRESENTATION_ATTR_NUM);
-    if (index < DASH_REPRESENTATION_ATTR_NUM) {
-        if (representationAttr_[index].val_.length() > 0) {
-            ullAttrVal = static_cast<uint64_t>(std::atoll(representationAttr_[index].val_.c_str()));
-        } else {
-            ullAttrVal = 0;
-        }
+void DashRepresentationNode::GetAttr(const std::string &attrName,
+                                     uint64_t &ullAttrVal) {
+  uint32_t index = DashGetAttrIndex(attrName, representationAttrs_,
+                                    DASH_REPRESENTATION_ATTR_NUM);
+  if (index < DASH_REPRESENTATION_ATTR_NUM) {
+    if (representationAttr_[index].val_.length() > 0) {
+      ullAttrVal = static_cast<uint64_t>(
+          std::atoll(representationAttr_[index].val_.c_str()));
     } else {
-        comAttrsElements_.GetAttr(attrName, ullAttrVal);
+      ullAttrVal = 0;
     }
+  } else {
+    comAttrsElements_.GetAttr(attrName, ullAttrVal);
+  }
 }
 
-void DashRepresentationNode::GetAttr(const std::string &attrName, double &dAttrVal)
-{
-    uint32_t index = DashGetAttrIndex(attrName, representationAttrs_, DASH_REPRESENTATION_ATTR_NUM);
-    if (index < DASH_REPRESENTATION_ATTR_NUM) {
-        if (representationAttr_[index].val_.length() > 0) {
-            dAttrVal = atof(representationAttr_[index].val_.c_str());
-        } else {
-            dAttrVal = 0.0;
-        }
+void DashRepresentationNode::GetAttr(const std::string &attrName,
+                                     double &dAttrVal) {
+  uint32_t index = DashGetAttrIndex(attrName, representationAttrs_,
+                                    DASH_REPRESENTATION_ATTR_NUM);
+  if (index < DASH_REPRESENTATION_ATTR_NUM) {
+    if (representationAttr_[index].val_.length() > 0) {
+      dAttrVal = atof(representationAttr_[index].val_.c_str());
     } else {
-        comAttrsElements_.GetAttr(attrName, dAttrVal);
+      dAttrVal = 0.0;
     }
+  } else {
+    comAttrsElements_.GetAttr(attrName, dAttrVal);
+  }
 }
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

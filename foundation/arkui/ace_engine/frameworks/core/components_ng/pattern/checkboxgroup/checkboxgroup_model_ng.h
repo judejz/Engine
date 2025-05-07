@@ -21,29 +21,32 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT CheckBoxGroupModelNG : public OHOS::Ace::CheckBoxGroupModel {
 public:
-    void Create(const std::optional<std::string>& groupName) override;
-    void SetSelectAll(bool isSelected) override;
-    void SetSelectedColor(const Color& color) override;
-    void SetUnSelectedColor(const Color& color) override;
-    void SetCheckMarkColor(const Color& color) override;
-    void SetCheckMarkSize(const Dimension& size) override;
-    void SetCheckMarkWidth(const Dimension& width) override;
-    void SetOnChange(GroupChangeEvent&& onChange) override;
-    void SetWidth(const Dimension& width) override;
-    void SetHeight(const Dimension& height) override;
-    void SetPadding(const NG::PaddingPropertyF& args, const NG::PaddingProperty& newArgs, bool flag) override;
-    void SetChangeEvent(GroupChangeEvent&& changeEvent) override;
-    void SetResponseRegion(const std::vector<DimensionRect>& responseRegion) override;
-    void SetCheckboxGroupStyle(CheckBoxStyle checkboxGroupStyle) override;
-    static void SetSelectAll(FrameNode* frameNode, bool isSelected);
-    static void SetSelectedColor(FrameNode* frameNode, const Color& color);
-    static void SetUnSelectedColor(FrameNode* frameNode, const Color& color);
-    static void SetWidth(FrameNode* frameNode, const Dimension& width);
-    static void SetHeight(FrameNode* frameNode, const Dimension& height);
-    static void SetCheckMarkColor(FrameNode* frameNode, const Color& color);
-    static void SetCheckMarkSize(FrameNode* frameNode, const Dimension& size);
-    static void SetCheckMarkWidth(FrameNode* frameNode, const Dimension& width);
-    static void SetCheckboxGroupStyle(FrameNode* frameNode, CheckBoxStyle checkboxGroupStyle);
+  void Create(const std::optional<std::string> &groupName) override;
+  void SetSelectAll(bool isSelected) override;
+  void SetSelectedColor(const Color &color) override;
+  void SetUnSelectedColor(const Color &color) override;
+  void SetCheckMarkColor(const Color &color) override;
+  void SetCheckMarkSize(const Dimension &size) override;
+  void SetCheckMarkWidth(const Dimension &width) override;
+  void SetOnChange(GroupChangeEvent &&onChange) override;
+  void SetWidth(const Dimension &width) override;
+  void SetHeight(const Dimension &height) override;
+  void SetPadding(const NG::PaddingPropertyF &args,
+                  const NG::PaddingProperty &newArgs, bool flag) override;
+  void SetChangeEvent(GroupChangeEvent &&changeEvent) override;
+  void
+  SetResponseRegion(const std::vector<DimensionRect> &responseRegion) override;
+  void SetCheckboxGroupStyle(CheckBoxStyle checkboxGroupStyle) override;
+  static void SetSelectAll(FrameNode *frameNode, bool isSelected);
+  static void SetSelectedColor(FrameNode *frameNode, const Color &color);
+  static void SetUnSelectedColor(FrameNode *frameNode, const Color &color);
+  static void SetWidth(FrameNode *frameNode, const Dimension &width);
+  static void SetHeight(FrameNode *frameNode, const Dimension &height);
+  static void SetCheckMarkColor(FrameNode *frameNode, const Color &color);
+  static void SetCheckMarkSize(FrameNode *frameNode, const Dimension &size);
+  static void SetCheckMarkWidth(FrameNode *frameNode, const Dimension &width);
+  static void SetCheckboxGroupStyle(FrameNode *frameNode,
+                                    CheckBoxStyle checkboxGroupStyle);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CHECKBOXGROUP_CHECKBOXGROUP_MODEL_NG_H

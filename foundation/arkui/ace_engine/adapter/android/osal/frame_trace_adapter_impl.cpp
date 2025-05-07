@@ -16,8 +16,5 @@
 #include "base/thread/frame_trace_adapter.h"
 
 namespace OHOS::Ace {
-FrameTraceAdapter* FrameTraceAdapter::GetInstance()
-{
-    return nullptr;
-}
-}
+FrameTraceAdapter *FrameTraceAdapter::GetInstance() { return nullptr; }
+} // namespace OHOS::Ace

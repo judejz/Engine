@@ -26,26 +26,28 @@
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT TextClockModel {
 public:
-    static TextClockModel* GetInstance();
-    virtual ~TextClockModel() = default;
+  static TextClockModel *GetInstance();
+  virtual ~TextClockModel() = default;
 
-    virtual RefPtr<TextClockController> Create() = 0;
-    virtual void SetFormat(const std::string& format) = 0;
-    virtual void SetHoursWest(float hoursWest) = 0;
-    virtual void SetOnDateChange(std::function<void(const std::string)>&& onChange) = 0;
-    virtual void SetFontSize(const Dimension& value) = 0;
-    virtual void SetTextColor(const Color& value) = 0;
-    virtual void SetItalicFontStyle(Ace::FontStyle value) = 0;
-    virtual void SetFontWeight(FontWeight value) = 0;
-    virtual void SetFontFamily(const std::vector<std::string>& value) = 0;
-    virtual void SetTextShadow(const std::vector<Shadow>& value) = 0;
-    virtual void SetFontFeature(const std::list<std::pair<std::string, int32_t>>& value) = 0;
-    virtual void InitFontDefault(const TextStyle& textStyle) = 0;
-    virtual void SetDateTimeOptions(const ZeroPrefixType& hourType) {};
-    
+  virtual RefPtr<TextClockController> Create() = 0;
+  virtual void SetFormat(const std::string &format) = 0;
+  virtual void SetHoursWest(float hoursWest) = 0;
+  virtual void
+  SetOnDateChange(std::function<void(const std::string)> &&onChange) = 0;
+  virtual void SetFontSize(const Dimension &value) = 0;
+  virtual void SetTextColor(const Color &value) = 0;
+  virtual void SetItalicFontStyle(Ace::FontStyle value) = 0;
+  virtual void SetFontWeight(FontWeight value) = 0;
+  virtual void SetFontFamily(const std::vector<std::string> &value) = 0;
+  virtual void SetTextShadow(const std::vector<Shadow> &value) = 0;
+  virtual void
+  SetFontFeature(const std::list<std::pair<std::string, int32_t>> &value) = 0;
+  virtual void InitFontDefault(const TextStyle &textStyle) = 0;
+  virtual void SetDateTimeOptions(const ZeroPrefixType &hourType){};
+
 private:
-    static std::unique_ptr<TextClockModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<TextClockModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

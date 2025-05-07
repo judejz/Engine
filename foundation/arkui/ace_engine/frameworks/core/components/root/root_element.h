@@ -22,19 +22,19 @@
 namespace OHOS::Ace {
 
 class RootElement : public RenderElement, public FocusGroup {
-    DECLARE_ACE_TYPE(RootElement, RenderElement, FocusGroup);
+  DECLARE_ACE_TYPE(RootElement, RenderElement, FocusGroup);
 
 public:
-    void PerformBuild() override;
+  void PerformBuild() override;
 
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override
-    {
-        return false;
-    }
+  bool RequestNextFocus(bool vertical, bool reverse,
+                        const Rect &rect) override {
+    return false;
+  }
 
-    RefPtr<Element> GetOverlayElement(WindowModal windowModal) const;
+  RefPtr<Element> GetOverlayElement(WindowModal windowModal) const;
 
-    void HandleSpecifiedKey(const KeyEvent& keyEvent);
+  void HandleSpecifiedKey(const KeyEvent &keyEvent);
 };
 
 } // namespace OHOS::Ace

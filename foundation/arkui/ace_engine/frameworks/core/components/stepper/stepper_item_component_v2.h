@@ -21,12 +21,13 @@
 
 namespace OHOS::Ace {
 class ACE_EXPORT StepperItemComponentV2 : public FlexComponent {
-    DECLARE_ACE_TYPE(StepperItemComponentV2, FlexComponent);
+  DECLARE_ACE_TYPE(StepperItemComponentV2, FlexComponent);
 
 public:
-    StepperItemComponentV2(FlexDirection direction, FlexAlign mainAxisAlign, FlexAlign crossAxisAlign,
-        const std::list<RefPtr<Component>>& children);
-    ~StepperItemComponentV2() override = default;
+  StepperItemComponentV2(FlexDirection direction, FlexAlign mainAxisAlign,
+                         FlexAlign crossAxisAlign,
+                         const std::list<RefPtr<Component>> &children);
+  ~StepperItemComponentV2() override = default;
 };
 } // namespace OHOS::Ace
 

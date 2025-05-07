@@ -22,27 +22,28 @@
 namespace OHOS::Ace::Framework {
 
 class DomGridColumn : public DOMDiv {
-    DECLARE_ACE_TYPE(DomGridColumn, DOMDiv);
+  DECLARE_ACE_TYPE(DomGridColumn, DOMDiv);
 
 public:
-    DomGridColumn(NodeId nodeId, const std::string& nodeName);
-    ~DomGridColumn() override = default;
+  DomGridColumn(NodeId nodeId, const std::string &nodeName);
+  ~DomGridColumn() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override;
-    void SetParentGridInfo(const RefPtr<GridContainerInfo>& parent)
-    {
-        infoBuilder_.SetParent(parent);
-    }
+  RefPtr<Component> GetSpecializedComponent() override;
+  void SetParentGridInfo(const RefPtr<GridContainerInfo> &parent) {
+    infoBuilder_.SetParent(parent);
+  }
 
 protected:
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    void ParseSpanAndOffset(const std::string& value, uint32_t& span, Dimension& offset);
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  void ParseSpanAndOffset(const std::string &value, uint32_t &span,
+                          Dimension &offset);
 
 private:
-    RefPtr<GridColumnInfo> columnInfo_;
-    GridColumnInfo::Builder infoBuilder_;
+  RefPtr<GridColumnInfo> columnInfo_;
+  GridColumnInfo::Builder infoBuilder_;
 };
 
 } // namespace OHOS::Ace::Framework

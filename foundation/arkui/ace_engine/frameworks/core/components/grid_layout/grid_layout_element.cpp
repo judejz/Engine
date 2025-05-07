@@ -24,70 +24,68 @@
 
 namespace OHOS::Ace {
 
-void GridLayoutElement::Update()
-{
-    ComponentGroupElement::Update();
+void GridLayoutElement::Update() { ComponentGroupElement::Update(); }
+
+bool GridLayoutElement::RequestNextFocus(bool vertical, bool reverse,
+                                         const Rect &rect) {
+  RefPtr<RenderGridLayout> grid =
+      AceType::DynamicCast<RenderGridLayout>(renderNode_);
+  if (!grid) {
+    LOGE("Render grid is null.");
+    return false;
+  }
+  LOGI("RequestNextFocus vertical:%{public}d reverse:%{public}d.", vertical,
+       reverse);
+  bool ret = false;
+  while (!ret) {
+    int32_t focusIndex = grid->RequestNextFocus(vertical, reverse);
+    auto size = static_cast<int32_t>(GetChildrenList().size());
+    if (focusIndex < 0 || focusIndex >= size) {
+      return false;
+    }
+    auto iter = GetChildrenList().begin();
+    std::advance(iter, focusIndex);
+    auto focusNode = *iter;
+    if (!focusNode) {
+      LOGE("Target focus node is null.");
+      return false;
+    }
+    // If current Node can not obtain focus, move to next.
+    ret = focusNode->RequestFocusImmediately();
+  }
+  return ret;
 }
 
-bool GridLayoutElement::RequestNextFocus(bool vertical, bool reverse, const Rect& rect)
-{
-    RefPtr<RenderGridLayout> grid = AceType::DynamicCast<RenderGridLayout>(renderNode_);
-    if (!grid) {
-        LOGE("Render grid is null.");
-        return false;
-    }
-    LOGI("RequestNextFocus vertical:%{public}d reverse:%{public}d.", vertical, reverse);
-    bool ret = false;
-    while (!ret) {
-        int32_t focusIndex = grid->RequestNextFocus(vertical, reverse);
-        auto size = static_cast<int32_t>(GetChildrenList().size());
-        if (focusIndex < 0 || focusIndex >= size) {
-            return false;
-        }
-        auto iter = GetChildrenList().begin();
-        std::advance(iter, focusIndex);
-        auto focusNode = *iter;
-        if (!focusNode) {
-            LOGE("Target focus node is null.");
-            return false;
-        }
-        // If current Node can not obtain focus, move to next.
-        ret = focusNode->RequestFocusImmediately();
-    }
-    return ret;
+void GridLayoutElement::ApplyRenderChild(
+    const RefPtr<RenderElement> &renderChild) {
+  if (!renderChild) {
+    LOGE("Element child is null");
+    return;
+  }
+
+  if (!renderNode_) {
+    LOGE("RenderElement don't have a render node");
+    return;
+  }
+
+  auto context = context_.Upgrade();
+  if (context && context->GetIsDeclarative()) {
+    ComponentGroupElement::ApplyRenderChild(renderChild);
+    return;
+  }
+
+  auto proxy = RenderItemProxy::Create();
+  if (!proxy) {
+    LOGE("fail to create proxy node");
+    return;
+  }
+  renderNode_->AddChild(proxy);
+  proxy->AddChild(renderChild->GetRenderNode());
+  proxy->Attach(context_);
 }
 
-void GridLayoutElement::ApplyRenderChild(const RefPtr<RenderElement>& renderChild)
-{
-    if (!renderChild) {
-        LOGE("Element child is null");
-        return;
-    }
-
-    if (!renderNode_) {
-        LOGE("RenderElement don't have a render node");
-        return;
-    }
-
-    auto context = context_.Upgrade();
-    if (context && context->GetIsDeclarative()) {
-        ComponentGroupElement::ApplyRenderChild(renderChild);
-        return;
-    }
-
-    auto proxy = RenderItemProxy::Create();
-    if (!proxy) {
-        LOGE("fail to create proxy node");
-        return;
-    }
-    renderNode_->AddChild(proxy);
-    proxy->AddChild(renderChild->GetRenderNode());
-    proxy->Attach(context_);
-}
-
-void GridLayoutElement::PerformBuild()
-{
-    ComponentGroupElement::PerformBuild();
+void GridLayoutElement::PerformBuild() {
+  ComponentGroupElement::PerformBuild();
 }
 
 } // namespace OHOS::Ace

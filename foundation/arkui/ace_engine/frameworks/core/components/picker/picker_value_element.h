@@ -23,48 +23,40 @@
 namespace OHOS::Ace {
 
 class PickerValueElement : public SoleChildElement, public FocusNode {
-    DECLARE_ACE_TYPE(PickerValueElement, SoleChildElement, FocusNode);
+  DECLARE_ACE_TYPE(PickerValueElement, SoleChildElement, FocusNode);
 
 public:
-    void PerformBuild() override
-    {
-        SetFocusable(true);
-        SoleChildElement::PerformBuild();
-        HandleSelfFocus();
-    }
+  void PerformBuild() override {
+    SetFocusable(true);
+    SoleChildElement::PerformBuild();
+    HandleSelfFocus();
+  }
 
-    void Update() override
-    {
-        customComponent_ = component_;
-        SoleChildElement::Update();
-    }
+  void Update() override {
+    customComponent_ = component_;
+    SoleChildElement::Update();
+  }
 
-    bool CanUpdate(const RefPtr<Component>& newComponent) override
-    {
-        return (newComponent == customComponent_) && Element::CanUpdate(newComponent);
-    }
+  bool CanUpdate(const RefPtr<Component> &newComponent) override {
+    return (newComponent == customComponent_) &&
+           Element::CanUpdate(newComponent);
+  }
 
 protected:
-    void OnClick() override;
+  void OnClick() override;
 
-    void OnFocus() override
-    {
-        HandleSelfFocus(true);
-    }
+  void OnFocus() override { HandleSelfFocus(true); }
 
-    void OnBlur() override
-    {
-        HandleSelfFocus(false);
-    }
+  void OnBlur() override { HandleSelfFocus(false); }
 
 private:
-    RefPtr<RenderBox> GetRenderBox() const;
+  RefPtr<RenderBox> GetRenderBox() const;
 
-    void HandleSelfFocus(bool focus);
+  void HandleSelfFocus(bool focus);
 
-    void HandleSelfFocus();
+  void HandleSelfFocus();
 
-    WeakPtr<Component> customComponent_;
+  WeakPtr<Component> customComponent_;
 };
 
 } // namespace OHOS::Ace

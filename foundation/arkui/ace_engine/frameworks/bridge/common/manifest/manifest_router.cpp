@@ -22,86 +22,81 @@
 
 namespace OHOS::Ace::Framework {
 
-std::string ManifestRouter::GetEntry(const std::string& suffix) const
-{
-    if (pages_.empty()) {
-        return "";
-    }
+std::string ManifestRouter::GetEntry(const std::string &suffix) const {
+  if (pages_.empty()) {
+    return "";
+  }
+  return pages_.front() + suffix;
+}
+
+std::string ManifestRouter::GetPagePath(std::string &uri) const {
+  const std::string suffix = ".js";
+  if (uri.empty()) {
+    return "";
+  }
+  if (pages_.empty()) {
+    return "";
+  }
+  // the case uri is starts with "/" and "/" is the mainPage
+  if (uri == "/") {
+    uri = pages_.front();
     return pages_.front() + suffix;
+  }
+  if (std::find(pages_.begin(), pages_.end(), uri) != pages_.end()) {
+    return uri + suffix;
+  }
+  LOGW("[Engine Log] can't find this page %{public}s path", uri.c_str());
+  return "";
 }
 
-std::string ManifestRouter::GetPagePath(std::string& uri) const
-{
-    const std::string suffix = ".js";
-    if (uri.empty()) {
-        return "";
-    }
-    if (pages_.empty()) {
-        return "";
-    }
-    // the case uri is starts with "/" and "/" is the mainPage
-    if (uri == "/") {
-        uri = pages_.front();
-        return pages_.front() + suffix;
-    }
-    if (std::find(pages_.begin(), pages_.end(), uri) != pages_.end()) {
-        return uri + suffix;
-    }
-    LOGW("[Engine Log] can't find this page %{public}s path", uri.c_str());
+std::string ManifestRouter::GetPagePath(const std::string &uri,
+                                        const std::string &suffix) const {
+  if (uri.empty()) {
     return "";
+  }
+  // the case uri is starts with "/" and "/" is the mainPage
+  if (uri.front() == '/') {
+    if (uri.size() == 1) {
+      return pages_.front() + suffix;
+    }
+  } else {
+    if (std::find(std::begin(pages_), std::end(pages_), uri) !=
+        std::end(pages_)) {
+      return uri + suffix;
+    }
+  }
+  if (uri.rfind(suffix) != std::string::npos) {
+    return uri;
+  }
+  LOGW("[Engine Log] can't find this page %{public}s path", uri.c_str());
+  return "";
 }
 
-std::string ManifestRouter::GetPagePath(const std::string& uri, const std::string& suffix) const
-{
-    if (uri.empty()) {
-        return "";
-    }
-    // the case uri is starts with "/" and "/" is the mainPage
-    if (uri.front() == '/') {
-        if (uri.size() == 1) {
-            return pages_.front() + suffix;
-        }
-    } else {
-        if (std::find(std::begin(pages_), std::end(pages_), uri) != std::end(pages_)) {
-            return uri + suffix;
-        }
-    }
-    if (uri.rfind(suffix) != std::string::npos) {
-        return uri;
-    }
-    LOGW("[Engine Log] can't find this page %{public}s path", uri.c_str());
-    return "";
+const std::list<std::string> &ManifestRouter::GetPageList() { return pages_; }
+
+void ManifestRouter::InsertPageList(const std::string &uri) {
+  pages_.emplace_back(uri);
 }
 
-const std::list<std::string>& ManifestRouter::GetPageList()
-{
-    return pages_;
-}
+void ManifestRouter::RouterParse(const std::unique_ptr<JsonValue> &root) {
+  if (!root) {
+    return;
+  }
 
-void ManifestRouter::InsertPageList(const std::string& uri)
-{
-    pages_.emplace_back(uri);
-}
-
-void ManifestRouter::RouterParse(const std::unique_ptr<JsonValue>& root)
-{
-    if (!root) {
-        return;
+  auto pagesArray =
+      root->Contains("pages") ? root->GetValue("pages") : root->GetValue("src");
+  if (pagesArray && pagesArray->IsArray()) {
+    for (int32_t index = 0; index < pagesArray->GetArraySize(); index++) {
+      auto page = pagesArray->GetArrayItem(index);
+      if (page && page->IsString()) {
+        pages_.emplace_back(page->GetString());
+      }
     }
+  }
 
-    auto pagesArray = root->Contains("pages") ? root->GetValue("pages") : root->GetValue("src");
-    if (pagesArray && pagesArray->IsArray()) {
-        for (int32_t index = 0; index < pagesArray->GetArraySize(); index++) {
-            auto page = pagesArray->GetArrayItem(index);
-            if (page && page->IsString()) {
-                pages_.emplace_back(page->GetString());
-            }
-        }
-    }
-
-    if (pages_.empty()) {
-        EventReport::SendPageRouterException(PageRouterExcepType::ROUTE_PARSE_ERR);
-    }
+  if (pages_.empty()) {
+    EventReport::SendPageRouterException(PageRouterExcepType::ROUTE_PARSE_ERR);
+  }
 }
 
 } // namespace OHOS::Ace::Framework

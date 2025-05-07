@@ -22,7 +22,7 @@
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT WindowUtils final {
 public:
-    static DeviceOrientation GetDeviceOrientation(int32_t windowOrientation);
+  static DeviceOrientation GetDeviceOrientation(int32_t windowOrientation);
 };
 } // namespace OHOS::Ace
 

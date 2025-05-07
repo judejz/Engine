@@ -23,24 +23,24 @@
 namespace OHOS {
 namespace nmd {
 union Fwmark {
-    uint32_t intValue;
-    struct {
-        uint16_t netId : 16;
-        bool explicitlySelected : 1;
-        bool protectedFromVpn : 1;
-        NetworkPermission permission : 2;
-        bool uidBillingDone : 1;
-    };
-    constexpr Fwmark() : intValue(0) {}
-    static inline uint32_t GetUidBillingMask()
-    {
-        Fwmark m;
-        m.uidBillingDone = true;
-        return m.intValue;
-    }
+  uint32_t intValue;
+  struct {
+    uint16_t netId : 16;
+    bool explicitlySelected : 1;
+    bool protectedFromVpn : 1;
+    NetworkPermission permission : 2;
+    bool uidBillingDone : 1;
+  };
+  constexpr Fwmark() : intValue(0) {}
+  static inline uint32_t GetUidBillingMask() {
+    Fwmark m;
+    m.uidBillingDone = true;
+    return m.intValue;
+  }
 };
 static constexpr uint32_t FWMARK_NET_ID_MASK = 0xffff;
-static const struct sockaddr_un FWMARK_SERVER_PATH = {AF_UNIX, "/dev/unix/socket/fwmarkd"};
+static const struct sockaddr_un FWMARK_SERVER_PATH = {
+    AF_UNIX, "/dev/unix/socket/fwmarkd"};
 } // namespace nmd
 } // namespace OHOS
 #endif // INCLUDE_FWMARK_H

@@ -21,17 +21,17 @@
 
 namespace OHOS::Ace::NG {
 class DatePickerAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(DatePickerAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(DatePickerAccessibilityProperty, AccessibilityProperty);
 
 public:
-    DatePickerAccessibilityProperty() = default;
+  DatePickerAccessibilityProperty() = default;
 
-    ~DatePickerAccessibilityProperty() override = default;
+  ~DatePickerAccessibilityProperty() override = default;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(DatePickerAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(DatePickerAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

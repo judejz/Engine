@@ -25,12 +25,13 @@ namespace Rosen {
 namespace TextEngine {
 class MockAnySpan : public AnySpan {
 public:
-    MOCK_CONST_METHOD0(GetWidth, double());
-    MOCK_CONST_METHOD0(GetHeight, double());
-    MOCK_CONST_METHOD0(GetAlignment, AnySpanAlignment());
-    MOCK_CONST_METHOD0(GetBaseline, TextBaseline());
-    MOCK_CONST_METHOD0(GetLineOffset, double());
-    MOCK_METHOD3(Paint, void(TexgineCanvas &canvas, double offsetx, double offsety));
+  MOCK_CONST_METHOD0(GetWidth, double());
+  MOCK_CONST_METHOD0(GetHeight, double());
+  MOCK_CONST_METHOD0(GetAlignment, AnySpanAlignment());
+  MOCK_CONST_METHOD0(GetBaseline, TextBaseline());
+  MOCK_CONST_METHOD0(GetLineOffset, double());
+  MOCK_METHOD3(Paint,
+               void(TexgineCanvas &canvas, double offsetx, double offsety));
 };
 } // namespace TextEngine
 } // namespace Rosen

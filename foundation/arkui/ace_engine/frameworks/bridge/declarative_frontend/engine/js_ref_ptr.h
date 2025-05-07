@@ -24,70 +24,50 @@
 
 namespace OHOS::Ace::Framework {
 
-template<typename T, typename ImplDetail>
-class JSRefPtrImpl {
+template <typename T, typename ImplDetail> class JSRefPtrImpl {
 public:
-    JSRefPtrImpl() {}
-    ~JSRefPtrImpl() {}
+  JSRefPtrImpl() {}
+  ~JSRefPtrImpl() {}
 
-    // Conversion from the implementation detail to JSRefPtr
-    explicit JSRefPtrImpl(const ImplDetail& rhs) : object_(rhs) {}
-    explicit JSRefPtrImpl(ImplDetail&& rhs) : object_(std::move(rhs)) {}
+  // Conversion from the implementation detail to JSRefPtr
+  explicit JSRefPtrImpl(const ImplDetail &rhs) : object_(rhs) {}
+  explicit JSRefPtrImpl(ImplDetail &&rhs) : object_(std::move(rhs)) {}
 
-    JSRefPtrImpl(const JSRefPtrImpl<T, ImplDetail>& rhs) : object_(rhs.object_) {}
-    JSRefPtrImpl(JSRefPtrImpl<T, ImplDetail>&& rhs) : object_(std::move(rhs.object_)) {}
-    JSRefPtrImpl<T, ImplDetail>& operator=(const JSRefPtrImpl<T, ImplDetail>& rhs)
-    {
-        object_.Reset();
-        object_ = rhs.object_;
-        return *this;
-    }
+  JSRefPtrImpl(const JSRefPtrImpl<T, ImplDetail> &rhs) : object_(rhs.object_) {}
+  JSRefPtrImpl(JSRefPtrImpl<T, ImplDetail> &&rhs)
+      : object_(std::move(rhs.object_)) {}
+  JSRefPtrImpl<T, ImplDetail> &
+  operator=(const JSRefPtrImpl<T, ImplDetail> &rhs) {
+    object_.Reset();
+    object_ = rhs.object_;
+    return *this;
+  }
 
-    JSRefPtrImpl<T, ImplDetail>& operator=(JSRefPtrImpl<T, ImplDetail>&& rhs)
-    {
-        object_.Reset();
-        object_ = std::move(rhs.object_);
-        return *this;
-    }
+  JSRefPtrImpl<T, ImplDetail> &operator=(JSRefPtrImpl<T, ImplDetail> &&rhs) {
+    object_.Reset();
+    object_ = std::move(rhs.object_);
+    return *this;
+  }
 
-    T* operator->() const
-    {
-        return object_.template Unwrap<T>();
-    }
+  T *operator->() const { return object_.template Unwrap<T>(); }
 
-    void Reset()
-    {
-        object_.Reset();
-    }
+  void Reset() { object_.Reset(); }
 
-    operator bool() const
-    {
-        return !object_.IsEmpty();
-    }
+  operator bool() const { return !object_.IsEmpty(); }
 
-    operator ImplDetail() const
-    {
-        return object_;
-    }
+  operator ImplDetail() const { return object_; }
 
-    const ImplDetail& Get() const
-    {
-        return object_;
-    }
+  const ImplDetail &Get() const { return object_; }
 
 private:
-    ImplDetail object_;
+  ImplDetail object_;
 };
 
 #ifdef USE_ARK_ENGINE
-template<typename T>
-using JSRef = JsiRef<T>;
-template<typename T>
-using JSWeak = JsiWeak<T>;
-template<typename T>
-using JSRefPtr = JSRefPtrImpl<T, JsiRef<JsiObject>>;
-template<typename T>
-using JSWeakPtr = JSRefPtrImpl<T, JsiWeak<JsiObject>>;
+template <typename T> using JSRef = JsiRef<T>;
+template <typename T> using JSWeak = JsiWeak<T>;
+template <typename T> using JSRefPtr = JSRefPtrImpl<T, JsiRef<JsiObject>>;
+template <typename T> using JSWeakPtr = JSRefPtrImpl<T, JsiWeak<JsiObject>>;
 #endif
 
 } // namespace OHOS::Ace::Framework

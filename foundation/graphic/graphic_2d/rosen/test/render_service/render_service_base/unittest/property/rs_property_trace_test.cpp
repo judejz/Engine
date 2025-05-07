@@ -25,10 +25,10 @@ namespace OHOS {
 namespace Rosen {
 class RSPropertyTraceTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSPropertyTraceTest::SetUpTestCase() {}
@@ -42,11 +42,10 @@ void RSPropertyTraceTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertyTraceTest, PropertiesDisplayByTrace001, TestSize.Level1)
-{
-    auto boundsGeometry = std::make_shared<RSObjAbsGeometry>();
-    const NodeId id = 1;
-    RSPropertyTrace::GetInstance().PropertiesDisplayByTrace(id, boundsGeometry);
+HWTEST_F(RSPropertyTraceTest, PropertiesDisplayByTrace001, TestSize.Level1) {
+  auto boundsGeometry = std::make_shared<RSObjAbsGeometry>();
+  const NodeId id = 1;
+  RSPropertyTrace::GetInstance().PropertiesDisplayByTrace(id, boundsGeometry);
 }
 
 /**
@@ -55,9 +54,8 @@ HWTEST_F(RSPropertyTraceTest, PropertiesDisplayByTrace001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertyTraceTest, RefreshNodeTraceInfo001, TestSize.Level1)
-{
-    RSPropertyTrace::GetInstance().RefreshNodeTraceInfo();
+HWTEST_F(RSPropertyTraceTest, RefreshNodeTraceInfo001, TestSize.Level1) {
+  RSPropertyTrace::GetInstance().RefreshNodeTraceInfo();
 }
 
 /**
@@ -66,19 +64,20 @@ HWTEST_F(RSPropertyTraceTest, RefreshNodeTraceInfo001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertyTraceTest, TracePropertiesByNodeName001, TestSize.Level1)
-{
-    const NodeId id = 1;
-    RSProperties properties;
-    std::string nodeName = "";
-    RSPropertyTrace::GetInstance().TracePropertiesByNodeName(id, nodeName, properties);
-    EXPECT_EQ(id, 1);
+HWTEST_F(RSPropertyTraceTest, TracePropertiesByNodeName001, TestSize.Level1) {
+  const NodeId id = 1;
+  RSProperties properties;
+  std::string nodeName = "";
+  RSPropertyTrace::GetInstance().TracePropertiesByNodeName(id, nodeName,
+                                                           properties);
+  EXPECT_EQ(id, 1);
 
-    nodeName = "node";
-    std::string info = "NODE_NAME:";
-    RSPropertyTrace::GetInstance().DealNodeNameConfig(info);
-    RSPropertyTrace::GetInstance().TracePropertiesByNodeName(id, nodeName, properties);
-    EXPECT_EQ(id, 1);
+  nodeName = "node";
+  std::string info = "NODE_NAME:";
+  RSPropertyTrace::GetInstance().DealNodeNameConfig(info);
+  RSPropertyTrace::GetInstance().TracePropertiesByNodeName(id, nodeName,
+                                                           properties);
+  EXPECT_EQ(id, 1);
 }
 
 /**
@@ -87,10 +86,9 @@ HWTEST_F(RSPropertyTraceTest, TracePropertiesByNodeName001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertyTraceTest, InitNodeAndPropertyInfo001, TestSize.Level1)
-{
-    RSPropertyTrace::GetInstance().InitNodeAndPropertyInfo();
-    EXPECT_EQ(RSPropertyTrace::GetInstance().needWriteAllNode_, false);
+HWTEST_F(RSPropertyTraceTest, InitNodeAndPropertyInfo001, TestSize.Level1) {
+  RSPropertyTrace::GetInstance().InitNodeAndPropertyInfo();
+  EXPECT_EQ(RSPropertyTrace::GetInstance().needWriteAllNode_, false);
 }
 
 /**
@@ -99,20 +97,19 @@ HWTEST_F(RSPropertyTraceTest, InitNodeAndPropertyInfo001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertyTraceTest, DealConfigInputInfo001, TestSize.Level1)
-{
-    std::string info = "HelloWorld";
-    RSPropertyTrace::GetInstance().DealConfigInputInfo(info);
+HWTEST_F(RSPropertyTraceTest, DealConfigInputInfo001, TestSize.Level1) {
+  std::string info = "HelloWorld";
+  RSPropertyTrace::GetInstance().DealConfigInputInfo(info);
 
-    info = "ID:Hello,World,all";
-    RSPropertyTrace::GetInstance().DealConfigInputInfo(info);
+  info = "ID:Hello,World,all";
+  RSPropertyTrace::GetInstance().DealConfigInputInfo(info);
 
-    info = "ID:0,1,2";
-    RSPropertyTrace::GetInstance().DealConfigInputInfo(info);
+  info = "ID:0,1,2";
+  RSPropertyTrace::GetInstance().DealConfigInputInfo(info);
 
-    info = "PROPERTY:0,1,2";
-    RSPropertyTrace::GetInstance().DealConfigInputInfo(info);
-    EXPECT_TRUE(true);
+  info = "PROPERTY:0,1,2";
+  RSPropertyTrace::GetInstance().DealConfigInputInfo(info);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -121,15 +118,14 @@ HWTEST_F(RSPropertyTraceTest, DealConfigInputInfo001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertyTraceTest, DealNodeNameConfig001, TestSize.Level1)
-{
-    std::string info = "NODE_NAME,";
-    bool res = RSPropertyTrace::GetInstance().DealNodeNameConfig(info);
-    EXPECT_NE(res, true);
+HWTEST_F(RSPropertyTraceTest, DealNodeNameConfig001, TestSize.Level1) {
+  std::string info = "NODE_NAME,";
+  bool res = RSPropertyTrace::GetInstance().DealNodeNameConfig(info);
+  EXPECT_NE(res, true);
 
-    info = "NODE_NAME:";
-    res = RSPropertyTrace::GetInstance().DealNodeNameConfig(info);
-    EXPECT_EQ(res, true);
+  info = "NODE_NAME:";
+  res = RSPropertyTrace::GetInstance().DealNodeNameConfig(info);
+  EXPECT_EQ(res, true);
 }
 
 /**
@@ -138,10 +134,9 @@ HWTEST_F(RSPropertyTraceTest, DealNodeNameConfig001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertyTraceTest, IsNeedRefreshConfig001, TestSize.Level1)
-{
-    bool res = RSPropertyTrace::GetInstance().IsNeedRefreshConfig();
-    EXPECT_NE(res, true);
+HWTEST_F(RSPropertyTraceTest, IsNeedRefreshConfig001, TestSize.Level1) {
+  bool res = RSPropertyTrace::GetInstance().IsNeedRefreshConfig();
+  EXPECT_NE(res, true);
 }
 
 /**
@@ -150,17 +145,16 @@ HWTEST_F(RSPropertyTraceTest, IsNeedRefreshConfig001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertyTraceTest, IsNeedPropertyTrace001, TestSize.Level1)
-{
-    NodeId id = 3;
-    std::string info = "ID:0,1,2";
-    RSPropertyTrace::GetInstance().DealConfigInputInfo(info);
-    bool res = RSPropertyTrace::GetInstance().IsNeedPropertyTrace(id);
-    EXPECT_EQ(res, true);
+HWTEST_F(RSPropertyTraceTest, IsNeedPropertyTrace001, TestSize.Level1) {
+  NodeId id = 3;
+  std::string info = "ID:0,1,2";
+  RSPropertyTrace::GetInstance().DealConfigInputInfo(info);
+  bool res = RSPropertyTrace::GetInstance().IsNeedPropertyTrace(id);
+  EXPECT_EQ(res, true);
 
-    id = 0;
-    res = RSPropertyTrace::GetInstance().IsNeedPropertyTrace(id);
-    EXPECT_EQ(res, true);
+  id = 0;
+  res = RSPropertyTrace::GetInstance().IsNeedPropertyTrace(id);
+  EXPECT_EQ(res, true);
 }
 
 /**
@@ -169,17 +163,16 @@ HWTEST_F(RSPropertyTraceTest, IsNeedPropertyTrace001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertyTraceTest, IsNeedPropertyTrace002, TestSize.Level1)
-{
-    std::string nodeName = "";
-    bool res = RSPropertyTrace::GetInstance().IsNeedPropertyTrace(nodeName);
-    EXPECT_NE(res, true);
+HWTEST_F(RSPropertyTraceTest, IsNeedPropertyTrace002, TestSize.Level1) {
+  std::string nodeName = "";
+  bool res = RSPropertyTrace::GetInstance().IsNeedPropertyTrace(nodeName);
+  EXPECT_NE(res, true);
 
-    nodeName = "node";
-    std::string info = "NODE_NAME:";
-    RSPropertyTrace::GetInstance().DealNodeNameConfig(info);
-    res = RSPropertyTrace::GetInstance().IsNeedPropertyTrace(nodeName);
-    EXPECT_EQ(res, true);
+  nodeName = "node";
+  std::string info = "NODE_NAME:";
+  RSPropertyTrace::GetInstance().DealNodeNameConfig(info);
+  res = RSPropertyTrace::GetInstance().IsNeedPropertyTrace(nodeName);
+  EXPECT_EQ(res, true);
 }
 
 /**
@@ -188,10 +181,9 @@ HWTEST_F(RSPropertyTraceTest, IsNeedPropertyTrace002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertyTraceTest, AddTraceFlag001, TestSize.Level1)
-{
-    std::string flag = "flag";
-    RSPropertyTrace::GetInstance().AddTraceFlag(flag);
+HWTEST_F(RSPropertyTraceTest, AddTraceFlag001, TestSize.Level1) {
+  std::string flag = "flag";
+  RSPropertyTrace::GetInstance().AddTraceFlag(flag);
 }
 
 /**
@@ -200,9 +192,8 @@ HWTEST_F(RSPropertyTraceTest, AddTraceFlag001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSPropertyTraceTest, ClearNodeAndPropertyInfo001, TestSize.Level1)
-{
-    RSPropertyTrace::GetInstance().ClearNodeAndPropertyInfo();
+HWTEST_F(RSPropertyTraceTest, ClearNodeAndPropertyInfo001, TestSize.Level1) {
+  RSPropertyTrace::GetInstance().ClearNodeAndPropertyInfo();
 }
 } // namespace Rosen
 } // namespace OHOS

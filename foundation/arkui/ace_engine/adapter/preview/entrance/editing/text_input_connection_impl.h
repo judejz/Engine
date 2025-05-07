@@ -26,20 +26,22 @@
 namespace OHOS::Ace::Platform {
 
 class TextInputConnectionImpl : public TextInputConnection {
-    DECLARE_ACE_TYPE(TextInputConnectionImpl, TextInputConnection);
-public:
-    TextInputConnectionImpl() = delete;
-    TextInputConnectionImpl(const WeakPtr<TextInputClient>&client, const RefPtr<TaskExecutor>& taskExecutor)
-        : TextInputConnection(client, taskExecutor)
-    {}
-    ~TextInputConnectionImpl() override = default;
+  DECLARE_ACE_TYPE(TextInputConnectionImpl, TextInputConnection);
 
-    void Show(bool isFocusViewChanged, int32_t instanceId) override;
-    void SetEditingState(
-        const TextEditingValue& value, int32_t instanceId, bool needFireChangeEvent = true) override;
-    void Close(int32_t instanceId) override;
+public:
+  TextInputConnectionImpl() = delete;
+  TextInputConnectionImpl(const WeakPtr<TextInputClient> &client,
+                          const RefPtr<TaskExecutor> &taskExecutor)
+      : TextInputConnection(client, taskExecutor) {}
+  ~TextInputConnectionImpl() override = default;
+
+  void Show(bool isFocusViewChanged, int32_t instanceId) override;
+  void SetEditingState(const TextEditingValue &value, int32_t instanceId,
+                       bool needFireChangeEvent = true) override;
+  void Close(int32_t instanceId) override;
+
 private:
-    bool Attached();
+  bool Attached();
 };
 
 } // namespace OHOS::Ace::Platform

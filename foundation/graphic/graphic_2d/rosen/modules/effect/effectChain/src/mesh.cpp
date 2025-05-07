@@ -17,41 +17,38 @@
 
 namespace OHOS {
 namespace Rosen {
-Mesh::Mesh()
-{
-    glGenVertexArrays(1, &VAO_);
-    glGenBuffers(1, &VBO_);
-    glGenBuffers(1, &EBO_);
+Mesh::Mesh() {
+  glGenVertexArrays(1, &VAO_);
+  glGenBuffers(1, &VBO_);
+  glGenBuffers(1, &EBO_);
 }
 
-Mesh::~Mesh()
-{
-    Delete();
+Mesh::~Mesh() { Delete(); }
+
+void Mesh::Use() {
+  glBindVertexArray(VAO_);
+
+  glBindBuffer(GL_ARRAY_BUFFER, VBO_);
+  glBufferData(GL_ARRAY_BUFFER, sizeof(VERTICES), VERTICES, GL_STATIC_DRAW);
+
+  glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO_);
+  glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(INDICES), INDICES,
+               GL_STATIC_DRAW);
+
+  glVertexAttribPointer(0, DEFAULT_VERTEX_POINT_SIZE, GL_FLOAT, GL_FALSE,
+                        DEFAULT_STRIDE * sizeof(float), (void *)0);
+  glEnableVertexAttribArray(0);
+  // color attribute
+  glVertexAttribPointer(1, DEFAULT_TEXTURE_POINT_SIZE, GL_FLOAT, GL_FALSE,
+                        DEFAULT_STRIDE * sizeof(float),
+                        (void *)(DEFAULT_OFFSET * sizeof(float)));
+  glEnableVertexAttribArray(1);
 }
 
-void Mesh::Use()
-{
-    glBindVertexArray(VAO_);
-
-    glBindBuffer(GL_ARRAY_BUFFER, VBO_);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(VERTICES), VERTICES, GL_STATIC_DRAW);
-
-    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO_);
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(INDICES), INDICES, GL_STATIC_DRAW);
-
-    glVertexAttribPointer(0, DEFAULT_VERTEX_POINT_SIZE, GL_FLOAT, GL_FALSE, DEFAULT_STRIDE * sizeof(float), (void*)0);
-    glEnableVertexAttribArray(0);
-    // color attribute
-    glVertexAttribPointer(1, DEFAULT_TEXTURE_POINT_SIZE, GL_FLOAT, GL_FALSE,
-        DEFAULT_STRIDE * sizeof(float), (void*)(DEFAULT_OFFSET * sizeof(float)));
-    glEnableVertexAttribArray(1);
+void Mesh::Delete() {
+  glDeleteVertexArrays(1, &VAO_);
+  glDeleteBuffers(1, &VBO_);
+  glDeleteBuffers(1, &EBO_);
 }
-
-void Mesh::Delete()
-{
-    glDeleteVertexArrays(1, &VAO_);
-    glDeleteBuffers(1, &VBO_);
-    glDeleteBuffers(1, &EBO_);
-}
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

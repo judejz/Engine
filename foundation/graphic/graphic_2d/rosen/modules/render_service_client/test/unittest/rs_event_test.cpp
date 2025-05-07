@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
+#include "platform/common/rs_event_detector.h"
 #include <gtest/gtest.h>
 #include <hilog/log.h>
 #include <memory>
 #include <unistd.h>
-#include "platform/common/rs_event_detector.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -25,13 +25,14 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSEventTest : public testing::Test {
 public:
-    static constexpr HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, 0, "RSEventTest" };
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static constexpr HiviewDFX::HiLogLabel LOG_LABEL = {LOG_CORE, 0,
+                                                      "RSEventTest"};
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 
-    static inline std::shared_ptr<RSBaseEventDetector> detector = nullptr;
+  static inline std::shared_ptr<RSBaseEventDetector> detector = nullptr;
 };
 
 void RSEventTest::SetUpTestCase() {}
@@ -45,11 +46,10 @@ void RSEventTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issueI5GKGC
  */
-HWTEST_F(RSEventTest, CreateAndDestroy001, Function | SmallTest | Level2)
-{
-    // The best way to create RSDetector.
-    auto d = RSBaseEventDetector::CreateRSTimeOutDetector(2000, "RS_EVENT_TEST");
-    EXPECT_NE(d.get(), nullptr);
+HWTEST_F(RSEventTest, CreateAndDestroy001, Function | SmallTest | Level2) {
+  // The best way to create RSDetector.
+  auto d = RSBaseEventDetector::CreateRSTimeOutDetector(2000, "RS_EVENT_TEST");
+  EXPECT_NE(d.get(), nullptr);
 }
 
 /**
@@ -58,11 +58,10 @@ HWTEST_F(RSEventTest, CreateAndDestroy001, Function | SmallTest | Level2)
  * @tc.type: FUNC
  * @tc.require: issueI5GKGC
  */
-HWTEST_F(RSEventTest, CreateAndDestroy002, Function | SmallTest | Level2)
-{
-    // The best way to create RSDetector.
-    auto d = RSBaseEventDetector::CreateRSTimeOutDetector(2000, "RS_EVENT_TEST");
-    // Verify string id
-    EXPECT_EQ(d->GetStringId(), "RS_EVENT_TEST");
+HWTEST_F(RSEventTest, CreateAndDestroy002, Function | SmallTest | Level2) {
+  // The best way to create RSDetector.
+  auto d = RSBaseEventDetector::CreateRSTimeOutDetector(2000, "RS_EVENT_TEST");
+  // Verify string id
+  EXPECT_EQ(d->GetStringId(), "RS_EVENT_TEST");
 }
 } // namespace OHOS::Rosen

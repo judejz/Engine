@@ -20,17 +20,16 @@
 
 namespace OHOS::Ace::NG::ContentSlotModel {
 
-void Create(NodeContent* content)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    auto slot = ContentSlotNode::GetOrCreateContentSlot(nodeId);
-    stack->Push(slot);
-    if (content) {
-        slot->AttachNodeContent(content);
-    } else {
-        slot->DetachNodeContent();
-    }
+void Create(NodeContent *content) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  auto slot = ContentSlotNode::GetOrCreateContentSlot(nodeId);
+  stack->Push(slot);
+  if (content) {
+    slot->AttachNodeContent(content);
+  } else {
+    slot->DetachNodeContent();
+  }
 }
 
 } // namespace OHOS::Ace::NG::ContentSlotModel

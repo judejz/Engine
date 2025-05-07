@@ -22,61 +22,57 @@
 namespace OHOS::Ace::NG {
 
 class SvgQuote : public SvgNode {
-    DECLARE_ACE_TYPE(SvgQuote, SvgNode);
+  DECLARE_ACE_TYPE(SvgQuote, SvgNode);
 
 public:
-    SvgQuote() : SvgNode()
-    {
-        InitHrefFlag();
-    }
-    ~SvgQuote() override = default;
+  SvgQuote() : SvgNode() { InitHrefFlag(); }
+  ~SvgQuote() override = default;
 
 #ifndef USE_ROSEN_DRAWING
-    SkPath AsPath(const Size& viewPort) const override
-    {
-        SkPath path;
-        for (const auto& child : children_) {
-            const SkPath childPath = child->AsPath(viewPort);
-            Op(path, childPath, kUnion_SkPathOp, &path);
-        }
-        return path;
+  SkPath AsPath(const Size &viewPort) const override {
+    SkPath path;
+    for (const auto &child : children_) {
+      const SkPath childPath = child->AsPath(viewPort);
+      Op(path, childPath, kUnion_SkPathOp, &path);
     }
+    return path;
+  }
 #else
-    RSRecordingPath AsPath(const Size& viewPort) const override
-    {
-        RSRecordingPath path;
-        for (const auto& child : children_) {
-            auto childPath = child->AsPath(viewPort);
-            path.Op(path, childPath, RSPathOp::UNION);
-        }
-        return path;
+  RSRecordingPath AsPath(const Size &viewPort) const override {
+    RSRecordingPath path;
+    for (const auto &child : children_) {
+      auto childPath = child->AsPath(viewPort);
+      path.Op(path, childPath, RSPathOp::UNION);
     }
+    return path;
+  }
 #endif
 
-    void Draw(RSCanvas& canvas, const Size& viewPort, const std::optional<Color>& color) override
-    {
-        // render composition on other svg tags
-        if (!OnCanvas(canvas)) {
-            return;
-        }
-        OnDrawTraversedBefore(canvas, viewPort, color);
-        OnDrawTraversed(canvas, viewPort, color);
-        OnDrawTraversedAfter(canvas, viewPort, color);
+  void Draw(RSCanvas &canvas, const Size &viewPort,
+            const std::optional<Color> &color) override {
+    // render composition on other svg tags
+    if (!OnCanvas(canvas)) {
+      return;
     }
+    OnDrawTraversedBefore(canvas, viewPort, color);
+    OnDrawTraversed(canvas, viewPort, color);
+    OnDrawTraversedAfter(canvas, viewPort, color);
+  }
 
 protected:
-    virtual void OnDrawTraversedBefore(RSCanvas& canvas, const Size& viewPort, const std::optional<Color>& color) {}
-    virtual void OnDrawTraversedAfter(RSCanvas& canvas, const Size& viewPort, const std::optional<Color>& color) {}
+  virtual void OnDrawTraversedBefore(RSCanvas &canvas, const Size &viewPort,
+                                     const std::optional<Color> &color) {}
+  virtual void OnDrawTraversedAfter(RSCanvas &canvas, const Size &viewPort,
+                                    const std::optional<Color> &color) {}
 
-    // mask/pattern/filter/clipPath
-    void InitHrefFlag()
-    {
-        hrefFill_ = true;
-        hrefRender_ = false;
-        passStyle_ = true;
-        inheritStyle_ = false;
-        drawTraversed_ = false;
-    }
+  // mask/pattern/filter/clipPath
+  void InitHrefFlag() {
+    hrefFill_ = true;
+    hrefRender_ = false;
+    passStyle_ = true;
+    inheritStyle_ = false;
+    drawTraversed_ = false;
+  }
 };
 
 } // namespace OHOS::Ace::NG

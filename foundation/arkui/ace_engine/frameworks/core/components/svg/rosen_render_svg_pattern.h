@@ -29,33 +29,34 @@
 namespace OHOS::Ace {
 
 class RosenRenderSvgPattern : public RenderSvgPattern {
-    DECLARE_ACE_TYPE(RosenRenderSvgPattern, RenderSvgPattern);
+  DECLARE_ACE_TYPE(RosenRenderSvgPattern, RenderSvgPattern);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 #ifndef USE_ROSEN_DRAWING
-    bool OnAsPaint(const Offset& offset, const Rect& paintRect, SkPaint& skPaint);
+  bool OnAsPaint(const Offset &offset, const Rect &paintRect, SkPaint &skPaint);
 #else
-    bool OnAsPaint(const Offset& offset, const Rect& paintRect, RSPen* rsPen, RSBrush* rsBrush);
+  bool OnAsPaint(const Offset &offset, const Rect &paintRect, RSPen *rsPen,
+                 RSBrush *rsBrush);
 #endif
 
 protected:
 #ifndef USE_ROSEN_DRAWING
-    bool FitAttribute(const Rect& paintRect, Rect& tileRect, SkMatrix& skMatrix4);
+  bool FitAttribute(const Rect &paintRect, Rect &tileRect, SkMatrix &skMatrix4);
 #else
-    bool FitAttribute(const Rect& paintRect, Rect& tileRect, RSMatrix& matrix4);
+  bool FitAttribute(const Rect &paintRect, Rect &tileRect, RSMatrix &matrix4);
 #endif
-    void FitRenderContext(RosenRenderContext& context, const Rect& patternRect);
+  void FitRenderContext(RosenRenderContext &context, const Rect &patternRect);
 
 private:
-    void ResetAttrOffset();
-    const Matrix4 GetTransform(const Rect& patternRect) const;
+  void ResetAttrOffset();
+  const Matrix4 GetTransform(const Rect &patternRect) const;
 
-    float scaleY_ = 1.0f;
-    float scaleX_ = 1.0f;
-    float scale_ = 1.0f;
-    float tx_ = 0.0f;
-    float ty_ = 0.0f;
+  float scaleY_ = 1.0f;
+  float scaleX_ = 1.0f;
+  float scale_ = 1.0f;
+  float tx_ = 0.0f;
+  float ty_ = 0.0f;
 };
 
 } // namespace OHOS::Ace

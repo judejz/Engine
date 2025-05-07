@@ -18,32 +18,30 @@
 #include "core/components_v2/water_flow/water_flow_item_component.h"
 
 namespace OHOS::Ace::V2 {
-RefPtr<RenderNode> RenderWaterFlowItem::Create()
-{
-    return AceType::MakeRefPtr<RenderWaterFlowItem>();
+RefPtr<RenderNode> RenderWaterFlowItem::Create() {
+  return AceType::MakeRefPtr<RenderWaterFlowItem>();
 }
 
-void RenderWaterFlowItem::Update(const RefPtr<Component>& component)
-{
-    const RefPtr<V2::WaterFlowItemComponent> flowItem = AceType::DynamicCast<V2::WaterFlowItemComponent>(component);
-    if (!flowItem) {
-        return;
-    }
-    MarkNeedLayout();
+void RenderWaterFlowItem::Update(const RefPtr<Component> &component) {
+  const RefPtr<V2::WaterFlowItemComponent> flowItem =
+      AceType::DynamicCast<V2::WaterFlowItemComponent>(component);
+  if (!flowItem) {
+    return;
+  }
+  MarkNeedLayout();
 }
 
-void RenderWaterFlowItem::PerformLayout()
-{
-    if (GetChildren().empty()) {
-        LOGE("RenderWaterFlowItem: no child found in RenderWaterFlowItem!");
-    } else {
-        auto child = GetChildren().front();
-        if (!child) {
-            return;
-        }
-        child->Layout(GetLayoutParam());
-        child->SetPosition(Offset::Zero());
-        SetLayoutSize(child->GetLayoutSize());
+void RenderWaterFlowItem::PerformLayout() {
+  if (GetChildren().empty()) {
+    LOGE("RenderWaterFlowItem: no child found in RenderWaterFlowItem!");
+  } else {
+    auto child = GetChildren().front();
+    if (!child) {
+      return;
     }
+    child->Layout(GetLayoutParam());
+    child->SetPosition(Offset::Zero());
+    SetLayoutSize(child->GetLayoutSize());
+  }
 }
 } // namespace OHOS::Ace::V2

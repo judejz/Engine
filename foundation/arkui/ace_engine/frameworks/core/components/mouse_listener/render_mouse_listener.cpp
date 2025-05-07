@@ -20,49 +20,49 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> RenderMouseListener::Create()
-{
-    return AceType::MakeRefPtr<RenderMouseListener>();
+RefPtr<RenderNode> RenderMouseListener::Create() {
+  return AceType::MakeRefPtr<RenderMouseListener>();
 }
 
-RenderMouseListener::RenderMouseListener() : recognizer_(AceType::MakeRefPtr<MouseRawRecognizer>()) {}
+RenderMouseListener::RenderMouseListener()
+    : recognizer_(AceType::MakeRefPtr<MouseRawRecognizer>()) {}
 
-void RenderMouseListener::Update(const RefPtr<Component>& component)
-{
-    auto mouseComponent = AceType::DynamicCast<MouseListenerComponent>(component);
-    ACE_DCHECK(mouseComponent);
-    SetOnMouse(AceAsyncEvent<void(const MouseEventInfo&)>::Create(mouseComponent->GetOnMouseId(), context_));
-    SetOnMouseHover(AceAsyncEvent<void()>::Create(mouseComponent->GetOnMouseHoverId(), context_));
-    SetOnMouseHoverExit(AceAsyncEvent<void()>::Create(mouseComponent->GetOnMouseHoverExitId(), context_));
-    // Ace 2.0
-    SetOnHover(mouseComponent->GetOnHoverId());
+void RenderMouseListener::Update(const RefPtr<Component> &component) {
+  auto mouseComponent = AceType::DynamicCast<MouseListenerComponent>(component);
+  ACE_DCHECK(mouseComponent);
+  SetOnMouse(AceAsyncEvent<void(const MouseEventInfo &)>::Create(
+      mouseComponent->GetOnMouseId(), context_));
+  SetOnMouseHover(AceAsyncEvent<void()>::Create(
+      mouseComponent->GetOnMouseHoverId(), context_));
+  SetOnMouseHoverExit(AceAsyncEvent<void()>::Create(
+      mouseComponent->GetOnMouseHoverExitId(), context_));
+  // Ace 2.0
+  SetOnHover(mouseComponent->GetOnHoverId());
 }
 
-void RenderMouseListener::OnMouseTestHit(const Offset& coordinateOffset, MouseRawResult& result)
-{
-    recognizer_->SetCoordinateOffset(coordinateOffset);
-    result.emplace_back(recognizer_);
+void RenderMouseListener::OnMouseTestHit(const Offset &coordinateOffset,
+                                         MouseRawResult &result) {
+  recognizer_->SetCoordinateOffset(coordinateOffset);
+  result.emplace_back(recognizer_);
 }
 
-void RenderMouseListener::HandleMouseHoverEvent(MouseState mouseState)
-{
-    if (recognizer_) {
-        recognizer_->HandleHoverEvent(mouseState);
+void RenderMouseListener::HandleMouseHoverEvent(MouseState mouseState) {
+  if (recognizer_) {
+    recognizer_->HandleHoverEvent(mouseState);
+  }
+}
+
+void RenderMouseListener::UpdateTouchRect() {
+  const auto &children = GetChildren();
+  for (auto iter = children.rbegin(); iter != children.rend(); ++iter) {
+    auto &child = *iter;
+    for (auto &rect : child->GetTouchRectList()) {
+      // unified coordinate system
+      Rect newRect = rect;
+      newRect.SetOffset(rect.GetOffset() + GetPaintRect().GetOffset());
+      touchRectList_.emplace_back(newRect);
     }
-}
-
-void RenderMouseListener::UpdateTouchRect()
-{
-    const auto& children = GetChildren();
-    for (auto iter = children.rbegin(); iter != children.rend(); ++iter) {
-        auto& child = *iter;
-        for (auto& rect : child->GetTouchRectList()) {
-            // unified coordinate system
-            Rect newRect = rect;
-            newRect.SetOffset(rect.GetOffset() + GetPaintRect().GetOffset());
-            touchRectList_.emplace_back(newRect);
-        }
-    }
+  }
 }
 
 } // namespace OHOS::Ace

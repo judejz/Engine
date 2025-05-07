@@ -72,743 +72,738 @@ const gid_t CHOWN_GROUP_ID = 1023;
 const mode_t MKDIR_RWX_USR_GRP_DIR = 0770;
 const mode_t MKDIR_RWX_USR_GRP_FILE = 0660;
 
-inline bool IsDirectory(const char *dirName)
-{
-    struct stat statInfo {};
-    if (stat(dirName, &statInfo) == 0) {
-        if (statInfo.st_mode & S_IFDIR) {
-            return true;
-        }
+inline bool IsDirectory(const char *dirName) {
+  struct stat statInfo {};
+  if (stat(dirName, &statInfo) == 0) {
+    if (statInfo.st_mode & S_IFDIR) {
+      return true;
     }
-    return false;
+  }
+  return false;
 }
 
+} // namespace
+
+void CameraCallback::PrepareCameraInput(
+    sptr<OHOS::CameraStandard::CaptureInput> InCamInput_) {
+  camInput_ = InCamInput_;
+  if (prepareEventListener_) {
+    prepareEventListener_();
+  }
+
+  int32_t ret = 0;
+  ret = PrepareCamera(false);
+  if (ret != ERR_OK) {
+    LOGE("Prepare Preview Failed");
+    return;
+  }
+}
+std::shared_ptr<Media::Recorder> CameraCallback::CreateRecorder() {
+  LOGI("Camera CreateRecorder start.");
+  int ret = 0;
+  Media::VideoSourceType videoSource = Media::VIDEO_SOURCE_SURFACE_ES;
+  Media::AudioSourceType audioSource = Media::AUDIO_MIC;
+  int32_t audioSourceId = 0;
+  int32_t videoSourceId = 0;
+  int32_t width = DEFAULT_WIDTH;
+  int32_t height = DEFAULT_HEIGHT;
+  Media::VideoCodecFormat encoder = Media::H264;
+
+  std::shared_ptr<Media::Recorder> recorder =
+      Media::RecorderFactory::CreateRecorder();
+  CHECK_NULL_RETURN(recorder, nullptr);
+  if ((ret = recorder->SetVideoSource(videoSource, videoSourceId)) != ERR_OK) {
+    LOGE("SetVideoSource failed. ret= %{private}d.", ret);
+    return nullptr;
+  }
+  if ((ret = recorder->SetAudioSource(audioSource, audioSourceId)) != ERR_OK) {
+    LOGE("SetAudioSource failed. ret= %{private}d.", ret);
+    return nullptr;
+  }
+  if ((ret = recorder->SetOutputFormat(Media::FORMAT_MPEG_4)) != ERR_OK) {
+    LOGE("SetOutputFormat failed. ret= %{private}d.", ret);
+    return nullptr;
+  }
+  if ((ret = recorder->SetVideoEncoder(videoSourceId, encoder)) != ERR_OK) {
+    LOGE("SetVideoEncoder failed. ret= %{private}d.", ret);
+    return nullptr;
+  }
+  if ((ret = recorder->SetVideoSize(videoSourceId, width, height)) != ERR_OK) {
+    LOGE("SetVideoSize failed. ret= %{private}d.", ret);
+    return nullptr;
+  }
+  if ((ret = recorder->SetVideoFrameRate(videoSourceId, FRAME_RATE)) !=
+      ERR_OK) {
+    LOGE("SetVideoFrameRate failed. ret= %{private}d.", ret);
+    return nullptr;
+  }
+  if ((ret = recorder->SetVideoEncodingBitRate(videoSourceId, RATE)) !=
+      ERR_OK) {
+    LOGE("SetVideoEncodingBitRate failed. ret= %{private}d.", ret);
+    return nullptr;
+  }
+  if ((ret = recorder->SetCaptureRate(videoSourceId, FPS)) != ERR_OK) {
+    LOGE("SetCaptureRate failed. ret= %{private}d.", ret);
+    return nullptr;
+  }
+  if ((ret = recorder->SetAudioEncoder(audioSourceId, Media::AAC_LC)) !=
+      ERR_OK) {
+    LOGE("SetAudioEncoder failed. ret= %{private}d.", ret);
+    return nullptr;
+  }
+  if ((ret = recorder->SetAudioSampleRate(audioSourceId, AUDIO_SAMPLE_RATE)) !=
+      ERR_OK) {
+    LOGE("SetAudioSampleRate failed. ret= %{private}d.", ret);
+    return nullptr;
+  }
+  if ((ret = recorder->SetAudioChannels(audioSourceId, AUDIO_CHANNEL_COUNT)) !=
+      ERR_OK) {
+    LOGE("SetAudioChannels failed. ret= %{private}d.", ret);
+    return nullptr;
+  }
+  if ((ret = recorder->SetAudioEncodingBitRate(
+           audioSourceId, AUDIO_ENCODING_BITRATE)) != ERR_OK) {
+    LOGE("SetAudioEncodingBitRate failed. ret= %{private}d.", ret);
+    return nullptr;
+  }
+  if ((ret = recorder->SetMaxDuration(MAX_DURATION)) != ERR_OK) { // 36000s=10h
+    LOGE("SetMaxDuration failed. ret= %{private}d.", ret);
+    return nullptr;
+  }
+  videoSourceId_ = videoSourceId;
+  LOGI("Camera CreateRecorder success.");
+  return recorder;
 }
 
-void CameraCallback::PrepareCameraInput(sptr<OHOS::CameraStandard::CaptureInput> InCamInput_)
-{
-    camInput_ = InCamInput_;
-    if (prepareEventListener_) {
-        prepareEventListener_();
-    }
-
-    int32_t ret = 0;
-    ret = PrepareCamera(false);
-    if (ret != ERR_OK) {
-        LOGE("Prepare Preview Failed");
-        return;
-    }
-}
-std::shared_ptr<Media::Recorder> CameraCallback::CreateRecorder()
-{
-    LOGI("Camera CreateRecorder start.");
-    int ret = 0;
-    Media::VideoSourceType videoSource = Media::VIDEO_SOURCE_SURFACE_ES;
-    Media::AudioSourceType audioSource = Media::AUDIO_MIC;
-    int32_t audioSourceId = 0;
-    int32_t videoSourceId = 0;
-    int32_t width = DEFAULT_WIDTH;
-    int32_t height = DEFAULT_HEIGHT;
-    Media::VideoCodecFormat encoder = Media::H264;
-
-    std::shared_ptr<Media::Recorder> recorder = Media::RecorderFactory::CreateRecorder();
-    CHECK_NULL_RETURN(recorder, nullptr);
-    if ((ret = recorder->SetVideoSource(videoSource, videoSourceId)) != ERR_OK) {
-        LOGE("SetVideoSource failed. ret= %{private}d.", ret);
-        return nullptr;
-    }
-    if ((ret = recorder->SetAudioSource(audioSource, audioSourceId)) != ERR_OK) {
-        LOGE("SetAudioSource failed. ret= %{private}d.", ret);
-        return nullptr;
-    }
-    if ((ret = recorder->SetOutputFormat(Media::FORMAT_MPEG_4)) != ERR_OK) {
-        LOGE("SetOutputFormat failed. ret= %{private}d.", ret);
-        return nullptr;
-    }
-    if ((ret = recorder->SetVideoEncoder(videoSourceId, encoder)) != ERR_OK) {
-        LOGE("SetVideoEncoder failed. ret= %{private}d.", ret);
-        return nullptr;
-    }
-    if ((ret = recorder->SetVideoSize(videoSourceId, width, height)) != ERR_OK) {
-        LOGE("SetVideoSize failed. ret= %{private}d.", ret);
-        return nullptr;
-    }
-    if ((ret = recorder->SetVideoFrameRate(videoSourceId, FRAME_RATE)) != ERR_OK) {
-        LOGE("SetVideoFrameRate failed. ret= %{private}d.", ret);
-        return nullptr;
-    }
-    if ((ret = recorder->SetVideoEncodingBitRate(videoSourceId, RATE)) != ERR_OK) {
-        LOGE("SetVideoEncodingBitRate failed. ret= %{private}d.", ret);
-        return nullptr;
-    }
-    if ((ret = recorder->SetCaptureRate(videoSourceId, FPS)) != ERR_OK) {
-        LOGE("SetCaptureRate failed. ret= %{private}d.", ret);
-        return nullptr;
-    }
-    if ((ret = recorder->SetAudioEncoder(audioSourceId, Media::AAC_LC)) != ERR_OK) {
-        LOGE("SetAudioEncoder failed. ret= %{private}d.", ret);
-        return nullptr;
-    }
-    if ((ret = recorder->SetAudioSampleRate(audioSourceId, AUDIO_SAMPLE_RATE)) != ERR_OK) {
-        LOGE("SetAudioSampleRate failed. ret= %{private}d.", ret);
-        return nullptr;
-    }
-    if ((ret = recorder->SetAudioChannels(audioSourceId, AUDIO_CHANNEL_COUNT)) != ERR_OK) {
-        LOGE("SetAudioChannels failed. ret= %{private}d.", ret);
-        return nullptr;
-    }
-    if ((ret = recorder->SetAudioEncodingBitRate(audioSourceId, AUDIO_ENCODING_BITRATE)) != ERR_OK) {
-        LOGE("SetAudioEncodingBitRate failed. ret= %{private}d.", ret);
-        return nullptr;
-    }
-    if ((ret = recorder->SetMaxDuration(MAX_DURATION)) != ERR_OK) { // 36000s=10h
-        LOGE("SetMaxDuration failed. ret= %{private}d.", ret);
-        return nullptr;
-    }
-    videoSourceId_ = videoSourceId;
-    LOGI("Camera CreateRecorder success.");
-    return recorder;
+int CameraCallback::PrepareRecorder() {
+  LOGI("Camera PrepareRecorder.");
+  if (recorder_ == nullptr) {
+    recorder_ = CreateRecorder();
+  }
+  if (recorder_ == nullptr) {
+    LOGE("Camera: Recorder not available.");
+    return -1;
+  }
+  return ERR_OK;
 }
 
-int CameraCallback::PrepareRecorder()
-{
-    LOGI("Camera PrepareRecorder.");
-    if (recorder_ == nullptr) {
-        recorder_ = CreateRecorder();
-    }
-    if (recorder_ == nullptr) {
-        LOGE("Camera: Recorder not available.");
-        return -1;
-    }
-    return ERR_OK;
+void CameraCallback::CloseRecorder() {
+  if (videoOutput_ != nullptr) {
+    ((sptr<OHOS::CameraStandard::VideoOutput> &)(videoOutput_))->Stop();
+    ((sptr<OHOS::CameraStandard::VideoOutput> &)(videoOutput_))->Release();
+    videoOutput_ = nullptr;
+  }
+  if (recorder_ != nullptr) {
+    recorder_->Stop(false);
+    recorder_->Release();
+    recorder_ = nullptr;
+  }
 }
 
-void CameraCallback::CloseRecorder()
-{
-    if (videoOutput_ != nullptr) {
-        ((sptr<OHOS::CameraStandard::VideoOutput> &)(videoOutput_))->Stop();
-        ((sptr<OHOS::CameraStandard::VideoOutput> &)(videoOutput_))->Release();
-        videoOutput_ = nullptr;
-    }
-    if (recorder_ != nullptr) {
-        recorder_->Stop(false);
-        recorder_->Release();
-        recorder_ = nullptr;
-    }
-}
-
-sptr<Surface> CameraCallback::createSubWindowSurface()
-{
+sptr<Surface> CameraCallback::createSubWindowSurface() {
 #ifdef ENABLE_ROSEN_BACKEND
-    // create surface for rosen backend.
-    auto renderNode = renderNode_.Upgrade();
-    if (!renderNode) {
-        return nullptr;
-    }
-    auto rosenTexture = AceType::DynamicCast<RosenRenderTexture>(renderNode);
-    if (!rosenTexture) {
-        return nullptr;
-    }
-    previewSurface_ = rosenTexture->GetSurface();
+  // create surface for rosen backend.
+  auto renderNode = renderNode_.Upgrade();
+  if (!renderNode) {
+    return nullptr;
+  }
+  auto rosenTexture = AceType::DynamicCast<RosenRenderTexture>(renderNode);
+  if (!rosenTexture) {
+    return nullptr;
+  }
+  previewSurface_ = rosenTexture->GetSurface();
 #else
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("Camera:fail to get context to create Camera");
-        return nullptr;
-    }
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("Camera:fail to get context to create Camera");
+    return nullptr;
+  }
 #endif
 
-    if (previewSurface_ == nullptr) {
-        LOGE("create surface fail.");
-        return nullptr;
-    }
+  if (previewSurface_ == nullptr) {
+    LOGE("create surface fail.");
+    return nullptr;
+  }
 
-    previewSurface_->SetUserData(SURFACE_STRIDE_ALIGNMENT, std::to_string(SURFACE_STRIDE_ALIGNMENT_VAL));
-    previewSurface_->SetUserData(SURFACE_FORMAT, std::to_string(PIXEL_FMT_RGBA_8888));
-    previewSurface_->SetUserData(CameraStandard::CameraManager::surfaceFormat,
-                                 std::to_string(OHOS_CAMERA_FORMAT_RGBA_8888));
-    previewSurface_->SetUserData(SURFACE_WIDTH, std::to_string(PREVIEW_SURFACE_WIDTH));
-    previewSurface_->SetUserData(SURFACE_HEIGHT, std::to_string(PREVIEW_SURFACE_HEIGHT));
-    previewSurface_->SetUserData(REGION_WIDTH, std::to_string(windowSize_.Width()));
-    previewSurface_->SetUserData(REGION_HEIGHT, std::to_string(windowSize_.Height()));
-    previewSurface_->SetUserData(REGION_POSITION_X, std::to_string(windowOffset_.GetX()));
-    previewSurface_->SetUserData(REGION_POSITION_Y, std::to_string(windowOffset_.GetY()));
-    return previewSurface_;
+  previewSurface_->SetUserData(SURFACE_STRIDE_ALIGNMENT,
+                               std::to_string(SURFACE_STRIDE_ALIGNMENT_VAL));
+  previewSurface_->SetUserData(SURFACE_FORMAT,
+                               std::to_string(PIXEL_FMT_RGBA_8888));
+  previewSurface_->SetUserData(CameraStandard::CameraManager::surfaceFormat,
+                               std::to_string(OHOS_CAMERA_FORMAT_RGBA_8888));
+  previewSurface_->SetUserData(SURFACE_WIDTH,
+                               std::to_string(PREVIEW_SURFACE_WIDTH));
+  previewSurface_->SetUserData(SURFACE_HEIGHT,
+                               std::to_string(PREVIEW_SURFACE_HEIGHT));
+  previewSurface_->SetUserData(REGION_WIDTH,
+                               std::to_string(windowSize_.Width()));
+  previewSurface_->SetUserData(REGION_HEIGHT,
+                               std::to_string(windowSize_.Height()));
+  previewSurface_->SetUserData(REGION_POSITION_X,
+                               std::to_string(windowOffset_.GetX()));
+  previewSurface_->SetUserData(REGION_POSITION_Y,
+                               std::to_string(windowOffset_.GetY()));
+  return previewSurface_;
 }
 
-void CameraCallback::OnFirstBufferAvailable()
-{
-    if (hasMarkWhole_) {
-        return;
-    }
-    LOGI("CameraCallback:OnFirstBufferAvailable first MarkWhole.");
-    MarkWhole();
-    hasMarkWhole_ = true;
+void CameraCallback::OnFirstBufferAvailable() {
+  if (hasMarkWhole_) {
+    return;
+  }
+  LOGI("CameraCallback:OnFirstBufferAvailable first MarkWhole.");
+  MarkWhole();
+  hasMarkWhole_ = true;
 }
 
-void CameraCallback::MarkWhole()
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("Camera:fail to get context to create Camera");
-        return;
-    }
+void CameraCallback::MarkWhole() {
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("Camera:fail to get context to create Camera");
+    return;
+  }
 
-    context->SetClipHole(layoutOffset_.GetX(), layoutOffset_.GetY(), layoutSize_.Width(), layoutSize_.Height());
-    auto renderNode = renderNode_.Upgrade();
-    if (renderNode) {
-        renderNode->SetHasSubWindow(true);
-    }
-    RenderNode::MarkWholeRender(renderNode_, true);
-    LOGI("CameraCallback:MarkWhole success.");
+  context->SetClipHole(layoutOffset_.GetX(), layoutOffset_.GetY(),
+                       layoutSize_.Width(), layoutSize_.Height());
+  auto renderNode = renderNode_.Upgrade();
+  if (renderNode) {
+    renderNode->SetHasSubWindow(true);
+  }
+  RenderNode::MarkWholeRender(renderNode_, true);
+  LOGI("CameraCallback:MarkWhole success.");
 }
 
-void CameraCallback::SetLayoutOffset(double x, double y)
-{
-    layoutOffset_.SetX(x);
-    layoutOffset_.SetY(y);
+void CameraCallback::SetLayoutOffset(double x, double y) {
+  layoutOffset_.SetX(x);
+  layoutOffset_.SetY(y);
 }
 
-int32_t CameraCallback::PreparePhoto(sptr<OHOS::CameraStandard::CameraManager> camManagerObj)
-{
-    int32_t intResult = 0;
-    captureConsumerSurface_ = IConsumerSurface::Create();
-    if (captureConsumerSurface_ == nullptr) {
-        LOGE("Camera CreateSurface failed.");
-        return -1;
-    }
-    captureConsumerSurface_->SetDefaultWidthAndHeight(PHOTO_SURFACE_WIDTH, PHOTO_SURFACE_HEIGHT);
-    captureConsumerSurface_->SetUserData(CameraStandard::CameraManager::surfaceFormat,
-                                         std::to_string(OHOS_CAMERA_FORMAT_JPEG));
-    if (photoListener_ == nullptr) {
-        photoListener_ = new CaptureListener(this);
-    }
-    captureConsumerSurface_->RegisterConsumerListener(photoListener_);
-    sptr<IBufferProducer> bp = captureConsumerSurface_->GetProducer();
-    photoOutput_ = camManagerObj->CreatePhotoOutput(bp);
-    if (photoOutput_ == nullptr) {
-        LOGE("Failed to create PhotoOutput");
-        return -1;
-    }
-    intResult = capSession_->AddOutput(photoOutput_);
-    if (intResult != 0) {
-        LOGE("Failed to Add output to session");
-        return intResult;
-    }
+int32_t CameraCallback::PreparePhoto(
+    sptr<OHOS::CameraStandard::CameraManager> camManagerObj) {
+  int32_t intResult = 0;
+  captureConsumerSurface_ = IConsumerSurface::Create();
+  if (captureConsumerSurface_ == nullptr) {
+    LOGE("Camera CreateSurface failed.");
+    return -1;
+  }
+  captureConsumerSurface_->SetDefaultWidthAndHeight(PHOTO_SURFACE_WIDTH,
+                                                    PHOTO_SURFACE_HEIGHT);
+  captureConsumerSurface_->SetUserData(
+      CameraStandard::CameraManager::surfaceFormat,
+      std::to_string(OHOS_CAMERA_FORMAT_JPEG));
+  if (photoListener_ == nullptr) {
+    photoListener_ = new CaptureListener(this);
+  }
+  captureConsumerSurface_->RegisterConsumerListener(photoListener_);
+  sptr<IBufferProducer> bp = captureConsumerSurface_->GetProducer();
+  photoOutput_ = camManagerObj->CreatePhotoOutput(bp);
+  if (photoOutput_ == nullptr) {
+    LOGE("Failed to create PhotoOutput");
+    return -1;
+  }
+  intResult = capSession_->AddOutput(photoOutput_);
+  if (intResult != 0) {
+    LOGE("Failed to Add output to session");
+    return intResult;
+  }
 
-    std::string cacheFilePath = ImageFileCache::GetInstance().GetImageCacheFilePath();
-    if (cacheFilePath.empty()) {
-        cacheFilePath = DEFAULT_CATCH_PATH;
-    }
-    cacheFilePath_ = cacheFilePath;
-    MakeDir(cacheFilePath_);
-    return 0;
+  std::string cacheFilePath =
+      ImageFileCache::GetInstance().GetImageCacheFilePath();
+  if (cacheFilePath.empty()) {
+    cacheFilePath = DEFAULT_CATCH_PATH;
+  }
+  cacheFilePath_ = cacheFilePath;
+  MakeDir(cacheFilePath_);
+  return 0;
 }
 
-void CameraCallback::MakeDir(const std::string& path)
-{
-    LOGI("Camera MakeDir: %{public}s.", path.c_str());
-    if (IsDirectory(path.c_str())) {
-        LOGE("Camera MakeDir: It's already a directory, %{public}s.", path.c_str());
-        return;
-    }
+void CameraCallback::MakeDir(const std::string &path) {
+  LOGI("Camera MakeDir: %{public}s.", path.c_str());
+  if (IsDirectory(path.c_str())) {
+    LOGE("Camera MakeDir: It's already a directory, %{public}s.", path.c_str());
+    return;
+  }
 
-    if (mkdir(path.c_str(), MKDIR_RWX_USR_GRP_DIR) != -1) {
-        chown(path.c_str(), CHOWN_OWNER_ID, CHOWN_GROUP_ID);
-        if (chmod(path.c_str(), MKDIR_RWX_USR_GRP_DIR) == -1) {
-            LOGE("chmod failed for the newly created directory");
-        }
+  if (mkdir(path.c_str(), MKDIR_RWX_USR_GRP_DIR) != -1) {
+    chown(path.c_str(), CHOWN_OWNER_ID, CHOWN_GROUP_ID);
+    if (chmod(path.c_str(), MKDIR_RWX_USR_GRP_DIR) == -1) {
+      LOGE("chmod failed for the newly created directory");
     }
-    LOGI("Camera MakeDir: success %{public}s.", path.c_str());
+  }
+  LOGI("Camera MakeDir: success %{public}s.", path.c_str());
 }
 
-int32_t CameraCallback::PrepareVideo(sptr<OHOS::CameraStandard::CameraManager> camManagerObj)
-{
-    int ret = PrepareRecorder();
-    if (ret != ERR_OK) {
-        LOGE("Camera PrepareRecorder failed.");
-        return -1;
-    }
+int32_t CameraCallback::PrepareVideo(
+    sptr<OHOS::CameraStandard::CameraManager> camManagerObj) {
+  int ret = PrepareRecorder();
+  if (ret != ERR_OK) {
+    LOGE("Camera PrepareRecorder failed.");
+    return -1;
+  }
 
-    MakeDir(DEFAULT_CATCH_PATH);
-    // need use fd not path
-    ret = recorder_->Prepare();
-    if (ret != ERR_OK) {
-        LOGE("Prepare failed. ret= %{private}d", ret);
-        return -1;
-    }
-    sptr<Surface> recorderSurface = (recorder_->GetSurface(videoSourceId_));
-    recorderSurface->SetUserData(CameraStandard::CameraManager::surfaceFormat,
-                                 std::to_string(OHOS_CAMERA_FORMAT_RGBA_8888));
-    videoOutput_ = camManagerObj->CreateVideoOutput(recorderSurface);
-    if (videoOutput_ == nullptr) {
-        LOGE("Create Video Output Failed");
-        return -1;
-    }
-    int intResult = 0;
-    intResult = capSession_->AddOutput(videoOutput_);
-    if (intResult != 0) {
-        LOGE("Failed to add Video Output");
-        return -1;
-    }
+  MakeDir(DEFAULT_CATCH_PATH);
+  // need use fd not path
+  ret = recorder_->Prepare();
+  if (ret != ERR_OK) {
+    LOGE("Prepare failed. ret= %{private}d", ret);
+    return -1;
+  }
+  sptr<Surface> recorderSurface = (recorder_->GetSurface(videoSourceId_));
+  recorderSurface->SetUserData(CameraStandard::CameraManager::surfaceFormat,
+                               std::to_string(OHOS_CAMERA_FORMAT_RGBA_8888));
+  videoOutput_ = camManagerObj->CreateVideoOutput(recorderSurface);
+  if (videoOutput_ == nullptr) {
+    LOGE("Create Video Output Failed");
+    return -1;
+  }
+  int intResult = 0;
+  intResult = capSession_->AddOutput(videoOutput_);
+  if (intResult != 0) {
+    LOGE("Failed to add Video Output");
+    return -1;
+  }
 
-    return 0;
+  return 0;
 }
 
-int32_t CameraCallback::PrepareCamera(bool bIsRecorder)
-{
-    if (camInput_ == nullptr) {
-        LOGE("Prepare Camera: camInput is not Init Succeeded and wait.");
-        return -1;
-    }
+int32_t CameraCallback::PrepareCamera(bool bIsRecorder) {
+  if (camInput_ == nullptr) {
+    LOGE("Prepare Camera: camInput is not Init Succeeded and wait.");
+    return -1;
+  }
 
 #ifndef ENABLE_ROSEN_BACKEND
-    if (!sizeInitSucceeded_ || !offsetInitSucceeded_) {
-        LOGE("Prepare Camera: size or offset is not Init Succeeded and wait, %{public}d, %{public}d.",
-            sizeInitSucceeded_, offsetInitSucceeded_);
-        return -1;
-    }
+  if (!sizeInitSucceeded_ || !offsetInitSucceeded_) {
+    LOGE("Prepare Camera: size or offset is not Init Succeeded and wait, "
+         "%{public}d, %{public}d.",
+         sizeInitSucceeded_, offsetInitSucceeded_);
+    return -1;
+  }
 #endif
 
-    int32_t intResult = 0;
-    sptr<OHOS::Surface> surface = nullptr;
-    LOGI("Prepare Camera start.");
+  int32_t intResult = 0;
+  sptr<OHOS::Surface> surface = nullptr;
+  LOGI("Prepare Camera start.");
 
-    sptr<OHOS::CameraStandard::CameraManager> camManagerObj = OHOS::CameraStandard::CameraManager::GetInstance();
+  sptr<OHOS::CameraStandard::CameraManager> camManagerObj =
+      OHOS::CameraStandard::CameraManager::GetInstance();
+  if (capSession_ != nullptr) {
+    LOGI("Recreating the Session");
+    Stop(true);
+    hasCallPreView_ = true;
+  }
+  capSession_ = camManagerObj->CreateCaptureSession();
+  if (capSession_ == nullptr) {
+    LOGE("CameraCallback: Create was not Proper, capSession is null!");
+    return -1;
+  }
+  capSession_->BeginConfig();
+  intResult = capSession_->AddInput(camInput_);
+  if (intResult != 0) {
+    LOGE("AddInput Failed!");
+    return -1;
+  }
+  surface = createSubWindowSurface();
+  if (surface == nullptr) {
+    LOGE("Preview surface is null");
+    return -1;
+  }
+  LOGI("Preview surface width: %{public}d, height: %{public}d",
+       surface->GetDefaultWidth(), surface->GetDefaultHeight());
+  previewOutput_ = camManagerObj->CreateCustomPreviewOutput(
+      surface, PREVIEW_SURFACE_WIDTH, PREVIEW_SURFACE_HEIGHT);
+  if (previewOutput_ == nullptr) {
+    LOGE("Failed to create PreviewOutput");
+    return -1;
+  }
+  intResult = capSession_->AddOutput(previewOutput_);
+  if (intResult != 0) {
+    LOGE("Failed to Add Preview Output");
+    return -1;
+  }
+  if (!bIsRecorder) {
+    intResult = PreparePhoto(camManagerObj);
+    if (intResult != 0) {
+      LOGE("Failed to Prepare Photo");
+      return -1;
+    }
+    PreviousReadyMode_ = ReadyMode::PHOTO;
+  } else {
+    intResult = PrepareVideo(camManagerObj);
+    if (intResult != 0) {
+      LOGE("Failed to Prepare Video");
+      return -1;
+    }
+    PreviousReadyMode_ = ReadyMode::VIDEO;
+  }
+  intResult = capSession_->CommitConfig();
+  if (intResult != 0) {
+    LOGE("Failed to Commit config");
+    return -1;
+  }
+  isReady_ = true;
+  if (hasCallPreView_) {
+    LOGE("StartPreview is already called, so initiating preview once camera is "
+         "ready");
+    StartPreview();
+  }
+
+  LOGI("Prepare Camera end.");
+  return 0;
+}
+
+void CameraCallback::StartPreview() {
+  LOGI("CameraCallback::StartPreview() is called!");
+  int intResult = 0;
+  if (!isReady_) {
+    LOGE("Not ready for StartPreview.");
+    hasCallPreView_ = true;
+    return;
+  }
+
+  LOGI("Camera StartPreview.");
+
+  if (previewState_ == State::STATE_RUNNING) {
+    LOGE("Camera is already previewing.");
+    return;
+  }
+
+  intResult = capSession_->Start();
+  if (intResult != 0) {
+    LOGE("Camera::Start Capture Session Failed");
+    return;
+  }
+  previewState_ = State::STATE_RUNNING;
+  hasCallPreView_ = false;
+  LOGI("Camera start preview succeed.");
+}
+
+void CameraCallback::StartRecord() {
+  LOGI("Camera Record start.");
+  int ret = 0;
+  if (recordState_ == State::STATE_RUNNING) {
+    LOGE("Camera is already recording.");
+    return;
+  }
+  LOGI("Prepare Recorder Start");
+  ret = PrepareCamera(true);
+  if (ret != ERR_OK) {
+    LOGE("Prepare Recording Failed");
+    onRecord(false, NULL_STRING);
+    return;
+  }
+
+  LOGI("Video Output Start");
+  ((sptr<OHOS::CameraStandard::VideoOutput> &)(videoOutput_))->Start();
+  LOGI("Recorder Start");
+  ret = recorder_->Start();
+  if (ret != ERR_OK) {
+    LOGE("recorder start failed. ret= %{private}d", ret);
+    onRecord(false, NULL_STRING);
+    return;
+  }
+
+  recordState_ = State::STATE_RUNNING;
+  LOGI("Camera start recording succeed.");
+}
+
+void CameraCallback::Capture(Size photoSize) {
+  LOGI("Camera capture start.");
+  int32_t intResult = 0;
+  if (PreviousReadyMode_ != PHOTO) {
+    LOGI("Photo was not prepared, so need to prepare");
+    intResult = PrepareCamera(false);
+    if (intResult != 0) {
+      LOGE("Prepare Camera Failed");
+      return;
+    }
+  }
+
+  if (!isReady_ || (photoOutput_ == nullptr)) {
+    LOGE("Camera is not ready for Take Photo");
+    return;
+  }
+
+  intResult =
+      ((sptr<OHOS::CameraStandard::PhotoOutput> &)(photoOutput_))->Capture();
+  if (intResult != 0) {
+    LOGE("Capture Photo Failed");
+    return;
+  }
+  hasCallPhoto_ = true;
+  LOGI("Camera capture end.");
+}
+
+void CameraCallback::Release() {
+  LOGI("CameraCallback: Release start.");
+  if (capSession_ != nullptr) {
+    capSession_->Release();
+    capSession_ = nullptr;
+  }
+  PreviousReadyMode_ = ReadyMode::NONE;
+  LOGI("CameraCallback: Release end.");
+}
+
+void CameraCallback::Stop(bool isClosePreView) {
+  CloseRecorder();
+  bool isSuccess = false;
+  if (recordState_ == State::STATE_RUNNING) {
+    isSuccess = true;
+  }
+
+  PreviousReadyMode_ = ReadyMode::NONE;
+  recordState_ = State::STATE_IDLE;
+  if (isClosePreView) {
     if (capSession_ != nullptr) {
-        LOGI("Recreating the Session");
-        Stop(true);
-        hasCallPreView_ = true;
+      capSession_->Stop();
     }
-    capSession_ = camManagerObj->CreateCaptureSession();
-    if (capSession_ == nullptr) {
-        LOGE("CameraCallback: Create was not Proper, capSession is null!");
-        return -1;
-    }
-    capSession_->BeginConfig();
-    intResult = capSession_->AddInput(camInput_);
-    if (intResult != 0) {
-        LOGE("AddInput Failed!");
-        return -1;
-    }
-    surface = createSubWindowSurface();
-    if (surface == nullptr) {
-        LOGE("Preview surface is null");
-        return -1;
-    }
-    LOGI("Preview surface width: %{public}d, height: %{public}d", surface->GetDefaultWidth(),
-        surface->GetDefaultHeight());
-    previewOutput_ = camManagerObj->CreateCustomPreviewOutput(surface, PREVIEW_SURFACE_WIDTH,
-                                                              PREVIEW_SURFACE_HEIGHT);
-    if (previewOutput_ == nullptr) {
-        LOGE("Failed to create PreviewOutput");
-        return -1;
-    }
-    intResult = capSession_->AddOutput(previewOutput_);
-    if (intResult != 0) {
-        LOGE("Failed to Add Preview Output");
-        return -1;
-    }
-    if (!bIsRecorder) {
-        intResult = PreparePhoto(camManagerObj);
-        if (intResult != 0) {
-            LOGE("Failed to Prepare Photo");
-            return -1;
-        }
-        PreviousReadyMode_ = ReadyMode::PHOTO;
-    } else {
-        intResult = PrepareVideo(camManagerObj);
-        if (intResult != 0) {
-            LOGE("Failed to Prepare Video");
-            return -1;
-        }
-        PreviousReadyMode_ = ReadyMode::VIDEO;
-    }
-    intResult = capSession_->CommitConfig();
-    if (intResult != 0) {
-        LOGE("Failed to Commit config");
-        return -1;
-    }
-    isReady_ = true;
-    if (hasCallPreView_) {
-        LOGE("StartPreview is already called, so initiating preview once camera is ready");
-        StartPreview();
-    }
+    previewState_ = State::STATE_IDLE;
+    isReady_ = false;
+    Release();
+  }
 
-    LOGI("Prepare Camera end.");
-    return 0;
+  if (isSuccess) {
+    onRecord(true, DEFAULT_CATCH_PATH);
+  }
 }
 
-void CameraCallback::StartPreview()
-{
-    LOGI("CameraCallback::StartPreview() is called!");
-    int intResult = 0;
-    if (!isReady_) {
-        LOGE("Not ready for StartPreview.");
-        hasCallPreView_ = true;
-        return;
-    }
-
-    LOGI("Camera StartPreview.");
-
-    if (previewState_ == State::STATE_RUNNING) {
-        LOGE("Camera is already previewing.");
-        return;
-    }
-
-    intResult = capSession_->Start();
-    if (intResult != 0) {
-        LOGE("Camera::Start Capture Session Failed");
-        return;
-    }
-    previewState_ = State::STATE_RUNNING;
-    hasCallPreView_ = false;
-    LOGI("Camera start preview succeed.");
+void CameraCallback::AddTakePhotoListener(TakePhotoListener &&listener) {
+  takePhotoListener_ = std::move(listener);
 }
 
-void CameraCallback::StartRecord()
-{
-    LOGI("Camera Record start.");
-    int ret = 0;
-    if (recordState_ == State::STATE_RUNNING) {
-        LOGE("Camera is already recording.");
-        return;
-    }
-    LOGI("Prepare Recorder Start");
-    ret = PrepareCamera(true);
-    if (ret != ERR_OK) {
-        LOGE("Prepare Recording Failed");
-        onRecord(false, NULL_STRING);
-        return;
-    }
-
-    LOGI("Video Output Start");
-    ((sptr<OHOS::CameraStandard::VideoOutput> &)(videoOutput_))->Start();
-    LOGI("Recorder Start");
-    ret = recorder_->Start();
-    if (ret != ERR_OK) {
-        LOGE("recorder start failed. ret= %{private}d", ret);
-        onRecord(false, NULL_STRING);
-        return;
-    }
-
-    recordState_ = State::STATE_RUNNING;
-    LOGI("Camera start recording succeed.");
+void CameraCallback::AddErrorListener(ErrorListener &&listener) {
+  onErrorListener_ = std::move(listener);
 }
 
-void CameraCallback::Capture(Size photoSize)
-{
-    LOGI("Camera capture start.");
-    int32_t intResult = 0;
-    if (PreviousReadyMode_ != PHOTO) {
-        LOGI("Photo was not prepared, so need to prepare");
-        intResult = PrepareCamera(false);
-        if (intResult != 0) {
-            LOGE("Prepare Camera Failed");
-            return;
-        }
-    }
-
-    if (!isReady_ || (photoOutput_ == nullptr)) {
-        LOGE("Camera is not ready for Take Photo");
-        return;
-    }
-
-    intResult = ((sptr<OHOS::CameraStandard::PhotoOutput> &)(photoOutput_))->Capture();
-    if (intResult != 0) {
-        LOGE("Capture Photo Failed");
-        return;
-    }
-    hasCallPhoto_ = true;
-    LOGI("Camera capture end.");
+void CameraCallback::AddRecordListener(RecordListener &&listener) {
+  onRecordListener_ = std::move(listener);
 }
 
-void CameraCallback::Release()
-{
-    LOGI("CameraCallback: Release start.");
-    if (capSession_ != nullptr) {
-        capSession_->Release();
-        capSession_ = nullptr;
-    }
-    PreviousReadyMode_ = ReadyMode::NONE;
-    LOGI("CameraCallback: Release end.");
+void CameraCallback::onError() {
+  if (onErrorListener_) {
+    onErrorListener_(NULL_STRING, NULL_STRING);
+  }
 }
 
-void CameraCallback::Stop(bool isClosePreView)
-{
-    CloseRecorder();
-    bool isSuccess = false;
-    if (recordState_ == State::STATE_RUNNING) {
-        isSuccess = true;
-    }
+void CameraCallback::onRecord(bool isSucces, std::string info) {
+  LOGI("CameraCallback: onRecord callback.");
+  if (!onRecordListener_) {
+    return;
+  }
 
-    PreviousReadyMode_ = ReadyMode::NONE;
-    recordState_ = State::STATE_IDLE;
-    if (isClosePreView) {
-        if (capSession_ != nullptr) {
-            capSession_->Stop();
-        }
-        previewState_ = State::STATE_IDLE;
-        isReady_ = false;
-        Release();
-    }
-
-    if (isSuccess) {
-        onRecord(true, DEFAULT_CATCH_PATH);
-    }
+  std::map<std::string, std::string> result;
+  if (isSucces) {
+    result[IS_SUCCESS] = "1";
+    result[PHOTO_PATH] = info;
+  } else {
+    result[IS_SUCCESS] = "0";
+    result[ERROR_CODE] = info;
+  }
+  onRecordListener_(result);
 }
 
-void CameraCallback::AddTakePhotoListener(TakePhotoListener&& listener)
-{
-    takePhotoListener_ = std::move(listener);
+void CameraCallback::OnCameraSizeChange(double width, double height) {
+  if (sizeInitSucceeded_) {
+    LOGE("Camera::CameraCallback: size has Init Succeeded.");
+    return;
+  }
+
+  windowSize_.SetWidth(width);
+  windowSize_.SetHeight(height);
+  sizeInitSucceeded_ = true;
+  LOGI("CameraCallback::OnCameraSizeChange success: %{public}lf  %{public}lf.",
+       width, height);
+  PrepareCamera(false);
 }
 
-void CameraCallback::AddErrorListener(ErrorListener&& listener)
-{
-    onErrorListener_ = std::move(listener);
-}
+void CameraCallback::OnCameraOffsetChange(double x, double y) {
+  bool isIllegalOffset = GreatNotEqual(x + windowSize_.Width(), 0.0) ||
+                         GreatNotEqual(y + windowSize_.Height(), 0.0);
+  if (isIllegalOffset) {
+    LOGE("CameraCallback::OnCameraOffsetChange: valid offset(%{public}lf, "
+         "%{public}lf).",
+         x, y);
+    return;
+  }
 
-void CameraCallback::AddRecordListener(RecordListener&& listener)
-{
-    onRecordListener_ = std::move(listener);
-}
+  windowOffset_.SetX(x);
+  windowOffset_.SetY(y);
 
-void CameraCallback::onError()
-{
-    if (onErrorListener_) {
-        onErrorListener_(NULL_STRING, NULL_STRING);
-    }
-}
-
-void CameraCallback::onRecord(bool isSucces, std::string info)
-{
-    LOGI("CameraCallback: onRecord callback.");
-    if (!onRecordListener_) {
-        return;
-    }
-
-    std::map<std::string, std::string> result;
-    if (isSucces) {
-        result[IS_SUCCESS] = "1";
-        result[PHOTO_PATH] = info;
-    } else {
-        result[IS_SUCCESS] = "0";
-        result[ERROR_CODE] = info;
-    }
-    onRecordListener_(result);
-}
-
-void CameraCallback::OnCameraSizeChange(double width, double height)
-{
-    if (sizeInitSucceeded_) {
-        LOGE("Camera::CameraCallback: size has Init Succeeded.");
-        return;
-    }
-
-    windowSize_.SetWidth(width);
-    windowSize_.SetHeight(height);
-    sizeInitSucceeded_ = true;
-    LOGI("CameraCallback::OnCameraSizeChange success: %{public}lf  %{public}lf.", width, height);
+  LOGI(
+      "CameraCallback::OnCameraOffsetChange success: %{public}lf  %{public}lf.",
+      x, y);
+  if (!offsetInitSucceeded_) {
+    offsetInitSucceeded_ = true;
     PrepareCamera(false);
+  }
 }
 
-void CameraCallback::OnCameraOffsetChange(double x, double y)
-{
-    bool isIllegalOffset = GreatNotEqual(x + windowSize_.Width(), 0.0)
-                    || GreatNotEqual(y + windowSize_.Height(), 0.0);
-    if (isIllegalOffset) {
-        LOGE("CameraCallback::OnCameraOffsetChange: valid offset(%{public}lf, %{public}lf).", x, y);
-        return;
+void CaptureListener::OnBufferAvailable() {
+  int32_t flushFence = 0;
+  int64_t timestamp = 0;
+  OHOS::Rect damage;
+  OHOS::sptr<OHOS::SurfaceBuffer> buffer = nullptr;
+
+  cameraCallback_->captureConsumerSurface_->AcquireBuffer(buffer, flushFence,
+                                                          timestamp, damage);
+  if (buffer != nullptr) {
+    char *addr = static_cast<char *>(buffer->GetVirAddr());
+    uint32_t size = buffer->GetSize();
+    std::string path;
+    cameraCallback_->SaveData(addr, size, path);
+    cameraCallback_->OnTakePhoto(true, path);
+    cameraCallback_->captureConsumerSurface_->ReleaseBuffer(buffer, -1);
+    cameraCallback_->hasCallPhoto_ = false;
+  } else {
+    LOGE("AcquireBuffer failed!");
+  }
+}
+
+int32_t CameraCallback::SaveData(char *buffer, int32_t size,
+                                 std::string &path) {
+  struct timeval tv = {};
+  gettimeofday(&tv, nullptr);
+  struct tm *ltm = localtime(&tv.tv_sec);
+  if (ltm != nullptr) {
+    std::ostringstream ss("Capture_");
+    ss << "Capture" << ltm->tm_hour << "-" << ltm->tm_min << "-" << ltm->tm_sec
+       << ".jpg";
+    path = cacheFilePath_ + ss.str();
+    std::ofstream pic(path.c_str(), std::ofstream::out | std::ofstream::trunc);
+    pic.write(buffer, size);
+    pic.close();
+    chown(path.c_str(), CHOWN_OWNER_ID, CHOWN_GROUP_ID);
+    if (chmod(path.c_str(), MKDIR_RWX_USR_GRP_FILE) == -1) {
+      LOGE("chmod failed for the newly file %{public}s.", path.c_str());
     }
+  }
 
-    windowOffset_.SetX(x);
-    windowOffset_.SetY(y);
-
-    LOGI("CameraCallback::OnCameraOffsetChange success: %{public}lf  %{public}lf.", x, y);
-    if (!offsetInitSucceeded_) {
-        offsetInitSucceeded_ = true;
-        PrepareCamera(false);
-    }
+  return 0;
 }
 
-void CaptureListener::OnBufferAvailable()
-{
-    int32_t flushFence = 0;
-    int64_t timestamp = 0;
-    OHOS::Rect damage;
-    OHOS::sptr<OHOS::SurfaceBuffer> buffer = nullptr;
+void CameraCallback::OnTakePhoto(bool isSucces, std::string info) {
+  LOGI("Camera:SurfaceListener OnTakePhoto %{public}d  %{public}s--", isSucces,
+       info.c_str());
+  if (!takePhotoListener_) {
+    return;
+  }
 
-    cameraCallback_->captureConsumerSurface_->AcquireBuffer(buffer, flushFence, timestamp, damage);
-    if (buffer != nullptr) {
-        char *addr = static_cast<char *>(buffer->GetVirAddr());
-        uint32_t size = buffer->GetSize();
-        std::string path;
-        cameraCallback_->SaveData(addr, size, path);
-        cameraCallback_->OnTakePhoto(true, path);
-        cameraCallback_->captureConsumerSurface_->ReleaseBuffer(buffer, -1);
-        cameraCallback_->hasCallPhoto_ = false;
-    } else {
-        LOGE("AcquireBuffer failed!");
-    }
+  std::map<std::string, std::string> result;
+  if (isSucces) {
+    result[IS_SUCCESS] = "1";
+    result[PHOTO_PATH] = info;
+  } else {
+    result[IS_SUCCESS] = "0";
+    result[ERROR_CODE] = info;
+  }
+  takePhotoListener_(result);
+  result.clear();
 }
 
-int32_t CameraCallback::SaveData(char *buffer, int32_t size, std::string& path)
-{
-    struct timeval tv = {};
-    gettimeofday(&tv, nullptr);
-    struct tm *ltm = localtime(&tv.tv_sec);
-    if (ltm != nullptr) {
-        std::ostringstream ss("Capture_");
-        ss << "Capture" << ltm->tm_hour << "-" << ltm->tm_min << "-" << ltm->tm_sec << ".jpg";
-        path = cacheFilePath_ + ss.str();
-        std::ofstream pic(path.c_str(), std::ofstream::out | std::ofstream::trunc);
-        pic.write(buffer, size);
-        pic.close();
-        chown(path.c_str(), CHOWN_OWNER_ID, CHOWN_GROUP_ID);
-        if (chmod(path.c_str(), MKDIR_RWX_USR_GRP_FILE) == -1) {
-            LOGE("chmod failed for the newly file %{public}s.", path.c_str());
-        }
-    }
-
-    return 0;
+void Camera::Release() {
+  LOGI("Camera: Release!");
+  cameraCallback_.Release();
 }
 
-void CameraCallback::OnTakePhoto(bool isSucces, std::string info)
-{
-    LOGI("Camera:SurfaceListener OnTakePhoto %{public}d  %{public}s--", isSucces, info.c_str());
-    if (!takePhotoListener_) {
-        return;
-    }
+void Camera::CreateCamera() {
+  LOGI("Create Camera start.");
+  sptr<OHOS::CameraStandard::CameraManager> camManagerObj =
+      OHOS::CameraStandard::CameraManager::GetInstance();
 
-    std::map<std::string, std::string> result;
-    if (isSucces) {
-        result[IS_SUCCESS] = "1";
-        result[PHOTO_PATH] = info;
-    } else {
-        result[IS_SUCCESS] = "0";
-        result[ERROR_CODE] = info;
-    }
-    takePhotoListener_(result);
-    result.clear();
+  if (camManagerObj == nullptr) {
+    LOGE("Get Camera Manager Failed");
+    return;
+  }
+  std::vector<sptr<OHOS::CameraStandard::CameraDevice>> cameraObjList;
+  cameraObjList = camManagerObj->GetSupportedCameras();
+  if (cameraObjList.empty()) {
+    LOGE("Get Cameras Failed");
+    return;
+  }
+  camInput_ = camManagerObj->CreateCameraInput(cameraObjList[0]);
+  if (camInput_ == nullptr) {
+    LOGE("Create Camera Input Failed");
+    return;
+  }
+  cameraCallback_.PrepareCameraInput(camInput_);
+  LOGI("Create Camera end.");
 }
 
-void Camera::Release()
-{
-    LOGI("Camera: Release!");
-    cameraCallback_.Release();
+void Camera::Create(const std::function<void()> &onCreate) {
+  LOGI("Camera: Create start");
+  cameraCallback_.SetPipelineContext(context_);
+  CreateCamera();
+
+  if (onCreate) {
+    onCreate();
+  }
+  LOGI("Camera:Create end");
 }
 
-void Camera::CreateCamera()
-{
-    LOGI("Create Camera start.");
-    sptr<OHOS::CameraStandard::CameraManager> camManagerObj = OHOS::CameraStandard::CameraManager::GetInstance();
-
-    if (camManagerObj == nullptr) {
-        LOGE("Get Camera Manager Failed");
-        return;
-    }
-    std::vector<sptr<OHOS::CameraStandard::CameraDevice>> cameraObjList;
-    cameraObjList = camManagerObj->GetSupportedCameras();
-    if (cameraObjList.empty()) {
-        LOGE("Get Cameras Failed");
-        return;
-    }
-    camInput_ = camManagerObj->CreateCameraInput(cameraObjList[0]);
-    if (camInput_ == nullptr) {
-        LOGE("Create Camera Input Failed");
-        return;
-    }
-    cameraCallback_.PrepareCameraInput(camInput_);
-    LOGI("Create Camera end.");
+void Camera::SetRenderNode(const WeakPtr<RenderNode> &renderNode) {
+  LOGI("Camera: camera set RenderNode");
+  renderNode_ = renderNode;
+  cameraCallback_.SetRenderNode(renderNode);
 }
 
-void Camera::Create(const std::function<void()>& onCreate)
-{
-    LOGI("Camera: Create start");
-    cameraCallback_.SetPipelineContext(context_);
-    CreateCamera();
-
-    if (onCreate) {
-        onCreate();
-    }
-    LOGI("Camera:Create end");
+void Camera::Stop(bool isClosePreView) {
+  LOGI("Camera:Stop");
+  cameraCallback_.Stop(isClosePreView);
 }
 
-void Camera::SetRenderNode(const WeakPtr<RenderNode> &renderNode)
-{
-    LOGI("Camera: camera set RenderNode");
-    renderNode_ = renderNode;
-    cameraCallback_.SetRenderNode(renderNode);
+void Camera::TakePhoto(Size photoSize) {
+  LOGI("Camera:TakePhoto");
+  cameraCallback_.Capture(photoSize);
 }
 
-void Camera::Stop(bool isClosePreView)
-{
-    LOGI("Camera:Stop");
-    cameraCallback_.Stop(isClosePreView);
+void Camera::StartPreview() {
+  LOGI("Camera:StartPreview");
+  cameraCallback_.StartPreview();
 }
 
-void Camera::TakePhoto(Size photoSize)
-{
-    LOGI("Camera:TakePhoto");
-    cameraCallback_.Capture(photoSize);
+void Camera::StartRecord() {
+  LOGI("Camera:StartRecord");
+  cameraCallback_.StartRecord();
 }
 
-void Camera::StartPreview()
-{
-    LOGI("Camera:StartPreview");
-    cameraCallback_.StartPreview();
+void Camera::AddTakePhotoListener(TakePhotoListener &&listener) {
+  cameraCallback_.AddTakePhotoListener(std::move(listener));
 }
 
-void Camera::StartRecord()
-{
-    LOGI("Camera:StartRecord");
-    cameraCallback_.StartRecord();
+void Camera::AddErrorListener(ErrorListener &&listener) {
+  cameraCallback_.AddErrorListener(std::move(listener));
 }
 
-void Camera::AddTakePhotoListener(TakePhotoListener&& listener)
-{
-    cameraCallback_.AddTakePhotoListener(std::move(listener));
+void Camera::AddRecordListener(RecordListener &&listener) {
+  cameraCallback_.AddRecordListener(std::move(listener));
 }
 
-void Camera::AddErrorListener(ErrorListener&& listener)
-{
-    cameraCallback_.AddErrorListener(std::move(listener));
-}
-
-void Camera::AddRecordListener(RecordListener&& listener)
-{
-    cameraCallback_.AddRecordListener(std::move(listener));
-}
-
-void Camera::OnCameraSizeChange(double width, double height)
-{
+void Camera::OnCameraSizeChange(double width, double height) {
 #ifndef ENABLE_ROSEN_BACKEND
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("Camera::OnCameraSizeChange: context is null.");
-        return;
-    }
-    float viewScale = context->GetViewScale();
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("Camera::OnCameraSizeChange: context is null.");
+    return;
+  }
+  float viewScale = context->GetViewScale();
 
-    LOGI("Camera::OnCameraSizeChange:viewScale %{public}f .", viewScale);
-    cameraCallback_.SetLayoutSize(width, height);
-    cameraCallback_.OnCameraSizeChange(width * viewScale, height * viewScale);
+  LOGI("Camera::OnCameraSizeChange:viewScale %{public}f .", viewScale);
+  cameraCallback_.SetLayoutSize(width, height);
+  cameraCallback_.OnCameraSizeChange(width * viewScale, height * viewScale);
 #endif
 }
 
-void Camera::OnCameraOffsetChange(double x, double y)
-{
+void Camera::OnCameraOffsetChange(double x, double y) {
 #ifndef ENABLE_ROSEN_BACKEND
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("Camera::OnCameraOffsetChange: context is null.");
-        return;
-    }
-    float viewScale = context->GetViewScale();
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("Camera::OnCameraOffsetChange: context is null.");
+    return;
+  }
+  float viewScale = context->GetViewScale();
 
-    LOGI("Camera::OnCameraOffsetChange:viewScale %{public}f .", viewScale);
-    cameraCallback_.SetLayoutOffset(x, y);
-    cameraCallback_.OnCameraOffsetChange(x * viewScale, y * viewScale);
+  LOGI("Camera::OnCameraOffsetChange:viewScale %{public}f .", viewScale);
+  cameraCallback_.SetLayoutOffset(x, y);
+  cameraCallback_.OnCameraOffsetChange(x * viewScale, y * viewScale);
 #endif
 }
 } // namespace OHOS::Ace

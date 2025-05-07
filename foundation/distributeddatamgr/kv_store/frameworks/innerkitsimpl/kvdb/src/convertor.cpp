@@ -14,66 +14,61 @@
  */
 #include "convertor.h"
 namespace OHOS::DistributedKv {
-std::vector<uint8_t> Convertor::ToLocalDBKey(const Key &key) const
-{
-    return Convertor::GetPrefix(key);
+std::vector<uint8_t> Convertor::ToLocalDBKey(const Key &key) const {
+  return Convertor::GetPrefix(key);
 }
 
-std::vector<uint8_t> Convertor::ToWholeDBKey(const Key &key) const
-{
-    return Convertor::GetPrefix(key);
+std::vector<uint8_t> Convertor::ToWholeDBKey(const Key &key) const {
+  return Convertor::GetPrefix(key);
 }
 
-Key Convertor::ToKey(DBKey &&key, std::string &deviceId) const
-{
-    return std::move(key);
+Key Convertor::ToKey(DBKey &&key, std::string &deviceId) const {
+  return std::move(key);
 }
 
-std::vector<uint8_t> Convertor::GetPrefix(const Key &prefix) const
-{
-    std::vector<uint8_t> dbKey = TrimKey(prefix);
-    if (dbKey.size() > MAX_KEY_LENGTH) {
-        dbKey.clear();
+std::vector<uint8_t> Convertor::GetPrefix(const Key &prefix) const {
+  std::vector<uint8_t> dbKey = TrimKey(prefix);
+  if (dbKey.size() > MAX_KEY_LENGTH) {
+    dbKey.clear();
+  }
+  return dbKey;
+}
+
+std::vector<uint8_t> Convertor::GetPrefix(const DataQuery &query) const {
+  return Convertor::GetPrefix(Key(query.prefix_));
+}
+
+Convertor::DBQuery Convertor::GetDBQuery(const DataQuery &query) const {
+  DBQuery dbQuery = *(query.query_);
+  if (query.hasPrefix_) {
+    dbQuery.PrefixKey(GetPrefix(query));
+  }
+
+  if (query.hasKeys_) {
+    std::set<DBKey> keys;
+    for (auto &key : query.keys_) {
+      keys.insert(ToWholeDBKey(GetRealKey(key, query)));
     }
-    return dbKey;
+    dbQuery.InKeys(keys);
+  }
+  return dbQuery;
 }
 
-std::vector<uint8_t> Convertor::GetPrefix(const DataQuery &query) const
-{
-    return Convertor::GetPrefix(Key(query.prefix_));
+std::string Convertor::GetRealKey(const std::string &key,
+                                  const DataQuery &query) const {
+  (void)query;
+  return key;
 }
 
-Convertor::DBQuery Convertor::GetDBQuery(const DataQuery &query) const
-{
-    DBQuery dbQuery = *(query.query_);
-    if (query.hasPrefix_) {
-        dbQuery.PrefixKey(GetPrefix(query));
-    }
-
-    if (query.hasKeys_) {
-        std::set<DBKey> keys;
-        for (auto &key : query.keys_) {
-            keys.insert(ToWholeDBKey(GetRealKey(key, query)));
-        }
-        dbQuery.InKeys(keys);
-    }
-    return dbQuery;
+std::vector<uint8_t> Convertor::TrimKey(const Key &prefix) const {
+  auto begin = std::find_if(prefix.Data().begin(), prefix.Data().end(),
+                            [](int ch) { return !std::isspace(ch); });
+  auto rBegin = std::find_if(prefix.Data().rbegin(), prefix.Data().rend(),
+                             [](int ch) { return !std::isspace(ch); });
+  auto end = static_cast<decltype(begin)>(rBegin.base());
+  if (end <= begin) {
+    return {};
+  }
+  return {begin, end};
 }
-
-std::string Convertor::GetRealKey(const std::string &key, const DataQuery &query) const
-{
-    (void)query;
-    return key;
-}
-
-std::vector<uint8_t> Convertor::TrimKey(const Key &prefix) const
-{
-    auto begin = std::find_if(prefix.Data().begin(), prefix.Data().end(), [](int ch) { return !std::isspace(ch); });
-    auto rBegin = std::find_if(prefix.Data().rbegin(), prefix.Data().rend(), [](int ch) { return !std::isspace(ch); });
-    auto end = static_cast<decltype(begin)>(rBegin.base());
-    if (end <= begin) {
-        return {};
-    }
-    return {begin, end};
-}
-}
+} // namespace OHOS::DistributedKv

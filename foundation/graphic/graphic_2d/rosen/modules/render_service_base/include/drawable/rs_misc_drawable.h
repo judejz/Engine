@@ -36,190 +36,196 @@ class DrawCmdList;
 
 namespace DrawableV2 {
 class RSRenderNodeDrawableAdapter;
-// RSChildrenDrawable, for drawing children of RSRenderNode, updates on child add/remove
+// RSChildrenDrawable, for drawing children of RSRenderNode, updates on child
+// add/remove
 class RSChildrenDrawable : public RSDrawable {
 public:
-    RSChildrenDrawable() = default;
-    ~RSChildrenDrawable() override = default;
+  RSChildrenDrawable() = default;
+  ~RSChildrenDrawable() override = default;
 
-    static RSDrawable::Ptr OnGenerate(const RSRenderNode& node);
-    bool OnUpdate(const RSRenderNode& content) override;
-    void OnSync() override;
-    Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
+  static RSDrawable::Ptr OnGenerate(const RSRenderNode &node);
+  bool OnUpdate(const RSRenderNode &content) override;
+  void OnSync() override;
+  Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
 
 private:
-    bool needSync_ = false;
-    std::vector<std::shared_ptr<RSRenderNodeDrawableAdapter>> childrenDrawableVec_;
-    std::vector<std::shared_ptr<RSRenderNodeDrawableAdapter>> stagingChildrenDrawableVec_;
+  bool needSync_ = false;
+  std::vector<std::shared_ptr<RSRenderNodeDrawableAdapter>>
+      childrenDrawableVec_;
+  std::vector<std::shared_ptr<RSRenderNodeDrawableAdapter>>
+      stagingChildrenDrawableVec_;
 
-    // Shared Transition related
-    bool childrenHasSharedTransition_ = false;
-    bool OnSharedTransition(const std::shared_ptr<RSRenderNode>& node);
-    friend class RSRenderNode;
-    friend class RSRenderNodeDrawableAdapter;
+  // Shared Transition related
+  bool childrenHasSharedTransition_ = false;
+  bool OnSharedTransition(const std::shared_ptr<RSRenderNode> &node);
+  friend class RSRenderNode;
+  friend class RSRenderNodeDrawableAdapter;
 };
 
 // RSCustomModifierDrawable, for drawing custom modifiers
 class RSCustomModifierDrawable : public RSDrawable {
 public:
-    RSCustomModifierDrawable(RSModifierType type) : type_(type) {}
-    static RSDrawable::Ptr OnGenerate(const RSRenderNode& content, RSModifierType type);
-    bool OnUpdate(const RSRenderNode& node) override;
-    void OnSync() override;
-    Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
+  RSCustomModifierDrawable(RSModifierType type) : type_(type) {}
+  static RSDrawable::Ptr OnGenerate(const RSRenderNode &content,
+                                    RSModifierType type);
+  bool OnUpdate(const RSRenderNode &node) override;
+  void OnSync() override;
+  Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
 
 private:
-    RSModifierType type_;
-    bool needClearOp_ = false;
-    bool needSync_ = false;
-    Gravity gravity_ = Gravity::DEFAULT;
-    Gravity stagingGravity_ = Gravity::DEFAULT;
-    bool isCanvasNode_ = false;
-    bool stagingIsCanvasNode_ = false;
-    std::vector<std::shared_ptr<Drawing::DrawCmdList>> drawCmdListVec_;
-    std::vector<std::shared_ptr<Drawing::DrawCmdList>> stagingDrawCmdListVec_;
+  RSModifierType type_;
+  bool needClearOp_ = false;
+  bool needSync_ = false;
+  Gravity gravity_ = Gravity::DEFAULT;
+  Gravity stagingGravity_ = Gravity::DEFAULT;
+  bool isCanvasNode_ = false;
+  bool stagingIsCanvasNode_ = false;
+  std::vector<std::shared_ptr<Drawing::DrawCmdList>> drawCmdListVec_;
+  std::vector<std::shared_ptr<Drawing::DrawCmdList>> stagingDrawCmdListVec_;
 };
 
 // ============================================================================
 // Save and Restore
 class RSSaveDrawable : public RSDrawable {
 public:
-    explicit RSSaveDrawable(std::shared_ptr<uint32_t> content);
-    ~RSSaveDrawable() override = default;
+  explicit RSSaveDrawable(std::shared_ptr<uint32_t> content);
+  ~RSSaveDrawable() override = default;
 
-    // no need to sync, content_ only used in render thread
-    void OnSync() override {};
-    Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
+  // no need to sync, content_ only used in render thread
+  void OnSync() override{};
+  Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
 
 private:
-    std::shared_ptr<uint32_t> content_;
+  std::shared_ptr<uint32_t> content_;
 };
 
 class RSRestoreDrawable : public RSDrawable {
 public:
-    explicit RSRestoreDrawable(std::shared_ptr<uint32_t> content);
-    ~RSRestoreDrawable() override = default;
+  explicit RSRestoreDrawable(std::shared_ptr<uint32_t> content);
+  ~RSRestoreDrawable() override = default;
 
-    // no need to sync, content_ only used in render thread
-    void OnSync() override {};
-    Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
+  // no need to sync, content_ only used in render thread
+  void OnSync() override{};
+  Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
 
 private:
-    std::shared_ptr<uint32_t> content_;
+  std::shared_ptr<uint32_t> content_;
 };
 
 class RSCustomSaveDrawable : public RSDrawable {
 public:
-    explicit RSCustomSaveDrawable(
-        std::shared_ptr<RSPaintFilterCanvas::SaveStatus> content, RSPaintFilterCanvas::SaveType type);
-    ~RSCustomSaveDrawable() override = default;
+  explicit RSCustomSaveDrawable(
+      std::shared_ptr<RSPaintFilterCanvas::SaveStatus> content,
+      RSPaintFilterCanvas::SaveType type);
+  ~RSCustomSaveDrawable() override = default;
 
-    // no need to sync, content_ only used in render thread
-    void OnSync() override {};
-    Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
+  // no need to sync, content_ only used in render thread
+  void OnSync() override{};
+  Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
 
 private:
-    std::shared_ptr<RSPaintFilterCanvas::SaveStatus> content_;
-    RSPaintFilterCanvas::SaveType type_;
+  std::shared_ptr<RSPaintFilterCanvas::SaveStatus> content_;
+  RSPaintFilterCanvas::SaveType type_;
 };
 
 class RSCustomRestoreDrawable : public RSDrawable {
 public:
-    explicit RSCustomRestoreDrawable(std::shared_ptr<RSPaintFilterCanvas::SaveStatus> content);
-    ~RSCustomRestoreDrawable() override = default;
+  explicit RSCustomRestoreDrawable(
+      std::shared_ptr<RSPaintFilterCanvas::SaveStatus> content);
+  ~RSCustomRestoreDrawable() override = default;
 
-    // no need to sync, content_ only used in render thread
-    void OnSync() override {};
-    Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
+  // no need to sync, content_ only used in render thread
+  void OnSync() override{};
+  Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
 
 private:
-    std::shared_ptr<RSPaintFilterCanvas::SaveStatus> content_;
+  std::shared_ptr<RSPaintFilterCanvas::SaveStatus> content_;
 };
 
 // ============================================================================
 // EnvFGColor
 class RSEnvFGColorDrawable : public RSDrawable {
 public:
-    explicit RSEnvFGColorDrawable() = default;
-    ~RSEnvFGColorDrawable() override = default;
+  explicit RSEnvFGColorDrawable() = default;
+  ~RSEnvFGColorDrawable() override = default;
 
-    static RSDrawable::Ptr OnGenerate(const RSRenderNode& node);
-    bool OnUpdate(const RSRenderNode& node) override;
-    void OnSync() override;
+  static RSDrawable::Ptr OnGenerate(const RSRenderNode &node);
+  bool OnUpdate(const RSRenderNode &node) override;
+  void OnSync() override;
 
-    Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
+  Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
 
 protected:
-    bool needSync_ = false;
-    Color envFGColor_;
-    Color stagingEnvFGColor_;
+  bool needSync_ = false;
+  Color envFGColor_;
+  Color stagingEnvFGColor_;
 };
 
 // ============================================================================
 // EnvFGColorStrategy
 class RSEnvFGColorStrategyDrawable : public RSDrawable {
 public:
-    explicit RSEnvFGColorStrategyDrawable() = default;
-    ~RSEnvFGColorStrategyDrawable() override = default;
+  explicit RSEnvFGColorStrategyDrawable() = default;
+  ~RSEnvFGColorStrategyDrawable() override = default;
 
-    static RSDrawable::Ptr OnGenerate(const RSRenderNode& node);
-    bool OnUpdate(const RSRenderNode& node) override;
-    void OnSync() override;
+  static RSDrawable::Ptr OnGenerate(const RSRenderNode &node);
+  bool OnUpdate(const RSRenderNode &node) override;
+  void OnSync() override;
 
-    Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
+  Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
 
 protected:
-    bool needSync_ = false;
-    ForegroundColorStrategyType envFGColorStrategy_;
-    bool needClipToBounds_;
-    Color backgroundColor_;
-    Vector4f boundsRect_;
+  bool needSync_ = false;
+  ForegroundColorStrategyType envFGColorStrategy_;
+  bool needClipToBounds_;
+  Color backgroundColor_;
+  Vector4f boundsRect_;
 
-    ForegroundColorStrategyType stagingEnvFGColorStrategy_;
-    bool stagingNeedClipToBounds_;
-    Color stagingBackgroundColor_;
-    Vector4f stagingBoundsRect_;
+  ForegroundColorStrategyType stagingEnvFGColorStrategy_;
+  bool stagingNeedClipToBounds_;
+  Color stagingBackgroundColor_;
+  Vector4f stagingBoundsRect_;
 };
 
 // ============================================================================
 // Blender & BlendMode
 class RSBeginBlenderDrawable : public RSDrawable {
 public:
-    RSBeginBlenderDrawable() = default;
-    ~RSBeginBlenderDrawable() override = default;
+  RSBeginBlenderDrawable() = default;
+  ~RSBeginBlenderDrawable() override = default;
 
-    static RSDrawable::Ptr OnGenerate(const RSRenderNode& node);
-    bool OnUpdate(const RSRenderNode& node) override;
-    void OnSync() override;
-    Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
+  static RSDrawable::Ptr OnGenerate(const RSRenderNode &node);
+  bool OnUpdate(const RSRenderNode &node) override;
+  void OnSync() override;
+  Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
 
 private:
-    bool needSync_ = false;
-    std::shared_ptr<Drawing::Blender> blender_ = nullptr;
-    int blendApplyType_ = 0;
-    bool isDangerous_ = false;
-    std::string propertyDescription_;
+  bool needSync_ = false;
+  std::shared_ptr<Drawing::Blender> blender_ = nullptr;
+  int blendApplyType_ = 0;
+  bool isDangerous_ = false;
+  std::string propertyDescription_;
 
-    std::shared_ptr<Drawing::Blender> stagingBlender_ = nullptr;
-    int stagingBlendApplyType_ = 0;
-    bool stagingIsDangerous_ = false;
-    std::string stagingPropertyDescription_;
+  std::shared_ptr<Drawing::Blender> stagingBlender_ = nullptr;
+  int stagingBlendApplyType_ = 0;
+  bool stagingIsDangerous_ = false;
+  std::string stagingPropertyDescription_;
 };
 
 class RSEndBlenderDrawable : public RSDrawable {
 public:
-    RSEndBlenderDrawable() = default;
-    ~RSEndBlenderDrawable() override = default;
+  RSEndBlenderDrawable() = default;
+  ~RSEndBlenderDrawable() override = default;
 
-    static RSDrawable::Ptr OnGenerate(const RSRenderNode& node);
-    bool OnUpdate(const RSRenderNode& node) override;
-    void OnSync() override;
-    Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
+  static RSDrawable::Ptr OnGenerate(const RSRenderNode &node);
+  bool OnUpdate(const RSRenderNode &node) override;
+  void OnSync() override;
+  Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
 
 private:
-    bool needSync_ = false;
-    int blendApplyType_ = 0;
-    int stagingBlendApplyType_ = 0;
+  bool needSync_ = false;
+  int blendApplyType_ = 0;
+  int stagingBlendApplyType_ = 0;
 };
 } // namespace DrawableV2
 } // namespace OHOS::Rosen

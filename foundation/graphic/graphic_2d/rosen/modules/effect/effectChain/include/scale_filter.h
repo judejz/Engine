@@ -16,27 +16,27 @@
 #ifndef SCALE_FILTER_H
 #define SCALE_FILTER_H
 
-#include <cmath>
 #include "algo_filter.h"
+#include <cmath>
 
 namespace OHOS {
 namespace Rosen {
 class ScaleFilter : public AlgoFilter {
 public:
-    static constexpr float DEFAULT_SACLE = 1.0f;
-    ScaleFilter();
-    virtual ~ScaleFilter() {};
-    void SetValue(const std::string& key, std::shared_ptr<void> value, int size) override;
-    std::string GetVertexShader() override;
-    std::string GetFragmentShader() override;
-    void SetScale(float scale);
+  static constexpr float DEFAULT_SACLE = 1.0f;
+  ScaleFilter();
+  virtual ~ScaleFilter(){};
+  void SetValue(const std::string &key, std::shared_ptr<void> value,
+                int size) override;
+  std::string GetVertexShader() override;
+  std::string GetFragmentShader() override;
+  void SetScale(float scale);
 
 private:
-    void DoProcess(ProcessData& data) override;
-    void LoadFilterParams() override {};
-    float scale_ = DEFAULT_SACLE;
+  void DoProcess(ProcessData &data) override;
+  void LoadFilterParams() override{};
+  float scale_ = DEFAULT_SACLE;
 };
 } // namespace Rosen
 } // namespace OHOS
 #endif // SCALE_FILTER_H
-

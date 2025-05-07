@@ -19,31 +19,34 @@
 #include <memory>
 #include <unistd.h>
 
-#include "common/rs_common_def.h"
 #include "animation/rs_frame_rate_range.h"
+#include "common/rs_common_def.h"
 
 namespace OHOS {
 namespace Rosen {
 
 class RSC_EXPORT RSFrameRateLinker {
 public:
-    RSFrameRateLinker();
-    ~RSFrameRateLinker();
+  RSFrameRateLinker();
+  ~RSFrameRateLinker();
 
-    FrameRateLinkerId GetId() const;
-    bool IsUniRenderEnabled() const;
-    void UpdateFrameRateRange(const FrameRateRange& range, int32_t animatorExpectedFrameRate = -1);
-    void UpdateFrameRateRangeImme(const FrameRateRange& range, int32_t animatorExpectedFrameRate = -1);
-    void SetEnable(bool enabled);
-    bool IsEnable();
-    static std::shared_ptr<RSFrameRateLinker> Create();
+  FrameRateLinkerId GetId() const;
+  bool IsUniRenderEnabled() const;
+  void UpdateFrameRateRange(const FrameRateRange &range,
+                            int32_t animatorExpectedFrameRate = -1);
+  void UpdateFrameRateRangeImme(const FrameRateRange &range,
+                                int32_t animatorExpectedFrameRate = -1);
+  void SetEnable(bool enabled);
+  bool IsEnable();
+  static std::shared_ptr<RSFrameRateLinker> Create();
+
 private:
-    void InitUniRenderEnabled();
-    static FrameRateLinkerId GenerateId();
-    const FrameRateLinkerId id_;
-    FrameRateRange currentRange_;
-    int32_t currAnimatorExpectedFrameRate_ = -1;
-    bool isEnabled_ = true;
+  void InitUniRenderEnabled();
+  static FrameRateLinkerId GenerateId();
+  const FrameRateLinkerId id_;
+  FrameRateRange currentRange_;
+  int32_t currAnimatorExpectedFrameRate_ = -1;
+  bool isEnabled_ = true;
 };
 } // namespace Rosen
 } // namespace OHOS

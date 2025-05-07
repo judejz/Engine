@@ -23,132 +23,94 @@
 namespace OHOS::Ace {
 
 class SpringNode : public AceType, public SpringNodeListenable {
-    DECLARE_ACE_TYPE(SpringNode, AceType);
+  DECLARE_ACE_TYPE(SpringNode, AceType);
 
 public:
-    explicit SpringNode(int32_t index)
-    {
-        index_ = index;
+  explicit SpringNode(int32_t index) { index_ = index; }
+
+  ~SpringNode() override = default;
+
+  static constexpr int32_t UNSET_DISTANCE = -1;
+
+  int32_t GetIndex() const { return index_; }
+
+  void SetIndex(int32_t index) { index_ = index; }
+
+  int32_t GetFrameDelta() const { return frameDelta_; }
+
+  void SetFrameDelta(int32_t frameDelta) { frameDelta_ = frameDelta; }
+
+  void SetAdapter(const RefPtr<SpringAdapter> &adapter) {
+    if (adapter) {
+      adapter_ = adapter;
     }
+  }
 
-    ~SpringNode() override = default;
-
-    static constexpr int32_t UNSET_DISTANCE = -1;
-
-    int32_t GetIndex() const
-    {
-        return index_;
+  void SetMinDecoration(double minDecoration) {
+    if (GreatOrEqual(minDecoration, 0.0)) {
+      minDecoration_ = minDecoration;
     }
+  }
 
-    void SetIndex(int32_t index)
-    {
-        index_ = index;
+  void SetMaxDecoration(double maxDecoration) {
+    if (GreatOrEqual(maxDecoration, 0.0)) {
+      maxDecoration_ = maxDecoration;
     }
+  }
 
-    int32_t GetFrameDelta() const
-    {
-        return frameDelta_;
+  void SetDecoration(double decoration) {
+    if (GreatOrEqual(decoration, 0.0)) {
+      decoration_ = decoration;
     }
+  }
 
-    void SetFrameDelta(int32_t frameDelta)
-    {
-        frameDelta_ = frameDelta;
-    }
+  const RefPtr<SpringAdapter> &GetAdapter() const { return adapter_; }
 
-    void SetAdapter(const RefPtr<SpringAdapter>& adapter)
-    {
-        if (adapter) {
-            adapter_ = adapter;
-        }
-    }
+  // Set control node's value
+  virtual void SetValue(double value) { isAnimateToEnd_ = false; }
 
-    void SetMinDecoration(double minDecoration)
-    {
-        if (GreatOrEqual(minDecoration, 0.0)) {
-            minDecoration_ = minDecoration;
-        }
-    }
+  virtual void EndToValue(double endValue, double velocity) {
+    isAnimateToEnd_ = true;
+  }
 
-    void SetMaxDecoration(double maxDecoration)
-    {
-        if (GreatOrEqual(maxDecoration, 0.0)) {
-            maxDecoration_ = maxDecoration;
-        }
-    }
+  virtual void Cancel() = 0;
 
-    void SetDecoration(double decoration)
-    {
-        if (GreatOrEqual(decoration, 0.0)) {
-            decoration_ = decoration;
-        }
-    }
+  virtual void TransferParams(double stiffness, double damping) = 0;
 
-    const RefPtr<SpringAdapter>& GetAdapter() const
-    {
-        return adapter_;
-    }
+  virtual double GetValue() const = 0;
+  virtual double GetVelocity() const = 0;
 
-    // Set control node's value
-    virtual void SetValue(double value)
-    {
-        isAnimateToEnd_ = false;
-    }
+  virtual void OnAnimation() = 0;
 
-    virtual void EndToValue(double endValue, double velocity)
-    {
-        isAnimateToEnd_ = true;
-    }
+  void OnUpdate(double value, double velocity) {}
 
-    virtual void Cancel() = 0;
+  void OnEnd(double value) {}
 
-    virtual void TransferParams(double stiffness, double damping) = 0;
+  virtual void SetDeltaValue(double delta) {}
 
-    virtual double GetValue() const = 0;
-    virtual double GetVelocity() const = 0;
+  virtual void ResetNode(double value, double velocity) {}
 
-    virtual void OnAnimation() = 0;
+  bool IsRunning() const { return isRunning_; }
 
-    void OnUpdate(double value, double velocity) {}
+  bool IsAnimateToEnd() const { return isAnimateToEnd_; }
 
-    void OnEnd(double value) {}
+  int32_t GetDistance() const { return distance_; }
 
-    virtual void SetDeltaValue(double delta) {}
-
-    virtual void ResetNode(double value, double velocity) {}
-
-    bool IsRunning() const
-    {
-        return isRunning_;
-    }
-
-    bool IsAnimateToEnd() const
-    {
-        return isAnimateToEnd_;
-    }
-
-    int32_t GetDistance() const
-    {
-        return distance_;
-    }
-
-    void SetDistance(int32_t distance)
-    {
-        distance_ = distance;
-    }
+  void SetDistance(int32_t distance) { distance_ = distance; }
 
 protected:
-    uint64_t startTime_ = 0;     // The start time when the node starts to move
-    bool isRunning_ = false; // Whether the node is moving
-    RefPtr<SpringAdapter> adapter_;
-    int32_t index_ = 0; // Node's index
-    double decoration_ = 0.0;
-    double minDecoration_ = 0.0;
-    double maxDecoration_ = 0.0;
+  uint64_t startTime_ = 0; // The start time when the node starts to move
+  bool isRunning_ = false; // Whether the node is moving
+  RefPtr<SpringAdapter> adapter_;
+  int32_t index_ = 0; // Node's index
+  double decoration_ = 0.0;
+  double minDecoration_ = 0.0;
+  double maxDecoration_ = 0.0;
 
 private:
-    int32_t frameDelta_ = 1;
-    bool isAnimateToEnd_ = false;
-    int32_t distance_ = UNSET_DISTANCE; // Distance to control point
+  int32_t frameDelta_ = 1;
+  bool isAnimateToEnd_ = false;
+  int32_t distance_ = UNSET_DISTANCE; // Distance to control point
 };
 
 } // namespace OHOS::Ace

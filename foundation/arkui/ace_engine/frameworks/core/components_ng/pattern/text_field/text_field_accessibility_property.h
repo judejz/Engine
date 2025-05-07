@@ -23,53 +23,50 @@
 
 namespace OHOS::Ace::NG {
 class TextFieldAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(TextFieldAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(TextFieldAccessibilityProperty, AccessibilityProperty);
 
 public:
-    TextFieldAccessibilityProperty() = default;
+  TextFieldAccessibilityProperty() = default;
 
-    ~TextFieldAccessibilityProperty() override = default;
+  ~TextFieldAccessibilityProperty() override = default;
 
-    int32_t GetTextLengthLimit() const override;
+  int32_t GetTextLengthLimit() const override;
 
-    bool IsPassword() const override;
+  bool IsPassword() const override;
 
-    AceTextCategory GetTextInputType() const override;
+  AceTextCategory GetTextInputType() const override;
 
-    bool IsEditable() const override;
+  bool IsEditable() const override;
 
-    bool IsMultiLine() const override;
+  bool IsMultiLine() const override;
 
-    bool IsSelected() const override;
+  bool IsSelected() const override;
 
-    int32_t GetTextSelectionStart() const override;
+  int32_t GetTextSelectionStart() const override;
 
-    int32_t GetTextSelectionEnd() const override;
+  int32_t GetTextSelectionEnd() const override;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
-    bool IsHint() const override;
+  bool IsHint() const override;
 
-    std::string GetHintText() const override;
+  std::string GetHintText() const override;
 
-    void SetErrorText(const std::string& errorText)
-    {
-        errorText_ = errorText;
-    }
+  void SetErrorText(const std::string &errorText) { errorText_ = errorText; }
 
-    std::string GetErrorText() const override;
+  std::string GetErrorText() const override;
 
-    bool GetContentInvalid() const override;
+  bool GetContentInvalid() const override;
 
-    bool IsScrollable() const override;
+  bool IsScrollable() const override;
 
 protected:
-    void SetSpecificSupportAction() override;
+  void SetSpecificSupportAction() override;
 
 private:
-    std::string errorText_;
+  std::string errorText_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(TextFieldAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(TextFieldAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

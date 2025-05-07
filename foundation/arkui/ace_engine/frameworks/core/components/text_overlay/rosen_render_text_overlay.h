@@ -26,37 +26,39 @@
 namespace OHOS::Ace {
 
 class RosenRenderTextOverlay final : public RenderTextOverlay {
-    DECLARE_ACE_TYPE(RosenRenderTextOverlay, RenderTextOverlay)
+  DECLARE_ACE_TYPE(RosenRenderTextOverlay, RenderTextOverlay)
 
 public:
-    RosenRenderTextOverlay() = default;
-    ~RosenRenderTextOverlay() override = default;
+  RosenRenderTextOverlay() = default;
+  ~RosenRenderTextOverlay() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
-    void PaintHandles(RenderContext& context) const;
+  void PaintHandles(RenderContext &context) const;
 #ifndef USE_ROSEN_DRAWING
-    void PaintHandle(SkCanvas* skCanvas, Offset centerOffset, bool isLeftHandle = false) const;
+  void PaintHandle(SkCanvas *skCanvas, Offset centerOffset,
+                   bool isLeftHandle = false) const;
 #else
-    void PaintHandle(RSCanvas* canvas, Offset centerOffset, bool isLeftHandle = false) const;
+  void PaintHandle(RSCanvas *canvas, Offset centerOffset,
+                   bool isLeftHandle = false) const;
 #endif
-    void PaintMagnifier(RenderContext& context);
+  void PaintMagnifier(RenderContext &context);
 #ifndef USE_ROSEN_DRAWING
-    void PaintClipLine(SkCanvas* skCanvas, SkPaint paint);
+  void PaintClipLine(SkCanvas *skCanvas, SkPaint paint);
 #else
-    void PaintClipLine(RSCanvas* canvas, RSPen pen);
+  void PaintClipLine(RSCanvas *canvas, RSPen pen);
 #endif
-    void PaintMore(RenderContext& context);
-    void InitMoreButtonPaintColor();
-    Offset CalculateMoreButtonCenter();
-    bool CheckNeedPaintMore();
-    bool NeedAdjustStartHandle();
-    bool NeedAdjustEndHandle();
-    void AdjustForAnimation();
+  void PaintMore(RenderContext &context);
+  void InitMoreButtonPaintColor();
+  Offset CalculateMoreButtonCenter();
+  bool CheckNeedPaintMore();
+  bool NeedAdjustStartHandle();
+  bool NeedAdjustEndHandle();
+  void AdjustForAnimation();
 
-    Color clipColor_ = Color::WHITE;
-    Color arrowColor_ = Color::BLACK;
+  Color clipColor_ = Color::WHITE;
+  Color arrowColor_ = Color::BLACK;
 };
 
 } // namespace OHOS::Ace

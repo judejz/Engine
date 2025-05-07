@@ -16,13 +16,13 @@
 #include "core/animation/shared_transition_effect.h"
 
 namespace OHOS::Ace {
-RefPtr<SharedTransitionEffect> SharedTransitionEffect::GetSharedTransitionEffect(
-    SharedTransitionEffectType effect, const ShareId& shareId)
-{
-    return nullptr;
+RefPtr<SharedTransitionEffect>
+SharedTransitionEffect::GetSharedTransitionEffect(
+    SharedTransitionEffectType effect, const ShareId &shareId) {
+  return nullptr;
 }
 
-SharedTransitionEffect::SharedTransitionEffect(const ShareId& shareId, SharedTransitionEffectType type)
-    : shareId_(shareId), type_(type)
-{}
+SharedTransitionEffect::SharedTransitionEffect(const ShareId &shareId,
+                                               SharedTransitionEffectType type)
+    : shareId_(shareId), type_(type) {}
 } // namespace OHOS::Ace

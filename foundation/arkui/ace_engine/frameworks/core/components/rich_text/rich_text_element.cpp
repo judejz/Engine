@@ -19,51 +19,50 @@
 
 namespace OHOS::Ace {
 
-RichTextElement::~RichTextElement()
-{
-    if (delegate_) {
-        delegate_->ReleasePlatformResource();
-    }
+RichTextElement::~RichTextElement() {
+  if (delegate_) {
+    delegate_->ReleasePlatformResource();
+  }
 }
 
-void RichTextElement::Prepare(const WeakPtr<Element>& parent)
-{
-    RenderElement::Prepare(parent);
+void RichTextElement::Prepare(const WeakPtr<Element> &parent) {
+  RenderElement::Prepare(parent);
 
-    auto pipelineContext = context_.Upgrade();
-    if (!pipelineContext) {
-        return;
-    }
-    pipelineContext->AddPageTransitionListener([weak = AceType::WeakClaim(this)]
-        (const TransitionEvent& event, const WeakPtr<PageElement>& in, const WeakPtr<PageElement>& out) {
+  auto pipelineContext = context_.Upgrade();
+  if (!pipelineContext) {
+    return;
+  }
+  pipelineContext->AddPageTransitionListener(
+      [weak = AceType::WeakClaim(this)](const TransitionEvent &event,
+                                        const WeakPtr<PageElement> &in,
+                                        const WeakPtr<PageElement> &out) {
         if (event == TransitionEvent::POP_START) {
-            LOGE("Handle pop transition event failed. page out is null.");
-            auto element = weak.Upgrade();
-            if (element) {
-                if (element->GetDelegate()) {
-                    element->GetDelegate()->HideRichText();
-                }
+          LOGE("Handle pop transition event failed. page out is null.");
+          auto element = weak.Upgrade();
+          if (element) {
+            if (element->GetDelegate()) {
+              element->GetDelegate()->HideRichText();
             }
+          }
         }
-    });
+      });
 }
 
-void RichTextElement::SetNewComponent(const RefPtr<Component>& newComponent)
-{
-    if (newComponent == nullptr) {
-        Element::SetNewComponent(newComponent);
-        return;
+void RichTextElement::SetNewComponent(const RefPtr<Component> &newComponent) {
+  if (newComponent == nullptr) {
+    Element::SetNewComponent(newComponent);
+    return;
+  }
+  auto webComponent = AceType::DynamicCast<RichTextComponent>(newComponent);
+  if (webComponent) {
+    if (richTextData_.compare(webComponent->GetData()) != 0) {
+      richTextData_.assign(webComponent->GetData());
+      if (delegate_) {
+        delegate_->UpdateRichTextData(richTextData_);
+      }
     }
-    auto webComponent = AceType::DynamicCast<RichTextComponent>(newComponent);
-    if (webComponent) {
-        if (richTextData_.compare(webComponent->GetData()) != 0) {
-            richTextData_.assign(webComponent->GetData());
-            if (delegate_) {
-                delegate_->UpdateRichTextData(richTextData_);
-            }
-        }
-        Element::SetNewComponent(webComponent);
-    }
+    Element::SetNewComponent(webComponent);
+  }
 }
 
 } // namespace OHOS::Ace

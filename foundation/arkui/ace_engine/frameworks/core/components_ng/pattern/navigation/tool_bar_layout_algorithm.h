@@ -23,15 +23,15 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ToolbarLayoutAlgorithm : public LinearLayoutAlgorithm {
-    DECLARE_ACE_TYPE(ToolbarLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(ToolbarLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    ToolbarLayoutAlgorithm() = default;
-    ~ToolbarLayoutAlgorithm() override = default;
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  ToolbarLayoutAlgorithm() = default;
+  ~ToolbarLayoutAlgorithm() override = default;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(ToolbarLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(ToolbarLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

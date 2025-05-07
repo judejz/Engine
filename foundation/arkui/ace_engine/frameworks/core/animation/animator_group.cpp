@@ -17,78 +17,73 @@
 
 namespace OHOS::Ace {
 
-AnimatorGroup::~AnimatorGroup()
-{
-    for (auto& info : animators_) {
-        if (info.first) {
-            info.first->RemoveStopListener(info.second);
-        }
+AnimatorGroup::~AnimatorGroup() {
+  for (auto &info : animators_) {
+    if (info.first) {
+      info.first->RemoveStopListener(info.second);
     }
-    animators_.clear();
+  }
+  animators_.clear();
 }
 
-void AnimatorGroup::AddAnimator(const RefPtr<Animator>& animator)
-{
-    if (animator) {
-        if (animators_.find(animator) == animators_.end()) {
-            BaseId::IdType id = animator->AddStopListener([weak = WeakClaim(this), animator] {
-                                    auto animatorGroup = weak.Upgrade();
-                                    if (animatorGroup) {
-                                        animatorGroup->OnAnimatorStop(animator);
-                                    }
-                                });
-            animators_.emplace(animator, id);
-        }
+void AnimatorGroup::AddAnimator(const RefPtr<Animator> &animator) {
+  if (animator) {
+    if (animators_.find(animator) == animators_.end()) {
+      BaseId::IdType id =
+          animator->AddStopListener([weak = WeakClaim(this), animator] {
+            auto animatorGroup = weak.Upgrade();
+            if (animatorGroup) {
+              animatorGroup->OnAnimatorStop(animator);
+            }
+          });
+      animators_.emplace(animator, id);
     }
+  }
 }
 
-void AnimatorGroup::RemoveAnimator(const RefPtr<Animator>& animator)
-{
-    if (animator) {
-        auto iter = animators_.find(animator);
-        if (iter != animators_.end()) {
-            animator->RemoveStopListener(iter->second);
-            animators_.erase(iter);
-        }
+void AnimatorGroup::RemoveAnimator(const RefPtr<Animator> &animator) {
+  if (animator) {
+    auto iter = animators_.find(animator);
+    if (iter != animators_.end()) {
+      animator->RemoveStopListener(iter->second);
+      animators_.erase(iter);
     }
+  }
 }
 
-void AnimatorGroup::Play()
-{
+void AnimatorGroup::Play() {
+  if (status_ == AnimatorGroupStatus::RUNNING) {
+    return;
+  }
+  status_ = AnimatorGroupStatus::RUNNING;
+  for (auto &info : animators_) {
+    if (info.first) {
+      runningAnimators_.emplace(info.first);
+      info.first->Play();
+    }
+  }
+}
+
+void AnimatorGroup::Stop() {
+  if (status_ == AnimatorGroupStatus::STOPPED) {
+    return;
+  }
+  status_ = AnimatorGroupStatus::STOPPED;
+  for (auto &info : animators_) {
+    if (info.first) {
+      info.first->Stop();
+    }
+  }
+}
+
+void AnimatorGroup::OnAnimatorStop(const RefPtr<Animator> &animator) {
+  runningAnimators_.erase(animator);
+  if (runningAnimators_.empty()) {
     if (status_ == AnimatorGroupStatus::RUNNING) {
-        return;
+      status_ = AnimatorGroupStatus::STOPPED;
+      StatusListenable::NotifyStopListener();
     }
-    status_ = AnimatorGroupStatus::RUNNING;
-    for (auto& info : animators_) {
-        if (info.first) {
-            runningAnimators_.emplace(info.first);
-            info.first->Play();
-        }
-    }
-}
-
-void AnimatorGroup::Stop()
-{
-    if (status_ == AnimatorGroupStatus::STOPPED) {
-        return;
-    }
-    status_ = AnimatorGroupStatus::STOPPED;
-    for (auto& info : animators_) {
-        if (info.first) {
-            info.first->Stop();
-        }
-    }
-}
-
-void AnimatorGroup::OnAnimatorStop(const RefPtr<Animator>& animator)
-{
-    runningAnimators_.erase(animator);
-    if (runningAnimators_.empty()) {
-        if (status_ == AnimatorGroupStatus::RUNNING) {
-            status_ = AnimatorGroupStatus::STOPPED;
-            StatusListenable::NotifyStopListener();
-        }
-    }
+  }
 }
 
 } // namespace OHOS::Ace

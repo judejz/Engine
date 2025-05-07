@@ -22,37 +22,33 @@
 namespace OHOS::Ace {
 
 class PopupElement : public ComposedElement {
-    DECLARE_ACE_TYPE(PopupElement, ComposedElement);
+  DECLARE_ACE_TYPE(PopupElement, ComposedElement);
 
 public:
-    explicit PopupElement(const ComposeId& id) : ComposedElement(id) {}
-    ~PopupElement() override = default;
+  explicit PopupElement(const ComposeId &id) : ComposedElement(id) {}
+  ~PopupElement() override = default;
 
-    void PerformBuild() override;
+  void PerformBuild() override;
 
-    bool IsShow() const
-    {
-        if (popup_) {
-            return popup_->IsShow();
-        }
-        return false;
+  bool IsShow() const {
+    if (popup_) {
+      return popup_->IsShow();
     }
+    return false;
+  }
 
-    RefPtr<PopupComponent> GetPopupComponent() const
-    {
-        return popup_;
-    }
+  RefPtr<PopupComponent> GetPopupComponent() const { return popup_; }
 
-    virtual void OnStateChange(bool isVisible) {}
+  virtual void OnStateChange(bool isVisible) {}
 
 protected:
-    bool ShowPopup();
-    bool CancelPopup(const ComposeId& id);
-    bool ShowPopupInSubWindow();
-    bool CancelPopupInSubWindow(const ComposeId& id);
+  bool ShowPopup();
+  bool CancelPopup(const ComposeId &id);
+  bool ShowPopupInSubWindow();
+  bool CancelPopupInSubWindow(const ComposeId &id);
 
-    WeakPtr<StackElement> weakStack_;
-    RefPtr<PopupComponent> popup_;
+  WeakPtr<StackElement> weakStack_;
+  RefPtr<PopupComponent> popup_;
 };
 
 } // namespace OHOS::Ace

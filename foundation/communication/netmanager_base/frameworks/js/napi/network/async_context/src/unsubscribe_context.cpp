@@ -18,21 +18,21 @@
 static constexpr const int PARAM_NO_OPTIONS = 0;
 
 namespace OHOS::NetManagerStandard {
-UnsubscribeContext::UnsubscribeContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+UnsubscribeContext::UnsubscribeContext(napi_env env, EventManager *manager)
+    : BaseContext(env, manager) {}
 
-void UnsubscribeContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(params, paramsCount)) {
-        return;
-    }
+void UnsubscribeContext::ParseParams(napi_value *params, size_t paramsCount) {
+  if (!CheckParamsType(params, paramsCount)) {
+    return;
+  }
 
-    SetNeedPromise(false);
+  SetNeedPromise(false);
 
-    SetParseOK(true);
+  SetParseOK(true);
 }
 
-bool UnsubscribeContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    return paramsCount == PARAM_NO_OPTIONS;
+bool UnsubscribeContext::CheckParamsType(napi_value *params,
+                                         size_t paramsCount) {
+  return paramsCount == PARAM_NO_OPTIONS;
 }
 } // namespace OHOS::NetManagerStandard

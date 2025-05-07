@@ -19,35 +19,41 @@
 
 namespace OHOS {
 namespace Rosen {
-int RSBufferAvailableCallbackStub::OnRemoteRequest(
-    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
-{
-    if (!securityManager_.IsInterfaceCodeAccessible(code)) {
-        RS_LOGE("RSBufferAvailableCallbackStub::OnRemoteRequest no permission to access codeID=%{public}u.", code);
-        return ERR_INVALID_STATE;
-    }
+int RSBufferAvailableCallbackStub::OnRemoteRequest(uint32_t code,
+                                                   MessageParcel &data,
+                                                   MessageParcel &reply,
+                                                   MessageOption &option) {
+  if (!securityManager_.IsInterfaceCodeAccessible(code)) {
+    RS_LOGE("RSBufferAvailableCallbackStub::OnRemoteRequest no permission to "
+            "access codeID=%{public}u.",
+            code);
+    return ERR_INVALID_STATE;
+  }
 
-    auto token = data.ReadInterfaceToken();
-    if (token != RSIBufferAvailableCallback::GetDescriptor()) {
-        return ERR_INVALID_STATE;
-    }
+  auto token = data.ReadInterfaceToken();
+  if (token != RSIBufferAvailableCallback::GetDescriptor()) {
+    return ERR_INVALID_STATE;
+  }
 
-    int ret = ERR_NONE;
-    switch (code) {
-        case static_cast<uint32_t>(RSIBufferAvailableCallbackInterfaceCode::ON_BUFFER_AVAILABLE): {
-            OnBufferAvailable();
-            break;
-        }
-        default: {
-            ROSEN_LOGE("RSBufferAvailableCallbackStub::OnRemoteRequest error");
-            return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
-        }
-    }
+  int ret = ERR_NONE;
+  switch (code) {
+  case static_cast<uint32_t>(
+      RSIBufferAvailableCallbackInterfaceCode::ON_BUFFER_AVAILABLE): {
+    OnBufferAvailable();
+    break;
+  }
+  default: {
+    ROSEN_LOGE("RSBufferAvailableCallbackStub::OnRemoteRequest error");
+    return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
+  }
+  }
 
-    return ret;
+  return ret;
 }
 
-const RSInterfaceCodeSecurityManager RSBufferAvailableCallbackStub::securityManager_ = \
-    RSInterfaceCodeSecurityManager::CreateInstance<RSIBufferAvailableCallbackInterfaceCodeAccessVerifier>();
+const RSInterfaceCodeSecurityManager
+    RSBufferAvailableCallbackStub::securityManager_ =
+        RSInterfaceCodeSecurityManager::CreateInstance<
+            RSIBufferAvailableCallbackInterfaceCodeAccessVerifier>();
 } // namespace Rosen
 } // namespace OHOS

@@ -24,40 +24,43 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 using namespace ANIMATIONTEST;
-class RSPathAnimationTest : public RSAnimationBaseTest {
-};
+class RSPathAnimationTest : public RSAnimationBaseTest {};
 
 /**
  * @tc.name: GetTimingCurveTest001
  * @tc.desc: Verify the GetTimingCurve of PathAnimationTest
  * @tc.type: FUNC
  */
-HWTEST_F(RSPathAnimationTest, GetTimingCurveTest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSPathAnimationTest GetTimingCurveTest001 start";
-    /**
-     * @tc.steps: step1. init GetTimingCurve
-     */
-    auto property = std::make_shared<RSAnimatableProperty<Vector2f>>(Vector2f(0.f, 0.f));
-    auto modifier = std::make_shared<RSScaleModifier>(property);
-    canvasNode->AddModifier(modifier);
-    rsUiDirector->SendMessages();
-    sleep(DELAY_TIME_ONE);
-    auto startProperty = std::make_shared<RSAnimatableProperty<Vector2f>>(Vector2f(0.f, 0.f));
-    auto endProperty = std::make_shared<RSAnimatableProperty<Vector2f>>(Vector2f(1.f, 1.f));
-    auto pathAnimation = std::make_shared<RSPathAnimation>(property, ANIMATION_PATH, startProperty, endProperty);
-    pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
-    RSAnimationTimingCurve timingCurve = pathAnimation->GetTimingCurve();
-    /**
-     * @tc.steps: step2. start GetTimingCurve test
-     */
-    EXPECT_FALSE(pathAnimation == nullptr);
-    EXPECT_FALSE(pathAnimation->IsStarted());
-    pathAnimation->Start(canvasNode);
-    EXPECT_TRUE(pathAnimation->IsRunning());
-    EXPECT_TRUE(timingCurve.type_ == RSAnimationTimingCurve::CurveType::INTERPOLATING);
-    NotifyStartAnimation();
-    GTEST_LOG_(INFO) << "RSPathAnimationTest GetTimingCurveTest001 end";
+HWTEST_F(RSPathAnimationTest, GetTimingCurveTest001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSPathAnimationTest GetTimingCurveTest001 start";
+  /**
+   * @tc.steps: step1. init GetTimingCurve
+   */
+  auto property =
+      std::make_shared<RSAnimatableProperty<Vector2f>>(Vector2f(0.f, 0.f));
+  auto modifier = std::make_shared<RSScaleModifier>(property);
+  canvasNode->AddModifier(modifier);
+  rsUiDirector->SendMessages();
+  sleep(DELAY_TIME_ONE);
+  auto startProperty =
+      std::make_shared<RSAnimatableProperty<Vector2f>>(Vector2f(0.f, 0.f));
+  auto endProperty =
+      std::make_shared<RSAnimatableProperty<Vector2f>>(Vector2f(1.f, 1.f));
+  auto pathAnimation = std::make_shared<RSPathAnimation>(
+      property, ANIMATION_PATH, startProperty, endProperty);
+  pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
+  RSAnimationTimingCurve timingCurve = pathAnimation->GetTimingCurve();
+  /**
+   * @tc.steps: step2. start GetTimingCurve test
+   */
+  EXPECT_FALSE(pathAnimation == nullptr);
+  EXPECT_FALSE(pathAnimation->IsStarted());
+  pathAnimation->Start(canvasNode);
+  EXPECT_TRUE(pathAnimation->IsRunning());
+  EXPECT_TRUE(timingCurve.type_ ==
+              RSAnimationTimingCurve::CurveType::INTERPOLATING);
+  NotifyStartAnimation();
+  GTEST_LOG_(INFO) << "RSPathAnimationTest GetTimingCurveTest001 end";
 }
 
 /**
@@ -65,32 +68,36 @@ HWTEST_F(RSPathAnimationTest, GetTimingCurveTest001, TestSize.Level1)
  * @tc.desc: Verify the GetTimingCurve of PathAnimationTest
  * @tc.type: FUNC
  */
-HWTEST_F(RSPathAnimationTest, GetTimingCurveTest002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSPathAnimationTest GetTimingCurveTest002 start";
-    /**
-     * @tc.steps: step1. init GetTimingCurve
-     */
-    auto property = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
-    auto modifier = std::make_shared<RSBoundsModifier>(property);
-    canvasNode->AddModifier(modifier);
-    rsUiDirector->SendMessages();
-    sleep(DELAY_TIME_ONE);
-    auto startProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
-    auto endProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
-    auto pathAnimation = std::make_shared<RSPathAnimation>(property, ANIMATION_PATH, startProperty, endProperty);
-    pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
-    RSAnimationTimingCurve timingCurve = pathAnimation->GetTimingCurve();
-    /**
-     * @tc.steps: step2. start GetTimingCurve test
-     */
-    EXPECT_FALSE(pathAnimation == nullptr);
-    EXPECT_FALSE(pathAnimation->IsStarted());
-    pathAnimation->Start(canvasNode);
-    EXPECT_TRUE(pathAnimation->IsRunning());
-    EXPECT_TRUE(timingCurve.type_ == RSAnimationTimingCurve::CurveType::INTERPOLATING);
-    NotifyStartAnimation();
-    GTEST_LOG_(INFO) << "RSPathAnimationTest GetTimingCurveTest002 end";
+HWTEST_F(RSPathAnimationTest, GetTimingCurveTest002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSPathAnimationTest GetTimingCurveTest002 start";
+  /**
+   * @tc.steps: step1. init GetTimingCurve
+   */
+  auto property =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
+  auto modifier = std::make_shared<RSBoundsModifier>(property);
+  canvasNode->AddModifier(modifier);
+  rsUiDirector->SendMessages();
+  sleep(DELAY_TIME_ONE);
+  auto startProperty =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
+  auto endProperty =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
+  auto pathAnimation = std::make_shared<RSPathAnimation>(
+      property, ANIMATION_PATH, startProperty, endProperty);
+  pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
+  RSAnimationTimingCurve timingCurve = pathAnimation->GetTimingCurve();
+  /**
+   * @tc.steps: step2. start GetTimingCurve test
+   */
+  EXPECT_FALSE(pathAnimation == nullptr);
+  EXPECT_FALSE(pathAnimation->IsStarted());
+  pathAnimation->Start(canvasNode);
+  EXPECT_TRUE(pathAnimation->IsRunning());
+  EXPECT_TRUE(timingCurve.type_ ==
+              RSAnimationTimingCurve::CurveType::INTERPOLATING);
+  NotifyStartAnimation();
+  GTEST_LOG_(INFO) << "RSPathAnimationTest GetTimingCurveTest002 end";
 }
 
 /**
@@ -98,32 +105,35 @@ HWTEST_F(RSPathAnimationTest, GetTimingCurveTest002, TestSize.Level1)
  * @tc.desc: Verify the GetRotationMode of PathAnimationTest
  * @tc.type: FUNC
  */
-HWTEST_F(RSPathAnimationTest, GetRotationModeTest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSPathAnimationTest GetRotationModeTest001 start";
-    /**
-     * @tc.steps: step1. init GetRotationMode
-     */
-    auto property = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
-    auto modifier = std::make_shared<RSBoundsModifier>(property);
-    canvasNode->AddModifier(modifier);
-    rsUiDirector->SendMessages();
-    sleep(DELAY_TIME_ONE);
-    auto startProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
-    auto endProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
-    auto pathAnimation = std::make_shared<RSPathAnimation>(property, ANIMATION_PATH, startProperty, endProperty);
-    pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
-    /**
-     * @tc.steps: step2. start GetRotationMode test
-     */
-    EXPECT_FALSE(pathAnimation == nullptr);
-    EXPECT_FALSE(pathAnimation->IsStarted());
-    pathAnimation->Start(canvasNode);
-    EXPECT_TRUE(pathAnimation->IsRunning());
-    pathAnimation->SetRotationMode(RotationMode::ROTATE_AUTO);
-    EXPECT_FALSE(RotationMode::ROTATE_AUTO == pathAnimation->GetRotationMode());
-    NotifyStartAnimation();
-    GTEST_LOG_(INFO) << "RSPathAnimationTest GetRotationModeTest001 end";
+HWTEST_F(RSPathAnimationTest, GetRotationModeTest001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSPathAnimationTest GetRotationModeTest001 start";
+  /**
+   * @tc.steps: step1. init GetRotationMode
+   */
+  auto property =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
+  auto modifier = std::make_shared<RSBoundsModifier>(property);
+  canvasNode->AddModifier(modifier);
+  rsUiDirector->SendMessages();
+  sleep(DELAY_TIME_ONE);
+  auto startProperty =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
+  auto endProperty =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
+  auto pathAnimation = std::make_shared<RSPathAnimation>(
+      property, ANIMATION_PATH, startProperty, endProperty);
+  pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
+  /**
+   * @tc.steps: step2. start GetRotationMode test
+   */
+  EXPECT_FALSE(pathAnimation == nullptr);
+  EXPECT_FALSE(pathAnimation->IsStarted());
+  pathAnimation->Start(canvasNode);
+  EXPECT_TRUE(pathAnimation->IsRunning());
+  pathAnimation->SetRotationMode(RotationMode::ROTATE_AUTO);
+  EXPECT_FALSE(RotationMode::ROTATE_AUTO == pathAnimation->GetRotationMode());
+  NotifyStartAnimation();
+  GTEST_LOG_(INFO) << "RSPathAnimationTest GetRotationModeTest001 end";
 }
 
 /**
@@ -131,32 +141,35 @@ HWTEST_F(RSPathAnimationTest, GetRotationModeTest001, TestSize.Level1)
  * @tc.desc: Verify the GetRotationMode of PathAnimationTest
  * @tc.type: FUNC
  */
-HWTEST_F(RSPathAnimationTest, GetRotationModeTest002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSPathAnimationTest GetRotationModeTest002 start";
-    /**
-     * @tc.steps: step1. init GetRotationMode
-     */
-    auto property = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
-    auto modifier = std::make_shared<RSBoundsModifier>(property);
-    canvasNode->AddModifier(modifier);
-    rsUiDirector->SendMessages();
-    sleep(DELAY_TIME_ONE);
-    auto startProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
-    auto endProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
-    auto pathAnimation = std::make_shared<RSPathAnimation>(property, ANIMATION_PATH, startProperty, endProperty);
-    pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
-    pathAnimation->SetRotationMode(RotationMode::ROTATE_AUTO);
-    /**
-     * @tc.steps: step2. start GetRotationMode test
-     */
-    EXPECT_FALSE(pathAnimation == nullptr);
-    EXPECT_FALSE(pathAnimation->IsStarted());
-    pathAnimation->Start(canvasNode);
-    EXPECT_TRUE(pathAnimation->IsRunning());
-    EXPECT_EQ(RotationMode::ROTATE_AUTO, pathAnimation->GetRotationMode());
-    NotifyStartAnimation();
-    GTEST_LOG_(INFO) << "RSPathAnimationTest GetRotationModeTest002 end";
+HWTEST_F(RSPathAnimationTest, GetRotationModeTest002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSPathAnimationTest GetRotationModeTest002 start";
+  /**
+   * @tc.steps: step1. init GetRotationMode
+   */
+  auto property =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
+  auto modifier = std::make_shared<RSBoundsModifier>(property);
+  canvasNode->AddModifier(modifier);
+  rsUiDirector->SendMessages();
+  sleep(DELAY_TIME_ONE);
+  auto startProperty =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
+  auto endProperty =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
+  auto pathAnimation = std::make_shared<RSPathAnimation>(
+      property, ANIMATION_PATH, startProperty, endProperty);
+  pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
+  pathAnimation->SetRotationMode(RotationMode::ROTATE_AUTO);
+  /**
+   * @tc.steps: step2. start GetRotationMode test
+   */
+  EXPECT_FALSE(pathAnimation == nullptr);
+  EXPECT_FALSE(pathAnimation->IsStarted());
+  pathAnimation->Start(canvasNode);
+  EXPECT_TRUE(pathAnimation->IsRunning());
+  EXPECT_EQ(RotationMode::ROTATE_AUTO, pathAnimation->GetRotationMode());
+  NotifyStartAnimation();
+  GTEST_LOG_(INFO) << "RSPathAnimationTest GetRotationModeTest002 end";
 }
 
 /**
@@ -164,34 +177,38 @@ HWTEST_F(RSPathAnimationTest, GetRotationModeTest002, TestSize.Level1)
  * @tc.desc: Verify the GetRotationMode of PathAnimationTest
  * @tc.type: FUNC
  */
-HWTEST_F(RSPathAnimationTest, GetRotationModeTest003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSPathAnimationTest GetRotationModeTest003 start";
-    /**
-     * @tc.steps: step1. init GetRotationMode
-     */
-    auto property = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
-    auto modifier = std::make_shared<RSBoundsModifier>(property);
-    canvasNode->AddModifier(modifier);
-    rsUiDirector->SendMessages();
-    sleep(DELAY_TIME_ONE);
-    auto startProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
-    auto endProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
-    auto pathAnimation = std::make_shared<RSPathAnimation>(property, ANIMATION_PATH, startProperty, endProperty);
-    pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
-    pathAnimation->SetRotationMode(RotationMode::ROTATE_AUTO_REVERSE);
-    pathAnimation->SetAutoReverse(true);
-    pathAnimation->SetRepeatCount(2);
-    /**
-     * @tc.steps: step2. start GetRotationMode test
-     */
-    EXPECT_FALSE(pathAnimation == nullptr);
-    EXPECT_FALSE(pathAnimation->IsStarted());
-    pathAnimation->Start(canvasNode);
-    EXPECT_TRUE(pathAnimation->IsRunning());
-    EXPECT_EQ(RotationMode::ROTATE_AUTO_REVERSE, pathAnimation->GetRotationMode());
-    NotifyStartAnimation();
-    GTEST_LOG_(INFO) << "RSPathAnimationTest GetRotationModeTest003 end";
+HWTEST_F(RSPathAnimationTest, GetRotationModeTest003, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSPathAnimationTest GetRotationModeTest003 start";
+  /**
+   * @tc.steps: step1. init GetRotationMode
+   */
+  auto property =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
+  auto modifier = std::make_shared<RSBoundsModifier>(property);
+  canvasNode->AddModifier(modifier);
+  rsUiDirector->SendMessages();
+  sleep(DELAY_TIME_ONE);
+  auto startProperty =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
+  auto endProperty =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
+  auto pathAnimation = std::make_shared<RSPathAnimation>(
+      property, ANIMATION_PATH, startProperty, endProperty);
+  pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
+  pathAnimation->SetRotationMode(RotationMode::ROTATE_AUTO_REVERSE);
+  pathAnimation->SetAutoReverse(true);
+  pathAnimation->SetRepeatCount(2);
+  /**
+   * @tc.steps: step2. start GetRotationMode test
+   */
+  EXPECT_FALSE(pathAnimation == nullptr);
+  EXPECT_FALSE(pathAnimation->IsStarted());
+  pathAnimation->Start(canvasNode);
+  EXPECT_TRUE(pathAnimation->IsRunning());
+  EXPECT_EQ(RotationMode::ROTATE_AUTO_REVERSE,
+            pathAnimation->GetRotationMode());
+  NotifyStartAnimation();
+  GTEST_LOG_(INFO) << "RSPathAnimationTest GetRotationModeTest003 end";
 }
 
 /**
@@ -199,38 +216,41 @@ HWTEST_F(RSPathAnimationTest, GetRotationModeTest003, TestSize.Level1)
  * @tc.desc: Verify the GetBeginFraction of PathAnimationTest
  * @tc.type: FUNC
  */
-HWTEST_F(RSPathAnimationTest, GetBeginFractionTest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSPathAnimationTest GetBeginFractionTest001 start";
-    /**
-     * @tc.steps: step1. init GetBeginFraction
-     */
-    auto property = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
-    auto modifier = std::make_shared<RSBoundsModifier>(property);
-    canvasNode->AddModifier(modifier);
-    rsUiDirector->SendMessages();
-    sleep(DELAY_TIME_ONE);
-    auto startProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
-    auto endProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
-    auto pathAnimation = std::make_shared<RSPathAnimation>(property, ANIMATION_PATH, startProperty, endProperty);
-    pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
-    /**
-     * @tc.steps: step2. start GetBeginFraction test
-     */
-    EXPECT_FALSE(pathAnimation == nullptr);
-    EXPECT_FALSE(pathAnimation->IsStarted());
-    pathAnimation->Start(canvasNode);
-    EXPECT_TRUE(pathAnimation->IsRunning());
-    pathAnimation->SetBeginFraction(0.1f);
-    EXPECT_FALSE(pathAnimation->GetBeginFraction() == 0.1f);
-    pathAnimation->Pause();
-    pathAnimation->Resume();
-    EXPECT_TRUE(pathAnimation->IsRunning());
-    pathAnimation->SetBeginFraction(-1.0f);
-    EXPECT_FALSE(pathAnimation->GetBeginFraction() == -1.0f);
-    pathAnimation->SetBeginFraction(2.0f);
-    EXPECT_FALSE(pathAnimation->GetBeginFraction() == 2.0f);
-    GTEST_LOG_(INFO) << "RSPathAnimationTest GetBeginFractionTest001 end";
+HWTEST_F(RSPathAnimationTest, GetBeginFractionTest001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSPathAnimationTest GetBeginFractionTest001 start";
+  /**
+   * @tc.steps: step1. init GetBeginFraction
+   */
+  auto property =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
+  auto modifier = std::make_shared<RSBoundsModifier>(property);
+  canvasNode->AddModifier(modifier);
+  rsUiDirector->SendMessages();
+  sleep(DELAY_TIME_ONE);
+  auto startProperty =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
+  auto endProperty =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
+  auto pathAnimation = std::make_shared<RSPathAnimation>(
+      property, ANIMATION_PATH, startProperty, endProperty);
+  pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
+  /**
+   * @tc.steps: step2. start GetBeginFraction test
+   */
+  EXPECT_FALSE(pathAnimation == nullptr);
+  EXPECT_FALSE(pathAnimation->IsStarted());
+  pathAnimation->Start(canvasNode);
+  EXPECT_TRUE(pathAnimation->IsRunning());
+  pathAnimation->SetBeginFraction(0.1f);
+  EXPECT_FALSE(pathAnimation->GetBeginFraction() == 0.1f);
+  pathAnimation->Pause();
+  pathAnimation->Resume();
+  EXPECT_TRUE(pathAnimation->IsRunning());
+  pathAnimation->SetBeginFraction(-1.0f);
+  EXPECT_FALSE(pathAnimation->GetBeginFraction() == -1.0f);
+  pathAnimation->SetBeginFraction(2.0f);
+  EXPECT_FALSE(pathAnimation->GetBeginFraction() == 2.0f);
+  GTEST_LOG_(INFO) << "RSPathAnimationTest GetBeginFractionTest001 end";
 }
 
 /**
@@ -238,32 +258,35 @@ HWTEST_F(RSPathAnimationTest, GetBeginFractionTest001, TestSize.Level1)
  * @tc.desc: Verify the GetBeginFraction of PathAnimationTest
  * @tc.type: FUNC
  */
-HWTEST_F(RSPathAnimationTest, GetBeginFractionTest002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSPathAnimationTest GetBeginFractionTest002 start";
-    /**
-     * @tc.steps: step1. init GetBeginFraction
-     */
-    auto property = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
-    auto modifier = std::make_shared<RSBoundsModifier>(property);
-    canvasNode->AddModifier(modifier);
-    rsUiDirector->SendMessages();
-    sleep(DELAY_TIME_ONE);
-    auto startProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
-    auto endProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
-    auto pathAnimation = std::make_shared<RSPathAnimation>(property, ANIMATION_PATH, startProperty, endProperty);
-    pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
-    pathAnimation->SetBeginFraction(0.1f);
-    /**
-     * @tc.steps: step2. start GetBeginFraction test
-     */
-    EXPECT_FALSE(pathAnimation == nullptr);
-    EXPECT_FALSE(pathAnimation->IsStarted());
-    pathAnimation->Start(canvasNode);
-    EXPECT_TRUE(pathAnimation->IsRunning());
-    EXPECT_EQ(0.1f, pathAnimation->GetBeginFraction());
-    NotifyStartAnimation();
-    GTEST_LOG_(INFO) << "RSPathAnimationTest GetBeginFractionTest002 end";
+HWTEST_F(RSPathAnimationTest, GetBeginFractionTest002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSPathAnimationTest GetBeginFractionTest002 start";
+  /**
+   * @tc.steps: step1. init GetBeginFraction
+   */
+  auto property =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
+  auto modifier = std::make_shared<RSBoundsModifier>(property);
+  canvasNode->AddModifier(modifier);
+  rsUiDirector->SendMessages();
+  sleep(DELAY_TIME_ONE);
+  auto startProperty =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
+  auto endProperty =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
+  auto pathAnimation = std::make_shared<RSPathAnimation>(
+      property, ANIMATION_PATH, startProperty, endProperty);
+  pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
+  pathAnimation->SetBeginFraction(0.1f);
+  /**
+   * @tc.steps: step2. start GetBeginFraction test
+   */
+  EXPECT_FALSE(pathAnimation == nullptr);
+  EXPECT_FALSE(pathAnimation->IsStarted());
+  pathAnimation->Start(canvasNode);
+  EXPECT_TRUE(pathAnimation->IsRunning());
+  EXPECT_EQ(0.1f, pathAnimation->GetBeginFraction());
+  NotifyStartAnimation();
+  GTEST_LOG_(INFO) << "RSPathAnimationTest GetBeginFractionTest002 end";
 }
 
 /**
@@ -271,38 +294,41 @@ HWTEST_F(RSPathAnimationTest, GetBeginFractionTest002, TestSize.Level1)
  * @tc.desc: Verify the GetEndFraction of PathAnimationTest
  * @tc.type: FUNC
  */
-HWTEST_F(RSPathAnimationTest, GetEndFractionTest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSPathAnimationTest GetEndFractionTest001 start";
-    /**
-     * @tc.steps: step1. init GetEndFraction
-     */
-    auto property = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
-    auto modifier = std::make_shared<RSBoundsModifier>(property);
-    canvasNode->AddModifier(modifier);
-    rsUiDirector->SendMessages();
-    sleep(DELAY_TIME_ONE);
-    auto startProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
-    auto endProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
-    auto pathAnimation = std::make_shared<RSPathAnimation>(property, ANIMATION_PATH, startProperty, endProperty);
-    pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
-    /**
-     * @tc.steps: step2. start GetEndFraction test
-     */
-    EXPECT_FALSE(pathAnimation == nullptr);
-    EXPECT_FALSE(pathAnimation->IsStarted());
-    pathAnimation->Start(canvasNode);
-    EXPECT_TRUE(pathAnimation->IsRunning());
-    pathAnimation->SetEndFraction(0.6f);
-    EXPECT_FALSE(pathAnimation->GetEndFraction() == 0.6f);
-    pathAnimation->Pause();
-    pathAnimation->Resume();
-    EXPECT_TRUE(pathAnimation->IsRunning());
-    pathAnimation->SetBeginFraction(-1.0f);
-    EXPECT_FALSE(pathAnimation->GetEndFraction() == -1.0f);
-    pathAnimation->SetBeginFraction(2.0f);
-    EXPECT_FALSE(pathAnimation->GetEndFraction() == 2.0f);
-    GTEST_LOG_(INFO) << "RSPathAnimationTest GetEndFractionTest001 end";
+HWTEST_F(RSPathAnimationTest, GetEndFractionTest001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSPathAnimationTest GetEndFractionTest001 start";
+  /**
+   * @tc.steps: step1. init GetEndFraction
+   */
+  auto property =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
+  auto modifier = std::make_shared<RSBoundsModifier>(property);
+  canvasNode->AddModifier(modifier);
+  rsUiDirector->SendMessages();
+  sleep(DELAY_TIME_ONE);
+  auto startProperty =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
+  auto endProperty =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
+  auto pathAnimation = std::make_shared<RSPathAnimation>(
+      property, ANIMATION_PATH, startProperty, endProperty);
+  pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
+  /**
+   * @tc.steps: step2. start GetEndFraction test
+   */
+  EXPECT_FALSE(pathAnimation == nullptr);
+  EXPECT_FALSE(pathAnimation->IsStarted());
+  pathAnimation->Start(canvasNode);
+  EXPECT_TRUE(pathAnimation->IsRunning());
+  pathAnimation->SetEndFraction(0.6f);
+  EXPECT_FALSE(pathAnimation->GetEndFraction() == 0.6f);
+  pathAnimation->Pause();
+  pathAnimation->Resume();
+  EXPECT_TRUE(pathAnimation->IsRunning());
+  pathAnimation->SetBeginFraction(-1.0f);
+  EXPECT_FALSE(pathAnimation->GetEndFraction() == -1.0f);
+  pathAnimation->SetBeginFraction(2.0f);
+  EXPECT_FALSE(pathAnimation->GetEndFraction() == 2.0f);
+  GTEST_LOG_(INFO) << "RSPathAnimationTest GetEndFractionTest001 end";
 }
 
 /**
@@ -310,63 +336,68 @@ HWTEST_F(RSPathAnimationTest, GetEndFractionTest001, TestSize.Level1)
  * @tc.desc: Verify the GetEndFraction of PathAnimationTest
  * @tc.type: FUNC
  */
-HWTEST_F(RSPathAnimationTest, GetEndFractionTest002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSPathAnimationTest GetEndFractionTest002 start";
-    /**
-     * @tc.steps: step1. init GetEndFraction
-     */
-    auto property = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
-    auto modifier = std::make_shared<RSBoundsModifier>(property);
-    canvasNode->AddModifier(modifier);
-    rsUiDirector->SendMessages();
-    sleep(DELAY_TIME_ONE);
-    auto startProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
-    auto endProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
-    auto pathAnimation = std::make_shared<RSPathAnimation>(property, ANIMATION_PATH, startProperty, endProperty);
-    pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
-    pathAnimation->SetEndFraction(0.6f);
-    /**
-     * @tc.steps: step2. start GetEndFraction test
-     */
-    EXPECT_FALSE(pathAnimation == nullptr);
-    EXPECT_FALSE(pathAnimation->IsStarted());
-    pathAnimation->Start(canvasNode);
-    EXPECT_TRUE(pathAnimation->IsRunning());
-    EXPECT_EQ(0.6f, pathAnimation->GetEndFraction());
-    NotifyStartAnimation();
-    GTEST_LOG_(INFO) << "RSPathAnimationTest GetEndFractionTest002 end";
+HWTEST_F(RSPathAnimationTest, GetEndFractionTest002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSPathAnimationTest GetEndFractionTest002 start";
+  /**
+   * @tc.steps: step1. init GetEndFraction
+   */
+  auto property =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
+  auto modifier = std::make_shared<RSBoundsModifier>(property);
+  canvasNode->AddModifier(modifier);
+  rsUiDirector->SendMessages();
+  sleep(DELAY_TIME_ONE);
+  auto startProperty =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
+  auto endProperty =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
+  auto pathAnimation = std::make_shared<RSPathAnimation>(
+      property, ANIMATION_PATH, startProperty, endProperty);
+  pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
+  pathAnimation->SetEndFraction(0.6f);
+  /**
+   * @tc.steps: step2. start GetEndFraction test
+   */
+  EXPECT_FALSE(pathAnimation == nullptr);
+  EXPECT_FALSE(pathAnimation->IsStarted());
+  pathAnimation->Start(canvasNode);
+  EXPECT_TRUE(pathAnimation->IsRunning());
+  EXPECT_EQ(0.6f, pathAnimation->GetEndFraction());
+  NotifyStartAnimation();
+  GTEST_LOG_(INFO) << "RSPathAnimationTest GetEndFractionTest002 end";
 }
-
 
 /**
  * @tc.name: StartNonNormalTest001
  * @tc.desc: Verify the StartNonNormalTest of PathAnimationTest
  * @tc.type: FUNC
  */
-HWTEST_F(RSPathAnimationTest, StartNonNormalTest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSPathAnimationTest StartNonNormalTest001 start";
-    /**
-     * @tc.steps: step1. init StartNonNormalTest
-     */
-    auto property = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
-    auto modifier = std::make_shared<RSBoundsModifier>(property);
-    canvasNode->AddModifier(modifier);
-    rsUiDirector->SendMessages();
-    sleep(DELAY_TIME_ONE);
-    auto startProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
-    auto endProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
-    auto pathAnimation = std::make_shared<RSPathAnimation>(property, "", startProperty, endProperty);
-    pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
-    /**
-     * @tc.steps: step2. start StartNonNormalTest test
-     */
-    EXPECT_FALSE(pathAnimation == nullptr);
-    EXPECT_FALSE(pathAnimation->IsStarted());
-    pathAnimation->Start(canvasNode);
-    EXPECT_TRUE(pathAnimation->IsRunning());
-    GTEST_LOG_(INFO) << "RSPathAnimationTest StartNonNormalTest001 end";
+HWTEST_F(RSPathAnimationTest, StartNonNormalTest001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSPathAnimationTest StartNonNormalTest001 start";
+  /**
+   * @tc.steps: step1. init StartNonNormalTest
+   */
+  auto property =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
+  auto modifier = std::make_shared<RSBoundsModifier>(property);
+  canvasNode->AddModifier(modifier);
+  rsUiDirector->SendMessages();
+  sleep(DELAY_TIME_ONE);
+  auto startProperty =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
+  auto endProperty =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
+  auto pathAnimation = std::make_shared<RSPathAnimation>(
+      property, "", startProperty, endProperty);
+  pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
+  /**
+   * @tc.steps: step2. start StartNonNormalTest test
+   */
+  EXPECT_FALSE(pathAnimation == nullptr);
+  EXPECT_FALSE(pathAnimation->IsStarted());
+  pathAnimation->Start(canvasNode);
+  EXPECT_TRUE(pathAnimation->IsRunning());
+  GTEST_LOG_(INFO) << "RSPathAnimationTest StartNonNormalTest001 end";
 }
 
 /**
@@ -374,39 +405,42 @@ HWTEST_F(RSPathAnimationTest, StartNonNormalTest001, TestSize.Level1)
  * @tc.desc: Verify the StartNonNormalTest of PathAnimationTest
  * @tc.type: FUNC
  */
-HWTEST_F(RSPathAnimationTest, StartNonNormalTest002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSPathAnimationTest StartNonNormalTest002 start";
-    /**
-     * @tc.steps: step1. init GetEndFraction
-     */
-    auto property = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
-    auto modifier = std::make_shared<RSBoundsModifier>(property);
-    canvasNode->AddModifier(modifier);
-    rsUiDirector->SendMessages();
-    sleep(DELAY_TIME_ONE);
-    auto startProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
-    auto endProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
-    auto pathAnimation = std::make_shared<RSPathAnimation>(property, ANIMATION_PATH, startProperty, endProperty);
-    pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
-    /**
-     * @tc.steps: step2. start GetEndFraction test
-     */
-    EXPECT_FALSE(pathAnimation == nullptr);
-    EXPECT_FALSE(pathAnimation->IsStarted());
-    pathAnimation->Start(nullptr);
-    EXPECT_FALSE(pathAnimation->IsRunning());
-    pathAnimation->Pause();
-    EXPECT_FALSE(pathAnimation->IsPaused());
-    pathAnimation->Resume();
-    EXPECT_FALSE(pathAnimation->IsRunning());
-    pathAnimation->Reverse();
-    pathAnimation->Finish();
-    EXPECT_FALSE(pathAnimation->IsFinished());
-    pathAnimation->Start(canvasNode);
-    EXPECT_TRUE(pathAnimation->IsRunning());
-    NotifyStartAnimation();
-    GTEST_LOG_(INFO) << "RSPathAnimationTest StartNonNormalTest002 end";
+HWTEST_F(RSPathAnimationTest, StartNonNormalTest002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSPathAnimationTest StartNonNormalTest002 start";
+  /**
+   * @tc.steps: step1. init GetEndFraction
+   */
+  auto property =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
+  auto modifier = std::make_shared<RSBoundsModifier>(property);
+  canvasNode->AddModifier(modifier);
+  rsUiDirector->SendMessages();
+  sleep(DELAY_TIME_ONE);
+  auto startProperty =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
+  auto endProperty =
+      std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
+  auto pathAnimation = std::make_shared<RSPathAnimation>(
+      property, ANIMATION_PATH, startProperty, endProperty);
+  pathAnimation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
+  /**
+   * @tc.steps: step2. start GetEndFraction test
+   */
+  EXPECT_FALSE(pathAnimation == nullptr);
+  EXPECT_FALSE(pathAnimation->IsStarted());
+  pathAnimation->Start(nullptr);
+  EXPECT_FALSE(pathAnimation->IsRunning());
+  pathAnimation->Pause();
+  EXPECT_FALSE(pathAnimation->IsPaused());
+  pathAnimation->Resume();
+  EXPECT_FALSE(pathAnimation->IsRunning());
+  pathAnimation->Reverse();
+  pathAnimation->Finish();
+  EXPECT_FALSE(pathAnimation->IsFinished());
+  pathAnimation->Start(canvasNode);
+  EXPECT_TRUE(pathAnimation->IsRunning());
+  NotifyStartAnimation();
+  GTEST_LOG_(INFO) << "RSPathAnimationTest StartNonNormalTest002 end";
 }
 
 } // namespace Rosen

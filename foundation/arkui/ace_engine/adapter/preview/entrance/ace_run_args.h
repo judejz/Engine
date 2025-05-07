@@ -17,8 +17,8 @@
 #define FOUNDATION_ACE_ADAPTER_PREVIEW_ACE_RUN_OPTIONS_H
 
 #include <functional>
-#include <string>
 #include <map>
+#include <string>
 
 #include "base/utils/device_config.h"
 #include "base/utils/device_type.h"
@@ -26,78 +26,80 @@
 
 namespace OHOS::Ace::Platform {
 
-using SendRenderDataCallback = bool (*)(const void*, const size_t, const int32_t, const int32_t, const uint64_t);
+using SendRenderDataCallback = bool (*)(const void *, const size_t,
+                                        const int32_t, const int32_t,
+                                        const uint64_t);
 using SendCurrentRouterCallback = bool (*)(const std::string currentRouterPath);
-using FastPreviewErrorCallback = void (*)(const std::string& jsonStr);
+using FastPreviewErrorCallback = void (*)(const std::string &jsonStr);
 
 constexpr uint32_t THEME_ID_LIGHT = 117440515;
 constexpr uint32_t THEME_ID_DARK = 117440516;
 
 enum class AceVersion {
-    ACE_1_0,
-    ACE_2_0,
+  ACE_1_0,
+  ACE_2_0,
 };
 
 enum class ProjectModel {
-    FA,
-    STAGE,
+  FA,
+  STAGE,
 };
 
 struct ACE_FORCE_EXPORT AceRunArgs {
-    // the adopted project model
-    ProjectModel projectModel = ProjectModel::FA;
-    // stores routing information
-    std::string pageProfile = "";
-    // The absolute path end of "default".
-    std::string assetPath;
-    // The absolute path of system resources.
-    std::string systemResourcesPath;
-    // The absolute path of app resources.
-    std::string appResourcesPath;
+  // the adopted project model
+  ProjectModel projectModel = ProjectModel::FA;
+  // stores routing information
+  std::string pageProfile = "";
+  // The absolute path end of "default".
+  std::string assetPath;
+  // The absolute path of system resources.
+  std::string systemResourcesPath;
+  // The absolute path of app resources.
+  std::string appResourcesPath;
 
-    // Indicate light or dark theme.
-    uint32_t themeId = THEME_ID_LIGHT;
+  // Indicate light or dark theme.
+  uint32_t themeId = THEME_ID_LIGHT;
 
-    OHOS::Ace::DeviceConfig deviceConfig = {
-        .orientation = DeviceOrientation::PORTRAIT,
-        .density = 1.0,
-        .deviceType = DeviceType::PHONE,
-        .colorMode = ColorMode::LIGHT,
-    };
+  OHOS::Ace::DeviceConfig deviceConfig = {
+      .orientation = DeviceOrientation::PORTRAIT,
+      .density = 1.0,
+      .deviceType = DeviceType::PHONE,
+      .colorMode = ColorMode::LIGHT,
+  };
 
-    // Set page path to launch directly, or launch the main page in default.
-    std::string url;
+  // Set page path to launch directly, or launch the main page in default.
+  std::string url;
 
-    std::string windowTitle;
+  std::string windowTitle;
 
-    bool isRound = false;
-    int32_t viewWidth = 0;
-    int32_t viewHeight = 0;
-    int32_t deviceWidth = 0;
-    int32_t deviceHeight = 0;
+  bool isRound = false;
+  int32_t viewWidth = 0;
+  int32_t viewHeight = 0;
+  int32_t deviceWidth = 0;
+  int32_t deviceHeight = 0;
 
-    // Locale
-    std::string language = "zh";
-    std::string region = "CN";
-    std::string script = "";
+  // Locale
+  std::string language = "zh";
+  std::string region = "CN";
+  std::string script = "";
 
-    std::string configChanges;
+  std::string configChanges;
 
-    AceVersion aceVersion = AceVersion::ACE_1_0;
+  AceVersion aceVersion = AceVersion::ACE_1_0;
 
-    bool formsEnabled = false;
+  bool formsEnabled = false;
 
-    SendRenderDataCallback onRender = nullptr;
-    SendCurrentRouterCallback onRouterChange = nullptr;
-    FastPreviewErrorCallback onError = nullptr;
+  SendRenderDataCallback onRender = nullptr;
+  SendCurrentRouterCallback onRouterChange = nullptr;
+  FastPreviewErrorCallback onError = nullptr;
 
-    // Container sdk path.
-    std::string containerSdkPath = "";
-    bool isComponentMode = false;
+  // Container sdk path.
+  std::string containerSdkPath = "";
+  bool isComponentMode = false;
 
-    // for strict mode
-    std::map<std::string, std::string> pkgContextInfoJsonStringMap;
-    std::map<std::string, std::string> packageNameList;
+  // for strict mode
+  std::map<std::string, std::string> pkgContextInfoJsonStringMap;
+  std::map<std::string, std::string> packageNameList;
 };
 
 } // namespace OHOS::Ace::Platform

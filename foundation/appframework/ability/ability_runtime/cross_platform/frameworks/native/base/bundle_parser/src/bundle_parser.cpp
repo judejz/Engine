@@ -24,11 +24,11 @@
 
 namespace OHOS {
 namespace AppExecFwk {
-int32_t BundleParser::Parse(const std::vector<uint8_t>& buf, InnerBundleInfo& bundleInfo)
-{
-    bundleInfo.SetIsNewVersion(true);
-    ModuleProfile moduleProfile;
-    return moduleProfile.TransformTo(buf, bundleInfo);
+int32_t BundleParser::Parse(const std::vector<uint8_t> &buf,
+                            InnerBundleInfo &bundleInfo) {
+  bundleInfo.SetIsNewVersion(true);
+  ModuleProfile moduleProfile;
+  return moduleProfile.TransformTo(buf, bundleInfo);
 }
 } // namespace AppExecFwk
 } // namespace OHOS

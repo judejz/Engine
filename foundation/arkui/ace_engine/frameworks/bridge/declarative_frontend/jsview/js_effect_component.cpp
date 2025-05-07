@@ -23,39 +23,37 @@ namespace OHOS::Ace {
 std::unique_ptr<EffectComponentModel> EffectComponentModel::instance_ = nullptr;
 std::mutex EffectComponentModel::mutex_;
 
-EffectComponentModel* EffectComponentModel::GetInstance()
-{
+EffectComponentModel *EffectComponentModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::EffectComponentModelNG());
+      instance_.reset(new NG::EffectComponentModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::EffectComponentModelNG());
-            } else {
-                // empty implementation
-                instance_.reset(new Framework::EffectComponentModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::EffectComponentModelNG());
+      } else {
+        // empty implementation
+        instance_.reset(new Framework::EffectComponentModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
-void JSEffectComponent::Create()
-{
-    EffectComponentModel::GetInstance()->Create();
+void JSEffectComponent::Create() {
+  EffectComponentModel::GetInstance()->Create();
 }
 
-void JSEffectComponent::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSEffectComponent>::Declare("EffectComponent");
-    MethodOptions opt = MethodOptions::NONE;
-    JSClass<JSEffectComponent>::StaticMethod("create", &JSEffectComponent::Create, opt);
+void JSEffectComponent::JSBind(BindingTarget globalObj) {
+  JSClass<JSEffectComponent>::Declare("EffectComponent");
+  MethodOptions opt = MethodOptions::NONE;
+  JSClass<JSEffectComponent>::StaticMethod("create", &JSEffectComponent::Create,
+                                           opt);
 
-    JSClass<JSEffectComponent>::InheritAndBind<JSViewAbstract>(globalObj);
+  JSClass<JSEffectComponent>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 } // namespace OHOS::Ace::Framework

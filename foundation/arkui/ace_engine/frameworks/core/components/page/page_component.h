@@ -21,30 +21,25 @@
 namespace OHOS::Ace {
 
 class PageComponent : public ComposedComponent {
-    DECLARE_ACE_TYPE(PageComponent, ComposedComponent);
+  DECLARE_ACE_TYPE(PageComponent, ComposedComponent);
 
 public:
-    PageComponent(int32_t pageId, const std::string& pageUrl, const RefPtr<Component>& child);
-    PageComponent(
-        int32_t pageId, const std::string& pageUrl, const ComposeId& cardComposeId, const RefPtr<Component>& child);
-    ~PageComponent() override = default;
+  PageComponent(int32_t pageId, const std::string &pageUrl,
+                const RefPtr<Component> &child);
+  PageComponent(int32_t pageId, const std::string &pageUrl,
+                const ComposeId &cardComposeId, const RefPtr<Component> &child);
+  ~PageComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 
-    int32_t GetPageId()
-    {
-        return pageId_;
-    }
+  int32_t GetPageId() { return pageId_; }
 
-    const std::string& GetPageUrl()
-    {
-        return pageUrl_;
-    }
+  const std::string &GetPageUrl() { return pageUrl_; }
 
 private:
-    int32_t pageId_ = -1;
-    std::string pageUrl_;
-    ComposeId cardComposeId_;
+  int32_t pageId_ = -1;
+  std::string pageUrl_;
+  ComposeId cardComposeId_;
 };
 
 } // namespace OHOS::Ace

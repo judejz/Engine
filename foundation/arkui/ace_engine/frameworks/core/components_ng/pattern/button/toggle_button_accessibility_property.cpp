@@ -21,17 +21,14 @@
 #include "core/components_ng/pattern/button/toggle_button_pattern.h"
 
 namespace OHOS::Ace::NG {
-bool ToggleButtonAccessibilityProperty::IsCheckable() const
-{
-    return true;
-}
+bool ToggleButtonAccessibilityProperty::IsCheckable() const { return true; }
 
-bool ToggleButtonAccessibilityProperty::IsChecked() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, false);
-    auto toggleButtonPaintProperty = frameNode->GetPaintProperty<ToggleButtonPaintProperty>();
-    CHECK_NULL_RETURN(toggleButtonPaintProperty, false);
-    return toggleButtonPaintProperty->GetIsOn().value_or(false);
+bool ToggleButtonAccessibilityProperty::IsChecked() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, false);
+  auto toggleButtonPaintProperty =
+      frameNode->GetPaintProperty<ToggleButtonPaintProperty>();
+  CHECK_NULL_RETURN(toggleButtonPaintProperty, false);
+  return toggleButtonPaintProperty->GetIsOn().value_or(false);
 }
 } // namespace OHOS::Ace::NG

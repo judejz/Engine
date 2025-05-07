@@ -32,133 +32,132 @@
 namespace OHOS::Ace::NG {
 
 class SvgGraphic : public SvgNode {
-    DECLARE_ACE_TYPE(SvgGraphic, SvgNode);
+  DECLARE_ACE_TYPE(SvgGraphic, SvgNode);
 
 public:
-    SvgGraphic() : SvgNode()
-    {
-        InitGraphicFlag();
-    }
-    ~SvgGraphic() override = default;
+  SvgGraphic() : SvgNode() { InitGraphicFlag(); }
+  ~SvgGraphic() override = default;
 
-    void OnDraw(RSCanvas& canvas, const Size& layout, const std::optional<Color>& color) override;
+  void OnDraw(RSCanvas &canvas, const Size &layout,
+              const std::optional<Color> &color) override;
+
 protected:
-    void OnGraphicFill()
-    {
+  void OnGraphicFill() {
 #ifndef USE_ROSEN_DRAWING
-        if (skCanvas_) {
-            auto smoothEdge = GetSmoothEdge();
-            if (GreatNotEqual(smoothEdge, 0.0f)) {
-                auto filter = SkMaskFilter::MakeBlur(SkBlurStyle::kNormal_SkBlurStyle, smoothEdge, false);
-                auto tmpFillPaint = fillPaint_;
-                tmpFillPaint.setMaskFilter(filter);
-                skCanvas_->drawPath(path_, tmpFillPaint);
-                tmpFillPaint.setMaskFilter(nullptr);
-            } else {
-                skCanvas_->drawPath(path_, fillPaint_);
-            }
-        }
-#else
-        if (rsCanvas_) {
-            auto smoothEdge = GetSmoothEdge();
-            if (SystemProperties::GetDebugEnabled()) {
-                TAG_LOGD(AceLogTag::ACE_IMAGE, "svg path:%{public}s, smoothEdge = %{public}f",
-                    path_.ConvertToSVGString().c_str(), smoothEdge);
-            }
-            if (GreatNotEqual(smoothEdge, 0.0f)) {
-                RSFilter filter;
-                filter.SetMaskFilter(RSMaskFilter::CreateBlurMaskFilter(
-                    RSBlurType::NORMAL, static_cast<double>(smoothEdge), false
-                ));
-                auto tmpFillBrush = fillBrush_;
-                tmpFillBrush.SetFilter(filter);
-                rsCanvas_->AttachBrush(tmpFillBrush);
-                rsCanvas_->DrawPath(path_);
-                rsCanvas_->DetachBrush();
-            } else {
-                rsCanvas_->AttachBrush(fillBrush_);
-                rsCanvas_->DrawPath(path_);
-                rsCanvas_->DetachBrush();
-            }
-        }
-#endif
+    if (skCanvas_) {
+      auto smoothEdge = GetSmoothEdge();
+      if (GreatNotEqual(smoothEdge, 0.0f)) {
+        auto filter = SkMaskFilter::MakeBlur(SkBlurStyle::kNormal_SkBlurStyle,
+                                             smoothEdge, false);
+        auto tmpFillPaint = fillPaint_;
+        tmpFillPaint.setMaskFilter(filter);
+        skCanvas_->drawPath(path_, tmpFillPaint);
+        tmpFillPaint.setMaskFilter(nullptr);
+      } else {
+        skCanvas_->drawPath(path_, fillPaint_);
+      }
     }
+#else
+    if (rsCanvas_) {
+      auto smoothEdge = GetSmoothEdge();
+      if (SystemProperties::GetDebugEnabled()) {
+        TAG_LOGD(AceLogTag::ACE_IMAGE,
+                 "svg path:%{public}s, smoothEdge = %{public}f",
+                 path_.ConvertToSVGString().c_str(), smoothEdge);
+      }
+      if (GreatNotEqual(smoothEdge, 0.0f)) {
+        RSFilter filter;
+        filter.SetMaskFilter(RSMaskFilter::CreateBlurMaskFilter(
+            RSBlurType::NORMAL, static_cast<double>(smoothEdge), false));
+        auto tmpFillBrush = fillBrush_;
+        tmpFillBrush.SetFilter(filter);
+        rsCanvas_->AttachBrush(tmpFillBrush);
+        rsCanvas_->DrawPath(path_);
+        rsCanvas_->DetachBrush();
+      } else {
+        rsCanvas_->AttachBrush(fillBrush_);
+        rsCanvas_->DrawPath(path_);
+        rsCanvas_->DetachBrush();
+      }
+    }
+#endif
+  }
 
-    void OnGraphicStroke()
-    {
+  void OnGraphicStroke() {
 #ifndef USE_ROSEN_DRAWING
-        if (skCanvas_) {
-            auto smoothEdge = GetSmoothEdge();
-            if (GreatNotEqual(smoothEdge, 0.0f)) {
-                auto filter = SkMaskFilter::MakeBlur(SkBlurStyle::kNormal_SkBlurStyle, smoothEdge, false);
-                auto tmpStrokePaint = strokePaint_;
-                tmpStrokePaint.setMaskFilter(filter);
-                skCanvas_->drawPath(path_, tmpStrokePaint);
-                tmpStrokePaint.setMaskFilter(nullptr);
-            } else {
-                skCanvas_->drawPath(path_, strokePaint_);
-            }
-        }
+    if (skCanvas_) {
+      auto smoothEdge = GetSmoothEdge();
+      if (GreatNotEqual(smoothEdge, 0.0f)) {
+        auto filter = SkMaskFilter::MakeBlur(SkBlurStyle::kNormal_SkBlurStyle,
+                                             smoothEdge, false);
+        auto tmpStrokePaint = strokePaint_;
+        tmpStrokePaint.setMaskFilter(filter);
+        skCanvas_->drawPath(path_, tmpStrokePaint);
+        tmpStrokePaint.setMaskFilter(nullptr);
+      } else {
+        skCanvas_->drawPath(path_, strokePaint_);
+      }
+    }
 #else
-        if (rsCanvas_) {
-            auto smoothEdge = GetSmoothEdge();
-            if (SystemProperties::GetDebugEnabled()) {
-                TAG_LOGD(AceLogTag::ACE_IMAGE, "svg path:%{public}s, smoothEdge = %{public}f",
-                    path_.ConvertToSVGString().c_str(), smoothEdge);
-            }
-            if (GreatNotEqual(smoothEdge, 0.0f)) {
-                RSFilter filter;
-                filter.SetMaskFilter(RSMaskFilter::CreateBlurMaskFilter(
-                    RSBlurType::NORMAL, static_cast<double>(smoothEdge), false
-                ));
-                auto tmpStrokePen = strokePen_;
-                tmpStrokePen.SetFilter(filter);
-                rsCanvas_->AttachPen(tmpStrokePen);
-                rsCanvas_->DrawPath(path_);
-                rsCanvas_->DetachPen();
-            } else {
-                rsCanvas_->AttachPen(strokePen_);
-                rsCanvas_->DrawPath(path_);
-                rsCanvas_->DetachPen();
-            }
-        }
+    if (rsCanvas_) {
+      auto smoothEdge = GetSmoothEdge();
+      if (SystemProperties::GetDebugEnabled()) {
+        TAG_LOGD(AceLogTag::ACE_IMAGE,
+                 "svg path:%{public}s, smoothEdge = %{public}f",
+                 path_.ConvertToSVGString().c_str(), smoothEdge);
+      }
+      if (GreatNotEqual(smoothEdge, 0.0f)) {
+        RSFilter filter;
+        filter.SetMaskFilter(RSMaskFilter::CreateBlurMaskFilter(
+            RSBlurType::NORMAL, static_cast<double>(smoothEdge), false));
+        auto tmpStrokePen = strokePen_;
+        tmpStrokePen.SetFilter(filter);
+        rsCanvas_->AttachPen(tmpStrokePen);
+        rsCanvas_->DrawPath(path_);
+        rsCanvas_->DetachPen();
+      } else {
+        rsCanvas_->AttachPen(strokePen_);
+        rsCanvas_->DrawPath(path_);
+        rsCanvas_->DetachPen();
+      }
+    }
 #endif
-    }
+  }
 
-    // rect line polygon path circle ellipse
-    void InitGraphicFlag()
-    {
-        hrefFill_ = true;
-        hrefRender_ = true;
-        passStyle_ = false;
-        inheritStyle_ = true;
-        drawTraversed_ = true;
-    }
+  // rect line polygon path circle ellipse
+  void InitGraphicFlag() {
+    hrefFill_ = true;
+    hrefRender_ = true;
+    passStyle_ = false;
+    inheritStyle_ = true;
+    drawTraversed_ = true;
+  }
 
-    // Update fillStates & strokeStates
-    void UpdateFillGradient(const Size& viewPort);
-    void UpdateStrokeGradient(const Size& viewPort);
-    bool UpdateFillStyle(const std::optional<Color>& color, bool antiAlias = true);
-    bool UpdateStrokeStyle(bool antiAlias = true);
-    void SetStrokeGradientStyle(double opacity);
-    void SetGradientStyle(double opacity);
-    void UpdateLineDash();
-    void SetLinearGradient(const Size& viewPort, Gradient& gradient);
-    void SetRadialGradient(const Size& viewPort, Gradient& gradient);
+  // Update fillStates & strokeStates
+  void UpdateFillGradient(const Size &viewPort);
+  void UpdateStrokeGradient(const Size &viewPort);
+  bool UpdateFillStyle(const std::optional<Color> &color,
+                       bool antiAlias = true);
+  bool UpdateStrokeStyle(bool antiAlias = true);
+  void SetStrokeGradientStyle(double opacity);
+  void SetGradientStyle(double opacity);
+  void UpdateLineDash();
+  void SetLinearGradient(const Size &viewPort, Gradient &gradient);
+  void SetRadialGradient(const Size &viewPort, Gradient &gradient);
 
 #ifndef USE_ROSEN_DRAWING
-    SkPath path_;
-    SkPaint fillPaint_;
-    SkPaint strokePaint_;
+  SkPath path_;
+  SkPaint fillPaint_;
+  SkPaint strokePaint_;
 #else
-    RSRecordingPath path_;
-    RSBrush fillBrush_;
-    RSPen strokePen_;
+  RSRecordingPath path_;
+  RSBrush fillBrush_;
+  RSPen strokePen_;
 #endif
-    FillState fillState_;
+  FillState fillState_;
 
 private:
-    void UpdateColorFilter(RSFilter& filter);
+  void UpdateColorFilter(RSFilter &filter);
 };
 
 } // namespace OHOS::Ace::NG

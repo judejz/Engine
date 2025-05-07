@@ -19,12 +19,12 @@
 #include "core/interfaces/native/node/node_api.h"
 
 namespace OHOS::Ace::NG::NodeModifier {
-const ArkUIRefreshModifier* GetRefreshModifier();
-const CJUIRefreshModifier* GetCJUIRefreshModifier();
-void SetRefreshOnStateChange(ArkUINodeHandle node, void* extraParam);
-void SetOnRefreshing(ArkUINodeHandle node, void* extraParam);
-void SetRefreshOnOffsetChange(ArkUINodeHandle node, void* extraParam);
-void SetRefreshChangeEvent(ArkUINodeHandle node, void* extraParam);
+const ArkUIRefreshModifier *GetRefreshModifier();
+const CJUIRefreshModifier *GetCJUIRefreshModifier();
+void SetRefreshOnStateChange(ArkUINodeHandle node, void *extraParam);
+void SetOnRefreshing(ArkUINodeHandle node, void *extraParam);
+void SetRefreshOnOffsetChange(ArkUINodeHandle node, void *extraParam);
+void SetRefreshChangeEvent(ArkUINodeHandle node, void *extraParam);
 
 void ResetRefreshOnStateChange(ArkUINodeHandle node);
 void ResetOnRefreshing(ArkUINodeHandle node);

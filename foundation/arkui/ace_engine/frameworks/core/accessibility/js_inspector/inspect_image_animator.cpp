@@ -18,20 +18,20 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectImageAnimator::InspectImageAnimator(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectImageAnimator::InspectImageAnimator(NodeId nodeId,
+                                           const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectImageAnimator::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("predecode", "0"));
-    attrs_.insert(std::make_pair("iteration", "infinite"));
-    attrs_.insert(std::make_pair("reverse", "false"));
-    attrs_.insert(std::make_pair("fixedsize", "true"));
-    attrs_.insert(std::make_pair("fillmode", "forwards"));
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("focusable", "false"));
+void InspectImageAnimator::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("predecode", "0"));
+  attrs_.insert(std::make_pair("iteration", "infinite"));
+  attrs_.insert(std::make_pair("reverse", "false"));
+  attrs_.insert(std::make_pair("fixedsize", "true"));
+  attrs_.insert(std::make_pair("fillmode", "forwards"));
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("focusable", "false"));
 
-    // only the common styles
+  // only the common styles
 }
 } // namespace OHOS::Ace::Framework

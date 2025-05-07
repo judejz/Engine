@@ -24,20 +24,24 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT SymbolSpanModelNG : public SymbolSpanModel {
 public:
-    void Create(const uint32_t& unicode) override;
+  void Create(const uint32_t &unicode) override;
 
-    void SetFontSize(const Dimension& value) override;
-    void SetFontWeight(FontWeight value) override;
-    void SetFontColor(std::vector<Color>& symbolColor) override;
-    void SetSymbolRenderingStrategy(const uint32_t renderingStrategy) override;
-    void SetSymbolEffect(const uint32_t effectStrategy) override;
+  void SetFontSize(const Dimension &value) override;
+  void SetFontWeight(FontWeight value) override;
+  void SetFontColor(std::vector<Color> &symbolColor) override;
+  void SetSymbolRenderingStrategy(const uint32_t renderingStrategy) override;
+  void SetSymbolEffect(const uint32_t effectStrategy) override;
 
-    static void SetFontSize(FrameNode* frameNode, const Dimension& value);
-    static void SetFontWeight(FrameNode* frameNode, FontWeight value);
-    static void SetFontColor(FrameNode* frameNode, std::vector<Color>& symbolColor);
-    static void SetSymbolRenderingStrategy(FrameNode* frameNode, const uint32_t renderingStrategy);
-    static void SetSymbolEffect(FrameNode* frameNode, const uint32_t effectStrategy);
-    static void InitialSymbol(FrameNode* frameNode, const std::uint32_t& symbolId);
+  static void SetFontSize(FrameNode *frameNode, const Dimension &value);
+  static void SetFontWeight(FrameNode *frameNode, FontWeight value);
+  static void SetFontColor(FrameNode *frameNode,
+                           std::vector<Color> &symbolColor);
+  static void SetSymbolRenderingStrategy(FrameNode *frameNode,
+                                         const uint32_t renderingStrategy);
+  static void SetSymbolEffect(FrameNode *frameNode,
+                              const uint32_t effectStrategy);
+  static void InitialSymbol(FrameNode *frameNode,
+                            const std::uint32_t &symbolId);
 };
 } // namespace OHOS::Ace::NG
 

@@ -17,13 +17,13 @@
 
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
+#include <GLES/gl.h>
+#include <GLES/glext.h>
+#include <GLES2/gl2.h>
+#include <GLES2/gl2ext.h>
 #include <GLES3/gl3.h>
 #include <GLES3/gl31.h>
 #include <GLES3/gl32.h>
-#include <GLES2/gl2.h>
-#include <GLES2/gl2ext.h>
-#include <GLES/gl.h>
-#include <GLES/glext.h>
 
 namespace OHOS {
 #undef CALL_HOOK_API
@@ -36,33 +36,34 @@ namespace OHOS {
 constexpr int32_t EGL_API_NUM = 100;
 constexpr int32_t GL_API_NUM = 1000;
 
-// for compatibility, if xxx_entries.in file modified, the value of g_entriesFilesVersion must be increased by 1.
+// for compatibility, if xxx_entries.in file modified, the value of
+// g_entriesFilesVersion must be increased by 1.
 constexpr uint64_t ENTRIES_FILES_VERSION = 1;
 
 struct WrapperHookTable {
-    #include "wrapper_hook_entries.in"
+#include "wrapper_hook_entries.in"
 };
 
 struct EglHookTable {
-    #include "egl_hook_entries.in"
+#include "egl_hook_entries.in"
 };
 
 struct GlHookTable1 {
-    #include "gl1_hook_entries.in"
+#include "gl1_hook_entries.in"
 };
 
 struct GlHookTable2 {
-    #include "gl2_hook_entries.in"
+#include "gl2_hook_entries.in"
 };
 
 struct GlHookTable3 {
-    #include "gl3_hook_entries.in"
+#include "gl3_hook_entries.in"
 };
 
 struct GlHookTable {
-    GlHookTable1 table1;
-    GlHookTable2 table2;
-    GlHookTable3 table3;
+  GlHookTable1 table1;
+  GlHookTable2 table2;
+  GlHookTable3 table3;
 };
 } // namespace OHOS
 #endif // FRAMEWORKS_OPENGL_WRAPPER_HOOK_H

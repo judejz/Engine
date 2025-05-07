@@ -27,10 +27,10 @@ namespace Rosen {
 namespace Drawing {
 class Matrix44Test : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void Matrix44Test::SetUpTestCase() {}
@@ -44,10 +44,9 @@ void Matrix44Test::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(Matrix44Test, CreateMatrix44Test001, TestSize.Level1)
-{
-    std::unique_ptr<Matrix44> matrix44 = std::make_unique<Matrix44>();
-    ASSERT_TRUE(matrix44 != nullptr);
+HWTEST_F(Matrix44Test, CreateMatrix44Test001, TestSize.Level1) {
+  std::unique_ptr<Matrix44> matrix44 = std::make_unique<Matrix44>();
+  ASSERT_TRUE(matrix44 != nullptr);
 }
 
 /**
@@ -56,11 +55,10 @@ HWTEST_F(Matrix44Test, CreateMatrix44Test001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(Matrix44Test, Matrix44TranslateTest001, TestSize.Level1)
-{
-    std::unique_ptr<Matrix44> matrix44 = std::make_unique<Matrix44>();
-    ASSERT_TRUE(matrix44 != nullptr);
-    matrix44->Translate(20.8f, 100, 19);
+HWTEST_F(Matrix44Test, Matrix44TranslateTest001, TestSize.Level1) {
+  std::unique_ptr<Matrix44> matrix44 = std::make_unique<Matrix44>();
+  ASSERT_TRUE(matrix44 != nullptr);
+  matrix44->Translate(20.8f, 100, 19);
 }
 
 /**
@@ -69,37 +67,36 @@ HWTEST_F(Matrix44Test, Matrix44TranslateTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(Matrix44Test, Matrix44TranslateTest002, TestSize.Level1)
-{
-    std::unique_ptr<Matrix44> matrix44 = std::make_unique<Matrix44>();
-    ASSERT_TRUE(matrix44 != nullptr);
-    matrix44->Translate(77.7f, 190.2f, 25.2f);
+HWTEST_F(Matrix44Test, Matrix44TranslateTest002, TestSize.Level1) {
+  std::unique_ptr<Matrix44> matrix44 = std::make_unique<Matrix44>();
+  ASSERT_TRUE(matrix44 != nullptr);
+  matrix44->Translate(77.7f, 190.2f, 25.2f);
 }
 
 /**
  * @tc.name: Matrix44ScaleTest001
- * @tc.desc: test for seting Matrix44 to scale by sx, sy and sz about pivot point at (0, 0, 0).
+ * @tc.desc: test for seting Matrix44 to scale by sx, sy and sz about pivot
+ * point at (0, 0, 0).
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(Matrix44Test, Matrix44ScaleTest001, TestSize.Level1)
-{
-    std::unique_ptr<Matrix44> matrix44 = std::make_unique<Matrix44>();
-    ASSERT_TRUE(matrix44 != nullptr);
-    matrix44->Scale(32.1f, 10.6f, 800);
+HWTEST_F(Matrix44Test, Matrix44ScaleTest001, TestSize.Level1) {
+  std::unique_ptr<Matrix44> matrix44 = std::make_unique<Matrix44>();
+  ASSERT_TRUE(matrix44 != nullptr);
+  matrix44->Scale(32.1f, 10.6f, 800);
 }
 
 /**
  * @tc.name: Matrix44ScaleTest002
- * @tc.desc: test for seting Matrix44 to scale by sx, sy and sz about pivot point at (0, 0, 0).
+ * @tc.desc: test for seting Matrix44 to scale by sx, sy and sz about pivot
+ * point at (0, 0, 0).
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(Matrix44Test, Matrix44ScaleTest002, TestSize.Level1)
-{
-    std::unique_ptr<Matrix44> matrix44 = std::make_unique<Matrix44>();
-    ASSERT_TRUE(matrix44 != nullptr);
-    matrix44->Scale(16.5f, 50.6f, 150.8f);
+HWTEST_F(Matrix44Test, Matrix44ScaleTest002, TestSize.Level1) {
+  std::unique_ptr<Matrix44> matrix44 = std::make_unique<Matrix44>();
+  ASSERT_TRUE(matrix44 != nullptr);
+  matrix44->Scale(16.5f, 50.6f, 150.8f);
 }
 
 /**
@@ -108,12 +105,11 @@ HWTEST_F(Matrix44Test, Matrix44ScaleTest002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(Matrix44Test, Matrix44SetMatrix44Test001, TestSize.Level1)
-{
-    std::unique_ptr<Matrix44> matrix44 = std::make_unique<Matrix44>();
-    ASSERT_TRUE(matrix44 != nullptr);
-    matrix44->SetMatrix44ColMajor({200, 150, 800, 60, 200, 150, 800, 60, 90, 22,
-        3, 55, 66, 99, 14, 16});
+HWTEST_F(Matrix44Test, Matrix44SetMatrix44Test001, TestSize.Level1) {
+  std::unique_ptr<Matrix44> matrix44 = std::make_unique<Matrix44>();
+  ASSERT_TRUE(matrix44 != nullptr);
+  matrix44->SetMatrix44ColMajor(
+      {200, 150, 800, 60, 200, 150, 800, 60, 90, 22, 3, 55, 66, 99, 14, 16});
 }
 
 /**
@@ -122,13 +118,13 @@ HWTEST_F(Matrix44Test, Matrix44SetMatrix44Test001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(Matrix44Test, Matrix44SetMatrix44Test002, TestSize.Level1)
-{
-    std::unique_ptr<Matrix44> matrix44 = std::make_unique<Matrix44>();
-    ASSERT_TRUE(matrix44 != nullptr);
-    std::array<scalar, 16> buffer = {200, 150, 80, 60, 200, 150, 80, 60,
-        900, 221, 3, 60.5f, 60.1f, 90.5f, 80.8f, 60.6f};
-    matrix44->SetMatrix44ColMajor(buffer);
+HWTEST_F(Matrix44Test, Matrix44SetMatrix44Test002, TestSize.Level1) {
+  std::unique_ptr<Matrix44> matrix44 = std::make_unique<Matrix44>();
+  ASSERT_TRUE(matrix44 != nullptr);
+  std::array<scalar, 16> buffer = {200,   150,   80,    60,   200, 150,
+                                   80,    60,    900,   221,  3,   60.5f,
+                                   60.1f, 90.5f, 80.8f, 60.6f};
+  matrix44->SetMatrix44ColMajor(buffer);
 }
 
 /**
@@ -137,13 +133,13 @@ HWTEST_F(Matrix44Test, Matrix44SetMatrix44Test002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(Matrix44Test, Matrix44SetMatrix44Test003, TestSize.Level1)
-{
-    std::unique_ptr<Matrix44> matrix44 = std::make_unique<Matrix44>();
-    ASSERT_TRUE(matrix44 != nullptr);
-    std::array<scalar, 16> buffer = {20.9f, 15.8f, 80.8f, 60.6f, 2.4f, 99.9f, 60.5f, 60.1f,
-        90.5f, 2.4f, 99.9f, 60.5f, 60.1f, 90.5f, 80.8f, 60.6f};
-    matrix44->SetMatrix44ColMajor(buffer);
+HWTEST_F(Matrix44Test, Matrix44SetMatrix44Test003, TestSize.Level1) {
+  std::unique_ptr<Matrix44> matrix44 = std::make_unique<Matrix44>();
+  ASSERT_TRUE(matrix44 != nullptr);
+  std::array<scalar, 16> buffer = {20.9f, 15.8f, 80.8f, 60.6f, 2.4f,  99.9f,
+                                   60.5f, 60.1f, 90.5f, 2.4f,  99.9f, 60.5f,
+                                   60.1f, 90.5f, 80.8f, 60.6f};
+  matrix44->SetMatrix44ColMajor(buffer);
 }
 
 /**
@@ -152,13 +148,12 @@ HWTEST_F(Matrix44Test, Matrix44SetMatrix44Test003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(Matrix44Test, Matrix44MultiplyTest001, TestSize.Level1)
-{
-    std::unique_ptr<Matrix44> matrix44 = std::make_unique<Matrix44>();
-    ASSERT_TRUE(matrix44 != nullptr);
-    Matrix44 matrix1;
-    Matrix44 matrix2;
-    Matrix44 matrix3 = matrix1 * matrix2;
+HWTEST_F(Matrix44Test, Matrix44MultiplyTest001, TestSize.Level1) {
+  std::unique_ptr<Matrix44> matrix44 = std::make_unique<Matrix44>();
+  ASSERT_TRUE(matrix44 != nullptr);
+  Matrix44 matrix1;
+  Matrix44 matrix2;
+  Matrix44 matrix3 = matrix1 * matrix2;
 }
 
 /**
@@ -167,15 +162,16 @@ HWTEST_F(Matrix44Test, Matrix44MultiplyTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(Matrix44Test, Matrix44MultiplyTest002, TestSize.Level1)
-{
-    std::unique_ptr<Matrix44> matrix44 = std::make_unique<Matrix44>();
-    ASSERT_TRUE(matrix44 != nullptr);
-    Matrix44 matrix1;
-    matrix1.SetMatrix44ColMajor({200, 150, 800, 60, 200, 150, 800, 60, 90, 22, 3, 55, 66, 99, 14, 16});
-    Matrix44 matrix2;
-    matrix2.SetMatrix44ColMajor({200, 150, 800, 60, 200, 150, 800, 60, 90, 22, 3, 55, 66, 99, 14, 16});
-    Matrix44 matrix3 = matrix1 * matrix2;
+HWTEST_F(Matrix44Test, Matrix44MultiplyTest002, TestSize.Level1) {
+  std::unique_ptr<Matrix44> matrix44 = std::make_unique<Matrix44>();
+  ASSERT_TRUE(matrix44 != nullptr);
+  Matrix44 matrix1;
+  matrix1.SetMatrix44ColMajor(
+      {200, 150, 800, 60, 200, 150, 800, 60, 90, 22, 3, 55, 66, 99, 14, 16});
+  Matrix44 matrix2;
+  matrix2.SetMatrix44ColMajor(
+      {200, 150, 800, 60, 200, 150, 800, 60, 90, 22, 3, 55, 66, 99, 14, 16});
+  Matrix44 matrix3 = matrix1 * matrix2;
 }
 } // namespace Drawing
 } // namespace Rosen

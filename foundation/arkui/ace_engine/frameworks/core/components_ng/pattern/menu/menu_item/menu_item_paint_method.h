@@ -28,23 +28,26 @@
 
 namespace OHOS::Ace::NG {
 struct ItemDividerInfo {
-    float strokeWidth = 0.0f;
-    float startMargin = 0.0f;
-    float endMargin = 0.0f;
-    Color color = Color::TRANSPARENT;
-    float width = 0.0f;
-    float topMargin = 0.0f;
+  float strokeWidth = 0.0f;
+  float startMargin = 0.0f;
+  float endMargin = 0.0f;
+  Color color = Color::TRANSPARENT;
+  float width = 0.0f;
+  float topMargin = 0.0f;
 };
 class ACE_EXPORT MenuItemPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(MenuItemPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(MenuItemPaintMethod, NodePaintMethod)
 public:
-    MenuItemPaintMethod() = default;
-    ~MenuItemPaintMethod() override = default;
-    CanvasDrawFunction GetOverlayDrawFunction(PaintWrapper* paintWrapper) override;
-private:
-    void PaintDivider(RSCanvas& canvas, PaintWrapper* paintWrapper, ItemDividerInfo info);
+  MenuItemPaintMethod() = default;
+  ~MenuItemPaintMethod() override = default;
+  CanvasDrawFunction
+  GetOverlayDrawFunction(PaintWrapper *paintWrapper) override;
 
-    ACE_DISALLOW_COPY_AND_MOVE(MenuItemPaintMethod);
+private:
+  void PaintDivider(RSCanvas &canvas, PaintWrapper *paintWrapper,
+                    ItemDividerInfo info);
+
+  ACE_DISALLOW_COPY_AND_MOVE(MenuItemPaintMethod);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MENU_MENU_ITEM_MENU_ITEM_PAINT_METHOD_H

@@ -22,28 +22,28 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 struct NET_SYMBOL_VISIBLE INetAddr final : public Parcelable {
-    typedef enum {
-        UNKNOWN = 0x00,
-        IPV4 = 0x01,
-        IPV6 = 0x02,
-    } IpType;
+  typedef enum {
+    UNKNOWN = 0x00,
+    IPV4 = 0x01,
+    IPV6 = 0x02,
+  } IpType;
 
-    uint8_t type_ = UNKNOWN;
-    uint8_t family_ = 0x00;
-    uint8_t prefixlen_ = 0;
-    std::string address_;
-    std::string netMask_;
-    std::string hostName_;
-    uint8_t port_ = 0;
+  uint8_t type_ = UNKNOWN;
+  uint8_t family_ = 0x00;
+  uint8_t prefixlen_ = 0;
+  std::string address_;
+  std::string netMask_;
+  std::string hostName_;
+  uint8_t port_ = 0;
 
-    bool operator==(const INetAddr &obj) const;
+  bool operator==(const INetAddr &obj) const;
 
-    bool Marshalling(Parcel &parcel) const override;
-    static sptr<INetAddr> Unmarshalling(Parcel &parcel);
-    static bool Marshalling(Parcel &parcel, const sptr<INetAddr> &object);
-    std::string ToString(const std::string &tab) const;
+  bool Marshalling(Parcel &parcel) const override;
+  static sptr<INetAddr> Unmarshalling(Parcel &parcel);
+  static bool Marshalling(Parcel &parcel, const sptr<INetAddr> &object);
+  std::string ToString(const std::string &tab) const;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

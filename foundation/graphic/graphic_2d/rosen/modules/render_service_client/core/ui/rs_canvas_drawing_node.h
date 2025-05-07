@@ -28,30 +28,31 @@ class RSNodeMap;
 
 class RSC_EXPORT RSCanvasDrawingNode : public RSCanvasNode {
 public:
-    using WeakPtr = std::weak_ptr<RSCanvasDrawingNode>;
-    using SharedPtr = std::shared_ptr<RSCanvasDrawingNode>;
-    static inline constexpr RSUINodeType Type = RSUINodeType::CANVAS_DRAWING_NODE;
+  using WeakPtr = std::weak_ptr<RSCanvasDrawingNode>;
+  using SharedPtr = std::shared_ptr<RSCanvasDrawingNode>;
+  static inline constexpr RSUINodeType Type = RSUINodeType::CANVAS_DRAWING_NODE;
 
-    RSUINodeType GetType() const override
-    {
-        return Type;
-    }
+  RSUINodeType GetType() const override { return Type; }
 
-    ~RSCanvasDrawingNode() override;
-    static SharedPtr Create(bool isRenderServiceNode = false, bool isTextureExportNode = false);
-    bool GetBitmap(Drawing::Bitmap& bitmap,
-        std::shared_ptr<Drawing::DrawCmdList> drawCmdList = nullptr, const Drawing::Rect* rect = nullptr);
-    bool GetPixelmap(std::shared_ptr<Media::PixelMap> pixelmap,
-        std::shared_ptr<Drawing::DrawCmdList> drawCmdList = nullptr, const Drawing::Rect* rect = nullptr);
-    bool ResetSurface(int width, int height);
+  ~RSCanvasDrawingNode() override;
+  static SharedPtr Create(bool isRenderServiceNode = false,
+                          bool isTextureExportNode = false);
+  bool GetBitmap(Drawing::Bitmap &bitmap,
+                 std::shared_ptr<Drawing::DrawCmdList> drawCmdList = nullptr,
+                 const Drawing::Rect *rect = nullptr);
+  bool GetPixelmap(std::shared_ptr<Media::PixelMap> pixelmap,
+                   std::shared_ptr<Drawing::DrawCmdList> drawCmdList = nullptr,
+                   const Drawing::Rect *rect = nullptr);
+  bool ResetSurface(int width, int height);
 
 protected:
-    RSCanvasDrawingNode(bool isRenderServiceNode, bool isTextureExportNode = false);
-    RSCanvasDrawingNode(const RSCanvasDrawingNode&) = delete;
-    RSCanvasDrawingNode(const RSCanvasDrawingNode&&) = delete;
-    RSCanvasDrawingNode& operator=(const RSCanvasDrawingNode&) = delete;
-    RSCanvasDrawingNode& operator=(const RSCanvasDrawingNode&&) = delete;
-    void CreateTextureExportRenderNodeInRT() override;
+  RSCanvasDrawingNode(bool isRenderServiceNode,
+                      bool isTextureExportNode = false);
+  RSCanvasDrawingNode(const RSCanvasDrawingNode &) = delete;
+  RSCanvasDrawingNode(const RSCanvasDrawingNode &&) = delete;
+  RSCanvasDrawingNode &operator=(const RSCanvasDrawingNode &) = delete;
+  RSCanvasDrawingNode &operator=(const RSCanvasDrawingNode &&) = delete;
+  void CreateTextureExportRenderNodeInRT() override;
 };
 } // namespace Rosen
 } // namespace OHOS

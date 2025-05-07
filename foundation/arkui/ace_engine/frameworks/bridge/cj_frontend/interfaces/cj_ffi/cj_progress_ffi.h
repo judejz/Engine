@@ -22,12 +22,16 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkProgressCreate(double value, double total, int32_t type);
+CJ_EXPORT void FfiOHOSAceFrameworkProgressCreate(double value, double total,
+                                                 int32_t type);
 CJ_EXPORT void FfiOHOSAceFrameworkProgressSetValue(double value);
 CJ_EXPORT void FfiOHOSAceFrameworkProgressSetColor(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkProgressSetBackgroundColor(uint32_t color);
-CJ_EXPORT void FfiOHOSAceFrameworkProgressSetStyle(
-    double strokeWidth, int32_t strokeWidthUnit, int32_t scaleCount, double scaleWidth, int32_t scaleWidthUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkProgressSetStyle(double strokeWidth,
+                                                   int32_t strokeWidthUnit,
+                                                   int32_t scaleCount,
+                                                   double scaleWidth,
+                                                   int32_t scaleWidthUnit);
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_PROGRESS_FFI_H

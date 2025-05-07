@@ -13,9 +13,10 @@
  * limitations under the License.
  */
 
-#include <string>
 #include <map>
+#include <string>
 
-void AceWebObject(const std::string& id, const std::string& event, void* object);
-bool AceWebObjectWithBoolReturn(const std::string& id, const std::string& event, void* object);
-
+void AceWebObject(const std::string &id, const std::string &event,
+                  void *object);
+bool AceWebObjectWithBoolReturn(const std::string &id, const std::string &event,
+                                void *object);

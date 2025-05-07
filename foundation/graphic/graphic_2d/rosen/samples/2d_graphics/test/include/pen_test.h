@@ -23,30 +23,31 @@ namespace Rosen {
 namespace Drawing {
 class PenTest {
 public:
-    using TestFunc = std::function<void(Canvas&, uint32_t, uint32_t)>;
-    inline static PenTest& GetInstance()
-    {
-        static PenTest penTestCase;
-        return penTestCase;
-    }
+  using TestFunc = std::function<void(Canvas &, uint32_t, uint32_t)>;
+  inline static PenTest &GetInstance() {
+    static PenTest penTestCase;
+    return penTestCase;
+  }
 
-    static void TestPenColor(Canvas& canvas, uint32_t width, uint32_t height);
-    static void TestPenAlpha(Canvas& canvas, uint32_t width, uint32_t height);
-    static void TestPenWidth(Canvas& canvas, uint32_t width, uint32_t height);
-    static void TestPenMiterLimit(Canvas& canvas, uint32_t width, uint32_t height);
-    static void TestPenCapStyle(Canvas& canvas, uint32_t width, uint32_t height);
-    static void TestPenJoinStyle(Canvas& canvas, uint32_t width, uint32_t height);
-    static void TestPenBlendMode(Canvas& canvas, uint32_t width, uint32_t height);
-    static void TestPenAntiAlias(Canvas& canvas, uint32_t width, uint32_t height);
-    static void TestPenPathEffect(Canvas& canvas, uint32_t width, uint32_t height);
-    static void TestPenFilter(Canvas& canvas, uint32_t width, uint32_t height);
-    static void TestPenReset(Canvas& canvas, uint32_t width, uint32_t height);
+  static void TestPenColor(Canvas &canvas, uint32_t width, uint32_t height);
+  static void TestPenAlpha(Canvas &canvas, uint32_t width, uint32_t height);
+  static void TestPenWidth(Canvas &canvas, uint32_t width, uint32_t height);
+  static void TestPenMiterLimit(Canvas &canvas, uint32_t width,
+                                uint32_t height);
+  static void TestPenCapStyle(Canvas &canvas, uint32_t width, uint32_t height);
+  static void TestPenJoinStyle(Canvas &canvas, uint32_t width, uint32_t height);
+  static void TestPenBlendMode(Canvas &canvas, uint32_t width, uint32_t height);
+  static void TestPenAntiAlias(Canvas &canvas, uint32_t width, uint32_t height);
+  static void TestPenPathEffect(Canvas &canvas, uint32_t width,
+                                uint32_t height);
+  static void TestPenFilter(Canvas &canvas, uint32_t width, uint32_t height);
+  static void TestPenReset(Canvas &canvas, uint32_t width, uint32_t height);
 
-    std::vector<TestFunc> PenTestCase();
+  std::vector<TestFunc> PenTestCase();
 
 private:
-    PenTest() = default;
-    virtual ~PenTest() = default;
+  PenTest() = default;
+  virtual ~PenTest() = default;
 };
 } // namespace Drawing
 } // namespace Rosen

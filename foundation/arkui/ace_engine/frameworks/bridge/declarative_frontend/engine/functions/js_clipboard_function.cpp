@@ -17,11 +17,10 @@
 
 namespace OHOS::Ace::Framework {
 
-void JsClipboardFunction::Execute(const std::string& direction)
-{
-    JSRef<JSVal> params[1];
-    params[0] = JSRef<JSVal>::Make(ToJSValue(direction));
-    JsFunction::ExecuteJS(1, params);
+void JsClipboardFunction::Execute(const std::string &direction) {
+  JSRef<JSVal> params[1];
+  params[0] = JSRef<JSVal>::Make(ToJSValue(direction));
+  JsFunction::ExecuteJS(1, params);
 }
 
 } // namespace OHOS::Ace::Framework

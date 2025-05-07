@@ -33,154 +33,162 @@ constexpr double BOTTOM_TAB_INACTIVE_TEXT_OPACITY = 0.4;
 
 } // namespace
 
-TabBarComponent::TabBarComponent(const std::list<RefPtr<Component>>& tabItems, const RefPtr<TabController>& controller,
-    const RefPtr<BoxComponent>& indicator)
-    : ComponentGroup(tabItems)
-{
-    controller_ = controller;
-    indicator_ = indicator;
-    focusIndicator_ = indicator;
+TabBarComponent::TabBarComponent(const std::list<RefPtr<Component>> &tabItems,
+                                 const RefPtr<TabController> &controller,
+                                 const RefPtr<BoxComponent> &indicator)
+    : ComponentGroup(tabItems) {
+  controller_ = controller;
+  indicator_ = indicator;
+  focusIndicator_ = indicator;
 }
 
-RefPtr<Element> TabBarComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<TabBarElement>();
+RefPtr<Element> TabBarComponent::CreateElement() {
+  return AceType::MakeRefPtr<TabBarElement>();
 }
 
-RefPtr<RenderNode> TabBarComponent::CreateRenderNode()
-{
-    return RenderTabBar::Create();
+RefPtr<RenderNode> TabBarComponent::CreateRenderNode() {
+  return RenderTabBar::Create();
 }
 
-void TabBarComponent::InitStyle(const RefPtr<TabTheme>& theme)
-{
-    if (!theme) {
-        return;
+void TabBarComponent::InitStyle(const RefPtr<TabTheme> &theme) {
+  if (!theme) {
+    return;
+  }
+
+  focusRadiusDimension_ = theme->GetFocusIndicatorRadius();
+  focusAnimationColor_ = theme->GetFocusIndicatorColor();
+  gradientWidth_ = theme->GetGradientWidth();
+  activeIndicatorMinWidth_ = theme->GetActiveIndicatorMinWidth();
+
+  Dimension labelPaddingDimension = theme->GetLabelPadding();
+  SetLabelPadding(Edge(labelPaddingDimension.Value(), 0.0,
+                       labelPaddingDimension.Value(), 0.0,
+                       labelPaddingDimension.Unit()));
+
+  auto paddingDimension = theme->GetPadding();
+  SetPadding(Edge(paddingDimension.Value(), 0.0, paddingDimension.Value(), 0.0,
+                  paddingDimension.Unit()));
+
+  auto indicatorPadding = Edge(0.0, theme->GetActiveIndicatorPadding().Value(),
+                               0.0, theme->GetActiveIndicatorPadding().Value(),
+                               theme->GetActiveIndicatorPadding().Unit());
+  Color activeIndicatorColor = HasIndicatorColor()
+                                   ? GetIndicatorColor()
+                                   : theme->GetActiveIndicatorColor();
+  indicator_ = AceType::MakeRefPtr<TabBarIndicatorComponent>(
+      indicatorPadding, activeIndicatorColor, theme->GetActiveIndicatorWidth());
+  indicator_->SetPadding(indicatorPadding);
+
+  auto deviceType = SystemProperties::GetDeviceType();
+  if (deviceType == DeviceType::TV) {
+    RefPtr<Decoration> backDecoration = AceType::MakeRefPtr<Decoration>();
+    Border border;
+    border.SetBorderRadius(Radius(theme->GetFocusIndicatorRadius()));
+    backDecoration->SetBorder(border);
+    backDecoration->SetBackgroundColor(theme->GetFocusIndicatorColor());
+
+    focusIndicator_ =
+        AceType::MakeRefPtr<TabBarIndicatorComponent>(backDecoration);
+    auto focusIndicatorPadding =
+        Edge(theme->GetFocusIndicatorHorizontalPadding().Value(),
+             theme->GetFocusIndicatorVerticalPadding().Value(),
+             theme->GetFocusIndicatorHorizontalPadding().Value(),
+             theme->GetFocusIndicatorVerticalPadding().Value(),
+             theme->GetFocusIndicatorVerticalPadding().Unit());
+    focusIndicator_->SetPadding(focusIndicatorPadding);
+  } else if (deviceType == DeviceType::PHONE) {
+    focusIndicator_->SetPadding(indicatorPadding);
+  }
+}
+
+void TabBarComponent::InitNavigationBarStyle() {
+  usingDefaultStyle_ = true;
+  indicator_ = nullptr;
+  activeTextStyle_.SetTextColor(Color::FromRGBO(0, 0, 0, ACTIVE_TEXT_OPACITY));
+  activeTextStyle_.SetFontSize(Dimension(ACTIVE_TEXT_SIZE, DimensionUnit::VP));
+  activeTextStyle_.SetMaxLines(1);
+  activeTextStyle_.SetTextOverflow(TextOverflow::CLIP);
+
+  inactiveTextStyle_.SetTextColor(
+      Color::FromRGBO(0, 0, 0, BOTTOM_TAB_INACTIVE_TEXT_OPACITY));
+  inactiveTextStyle_.SetFontSize(
+      Dimension(INACTIVE_TEXT_SIZE, DimensionUnit::VP));
+  inactiveTextStyle_.SetMaxLines(1);
+  inactiveTextStyle_.SetTextOverflow(TextOverflow::CLIP);
+  labelPadding_.SetBottom(BOTTOM_PADING);
+  itemAlignment_ = Alignment::BOTTOM_CENTER;
+  mode_ = TabBarMode::FIXED_START;
+}
+
+void TabBarComponent::InitBottomTabStyle(const RefPtr<TabTheme> &theme) {
+  usingDefaultStyle_ = true;
+  indicator_ = nullptr;
+  activeColor_ = theme->GetActiveIndicatorColor();
+  activeTextStyle_.SetTextColor(activeColor_);
+  activeTextStyle_.SetFontSize(
+      Dimension(BOTTOM_TAB_TEXT_SIZE, DimensionUnit::VP));
+  activeTextStyle_.SetMaxLines(1);
+  activeTextStyle_.SetTextOverflow(TextOverflow::CLIP);
+
+  inactiveColor_ = Color::FromRGBO(0, 0, 0, INACTIVE_TEXT_OPACITY);
+  inactiveTextStyle_.SetTextColor(inactiveColor_);
+  inactiveTextStyle_.SetFontSize(
+      Dimension(BOTTOM_TAB_TEXT_SIZE, DimensionUnit::VP));
+  inactiveTextStyle_.SetMaxLines(1);
+  inactiveTextStyle_.SetTextOverflow(TextOverflow::CLIP);
+}
+
+void TabBarComponent::BuildItems(
+    std::list<RefPtr<TabBarItemComponent>> &items) {
+  int32_t currentIndex = 0;
+  int32_t activeIndex = controller_ ? controller_->GetIndex() : 0;
+  for (const auto &pos : GetChildren()) {
+    RefPtr<TabBarItemComponent> box =
+        AceType::DynamicCast<TabBarItemComponent>(pos);
+    if (!box) {
+      box = AceType::MakeRefPtr<TabBarItemComponent>(pos);
     }
-
-    focusRadiusDimension_ = theme->GetFocusIndicatorRadius();
-    focusAnimationColor_ = theme->GetFocusIndicatorColor();
-    gradientWidth_ = theme->GetGradientWidth();
-    activeIndicatorMinWidth_ = theme->GetActiveIndicatorMinWidth();
-
-    Dimension labelPaddingDimension = theme->GetLabelPadding();
-    SetLabelPadding(
-        Edge(labelPaddingDimension.Value(), 0.0, labelPaddingDimension.Value(), 0.0, labelPaddingDimension.Unit()));
-
-    auto paddingDimension = theme->GetPadding();
-    SetPadding(Edge(paddingDimension.Value(), 0.0, paddingDimension.Value(), 0.0, paddingDimension.Unit()));
-
-    auto indicatorPadding = Edge(0.0, theme->GetActiveIndicatorPadding().Value(), 0.0,
-        theme->GetActiveIndicatorPadding().Value(), theme->GetActiveIndicatorPadding().Unit());
-    Color activeIndicatorColor = HasIndicatorColor() ? GetIndicatorColor() : theme->GetActiveIndicatorColor();
-    indicator_ = AceType::MakeRefPtr<TabBarIndicatorComponent>(
-        indicatorPadding, activeIndicatorColor, theme->GetActiveIndicatorWidth());
-    indicator_->SetPadding(indicatorPadding);
-
-    auto deviceType = SystemProperties::GetDeviceType();
-    if (deviceType == DeviceType::TV) {
-        RefPtr<Decoration> backDecoration = AceType::MakeRefPtr<Decoration>();
-        Border border;
-        border.SetBorderRadius(Radius(theme->GetFocusIndicatorRadius()));
-        backDecoration->SetBorder(border);
-        backDecoration->SetBackgroundColor(theme->GetFocusIndicatorColor());
-
-        focusIndicator_ = AceType::MakeRefPtr<TabBarIndicatorComponent>(backDecoration);
-        auto focusIndicatorPadding = Edge(theme->GetFocusIndicatorHorizontalPadding().Value(),
-            theme->GetFocusIndicatorVerticalPadding().Value(), theme->GetFocusIndicatorHorizontalPadding().Value(),
-            theme->GetFocusIndicatorVerticalPadding().Value(), theme->GetFocusIndicatorVerticalPadding().Unit());
-        focusIndicator_->SetPadding(focusIndicatorPadding);
-    } else if (deviceType == DeviceType::PHONE) {
-        focusIndicator_->SetPadding(indicatorPadding);
-    }
-}
-
-void TabBarComponent::InitNavigationBarStyle()
-{
-    usingDefaultStyle_ = true;
-    indicator_ = nullptr;
-    activeTextStyle_.SetTextColor(Color::FromRGBO(0, 0, 0, ACTIVE_TEXT_OPACITY));
-    activeTextStyle_.SetFontSize(Dimension(ACTIVE_TEXT_SIZE, DimensionUnit::VP));
-    activeTextStyle_.SetMaxLines(1);
-    activeTextStyle_.SetTextOverflow(TextOverflow::CLIP);
-
-    inactiveTextStyle_.SetTextColor(Color::FromRGBO(0, 0, 0, BOTTOM_TAB_INACTIVE_TEXT_OPACITY));
-    inactiveTextStyle_.SetFontSize(Dimension(INACTIVE_TEXT_SIZE, DimensionUnit::VP));
-    inactiveTextStyle_.SetMaxLines(1);
-    inactiveTextStyle_.SetTextOverflow(TextOverflow::CLIP);
-    labelPadding_.SetBottom(BOTTOM_PADING);
-    itemAlignment_ = Alignment::BOTTOM_CENTER;
-    mode_ = TabBarMode::FIXED_START;
-}
-
-void TabBarComponent::InitBottomTabStyle(const RefPtr<TabTheme>& theme)
-{
-    usingDefaultStyle_ = true;
-    indicator_ = nullptr;
-    activeColor_ = theme->GetActiveIndicatorColor();
-    activeTextStyle_.SetTextColor(activeColor_);
-    activeTextStyle_.SetFontSize(Dimension(BOTTOM_TAB_TEXT_SIZE, DimensionUnit::VP));
-    activeTextStyle_.SetMaxLines(1);
-    activeTextStyle_.SetTextOverflow(TextOverflow::CLIP);
-
-    inactiveColor_ = Color::FromRGBO(0, 0, 0, INACTIVE_TEXT_OPACITY);
-    inactiveTextStyle_.SetTextColor(inactiveColor_);
-    inactiveTextStyle_.SetFontSize(Dimension(BOTTOM_TAB_TEXT_SIZE, DimensionUnit::VP));
-    inactiveTextStyle_.SetMaxLines(1);
-    inactiveTextStyle_.SetTextOverflow(TextOverflow::CLIP);
-}
-
-void TabBarComponent::BuildItems(std::list<RefPtr<TabBarItemComponent>>& items)
-{
-    int32_t currentIndex = 0;
-    int32_t activeIndex = controller_ ? controller_->GetIndex() : 0;
-    for (const auto& pos : GetChildren()) {
-        RefPtr<TabBarItemComponent> box = AceType::DynamicCast<TabBarItemComponent>(pos);
-        if (!box) {
-            box = AceType::MakeRefPtr<TabBarItemComponent>(pos);
-        }
-        if (usingDefaultStyle_) {
-            if (currentIndex++ == activeIndex) {
-                box->UpdateStyle(activeTextStyle_, activeColor_);
-            } else {
-                box->UpdateStyle(inactiveTextStyle_, inactiveColor_);
-            }
-        }
-        box->SetEnableDebugBoundary(true);
-        box->SetPadding(labelPadding_);
-        if (mode_ == TabBarMode::FIXED) {
-            box->SetFlex(BoxFlex::FLEX_XY);
-        } else {
-            if (vertical_) {
-                box->SetFlex(BoxFlex::FLEX_X);
-            } else {
-                box->SetFlex(BoxFlex::FLEX_Y);
-            }
-        }
-        box->SetDeliverMinToChild(false);
-        box->SetAlignment(itemAlignment_);
-        items.push_back(box);
-    }
-}
-
-void TabBarComponent::UpdateItemStyle(const RefPtr<TabBarItemComponent>& item)
-{
-    RefPtr<TabBarItemComponent> box = item;
     if (usingDefaultStyle_) {
+      if (currentIndex++ == activeIndex) {
+        box->UpdateStyle(activeTextStyle_, activeColor_);
+      } else {
         box->UpdateStyle(inactiveTextStyle_, inactiveColor_);
+      }
     }
+    box->SetEnableDebugBoundary(true);
     box->SetPadding(labelPadding_);
     if (mode_ == TabBarMode::FIXED) {
-        box->SetFlex(BoxFlex::FLEX_XY);
+      box->SetFlex(BoxFlex::FLEX_XY);
     } else {
-        if (vertical_) {
-            box->SetFlex(BoxFlex::FLEX_X);
-        } else {
-            box->SetFlex(BoxFlex::FLEX_Y);
-        }
+      if (vertical_) {
+        box->SetFlex(BoxFlex::FLEX_X);
+      } else {
+        box->SetFlex(BoxFlex::FLEX_Y);
+      }
     }
     box->SetDeliverMinToChild(false);
     box->SetAlignment(itemAlignment_);
+    items.push_back(box);
+  }
+}
+
+void TabBarComponent::UpdateItemStyle(const RefPtr<TabBarItemComponent> &item) {
+  RefPtr<TabBarItemComponent> box = item;
+  if (usingDefaultStyle_) {
+    box->UpdateStyle(inactiveTextStyle_, inactiveColor_);
+  }
+  box->SetPadding(labelPadding_);
+  if (mode_ == TabBarMode::FIXED) {
+    box->SetFlex(BoxFlex::FLEX_XY);
+  } else {
+    if (vertical_) {
+      box->SetFlex(BoxFlex::FLEX_X);
+    } else {
+      box->SetFlex(BoxFlex::FLEX_Y);
+    }
+  }
+  box->SetDeliverMinToChild(false);
+  box->SetAlignment(itemAlignment_);
 }
 
 } // namespace OHOS::Ace

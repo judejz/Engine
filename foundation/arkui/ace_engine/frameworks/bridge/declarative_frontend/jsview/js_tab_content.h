@@ -21,61 +21,62 @@
 #include "frameworks/bridge/declarative_frontend/engine/functions/js_function.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_container_base.h"
 #include "frameworks/core/components/tab_bar/tab_content_component.h"
-#include "frameworks/core/components_v2/tabs/tab_content_item_component.h"
-#include "frameworks/core/components_v2/tabs/tabs_component.h"
 #include "frameworks/core/components_ng/pattern/tabs/tab_content_model.h"
 #include "frameworks/core/components_ng/pattern/tabs/tabs_model_ng.h"
+#include "frameworks/core/components_v2/tabs/tab_content_item_component.h"
+#include "frameworks/core/components_v2/tabs/tabs_component.h"
 
 namespace OHOS::Ace::Framework {
 
 class JSTabContent : public JSContainerBase {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void Pop();
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void Pop();
 
-    static void SetTabBar(const JSCallbackInfo& info);
+  static void SetTabBar(const JSCallbackInfo &info);
 
 protected:
+  // The width and height of tabcontent depend on the size constraints of tabs
+  // and tabbar.
+  static void SetTabContentWidth(const JSCallbackInfo &info) {
+    LOGW("TabContent does not support width and height settings");
+  }
 
-    // The width and height of tabcontent depend on the size constraints of tabs and tabbar.
-    static void SetTabContentWidth(const JSCallbackInfo& info)
-    {
-        LOGW("TabContent does not support width and height settings");
-    }
+  static void SetTabContentHeight(const JSCallbackInfo &info) {
+    LOGW("TabContent does not support width and height settings");
+  }
 
-    static void SetTabContentHeight(const JSCallbackInfo& info)
-    {
-        LOGW("TabContent does not support width and height settings");
-    }
-
-    static void SetTabContentSize(const JSCallbackInfo& info)
-    {
-        LOGW("TabContent does not support width and height settings");
-    }
+  static void SetTabContentSize(const JSCallbackInfo &info) {
+    LOGW("TabContent does not support width and height settings");
+  }
 
 private:
-    static void CreateForPartialUpdate(const JSCallbackInfo& info);
-    static void CreateForNG(const JSCallbackInfo& info);
-    static void SetTabBarForNG(const JSCallbackInfo& info);
-    static void SetIndicator(const JSRef<JSVal>& info);
-    static void SetBoard(const JSRef<JSVal>& info);
-    static void SetSelectedMode(const JSRef<JSVal>& info);
-    static void SetSubTabBarStyle(const JSRef<JSObject>& paramObject);
-    static void SetLabelStyle(const JSRef<JSVal>& info, bool isSubTabStyle);
-    static void SetIconStyle(const JSRef<JSVal>& info);
-    static void SetPadding(const JSRef<JSVal>& info, bool isSubTabStyle);
-    static void GetFontContent(JSRef<JSVal> font, LabelStyle& labelStyle, bool isSubTabStyle);
-    static void GetLabelUnselectedContent(JSRef<JSVal> unselectedColorValue, LabelStyle& labelStyle);
-    static void GetLabelSelectedContent(JSRef<JSVal> selectedColorValue, LabelStyle& labelStyle);
-    static void CompleteParameters(LabelStyle& buttonParameters, bool isSubTabStyle);
-    static void SetLayoutMode(const JSRef<JSVal>& info);
-    static void SetVerticalAlign(const JSRef<JSVal>& info);
-    static void SetSymmetricExtensible(const JSRef<JSVal>& info);
-    static void SetId(const JSRef<JSVal>& info);
-    static void SetBottomTabBarStyle(const JSCallbackInfo& info);
-    static void SetOnWillShow(const JSCallbackInfo& info);
-    static void SetOnWillHide(const JSCallbackInfo& info);
+  static void CreateForPartialUpdate(const JSCallbackInfo &info);
+  static void CreateForNG(const JSCallbackInfo &info);
+  static void SetTabBarForNG(const JSCallbackInfo &info);
+  static void SetIndicator(const JSRef<JSVal> &info);
+  static void SetBoard(const JSRef<JSVal> &info);
+  static void SetSelectedMode(const JSRef<JSVal> &info);
+  static void SetSubTabBarStyle(const JSRef<JSObject> &paramObject);
+  static void SetLabelStyle(const JSRef<JSVal> &info, bool isSubTabStyle);
+  static void SetIconStyle(const JSRef<JSVal> &info);
+  static void SetPadding(const JSRef<JSVal> &info, bool isSubTabStyle);
+  static void GetFontContent(JSRef<JSVal> font, LabelStyle &labelStyle,
+                             bool isSubTabStyle);
+  static void GetLabelUnselectedContent(JSRef<JSVal> unselectedColorValue,
+                                        LabelStyle &labelStyle);
+  static void GetLabelSelectedContent(JSRef<JSVal> selectedColorValue,
+                                      LabelStyle &labelStyle);
+  static void CompleteParameters(LabelStyle &buttonParameters,
+                                 bool isSubTabStyle);
+  static void SetLayoutMode(const JSRef<JSVal> &info);
+  static void SetVerticalAlign(const JSRef<JSVal> &info);
+  static void SetSymmetricExtensible(const JSRef<JSVal> &info);
+  static void SetId(const JSRef<JSVal> &info);
+  static void SetBottomTabBarStyle(const JSCallbackInfo &info);
+  static void SetOnWillShow(const JSCallbackInfo &info);
+  static void SetOnWillHide(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

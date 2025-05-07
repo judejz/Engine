@@ -17,46 +17,38 @@
 
 namespace OHOS::Ace {
 class MockAceApplicationInfo : public AceApplicationInfo {
-    void SetLocale(const std::string& language, const std::string& countryOrRegion, const std::string& script,
-        const std::string& keywordsAndValues) override
-    {}
-    void ChangeLocale(const std::string& language, const std::string& countryOrRegion) override {}
+  void SetLocale(const std::string &language,
+                 const std::string &countryOrRegion, const std::string &script,
+                 const std::string &keywordsAndValues) override {}
+  void ChangeLocale(const std::string &language,
+                    const std::string &countryOrRegion) override {}
 
-    void SetDebug(bool isDebugVersion, bool needDebugBreakpoint) override {}
+  void SetDebug(bool isDebugVersion, bool needDebugBreakpoint) override {}
 
-    bool GetBundleInfo(const std::string& packageName, AceBundleInfo& bundleInfo) override
-    {
-        return false;
-    }
+  bool GetBundleInfo(const std::string &packageName,
+                     AceBundleInfo &bundleInfo) override {
+    return false;
+  }
 
-    double GetLifeTime() const override
-    {
-        return 0;
-    }
+  double GetLifeTime() const override { return 0; }
 
-    std::string GetJsEngineParam(const std::string& key) const override
-    {
-        return "";
-    }
+  std::string GetJsEngineParam(const std::string &key) const override {
+    return "";
+  }
 
-    bool IsRightToLeft() const
-    {
-        return true;
-    }
+  bool IsRightToLeft() const { return true; }
 
 public:
-    static MockAceApplicationInfo& GetInstance()
-    {
-        static MockAceApplicationInfo instance;
-        return instance;
-    }
+  static MockAceApplicationInfo &GetInstance() {
+    static MockAceApplicationInfo instance;
+    return instance;
+  }
 
 private:
-    std::string packageName_;
+  std::string packageName_;
 };
 
-AceApplicationInfo& AceApplicationInfo::GetInstance()
-{
-    return MockAceApplicationInfo::GetInstance();
+AceApplicationInfo &AceApplicationInfo::GetInstance() {
+  return MockAceApplicationInfo::GetInstance();
 }
 } // namespace OHOS::Ace

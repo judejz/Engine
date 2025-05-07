@@ -23,18 +23,22 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 
 namespace OHOS::Ace::NG {
-void RemoteWindowModelNG::Create(const std::shared_ptr<OHOS::Rosen::RSNode>& rsNode)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::REMOTE_WINDOW_ETS_TAG, nodeId);
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::REMOTE_WINDOW_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<RemoteWindowPattern>(); });
-    stack->Push(frameNode);
+void RemoteWindowModelNG::Create(
+    const std::shared_ptr<OHOS::Rosen::RSNode> &rsNode) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::REMOTE_WINDOW_ETS_TAG,
+                          nodeId);
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::REMOTE_WINDOW_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<RemoteWindowPattern>();
+      });
+  stack->Push(frameNode);
 #ifdef ENABLE_ROSEN_BACKEND
-    auto context = AceType::DynamicCast<NG::RosenRenderContext>(frameNode->GetRenderContext());
-    CHECK_NULL_VOID(context);
-    context->SetRSNode(rsNode);
+  auto context = AceType::DynamicCast<NG::RosenRenderContext>(
+      frameNode->GetRenderContext());
+  CHECK_NULL_VOID(context);
+  context->SetRSNode(rsNode);
 #endif
 }
 } // namespace OHOS::Ace::NG

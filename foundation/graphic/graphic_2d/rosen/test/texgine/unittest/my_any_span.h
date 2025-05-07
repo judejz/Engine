@@ -28,56 +28,39 @@ namespace TextEngine {
 
 class MyAnySpan : public AnySpan {
 public:
-    MyAnySpan(double width, double height,
-              AnySpanAlignment align = AnySpanAlignment::ABOVE_BASELINE,
-              TextBaseline baseline = TextBaseline::ALPHABETIC
-              ): width_(width), height_(height), align_(align), baseline_(baseline), offset_(0.0), color_(COLOR_GRAY)
-    {
-    }
+  MyAnySpan(double width, double height,
+            AnySpanAlignment align = AnySpanAlignment::ABOVE_BASELINE,
+            TextBaseline baseline = TextBaseline::ALPHABETIC)
+      : width_(width), height_(height), align_(align), baseline_(baseline),
+        offset_(0.0), color_(COLOR_GRAY) {}
 
-    ~MyAnySpan() = default;
+  ~MyAnySpan() = default;
 
-    double GetWidth() const override
-    {
-        return width_;
-    }
+  double GetWidth() const override { return width_; }
 
-    double GetHeight() const override
-    {
-        return height_;
-    }
+  double GetHeight() const override { return height_; }
 
-    AnySpanAlignment GetAlignment() const override
-    {
-        return align_;
-    }
+  AnySpanAlignment GetAlignment() const override { return align_; }
 
-    TextBaseline GetBaseline() const override
-    {
-        return baseline_;
-    }
+  TextBaseline GetBaseline() const override { return baseline_; }
 
-    double GetLineOffset() const override
-    {
-        return offset_;
-    }
+  double GetLineOffset() const override { return offset_; }
 
-    void Paint(TexgineCanvas &canvas, double offsetx, double offsety) override
-    {
-        TexginePaint paint;
-        paint.SetColor(color_);
-        paint.SetStyle(paint.FILL);
-        auto rect = TexgineRect::MakeXYWH(offsetx, offsety, width_, height_);
-        canvas.DrawRect(rect, paint);
-    }
+  void Paint(TexgineCanvas &canvas, double offsetx, double offsety) override {
+    TexginePaint paint;
+    paint.SetColor(color_);
+    paint.SetStyle(paint.FILL);
+    auto rect = TexgineRect::MakeXYWH(offsetx, offsety, width_, height_);
+    canvas.DrawRect(rect, paint);
+  }
 
 private:
-    double width_ = 0.0;
-    double height_ = 0.0;
-    AnySpanAlignment align_ = AnySpanAlignment::ABOVE_BASELINE;
-    TextBaseline baseline_ = TextBaseline::ALPHABETIC;
-    double offset_ = 0.0;
-    uint32_t color_ = COLOR_GRAY;
+  double width_ = 0.0;
+  double height_ = 0.0;
+  AnySpanAlignment align_ = AnySpanAlignment::ABOVE_BASELINE;
+  TextBaseline baseline_ = TextBaseline::ALPHABETIC;
+  double offset_ = 0.0;
+  uint32_t color_ = COLOR_GRAY;
 };
 } // namespace TextEngine
 } // namespace Rosen

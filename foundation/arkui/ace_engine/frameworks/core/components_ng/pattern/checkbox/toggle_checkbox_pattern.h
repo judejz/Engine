@@ -22,24 +22,20 @@
 namespace OHOS::Ace::NG {
 
 class ToggleCheckBoxPattern : public CheckBoxPattern {
-    DECLARE_ACE_TYPE(ToggleCheckBoxPattern, CheckBoxPattern);
+  DECLARE_ACE_TYPE(ToggleCheckBoxPattern, CheckBoxPattern);
 
 public:
-    ToggleCheckBoxPattern() = default;
-    ~ToggleCheckBoxPattern() override = default;
+  ToggleCheckBoxPattern() = default;
+  ~ToggleCheckBoxPattern() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
-    {
-        return MakeRefPtr<ToggleCheckBoxAccessibilityProperty>();
-    }
+  RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override {
+    return MakeRefPtr<ToggleCheckBoxAccessibilityProperty>();
+  }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(ToggleCheckBoxPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(ToggleCheckBoxPattern);
 };
 } // namespace OHOS::Ace::NG
 

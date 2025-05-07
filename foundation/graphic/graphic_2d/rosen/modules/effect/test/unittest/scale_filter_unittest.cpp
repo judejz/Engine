@@ -28,21 +28,20 @@ namespace Rosen {
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(ScaleFilterUnittest, SetValue001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ScaleFilterUnittest SetValue001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto scale = std::make_shared<ScaleFilter>();
-    bool testResult = scale != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call SetValue to set the necessary values
-     */
-    std::shared_ptr<float> sScale = std::make_shared<float>(0.0f);
-    std::weak_ptr<void> vScale = sScale;
-    scale->SetValue("scale", vScale.lock(), 1);
+HWTEST_F(ScaleFilterUnittest, SetValue001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ScaleFilterUnittest SetValue001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto scale = std::make_shared<ScaleFilter>();
+  bool testResult = scale != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call SetValue to set the necessary values
+   */
+  std::shared_ptr<float> sScale = std::make_shared<float>(0.0f);
+  std::weak_ptr<void> vScale = sScale;
+  scale->SetValue("scale", vScale.lock(), 1);
 }
 
 /**
@@ -52,21 +51,20 @@ HWTEST_F(ScaleFilterUnittest, SetValue001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(ScaleFilterUnittest, SetValue002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ScaleFilterUnittest SetValue002 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto scale = std::make_shared<ScaleFilter>();
-    bool testResult = scale != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call SetValue to set the necessary values
-     */
-    std::shared_ptr<float> sScale = std::make_shared<float>(0.5f);
-    std::weak_ptr<void> vScale = sScale;
-    scale->SetValue("scale", vScale.lock(), 1);
+HWTEST_F(ScaleFilterUnittest, SetValue002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ScaleFilterUnittest SetValue002 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto scale = std::make_shared<ScaleFilter>();
+  bool testResult = scale != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call SetValue to set the necessary values
+   */
+  std::shared_ptr<float> sScale = std::make_shared<float>(0.5f);
+  std::weak_ptr<void> vScale = sScale;
+  scale->SetValue("scale", vScale.lock(), 1);
 }
 
 /**
@@ -76,21 +74,20 @@ HWTEST_F(ScaleFilterUnittest, SetValue002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(ScaleFilterUnittest, SetValue003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ScaleFilterUnittest SetValue003 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto scale = std::make_shared<ScaleFilter>();
-    bool testResult = scale != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call SetValue to set the necessary values
-     */
-    std::shared_ptr<float> sScale = std::make_shared<float>(1.0f);
-    std::weak_ptr<void> vScale = sScale;
-    scale->SetValue("scale", vScale.lock(), 1);
+HWTEST_F(ScaleFilterUnittest, SetValue003, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ScaleFilterUnittest SetValue003 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto scale = std::make_shared<ScaleFilter>();
+  bool testResult = scale != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call SetValue to set the necessary values
+   */
+  std::shared_ptr<float> sScale = std::make_shared<float>(1.0f);
+  std::weak_ptr<void> vScale = sScale;
+  scale->SetValue("scale", vScale.lock(), 1);
 }
 
 /**
@@ -100,19 +97,18 @@ HWTEST_F(ScaleFilterUnittest, SetValue003, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(ScaleFilterUnittest, GetVertexShader001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ScaleFilterUnittest GetVertexShader001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto scale = std::make_shared<ScaleFilter>();
-    bool testResult = scale != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetVertexShader to get the strings
-     */
-    std::string result = R"SHADER(#version 320 es
+HWTEST_F(ScaleFilterUnittest, GetVertexShader001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ScaleFilterUnittest GetVertexShader001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto scale = std::make_shared<ScaleFilter>();
+  bool testResult = scale != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetVertexShader to get the strings
+   */
+  std::string result = R"SHADER(#version 320 es
         precision mediump float;
         layout (location = 0) in vec3 vertexCoord;
         layout (location = 1) in vec2 inputTexCoord;
@@ -124,7 +120,7 @@ HWTEST_F(ScaleFilterUnittest, GetVertexShader001, TestSize.Level1)
             texCoord = inputTexCoord;
         }
     )SHADER";
-    EXPECT_TRUE(scale->GetVertexShader() == result);
+  EXPECT_TRUE(scale->GetVertexShader() == result);
 }
 
 /**
@@ -134,20 +130,19 @@ HWTEST_F(ScaleFilterUnittest, GetVertexShader001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(ScaleFilterUnittest, GetVertexShader002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ScaleFilterUnittest GetVertexShader002 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto scale = std::make_shared<ScaleFilter>();
-    bool testResult = scale != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetVertexShader to get the strings
-     */
-    string result = "";
-    EXPECT_TRUE(scale->GetVertexShader() != result);
+HWTEST_F(ScaleFilterUnittest, GetVertexShader002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ScaleFilterUnittest GetVertexShader002 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto scale = std::make_shared<ScaleFilter>();
+  bool testResult = scale != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetVertexShader to get the strings
+   */
+  string result = "";
+  EXPECT_TRUE(scale->GetVertexShader() != result);
 }
 
 /**
@@ -157,19 +152,18 @@ HWTEST_F(ScaleFilterUnittest, GetVertexShader002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(ScaleFilterUnittest, GetFragmentShader001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ScaleFilterUnittest GetFragmentShader001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto scale = std::make_shared<ScaleFilter>();
-    bool testResult = scale != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetFragmentShader to get the strings
-     */
-    std::string result = R"SHADER(#version 320 es
+HWTEST_F(ScaleFilterUnittest, GetFragmentShader001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ScaleFilterUnittest GetFragmentShader001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto scale = std::make_shared<ScaleFilter>();
+  bool testResult = scale != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetFragmentShader to get the strings
+   */
+  std::string result = R"SHADER(#version 320 es
         precision mediump float;
         in vec2 texCoord;
         out vec4 fragColor;
@@ -179,7 +173,7 @@ HWTEST_F(ScaleFilterUnittest, GetFragmentShader001, TestSize.Level1)
             fragColor = texture(uTexture, texCoord);
         }
     )SHADER";
-    EXPECT_TRUE(scale->GetFragmentShader() == result);
+  EXPECT_TRUE(scale->GetFragmentShader() == result);
 }
 
 /**
@@ -189,20 +183,19 @@ HWTEST_F(ScaleFilterUnittest, GetFragmentShader001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(ScaleFilterUnittest, GetFragmentShader002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ScaleFilterUnittest GetFragmentShader002 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto scale = std::make_shared<ScaleFilter>();
-    bool testResult = scale != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetFragmentShader to get the strings
-     */
-    string result = "";
-    EXPECT_TRUE(scale->GetFragmentShader() != result);
+HWTEST_F(ScaleFilterUnittest, GetFragmentShader002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ScaleFilterUnittest GetFragmentShader002 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto scale = std::make_shared<ScaleFilter>();
+  bool testResult = scale != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetFragmentShader to get the strings
+   */
+  string result = "";
+  EXPECT_TRUE(scale->GetFragmentShader() != result);
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -25,53 +25,53 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT TabContentLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(TabContentLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(TabContentLayoutProperty, LayoutProperty);
 
 public:
-    TabContentLayoutProperty() = default;
-    ~TabContentLayoutProperty() override = default;
+  TabContentLayoutProperty() = default;
+  ~TabContentLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<TabContentLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(AceType::DynamicCast<LayoutProperty>(this));
-        value->propIcon_ = CloneIcon();
-        value->propText_ = CloneText();
-        return value;
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<TabContentLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        AceType::DynamicCast<LayoutProperty>(this));
+    value->propIcon_ = CloneIcon();
+    value->propText_ = CloneText();
+    return value;
+  }
+
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetIcon();
+    ResetText();
+  }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    LayoutProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    json->PutExtAttr("icon", propIcon_.value_or("").c_str(), filter);
+    json->PutExtAttr("text", propText_.value_or("").c_str(), filter);
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetIcon();
-        ResetText();
-    }
+    auto jsonValue = JsonUtil::Create(true);
+    jsonValue->Put("icon", propIcon_.value_or("").c_str());
+    jsonValue->Put("text", propText_.value_or("").c_str());
+    json->PutExtAttr("tabBar", jsonValue->ToString().c_str(), filter);
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        LayoutProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        json->PutExtAttr("icon", propIcon_.value_or("").c_str(), filter);
-        json->PutExtAttr("text", propText_.value_or("").c_str(), filter);
+  void FromJson(const std::unique_ptr<JsonValue> &json) override {
+    UpdateIcon(json->GetString("icon"));
+    UpdateText(json->GetString("text"));
+    LayoutProperty::FromJson(json);
+  }
 
-        auto jsonValue = JsonUtil::Create(true);
-        jsonValue->Put("icon", propIcon_.value_or("").c_str());
-        jsonValue->Put("text", propText_.value_or("").c_str());
-        json->PutExtAttr("tabBar", jsonValue->ToString().c_str(), filter);
-    }
-
-    void FromJson(const std::unique_ptr<JsonValue>& json) override
-    {
-        UpdateIcon(json->GetString("icon"));
-        UpdateText(json->GetString("text"));
-        LayoutProperty::FromJson(json);
-    }
-
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Icon, std::string, PROPERTY_UPDATE_LAYOUT);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Text, std::string, PROPERTY_UPDATE_LAYOUT);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Icon, std::string,
+                                         PROPERTY_UPDATE_LAYOUT);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Text, std::string,
+                                         PROPERTY_UPDATE_LAYOUT);
 };
 
 } // namespace OHOS::Ace::NG

@@ -25,56 +25,57 @@
 namespace OHOS::Ace::Framework {
 class JSDatePickerTheme {
 public:
-    static bool ApplyTheme()
-    {
-        auto themePicker = JSViewAbstract::GetTheme<PickerTheme>();
-        CHECK_NULL_RETURN(themePicker, false);
-        auto themeColors = JSThemeUtils::GetThemeColors();
-        if (!themeColors) {
-            return false;
-        }
-        NG::PickerTextStyle textStyle;
-        auto selectedStyle = themePicker->GetOptionStyle(true, false);
-        textStyle.textColor = themeColors.value().FontEmphasize();
-        textStyle.fontSize = selectedStyle.GetFontSize();
-        textStyle.fontWeight = selectedStyle.GetFontWeight();
-        DatePickerModel::GetInstance()->SetSelectedTextStyle(themePicker, textStyle);
-
-        auto disappearStyle = themePicker->GetDisappearOptionStyle();
-        textStyle.textColor = themeColors.value().FontPrimary();
-        textStyle.fontSize = disappearStyle.GetFontSize();
-        textStyle.fontWeight = disappearStyle.GetFontWeight();
-        DatePickerModel::GetInstance()->SetDisappearTextStyle(themePicker, textStyle);
-
-        auto normalStyle = themePicker->GetOptionStyle(false, false);
-        textStyle.textColor = themeColors.value().FontPrimary();
-        textStyle.fontSize = normalStyle.GetFontSize();
-        textStyle.fontWeight = normalStyle.GetFontWeight();
-        DatePickerModel::GetInstance()->SetNormalTextStyle(themePicker, textStyle);
-
-        auto targetNode = NG::ViewStackProcessor::GetInstance()->GetMainFrameNode();
-        CHECK_NULL_RETURN(targetNode, false);
-        targetNode->MarkModifyDone();
-        return true;
+  static bool ApplyTheme() {
+    auto themePicker = JSViewAbstract::GetTheme<PickerTheme>();
+    CHECK_NULL_RETURN(themePicker, false);
+    auto themeColors = JSThemeUtils::GetThemeColors();
+    if (!themeColors) {
+      return false;
     }
+    NG::PickerTextStyle textStyle;
+    auto selectedStyle = themePicker->GetOptionStyle(true, false);
+    textStyle.textColor = themeColors.value().FontEmphasize();
+    textStyle.fontSize = selectedStyle.GetFontSize();
+    textStyle.fontWeight = selectedStyle.GetFontWeight();
+    DatePickerModel::GetInstance()->SetSelectedTextStyle(themePicker,
+                                                         textStyle);
 
-    static bool ObtainSelectedTextStyle(NG::PickerTextStyle& textStyle)
-    {
-        if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
-            textStyle.textColor = themeColors.value().FontEmphasize();
-            return true;
-        }
-        return false;
-    }
+    auto disappearStyle = themePicker->GetDisappearOptionStyle();
+    textStyle.textColor = themeColors.value().FontPrimary();
+    textStyle.fontSize = disappearStyle.GetFontSize();
+    textStyle.fontWeight = disappearStyle.GetFontWeight();
+    DatePickerModel::GetInstance()->SetDisappearTextStyle(themePicker,
+                                                          textStyle);
 
-    static bool ObtainTextStyle(NG::PickerTextStyle& textStyle)
-    {
-        if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
-            textStyle.textColor = themeColors.value().FontPrimary();
-            return true;
-        }
-        return false;
+    auto normalStyle = themePicker->GetOptionStyle(false, false);
+    textStyle.textColor = themeColors.value().FontPrimary();
+    textStyle.fontSize = normalStyle.GetFontSize();
+    textStyle.fontWeight = normalStyle.GetFontWeight();
+    DatePickerModel::GetInstance()->SetNormalTextStyle(themePicker, textStyle);
+
+    auto targetNode = NG::ViewStackProcessor::GetInstance()->GetMainFrameNode();
+    CHECK_NULL_RETURN(targetNode, false);
+    targetNode->MarkModifyDone();
+    return true;
+  }
+
+  static bool ObtainSelectedTextStyle(NG::PickerTextStyle &textStyle) {
+    if (auto themeColors = JSThemeUtils::GetThemeColors();
+        themeColors.has_value()) {
+      textStyle.textColor = themeColors.value().FontEmphasize();
+      return true;
     }
+    return false;
+  }
+
+  static bool ObtainTextStyle(NG::PickerTextStyle &textStyle) {
+    if (auto themeColors = JSThemeUtils::GetThemeColors();
+        themeColors.has_value()) {
+      textStyle.textColor = themeColors.value().FontPrimary();
+      return true;
+    }
+    return false;
+  }
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_DATEPICKER_THEME_H

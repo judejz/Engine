@@ -27,38 +27,33 @@
 
 namespace OHOS::Ace::NG {
 class RenderNodeModifier : public ContentModifier {
-    DECLARE_ACE_TYPE(RenderNodeModifier, ContentModifier);
+  DECLARE_ACE_TYPE(RenderNodeModifier, ContentModifier);
 
 public:
-    explicit RenderNodeModifier(const std::function<void(DrawingContext& context)>& drawCallback)
-        : drawCallback_(drawCallback)
-    {
-        renderNodeFlag_ = AceType::MakeRefPtr<PropertyInt>(0);
-        AttachProperty(renderNodeFlag_);
-    };
+  explicit RenderNodeModifier(
+      const std::function<void(DrawingContext &context)> &drawCallback)
+      : drawCallback_(drawCallback) {
+    renderNodeFlag_ = AceType::MakeRefPtr<PropertyInt>(0);
+    AttachProperty(renderNodeFlag_);
+  };
 
-    ~RenderNodeModifier() override = default;
+  ~RenderNodeModifier() override = default;
 
-    void onDraw(DrawingContext& context) override
-    {
-        if (drawCallback_) {
-            drawCallback_(context);
-        }
+  void onDraw(DrawingContext &context) override {
+    if (drawCallback_) {
+      drawCallback_(context);
     }
+  }
 
-    void SetRenderNodeFlag(int32_t renderNodeFlag)
-    {
-        renderNodeFlag_->Set(renderNodeFlag);
-    }
+  void SetRenderNodeFlag(int32_t renderNodeFlag) {
+    renderNodeFlag_->Set(renderNodeFlag);
+  }
 
-    void Modify()
-    {
-        renderNodeFlag_->Set(renderNodeFlag_->Get() + 1);
-    }
+  void Modify() { renderNodeFlag_->Set(renderNodeFlag_->Get() + 1); }
 
 private:
-    std::function<void(DrawingContext& context)> drawCallback_;
-    RefPtr<PropertyInt> renderNodeFlag_;
+  std::function<void(DrawingContext &context)> drawCallback_;
+  RefPtr<PropertyInt> renderNodeFlag_;
 };
 } // namespace OHOS::Ace::NG
 

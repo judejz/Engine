@@ -25,10 +25,10 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT GridColLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(GridColLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(GridColLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 };
 } // namespace OHOS::Ace::NG
 

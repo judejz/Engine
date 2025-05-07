@@ -18,25 +18,23 @@
 namespace OHOS {
 namespace Rosen {
 RSIUIExtensionCallbackInterfaceCodeAccessVerifier::
-    RSIUIExtensionCallbackInterfaceCodeAccessVerifier()
-{
-    CheckCodeUnderlyingTypeStandardized<CodeEnumType>(codeEnumTypeName_);
+    RSIUIExtensionCallbackInterfaceCodeAccessVerifier() {
+  CheckCodeUnderlyingTypeStandardized<CodeEnumType>(codeEnumTypeName_);
 }
 
-bool RSIUIExtensionCallbackInterfaceCodeAccessVerifier::IsExclusiveVerificationPassed(
-    CodeUnderlyingType code)
-{
-    bool hasPermission = false;
-    switch (code) {
-        case static_cast<CodeUnderlyingType>(CodeEnumType::ON_UIEXTENSION): {
-            hasPermission = IsSystemCalling(codeEnumTypeName_ + "::ON_UIEXTENSION");
-            break;
-        }
-        default: {
-            break;
-        }
-    }
-    return hasPermission;
+bool RSIUIExtensionCallbackInterfaceCodeAccessVerifier::
+    IsExclusiveVerificationPassed(CodeUnderlyingType code) {
+  bool hasPermission = false;
+  switch (code) {
+  case static_cast<CodeUnderlyingType>(CodeEnumType::ON_UIEXTENSION): {
+    hasPermission = IsSystemCalling(codeEnumTypeName_ + "::ON_UIEXTENSION");
+    break;
+  }
+  default: {
+    break;
+  }
+  }
+  return hasPermission;
 }
 } // namespace Rosen
 } // namespace OHOS

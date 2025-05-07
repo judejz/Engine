@@ -23,29 +23,26 @@
 #include "core/components_ng/render/node_paint_method.h"
 namespace OHOS::Ace::NG {
 class ACE_EXPORT GaugePaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(GaugePaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(GaugePaintMethod, NodePaintMethod)
 public:
-    GaugePaintMethod() = default;
-    ~GaugePaintMethod() override = default;
+  GaugePaintMethod() = default;
+  ~GaugePaintMethod() override = default;
 
-    GaugePaintMethod(
-        const WeakPtr<OHOS::Ace::NG::Pattern>& pattern, const RefPtr<GaugeModifier>& gaugeModifier)
-        : pattern_(pattern), gaugeModifier_(gaugeModifier)
-    {}
+  GaugePaintMethod(const WeakPtr<OHOS::Ace::NG::Pattern> &pattern,
+                   const RefPtr<GaugeModifier> &gaugeModifier)
+      : pattern_(pattern), gaugeModifier_(gaugeModifier) {}
 
-    void UpdateForegroundModifier(PaintWrapper* paintWrapper) override;
-    RefPtr<Modifier> GetForegroundModifier(PaintWrapper* paintWrapper) override
-    {
-        CHECK_NULL_RETURN(gaugeModifier_, nullptr);
-        return gaugeModifier_;
-    }
+  void UpdateForegroundModifier(PaintWrapper *paintWrapper) override;
+  RefPtr<Modifier> GetForegroundModifier(PaintWrapper *paintWrapper) override {
+    CHECK_NULL_RETURN(gaugeModifier_, nullptr);
+    return gaugeModifier_;
+  }
 
 private:
-    WeakPtr<Pattern> pattern_;
-    RefPtr<GaugeModifier> gaugeModifier_;
+  WeakPtr<Pattern> pattern_;
+  RefPtr<GaugeModifier> gaugeModifier_;
 };
 
 } // namespace OHOS::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GAUGE_GAUGE_PAINT_METHOD_H
-

@@ -21,22 +21,22 @@
 namespace OHOS::Ace::V2 {
 
 class ListItemElement : public SoleChildElement {
-    DECLARE_ACE_TYPE(V2::ListItemElement, SoleChildElement);
+  DECLARE_ACE_TYPE(V2::ListItemElement, SoleChildElement);
 
 public:
-    ListItemElement() = default;
-    ~ListItemElement() override = default;
+  ListItemElement() = default;
+  ~ListItemElement() override = default;
 
-    void PerformBuild() override;
+  void PerformBuild() override;
 
 private:
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    RefPtr<Element> itemChild_;
-    RefPtr<Element> swiperStartElement_;
-    RefPtr<Element> swiperEndElement_;
+  RefPtr<Element> itemChild_;
+  RefPtr<Element> swiperStartElement_;
+  RefPtr<Element> swiperEndElement_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ListItemElement);
+  ACE_DISALLOW_COPY_AND_MOVE(ListItemElement);
 };
 
 } // namespace OHOS::Ace::V2

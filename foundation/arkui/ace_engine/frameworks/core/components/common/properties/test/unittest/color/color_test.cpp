@@ -33,24 +33,25 @@ namespace {
 const std::string COLOR_ID_NORMAL = "\"@id003\"";
 const std::string COLOR_ID_NOT_FOUND = "\"@id9999\"";
 const Color COLOR_ERROR = Color(0xff000000);
-const std::string COLOR_ID_ERROR[] = { "", "\"@id\"", "\"@idabc\"", "\"@idid003\"", "\"@003\"", "\"@id001@id003\"" };
+const std::string COLOR_ID_ERROR[] = {"",           "\"@id\"",
+                                      "\"@idabc\"", "\"@idid003\"",
+                                      "\"@003\"",   "\"@id001@id003\""};
 const auto THEME_MANAGER = AceType::MakeRefPtr<ThemeManagerImpl>();
 
-Color ParseColor(const std::string& id)
-{
-    auto themeConstants = THEME_MANAGER->GetThemeConstants();
-    const auto& parseResult = ThemeUtils::ParseThemeIdReference(id);
-    return themeConstants->GetColor(parseResult.id);
+Color ParseColor(const std::string &id) {
+  auto themeConstants = THEME_MANAGER->GetThemeConstants();
+  const auto &parseResult = ThemeUtils::ParseThemeIdReference(id);
+  return themeConstants->GetColor(parseResult.id);
 }
 
 } // namespace
 
 class ColorPropertyTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void ColorPropertyTest::SetUpTestCase() {}
@@ -64,16 +65,16 @@ void ColorPropertyTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: AR000DVLH5
  */
-HWTEST_F(ColorPropertyTest, ParseColorId001, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. Parse color string contains id reference.
-     * @tc.expected: step1. Color parse correctly, equal with color in ThemeConstants.
-     */
-    auto themeConstants = THEME_MANAGER->GetThemeConstants();
-    Color color = ParseColor(COLOR_ID_NORMAL);
-    Color platformColor = themeConstants->GetColor(THEME_OHOS_COLOR_BG);
-    ASSERT_EQ(color.GetValue(), platformColor.GetValue());
+HWTEST_F(ColorPropertyTest, ParseColorId001, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. Parse color string contains id reference.
+   * @tc.expected: step1. Color parse correctly, equal with color in
+   * ThemeConstants.
+   */
+  auto themeConstants = THEME_MANAGER->GetThemeConstants();
+  Color color = ParseColor(COLOR_ID_NORMAL);
+  Color platformColor = themeConstants->GetColor(THEME_OHOS_COLOR_BG);
+  ASSERT_EQ(color.GetValue(), platformColor.GetValue());
 }
 
 /**
@@ -82,14 +83,13 @@ HWTEST_F(ColorPropertyTest, ParseColorId001, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000DVLH5
  */
-HWTEST_F(ColorPropertyTest, ParseColorId002, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. Parse color string contains id which is not exists.
-     * @tc.expected: step1. Color parse correctly, equal with error color(black).
-     */
-    Color color = ParseColor(COLOR_ID_NOT_FOUND);
-    ASSERT_EQ(color.GetValue(), COLOR_ERROR.GetValue());
+HWTEST_F(ColorPropertyTest, ParseColorId002, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. Parse color string contains id which is not exists.
+   * @tc.expected: step1. Color parse correctly, equal with error color(black).
+   */
+  Color color = ParseColor(COLOR_ID_NOT_FOUND);
+  ASSERT_EQ(color.GetValue(), COLOR_ERROR.GetValue());
 }
 
 /**
@@ -98,18 +98,17 @@ HWTEST_F(ColorPropertyTest, ParseColorId002, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000DVLH5
  */
-HWTEST_F(ColorPropertyTest, ParseColorId004, TestSize.Level0)
-{
-    /**
-     * @tc.steps: step1. Parse color string contains id which format is error.
-     * @tc.expected: step1. Color parse correctly, equal with error color(black).
-     */
-    Color color = ParseColor(COLOR_ID_ERROR[0]);
+HWTEST_F(ColorPropertyTest, ParseColorId004, TestSize.Level0) {
+  /**
+   * @tc.steps: step1. Parse color string contains id which format is error.
+   * @tc.expected: step1. Color parse correctly, equal with error color(black).
+   */
+  Color color = ParseColor(COLOR_ID_ERROR[0]);
+  ASSERT_EQ(color.GetValue(), COLOR_ERROR.GetValue());
+  for (size_t i = 1; i < std::size(COLOR_ID_ERROR); i++) {
+    Color color = ParseColor(COLOR_ID_ERROR[i]);
     ASSERT_EQ(color.GetValue(), COLOR_ERROR.GetValue());
-    for (size_t i = 1; i < std::size(COLOR_ID_ERROR); i++) {
-        Color color = ParseColor(COLOR_ID_ERROR[i]);
-        ASSERT_EQ(color.GetValue(), COLOR_ERROR.GetValue());
-    }
+  }
 }
 
 } // namespace OHOS::Ace

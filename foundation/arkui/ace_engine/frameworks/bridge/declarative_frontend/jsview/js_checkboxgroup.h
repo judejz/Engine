@@ -16,28 +16,31 @@
 #ifndef FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_CHECKBOXGROUP_H
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_CHECKBOXGROUP_H
 
-#include "core/components/checkable/checkable_component.h"
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
+#include "core/components/checkable/checkable_component.h"
 
 namespace OHOS::Ace::Framework {
 class JSCheckboxGroup : public JSViewAbstract {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void SetSelectAll(const JSCallbackInfo& info);
-    static void SetOnChange(const JSCallbackInfo& args);
-    static void JsPadding(const JSCallbackInfo& info);
-    static void JsResponseRegion(const JSCallbackInfo& info);
-    static void JsSize(const JSCallbackInfo& info);
-    static void SelectedColor(const JSCallbackInfo& info);
-    static void UnSelectedColor(const JSCallbackInfo& info);
-    static void Mark(const JSCallbackInfo& info);
-    static bool GetOldPadding(const JSCallbackInfo& info, NG::PaddingPropertyF& padding);
-    static NG::PaddingProperty GetNewPadding(const JSCallbackInfo& info);
-    static NG::PaddingProperty GetPadding(const std::optional<CalcDimension>& top,
-        const std::optional<CalcDimension>& bottom, const std::optional<CalcDimension>& left,
-        const std::optional<CalcDimension>& right);
-    static void SetCheckboxGroupStyle(int32_t checkBoxGroupStyle);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void SetSelectAll(const JSCallbackInfo &info);
+  static void SetOnChange(const JSCallbackInfo &args);
+  static void JsPadding(const JSCallbackInfo &info);
+  static void JsResponseRegion(const JSCallbackInfo &info);
+  static void JsSize(const JSCallbackInfo &info);
+  static void SelectedColor(const JSCallbackInfo &info);
+  static void UnSelectedColor(const JSCallbackInfo &info);
+  static void Mark(const JSCallbackInfo &info);
+  static bool GetOldPadding(const JSCallbackInfo &info,
+                            NG::PaddingPropertyF &padding);
+  static NG::PaddingProperty GetNewPadding(const JSCallbackInfo &info);
+  static NG::PaddingProperty
+  GetPadding(const std::optional<CalcDimension> &top,
+             const std::optional<CalcDimension> &bottom,
+             const std::optional<CalcDimension> &left,
+             const std::optional<CalcDimension> &right);
+  static void SetCheckboxGroupStyle(int32_t checkBoxGroupStyle);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_CHECKBOXGROUP_H

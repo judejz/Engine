@@ -25,43 +25,41 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSPointLightManager {
 public:
-    static RSPointLightManager* Instance();
-    void RegisterLightSource(const std::shared_ptr<RSRenderNode>& renderNode);
-    void RegisterIlluminated(const std::shared_ptr<RSRenderNode>& renderNode);
-    void UnRegisterLightSource(const std::shared_ptr<RSRenderNode>& renderNode);
-    void UnRegisterIlluminated(const std::shared_ptr<RSRenderNode>& renderNode);
-    void AddDirtyLightSource(std::weak_ptr<RSRenderNode> renderNode);
-    void AddDirtyIlluminated(std::weak_ptr<RSRenderNode> renderNode);
-    void PrepareLight();
-    Vector4f CalculateLightPosForIlluminated(const RSLightSource& lightSource,
-        const RectI& illuminatedAbsRect);
-    void SetScreenRotation(ScreenRotation screenRotation)
-    {
-        screenRotation_ = screenRotation;
-    }
-    ScreenRotation GetScreenRotation() const
-    {
-        return screenRotation_;
-    }
+  static RSPointLightManager *Instance();
+  void RegisterLightSource(const std::shared_ptr<RSRenderNode> &renderNode);
+  void RegisterIlluminated(const std::shared_ptr<RSRenderNode> &renderNode);
+  void UnRegisterLightSource(const std::shared_ptr<RSRenderNode> &renderNode);
+  void UnRegisterIlluminated(const std::shared_ptr<RSRenderNode> &renderNode);
+  void AddDirtyLightSource(std::weak_ptr<RSRenderNode> renderNode);
+  void AddDirtyIlluminated(std::weak_ptr<RSRenderNode> renderNode);
+  void PrepareLight();
+  Vector4f CalculateLightPosForIlluminated(const RSLightSource &lightSource,
+                                           const RectI &illuminatedAbsRect);
+  void SetScreenRotation(ScreenRotation screenRotation) {
+    screenRotation_ = screenRotation;
+  }
+  ScreenRotation GetScreenRotation() const { return screenRotation_; }
 
 private:
-    RSPointLightManager() = default;
-    ~RSPointLightManager() = default;
-    RSPointLightManager(const RSPointLightManager&) = delete;
-    RSPointLightManager(const RSPointLightManager&&) = delete;
-    RSPointLightManager& operator=(const RSPointLightManager&) = delete;
-    RSPointLightManager& operator=(const RSPointLightManager&&) = delete;
+  RSPointLightManager() = default;
+  ~RSPointLightManager() = default;
+  RSPointLightManager(const RSPointLightManager &) = delete;
+  RSPointLightManager(const RSPointLightManager &&) = delete;
+  RSPointLightManager &operator=(const RSPointLightManager &) = delete;
+  RSPointLightManager &operator=(const RSPointLightManager &&) = delete;
 
-    void ClearDirtyList();
-    void CheckIlluminated(
-        const std::shared_ptr<RSRenderNode>& lightSourceNode, const std::shared_ptr<RSRenderNode>& illuminatedNode);
-    void PrepareLight(std::unordered_map<NodeId, std::weak_ptr<RSRenderNode>>& map,
-        std::vector<std::weak_ptr<RSRenderNode>>& dirtyList, bool isLightSourceDirty);
-    std::unordered_map<NodeId, std::weak_ptr<RSRenderNode>> lightSourceNodeMap_;
-    std::unordered_map<NodeId, std::weak_ptr<RSRenderNode>> illuminatedNodeMap_;
-    std::vector<std::weak_ptr<RSRenderNode>> dirtyLightSourceList_;
-    std::vector<std::weak_ptr<RSRenderNode>> dirtyIlluminatedList_;
-    ScreenRotation screenRotation_;
+  void ClearDirtyList();
+  void CheckIlluminated(const std::shared_ptr<RSRenderNode> &lightSourceNode,
+                        const std::shared_ptr<RSRenderNode> &illuminatedNode);
+  void
+  PrepareLight(std::unordered_map<NodeId, std::weak_ptr<RSRenderNode>> &map,
+               std::vector<std::weak_ptr<RSRenderNode>> &dirtyList,
+               bool isLightSourceDirty);
+  std::unordered_map<NodeId, std::weak_ptr<RSRenderNode>> lightSourceNodeMap_;
+  std::unordered_map<NodeId, std::weak_ptr<RSRenderNode>> illuminatedNodeMap_;
+  std::vector<std::weak_ptr<RSRenderNode>> dirtyLightSourceList_;
+  std::vector<std::weak_ptr<RSRenderNode>> dirtyIlluminatedList_;
+  ScreenRotation screenRotation_;
 };
 } // namespace Rosen
 } // namespace OHOS

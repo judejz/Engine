@@ -23,24 +23,22 @@
 namespace OHOS::Ace {
 
 class FocusCollaborationComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(FocusCollaborationComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(FocusCollaborationComponent, ComponentGroup);
 
 public:
-    explicit FocusCollaborationComponent(bool isRoot = false) : isRoot_(isRoot) {}
-    ~FocusCollaborationComponent() override = default;
+  explicit FocusCollaborationComponent(bool isRoot = false) : isRoot_(isRoot) {}
+  ~FocusCollaborationComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override
-    {
-        return RenderFocusCollaboration::Create();
-    }
+  RefPtr<RenderNode> CreateRenderNode() override {
+    return RenderFocusCollaboration::Create();
+  }
 
-    RefPtr<Element> CreateElement() override
-    {
-        return AceType::MakeRefPtr<FocusCollaborationElement>(isRoot_);
-    }
+  RefPtr<Element> CreateElement() override {
+    return AceType::MakeRefPtr<FocusCollaborationElement>(isRoot_);
+  }
 
 private:
-    bool isRoot_ = false;
+  bool isRoot_ = false;
 };
 
 } // namespace OHOS::Ace

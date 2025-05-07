@@ -26,26 +26,27 @@ namespace Rosen {
 namespace Drawing {
 class SkiaTextureInfo {
 public:
-    static GrSurfaceOrigin ConvertToGrSurfaceOrigin(const TextureOrigin& origin)
-    {
-        switch (origin) {
-            case TextureOrigin::TOP_LEFT:
-                return GrSurfaceOrigin::kTopLeft_GrSurfaceOrigin;
-            case TextureOrigin::BOTTOM_LEFT:
-                return GrSurfaceOrigin::kBottomLeft_GrSurfaceOrigin;
-            default:
-                return GrSurfaceOrigin::kTopLeft_GrSurfaceOrigin;
-        }
+  static GrSurfaceOrigin ConvertToGrSurfaceOrigin(const TextureOrigin &origin) {
+    switch (origin) {
+    case TextureOrigin::TOP_LEFT:
+      return GrSurfaceOrigin::kTopLeft_GrSurfaceOrigin;
+    case TextureOrigin::BOTTOM_LEFT:
+      return GrSurfaceOrigin::kBottomLeft_GrSurfaceOrigin;
+    default:
+      return GrSurfaceOrigin::kTopLeft_GrSurfaceOrigin;
     }
+  }
 #ifdef RS_ENABLE_VK
-    static GrBackendTexture ConvertToGrBackendVKTexture(const TextureInfo& info);
-    
-    static void ConvertToVKTexture(const GrBackendTexture& backendTexture, TextureInfo& info);
+  static GrBackendTexture ConvertToGrBackendVKTexture(const TextureInfo &info);
+
+  static void ConvertToVKTexture(const GrBackendTexture &backendTexture,
+                                 TextureInfo &info);
 #endif
 
-    static TextureInfo ConvertToTextureInfo(const GrBackendTexture& grBackendTexture);
+  static TextureInfo
+  ConvertToTextureInfo(const GrBackendTexture &grBackendTexture);
 
-    static GrBackendTexture ConvertToGrBackendTexture(const TextureInfo& info);
+  static GrBackendTexture ConvertToGrBackendTexture(const TextureInfo &info);
 };
 } // namespace Drawing
 } // namespace Rosen

@@ -22,18 +22,19 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT AbilityComponentLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(AbilityComponentLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(AbilityComponentLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    AbilityComponentLayoutAlgorithm() = default;
+  AbilityComponentLayoutAlgorithm() = default;
 
-    ~AbilityComponentLayoutAlgorithm() override = default;
+  ~AbilityComponentLayoutAlgorithm() override = default;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(AbilityComponentLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(AbilityComponentLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

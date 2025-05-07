@@ -22,28 +22,22 @@
 namespace OHOS::Ace {
 
 class RenderSvgUse : public RenderSvgBase {
-    DECLARE_ACE_TYPE(RenderSvgUse, RenderSvgBase);
+  DECLARE_ACE_TYPE(RenderSvgUse, RenderSvgBase);
 
 public:
-    static RefPtr<RenderNode> Create();
-    ~RenderSvgUse() override = default;
+  static RefPtr<RenderNode> Create();
+  ~RenderSvgUse() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 
-    const Dimension& GetX() const
-    {
-        return x_;
-    }
+  const Dimension &GetX() const { return x_; }
 
-    const Dimension& GetY() const
-    {
-        return y_;
-    }
+  const Dimension &GetY() const { return y_; }
 
 protected:
-    Dimension x_;
-    Dimension y_;
+  Dimension x_;
+  Dimension y_;
 };
 
 } // namespace OHOS::Ace

@@ -25,31 +25,24 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT RemoteWindowPattern : public Pattern {
-    DECLARE_ACE_TYPE(RemoteWindowPattern, Pattern);
+  DECLARE_ACE_TYPE(RemoteWindowPattern, Pattern);
 
 public:
-    RemoteWindowPattern() = default;
-    ~RemoteWindowPattern() override = default;
+  RemoteWindowPattern() = default;
+  ~RemoteWindowPattern() override = default;
 
-    bool IsMeasureBoundary() const override
-    {
-        return true;
-    }
+  bool IsMeasureBoundary() const override { return true; }
 
-    bool IsAtomicNode() const override
-    {
-        return true;
-    }
+  bool IsAtomicNode() const override { return true; }
 
-    std::optional<RenderContext::ContextParam> GetContextParam() const override
-    {
-        return RenderContext::ContextParam { RenderContext::ContextType::EXTERNAL };
-    }
+  std::optional<RenderContext::ContextParam> GetContextParam() const override {
+    return RenderContext::ContextParam{RenderContext::ContextType::EXTERNAL};
+  }
 
 private:
-    void OnAttachToFrameNode() override;
+  void OnAttachToFrameNode() override;
 
-    ACE_DISALLOW_COPY_AND_MOVE(RemoteWindowPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(RemoteWindowPattern);
 };
 
 } // namespace OHOS::Ace::NG

@@ -27,116 +27,107 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT LinearLayoutProperty : public FlexLayoutProperty {
-    DECLARE_ACE_TYPE(LinearLayoutProperty, FlexLayoutProperty);
+  DECLARE_ACE_TYPE(LinearLayoutProperty, FlexLayoutProperty);
 
 public:
-    explicit LinearLayoutProperty(bool isVertical) : isVertical_(isVertical)
-    {
-        UpdateFlexDirection(isVertical_ ? FlexDirection::COLUMN : FlexDirection::ROW);
+  explicit LinearLayoutProperty(bool isVertical) : isVertical_(isVertical) {
+    UpdateFlexDirection(isVertical_ ? FlexDirection::COLUMN
+                                    : FlexDirection::ROW);
+  }
+
+  ~LinearLayoutProperty() override = default;
+
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<LinearLayoutProperty>(isVertical_);
+    Clone(value);
+    return value;
+  }
+
+  void Reset() override {
+    FlexLayoutProperty::Reset();
+    isVertical_ = false;
+  }
+
+  void SetIsVertical(bool isVertical) { isVertical_ = isVertical; }
+
+  bool IsVertical() const { return isVertical_; }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    LayoutProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
-
-    ~LinearLayoutProperty() override = default;
-
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<LinearLayoutProperty>(isVertical_);
-        Clone(value);
-        return value;
+    std::string alignItems;
+    auto flexAlignItems = GetCrossAxisAlign().value_or(FlexAlign::CENTER);
+    if (isVertical_) {
+      alignItems = "HorizontalAlign.Center";
+      if (flexAlignItems == FlexAlign::FLEX_START) {
+        alignItems = "HorizontalAlign.Start";
+      } else if (flexAlignItems == FlexAlign::CENTER) {
+        alignItems = "HorizontalAlign.Center";
+      } else if (flexAlignItems == FlexAlign::FLEX_END) {
+        alignItems = "HorizontalAlign.End";
+      }
+    } else {
+      alignItems = "VerticalAlign.Center";
+      if (flexAlignItems == FlexAlign::FLEX_START) {
+        alignItems = "VerticalAlign.Top";
+      } else if (flexAlignItems == FlexAlign::CENTER) {
+        alignItems = "VerticalAlign.Center";
+      } else if (flexAlignItems == FlexAlign::FLEX_END) {
+        alignItems = "VerticalAlign.Bottom";
+      }
     }
+    json->PutExtAttr("space", GetSpaceValue(Dimension(0.0f)).ToString().c_str(),
+                     filter);
+    json->PutExtAttr("alignItems", alignItems.c_str(), filter);
+    auto justifyContent = V2::ConvertFlexAlignToStirng(
+        GetMainAxisAlign().value_or(FlexAlign::FLEX_START));
+    json->PutExtAttr("justifyContent", justifyContent.c_str(), filter);
+  }
 
-    void Reset() override
-    {
-        FlexLayoutProperty::Reset();
-        isVertical_ = false;
+  void FromJson(const std::unique_ptr<JsonValue> &json) override {
+    static const std::unordered_map<std::string, FlexAlign> uMap{
+        {"Start", FlexAlign::FLEX_START}, {"Top", FlexAlign::FLEX_START},
+        {"Center", FlexAlign::CENTER},    {"End", FlexAlign::FLEX_END},
+        {"Bottom", FlexAlign::FLEX_END},
+    };
+
+    UpdateSpace(Dimension::FromString(json->GetString("space")));
+    auto alignItems = json->GetString("alignItems");
+    auto pos = alignItems.find('.');
+    if (pos != std::string::npos) {
+      ++pos;
+      alignItems = alignItems.substr(pos, alignItems.length() - pos);
+      FlexAlign flexAlign = FlexAlign::CENTER;
+      auto iter = uMap.find(alignItems);
+      if (iter != uMap.end()) {
+        flexAlign = iter->second;
+      }
+      UpdateCrossAxisAlign(flexAlign);
+    } else {
+      LOGE("UITree |ERROR| invalid %{public}s", alignItems.c_str());
     }
+    UpdateMainAxisAlign(
+        V2::ConvertStringToFlexAlign(json->GetString("justifyContent")));
 
-    void SetIsVertical(bool isVertical)
-    {
-        isVertical_ = isVertical;
-    }
-
-    bool IsVertical() const
-    {
-        return isVertical_;
-    }
-
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        LayoutProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        std::string alignItems;
-        auto flexAlignItems = GetCrossAxisAlign().value_or(FlexAlign::CENTER);
-        if (isVertical_) {
-            alignItems = "HorizontalAlign.Center";
-            if (flexAlignItems == FlexAlign::FLEX_START) {
-                alignItems = "HorizontalAlign.Start";
-            } else if (flexAlignItems == FlexAlign::CENTER) {
-                alignItems = "HorizontalAlign.Center";
-            } else if (flexAlignItems == FlexAlign::FLEX_END) {
-                alignItems = "HorizontalAlign.End";
-            }
-        } else {
-            alignItems = "VerticalAlign.Center";
-            if (flexAlignItems == FlexAlign::FLEX_START) {
-                alignItems = "VerticalAlign.Top";
-            } else if (flexAlignItems == FlexAlign::CENTER) {
-                alignItems = "VerticalAlign.Center";
-            } else if (flexAlignItems == FlexAlign::FLEX_END) {
-                alignItems = "VerticalAlign.Bottom";
-            }
-        }
-        json->PutExtAttr("space", GetSpaceValue(Dimension(0.0f)).ToString().c_str(), filter);
-        json->PutExtAttr("alignItems", alignItems.c_str(), filter);
-        auto justifyContent = V2::ConvertFlexAlignToStirng(GetMainAxisAlign().value_or(FlexAlign::FLEX_START));
-        json->PutExtAttr("justifyContent", justifyContent.c_str(), filter);
-    }
-
-    void FromJson(const std::unique_ptr<JsonValue>& json) override
-    {
-        static const std::unordered_map<std::string, FlexAlign> uMap {
-            { "Start", FlexAlign::FLEX_START },
-            { "Top", FlexAlign::FLEX_START },
-            { "Center", FlexAlign::CENTER },
-            { "End", FlexAlign::FLEX_END },
-            { "Bottom", FlexAlign::FLEX_END },
-        };
-
-        UpdateSpace(Dimension::FromString(json->GetString("space")));
-        auto alignItems = json->GetString("alignItems");
-        auto pos = alignItems.find('.');
-        if (pos != std::string::npos) {
-            ++pos;
-            alignItems = alignItems.substr(pos, alignItems.length() - pos);
-            FlexAlign flexAlign = FlexAlign::CENTER;
-            auto iter = uMap.find(alignItems);
-            if (iter != uMap.end()) {
-                flexAlign = iter->second;
-            }
-            UpdateCrossAxisAlign(flexAlign);
-        } else {
-            LOGE("UITree |ERROR| invalid %{public}s", alignItems.c_str());
-        }
-        UpdateMainAxisAlign(V2::ConvertStringToFlexAlign(json->GetString("justifyContent")));
-
-        LayoutProperty::FromJson(json);
-    }
+    LayoutProperty::FromJson(json);
+  }
 
 protected:
-    void Clone(RefPtr<LayoutProperty> property) const override
-    {
-        auto value = DynamicCast<LinearLayoutProperty>(property);
-        FlexLayoutProperty::Clone(value);
-        value->isVertical_ = isVertical_;
-    }
+  void Clone(RefPtr<LayoutProperty> property) const override {
+    auto value = DynamicCast<LinearLayoutProperty>(property);
+    FlexLayoutProperty::Clone(value);
+    value->isVertical_ = isVertical_;
+  }
 
 private:
-    // This will call after ModifyLayoutConstraint.
-    bool isVertical_ = false;
+  // This will call after ModifyLayoutConstraint.
+  bool isVertical_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(LinearLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(LinearLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 

@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "command/rs_node_showing_command.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -22,10 +22,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSNodeGetShowingPropertyAndCancelAnimationTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSNodeGetShowingPropertyAndCancelAnimationTest::SetUpTestCase() {}
@@ -35,10 +35,10 @@ void RSNodeGetShowingPropertyAndCancelAnimationTest::TearDown() {}
 
 class RSNodeGetShowingPropertiesAndCancelAnimationTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSNodeGetShowingPropertiesAndCancelAnimationTest::SetUpTestCase() {}
@@ -52,13 +52,13 @@ void RSNodeGetShowingPropertiesAndCancelAnimationTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issueI9P2KH
  */
-HWTEST_F(RSNodeGetShowingPropertyAndCancelAnimationTest, Marshalling001, TestSize.Level1)
-{
-    NodeId targetId = 0;
-    Parcel parcel;
-    auto property = std::make_shared<RSRenderPropertyBase>();
-    RSNodeGetShowingPropertyAndCancelAnimation animation(targetId, property);
-    EXPECT_TRUE(animation.Marshalling(parcel) == false);
+HWTEST_F(RSNodeGetShowingPropertyAndCancelAnimationTest, Marshalling001,
+         TestSize.Level1) {
+  NodeId targetId = 0;
+  Parcel parcel;
+  auto property = std::make_shared<RSRenderPropertyBase>();
+  RSNodeGetShowingPropertyAndCancelAnimation animation(targetId, property);
+  EXPECT_TRUE(animation.Marshalling(parcel) == false);
 }
 
 /**
@@ -67,13 +67,13 @@ HWTEST_F(RSNodeGetShowingPropertyAndCancelAnimationTest, Marshalling001, TestSiz
  * @tc.type: FUNC
  * @tc.require: issueI9P2KH
  */
-HWTEST_F(RSNodeGetShowingPropertyAndCancelAnimationTest, Unmarshalling001, TestSize.Level1)
-{
-    NodeId targetId = 0;
-    Parcel parcel;
-    auto property = std::make_shared<RSRenderPropertyBase>();
-    RSNodeGetShowingPropertyAndCancelAnimation animation(targetId, property);
-    EXPECT_TRUE(animation.Unmarshalling(parcel) == nullptr);
+HWTEST_F(RSNodeGetShowingPropertyAndCancelAnimationTest, Unmarshalling001,
+         TestSize.Level1) {
+  NodeId targetId = 0;
+  Parcel parcel;
+  auto property = std::make_shared<RSRenderPropertyBase>();
+  RSNodeGetShowingPropertyAndCancelAnimation animation(targetId, property);
+  EXPECT_TRUE(animation.Unmarshalling(parcel) == nullptr);
 }
 
 /**
@@ -82,13 +82,13 @@ HWTEST_F(RSNodeGetShowingPropertyAndCancelAnimationTest, Unmarshalling001, TestS
  * @tc.type: FUNC
  * @tc.require: issueI9P2KH
  */
-HWTEST_F(RSNodeGetShowingPropertyAndCancelAnimationTest, CheckHeader001, TestSize.Level1)
-{
-    NodeId targetId = 0;
-    Parcel parcel;
-    auto property = std::make_shared<RSRenderPropertyBase>();
-    RSNodeGetShowingPropertyAndCancelAnimation animation(targetId, property);
-    EXPECT_TRUE(animation.CheckHeader(parcel) == false);
+HWTEST_F(RSNodeGetShowingPropertyAndCancelAnimationTest, CheckHeader001,
+         TestSize.Level1) {
+  NodeId targetId = 0;
+  Parcel parcel;
+  auto property = std::make_shared<RSRenderPropertyBase>();
+  RSNodeGetShowingPropertyAndCancelAnimation animation(targetId, property);
+  EXPECT_TRUE(animation.CheckHeader(parcel) == false);
 }
 
 /**
@@ -97,13 +97,13 @@ HWTEST_F(RSNodeGetShowingPropertyAndCancelAnimationTest, CheckHeader001, TestSiz
  * @tc.type: FUNC
  * @tc.require: issueI9P2KH
  */
-HWTEST_F(RSNodeGetShowingPropertyAndCancelAnimationTest, ReadFromParcel001, TestSize.Level1)
-{
-    NodeId targetId = 0;
-    Parcel parcel;
-    auto property = std::make_shared<RSRenderPropertyBase>();
-    RSNodeGetShowingPropertyAndCancelAnimation animation(targetId, property);
-    EXPECT_TRUE(animation.ReadFromParcel(parcel) == false);
+HWTEST_F(RSNodeGetShowingPropertyAndCancelAnimationTest, ReadFromParcel001,
+         TestSize.Level1) {
+  NodeId targetId = 0;
+  Parcel parcel;
+  auto property = std::make_shared<RSRenderPropertyBase>();
+  RSNodeGetShowingPropertyAndCancelAnimation animation(targetId, property);
+  EXPECT_TRUE(animation.ReadFromParcel(parcel) == false);
 }
 
 /**
@@ -112,26 +112,27 @@ HWTEST_F(RSNodeGetShowingPropertyAndCancelAnimationTest, ReadFromParcel001, Test
  * @tc.type: FUNC
  * @tc.require: issueI9P2KH
  */
-HWTEST_F(RSNodeGetShowingPropertyAndCancelAnimationTest, Process001, TestSize.Level1)
-{
-    RSContext context;
-    NodeId targetId = 0;
-    PropertyId id = 0;
-    auto property = std::make_shared<RSRenderPropertyBase>(id);
-    RSNodeGetShowingPropertyAndCancelAnimation animation(targetId, property);
-    animation.Process(context);
-    EXPECT_TRUE(property != nullptr);
+HWTEST_F(RSNodeGetShowingPropertyAndCancelAnimationTest, Process001,
+         TestSize.Level1) {
+  RSContext context;
+  NodeId targetId = 0;
+  PropertyId id = 0;
+  auto property = std::make_shared<RSRenderPropertyBase>(id);
+  RSNodeGetShowingPropertyAndCancelAnimation animation(targetId, property);
+  animation.Process(context);
+  EXPECT_TRUE(property != nullptr);
 
-    auto node = context.GetNodeMap().GetRenderNode<RSRenderNode>(targetId);
-    auto renderProperty = std::shared_ptr<RSRenderProperty<Drawing::Matrix>>();
-    auto modifier = std::make_shared<RSGeometryTransRenderModifier>(renderProperty);
-    node->modifiers_[id] = modifier;
-    animation.Process(context);
-    EXPECT_TRUE(node->modifiers_.empty() != true);
+  auto node = context.GetNodeMap().GetRenderNode<RSRenderNode>(targetId);
+  auto renderProperty = std::shared_ptr<RSRenderProperty<Drawing::Matrix>>();
+  auto modifier =
+      std::make_shared<RSGeometryTransRenderModifier>(renderProperty);
+  node->modifiers_[id] = modifier;
+  animation.Process(context);
+  EXPECT_TRUE(node->modifiers_.empty() != true);
 
-    animation.targetId_ = 1;
-    animation.Process(context);
-    EXPECT_TRUE(property != nullptr);
+  animation.targetId_ = 1;
+  animation.Process(context);
+  EXPECT_TRUE(property != nullptr);
 }
 
 /**
@@ -140,12 +141,12 @@ HWTEST_F(RSNodeGetShowingPropertyAndCancelAnimationTest, Process001, TestSize.Le
  * @tc.type: FUNC
  * @tc.require: issueI9P2KH
  */
-HWTEST_F(RSNodeGetShowingPropertiesAndCancelAnimationTest, Marshalling001, TestSize.Level1)
-{
-    uint64_t timeoutNS = 0;
-    Parcel parcel;
-    RSNodeGetShowingPropertiesAndCancelAnimation animation(timeoutNS);
-    EXPECT_TRUE(animation.Marshalling(parcel));
+HWTEST_F(RSNodeGetShowingPropertiesAndCancelAnimationTest, Marshalling001,
+         TestSize.Level1) {
+  uint64_t timeoutNS = 0;
+  Parcel parcel;
+  RSNodeGetShowingPropertiesAndCancelAnimation animation(timeoutNS);
+  EXPECT_TRUE(animation.Marshalling(parcel));
 }
 
 /**
@@ -154,12 +155,12 @@ HWTEST_F(RSNodeGetShowingPropertiesAndCancelAnimationTest, Marshalling001, TestS
  * @tc.type: FUNC
  * @tc.require: issueI9P2KH
  */
-HWTEST_F(RSNodeGetShowingPropertiesAndCancelAnimationTest, Unmarshalling001, TestSize.Level1)
-{
-    uint64_t timeoutNS = 0;
-    Parcel parcel;
-    RSNodeGetShowingPropertiesAndCancelAnimation animation(timeoutNS);
-    EXPECT_TRUE(animation.Unmarshalling(parcel) == nullptr);
+HWTEST_F(RSNodeGetShowingPropertiesAndCancelAnimationTest, Unmarshalling001,
+         TestSize.Level1) {
+  uint64_t timeoutNS = 0;
+  Parcel parcel;
+  RSNodeGetShowingPropertiesAndCancelAnimation animation(timeoutNS);
+  EXPECT_TRUE(animation.Unmarshalling(parcel) == nullptr);
 }
 
 /**
@@ -168,12 +169,12 @@ HWTEST_F(RSNodeGetShowingPropertiesAndCancelAnimationTest, Unmarshalling001, Tes
  * @tc.type: FUNC
  * @tc.require: issueI9P2KH
  */
-HWTEST_F(RSNodeGetShowingPropertiesAndCancelAnimationTest, CheckHeader001, TestSize.Level1)
-{
-    uint64_t timeoutNS = 0;
-    Parcel parcel;
-    RSNodeGetShowingPropertiesAndCancelAnimation animation(timeoutNS);
-    EXPECT_TRUE(animation.CheckHeader(parcel) == false);
+HWTEST_F(RSNodeGetShowingPropertiesAndCancelAnimationTest, CheckHeader001,
+         TestSize.Level1) {
+  uint64_t timeoutNS = 0;
+  Parcel parcel;
+  RSNodeGetShowingPropertiesAndCancelAnimation animation(timeoutNS);
+  EXPECT_TRUE(animation.CheckHeader(parcel) == false);
 }
 
 /**
@@ -182,12 +183,12 @@ HWTEST_F(RSNodeGetShowingPropertiesAndCancelAnimationTest, CheckHeader001, TestS
  * @tc.type: FUNC
  * @tc.require: issueI9P2KH
  */
-HWTEST_F(RSNodeGetShowingPropertiesAndCancelAnimationTest, ReadFromParcel001, TestSize.Level1)
-{
-    uint64_t timeoutNS = 0;
-    Parcel parcel;
-    RSNodeGetShowingPropertiesAndCancelAnimation animation(timeoutNS);
-    EXPECT_TRUE(animation.ReadFromParcel(parcel) == false);
+HWTEST_F(RSNodeGetShowingPropertiesAndCancelAnimationTest, ReadFromParcel001,
+         TestSize.Level1) {
+  uint64_t timeoutNS = 0;
+  Parcel parcel;
+  RSNodeGetShowingPropertiesAndCancelAnimation animation(timeoutNS);
+  EXPECT_TRUE(animation.ReadFromParcel(parcel) == false);
 }
 
 /**
@@ -196,37 +197,43 @@ HWTEST_F(RSNodeGetShowingPropertiesAndCancelAnimationTest, ReadFromParcel001, Te
  * @tc.type: FUNC
  * @tc.require: issueI9P2KH
  */
-HWTEST_F(RSNodeGetShowingPropertiesAndCancelAnimationTest, Process001, TestSize.Level1)
-{
-    RSContext context;
-    uint64_t timeoutNS = 0;
-    RSNodeGetShowingPropertiesAndCancelAnimation animation(timeoutNS);
-    NodeId nodeId = 0;
-    PropertyId propertyId = 0;
-    auto renderProperty = std::make_shared<RSRenderPropertyBase>();
-    std::vector<AnimationId> animationIds = { 0 };
-    std::pair<std::pair<NodeId, PropertyId>, std::pair<std::shared_ptr<RSRenderPropertyBase>, std::vector<AnimationId>>>
-        newEntry(std::make_pair(nodeId, propertyId), std::make_pair(renderProperty, animationIds));
-    animation.propertiesMap_.insert(newEntry);
-    animation.Process(context);
-    EXPECT_TRUE(renderProperty != nullptr);
+HWTEST_F(RSNodeGetShowingPropertiesAndCancelAnimationTest, Process001,
+         TestSize.Level1) {
+  RSContext context;
+  uint64_t timeoutNS = 0;
+  RSNodeGetShowingPropertiesAndCancelAnimation animation(timeoutNS);
+  NodeId nodeId = 0;
+  PropertyId propertyId = 0;
+  auto renderProperty = std::make_shared<RSRenderPropertyBase>();
+  std::vector<AnimationId> animationIds = {0};
+  std::pair<std::pair<NodeId, PropertyId>,
+            std::pair<std::shared_ptr<RSRenderPropertyBase>,
+                      std::vector<AnimationId>>>
+      newEntry(std::make_pair(nodeId, propertyId),
+               std::make_pair(renderProperty, animationIds));
+  animation.propertiesMap_.insert(newEntry);
+  animation.Process(context);
+  EXPECT_TRUE(renderProperty != nullptr);
 
-    NodeId targetId = 0;
-    PropertyId id = 0;
-    auto node = context.GetNodeMap().GetRenderNode<RSRenderNode>(targetId);
-    auto property = std::shared_ptr<RSRenderProperty<Drawing::Matrix>>();
-    auto modifier = std::make_shared<RSGeometryTransRenderModifier>(property);
-    node->modifiers_[id] = modifier;
-    animation.Process(context);
-    EXPECT_TRUE(renderProperty != nullptr);
+  NodeId targetId = 0;
+  PropertyId id = 0;
+  auto node = context.GetNodeMap().GetRenderNode<RSRenderNode>(targetId);
+  auto property = std::shared_ptr<RSRenderProperty<Drawing::Matrix>>();
+  auto modifier = std::make_shared<RSGeometryTransRenderModifier>(property);
+  node->modifiers_[id] = modifier;
+  animation.Process(context);
+  EXPECT_TRUE(renderProperty != nullptr);
 
-    nodeId = 1;
-    propertyId = 1;
-    std::pair<std::pair<NodeId, PropertyId>, std::pair<std::shared_ptr<RSRenderPropertyBase>, std::vector<AnimationId>>>
-        entry(std::make_pair(nodeId, propertyId), std::make_pair(renderProperty, animationIds));
-    animation.propertiesMap_.insert(entry);
-    animation.Process(context);
-    EXPECT_TRUE(renderProperty != nullptr);
+  nodeId = 1;
+  propertyId = 1;
+  std::pair<std::pair<NodeId, PropertyId>,
+            std::pair<std::shared_ptr<RSRenderPropertyBase>,
+                      std::vector<AnimationId>>>
+      entry(std::make_pair(nodeId, propertyId),
+            std::make_pair(renderProperty, animationIds));
+  animation.propertiesMap_.insert(entry);
+  animation.Process(context);
+  EXPECT_TRUE(renderProperty != nullptr);
 }
 
 /**
@@ -235,54 +242,67 @@ HWTEST_F(RSNodeGetShowingPropertiesAndCancelAnimationTest, Process001, TestSize.
  * @tc.type: FUNC
  * @tc.require: issueIA61E9
  */
-HWTEST_F(RSNodeGetShowingPropertiesAndCancelAnimationTest, Process002, TestSize.Level1)
-{
-    uint64_t timeoutNS = 0;
-    RSNodeGetShowingPropertiesAndCancelAnimation animation(timeoutNS);
-    RSContext context;
-    context.nodeMap.renderNodeMap_.clear();
+HWTEST_F(RSNodeGetShowingPropertiesAndCancelAnimationTest, Process002,
+         TestSize.Level1) {
+  uint64_t timeoutNS = 0;
+  RSNodeGetShowingPropertiesAndCancelAnimation animation(timeoutNS);
+  RSContext context;
+  context.nodeMap.renderNodeMap_.clear();
 
-    std::shared_ptr<RSBaseRenderNode> renderNodeTest1 = std::make_shared<RSBaseRenderNode>(0);
-    EXPECT_NE(renderNodeTest1, nullptr);
-    renderNodeTest1->modifiers_[0] = nullptr;
-    context.nodeMap.renderNodeMap_.emplace(0, renderNodeTest1);
+  std::shared_ptr<RSBaseRenderNode> renderNodeTest1 =
+      std::make_shared<RSBaseRenderNode>(0);
+  EXPECT_NE(renderNodeTest1, nullptr);
+  renderNodeTest1->modifiers_[0] = nullptr;
+  context.nodeMap.renderNodeMap_.emplace(0, renderNodeTest1);
 
-    std::shared_ptr<RSBaseRenderNode> renderNodeTest2 = std::make_shared<RSBaseRenderNode>(1);
-    EXPECT_NE(renderNodeTest2, nullptr);
-    auto propertyTest2 = std::make_shared<RSRenderProperty<Drawing::Matrix>>();
-    EXPECT_NE(propertyTest2, nullptr);
-    auto modifierTest2 = std::make_shared<RSGeometryTransRenderModifier>(propertyTest2);
-    EXPECT_NE(modifierTest2, nullptr);
-    modifierTest2->property_ = nullptr;
-    renderNodeTest2->modifiers_[1] = modifierTest2;
-    context.nodeMap.renderNodeMap_.emplace(1, renderNodeTest2);
+  std::shared_ptr<RSBaseRenderNode> renderNodeTest2 =
+      std::make_shared<RSBaseRenderNode>(1);
+  EXPECT_NE(renderNodeTest2, nullptr);
+  auto propertyTest2 = std::make_shared<RSRenderProperty<Drawing::Matrix>>();
+  EXPECT_NE(propertyTest2, nullptr);
+  auto modifierTest2 =
+      std::make_shared<RSGeometryTransRenderModifier>(propertyTest2);
+  EXPECT_NE(modifierTest2, nullptr);
+  modifierTest2->property_ = nullptr;
+  renderNodeTest2->modifiers_[1] = modifierTest2;
+  context.nodeMap.renderNodeMap_.emplace(1, renderNodeTest2);
 
-    std::shared_ptr<RSBaseRenderNode> renderNodeTest3 = std::make_shared<RSBaseRenderNode>(2);
-    EXPECT_NE(renderNodeTest3, nullptr);
-    auto propertyTest3 = std::make_shared<RSRenderProperty<Drawing::Matrix>>();
-    EXPECT_NE(propertyTest3, nullptr);
-    auto modifierTest3 = std::make_shared<RSGeometryTransRenderModifier>(propertyTest3);
-    EXPECT_NE(modifierTest3, nullptr);
-    renderNodeTest3->modifiers_[2] = modifierTest3;
-    context.nodeMap.renderNodeMap_.emplace(2, renderNodeTest3);
+  std::shared_ptr<RSBaseRenderNode> renderNodeTest3 =
+      std::make_shared<RSBaseRenderNode>(2);
+  EXPECT_NE(renderNodeTest3, nullptr);
+  auto propertyTest3 = std::make_shared<RSRenderProperty<Drawing::Matrix>>();
+  EXPECT_NE(propertyTest3, nullptr);
+  auto modifierTest3 =
+      std::make_shared<RSGeometryTransRenderModifier>(propertyTest3);
+  EXPECT_NE(modifierTest3, nullptr);
+  renderNodeTest3->modifiers_[2] = modifierTest3;
+  context.nodeMap.renderNodeMap_.emplace(2, renderNodeTest3);
 
-    auto renderPropertyTest1 = std::make_shared<RSRenderPropertyBase>();
-    EXPECT_NE(renderPropertyTest1, nullptr);
-    auto renderPropertyTest2 = std::make_shared<RSRenderPropertyBase>();
-    EXPECT_NE(renderPropertyTest2, nullptr);
-    auto renderPropertyTest3 = std::make_shared<RSRenderPropertyBase>();
-    EXPECT_NE(renderPropertyTest3, nullptr);
-    auto renderPropertyTest4 = std::make_shared<RSRenderPropertyBase>();
-    EXPECT_NE(renderPropertyTest4, nullptr);
-    std::vector<AnimationId> animationIdsTest1 = { 0 };
-    std::vector<AnimationId> animationIdsTest2 = { 0 };
-    std::vector<AnimationId> animationIdsTest3 = { 0 };
-    std::vector<AnimationId> animationIdsTest4 = { 0 };
-    animation.propertiesMap_.emplace(std::make_pair(0, 0), std::make_pair(renderPropertyTest1, animationIdsTest1));
-    animation.propertiesMap_.emplace(std::make_pair(1, 1), std::make_pair(renderPropertyTest1, animationIdsTest1));
-    animation.propertiesMap_.emplace(std::make_pair(2, 2), std::make_pair(renderPropertyTest1, animationIdsTest1));
-    animation.propertiesMap_.emplace(std::make_pair(3, 3), std::make_pair(renderPropertyTest1, animationIdsTest1));
-    animation.Process(context);
+  auto renderPropertyTest1 = std::make_shared<RSRenderPropertyBase>();
+  EXPECT_NE(renderPropertyTest1, nullptr);
+  auto renderPropertyTest2 = std::make_shared<RSRenderPropertyBase>();
+  EXPECT_NE(renderPropertyTest2, nullptr);
+  auto renderPropertyTest3 = std::make_shared<RSRenderPropertyBase>();
+  EXPECT_NE(renderPropertyTest3, nullptr);
+  auto renderPropertyTest4 = std::make_shared<RSRenderPropertyBase>();
+  EXPECT_NE(renderPropertyTest4, nullptr);
+  std::vector<AnimationId> animationIdsTest1 = {0};
+  std::vector<AnimationId> animationIdsTest2 = {0};
+  std::vector<AnimationId> animationIdsTest3 = {0};
+  std::vector<AnimationId> animationIdsTest4 = {0};
+  animation.propertiesMap_.emplace(
+      std::make_pair(0, 0),
+      std::make_pair(renderPropertyTest1, animationIdsTest1));
+  animation.propertiesMap_.emplace(
+      std::make_pair(1, 1),
+      std::make_pair(renderPropertyTest1, animationIdsTest1));
+  animation.propertiesMap_.emplace(
+      std::make_pair(2, 2),
+      std::make_pair(renderPropertyTest1, animationIdsTest1));
+  animation.propertiesMap_.emplace(
+      std::make_pair(3, 3),
+      std::make_pair(renderPropertyTest1, animationIdsTest1));
+  animation.Process(context);
 }
 
 /**
@@ -291,24 +311,26 @@ HWTEST_F(RSNodeGetShowingPropertiesAndCancelAnimationTest, Process002, TestSize.
  * @tc.type: FUNC
  * @tc.require: issueIA61E9
  */
-HWTEST_F(RSNodeGetShowingPropertiesAndCancelAnimationTest, Process003, TestSize.Level1)
-{
-    RSContext context;
-    RSNodeGetAnimationsValueFraction animation(0);
-    animation.nodeId_ = 0;
-    animation.animationId_ = 0;
-    animation.Process(context);
+HWTEST_F(RSNodeGetShowingPropertiesAndCancelAnimationTest, Process003,
+         TestSize.Level1) {
+  RSContext context;
+  RSNodeGetAnimationsValueFraction animation(0);
+  animation.nodeId_ = 0;
+  animation.animationId_ = 0;
+  animation.Process(context);
 
-    std::shared_ptr<RSBaseRenderNode> renderNode = std::make_shared<RSBaseRenderNode>(0);
-    EXPECT_NE(renderNode, nullptr);
-    renderNode->animationManager_.animations_.clear();
-    std::shared_ptr<RSRenderAnimation> animationTest = std::make_shared<RSRenderAnimation>(0);
-    EXPECT_NE(animationTest, nullptr);
-    renderNode->animationManager_.animations_.emplace(0, animationTest);
-    context.nodeMap.renderNodeMap_.at(0) = renderNode;
-    animation.Process(context);
+  std::shared_ptr<RSBaseRenderNode> renderNode =
+      std::make_shared<RSBaseRenderNode>(0);
+  EXPECT_NE(renderNode, nullptr);
+  renderNode->animationManager_.animations_.clear();
+  std::shared_ptr<RSRenderAnimation> animationTest =
+      std::make_shared<RSRenderAnimation>(0);
+  EXPECT_NE(animationTest, nullptr);
+  renderNode->animationManager_.animations_.emplace(0, animationTest);
+  context.nodeMap.renderNodeMap_.at(0) = renderNode;
+  animation.Process(context);
 
-    animation.nodeId_ = 1;
-    animation.Process(context);
+  animation.nodeId_ = 1;
+  animation.Process(context);
 }
 } // namespace OHOS::Rosen

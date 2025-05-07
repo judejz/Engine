@@ -21,44 +21,37 @@
 
 namespace OHOS::Ace::NG {
 class WebPaintProperty : public PaintProperty {
-    DECLARE_ACE_TYPE(WebPaintProperty, PaintProperty)
+  DECLARE_ACE_TYPE(WebPaintProperty, PaintProperty)
 
 public:
-    WebPaintProperty() = default;
-    ~WebPaintProperty() override = default;
+  WebPaintProperty() = default;
+  ~WebPaintProperty() override = default;
 
-    RefPtr<PaintProperty> Clone() const override
-    {
-        auto paintProperty = MakeRefPtr<WebPaintProperty>();
-        paintProperty->UpdatePaintProperty(this);
-        return paintProperty;
-    }
+  RefPtr<PaintProperty> Clone() const override {
+    auto paintProperty = MakeRefPtr<WebPaintProperty>();
+    paintProperty->UpdatePaintProperty(this);
+    return paintProperty;
+  }
 
-    void Reset() override
-    {
-        PaintProperty::Reset();
-    }
+  void Reset() override { PaintProperty::Reset(); }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        PaintProperty::ToJsonValue(json, filter);
-        json->PutFixedAttr("content", webPaintData_.value_or("null").c_str(), filter, FIXED_ATTR_CONTENT);
-    }
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    PaintProperty::ToJsonValue(json, filter);
+    json->PutFixedAttr("content", webPaintData_.value_or("null").c_str(),
+                       filter, FIXED_ATTR_CONTENT);
+  }
 
-    void SetWebPaintData(const std::string& webData)
-    {
-        if (webPaintData_ != webData) {
-            webPaintData_ = webData;
-        }
+  void SetWebPaintData(const std::string &webData) {
+    if (webPaintData_ != webData) {
+      webPaintData_ = webData;
     }
+  }
 
-    std::string GetWebPaintData()
-    {
-        return webPaintData_.value_or("");
-    }
+  std::string GetWebPaintData() { return webPaintData_.value_or(""); }
 
 private:
-    std::optional<std::string> webPaintData_;
+  std::optional<std::string> webPaintData_;
 };
 } // namespace OHOS::Ace::NG
 

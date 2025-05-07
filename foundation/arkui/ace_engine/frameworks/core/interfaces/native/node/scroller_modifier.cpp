@@ -23,85 +23,72 @@
 
 namespace OHOS::Ace::NG {
 
-ArkUINodeHandle GetScroller(ArkUINodeHandle node, ArkUINodeHandle proxy)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, nullptr);
-    auto controller = ScrollModelNG::GetOrCreateController(frameNode);
-    return reinterpret_cast<ArkUINodeHandle>(AceType::RawPtr(controller));
+ArkUINodeHandle GetScroller(ArkUINodeHandle node, ArkUINodeHandle proxy) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, nullptr);
+  auto controller = ScrollModelNG::GetOrCreateController(frameNode);
+  return reinterpret_cast<ArkUINodeHandle>(AceType::RawPtr(controller));
 }
 
-ArkUINodeHandle GetScrollerProxy(ArkUINodeHandle node)
-{
-    TAG_LOGE(AceLogTag::ACE_SCROLL, "GetScrollerProxy not implemented");
-    return node;
+ArkUINodeHandle GetScrollerProxy(ArkUINodeHandle node) {
+  TAG_LOGE(AceLogTag::ACE_SCROLL, "GetScrollerProxy not implemented");
+  return node;
 }
 
-void SetScrollToIndex(ArkUINodeHandle node, ArkUI_Int32 index, ArkUI_Bool smooth,
-    ArkUIScrollAlign align)
-{
-    auto* scrollController = reinterpret_cast<NG::ScrollableController*>(node);
-    CHECK_NULL_VOID(scrollController);
-    scrollController->ScrollToIndex(index, smooth, static_cast<ScrollAlign>(align), std::nullopt);
+void SetScrollToIndex(ArkUINodeHandle node, ArkUI_Int32 index,
+                      ArkUI_Bool smooth, ArkUIScrollAlign align) {
+  auto *scrollController = reinterpret_cast<NG::ScrollableController *>(node);
+  CHECK_NULL_VOID(scrollController);
+  scrollController->ScrollToIndex(
+      index, smooth, static_cast<ScrollAlign>(align), std::nullopt);
 }
 
-void ScrollBy(ArkUINodeHandle node, ArkUI_Float32* values, ArkUI_Int32* units)
-{
-    auto* scrollController = reinterpret_cast<NG::ScrollableController*>(node);
-    CHECK_NULL_VOID(scrollController);
-    Dimension deltaX(values[0], static_cast<OHOS::Ace::DimensionUnit>(units[0]));
-    Dimension deltaY(values[1], static_cast<OHOS::Ace::DimensionUnit>(units[1]));
-    scrollController->ScrollBy(deltaX.Value(), deltaY.Value(), false);
+void ScrollBy(ArkUINodeHandle node, ArkUI_Float32 *values, ArkUI_Int32 *units) {
+  auto *scrollController = reinterpret_cast<NG::ScrollableController *>(node);
+  CHECK_NULL_VOID(scrollController);
+  Dimension deltaX(values[0], static_cast<OHOS::Ace::DimensionUnit>(units[0]));
+  Dimension deltaY(values[1], static_cast<OHOS::Ace::DimensionUnit>(units[1]));
+  scrollController->ScrollBy(deltaX.Value(), deltaY.Value(), false);
 }
 
-void GetCurrentOffset(ArkUINodeHandle node, ArkUI_Float32* out)
-{
-    auto* scrollController = reinterpret_cast<NG::ScrollableController*>(node);
-    CHECK_NULL_VOID(scrollController);
-    auto offset = scrollController->GetCurrentOffset();
-    out[0] = offset.GetX();
-    out[1] = offset.GetY();
+void GetCurrentOffset(ArkUINodeHandle node, ArkUI_Float32 *out) {
+  auto *scrollController = reinterpret_cast<NG::ScrollableController *>(node);
+  CHECK_NULL_VOID(scrollController);
+  auto offset = scrollController->GetCurrentOffset();
+  out[0] = offset.GetX();
+  out[1] = offset.GetY();
 }
 
-void ScrollTo(ArkUINodeHandle node, ArkUI_Float32* xOffsetArray, ArkUI_Float32* yOffsetArray,
-    ArkUI_Bool animation, const struct ArkUIScrollerAnimationType* animationType)
-{
-    auto* controller = reinterpret_cast<NG::ScrollableController*>(node);
-    CHECK_NULL_VOID(controller);
-    Dimension xOffset(xOffsetArray[0], static_cast<OHOS::Ace::DimensionUnit>(xOffsetArray[1]));
-    Dimension yOffset(yOffsetArray[0], static_cast<OHOS::Ace::DimensionUnit>(yOffsetArray[1]));
-    float duration = animationType->duration;
-    RefPtr<Curve> curve = Framework::CreateCurve(Framework::CurveIntToString(animationType->curve), false);
-    auto direction = controller->GetScrollDirection();
-    auto position = direction == Axis::VERTICAL ? yOffset : xOffset;
-    controller->AnimateTo(position, duration, curve, animation);
+void ScrollTo(ArkUINodeHandle node, ArkUI_Float32 *xOffsetArray,
+              ArkUI_Float32 *yOffsetArray, ArkUI_Bool animation,
+              const struct ArkUIScrollerAnimationType *animationType) {
+  auto *controller = reinterpret_cast<NG::ScrollableController *>(node);
+  CHECK_NULL_VOID(controller);
+  Dimension xOffset(xOffsetArray[0],
+                    static_cast<OHOS::Ace::DimensionUnit>(xOffsetArray[1]));
+  Dimension yOffset(yOffsetArray[0],
+                    static_cast<OHOS::Ace::DimensionUnit>(yOffsetArray[1]));
+  float duration = animationType->duration;
+  RefPtr<Curve> curve = Framework::CreateCurve(
+      Framework::CurveIntToString(animationType->curve), false);
+  auto direction = controller->GetScrollDirection();
+  auto position = direction == Axis::VERTICAL ? yOffset : xOffset;
+  controller->AnimateTo(position, duration, curve, animation);
 }
 
 namespace NodeModifier {
-const ArkUIScrollerModifier* GetScrollerModifier()
-{
-    static const ArkUIScrollerModifier modifier = {
-        GetScroller,
-        GetScrollerProxy,
-        SetScrollToIndex,
-        ScrollBy,
-        GetCurrentOffset,
-        ScrollTo
-    };
-    return &modifier;
+const ArkUIScrollerModifier *GetScrollerModifier() {
+  static const ArkUIScrollerModifier modifier = {
+      GetScroller, GetScrollerProxy, SetScrollToIndex,
+      ScrollBy,    GetCurrentOffset, ScrollTo};
+  return &modifier;
 }
 
-const CJUIScrollerModifier* GetCJUIScrollerModifier()
-{
-    static const CJUIScrollerModifier modifier = {
-        GetScroller,
-        GetScrollerProxy,
-        SetScrollToIndex,
-        ScrollBy,
-        GetCurrentOffset,
-        ScrollTo
-    };
-    return &modifier;
+const CJUIScrollerModifier *GetCJUIScrollerModifier() {
+  static const CJUIScrollerModifier modifier = {
+      GetScroller, GetScrollerProxy, SetScrollToIndex,
+      ScrollBy,    GetCurrentOffset, ScrollTo};
+  return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

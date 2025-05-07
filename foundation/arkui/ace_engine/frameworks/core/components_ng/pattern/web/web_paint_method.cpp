@@ -14,26 +14,28 @@
  */
 
 #include "core/components_ng/pattern/web/web_paint_method.h"
-#include "surface_utils.h"
-#include "render_service_client/core/ui/rs_surface_node.h"
 #include "core/components_ng/render/adapter/rosen_render_surface.h"
+#include "render_service_client/core/ui/rs_surface_node.h"
+#include "surface_utils.h"
 namespace OHOS::Ace::NG {
-CanvasDrawFunction WebPaintMethod::GetForegroundDrawFunction(PaintWrapper* paintWrapper)
-{
-    const auto& geometryNode = paintWrapper->GetGeometryNode();
-    CHECK_NULL_RETURN(geometryNode, nullptr);
-    auto frameRect = geometryNode->GetFrameRect();
-    int32_t componentWidth = frameRect.Width();
-    int32_t componentHeight = frameRect.Height();
-    TAG_LOGD(AceLogTag::ACE_WEB, "web pattern geometryNode width: %{public}d, height: %{public}d.",
-             componentWidth, componentHeight);
-    return [weak = WeakClaim(this), width = componentWidth, height = componentHeight](RSCanvas& canvas) {
-        auto painter = weak.Upgrade();
-        CHECK_NULL_VOID(painter);
-        auto surface = DynamicCast<NG::RosenRenderSurface>(painter->renderSuface_);
-        if (surface) {
-            surface->DrawBuffer(width, height);
-        }
-    };
+CanvasDrawFunction
+WebPaintMethod::GetForegroundDrawFunction(PaintWrapper *paintWrapper) {
+  const auto &geometryNode = paintWrapper->GetGeometryNode();
+  CHECK_NULL_RETURN(geometryNode, nullptr);
+  auto frameRect = geometryNode->GetFrameRect();
+  int32_t componentWidth = frameRect.Width();
+  int32_t componentHeight = frameRect.Height();
+  TAG_LOGD(AceLogTag::ACE_WEB,
+           "web pattern geometryNode width: %{public}d, height: %{public}d.",
+           componentWidth, componentHeight);
+  return [weak = WeakClaim(this), width = componentWidth,
+          height = componentHeight](RSCanvas &canvas) {
+    auto painter = weak.Upgrade();
+    CHECK_NULL_VOID(painter);
+    auto surface = DynamicCast<NG::RosenRenderSurface>(painter->renderSuface_);
+    if (surface) {
+      surface->DrawBuffer(width, height);
+    }
+  };
 }
 } // namespace OHOS::Ace::NG

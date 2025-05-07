@@ -20,12 +20,12 @@
 
 namespace OHOS::Ace::Framework {
 class InspectQRcode : public InspectNode {
-    DECLARE_ACE_TYPE(InspectQRcode, InspectNode);
+  DECLARE_ACE_TYPE(InspectQRcode, InspectNode);
 
 public:
-    InspectQRcode(NodeId nodeId, const std::string& nodeName);
-    ~InspectQRcode() override = default;
-    void PackAttrAndStyle() override;
+  InspectQRcode(NodeId nodeId, const std::string &nodeName);
+  ~InspectQRcode() override = default;
+  void PackAttrAndStyle() override;
 };
 } // namespace OHOS::Ace::Framework
 

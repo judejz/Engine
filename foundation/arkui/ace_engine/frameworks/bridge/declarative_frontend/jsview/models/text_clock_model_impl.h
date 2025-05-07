@@ -24,21 +24,23 @@
 namespace OHOS::Ace::Framework {
 class ACE_EXPORT TextClockModelImpl : public TextClockModel {
 public:
-    RefPtr<TextClockController> Create() override;
-    void SetFormat(const std::string& format) override;
-    void SetHoursWest(float hoursWest) override;
-    void SetOnDateChange(std::function<void(const std::string)>&& onChange) override;
-    void SetFontSize(const Dimension& value) override;
-    void SetTextColor(const Color& value) override;
-    void SetItalicFontStyle(Ace::FontStyle value) override;
-    void SetFontWeight(FontWeight value) override;
-    void SetFontFamily(const std::vector<std::string>& value) override;
-    void SetTextShadow(const std::vector<Shadow>& value) override {};
-    void SetFontFeature(const std::list<std::pair<std::string, int32_t>>& value) override {};
-    void InitFontDefault(const TextStyle& textStyle) override;
-    
+  RefPtr<TextClockController> Create() override;
+  void SetFormat(const std::string &format) override;
+  void SetHoursWest(float hoursWest) override;
+  void
+  SetOnDateChange(std::function<void(const std::string)> &&onChange) override;
+  void SetFontSize(const Dimension &value) override;
+  void SetTextColor(const Color &value) override;
+  void SetItalicFontStyle(Ace::FontStyle value) override;
+  void SetFontWeight(FontWeight value) override;
+  void SetFontFamily(const std::vector<std::string> &value) override;
+  void SetTextShadow(const std::vector<Shadow> &value) override{};
+  void SetFontFeature(
+      const std::list<std::pair<std::string, int32_t>> &value) override{};
+  void InitFontDefault(const TextStyle &textStyle) override;
+
 private:
-    static RefPtr<TextClockComponent> GetComponent();
+  static RefPtr<TextClockComponent> GetComponent();
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_TEXT_CLOCK_MODEL_IMPL_H

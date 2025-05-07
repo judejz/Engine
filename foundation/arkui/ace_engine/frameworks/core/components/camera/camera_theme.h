@@ -31,52 +31,49 @@ namespace OHOS::Ace {
  * using CameraTheme::Builder.
  */
 class CameraTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(CameraTheme, Theme);
+  DECLARE_ACE_TYPE(CameraTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<CameraTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<CameraTheme> theme = AceType::Claim(new CameraTheme());
-            if (!themeConstants) {
-                return theme;
-            }
-            theme->bufferSize_ = Size(themeConstants->GetDimension(THEME_CAMERA_BUFFER_WIDTH).Value(),
-                themeConstants->GetDimension(THEME_CAMERA_BUFFER_HEIGHT).Value());
+    RefPtr<CameraTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<CameraTheme> theme = AceType::Claim(new CameraTheme());
+      if (!themeConstants) {
+        return theme;
+      }
+      theme->bufferSize_ = Size(
+          themeConstants->GetDimension(THEME_CAMERA_BUFFER_WIDTH).Value(),
+          themeConstants->GetDimension(THEME_CAMERA_BUFFER_HEIGHT).Value());
 #if defined(PREVIEW)
-            theme->errorTextStyle_.SetFontSize(themeConstants->GetDimension(THEME_VIDEO_TEXT_FONTSIZE));
-            theme->errorTextStyle_.SetTextColor(themeConstants->GetColor(THEME_VIDEO_ERROR_TEXT_COLOR));
+      theme->errorTextStyle_.SetFontSize(
+          themeConstants->GetDimension(THEME_VIDEO_TEXT_FONTSIZE));
+      theme->errorTextStyle_.SetTextColor(
+          themeConstants->GetColor(THEME_VIDEO_ERROR_TEXT_COLOR));
 #endif
-            return theme;
-        }
-    };
-
-    ~CameraTheme() override = default;
-
-    const Size& GetBufferSize() const
-    {
-        return bufferSize_;
+      return theme;
     }
+  };
+
+  ~CameraTheme() override = default;
+
+  const Size &GetBufferSize() const { return bufferSize_; }
 
 #if defined(PREVIEW)
-    const TextStyle& GetErrorTextStyle() const
-    {
-        return errorTextStyle_;
-    }
+  const TextStyle &GetErrorTextStyle() const { return errorTextStyle_; }
 #endif
 
 protected:
-    CameraTheme() = default;
+  CameraTheme() = default;
 
 private:
-    Size bufferSize_;
+  Size bufferSize_;
 
 #if defined(PREVIEW)
-    TextStyle errorTextStyle_;
+  TextStyle errorTextStyle_;
 #endif
 };
 

@@ -16,22 +16,12 @@
 #include "texture.h"
 
 Texture::Texture(void *buffer, int32_t width, int32_t height)
-    : buffer_(buffer), width_(width), height_(height)
-{
-}
+    : buffer_(buffer), width_(width), height_(height) {}
 
-Texture::Texture(uint32_t texture)
-{
-}
+Texture::Texture(uint32_t texture) {}
 
-Texture::~Texture()
-{
-}
+Texture::~Texture() {}
 
-void Texture::Bind(uint32_t slot) const
-{
-}
+void Texture::Bind(uint32_t slot) const {}
 
-void Texture::Unbind()
-{
-}
+void Texture::Unbind() {}

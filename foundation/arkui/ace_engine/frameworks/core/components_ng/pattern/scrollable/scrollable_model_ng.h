@@ -17,45 +17,51 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SCROLLABLE_SCROLLABLE_MODEL_NG_H
 
 #include "base/utils/macros.h"
-#include "core/components_ng/base/frame_node.h"
 #include "core/components/common/layout/constants.h"
+#include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/scrollable/scrollable_properties.h"
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ScrollableModelNG {
 public:
-    static void SetEdgeEffect(EdgeEffect edgeEffect, bool alwaysEnabled);
+  static void SetEdgeEffect(EdgeEffect edgeEffect, bool alwaysEnabled);
 
-    static void SetScrollBarMode(DisplayMode value);
-    static void SetScrollBarColor(const std::string& value);
-    static void SetScrollBarWidth(const std::string& value);
+  static void SetScrollBarMode(DisplayMode value);
+  static void SetScrollBarColor(const std::string &value);
+  static void SetScrollBarWidth(const std::string &value);
 
-    static void SetOnScroll(OnScrollEvent&& onScroll);
-    static void SetOnWillScroll(OnWillScrollEvent&& onScroll);
-    static void SetOnDidScroll(OnScrollEvent&& onScroll);
-    static void SetOnScrollStart(OnScrollStartEvent&& onScrollStart);
-    static void SetOnScrollStop(OnScrollStopEvent&& onScrollStop);
-    static void SetOnReachStart(OnReachEvent&& onReachStart);
-    static void SetOnReachEnd(OnReachEvent&& onReachEnd);
-    static void SetOnScrollFrameBegin(OnScrollFrameBeginEvent&& ScrollFrameBegin);
+  static void SetOnScroll(OnScrollEvent &&onScroll);
+  static void SetOnWillScroll(OnWillScrollEvent &&onScroll);
+  static void SetOnDidScroll(OnScrollEvent &&onScroll);
+  static void SetOnScrollStart(OnScrollStartEvent &&onScrollStart);
+  static void SetOnScrollStop(OnScrollStopEvent &&onScrollStop);
+  static void SetOnReachStart(OnReachEvent &&onReachStart);
+  static void SetOnReachEnd(OnReachEvent &&onReachEnd);
+  static void SetOnScrollFrameBegin(OnScrollFrameBeginEvent &&ScrollFrameBegin);
 
-    static void SetEdgeEffect(FrameNode* frameNode, EdgeEffect edgeEffect, bool alwaysEnabled);
-    static void SetScrollBarMode(FrameNode* frameNode, int32_t displayNumber);
-    static void SetScrollBarWidth(FrameNode* frameNode, const std::string& value);
-    static void SetScrollBarColor(FrameNode* frameNode, const std::string& value);
-    static void SetMaxFlingSpeed(double max);
-    static void SetOnWillScroll(FrameNode* frameNode, OnWillScrollEvent&& onScroll);
-    static void SetOnDidScroll(FrameNode* frameNode, OnScrollEvent&& onScroll);
+  static void SetEdgeEffect(FrameNode *frameNode, EdgeEffect edgeEffect,
+                            bool alwaysEnabled);
+  static void SetScrollBarMode(FrameNode *frameNode, int32_t displayNumber);
+  static void SetScrollBarWidth(FrameNode *frameNode, const std::string &value);
+  static void SetScrollBarColor(FrameNode *frameNode, const std::string &value);
+  static void SetMaxFlingSpeed(double max);
+  static void SetOnWillScroll(FrameNode *frameNode,
+                              OnWillScrollEvent &&onScroll);
+  static void SetOnDidScroll(FrameNode *frameNode, OnScrollEvent &&onScroll);
 
-    static int32_t GetEdgeEffect(FrameNode* frameNode);
-    static int32_t GetAlwaysEnabled(FrameNode* frameNode);
-    static void SetOnScroll(FrameNode* frameNode, OnScrollEvent&& onScroll);
-    static void SetOnScrollStart(FrameNode* frameNode, OnScrollStartEvent&& onScrollStart);
-    static void SetOnScrollStop(FrameNode* frameNode, OnScrollStopEvent&& onScrollStop);
-    static void SetOnReachStart(FrameNode* frameNode, OnReachEvent&& onReachStart);
-    static void SetOnReachEnd(FrameNode* frameNode, OnReachEvent&& onReachEnd);
-    static void SetOnScrollFrameBegin(FrameNode* frameNode, OnScrollFrameBeginEvent&& ScrollFrameBegin);
-    static void SetMaxFlingSpeed(FrameNode* frameNode, double max);
+  static int32_t GetEdgeEffect(FrameNode *frameNode);
+  static int32_t GetAlwaysEnabled(FrameNode *frameNode);
+  static void SetOnScroll(FrameNode *frameNode, OnScrollEvent &&onScroll);
+  static void SetOnScrollStart(FrameNode *frameNode,
+                               OnScrollStartEvent &&onScrollStart);
+  static void SetOnScrollStop(FrameNode *frameNode,
+                              OnScrollStopEvent &&onScrollStop);
+  static void SetOnReachStart(FrameNode *frameNode,
+                              OnReachEvent &&onReachStart);
+  static void SetOnReachEnd(FrameNode *frameNode, OnReachEvent &&onReachEnd);
+  static void SetOnScrollFrameBegin(FrameNode *frameNode,
+                                    OnScrollFrameBeginEvent &&ScrollFrameBegin);
+  static void SetMaxFlingSpeed(FrameNode *frameNode, double max);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SCROLLABLE_SCROLLABLE_MODEL_H

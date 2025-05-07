@@ -21,46 +21,47 @@
 namespace OHOS::Ace::NG {
 class MoonProgressModifier : public OverlayModifier {
 public:
-    MoonProgressModifier(const WeakPtr<FrameNode>& maskNode);
-    ~MoonProgressModifier() override = default;
-    
-    void onDraw(DrawingContext& context) override;
+  MoonProgressModifier(const WeakPtr<FrameNode> &maskNode);
+  ~MoonProgressModifier() override = default;
 
-    void SetMaskColor(LinearColor color);
-    void SetValue(float value);
-    void SetMaxValue(float value);
-    float GetMaxValue();
-    void InitRatio();
-    void SetMoonAnimate(float value);
-    void StartPictureAnimate() const;
-    void StopPictureAnimate() const;
+  void onDraw(DrawingContext &context) override;
 
-    void SetBigRadius();
-    void SetEnableBreathe(bool enableBreathe);
+  void SetMaskColor(LinearColor color);
+  void SetValue(float value);
+  void SetMaxValue(float value);
+  float GetMaxValue();
+  void InitRatio();
+  void SetMoonAnimate(float value);
+  void StartPictureAnimate() const;
+  void StopPictureAnimate() const;
+
+  void SetBigRadius();
+  void SetEnableBreathe(bool enableBreathe);
 
 private:
-    void CalculateSquareMoonPath(RSPath& path, const PointF& centerPt, const double& angle);
-    void PaintSquareMoon(RSCanvas& canvas);
-    void PaintSquareMoonShadow(RSCanvas& canvas, RSBrush& brush);
-    void RegisterVisibleChange();
-    void RemoveVisibleChange();
+  void CalculateSquareMoonPath(RSPath &path, const PointF &centerPt,
+                               const double &angle);
+  void PaintSquareMoon(RSCanvas &canvas);
+  void PaintSquareMoonShadow(RSCanvas &canvas, RSBrush &brush);
+  void RegisterVisibleChange();
+  void RemoveVisibleChange();
 
-    // Animatable
-    RefPtr<AnimatablePropertyColor> maskColor_;
-    RefPtr<AnimatablePropertyFloat> ratio_;
-    RefPtr<AnimatablePropertyFloat> value_;
-    RefPtr<AnimatablePropertyFloat> opacity_;
-    // No animatable
-    RefPtr<PropertyFloat> maxValue_;
-    RefPtr<PropertyBool> enableBreathe_;
-    WeakPtr<FrameNode> maskNode_;
-    // Others
-    float bigRadius_ = .0f;
-    float smallRadius_ = .0f;
-    SizeF frameSize_;
-    bool animationEnd_ = false;
-    bool hideMask_ = false;
-    bool hasVisibleChangeRegister_ = false;
+  // Animatable
+  RefPtr<AnimatablePropertyColor> maskColor_;
+  RefPtr<AnimatablePropertyFloat> ratio_;
+  RefPtr<AnimatablePropertyFloat> value_;
+  RefPtr<AnimatablePropertyFloat> opacity_;
+  // No animatable
+  RefPtr<PropertyFloat> maxValue_;
+  RefPtr<PropertyBool> enableBreathe_;
+  WeakPtr<FrameNode> maskNode_;
+  // Others
+  float bigRadius_ = .0f;
+  float smallRadius_ = .0f;
+  SizeF frameSize_;
+  bool animationEnd_ = false;
+  bool hideMask_ = false;
+  bool hasVisibleChangeRegister_ = false;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_MASK_PROGRESS_MOON_PROGRESS_MODIFIER_H

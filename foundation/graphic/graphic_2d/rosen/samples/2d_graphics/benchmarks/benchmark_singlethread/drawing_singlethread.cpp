@@ -17,27 +17,22 @@
 
 namespace OHOS {
 namespace Rosen {
-void DrawingSinglethread::Start()
-{
-    std::cout << "DrawingSinglethread::Start+" << std::endl;
-    std::cout << "DrawingSinglethread::Start-" << std::endl;
+void DrawingSinglethread::Start() {
+  std::cout << "DrawingSinglethread::Start+" << std::endl;
+  std::cout << "DrawingSinglethread::Start-" << std::endl;
 }
 
-void DrawingSinglethread::Stop()
-{
-    std::cout << "DrawingSinglethread::Stop+" << std::endl;
-    std::cout << "DrawingSinglethread::Stop-" << std::endl;
+void DrawingSinglethread::Stop() {
+  std::cout << "DrawingSinglethread::Stop+" << std::endl;
+  std::cout << "DrawingSinglethread::Stop-" << std::endl;
 }
 
-void DrawingSinglethread::Test(Drawing::Canvas* canvas, int width, int height)
-{
-    std::cout << "DrawingSinglethread::Test bypass+" << std::endl;
+void DrawingSinglethread::Test(Drawing::Canvas *canvas, int width, int height) {
+  std::cout << "DrawingSinglethread::Test bypass+" << std::endl;
 
-    std::cout << "DrawingSinglethread::Test bypass-" << std::endl;
+  std::cout << "DrawingSinglethread::Test bypass-" << std::endl;
 }
 
-void DrawingSinglethread::Output()
-{
-}
-}
-}
+void DrawingSinglethread::Output() {}
+} // namespace Rosen
+} // namespace OHOS

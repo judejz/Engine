@@ -29,103 +29,90 @@ namespace Rosen {
 namespace Drawing {
 SkiaColorFilter::SkiaColorFilter() noexcept : filter_(nullptr) {}
 
-void SkiaColorFilter::InitWithBlendMode(ColorQuad c, BlendMode mode)
-{
-    filter_ = SkColorFilters::Blend(static_cast<SkColor>(c), static_cast<SkBlendMode>(mode));
+void SkiaColorFilter::InitWithBlendMode(ColorQuad c, BlendMode mode) {
+  filter_ = SkColorFilters::Blend(static_cast<SkColor>(c),
+                                  static_cast<SkBlendMode>(mode));
 }
 
-void SkiaColorFilter::InitWithColorMatrix(const ColorMatrix& m)
-{
-    scalar dst[ColorMatrix::MATRIX_SIZE];
-    m.GetArray(dst);
-    filter_ = SkColorFilters::Matrix(dst);
+void SkiaColorFilter::InitWithColorMatrix(const ColorMatrix &m) {
+  scalar dst[ColorMatrix::MATRIX_SIZE];
+  m.GetArray(dst);
+  filter_ = SkColorFilters::Matrix(dst);
 }
 
-void SkiaColorFilter::InitWithColorFloat(const float f[20])
-{
-    filter_ = SkColorFilters::Matrix(f);
+void SkiaColorFilter::InitWithColorFloat(const float f[20]) {
+  filter_ = SkColorFilters::Matrix(f);
 }
 
-void SkiaColorFilter::InitWithLinearToSrgbGamma()
-{
-    filter_ = SkColorFilters::LinearToSRGBGamma();
+void SkiaColorFilter::InitWithLinearToSrgbGamma() {
+  filter_ = SkColorFilters::LinearToSRGBGamma();
 }
 
-void SkiaColorFilter::InitWithSrgbGammaToLinear()
-{
-    filter_ = SkColorFilters::SRGBToLinearGamma();
+void SkiaColorFilter::InitWithSrgbGammaToLinear() {
+  filter_ = SkColorFilters::SRGBToLinearGamma();
 }
 
-void SkiaColorFilter::InitWithCompose(const ColorFilter& f1, const ColorFilter& f2)
-{
-    auto outer = f1.GetImpl<SkiaColorFilter>();
-    auto inner = f2.GetImpl<SkiaColorFilter>();
-    if (outer != nullptr && inner != nullptr) {
-        filter_ = SkColorFilters::Compose(outer->GetColorFilter(), inner->GetColorFilter());
-    }
+void SkiaColorFilter::InitWithCompose(const ColorFilter &f1,
+                                      const ColorFilter &f2) {
+  auto outer = f1.GetImpl<SkiaColorFilter>();
+  auto inner = f2.GetImpl<SkiaColorFilter>();
+  if (outer != nullptr && inner != nullptr) {
+    filter_ = SkColorFilters::Compose(outer->GetColorFilter(),
+                                      inner->GetColorFilter());
+  }
 }
 
-void SkiaColorFilter::Compose(const ColorFilter& f)
-{
-    auto skColorFilterImpl = f.GetImpl<SkiaColorFilter>();
-    if (filter_ != nullptr && skColorFilterImpl != nullptr) {
-        filter_ = filter_->makeComposed(skColorFilterImpl->GetColorFilter());
-    }
+void SkiaColorFilter::Compose(const ColorFilter &f) {
+  auto skColorFilterImpl = f.GetImpl<SkiaColorFilter>();
+  if (filter_ != nullptr && skColorFilterImpl != nullptr) {
+    filter_ = filter_->makeComposed(skColorFilterImpl->GetColorFilter());
+  }
 }
 
-void SkiaColorFilter::InitWithCompose(const float f1[MATRIX_SIZE], const float f2[MATRIX_SIZE])
-{
-    filter_ = SkColorFilters::Compose(SkColorFilters::Matrix(f1), SkColorFilters::Matrix(f2));
+void SkiaColorFilter::InitWithCompose(const float f1[MATRIX_SIZE],
+                                      const float f2[MATRIX_SIZE]) {
+  filter_ = SkColorFilters::Compose(SkColorFilters::Matrix(f1),
+                                    SkColorFilters::Matrix(f2));
 }
 
-void SkiaColorFilter::InitWithOverDrawColor(const ColorQuad colors[OVER_DRAW_COLOR_NUM])
-{
-    filter_ = SkOverdrawColorFilter::MakeWithSkColors(colors);
+void SkiaColorFilter::InitWithOverDrawColor(
+    const ColorQuad colors[OVER_DRAW_COLOR_NUM]) {
+  filter_ = SkOverdrawColorFilter::MakeWithSkColors(colors);
 }
 
-void SkiaColorFilter::InitWithLuma()
-{
-    filter_ = SkLumaColorFilter::Make();
+void SkiaColorFilter::InitWithLuma() { filter_ = SkLumaColorFilter::Make(); }
+
+sk_sp<SkColorFilter> SkiaColorFilter::GetColorFilter() const { return filter_; }
+
+void SkiaColorFilter::SetColorFilter(const sk_sp<SkColorFilter> &filter) {
+  filter_ = filter;
 }
 
-sk_sp<SkColorFilter> SkiaColorFilter::GetColorFilter() const
-{
-    return filter_;
+std::shared_ptr<Data> SkiaColorFilter::Serialize() const {
+  if (filter_ == nullptr) {
+    LOGD("SkiaColorFilter::Serialize, filter_ is nullptr!");
+    return nullptr;
+  }
+
+  return SkiaHelper::FlattenableSerialize(filter_.get());
 }
 
-void SkiaColorFilter::SetColorFilter(const sk_sp<SkColorFilter>& filter)
-{
-    filter_ = filter;
+bool SkiaColorFilter::Deserialize(std::shared_ptr<Data> data) {
+  if (data == nullptr) {
+    LOGD("SkiaColorFilter::Deserialize, data is invalid!");
+    return false;
+  }
+
+  filter_ = SkiaHelper::FlattenableDeserialize<SkColorFilterBase>(data);
+  return true;
 }
 
-std::shared_ptr<Data> SkiaColorFilter::Serialize() const
-{
-    if (filter_ == nullptr) {
-        LOGD("SkiaColorFilter::Serialize, filter_ is nullptr!");
-        return nullptr;
-    }
-
-    return SkiaHelper::FlattenableSerialize(filter_.get());
-}
-
-bool SkiaColorFilter::Deserialize(std::shared_ptr<Data> data)
-{
-    if (data == nullptr) {
-        LOGD("SkiaColorFilter::Deserialize, data is invalid!");
-        return false;
-    }
-
-    filter_ = SkiaHelper::FlattenableDeserialize<SkColorFilterBase>(data);
-    return true;
-}
-
-bool SkiaColorFilter::AsAColorMatrix(scalar matrix[MATRIX_SIZE]) const
-{
-    if (filter_ == nullptr) {
-        LOGD("SkiaColorFilter::AsAColorMatrix filter_ is nullptr!");
-        return false;
-    }
-    return filter_->asAColorMatrix(matrix);
+bool SkiaColorFilter::AsAColorMatrix(scalar matrix[MATRIX_SIZE]) const {
+  if (filter_ == nullptr) {
+    LOGD("SkiaColorFilter::AsAColorMatrix filter_ is nullptr!");
+    return false;
+  }
+  return filter_->asAColorMatrix(matrix);
 }
 
 } // namespace Drawing

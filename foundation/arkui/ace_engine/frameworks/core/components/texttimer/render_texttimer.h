@@ -24,53 +24,43 @@
 
 namespace OHOS::Ace {
 class RenderTextTimer : public RenderNode {
-    DECLARE_ACE_TYPE(RenderTextTimer, RenderNode)
+  DECLARE_ACE_TYPE(RenderTextTimer, RenderNode)
 
 public:
-    RenderTextTimer();
-    ~RenderTextTimer() override;
+  RenderTextTimer();
+  ~RenderTextTimer() override;
 
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    void Tick(uint64_t duration);
-    void UpdateValue(uint32_t elapsedTime);
-    bool GetIsCountDown() const
-    {
-        return isCountDown_;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  void Tick(uint64_t duration);
+  void UpdateValue(uint32_t elapsedTime);
+  bool GetIsCountDown() const { return isCountDown_; }
+  double GetCount() const { return inputCount_; }
+  std::string GetFormat() const { return format_; }
+  TextStyle GetTextStyle() const {
+    if (textComponent_) {
+      return textComponent_->GetTextStyle();
     }
-    double GetCount() const
-    {
-        return inputCount_;
-    }
-    std::string GetFormat() const
-    {
-        return format_;
-    }
-    TextStyle GetTextStyle() const
-    {
-        if (textComponent_) {
-            return textComponent_->GetTextStyle();
-        }
-        return TextStyle();
-    }
+    return TextStyle();
+  }
 
 protected:
-    uint64_t elapsedTime_ = 0; // millisecond.
-    double inputCount_ = 0.0;
-    bool isCountDown_ = false;
-    std::string format_;
-    std::function<void(int64_t, int64_t)> onTimer_;
+  uint64_t elapsedTime_ = 0; // millisecond.
+  double inputCount_ = 0.0;
+  bool isCountDown_ = false;
+  std::string format_;
+  std::function<void(int64_t, int64_t)> onTimer_;
 
 private:
-    void HandleStart();
-    void HandlePause();
-    void HandleReset();
+  void HandleStart();
+  void HandlePause();
+  void HandleReset();
 
-    Size realSize_;
-    RefPtr<TextComponent> textComponent_;
-    RefPtr<RenderText> renderText_;
-    RefPtr<Scheduler> scheduler_;
+  Size realSize_;
+  RefPtr<TextComponent> textComponent_;
+  RefPtr<RenderText> renderText_;
+  RefPtr<Scheduler> scheduler_;
 };
 } // namespace OHOS::Ace
 

@@ -36,99 +36,99 @@
 namespace OHOS::Ace {
 
 class RenderSelectPopup : public RenderNode {
-    DECLARE_ACE_TYPE(RenderSelectPopup, RenderNode);
+  DECLARE_ACE_TYPE(RenderSelectPopup, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    RenderSelectPopup();
-    ~RenderSelectPopup() override = default;
+  RenderSelectPopup();
+  ~RenderSelectPopup() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    void OnPaintFinish() override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  void OnPaintFinish() override;
 
-    void UpdateRenders()
-    {
-        ClearReferenceRenders();
-        GetReferenceRenders();
-    }
+  void UpdateRenders() {
+    ClearReferenceRenders();
+    GetReferenceRenders();
+  }
 
-    RefPtr<SelectPopupComponent> GetSelectPopupComponent()
-    {
-        return selectPopup_;
-    }
+  RefPtr<SelectPopupComponent> GetSelectPopupComponent() {
+    return selectPopup_;
+  }
 
-    void SetIsWattingForAnimationStart(bool isWattingForAnimationStart)
-    {
-        isWattingForAnimationStart_ = isWattingForAnimationStart;
-    }
+  void SetIsWattingForAnimationStart(bool isWattingForAnimationStart) {
+    isWattingForAnimationStart_ = isWattingForAnimationStart;
+  }
 
-    bool HandleMouseEvent(const MouseEvent& event) override;
+  bool HandleMouseEvent(const MouseEvent &event) override;
 
-    void ProcessTouchDown(const TouchEventInfo& info);
-    void ProcessTouchUp(const TouchEventInfo& info);
+  void ProcessTouchDown(const TouchEventInfo &info);
+  void ProcessTouchUp(const TouchEventInfo &info);
 
 protected:
-    bool isFullScreen_ = true;
-    bool isWattingForAnimationStart_ = false;
-    Color tvBackColor_;
-    Offset globalRightBottom_;
-    Offset childPosition_;
-    LayoutParam childLayoutParam_;
-    RefPtr<RenderScroll> renderScroll_;
-    std::vector<RefPtr<RenderOption>> renderOptions_;
-    Dimension optionInterval_;
-    Dimension rrectSize_;
+  bool isFullScreen_ = true;
+  bool isWattingForAnimationStart_ = false;
+  Color tvBackColor_;
+  Offset globalRightBottom_;
+  Offset childPosition_;
+  LayoutParam childLayoutParam_;
+  RefPtr<RenderScroll> renderScroll_;
+  std::vector<RefPtr<RenderOption>> renderOptions_;
+  Dimension optionInterval_;
+  Dimension rrectSize_;
 
-    bool isContextMenu_ = false;
+  bool isContextMenu_ = false;
+
 private:
-    void AdjustTvChildVerticalLayout(const Size& size, double& y, double& height);
-    void AdjustTvChildHorizontalLayout(const Size& size, double& x, double& width);
-    void AdjustChildVerticalLayout(const Size& size, double& y, double& height);
-    void AdjustChildHorizontalLayout(const Size& size, double& x, double& width);
-    void AdjustChildLayout(Size& size);
+  void AdjustTvChildVerticalLayout(const Size &size, double &y, double &height);
+  void AdjustTvChildHorizontalLayout(const Size &size, double &x,
+                                     double &width);
+  void AdjustChildVerticalLayout(const Size &size, double &y, double &height);
+  void AdjustChildHorizontalLayout(const Size &size, double &x, double &width);
+  void AdjustChildLayout(Size &size);
 
-    void CreateAnimation();
-    void CreatePopupAnimation(bool isMenu);
+  void CreateAnimation();
+  void CreatePopupAnimation(bool isMenu);
 
-    void OnTouchTestHit(
-        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
-    void HandleRawEvent(const Offset& clickPosition);
+  void OnTouchTestHit(const Offset &coordinateOffset,
+                      const TouchRestrict &touchRestrict,
+                      TouchTestResult &result) override;
+  void HandleRawEvent(const Offset &clickPosition);
 
-    void GetReferenceRenders();
-    void GetReferenceRenders(const RefPtr<RenderNode>& render);
-    void ClearReferenceRenders();
+  void GetReferenceRenders();
+  void GetReferenceRenders(const RefPtr<RenderNode> &render);
+  void ClearReferenceRenders();
 
-    bool ScreenDirectionSwitched();
+  bool ScreenDirectionSwitched();
 
-    RefPtr<RawRecognizer> rawDetector_;
-    RefPtr<FreeDragRecognizer> dragDetector_;
-    RefPtr<LongPressRecognizer> longPressDetector_;
-    RefPtr<ClickRecognizer> clickDetector_;
-    std::size_t optionSize_ = SELECT_DEFAULT_OPTION_SIZE;
-    RefPtr<SelectPopupComponent> selectPopup_;
-    Offset selectLeftTop_;
-    Offset selectRightBottom_;
+  RefPtr<RawRecognizer> rawDetector_;
+  RefPtr<FreeDragRecognizer> dragDetector_;
+  RefPtr<LongPressRecognizer> longPressDetector_;
+  RefPtr<ClickRecognizer> clickDetector_;
+  std::size_t optionSize_ = SELECT_DEFAULT_OPTION_SIZE;
+  RefPtr<SelectPopupComponent> selectPopup_;
+  Offset selectLeftTop_;
+  Offset selectRightBottom_;
 
-    TouchRegion touchRegion_;
-    Dimension minWidth_;
-    Dimension verticalSpacing_;
-    Dimension horizontalSpacing_;
-    Dimension contentSpacing_;
+  TouchRegion touchRegion_;
+  Dimension minWidth_;
+  Dimension verticalSpacing_;
+  Dimension horizontalSpacing_;
+  Dimension contentSpacing_;
 
-    bool screenHorizontal_ = false;
-    bool screenVertical_ = false;
-    bool animationCreated_ = false;
+  bool screenHorizontal_ = false;
+  bool screenVertical_ = false;
+  bool animationCreated_ = false;
 
-    double normalPadding_ = 0.0;
-    RefPtr<SelectTheme> theme_;
+  double normalPadding_ = 0.0;
+  RefPtr<SelectTheme> theme_;
 
-    RefPtr<RenderNode> renderRoot_;
-    RefPtr<RenderPositioned> renderPositioned_;
-    RefPtr<RenderBox> renderTitleBox_;
-    Offset firstFingerDownOffset_;
-    Offset firstFingerUpOffset_;
+  RefPtr<RenderNode> renderRoot_;
+  RefPtr<RenderPositioned> renderPositioned_;
+  RefPtr<RenderBox> renderTitleBox_;
+  Offset firstFingerDownOffset_;
+  Offset firstFingerUpOffset_;
 };
 
 } // namespace OHOS::Ace

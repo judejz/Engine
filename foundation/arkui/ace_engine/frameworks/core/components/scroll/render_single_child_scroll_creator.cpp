@@ -16,16 +16,15 @@
 #include "rosen_render_single_child_scroll.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderSingleChildScroll::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderSingleChildScroll::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderSingleChildScroll>();
+    return AceType::MakeRefPtr<RosenRenderSingleChildScroll>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

@@ -21,25 +21,26 @@
 
 namespace OHOS::Ace {
 
-std::string AppBarHelper::QueryAppGalleryBundleName()
-{
-    auto systemAbilityMgr = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
-    CHECK_NULL_RETURN(systemAbilityMgr, "");
+std::string AppBarHelper::QueryAppGalleryBundleName() {
+  auto systemAbilityMgr =
+      SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
+  CHECK_NULL_RETURN(systemAbilityMgr, "");
 
-    auto bundleObj = systemAbilityMgr->GetSystemAbility(BUNDLE_MGR_SERVICE_SYS_ABILITY_ID);
-    CHECK_NULL_RETURN(bundleObj, "");
+  auto bundleObj =
+      systemAbilityMgr->GetSystemAbility(BUNDLE_MGR_SERVICE_SYS_ABILITY_ID);
+  CHECK_NULL_RETURN(bundleObj, "");
 
-    auto bundleMgr = iface_cast<AppExecFwk::IBundleMgr>(bundleObj);
-    CHECK_NULL_RETURN(bundleMgr, "");
+  auto bundleMgr = iface_cast<AppExecFwk::IBundleMgr>(bundleObj);
+  CHECK_NULL_RETURN(bundleMgr, "");
 
-    std::string bundleName = "";
-    auto result = bundleMgr->QueryAppGalleryBundleName(bundleName);
-    if (!result) {
-        LOGE("Query BundleName fail!");
-    } else {
-        LOGI("BundleName: %{public}s", bundleName.c_str());
-    }
-    return bundleName;
+  std::string bundleName = "";
+  auto result = bundleMgr->QueryAppGalleryBundleName(bundleName);
+  if (!result) {
+    LOGE("Query BundleName fail!");
+  } else {
+    LOGI("BundleName: %{public}s", bundleName.c_str());
+  }
+  return bundleName;
 }
 
 } // namespace OHOS::Ace

@@ -23,26 +23,27 @@
 #include "frameworks/core/components_ng/property/transition_property.h"
 
 namespace OHOS::Ace {
-using PageTransitionEventFunc = std::function<void(RouteType, const float&)>;
+using PageTransitionEventFunc = std::function<void(RouteType, const float &)>;
 
 class ACE_FORCE_EXPORT PageTransitionModel {
 public:
-    static PageTransitionModel* GetInstance();
-    virtual ~PageTransitionModel() = default;
+  static PageTransitionModel *GetInstance();
+  virtual ~PageTransitionModel() = default;
 
-    virtual void SetSlideEffect(SlideEffect effect) = 0;
-    virtual void SetTranslateEffect(const NG::TranslateOptions& option) = 0;
-    virtual void SetScaleEffect(const NG::ScaleOptions& option) = 0;
-    virtual void SetOpacityEffect(float opacity) = 0;
-    virtual void SetOnEnter(PageTransitionEventFunc&& handler) = 0;
-    virtual void SetOnExit(PageTransitionEventFunc&& handler) = 0;
-    virtual void CreateTransition(PageTransitionType type, const PageTransitionOption& option) = 0;
-    virtual void Create() = 0;
-    virtual void Pop() = 0;
+  virtual void SetSlideEffect(SlideEffect effect) = 0;
+  virtual void SetTranslateEffect(const NG::TranslateOptions &option) = 0;
+  virtual void SetScaleEffect(const NG::ScaleOptions &option) = 0;
+  virtual void SetOpacityEffect(float opacity) = 0;
+  virtual void SetOnEnter(PageTransitionEventFunc &&handler) = 0;
+  virtual void SetOnExit(PageTransitionEventFunc &&handler) = 0;
+  virtual void CreateTransition(PageTransitionType type,
+                                const PageTransitionOption &option) = 0;
+  virtual void Create() = 0;
+  virtual void Pop() = 0;
 
 private:
-    static std::unique_ptr<PageTransitionModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<PageTransitionModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

@@ -22,10 +22,7 @@ namespace OHOS::Ace::V2 {
 
 class WaterFlowItemGenerator : virtual public Referenced {
 public:
-    virtual RefPtr<RenderNode> RequestWaterFlowFooter()
-    {
-        return nullptr;
-    }
+  virtual RefPtr<RenderNode> RequestWaterFlowFooter() { return nullptr; }
 };
 
 } // namespace OHOS::Ace::V2

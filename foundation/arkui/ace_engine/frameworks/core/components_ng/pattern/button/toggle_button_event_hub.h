@@ -29,50 +29,49 @@ namespace OHOS::Ace::NG {
 using ChangeEvent = std::function<void(const bool)>;
 
 class ToggleButtonEventHub : public ButtonEventHub {
-    DECLARE_ACE_TYPE(ToggleButtonEventHub, ButtonEventHub)
+  DECLARE_ACE_TYPE(ToggleButtonEventHub, ButtonEventHub)
 
 public:
-    ToggleButtonEventHub() = default;
-    ~ToggleButtonEventHub() override = default;
+  ToggleButtonEventHub() = default;
+  ~ToggleButtonEventHub() override = default;
 
-    void SetOnChange(ChangeEvent&& changeEvent)
-    {
-        changeEvent_ = std::move(changeEvent);
-    }
+  void SetOnChange(ChangeEvent &&changeEvent) {
+    changeEvent_ = std::move(changeEvent);
+  }
 
-    void UpdateChangeEvent(bool select) const
-    {
-        if (onChangeEvent_) {
-            onChangeEvent_(select);
-        }
-        if (changeEvent_) {
-            changeEvent_(select);
-        }
-        if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
-            Recorder::EventParamsBuilder builder;
-            auto host = GetFrameNode();
-            if (host) {
-                auto id = host->GetInspectorIdValue("");
-                builder.SetId(id).SetType(host->GetHostTag()).SetDescription(host->GetAutoEventParamValue(""));
-                if (!id.empty()) {
-                    Recorder::NodeDataCache::Get().PutBool(host, id, select);
-                }
-            }
-            builder.SetChecked(select);
-            Recorder::EventRecorder::Get().OnChange(std::move(builder));
-        }
+  void UpdateChangeEvent(bool select) const {
+    if (onChangeEvent_) {
+      onChangeEvent_(select);
     }
+    if (changeEvent_) {
+      changeEvent_(select);
+    }
+    if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
+      Recorder::EventParamsBuilder builder;
+      auto host = GetFrameNode();
+      if (host) {
+        auto id = host->GetInspectorIdValue("");
+        builder.SetId(id)
+            .SetType(host->GetHostTag())
+            .SetDescription(host->GetAutoEventParamValue(""));
+        if (!id.empty()) {
+          Recorder::NodeDataCache::Get().PutBool(host, id, select);
+        }
+      }
+      builder.SetChecked(select);
+      Recorder::EventRecorder::Get().OnChange(std::move(builder));
+    }
+  }
 
-    void SetOnChangeEvent(ChangeEvent&& onChangeEvent)
-    {
-        onChangeEvent_ = std::move(onChangeEvent);
-    }
+  void SetOnChangeEvent(ChangeEvent &&onChangeEvent) {
+    onChangeEvent_ = std::move(onChangeEvent);
+  }
 
 private:
-    ChangeEvent changeEvent_;
-    ChangeEvent onChangeEvent_;
+  ChangeEvent changeEvent_;
+  ChangeEvent onChangeEvent_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ToggleButtonEventHub);
+  ACE_DISALLOW_COPY_AND_MOVE(ToggleButtonEventHub);
 };
 } // namespace OHOS::Ace::NG
 

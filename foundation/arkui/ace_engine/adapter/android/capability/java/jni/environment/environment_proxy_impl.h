@@ -24,12 +24,13 @@ namespace OHOS::Ace::Platform {
 
 class EnvironmentProxyImpl final : public EnvironmentInterface {
 public:
-    EnvironmentProxyImpl() = default;
-    ~EnvironmentProxyImpl() = default;
+  EnvironmentProxyImpl() = default;
+  ~EnvironmentProxyImpl() = default;
 
-    RefPtr<Environment> GetEnvironment(const RefPtr<TaskExecutor>& taskExecutor) const override;
+  RefPtr<Environment>
+  GetEnvironment(const RefPtr<TaskExecutor> &taskExecutor) const override;
 
-    ACE_DISALLOW_COPY_AND_MOVE(EnvironmentProxyImpl);
+  ACE_DISALLOW_COPY_AND_MOVE(EnvironmentProxyImpl);
 };
 
 } // namespace OHOS::Ace::Platform

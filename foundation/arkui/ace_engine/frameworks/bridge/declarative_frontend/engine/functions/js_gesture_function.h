@@ -22,19 +22,20 @@
 namespace OHOS::Ace::Framework {
 
 class JsGestureFunction : public JsFunction {
-    DECLARE_ACE_TYPE(JsGestureFunction, JsFunction)
+  DECLARE_ACE_TYPE(JsGestureFunction, JsFunction)
 
 public:
-    explicit JsGestureFunction(const JSRef<JSFunc>& jsFunction) : JsFunction(JSRef<JSObject>(), jsFunction) {}
+  explicit JsGestureFunction(const JSRef<JSFunc> &jsFunction)
+      : JsFunction(JSRef<JSObject>(), jsFunction) {}
 
-    ~JsGestureFunction() override {};
-    void Execute() override;
-    void Execute(const GestureEvent& info);
+  ~JsGestureFunction() override{};
+  void Execute() override;
+  void Execute(const GestureEvent &info);
 
 private:
-    JSRef<JSObject> CreateGestureEvent(const GestureEvent& info);
-    JSRef<JSObject> CreateFingerInfo(const FingerInfo& fingerInfo);
-    JSRef<JSArray> CreateFingerListArray(const GestureEvent& info);
+  JSRef<JSObject> CreateGestureEvent(const GestureEvent &info);
+  JSRef<JSObject> CreateFingerInfo(const FingerInfo &fingerInfo);
+  JSRef<JSArray> CreateFingerListArray(const GestureEvent &info);
 };
 
 } // namespace OHOS::Ace::Framework

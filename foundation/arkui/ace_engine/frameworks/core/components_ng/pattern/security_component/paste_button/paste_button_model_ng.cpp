@@ -27,56 +27,54 @@ std::unique_ptr<PasteButtonModelNG> PasteButtonModelNG::instance_ = nullptr;
 std::mutex PasteButtonModelNG::mutex_;
 
 static const std::vector<uint32_t> ICON_RESOURCE_TABLE = {
-    static_cast<uint32_t>(InternalResource::ResourceId::PASTE_BUTTON_LINE_SVG)
-};
+    static_cast<uint32_t>(InternalResource::ResourceId::PASTE_BUTTON_LINE_SVG)};
 
-PasteButtonModelNG* PasteButtonModelNG::GetInstance()
-{
+PasteButtonModelNG *PasteButtonModelNG::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
-            instance_.reset(new PasteButtonModelNG());
-        }
+      instance_.reset(new PasteButtonModelNG());
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 void PasteButtonModelNG::Create(int32_t text, int32_t icon,
-    int32_t backgroundType, bool isArkuiComponent)
-{
-    SecurityComponentModelNG::CreateCommon(V2::PASTE_BUTTON_ETS_TAG,
-        text, icon, backgroundType, []() { return AceType::MakeRefPtr<SecurityComponentPattern>(); }, isArkuiComponent);
+                                int32_t backgroundType, bool isArkuiComponent) {
+  SecurityComponentModelNG::CreateCommon(
+      V2::PASTE_BUTTON_ETS_TAG, text, icon, backgroundType,
+      []() { return AceType::MakeRefPtr<SecurityComponentPattern>(); },
+      isArkuiComponent);
 }
 
 RefPtr<FrameNode> PasteButtonModelNG::CreateNode(int32_t text, int32_t icon,
-    int32_t backgroundType, bool isArkuiComponent)
-{
-    SecurityComponentElementStyle style = {
-        .text = text,
-        .icon = icon,
-        .backgroundType = backgroundType
-    };
-    return SecurityComponentModelNG::CreateNode(V2::PASTE_BUTTON_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(),
-        style, []() { return AceType::MakeRefPtr<SecurityComponentPattern>(); }, isArkuiComponent);
+                                                 int32_t backgroundType,
+                                                 bool isArkuiComponent) {
+  SecurityComponentElementStyle style = {
+      .text = text, .icon = icon, .backgroundType = backgroundType};
+  return SecurityComponentModelNG::CreateNode(
+      V2::PASTE_BUTTON_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      style, []() { return AceType::MakeRefPtr<SecurityComponentPattern>(); },
+      isArkuiComponent);
 }
 
-bool PasteButtonModelNG::GetIconResource(int32_t iconStyle, InternalResource::ResourceId& id)
-{
-    if ((iconStyle < 0) || (static_cast<uint32_t>(iconStyle) >= ICON_RESOURCE_TABLE.size())) {
-        return false;
-    }
-    id = static_cast<InternalResource::ResourceId>(ICON_RESOURCE_TABLE[iconStyle]);
-    return true;
+bool PasteButtonModelNG::GetIconResource(int32_t iconStyle,
+                                         InternalResource::ResourceId &id) {
+  if ((iconStyle < 0) ||
+      (static_cast<uint32_t>(iconStyle) >= ICON_RESOURCE_TABLE.size())) {
+    return false;
+  }
+  id =
+      static_cast<InternalResource::ResourceId>(ICON_RESOURCE_TABLE[iconStyle]);
+  return true;
 }
 
-bool PasteButtonModelNG::GetTextResource(int32_t textStyle, std::string& text)
-{
-    auto theme = GetTheme();
-    if (theme == nullptr) {
-        return false;
-    }
-    text = theme->GetPasteDescriptions(textStyle);
-    return true;
+bool PasteButtonModelNG::GetTextResource(int32_t textStyle, std::string &text) {
+  auto theme = GetTheme();
+  if (theme == nullptr) {
+    return false;
+  }
+  text = theme->GetPasteDescriptions(textStyle);
+  return true;
 }
 } // namespace OHOS::Ace::NG

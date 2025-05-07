@@ -27,19 +27,24 @@ namespace Platform {
 class Context;
 class JsAbilityStageContext final {
 public:
-    explicit JsAbilityStageContext(const std::shared_ptr<Context>& context) : context_(context) {}
-    ~JsAbilityStageContext() = default;
+  explicit JsAbilityStageContext(const std::shared_ptr<Context> &context)
+      : context_(context) {}
+  ~JsAbilityStageContext() = default;
 
-    static void Finalizer(napi_env env, void* data, void* hint);
-    static void ConfigurationUpdated(napi_env env, std::shared_ptr<NativeReference>& jsContext,
-        const std::shared_ptr<Configuration>& config);
+  static void Finalizer(napi_env env, void *data, void *hint);
+  static void
+  ConfigurationUpdated(napi_env env,
+                       std::shared_ptr<NativeReference> &jsContext,
+                       const std::shared_ptr<Configuration> &config);
 
 private:
-    std::weak_ptr<Context> context_;
+  std::weak_ptr<Context> context_;
 };
 
-napi_value CreateJsAbilityStageContext(
-    napi_env env, const std::shared_ptr<Context>& context, DetachCallback detach, NapiAttachCallback attach);
+napi_value CreateJsAbilityStageContext(napi_env env,
+                                       const std::shared_ptr<Context> &context,
+                                       DetachCallback detach,
+                                       NapiAttachCallback attach);
 } // namespace Platform
 } // namespace AbilityRuntime
 } // namespace OHOS

@@ -17,24 +17,26 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_IMAGE_PROVIDER_ADAPTER_ROSEN_DRAWING_IMAGE_DATA_H
 
 #include "core/components_ng/image_provider/image_data.h"
-#include "core/components_ng/render/drawing.h"
 #include "core/components_ng/image_provider/svg_dom_base.h"
+#include "core/components_ng/render/drawing.h"
 
 namespace OHOS::Ace::NG {
 class DrawingImageData : public ImageData {
-    DECLARE_ACE_TYPE(DrawingImageData, ImageData);
+  DECLARE_ACE_TYPE(DrawingImageData, ImageData);
+
 public:
-    DrawingImageData(const void* data, size_t length);
-    explicit DrawingImageData(std::shared_ptr<RSData> rsData) : rsData_(std::move(rsData)) {}
-    size_t GetSize() const override;
-    const void* GetData() const override;
-    std::shared_ptr<RSData> GetRSData() const;
-    std::pair<SizeF, int32_t> Parse() const;
-    RefPtr<SvgDomBase> MakeSvgDom(const ImageSourceInfo& src);
-    std::string ToString() const override;
+  DrawingImageData(const void *data, size_t length);
+  explicit DrawingImageData(std::shared_ptr<RSData> rsData)
+      : rsData_(std::move(rsData)) {}
+  size_t GetSize() const override;
+  const void *GetData() const override;
+  std::shared_ptr<RSData> GetRSData() const;
+  std::pair<SizeF, int32_t> Parse() const;
+  RefPtr<SvgDomBase> MakeSvgDom(const ImageSourceInfo &src);
+  std::string ToString() const override;
 
 private:
-    std::shared_ptr<RSData> rsData_;
+  std::shared_ptr<RSData> rsData_;
 };
 } // namespace OHOS::Ace::NG
 

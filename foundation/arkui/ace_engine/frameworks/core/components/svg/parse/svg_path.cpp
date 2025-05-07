@@ -23,81 +23,75 @@
 
 namespace OHOS::Ace {
 
-SvgPath::SvgPath() : SvgNode()
-{
-    component_ = AceType::MakeRefPtr<SvgPathComponent>();
+SvgPath::SvgPath() : SvgNode() {
+  component_ = AceType::MakeRefPtr<SvgPathComponent>();
 }
 
-RefPtr<SvgNode> SvgPath::Create()
-{
-    return AceType::MakeRefPtr<SvgPath>();
+RefPtr<SvgNode> SvgPath::Create() { return AceType::MakeRefPtr<SvgPath>(); }
+
+void SvgPath::SetAttr(const std::string &name, const std::string &value) {
+  component_->GetDeclaration()->SetSpecializedAttr(std::make_pair(name, value));
 }
 
-void SvgPath::SetAttr(const std::string& name, const std::string& value)
-{
-    component_->GetDeclaration()->SetSpecializedAttr(std::make_pair(name, value));
+void SvgPath::AppendChild(const RefPtr<SvgNode> &child) {
+  component_->AppendChild(child->GetComponent());
 }
 
-void SvgPath::AppendChild(const RefPtr<SvgNode>& child)
-{
-    component_->AppendChild(child->GetComponent());
-}
-
-RefPtr<RenderNode> SvgPath::CreateRender(
-    const LayoutParam& layoutParam, const RefPtr<SvgBaseDeclaration>& parent, bool useBox)
-{
-    component_->Inherit(parent);
-    auto& declaration = component_->GetDeclaration();
-    auto href = declaration->GetFillState().GetHref();
-    if (!href.empty()) {
-        auto gradient = GetGradient(href);
-        if (gradient) {
-            declaration->SetGradient(gradient.value());
-        }
+RefPtr<RenderNode>
+SvgPath::CreateRender(const LayoutParam &layoutParam,
+                      const RefPtr<SvgBaseDeclaration> &parent, bool useBox) {
+  component_->Inherit(parent);
+  auto &declaration = component_->GetDeclaration();
+  auto href = declaration->GetFillState().GetHref();
+  if (!href.empty()) {
+    auto gradient = GetGradient(href);
+    if (gradient) {
+      declaration->SetGradient(gradient.value());
     }
-    auto renderNode = AceType::DynamicCast<RenderSvgPath>(component_->CreateRenderNode());
-    if (!renderNode) {
-        LOGE("create renderNode failed");
-        return nullptr;
-    }
-    renderNode->Attach(context_);
-    renderNode->Update(component_);
-    if (!useBox || declaration->GetClipPathHref().empty()) {
-        LOGW("path of tag skip box create");
-        return renderNode;
-    }
+  }
+  auto renderNode =
+      AceType::DynamicCast<RenderSvgPath>(component_->CreateRenderNode());
+  if (!renderNode) {
+    LOGE("create renderNode failed");
+    return nullptr;
+  }
+  renderNode->Attach(context_);
+  renderNode->Update(component_);
+  if (!useBox || declaration->GetClipPathHref().empty()) {
+    LOGW("path of tag skip box create");
+    return renderNode;
+  }
 
-    auto boxComponent = CreateBoxComponent(layoutParam, declaration->GetClipPathHref());
-    auto renderBox = boxComponent->CreateRenderNode();
-    renderBox->Attach(context_);
-    renderBox->Update(boxComponent);
-    renderBox->AddChild(renderNode);
-    return renderBox;
+  auto boxComponent =
+      CreateBoxComponent(layoutParam, declaration->GetClipPathHref());
+  auto renderBox = boxComponent->CreateRenderNode();
+  renderBox->Attach(context_);
+  renderBox->Update(boxComponent);
+  renderBox->AddChild(renderNode);
+  return renderBox;
 }
 
 #ifndef USE_ROSEN_DRAWING
-SkPath SvgPath::AsPath(const Size& viewPort) const
-{
-    SkPath out;
-    if (!component_->GetD().empty()) {
-        SkParsePath::FromSVGString(component_->GetD().c_str(), &out);
-        if (component_->GetDeclaration()->GetClipState().IsEvenodd()) {
-            out.setFillType(SkPathFillType::kEvenOdd);
-        }
+SkPath SvgPath::AsPath(const Size &viewPort) const {
+  SkPath out;
+  if (!component_->GetD().empty()) {
+    SkParsePath::FromSVGString(component_->GetD().c_str(), &out);
+    if (component_->GetDeclaration()->GetClipState().IsEvenodd()) {
+      out.setFillType(SkPathFillType::kEvenOdd);
     }
-    return out;
+  }
+  return out;
 }
 #else
-RSPath SvgPath::AsPath(const Size& viewPort) const
-{
-    RSPath out;
-    if (!component_->GetD().empty()) {
-        out.BuildFromSVGString(component_->GetD());
-        if (component_->GetDeclaration()->GetClipState().IsEvenodd()) {
-            out.SetFillStyle(RSPathFillType::EVENTODD);
-        }
+RSPath SvgPath::AsPath(const Size &viewPort) const {
+  RSPath out;
+  if (!component_->GetD().empty()) {
+    out.BuildFromSVGString(component_->GetD());
+    if (component_->GetDeclaration()->GetClipState().IsEvenodd()) {
+      out.SetFillStyle(RSPathFillType::EVENTODD);
     }
-    return out;
+  }
+  return out;
 }
 #endif
 

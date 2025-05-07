@@ -22,45 +22,42 @@
 namespace OHOS {
 namespace Rosen {
 using namespace std;
-napi_value WebGLSync::Constructor(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
-        return nullptr;
-    }
+napi_value WebGLSync::Constructor(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
+    return nullptr;
+  }
 
-    unique_ptr<WebGLSync> webGlSync = make_unique<WebGLSync>();
-    if (!NClass::SetEntityFor<WebGLSync>(env, funcArg.GetThisVar(), move(webGlSync))) {
-        LOGE("SetEntityFor webGlSync failed.");
-        return nullptr;
-    }
-    return funcArg.GetThisVar();
+  unique_ptr<WebGLSync> webGlSync = make_unique<WebGLSync>();
+  if (!NClass::SetEntityFor<WebGLSync>(env, funcArg.GetThisVar(),
+                                       move(webGlSync))) {
+    LOGE("SetEntityFor webGlSync failed.");
+    return nullptr;
+  }
+  return funcArg.GetThisVar();
 }
 
-bool WebGLSync::Export(napi_env env, napi_value exports)
-{
-    vector<napi_property_descriptor> props = {};
+bool WebGLSync::Export(napi_env env, napi_value exports) {
+  vector<napi_property_descriptor> props = {};
 
-    string className = GetClassName();
-    bool succ = false;
-    napi_value clas = nullptr;
-    tie(succ, clas) = NClass::DefineClass(exports_.env_, className, WebGLSync::Constructor, std::move(props));
-    if (!succ) {
-        LOGE("WebGLSync defineClass failed.");
-        return false;
-    }
-    succ = NClass::SaveClass(exports_.env_, className, clas);
-    if (!succ) {
-        LOGE("WebGLSync saveClass failed.");
-        return false;
-    }
+  string className = GetClassName();
+  bool succ = false;
+  napi_value clas = nullptr;
+  tie(succ, clas) = NClass::DefineClass(
+      exports_.env_, className, WebGLSync::Constructor, std::move(props));
+  if (!succ) {
+    LOGE("WebGLSync defineClass failed.");
+    return false;
+  }
+  succ = NClass::SaveClass(exports_.env_, className, clas);
+  if (!succ) {
+    LOGE("WebGLSync saveClass failed.");
+    return false;
+  }
 
-    return exports_.AddProp(className, clas);
+  return exports_.AddProp(className, clas);
 }
 
-string WebGLSync::GetClassName()
-{
-    return WebGLSync::className;
-}
+string WebGLSync::GetClassName() { return WebGLSync::className; }
 } // namespace Rosen
 } // namespace OHOS

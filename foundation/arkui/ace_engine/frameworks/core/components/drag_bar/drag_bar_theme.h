@@ -24,70 +24,66 @@
 namespace OHOS::Ace {
 
 class DragBarTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(DragBarTheme, Theme);
+  DECLARE_ACE_TYPE(DragBarTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<DragBarTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<DragBarTheme> theme = AceType::Claim(new DragBarTheme());
-            if (!themeConstants) {
-                return theme;
-            }
-            theme->barColor_ = themeConstants->GetColor(THEME_DRAG_BAR_COLOR);
-            ParsePattern(themeConstants, theme);
-            auto themeStyle = themeConstants->GetThemeStyle();
-            if (!themeStyle) {
-                return theme;
-            }
-            RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_DRAG_BAR);
-            if (pattern) {
-                theme->dragBarColor_ = pattern->GetAttr<Color>("drag_bar_bg_color", Color::WHITE);
-                theme->panelBgColor_ = pattern->GetAttr<Color>("panel_bg_color", Color::WHITE);
-            } else {
-                LOGW("find pattern of tab fail");
-            }
-            return theme;
-        }
-    private:
-        void ParsePattern(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<DragBarTheme>& theme) const
-        {
-            RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_DRAG_BAR);
-            if (!pattern) {
-                LOGW("find pattern of drag bar fail");
-                return;
-            }
-            theme->barColor_ = pattern->GetAttr<Color>(DRAG_BAR_COLOR, Color());
-        }
-    };
-    ~DragBarTheme() override = default;
-
-    const Color& GetBarColor() const
-    {
-        return barColor_;
+    RefPtr<DragBarTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<DragBarTheme> theme = AceType::Claim(new DragBarTheme());
+      if (!themeConstants) {
+        return theme;
+      }
+      theme->barColor_ = themeConstants->GetColor(THEME_DRAG_BAR_COLOR);
+      ParsePattern(themeConstants, theme);
+      auto themeStyle = themeConstants->GetThemeStyle();
+      if (!themeStyle) {
+        return theme;
+      }
+      RefPtr<ThemeStyle> pattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_DRAG_BAR);
+      if (pattern) {
+        theme->dragBarColor_ =
+            pattern->GetAttr<Color>("drag_bar_bg_color", Color::WHITE);
+        theme->panelBgColor_ =
+            pattern->GetAttr<Color>("panel_bg_color", Color::WHITE);
+      } else {
+        LOGW("find pattern of tab fail");
+      }
+      return theme;
     }
 
-    const Color& GetDragBarColor() const
-    {
-        return dragBarColor_;
+  private:
+    void ParsePattern(const RefPtr<ThemeConstants> &themeConstants,
+                      const RefPtr<DragBarTheme> &theme) const {
+      RefPtr<ThemeStyle> pattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_DRAG_BAR);
+      if (!pattern) {
+        LOGW("find pattern of drag bar fail");
+        return;
+      }
+      theme->barColor_ = pattern->GetAttr<Color>(DRAG_BAR_COLOR, Color());
     }
+  };
+  ~DragBarTheme() override = default;
 
-    const Color& GetPanelBgColor() const
-    {
-        return panelBgColor_;
-    }
+  const Color &GetBarColor() const { return barColor_; }
+
+  const Color &GetDragBarColor() const { return dragBarColor_; }
+
+  const Color &GetPanelBgColor() const { return panelBgColor_; }
 
 protected:
-    DragBarTheme() = default;
+  DragBarTheme() = default;
 
 private:
-    Color barColor_;
-    Color dragBarColor_;
-    Color panelBgColor_;
+  Color barColor_;
+  Color dragBarColor_;
+  Color panelBgColor_;
 };
 
 } // namespace OHOS::Ace

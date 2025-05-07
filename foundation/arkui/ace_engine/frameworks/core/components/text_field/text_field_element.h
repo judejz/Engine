@@ -24,33 +24,35 @@
 namespace OHOS::Ace {
 
 class TextFieldElement : public RenderElement, public FocusNode {
-    DECLARE_ACE_TYPE(TextFieldElement, RenderElement, FocusNode);
+  DECLARE_ACE_TYPE(TextFieldElement, RenderElement, FocusNode);
 
 public:
-    ~TextFieldElement() override;
+  ~TextFieldElement() override;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void Update() override;
-    void OnFocus() override;
-    void OnBlur() override;
-    bool OnKeyEvent(const KeyEvent& keyEvent) override;
+  void Update() override;
+  void OnFocus() override;
+  void OnBlur() override;
+  bool OnKeyEvent(const KeyEvent &keyEvent) override;
 
-    bool RequestKeyboard(bool needStartTwinkling = false, bool needShowSoftKeyboard = true);
-    void CloseKeyboard(bool forceClose = false);
-    void ShowError(const std::string& errorText);
-    void Delete();
-    void Insert(const std::string& args);
+  bool RequestKeyboard(bool needStartTwinkling = false,
+                       bool needShowSoftKeyboard = true);
+  void CloseKeyboard(bool forceClose = false);
+  void ShowError(const std::string &errorText);
+  void Delete();
+  void Insert(const std::string &args);
 
 private:
-    void OnSurfaceChanged(int32_t width, int32_t height, int32_t oldWidth, int32_t oldHeight);
+  void OnSurfaceChanged(int32_t width, int32_t height, int32_t oldWidth,
+                        int32_t oldHeight);
 
-    bool enabled_ = true;
-    bool editingMode_ = false;
-    bool isNextAction_ = false;
-    bool isRequestFocus_ = false;
-    bool isFirstLoad_ = true;
-    int32_t callbackId_ = 0;
+  bool enabled_ = true;
+  bool editingMode_ = false;
+  bool isNextAction_ = false;
+  bool isRequestFocus_ = false;
+  bool isFirstLoad_ = true;
+  int32_t callbackId_ = 0;
 };
 
 } // namespace OHOS::Ace

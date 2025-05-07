@@ -26,47 +26,45 @@ namespace OHOS::Ace::NG {
 class Pattern;
 
 class TextOverlayModifier : public OverlayModifier {
-    DECLARE_ACE_TYPE(TextOverlayModifier, OverlayModifier)
+  DECLARE_ACE_TYPE(TextOverlayModifier, OverlayModifier)
 
 public:
-    TextOverlayModifier();
+  TextOverlayModifier();
 
-    void onDraw(DrawingContext& drawingContext) override;
+  void onDraw(DrawingContext &drawingContext) override;
 
-    void SetPrintOffset(const OffsetF& paintOffset);
+  void SetPrintOffset(const OffsetF &paintOffset);
 
-    void SetSelectedColor(uint32_t selectedColor);
+  void SetSelectedColor(uint32_t selectedColor);
 
-    void SetSelectedRects(const std::vector<RectF>& selectedRects);
+  void SetSelectedRects(const std::vector<RectF> &selectedRects);
 
-    void SetContentRect(const RectF& contentRect)
-    {
-        contentRect_ = contentRect;
-    }
+  void SetContentRect(const RectF &contentRect) { contentRect_ = contentRect; }
 
-    void SetIsClip(bool isClip)
-    {
-        CHECK_NULL_VOID(isClip_);
-        isClip_->Set(isClip);
-    }
+  void SetIsClip(bool isClip) {
+    CHECK_NULL_VOID(isClip_);
+    isClip_->Set(isClip);
+  }
 
-    void SetShowSelect(bool value);
+  void SetShowSelect(bool value);
 
-    std::vector<RectF> GetSelectedRects() const;
+  std::vector<RectF> GetSelectedRects() const;
+
 protected:
-    std::optional<RectF> contentRect_;
-    RefPtr<PropertyBool> showSelect_;
+  std::optional<RectF> contentRect_;
+  RefPtr<PropertyBool> showSelect_;
 
 private:
-    bool IsSelectedRectsChanged(const std::vector<RectF>& selectedRects);
+  bool IsSelectedRectsChanged(const std::vector<RectF> &selectedRects);
 
-    RefPtr<PropertyOffsetF> paintOffset_;
-    RefPtr<PropertyInt> selectedColor_;
-    RefPtr<PropertyBool> changeSelectedRects_;
-    RefPtr<PropertyBool> isClip_;;
-    std::vector<RectF> selectedRects_;
+  RefPtr<PropertyOffsetF> paintOffset_;
+  RefPtr<PropertyInt> selectedColor_;
+  RefPtr<PropertyBool> changeSelectedRects_;
+  RefPtr<PropertyBool> isClip_;
+  ;
+  std::vector<RectF> selectedRects_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(TextOverlayModifier);
+  ACE_DISALLOW_COPY_AND_MOVE(TextOverlayModifier);
 };
 } // namespace OHOS::Ace::NG
 

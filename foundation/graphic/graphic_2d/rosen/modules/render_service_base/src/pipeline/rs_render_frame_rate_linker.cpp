@@ -20,46 +20,38 @@
 
 namespace OHOS {
 namespace Rosen {
-FrameRateLinkerId RSRenderFrameRateLinker::GenerateId()
-{
-    static pid_t pid_ = GetRealPid();
-    static std::atomic<uint32_t> currentId_ = 0;
+FrameRateLinkerId RSRenderFrameRateLinker::GenerateId() {
+  static pid_t pid_ = GetRealPid();
+  static std::atomic<uint32_t> currentId_ = 0;
 
-    auto currentId = currentId_.fetch_add(1, std::memory_order_relaxed);
-    if (currentId == UINT32_MAX) {
-        ROSEN_LOGE("RSRenderFrameRateLinker Id overflow");
-    }
+  auto currentId = currentId_.fetch_add(1, std::memory_order_relaxed);
+  if (currentId == UINT32_MAX) {
+    ROSEN_LOGE("RSRenderFrameRateLinker Id overflow");
+  }
 
-    // concat two 32-bit numbers to one 64-bit number
-    return ((FrameRateLinkerId)pid_ << 32) | (currentId);
+  // concat two 32-bit numbers to one 64-bit number
+  return ((FrameRateLinkerId)pid_ << 32) | (currentId);
 }
 
-RSRenderFrameRateLinker::RSRenderFrameRateLinker(FrameRateLinkerId id) : id_(id) {}
+RSRenderFrameRateLinker::RSRenderFrameRateLinker(FrameRateLinkerId id)
+    : id_(id) {}
 RSRenderFrameRateLinker::RSRenderFrameRateLinker() : id_(GenerateId()) {}
 
-void RSRenderFrameRateLinker::SetExpectedRange(const FrameRateRange& range)
-{
-    expectedRange_ = range;
+void RSRenderFrameRateLinker::SetExpectedRange(const FrameRateRange &range) {
+  expectedRange_ = range;
 }
 
-const FrameRateRange& RSRenderFrameRateLinker::GetExpectedRange() const
-{
-    return expectedRange_;
+const FrameRateRange &RSRenderFrameRateLinker::GetExpectedRange() const {
+  return expectedRange_;
 }
 
-void RSRenderFrameRateLinker::SetFrameRate(uint32_t rate)
-{
-    frameRate_ = rate;
-}
+void RSRenderFrameRateLinker::SetFrameRate(uint32_t rate) { frameRate_ = rate; }
 
-uint32_t RSRenderFrameRateLinker::GetFrameRate() const
-{
-    return frameRate_;
-}
+uint32_t RSRenderFrameRateLinker::GetFrameRate() const { return frameRate_; }
 
-void RSRenderFrameRateLinker::SetAnimatorExpectedFrameRate(int32_t animatorExpectedFrameRate)
-{
-    animatorExpectedFrameRate_ = animatorExpectedFrameRate;
+void RSRenderFrameRateLinker::SetAnimatorExpectedFrameRate(
+    int32_t animatorExpectedFrameRate) {
+  animatorExpectedFrameRate_ = animatorExpectedFrameRate;
 }
 
 } // namespace Rosen

@@ -18,30 +18,29 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectProgress::InspectProgress(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectProgress::InspectProgress(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectProgress::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("type", "horizontal"));
-    attrs_.insert(std::make_pair("focusable", "true"));
-    attrs_.insert(std::make_pair("percent", "0"));
-    attrs_.insert(std::make_pair("secondarypercent", "0"));
-    attrs_.insert(std::make_pair("clockwise", "true"));
+void InspectProgress::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("type", "horizontal"));
+  attrs_.insert(std::make_pair("focusable", "true"));
+  attrs_.insert(std::make_pair("percent", "0"));
+  attrs_.insert(std::make_pair("secondarypercent", "0"));
+  attrs_.insert(std::make_pair("clockwise", "true"));
 
-    // add for the styles
-    DeviceType deviceType = SystemProperties::GetDeviceType();
-    if (deviceType == DeviceType::PHONE) {
-        styles_.insert(std::make_pair("color", "#ff007dff"));
-    } else if (deviceType == DeviceType::TV) {
-        styles_.insert(std::make_pair("color", "#e5ffffff"));
-    } else if (deviceType == DeviceType::WATCH) {
-        styles_.insert(std::make_pair("color", "#ff45a5ff"));
-    }
-    styles_.insert(std::make_pair("stroke-width", "4px"));
-    styles_.erase("background-size");
-    styles_.erase("background-repeat");
-    styles_.erase("background-position");
+  // add for the styles
+  DeviceType deviceType = SystemProperties::GetDeviceType();
+  if (deviceType == DeviceType::PHONE) {
+    styles_.insert(std::make_pair("color", "#ff007dff"));
+  } else if (deviceType == DeviceType::TV) {
+    styles_.insert(std::make_pair("color", "#e5ffffff"));
+  } else if (deviceType == DeviceType::WATCH) {
+    styles_.insert(std::make_pair("color", "#ff45a5ff"));
+  }
+  styles_.insert(std::make_pair("stroke-width", "4px"));
+  styles_.erase("background-size");
+  styles_.erase("background-repeat");
+  styles_.erase("background-position");
 }
 } // namespace OHOS::Ace::Framework

@@ -19,29 +19,29 @@
 
 namespace OHOS {
 namespace Rosen {
-int RSWindowAnimationFinishedCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option)
-{
-    WALOGD("Window animation finished callback on remote request!");
-    int ret = ERR_NONE;
-    if (data.ReadInterfaceToken() != GetDescriptor()) {
-        WALOGE("Failed to check interface token!");
-        return ERR_INVALID_STATE;
-    }
+int RSWindowAnimationFinishedCallbackStub::OnRemoteRequest(
+    uint32_t code, MessageParcel &data, MessageParcel &reply,
+    MessageOption &option) {
+  WALOGD("Window animation finished callback on remote request!");
+  int ret = ERR_NONE;
+  if (data.ReadInterfaceToken() != GetDescriptor()) {
+    WALOGE("Failed to check interface token!");
+    return ERR_INVALID_STATE;
+  }
 
-    switch (code) {
-        case RSIWindowAnimationFinishedCallback::ON_ANIMATION_FINISHED: {
-            OnAnimationFinished();
-            break;
-        }
-        default: {
-            WALOGE("Unknown transaction!");
-            ret = ERR_UNKNOWN_TRANSACTION;
-            break;
-        }
-    }
+  switch (code) {
+  case RSIWindowAnimationFinishedCallback::ON_ANIMATION_FINISHED: {
+    OnAnimationFinished();
+    break;
+  }
+  default: {
+    WALOGE("Unknown transaction!");
+    ret = ERR_UNKNOWN_TRANSACTION;
+    break;
+  }
+  }
 
-    return ret;
+  return ret;
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -26,43 +26,44 @@
 namespace OHOS::Ace {
 
 struct RequestFormInfo {
-    int64_t id = 0;
-    std::string cardName;
-    std::string bundleName;
-    std::string abilityName;
-    std::string moduleName;
-    RefPtr<WantWrap> wantWrap;
-    bool temporary = false;
-    int32_t dimension = -1;
-    bool allowUpdate = true;
-    Dimension width;
-    Dimension height;
-    int32_t renderingMode = 0;
-    uint64_t index = GetNanoseconds();
-    float borderWidth = 0.0f;
-    bool obscuredMode = false;
-    int32_t shape = -1;
+  int64_t id = 0;
+  std::string cardName;
+  std::string bundleName;
+  std::string abilityName;
+  std::string moduleName;
+  RefPtr<WantWrap> wantWrap;
+  bool temporary = false;
+  int32_t dimension = -1;
+  bool allowUpdate = true;
+  Dimension width;
+  Dimension height;
+  int32_t renderingMode = 0;
+  uint64_t index = GetNanoseconds();
+  float borderWidth = 0.0f;
+  bool obscuredMode = false;
+  int32_t shape = -1;
 
-    std::string ToString() const
-    {
-        std::stringstream paramStream;
-        paramStream << bundleName << abilityName << moduleName << cardName << dimension << renderingMode
-            << index << temporary << shape;
-        if (wantWrap) {
-            paramStream << wantWrap->ToString();
-        }
-        return paramStream.str();
+  std::string ToString() const {
+    std::stringstream paramStream;
+    paramStream << bundleName << abilityName << moduleName << cardName
+                << dimension << renderingMode << index << temporary << shape;
+    if (wantWrap) {
+      paramStream << wantWrap->ToString();
     }
+    return paramStream.str();
+  }
 
-    bool operator==(const RequestFormInfo& formInfo) const
-    {
-        return id == formInfo.id && cardName == formInfo.cardName && bundleName == formInfo.bundleName &&
-               abilityName == formInfo.abilityName && moduleName == formInfo.moduleName &&
-               temporary == formInfo.temporary && dimension == formInfo.dimension &&
-               allowUpdate == formInfo.allowUpdate && width == formInfo.width && height == formInfo.height &&
-               renderingMode == formInfo.renderingMode && index == formInfo.index && wantWrap == formInfo.wantWrap &&
-               shape == formInfo.shape;
-    }
+  bool operator==(const RequestFormInfo &formInfo) const {
+    return id == formInfo.id && cardName == formInfo.cardName &&
+           bundleName == formInfo.bundleName &&
+           abilityName == formInfo.abilityName &&
+           moduleName == formInfo.moduleName &&
+           temporary == formInfo.temporary && dimension == formInfo.dimension &&
+           allowUpdate == formInfo.allowUpdate && width == formInfo.width &&
+           height == formInfo.height &&
+           renderingMode == formInfo.renderingMode && index == formInfo.index &&
+           wantWrap == formInfo.wantWrap && shape == formInfo.shape;
+  }
 };
 
 } // namespace OHOS::Ace

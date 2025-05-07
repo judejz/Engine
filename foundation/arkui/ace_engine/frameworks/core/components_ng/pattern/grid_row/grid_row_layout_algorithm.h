@@ -25,49 +25,53 @@
 
 namespace OHOS::Ace::NG {
 struct NewLineOffset {
-    int32_t newLineCount = 0;
-    int32_t offset = 0;
-    int32_t span = 0;
-    float offsetY = 0;
-    std::string ToString()
-    {
-        std::string result = "new line count: ";
-        result += std::to_string(newLineCount);
-        result += " , offset: ";
-        result += std::to_string(offset);
-        result += " , span: ";
-        result += std::to_string(span);
-        result += " , offsetY: ";
-        result += std::to_string(offsetY);
-        return result;
-    }
+  int32_t newLineCount = 0;
+  int32_t offset = 0;
+  int32_t span = 0;
+  float offsetY = 0;
+  std::string ToString() {
+    std::string result = "new line count: ";
+    result += std::to_string(newLineCount);
+    result += " , offset: ";
+    result += std::to_string(offset);
+    result += " , span: ";
+    result += std::to_string(span);
+    result += " , offsetY: ";
+    result += std::to_string(offsetY);
+    return result;
+  }
 };
 
 using ChildrenRow = std::list<std::pair<RefPtr<LayoutWrapper>, NewLineOffset>>;
 class ACE_EXPORT GridRowLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(GridRowLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(GridRowLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    static std::string ConvertSizeTypeToString(V2::GridSizeType sizeType)
-    {
-        auto index = static_cast<int32_t>(sizeType);
-        std::array<const char*, 7> refs { "xs", "sm", "md", "lg", "xl", "xxl", "undefined" }; // 7 types of size
-        return refs[index];
-    }
+  static std::string ConvertSizeTypeToString(V2::GridSizeType sizeType) {
+    auto index = static_cast<int32_t>(sizeType);
+    std::array<const char *, 7> refs{
+        "xs", "sm", "md", "lg", "xl", "xxl", "undefined"}; // 7 types of size
+    return refs[index];
+  }
 
 private:
-    void MeasureSelf(LayoutWrapper* layoutWrapper, float childHeight, float selfHeight);
-    float MeasureChildren(LayoutWrapper* layoutWrapper, double columnUnitWidth, double childHeightLimit,
-        std::pair<double, double>& gutter, V2::GridSizeType sizeType, int32_t columnNum);
-    void CalcCrossAxisAlignment(LayoutWrapper* layoutWrapper,
-        std::list<std::pair<RefPtr<LayoutWrapper>, NewLineOffset>>& row, float currentRowHeight);
-    std::pair<double, double> gutterInDouble_ { 0, 0 };
-    double columnUnitWidth_ = 0;
-    std::list<ChildrenRow> gridColChildrenRows_ {};
-    ChildrenRow gridColChildrenOfOneRow_ {};
+  void MeasureSelf(LayoutWrapper *layoutWrapper, float childHeight,
+                   float selfHeight);
+  float MeasureChildren(LayoutWrapper *layoutWrapper, double columnUnitWidth,
+                        double childHeightLimit,
+                        std::pair<double, double> &gutter,
+                        V2::GridSizeType sizeType, int32_t columnNum);
+  void CalcCrossAxisAlignment(
+      LayoutWrapper *layoutWrapper,
+      std::list<std::pair<RefPtr<LayoutWrapper>, NewLineOffset>> &row,
+      float currentRowHeight);
+  std::pair<double, double> gutterInDouble_{0, 0};
+  double columnUnitWidth_ = 0;
+  std::list<ChildrenRow> gridColChildrenRows_{};
+  ChildrenRow gridColChildrenOfOneRow_{};
 };
 } // namespace OHOS::Ace::NG
 

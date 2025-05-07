@@ -19,9 +19,8 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> MultiComposedComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<MultiComposedElement>(GetId());
+RefPtr<Element> MultiComposedComponent::CreateElement() {
+  return AceType::MakeRefPtr<MultiComposedElement>(GetId());
 }
 
 } // namespace OHOS::Ace

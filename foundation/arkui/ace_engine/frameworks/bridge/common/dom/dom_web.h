@@ -22,22 +22,19 @@
 namespace OHOS::Ace::Framework {
 
 class DOMWeb final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMWeb, DOMNode);
+  DECLARE_ACE_TYPE(DOMWeb, DOMNode);
 
 public:
-    DOMWeb(NodeId nodeId, const std::string& nodeName);
-    ~DOMWeb() override = default;
+  DOMWeb(NodeId nodeId, const std::string &nodeName);
+  ~DOMWeb() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return webChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override { return webChild_; }
 
 protected:
-    void PrepareSpecializedComponent() override;
+  void PrepareSpecializedComponent() override;
 
 private:
-    RefPtr<WebComponent> webChild_;
+  RefPtr<WebComponent> webChild_;
 };
 
 } // namespace OHOS::Ace::Framework

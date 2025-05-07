@@ -22,12 +22,15 @@ namespace OHOS::Ace::Framework {
 
 class DataPanelModelImpl : public OHOS::Ace::DataPanelModel {
 public:
-    void Create(const std::vector<double>& values, double max, int32_t dataPanelType) override;
-    void SetEffect(bool isCloseEffect) override;
-    void SetValueColors(const std::vector<NG::Gradient>& valueColors) override {}
-    void SetTrackBackground(const Color& trackBackgroundColor) override {}
-    void SetStrokeWidth(const Dimension& strokeWidth) override {}
-    void SetShadowOption(const OHOS::Ace::NG::DataPanelShadow& shadowOption) override {}
+  void Create(const std::vector<double> &values, double max,
+              int32_t dataPanelType) override;
+  void SetEffect(bool isCloseEffect) override;
+  void SetValueColors(const std::vector<NG::Gradient> &valueColors) override {}
+  void SetTrackBackground(const Color &trackBackgroundColor) override {}
+  void SetStrokeWidth(const Dimension &strokeWidth) override {}
+  void
+  SetShadowOption(const OHOS::Ace::NG::DataPanelShadow &shadowOption) override {
+  }
 };
 
 } // namespace OHOS::Ace::Framework

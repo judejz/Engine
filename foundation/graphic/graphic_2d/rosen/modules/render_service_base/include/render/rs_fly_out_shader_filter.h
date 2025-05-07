@@ -25,34 +25,37 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSFlyOutShaderFilter : public RSDrawingFilterOriginal {
 public:
-    RSFlyOutShaderFilter(float degree_, uint32_t flyMode_);
-    RSFlyOutShaderFilter(const RSFlyOutShaderFilter&) = delete;
-    RSFlyOutShaderFilter operator=(const RSFlyOutShaderFilter&) = delete;
-    ~RSFlyOutShaderFilter() override;
+  RSFlyOutShaderFilter(float degree_, uint32_t flyMode_);
+  RSFlyOutShaderFilter(const RSFlyOutShaderFilter &) = delete;
+  RSFlyOutShaderFilter operator=(const RSFlyOutShaderFilter &) = delete;
+  ~RSFlyOutShaderFilter() override;
 
-    std::string GetDescription() override;
-    Drawing::Brush GetBrush(const std::shared_ptr<Drawing::Image>& image) const;
-    void DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-        const Drawing::Rect& src, const Drawing::Rect& dst) const override;
-    void PreProcess(std::shared_ptr<Drawing::Image> image) override {};
-    void PostProcess(Drawing::Canvas& canvas) override {};
-    float GetDegree() const;
-    uint32_t GetFlyMode() const;
-    // 12 means anchor points of one patch
-    void CalculateDeformation(std::array<Drawing::Point, 12>& flyUp,
-        std::array<Drawing::Point, 12>& flyDown, const float deformWidth, const float deformHeight) const;
+  std::string GetDescription() override;
+  Drawing::Brush GetBrush(const std::shared_ptr<Drawing::Image> &image) const;
+  void DrawImageRect(Drawing::Canvas &canvas,
+                     const std::shared_ptr<Drawing::Image> &image,
+                     const Drawing::Rect &src,
+                     const Drawing::Rect &dst) const override;
+  void PreProcess(std::shared_ptr<Drawing::Image> image) override{};
+  void PostProcess(Drawing::Canvas &canvas) override{};
+  float GetDegree() const;
+  uint32_t GetFlyMode() const;
+  // 12 means anchor points of one patch
+  void CalculateDeformation(std::array<Drawing::Point, 12> &flyUp,
+                            std::array<Drawing::Point, 12> &flyDown,
+                            const float deformWidth,
+                            const float deformHeight) const;
 
-    std::shared_ptr<RSDrawingFilterOriginal> Compose(
-        const std::shared_ptr<RSDrawingFilterOriginal>& other) const override
-    {
-        return nullptr;
-    }
+  std::shared_ptr<RSDrawingFilterOriginal> Compose(
+      const std::shared_ptr<RSDrawingFilterOriginal> &other) const override {
+    return nullptr;
+  }
 
 private:
-    float degree_ = 0.0f;
-    uint32_t flyMode_ = 0;
+  float degree_ = 0.0f;
+  uint32_t flyMode_ = 0;
 
-    friend class RSMarshallingHelper;
+  friend class RSMarshallingHelper;
 };
 } // namespace Rosen
 } // namespace OHOS

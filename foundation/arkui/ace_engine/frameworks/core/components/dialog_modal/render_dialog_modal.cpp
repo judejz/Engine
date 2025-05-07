@@ -34,226 +34,231 @@ constexpr double MAX_HEIGHT_PERCENT = 0.8;
 
 } // namespace
 
-RefPtr<RenderNode> RenderDialogModal::Create()
-{
-    return AceType::MakeRefPtr<RenderDialogModal>();
+RefPtr<RenderNode> RenderDialogModal::Create() {
+  return AceType::MakeRefPtr<RenderDialogModal>();
 }
 
-void RenderDialogModal::Update(const RefPtr<Component>& component)
-{
-    if (!controller_) {
-        controller_ = CREATE_ANIMATOR(GetContext());
-    }
-    MarkNeedLayout();
+void RenderDialogModal::Update(const RefPtr<Component> &component) {
+  if (!controller_) {
+    controller_ = CREATE_ANIMATOR(GetContext());
+  }
+  MarkNeedLayout();
 }
 
-void RenderDialogModal::PerformLayout()
-{
-    auto child = GetFirstChild();
-    if (!child) {
-        LOGE("Child is null!");
-        return;
-    }
-    auto statusBarPx = NormalizeToPx(Dimension(statusBarHeight_, DimensionUnit::VP));
-    auto navigationBarPx = NormalizeToPx(Dimension(navigationBarHeight_, DimensionUnit::VP));
-    auto innerLayoutParam = GetLayoutParam();
-    auto maxSize = GetLayoutParam().GetMaxSize();
-    bool exceeds = false;
-    double dialogHeight = maxSize.Height() * MAX_HEIGHT_PERCENT + NormalizeToPx(BG_MARGIN) * 2;
-    if (dialogHeight + statusBarPx + navigationBarPx > maxSize.Height()) {
-        // exceeds total height.
-        exceeds = true;
-        dialogHeight = maxSize.Height() - navigationBarPx - NormalizeToPx(BG_MARGIN);
-    }
-    maxSize.SetHeight(dialogHeight);
-    // Layout as max as possible.
-    innerLayoutParam.SetMaxSize(maxSize);
-    innerLayoutParam.SetMinSize(Size(maxSize.Width(), innerLayoutParam.GetMinSize().Height()));
-    viewPort_.SetHeight(maxSize.Height() - NormalizeToPx(BG_MARGIN) * 2);
-    viewPort_.SetWidth(maxSize.Width() - NormalizeToPx(BG_MARGIN) * 2);
-    child->Layout(innerLayoutParam);
-    auto childY = GetLayoutParam().GetMaxSize().Height() - navigationBarPx - maxSize.Height();
-    child->SetPosition(Offset(0.0, childY));
-    Size selfSize;
-    if (!exceeds) {
-        selfSize = Size(GetLayoutParam().GetMaxSize().Width(),
-            GetLayoutParam().GetMaxSize().Height() - statusBarPx - navigationBarPx);
-    } else {
-        selfSize = Size(GetLayoutParam().GetMaxSize().Width(),
-                        dialogHeight - statusBarPx);
-    }
-    SetLayoutSize(selfSize);
-    PerformClip();
-    if (notify_) {
-        decltype(notify_) notify = std::move(notify_);
-        notify();
-    }
+void RenderDialogModal::PerformLayout() {
+  auto child = GetFirstChild();
+  if (!child) {
+    LOGE("Child is null!");
+    return;
+  }
+  auto statusBarPx =
+      NormalizeToPx(Dimension(statusBarHeight_, DimensionUnit::VP));
+  auto navigationBarPx =
+      NormalizeToPx(Dimension(navigationBarHeight_, DimensionUnit::VP));
+  auto innerLayoutParam = GetLayoutParam();
+  auto maxSize = GetLayoutParam().GetMaxSize();
+  bool exceeds = false;
+  double dialogHeight =
+      maxSize.Height() * MAX_HEIGHT_PERCENT + NormalizeToPx(BG_MARGIN) * 2;
+  if (dialogHeight + statusBarPx + navigationBarPx > maxSize.Height()) {
+    // exceeds total height.
+    exceeds = true;
+    dialogHeight =
+        maxSize.Height() - navigationBarPx - NormalizeToPx(BG_MARGIN);
+  }
+  maxSize.SetHeight(dialogHeight);
+  // Layout as max as possible.
+  innerLayoutParam.SetMaxSize(maxSize);
+  innerLayoutParam.SetMinSize(
+      Size(maxSize.Width(), innerLayoutParam.GetMinSize().Height()));
+  viewPort_.SetHeight(maxSize.Height() - NormalizeToPx(BG_MARGIN) * 2);
+  viewPort_.SetWidth(maxSize.Width() - NormalizeToPx(BG_MARGIN) * 2);
+  child->Layout(innerLayoutParam);
+  auto childY = GetLayoutParam().GetMaxSize().Height() - navigationBarPx -
+                maxSize.Height();
+  child->SetPosition(Offset(0.0, childY));
+  Size selfSize;
+  if (!exceeds) {
+    selfSize = Size(GetLayoutParam().GetMaxSize().Width(),
+                    GetLayoutParam().GetMaxSize().Height() - statusBarPx -
+                        navigationBarPx);
+  } else {
+    selfSize =
+        Size(GetLayoutParam().GetMaxSize().Width(), dialogHeight - statusBarPx);
+  }
+  SetLayoutSize(selfSize);
+  PerformClip();
+  if (notify_) {
+    decltype(notify_) notify = std::move(notify_);
+    notify();
+  }
 }
 
-void RenderDialogModal::UpdateSystemBarHeight(double statusBar, double navigationBar)
-{
-    statusBarHeight_ = statusBar;
-    double delta = NormalizeToPx(Dimension(navigationBar - navigationBarHeight_, DimensionUnit::VP));
-    navigationBarHeight_ = navigationBar;
-    MovePage(delta);
-    MarkNeedLayout();
+void RenderDialogModal::UpdateSystemBarHeight(double statusBar,
+                                              double navigationBar) {
+  statusBarHeight_ = statusBar;
+  double delta = NormalizeToPx(
+      Dimension(navigationBar - navigationBarHeight_, DimensionUnit::VP));
+  navigationBarHeight_ = navigationBar;
+  MovePage(delta);
+  MarkNeedLayout();
 }
 
-void RenderDialogModal::AnimateTo(double pageHeight, bool reverse)
-{
-    animateTargetHeight_ = pageHeight;
-    animatingPush_ = !reverse;
-    if (controller_->IsRunning()) {
-        controller_->Stop();
-        lastAnimateFrame_ = false;
-    }
-    controller_->ClearInterpolators();
-    controller_->ClearAllListeners();
-    auto clip = GetRenderClip();
-    if (!clip) {
-        LOGE("AnimateTo failed. render clip is null.");
-        EventReport::SendRenderException(RenderExcepType::CLIP_ERR);
-        return;
-    }
-    double from = clip->GetHeight();
-    auto keyframeFrom = AceType::MakeRefPtr<Keyframe<double>>(0.0, reverse ? pageHeight : from);
-    auto keyframeTo = AceType::MakeRefPtr<Keyframe<double>>(1.0, reverse ? from : pageHeight);
-    auto heightAnimation = AceType::MakeRefPtr<KeyframeAnimation<double>>();
-    heightAnimation->AddKeyframe(keyframeFrom);
-    heightAnimation->AddKeyframe(keyframeTo);
-    heightAnimation->SetCurve(Curves::FRICTION);
+void RenderDialogModal::AnimateTo(double pageHeight, bool reverse) {
+  animateTargetHeight_ = pageHeight;
+  animatingPush_ = !reverse;
+  if (controller_->IsRunning()) {
+    controller_->Stop();
+    lastAnimateFrame_ = false;
+  }
+  controller_->ClearInterpolators();
+  controller_->ClearAllListeners();
+  auto clip = GetRenderClip();
+  if (!clip) {
+    LOGE("AnimateTo failed. render clip is null.");
+    EventReport::SendRenderException(RenderExcepType::CLIP_ERR);
+    return;
+  }
+  double from = clip->GetHeight();
+  auto keyframeFrom =
+      AceType::MakeRefPtr<Keyframe<double>>(0.0, reverse ? pageHeight : from);
+  auto keyframeTo =
+      AceType::MakeRefPtr<Keyframe<double>>(1.0, reverse ? from : pageHeight);
+  auto heightAnimation = AceType::MakeRefPtr<KeyframeAnimation<double>>();
+  heightAnimation->AddKeyframe(keyframeFrom);
+  heightAnimation->AddKeyframe(keyframeTo);
+  heightAnimation->SetCurve(Curves::FRICTION);
 
-    heightAnimation->AddListener([weak = AceType::WeakClaim(this)](const double& height) {
+  heightAnimation->AddListener(
+      [weak = AceType::WeakClaim(this)](const double &height) {
         auto dialogModal = weak.Upgrade();
         if (!dialogModal) {
-            LOGE("Semi modal is null.");
-            return;
+          LOGE("Semi modal is null.");
+          return;
         }
         if (LessNotEqual(height, 0.0)) {
-            LOGE("Height less than zero, do not animate it.");
-            return;
+          LOGE("Height less than zero, do not animate it.");
+          return;
         }
         dialogModal->animatingPageHeight_ = height;
         dialogModal->MarkNeedLayout();
-    });
-    controller_->AddInterpolator(heightAnimation);
-    controller_->SetDuration(TRANSITION_DURATION);
-    controller_->SetFillMode(FillMode::FORWARDS);
-    if (reverse) {
-        controller_->Backward();
-    } else {
-        controller_->Forward();
+      });
+  controller_->AddInterpolator(heightAnimation);
+  controller_->SetDuration(TRANSITION_DURATION);
+  controller_->SetFillMode(FillMode::FORWARDS);
+  if (reverse) {
+    controller_->Backward();
+  } else {
+    controller_->Forward();
+  }
+  controller_->AddStopListener([weak = AceType::WeakClaim(this)]() {
+    auto dialog = weak.Upgrade();
+    if (!dialog) {
+      return;
     }
-    controller_->AddStopListener([weak = AceType::WeakClaim(this)]() {
-        auto dialog = weak.Upgrade();
-        if (!dialog) {
-            return;
-        }
-        dialog->lastAnimateFrame_ = true;
-    });
+    dialog->lastAnimateFrame_ = true;
+  });
 }
 
-Size RenderDialogModal::GetTopPageLayoutSize() const
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("Get Top page layout Size failed. context is null");
-        return Size();
-    }
-    auto stage = context->GetStageElement();
-    if (!stage) {
-        LOGE("Get Top page layout Size failed. stage is null");
-        return Size();
-    }
-    auto topPage = stage->GetLastChild();
-    if (!topPage) {
-        LOGE("Get Top page layout Size failed. topPage is null");
-        return Size();
-    }
-    auto render = topPage->GetRenderNode();
-    if (!render) {
-        LOGE("Get Top page layout Size failed. render is null");
-        return Size();
-    }
-    return render->GetLayoutSize();
+Size RenderDialogModal::GetTopPageLayoutSize() const {
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("Get Top page layout Size failed. context is null");
+    return Size();
+  }
+  auto stage = context->GetStageElement();
+  if (!stage) {
+    LOGE("Get Top page layout Size failed. stage is null");
+    return Size();
+  }
+  auto topPage = stage->GetLastChild();
+  if (!topPage) {
+    LOGE("Get Top page layout Size failed. topPage is null");
+    return Size();
+  }
+  auto render = topPage->GetRenderNode();
+  if (!render) {
+    LOGE("Get Top page layout Size failed. render is null");
+    return Size();
+  }
+  return render->GetLayoutSize();
 }
 
-bool RenderDialogModal::CanRouterPage() const
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("Query can router page failed. context is null.");
-        return false;
-    }
-    auto stage = context->GetStageElement();
-    if (!stage) {
-        LOGE("Query can router page failed. stage is null.");
-        return false;
-    }
-    return stage->CanRouterPage();
+bool RenderDialogModal::CanRouterPage() const {
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("Query can router page failed. context is null.");
+    return false;
+  }
+  auto stage = context->GetStageElement();
+  if (!stage) {
+    LOGE("Query can router page failed. stage is null.");
+    return false;
+  }
+  return stage->CanRouterPage();
 }
 
-void RenderDialogModal::PerformClip()
-{
-    auto clip = GetRenderClip();
-    if (!clip) {
-        LOGE("Perform build failed. render clip is null");
-        EventReport::SendRenderException(RenderExcepType::CLIP_ERR);
-        return;
+void RenderDialogModal::PerformClip() {
+  auto clip = GetRenderClip();
+  if (!clip) {
+    LOGE("Perform build failed. render clip is null");
+    EventReport::SendRenderException(RenderExcepType::CLIP_ERR);
+    return;
+  }
+  double pageHeight = 0.0;
+  if (IsAnimating()) {
+    pageHeight = animatingPageHeight_;
+    if (!NearEqual(GetTopPageLayoutSize().Height(), animateTargetHeight_) &&
+        animatingPush_) {
+      // Page height has changed during push page animation, change animation
+      // target height.
+      AnimateTo(GetTopPageLayoutSize().Height(), false);
     }
-    double pageHeight = 0.0;
-    if (IsAnimating()) {
-        pageHeight = animatingPageHeight_;
-        if (!NearEqual(GetTopPageLayoutSize().Height(), animateTargetHeight_) && animatingPush_) {
-            // Page height has changed during push page animation, change animation target height.
-            AnimateTo(GetTopPageLayoutSize().Height(), false);
-        }
-        lastAnimateFrame_ = false;
-    } else {
-        if (!CanRouterPage()) {
-            return;
-        }
-        pageHeight = GetTopPageLayoutSize().Height();
+    lastAnimateFrame_ = false;
+  } else {
+    if (!CanRouterPage()) {
+      return;
     }
-    clip->SetOffsetY(clip->GetLayoutSize().Height() - pageHeight);
-    clip->SetHeight(pageHeight);
-    clip->MarkNeedRender();
+    pageHeight = GetTopPageLayoutSize().Height();
+  }
+  clip->SetOffsetY(clip->GetLayoutSize().Height() - pageHeight);
+  clip->SetHeight(pageHeight);
+  clip->MarkNeedRender();
 }
 
-RefPtr<RenderClip> RenderDialogModal::GetRenderClip() const
-{
-    auto transform = GetFirstChild();
-    if (!transform) {
-        LOGE("Get Clip Render failed. transform is null.");
-        return nullptr;
-    }
-    auto display = transform->GetFirstChild();
-    if (!display) {
-        LOGE("Get Clip Render failed. transform is null.");
-        return nullptr;
-    }
-    auto box = display->GetFirstChild();
-    if (!box) {
-        LOGE("Get Clip Render failed. box is null.");
-        return nullptr;
-    }
-    return AceType::DynamicCast<RenderClip>(box->GetFirstChild());
+RefPtr<RenderClip> RenderDialogModal::GetRenderClip() const {
+  auto transform = GetFirstChild();
+  if (!transform) {
+    LOGE("Get Clip Render failed. transform is null.");
+    return nullptr;
+  }
+  auto display = transform->GetFirstChild();
+  if (!display) {
+    LOGE("Get Clip Render failed. transform is null.");
+    return nullptr;
+  }
+  auto box = display->GetFirstChild();
+  if (!box) {
+    LOGE("Get Clip Render failed. box is null.");
+    return nullptr;
+  }
+  return AceType::DynamicCast<RenderClip>(box->GetFirstChild());
 }
 
-void RenderDialogModal::MovePage(double delta)
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("Move failed, context is null");
-        return;
-    }
-    auto clip = GetRenderClip();
-    if (!clip) {
-        LOGE("Move failed, clip is null");
-        return;
-    }
-    double newHeight = clip->GetGlobalOffset().GetY() + clip->GetPaintRect().Height() - delta;
-    context->MovePage(Offset(clip->GetPaintRect().Width(), newHeight), delta);
+void RenderDialogModal::MovePage(double delta) {
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("Move failed, context is null");
+    return;
+  }
+  auto clip = GetRenderClip();
+  if (!clip) {
+    LOGE("Move failed, clip is null");
+    return;
+  }
+  double newHeight =
+      clip->GetGlobalOffset().GetY() + clip->GetPaintRect().Height() - delta;
+  context->MovePage(Offset(clip->GetPaintRect().Width(), newHeight), delta);
 }
 
 } // namespace OHOS::Ace

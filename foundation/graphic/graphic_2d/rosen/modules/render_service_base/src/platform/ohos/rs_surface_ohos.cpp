@@ -13,48 +13,35 @@
  * limitations under the License.
  */
 
-#include "rs_surface_frame_ohos.h"
 #include "rs_surface_ohos.h"
+#include "rs_surface_frame_ohos.h"
 namespace OHOS {
 namespace Rosen {
-RenderContext* RSSurfaceOhos::GetRenderContext()
-{
-    return context_;
+RenderContext *RSSurfaceOhos::GetRenderContext() { return context_; }
+
+void RSSurfaceOhos::SetRenderContext(RenderContext *context) {
+  context_ = context;
 }
 
-void RSSurfaceOhos::SetRenderContext(RenderContext* context)
-{
-    context_ = context;
+void RSSurfaceOhos::SetColorSpace(GraphicColorGamut colorSpace) {
+  colorSpace_ = colorSpace;
 }
 
-void RSSurfaceOhos::SetColorSpace(GraphicColorGamut colorSpace)
-{
-    colorSpace_ = colorSpace;
+GraphicColorGamut RSSurfaceOhos::GetColorSpace() const { return colorSpace_; }
+
+uint32_t RSSurfaceOhos::GetQueueSize() const {
+  if (producer_ == nullptr) {
+    return 0;
+  }
+  return producer_->GetQueueSize();
 }
 
-GraphicColorGamut RSSurfaceOhos::GetColorSpace() const
-{
-    return colorSpace_;
+void RSSurfaceOhos::ClearAllBuffer() {
+  if (producer_ != nullptr) {
+    producer_->Disconnect();
+  }
 }
 
-uint32_t RSSurfaceOhos::GetQueueSize() const
-{
-    if (producer_ == nullptr) {
-        return 0;
-    }
-    return producer_->GetQueueSize();
-}
-
-void RSSurfaceOhos::ClearAllBuffer()
-{
-    if (producer_ != nullptr) {
-        producer_->Disconnect();
-    }
-}
-
-void RSSurfaceOhos::SetTimeOut(int32_t timeOut)
-{
-    timeOut_ = timeOut;
-}
+void RSSurfaceOhos::SetTimeOut(int32_t timeOut) { timeOut_ = timeOut; }
 } // namespace Rosen
 } // namespace OHOS

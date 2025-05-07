@@ -27,14 +27,14 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetCommonEventTest : public EventFwk::CommonEventSubscriber {
 public:
-    explicit NetCommonEventTest(const EventFwk::CommonEventSubscribeInfo &sp);
-    ~NetCommonEventTest();
+  explicit NetCommonEventTest(const EventFwk::CommonEventSubscribeInfo &sp);
+  ~NetCommonEventTest();
 
-    void OnReceiveEvent(const EventFwk::CommonEventData &eventData) override;
+  void OnReceiveEvent(const EventFwk::CommonEventData &eventData) override;
 
 private:
-    std::mutex mutex_;
-    std::condition_variable cv_;
+  std::mutex mutex_;
+  std::condition_variable cv_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

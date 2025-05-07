@@ -26,61 +26,38 @@ namespace Rosen {
 
 class RSC_EXPORT RSMotionPathOption {
 public:
-    RSMotionPathOption(const std::string& path) : path_(path) {}
+  RSMotionPathOption(const std::string &path) : path_(path) {}
 
-    virtual ~RSMotionPathOption() = default;
+  virtual ~RSMotionPathOption() = default;
 
-    std::string GetPath() const
-    {
-        return path_;
-    }
+  std::string GetPath() const { return path_; }
 
-    void SetBeginFraction(float beginFraction)
-    {
-        beginFraction_ = beginFraction;
-    }
+  void SetBeginFraction(float beginFraction) { beginFraction_ = beginFraction; }
 
-    float GetBeginFraction() const
-    {
-        return beginFraction_;
-    }
+  float GetBeginFraction() const { return beginFraction_; }
 
-    void SetEndFraction(float endFraction)
-    {
-        endFraction_ = endFraction;
-    }
+  void SetEndFraction(float endFraction) { endFraction_ = endFraction; }
 
-    float GetEndFraction() const
-    {
-        return endFraction_;
-    }
+  float GetEndFraction() const { return endFraction_; }
 
-    void SetRotationMode(const RotationMode& rotationMode)
-    {
-        rotationMode_ = rotationMode;
-    }
+  void SetRotationMode(const RotationMode &rotationMode) {
+    rotationMode_ = rotationMode;
+  }
 
-    RotationMode GetRotationMode() const
-    {
-        return rotationMode_;
-    }
+  RotationMode GetRotationMode() const { return rotationMode_; }
 
-    void SetPathNeedAddOrigin(bool pathNeedOrigin)
-    {
-        pathNeedOrigin_ = pathNeedOrigin;
-    }
+  void SetPathNeedAddOrigin(bool pathNeedOrigin) {
+    pathNeedOrigin_ = pathNeedOrigin;
+  }
 
-    bool GetPathNeedAddOrigin()
-    {
-        return pathNeedOrigin_;
-    }
+  bool GetPathNeedAddOrigin() { return pathNeedOrigin_; }
 
 private:
-    std::string path_;
-    float beginFraction_ { FRACTION_MIN };
-    float endFraction_ { FRACTION_MAX };
-    bool pathNeedOrigin_ { true };
-    RotationMode rotationMode_ { RotationMode::ROTATE_NONE };
+  std::string path_;
+  float beginFraction_{FRACTION_MIN};
+  float endFraction_{FRACTION_MAX};
+  bool pathNeedOrigin_{true};
+  RotationMode rotationMode_{RotationMode::ROTATE_NONE};
 };
 } // namespace Rosen
 } // namespace OHOS

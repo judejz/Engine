@@ -21,17 +21,17 @@
 
 namespace OHOS::Ace::NG {
 class TextPickerRowAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(TextPickerRowAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(TextPickerRowAccessibilityProperty, AccessibilityProperty);
 
 public:
-    TextPickerRowAccessibilityProperty() = default;
+  TextPickerRowAccessibilityProperty() = default;
 
-    ~TextPickerRowAccessibilityProperty() override = default;
+  ~TextPickerRowAccessibilityProperty() override = default;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(TextPickerRowAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(TextPickerRowAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

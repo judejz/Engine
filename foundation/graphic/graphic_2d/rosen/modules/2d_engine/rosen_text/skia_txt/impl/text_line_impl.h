@@ -28,24 +28,25 @@ namespace Rosen {
 namespace SPText {
 class TextLineImpl : public TextLineBase {
 public:
-    TextLineImpl(std::unique_ptr<skia::textlayout::TextLineBase> textLineBase, const std::vector<PaintRecord>& paints);
+  TextLineImpl(std::unique_ptr<skia::textlayout::TextLineBase> textLineBase,
+               const std::vector<PaintRecord> &paints);
 
-    virtual ~TextLineImpl() = default;
+  virtual ~TextLineImpl() = default;
 
-    size_t GetGlyphCount() const override;
+  size_t GetGlyphCount() const override;
 
-    std::vector<std::unique_ptr<Run>> GetGlyphRuns() const override;
+  std::vector<std::unique_ptr<Run>> GetGlyphRuns() const override;
 
-    Range<size_t> GetTextRange() const override;
+  Range<size_t> GetTextRange() const override;
 
-    void Paint(Drawing::Canvas *canvas, double x, double y) override;
+  void Paint(Drawing::Canvas *canvas, double x, double y) override;
 
 private:
-    std::unique_ptr<skia::textlayout::TextLineBase> textLineBase_;
-    const std::vector<PaintRecord>& paints_;
+  std::unique_ptr<skia::textlayout::TextLineBase> textLineBase_;
+  const std::vector<PaintRecord> &paints_;
 };
-} // namepsace SPText
-} // namepsace Rosen
-} // namepsace OHOS
+} // namespace SPText
+} // namespace Rosen
+} // namespace OHOS
 
 #endif // ROSEN_MODULES_SPTEXT_TEXTLINE_IMPL_H

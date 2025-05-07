@@ -20,47 +20,54 @@
 #include <string>
 #include <vector>
 
-#include "singleton.h"
-#include "refbase.h"
-#include "ffrt.h"
 #include "event_handler.h"
+#include "ffrt.h"
 #include "i_net_factoryreset_callback.h"
+#include "refbase.h"
+#include "singleton.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
 class NetFactoryResetCallback : public RefBase {
 
 public:
-    NetFactoryResetCallback();
-    ~NetFactoryResetCallback() {}
-    /**
-     * Register net factory reset callback.
-     * @param callback Interface type pointer.
-     * @return int32_t Returns 0 success. Otherwise fail, {@link NetConnResultCode}.
-     */
-    int32_t RegisterNetFactoryResetCallbackAsync(const sptr<INetFactoryResetCallback> &callback);
+  NetFactoryResetCallback();
+  ~NetFactoryResetCallback() {}
+  /**
+   * Register net factory reset callback.
+   * @param callback Interface type pointer.
+   * @return int32_t Returns 0 success. Otherwise fail, {@link
+   * NetConnResultCode}.
+   */
+  int32_t RegisterNetFactoryResetCallbackAsync(
+      const sptr<INetFactoryResetCallback> &callback);
 
-    /**
-     * Unregister net factory reset callback.
-     * @param callback Interface type pointer.
-     * @return int32_t Returns 0 success. Otherwise fail, {@link NetConnResultCode}.
-     */
-    int32_t UnregisterNetFactoryResetCallbackAsync(const sptr<INetFactoryResetCallback> &callback);
+  /**
+   * Unregister net factory reset callback.
+   * @param callback Interface type pointer.
+   * @return int32_t Returns 0 success. Otherwise fail, {@link
+   * NetConnResultCode}.
+   */
+  int32_t UnregisterNetFactoryResetCallbackAsync(
+      const sptr<INetFactoryResetCallback> &callback);
 
-    /**
-     * Notify network factory reset.
-     * @return int32_t Returns 0 success. Otherwise fail, {@link NetConnResultCode}.
-     */
-    int32_t NotifyNetFactoryResetAsync();
+  /**
+   * Notify network factory reset.
+   * @return int32_t Returns 0 success. Otherwise fail, {@link
+   * NetConnResultCode}.
+   */
+  int32_t NotifyNetFactoryResetAsync();
 
 private:
-    int32_t RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback> &callback);
-    int32_t UnregisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback> &callback);
-    int32_t NotifyNetFactoryReset();
+  int32_t RegisterNetFactoryResetCallback(
+      const sptr<INetFactoryResetCallback> &callback);
+  int32_t UnregisterNetFactoryResetCallback(
+      const sptr<INetFactoryResetCallback> &callback);
+  int32_t NotifyNetFactoryReset();
 
 private:
-    std::vector<sptr<INetFactoryResetCallback>> callbacks_;
-    std::shared_ptr<ffrt::queue> factoryResetCallFfrtQueue_ = nullptr;
+  std::vector<sptr<INetFactoryResetCallback>> callbacks_;
+  std::shared_ptr<ffrt::queue> factoryResetCallFfrtQueue_ = nullptr;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

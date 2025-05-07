@@ -22,44 +22,40 @@
 
 namespace OHOS::Ace {
 class RenderPlugin : public RenderSubContainer {
-    DECLARE_ACE_TYPE(RenderPlugin, RenderSubContainer);
+  DECLARE_ACE_TYPE(RenderPlugin, RenderSubContainer);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    ~RenderPlugin() override = default;
+  ~RenderPlugin() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 
-    virtual std::unique_ptr<DrawDelegate> GetDrawDelegate()
-    {
-        return nullptr;
+  virtual std::unique_ptr<DrawDelegate> GetDrawDelegate() { return nullptr; }
+  virtual void RemoveChildren() {}
+
+  void SetPluginSubContainer(const WeakPtr<PluginSubContainer> &container) {
+    pluginContainer_ = container;
+  }
+
+  RefPtr<PipelineBase> GetSubPipelineContext() override {
+    auto context = pluginContainer_.Upgrade();
+    if (context) {
+      return context->GetPipelineContext();
     }
-    virtual void RemoveChildren() {}
+    return nullptr;
+  }
 
-    void SetPluginSubContainer(const WeakPtr<PluginSubContainer>& container)
-    {
-        pluginContainer_ = container;
-    }
-
-    RefPtr<PipelineBase> GetSubPipelineContext() override
-    {
-        auto context = pluginContainer_.Upgrade();
-        if (context) {
-            return context->GetPipelineContext();
-        }
-        return nullptr;
-    }
-
-    bool TouchTest(const Point& globalPoint, const Point& parentLocalPoint, const TouchRestrict& touchRestrict,
-        TouchTestResult& result) override;
+  bool TouchTest(const Point &globalPoint, const Point &parentLocalPoint,
+                 const TouchRestrict &touchRestrict,
+                 TouchTestResult &result) override;
 
 private:
-    Dimension rootWidth_ = 0.0_vp;
-    Dimension rootHeight_ = 0.0_vp;
-    Size drawSize_;
-    WeakPtr<PluginSubContainer> pluginContainer_;
+  Dimension rootWidth_ = 0.0_vp;
+  Dimension rootHeight_ = 0.0_vp;
+  Size drawSize_;
+  WeakPtr<PluginSubContainer> pluginContainer_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PLUGIN_RENDER_PLUGIN_H

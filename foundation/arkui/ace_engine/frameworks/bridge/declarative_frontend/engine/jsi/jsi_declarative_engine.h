@@ -40,487 +40,507 @@
 namespace OHOS::Ace::Framework {
 
 struct NamedRouterProperty {
-    panda::Global<panda::FunctionRef> pageGenerator;
-    std::string bundleName;
-    std::string moduleName;
-    std::string pagePath;
+  panda::Global<panda::FunctionRef> pageGenerator;
+  std::string bundleName;
+  std::string moduleName;
+  std::string pagePath;
 };
 
-class JsiDeclarativeEngineInstance final : public AceType, public JsEngineInstance {
-    DECLARE_ACE_TYPE(JsiDeclarativeEngineInstance, AceType)
+class JsiDeclarativeEngineInstance final : public AceType,
+                                           public JsEngineInstance {
+  DECLARE_ACE_TYPE(JsiDeclarativeEngineInstance, AceType)
 public:
-    explicit JsiDeclarativeEngineInstance(const RefPtr<FrontendDelegate>& delegate) : frontendDelegate_(delegate) {}
-    ~JsiDeclarativeEngineInstance() override;
+  explicit JsiDeclarativeEngineInstance(
+      const RefPtr<FrontendDelegate> &delegate)
+      : frontendDelegate_(delegate) {}
+  ~JsiDeclarativeEngineInstance() override;
 
-    void FlushCommandBuffer(void* context, const std::string& command) override;
+  void FlushCommandBuffer(void *context, const std::string &command) override;
 
-    bool InitJsEnv(bool debuggerMode, const std::unordered_map<std::string, void*>& extraNativeObject,
-        const shared_ptr<JsRuntime>& runtime = nullptr);
-    void InitJsObject();
-    
-    bool FireJsEvent(const std::string& eventStr);
+  bool
+  InitJsEnv(bool debuggerMode,
+            const std::unordered_map<std::string, void *> &extraNativeObject,
+            const shared_ptr<JsRuntime> &runtime = nullptr);
+  void InitJsObject();
 
-    // add Console object to worker
-    void InitConsoleModule(ArkNativeEngine* engine);
+  bool FireJsEvent(const std::string &eventStr);
 
-    static void RootViewHandle(panda::Local<panda::ObjectRef> value);
-    void DestroyRootViewHandle(int32_t pageId);
-    void DestroyAllRootViewHandle();
-    void FlushReload();
-    napi_value GetContextValue();
-    napi_value GetFrameNodeValueByNodeId(int32_t nodeId);
+  // add Console object to worker
+  void InitConsoleModule(ArkNativeEngine *engine);
 
-    static std::unique_ptr<JsonValue> GetI18nStringResource(
-        const std::string& targetStringKey, const std::string& targetStringValue);
-    static std::string GetMediaResource(const std::string& targetFileName);
+  static void RootViewHandle(panda::Local<panda::ObjectRef> value);
+  void DestroyRootViewHandle(int32_t pageId);
+  void DestroyAllRootViewHandle();
+  void FlushReload();
+  napi_value GetContextValue();
+  napi_value GetFrameNodeValueByNodeId(int32_t nodeId);
 
-    static RefPtr<JsAcePage> GetRunningPage(int32_t instanceId);
-    static RefPtr<JsAcePage> GetStagingPage(int32_t instanceId);
-    static shared_ptr<JsRuntime> GetCurrentRuntime();
-    static void PostJsTask(const shared_ptr<JsRuntime>&, std::function<void()>&& task, const std::string& name);
-    static void TriggerPageUpdate(const shared_ptr<JsRuntime>&);
-    static RefPtr<PipelineBase> GetPipelineContext(const shared_ptr<JsRuntime>& runtime);
-    static void PreloadAceModule(void* runtime);
-    static void PreloadAceModuleWorker(void* runtime);
+  static std::unique_ptr<JsonValue>
+  GetI18nStringResource(const std::string &targetStringKey,
+                        const std::string &targetStringValue);
+  static std::string GetMediaResource(const std::string &targetFileName);
 
-    WeakPtr<JsMessageDispatcher> GetJsMessageDispatcher() const
-    {
-        return dispatcher_;
-    }
+  static RefPtr<JsAcePage> GetRunningPage(int32_t instanceId);
+  static RefPtr<JsAcePage> GetStagingPage(int32_t instanceId);
+  static shared_ptr<JsRuntime> GetCurrentRuntime();
+  static void PostJsTask(const shared_ptr<JsRuntime> &,
+                         std::function<void()> &&task, const std::string &name);
+  static void TriggerPageUpdate(const shared_ptr<JsRuntime> &);
+  static RefPtr<PipelineBase>
+  GetPipelineContext(const shared_ptr<JsRuntime> &runtime);
+  static void PreloadAceModule(void *runtime);
+  static void PreloadAceModuleWorker(void *runtime);
 
-    void SetRunningPage(const RefPtr<JsAcePage>& page)
-    {
-        std::lock_guard<std::mutex> lock(mutex_);
-        runningPage_ = page;
-    }
+  WeakPtr<JsMessageDispatcher> GetJsMessageDispatcher() const {
+    return dispatcher_;
+  }
 
-    RefPtr<JsAcePage> GetRunningPage() const
-    {
-        std::lock_guard<std::mutex> lock(mutex_);
-        return runningPage_;
-    }
+  void SetRunningPage(const RefPtr<JsAcePage> &page) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    runningPage_ = page;
+  }
 
-    void SetStagingPage(const RefPtr<JsAcePage>& page)
-    {
-        std::lock_guard<std::mutex> lock(mutex_);
-        stagingPage_ = page;
-    }
+  RefPtr<JsAcePage> GetRunningPage() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return runningPage_;
+  }
 
-    RefPtr<JsAcePage> GetStagingPage() const
-    {
-        std::lock_guard<std::mutex> lock(mutex_);
-        return stagingPage_;
-    }
+  void SetStagingPage(const RefPtr<JsAcePage> &page) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    stagingPage_ = page;
+  }
 
-    void ResetStagingPage(const RefPtr<JsAcePage>& page)
-    {
-        stagingPage_ = page;
-    }
+  RefPtr<JsAcePage> GetStagingPage() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return stagingPage_;
+  }
 
-    void SetJsMessageDispatcher(const RefPtr<JsMessageDispatcher>& dispatcher)
-    {
-        dispatcher_ = dispatcher;
-    }
+  void ResetStagingPage(const RefPtr<JsAcePage> &page) { stagingPage_ = page; }
 
-    RefPtr<FrontendDelegate> GetDelegate() const
-    {
-        return frontendDelegate_;
-    }
+  void SetJsMessageDispatcher(const RefPtr<JsMessageDispatcher> &dispatcher) {
+    dispatcher_ = dispatcher;
+  }
 
-    shared_ptr<JsRuntime> GetJsRuntime()
-    {
-        return runtime_;
-    }
+  RefPtr<FrontendDelegate> GetDelegate() const { return frontendDelegate_; }
 
-    void SetDebugMode(bool isDebugMode)
-    {
-        isDebugMode_ = isDebugMode;
-    }
+  shared_ptr<JsRuntime> GetJsRuntime() { return runtime_; }
 
-    void SetDebuggerPostTask();
+  void SetDebugMode(bool isDebugMode) { isDebugMode_ = isDebugMode; }
 
-    void SetInstanceId(int32_t instanceId)
-    {
-        instanceId_ = instanceId;
-    }
+  void SetDebuggerPostTask();
 
-    void SetRootView(int32_t pageId, panda::Global<panda::ObjectRef> value)
-    {
-        rootViewMap_.emplace(pageId, value);
-    }
+  void SetInstanceId(int32_t instanceId) { instanceId_ = instanceId; }
 
-    bool IsEngineInstanceInitialized()
-    {
-        return isEngineInstanceInitialized_;
-    }
+  void SetRootView(int32_t pageId, panda::Global<panda::ObjectRef> value) {
+    rootViewMap_.emplace(pageId, value);
+  }
 
-    void RegisterFaPlugin(); // load ReatureAbility plugin
+  bool IsEngineInstanceInitialized() { return isEngineInstanceInitialized_; }
 
-    void SetContextValue(shared_ptr<JsValue> uiContext)
-    {
-        uiContext_ = uiContext;
-    }
+  void RegisterFaPlugin(); // load ReatureAbility plugin
+
+  void SetContextValue(shared_ptr<JsValue> uiContext) {
+    uiContext_ = uiContext;
+  }
 
 #if defined(PREVIEW)
-    void SetPkgNameList(const std::map<std::string, std::string>& map)
-    {
-        pkgNameMap_ = map;
-    }
+  void SetPkgNameList(const std::map<std::string, std::string> &map) {
+    pkgNameMap_ = map;
+  }
 
-    void SetPkgAliasList(const std::map<std::string, std::string>& map)
-    {
-        pkgAliasMap_ = map;
-    }
+  void SetPkgAliasList(const std::map<std::string, std::string> &map) {
+    pkgAliasMap_ = map;
+  }
 
-    void SetpkgContextInfoList(const std::map<std::string, std::vector<std::vector<std::string>>>& map)
-    {
-        pkgContextInfoMap_ = map;
-    }
+  void SetpkgContextInfoList(
+      const std::map<std::string, std::vector<std::vector<std::string>>> &map) {
+    pkgContextInfoMap_ = map;
+  }
 
-    bool CallCurlFunction(const OHOS::Ace::RequestData& requestData, int32_t callbackId)
-    {
-        auto dispatcher = dispatcher_.Upgrade();
-        if (dispatcher) {
-            dispatcher->CallCurlFunction(requestData, callbackId);
-            return true;
-        } else {
-            return false;
-        }
+  bool CallCurlFunction(const OHOS::Ace::RequestData &requestData,
+                        int32_t callbackId) {
+    auto dispatcher = dispatcher_.Upgrade();
+    if (dispatcher) {
+      dispatcher->CallCurlFunction(requestData, callbackId);
+      return true;
+    } else {
+      return false;
     }
+  }
 
-    bool InitAceModule(const uint8_t* start, size_t length)
-    {
-        if (!runtime_) {
-            return false;
-        }
-        bool result = runtime_->EvaluateJsCode(start, length);
-        if (!result) {
-            return false;
-        }
-        return true;
+  bool InitAceModule(const uint8_t *start, size_t length) {
+    if (!runtime_) {
+      return false;
     }
+    bool result = runtime_->EvaluateJsCode(start, length);
+    if (!result) {
+      return false;
+    }
+    return true;
+  }
 #endif
 
-    // ArkTsCard start
-    static void PreloadAceModuleCard(void* runtime, const std::unordered_set<std::string>& formModuleList);
-    static void ReloadAceModuleCard(void* runtime, const std::unordered_set<std::string>& formModuleList);
-    // ArkTsCard end
-    static bool IsPlugin();
-    static bool RegisterStringCacheTable(const EcmaVM* vm, int32_t size);
-    static panda::Local<panda::StringRef> GetCachedString(const EcmaVM *vm, int32_t propertyIndex);
-    static void SetCachedString(const EcmaVM* vm);
+  // ArkTsCard start
+  static void
+  PreloadAceModuleCard(void *runtime,
+                       const std::unordered_set<std::string> &formModuleList);
+  static void
+  ReloadAceModuleCard(void *runtime,
+                      const std::unordered_set<std::string> &formModuleList);
+  // ArkTsCard end
+  static bool IsPlugin();
+  static bool RegisterStringCacheTable(const EcmaVM *vm, int32_t size);
+  static panda::Local<panda::StringRef> GetCachedString(const EcmaVM *vm,
+                                                        int32_t propertyIndex);
+  static void SetCachedString(const EcmaVM *vm);
 
 private:
-    void InitGlobalObjectTemplate();
-    void InitConsoleModule();  // add Console object to global
-    void InitAceModule();      // add ace object to global
-    void InitPerfUtilModule(); // add perfutil object to global
-    void InitJsExportsUtilObject();
-    void InitJsNativeModuleObject();
-    void InitJsContextModuleObject();
-    void InitGroupJsBridge();
-    static shared_ptr<JsRuntime> InnerGetCurrentRuntime();
-    shared_ptr<JsValue> CallGetUIContextFunc(
-        const shared_ptr<JsRuntime>& runtime, const std::vector<shared_ptr<JsValue>>& argv);
-    shared_ptr<JsValue> CallGetFrameNodeByNodeIdFunc(
-        const shared_ptr<JsRuntime>& runtime, const std::vector<shared_ptr<JsValue>>& argv);
-    std::unordered_map<int32_t, panda::Global<panda::ObjectRef>> rootViewMap_;
-    static std::unique_ptr<JsonValue> currentConfigResourceData_;
-    static std::map<std::string, std::string> mediaResourceFileMap_;
-    static std::shared_mutex sharedMutex_;
+  void InitGlobalObjectTemplate();
+  void InitConsoleModule();  // add Console object to global
+  void InitAceModule();      // add ace object to global
+  void InitPerfUtilModule(); // add perfutil object to global
+  void InitJsExportsUtilObject();
+  void InitJsNativeModuleObject();
+  void InitJsContextModuleObject();
+  void InitGroupJsBridge();
+  static shared_ptr<JsRuntime> InnerGetCurrentRuntime();
+  shared_ptr<JsValue>
+  CallGetUIContextFunc(const shared_ptr<JsRuntime> &runtime,
+                       const std::vector<shared_ptr<JsValue>> &argv);
+  shared_ptr<JsValue>
+  CallGetFrameNodeByNodeIdFunc(const shared_ptr<JsRuntime> &runtime,
+                               const std::vector<shared_ptr<JsValue>> &argv);
+  std::unordered_map<int32_t, panda::Global<panda::ObjectRef>> rootViewMap_;
+  static std::unique_ptr<JsonValue> currentConfigResourceData_;
+  static std::map<std::string, std::string> mediaResourceFileMap_;
+  static std::shared_mutex sharedMutex_;
 
-    // runningPage_ is the page that is loaded and rendered successfully, while stagingPage_ is to
-    // handle all page routing situation, which include two stages:
-    // - Loading stage: when a new page is loaded by qjs engine but not rendered, stagingPage_ point to
-    //   a new created page, which is different with runningPage_, the DOM build operations should call
-    //   this one, such as domCreateBody, domAddElement.
-    // - Running stage: If the stagingPage_ rendered successfully, the runningPage_ will update to stagingPage_.
-    //   If the stagingPage_ render failed, it will reset to runningPage_. So in running stage, runningPage_
-    //   and stagingPage_ point to the same page. But it's better to use runningPage_ in dom update tasks,
-    //   such as removeElement, updateElementAttrs and updateElementStyles.
+  // runningPage_ is the page that is loaded and rendered successfully, while
+  // stagingPage_ is to handle all page routing situation, which include two
+  // stages:
+  // - Loading stage: when a new page is loaded by qjs engine but not rendered,
+  // stagingPage_ point to
+  //   a new created page, which is different with runningPage_, the DOM build
+  //   operations should call this one, such as domCreateBody, domAddElement.
+  // - Running stage: If the stagingPage_ rendered successfully, the
+  // runningPage_ will update to stagingPage_.
+  //   If the stagingPage_ render failed, it will reset to runningPage_. So in
+  //   running stage, runningPage_ and stagingPage_ point to the same page. But
+  //   it's better to use runningPage_ in dom update tasks, such as
+  //   removeElement, updateElementAttrs and updateElementStyles.
 #if defined(PREVIEW)
-    std::map<std::string, std::string> pkgNameMap_;
-    std::map<std::string, std::string> pkgAliasMap_;
-    std::map<std::string, std::vector<std::vector<std::string>>> pkgContextInfoMap_;
+  std::map<std::string, std::string> pkgNameMap_;
+  std::map<std::string, std::string> pkgAliasMap_;
+  std::map<std::string, std::vector<std::vector<std::string>>>
+      pkgContextInfoMap_;
 #endif
-    RefPtr<JsAcePage> runningPage_;
-    RefPtr<JsAcePage> stagingPage_;
+  RefPtr<JsAcePage> runningPage_;
+  RefPtr<JsAcePage> stagingPage_;
 
-    shared_ptr<JsRuntime> runtime_;
-    RefPtr<FrontendDelegate> frontendDelegate_;
-    WeakPtr<JsMessageDispatcher> dispatcher_;
-    mutable std::mutex mutex_;
-    bool isDebugMode_ = true;
-    bool usingSharedRuntime_ = false;
-    bool isEngineInstanceInitialized_ = false;
-    int32_t instanceId_ = 0;
-    static bool isModulePreloaded_;
-    static bool isModuleInitialized_;
-    static shared_ptr<JsRuntime> globalRuntime_;
-    shared_ptr<JsValue> uiContext_;
-    static std::shared_mutex globalRuntimeMutex_;
+  shared_ptr<JsRuntime> runtime_;
+  RefPtr<FrontendDelegate> frontendDelegate_;
+  WeakPtr<JsMessageDispatcher> dispatcher_;
+  mutable std::mutex mutex_;
+  bool isDebugMode_ = true;
+  bool usingSharedRuntime_ = false;
+  bool isEngineInstanceInitialized_ = false;
+  int32_t instanceId_ = 0;
+  static bool isModulePreloaded_;
+  static bool isModuleInitialized_;
+  static shared_ptr<JsRuntime> globalRuntime_;
+  shared_ptr<JsValue> uiContext_;
+  static std::shared_mutex globalRuntimeMutex_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(JsiDeclarativeEngineInstance);
+  ACE_DISALLOW_COPY_AND_MOVE(JsiDeclarativeEngineInstance);
 };
 
 class JsiDeclarativeEngine : public JsEngine {
-    DECLARE_ACE_TYPE(JsiDeclarativeEngine, JsEngine)
+  DECLARE_ACE_TYPE(JsiDeclarativeEngine, JsEngine)
 public:
-    JsiDeclarativeEngine(int32_t instanceId, void* runtime) : instanceId_(instanceId), runtime_(runtime) {}
-    explicit JsiDeclarativeEngine(int32_t instanceId) : instanceId_(instanceId) {}
-    ~JsiDeclarativeEngine() override;
+  JsiDeclarativeEngine(int32_t instanceId, void *runtime)
+      : instanceId_(instanceId), runtime_(runtime) {}
+  explicit JsiDeclarativeEngine(int32_t instanceId) : instanceId_(instanceId) {}
+  ~JsiDeclarativeEngine() override;
 
-    bool Initialize(const RefPtr<FrontendDelegate>& delegate) override;
-    void EngineTask(bool sharedRuntime);
+  bool Initialize(const RefPtr<FrontendDelegate> &delegate) override;
+  void EngineTask(bool sharedRuntime);
 
-    void Destroy() override;
+  void Destroy() override;
 
-    // Load and initialize a JS bundle into the JS Framework
-    void LoadJs(const std::string& url, const RefPtr<JsAcePage>& page, bool isMainPage) override;
+  // Load and initialize a JS bundle into the JS Framework
+  void LoadJs(const std::string &url, const RefPtr<JsAcePage> &page,
+              bool isMainPage) override;
 #if !defined(PREVIEW)
-    bool IsModule();
+  bool IsModule();
 
-    void LoadJsWithModule(
-        std::string& urlName, const std::function<void(const std::string&, int32_t)>& errorCallback = nullptr);
+  void LoadJsWithModule(std::string &urlName,
+                        const std::function<void(const std::string &, int32_t)>
+                            &errorCallback = nullptr);
 
-    void LoadPluginJsWithModule(std::string& urlName);
+  void LoadPluginJsWithModule(std::string &urlName);
 
 #endif
-    // Load the app.js file of the FA model in NG structure..
-    bool LoadFaAppSource() override;
+  // Load the app.js file of the FA model in NG structure..
+  bool LoadFaAppSource() override;
 
-    // Load the je file of the page in NG structure..
-    bool LoadPageSource(const std::string& url,
-        const std::function<void(const std::string&, int32_t)>& errorCallback = nullptr) override;
-    bool LoadPageSource(const std::shared_ptr<std::vector<uint8_t>>& content,
-        const std::function<void(const std::string&, int32_t)>& errorCallback = nullptr) override;
-    int32_t LoadNavDestinationSource(const std::string& pageUrl, const std::string& bundleName,
-        const std::string& moduleName, bool isSingleton) override;
+  // Load the je file of the page in NG structure..
+  bool LoadPageSource(const std::string &url,
+                      const std::function<void(const std::string &, int32_t)>
+                          &errorCallback = nullptr) override;
+  bool LoadPageSource(const std::shared_ptr<std::vector<uint8_t>> &content,
+                      const std::function<void(const std::string &, int32_t)>
+                          &errorCallback = nullptr) override;
+  int32_t LoadNavDestinationSource(const std::string &pageUrl,
+                                   const std::string &bundleName,
+                                   const std::string &moduleName,
+                                   bool isSingleton) override;
 
-    bool LoadCard(const std::string& url, int64_t cardId, const std::string& entryPoint) override;
+  bool LoadCard(const std::string &url, int64_t cardId,
+                const std::string &entryPoint) override;
 
-    // Update running page
-    void UpdateRunningPage(const RefPtr<JsAcePage>& page) override;
+  // Update running page
+  void UpdateRunningPage(const RefPtr<JsAcePage> &page) override;
 
-    // Update staging page
-    void UpdateStagingPage(const RefPtr<JsAcePage>& page) override;
+  // Update staging page
+  void UpdateStagingPage(const RefPtr<JsAcePage> &page) override;
 
-    // Reset staging page
-    void ResetStagingPage() override;
+  // Reset staging page
+  void ResetStagingPage() override;
 
-    void SetJsMessageDispatcher(const RefPtr<JsMessageDispatcher>& dispatcher) override;
+  void SetJsMessageDispatcher(
+      const RefPtr<JsMessageDispatcher> &dispatcher) override;
 
-    // Fire AsyncEvent on JS
-    void FireAsyncEvent(const std::string& eventId, const std::string& param) override;
+  // Fire AsyncEvent on JS
+  void FireAsyncEvent(const std::string &eventId,
+                      const std::string &param) override;
 
-    // Fire SyncEvent on JS
-    void FireSyncEvent(const std::string& eventId, const std::string& param) override;
+  // Fire SyncEvent on JS
+  void FireSyncEvent(const std::string &eventId,
+                     const std::string &param) override;
 
-    void FireExternalEvent(const std::string& componentId, uint32_t nodeId, bool isDestroy) override;
+  void FireExternalEvent(const std::string &componentId, uint32_t nodeId,
+                         bool isDestroy) override;
 
-    // Timer callback
-    void TimerCallback(const std::string& callbackId, const std::string& delay, bool isInterval) override;
+  // Timer callback
+  void TimerCallback(const std::string &callbackId, const std::string &delay,
+                     bool isInterval) override;
 
-    // Destroy page instance
-    void DestroyPageInstance(int32_t pageId) override;
+  // Destroy page instance
+  void DestroyPageInstance(int32_t pageId) override;
 
-    void OnActive() override;
+  void OnActive() override;
 
-    void OnInactive() override;
+  void OnInactive() override;
 
-    void OnNewWant(const std::string& data) override;
+  void OnNewWant(const std::string &data) override;
 
-    bool OnStartContinuation() override;
+  bool OnStartContinuation() override;
 
-    void OnCompleteContinuation(int32_t code) override;
+  void OnCompleteContinuation(int32_t code) override;
 
-    void OnRemoteTerminated() override;
+  void OnRemoteTerminated() override;
 
-    void OnSaveData(std::string& data) override;
+  void OnSaveData(std::string &data) override;
 
-    bool OnRestoreData(const std::string& data) override;
+  bool OnRestoreData(const std::string &data) override;
 
-    // Destroy application instance according to packageName
-    void DestroyApplication(const std::string& packageName) override;
+  // Destroy application instance according to packageName
+  void DestroyApplication(const std::string &packageName) override;
 
-    void UpdateApplicationState(const std::string& packageName, Frontend::State state) override;
+  void UpdateApplicationState(const std::string &packageName,
+                              Frontend::State state) override;
 
-    void OnWindowDisplayModeChanged(bool isShownInMultiWindow, const std::string& data) override;
+  void OnWindowDisplayModeChanged(bool isShownInMultiWindow,
+                                  const std::string &data) override;
 
-    void MediaQueryCallback(const std::string& callbackId, const std::string& args) override;
+  void MediaQueryCallback(const std::string &callbackId,
+                          const std::string &args) override;
 
-    void RequestAnimationCallback(const std::string& callbackId, uint64_t timeStamp) override;
+  void RequestAnimationCallback(const std::string &callbackId,
+                                uint64_t timeStamp) override;
 
-    void JsCallback(const std::string& callbackId, const std::string& args) override;
+  void JsCallback(const std::string &callbackId,
+                  const std::string &args) override;
 
-    void RunGarbageCollection() override;
+  void RunGarbageCollection() override;
 
-    void RunFullGarbageCollection() override;
+  void RunFullGarbageCollection() override;
 
-    void DumpHeapSnapshot(bool isPrivate) override;
+  void DumpHeapSnapshot(bool isPrivate) override;
 
-    void NotifyUIIdle() override;
+  void NotifyUIIdle() override;
 
-    std::string GetStacktraceMessage() override;
+  std::string GetStacktraceMessage() override;
 
-    void GetStackTrace(std::string& trace) override;
+  void GetStackTrace(std::string &trace) override;
 
-    static std::string GetPagePath(const std::string& url);
+  static std::string GetPagePath(const std::string &url);
 
-    static std::string GetFullPathInfo(const std::string& url);
+  static std::string GetFullPathInfo(const std::string &url);
 
-    void SetLocalStorage(int32_t instanceId, NativeReference* storage) override;
+  void SetLocalStorage(int32_t instanceId, NativeReference *storage) override;
 
-    void SetContext(int32_t instanceId, NativeReference* context) override;
+  void SetContext(int32_t instanceId, NativeReference *context) override;
 
-    void SetErrorEventHandler(std::function<void(const std::string&, const std::string&)>&& errorCallback) override;
+  void SetErrorEventHandler(
+      std::function<void(const std::string &, const std::string &)>
+          &&errorCallback) override;
 
-    RefPtr<GroupJsBridge> GetGroupJsBridge() override;
+  RefPtr<GroupJsBridge> GetGroupJsBridge() override;
 
-    RefPtr<FrontendDelegate> GetFrontend() override
-    {
-        return engineInstance_->GetDelegate();
+  RefPtr<FrontendDelegate> GetFrontend() override {
+    return engineInstance_->GetDelegate();
+  }
+
+  RefPtr<JsiDeclarativeEngineInstance> GetEngineInstance() {
+    return engineInstance_;
+  }
+
+  void FlushReload() override {
+    if (engineInstance_) {
+      engineInstance_->FlushReload();
     }
+  }
 
-    RefPtr<JsiDeclarativeEngineInstance> GetEngineInstance()
-    {
-        return engineInstance_;
+  void RunNativeEngineLoop() override {
+    static bool hasPendingExpection = false;
+    if (nativeEngine_ && !hasPendingExpection) {
+      hasPendingExpection = nativeEngine_->HasPendingException();
+      nativeEngine_->Loop(LOOP_NOWAIT, false);
     }
+  }
 
-    void FlushReload() override
-    {
-        if (engineInstance_) {
-            engineInstance_->FlushReload();
-        }
-    }
+  void SetPluginBundleName(const std::string &pluginBundleName) override {
+    pluginBundleName_ = pluginBundleName;
+  }
 
-    void RunNativeEngineLoop() override
-    {
-        static bool hasPendingExpection = false;
-        if (nativeEngine_ && !hasPendingExpection) {
-            hasPendingExpection = nativeEngine_->HasPendingException();
-            nativeEngine_->Loop(LOOP_NOWAIT, false);
-        }
-    }
+  void SetPluginModuleName(const std::string &pluginModuleName) override {
+    pluginModuleName_ = pluginModuleName;
+  }
 
-    void SetPluginBundleName(const std::string& pluginBundleName) override
-    {
-        pluginBundleName_ = pluginBundleName;
-    }
+  napi_value GetContextValue() override {
+    return engineInstance_->GetContextValue();
+  }
 
-    void SetPluginModuleName(const std::string& pluginModuleName) override
-    {
-        pluginModuleName_ = pluginModuleName;
-    }
+  napi_value GetFrameNodeValueByNodeId(int32_t nodeId) override {
+    return engineInstance_->GetFrameNodeValueByNodeId(nodeId);
+  }
 
-    napi_value GetContextValue() override
-    {
-        return engineInstance_->GetContextValue();
-    }
-
-    napi_value GetFrameNodeValueByNodeId(int32_t nodeId) override
-    {
-        return engineInstance_->GetFrameNodeValueByNodeId(nodeId);
-    }
-
-    void JsStateProfilerResgiter();
+  void JsStateProfilerResgiter();
 
 #if defined(PREVIEW)
-    void ReplaceJSContent(const std::string& url, const std::string componentName) override;
-    RefPtr<Component> GetNewComponentWithJsCode(const std::string& jsCode, const std::string& viewID) override;
-    bool ExecuteJsForFastPreview(const std::string& jsCode, const std::string& viewID) override;
+  void ReplaceJSContent(const std::string &url,
+                        const std::string componentName) override;
+  RefPtr<Component>
+  GetNewComponentWithJsCode(const std::string &jsCode,
+                            const std::string &viewID) override;
+  bool ExecuteJsForFastPreview(const std::string &jsCode,
+                               const std::string &viewID) override;
 
-    void InitializeModuleSearcher(const std::string& bundleName, const std::string& moduleName,
-        const std::string assetPath, bool isBundle) override
-    {
-        bundleName_ = bundleName;
-        moduleName_ = moduleName;
-        assetPath_ = assetPath;
-        isBundle_ = isBundle;
-    }
-    // Support the hsp on the previewer
-    void SetHspBufferTrackerCallback(
-        std::function<bool(const std::string&, uint8_t**, size_t*, std::string&)>&& callback);
-    // Support to execute the ets code mocked by developer
-    void SetMockModuleList(const std::map<std::string, std::string>& mockJsonInfo);
-    bool IsComponentPreview() override;
+  void InitializeModuleSearcher(const std::string &bundleName,
+                                const std::string &moduleName,
+                                const std::string assetPath,
+                                bool isBundle) override {
+    bundleName_ = bundleName;
+    moduleName_ = moduleName;
+    assetPath_ = assetPath;
+    isBundle_ = isBundle;
+  }
+  // Support the hsp on the previewer
+  void SetHspBufferTrackerCallback(
+      std::function<bool(const std::string &, uint8_t **, size_t *,
+                         std::string &)> &&callback);
+  // Support to execute the ets code mocked by developer
+  void
+  SetMockModuleList(const std::map<std::string, std::string> &mockJsonInfo);
+  bool IsComponentPreview() override;
 #endif
-    static void AddToNamedRouterMap(const EcmaVM* vm, panda::Global<panda::FunctionRef> pageGenerator,
-        const std::string& namedRoute, panda::Local<panda::ObjectRef> params);
-    static void AddToNavigationBuilderMap(std::string name,
-        panda::Global<panda::ObjectRef> builderFunc);
-    bool LoadNamedRouterSource(const std::string& namedRoute, bool isTriggeredByJs) override;
-    std::string SearchRouterRegisterMap(const std::string& pageName) override;
-    bool UpdateRootComponent() override;
-    bool LoadPluginComponent(const std::string& url, const RefPtr<JsAcePage>& page, bool isMainPage) override;
-    static void SetEntryObject(const panda::Global<panda::ObjectRef>& obj)
-    {
-        obj_ = obj;
-    }
-    bool ExecuteJs(const uint8_t* content, int32_t size) override;
+  static void AddToNamedRouterMap(
+      const EcmaVM *vm, panda::Global<panda::FunctionRef> pageGenerator,
+      const std::string &namedRoute, panda::Local<panda::ObjectRef> params);
+  static void
+  AddToNavigationBuilderMap(std::string name,
+                            panda::Global<panda::ObjectRef> builderFunc);
+  bool LoadNamedRouterSource(const std::string &namedRoute,
+                             bool isTriggeredByJs) override;
+  std::string SearchRouterRegisterMap(const std::string &pageName) override;
+  bool UpdateRootComponent() override;
+  bool LoadPluginComponent(const std::string &url,
+                           const RefPtr<JsAcePage> &page,
+                           bool isMainPage) override;
+  static void SetEntryObject(const panda::Global<panda::ObjectRef> &obj) {
+    obj_ = obj;
+  }
+  bool ExecuteJs(const uint8_t *content, int32_t size) override;
 
-    panda::Global<panda::ObjectRef> GetNavigationBuilder(std::string name);
+  panda::Global<panda::ObjectRef> GetNavigationBuilder(std::string name);
 
 private:
-    bool CallAppFunc(const std::string& appFuncName);
+  bool CallAppFunc(const std::string &appFuncName);
 
-    bool CallAppFunc(const std::string& appFuncName, std::vector<shared_ptr<JsValue>>& argv);
+  bool CallAppFunc(const std::string &appFuncName,
+                   std::vector<shared_ptr<JsValue>> &argv);
 
-    void SetPostTask(NativeEngine* nativeEngine);
+  void SetPostTask(NativeEngine *nativeEngine);
 
-    void TimerCallJs(const std::string& callbackId) const;
+  void TimerCallJs(const std::string &callbackId) const;
 
-    void InitXComponent(const std::string& componentId);
+  void InitXComponent(const std::string &componentId);
 
-    void RegisterWorker();
-    void RegisterInitWorkerFunc();
-    void RegisterOffWorkerFunc();
-    void RegisterAssetFunc();
-    bool ExecuteAbc(const std::string& fileName);
-    bool ExecuteCardAbc(const std::string& fileName, int64_t cardId);
-    bool ExecuteDynamicAbc(const std::string& fileName, const std::string& entryPoint);
+  void RegisterWorker();
+  void RegisterInitWorkerFunc();
+  void RegisterOffWorkerFunc();
+  void RegisterAssetFunc();
+  bool ExecuteAbc(const std::string &fileName);
+  bool ExecuteCardAbc(const std::string &fileName, int64_t cardId);
+  bool ExecuteDynamicAbc(const std::string &fileName,
+                         const std::string &entryPoint);
 
-    RefPtr<JsiDeclarativeEngineInstance> engineInstance_;
+  RefPtr<JsiDeclarativeEngineInstance> engineInstance_;
 
-    RefPtr<NativeXComponentImpl> nativeXComponentImpl_;
+  RefPtr<NativeXComponentImpl> nativeXComponentImpl_;
 
-    OH_NativeXComponent* nativeXComponent_ = nullptr;
+  OH_NativeXComponent *nativeXComponent_ = nullptr;
 
-    int32_t instanceId_ = 0;
-    void* runtime_ = nullptr;
+  int32_t instanceId_ = 0;
+  void *runtime_ = nullptr;
 #if defined(PREVIEW)
-    void SetPkgNameList(const std::map<std::string, std::string>& map) override
-    {
-        pkgNameMap_ = map;
-    }
+  void SetPkgNameList(const std::map<std::string, std::string> &map) override {
+    pkgNameMap_ = map;
+  }
 
-    void SetPkgAliasList(const std::map<std::string, std::string>& map) override
-    {
-        pkgAliasMap_ = map;
-    }
+  void SetPkgAliasList(const std::map<std::string, std::string> &map) override {
+    pkgAliasMap_ = map;
+  }
 
-    void SetpkgContextInfoList(const std::map<std::string, std::vector<std::vector<std::string>>>& map) override
-    {
-        pkgContextInfoMap_ = map;
-    }
+  void SetpkgContextInfoList(
+      const std::map<std::string, std::vector<std::vector<std::string>>> &map)
+      override {
+    pkgContextInfoMap_ = map;
+  }
 
-    std::map<std::string, std::string> pkgNameMap_;
-    std::map<std::string, std::string> pkgAliasMap_;
-    std::map<std::string, std::vector<std::vector<std::string>>> pkgContextInfoMap_;
+  std::map<std::string, std::string> pkgNameMap_;
+  std::map<std::string, std::string> pkgAliasMap_;
+  std::map<std::string, std::vector<std::vector<std::string>>>
+      pkgContextInfoMap_;
 
-    std::string assetPath_;
-    std::string bundleName_;
-    std::string moduleName_;
-    bool isBundle_ = true;
+  std::string assetPath_;
+  std::string bundleName_;
+  std::string moduleName_;
+  bool isBundle_ = true;
 #endif
-    std::string pluginBundleName_;
-    std::string pluginModuleName_;
-    static thread_local std::unordered_map<std::string, NamedRouterProperty> namedRouterRegisterMap_;
-    static thread_local std::unordered_map<std::string, std::string> routerPathInfoMap_;
-    static thread_local std::unordered_map<std::string, panda::Global<panda::ObjectRef>> builderMap_;
-    bool isFirstCallShow_ = true;
-    static thread_local panda::Global<panda::ObjectRef> obj_;
-    ACE_DISALLOW_COPY_AND_MOVE(JsiDeclarativeEngine);
+  std::string pluginBundleName_;
+  std::string pluginModuleName_;
+  static thread_local std::unordered_map<std::string, NamedRouterProperty>
+      namedRouterRegisterMap_;
+  static thread_local std::unordered_map<std::string, std::string>
+      routerPathInfoMap_;
+  static thread_local std::unordered_map<std::string,
+                                         panda::Global<panda::ObjectRef>>
+      builderMap_;
+  bool isFirstCallShow_ = true;
+  static thread_local panda::Global<panda::ObjectRef> obj_;
+  ACE_DISALLOW_COPY_AND_MOVE(JsiDeclarativeEngine);
 };
 
 } // namespace OHOS::Ace::Framework

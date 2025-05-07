@@ -25,27 +25,23 @@
 namespace OHOS::Ace {
 
 class FocusAnimationComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(FocusAnimationComponent, RenderComponent);
+  DECLARE_ACE_TYPE(FocusAnimationComponent, RenderComponent);
 
 public:
-    explicit FocusAnimationComponent(bool isRoot = false) : isRoot_(isRoot) {}
+  explicit FocusAnimationComponent(bool isRoot = false) : isRoot_(isRoot) {}
 
-    ~FocusAnimationComponent() override = default;
+  ~FocusAnimationComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    RefPtr<Element> CreateElement() override
-    {
-        return AceType::MakeRefPtr<FocusAnimationElement>(isRoot_);
-    }
+  RefPtr<Element> CreateElement() override {
+    return AceType::MakeRefPtr<FocusAnimationElement>(isRoot_);
+  }
 
-    bool IsRoot() const
-    {
-        return isRoot_;
-    }
+  bool IsRoot() const { return isRoot_; }
 
 private:
-    bool isRoot_ = false;
+  bool isRoot_ = false;
 };
 
 } // namespace OHOS::Ace

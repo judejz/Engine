@@ -16,33 +16,34 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GRID_GRID_ITEM_MODEL_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GRID_GRID_ITEM_MODEL_H
 
+#include "core/components_ng/pattern/grid/grid_item_theme.h"
 #include <functional>
 #include <memory>
 #include <mutex>
-#include "core/components_ng/pattern/grid/grid_item_theme.h"
 
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT GridItemModel {
 public:
-    static GridItemModel* GetInstance();
-    virtual ~GridItemModel() = default;
+  static GridItemModel *GetInstance();
+  virtual ~GridItemModel() = default;
 
-    virtual void Create(NG::GridItemStyle gridItemStyle) = 0;
-    virtual void Create(
-        std::function<void(int32_t)>&& deepRenderFunc, bool isLazy, NG::GridItemStyle gridItemStyle) = 0;
-    virtual void SetRowStart(int32_t value) = 0;
-    virtual void SetRowEnd(int32_t value) = 0;
-    virtual void SetColumnStart(int32_t value) = 0;
-    virtual void SetColumnEnd(int32_t value) = 0;
-    virtual void SetForceRebuild(bool value) = 0;
-    virtual void SetSelectable(bool value) = 0;
-    virtual void SetSelected(bool selected) = 0;
-    virtual void SetSelectChangeEvent(std::function<void(bool)>&& changeEvent) = 0;
-    virtual void SetOnSelect(std::function<void(bool)>&& onSelect) = 0;
+  virtual void Create(NG::GridItemStyle gridItemStyle) = 0;
+  virtual void Create(std::function<void(int32_t)> &&deepRenderFunc,
+                      bool isLazy, NG::GridItemStyle gridItemStyle) = 0;
+  virtual void SetRowStart(int32_t value) = 0;
+  virtual void SetRowEnd(int32_t value) = 0;
+  virtual void SetColumnStart(int32_t value) = 0;
+  virtual void SetColumnEnd(int32_t value) = 0;
+  virtual void SetForceRebuild(bool value) = 0;
+  virtual void SetSelectable(bool value) = 0;
+  virtual void SetSelected(bool selected) = 0;
+  virtual void
+  SetSelectChangeEvent(std::function<void(bool)> &&changeEvent) = 0;
+  virtual void SetOnSelect(std::function<void(bool)> &&onSelect) = 0;
 
 private:
-    static std::unique_ptr<GridItemModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<GridItemModel> instance_;
+  static std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace

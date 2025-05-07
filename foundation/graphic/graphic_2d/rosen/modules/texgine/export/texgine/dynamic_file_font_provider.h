@@ -27,23 +27,25 @@ namespace TextEngine {
  * @brief FileFontProvider is a FontProvider that can load fonts dynamically.
  *        FileFontProvider can accept font from file path.
  */
-class DynamicFileFontProvider : DynamicFontProvider, virtual public IFontProvider {
+class DynamicFileFontProvider : DynamicFontProvider,
+                                virtual public IFontProvider {
 public:
-    /*
-     * @brief Create DynamicFileFontProvider instance.
-     */
-    static std::shared_ptr<DynamicFileFontProvider> Create() noexcept(true);
+  /*
+   * @brief Create DynamicFileFontProvider instance.
+   */
+  static std::shared_ptr<DynamicFileFontProvider> Create() noexcept(true);
 
-    /*
-     * @brief Load font from path.
-     * @param path        Path to the font file.
-     * @param familyName  The name of the font family you want.
-     * @return            0 if success else 1 means failed
-     */
-    int LoadFont(const std::string& familyName, const std::string& path) noexcept(true);
+  /*
+   * @brief Load font from path.
+   * @param path        Path to the font file.
+   * @param familyName  The name of the font family you want.
+   * @return            0 if success else 1 means failed
+   */
+  int LoadFont(const std::string &familyName,
+               const std::string &path) noexcept(true);
 
 private:
-    std::map<std::string, std::shared_ptr<VariantFontStyleSet>> fontStyleSetMap_;
+  std::map<std::string, std::shared_ptr<VariantFontStyleSet>> fontStyleSetMap_;
 };
 } // namespace TextEngine
 } // namespace Rosen

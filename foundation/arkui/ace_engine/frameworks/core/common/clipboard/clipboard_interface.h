@@ -26,9 +26,10 @@ namespace OHOS::Ace {
 
 class ClipboardInterface {
 public:
-    virtual ~ClipboardInterface() = default;
+  virtual ~ClipboardInterface() = default;
 
-    virtual RefPtr<Clipboard> GetClipboard(const RefPtr<TaskExecutor>& taskExecutor) const = 0;
+  virtual RefPtr<Clipboard>
+  GetClipboard(const RefPtr<TaskExecutor> &taskExecutor) const = 0;
 };
 
 } // namespace OHOS::Ace

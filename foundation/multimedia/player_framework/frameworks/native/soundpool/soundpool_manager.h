@@ -15,10 +15,10 @@
 #ifndef SOUNDPOOL_MANAGER_H
 #define SOUNDPOOL_MANAGER_H
 
-#include <unistd.h>
-#include <unordered_map>
 #include "media_log.h"
 #include "soundpool.h"
+#include <unistd.h>
+#include <unordered_map>
 
 namespace OHOS {
 namespace Media {
@@ -26,24 +26,23 @@ class SoundPool;
 
 class SoundPoolManager {
 public:
-    SoundPoolManager(const SoundPoolManager&) = delete;
-    SoundPoolManager& operator = (const SoundPoolManager&) = delete;
-    ~SoundPoolManager();
+  SoundPoolManager(const SoundPoolManager &) = delete;
+  SoundPoolManager &operator=(const SoundPoolManager &) = delete;
+  ~SoundPoolManager();
 
-    int32_t GetSoundPool(const pid_t pid, std::shared_ptr<SoundPool>& soundPool);
-    int32_t SetSoundPool(const pid_t pid, std::shared_ptr<SoundPool> soundPool);
-    int32_t Release(const pid_t pid);
+  int32_t GetSoundPool(const pid_t pid, std::shared_ptr<SoundPool> &soundPool);
+  int32_t SetSoundPool(const pid_t pid, std::shared_ptr<SoundPool> soundPool);
+  int32_t Release(const pid_t pid);
 
-    static SoundPoolManager& GetInstance()
-    {
-        static SoundPoolManager instance;
-        return instance;
-    };
+  static SoundPoolManager &GetInstance() {
+    static SoundPoolManager instance;
+    return instance;
+  };
 
 private:
-    SoundPoolManager() {}
-    std::mutex mutex_;
-    std::unordered_map<pid_t, std::shared_ptr<SoundPool>> soundPools_;
+  SoundPoolManager() {}
+  std::mutex mutex_;
+  std::unordered_map<pid_t, std::shared_ptr<SoundPool>> soundPools_;
 };
 } // namespace Media
 } // namespace OHOS

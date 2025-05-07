@@ -22,71 +22,63 @@
 namespace OHOS {
 namespace Rosen {
 std::once_flag RSSyncTransactionController::flag_;
-RSSyncTransactionController* RSSyncTransactionController::instance_ = nullptr;
+RSSyncTransactionController *RSSyncTransactionController::instance_ = nullptr;
 
-RSSyncTransactionController* RSSyncTransactionController::GetInstance()
-{
-    std::call_once(flag_, &RSSyncTransactionController::Init);
-    return instance_;
+RSSyncTransactionController *RSSyncTransactionController::GetInstance() {
+  std::call_once(flag_, &RSSyncTransactionController::Init);
+  return instance_;
 }
 
-RSSyncTransactionController::~RSSyncTransactionController()
-{}
+RSSyncTransactionController::~RSSyncTransactionController() {}
 
-void RSSyncTransactionController::Init()
-{
-    instance_ = new RSSyncTransactionController();
-    ::atexit(&RSSyncTransactionController::Destroy);
+void RSSyncTransactionController::Init() {
+  instance_ = new RSSyncTransactionController();
+  ::atexit(&RSSyncTransactionController::Destroy);
 }
 
-void RSSyncTransactionController::Destroy()
-{
-    instance_ = nullptr;
+void RSSyncTransactionController::Destroy() { instance_ = nullptr; }
+
+RSSyncTransactionController::RSSyncTransactionController()
+    : rsTransaction_(std::make_shared<RSTransaction>()) {}
+
+std::shared_ptr<RSTransaction> RSSyncTransactionController::GetRSTransaction() {
+  if (!needCloseSync_) {
+    return nullptr;
+  }
+  return rsTransaction_;
 }
 
-RSSyncTransactionController::RSSyncTransactionController() : rsTransaction_(std::make_shared<RSTransaction>()) {}
+void RSSyncTransactionController::OpenSyncTransaction() {
+  if (!RSSystemProperties::GetSyncTransactionEnabled()) {
+    return;
+  }
 
-std::shared_ptr<RSTransaction> RSSyncTransactionController::GetRSTransaction()
-{
-    if (!needCloseSync_) {
-        return nullptr;
+  {
+    std::unique_lock<std::mutex> lock(mutex_);
+    if (needCloseSync_) {
+      return;
     }
-    return rsTransaction_;
+    needCloseSync_ = true;
+  }
+  ROSEN_LOGD("RS sync transaction controller OpenSyncTransaction");
+  if (rsTransaction_) {
+    rsTransaction_->OpenSyncTransaction();
+  }
 }
 
-void RSSyncTransactionController::OpenSyncTransaction()
-{
-    if (!RSSystemProperties::GetSyncTransactionEnabled()) {
-        return;
-    }
+void RSSyncTransactionController::CloseSyncTransaction() {
+  if (!needCloseSync_) {
+    return;
+  }
 
-    {
-        std::unique_lock<std::mutex> lock(mutex_);
-        if (needCloseSync_) {
-            return;
-        }
-        needCloseSync_ = true;
-    }
-    ROSEN_LOGD("RS sync transaction controller OpenSyncTransaction");
-    if (rsTransaction_) {
-        rsTransaction_->OpenSyncTransaction();
-    }
-}
-
-void RSSyncTransactionController::CloseSyncTransaction()
-{
-    if (!needCloseSync_) {
-        return;
-    }
-
-    ROSEN_LOGD("RS sync transaction controller CloseSyncTransaction");
-    if (rsTransaction_) {
-        rsTransaction_->CloseSyncTransaction();
-    }
-    {
-        std::unique_lock<std::mutex> lock(mutex_);
-        needCloseSync_ = false;
-    }
+  ROSEN_LOGD("RS sync transaction controller CloseSyncTransaction");
+  if (rsTransaction_) {
+    rsTransaction_->CloseSyncTransaction();
+  }
+  {
+    std::unique_lock<std::mutex> lock(mutex_);
+    needCloseSync_ = false;
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

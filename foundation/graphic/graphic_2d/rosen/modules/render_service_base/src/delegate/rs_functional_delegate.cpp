@@ -16,15 +16,14 @@
 #include "delegate/rs_functional_delegate.h"
 
 namespace OHOS::Rosen {
-void RSFunctionalDelegate::SetRepaintCallback(std::function<void()> repaintCallback)
-{
-    repaintCallback_ = repaintCallback;
+void RSFunctionalDelegate::SetRepaintCallback(
+    std::function<void()> repaintCallback) {
+  repaintCallback_ = repaintCallback;
 }
 
-void RSFunctionalDelegate::Repaint()
-{
-    if (repaintCallback_) {
-        repaintCallback_();
-    }
+void RSFunctionalDelegate::Repaint() {
+  if (repaintCallback_) {
+    repaintCallback_();
+  }
 }
 } // namespace OHOS::Rosen

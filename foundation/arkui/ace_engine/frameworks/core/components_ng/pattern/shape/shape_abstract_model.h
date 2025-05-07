@@ -25,25 +25,25 @@
 namespace OHOS::Ace {
 class ShapeAbstractModel {
 public:
-    static ShapeAbstractModel* GetInstance();
-    virtual ~ShapeAbstractModel() = default;
-    virtual void SetStroke(const Color& color);
-    virtual void SetFill(const Color& color);
-    virtual void SetStrokeDashOffset(const Ace::Dimension& dashOffset);
-    virtual void SetStrokeLineCap(int lineCapStyle);
-    virtual void SetStrokeLineJoin(int lineJoinStyle);
-    virtual void SetStrokeMiterLimit(double miterLimit);
-    virtual void SetStrokeOpacity(double opacity);
-    virtual void SetFillOpacity(double opacity);
-    virtual void SetStrokeWidth(const Ace::Dimension& lineWidth);
-    virtual void SetStrokeDashArray(const std::vector<Ace::Dimension>& dashArray);
-    virtual void SetAntiAlias(bool antiAlias);
-    virtual void SetWidth(Dimension& width);
-    virtual void SetHeight(Dimension& height);
+  static ShapeAbstractModel *GetInstance();
+  virtual ~ShapeAbstractModel() = default;
+  virtual void SetStroke(const Color &color);
+  virtual void SetFill(const Color &color);
+  virtual void SetStrokeDashOffset(const Ace::Dimension &dashOffset);
+  virtual void SetStrokeLineCap(int lineCapStyle);
+  virtual void SetStrokeLineJoin(int lineJoinStyle);
+  virtual void SetStrokeMiterLimit(double miterLimit);
+  virtual void SetStrokeOpacity(double opacity);
+  virtual void SetFillOpacity(double opacity);
+  virtual void SetStrokeWidth(const Ace::Dimension &lineWidth);
+  virtual void SetStrokeDashArray(const std::vector<Ace::Dimension> &dashArray);
+  virtual void SetAntiAlias(bool antiAlias);
+  virtual void SetWidth(Dimension &width);
+  virtual void SetHeight(Dimension &height);
 
 private:
-    static std::unique_ptr<ShapeAbstractModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<ShapeAbstractModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SHAPE_ABSTRACT_MODEL_H

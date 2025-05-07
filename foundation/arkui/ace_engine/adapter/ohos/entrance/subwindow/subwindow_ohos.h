@@ -48,166 +48,191 @@ class RSUIDirector;
 namespace OHOS::Ace {
 
 class SubwindowOhos : public Subwindow {
-    DECLARE_ACE_TYPE(SubwindowOhos, Subwindow)
+  DECLARE_ACE_TYPE(SubwindowOhos, Subwindow)
 
 public:
-    explicit SubwindowOhos(int32_t instanceId);
-    ~SubwindowOhos() = default;
+  explicit SubwindowOhos(int32_t instanceId);
+  ~SubwindowOhos() = default;
 
-    void InitContainer() override;
-    void ResizeWindow() override;
-    NG::RectF GetRect() override;
-    void ShowMenu(const RefPtr<Component>& newComponent) override;
-    void ShowMenuNG(const RefPtr<NG::FrameNode> customNode, const NG::MenuParam& menuParam,
-        const RefPtr<NG::FrameNode>& targetNode, const NG::OffsetF& offset) override;
-    void ShowMenuNG(std::function<void()>&& buildFunc, std::function<void()>&& previewBuildFunc,
-        const NG::MenuParam& menuParam, const RefPtr<NG::FrameNode>& targetNode, const NG::OffsetF& offset) override;
-    bool ShowPreviewNG(bool isStartDraggingFromSubWindow = false) override;
-    void HidePreviewNG() override;
-    void HideMenuNG(const RefPtr<NG::FrameNode>& menu, int32_t targetId) override;
-    void HideMenuNG(bool showPreviewAnimation, bool startDrag) override;
-    void UpdateHideMenuOffsetNG(const NG::OffsetF& offset, float menuScale, bool isRedragStart) override;
-    void UpdatePreviewPosition() override;
-    bool GetMenuPreviewCenter(NG::OffsetF& offset) override;
-    void ContextMenuSwitchDragPreviewAnimationtNG(const RefPtr<NG::FrameNode>& dragPreviewNode,
-        const NG::OffsetF& offset) override;
-    void ShowPopup(const RefPtr<Component>& newComponent, bool disableTouchEvent = true) override;
-    void ShowPopupNG(int32_t targetId, const NG::PopupInfo& popupInfo,
-        const std::function<void(int32_t)>&& onWillDismiss = nullptr, bool interactiveDismiss = true) override;
-    void HidePopupNG(int32_t targetId) override;
-    void GetPopupInfoNG(int32_t targetId, NG::PopupInfo& popupInfo) override;
-    bool CancelPopup(const std::string& id) override;
-    void CloseMenu() override;
-    void ClearMenu() override;
-    void ClearMenuNG(int32_t targetId, bool inWindow, bool showAnimation = false) override;
-    void ClearPopupNG() override;
-    RefPtr<NG::FrameNode> ShowDialogNG(const DialogProperties& dialogProps, std::function<void()>&& buildFunc) override;
-    RefPtr<NG::FrameNode> ShowDialogNGWithNode(const DialogProperties& dialogProps,
-        const RefPtr<NG::UINode>& customNode) override;
-    void CloseDialogNG(const RefPtr<NG::FrameNode>& dialogNode) override;
-    void OpenCustomDialogNG(const DialogProperties& dialogProps, std::function<void(int32_t)>&& callback) override;
-    void CloseCustomDialogNG(int32_t dialogId) override;
-    void CloseCustomDialogNG(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)>&& callback) override;
-    void UpdateCustomDialogNG(const WeakPtr<NG::UINode>& node, const DialogProperties& dialogProps,
-        std::function<void(int32_t)>&& callback) override;
-    void HideSubWindowNG() override;
-    bool GetShown() override
-    {
-        return isShowed_;
-    }
+  void InitContainer() override;
+  void ResizeWindow() override;
+  NG::RectF GetRect() override;
+  void ShowMenu(const RefPtr<Component> &newComponent) override;
+  void ShowMenuNG(const RefPtr<NG::FrameNode> customNode,
+                  const NG::MenuParam &menuParam,
+                  const RefPtr<NG::FrameNode> &targetNode,
+                  const NG::OffsetF &offset) override;
+  void ShowMenuNG(std::function<void()> &&buildFunc,
+                  std::function<void()> &&previewBuildFunc,
+                  const NG::MenuParam &menuParam,
+                  const RefPtr<NG::FrameNode> &targetNode,
+                  const NG::OffsetF &offset) override;
+  bool ShowPreviewNG(bool isStartDraggingFromSubWindow = false) override;
+  void HidePreviewNG() override;
+  void HideMenuNG(const RefPtr<NG::FrameNode> &menu, int32_t targetId) override;
+  void HideMenuNG(bool showPreviewAnimation, bool startDrag) override;
+  void UpdateHideMenuOffsetNG(const NG::OffsetF &offset, float menuScale,
+                              bool isRedragStart) override;
+  void UpdatePreviewPosition() override;
+  bool GetMenuPreviewCenter(NG::OffsetF &offset) override;
+  void ContextMenuSwitchDragPreviewAnimationtNG(
+      const RefPtr<NG::FrameNode> &dragPreviewNode,
+      const NG::OffsetF &offset) override;
+  void ShowPopup(const RefPtr<Component> &newComponent,
+                 bool disableTouchEvent = true) override;
+  void ShowPopupNG(int32_t targetId, const NG::PopupInfo &popupInfo,
+                   const std::function<void(int32_t)> &&onWillDismiss = nullptr,
+                   bool interactiveDismiss = true) override;
+  void HidePopupNG(int32_t targetId) override;
+  void GetPopupInfoNG(int32_t targetId, NG::PopupInfo &popupInfo) override;
+  bool CancelPopup(const std::string &id) override;
+  void CloseMenu() override;
+  void ClearMenu() override;
+  void ClearMenuNG(int32_t targetId, bool inWindow,
+                   bool showAnimation = false) override;
+  void ClearPopupNG() override;
+  RefPtr<NG::FrameNode>
+  ShowDialogNG(const DialogProperties &dialogProps,
+               std::function<void()> &&buildFunc) override;
+  RefPtr<NG::FrameNode>
+  ShowDialogNGWithNode(const DialogProperties &dialogProps,
+                       const RefPtr<NG::UINode> &customNode) override;
+  void CloseDialogNG(const RefPtr<NG::FrameNode> &dialogNode) override;
+  void OpenCustomDialogNG(const DialogProperties &dialogProps,
+                          std::function<void(int32_t)> &&callback) override;
+  void CloseCustomDialogNG(int32_t dialogId) override;
+  void CloseCustomDialogNG(const WeakPtr<NG::UINode> &node,
+                           std::function<void(int32_t)> &&callback) override;
+  void UpdateCustomDialogNG(const WeakPtr<NG::UINode> &node,
+                            const DialogProperties &dialogProps,
+                            std::function<void(int32_t)> &&callback) override;
+  void HideSubWindowNG() override;
+  bool GetShown() override { return isShowed_; }
 
-    void SetHotAreas(const std::vector<Rect>& rects, int32_t nodeId) override;
-    void DeleteHotAreas(int32_t nodeId) override;
-    void ClearToast() override;
-    void ShowToast(const NG::ToastInfo& toastInfo) override;
-    void ShowDialog(const std::string& title, const std::string& message, const std::vector<ButtonInfo>& buttons,
-        bool autoCancel, std::function<void(int32_t, int32_t)>&& callback,
-        const std::set<std::string>& callbacks) override;
-    void ShowDialog(const PromptDialogAttr& dialogAttr, const std::vector<ButtonInfo>& buttons,
-        std::function<void(int32_t, int32_t)>&& callback, const std::set<std::string>& callbacks) override;
-    void ShowActionMenu(const std::string& title, const std::vector<ButtonInfo>& button,
-        std::function<void(int32_t, int32_t)>&& callback) override;
-    void CloseDialog(int32_t instanceId) override;
-    void OpenCustomDialog(const PromptDialogAttr& dialogAttr, std::function<void(int32_t)>&& callback) override;
-    void CloseCustomDialog(const int32_t dialogId) override;
-    void CloseCustomDialog(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)>&& callback) override;
-    const RefPtr<NG::OverlayManager> GetOverlayManager() override;
+  void SetHotAreas(const std::vector<Rect> &rects, int32_t nodeId) override;
+  void DeleteHotAreas(int32_t nodeId) override;
+  void ClearToast() override;
+  void ShowToast(const NG::ToastInfo &toastInfo) override;
+  void ShowDialog(const std::string &title, const std::string &message,
+                  const std::vector<ButtonInfo> &buttons, bool autoCancel,
+                  std::function<void(int32_t, int32_t)> &&callback,
+                  const std::set<std::string> &callbacks) override;
+  void ShowDialog(const PromptDialogAttr &dialogAttr,
+                  const std::vector<ButtonInfo> &buttons,
+                  std::function<void(int32_t, int32_t)> &&callback,
+                  const std::set<std::string> &callbacks) override;
+  void
+  ShowActionMenu(const std::string &title,
+                 const std::vector<ButtonInfo> &button,
+                 std::function<void(int32_t, int32_t)> &&callback) override;
+  void CloseDialog(int32_t instanceId) override;
+  void OpenCustomDialog(const PromptDialogAttr &dialogAttr,
+                        std::function<void(int32_t)> &&callback) override;
+  void CloseCustomDialog(const int32_t dialogId) override;
+  void CloseCustomDialog(const WeakPtr<NG::UINode> &node,
+                         std::function<void(int32_t)> &&callback) override;
+  const RefPtr<NG::OverlayManager> GetOverlayManager() override;
 
-    int32_t GetChildContainerId() const override
-    {
-        return childContainerId_;
-    }
-    sptr<OHOS::Rosen::Window> GetDialogWindow() const
-    {
-        return dialogWindow_;
-    }
-    bool IsToastWindow() const
-    {
-        return isToastWindow_;
-    }
-    void SetIsToastWindow(bool isToastWindow)
-    {
-        isToastWindow_ = isToastWindow;
-    }
+  int32_t GetChildContainerId() const override { return childContainerId_; }
+  sptr<OHOS::Rosen::Window> GetDialogWindow() const { return dialogWindow_; }
+  bool IsToastWindow() const { return isToastWindow_; }
+  void SetIsToastWindow(bool isToastWindow) { isToastWindow_ = isToastWindow; }
 
-    void UpdateAceView(int32_t width, int32_t height, float density, int32_t containerId);
+  void UpdateAceView(int32_t width, int32_t height, float density,
+                     int32_t containerId);
 
-    // Gets parent window's size and offset
-    Rect GetParentWindowRect() const override;
-    Rect GetUIExtensionHostWindowRect() const override;
-    bool CheckHostWindowStatus() const override;
+  // Gets parent window's size and offset
+  Rect GetParentWindowRect() const override;
+  Rect GetUIExtensionHostWindowRect() const override;
+  bool CheckHostWindowStatus() const override;
 
-    bool IsFocused() override;
-    void RequestFocus() override;
-    const sptr<OHOS::Rosen::Window>& GetSubWindow() const
-    {
-        return window_;
-    }
-    void ResizeWindowForFoldStatus() override;
-    void ResizeWindowForFoldStatus(int32_t parentContainerId) override;
-    void MarkDirtyDialogSafeArea() override;
+  bool IsFocused() override;
+  void RequestFocus() override;
+  const sptr<OHOS::Rosen::Window> &GetSubWindow() const { return window_; }
+  void ResizeWindowForFoldStatus() override;
+  void ResizeWindowForFoldStatus(int32_t parentContainerId) override;
+  void MarkDirtyDialogSafeArea() override;
 
-    bool Close() override;
+  bool Close() override;
 
 private:
-    RefPtr<StackElement> GetStack();
-    void AddMenu(const RefPtr<Component>& newComponent);
-    void ShowWindow(bool needFocus = true);
-    void HideWindow();
+  RefPtr<StackElement> GetStack();
+  void AddMenu(const RefPtr<Component> &newComponent);
+  void ShowWindow(bool needFocus = true);
+  void HideWindow();
 
-    // Convert Rect to Rosen::Rect
-    void RectConverter(const Rect& rect, Rosen::Rect& rosenRect);
+  // Convert Rect to Rosen::Rect
+  void RectConverter(const Rect &rect, Rosen::Rect &rosenRect);
 
-    bool CreateEventRunner();
-    void GetToastDialogWindowProperty(
-        int32_t& width, int32_t& height, int32_t& posX, int32_t& posY, float& density) const;
-    bool InitToastDialogWindow(int32_t width, int32_t height, int32_t posX, int32_t posY, bool isToast = false);
-    bool InitToastDialogView(int32_t width, int32_t height, float density);
-    void ShowToastForAbility(const NG::ToastInfo& toastInfo);
-    void ShowToastForService(const NG::ToastInfo& toastInfo);
-    void ShowDialogForAbility(const std::string& title, const std::string& message,
-        const std::vector<ButtonInfo>& buttons, bool autoCancel, std::function<void(int32_t, int32_t)>&& callback,
-        const std::set<std::string>& callbacks);
-    void ShowDialogForService(const std::string& title, const std::string& message,
-        const std::vector<ButtonInfo>& buttons, bool autoCancel, std::function<void(int32_t, int32_t)>&& callback,
-        const std::set<std::string>& callbacks);
-    void ShowDialogForAbility(const PromptDialogAttr& dialogAttr, const std::vector<ButtonInfo>& buttons,
-        std::function<void(int32_t, int32_t)>&& callback, const std::set<std::string>& callbacks);
-    void ShowDialogForService(const PromptDialogAttr& dialogAttr, const std::vector<ButtonInfo>& buttons,
-        std::function<void(int32_t, int32_t)>&& callback, const std::set<std::string>& callbacks);
-    void OpenCustomDialogForAbility(const PromptDialogAttr& dialogAttr, std::function<void(int32_t)>&& callback);
-    void OpenCustomDialogForService(const PromptDialogAttr& dialogAttr, std::function<void(int32_t)>&& callback);
-    void ShowActionMenuForAbility(const std::string& title, const std::vector<ButtonInfo>& button,
-        std::function<void(int32_t, int32_t)>&& callback);
-    void ShowActionMenuForService(const std::string& title, const std::vector<ButtonInfo>& button,
-        std::function<void(int32_t, int32_t)>&& callback);
+  bool CreateEventRunner();
+  void GetToastDialogWindowProperty(int32_t &width, int32_t &height,
+                                    int32_t &posX, int32_t &posY,
+                                    float &density) const;
+  bool InitToastDialogWindow(int32_t width, int32_t height, int32_t posX,
+                             int32_t posY, bool isToast = false);
+  bool InitToastDialogView(int32_t width, int32_t height, float density);
+  void ShowToastForAbility(const NG::ToastInfo &toastInfo);
+  void ShowToastForService(const NG::ToastInfo &toastInfo);
+  void ShowDialogForAbility(const std::string &title,
+                            const std::string &message,
+                            const std::vector<ButtonInfo> &buttons,
+                            bool autoCancel,
+                            std::function<void(int32_t, int32_t)> &&callback,
+                            const std::set<std::string> &callbacks);
+  void ShowDialogForService(const std::string &title,
+                            const std::string &message,
+                            const std::vector<ButtonInfo> &buttons,
+                            bool autoCancel,
+                            std::function<void(int32_t, int32_t)> &&callback,
+                            const std::set<std::string> &callbacks);
+  void ShowDialogForAbility(const PromptDialogAttr &dialogAttr,
+                            const std::vector<ButtonInfo> &buttons,
+                            std::function<void(int32_t, int32_t)> &&callback,
+                            const std::set<std::string> &callbacks);
+  void ShowDialogForService(const PromptDialogAttr &dialogAttr,
+                            const std::vector<ButtonInfo> &buttons,
+                            std::function<void(int32_t, int32_t)> &&callback,
+                            const std::set<std::string> &callbacks);
+  void OpenCustomDialogForAbility(const PromptDialogAttr &dialogAttr,
+                                  std::function<void(int32_t)> &&callback);
+  void OpenCustomDialogForService(const PromptDialogAttr &dialogAttr,
+                                  std::function<void(int32_t)> &&callback);
+  void
+  ShowActionMenuForAbility(const std::string &title,
+                           const std::vector<ButtonInfo> &button,
+                           std::function<void(int32_t, int32_t)> &&callback);
+  void
+  ShowActionMenuForService(const std::string &title,
+                           const std::vector<ButtonInfo> &button,
+                           std::function<void(int32_t, int32_t)> &&callback);
 
-    RefPtr<PipelineBase> GetChildPipelineContext() const;
-    void ContainerModalUnFocus();
+  RefPtr<PipelineBase> GetChildPipelineContext() const;
+  void ContainerModalUnFocus();
 
-    void HideFilter(bool isInSubWindow);
-    void HidePixelMap(bool startDrag = false, double x = 0, double y = 0, bool showAnimation = true);
-    void HideEventColumn();
-    Rosen::WindowType GetToastRosenType(bool IsSceneBoardEnabled);
+  void HideFilter(bool isInSubWindow);
+  void HidePixelMap(bool startDrag = false, double x = 0, double y = 0,
+                    bool showAnimation = true);
+  void HideEventColumn();
+  Rosen::WindowType GetToastRosenType(bool IsSceneBoardEnabled);
 
-    static int32_t id_;
-    int32_t windowId_ = 0;
-    int32_t parentContainerId_ = -1;
-    int32_t childContainerId_ = -1;
-    std::shared_ptr<OHOS::Rosen::RSUIDirector> rsUiDirector;
-    sptr<OHOS::Rosen::Window> window_ = nullptr;
-    RefPtr<SelectPopupComponent> popup_;
-    std::unordered_map<int32_t, std::vector<Rosen::Rect>> hotAreasMap_;
+  static int32_t id_;
+  int32_t windowId_ = 0;
+  int32_t parentContainerId_ = -1;
+  int32_t childContainerId_ = -1;
+  std::shared_ptr<OHOS::Rosen::RSUIDirector> rsUiDirector;
+  sptr<OHOS::Rosen::Window> window_ = nullptr;
+  RefPtr<SelectPopupComponent> popup_;
+  std::unordered_map<int32_t, std::vector<Rosen::Rect>> hotAreasMap_;
 
-    sptr<OHOS::Rosen::Window> dialogWindow_;
-    std::shared_ptr<AppExecFwk::EventRunner> eventLoop_;
-    std::shared_ptr<AppExecFwk::EventHandler> handler_;
-    int32_t targetId_ = -1;
-    bool isToastWindow_ = false;
-    int32_t popupTargetId_ = -1;
-    bool haveDialog_ = false;
-    bool isShowed_ = false;
-    sptr<OHOS::Rosen::Window> parentWindow_ = nullptr;
+  sptr<OHOS::Rosen::Window> dialogWindow_;
+  std::shared_ptr<AppExecFwk::EventRunner> eventLoop_;
+  std::shared_ptr<AppExecFwk::EventHandler> handler_;
+  int32_t targetId_ = -1;
+  bool isToastWindow_ = false;
+  int32_t popupTargetId_ = -1;
+  bool haveDialog_ = false;
+  bool isShowed_ = false;
+  sptr<OHOS::Rosen::Window> parentWindow_ = nullptr;
 };
 
 } // namespace OHOS::Ace

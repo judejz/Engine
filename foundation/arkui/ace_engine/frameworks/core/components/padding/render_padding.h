@@ -23,17 +23,17 @@ namespace OHOS::Ace {
 
 // The render node of padding component.
 class RenderPadding final : public RenderNode {
-    DECLARE_ACE_TYPE(RenderPadding, RenderNode);
+  DECLARE_ACE_TYPE(RenderPadding, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
-    void PerformLayout() override;
+  void PerformLayout() override;
 
 private:
-    Edge padding_;
+  Edge padding_;
 };
 
 } // namespace OHOS::Ace

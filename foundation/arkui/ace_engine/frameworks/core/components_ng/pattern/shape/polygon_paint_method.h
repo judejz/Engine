@@ -19,8 +19,8 @@
 #include "base/geometry/ng/size_t.h"
 #include "core/components_ng/base/geometry_node.h"
 #include "core/components_ng/pattern/shape/polygon_paint_property.h"
-#include "core/components_ng/pattern/shape/shape_paint_method.h"
 #include "core/components_ng/pattern/shape/shape_overlay_modifier.h"
+#include "core/components_ng/pattern/shape/shape_paint_method.h"
 #include "core/components_ng/pattern/shape/shape_paint_property.h"
 #include "core/components_ng/render/node_paint_method.h"
 #include "core/components_ng/render/polygon_painter.h"
@@ -28,53 +28,56 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT PolygonPaintMethod : public ShapePaintMethod {
-    DECLARE_ACE_TYPE(PolygonPaintMethod, ShapePaintMethod)
+  DECLARE_ACE_TYPE(PolygonPaintMethod, ShapePaintMethod)
 public:
-    PolygonPaintMethod() = default;
-    PolygonPaintMethod(
-        bool isClose,
-        const RefPtr<ShapePaintProperty>& shapePaintProperty,
-        const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
-        : ShapePaintMethod(shapePaintProperty, shapeOverlayModifier), isClose_(isClose)
-    {}
-    ~PolygonPaintMethod() override = default;
+  PolygonPaintMethod() = default;
+  PolygonPaintMethod(bool isClose,
+                     const RefPtr<ShapePaintProperty> &shapePaintProperty,
+                     const RefPtr<ShapeOverlayModifier> &shapeOverlayModifier)
+      : ShapePaintMethod(shapePaintProperty, shapeOverlayModifier),
+        isClose_(isClose) {}
+  ~PolygonPaintMethod() override = default;
 
-    CanvasDrawFunction GetContentDrawFunction(PaintWrapper* paintWrapper) override
-    {
-        CHECK_NULL_RETURN(paintWrapper, nullptr);
-        auto shapePaintProperty = DynamicCast<PolygonPaintProperty>(paintWrapper->GetPaintProperty()->Clone());
-        CHECK_NULL_RETURN(shapePaintProperty, nullptr);
+  CanvasDrawFunction
+  GetContentDrawFunction(PaintWrapper *paintWrapper) override {
+    CHECK_NULL_RETURN(paintWrapper, nullptr);
+    auto shapePaintProperty = DynamicCast<PolygonPaintProperty>(
+        paintWrapper->GetPaintProperty()->Clone());
+    CHECK_NULL_RETURN(shapePaintProperty, nullptr);
 
-        if (propertiesFromAncestor_) {
-            if (!shapePaintProperty->HasFill() && propertiesFromAncestor_->HasFill()) {
-                auto renderContext = paintWrapper->GetRenderContext();
-                renderContext->UpdateForegroundColor(propertiesFromAncestor_->GetFillValue());
-                renderContext->ResetForegroundColorStrategy();
-            }
-            shapePaintProperty->UpdateShapeProperty(propertiesFromAncestor_);
-        }
-        if (paintWrapper->HasForegroundColor()) {
-            shapePaintProperty->UpdateFill(paintWrapper->GetForegroundColor());
-        } else if (paintWrapper->HasForegroundColorStrategy()) {
-            shapePaintProperty->UpdateFill(Color::FOREGROUND);
-            shapePaintProperty->ResetFillOpacity();
-        }
-        const auto& geometryNode = paintWrapper->GetGeometryNode();
-        const auto& contentSize = geometryNode->GetContentSize();
-        if (!contentSize.IsPositive()) {
-            return nullptr;
-        }
-        return [shapePaintProperty, isClose = isClose_, paintWrapper](RSCanvas& canvas) {
-                    PolygonPainter::DrawPolygon(canvas, *shapePaintProperty, isClose);
-                    if (paintWrapper) {
-                        paintWrapper->FlushOverlayModifier();
-                    }
-                };
+    if (propertiesFromAncestor_) {
+      if (!shapePaintProperty->HasFill() &&
+          propertiesFromAncestor_->HasFill()) {
+        auto renderContext = paintWrapper->GetRenderContext();
+        renderContext->UpdateForegroundColor(
+            propertiesFromAncestor_->GetFillValue());
+        renderContext->ResetForegroundColorStrategy();
+      }
+      shapePaintProperty->UpdateShapeProperty(propertiesFromAncestor_);
     }
+    if (paintWrapper->HasForegroundColor()) {
+      shapePaintProperty->UpdateFill(paintWrapper->GetForegroundColor());
+    } else if (paintWrapper->HasForegroundColorStrategy()) {
+      shapePaintProperty->UpdateFill(Color::FOREGROUND);
+      shapePaintProperty->ResetFillOpacity();
+    }
+    const auto &geometryNode = paintWrapper->GetGeometryNode();
+    const auto &contentSize = geometryNode->GetContentSize();
+    if (!contentSize.IsPositive()) {
+      return nullptr;
+    }
+    return [shapePaintProperty, isClose = isClose_,
+            paintWrapper](RSCanvas &canvas) {
+      PolygonPainter::DrawPolygon(canvas, *shapePaintProperty, isClose);
+      if (paintWrapper) {
+        paintWrapper->FlushOverlayModifier();
+      }
+    };
+  }
 
 private:
-    bool isClose_;
-    ACE_DISALLOW_COPY_AND_MOVE(PolygonPaintMethod);
+  bool isClose_;
+  ACE_DISALLOW_COPY_AND_MOVE(PolygonPaintMethod);
 };
 
 } // namespace OHOS::Ace::NG

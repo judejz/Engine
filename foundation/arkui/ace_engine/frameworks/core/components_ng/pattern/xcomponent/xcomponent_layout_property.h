@@ -22,31 +22,31 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT XComponentLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(XComponentLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(XComponentLayoutProperty, LayoutProperty);
 
 public:
-    XComponentLayoutProperty() = default;
+  XComponentLayoutProperty() = default;
 
-    ~XComponentLayoutProperty() override = default;
+  ~XComponentLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<XComponentLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propXComponentType_ = CloneXComponentType();
-        return value;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<XComponentLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propXComponentType_ = CloneXComponentType();
+    return value;
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetXComponentType();
-    }
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetXComponentType();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(XComponentType, XComponentType, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(XComponentType, XComponentType,
+                                         PROPERTY_UPDATE_MEASURE);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(XComponentLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(XComponentLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 

@@ -26,51 +26,54 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT VideoLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(VideoLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(VideoLayoutProperty, LayoutProperty);
 
 public:
-    VideoLayoutProperty() = default;
+  VideoLayoutProperty() = default;
 
-    ~VideoLayoutProperty() override = default;
+  ~VideoLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<VideoLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propVideoStyle_ = CloneVideoStyle();
-        return value;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<VideoLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propVideoStyle_ = CloneVideoStyle();
+    return value;
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetVideoStyle();
-    }
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetVideoStyle();
+  }
 
-    void fullScreenReset()
-    {
-        auto src_ = GetVideoSourceValue("");
-        auto objectFit_ = GetObjectFitValue(ImageFit::COVER);
-        auto ImageSourceInfo_ = GetPosterImageInfoValue(ImageSourceInfo());
-        auto control_ = GetControlsValue(true);
-        auto videoSize_ = GetVideoSizeValue(SizeF());
-        Reset();
-        UpdateVideoSource(src_);
-        UpdateObjectFit(objectFit_);
-        UpdateControls(control_);
-        UpdatePosterImageInfo(ImageSourceInfo_);
-        UpdateVideoSize(videoSize_);
-    }
+  void fullScreenReset() {
+    auto src_ = GetVideoSourceValue("");
+    auto objectFit_ = GetObjectFitValue(ImageFit::COVER);
+    auto ImageSourceInfo_ = GetPosterImageInfoValue(ImageSourceInfo());
+    auto control_ = GetControlsValue(true);
+    auto videoSize_ = GetVideoSizeValue(SizeF());
+    Reset();
+    UpdateVideoSource(src_);
+    UpdateObjectFit(objectFit_);
+    UpdateControls(control_);
+    UpdatePosterImageInfo(ImageSourceInfo_);
+    UpdateVideoSize(videoSize_);
+  }
 
-    ACE_DEFINE_PROPERTY_GROUP(VideoStyle, VideoStyle);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(VideoStyle, ObjectFit, ImageFit, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(VideoStyle, VideoSource, std::string, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(VideoStyle, PosterImageInfo, ImageSourceInfo, PROPERTY_UPDATE_LAYOUT);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(VideoStyle, Controls, bool, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(VideoStyle, VideoSize, SizeF, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_GROUP(VideoStyle, VideoStyle);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(VideoStyle, ObjectFit, ImageFit,
+                                      PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(VideoStyle, VideoSource, std::string,
+                                      PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(VideoStyle, PosterImageInfo,
+                                      ImageSourceInfo, PROPERTY_UPDATE_LAYOUT);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(VideoStyle, Controls, bool,
+                                      PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(VideoStyle, VideoSize, SizeF,
+                                      PROPERTY_UPDATE_MEASURE);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(VideoLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(VideoLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 

@@ -21,30 +21,31 @@
 namespace OHOS::Ace {
 
 class WatchInteractiveEffect : public InteractiveEffect {
-    DECLARE_ACE_TYPE(WatchInteractiveEffect, InteractiveEffect);
+  DECLARE_ACE_TYPE(WatchInteractiveEffect, InteractiveEffect);
 
 public:
-    explicit WatchInteractiveEffect(const WeakPtr<PipelineContext>& context) : InteractiveEffect(context) {}
+  explicit WatchInteractiveEffect(const WeakPtr<PipelineContext> &context)
+      : InteractiveEffect(context) {}
 
-    ~WatchInteractiveEffect() override = default;
+  ~WatchInteractiveEffect() override = default;
 
-    void HandleOnClick() override
-    {
-        scaleBegin_ = scale_;
-        if (theme_) {
-            scaleEnd_ = scale_ * theme_->GetClickScale();         // scale_ * 0.95;
-            alphaBegin_ = theme_->GetClickAlphaBegin();           // 0.0
-            alphaEnd_ = theme_->GetClickAlphaEnd();               // 0.1
-            focusDuration_ = theme_->GetClickAnimationDuration(); // 200.0
-        } else {
-            LOGE("HandleOnClick : theme is not invalid");
-        }
+  void HandleOnClick() override {
+    scaleBegin_ = scale_;
+    if (theme_) {
+      scaleEnd_ = scale_ * theme_->GetClickScale();         // scale_ * 0.95;
+      alphaBegin_ = theme_->GetClickAlphaBegin();           // 0.0
+      alphaEnd_ = theme_->GetClickAlphaEnd();               // 0.1
+      focusDuration_ = theme_->GetClickAnimationDuration(); // 200.0
+    } else {
+      LOGE("HandleOnClick : theme is not invalid");
     }
+  }
 
-    void BuildClickAnimation() override;
+  void BuildClickAnimation() override;
 
 private:
-    void BuildClickScaleAnimation(const RefPtr<KeyframeAnimation<double>>& scaleAnimation);
+  void BuildClickScaleAnimation(
+      const RefPtr<KeyframeAnimation<double>> &scaleAnimation);
 };
 
 } // namespace OHOS::Ace

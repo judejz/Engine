@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "drawing_color_space.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -24,10 +24,10 @@ namespace Rosen {
 namespace Drawing {
 class NativeDrawingColorSpaceTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void NativeDrawingColorSpaceTest::SetUpTestCase() {}
@@ -41,11 +41,11 @@ void NativeDrawingColorSpaceTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingColorSpaceTest, NativeDrawingColorSpaceTest_ColorSpace001, TestSize.Level1)
-{
-    OH_Drawing_ColorSpace* colorSpace = OH_Drawing_ColorSpaceCreateSrgb();
-    EXPECT_NE(colorSpace, nullptr);
-    OH_Drawing_ColorSpaceDestroy(colorSpace);
+HWTEST_F(NativeDrawingColorSpaceTest, NativeDrawingColorSpaceTest_ColorSpace001,
+         TestSize.Level1) {
+  OH_Drawing_ColorSpace *colorSpace = OH_Drawing_ColorSpaceCreateSrgb();
+  EXPECT_NE(colorSpace, nullptr);
+  OH_Drawing_ColorSpaceDestroy(colorSpace);
 }
 
 /*
@@ -54,11 +54,11 @@ HWTEST_F(NativeDrawingColorSpaceTest, NativeDrawingColorSpaceTest_ColorSpace001,
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingColorSpaceTest, NativeDrawingColorSpaceTest_ColorSpace002, TestSize.Level1)
-{
-    OH_Drawing_ColorSpace* colorSpace = OH_Drawing_ColorSpaceCreateSrgbLinear();
-    EXPECT_NE(colorSpace, nullptr);
-    OH_Drawing_ColorSpaceDestroy(colorSpace);
+HWTEST_F(NativeDrawingColorSpaceTest, NativeDrawingColorSpaceTest_ColorSpace002,
+         TestSize.Level1) {
+  OH_Drawing_ColorSpace *colorSpace = OH_Drawing_ColorSpaceCreateSrgbLinear();
+  EXPECT_NE(colorSpace, nullptr);
+  OH_Drawing_ColorSpaceDestroy(colorSpace);
 }
 } // namespace Drawing
 } // namespace Rosen

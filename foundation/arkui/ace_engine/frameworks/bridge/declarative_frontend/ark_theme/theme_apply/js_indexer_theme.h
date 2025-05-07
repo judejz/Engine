@@ -22,21 +22,23 @@
 namespace OHOS::Ace::Framework {
 class JSIndexerTheme {
 public:
-    static void ApplyTheme()
-    {
-        auto themeColors = JSThemeUtils::GetThemeColors();
-        if (!themeColors) {
-            // no need to apply custom theme colors
-            return;
-        }
-
-        IndexerModel::GetInstance()->SetColor(themeColors->FontSecondary());
-        IndexerModel::GetInstance()->SetSelectedColor(themeColors->FontEmphasize());
-        IndexerModel::GetInstance()->SetPopupColor(themeColors->FontEmphasize());
-        IndexerModel::GetInstance()->SetPopupUnselectedColor(themeColors->FontPrimary());
-        IndexerModel::GetInstance()->SetPopupTitleBackground(themeColors->CompBackgroundTertiary());
-        IndexerModel::GetInstance()->SetSelectedBackgroundColor(themeColors->CompEmphasizeSecondary());
+  static void ApplyTheme() {
+    auto themeColors = JSThemeUtils::GetThemeColors();
+    if (!themeColors) {
+      // no need to apply custom theme colors
+      return;
     }
+
+    IndexerModel::GetInstance()->SetColor(themeColors->FontSecondary());
+    IndexerModel::GetInstance()->SetSelectedColor(themeColors->FontEmphasize());
+    IndexerModel::GetInstance()->SetPopupColor(themeColors->FontEmphasize());
+    IndexerModel::GetInstance()->SetPopupUnselectedColor(
+        themeColors->FontPrimary());
+    IndexerModel::GetInstance()->SetPopupTitleBackground(
+        themeColors->CompBackgroundTertiary());
+    IndexerModel::GetInstance()->SetSelectedBackgroundColor(
+        themeColors->CompEmphasizeSecondary());
+  }
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_INDEXER_THEME_H

@@ -20,50 +20,48 @@ namespace OHOS::Ace::Platform {
 
 std::unique_ptr<FontInfoMap> SystemFontManager::fontInfoMap_ = nullptr;
 
-void SystemFontManager::GetSystemFontList(std::vector<std::string>& fontList)
-{
-    GetSystemFontInfoMap();
-    if (!fontInfoMap_) {
-        return;
-    }
-    for (auto iter = fontInfoMap_->begin(); iter != fontInfoMap_->end(); iter++) {
-        fontList.push_back(iter->first);
-    }
+void SystemFontManager::GetSystemFontList(std::vector<std::string> &fontList) {
+  GetSystemFontInfoMap();
+  if (!fontInfoMap_) {
+    return;
+  }
+  for (auto iter = fontInfoMap_->begin(); iter != fontInfoMap_->end(); iter++) {
+    fontList.push_back(iter->first);
+  }
 }
 
-bool SystemFontManager::GetSystemFont(const std::string& fontName, FontInfo& fontInfo)
-{
-    GetSystemFontInfoMap();
-    if (!fontInfoMap_) {
-        return false;
-    }
-    auto findIter = fontInfoMap_->find(fontName);
-    if (fontInfoMap_->end() == findIter) {
-        return false;
-    }
-    fontInfo.path = findIter->second.path;
-    fontInfo.fullName = findIter->second.fullName;
-    fontInfo.weight = findIter->second.weight;
-    fontInfo.italic = findIter->second.italic;
-    return true;
+bool SystemFontManager::GetSystemFont(const std::string &fontName,
+                                      FontInfo &fontInfo) {
+  GetSystemFontInfoMap();
+  if (!fontInfoMap_) {
+    return false;
+  }
+  auto findIter = fontInfoMap_->find(fontName);
+  if (fontInfoMap_->end() == findIter) {
+    return false;
+  }
+  fontInfo.path = findIter->second.path;
+  fontInfo.fullName = findIter->second.fullName;
+  fontInfo.weight = findIter->second.weight;
+  fontInfo.italic = findIter->second.italic;
+  return true;
 }
 
-void SystemFontManager::GetSystemFontInfoMap()
-{
-    if (!fontInfoMap_) {
-        fontInfoMap_ = std::make_unique<FontInfoMap>();
+void SystemFontManager::GetSystemFontInfoMap() {
+  if (!fontInfoMap_) {
+    fontInfoMap_ = std::make_unique<FontInfoMap>();
+  }
+  if (fontInfoMap_->empty()) {
+    std::vector<FontInfoAndroid> fontInfoAndroids;
+    SystemFontJni::GetSystemFontInfo(fontInfoAndroids);
+    for (auto &fontInfoAndroid : fontInfoAndroids) {
+      FontInfo fontInfo;
+      fontInfo.path = fontInfoAndroid.path;
+      fontInfo.fullName = fontInfoAndroid.name;
+      fontInfo.weight = fontInfoAndroid.weight;
+      fontInfo.italic = fontInfoAndroid.italic;
+      fontInfoMap_->insert(std::make_pair(fontInfo.fullName, fontInfo));
     }
-    if (fontInfoMap_->empty()) {
-        std::vector<FontInfoAndroid> fontInfoAndroids;
-        SystemFontJni::GetSystemFontInfo(fontInfoAndroids);
-        for (auto& fontInfoAndroid : fontInfoAndroids) {
-            FontInfo fontInfo;
-            fontInfo.path = fontInfoAndroid.path;
-            fontInfo.fullName = fontInfoAndroid.name;
-            fontInfo.weight = fontInfoAndroid.weight;
-            fontInfo.italic = fontInfoAndroid.italic;
-            fontInfoMap_->insert(std::make_pair(fontInfo.fullName, fontInfo));
-        }
-    }
+  }
 }
 } // namespace OHOS::Ace::Platform

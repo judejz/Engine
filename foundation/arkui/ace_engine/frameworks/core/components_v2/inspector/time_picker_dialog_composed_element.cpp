@@ -23,78 +23,77 @@
 
 namespace OHOS::Ace::V2 {
 namespace {
-const std::unordered_map<std::string,
-    std::function<std::string(const TimePickerDialogComposedElement&)>> CREATE_JSON_MAP {
-    { "show", [](const TimePickerDialogComposedElement& inspector) { return inspector.GetShow(); } }
-};
+const std::unordered_map<
+    std::string,
+    std::function<std::string(const TimePickerDialogComposedElement &)>>
+    CREATE_JSON_MAP{
+        {"show", [](const TimePickerDialogComposedElement &inspector) {
+           return inspector.GetShow();
+         }}};
 }
 
-void TimePickerDialogComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(std::string("show: ").append(GetShow()));
+void TimePickerDialogComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(std::string("show: ").append(GetShow()));
 }
 
-std::unique_ptr<JsonValue> TimePickerDialogComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+std::unique_ptr<JsonValue>
+TimePickerDialogComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
+}
+
+std::string TimePickerDialogComposedElement::GetShow() const {
+  auto jsonValue = JsonUtil::Create(true);
+  auto jsonShow = JsonUtil::Create(true);
+  jsonValue->Put("selected", GetSelected().c_str());
+  jsonValue->Put("useMilitaryTime", GetUseMilitaryTime().c_str());
+  jsonShow->Put("show", jsonValue);
+  return jsonShow->ToString();
+}
+
+std::string TimePickerDialogComposedElement::GetSelected() const {
+  auto render = GetRenderPickerBase();
+  if (render) {
+    auto start = render->GetSelectedDate();
+    std::string selectedDate;
+    selectedDate += std::to_string(start.GetYear());
+    selectedDate += "-";
+    selectedDate += std::to_string(start.GetMonth());
+    selectedDate += "-";
+    selectedDate += std::to_string(start.GetDay());
+    return selectedDate;
+  }
+  return "";
+}
+
+std::string TimePickerDialogComposedElement::GetUseMilitaryTime() const {
+  auto render = GetRenderPickerBase();
+  auto useMilitaryTime = true;
+  if (render) {
+    auto columns = render->GetRenderPickerColumn();
+    for (const auto &column : columns) {
+      if (!column) {
+        continue;
+      }
+      if (column->GetColumnTag() == PickerBaseComponent::PICKER_AMPM_COLUMN) {
+        useMilitaryTime = false;
+        break;
+      }
     }
-    return resultJson;
+  }
+  return ConvertBoolToString(useMilitaryTime);
 }
 
-std::string TimePickerDialogComposedElement::GetShow() const
-{
-    auto jsonValue = JsonUtil::Create(true);
-    auto jsonShow = JsonUtil::Create(true);
-    jsonValue->Put("selected", GetSelected().c_str());
-    jsonValue->Put("useMilitaryTime", GetUseMilitaryTime().c_str());
-    jsonShow->Put("show", jsonValue);
-    return jsonShow->ToString();
-}
-
-std::string TimePickerDialogComposedElement::GetSelected() const
-{
-    auto render = GetRenderPickerBase();
-    if (render) {
-        auto start = render->GetSelectedDate();
-        std::string selectedDate;
-        selectedDate += std::to_string(start.GetYear());
-        selectedDate += "-";
-        selectedDate += std::to_string(start.GetMonth());
-        selectedDate += "-";
-        selectedDate += std::to_string(start.GetDay());
-        return selectedDate;
-    }
-    return "";
-}
-
-std::string TimePickerDialogComposedElement::GetUseMilitaryTime() const
-{
-    auto render = GetRenderPickerBase();
-    auto useMilitaryTime = true;
-    if (render) {
-        auto columns = render->GetRenderPickerColumn();
-        for (const auto& column : columns) {
-            if (!column) {
-                continue;
-            }
-            if (column->GetColumnTag() == PickerBaseComponent::PICKER_AMPM_COLUMN) {
-                useMilitaryTime = false;
-                break;
-            }
-        }
-    }
-    return ConvertBoolToString(useMilitaryTime);
-}
-
-RefPtr<RenderPickerBase> TimePickerDialogComposedElement::GetRenderPickerBase() const
-{
-    auto node = GetInspectorNode(PickerBaseElement::TypeId());
-    if (node) {
-        return AceType::DynamicCast<RenderPickerBase>(node);
-    }
-    return nullptr;
+RefPtr<RenderPickerBase>
+TimePickerDialogComposedElement::GetRenderPickerBase() const {
+  auto node = GetInspectorNode(PickerBaseElement::TypeId());
+  if (node) {
+    return AceType::DynamicCast<RenderPickerBase>(node);
+  }
+  return nullptr;
 }
 } // namespace OHOS::Ace::V2

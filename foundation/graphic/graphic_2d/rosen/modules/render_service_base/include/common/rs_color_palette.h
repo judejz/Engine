@@ -22,72 +22,61 @@
 namespace OHOS {
 namespace Rosen {
 struct RgbPalette {
-    RgbPalette() = delete;
-    static const RSColor& Black()
-    {
-        static RSColor val { 0, 0, 0 };
-        return val;
-    };
+  RgbPalette() = delete;
+  static const RSColor &Black() {
+    static RSColor val{0, 0, 0};
+    return val;
+  };
 
-    static const RSColor& Blue()
-    {
-        static RSColor val { 0, 0, 255 };
-        return val;
-    };
+  static const RSColor &Blue() {
+    static RSColor val{0, 0, 255};
+    return val;
+  };
 
-    static const RSColor& Cyan()
-    {
-        static RSColor val { 0, 255, 255 };
-        return val;
-    };
+  static const RSColor &Cyan() {
+    static RSColor val{0, 255, 255};
+    return val;
+  };
 
-    static const RSColor& DarkGray()
-    {
-        static RSColor val { 68, 68, 68 };
-        return val;
-    };
+  static const RSColor &DarkGray() {
+    static RSColor val{68, 68, 68};
+    return val;
+  };
 
-    static const RSColor& Gray()
-    {
-        static RSColor val { 136, 136, 136 };
-        return val;
-    };
+  static const RSColor &Gray() {
+    static RSColor val{136, 136, 136};
+    return val;
+  };
 
-    static const RSColor& Green()
-    {
-        static RSColor val { 0, 255, 0 };
-        return val;
-    };
+  static const RSColor &Green() {
+    static RSColor val{0, 255, 0};
+    return val;
+  };
 
-    static const RSColor& LightGray()
-    {
-        static RSColor val { 204, 204, 204 };
-        return val;
-    };
+  static const RSColor &LightGray() {
+    static RSColor val{204, 204, 204};
+    return val;
+  };
 
-    static const RSColor& Magenta()
-    {
-        static RSColor val { 255, 0, 255 };
-        return val;
-    };
+  static const RSColor &Magenta() {
+    static RSColor val{255, 0, 255};
+    return val;
+  };
 
-    static const RSColor& Red()
-    {
-        static RSColor val { 255, 0, 0 };
-        return val;
-    };
+  static const RSColor &Red() {
+    static RSColor val{255, 0, 0};
+    return val;
+  };
 
-    static const RSColor& Transparent()
-    {
-        static RSColor val { 0, 0, 0, 0 };
-        return val;
-    };
+  static const RSColor &Transparent() {
+    static RSColor val{0, 0, 0, 0};
+    return val;
+  };
 
-    static const RSColor& White()
-    {
-        static RSColor val { 255, 255, 255 };
-        return val;
-    };
+  static const RSColor &White() {
+    static RSColor val{255, 255, 255};
+    return val;
+  };
 };
 } // namespace Rosen
 } // namespace OHOS

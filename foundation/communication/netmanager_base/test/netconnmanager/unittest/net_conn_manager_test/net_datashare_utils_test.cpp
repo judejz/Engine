@@ -28,20 +28,18 @@ using namespace testing::ext;
 std::unique_ptr<NetDataShareHelperUtils> netDataShareHelperUtils_ = nullptr;
 class NetDataShareHelperUtilsTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
-void NetDataShareHelperUtilsTest::SetUpTestCase()
-{
-    netDataShareHelperUtils_ = std::make_unique<NetDataShareHelperUtils>();
+void NetDataShareHelperUtilsTest::SetUpTestCase() {
+  netDataShareHelperUtils_ = std::make_unique<NetDataShareHelperUtils>();
 }
 
-void NetDataShareHelperUtilsTest::TearDownTestCase()
-{
-    netDataShareHelperUtils_.reset();
+void NetDataShareHelperUtilsTest::TearDownTestCase() {
+  netDataShareHelperUtils_.reset();
 }
 
 void NetDataShareHelperUtilsTest::SetUp() {}
@@ -53,16 +51,16 @@ void NetDataShareHelperUtilsTest::TearDown() {}
  * @tc.desc: Test NetDataShareHelperUtils::Insert
  * @tc.type: FUNC
  */
-HWTEST_F(NetDataShareHelperUtilsTest, InsertTest001, TestSize.Level1)
-{
-    std::string airplaneMode = "1";
-    Uri uri(AIRPLANE_MODE_URI);
-    int32_t ret = netDataShareHelperUtils_->Insert(uri, KEY_AIRPLANE_MODE, airplaneMode);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(NetDataShareHelperUtilsTest, InsertTest001, TestSize.Level1) {
+  std::string airplaneMode = "1";
+  Uri uri(AIRPLANE_MODE_URI);
+  int32_t ret =
+      netDataShareHelperUtils_->Insert(uri, KEY_AIRPLANE_MODE, airplaneMode);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    airplaneMode = "0";
-    ret = netDataShareHelperUtils_->Insert(uri, KEY_AIRPLANE_MODE, airplaneMode);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  airplaneMode = "0";
+  ret = netDataShareHelperUtils_->Insert(uri, KEY_AIRPLANE_MODE, airplaneMode);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
 /**
@@ -70,17 +68,17 @@ HWTEST_F(NetDataShareHelperUtilsTest, InsertTest001, TestSize.Level1)
  * @tc.desc: Test NetDataShareHelperUtils::Insert
  * @tc.type: FUNC
  */
-HWTEST_F(NetDataShareHelperUtilsTest, InsertTest002, TestSize.Level1)
-{
-    NetManagerBaseDataShareToken token;
-    std::string airplaneMode = "1";
-    Uri uri(AIRPLANE_MODE_URI);
-    int32_t ret = netDataShareHelperUtils_->Insert(uri, KEY_AIRPLANE_MODE, airplaneMode);
-    ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
+HWTEST_F(NetDataShareHelperUtilsTest, InsertTest002, TestSize.Level1) {
+  NetManagerBaseDataShareToken token;
+  std::string airplaneMode = "1";
+  Uri uri(AIRPLANE_MODE_URI);
+  int32_t ret =
+      netDataShareHelperUtils_->Insert(uri, KEY_AIRPLANE_MODE, airplaneMode);
+  ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
 
-    airplaneMode = "0";
-    ret = netDataShareHelperUtils_->Insert(uri, KEY_AIRPLANE_MODE, airplaneMode);
-    ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
+  airplaneMode = "0";
+  ret = netDataShareHelperUtils_->Insert(uri, KEY_AIRPLANE_MODE, airplaneMode);
+  ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
 }
 
 /**
@@ -88,17 +86,17 @@ HWTEST_F(NetDataShareHelperUtilsTest, InsertTest002, TestSize.Level1)
  * @tc.desc: Test NetDataShareHelperUtils::Update
  * @tc.type: FUNC
  */
-HWTEST_F(NetDataShareHelperUtilsTest, UpdateTest002, TestSize.Level1)
-{
-    NetManagerBaseDataShareToken token;
-    std::string airplaneMode = "1";
-    Uri uri(AIRPLANE_MODE_URI);
-    int32_t ret = netDataShareHelperUtils_->Update(uri, KEY_AIRPLANE_MODE, airplaneMode);
-    ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
+HWTEST_F(NetDataShareHelperUtilsTest, UpdateTest002, TestSize.Level1) {
+  NetManagerBaseDataShareToken token;
+  std::string airplaneMode = "1";
+  Uri uri(AIRPLANE_MODE_URI);
+  int32_t ret =
+      netDataShareHelperUtils_->Update(uri, KEY_AIRPLANE_MODE, airplaneMode);
+  ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
 
-    airplaneMode = "0";
-    ret = netDataShareHelperUtils_->Update(uri, KEY_AIRPLANE_MODE, airplaneMode);
-    ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
+  airplaneMode = "0";
+  ret = netDataShareHelperUtils_->Update(uri, KEY_AIRPLANE_MODE, airplaneMode);
+  ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
 }
 
 /**
@@ -106,13 +104,13 @@ HWTEST_F(NetDataShareHelperUtilsTest, UpdateTest002, TestSize.Level1)
  * @tc.desc: Test NetDataShareHelperUtils::Query
  * @tc.type: FUNC
  */
-HWTEST_F(NetDataShareHelperUtilsTest, QueryTest001, TestSize.Level1)
-{
-    std::string airplaneMode;
-    Uri uri(AIRPLANE_MODE_URI);
-    int32_t ret = netDataShareHelperUtils_->Query(uri, KEY_AIRPLANE_MODE, airplaneMode);
-    ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
-    std::cout << "QueryTest result:" << airplaneMode << std::endl;
+HWTEST_F(NetDataShareHelperUtilsTest, QueryTest001, TestSize.Level1) {
+  std::string airplaneMode;
+  Uri uri(AIRPLANE_MODE_URI);
+  int32_t ret =
+      netDataShareHelperUtils_->Query(uri, KEY_AIRPLANE_MODE, airplaneMode);
+  ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
+  std::cout << "QueryTest result:" << airplaneMode << std::endl;
 }
 
 /**
@@ -120,14 +118,14 @@ HWTEST_F(NetDataShareHelperUtilsTest, QueryTest001, TestSize.Level1)
  * @tc.desc: Test NetDataShareHelperUtils::Query
  * @tc.type: FUNC
  */
-HWTEST_F(NetDataShareHelperUtilsTest, QueryTest002, TestSize.Level1)
-{
-    NetManagerBaseDataShareToken token;
-    std::string airplaneMode;
-    Uri uri(AIRPLANE_MODE_URI);
-    int32_t ret = netDataShareHelperUtils_->Query(uri, KEY_AIRPLANE_MODE, airplaneMode);
-    ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
-    std::cout << "QueryTest result:" << airplaneMode << std::endl;
+HWTEST_F(NetDataShareHelperUtilsTest, QueryTest002, TestSize.Level1) {
+  NetManagerBaseDataShareToken token;
+  std::string airplaneMode;
+  Uri uri(AIRPLANE_MODE_URI);
+  int32_t ret =
+      netDataShareHelperUtils_->Query(uri, KEY_AIRPLANE_MODE, airplaneMode);
+  ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
+  std::cout << "QueryTest result:" << airplaneMode << std::endl;
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

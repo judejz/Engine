@@ -20,7 +20,8 @@
 #include "base/utils/macros.h"
 
 #ifdef ACE_DEBUG
-#define CHECK_RUN_ON(threadType) ACE_DCHECK(OHOS::Ace::CheckThread(TaskExecutor::TaskType::threadType))
+#define CHECK_RUN_ON(threadType)                                               \
+  ACE_DCHECK(OHOS::Ace::CheckThread(TaskExecutor::TaskType::threadType))
 #else
 #define CHECK_RUN_ON(threadType)
 #endif

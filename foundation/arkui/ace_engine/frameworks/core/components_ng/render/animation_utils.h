@@ -34,54 +34,75 @@ using InteractiveAnimationCallback = std::function<void()>;
 
 class ACE_FORCE_EXPORT AnimationUtils {
 public:
-    class Animation;
+  class Animation;
 
-    class InteractiveAnimation;
+  class InteractiveAnimation;
 
-    static void OpenImplicitAnimation(
-        const AnimationOption& option, const RefPtr<Curve>& curve, const std::function<void()>& finishCallback);
-    static bool CloseImplicitAnimation();
-    static bool IsImplicitAnimationOpen();
-    static void Animate(const AnimationOption& option, const PropertyCallback& callback,
-        const FinishCallback& finishCallback = nullptr, const RepeatCallback& repeatCallback = nullptr);
-    static void AddKeyFrame(float fraction, const RefPtr<Curve>& curve, const PropertyCallback& callback);
-    static void AddKeyFrame(float fraction, const PropertyCallback& callback);
-    static void AddDurationKeyFrame(int duration, const RefPtr<Curve>& curve, const PropertyCallback& callback);
+  static void
+  OpenImplicitAnimation(const AnimationOption &option,
+                        const RefPtr<Curve> &curve,
+                        const std::function<void()> &finishCallback);
+  static bool CloseImplicitAnimation();
+  static bool IsImplicitAnimationOpen();
+  static void Animate(const AnimationOption &option,
+                      const PropertyCallback &callback,
+                      const FinishCallback &finishCallback = nullptr,
+                      const RepeatCallback &repeatCallback = nullptr);
+  static void AddKeyFrame(float fraction, const RefPtr<Curve> &curve,
+                          const PropertyCallback &callback);
+  static void AddKeyFrame(float fraction, const PropertyCallback &callback);
+  static void AddDurationKeyFrame(int duration, const RefPtr<Curve> &curve,
+                                  const PropertyCallback &callback);
 
-    // Similar to Animate, but reuses current options and replaces callback
-    static void AnimateWithCurrentOptions(
-        const PropertyCallback& callback, const FinishCallback& finishCallback, bool timingSensitive = true);
-    // Similar to Animate, but reuses current callback and replaces options
-    static void AnimateWithCurrentCallback(const AnimationOption& option, const PropertyCallback& callback);
+  // Similar to Animate, but reuses current options and replaces callback
+  static void AnimateWithCurrentOptions(const PropertyCallback &callback,
+                                        const FinishCallback &finishCallback,
+                                        bool timingSensitive = true);
+  // Similar to Animate, but reuses current callback and replaces options
+  static void AnimateWithCurrentCallback(const AnimationOption &option,
+                                         const PropertyCallback &callback);
 
-    static std::shared_ptr<AnimationUtils::Animation> StartAnimation(const AnimationOption& option,
-        const PropertyCallback& callback, const FinishCallback& finishCallback = nullptr,
-        const RepeatCallback& repeatCallback = nullptr);
-    static void StopAnimation(const std::shared_ptr<AnimationUtils::Animation>& animation);
-    static void BlendBgColorAnimation(
-        RefPtr<NG::RenderContext>& renderContext, const Color& endColor, int32_t duration, const RefPtr<Curve>& curve);
-    static void PauseAnimation(const std::shared_ptr<AnimationUtils::Animation>& animation);
-    static void ResumeAnimation(const std::shared_ptr<AnimationUtils::Animation>& animation);
-    static void ExecuteWithoutAnimation(const PropertyCallback& callback);
+  static std::shared_ptr<AnimationUtils::Animation>
+  StartAnimation(const AnimationOption &option,
+                 const PropertyCallback &callback,
+                 const FinishCallback &finishCallback = nullptr,
+                 const RepeatCallback &repeatCallback = nullptr);
+  static void
+  StopAnimation(const std::shared_ptr<AnimationUtils::Animation> &animation);
+  static void BlendBgColorAnimation(RefPtr<NG::RenderContext> &renderContext,
+                                    const Color &endColor, int32_t duration,
+                                    const RefPtr<Curve> &curve);
+  static void
+  PauseAnimation(const std::shared_ptr<AnimationUtils::Animation> &animation);
+  static void
+  ResumeAnimation(const std::shared_ptr<AnimationUtils::Animation> &animation);
+  static void ExecuteWithoutAnimation(const PropertyCallback &callback);
 
-    static std::shared_ptr<AnimationUtils::InteractiveAnimation> CreateInteractiveAnimation(
-        const InteractiveAnimationCallback& addCallback, const FinishCallback& callback);
+  static std::shared_ptr<AnimationUtils::InteractiveAnimation>
+  CreateInteractiveAnimation(const InteractiveAnimationCallback &addCallback,
+                             const FinishCallback &callback);
 
-    static void UpdateInteractiveAnimation(
-        const std::shared_ptr<AnimationUtils::InteractiveAnimation>& interactiveAnimation, float progress);
+  static void UpdateInteractiveAnimation(
+      const std::shared_ptr<AnimationUtils::InteractiveAnimation>
+          &interactiveAnimation,
+      float progress);
 
-    static void ContinueInteractiveAnimation(
-        const std::shared_ptr<AnimationUtils::InteractiveAnimation>& interactiveAnimation);
+  static void ContinueInteractiveAnimation(
+      const std::shared_ptr<AnimationUtils::InteractiveAnimation>
+          &interactiveAnimation);
 
-    static int32_t StartInteractiveAnimation(
-        const std::shared_ptr<AnimationUtils::InteractiveAnimation>& interactiveAnimation);
+  static int32_t StartInteractiveAnimation(
+      const std::shared_ptr<AnimationUtils::InteractiveAnimation>
+          &interactiveAnimation);
 
-    static void ReverseInteractiveAnimation(
-        const std::shared_ptr<AnimationUtils::InteractiveAnimation>& interactiveAnimation);
+  static void ReverseInteractiveAnimation(
+      const std::shared_ptr<AnimationUtils::InteractiveAnimation>
+          &interactiveAnimation);
 
-    static void AddInteractiveAnimation(
-        const std::shared_ptr<AnimationUtils::InteractiveAnimation>& interactiveAnimation,
-        const std::function<void()>& callback);
+  static void AddInteractiveAnimation(
+      const std::shared_ptr<AnimationUtils::InteractiveAnimation>
+          &interactiveAnimation,
+      const std::function<void()> &callback);
 };
 } // namespace OHOS::Ace
 

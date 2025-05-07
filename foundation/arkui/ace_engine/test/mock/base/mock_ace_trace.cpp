@@ -17,60 +17,62 @@
 
 namespace OHOS::Ace {
 
-void AceTraceBegin(const char* name) {}
+void AceTraceBegin(const char *name) {}
 
 void AceTraceEnd() {}
 
-void AceTraceBeginCommercial(const char* name) {}
+void AceTraceBeginCommercial(const char *name) {}
 void AceTraceEndCommercial() {}
 
-void AceAsyncTraceBegin(int32_t taskId, const char* name, bool isAnimationTrace) {}
+void AceAsyncTraceBegin(int32_t taskId, const char *name,
+                        bool isAnimationTrace) {}
 
-void AceAsyncTraceEnd(int32_t taskId, const char* name, bool isAnimationTrace) {}
-
-void AceAsyncTraceBeginCommercial(int32_t taskId, const char* name, bool isAnimationTrace) {}
-
-void AceAsyncTraceEndCommercial(int32_t taskId, const char* name, bool isAnimationTrace) {}
-
-void AceCountTrace(const char* key, int32_t count) {}
-
-bool AceTraceBeginWithArgv(const char* /* format */, va_list /* args */)
-{
-    return false;
+void AceAsyncTraceEnd(int32_t taskId, const char *name, bool isAnimationTrace) {
 }
 
-bool AceTraceBeginWithArgs(const char* /* format */, ...)
-{
-    return false;
+void AceAsyncTraceBeginCommercial(int32_t taskId, const char *name,
+                                  bool isAnimationTrace) {}
+
+void AceAsyncTraceEndCommercial(int32_t taskId, const char *name,
+                                bool isAnimationTrace) {}
+
+void AceCountTrace(const char *key, int32_t count) {}
+
+bool AceTraceBeginWithArgv(const char * /* format */, va_list /* args */) {
+  return false;
 }
 
-void AceCountTraceWidthArgs(int32_t count, const char* format, ...) {}
+bool AceTraceBeginWithArgs(const char * /* format */, ...) { return false; }
 
-AceScopedTrace::AceScopedTrace(const char* /* format */, ...) {}
+void AceCountTraceWidthArgs(int32_t count, const char *format, ...) {}
+
+AceScopedTrace::AceScopedTrace(const char * /* format */, ...) {}
 
 AceScopedTrace::~AceScopedTrace() = default;
 
-AceScopedTraceCommercial::AceScopedTraceCommercial(const char* format, ...) {}
+AceScopedTraceCommercial::AceScopedTraceCommercial(const char *format, ...) {}
 
 AceScopedTraceCommercial::~AceScopedTraceCommercial() {}
 
-AceScopedTraceFlag::AceScopedTraceFlag(bool /* flag */, const char* /* format */, ...) {}
+AceScopedTraceFlag::AceScopedTraceFlag(bool /* flag */,
+                                       const char * /* format */, ...) {}
 
 AceScopedTraceFlag::~AceScopedTraceFlag() {}
 
-std::string ACE_EXPORT AceAsyncTraceBeginWithArgv(int32_t /* taskId */, const char* /* format */, va_list /* args */)
-{
-    return {};
+std::string ACE_EXPORT AceAsyncTraceBeginWithArgv(int32_t /* taskId */,
+                                                  const char * /* format */,
+                                                  va_list /* args */) {
+  return {};
 }
 
-std::string ACE_EXPORT AceAsyncTraceBeginWithArgs(int32_t /* taskId */, char* /* format */, ...)
-{
-    return {};
+std::string ACE_EXPORT AceAsyncTraceBeginWithArgs(int32_t /* taskId */,
+                                                  char * /* format */, ...) {
+  return {};
 }
 
 std::atomic<std::int32_t> AceAsyncScopedTrace::id_ = 0;
 
-AceAsyncScopedTrace::AceAsyncScopedTrace(const char* /* format */, ...) {}
+AceAsyncScopedTrace::AceAsyncScopedTrace(const char * /* format */, ...) {}
 
 AceAsyncScopedTrace::~AceAsyncScopedTrace() = default;
 } // namespace OHOS::Ace

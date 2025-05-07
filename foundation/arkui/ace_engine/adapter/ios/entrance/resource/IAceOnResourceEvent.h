@@ -16,6 +16,6 @@
 #ifndef IAceOnResourceEvent_h
 #define IAceOnResourceEvent_h
 
-typedef void (^IAceOnResourceEvent)(NSString* eventId, NSString* param);
+typedef void (^IAceOnResourceEvent)(NSString *eventId, NSString *param);
 
 #endif /* IAceOnResourceEvent_h */

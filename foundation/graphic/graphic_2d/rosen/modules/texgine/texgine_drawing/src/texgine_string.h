@@ -25,24 +25,24 @@ namespace Rosen {
 namespace TextEngine {
 class TexgineString {
 public:
-    /*
-     * @brief Returns the pointer of SkString
-     */
-    std::string *GetString();
+  /*
+   * @brief Returns the pointer of SkString
+   */
+  std::string *GetString();
 
-    /*
-     * @brief Sets SkString to TexgineString
-     * @param string SkString
-     */
-    void SetString(const std::shared_ptr<std::string> string);
+  /*
+   * @brief Sets SkString to TexgineString
+   * @param string SkString
+   */
+  void SetString(const std::shared_ptr<std::string> string);
 
-    /*
-     * @brief Covert SkString to String
-     */
-    std::string ToString() const;
+  /*
+   * @brief Covert SkString to String
+   */
+  std::string ToString() const;
 
 private:
-    std::shared_ptr<std::string> string_ = std::make_shared<std::string>();
+  std::shared_ptr<std::string> string_ = std::make_shared<std::string>();
 };
 } // namespace TextEngine
 } // namespace Rosen

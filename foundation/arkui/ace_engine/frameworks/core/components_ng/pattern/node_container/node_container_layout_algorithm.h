@@ -21,22 +21,22 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT NodeContainerLayoutAlgorithm : public StackLayoutAlgorithm {
-    DECLARE_ACE_TYPE(NodeContainerLayoutAlgorithm, StackLayoutAlgorithm);
+  DECLARE_ACE_TYPE(NodeContainerLayoutAlgorithm, StackLayoutAlgorithm);
 
 public:
-    NodeContainerLayoutAlgorithm() = default;
-    ~NodeContainerLayoutAlgorithm() override = default;
+  NodeContainerLayoutAlgorithm() = default;
+  ~NodeContainerLayoutAlgorithm() override = default;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF&  /*contentConstraint*/, LayoutWrapper*  /*layoutWrapper*/) override
-    {
-        return std::nullopt;
-    }
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF & /*contentConstraint*/,
+                 LayoutWrapper * /*layoutWrapper*/) override {
+    return std::nullopt;
+  }
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(NodeContainerLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(NodeContainerLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

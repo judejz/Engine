@@ -22,20 +22,20 @@
 namespace OHOS::Ace {
 
 class RenderProxy : public RenderNode {
-    DECLARE_ACE_TYPE(RenderProxy, RenderNode);
+  DECLARE_ACE_TYPE(RenderProxy, RenderNode);
 
 public:
-    explicit RenderProxy(bool takeBoundary = false) : RenderNode(takeBoundary) {}
-    ~RenderProxy() override = default;
+  explicit RenderProxy(bool takeBoundary = false) : RenderNode(takeBoundary) {}
+  ~RenderProxy() override = default;
 
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
-    void PerformLayout() override;
+  void PerformLayout() override;
 
 private:
-    bool passMinSize_ = true;
+  bool passMinSize_ = true;
 };
 
 } // namespace OHOS::Ace

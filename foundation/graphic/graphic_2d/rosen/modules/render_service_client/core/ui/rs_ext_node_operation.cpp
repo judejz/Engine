@@ -16,26 +16,24 @@
 
 namespace OHOS {
 namespace Rosen {
-RSExtNodeOperation& RSExtNodeOperation::GetInstance()
-{
-    static RSExtNodeOperation singleton;
-    return singleton;
+RSExtNodeOperation &RSExtNodeOperation::GetInstance() {
+  static RSExtNodeOperation singleton;
+  return singleton;
 }
 
-bool RSExtNodeOperation::CheckNeedToProcess(std::string xcomponentId)
-{
-    (void)xcomponentId;
-    return false;
+bool RSExtNodeOperation::CheckNeedToProcess(std::string xcomponentId) {
+  (void)xcomponentId;
+  return false;
 }
 
-void RSExtNodeOperation::ProcessRSExtNode(std::string xcomponentId,
-    uint64_t nodeId, float x, float y, std::shared_ptr<RSSurfaceNode> surfaceNode)
-{
-    (void)xcomponentId;
-    (void)nodeId;
-    (void)x;
-    (void)y;
-    (void)surfaceNode;
+void RSExtNodeOperation::ProcessRSExtNode(
+    std::string xcomponentId, uint64_t nodeId, float x, float y,
+    std::shared_ptr<RSSurfaceNode> surfaceNode) {
+  (void)xcomponentId;
+  (void)nodeId;
+  (void)x;
+  (void)y;
+  (void)surfaceNode;
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

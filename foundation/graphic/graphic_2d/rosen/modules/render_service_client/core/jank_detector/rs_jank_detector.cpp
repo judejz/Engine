@@ -27,96 +27,90 @@
 
 namespace {
 struct FrameMsg {
-    uint64_t totalTime = 0;
-    uint64_t uiDrawTime = 0;
-    uint64_t renderDrawTime = 0;
-    int dropUiFrameNum = 0;
-    std::string abilityName;
+  uint64_t totalTime = 0;
+  uint64_t uiDrawTime = 0;
+  uint64_t renderDrawTime = 0;
+  int dropUiFrameNum = 0;
+  std::string abilityName;
 };
 
-void DrawEventReport(const FrameMsg &frameMsg, const std::string &stringId)
-{
+void DrawEventReport(const FrameMsg &frameMsg, const std::string &stringId) {
 #ifdef ROSEN_OHOS
-    int32_t pid = OHOS::GetRealPid();
-    uint32_t uid = getuid();
-    std::string msg = "It took " + std::to_string(frameMsg.totalTime) + "ns to draw, "
-        + "UI took " + std::to_string(frameMsg.uiDrawTime) + "ns to draw, "
-        + "RSRenderThread took " + std::to_string(frameMsg.renderDrawTime) + "ns to draw, "
-        + "RSRenderThread dropped " + std::to_string(frameMsg.dropUiFrameNum) + " UI Frames";
+  int32_t pid = OHOS::GetRealPid();
+  uint32_t uid = getuid();
+  std::string msg =
+      "It took " + std::to_string(frameMsg.totalTime) + "ns to draw, " +
+      "UI took " + std::to_string(frameMsg.uiDrawTime) + "ns to draw, " +
+      "RSRenderThread took " + std::to_string(frameMsg.renderDrawTime) +
+      "ns to draw, " + "RSRenderThread dropped " +
+      std::to_string(frameMsg.dropUiFrameNum) + " UI Frames";
 
-    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, stringId,
-        OHOS::HiviewDFX::HiSysEvent::EventType::FAULT,
-        "PID", pid,
-        "UID", uid,
-        "ABILITY_NAME", frameMsg.abilityName,
-        "MSG", msg);
+  HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, stringId,
+                  OHOS::HiviewDFX::HiSysEvent::EventType::FAULT, "PID", pid,
+                  "UID", uid, "ABILITY_NAME", frameMsg.abilityName, "MSG", msg);
 #endif
 }
-}
+} // namespace
 
 namespace OHOS {
 namespace Rosen {
-uint64_t RSJankDetector::GetSysTimeNs()
-{
-    auto now = std::chrono::steady_clock::now().time_since_epoch();
-    return std::chrono::duration_cast<std::chrono::nanoseconds>(now).count();
+uint64_t RSJankDetector::GetSysTimeNs() {
+  auto now = std::chrono::steady_clock::now().time_since_epoch();
+  return std::chrono::duration_cast<std::chrono::nanoseconds>(now).count();
 }
 
-void RSJankDetector::SetRefreshPeriod(uint64_t refreshPeriod)
-{
-    refreshPeriod_ = refreshPeriod;
+void RSJankDetector::SetRefreshPeriod(uint64_t refreshPeriod) {
+  refreshPeriod_ = refreshPeriod;
 }
 
-uint64_t RSJankDetector::GetRefreshPeriod() const
-{
-    return refreshPeriod_;
+uint64_t RSJankDetector::GetRefreshPeriod() const { return refreshPeriod_; }
+
+void RSJankDetector::UpdateUiDrawFrameMsg(uint64_t startTimeStamp,
+                                          uint64_t endTimeStamp,
+                                          const std::string &abilityName) {
+  // In some scenes we don't have startTimeStamp(e.g. in OnSurfaceChanged),
+  // so we temporarily don't count this situation.
+  if (startTimeStamp == 0) {
+    return;
+  }
+
+  UiDrawFrameMsg uiFrame;
+  uiFrame.startTimeStamp = startTimeStamp;
+  uiFrame.endTimeStamp = endTimeStamp;
+  uiFrame.abilityName = abilityName;
+  uiDrawFrames_.emplace_back(uiFrame);
 }
 
-void RSJankDetector::UpdateUiDrawFrameMsg(uint64_t startTimeStamp, uint64_t endTimeStamp,
-    const std::string& abilityName)
-{
-    // In some scenes we don't have startTimeStamp(e.g. in OnSurfaceChanged),
-    // so we temporarily don't count this situation.
-    if (startTimeStamp == 0) {
-        return;
-    }
+void RSJankDetector::CalculateSkippedFrame(uint64_t renderStartTimeStamp,
+                                           uint64_t renderEndTimeStamp) {
+  FrameMsg frameMsg;
+  uint64_t uiStartTimeStamp = 0;
+  uint64_t uiEndTimeStamp = 0;
+  if (!uiDrawFrames_.empty()) {
+    UiDrawFrameMsg uiDrawFrame = uiDrawFrames_.back();
+    frameMsg.dropUiFrameNum = uiDrawFrames_.size() - 1;
+    uiStartTimeStamp = uiDrawFrame.startTimeStamp;
+    uiEndTimeStamp = uiDrawFrame.endTimeStamp;
+    frameMsg.abilityName = uiDrawFrame.abilityName;
+  }
 
-    UiDrawFrameMsg uiFrame;
-    uiFrame.startTimeStamp = startTimeStamp;
-    uiFrame.endTimeStamp = endTimeStamp;
-    uiFrame.abilityName = abilityName;
-    uiDrawFrames_.emplace_back(uiFrame);
-}
+  frameMsg.uiDrawTime = uiEndTimeStamp - uiStartTimeStamp;
+  frameMsg.renderDrawTime = renderEndTimeStamp - renderStartTimeStamp;
+  // Currently, we do not consider the time consumption of UI thread
+  frameMsg.totalTime = frameMsg.renderDrawTime;
+  uiDrawFrames_.clear();
+  int skippedFrame = 0;
+  if (refreshPeriod_ != 0) {
+    skippedFrame = static_cast<int>(frameMsg.totalTime / refreshPeriod_);
+  }
+  if ((skippedFrame >= JANK_SKIPPED_THRESHOLD) ||
+      (frameMsg.dropUiFrameNum >= JANK_SKIPPED_THRESHOLD)) {
+    DrawEventReport(frameMsg, "JANK_FRAME_SKIP");
+  }
 
-void RSJankDetector::CalculateSkippedFrame(uint64_t renderStartTimeStamp, uint64_t renderEndTimeStamp)
-{
-    FrameMsg frameMsg;
-    uint64_t uiStartTimeStamp = 0;
-    uint64_t uiEndTimeStamp = 0;
-    if (!uiDrawFrames_.empty()) {
-        UiDrawFrameMsg uiDrawFrame = uiDrawFrames_.back();
-        frameMsg.dropUiFrameNum = uiDrawFrames_.size() - 1;
-        uiStartTimeStamp = uiDrawFrame.startTimeStamp;
-        uiEndTimeStamp = uiDrawFrame.endTimeStamp;
-        frameMsg.abilityName = uiDrawFrame.abilityName;
-    }
-
-    frameMsg.uiDrawTime = uiEndTimeStamp - uiStartTimeStamp;
-    frameMsg.renderDrawTime = renderEndTimeStamp - renderStartTimeStamp;
-    // Currently, we do not consider the time consumption of UI thread
-    frameMsg.totalTime = frameMsg.renderDrawTime;
-    uiDrawFrames_.clear();
-    int skippedFrame = 0;
-    if (refreshPeriod_ != 0) {
-        skippedFrame = static_cast<int>(frameMsg.totalTime / refreshPeriod_);
-    }
-    if ((skippedFrame >= JANK_SKIPPED_THRESHOLD) || (frameMsg.dropUiFrameNum >= JANK_SKIPPED_THRESHOLD)) {
-        DrawEventReport(frameMsg, "JANK_FRAME_SKIP");
-    }
-
-    if (frameMsg.renderDrawTime >= NO_DRAW_THRESHOLD) {
-        DrawEventReport(frameMsg, "NO_DRAW");
-    }
+  if (frameMsg.renderDrawTime >= NO_DRAW_THRESHOLD) {
+    DrawEventReport(frameMsg, "NO_DRAW");
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

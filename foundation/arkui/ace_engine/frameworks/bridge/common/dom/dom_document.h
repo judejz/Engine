@@ -28,91 +28,83 @@
 namespace OHOS::Ace::Framework {
 
 // DOMDocument is owned by JsAcePage, to maintain the component structures.
-// As the [Component] can't completely one-one correspondence with Ace [Component],
-// so the basic idea is:
-// Each AcePage corresponding to only one DOMDocument, each DomDocument contains some [Node]s,
-// each [Node] maybe corresponding only one Ace [Component], like Text/Image/..., or a
+// As the [Component] can't completely one-one correspondence with Ace
+// [Component], so the basic idea is: Each AcePage corresponding to only one
+// DOMDocument, each DomDocument contains some [Node]s, each [Node] maybe
+// corresponding only one Ace [Component], like Text/Image/..., or a
 // [ComposedComponent] with some other components.
 class ACE_FORCE_EXPORT DOMDocument final : public virtual AceType {
-    DECLARE_ACE_TYPE(DOMDocument, AceType);
+  DECLARE_ACE_TYPE(DOMDocument, AceType);
 
 public:
-    explicit DOMDocument(int32_t pageId) : rootNodeId_(DOM_ROOT_NODE_ID_BASE + pageId) {}
-    ~DOMDocument() override;
+  explicit DOMDocument(int32_t pageId)
+      : rootNodeId_(DOM_ROOT_NODE_ID_BASE + pageId) {}
+  ~DOMDocument() override;
 
-    RefPtr<DOMNode> CreateNodeWithId(const std::string& tag, NodeId nodeId, int32_t itemIndex = -1);
+  RefPtr<DOMNode> CreateNodeWithId(const std::string &tag, NodeId nodeId,
+                                   int32_t itemIndex = -1);
 
-    RefPtr<DOMProxy> CreateProxyNodeWithId(const std::string& tag, NodeId nodeId);
+  RefPtr<DOMProxy> CreateProxyNodeWithId(const std::string &tag, NodeId nodeId);
 
-    RefPtr<DOMNode> GetDOMNodeById(NodeId nodeId) const;
+  RefPtr<DOMNode> GetDOMNodeById(NodeId nodeId) const;
 
-    void RemoveNodes(const RefPtr<DOMNode>& node, bool scheduleUpdate);
+  void RemoveNodes(const RefPtr<DOMNode> &node, bool scheduleUpdate);
 
-    void SetUpRootComponent(const RefPtr<DOMNode>& node);
+  void SetUpRootComponent(const RefPtr<DOMNode> &node);
 
-    RefPtr<Component> GetComponentById(NodeId nodeId) const
-    {
-        auto domNode = GetDOMNodeById(nodeId);
-        return (domNode == nullptr) ? nullptr : domNode->GetRootComponent();
-    }
+  RefPtr<Component> GetComponentById(NodeId nodeId) const {
+    auto domNode = GetDOMNodeById(nodeId);
+    return (domNode == nullptr) ? nullptr : domNode->GetRootComponent();
+  }
 
-    size_t GetComponentsCount() const
-    {
-        return domNodes_.size();
-    }
+  size_t GetComponentsCount() const { return domNodes_.size(); }
 
-    const RefPtr<StackComponent>& GetRootStackComponent() const
-    {
-        return rootStackComponent_;
-    }
+  const RefPtr<StackComponent> &GetRootStackComponent() const {
+    return rootStackComponent_;
+  }
 
-    const RefPtr<ComposedComponent>& GetRootComposedStack() const
-    {
-        return rootComposedStack_;
-    }
+  const RefPtr<ComposedComponent> &GetRootComposedStack() const {
+    return rootComposedStack_;
+  }
 
-    void AddNodeWithId(const std::string& key, const RefPtr<DOMNode>& domNode);
-    void AddNodeWithTarget(const std::string& key, const RefPtr<DOMNode>& domNode);
-    void HandleComponentPostBinding();
-    void HandlePageLoadFinish();
+  void AddNodeWithId(const std::string &key, const RefPtr<DOMNode> &domNode);
+  void AddNodeWithTarget(const std::string &key,
+                         const RefPtr<DOMNode> &domNode);
+  void HandleComponentPostBinding();
+  void HandlePageLoadFinish();
 
-    int32_t GetRootNodeId() const
-    {
-        return rootNodeId_;
-    }
+  int32_t GetRootNodeId() const { return rootNodeId_; }
 
-    void SetPipelineContext(const WeakPtr<PipelineContext>& pipelineContext)
-    {
-        pipelineContext_ = pipelineContext;
-    }
+  void SetPipelineContext(const WeakPtr<PipelineContext> &pipelineContext) {
+    pipelineContext_ = pipelineContext;
+  }
 
-    const std::unordered_set<NodeId>& GetProxyRelatedNodes() const
-    {
-        return proxyRelatedNode_;
-    }
+  const std::unordered_set<NodeId> &GetProxyRelatedNodes() const {
+    return proxyRelatedNode_;
+  }
 
-    static RefPtr<PixelMap> pixelMap_;
-    static int32_t pixelMapOffsetX_;
-    static int32_t pixelMapOffsetY_;
+  static RefPtr<PixelMap> pixelMap_;
+  static int32_t pixelMapOffsetX_;
+  static int32_t pixelMapOffsetY_;
 
 private:
-    NodeId rootNodeId_ = DOM_ROOT_NODE_ID_BASE;
+  NodeId rootNodeId_ = DOM_ROOT_NODE_ID_BASE;
 
-    RefPtr<StackComponent> rootStackComponent_;
-    RefPtr<ComposedComponent> rootComposedStack_;
-    std::unordered_map<NodeId, RefPtr<DOMNode>> domNodes_;
-    WeakPtr<PipelineContext> pipelineContext_;
-    std::unordered_set<NodeId>  proxyRelatedNode_;
+  RefPtr<StackComponent> rootStackComponent_;
+  RefPtr<ComposedComponent> rootComposedStack_;
+  std::unordered_map<NodeId, RefPtr<DOMNode>> domNodes_;
+  WeakPtr<PipelineContext> pipelineContext_;
+  std::unordered_set<NodeId> proxyRelatedNode_;
 
-    // Below id and target vector are for special cases: popup and label node in Js.
-    // Both of them must be assigned a 'target' attribute, which is corresponding to a DOMNode
-    // that must be assigned 'id' attribute.
-    // And the popup/label component in backend must be as the parent of the component that is
-    // included in 'id' DOMNode.
-    // However, the sequence(position in JS bundle) of the 'target' and 'id' DOMNode is uncertain,
-    // and even not 1 to 1, we need save them and binding the relation after whole page loading done.
-    std::vector<std::pair<std::string, WeakPtr<DOMNode>>> nodeWithIdVec_;
-    std::vector<std::pair<std::string, WeakPtr<DOMNode>>> nodeWithTargetVec_;
+  // Below id and target vector are for special cases: popup and label node in
+  // Js. Both of them must be assigned a 'target' attribute, which is
+  // corresponding to a DOMNode that must be assigned 'id' attribute. And the
+  // popup/label component in backend must be as the parent of the component
+  // that is included in 'id' DOMNode. However, the sequence(position in JS
+  // bundle) of the 'target' and 'id' DOMNode is uncertain, and even not 1 to 1,
+  // we need save them and binding the relation after whole page loading done.
+  std::vector<std::pair<std::string, WeakPtr<DOMNode>>> nodeWithIdVec_;
+  std::vector<std::pair<std::string, WeakPtr<DOMNode>>> nodeWithTargetVec_;
 };
 
 } // namespace OHOS::Ace::Framework

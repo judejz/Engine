@@ -32,84 +32,79 @@
 namespace OHOS::Ace::NG {
 
 class LinearSplitPattern : public Pattern {
-    DECLARE_ACE_TYPE(LinearSplitPattern, Pattern);
+  DECLARE_ACE_TYPE(LinearSplitPattern, Pattern);
 
 public:
-    explicit LinearSplitPattern(SplitType splitType) : splitType_(splitType) {}
+  explicit LinearSplitPattern(SplitType splitType) : splitType_(splitType) {}
 
-    ~LinearSplitPattern() override = default;
+  ~LinearSplitPattern() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<LinearSplitLayoutAlgorithm>(splitType_, dragSplitOffset_, childrenDragPos_, isOverParent_);
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<LinearSplitLayoutAlgorithm>(
+        splitType_, dragSplitOffset_, childrenDragPos_, isOverParent_);
+  }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<LinearSplitLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<LinearSplitLayoutProperty>();
+  }
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        return MakeRefPtr<LinearSplitPaintMethod>(childrenOffset_, splitLength_, splitType_);
-    }
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    return MakeRefPtr<LinearSplitPaintMethod>(childrenOffset_, splitLength_,
+                                              splitType_);
+  }
 
-    OffsetF GetParentOffset() const
-    {
-        return parentOffset_;
-    }
+  OffsetF GetParentOffset() const { return parentOffset_; }
 
 private:
-    void OnModifyDone() override;
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, bool skipMeasure, bool skipLayout) override;
+  void OnModifyDone() override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                bool skipMeasure, bool skipLayout) override;
 
-    void InitPanEvent(const RefPtr<GestureEventHub>& gestureHub);
-    void HandlePanStart(const GestureEvent& info);
-    void HandlePanUpdate(const GestureEvent& info);
-    void HandlePanEnd(const GestureEvent& info);
-    void HandlePanStartBeforeAPI10(const GestureEvent& info);
-    void HandlePanUpdateBeforeAPI10(const GestureEvent& info);
-    void InitMouseEvent(const RefPtr<InputEventHub>& inputHub);
-    void HandleMouseEvent(MouseInfo& info);
-    void HandleHoverEvent(bool isHovered);
-    MouseFormat GetMouseFormat();
-    MouseFormat GetMouseFormatBeforeAPI10();
-    void GetdragedSplitIndexOrIsMoving(const Point& point);
-    bool ConstrainDragRange();
-    bool IsStuck();
-    bool ReachStart();
-    bool ReachEnd();
-    float GetMinPosFromIndex(std::size_t index);
-    float GetMaxPosFromIndex(std::size_t index);
-    void UpdateDragFRCSceneInfo(const GestureEvent& info, SceneStatus sceneStatus);
+  void InitPanEvent(const RefPtr<GestureEventHub> &gestureHub);
+  void HandlePanStart(const GestureEvent &info);
+  void HandlePanUpdate(const GestureEvent &info);
+  void HandlePanEnd(const GestureEvent &info);
+  void HandlePanStartBeforeAPI10(const GestureEvent &info);
+  void HandlePanUpdateBeforeAPI10(const GestureEvent &info);
+  void InitMouseEvent(const RefPtr<InputEventHub> &inputHub);
+  void HandleMouseEvent(MouseInfo &info);
+  void HandleHoverEvent(bool isHovered);
+  MouseFormat GetMouseFormat();
+  MouseFormat GetMouseFormatBeforeAPI10();
+  void GetdragedSplitIndexOrIsMoving(const Point &point);
+  bool ConstrainDragRange();
+  bool IsStuck();
+  bool ReachStart();
+  bool ReachEnd();
+  float GetMinPosFromIndex(std::size_t index);
+  float GetMaxPosFromIndex(std::size_t index);
+  void UpdateDragFRCSceneInfo(const GestureEvent &info,
+                              SceneStatus sceneStatus);
 
-    std::vector<OffsetF> childrenOffset_;
-    float splitLength_ = 0.0f;
-    SplitType splitType_;
-    RefPtr<DragEvent> dragEvent_;
-    RefPtr<InputEvent> mouseEvent_;
-    RefPtr<InputEvent> hoverEvent_;
-    RefPtr<PanEvent> panEvent_;
-    bool resizable_ = false;
+  std::vector<OffsetF> childrenOffset_;
+  float splitLength_ = 0.0f;
+  SplitType splitType_;
+  RefPtr<DragEvent> dragEvent_;
+  RefPtr<InputEvent> mouseEvent_;
+  RefPtr<InputEvent> hoverEvent_;
+  RefPtr<PanEvent> panEvent_;
+  bool resizable_ = false;
 
-    std::size_t dragedSplitIndex_ = -1;
-    std::size_t mouseDragedSplitIndex_ = -1;
-    std::vector<Rect> splitRects_;
-    std::vector<float> dragSplitOffset_;
-    OffsetF parentOffset_;
-    std::vector<float> childrenDragPos_;
-    std::vector<float> childrenConstrains_;
-    bool isDragedMoving_ = false;
-    bool isDraged_ = false;
-    bool isOverParent_ = false;
-    float preOffset_ = 0.0f;
+  std::size_t dragedSplitIndex_ = -1;
+  std::size_t mouseDragedSplitIndex_ = -1;
+  std::vector<Rect> splitRects_;
+  std::vector<float> dragSplitOffset_;
+  OffsetF parentOffset_;
+  std::vector<float> childrenDragPos_;
+  std::vector<float> childrenConstrains_;
+  bool isDragedMoving_ = false;
+  bool isDraged_ = false;
+  bool isOverParent_ = false;
+  float preOffset_ = 0.0f;
 
-    ACE_DISALLOW_COPY_AND_MOVE(LinearSplitPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(LinearSplitPattern);
 };
 } // namespace OHOS::Ace::NG
 

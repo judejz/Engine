@@ -22,7 +22,7 @@
 namespace OHOS::Ace {
 
 class SlidingPanelElement : public SoleChildElement {
-    DECLARE_ACE_TYPE(SlidingPanelElement, SoleChildElement);
+  DECLARE_ACE_TYPE(SlidingPanelElement, SoleChildElement);
 };
 
 } // namespace OHOS::Ace

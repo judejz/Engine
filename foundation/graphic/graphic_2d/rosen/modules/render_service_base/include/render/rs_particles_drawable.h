@@ -24,39 +24,43 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSParticlesDrawable {
 public:
-    explicit RSParticlesDrawable(const std::vector<std::shared_ptr<RSRenderParticle>>& particles,
-        std::vector<std::shared_ptr<RSImage>>& imageVector, size_t imageCount);
-    RSParticlesDrawable() = default;
-    ~RSParticlesDrawable() = default;
-    void Draw(Drawing::Canvas& canvas, std::shared_ptr<RectF> bounds);
+  explicit RSParticlesDrawable(
+      const std::vector<std::shared_ptr<RSRenderParticle>> &particles,
+      std::vector<std::shared_ptr<RSImage>> &imageVector, size_t imageCount);
+  RSParticlesDrawable() = default;
+  ~RSParticlesDrawable() = default;
+  void Draw(Drawing::Canvas &canvas, std::shared_ptr<RectF> bounds);
 
 private:
-    std::shared_ptr<Drawing::Image> MakeCircleImage(int radius);
-    Drawing::RSXform MakeRSXform(Vector2f ofs, Vector2f position, float spin, float scale);
-    void CaculatePointAtlsArry(
-        const std::shared_ptr<RSRenderParticle>& particle, Vector2f position, float opacity, float scale);
-    void CaculateImageAtlsArry(Drawing::Canvas& canvas, const std::shared_ptr<RSRenderParticle>& particle,
-        Vector2f position, float opacity, float scale);
-    void DrawImageFill(Drawing::Canvas& canvas, const std::shared_ptr<RSRenderParticle>& particle,
-        Vector2f position, float opacity, float scale);
-    void DrawParticles(Drawing::Canvas& canvas);
-    void DrawCircle(Drawing::Canvas& canvas);
-    void DrawImages(Drawing::Canvas& canvas);
+  std::shared_ptr<Drawing::Image> MakeCircleImage(int radius);
+  Drawing::RSXform MakeRSXform(Vector2f ofs, Vector2f position, float spin,
+                               float scale);
+  void CaculatePointAtlsArry(const std::shared_ptr<RSRenderParticle> &particle,
+                             Vector2f position, float opacity, float scale);
+  void CaculateImageAtlsArry(Drawing::Canvas &canvas,
+                             const std::shared_ptr<RSRenderParticle> &particle,
+                             Vector2f position, float opacity, float scale);
+  void DrawImageFill(Drawing::Canvas &canvas,
+                     const std::shared_ptr<RSRenderParticle> &particle,
+                     Vector2f position, float opacity, float scale);
+  void DrawParticles(Drawing::Canvas &canvas);
+  void DrawCircle(Drawing::Canvas &canvas);
+  void DrawImages(Drawing::Canvas &canvas);
 
-    std::vector<std::shared_ptr<RSRenderParticle>> particles_;
-    std::shared_ptr<Drawing::Image> circleImage_;
-    std::vector<std::shared_ptr<RSImage>> imageVector_;
-    size_t imageCount_;
+  std::vector<std::shared_ptr<RSRenderParticle>> particles_;
+  std::shared_ptr<Drawing::Image> circleImage_;
+  std::vector<std::shared_ptr<RSImage>> imageVector_;
+  size_t imageCount_;
 
-    size_t pointCount_ = 0;
-    std::vector<Drawing::RSXform> pointRsxform_;
-    std::vector<Drawing::Rect> pointTex_;
-    std::vector<Drawing::ColorQuad> pointColors_;
+  size_t pointCount_ = 0;
+  std::vector<Drawing::RSXform> pointRsxform_;
+  std::vector<Drawing::Rect> pointTex_;
+  std::vector<Drawing::ColorQuad> pointColors_;
 
-    std::vector<int> count_; // Counts the number of each image
-    std::vector<std::vector<Drawing::RSXform>> imageRsxform_;
-    std::vector<std::vector<Drawing::Rect>> imageTex_;
-    std::vector<std::vector<Drawing::ColorQuad>> imageColors_;
+  std::vector<int> count_; // Counts the number of each image
+  std::vector<std::vector<Drawing::RSXform>> imageRsxform_;
+  std::vector<std::vector<Drawing::Rect>> imageTex_;
+  std::vector<std::vector<Drawing::ColorQuad>> imageColors_;
 };
 
 } // namespace Rosen

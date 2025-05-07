@@ -25,10 +25,10 @@ namespace Rosen {
 namespace Drawing {
 class NativeDrawingPixelMapTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void NativeDrawingPixelMapTest::SetUpTestCase() {}
@@ -42,26 +42,30 @@ void NativeDrawingPixelMapTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPixelMapTest, NativeDrawingPixelMapTest_PixelMapGetFromOhPixelMapNative001, TestSize.Level1)
-{
-    OH_PixelmapNative *native = nullptr;
-    OH_Drawing_PixelMap* pixelMap = OH_Drawing_PixelMapGetFromOhPixelMapNative(native);
-    EXPECT_EQ(pixelMap, nullptr);
+HWTEST_F(NativeDrawingPixelMapTest,
+         NativeDrawingPixelMapTest_PixelMapGetFromOhPixelMapNative001,
+         TestSize.Level1) {
+  OH_PixelmapNative *native = nullptr;
+  OH_Drawing_PixelMap *pixelMap =
+      OH_Drawing_PixelMapGetFromOhPixelMapNative(native);
+  EXPECT_EQ(pixelMap, nullptr);
 }
 
 /*
  * @tc.name: NativeDrawingPixelMapTest_PixelMapDissolve002
- * @tc.desc: test for dissolves the relationship between <b>OH_Drawing_PixelMap</b> object and <b>NativePixelMap_</b>
- * or <b>OH_PixelmapNative</b> which is build by 'GetFrom' function.
+ * @tc.desc: test for dissolves the relationship between
+ * <b>OH_Drawing_PixelMap</b> object and <b>NativePixelMap_</b> or
+ * <b>OH_PixelmapNative</b> which is build by 'GetFrom' function.
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingPixelMapTest, NativeDrawingPixelMapTest_PixelMapDissolve002, TestSize.Level1)
-{
-    OH_PixelmapNative *native = nullptr;
-    OH_Drawing_PixelMap* pixelMap = OH_Drawing_PixelMapGetFromOhPixelMapNative(native);
-    OH_Drawing_PixelMapDissolve(pixelMap);
-    EXPECT_EQ(pixelMap, nullptr);
+HWTEST_F(NativeDrawingPixelMapTest,
+         NativeDrawingPixelMapTest_PixelMapDissolve002, TestSize.Level1) {
+  OH_PixelmapNative *native = nullptr;
+  OH_Drawing_PixelMap *pixelMap =
+      OH_Drawing_PixelMapGetFromOhPixelMapNative(native);
+  OH_Drawing_PixelMapDissolve(pixelMap);
+  EXPECT_EQ(pixelMap, nullptr);
 }
 } // namespace Drawing
 } // namespace Rosen

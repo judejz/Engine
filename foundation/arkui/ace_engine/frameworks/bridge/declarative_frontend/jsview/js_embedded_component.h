@@ -23,19 +23,19 @@ namespace OHOS::Ace::Framework {
 constexpr int32_t FUNC_ARGC_1 = 1;
 class JSEmbeddedComponent : public JSViewAbstract, public JSInteractableView {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void OnTerminated(const JSCallbackInfo& info);
-    static void OnError(const JSCallbackInfo& info);
-    static void JsWidth(const JSCallbackInfo& info);
-    static void JsHeight(const JSCallbackInfo& info);
-    static void JsConstraintSize(const JSCallbackInfo& /* info */) {};
-    static void JsAspectRatio(const JSCallbackInfo& /* info */) {};
-    static void JsLayoutWeight(const JSCallbackInfo& /* info */) {};
-    static void JsFlexBasis(const JSCallbackInfo& /* info */) {};
-    static void JsFlexGrow(const JSCallbackInfo& /* info */) {};
-    static void JsFlexShrink(const JSCallbackInfo& /* info */) {};
-    static void JsOpacity(const JSCallbackInfo& /* info */) {};
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void OnTerminated(const JSCallbackInfo &info);
+  static void OnError(const JSCallbackInfo &info);
+  static void JsWidth(const JSCallbackInfo &info);
+  static void JsHeight(const JSCallbackInfo &info);
+  static void JsConstraintSize(const JSCallbackInfo & /* info */){};
+  static void JsAspectRatio(const JSCallbackInfo & /* info */){};
+  static void JsLayoutWeight(const JSCallbackInfo & /* info */){};
+  static void JsFlexBasis(const JSCallbackInfo & /* info */){};
+  static void JsFlexGrow(const JSCallbackInfo & /* info */){};
+  static void JsFlexShrink(const JSCallbackInfo & /* info */){};
+  static void JsOpacity(const JSCallbackInfo & /* info */){};
 };
 
 } // namespace OHOS::Ace::Framework

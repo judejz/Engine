@@ -21,20 +21,24 @@
 namespace OHOS::Ace::NG {
 
 class SvgFeGaussianBlur : public SvgFe {
-    DECLARE_ACE_TYPE(SvgFeGaussianBlur, SvgFe);
+  DECLARE_ACE_TYPE(SvgFeGaussianBlur, SvgFe);
 
 public:
-    SvgFeGaussianBlur();
-    ~SvgFeGaussianBlur() override = default;
-    static RefPtr<SvgNode> Create();
+  SvgFeGaussianBlur();
+  ~SvgFeGaussianBlur() override = default;
+  static RefPtr<SvgNode> Create();
 
-    void OnAsImageFilter(std::shared_ptr<RSImageFilter>& imageFilter, const SvgColorInterpolationType& srcColor,
-        SvgColorInterpolationType& currentColor,
-        std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>& resultHash) const override;
-    bool ParseAndSetSpecializedAttr(const std::string& name, const std::string& value) override;
+  void OnAsImageFilter(
+      std::shared_ptr<RSImageFilter> &imageFilter,
+      const SvgColorInterpolationType &srcColor,
+      SvgColorInterpolationType &currentColor,
+      std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>
+          &resultHash) const override;
+  bool ParseAndSetSpecializedAttr(const std::string &name,
+                                  const std::string &value) override;
 
 private:
-    SvgFeGaussianBlurAttribute gaussianBlurAttr_;
+  SvgFeGaussianBlurAttribute gaussianBlurAttr_;
 };
 
 } // namespace OHOS::Ace::NG

@@ -18,35 +18,34 @@ namespace OHOS {
 namespace Media {
 using namespace std;
 
-ImageReceiverManager& ImageReceiverManager::getInstance()
-{
-    static ImageReceiverManager instance;
-    return instance;
+ImageReceiverManager &ImageReceiverManager::getInstance() {
+  static ImageReceiverManager instance;
+  return instance;
 }
 
-string ImageReceiverManager::SaveImageReceiver(shared_ptr<ImageReceiver> imageReceiver)
-{
-    if (imageReceiver != nullptr && imageReceiver->GetReceiverSurface() != nullptr) {
-        return receiverManager_.save(imageReceiver, imageReceiver->GetReceiverSurface()->GetUniqueId());
-    }
-    return receiverManager_.save(imageReceiver);
+string ImageReceiverManager::SaveImageReceiver(
+    shared_ptr<ImageReceiver> imageReceiver) {
+  if (imageReceiver != nullptr &&
+      imageReceiver->GetReceiverSurface() != nullptr) {
+    return receiverManager_.save(
+        imageReceiver, imageReceiver->GetReceiverSurface()->GetUniqueId());
+  }
+  return receiverManager_.save(imageReceiver);
 }
-shared_ptr<ImageReceiver> ImageReceiverManager::getImageReceiverByKeyId(string keyId)
-{
-    return receiverManager_.get(keyId);
+shared_ptr<ImageReceiver>
+ImageReceiverManager::getImageReceiverByKeyId(string keyId) {
+  return receiverManager_.get(keyId);
 }
-sptr<Surface> ImageReceiverManager::getSurfaceByKeyId(string keyId)
-{
-    shared_ptr<ImageReceiver> imageReceiver = getImageReceiverByKeyId(keyId);
-    if (imageReceiver != nullptr) {
-        return imageReceiver->GetReceiverSurface();
-    }
-    return nullptr;
+sptr<Surface> ImageReceiverManager::getSurfaceByKeyId(string keyId) {
+  shared_ptr<ImageReceiver> imageReceiver = getImageReceiverByKeyId(keyId);
+  if (imageReceiver != nullptr) {
+    return imageReceiver->GetReceiverSurface();
+  }
+  return nullptr;
 }
-void ImageReceiverManager::ReleaseReceiverById(string id)
-{
-    ImageReceiverManager& manager = ImageReceiverManager::getInstance();
-    manager.receiverManager_.release(id);
+void ImageReceiverManager::ReleaseReceiverById(string id) {
+  ImageReceiverManager &manager = ImageReceiverManager::getInstance();
+  manager.receiverManager_.release(id);
 }
 } // namespace Media
 } // namespace OHOS

@@ -21,35 +21,31 @@
 
 namespace OHOS::Ace {
 
-RefPtr<SvgNode> SvgClipPath::Create()
-{
-    return AceType::MakeRefPtr<SvgClipPath>();
+RefPtr<SvgNode> SvgClipPath::Create() {
+  return AceType::MakeRefPtr<SvgClipPath>();
 }
 
-void SvgClipPath::AppendChild(const RefPtr<SvgNode>& child)
-{
-    children_.emplace_back(child);
+void SvgClipPath::AppendChild(const RefPtr<SvgNode> &child) {
+  children_.emplace_back(child);
 }
 
 #ifndef USE_ROSEN_DRAWING
-SkPath SvgClipPath::AsPath(const Size& viewPort) const
-{
-    SkPath path;
-    for (auto child : children_) {
-        const SkPath childPath = child->AsPath(viewPort);
-        Op(path, childPath, kUnion_SkPathOp, &path);
-    }
-    return path;
+SkPath SvgClipPath::AsPath(const Size &viewPort) const {
+  SkPath path;
+  for (auto child : children_) {
+    const SkPath childPath = child->AsPath(viewPort);
+    Op(path, childPath, kUnion_SkPathOp, &path);
+  }
+  return path;
 }
 #else
-RSPath SvgClipPath::AsPath(const Size& viewPort) const
-{
-    RSPath path;
-    for (auto child : children_) {
-        RSPath childPath = child->AsPath(viewPort);
-        path.Op(path, childPath, RSPathOp::UNION);
-    }
-    return path;
+RSPath SvgClipPath::AsPath(const Size &viewPort) const {
+  RSPath path;
+  for (auto child : children_) {
+    RSPath childPath = child->AsPath(viewPort);
+    path.Op(path, childPath, RSPathOp::UNION);
+  }
+  return path;
 }
 #endif
 

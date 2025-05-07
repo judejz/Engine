@@ -27,33 +27,34 @@
 namespace OHOS {
 namespace Rosen {
 enum class PlaceholderVerticalAlignment {
-    OFFSET_AT_BASELINE,
-    ABOVE_BASELINE,
-    BELOW_BASELINE,
-    TOP_OF_ROW_BOX,
-    BOTTOM_OF_ROW_BOX,
-    CENTER_OF_ROW_BOX,
+  OFFSET_AT_BASELINE,
+  ABOVE_BASELINE,
+  BELOW_BASELINE,
+  TOP_OF_ROW_BOX,
+  BOTTOM_OF_ROW_BOX,
+  CENTER_OF_ROW_BOX,
 };
 
 struct PlaceholderSpan {
-    double width;
-    double height;
-    PlaceholderVerticalAlignment alignment;
-    TextBaseline baseline;
-    double baselineOffset;
+  double width;
+  double height;
+  PlaceholderVerticalAlignment alignment;
+  TextBaseline baseline;
+  double baselineOffset;
 };
 
 class RS_EXPORT TypographyCreate {
 public:
-    static std::unique_ptr<TypographyCreate> Create(const TypographyStyle& style,
-        std::shared_ptr<FontCollection> collection);
-    virtual ~TypographyCreate() = default;
-    virtual void PushStyle(const TextStyle& style) = 0;
-    virtual void PopStyle() = 0;
-    virtual void AppendText(const std::u16string& text) = 0;
-    virtual void AppendPlaceholder(const PlaceholderSpan& span) = 0;
-    virtual std::unique_ptr<Typography> CreateTypography() = 0;
-    virtual void AppendSymbol(const uint32_t& symbolId) {}
+  static std::unique_ptr<TypographyCreate>
+  Create(const TypographyStyle &style,
+         std::shared_ptr<FontCollection> collection);
+  virtual ~TypographyCreate() = default;
+  virtual void PushStyle(const TextStyle &style) = 0;
+  virtual void PopStyle() = 0;
+  virtual void AppendText(const std::u16string &text) = 0;
+  virtual void AppendPlaceholder(const PlaceholderSpan &span) = 0;
+  virtual std::unique_ptr<Typography> CreateTypography() = 0;
+  virtual void AppendSymbol(const uint32_t &symbolId) {}
 };
 } // namespace Rosen
 } // namespace OHOS

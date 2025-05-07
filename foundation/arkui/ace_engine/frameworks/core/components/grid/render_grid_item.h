@@ -22,21 +22,21 @@
 namespace OHOS::Ace {
 
 class RenderGridItem : public RenderNode {
-    DECLARE_ACE_TYPE(RenderGridItem, RenderNode);
+  DECLARE_ACE_TYPE(RenderGridItem, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
-    void PerformLayout() override;
+  void PerformLayout() override;
 
-    void SetColumnSpan(int32_t span);
+  void SetColumnSpan(int32_t span);
 
-    int32_t GetColumnSpan() const;
+  int32_t GetColumnSpan() const;
 
 private:
-    int32_t columnSpan_ = 1;
+  int32_t columnSpan_ = 1;
 };
 
 } // namespace OHOS::Ace

@@ -21,56 +21,43 @@
 
 namespace OHOS::Ace {
 
-template<typename T>
-class Keyframe : public AceType {
+template <typename T> class Keyframe : public AceType {
 public:
-    // keyTime is normalized time.
-    Keyframe(float keyTime, const T& keyValue) : keyTime_(keyTime), keyValue_(keyValue) {}
+  // keyTime is normalized time.
+  Keyframe(float keyTime, const T &keyValue)
+      : keyTime_(keyTime), keyValue_(keyValue) {}
 
-    ~Keyframe() override = default;
+  ~Keyframe() override = default;
 
-    bool IsValid() const
-    {
-        if (keyTime_ < NORMALIZED_DURATION_MIN || keyTime_ > NORMALIZED_DURATION_MAX) {
-            LOGE("invalid normalized key time: %{public}f", keyTime_);
-            return false;
-        }
-        return true;
+  bool IsValid() const {
+    if (keyTime_ < NORMALIZED_DURATION_MIN ||
+        keyTime_ > NORMALIZED_DURATION_MAX) {
+      LOGE("invalid normalized key time: %{public}f", keyTime_);
+      return false;
     }
+    return true;
+  }
 
-    float GetKeyTime() const
-    {
-        return keyTime_;
-    }
+  float GetKeyTime() const { return keyTime_; }
 
-    void SetKeyValue(const T& keyValue)
-    {
-        keyValue_ = keyValue;
-    }
+  void SetKeyValue(const T &keyValue) { keyValue_ = keyValue; }
 
-    const T& GetKeyValue() const
-    {
-        return keyValue_;
-    }
+  const T &GetKeyValue() const { return keyValue_; }
 
-    void SetCurve(const RefPtr<Curve>& curve)
-    {
-        if (!curve) {
-            LOGE("set curve failed, input curve is null.");
-            return;
-        }
-        curve_ = curve;
+  void SetCurve(const RefPtr<Curve> &curve) {
+    if (!curve) {
+      LOGE("set curve failed, input curve is null.");
+      return;
     }
+    curve_ = curve;
+  }
 
-    const RefPtr<Curve>& GetCurve() const
-    {
-        return curve_;
-    }
+  const RefPtr<Curve> &GetCurve() const { return curve_; }
 
 private:
-    const float keyTime_ { 0.0f };
-    T keyValue_;
-    RefPtr<Curve> curve_ { Curves::EASE };
+  const float keyTime_{0.0f};
+  T keyValue_;
+  RefPtr<Curve> curve_{Curves::EASE};
 };
 
 } // namespace OHOS::Ace

@@ -27,57 +27,54 @@
 namespace OHOS::Ace::NG {
 
 class RenderSurfaceImpl : public RenderSurface {
-    DECLARE_ACE_TYPE(RenderSurfaceImpl, NG::RenderSurface)
+  DECLARE_ACE_TYPE(RenderSurfaceImpl, NG::RenderSurface)
 public:
-    RenderSurfaceImpl() = default;
-    ~RenderSurfaceImpl() override;
+  RenderSurfaceImpl() = default;
+  ~RenderSurfaceImpl() override;
 
-    void InitSurface() override;
+  void InitSurface() override;
 
-    void UpdateSurfaceConfig() override;
+  void UpdateSurfaceConfig() override;
 
-    void* GetNativeWindow() override;
+  void *GetNativeWindow() override;
 
-    void SetRenderContext(const RefPtr<RenderContext>& renderContext) override;
+  void SetRenderContext(const RefPtr<RenderContext> &renderContext) override;
 
-    void ConfigSurface(uint32_t surfaceWidth, uint32_t surfaceHeight) override;
+  void ConfigSurface(uint32_t surfaceWidth, uint32_t surfaceHeight) override;
 
-    bool IsSurfaceValid() const override;
+  bool IsSurfaceValid() const override;
 
-    void CreateNativeWindow() override;
+  void CreateNativeWindow() override;
 
-    void AdjustNativeWindowSize(uint32_t width, uint32_t height) override;
+  void AdjustNativeWindowSize(uint32_t width, uint32_t height) override;
 
-    std::string GetUniqueId() const override;
+  std::string GetUniqueId() const override;
 
-    void SetSurfaceId(int64_t id)
-    {
-        surfaceId_ = id;
-    }
+  void SetSurfaceId(int64_t id) { surfaceId_ = id; }
 
-    int64_t GetSurfaceId() const
-    {
-        return surfaceId_;
-    }
+  int64_t GetSurfaceId() const { return surfaceId_; }
 
-    void SetExtSurfaceBounds(int32_t left, int32_t top, int32_t width, int32_t height) override;
+  void SetExtSurfaceBounds(int32_t left, int32_t top, int32_t width,
+                           int32_t height) override;
 
-    bool SetExtSurfaceBoundsSync(int32_t left, int32_t top, int32_t width, int32_t height) override;
+  bool SetExtSurfaceBoundsSync(int32_t left, int32_t top, int32_t width,
+                               int32_t height) override;
 
-    void SetExtSurfaceCallback(const RefPtr<ExtSurfaceCallbackInterface>& extSurfaceCallback) override;
+  void SetExtSurfaceCallback(
+      const RefPtr<ExtSurfaceCallbackInterface> &extSurfaceCallback) override;
 
-    void SetIsFullScreen(bool isFullScreen) override;
+  void SetIsFullScreen(bool isFullScreen) override;
 
 private:
-    WeakPtr<NG::RenderContext> renderContext_;
-    RefPtr<ExtSurface> extSurface_;
-    RefPtr<ExtSurfaceCallbackInterface> extSurfaceCallback_;
-    int64_t surfaceId_ = -1;
-    void* nativeWindow_ = nullptr;
-    bool isSetConfigSurface_ = false;
-    Rect lastRect_;
+  WeakPtr<NG::RenderContext> renderContext_;
+  RefPtr<ExtSurface> extSurface_;
+  RefPtr<ExtSurfaceCallbackInterface> extSurfaceCallback_;
+  int64_t surfaceId_ = -1;
+  void *nativeWindow_ = nullptr;
+  bool isSetConfigSurface_ = false;
+  Rect lastRect_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(RenderSurfaceImpl);
+  ACE_DISALLOW_COPY_AND_MOVE(RenderSurfaceImpl);
 };
 
 } // namespace OHOS::Ace::NG

@@ -22,23 +22,23 @@
 namespace OHOS::Ace {
 
 class RenderDropFilter : public RenderNode {
-    DECLARE_ACE_TYPE(RenderDropFilter, RenderNode);
+  DECLARE_ACE_TYPE(RenderDropFilter, RenderNode);
 
 public:
-    ~RenderDropFilter() override = default;
+  ~RenderDropFilter() override = default;
 
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    void UpdateTouchRect() override;
-    const Rect& GetTouchRect() override;
-    const std::vector<Rect>& GetTouchRectList() override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  void UpdateTouchRect() override;
+  const Rect &GetTouchRect() override;
+  const std::vector<Rect> &GetTouchRectList() override;
 
 protected:
-    RenderDropFilter();
-    double sigmaX_ = 0.0;
-    double sigmaY_ = 0.0;
-    bool usePanelTouchRect_ = false;
+  RenderDropFilter();
+  double sigmaX_ = 0.0;
+  double sigmaY_ = 0.0;
+  bool usePanelTouchRect_ = false;
 };
 
 } // namespace OHOS::Ace

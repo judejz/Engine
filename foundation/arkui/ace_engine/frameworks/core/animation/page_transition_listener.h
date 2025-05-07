@@ -24,67 +24,64 @@
 
 namespace OHOS::Ace {
 
-// Notify Event when stage handle page event in PostFlush at the same vsync when stage's performBuild happens.
-// Because in PushPage scene, the page transition of the Stage needs to know whether this jump has shared transition.
-// Further, shared transition needs to know dest page's size after performLayout, So Notify this Event in
-// PostFlush.
+// Notify Event when stage handle page event in PostFlush at the same vsync when
+// stage's performBuild happens. Because in PushPage scene, the page transition
+// of the Stage needs to know whether this jump has shared transition. Further,
+// shared transition needs to know dest page's size after performLayout, So
+// Notify this Event in PostFlush.
 enum class TransitionEvent {
-    POP_START,
-    POP_END,
-    PUSH_START,
-    PUSH_END,
+  POP_START,
+  POP_END,
+  PUSH_START,
+  PUSH_END,
 };
 
 class PageElement;
 
 class PageTransitionListenable {
 public:
-    using Callback = EventCallback<void(
-        const TransitionEvent& event, const WeakPtr<PageElement>& pageIn, const WeakPtr<PageElement>& pageOut)>;
-    using CallbackFuncType = Callback::FunctionType;
+  using Callback = EventCallback<void(const TransitionEvent &event,
+                                      const WeakPtr<PageElement> &pageIn,
+                                      const WeakPtr<PageElement> &pageOut)>;
+  using CallbackFuncType = Callback::FunctionType;
 
-    PageTransitionListenable() = default;
-    virtual ~PageTransitionListenable() = default;
+  PageTransitionListenable() = default;
+  virtual ~PageTransitionListenable() = default;
 
-    void AddPageTransitionListener(const Callback& callback)
-    {
-        callbacks_.emplace(callback.GetId(), callback);
+  void AddPageTransitionListener(const Callback &callback) {
+    callbacks_.emplace(callback.GetId(), callback);
+  }
+
+  typename Callback::IdType
+  AddPageTransitionListener(const CallbackFuncType &funcObject) {
+    Callback callback(funcObject);
+    AddPageTransitionListener(callback);
+    return callback.GetId();
+  }
+
+  void RemovePageTransitionListener(const Callback &callback) {
+    callbacks_.erase(callback.GetId());
+  }
+
+  void RemovePageTransitionListener(typename Callback::IdType id) {
+    callbacks_.erase(id);
+  }
+
+  void ClearPageTransitionListeners() { callbacks_.clear(); }
+
+  void
+  NotifyPageTransitionListeners(const TransitionEvent event,
+                                const WeakPtr<PageElement> &pageIn,
+                                const WeakPtr<PageElement> &pageOut) const {
+    for (auto &&[id, callback] : callbacks_) {
+      if (callback) {
+        callback(event, pageIn, pageOut);
+      }
     }
-
-    typename Callback::IdType AddPageTransitionListener(const CallbackFuncType& funcObject)
-    {
-        Callback callback(funcObject);
-        AddPageTransitionListener(callback);
-        return callback.GetId();
-    }
-
-    void RemovePageTransitionListener(const Callback& callback)
-    {
-        callbacks_.erase(callback.GetId());
-    }
-
-    void RemovePageTransitionListener(typename Callback::IdType id)
-    {
-        callbacks_.erase(id);
-    }
-
-    void ClearPageTransitionListeners()
-    {
-        callbacks_.clear();
-    }
-
-    void NotifyPageTransitionListeners(
-        const TransitionEvent event, const WeakPtr<PageElement>& pageIn, const WeakPtr<PageElement>& pageOut) const
-    {
-        for (auto&& [id, callback] : callbacks_) {
-            if (callback) {
-                callback(event, pageIn, pageOut);
-            }
-        }
-    }
+  }
 
 private:
-    std::unordered_map<typename Callback::IdType, Callback> callbacks_;
+  std::unordered_map<typename Callback::IdType, Callback> callbacks_;
 };
 } // namespace OHOS::Ace
 

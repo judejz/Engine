@@ -20,54 +20,59 @@
 #include "core/pipeline/base/rosen_render_context.h"
 
 namespace OHOS::Ace::V2 {
-void RosenRenderWaterFlow::Update(const RefPtr<Component>& component)
-{
-    RenderWaterFlow::Update(component);
-    auto rsNode = GetRSNode();
-    if (rsNode == nullptr) {
-        return;
-    }
-    rsNode->SetClipToFrame(true);
+void RosenRenderWaterFlow::Update(const RefPtr<Component> &component) {
+  RenderWaterFlow::Update(component);
+  auto rsNode = GetRSNode();
+  if (rsNode == nullptr) {
+    return;
+  }
+  rsNode->SetClipToFrame(true);
 }
 
-void RosenRenderWaterFlow::Paint(RenderContext& context, const Offset& offset)
-{
-    RenderNode::Paint(context, offset);
+void RosenRenderWaterFlow::Paint(RenderContext &context, const Offset &offset) {
+  RenderNode::Paint(context, offset);
 
-    // Notify scroll bar to update.
-    if (scrollBarProxy_) {
-        scrollBarProxy_->NotifyScrollBar(AceType::WeakClaim(this));
-    }
+  // Notify scroll bar to update.
+  if (scrollBarProxy_) {
+    scrollBarProxy_->NotifyScrollBar(AceType::WeakClaim(this));
+  }
 
-    // render scroll bar
-    if (!scrollBar_ || !scrollBar_->NeedPaint()) {
-        GetEstimatedHeight();
-        return;
+  // render scroll bar
+  if (!scrollBar_ || !scrollBar_->NeedPaint()) {
+    GetEstimatedHeight();
+    return;
+  }
+  bool needPaint = false;
+  if (scrollBar_->IsActive() ||
+      scrollBar_->GetDisplayMode() == DisplayMode::ON) {
+    scrollBarOpacity_ = UINT8_MAX;
+    needPaint = true;
+  } else {
+    if (scrollBarOpacity_ != 0) {
+      needPaint = true;
     }
-    bool needPaint = false;
-    if (scrollBar_->IsActive() || scrollBar_->GetDisplayMode() == DisplayMode::ON) {
-        scrollBarOpacity_ = UINT8_MAX;
-        needPaint = true;
-    } else {
-        if (scrollBarOpacity_ != 0) {
-            needPaint = true;
-        }
-    }
-    if (!needPaint) {
-        return;
-    }
-    const auto& renderContext = AceType::DynamicCast<RosenRenderContext>(&context);
-    CHECK_NULL_VOID(renderContext);
-    auto *canvas = renderContext->GetCanvas();
-    auto rsNode = renderContext->GetRSNode();
-    if (!canvas || !rsNode) {
-        LOGE("canvas is null");
-        return;
-    }
-    rsNode->SetPaintOrder(true);
-    Offset lastOffset = (useScrollable_ == SCROLLABLE::VERTICAL) ? Offset(0, lastOffset_) : Offset(lastOffset_, 0);
-    scrollBar_->UpdateScrollBarRegion(offset, GetLayoutSize(), lastOffset, GetEstimatedHeight());
-    RefPtr<RosenScrollBarPainter> scrollPainter = AceType::MakeRefPtr<RosenScrollBarPainter>();
-    scrollPainter->PaintBar(canvas, offset, GetPaintRect(), scrollBar_, GetGlobalOffset(), scrollBarOpacity_);
+  }
+  if (!needPaint) {
+    return;
+  }
+  const auto &renderContext =
+      AceType::DynamicCast<RosenRenderContext>(&context);
+  CHECK_NULL_VOID(renderContext);
+  auto *canvas = renderContext->GetCanvas();
+  auto rsNode = renderContext->GetRSNode();
+  if (!canvas || !rsNode) {
+    LOGE("canvas is null");
+    return;
+  }
+  rsNode->SetPaintOrder(true);
+  Offset lastOffset = (useScrollable_ == SCROLLABLE::VERTICAL)
+                          ? Offset(0, lastOffset_)
+                          : Offset(lastOffset_, 0);
+  scrollBar_->UpdateScrollBarRegion(offset, GetLayoutSize(), lastOffset,
+                                    GetEstimatedHeight());
+  RefPtr<RosenScrollBarPainter> scrollPainter =
+      AceType::MakeRefPtr<RosenScrollBarPainter>();
+  scrollPainter->PaintBar(canvas, offset, GetPaintRect(), scrollBar_,
+                          GetGlobalOffset(), scrollBarOpacity_);
 }
 } // namespace OHOS::Ace::V2

@@ -33,36 +33,30 @@ namespace nmd {
 using namespace NetManagerStandard;
 class VirtualNetwork : public NetsysNetwork {
 public:
-    VirtualNetwork(uint16_t netId, bool hasDns);
-    virtual ~VirtualNetwork() = default;
+  VirtualNetwork(uint16_t netId, bool hasDns);
+  virtual ~VirtualNetwork() = default;
 
-    /**
-     * Judge network type whether or not physical
-     *
-     * @return Returns true physical
-     */
-    bool IsPhysical() override
-    {
-        return false;
-    }
+  /**
+   * Judge network type whether or not physical
+   *
+   * @return Returns true physical
+   */
+  bool IsPhysical() override { return false; }
 
-    bool GetHasDns() const;
+  bool GetHasDns() const;
 
-    int32_t AddUids(const std::vector<UidRange> &uidRanges);
-    int32_t RemoveUids(const std::vector<UidRange> &uidRanges);
+  int32_t AddUids(const std::vector<UidRange> &uidRanges);
+  int32_t RemoveUids(const std::vector<UidRange> &uidRanges);
 
 private:
-    std::string GetNetworkType() const override
-    {
-        return "VIRTUAL";
-    };
+  std::string GetNetworkType() const override { return "VIRTUAL"; };
 
-    int32_t AddInterface(std::string &interfaceName) override;
-    int32_t RemoveInterface(std::string &interfaceName) override;
+  int32_t AddInterface(std::string &interfaceName) override;
+  int32_t RemoveInterface(std::string &interfaceName) override;
 
 private:
-    const bool hasDns_ = false;
-    std::vector<UidRange> uidRanges_;
+  const bool hasDns_ = false;
+  std::vector<UidRange> uidRanges_;
 };
 } // namespace nmd
 } // namespace OHOS

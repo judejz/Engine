@@ -16,29 +16,27 @@
 #include "rosen_render_data_panel.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderProgressDataPanel::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderProgressDataPanel::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderProgressDataPanel>();
+    return AceType::MakeRefPtr<RosenRenderProgressDataPanel>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 
-RefPtr<RenderNode> RenderPercentageDataPanel::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderPercentageDataPanel::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderPercentageDataPanel>();
+    return AceType::MakeRefPtr<RosenRenderPercentageDataPanel>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

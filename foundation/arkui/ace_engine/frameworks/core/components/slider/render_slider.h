@@ -41,18 +41,19 @@ constexpr Dimension FOCUS_PADDING = 2.0_vp;
 const Dimension SLIDER_PADDING_DP = 13.5_vp;
 
 enum class SliderEvent {
-    MOVE_START = 0,
-    MOVE_MOVING = 1,
-    MOVE_END = 2,
-    CLICK = 3,
-    ACCESSIBILITY = 4,
-    FOCUS = 5,
+  MOVE_START = 0,
+  MOVE_MOVING = 1,
+  MOVE_END = 2,
+  CLICK = 3,
+  ACCESSIBILITY = 4,
+  FOCUS = 5,
 };
 
 using TouchRegionPoint = Offset;
 using Vertex = Offset;
 
-// The region layout is shown below, and only needs two point can settle the rectangle.
+// The region layout is shown below, and only needs two point can settle the
+// rectangle.
 //   (0,0)------------(10,0)
 //        |          |
 //        |    .(5,5)|
@@ -60,266 +61,221 @@ using Vertex = Offset;
 //  (0,10)------------(10,10)
 class TouchRegion {
 public:
-    TouchRegion() = default;
-    TouchRegion(TouchRegionPoint topLeftPoint, TouchRegionPoint bottomRightPoint)
-        : bottomRightPoint_(bottomRightPoint), topLeftPoint_(topLeftPoint)
-    {}
-    ~TouchRegion() = default;
+  TouchRegion() = default;
+  TouchRegion(TouchRegionPoint topLeftPoint, TouchRegionPoint bottomRightPoint)
+      : bottomRightPoint_(bottomRightPoint), topLeftPoint_(topLeftPoint) {}
+  ~TouchRegion() = default;
 
-    bool ContainsInRegion(double x, double y)
-    {
-        return LessOrEqual(topLeftPoint_.GetX(), x) && LessOrEqual(topLeftPoint_.GetY(), y) &&
-               GreatOrEqual(bottomRightPoint_.GetX(), x) && GreatOrEqual(bottomRightPoint_.GetY(), y);
-    }
+  bool ContainsInRegion(double x, double y) {
+    return LessOrEqual(topLeftPoint_.GetX(), x) &&
+           LessOrEqual(topLeftPoint_.GetY(), y) &&
+           GreatOrEqual(bottomRightPoint_.GetX(), x) &&
+           GreatOrEqual(bottomRightPoint_.GetY(), y);
+  }
 
 private:
-    TouchRegionPoint bottomRightPoint_;
-    TouchRegionPoint topLeftPoint_;
+  TouchRegionPoint bottomRightPoint_;
+  TouchRegionPoint topLeftPoint_;
 };
 
 // The render node of slider component.
 class RenderSlider : public RenderNode {
-    DECLARE_ACE_TYPE(RenderSlider, RenderNode);
+  DECLARE_ACE_TYPE(RenderSlider, RenderNode);
 
 public:
-    RenderSlider();
-    ~RenderSlider() override = default;
+  RenderSlider();
+  ~RenderSlider() override = default;
 
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
-    void PerformLayout() override;
+  void PerformLayout() override;
 
-    void OnPaintFinish() override;
+  void OnPaintFinish() override;
 
-    bool HandleFocusEvent(const KeyEvent& keyEvent);
+  bool HandleFocusEvent(const KeyEvent &keyEvent);
 
-    double GetValue() const
-    {
-        return value_;
+  double GetValue() const { return value_; }
+
+  double GetMax() const { return max_; }
+
+  double GetMin() const { return min_; }
+
+  double GetStep() const { return step_; }
+
+  SliderMode GetMode() const { return mode_; }
+
+  Axis GetDirection() const { return direction_; }
+
+  bool GetShowSteps() const { return showSteps_; }
+
+  bool GetShowTips() const { return showTips_; }
+
+  bool GetIsReverse() const { return isReverse_; }
+
+  std::function<void(const std::string &)> GetOnMovedEndId() const {
+    return onMoveEnd_;
+  }
+
+  bool GetErrorBit() const { return isError_; }
+
+  bool GetFocus() const { return isFocus_; }
+
+  const WeakPtr<SliderComponent> &GetSliderComponent() const {
+    return sliderComponent_;
+  }
+
+  void SetFocus(bool isFocus) {
+    isFocus_ = isFocus;
+    MarkNeedLayout();
+  }
+
+  void SyncValueToComponent(double value) {
+    value_ = value;
+    auto slider = sliderComponent_.Upgrade();
+    if (slider) {
+      slider->SetCurrentValue(value);
     }
+  }
 
-    double GetMax() const
-    {
-        return max_;
+  void SetTotalRatio(double ratio) {
+    if (ratio > 1.0) {
+      totalRatio_ = 1.0;
+    } else {
+      totalRatio_ = ratio;
     }
-
-    double GetMin() const
-    {
-        return min_;
+    if (showTips_) {
+      UpdateTipText(totalRatio_);
     }
+  }
 
-    double GetStep() const
-    {
-        return step_;
-    }
+  bool NeedSmoothMoving() const {
+    return mode_ == SliderMode::INSET && GreatNotEqual(step_, DEFAULT_STEP);
+  }
 
-    SliderMode GetMode() const
-    {
-        return mode_;
-    }
+  double GetThickness() { return thickness_; }
 
-    Axis GetDirection() const
-    {
-        return direction_;
-    }
+  bool GetPress() const { return isPress_; }
 
-    bool GetShowSteps() const
-    {
-        return showSteps_;
-    }
+  bool GetHover() const { return isHover_; }
 
-    bool GetShowTips() const
-    {
-        return showTips_;
-    }
+  std::string ProvideRestoreInfo() override;
 
-    bool GetIsReverse() const
-    {
-        return isReverse_;
-    }
-
-    std::function<void(const std::string&)> GetOnMovedEndId() const
-    {
-        return onMoveEnd_;
-    }
-
-    bool GetErrorBit() const
-    {
-        return isError_;
-    }
-
-    bool GetFocus() const
-    {
-        return isFocus_;
-    }
-
-    const WeakPtr<SliderComponent>& GetSliderComponent() const
-    {
-        return sliderComponent_;
-    }
-
-    void SetFocus(bool isFocus)
-    {
-        isFocus_ = isFocus;
-        MarkNeedLayout();
-    }
-
-    void SyncValueToComponent(double value)
-    {
-        value_ = value;
-        auto slider = sliderComponent_.Upgrade();
-        if (slider) {
-            slider->SetCurrentValue(value);
-        }
-    }
-
-    void SetTotalRatio(double ratio)
-    {
-        if (ratio > 1.0) {
-            totalRatio_ = 1.0;
-        } else {
-            totalRatio_ = ratio;
-        }
-        if (showTips_) {
-            UpdateTipText(totalRatio_);
-        }
-    }
-
-    bool NeedSmoothMoving() const
-    {
-        return mode_ == SliderMode::INSET && GreatNotEqual(step_, DEFAULT_STEP);
-    }
-
-    double GetThickness()
-    {
-        return thickness_;
-    }
-
-    bool GetPress() const
-    {
-        return isPress_;
-    }
-
-    bool GetHover() const
-    {
-        return isHover_;
-    }
-
-    std::string ProvideRestoreInfo() override;
-    
 protected:
-    static TouchRegionPoint GetTopTouchRegion(const Vertex& center, double width, double height);
-    static TouchRegionPoint GetBotTouchRegion(const Vertex& center, double width, double height);
+  static TouchRegionPoint GetTopTouchRegion(const Vertex &center, double width,
+                                            double height);
+  static TouchRegionPoint GetBotTouchRegion(const Vertex &center, double width,
+                                            double height);
 
-    Size Measure();
-    void HandleDragStart(const Offset& startPoint);
-    void HandleDragUpdate(const Offset& startPoint);
-    void HandleDragEnd();
-    void OnTouchTestHit(
-        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
-    bool MouseHoverTest(const Point& parentLocalPoint) override;
-    void OnMouseHoverEnterTest() override {}
-    void OnMouseHoverExitTest() override {}
-    bool HandleMouseEvent(const MouseEvent& event) override;
-    void AnimateMouseHoverExit() override;
+  Size Measure();
+  void HandleDragStart(const Offset &startPoint);
+  void HandleDragUpdate(const Offset &startPoint);
+  void HandleDragEnd();
+  void OnTouchTestHit(const Offset &coordinateOffset,
+                      const TouchRestrict &touchRestrict,
+                      TouchTestResult &result) override;
+  bool MouseHoverTest(const Point &parentLocalPoint) override;
+  void OnMouseHoverEnterTest() override {}
+  void OnMouseHoverExitTest() override {}
+  bool HandleMouseEvent(const MouseEvent &event) override;
+  void AnimateMouseHoverExit() override;
 
-    void SetOnChange(const std::function<void(double, int32_t)>& value)
-    {
-        onChange_ = value;
-    }
+  void SetOnChange(const std::function<void(double, int32_t)> &value) {
+    onChange_ = value;
+  }
 
-    void HandleClick(const Offset& clickPosition);
+  void HandleClick(const Offset &clickPosition);
 
-    void FireMoveEndEvent();
-    void FireMovingEvent(SliderEvent mode);
-    void UpdateAnimation();
-    void StartMoveAnimation(double from, double to, bool isClick = false);
-    void RestartMoveAnimation(double value, bool isClick = false);
-    void ResetMoveAnimation(double from, double to);
-    void CalculateTotalRadio();
-    void UpdateTipText(double value);
+  void FireMoveEndEvent();
+  void FireMovingEvent(SliderEvent mode);
+  void UpdateAnimation();
+  void StartMoveAnimation(double from, double to, bool isClick = false);
+  void RestartMoveAnimation(double value, bool isClick = false);
+  void ResetMoveAnimation(double from, double to);
+  void CalculateTotalRadio();
+  void UpdateTipText(double value);
 
-    void Initialize(const RefPtr<SliderComponent>& sliderComponent);
-    void RenderBlockPosition(const Offset& touchPosition);
-    void UpdateBlockPosition(const Offset& touchPosition, bool isAnimation);
-    Vertex FindCenterVertex(double x, double y, double objectHeight, double objectWidth);
-    void UpdateTouchRegion();
-    void UpdateAccessibilityAttr();
-    void InitAccessibilityEventListener();
-    void HandleScrollUpdate(double delta);
-    void HandleFocus();
-    RefPtr<RawRecognizer> touchDetector_;
+  void Initialize(const RefPtr<SliderComponent> &sliderComponent);
+  void RenderBlockPosition(const Offset &touchPosition);
+  void UpdateBlockPosition(const Offset &touchPosition, bool isAnimation);
+  Vertex FindCenterVertex(double x, double y, double objectHeight,
+                          double objectWidth);
+  void UpdateTouchRegion();
+  void UpdateAccessibilityAttr();
+  void InitAccessibilityEventListener();
+  void HandleScrollUpdate(double delta);
+  void HandleFocus();
+  RefPtr<RawRecognizer> touchDetector_;
 
-    bool renderWholeNode_ = true;
+  bool renderWholeNode_ = true;
 
-    // Gesture event
-    RefPtr<DragRecognizer> dragDetector_;
-    RefPtr<ClickRecognizer> clickDetector_;
-    TouchRegion blockTouchRegion_;
-    bool insideBlockRegion_ = false;
-    bool blockActive_ = false;
+  // Gesture event
+  RefPtr<DragRecognizer> dragDetector_;
+  RefPtr<ClickRecognizer> clickDetector_;
+  TouchRegion blockTouchRegion_;
+  bool insideBlockRegion_ = false;
+  bool blockActive_ = false;
 
-    // The size constrain is too small set this bit to show text
-    bool isError_ = false;
-    bool isValueError_ = false;
+  // The size constrain is too small set this bit to show text
+  bool isError_ = false;
+  bool isValueError_ = false;
 
-    // bar length
-    double trackLength_ = 1.0;
-    double totalRatio_ = 0.0;
-    double cachedRatio_ = 0.0;
+  // bar length
+  double trackLength_ = 1.0;
+  double totalRatio_ = 0.0;
+  double cachedRatio_ = 0.0;
 
-    // the circle block radius scale
-    double radiusScale_ = 1.0;
-    double step_ = DEFAULT_STEP;
-    double max_ = DEFAULT_MAX;
-    double min_ = DEFAULT_MIN;
+  // the circle block radius scale
+  double radiusScale_ = 1.0;
+  double step_ = DEFAULT_STEP;
+  double max_ = DEFAULT_MAX;
+  double min_ = DEFAULT_MIN;
 
-    double scaleValue_ = 1.0;
-    double thickness_ = 0.0;
+  double scaleValue_ = 1.0;
+  double thickness_ = 0.0;
 
-    bool showSteps_ = false;
-    bool showTips_ = false;
-    bool isDragging_ = false;
-    bool isReverse_ = false;
-    SliderMode mode_ = SliderMode::OUTSET;
-    Dimension blockHotWidth_;
-    Dimension blockHotHeight_;
-    Dimension hotWidth_;
-    Axis direction_ = Axis::HORIZONTAL;
+  bool showSteps_ = false;
+  bool showTips_ = false;
+  bool isDragging_ = false;
+  bool isReverse_ = false;
+  SliderMode mode_ = SliderMode::OUTSET;
+  Dimension blockHotWidth_;
+  Dimension blockHotHeight_;
+  Dimension hotWidth_;
+  Axis direction_ = Axis::HORIZONTAL;
 
-    RefPtr<RenderNode> tip_;
-    RefPtr<RenderNode> renderText_;
-    RefPtr<TextComponent> tipText_;
-    WeakPtr<SliderComponent> sliderComponent_;
+  RefPtr<RenderNode> tip_;
+  RefPtr<RenderNode> renderText_;
+  RefPtr<TextComponent> tipText_;
+  WeakPtr<SliderComponent> sliderComponent_;
 
-    std::function<void(double, int32_t)> onChange_;
-    RefPtr<RenderNode> block_ = AceType::MakeRefPtr<RenderBlock>();
-    RefPtr<RenderNode> track_ = AceType::MakeRefPtr<RenderTrack>();
+  std::function<void(double, int32_t)> onChange_;
+  RefPtr<RenderNode> block_ = AceType::MakeRefPtr<RenderBlock>();
+  RefPtr<RenderNode> track_ = AceType::MakeRefPtr<RenderTrack>();
 
 private:
-    void ApplyRestoreInfo();
+  void ApplyRestoreInfo();
 
-    // Slider render information
-    double value_ = DEFAULT_VALUE;
-    double preMovingValue_ = DEFAULT_VALUE;
-    std::function<void(const std::string&)> onMoveEnd_;
-    std::function<void(const std::string&)> onMoving_;
+  // Slider render information
+  double value_ = DEFAULT_VALUE;
+  double preMovingValue_ = DEFAULT_VALUE;
+  std::function<void(const std::string &)> onMoveEnd_;
+  std::function<void(const std::string &)> onMoving_;
 
-    // focus information
-    bool isFocus_ = false;
-    bool isPress_ = false;
-    bool isHover_ = false;
-    bool disable_ = false;
+  // focus information
+  bool isFocus_ = false;
+  bool isPress_ = false;
+  bool isHover_ = false;
+  bool disable_ = false;
 
-    double animationEnd_ = 0.0;
+  double animationEnd_ = 0.0;
 
-    // animation attr
-    RefPtr<Animator> controller_;
-    RefPtr<CurveAnimation<double>> translate_;
-    RefPtr<Animator> moveController_;
-    RefPtr<CurveAnimation<double>> moveAnimation_;
+  // animation attr
+  RefPtr<Animator> controller_;
+  RefPtr<CurveAnimation<double>> translate_;
+  RefPtr<Animator> moveController_;
+  RefPtr<CurveAnimation<double>> moveAnimation_;
 };
 
 } // namespace OHOS::Ace

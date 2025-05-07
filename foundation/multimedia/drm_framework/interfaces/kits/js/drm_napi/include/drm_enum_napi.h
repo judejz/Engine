@@ -15,21 +15,21 @@
 #ifndef OHOS_DRM_ENUM_NAPI_H
 #define OHOS_DRM_ENUM_NAPI_H
 
+#include "drm_log.h"
 #include "key_session_napi.h"
 #include "media_key_system_napi.h"
-#include "drm_log.h"
 
 namespace OHOS {
 namespace DrmStandard {
 class DrmEnumNapi {
 public:
-    DrmEnumNapi() = default;
-    ~DrmEnumNapi() = default;
-    static napi_value Init(napi_env env, napi_value exports);
+  DrmEnumNapi() = default;
+  ~DrmEnumNapi() = default;
+  static napi_value Init(napi_env env, napi_value exports);
 
 private:
-    static napi_value JsEnumIntInit(napi_env env, napi_value exports);
-    static napi_value JsEnumStringInit(napi_env env, napi_value exports);
+  static napi_value JsEnumIntInit(napi_env env, napi_value exports);
+  static napi_value JsEnumStringInit(napi_env env, napi_value exports);
 };
 } // namespace DrmStandard
 } // namespace OHOS

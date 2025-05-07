@@ -20,14 +20,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> BubbleProgressComponent::CreateRenderNode()
-{
-    return RenderBubbleProgress::Create();
+RefPtr<RenderNode> BubbleProgressComponent::CreateRenderNode() {
+  return RenderBubbleProgress::Create();
 }
 
-RefPtr<Element> BubbleProgressComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<BubbleProgressElement>();
+RefPtr<Element> BubbleProgressComponent::CreateElement() {
+  return AceType::MakeRefPtr<BubbleProgressElement>();
 }
 
 } // namespace OHOS::Ace

@@ -25,39 +25,43 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetStatsServiceStub : public IRemoteStub<INetStatsService> {
 public:
-    NetStatsServiceStub();
-    ~NetStatsServiceStub();
-    int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+  NetStatsServiceStub();
+  ~NetStatsServiceStub();
+  int32_t OnRemoteRequest(uint32_t code, MessageParcel &data,
+                          MessageParcel &reply, MessageOption &option) override;
 
 private:
-    using NetStatsServiceFunc = int32_t (NetStatsServiceStub::*)(MessageParcel &, MessageParcel &);
+  using NetStatsServiceFunc = int32_t (NetStatsServiceStub::*)(MessageParcel &,
+                                                               MessageParcel &);
 
-    int32_t OnRegisterNetStatsCallback(MessageParcel &data, MessageParcel &reply);
-    int32_t OnUnregisterNetStatsCallback(MessageParcel &data, MessageParcel &reply);
-    int32_t OnGetIfaceRxBytes(MessageParcel &data, MessageParcel &reply);
-    int32_t OnGetIfaceTxBytes(MessageParcel &data, MessageParcel &reply);
-    int32_t OnGetCellularRxBytes(MessageParcel &data, MessageParcel &reply);
-    int32_t OnGetCellularTxBytes(MessageParcel &data, MessageParcel &reply);
-    int32_t OnGetAllRxBytes(MessageParcel &data, MessageParcel &reply);
-    int32_t OnGetAllTxBytes(MessageParcel &data, MessageParcel &reply);
-    int32_t OnGetUidRxBytes(MessageParcel &data, MessageParcel &reply);
-    int32_t OnGetUidTxBytes(MessageParcel &data, MessageParcel &reply);
-    int32_t OnGetAllStatsInfo(MessageParcel &data, MessageParcel &reply);
-    int32_t OnGetAllSimStatsInfo(MessageParcel &data, MessageParcel &reply);
-    int32_t OnGetTrafficStatsByNetwork(MessageParcel &data, MessageParcel &reply);
-    int32_t OnGetTrafficStatsByUidNetwork(MessageParcel &data, MessageParcel &reply);
-    int32_t OnSetAppStats(MessageParcel &data, MessageParcel &reply);
-    int32_t OnGetIfaceStatsDetail(MessageParcel &data, MessageParcel &reply);
-    int32_t OnGetUidStatsDetail(MessageParcel &data, MessageParcel &reply);
-    int32_t OnUpdateIfacesStats(MessageParcel &data, MessageParcel &reply);
-    int32_t OnUpdateStatsData(MessageParcel &data, MessageParcel &reply);
-    int32_t OnResetFactory(MessageParcel &data, MessageParcel &reply);
-    int32_t OnGetCookieRxBytes(MessageParcel &data, MessageParcel &reply);
-    int32_t OnGetCookieTxBytes(MessageParcel &data, MessageParcel &reply);
+  int32_t OnRegisterNetStatsCallback(MessageParcel &data, MessageParcel &reply);
+  int32_t OnUnregisterNetStatsCallback(MessageParcel &data,
+                                       MessageParcel &reply);
+  int32_t OnGetIfaceRxBytes(MessageParcel &data, MessageParcel &reply);
+  int32_t OnGetIfaceTxBytes(MessageParcel &data, MessageParcel &reply);
+  int32_t OnGetCellularRxBytes(MessageParcel &data, MessageParcel &reply);
+  int32_t OnGetCellularTxBytes(MessageParcel &data, MessageParcel &reply);
+  int32_t OnGetAllRxBytes(MessageParcel &data, MessageParcel &reply);
+  int32_t OnGetAllTxBytes(MessageParcel &data, MessageParcel &reply);
+  int32_t OnGetUidRxBytes(MessageParcel &data, MessageParcel &reply);
+  int32_t OnGetUidTxBytes(MessageParcel &data, MessageParcel &reply);
+  int32_t OnGetAllStatsInfo(MessageParcel &data, MessageParcel &reply);
+  int32_t OnGetAllSimStatsInfo(MessageParcel &data, MessageParcel &reply);
+  int32_t OnGetTrafficStatsByNetwork(MessageParcel &data, MessageParcel &reply);
+  int32_t OnGetTrafficStatsByUidNetwork(MessageParcel &data,
+                                        MessageParcel &reply);
+  int32_t OnSetAppStats(MessageParcel &data, MessageParcel &reply);
+  int32_t OnGetIfaceStatsDetail(MessageParcel &data, MessageParcel &reply);
+  int32_t OnGetUidStatsDetail(MessageParcel &data, MessageParcel &reply);
+  int32_t OnUpdateIfacesStats(MessageParcel &data, MessageParcel &reply);
+  int32_t OnUpdateStatsData(MessageParcel &data, MessageParcel &reply);
+  int32_t OnResetFactory(MessageParcel &data, MessageParcel &reply);
+  int32_t OnGetCookieRxBytes(MessageParcel &data, MessageParcel &reply);
+  int32_t OnGetCookieTxBytes(MessageParcel &data, MessageParcel &reply);
 
 private:
-    int32_t CheckNetManagerAvailable(MessageParcel &reply);
-    std::map<uint32_t, NetStatsServiceFunc> memberFuncMap_;
+  int32_t CheckNetManagerAvailable(MessageParcel &reply);
+  std::map<uint32_t, NetStatsServiceFunc> memberFuncMap_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

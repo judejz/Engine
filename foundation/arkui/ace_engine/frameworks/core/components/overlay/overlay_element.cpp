@@ -16,11 +16,10 @@
 #include "core/components/overlay/overlay_element.h"
 
 namespace OHOS::Ace {
-void OverlayElement::Clear()
-{
-    while (children_.size() > 0) {
-        PopInstant();
-    }
+void OverlayElement::Clear() {
+  while (children_.size() > 0) {
+    PopInstant();
+  }
 }
 
 } // namespace OHOS::Ace

@@ -20,7 +20,8 @@
  * @addtogroup Drawing
  * @{
  *
- * @brief Provides functions such as 2D graphics rendering, text drawing, and image display.
+ * @brief Provides functions such as 2D graphics rendering, text drawing, and
+ * image display.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  *
@@ -31,7 +32,8 @@
 /**
  * @file drawing_typeface.h
  *
- * @brief Declares functions related to the <b>typeface</b> object in the drawing module.
+ * @brief Declares functions related to the <b>typeface</b> object in the
+ * drawing module.
  *
  * @since 11
  * @version 1.0
@@ -51,7 +53,7 @@ extern "C" {
  * @since 11
  * @version 1.0
  */
-OH_Drawing_Typeface* OH_Drawing_TypefaceCreateDefault(void);
+OH_Drawing_Typeface *OH_Drawing_TypefaceCreateDefault(void);
 
 /**
  * @brief Creates a <b>OH_Drawing_Typeface</b> object by file.
@@ -63,31 +65,36 @@ OH_Drawing_Typeface* OH_Drawing_TypefaceCreateDefault(void);
  * @since 12
  * @version 1.0
  */
-OH_Drawing_Typeface* OH_Drawing_TypefaceCreateFromFile(const char* path, int index);
+OH_Drawing_Typeface *OH_Drawing_TypefaceCreateFromFile(const char *path,
+                                                       int index);
 
 /**
- * @brief Creates a <b>OH_Drawing_Typeface</b> object by given a stream. If the stream is not a valid
- * font file, returns nullptr. Ownership of the stream is transferred, so the caller must not reference
- * it or free it again.
+ * @brief Creates a <b>OH_Drawing_Typeface</b> object by given a stream. If the
+ * stream is not a valid font file, returns nullptr. Ownership of the stream is
+ * transferred, so the caller must not reference it or free it again.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_MemoryStream Indicates the pointer to an <b>OH_Drawing_MemoryStream</b> object.
+ * @param OH_Drawing_MemoryStream Indicates the pointer to an
+ * <b>OH_Drawing_MemoryStream</b> object.
  * @param index  memory stream index.
  * @return Returns the pointer to the <b>OH_Drawing_Typeface</b> object created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_Typeface* OH_Drawing_TypefaceCreateFromStream(OH_Drawing_MemoryStream*, int32_t index);
+OH_Drawing_Typeface *
+OH_Drawing_TypefaceCreateFromStream(OH_Drawing_MemoryStream *, int32_t index);
 
 /**
- * @brief Destroys an <b>OH_Drawing_Typeface</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>OH_Drawing_Typeface</b> object and reclaims the memory
+ * occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Typeface Indicates the pointer to an <b>OH_Drawing_Typeface</b> object.
+ * @param OH_Drawing_Typeface Indicates the pointer to an
+ * <b>OH_Drawing_Typeface</b> object.
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_TypefaceDestroy(OH_Drawing_Typeface*);
+void OH_Drawing_TypefaceDestroy(OH_Drawing_Typeface *);
 
 #ifdef __cplusplus
 }

@@ -31,66 +31,61 @@
 namespace OHOS::Ace {
 
 class FlutterRenderContext : public RenderContext {
-    DECLARE_ACE_TYPE(FlutterRenderContext, RenderContext)
+  DECLARE_ACE_TYPE(FlutterRenderContext, RenderContext)
 
 public:
-    FlutterRenderContext() = default;
-    ~FlutterRenderContext() override;
+  FlutterRenderContext() = default;
+  ~FlutterRenderContext() override;
 
-    void Repaint(const RefPtr<RenderNode>& node) override;
-    void PaintChild(const RefPtr<RenderNode>& child, const Offset& offset) override;
-    bool IsIntersectWith(const RefPtr<RenderNode>& child, Offset& offset) override;
-    void Restore() override;
+  void Repaint(const RefPtr<RenderNode> &node) override;
+  void PaintChild(const RefPtr<RenderNode> &child,
+                  const Offset &offset) override;
+  bool IsIntersectWith(const RefPtr<RenderNode> &child,
+                       Offset &offset) override;
+  void Restore() override;
 
-    void InitContext(RenderLayer layer, const Rect& rect);
-    flutter::Canvas* GetCanvas();
-    void StopRecordingIfNeeded();
+  void InitContext(RenderLayer layer, const Rect &rect);
+  flutter::Canvas *GetCanvas();
+  void StopRecordingIfNeeded();
 
-    Flutter::ContainerLayer* GetContainerLayer() const
-    {
-        return containerLayer_;
+  Flutter::ContainerLayer *GetContainerLayer() const { return containerLayer_; }
+
+  bool IsRecording() { return !!canvas_; }
+
+  sk_sp<SkPicture> FinishRecordingAsPicture() {
+    if (recorder_) {
+      auto picture = recorder_->endRecording();
+      if (picture) {
+        return picture->picture();
+      }
     }
+    return nullptr;
+  }
 
-    bool IsRecording()
-    {
-        return !!canvas_;
-    }
-
-    sk_sp<SkPicture> FinishRecordingAsPicture()
-    {
-        if (recorder_) {
-            auto picture = recorder_->endRecording();
-            if (picture) {
-                return picture->picture();
-            }
+  sk_sp<SkImage> FinishRecordingAsImage() {
+    if (recorder_) {
+      auto picture = recorder_->endRecording();
+      if (picture) {
+        auto image =
+            picture->toImage(estimatedRect_.Width(), estimatedRect_.Height());
+        if (image) {
+          return image->image();
         }
-        return nullptr;
+      }
     }
-
-    sk_sp<SkImage> FinishRecordingAsImage()
-    {
-        if (recorder_) {
-            auto picture = recorder_->endRecording();
-            if (picture) {
-                auto image = picture->toImage(estimatedRect_.Width(), estimatedRect_.Height());
-                if (image) {
-                    return image->image();
-                }
-            }
-        }
-        return nullptr;
-    }
+    return nullptr;
+  }
 
 private:
-    void StartRecording();
-    void SetOffSet(
-        const RefPtr<RenderNode>& child, Flutter::OffsetLayer* layer, const Offset& pos, const std::string& name);
+  void StartRecording();
+  void SetOffSet(const RefPtr<RenderNode> &child, Flutter::OffsetLayer *layer,
+                 const Offset &pos, const std::string &name);
 
-    fml::RefPtr<flutter::PictureRecorder> recorder_;
-    fml::RefPtr<flutter::Canvas> canvas_;
-    Flutter::ContainerLayer* containerLayer_ = nullptr;
-    RefPtr<Flutter::PictureLayer> currentLayer_;
-    Rect estimatedRect_;
+  fml::RefPtr<flutter::PictureRecorder> recorder_;
+  fml::RefPtr<flutter::Canvas> canvas_;
+  Flutter::ContainerLayer *containerLayer_ = nullptr;
+  RefPtr<Flutter::PictureLayer> currentLayer_;
+  Rect estimatedRect_;
 };
 
 } // namespace OHOS::Ace

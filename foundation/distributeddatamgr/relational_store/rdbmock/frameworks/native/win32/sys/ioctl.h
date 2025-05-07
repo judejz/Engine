@@ -23,12 +23,9 @@ extern "C" {
 #define _IOC_READ 2U
 #define _IOR(a, b, c) _IOC(_IOC_READ, (a), (b), sizeof(c))
 
-static int ioctl(int fd, int req, unsigned int *flags)
-{
-    return 0;
-}
+static int ioctl(int fd, int req, unsigned int *flags) { return 0; }
 
 #ifdef __cplusplus
 }
 #endif
-#endif //MOCK_SYS_IOCTL_H
+#endif // MOCK_SYS_IOCTL_H

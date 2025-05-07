@@ -17,9 +17,8 @@
 #include "file_uri.h"
 
 namespace OHOS::Ace {
-std::string FileUriHelper::GetRealPath(std::string fileUriStr)
-{
-    AppFileService::ModuleFileUri::FileUri fileUri(fileUriStr);
-    return fileUri.GetRealPath();
+std::string FileUriHelper::GetRealPath(std::string fileUriStr) {
+  AppFileService::ModuleFileUri::FileUri fileUri(fileUriStr);
+  return fileUri.GetRealPath();
 }
 } // namespace OHOS::Ace

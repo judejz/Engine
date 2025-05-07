@@ -21,24 +21,18 @@
 namespace OHOS::Ace {
 
 class RenderSvgDefs : public RenderSvgBase {
-    DECLARE_ACE_TYPE(RenderSvgDefs, RenderSvgBase);
+  DECLARE_ACE_TYPE(RenderSvgDefs, RenderSvgBase);
 
 public:
-    static RefPtr<RenderNode> Create();
-    ~RenderSvgDefs() override = default;
+  static RefPtr<RenderNode> Create();
+  ~RenderSvgDefs() override = default;
 
-    bool IsRepaintBoundary() const override
-    {
-        return true;
-    }
+  bool IsRepaintBoundary() const override { return true; }
 
-    void Paint(RenderContext& context, const Offset& offset) override
-    {
-        return;
-    }
+  void Paint(RenderContext &context, const Offset &offset) override { return; }
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 };
 
 } // namespace OHOS::Ace

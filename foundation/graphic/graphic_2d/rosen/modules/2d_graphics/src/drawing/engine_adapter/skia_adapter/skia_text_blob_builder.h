@@ -27,27 +27,26 @@ namespace Rosen {
 namespace Drawing {
 class SkiaTextBlobBuilder : public TextBlobBuilderImpl {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
 
-    SkiaTextBlobBuilder() = default;
-    SkiaTextBlobBuilder(const SkiaTextBlobBuilder& other) = delete;
-    SkiaTextBlobBuilder& operator=(const SkiaTextBlobBuilder& other) = delete;
-    ~SkiaTextBlobBuilder() override = default;
+  SkiaTextBlobBuilder() = default;
+  SkiaTextBlobBuilder(const SkiaTextBlobBuilder &other) = delete;
+  SkiaTextBlobBuilder &operator=(const SkiaTextBlobBuilder &other) = delete;
+  ~SkiaTextBlobBuilder() override = default;
 
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
-    }
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
 
-    std::shared_ptr<TextBlob> Make() override;
+  std::shared_ptr<TextBlob> Make() override;
 
-    const TextBlobBuilder::RunBuffer& AllocRunPos(const Font& font, int count, const Rect* bounds) override;
+  const TextBlobBuilder::RunBuffer &AllocRunPos(const Font &font, int count,
+                                                const Rect *bounds) override;
 
-    const TextBlobBuilder::RunBuffer& AllocRunRSXform(const Font& font, int count) override;
+  const TextBlobBuilder::RunBuffer &AllocRunRSXform(const Font &font,
+                                                    int count) override;
 
 private:
-    SkTextBlobBuilder skTextBlobBuilder_;
-    TextBlobBuilder::RunBuffer drawingRunBuffer_;
+  SkTextBlobBuilder skTextBlobBuilder_;
+  TextBlobBuilder::RunBuffer drawingRunBuffer_;
 };
 } // namespace Drawing
 } // namespace Rosen

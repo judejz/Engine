@@ -26,29 +26,36 @@
 namespace OHOS::Rosen {
 class HgmConfigCallbackManager : public RefBase {
 public:
-    static sptr<HgmConfigCallbackManager> GetInstance() noexcept;
+  static sptr<HgmConfigCallbackManager> GetInstance() noexcept;
 
-    // non-copyable
-    HgmConfigCallbackManager(const HgmConfigCallbackManager &) = delete;
-    HgmConfigCallbackManager &operator=(const HgmConfigCallbackManager &) = delete;
+  // non-copyable
+  HgmConfigCallbackManager(const HgmConfigCallbackManager &) = delete;
+  HgmConfigCallbackManager &
+  operator=(const HgmConfigCallbackManager &) = delete;
 
-    void RegisterHgmConfigChangeCallback(pid_t pid, const sptr<RSIHgmConfigChangeCallback>& callback);
-    void RegisterHgmRefreshRateModeChangeCallback(pid_t pid, const sptr<RSIHgmConfigChangeCallback>& callback);
-    void RegisterHgmRefreshRateUpdateCallback(pid_t pid, const sptr<RSIHgmConfigChangeCallback>& callback);
-    void SyncHgmConfigChangeCallback();
-    void SyncRefreshRateModeChangeCallback(int32_t refreshRateMode);
-    void SyncRefreshRateUpdateCallback(int32_t refreshRate);
-    void UnRegisterHgmConfigChangeCallback(pid_t pid);
+  void RegisterHgmConfigChangeCallback(
+      pid_t pid, const sptr<RSIHgmConfigChangeCallback> &callback);
+  void RegisterHgmRefreshRateModeChangeCallback(
+      pid_t pid, const sptr<RSIHgmConfigChangeCallback> &callback);
+  void RegisterHgmRefreshRateUpdateCallback(
+      pid_t pid, const sptr<RSIHgmConfigChangeCallback> &callback);
+  void SyncHgmConfigChangeCallback();
+  void SyncRefreshRateModeChangeCallback(int32_t refreshRateMode);
+  void SyncRefreshRateUpdateCallback(int32_t refreshRate);
+  void UnRegisterHgmConfigChangeCallback(pid_t pid);
 
 private:
-    HgmConfigCallbackManager();
-    ~HgmConfigCallbackManager() noexcept override;
-    std::mutex mtx_;
-    static std::once_flag createFlag_;
-    static sptr<HgmConfigCallbackManager> instance_;
-    std::unordered_map<pid_t, sptr<RSIHgmConfigChangeCallback>> animDynamicCfgCallbacks_;
-    std::unordered_map<pid_t, sptr<RSIHgmConfigChangeCallback>> refreshRateModeCallbacks_;
-    std::unordered_map<pid_t, sptr<RSIHgmConfigChangeCallback>> refreshRateUpdateCallbacks_;
+  HgmConfigCallbackManager();
+  ~HgmConfigCallbackManager() noexcept override;
+  std::mutex mtx_;
+  static std::once_flag createFlag_;
+  static sptr<HgmConfigCallbackManager> instance_;
+  std::unordered_map<pid_t, sptr<RSIHgmConfigChangeCallback>>
+      animDynamicCfgCallbacks_;
+  std::unordered_map<pid_t, sptr<RSIHgmConfigChangeCallback>>
+      refreshRateModeCallbacks_;
+  std::unordered_map<pid_t, sptr<RSIHgmConfigChangeCallback>>
+      refreshRateUpdateCallbacks_;
 };
 } // namespace OHOS::Rosen
 #endif // HGM_CONFIG_CALLBACK_MANAGER_H

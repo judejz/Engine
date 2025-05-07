@@ -22,34 +22,36 @@
 #include "core/components_ng/render/shape_painter.h"
 
 namespace OHOS::Ace::NG {
-void PolygonPainter::DrawPolygon(RSCanvas& canvas, const PolygonPaintProperty& polygonPaintProperty, bool isClose)
-{
-    if (!polygonPaintProperty.HasPoints()) {
-        return;
-    }
-    RSPen pen;
-    RSBrush brush;
-    if (ShapePainter::SetPen(pen, polygonPaintProperty)) {
-        canvas.AttachPen(pen);
-    }
-    ShapePainter::SetBrush(brush, polygonPaintProperty);
-    canvas.AttachBrush(brush);
+void PolygonPainter::DrawPolygon(
+    RSCanvas &canvas, const PolygonPaintProperty &polygonPaintProperty,
+    bool isClose) {
+  if (!polygonPaintProperty.HasPoints()) {
+    return;
+  }
+  RSPen pen;
+  RSBrush brush;
+  if (ShapePainter::SetPen(pen, polygonPaintProperty)) {
+    canvas.AttachPen(pen);
+  }
+  ShapePainter::SetBrush(brush, polygonPaintProperty);
+  canvas.AttachBrush(brush);
 #ifndef USE_ROSEN_DRAWING
-    RSPath path;
+  RSPath path;
 #else
-    RSRecordingPath path;
+  RSRecordingPath path;
 #endif
-    std::vector<RSPoint> points;
-    for (auto point : polygonPaintProperty.GetPointsValue()) {
-        points.emplace_back(RSPoint(
-            static_cast<RSScalar>(point.first.ConvertToPx()), static_cast<RSScalar>(point.second.ConvertToPx())));
-    }
-    if (points.empty()) {
-        return;
-    }
-    path.AddPoly(points, static_cast<int>(points.size()), isClose);
-    canvas.DrawPath(path);
-    canvas.DetachBrush();
-    canvas.DetachPen();
+  std::vector<RSPoint> points;
+  for (auto point : polygonPaintProperty.GetPointsValue()) {
+    points.emplace_back(
+        RSPoint(static_cast<RSScalar>(point.first.ConvertToPx()),
+                static_cast<RSScalar>(point.second.ConvertToPx())));
+  }
+  if (points.empty()) {
+    return;
+  }
+  path.AddPoly(points, static_cast<int>(points.size()), isClose);
+  canvas.DrawPath(path);
+  canvas.DetachBrush();
+  canvas.DetachPen();
 }
 } // namespace OHOS::Ace::NG

@@ -24,146 +24,138 @@ namespace OHOS {
 namespace Rosen {
 static constexpr int NUMBER_FOR_HALF = 2;
 
-RSPropertyAnimation::RSPropertyAnimation(std::shared_ptr<RSPropertyBase> property) : property_(property)
-{
-    InitAdditiveMode();
+RSPropertyAnimation::RSPropertyAnimation(
+    std::shared_ptr<RSPropertyBase> property)
+    : property_(property) {
+  InitAdditiveMode();
 }
 
-void RSPropertyAnimation::SetIsCustom(const bool isCustom)
-{
-    isCustom_ = isCustom;
+void RSPropertyAnimation::SetIsCustom(const bool isCustom) {
+  isCustom_ = isCustom;
 }
 
-void RSPropertyAnimation::SetAdditive(bool isAdditive)
-{
-    isAdditive_ = isAdditive;
+void RSPropertyAnimation::SetAdditive(bool isAdditive) {
+  isAdditive_ = isAdditive;
 }
 
-bool RSPropertyAnimation::GetAdditive() const
-{
-    return isAdditive_;
+bool RSPropertyAnimation::GetAdditive() const { return isAdditive_; }
+
+const std::shared_ptr<RSPropertyBase>
+RSPropertyAnimation::GetOriginValue() const {
+  return originValue_;
 }
 
-const std::shared_ptr<RSPropertyBase> RSPropertyAnimation::GetOriginValue() const
-{
-    return originValue_;
+void RSPropertyAnimation::SetPropertyValue(
+    const std::shared_ptr<RSPropertyBase> &value) {
+  if (property_ != nullptr) {
+    property_->SetValue(value);
+  }
 }
 
-void RSPropertyAnimation::SetPropertyValue(const std::shared_ptr<RSPropertyBase>& value)
-{
-    if (property_ != nullptr) {
-        property_->SetValue(value);
-    }
+const std::shared_ptr<RSPropertyBase>
+RSPropertyAnimation::GetPropertyValue() const {
+  if (property_ != nullptr) {
+    return property_->Clone();
+  }
+
+  return nullptr;
 }
 
-const std::shared_ptr<RSPropertyBase> RSPropertyAnimation::GetPropertyValue() const
-{
-    if (property_ != nullptr) {
-        return property_->Clone();
-    }
+PropertyId RSPropertyAnimation::GetPropertyId() const {
+  if (property_ != nullptr) {
+    return property_->GetId();
+  }
 
-    return nullptr;
+  return {};
 }
 
-PropertyId RSPropertyAnimation::GetPropertyId() const
-{
-    if (property_ != nullptr) {
-        return property_->GetId();
-    }
-
-    return {};
+void RSPropertyAnimation::OnStart() {
+  if (!hasOriginValue_) {
+    originValue_ = GetPropertyValue();
+    hasOriginValue_ = true;
+  }
+  InitInterpolationValue();
 }
 
-void RSPropertyAnimation::OnStart()
-{
-    if (!hasOriginValue_) {
-        originValue_ = GetPropertyValue();
-        hasOriginValue_ = true;
-    }
-    InitInterpolationValue();
+void RSPropertyAnimation::SetOriginValue(
+    const std::shared_ptr<RSPropertyBase> &originValue) {
+  if (!hasOriginValue_ && originValue != nullptr) {
+    originValue_ = originValue->Clone();
+    hasOriginValue_ = true;
+  }
 }
 
-void RSPropertyAnimation::SetOriginValue(const std::shared_ptr<RSPropertyBase>& originValue)
-{
-    if (!hasOriginValue_ && originValue != nullptr) {
-        originValue_ = originValue->Clone();
-        hasOriginValue_ = true;
-    }
+void RSPropertyAnimation::InitInterpolationValue() {
+  if (isDelta_) {
+    startValue_ = originValue_->Clone();
+    endValue_ = originValue_ + byValue_;
+  } else {
+    byValue_ = endValue_ - startValue_;
+  }
 }
 
-void RSPropertyAnimation::InitInterpolationValue()
-{
-    if (isDelta_) {
-        startValue_ = originValue_->Clone();
-        endValue_ = originValue_ + byValue_;
+void RSPropertyAnimation::OnUpdateStagingValue(bool isFirstStart) {
+  auto startValue = startValue_;
+  auto endValue = endValue_;
+  if (!GetDirection()) {
+    std::swap(startValue, endValue);
+  }
+  auto byValue = endValue - startValue;
+  auto targetValue = endValue;
+  if (isFirstStart) {
+    if (GetAutoReverse() && GetRepeatCount() % NUMBER_FOR_HALF == 0) {
+      targetValue = startValue;
     } else {
-        byValue_ = endValue_ - startValue_;
+      targetValue = endValue;
     }
-}
-
-void RSPropertyAnimation::OnUpdateStagingValue(bool isFirstStart)
-{
-    auto startValue = startValue_;
-    auto endValue = endValue_;
-    if (!GetDirection()) {
-        std::swap(startValue, endValue);
-    }
-    auto byValue = endValue - startValue;
-    auto targetValue = endValue;
-    if (isFirstStart) {
-        if (GetAutoReverse() && GetRepeatCount() % NUMBER_FOR_HALF == 0) {
-            targetValue = startValue;
-        } else {
-            targetValue = endValue;
-        }
+  } else {
+    auto currentValue = GetPropertyValue();
+    if (GetAutoReverse() && GetRepeatCount() % NUMBER_FOR_HALF == 0) {
+      targetValue =
+          IsReversed() ? currentValue + byValue : currentValue - byValue;
     } else {
-        auto currentValue = GetPropertyValue();
-        if (GetAutoReverse() && GetRepeatCount() % NUMBER_FOR_HALF == 0) {
-            targetValue = IsReversed() ? currentValue + byValue : currentValue - byValue;
-        } else {
-            targetValue = IsReversed() ? currentValue - byValue : currentValue + byValue;
-        }
+      targetValue =
+          IsReversed() ? currentValue - byValue : currentValue + byValue;
     }
+  }
 
-    SetPropertyValue(targetValue);
+  SetPropertyValue(targetValue);
 }
 
-void RSPropertyAnimation::UpdateStagingValueOnInteractiveFinish(RSInteractiveAnimationPosition pos)
-{
-    auto targetValue = endValue_;
-    if (pos ==RSInteractiveAnimationPosition::START) {
-        targetValue = startValue_;
-    } else if (pos ==RSInteractiveAnimationPosition::END) {
-        targetValue = endValue_;
-    } else if (pos ==RSInteractiveAnimationPosition::CURRENT) {
-        if (IsUiAnimation() && property_ != nullptr) {
-            property_->SetValueFromRender(property_->GetRenderProperty());
-            return;
-        }
+void RSPropertyAnimation::UpdateStagingValueOnInteractiveFinish(
+    RSInteractiveAnimationPosition pos) {
+  auto targetValue = endValue_;
+  if (pos == RSInteractiveAnimationPosition::START) {
+    targetValue = startValue_;
+  } else if (pos == RSInteractiveAnimationPosition::END) {
+    targetValue = endValue_;
+  } else if (pos == RSInteractiveAnimationPosition::CURRENT) {
+    if (IsUiAnimation() && property_ != nullptr) {
+      property_->SetValueFromRender(property_->GetRenderProperty());
+      return;
     }
-    SetPropertyValue(targetValue);
+  }
+  SetPropertyValue(targetValue);
 }
 
-void RSPropertyAnimation::SetPropertyOnAllAnimationFinish()
-{
-    if (property_ != nullptr) {
-        property_->UpdateOnAllAnimationFinish();
-    }
+void RSPropertyAnimation::SetPropertyOnAllAnimationFinish() {
+  if (property_ != nullptr) {
+    property_->UpdateOnAllAnimationFinish();
+  }
 }
 
-void RSPropertyAnimation::InitAdditiveMode()
-{
-    if (property_ == nullptr) {
-        return;
-    }
+void RSPropertyAnimation::InitAdditiveMode() {
+  if (property_ == nullptr) {
+    return;
+  }
 
-    switch (property_->type_) {
-        case RSModifierType::QUATERNION:
-            SetAdditive(false);
-            break;
-        default:
-            break;
-    }
+  switch (property_->type_) {
+  case RSModifierType::QUATERNION:
+    SetAdditive(false);
+    break;
+  default:
+    break;
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

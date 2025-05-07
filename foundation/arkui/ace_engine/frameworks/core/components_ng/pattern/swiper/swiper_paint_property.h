@@ -26,55 +26,60 @@ namespace OHOS::Ace::NG {
 class InspectorFilter;
 
 struct SwiperAnimationStyle {
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(AutoPlay, bool);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(AutoPlayInterval, int32_t);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(Duration, int32_t);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(Curve, RefPtr<Curve>);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(AutoPlay, bool);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(AutoPlayInterval, int32_t);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(Duration, int32_t);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(Curve, RefPtr<Curve>);
 
-    static const int32_t DEFAULT_INTERVAL;
-    static const int32_t DEFAULT_DURATION;
+  static const int32_t DEFAULT_INTERVAL;
+  static const int32_t DEFAULT_DURATION;
 };
 
 class SwiperPaintProperty : public PaintProperty {
-    DECLARE_ACE_TYPE(SwiperPaintProperty, PaintProperty)
+  DECLARE_ACE_TYPE(SwiperPaintProperty, PaintProperty)
 
 public:
-    SwiperPaintProperty() = default;
-    ~SwiperPaintProperty() override = default;
+  SwiperPaintProperty() = default;
+  ~SwiperPaintProperty() override = default;
 
-    RefPtr<PaintProperty> Clone() const override
-    {
-        auto paintProperty = MakeRefPtr<SwiperPaintProperty>();
-        paintProperty->UpdatePaintProperty(this);
-        paintProperty->propSwiperAnimationStyle_ = CloneSwiperAnimationStyle();
-        paintProperty->propEnabled_ = CloneEnabled();
-        paintProperty->propEdgeEffect_ = CloneEdgeEffect();
-        paintProperty->propFadeColor_ = CloneFadeColor();
-        return paintProperty;
-    }
+  RefPtr<PaintProperty> Clone() const override {
+    auto paintProperty = MakeRefPtr<SwiperPaintProperty>();
+    paintProperty->UpdatePaintProperty(this);
+    paintProperty->propSwiperAnimationStyle_ = CloneSwiperAnimationStyle();
+    paintProperty->propEnabled_ = CloneEnabled();
+    paintProperty->propEdgeEffect_ = CloneEdgeEffect();
+    paintProperty->propFadeColor_ = CloneFadeColor();
+    return paintProperty;
+  }
 
-    void Reset() override
-    {
-        PaintProperty::Reset();
-        ResetSwiperAnimationStyle();
-        ResetEnabled();
-        ResetEdgeEffect();
-        ResetFadeColor();
-    }
+  void Reset() override {
+    PaintProperty::Reset();
+    ResetSwiperAnimationStyle();
+    ResetEnabled();
+    ResetEdgeEffect();
+    ResetFadeColor();
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
 
-    void FromJson(const std::unique_ptr<JsonValue>& json) override;
+  void FromJson(const std::unique_ptr<JsonValue> &json) override;
 
-    ACE_DEFINE_PROPERTY_GROUP(SwiperAnimationStyle, SwiperAnimationStyle);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SwiperAnimationStyle, AutoPlay, bool, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SwiperAnimationStyle, AutoPlayInterval, int32_t, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SwiperAnimationStyle, Duration, int32_t, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SwiperAnimationStyle, Curve, RefPtr<Curve>, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_GROUP(SwiperAnimationStyle, SwiperAnimationStyle);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SwiperAnimationStyle, AutoPlay, bool,
+                                      PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SwiperAnimationStyle, AutoPlayInterval,
+                                      int32_t, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SwiperAnimationStyle, Duration, int32_t,
+                                      PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SwiperAnimationStyle, Curve,
+                                      RefPtr<Curve>, PROPERTY_UPDATE_RENDER);
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Enabled, bool, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(EdgeEffect, EdgeEffect, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FadeColor, Color, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Enabled, bool, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(EdgeEffect, EdgeEffect,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FadeColor, Color,
+                                         PROPERTY_UPDATE_RENDER);
 };
 
 } // namespace OHOS::Ace::NG

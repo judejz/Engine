@@ -38,31 +38,32 @@
 
 #include "common/log_common.h"
 
-void MaskFilterCreateBlur::OnTestPerformance(OH_Drawing_Canvas* canvas)
-{
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 0, 100, 100); // 0, 0, 100, 100 创建矩形
-    // 创建画刷brush对象
-    OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
-    OH_Drawing_BrushSetAntiAlias(brush, true);
-    // 创建一个滤波器对象
-    OH_Drawing_Filter* filter = OH_Drawing_FilterCreate();
-    // 创建一个模板滤波器
-    OH_Drawing_MaskFilter* maskFilter;
-    for (int i = 0; i < testCount_; i++) {
-        float sigma = 10.f; // 10.f 高斯模糊的标准偏差
-        maskFilter = OH_Drawing_MaskFilterCreateBlur(OH_Drawing_BlurType::NORMAL, sigma, true);
-    }
-    // 为滤波器设置模板
-    OH_Drawing_FilterSetMaskFilter(filter, maskFilter);
-    // 设置画笔滤波器
-    OH_Drawing_BrushSetFilter(brush, filter);
-    OH_Drawing_CanvasAttachBrush(canvas, brush);
-    // 上画布
-    OH_Drawing_CanvasDrawOval(canvas, rect);
-    // 释放
-    OH_Drawing_MaskFilterDestroy(maskFilter);
-    OH_Drawing_CanvasDetachBrush(canvas);
-    OH_Drawing_RectDestroy(rect);
-    OH_Drawing_FilterDestroy(filter);
-    OH_Drawing_BrushDestroy(brush);
+void MaskFilterCreateBlur::OnTestPerformance(OH_Drawing_Canvas *canvas) {
+  OH_Drawing_Rect *rect =
+      OH_Drawing_RectCreate(0, 0, 100, 100); // 0, 0, 100, 100 创建矩形
+  // 创建画刷brush对象
+  OH_Drawing_Brush *brush = OH_Drawing_BrushCreate();
+  OH_Drawing_BrushSetAntiAlias(brush, true);
+  // 创建一个滤波器对象
+  OH_Drawing_Filter *filter = OH_Drawing_FilterCreate();
+  // 创建一个模板滤波器
+  OH_Drawing_MaskFilter *maskFilter;
+  for (int i = 0; i < testCount_; i++) {
+    float sigma = 10.f; // 10.f 高斯模糊的标准偏差
+    maskFilter = OH_Drawing_MaskFilterCreateBlur(OH_Drawing_BlurType::NORMAL,
+                                                 sigma, true);
+  }
+  // 为滤波器设置模板
+  OH_Drawing_FilterSetMaskFilter(filter, maskFilter);
+  // 设置画笔滤波器
+  OH_Drawing_BrushSetFilter(brush, filter);
+  OH_Drawing_CanvasAttachBrush(canvas, brush);
+  // 上画布
+  OH_Drawing_CanvasDrawOval(canvas, rect);
+  // 释放
+  OH_Drawing_MaskFilterDestroy(maskFilter);
+  OH_Drawing_CanvasDetachBrush(canvas);
+  OH_Drawing_RectDestroy(rect);
+  OH_Drawing_FilterDestroy(filter);
+  OH_Drawing_BrushDestroy(brush);
 }

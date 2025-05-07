@@ -24,41 +24,41 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string, std::function<std::string(const RowSplitComposedElement&)>> CREATE_JSON_MAP {
-    { "resizeable", [](const RowSplitComposedElement& inspector) { return inspector.GetResizable(); } }
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const RowSplitComposedElement &)>>
+    CREATE_JSON_MAP{
+        {"resizeable", [](const RowSplitComposedElement &inspector) {
+           return inspector.GetResizable();
+         }}};
 
 } // namespace
 
-void RowSplitComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(std::string("resizeable: ").append(GetResizable()));
+void RowSplitComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(
+      std::string("resizeable: ").append(GetResizable()));
 }
 
-std::unique_ptr<JsonValue> RowSplitComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    return resultJson;
+std::unique_ptr<JsonValue> RowSplitComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
 }
 
-std::string RowSplitComposedElement::GetResizable() const
-{
-    auto renderRowSplit = GetRenderRowSplit();
-    auto resizable = renderRowSplit ? renderRowSplit->GetResizable() : false;
-    return ConvertBoolToString(resizable);
+std::string RowSplitComposedElement::GetResizable() const {
+  auto renderRowSplit = GetRenderRowSplit();
+  auto resizable = renderRowSplit ? renderRowSplit->GetResizable() : false;
+  return ConvertBoolToString(resizable);
 }
 
-RefPtr<RenderRowSplit> RowSplitComposedElement::GetRenderRowSplit() const
-{
-    auto node = GetInspectorNode(RowSplitElement::TypeId());
-    if (node) {
-        return AceType::DynamicCast<RenderRowSplit>(node);
-    }
-    return nullptr;
+RefPtr<RenderRowSplit> RowSplitComposedElement::GetRenderRowSplit() const {
+  auto node = GetInspectorNode(RowSplitElement::TypeId());
+  if (node) {
+    return AceType::DynamicCast<RenderRowSplit>(node);
+  }
+  return nullptr;
 }
 
 } // namespace OHOS::Ace::V2

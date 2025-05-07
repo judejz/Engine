@@ -22,15 +22,12 @@ namespace OHOS::Ace::Framework {
 
 class IfElseModelImpl : public IfElseModel {
 public:
-    ~IfElseModelImpl() override = default;
-    void Create() override;
-    void Pop() override;
-    void SetBranchId(int32_t value, std::list<int32_t>& removedElmtId) override;
-    int32_t GetBranchId() override;
-    bool CanRetake(const std::string& id) override
-    {
-        return false;
-    }
+  ~IfElseModelImpl() override = default;
+  void Create() override;
+  void Pop() override;
+  void SetBranchId(int32_t value, std::list<int32_t> &removedElmtId) override;
+  int32_t GetBranchId() override;
+  bool CanRetake(const std::string &id) override { return false; }
 };
 
 } // namespace OHOS::Ace::Framework

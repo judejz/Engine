@@ -19,10 +19,11 @@
 #include "core/components/remote_window/remote_window_component.h"
 
 namespace OHOS::Ace::Framework {
-void RemoteWindowModelImpl::Create(const std::shared_ptr<OHOS::Rosen::RSNode>& rsNode)
-{
-    auto specializedComponent = AceType::MakeRefPtr<OHOS::Ace::RemoteWindowComponent>();
-    ViewStackProcessor::GetInstance()->Push(specializedComponent);
-    specializedComponent->SetExternalRSNode(rsNode);
+void RemoteWindowModelImpl::Create(
+    const std::shared_ptr<OHOS::Rosen::RSNode> &rsNode) {
+  auto specializedComponent =
+      AceType::MakeRefPtr<OHOS::Ace::RemoteWindowComponent>();
+  ViewStackProcessor::GetInstance()->Push(specializedComponent);
+  specializedComponent->SetExternalRSNode(rsNode);
 }
 } // namespace OHOS::Ace::Framework

@@ -18,38 +18,37 @@
 namespace OHOS::Ace {
 class MockDownloadManager final : public DownloadManager {
 public:
-    MockDownloadManager() = default;
-    ~MockDownloadManager() = default;
+  MockDownloadManager() = default;
+  ~MockDownloadManager() = default;
 
-    bool Download(const std::string& /* url */, std::vector<uint8_t>& /* dataOut */) override
-    {
-        return false;
-    }
+  bool Download(const std::string & /* url */,
+                std::vector<uint8_t> & /* dataOut */) override {
+    return false;
+  }
 
-    bool Download(const std::string& /* url */, const std::shared_ptr<DownloadResult>& /* result */) override
-    {
-        return false;
-    }
+  bool Download(const std::string & /* url */,
+                const std::shared_ptr<DownloadResult> & /* result */) override {
+    return false;
+  }
 
-    bool DownloadAsync(DownloadCallback&& /* downloadCallback */, const std::string& /* url */,
-        int32_t /* instanceId */, int32_t /* nodeId */) override
-    {
-        return false;
-    }
-    bool DownloadSync(DownloadCallback&& /* downloadCallback */, const std::string& /* url */, int32_t /* instanceId */,
-        int32_t /* nodeId */) override
-    {
-        return false;
-    }
-    bool RemoveDownloadTask(const std::string& /* url */, int32_t /*nodeId*/) override
-    {
-        return false;
-    }
+  bool DownloadAsync(DownloadCallback && /* downloadCallback */,
+                     const std::string & /* url */, int32_t /* instanceId */,
+                     int32_t /* nodeId */) override {
+    return false;
+  }
+  bool DownloadSync(DownloadCallback && /* downloadCallback */,
+                    const std::string & /* url */, int32_t /* instanceId */,
+                    int32_t /* nodeId */) override {
+    return false;
+  }
+  bool RemoveDownloadTask(const std::string & /* url */,
+                          int32_t /*nodeId*/) override {
+    return false;
+  }
 };
 
-DownloadManager* DownloadManager::GetInstance()
-{
-    static MockDownloadManager manager;
-    return &manager;
+DownloadManager *DownloadManager::GetInstance() {
+  static MockDownloadManager manager;
+  return &manager;
 }
 } // namespace OHOS::Ace

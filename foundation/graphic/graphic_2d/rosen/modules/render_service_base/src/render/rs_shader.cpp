@@ -17,26 +17,25 @@
 
 namespace OHOS {
 namespace Rosen {
-std::shared_ptr<RSShader> RSShader::CreateRSShader()
-{
-    return std::make_shared<RSShader>();
+std::shared_ptr<RSShader> RSShader::CreateRSShader() {
+  return std::make_shared<RSShader>();
 }
 
-std::shared_ptr<RSShader> RSShader::CreateRSShader(const std::shared_ptr<Drawing::ShaderEffect>& drShader)
-{
-    auto rsShader = std::make_shared<RSShader>();
-    rsShader->SetDrawingShader(drShader);
-    return rsShader;
+std::shared_ptr<RSShader> RSShader::CreateRSShader(
+    const std::shared_ptr<Drawing::ShaderEffect> &drShader) {
+  auto rsShader = std::make_shared<RSShader>();
+  rsShader->SetDrawingShader(drShader);
+  return rsShader;
 }
 
-void RSShader::SetDrawingShader(const std::shared_ptr<Drawing::ShaderEffect>& drShader)
-{
-    drShader_ = drShader;
+void RSShader::SetDrawingShader(
+    const std::shared_ptr<Drawing::ShaderEffect> &drShader) {
+  drShader_ = drShader;
 }
 
-const std::shared_ptr<Drawing::ShaderEffect>& RSShader::GetDrawingShader() const
-{
-    return drShader_;
+const std::shared_ptr<Drawing::ShaderEffect> &
+RSShader::GetDrawingShader() const {
+  return drShader_;
 }
 } // namespace Rosen
 } // namespace OHOS

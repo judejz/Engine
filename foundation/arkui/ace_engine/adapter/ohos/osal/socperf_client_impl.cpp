@@ -20,16 +20,14 @@
 #endif
 
 namespace OHOS::Ace {
-SocPerfClient& SocPerfClient::GetInstance()
-{
-    static SocPerfClientImpl instace;
-    return instace;
+SocPerfClient &SocPerfClient::GetInstance() {
+  static SocPerfClientImpl instace;
+  return instace;
 }
 
-void SocPerfClientImpl::PerfRequest(int32_t cmdId, const std::string& msg)
-{
+void SocPerfClientImpl::PerfRequest(int32_t cmdId, const std::string &msg) {
 #ifdef SOC_PERF_ENABLE
-    OHOS::SOCPERF::SocPerfClient::GetInstance().PerfRequest(cmdId, msg);
+  OHOS::SOCPERF::SocPerfClient::GetInstance().PerfRequest(cmdId, msg);
 #endif
 };
 } // namespace OHOS::Ace

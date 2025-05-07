@@ -26,19 +26,20 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT HyperlinkComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(HyperlinkComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(HyperlinkComponent, ComponentGroup);
 
 public:
-    explicit HyperlinkComponent(const std::list<RefPtr<Component>>& children) : ComponentGroup(children) {}
-    ~HyperlinkComponent() override = default;
+  explicit HyperlinkComponent(const std::list<RefPtr<Component>> &children)
+      : ComponentGroup(children) {}
+  ~HyperlinkComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    ACE_DEFINE_COMPONENT_PROP(Address, std::string);
-    ACE_DEFINE_COMPONENT_PROP(Summary, std::string);
-    ACE_DEFINE_COMPONENT_PROP(Color, Color, Color::BLACK);
-    void SetImageChildColor(RefPtr<Component>& node);
+  ACE_DEFINE_COMPONENT_PROP(Address, std::string);
+  ACE_DEFINE_COMPONENT_PROP(Summary, std::string);
+  ACE_DEFINE_COMPONENT_PROP(Color, Color, Color::BLACK);
+  void SetImageChildColor(RefPtr<Component> &node);
 };
 
 } // namespace OHOS::Ace

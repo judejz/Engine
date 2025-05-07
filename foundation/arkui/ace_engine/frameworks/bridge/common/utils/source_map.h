@@ -27,44 +27,48 @@
 namespace OHOS::Ace::Framework {
 
 struct SourceMapInfo {
-    int32_t beforeRow = 0;
-    int32_t beforeColumn = 0;
-    int32_t afterRow = 0;
-    int32_t afterColumn = 0;
-    int32_t sourcesVal = 0;
-    int32_t namesVal = 0;
+  int32_t beforeRow = 0;
+  int32_t beforeColumn = 0;
+  int32_t afterRow = 0;
+  int32_t afterColumn = 0;
+  int32_t sourcesVal = 0;
+  int32_t namesVal = 0;
 };
 
 struct MappingInfo {
-    int32_t row = 0;
-    int32_t col = 0;
-    std::string sources;
+  int32_t row = 0;
+  int32_t col = 0;
+  std::string sources;
 };
 
 class ACE_FORCE_EXPORT RevSourceMap final : public Referenced {
 public:
-    MappingInfo Find(int32_t row, int32_t col, bool isColPrecise = true);
-    std::string GetOriginalNames(const std::string& sourceCode, uint32_t& errorPos) const;
-    static void ExtractKeyInfo(const std::string& sourceMap, std::vector<std::string>& sourceKeyInfo);
-    void Init(const std::string& sourceMap);
-    static void MergeInit(const std::string& sourceMap, RefPtr<RevSourceMap>& RevSourceMap);
-    static void StageModeSourceMapSplit(
-        const std::string& sourceMap, std::unordered_map<std::string, RefPtr<RevSourceMap>>& sourceMaps);
+  MappingInfo Find(int32_t row, int32_t col, bool isColPrecise = true);
+  std::string GetOriginalNames(const std::string &sourceCode,
+                               uint32_t &errorPos) const;
+  static void ExtractKeyInfo(const std::string &sourceMap,
+                             std::vector<std::string> &sourceKeyInfo);
+  void Init(const std::string &sourceMap);
+  static void MergeInit(const std::string &sourceMap,
+                        RefPtr<RevSourceMap> &RevSourceMap);
+  static void StageModeSourceMapSplit(
+      const std::string &sourceMap,
+      std::unordered_map<std::string, RefPtr<RevSourceMap>> &sourceMaps);
 
 private:
-    SourceMapInfo nowPos_;
-    std::vector<std::string> files_;
-    std::vector<std::string> sources_;
-    std::vector<std::string> names_;
-    std::vector<std::string> mappings_;
-    std::vector<std::string> nameMap_;
-    std::vector<SourceMapInfo> afterPos_;
+  SourceMapInfo nowPos_;
+  std::vector<std::string> files_;
+  std::vector<std::string> sources_;
+  std::vector<std::string> names_;
+  std::vector<std::string> mappings_;
+  std::vector<std::string> nameMap_;
+  std::vector<SourceMapInfo> afterPos_;
 
-    static std::vector<std::string> HandleMappings(const std::string& mapping);
-    static uint32_t Base64CharToInt(char charCode);
-    static bool VlqRevCode(const std::string& vStr, std::vector<int32_t>& ans);
+  static std::vector<std::string> HandleMappings(const std::string &mapping);
+  static uint32_t Base64CharToInt(char charCode);
+  static bool VlqRevCode(const std::string &vStr, std::vector<int32_t> &ans);
 };
 
-}  // namespace OHOS::Ace::Framework
+} // namespace OHOS::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_UTILS_SOURCE_MAP_H

@@ -27,52 +27,37 @@ namespace OHOS::Ace {
 
 // A component can show Gaussian Blur.
 class DropFilterComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(DropFilterComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(DropFilterComponent, SoleChildComponent);
 
 public:
-    DropFilterComponent() = default;
-    DropFilterComponent(const RefPtr<Component>& child, double sigmaX, double sigmaY);
-    ~DropFilterComponent() override = default;
+  DropFilterComponent() = default;
+  DropFilterComponent(const RefPtr<Component> &child, double sigmaX,
+                      double sigmaY);
+  ~DropFilterComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    double GetSigmaX() const
-    {
-        return sigmaX_;
-    }
+  double GetSigmaX() const { return sigmaX_; }
 
-    double GetSigmaY() const
-    {
-        return sigmaY_;
-    }
+  double GetSigmaY() const { return sigmaY_; }
 
-    void SetSigmaX(double sigmaX)
-    {
-        sigmaX_ = sigmaX;
-    }
+  void SetSigmaX(double sigmaX) { sigmaX_ = sigmaX; }
 
-    void SetSigmaY(double sigmaY)
-    {
-        sigmaY_ = sigmaY;
-    }
+  void SetSigmaY(double sigmaY) { sigmaY_ = sigmaY; }
 
-    bool UsePanelTouchRect() const
-    {
-        return usePanelTouchRect_;
-    }
+  bool UsePanelTouchRect() const { return usePanelTouchRect_; }
 
-    void SetUsePanelTouchRect(bool usePanelTouchRect)
-    {
-        usePanelTouchRect_ = usePanelTouchRect;
-    }
+  void SetUsePanelTouchRect(bool usePanelTouchRect) {
+    usePanelTouchRect_ = usePanelTouchRect;
+  }
 
 private:
-    double sigmaX_ = 0.0;
-    double sigmaY_ = 0.0;
+  double sigmaX_ = 0.0;
+  double sigmaY_ = 0.0;
 
-    // use this flag to update DropFilter touch rect in SlidingPanel mode.
-    bool usePanelTouchRect_ = false;
+  // use this flag to update DropFilter touch rect in SlidingPanel mode.
+  bool usePanelTouchRect_ = false;
 };
 
 } // namespace OHOS::Ace

@@ -28,60 +28,67 @@
 namespace OHOS::Ace {
 constexpr double RADIAN_TO_DEGREE = 180 / M_PI;
 
-void RosenRenderTriangle::Paint(RenderContext& context, const Offset& offset)
-{
-    data_.SetRadius(NormalizeToPx(1.0_vp)); // round radius of triangle is 1dp
-    if (!data_.Calculate(offset.GetX(), offset.GetY())) {
-        LOGE("calculate triangle points failed!");
-        return;
-    }
-    auto canvas = static_cast<RosenRenderContext*>(&context)->GetCanvas();
-    if (canvas == nullptr) {
-        LOGE("Paint canvas is null");
-        return;
-    }
+void RosenRenderTriangle::Paint(RenderContext &context, const Offset &offset) {
+  data_.SetRadius(NormalizeToPx(1.0_vp)); // round radius of triangle is 1dp
+  if (!data_.Calculate(offset.GetX(), offset.GetY())) {
+    LOGE("calculate triangle points failed!");
+    return;
+  }
+  auto canvas = static_cast<RosenRenderContext *>(&context)->GetCanvas();
+  if (canvas == nullptr) {
+    LOGE("Paint canvas is null");
+    return;
+  }
 #ifndef USE_ROSEN_DRAWING
-    SkPath path;
-    const auto& arc1 = data_.GetOutArc1();
-    const auto& arc2 = data_.GetOutArc2();
-    const auto& arc3 = data_.GetOutArc3();
-    path.moveTo(arc1.GetStartPoint().GetX(), arc1.GetStartPoint().GetY());
-    path.arcTo({ arc1.GetLeft(), arc1.GetTop(), arc1.GetRight(), arc1.GetBottom() },
-        arc1.GetStartAngle() * RADIAN_TO_DEGREE, arc1.GetSweepAngle() * RADIAN_TO_DEGREE, false);
-    path.lineTo(arc2.GetStartPoint().GetX(), arc2.GetStartPoint().GetY());
-    path.arcTo({ arc2.GetLeft(), arc2.GetTop(), arc2.GetRight(), arc2.GetBottom() },
-        arc2.GetStartAngle() * RADIAN_TO_DEGREE, arc2.GetSweepAngle() * RADIAN_TO_DEGREE, false);
-    path.lineTo(arc3.GetStartPoint().GetX(), arc3.GetStartPoint().GetY());
-    path.arcTo({ arc3.GetLeft(), arc3.GetTop(), arc3.GetRight(), arc3.GetBottom() },
-        arc3.GetStartAngle() * RADIAN_TO_DEGREE, arc3.GetSweepAngle() * RADIAN_TO_DEGREE, false);
-    path.close();
+  SkPath path;
+  const auto &arc1 = data_.GetOutArc1();
+  const auto &arc2 = data_.GetOutArc2();
+  const auto &arc3 = data_.GetOutArc3();
+  path.moveTo(arc1.GetStartPoint().GetX(), arc1.GetStartPoint().GetY());
+  path.arcTo({arc1.GetLeft(), arc1.GetTop(), arc1.GetRight(), arc1.GetBottom()},
+             arc1.GetStartAngle() * RADIAN_TO_DEGREE,
+             arc1.GetSweepAngle() * RADIAN_TO_DEGREE, false);
+  path.lineTo(arc2.GetStartPoint().GetX(), arc2.GetStartPoint().GetY());
+  path.arcTo({arc2.GetLeft(), arc2.GetTop(), arc2.GetRight(), arc2.GetBottom()},
+             arc2.GetStartAngle() * RADIAN_TO_DEGREE,
+             arc2.GetSweepAngle() * RADIAN_TO_DEGREE, false);
+  path.lineTo(arc3.GetStartPoint().GetX(), arc3.GetStartPoint().GetY());
+  path.arcTo({arc3.GetLeft(), arc3.GetTop(), arc3.GetRight(), arc3.GetBottom()},
+             arc3.GetStartAngle() * RADIAN_TO_DEGREE,
+             arc3.GetSweepAngle() * RADIAN_TO_DEGREE, false);
+  path.close();
 
-    SkPaint paint;
-    paint.setARGB(color_.GetAlpha(), color_.GetRed(), color_.GetGreen(), color_.GetBlue());
-    paint.setAntiAlias(true);
-    canvas->drawPath(path, paint);
+  SkPaint paint;
+  paint.setARGB(color_.GetAlpha(), color_.GetRed(), color_.GetGreen(),
+                color_.GetBlue());
+  paint.setAntiAlias(true);
+  canvas->drawPath(path, paint);
 #else
-    RSRecordingPath path;
-    const auto& arc1 = data_.GetOutArc1();
-    const auto& arc2 = data_.GetOutArc2();
-    const auto& arc3 = data_.GetOutArc3();
-    path.MoveTo(arc1.GetStartPoint().GetX(), arc1.GetStartPoint().GetY());
-    path.ArcTo(arc1.GetLeft(), arc1.GetTop(), arc1.GetRight(), arc1.GetBottom(),
-        arc1.GetStartAngle() * RADIAN_TO_DEGREE, arc1.GetSweepAngle() * RADIAN_TO_DEGREE);
-    path.LineTo(arc2.GetStartPoint().GetX(), arc2.GetStartPoint().GetY());
-    path.ArcTo(arc2.GetLeft(), arc2.GetTop(), arc2.GetRight(), arc2.GetBottom(),
-        arc2.GetStartAngle() * RADIAN_TO_DEGREE, arc2.GetSweepAngle() * RADIAN_TO_DEGREE);
-    path.LineTo(arc3.GetStartPoint().GetX(), arc3.GetStartPoint().GetY());
-    path.ArcTo(arc3.GetLeft(), arc3.GetTop(), arc3.GetRight(), arc3.GetBottom(),
-        arc3.GetStartAngle() * RADIAN_TO_DEGREE, arc3.GetSweepAngle() * RADIAN_TO_DEGREE);
-    path.Close();
+  RSRecordingPath path;
+  const auto &arc1 = data_.GetOutArc1();
+  const auto &arc2 = data_.GetOutArc2();
+  const auto &arc3 = data_.GetOutArc3();
+  path.MoveTo(arc1.GetStartPoint().GetX(), arc1.GetStartPoint().GetY());
+  path.ArcTo(arc1.GetLeft(), arc1.GetTop(), arc1.GetRight(), arc1.GetBottom(),
+             arc1.GetStartAngle() * RADIAN_TO_DEGREE,
+             arc1.GetSweepAngle() * RADIAN_TO_DEGREE);
+  path.LineTo(arc2.GetStartPoint().GetX(), arc2.GetStartPoint().GetY());
+  path.ArcTo(arc2.GetLeft(), arc2.GetTop(), arc2.GetRight(), arc2.GetBottom(),
+             arc2.GetStartAngle() * RADIAN_TO_DEGREE,
+             arc2.GetSweepAngle() * RADIAN_TO_DEGREE);
+  path.LineTo(arc3.GetStartPoint().GetX(), arc3.GetStartPoint().GetY());
+  path.ArcTo(arc3.GetLeft(), arc3.GetTop(), arc3.GetRight(), arc3.GetBottom(),
+             arc3.GetStartAngle() * RADIAN_TO_DEGREE,
+             arc3.GetSweepAngle() * RADIAN_TO_DEGREE);
+  path.Close();
 
-    RSBrush brush;
-    brush.SetARGB(color_.GetAlpha(), color_.GetRed(), color_.GetGreen(), color_.GetBlue());
-    brush.SetAntiAlias(true);
-    canvas->AttachBrush(brush);
-    canvas->DrawPath(path);
-    canvas->DetachBrush();
+  RSBrush brush;
+  brush.SetARGB(color_.GetAlpha(), color_.GetRed(), color_.GetGreen(),
+                color_.GetBlue());
+  brush.SetAntiAlias(true);
+  canvas->AttachBrush(brush);
+  canvas->DrawPath(path);
+  canvas->DetachBrush();
 #endif
 }
 

@@ -30,62 +30,59 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-const uint8_t* g_data = nullptr;
+const uint8_t *g_data = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 } // namespace
 
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
-bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSomethingInterestingWithMyAPI(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    uint64_t timestamp = GetData<uint64_t>();
-    int requestId = GetData<int>();
-    int load = GetData<int>();
-    int schedFrameNum = GetData<int>();
-    int value = GetData<int>();
+  uint64_t timestamp = GetData<uint64_t>();
+  int requestId = GetData<int>();
+  int load = GetData<int>();
+  int schedFrameNum = GetData<int>();
+  int value = GetData<int>();
 
-    RsFrameReport::GetInstance().GetEnable();
-    RsFrameReport::GetInstance().RenderStart(timestamp);
-    RsFrameReport::GetInstance().SendCommandsStart();
-    RsFrameReport::GetInstance().RSRenderEnd();
-    RsFrameReport::GetInstance().ProcessCommandsStart();
-    RsFrameReport::GetInstance().AnimateStart();
-    RsFrameReport::GetInstance().RSRenderStart();
-    RsFrameReport::GetInstance().SetFrameParam(requestId, load, schedFrameNum, value);
-    RsFrameReport::GetInstance().LoadLibrary();
-    RsFrameReport::GetInstance().RenderEnd();
-    return true;
+  RsFrameReport::GetInstance().GetEnable();
+  RsFrameReport::GetInstance().RenderStart(timestamp);
+  RsFrameReport::GetInstance().SendCommandsStart();
+  RsFrameReport::GetInstance().RSRenderEnd();
+  RsFrameReport::GetInstance().ProcessCommandsStart();
+  RsFrameReport::GetInstance().AnimateStart();
+  RsFrameReport::GetInstance().RSRenderStart();
+  RsFrameReport::GetInstance().SetFrameParam(requestId, load, schedFrameNum,
+                                             value);
+  RsFrameReport::GetInstance().LoadLibrary();
+  RsFrameReport::GetInstance().RenderEnd();
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoSomethingInterestingWithMyAPI(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoSomethingInterestingWithMyAPI(data, size);
+  return 0;
 }

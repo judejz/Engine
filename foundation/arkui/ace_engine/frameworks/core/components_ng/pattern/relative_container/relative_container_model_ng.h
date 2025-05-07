@@ -19,22 +19,24 @@
 #include "core/components_ng/pattern/relative_container/relative_container_model.h"
 
 namespace OHOS::Ace::NG {
-class ACE_EXPORT RelativeContainerModelNG : public OHOS::Ace::RelativeContainerModel {
+class ACE_EXPORT RelativeContainerModelNG
+    : public OHOS::Ace::RelativeContainerModel {
 public:
-    void Create() override;
-    void SetBarrier(const std::vector<BarrierInfo>& barrierInfo) override;
-    void SetGuideline(const std::vector<GuidelineInfo>& guidelineInfo) override;
+  void Create() override;
+  void SetBarrier(const std::vector<BarrierInfo> &barrierInfo) override;
+  void SetGuideline(const std::vector<GuidelineInfo> &guidelineInfo) override;
 
-    static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
-    static void SetBarrier(FrameNode* frameNode, const std::vector<BarrierInfo>& barrierInfo);
-    static void SetGuideline(FrameNode* frameNode, const std::vector<GuidelineInfo>& guidelineInfo);
+  static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
+  static void SetBarrier(FrameNode *frameNode,
+                         const std::vector<BarrierInfo> &barrierInfo);
+  static void SetGuideline(FrameNode *frameNode,
+                           const std::vector<GuidelineInfo> &guidelineInfo);
 
-    static std::vector<BarrierInfo> GetBarrier(FrameNode* frameNode);
-    static std::vector<GuidelineInfo> GetGuideline(FrameNode* frameNode);
+  static std::vector<BarrierInfo> GetBarrier(FrameNode *frameNode);
+  static std::vector<GuidelineInfo> GetGuideline(FrameNode *frameNode);
 
-    static void ResetBarrier(FrameNode* frameNode);
-    static void ResetGuideline(FrameNode* frameNode);
-
+  static void ResetBarrier(FrameNode *frameNode);
+  static void ResetGuideline(FrameNode *frameNode);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RELATIVE_CONTAINER_RELATIVE_CONTAINER_MODEL_NG_H

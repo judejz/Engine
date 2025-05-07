@@ -34,210 +34,216 @@ class RuntimeShaderBuilder;
 namespace DrawableV2 {
 class RSBinarizationDrawable : public RSDrawable {
 public:
-    RSBinarizationDrawable() = default;
-    ~RSBinarizationDrawable() override = default;
+  RSBinarizationDrawable() = default;
+  ~RSBinarizationDrawable() override = default;
 
-    static RSDrawable::Ptr OnGenerate(const RSRenderNode& node);
-    bool OnUpdate(const RSRenderNode& node) override;
-    void OnSync() override;
-    Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
+  static RSDrawable::Ptr OnGenerate(const RSRenderNode &node);
+  bool OnUpdate(const RSRenderNode &node) override;
+  void OnSync() override;
+  Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
 
 private:
-    bool needSync_ = false;
-    std::optional<Vector4f> aiInvert_;
-    std::optional<Vector4f> stagingAiInvert_;
+  bool needSync_ = false;
+  std::optional<Vector4f> aiInvert_;
+  std::optional<Vector4f> stagingAiInvert_;
 };
 
 class RSColorFilterDrawable : public RSDrawable {
 public:
-    RSColorFilterDrawable() = default;
-    ~RSColorFilterDrawable() override = default;
+  RSColorFilterDrawable() = default;
+  ~RSColorFilterDrawable() override = default;
 
-    static RSDrawable::Ptr OnGenerate(const RSRenderNode& node);
-    bool OnUpdate(const RSRenderNode& node) override;
-    void OnSync() override;
-    Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
+  static RSDrawable::Ptr OnGenerate(const RSRenderNode &node);
+  bool OnUpdate(const RSRenderNode &node) override;
+  void OnSync() override;
+  Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
 
 private:
-    bool needSync_ = false;
-    std::shared_ptr<Drawing::ColorFilter> filter_;
-    std::shared_ptr<Drawing::ColorFilter> stagingFilter_;
+  bool needSync_ = false;
+  std::shared_ptr<Drawing::ColorFilter> filter_;
+  std::shared_ptr<Drawing::ColorFilter> stagingFilter_;
 };
 
 class RSLightUpEffectDrawable : public RSDrawable {
 public:
-    RSLightUpEffectDrawable() = default;
-    ~RSLightUpEffectDrawable() override = default;
+  RSLightUpEffectDrawable() = default;
+  ~RSLightUpEffectDrawable() override = default;
 
-    static RSDrawable::Ptr OnGenerate(const RSRenderNode& node);
-    bool OnUpdate(const RSRenderNode& node) override;
-    void OnSync() override;
-    Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
+  static RSDrawable::Ptr OnGenerate(const RSRenderNode &node);
+  bool OnUpdate(const RSRenderNode &node) override;
+  void OnSync() override;
+  Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
 
 private:
-    bool needSync_ = false;
-    float lightUpEffectDegree_ = 1.0f;
-    float stagingLightUpEffectDegree_ = 1.0f;
+  bool needSync_ = false;
+  float lightUpEffectDegree_ = 1.0f;
+  float stagingLightUpEffectDegree_ = 1.0f;
 };
 
 class RSDynamicDimDrawable : public RSDrawable {
 public:
-    RSDynamicDimDrawable() = default;
-    ~RSDynamicDimDrawable() override = default;
+  RSDynamicDimDrawable() = default;
+  ~RSDynamicDimDrawable() override = default;
 
-    static RSDrawable::Ptr OnGenerate(const RSRenderNode& node);
-    bool OnUpdate(const RSRenderNode& node) override;
-    void OnSync() override;
-    Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
+  static RSDrawable::Ptr OnGenerate(const RSRenderNode &node);
+  bool OnUpdate(const RSRenderNode &node) override;
+  void OnSync() override;
+  Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
 
 private:
-    bool needSync_ = false;
-    float dynamicDimDegree_ = 1.0f;
-    float stagingDynamicDimDegree_ = 1.0f;
+  bool needSync_ = false;
+  float dynamicDimDegree_ = 1.0f;
+  float stagingDynamicDimDegree_ = 1.0f;
 };
 
 class RSCompositingFilterDrawable : public RSFilterDrawable {
 public:
-    RSCompositingFilterDrawable() = default;
-    ~RSCompositingFilterDrawable() override = default;
+  RSCompositingFilterDrawable() = default;
+  ~RSCompositingFilterDrawable() override = default;
 
-    static RSDrawable::Ptr OnGenerate(const RSRenderNode& node);
-    bool OnUpdate(const RSRenderNode& node) override;
-    bool IsForeground() const override
-    {
-        return true;
-    }
+  static RSDrawable::Ptr OnGenerate(const RSRenderNode &node);
+  bool OnUpdate(const RSRenderNode &node) override;
+  bool IsForeground() const override { return true; }
 };
 
 // foregroundFilter
 class RSForegroundFilterDrawable : public RSDrawable {
 public:
-    RSForegroundFilterDrawable() = default;
-    ~RSForegroundFilterDrawable() override = default;
+  RSForegroundFilterDrawable() = default;
+  ~RSForegroundFilterDrawable() override = default;
 
-    static RSDrawable::Ptr OnGenerate(const RSRenderNode& node);
-    bool OnUpdate(const RSRenderNode& node) override;
-    void OnSync() override;
-    Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
+  static RSDrawable::Ptr OnGenerate(const RSRenderNode &node);
+  bool OnUpdate(const RSRenderNode &node) override;
+  void OnSync() override;
+  Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
 
 private:
-    bool needSync_ = false;
-    RectF boundsRect_;
-    RectF stagingBoundsRect_;
+  bool needSync_ = false;
+  RectF boundsRect_;
+  RectF stagingBoundsRect_;
 };
 
 class RSForegroundFilterRestoreDrawable : public RSDrawable {
 public:
-    RSForegroundFilterRestoreDrawable() = default;
-    ~RSForegroundFilterRestoreDrawable() override = default;
+  RSForegroundFilterRestoreDrawable() = default;
+  ~RSForegroundFilterRestoreDrawable() override = default;
 
-    static RSDrawable::Ptr OnGenerate(const RSRenderNode& node);
-    bool OnUpdate(const RSRenderNode& node) override;
-    void OnSync() override;
-    Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
+  static RSDrawable::Ptr OnGenerate(const RSRenderNode &node);
+  bool OnUpdate(const RSRenderNode &node) override;
+  void OnSync() override;
+  Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
 
 private:
-    bool needSync_ = false;
-    std::shared_ptr<RSFilter> foregroundFilter_;
-    std::shared_ptr<RSFilter> stagingForegroundFilter_;
+  bool needSync_ = false;
+  std::shared_ptr<RSFilter> foregroundFilter_;
+  std::shared_ptr<RSFilter> stagingForegroundFilter_;
 };
 
 class RSForegroundColorDrawable : public RSPropertyDrawable {
 public:
-    RSForegroundColorDrawable(std::shared_ptr<Drawing::DrawCmdList>&& drawCmdList)
-        : RSPropertyDrawable(std::move(drawCmdList))
-    {}
-    RSForegroundColorDrawable() = default;
-    static RSDrawable::Ptr OnGenerate(const RSRenderNode& node);
-    bool OnUpdate(const RSRenderNode& node) override;
+  RSForegroundColorDrawable(std::shared_ptr<Drawing::DrawCmdList> &&drawCmdList)
+      : RSPropertyDrawable(std::move(drawCmdList)) {}
+  RSForegroundColorDrawable() = default;
+  static RSDrawable::Ptr OnGenerate(const RSRenderNode &node);
+  bool OnUpdate(const RSRenderNode &node) override;
 
 private:
 };
 
 class RSPointLightDrawable : public RSDrawable {
 public:
-    RSPointLightDrawable(const RSProperties &properties) : properties_(properties) {}
-    ~RSPointLightDrawable() override = default;
-    void OnSync() override;
-    static RSDrawable::Ptr OnGenerate(const RSRenderNode& node);
-    bool OnUpdate(const RSRenderNode& node) override;
-    Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
+  RSPointLightDrawable(const RSProperties &properties)
+      : properties_(properties) {}
+  ~RSPointLightDrawable() override = default;
+  void OnSync() override;
+  static RSDrawable::Ptr OnGenerate(const RSRenderNode &node);
+  bool OnUpdate(const RSRenderNode &node) override;
+  Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
 
 private:
-    const RSProperties &properties_;
-    std::vector<std::pair<std::shared_ptr<RSLightSource>, Vector4f>> lightSourcesAndPosVec_;
-    RectI rect_  = {};
-    IlluminatedType illuminatedType_ = IlluminatedType::INVALID;
-    Drawing::RoundRect borderRRect_ = {};
-    Drawing::RoundRect contentRRect_ = {};
-    float borderWidth_ = 0.0f;
-    void DrawLight(Drawing::Canvas* canvas) const;
-    static const std::shared_ptr<Drawing::RuntimeShaderBuilder>& GetPhongShaderBuilder();
-    void DrawContentLight(Drawing::Canvas& canvas, std::shared_ptr<Drawing::RuntimeShaderBuilder>& lightBuilder,
-        Drawing::Brush& brush, const float lightIntensityArray[]) const;
-    void DrawBorderLight(Drawing::Canvas& canvas, std::shared_ptr<Drawing::RuntimeShaderBuilder>& lightBuilder,
-        Drawing::Pen& pen, const float lightIntensityArray[]) const;
+  const RSProperties &properties_;
+  std::vector<std::pair<std::shared_ptr<RSLightSource>, Vector4f>>
+      lightSourcesAndPosVec_;
+  RectI rect_ = {};
+  IlluminatedType illuminatedType_ = IlluminatedType::INVALID;
+  Drawing::RoundRect borderRRect_ = {};
+  Drawing::RoundRect contentRRect_ = {};
+  float borderWidth_ = 0.0f;
+  void DrawLight(Drawing::Canvas *canvas) const;
+  static const std::shared_ptr<Drawing::RuntimeShaderBuilder> &
+  GetPhongShaderBuilder();
+  void
+  DrawContentLight(Drawing::Canvas &canvas,
+                   std::shared_ptr<Drawing::RuntimeShaderBuilder> &lightBuilder,
+                   Drawing::Brush &brush,
+                   const float lightIntensityArray[]) const;
+  void
+  DrawBorderLight(Drawing::Canvas &canvas,
+                  std::shared_ptr<Drawing::RuntimeShaderBuilder> &lightBuilder,
+                  Drawing::Pen &pen, const float lightIntensityArray[]) const;
 };
 
 // ============================================================================
 // Border & Outline
 class RSBorderDrawable : public RSPropertyDrawable {
-    friend class RSOutlineDrawable;
+  friend class RSOutlineDrawable;
 
 public:
-    RSBorderDrawable(std::shared_ptr<Drawing::DrawCmdList>&& drawCmdList) : RSPropertyDrawable(std::move(drawCmdList))
-    {}
-    RSBorderDrawable() = default;
-    static RSDrawable::Ptr OnGenerate(const RSRenderNode& node);
-    bool OnUpdate(const RSRenderNode& node) override;
+  RSBorderDrawable(std::shared_ptr<Drawing::DrawCmdList> &&drawCmdList)
+      : RSPropertyDrawable(std::move(drawCmdList)) {}
+  RSBorderDrawable() = default;
+  static RSDrawable::Ptr OnGenerate(const RSRenderNode &node);
+  bool OnUpdate(const RSRenderNode &node) override;
 
 private:
-    static void DrawBorder(const RSProperties& properties, Drawing::Canvas& canvas,
-        const std::shared_ptr<RSBorder>& border, const bool& isOutline);
+  static void DrawBorder(const RSProperties &properties,
+                         Drawing::Canvas &canvas,
+                         const std::shared_ptr<RSBorder> &border,
+                         const bool &isOutline);
 };
 
 class RSOutlineDrawable : public RSPropertyDrawable {
 public:
-    RSOutlineDrawable(std::shared_ptr<Drawing::DrawCmdList>&& drawCmdList) : RSPropertyDrawable(std::move(drawCmdList))
-    {}
-    RSOutlineDrawable() = default;
-    static RSDrawable::Ptr OnGenerate(const RSRenderNode& node);
-    bool OnUpdate(const RSRenderNode& node) override;
+  RSOutlineDrawable(std::shared_ptr<Drawing::DrawCmdList> &&drawCmdList)
+      : RSPropertyDrawable(std::move(drawCmdList)) {}
+  RSOutlineDrawable() = default;
+  static RSDrawable::Ptr OnGenerate(const RSRenderNode &node);
+  bool OnUpdate(const RSRenderNode &node) override;
 
 private:
 };
 
 class RSParticleDrawable : public RSPropertyDrawable {
 public:
-    RSParticleDrawable(std::shared_ptr<Drawing::DrawCmdList>&& drawCmdList) : RSPropertyDrawable(std::move(drawCmdList))
-    {}
-    RSParticleDrawable() = default;
-    static RSDrawable::Ptr OnGenerate(const RSRenderNode& node);
-    bool OnUpdate(const RSRenderNode& node) override;
+  RSParticleDrawable(std::shared_ptr<Drawing::DrawCmdList> &&drawCmdList)
+      : RSPropertyDrawable(std::move(drawCmdList)) {}
+  RSParticleDrawable() = default;
+  static RSDrawable::Ptr OnGenerate(const RSRenderNode &node);
+  bool OnUpdate(const RSRenderNode &node) override;
 
 private:
 };
 
 class RSPixelStretchDrawable : public RSDrawable {
 public:
-    RSPixelStretchDrawable() = default;
-    ~RSPixelStretchDrawable() override = default;
+  RSPixelStretchDrawable() = default;
+  ~RSPixelStretchDrawable() override = default;
 
-    static RSDrawable::Ptr OnGenerate(const RSRenderNode& node);
-    bool OnUpdate(const RSRenderNode& node) override;
-    void OnSync() override;
-    Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
+  static RSDrawable::Ptr OnGenerate(const RSRenderNode &node);
+  bool OnUpdate(const RSRenderNode &node) override;
+  void OnSync() override;
+  Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
 
 private:
-    bool needSync_ = false;
-    std::optional<Vector4f> pixelStretch_;
-    std::optional<Vector4f> stagingPixelStretch_;
-    int pixelStretchTileMode_ = 0;
-    int stagingPixelStretchTileMode_ = 0;
-    bool boundsGeoValid_ = false;
-    bool stagingBoundsGeoValid_ = false;
-    RectF boundsRect_;
-    RectF stagingBoundsRect_;
+  bool needSync_ = false;
+  std::optional<Vector4f> pixelStretch_;
+  std::optional<Vector4f> stagingPixelStretch_;
+  int pixelStretchTileMode_ = 0;
+  int stagingPixelStretchTileMode_ = 0;
+  bool boundsGeoValid_ = false;
+  bool stagingBoundsGeoValid_ = false;
+  RectF boundsRect_;
+  RectF stagingBoundsRect_;
 };
 } // namespace DrawableV2
 } // namespace OHOS::Rosen

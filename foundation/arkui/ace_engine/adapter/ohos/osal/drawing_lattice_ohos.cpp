@@ -20,22 +20,23 @@
 #include "lattice_napi/js_lattice.h"
 
 namespace OHOS::Ace {
-RefPtr<DrawingLattice> DrawingLattice::CreateDrawingLattice(void* sptrAddr)
-{
-    CHECK_NULL_RETURN(sptrAddr, nullptr);
-    auto* jsLattice = reinterpret_cast<OHOS::Rosen::Drawing::JsLattice*>(sptrAddr);
-    return AceType::MakeRefPtr<DrawingLatticeOhos>(jsLattice->GetLattice());
+RefPtr<DrawingLattice> DrawingLattice::CreateDrawingLattice(void *sptrAddr) {
+  CHECK_NULL_RETURN(sptrAddr, nullptr);
+  auto *jsLattice =
+      reinterpret_cast<OHOS::Rosen::Drawing::JsLattice *>(sptrAddr);
+  return AceType::MakeRefPtr<DrawingLatticeOhos>(jsLattice->GetLattice());
 }
 
-RefPtr<DrawingLattice> DrawingLattice::CreateDrawingLatticeFromNative(void* sptrAddr)
-{
-    CHECK_NULL_RETURN(sptrAddr, nullptr);
-    auto* lattice = reinterpret_cast<std::shared_ptr<OHOS::Rosen::Drawing::Lattice>*>(sptrAddr);
-    return AceType::MakeRefPtr<DrawingLatticeOhos>(*lattice);
+RefPtr<DrawingLattice>
+DrawingLattice::CreateDrawingLatticeFromNative(void *sptrAddr) {
+  CHECK_NULL_RETURN(sptrAddr, nullptr);
+  auto *lattice =
+      reinterpret_cast<std::shared_ptr<OHOS::Rosen::Drawing::Lattice> *>(
+          sptrAddr);
+  return AceType::MakeRefPtr<DrawingLatticeOhos>(*lattice);
 }
 
-void* DrawingLatticeOhos::GetDrawingLatticeSptrAddr()
-{
-    return static_cast<void*>(&lattice_);
+void *DrawingLatticeOhos::GetDrawingLatticeSptrAddr() {
+  return static_cast<void *>(&lattice_);
 }
 } // namespace OHOS::Ace

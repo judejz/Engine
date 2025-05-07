@@ -23,55 +23,56 @@
 
 namespace OHOS::Ace::Framework {
 
-void DividerModelImpl::Create()
-{
-    RefPtr<Component> dividerComponent = AceType::MakeRefPtr<OHOS::Ace::DividerComponent>();
-    auto theme = JSViewAbstract::GetTheme<DividerTheme>();
-    if (theme) {
-        auto component = AceType::DynamicCast<OHOS::Ace::DividerComponent>(dividerComponent);
-        component->SetDividerColor(theme->GetColor());
-    }
-    ViewStackProcessor::GetInstance()->ClaimElementId(dividerComponent);
-    ViewStackProcessor::GetInstance()->Push(dividerComponent);
+void DividerModelImpl::Create() {
+  RefPtr<Component> dividerComponent =
+      AceType::MakeRefPtr<OHOS::Ace::DividerComponent>();
+  auto theme = JSViewAbstract::GetTheme<DividerTheme>();
+  if (theme) {
+    auto component =
+        AceType::DynamicCast<OHOS::Ace::DividerComponent>(dividerComponent);
+    component->SetDividerColor(theme->GetColor());
+  }
+  ViewStackProcessor::GetInstance()->ClaimElementId(dividerComponent);
+  ViewStackProcessor::GetInstance()->Push(dividerComponent);
 }
-void DividerModelImpl::Vertical(bool value)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::DividerComponent>(stack->GetMainComponent());
-    if (component) {
-        component->SetVertical(value);
-    }
+void DividerModelImpl::Vertical(bool value) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto component = AceType::DynamicCast<OHOS::Ace::DividerComponent>(
+      stack->GetMainComponent());
+  if (component) {
+    component->SetVertical(value);
+  }
 
-    auto box = stack->GetBoxComponent();
-    if (value) {
-        box->SetFlex(BoxFlex::FLEX_Y);
-    } else {
-        box->SetFlex(BoxFlex::FLEX_X);
-    }
+  auto box = stack->GetBoxComponent();
+  if (value) {
+    box->SetFlex(BoxFlex::FLEX_Y);
+  } else {
+    box->SetFlex(BoxFlex::FLEX_X);
+  }
 }
-void DividerModelImpl::DividerColor(const Color& value)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::DividerComponent>(stack->GetMainComponent());
-    if (component) {
-        component->SetDividerColor(value);
-    }
+void DividerModelImpl::DividerColor(const Color &value) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto component = AceType::DynamicCast<OHOS::Ace::DividerComponent>(
+      stack->GetMainComponent());
+  if (component) {
+    component->SetDividerColor(value);
+  }
 }
-void DividerModelImpl::StrokeWidth(const Dimension& value)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::DividerComponent>(stack->GetMainComponent());
-    if (component) {
-        component->SetStrokeWidth(value);
-    }
+void DividerModelImpl::StrokeWidth(const Dimension &value) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto component = AceType::DynamicCast<OHOS::Ace::DividerComponent>(
+      stack->GetMainComponent());
+  if (component) {
+    component->SetStrokeWidth(value);
+  }
 }
-void DividerModelImpl::LineCap(const enum LineCap& value)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::DividerComponent>(stack->GetMainComponent());
-    if (component) {
-        component->SetLineCap(value);
-    }
+void DividerModelImpl::LineCap(const enum LineCap &value) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto component = AceType::DynamicCast<OHOS::Ace::DividerComponent>(
+      stack->GetMainComponent());
+  if (component) {
+    component->SetLineCap(value);
+  }
 }
 
 } // namespace OHOS::Ace::Framework

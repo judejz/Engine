@@ -20,146 +20,140 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> ButtonElement::CreateRenderNode()
-{
-    RefPtr<RenderNode> node = ComponentGroupElement::CreateRenderNode();
-    if (node) {
-        auto wp = AceType::WeakClaim(this);
-        node->SetOnChangeCallback([wp]() {
-            auto button = wp.Upgrade();
-            if (button) {
-                button->OnChange();
-            }
-        });
-    }
-    return node;
+RefPtr<RenderNode> ButtonElement::CreateRenderNode() {
+  RefPtr<RenderNode> node = ComponentGroupElement::CreateRenderNode();
+  if (node) {
+    auto wp = AceType::WeakClaim(this);
+    node->SetOnChangeCallback([wp]() {
+      auto button = wp.Upgrade();
+      if (button) {
+        button->OnChange();
+      }
+    });
+  }
+  return node;
 }
 
-void ButtonElement::Update()
-{
-    RenderElement::Update();
+void ButtonElement::Update() {
+  RenderElement::Update();
 
-    button_ = AceType::DynamicCast<RenderButton>(renderNode_);
-    auto buttonComponent = AceType::DynamicCast<ButtonComponent>(component_);
-    if (buttonComponent) {
-        SetFocusable(!buttonComponent->GetDisabledState() && buttonComponent->GetFocusable());
-    }
+  button_ = AceType::DynamicCast<RenderButton>(renderNode_);
+  auto buttonComponent = AceType::DynamicCast<ButtonComponent>(component_);
+  if (buttonComponent) {
+    SetFocusable(!buttonComponent->GetDisabledState() &&
+                 buttonComponent->GetFocusable());
+  }
 
-    auto labelTarget = AceType::DynamicCast<LabelTarget>(component_);
-    if (!labelTarget) {
-        // switch is not label target, button are label target
-        LOGW("not find label target");
-        return;
-    }
-    auto trigger = labelTarget->GetTrigger();
-    if (!trigger) {
-        // component not set label trigger
-        LOGW("get label trigger failed");
-        return;
-    }
+  auto labelTarget = AceType::DynamicCast<LabelTarget>(component_);
+  if (!labelTarget) {
+    // switch is not label target, button are label target
+    LOGW("not find label target");
+    return;
+  }
+  auto trigger = labelTarget->GetTrigger();
+  if (!trigger) {
+    // component not set label trigger
+    LOGW("get label trigger failed");
+    return;
+  }
 
-    auto weak = AceType::WeakClaim(this);
-    trigger->clickHandler_ = [weak]() {
-        auto button = weak.Upgrade();
-        if (button) {
-            button->OnClick();
-        }
-    };
+  auto weak = AceType::WeakClaim(this);
+  trigger->clickHandler_ = [weak]() {
+    auto button = weak.Upgrade();
+    if (button) {
+      button->OnClick();
+    }
+  };
 }
 
-void ButtonElement::LocalizedUpdate()
-{
-    Update();
-    auto buttonComponent = AceType::DynamicCast<ButtonComponent>(component_);
+void ButtonElement::LocalizedUpdate() {
+  Update();
+  auto buttonComponent = AceType::DynamicCast<ButtonComponent>(component_);
 
-    if (Container::IsCurrentUsePartialUpdate() && buttonComponent->GetHasCustomChild()) {
-        // in partial update code path a custom child updates independently
-        return;
-    }
-    ComponentGroupElement::UpdateChildrenForDeclarative(buttonComponent->GetChildren());
+  if (Container::IsCurrentUsePartialUpdate() &&
+      buttonComponent->GetHasCustomChild()) {
+    // in partial update code path a custom child updates independently
+    return;
+  }
+  ComponentGroupElement::UpdateChildrenForDeclarative(
+      buttonComponent->GetChildren());
 }
 
-void ButtonElement::Apply(const RefPtr<Element>& child)
-{
-    RenderElement::Apply(child);
-    auto buttonComponent = AceType::DynamicCast<ButtonComponent>(component_);
-    if (!buttonComponent) {
-        return;
+void ButtonElement::Apply(const RefPtr<Element> &child) {
+  RenderElement::Apply(child);
+  auto buttonComponent = AceType::DynamicCast<ButtonComponent>(component_);
+  if (!buttonComponent) {
+    return;
+  }
+  if (buttonComponent->GetAutoFocusState()) {
+    auto wp = AceType::WeakClaim(this);
+    auto buttonElement = wp.Upgrade();
+    if (!buttonElement) {
+      return;
     }
-    if (buttonComponent->GetAutoFocusState()) {
-        auto wp = AceType::WeakClaim(this);
-        auto buttonElement = wp.Upgrade();
-        if (!buttonElement) {
-            return;
-        }
 
-        buttonElement->RequestFocus();
-    }
+    buttonElement->RequestFocus();
+  }
 }
 
-void ButtonElement::OnFocus()
-{
-    if (!button_) {
-        return;
-    }
-    button_->HandleFocusEvent(true);
-    button_->PlayFocusAnimation(true);
-    auto context = context_.Upgrade();
-    if (context && context->GetIsTabKeyPressed()) {
-        button_->ChangeStatus(RenderStatus::FOCUS);
-    }
+void ButtonElement::OnFocus() {
+  if (!button_) {
+    return;
+  }
+  button_->HandleFocusEvent(true);
+  button_->PlayFocusAnimation(true);
+  auto context = context_.Upgrade();
+  if (context && context->GetIsTabKeyPressed()) {
+    button_->ChangeStatus(RenderStatus::FOCUS);
+  }
 }
 
-void ButtonElement::OnClick()
-{
-    if (!button_) {
-        return;
-    }
-    button_->HandleClickEvent();
-    button_->HandleKeyEnterEvent();
+void ButtonElement::OnClick() {
+  if (!button_) {
+    return;
+  }
+  button_->HandleClickEvent();
+  button_->HandleKeyEnterEvent();
 }
 
-bool ButtonElement::OnClick(const KeyEvent& event)
-{
-    if (!button_) {
-        return false;
-    }
-    ClickInfo info(-1);
-    info.SetTimeStamp(event.timeStamp);
-    info.SetGlobalLocation(
-        Offset((GetRect().Left() + GetRect().Right()) / 2, (GetRect().Top() + GetRect().Bottom()) / 2));
-    info.SetLocalLocation(
-        Offset((GetRect().Right() - GetRect().Left()) / 2, (GetRect().Bottom() - GetRect().Top()) / 2));
-    info.SetSourceDevice(event.sourceType);
-    info.SetDeviceId(event.deviceId);
-    button_->HandleClickEvent(info);
-    return button_->HandleKeyEnterEvent(info);
+bool ButtonElement::OnClick(const KeyEvent &event) {
+  if (!button_) {
+    return false;
+  }
+  ClickInfo info(-1);
+  info.SetTimeStamp(event.timeStamp);
+  info.SetGlobalLocation(Offset((GetRect().Left() + GetRect().Right()) / 2,
+                                (GetRect().Top() + GetRect().Bottom()) / 2));
+  info.SetLocalLocation(Offset((GetRect().Right() - GetRect().Left()) / 2,
+                               (GetRect().Bottom() - GetRect().Top()) / 2));
+  info.SetSourceDevice(event.sourceType);
+  info.SetDeviceId(event.deviceId);
+  button_->HandleClickEvent(info);
+  return button_->HandleKeyEnterEvent(info);
 }
 
-void ButtonElement::OnBlur()
-{
-    if (!button_) {
-        return;
-    }
-    button_->HandleFocusEvent(false);
-    button_->PlayFocusAnimation(false);
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("Pipeline context is nullptr");
-        return;
-    }
-    if (context->GetIsTabKeyPressed()) {
-        button_->ChangeStatus(RenderStatus::BLUR);
-    }
-    context->CancelFocusAnimation();
-    context->CancelShadow();
+void ButtonElement::OnBlur() {
+  if (!button_) {
+    return;
+  }
+  button_->HandleFocusEvent(false);
+  button_->PlayFocusAnimation(false);
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("Pipeline context is nullptr");
+    return;
+  }
+  if (context->GetIsTabKeyPressed()) {
+    button_->ChangeStatus(RenderStatus::BLUR);
+  }
+  context->CancelFocusAnimation();
+  context->CancelShadow();
 }
 
-void ButtonElement::OnChange()
-{
-    if (button_ && IsCurrentFocus()) {
-        button_->DisplayFocusAnimation();
-    }
+void ButtonElement::OnChange() {
+  if (button_ && IsCurrentFocus()) {
+    button_->DisplayFocusAnimation();
+  }
 }
 
 } // namespace OHOS::Ace

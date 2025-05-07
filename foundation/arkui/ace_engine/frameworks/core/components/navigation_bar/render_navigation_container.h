@@ -27,67 +27,45 @@
 namespace OHOS::Ace {
 
 class RenderNavigationContainer : public RenderNode, public RelatedContainer {
-    DECLARE_ACE_TYPE(RenderNavigationContainer, RenderNode, RelatedContainer);
+  DECLARE_ACE_TYPE(RenderNavigationContainer, RenderNode, RelatedContainer);
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    void OnRelatedStart() override;
-    void OnRelatedPreScroll(const Offset& delta, Offset& consumed) override;
-    void OnRelatedScroll(const Offset& delta, Offset& consumed) override;
-    void OnRelatedEnd() override;
-    void SetCollapsingNavigationBar(const RefPtr<RenderCollapsingNavigationBar>& collapsingNavigationBar)
-    {
-        collapsingNavigationBar_ = collapsingNavigationBar;
-    }
-    const std::string& GetTitle() const
-    {
-        return title_;
-    }
-    const std::string& GetSubTitle() const
-    {
-        return subTitle_;
-    }
-    bool GetHideBackButton() const
-    {
-        return hideBackButton_;
-    }
-    bool GetHideNavigationBar() const
-    {
-        return hideNavigationBar_;
-    }
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  void OnRelatedStart() override;
+  void OnRelatedPreScroll(const Offset &delta, Offset &consumed) override;
+  void OnRelatedScroll(const Offset &delta, Offset &consumed) override;
+  void OnRelatedEnd() override;
+  void SetCollapsingNavigationBar(
+      const RefPtr<RenderCollapsingNavigationBar> &collapsingNavigationBar) {
+    collapsingNavigationBar_ = collapsingNavigationBar;
+  }
+  const std::string &GetTitle() const { return title_; }
+  const std::string &GetSubTitle() const { return subTitle_; }
+  bool GetHideBackButton() const { return hideBackButton_; }
+  bool GetHideNavigationBar() const { return hideNavigationBar_; }
 
-    bool GetHideNavigationToolBar() const
-    {
-        return hideNavigationToolBar_;
-    }
+  bool GetHideNavigationToolBar() const { return hideNavigationToolBar_; }
 
-    NavigationTitleMode GetTitleMode() const
-    {
-        return titleMode_;
-    }
+  NavigationTitleMode GetTitleMode() const { return titleMode_; }
 
-    const std::list<RefPtr<ToolBarItem>>& GetToolBarItems()
-    {
-        return toolBarItems_;
-    }
+  const std::list<RefPtr<ToolBarItem>> &GetToolBarItems() {
+    return toolBarItems_;
+  }
 
-    const std::list<RefPtr<ToolBarItem>>& GetMenuItems()
-    {
-        return menuItems_;
-    }
+  const std::list<RefPtr<ToolBarItem>> &GetMenuItems() { return menuItems_; }
 
 private:
-    RefPtr<RenderCollapsingNavigationBar> collapsingNavigationBar_;
-    std::string title_;
-    std::string subTitle_;
-    bool hideBackButton_ = false;
-    bool hideNavigationBar_ = false;
-    bool hideNavigationToolBar_ = false;
-    NavigationTitleMode titleMode_ = NavigationTitleMode::MINI;
-    std::list<RefPtr<ToolBarItem>> toolBarItems_;
-    std::list<RefPtr<ToolBarItem>> menuItems_;
+  RefPtr<RenderCollapsingNavigationBar> collapsingNavigationBar_;
+  std::string title_;
+  std::string subTitle_;
+  bool hideBackButton_ = false;
+  bool hideNavigationBar_ = false;
+  bool hideNavigationToolBar_ = false;
+  NavigationTitleMode titleMode_ = NavigationTitleMode::MINI;
+  std::list<RefPtr<ToolBarItem>> toolBarItems_;
+  std::list<RefPtr<ToolBarItem>> menuItems_;
 };
 
 } // namespace OHOS::Ace

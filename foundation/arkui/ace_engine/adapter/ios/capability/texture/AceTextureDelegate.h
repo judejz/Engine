@@ -19,12 +19,15 @@
 
 @protocol AceTextureDelegate <NSObject>
 
-- (void)registerSurfaceWithInstanceId:(int32_t)instanceId textureId:(int64_t)textureId
-    textureObject:(void*)textureObject;
+- (void)registerSurfaceWithInstanceId:(int32_t)instanceId
+                            textureId:(int64_t)textureId
+                        textureObject:(void *)textureObject;
 
-- (void)unregisterSurfaceWithInstanceId:(int32_t)instanceId textureId:(int64_t)textureId;
+- (void)unregisterSurfaceWithInstanceId:(int32_t)instanceId
+                              textureId:(int64_t)textureId;
 
-- (void*)getNativeWindowWithInstanceId:(int32_t)instanceId textureId:(int64_t)textureId;
+- (void *)getNativeWindowWithInstanceId:(int32_t)instanceId
+                              textureId:(int64_t)textureId;
 
 @end
 

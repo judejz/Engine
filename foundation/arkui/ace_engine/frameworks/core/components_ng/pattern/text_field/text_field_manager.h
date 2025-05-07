@@ -28,240 +28,198 @@
 namespace OHOS::Ace::NG {
 
 struct TextFieldInfo {
-    int32_t nodeId = -1;
-    TextInputType inputType;
-    TextContentType contentType;
-    int32_t autoFillContainerNodeId = -1;
-    bool enableAutoFill = true;
+  int32_t nodeId = -1;
+  TextInputType inputType;
+  TextContentType contentType;
+  int32_t autoFillContainerNodeId = -1;
+  bool enableAutoFill = true;
 };
 
 class ACE_EXPORT TextFieldManagerNG : public ManagerInterface {
-    DECLARE_ACE_TYPE(TextFieldManagerNG, ManagerInterface);
+  DECLARE_ACE_TYPE(TextFieldManagerNG, ManagerInterface);
 
 public:
-    TextFieldManagerNG() = default;
-    ~TextFieldManagerNG() override;
+  TextFieldManagerNG() = default;
+  ~TextFieldManagerNG() override;
 
-    void SetClickPosition(const Offset& position) override;
-    
-    const Offset& GetClickPosition() override
-    {
-        return position_;
+  void SetClickPosition(const Offset &position) override;
+
+  const Offset &GetClickPosition() override { return position_; }
+
+  const std::optional<Offset> &GetOptionalClickPosition() {
+    return optionalPosition_;
+  }
+
+  void ResetOptionalClickPosition() { optionalPosition_ = std::nullopt; }
+
+  void AvoidKeyboardInSheet(const RefPtr<FrameNode> &textField);
+
+  void MovePage(int32_t pageId, const Offset &rootRect,
+                double offsetHeight) override {}
+  void RemovePageId(int32_t pageId) override {}
+
+  WeakPtr<Pattern> &GetOnFocusTextField() { return onFocusTextField_; }
+
+  void SetOnFocusTextField(const WeakPtr<Pattern> &onFocusTextField) {
+    const auto &pattern = onFocusTextField.Upgrade();
+    if (pattern && pattern->GetHost()) {
+      onFocusTextFieldId = pattern->GetHost()->GetId();
     }
+    onFocusTextField_ = onFocusTextField;
+  }
 
-    const std::optional<Offset>& GetOptionalClickPosition()
-    {
-        return optionalPosition_;
+  bool ScrollTextFieldToSafeArea();
+
+  void ClearOnFocusTextField();
+
+  void ClearOnFocusTextField(int32_t id);
+
+  bool ResetSlidingPanelParentHeight();
+
+  bool UpdatePanelForVirtualKeyboard(double offsetY, double fullHeight);
+  void SetHeight(float height);
+
+  float GetHeight() const { return height_; }
+
+  bool OnBackPressed();
+
+  void UpdateScrollableParentViewPort(const RefPtr<FrameNode> &node);
+
+  bool GetImeShow() const override {
+    if (!imeShow_ && imeAttachCalled_) {
+      TAG_LOGI(ACE_KEYBOARD,
+               "imeNotShown but attach called, still consider that as shown");
     }
+    return imeShow_ || imeAttachCalled_;
+  }
 
-    void ResetOptionalClickPosition() {
-        optionalPosition_ = std::nullopt;
+  void SetImeShow(bool imeShow) {
+    imeShow_ = imeShow;
+    imeAttachCalled_ = false;
+  }
+
+  void SetImeAttached(bool imeAttached) { imeAttachCalled_ = imeAttached; }
+
+  bool UsingCustomKeyboardAvoid() { return usingCustomKeyboardAvoid_; }
+
+  void SetUsingCustomKeyboardAvoid(bool usingCustomKeyboardAvoid) {
+    usingCustomKeyboardAvoid_ = usingCustomKeyboardAvoid;
+  }
+
+  void SetUIExtensionImeShow(bool imeShow) override {
+    uiExtensionImeShow_ = imeShow;
+  }
+
+  bool PrevHasTextFieldPattern() const { return prevHasTextFieldPattern_; }
+
+  void UpdatePrevHasTextFieldPattern() {
+    if (onFocusTextField_.Upgrade()) {
+      prevHasTextFieldPattern_ = true;
+    } else {
+      prevHasTextFieldPattern_ = false;
     }
+  }
 
-    void AvoidKeyboardInSheet(const RefPtr<FrameNode>& textField);
+  void AvoidKeyBoardInNavigation();
 
-    void MovePage(int32_t pageId, const Offset& rootRect, double offsetHeight) override {}
-    void RemovePageId(int32_t pageId) override {}
+  void SetNavContentAvoidKeyboardOffset(RefPtr<FrameNode> navNode,
+                                        float avoidKeyboardOffset);
 
-    WeakPtr<Pattern>& GetOnFocusTextField()
-    {
-        return onFocusTextField_;
-    }
+  void SetNeedToRequestKeyboard(bool val) override {
+    needToRequestKeyboard_ = val;
+  }
 
-    void SetOnFocusTextField(const WeakPtr<Pattern>& onFocusTextField)
-    {
-        const auto& pattern = onFocusTextField.Upgrade();
-        if (pattern && pattern->GetHost()) {
-            onFocusTextFieldId = pattern->GetHost()->GetId();
-        }
-        onFocusTextField_ = onFocusTextField;
-    }
+  bool GetNeedToRequestKeyboard() override { return needToRequestKeyboard_; }
 
-    bool ScrollTextFieldToSafeArea();
+  bool GetIfFocusTextFieldIsInline() { return focusFieldIsInline; }
 
-    void ClearOnFocusTextField();
+  void SetIfFocusTextFieldIsInline(bool isinline) {
+    focusFieldIsInline = isinline;
+  }
 
-    void ClearOnFocusTextField(int32_t id);
+  void GetInlineTextFieldAvoidPositionYAndHeight(double &positionY,
+                                                 double &height) {
+    positionY = inlinePositionY_;
+    height = inlineHeight_;
+  }
 
-    bool ResetSlidingPanelParentHeight();
+  void SetInlineTextFieldAvoidPositionYAndHeight(double positionY,
+                                                 double height) {
+    inlinePositionY_ = positionY;
+    inlineHeight_ = height;
+  }
 
-    bool UpdatePanelForVirtualKeyboard(double offsetY, double fullHeight);
-    void SetHeight(float height);
+  void SetLastAvoidFieldId(int32_t lastAvoidFieldId) {
+    lastAvoidFieldId_ = lastAvoidFieldId;
+  }
 
-    float GetHeight() const
-    {
-        return height_;
-    }
+  int32_t GetLastAvoidFieldId() { return lastAvoidFieldId_; }
 
-    bool OnBackPressed();
+  int32_t GetOnFocusTextFieldId() { return onFocusTextFieldId; }
 
-    void UpdateScrollableParentViewPort(const RefPtr<FrameNode>& node);
+  bool GetLaterAvoid() const { return laterAvoid_; }
 
-    bool GetImeShow() const override
-    {
-        if (!imeShow_ && imeAttachCalled_) {
-            TAG_LOGI(ACE_KEYBOARD, "imeNotShown but attach called, still consider that as shown");
-        }
-        return imeShow_ || imeAttachCalled_;
-    }
+  void SetLaterAvoid(bool laterAvoid) { laterAvoid_ = laterAvoid; }
 
-    void SetImeShow(bool imeShow)
-    {
-        imeShow_ = imeShow;
-        imeAttachCalled_ = false;
-    }
+  void SetLaterAvoidArgs(Rect keyboardArea, double positionY, double height) {
+    laterAvoid_ = true;
+    laterAvoidKeyboardArea_ = keyboardArea;
+    laterAvoidPositionY_ = positionY;
+    laterAvoidHeight_ = height;
+  }
 
-    void SetImeAttached(bool imeAttached)
-    {
-        imeAttachCalled_ = imeAttached;
-    }
+  Rect GetLaterAvoidKeyboardRect() { return laterAvoidKeyboardArea_; }
 
-    bool UsingCustomKeyboardAvoid() {
-        return usingCustomKeyboardAvoid_;
-    }
+  double GetLaterAvoidPositionY() { return laterAvoidPositionY_; }
 
-    void SetUsingCustomKeyboardAvoid(bool usingCustomKeyboardAvoid) {
-        usingCustomKeyboardAvoid_ = usingCustomKeyboardAvoid;
-    }
+  double GetLaterAvoidHeight() { return laterAvoidHeight_; }
 
-    void SetUIExtensionImeShow(bool imeShow) override
-    {
-        uiExtensionImeShow_ = imeShow;
-    }
+  void SetLastRequestKeyboardId(int32_t lastRequestKeyboardId) {
+    lastRequestKeyboardId_ = lastRequestKeyboardId;
+  }
 
-    bool PrevHasTextFieldPattern() const
-    {
-        return prevHasTextFieldPattern_;
-    }
+  int32_t GetLastRequestKeyboardId() { return lastRequestKeyboardId_; }
 
-    void UpdatePrevHasTextFieldPattern()
-    {
-        if (onFocusTextField_.Upgrade()) {
-            prevHasTextFieldPattern_ = true;
-        } else {
-            prevHasTextFieldPattern_ = false;
-        }
-    }
-
-    void AvoidKeyBoardInNavigation();
-
-    void SetNavContentAvoidKeyboardOffset(RefPtr<FrameNode> navNode, float avoidKeyboardOffset);
-
-    void SetNeedToRequestKeyboard(bool val) override
-    {
-        needToRequestKeyboard_ = val;
-    }
-
-    bool GetNeedToRequestKeyboard() override
-    {
-        return needToRequestKeyboard_;
-    }
-
-    bool GetIfFocusTextFieldIsInline() {
-        return focusFieldIsInline;
-    }
-
-    void SetIfFocusTextFieldIsInline(bool isinline) {
-        focusFieldIsInline = isinline;
-    }
-
-    void GetInlineTextFieldAvoidPositionYAndHeight(double& positionY, double& height) {
-        positionY = inlinePositionY_;
-        height = inlineHeight_;
-    }
-
-    void SetInlineTextFieldAvoidPositionYAndHeight(double positionY, double height) {
-        inlinePositionY_ = positionY;
-        inlineHeight_ = height;
-    }
-
-    void SetLastAvoidFieldId(int32_t lastAvoidFieldId) {
-        lastAvoidFieldId_ = lastAvoidFieldId;
-    }
-
-    int32_t GetLastAvoidFieldId() {
-        return lastAvoidFieldId_;
-    }
-
-    int32_t GetOnFocusTextFieldId() {
-        return onFocusTextFieldId;
-    }
-
-    bool GetLaterAvoid() const
-    {
-        return laterAvoid_;
-    }
-
-    void SetLaterAvoid(bool laterAvoid)
-    {
-        laterAvoid_ = laterAvoid;
-    }
-
-    void SetLaterAvoidArgs(Rect keyboardArea, double positionY, double height)
-    {
-        laterAvoid_ = true;
-        laterAvoidKeyboardArea_ = keyboardArea;
-        laterAvoidPositionY_ = positionY;
-        laterAvoidHeight_ = height;
-    }
-
-    Rect GetLaterAvoidKeyboardRect()
-    {
-        return laterAvoidKeyboardArea_;
-    }
-
-    double GetLaterAvoidPositionY()
-    {
-        return laterAvoidPositionY_;
-    }
-
-    double GetLaterAvoidHeight()
-    {
-        return laterAvoidHeight_;
-    }
-
-    void SetLastRequestKeyboardId(int32_t lastRequestKeyboardId) {
-        lastRequestKeyboardId_ = lastRequestKeyboardId;
-    }
-
-    int32_t GetLastRequestKeyboardId() {
-        return lastRequestKeyboardId_;
-    }
-
-    void AddTextFieldInfo(const TextFieldInfo& textFieldInfo);
-    void RemoveTextFieldInfo(const int32_t& autoFillContainerNodeId, const int32_t& nodeId);
-    void UpdateTextFieldInfo(const TextFieldInfo& textFieldInfo);
-    bool HasAutoFillPasswordNodeInContainer(const int32_t& autoFillContainerNodeId, const int32_t& nodeId);
+  void AddTextFieldInfo(const TextFieldInfo &textFieldInfo);
+  void RemoveTextFieldInfo(const int32_t &autoFillContainerNodeId,
+                           const int32_t &nodeId);
+  void UpdateTextFieldInfo(const TextFieldInfo &textFieldInfo);
+  bool
+  HasAutoFillPasswordNodeInContainer(const int32_t &autoFillContainerNodeId,
+                                     const int32_t &nodeId);
 
 private:
-    bool ScrollToSafeAreaHelper(const SafeAreaInsets::Inset& bottomInset, bool isShowKeyboard);
-    RefPtr<FrameNode> FindScrollableOfFocusedTextField(const RefPtr<FrameNode>& textField);
-    RefPtr<FrameNode> FindNavNode(const RefPtr<FrameNode>& textField);
-    bool IsAutoFillPasswordType(const TextFieldInfo& textFieldInfo);
+  bool ScrollToSafeAreaHelper(const SafeAreaInsets::Inset &bottomInset,
+                              bool isShowKeyboard);
+  RefPtr<FrameNode>
+  FindScrollableOfFocusedTextField(const RefPtr<FrameNode> &textField);
+  RefPtr<FrameNode> FindNavNode(const RefPtr<FrameNode> &textField);
+  bool IsAutoFillPasswordType(const TextFieldInfo &textFieldInfo);
 
-    bool focusFieldIsInline = false;
-    double inlinePositionY_ = 0.0f;
-    double inlineHeight_ = 0.0f;
-    bool hasMove_ = false;
-    bool imeShow_ = false;
-    bool usingCustomKeyboardAvoid_ = false;
-    bool uiExtensionImeShow_ = false;
-    bool prevHasTextFieldPattern_ = true;
-    Offset position_;
-    std::optional<Offset> optionalPosition_;
-    float height_ = 0.0f;
-    WeakPtr<Pattern> onFocusTextField_;
-    WeakPtr<FrameNode> weakNavNode_;
-    int32_t onFocusTextFieldId = -1;
-    int32_t lastAvoidFieldId_ = -1;
-    int32_t lastRequestKeyboardId_ = -1;
-    bool imeAttachCalled_ = false;
-    bool needToRequestKeyboard_ = true;
-    std::unordered_map<int32_t, std::unordered_map<int32_t, TextFieldInfo>> textFieldInfoMap_;
-    bool laterAvoid_ = false;
-    Rect laterAvoidKeyboardArea_;
-    double laterAvoidPositionY_ = 0.0;
-    double laterAvoidHeight_ = 0.0;
+  bool focusFieldIsInline = false;
+  double inlinePositionY_ = 0.0f;
+  double inlineHeight_ = 0.0f;
+  bool hasMove_ = false;
+  bool imeShow_ = false;
+  bool usingCustomKeyboardAvoid_ = false;
+  bool uiExtensionImeShow_ = false;
+  bool prevHasTextFieldPattern_ = true;
+  Offset position_;
+  std::optional<Offset> optionalPosition_;
+  float height_ = 0.0f;
+  WeakPtr<Pattern> onFocusTextField_;
+  WeakPtr<FrameNode> weakNavNode_;
+  int32_t onFocusTextFieldId = -1;
+  int32_t lastAvoidFieldId_ = -1;
+  int32_t lastRequestKeyboardId_ = -1;
+  bool imeAttachCalled_ = false;
+  bool needToRequestKeyboard_ = true;
+  std::unordered_map<int32_t, std::unordered_map<int32_t, TextFieldInfo>>
+      textFieldInfoMap_;
+  bool laterAvoid_ = false;
+  Rect laterAvoidKeyboardArea_;
+  double laterAvoidPositionY_ = 0.0;
+  double laterAvoidHeight_ = 0.0;
 };
 
 } // namespace OHOS::Ace::NG

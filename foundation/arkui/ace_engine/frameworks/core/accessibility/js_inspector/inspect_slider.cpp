@@ -18,35 +18,34 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectSlider::InspectSlider(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectSlider::InspectSlider(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectSlider::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("min", "0"));
-    attrs_.insert(std::make_pair("max", "100"));
-    attrs_.insert(std::make_pair("step", "1"));
-    attrs_.insert(std::make_pair("value", "0"));
-    attrs_.insert(std::make_pair("type", "continuous"));
-    attrs_.insert(std::make_pair("mode", "outset"));
-    attrs_.insert(std::make_pair("showsteps", "false"));
-    attrs_.insert(std::make_pair("showtips", "false"));
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("focusable", "true"));
+void InspectSlider::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("min", "0"));
+  attrs_.insert(std::make_pair("max", "100"));
+  attrs_.insert(std::make_pair("step", "1"));
+  attrs_.insert(std::make_pair("value", "0"));
+  attrs_.insert(std::make_pair("type", "continuous"));
+  attrs_.insert(std::make_pair("mode", "outset"));
+  attrs_.insert(std::make_pair("showsteps", "false"));
+  attrs_.insert(std::make_pair("showtips", "false"));
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("focusable", "true"));
 
-    // add for the styles
-    DeviceType deviceType = SystemProperties::GetDeviceType();
-    if (deviceType == DeviceType::PHONE) {
-        styles_.insert(std::make_pair("color", "#19000000"));
-        styles_.insert(std::make_pair("selected-color", "#ff007dff"));
-    } else if (deviceType == DeviceType::TV) {
-        styles_.insert(std::make_pair("color", "#33ffffff"));
-        styles_.insert(std::make_pair("selected-color", "#ff0d9ffb"));
-    } else if (deviceType == DeviceType::WATCH) {
-        styles_.insert(std::make_pair("color", "#26ffffff"));
-        styles_.insert(std::make_pair("selected-color", "#ff007dff"));
-    }
-    styles_.insert(std::make_pair("block-color", "#ffffff"));
+  // add for the styles
+  DeviceType deviceType = SystemProperties::GetDeviceType();
+  if (deviceType == DeviceType::PHONE) {
+    styles_.insert(std::make_pair("color", "#19000000"));
+    styles_.insert(std::make_pair("selected-color", "#ff007dff"));
+  } else if (deviceType == DeviceType::TV) {
+    styles_.insert(std::make_pair("color", "#33ffffff"));
+    styles_.insert(std::make_pair("selected-color", "#ff0d9ffb"));
+  } else if (deviceType == DeviceType::WATCH) {
+    styles_.insert(std::make_pair("color", "#26ffffff"));
+    styles_.insert(std::make_pair("selected-color", "#ff007dff"));
+  }
+  styles_.insert(std::make_pair("block-color", "#ffffff"));
 }
 } // namespace OHOS::Ace::Framework

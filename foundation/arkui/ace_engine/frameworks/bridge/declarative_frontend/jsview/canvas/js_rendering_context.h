@@ -26,26 +26,26 @@ namespace OHOS::Ace::Framework {
 
 class JSRenderingContext : public JSCanvasRenderer {
 public:
-    JSRenderingContext();
-    ~JSRenderingContext() override = default;
+  JSRenderingContext();
+  ~JSRenderingContext() override = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void Constructor(const JSCallbackInfo& args);
-    static void Destructor(JSRenderingContext* controller);
+  static void JSBind(BindingTarget globalObj);
+  static void Constructor(const JSCallbackInfo &args);
+  static void Destructor(JSRenderingContext *controller);
 
-    void JsToDataUrl(const JSCallbackInfo& info);
-    void JsGetWidth(const JSCallbackInfo& info);
-    void JsGetHeight(const JSCallbackInfo& info);
-    void JsSetHeight(const JSCallbackInfo& info);
-    void JsSetWidth(const JSCallbackInfo& info);
-    void JsTransferFromImageBitmap(const JSCallbackInfo& info);
-    void JsStartImageAnalyzer(const JSCallbackInfo& info);
-    void JsStopImageAnalyzer(const JSCallbackInfo& info);
+  void JsToDataUrl(const JSCallbackInfo &info);
+  void JsGetWidth(const JSCallbackInfo &info);
+  void JsGetHeight(const JSCallbackInfo &info);
+  void JsSetHeight(const JSCallbackInfo &info);
+  void JsSetWidth(const JSCallbackInfo &info);
+  void JsTransferFromImageBitmap(const JSCallbackInfo &info);
+  void JsStartImageAnalyzer(const JSCallbackInfo &info);
+  void JsStopImageAnalyzer(const JSCallbackInfo &info);
 
-    ACE_DISALLOW_COPY_AND_MOVE(JSRenderingContext);
+  ACE_DISALLOW_COPY_AND_MOVE(JSRenderingContext);
 
 private:
-    bool isImageAnalyzing_ = false;
+  bool isImageAnalyzing_ = false;
 };
 
 } // namespace OHOS::Ace::Framework

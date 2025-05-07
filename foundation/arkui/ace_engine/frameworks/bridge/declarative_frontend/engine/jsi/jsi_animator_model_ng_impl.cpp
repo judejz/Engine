@@ -28,65 +28,72 @@
 
 namespace OHOS::Ace::Framework {
 namespace {
-RefPtr<NG::PagePattern> GetCurrentPage()
-{
-    RefPtr<NG::FrameNode> pageNode;
+RefPtr<NG::PagePattern> GetCurrentPage() {
+  RefPtr<NG::FrameNode> pageNode;
 #ifdef PLUGIN_COMPONENT_SUPPORTED
-    if (Container::CurrentId() >= MIN_PLUGIN_SUBCONTAINER_ID) {
-        auto pluginContainer = PluginManager::GetInstance().GetPluginSubContainer(Container::CurrentId());
-        CHECK_NULL_RETURN(pluginContainer, nullptr);
-        pageNode = pluginContainer->GetPluginNode().Upgrade();
-        CHECK_NULL_RETURN(pageNode, nullptr);
-    } else
+  if (Container::CurrentId() >= MIN_PLUGIN_SUBCONTAINER_ID) {
+    auto pluginContainer = PluginManager::GetInstance().GetPluginSubContainer(
+        Container::CurrentId());
+    CHECK_NULL_RETURN(pluginContainer, nullptr);
+    pageNode = pluginContainer->GetPluginNode().Upgrade();
+    CHECK_NULL_RETURN(pageNode, nullptr);
+  } else
 #endif
-    {
-        auto container = Container::Current();
-        CHECK_NULL_RETURN(container, nullptr);
+  {
+    auto container = Container::Current();
+    CHECK_NULL_RETURN(container, nullptr);
 #ifdef NG_BUILD
-        auto frontEnd = AceType::DynamicCast<DeclarativeFrontendNG>(container->GetFrontend());
+    auto frontEnd =
+        AceType::DynamicCast<DeclarativeFrontendNG>(container->GetFrontend());
 #else
-        auto frontEnd = AceType::DynamicCast<DeclarativeFrontend>(container->GetFrontend());
+    auto frontEnd =
+        AceType::DynamicCast<DeclarativeFrontend>(container->GetFrontend());
 #endif
-        CHECK_NULL_RETURN(frontEnd, nullptr);
-        auto pageRouterManager = frontEnd->GetPageRouterManager();
-        CHECK_NULL_RETURN(pageRouterManager, nullptr);
-        pageNode = pageRouterManager->GetCurrentPageNode();
-        CHECK_NULL_RETURN(pageNode, nullptr);
-    }
-    return pageNode->GetPattern<NG::PagePattern>();
+    CHECK_NULL_RETURN(frontEnd, nullptr);
+    auto pageRouterManager = frontEnd->GetPageRouterManager();
+    CHECK_NULL_RETURN(pageRouterManager, nullptr);
+    pageNode = pageRouterManager->GetCurrentPageNode();
+    CHECK_NULL_RETURN(pageNode, nullptr);
+  }
+  return pageNode->GetPattern<NG::PagePattern>();
 }
 } // namespace
 
-void AnimatorModelNG::Create(const std::string& animatorId)
-{
-    auto page = GetCurrentPage();
-    CHECK_NULL_VOID(page);
-    auto animatorInfo = page->GetJsAnimator(animatorId);
-    if (!animatorInfo) {
-        animatorInfo = AceType::MakeRefPtr<AnimatorInfo>();
-        TAG_LOGI(AceLogTag::ACE_ANIMATION,
-            "create animator component, id:%{public}s, pageUrl:%{public}s, pagePattern:%{public}p", animatorId.c_str(),
-            page->GetPageUrl().c_str(), AceType::RawPtr(page));
-        auto animator = CREATE_ANIMATOR(animatorId.c_str());
-        animatorInfo->SetAnimator(animator);
-        page->AddJsAnimator(animatorId, animatorInfo);
-    }
+void AnimatorModelNG::Create(const std::string &animatorId) {
+  auto page = GetCurrentPage();
+  CHECK_NULL_VOID(page);
+  auto animatorInfo = page->GetJsAnimator(animatorId);
+  if (!animatorInfo) {
+    animatorInfo = AceType::MakeRefPtr<AnimatorInfo>();
+    TAG_LOGI(AceLogTag::ACE_ANIMATION,
+             "create animator component, id:%{public}s, pageUrl:%{public}s, "
+             "pagePattern:%{public}p",
+             animatorId.c_str(), page->GetPageUrl().c_str(),
+             AceType::RawPtr(page));
+    auto animator = CREATE_ANIMATOR(animatorId.c_str());
+    animatorInfo->SetAnimator(animator);
+    page->AddJsAnimator(animatorId, animatorInfo);
+  }
 }
 
-RefPtr<AnimatorInfo> AnimatorModelNG::GetAnimatorInfo(const std::string& animatorId)
-{
-    auto page = GetCurrentPage();
-    if (!page) {
-        TAG_LOGW(AceLogTag::ACE_ANIMATION, "look for animator component, but current page is null, id:%{public}s",
-            animatorId.c_str());
-        return nullptr;
-    }
-    auto animatorInfo = page->GetJsAnimator(animatorId);
-    if (!animatorInfo) {
-        TAG_LOGW(AceLogTag::ACE_ANIMATION,
-            "cannot find animator component in current page, id:%{public}s, pageUrl:%{public}s, pagePattern:%{public}p",
-            animatorId.c_str(), page->GetPageUrl().c_str(), AceType::RawPtr(page));
-    }
-    return animatorInfo;
+RefPtr<AnimatorInfo>
+AnimatorModelNG::GetAnimatorInfo(const std::string &animatorId) {
+  auto page = GetCurrentPage();
+  if (!page) {
+    TAG_LOGW(
+        AceLogTag::ACE_ANIMATION,
+        "look for animator component, but current page is null, id:%{public}s",
+        animatorId.c_str());
+    return nullptr;
+  }
+  auto animatorInfo = page->GetJsAnimator(animatorId);
+  if (!animatorInfo) {
+    TAG_LOGW(AceLogTag::ACE_ANIMATION,
+             "cannot find animator component in current page, id:%{public}s, "
+             "pageUrl:%{public}s, pagePattern:%{public}p",
+             animatorId.c_str(), page->GetPageUrl().c_str(),
+             AceType::RawPtr(page));
+  }
+  return animatorInfo;
 }
 } // namespace OHOS::Ace::Framework

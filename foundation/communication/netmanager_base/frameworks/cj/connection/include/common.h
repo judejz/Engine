@@ -28,67 +28,67 @@
 
 EXTERN_C_START
 struct CNetCapabilities {
-    int64_t bearedTypeSize;
-    int64_t networkCapSize;
-    uint32_t linkUpBandwidthKbps;
-    uint32_t linkDownBandwidthKbps;
-    int32_t *bearerTypes;
-    int32_t *networkCap;
+  int64_t bearedTypeSize;
+  int64_t networkCapSize;
+  uint32_t linkUpBandwidthKbps;
+  uint32_t linkDownBandwidthKbps;
+  int32_t *bearerTypes;
+  int32_t *networkCap;
 };
 
 struct CNetAddress {
-    char *address;
-    uint32_t family;
-    uint16_t port;
+  char *address;
+  uint32_t family;
+  uint16_t port;
 };
 
 struct RetNetAddressArr {
-    int32_t code;
-    int64_t size;
-    CNetAddress *data;
+  int32_t code;
+  int64_t size;
+  CNetAddress *data;
 };
 
 struct CLinkAddress {
-    CNetAddress address;
-    int32_t prefixLength;
+  CNetAddress address;
+  int32_t prefixLength;
 };
 
 struct CRouteInfo {
-    char *interfaceName;
-    CLinkAddress destination;
-    CNetAddress gateway;
-    bool hasGateway;
-    bool isDefaultRoute;
+  char *interfaceName;
+  CLinkAddress destination;
+  CNetAddress gateway;
+  bool hasGateway;
+  bool isDefaultRoute;
 };
 
 struct CConnectionProperties {
-    char *interfaceName;
-    char *domains;
-    int64_t linkAddressSize;
-    int64_t dnsSize;
-    int64_t routeSize;
-    uint16_t mtu;
-    CLinkAddress *linkAddresses;
-    CNetAddress *dnses;
-    CRouteInfo *routes;
+  char *interfaceName;
+  char *domains;
+  int64_t linkAddressSize;
+  int64_t dnsSize;
+  int64_t routeSize;
+  uint16_t mtu;
+  CLinkAddress *linkAddresses;
+  CNetAddress *dnses;
+  CRouteInfo *routes;
 };
 
 struct CNetSpecifier {
-    CNetCapabilities netCapabilities;
-    char *bearerPrivateIdentifier;
-    bool hasSpecifier;
+  CNetCapabilities netCapabilities;
+  char *bearerPrivateIdentifier;
+  bool hasSpecifier;
 };
 
 struct CHttpProxy {
-    char *host;
-    uint16_t port;
-    char **exclusionList;
-    int64_t exclusionListSize;
+  char *host;
+  uint16_t port;
+  char **exclusionList;
+  int64_t exclusionListSize;
 };
 
 struct CNetCapabilityInfo {
-    int32_t netHandle;
-    CNetCapabilities netCap;
+  int32_t netHandle;
+  CNetCapabilities netCap;
 };
 EXTERN_C_END
 

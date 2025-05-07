@@ -25,40 +25,37 @@ using namespace testing::ext;
 namespace OHOS::Ace {
 class ExtensionCustomNodeTestNg : public testing::Test {
 public:
-    static void SetUpTestSuite()
-    {
-        NG::MockPipelineContext::SetUp();
-    }
-    static void TearDownTestSuite()
-    {
-        NG::MockPipelineContext::TearDown();
-    }
+  static void SetUpTestSuite() { NG::MockPipelineContext::SetUp(); }
+  static void TearDownTestSuite() { NG::MockPipelineContext::TearDown(); }
 };
 
 /**
  * @tc.name: ExtensionCustomNodeTestNg001
- * @tc.desc: test ExtensionCustomNode SetMeasureCallback, SetLayoutCallback, OnMeasure and OnLayout
+ * @tc.desc: test ExtensionCustomNode SetMeasureCallback, SetLayoutCallback,
+ * OnMeasure and OnLayout
  * @tc.type: FUNC
  */
-HWTEST_F(ExtensionCustomNodeTestNg, ExtensionCustomNodeTestNg001, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     */
-    auto customNode = AceType::MakeRefPtr<NG::ExtensionCustomNode>();
-    auto param = NG::LayoutConstraintF();
-    param.minSize = NG::SizeF(50, 50);
-    param.maxSize = NG::SizeF(100, 100);
-    param.percentReference = NG::SizeF(100, 100);
-    auto extensionLayoutConstraint = NG::ExtensionLayoutConstraint::Create(param);
+HWTEST_F(ExtensionCustomNodeTestNg, ExtensionCustomNodeTestNg001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   */
+  auto customNode = AceType::MakeRefPtr<NG::ExtensionCustomNode>();
+  auto param = NG::LayoutConstraintF();
+  param.minSize = NG::SizeF(50, 50);
+  param.maxSize = NG::SizeF(100, 100);
+  param.percentReference = NG::SizeF(100, 100);
+  auto extensionLayoutConstraint = NG::ExtensionLayoutConstraint::Create(param);
 
-    /**
-     * @tc.steps2: Call the function SetMeasureCallback, SetLayoutCallback, OnMeasure and OnLayout.
-     * @tc.expected: The function is run ok.
-     */
-    customNode->SetMeasureCallback([](NG::LayoutConstraintF& layoutConstraint)->void {});
-    customNode->SetLayoutCallback([](NG::OffsetF& position)->void {});
-    customNode->OnMeasure(extensionLayoutConstraint);
-    customNode->OnLayout(100, 100, 10, 10);
+  /**
+   * @tc.steps2: Call the function SetMeasureCallback, SetLayoutCallback,
+   * OnMeasure and OnLayout.
+   * @tc.expected: The function is run ok.
+   */
+  customNode->SetMeasureCallback(
+      [](NG::LayoutConstraintF &layoutConstraint) -> void {});
+  customNode->SetLayoutCallback([](NG::OffsetF &position) -> void {});
+  customNode->OnMeasure(extensionLayoutConstraint);
+  customNode->OnLayout(100, 100, 10, 10);
 }
 } // namespace OHOS::Ace

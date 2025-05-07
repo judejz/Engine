@@ -19,8 +19,8 @@
 #include <functional>
 #include <vector>
 
-#include <event_handler.h>
 #include "vsync_receiver.h"
+#include <event_handler.h>
 
 #include "platform/drawing/rs_vsync_client.h"
 
@@ -28,22 +28,22 @@ namespace OHOS {
 namespace Rosen {
 class RSVsyncClientOhos : public RSVsyncClient {
 public:
-    explicit RSVsyncClientOhos();
-    ~RSVsyncClientOhos() override = default;
+  explicit RSVsyncClientOhos();
+  ~RSVsyncClientOhos() override = default;
 
-    void RequestNextVsync() override;
-    void SetVsyncCallback(VsyncCallback callback) override;
+  void RequestNextVsync() override;
+  void SetVsyncCallback(VsyncCallback callback) override;
 
 private:
-    static void OnVsync(int64_t nanoTimestamp, int64_t frameCount, void* client);
+  static void OnVsync(int64_t nanoTimestamp, int64_t frameCount, void *client);
 
-    void VsyncCallback(int64_t nanoTimestamp, int64_t frameCount);
+  void VsyncCallback(int64_t nanoTimestamp, int64_t frameCount);
 
-    std::atomic_bool requestFlag_ = false;
-    std::shared_ptr<AppExecFwk::EventRunner> runner_ = nullptr;
-    std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
-    RSVsyncClient::VsyncCallback vsyncCallback_ = nullptr;
-    std::shared_ptr<VSyncReceiver> receiver_ = nullptr;
+  std::atomic_bool requestFlag_ = false;
+  std::shared_ptr<AppExecFwk::EventRunner> runner_ = nullptr;
+  std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
+  RSVsyncClient::VsyncCallback vsyncCallback_ = nullptr;
+  std::shared_ptr<VSyncReceiver> receiver_ = nullptr;
 };
 } // namespace Rosen
 } // namespace OHOS

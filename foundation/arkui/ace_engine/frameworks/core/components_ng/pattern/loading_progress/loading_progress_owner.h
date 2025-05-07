@@ -19,10 +19,7 @@
 #include <stdint.h>
 
 namespace OHOS::Ace {
-enum class LoadingProgressOwner : int32_t {
-    SELF = 0,
-    REFRESH = 1
-};
+enum class LoadingProgressOwner : int32_t { SELF = 0, REFRESH = 1 };
 } // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PROGRESS_LOADING_PROGRESS_OWNER_H

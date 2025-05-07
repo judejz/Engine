@@ -22,24 +22,23 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT CalendarControllerNg : public AceType {
-    DECLARE_ACE_TYPE(CalendarControllerNg, AceType);
+  DECLARE_ACE_TYPE(CalendarControllerNg, AceType);
 
 public:
-    CalendarControllerNg() = default;
-    ~CalendarControllerNg() override = default;
+  CalendarControllerNg() = default;
+  ~CalendarControllerNg() override = default;
 
-    void SetCalendarPattern(const WeakPtr<Pattern>& pattern)
-    {
-        pattern_ = pattern;
-    }
+  void SetCalendarPattern(const WeakPtr<Pattern> &pattern) {
+    pattern_ = pattern;
+  }
 
-    void BackToToday();
-    void GoTo(int32_t year, int32_t month, int32_t day);
+  void BackToToday();
+  void GoTo(int32_t year, int32_t month, int32_t day);
 
 private:
-    WeakPtr<Pattern> pattern_;
+  WeakPtr<Pattern> pattern_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(CalendarControllerNg);
+  ACE_DISALLOW_COPY_AND_MOVE(CalendarControllerNg);
 };
 
 } // namespace OHOS::Ace::NG

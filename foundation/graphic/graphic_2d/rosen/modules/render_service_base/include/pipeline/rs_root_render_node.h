@@ -28,60 +28,55 @@ class RSSurface;
 class RSDirtyRegionManager;
 class RSB_EXPORT RSRootRenderNode : public RSCanvasRenderNode {
 public:
-    static inline constexpr RSRenderNodeType Type = RSRenderNodeType::ROOT_NODE;
-    RSRenderNodeType GetType() const override
-    {
-        return Type;
-    }
+  static inline constexpr RSRenderNodeType Type = RSRenderNodeType::ROOT_NODE;
+  RSRenderNodeType GetType() const override { return Type; }
 
-    ~RSRootRenderNode() override;
+  ~RSRootRenderNode() override;
 
-    virtual void QuickPrepare(const std::shared_ptr<RSNodeVisitor>& visitor) override;
-    virtual void Prepare(const std::shared_ptr<RSNodeVisitor>& visitor) override;
-    virtual void Process(const std::shared_ptr<RSNodeVisitor>& visitor) override;
+  virtual void
+  QuickPrepare(const std::shared_ptr<RSNodeVisitor> &visitor) override;
+  virtual void Prepare(const std::shared_ptr<RSNodeVisitor> &visitor) override;
+  virtual void Process(const std::shared_ptr<RSNodeVisitor> &visitor) override;
 
-    void AttachRSSurfaceNode(NodeId SurfaceNodeId);
+  void AttachRSSurfaceNode(NodeId SurfaceNodeId);
 
-    std::shared_ptr<RSDirtyRegionManager> GetDirtyManager() const;
+  std::shared_ptr<RSDirtyRegionManager> GetDirtyManager() const;
 #ifdef NEW_RENDER_CONTEXT
-    std::shared_ptr<RSRenderSurface> GetSurface();
+  std::shared_ptr<RSRenderSurface> GetSurface();
 #else
-    std::shared_ptr<RSSurface> GetSurface();
+  std::shared_ptr<RSSurface> GetSurface();
 #endif
-    NodeId GetRSSurfaceNodeId();
-    float GetSuggestedBufferWidth() const;
-    float GetSuggestedBufferHeight() const;
-    void UpdateSuggestedBufferSize(float width, float height);
-    void SetEnableRender(bool enableRender)
-    {
-        if (enableRender_ != enableRender) {
-            enableRender_ = enableRender;
-            SetContentDirty();
-        }
+  NodeId GetRSSurfaceNodeId();
+  float GetSuggestedBufferWidth() const;
+  float GetSuggestedBufferHeight() const;
+  void UpdateSuggestedBufferSize(float width, float height);
+  void SetEnableRender(bool enableRender) {
+    if (enableRender_ != enableRender) {
+      enableRender_ = enableRender;
+      SetContentDirty();
     }
+  }
 
-    bool GetEnableRender() const
-    {
-        return enableRender_;
-    }
+  bool GetEnableRender() const { return enableRender_; }
 
 private:
-    explicit RSRootRenderNode(NodeId id, const std::weak_ptr<RSContext>& context = {},
-        bool isTextureExportNode = false);
-    std::shared_ptr<RSDirtyRegionManager> dirtyManager_ = nullptr;
+  explicit RSRootRenderNode(NodeId id,
+                            const std::weak_ptr<RSContext> &context = {},
+                            bool isTextureExportNode = false);
+  std::shared_ptr<RSDirtyRegionManager> dirtyManager_ = nullptr;
 #ifdef NEW_RENDER_CONTEXT
-    std::shared_ptr<RSRenderSurface> rsSurface_ = nullptr;
+  std::shared_ptr<RSRenderSurface> rsSurface_ = nullptr;
 #else
-    std::shared_ptr<RSSurface> rsSurface_ = nullptr;
+  std::shared_ptr<RSSurface> rsSurface_ = nullptr;
 #endif
-    NodeId surfaceNodeId_ = 0;
-    bool enableRender_ = true;
-    float suggestedBufferWidth_ = 0.f;
-    float suggestedBufferHeight_ = 0.f;
+  NodeId surfaceNodeId_ = 0;
+  bool enableRender_ = true;
+  float suggestedBufferWidth_ = 0.f;
+  float suggestedBufferHeight_ = 0.f;
 
-    std::vector<NodeId> childSurfaceNodeIds_;
-    friend class RootNodeCommandHelper;
-    friend class RSRenderThreadVisitor;
+  std::vector<NodeId> childSurfaceNodeIds_;
+  friend class RootNodeCommandHelper;
+  friend class RSRenderThreadVisitor;
 };
 } // namespace Rosen
 } // namespace OHOS

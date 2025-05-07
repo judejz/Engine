@@ -24,59 +24,53 @@ namespace OHOS::Ace::NG {
 class DatePickerColumnPattern;
 
 class TossAnimationController : public virtual AceType {
-    DECLARE_ACE_TYPE(TossAnimationController, AceType);
+  DECLARE_ACE_TYPE(TossAnimationController, AceType);
 
 public:
-    TossAnimationController() = default;
-    ~TossAnimationController() = default;
+  TossAnimationController() = default;
+  ~TossAnimationController() = default;
 
-    void SetColumn(const WeakPtr<DatePickerColumnPattern>& value)
-    {
-        column_ = value;
-    }
+  void SetColumn(const WeakPtr<DatePickerColumnPattern> &value) {
+    column_ = value;
+  }
 
-    void SetPipelineContext(const WeakPtr<PipelineContext>& pipeline)
-    {
-        pipeline_ = pipeline;
-    }
+  void SetPipelineContext(const WeakPtr<PipelineContext> &pipeline) {
+    pipeline_ = pipeline;
+  }
 
-    void SetStart(double y);
+  void SetStart(double y);
 
-    void SetEnd(double y);
+  void SetEnd(double y);
 
-    bool Play();
+  bool Play();
 
-    RefPtr<NodeAnimatablePropertyFloat> GetTossNodeAnimation()
-    {
-        return property_;
-    }
+  RefPtr<NodeAnimatablePropertyFloat> GetTossNodeAnimation() {
+    return property_;
+  }
 
-    void StartSpringMotion();
+  void StartSpringMotion();
 
-    RefPtr<Curve> UpdatePlayAnimationValue();
+  RefPtr<Curve> UpdatePlayAnimationValue();
 
-    void StopTossAnimation();
+  void StopTossAnimation();
 
-    double GetTossEndPosition()
-    {
-        return end_;
-    }
+  double GetTossEndPosition() { return end_; }
 
 private:
-    double GetCurrentTime() const;
-    void CreatePropertyCallback();
+  double GetCurrentTime() const;
+  void CreatePropertyCallback();
 
-    double yStart_ = 0.0;
-    double yEnd_ = 0.0;
-    double timeStart_ = 0.0;
-    double timeEnd_ = 0.0;
-    double speed_ = 0.0;
-    int32_t showCount_ = 0;
-    double end_ = 0.0;
-    WeakPtr<DatePickerColumnPattern> column_;
-    WeakPtr<PipelineContext> pipeline_;
+  double yStart_ = 0.0;
+  double yEnd_ = 0.0;
+  double timeStart_ = 0.0;
+  double timeEnd_ = 0.0;
+  double speed_ = 0.0;
+  int32_t showCount_ = 0;
+  double end_ = 0.0;
+  WeakPtr<DatePickerColumnPattern> column_;
+  WeakPtr<PipelineContext> pipeline_;
 
-    RefPtr<NodeAnimatablePropertyFloat> property_;
+  RefPtr<NodeAnimatablePropertyFloat> property_;
 };
 } // namespace OHOS::Ace::NG
 

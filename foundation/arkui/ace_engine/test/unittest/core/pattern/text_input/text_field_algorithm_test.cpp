@@ -28,16 +28,16 @@ public:
  * @tc.desc: Test the function IsAdaptExceedLimit.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, IsAdaptExceedLimit, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    SizeF size(50.0f, 460.0f);
-    CreateTextField(DEFAULT_TEXT);
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    EXPECT_FALSE(textInputLayoutAlgorithm->IsAdaptExceedLimit(size));
+HWTEST_F(TextFieldAlgorithmTest, IsAdaptExceedLimit, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  SizeF size(50.0f, 460.0f);
+  CreateTextField(DEFAULT_TEXT);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  EXPECT_FALSE(textInputLayoutAlgorithm->IsAdaptExceedLimit(size));
 }
 
 /**
@@ -45,21 +45,24 @@ HWTEST_F(TextFieldAlgorithmTest, IsAdaptExceedLimit, TestSize.Level1)
  * @tc.desc: Test the function UpdateTextStyleTextOverflowAndWordBreak.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyleTextOverflowAndWordBreak001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    TextStyle textStyle;
-    textStyle.SetTextOverflow(OVERFLOW_DEFAULT);
-    textInputLayoutAlgorithm->UpdateTextStyleTextOverflowAndWordBreak(textStyle, true, true, layoutProperty_);
-    EXPECT_EQ(textStyle.GetTextOverflow(), TextOverflow::CLIP);
-    layoutProperty_->UpdateTextOverflow(OVERFLOW_ELLIPSIS);
-    textInputLayoutAlgorithm->UpdateTextStyleTextOverflowAndWordBreak(textStyle, true, true, layoutProperty_);
-    EXPECT_EQ(textStyle.GetTextOverflow(), OVERFLOW_ELLIPSIS);
+HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyleTextOverflowAndWordBreak001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  TextStyle textStyle;
+  textStyle.SetTextOverflow(OVERFLOW_DEFAULT);
+  textInputLayoutAlgorithm->UpdateTextStyleTextOverflowAndWordBreak(
+      textStyle, true, true, layoutProperty_);
+  EXPECT_EQ(textStyle.GetTextOverflow(), TextOverflow::CLIP);
+  layoutProperty_->UpdateTextOverflow(OVERFLOW_ELLIPSIS);
+  textInputLayoutAlgorithm->UpdateTextStyleTextOverflowAndWordBreak(
+      textStyle, true, true, layoutProperty_);
+  EXPECT_EQ(textStyle.GetTextOverflow(), OVERFLOW_ELLIPSIS);
 }
 
 /**
@@ -67,19 +70,21 @@ HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyleTextOverflowAndWordBreak001, Tes
  * @tc.desc: Test the function UpdateTextStyleTextOverflowAndWordBreak.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyleTextOverflowAndWordBreak002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    TextStyle textStyle;
-    textStyle.SetTextOverflow(OVERFLOW_ELLIPSIS);
-    layoutProperty_->UpdateTextOverflow(OVERFLOW_DEFAULT);
-    textInputLayoutAlgorithm->UpdateTextStyleTextOverflowAndWordBreak(textStyle, true, true, layoutProperty_);
-    EXPECT_EQ(textStyle.GetTextOverflow(), TextOverflow::CLIP);
+HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyleTextOverflowAndWordBreak002,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  TextStyle textStyle;
+  textStyle.SetTextOverflow(OVERFLOW_ELLIPSIS);
+  layoutProperty_->UpdateTextOverflow(OVERFLOW_DEFAULT);
+  textInputLayoutAlgorithm->UpdateTextStyleTextOverflowAndWordBreak(
+      textStyle, true, true, layoutProperty_);
+  EXPECT_EQ(textStyle.GetTextOverflow(), TextOverflow::CLIP);
 }
 
 /**
@@ -87,20 +92,22 @@ HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyleTextOverflowAndWordBreak002, Tes
  * @tc.desc: Test the function UpdateTextStyleTextOverflowAndWordBreak.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyleTextOverflowAndWordBreak003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    TextStyle textStyle;
-    textStyle.SetTextOverflow(OVERFLOW_MARQUEE);
-    layoutProperty_->UpdateWordBreak(WORDBREAK_ALL);
-    layoutProperty_->UpdateTextOverflow(OVERFLOW_DEFAULT);
-    textInputLayoutAlgorithm->UpdateTextStyleTextOverflowAndWordBreak(textStyle, true, true, layoutProperty_);
-    EXPECT_EQ(textStyle.GetWordBreak(), WORDBREAK_ALL);
+HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyleTextOverflowAndWordBreak003,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  TextStyle textStyle;
+  textStyle.SetTextOverflow(OVERFLOW_MARQUEE);
+  layoutProperty_->UpdateWordBreak(WORDBREAK_ALL);
+  layoutProperty_->UpdateTextOverflow(OVERFLOW_DEFAULT);
+  textInputLayoutAlgorithm->UpdateTextStyleTextOverflowAndWordBreak(
+      textStyle, true, true, layoutProperty_);
+  EXPECT_EQ(textStyle.GetWordBreak(), WORDBREAK_ALL);
 }
 
 /**
@@ -108,19 +115,21 @@ HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyleTextOverflowAndWordBreak003, Tes
  * @tc.desc: Test the function UpdateTextStyleTextOverflowAndWordBreak.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyleTextOverflowAndWordBreak004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    TextStyle textStyle;
-    textStyle.SetTextOverflow(OVERFLOW_MARQUEE);
-    layoutProperty_->UpdateTextOverflow(OVERFLOW_DEFAULT);
-    textInputLayoutAlgorithm->UpdateTextStyleTextOverflowAndWordBreak(textStyle, false, true, layoutProperty_);
-    EXPECT_EQ(textStyle.GetTextOverflow(), OVERFLOW_ELLIPSIS);
+HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyleTextOverflowAndWordBreak004,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  TextStyle textStyle;
+  textStyle.SetTextOverflow(OVERFLOW_MARQUEE);
+  layoutProperty_->UpdateTextOverflow(OVERFLOW_DEFAULT);
+  textInputLayoutAlgorithm->UpdateTextStyleTextOverflowAndWordBreak(
+      textStyle, false, true, layoutProperty_);
+  EXPECT_EQ(textStyle.GetTextOverflow(), OVERFLOW_ELLIPSIS);
 }
 
 /**
@@ -128,18 +137,20 @@ HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyleTextOverflowAndWordBreak004, Tes
  * @tc.desc: Test the function UpdateTextStyleTextOverflowAndWordBreak.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyleTextOverflowAndWordBreak005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    TextStyle textStyle;
-    textStyle.SetTextOverflow(OVERFLOW_MARQUEE);
-    textInputLayoutAlgorithm->UpdateTextStyleTextOverflowAndWordBreak(textStyle, false, true, layoutProperty_);
-    EXPECT_EQ(textStyle.GetTextOverflow(), OVERFLOW_ELLIPSIS);
+HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyleTextOverflowAndWordBreak005,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  TextStyle textStyle;
+  textStyle.SetTextOverflow(OVERFLOW_MARQUEE);
+  textInputLayoutAlgorithm->UpdateTextStyleTextOverflowAndWordBreak(
+      textStyle, false, true, layoutProperty_);
+  EXPECT_EQ(textStyle.GetTextOverflow(), OVERFLOW_ELLIPSIS);
 }
 
 /**
@@ -147,18 +158,20 @@ HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyleTextOverflowAndWordBreak005, Tes
  * @tc.desc: Test the function UpdateTextStyleTextOverflowAndWordBreak.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyleTextOverflowAndWordBreak006, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    TextStyle textStyle;
-    textStyle.SetTextOverflow(OVERFLOW_MARQUEE);
-    textInputLayoutAlgorithm->UpdateTextStyleTextOverflowAndWordBreak(textStyle, true, true, layoutProperty_);
-    EXPECT_EQ(textStyle.GetTextOverflow(), TextOverflow::CLIP);
+HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyleTextOverflowAndWordBreak006,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  TextStyle textStyle;
+  textStyle.SetTextOverflow(OVERFLOW_MARQUEE);
+  textInputLayoutAlgorithm->UpdateTextStyleTextOverflowAndWordBreak(
+      textStyle, true, true, layoutProperty_);
+  EXPECT_EQ(textStyle.GetTextOverflow(), TextOverflow::CLIP);
 }
 
 /**
@@ -166,20 +179,22 @@ HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyleTextOverflowAndWordBreak006, Tes
  * @tc.desc: Test the function UpdateTextStyle.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyle001, TestSize.Level1)
-{
-    CreateTextField(DEFAULT_TEXT);
-    auto pipeline = frameNode_->GetContext();
-    auto textFieldTheme = pipeline->GetTheme<TextFieldTheme>();
-    pattern_->AddCounterNode();
-    FlushLayoutTask(frameNode_);
-    TextStyle textStyle;
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
-    textInputLayoutAlgorithm -> UpdateTextStyleMore(frameNode_, layoutProperty_, textFieldTheme, textStyle, true);
-    textInputLayoutAlgorithm -> UpdateTextStyle(frameNode_, layoutProperty_, textFieldTheme, textStyle, true);
+HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyle001, TestSize.Level1) {
+  CreateTextField(DEFAULT_TEXT);
+  auto pipeline = frameNode_->GetContext();
+  auto textFieldTheme = pipeline->GetTheme<TextFieldTheme>();
+  pattern_->AddCounterNode();
+  FlushLayoutTask(frameNode_);
+  TextStyle textStyle;
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
+  textInputLayoutAlgorithm->UpdateTextStyleMore(
+      frameNode_, layoutProperty_, textFieldTheme, textStyle, true);
+  textInputLayoutAlgorithm->UpdateTextStyle(frameNode_, layoutProperty_,
+                                            textFieldTheme, textStyle, true);
 }
 
 /**
@@ -187,22 +202,23 @@ HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyle001, TestSize.Level1)
  * @tc.desc: Test the function UpdateTextStyle.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyle002, TestSize.Level1)
-{
-    CreateTextField(DEFAULT_TEXT);
-    auto pipeline = frameNode_->GetContext();
-    auto textFieldTheme = pipeline->GetTheme<TextFieldTheme>();
-    pattern_->AddCounterNode();
-    FlushLayoutTask(frameNode_);
-    TextStyle textStyle;
-    auto renderContext = frameNode_->GetRenderContext();
-    ASSERT_NE(renderContext, nullptr);
-    renderContext->UpdateForegroundColorStrategy(ForegroundColorStrategy::INVERT);
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
-    textInputLayoutAlgorithm -> UpdateTextStyle(frameNode_, layoutProperty_, textFieldTheme, textStyle, false);
+HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyle002, TestSize.Level1) {
+  CreateTextField(DEFAULT_TEXT);
+  auto pipeline = frameNode_->GetContext();
+  auto textFieldTheme = pipeline->GetTheme<TextFieldTheme>();
+  pattern_->AddCounterNode();
+  FlushLayoutTask(frameNode_);
+  TextStyle textStyle;
+  auto renderContext = frameNode_->GetRenderContext();
+  ASSERT_NE(renderContext, nullptr);
+  renderContext->UpdateForegroundColorStrategy(ForegroundColorStrategy::INVERT);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
+  textInputLayoutAlgorithm->UpdateTextStyle(frameNode_, layoutProperty_,
+                                            textFieldTheme, textStyle, false);
 }
 
 /**
@@ -210,20 +226,20 @@ HWTEST_F(TextFieldAlgorithmTest, UpdateTextStyle002, TestSize.Level1)
  * @tc.desc: Test the function UpdatePlaceholderTextStyle.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, UpdatePlaceholderTextStyle, TestSize.Level1)
-{
-    CreateTextField(DEFAULT_TEXT);
-    auto pipeline = frameNode_->GetContext();
-    auto textFieldTheme = pipeline->GetTheme<TextFieldTheme>();
-    pattern_->AddCounterNode();
-    FlushLayoutTask(frameNode_);
-    TextStyle textStyle;
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
-    textInputLayoutAlgorithm -> UpdatePlaceholderTextStyle(
-        frameNode_, layoutProperty_, textFieldTheme, textStyle, true);
+HWTEST_F(TextFieldAlgorithmTest, UpdatePlaceholderTextStyle, TestSize.Level1) {
+  CreateTextField(DEFAULT_TEXT);
+  auto pipeline = frameNode_->GetContext();
+  auto textFieldTheme = pipeline->GetTheme<TextFieldTheme>();
+  pattern_->AddCounterNode();
+  FlushLayoutTask(frameNode_);
+  TextStyle textStyle;
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
+  textInputLayoutAlgorithm->UpdatePlaceholderTextStyle(
+      frameNode_, layoutProperty_, textFieldTheme, textStyle, true);
 }
 
 /**
@@ -231,23 +247,24 @@ HWTEST_F(TextFieldAlgorithmTest, UpdatePlaceholderTextStyle, TestSize.Level1)
  * @tc.desc: Test the function UpdateCounterNode.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, UpdateCounterNode, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    pattern_->AddCounterNode();
-    FlushLayoutTask(frameNode_);
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
-    LayoutConstraintF layoutConstraint;
-    layoutProperty_->UpdateTextAlign(TextAlign::END);
-    textInputLayoutAlgorithm->UpdateCounterNode(50, 460, layoutConstraint, &layoutWrapper);
-    FlushLayoutTask(frameNode_);
-    EXPECT_EQ(layoutProperty_->GetTextAlign(), TextAlign::END);
+HWTEST_F(TextFieldAlgorithmTest, UpdateCounterNode, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  pattern_->AddCounterNode();
+  FlushLayoutTask(frameNode_);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
+  LayoutConstraintF layoutConstraint;
+  layoutProperty_->UpdateTextAlign(TextAlign::END);
+  textInputLayoutAlgorithm->UpdateCounterNode(50, 460, layoutConstraint,
+                                              &layoutWrapper);
+  FlushLayoutTask(frameNode_);
+  EXPECT_EQ(layoutProperty_->GetTextAlign(), TextAlign::END);
 }
 
 /**
@@ -255,23 +272,23 @@ HWTEST_F(TextFieldAlgorithmTest, UpdateCounterNode, TestSize.Level1)
  * @tc.desc: Test the function CounterLayout.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, CounterLayout001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    pattern_->AddCounterNode();
-    FlushLayoutTask(frameNode_);
+HWTEST_F(TextFieldAlgorithmTest, CounterLayout001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  pattern_->AddCounterNode();
+  FlushLayoutTask(frameNode_);
 
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
-    layoutWrapper.GetGeometryNode()->SetContentSize({ 40.0f, 40.0f });
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
+  layoutWrapper.GetGeometryNode()->SetContentSize({40.0f, 40.0f});
 
-    textInputLayoutAlgorithm->CounterLayout(&layoutWrapper);
-    EXPECT_FALSE(pattern_->IsTextArea());
+  textInputLayoutAlgorithm->CounterLayout(&layoutWrapper);
+  EXPECT_FALSE(pattern_->IsTextArea());
 }
 
 /**
@@ -279,24 +296,24 @@ HWTEST_F(TextFieldAlgorithmTest, CounterLayout001, TestSize.Level1)
  * @tc.desc: Test the function CounterLayout.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, CounterLayout002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetShowPasswordIcon(false);
-    });
-    pattern_->AddCounterNode();
-    FlushLayoutTask(frameNode_);
+HWTEST_F(TextFieldAlgorithmTest, CounterLayout002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
+    model.SetShowPasswordIcon(false);
+  });
+  pattern_->AddCounterNode();
+  FlushLayoutTask(frameNode_);
 
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
 
-    textInputLayoutAlgorithm->CounterLayout(&layoutWrapper);
-    EXPECT_FALSE(pattern_->IsTextArea());
+  textInputLayoutAlgorithm->CounterLayout(&layoutWrapper);
+  EXPECT_FALSE(pattern_->IsTextArea());
 }
 
 /**
@@ -304,26 +321,26 @@ HWTEST_F(TextFieldAlgorithmTest, CounterLayout002, TestSize.Level1)
  * @tc.desc: Test the function CounterLayout.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, CounterLayout003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetShowPasswordIcon(false);
-    });
-    pattern_->AddCounterNode();
-    layoutProperty_->UpdateLayoutDirection(TextDirection::RTL);
-    FlushLayoutTask(frameNode_);
+HWTEST_F(TextFieldAlgorithmTest, CounterLayout003, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
+    model.SetShowPasswordIcon(false);
+  });
+  pattern_->AddCounterNode();
+  layoutProperty_->UpdateLayoutDirection(TextDirection::RTL);
+  FlushLayoutTask(frameNode_);
 
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
-    layoutWrapper.GetGeometryNode()->SetContentSize({ 40.0f, 40.0f });
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
+  layoutWrapper.GetGeometryNode()->SetContentSize({40.0f, 40.0f});
 
-    textInputLayoutAlgorithm->CounterLayout(&layoutWrapper);
-    EXPECT_FALSE(pattern_->IsTextArea());
+  textInputLayoutAlgorithm->CounterLayout(&layoutWrapper);
+  EXPECT_FALSE(pattern_->IsTextArea());
 }
 
 /**
@@ -331,23 +348,24 @@ HWTEST_F(TextFieldAlgorithmTest, CounterLayout003, TestSize.Level1)
  * @tc.desc: Test the function HandleTextArea
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, HandleTextArea001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    pattern_->AddCounterNode();
-    FlushLayoutTask(frameNode_);
+HWTEST_F(TextFieldAlgorithmTest, HandleTextArea001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  pattern_->AddCounterNode();
+  FlushLayoutTask(frameNode_);
 
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
-    layoutWrapper.GetGeometryNode()->SetContentSize({ 40.0f, 40.0f });
-    RefPtr<LayoutWrapper> counterNode = pattern_->GetCounterNode().Upgrade();
-    float countX = 0;
-    textInputLayoutAlgorithm -> HandleTextArea(&layoutWrapper, counterNode, pattern_, true, countX);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
+  layoutWrapper.GetGeometryNode()->SetContentSize({40.0f, 40.0f});
+  RefPtr<LayoutWrapper> counterNode = pattern_->GetCounterNode().Upgrade();
+  float countX = 0;
+  textInputLayoutAlgorithm->HandleTextArea(&layoutWrapper, counterNode,
+                                           pattern_, true, countX);
 }
 
 /**
@@ -355,23 +373,24 @@ HWTEST_F(TextFieldAlgorithmTest, HandleTextArea001, TestSize.Level1)
  * @tc.desc: Test the function HandleTextArea
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, HandleTextArea002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    pattern_->AddCounterNode();
-    FlushLayoutTask(frameNode_);
+HWTEST_F(TextFieldAlgorithmTest, HandleTextArea002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  pattern_->AddCounterNode();
+  FlushLayoutTask(frameNode_);
 
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
-    layoutWrapper.GetGeometryNode()->SetContentSize({ 40.0f, 40.0f });
-    RefPtr<LayoutWrapper> counterNode = pattern_->GetCounterNode().Upgrade();
-    float countX = 0;
-    textInputLayoutAlgorithm -> HandleTextArea(&layoutWrapper, counterNode, pattern_, false, countX);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
+  layoutWrapper.GetGeometryNode()->SetContentSize({40.0f, 40.0f});
+  RefPtr<LayoutWrapper> counterNode = pattern_->GetCounterNode().Upgrade();
+  float countX = 0;
+  textInputLayoutAlgorithm->HandleTextArea(&layoutWrapper, counterNode,
+                                           pattern_, false, countX);
 }
 
 /**
@@ -379,21 +398,22 @@ HWTEST_F(TextFieldAlgorithmTest, HandleTextArea002, TestSize.Level1)
  * @tc.desc: Test the function CounterNodeMeasure.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, CounterNodeMeasure, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetShowCounterBorder(true);
-        model.SetShowPasswordIcon(false);
-    });
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
-    textInputLayoutAlgorithm->UpdateUnitLayout(&layoutWrapper);
-    EXPECT_EQ(textInputLayoutAlgorithm->CounterNodeMeasure(1.0f, &layoutWrapper), 0.0);
+HWTEST_F(TextFieldAlgorithmTest, CounterNodeMeasure, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
+    model.SetShowCounterBorder(true);
+    model.SetShowPasswordIcon(false);
+  });
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
+  textInputLayoutAlgorithm->UpdateUnitLayout(&layoutWrapper);
+  EXPECT_EQ(textInputLayoutAlgorithm->CounterNodeMeasure(1.0f, &layoutWrapper),
+            0.0);
 }
 
 /**
@@ -401,18 +421,19 @@ HWTEST_F(TextFieldAlgorithmTest, CounterNodeMeasure, TestSize.Level1)
  * @tc.desc: Test the function CreateParagraph.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, CreateParagraph001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    std::vector<std::string> strVec = { "0", "1", "2" };
-    TextStyle textStyle;
-    textStyle.SetTextOverflow(OVERFLOW_ELLIPSIS);
-    textInputLayoutAlgorithm->CreateParagraph(textStyle, strVec, "content", true, true);
+HWTEST_F(TextFieldAlgorithmTest, CreateParagraph001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  std::vector<std::string> strVec = {"0", "1", "2"};
+  TextStyle textStyle;
+  textStyle.SetTextOverflow(OVERFLOW_ELLIPSIS);
+  textInputLayoutAlgorithm->CreateParagraph(textStyle, strVec, "content", true,
+                                            true);
 }
 
 /**
@@ -420,19 +441,20 @@ HWTEST_F(TextFieldAlgorithmTest, CreateParagraph001, TestSize.Level1)
  * @tc.desc: Test the function CreateParagraph.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, CreateParagraph002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    std::vector<std::string> strVec = { "0", "1", "2" };
-    TextStyle textStyle;
-    textStyle.SetTextAlign(TextAlign::LEFT);
-    textInputLayoutAlgorithm->CreateParagraph(textStyle, strVec, "content", false, false);
-    EXPECT_NE(textInputLayoutAlgorithm->paragraph_, nullptr);
+HWTEST_F(TextFieldAlgorithmTest, CreateParagraph002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  std::vector<std::string> strVec = {"0", "1", "2"};
+  TextStyle textStyle;
+  textStyle.SetTextAlign(TextAlign::LEFT);
+  textInputLayoutAlgorithm->CreateParagraph(textStyle, strVec, "content", false,
+                                            false);
+  EXPECT_NE(textInputLayoutAlgorithm->paragraph_, nullptr);
 }
 
 /**
@@ -440,20 +462,21 @@ HWTEST_F(TextFieldAlgorithmTest, CreateParagraph002, TestSize.Level1)
  * @tc.desc: Test the function CreateParagraph.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, CreateParagraph003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    std::vector<std::string> strVec = {"0", "1", "2"};
-    TextStyle textStyle;
-    textStyle.SetTextAlign(TextAlign::LEFT);
-    textStyle.SetMaxLines(1);
-    textInputLayoutAlgorithm->CreateParagraph(textStyle, strVec, "content", false, false);
-    textInputLayoutAlgorithm->GetTextFieldDefaultHeight();
+HWTEST_F(TextFieldAlgorithmTest, CreateParagraph003, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  std::vector<std::string> strVec = {"0", "1", "2"};
+  TextStyle textStyle;
+  textStyle.SetTextAlign(TextAlign::LEFT);
+  textStyle.SetMaxLines(1);
+  textInputLayoutAlgorithm->CreateParagraph(textStyle, strVec, "content", false,
+                                            false);
+  textInputLayoutAlgorithm->GetTextFieldDefaultHeight();
 }
 
 /**
@@ -461,26 +484,27 @@ HWTEST_F(TextFieldAlgorithmTest, CreateParagraph003, TestSize.Level1)
  * @tc.desc: Test the function AdaptInlineFocusFontSize.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, AdaptInlineFocusFontSize001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    TextStyle textStyle;
-    Dimension maxDimension(10);
-    textStyle.SetAdaptMaxFontSize(maxDimension);
-    Dimension minDimension(1);
-    textStyle.SetAdaptMinFontSize(minDimension);
-    textStyle.SetTextAlign(TextAlign::LEFT);
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
-    LayoutConstraintF layoutConstraint;
-    auto content = "content";
-    textInputLayoutAlgorithm->AdaptInlineFocusFontSize(textStyle, content, 1.0_px, layoutConstraint, &layoutWrapper);
-    EXPECT_EQ(content, "content");
+HWTEST_F(TextFieldAlgorithmTest, AdaptInlineFocusFontSize001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  TextStyle textStyle;
+  Dimension maxDimension(10);
+  textStyle.SetAdaptMaxFontSize(maxDimension);
+  Dimension minDimension(1);
+  textStyle.SetAdaptMinFontSize(minDimension);
+  textStyle.SetTextAlign(TextAlign::LEFT);
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
+  LayoutConstraintF layoutConstraint;
+  auto content = "content";
+  textInputLayoutAlgorithm->AdaptInlineFocusFontSize(
+      textStyle, content, 1.0_px, layoutConstraint, &layoutWrapper);
+  EXPECT_EQ(content, "content");
 }
 
 /**
@@ -488,26 +512,27 @@ HWTEST_F(TextFieldAlgorithmTest, AdaptInlineFocusFontSize001, TestSize.Level1)
  * @tc.desc: Test the function AdaptInlineFocusFontSize.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, AdaptInlineFocusFontSize002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    TextStyle textStyle;
-    Dimension maxDimension(0);
-    textStyle.SetAdaptMaxFontSize(maxDimension);
-    Dimension minDimension(0);
-    textStyle.SetAdaptMinFontSize(minDimension);
-    textStyle.SetTextAlign(TextAlign::LEFT);
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
-    LayoutConstraintF layoutConstraint;
-    auto content = "content";
-    textInputLayoutAlgorithm->AdaptInlineFocusFontSize(textStyle, content, 1.0_px, layoutConstraint, &layoutWrapper);
-    EXPECT_EQ(content, "content");
+HWTEST_F(TextFieldAlgorithmTest, AdaptInlineFocusFontSize002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  TextStyle textStyle;
+  Dimension maxDimension(0);
+  textStyle.SetAdaptMaxFontSize(maxDimension);
+  Dimension minDimension(0);
+  textStyle.SetAdaptMinFontSize(minDimension);
+  textStyle.SetTextAlign(TextAlign::LEFT);
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
+  LayoutConstraintF layoutConstraint;
+  auto content = "content";
+  textInputLayoutAlgorithm->AdaptInlineFocusFontSize(
+      textStyle, content, 1.0_px, layoutConstraint, &layoutWrapper);
+  EXPECT_EQ(content, "content");
 }
 
 /**
@@ -515,28 +540,29 @@ HWTEST_F(TextFieldAlgorithmTest, AdaptInlineFocusFontSize002, TestSize.Level1)
  * @tc.desc: Test the function AdaptInlineFocusFontSize.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, AdaptInlineFocusFontSize003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    TextStyle textStyle;
-    Dimension maxDimension(10);
-    textStyle.SetAdaptMaxFontSize(maxDimension);
-    Dimension minDimension(0);
-    textStyle.SetAdaptMinFontSize(minDimension);
-    textStyle.SetTextAlign(TextAlign::LEFT);
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
-    LayoutConstraintF layoutConstraint;
-    layoutConstraint.selfIdealSize.SetWidth(10);
-    layoutConstraint.selfIdealSize.SetHeight(10);
-    auto content = "content";
-    textInputLayoutAlgorithm->AdaptInlineFocusFontSize(textStyle, content, 1.0_px, layoutConstraint, &layoutWrapper);
-    EXPECT_EQ(content, "content");
+HWTEST_F(TextFieldAlgorithmTest, AdaptInlineFocusFontSize003, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  TextStyle textStyle;
+  Dimension maxDimension(10);
+  textStyle.SetAdaptMaxFontSize(maxDimension);
+  Dimension minDimension(0);
+  textStyle.SetAdaptMinFontSize(minDimension);
+  textStyle.SetTextAlign(TextAlign::LEFT);
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
+  LayoutConstraintF layoutConstraint;
+  layoutConstraint.selfIdealSize.SetWidth(10);
+  layoutConstraint.selfIdealSize.SetHeight(10);
+  auto content = "content";
+  textInputLayoutAlgorithm->AdaptInlineFocusFontSize(
+      textStyle, content, 1.0_px, layoutConstraint, &layoutWrapper);
+  EXPECT_EQ(content, "content");
 }
 
 /**
@@ -544,28 +570,29 @@ HWTEST_F(TextFieldAlgorithmTest, AdaptInlineFocusFontSize003, TestSize.Level1)
  * @tc.desc: Test the function AdaptInlineFocusFontSize.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, AdaptInlineFocusFontSize004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    TextStyle textStyle;
-    Dimension maxDimension(0);
-    textStyle.SetAdaptMaxFontSize(maxDimension);
-    Dimension minDimension(0);
-    textStyle.SetAdaptMinFontSize(minDimension);
-    textStyle.SetTextAlign(TextAlign::LEFT);
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
-    LayoutConstraintF layoutConstraint;
-    layoutConstraint.selfIdealSize.SetWidth(0);
-    layoutConstraint.selfIdealSize.SetHeight(0);
-    auto content = "content";
-    textInputLayoutAlgorithm->AdaptInlineFocusFontSize(textStyle, content, 1.0_px, layoutConstraint, &layoutWrapper);
-    EXPECT_EQ(content, "content");
+HWTEST_F(TextFieldAlgorithmTest, AdaptInlineFocusFontSize004, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  TextStyle textStyle;
+  Dimension maxDimension(0);
+  textStyle.SetAdaptMaxFontSize(maxDimension);
+  Dimension minDimension(0);
+  textStyle.SetAdaptMinFontSize(minDimension);
+  textStyle.SetTextAlign(TextAlign::LEFT);
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
+  LayoutConstraintF layoutConstraint;
+  layoutConstraint.selfIdealSize.SetWidth(0);
+  layoutConstraint.selfIdealSize.SetHeight(0);
+  auto content = "content";
+  textInputLayoutAlgorithm->AdaptInlineFocusFontSize(
+      textStyle, content, 1.0_px, layoutConstraint, &layoutWrapper);
+  EXPECT_EQ(content, "content");
 }
 
 /**
@@ -573,28 +600,30 @@ HWTEST_F(TextFieldAlgorithmTest, AdaptInlineFocusFontSize004, TestSize.Level1)
  * @tc.desc: Test the function AdaptInlineFocusMinFontSize.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, AdaptInlineFocusMinFontSize001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    TextStyle textStyle;
-    Dimension maxDimension(0);
-    textStyle.SetAdaptMaxFontSize(maxDimension);
-    Dimension minDimension(0);
-    textStyle.SetAdaptMinFontSize(minDimension);
-    textStyle.SetTextAlign(TextAlign::LEFT);
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
-    LayoutConstraintF layoutConstraint;
-    layoutConstraint.selfIdealSize.SetWidth(0);
-    layoutConstraint.selfIdealSize.SetHeight(0);
-    auto content = "content";
-    textInputLayoutAlgorithm->AdaptInlineFocusMinFontSize(textStyle, content, 1.0_px, layoutConstraint, &layoutWrapper);
-    EXPECT_EQ(content, "content");
+HWTEST_F(TextFieldAlgorithmTest, AdaptInlineFocusMinFontSize001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  TextStyle textStyle;
+  Dimension maxDimension(0);
+  textStyle.SetAdaptMaxFontSize(maxDimension);
+  Dimension minDimension(0);
+  textStyle.SetAdaptMinFontSize(minDimension);
+  textStyle.SetTextAlign(TextAlign::LEFT);
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
+  LayoutConstraintF layoutConstraint;
+  layoutConstraint.selfIdealSize.SetWidth(0);
+  layoutConstraint.selfIdealSize.SetHeight(0);
+  auto content = "content";
+  textInputLayoutAlgorithm->AdaptInlineFocusMinFontSize(
+      textStyle, content, 1.0_px, layoutConstraint, &layoutWrapper);
+  EXPECT_EQ(content, "content");
 }
 
 /**
@@ -602,28 +631,30 @@ HWTEST_F(TextFieldAlgorithmTest, AdaptInlineFocusMinFontSize001, TestSize.Level1
  * @tc.desc: Test the function AdaptInlineFocusMinFontSize.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, AdaptInlineFocusMinFontSize002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    TextStyle textStyle;
-    Dimension maxDimension(10);
-    textStyle.SetAdaptMaxFontSize(maxDimension);
-    Dimension minDimension(0);
-    textStyle.SetAdaptMinFontSize(minDimension);
-    textStyle.SetTextAlign(TextAlign::LEFT);
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
-    LayoutConstraintF layoutConstraint;
-    layoutConstraint.selfIdealSize.SetWidth(0);
-    layoutConstraint.selfIdealSize.SetHeight(0);
-    auto content = "content";
-    textInputLayoutAlgorithm->AdaptInlineFocusMinFontSize(textStyle, content, 1.0_px, layoutConstraint, &layoutWrapper);
-    EXPECT_EQ(content, "content");
+HWTEST_F(TextFieldAlgorithmTest, AdaptInlineFocusMinFontSize002,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  TextStyle textStyle;
+  Dimension maxDimension(10);
+  textStyle.SetAdaptMaxFontSize(maxDimension);
+  Dimension minDimension(0);
+  textStyle.SetAdaptMinFontSize(minDimension);
+  textStyle.SetTextAlign(TextAlign::LEFT);
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
+  LayoutConstraintF layoutConstraint;
+  layoutConstraint.selfIdealSize.SetWidth(0);
+  layoutConstraint.selfIdealSize.SetHeight(0);
+  auto content = "content";
+  textInputLayoutAlgorithm->AdaptInlineFocusMinFontSize(
+      textStyle, content, 1.0_px, layoutConstraint, &layoutWrapper);
+  EXPECT_EQ(content, "content");
 }
 
 /**
@@ -631,28 +662,30 @@ HWTEST_F(TextFieldAlgorithmTest, AdaptInlineFocusMinFontSize002, TestSize.Level1
  * @tc.desc: Test the function AdaptInlineFocusMinFontSize.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, AdaptInlineFocusMinFontSize003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT);
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    TextStyle textStyle;
-    Dimension maxDimension(10);
-    textStyle.SetAdaptMaxFontSize(maxDimension);
-    Dimension minDimension(0);
-    textStyle.SetAdaptMinFontSize(minDimension);
-    textStyle.SetTextAlign(TextAlign::LEFT);
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
-    LayoutConstraintF layoutConstraint;
-    layoutConstraint.selfIdealSize.SetWidth(10);
-    layoutConstraint.selfIdealSize.SetHeight(10);
-    auto content = "content";
-    textInputLayoutAlgorithm->AdaptInlineFocusMinFontSize(textStyle, content, 1.0_px, layoutConstraint, &layoutWrapper);
-    EXPECT_EQ(content, "content");
+HWTEST_F(TextFieldAlgorithmTest, AdaptInlineFocusMinFontSize003,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  TextStyle textStyle;
+  Dimension maxDimension(10);
+  textStyle.SetAdaptMaxFontSize(maxDimension);
+  Dimension minDimension(0);
+  textStyle.SetAdaptMinFontSize(minDimension);
+  textStyle.SetTextAlign(TextAlign::LEFT);
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
+  LayoutConstraintF layoutConstraint;
+  layoutConstraint.selfIdealSize.SetWidth(10);
+  layoutConstraint.selfIdealSize.SetHeight(10);
+  auto content = "content";
+  textInputLayoutAlgorithm->AdaptInlineFocusMinFontSize(
+      textStyle, content, 1.0_px, layoutConstraint, &layoutWrapper);
+  EXPECT_EQ(content, "content");
 }
 
 /**
@@ -660,14 +693,14 @@ HWTEST_F(TextFieldAlgorithmTest, AdaptInlineFocusMinFontSize003, TestSize.Level1
  * @tc.desc: Test the function GetCounterNodeAlignment.
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, GetCounterNodeAlignment001, TestSize.Level1)
-{
-    CreateTextField(DEFAULT_TEXT);
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
-    textInputLayoutAlgorithm->GetCounterNodeAlignment(&layoutWrapper);
+HWTEST_F(TextFieldAlgorithmTest, GetCounterNodeAlignment001, TestSize.Level1) {
+  CreateTextField(DEFAULT_TEXT);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
+  textInputLayoutAlgorithm->GetCounterNodeAlignment(&layoutWrapper);
 }
 
 /**
@@ -675,20 +708,23 @@ HWTEST_F(TextFieldAlgorithmTest, GetCounterNodeAlignment001, TestSize.Level1)
  * @tc.desc: Test the function AddAdaptFontSizeAndAnimations
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, AddAdaptFontSizeAndAnimations001, TestSize.Level1)
-{
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetHeightAdaptivePolicy(TextHeightAdaptivePolicy::MIN_FONT_SIZE_FIRST);
-    });
-    TextStyle textStyle;
-    LayoutConstraintF layoutConstraint;
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    textInputLayoutAlgorithm -> BuildInlineFocusLayoutConstraint(layoutConstraint, &layoutWrapper);
-    textInputLayoutAlgorithm -> AddAdaptFontSizeAndAnimations(
-        textStyle, layoutProperty_, layoutConstraint, &layoutWrapper);
+HWTEST_F(TextFieldAlgorithmTest, AddAdaptFontSizeAndAnimations001,
+         TestSize.Level1) {
+  CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
+    model.SetHeightAdaptivePolicy(
+        TextHeightAdaptivePolicy::MIN_FONT_SIZE_FIRST);
+  });
+  TextStyle textStyle;
+  LayoutConstraintF layoutConstraint;
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      frameNode_, AceType::MakeRefPtr<GeometryNode>(), layoutProperty_);
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  textInputLayoutAlgorithm->BuildInlineFocusLayoutConstraint(layoutConstraint,
+                                                             &layoutWrapper);
+  textInputLayoutAlgorithm->AddAdaptFontSizeAndAnimations(
+      textStyle, layoutProperty_, layoutConstraint, &layoutWrapper);
 }
 
 /**
@@ -696,15 +732,17 @@ HWTEST_F(TextFieldAlgorithmTest, AddAdaptFontSizeAndAnimations001, TestSize.Leve
  * @tc.desc: Test the function IsInlineFocusAdaptMinExceedLimit
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, IsInlineFocusAdaptMinExceedLimit, TestSize.Level1)
-{
-    CreateTextField(DEFAULT_TEXT);
-    LayoutConstraintF contentConstraint;
-    SizeF maxSize;
-    uint32_t maxViewLines = 2;
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    EXPECT_FALSE(textInputLayoutAlgorithm -> IsInlineFocusAdaptMinExceedLimit(maxSize, maxViewLines));
+HWTEST_F(TextFieldAlgorithmTest, IsInlineFocusAdaptMinExceedLimit,
+         TestSize.Level1) {
+  CreateTextField(DEFAULT_TEXT);
+  LayoutConstraintF contentConstraint;
+  SizeF maxSize;
+  uint32_t maxViewLines = 2;
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  EXPECT_FALSE(textInputLayoutAlgorithm->IsInlineFocusAdaptMinExceedLimit(
+      maxSize, maxViewLines));
 }
 
 /**
@@ -712,13 +750,13 @@ HWTEST_F(TextFieldAlgorithmTest, IsInlineFocusAdaptMinExceedLimit, TestSize.Leve
  * @tc.desc: Test the function DidExceedMaxLines
  * @tc.type: FUNC
  */
-HWTEST_F(TextFieldAlgorithmTest, DidExceedMaxLines, TestSize.Level1)
-{
-    CreateTextField(DEFAULT_TEXT);
-    SizeF maxSize;
-    auto textInputLayoutAlgorithm =
-        AceType::DynamicCast<TextInputLayoutAlgorithm>(pattern_->CreateLayoutAlgorithm());
-    EXPECT_FALSE(textInputLayoutAlgorithm -> DidExceedMaxLines(maxSize));
+HWTEST_F(TextFieldAlgorithmTest, DidExceedMaxLines, TestSize.Level1) {
+  CreateTextField(DEFAULT_TEXT);
+  SizeF maxSize;
+  auto textInputLayoutAlgorithm =
+      AceType::DynamicCast<TextInputLayoutAlgorithm>(
+          pattern_->CreateLayoutAlgorithm());
+  EXPECT_FALSE(textInputLayoutAlgorithm->DidExceedMaxLines(maxSize));
 }
 
-} // namespace OHOS::Ace::NG //
+} // namespace OHOS::Ace::NG

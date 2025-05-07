@@ -21,39 +21,30 @@
 namespace OHOS::Ace {
 
 class RenderSvgPolygon : public RenderSvgBase {
-    DECLARE_ACE_TYPE(RenderSvgPolygon, RenderSvgBase);
+  DECLARE_ACE_TYPE(RenderSvgPolygon, RenderSvgBase);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    bool PrepareSelfAnimation(const RefPtr<SvgAnimate>& svgAnimate) override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  bool PrepareSelfAnimation(const RefPtr<SvgAnimate> &svgAnimate) override;
 
-    void SetPoints(const std::string& points)
-    {
-        points_ = points;
-    }
+  void SetPoints(const std::string &points) { points_ = points; }
 
-    void SetWeight(float weight)
-    {
-        weight_ = weight;
-    }
+  void SetWeight(float weight) { weight_ = weight; }
 
-    const std::string& GetPoints() const
-    {
-        return points_;
-    }
+  const std::string &GetPoints() const { return points_; }
 
 protected:
-    std::string points_;
-    float weight_ = 0.0f;
-    std::vector<std::string> pointsVector_;
-    bool isBy_ = false;
-    bool isClose_ = true;
+  std::string points_;
+  float weight_ = 0.0f;
+  std::vector<std::string> pointsVector_;
+  bool isBy_ = false;
+  bool isClose_ = true;
 
 private:
-    void PrepareAnimations(const RefPtr<Component>& component);
+  void PrepareAnimations(const RefPtr<Component> &component);
 };
 
 } // namespace OHOS::Ace

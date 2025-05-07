@@ -22,22 +22,22 @@ namespace OHOS::Ace {
 
 // Operations trigger update overlay position.
 enum class UpdateOverlayType {
-    CLICK,
-    LONG_PRESS,
-    SCROLL,
-    NONE,
+  CLICK,
+  LONG_PRESS,
+  SCROLL,
+  NONE,
 };
 
 struct OverlayShowOption {
-    bool showMenu = false;
-    bool showStartHandle = true;
-    bool showEndHandle = true;
-    bool isSingleHandle = true;
-    UpdateOverlayType updateOverlayType = UpdateOverlayType::NONE;
-    Offset startHandleOffset;
-    Offset endHandleOffset;
+  bool showMenu = false;
+  bool showStartHandle = true;
+  bool showEndHandle = true;
+  bool isSingleHandle = true;
+  UpdateOverlayType updateOverlayType = UpdateOverlayType::NONE;
+  Offset startHandleOffset;
+  Offset endHandleOffset;
 
-    OverlayShowOption() = default;
+  OverlayShowOption() = default;
 };
 
 } // namespace OHOS::Ace

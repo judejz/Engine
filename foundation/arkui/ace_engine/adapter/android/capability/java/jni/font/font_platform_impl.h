@@ -22,11 +22,11 @@ namespace OHOS::Ace::Platform {
 
 class FontPlatformImpl : public FontPlatform {
 public:
-    FontPlatformImpl() = default;
-    ~FontPlatformImpl() override = default;
+  FontPlatformImpl() = default;
+  ~FontPlatformImpl() override = default;
 
-    void GetSystemFontList(std::vector<std::string>& fontList) override;
-    bool GetSystemFont(const std::string& fontName, FontInfo& fontInfo) override;
+  void GetSystemFontList(std::vector<std::string> &fontList) override;
+  bool GetSystemFont(const std::string &fontName, FontInfo &fontInfo) override;
 };
 
 } // namespace OHOS::Ace::Platform

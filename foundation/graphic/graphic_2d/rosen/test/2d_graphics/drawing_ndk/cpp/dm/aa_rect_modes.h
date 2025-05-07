@@ -16,16 +16,16 @@
 #define AA_RECT_MODES_H
 #include "test_base.h"
 #include <bits/alltypes.h>
-#include <native_drawing/drawing_rect.h>
 #include <native_drawing/drawing_canvas.h>
+#include <native_drawing/drawing_rect.h>
 
 class AARectModes : public TestBase {
 public:
-    AARectModes();
-    ~AARectModes() override;
+  AARectModes();
+  ~AARectModes() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas *canvas) override;
-    void OnTestStability(OH_Drawing_Canvas *canvas) override;
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
+  void OnTestStability(OH_Drawing_Canvas *canvas) override;
 };
 #endif // AA_RECT_MODES_H

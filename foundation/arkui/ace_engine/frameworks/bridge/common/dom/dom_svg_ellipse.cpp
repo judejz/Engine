@@ -19,32 +19,30 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMSvgEllipse::DOMSvgEllipse(NodeId nodeId, const std::string& nodeName) : DOMSvgBase(nodeId, nodeName) {}
+DOMSvgEllipse::DOMSvgEllipse(NodeId nodeId, const std::string &nodeName)
+    : DOMSvgBase(nodeId, nodeName) {}
 
-RefPtr<Component> DOMSvgEllipse::GetSpecializedComponent()
-{
-    return ellipseComponent_;
+RefPtr<Component> DOMSvgEllipse::GetSpecializedComponent() {
+  return ellipseComponent_;
 }
 
-void DOMSvgEllipse::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
-{
-    ellipseComponent_->InsertChild(slot, child->GetSpecializedComponent());
+void DOMSvgEllipse::OnChildNodeAdded(const RefPtr<DOMNode> &child,
+                                     int32_t slot) {
+  ellipseComponent_->InsertChild(slot, child->GetSpecializedComponent());
 }
 
-void DOMSvgEllipse::OnMounted(const RefPtr<DOMNode>& parentNode)
-{
-    DOMSvgBase::InheritAttrs(parentNode);
+void DOMSvgEllipse::OnMounted(const RefPtr<DOMNode> &parentNode) {
+  DOMSvgBase::InheritAttrs(parentNode);
 }
 
-void DOMSvgEllipse::PrepareSpecializedComponent()
-{
-    if (!ellipseComponent_) {
-        ellipseComponent_ = AceType::MakeRefPtr<SvgEllipseComponent>();
-    }
-    auto declaration = AceType::DynamicCast<SvgEllipseDeclaration>(declaration_);
-    if (declaration) {
-        ellipseComponent_->SetDeclaration(declaration);
-    }
+void DOMSvgEllipse::PrepareSpecializedComponent() {
+  if (!ellipseComponent_) {
+    ellipseComponent_ = AceType::MakeRefPtr<SvgEllipseComponent>();
+  }
+  auto declaration = AceType::DynamicCast<SvgEllipseDeclaration>(declaration_);
+  if (declaration) {
+    ellipseComponent_->SetDeclaration(declaration);
+  }
 }
 
 } // namespace OHOS::Ace::Framework

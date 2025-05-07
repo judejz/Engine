@@ -19,8 +19,8 @@
 #include <iostream>
 #include <memory>
 
-#include "animation/rs_property_animation.h"
 #include "animation/rs_animation_timing_curve.h"
+#include "animation/rs_property_animation.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -28,38 +28,43 @@ class RSRenderSpringAnimation;
 
 class RSC_EXPORT RSSpringAnimation : public RSPropertyAnimation {
 public:
-    RSSpringAnimation(std::shared_ptr<RSPropertyBase> property, const std::shared_ptr<RSPropertyBase>& byValue);
+  RSSpringAnimation(std::shared_ptr<RSPropertyBase> property,
+                    const std::shared_ptr<RSPropertyBase> &byValue);
 
-    RSSpringAnimation(std::shared_ptr<RSPropertyBase> property, const std::shared_ptr<RSPropertyBase>& startValue,
-        const std::shared_ptr<RSPropertyBase>& endValue);
+  RSSpringAnimation(std::shared_ptr<RSPropertyBase> property,
+                    const std::shared_ptr<RSPropertyBase> &startValue,
+                    const std::shared_ptr<RSPropertyBase> &endValue);
 
-    virtual ~RSSpringAnimation() = default;
+  virtual ~RSSpringAnimation() = default;
 
-    void SetTimingCurve(const RSAnimationTimingCurve& timingCurve);
+  void SetTimingCurve(const RSAnimationTimingCurve &timingCurve);
 
-    const RSAnimationTimingCurve& GetTimingCurve() const;
+  const RSAnimationTimingCurve &GetTimingCurve() const;
 
-    void SetZeroThreshold(const float zeroThreshold) override;
+  void SetZeroThreshold(const float zeroThreshold) override;
 
-    void SetInitialVelocity(const std::shared_ptr<RSPropertyBase>& velocity) override;
+  void
+  SetInitialVelocity(const std::shared_ptr<RSPropertyBase> &velocity) override;
 
-    bool IsSupportInteractiveAnimator() override { return false; }
+  bool IsSupportInteractiveAnimator() override { return false; }
 
 protected:
-    void OnStart() override;
+  void OnStart() override;
 
 private:
-    void StartRenderAnimation(const std::shared_ptr<RSRenderSpringAnimation>& animation);
+  void StartRenderAnimation(
+      const std::shared_ptr<RSRenderSpringAnimation> &animation);
 
-    void StartUIAnimation(const std::shared_ptr<RSRenderSpringAnimation>& animation);
+  void
+  StartUIAnimation(const std::shared_ptr<RSRenderSpringAnimation> &animation);
 
-    bool GetIsLogicallyFinishCallback() const;
+  bool GetIsLogicallyFinishCallback() const;
 
-    RSAnimationTimingCurve timingCurve_ { RSAnimationTimingCurve::SPRING };
-    bool isLogicallyFinishCallback_ { false };
-    float zeroThreshold_ { 0.0f };
+  RSAnimationTimingCurve timingCurve_{RSAnimationTimingCurve::SPRING};
+  bool isLogicallyFinishCallback_{false};
+  float zeroThreshold_{0.0f};
 
-    std::shared_ptr<RSPropertyBase> initialVelocity_;
+  std::shared_ptr<RSPropertyBase> initialVelocity_;
 };
 } // namespace Rosen
 } // namespace OHOS

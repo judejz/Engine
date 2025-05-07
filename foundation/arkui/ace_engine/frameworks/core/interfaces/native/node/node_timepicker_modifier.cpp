@@ -14,8 +14,8 @@
  */
 #include "core/interfaces/native/node/node_timepicker_modifier.h"
 
-#include "base/utils/utils.h"
 #include "base/i18n/localization.h"
+#include "base/utils/utils.h"
 #include "bridge/common/utils/utils.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/text_style.h"
@@ -36,389 +36,440 @@ constexpr int32_t POS_1 = 1;
 constexpr int32_t POS_2 = 2;
 constexpr int NUM_3 = 3;
 const char DEFAULT_DELIMITER = '|';
-const std::vector<OHOS::Ace::FontStyle> FONT_STYLES = { OHOS::Ace::FontStyle::NORMAL, OHOS::Ace::FontStyle::ITALIC };
+const std::vector<OHOS::Ace::FontStyle> FONT_STYLES = {
+    OHOS::Ace::FontStyle::NORMAL, OHOS::Ace::FontStyle::ITALIC};
 std::string g_strValue;
 
-void SetTimepickerSelected(ArkUINodeHandle node, ArkUI_Uint32 hour, ArkUI_Uint32 minute)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    TimePickerModelNG::SetSelectedTime(frameNode, PickerTime(hour, minute, 0));
+void SetTimepickerSelected(ArkUINodeHandle node, ArkUI_Uint32 hour,
+                           ArkUI_Uint32 minute) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  TimePickerModelNG::SetSelectedTime(frameNode, PickerTime(hour, minute, 0));
 }
 
-void ResetTimepickerSelected(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    time_t now = time(nullptr);
-    auto currentTm = localtime(&now);
-    CHECK_NULL_VOID(currentTm);
-    PickerTime pickerTime(currentTm->tm_hour, currentTm->tm_min, 0);
+void ResetTimepickerSelected(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  time_t now = time(nullptr);
+  auto currentTm = localtime(&now);
+  CHECK_NULL_VOID(currentTm);
+  PickerTime pickerTime(currentTm->tm_hour, currentTm->tm_min, 0);
 
-    TimePickerModelNG::SetSelectedTime(frameNode, pickerTime);
+  TimePickerModelNG::SetSelectedTime(frameNode, pickerTime);
 }
 
-void SetTimepickerBackgroundColor(ArkUINodeHandle node, uint32_t color)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    TimePickerModelNG::SetBackgroundColor(frameNode, Color(color));
+void SetTimepickerBackgroundColor(ArkUINodeHandle node, uint32_t color) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  TimePickerModelNG::SetBackgroundColor(frameNode, Color(color));
 }
 
-void ResetTimepickerBackgroundColor(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    TimePickerModelNG::SetBackgroundColor(frameNode, Color(DEFAULT_BG_COLOR));
+void ResetTimepickerBackgroundColor(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  TimePickerModelNG::SetBackgroundColor(frameNode, Color(DEFAULT_BG_COLOR));
 }
 
-void SetTimepickerTextStyle(ArkUINodeHandle node, uint32_t color, const char* fontInfo, int32_t style)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto pipeline = frameNode->GetContext();
-    CHECK_NULL_VOID(pipeline);
-    auto themeManager = pipeline->GetThemeManager();
-    CHECK_NULL_VOID(themeManager);
-    auto theme = themeManager->GetTheme<PickerTheme>();
-    CHECK_NULL_VOID(theme);
+void SetTimepickerTextStyle(ArkUINodeHandle node, uint32_t color,
+                            const char *fontInfo, int32_t style) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto pipeline = frameNode->GetContext();
+  CHECK_NULL_VOID(pipeline);
+  auto themeManager = pipeline->GetThemeManager();
+  CHECK_NULL_VOID(themeManager);
+  auto theme = themeManager->GetTheme<PickerTheme>();
+  CHECK_NULL_VOID(theme);
 
-    NG::PickerTextStyle textStyle;
-    std::vector<std::string> res;
-    std::string fontValues = std::string(fontInfo);
-    StringUtils::StringSplitter(fontValues, DEFAULT_DELIMITER, res);
-    if (res.size() != NUM_3) {
-        return;
+  NG::PickerTextStyle textStyle;
+  std::vector<std::string> res;
+  std::string fontValues = std::string(fontInfo);
+  StringUtils::StringSplitter(fontValues, DEFAULT_DELIMITER, res);
+  if (res.size() != NUM_3) {
+    return;
+  }
+  textStyle.fontSize =
+      StringUtils::StringToCalcDimension(res[POS_0], false, DimensionUnit::FP);
+  if (style >= 0 && style < static_cast<int32_t>(FONT_STYLES.size())) {
+    textStyle.fontStyle = FONT_STYLES[style];
+  } else {
+    textStyle.fontStyle = FONT_STYLES[0];
+  }
+  textStyle.fontFamily = Framework::ConvertStrToFontFamilies(res[POS_2]);
+  textStyle.fontWeight = StringUtils::StringToFontWeight(res[POS_1]);
+  textStyle.textColor = Color(color);
+  TimePickerModelNG::SetNormalTextStyle(frameNode, theme, textStyle);
+}
+
+void ResetTimepickerTextStyle(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+
+  NG::PickerTextStyle pickerTextStyle;
+  auto context = frameNode->GetContext();
+  CHECK_NULL_VOID(context);
+  auto themeManager = context->GetThemeManager();
+  CHECK_NULL_VOID(themeManager);
+  auto pickerTheme = themeManager->GetTheme<PickerTheme>();
+  TimePickerModelNG::SetNormalTextStyle(frameNode, pickerTheme,
+                                        pickerTextStyle);
+}
+
+void SetTimepickerSelectedTextStyle(ArkUINodeHandle node, uint32_t color,
+                                    const char *fontInfo, int32_t style) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto pipeline = frameNode->GetContext();
+  CHECK_NULL_VOID(pipeline);
+  auto themeManager = pipeline->GetThemeManager();
+  CHECK_NULL_VOID(themeManager);
+  auto theme = themeManager->GetTheme<PickerTheme>();
+  CHECK_NULL_VOID(theme);
+  NG::PickerTextStyle textStyle;
+  std::vector<std::string> res;
+  std::string fontValues = std::string(fontInfo);
+  StringUtils::StringSplitter(fontValues, DEFAULT_DELIMITER, res);
+  if (res.size() != NUM_3) {
+    return;
+  }
+  textStyle.fontSize =
+      StringUtils::StringToCalcDimension(res[POS_0], false, DimensionUnit::FP);
+  if (style >= 0 && style < static_cast<int32_t>(FONT_STYLES.size())) {
+    textStyle.fontStyle = FONT_STYLES[style];
+  } else {
+    textStyle.fontStyle = FONT_STYLES[0];
+  }
+  textStyle.fontFamily = Framework::ConvertStrToFontFamilies(res[POS_2]);
+  textStyle.fontWeight = StringUtils::StringToFontWeight(res[POS_1]);
+  textStyle.textColor = Color(color);
+  TimePickerModelNG::SetSelectedTextStyle(frameNode, theme, textStyle);
+}
+
+void ResetTimepickerSelectedTextStyle(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+
+  NG::PickerTextStyle pickerTextStyle;
+  auto context = frameNode->GetContext();
+  CHECK_NULL_VOID(context);
+  auto themeManager = context->GetThemeManager();
+  CHECK_NULL_VOID(themeManager);
+  auto pickerTheme = themeManager->GetTheme<PickerTheme>();
+  TimePickerModelNG::SetSelectedTextStyle(frameNode, pickerTheme,
+                                          pickerTextStyle);
+}
+
+void SetTimepickerDisappearTextStyle(ArkUINodeHandle node, uint32_t color,
+                                     const char *fontInfo, int32_t style) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto pipeline = frameNode->GetContext();
+  CHECK_NULL_VOID(pipeline);
+  auto themeManager = pipeline->GetThemeManager();
+  CHECK_NULL_VOID(themeManager);
+  auto theme = themeManager->GetTheme<PickerTheme>();
+  CHECK_NULL_VOID(theme);
+
+  NG::PickerTextStyle textStyle;
+  std::vector<std::string> res;
+  std::string fontValues = std::string(fontInfo);
+  StringUtils::StringSplitter(fontValues, DEFAULT_DELIMITER, res);
+  if (res.size() != NUM_3) {
+    return;
+  }
+  textStyle.fontSize =
+      StringUtils::StringToCalcDimension(res[POS_0], false, DimensionUnit::FP);
+  if (style >= 0 && style < static_cast<int32_t>(FONT_STYLES.size())) {
+    textStyle.fontStyle = FONT_STYLES[style];
+  } else {
+    textStyle.fontStyle = FONT_STYLES[0];
+  }
+  textStyle.fontFamily = Framework::ConvertStrToFontFamilies(res[POS_2]);
+  textStyle.fontWeight = StringUtils::StringToFontWeight(res[POS_1]);
+  textStyle.textColor = Color(color);
+  TimePickerModelNG::SetDisappearTextStyle(frameNode, theme, textStyle);
+}
+
+void ResetTimepickerDisappearTextStyle(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+
+  NG::PickerTextStyle pickerTextStyle;
+  auto context = frameNode->GetContext();
+  CHECK_NULL_VOID(context);
+  auto themeManager = context->GetThemeManager();
+  CHECK_NULL_VOID(themeManager);
+  auto pickerTheme = themeManager->GetTheme<PickerTheme>();
+
+  TimePickerModelNG::SetDisappearTextStyle(frameNode, pickerTheme,
+                                           pickerTextStyle);
+}
+
+void SetTimepickerUseMilitaryTime(ArkUINodeHandle node, int isUseMilitaryTime) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  TimePickerModelNG::SetHour24(frameNode, isUseMilitaryTime);
+}
+
+void ResetTimepickerUseMilitaryTime(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  TimePickerModelNG::SetHour24(frameNode, false);
+}
+
+void SetTimepickerLoop(ArkUINodeHandle node, int isLoop) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  TimePickerModelNG::SetWheelModeEnabled(frameNode, isLoop);
+}
+
+void ResetTimepickerLoop(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  TimePickerModelNG::SetWheelModeEnabled(frameNode, true);
+}
+
+void SetTimepickerDateTimeOptions(ArkUINodeHandle node, ArkUI_Int32 hourType,
+                                  ArkUI_Int32 minuteType,
+                                  ArkUI_Int32 secondType) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ZeroPrefixType hour = static_cast<ZeroPrefixType>(hourType);
+  ZeroPrefixType minute = static_cast<ZeroPrefixType>(minuteType);
+  ZeroPrefixType second = static_cast<ZeroPrefixType>(secondType);
+  TimePickerModelNG::SetDateTimeOptions(frameNode, hour, minute, second);
+}
+
+void ResetTimepickerDateTimeOptions(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ZeroPrefixType hourType = ZeroPrefixType::AUTO;
+  ZeroPrefixType minuteType = ZeroPrefixType::AUTO;
+  ZeroPrefixType secondType = ZeroPrefixType::AUTO;
+  TimePickerModelNG::SetDateTimeOptions(frameNode, hourType, minuteType,
+                                        secondType);
+}
+
+ArkUI_CharPtr GetTimepickerSelectedTextStyle(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, "");
+  PickerTextStyle pickerTextStyle =
+      TimePickerModelNG::getSelectedTextStyle(frameNode);
+  std::vector<std::string> fontFamilies =
+      pickerTextStyle.fontFamily.value_or(std::vector<std::string>());
+  std::string families;
+  if (fontFamilies.size() == 0) {
+    fontFamilies.emplace_back("HarmonyOS Sans");
+  }
+  // set index start
+  int index = 0;
+  for (auto &family : fontFamilies) {
+    families += family;
+    if (index != static_cast<int>(fontFamilies.size()) - 1) {
+      families += ",";
     }
-    textStyle.fontSize = StringUtils::StringToCalcDimension(res[POS_0], false, DimensionUnit::FP);
-    if (style >= 0 && style < static_cast<int32_t>(FONT_STYLES.size())) {
-        textStyle.fontStyle = FONT_STYLES[style];
-    } else {
-        textStyle.fontStyle = FONT_STYLES[0];
+    index++;
+  }
+  g_strValue = pickerTextStyle.textColor->ColorToString() + ";";
+  g_strValue = g_strValue +
+               std::to_string(
+                   static_cast<int>(pickerTextStyle.fontSize->ConvertToFp())) +
+               ";";
+  g_strValue = g_strValue +
+               StringUtils::ToString(
+                   pickerTextStyle.fontWeight.value_or(FontWeight::W100)) +
+               ";";
+  g_strValue = g_strValue + families + ";";
+  g_strValue =
+      g_strValue + StringUtils::ToStringNDK(pickerTextStyle.fontStyle.value_or(
+                       OHOS::Ace::FontStyle::NORMAL));
+  return g_strValue.c_str();
+}
+
+ArkUI_CharPtr GetTimepickerTextStyle(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, "");
+  PickerTextStyle pickerTextStyle =
+      TimePickerModelNG::getNormalTextStyle(frameNode);
+  std::vector<std::string> fontFamilies =
+      pickerTextStyle.fontFamily.value_or(std::vector<std::string>());
+  std::string families;
+  if (fontFamilies.size() == 0) {
+    fontFamilies.emplace_back("HarmonyOS Sans");
+  }
+  // set index start
+  int index = 0;
+  for (auto &family : fontFamilies) {
+    families += family;
+    if (index != static_cast<int>(fontFamilies.size()) - 1) {
+      families += ",";
     }
-    textStyle.fontFamily = Framework::ConvertStrToFontFamilies(res[POS_2]);
-    textStyle.fontWeight = StringUtils::StringToFontWeight(res[POS_1]);
-    textStyle.textColor = Color(color);
-    TimePickerModelNG::SetNormalTextStyle(frameNode, theme, textStyle);
+    index++;
+  }
+  g_strValue = pickerTextStyle.textColor->ColorToString() + ";";
+  g_strValue = g_strValue +
+               std::to_string(
+                   static_cast<int>(pickerTextStyle.fontSize->ConvertToFp())) +
+               ";";
+  g_strValue = g_strValue +
+               StringUtils::ToString(
+                   pickerTextStyle.fontWeight.value_or(FontWeight::W100)) +
+               ";";
+  g_strValue = g_strValue + families + ";";
+  g_strValue =
+      g_strValue + StringUtils::ToStringNDK(pickerTextStyle.fontStyle.value_or(
+                       OHOS::Ace::FontStyle::NORMAL));
+  return g_strValue.c_str();
 }
 
-void ResetTimepickerTextStyle(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-
-    NG::PickerTextStyle pickerTextStyle;
-    auto context = frameNode->GetContext();
-    CHECK_NULL_VOID(context);
-    auto themeManager = context->GetThemeManager();
-    CHECK_NULL_VOID(themeManager);
-    auto pickerTheme = themeManager->GetTheme<PickerTheme>();
-    TimePickerModelNG::SetNormalTextStyle(frameNode, pickerTheme, pickerTextStyle);
-}
-
-void SetTimepickerSelectedTextStyle(ArkUINodeHandle node, uint32_t color, const char* fontInfo, int32_t style)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto pipeline = frameNode->GetContext();
-    CHECK_NULL_VOID(pipeline);
-    auto themeManager = pipeline->GetThemeManager();
-    CHECK_NULL_VOID(themeManager);
-    auto theme = themeManager->GetTheme<PickerTheme>();
-    CHECK_NULL_VOID(theme);
-    NG::PickerTextStyle textStyle;
-    std::vector<std::string> res;
-    std::string fontValues = std::string(fontInfo);
-    StringUtils::StringSplitter(fontValues, DEFAULT_DELIMITER, res);
-    if (res.size() != NUM_3) {
-        return;
+ArkUI_CharPtr GetTimepickerDisappearTextStyle(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, "");
+  PickerTextStyle pickerTextStyle =
+      TimePickerModelNG::getDisappearTextStyle(frameNode);
+  std::vector<std::string> fontFamilies =
+      pickerTextStyle.fontFamily.value_or(std::vector<std::string>());
+  std::string families;
+  if (fontFamilies.size() == 0) {
+    fontFamilies.emplace_back("HarmonyOS Sans");
+  }
+  // set index start
+  int index = 0;
+  for (auto &family : fontFamilies) {
+    families += family;
+    if (index != static_cast<int>(fontFamilies.size()) - 1) {
+      families += ",";
     }
-    textStyle.fontSize = StringUtils::StringToCalcDimension(res[POS_0], false, DimensionUnit::FP);
-    if (style >= 0 && style < static_cast<int32_t>(FONT_STYLES.size())) {
-        textStyle.fontStyle = FONT_STYLES[style];
-    } else {
-        textStyle.fontStyle = FONT_STYLES[0];
-    }
-    textStyle.fontFamily = Framework::ConvertStrToFontFamilies(res[POS_2]);
-    textStyle.fontWeight = StringUtils::StringToFontWeight(res[POS_1]);
-    textStyle.textColor = Color(color);
-    TimePickerModelNG::SetSelectedTextStyle(frameNode, theme, textStyle);
+    index++;
+  }
+  g_strValue = pickerTextStyle.textColor->ColorToString() + ";";
+  g_strValue = g_strValue +
+               std::to_string(
+                   static_cast<int>(pickerTextStyle.fontSize->ConvertToFp())) +
+               ";";
+  g_strValue = g_strValue +
+               StringUtils::ToString(
+                   pickerTextStyle.fontWeight.value_or(FontWeight::W100)) +
+               ";";
+  g_strValue = g_strValue + families + ";";
+  g_strValue =
+      g_strValue + StringUtils::ToStringNDK(pickerTextStyle.fontStyle.value_or(
+                       OHOS::Ace::FontStyle::NORMAL));
+  return g_strValue.c_str();
 }
 
-void ResetTimepickerSelectedTextStyle(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-
-    NG::PickerTextStyle pickerTextStyle;
-    auto context = frameNode->GetContext();
-    CHECK_NULL_VOID(context);
-    auto themeManager = context->GetThemeManager();
-    CHECK_NULL_VOID(themeManager);
-    auto pickerTheme = themeManager->GetTheme<PickerTheme>();
-    TimePickerModelNG::SetSelectedTextStyle(frameNode, pickerTheme, pickerTextStyle);
+ArkUI_CharPtr GetTimepickerSelected(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, "");
+  PickerTime pickerTime = TimePickerModelNG::getTimepickerSelected(frameNode);
+  g_strValue =
+      std::to_string(static_cast<uint32_t>(pickerTime.GetHour())) + ",";
+  g_strValue = g_strValue +
+               std::to_string(static_cast<uint32_t>(pickerTime.GetMinute())) +
+               ",";
+  g_strValue = g_strValue +
+               std::to_string(static_cast<uint32_t>(pickerTime.GetSecond()));
+  return g_strValue.c_str();
 }
 
-void SetTimepickerDisappearTextStyle(ArkUINodeHandle node, uint32_t color, const char* fontInfo, int32_t style)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto pipeline = frameNode->GetContext();
-    CHECK_NULL_VOID(pipeline);
-    auto themeManager = pipeline->GetThemeManager();
-    CHECK_NULL_VOID(themeManager);
-    auto theme = themeManager->GetTheme<PickerTheme>();
-    CHECK_NULL_VOID(theme);
-
-    NG::PickerTextStyle textStyle;
-    std::vector<std::string> res;
-    std::string fontValues = std::string(fontInfo);
-    StringUtils::StringSplitter(fontValues, DEFAULT_DELIMITER, res);
-    if (res.size() != NUM_3) {
-        return;
-    }
-    textStyle.fontSize = StringUtils::StringToCalcDimension(res[POS_0], false, DimensionUnit::FP);
-    if (style >= 0 && style < static_cast<int32_t>(FONT_STYLES.size())) {
-        textStyle.fontStyle = FONT_STYLES[style];
-    } else {
-        textStyle.fontStyle = FONT_STYLES[0];
-    }
-    textStyle.fontFamily = Framework::ConvertStrToFontFamilies(res[POS_2]);
-    textStyle.fontWeight = StringUtils::StringToFontWeight(res[POS_1]);
-    textStyle.textColor = Color(color);
-    TimePickerModelNG::SetDisappearTextStyle(frameNode, theme, textStyle);
+ArkUI_Uint32 GetTimepickerBackgroundColor(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
+  return TimePickerModelNG::getTimepickerBackgroundColor(frameNode);
 }
 
-void ResetTimepickerDisappearTextStyle(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-
-    NG::PickerTextStyle pickerTextStyle;
-    auto context = frameNode->GetContext();
-    CHECK_NULL_VOID(context);
-    auto themeManager = context->GetThemeManager();
-    CHECK_NULL_VOID(themeManager);
-    auto pickerTheme = themeManager->GetTheme<PickerTheme>();
-
-    TimePickerModelNG::SetDisappearTextStyle(frameNode, pickerTheme, pickerTextStyle);
-}
-
-void SetTimepickerUseMilitaryTime(ArkUINodeHandle node, int isUseMilitaryTime)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    TimePickerModelNG::SetHour24(frameNode, isUseMilitaryTime);
-}
-
-void ResetTimepickerUseMilitaryTime(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    TimePickerModelNG::SetHour24(frameNode, false);
-}
-
-void SetTimepickerLoop(ArkUINodeHandle node, int isLoop)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    TimePickerModelNG::SetWheelModeEnabled(frameNode, isLoop);
-}
-
-void ResetTimepickerLoop(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    TimePickerModelNG::SetWheelModeEnabled(frameNode, true);
-}
-
-void SetTimepickerDateTimeOptions(
-    ArkUINodeHandle node, ArkUI_Int32 hourType, ArkUI_Int32 minuteType, ArkUI_Int32 secondType)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ZeroPrefixType hour = static_cast<ZeroPrefixType>(hourType);
-    ZeroPrefixType minute = static_cast<ZeroPrefixType>(minuteType);
-    ZeroPrefixType second = static_cast<ZeroPrefixType>(secondType);
-    TimePickerModelNG::SetDateTimeOptions(frameNode, hour, minute, second);
-}
-
-void ResetTimepickerDateTimeOptions(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ZeroPrefixType hourType = ZeroPrefixType::AUTO;
-    ZeroPrefixType minuteType = ZeroPrefixType::AUTO;
-    ZeroPrefixType secondType = ZeroPrefixType::AUTO;
-    TimePickerModelNG::SetDateTimeOptions(frameNode, hourType, minuteType, secondType);
-}
-
-ArkUI_CharPtr GetTimepickerSelectedTextStyle(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, "");
-    PickerTextStyle pickerTextStyle = TimePickerModelNG::getSelectedTextStyle(frameNode);
-    std::vector<std::string> fontFamilies = pickerTextStyle.fontFamily.value_or(std::vector<std::string>());
-    std::string families;
-    if (fontFamilies.size() == 0) {
-        fontFamilies.emplace_back("HarmonyOS Sans");
-    }
-    //set index start
-    int index = 0;
-    for (auto& family : fontFamilies) {
-        families += family;
-        if (index != static_cast<int>(fontFamilies.size()) - 1) {
-            families += ",";
-        }
-        index++;
-    }
-    g_strValue = pickerTextStyle.textColor->ColorToString() + ";";
-    g_strValue = g_strValue + std::to_string(static_cast<int>(pickerTextStyle.fontSize->ConvertToFp())) + ";";
-    g_strValue = g_strValue + StringUtils::ToString(pickerTextStyle.fontWeight.value_or(FontWeight::W100)) + ";";
-    g_strValue = g_strValue + families + ";";
-    g_strValue =
-        g_strValue + StringUtils::ToStringNDK(pickerTextStyle.fontStyle.value_or(OHOS::Ace::FontStyle::NORMAL));
-    return g_strValue.c_str();
-}
-
-ArkUI_CharPtr GetTimepickerTextStyle(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, "");
-    PickerTextStyle pickerTextStyle = TimePickerModelNG::getNormalTextStyle(frameNode);
-    std::vector<std::string> fontFamilies = pickerTextStyle.fontFamily.value_or(std::vector<std::string>());
-    std::string families;
-    if (fontFamilies.size() == 0) {
-        fontFamilies.emplace_back("HarmonyOS Sans");
-    }
-    //set index start
-    int index = 0;
-    for (auto& family : fontFamilies) {
-        families += family;
-        if (index != static_cast<int>(fontFamilies.size()) - 1) {
-            families += ",";
-        }
-        index++;
-    }
-    g_strValue = pickerTextStyle.textColor->ColorToString() + ";";
-    g_strValue = g_strValue + std::to_string(static_cast<int>(pickerTextStyle.fontSize->ConvertToFp())) + ";";
-    g_strValue = g_strValue + StringUtils::ToString(pickerTextStyle.fontWeight.value_or(FontWeight::W100)) + ";";
-    g_strValue = g_strValue + families + ";";
-    g_strValue =
-        g_strValue + StringUtils::ToStringNDK(pickerTextStyle.fontStyle.value_or(OHOS::Ace::FontStyle::NORMAL));
-    return g_strValue.c_str();
-}
-
-ArkUI_CharPtr GetTimepickerDisappearTextStyle(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, "");
-    PickerTextStyle pickerTextStyle = TimePickerModelNG::getDisappearTextStyle(frameNode);
-    std::vector<std::string> fontFamilies = pickerTextStyle.fontFamily.value_or(std::vector<std::string>());
-    std::string families;
-    if (fontFamilies.size() == 0) {
-        fontFamilies.emplace_back("HarmonyOS Sans");
-    }
-    //set index start
-    int index = 0;
-    for (auto& family : fontFamilies) {
-        families += family;
-        if (index != static_cast<int>(fontFamilies.size()) - 1) {
-            families += ",";
-        }
-        index++;
-    }
-    g_strValue = pickerTextStyle.textColor->ColorToString() + ";";
-    g_strValue = g_strValue + std::to_string(static_cast<int>(pickerTextStyle.fontSize->ConvertToFp())) + ";";
-    g_strValue = g_strValue + StringUtils::ToString(pickerTextStyle.fontWeight.value_or(FontWeight::W100)) + ";";
-    g_strValue = g_strValue + families + ";";
-    g_strValue =
-        g_strValue + StringUtils::ToStringNDK(pickerTextStyle.fontStyle.value_or(OHOS::Ace::FontStyle::NORMAL));
-    return g_strValue.c_str();
-}
-
-ArkUI_CharPtr GetTimepickerSelected(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, "");
-    PickerTime pickerTime = TimePickerModelNG::getTimepickerSelected(frameNode);
-    g_strValue = std::to_string(static_cast<uint32_t>(pickerTime.GetHour())) + ",";
-    g_strValue = g_strValue + std::to_string(static_cast<uint32_t>(pickerTime.GetMinute())) + ",";
-    g_strValue = g_strValue + std::to_string(static_cast<uint32_t>(pickerTime.GetSecond()));
-    return g_strValue.c_str();
-}
-
-ArkUI_Uint32 GetTimepickerBackgroundColor(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return TimePickerModelNG::getTimepickerBackgroundColor(frameNode);
-}
-
-ArkUI_Int32 GetTimepickerUseMilitaryTime(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return TimePickerModelNG::getTimepickerUseMilitaryTime(frameNode);
+ArkUI_Int32 GetTimepickerUseMilitaryTime(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
+  return TimePickerModelNG::getTimepickerUseMilitaryTime(frameNode);
 }
 
 } // namespace
 
 namespace NodeModifier {
-const ArkUITimepickerModifier* GetTimepickerModifier()
-{
-    static const ArkUITimepickerModifier modifier = { GetTimepickerSelected, SetTimepickerSelected,
-        ResetTimepickerSelected, GetTimepickerBackgroundColor, SetTimepickerBackgroundColor,
-        GetTimepickerDisappearTextStyle, SetTimepickerDisappearTextStyle, GetTimepickerTextStyle,
-        SetTimepickerTextStyle, GetTimepickerSelectedTextStyle, SetTimepickerSelectedTextStyle,
-        ResetTimepickerDisappearTextStyle, ResetTimepickerTextStyle, ResetTimepickerSelectedTextStyle,
-        ResetTimepickerBackgroundColor, GetTimepickerUseMilitaryTime, SetTimepickerUseMilitaryTime,
-        ResetTimepickerUseMilitaryTime, SetTimepickerLoop, ResetTimepickerLoop, SetTimepickerDateTimeOptions,
-        ResetTimepickerDateTimeOptions };
+const ArkUITimepickerModifier *GetTimepickerModifier() {
+  static const ArkUITimepickerModifier modifier = {
+      GetTimepickerSelected,
+      SetTimepickerSelected,
+      ResetTimepickerSelected,
+      GetTimepickerBackgroundColor,
+      SetTimepickerBackgroundColor,
+      GetTimepickerDisappearTextStyle,
+      SetTimepickerDisappearTextStyle,
+      GetTimepickerTextStyle,
+      SetTimepickerTextStyle,
+      GetTimepickerSelectedTextStyle,
+      SetTimepickerSelectedTextStyle,
+      ResetTimepickerDisappearTextStyle,
+      ResetTimepickerTextStyle,
+      ResetTimepickerSelectedTextStyle,
+      ResetTimepickerBackgroundColor,
+      GetTimepickerUseMilitaryTime,
+      SetTimepickerUseMilitaryTime,
+      ResetTimepickerUseMilitaryTime,
+      SetTimepickerLoop,
+      ResetTimepickerLoop,
+      SetTimepickerDateTimeOptions,
+      ResetTimepickerDateTimeOptions};
 
-    return &modifier;
+  return &modifier;
 }
 
-const CJUITimepickerModifier* GetCJUITimepickerModifier()
-{
-    static const CJUITimepickerModifier modifier = { GetTimepickerSelected, SetTimepickerSelected,
-        ResetTimepickerSelected, GetTimepickerBackgroundColor, SetTimepickerBackgroundColor,
-        GetTimepickerDisappearTextStyle, SetTimepickerDisappearTextStyle, GetTimepickerTextStyle,
-        SetTimepickerTextStyle, GetTimepickerSelectedTextStyle, SetTimepickerSelectedTextStyle,
-        ResetTimepickerDisappearTextStyle, ResetTimepickerTextStyle, ResetTimepickerSelectedTextStyle,
-        ResetTimepickerBackgroundColor, GetTimepickerUseMilitaryTime, SetTimepickerUseMilitaryTime,
-        ResetTimepickerUseMilitaryTime, SetTimepickerLoop, ResetTimepickerLoop, SetTimepickerDateTimeOptions,
-        ResetTimepickerDateTimeOptions };
+const CJUITimepickerModifier *GetCJUITimepickerModifier() {
+  static const CJUITimepickerModifier modifier = {
+      GetTimepickerSelected,
+      SetTimepickerSelected,
+      ResetTimepickerSelected,
+      GetTimepickerBackgroundColor,
+      SetTimepickerBackgroundColor,
+      GetTimepickerDisappearTextStyle,
+      SetTimepickerDisappearTextStyle,
+      GetTimepickerTextStyle,
+      SetTimepickerTextStyle,
+      GetTimepickerSelectedTextStyle,
+      SetTimepickerSelectedTextStyle,
+      ResetTimepickerDisappearTextStyle,
+      ResetTimepickerTextStyle,
+      ResetTimepickerSelectedTextStyle,
+      ResetTimepickerBackgroundColor,
+      GetTimepickerUseMilitaryTime,
+      SetTimepickerUseMilitaryTime,
+      ResetTimepickerUseMilitaryTime,
+      SetTimepickerLoop,
+      ResetTimepickerLoop,
+      SetTimepickerDateTimeOptions,
+      ResetTimepickerDateTimeOptions};
 
-    return &modifier;
+  return &modifier;
 }
 
-void SetTimePickerOnChange(ArkUINodeHandle node, void* extraParam)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto onChange = [extraParam](const BaseEventInfo* info) {
-        ArkUINodeEvent event;
-        event.kind = COMPONENT_ASYNC_EVENT;
-        event.componentAsyncEvent.subKind = ON_TIME_PICKER_CHANGE;
-        event.extraParam = reinterpret_cast<intptr_t>(extraParam);
-        const auto* eventInfo = TypeInfoHelper::DynamicCast<DatePickerChangeEvent>(info);
-        std::unique_ptr<JsonValue> argsPtr = JsonUtil::ParseJsonString(eventInfo->GetSelectedStr());
-        if (!argsPtr) {
-            event.componentAsyncEvent.data[0].i32 = 0;
-            event.componentAsyncEvent.data[1].i32 = 0;
-        }
-        auto hour = argsPtr->GetValue("hour");
-        auto minute = argsPtr->GetValue("minute");
-        if (hour && hour->IsNumber()) {
-            event.componentAsyncEvent.data[0].i32 = hour->GetInt();
-        }
-        if (minute && minute->IsNumber()) {
-            event.componentAsyncEvent.data[1].i32 = minute->GetInt();
-        }
-        SendArkUIAsyncEvent(&event);
-    };
-    TimePickerModelNG::SetOnChange(frameNode, std::move(onChange));
+void SetTimePickerOnChange(ArkUINodeHandle node, void *extraParam) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto onChange = [extraParam](const BaseEventInfo *info) {
+    ArkUINodeEvent event;
+    event.kind = COMPONENT_ASYNC_EVENT;
+    event.componentAsyncEvent.subKind = ON_TIME_PICKER_CHANGE;
+    event.extraParam = reinterpret_cast<intptr_t>(extraParam);
+    const auto *eventInfo =
+        TypeInfoHelper::DynamicCast<DatePickerChangeEvent>(info);
+    std::unique_ptr<JsonValue> argsPtr =
+        JsonUtil::ParseJsonString(eventInfo->GetSelectedStr());
+    if (!argsPtr) {
+      event.componentAsyncEvent.data[0].i32 = 0;
+      event.componentAsyncEvent.data[1].i32 = 0;
+    }
+    auto hour = argsPtr->GetValue("hour");
+    auto minute = argsPtr->GetValue("minute");
+    if (hour && hour->IsNumber()) {
+      event.componentAsyncEvent.data[0].i32 = hour->GetInt();
+    }
+    if (minute && minute->IsNumber()) {
+      event.componentAsyncEvent.data[1].i32 = minute->GetInt();
+    }
+    SendArkUIAsyncEvent(&event);
+  };
+  TimePickerModelNG::SetOnChange(frameNode, std::move(onChange));
 }
 } // namespace NodeModifier
 } // namespace OHOS::Ace::NG

@@ -30,135 +30,147 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT BorderImage final : public AceType {
-    DECLARE_ACE_TYPE(BorderImage, AceType);
+  DECLARE_ACE_TYPE(BorderImage, AceType);
 
 public:
-    const static uint8_t OUTSET_BIT = 1 << 0;
-    const static uint8_t REPEAT_BIT = 1 << 1;
-    const static uint8_t SLICE_BIT = 1 << 2;
-    const static uint8_t SOURCE_BIT = 1 << 3;
-    const static uint8_t WIDTH_BIT = 1 << 4;
-    const static uint8_t GRADIENT_BIT = 1 << 5;
+  const static uint8_t OUTSET_BIT = 1 << 0;
+  const static uint8_t REPEAT_BIT = 1 << 1;
+  const static uint8_t SLICE_BIT = 1 << 2;
+  const static uint8_t SOURCE_BIT = 1 << 3;
+  const static uint8_t WIDTH_BIT = 1 << 4;
+  const static uint8_t GRADIENT_BIT = 1 << 5;
 
-    BorderImage() = default;
-    explicit BorderImage(const std::string& src)
-    {
-        src_ = src;
+  BorderImage() = default;
+  explicit BorderImage(const std::string &src) { src_ = src; }
+
+  ~BorderImage() override = default;
+
+  const std::string &GetSrc() const { return src_; }
+
+  void SetSrc(const std::string &src) { src_ = src; }
+
+  std::string SliceToString() {
+    std::string str;
+    if (borderImageLeft_.GetBorderImageSlice() ==
+            borderImageRight_.GetBorderImageSlice() &&
+        borderImageRight_.GetBorderImageSlice() ==
+            borderImageTop_.GetBorderImageSlice() &&
+        borderImageTop_.GetBorderImageSlice() ==
+            borderImageBottom_.GetBorderImageSlice()) {
+      str.append(borderImageLeft_.GetBorderImageSlice().ToString());
+    } else {
+      str.append("left: [")
+          .append(borderImageLeft_.GetBorderImageSlice().ToString())
+          .append("] ");
+      str.append("right: [")
+          .append(borderImageRight_.GetBorderImageSlice().ToString())
+          .append("] ");
+      str.append("top: [")
+          .append(borderImageTop_.GetBorderImageSlice().ToString())
+          .append("] ");
+      str.append("bottom: [")
+          .append(borderImageBottom_.GetBorderImageSlice().ToString())
+          .append("]");
     }
+    return str;
+  }
 
-    ~BorderImage() override = default;
-
-    const std::string& GetSrc() const
-    {
-        return src_;
+  std::string OutsetToString() {
+    std::string str;
+    if (borderImageLeft_.GetBorderImageOutset() ==
+            borderImageRight_.GetBorderImageOutset() &&
+        borderImageRight_.GetBorderImageOutset() ==
+            borderImageTop_.GetBorderImageOutset() &&
+        borderImageTop_.GetBorderImageOutset() ==
+            borderImageBottom_.GetBorderImageOutset()) {
+      str.append(borderImageLeft_.GetBorderImageOutset().ToString());
+    } else {
+      str.append("left: [")
+          .append(borderImageLeft_.GetBorderImageOutset().ToString())
+          .append("] ");
+      str.append("right: [")
+          .append(borderImageRight_.GetBorderImageOutset().ToString())
+          .append("] ");
+      str.append("top: [")
+          .append(borderImageTop_.GetBorderImageOutset().ToString())
+          .append("] ");
+      str.append("bottom: [")
+          .append(borderImageBottom_.GetBorderImageOutset().ToString())
+          .append("]");
     }
+    return str;
+  }
 
-    void SetSrc(const std::string& src)
-    {
-        src_ = src;
+  std::string WidthToString() {
+    std::string str;
+    if (borderImageLeft_.GetBorderImageWidth() ==
+            borderImageRight_.GetBorderImageWidth() &&
+        borderImageRight_.GetBorderImageWidth() ==
+            borderImageTop_.GetBorderImageWidth() &&
+        borderImageTop_.GetBorderImageWidth() ==
+            borderImageBottom_.GetBorderImageWidth()) {
+      str.append(borderImageLeft_.GetBorderImageWidth().ToString());
+    } else {
+      str.append("left: [")
+          .append(borderImageLeft_.GetBorderImageWidth().ToString())
+          .append("] ");
+      str.append("right: [")
+          .append(borderImageRight_.GetBorderImageWidth().ToString())
+          .append("] ");
+      str.append("top: [")
+          .append(borderImageTop_.GetBorderImageWidth().ToString())
+          .append("] ");
+      str.append("bottom: [")
+          .append(borderImageBottom_.GetBorderImageWidth().ToString())
+          .append("]");
     }
+    return str;
+  }
 
-    std::string SliceToString()
-    {
-        std::string str;
-        if (borderImageLeft_.GetBorderImageSlice() == borderImageRight_.GetBorderImageSlice() &&
-            borderImageRight_.GetBorderImageSlice() == borderImageTop_.GetBorderImageSlice() &&
-            borderImageTop_.GetBorderImageSlice() == borderImageBottom_.GetBorderImageSlice()) {
-            str.append(borderImageLeft_.GetBorderImageSlice().ToString());
-        } else {
-            str.append("left: [").append(borderImageLeft_.GetBorderImageSlice().ToString()).append("] ");
-            str.append("right: [").append(borderImageRight_.GetBorderImageSlice().ToString()).append("] ");
-            str.append("top: [").append(borderImageTop_.GetBorderImageSlice().ToString()).append("] ");
-            str.append("bottom: [").append(borderImageBottom_.GetBorderImageSlice().ToString()).append("]");
-        }
-        return str;
-    }
+  struct BorderImageOption {
+    std::optional<Dimension> leftDimension;
+    std::optional<Dimension> rightDimension;
+    std::optional<Dimension> topDimension;
+    std::optional<Dimension> bottomDimension;
+    std::optional<Dimension> startDimension;
+    std::optional<Dimension> endDimension;
+  };
 
-    std::string OutsetToString()
-    {
-        std::string str;
-        if (borderImageLeft_.GetBorderImageOutset() == borderImageRight_.GetBorderImageOutset() &&
-            borderImageRight_.GetBorderImageOutset() == borderImageTop_.GetBorderImageOutset() &&
-            borderImageTop_.GetBorderImageOutset() == borderImageBottom_.GetBorderImageOutset()) {
-            str.append(borderImageLeft_.GetBorderImageOutset().ToString());
-        } else {
-            str.append("left: [").append(borderImageLeft_.GetBorderImageOutset().ToString()).append("] ");
-            str.append("right: [").append(borderImageRight_.GetBorderImageOutset().ToString()).append("] ");
-            str.append("top: [").append(borderImageTop_.GetBorderImageOutset().ToString()).append("] ");
-            str.append("bottom: [").append(borderImageBottom_.GetBorderImageOutset().ToString()).append("]");
-        }
-        return str;
-    }
+  void SetEdgeSlice(BorderImageDirection direction,
+                    const Dimension &sliceDimension);
 
-    std::string WidthToString()
-    {
-        std::string str;
-        if (borderImageLeft_.GetBorderImageWidth() == borderImageRight_.GetBorderImageWidth() &&
-            borderImageRight_.GetBorderImageWidth() == borderImageTop_.GetBorderImageWidth() &&
-            borderImageTop_.GetBorderImageWidth() == borderImageBottom_.GetBorderImageWidth()) {
-            str.append(borderImageLeft_.GetBorderImageWidth().ToString());
-        } else {
-            str.append("left: [").append(borderImageLeft_.GetBorderImageWidth().ToString()).append("] ");
-            str.append("right: [").append(borderImageRight_.GetBorderImageWidth().ToString()).append("] ");
-            str.append("top: [").append(borderImageTop_.GetBorderImageWidth().ToString()).append("] ");
-            str.append("bottom: [").append(borderImageBottom_.GetBorderImageWidth().ToString()).append("]");
-        }
-        return str;
-    }
+  void SetEdgeOutset(BorderImageDirection direction,
+                     const Dimension &outsetDimension);
 
-    struct BorderImageOption {
-        std::optional<Dimension> leftDimension;
-        std::optional<Dimension> rightDimension;
-        std::optional<Dimension> topDimension;
-        std::optional<Dimension> bottomDimension;
-        std::optional<Dimension> startDimension;
-        std::optional<Dimension> endDimension;
-    };
+  void SetEdgeWidth(BorderImageDirection direction,
+                    const Dimension &widthDimension);
 
-    void SetEdgeSlice(BorderImageDirection direction, const Dimension& sliceDimension);
+  void SetRepeatMode(BorderImageRepeat repeatMode) { repeatMode_ = repeatMode; }
 
-    void SetEdgeOutset(BorderImageDirection direction, const Dimension& outsetDimension);
+  BorderImageRepeat GetRepeatMode() { return repeatMode_; }
 
-    void SetEdgeWidth(BorderImageDirection direction, const Dimension& widthDimension);
+  void SetNeedFillCenter(bool needFillCenter) {
+    needFillCenter_ = needFillCenter;
+  }
 
-    void SetRepeatMode(BorderImageRepeat repeatMode)
-    {
-        repeatMode_ = repeatMode;
-    }
+  bool GetNeedFillCenter() const { return needFillCenter_; }
 
-    BorderImageRepeat GetRepeatMode()
-    {
-        return repeatMode_;
-    }
+  BorderImageEdge &GetBorderImageEdge(BorderImageDirection direction);
 
-    void SetNeedFillCenter(bool needFillCenter)
-    {
-        needFillCenter_ = needFillCenter;
-    }
+  bool HasBorderImageWidth() const { return hasBorderImageWidth_; }
 
-    bool GetNeedFillCenter() const
-    {
-        return needFillCenter_;
-    }
+  std::optional<BorderImageEdge> borderImageStart_;
+  std::optional<BorderImageEdge> borderImageEnd_;
 
-    BorderImageEdge& GetBorderImageEdge(BorderImageDirection direction);
-
-    bool HasBorderImageWidth() const
-    {
-        return hasBorderImageWidth_;
-    }
-
-    std::optional<BorderImageEdge> borderImageStart_;
-    std::optional<BorderImageEdge> borderImageEnd_;
 private:
-    std::string src_;
-    BorderImageEdge borderImageLeft_;
-    BorderImageEdge borderImageTop_;
-    BorderImageEdge borderImageRight_;
-    BorderImageEdge borderImageBottom_;
-    BorderImageRepeat repeatMode_ = BorderImageRepeat::STRETCH;
-    bool needFillCenter_ = false;
-    bool hasBorderImageWidth_ = false;
+  std::string src_;
+  BorderImageEdge borderImageLeft_;
+  BorderImageEdge borderImageTop_;
+  BorderImageEdge borderImageRight_;
+  BorderImageEdge borderImageBottom_;
+  BorderImageRepeat repeatMode_ = BorderImageRepeat::STRETCH;
+  bool needFillCenter_ = false;
+  bool hasBorderImageWidth_ = false;
 };
 
 } // namespace OHOS::Ace

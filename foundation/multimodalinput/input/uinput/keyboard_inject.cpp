@@ -26,39 +26,40 @@ namespace OHOS {
 namespace MMI {
 namespace {
 std::shared_ptr<KeyboardInject> g_instance = nullptr;
-constexpr int32_t INPUT_KEY_BACK { 2 };
-constexpr int32_t LINUX_KEY_BACK { 158 };
+constexpr int32_t INPUT_KEY_BACK{2};
+constexpr int32_t LINUX_KEY_BACK{158};
 } // namespace
 std::mutex KeyboardInject::mutex_;
 std::unique_ptr<VirtualKeyboard> g_pKeyboard = nullptr;
 std::unique_ptr<InjectThread> KeyboardInject::injectThread_ = nullptr;
 
-KeyboardInject::KeyboardInject()
-{
-    std::lock_guard<std::mutex> keyboardLock(mutex_);
-    auto it = keyCodeMap_.find(INPUT_KEY_BACK);
-    if (it == keyCodeMap_.end()) {
-        auto ret = keyCodeMap_.insert(std::make_pair(INPUT_KEY_BACK, LINUX_KEY_BACK));
-        MMI_HILOGD("ret.second:%{public}d", ret.second);
-    }
-    injectThread_ = std::make_unique<InjectThread>();
-    g_pKeyboard = std::make_unique<VirtualKeyboard>();
-    g_pKeyboard->SetUp();
+KeyboardInject::KeyboardInject() {
+  std::lock_guard<std::mutex> keyboardLock(mutex_);
+  auto it = keyCodeMap_.find(INPUT_KEY_BACK);
+  if (it == keyCodeMap_.end()) {
+    auto ret =
+        keyCodeMap_.insert(std::make_pair(INPUT_KEY_BACK, LINUX_KEY_BACK));
+    MMI_HILOGD("ret.second:%{public}d", ret.second);
+  }
+  injectThread_ = std::make_unique<InjectThread>();
+  g_pKeyboard = std::make_unique<VirtualKeyboard>();
+  g_pKeyboard->SetUp();
 }
 
 KeyboardInject::~KeyboardInject() {}
 
-void KeyboardInject::InjectKeyEvent(uint16_t code, uint32_t value) const
-{
-    std::lock_guard<std::mutex> keyboardLock(mutex_);
-    auto it = keyCodeMap_.find(code);
-    if (it == keyCodeMap_.end()) {
-        return;
-    }
-    InjectInputEvent injectInputEvent = { injectThread_->KEYBOARD_DEVICE_ID, EV_KEY, it->second, value };
-    injectThread_->WaitFunc(injectInputEvent);
-    InjectInputEvent injectInputSync = { injectThread_->KEYBOARD_DEVICE_ID, EV_SYN, SYN_REPORT, 0 };
-    injectThread_->WaitFunc(injectInputSync);
+void KeyboardInject::InjectKeyEvent(uint16_t code, uint32_t value) const {
+  std::lock_guard<std::mutex> keyboardLock(mutex_);
+  auto it = keyCodeMap_.find(code);
+  if (it == keyCodeMap_.end()) {
+    return;
+  }
+  InjectInputEvent injectInputEvent = {injectThread_->KEYBOARD_DEVICE_ID,
+                                       EV_KEY, it->second, value};
+  injectThread_->WaitFunc(injectInputEvent);
+  InjectInputEvent injectInputSync = {injectThread_->KEYBOARD_DEVICE_ID, EV_SYN,
+                                      SYN_REPORT, 0};
+  injectThread_->WaitFunc(injectInputSync);
 }
 } // namespace MMI
 } // namespace OHOS

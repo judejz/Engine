@@ -19,16 +19,15 @@
 
 namespace OHOS::Ace::NG {
 
-void SearchNode::AddChildToGroup(const RefPtr<UINode>& child, int32_t slot)
-{
-    if (searchChildren_.find(child->GetId()) != searchChildren_.end()) {
-        return;
-    }
+void SearchNode::AddChildToGroup(const RefPtr<UINode> &child, int32_t slot) {
+  if (searchChildren_.find(child->GetId()) != searchChildren_.end()) {
+    return;
+  }
 
-    searchChildren_.emplace(child->GetId());
-    auto searchNode = GetChildren().back();
-    CHECK_NULL_VOID(searchNode);
-    child->MountToParent(searchNode);
+  searchChildren_.emplace(child->GetId());
+  auto searchNode = GetChildren().back();
+  CHECK_NULL_VOID(searchNode);
+  child->MountToParent(searchNode);
 }
 
 } // namespace OHOS::Ace::NG

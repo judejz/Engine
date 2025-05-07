@@ -21,11 +21,11 @@
 namespace OHOS::Ace {
 
 class RosenRenderSvgG : public RenderSvgG {
-    DECLARE_ACE_TYPE(RosenRenderSvgG, RenderSvgG);
+  DECLARE_ACE_TYPE(RosenRenderSvgG, RenderSvgG);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void PaintDirectly(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void PaintDirectly(RenderContext &context, const Offset &offset) override;
 
 private:
 };

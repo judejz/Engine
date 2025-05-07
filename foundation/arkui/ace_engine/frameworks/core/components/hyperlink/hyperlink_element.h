@@ -22,11 +22,11 @@
 namespace OHOS::Ace {
 
 class HyperlinkElement : public ComponentGroupElement, public FocusNode {
-    DECLARE_ACE_TYPE(HyperlinkElement, ComponentGroupElement, FocusNode);
+  DECLARE_ACE_TYPE(HyperlinkElement, ComponentGroupElement, FocusNode);
 
 public:
-    HyperlinkElement() = default;
-    ~HyperlinkElement() override = default;
+  HyperlinkElement() = default;
+  ~HyperlinkElement() override = default;
 };
 
 } // namespace OHOS::Ace

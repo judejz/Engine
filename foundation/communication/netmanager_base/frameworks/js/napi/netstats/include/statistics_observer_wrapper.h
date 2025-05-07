@@ -31,23 +31,22 @@ namespace OHOS {
 namespace NetManagerStandard {
 class StatisticsObserverWrapper : public Singleton<StatisticsObserverWrapper> {
 public:
-    StatisticsObserverWrapper();
-    ~StatisticsObserverWrapper();
+  StatisticsObserverWrapper();
+  ~StatisticsObserverWrapper();
 
-    napi_value On(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events,
-                  bool asyncCallback);
-    napi_value Off(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events,
-                   bool asyncCallback);
+  napi_value On(napi_env env, napi_callback_info info,
+                const std::initializer_list<std::string> &events,
+                bool asyncCallback);
+  napi_value Off(napi_env env, napi_callback_info info,
+                 const std::initializer_list<std::string> &events,
+                 bool asyncCallback);
 
-    EventManager *GetEventManager() const
-    {
-        return manager_;
-    }
+  EventManager *GetEventManager() const { return manager_; }
 
 private:
-    sptr<StatisticsCallbackObserver> observer_ = nullptr;
-    EventManager *manager_ = nullptr;
-    bool registered_ = false;
+  sptr<StatisticsCallbackObserver> observer_ = nullptr;
+  EventManager *manager_ = nullptr;
+  bool registered_ = false;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

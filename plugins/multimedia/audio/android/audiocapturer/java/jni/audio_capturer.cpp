@@ -19,329 +19,350 @@
 namespace OHOS {
 namespace AudioStandard {
 AudioCapturer::~AudioCapturer() = default;
-AudioCapturerPrivate::~AudioCapturerPrivate()
-{
-    capturerImpl_ = nullptr;
+AudioCapturerPrivate::~AudioCapturerPrivate() { capturerImpl_ = nullptr; }
+
+std::unique_ptr<AudioCapturer>
+AudioCapturer::Create(AudioStreamType audioStreamType) {
+  AppInfo appInfo = {};
+  return Create(audioStreamType, appInfo);
 }
 
-std::unique_ptr<AudioCapturer> AudioCapturer::Create(AudioStreamType audioStreamType)
-{
-    AppInfo appInfo = {};
-    return Create(audioStreamType, appInfo);
+std::unique_ptr<AudioCapturer>
+AudioCapturer::Create(AudioStreamType audioStreamType, const AppInfo &appInfo) {
+  return Create(audioStreamType, appInfo);
 }
 
-std::unique_ptr<AudioCapturer> AudioCapturer::Create(AudioStreamType audioStreamType, const AppInfo& appInfo)
-{
-    return Create(audioStreamType, appInfo);
+std::unique_ptr<AudioCapturer>
+AudioCapturer::Create(const AudioCapturerOptions &options) {
+  AppInfo appInfo = {};
+  return Create(options, "", appInfo);
 }
 
-std::unique_ptr<AudioCapturer> AudioCapturer::Create(const AudioCapturerOptions& options)
-{
-    AppInfo appInfo = {};
-    return Create(options, "", appInfo);
+std::unique_ptr<AudioCapturer>
+AudioCapturer::Create(const AudioCapturerOptions &options,
+                      const AppInfo &appInfo) {
+  return Create(options, "", appInfo);
 }
 
-std::unique_ptr<AudioCapturer> AudioCapturer::Create(const AudioCapturerOptions& options, const AppInfo& appInfo)
-{
-    return Create(options, "", appInfo);
+std::unique_ptr<AudioCapturer>
+AudioCapturer::Create(const AudioCapturerOptions &options,
+                      const std::string cachePath) {
+  AppInfo appInfo = {};
+  return Create(options, cachePath, appInfo);
 }
 
-std::unique_ptr<AudioCapturer> AudioCapturer::Create(const AudioCapturerOptions& options, const std::string cachePath)
-{
-    AppInfo appInfo = {};
-    return Create(options, cachePath, appInfo);
-}
+std::unique_ptr<AudioCapturer>
+AudioCapturer::Create(const AudioCapturerOptions &capturerOptions,
+                      const std::string cachePath, const AppInfo &appInfo) {
+  AUDIO_DEBUG_LOG("AudioCapturer::Create");
 
-std::unique_ptr<AudioCapturer> AudioCapturer::Create(
-    const AudioCapturerOptions& capturerOptions, const std::string cachePath, const AppInfo& appInfo)
-{
-    AUDIO_DEBUG_LOG("AudioCapturer::Create");
-
-    auto audioCapturer = std::make_unique<AudioCapturerPrivate>();
-    if (audioCapturer->CheckParams(capturerOptions) != SUCCESS) {
-        AUDIO_ERR_LOG("CheckParams failed in capturer");
-        audioCapturer = nullptr;
-    } else {
-        if (audioCapturer->CreateAudioRecord(capturerOptions) != SUCCESS) {
-            audioCapturer = nullptr;
-        }
+  auto audioCapturer = std::make_unique<AudioCapturerPrivate>();
+  if (audioCapturer->CheckParams(capturerOptions) != SUCCESS) {
+    AUDIO_ERR_LOG("CheckParams failed in capturer");
+    audioCapturer = nullptr;
+  } else {
+    if (audioCapturer->CreateAudioRecord(capturerOptions) != SUCCESS) {
+      audioCapturer = nullptr;
     }
-    return audioCapturer;
+  }
+  return audioCapturer;
 }
 
-int32_t AudioCapturerPrivate::CreateAudioRecord(const AudioCapturerOptions& capturerOptions)
-{
-    capturerImpl_ = std::make_shared<AudioCapturerImpl>();
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR, "capturerImpl_ == nullptr.");
-    return capturerImpl_->CreateAudioRecord(capturerOptions);
+int32_t AudioCapturerPrivate::CreateAudioRecord(
+    const AudioCapturerOptions &capturerOptions) {
+  capturerImpl_ = std::make_shared<AudioCapturerImpl>();
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR,
+                           "capturerImpl_ == nullptr.");
+  return capturerImpl_->CreateAudioRecord(capturerOptions);
 }
 
-int32_t AudioCapturerPrivate::CheckParams(const AudioCapturerOptions& capturerOptions)
-{
-    auto sourceType = capturerOptions.capturerInfo.sourceType;
-    CHECK_AND_RETURN_RET_LOG(sourceType >= SOURCE_TYPE_MIC && sourceType <= SOURCE_TYPE_MAX, ERR_NOT_SUPPORTED,
-        "AudioCapturerPrivate::CheckParams.Invalid source type %{public}d!", sourceType);
+int32_t
+AudioCapturerPrivate::CheckParams(const AudioCapturerOptions &capturerOptions) {
+  auto sourceType = capturerOptions.capturerInfo.sourceType;
+  CHECK_AND_RETURN_RET_LOG(
+      sourceType >= SOURCE_TYPE_MIC && sourceType <= SOURCE_TYPE_MAX,
+      ERR_NOT_SUPPORTED,
+      "AudioCapturerPrivate::CheckParams.Invalid source type %{public}d!",
+      sourceType);
 
-    if (!IsFormatValid(capturerOptions.streamInfo.format) ||
-        !IsCapturerChannelValid(capturerOptions.streamInfo.channels) ||
-        !IsEncodingTypeValid(capturerOptions.streamInfo.encoding) ||
-        !IsSamplingRateValid(capturerOptions.streamInfo.samplingRate)) {
-        AUDIO_ERR_LOG("AudioCapturerPrivate::CheckParams Unsupported audio parameter");
-        return ERR_NOT_SUPPORTED;
-    }
-    return SUCCESS;
+  if (!IsFormatValid(capturerOptions.streamInfo.format) ||
+      !IsCapturerChannelValid(capturerOptions.streamInfo.channels) ||
+      !IsEncodingTypeValid(capturerOptions.streamInfo.encoding) ||
+      !IsSamplingRateValid(capturerOptions.streamInfo.samplingRate)) {
+    AUDIO_ERR_LOG(
+        "AudioCapturerPrivate::CheckParams Unsupported audio parameter");
+    return ERR_NOT_SUPPORTED;
+  }
+  return SUCCESS;
 }
 
-bool AudioCapturerPrivate::IsFormatValid(uint8_t format)
-{
-    bool isValidFormat =
-        (find(AUDIO_SUPPORTED_FORMATS.begin(), AUDIO_SUPPORTED_FORMATS.end(), format) != AUDIO_SUPPORTED_FORMATS.end());
-    AUDIO_DEBUG_LOG("AudioCapturerPrivate::IsFormatValid: %{public}s", isValidFormat ? "true" : "false");
-    return isValidFormat;
+bool AudioCapturerPrivate::IsFormatValid(uint8_t format) {
+  bool isValidFormat =
+      (find(AUDIO_SUPPORTED_FORMATS.begin(), AUDIO_SUPPORTED_FORMATS.end(),
+            format) != AUDIO_SUPPORTED_FORMATS.end());
+  AUDIO_DEBUG_LOG("AudioCapturerPrivate::IsFormatValid: %{public}s",
+                  isValidFormat ? "true" : "false");
+  return isValidFormat;
 }
 
-bool AudioCapturerPrivate::IsCapturerChannelValid(uint8_t channel)
-{
-    bool isValidChannel = (find(CAPTURER_SUPPORTED_CHANNELS.begin(), CAPTURER_SUPPORTED_CHANNELS.end(), channel) !=
-                           CAPTURER_SUPPORTED_CHANNELS.end());
-    AUDIO_DEBUG_LOG("IsChannelValid: %{public}s", isValidChannel ? "true" : "false");
-    return isValidChannel;
+bool AudioCapturerPrivate::IsCapturerChannelValid(uint8_t channel) {
+  bool isValidChannel = (find(CAPTURER_SUPPORTED_CHANNELS.begin(),
+                              CAPTURER_SUPPORTED_CHANNELS.end(),
+                              channel) != CAPTURER_SUPPORTED_CHANNELS.end());
+  AUDIO_DEBUG_LOG("IsChannelValid: %{public}s",
+                  isValidChannel ? "true" : "false");
+  return isValidChannel;
 }
 
-bool AudioCapturerPrivate::IsEncodingTypeValid(uint8_t encodingType)
-{
-    bool isValidEncodingType = (find(AUDIO_SUPPORTED_ENCODING_TYPES.begin(), AUDIO_SUPPORTED_ENCODING_TYPES.end(),
-        encodingType) != AUDIO_SUPPORTED_ENCODING_TYPES.end());
-    AUDIO_DEBUG_LOG("AudioCapturerPrivate::IsEncodingTypeValid: %{public}s", isValidEncodingType ? "true" : "false");
-    return isValidEncodingType;
+bool AudioCapturerPrivate::IsEncodingTypeValid(uint8_t encodingType) {
+  bool isValidEncodingType =
+      (find(AUDIO_SUPPORTED_ENCODING_TYPES.begin(),
+            AUDIO_SUPPORTED_ENCODING_TYPES.end(),
+            encodingType) != AUDIO_SUPPORTED_ENCODING_TYPES.end());
+  AUDIO_DEBUG_LOG("AudioCapturerPrivate::IsEncodingTypeValid: %{public}s",
+                  isValidEncodingType ? "true" : "false");
+  return isValidEncodingType;
 }
 
-bool AudioCapturerPrivate::IsSamplingRateValid(uint32_t samplingRate)
-{
-    bool isValidSamplingRate = (find(AUDIO_SUPPORTED_SAMPLING_RATES.begin(), AUDIO_SUPPORTED_SAMPLING_RATES.end(),
-        samplingRate) != AUDIO_SUPPORTED_SAMPLING_RATES.end());
-    AUDIO_DEBUG_LOG("AudioCapturerPrivate: IsSamplingRateValid: %{public}s", isValidSamplingRate ? "true" : "false");
-    return isValidSamplingRate;
+bool AudioCapturerPrivate::IsSamplingRateValid(uint32_t samplingRate) {
+  bool isValidSamplingRate =
+      (find(AUDIO_SUPPORTED_SAMPLING_RATES.begin(),
+            AUDIO_SUPPORTED_SAMPLING_RATES.end(),
+            samplingRate) != AUDIO_SUPPORTED_SAMPLING_RATES.end());
+  AUDIO_DEBUG_LOG("AudioCapturerPrivate: IsSamplingRateValid: %{public}s",
+                  isValidSamplingRate ? "true" : "false");
+  return isValidSamplingRate;
 }
 
-int32_t AudioCapturerPrivate::UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig &config)
-{
-    return 0;
+int32_t AudioCapturerPrivate::UpdatePlaybackCaptureConfig(
+    const AudioPlaybackCaptureConfig &config) {
+  return 0;
 }
 
-int32_t AudioCapturerPrivate::SetCapturerCallback(const std::shared_ptr<AudioCapturerCallback>& callback)
-{
-    AUDIO_DEBUG_LOG("AudioCapturerPrivate::SetCapturerCallback");
-    CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM, "input param is invalid.");
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR, "capturerImpl_ == nullptr.");
+int32_t AudioCapturerPrivate::SetCapturerCallback(
+    const std::shared_ptr<AudioCapturerCallback> &callback) {
+  AUDIO_DEBUG_LOG("AudioCapturerPrivate::SetCapturerCallback");
+  CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM,
+                           "input param is invalid.");
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR,
+                           "capturerImpl_ == nullptr.");
 
-    return capturerImpl_->SetCapturerCallback(callback);
+  return capturerImpl_->SetCapturerCallback(callback);
 }
 
-int32_t AudioCapturerPrivate::GetCapturerInfo(AudioCapturerInfo& capturerInfo) const
-{
-    AUDIO_DEBUG_LOG("AudioCapturerPrivate::GetCapturerInfo");
+int32_t
+AudioCapturerPrivate::GetCapturerInfo(AudioCapturerInfo &capturerInfo) const {
+  AUDIO_DEBUG_LOG("AudioCapturerPrivate::GetCapturerInfo");
 
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR, "capturerImpl_ == nullptr.");
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR,
+                           "capturerImpl_ == nullptr.");
 
-    return capturerImpl_->GetCapturerInfo(capturerInfo);
+  return capturerImpl_->GetCapturerInfo(capturerInfo);
 }
 
-int32_t AudioCapturerPrivate::GetStreamInfo(AudioStreamInfo& streamInfo) const
-{
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR, "capturerImpl_ == nullptr.");
+int32_t AudioCapturerPrivate::GetStreamInfo(AudioStreamInfo &streamInfo) const {
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR,
+                           "capturerImpl_ == nullptr.");
 
-    return capturerImpl_->GetStreamInfo(streamInfo);
+  return capturerImpl_->GetStreamInfo(streamInfo);
 }
 
 int32_t AudioCapturerPrivate::SetCapturerPositionCallback(
-    int64_t markPosition, const std::shared_ptr<CapturerPositionCallback>& callback)
-{
-    CHECK_AND_RETURN_RET_LOG((callback != nullptr) && (markPosition > 0), ERR_INVALID_PARAM, "input param is invalid");
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR, "capturerImpl_ == nullptr.");
+    int64_t markPosition,
+    const std::shared_ptr<CapturerPositionCallback> &callback) {
+  CHECK_AND_RETURN_RET_LOG((callback != nullptr) && (markPosition > 0),
+                           ERR_INVALID_PARAM, "input param is invalid");
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR,
+                           "capturerImpl_ == nullptr.");
 
-    return capturerImpl_->SetCapturerPositionCallback(markPosition, callback);
+  return capturerImpl_->SetCapturerPositionCallback(markPosition, callback);
 }
 
-void AudioCapturerPrivate::UnsetCapturerPositionCallback()
-{
-    CHECK_AND_RETURN_LOG(capturerImpl_ != nullptr, "capturerImpl_ == nullptr.");
+void AudioCapturerPrivate::UnsetCapturerPositionCallback() {
+  CHECK_AND_RETURN_LOG(capturerImpl_ != nullptr, "capturerImpl_ == nullptr.");
 
-    return capturerImpl_->UnsetCapturerPositionCallback();
+  return capturerImpl_->UnsetCapturerPositionCallback();
 }
 
 int32_t AudioCapturerPrivate::SetCapturerPeriodPositionCallback(
-    int64_t frameNumber, const std::shared_ptr<CapturerPeriodPositionCallback>& callback)
-{
-    CHECK_AND_RETURN_RET_LOG((callback != nullptr) && (frameNumber > 0), ERR_INVALID_PARAM, "input param is invalid");
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR, "capturerImpl_ == nullptr.");
+    int64_t frameNumber,
+    const std::shared_ptr<CapturerPeriodPositionCallback> &callback) {
+  CHECK_AND_RETURN_RET_LOG((callback != nullptr) && (frameNumber > 0),
+                           ERR_INVALID_PARAM, "input param is invalid");
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR,
+                           "capturerImpl_ == nullptr.");
 
-    return capturerImpl_->SetCapturerPeriodPositionCallback(frameNumber, callback);
+  return capturerImpl_->SetCapturerPeriodPositionCallback(frameNumber,
+                                                          callback);
 }
 
-void AudioCapturerPrivate::UnsetCapturerPeriodPositionCallback()
-{
-    CHECK_AND_RETURN_LOG(capturerImpl_ != nullptr, "capturerImpl_ == nullptr.");
+void AudioCapturerPrivate::UnsetCapturerPeriodPositionCallback() {
+  CHECK_AND_RETURN_LOG(capturerImpl_ != nullptr, "capturerImpl_ == nullptr.");
 
-    return capturerImpl_->UnsetCapturerPeriodPositionCallback();
+  return capturerImpl_->UnsetCapturerPeriodPositionCallback();
 }
 
-bool AudioCapturerPrivate::Start() const
-{
-    AUDIO_DEBUG_LOG("AudioCapturerPrivate::Start");
+bool AudioCapturerPrivate::Start() const {
+  AUDIO_DEBUG_LOG("AudioCapturerPrivate::Start");
 
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, false, "capturerImpl_ == nullptr.");
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, false,
+                           "capturerImpl_ == nullptr.");
 
-    return capturerImpl_->Start();
+  return capturerImpl_->Start();
 }
 
-int32_t AudioCapturerPrivate::Read(uint8_t& buffer, size_t userSize, bool isBlockingRead) const
-{
-    return 0;
+int32_t AudioCapturerPrivate::Read(uint8_t &buffer, size_t userSize,
+                                   bool isBlockingRead) const {
+  return 0;
 }
 
-CapturerState AudioCapturerPrivate::GetStatus() const
-{
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, CAPTURER_INVALID, "capturerImpl_ == nullptr.");
+CapturerState AudioCapturerPrivate::GetStatus() const {
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, CAPTURER_INVALID,
+                           "capturerImpl_ == nullptr.");
 
-    return capturerImpl_->GetStatus();
+  return capturerImpl_->GetStatus();
 }
 
-bool AudioCapturerPrivate::GetAudioTime(Timestamp& timestamp, Timestamp::Timestampbase base) const
-{
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, false, "capturerImpl_ == nullptr.");
+bool AudioCapturerPrivate::GetAudioTime(Timestamp &timestamp,
+                                        Timestamp::Timestampbase base) const {
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, false,
+                           "capturerImpl_ == nullptr.");
 
-    return capturerImpl_->GetAudioTime(timestamp, base);
+  return capturerImpl_->GetAudioTime(timestamp, base);
 }
 
-bool AudioCapturerPrivate::Pause() const
-{
-    return true;
+bool AudioCapturerPrivate::Pause() const { return true; }
+
+bool AudioCapturerPrivate::Stop() const {
+  AUDIO_DEBUG_LOG("AudioCapturerPrivate::Stop");
+
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, false,
+                           "capturerImpl_ == nullptr.");
+
+  return capturerImpl_->Stop();
 }
 
-bool AudioCapturerPrivate::Stop() const
-{
-    AUDIO_DEBUG_LOG("AudioCapturerPrivate::Stop");
+bool AudioCapturerPrivate::Flush() const { return true; }
 
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, false, "capturerImpl_ == nullptr.");
+bool AudioCapturerPrivate::Release() {
+  AUDIO_DEBUG_LOG("AudioCapturerPrivate::Release");
 
-    return capturerImpl_->Stop();
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, false,
+                           "capturerImpl_ == nullptr.");
+
+  return capturerImpl_->Release();
 }
 
-bool AudioCapturerPrivate::Flush() const
-{
-    return true;
+int32_t AudioCapturerPrivate::GetBufferSize(size_t &bufferSize) const {
+  AUDIO_DEBUG_LOG("AudioCapturerPrivate::GetBufferSize");
+
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR,
+                           "capturerImpl_ == nullptr.");
+
+  return capturerImpl_->GetBufferSize(bufferSize);
 }
 
-bool AudioCapturerPrivate::Release()
-{
-    AUDIO_DEBUG_LOG("AudioCapturerPrivate::Release");
+int32_t AudioCapturerPrivate::GetAudioStreamId(uint32_t &sessionID) const {
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR,
+                           "capturerImpl_ == nullptr.");
 
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, false, "capturerImpl_ == nullptr.");
-
-    return capturerImpl_->Release();
+  return capturerImpl_->GetAudioStreamId(sessionID);
 }
 
-int32_t AudioCapturerPrivate::GetBufferSize(size_t& bufferSize) const
-{
-    AUDIO_DEBUG_LOG("AudioCapturerPrivate::GetBufferSize");
+int32_t AudioCapturerPrivate::SetCapturerReadCallback(
+    const std::shared_ptr<AudioCapturerReadCallback> &callback) {
+  AUDIO_DEBUG_LOG("AudioCapturerPrivate::SetCapturerReadCallback");
 
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR, "capturerImpl_ == nullptr.");
+  CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM,
+                           "input param is invalid");
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR,
+                           "capturerImpl_ == nullptr.");
 
-    return capturerImpl_->GetBufferSize(bufferSize);
+  return capturerImpl_->SetCapturerReadCallback(callback);
 }
 
-int32_t AudioCapturerPrivate::GetAudioStreamId(uint32_t& sessionID) const
-{
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR, "capturerImpl_ == nullptr.");
+int32_t AudioCapturerPrivate::GetBufferDesc(BufferDesc &bufDesc) const {
+  AUDIO_DEBUG_LOG("AudioCapturerPrivate::GetBufferDesc");
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR,
+                           "capturerImpl_ == nullptr.");
 
-    return capturerImpl_->GetAudioStreamId(sessionID);
+  return capturerImpl_->GetBufferDesc(bufDesc);
 }
 
-int32_t AudioCapturerPrivate::SetCapturerReadCallback(const std::shared_ptr<AudioCapturerReadCallback>& callback)
-{
-    AUDIO_DEBUG_LOG("AudioCapturerPrivate::SetCapturerReadCallback");
+int32_t AudioCapturerPrivate::Enqueue(const BufferDesc &bufDesc) const {
+  AUDIO_DEBUG_LOG("AudioCapturerPrivate::Enqueue");
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR,
+                           "capturerImpl_ == nullptr.");
 
-    CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM, "input param is invalid");
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR, "capturerImpl_ == nullptr.");
-
-    return capturerImpl_->SetCapturerReadCallback(callback);
+  return capturerImpl_->Enqueue(bufDesc);
 }
 
-int32_t AudioCapturerPrivate::GetBufferDesc(BufferDesc& bufDesc) const
-{
-    AUDIO_DEBUG_LOG("AudioCapturerPrivate::GetBufferDesc");
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR, "capturerImpl_ == nullptr.");
+int32_t
+AudioCapturerPrivate::GetCurrentInputDevices(DeviceInfo &deviceInfo) const {
+  AUDIO_DEBUG_LOG("AudioCapturerPrivate::GetCurrentInputDevices");
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR,
+                           "capturerImpl_ == nullptr.");
 
-    return capturerImpl_->GetBufferDesc(bufDesc);
+  return capturerImpl_->GetCurrentInputDevices(deviceInfo);
 }
 
-int32_t AudioCapturerPrivate::Enqueue(const BufferDesc& bufDesc) const
-{
-    AUDIO_DEBUG_LOG("AudioCapturerPrivate::Enqueue");
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR, "capturerImpl_ == nullptr.");
+int32_t AudioCapturerPrivate::GetCurrentCapturerChangeInfo(
+    AudioCapturerChangeInfo &changeInfo) const {
+  AUDIO_DEBUG_LOG("AudioCapturerPrivate::GetCurrentCapturerChangeInfo");
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR,
+                           "capturerImpl_ == nullptr.");
 
-    return capturerImpl_->Enqueue(bufDesc);
-}
-
-int32_t AudioCapturerPrivate::GetCurrentInputDevices(DeviceInfo& deviceInfo) const
-{
-    AUDIO_DEBUG_LOG("AudioCapturerPrivate::GetCurrentInputDevices");
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR, "capturerImpl_ == nullptr.");
-
-    return capturerImpl_->GetCurrentInputDevices(deviceInfo);
-}
-
-int32_t AudioCapturerPrivate::GetCurrentCapturerChangeInfo(AudioCapturerChangeInfo& changeInfo) const
-{
-    AUDIO_DEBUG_LOG("AudioCapturerPrivate::GetCurrentCapturerChangeInfo");
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR, "capturerImpl_ == nullptr.");
-
-    return capturerImpl_->GetCurrentCapturerChangeInfo(changeInfo);
+  return capturerImpl_->GetCurrentCapturerChangeInfo(changeInfo);
 }
 
 int32_t AudioCapturerPrivate::SetAudioCapturerDeviceChangeCallback(
-    const std::shared_ptr<AudioCapturerDeviceChangeCallback>& callback)
-{
-    AUDIO_DEBUG_LOG("AudioCapturerPrivate::SetAudioCapturerDeviceChangeCallback");
+    const std::shared_ptr<AudioCapturerDeviceChangeCallback> &callback) {
+  AUDIO_DEBUG_LOG("AudioCapturerPrivate::SetAudioCapturerDeviceChangeCallback");
 
-    CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM, "input param is invalid");
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR, "capturerImpl_ == nullptr.");
+  CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM,
+                           "input param is invalid");
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR,
+                           "capturerImpl_ == nullptr.");
 
-    return capturerImpl_->SetAudioCapturerDeviceChangeCallback(callback);
+  return capturerImpl_->SetAudioCapturerDeviceChangeCallback(callback);
 }
 
 int32_t AudioCapturerPrivate::RemoveAudioCapturerDeviceChangeCallback(
-    const std::shared_ptr<AudioCapturerDeviceChangeCallback>& callback)
-{
-    AUDIO_DEBUG_LOG("AudioCapturerPrivate::RemoveAudioCapturerDeviceChangeCallback");
+    const std::shared_ptr<AudioCapturerDeviceChangeCallback> &callback) {
+  AUDIO_DEBUG_LOG(
+      "AudioCapturerPrivate::RemoveAudioCapturerDeviceChangeCallback");
 
-    CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM, "input param is invalid");
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR, "capturerImpl_ == nullptr.");
+  CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM,
+                           "input param is invalid");
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR,
+                           "capturerImpl_ == nullptr.");
 
-    return capturerImpl_->RemoveAudioCapturerDeviceChangeCallback(callback);
+  return capturerImpl_->RemoveAudioCapturerDeviceChangeCallback(callback);
 }
 
 int32_t AudioCapturerPrivate::SetAudioCapturerInfoChangeCallback(
-    const std::shared_ptr<AudioCapturerInfoChangeCallback>& callback)
-{
-    AUDIO_DEBUG_LOG("AudioCapturerPrivate::SetAudioCapturerInfoChangeCallback");
+    const std::shared_ptr<AudioCapturerInfoChangeCallback> &callback) {
+  AUDIO_DEBUG_LOG("AudioCapturerPrivate::SetAudioCapturerInfoChangeCallback");
 
-    CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM, "input param is invalid");
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR, "capturerImpl_ == nullptr.");
+  CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM,
+                           "input param is invalid");
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR,
+                           "capturerImpl_ == nullptr.");
 
-    return capturerImpl_->SetAudioCapturerInfoChangeCallback(callback);
+  return capturerImpl_->SetAudioCapturerInfoChangeCallback(callback);
 }
 
 int32_t AudioCapturerPrivate::RemoveAudioCapturerInfoChangeCallback(
-    const std::shared_ptr<AudioCapturerInfoChangeCallback>& callback)
-{
-    AUDIO_DEBUG_LOG("AudioCapturerPrivate::RemoveAudioCapturerInfoChangeCallback");
+    const std::shared_ptr<AudioCapturerInfoChangeCallback> &callback) {
+  AUDIO_DEBUG_LOG(
+      "AudioCapturerPrivate::RemoveAudioCapturerInfoChangeCallback");
 
-    CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM, "input param is invalid");
-    CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR, "capturerImpl_ == nullptr.");
+  CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM,
+                           "input param is invalid");
+  CHECK_AND_RETURN_RET_LOG(capturerImpl_ != nullptr, ERROR,
+                           "capturerImpl_ == nullptr.");
 
-    return capturerImpl_->RemoveAudioCapturerInfoChangeCallback(callback);
+  return capturerImpl_->RemoveAudioCapturerInfoChangeCallback(callback);
 }
 } // namespace AudioStandard
 } // namespace OHOS

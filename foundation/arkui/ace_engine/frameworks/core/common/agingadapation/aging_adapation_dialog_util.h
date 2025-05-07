@@ -27,16 +27,23 @@ namespace OHOS::Ace::NG {
 
 class AgingAdapationDialogUtil {
 public:
-    static RefPtr<FrameNode> ShowLongPressDialog(const std::string& message, ImageSourceInfo& imageSourceInfo);
-    static RefPtr<FrameNode> ShowLongPressDialog(const std::string& message, const SymbolSourceInfo& symbolSourceInfo,
-        const std::vector<Color>& symbolColorList = {}, FontWeight fontWeight = FontWeight::NORMAL);
-    static float GetDialogBigFontSizeScale();
-    static float GetDialogLargeFontSizeScale();
-    static float GetDialogMaxFontSizeScale();
+  static RefPtr<FrameNode>
+  ShowLongPressDialog(const std::string &message,
+                      ImageSourceInfo &imageSourceInfo);
+  static RefPtr<FrameNode>
+  ShowLongPressDialog(const std::string &message,
+                      const SymbolSourceInfo &symbolSourceInfo,
+                      const std::vector<Color> &symbolColorList = {},
+                      FontWeight fontWeight = FontWeight::NORMAL);
+  static float GetDialogBigFontSizeScale();
+  static float GetDialogLargeFontSizeScale();
+  static float GetDialogMaxFontSizeScale();
 
 private:
-    static void CreateDialogTextNode(const RefPtr<FrameNode>& columnNode, const std::string& message);
-    static RefPtr<FrameNode> CreateCustomDialog(const RefPtr<FrameNode>& columnNode);
+  static void CreateDialogTextNode(const RefPtr<FrameNode> &columnNode,
+                                   const std::string &message);
+  static RefPtr<FrameNode>
+  CreateCustomDialog(const RefPtr<FrameNode> &columnNode);
 };
 
 } // namespace OHOS::Ace::NG

@@ -28,38 +28,34 @@ namespace OHOS::Ace {
 
 class TraceIdImpl : public TraceId {};
 
-TraceId* TraceId::CreateTraceId()
-{
-    return new TraceIdImpl();
+TraceId *TraceId::CreateTraceId() { return new TraceIdImpl(); }
+
+std::string GetTraceTimeStamp() {
+  char time[32];
+
+  if (snprintf_s(time, sizeof(time), sizeof(time) - 1, " %ld",
+                 GetSysTimestamp()) < 0) {
+    return std::string();
+  }
+  return std::string(time);
 }
 
-std::string GetTraceTimeStamp()
-{
-    char time[32];
+bool AceTraceEnabled() { return false; }
 
-    if (snprintf_s(time, sizeof(time), sizeof(time) - 1, " %ld", GetSysTimestamp()) < 0) {
-        return std::string();
-    }
-    return std::string(time);
-}
-
-bool AceTraceEnabled()
-{
-    return false;
-}
-
-void AceTraceBegin(const char* name) {}
+void AceTraceBegin(const char *name) {}
 
 void AceTraceEnd() {}
 
-void AceAsyncTraceBegin(int32_t taskId, const char* name, bool isAnimationTrace) {}
+void AceAsyncTraceBegin(int32_t taskId, const char *name,
+                        bool isAnimationTrace) {}
 
-void AceAsyncTraceEnd(int32_t taskId, const char* name, bool isAnimationTrace) {}
-
-void AceAsyncTraceBeginCommercial(int32_t taskId, const char* name, bool isAnimationTrace) {}
-void AceAsyncTraceEndCommercial(int32_t taskId, const char* name, bool isAnimationTrace) {}
-
-void AceCountTrace(const char *key, int32_t count)
-{
+void AceAsyncTraceEnd(int32_t taskId, const char *name, bool isAnimationTrace) {
 }
+
+void AceAsyncTraceBeginCommercial(int32_t taskId, const char *name,
+                                  bool isAnimationTrace) {}
+void AceAsyncTraceEndCommercial(int32_t taskId, const char *name,
+                                bool isAnimationTrace) {}
+
+void AceCountTrace(const char *key, int32_t count) {}
 } // namespace OHOS::Ace

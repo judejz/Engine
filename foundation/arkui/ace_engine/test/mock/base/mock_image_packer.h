@@ -15,19 +15,19 @@
 
 #ifndef FOUNDATION_ACE_TEST_MOCK_BASE_MOCK_IMAGE_PACKER_H
 #define FOUNDATION_ACE_TEST_MOCK_BASE_MOCK_IMAGE_PACKER_H
-#include "gmock/gmock.h"
 #include "base/image/image_packer.h"
 #include "base/image/pixel_map.h"
+#include "gmock/gmock.h"
 namespace OHOS::Ace {
 class MockImagePacker : public ImagePacker {
-    DECLARE_ACE_TYPE(MockImagePacker, ImagePacker)
+  DECLARE_ACE_TYPE(MockImagePacker, ImagePacker)
 public:
-    MOCK_METHOD3(StartPacking, uint32_t(uint8_t*, uint32_t, const PackOption&));
-    MOCK_METHOD2(StartPacking, uint32_t(const std::string&, const PackOption&));
-    MOCK_METHOD1(AddImage, uint32_t(PixelMap&));
-    MOCK_METHOD1(FinalizePacking, uint32_t(int64_t&));
+  MOCK_METHOD3(StartPacking, uint32_t(uint8_t *, uint32_t, const PackOption &));
+  MOCK_METHOD2(StartPacking, uint32_t(const std::string &, const PackOption &));
+  MOCK_METHOD1(AddImage, uint32_t(PixelMap &));
+  MOCK_METHOD1(FinalizePacking, uint32_t(int64_t &));
 
-    static RefPtr<MockImagePacker> mockImagePacker_;
+  static RefPtr<MockImagePacker> mockImagePacker_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_TEST_MOCK_BASE_MOCK_IMAGE_PACKER_H

@@ -25,16 +25,16 @@ namespace OHOS {
 namespace Rosen {
 class RSWindowAnimationTargetMock : public RSWindowAnimationTarget {
 public:
-    RSWindowAnimationTargetMock() = default;
-    virtual ~RSWindowAnimationTargetMock() = default;
+  RSWindowAnimationTargetMock() = default;
+  virtual ~RSWindowAnimationTargetMock() = default;
 };
 
 class RSWindowAnimationTargetTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSWindowAnimationTargetTest::SetUpTestCase() {}
@@ -47,27 +47,28 @@ void RSWindowAnimationTargetTest::TearDown() {}
  * @tc.desc: Verify the Unmarshalling
  * @tc.type:FUNC
  */
-HWTEST_F(RSWindowAnimationTargetTest, Unmarshalling001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSWindowAnimationTargetTest Unmarshalling001 start";
-    RSSurfaceNodeConfig config;
-    std::shared_ptr<RSSurfaceNode> animationSurfaceNode = RSSurfaceNode::Create(config, true);
-    std::shared_ptr<RSWindowAnimationTarget> windowAnimationTarget = std::make_shared<RSWindowAnimationTarget>();
-    windowAnimationTarget->bundleName_ = "";
-    windowAnimationTarget->abilityName_ = "";
-    windowAnimationTarget->windowBounds_ = RRect();
-    windowAnimationTarget->surfaceNode_ = animationSurfaceNode;
-    windowAnimationTarget->windowId_ = 0;
-    windowAnimationTarget->displayId_ = 0;
-    windowAnimationTarget->missionId_ = 0;
+HWTEST_F(RSWindowAnimationTargetTest, Unmarshalling001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSWindowAnimationTargetTest Unmarshalling001 start";
+  RSSurfaceNodeConfig config;
+  std::shared_ptr<RSSurfaceNode> animationSurfaceNode =
+      RSSurfaceNode::Create(config, true);
+  std::shared_ptr<RSWindowAnimationTarget> windowAnimationTarget =
+      std::make_shared<RSWindowAnimationTarget>();
+  windowAnimationTarget->bundleName_ = "";
+  windowAnimationTarget->abilityName_ = "";
+  windowAnimationTarget->windowBounds_ = RRect();
+  windowAnimationTarget->surfaceNode_ = animationSurfaceNode;
+  windowAnimationTarget->windowId_ = 0;
+  windowAnimationTarget->displayId_ = 0;
+  windowAnimationTarget->missionId_ = 0;
 
-    Parcel parcel;
-    auto res = windowAnimationTarget->Unmarshalling(parcel);
-    ASSERT_EQ(res, nullptr);
-    windowAnimationTarget->Marshalling(parcel);
-    res = windowAnimationTarget->Unmarshalling(parcel);
-    ASSERT_NE(res, nullptr);
-    GTEST_LOG_(INFO) << "RSWindowAnimationTargetTest Unmarshalling001 end";
+  Parcel parcel;
+  auto res = windowAnimationTarget->Unmarshalling(parcel);
+  ASSERT_EQ(res, nullptr);
+  windowAnimationTarget->Marshalling(parcel);
+  res = windowAnimationTarget->Unmarshalling(parcel);
+  ASSERT_NE(res, nullptr);
+  GTEST_LOG_(INFO) << "RSWindowAnimationTargetTest Unmarshalling001 end";
 }
 
 /**
@@ -75,27 +76,28 @@ HWTEST_F(RSWindowAnimationTargetTest, Unmarshalling001, TestSize.Level1)
  * @tc.desc: Verify the Marshalling
  * @tc.type:FUNC
  */
-HWTEST_F(RSWindowAnimationTargetTest, Marshalling001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSWindowAnimationTargetTest Marshalling001 start";
-    RSSurfaceNodeConfig config;
-    std::shared_ptr<RSSurfaceNode> animationSurfaceNode = RSSurfaceNode::Create(config, true);
-    std::shared_ptr<RSWindowAnimationTarget> windowAnimationTarget = std::make_shared<RSWindowAnimationTarget>();
-    windowAnimationTarget->bundleName_ = "";
-    windowAnimationTarget->abilityName_ = "";
-    windowAnimationTarget->windowBounds_ = RRect();
-    windowAnimationTarget->surfaceNode_ = animationSurfaceNode;
-    windowAnimationTarget->windowId_ = 0;
-    windowAnimationTarget->displayId_ = 0;
-    windowAnimationTarget->missionId_ = 0;
+HWTEST_F(RSWindowAnimationTargetTest, Marshalling001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSWindowAnimationTargetTest Marshalling001 start";
+  RSSurfaceNodeConfig config;
+  std::shared_ptr<RSSurfaceNode> animationSurfaceNode =
+      RSSurfaceNode::Create(config, true);
+  std::shared_ptr<RSWindowAnimationTarget> windowAnimationTarget =
+      std::make_shared<RSWindowAnimationTarget>();
+  windowAnimationTarget->bundleName_ = "";
+  windowAnimationTarget->abilityName_ = "";
+  windowAnimationTarget->windowBounds_ = RRect();
+  windowAnimationTarget->surfaceNode_ = animationSurfaceNode;
+  windowAnimationTarget->windowId_ = 0;
+  windowAnimationTarget->displayId_ = 0;
+  windowAnimationTarget->missionId_ = 0;
 
-    Parcel parcel;
-    bool res = windowAnimationTarget->Marshalling(parcel);
-    ASSERT_EQ(res, true);
-    windowAnimationTarget->surfaceNode_ = nullptr;
-    res = windowAnimationTarget->Marshalling(parcel);
-    ASSERT_EQ(res, true);
-    GTEST_LOG_(INFO) << "RSWindowAnimationTargetTest Marshalling001 end";
+  Parcel parcel;
+  bool res = windowAnimationTarget->Marshalling(parcel);
+  ASSERT_EQ(res, true);
+  windowAnimationTarget->surfaceNode_ = nullptr;
+  res = windowAnimationTarget->Marshalling(parcel);
+  ASSERT_EQ(res, true);
+  GTEST_LOG_(INFO) << "RSWindowAnimationTargetTest Marshalling001 end";
 }
 
 /**
@@ -103,33 +105,34 @@ HWTEST_F(RSWindowAnimationTargetTest, Marshalling001, TestSize.Level1)
  * @tc.desc: Verify the ReadFromParcel
  * @tc.type:FUNC
  */
-HWTEST_F(RSWindowAnimationTargetTest, ReadFromParcel001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSWindowAnimationTargetTest ReadFromParcel001 start";
-    RSSurfaceNodeConfig config;
-    std::shared_ptr<RSSurfaceNode> animationSurfaceNode = RSSurfaceNode::Create(config, true);
-    std::shared_ptr<RSWindowAnimationTarget> windowAnimationTarget = std::make_shared<RSWindowAnimationTarget>();
-    windowAnimationTarget->bundleName_ = "";
-    windowAnimationTarget->abilityName_ = "";
-    windowAnimationTarget->windowBounds_ = RRect();
-    windowAnimationTarget->surfaceNode_ = animationSurfaceNode;
-    windowAnimationTarget->windowId_ = 0;
-    windowAnimationTarget->displayId_ = 0;
-    windowAnimationTarget->missionId_ = 0;
+HWTEST_F(RSWindowAnimationTargetTest, ReadFromParcel001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSWindowAnimationTargetTest ReadFromParcel001 start";
+  RSSurfaceNodeConfig config;
+  std::shared_ptr<RSSurfaceNode> animationSurfaceNode =
+      RSSurfaceNode::Create(config, true);
+  std::shared_ptr<RSWindowAnimationTarget> windowAnimationTarget =
+      std::make_shared<RSWindowAnimationTarget>();
+  windowAnimationTarget->bundleName_ = "";
+  windowAnimationTarget->abilityName_ = "";
+  windowAnimationTarget->windowBounds_ = RRect();
+  windowAnimationTarget->surfaceNode_ = animationSurfaceNode;
+  windowAnimationTarget->windowId_ = 0;
+  windowAnimationTarget->displayId_ = 0;
+  windowAnimationTarget->missionId_ = 0;
 
-    Parcel parcel;
-    bool res = windowAnimationTarget->ReadFromParcel(parcel);
-    ASSERT_EQ(res, false);
-    windowAnimationTarget->Marshalling(parcel);
-    res = windowAnimationTarget->ReadFromParcel(parcel);
-    ASSERT_EQ(res, true);
-    
-    Parcel parcelNull;
-    windowAnimationTarget->surfaceNode_ = nullptr;
-    windowAnimationTarget->Marshalling(parcelNull);
-    res = windowAnimationTarget->ReadFromParcel(parcelNull);
-    ASSERT_EQ(res, true);
-    GTEST_LOG_(INFO) << "RSWindowAnimationTargetTest ReadFromParcel001 end";
+  Parcel parcel;
+  bool res = windowAnimationTarget->ReadFromParcel(parcel);
+  ASSERT_EQ(res, false);
+  windowAnimationTarget->Marshalling(parcel);
+  res = windowAnimationTarget->ReadFromParcel(parcel);
+  ASSERT_EQ(res, true);
+
+  Parcel parcelNull;
+  windowAnimationTarget->surfaceNode_ = nullptr;
+  windowAnimationTarget->Marshalling(parcelNull);
+  res = windowAnimationTarget->ReadFromParcel(parcelNull);
+  ASSERT_EQ(res, true);
+  GTEST_LOG_(INFO) << "RSWindowAnimationTargetTest ReadFromParcel001 end";
 }
 } // namespace Rosen
 } // namespace OHOS

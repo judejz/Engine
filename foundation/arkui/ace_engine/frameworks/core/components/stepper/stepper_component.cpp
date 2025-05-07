@@ -26,120 +26,115 @@ constexpr int32_t DEFAULT_NODE_INDEX = -1;
 
 } // namespace
 
-StepperComponent::StepperComponent(const std::list<RefPtr<Component>>& children) : ComponentGroup(children)
-{
-    stepperController_ = AceType::MakeRefPtr<StepperController>();
+StepperComponent::StepperComponent(const std::list<RefPtr<Component>> &children)
+    : ComponentGroup(children) {
+  stepperController_ = AceType::MakeRefPtr<StepperController>();
 }
 
-RefPtr<Element> StepperComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<StepperElement>();
+RefPtr<Element> StepperComponent::CreateElement() {
+  return AceType::MakeRefPtr<StepperElement>();
 }
 
-RefPtr<RenderNode> StepperComponent::CreateRenderNode()
-{
-    return RenderStepper::Create();
+RefPtr<RenderNode> StepperComponent::CreateRenderNode() {
+  return RenderStepper::Create();
 }
 
-void StepperComponent::SetStepperLabels(const std::vector<StepperLabels>& stepperLabels)
-{
-    if (stepperLabels.empty()) {
-        LOGW("StepperLabels are empty.");
-        return;
-    }
-    stepperLabels_ = stepperLabels;
+void StepperComponent::SetStepperLabels(
+    const std::vector<StepperLabels> &stepperLabels) {
+  if (stepperLabels.empty()) {
+    LOGW("StepperLabels are empty.");
+    return;
+  }
+  stepperLabels_ = stepperLabels;
 }
 
-const std::vector<StepperLabels>& StepperComponent::GetStepperLabels() const
-{
-    return stepperLabels_;
+const std::vector<StepperLabels> &StepperComponent::GetStepperLabels() const {
+  return stepperLabels_;
 }
 
-void StepperComponent::InsertChild(int32_t position, const RefPtr<Component>& child)
-{
-    if (position < 0) {
-        LOGE("InsertChild: the position is negative");
-        return;
-    }
-    auto item = StepperItemComponent::GetStepperItem(child);
-    if (!item) {
-        LOGE("InsertChild: no stepper item in child");
-        return;
-    }
-    auto pos = static_cast<uint32_t>(position);
-    const auto& children = GetChildren();
-    if (!child || pos > children.size()) {
-        return;
-    }
-    if (pos == children.size()) {
-        AppendChild(child);
-        return;
-    }
-    item->SetIndex(pos);
-    ComponentGroup::InsertChild(position, child);
-    auto labelIter = stepperLabels_.begin();
-    std::advance(labelIter, position);
-    stepperLabels_.insert(labelIter, item->GetLabel());
-    auto textIter = labelsTextStyles_.begin();
-    std::advance(textIter, position);
-    labelsTextStyles_.insert(textIter, item->GetTextStyle());
+void StepperComponent::InsertChild(int32_t position,
+                                   const RefPtr<Component> &child) {
+  if (position < 0) {
+    LOGE("InsertChild: the position is negative");
+    return;
+  }
+  auto item = StepperItemComponent::GetStepperItem(child);
+  if (!item) {
+    LOGE("InsertChild: no stepper item in child");
+    return;
+  }
+  auto pos = static_cast<uint32_t>(position);
+  const auto &children = GetChildren();
+  if (!child || pos > children.size()) {
+    return;
+  }
+  if (pos == children.size()) {
+    AppendChild(child);
+    return;
+  }
+  item->SetIndex(pos);
+  ComponentGroup::InsertChild(position, child);
+  auto labelIter = stepperLabels_.begin();
+  std::advance(labelIter, position);
+  stepperLabels_.insert(labelIter, item->GetLabel());
+  auto textIter = labelsTextStyles_.begin();
+  std::advance(textIter, position);
+  labelsTextStyles_.insert(textIter, item->GetTextStyle());
 }
 
-void StepperComponent::AppendChild(const RefPtr<Component>& child)
-{
-    auto stepperItemList = CollectItems(child);
-    if (!stepperItemList.empty()) {
-        for (const auto& item : stepperItemList) {
-            item->SetIndex(GetChildren().size());
-            ComponentGroup::AppendChild(item);
-            AppendLabel(item->GetLabel());
-            AppendTextStyle(item->GetTextStyle());
-        }
-        SetUpdateType(UpdateType::REBUILD);
-        return;
+void StepperComponent::AppendChild(const RefPtr<Component> &child) {
+  auto stepperItemList = CollectItems(child);
+  if (!stepperItemList.empty()) {
+    for (const auto &item : stepperItemList) {
+      item->SetIndex(GetChildren().size());
+      ComponentGroup::AppendChild(item);
+      AppendLabel(item->GetLabel());
+      AppendTextStyle(item->GetTextStyle());
     }
+    SetUpdateType(UpdateType::REBUILD);
+    return;
+  }
 
-    auto item = StepperItemComponent::GetStepperItem(child);
-    if (!item) {
-        LOGE("AppendChild: no stepper item in child");
-        return;
-    }
-    item->SetIndex(GetChildren().size());
-    ComponentGroup::AppendChild(child);
-    AppendLabel(item->GetLabel());
-    AppendTextStyle(item->GetTextStyle());
+  auto item = StepperItemComponent::GetStepperItem(child);
+  if (!item) {
+    LOGE("AppendChild: no stepper item in child");
+    return;
+  }
+  item->SetIndex(GetChildren().size());
+  ComponentGroup::AppendChild(child);
+  AppendLabel(item->GetLabel());
+  AppendTextStyle(item->GetTextStyle());
 }
 
-void StepperComponent::RemoveChild(const RefPtr<Component>& child)
-{
-    auto item = StepperItemComponent::GetStepperItem(child);
-    if (!item) {
-        LOGE("RemoveChild: no stepper item in child");
-        return;
-    }
-    // removing children will reset label and styles
-    stepperLabels_.clear();
-    labelsTextStyles_.clear();
-    item->SetIndex(DEFAULT_NODE_INDEX);
-    ComponentGroup::RemoveChild(child);
+void StepperComponent::RemoveChild(const RefPtr<Component> &child) {
+  auto item = StepperItemComponent::GetStepperItem(child);
+  if (!item) {
+    LOGE("RemoveChild: no stepper item in child");
+    return;
+  }
+  // removing children will reset label and styles
+  stepperLabels_.clear();
+  labelsTextStyles_.clear();
+  item->SetIndex(DEFAULT_NODE_INDEX);
+  ComponentGroup::RemoveChild(child);
 }
 
-std::list<RefPtr<StepperItemComponent>> StepperComponent::CollectItems(const RefPtr<Component>& child)
-{
-    std::list<RefPtr<StepperItemComponent>> stepperItemList;
-    auto ifElseComponent = AceType::DynamicCast<IfElseComponent>(child);
-    if (!ifElseComponent) {
-        return stepperItemList;
-    }
-
-    auto children = ifElseComponent->GetChildren();
-    for (auto& childComponent : children) {
-        auto itemComponent = StepperItemComponent::GetStepperItem(childComponent);
-        if (itemComponent) {
-            stepperItemList.emplace_back(itemComponent);
-        }
-    }
+std::list<RefPtr<StepperItemComponent>>
+StepperComponent::CollectItems(const RefPtr<Component> &child) {
+  std::list<RefPtr<StepperItemComponent>> stepperItemList;
+  auto ifElseComponent = AceType::DynamicCast<IfElseComponent>(child);
+  if (!ifElseComponent) {
     return stepperItemList;
+  }
+
+  auto children = ifElseComponent->GetChildren();
+  for (auto &childComponent : children) {
+    auto itemComponent = StepperItemComponent::GetStepperItem(childComponent);
+    if (itemComponent) {
+      stepperItemList.emplace_back(itemComponent);
+    }
+  }
+  return stepperItemList;
 }
 
 } // namespace OHOS::Ace

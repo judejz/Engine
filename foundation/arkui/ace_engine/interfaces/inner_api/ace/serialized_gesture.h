@@ -20,7 +20,7 @@
 
 namespace OHOS::Ace {
 struct SerializedGesture {
-    std::vector<char> data;
+  std::vector<char> data;
 };
 } // namespace OHOS::Ace
 

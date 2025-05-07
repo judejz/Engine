@@ -19,54 +19,46 @@
 #include <functional>
 #include <list>
 
-#include "core/animation/curve.h"
 #include "core/animation/animatable.h"
+#include "core/animation/curve.h"
 #include "core/animation/interpolator.h"
 
 namespace OHOS::Ace {
 
 class PropertyAnimation : public Interpolator {
-    DECLARE_ACE_TYPE(PropertyAnimation, Interpolator);
+  DECLARE_ACE_TYPE(PropertyAnimation, Interpolator);
 
 public:
-    using PropCallback = std::function<void(const RefPtr<Animatable>&)>;
-    explicit PropertyAnimation(AnimatableType type);
-    PropertyAnimation() = delete;
-    ~PropertyAnimation() override = default;
-    void SetStart(const RefPtr<Animatable>& animatable);
-    void AddAnimatable(const RefPtr<Animatable>& animatable);
-    const std::list<RefPtr<Animatable>>& GetAnimatable() const
-    {
-        return animatables_;
-    }
-    void SetCurve(const RefPtr<Curve>& curve);
-    void AddListener(const PropCallback& callback)
-    {
-        animateTo_ = callback;
-    }
-    const RefPtr<Animatable>& GetInit() const
-    {
-        return init_;
-    }
-    void SetInit(const RefPtr<Animatable>& init)
-    {
-        init_ = init;
-    }
+  using PropCallback = std::function<void(const RefPtr<Animatable> &)>;
+  explicit PropertyAnimation(AnimatableType type);
+  PropertyAnimation() = delete;
+  ~PropertyAnimation() override = default;
+  void SetStart(const RefPtr<Animatable> &animatable);
+  void AddAnimatable(const RefPtr<Animatable> &animatable);
+  const std::list<RefPtr<Animatable>> &GetAnimatable() const {
+    return animatables_;
+  }
+  void SetCurve(const RefPtr<Curve> &curve);
+  void AddListener(const PropCallback &callback) { animateTo_ = callback; }
+  const RefPtr<Animatable> &GetInit() const { return init_; }
+  void SetInit(const RefPtr<Animatable> &init) { init_ = init; }
 
 private:
-    void OnNormalizedTimestampChanged(float normalized, bool reverse) override;
-    void OnInitNotify(float normalizedTime, bool reverse) override;
-    RefPtr<Curve> GetCurve() override;
-    void Calculate(float keyTime);
-    void TriggerFrame(const RefPtr<Animatable>& start, const RefPtr<Animatable>& end, float time);
+  void OnNormalizedTimestampChanged(float normalized, bool reverse) override;
+  void OnInitNotify(float normalizedTime, bool reverse) override;
+  RefPtr<Curve> GetCurve() override;
+  void Calculate(float keyTime);
+  void TriggerFrame(const RefPtr<Animatable> &start,
+                    const RefPtr<Animatable> &end, float time);
 
-    template<class T>
-    void Next(const RefPtr<Animatable>& start, const RefPtr<Animatable>& end, float time);
+  template <class T>
+  void Next(const RefPtr<Animatable> &start, const RefPtr<Animatable> &end,
+            float time);
 
-    AnimatableType type_;
-    std::list<RefPtr<Animatable>> animatables_;
-    PropCallback animateTo_ = nullptr;
-    RefPtr<Animatable> init_;
+  AnimatableType type_;
+  std::list<RefPtr<Animatable>> animatables_;
+  PropCallback animateTo_ = nullptr;
+  RefPtr<Animatable> init_;
 };
 
 using PropAnimationMap = std::map<AnimatableType, RefPtr<PropertyAnimation>>;

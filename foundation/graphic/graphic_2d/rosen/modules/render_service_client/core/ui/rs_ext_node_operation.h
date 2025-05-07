@@ -24,16 +24,16 @@ namespace OHOS {
 namespace Rosen {
 class RSC_EXPORT RSExtNodeOperation final {
 public:
-    static RSExtNodeOperation& GetInstance();
-    ~RSExtNodeOperation() = default;
-    bool CheckNeedToProcess(std::string xcomponentId);
-    void ProcessRSExtNode(std::string xcomponentId,
-        uint64_t nodeId, float x, float y, std::shared_ptr<RSSurfaceNode> surfaceNode);
+  static RSExtNodeOperation &GetInstance();
+  ~RSExtNodeOperation() = default;
+  bool CheckNeedToProcess(std::string xcomponentId);
+  void ProcessRSExtNode(std::string xcomponentId, uint64_t nodeId, float x,
+                        float y, std::shared_ptr<RSSurfaceNode> surfaceNode);
 
 private:
-    RSExtNodeOperation() = default;
-    RSExtNodeOperation(const RSExtNodeOperation&) = delete;
-    RSExtNodeOperation& operator=(const RSExtNodeOperation&) = delete;
+  RSExtNodeOperation() = default;
+  RSExtNodeOperation(const RSExtNodeOperation &) = delete;
+  RSExtNodeOperation &operator=(const RSExtNodeOperation &) = delete;
 };
 } // namespace Rosen
 } // namespace OHOS

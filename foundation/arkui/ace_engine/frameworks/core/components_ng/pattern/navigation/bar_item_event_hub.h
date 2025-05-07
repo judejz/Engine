@@ -24,22 +24,20 @@
 namespace OHOS::Ace::NG {
 
 class BarItemEventHub : public EventHub {
-    DECLARE_ACE_TYPE(BarItemEventHub, EventHub)
+  DECLARE_ACE_TYPE(BarItemEventHub, EventHub)
 public:
-    void SetItemAction(const std::function<void()>& action)
-    {
-        itemAction_ = action;
-    }
+  void SetItemAction(const std::function<void()> &action) {
+    itemAction_ = action;
+  }
 
-    void FireItemAction() const
-    {
-        if (itemAction_) {
-            itemAction_();
-        }
+  void FireItemAction() const {
+    if (itemAction_) {
+      itemAction_();
     }
+  }
 
 private:
-    std::function<void()> itemAction_;
+  std::function<void()> itemAction_;
 };
 
 } // namespace OHOS::Ace::NG

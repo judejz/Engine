@@ -23,18 +23,18 @@
 namespace OHOS::Ace {
 
 class RosenRenderProgress : public RenderProgress {
-    DECLARE_ACE_TYPE(RosenRenderProgress, RenderProgress);
+  DECLARE_ACE_TYPE(RosenRenderProgress, RenderProgress);
 
 public:
-    RosenRenderProgress() = default;
-    ~RosenRenderProgress() override = default;
+  RosenRenderProgress() = default;
+  ~RosenRenderProgress() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 
 private:
-    RefPtr<RenderNode> track_;
-    bool initialUpdate_ = true;
+  RefPtr<RenderNode> track_;
+  bool initialUpdate_ = true;
 };
 
 } // namespace OHOS::Ace

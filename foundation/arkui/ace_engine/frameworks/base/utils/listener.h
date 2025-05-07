@@ -22,54 +22,45 @@
 
 namespace OHOS::Ace {
 
-template<class T>
-class ValueListenable {
+template <class T> class ValueListenable {
 public:
-    using ValueCallback = EventCallback<void(const T&)>;
+  using ValueCallback = EventCallback<void(const T &)>;
 
-    ValueListenable() = default;
-    virtual ~ValueListenable() = default;
+  ValueListenable() = default;
+  virtual ~ValueListenable() = default;
 
-    void AddListener(const ValueCallback& callback)
-    {
-        callbacks_.emplace(callback.GetId(), callback);
+  void AddListener(const ValueCallback &callback) {
+    callbacks_.emplace(callback.GetId(), callback);
+  }
+
+  template <class F>
+  typename ValueCallback::IdType AddListener(const F &funcObject) {
+    ValueCallback callback(funcObject);
+    AddListener(callback);
+    return callback.GetId();
+  }
+
+  void RemoveListener(const ValueCallback &callback) {
+    callbacks_.erase(callback.GetId());
+  }
+
+  void RemoveListener(typename ValueCallback::IdType id) {
+    callbacks_.erase(id);
+  }
+
+  void ClearListeners() { callbacks_.clear(); }
+
+  void NotifyListener(const T &value) const {
+    auto callbacks = callbacks_;
+    for (auto &&[id, callback] : callbacks) {
+      if (callback) {
+        callback(value);
+      }
     }
-
-    template<class F>
-    typename ValueCallback::IdType AddListener(const F& funcObject)
-    {
-        ValueCallback callback(funcObject);
-        AddListener(callback);
-        return callback.GetId();
-    }
-
-    void RemoveListener(const ValueCallback& callback)
-    {
-        callbacks_.erase(callback.GetId());
-    }
-
-    void RemoveListener(typename ValueCallback::IdType id)
-    {
-        callbacks_.erase(id);
-    }
-
-    void ClearListeners()
-    {
-        callbacks_.clear();
-    }
-
-    void NotifyListener(const T& value) const
-    {
-        auto callbacks = callbacks_;
-        for (auto&& [id, callback] : callbacks) {
-            if (callback) {
-                callback(value);
-            }
-        }
-    }
+  }
 
 private:
-    std::unordered_map<typename ValueCallback::IdType, ValueCallback> callbacks_;
+  std::unordered_map<typename ValueCallback::IdType, ValueCallback> callbacks_;
 };
 
 } // namespace OHOS::Ace

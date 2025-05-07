@@ -27,15 +27,15 @@ namespace OHOS {
 namespace NetManagerStandard {
 class DeleteCustomDNSRuleContext : public BaseContext {
 public:
-    DeleteCustomDNSRuleContext() = delete;
-    DeleteCustomDNSRuleContext(napi_env env, EventManager *manager);
+  DeleteCustomDNSRuleContext() = delete;
+  DeleteCustomDNSRuleContext(napi_env env, EventManager *manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
-    std::string host_;
+  std::string host_;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -19,30 +19,33 @@
 #include "color_filter_napi/js_color_filter.h"
 
 namespace OHOS::Ace {
-RefPtr<DrawingColorFilter> DrawingColorFilter::CreateDrawingColorFilter(void* sptrAddr)
-{
-    CHECK_NULL_RETURN(sptrAddr, nullptr);
-    auto* jsColorFilter = reinterpret_cast<OHOS::Rosen::Drawing::JsColorFilter*>(sptrAddr);
-    return AceType::MakeRefPtr<DrawingColorFilterOhos>(jsColorFilter->GetColorFilter());
+RefPtr<DrawingColorFilter>
+DrawingColorFilter::CreateDrawingColorFilter(void *sptrAddr) {
+  CHECK_NULL_RETURN(sptrAddr, nullptr);
+  auto *jsColorFilter =
+      reinterpret_cast<OHOS::Rosen::Drawing::JsColorFilter *>(sptrAddr);
+  return AceType::MakeRefPtr<DrawingColorFilterOhos>(
+      jsColorFilter->GetColorFilter());
 }
 
-RefPtr<DrawingColorFilter> DrawingColorFilter::CreateDrawingColorFilter(const std::vector<float>& matrix)
-{
-    OHOS::Rosen::Drawing::ColorMatrix colorMatrix;
-    colorMatrix.SetArray(matrix.data());
-    return AceType::MakeRefPtr<DrawingColorFilterOhos>(
-        Rosen::Drawing::ColorFilter::CreateMatrixColorFilter(colorMatrix));
+RefPtr<DrawingColorFilter>
+DrawingColorFilter::CreateDrawingColorFilter(const std::vector<float> &matrix) {
+  OHOS::Rosen::Drawing::ColorMatrix colorMatrix;
+  colorMatrix.SetArray(matrix.data());
+  return AceType::MakeRefPtr<DrawingColorFilterOhos>(
+      Rosen::Drawing::ColorFilter::CreateMatrixColorFilter(colorMatrix));
 }
 
-RefPtr<DrawingColorFilter> DrawingColorFilter::CreateDrawingColorFilterFromNative(void* sptrAddr)
-{
-    CHECK_NULL_RETURN(sptrAddr, nullptr);
-    auto* colorFilter = reinterpret_cast<std::shared_ptr<OHOS::Rosen::Drawing::ColorFilter>*>(sptrAddr);
-    return AceType::MakeRefPtr<DrawingColorFilterOhos>(*colorFilter);
+RefPtr<DrawingColorFilter>
+DrawingColorFilter::CreateDrawingColorFilterFromNative(void *sptrAddr) {
+  CHECK_NULL_RETURN(sptrAddr, nullptr);
+  auto *colorFilter =
+      reinterpret_cast<std::shared_ptr<OHOS::Rosen::Drawing::ColorFilter> *>(
+          sptrAddr);
+  return AceType::MakeRefPtr<DrawingColorFilterOhos>(*colorFilter);
 }
 
-void* DrawingColorFilterOhos::GetDrawingColorFilterSptrAddr()
-{
-    return static_cast<void*>(&colorFilter_);
+void *DrawingColorFilterOhos::GetDrawingColorFilterSptrAddr() {
+  return static_cast<void *>(&colorFilter_);
 }
 } // namespace OHOS::Ace

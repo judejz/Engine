@@ -27,33 +27,30 @@ namespace Rosen {
 namespace Drawing {
 class SkiaCamera : public CameraImpl {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
 
-    SkiaCamera() noexcept;
-    ~SkiaCamera() override {}
+  SkiaCamera() noexcept;
+  ~SkiaCamera() override {}
 
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
-    }
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
 
-    void Save() override;
-    void Restore() override;
+  void Save() override;
+  void Restore() override;
 
-    void Translate(scalar x, scalar y, scalar z) override;
-    void RotateX(scalar deg) override;
-    void RotateY(scalar deg) override;
-    void RotateZ(scalar deg) override;
+  void Translate(scalar x, scalar y, scalar z) override;
+  void RotateX(scalar deg) override;
+  void RotateY(scalar deg) override;
+  void RotateZ(scalar deg) override;
 
-    void SetCameraPos(scalar x, scalar y, scalar z) override;
-    scalar GetCameraPosX() const override;
-    scalar GetCameraPosY() const override;
-    scalar GetCameraPosZ() const override;
+  void SetCameraPos(scalar x, scalar y, scalar z) override;
+  scalar GetCameraPosX() const override;
+  scalar GetCameraPosY() const override;
+  scalar GetCameraPosZ() const override;
 
-    void ApplyToMatrix(Matrix& m) override;
+  void ApplyToMatrix(Matrix &m) override;
 
 private:
-    Sk3DView view_;
+  Sk3DView view_;
 };
 } // namespace Drawing
 } // namespace Rosen

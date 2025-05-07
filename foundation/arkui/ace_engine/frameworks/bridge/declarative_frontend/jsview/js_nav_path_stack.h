@@ -22,53 +22,49 @@
 #include "base/memory/referenced.h"
 #include "bridge/declarative_frontend/engine/bindings.h"
 #include "bridge/declarative_frontend/engine/functions/js_function.h"
-#include "bridge/declarative_frontend/engine/js_types.h"
 #include "bridge/declarative_frontend/engine/js_ref_ptr.h"
+#include "bridge/declarative_frontend/engine/js_types.h"
 #include "core/components_ng/pattern/navigation/navigation_pattern.h"
 
 namespace OHOS::Ace::Framework {
 class JSNavPathStack final : public Referenced {
 public:
-    JSNavPathStack()
-    {
-        containerCurrentId_ = Container::CurrentId();
-    };
-    ~JSNavPathStack() override = default;
+  JSNavPathStack() { containerCurrentId_ = Container::CurrentId(); };
+  ~JSNavPathStack() override = default;
 
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 
-    void OnStateChanged()
-    {
-        if (onStateChangedCallback_) {
-            onStateChangedCallback_();
-        }
+  void OnStateChanged() {
+    if (onStateChangedCallback_) {
+      onStateChangedCallback_();
     }
+  }
 
-    void SetOnStateChangedCallback(std::function<void()> callback)
-    {
-        onStateChangedCallback_ = callback;
-    }
+  void SetOnStateChangedCallback(std::function<void()> callback) {
+    onStateChangedCallback_ = callback;
+  }
 
-    void OnPushDestination(const JSCallbackInfo& info);
+  void OnPushDestination(const JSCallbackInfo &info);
 
-    void SetCheckNavDestinationExistsFunc(std::function<int32_t(JSRef<JSObject>)> checkFunc)
-    {
-        checkNavDestinationExistsFunc_ = checkFunc;
-    }
+  void SetCheckNavDestinationExistsFunc(
+      std::function<int32_t(JSRef<JSObject>)> checkFunc) {
+    checkNavDestinationExistsFunc_ = checkFunc;
+  }
 
-    static JSRef<JSObject> CreateNewNavPathStackJSObject();
-    static void SetNativeNavPathStack(JSRef<JSObject> jsStack, JSRef<JSObject> nativeStack);
+  static JSRef<JSObject> CreateNewNavPathStackJSObject();
+  static void SetNativeNavPathStack(JSRef<JSObject> jsStack,
+                                    JSRef<JSObject> nativeStack);
 
-    static bool CheckIsValid(JSValueWrapper object);
+  static bool CheckIsValid(JSValueWrapper object);
 
 private:
-    static void Constructor(const JSCallbackInfo& info);
-    static void Destructor(JSNavPathStack* stack);
+  static void Constructor(const JSCallbackInfo &info);
+  static void Destructor(JSNavPathStack *stack);
 
-    std::function<void()> onStateChangedCallback_;
-    std::function<int32_t(JSRef<JSObject>)> checkNavDestinationExistsFunc_;
+  std::function<void()> onStateChangedCallback_;
+  std::function<int32_t(JSRef<JSObject>)> checkNavDestinationExistsFunc_;
 
-    int32_t containerCurrentId_;
+  int32_t containerCurrentId_;
 };
 } // namespace OHOS::Ace::Framework
 

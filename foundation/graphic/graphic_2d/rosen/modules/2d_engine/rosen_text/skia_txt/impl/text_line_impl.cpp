@@ -21,50 +21,48 @@ namespace OHOS {
 namespace Rosen {
 namespace SPText {
 namespace skt = skia::textlayout;
-TextLineImpl::TextLineImpl(std::unique_ptr<skt::TextLineBase> textLineBase, const std::vector<PaintRecord>& paints)
-    : textLineBase_(std::move(textLineBase)), paints_(paints)
-{}
+TextLineImpl::TextLineImpl(std::unique_ptr<skt::TextLineBase> textLineBase,
+                           const std::vector<PaintRecord> &paints)
+    : textLineBase_(std::move(textLineBase)), paints_(paints) {}
 
-size_t TextLineImpl::GetGlyphCount() const
-{
-    if (!textLineBase_) {
-        return 0;
-    }
-    return textLineBase_->getGlyphCount();
+size_t TextLineImpl::GetGlyphCount() const {
+  if (!textLineBase_) {
+    return 0;
+  }
+  return textLineBase_->getGlyphCount();
 }
 
-std::vector<std::unique_ptr<Run>> TextLineImpl::GetGlyphRuns() const
-{
-    if (!textLineBase_) {
-        return {};
-    }
+std::vector<std::unique_ptr<Run>> TextLineImpl::GetGlyphRuns() const {
+  if (!textLineBase_) {
+    return {};
+  }
 
-    std::vector<std::unique_ptr<skt::RunBase>> runBases = textLineBase_->getGlyphRuns();
-    std::vector<std::unique_ptr<SPText::Run>> runs;
-    for (std::unique_ptr<skt::RunBase>& runBase : runBases) {
-        std::unique_ptr<SPText::RunImpl> runImplPtr = std::make_unique<SPText::RunImpl>(std::move(runBase), paints_);
-        runs.emplace_back(std::move(runImplPtr));
-    }
-    return runs;
+  std::vector<std::unique_ptr<skt::RunBase>> runBases =
+      textLineBase_->getGlyphRuns();
+  std::vector<std::unique_ptr<SPText::Run>> runs;
+  for (std::unique_ptr<skt::RunBase> &runBase : runBases) {
+    std::unique_ptr<SPText::RunImpl> runImplPtr =
+        std::make_unique<SPText::RunImpl>(std::move(runBase), paints_);
+    runs.emplace_back(std::move(runImplPtr));
+  }
+  return runs;
 }
 
-Range<size_t> TextLineImpl::GetTextRange() const
-{
-    if (!textLineBase_) {
-        Range<size_t> range(0, 0);
-        return range;
-    }
-    skt::SkRange<size_t> range = textLineBase_->getTextRange();
-    return Range<size_t>(range.start, range.end);
+Range<size_t> TextLineImpl::GetTextRange() const {
+  if (!textLineBase_) {
+    Range<size_t> range(0, 0);
+    return range;
+  }
+  skt::SkRange<size_t> range = textLineBase_->getTextRange();
+  return Range<size_t>(range.start, range.end);
 }
 
-void TextLineImpl::Paint(Drawing::Canvas* canvas, double x, double y)
-{
-    if (!textLineBase_ || !canvas) {
-        return;
-    }
-    RSCanvasParagraphPainter painter(canvas, paints_);
-    textLineBase_->paint(&painter, x, y);
+void TextLineImpl::Paint(Drawing::Canvas *canvas, double x, double y) {
+  if (!textLineBase_ || !canvas) {
+    return;
+  }
+  RSCanvasParagraphPainter painter(canvas, paints_);
+  textLineBase_->paint(&painter, x, y);
 }
 } // namespace SPText
 } // namespace Rosen

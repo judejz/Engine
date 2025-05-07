@@ -17,42 +17,25 @@
 #include "iremote_broker.h"
 
 namespace OHOS {
-bool IRemoteObject::CheckObjectLegality() const
-{
-    return false;
+bool IRemoteObject::CheckObjectLegality() const { return false; }
+
+bool IRemoteObject::Marshalling(Parcel &parcel) const { return false; }
+
+bool IRemoteObject::Marshalling(Parcel &parcel,
+                                const sptr<IRemoteObject> &object) {
+  return false;
 }
 
-bool IRemoteObject::Marshalling(Parcel &parcel) const
-{
-    return false;
+sptr<IRemoteObject> IRemoteObject::Unmarshalling(Parcel &parcel) {
+  return nullptr;
 }
 
-bool IRemoteObject::Marshalling(Parcel &parcel, const sptr<IRemoteObject> &object)
-{
-    return false;
-}
+std::u16string IRemoteObject::GetObjectDescriptor() const { return u""; }
 
-sptr<IRemoteObject> IRemoteObject::Unmarshalling(Parcel &parcel)
-{
-    return nullptr;
-}
+sptr<IRemoteBroker> IRemoteObject::AsInterface() { return nullptr; }
 
-std::u16string IRemoteObject::GetObjectDescriptor() const
-{
-    return u"";
-}
+bool IRemoteObject::IsProxyObject() const { return true; }
 
-sptr<IRemoteBroker> IRemoteObject::AsInterface()
-{
-    return nullptr;
-}
-
-bool IRemoteObject::IsProxyObject() const
-{
-    return true;
-}
-
-IRemoteObject::IRemoteObject(const std::u16string &descriptor) : descriptor_(descriptor)
-{
-}
+IRemoteObject::IRemoteObject(const std::u16string &descriptor)
+    : descriptor_(descriptor) {}
 } // namespace OHOS

@@ -16,36 +16,39 @@
 #ifndef WEBGL_UTIL_H
 #define WEBGL_UTIL_H
 
-#include <vector>
-#include <string>
+#include "context/webgl_context_attributes.h"
+#include "context/webgl_rendering_context_basic_base.h"
+#include "log.h"
+#include "napi/n_exporter.h"
+#include "util/object_manager.h"
 #include <cerrno>
 #include <cstdlib>
-#include "log.h"
-#include "util/object_manager.h"
-#include "napi/n_exporter.h"
-#include "context/webgl_rendering_context_basic_base.h"
-#include "context/webgl_context_attributes.h"
+#include <string>
+#include <vector>
 
 namespace OHOS {
 namespace Rosen {
 class Util {
 public:
-    static void SplitString(const std::string& str, std::vector<std::string>& vec, const std::string& pattern);
-    static bool GetContextInfo(napi_env env, napi_value thisVar,
-        std::string &contextId, std::vector<std::string> &info);
-    static WebGLRenderingContextBasicBase *GetContextObject(napi_env env, napi_value thisVar);
+  static void SplitString(const std::string &str, std::vector<std::string> &vec,
+                          const std::string &pattern);
+  static bool GetContextInfo(napi_env env, napi_value thisVar,
+                             std::string &contextId,
+                             std::vector<std::string> &info);
+  static WebGLRenderingContextBasicBase *GetContextObject(napi_env env,
+                                                          napi_value thisVar);
 
-    static inline int32_t StringToInt(const std::string& value)
-    {
-        errno = 0;
-        char* pEnd = nullptr;
-        int64_t result = std::strtol(value.c_str(), &pEnd, 10);
-        if (pEnd == value.c_str() || (result < INT_MIN || result > INT_MAX) || errno == ERANGE) {
-            return 0;
-        } else {
-            return result;
-        }
+  static inline int32_t StringToInt(const std::string &value) {
+    errno = 0;
+    char *pEnd = nullptr;
+    int64_t result = std::strtol(value.c_str(), &pEnd, 10);
+    if (pEnd == value.c_str() || (result < INT_MIN || result > INT_MAX) ||
+        errno == ERANGE) {
+      return 0;
+    } else {
+      return result;
     }
+  }
 };
 } // namespace Rosen
 } // namespace OHOS

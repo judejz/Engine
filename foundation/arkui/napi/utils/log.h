@@ -26,26 +26,28 @@
 
 #define __FILENAME__ strrchr(__FILE__, '/') + 1
 
-#if defined(MAC_PLATFORM) || defined(WINDOWS_PLATFORM) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || \
+#if defined(MAC_PLATFORM) || defined(WINDOWS_PLATFORM) ||                      \
+    defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) ||                      \
     defined(LINUX_PLATFORM)
 enum class LogLevel : uint32_t {
-    Debug = 0,
-    Info,
-    Warn,
-    Error,
-    Fatal,
+  Debug = 0,
+  Info,
+  Warn,
+  Error,
+  Fatal,
 };
 
-NAPI_EXPORT void PrintLog(LogLevel level, const char* fmt, ...);
+NAPI_EXPORT void PrintLog(LogLevel level, const char *fmt, ...);
 
-#define HILOG_PRINT(Level, fmt, ...) \
-    PrintLog(LogLevel::Level, "[%-20s(%s)] " fmt, __FILENAME__, __FUNCTION__, ##__VA_ARGS__)
+#define HILOG_PRINT(Level, fmt, ...)                                           \
+  PrintLog(LogLevel::Level, "[%-20s(%s)] " fmt, __FILENAME__, __FUNCTION__,    \
+           ##__VA_ARGS__)
 
-#define HILOG_FATAL(fmt, ...)                               \
-    do {                                                    \
-        HILOG_PRINT(Error, fmt, ##__VA_ARGS__);             \
-        abort();                                            \
-    } while (0)
+#define HILOG_FATAL(fmt, ...)                                                  \
+  do {                                                                         \
+    HILOG_PRINT(Error, fmt, ##__VA_ARGS__);                                    \
+    abort();                                                                   \
+  } while (0)
 #define HILOG_ERROR(fmt, ...) HILOG_PRINT(Error, fmt, ##__VA_ARGS__)
 #define HILOG_WARN(fmt, ...) HILOG_PRINT(Warn, fmt, ##__VA_ARGS__)
 #define HILOG_INFO(fmt, ...) HILOG_PRINT(Info, fmt, ##__VA_ARGS__)
@@ -66,31 +68,37 @@ NAPI_EXPORT void PrintLog(LogLevel level, const char* fmt, ...);
 #define LOG_DOMAIN 0xD003F01
 #define LOG_TAG "NAPI"
 
-static constexpr OHOS::HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, LOG_DOMAIN, LOG_TAG };
+static constexpr OHOS::HiviewDFX::HiLogLabel LOG_LABEL = {LOG_CORE, LOG_DOMAIN,
+                                                          LOG_TAG};
 
-#define HILOG_PRINT(Level, fmt, ...)     \
-    (void)OHOS::HiviewDFX::HiLog::Level( \
-        LOG_LABEL, "[(%{public}s:%{public}d)(%{public}s)] " fmt, __FILENAME__, __LINE__, __FUNCTION__, ##__VA_ARGS__)
+#define HILOG_PRINT(Level, fmt, ...)                                           \
+  (void)OHOS::HiviewDFX::HiLog::Level(                                         \
+      LOG_LABEL, "[(%{public}s:%{public}d)(%{public}s)] " fmt, __FILENAME__,   \
+      __LINE__, __FUNCTION__, ##__VA_ARGS__)
 
-#define HILOG_FATAL(fmt, ...)                                       \
-    do {                                                            \
-        ((void)HILOG_IMPL(LOG_CORE, LOG_FATAL, LOG_DOMAIN, LOG_TAG, \
-            "[(%{public}s:%{public}d)(%{public}s)] " fmt,           \
-            __FILENAME__, __LINE__, __FUNCTION__, ##__VA_ARGS__));  \
-        abort();                                                    \
-    } while (0)
-#define HILOG_ERROR(fmt, ...) \
-    ((void)HILOG_IMPL(LOG_CORE, LOG_ERROR, LOG_DOMAIN, LOG_TAG, \
-    "[(%{public}s:%{public}d)(%{public}s)] " fmt, __FILENAME__, __LINE__, __FUNCTION__, ##__VA_ARGS__))
-#define HILOG_WARN(fmt, ...) \
-    ((void)HILOG_IMPL(LOG_CORE, LOG_WARN, LOG_DOMAIN, LOG_TAG, \
-    "[(%{public}s:%{public}d)(%{public}s)] " fmt, __FILENAME__, __LINE__, __FUNCTION__, ##__VA_ARGS__))
-#define HILOG_INFO(fmt, ...) \
-    ((void)HILOG_IMPL(LOG_CORE, LOG_INFO, LOG_DOMAIN, LOG_TAG, \
-    "[(%{public}s:%{public}d)(%{public}s)] " fmt, __FILENAME__, __LINE__, __FUNCTION__, ##__VA_ARGS__))
-#define HILOG_DEBUG(fmt, ...) \
-    ((void)HILOG_IMPL(LOG_CORE, LOG_DEBUG, LOG_DOMAIN, LOG_TAG, \
-    "[(%{public}s:%{public}d)(%{public}s)] " fmt, __FILENAME__, __LINE__, __FUNCTION__, ##__VA_ARGS__))
+#define HILOG_FATAL(fmt, ...)                                                  \
+  do {                                                                         \
+    ((void)HILOG_IMPL(LOG_CORE, LOG_FATAL, LOG_DOMAIN, LOG_TAG,                \
+                      "[(%{public}s:%{public}d)(%{public}s)] " fmt,            \
+                      __FILENAME__, __LINE__, __FUNCTION__, ##__VA_ARGS__));   \
+    abort();                                                                   \
+  } while (0)
+#define HILOG_ERROR(fmt, ...)                                                  \
+  ((void)HILOG_IMPL(LOG_CORE, LOG_ERROR, LOG_DOMAIN, LOG_TAG,                  \
+                    "[(%{public}s:%{public}d)(%{public}s)] " fmt,              \
+                    __FILENAME__, __LINE__, __FUNCTION__, ##__VA_ARGS__))
+#define HILOG_WARN(fmt, ...)                                                   \
+  ((void)HILOG_IMPL(LOG_CORE, LOG_WARN, LOG_DOMAIN, LOG_TAG,                   \
+                    "[(%{public}s:%{public}d)(%{public}s)] " fmt,              \
+                    __FILENAME__, __LINE__, __FUNCTION__, ##__VA_ARGS__))
+#define HILOG_INFO(fmt, ...)                                                   \
+  ((void)HILOG_IMPL(LOG_CORE, LOG_INFO, LOG_DOMAIN, LOG_TAG,                   \
+                    "[(%{public}s:%{public}d)(%{public}s)] " fmt,              \
+                    __FILENAME__, __LINE__, __FUNCTION__, ##__VA_ARGS__))
+#define HILOG_DEBUG(fmt, ...)                                                  \
+  ((void)HILOG_IMPL(LOG_CORE, LOG_DEBUG, LOG_DOMAIN, LOG_TAG,                  \
+                    "[(%{public}s:%{public}d)(%{public}s)] " fmt,              \
+                    __FILENAME__, __LINE__, __FUNCTION__, ##__VA_ARGS__))
 
 #endif /* MAC_PLATFORM */
 

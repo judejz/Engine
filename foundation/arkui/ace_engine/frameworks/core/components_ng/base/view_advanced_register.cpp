@@ -16,31 +16,30 @@
 #include "frameworks/core/components_ng/base/view_advanced_register.h"
 
 namespace OHOS::Ace::NG {
-thread_local ViewAdvancedRegister* ViewAdvancedRegister::instance_ = nullptr;
+thread_local ViewAdvancedRegister *ViewAdvancedRegister::instance_ = nullptr;
 
-ViewAdvancedRegister* ViewAdvancedRegister::GetInstance()
-{
-    if (ViewAdvancedRegister::instance_ == nullptr) {
-        ViewAdvancedRegister::instance_ = new ViewAdvancedRegister();
-    }
-    return ViewAdvancedRegister::instance_;
+ViewAdvancedRegister *ViewAdvancedRegister::GetInstance() {
+  if (ViewAdvancedRegister::instance_ == nullptr) {
+    ViewAdvancedRegister::instance_ = new ViewAdvancedRegister();
+  }
+  return ViewAdvancedRegister::instance_;
 }
 
-RefPtr<PagePattern> ViewAdvancedRegister::CreatePagePattern(const RefPtr<PageInfo>& pageInfo)
-{
-    return AceType::MakeRefPtr<PagePattern>(pageInfo);
+RefPtr<PagePattern>
+ViewAdvancedRegister::CreatePagePattern(const RefPtr<PageInfo> &pageInfo) {
+  return AceType::MakeRefPtr<PagePattern>(pageInfo);
 }
 
-RefPtr<Pattern> ViewAdvancedRegister::GeneratePattern(const std::string& patternName)
-{
-    if (patternName == V2::STAGE_ETS_TAG) {
-        return AceType::MakeRefPtr<StagePattern>();
-    }
-    return nullptr;
+RefPtr<Pattern>
+ViewAdvancedRegister::GeneratePattern(const std::string &patternName) {
+  if (patternName == V2::STAGE_ETS_TAG) {
+    return AceType::MakeRefPtr<StagePattern>();
+  }
+  return nullptr;
 }
 
-RefPtr<StageManager> ViewAdvancedRegister::GenerateStageManager(const RefPtr<FrameNode>& stage)
-{
-    return AceType::MakeRefPtr<StageManager>(stage);
+RefPtr<StageManager>
+ViewAdvancedRegister::GenerateStageManager(const RefPtr<FrameNode> &stage) {
+  return AceType::MakeRefPtr<StageManager>(stage);
 }
 } // namespace OHOS::Ace::NG

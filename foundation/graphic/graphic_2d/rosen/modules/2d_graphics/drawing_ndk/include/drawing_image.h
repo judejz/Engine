@@ -20,7 +20,8 @@
  * @addtogroup Drawing
  * @{
  *
- * @brief Provides functions such as 2D graphics rendering, text drawing, and image display.
+ * @brief Provides functions such as 2D graphics rendering, text drawing, and
+ * image display.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  *
@@ -31,7 +32,8 @@
 /**
  * @file drawing_image.h
  *
- * @brief Declares functions related to the <b>image</b> object in the drawing module.
+ * @brief Declares functions related to the <b>image</b> object in the drawing
+ * module.
  *
  * @since 12
  * @version 1.0
@@ -51,62 +53,71 @@ extern "C" {
  * @since 12
  * @version 1.0
  */
-OH_Drawing_Image* OH_Drawing_ImageCreate(void);
+OH_Drawing_Image *OH_Drawing_ImageCreate(void);
 
 /**
- * @brief Destroys an <b>OH_Drawing_Image</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>OH_Drawing_Image</b> object and reclaims the memory
+ * occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Image Indicates the pointer to an <b>OH_Drawing_Image</b> object.
+ * @param OH_Drawing_Image Indicates the pointer to an <b>OH_Drawing_Image</b>
+ * object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_ImageDestroy(OH_Drawing_Image*);
+void OH_Drawing_ImageDestroy(OH_Drawing_Image *);
 
 /**
- * @brief Rebuilds an <b>OH_Drawing_Image</b> object, sharing or copying bitmap pixels.
+ * @brief Rebuilds an <b>OH_Drawing_Image</b> object, sharing or copying bitmap
+ * pixels.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Image Indicates the pointer to an <b>OH_Drawing_Image</b> object.
- * @param OH_Drawing_Bitmap Indicates the pointer to an <b>OH_Drawing_Bitmap</b> object.
+ * @param OH_Drawing_Image Indicates the pointer to an <b>OH_Drawing_Image</b>
+ * object.
+ * @param OH_Drawing_Bitmap Indicates the pointer to an <b>OH_Drawing_Bitmap</b>
+ * object.
  * @return Returns true if successed.
  * @since 12
  * @version 1.0
  */
-bool OH_Drawing_ImageBuildFromBitmap(OH_Drawing_Image*, OH_Drawing_Bitmap*);
+bool OH_Drawing_ImageBuildFromBitmap(OH_Drawing_Image *, OH_Drawing_Bitmap *);
 
 /**
  * @brief Gets pixel count in each row of image.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Image Indicates the pointer to an <b>OH_Drawing_Image</b> object.
+ * @param OH_Drawing_Image Indicates the pointer to an <b>OH_Drawing_Image</b>
+ * object.
  * @return Returns the width.
  * @since 12
  * @version 1.0
  */
-int32_t OH_Drawing_ImageGetWidth(OH_Drawing_Image*);
+int32_t OH_Drawing_ImageGetWidth(OH_Drawing_Image *);
 
 /**
  * @brief Gets pixel row count of image.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Image Indicates the pointer to an <b>OH_Drawing_Image</b> object.
+ * @param OH_Drawing_Image Indicates the pointer to an <b>OH_Drawing_Image</b>
+ * object.
  * @return Returns the height.
  * @since 12
  * @version 1.0
  */
-int32_t OH_Drawing_ImageGetHeight(OH_Drawing_Image*);
+int32_t OH_Drawing_ImageGetHeight(OH_Drawing_Image *);
 
 /**
  * @brief Gets the image info.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Image Indicates the pointer to an <b>OH_Drawing_Image</b> object.
- * @param OH_Drawing_Image_Info Indicates the pointer to an <b>OH_Drawing_Image_Info</b> object.
+ * @param OH_Drawing_Image Indicates the pointer to an <b>OH_Drawing_Image</b>
+ * object.
+ * @param OH_Drawing_Image_Info Indicates the pointer to an
+ * <b>OH_Drawing_Image_Info</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_ImageGetImageInfo(OH_Drawing_Image*, OH_Drawing_Image_Info*);
+void OH_Drawing_ImageGetImageInfo(OH_Drawing_Image *, OH_Drawing_Image_Info *);
 
 #ifdef __cplusplus
 }

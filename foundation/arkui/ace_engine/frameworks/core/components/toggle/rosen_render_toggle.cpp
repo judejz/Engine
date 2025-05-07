@@ -31,105 +31,100 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderToggle::PerformLayout()
-{
-    RenderToggle::PerformLayout();
-    UpdateLayer();
+void RosenRenderToggle::PerformLayout() {
+  RenderToggle::PerformLayout();
+  UpdateLayer();
 }
 
-void RosenRenderToggle::UpdateLayer()
-{
-    float translateX = GetLayoutSize().Width() / 2.0 * (1.0 - scale_);
-    float translateY = GetLayoutSize().Height() / 2.0 * (1.0 - scale_);
-    Matrix4 translateMatrix = Matrix4::CreateTranslate(translateX, translateY, 0.0);
-    Matrix4 scaleMatrix = Matrix4::CreateScale(scale_, scale_, 1.0);
-    Matrix4 transformMatrix = translateMatrix * scaleMatrix;
-    transformLayer_ = transformMatrix;
+void RosenRenderToggle::UpdateLayer() {
+  float translateX = GetLayoutSize().Width() / 2.0 * (1.0 - scale_);
+  float translateY = GetLayoutSize().Height() / 2.0 * (1.0 - scale_);
+  Matrix4 translateMatrix =
+      Matrix4::CreateTranslate(translateX, translateY, 0.0);
+  Matrix4 scaleMatrix = Matrix4::CreateScale(scale_, scale_, 1.0);
+  Matrix4 transformMatrix = translateMatrix * scaleMatrix;
+  transformLayer_ = transformMatrix;
 }
 
-void RosenRenderToggle::Paint(RenderContext& context, const Offset& offset)
-{
-    auto canvas = static_cast<RosenRenderContext*>(&context)->GetCanvas();
-    if (canvas == nullptr) {
-        LOGE("Paint canvas is null");
-        return;
-    }
-    UpdateLayer();
+void RosenRenderToggle::Paint(RenderContext &context, const Offset &offset) {
+  auto canvas = static_cast<RosenRenderContext *>(&context)->GetCanvas();
+  if (canvas == nullptr) {
+    LOGE("Paint canvas is null");
+    return;
+  }
+  UpdateLayer();
 #ifdef OHOS_PLATFORM
 #ifndef USE_ROSEN_DRAWING
-    auto recordingCanvas = static_cast<Rosen::RSRecordingCanvas*>(canvas);
-    recordingCanvas->concat(RosenSvgPainter::ToSkMatrix(transformLayer_));
+  auto recordingCanvas = static_cast<Rosen::RSRecordingCanvas *>(canvas);
+  recordingCanvas->concat(RosenSvgPainter::ToSkMatrix(transformLayer_));
 #else
-    auto recordingCanvas = static_cast<RSRecordingCanvas*>(canvas);
-    recordingCanvas->ConcatMatrix(RosenSvgPainter::ToDrawingMatrix(transformLayer_));
+  auto recordingCanvas = static_cast<RSRecordingCanvas *>(canvas);
+  recordingCanvas->ConcatMatrix(
+      RosenSvgPainter::ToDrawingMatrix(transformLayer_));
 #endif
 #endif
-    DrawToggle(canvas, offset);
-    RenderNode::Paint(context, offset);
+  DrawToggle(canvas, offset);
+  RenderNode::Paint(context, offset);
 }
 
-Size RosenRenderToggle::Measure()
-{
-    toggleSize_ = GetLayoutParam().GetMaxSize();
-    if (NearEqual(GetLayoutParam().GetMaxSize().Width(), Size::INFINITE_SIZE) || (!widthDefined_)) {
-        toggleSize_.SetWidth(0.0);
-    }
-    return toggleSize_;
+Size RosenRenderToggle::Measure() {
+  toggleSize_ = GetLayoutParam().GetMaxSize();
+  if (NearEqual(GetLayoutParam().GetMaxSize().Width(), Size::INFINITE_SIZE) ||
+      (!widthDefined_)) {
+    toggleSize_.SetWidth(0.0);
+  }
+  return toggleSize_;
 }
 
 #ifndef USE_ROSEN_DRAWING
-void RosenRenderToggle::DrawToggle(SkCanvas* canvas, const Offset& offset) const
-{
-    SkPaint paint;
-    paint.setColor(GetStatusColor().GetValue());
-    paint.setStyle(SkPaint::Style::kFill_Style);
-    paint.setAntiAlias(true);
+void RosenRenderToggle::DrawToggle(SkCanvas *canvas,
+                                   const Offset &offset) const {
+  SkPaint paint;
+  paint.setColor(GetStatusColor().GetValue());
+  paint.setStyle(SkPaint::Style::kFill_Style);
+  paint.setAntiAlias(true);
 
-    SkRRect rRect;
-    double radius = toggleSize_.Height() / 2;
-    rRect.setRectXY(SkRect::MakeIWH(toggleSize_.Width(), toggleSize_.Height()), radius, radius);
-    rRect.offset(offset.GetX(), offset.GetY());
-    canvas->drawRRect(rRect, paint);
+  SkRRect rRect;
+  double radius = toggleSize_.Height() / 2;
+  rRect.setRectXY(SkRect::MakeIWH(toggleSize_.Width(), toggleSize_.Height()),
+                  radius, radius);
+  rRect.offset(offset.GetX(), offset.GetY());
+  canvas->drawRRect(rRect, paint);
 }
 #else
-void RosenRenderToggle::DrawToggle(RSCanvas* canvas, const Offset& offset) const
-{
-    RSBrush brush;
-    brush.SetColor(GetStatusColor().GetValue());
-    brush.SetAntiAlias(true);
+void RosenRenderToggle::DrawToggle(RSCanvas *canvas,
+                                   const Offset &offset) const {
+  RSBrush brush;
+  brush.SetColor(GetStatusColor().GetValue());
+  brush.SetAntiAlias(true);
 
-    double radius = toggleSize_.Height() / 2;
-    RSRoundRect rRect(
-        RSRect(0, 0, static_cast<RSScalar>(toggleSize_.Width()),
-            static_cast<RSScalar>(toggleSize_.Height())),
-        radius, radius);
-    rRect.Offset(offset.GetX(), offset.GetY());
-    canvas->AttachBrush(brush);
-    canvas->DrawRoundRect(rRect);
-    canvas->DetachBrush();
+  double radius = toggleSize_.Height() / 2;
+  RSRoundRect rRect(RSRect(0, 0, static_cast<RSScalar>(toggleSize_.Width()),
+                           static_cast<RSScalar>(toggleSize_.Height())),
+                    radius, radius);
+  rRect.Offset(offset.GetX(), offset.GetY());
+  canvas->AttachBrush(brush);
+  canvas->DrawRoundRect(rRect);
+  canvas->DetachBrush();
 }
 #endif
 
-Color RosenRenderToggle::GetStatusColor() const
-{
-    auto checkColor = toggleComponent_->GetCheckedColor();
-    auto pressedColor = toggleComponent_->GetPressedBlendColor();
-    auto backgroundColor = toggleComponent_->GetBackgroundColor();
-    if (toggleComponent_->GetCheckedState()) {
-        if (isPressed_) {
-            return checkColor.BlendColor(pressedColor);
-        }
-        return checkColor;
-    }
+Color RosenRenderToggle::GetStatusColor() const {
+  auto checkColor = toggleComponent_->GetCheckedColor();
+  auto pressedColor = toggleComponent_->GetPressedBlendColor();
+  auto backgroundColor = toggleComponent_->GetBackgroundColor();
+  if (toggleComponent_->GetCheckedState()) {
     if (isPressed_) {
-        return backgroundColor.BlendColor(pressedColor);
+      return checkColor.BlendColor(pressedColor);
     }
-    return backgroundColor;
+    return checkColor;
+  }
+  if (isPressed_) {
+    return backgroundColor.BlendColor(pressedColor);
+  }
+  return backgroundColor;
 }
 
-bool RosenRenderToggle::HasEffectiveTransform() const
-{
-    return scale_ == 1;
-}
+bool RosenRenderToggle::HasEffectiveTransform() const { return scale_ == 1; }
 
 } // namespace OHOS::Ace

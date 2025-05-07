@@ -20,101 +20,77 @@
 
 namespace OHOS::Ace::NG {
 class ScrollableEventHub : public EventHub {
-    DECLARE_ACE_TYPE(ScrollableEventHub, EventHub)
+  DECLARE_ACE_TYPE(ScrollableEventHub, EventHub)
 
 public:
-    ScrollableEventHub() = default;
-    ~ScrollableEventHub() override = default;
+  ScrollableEventHub() = default;
+  ~ScrollableEventHub() override = default;
 
-    void SetOnScroll(OnScrollEvent&& onScroll)
-    {
-        onScrollEvent_ = std::move(onScroll);
-    }
+  void SetOnScroll(OnScrollEvent &&onScroll) {
+    onScrollEvent_ = std::move(onScroll);
+  }
 
-    const OnScrollEvent& GetOnScroll() const
-    {
-        return onScrollEvent_;
-    }
+  const OnScrollEvent &GetOnScroll() const { return onScrollEvent_; }
 
-    void SetOnWillScroll(OnWillScrollEvent&& onScroll)
-    {
-        onWillScrollEvent_ = std::move(onScroll);
-    }
+  void SetOnWillScroll(OnWillScrollEvent &&onScroll) {
+    onWillScrollEvent_ = std::move(onScroll);
+  }
 
-    const OnWillScrollEvent& GetOnWillScroll() const
-    {
-        return onWillScrollEvent_;
-    }
+  const OnWillScrollEvent &GetOnWillScroll() const {
+    return onWillScrollEvent_;
+  }
 
-    void SetOnDidScroll(OnScrollEvent&& onScroll)
-    {
-        onDidScrollEvent_ = std::move(onScroll);
-    }
+  void SetOnDidScroll(OnScrollEvent &&onScroll) {
+    onDidScrollEvent_ = std::move(onScroll);
+  }
 
-    const OnScrollEvent& GetOnDidScroll() const
-    {
-        return onDidScrollEvent_;
-    }
+  const OnScrollEvent &GetOnDidScroll() const { return onDidScrollEvent_; }
 
-    void SetOnScrollFrameBegin(OnScrollFrameBeginEvent&& onScrollFrameBegin)
-    {
-        onScrollFrameBeginEvent_ = std::move(onScrollFrameBegin);
-    }
+  void SetOnScrollFrameBegin(OnScrollFrameBeginEvent &&onScrollFrameBegin) {
+    onScrollFrameBeginEvent_ = std::move(onScrollFrameBegin);
+  }
 
-    const OnScrollFrameBeginEvent& GetOnScrollFrameBegin() const
-    {
-        return onScrollFrameBeginEvent_;
-    }
+  const OnScrollFrameBeginEvent &GetOnScrollFrameBegin() const {
+    return onScrollFrameBeginEvent_;
+  }
 
-    void SetOnScrollStart(OnScrollStartEvent&& onScrollStart)
-    {
-        onScrollStartEvent_ = std::move(onScrollStart);
-    }
+  void SetOnScrollStart(OnScrollStartEvent &&onScrollStart) {
+    onScrollStartEvent_ = std::move(onScrollStart);
+  }
 
-    const OnScrollStartEvent& GetOnScrollStart() const
-    {
-        return onScrollStartEvent_;
-    }
+  const OnScrollStartEvent &GetOnScrollStart() const {
+    return onScrollStartEvent_;
+  }
 
-    void SetOnScrollStop(OnScrollStopEvent&& onScrollStop)
-    {
-        onScrollStopEvent_ = std::move(onScrollStop);
-    }
+  void SetOnScrollStop(OnScrollStopEvent &&onScrollStop) {
+    onScrollStopEvent_ = std::move(onScrollStop);
+  }
 
-    const OnScrollStopEvent& GetOnScrollStop() const
-    {
-        return onScrollStopEvent_;
-    }
+  const OnScrollStopEvent &GetOnScrollStop() const {
+    return onScrollStopEvent_;
+  }
 
-    void SetOnReachStart(OnReachEvent&& onReachStart)
-    {
-        onReachStartEvent_ = std::move(onReachStart);
-    }
+  void SetOnReachStart(OnReachEvent &&onReachStart) {
+    onReachStartEvent_ = std::move(onReachStart);
+  }
 
-    const OnReachEvent& GetOnReachStart() const
-    {
-        return onReachStartEvent_;
-    }
+  const OnReachEvent &GetOnReachStart() const { return onReachStartEvent_; }
 
-    void SetOnReachEnd(OnReachEvent&& onReachEnd)
-    {
-        onReachEndEvent_ = std::move(onReachEnd);
-    }
+  void SetOnReachEnd(OnReachEvent &&onReachEnd) {
+    onReachEndEvent_ = std::move(onReachEnd);
+  }
 
-    const OnReachEvent& GetOnReachEnd() const
-    {
-        return onReachEndEvent_;
-    }
+  const OnReachEvent &GetOnReachEnd() const { return onReachEndEvent_; }
 
 private:
-    OnScrollEvent onScrollEvent_;
-    OnWillScrollEvent onWillScrollEvent_;
-    OnScrollEvent onDidScrollEvent_;
-    OnScrollStartEvent onScrollStartEvent_;
-    OnScrollStopEvent onScrollStopEvent_;
-    OnScrollFrameBeginEvent onScrollFrameBeginEvent_;
-    OnReachEvent onReachStartEvent_;
-    OnReachEvent onReachEndEvent_;
+  OnScrollEvent onScrollEvent_;
+  OnWillScrollEvent onWillScrollEvent_;
+  OnScrollEvent onDidScrollEvent_;
+  OnScrollStartEvent onScrollStartEvent_;
+  OnScrollStopEvent onScrollStopEvent_;
+  OnScrollFrameBeginEvent onScrollFrameBeginEvent_;
+  OnReachEvent onReachStartEvent_;
+  OnReachEvent onReachEndEvent_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SCROLLABLE_SCROLLABLE_EVENT_HUB_H

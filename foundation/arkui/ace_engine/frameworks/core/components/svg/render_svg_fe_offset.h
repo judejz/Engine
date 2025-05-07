@@ -21,16 +21,16 @@
 namespace OHOS::Ace {
 
 class RenderSvgFeOffset : public RenderSvgFe {
-    DECLARE_ACE_TYPE(RenderSvgFeOffset, RenderSvgFe);
+  DECLARE_ACE_TYPE(RenderSvgFeOffset, RenderSvgFe);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
 protected:
-    double dx_ = 0.0;
-    double dy_ = 0.0;
+  double dx_ = 0.0;
+  double dy_ = 0.0;
 };
 
 } // namespace OHOS::Ace

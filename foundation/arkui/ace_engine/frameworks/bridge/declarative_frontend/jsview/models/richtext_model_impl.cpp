@@ -20,30 +20,31 @@
 #include "core/event/ace_event_handler.h"
 
 namespace OHOS::Ace::Framework {
-void RichTextModelImpl::Create(const std::string& data)
-{
-    auto webComponent = AceType::MakeRefPtr<OHOS::Ace::WebComponent>("");
-    if (webComponent) {
-        webComponent->SetData(data);
-        ViewStackProcessor::GetInstance()->Push(webComponent);
-    }
+void RichTextModelImpl::Create(const std::string &data) {
+  auto webComponent = AceType::MakeRefPtr<OHOS::Ace::WebComponent>("");
+  if (webComponent) {
+    webComponent->SetData(data);
+    ViewStackProcessor::GetInstance()->Push(webComponent);
+  }
 }
 
-void RichTextModelImpl::SetOnPageStart(std::function<void(const BaseEventInfo*)>&& onStarted)
-{
-    auto eventMarker = EventMarker(std::move(onStarted));
-    auto webComponent = AceType::DynamicCast<WebComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (webComponent) {
-        webComponent->SetPageStartedEventId(eventMarker);
-    }
+void RichTextModelImpl::SetOnPageStart(
+    std::function<void(const BaseEventInfo *)> &&onStarted) {
+  auto eventMarker = EventMarker(std::move(onStarted));
+  auto webComponent = AceType::DynamicCast<WebComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (webComponent) {
+    webComponent->SetPageStartedEventId(eventMarker);
+  }
 }
 
-void RichTextModelImpl::SetOnPageFinish(std::function<void(const BaseEventInfo*)>&& onFinish)
-{
-    auto eventMarker = EventMarker(std::move(onFinish));
-    auto webComponent = AceType::DynamicCast<WebComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (webComponent) {
-        webComponent->SetPageFinishedEventId(eventMarker);
-    }
+void RichTextModelImpl::SetOnPageFinish(
+    std::function<void(const BaseEventInfo *)> &&onFinish) {
+  auto eventMarker = EventMarker(std::move(onFinish));
+  auto webComponent = AceType::DynamicCast<WebComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (webComponent) {
+    webComponent->SetPageFinishedEventId(eventMarker);
+  }
 }
 } // namespace OHOS::Ace::Framework

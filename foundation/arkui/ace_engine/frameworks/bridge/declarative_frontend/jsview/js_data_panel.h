@@ -21,20 +21,22 @@ namespace OHOS::Ace::Framework {
 
 class JSDataPanel : public JSViewAbstract {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void CloseEffect(const JSCallbackInfo& info);
-    static void ValueColors(const JSCallbackInfo& info);
-    static void TrackBackground(const JSCallbackInfo& info);
-    static void StrokeWidth(const JSCallbackInfo& info);
-    static void ShadowOption(const JSCallbackInfo& info);
-    static void BorderRadius(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void CloseEffect(const JSCallbackInfo &info);
+  static void ValueColors(const JSCallbackInfo &info);
+  static void TrackBackground(const JSCallbackInfo &info);
+  static void StrokeWidth(const JSCallbackInfo &info);
+  static void ShadowOption(const JSCallbackInfo &info);
+  static void BorderRadius(const JSCallbackInfo &info);
 
 private:
-    static bool ConvertGradientColor(const JsiRef<JsiValue>& itemParam, OHOS::Ace::NG::Gradient& gradient);
-    static bool ConvertResourceColor(const JsiRef<JsiValue>& itemParam, OHOS::Ace::NG::Gradient& gradient);
-    static void ConvertThemeColor(std::vector<OHOS::Ace::NG::Gradient>& colors);
-    static uint32_t dataPanelType_;
+  static bool ConvertGradientColor(const JsiRef<JsiValue> &itemParam,
+                                   OHOS::Ace::NG::Gradient &gradient);
+  static bool ConvertResourceColor(const JsiRef<JsiValue> &itemParam,
+                                   OHOS::Ace::NG::Gradient &gradient);
+  static void ConvertThemeColor(std::vector<OHOS::Ace::NG::Gradient> &colors);
+  static uint32_t dataPanelType_;
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_DATA_PANEL_H

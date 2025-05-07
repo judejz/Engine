@@ -19,30 +19,30 @@
 #include "task_info_json.h"
 
 namespace OHOS::Plugin::Request {
-HeaderNotify::HeaderNotify(napi_env env, napi_value cb, Version version, Action action)
-    : JsNotify(env, cb, version, action)
-{
-}
+HeaderNotify::HeaderNotify(napi_env env, napi_value cb, Version version,
+                           Action action)
+    : JsNotify(env, cb, version, action) {}
 
-void HeaderNotify::HandleCallback(napi_env env, napi_value cb, const std::string& param)
-{
-    REQUEST_HILOGE("HeaderNotify::HandleCallback start");
-    auto infoJson = nlohmann::json::parse(param.c_str(), nullptr, false);
-    if (infoJson.is_null() || infoJson.is_discarded()) {
-        REQUEST_HILOGE("invalid json of task info");
-        return;
-    }
-    if (version_ != Version::API9 || action_ != Action::UPLOAD) {
-        REQUEST_HILOGE("upload v9 support header received event");
-        return;
-    }
-    auto info = infoJson.get<TaskInfo>();
-    napi_value callbackResult = nullptr;
-    napi_value callbackValues[NapiUtils::TWO_ARG] = { 0 };
-    auto jsProgress = NapiUtils::Convert2JSValue(env, info.progress);
-    callbackValues[NapiUtils::FIRST_ARGV] = jsProgress;
-    napi_call_function(env, nullptr, cb, NapiUtils::ONE_ARG, callbackValues, &callbackResult);
+void HeaderNotify::HandleCallback(napi_env env, napi_value cb,
+                                  const std::string &param) {
+  REQUEST_HILOGE("HeaderNotify::HandleCallback start");
+  auto infoJson = nlohmann::json::parse(param.c_str(), nullptr, false);
+  if (infoJson.is_null() || infoJson.is_discarded()) {
+    REQUEST_HILOGE("invalid json of task info");
+    return;
+  }
+  if (version_ != Version::API9 || action_ != Action::UPLOAD) {
+    REQUEST_HILOGE("upload v9 support header received event");
+    return;
+  }
+  auto info = infoJson.get<TaskInfo>();
+  napi_value callbackResult = nullptr;
+  napi_value callbackValues[NapiUtils::TWO_ARG] = {0};
+  auto jsProgress = NapiUtils::Convert2JSValue(env, info.progress);
+  callbackValues[NapiUtils::FIRST_ARGV] = jsProgress;
+  napi_call_function(env, nullptr, cb, NapiUtils::ONE_ARG, callbackValues,
+                     &callbackResult);
 
-    REQUEST_HILOGE("HeaderNotify::HandleCallback end");
+  REQUEST_HILOGE("HeaderNotify::HandleCallback end");
 }
-}
+} // namespace OHOS::Plugin::Request

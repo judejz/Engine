@@ -28,112 +28,101 @@
 namespace OHOS::Ace::NG {
 // RenderSurface is used for SurfaceNode
 class ACE_FORCE_EXPORT RenderSurface : public virtual AceType {
-    DECLARE_ACE_TYPE(NG::RenderSurface, AceType)
+  DECLARE_ACE_TYPE(NG::RenderSurface, AceType)
 
 public:
-    RenderSurface() = default;
-    ~RenderSurface() override = default;
- 
+  RenderSurface() = default;
+  ~RenderSurface() override = default;
+
 // under the condition of supporting cross platform and texture rendering,
 // it is necessary to dynamically set the rendering type of the surface node.
 // the defalut type is RenderSurfaceType::TEXTURE.
 #ifdef RENDER_EXTRACT_SUPPORTED
-    enum class RenderSurfaceType {
-        UNKNOWN = -1,
-        SURFACE = 0,
-        TEXTURE
-    };
-    static RefPtr<RenderSurface> Create(const RenderSurfaceType& type = RenderSurfaceType::TEXTURE);
+  enum class RenderSurfaceType{UNKNOWN = -1, SURFACE = 0, TEXTURE};
+  static RefPtr<RenderSurface>
+  Create(const RenderSurfaceType &type = RenderSurfaceType::TEXTURE);
 #else
-// under the condition of supporting ohos platform
-    static RefPtr<RenderSurface> Create();
+  // under the condition of supporting ohos platform
+  static RefPtr<RenderSurface> Create();
 #endif
 
-    virtual void InitSurface() {}
+  virtual void InitSurface() {}
 
-    virtual void UpdateSurfaceConfig() {}
+  virtual void UpdateSurfaceConfig() {}
 
-    virtual void* GetNativeWindow()
-    {
-        return nullptr;
-    }
+  virtual void *GetNativeWindow() { return nullptr; }
 
-    virtual void SetRenderContext(const RefPtr<RenderContext>& renderContext) {};
+  virtual void SetRenderContext(const RefPtr<RenderContext> &renderContext){};
 
-    virtual void ConfigSurface(uint32_t surfaceWidth, uint32_t surfaceHeight) {};
+  virtual void ConfigSurface(uint32_t surfaceWidth, uint32_t surfaceHeight){};
 
-    virtual bool IsSurfaceValid() const
-    {
-        return false;
-    }
+  virtual bool IsSurfaceValid() const { return false; }
 
-    virtual void CreateNativeWindow() {};
+  virtual void CreateNativeWindow(){};
 
-    virtual void AdjustNativeWindowSize(uint32_t width, uint32_t height) {}
+  virtual void AdjustNativeWindowSize(uint32_t width, uint32_t height) {}
 
-    virtual std::string GetUniqueId() const
-    {
-        return "";
-    }
+  virtual std::string GetUniqueId() const { return ""; }
 
-    virtual void UpdateSurfaceSizeInUserData(uint32_t width, uint32_t height) {}
+  virtual void UpdateSurfaceSizeInUserData(uint32_t width, uint32_t height) {}
 
-    virtual void SetExtSurfaceBounds(int32_t left, int32_t top, int32_t width, int32_t height) {}
+  virtual void SetExtSurfaceBounds(int32_t left, int32_t top, int32_t width,
+                                   int32_t height) {}
 
-    virtual bool SetExtSurfaceBoundsSync(int32_t left, int32_t top, int32_t width, int32_t height)
-    {
-        return true;
-    }
+  virtual bool SetExtSurfaceBoundsSync(int32_t left, int32_t top, int32_t width,
+                                       int32_t height) {
+    return true;
+  }
 
-    virtual void SetExtSurfaceCallback(const RefPtr<ExtSurfaceCallbackInterface>& extSurfaceCallback) {}
+  virtual void SetExtSurfaceCallback(
+      const RefPtr<ExtSurfaceCallbackInterface> &extSurfaceCallback) {}
 
-    virtual void SetTransformHint(uint32_t rotation) {}
+  virtual void SetTransformHint(uint32_t rotation) {}
 
-    virtual void DumpInfo() {}
+  virtual void DumpInfo() {}
 
-    virtual void SetIsTexture(bool isTexture) {}
+  virtual void SetIsTexture(bool isTexture) {}
 
-    virtual void SetIsFullScreen(bool isFullScreen) {}
+  virtual void SetIsFullScreen(bool isFullScreen) {}
 
-    virtual void SetInstanceId(int32_t instanceId) {}
+  virtual void SetInstanceId(int32_t instanceId) {}
 
-    virtual void SetSurfaceDefaultSize(int32_t width, int32_t height) {}
+  virtual void SetSurfaceDefaultSize(int32_t width, int32_t height) {}
 
-    virtual bool IsTexture()
-    {
-        return false;
-    }
+  virtual bool IsTexture() { return false; }
 
-    virtual void AttachToGLContext(int64_t textureId, bool isAttach) {}
+  virtual void AttachToGLContext(int64_t textureId, bool isAttach) {}
 
-    virtual void UpdateTextureImage(std::vector<float>& matrix) {}
+  virtual void UpdateTextureImage(std::vector<float> &matrix) {}
 
-    virtual void SetWebMessage(OffsetF offset) {}
+  virtual void SetWebMessage(OffsetF offset) {}
 
-    virtual void SetWebSlideAxis(Axis axis) {}
+  virtual void SetWebSlideAxis(Axis axis) {}
 
-    virtual void SetWebOffset(float webOffset) {}
+  virtual void SetWebOffset(float webOffset) {}
 
-    virtual void SetPatternType(const std::string& type) {}
+  virtual void SetPatternType(const std::string &type) {}
 
-    virtual void SetSurfaceQueueSize(int32_t queueSize) {}
+  virtual void SetSurfaceQueueSize(int32_t queueSize) {}
 
-    virtual void DrawBufferForXComponent(RSCanvas& canvas, float width, float height, float offsetX, float offsetY) {};
+  virtual void DrawBufferForXComponent(RSCanvas &canvas, float width,
+                                       float height, float offsetX,
+                                       float offsetY){};
 
-    virtual void ReleaseSurfaceBuffers() {}
+  virtual void ReleaseSurfaceBuffers() {}
 
-    virtual void RegisterSurface() const {};
+  virtual void RegisterSurface() const {};
 
-    virtual void UnregisterSurface() const {};
+  virtual void UnregisterSurface() const {};
 
-    virtual void Connect() const {};
+  virtual void Connect() const {};
 
-    virtual void Disconnect() const {};
+  virtual void Disconnect() const {};
 
-    virtual void RegisterBufferCallback() {}
+  virtual void RegisterBufferCallback() {}
 
 protected:
-    ACE_DISALLOW_COPY_AND_MOVE(RenderSurface);
+  ACE_DISALLOW_COPY_AND_MOVE(RenderSurface);
 };
 } // namespace OHOS::Ace::NG
 

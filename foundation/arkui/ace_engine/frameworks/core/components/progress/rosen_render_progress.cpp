@@ -15,8 +15,8 @@
 
 #include "core/components/progress/rosen_render_progress.h"
 
-#include "render_service_client/core/ui/rs_node.h"
 #include "include/effects/SkGradientShader.h"
+#include "render_service_client/core/ui/rs_node.h"
 
 #include "core/components/progress/progress_component.h"
 #include "core/components/progress/render_progress.h"
@@ -24,44 +24,43 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderProgress::Update(const RefPtr<Component>& component)
-{
-    const RefPtr<ProgressComponent> progress = AceType::DynamicCast<ProgressComponent>(component);
+void RosenRenderProgress::Update(const RefPtr<Component> &component) {
+  const RefPtr<ProgressComponent> progress =
+      AceType::DynamicCast<ProgressComponent>(component);
 
-    if (initialUpdate_) {
-        track_ = progress->GetTrack()->CreateRenderNode();
-        AddChild(track_);
-        track_->Attach(GetContext());
-        initialUpdate_ = false;
-    } else if (type_ != progress->GetType()) {
-        RemoveChild(track_);
-        track_ = progress->GetTrack()->CreateRenderNode();
-        AddChild(track_);
-        track_->Attach(GetContext());
-    }
-    RenderProgress::Update(component);
-    track_->Update(progress->GetTrack());
-    const RefPtr<RenderTrack> track = AceType::DynamicCast<RenderTrack>(track_);
-    track->SetAnimationPlay(progress->GetAnimationPlay());
-    track->SetTotalRatio(totalRatio_);
-    track->SetCachedRatio(cachedRatio_);
-    MarkNeedLayout();
+  if (initialUpdate_) {
+    track_ = progress->GetTrack()->CreateRenderNode();
+    AddChild(track_);
+    track_->Attach(GetContext());
+    initialUpdate_ = false;
+  } else if (type_ != progress->GetType()) {
+    RemoveChild(track_);
+    track_ = progress->GetTrack()->CreateRenderNode();
+    AddChild(track_);
+    track_->Attach(GetContext());
+  }
+  RenderProgress::Update(component);
+  track_->Update(progress->GetTrack());
+  const RefPtr<RenderTrack> track = AceType::DynamicCast<RenderTrack>(track_);
+  track->SetAnimationPlay(progress->GetAnimationPlay());
+  track->SetTotalRatio(totalRatio_);
+  track->SetCachedRatio(cachedRatio_);
+  MarkNeedLayout();
 
-    if (auto rsNode = GetRSNode()) {
-        rsNode->SetClipToFrame(true);
-    }
+  if (auto rsNode = GetRSNode()) {
+    rsNode->SetClipToFrame(true);
+  }
 }
 
-void RosenRenderProgress::PerformLayout()
-{
-    RenderProgress::PerformLayout();
-    Offset trackPosition;
-    const RefPtr<RenderTrack> track = AceType::DynamicCast<RenderTrack>(track_);
-    if (!track) {
-        LOGE("convert to render track error. skip performlayout");
-        return;
-    }
-    track->SetPosition(trackPosition);
+void RosenRenderProgress::PerformLayout() {
+  RenderProgress::PerformLayout();
+  Offset trackPosition;
+  const RefPtr<RenderTrack> track = AceType::DynamicCast<RenderTrack>(track_);
+  if (!track) {
+    LOGE("convert to render track error. skip performlayout");
+    return;
+  }
+  track->SetPosition(trackPosition);
 }
 
 } // namespace OHOS::Ace

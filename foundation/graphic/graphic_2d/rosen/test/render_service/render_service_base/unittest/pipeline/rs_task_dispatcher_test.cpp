@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "pipeline/rs_task_dispatcher.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -22,10 +22,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSTaskDispatcherTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSTaskDispatcherTest::SetUpTestCase() {}
@@ -39,11 +39,12 @@ void RSTaskDispatcherTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issuesI9J766
  */
-HWTEST_F(RSTaskDispatcherTest, TestRegisterTaskDispatchFunc001, TestSize.Level1)
-{
-    RSTaskDispatcher& dispatcher = RSTaskDispatcher::GetInstance();
-    dispatcher.RegisterTaskDispatchFunc(1, [](RSTaskDispatcher::RSTask task, bool isSyncTask) {});
-    EXPECT_TRUE(dispatcher.HasRegisteredTask(1));
+HWTEST_F(RSTaskDispatcherTest, TestRegisterTaskDispatchFunc001,
+         TestSize.Level1) {
+  RSTaskDispatcher &dispatcher = RSTaskDispatcher::GetInstance();
+  dispatcher.RegisterTaskDispatchFunc(
+      1, [](RSTaskDispatcher::RSTask task, bool isSyncTask) {});
+  EXPECT_TRUE(dispatcher.HasRegisteredTask(1));
 }
 
 /**
@@ -52,12 +53,12 @@ HWTEST_F(RSTaskDispatcherTest, TestRegisterTaskDispatchFunc001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9J766
  */
-HWTEST_F(RSTaskDispatcherTest, TestPostTask002, TestSize.Level1)
-{
-    RSTaskDispatcher& dispatcher = RSTaskDispatcher::GetInstance();
-    dispatcher.RegisterTaskDispatchFunc(1, [](RSTaskDispatcher::RSTask task, bool isSyncTask) {});
-    dispatcher.PostTask(1, []() {});
-    dispatcher.PostTask(0, []() {});
+HWTEST_F(RSTaskDispatcherTest, TestPostTask002, TestSize.Level1) {
+  RSTaskDispatcher &dispatcher = RSTaskDispatcher::GetInstance();
+  dispatcher.RegisterTaskDispatchFunc(
+      1, [](RSTaskDispatcher::RSTask task, bool isSyncTask) {});
+  dispatcher.PostTask(1, []() {});
+  dispatcher.PostTask(0, []() {});
 }
 
 /**
@@ -66,12 +67,12 @@ HWTEST_F(RSTaskDispatcherTest, TestPostTask002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9J766
  */
-HWTEST_F(RSTaskDispatcherTest, TestHasRegisteredTask003, TestSize.Level1)
-{
-    RSTaskDispatcher& dispatcher = RSTaskDispatcher::GetInstance();
-    dispatcher.RegisterTaskDispatchFunc(1, [](RSTaskDispatcher::RSTask task, bool isSyncTask) {});
+HWTEST_F(RSTaskDispatcherTest, TestHasRegisteredTask003, TestSize.Level1) {
+  RSTaskDispatcher &dispatcher = RSTaskDispatcher::GetInstance();
+  dispatcher.RegisterTaskDispatchFunc(
+      1, [](RSTaskDispatcher::RSTask task, bool isSyncTask) {});
 
-    EXPECT_TRUE(dispatcher.HasRegisteredTask(1));
-    EXPECT_FALSE(dispatcher.HasRegisteredTask(0));
+  EXPECT_TRUE(dispatcher.HasRegisteredTask(1));
+  EXPECT_FALSE(dispatcher.HasRegisteredTask(0));
 }
 } // namespace OHOS::Rosen

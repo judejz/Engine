@@ -32,264 +32,185 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT ScrollComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(ScrollComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(ScrollComponent, SoleChildComponent);
 
 public:
-    explicit ScrollComponent(const RefPtr<Component>& child);
-    ~ScrollComponent() override = default;
+  explicit ScrollComponent(const RefPtr<Component> &child);
+  ~ScrollComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void InitScrollBar(const RefPtr<ScrollBarTheme>& theme, const std::pair<bool, Color>& scrollBarColor,
-        const std::pair<bool, Dimension>& scrollBarWidth, EdgeEffect edgeEffect);
+  void InitScrollBar(const RefPtr<ScrollBarTheme> &theme,
+                     const std::pair<bool, Color> &scrollBarColor,
+                     const std::pair<bool, Dimension> &scrollBarWidth,
+                     EdgeEffect edgeEffect);
 
-    void SetAxisDirection(Axis axisDirection)
-    {
-        if (axisDirection == Axis::FREE) {
-            LOGE("Invalid direction: %{public}d", axisDirection);
-            return;
-        }
-        axisDirection_ = axisDirection;
+  void SetAxisDirection(Axis axisDirection) {
+    if (axisDirection == Axis::FREE) {
+      LOGE("Invalid direction: %{public}d", axisDirection);
+      return;
     }
+    axisDirection_ = axisDirection;
+  }
 
-    Axis GetAxisDirection() const
-    {
-        return axisDirection_;
-    }
+  Axis GetAxisDirection() const { return axisDirection_; }
 
-    void SetEnable(bool enable)
-    {
-        enable_ = enable;
-    }
+  void SetEnable(bool enable) { enable_ = enable; }
 
-    bool GetEnable() const
-    {
-        return enable_;
-    }
+  bool GetEnable() const { return enable_; }
 
-    void SetPadding(const Edge& padding)
-    {
-        if (padding.IsValid()) {
-            padding_ = padding;
-        } else {
-            LOGE("Invalid padding input.");
-        }
+  void SetPadding(const Edge &padding) {
+    if (padding.IsValid()) {
+      padding_ = padding;
+    } else {
+      LOGE("Invalid padding input.");
     }
+  }
 
-    const Edge& GetPadding() const
-    {
-        return padding_;
-    }
+  const Edge &GetPadding() const { return padding_; }
 
-    void SetScrollPositionController(const RefPtr<ScrollPositionController>& positionController)
-    {
-        positionController_ = positionController;
-    }
+  void SetScrollPositionController(
+      const RefPtr<ScrollPositionController> &positionController) {
+    positionController_ = positionController;
+  }
 
-    RefPtr<ScrollPositionController> GetScrollPositionController() const
-    {
-        return positionController_;
-    }
+  RefPtr<ScrollPositionController> GetScrollPositionController() const {
+    return positionController_;
+  }
 
-    void SetScrollPage(bool scrollPage)
-    {
-        scrollPage_ = scrollPage;
-    }
+  void SetScrollPage(bool scrollPage) { scrollPage_ = scrollPage; }
 
-    bool GetScrollPage() const
-    {
-        return scrollPage_;
-    }
+  bool GetScrollPage() const { return scrollPage_; }
 
-    void SetScrollBar(const RefPtr<ScrollBar>& scrollBar)
-    {
-        scrollBar_ = scrollBar;
-    }
+  void SetScrollBar(const RefPtr<ScrollBar> &scrollBar) {
+    scrollBar_ = scrollBar;
+  }
 
-    RefPtr<ScrollBar> GetScrollBar() const
-    {
-        return scrollBar_;
-    }
+  RefPtr<ScrollBar> GetScrollBar() const { return scrollBar_; }
 
-    const RefPtr<ScrollEdgeEffect>& GetScrollEffect() const
-    {
-        return scrollEffect_;
-    }
+  const RefPtr<ScrollEdgeEffect> &GetScrollEffect() const {
+    return scrollEffect_;
+  }
 
-    void SetScrollEffect(const RefPtr<ScrollEdgeEffect>& scrollEffect)
-    {
-        isEffectSetted_ = true;
-        scrollEffect_ = scrollEffect;
-    }
+  void SetScrollEffect(const RefPtr<ScrollEdgeEffect> &scrollEffect) {
+    isEffectSetted_ = true;
+    scrollEffect_ = scrollEffect;
+  }
 
-    bool IsEffectSetted() const
-    {
-        return isEffectSetted_;
-    }
+  bool IsEffectSetted() const { return isEffectSetted_; }
 
-    void SetOnReachStart(const EventMarker& onReachStart)
-    {
-        onReachStart_ = onReachStart;
-    }
+  void SetOnReachStart(const EventMarker &onReachStart) {
+    onReachStart_ = onReachStart;
+  }
 
-    void SetOnReachEnd(const EventMarker& onReachEnd)
-    {
-        onReachEnd_ = onReachEnd;
-    }
+  void SetOnReachEnd(const EventMarker &onReachEnd) {
+    onReachEnd_ = onReachEnd;
+  }
 
-    void SetOnReachTop(const EventMarker& onReachTop)
-    {
-        onReachTop_ = onReachTop;
-    }
+  void SetOnReachTop(const EventMarker &onReachTop) {
+    onReachTop_ = onReachTop;
+  }
 
-    void SetOnReachBottom(const EventMarker& onReachBottom)
-    {
-        onReachBottom_ = onReachBottom;
-    }
+  void SetOnReachBottom(const EventMarker &onReachBottom) {
+    onReachBottom_ = onReachBottom;
+  }
 
-    const EventMarker& GetOnReachStart() const
-    {
-        return onReachStart_;
-    }
+  const EventMarker &GetOnReachStart() const { return onReachStart_; }
 
-    const EventMarker& GetOnReachEnd() const
-    {
-        return onReachEnd_;
-    }
+  const EventMarker &GetOnReachEnd() const { return onReachEnd_; }
 
-    const EventMarker& GetOnReachTop() const
-    {
-        return onReachTop_;
-    }
+  const EventMarker &GetOnReachTop() const { return onReachTop_; }
 
-    const EventMarker& GetOnReachBottom() const
-    {
-        return onReachBottom_;
-    }
+  const EventMarker &GetOnReachBottom() const { return onReachBottom_; }
 
-    const EventMarker& GetOnScroll() const
-    {
-        return onScroll_;
-    }
+  const EventMarker &GetOnScroll() const { return onScroll_; }
 
-    void SetOnScroll(const EventMarker& onScroll)
-    {
-        onScroll_ = onScroll;
-    }
+  void SetOnScroll(const EventMarker &onScroll) { onScroll_ = onScroll; }
 
-    const EventMarker& GetOnScrollEdge() const
-    {
-        return onScrollEdge_;
-    }
+  const EventMarker &GetOnScrollEdge() const { return onScrollEdge_; }
 
-    void SetOnScrollEdge(const EventMarker& onScrollEdge)
-    {
-        onScrollEdge_ = onScrollEdge;
-    }
+  void SetOnScrollEdge(const EventMarker &onScrollEdge) {
+    onScrollEdge_ = onScrollEdge;
+  }
 
-    const EventMarker& GetOnScrollEnd() const
-    {
-        return onScrollEnd_;
-    }
+  const EventMarker &GetOnScrollEnd() const { return onScrollEnd_; }
 
-    void SetOnScrollEnd(const EventMarker& onScrollEnd)
-    {
-        onScrollEnd_ = onScrollEnd;
-    }
+  void SetOnScrollEnd(const EventMarker &onScrollEnd) {
+    onScrollEnd_ = onScrollEnd;
+  }
 
-    void SetDisplayMode(DisplayMode displayMode)
-    {
-        if (!scrollBar_) {
-            return;
-        }
-        scrollBar_->SetDisplayMode(displayMode);
+  void SetDisplayMode(DisplayMode displayMode) {
+    if (!scrollBar_) {
+      return;
     }
+    scrollBar_->SetDisplayMode(displayMode);
+  }
 
-    void SetScrollBarColor(const Color& scrollBarColor)
-    {
-        if (!scrollBar_) {
-            return;
-        }
-        scrollBar_->SetForegroundColor(scrollBarColor);
+  void SetScrollBarColor(const Color &scrollBarColor) {
+    if (!scrollBar_) {
+      return;
     }
+    scrollBar_->SetForegroundColor(scrollBarColor);
+  }
 
-    void SetScrollBarWidth(const Dimension& scrollBarWidth)
-    {
-        if (!scrollBar_) {
-            return;
-        }
-        scrollBar_->SetInactiveWidth(scrollBarWidth);
-        scrollBar_->SetNormalWidth(scrollBarWidth);
-        scrollBar_->SetActiveWidth(scrollBarWidth);
-        scrollBar_->SetTouchWidth(scrollBarWidth);
+  void SetScrollBarWidth(const Dimension &scrollBarWidth) {
+    if (!scrollBar_) {
+      return;
     }
+    scrollBar_->SetInactiveWidth(scrollBarWidth);
+    scrollBar_->SetNormalWidth(scrollBarWidth);
+    scrollBar_->SetActiveWidth(scrollBarWidth);
+    scrollBar_->SetTouchWidth(scrollBarWidth);
+  }
 
-    void SetScrollBarProxy(const RefPtr<ScrollBarProxy>& scrollBarProxy)
-    {
-        scrollBarProxy_ = scrollBarProxy;
-    }
+  void SetScrollBarProxy(const RefPtr<ScrollBarProxy> &scrollBarProxy) {
+    scrollBarProxy_ = scrollBarProxy;
+  }
 
-    const RefPtr<ScrollBarProxy>& GetScrollBarProxy() const
-    {
-        return scrollBarProxy_;
-    }
+  const RefPtr<ScrollBarProxy> &GetScrollBarProxy() const {
+    return scrollBarProxy_;
+  }
 
-    void SetOnScrollBegin(const ScrollBeginCallback& onScrollBegin)
-    {
-        onScrollBegin_ = onScrollBegin;
-    }
+  void SetOnScrollBegin(const ScrollBeginCallback &onScrollBegin) {
+    onScrollBegin_ = onScrollBegin;
+  }
 
-    const ScrollBeginCallback& GetOnScrollBegin() const
-    {
-        return onScrollBegin_;
-    }
+  const ScrollBeginCallback &GetOnScrollBegin() const { return onScrollBegin_; }
 
-    void SetHasWidth(const bool& hasWidth)
-    {
-        hasWidth_ = hasWidth;
-    }
+  void SetHasWidth(const bool &hasWidth) { hasWidth_ = hasWidth; }
 
-    const bool& GetHasWidth() const
-    {
-        return hasWidth_;
-    }
+  const bool &GetHasWidth() const { return hasWidth_; }
 
-    void SetHasHeight(const bool& hasHeight)
-    {
-        hasHeight_ = hasHeight;
-    }
+  void SetHasHeight(const bool &hasHeight) { hasHeight_ = hasHeight; }
 
-    const bool& GetHasHeight() const
-    {
-        return hasHeight_;
-    }
+  const bool &GetHasHeight() const { return hasHeight_; }
 
 private:
-    Edge padding_;
-    Axis axisDirection_ = Axis::VERTICAL;
-    RefPtr<ScrollPositionController> positionController_;
-    bool scrollPage_ = false;
-    RefPtr<ScrollBar> scrollBar_;
-    bool enable_ = true;
-    bool isEffectSetted_ = false;
-    RefPtr<ScrollEdgeEffect> scrollEffect_;
-    RefPtr<ScrollBarProxy> scrollBarProxy_;
+  Edge padding_;
+  Axis axisDirection_ = Axis::VERTICAL;
+  RefPtr<ScrollPositionController> positionController_;
+  bool scrollPage_ = false;
+  RefPtr<ScrollBar> scrollBar_;
+  bool enable_ = true;
+  bool isEffectSetted_ = false;
+  RefPtr<ScrollEdgeEffect> scrollEffect_;
+  RefPtr<ScrollBarProxy> scrollBarProxy_;
 
-    // for scroll reaching the edge event
-    EventMarker onReachStart_;
-    EventMarker onReachEnd_;
-    EventMarker onReachTop_;
-    EventMarker onReachBottom_;
+  // for scroll reaching the edge event
+  EventMarker onReachStart_;
+  EventMarker onReachEnd_;
+  EventMarker onReachTop_;
+  EventMarker onReachBottom_;
 
-    EventMarker onScroll_;
-    EventMarker onScrollEdge_;
-    EventMarker onScrollEnd_;
+  EventMarker onScroll_;
+  EventMarker onScrollEdge_;
+  EventMarker onScrollEnd_;
 
-    ScrollBeginCallback onScrollBegin_;
+  ScrollBeginCallback onScrollBegin_;
 
-    bool hasWidth_ = false;
-    bool hasHeight_ = false;
+  bool hasWidth_ = false;
+  bool hasHeight_ = false;
 };
 
 } // namespace OHOS::Ace

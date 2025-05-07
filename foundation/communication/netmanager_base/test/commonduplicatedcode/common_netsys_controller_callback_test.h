@@ -25,42 +25,38 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetsysControllerCallbackTestCb : public NetsysControllerCallback {
 public:
-    virtual int32_t OnInterfaceAddressUpdated(const std::string &, const std::string &, int, int)
-    {
-        return NETMANAGER_SUCCESS;
-    }
-    virtual int32_t OnInterfaceAddressRemoved(const std::string &, const std::string &, int, int)
-    {
-        return NETMANAGER_SUCCESS;
-    }
-    virtual int32_t OnInterfaceAdded(const std::string &)
-    {
-        return NETMANAGER_SUCCESS;
-    }
-    virtual int32_t OnInterfaceRemoved(const std::string &)
-    {
-        return NETMANAGER_SUCCESS;
-    }
-    virtual int32_t OnInterfaceChanged(const std::string &, bool)
-    {
-        return NETMANAGER_SUCCESS;
-    }
-    virtual int32_t OnInterfaceLinkStateChanged(const std::string &, bool)
-    {
-        return NETMANAGER_SUCCESS;
-    }
-    virtual int32_t OnRouteChanged(bool, const std::string &, const std::string &, const std::string &)
-    {
-        return NETMANAGER_SUCCESS;
-    }
-    virtual int32_t OnDhcpSuccess(NetsysControllerCallback::DhcpResult &dhcpResult)
-    {
-        return NETMANAGER_SUCCESS;
-    }
-    virtual int32_t OnBandwidthReachedLimit(const std::string &limitName, const std::string &iface)
-    {
-        return NETMANAGER_SUCCESS;
-    }
+  virtual int32_t OnInterfaceAddressUpdated(const std::string &,
+                                            const std::string &, int, int) {
+    return NETMANAGER_SUCCESS;
+  }
+  virtual int32_t OnInterfaceAddressRemoved(const std::string &,
+                                            const std::string &, int, int) {
+    return NETMANAGER_SUCCESS;
+  }
+  virtual int32_t OnInterfaceAdded(const std::string &) {
+    return NETMANAGER_SUCCESS;
+  }
+  virtual int32_t OnInterfaceRemoved(const std::string &) {
+    return NETMANAGER_SUCCESS;
+  }
+  virtual int32_t OnInterfaceChanged(const std::string &, bool) {
+    return NETMANAGER_SUCCESS;
+  }
+  virtual int32_t OnInterfaceLinkStateChanged(const std::string &, bool) {
+    return NETMANAGER_SUCCESS;
+  }
+  virtual int32_t OnRouteChanged(bool, const std::string &, const std::string &,
+                                 const std::string &) {
+    return NETMANAGER_SUCCESS;
+  }
+  virtual int32_t
+  OnDhcpSuccess(NetsysControllerCallback::DhcpResult &dhcpResult) {
+    return NETMANAGER_SUCCESS;
+  }
+  virtual int32_t OnBandwidthReachedLimit(const std::string &limitName,
+                                          const std::string &iface) {
+    return NETMANAGER_SUCCESS;
+  }
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

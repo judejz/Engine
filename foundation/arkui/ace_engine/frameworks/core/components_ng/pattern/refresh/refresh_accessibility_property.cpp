@@ -19,19 +19,17 @@
 #include "core/components_ng/pattern/refresh/refresh_pattern.h"
 
 namespace OHOS::Ace::NG {
-bool RefreshAccessibilityProperty::IsScrollable() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, false);
-    auto pattern = frameNode->GetPattern<RefreshPattern>();
-    CHECK_NULL_RETURN(pattern, false);
-    return !pattern->IsRefreshing();
+bool RefreshAccessibilityProperty::IsScrollable() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, false);
+  auto pattern = frameNode->GetPattern<RefreshPattern>();
+  CHECK_NULL_RETURN(pattern, false);
+  return !pattern->IsRefreshing();
 }
 
-void RefreshAccessibilityProperty::SetSpecificSupportAction()
-{
-    if (IsScrollable()) {
-        AddSupportAction(AceAction::ACTION_SCROLL_FORWARD);
-    }
+void RefreshAccessibilityProperty::SetSpecificSupportAction() {
+  if (IsScrollable()) {
+    AddSupportAction(AceAction::ACTION_SCROLL_FORWARD);
+  }
 }
 } // namespace OHOS::Ace::NG

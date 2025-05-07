@@ -24,13 +24,14 @@ struct RSWindowAnimationTarget;
 
 class RSIWindowAnimationFinishedCallback : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.RSIWindowAnimationFinishedCallback");
+  DECLARE_INTERFACE_DESCRIPTOR(
+      u"ohos.rosen.RSIWindowAnimationFinishedCallback");
 
-    enum {
-        ON_ANIMATION_FINISHED,
-    };
+  enum {
+    ON_ANIMATION_FINISHED,
+  };
 
-    virtual void OnAnimationFinished() = 0;
+  virtual void OnAnimationFinished() = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -22,21 +22,21 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT CalendarPickerLayoutAlgorithm : public LinearLayoutAlgorithm {
-    DECLARE_ACE_TYPE(CalendarPickerLayoutAlgorithm, LinearLayoutAlgorithm);
+  DECLARE_ACE_TYPE(CalendarPickerLayoutAlgorithm, LinearLayoutAlgorithm);
 
 public:
-    CalendarPickerLayoutAlgorithm() = default;
-    ~CalendarPickerLayoutAlgorithm() override = default;
+  CalendarPickerLayoutAlgorithm() = default;
+  ~CalendarPickerLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
 private:
-    void CalendarPickerContentMeasure(LayoutWrapper* layoutWrapper);
-    void SelfMeasure(LayoutWrapper* layoutWrapper);
+  void CalendarPickerContentMeasure(LayoutWrapper *layoutWrapper);
+  void SelfMeasure(LayoutWrapper *layoutWrapper);
 
-    SizeF contentMeasure_;
-    SizeF flexMeasure_;
-    ACE_DISALLOW_COPY_AND_MOVE(CalendarPickerLayoutAlgorithm);
+  SizeF contentMeasure_;
+  SizeF flexMeasure_;
+  ACE_DISALLOW_COPY_AND_MOVE(CalendarPickerLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CALENDAR_PICKER_CALENDAR_PICKER_LAYOUT_ALGORITHM_H

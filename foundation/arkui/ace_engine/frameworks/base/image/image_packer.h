@@ -20,32 +20,35 @@
 
 namespace OHOS::Ace {
 struct PackOption {
-    /**
-     * Specify the file format of the output image.
-     */
-    std::string format;
-    /**
-     * Hint to the compression quality, 0-100.
-     * Larger values indicate higher image quality but usually take up larger sizes.
-     */
-    uint8_t quality = 100;
+  /**
+   * Specify the file format of the output image.
+   */
+  std::string format;
+  /**
+   * Hint to the compression quality, 0-100.
+   * Larger values indicate higher image quality but usually take up larger
+   * sizes.
+   */
+  uint8_t quality = 100;
 
-    /**
-     * Hint to how many images will be packed into the image file.
-     */
-    uint32_t numberHint = 1;
+  /**
+   * Hint to how many images will be packed into the image file.
+   */
+  uint32_t numberHint = 1;
 };
 class PixelMap;
 
 class ACE_EXPORT ImagePacker : public AceType {
-    DECLARE_ACE_TYPE(ImagePacker, AceType)
+  DECLARE_ACE_TYPE(ImagePacker, AceType)
 public:
-    static RefPtr<ImagePacker> Create();
+  static RefPtr<ImagePacker> Create();
 
-    virtual uint32_t StartPacking(uint8_t* data, uint32_t maxSize, const PackOption& option) = 0;
-    virtual uint32_t StartPacking(const std::string& filePath, const PackOption& option) = 0;
-    virtual uint32_t AddImage(PixelMap& pixelMap) = 0;
-    virtual uint32_t FinalizePacking(int64_t& packedSize) = 0;
+  virtual uint32_t StartPacking(uint8_t *data, uint32_t maxSize,
+                                const PackOption &option) = 0;
+  virtual uint32_t StartPacking(const std::string &filePath,
+                                const PackOption &option) = 0;
+  virtual uint32_t AddImage(PixelMap &pixelMap) = 0;
+  virtual uint32_t FinalizePacking(int64_t &packedSize) = 0;
 };
 } // namespace OHOS::Ace
 

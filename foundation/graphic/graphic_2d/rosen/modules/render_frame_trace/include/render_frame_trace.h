@@ -22,32 +22,32 @@ namespace FRAME_TRACE {
 
 class RenderFrameTrace {
 public:
-    virtual ~RenderFrameTrace() = default;
-    RenderFrameTrace(const RenderFrameTrace& fm) = delete;
-    RenderFrameTrace& operator=(const RenderFrameTrace& fm) = delete;
-    RenderFrameTrace(RenderFrameTrace&& fm) = delete;
-    RenderFrameTrace& operator=(RenderFrameTrace&& fm) = delete;
-    static inline RenderFrameTrace& GetInstance()
-    {
-        if (implInstance_ != nullptr) {
-            return *implInstance_;
-        }
-        implInstance_ = new RenderFrameTrace();
-        return *implInstance_;
+  virtual ~RenderFrameTrace() = default;
+  RenderFrameTrace(const RenderFrameTrace &fm) = delete;
+  RenderFrameTrace &operator=(const RenderFrameTrace &fm) = delete;
+  RenderFrameTrace(RenderFrameTrace &&fm) = delete;
+  RenderFrameTrace &operator=(RenderFrameTrace &&fm) = delete;
+  static inline RenderFrameTrace &GetInstance() {
+    if (implInstance_ != nullptr) {
+      return *implInstance_;
     }
-    virtual void RenderStartFrameTrace(const std::string& traceTag) {}
-    virtual void RenderEndFrameTrace(const std::string& traceTag) {}
-    virtual bool RenderFrameTraceIsOpen();
-    virtual bool RenderFrameTraceOpen();
-    virtual bool RenderFrameTraceClose();
+    implInstance_ = new RenderFrameTrace();
+    return *implInstance_;
+  }
+  virtual void RenderStartFrameTrace(const std::string &traceTag) {}
+  virtual void RenderEndFrameTrace(const std::string &traceTag) {}
+  virtual bool RenderFrameTraceIsOpen();
+  virtual bool RenderFrameTraceOpen();
+  virtual bool RenderFrameTraceClose();
+
 protected:
-    static void RegisterImpl(RenderFrameTrace* implInstance)
-    {
-        implInstance_ = implInstance;
-    }
-    RenderFrameTrace() = default;
+  static void RegisterImpl(RenderFrameTrace *implInstance) {
+    implInstance_ = implInstance;
+  }
+  RenderFrameTrace() = default;
+
 private:
-    static RenderFrameTrace* implInstance_;
+  static RenderFrameTrace *implInstance_;
 };
 
 } // namespace FRAME_TRACE

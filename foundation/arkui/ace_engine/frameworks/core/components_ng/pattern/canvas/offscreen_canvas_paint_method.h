@@ -19,55 +19,47 @@
 #include "core/components_ng/pattern/canvas/custom_paint_paint_method.h"
 
 namespace OHOS::Ace::NG {
-using setColorFunc = std::function<void (const std::string&)>;
+using setColorFunc = std::function<void(const std::string &)>;
 
 class OffscreenCanvasPaintMethod : public CustomPaintPaintMethod {
-    DECLARE_ACE_TYPE(OffscreenCanvasPaintMethod, CustomPaintPaintMethod)
+  DECLARE_ACE_TYPE(OffscreenCanvasPaintMethod, CustomPaintPaintMethod)
 public:
-    OffscreenCanvasPaintMethod() = default;
-    OffscreenCanvasPaintMethod(int32_t width, int32_t height);
-    ~OffscreenCanvasPaintMethod() override = default;
+  OffscreenCanvasPaintMethod() = default;
+  OffscreenCanvasPaintMethod(int32_t width, int32_t height);
+  ~OffscreenCanvasPaintMethod() override = default;
 
-    RefPtr<PixelMap> TransferToImageBitmap();
-    void DrawPixelMap(RefPtr<PixelMap> pixelMap, const Ace::CanvasImage& canvasImage);
-    std::unique_ptr<Ace::ImageData> GetImageData(double left, double top, double width, double height);
-    void GetImageData(const std::shared_ptr<Ace::ImageData>& imageData);
-    std::string ToDataURL(const std::string& type, const double quality);
+  RefPtr<PixelMap> TransferToImageBitmap();
+  void DrawPixelMap(RefPtr<PixelMap> pixelMap,
+                    const Ace::CanvasImage &canvasImage);
+  std::unique_ptr<Ace::ImageData> GetImageData(double left, double top,
+                                               double width, double height);
+  void GetImageData(const std::shared_ptr<Ace::ImageData> &imageData);
+  std::string ToDataURL(const std::string &type, const double quality);
 
-    TransformParam GetTransform() const override;
-    LineDashParam GetLineDash() const override;
-    void UpdateSize(int32_t width, int32_t height);
-    void Reset();
-    int32_t GetWidth()
-    {
-        return width_;
-    }
-    int32_t GetHeight()
-    {
-        return height_;
-    }
-    bool IsSucceed()
-    {
-        return isSucceed_;
-    }
-    size_t GetBitmapSize()
-    {
-        return bitmapSize_;
-    }
+  TransformParam GetTransform() const override;
+  LineDashParam GetLineDash() const override;
+  void UpdateSize(int32_t width, int32_t height);
+  void Reset();
+  int32_t GetWidth() { return width_; }
+  int32_t GetHeight() { return height_; }
+  bool IsSucceed() { return isSucceed_; }
+  size_t GetBitmapSize() { return bitmapSize_; }
+
 private:
-    void InitBitmap();
-    void ImageObjReady(const RefPtr<Ace::ImageObject>& imageObj) override;
-    void ImageObjFailed() override;
+  void InitBitmap();
+  void ImageObjReady(const RefPtr<Ace::ImageObject> &imageObj) override;
+  void ImageObjFailed() override;
 #ifndef ACE_UNITTEST
-    void ConvertTxtStyle(const TextStyle& textStyle, Rosen::TextStyle& txtStyle) override;
+  void ConvertTxtStyle(const TextStyle &textStyle,
+                       Rosen::TextStyle &txtStyle) override;
 #endif
 
-    RSBitmap bitmap_;
+  RSBitmap bitmap_;
 
-    int32_t width_;
-    int32_t height_;
-    bool isSucceed_ = true;
-    size_t bitmapSize_ = 0;
+  int32_t width_;
+  int32_t height_;
+  bool isSucceed_ = true;
+  size_t bitmapSize_ = 0;
 };
 } // namespace OHOS::Ace::NG
 

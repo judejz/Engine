@@ -24,10 +24,10 @@ namespace Rosen {
 
 class RSSkiaFilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSSkiaFilterTest::SetUpTestCase() {}
@@ -40,12 +40,11 @@ void RSSkiaFilterTest::TearDown() {}
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSSkiaFilterTest, ExtractSkImage, TestSize.Level1)
-{
-    RSBlurFilter rsBlurFilter(0, 1);
-    rsBlurFilter.GetBrush();
+HWTEST_F(RSSkiaFilterTest, ExtractSkImage, TestSize.Level1) {
+  RSBlurFilter rsBlurFilter(0, 1);
+  rsBlurFilter.GetBrush();
 
-    rsBlurFilter.GetImageFilter();
+  rsBlurFilter.GetImageFilter();
 }
 
 /**
@@ -53,15 +52,14 @@ HWTEST_F(RSSkiaFilterTest, ExtractSkImage, TestSize.Level1)
  * @tc.desc: Verify function DrawImageRect
  * @tc.type:FUNC
  */
-HWTEST_F(RSSkiaFilterTest, DrawImageRectTest001, TestSize.Level1)
-{
-    RSBlurFilter rsBlurFilter(0, 1);
-    Drawing::Canvas canvas;
-    auto image = std::make_shared<Drawing::Image>();
-    Drawing::Rect src;
-    Drawing::Rect dst;
-    rsBlurFilter.DrawImageRect(canvas, image, src, dst);
-    EXPECT_NE(image, nullptr);
+HWTEST_F(RSSkiaFilterTest, DrawImageRectTest001, TestSize.Level1) {
+  RSBlurFilter rsBlurFilter(0, 1);
+  Drawing::Canvas canvas;
+  auto image = std::make_shared<Drawing::Image>();
+  Drawing::Rect src;
+  Drawing::Rect dst;
+  rsBlurFilter.DrawImageRect(canvas, image, src, dst);
+  EXPECT_NE(image, nullptr);
 }
 } // namespace Rosen
 } // namespace OHOS

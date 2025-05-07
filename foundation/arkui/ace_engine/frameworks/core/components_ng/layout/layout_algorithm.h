@@ -29,165 +29,116 @@ namespace OHOS::Ace::NG {
 class LayoutWrapper;
 
 class ACE_EXPORT LayoutAlgorithm : public virtual AceType {
-    DECLARE_ACE_TYPE(LayoutAlgorithm, AceType);
+  DECLARE_ACE_TYPE(LayoutAlgorithm, AceType);
 
 public:
-    LayoutAlgorithm() = default;
-    ~LayoutAlgorithm() override = default;
+  LayoutAlgorithm() = default;
+  ~LayoutAlgorithm() override = default;
 
-    void Reset()
-    {
-        OnReset();
-    }
+  void Reset() { OnReset(); }
 
-    virtual std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& /*contentConstraint*/, LayoutWrapper* /*layoutWrapper*/)
-    {
-        return std::nullopt;
-    }
+  virtual std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF & /*contentConstraint*/,
+                 LayoutWrapper * /*layoutWrapper*/) {
+    return std::nullopt;
+  }
 
-    virtual void Measure(LayoutWrapper* layoutWrapper) {}
+  virtual void Measure(LayoutWrapper *layoutWrapper) {}
 
-    virtual void Layout(LayoutWrapper* layoutWrapper) {}
+  virtual void Layout(LayoutWrapper *layoutWrapper) {}
 
-    virtual bool SkipMeasure()
-    {
-        return false;
-    }
+  virtual bool SkipMeasure() { return false; }
 
-    virtual bool SkipLayout()
-    {
-        return false;
-    }
+  virtual bool SkipLayout() { return false; }
 
-    virtual TaskThread CanRunOnWhichThread()
-    {
-        return MAIN_TASK;
-    }
+  virtual TaskThread CanRunOnWhichThread() { return MAIN_TASK; }
 
 protected:
-    virtual void OnReset() {}
+  virtual void OnReset() {}
 
-    ACE_DISALLOW_COPY_AND_MOVE(LayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(LayoutAlgorithm);
 };
 
 class ACE_EXPORT LayoutAlgorithmWrapper : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(LayoutAlgorithmWrapper, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(LayoutAlgorithmWrapper, LayoutAlgorithm);
 
 public:
-    explicit LayoutAlgorithmWrapper(
-        const RefPtr<LayoutAlgorithm>& layoutAlgorithmT, bool skipMeasure = false, bool skipLayout = false)
-        : layoutAlgorithm_(layoutAlgorithmT), skipMeasure_(skipMeasure), skipLayout_(skipLayout)
-    {}
-    ~LayoutAlgorithmWrapper() override = default;
+  explicit LayoutAlgorithmWrapper(
+      const RefPtr<LayoutAlgorithm> &layoutAlgorithmT, bool skipMeasure = false,
+      bool skipLayout = false)
+      : layoutAlgorithm_(layoutAlgorithmT), skipMeasure_(skipMeasure),
+        skipLayout_(skipLayout) {}
+  ~LayoutAlgorithmWrapper() override = default;
 
-    void OnReset() override
-    {
-        layoutAlgorithm_.Reset();
-        skipMeasure_ = false;
-        skipLayout_ = false;
-    }
+  void OnReset() override {
+    layoutAlgorithm_.Reset();
+    skipMeasure_ = false;
+    skipLayout_ = false;
+  }
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override
-    {
-        if (!layoutAlgorithm_) {
-            return std::nullopt;
-        }
-        return layoutAlgorithm_->MeasureContent(contentConstraint, layoutWrapper);
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override {
+    if (!layoutAlgorithm_) {
+      return std::nullopt;
     }
+    return layoutAlgorithm_->MeasureContent(contentConstraint, layoutWrapper);
+  }
 
-    void Measure(LayoutWrapper* layoutWrapper) override
-    {
-        if (!layoutAlgorithm_) {
-            return;
-        }
-        layoutAlgorithm_->Measure(layoutWrapper);
+  void Measure(LayoutWrapper *layoutWrapper) override {
+    if (!layoutAlgorithm_) {
+      return;
     }
+    layoutAlgorithm_->Measure(layoutWrapper);
+  }
 
-    void Layout(LayoutWrapper* layoutWrapper) override
-    {
-        if (!layoutAlgorithm_) {
-            return;
-        }
-        layoutAlgorithm_->Layout(layoutWrapper);
+  void Layout(LayoutWrapper *layoutWrapper) override {
+    if (!layoutAlgorithm_) {
+      return;
     }
+    layoutAlgorithm_->Layout(layoutWrapper);
+  }
 
-    void SetSkipMeasure()
-    {
-        skipMeasure_ = true;
-    }
+  void SetSkipMeasure() { skipMeasure_ = true; }
 
-    void SetSkipLayout()
-    {
-        skipLayout_ = true;
-    }
+  void SetSkipLayout() { skipLayout_ = true; }
 
-    void SetNeedMeasure()
-    {
-        skipMeasure_ = false;
-    }
+  void SetNeedMeasure() { skipMeasure_ = false; }
 
-    void SetNeedLayout()
-    {
-        skipLayout_ = false;
-    }
+  void SetNeedLayout() { skipLayout_ = false; }
 
-    bool SkipMeasure() override
-    {
-        return skipMeasure_;
-    }
+  bool SkipMeasure() override { return skipMeasure_; }
 
-    bool SkipLayout() override
-    {
-        return skipLayout_;
-    }
+  bool SkipLayout() override { return skipLayout_; }
 
-    const RefPtr<LayoutAlgorithm>& GetLayoutAlgorithm() const
-    {
-        return layoutAlgorithm_;
-    }
+  const RefPtr<LayoutAlgorithm> &GetLayoutAlgorithm() const {
+    return layoutAlgorithm_;
+  }
 
-    void SetLayoutAlgorithm(RefPtr<LayoutAlgorithm> algorithm)
-    {
-        layoutAlgorithm_ = std::move(algorithm);
-    }
+  void SetLayoutAlgorithm(RefPtr<LayoutAlgorithm> algorithm) {
+    layoutAlgorithm_ = std::move(algorithm);
+  }
 
-    bool IsExpire() const
-    {
-        return frameId != UITaskScheduler::GetFrameId();
-    }
+  bool IsExpire() const { return frameId != UITaskScheduler::GetFrameId(); }
 
-    void SetPercentHeight(bool value)
-    {
-        percentHeight_ = value;
-    }
+  void SetPercentHeight(bool value) { percentHeight_ = value; }
 
-    void SetPercentWidth(bool value)
-    {
-        percentWidth_ = value;
-    }
+  void SetPercentWidth(bool value) { percentWidth_ = value; }
 
-    bool GetPercentHeight() const
-    {
-        return percentHeight_;
-    }
+  bool GetPercentHeight() const { return percentHeight_; }
 
-    bool GetPercentWidth() const
-    {
-        return percentHeight_;
-    }
+  bool GetPercentWidth() const { return percentHeight_; }
 
 private:
-    RefPtr<LayoutAlgorithm> layoutAlgorithm_;
+  RefPtr<LayoutAlgorithm> layoutAlgorithm_;
 
-    bool skipMeasure_ = false;
-    bool skipLayout_ = false;
-    bool percentHeight_ = false;
-    bool percentWidth_ = false;
-    uint64_t frameId = UITaskScheduler::GetFrameId();
+  bool skipMeasure_ = false;
+  bool skipLayout_ = false;
+  bool percentHeight_ = false;
+  bool percentWidth_ = false;
+  uint64_t frameId = UITaskScheduler::GetFrameId();
 
-    ACE_DISALLOW_COPY_AND_MOVE(LayoutAlgorithmWrapper);
+  ACE_DISALLOW_COPY_AND_MOVE(LayoutAlgorithmWrapper);
 };
 } // namespace OHOS::Ace::NG
 

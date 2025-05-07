@@ -23,53 +23,55 @@ namespace OHOS::Ace {
 
 using namespace Framework;
 
-void SvgEllipseDeclaration::InitSpecialized()
-{
-    AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_ELLIPSE_ATTR);
+void SvgEllipseDeclaration::InitSpecialized() {
+  AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_ELLIPSE_ATTR);
 }
 
-void SvgEllipseDeclaration::InitializeStyle()
-{
-    // self attribute must be initialized first. Otherwise, may be initialized as a base attribute.
-    MaybeResetAttribute<SvgEllipseAttribute>(AttributeTag::SPECIALIZED_ATTR);
+void SvgEllipseDeclaration::InitializeStyle() {
+  // self attribute must be initialized first. Otherwise, may be initialized as
+  // a base attribute.
+  MaybeResetAttribute<SvgEllipseAttribute>(AttributeTag::SPECIALIZED_ATTR);
 }
 
-bool SvgEllipseDeclaration::SetSpecializedAttr(const std::pair<std::string, std::string>& attr)
-{
-    return SetSpecializedValue(attr);
+bool SvgEllipseDeclaration::SetSpecializedAttr(
+    const std::pair<std::string, std::string> &attr) {
+  return SetSpecializedValue(attr);
 }
 
-bool SvgEllipseDeclaration::SetSpecializedStyle(const std::pair<std::string, std::string>& style)
-{
-    return SetSpecializedValue(style);
+bool SvgEllipseDeclaration::SetSpecializedStyle(
+    const std::pair<std::string, std::string> &style) {
+  return SetSpecializedValue(style);
 }
 
-bool SvgEllipseDeclaration::SetSpecializedValue(const std::pair<std::string, std::string>& attr)
-{
-    static const LinearMapNode<void (*)(const std::string&, SvgEllipseDeclaration&)> attrs[] = {
-        { DOM_SVG_CX,
-            [](const std::string& val, SvgEllipseDeclaration& declaration) {
-                declaration.SetCx(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_CY,
-            [](const std::string& val, SvgEllipseDeclaration& declaration) {
-                declaration.SetCy(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_RX,
-            [](const std::string& val, SvgEllipseDeclaration& declaration) {
-                declaration.SetRx(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_RY,
-            [](const std::string& val, SvgEllipseDeclaration& declaration) {
-                declaration.SetRy(declaration.ParseDimension(val));
-            } },
-    };
-    auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
-    if (attrIter != -1) {
-        attrs[attrIter].value(attr.second, *this);
-        return true;
-    }
-    return SetPresentationAttr(attr);
+bool SvgEllipseDeclaration::SetSpecializedValue(
+    const std::pair<std::string, std::string> &attr) {
+  static const LinearMapNode<void (*)(const std::string &,
+                                      SvgEllipseDeclaration &)>
+      attrs[] = {
+          {DOM_SVG_CX,
+           [](const std::string &val, SvgEllipseDeclaration &declaration) {
+             declaration.SetCx(declaration.ParseDimension(val));
+           }},
+          {DOM_SVG_CY,
+           [](const std::string &val, SvgEllipseDeclaration &declaration) {
+             declaration.SetCy(declaration.ParseDimension(val));
+           }},
+          {DOM_SVG_RX,
+           [](const std::string &val, SvgEllipseDeclaration &declaration) {
+             declaration.SetRx(declaration.ParseDimension(val));
+           }},
+          {DOM_SVG_RY,
+           [](const std::string &val, SvgEllipseDeclaration &declaration) {
+             declaration.SetRy(declaration.ParseDimension(val));
+           }},
+      };
+  auto attrIter =
+      BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
+  if (attrIter != -1) {
+    attrs[attrIter].value(attr.second, *this);
+    return true;
+  }
+  return SetPresentationAttr(attr);
 }
 
 } // namespace OHOS::Ace

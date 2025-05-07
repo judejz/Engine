@@ -37,189 +37,135 @@ class FrameNode;
 } // namespace NG
 class ACE_EXPORT Window : public std::enable_shared_from_this<Window> {
 public:
-    Window() = default;
-    explicit Window(std::unique_ptr<PlatformWindow> platformWindow);
-    virtual ~Window() = default;
+  Window() = default;
+  explicit Window(std::unique_ptr<PlatformWindow> platformWindow);
+  virtual ~Window() = default;
 
-    uint32_t GetWindowId() const
-    {
-        return windowId_;
+  uint32_t GetWindowId() const { return windowId_; }
+
+  virtual void RequestFrame();
+
+  virtual void FlushFrameRate(int32_t rate, int32_t animatorExpectedFrameRate,
+                              int32_t rateTyte) {}
+
+  virtual void SetTaskExecutor(const RefPtr<TaskExecutor> &taskExecutor) {}
+
+  virtual void SetInstanceId(int32_t instanceId) {}
+
+  virtual void Init() {}
+
+  virtual void Destroy() {
+    platformWindow_->Destroy();
+    platformWindow_.reset();
+  }
+
+  virtual void SetRootRenderNode(const RefPtr<RenderNode> &root);
+
+  virtual void SetRootFrameNode(const RefPtr<NG::FrameNode> &root) {}
+
+  virtual void RecordFrameTime(uint64_t timeStamp, const std::string &name) {}
+
+  virtual void FlushTasks() {}
+
+  virtual std::shared_ptr<Rosen::RSUIDirector> GetRSUIDirector() const {
+    return nullptr;
+  }
+
+  virtual bool FlushAnimation(uint64_t timeStamp) { return false; }
+
+  virtual void FlushAnimationStartTime(uint64_t timeStamp) {}
+
+  virtual void FlushModifier() {}
+
+  virtual bool HasUIRunningAnimation() { return false; }
+
+  virtual void OnVsync(uint64_t nanoTimestamp, uint32_t frameCount);
+
+  virtual void SetVsyncCallback(AceVsyncCallback &&callback);
+
+  virtual void OnShow() { onShow_ = true; }
+
+  virtual void OnHide() { onShow_ = false; }
+
+  bool IsHide() const { return !onShow_; }
+
+  void SetDensity(double density) { density_ = density; }
+
+  void SetGetWindowRectImpl(std::function<Rect()> &&callback) {
+    windowRectImpl_ = std::move(callback);
+  }
+
+  virtual Rect GetCurrentWindowRect() const {
+    Rect rect;
+    if (windowRectImpl_) {
+      rect = windowRectImpl_();
     }
+    return rect;
+  }
 
-    virtual void RequestFrame();
+  virtual void SetDrawTextAsBitmap(bool useBitmap) {}
 
-    virtual void FlushFrameRate(int32_t rate, int32_t animatorExpectedFrameRate, int32_t rateTyte) {}
+  virtual float GetRefreshRate() const { return 0.0f; }
 
-    virtual void SetTaskExecutor(const RefPtr<TaskExecutor>& taskExecutor) {}
+  uint64_t GetLastRequestVsyncTime() const { return lastRequestVsyncTime_; }
 
-    virtual void SetInstanceId(int32_t instanceId) {}
+  int64_t GetLastVsyncEndTimestamp() const { return lastVsyncEndTimestamp_; }
 
-    virtual void Init() {}
+  void SetLastVsyncEndTimestamp(int64_t lastVsyncEndTimestamp) {
+    lastVsyncEndTimestamp_ = lastVsyncEndTimestamp;
+  }
 
-    virtual void Destroy()
-    {
-        platformWindow_->Destroy();
-        platformWindow_.reset();
-    }
+  virtual void SetKeepScreenOn(bool keepScreenOn){};
 
-    virtual void SetRootRenderNode(const RefPtr<RenderNode>& root);
+  virtual int64_t GetVSyncPeriod() const { return 0; };
 
-    virtual void SetRootFrameNode(const RefPtr<NG::FrameNode>& root) {}
+  virtual std::string GetWindowName() const {
+    static std::string name;
+    return name;
+  };
 
-    virtual void RecordFrameTime(uint64_t timeStamp, const std::string& name) {}
+  void SetCursor(MouseFormat cursor) { cursor_ = cursor; }
 
-    virtual void FlushTasks() {}
+  MouseFormat GetCursor() const { return cursor_; }
 
-    virtual std::shared_ptr<Rosen::RSUIDirector> GetRSUIDirector() const
-    {
-        return nullptr;
-    }
+  void SetUserSetCursor(bool isUserSetCursor) {
+    isUserSetCursor_ = isUserSetCursor;
+  }
 
-    virtual bool FlushAnimation(uint64_t timeStamp)
-    {
-        return false;
-    }
+  bool IsUserSetCursor() const { return isUserSetCursor_; }
 
-    virtual void FlushAnimationStartTime(uint64_t timeStamp) {}
+  virtual int32_t GetCurrentRefreshRateMode() const { return -1; }
 
-    virtual void FlushModifier() {}
+  virtual int32_t GetAnimateExpectedRate() const { return 0; }
 
-    virtual bool HasUIRunningAnimation()
-    {
-        return false;
-    }
+  virtual void Lock() {}
 
-    virtual void OnVsync(uint64_t nanoTimestamp, uint32_t frameCount);
+  virtual void Unlock() {}
 
-    virtual void SetVsyncCallback(AceVsyncCallback&& callback);
-
-    virtual void OnShow()
-    {
-        onShow_ = true;
-    }
-
-    virtual void OnHide()
-    {
-        onShow_ = false;
-    }
-
-    bool IsHide() const
-    {
-        return !onShow_;
-    }
-
-    void SetDensity(double density)
-    {
-        density_ = density;
-    }
-
-    void SetGetWindowRectImpl(std::function<Rect()>&& callback)
-    {
-        windowRectImpl_ = std::move(callback);
-    }
-
-    virtual Rect GetCurrentWindowRect() const
-    {
-        Rect rect;
-        if (windowRectImpl_) {
-            rect = windowRectImpl_();
-        }
-        return rect;
-    }
-
-    virtual void SetDrawTextAsBitmap(bool useBitmap) {}
-
-    virtual float GetRefreshRate() const
-    {
-        return 0.0f;
-    }
-
-    uint64_t GetLastRequestVsyncTime() const
-    {
-        return lastRequestVsyncTime_;
-    }
-
-    int64_t GetLastVsyncEndTimestamp() const
-    {
-        return lastVsyncEndTimestamp_;
-    }
-
-    void SetLastVsyncEndTimestamp(int64_t lastVsyncEndTimestamp)
-    {
-        lastVsyncEndTimestamp_ = lastVsyncEndTimestamp;
-    }
-
-    virtual void SetKeepScreenOn(bool keepScreenOn) {};
-
-    virtual int64_t GetVSyncPeriod() const
-    {
-        return 0;
-    };
-
-    virtual std::string GetWindowName() const
-    {
-        static std::string name;
-        return name;
-    };
-
-    void SetCursor(MouseFormat cursor)
-    {
-        cursor_ = cursor;
-    }
-
-    MouseFormat GetCursor() const
-    {
-        return cursor_;
-    }
-
-    void SetUserSetCursor(bool isUserSetCursor)
-    {
-        isUserSetCursor_ = isUserSetCursor;
-    }
-
-    bool IsUserSetCursor() const
-    {
-        return isUserSetCursor_;
-    }
-
-    virtual int32_t GetCurrentRefreshRateMode() const
-    {
-        return -1;
-    }
-
-    virtual int32_t GetAnimateExpectedRate() const
-    {
-        return 0;
-    }
-
-    virtual void Lock() {}
-
-    virtual void Unlock() {}
-
-    virtual void SetUiDvsyncSwitch(bool dvsyncSwitch);
+  virtual void SetUiDvsyncSwitch(bool dvsyncSwitch);
 
 protected:
-    bool isRequestVsync_ = false;
-    bool onShow_ = true;
-    double density_ = 1.0;
-    MouseFormat cursor_ = MouseFormat::DEFAULT;
-    bool isUserSetCursor_ = false;
+  bool isRequestVsync_ = false;
+  bool onShow_ = true;
+  double density_ = 1.0;
+  MouseFormat cursor_ = MouseFormat::DEFAULT;
+  bool isUserSetCursor_ = false;
 
-    struct VsyncCallback {
-        AceVsyncCallback callback_ = nullptr;
-        int32_t containerId_ = -1;
-    };
-    std::list<struct VsyncCallback> callbacks_;
+  struct VsyncCallback {
+    AceVsyncCallback callback_ = nullptr;
+    int32_t containerId_ = -1;
+  };
+  std::list<struct VsyncCallback> callbacks_;
 
-    uint64_t lastRequestVsyncTime_ = 0;
-    int64_t lastVsyncEndTimestamp_ = 0;
-    uint32_t windowId_ = 0;
+  uint64_t lastRequestVsyncTime_ = 0;
+  int64_t lastVsyncEndTimestamp_ = 0;
+  uint32_t windowId_ = 0;
 
 private:
-    std::function<Rect()> windowRectImpl_;
-    std::unique_ptr<PlatformWindow> platformWindow_;
+  std::function<Rect()> windowRectImpl_;
+  std::unique_ptr<PlatformWindow> platformWindow_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(Window);
+  ACE_DISALLOW_COPY_AND_MOVE(Window);
 };
 
 } // namespace OHOS::Ace

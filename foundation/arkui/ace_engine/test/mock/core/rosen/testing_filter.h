@@ -20,29 +20,32 @@
 
 #include "testing_color.h"
 #include "testing_color_filter.h"
-#include "testing_mask_filter.h"
 #include "testing_image_filter.h"
+#include "testing_mask_filter.h"
 
 namespace OHOS::Ace::Testing {
 class TestingFilter {
 public:
-    TestingFilter() = default;
-    virtual ~TestingFilter() = default;
+  TestingFilter() = default;
+  virtual ~TestingFilter() = default;
 
-    enum class FilterQuality {
-        NONE,
-        LOW,
-        MEDIUM,
-        HIGH,
-    };
+  enum class FilterQuality {
+    NONE,
+    LOW,
+    MEDIUM,
+    HIGH,
+  };
 
-    virtual void SetMaskFilter(std::shared_ptr<TestingMaskFilter> /* maskFilter */) {}
+  virtual void
+  SetMaskFilter(std::shared_ptr<TestingMaskFilter> /* maskFilter */) {}
 
-    virtual void SetImageFilter(std::shared_ptr<TestingImageFilter> /* imageFilter */) {}
+  virtual void
+  SetImageFilter(std::shared_ptr<TestingImageFilter> /* imageFilter */) {}
 
-    virtual void SetFilterQuality(FilterQuality fq) {}
+  virtual void SetFilterQuality(FilterQuality fq) {}
 
-    virtual void SetColorFilter(std::shared_ptr<TestingColorFilter> colorFilter) {}
+  virtual void SetColorFilter(std::shared_ptr<TestingColorFilter> colorFilter) {
+  }
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_FILTER_H

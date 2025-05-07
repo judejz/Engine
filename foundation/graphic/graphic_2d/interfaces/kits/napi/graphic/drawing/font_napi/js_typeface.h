@@ -26,28 +26,31 @@ namespace OHOS::Rosen {
 namespace Drawing {
 class JsTypeface final {
 public:
-    static constexpr char ZH_CN_TTF[] = "/system/fonts/HarmonyOS_Sans_SC.ttf";
+  static constexpr char ZH_CN_TTF[] = "/system/fonts/HarmonyOS_Sans_SC.ttf";
 
-    explicit JsTypeface(std::shared_ptr<Typeface> typeface) : m_typeface(typeface) {};
-    ~JsTypeface();
+  explicit JsTypeface(std::shared_ptr<Typeface> typeface)
+      : m_typeface(typeface){};
+  ~JsTypeface();
 
-    static napi_value Init(napi_env env, napi_value exportObj);
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
-    static napi_value CreateJsTypeface(napi_env env, const std::shared_ptr<Typeface> typeface);
+  static napi_value Init(napi_env env, napi_value exportObj);
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *nativeObject, void *finalize);
+  static napi_value CreateJsTypeface(napi_env env,
+                                     const std::shared_ptr<Typeface> typeface);
 
-    static napi_value GetFamilyName(napi_env env, napi_callback_info info);
-    static napi_value MakeFromFile(napi_env env, napi_callback_info info);
-    // Default typeface does not support chinese characters, needs to load chinese character ttf file.
-    static std::shared_ptr<Typeface> LoadZhCnTypeface();
+  static napi_value GetFamilyName(napi_env env, napi_callback_info info);
+  static napi_value MakeFromFile(napi_env env, napi_callback_info info);
+  // Default typeface does not support chinese characters, needs to load chinese
+  // character ttf file.
+  static std::shared_ptr<Typeface> LoadZhCnTypeface();
 
-    std::shared_ptr<Typeface> GetTypeface();
+  std::shared_ptr<Typeface> GetTypeface();
 
 private:
-    napi_value OnGetFamilyName(napi_env env, napi_callback_info info);
+  napi_value OnGetFamilyName(napi_env env, napi_callback_info info);
 
-    static thread_local napi_ref constructor_;
-    std::shared_ptr<Typeface> m_typeface = nullptr;
+  static thread_local napi_ref constructor_;
+  std::shared_ptr<Typeface> m_typeface = nullptr;
 };
 } // namespace Drawing
 } // namespace OHOS::Rosen

@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "limit_number.h"
-#include "screen_manager/rs_screen.h"
 #include "mock_hdi_device.h"
+#include "screen_manager/rs_screen.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -24,23 +24,25 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSScreenTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 
-    static inline ScreenId mockScreenId_;
-    static inline Mock::HdiDeviceMock* hdiDeviceMock_;
+  static inline ScreenId mockScreenId_;
+  static inline Mock::HdiDeviceMock *hdiDeviceMock_;
 };
 
-void RSScreenTest::SetUpTestCase()
-{
-    mockScreenId_ = 0xFFFF;
-    hdiDeviceMock_ = Mock::HdiDeviceMock::GetInstance();
-    EXPECT_CALL(*hdiDeviceMock_, SetScreenPowerStatus(mockScreenId_, _)).WillRepeatedly(
-        DoAll(SaveArg<1>(&Mock::HdiDeviceMock::powerStatusMock_), testing::Return(0)));
-    EXPECT_CALL(*hdiDeviceMock_, GetScreenPowerStatus(mockScreenId_, _)).WillRepeatedly(
-        DoAll(SetArgReferee<1>(ByRef(Mock::HdiDeviceMock::powerStatusMock_)), testing::Return(0)));
+void RSScreenTest::SetUpTestCase() {
+  mockScreenId_ = 0xFFFF;
+  hdiDeviceMock_ = Mock::HdiDeviceMock::GetInstance();
+  EXPECT_CALL(*hdiDeviceMock_, SetScreenPowerStatus(mockScreenId_, _))
+      .WillRepeatedly(DoAll(SaveArg<1>(&Mock::HdiDeviceMock::powerStatusMock_),
+                            testing::Return(0)));
+  EXPECT_CALL(*hdiDeviceMock_, GetScreenPowerStatus(mockScreenId_, _))
+      .WillRepeatedly(
+          DoAll(SetArgReferee<1>(ByRef(Mock::HdiDeviceMock::powerStatusMock_)),
+                testing::Return(0)));
 }
 void RSScreenTest::TearDownTestCase() {}
 void RSScreenTest::SetUp() {}
@@ -52,13 +54,13 @@ void RSScreenTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issueI60RFZ
  */
-HWTEST_F(RSScreenTest, DisplayDump_001, testing::ext::TestSize.Level2)
-{
-    ScreenId id = 0;
-    auto rsScreen = std::make_unique<impl::RSScreen>(id, false, HdiOutput::CreateHdiOutput(id), nullptr);
-    std::string dumpString = "";
-    int32_t screenIndex = 0;
-    rsScreen->DisplayDump(screenIndex, dumpString);
+HWTEST_F(RSScreenTest, DisplayDump_001, testing::ext::TestSize.Level2) {
+  ScreenId id = 0;
+  auto rsScreen = std::make_unique<impl::RSScreen>(
+      id, false, HdiOutput::CreateHdiOutput(id), nullptr);
+  std::string dumpString = "";
+  int32_t screenIndex = 0;
+  rsScreen->DisplayDump(screenIndex, dumpString);
 }
 
 /*
@@ -67,11 +69,11 @@ HWTEST_F(RSScreenTest, DisplayDump_001, testing::ext::TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, IsEnable_001, testing::ext::TestSize.Level1)
-{
-    ScreenId id = INVALID_SCREEN_ID;
-    auto rsScreen = std::make_unique<impl::RSScreen>(id, false, HdiOutput::CreateHdiOutput(id), nullptr);
-    ASSERT_EQ(rsScreen->IsEnable(), false);
+HWTEST_F(RSScreenTest, IsEnable_001, testing::ext::TestSize.Level1) {
+  ScreenId id = INVALID_SCREEN_ID;
+  auto rsScreen = std::make_unique<impl::RSScreen>(
+      id, false, HdiOutput::CreateHdiOutput(id), nullptr);
+  ASSERT_EQ(rsScreen->IsEnable(), false);
 }
 
 /*
@@ -80,13 +82,12 @@ HWTEST_F(RSScreenTest, IsEnable_001, testing::ext::TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, SetResolution_001, testing::ext::TestSize.Level1)
-{
-    VirtualScreenConfigs config;
-    uint32_t width = 100;
-    uint32_t height = 100;
-    auto virtualScreen = std::make_unique<impl::RSScreen>(config);
-    virtualScreen->SetResolution(width, height);
+HWTEST_F(RSScreenTest, SetResolution_001, testing::ext::TestSize.Level1) {
+  VirtualScreenConfigs config;
+  uint32_t width = 100;
+  uint32_t height = 100;
+  auto virtualScreen = std::make_unique<impl::RSScreen>(config);
+  virtualScreen->SetResolution(width, height);
 }
 
 /*
@@ -95,11 +96,11 @@ HWTEST_F(RSScreenTest, SetResolution_001, testing::ext::TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, SetPowerStatus_001, testing::ext::TestSize.Level2)
-{
-    ScreenId id = INVALID_SCREEN_ID;
-    auto rsScreen = std::make_unique<impl::RSScreen>(id, false, HdiOutput::CreateHdiOutput(id), nullptr);
-    rsScreen->SetPowerStatus(static_cast<uint32_t>(1000));
+HWTEST_F(RSScreenTest, SetPowerStatus_001, testing::ext::TestSize.Level2) {
+  ScreenId id = INVALID_SCREEN_ID;
+  auto rsScreen = std::make_unique<impl::RSScreen>(
+      id, false, HdiOutput::CreateHdiOutput(id), nullptr);
+  rsScreen->SetPowerStatus(static_cast<uint32_t>(1000));
 }
 
 /*
@@ -108,13 +109,12 @@ HWTEST_F(RSScreenTest, SetPowerStatus_001, testing::ext::TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, ScreenTypeDump_001, testing::ext::TestSize.Level1)
-{
-    VirtualScreenConfigs config;
-    config.id = static_cast<uint64_t>(1000);
-    auto virtualScreen = std::make_unique<impl::RSScreen>(config);
-    std::string dumpString = "";
-    virtualScreen->DisplayDump(config.id, dumpString);
+HWTEST_F(RSScreenTest, ScreenTypeDump_001, testing::ext::TestSize.Level1) {
+  VirtualScreenConfigs config;
+  config.id = static_cast<uint64_t>(1000);
+  auto virtualScreen = std::make_unique<impl::RSScreen>(config);
+  std::string dumpString = "";
+  virtualScreen->DisplayDump(config.id, dumpString);
 }
 
 /*
@@ -123,12 +123,11 @@ HWTEST_F(RSScreenTest, ScreenTypeDump_001, testing::ext::TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, SetScreenBacklight_001, testing::ext::TestSize.Level1)
-{
-    VirtualScreenConfigs config;
-    auto virtualScreen = std::make_unique<impl::RSScreen>(config);
-    virtualScreen->SetScreenBacklight(static_cast<uint32_t>(1000));
-    ASSERT_EQ(virtualScreen->GetScreenBacklight(), INVALID_BACKLIGHT_VALUE);
+HWTEST_F(RSScreenTest, SetScreenBacklight_001, testing::ext::TestSize.Level1) {
+  VirtualScreenConfigs config;
+  auto virtualScreen = std::make_unique<impl::RSScreen>(config);
+  virtualScreen->SetScreenBacklight(static_cast<uint32_t>(1000));
+  ASSERT_EQ(virtualScreen->GetScreenBacklight(), INVALID_BACKLIGHT_VALUE);
 }
 
 /*
@@ -137,14 +136,14 @@ HWTEST_F(RSScreenTest, SetScreenBacklight_001, testing::ext::TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueIA9QG0
  */
-HWTEST_F(RSScreenTest, GetAndResetVirtualSurfaceUpdateFlag_001, testing::ext::TestSize.Level1)
-{
-    VirtualScreenConfigs config;
-    auto virtualScreen = std::make_unique<impl::RSScreen>(config);
-    virtualScreen->isVirtualSurfaceUpdateFlag_ = true;
-    ASSERT_EQ(virtualScreen->GetAndResetVirtualSurfaceUpdateFlag(), true);
-    virtualScreen->isVirtualSurfaceUpdateFlag_ = false;
-    ASSERT_EQ(virtualScreen->GetAndResetVirtualSurfaceUpdateFlag(), false);
+HWTEST_F(RSScreenTest, GetAndResetVirtualSurfaceUpdateFlag_001,
+         testing::ext::TestSize.Level1) {
+  VirtualScreenConfigs config;
+  auto virtualScreen = std::make_unique<impl::RSScreen>(config);
+  virtualScreen->isVirtualSurfaceUpdateFlag_ = true;
+  ASSERT_EQ(virtualScreen->GetAndResetVirtualSurfaceUpdateFlag(), true);
+  virtualScreen->isVirtualSurfaceUpdateFlag_ = false;
+  ASSERT_EQ(virtualScreen->GetAndResetVirtualSurfaceUpdateFlag(), false);
 }
 
 /*
@@ -153,12 +152,12 @@ HWTEST_F(RSScreenTest, GetAndResetVirtualSurfaceUpdateFlag_001, testing::ext::Te
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, GetScreenSupportedColorGamuts_001, testing::ext::TestSize.Level1)
-{
-    VirtualScreenConfigs config;
-    auto virtualScreen = std::make_unique<impl::RSScreen>(config);
-    std::vector<ScreenColorGamut> mode;
-    virtualScreen->GetScreenSupportedColorGamuts(mode);
+HWTEST_F(RSScreenTest, GetScreenSupportedColorGamuts_001,
+         testing::ext::TestSize.Level1) {
+  VirtualScreenConfigs config;
+  auto virtualScreen = std::make_unique<impl::RSScreen>(config);
+  std::vector<ScreenColorGamut> mode;
+  virtualScreen->GetScreenSupportedColorGamuts(mode);
 }
 
 /*
@@ -167,14 +166,15 @@ HWTEST_F(RSScreenTest, GetScreenSupportedColorGamuts_001, testing::ext::TestSize
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, SetScreenColorGamut_001, testing::ext::TestSize.Level1)
-{
-    ScreenId id = static_cast<uint64_t>(1000);
-    auto rsScreen = std::make_unique<impl::RSScreen>(id, false, HdiOutput::CreateHdiOutput(id), nullptr);
-    rsScreen->SetScreenColorGamut(static_cast<int32_t>(1000));
-    VirtualScreenConfigs config;
-    auto virtualScreen = std::make_unique<impl::RSScreen>(config);
-    ASSERT_EQ(virtualScreen->SetScreenColorGamut(static_cast<int32_t>(1000)), INVALID_ARGUMENTS);
+HWTEST_F(RSScreenTest, SetScreenColorGamut_001, testing::ext::TestSize.Level1) {
+  ScreenId id = static_cast<uint64_t>(1000);
+  auto rsScreen = std::make_unique<impl::RSScreen>(
+      id, false, HdiOutput::CreateHdiOutput(id), nullptr);
+  rsScreen->SetScreenColorGamut(static_cast<int32_t>(1000));
+  VirtualScreenConfigs config;
+  auto virtualScreen = std::make_unique<impl::RSScreen>(config);
+  ASSERT_EQ(virtualScreen->SetScreenColorGamut(static_cast<int32_t>(1000)),
+            INVALID_ARGUMENTS);
 }
 
 /*
@@ -183,14 +183,15 @@ HWTEST_F(RSScreenTest, SetScreenColorGamut_001, testing::ext::TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, SetScreenVsyncEnabled_001, testing::ext::TestSize.Level1)
-{
-    ScreenId id = static_cast<uint64_t>(1000);
-    auto rsScreen = std::make_unique<impl::RSScreen>(id, false, HdiOutput::CreateHdiOutput(id), nullptr);
-    rsScreen->SetScreenVsyncEnabled(true);
-    VirtualScreenConfigs config;
-    auto virtualScreen = std::make_unique<impl::RSScreen>(config);
-    virtualScreen->SetScreenVsyncEnabled(true);
+HWTEST_F(RSScreenTest, SetScreenVsyncEnabled_001,
+         testing::ext::TestSize.Level1) {
+  ScreenId id = static_cast<uint64_t>(1000);
+  auto rsScreen = std::make_unique<impl::RSScreen>(
+      id, false, HdiOutput::CreateHdiOutput(id), nullptr);
+  rsScreen->SetScreenVsyncEnabled(true);
+  VirtualScreenConfigs config;
+  auto virtualScreen = std::make_unique<impl::RSScreen>(config);
+  virtualScreen->SetScreenVsyncEnabled(true);
 }
 
 /*
@@ -199,12 +200,11 @@ HWTEST_F(RSScreenTest, SetScreenVsyncEnabled_001, testing::ext::TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, SetActiveMode_001, testing::ext::TestSize.Level1)
-{
-    VirtualScreenConfigs config;
-    auto virtualScreen = std::make_unique<impl::RSScreen>(config);
-    uint32_t modeId = static_cast<uint32_t>(1);
-    virtualScreen->SetActiveMode(modeId);
+HWTEST_F(RSScreenTest, SetActiveMode_001, testing::ext::TestSize.Level1) {
+  VirtualScreenConfigs config;
+  auto virtualScreen = std::make_unique<impl::RSScreen>(config);
+  uint32_t modeId = static_cast<uint32_t>(1);
+  virtualScreen->SetActiveMode(modeId);
 }
 
 /*
@@ -213,46 +213,47 @@ HWTEST_F(RSScreenTest, SetActiveMode_001, testing::ext::TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, SetPowerStatus_002, testing::ext::TestSize.Level1)
-{
-    VirtualScreenConfigs config;
-    auto virtualScreen = std::make_unique<impl::RSScreen>(config);
-    uint32_t status = GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_ON;
-    virtualScreen->SetPowerStatus(status);
+HWTEST_F(RSScreenTest, SetPowerStatus_002, testing::ext::TestSize.Level1) {
+  VirtualScreenConfigs config;
+  auto virtualScreen = std::make_unique<impl::RSScreen>(config);
+  uint32_t status = GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_ON;
+  virtualScreen->SetPowerStatus(status);
 }
 
 /*
  * @tc.name: SetPowerStatus_003
- * @tc.desc: SetPowerStatus Test, test POWER_STATUS_ON_ADVANCED with mock HDI device
+ * @tc.desc: SetPowerStatus Test, test POWER_STATUS_ON_ADVANCED with mock HDI
+ * device
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, SetPowerStatus_003, testing::ext::TestSize.Level1)
-{
-    ScreenId screenId = mockScreenId_;
-    auto hdiOutput = HdiOutput::CreateHdiOutput(screenId);
-    auto rsScreen = std::make_unique<impl::RSScreen>(screenId, false, hdiOutput, nullptr);
-    rsScreen->hdiScreen_->device_ = hdiDeviceMock_;
-    uint32_t status = GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_ON_ADVANCED;
-    rsScreen->SetPowerStatus(status);
-    ASSERT_EQ(rsScreen->GetPowerStatus(), status);
+HWTEST_F(RSScreenTest, SetPowerStatus_003, testing::ext::TestSize.Level1) {
+  ScreenId screenId = mockScreenId_;
+  auto hdiOutput = HdiOutput::CreateHdiOutput(screenId);
+  auto rsScreen =
+      std::make_unique<impl::RSScreen>(screenId, false, hdiOutput, nullptr);
+  rsScreen->hdiScreen_->device_ = hdiDeviceMock_;
+  uint32_t status = GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_ON_ADVANCED;
+  rsScreen->SetPowerStatus(status);
+  ASSERT_EQ(rsScreen->GetPowerStatus(), status);
 }
 
 /*
  * @tc.name: SetPowerStatus_004
- * @tc.desc: SetPowerStatus Test, test POWER_STATUS_OFF_ADVANCED with mock HDI device
+ * @tc.desc: SetPowerStatus Test, test POWER_STATUS_OFF_ADVANCED with mock HDI
+ * device
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, SetPowerStatus_004, testing::ext::TestSize.Level1)
-{
-    ScreenId screenId = mockScreenId_;
-    auto hdiOutput = HdiOutput::CreateHdiOutput(screenId);
-    auto rsScreen = std::make_unique<impl::RSScreen>(screenId, false, hdiOutput, nullptr);
-    rsScreen->hdiScreen_->device_ = hdiDeviceMock_;
-    uint32_t status = GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_OFF_ADVANCED;
-    rsScreen->SetPowerStatus(status);
-    ASSERT_EQ(rsScreen->GetPowerStatus(), status);
+HWTEST_F(RSScreenTest, SetPowerStatus_004, testing::ext::TestSize.Level1) {
+  ScreenId screenId = mockScreenId_;
+  auto hdiOutput = HdiOutput::CreateHdiOutput(screenId);
+  auto rsScreen =
+      std::make_unique<impl::RSScreen>(screenId, false, hdiOutput, nullptr);
+  rsScreen->hdiScreen_->device_ = hdiDeviceMock_;
+  uint32_t status = GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_OFF_ADVANCED;
+  rsScreen->SetPowerStatus(status);
+  ASSERT_EQ(rsScreen->GetPowerStatus(), status);
 }
 
 /*
@@ -261,11 +262,10 @@ HWTEST_F(RSScreenTest, SetPowerStatus_004, testing::ext::TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, GetActiveMode_001, testing::ext::TestSize.Level1)
-{
-    VirtualScreenConfigs config;
-    auto virtualScreen = std::make_unique<impl::RSScreen>(config);
-    ASSERT_EQ(virtualScreen->GetActiveMode().has_value(), false);
+HWTEST_F(RSScreenTest, GetActiveMode_001, testing::ext::TestSize.Level1) {
+  VirtualScreenConfigs config;
+  auto virtualScreen = std::make_unique<impl::RSScreen>(config);
+  ASSERT_EQ(virtualScreen->GetActiveMode().has_value(), false);
 }
 
 /*
@@ -274,15 +274,18 @@ HWTEST_F(RSScreenTest, GetActiveMode_001, testing::ext::TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, GetScreenSupportedMetaDataKeys_001, testing::ext::TestSize.Level1)
-{
-    VirtualScreenConfigs config;
-    auto virtualScreen = std::make_unique<impl::RSScreen>(config);
-    std::vector<ScreenHDRMetadataKey> keys;
-    ASSERT_EQ(virtualScreen->GetScreenSupportedMetaDataKeys(keys), INVALID_BACKLIGHT_VALUE);
-    ScreenId id = static_cast<uint64_t>(1);
-    auto rsScreen = std::make_unique<impl::RSScreen>(id, false, HdiOutput::CreateHdiOutput(id), nullptr);
-    ASSERT_EQ(rsScreen->GetScreenSupportedMetaDataKeys(keys), StatusCode::SUCCESS);
+HWTEST_F(RSScreenTest, GetScreenSupportedMetaDataKeys_001,
+         testing::ext::TestSize.Level1) {
+  VirtualScreenConfigs config;
+  auto virtualScreen = std::make_unique<impl::RSScreen>(config);
+  std::vector<ScreenHDRMetadataKey> keys;
+  ASSERT_EQ(virtualScreen->GetScreenSupportedMetaDataKeys(keys),
+            INVALID_BACKLIGHT_VALUE);
+  ScreenId id = static_cast<uint64_t>(1);
+  auto rsScreen = std::make_unique<impl::RSScreen>(
+      id, false, HdiOutput::CreateHdiOutput(id), nullptr);
+  ASSERT_EQ(rsScreen->GetScreenSupportedMetaDataKeys(keys),
+            StatusCode::SUCCESS);
 }
 
 /*
@@ -291,16 +294,15 @@ HWTEST_F(RSScreenTest, GetScreenSupportedMetaDataKeys_001, testing::ext::TestSiz
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, SetScreenGamutMap_001, testing::ext::TestSize.Level1)
-{
-    VirtualScreenConfigs config;
-    auto virtualScreen = std::make_unique<impl::RSScreen>(config);
-    ScreenGamutMap map1 = ScreenGamutMap::GAMUT_MAP_CONSTANT;
-    auto result1 = virtualScreen->SetScreenGamutMap(map1);
-    ASSERT_EQ(result1, StatusCode::SUCCESS);
-    ScreenGamutMap map2 = ScreenGamutMap::GAMUT_MAP_CONSTANT;
-    const auto result2 = virtualScreen->GetScreenGamutMap(map2);
-    ASSERT_EQ(result2, StatusCode::SUCCESS);
+HWTEST_F(RSScreenTest, SetScreenGamutMap_001, testing::ext::TestSize.Level1) {
+  VirtualScreenConfigs config;
+  auto virtualScreen = std::make_unique<impl::RSScreen>(config);
+  ScreenGamutMap map1 = ScreenGamutMap::GAMUT_MAP_CONSTANT;
+  auto result1 = virtualScreen->SetScreenGamutMap(map1);
+  ASSERT_EQ(result1, StatusCode::SUCCESS);
+  ScreenGamutMap map2 = ScreenGamutMap::GAMUT_MAP_CONSTANT;
+  const auto result2 = virtualScreen->GetScreenGamutMap(map2);
+  ASSERT_EQ(result2, StatusCode::SUCCESS);
 }
 
 /*
@@ -309,16 +311,16 @@ HWTEST_F(RSScreenTest, SetScreenGamutMap_001, testing::ext::TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, SetScreenGamutMap_002, testing::ext::TestSize.Level1)
-{
-    ScreenId id = 0;
-    auto rsScreen = std::make_unique<impl::RSScreen>(id, false, HdiOutput::CreateHdiOutput(id), nullptr);
-    ASSERT_NE(nullptr, rsScreen);
-    ScreenGamutMap map1 = ScreenGamutMap::GAMUT_MAP_CONSTANT;
-    auto result1 = rsScreen->SetScreenGamutMap(map1);
-    ASSERT_EQ(result1, StatusCode::HDI_ERROR);
-    const auto result2 = rsScreen->GetScreenGamutMap(map1);
-    ASSERT_EQ(result2, StatusCode::HDI_ERROR);
+HWTEST_F(RSScreenTest, SetScreenGamutMap_002, testing::ext::TestSize.Level1) {
+  ScreenId id = 0;
+  auto rsScreen = std::make_unique<impl::RSScreen>(
+      id, false, HdiOutput::CreateHdiOutput(id), nullptr);
+  ASSERT_NE(nullptr, rsScreen);
+  ScreenGamutMap map1 = ScreenGamutMap::GAMUT_MAP_CONSTANT;
+  auto result1 = rsScreen->SetScreenGamutMap(map1);
+  ASSERT_EQ(result1, StatusCode::HDI_ERROR);
+  const auto result2 = rsScreen->GetScreenGamutMap(map1);
+  ASSERT_EQ(result2, StatusCode::HDI_ERROR);
 }
 
 /*
@@ -327,13 +329,13 @@ HWTEST_F(RSScreenTest, SetScreenGamutMap_002, testing::ext::TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, GetActiveModePosByModeIdTest001, testing::ext::TestSize.Level1)
-{
-    VirtualScreenConfigs config;
-    int32_t modeId = 0;
-    auto virtualScreen = std::make_unique<impl::RSScreen>(config);
-    auto res = virtualScreen->GetActiveModePosByModeId(modeId);
-    ASSERT_EQ(res, -1);
+HWTEST_F(RSScreenTest, GetActiveModePosByModeIdTest001,
+         testing::ext::TestSize.Level1) {
+  VirtualScreenConfigs config;
+  int32_t modeId = 0;
+  auto virtualScreen = std::make_unique<impl::RSScreen>(config);
+  auto res = virtualScreen->GetActiveModePosByModeId(modeId);
+  ASSERT_EQ(res, -1);
 }
 
 /*
@@ -342,14 +344,13 @@ HWTEST_F(RSScreenTest, GetActiveModePosByModeIdTest001, testing::ext::TestSize.L
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, GetScreenTypeTest, testing::ext::TestSize.Level1)
-{
-    VirtualScreenConfigs config;
-    config.id = static_cast<uint64_t>(1000);
-    auto virtualScreen = std::make_unique<impl::RSScreen>(config);
-    auto res = virtualScreen->GetScreenType();
-    auto type = RSScreenType::VIRTUAL_TYPE_SCREEN;
-    ASSERT_EQ(res, type);
+HWTEST_F(RSScreenTest, GetScreenTypeTest, testing::ext::TestSize.Level1) {
+  VirtualScreenConfigs config;
+  config.id = static_cast<uint64_t>(1000);
+  auto virtualScreen = std::make_unique<impl::RSScreen>(config);
+  auto res = virtualScreen->GetScreenType();
+  auto type = RSScreenType::VIRTUAL_TYPE_SCREEN;
+  ASSERT_EQ(res, type);
 }
 
 /*
@@ -358,15 +359,15 @@ HWTEST_F(RSScreenTest, GetScreenTypeTest, testing::ext::TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, SetScreenSkipFrameIntervalTest, testing::ext::TestSize.Level1)
-{
-    VirtualScreenConfigs config;
-    config.id = static_cast<uint64_t>(1000);
-    auto virtualScreen = std::make_unique<impl::RSScreen>(config);
-    uint32_t skipFrameInterval = 0;
-    virtualScreen->SetScreenSkipFrameInterval(skipFrameInterval);
-    auto res = virtualScreen->GetScreenSkipFrameInterval();
-    ASSERT_EQ(res, 0);
+HWTEST_F(RSScreenTest, SetScreenSkipFrameIntervalTest,
+         testing::ext::TestSize.Level1) {
+  VirtualScreenConfigs config;
+  config.id = static_cast<uint64_t>(1000);
+  auto virtualScreen = std::make_unique<impl::RSScreen>(config);
+  uint32_t skipFrameInterval = 0;
+  virtualScreen->SetScreenSkipFrameInterval(skipFrameInterval);
+  auto res = virtualScreen->GetScreenSkipFrameInterval();
+  ASSERT_EQ(res, 0);
 }
 
 /*
@@ -375,12 +376,13 @@ HWTEST_F(RSScreenTest, SetScreenSkipFrameIntervalTest, testing::ext::TestSize.Le
  * @tc.type: FUNC
  * @tc.require: issueI8ECTE
  */
-HWTEST_F(RSScreenTest, GetScreenSupportedHDRFormats_001, testing::ext::TestSize.Level1)
-{
-    VirtualScreenConfigs config;
-    auto virtualScreen = std::make_unique<impl::RSScreen>(config);
-    std::vector<ScreenHDRFormat> hdrFormats;
-    ASSERT_EQ(virtualScreen->GetScreenSupportedHDRFormats(hdrFormats), StatusCode::SUCCESS);
+HWTEST_F(RSScreenTest, GetScreenSupportedHDRFormats_001,
+         testing::ext::TestSize.Level1) {
+  VirtualScreenConfigs config;
+  auto virtualScreen = std::make_unique<impl::RSScreen>(config);
+  std::vector<ScreenHDRFormat> hdrFormats;
+  ASSERT_EQ(virtualScreen->GetScreenSupportedHDRFormats(hdrFormats),
+            StatusCode::SUCCESS);
 }
 
 /*
@@ -389,14 +391,16 @@ HWTEST_F(RSScreenTest, GetScreenSupportedHDRFormats_001, testing::ext::TestSize.
  * @tc.type: FUNC
  * @tc.require: issueI8ECTE
  */
-HWTEST_F(RSScreenTest, SetScreenHDRFormat_001, testing::ext::TestSize.Level1)
-{
-    ScreenId id = static_cast<uint64_t>(1000);
-    auto rsScreen = std::make_unique<impl::RSScreen>(id, false, HdiOutput::CreateHdiOutput(id), nullptr);
-    ASSERT_EQ(rsScreen->SetScreenHDRFormat(static_cast<int32_t>(1000)), INVALID_ARGUMENTS);
-    VirtualScreenConfigs config;
-    auto virtualScreen = std::make_unique<impl::RSScreen>(config);
-    ASSERT_EQ(virtualScreen->SetScreenHDRFormat(static_cast<int32_t>(1000)), INVALID_ARGUMENTS);
+HWTEST_F(RSScreenTest, SetScreenHDRFormat_001, testing::ext::TestSize.Level1) {
+  ScreenId id = static_cast<uint64_t>(1000);
+  auto rsScreen = std::make_unique<impl::RSScreen>(
+      id, false, HdiOutput::CreateHdiOutput(id), nullptr);
+  ASSERT_EQ(rsScreen->SetScreenHDRFormat(static_cast<int32_t>(1000)),
+            INVALID_ARGUMENTS);
+  VirtualScreenConfigs config;
+  auto virtualScreen = std::make_unique<impl::RSScreen>(config);
+  ASSERT_EQ(virtualScreen->SetScreenHDRFormat(static_cast<int32_t>(1000)),
+            INVALID_ARGUMENTS);
 }
 
 /*
@@ -405,14 +409,16 @@ HWTEST_F(RSScreenTest, SetScreenHDRFormat_001, testing::ext::TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI8ECTE
  */
-HWTEST_F(RSScreenTest, SetPixelFormat_001, testing::ext::TestSize.Level1)
-{
-    ScreenId id = static_cast<uint64_t>(1000);
-    auto rsScreen = std::make_unique<impl::RSScreen>(id, false, HdiOutput::CreateHdiOutput(id), nullptr);
-    ASSERT_EQ(rsScreen->SetPixelFormat(static_cast<GraphicPixelFormat>(20)), StatusCode::SUCCESS); //BGRA8888
-    VirtualScreenConfigs config;
-    auto virtualScreen = std::make_unique<impl::RSScreen>(config);
-    ASSERT_EQ(virtualScreen->SetPixelFormat(static_cast<GraphicPixelFormat>(20)), StatusCode::SUCCESS);
+HWTEST_F(RSScreenTest, SetPixelFormat_001, testing::ext::TestSize.Level1) {
+  ScreenId id = static_cast<uint64_t>(1000);
+  auto rsScreen = std::make_unique<impl::RSScreen>(
+      id, false, HdiOutput::CreateHdiOutput(id), nullptr);
+  ASSERT_EQ(rsScreen->SetPixelFormat(static_cast<GraphicPixelFormat>(20)),
+            StatusCode::SUCCESS); // BGRA8888
+  VirtualScreenConfigs config;
+  auto virtualScreen = std::make_unique<impl::RSScreen>(config);
+  ASSERT_EQ(virtualScreen->SetPixelFormat(static_cast<GraphicPixelFormat>(20)),
+            StatusCode::SUCCESS);
 }
 
 /*
@@ -421,12 +427,13 @@ HWTEST_F(RSScreenTest, SetPixelFormat_001, testing::ext::TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI8ECTE
  */
-HWTEST_F(RSScreenTest, GetScreenSupportedColorSpaces_001, testing::ext::TestSize.Level1)
-{
-    VirtualScreenConfigs config;
-    auto virtualScreen = std::make_unique<impl::RSScreen>(config);
-    std::vector<GraphicCM_ColorSpaceType> colorSpaces;
-    ASSERT_EQ(virtualScreen->GetScreenSupportedColorSpaces(colorSpaces), StatusCode::SUCCESS);
+HWTEST_F(RSScreenTest, GetScreenSupportedColorSpaces_001,
+         testing::ext::TestSize.Level1) {
+  VirtualScreenConfigs config;
+  auto virtualScreen = std::make_unique<impl::RSScreen>(config);
+  std::vector<GraphicCM_ColorSpaceType> colorSpaces;
+  ASSERT_EQ(virtualScreen->GetScreenSupportedColorSpaces(colorSpaces),
+            StatusCode::SUCCESS);
 }
 
 /*
@@ -435,12 +442,13 @@ HWTEST_F(RSScreenTest, GetScreenSupportedColorSpaces_001, testing::ext::TestSize
  * @tc.type: FUNC
  * @tc.require: issueI8ECTE
  */
-HWTEST_F(RSScreenTest, SetScreenColorSpace_001, testing::ext::TestSize.Level1)
-{
-    VirtualScreenConfigs config;
-    auto virtualScreen = std::make_unique<impl::RSScreen>(config);
-    ASSERT_EQ(virtualScreen->SetScreenColorSpace(
-        static_cast<GraphicCM_ColorSpaceType>(1 | (2 << 8) | (3 << 16) | (1 << 21))), SUCCESS);
+HWTEST_F(RSScreenTest, SetScreenColorSpace_001, testing::ext::TestSize.Level1) {
+  VirtualScreenConfigs config;
+  auto virtualScreen = std::make_unique<impl::RSScreen>(config);
+  ASSERT_EQ(
+      virtualScreen->SetScreenColorSpace(static_cast<GraphicCM_ColorSpaceType>(
+          1 | (2 << 8) | (3 << 16) | (1 << 21))),
+      SUCCESS);
 }
 
 /*
@@ -449,14 +457,14 @@ HWTEST_F(RSScreenTest, SetScreenColorSpace_001, testing::ext::TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, SurfaceDumpTest, testing::ext::TestSize.Level1)
-{
-    ScreenId id = 0;
-    auto rsScreen = std::make_unique<impl::RSScreen>(id, false, HdiOutput::CreateHdiOutput(id), nullptr);
-    ASSERT_NE(nullptr, rsScreen);
-    int32_t screenIndex = 0;
-    std::string dumpString = "SurfaceDumpTest";
-    rsScreen->SurfaceDump(screenIndex, dumpString);
+HWTEST_F(RSScreenTest, SurfaceDumpTest, testing::ext::TestSize.Level1) {
+  ScreenId id = 0;
+  auto rsScreen = std::make_unique<impl::RSScreen>(
+      id, false, HdiOutput::CreateHdiOutput(id), nullptr);
+  ASSERT_NE(nullptr, rsScreen);
+  int32_t screenIndex = 0;
+  std::string dumpString = "SurfaceDumpTest";
+  rsScreen->SurfaceDump(screenIndex, dumpString);
 }
 
 /*
@@ -465,15 +473,15 @@ HWTEST_F(RSScreenTest, SurfaceDumpTest, testing::ext::TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, FpsDumpTest, testing::ext::TestSize.Level1)
-{
-    ScreenId id = 0;
-    auto rsScreen = std::make_unique<impl::RSScreen>(id, false, HdiOutput::CreateHdiOutput(id), nullptr);
-    ASSERT_NE(nullptr, rsScreen);
-    int32_t screenIndex = 0;
-    std::string dumpString = "FpsDumpTest";
-    std::string arg = "FpsDumpTest";
-    rsScreen->FpsDump(screenIndex, dumpString, arg);
+HWTEST_F(RSScreenTest, FpsDumpTest, testing::ext::TestSize.Level1) {
+  ScreenId id = 0;
+  auto rsScreen = std::make_unique<impl::RSScreen>(
+      id, false, HdiOutput::CreateHdiOutput(id), nullptr);
+  ASSERT_NE(nullptr, rsScreen);
+  int32_t screenIndex = 0;
+  std::string dumpString = "FpsDumpTest";
+  std::string arg = "FpsDumpTest";
+  rsScreen->FpsDump(screenIndex, dumpString, arg);
 }
 
 /*
@@ -482,15 +490,15 @@ HWTEST_F(RSScreenTest, FpsDumpTest, testing::ext::TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, ClearFpsDumpTest_001, testing::ext::TestSize.Level1)
-{
-    ScreenId id = 0;
-    auto rsScreen = std::make_unique<impl::RSScreen>(id, false, HdiOutput::CreateHdiOutput(id), nullptr);
-    ASSERT_NE(nullptr, rsScreen);
-    int32_t screenIndex = 0;
-    std::string dumpString = "ClearFpsDumpTest";
-    std::string arg = "ClearFpsDumpTest";
-    rsScreen->ClearFpsDump(screenIndex, dumpString, arg);
+HWTEST_F(RSScreenTest, ClearFpsDumpTest_001, testing::ext::TestSize.Level1) {
+  ScreenId id = 0;
+  auto rsScreen = std::make_unique<impl::RSScreen>(
+      id, false, HdiOutput::CreateHdiOutput(id), nullptr);
+  ASSERT_NE(nullptr, rsScreen);
+  int32_t screenIndex = 0;
+  std::string dumpString = "ClearFpsDumpTest";
+  std::string arg = "ClearFpsDumpTest";
+  rsScreen->ClearFpsDump(screenIndex, dumpString, arg);
 }
 
 /*
@@ -499,15 +507,14 @@ HWTEST_F(RSScreenTest, ClearFpsDumpTest_001, testing::ext::TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, ClearFpsDumpTest_002, testing::ext::TestSize.Level1)
-{
-    ScreenId id = 0;
-    auto rsScreen = std::make_unique<impl::RSScreen>(id, false, nullptr, nullptr);
-    ASSERT_NE(nullptr, rsScreen);
-    int32_t screenIndex = 0;
-    std::string dumpString = "ClearFpsDumpTest";
-    std::string arg = "ClearFpsDumpTest";
-    rsScreen->ClearFpsDump(screenIndex, dumpString, arg);
+HWTEST_F(RSScreenTest, ClearFpsDumpTest_002, testing::ext::TestSize.Level1) {
+  ScreenId id = 0;
+  auto rsScreen = std::make_unique<impl::RSScreen>(id, false, nullptr, nullptr);
+  ASSERT_NE(nullptr, rsScreen);
+  int32_t screenIndex = 0;
+  std::string dumpString = "ClearFpsDumpTest";
+  std::string arg = "ClearFpsDumpTest";
+  rsScreen->ClearFpsDump(screenIndex, dumpString, arg);
 }
 
 /*
@@ -516,17 +523,16 @@ HWTEST_F(RSScreenTest, ClearFpsDumpTest_002, testing::ext::TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, PowerStatusDump_001, testing::ext::TestSize.Level1)
-{
-    VirtualScreenConfigs config;
-    config.id = 1;
-    auto rsScreen = std::make_unique<impl::RSScreen>(config);
-    ASSERT_NE(rsScreen, nullptr);
-    uint32_t status = GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_ON;
-    rsScreen->SetPowerStatus(status);
-    std::string dumpString = "";
-    rsScreen->PowerStatusDump(dumpString);
-    ASSERT_TRUE(dumpString=="powerstatus=INVALID_POWER_STATUS");
+HWTEST_F(RSScreenTest, PowerStatusDump_001, testing::ext::TestSize.Level1) {
+  VirtualScreenConfigs config;
+  config.id = 1;
+  auto rsScreen = std::make_unique<impl::RSScreen>(config);
+  ASSERT_NE(rsScreen, nullptr);
+  uint32_t status = GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_ON;
+  rsScreen->SetPowerStatus(status);
+  std::string dumpString = "";
+  rsScreen->PowerStatusDump(dumpString);
+  ASSERT_TRUE(dumpString == "powerstatus=INVALID_POWER_STATUS");
 }
 
 /*
@@ -535,21 +541,23 @@ HWTEST_F(RSScreenTest, PowerStatusDump_001, testing::ext::TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSScreenTest, PowerStatusDump_002, testing::ext::TestSize.Level1)
-{
-    ScreenId screenId = mockScreenId_;
-    auto hdiOutput = HdiOutput::CreateHdiOutput(screenId);
-    auto rsScreen = std::make_unique<impl::RSScreen>(screenId, false, hdiOutput, nullptr);
-    rsScreen->hdiScreen_->device_ = hdiDeviceMock_;
-    // Set status to GRAPHIC_POWER_STATUS_ON_ADVANCED
-    rsScreen->SetPowerStatus(GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_ON_ADVANCED);
-    std::string dumpString = "";
-    rsScreen->PowerStatusDump(dumpString);
-    ASSERT_TRUE(dumpString=="powerstatus=POWER_STATUS_ON_ADVANCED");
-    // Set status to GRAPHIC_POWER_STATUS_OFF_ADVANCED
-    rsScreen->SetPowerStatus(GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_OFF_ADVANCED);
-    dumpString = "";
-    rsScreen->PowerStatusDump(dumpString);
-    ASSERT_TRUE(dumpString=="powerstatus=POWER_STATUS_OFF_ADVANCED");
+HWTEST_F(RSScreenTest, PowerStatusDump_002, testing::ext::TestSize.Level1) {
+  ScreenId screenId = mockScreenId_;
+  auto hdiOutput = HdiOutput::CreateHdiOutput(screenId);
+  auto rsScreen =
+      std::make_unique<impl::RSScreen>(screenId, false, hdiOutput, nullptr);
+  rsScreen->hdiScreen_->device_ = hdiDeviceMock_;
+  // Set status to GRAPHIC_POWER_STATUS_ON_ADVANCED
+  rsScreen->SetPowerStatus(
+      GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_ON_ADVANCED);
+  std::string dumpString = "";
+  rsScreen->PowerStatusDump(dumpString);
+  ASSERT_TRUE(dumpString == "powerstatus=POWER_STATUS_ON_ADVANCED");
+  // Set status to GRAPHIC_POWER_STATUS_OFF_ADVANCED
+  rsScreen->SetPowerStatus(
+      GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_OFF_ADVANCED);
+  dumpString = "";
+  rsScreen->PowerStatusDump(dumpString);
+  ASSERT_TRUE(dumpString == "powerstatus=POWER_STATUS_OFF_ADVANCED");
 }
 } // namespace OHOS::Rosen

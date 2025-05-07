@@ -17,24 +17,23 @@
 
 namespace OHOS::Ace {
 
-RefPtr<MouseStyle> MouseStyle::CreateMouseStyle()
-{
-    return AceType::MakeRefPtr<MouseStyleAndroid>();
+RefPtr<MouseStyle> MouseStyle::CreateMouseStyle() {
+  return AceType::MakeRefPtr<MouseStyleAndroid>();
 }
 
-bool MouseStyleAndroid::SetPointerStyle(int32_t windowId, MouseFormat pointerStyle) const
-{
-    return false;
+bool MouseStyleAndroid::SetPointerStyle(int32_t windowId,
+                                        MouseFormat pointerStyle) const {
+  return false;
 }
 
-int32_t MouseStyleAndroid::GetPointerStyle(int32_t windowId, int32_t& pointerStyle) const
-{
-    return -1;
+int32_t MouseStyleAndroid::GetPointerStyle(int32_t windowId,
+                                           int32_t &pointerStyle) const {
+  return -1;
 }
 
-bool MouseStyleAndroid::ChangePointerStyle(int32_t windowId, MouseFormat mouseFormat) const
-{
-    return false;
+bool MouseStyleAndroid::ChangePointerStyle(int32_t windowId,
+                                           MouseFormat mouseFormat) const {
+  return false;
 }
 
 } // namespace OHOS::Ace

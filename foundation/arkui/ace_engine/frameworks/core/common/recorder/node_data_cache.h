@@ -33,82 +33,88 @@ constexpr int32_t MAX_SIZE_PER_PAGE = 50;
 
 constexpr int32_t MAX_DATA_LENGTH = 100;
 
-std::string GetPageUrlByNode(const RefPtr<NG::FrameNode>& node);
+std::string GetPageUrlByNode(const RefPtr<NG::FrameNode> &node);
 
 const std::string GetCurrentPageUrl();
 
-using NodeDataContainer = std::unordered_map<std::string, std::unordered_map<std::string, std::string>>;
+using NodeDataContainer =
+    std::unordered_map<std::string,
+                       std::unordered_map<std::string, std::string>>;
 
 struct MergedConfig {
-    std::unordered_map<std::string, std::unordered_set<std::string>> shareNodes;
-    std::unordered_map<std::string, std::unordered_set<ExposureCfg, ExposureCfgHash>> exposureNodes;
+  std::unordered_map<std::string, std::unordered_set<std::string>> shareNodes;
+  std::unordered_map<std::string,
+                     std::unordered_set<ExposureCfg, ExposureCfgHash>>
+      exposureNodes;
 };
 
 class NodeDataCache final {
 public:
-    static NodeDataCache& Get();
+  static NodeDataCache &Get();
 
-    void OnPageReady();
+  void OnPageReady();
 
-    void OnPageShow(const std::string& pageUrl);
+  void OnPageShow(const std::string &pageUrl);
 
-    void OnBeforePagePop(bool destroy = false);
+  void OnBeforePagePop(bool destroy = false);
 
-    void UpdateConfig(std::shared_ptr<MergedConfig>&& mergedConfig);
+  void UpdateConfig(std::shared_ptr<MergedConfig> &&mergedConfig);
 
-    bool PutString(const RefPtr<NG::FrameNode>& node, const std::string& id, const std::string& value);
+  bool PutString(const RefPtr<NG::FrameNode> &node, const std::string &id,
+                 const std::string &value);
 
-    bool PutBool(const RefPtr<NG::FrameNode>& node, const std::string& id, bool value);
+  bool PutBool(const RefPtr<NG::FrameNode> &node, const std::string &id,
+               bool value);
 
-    bool PutInt(const RefPtr<NG::FrameNode>& node, const std::string& id, int value);
+  bool PutInt(const RefPtr<NG::FrameNode> &node, const std::string &id,
+              int value);
 
-    bool PutStringArray(
-        const RefPtr<NG::FrameNode>& node, const std::string& id, const std::vector<std::string>& value);
+  bool PutStringArray(const RefPtr<NG::FrameNode> &node, const std::string &id,
+                      const std::vector<std::string> &value);
 
-    bool PutMultiple(const RefPtr<NG::FrameNode>& node, const std::string& id, const std::string& name, bool value);
+  bool PutMultiple(const RefPtr<NG::FrameNode> &node, const std::string &id,
+                   const std::string &name, bool value);
 
-    bool PutMultiple(const RefPtr<NG::FrameNode>& node, const std::string& id, const std::string& name, int index);
+  bool PutMultiple(const RefPtr<NG::FrameNode> &node, const std::string &id,
+                   const std::string &name, int index);
 
-    bool PutMultiple(const RefPtr<NG::FrameNode>& node, const std::string& id, const std::string& name,
-        const std::vector<std::string>& value);
+  bool PutMultiple(const RefPtr<NG::FrameNode> &node, const std::string &id,
+                   const std::string &name,
+                   const std::vector<std::string> &value);
 
-    void GetNodeData(const std::string& pageUrl, std::unordered_map<std::string, std::string>& nodes);
+  void GetNodeData(const std::string &pageUrl,
+                   std::unordered_map<std::string, std::string> &nodes);
 
-    void Clear(const std::string& pageUrl);
+  void Clear(const std::string &pageUrl);
 
-    void GetExposureCfg(const std::string& pageUrl, const std::string& inspectId, ExposureCfg& cfg);
+  void GetExposureCfg(const std::string &pageUrl, const std::string &inspectId,
+                      ExposureCfg &cfg);
 
-    bool ShouldCollectData() const
-    {
-        return shouldCollectFull_;
-    }
+  bool ShouldCollectData() const { return shouldCollectFull_; }
 
-    bool IsShareNodeEmpty() const
-    {
-        return mergedConfig_->shareNodes.empty();
-    }
+  bool IsShareNodeEmpty() const { return mergedConfig_->shareNodes.empty(); }
 
 private:
-    NodeDataCache();
-    ~NodeDataCache() = default;
+  NodeDataCache();
+  ~NodeDataCache() = default;
 
-    void Reset();
+  void Reset();
 
-    std::shared_ptr<NodeDataContainer> container_;
+  std::shared_ptr<NodeDataContainer> container_;
 
-    std::shared_ptr<MergedConfig> mergedConfig_;
+  std::shared_ptr<MergedConfig> mergedConfig_;
 
-    std::shared_mutex configMutex_;
+  std::shared_mutex configMutex_;
 
-    std::shared_mutex cacheMutex_;
+  std::shared_mutex cacheMutex_;
 
-    std::string pageUrl_;
+  std::string pageUrl_;
 
-    std::string prePageUrl_;
+  std::string prePageUrl_;
 
-    bool shouldCollectFull_ = true;
+  bool shouldCollectFull_ = true;
 
-    ACE_DISALLOW_COPY_AND_MOVE(NodeDataCache);
+  ACE_DISALLOW_COPY_AND_MOVE(NodeDataCache);
 };
 } // namespace OHOS::Ace::Recorder
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_RECORDER_DATA_CACHE_H

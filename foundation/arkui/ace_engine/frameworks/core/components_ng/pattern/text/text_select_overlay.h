@@ -26,79 +26,76 @@
 
 namespace OHOS::Ace::NG {
 class TextSelectOverlay : public BaseTextSelectOverlay {
-    DECLARE_ACE_TYPE(TextSelectOverlay, BaseTextSelectOverlay);
+  DECLARE_ACE_TYPE(TextSelectOverlay, BaseTextSelectOverlay);
 
 public:
-    explicit TextSelectOverlay(const WeakPtr<TextBase>& textBase) : BaseTextSelectOverlay(textBase) {}
-    ~TextSelectOverlay() = default;
+  explicit TextSelectOverlay(const WeakPtr<TextBase> &textBase)
+      : BaseTextSelectOverlay(textBase) {}
+  ~TextSelectOverlay() = default;
 
-    // override TextBaseSelectOverlay
-    bool PreProcessOverlay(const OverlayRequest& request) override;
-    bool CheckHandleVisible(const RectF& paintRect) override;
-    bool CheckAndAdjustHandle(RectF& paintRect);
-    bool CheckAndAdjustHandleWithContent(const RectF& contentRect, RectF& paintRect);
-    void OnResetTextSelection() override;
-    RectF GetFirstHandleLocalPaintRect() override;
-    RectF GetSecondHandleLocalPaintRect() override;
-    void OnAncestorNodeChanged(FrameNodeChangeInfoFlag flag) override;
+  // override TextBaseSelectOverlay
+  bool PreProcessOverlay(const OverlayRequest &request) override;
+  bool CheckHandleVisible(const RectF &paintRect) override;
+  bool CheckAndAdjustHandle(RectF &paintRect);
+  bool CheckAndAdjustHandleWithContent(const RectF &contentRect,
+                                       RectF &paintRect);
+  void OnResetTextSelection() override;
+  RectF GetFirstHandleLocalPaintRect() override;
+  RectF GetSecondHandleLocalPaintRect() override;
+  void OnAncestorNodeChanged(FrameNodeChangeInfoFlag flag) override;
 
-    // override SelectOverlayHolder
-    std::optional<SelectHandleInfo> GetFirstHandleInfo() override;
-    std::optional<SelectHandleInfo> GetSecondHandleInfo() override;
-    void OnUpdateMenuInfo(SelectMenuInfo& menuInfo, SelectOverlayDirtyFlag dirtyFlag) override;
-    void OnUpdateSelectOverlayInfo(SelectOverlayInfo& overlayInfo, int32_t requestCode) override;
-    RectF GetSelectArea() override;
-    void GetSelectAreaFromHandle(RectF& rect);
-    std::string GetSelectedText() override;
+  // override SelectOverlayHolder
+  std::optional<SelectHandleInfo> GetFirstHandleInfo() override;
+  std::optional<SelectHandleInfo> GetSecondHandleInfo() override;
+  void OnUpdateMenuInfo(SelectMenuInfo &menuInfo,
+                        SelectOverlayDirtyFlag dirtyFlag) override;
+  void OnUpdateSelectOverlayInfo(SelectOverlayInfo &overlayInfo,
+                                 int32_t requestCode) override;
+  RectF GetSelectArea() override;
+  void GetSelectAreaFromHandle(RectF &rect);
+  std::string GetSelectedText() override;
 
-    // override SelectOverlayCallback
-    void OnMenuItemAction(OptionMenuActionId id, OptionMenuType type) override;
-    void OnHandleMove(const RectF& rect, bool isFirst) override;
-    void OnHandleMoveDone(const RectF& rect, bool isFirst) override;
-    void OnCloseOverlay(OptionMenuType menuType, CloseReason reason, RefPtr<OverlayInfo> info = nullptr) override;
-    void OnHandleGlobalTouchEvent(SourceType sourceType, TouchType touchType) override;
-    void OnHandleLevelModeChanged(HandleLevelMode mode) override;
-    void OnHandleMoveStart(const GestureEvent& event, bool isFirst) override;
+  // override SelectOverlayCallback
+  void OnMenuItemAction(OptionMenuActionId id, OptionMenuType type) override;
+  void OnHandleMove(const RectF &rect, bool isFirst) override;
+  void OnHandleMoveDone(const RectF &rect, bool isFirst) override;
+  void OnCloseOverlay(OptionMenuType menuType, CloseReason reason,
+                      RefPtr<OverlayInfo> info = nullptr) override;
+  void OnHandleGlobalTouchEvent(SourceType sourceType,
+                                TouchType touchType) override;
+  void OnHandleLevelModeChanged(HandleLevelMode mode) override;
+  void OnHandleMoveStart(const GestureEvent &event, bool isFirst) override;
 
-    void UpdateHandleGlobalOffset()
-    {
-        HasRenderTransform();
-        handleGlobalOffset_ = GetPaintOffsetWithoutTransform();
-    }
+  void UpdateHandleGlobalOffset() {
+    HasRenderTransform();
+    handleGlobalOffset_ = GetPaintOffsetWithoutTransform();
+  }
 
-    const OffsetF& GetHandleGlobalOffset() const
-    {
-        return handleGlobalOffset_;
-    }
+  const OffsetF &GetHandleGlobalOffset() const { return handleGlobalOffset_; }
 
-    bool IsRegisterTouchCallback() override
-    {
-        return true;
-    }
-    void OnOverlayClick(const GestureEvent& event, bool isFirst) override;
+  bool IsRegisterTouchCallback() override { return true; }
+  void OnOverlayClick(const GestureEvent &event, bool isFirst) override;
 
 protected:
-    virtual void UpdateSelectorOnHandleMove(const OffsetF& handleOffset, bool isFirstHandle);
-    void UpdateTransformFlag() override
-    {
-        hasTransform_ = CheckHasTransformAttr();
-    }
-    bool IsClipHandleWithViewPort() override
-    {
-        return !HasRenderTransform();
-    }
-    void UpdateClipHandleViewPort(RectF& rect) override;
-    bool selectTextUseTopHandle = false;
+  virtual void UpdateSelectorOnHandleMove(const OffsetF &handleOffset,
+                                          bool isFirstHandle);
+  void UpdateTransformFlag() override {
+    hasTransform_ = CheckHasTransformAttr();
+  }
+  bool IsClipHandleWithViewPort() override { return !HasRenderTransform(); }
+  void UpdateClipHandleViewPort(RectF &rect) override;
+  bool selectTextUseTopHandle = false;
 
 private:
-    const RefPtr<ScrollablePattern> FindScrollableParent();
-    void TriggerScrollableParentToScroll(
-        const RefPtr<ScrollablePattern> scrollableParent, const GestureEvent& event, bool isStopAutoScroll);
-    OffsetF GetHotPaintOffset();
-    OffsetF handleGlobalOffset_;
-    bool isDraggingFirstHandle_ = true;
-    OffsetF hostPaintOffset_;
-    ACE_DISALLOW_COPY_AND_MOVE(TextSelectOverlay);
+  const RefPtr<ScrollablePattern> FindScrollableParent();
+  void TriggerScrollableParentToScroll(
+      const RefPtr<ScrollablePattern> scrollableParent,
+      const GestureEvent &event, bool isStopAutoScroll);
+  OffsetF GetHotPaintOffset();
+  OffsetF handleGlobalOffset_;
+  bool isDraggingFirstHandle_ = true;
+  OffsetF hostPaintOffset_;
+  ACE_DISALLOW_COPY_AND_MOVE(TextSelectOverlay);
 };
 
 } // namespace OHOS::Ace::NG

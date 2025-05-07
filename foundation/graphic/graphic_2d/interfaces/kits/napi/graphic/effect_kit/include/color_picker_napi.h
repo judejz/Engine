@@ -27,46 +27,52 @@ class PixelMap;
 namespace Rosen {
 class ColorPicker;
 enum class ImageType {
-    TYPE_UNKOWN = 100,
-    TYPE_PIXEL_MAP,
-    TYPE_IMAGE_SOURCE,
+  TYPE_UNKOWN = 100,
+  TYPE_PIXEL_MAP,
+  TYPE_IMAGE_SOURCE,
 };
 
 class ColorPickerNapi {
 public:
-    ColorPickerNapi();
-    ~ColorPickerNapi();
-    static napi_value Init(napi_env env, napi_value exports);
+  ColorPickerNapi();
+  ~ColorPickerNapi();
+  static napi_value Init(napi_env env, napi_value exports);
 
 private:
-    // methods constructor
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void* nativeObject, void* finalize);
+  // methods constructor
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *nativeObject, void *finalize);
 
-    // static mothod
-    static napi_value CreateColorPicker(napi_env env, napi_callback_info info);
-    static void CreateColorPickerFromPixelmapComplete(napi_env env, napi_status status, void *data);
-    static napi_value GetScaledPixelMap(napi_env env, napi_callback_info info);
-    static napi_value GetMainColor(napi_env env, napi_callback_info info);
-    static napi_value GetMainColorSync(napi_env env, napi_callback_info info);
-    static napi_value GetLargestProportionColor(napi_env env, napi_callback_info info);
-    static napi_value GetHighestSaturationColor(napi_env env, napi_callback_info info);
-    static napi_value GetGrayscaleMSD(napi_env env, napi_callback_info info);
-    static napi_value GetAverageColor(napi_env env, napi_callback_info info);
-    static napi_value IsBlackOrWhiteOrGrayColor(napi_env env, napi_callback_info info);
-    static napi_value GetTopProportionColors(napi_env env, napi_callback_info info);
-    static ImageType ParserArgumentType(napi_env env, napi_value argv);
+  // static mothod
+  static napi_value CreateColorPicker(napi_env env, napi_callback_info info);
+  static void CreateColorPickerFromPixelmapComplete(napi_env env,
+                                                    napi_status status,
+                                                    void *data);
+  static napi_value GetScaledPixelMap(napi_env env, napi_callback_info info);
+  static napi_value GetMainColor(napi_env env, napi_callback_info info);
+  static napi_value GetMainColorSync(napi_env env, napi_callback_info info);
+  static napi_value GetLargestProportionColor(napi_env env,
+                                              napi_callback_info info);
+  static napi_value GetHighestSaturationColor(napi_env env,
+                                              napi_callback_info info);
+  static napi_value GetGrayscaleMSD(napi_env env, napi_callback_info info);
+  static napi_value GetAverageColor(napi_env env, napi_callback_info info);
+  static napi_value IsBlackOrWhiteOrGrayColor(napi_env env,
+                                              napi_callback_info info);
+  static napi_value GetTopProportionColors(napi_env env,
+                                           napi_callback_info info);
+  static ImageType ParserArgumentType(napi_env env, napi_value argv);
 
-    // napi var
-    napi_env env_ = nullptr;
-    napi_ref wrapper_ = nullptr;
+  // napi var
+  napi_env env_ = nullptr;
+  napi_ref wrapper_ = nullptr;
 
-    // var for create ColorPicker
-    static thread_local napi_ref sConstructor_;
-    static thread_local std::shared_ptr<ColorPicker> sColorPicker_;
+  // var for create ColorPicker
+  static thread_local napi_ref sConstructor_;
+  static thread_local std::shared_ptr<ColorPicker> sColorPicker_;
 
-    // native var
-    std::shared_ptr<ColorPicker> nativeColorPicker_;
+  // native var
+  std::shared_ptr<ColorPicker> nativeColorPicker_;
 };
 } // namespace Rosen
 } // namespace OHOS

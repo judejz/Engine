@@ -21,13 +21,13 @@
 
 extern "C" {
 struct CJSliderCreate {
-    double value;
-    double min;
-    double max;
-    double step;
-    int32_t style;
-    int32_t direction;
-    bool reverse;
+  double value;
+  double min;
+  double max;
+  double step;
+  int32_t style;
+  int32_t direction;
+  bool reverse;
 };
 CJ_EXPORT void FfiOHOSAceFrameworkSliderCreate(CJSliderCreate value);
 CJ_EXPORT void FfiOHOSAceFrameworkSliderBlockColor(uint32_t color);
@@ -35,10 +35,12 @@ CJ_EXPORT void FfiOHOSAceFrameworkSliderTrackColor(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkSliderSelectedColor(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkSliderShowSteps(bool isShow);
 CJ_EXPORT void FfiOHOSAceFrameworkSliderShowTips(bool isShow);
-CJ_EXPORT void FfiOHOSAceFrameworkSliderTrackThickness(double value, int32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkSliderTrackThickness(double value,
+                                                       int32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkSliderMaxLabel(double value);
 CJ_EXPORT void FfiOHOSAceFrameworkSliderMinLabel(double value);
-CJ_EXPORT void FfiOHOSAceFrameworkSliderOnChange(void (*callback)(double value, int32_t mode));
+CJ_EXPORT void
+FfiOHOSAceFrameworkSliderOnChange(void (*callback)(double value, int32_t mode));
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_SLIDER_FFI_H

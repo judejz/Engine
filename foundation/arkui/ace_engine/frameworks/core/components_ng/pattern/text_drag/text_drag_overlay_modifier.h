@@ -30,75 +30,70 @@ class TextDragPattern;
 enum class DragAnimType { FLOATING, FLOATING_CANCEL, DEFAULT };
 
 class TextDragOverlayModifier : public OverlayModifier {
-    DECLARE_ACE_TYPE(TextDragOverlayModifier, OverlayModifier);
+  DECLARE_ACE_TYPE(TextDragOverlayModifier, OverlayModifier);
 
 public:
-    explicit TextDragOverlayModifier(const WeakPtr<OHOS::Ace::NG::Pattern>& pattern);
-    ~TextDragOverlayModifier() override = default;
+  explicit TextDragOverlayModifier(
+      const WeakPtr<OHOS::Ace::NG::Pattern> &pattern);
+  ~TextDragOverlayModifier() override = default;
 
-    virtual void StartFloatingAnimate()
-    {
-        isAnimating_ = true;
-        type_ = DragAnimType::FLOATING;
-        backgroundOffset_->Set(0);
-        AnimationOption option;
-        option.SetDuration(TEXT_ANIMATION_DURATION);
-        option.SetCurve(Curves::EASE_OUT);
-        option.SetDelay(0);
-        auto finishFuc = [weakModifier = WeakClaim(this)]() {
-        auto modifier = weakModifier.Upgrade();
-        CHECK_NULL_VOID(modifier);
-        modifier->SetAnimateFlag(false);
-        };
-        SetShadowOpacity(0.0);
-        option.SetOnFinishEvent(finishFuc);
-        auto propertyCallback = [weakModifier = WeakClaim(this)]() {
-            auto modifier = weakModifier.Upgrade();
-            CHECK_NULL_VOID(modifier);
-            modifier->SetBackgroundOffset(TEXT_DRAG_DEFAULT_OFFSET.ConvertToPx());
-            modifier->SetShadowOpacity(1.0);
-        };
-        AnimationUtils::Animate(option, propertyCallback, option.GetOnFinishEvent());
-    }
+  virtual void StartFloatingAnimate() {
+    isAnimating_ = true;
+    type_ = DragAnimType::FLOATING;
+    backgroundOffset_->Set(0);
+    AnimationOption option;
+    option.SetDuration(TEXT_ANIMATION_DURATION);
+    option.SetCurve(Curves::EASE_OUT);
+    option.SetDelay(0);
+    auto finishFuc = [weakModifier = WeakClaim(this)]() {
+      auto modifier = weakModifier.Upgrade();
+      CHECK_NULL_VOID(modifier);
+      modifier->SetAnimateFlag(false);
+    };
+    SetShadowOpacity(0.0);
+    option.SetOnFinishEvent(finishFuc);
+    auto propertyCallback = [weakModifier = WeakClaim(this)]() {
+      auto modifier = weakModifier.Upgrade();
+      CHECK_NULL_VOID(modifier);
+      modifier->SetBackgroundOffset(TEXT_DRAG_DEFAULT_OFFSET.ConvertToPx());
+      modifier->SetShadowOpacity(1.0);
+    };
+    AnimationUtils::Animate(option, propertyCallback,
+                            option.GetOnFinishEvent());
+  }
 
-    bool IsHandlesShow()
-    {
-        return isHandlesShow_;
-    }
+  bool IsHandlesShow() { return isHandlesShow_; }
 
-    void UpdateHandlesShowFlag(bool isHandlesShow)
-    {
-        isHandlesShow_ = isHandlesShow;
-    }
+  void UpdateHandlesShowFlag(bool isHandlesShow) {
+    isHandlesShow_ = isHandlesShow;
+  }
 
-    void SetAnimateFlag(bool isAnimate)
-    {
-        isAnimating_ = isAnimate;
-    }
+  void SetAnimateFlag(bool isAnimate) { isAnimating_ = isAnimate; }
 
-    void SetShadowOpacity(float opacity)
-    {
-        CHECK_NULL_VOID(shadowOpacity_);
-        shadowOpacity_->Set(opacity);
-    }
+  void SetShadowOpacity(float opacity) {
+    CHECK_NULL_VOID(shadowOpacity_);
+    shadowOpacity_->Set(opacity);
+  }
 
-    void PaintBackground(const RSPath& path, RSCanvas& canvas, RefPtr<TextDragPattern> textDragPattern);
-    void PaintShadow(const RSPath& path, const Shadow& shadow, RSCanvas& canvas);
-    void onDraw(DrawingContext& context) override;
-    void SetBackgroundOffset(float offset);
-    void SetSelectedBackgroundOpacity(float opacity);
+  void PaintBackground(const RSPath &path, RSCanvas &canvas,
+                       RefPtr<TextDragPattern> textDragPattern);
+  void PaintShadow(const RSPath &path, const Shadow &shadow, RSCanvas &canvas);
+  void onDraw(DrawingContext &context) override;
+  void SetBackgroundOffset(float offset);
+  void SetSelectedBackgroundOpacity(float opacity);
 
 protected:
-    WeakPtr<Pattern> pattern_;
-    bool isAnimating_ = false;
-    bool isHandlesShow_ = false;
-    RefPtr<AnimatablePropertyFloat> backgroundOffset_;
-    RefPtr<AnimatablePropertyFloat> selectedBackgroundOpacity_;
-private:
-    DragAnimType type_ = DragAnimType::DEFAULT;
-    RefPtr<AnimatablePropertyFloat> shadowOpacity_;
+  WeakPtr<Pattern> pattern_;
+  bool isAnimating_ = false;
+  bool isHandlesShow_ = false;
+  RefPtr<AnimatablePropertyFloat> backgroundOffset_;
+  RefPtr<AnimatablePropertyFloat> selectedBackgroundOpacity_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(TextDragOverlayModifier);
+private:
+  DragAnimType type_ = DragAnimType::DEFAULT;
+  RefPtr<AnimatablePropertyFloat> shadowOpacity_;
+
+  ACE_DISALLOW_COPY_AND_MOVE(TextDragOverlayModifier);
 };
 } // namespace OHOS::Ace::NG
 

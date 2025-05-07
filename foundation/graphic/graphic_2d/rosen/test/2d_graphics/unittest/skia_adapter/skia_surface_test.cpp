@@ -13,13 +13,13 @@
  * limitations under the License.
  */
 
-#include <memory>
-#include "gtest/gtest.h"
 #include "effect/color_space.h"
 #include "image/gpu_context.h"
 #include "skia_adapter/skia_canvas.h"
 #include "skia_adapter/skia_gpu_context.h"
 #include "skia_adapter/skia_surface.h"
+#include "gtest/gtest.h"
+#include <memory>
 
 using namespace testing;
 using namespace testing::ext;
@@ -29,10 +29,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaSurfaceTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaSurfaceTest::SetUpTestCase() {}
@@ -47,28 +47,28 @@ void SkiaSurfaceTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaSurfaceTest, Bind001, TestSize.Level1)
-{
-    auto surface = std::make_unique<SkiaSurface>();
-    ASSERT_TRUE(surface != nullptr);
-    surface->FlushAndSubmit(true);
-    Bitmap bitmap;
-    BitmapFormat bitmapFormat { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
-    bitmap.Build(100, 100, bitmapFormat); // 100: width, height
-    ASSERT_TRUE(surface->Bind(bitmap));
+HWTEST_F(SkiaSurfaceTest, Bind001, TestSize.Level1) {
+  auto surface = std::make_unique<SkiaSurface>();
+  ASSERT_TRUE(surface != nullptr);
+  surface->FlushAndSubmit(true);
+  Bitmap bitmap;
+  BitmapFormat bitmapFormat{COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+  bitmap.Build(100, 100, bitmapFormat); // 100: width, height
+  ASSERT_TRUE(surface->Bind(bitmap));
 
-    auto image = surface->GetImageSnapshot();
-    GPUContext context;
+  auto image = surface->GetImageSnapshot();
+  GPUContext context;
 #ifdef NEW_SKIA
-    GrMockOptions options;
-    context.GetImpl<SkiaGPUContext>()->SetGrContext(GrDirectContext::MakeMock(&options));
+  GrMockOptions options;
+  context.GetImpl<SkiaGPUContext>()->SetGrContext(
+      GrDirectContext::MakeMock(&options));
 #endif
-    Bitmap bitmap2;
-    bitmap2.Build(10, 10, bitmapFormat); // 10: width, height
-    image->BuildFromBitmap(context, bitmap2);
-    auto surface2 = std::make_unique<SkiaSurface>();
-    ASSERT_TRUE(surface2 != nullptr);
-    ASSERT_TRUE(!surface2->Bind(*image));
+  Bitmap bitmap2;
+  bitmap2.Build(10, 10, bitmapFormat); // 10: width, height
+  image->BuildFromBitmap(context, bitmap2);
+  auto surface2 = std::make_unique<SkiaSurface>();
+  ASSERT_TRUE(surface2 != nullptr);
+  ASSERT_TRUE(!surface2->Bind(*image));
 }
 
 #ifdef RS_ENABLE_VK
@@ -78,21 +78,23 @@ HWTEST_F(SkiaSurfaceTest, Bind001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaSurfaceTest, MakeFromBackendRenderTarget001, TestSize.Level1)
-{
-    auto skiaCanvas = std::make_shared<SkiaCanvas>();
-    ASSERT_TRUE(skiaCanvas != nullptr);
-    skiaCanvas->ImportSkCanvas(nullptr);
-    auto gpuContext = skiaCanvas->GetGPUContext();
-    TextureInfo info;
-    info.SetWidth(10);
-    auto colorSpace = std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::NO_TYPE);
-    auto surface1 = SkiaSurface::MakeFromBackendRenderTarget(gpuContext.get(), info, TextureOrigin::TOP_LEFT,
-        ColorType::COLORTYPE_RGBA_8888, colorSpace, nullptr, nullptr);
-    auto surface2 = SkiaSurface::MakeFromBackendRenderTarget(gpuContext.get(), info, TextureOrigin::TOP_LEFT,
-        ColorType::COLORTYPE_RGBA_8888, nullptr, nullptr, nullptr);
-    ASSERT_TRUE(surface1 == nullptr);
-    ASSERT_TRUE(surface2 == nullptr);
+HWTEST_F(SkiaSurfaceTest, MakeFromBackendRenderTarget001, TestSize.Level1) {
+  auto skiaCanvas = std::make_shared<SkiaCanvas>();
+  ASSERT_TRUE(skiaCanvas != nullptr);
+  skiaCanvas->ImportSkCanvas(nullptr);
+  auto gpuContext = skiaCanvas->GetGPUContext();
+  TextureInfo info;
+  info.SetWidth(10);
+  auto colorSpace =
+      std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::NO_TYPE);
+  auto surface1 = SkiaSurface::MakeFromBackendRenderTarget(
+      gpuContext.get(), info, TextureOrigin::TOP_LEFT,
+      ColorType::COLORTYPE_RGBA_8888, colorSpace, nullptr, nullptr);
+  auto surface2 = SkiaSurface::MakeFromBackendRenderTarget(
+      gpuContext.get(), info, TextureOrigin::TOP_LEFT,
+      ColorType::COLORTYPE_RGBA_8888, nullptr, nullptr, nullptr);
+  ASSERT_TRUE(surface1 == nullptr);
+  ASSERT_TRUE(surface2 == nullptr);
 }
 
 /**
@@ -101,20 +103,21 @@ HWTEST_F(SkiaSurfaceTest, MakeFromBackendRenderTarget001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaSurfaceTest, MakeFromBackendTexture001, TestSize.Level1)
-{
-    auto skiaCanvas = std::make_shared<SkiaCanvas>();
-    ASSERT_TRUE(skiaCanvas != nullptr);
-    skiaCanvas->ImportSkCanvas(nullptr);
-    auto gpuContext = skiaCanvas->GetGPUContext();
-    TextureInfo info;
-    info.SetWidth(10);
-    auto surface = SkiaSurface::MakeFromBackendTexture(nullptr, info, TextureOrigin::TOP_LEFT, 1,
-        ColorType::COLORTYPE_RGBA_8888, nullptr, nullptr, nullptr);
-    ASSERT_TRUE(surface == nullptr);
-    auto surface = SkiaSurface::MakeFromBackendTexture(gpuContext.get(), info, TextureOrigin::TOP_LEFT, 1,
-        ColorType::COLORTYPE_RGBA_8888, nullptr, nullptr, nullptr);
-    ASSERT_TRUE(surface == nullptr);
+HWTEST_F(SkiaSurfaceTest, MakeFromBackendTexture001, TestSize.Level1) {
+  auto skiaCanvas = std::make_shared<SkiaCanvas>();
+  ASSERT_TRUE(skiaCanvas != nullptr);
+  skiaCanvas->ImportSkCanvas(nullptr);
+  auto gpuContext = skiaCanvas->GetGPUContext();
+  TextureInfo info;
+  info.SetWidth(10);
+  auto surface = SkiaSurface::MakeFromBackendTexture(
+      nullptr, info, TextureOrigin::TOP_LEFT, 1, ColorType::COLORTYPE_RGBA_8888,
+      nullptr, nullptr, nullptr);
+  ASSERT_TRUE(surface == nullptr);
+  auto surface = SkiaSurface::MakeFromBackendTexture(
+      gpuContext.get(), info, TextureOrigin::TOP_LEFT, 1,
+      ColorType::COLORTYPE_RGBA_8888, nullptr, nullptr, nullptr);
+  ASSERT_TRUE(surface == nullptr);
 }
 
 /**
@@ -123,17 +126,16 @@ HWTEST_F(SkiaSurfaceTest, MakeFromBackendTexture001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaSurfaceTest, Wait001, TestSize.Level1)
-{
-    auto surface = std::make_unique<SkiaSurface>();
-    ASSERT_TRUE(surface != nullptr);
-    VkSemaphore semaphore;
-    surface->Wait(5, semaphore); // 5: time
-    Bitmap bitmap;
-    BitmapFormat bitmapFormat { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
-    bitmap.Build(10, 10, bitmapFormat); // 10: width, height
-    ASSERT_TRUE(surface->Bind(bitmap));
-    surface->Wait(1000, semaphore);
+HWTEST_F(SkiaSurfaceTest, Wait001, TestSize.Level1) {
+  auto surface = std::make_unique<SkiaSurface>();
+  ASSERT_TRUE(surface != nullptr);
+  VkSemaphore semaphore;
+  surface->Wait(5, semaphore); // 5: time
+  Bitmap bitmap;
+  BitmapFormat bitmapFormat{COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+  bitmap.Build(10, 10, bitmapFormat); // 10: width, height
+  ASSERT_TRUE(surface->Bind(bitmap));
+  surface->Wait(1000, semaphore);
 }
 
 /**
@@ -142,12 +144,11 @@ HWTEST_F(SkiaSurfaceTest, Wait001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaSurfaceTest, SetDrawingArea001, TestSize.Level1)
-{
-    auto surface = std::make_unique<SkiaSurface>();
-    ASSERT_TRUE(surface != nullptr);
-    const std::vector<RectI>& rects;
-    surface->SetDrawingArea(rects);
+HWTEST_F(SkiaSurfaceTest, SetDrawingArea001, TestSize.Level1) {
+  auto surface = std::make_unique<SkiaSurface>();
+  ASSERT_TRUE(surface != nullptr);
+  const std::vector<RectI> &rects;
+  surface->SetDrawingArea(rects);
 }
 
 /**
@@ -156,11 +157,10 @@ HWTEST_F(SkiaSurfaceTest, SetDrawingArea001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaSurfaceTest, ClearDrawingArea001, TestSize.Level1)
-{
-    auto surface = std::make_unique<SkiaSurface>();
-    ASSERT_TRUE(surface != nullptr);
-    surface->ClearDrawingArea();
+HWTEST_F(SkiaSurfaceTest, ClearDrawingArea001, TestSize.Level1) {
+  auto surface = std::make_unique<SkiaSurface>();
+  ASSERT_TRUE(surface != nullptr);
+  surface->ClearDrawingArea();
 }
 #endif
 #endif
@@ -171,17 +171,17 @@ HWTEST_F(SkiaSurfaceTest, ClearDrawingArea001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaSurfaceTest, MakeRenderTarget001, TestSize.Level1)
-{
-    auto skiaCanvas = std::make_shared<SkiaCanvas>();
-    ASSERT_TRUE(skiaCanvas != nullptr);
-    skiaCanvas->ImportSkCanvas(nullptr);
-    auto gpuContext = skiaCanvas->GetGPUContext();
-    ImageInfo imageInfo;
-    auto surface1 = SkiaSurface::MakeRenderTarget(gpuContext.get(), true, imageInfo);
-    auto surface2 = SkiaSurface::MakeRenderTarget(nullptr, true, imageInfo);
-    ASSERT_TRUE(surface1 == nullptr);
-    ASSERT_TRUE(surface2 == nullptr);
+HWTEST_F(SkiaSurfaceTest, MakeRenderTarget001, TestSize.Level1) {
+  auto skiaCanvas = std::make_shared<SkiaCanvas>();
+  ASSERT_TRUE(skiaCanvas != nullptr);
+  skiaCanvas->ImportSkCanvas(nullptr);
+  auto gpuContext = skiaCanvas->GetGPUContext();
+  ImageInfo imageInfo;
+  auto surface1 =
+      SkiaSurface::MakeRenderTarget(gpuContext.get(), true, imageInfo);
+  auto surface2 = SkiaSurface::MakeRenderTarget(nullptr, true, imageInfo);
+  ASSERT_TRUE(surface1 == nullptr);
+  ASSERT_TRUE(surface2 == nullptr);
 }
 
 /**
@@ -190,11 +190,11 @@ HWTEST_F(SkiaSurfaceTest, MakeRenderTarget001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaSurfaceTest, MakeRaster001, TestSize.Level1)
-{
-    ImageInfo info{-1, -1, ColorType::COLORTYPE_ALPHA_8, AlphaType::ALPHATYPE_OPAQUE};
-    auto surface = SkiaSurface::MakeRaster(info);
-    ASSERT_TRUE(surface == nullptr);
+HWTEST_F(SkiaSurfaceTest, MakeRaster001, TestSize.Level1) {
+  ImageInfo info{-1, -1, ColorType::COLORTYPE_ALPHA_8,
+                 AlphaType::ALPHATYPE_OPAQUE};
+  auto surface = SkiaSurface::MakeRaster(info);
+  ASSERT_TRUE(surface == nullptr);
 }
 
 /**
@@ -203,12 +203,12 @@ HWTEST_F(SkiaSurfaceTest, MakeRaster001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaSurfaceTest, MakeRasterN32Premul001, TestSize.Level1)
-{
-    auto surface = SkiaSurface::MakeRasterN32Premul(800, 800); // 800: width, height
-    ASSERT_TRUE(surface != nullptr);
-    auto surface2 = SkiaSurface::MakeRasterN32Premul(-1, -1); // -1: width, height
-    ASSERT_TRUE(surface2 == nullptr);
+HWTEST_F(SkiaSurfaceTest, MakeRasterN32Premul001, TestSize.Level1) {
+  auto surface =
+      SkiaSurface::MakeRasterN32Premul(800, 800); // 800: width, height
+  ASSERT_TRUE(surface != nullptr);
+  auto surface2 = SkiaSurface::MakeRasterN32Premul(-1, -1); // -1: width, height
+  ASSERT_TRUE(surface2 == nullptr);
 }
 
 /**
@@ -217,12 +217,11 @@ HWTEST_F(SkiaSurfaceTest, MakeRasterN32Premul001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaSurfaceTest, MakeSurface001, TestSize.Level1)
-{
-    auto surface = std::make_unique<SkiaSurface>();
-    ASSERT_TRUE(surface != nullptr);
-    auto surface2 = surface->MakeSurface(800, 800); // 800: width, height
-    ASSERT_TRUE(surface2 == nullptr);
+HWTEST_F(SkiaSurfaceTest, MakeSurface001, TestSize.Level1) {
+  auto surface = std::make_unique<SkiaSurface>();
+  ASSERT_TRUE(surface != nullptr);
+  auto surface2 = surface->MakeSurface(800, 800); // 800: width, height
+  ASSERT_TRUE(surface2 == nullptr);
 }
 
 /**
@@ -231,10 +230,9 @@ HWTEST_F(SkiaSurfaceTest, MakeSurface001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaSurfaceTest, GetSkSurface001, TestSize.Level1)
-{
-    auto surface = std::make_unique<SkiaSurface>();
-    ASSERT_TRUE(surface->GetSkSurface() == nullptr);
+HWTEST_F(SkiaSurfaceTest, GetSkSurface001, TestSize.Level1) {
+  auto surface = std::make_unique<SkiaSurface>();
+  ASSERT_TRUE(surface->GetSkSurface() == nullptr);
 }
 
 /**
@@ -243,16 +241,15 @@ HWTEST_F(SkiaSurfaceTest, GetSkSurface001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaSurfaceTest, FlushAndSubmit001, TestSize.Level1)
-{
-    auto surface = std::make_unique<SkiaSurface>();
-    ASSERT_TRUE(surface != nullptr);
-    surface->FlushAndSubmit(false);
-    Bitmap bitmap;
-    BitmapFormat bitmapFormat { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
-    bitmap.Build(10, 10, bitmapFormat); // 10: width, height
-    ASSERT_TRUE(surface->Bind(bitmap));
-    surface->FlushAndSubmit(true);
+HWTEST_F(SkiaSurfaceTest, FlushAndSubmit001, TestSize.Level1) {
+  auto surface = std::make_unique<SkiaSurface>();
+  ASSERT_TRUE(surface != nullptr);
+  surface->FlushAndSubmit(false);
+  Bitmap bitmap;
+  BitmapFormat bitmapFormat{COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+  bitmap.Build(10, 10, bitmapFormat); // 10: width, height
+  ASSERT_TRUE(surface->Bind(bitmap));
+  surface->FlushAndSubmit(true);
 }
 
 /**
@@ -261,11 +258,10 @@ HWTEST_F(SkiaSurfaceTest, FlushAndSubmit001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaSurfaceTest, Flush001, TestSize.Level1)
-{
-    auto surface = std::make_unique<SkiaSurface>();
-    ASSERT_TRUE(surface != nullptr);
-    surface->Flush(nullptr);
+HWTEST_F(SkiaSurfaceTest, Flush001, TestSize.Level1) {
+  auto surface = std::make_unique<SkiaSurface>();
+  ASSERT_TRUE(surface != nullptr);
+  surface->Flush(nullptr);
 }
 
 /**
@@ -274,11 +270,10 @@ HWTEST_F(SkiaSurfaceTest, Flush001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaSurfaceTest, Width001, TestSize.Level1)
-{
-    auto sf = SkiaSurface::MakeRasterN32Premul(800, 800); // 800: width, height
-    ASSERT_TRUE(sf != nullptr);
-    ASSERT_TRUE(sf->Width() == 800);
+HWTEST_F(SkiaSurfaceTest, Width001, TestSize.Level1) {
+  auto sf = SkiaSurface::MakeRasterN32Premul(800, 800); // 800: width, height
+  ASSERT_TRUE(sf != nullptr);
+  ASSERT_TRUE(sf->Width() == 800);
 }
 
 /**
@@ -287,11 +282,10 @@ HWTEST_F(SkiaSurfaceTest, Width001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaSurfaceTest, Height001, TestSize.Level1)
-{
-    auto sf = SkiaSurface::MakeRasterN32Premul(800, 800); // 800: width, height
-    ASSERT_TRUE(sf != nullptr);
-    ASSERT_TRUE(sf->Height() == 800);
+HWTEST_F(SkiaSurfaceTest, Height001, TestSize.Level1) {
+  auto sf = SkiaSurface::MakeRasterN32Premul(800, 800); // 800: width, height
+  ASSERT_TRUE(sf != nullptr);
+  ASSERT_TRUE(sf->Height() == 800);
 }
 
 /**
@@ -300,13 +294,12 @@ HWTEST_F(SkiaSurfaceTest, Height001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaSurfaceTest, GetCanvas001, TestSize.Level1)
-{
-    sk_sp<SkSurface> skSurface = SkSurface::MakeRasterN32Premul(100, 100);
-    SkiaSurface skiaSurface;
-    skiaSurface.SetSkSurface(skSurface);
-    auto canvas = skiaSurface.GetCanvas();
-    ASSERT_TRUE(canvas != nullptr);
+HWTEST_F(SkiaSurfaceTest, GetCanvas001, TestSize.Level1) {
+  sk_sp<SkSurface> skSurface = SkSurface::MakeRasterN32Premul(100, 100);
+  SkiaSurface skiaSurface;
+  skiaSurface.SetSkSurface(skSurface);
+  auto canvas = skiaSurface.GetCanvas();
+  ASSERT_TRUE(canvas != nullptr);
 }
 
 /**
@@ -315,13 +308,12 @@ HWTEST_F(SkiaSurfaceTest, GetCanvas001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaSurfaceTest, GetImageSnapshot001, TestSize.Level1)
-{
-    sk_sp<SkSurface> skSurface = SkSurface::MakeRasterN32Premul(100, 100);
-    SkiaSurface skiaSurface;
-    skiaSurface.SetSkSurface(skSurface);
-    auto snapshot = skiaSurface.GetImageSnapshot();
-    ASSERT_TRUE(snapshot != nullptr);
+HWTEST_F(SkiaSurfaceTest, GetImageSnapshot001, TestSize.Level1) {
+  sk_sp<SkSurface> skSurface = SkSurface::MakeRasterN32Premul(100, 100);
+  SkiaSurface skiaSurface;
+  skiaSurface.SetSkSurface(skSurface);
+  auto snapshot = skiaSurface.GetImageSnapshot();
+  ASSERT_TRUE(snapshot != nullptr);
 }
 
 /**
@@ -330,18 +322,17 @@ HWTEST_F(SkiaSurfaceTest, GetImageSnapshot001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaSurfaceTest, GetImageSnapshot002, TestSize.Level1)
-{
-    sk_sp<SkSurface> skSurface = SkSurface::MakeRasterN32Premul(100, 100);
-    SkiaSurface skiaSurface;
-    ImageInfo imageInfo;
-    imageInfo.SetWidth(100);
-    imageInfo.SetHeight(200);
-    RectI rectI;
-    rectI = imageInfo.GetBound();
-    skiaSurface.SetSkSurface(skSurface);
-    auto snapshot = skiaSurface.GetImageSnapshot(rectI);
-    ASSERT_TRUE(snapshot != nullptr);
+HWTEST_F(SkiaSurfaceTest, GetImageSnapshot002, TestSize.Level1) {
+  sk_sp<SkSurface> skSurface = SkSurface::MakeRasterN32Premul(100, 100);
+  SkiaSurface skiaSurface;
+  ImageInfo imageInfo;
+  imageInfo.SetWidth(100);
+  imageInfo.SetHeight(200);
+  RectI rectI;
+  rectI = imageInfo.GetBound();
+  skiaSurface.SetSkSurface(skSurface);
+  auto snapshot = skiaSurface.GetImageSnapshot(rectI);
+  ASSERT_TRUE(snapshot != nullptr);
 }
 
 /**
@@ -350,12 +341,11 @@ HWTEST_F(SkiaSurfaceTest, GetImageSnapshot002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaSurfaceTest, SetSkSurface001, TestSize.Level1)
-{
-    sk_sp<SkSurface> skSurface = SkSurface::MakeRasterN32Premul(100, 100);
-    SkiaSurface skiaSurface;
-    skiaSurface.SetSkSurface(skSurface);
-    ASSERT_TRUE(skSurface == skiaSurface.GetSkSurface());
+HWTEST_F(SkiaSurfaceTest, SetSkSurface001, TestSize.Level1) {
+  sk_sp<SkSurface> skSurface = SkSurface::MakeRasterN32Premul(100, 100);
+  SkiaSurface skiaSurface;
+  skiaSurface.SetSkSurface(skSurface);
+  ASSERT_TRUE(skSurface == skiaSurface.GetSkSurface());
 }
 } // namespace Drawing
 } // namespace Rosen

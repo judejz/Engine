@@ -32,11 +32,12 @@ using namespace testing::ext;
 
 class DataReceiverTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
-    static inline std::shared_ptr<DataReceiver> instance_ = std::make_shared<DataReceiver>(TEST_SOCKET, TEST_FORMAT);
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
+  static inline std::shared_ptr<DataReceiver> instance_ =
+      std::make_shared<DataReceiver>(TEST_SOCKET, TEST_FORMAT);
 };
 
 void DataReceiverTest::SetUpTestCase() {}
@@ -47,42 +48,40 @@ void DataReceiverTest::SetUp() {}
 
 void DataReceiverTest::TearDown() {}
 
-HWTEST_F(DataReceiverTest, SocketErrorTest001, TestSize.Level1)
-{
-    int32_t testSocket = -1;
-    std::unique_ptr<DataReceiver> receiver = std::make_unique<DataReceiver>(testSocket, TEST_FORMAT);
-    ASSERT_NE(receiver, nullptr);
+HWTEST_F(DataReceiverTest, SocketErrorTest001, TestSize.Level1) {
+  int32_t testSocket = -1;
+  std::unique_ptr<DataReceiver> receiver =
+      std::make_unique<DataReceiver>(testSocket, TEST_FORMAT);
+  ASSERT_NE(receiver, nullptr);
 }
 
-HWTEST_F(DataReceiverTest, FormatErrorTest002, TestSize.Level1)
-{
-    int32_t testFormat = 6;
-    std::unique_ptr<DataReceiver> receiver = std::make_unique<DataReceiver>(TEST_SOCKET, testFormat);
-    ASSERT_NE(receiver, nullptr);
+HWTEST_F(DataReceiverTest, FormatErrorTest002, TestSize.Level1) {
+  int32_t testFormat = 6;
+  std::unique_ptr<DataReceiver> receiver =
+      std::make_unique<DataReceiver>(TEST_SOCKET, testFormat);
+  ASSERT_NE(receiver, nullptr);
 }
 
-HWTEST_F(DataReceiverTest, StartTest001, TestSize.Level1)
-{
-    DataReceiver::EventCallback callback = [](std::shared_ptr<NetsysEventMessage> msg) { (void)msg; };
-    instance_->RegisterCallback(callback);
+HWTEST_F(DataReceiverTest, StartTest001, TestSize.Level1) {
+  DataReceiver::EventCallback callback =
+      [](std::shared_ptr<NetsysEventMessage> msg) { (void)msg; };
+  instance_->RegisterCallback(callback);
 
-    int32_t ret = instance_->Start();
-    EXPECT_EQ(ret, NetlinkResult::OK);
+  int32_t ret = instance_->Start();
+  EXPECT_EQ(ret, NetlinkResult::OK);
 }
 
-HWTEST_F(DataReceiverTest, StopTest001, TestSize.Level1)
-{
-    int32_t ret = instance_->Stop();
-    EXPECT_EQ(ret, NetlinkResult::OK);
+HWTEST_F(DataReceiverTest, StopTest001, TestSize.Level1) {
+  int32_t ret = instance_->Stop();
+  EXPECT_EQ(ret, NetlinkResult::OK);
 }
 
-HWTEST_F(DataReceiverTest, DataReceiverBranchTest001, TestSize.Level1)
-{
-    int32_t socket = 0;
-    instance_->StartReceive(socket);
-    uid_t uid = 0;
-    ssize_t count = instance_->ReceiveMessage(true, uid);
-    EXPECT_LE(count, 0);
+HWTEST_F(DataReceiverTest, DataReceiverBranchTest001, TestSize.Level1) {
+  int32_t socket = 0;
+  instance_->StartReceive(socket);
+  uid_t uid = 0;
+  ssize_t count = instance_->ReceiveMessage(true, uid);
+  EXPECT_LE(count, 0);
 }
 } // namespace nmd
 } // namespace OHOS

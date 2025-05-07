@@ -19,9 +19,8 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> FocusAnimationComponent::CreateRenderNode()
-{
-    return RenderFocusAnimation::Create();
+RefPtr<RenderNode> FocusAnimationComponent::CreateRenderNode() {
+  return RenderFocusAnimation::Create();
 }
 
 } // namespace OHOS::Ace

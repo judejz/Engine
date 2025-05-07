@@ -22,95 +22,92 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderWeb::Update(const RefPtr<Component>& component)
-{
-    RenderWeb::Update(component);
+void RosenRenderWeb::Update(const RefPtr<Component> &component) {
+  RenderWeb::Update(component);
 
-    if (GetRSNode()) {
-        GetRSNode()->SetBackgroundColor(Color::WHITE.GetValue());
-    }
+  if (GetRSNode()) {
+    GetRSNode()->SetBackgroundColor(Color::WHITE.GetValue());
+  }
 }
 
-void RosenRenderWeb::PerformLayout()
-{
-    RenderWeb::PerformLayout();
-}
+void RosenRenderWeb::PerformLayout() { RenderWeb::PerformLayout(); }
 
 void RosenRenderWeb::DumpTree(int32_t depth) {}
 
 #ifdef OHOS_STANDARD_SYSTEM
-void RosenRenderWeb::OnAttachContext()
-{
-    auto pipelineContext = context_.Upgrade();
-    if (!pipelineContext) {
-        return;
+void RosenRenderWeb::OnAttachContext() {
+  auto pipelineContext = context_.Upgrade();
+  if (!pipelineContext) {
+    return;
+  }
+  if (delegate_) {
+    CreateDragDropRecognizer(context_);
+    if (!isEnhanceSurface_) {
+      auto surface = GetSurface();
+      delegate_->SetSurface(surface);
+    } else {
+      drawSize_ = Size(1, 1);
+      delegate_->SetDrawSize(drawSize_);
     }
-    if (delegate_) {
-        CreateDragDropRecognizer(context_);
-        if (!isEnhanceSurface_) {
-            auto surface = GetSurface();
-            delegate_->SetSurface(surface);
-        } else {
-            drawSize_ = Size(1, 1);
-            delegate_->SetDrawSize(drawSize_);
-        }
-        delegate_->SetEnhanceSurfaceFlag(isEnhanceSurface_);
-        delegate_->InitOHOSWeb(context_);
-    }
+    delegate_->SetEnhanceSurfaceFlag(isEnhanceSurface_);
+    delegate_->InitOHOSWeb(context_);
+  }
 }
 
-void RosenRenderWeb::Paint(RenderContext& context, const Offset& offset)
-{
-    drawSize_ = Size(GetLayoutParam().GetMaxSize().Width(), GetLayoutParam().GetMaxSize().Height());
-    drawSizeCache_ = drawSize_;
-    if (drawSize_.Width() == Size::INFINITE_SIZE || drawSize_.Height() == Size::INFINITE_SIZE ||
-        drawSize_.Width() == 0 || drawSize_.Height() == 0) {
-        return;
+void RosenRenderWeb::Paint(RenderContext &context, const Offset &offset) {
+  drawSize_ = Size(GetLayoutParam().GetMaxSize().Width(),
+                   GetLayoutParam().GetMaxSize().Height());
+  drawSizeCache_ = drawSize_;
+  if (drawSize_.Width() == Size::INFINITE_SIZE ||
+      drawSize_.Height() == Size::INFINITE_SIZE || drawSize_.Width() == 0 ||
+      drawSize_.Height() == 0) {
+    return;
+  }
+  if (delegate_) {
+    delegate_->SetBoundsOrResize(drawSize_, GetGlobalOffset());
+    if (!isUrlLoaded_) {
+      if (!delegate_->LoadDataWithRichText()) {
+        delegate_->LoadUrl();
+      }
+      isUrlLoaded_ = true;
     }
-    if (delegate_) {
-        delegate_->SetBoundsOrResize(drawSize_, GetGlobalOffset());
-        if (!isUrlLoaded_) {
-            if (!delegate_->LoadDataWithRichText()) {
-                delegate_->LoadUrl();
-            }
-            isUrlLoaded_ = true;
-        }
-    }
-    SyncGeometryProperties();
-    Offset globalOffset = GetGlobalOffset();
-    if (globalOffset_ != globalOffset) {
-        OnGlobalPositionChanged();
-    }
-    globalOffset_ = globalOffset;
-    RenderNode::Paint(context, offset);
+  }
+  SyncGeometryProperties();
+  Offset globalOffset = GetGlobalOffset();
+  if (globalOffset_ != globalOffset) {
+    OnGlobalPositionChanged();
+  }
+  globalOffset_ = globalOffset;
+  RenderNode::Paint(context, offset);
 }
 
-void RosenRenderWeb::SyncGeometryProperties()
-{
-    if (!IsTailRenderNode()) {
-        return;
-    }
-    auto rsNode = GetRSNode();
-    if (rsNode == nullptr) {
-        return;
-    }
-    Offset paintOffset = GetPaintOffset();
-    rsNode->SetBounds(paintOffset.GetX(), paintOffset.GetY(), drawSize_.Width(), drawSize_.Height());
+void RosenRenderWeb::SyncGeometryProperties() {
+  if (!IsTailRenderNode()) {
+    return;
+  }
+  auto rsNode = GetRSNode();
+  if (rsNode == nullptr) {
+    return;
+  }
+  Offset paintOffset = GetPaintOffset();
+  rsNode->SetBounds(paintOffset.GetX(), paintOffset.GetY(), drawSize_.Width(),
+                    drawSize_.Height());
 }
 
-std::shared_ptr<RSNode> RosenRenderWeb::CreateRSNode() const
-{
-    struct OHOS::Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = "RosenRenderWeb" };
-    return OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, false);
+std::shared_ptr<RSNode> RosenRenderWeb::CreateRSNode() const {
+  struct OHOS::Rosen::RSSurfaceNodeConfig surfaceNodeConfig = {
+      .SurfaceNodeName = "RosenRenderWeb"};
+  return OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, false);
 }
 
-OHOS::sptr<OHOS::Surface> RosenRenderWeb::GetSurface()
-{
-    auto surfaceNode = OHOS::Rosen::RSBaseNode::ReinterpretCast<OHOS::Rosen::RSSurfaceNode>(GetRSNode());
-    if (surfaceNode != nullptr) {
-        return surfaceNode->GetSurface();
-    }
-    return nullptr;
+OHOS::sptr<OHOS::Surface> RosenRenderWeb::GetSurface() {
+  auto surfaceNode =
+      OHOS::Rosen::RSBaseNode::ReinterpretCast<OHOS::Rosen::RSSurfaceNode>(
+          GetRSNode());
+  if (surfaceNode != nullptr) {
+    return surfaceNode->GetSurface();
+  }
+  return nullptr;
 }
 #endif
 } // namespace OHOS::Ace

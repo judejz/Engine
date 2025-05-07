@@ -25,18 +25,18 @@ namespace OHOS {
 namespace Rosen {
 class NExporter {
 public:
-    NExporter() : exports_(nullptr, nullptr) {};
+  NExporter() : exports_(nullptr, nullptr){};
 
-    virtual ~NExporter() = default;
+  virtual ~NExporter() = default;
 
-    NExporter(napi_env env, napi_value exports) : exports_(env, exports) {};
+  NExporter(napi_env env, napi_value exports) : exports_(env, exports){};
 
-    virtual bool Export(napi_env env, napi_value exports) = 0;
+  virtual bool Export(napi_env env, napi_value exports) = 0;
 
-    virtual std::string GetClassName() = 0;
+  virtual std::string GetClassName() = 0;
 
 protected:
-    NVal exports_;
+  NVal exports_;
 };
 } // namespace Rosen
 } // namespace OHOS

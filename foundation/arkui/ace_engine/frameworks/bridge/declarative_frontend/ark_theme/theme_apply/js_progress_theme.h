@@ -24,49 +24,58 @@
 namespace OHOS::Ace::Framework {
 class JSProgressTheme {
 public:
-    static void ApplyTheme(const ProgressStyle& style)
-    {
-        auto themeColors = JSThemeUtils::GetThemeColors();
-        if (!themeColors) {
-            // no need to apply custom theme colors
-            return;
-        }
-        if (style != ProgressStyle::Capsule) {
-            ProgressModel::GetInstance()->SetBackgroundColor(themeColors->CompBackgroundTertiary());
-        }
-        if (style == ProgressStyle::Capsule) {
-            NG::GradientColor endSideColor;
-            NG::GradientColor beginSideColor;
-            OHOS::Ace::NG::Gradient gradient;
-            endSideColor.SetLinearColor(LinearColor(themeColors->CompEmphasizeSecondary()));
-            endSideColor.SetDimension(Dimension(0.0f));
-            beginSideColor.SetLinearColor(LinearColor(themeColors->CompEmphasizeSecondary()));
-            beginSideColor.SetDimension(Dimension(1.0f));
-            gradient.AddColor(endSideColor);
-            gradient.AddColor(beginSideColor);
-            ProgressModel::GetInstance()->SetGradientColor(gradient);
-            ProgressModel::GetInstance()->SetColor(themeColors->CompEmphasizeSecondary());
-            // normal
-            ViewStackModel::GetInstance()->SetVisualState(VisualState::NORMAL);
-            auto borderColor = themeColors->CompEmphasizeSecondary();
-            ViewAbstractModel::GetInstance()->SetBorderColor(borderColor, borderColor, borderColor, borderColor);
-            ViewAbstractModel::GetInstance()->SetColorBlend(Color::BLACK); // default for restore color after pressed
-            // clear state
-            ViewStackModel::GetInstance()->ClearVisualState();
-        } else if (style == ProgressStyle::Linear || style == ProgressStyle::Eclipse) {
-            NG::GradientColor endSideColor;
-            NG::GradientColor beginSideColor;
-            OHOS::Ace::NG::Gradient gradient;
-            endSideColor.SetLinearColor(LinearColor(themeColors->BackgroundEmphasize()));
-            endSideColor.SetDimension(Dimension(0.0f));
-            beginSideColor.SetLinearColor(LinearColor(themeColors->BackgroundEmphasize()));
-            beginSideColor.SetDimension(Dimension(1.0f));
-            gradient.AddColor(endSideColor);
-            gradient.AddColor(beginSideColor);
-            ProgressModel::GetInstance()->SetGradientColor(gradient);
-            ProgressModel::GetInstance()->SetColor(themeColors->BackgroundEmphasize());
-        }
+  static void ApplyTheme(const ProgressStyle &style) {
+    auto themeColors = JSThemeUtils::GetThemeColors();
+    if (!themeColors) {
+      // no need to apply custom theme colors
+      return;
     }
+    if (style != ProgressStyle::Capsule) {
+      ProgressModel::GetInstance()->SetBackgroundColor(
+          themeColors->CompBackgroundTertiary());
+    }
+    if (style == ProgressStyle::Capsule) {
+      NG::GradientColor endSideColor;
+      NG::GradientColor beginSideColor;
+      OHOS::Ace::NG::Gradient gradient;
+      endSideColor.SetLinearColor(
+          LinearColor(themeColors->CompEmphasizeSecondary()));
+      endSideColor.SetDimension(Dimension(0.0f));
+      beginSideColor.SetLinearColor(
+          LinearColor(themeColors->CompEmphasizeSecondary()));
+      beginSideColor.SetDimension(Dimension(1.0f));
+      gradient.AddColor(endSideColor);
+      gradient.AddColor(beginSideColor);
+      ProgressModel::GetInstance()->SetGradientColor(gradient);
+      ProgressModel::GetInstance()->SetColor(
+          themeColors->CompEmphasizeSecondary());
+      // normal
+      ViewStackModel::GetInstance()->SetVisualState(VisualState::NORMAL);
+      auto borderColor = themeColors->CompEmphasizeSecondary();
+      ViewAbstractModel::GetInstance()->SetBorderColor(
+          borderColor, borderColor, borderColor, borderColor);
+      ViewAbstractModel::GetInstance()->SetColorBlend(
+          Color::BLACK); // default for restore color after pressed
+      // clear state
+      ViewStackModel::GetInstance()->ClearVisualState();
+    } else if (style == ProgressStyle::Linear ||
+               style == ProgressStyle::Eclipse) {
+      NG::GradientColor endSideColor;
+      NG::GradientColor beginSideColor;
+      OHOS::Ace::NG::Gradient gradient;
+      endSideColor.SetLinearColor(
+          LinearColor(themeColors->BackgroundEmphasize()));
+      endSideColor.SetDimension(Dimension(0.0f));
+      beginSideColor.SetLinearColor(
+          LinearColor(themeColors->BackgroundEmphasize()));
+      beginSideColor.SetDimension(Dimension(1.0f));
+      gradient.AddColor(endSideColor);
+      gradient.AddColor(beginSideColor);
+      ProgressModel::GetInstance()->SetGradientColor(gradient);
+      ProgressModel::GetInstance()->SetColor(
+          themeColors->BackgroundEmphasize());
+    }
+  }
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_PROGRESS_THEME_H

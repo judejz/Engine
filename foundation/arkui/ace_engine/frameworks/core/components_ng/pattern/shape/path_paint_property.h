@@ -27,52 +27,51 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT PathPaintProperty : public ShapePaintProperty {
-    DECLARE_ACE_TYPE(PathPaintProperty, ShapePaintProperty);
+  DECLARE_ACE_TYPE(PathPaintProperty, ShapePaintProperty);
 
 public:
-    PathPaintProperty() = default;
-    ~PathPaintProperty() override = default;
-    RefPtr<PaintProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<PathPaintProperty>();
-        value->PaintProperty::UpdatePaintProperty(DynamicCast<PaintProperty>(this));
-        value->propCommands_ = CloneCommands();
-        value->propFill_ = CloneFill();
-        value->propFillOpacity_ = CloneFillOpacity();
-        value->propStroke_ = CloneStroke();
-        value->propStrokeWidth_ = CloneStrokeWidth();
-        value->propStrokeOpacity_ = CloneStrokeOpacity();
-        value->propStrokeDashArray_ = CloneStrokeDashArray();
-        value->propStrokeDashOffset_ = CloneStrokeDashOffset();
-        value->propStrokeLineCap_ = CloneStrokeLineCap();
-        value->propStrokeLineJoin_ = CloneStrokeLineJoin();
-        value->propStrokeMiterLimit_ = CloneStrokeMiterLimit();
-        value->propAntiAlias_ = CloneAntiAlias();
-        return value;
-    }
+  PathPaintProperty() = default;
+  ~PathPaintProperty() override = default;
+  RefPtr<PaintProperty> Clone() const override {
+    auto value = MakeRefPtr<PathPaintProperty>();
+    value->PaintProperty::UpdatePaintProperty(DynamicCast<PaintProperty>(this));
+    value->propCommands_ = CloneCommands();
+    value->propFill_ = CloneFill();
+    value->propFillOpacity_ = CloneFillOpacity();
+    value->propStroke_ = CloneStroke();
+    value->propStrokeWidth_ = CloneStrokeWidth();
+    value->propStrokeOpacity_ = CloneStrokeOpacity();
+    value->propStrokeDashArray_ = CloneStrokeDashArray();
+    value->propStrokeDashOffset_ = CloneStrokeDashOffset();
+    value->propStrokeLineCap_ = CloneStrokeLineCap();
+    value->propStrokeLineJoin_ = CloneStrokeLineJoin();
+    value->propStrokeMiterLimit_ = CloneStrokeMiterLimit();
+    value->propAntiAlias_ = CloneAntiAlias();
+    return value;
+  }
 
-    void Reset() override
-    {
-        ShapePaintProperty::Reset();
-        ResetCommands();
-    }
+  void Reset() override {
+    ShapePaintProperty::Reset();
+    ResetCommands();
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        ShapePaintProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        if (propCommands_.has_value()) {
-            json->PutExtAttr("commands", propCommands_.value().c_str(), filter);
-        }
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    ShapePaintProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    if (propCommands_.has_value()) {
+      json->PutExtAttr("commands", propCommands_.value().c_str(), filter);
+    }
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Commands, std::string, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Commands, std::string,
+                                         PROPERTY_UPDATE_RENDER);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(PathPaintProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(PathPaintProperty);
 };
 } // namespace OHOS::Ace::NG
 

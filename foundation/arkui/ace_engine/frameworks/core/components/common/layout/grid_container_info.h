@@ -27,134 +27,110 @@ constexpr int32_t UNDEFINED_INT = -1;
 constexpr Dimension UNDEFINED_DIMENSION(-1.0, DimensionUnit::VP);
 
 class GridContainerInfo : public GridLayoutInfo {
-    DECLARE_ACE_TYPE(GridContainerInfo, GridLayoutInfo);
+  DECLARE_ACE_TYPE(GridContainerInfo, GridLayoutInfo);
 
 public:
-    class Builder {
-    public:
-        Builder()
-        {
-            containerInfo_ = AceType::Claim(new GridContainerInfo());
-        }
-        void SetColumns(int32_t columns)
-        {
-            if (columns > 0) {
-                containerInfo_->columns_ = columns;
-            }
-        }
-        void SetGutterWidth(const Dimension& gutterWidth)
-        {
-            if (GreatOrEqual(gutterWidth.Value(), 0.0)) {
-                containerInfo_->gutterWidth_ = gutterWidth;
-            }
-        }
-        void SetMarginLeft(const Dimension& marginLeft)
-        {
-            if (GreatOrEqual(marginLeft.Value(), 0.0)) {
-                containerInfo_->marginLeft_ = marginLeft;
-            }
-        }
-        void SetMarginRight(const Dimension& marginRight)
-        {
-            if (GreatOrEqual(marginRight.Value(), 0.0)) {
-                containerInfo_->marginRight_ = marginRight;
-            }
-        }
-        void SetPaddingLeft(const Dimension& paddingLeft)
-        {
-            if (GreatOrEqual(paddingLeft.Value(), 0.0)) {
-                containerInfo_->paddingLeft_ = paddingLeft;
-            }
-        }
-        void SetPaddingRight(const Dimension& paddingRight)
-        {
-            if (GreatOrEqual(paddingRight.Value(), 0.0)) {
-                containerInfo_->paddingRight_ = paddingRight;
-            }
-        }
-        void SetSizeType(const GridSizeType& sizeType)
-        {
-            containerInfo_->sizeType_ = sizeType;
-        }
-        void SetColumnType(const GridColumnType& columnType)
-        {
-            containerInfo_->columnType_ = columnType;
-        }
-        void SetGridTemplateType(const GridTemplateType& templateType)
-        {
-            containerInfo_->templateType_ = templateType;
-        }
-        const RefPtr<GridContainerInfo>& Build() const
-        {
-            return containerInfo_;
-        }
-
-    private:
-        RefPtr<GridContainerInfo> containerInfo_;
-    };
-
-    DEFINE_COPY_CONSTRUCTOR_AND_COPY_OPERATOR_AND_COMPARE_OPERATOR_WITH_PROPERTIES(GridContainerInfo,
-        (templateType_)(currentSizeType_)(sizeType_)(columns_)(gutterWidth_)(marginLeft_)(marginRight_)\
-        (paddingLeft_)(paddingRight_)(containerWidth_)(columnWidth_)(columnType_));
-
-    ~GridContainerInfo() override = default;
-
-    double GetColumnWidth() const
-    {
-        return columnWidth_;
+  class Builder {
+  public:
+    Builder() { containerInfo_ = AceType::Claim(new GridContainerInfo()); }
+    void SetColumns(int32_t columns) {
+      if (columns > 0) {
+        containerInfo_->columns_ = columns;
+      }
     }
+    void SetGutterWidth(const Dimension &gutterWidth) {
+      if (GreatOrEqual(gutterWidth.Value(), 0.0)) {
+        containerInfo_->gutterWidth_ = gutterWidth;
+      }
+    }
+    void SetMarginLeft(const Dimension &marginLeft) {
+      if (GreatOrEqual(marginLeft.Value(), 0.0)) {
+        containerInfo_->marginLeft_ = marginLeft;
+      }
+    }
+    void SetMarginRight(const Dimension &marginRight) {
+      if (GreatOrEqual(marginRight.Value(), 0.0)) {
+        containerInfo_->marginRight_ = marginRight;
+      }
+    }
+    void SetPaddingLeft(const Dimension &paddingLeft) {
+      if (GreatOrEqual(paddingLeft.Value(), 0.0)) {
+        containerInfo_->paddingLeft_ = paddingLeft;
+      }
+    }
+    void SetPaddingRight(const Dimension &paddingRight) {
+      if (GreatOrEqual(paddingRight.Value(), 0.0)) {
+        containerInfo_->paddingRight_ = paddingRight;
+      }
+    }
+    void SetSizeType(const GridSizeType &sizeType) {
+      containerInfo_->sizeType_ = sizeType;
+    }
+    void SetColumnType(const GridColumnType &columnType) {
+      containerInfo_->columnType_ = columnType;
+    }
+    void SetGridTemplateType(const GridTemplateType &templateType) {
+      containerInfo_->templateType_ = templateType;
+    }
+    const RefPtr<GridContainerInfo> &Build() const { return containerInfo_; }
 
-    GridColumnType GetColumnType() const
-    {
-        return columnType_;
-    }
-    GridSizeType GetSizeType() const;
-    int32_t GetColumns() const;
-    Dimension ACE_EXPORT GetGutterWidth() const;
-    Dimension GetMarginLeft() const;
-    Dimension GetMarginRight() const;
-    void SetGutterWidth(const Dimension& gutterWidth)
-    {
-        if (GreatOrEqual(gutterWidth.Value(), 0.0)) {
-            gutterWidth_ = gutterWidth;
-        }
-    }
-    void SetMarginLeft(const Dimension& marginLeft)
-    {
-        if (GreatOrEqual(marginLeft.Value(), 0.0)) {
-            marginLeft_ = marginLeft;
-        }
-    }
-    void SetMarginRight(const Dimension& marginRight)
-    {
-        if (GreatOrEqual(marginRight.Value(), 0.0)) {
-            marginRight_ = marginRight;
-        }
-    }
+  private:
+    RefPtr<GridContainerInfo> containerInfo_;
+  };
 
-    /*
-     * Use system screen width build column width.
-     */
-    void ACE_EXPORT BuildColumnWidth();
-    void BuildColumnWidth(double width);
+  DEFINE_COPY_CONSTRUCTOR_AND_COPY_OPERATOR_AND_COMPARE_OPERATOR_WITH_PROPERTIES(
+      GridContainerInfo,
+      (templateType_)(currentSizeType_)(sizeType_)(columns_)(gutterWidth_)(marginLeft_)(marginRight_)(paddingLeft_)(paddingRight_)(containerWidth_)(columnWidth_)(columnType_));
+
+  ~GridContainerInfo() override = default;
+
+  double GetColumnWidth() const { return columnWidth_; }
+
+  GridColumnType GetColumnType() const { return columnType_; }
+  GridSizeType GetSizeType() const;
+  int32_t GetColumns() const;
+  Dimension ACE_EXPORT GetGutterWidth() const;
+  Dimension GetMarginLeft() const;
+  Dimension GetMarginRight() const;
+  void SetGutterWidth(const Dimension &gutterWidth) {
+    if (GreatOrEqual(gutterWidth.Value(), 0.0)) {
+      gutterWidth_ = gutterWidth;
+    }
+  }
+  void SetMarginLeft(const Dimension &marginLeft) {
+    if (GreatOrEqual(marginLeft.Value(), 0.0)) {
+      marginLeft_ = marginLeft;
+    }
+  }
+  void SetMarginRight(const Dimension &marginRight) {
+    if (GreatOrEqual(marginRight.Value(), 0.0)) {
+      marginRight_ = marginRight;
+    }
+  }
+
+  /*
+   * Use system screen width build column width.
+   */
+  void ACE_EXPORT BuildColumnWidth();
+  void BuildColumnWidth(double width);
 
 private:
-    GridContainerInfo() = default;
-    GridTemplateType templateType_ = GridTemplateType::NORMAL;
-    // current used size type
-    GridSizeType currentSizeType_ = GridSizeType::UNDEFINED;
-    GridSizeType sizeType_ = GridSizeType::UNDEFINED;
-    // container total column number
-    int32_t columns_ = UNDEFINED_INT;
-    Dimension gutterWidth_ = UNDEFINED_DIMENSION;
-    Dimension marginLeft_ = UNDEFINED_DIMENSION;
-    Dimension marginRight_ = UNDEFINED_DIMENSION;
-    Dimension paddingLeft_ = UNDEFINED_DIMENSION;
-    Dimension paddingRight_ = UNDEFINED_DIMENSION;
+  GridContainerInfo() = default;
+  GridTemplateType templateType_ = GridTemplateType::NORMAL;
+  // current used size type
+  GridSizeType currentSizeType_ = GridSizeType::UNDEFINED;
+  GridSizeType sizeType_ = GridSizeType::UNDEFINED;
+  // container total column number
+  int32_t columns_ = UNDEFINED_INT;
+  Dimension gutterWidth_ = UNDEFINED_DIMENSION;
+  Dimension marginLeft_ = UNDEFINED_DIMENSION;
+  Dimension marginRight_ = UNDEFINED_DIMENSION;
+  Dimension paddingLeft_ = UNDEFINED_DIMENSION;
+  Dimension paddingRight_ = UNDEFINED_DIMENSION;
 
-    double containerWidth_ = 0.0;
-    double columnWidth_ = 0.0;
-    GridColumnType columnType_ = GridColumnType::NONE;
+  double containerWidth_ = 0.0;
+  double columnWidth_ = 0.0;
+  GridColumnType columnType_ = GridColumnType::NONE;
 };
 
 } // namespace OHOS::Ace

@@ -24,31 +24,32 @@ namespace OHOS::Ace::NG {
 using AlignRulesItem = std::map<AlignDirection, AlignRule>;
 
 class ACE_EXPORT RelativeContainerLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(RelativeContainerLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(RelativeContainerLayoutProperty, LayoutProperty);
 
 public:
-    RelativeContainerLayoutProperty() = default;
+  RelativeContainerLayoutProperty() = default;
 
-    ~RelativeContainerLayoutProperty() override = default;
+  ~RelativeContainerLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<RelativeContainerLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propBarrier_ = CloneBarrier();
-        value->propGuideline_ = CloneGuideline();
-        return value;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<RelativeContainerLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propBarrier_ = CloneBarrier();
+    value->propGuideline_ = CloneGuideline();
+    return value;
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetBarrier();
-        ResetGuideline();
-    }
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetBarrier();
+    ResetGuideline();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Barrier, std::vector<BarrierInfo>, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Guideline, std::vector<GuidelineInfo>, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Barrier, std::vector<BarrierInfo>,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Guideline, std::vector<GuidelineInfo>,
+                                         PROPERTY_UPDATE_MEASURE);
 };
 } // namespace OHOS::Ace::NG
 

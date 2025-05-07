@@ -20,15 +20,15 @@
 
 namespace OHOS::Ace {
 class FontManager : public AceType {
-    DECLARE_ACE_TYPE(FontManager, AceType);
+  DECLARE_ACE_TYPE(FontManager, AceType);
 };
 
 class ManagerInterface : public AceType {
-    DECLARE_ACE_TYPE(ManagerInterface, AceType);
+  DECLARE_ACE_TYPE(ManagerInterface, AceType);
 };
 
 class OffscreenCanvas : public AceType {
-    DECLARE_ACE_TYPE(OffscreenCanvas, AceType);
+  DECLARE_ACE_TYPE(OffscreenCanvas, AceType);
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PIPELINE_NG_TEST_MOCK_MOCK_INTERFACE_H

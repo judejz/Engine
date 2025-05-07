@@ -20,35 +20,40 @@
 
 namespace OHOS {
 namespace Rosen {
-int RSApplicationAgentStub::OnRemoteRequest(
-    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
-{
-    if (!securityManager_.IsInterfaceCodeAccessible(code)) {
-        RS_LOGE("RSApplicationAgentStub::OnRemoteRequest no permission to access codeID=%{public}u.", code);
-        return ERR_INVALID_STATE;
-    }
+int RSApplicationAgentStub::OnRemoteRequest(uint32_t code, MessageParcel &data,
+                                            MessageParcel &reply,
+                                            MessageOption &option) {
+  if (!securityManager_.IsInterfaceCodeAccessible(code)) {
+    RS_LOGE("RSApplicationAgentStub::OnRemoteRequest no permission to access "
+            "codeID=%{public}u.",
+            code);
+    return ERR_INVALID_STATE;
+  }
 
-    auto token = data.ReadInterfaceToken();
-    if (token != IApplicationAgent::GetDescriptor()) {
-        return ERR_INVALID_STATE;
-    }
+  auto token = data.ReadInterfaceToken();
+  if (token != IApplicationAgent::GetDescriptor()) {
+    return ERR_INVALID_STATE;
+  }
 
-    int ret = ERR_NONE;
-    switch (code) {
-        case static_cast<uint32_t>(IApplicationAgentInterfaceCode::COMMIT_TRANSACTION): {
-            std::shared_ptr<RSTransactionData> transactionData(data.ReadParcelable<RSTransactionData>());
-            OnTransaction(transactionData);
-            break;
-        }
-        default: {
-            return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
-        }
-    }
+  int ret = ERR_NONE;
+  switch (code) {
+  case static_cast<uint32_t>(
+      IApplicationAgentInterfaceCode::COMMIT_TRANSACTION): {
+    std::shared_ptr<RSTransactionData> transactionData(
+        data.ReadParcelable<RSTransactionData>());
+    OnTransaction(transactionData);
+    break;
+  }
+  default: {
+    return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
+  }
+  }
 
-    return ret;
+  return ret;
 }
 
-const RSInterfaceCodeSecurityManager RSApplicationAgentStub::securityManager_ = \
-    RSInterfaceCodeSecurityManager::CreateInstance<IApplicationAgentInterfaceCodeAccessVerifier>();
+const RSInterfaceCodeSecurityManager RSApplicationAgentStub::securityManager_ =
+    RSInterfaceCodeSecurityManager::CreateInstance<
+        IApplicationAgentInterfaceCodeAccessVerifier>();
 } // namespace Rosen
 } // namespace OHOS

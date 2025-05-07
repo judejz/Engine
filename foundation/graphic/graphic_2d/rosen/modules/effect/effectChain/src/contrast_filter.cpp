@@ -17,30 +17,27 @@
 
 namespace OHOS {
 namespace Rosen {
-ContrastFilter::ContrastFilter()
-{
-    CreateProgram(GetVertexShader(), GetFragmentShader());
+ContrastFilter::ContrastFilter() {
+  CreateProgram(GetVertexShader(), GetFragmentShader());
 }
 
-void ContrastFilter::SetValue(const std::string& key, std::shared_ptr<void> value, int size)
-{
-    if (key == "contrast" && size > 0) {
-        std::shared_ptr<float> contrast = std::static_pointer_cast<float>(value);
-        contrast_ = *(contrast.get());
-    }
-    LOGD("The contrast is  %{public}f.", contrast_);
+void ContrastFilter::SetValue(const std::string &key,
+                              std::shared_ptr<void> value, int size) {
+  if (key == "contrast" && size > 0) {
+    std::shared_ptr<float> contrast = std::static_pointer_cast<float>(value);
+    contrast_ = *(contrast.get());
+  }
+  LOGD("The contrast is  %{public}f.", contrast_);
 }
 
-void ContrastFilter::LoadFilterParams()
-{
-    Use();
-    contrastID_ = glGetUniformLocation(program_->programID_, "contrast");
-    glUniform1f(contrastID_, contrast_);
+void ContrastFilter::LoadFilterParams() {
+  Use();
+  contrastID_ = glGetUniformLocation(program_->programID_, "contrast");
+  glUniform1f(contrastID_, contrast_);
 }
 
-std::string ContrastFilter::GetVertexShader()
-{
-    return R"SHADER(#version 320 es
+std::string ContrastFilter::GetVertexShader() {
+  return R"SHADER(#version 320 es
         precision mediump float;
 
         layout (location = 0) in vec3 vertexCoord;
@@ -55,9 +52,8 @@ std::string ContrastFilter::GetVertexShader()
     )SHADER";
 }
 
-std::string ContrastFilter::GetFragmentShader()
-{
-    return R"SHADER(#version 320 es
+std::string ContrastFilter::GetFragmentShader() {
+  return R"SHADER(#version 320 es
         precision mediump float;
         in vec2 texCoord;
         out vec4 fragColor;
@@ -70,5 +66,5 @@ std::string ContrastFilter::GetFragmentShader()
         }
     )SHADER";
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

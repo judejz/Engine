@@ -28,81 +28,84 @@ namespace OHOS::Ace {
 constexpr Dimension TOOL_BAR_FOCUS_DEL_OFFSET = 4.0_vp;
 constexpr Dimension TOOL_BAR_FOCUS_DEL_SIZE = 8.0_vp;
 
-void RosenRenderToolBarItem::Update(const RefPtr<Component>& component)
-{
-    RenderToolBarItem::Update(component);
-    auto rsNode = GetRSNode();
-    if (rsNode == nullptr) {
-        return;
-    }
-    rsNode->SetClipToFrame(true);
+void RosenRenderToolBarItem::Update(const RefPtr<Component> &component) {
+  RenderToolBarItem::Update(component);
+  auto rsNode = GetRSNode();
+  if (rsNode == nullptr) {
+    return;
+  }
+  rsNode->SetClipToFrame(true);
 }
 
-
-void RosenRenderToolBarItem::Paint(RenderContext& context, const Offset& offset)
-{
-    auto renderContext = AceType::DynamicCast<RosenRenderContext>(&context);
-    if (!renderContext) {
-        LOGE("Render context is null");
-        return;
-    }
+void RosenRenderToolBarItem::Paint(RenderContext &context,
+                                   const Offset &offset) {
+  auto renderContext = AceType::DynamicCast<RosenRenderContext>(&context);
+  if (!renderContext) {
+    LOGE("Render context is null");
+    return;
+  }
 #ifndef USE_ROSEN_DRAWING
-    SkCanvas* canvas = renderContext->GetCanvas();
+  SkCanvas *canvas = renderContext->GetCanvas();
 #else
-    RSCanvas* canvas = renderContext->GetCanvas();
+  RSCanvas *canvas = renderContext->GetCanvas();
 #endif
-    if (canvas == nullptr) {
-        LOGE("Paint canvas is null");
-        return;
-    }
+  if (canvas == nullptr) {
+    LOGE("Paint canvas is null");
+    return;
+  }
 
-    DrawShape(*canvas, Rect(offset, GetLayoutSize()), GetEventEffectColor(), NormalizeToPx(rrectRadius_));
+  DrawShape(*canvas, Rect(offset, GetLayoutSize()), GetEventEffectColor(),
+            NormalizeToPx(rrectRadius_));
 
-    if (onFocus_) {
-        DrawFocus();
-    }
-    if (onHover_) {
-        DrawShape(*canvas, Rect(offset, GetLayoutSize()), hoverColor_, NormalizeToPx(rrectRadius_));
-    }
+  if (onFocus_) {
+    DrawFocus();
+  }
+  if (onHover_) {
+    DrawShape(*canvas, Rect(offset, GetLayoutSize()), hoverColor_,
+              NormalizeToPx(rrectRadius_));
+  }
 
-    RenderToolBarItem::Paint(context, offset);
+  RenderToolBarItem::Paint(context, offset);
 }
 
-void RosenRenderToolBarItem::DrawFocus()
-{
-    Offset offset =
-        GetPosition() + Offset(NormalizeToPx(TOOL_BAR_FOCUS_DEL_OFFSET), NormalizeToPx(TOOL_BAR_FOCUS_DEL_OFFSET));
-    Size layoutSize =
-        GetLayoutSize() - Size(NormalizeToPx(TOOL_BAR_FOCUS_DEL_SIZE), NormalizeToPx(TOOL_BAR_FOCUS_DEL_SIZE));
-    Offset globalOffset =
-        GetGlobalOffset() + Offset(NormalizeToPx(TOOL_BAR_FOCUS_DEL_OFFSET), NormalizeToPx(TOOL_BAR_FOCUS_DEL_OFFSET));
-    RequestFocusAnimation(globalOffset, Rect(offset, layoutSize), Radius(rrectRadius_));
+void RosenRenderToolBarItem::DrawFocus() {
+  Offset offset =
+      GetPosition() + Offset(NormalizeToPx(TOOL_BAR_FOCUS_DEL_OFFSET),
+                             NormalizeToPx(TOOL_BAR_FOCUS_DEL_OFFSET));
+  Size layoutSize =
+      GetLayoutSize() - Size(NormalizeToPx(TOOL_BAR_FOCUS_DEL_SIZE),
+                             NormalizeToPx(TOOL_BAR_FOCUS_DEL_SIZE));
+  Offset globalOffset =
+      GetGlobalOffset() + Offset(NormalizeToPx(TOOL_BAR_FOCUS_DEL_OFFSET),
+                                 NormalizeToPx(TOOL_BAR_FOCUS_DEL_OFFSET));
+  RequestFocusAnimation(globalOffset, Rect(offset, layoutSize),
+                        Radius(rrectRadius_));
 }
 
 #ifndef USE_ROSEN_DRAWING
-void RosenRenderToolBarItem::DrawShape(
-    SkCanvas& canvas, const Rect& paintRect, const Color& color, double radius)
-{
-    SkPaint paint;
-    SkRRect rRect;
+void RosenRenderToolBarItem::DrawShape(SkCanvas &canvas, const Rect &paintRect,
+                                       const Color &color, double radius) {
+  SkPaint paint;
+  SkRRect rRect;
 
-    paint.setColor(color.GetValue());
-    rRect.setRectXY(SkRect::MakeIWH(paintRect.Width(), paintRect.Height()), radius, radius);
-    rRect.offset(paintRect.GetOffset().GetX(), paintRect.GetOffset().GetY());
-    canvas.drawRRect(rRect, paint);
+  paint.setColor(color.GetValue());
+  rRect.setRectXY(SkRect::MakeIWH(paintRect.Width(), paintRect.Height()),
+                  radius, radius);
+  rRect.offset(paintRect.GetOffset().GetX(), paintRect.GetOffset().GetY());
+  canvas.drawRRect(rRect, paint);
 }
 #else
-void RosenRenderToolBarItem::DrawShape(
-    RSCanvas& canvas, const Rect& paintRect, const Color& color, double radius)
-{
-    RSPen pen;
+void RosenRenderToolBarItem::DrawShape(RSCanvas &canvas, const Rect &paintRect,
+                                       const Color &color, double radius) {
+  RSPen pen;
 
-    pen.SetColor(color.GetValue());
-    RSRoundRect rRect(RSRect(0, 0, paintRect.Width(), paintRect.Height()), radius, radius);
-    rRect.Offset(paintRect.GetOffset().GetX(), paintRect.GetOffset().GetY());
-    canvas.AttachPen(pen);
-    canvas.DrawRoundRect(rRect);
-    canvas.DetachPen();
+  pen.SetColor(color.GetValue());
+  RSRoundRect rRect(RSRect(0, 0, paintRect.Width(), paintRect.Height()), radius,
+                    radius);
+  rRect.Offset(paintRect.GetOffset().GetX(), paintRect.GetOffset().GetY());
+  canvas.AttachPen(pen);
+  canvas.DrawRoundRect(rRect);
+  canvas.DetachPen();
 }
 #endif
 } // namespace OHOS::Ace

@@ -22,12 +22,11 @@
 
 namespace OHOS::Ace::NG {
 
-void RemoteWindowPattern::OnAttachToFrameNode()
-{
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    host->GetLayoutProperty()->UpdateMeasureType(MeasureType::MATCH_PARENT);
-    host->GetLayoutProperty()->UpdateAlignment(Alignment::TOP_LEFT);
+void RemoteWindowPattern::OnAttachToFrameNode() {
+  auto host = GetHost();
+  CHECK_NULL_VOID(host);
+  host->GetLayoutProperty()->UpdateMeasureType(MeasureType::MATCH_PARENT);
+  host->GetLayoutProperty()->UpdateAlignment(Alignment::TOP_LEFT);
 }
 
 } // namespace OHOS::Ace::NG

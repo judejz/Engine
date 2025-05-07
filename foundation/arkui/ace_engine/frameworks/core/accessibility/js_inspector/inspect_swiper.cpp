@@ -18,33 +18,32 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectSwiper::InspectSwiper(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectSwiper::InspectSwiper(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectSwiper::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("index", "0"));
-    attrs_.insert(std::make_pair("autoplay", "false"));
-    attrs_.insert(std::make_pair("interval", "3000"));
-    attrs_.insert(std::make_pair("indicator", "true"));
-    attrs_.insert(std::make_pair("digital", "false"));
-    attrs_.insert(std::make_pair("indicatormask", "false"));
-    attrs_.insert(std::make_pair("indicatordisabled", "false"));
-    attrs_.insert(std::make_pair("loop", "true"));
-    attrs_.insert(std::make_pair("vertical", "false"));
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("focusable", "true"));
-    attrs_.insert(std::make_pair("cachedsize", "-1"));
-    attrs_.insert(std::make_pair("scrolleffect", "spring"));
-    attrs_.insert(std::make_pair("displaymode", "stretch"));
-    // add for the styles
-    DeviceType deviceType = SystemProperties::GetDeviceType();
-    if (deviceType == DeviceType::PHONE) {
-        styles_.insert(std::make_pair("indicator-selected-color", "#ff007dff"));
-    } else if (deviceType == DeviceType::TV || deviceType == DeviceType::WATCH) {
-        styles_.insert(std::make_pair("indicator-selected-color", "#ffffffff"));
-    }
-    styles_.insert(std::make_pair("indicator-size", "4px"));
+void InspectSwiper::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("index", "0"));
+  attrs_.insert(std::make_pair("autoplay", "false"));
+  attrs_.insert(std::make_pair("interval", "3000"));
+  attrs_.insert(std::make_pair("indicator", "true"));
+  attrs_.insert(std::make_pair("digital", "false"));
+  attrs_.insert(std::make_pair("indicatormask", "false"));
+  attrs_.insert(std::make_pair("indicatordisabled", "false"));
+  attrs_.insert(std::make_pair("loop", "true"));
+  attrs_.insert(std::make_pair("vertical", "false"));
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("focusable", "true"));
+  attrs_.insert(std::make_pair("cachedsize", "-1"));
+  attrs_.insert(std::make_pair("scrolleffect", "spring"));
+  attrs_.insert(std::make_pair("displaymode", "stretch"));
+  // add for the styles
+  DeviceType deviceType = SystemProperties::GetDeviceType();
+  if (deviceType == DeviceType::PHONE) {
+    styles_.insert(std::make_pair("indicator-selected-color", "#ff007dff"));
+  } else if (deviceType == DeviceType::TV || deviceType == DeviceType::WATCH) {
+    styles_.insert(std::make_pair("indicator-selected-color", "#ffffffff"));
+  }
+  styles_.insert(std::make_pair("indicator-size", "4px"));
 }
 } // namespace OHOS::Ace::Framework

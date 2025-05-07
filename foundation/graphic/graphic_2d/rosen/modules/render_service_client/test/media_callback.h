@@ -37,48 +37,49 @@ const std::map<OHOS::Media::PlayerStates, std::string> STATE_MAP = {
 struct MediaCallback : public OHOS::Media::PlayerCallback {
 
 public:
-    MediaCallback() = default;
-    ~MediaCallback() = default;
+  MediaCallback() = default;
+  ~MediaCallback() = default;
 
-    void OnError(int32_t errorCode, const std::string &errorMsg) override
-    {
-        std::cout << "OnError callback, errorCode: "<< errorCode << "errorMsg: " << errorMsg.c_str() << std::endl;
-    }
+  void OnError(int32_t errorCode, const std::string &errorMsg) override {
+    std::cout << "OnError callback, errorCode: " << errorCode
+              << "errorMsg: " << errorMsg.c_str() << std::endl;
+  }
 
-    void OnInfo(OHOS::Media::PlayerOnInfoType type, int32_t extra, const OHOS::Media::Format &InfoBody = {}) override
-    {
-        switch (type) {
-            case OHOS::Media::INFO_TYPE_SEEKDONE:
-                std::cout << "PlayerCallback: OnSeekDone currentPositon is " << extra << std::endl;
-                break;
-            case OHOS::Media::INFO_TYPE_EOS:
-                std::cout << "PlayerCallback: OnEndOfStream isLooping is " << extra << std::endl;
-                break;
-            case OHOS::Media::INFO_TYPE_STATE_CHANGE:
-                state_ = static_cast<OHOS::Media::PlayerStates>(extra);
-                PrintState(state_);
-                break;
-            case OHOS::Media::INFO_TYPE_POSITION_UPDATE:
-                // std::cout << "OnPositionUpdated positon is " << extra << std::endl;
-                break;
-            case OHOS::Media::INFO_TYPE_MESSAGE:
-                std::cout << "PlayerCallback: OnMessage is " << extra << std::endl;
-                break;
-            default:
-                break;
-            }
+  void OnInfo(OHOS::Media::PlayerOnInfoType type, int32_t extra,
+              const OHOS::Media::Format &InfoBody = {}) override {
+    switch (type) {
+    case OHOS::Media::INFO_TYPE_SEEKDONE:
+      std::cout << "PlayerCallback: OnSeekDone currentPositon is " << extra
+                << std::endl;
+      break;
+    case OHOS::Media::INFO_TYPE_EOS:
+      std::cout << "PlayerCallback: OnEndOfStream isLooping is " << extra
+                << std::endl;
+      break;
+    case OHOS::Media::INFO_TYPE_STATE_CHANGE:
+      state_ = static_cast<OHOS::Media::PlayerStates>(extra);
+      PrintState(state_);
+      break;
+    case OHOS::Media::INFO_TYPE_POSITION_UPDATE:
+      // std::cout << "OnPositionUpdated positon is " << extra << std::endl;
+      break;
+    case OHOS::Media::INFO_TYPE_MESSAGE:
+      std::cout << "PlayerCallback: OnMessage is " << extra << std::endl;
+      break;
+    default:
+      break;
     }
+  }
 
 private:
-    void PrintState(OHOS::Media::PlayerStates state) const
-    {
-        if (STATE_MAP.count(state) != 0) {
-            std::cout << "State:" << (STATE_MAP.at(state)).c_str() << std::endl;
-        } else {
-            std::cout << "Invalid state" << std::endl;
-        }
+  void PrintState(OHOS::Media::PlayerStates state) const {
+    if (STATE_MAP.count(state) != 0) {
+      std::cout << "State:" << (STATE_MAP.at(state)).c_str() << std::endl;
+    } else {
+      std::cout << "Invalid state" << std::endl;
     }
-    Media::PlayerStates state_ = Media::PLAYER_STATE_ERROR;
+  }
+  Media::PlayerStates state_ = Media::PLAYER_STATE_ERROR;
 };
 
 } // namespace OHOS::Ace

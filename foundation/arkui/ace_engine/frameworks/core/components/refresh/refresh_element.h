@@ -21,13 +21,13 @@
 namespace OHOS::Ace {
 
 class RefreshElement : public SoleChildElement {
-    DECLARE_ACE_TYPE(RefreshElement, SoleChildElement);
+  DECLARE_ACE_TYPE(RefreshElement, SoleChildElement);
 
 public:
-    void PerformBuild() override;
+  void PerformBuild() override;
 
 private:
-    RefPtr<Component> columnChild_;
+  RefPtr<Component> columnChild_;
 };
 
 } // namespace OHOS::Ace

@@ -19,10 +19,10 @@
 #include "core/interfaces/native/node/node_api.h"
 
 namespace OHOS::Ace::NG::NodeModifier {
-const ArkUIRadioModifier* GetRadioModifier();
-const CJUIRadioModifier* GetCJUIRadioModifier();
+const ArkUIRadioModifier *GetRadioModifier();
+const CJUIRadioModifier *GetCJUIRadioModifier();
 
-void SetOnRadioChange(ArkUINodeHandle node, void* extraParam);
-}
+void SetOnRadioChange(ArkUINodeHandle node, void *extraParam);
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_RADIO_MODIFIER_H

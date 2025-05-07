@@ -32,28 +32,27 @@ const char INPUT_FILTER[] = "inputFilter";
 const char MAX_LENGTH[] = "maxLength";
 } // namespace
 
-std::string TextInputConfiguration::ToJsonString() const
-{
-    auto json = JsonUtil::Create(true);
-    json->Put(TYPE, static_cast<int32_t>(type));
-    json->Put(OBSCURE_TEXT, obscureText);
-    json->Put(ACTION, static_cast<int32_t>(action));
-    if (!actionLabel.empty()) {
-        json->Put(ACTION_LABEL, actionLabel.c_str());
-    }
+std::string TextInputConfiguration::ToJsonString() const {
+  auto json = JsonUtil::Create(true);
+  json->Put(TYPE, static_cast<int32_t>(type));
+  json->Put(OBSCURE_TEXT, obscureText);
+  json->Put(ACTION, static_cast<int32_t>(action));
+  if (!actionLabel.empty()) {
+    json->Put(ACTION_LABEL, actionLabel.c_str());
+  }
 
-    json->Put(AUTO_CORRECT, autoCorrect);
-    if (!capitalization.empty()) {
-        json->Put(CAPITALIZATION, capitalization.c_str());
-    }
-    if (!keyboardAppearance.empty()) {
-        json->Put(KEYBOARD_APPEARANCE, keyboardAppearance.c_str());
-    }
-    if (!inputFilter.empty()) {
-        json->Put(INPUT_FILTER, inputFilter.c_str());
-    }
-    json->Put(MAX_LENGTH, static_cast<int32_t>(maxLength));
-    return json->ToString();
+  json->Put(AUTO_CORRECT, autoCorrect);
+  if (!capitalization.empty()) {
+    json->Put(CAPITALIZATION, capitalization.c_str());
+  }
+  if (!keyboardAppearance.empty()) {
+    json->Put(KEYBOARD_APPEARANCE, keyboardAppearance.c_str());
+  }
+  if (!inputFilter.empty()) {
+    json->Put(INPUT_FILTER, inputFilter.c_str());
+  }
+  json->Put(MAX_LENGTH, static_cast<int32_t>(maxLength));
+  return json->ToString();
 }
 
 } // namespace OHOS::Ace

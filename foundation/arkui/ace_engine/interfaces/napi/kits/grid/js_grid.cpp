@@ -21,40 +21,44 @@
 
 namespace OHOS::Ace::Napi {
 
-static napi_value JSGridGetSystemLayoutInfo(napi_env env, napi_callback_info info)
-{
-    std::string gridInfo = OHOS::Ace::GridSystemManager::GetInstance().GetCurrentGridInfo().ToString();
-    if (gridInfo.empty()) {
-        LOGE("gridInfo is empty");
-        return nullptr;
-    }
-    napi_value globalValue;
-    napi_get_global(env, &globalValue);
-    napi_value jsonValue;
-    napi_get_named_property(env, globalValue, "JSON", &jsonValue);
-    napi_value parseValue;
-    napi_get_named_property(env, jsonValue, "parse", &parseValue);
-    napi_value gridInfoNApi;
-    napi_create_string_utf8(env, gridInfo.c_str(), NAPI_AUTO_LENGTH, &gridInfoNApi);
-    napi_value funcArgv[1] = { gridInfoNApi };
-    napi_value result;
-    napi_call_function(env, jsonValue, parseValue, 1, funcArgv, &result);
-    napi_valuetype valueType = napi_undefined;
-    napi_typeof(env, result, &valueType);
-    if (valueType != napi_object) {
-        LOGE("parse result fail");
-        return nullptr;
-    }
-    return result;
+static napi_value JSGridGetSystemLayoutInfo(napi_env env,
+                                            napi_callback_info info) {
+  std::string gridInfo = OHOS::Ace::GridSystemManager::GetInstance()
+                             .GetCurrentGridInfo()
+                             .ToString();
+  if (gridInfo.empty()) {
+    LOGE("gridInfo is empty");
+    return nullptr;
+  }
+  napi_value globalValue;
+  napi_get_global(env, &globalValue);
+  napi_value jsonValue;
+  napi_get_named_property(env, globalValue, "JSON", &jsonValue);
+  napi_value parseValue;
+  napi_get_named_property(env, jsonValue, "parse", &parseValue);
+  napi_value gridInfoNApi;
+  napi_create_string_utf8(env, gridInfo.c_str(), NAPI_AUTO_LENGTH,
+                          &gridInfoNApi);
+  napi_value funcArgv[1] = {gridInfoNApi};
+  napi_value result;
+  napi_call_function(env, jsonValue, parseValue, 1, funcArgv, &result);
+  napi_valuetype valueType = napi_undefined;
+  napi_typeof(env, result, &valueType);
+  if (valueType != napi_object) {
+    LOGE("parse result fail");
+    return nullptr;
+  }
+  return result;
 }
 
-static napi_value GridExport(napi_env env, napi_value exports)
-{
-    napi_property_descriptor gridDesc[] = {
-        DECLARE_NAPI_FUNCTION("getSystemLayoutInfo", JSGridGetSystemLayoutInfo),
-    };
-    NAPI_CALL(env, napi_define_properties(env, exports, sizeof(gridDesc) / sizeof(gridDesc[0]), gridDesc));
-    return exports;
+static napi_value GridExport(napi_env env, napi_value exports) {
+  napi_property_descriptor gridDesc[] = {
+      DECLARE_NAPI_FUNCTION("getSystemLayoutInfo", JSGridGetSystemLayoutInfo),
+  };
+  NAPI_CALL(env, napi_define_properties(env, exports,
+                                        sizeof(gridDesc) / sizeof(gridDesc[0]),
+                                        gridDesc));
+  return exports;
 }
 
 static napi_module gridModule = {
@@ -63,13 +67,12 @@ static napi_module gridModule = {
     .nm_filename = nullptr,
     .nm_register_func = GridExport,
     .nm_modname = "grid",
-    .nm_priv = ((void*)0),
-    .reserved = { 0 },
+    .nm_priv = ((void *)0),
+    .reserved = {0},
 };
 
-extern "C" __attribute__((constructor)) void GridRegister()
-{
-    napi_module_register(&gridModule);
+extern "C" __attribute__((constructor)) void GridRegister() {
+  napi_module_register(&gridModule);
 }
 
 } // namespace OHOS::Ace::Napi

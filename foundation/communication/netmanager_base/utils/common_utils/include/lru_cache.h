@@ -26,101 +26,95 @@ namespace OHOS::NetManagerStandard {
 static constexpr const size_t DEFAULT_CAPABILITY = 100;
 template <typename T> class LRUCache {
 public:
-    LRUCache() : capacity_(DEFAULT_CAPABILITY) {}
+  LRUCache() : capacity_(DEFAULT_CAPABILITY) {}
 
-    std::vector<T> Get(const std::string &key)
-    {
-        std::lock_guard<std::mutex> guard(mutex_);
+  std::vector<T> Get(const std::string &key) {
+    std::lock_guard<std::mutex> guard(mutex_);
 
-        if (cache_.find(key) == cache_.end()) {
-            return {};
-        }
-        auto it = cache_[key];
-        auto value = it->value;
-        MoveNodeToHead(it);
-        return value;
+    if (cache_.find(key) == cache_.end()) {
+      return {};
+    }
+    auto it = cache_[key];
+    auto value = it->value;
+    MoveNodeToHead(it);
+    return value;
+  }
+
+  void Put(const std::string &key, const T &value) {
+    std::lock_guard<std::mutex> guard(mutex_);
+
+    if (cache_.find(key) == cache_.end()) {
+      AddNode(Node(key, {value}));
+      if (cache_.size() > capacity_) {
+        EraseTailNode();
+      }
+      return;
     }
 
-    void Put(const std::string &key, const T &value)
-    {
-        std::lock_guard<std::mutex> guard(mutex_);
+    auto it = cache_[key];
+    it->value.emplace_back(value);
+    MoveNodeToHead(it);
+    if (cache_.size() > capacity_) {
+      EraseTailNode();
+    }
+  }
 
-        if (cache_.find(key) == cache_.end()) {
-            AddNode(Node(key, {value}));
-            if (cache_.size() > capacity_) {
-                EraseTailNode();
-            }
-            return;
-        }
+  void Delete(const std::string &key) {
+    std::lock_guard<std::mutex> guard(mutex_);
 
-        auto it = cache_[key];
-        it->value.emplace_back(value);
-        MoveNodeToHead(it);
-        if (cache_.size() > capacity_) {
-            EraseTailNode();
-        }
+    if (cache_.find(key) == cache_.end()) {
+      return;
     }
 
-    void Delete(const std::string &key)
-    {
-        std::lock_guard<std::mutex> guard(mutex_);
+    auto it = cache_[key];
+    cache_.erase(key);
+    nodeList_.erase(it);
+  }
 
-        if (cache_.find(key) == cache_.end()) {
-            return;
-        }
+  void Clear() {
+    std::lock_guard<std::mutex> guard(mutex_);
 
-        auto it = cache_[key];
-        cache_.erase(key);
-        nodeList_.erase(it);
-    }
-
-    void Clear()
-    {
-        std::lock_guard<std::mutex> guard(mutex_);
-
-        cache_.clear();
-        nodeList_.clear();
-    }
+    cache_.clear();
+    nodeList_.clear();
+  }
 
 private:
-    struct Node {
-        std::string key;
-        std::vector<T> value;
+  struct Node {
+    std::string key;
+    std::vector<T> value;
 
-        Node() = delete;
+    Node() = delete;
 
-        Node(std::string key, std::vector<T> value) : key(std::move(key)), value(std::move(value)) {}
-    };
+    Node(std::string key, std::vector<T> value)
+        : key(std::move(key)), value(std::move(value)) {}
+  };
 
-    void AddNode(const Node &node)
-    {
-        nodeList_.emplace_front(node);
-        cache_[node.key] = nodeList_.begin();
+  void AddNode(const Node &node) {
+    nodeList_.emplace_front(node);
+    cache_[node.key] = nodeList_.begin();
+  }
+
+  void MoveNodeToHead(const typename std::list<Node>::iterator &it) {
+    std::string key = it->key;
+    auto value = it->value;
+    nodeList_.erase(it);
+    nodeList_.emplace_front(key, value);
+    cache_[key] = nodeList_.begin();
+  }
+
+  void EraseTailNode() {
+    if (nodeList_.empty()) {
+      return;
     }
+    Node node = nodeList_.back();
+    nodeList_.pop_back();
+    cache_.erase(node.key);
+  }
 
-    void MoveNodeToHead(const typename std::list<Node>::iterator &it)
-    {
-        std::string key = it->key;
-        auto value = it->value;
-        nodeList_.erase(it);
-        nodeList_.emplace_front(key, value);
-        cache_[key] = nodeList_.begin();
-    }
-
-    void EraseTailNode()
-    {
-        if (nodeList_.empty()) {
-            return;
-        }
-        Node node = nodeList_.back();
-        nodeList_.pop_back();
-        cache_.erase(node.key);
-    }
-
-    std::mutex mutex_;
-    std::unordered_map<std::string, typename std::list<Node>::iterator> cache_;
-    std::list<Node> nodeList_;
-    size_t capacity_;
+  std::mutex mutex_;
+  std::unordered_map<std::string, typename std::list<Node>::iterator> cache_;
+  std::list<Node> nodeList_;
+  size_t capacity_;
 };
 } // namespace OHOS::NetManagerStandard
 #endif // NETMANAGER_BASE_LRU_CACHE_H

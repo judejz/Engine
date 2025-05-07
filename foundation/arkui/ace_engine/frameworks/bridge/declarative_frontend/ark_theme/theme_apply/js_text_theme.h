@@ -17,22 +17,21 @@
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_TEXT_THEME_H
 
 #include "bridge/declarative_frontend/ark_theme/theme_apply/js_theme_utils.h"
-#include "core/components_ng/pattern/text/text_model.h"
 #include "core/components_ng/base/view_abstract_model.h"
+#include "core/components_ng/pattern/text/text_model.h"
 
 namespace OHOS::Ace::Framework {
 class JSTextTheme {
 public:
-    static void ApplyTheme()
-    {
-        // check whether we have Theme for id or not
-        auto themeColors = JSThemeUtils::GetThemeColors();
-        if (!themeColors) {
-            // no need to apply custom theme colors
-            return;
-        }
-        TextModel::GetInstance()->SetTextColor(themeColors->FontPrimary());
+  static void ApplyTheme() {
+    // check whether we have Theme for id or not
+    auto themeColors = JSThemeUtils::GetThemeColors();
+    if (!themeColors) {
+      // no need to apply custom theme colors
+      return;
     }
+    TextModel::GetInstance()->SetTextColor(themeColors->FontPrimary());
+  }
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_TEXT_THEME_H

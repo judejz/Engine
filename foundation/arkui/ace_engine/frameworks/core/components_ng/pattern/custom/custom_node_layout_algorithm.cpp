@@ -24,80 +24,83 @@
 
 namespace OHOS::Ace::NG {
 
-void CustomNodeLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
-{
-    auto host = DynamicCast<CustomMeasureLayoutNode>(layoutWrapper->GetHostNode());
-    CHECK_NULL_VOID(host);
-    if (renderFunction_ && host) {
-        {
-            ACE_SCOPED_TRACE("CustomNode:OnAppear");
-            host->FireOnAppear();
-        }
-        {
-            ACE_SCOPED_TRACE("CustomNode:BuildItem");
-            RefPtr<UINode> child;
-            RefPtr<FrameNode> frameNode;
-            {
-                // first create child node and wrapper.
-                ScopedViewStackProcessor scopedViewStackProcessor;
-                auto* stack = ViewStackProcessor::GetInstance();
-                auto nodeId = stack->ClaimNodeId();
-                frameNode = FrameNode::GetOrCreateFrameNode(
-                    "dummyNode", nodeId, []() { return AceType::MakeRefPtr<Pattern>(); });
-                stack->Push(frameNode);
-                child = renderFunction_();
-                renderFunction_ = nullptr;
-                stack->Pop();
-            }
-            CHECK_NULL_VOID(child);
-            auto layoutWrapperNode = DynamicCast<LayoutWrapperNode>(Claim(layoutWrapper));
-            for (const auto& child : frameNode->GetChildren()) {
-                if (!child) {
-                    continue;
-                }
-                if (buildItem_ == nullptr) {
-                    buildItem_ = child;
-                }
-                child->MountToParent(host);
-                if (layoutWrapperNode) {
-                    child->AdjustLayoutWrapperTree(layoutWrapperNode, true, true);
-                }
-            }
-        }
+void CustomNodeLayoutAlgorithm::Measure(LayoutWrapper *layoutWrapper) {
+  auto host =
+      DynamicCast<CustomMeasureLayoutNode>(layoutWrapper->GetHostNode());
+  CHECK_NULL_VOID(host);
+  if (renderFunction_ && host) {
+    {
+      ACE_SCOPED_TRACE("CustomNode:OnAppear");
+      host->FireOnAppear();
     }
     {
-        auto customNode = DynamicCast<CustomNodeBase>(layoutWrapper->GetHostNode());
-        if (customNode) {
-            customNode->FireRecycleRenderFunc();
+      ACE_SCOPED_TRACE("CustomNode:BuildItem");
+      RefPtr<UINode> child;
+      RefPtr<FrameNode> frameNode;
+      {
+        // first create child node and wrapper.
+        ScopedViewStackProcessor scopedViewStackProcessor;
+        auto *stack = ViewStackProcessor::GetInstance();
+        auto nodeId = stack->ClaimNodeId();
+        frameNode = FrameNode::GetOrCreateFrameNode("dummyNode", nodeId, []() {
+          return AceType::MakeRefPtr<Pattern>();
+        });
+        stack->Push(frameNode);
+        child = renderFunction_();
+        renderFunction_ = nullptr;
+        stack->Pop();
+      }
+      CHECK_NULL_VOID(child);
+      auto layoutWrapperNode =
+          DynamicCast<LayoutWrapperNode>(Claim(layoutWrapper));
+      for (const auto &child : frameNode->GetChildren()) {
+        if (!child) {
+          continue;
         }
+        if (buildItem_ == nullptr) {
+          buildItem_ = child;
+        }
+        child->MountToParent(host);
+        if (layoutWrapperNode) {
+          child->AdjustLayoutWrapperTree(layoutWrapperNode, true, true);
+        }
+      }
     }
+  }
+  {
+    auto customNode = DynamicCast<CustomNodeBase>(layoutWrapper->GetHostNode());
+    if (customNode) {
+      customNode->FireRecycleRenderFunc();
+    }
+  }
 
-    // call js measure
-    if (!host->FireOnMeasure(layoutWrapper)) {
-        // use normal measure step.
-        auto layoutConstraint = layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
-        const auto& children = layoutWrapper->GetAllChildrenWithBuild();
-        int32_t index = 0;
-        host->FireOnUpdateParam(layoutWrapper);
-        for (auto&& child : children) {
-            child->Measure(layoutConstraint);
-            auto size = child->GetGeometryNode()->GetFrameSize();
-            host->UpdateSize(index, size);
-            index++;
-        }
-        BoxLayoutAlgorithm::PerformMeasureSelf(layoutWrapper);
+  // call js measure
+  if (!host->FireOnMeasure(layoutWrapper)) {
+    // use normal measure step.
+    auto layoutConstraint =
+        layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
+    const auto &children = layoutWrapper->GetAllChildrenWithBuild();
+    int32_t index = 0;
+    host->FireOnUpdateParam(layoutWrapper);
+    for (auto &&child : children) {
+      child->Measure(layoutConstraint);
+      auto size = child->GetGeometryNode()->GetFrameSize();
+      host->UpdateSize(index, size);
+      index++;
     }
+    BoxLayoutAlgorithm::PerformMeasureSelf(layoutWrapper);
+  }
 }
 
-void CustomNodeLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
-{
-    auto host = DynamicCast<CustomMeasureLayoutNode>(layoutWrapper->GetHostNode());
-    if (!host->FireOnLayout(layoutWrapper)) {
-        PerformLayout(layoutWrapper);
-        for (auto&& child : layoutWrapper->GetAllChildrenWithBuild()) {
-            child->Layout();
-        }
+void CustomNodeLayoutAlgorithm::Layout(LayoutWrapper *layoutWrapper) {
+  auto host =
+      DynamicCast<CustomMeasureLayoutNode>(layoutWrapper->GetHostNode());
+  if (!host->FireOnLayout(layoutWrapper)) {
+    PerformLayout(layoutWrapper);
+    for (auto &&child : layoutWrapper->GetAllChildrenWithBuild()) {
+      child->Layout();
     }
+  }
 }
 
 } // namespace OHOS::Ace::NG

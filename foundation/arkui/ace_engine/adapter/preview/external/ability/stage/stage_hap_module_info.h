@@ -25,25 +25,25 @@
 
 namespace OHOS::Ace {
 class StageHapModuleInfo : public AceType {
-    DECLARE_ACE_TYPE(StageHapModuleInfo, AceType);
+  DECLARE_ACE_TYPE(StageHapModuleInfo, AceType);
 
 public:
-    StageHapModuleInfo() = default;
-    ~StageHapModuleInfo() override = default;
-    void Parse(const std::unique_ptr<JsonValue>& root);
-    const std::string& GetCompileMode() const;
-    const std::string& GetModuleName() const;
-    const std::string& GetPageProfile() const;
-    bool GetPartialUpdateFlag() const;
-    uint32_t GetLabelId() const;
+  StageHapModuleInfo() = default;
+  ~StageHapModuleInfo() override = default;
+  void Parse(const std::unique_ptr<JsonValue> &root);
+  const std::string &GetCompileMode() const;
+  const std::string &GetModuleName() const;
+  const std::string &GetPageProfile() const;
+  bool GetPartialUpdateFlag() const;
+  uint32_t GetLabelId() const;
 
 private:
-    std::string compileMode_;
-    std::string moduleName_;
-    std::string pageProfile_;
-    bool isPartialUpdate_ = true;
-    uint32_t labelId_ = 0;
-    ACE_DISALLOW_COPY_AND_MOVE(StageHapModuleInfo);
+  std::string compileMode_;
+  std::string moduleName_;
+  std::string pageProfile_;
+  bool isPartialUpdate_ = true;
+  uint32_t labelId_ = 0;
+  ACE_DISALLOW_COPY_AND_MOVE(StageHapModuleInfo);
 };
 } // namespace OHOS::Ace
 

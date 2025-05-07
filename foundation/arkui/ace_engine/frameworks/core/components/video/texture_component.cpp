@@ -20,14 +20,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> TextureComponent::CreateRenderNode()
-{
-    return RenderTexture::Create();
+RefPtr<RenderNode> TextureComponent::CreateRenderNode() {
+  return RenderTexture::Create();
 }
 
-RefPtr<Element> TextureComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<TextureElement>();
+RefPtr<Element> TextureComponent::CreateElement() {
+  return AceType::MakeRefPtr<TextureElement>();
 }
 
 } // namespace OHOS::Ace

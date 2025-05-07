@@ -21,21 +21,23 @@
 
 namespace OHOS::Ace {
 /**
- * @brief an interface for time change listeners. Listeners need to register to TimeEventProxy to receive time change
+ * @brief an interface for time change listeners. Listeners need to register to
+ * TimeEventProxy to receive time change
  */
 class TimeChangeListener : public AceType {
 public:
-    TimeChangeListener() = default;
-    ~TimeChangeListener() override = default;
+  TimeChangeListener() = default;
+  ~TimeChangeListener() override = default;
 
-    /**
-     * @brief This function is called when the system time changes.
-     *
-     * Subclasses should override this function to perform specific actions when the time changes.
-     */
-    virtual void OnTimeChange() = 0;
+  /**
+   * @brief This function is called when the system time changes.
+   *
+   * Subclasses should override this function to perform specific actions when
+   * the time changes.
+   */
+  virtual void OnTimeChange() = 0;
 
-    ACE_DISALLOW_COPY_AND_MOVE(TimeChangeListener);
+  ACE_DISALLOW_COPY_AND_MOVE(TimeChangeListener);
 };
 } // namespace OHOS::Ace
 

@@ -14,38 +14,38 @@
  */
 
 #include "render/rs_skia_filter.h"
-#include <memory>
 #include "draw/blend_mode.h"
+#include <memory>
 
 namespace OHOS {
 namespace Rosen {
-RSDrawingFilterOriginal::RSDrawingFilterOriginal(std::shared_ptr<Drawing::ImageFilter> imageFilter)
+RSDrawingFilterOriginal::RSDrawingFilterOriginal(
+    std::shared_ptr<Drawing::ImageFilter> imageFilter)
     : RSFilter(), imageFilter_(imageFilter) {}
 
 RSDrawingFilterOriginal::~RSDrawingFilterOriginal() {}
 
-Drawing::Brush RSDrawingFilterOriginal::GetBrush() const
-{
-    Drawing::Brush brush;
-    brush.SetAntiAlias(true);
-    Drawing::Filter filter;
-    filter.SetImageFilter(imageFilter_);
-    brush.SetFilter(filter);
-    return brush;
+Drawing::Brush RSDrawingFilterOriginal::GetBrush() const {
+  Drawing::Brush brush;
+  brush.SetAntiAlias(true);
+  Drawing::Filter filter;
+  filter.SetImageFilter(imageFilter_);
+  brush.SetFilter(filter);
+  return brush;
 }
 
-std::shared_ptr<Drawing::ImageFilter> RSDrawingFilterOriginal::GetImageFilter() const
-{
-    return imageFilter_;
+std::shared_ptr<Drawing::ImageFilter>
+RSDrawingFilterOriginal::GetImageFilter() const {
+  return imageFilter_;
 }
 
-void RSDrawingFilterOriginal::DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-    const Drawing::Rect& src, const Drawing::Rect& dst) const
-{
-    auto brush = GetBrush();
-    canvas.AttachBrush(brush);
-    canvas.DrawImageRect(*image, src, dst, Drawing::SamplingOptions());
-    canvas.DetachBrush();
+void RSDrawingFilterOriginal::DrawImageRect(
+    Drawing::Canvas &canvas, const std::shared_ptr<Drawing::Image> &image,
+    const Drawing::Rect &src, const Drawing::Rect &dst) const {
+  auto brush = GetBrush();
+  canvas.AttachBrush(brush);
+  canvas.DrawImageRect(*image, src, dst, Drawing::SamplingOptions());
+  canvas.DetachBrush();
 }
 } // namespace Rosen
 } // namespace OHOS

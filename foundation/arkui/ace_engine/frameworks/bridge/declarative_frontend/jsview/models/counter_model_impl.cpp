@@ -29,60 +29,53 @@ constexpr Dimension COUNTER_DEFAULT_RADIUS = 4.0_vp;
 
 } // namespace
 
-void CounterModelImpl::Create()
-{
-    std::list<RefPtr<Component>> children;
-    RefPtr<OHOS::Ace::CounterComponent> component = AceType::MakeRefPtr<CounterComponent>(children);
-    ViewStackProcessor::GetInstance()->ClaimElementId(component);
-    ViewStackProcessor::GetInstance()->Push(component);
+void CounterModelImpl::Create() {
+  std::list<RefPtr<Component>> children;
+  RefPtr<OHOS::Ace::CounterComponent> component =
+      AceType::MakeRefPtr<CounterComponent>(children);
+  ViewStackProcessor::GetInstance()->ClaimElementId(component);
+  ViewStackProcessor::GetInstance()->Push(component);
 
-    component->SetHeight(COUNTER_DEFAULT_HEIGHT);
-    component->SetWidth(COUNTER_DEFAULT_WIDTH);
-    component->SetControlWidth(COUNTER_DEFAULT_CONTROL_WIDTH);
-    component->SetControlRadius(COUNTER_DEFAULT_RADIUS);
+  component->SetHeight(COUNTER_DEFAULT_HEIGHT);
+  component->SetWidth(COUNTER_DEFAULT_WIDTH);
+  component->SetControlWidth(COUNTER_DEFAULT_CONTROL_WIDTH);
+  component->SetControlRadius(COUNTER_DEFAULT_RADIUS);
 }
-void CounterModelImpl::SetOnInc(CounterEventFunc&& onInc)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto counterComponent = AceType::DynamicCast<CounterComponent>(component);
-    counterComponent->SetOnInc(std::move(onInc));
+void CounterModelImpl::SetOnInc(CounterEventFunc &&onInc) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto counterComponent = AceType::DynamicCast<CounterComponent>(component);
+  counterComponent->SetOnInc(std::move(onInc));
 }
-void CounterModelImpl::SetOnDec(CounterEventFunc&& onDec)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto counterComponent = AceType::DynamicCast<CounterComponent>(component);
-    counterComponent->SetOnDec(std::move(onDec));
+void CounterModelImpl::SetOnDec(CounterEventFunc &&onDec) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto counterComponent = AceType::DynamicCast<CounterComponent>(component);
+  counterComponent->SetOnDec(std::move(onDec));
 }
-void CounterModelImpl::SetHeight(const Dimension& value)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto counterComponent = AceType::DynamicCast<CounterComponent>(component);
-    counterComponent->SetHeight(value);
+void CounterModelImpl::SetHeight(const Dimension &value) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto counterComponent = AceType::DynamicCast<CounterComponent>(component);
+  counterComponent->SetHeight(value);
 }
-void CounterModelImpl::SetWidth(const Dimension& value)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto counterComponent = AceType::DynamicCast<CounterComponent>(component);
-    counterComponent->SetWidth(value);
+void CounterModelImpl::SetWidth(const Dimension &value) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto counterComponent = AceType::DynamicCast<CounterComponent>(component);
+  counterComponent->SetWidth(value);
 }
-void CounterModelImpl::SetControlWidth(const Dimension& value)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto counterComponent = AceType::DynamicCast<CounterComponent>(component);
-    counterComponent->SetControlWidth(value);
+void CounterModelImpl::SetControlWidth(const Dimension &value) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto counterComponent = AceType::DynamicCast<CounterComponent>(component);
+  counterComponent->SetControlWidth(value);
 }
-void CounterModelImpl::SetStateChange(bool value)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto counterComponent = AceType::DynamicCast<CounterComponent>(component);
-    counterComponent->SetState(value);
+void CounterModelImpl::SetStateChange(bool value) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto counterComponent = AceType::DynamicCast<CounterComponent>(component);
+  counterComponent->SetState(value);
 }
-void CounterModelImpl::SetBackgroundColor(const Color& value)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto counterComponent = AceType::DynamicCast<CounterComponent>(component);
-    counterComponent->SetBackgroundColor(value);
+void CounterModelImpl::SetBackgroundColor(const Color &value) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto counterComponent = AceType::DynamicCast<CounterComponent>(component);
+  counterComponent->SetBackgroundColor(value);
 }
-void CounterModelImpl::SetEnableDec(bool enableDec) {};
-void CounterModelImpl::SetEnableInc(bool enableInc) {};
+void CounterModelImpl::SetEnableDec(bool enableDec){};
+void CounterModelImpl::SetEnableInc(bool enableInc){};
 } // namespace OHOS::Ace::Framework

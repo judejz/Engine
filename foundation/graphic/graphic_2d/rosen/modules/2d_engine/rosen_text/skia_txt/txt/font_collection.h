@@ -17,10 +17,10 @@
 #define ROSEN_MODULES_SPTEXT_FONT_COLLECTION_H
 
 #include <memory>
+#include <mutex>
 #include <set>
 #include <string>
 #include <unordered_map>
-#include <mutex>
 
 #include "modules/skparagraph/include/FontCollection.h"
 #include "txt/asset_font_manager.h"
@@ -30,37 +30,37 @@
 namespace txt {
 class FontCollection : public std::enable_shared_from_this<FontCollection> {
 public:
-    FontCollection();
+  FontCollection();
 
-    ~FontCollection();
+  ~FontCollection();
 
-    size_t GetFontManagersCount() const;
+  size_t GetFontManagersCount() const;
 
-    void SetupDefaultFontManager();
-    void SetDefaultFontManager(std::shared_ptr<RSFontMgr> fontManager);
-    void SetAssetFontManager(std::shared_ptr<RSFontMgr> fontManager);
-    void SetDynamicFontManager(std::shared_ptr<RSFontMgr> fontManager);
-    void SetTestFontManager(std::shared_ptr<RSFontMgr> fontManager);
+  void SetupDefaultFontManager();
+  void SetDefaultFontManager(std::shared_ptr<RSFontMgr> fontManager);
+  void SetAssetFontManager(std::shared_ptr<RSFontMgr> fontManager);
+  void SetDynamicFontManager(std::shared_ptr<RSFontMgr> fontManager);
+  void SetTestFontManager(std::shared_ptr<RSFontMgr> fontManager);
 
-    void DisableFontFallback();
+  void DisableFontFallback();
 
-    void ClearFontFamilyCache();
+  void ClearFontFamilyCache();
 
-    sk_sp<skia::textlayout::FontCollection> CreateSktFontCollection();
+  sk_sp<skia::textlayout::FontCollection> CreateSktFontCollection();
 
 private:
-    std::shared_ptr<RSFontMgr> defaultFontManager_;
-    std::shared_ptr<RSFontMgr> assetFontManager_;
-    std::shared_ptr<RSFontMgr> dynamicFontManager_;
-    std::shared_ptr<RSFontMgr> testFontManager_;
-    bool enableFontFallback_;
+  std::shared_ptr<RSFontMgr> defaultFontManager_;
+  std::shared_ptr<RSFontMgr> assetFontManager_;
+  std::shared_ptr<RSFontMgr> dynamicFontManager_;
+  std::shared_ptr<RSFontMgr> testFontManager_;
+  bool enableFontFallback_;
 
-    sk_sp<skia::textlayout::FontCollection> sktFontCollection_;
-    mutable std::mutex collectionMutex_;
+  sk_sp<skia::textlayout::FontCollection> sktFontCollection_;
+  mutable std::mutex collectionMutex_;
 
-    std::vector<std::shared_ptr<RSFontMgr>> GetFontManagerOrder() const;
+  std::vector<std::shared_ptr<RSFontMgr>> GetFontManagerOrder() const;
 
-    DISALLOW_COPY_AND_ASSIGN(FontCollection);
+  DISALLOW_COPY_AND_ASSIGN(FontCollection);
 };
 } // namespace txt
 

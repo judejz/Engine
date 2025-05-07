@@ -19,13 +19,12 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderStepperItem::Update(const RefPtr<Component>& component)
-{
-    RenderStepperItem::Update(component);
+void RosenRenderStepperItem::Update(const RefPtr<Component> &component) {
+  RenderStepperItem::Update(component);
 
-    if (auto rsNode = GetRSNode()) {
-        rsNode->SetClipToBounds(true);
-    }
+  if (auto rsNode = GetRSNode()) {
+    rsNode->SetClipToBounds(true);
+  }
 }
 
 } // namespace OHOS::Ace

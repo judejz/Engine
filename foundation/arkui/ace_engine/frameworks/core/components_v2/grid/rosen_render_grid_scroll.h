@@ -21,14 +21,14 @@
 namespace OHOS::Ace::V2 {
 
 class RosenRenderGridScroll : public RenderGridScroll {
-    DECLARE_ACE_TYPE(RosenRenderGridScroll, RenderGridScroll);
+  DECLARE_ACE_TYPE(RosenRenderGridScroll, RenderGridScroll);
 
 public:
-    RosenRenderGridScroll() = default;
-    ~RosenRenderGridScroll() override = default;
+  RosenRenderGridScroll() = default;
+  ~RosenRenderGridScroll() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Update(const RefPtr<Component> &component) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
 };

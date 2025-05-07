@@ -22,20 +22,19 @@ namespace OHOS {
 namespace Rosen {
 class RSDividedRenderUtil {
 public:
-    static BufferDrawParam CreateBufferDrawParam(
-        const RSSurfaceRenderNode& node,
-        bool inLocalCoordinate = false,
-        bool isClipHole = false,
-        bool forceCPU = false,
-        bool setColorFilter = true);
+  static BufferDrawParam CreateBufferDrawParam(const RSSurfaceRenderNode &node,
+                                               bool inLocalCoordinate = false,
+                                               bool isClipHole = false,
+                                               bool forceCPU = false,
+                                               bool setColorFilter = true);
+
 private:
-    static void CalculateSurfaceNodeClipRects(
-        const RSSurfaceRenderNode& node,
-        const RectF& absBounds,
-        const RectF& localBounds,
-        bool inLocalCoordinate,
-        BufferDrawParam& params);
+  static void CalculateSurfaceNodeClipRects(const RSSurfaceRenderNode &node,
+                                            const RectF &absBounds,
+                                            const RectF &localBounds,
+                                            bool inLocalCoordinate,
+                                            BufferDrawParam &params);
 };
-} // Rosen
-} // OHOS
+} // namespace Rosen
+} // namespace OHOS
 #endif

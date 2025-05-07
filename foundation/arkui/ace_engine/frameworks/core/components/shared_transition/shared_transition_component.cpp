@@ -20,119 +20,97 @@
 
 namespace OHOS::Ace {
 
-SharedTransitionComponent::SharedTransitionComponent(const ComposeId& id, const std::string& name, ShareId shareId)
-    : ComposedComponent(id, name), shareId_(std::move(shareId))
-{
-    InitEnableStatus();
+SharedTransitionComponent::SharedTransitionComponent(const ComposeId &id,
+                                                     const std::string &name,
+                                                     ShareId shareId)
+    : ComposedComponent(id, name), shareId_(std::move(shareId)) {
+  InitEnableStatus();
 }
 
-void SharedTransitionComponent::SetOption(const TweenOption& option)
-{
-    option_ = option;
+void SharedTransitionComponent::SetOption(const TweenOption &option) {
+  option_ = option;
 }
 
-const TweenOption& SharedTransitionComponent::GetOption() const
-{
-    return option_;
+const TweenOption &SharedTransitionComponent::GetOption() const {
+  return option_;
 }
 
-const ShareId& SharedTransitionComponent::GetShareId() const
-{
-    return shareId_;
+const ShareId &SharedTransitionComponent::GetShareId() const {
+  return shareId_;
 }
 
-RefPtr<Element> SharedTransitionComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<SharedTransitionElement>(GetId());
+RefPtr<Element> SharedTransitionComponent::CreateElement() {
+  return AceType::MakeRefPtr<SharedTransitionElement>(GetId());
 }
 
-void SharedTransitionComponent::SetEffect(RefPtr<SharedTransitionEffect>& effect)
-{
-    if (effect) {
-        effect_ = effect;
-    } else {
-        effect_ = SharedTransitionEffect::GetSharedTransitionEffect(
-            SharedTransitionEffectType::SHARED_EFFECT_EXCHANGE, shareId_);
-    }
+void SharedTransitionComponent::SetEffect(
+    RefPtr<SharedTransitionEffect> &effect) {
+  if (effect) {
+    effect_ = effect;
+  } else {
+    effect_ = SharedTransitionEffect::GetSharedTransitionEffect(
+        SharedTransitionEffectType::SHARED_EFFECT_EXCHANGE, shareId_);
+  }
 }
 
-const RefPtr<SharedTransitionEffect>& SharedTransitionComponent::GetEffect() const
-{
-    return effect_;
+const RefPtr<SharedTransitionEffect> &
+SharedTransitionComponent::GetEffect() const {
+  return effect_;
 }
 
-void SharedTransitionComponent::InitEnableStatus()
-{
-    // In the watch scene, drag to return to the previous page, and disable shared element transitions
-    if (SystemProperties::GetDeviceType() == DeviceType::WATCH) {
-        enablePopEnter_ = false;
-        enablePopExit_ = false;
-    }
+void SharedTransitionComponent::InitEnableStatus() {
+  // In the watch scene, drag to return to the previous page, and disable shared
+  // element transitions
+  if (SystemProperties::GetDeviceType() == DeviceType::WATCH) {
+    enablePopEnter_ = false;
+    enablePopExit_ = false;
+  }
 }
 
-bool SharedTransitionComponent::IsEnablePopEnter() const
-{
-    return enablePopEnter_;
+bool SharedTransitionComponent::IsEnablePopEnter() const {
+  return enablePopEnter_;
 }
 
-void SharedTransitionComponent::SetEnablePopEnter(bool enablePopEnter)
-{
-    enablePopEnter_ = enablePopEnter;
+void SharedTransitionComponent::SetEnablePopEnter(bool enablePopEnter) {
+  enablePopEnter_ = enablePopEnter;
 }
 
-bool SharedTransitionComponent::IsEnablePushEnter() const
-{
-    return enablePushEnter_;
+bool SharedTransitionComponent::IsEnablePushEnter() const {
+  return enablePushEnter_;
 }
 
-void SharedTransitionComponent::SetEnablePushEnter(bool enablePushEnter)
-{
-    enablePushEnter_ = enablePushEnter;
+void SharedTransitionComponent::SetEnablePushEnter(bool enablePushEnter) {
+  enablePushEnter_ = enablePushEnter;
 }
 
-bool SharedTransitionComponent::IsEnablePopExit() const
-{
-    return enablePopExit_;
+bool SharedTransitionComponent::IsEnablePopExit() const {
+  return enablePopExit_;
 }
 
-void SharedTransitionComponent::SetEnablePopExit(bool enablePopExit)
-{
-    enablePopExit_ = enablePopExit;
+void SharedTransitionComponent::SetEnablePopExit(bool enablePopExit) {
+  enablePopExit_ = enablePopExit;
 }
 
-bool SharedTransitionComponent::IsEnablePushExit() const
-{
-    return enablePushExit_;
+bool SharedTransitionComponent::IsEnablePushExit() const {
+  return enablePushExit_;
 }
 
-void SharedTransitionComponent::SetEnablePushExit(bool enablePushExit)
-{
-    enablePushExit_ = enablePushExit;
+void SharedTransitionComponent::SetEnablePushExit(bool enablePushExit) {
+  enablePushExit_ = enablePushExit;
 }
 
-void SharedTransitionComponent::SetShareId(const ShareId& shareId)
-{
-    shareId_ = shareId;
+void SharedTransitionComponent::SetShareId(const ShareId &shareId) {
+  shareId_ = shareId;
 }
 
-void SharedTransitionComponent::SetOpacity(float opacity)
-{
-    opacity_ = opacity;
+void SharedTransitionComponent::SetOpacity(float opacity) {
+  opacity_ = opacity;
 }
 
-float SharedTransitionComponent::GetOpacity() const
-{
-    return opacity_;
-}
+float SharedTransitionComponent::GetOpacity() const { return opacity_; }
 
-void SharedTransitionComponent::SetZIndex(int32_t index)
-{
-    zIndex_ = index;
-}
+void SharedTransitionComponent::SetZIndex(int32_t index) { zIndex_ = index; }
 
-int32_t SharedTransitionComponent::GetZIndex() const
-{
-    return zIndex_;
-}
+int32_t SharedTransitionComponent::GetZIndex() const { return zIndex_; }
 
 } // namespace OHOS::Ace

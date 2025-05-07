@@ -16,15 +16,24 @@
 #ifndef OHOS_ACE_FRAMEWORK_CJ_DATA_CHANGE_LISTENER_H
 #define OHOS_ACE_FRAMEWORK_CJ_DATA_CHANGE_LISTENER_H
 
-#include "ffi_remote_data.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
+#include "ffi_remote_data.h"
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkDataChangeListenerOnDataReloaded(int64_t listenerId);
-CJ_EXPORT void FfiOHOSAceFrameworkDataChangeListenerOnDataAdded(int64_t listenerId, int64_t index);
-CJ_EXPORT void FfiOHOSAceFrameworkDataChangeListenerOnDataDeleted(int64_t listenerId, int64_t index);
-CJ_EXPORT void FfiOHOSAceFrameworkDataChangeListenerOnDataChanged(int64_t listenerId, int64_t index);
-CJ_EXPORT void FfiOHOSAceFrameworkDataChangeListenerOnDataMoved(int64_t listenerId, int64_t from, int64_t to);
+CJ_EXPORT void
+FfiOHOSAceFrameworkDataChangeListenerOnDataReloaded(int64_t listenerId);
+CJ_EXPORT void
+FfiOHOSAceFrameworkDataChangeListenerOnDataAdded(int64_t listenerId,
+                                                 int64_t index);
+CJ_EXPORT void
+FfiOHOSAceFrameworkDataChangeListenerOnDataDeleted(int64_t listenerId,
+                                                   int64_t index);
+CJ_EXPORT void
+FfiOHOSAceFrameworkDataChangeListenerOnDataChanged(int64_t listenerId,
+                                                   int64_t index);
+CJ_EXPORT void
+FfiOHOSAceFrameworkDataChangeListenerOnDataMoved(int64_t listenerId,
+                                                 int64_t from, int64_t to);
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_DATA_CHANGE_LISTENER_H

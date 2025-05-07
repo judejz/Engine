@@ -18,36 +18,42 @@
 
 namespace OHOS::Ace::Framework {
 
-JSRef<JSObject> JsKeyFunction::createKeyEvent(KeyEventInfo& event)
-{
-    JSRef<JSObjTemplate> objectTemplate = JSRef<JSObjTemplate>::New();
-    objectTemplate->SetInternalFieldCount(1);
-    JSRef<JSObject> keyEventObj = objectTemplate->NewInstance();
-    keyEventObj->SetProperty<int32_t>("type", static_cast<int32_t>(event.GetKeyType()));
-    keyEventObj->SetProperty<int32_t>("keyCode", static_cast<int32_t>(event.GetKeyCode()));
-    keyEventObj->SetProperty<const char*>("keyText", event.GetKeyText());
-    keyEventObj->SetProperty<int32_t>("keySource", static_cast<int32_t>(event.GetKeySource()));
-    keyEventObj->SetProperty<int64_t>("deviceId", event.GetDeviceId());
-    keyEventObj->SetProperty<int32_t>("metaKey", event.GetMetaKey());
-    keyEventObj->SetProperty<double>("timestamp", static_cast<double>(event.GetTimeStamp().time_since_epoch().count()));
-    keyEventObj->SetPropertyObject("stopPropagation", JSRef<JSFunc>::New<FunctionCallback>(JsStopPropagation));
-    keyEventObj->SetPropertyObject("getModifierKeyState",
-        JSRef<JSFunc>::New<FunctionCallback>(NG::ArkTSUtils::JsGetModifierKeyState));
-    keyEventObj->SetProperty<int32_t>("intentionCode", static_cast<int32_t>(event.GetKeyIntention()));
-    keyEventObj->Wrap<KeyEventInfo>(&event);
-    return keyEventObj;
+JSRef<JSObject> JsKeyFunction::createKeyEvent(KeyEventInfo &event) {
+  JSRef<JSObjTemplate> objectTemplate = JSRef<JSObjTemplate>::New();
+  objectTemplate->SetInternalFieldCount(1);
+  JSRef<JSObject> keyEventObj = objectTemplate->NewInstance();
+  keyEventObj->SetProperty<int32_t>("type",
+                                    static_cast<int32_t>(event.GetKeyType()));
+  keyEventObj->SetProperty<int32_t>("keyCode",
+                                    static_cast<int32_t>(event.GetKeyCode()));
+  keyEventObj->SetProperty<const char *>("keyText", event.GetKeyText());
+  keyEventObj->SetProperty<int32_t>("keySource",
+                                    static_cast<int32_t>(event.GetKeySource()));
+  keyEventObj->SetProperty<int64_t>("deviceId", event.GetDeviceId());
+  keyEventObj->SetProperty<int32_t>("metaKey", event.GetMetaKey());
+  keyEventObj->SetProperty<double>(
+      "timestamp",
+      static_cast<double>(event.GetTimeStamp().time_since_epoch().count()));
+  keyEventObj->SetPropertyObject(
+      "stopPropagation",
+      JSRef<JSFunc>::New<FunctionCallback>(JsStopPropagation));
+  keyEventObj->SetPropertyObject("getModifierKeyState",
+                                 JSRef<JSFunc>::New<FunctionCallback>(
+                                     NG::ArkTSUtils::JsGetModifierKeyState));
+  keyEventObj->SetProperty<int32_t>(
+      "intentionCode", static_cast<int32_t>(event.GetKeyIntention()));
+  keyEventObj->Wrap<KeyEventInfo>(&event);
+  return keyEventObj;
 }
 
-void JsKeyFunction::Execute(OHOS::Ace::KeyEventInfo& event)
-{
-    JSRef<JSVal> param = JSRef<JSObject>::Cast(createKeyEvent(event));
-    JsFunction::ExecuteJS(1, &param);
+void JsKeyFunction::Execute(OHOS::Ace::KeyEventInfo &event) {
+  JSRef<JSVal> param = JSRef<JSObject>::Cast(createKeyEvent(event));
+  JsFunction::ExecuteJS(1, &param);
 }
 
-JSRef<JSVal> JsKeyFunction::ExecuteWithValue(OHOS::Ace::KeyEventInfo& event)
-{
-    JSRef<JSVal> param = JSRef<JSObject>::Cast(createKeyEvent(event));
-    return JsFunction::ExecuteJS(1, &param);
+JSRef<JSVal> JsKeyFunction::ExecuteWithValue(OHOS::Ace::KeyEventInfo &event) {
+  JSRef<JSVal> param = JSRef<JSObject>::Cast(createKeyEvent(event));
+  return JsFunction::ExecuteJS(1, &param);
 }
 
 } // namespace OHOS::Ace::Framework

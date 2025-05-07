@@ -25,45 +25,47 @@ namespace OHOS::Ace {
 class SharedTransitionEffect;
 
 class ACE_EXPORT SharedTransitionComponent : public ComposedComponent {
-    DECLARE_ACE_TYPE(SharedTransitionComponent, ComposedComponent);
+  DECLARE_ACE_TYPE(SharedTransitionComponent, ComposedComponent);
 
 public:
-    SharedTransitionComponent(const ComposeId& id, const std::string& name, ShareId shareId);
-    ~SharedTransitionComponent() override = default;
+  SharedTransitionComponent(const ComposeId &id, const std::string &name,
+                            ShareId shareId);
+  ~SharedTransitionComponent() override = default;
 
-    void SetOption(const TweenOption& option);
+  void SetOption(const TweenOption &option);
 
-    const TweenOption& GetOption() const;
-    const ShareId& GetShareId() const;
-    const RefPtr<SharedTransitionEffect>& GetEffect() const;
-    void SetEffect(RefPtr<SharedTransitionEffect>& effect);
-    RefPtr<Element> CreateElement() override;
-    bool IsEnablePopEnter() const;
-    void SetEnablePopEnter(bool enablePopEnter);
-    bool IsEnablePushEnter() const;
-    void SetEnablePushEnter(bool enablePushEnter);
-    bool IsEnablePopExit() const;
-    void SetEnablePopExit(bool enablePopExit);
-    bool IsEnablePushExit() const;
-    void SetEnablePushExit(bool enablePushExit);
-    void SetShareId(const ShareId& shareId);
-    void SetOpacity(float opacity);
-    float GetOpacity() const;
-    void SetZIndex(int32_t index);
-    int32_t GetZIndex() const;
+  const TweenOption &GetOption() const;
+  const ShareId &GetShareId() const;
+  const RefPtr<SharedTransitionEffect> &GetEffect() const;
+  void SetEffect(RefPtr<SharedTransitionEffect> &effect);
+  RefPtr<Element> CreateElement() override;
+  bool IsEnablePopEnter() const;
+  void SetEnablePopEnter(bool enablePopEnter);
+  bool IsEnablePushEnter() const;
+  void SetEnablePushEnter(bool enablePushEnter);
+  bool IsEnablePopExit() const;
+  void SetEnablePopExit(bool enablePopExit);
+  bool IsEnablePushExit() const;
+  void SetEnablePushExit(bool enablePushExit);
+  void SetShareId(const ShareId &shareId);
+  void SetOpacity(float opacity);
+  float GetOpacity() const;
+  void SetZIndex(int32_t index);
+  int32_t GetZIndex() const;
 
 private:
-    void InitEnableStatus();
+  void InitEnableStatus();
 
-    ShareId shareId_;
-    TweenOption option_;
-    RefPtr<SharedTransitionEffect> effect_;
-    bool enablePopEnter_ = true;    // enable shared transition when page in pop enter scene.
-    bool enablePopExit_ = true;
-    bool enablePushEnter_ = true;
-    bool enablePushExit_ = true;
-    float opacity_ = 1.0;
-    int32_t zIndex_ = 0;
+  ShareId shareId_;
+  TweenOption option_;
+  RefPtr<SharedTransitionEffect> effect_;
+  bool enablePopEnter_ =
+      true; // enable shared transition when page in pop enter scene.
+  bool enablePopExit_ = true;
+  bool enablePushEnter_ = true;
+  bool enablePushExit_ = true;
+  float opacity_ = 1.0;
+  int32_t zIndex_ = 0;
 };
 
 } // namespace OHOS::Ace

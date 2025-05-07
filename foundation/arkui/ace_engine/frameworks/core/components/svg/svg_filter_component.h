@@ -22,30 +22,28 @@
 namespace OHOS::Ace {
 
 class SvgFilterComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(SvgFilterComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(SvgFilterComponent, ComponentGroup);
 
 public:
-    SvgFilterComponent();
-    explicit SvgFilterComponent(const std::list<RefPtr<Component>>& children);
-    ~SvgFilterComponent() override = default;
-    void InitDeclaration();
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  SvgFilterComponent();
+  explicit SvgFilterComponent(const std::list<RefPtr<Component>> &children);
+  ~SvgFilterComponent() override = default;
+  void InitDeclaration();
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    void SetDeclaration(const RefPtr<SvgFilterDeclaration>& declaration);
+  void SetDeclaration(const RefPtr<SvgFilterDeclaration> &declaration);
 
-    const RefPtr<SvgFilterDeclaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
+  const RefPtr<SvgFilterDeclaration> &GetDeclaration() const {
+    return declaration_;
+  }
 
-    void Inherit(const RefPtr<SvgBaseDeclaration>& parent)
-    {
-        declaration_->Inherit(parent);
-    }
+  void Inherit(const RefPtr<SvgBaseDeclaration> &parent) {
+    declaration_->Inherit(parent);
+  }
 
 private:
-    RefPtr<SvgFilterDeclaration> declaration_;
+  RefPtr<SvgFilterDeclaration> declaration_;
 };
 
 } // namespace OHOS::Ace

@@ -21,9 +21,9 @@
 #include "core/interfaces/cjui/cjui_api.h"
 
 namespace OHOS::Ace::NG::NodeModifier {
-const ArkUITimepickerModifier* GetTimepickerModifier();
-const CJUITimepickerModifier* GetCJUITimepickerModifier();
-void SetTimePickerOnChange(ArkUINodeHandle node, void* extraParam);
-}
+const ArkUITimepickerModifier *GetTimepickerModifier();
+const CJUITimepickerModifier *GetCJUITimepickerModifier();
+void SetTimePickerOnChange(ArkUINodeHandle node, void *extraParam);
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_NODE_TIME_PICKER_MODIFIER_H

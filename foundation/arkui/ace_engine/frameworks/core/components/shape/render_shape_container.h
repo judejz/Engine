@@ -22,70 +22,49 @@
 namespace OHOS::Ace {
 
 class RenderShapeContainer : public RenderNode {
-    DECLARE_ACE_TYPE(RenderShapeContainer, RenderNode);
+  DECLARE_ACE_TYPE(RenderShapeContainer, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
-    ~RenderShapeContainer() override = default;
+  static RefPtr<RenderNode> Create();
+  ~RenderShapeContainer() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 
-    void OnAttachContext() override
-    {
-        const std::function<void()> callback = [weak = WeakClaim(this)] {
-            auto renderShapeContainer = weak.Upgrade();
-            if (renderShapeContainer) {
-                renderShapeContainer->MarkNeedLayout();
-            }
-        };
-        viewBox_.SetContextAndCallback(context_, callback);
-    }
+  void OnAttachContext() override {
+    const std::function<void()> callback = [weak = WeakClaim(this)] {
+      auto renderShapeContainer = weak.Upgrade();
+      if (renderShapeContainer) {
+        renderShapeContainer->MarkNeedLayout();
+      }
+    };
+    viewBox_.SetContextAndCallback(context_, callback);
+  }
 
-    FillState GetFillState() const
-    {
-        return fillState_;
-    }
+  FillState GetFillState() const { return fillState_; }
 
-    StrokeState GetStrokeState() const
-    {
-        return strokeState_;
-    }
+  StrokeState GetStrokeState() const { return strokeState_; }
 
-    bool GetAntiAlias() const
-    {
-        return antiAlias_.first && antiAlias_.second;
-    }
+  bool GetAntiAlias() const { return antiAlias_.first && antiAlias_.second; }
 
-    ShapeViewBox GetShapeViewBox() const
-    {
-        return viewBox_;
-    }
+  ShapeViewBox GetShapeViewBox() const { return viewBox_; }
 
-    std::vector<double> GetMesh() const
-    {
-        return mesh_;
-    }
+  std::vector<double> GetMesh() const { return mesh_; }
 
-    int32_t GetRow() const
-    {
-        return row_;
-    }
+  int32_t GetRow() const { return row_; }
 
-    int32_t GetColumn() const
-    {
-        return column_;
-    }
+  int32_t GetColumn() const { return column_; }
+
 protected:
-    ShapeViewBox viewBox_;
-    bool hasDefineWidth_ = false;
-    bool hasDefineHeight_ = false;
-    FillState fillState_;
-    StrokeState strokeState_;
-    std::pair<bool, bool> antiAlias_ = std::make_pair(false, true);
-    int32_t row_ = 0;
-    int32_t column_ = 0;
-    std::vector<double> mesh_;
+  ShapeViewBox viewBox_;
+  bool hasDefineWidth_ = false;
+  bool hasDefineHeight_ = false;
+  FillState fillState_;
+  StrokeState strokeState_;
+  std::pair<bool, bool> antiAlias_ = std::make_pair(false, true);
+  int32_t row_ = 0;
+  int32_t column_ = 0;
+  std::vector<double> mesh_;
 };
 
 } // namespace OHOS::Ace

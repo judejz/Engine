@@ -19,33 +19,31 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMSvgFeComposite::DOMSvgFeComposite(NodeId nodeId, const std::string& nodeName) : DOMSvgBase(nodeId, nodeName) {}
+DOMSvgFeComposite::DOMSvgFeComposite(NodeId nodeId, const std::string &nodeName)
+    : DOMSvgBase(nodeId, nodeName) {}
 
-RefPtr<Component> DOMSvgFeComposite::GetSpecializedComponent()
-{
-    return feCompositeComponent_;
+RefPtr<Component> DOMSvgFeComposite::GetSpecializedComponent() {
+  return feCompositeComponent_;
 }
 
-void DOMSvgFeComposite::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
-{
-    feCompositeComponent_->InsertChild(slot, child->GetSpecializedComponent());
+void DOMSvgFeComposite::OnChildNodeAdded(const RefPtr<DOMNode> &child,
+                                         int32_t slot) {
+  feCompositeComponent_->InsertChild(slot, child->GetSpecializedComponent());
 }
 
-void DOMSvgFeComposite::OnMounted(const RefPtr<DOMNode>& parentNode)
-{
-    DOMSvgBase::InheritAttrs(parentNode);
+void DOMSvgFeComposite::OnMounted(const RefPtr<DOMNode> &parentNode) {
+  DOMSvgBase::InheritAttrs(parentNode);
 }
 
-void DOMSvgFeComposite::PrepareSpecializedComponent()
-{
-    if (!feCompositeComponent_) {
-        feCompositeComponent_ = AceType::MakeRefPtr<SvgFeCompositeComponent>();
-    }
-    auto declaration = AceType::DynamicCast<SvgFeCompositeDeclaration>(declaration_);
-    if (declaration) {
-        feCompositeComponent_->SetDeclaration(declaration);
-    }
+void DOMSvgFeComposite::PrepareSpecializedComponent() {
+  if (!feCompositeComponent_) {
+    feCompositeComponent_ = AceType::MakeRefPtr<SvgFeCompositeComponent>();
+  }
+  auto declaration =
+      AceType::DynamicCast<SvgFeCompositeDeclaration>(declaration_);
+  if (declaration) {
+    feCompositeComponent_->SetDeclaration(declaration);
+  }
 }
-
 
 } // namespace OHOS::Ace::Framework

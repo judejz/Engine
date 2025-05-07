@@ -21,57 +21,57 @@
 
 namespace OHOS::Ace::Framework {
 
-void NavigatorModelImpl::Create()
-{
-    RefPtr<OHOS::Ace::Component> child;
-    auto navigatorComponent = AceType::MakeRefPtr<OHOS::Ace::NavigatorComponent>(child);
-    ViewStackProcessor::GetInstance()->Push(navigatorComponent);
+void NavigatorModelImpl::Create() {
+  RefPtr<OHOS::Ace::Component> child;
+  auto navigatorComponent =
+      AceType::MakeRefPtr<OHOS::Ace::NavigatorComponent>(child);
+  ViewStackProcessor::GetInstance()->Push(navigatorComponent);
 }
 
-void NavigatorModelImpl::SetType(NavigatorType value)
-{
-    auto navigator = AceType::DynamicCast<NavigatorComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    navigator->SetType(value);
+void NavigatorModelImpl::SetType(NavigatorType value) {
+  auto navigator = AceType::DynamicCast<NavigatorComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  navigator->SetType(value);
 }
 
-void NavigatorModelImpl::SetActive(bool active)
-{
-    auto navigator = AceType::DynamicCast<NavigatorComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (navigator) {
-        navigator->SetActive(active);
-    }
+void NavigatorModelImpl::SetActive(bool active) {
+  auto navigator = AceType::DynamicCast<NavigatorComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (navigator) {
+    navigator->SetActive(active);
+  }
 }
 
-void NavigatorModelImpl::SetUri(const std::string& uri)
-{
-    auto navigator = AceType::DynamicCast<NavigatorComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (navigator) {
-        navigator->SetUri(uri);
-    }
+void NavigatorModelImpl::SetUri(const std::string &uri) {
+  auto navigator = AceType::DynamicCast<NavigatorComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (navigator) {
+    navigator->SetUri(uri);
+  }
 }
 
-void NavigatorModelImpl::SetParams(const std::string& params)
-{
-    auto navigator = AceType::DynamicCast<NavigatorComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (navigator) {
-        navigator->SetParams(params);
-    }
+void NavigatorModelImpl::SetParams(const std::string &params) {
+  auto navigator = AceType::DynamicCast<NavigatorComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (navigator) {
+    navigator->SetParams(params);
+  }
 }
 
-void NavigatorModelImpl::SetIsDefWidth(bool isDefWidth)
-{
-    auto navigator = AceType::DynamicCast<NavigatorComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (navigator) {
-        navigator->SetIsDefWidth(true);
-    }
+void NavigatorModelImpl::SetIsDefWidth(bool isDefWidth) {
+  auto navigator = AceType::DynamicCast<NavigatorComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (navigator) {
+    navigator->SetIsDefWidth(true);
+  }
 }
 
-void NavigatorModelImpl::SetIsDefHeight(bool isDefHeight)
-{
-    auto navigator = AceType::DynamicCast<NavigatorComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (navigator) {
-        navigator->SetIsDefHeight(true);
-    }
+void NavigatorModelImpl::SetIsDefHeight(bool isDefHeight) {
+  auto navigator = AceType::DynamicCast<NavigatorComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (navigator) {
+    navigator->SetIsDefHeight(true);
+  }
 }
 
 } // namespace OHOS::Ace::Framework

@@ -23,52 +23,68 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT StepperItemLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(StepperItemLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(StepperItemLayoutProperty, LayoutProperty);
 
 public:
-    StepperItemLayoutProperty() = default;
-    ~StepperItemLayoutProperty() override = default;
+  StepperItemLayoutProperty() = default;
+  ~StepperItemLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<StepperItemLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(AceType::DynamicCast<LayoutProperty>(this));
-        value->propLeftLabel_ = CloneLeftLabel();
-        value->propRightLabel_ = CloneRightLabel();
-        value->propLabelStatus_ = CloneLabelStatus();
-        return value;
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<StepperItemLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        AceType::DynamicCast<LayoutProperty>(this));
+    value->propLeftLabel_ = CloneLeftLabel();
+    value->propRightLabel_ = CloneRightLabel();
+    value->propLabelStatus_ = CloneLabelStatus();
+    return value;
+  }
+
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetLeftLabel();
+    ResetRightLabel();
+    ResetLabelStatus();
+  }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    LayoutProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    json->PutExtAttr("prevLabel",
+                     GetLeftLabel()
+                         .value_or(Localization::GetInstance()->GetEntryLetters(
+                             "stepper.back"))
+                         .c_str(),
+                     filter);
+    json->PutExtAttr("nextLabel",
+                     GetRightLabel()
+                         .value_or(Localization::GetInstance()->GetEntryLetters(
+                             "stepper.next"))
+                         .c_str(),
+                     filter);
+    static const std::map<std::string, std::string> STATUS_TO_STRING = {
+        {"normal", "ItemState.Normal"},
+        {"disabled", "ItemState.Disabled"},
+        {"waiting", "ItemState.Waiting"},
+        {"skip", "ItemState.Skip"}};
+    json->PutExtAttr(
+        "status",
+        STATUS_TO_STRING.at(GetLabelStatus().value_or("normal")).c_str(),
+        filter);
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetLeftLabel();
-        ResetRightLabel();
-        ResetLabelStatus();
-    }
-
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        LayoutProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        json->PutExtAttr("prevLabel",
-            GetLeftLabel().value_or(Localization::GetInstance()->GetEntryLetters("stepper.back")).c_str(), filter);
-        json->PutExtAttr("nextLabel",
-            GetRightLabel().value_or(Localization::GetInstance()->GetEntryLetters("stepper.next")).c_str(), filter);
-        static const std::map<std::string, std::string> STATUS_TO_STRING = { { "normal", "ItemState.Normal" },
-            { "disabled", "ItemState.Disabled" }, { "waiting", "ItemState.Waiting" }, { "skip", "ItemState.Skip" } };
-        json->PutExtAttr("status", STATUS_TO_STRING.at(GetLabelStatus().value_or("normal")).c_str(), filter);
-    }
-
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(LeftLabel, std::string, PROPERTY_UPDATE_LAYOUT);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(RightLabel, std::string, PROPERTY_UPDATE_LAYOUT);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(LabelStatus, std::string, PROPERTY_UPDATE_LAYOUT);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(LeftLabel, std::string,
+                                         PROPERTY_UPDATE_LAYOUT);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(RightLabel, std::string,
+                                         PROPERTY_UPDATE_LAYOUT);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(LabelStatus, std::string,
+                                         PROPERTY_UPDATE_LAYOUT);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(StepperItemLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(StepperItemLayoutProperty);
 };
 
 } // namespace OHOS::Ace::NG

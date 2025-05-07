@@ -26,26 +26,25 @@ constexpr int32_t MIN_INTERNAL_NET_ID = 1;
 constexpr int32_t MAX_INTERNAL_NET_ID = 50;
 constexpr int32_t MIN_NET_ID = 100;
 constexpr int32_t MAX_NET_ID = 0xFFFF - 0x400;
-inline bool IsInternalNetId(int32_t netId)
-{
-    return netId >= MIN_INTERNAL_NET_ID && netId <= MAX_INTERNAL_NET_ID;
+inline bool IsInternalNetId(int32_t netId) {
+  return netId >= MIN_INTERNAL_NET_ID && netId <= MAX_INTERNAL_NET_ID;
 }
-}
+} // namespace OHOS::NetManagerStandard
 namespace OHOS::NetManagerStandard::CommonUtils {
-inline std::vector<std::string> Split(const std::string &str, const std::string &sep)
-{
-    std::string s = str;
-    std::vector<std::string> res;
-    while (!s.empty()) {
-        size_t pos = s.find(sep);
-        if (pos == std::string::npos) {
-            res.emplace_back(s);
-            break;
-        }
-        res.emplace_back(s.substr(0, pos));
-        s = s.substr(pos + sep.size());
+inline std::vector<std::string> Split(const std::string &str,
+                                      const std::string &sep) {
+  std::string s = str;
+  std::vector<std::string> res;
+  while (!s.empty()) {
+    size_t pos = s.find(sep);
+    if (pos == std::string::npos) {
+      res.emplace_back(s);
+      break;
     }
-    return res;
+    res.emplace_back(s.substr(0, pos));
+    s = s.substr(pos + sep.size());
+  }
+  return res;
 }
 std::string Strip(const std::string &str, char ch = ' ');
 std::string ToLower(const std::string &s);
@@ -73,15 +72,16 @@ bool IsValidDomain(const std::string &domain);
 bool HasInternetPermission();
 std::string Trim(const std::string &str);
 bool IsUrlRegexValid(const std::string &regex);
-std::string InsertCharBefore(const std::string &input, const char from, const char preChar, const char nextChar);
+std::string InsertCharBefore(const std::string &input, const char from,
+                             const char preChar, const char nextChar);
 std::string ReplaceCharacters(const std::string &input);
 bool UrlRegexParse(const std::string &str, const std::string &patternStr);
 uint64_t GenRandomNumber();
 
-inline uint64_t GetCurrentSecond()
-{
-    return std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch())
-        .count();
+inline uint64_t GetCurrentSecond() {
+  return std::chrono::duration_cast<std::chrono::seconds>(
+             std::chrono::system_clock::now().time_since_epoch())
+      .count();
 }
 
 bool WriteFile(const std::string &filePath, const std::string &fileContent);

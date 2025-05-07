@@ -22,27 +22,29 @@
 #include "common/rs_macros.h"
 #include "image/gpu_context.h"
 
-typedef void* EGLSurface;
-typedef void* EGLContext;
-typedef void* EGLDisplay;
+typedef void *EGLSurface;
+typedef void *EGLContext;
+typedef void *EGLDisplay;
 
 namespace OHOS::Rosen {
 
-class RSB_EXPORT RSSharedContext final : public std::enable_shared_from_this<RSSharedContext> {
+class RSB_EXPORT RSSharedContext final
+    : public std::enable_shared_from_this<RSSharedContext> {
 public:
-    static std::shared_ptr<RSSharedContext> MakeSharedGLContext(EGLContext context);
+  static std::shared_ptr<RSSharedContext>
+  MakeSharedGLContext(EGLContext context);
 
-    ~RSSharedContext();
-    void MakeCurrent();
-    std::shared_ptr<Drawing::GPUContext> MakeDrContext();
+  ~RSSharedContext();
+  void MakeCurrent();
+  std::shared_ptr<Drawing::GPUContext> MakeDrContext();
 
 private:
-    RSSharedContext(EGLDisplay display, EGLContext context, EGLSurface surface)
-        : display_(display), context_(context), surface_(surface) {}
+  RSSharedContext(EGLDisplay display, EGLContext context, EGLSurface surface)
+      : display_(display), context_(context), surface_(surface) {}
 
-    EGLDisplay display_ = nullptr;
-    EGLContext context_ = nullptr;
-    EGLSurface surface_ = nullptr;
+  EGLDisplay display_ = nullptr;
+  EGLContext context_ = nullptr;
+  EGLSurface surface_ = nullptr;
 };
 } // namespace OHOS::Rosen
 #endif // RENDER_SERVICE_BASE_CORE_COMMON_RS_SHARED_CONTEXT_H

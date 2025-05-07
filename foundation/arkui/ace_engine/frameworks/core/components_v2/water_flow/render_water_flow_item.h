@@ -20,12 +20,12 @@
 
 namespace OHOS::Ace::V2 {
 class RenderWaterFlowItem : public RenderNode {
-    DECLARE_ACE_TYPE(RenderWaterFlowItem, RenderNode);
+  DECLARE_ACE_TYPE(RenderWaterFlowItem, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 };
 } // namespace OHOS::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_WATER_FLOW_RENDER_WATER_FLOW_ITEM_H

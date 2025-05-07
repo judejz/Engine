@@ -23,11 +23,13 @@
 namespace OHOS::Ace::Platform {
 class GrantResultJni {
 public:
-    GrantResultJni() = delete;
-    ~GrantResultJni() = delete;
+  GrantResultJni() = delete;
+  ~GrantResultJni() = delete;
 
-    static bool Register(std::shared_ptr<JNIEnv> env);
-    static void OnRequestPremissionCallback(JNIEnv* env, jobject obj, jobjectArray stringArray, jintArray intArray);
+  static bool Register(std::shared_ptr<JNIEnv> env);
+  static void OnRequestPremissionCallback(JNIEnv *env, jobject obj,
+                                          jobjectArray stringArray,
+                                          jintArray intArray);
 };
 } // namespace OHOS::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_CAPABILITY_JAVA_JNI_GRANT_RESULT_JNI_H

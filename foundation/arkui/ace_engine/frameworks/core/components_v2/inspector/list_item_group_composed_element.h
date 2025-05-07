@@ -22,26 +22,28 @@
 
 namespace OHOS::Ace::V2 {
 
-class ACE_EXPORT ListItemGroupComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(ListItemGroupComposedElement, InspectorComposedElement)
+class ACE_EXPORT ListItemGroupComposedElement
+    : public InspectorComposedElement {
+  DECLARE_ACE_TYPE(ListItemGroupComposedElement, InspectorComposedElement)
 
 public:
-    explicit ListItemGroupComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
+  explicit ListItemGroupComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
 
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    void Dump() override;
-    std::string GetSpace() const;
-    std::unique_ptr<JsonValue> GetDivider() const;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::string GetSpace() const;
+  std::unique_ptr<JsonValue> GetDivider() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return ListItemGroupElement::TypeId();
-    }
-    RefPtr<Element> GetElementChildBySlot(const RefPtr<Element>& element, int32_t& slot) const override;
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<ListItemGroupElement>(ListItemGroupElement::TypeId());
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return ListItemGroupElement::TypeId();
+  }
+  RefPtr<Element> GetElementChildBySlot(const RefPtr<Element> &element,
+                                        int32_t &slot) const override;
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<ListItemGroupElement>(
+        ListItemGroupElement::TypeId());
+  }
 };
 
 } // namespace OHOS::Ace::V2

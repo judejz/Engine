@@ -32,45 +32,37 @@ using RenderFunction = std::function<RefPtr<UINode>()>;
 
 // CustomNodeLayoutAlgorithm acts as the underlying @component view.
 class ACE_EXPORT CustomNodeLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(CustomNodeLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(CustomNodeLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    explicit CustomNodeLayoutAlgorithm(const RenderFunction& renderFunction) : renderFunction_(renderFunction) {}
+  explicit CustomNodeLayoutAlgorithm(const RenderFunction &renderFunction)
+      : renderFunction_(renderFunction) {}
 
-    ~CustomNodeLayoutAlgorithm() override = default;
+  ~CustomNodeLayoutAlgorithm() override = default;
 
-    void OnReset() override
-    {
-        renderFunction_ = nullptr;
-    }
+  void OnReset() override { renderFunction_ = nullptr; }
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& /*contentConstraint*/, LayoutWrapper* /*layoutWrapper*/) override
-    {
-        return std::nullopt;
-    }
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF & /*contentConstraint*/,
+                 LayoutWrapper * /*layoutWrapper*/) override {
+    return std::nullopt;
+  }
 
-    RefPtr<UINode> MoveBuildItem()
-    {
-        return std::move(buildItem_);
-    }
+  RefPtr<UINode> MoveBuildItem() { return std::move(buildItem_); }
 
-    RefPtr<MeasureLayoutParam> GetMeasureLayoutParam()
-    {
-        return children_;
-    }
+  RefPtr<MeasureLayoutParam> GetMeasureLayoutParam() { return children_; }
 
 private:
-    RenderFunction renderFunction_;
-    RefPtr<MeasureLayoutParam> children_;
+  RenderFunction renderFunction_;
+  RefPtr<MeasureLayoutParam> children_;
 
-    RefPtr<UINode> buildItem_;
+  RefPtr<UINode> buildItem_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(CustomNodeLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(CustomNodeLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

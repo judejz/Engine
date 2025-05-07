@@ -15,27 +15,26 @@
 #include "render/rs_resource_manager.h"
 
 namespace OHOS::Rosen {
-RSResourceManager& RSResourceManager::Instance()
-{
-    static RSResourceManager sInstance;
-    return sInstance;
+RSResourceManager &RSResourceManager::Instance() {
+  static RSResourceManager sInstance;
+  return sInstance;
 }
 
-void RSResourceManager::UploadTexture(bool paraUpload, const std::shared_ptr<Drawing::Image>& image,
-    const std::shared_ptr<Media::PixelMap>& pixelMap, uint64_t uniqueId)
-{
-    if (hookFunction_ != nullptr) {
-        hookFunction_(paraUpload, image, pixelMap, uniqueId);
-    } else {
-        RS_LOGE("hookFunction_ is nullptr");
-    }
+void RSResourceManager::UploadTexture(
+    bool paraUpload, const std::shared_ptr<Drawing::Image> &image,
+    const std::shared_ptr<Media::PixelMap> &pixelMap, uint64_t uniqueId) {
+  if (hookFunction_ != nullptr) {
+    hookFunction_(paraUpload, image, pixelMap, uniqueId);
+  } else {
+    RS_LOGE("hookFunction_ is nullptr");
+  }
 }
 
 void RSResourceManager::SetUploadTextureFunction(TextureUpload hook) {
-    if (hook != nullptr) {
-        hookFunction_ = hook;
-    } else {
-        RS_LOGE("SetUploadTextureFunction is nullptr");
-    }
+  if (hook != nullptr) {
+    hookFunction_ = hook;
+  } else {
+    RS_LOGE("SetUploadTextureFunction is nullptr");
+  }
 }
-}
+} // namespace OHOS::Rosen

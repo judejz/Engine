@@ -22,9 +22,12 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkListItemGroupCreate(
-    void (*headerBuilder)(), void (*footerBuilder)(), double space, int32_t spaceUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkListItemGroupSetDivider(DividerParams& params);
+CJ_EXPORT void FfiOHOSAceFrameworkListItemGroupCreate(void (*headerBuilder)(),
+                                                      void (*footerBuilder)(),
+                                                      double space,
+                                                      int32_t spaceUnit);
+CJ_EXPORT void
+FfiOHOSAceFrameworkListItemGroupSetDivider(DividerParams &params);
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_LIST_ITEM_GROUP_FFI_H

@@ -19,56 +19,52 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMSvgText::DOMSvgText(NodeId nodeId, const std::string& nodeName) : DOMSvgBase(nodeId, nodeName) {}
+DOMSvgText::DOMSvgText(NodeId nodeId, const std::string &nodeName)
+    : DOMSvgBase(nodeId, nodeName) {}
 
-RefPtr<Component> DOMSvgText::GetSpecializedComponent()
-{
-    return textComponent_;
+RefPtr<Component> DOMSvgText::GetSpecializedComponent() {
+  return textComponent_;
 }
 
-void DOMSvgText::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
-{
-    textComponent_->InsertChild(slot, child->GetSpecializedComponent());
+void DOMSvgText::OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) {
+  textComponent_->InsertChild(slot, child->GetSpecializedComponent());
 }
 
-void DOMSvgText::OnMounted(const RefPtr<DOMNode>& parentNode)
-{
-    auto declaration = AceType::DynamicCast<SvgTextDeclaration>(declaration_);
-    if (!declaration) {
-        return;
+void DOMSvgText::OnMounted(const RefPtr<DOMNode> &parentNode) {
+  auto declaration = AceType::DynamicCast<SvgTextDeclaration>(declaration_);
+  if (!declaration) {
+    return;
+  }
+  // inherit presentation attributes
+  auto svgNode = AceType::DynamicCast<DOMSvgBase>(parentNode);
+  if (svgNode) {
+    declaration->Inherit(svgNode->GetDeclaration());
+  }
+  // inherit rotate attribute
+  if (!declaration->HasRotate()) {
+    auto svgTextNode = AceType::DynamicCast<DOMSvgText>(parentNode);
+    if (svgTextNode) {
+      declaration->SetRotate(svgTextNode->GetRotate());
     }
-    // inherit presentation attributes
-    auto svgNode = AceType::DynamicCast<DOMSvgBase>(parentNode);
-    if (svgNode) {
-        declaration->Inherit(svgNode->GetDeclaration());
-    }
-    // inherit rotate attribute
-    if (!declaration->HasRotate()) {
-        auto svgTextNode = AceType::DynamicCast<DOMSvgText>(parentNode);
-        if (svgTextNode) {
-            declaration->SetRotate(svgTextNode->GetRotate());
-        }
-    }
+  }
 }
 
-void DOMSvgText::PrepareSpecializedComponent()
-{
-    if (!textComponent_) {
-        textComponent_ = AceType::MakeRefPtr<SvgTextComponent>();
-    }
-    auto declaration = AceType::DynamicCast<SvgTextDeclaration>(declaration_);
-    if (declaration) {
-        textComponent_->SetDeclaration(declaration);
-    }
+void DOMSvgText::PrepareSpecializedComponent() {
+  if (!textComponent_) {
+    textComponent_ = AceType::MakeRefPtr<SvgTextComponent>();
+  }
+  auto declaration = AceType::DynamicCast<SvgTextDeclaration>(declaration_);
+  if (declaration) {
+    textComponent_->SetDeclaration(declaration);
+  }
 }
 
-double DOMSvgText::GetRotate() const
-{
-    auto declaration = AceType::DynamicCast<SvgTextDeclaration>(declaration_);
-    if (!declaration) {
-        return 0.0;
-    }
-    return declaration->GetRotate();
+double DOMSvgText::GetRotate() const {
+  auto declaration = AceType::DynamicCast<SvgTextDeclaration>(declaration_);
+  if (!declaration) {
+    return 0.0;
+  }
+  return declaration->GetRotate();
 }
 
 } // namespace OHOS::Ace::Framework

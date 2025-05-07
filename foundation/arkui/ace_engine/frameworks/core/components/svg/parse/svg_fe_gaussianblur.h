@@ -22,25 +22,23 @@
 namespace OHOS::Ace {
 
 class SvgFeGaussianBlur : public SvgNode {
-    DECLARE_ACE_TYPE(SvgFeGaussianBlur, SvgNode);
+  DECLARE_ACE_TYPE(SvgFeGaussianBlur, SvgNode);
 
 public:
-    SvgFeGaussianBlur();
-    ~SvgFeGaussianBlur() override = default;
-    static RefPtr<SvgNode> Create();
+  SvgFeGaussianBlur();
+  ~SvgFeGaussianBlur() override = default;
+  static RefPtr<SvgNode> Create();
 
-    void SetAttr(const std::string& name, const std::string& value) override;
-    RefPtr<RenderNode> CreateRender(
-        const LayoutParam& layoutParam, const RefPtr<SvgBaseDeclaration>& parent, bool useBox = true) override;
-    void AppendChild(const RefPtr<SvgNode>& child) override;
+  void SetAttr(const std::string &name, const std::string &value) override;
+  RefPtr<RenderNode> CreateRender(const LayoutParam &layoutParam,
+                                  const RefPtr<SvgBaseDeclaration> &parent,
+                                  bool useBox = true) override;
+  void AppendChild(const RefPtr<SvgNode> &child) override;
 
-    RefPtr<Component> GetComponent() const override
-    {
-        return component_;
-    }
+  RefPtr<Component> GetComponent() const override { return component_; }
 
 private:
-    RefPtr<SvgFeGaussianBlurComponent> component_;
+  RefPtr<SvgFeGaussianBlurComponent> component_;
 };
 
 } // namespace OHOS::Ace

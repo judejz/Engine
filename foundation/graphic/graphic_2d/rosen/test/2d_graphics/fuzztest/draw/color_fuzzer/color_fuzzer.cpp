@@ -18,140 +18,137 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "get_object.h"
 #include "draw/brush.h"
+#include "get_object.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-bool ColorFuzzTest001(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool ColorFuzzTest001(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    uint32_t alpha = GetObject<uint32_t>();
-    uint32_t red = GetObject<uint32_t>();
-    uint32_t blue = GetObject<uint32_t>();
-    uint32_t green = GetObject<uint32_t>();
-    bool isAntiAlias = GetObject<bool>();
-    Brush brush;
-    brush.SetAntiAlias(isAntiAlias);
-    Color color;
-    color.SetRgb(red, green, blue, alpha);
-    color.GetAlpha();
-    color.GetRed();
-    color.GetGreen();
-    color.GetBlue();
-    brush.SetColor(color);
+  uint32_t alpha = GetObject<uint32_t>();
+  uint32_t red = GetObject<uint32_t>();
+  uint32_t blue = GetObject<uint32_t>();
+  uint32_t green = GetObject<uint32_t>();
+  bool isAntiAlias = GetObject<bool>();
+  Brush brush;
+  brush.SetAntiAlias(isAntiAlias);
+  Color color;
+  color.SetRgb(red, green, blue, alpha);
+  color.GetAlpha();
+  color.GetRed();
+  color.GetGreen();
+  color.GetBlue();
+  brush.SetColor(color);
 
-    uint32_t colorValue = GetObject<uint32_t>();
-    color.SetColorQuad(colorValue);
-    brush.SetColor(color);
-    return true;
+  uint32_t colorValue = GetObject<uint32_t>();
+  color.SetColorQuad(colorValue);
+  brush.SetColor(color);
+  return true;
 }
 
-bool ColorFuzzTest002(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool ColorFuzzTest002(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    uint32_t alpha = GetObject<uint32_t>();
-    uint32_t red = GetObject<uint32_t>();
-    uint32_t blue = GetObject<uint32_t>();
-    uint32_t green = GetObject<uint32_t>();
+  uint32_t alpha = GetObject<uint32_t>();
+  uint32_t red = GetObject<uint32_t>();
+  uint32_t blue = GetObject<uint32_t>();
+  uint32_t green = GetObject<uint32_t>();
 
-    Color colorOne = Color();
-    colorOne.SetRed(red);
-    colorOne.SetGreen(green);
-    colorOne.SetBlue(blue);
-    colorOne.SetAlpha(alpha);
-    Color colorTwo = Color(colorOne);
-    Color colorThree = Color(red, green, blue, alpha);
-    ColorQuad rgba = GetObject<ColorQuad>();
-    Color colorFour = Color(rgba);
-    if (colorOne == colorTwo) {}
-    if (colorOne != colorTwo) {}
-    return true;
+  Color colorOne = Color();
+  colorOne.SetRed(red);
+  colorOne.SetGreen(green);
+  colorOne.SetBlue(blue);
+  colorOne.SetAlpha(alpha);
+  Color colorTwo = Color(colorOne);
+  Color colorThree = Color(red, green, blue, alpha);
+  ColorQuad rgba = GetObject<ColorQuad>();
+  Color colorFour = Color(rgba);
+  if (colorOne == colorTwo) {
+  }
+  if (colorOne != colorTwo) {
+  }
+  return true;
 }
 
-bool ColorFuzzTest003(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool ColorFuzzTest003(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    float alpha = GetObject<float>();
-    float red = GetObject<float>();
-    float blue = GetObject<float>();
-    float green = GetObject<float>();
-    Color color;
-    color.SetRedF(red);
-    color.SetGreenF(green);
-    color.SetBlueF(blue);
-    color.SetAlphaF(alpha);
-    color.GetRedF();
-    color.GetGreenF();
-    color.GetBlueF();
-    color.GetAlphaF();
-    color.GetColor4f();
-    color.SetRgbF(red, green, blue, alpha);
-    color.CastToColorQuad();
-    return true;
+  float alpha = GetObject<float>();
+  float red = GetObject<float>();
+  float blue = GetObject<float>();
+  float green = GetObject<float>();
+  Color color;
+  color.SetRedF(red);
+  color.SetGreenF(green);
+  color.SetBlueF(blue);
+  color.SetAlphaF(alpha);
+  color.GetRedF();
+  color.GetGreenF();
+  color.GetBlueF();
+  color.GetAlphaF();
+  color.GetColor4f();
+  color.SetRgbF(red, green, blue, alpha);
+  color.CastToColorQuad();
+  return true;
 }
 
-bool ColorFuzzTest004(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool ColorFuzzTest004(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    uint32_t alpha = GetObject<uint32_t>();
-    uint32_t red = GetObject<uint32_t>();
-    uint32_t blue = GetObject<uint32_t>();
-    uint32_t green = GetObject<uint32_t>();
-    Color color;
-    color.ColorQuadSetARGB(alpha, red, green, blue);
-    ColorQuad colorQuad = GetObject<ColorQuad>();
-    color.ColorQuadGetA(colorQuad);
-    color.ColorQuadGetR(colorQuad);
-    color.ColorQuadGetG(colorQuad);
-    color.ColorQuadGetB(colorQuad);
+  uint32_t alpha = GetObject<uint32_t>();
+  uint32_t red = GetObject<uint32_t>();
+  uint32_t blue = GetObject<uint32_t>();
+  uint32_t green = GetObject<uint32_t>();
+  Color color;
+  color.ColorQuadSetARGB(alpha, red, green, blue);
+  ColorQuad colorQuad = GetObject<ColorQuad>();
+  color.ColorQuadGetA(colorQuad);
+  color.ColorQuadGetR(colorQuad);
+  color.ColorQuadGetG(colorQuad);
+  color.ColorQuadGetB(colorQuad);
 
-    return true;
+  return true;
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::ColorFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::ColorFuzzTest002(data, size);
-    OHOS::Rosen::Drawing::ColorFuzzTest003(data, size);
-    OHOS::Rosen::Drawing::ColorFuzzTest004(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::ColorFuzzTest001(data, size);
+  OHOS::Rosen::Drawing::ColorFuzzTest002(data, size);
+  OHOS::Rosen::Drawing::ColorFuzzTest003(data, size);
+  OHOS::Rosen::Drawing::ColorFuzzTest004(data, size);
+  return 0;
 }

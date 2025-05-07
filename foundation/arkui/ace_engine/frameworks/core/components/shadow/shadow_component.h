@@ -23,18 +23,16 @@
 namespace OHOS::Ace {
 
 class ShadowComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(ShadowComponent, RenderComponent);
+  DECLARE_ACE_TYPE(ShadowComponent, RenderComponent);
 
 public:
-    RefPtr<RenderNode> CreateRenderNode() override
-    {
-        return RenderShadow::Create();
-    }
+  RefPtr<RenderNode> CreateRenderNode() override {
+    return RenderShadow::Create();
+  }
 
-    RefPtr<Element> CreateElement() override
-    {
-        return AceType::MakeRefPtr<ShadowElement>();
-    }
+  RefPtr<Element> CreateElement() override {
+    return AceType::MakeRefPtr<ShadowElement>();
+  }
 };
 
 } // namespace OHOS::Ace

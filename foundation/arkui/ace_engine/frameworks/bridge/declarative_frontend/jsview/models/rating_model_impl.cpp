@@ -22,99 +22,98 @@
 
 namespace OHOS::Ace::Framework {
 
-void RatingModelImpl::Create(double rating, bool indicator)
-{
-    auto component = AceType::MakeRefPtr<RatingComponent>();
-    component->SetMouseAnimationType(HoverAnimationType::NONE);
-    component->SetRatingScore(rating);
-    component->SetIndicator(indicator);
-    ViewStackProcessor::GetInstance()->ClaimElementId(component);
-    ViewStackProcessor::GetInstance()->Push(component);
+void RatingModelImpl::Create(double rating, bool indicator) {
+  auto component = AceType::MakeRefPtr<RatingComponent>();
+  component->SetMouseAnimationType(HoverAnimationType::NONE);
+  component->SetRatingScore(rating);
+  component->SetIndicator(indicator);
+  ViewStackProcessor::GetInstance()->ClaimElementId(component);
+  ViewStackProcessor::GetInstance()->Push(component);
 
-    auto pipelineContext = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipelineContext);
-    auto themeManager = pipelineContext->GetThemeManager();
-    CHECK_NULL_VOID(themeManager);
-    auto theme = themeManager->GetTheme<RatingTheme>();
-    CHECK_NULL_VOID(theme);
+  auto pipelineContext = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipelineContext);
+  auto themeManager = pipelineContext->GetThemeManager();
+  CHECK_NULL_VOID(themeManager);
+  auto theme = themeManager->GetTheme<RatingTheme>();
+  CHECK_NULL_VOID(theme);
 
-    auto boxComponent = ViewStackProcessor::GetInstance()->GetBoxComponent();
-    if (component->GetIndicator()) {
-        if (boxComponent->GetHeightDimension().Value() < 0.0) {
-            boxComponent->SetHeight(theme->GetRatingMiniHeight());
-        }
-        if (boxComponent->GetWidthDimension().Value() < 0.0) {
-            boxComponent->SetWidth(theme->GetRatingMiniWidth());
-        }
-        component->SetPaddingVertical(Dimension());
-        component->SetMiniResIdFromTheme(theme);
-    } else {
-        if (boxComponent->GetHeightDimension().Value() < 0.0) {
-            boxComponent->SetHeight(theme->GetRatingHeight());
-        }
-        if (boxComponent->GetWidthDimension().Value() < 0.0) {
-            boxComponent->SetWidth(theme->GetRatingWidth());
-        }
-        component->SetPaddingVertical(theme->GetPaddingVertical());
-        component->SetResIdFromTheme(theme);
+  auto boxComponent = ViewStackProcessor::GetInstance()->GetBoxComponent();
+  if (component->GetIndicator()) {
+    if (boxComponent->GetHeightDimension().Value() < 0.0) {
+      boxComponent->SetHeight(theme->GetRatingMiniHeight());
     }
-    component->SetThemeStyle(theme);
+    if (boxComponent->GetWidthDimension().Value() < 0.0) {
+      boxComponent->SetWidth(theme->GetRatingMiniWidth());
+    }
+    component->SetPaddingVertical(Dimension());
+    component->SetMiniResIdFromTheme(theme);
+  } else {
+    if (boxComponent->GetHeightDimension().Value() < 0.0) {
+      boxComponent->SetHeight(theme->GetRatingHeight());
+    }
+    if (boxComponent->GetWidthDimension().Value() < 0.0) {
+      boxComponent->SetWidth(theme->GetRatingWidth());
+    }
+    component->SetPaddingVertical(theme->GetPaddingVertical());
+    component->SetResIdFromTheme(theme);
+  }
+  component->SetThemeStyle(theme);
 }
 
-void RatingModelImpl::SetRatingScore(double value)
-{
-    auto ratingComponent = AceType::DynamicCast<RatingComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    CHECK_NULL_VOID(ratingComponent);
-    ratingComponent->SetRatingScore(value);
+void RatingModelImpl::SetRatingScore(double value) {
+  auto ratingComponent = AceType::DynamicCast<RatingComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  CHECK_NULL_VOID(ratingComponent);
+  ratingComponent->SetRatingScore(value);
 }
 
-void RatingModelImpl::SetIndicator(bool value)
-{
-    auto ratingComponent = AceType::DynamicCast<RatingComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    CHECK_NULL_VOID(ratingComponent);
-    ratingComponent->SetIndicator(value);
+void RatingModelImpl::SetIndicator(bool value) {
+  auto ratingComponent = AceType::DynamicCast<RatingComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  CHECK_NULL_VOID(ratingComponent);
+  ratingComponent->SetIndicator(value);
 }
 
-void RatingModelImpl::SetStars(int32_t value)
-{
-    auto ratingComponent = AceType::DynamicCast<RatingComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    CHECK_NULL_VOID(ratingComponent);
-    ratingComponent->SetStarNum(value);
+void RatingModelImpl::SetStars(int32_t value) {
+  auto ratingComponent = AceType::DynamicCast<RatingComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  CHECK_NULL_VOID(ratingComponent);
+  ratingComponent->SetStarNum(value);
 }
 
-void RatingModelImpl::SetStepSize(double value)
-{
-    auto ratingComponent = AceType::DynamicCast<RatingComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    CHECK_NULL_VOID(ratingComponent);
-    ratingComponent->SetStepSize(value);
+void RatingModelImpl::SetStepSize(double value) {
+  auto ratingComponent = AceType::DynamicCast<RatingComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  CHECK_NULL_VOID(ratingComponent);
+  ratingComponent->SetStepSize(value);
 }
 
-void RatingModelImpl::SetForegroundSrc(const std::string& value, bool flag)
-{
-    auto ratingComponent = AceType::DynamicCast<RatingComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    CHECK_NULL_VOID(ratingComponent);
-    ratingComponent->SetForegroundSrc(value);
+void RatingModelImpl::SetForegroundSrc(const std::string &value, bool flag) {
+  auto ratingComponent = AceType::DynamicCast<RatingComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  CHECK_NULL_VOID(ratingComponent);
+  ratingComponent->SetForegroundSrc(value);
 }
 
-void RatingModelImpl::SetSecondarySrc(const std::string& value, bool flag)
-{
-    auto ratingComponent = AceType::DynamicCast<RatingComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    CHECK_NULL_VOID(ratingComponent);
-    ratingComponent->SetSecondarySrc(value);
+void RatingModelImpl::SetSecondarySrc(const std::string &value, bool flag) {
+  auto ratingComponent = AceType::DynamicCast<RatingComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  CHECK_NULL_VOID(ratingComponent);
+  ratingComponent->SetSecondarySrc(value);
 }
 
-void RatingModelImpl::SetBackgroundSrc(const std::string& value, bool flag)
-{
-    auto ratingComponent = AceType::DynamicCast<RatingComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    CHECK_NULL_VOID(ratingComponent);
-    ratingComponent->SetBackgroundSrc(value);
+void RatingModelImpl::SetBackgroundSrc(const std::string &value, bool flag) {
+  auto ratingComponent = AceType::DynamicCast<RatingComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  CHECK_NULL_VOID(ratingComponent);
+  ratingComponent->SetBackgroundSrc(value);
 }
 
-void RatingModelImpl::SetOnChange(ChangeEvent&& onChange)
-{
-    auto ratingComponent = AceType::DynamicCast<RatingComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    CHECK_NULL_VOID(ratingComponent);
-    ratingComponent->SetOnChange(onChange);
+void RatingModelImpl::SetOnChange(ChangeEvent &&onChange) {
+  auto ratingComponent = AceType::DynamicCast<RatingComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  CHECK_NULL_VOID(ratingComponent);
+  ratingComponent->SetOnChange(onChange);
 }
 
 } // namespace OHOS::Ace::Framework

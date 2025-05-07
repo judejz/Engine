@@ -27,63 +27,70 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT PageTransitionElement : public StackElement {
-    DECLARE_ACE_TYPE(PageTransitionElement, StackElement);
+  DECLARE_ACE_TYPE(PageTransitionElement, StackElement);
 
 public:
-    void Update() override;
-    void PerformBuild() override;
+  void Update() override;
+  void PerformBuild() override;
 
-    void SetTransitionDirection(TransitionEvent event, TransitionDirection direction);
-    void SetTransitionController();
-    const RefPtr<Animator>& GetTransitionController() const;
-    void LoadTransition();
-    void ResetPageTransitionAnimation();
-    void SetTransition(DeviceType deviceType, TransitionEvent event, TransitionDirection direction,
-        const RRect& rrect);
-    void SetWrapHidden(bool hidden);
-    void AddPreFlush();
-    void SkipPostFlush();
-    void InitController(TransitionDirection direction, TransitionEvent event);
-    RefPtr<Element> GetContentElement() const;
-    const RefPtr<TransitionElement>& GetContentTransitionElement() const;
-    const RefPtr<TransitionElement>& GetBackgroundTransitionElement() const;
-    void SetTouchable(bool enable);
-    void InitTransitionClip();
-    TweenOption ProcessPageTransition(const RefPtr<PageTransition>& pageTransition, TransitionEvent event);
-    RefPtr<PageTransition> GetCurrentPageTransition(TransitionEvent event, TransitionDirection direction) const;
-    void SetDeclarativeDirection(TransitionDirection direction)
-    {
-        direction_ = direction;
-    }
-    bool GetIsCustomOption() const
-    {
-        return isCustomOption_;
-    }
+  void SetTransitionDirection(TransitionEvent event,
+                              TransitionDirection direction);
+  void SetTransitionController();
+  const RefPtr<Animator> &GetTransitionController() const;
+  void LoadTransition();
+  void ResetPageTransitionAnimation();
+  void SetTransition(DeviceType deviceType, TransitionEvent event,
+                     TransitionDirection direction, const RRect &rrect);
+  void SetWrapHidden(bool hidden);
+  void AddPreFlush();
+  void SkipPostFlush();
+  void InitController(TransitionDirection direction, TransitionEvent event);
+  RefPtr<Element> GetContentElement() const;
+  const RefPtr<TransitionElement> &GetContentTransitionElement() const;
+  const RefPtr<TransitionElement> &GetBackgroundTransitionElement() const;
+  void SetTouchable(bool enable);
+  void InitTransitionClip();
+  TweenOption
+  ProcessPageTransition(const RefPtr<PageTransition> &pageTransition,
+                        TransitionEvent event);
+  RefPtr<PageTransition>
+  GetCurrentPageTransition(TransitionEvent event,
+                           TransitionDirection direction) const;
+  void SetDeclarativeDirection(TransitionDirection direction) {
+    direction_ = direction;
+  }
+  bool GetIsCustomOption() const { return isCustomOption_; }
 
-    // element only support page now
-    static RefPtr<PageTransitionElement> GetTransitionElement(const RefPtr<Element>& element);
-    static PageTransitionType GetPageTransitionType(TransitionEvent event, TransitionDirection direction);
+  // element only support page now
+  static RefPtr<PageTransitionElement>
+  GetTransitionElement(const RefPtr<Element> &element);
+  static PageTransitionType
+  GetPageTransitionType(TransitionEvent event, TransitionDirection direction);
 
 private:
-    void UpdateTransitionOption();
-    void BuildSeparatedChild(const RefPtr<StackComponent>& component);
-    void BuildCombinedChild(const RefPtr<StackComponent>& component);
+  void UpdateTransitionOption();
+  void BuildSeparatedChild(const RefPtr<StackComponent> &component);
+  void BuildCombinedChild(const RefPtr<StackComponent> &component);
 
-    RefPtr<TransitionElement> contentTransition_;         // element to animate page content
-    RefPtr<TransitionElement> backgroundTransition_;      // element to animate background
-    RefPtr<TransitionElement> frontDecorationTransition_; // element to animate front decoration opacity
-    RefPtr<Animator> controller_;                         // animator for content and background
-    TweenOption contentInOption_;
-    TweenOption contentOutOption_;
-    TweenOption sharedInOption_;
-    TweenOption sharedOutOption_;
-    bool isRightToLeft_ = false;
-    bool isCustomOptionOut_ = false;
-    bool isCustomOptionIn_ = false;
-    std::unordered_map<PageTransitionType, RefPtr<PageTransition>> pageTransitions_;
-    TransitionDirection direction_ = TransitionDirection::TRANSITION_IN;
-    bool isCustomOption_ = false;
-    RefPtr<Animation<float>> floatAnimation_;
+  RefPtr<TransitionElement>
+      contentTransition_; // element to animate page content
+  RefPtr<TransitionElement>
+      backgroundTransition_; // element to animate background
+  RefPtr<TransitionElement>
+      frontDecorationTransition_; // element to animate front decoration opacity
+  RefPtr<Animator> controller_;   // animator for content and background
+  TweenOption contentInOption_;
+  TweenOption contentOutOption_;
+  TweenOption sharedInOption_;
+  TweenOption sharedOutOption_;
+  bool isRightToLeft_ = false;
+  bool isCustomOptionOut_ = false;
+  bool isCustomOptionIn_ = false;
+  std::unordered_map<PageTransitionType, RefPtr<PageTransition>>
+      pageTransitions_;
+  TransitionDirection direction_ = TransitionDirection::TRANSITION_IN;
+  bool isCustomOption_ = false;
+  RefPtr<Animation<float>> floatAnimation_;
 };
 
 } // namespace OHOS::Ace

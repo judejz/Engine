@@ -25,25 +25,26 @@
 namespace OHOS {
 namespace MMI {
 class ANRHandler {
-    DECLARE_DELAYED_SINGLETON(ANRHandler);
+  DECLARE_DELAYED_SINGLETON(ANRHandler);
 
 public:
-    DISALLOW_COPY_AND_MOVE(ANRHandler);
+  DISALLOW_COPY_AND_MOVE(ANRHandler);
 
-    void SetLastProcessedEventId(int32_t eventType, int32_t eventId, int64_t actionTime);
-    void MarkProcessed(int32_t eventType, int32_t eventId);
-    void ResetAnrArray();
-    std::mutex anrMtx_;
+  void SetLastProcessedEventId(int32_t eventType, int32_t eventId,
+                               int64_t actionTime);
+  void MarkProcessed(int32_t eventType, int32_t eventId);
+  void ResetAnrArray();
+  std::mutex anrMtx_;
 
 private:
-    struct ANREvent {
-        bool sendStatus{ false };
-        int32_t lastEventId{ -1 };
-        int32_t lastReportId{ -1 };
-    };
-    ANREvent event_[ANR_EVENT_TYPE_NUM];
+  struct ANREvent {
+    bool sendStatus{false};
+    int32_t lastEventId{-1};
+    int32_t lastReportId{-1};
+  };
+  ANREvent event_[ANR_EVENT_TYPE_NUM];
 
-    void SendEvent(int32_t eventType, int32_t eventId);
+  void SendEvent(int32_t eventType, int32_t eventId);
 };
 
 #define ANRHDL ::OHOS::DelayedSingleton<ANRHandler>::GetInstance()

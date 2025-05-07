@@ -23,9 +23,9 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT Base64Util final {
 public:
-    Base64Util() = delete;
-    ~Base64Util() = delete;
-    static bool Decode(const std::string& src, std::string& dst);
+  Base64Util() = delete;
+  ~Base64Util() = delete;
+  static bool Decode(const std::string &src, std::string &dst);
 };
 
 } // namespace OHOS::Ace

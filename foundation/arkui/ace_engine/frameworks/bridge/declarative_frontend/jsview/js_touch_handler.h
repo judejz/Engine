@@ -25,28 +25,29 @@ namespace OHOS::Ace::Framework {
 
 class JSTouchHandler {
 private:
-    enum TouchEvent { DOWN, UP, MOVE, CANCEL };
+  enum TouchEvent { DOWN, UP, MOVE, CANCEL };
 
 private:
-    RefPtr<OHOS::Ace::Component> component_;
-    RefPtr<JsTouchFunction> jsOnDownFunc_;
-    RefPtr<JsTouchFunction> jsOnUpFunc_;
-    RefPtr<JsTouchFunction> jsOnMoveFunc_;
-    RefPtr<JsTouchFunction> jsOnCancelFunc_;
+  RefPtr<OHOS::Ace::Component> component_;
+  RefPtr<JsTouchFunction> jsOnDownFunc_;
+  RefPtr<JsTouchFunction> jsOnUpFunc_;
+  RefPtr<JsTouchFunction> jsOnMoveFunc_;
+  RefPtr<JsTouchFunction> jsOnCancelFunc_;
 
 public:
-    JSTouchHandler() = default;
-    virtual ~JSTouchHandler() {}
+  JSTouchHandler() = default;
+  virtual ~JSTouchHandler() {}
 
-    virtual RefPtr<OHOS::Ace::SingleChild> CreateComponent(const JSCallbackInfo& args);
+  virtual RefPtr<OHOS::Ace::SingleChild>
+  CreateComponent(const JSCallbackInfo &args);
 
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 
-    void JsHandlerOnTouch(TouchEvent action, const JSCallbackInfo& args);
-    void JsHandlerOnDown(const JSCallbackInfo& args);
-    void JsHandlerOnUp(const JSCallbackInfo& args);
-    void JsHandlerOnMove(const JSCallbackInfo& args);
-    void JsHandlerOnCancel(const JSCallbackInfo& args);
+  void JsHandlerOnTouch(TouchEvent action, const JSCallbackInfo &args);
+  void JsHandlerOnDown(const JSCallbackInfo &args);
+  void JsHandlerOnUp(const JSCallbackInfo &args);
+  void JsHandlerOnMove(const JSCallbackInfo &args);
+  void JsHandlerOnCancel(const JSCallbackInfo &args);
 }; // JSTouchHandler
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_TOUCH_HANDLER_H

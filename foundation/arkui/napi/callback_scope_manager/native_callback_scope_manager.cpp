@@ -16,99 +16,98 @@
 #include "native_callback_scope_manager.h"
 #include "native_engine/native_engine.h"
 
-NativeCallbackScope::NativeCallbackScope(NativeEngine* env,
+NativeCallbackScope::NativeCallbackScope(NativeEngine *env,
                                          panda::Local<panda::ObjectRef> object,
-                                         const AsyncIdInfo& asyncIdInfo,
-                                         int flags) : env_(env), asyncIdInfo_(asyncIdInfo),
-    object_(object), skipHooks_(flags & SKIP_ASYNC_HOOKS), skipTaskQueues_(flags & SKIP_TASK_QUEUES)
-{
-    [[maybe_unused]] panda::LocalScope scope(env_->GetEcmaVm());
+                                         const AsyncIdInfo &asyncIdInfo,
+                                         int flags)
+    : env_(env), asyncIdInfo_(asyncIdInfo), object_(object),
+      skipHooks_(flags & SKIP_ASYNC_HOOKS),
+      skipTaskQueues_(flags & SKIP_TASK_QUEUES) {
+  [[maybe_unused]] panda::LocalScope scope(env_->GetEcmaVm());
 
-    // not support async_hook yet, and push_async_context actions need to be improved in the future
+  // not support async_hook yet, and push_async_context actions need to be
+  // improved in the future
 
-    pushedIds_ = true;
+  pushedIds_ = true;
 
-    if (asyncIdInfo.asyncId != 0 && !skipHooks_) {
-        NativeAsyncWrap::EmitBefore(env, asyncIdInfo.asyncId);
-    }
+  if (asyncIdInfo.asyncId != 0 && !skipHooks_) {
+    NativeAsyncWrap::EmitBefore(env, asyncIdInfo.asyncId);
+  }
 }
 
-NativeCallbackScope::~NativeCallbackScope()
-{
-    Close();
-}
+NativeCallbackScope::~NativeCallbackScope() { Close(); }
 
-void NativeCallbackScope::Close()
-{
-    if (closed_) {
-        return;
-    }
-    closed_ = true;
+void NativeCallbackScope::Close() {
+  if (closed_) {
+    return;
+  }
+  closed_ = true;
 
-    auto performStoppingCheck = [this]() {
-        if (env_->IsStopping()) {
-            MarkAsFailed();
-            // not support async_hook yet, and clear_async_id_stack actions need to be improved in the future
-        }
-    };
-    performStoppingCheck();
-
+  auto performStoppingCheck = [this]() {
     if (env_->IsStopping()) {
-        return;
+      MarkAsFailed();
+      // not support async_hook yet, and clear_async_id_stack actions need to be
+      // improved in the future
     }
+  };
+  performStoppingCheck();
 
-    if (!failed_ && asyncIdInfo_.asyncId != 0 && !skipHooks_) {
-        NativeAsyncWrap::EmitAfter(env_, asyncIdInfo_.asyncId);
-    }
+  if (env_->IsStopping()) {
+    return;
+  }
 
-    if (pushedIds_) {
-        pushedIds_ = false;
-        // not support async_hook yet, and pop_async_context actions need to be improved in the future
-    }
+  if (!failed_ && asyncIdInfo_.asyncId != 0 && !skipHooks_) {
+    NativeAsyncWrap::EmitAfter(env_, asyncIdInfo_.asyncId);
+  }
 
-    if (failed_) {
-        return;
-    }
+  if (pushedIds_) {
+    pushedIds_ = false;
+    // not support async_hook yet, and pop_async_context actions need to be
+    // improved in the future
+  }
 
-    if (env_->GetCallbackScopeManager()->GetOpenCallbackScopes() > 1 || skipTaskQueues_) {
-        return;
-    }
+  if (failed_) {
+    return;
+  }
+
+  if (env_->GetCallbackScopeManager()->GetOpenCallbackScopes() > 1 ||
+      skipTaskQueues_) {
+    return;
+  }
 }
 
 NativeCallbackScopeManager::NativeCallbackScopeManager() {}
 
 NativeCallbackScopeManager::~NativeCallbackScopeManager() {}
 
-NativeCallbackScope* NativeCallbackScopeManager::Open(NativeEngine* env,
-                                                      panda::Local<panda::ObjectRef> object,
-                                                      AsyncIdInfo asyncIdInfo)
-{
-    NativeCallbackScope* scope = new (std::nothrow)NativeCallbackScope(env, object, asyncIdInfo);
+NativeCallbackScope *
+NativeCallbackScopeManager::Open(NativeEngine *env,
+                                 panda::Local<panda::ObjectRef> object,
+                                 AsyncIdInfo asyncIdInfo) {
+  NativeCallbackScope *scope =
+      new (std::nothrow) NativeCallbackScope(env, object, asyncIdInfo);
 
-    if (scope) {
-        asyncCallbackScopeDepth_++;
-        return scope;
-    } else {
-        return nullptr;
-    }
+  if (scope) {
+    asyncCallbackScopeDepth_++;
+    return scope;
+  } else {
+    return nullptr;
+  }
 }
 
-void NativeCallbackScopeManager::Close(NativeCallbackScope* scope)
-{
-    if (scope != nullptr) {
-        delete scope;
-    }
-    asyncCallbackScopeDepth_--;
+void NativeCallbackScopeManager::Close(NativeCallbackScope *scope) {
+  if (scope != nullptr) {
+    delete scope;
+  }
+  asyncCallbackScopeDepth_--;
 }
 
-size_t NativeCallbackScopeManager::IncrementOpenCallbackScopes()
-{
-    openCallbackScopes_++;
-    return openCallbackScopes_;
+size_t NativeCallbackScopeManager::IncrementOpenCallbackScopes() {
+  openCallbackScopes_++;
+  return openCallbackScopes_;
 }
 
-size_t NativeCallbackScopeManager::DecrementOpenCallbackScopes()
-{
-    openCallbackScopes_--;
-    return openCallbackScopes_;
+size_t NativeCallbackScopeManager::DecrementOpenCallbackScopes() {
+  openCallbackScopes_--;
+  return openCallbackScopes_;
 }

@@ -22,15 +22,16 @@
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT BadgeModel {
 public:
-    static BadgeModel* GetInstance();
-    virtual ~BadgeModel() = default;
+  static BadgeModel *GetInstance();
+  virtual ~BadgeModel() = default;
 
-    virtual void Create(BadgeParameters& badgeParameters) = 0;
-    virtual void SetIsDefault(bool isDefaultFontSize, bool isDefaultBadgeSize) = 0;
+  virtual void Create(BadgeParameters &badgeParameters) = 0;
+  virtual void SetIsDefault(bool isDefaultFontSize,
+                            bool isDefaultBadgeSize) = 0;
 
 private:
-    static std::unique_ptr<BadgeModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<BadgeModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

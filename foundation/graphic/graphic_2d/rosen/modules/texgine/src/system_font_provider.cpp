@@ -17,39 +17,39 @@
 
 #include <mutex>
 
-#include "texgine_exception.h"
 #include "texgine/utils/exlog.h"
+#include "texgine_exception.h"
 #include "variant_font_style_set.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-std::shared_ptr<SystemFontProvider> SystemFontProvider::GetInstance() noexcept(true)
-{
+std::shared_ptr<SystemFontProvider>
+SystemFontProvider::GetInstance() noexcept(true) {
+  if (sfp == nullptr) {
+    static std::mutex mutex;
+    std::lock_guard<std::mutex> lock(mutex);
     if (sfp == nullptr) {
-        static std::mutex mutex;
-        std::lock_guard<std::mutex> lock(mutex);
-        if (sfp == nullptr) {
-            sfp.reset(new SystemFontProvider());
-        }
+      sfp.reset(new SystemFontProvider());
     }
-    return sfp;
+  }
+  return sfp;
 }
 
-std::shared_ptr<VariantFontStyleSet> SystemFontProvider::MatchFamily(const std::string &familyName) noexcept(true)
-{
-    auto fontMgr = TexgineFontManager::RefDefault();
-    if (fontMgr == nullptr || fontMgr->GetFontMgr() == nullptr) {
-        LOGEX_FUNC_LINE(ERROR) << "fontMgr is nullptr!";
-        return nullptr;
-    }
+std::shared_ptr<VariantFontStyleSet>
+SystemFontProvider::MatchFamily(const std::string &familyName) noexcept(true) {
+  auto fontMgr = TexgineFontManager::RefDefault();
+  if (fontMgr == nullptr || fontMgr->GetFontMgr() == nullptr) {
+    LOGEX_FUNC_LINE(ERROR) << "fontMgr is nullptr!";
+    return nullptr;
+  }
 
-    auto fontStyleSet = fontMgr->MatchFamily(familyName.c_str());
-    if (fontStyleSet == nullptr || fontStyleSet->GetFontStyleSet() == nullptr) {
-        LOGEX_FUNC_LINE(ERROR) << "fontStyleSet is nullptr!";
-    }
+  auto fontStyleSet = fontMgr->MatchFamily(familyName.c_str());
+  if (fontStyleSet == nullptr || fontStyleSet->GetFontStyleSet() == nullptr) {
+    LOGEX_FUNC_LINE(ERROR) << "fontStyleSet is nullptr!";
+  }
 
-    return std::make_shared<VariantFontStyleSet>(fontStyleSet);
+  return std::make_shared<VariantFontStyleSet>(fontStyleSet);
 }
 } // namespace TextEngine
 } // namespace Rosen

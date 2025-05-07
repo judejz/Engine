@@ -24,10 +24,10 @@ namespace Rosen {
 
 class RSAIBarShaderFilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSAIBarShaderFilterTest::SetUpTestCase() {}
@@ -41,10 +41,9 @@ void RSAIBarShaderFilterTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require: issueIA61E9
  */
-HWTEST_F(RSAIBarShaderFilterTest, DrawImageRectTest, TestSize.Level1)
-{
-    auto rsAIBarShaderFilter = std::make_shared<RSAIBarShaderFilter>();
-    EXPECT_FALSE(rsAIBarShaderFilter->GetAiInvertCoef().empty());
+HWTEST_F(RSAIBarShaderFilterTest, DrawImageRectTest, TestSize.Level1) {
+  auto rsAIBarShaderFilter = std::make_shared<RSAIBarShaderFilter>();
+  EXPECT_FALSE(rsAIBarShaderFilter->GetAiInvertCoef().empty());
 }
 
 /**
@@ -53,12 +52,12 @@ HWTEST_F(RSAIBarShaderFilterTest, DrawImageRectTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issuesI9PH4G
  */
-HWTEST_F(RSAIBarShaderFilterTest, GenerateGEVisualEffectTest, TestSize.Level1)
-{
-    auto rsAIBarShaderFilter = std::make_shared<RSAIBarShaderFilter>();
-    auto visualEffectContainer = std::make_shared<Drawing::GEVisualEffectContainer>();
-    rsAIBarShaderFilter->GenerateGEVisualEffect(visualEffectContainer);
-    EXPECT_FALSE(visualEffectContainer->filterVec_.empty());
+HWTEST_F(RSAIBarShaderFilterTest, GenerateGEVisualEffectTest, TestSize.Level1) {
+  auto rsAIBarShaderFilter = std::make_shared<RSAIBarShaderFilter>();
+  auto visualEffectContainer =
+      std::make_shared<Drawing::GEVisualEffectContainer>();
+  rsAIBarShaderFilter->GenerateGEVisualEffect(visualEffectContainer);
+  EXPECT_FALSE(visualEffectContainer->filterVec_.empty());
 }
 } // namespace Rosen
 } // namespace OHOS

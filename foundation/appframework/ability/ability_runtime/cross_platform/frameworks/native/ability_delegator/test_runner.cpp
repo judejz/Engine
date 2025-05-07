@@ -16,45 +16,42 @@
 #include "test_runner.h"
 
 #include "hilog.h"
-#include "runtime.h"
 #include "runner_runtime/js_test_runner.h"
+#include "runtime.h"
 
 namespace OHOS {
 namespace AppExecFwk {
-std::unique_ptr<TestRunner> TestRunner::Create(const std::unique_ptr<AbilityRuntime::Runtime> &runtime,
-    const std::shared_ptr<AbilityDelegatorArgs> &args, bool isFaJsModel, const std::shared_ptr<BundleInfo> bundleInfo)
-{
-    HILOG_INFO("AbilityDelegator TestRunner::Create");
-    if (!runtime) {
-        HILOG_ERROR("AbilityDelegator: fail to runtime");
-        return std::make_unique<TestRunner>();
-    }
+std::unique_ptr<TestRunner>
+TestRunner::Create(const std::unique_ptr<AbilityRuntime::Runtime> &runtime,
+                   const std::shared_ptr<AbilityDelegatorArgs> &args,
+                   bool isFaJsModel,
+                   const std::shared_ptr<BundleInfo> bundleInfo) {
+  HILOG_INFO("AbilityDelegator TestRunner::Create");
+  if (!runtime) {
+    HILOG_ERROR("AbilityDelegator: fail to runtime");
+    return std::make_unique<TestRunner>();
+  }
 
-    if (!bundleInfo) {
-        HILOG_ERROR("AbilityDelegator:Failed to GetBundleInfo");
-        return nullptr;
-    }
+  if (!bundleInfo) {
+    HILOG_ERROR("AbilityDelegator:Failed to GetBundleInfo");
+    return nullptr;
+  }
 
-    switch (runtime->GetLanguage()) {
-        default:
-            return std::make_unique<TestRunner>();
-    }
+  switch (runtime->GetLanguage()) {
+  default:
+    return std::make_unique<TestRunner>();
+  }
 }
 
-void TestRunner::Prepare()
-{
-    HILOG_INFO("AbilityDelegator TestRunner::Prepare");
+void TestRunner::Prepare() {
+  HILOG_INFO("AbilityDelegator TestRunner::Prepare");
 }
 
-void TestRunner::Run()
-{
-    HILOG_INFO("AbilityDelegator TestRunner::Run");
-}
+void TestRunner::Run() { HILOG_INFO("AbilityDelegator TestRunner::Run"); }
 
-bool TestRunner::Initialize()
-{
-    HILOG_INFO("AbilityDelegator TestRunner::Initialize");
-    return true;
+bool TestRunner::Initialize() {
+  HILOG_INFO("AbilityDelegator TestRunner::Initialize");
+  return true;
 }
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS

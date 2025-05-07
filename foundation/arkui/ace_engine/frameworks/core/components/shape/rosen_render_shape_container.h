@@ -29,31 +29,34 @@
 namespace OHOS::Ace {
 
 class RosenRenderShapeContainer : public RenderShapeContainer {
-    DECLARE_ACE_TYPE(RosenRenderShapeContainer, RenderShapeContainer);
+  DECLARE_ACE_TYPE(RosenRenderShapeContainer, RenderShapeContainer);
 
 public:
-    void PerformLayout() override;
-    void Paint(RenderContext& context, const Offset& offset) override;
-    RefPtr<RosenRenderShape> GetShapeChild(const RefPtr<RenderNode>& node, Offset& offset);
+  void PerformLayout() override;
+  void Paint(RenderContext &context, const Offset &offset) override;
+  RefPtr<RosenRenderShape> GetShapeChild(const RefPtr<RenderNode> &node,
+                                         Offset &offset);
 
 private:
-    void BitmapMesh(RenderContext& context, const Offset& offset);
+  void BitmapMesh(RenderContext &context, const Offset &offset);
 #ifndef USE_ROSEN_DRAWING
-    void DrawBitmapMesh(SkBitmap& bitmap, int column, int row,
-        const float* vertices, const int* colors, const SkPaint* paint);
+  void DrawBitmapMesh(SkBitmap &bitmap, int column, int row,
+                      const float *vertices, const int *colors,
+                      const SkPaint *paint);
 
-    SkPath path_;
-    SkBitmap skOffBitmap_;
-    std::unique_ptr<SkCanvas> skOffCanvas_;
-    SkCanvas* skCanvas_ = nullptr;
+  SkPath path_;
+  SkBitmap skOffBitmap_;
+  std::unique_ptr<SkCanvas> skOffCanvas_;
+  SkCanvas *skCanvas_ = nullptr;
 #else
-    void DrawBitmapMesh(RSBitmap& bitmap, int column, int row,
-        const float* vertices, const int* colors, const RSBrush* brush);
+  void DrawBitmapMesh(RSBitmap &bitmap, int column, int row,
+                      const float *vertices, const int *colors,
+                      const RSBrush *brush);
 
-    RSRecordingPath path_;
-    RSBitmap offBitmap_;
-    std::unique_ptr<RSCanvas> offCanvas_;
-    RSCanvas* canvas_ = nullptr;
+  RSRecordingPath path_;
+  RSBitmap offBitmap_;
+  std::unique_ptr<RSCanvas> offCanvas_;
+  RSCanvas *canvas_ = nullptr;
 #endif
 };
 

@@ -23,234 +23,170 @@ namespace OHOS::Ace {
 
 class ShapeViewBox final {
 public:
-    ShapeViewBox() = default;
-    ShapeViewBox(const AnimatableDimension& x, const AnimatableDimension& y,
-                 const AnimatableDimension& width, const AnimatableDimension& height)
-        : x_(x), y_(y), width_(width), height_(height) {}
-    ~ShapeViewBox() = default;
+  ShapeViewBox() = default;
+  ShapeViewBox(const AnimatableDimension &x, const AnimatableDimension &y,
+               const AnimatableDimension &width,
+               const AnimatableDimension &height)
+      : x_(x), y_(y), width_(width), height_(height) {}
+  ~ShapeViewBox() = default;
 
-    void SetContextAndCallback(const WeakPtr<PipelineContext>& context, const RenderNodeAnimationCallback& callback)
-    {
-        x_.SetContextAndCallback(context, callback);
-        y_.SetContextAndCallback(context, callback);
-        width_.SetContextAndCallback(context, callback);
-        height_.SetContextAndCallback(context, callback);
-    }
+  void SetContextAndCallback(const WeakPtr<PipelineContext> &context,
+                             const RenderNodeAnimationCallback &callback) {
+    x_.SetContextAndCallback(context, callback);
+    y_.SetContextAndCallback(context, callback);
+    width_.SetContextAndCallback(context, callback);
+    height_.SetContextAndCallback(context, callback);
+  }
 
-    const AnimatableDimension& Left() const
-    {
-        return x_;
-    }
+  const AnimatableDimension &Left() const { return x_; }
 
-    const AnimatableDimension& Top() const
-    {
-        return y_;
-    }
+  const AnimatableDimension &Top() const { return y_; }
 
-    const AnimatableDimension& Width() const
-    {
-        return width_;
-    }
+  const AnimatableDimension &Width() const { return width_; }
 
-    const AnimatableDimension& Height() const
-    {
-        return height_;
-    }
+  const AnimatableDimension &Height() const { return height_; }
 
-    void SetLeft(const AnimatableDimension& left)
-    {
-        x_ = left;
-    }
+  void SetLeft(const AnimatableDimension &left) { x_ = left; }
 
-    void SetLeft(const Dimension& left, const AnimationOption& option = AnimationOption())
-    {
-        x_ = AnimatableDimension(left, option);
-    }
+  void SetLeft(const Dimension &left,
+               const AnimationOption &option = AnimationOption()) {
+    x_ = AnimatableDimension(left, option);
+  }
 
-    void SetTop(const AnimatableDimension& top)
-    {
-        y_ = top;
-    }
+  void SetTop(const AnimatableDimension &top) { y_ = top; }
 
-    void SetTop(const Dimension& top, const AnimationOption& option = AnimationOption())
-    {
-        y_ = AnimatableDimension(top, option);
-    }
+  void SetTop(const Dimension &top,
+              const AnimationOption &option = AnimationOption()) {
+    y_ = AnimatableDimension(top, option);
+  }
 
-    void SetWidth(const AnimatableDimension& width)
-    {
-        width_ = width;
-    }
+  void SetWidth(const AnimatableDimension &width) { width_ = width; }
 
-    void SetWidth(const Dimension& width, const AnimationOption& option = AnimationOption())
-    {
-        width_ = AnimatableDimension(width, option);
-    }
+  void SetWidth(const Dimension &width,
+                const AnimationOption &option = AnimationOption()) {
+    width_ = AnimatableDimension(width, option);
+  }
 
-    void SetHeight(const AnimatableDimension& height)
-    {
-        height_ = height;
-    }
+  void SetHeight(const AnimatableDimension &height) { height_ = height; }
 
-    void SetHeight(const Dimension& height, const AnimationOption& option = AnimationOption())
-    {
-        height_ = AnimatableDimension(height, option);
-    }
+  void SetHeight(const Dimension &height,
+                 const AnimationOption &option = AnimationOption()) {
+    height_ = AnimatableDimension(height, option);
+  }
 
-    bool IsValid() const
-    {
-        return width_.Value() > 0.0 && height_.Value() > 0.0;
-    }
+  bool IsValid() const { return width_.Value() > 0.0 && height_.Value() > 0.0; }
+
 private:
-    AnimatableDimension x_ = AnimatableDimension(-1.0);
-    AnimatableDimension y_ = AnimatableDimension(-1.0);
-    AnimatableDimension width_ = AnimatableDimension(-1.0);
-    AnimatableDimension height_ = AnimatableDimension(-1.0);
+  AnimatableDimension x_ = AnimatableDimension(-1.0);
+  AnimatableDimension y_ = AnimatableDimension(-1.0);
+  AnimatableDimension width_ = AnimatableDimension(-1.0);
+  AnimatableDimension height_ = AnimatableDimension(-1.0);
 };
 
 class ACE_EXPORT ShapeContainerComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(ShapeContainerComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(ShapeContainerComponent, ComponentGroup);
 
 public:
-    explicit ShapeContainerComponent(const std::list<RefPtr<Component>>& children) : ComponentGroup(children) {}
-    ~ShapeContainerComponent() override = default;
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
-    void InheritShapeStyle(const FillState& fillState, const StrokeState& strokeState, bool antiAlias);
+  explicit ShapeContainerComponent(const std::list<RefPtr<Component>> &children)
+      : ComponentGroup(children) {}
+  ~ShapeContainerComponent() override = default;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  void InheritShapeStyle(const FillState &fillState,
+                         const StrokeState &strokeState, bool antiAlias);
 
-    void SetViewBox(const ShapeViewBox& viewBox)
-    {
-        viewBox_ = viewBox;
-    }
+  void SetViewBox(const ShapeViewBox &viewBox) { viewBox_ = viewBox; }
 
-    ShapeViewBox GetViewBox() const
-    {
-        return viewBox_;
-    }
+  ShapeViewBox GetViewBox() const { return viewBox_; }
 
-    FillState GetFillState() const
-    {
-        return fillState_;
-    }
+  FillState GetFillState() const { return fillState_; }
 
-    StrokeState GetStrokeState() const
-    {
-        return strokeState_;
-    }
+  StrokeState GetStrokeState() const { return strokeState_; }
 
-    void SetAntiAlias(bool antiAlias)
-    {
-        antiAlias_.first = true;
-        antiAlias_.second = antiAlias;
-    }
+  void SetAntiAlias(bool antiAlias) {
+    antiAlias_.first = true;
+    antiAlias_.second = antiAlias;
+  }
 
-    void SetBitmapMesh(const std::vector<double>& mesh, int32_t column, int32_t row)
-    {
-        mesh_ = mesh;
-        column_ = column;
-        row_ = row;
-    }
+  void SetBitmapMesh(const std::vector<double> &mesh, int32_t column,
+                     int32_t row) {
+    mesh_ = mesh;
+    column_ = column;
+    row_ = row;
+  }
 
-    int32_t GetMeshColumn() const
-    {
-        return column_;
-    }
+  int32_t GetMeshColumn() const { return column_; }
 
-    int32_t GetMeshRow() const
-    {
-        return row_;
-    }
+  int32_t GetMeshRow() const { return row_; }
 
-    const std::vector<double> GetMesh() const
-    {
-        return mesh_;
-    }
+  const std::vector<double> GetMesh() const { return mesh_; }
 
-    const std::pair<bool, bool>& GetAntiAlias() const
-    {
-        return antiAlias_;
-    }
+  const std::pair<bool, bool> &GetAntiAlias() const { return antiAlias_; }
 
-    void SetStroke(const Color& color, const AnimationOption& option = AnimationOption())
-    {
-        strokeState_.SetColor(color, true, option);
-    }
+  void SetStroke(const Color &color,
+                 const AnimationOption &option = AnimationOption()) {
+    strokeState_.SetColor(color, true, option);
+  }
 
-    void SetFill(const Color& color, const AnimationOption& option = AnimationOption())
-    {
-        fillState_.SetColor(color, true, option);
-    }
+  void SetFill(const Color &color,
+               const AnimationOption &option = AnimationOption()) {
+    fillState_.SetColor(color, true, option);
+  }
 
-    void SetStrokeDashOffset(const Dimension& dashOffset, const AnimationOption& option = AnimationOption())
-    {
-        strokeState_.SetStrokeDashOffset(dashOffset, true, option);
-    }
+  void SetStrokeDashOffset(const Dimension &dashOffset,
+                           const AnimationOption &option = AnimationOption()) {
+    strokeState_.SetStrokeDashOffset(dashOffset, true, option);
+  }
 
-    void SetStrokeLineCap(LineCapStyle lineCapStyle)
-    {
-        strokeState_.SetLineCap(lineCapStyle);
-    }
+  void SetStrokeLineCap(LineCapStyle lineCapStyle) {
+    strokeState_.SetLineCap(lineCapStyle);
+  }
 
-    void SetStrokeLineJoin(LineJoinStyle lineJoinStyle)
-    {
-        strokeState_.SetLineJoin(lineJoinStyle);
-    }
+  void SetStrokeLineJoin(LineJoinStyle lineJoinStyle) {
+    strokeState_.SetLineJoin(lineJoinStyle);
+  }
 
-    void SetStrokeMiterLimit(double miterLimit)
-    {
-        strokeState_.SetMiterLimit(miterLimit);
-    }
+  void SetStrokeMiterLimit(double miterLimit) {
+    strokeState_.SetMiterLimit(miterLimit);
+  }
 
-    void SetStrokeOpacity(double opacity, const AnimationOption& option = AnimationOption())
-    {
-        strokeState_.SetOpacity(std::clamp(opacity, 0.0, 1.0), true, option);
-    }
+  void SetStrokeOpacity(double opacity,
+                        const AnimationOption &option = AnimationOption()) {
+    strokeState_.SetOpacity(std::clamp(opacity, 0.0, 1.0), true, option);
+  }
 
-    void SetFillOpacity(double opacity, const AnimationOption& option = AnimationOption())
-    {
-        fillState_.SetOpacity(std::clamp(opacity, 0.0, 1.0), true, option);
-    }
+  void SetFillOpacity(double opacity,
+                      const AnimationOption &option = AnimationOption()) {
+    fillState_.SetOpacity(std::clamp(opacity, 0.0, 1.0), true, option);
+  }
 
-    void SetStrokeWidth(const Dimension& lineWidth, const AnimationOption& option = AnimationOption())
-    {
-        strokeState_.SetLineWidth(lineWidth, true, option);
-    }
+  void SetStrokeWidth(const Dimension &lineWidth,
+                      const AnimationOption &option = AnimationOption()) {
+    strokeState_.SetLineWidth(lineWidth, true, option);
+  }
 
-    void SetStrokeDashArray(const std::vector<Dimension>& segments)
-    {
-        strokeState_.SetStrokeDashArray(segments);
-    }
+  void SetStrokeDashArray(const std::vector<Dimension> &segments) {
+    strokeState_.SetStrokeDashArray(segments);
+  }
 
-    void SetWidthFlag(bool flag)
-    {
-        hasDefineWidth_ = flag;
-    }
+  void SetWidthFlag(bool flag) { hasDefineWidth_ = flag; }
 
-    bool GetWidthFlag()
-    {
-        return hasDefineWidth_;
-    }
+  bool GetWidthFlag() { return hasDefineWidth_; }
 
-    void SetHeightFlag(bool flag)
-    {
-        hasDefineHeight_ = flag;
-    }
+  void SetHeightFlag(bool flag) { hasDefineHeight_ = flag; }
 
-    bool GetHeightFlag()
-    {
-        return hasDefineHeight_;
-    }
+  bool GetHeightFlag() { return hasDefineHeight_; }
 
 private:
-    ShapeViewBox viewBox_;
-    FillState fillState_;
-    StrokeState strokeState_;
-    std::pair<bool, bool> antiAlias_ = std::make_pair(false, true);
-    bool hasDefineWidth_ = false;
-    bool hasDefineHeight_ = false;
-    int32_t column_ = 0;
-    int32_t row_ = 0;
-    std::vector<double> mesh_;
+  ShapeViewBox viewBox_;
+  FillState fillState_;
+  StrokeState strokeState_;
+  std::pair<bool, bool> antiAlias_ = std::make_pair(false, true);
+  bool hasDefineWidth_ = false;
+  bool hasDefineHeight_ = false;
+  int32_t column_ = 0;
+  int32_t row_ = 0;
+  std::vector<double> mesh_;
 };
 
 } // namespace OHOS::Ace

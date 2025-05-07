@@ -29,21 +29,21 @@
 namespace OHOS::NetManagerStandard {
 class GetAddressByNameContext final : public BaseContext {
 public:
-    GetAddressByNameContext() = delete;
+  GetAddressByNameContext() = delete;
 
-    explicit GetAddressByNameContext(napi_env env, EventManager *manager);
+  explicit GetAddressByNameContext(napi_env env, EventManager *manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
 public:
-    int32_t netId_;
+  int32_t netId_;
 
-    std::string host_;
+  std::string host_;
 
-    std::vector<NetAddress> addresses_;
+  std::vector<NetAddress> addresses_;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 } // namespace OHOS::NetManagerStandard
 

@@ -29,30 +29,32 @@
 namespace OHOS::Ace {
 
 class RosenRenderSvgPolygon : public RenderSvgPolygon {
-    DECLARE_ACE_TYPE(RosenRenderSvgPolygon, RenderSvgPolygon);
+  DECLARE_ACE_TYPE(RosenRenderSvgPolygon, RenderSvgPolygon);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void PaintDirectly(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void PaintDirectly(RenderContext &context, const Offset &offset) override;
 
-    bool HasEffectiveTransform() const override
-    {
-        return NeedTransform();
-    }
-    void UpdateMotion(const std::string& path, const std::string& rotate, double percent) override;
+  bool HasEffectiveTransform() const override { return NeedTransform(); }
+  void UpdateMotion(const std::string &path, const std::string &rotate,
+                    double percent) override;
 
 private:
-    Rect GetPaintBounds(const Offset& offset) override;
+  Rect GetPaintBounds(const Offset &offset) override;
 #ifndef USE_ROSEN_DRAWING
-    bool GetPath(SkPath* out);
-    bool GetPathWithoutAnimate(SkPath* out);
-    bool CreateSkPath(const std::string& pointsStr, std::vector<SkPoint>& skPoints);
-    bool CreateSkPaths(const std::string& points1, const std::string& points2, double weight, SkPath* out);
+  bool GetPath(SkPath *out);
+  bool GetPathWithoutAnimate(SkPath *out);
+  bool CreateSkPath(const std::string &pointsStr,
+                    std::vector<SkPoint> &skPoints);
+  bool CreateSkPaths(const std::string &points1, const std::string &points2,
+                     double weight, SkPath *out);
 #else
-    bool GetPath(RSPath* out);
-    bool GetPathWithoutAnimate(RSPath* out);
-    bool CreateRSPath(const std::string& pointsStr, std::vector<RSPoint>& rsPoints);
-    bool CreateRSPaths(const std::string& points1, const std::string& points2, double weight, RSPath* out);
+  bool GetPath(RSPath *out);
+  bool GetPathWithoutAnimate(RSPath *out);
+  bool CreateRSPath(const std::string &pointsStr,
+                    std::vector<RSPoint> &rsPoints);
+  bool CreateRSPaths(const std::string &points1, const std::string &points2,
+                     double weight, RSPath *out);
 #endif
 };
 

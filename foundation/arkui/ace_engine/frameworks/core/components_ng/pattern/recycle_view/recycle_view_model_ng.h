@@ -21,7 +21,7 @@
 namespace OHOS::Ace::NG {
 class RecycleViewModelNG : public OHOS::Ace::RecycleViewModel {
 public:
-    void Create() override;
+  void Create() override;
 };
 } // namespace OHOS::Ace::NG
 

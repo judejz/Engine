@@ -23,16 +23,16 @@ namespace OHOS::Ace::NG {
 class TextPattern;
 
 class ACE_EXPORT TextController : public TextControllerBase {
-    DECLARE_ACE_TYPE(TextController, TextControllerBase);
+  DECLARE_ACE_TYPE(TextController, TextControllerBase);
 
 public:
-    void SetPattern(const WeakPtr<TextPattern>& pattern);
-    void CloseSelectionMenu() override;
-    void SetStyledString(const RefPtr<SpanStringBase>& value) override;
-    WeakPtr<LayoutInfoInterface> GetLayoutInfoInterface() override;
+  void SetPattern(const WeakPtr<TextPattern> &pattern);
+  void CloseSelectionMenu() override;
+  void SetStyledString(const RefPtr<SpanStringBase> &value) override;
+  WeakPtr<LayoutInfoInterface> GetLayoutInfoInterface() override;
 
 private:
-    WeakPtr<TextPattern> pattern_;
+  WeakPtr<TextPattern> pattern_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_TEXT_CONTROLLER_H

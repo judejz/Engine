@@ -57,964 +57,904 @@
 
 namespace OHOS::Ace::Framework {
 
-// If no insertion location is specified, new child will be added to the end of children list by default.
+// If no insertion location is specified, new child will be added to the end of
+// children list by default.
 inline constexpr int32_t DEFAULT_ITEM_INDEX = -1;
 
 class ACE_EXPORT DOMNode : public virtual AceType {
-    DECLARE_ACE_TYPE(DOMNode, AceType);
+  DECLARE_ACE_TYPE(DOMNode, AceType);
 
 public:
-    DOMNode(NodeId nodeId, const std::string& nodeName);
-    ~DOMNode() override;
-
-    void SetAnimationStyle(const std::vector<std::unordered_map<std::string, std::string>>& animationKeyframes);
-    bool ParseAnimationStyle(const std::vector<std::unordered_map<std::string, std::string>>& animationKeyframes);
-    void SetSharedTransitionStyle(const std::vector<std::unordered_map<std::string, std::string>>& animationKeyframes);
-    bool ParseTransitionPropertyStyle(const std::string& transitionProperty);
-    bool ParseTransitionNameStyle(const std::string& transitionName);
-    void CreateDeclaration(const std::string& tag);
-    void TweenOptionSetKeyframes(TweenOption& tweenOption);
-    void SetCustomAnimationStyleUpdate(bool enable);
-    void AddNode(const RefPtr<DOMNode>& node, int32_t slot = DEFAULT_ITEM_INDEX);
-    void RemoveNode(const RefPtr<DOMNode>& node);
-    virtual void Mount(int32_t slot);
-    void GenerateComponentNode();
-    virtual void OnPageLoadFinish() {}
-
-    virtual void SetShowAttr(const std::string& showValue);
-
-    virtual const RefPtr<ScrollComponent>& GetScrollComponent() const
-    {
-        return scrollComponent_;
+  DOMNode(NodeId nodeId, const std::string &nodeName);
+  ~DOMNode() override;
+
+  void SetAnimationStyle(
+      const std::vector<std::unordered_map<std::string, std::string>>
+          &animationKeyframes);
+  bool ParseAnimationStyle(
+      const std::vector<std::unordered_map<std::string, std::string>>
+          &animationKeyframes);
+  void SetSharedTransitionStyle(
+      const std::vector<std::unordered_map<std::string, std::string>>
+          &animationKeyframes);
+  bool ParseTransitionPropertyStyle(const std::string &transitionProperty);
+  bool ParseTransitionNameStyle(const std::string &transitionName);
+  void CreateDeclaration(const std::string &tag);
+  void TweenOptionSetKeyframes(TweenOption &tweenOption);
+  void SetCustomAnimationStyleUpdate(bool enable);
+  void AddNode(const RefPtr<DOMNode> &node, int32_t slot = DEFAULT_ITEM_INDEX);
+  void RemoveNode(const RefPtr<DOMNode> &node);
+  virtual void Mount(int32_t slot);
+  void GenerateComponentNode();
+  virtual void OnPageLoadFinish() {}
+
+  virtual void SetShowAttr(const std::string &showValue);
+
+  virtual const RefPtr<ScrollComponent> &GetScrollComponent() const {
+    return scrollComponent_;
+  }
+
+  void MarkNeedUpdate();
+
+  void SetTweenComponent(const RefPtr<TweenComponent> &tweenComponent) {
+    tweenComponent_ = tweenComponent;
+    if (!displayComponent_) {
+      displayComponent_ =
+          AceType::MakeRefPtr<DisplayComponent>(rootComponent_->GetChild());
     }
-
-    void MarkNeedUpdate();
-
-    void SetTweenComponent(const RefPtr<TweenComponent>& tweenComponent)
-    {
-        tweenComponent_ = tweenComponent;
-        if (!displayComponent_) {
-            displayComponent_ = AceType::MakeRefPtr<DisplayComponent>(rootComponent_->GetChild());
-        }
-        if (!transformComponent_) {
-            transformComponent_ = AceType::MakeRefPtr<TransformComponent>();
-        }
-    }
-
-    RefPtr<TweenComponent> GetTweenComponent() const
-    {
-        return tweenComponent_;
-    }
-
-    const std::list<RefPtr<DOMNode>>& GetChildList() const
-    {
-        return children_;
-    }
-
-    const RefPtr<Declaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
-
-    const RefPtr<ComposedComponent>& GetRootComponent() const
-    {
-        return rootComponent_;
-    }
-
-    const RefPtr<BoxComponent>& GetBoxComponent() const
-    {
-        return boxComponent_;
-    }
-
-    const RefPtr<DisplayComponent>& GetDisplayComponent() const
-    {
-        return displayComponent_;
-    }
-
-    const RefPtr<TouchListenerComponent>& GetTouchListenerComponent() const
-    {
-        return touchEventComponent_;
-    }
-
-    const RefPtr<MouseListenerComponent>& GetMouseListenerComponent() const
-    {
-        return mouseEventComponent_;
-    }
-
-    const RefPtr<GestureListenerComponent>& GetGestureListenerComponent() const
-    {
-        return gestureEventComponent_;
+    if (!transformComponent_) {
+      transformComponent_ = AceType::MakeRefPtr<TransformComponent>();
     }
+  }
 
-    const RefPtr<FocusableComponent>& GetFocusableComponent() const
-    {
-        return focusableEventComponent_;
-    }
+  RefPtr<TweenComponent> GetTweenComponent() const { return tweenComponent_; }
 
-    const RefPtr<TransformComponent>& GetTransformComponent() const
-    {
-        return transformComponent_;
-    }
+  const std::list<RefPtr<DOMNode>> &GetChildList() const { return children_; }
 
-    void SetShareId(const std::string& shareId)
-    {
-        shareId_ = shareId;
-        if (declaration_) {
-            declaration_->SetShareId(shareId);
-        }
-    }
+  const RefPtr<Declaration> &GetDeclaration() const { return declaration_; }
 
-    const std::string& GetShareId() const
-    {
-        return shareId_;
-    }
+  const RefPtr<ComposedComponent> &GetRootComponent() const {
+    return rootComponent_;
+  }
 
-    const RefPtr<PageTransitionComponent>& BuildTransitionComponent();
+  const RefPtr<BoxComponent> &GetBoxComponent() const { return boxComponent_; }
 
-    // Ensure DOMPopup can response onClick event even without defining it.
-    void SetOnClick(const EventMarker& eventMarker)
-    {
-        ACE_DCHECK(gestureEventComponent_);
-        gestureEventComponent_->SetOnClickId(eventMarker);
-    }
+  const RefPtr<DisplayComponent> &GetDisplayComponent() const {
+    return displayComponent_;
+  }
 
-    void SetOnDoubleClick(const EventMarker& eventMarker)
-    {
-        ACE_DCHECK(gestureEventComponent_);
-        gestureEventComponent_->SetOnDoubleClickId(eventMarker);
-    }
+  const RefPtr<TouchListenerComponent> &GetTouchListenerComponent() const {
+    return touchEventComponent_;
+  }
 
-    void SetOnDragStart(const EventMarker& eventMarker)
-    {
-        gestureEventComponent_->SetOnFreeDragStartId(eventMarker);
-    }
+  const RefPtr<MouseListenerComponent> &GetMouseListenerComponent() const {
+    return mouseEventComponent_;
+  }
 
-    void SetOnDrag(const EventMarker& eventMarker)
-    {
-        gestureEventComponent_->SetOnFreeDragUpdateId(eventMarker);
-    }
+  const RefPtr<GestureListenerComponent> &GetGestureListenerComponent() const {
+    return gestureEventComponent_;
+  }
 
-    void SetOnDragEnd(const EventMarker& eventMarker)
-    {
-        gestureEventComponent_->SetOnFreeDragEndId(eventMarker);
-    }
+  const RefPtr<FocusableComponent> &GetFocusableComponent() const {
+    return focusableEventComponent_;
+  }
 
-    void SetOnLongPress(const EventMarker& eventMarker)
-    {
-        ACE_DCHECK(gestureEventComponent_);
-        gestureEventComponent_->SetOnLongPressId(eventMarker);
-    }
+  const RefPtr<TransformComponent> &GetTransformComponent() const {
+    return transformComponent_;
+  }
 
-    void SetOnPinchStart(const EventMarker& eventMarker)
-    {
-        gestureEventComponent_->SetOnPinchStartId(eventMarker);
+  void SetShareId(const std::string &shareId) {
+    shareId_ = shareId;
+    if (declaration_) {
+      declaration_->SetShareId(shareId);
     }
+  }
 
-    void SetOnPinchUpdate(const EventMarker& eventMarker)
-    {
-        gestureEventComponent_->SetOnPinchUpdateId(eventMarker);
-    }
+  const std::string &GetShareId() const { return shareId_; }
 
-    void SetOnPinchEnd(const EventMarker& eventMarker)
-    {
-        gestureEventComponent_->SetOnPinchEndId(eventMarker);
-    }
+  const RefPtr<PageTransitionComponent> &BuildTransitionComponent();
 
-    void SetOnPinchCancel(const EventMarker& eventMarker)
-    {
-        gestureEventComponent_->SetOnPinchCancelId(eventMarker);
-    }
+  // Ensure DOMPopup can response onClick event even without defining it.
+  void SetOnClick(const EventMarker &eventMarker) {
+    ACE_DCHECK(gestureEventComponent_);
+    gestureEventComponent_->SetOnClickId(eventMarker);
+  }
 
-    void SetIsRootNode(bool isRootNode)
-    {
-        isRootNode_ = isRootNode;
-    }
+  void SetOnDoubleClick(const EventMarker &eventMarker) {
+    ACE_DCHECK(gestureEventComponent_);
+    gestureEventComponent_->SetOnDoubleClickId(eventMarker);
+  }
 
-    bool IsRootNode() const
-    {
-        return isRootNode_;
-    }
+  void SetOnDragStart(const EventMarker &eventMarker) {
+    gestureEventComponent_->SetOnFreeDragStartId(eventMarker);
+  }
 
-    void SetIsTransition(bool isTransition)
-    {
-        isTransition_ = isTransition;
-    }
+  void SetOnDrag(const EventMarker &eventMarker) {
+    gestureEventComponent_->SetOnFreeDragUpdateId(eventMarker);
+  }
 
-    bool GetIsTransition() const
-    {
-        return isTransition_;
-    }
+  void SetOnDragEnd(const EventMarker &eventMarker) {
+    gestureEventComponent_->SetOnFreeDragEndId(eventMarker);
+  }
 
-    void SetOnFocusClick(const EventMarker& eventMarker);
+  void SetOnLongPress(const EventMarker &eventMarker) {
+    ACE_DCHECK(gestureEventComponent_);
+    gestureEventComponent_->SetOnLongPressId(eventMarker);
+  }
 
-    bool IsNodeDisabled() const;
+  void SetOnPinchStart(const EventMarker &eventMarker) {
+    gestureEventComponent_->SetOnPinchStartId(eventMarker);
+  }
 
-    void SetIsEnter(bool isEnter)
-    {
-        isEnter_ = isEnter;
-    }
+  void SetOnPinchUpdate(const EventMarker &eventMarker) {
+    gestureEventComponent_->SetOnPinchUpdateId(eventMarker);
+  }
 
-    bool GetIsEnter() const
-    {
-        return isEnter_;
-    }
+  void SetOnPinchEnd(const EventMarker &eventMarker) {
+    gestureEventComponent_->SetOnPinchEndId(eventMarker);
+  }
 
-    NodeId GetNodeId() const
-    {
-        return nodeId_;
-    }
+  void SetOnPinchCancel(const EventMarker &eventMarker) {
+    gestureEventComponent_->SetOnPinchCancelId(eventMarker);
+  }
 
-    std::string GetNodeIdForEvent() const
-    {
-        return isRootNode_ ? DOM_DEFAULT_ROOT_NODE_ID : std::to_string(GetNodeId());
-    }
+  void SetIsRootNode(bool isRootNode) { isRootNode_ = isRootNode; }
 
-    const std::string& GetTag() const
-    {
-        return tag_;
-    }
+  bool IsRootNode() const { return isRootNode_; }
 
-    void SetProxyNode(bool isProxy)
-    {
-        isProxy_ = isProxy;
-    }
+  void SetIsTransition(bool isTransition) { isTransition_ = isTransition; }
 
-    bool IsProxy() const
-    {
-        return isProxy_;
-    }
+  bool GetIsTransition() const { return isTransition_; }
 
-    bool IsShow() const
-    {
-        double opacity = 1.0;
-        if (declaration_) {
-            auto& opacityStyle =
-                static_cast<CommonOpacityStyle&>(declaration_->GetStyle(StyleTag::COMMON_OPACITY_STYLE));
-            if (opacityStyle.IsValid()) {
-                opacity = opacityStyle.opacity;
-            }
-        }
-        return visible_ == VisibleType::VISIBLE && !NearZero(opacity);
-    }
+  void SetOnFocusClick(const EventMarker &eventMarker);
 
-    Color GetBackGroundColor() const
-    {
-        Color color = Color::TRANSPARENT;
-        if (declaration_ && isTransitionColor_) {
-            auto& style =
-                static_cast<CommonBackgroundStyle&>(declaration_->GetStyle(StyleTag::COMMON_BACKGROUND_STYLE));
-            if (style.IsValid()) {
-                color = style.backgroundColor;
-            }
-        }
-        return color;
-    }
+  bool IsNodeDisabled() const;
 
-    double GetOpacity() const
-    {
-        double opacity = 1.0;
-        if (declaration_) {
-            auto& style = static_cast<CommonOpacityStyle&>(declaration_->GetStyle(StyleTag::COMMON_OPACITY_STYLE));
-            if (style.IsValid()) {
-                opacity = style.opacity;
-            }
-        }
-        return opacity;
-    }
+  void SetIsEnter(bool isEnter) { isEnter_ = isEnter; }
 
-    NodeId GetParentId() const
-    {
-        return parentId_;
-    }
+  bool GetIsEnter() const { return isEnter_; }
 
-    RefPtr<DOMNode> GetParentNode() const
-    {
-        return parentNode_.Upgrade();
-    }
+  NodeId GetNodeId() const { return nodeId_; }
 
-    bool IsTabbarSubNode() const;
-
-    void SetParentNode(const RefPtr<DOMNode>& parentNode)
-    {
-        if (!parentNode) {
-            return;
-        }
-        parentNode_ = parentNode;
-        parentId_ = parentNode->GetNodeId();
-        parentTag_ = parentNode->GetTag();
-
-        if (tag_ == DOM_NODE_TAG_SVG || parentNode->HasSvgTag()) {
-            hasSvgTag_ = true;
-        }
-    }
+  std::string GetNodeIdForEvent() const {
+    return isRootNode_ ? DOM_DEFAULT_ROOT_NODE_ID : std::to_string(GetNodeId());
+  }
 
-    int32_t GetPageId() const
-    {
-        return pageId_;
-    }
-    void SetPageId(int32_t pageId)
-    {
-        pageId_ = pageId;
-    }
+  const std::string &GetTag() const { return tag_; }
 
-    // Subclasses need to implement this interface to return their specialized components, which will be added to the
-    // last node of the component tree.
-    virtual RefPtr<Component> GetSpecializedComponent() = 0;
+  void SetProxyNode(bool isProxy) { isProxy_ = isProxy; }
 
-    void SetPipelineContext(const WeakPtr<PipelineContext>& pipelineContext)
-    {
-        pipelineContext_ = pipelineContext;
-    }
+  bool IsProxy() const { return isProxy_; }
 
-    const WeakPtr<PipelineContext>& GetPipelineContext() const
-    {
-        return pipelineContext_;
+  bool IsShow() const {
+    double opacity = 1.0;
+    if (declaration_) {
+      auto &opacityStyle = static_cast<CommonOpacityStyle &>(
+          declaration_->GetStyle(StyleTag::COMMON_OPACITY_STYLE));
+      if (opacityStyle.IsValid()) {
+        opacity = opacityStyle.opacity;
+      }
     }
+    return visible_ == VisibleType::VISIBLE && !NearZero(opacity);
+  }
 
-    // Initialize node theme style when created.
-    virtual void InitializeStyle() {}
-
-    void OnActive(bool isActive);
-
-    bool HasPseudo() const
-    {
-        return (cachedPseudoType_ != STATE_NORMAL);
+  Color GetBackGroundColor() const {
+    Color color = Color::TRANSPARENT;
+    if (declaration_ && isTransitionColor_) {
+      auto &style = static_cast<CommonBackgroundStyle &>(
+          declaration_->GetStyle(StyleTag::COMMON_BACKGROUND_STYLE));
+      if (style.IsValid()) {
+        color = style.backgroundColor;
+      }
     }
+    return color;
+  }
 
-    bool HasDisabledPseudo() const
-    {
-        return ((cachedPseudoType_ & STATE_DISABLED) > 0);
+  double GetOpacity() const {
+    double opacity = 1.0;
+    if (declaration_) {
+      auto &style = static_cast<CommonOpacityStyle &>(
+          declaration_->GetStyle(StyleTag::COMMON_OPACITY_STYLE));
+      if (style.IsValid()) {
+        opacity = style.opacity;
+      }
     }
+    return opacity;
+  }
 
-    bool HasCheckedPseudo() const
-    {
-        return ((cachedPseudoType_ & STATE_CHECKED) > 0);
-    }
+  NodeId GetParentId() const { return parentId_; }
 
-    bool HasFocusPseudo() const
-    {
-        return ((cachedPseudoType_ & STATE_FOCUS) > 0);
-    }
+  RefPtr<DOMNode> GetParentNode() const { return parentNode_.Upgrade(); }
 
-    bool HasActivePseudo() const
-    {
-        return ((cachedPseudoType_ & STATE_ACTIVE) > 0);
-    }
+  bool IsTabbarSubNode() const;
 
-    bool HasSvgTag()
-    {
-        return hasSvgTag_;
+  void SetParentNode(const RefPtr<DOMNode> &parentNode) {
+    if (!parentNode) {
+      return;
     }
+    parentNode_ = parentNode;
+    parentId_ = parentNode->GetNodeId();
+    parentTag_ = parentNode->GetTag();
 
-    /*
-     * Parse color from string content and reference for id/attr, including format:
-     * #rrggbb, #aarrggbb, "@id001", "@attr_sys_color".
-     */
-    Color ParseColor(const std::string& value, uint32_t maskAlpha = COLOR_ALPHA_MASK) const;
-
-    /*
-     * Parse double from string content and reference for id/attr, including format:
-     * 100.01, "@id001", "@attr_sys_alpha".
-     */
-    double ParseDouble(const std::string& value) const;
-
-    /*
-     * Parse dimension from string content and reference for id/attr, including format:
-     * 10px, "@id001", "@attr_sys_dimension, expression".
-     */
-    CalcDimension ParseDimension(const std::string& value) const;
-
-    /*
-     * Parse line height from string content and reference for id/attr, including format:
-     * 1.5, "@id001", "@attr_sys_line_height".
-     */
-    Dimension ParseLineHeight(const std::string& value) const;
-
-    /*
-     * Parse font family list from string content and reference for id/attr, including format:
-     * sans-serif, "@id001", "@attr_sys_font_family".
-     */
-    std::vector<std::string> ParseFontFamilies(const std::string& value) const;
-
-    /*
-     * Parse dimension list from string content and reference for id/attr, including format:
-     * 10px, "@id001", "@attr_sys_dimension".
-     */
-    std::vector<Dimension> ParsePreferFontSizes(const std::string& value) const;
-
-    /*
-     * Parse image src from string content and reference for id/attr, including format:
-     * "@app.media.customized_image", "@sys.media.123".
-     */
-    std::string ParseImageSrc(const std::string& imgSrc) const;
-
-    RefPtr<ThemeManager> GetThemeManager() const
-    {
-        auto context = pipelineContext_.Upgrade();
-        if (!context) {
-            return nullptr;
-        }
-        return context->GetThemeManager();
+    if (tag_ == DOM_NODE_TAG_SVG || parentNode->HasSvgTag()) {
+      hasSvgTag_ = true;
     }
+  }
 
-    template<typename T>
-    RefPtr<T> GetTheme() const
-    {
-        auto context = pipelineContext_.Upgrade();
-        if (!context) {
-            return nullptr;
-        }
-        auto themeManager = context->GetThemeManager();
-        if (!themeManager) {
-            return nullptr;
-        }
-        return themeManager->GetTheme<T>();
-    }
+  int32_t GetPageId() const { return pageId_; }
+  void SetPageId(int32_t pageId) { pageId_ = pageId; }
 
-    virtual void UpdateStyleWithChildren();
+  // Subclasses need to implement this interface to return their specialized
+  // components, which will be added to the last node of the component tree.
+  virtual RefPtr<Component> GetSpecializedComponent() = 0;
 
-    bool IsCustomComponent() const
-    {
-        return isCustomComponent_;
-    }
+  void SetPipelineContext(const WeakPtr<PipelineContext> &pipelineContext) {
+    pipelineContext_ = pipelineContext;
+  }
 
-    void SetIsCustomComponent(bool isCustomComponent)
-    {
-        isCustomComponent_ = isCustomComponent;
-    }
+  const WeakPtr<PipelineContext> &GetPipelineContext() const {
+    return pipelineContext_;
+  }
 
-    bool HasBorderRadiusStyle() const
-    {
-        return declaration_ ? declaration_->HasBorderRadiusStyle() : false;
-    }
+  // Initialize node theme style when created.
+  virtual void InitializeStyle() {}
 
-    bool HasOverflowStyle() const
-    {
-        return declaration_ ? declaration_->HasOverflowStyle() : false;
-    }
+  void OnActive(bool isActive);
 
-    bool IsBoxWrap() const
-    {
-        return boxWrap_;
-    }
+  bool HasPseudo() const { return (cachedPseudoType_ != STATE_NORMAL); }
 
-    void SetBoxWrap(bool boxWrap)
-    {
-        boxWrap_ = boxWrap;
-    }
+  bool HasDisabledPseudo() const {
+    return ((cachedPseudoType_ & STATE_DISABLED) > 0);
+  }
 
-    void AdjustParamInLiteMode();
+  bool HasCheckedPseudo() const {
+    return ((cachedPseudoType_ & STATE_CHECKED) > 0);
+  }
 
-    virtual void AdjustSpecialParamInLiteMode() {}
+  bool HasFocusPseudo() const {
+    return ((cachedPseudoType_ & STATE_FOCUS) > 0);
+  }
 
-    virtual void SetAttr(const std::vector<std::pair<std::string, std::string>>& attrs);
-    virtual void SetStyle(const std::vector<std::pair<std::string, std::string>>& styles);
-    virtual void AddEvent(int32_t pageId, const std::vector<std::string>& events);
-    virtual void CallMethod(const std::string& method, const std::string& args);
-    virtual void OnRequestFocus(bool shouldFocus);
-    virtual void OnScrollBy(double dx, double dy, bool isSmooth);
+  bool HasActivePseudo() const {
+    return ((cachedPseudoType_ & STATE_ACTIVE) > 0);
+  }
 
-    bool SetCurrentStyle(const std::pair<std::string, std::string>& style);
+  bool HasSvgTag() { return hasSvgTag_; }
 
-    bool IsRightToLeft() const
-    {
-        return declaration_ ? declaration_->IsRightToLeft() : false;
-    }
+  /*
+   * Parse color from string content and reference for id/attr, including
+   * format: #rrggbb, #aarrggbb, "@id001", "@attr_sys_color".
+   */
+  Color ParseColor(const std::string &value,
+                   uint32_t maskAlpha = COLOR_ALPHA_MASK) const;
 
-    void SetHeight(const CalcDimension& height)
-    {
-        if (declaration_) {
-            auto& sizeStyle = declaration_->MaybeResetStyle<CommonSizeStyle>(StyleTag::COMMON_SIZE_STYLE);
-            if (sizeStyle.IsValid()) {
-                sizeStyle.height = height;
-            }
-        }
-    }
+  /*
+   * Parse double from string content and reference for id/attr, including
+   * format: 100.01, "@id001", "@attr_sys_alpha".
+   */
+  double ParseDouble(const std::string &value) const;
 
-    void SetWidth(const CalcDimension& width)
-    {
-        if (declaration_) {
-            auto& sizeStyle = declaration_->MaybeResetStyle<CommonSizeStyle>(StyleTag::COMMON_SIZE_STYLE);
-            if (sizeStyle.IsValid()) {
-                sizeStyle.width = width;
-            }
-        }
-    }
+  /*
+   * Parse dimension from string content and reference for id/attr, including
+   * format: 10px, "@id001", "@attr_sys_dimension, expression".
+   */
+  CalcDimension ParseDimension(const std::string &value) const;
 
-    virtual Dimension GetHeight() const
-    {
-        Dimension height = Dimension(-1.0, DimensionUnit::PX);
-        if (declaration_) {
-            auto& sizeStyle = static_cast<CommonSizeStyle&>(declaration_->GetStyle(StyleTag::COMMON_SIZE_STYLE));
-            if (sizeStyle.IsValid()) {
-                height = sizeStyle.height;
-            }
-        }
-        return height;
-    }
+  /*
+   * Parse line height from string content and reference for id/attr, including
+   * format: 1.5, "@id001", "@attr_sys_line_height".
+   */
+  Dimension ParseLineHeight(const std::string &value) const;
 
-    virtual CalcDimension GetCalcHeight() const
-    {
-        CalcDimension height = Dimension(-1.0, DimensionUnit::PX);
-        if (declaration_) {
-            auto& sizeStyle = static_cast<CommonSizeStyle&>(declaration_->GetStyle(StyleTag::COMMON_SIZE_STYLE));
-            if (sizeStyle.IsValid()) {
-                height = sizeStyle.height;
-            }
-        }
-        return height;
-    }
+  /*
+   * Parse font family list from string content and reference for id/attr,
+   * including format: sans-serif, "@id001", "@attr_sys_font_family".
+   */
+  std::vector<std::string> ParseFontFamilies(const std::string &value) const;
 
-    virtual Dimension GetWidth() const
-    {
-        Dimension width = Dimension(-1.0, DimensionUnit::PX);
-        if (declaration_) {
-            auto& sizeStyle = static_cast<CommonSizeStyle&>(declaration_->GetStyle(StyleTag::COMMON_SIZE_STYLE));
-            if (sizeStyle.IsValid()) {
-                width = sizeStyle.width;
-            }
-        }
-        return width;
-    }
+  /*
+   * Parse dimension list from string content and reference for id/attr,
+   * including format: 10px, "@id001", "@attr_sys_dimension".
+   */
+  std::vector<Dimension> ParsePreferFontSizes(const std::string &value) const;
 
-    virtual CalcDimension GetCalcWidth() const
-    {
-        CalcDimension width = Dimension(-1.0, DimensionUnit::PX);
-        if (declaration_) {
-            auto& sizeStyle = static_cast<CommonSizeStyle&>(declaration_->GetStyle(StyleTag::COMMON_SIZE_STYLE));
-            if (sizeStyle.IsValid()) {
-                width = sizeStyle.width;
-            }
-        }
-        return width;
-    }
+  /*
+   * Parse image src from string content and reference for id/attr, including
+   * format:
+   * "@app.media.customized_image", "@sys.media.123".
+   */
+  std::string ParseImageSrc(const std::string &imgSrc) const;
 
-    DisplayType GetDisplay() const
-    {
-        DisplayType display = DisplayType::NO_SETTING;
-        if (declaration_) {
-            auto& displayStyle =
-                static_cast<CommonDisplayStyle&>(declaration_->GetStyle(StyleTag::COMMON_DISPLAY_STYLE));
-            if (displayStyle.IsValid()) {
-                display = displayStyle.display;
-            }
-        }
-        return display;
+  RefPtr<ThemeManager> GetThemeManager() const {
+    auto context = pipelineContext_.Upgrade();
+    if (!context) {
+      return nullptr;
     }
+    return context->GetThemeManager();
+  }
 
-    void SetDisplay(DisplayType type)
-    {
-        if (declaration_) {
-            auto& displayStyle = declaration_->MaybeResetStyle<CommonDisplayStyle>(StyleTag::COMMON_DISPLAY_STYLE);
-            if (displayStyle.IsValid()) {
-                displayStyle.display = type;
-            }
-        }
+  template <typename T> RefPtr<T> GetTheme() const {
+    auto context = pipelineContext_.Upgrade();
+    if (!context) {
+      return nullptr;
     }
-
-    PositionType GetPosition() const
-    {
-        PositionType position = PositionType::PTRELATIVE;
-        if (declaration_) {
-            auto& positionStyle =
-                static_cast<CommonPositionStyle&>(declaration_->GetStyle(StyleTag::COMMON_POSITION_STYLE));
-            if (positionStyle.IsValid()) {
-                position = positionStyle.position;
-            }
-        }
-        return position;
+    auto themeManager = context->GetThemeManager();
+    if (!themeManager) {
+      return nullptr;
     }
+    return themeManager->GetTheme<T>();
+  }
 
-    std::optional<Color> GetImageFill() const
-    {
-        std::optional<Color> imageFill = std::nullopt;
-        if (declaration_) {
-            auto& imageStyle = static_cast<CommonImageStyle&>(declaration_->GetStyle(StyleTag::COMMON_IMAGE_STYLE));
-            if (imageStyle.IsValid()) {
-                imageFill = imageStyle.imageFill;
-            }
-        }
-        return imageFill;
-    }
+  virtual void UpdateStyleWithChildren();
+
+  bool IsCustomComponent() const { return isCustomComponent_; }
+
+  void SetIsCustomComponent(bool isCustomComponent) {
+    isCustomComponent_ = isCustomComponent;
+  }
 
-    virtual NodeId GetDirtyNodeId() const
-    {
-        return nodeId_;
-    }
+  bool HasBorderRadiusStyle() const {
+    return declaration_ ? declaration_->HasBorderRadiusStyle() : false;
+  }
+
+  bool HasOverflowStyle() const {
+    return declaration_ ? declaration_->HasOverflowStyle() : false;
+  }
+
+  bool IsBoxWrap() const { return boxWrap_; }
+
+  void SetBoxWrap(bool boxWrap) { boxWrap_ = boxWrap; }
+
+  void AdjustParamInLiteMode();
+
+  virtual void AdjustSpecialParamInLiteMode() {}
+
+  virtual void
+  SetAttr(const std::vector<std::pair<std::string, std::string>> &attrs);
+  virtual void
+  SetStyle(const std::vector<std::pair<std::string, std::string>> &styles);
+  virtual void AddEvent(int32_t pageId, const std::vector<std::string> &events);
+  virtual void CallMethod(const std::string &method, const std::string &args);
+  virtual void OnRequestFocus(bool shouldFocus);
+  virtual void OnScrollBy(double dx, double dy, bool isSmooth);
+
+  bool SetCurrentStyle(const std::pair<std::string, std::string> &style);
+
+  bool IsRightToLeft() const {
+    return declaration_ ? declaration_->IsRightToLeft() : false;
+  }
+
+  void SetHeight(const CalcDimension &height) {
+    if (declaration_) {
+      auto &sizeStyle = declaration_->MaybeResetStyle<CommonSizeStyle>(
+          StyleTag::COMMON_SIZE_STYLE);
+      if (sizeStyle.IsValid()) {
+        sizeStyle.height = height;
+      }
+    }
+  }
+
+  void SetWidth(const CalcDimension &width) {
+    if (declaration_) {
+      auto &sizeStyle = declaration_->MaybeResetStyle<CommonSizeStyle>(
+          StyleTag::COMMON_SIZE_STYLE);
+      if (sizeStyle.IsValid()) {
+        sizeStyle.width = width;
+      }
+    }
+  }
+
+  virtual Dimension GetHeight() const {
+    Dimension height = Dimension(-1.0, DimensionUnit::PX);
+    if (declaration_) {
+      auto &sizeStyle = static_cast<CommonSizeStyle &>(
+          declaration_->GetStyle(StyleTag::COMMON_SIZE_STYLE));
+      if (sizeStyle.IsValid()) {
+        height = sizeStyle.height;
+      }
+    }
+    return height;
+  }
+
+  virtual CalcDimension GetCalcHeight() const {
+    CalcDimension height = Dimension(-1.0, DimensionUnit::PX);
+    if (declaration_) {
+      auto &sizeStyle = static_cast<CommonSizeStyle &>(
+          declaration_->GetStyle(StyleTag::COMMON_SIZE_STYLE));
+      if (sizeStyle.IsValid()) {
+        height = sizeStyle.height;
+      }
+    }
+    return height;
+  }
+
+  virtual Dimension GetWidth() const {
+    Dimension width = Dimension(-1.0, DimensionUnit::PX);
+    if (declaration_) {
+      auto &sizeStyle = static_cast<CommonSizeStyle &>(
+          declaration_->GetStyle(StyleTag::COMMON_SIZE_STYLE));
+      if (sizeStyle.IsValid()) {
+        width = sizeStyle.width;
+      }
+    }
+    return width;
+  }
+
+  virtual CalcDimension GetCalcWidth() const {
+    CalcDimension width = Dimension(-1.0, DimensionUnit::PX);
+    if (declaration_) {
+      auto &sizeStyle = static_cast<CommonSizeStyle &>(
+          declaration_->GetStyle(StyleTag::COMMON_SIZE_STYLE));
+      if (sizeStyle.IsValid()) {
+        width = sizeStyle.width;
+      }
+    }
+    return width;
+  }
+
+  DisplayType GetDisplay() const {
+    DisplayType display = DisplayType::NO_SETTING;
+    if (declaration_) {
+      auto &displayStyle = static_cast<CommonDisplayStyle &>(
+          declaration_->GetStyle(StyleTag::COMMON_DISPLAY_STYLE));
+      if (displayStyle.IsValid()) {
+        display = displayStyle.display;
+      }
+    }
+    return display;
+  }
+
+  void SetDisplay(DisplayType type) {
+    if (declaration_) {
+      auto &displayStyle = declaration_->MaybeResetStyle<CommonDisplayStyle>(
+          StyleTag::COMMON_DISPLAY_STYLE);
+      if (displayStyle.IsValid()) {
+        displayStyle.display = type;
+      }
+    }
+  }
+
+  PositionType GetPosition() const {
+    PositionType position = PositionType::PTRELATIVE;
+    if (declaration_) {
+      auto &positionStyle = static_cast<CommonPositionStyle &>(
+          declaration_->GetStyle(StyleTag::COMMON_POSITION_STYLE));
+      if (positionStyle.IsValid()) {
+        position = positionStyle.position;
+      }
+    }
+    return position;
+  }
+
+  std::optional<Color> GetImageFill() const {
+    std::optional<Color> imageFill = std::nullopt;
+    if (declaration_) {
+      auto &imageStyle = static_cast<CommonImageStyle &>(
+          declaration_->GetStyle(StyleTag::COMMON_IMAGE_STYLE));
+      if (imageStyle.IsValid()) {
+        imageFill = imageStyle.imageFill;
+      }
+    }
+    return imageFill;
+  }
+
+  virtual NodeId GetDirtyNodeId() const { return nodeId_; }
 
 protected:
-    virtual void OnMounted(const RefPtr<DOMNode>& parentNode) {}
-    virtual void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) {}
-    virtual void OnChildNodeRemoved(const RefPtr<DOMNode>& child) {}
-    virtual void OnSetStyleFinished() {}
-    // Confirm declaration is exist before call GetClickId and GetLongPressId.
-    virtual const EventMarker& GetClickId()
-    {
-        static EventMarker defaultMarker;
-        auto& gestureEvent = static_cast<CommonGestureEvent&>(declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
-        return gestureEvent.IsValid() ? gestureEvent.click.eventMarker : defaultMarker;
-    };
-    virtual const EventMarker& GetDoubleClickId()
-    {
-        static EventMarker defaultMarker;
-        auto& gestureEvent = static_cast<CommonGestureEvent&>(declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
-        return gestureEvent.IsValid() ? gestureEvent.doubleClick.eventMarker : defaultMarker;
-    };
-    const EventMarker& GetDragStartId()
-    {
-        static EventMarker defaultMarker;
-        auto& gestureEvent = static_cast<CommonGestureEvent&>(declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
-        return gestureEvent.IsValid() ? gestureEvent.dragStart.eventMarker : defaultMarker;
-    };
-    const EventMarker& GetDragId()
-    {
-        static EventMarker defaultMarker;
-        auto& gestureEvent = static_cast<CommonGestureEvent&>(declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
-        return gestureEvent.IsValid() ? gestureEvent.drag.eventMarker : defaultMarker;
-    };
-    const EventMarker& GetDragEndId()
-    {
-        static EventMarker defaultMarker;
-        auto& gestureEvent = static_cast<CommonGestureEvent&>(declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
-        return gestureEvent.IsValid() ? gestureEvent.dragEnd.eventMarker : defaultMarker;
-    };
-    const EventMarker& GetDragEnterId()
-    {
-        static EventMarker defaultMarker;
-        auto& gestureEvent = static_cast<CommonGestureEvent&>(declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
-        return gestureEvent.IsValid() ? gestureEvent.dragEnter.eventMarker : defaultMarker;
-    };
-    const EventMarker& GetDragOverId()
-    {
-        static EventMarker defaultMarker;
-        auto& gestureEvent = static_cast<CommonGestureEvent&>(declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
-        return gestureEvent.IsValid() ? gestureEvent.dragOver.eventMarker : defaultMarker;
-    };
-    const EventMarker& GetDragLeaveId()
-    {
-        static EventMarker defaultMarker;
-        auto& gestureEvent = static_cast<CommonGestureEvent&>(declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
-        return gestureEvent.IsValid() ? gestureEvent.dragLeave.eventMarker : defaultMarker;
-    };
-    const EventMarker& GetDragDropId()
-    {
-        static EventMarker defaultMarker;
-        auto& gestureEvent = static_cast<CommonGestureEvent&>(declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
-        return gestureEvent.IsValid() ? gestureEvent.dragDrop.eventMarker : defaultMarker;
-    };
-    virtual const EventMarker& GetLongPressId()
-    {
-        static EventMarker defaultMarker;
-        auto& gestureEvent = static_cast<CommonGestureEvent&>(declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
-        return gestureEvent.IsValid() ? gestureEvent.longPress.eventMarker : defaultMarker;
-    };
-        const EventMarker& GetPinchStartId()
-    {
-        static EventMarker defaultMarker;
-        auto& gestureEvent = static_cast<CommonGestureEvent&>(declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
-        return gestureEvent.IsValid() ? gestureEvent.pinchStart.eventMarker : defaultMarker;
-    };
-    const EventMarker& GetPinchUpdateId()
-    {
-        static EventMarker defaultMarker;
-        auto& gestureEvent = static_cast<CommonGestureEvent&>(declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
-        return gestureEvent.IsValid() ? gestureEvent.pinchUpdate.eventMarker : defaultMarker;
-    };
-    const EventMarker& GetPinchEndId()
-    {
-        static EventMarker defaultMarker;
-        auto& gestureEvent = static_cast<CommonGestureEvent&>(declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
-        return gestureEvent.IsValid() ? gestureEvent.pinchEnd.eventMarker : defaultMarker;
-    };
-    const EventMarker& GetPinchCancelId()
-    {
-        static EventMarker defaultMarker;
-        auto& gestureEvent = static_cast<CommonGestureEvent&>(declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
-        return gestureEvent.IsValid() ? gestureEvent.pinchCancel.eventMarker : defaultMarker;
-    };
+  virtual void OnMounted(const RefPtr<DOMNode> &parentNode) {}
+  virtual void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) {}
+  virtual void OnChildNodeRemoved(const RefPtr<DOMNode> &child) {}
+  virtual void OnSetStyleFinished() {}
+  // Confirm declaration is exist before call GetClickId and GetLongPressId.
+  virtual const EventMarker &GetClickId() {
+    static EventMarker defaultMarker;
+    auto &gestureEvent = static_cast<CommonGestureEvent &>(
+        declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
+    return gestureEvent.IsValid() ? gestureEvent.click.eventMarker
+                                  : defaultMarker;
+  };
+  virtual const EventMarker &GetDoubleClickId() {
+    static EventMarker defaultMarker;
+    auto &gestureEvent = static_cast<CommonGestureEvent &>(
+        declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
+    return gestureEvent.IsValid() ? gestureEvent.doubleClick.eventMarker
+                                  : defaultMarker;
+  };
+  const EventMarker &GetDragStartId() {
+    static EventMarker defaultMarker;
+    auto &gestureEvent = static_cast<CommonGestureEvent &>(
+        declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
+    return gestureEvent.IsValid() ? gestureEvent.dragStart.eventMarker
+                                  : defaultMarker;
+  };
+  const EventMarker &GetDragId() {
+    static EventMarker defaultMarker;
+    auto &gestureEvent = static_cast<CommonGestureEvent &>(
+        declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
+    return gestureEvent.IsValid() ? gestureEvent.drag.eventMarker
+                                  : defaultMarker;
+  };
+  const EventMarker &GetDragEndId() {
+    static EventMarker defaultMarker;
+    auto &gestureEvent = static_cast<CommonGestureEvent &>(
+        declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
+    return gestureEvent.IsValid() ? gestureEvent.dragEnd.eventMarker
+                                  : defaultMarker;
+  };
+  const EventMarker &GetDragEnterId() {
+    static EventMarker defaultMarker;
+    auto &gestureEvent = static_cast<CommonGestureEvent &>(
+        declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
+    return gestureEvent.IsValid() ? gestureEvent.dragEnter.eventMarker
+                                  : defaultMarker;
+  };
+  const EventMarker &GetDragOverId() {
+    static EventMarker defaultMarker;
+    auto &gestureEvent = static_cast<CommonGestureEvent &>(
+        declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
+    return gestureEvent.IsValid() ? gestureEvent.dragOver.eventMarker
+                                  : defaultMarker;
+  };
+  const EventMarker &GetDragLeaveId() {
+    static EventMarker defaultMarker;
+    auto &gestureEvent = static_cast<CommonGestureEvent &>(
+        declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
+    return gestureEvent.IsValid() ? gestureEvent.dragLeave.eventMarker
+                                  : defaultMarker;
+  };
+  const EventMarker &GetDragDropId() {
+    static EventMarker defaultMarker;
+    auto &gestureEvent = static_cast<CommonGestureEvent &>(
+        declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
+    return gestureEvent.IsValid() ? gestureEvent.dragDrop.eventMarker
+                                  : defaultMarker;
+  };
+  virtual const EventMarker &GetLongPressId() {
+    static EventMarker defaultMarker;
+    auto &gestureEvent = static_cast<CommonGestureEvent &>(
+        declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
+    return gestureEvent.IsValid() ? gestureEvent.longPress.eventMarker
+                                  : defaultMarker;
+  };
+  const EventMarker &GetPinchStartId() {
+    static EventMarker defaultMarker;
+    auto &gestureEvent = static_cast<CommonGestureEvent &>(
+        declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
+    return gestureEvent.IsValid() ? gestureEvent.pinchStart.eventMarker
+                                  : defaultMarker;
+  };
+  const EventMarker &GetPinchUpdateId() {
+    static EventMarker defaultMarker;
+    auto &gestureEvent = static_cast<CommonGestureEvent &>(
+        declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
+    return gestureEvent.IsValid() ? gestureEvent.pinchUpdate.eventMarker
+                                  : defaultMarker;
+  };
+  const EventMarker &GetPinchEndId() {
+    static EventMarker defaultMarker;
+    auto &gestureEvent = static_cast<CommonGestureEvent &>(
+        declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
+    return gestureEvent.IsValid() ? gestureEvent.pinchEnd.eventMarker
+                                  : defaultMarker;
+  };
+  const EventMarker &GetPinchCancelId() {
+    static EventMarker defaultMarker;
+    auto &gestureEvent = static_cast<CommonGestureEvent &>(
+        declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
+    return gestureEvent.IsValid() ? gestureEvent.pinchCancel.eventMarker
+                                  : defaultMarker;
+  };
 
-    EventMarker& GetSwipeId(uint32_t action, uint32_t stage)
-    {
-        static EventMarker defaultMarker;
-        if (!declaration_) {
-            return defaultMarker;
-        }
-        auto& swipeEvent = declaration_->MaybeResetEvent<CommonSwipeEvent>(EventTag::COMMON_SWIPE_EVENT);
-        if (!swipeEvent.IsValid()) {
-            return defaultMarker;
-        }
-        if (action == EventAction::ON && stage == EventStage::CAPTURE) {
-            return swipeEvent.captureSwipe.eventMarker;
-        } else if (action == EventAction::CATCH && stage == EventStage::BUBBLE) {
-            return swipeEvent.catchBubbleSwipe.eventMarker;
-        } else if (action == EventAction::ON && stage == EventStage::BUBBLE) {
-            return swipeEvent.swipe.eventMarker;
-        }
-        return defaultMarker;
+  EventMarker &GetSwipeId(uint32_t action, uint32_t stage) {
+    static EventMarker defaultMarker;
+    if (!declaration_) {
+      return defaultMarker;
+    }
+    auto &swipeEvent = declaration_->MaybeResetEvent<CommonSwipeEvent>(
+        EventTag::COMMON_SWIPE_EVENT);
+    if (!swipeEvent.IsValid()) {
+      return defaultMarker;
+    }
+    if (action == EventAction::ON && stage == EventStage::CAPTURE) {
+      return swipeEvent.captureSwipe.eventMarker;
+    } else if (action == EventAction::CATCH && stage == EventStage::BUBBLE) {
+      return swipeEvent.catchBubbleSwipe.eventMarker;
+    } else if (action == EventAction::ON && stage == EventStage::BUBBLE) {
+      return swipeEvent.swipe.eventMarker;
+    }
+    return defaultMarker;
+  }
+
+  // Confirm declaration exist and support raw event before call GetTouchId.
+  EventMarker &GetTouchId(uint32_t action, uint32_t stage, uint32_t type) {
+    static EventMarker defaultMarker;
+    if (!declaration_) {
+      return defaultMarker;
     }
 
-    // Confirm declaration exist and support raw event before call GetTouchId.
-    EventMarker& GetTouchId(uint32_t action, uint32_t stage, uint32_t type)
-    {
-        static EventMarker defaultMarker;
-        if (!declaration_) {
-            return defaultMarker;
-        }
-
-        auto& rawEvent = declaration_->MaybeResetEvent<CommonRawEvent>(EventTag::COMMON_RAW_EVENT);
-        if (!rawEvent.IsValid()) {
-            return defaultMarker;
-        }
-        if (action == EventAction::ON && stage == EventStage::CAPTURE && type == EventType::TOUCH_CANCEL) {
-            return rawEvent.captureTouchCancel.eventMarker;
-        } else if (action == EventAction::ON && stage == EventStage::CAPTURE && type == EventType::TOUCH_UP) {
-            return rawEvent.captureTouchEnd.eventMarker;
-        } else if (action == EventAction::ON && stage == EventStage::CAPTURE && type == EventType::TOUCH_MOVE) {
-            return rawEvent.captureTouchMove.eventMarker;
-        } else if (action == EventAction::ON && stage == EventStage::CAPTURE && type == EventType::TOUCH_DOWN) {
-            return rawEvent.captureTouchStart.eventMarker;
-        } else if (action == EventAction::CATCH && stage == EventStage::BUBBLE && type == EventType::TOUCH_CANCEL) {
-            return rawEvent.catchBubbleTouchCancel.eventMarker;
-        } else if (action == EventAction::CATCH && stage == EventStage::BUBBLE && type == EventType::TOUCH_UP) {
-            return rawEvent.catchBubbleTouchEnd.eventMarker;
-        } else if (action == EventAction::CATCH && stage == EventStage::BUBBLE && type == EventType::TOUCH_MOVE) {
-            return rawEvent.catchBubbleTouchMove.eventMarker;
-        } else if (action == EventAction::CATCH && stage == EventStage::BUBBLE && type == EventType::TOUCH_DOWN) {
-            return rawEvent.catchBubbleTouchStart.eventMarker;
-        } else if (action == EventAction::CATCH && stage == EventStage::CAPTURE && type == EventType::TOUCH_CANCEL) {
-            return rawEvent.catchCaptureTouchCancel.eventMarker;
-        } else if (action == EventAction::CATCH && stage == EventStage::CAPTURE && type == EventType::TOUCH_UP) {
-            return rawEvent.catchCaptureTouchEnd.eventMarker;
-        } else if (action == EventAction::CATCH && stage == EventStage::CAPTURE && type == EventType::TOUCH_MOVE) {
-            return rawEvent.catchCaptureTouchMove.eventMarker;
-        } else if (action == EventAction::CATCH && stage == EventStage::CAPTURE && type == EventType::TOUCH_DOWN) {
-            return rawEvent.catchCaptureTouchStart.eventMarker;
-        } else if (action == EventAction::ON && stage == EventStage::BUBBLE && type == EventType::TOUCH_CANCEL) {
-            return rawEvent.touchCancel.eventMarker;
-        } else if (action == EventAction::ON && stage == EventStage::BUBBLE && type == EventType::TOUCH_UP) {
-            return rawEvent.touchEnd.eventMarker;
-        } else if (action == EventAction::ON && stage == EventStage::BUBBLE && type == EventType::TOUCH_MOVE) {
-            return rawEvent.touchMove.eventMarker;
-        } else if (action == EventAction::ON && stage == EventStage::BUBBLE && type == EventType::TOUCH_DOWN) {
-            return rawEvent.touchStart.eventMarker;
-        }
-        return defaultMarker;
+    auto &rawEvent = declaration_->MaybeResetEvent<CommonRawEvent>(
+        EventTag::COMMON_RAW_EVENT);
+    if (!rawEvent.IsValid()) {
+      return defaultMarker;
     }
-
-    // Subclasses need to implement this interface to composit specialized component into common components.
-    virtual RefPtr<Component> CompositeSpecializedComponent(const std::vector<RefPtr<SingleChild>>& components);
-
-    // Subclasses need to override this interface to update component with declaration.
-    virtual void UpdateSpecializedComponentWithDeclaration() {}
-
-    // Subclasses need to override this interface to implement the dynamic creation of subclass specialized components.
-    virtual void PrepareSpecializedComponent() {}
-
-    virtual void CompositeComponents();
-
-    virtual void UpdateBoxSize(const CalcDimension& width, const CalcDimension& height);
-    virtual void UpdateBoxPadding(const Edge& padding);
-    virtual void UpdateBoxBorder(const Border& border);
-    virtual void UpdatePropAnimations(const PropAnimationMap& animations);
-    virtual void UpdatePositionAnimations(const RefPtr<Component> component);
-
-    // Subclasses need to override this interface to implement reset initialization style before any frontend style set.
-    virtual void ResetInitializedStyle() {}
-
-    virtual bool IsLeafNode() const
-    {
-        return false;
+    if (action == EventAction::ON && stage == EventStage::CAPTURE &&
+        type == EventType::TOUCH_CANCEL) {
+      return rawEvent.captureTouchCancel.eventMarker;
+    } else if (action == EventAction::ON && stage == EventStage::CAPTURE &&
+               type == EventType::TOUCH_UP) {
+      return rawEvent.captureTouchEnd.eventMarker;
+    } else if (action == EventAction::ON && stage == EventStage::CAPTURE &&
+               type == EventType::TOUCH_MOVE) {
+      return rawEvent.captureTouchMove.eventMarker;
+    } else if (action == EventAction::ON && stage == EventStage::CAPTURE &&
+               type == EventType::TOUCH_DOWN) {
+      return rawEvent.captureTouchStart.eventMarker;
+    } else if (action == EventAction::CATCH && stage == EventStage::BUBBLE &&
+               type == EventType::TOUCH_CANCEL) {
+      return rawEvent.catchBubbleTouchCancel.eventMarker;
+    } else if (action == EventAction::CATCH && stage == EventStage::BUBBLE &&
+               type == EventType::TOUCH_UP) {
+      return rawEvent.catchBubbleTouchEnd.eventMarker;
+    } else if (action == EventAction::CATCH && stage == EventStage::BUBBLE &&
+               type == EventType::TOUCH_MOVE) {
+      return rawEvent.catchBubbleTouchMove.eventMarker;
+    } else if (action == EventAction::CATCH && stage == EventStage::BUBBLE &&
+               type == EventType::TOUCH_DOWN) {
+      return rawEvent.catchBubbleTouchStart.eventMarker;
+    } else if (action == EventAction::CATCH && stage == EventStage::CAPTURE &&
+               type == EventType::TOUCH_CANCEL) {
+      return rawEvent.catchCaptureTouchCancel.eventMarker;
+    } else if (action == EventAction::CATCH && stage == EventStage::CAPTURE &&
+               type == EventType::TOUCH_UP) {
+      return rawEvent.catchCaptureTouchEnd.eventMarker;
+    } else if (action == EventAction::CATCH && stage == EventStage::CAPTURE &&
+               type == EventType::TOUCH_MOVE) {
+      return rawEvent.catchCaptureTouchMove.eventMarker;
+    } else if (action == EventAction::CATCH && stage == EventStage::CAPTURE &&
+               type == EventType::TOUCH_DOWN) {
+      return rawEvent.catchCaptureTouchStart.eventMarker;
+    } else if (action == EventAction::ON && stage == EventStage::BUBBLE &&
+               type == EventType::TOUCH_CANCEL) {
+      return rawEvent.touchCancel.eventMarker;
+    } else if (action == EventAction::ON && stage == EventStage::BUBBLE &&
+               type == EventType::TOUCH_UP) {
+      return rawEvent.touchEnd.eventMarker;
+    } else if (action == EventAction::ON && stage == EventStage::BUBBLE &&
+               type == EventType::TOUCH_MOVE) {
+      return rawEvent.touchMove.eventMarker;
+    } else if (action == EventAction::ON && stage == EventStage::BUBBLE &&
+               type == EventType::TOUCH_DOWN) {
+      return rawEvent.touchStart.eventMarker;
     }
+    return defaultMarker;
+  }
 
-    void PrepareScrollComponent();
+  // Subclasses need to implement this interface to composit specialized
+  // component into common components.
+  virtual RefPtr<Component> CompositeSpecializedComponent(
+      const std::vector<RefPtr<SingleChild>> &components);
 
-    RefPtr<SingleChild> GetLastCommonParent()
-    {
-        if (sharedTransitionComponent_) {
-            return sharedTransitionComponent_;
-        }
-        return boxComponent_;
+  // Subclasses need to override this interface to update component with
+  // declaration.
+  virtual void UpdateSpecializedComponentWithDeclaration() {}
+
+  // Subclasses need to override this interface to implement the dynamic
+  // creation of subclass specialized components.
+  virtual void PrepareSpecializedComponent() {}
+
+  virtual void CompositeComponents();
+
+  virtual void UpdateBoxSize(const CalcDimension &width,
+                             const CalcDimension &height);
+  virtual void UpdateBoxPadding(const Edge &padding);
+  virtual void UpdateBoxBorder(const Border &border);
+  virtual void UpdatePropAnimations(const PropAnimationMap &animations);
+  virtual void UpdatePositionAnimations(const RefPtr<Component> component);
+
+  // Subclasses need to override this interface to implement reset
+  // initialization style before any frontend style set.
+  virtual void ResetInitializedStyle() {}
+
+  virtual bool IsLeafNode() const { return false; }
+
+  void PrepareScrollComponent();
+
+  RefPtr<SingleChild> GetLastCommonParent() {
+    if (sharedTransitionComponent_) {
+      return sharedTransitionComponent_;
     }
+    return boxComponent_;
+  }
 
-    void SetAlignment(const Alignment& align)
-    {
-        ACE_DCHECK(boxComponent_);
-        boxComponent_->SetAlignment(align);
+  void SetAlignment(const Alignment &align) {
+    ACE_DCHECK(boxComponent_);
+    boxComponent_->SetAlignment(align);
+  }
+
+  void OnChecked(bool isChecked);
+
+  // Each subclass needs to override this function to obtain the properties. If
+  // it returns true, it means that the property has been consumed. If it
+  // returns false, it means it is handed over to the parent class.
+  virtual bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) {
+    return false;
+  }
+
+  // Each subclass needs to override this function to obtain the style. If it
+  // returns true, it means that the style has been consumed. If it returns
+  // false, it means it is handed over to the parent class.
+  virtual bool
+  SetSpecializedStyle(const std::pair<std::string, std::string> &style) {
+    return false;
+  }
+
+  // Each subclass needs to override this function to obtain the event. If it
+  // returns true, it means that the event has been consumed. If it returns
+  // false, it means it is handed over to the parent class.
+  virtual bool AddSpecializedEvent(int32_t pageId, const std::string &event) {
+    return false;
+  }
+
+  virtual void CallSpecializedMethod(const std::string &method,
+                                     const std::string &args) {}
+
+  // When the multi-mode input subscript is set to auto, need to determine
+  // whether the current component has the ability to support the subscript.
+  virtual bool IsSubscriptEnable() const {
+    if (declaration_) {
+      declaration_->SetIsSubscriptEnable(false);
     }
+    return false;
+  }
 
-    void OnChecked(bool isChecked);
-
-    // Each subclass needs to override this function to obtain the properties. If it returns true, it means that the
-    // property has been consumed. If it returns false, it means it is handed over to the parent class.
-    virtual bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr)
-    {
-        return false;
-    }
-
-    // Each subclass needs to override this function to obtain the style. If it returns true, it means that the
-    // style has been consumed. If it returns false, it means it is handed over to the parent class.
-    virtual bool SetSpecializedStyle(const std::pair<std::string, std::string>& style)
-    {
-        return false;
-    }
-
-    // Each subclass needs to override this function to obtain the event. If it returns true, it means that the
-    // event has been consumed. If it returns false, it means it is handed over to the parent class.
-    virtual bool AddSpecializedEvent(int32_t pageId, const std::string& event)
-    {
-        return false;
-    }
-
-    virtual void CallSpecializedMethod(const std::string& method, const std::string& args) {}
-
-    // When the multi-mode input subscript is set to auto, need to determine whether the current component has the
-    // ability to support the subscript.
-    virtual bool IsSubscriptEnable() const
-    {
-        if (declaration_) {
-            declaration_->SetIsSubscriptEnable(false);
-        }
-        return false;
-    }
-
-    WeakPtr<DOMNode> parentNode_;
-    NodeId parentId_ = -1;
-    bool isRootNode_ = false;
-    std::string parentTag_;
-    std::list<RefPtr<DOMNode>> children_;
-    // for pseudo class
-    std::vector<std::pair<std::string, std::string>> attributesCache_;
-    std::unordered_map<int32_t, std::unordered_map<std::string, std::string>> pseudoClassStyleMap_;
-    RefPtr<ComposedComponent> rootComponent_;
-    RefPtr<BoxComponent> boxComponent_;
-    RefPtr<ScrollComponent> scrollComponent_;
-    RefPtr<FlexItemComponent> flexItemComponent_;
-    RefPtr<TransformComponent> transformComponent_;
-    WeakPtr<PipelineContext> pipelineContext_;
-    RefPtr<Declaration> declaration_;
-    bool isCustomComponent_ = false;
-    bool boxWrap_ = false;
+  WeakPtr<DOMNode> parentNode_;
+  NodeId parentId_ = -1;
+  bool isRootNode_ = false;
+  std::string parentTag_;
+  std::list<RefPtr<DOMNode>> children_;
+  // for pseudo class
+  std::vector<std::pair<std::string, std::string>> attributesCache_;
+  std::unordered_map<int32_t, std::unordered_map<std::string, std::string>>
+      pseudoClassStyleMap_;
+  RefPtr<ComposedComponent> rootComponent_;
+  RefPtr<BoxComponent> boxComponent_;
+  RefPtr<ScrollComponent> scrollComponent_;
+  RefPtr<FlexItemComponent> flexItemComponent_;
+  RefPtr<TransformComponent> transformComponent_;
+  WeakPtr<PipelineContext> pipelineContext_;
+  RefPtr<Declaration> declaration_;
+  bool isCustomComponent_ = false;
+  bool boxWrap_ = false;
 
 private:
-    static void SetTransform(const std::string& value, DOMNode& node);
-    static void AddKeyframe(
-        double time, const std::string& typeValue, RefPtr<KeyframeAnimation<float>>& transformKeyframes);
-    static void AddKeyframe(double time, double typeValue, RefPtr<KeyframeAnimation<float>>& transformKeyframes);
-    std::string GetTransformJsonValue(const std::string& value);
-    std::string GetTransformType(const std::unique_ptr<JsonValue>& transformJson);
-    std::string GetTransformTypeValue(const std::unique_ptr<JsonValue>& transformJson);
+  static void SetTransform(const std::string &value, DOMNode &node);
+  static void AddKeyframe(double time, const std::string &typeValue,
+                          RefPtr<KeyframeAnimation<float>> &transformKeyframes);
+  static void AddKeyframe(double time, double typeValue,
+                          RefPtr<KeyframeAnimation<float>> &transformKeyframes);
+  std::string GetTransformJsonValue(const std::string &value);
+  std::string GetTransformType(const std::unique_ptr<JsonValue> &transformJson);
+  std::string
+  GetTransformTypeValue(const std::unique_ptr<JsonValue> &transformJson);
 
-    void CreatePropertyAnimation(const std::string& property);
-    RefPtr<KeyframeAnimation<float>> SetPropertyFloatAnimationKeyframe(float begin, float end);
-    RefPtr<KeyframeAnimation<Color>> SetPropertyColorAnimationKeyframe(const Color& begin, const Color& end);
-    void TransitionOptionSetKeyframes(TweenOption& tweenOption);
-    void SetDisplayStyle();
+  void CreatePropertyAnimation(const std::string &property);
+  RefPtr<KeyframeAnimation<float>>
+  SetPropertyFloatAnimationKeyframe(float begin, float end);
+  RefPtr<KeyframeAnimation<Color>>
+  SetPropertyColorAnimationKeyframe(const Color &begin, const Color &end);
+  void TransitionOptionSetKeyframes(TweenOption &tweenOption);
+  void SetDisplayStyle();
 
-    void SetDisplayType();
-    void UpdateFlexItemComponent();
-    void UpdateUiComponents();
-    void UpdateBoxComponent();
-    void UpdateDisplayComponent();
-    void UpdateTweenComponent();
-    void UpdateTouchEventComponent();
-    void UpdateGestureEventComponent();
-    void UpdateMouseEventComponent();
-    void UpdateFocusableEventComponents();
-    void UpdatePositionComponent();
-    void UpdatePositionProps();
-    void UpdateTweenPosition(const RefPtr<TweenComponent> tweenComponent);
+  void SetDisplayType();
+  void UpdateFlexItemComponent();
+  void UpdateUiComponents();
+  void UpdateBoxComponent();
+  void UpdateDisplayComponent();
+  void UpdateTweenComponent();
+  void UpdateTouchEventComponent();
+  void UpdateGestureEventComponent();
+  void UpdateMouseEventComponent();
+  void UpdateFocusableEventComponents();
+  void UpdatePositionComponent();
+  void UpdatePositionProps();
+  void UpdateTweenPosition(const RefPtr<TweenComponent> tweenComponent);
 #ifndef WEARABLE_PRODUCT
-    void UpdateMultimodalComponent();
+  void UpdateMultimodalComponent();
 #endif
 
-    void CachePseudoClassStyle(const std::pair<std::string, std::string>& pseudoClassStyle);
-    void UpdatePseudoStyle(bool isBackendChange);
-    void PrepareTouchEvent(EventMarker& eventMarker, uint32_t type);
-    void PrepareFocusableEventId();
-    void PrepareMouseHoverEvent();
-    void UpdatePseudoStyleByStatus(int32_t status, bool isBackendChange);
-    void ResetDefaultStyles();
-    uint32_t CalculatePseudoStatus() const;
-    void SetAttrInternal(const std::vector<std::pair<std::string, std::string>>& attrs);
+  void CachePseudoClassStyle(
+      const std::pair<std::string, std::string> &pseudoClassStyle);
+  void UpdatePseudoStyle(bool isBackendChange);
+  void PrepareTouchEvent(EventMarker &eventMarker, uint32_t type);
+  void PrepareFocusableEventId();
+  void PrepareMouseHoverEvent();
+  void UpdatePseudoStyleByStatus(int32_t status, bool isBackendChange);
+  void ResetDefaultStyles();
+  uint32_t CalculatePseudoStatus() const;
+  void SetAttrInternal(
+      const std::vector<std::pair<std::string, std::string>> &attrs);
 
-    // for state update callbacks
-    void OnFocus(bool isFocus);
-    void OnHover(bool isHover);
+  // for state update callbacks
+  void OnFocus(bool isFocus);
+  void OnHover(bool isHover);
 
-    RefPtr<ThemeConstants> GetThemeConstants() const;
+  RefPtr<ThemeConstants> GetThemeConstants() const;
 
-    template<typename T>
-    T ParseThemeReference(const std::string& value, std::function<T()>&& noRefFunc,
-        std::function<T(uint32_t refId)>&& idRefFunc, const T& errorValue) const
-    {
-        const auto& parseResult = ThemeUtils::ParseThemeIdReference(value, GetThemeConstants());
-        if (!parseResult.parseSuccess) {
-            return noRefFunc();
-        }
-        auto themeConstants = GetThemeConstants();
-        if (!themeConstants) {
-            return errorValue;
-        }
-        // Refer to a theme id resource.
-        if (parseResult.isIdRef) {
-            return idRefFunc(parseResult.id);
-        }
-        // Refer to a theme attribute.
-        auto themeStyle = themeConstants->GetThemeStyle();
-        if (!themeStyle) {
-            return errorValue;
-        }
-        return themeStyle->GetAttr<T>(parseResult.refAttr, errorValue);
+  template <typename T>
+  T ParseThemeReference(const std::string &value,
+                        std::function<T()> &&noRefFunc,
+                        std::function<T(uint32_t refId)> &&idRefFunc,
+                        const T &errorValue) const {
+    const auto &parseResult =
+        ThemeUtils::ParseThemeIdReference(value, GetThemeConstants());
+    if (!parseResult.parseSuccess) {
+      return noRefFunc();
     }
+    auto themeConstants = GetThemeConstants();
+    if (!themeConstants) {
+      return errorValue;
+    }
+    // Refer to a theme id resource.
+    if (parseResult.isIdRef) {
+      return idRefFunc(parseResult.id);
+    }
+    // Refer to a theme attribute.
+    auto themeStyle = themeConstants->GetThemeStyle();
+    if (!themeStyle) {
+      return errorValue;
+    }
+    return themeStyle->GetAttr<T>(parseResult.refAttr, errorValue);
+  }
 
-    bool isTransition_ = false;
-    bool isEnter_ = false;
-    bool isProxy_ = false;
-    bool animationStyleUpdated_ = false;
-    bool customAnimationStyleUpdated_ = false;
-    bool hasSvgTag_ = false;
-    VisibleType visible_ = VisibleType::VISIBLE;
+  bool isTransition_ = false;
+  bool isEnter_ = false;
+  bool isProxy_ = false;
+  bool animationStyleUpdated_ = false;
+  bool customAnimationStyleUpdated_ = false;
+  bool hasSvgTag_ = false;
+  VisibleType visible_ = VisibleType::VISIBLE;
 
-    int32_t pageId_ = -1;
-    NodeId nodeId_ = -1;
-    std::string tag_;
+  int32_t pageId_ = -1;
+  NodeId nodeId_ = -1;
+  std::string tag_;
 
-    RefPtr<DisplayComponent> displayComponent_;
-    RefPtr<TouchListenerComponent> touchEventComponent_;
-    RefPtr<GestureListenerComponent> gestureEventComponent_;
-    RefPtr<FocusableComponent> focusableEventComponent_;
-    RefPtr<MouseListenerComponent> mouseEventComponent_;
-    RefPtr<PositionedComponent> positionComponent_;
-    RefPtr<SharedTransitionComponent> sharedTransitionComponent_;
-    RefPtr<TweenComponent> tweenComponent_;
-    RefPtr<TransitionComponent> propTransitionComponent_;
-    RefPtr<PageTransitionComponent> transitionComponent_;
+  RefPtr<DisplayComponent> displayComponent_;
+  RefPtr<TouchListenerComponent> touchEventComponent_;
+  RefPtr<GestureListenerComponent> gestureEventComponent_;
+  RefPtr<FocusableComponent> focusableEventComponent_;
+  RefPtr<MouseListenerComponent> mouseEventComponent_;
+  RefPtr<PositionedComponent> positionComponent_;
+  RefPtr<SharedTransitionComponent> sharedTransitionComponent_;
+  RefPtr<TweenComponent> tweenComponent_;
+  RefPtr<TransitionComponent> propTransitionComponent_;
+  RefPtr<PageTransitionComponent> transitionComponent_;
 
-    PropAnimationMap propAnimations_;
-    AnimationUtil animationUtil_;
-    RefPtr<KeyframeAnimation<float>> propertyWidthAnimation_;
-    RefPtr<KeyframeAnimation<float>> propertyHeightAnimation_;
-    RefPtr<KeyframeAnimation<Color>> propertyColorAnimation_;
-    std::string animationName_;
-    bool isActive_ = false;
-    bool isFocus_ = false;
-    uint32_t cachedPseudoType_ = STATE_NORMAL;
+  PropAnimationMap propAnimations_;
+  AnimationUtil animationUtil_;
+  RefPtr<KeyframeAnimation<float>> propertyWidthAnimation_;
+  RefPtr<KeyframeAnimation<float>> propertyHeightAnimation_;
+  RefPtr<KeyframeAnimation<Color>> propertyColorAnimation_;
+  std::string animationName_;
+  bool isActive_ = false;
+  bool isFocus_ = false;
+  uint32_t cachedPseudoType_ = STATE_NORMAL;
 
-    TweenOption propTransitionOption_;
-    std::string transitionPropertyName_ = "all";
-    std::string transitionTimeFunction_ = "ease";
-    int32_t transitionDuration_ = 0;
-    int32_t transitionDelay_ = 0;
-    bool isTransitionNameUpdateFirst_ = true;
-    bool isTransitionDurationUpdateFirst_ = true;
-    bool transitionStyleUpdated_ = false;
-    bool isTransitionColor_ = false;
+  TweenOption propTransitionOption_;
+  std::string transitionPropertyName_ = "all";
+  std::string transitionTimeFunction_ = "ease";
+  int32_t transitionDuration_ = 0;
+  int32_t transitionDelay_ = 0;
+  bool isTransitionNameUpdateFirst_ = true;
+  bool isTransitionDurationUpdateFirst_ = true;
+  bool transitionStyleUpdated_ = false;
+  bool isTransitionColor_ = false;
 
-    // for shared transition
-    std::string shareId_;
+  // for shared transition
+  std::string shareId_;
 #ifndef WEARABLE_PRODUCT
-    // for multi modal input.
-    RefPtr<MultimodalComponent> multimodalComponent_;
+  // for multi modal input.
+  RefPtr<MultimodalComponent> multimodalComponent_;
 #endif
 };
 

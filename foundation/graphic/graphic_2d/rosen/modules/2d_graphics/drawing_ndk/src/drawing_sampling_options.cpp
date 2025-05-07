@@ -14,31 +14,33 @@
  */
 
 #include "drawing_sampling_options.h"
-#include "utils/sampling_options.h"
 #include "drawing_canvas_utils.h"
+#include "utils/sampling_options.h"
 
 using namespace OHOS;
 using namespace Rosen;
 using namespace Drawing;
 
-static SamplingOptions* CastToSamplingOptions(OH_Drawing_SamplingOptions* cSamplingOptions)
-{
-    return reinterpret_cast<SamplingOptions*>(cSamplingOptions);
+static SamplingOptions *
+CastToSamplingOptions(OH_Drawing_SamplingOptions *cSamplingOptions) {
+  return reinterpret_cast<SamplingOptions *>(cSamplingOptions);
 }
 
-OH_Drawing_SamplingOptions* OH_Drawing_SamplingOptionsCreate(OH_Drawing_FilterMode fm, OH_Drawing_MipmapMode mm)
-{
-    if (mm < MIPMAP_MODE_NONE || mm > MIPMAP_MODE_LINEAR) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
-        return nullptr;
-    }
-    return (OH_Drawing_SamplingOptions*)new SamplingOptions(static_cast<FilterMode>(fm), static_cast<MipmapMode>(mm));
+OH_Drawing_SamplingOptions *
+OH_Drawing_SamplingOptionsCreate(OH_Drawing_FilterMode fm,
+                                 OH_Drawing_MipmapMode mm) {
+  if (mm < MIPMAP_MODE_NONE || mm > MIPMAP_MODE_LINEAR) {
+    g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    return nullptr;
+  }
+  return (OH_Drawing_SamplingOptions *)new SamplingOptions(
+      static_cast<FilterMode>(fm), static_cast<MipmapMode>(mm));
 }
 
-void OH_Drawing_SamplingOptionsDestroy(OH_Drawing_SamplingOptions* cSamplingOptions)
-{
-    if (!cSamplingOptions) {
-        return;
-    }
-    delete CastToSamplingOptions(cSamplingOptions);
+void OH_Drawing_SamplingOptionsDestroy(
+    OH_Drawing_SamplingOptions *cSamplingOptions) {
+  if (!cSamplingOptions) {
+    return;
+  }
+  delete CastToSamplingOptions(cSamplingOptions);
 }

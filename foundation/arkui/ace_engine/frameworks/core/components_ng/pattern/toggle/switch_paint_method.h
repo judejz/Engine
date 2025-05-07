@@ -30,204 +30,192 @@ constexpr float SWITCH_ERROR_RADIUS = -1.0f;
 constexpr double NUM_TWO = 2.0;
 } // namespace
 class ACE_EXPORT SwitchPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(SwitchPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(SwitchPaintMethod, NodePaintMethod)
 public:
-    SwitchPaintMethod() = default;
+  SwitchPaintMethod() = default;
 
-    ~SwitchPaintMethod() override = default;
+  ~SwitchPaintMethod() override = default;
 
-    RefPtr<Modifier> GetContentModifier(PaintWrapper* paintWrapper) override
-    {
-        if (!switchModifier_) {
-            auto paintProperty = DynamicCast<SwitchPaintProperty>(paintWrapper->GetPaintProperty());
-            auto size = paintWrapper->GetContentSize();
-            auto offset = paintWrapper->GetContentOffset();
-            bool isRtl = direction_ == TextDirection::AUTO ? AceApplicationInfo::GetInstance().IsRightToLeft()
-                                                           : direction_ == TextDirection::RTL;
-            auto pointOffset = isSelect_ ^ isRtl ? size.Width() - size.Height() : 0.0f;
-            auto pipeline = PipelineBase::GetCurrentContext();
-            CHECK_NULL_RETURN(pipeline, nullptr);
-            auto switchTheme = pipeline->GetTheme<SwitchTheme>();
-            auto boardColor = isSelect_ ? paintProperty->GetSelectedColorValue(switchTheme->GetActiveColor())
-                                        : switchTheme->GetInactivePointColor();
-            switchModifier_ =
-                AceType::MakeRefPtr<SwitchModifier>(size, offset, pointOffset, isSelect_, boardColor, dragOffsetX_);
-            switchModifier_->InitializeParam();
-        }
-        return switchModifier_;
+  RefPtr<Modifier> GetContentModifier(PaintWrapper *paintWrapper) override {
+    if (!switchModifier_) {
+      auto paintProperty =
+          DynamicCast<SwitchPaintProperty>(paintWrapper->GetPaintProperty());
+      auto size = paintWrapper->GetContentSize();
+      auto offset = paintWrapper->GetContentOffset();
+      bool isRtl = direction_ == TextDirection::AUTO
+                       ? AceApplicationInfo::GetInstance().IsRightToLeft()
+                       : direction_ == TextDirection::RTL;
+      auto pointOffset =
+          isSelect_ ^ isRtl ? size.Width() - size.Height() : 0.0f;
+      auto pipeline = PipelineBase::GetCurrentContext();
+      CHECK_NULL_RETURN(pipeline, nullptr);
+      auto switchTheme = pipeline->GetTheme<SwitchTheme>();
+      auto boardColor = isSelect_ ? paintProperty->GetSelectedColorValue(
+                                        switchTheme->GetActiveColor())
+                                  : switchTheme->GetInactivePointColor();
+      switchModifier_ = AceType::MakeRefPtr<SwitchModifier>(
+          size, offset, pointOffset, isSelect_, boardColor, dragOffsetX_);
+      switchModifier_->InitializeParam();
     }
+    return switchModifier_;
+  }
 
-    void UpdateBoundsRect(PaintWrapper* paintWrapper, float pointRadius, double actualTrackRadius)
-    {
-        CHECK_NULL_VOID(switchModifier_);
-        auto size = paintWrapper->GetContentSize();
-        auto offset = paintWrapper->GetContentOffset();
-        auto pipeline = PipelineBase::GetCurrentContext();
-        CHECK_NULL_VOID(pipeline);
-        auto switchTheme = pipeline->GetTheme<SwitchTheme>();
-        auto horizontalPadding = switchTheme->GetHotZoneHorizontalPadding().ConvertToPx();
-        auto verticalPadding = switchTheme->GetHotZoneVerticalPadding().ConvertToPx();
-        auto actualGap = radiusGap_.ConvertToPx() * size.Height() /
-                        (switchTheme->GetHeight().ConvertToPx() - verticalPadding * 2);
-        auto horizontalIncrement = 0.0;
-        auto verticalIncrement = 0.0;
-        auto actualPointRadius = pointRadius == SWITCH_ERROR_RADIUS ? size.Height() / NUM_TWO - actualGap : pointRadius;
-        if (GreatOrEqual(size.Width(), size.Height())) {
-            horizontalIncrement =
-                (actualPointRadius * NUM_TWO > size.Height()) ? (actualPointRadius - size.Height() / NUM_TWO) : 0.0;
-            verticalIncrement =
-                (actualPointRadius * NUM_TWO > size.Height()) ? (actualPointRadius - size.Height() / NUM_TWO) : 0.0;
-        } else {
-            horizontalIncrement =
-                (actualPointRadius > actualTrackRadius) ? (actualPointRadius - actualTrackRadius) : 0.0;
-            verticalIncrement =
-                (actualPointRadius * NUM_TWO > size.Height()) ? (actualPointRadius - size.Height() / NUM_TWO) : 0.0;
-        }
-        horizontalPadding += horizontalIncrement;
-        verticalPadding += verticalIncrement;
-        float boundsRectOriginX = offset.GetX() - horizontalPadding;
-        float boundsRectOriginY = offset.GetY() - verticalPadding;
-        float boundsRectWidth = size.Width() + 2 * horizontalPadding;
-        float boundsRectHeight = size.Height() + 2 * verticalPadding;
-        RectF boundsRect(boundsRectOriginX, boundsRectOriginY, boundsRectWidth, boundsRectHeight);
-        switchModifier_->SetBoundsRect(boundsRect);
+  void UpdateBoundsRect(PaintWrapper *paintWrapper, float pointRadius,
+                        double actualTrackRadius) {
+    CHECK_NULL_VOID(switchModifier_);
+    auto size = paintWrapper->GetContentSize();
+    auto offset = paintWrapper->GetContentOffset();
+    auto pipeline = PipelineBase::GetCurrentContext();
+    CHECK_NULL_VOID(pipeline);
+    auto switchTheme = pipeline->GetTheme<SwitchTheme>();
+    auto horizontalPadding =
+        switchTheme->GetHotZoneHorizontalPadding().ConvertToPx();
+    auto verticalPadding =
+        switchTheme->GetHotZoneVerticalPadding().ConvertToPx();
+    auto actualGap =
+        radiusGap_.ConvertToPx() * size.Height() /
+        (switchTheme->GetHeight().ConvertToPx() - verticalPadding * 2);
+    auto horizontalIncrement = 0.0;
+    auto verticalIncrement = 0.0;
+    auto actualPointRadius = pointRadius == SWITCH_ERROR_RADIUS
+                                 ? size.Height() / NUM_TWO - actualGap
+                                 : pointRadius;
+    if (GreatOrEqual(size.Width(), size.Height())) {
+      horizontalIncrement = (actualPointRadius * NUM_TWO > size.Height())
+                                ? (actualPointRadius - size.Height() / NUM_TWO)
+                                : 0.0;
+      verticalIncrement = (actualPointRadius * NUM_TWO > size.Height())
+                              ? (actualPointRadius - size.Height() / NUM_TWO)
+                              : 0.0;
+    } else {
+      horizontalIncrement = (actualPointRadius > actualTrackRadius)
+                                ? (actualPointRadius - actualTrackRadius)
+                                : 0.0;
+      verticalIncrement = (actualPointRadius * NUM_TWO > size.Height())
+                              ? (actualPointRadius - size.Height() / NUM_TWO)
+                              : 0.0;
     }
+    horizontalPadding += horizontalIncrement;
+    verticalPadding += verticalIncrement;
+    float boundsRectOriginX = offset.GetX() - horizontalPadding;
+    float boundsRectOriginY = offset.GetY() - verticalPadding;
+    float boundsRectWidth = size.Width() + 2 * horizontalPadding;
+    float boundsRectHeight = size.Height() + 2 * verticalPadding;
+    RectF boundsRect(boundsRectOriginX, boundsRectOriginY, boundsRectWidth,
+                     boundsRectHeight);
+    switchModifier_->SetBoundsRect(boundsRect);
+  }
 
-    void UpdateContentModifier(PaintWrapper* paintWrapper) override
-    {
-        CHECK_NULL_VOID(switchModifier_);
-        auto paintProperty = DynamicCast<SwitchPaintProperty>(paintWrapper->GetPaintProperty());
-        switchModifier_->SetUseContentModifier(useContentModifier_);
-        if (paintProperty->HasUnselectedColor()) {
-            switchModifier_->SetInactiveColor(paintProperty->GetUnselectedColor().value());
-        }
-        if (paintProperty->HasSelectedColor()) {
-            switchModifier_->SetUserActiveColor(paintProperty->GetSelectedColor().value());
-        }
-        if (paintProperty->HasSwitchPointColor()) {
-            switchModifier_->SetPointColor(paintProperty->GetSwitchPointColor().value());
-        }
-        auto pointRadius = SWITCH_ERROR_RADIUS;
-        if (paintProperty->HasPointRadius()) {
-            pointRadius = paintProperty->GetPointRadius().value().ConvertToPx();
-        }
-        switchModifier_->SetPointRadius(pointRadius);
-        auto trackRadius = SWITCH_ERROR_RADIUS;
-        if (paintProperty->HasTrackBorderRadius()) {
-            trackRadius = paintProperty->GetTrackBorderRadius().value().ConvertToPx();
-        }
-        switchModifier_->SetTrackRadius(trackRadius);
-        auto size = paintWrapper->GetContentSize();
-        auto offset = paintWrapper->GetContentOffset();
-        switchModifier_->SetSize(size);
-        switchModifier_->SetOffset(offset);
-        switchModifier_->SetEnabled(enabled_);
-        switchModifier_->SetIsSelect(isSelect_);
-        switchModifier_->SetDirection(direction_);
-        switchModifier_->SetTouchHoverAnimationType(touchHoverType_);
-        switchModifier_->SetDragOffsetX(dragOffsetX_);
-        switchModifier_->SetIsDragEvent(isDragEvent_);
-        switchModifier_->SetShowHoverEffect(showHoverEffect_);
-        auto actualTrackRadius = 0.0;
-        if (GreatOrEqual(trackRadius, 0.0) && LessOrEqual(trackRadius, std::min(size.Width(), size.Height()) / 2.0)) {
-            // 2.0f is used to calculate half of the width.
-            actualTrackRadius = trackRadius;
-        } else {
-            actualTrackRadius = size.Width() / 2.0; // 2.0f is used to calculate half of the width.
-        }
-        switchModifier_->SetActualTrackRadius(actualTrackRadius);
-        switchModifier_->UpdateAnimatableProperty();
-        UpdateBoundsRect(paintWrapper, pointRadius, actualTrackRadius);
-        paintWrapper->FlushContentModifier();
+  void UpdateContentModifier(PaintWrapper *paintWrapper) override {
+    CHECK_NULL_VOID(switchModifier_);
+    auto paintProperty =
+        DynamicCast<SwitchPaintProperty>(paintWrapper->GetPaintProperty());
+    switchModifier_->SetUseContentModifier(useContentModifier_);
+    if (paintProperty->HasUnselectedColor()) {
+      switchModifier_->SetInactiveColor(
+          paintProperty->GetUnselectedColor().value());
     }
+    if (paintProperty->HasSelectedColor()) {
+      switchModifier_->SetUserActiveColor(
+          paintProperty->GetSelectedColor().value());
+    }
+    if (paintProperty->HasSwitchPointColor()) {
+      switchModifier_->SetPointColor(
+          paintProperty->GetSwitchPointColor().value());
+    }
+    auto pointRadius = SWITCH_ERROR_RADIUS;
+    if (paintProperty->HasPointRadius()) {
+      pointRadius = paintProperty->GetPointRadius().value().ConvertToPx();
+    }
+    switchModifier_->SetPointRadius(pointRadius);
+    auto trackRadius = SWITCH_ERROR_RADIUS;
+    if (paintProperty->HasTrackBorderRadius()) {
+      trackRadius = paintProperty->GetTrackBorderRadius().value().ConvertToPx();
+    }
+    switchModifier_->SetTrackRadius(trackRadius);
+    auto size = paintWrapper->GetContentSize();
+    auto offset = paintWrapper->GetContentOffset();
+    switchModifier_->SetSize(size);
+    switchModifier_->SetOffset(offset);
+    switchModifier_->SetEnabled(enabled_);
+    switchModifier_->SetIsSelect(isSelect_);
+    switchModifier_->SetDirection(direction_);
+    switchModifier_->SetTouchHoverAnimationType(touchHoverType_);
+    switchModifier_->SetDragOffsetX(dragOffsetX_);
+    switchModifier_->SetIsDragEvent(isDragEvent_);
+    switchModifier_->SetShowHoverEffect(showHoverEffect_);
+    auto actualTrackRadius = 0.0;
+    if (GreatOrEqual(trackRadius, 0.0) &&
+        LessOrEqual(trackRadius, std::min(size.Width(), size.Height()) / 2.0)) {
+      // 2.0f is used to calculate half of the width.
+      actualTrackRadius = trackRadius;
+    } else {
+      actualTrackRadius =
+          size.Width() / 2.0; // 2.0f is used to calculate half of the width.
+    }
+    switchModifier_->SetActualTrackRadius(actualTrackRadius);
+    switchModifier_->UpdateAnimatableProperty();
+    UpdateBoundsRect(paintWrapper, pointRadius, actualTrackRadius);
+    paintWrapper->FlushContentModifier();
+  }
 
-    void SetHotZoneOffset(OffsetF& hotZoneOffset)
-    {
-        hotZoneOffset_ = hotZoneOffset;
-    }
+  void SetHotZoneOffset(OffsetF &hotZoneOffset) {
+    hotZoneOffset_ = hotZoneOffset;
+  }
 
-    void SetHotZoneSize(SizeF& hotZoneSize)
-    {
-        hotZoneSize_ = hotZoneSize;
-    }
+  void SetHotZoneSize(SizeF &hotZoneSize) { hotZoneSize_ = hotZoneSize; }
 
-    void SetHoverPercent(float hoverPercent)
-    {
-        hoverPercent_ = hoverPercent;
-    }
+  void SetHoverPercent(float hoverPercent) { hoverPercent_ = hoverPercent; }
 
-    void SetEnabled(bool enabled)
-    {
-        enabled_ = enabled;
-    }
+  void SetEnabled(bool enabled) { enabled_ = enabled; }
 
-    void SetDragOffsetX(float dragOffsetX)
-    {
-        dragOffsetX_ = dragOffsetX;
-    }
+  void SetDragOffsetX(float dragOffsetX) { dragOffsetX_ = dragOffsetX; }
 
-    void SetIsSelect(bool isSelect)
-    {
-        isSelect_ = isSelect;
-    }
+  void SetIsSelect(bool isSelect) { isSelect_ = isSelect; }
 
-    void SetIsHover(bool isHover)
-    {
-        isHover_ = isHover;
-    }
+  void SetIsHover(bool isHover) { isHover_ = isHover; }
 
-    void SetTouchHoverAnimationType(const TouchHoverAnimationType touchHoverType)
-    {
-        touchHoverType_ = touchHoverType;
-    }
+  void
+  SetTouchHoverAnimationType(const TouchHoverAnimationType touchHoverType) {
+    touchHoverType_ = touchHoverType;
+  }
 
-    void SetIsDragEvent(bool isDragEvent)
-    {
-        isDragEvent_ = isDragEvent;
-    }
+  void SetIsDragEvent(bool isDragEvent) { isDragEvent_ = isDragEvent; }
 
-    void SetShowHoverEffect(bool showHoverEffect)
-    {
-        showHoverEffect_ = showHoverEffect;
-    }
+  void SetShowHoverEffect(bool showHoverEffect) {
+    showHoverEffect_ = showHoverEffect;
+  }
 
-    void SetDirection(TextDirection direction)
-    {
-        direction_ = direction;
-    }
+  void SetDirection(TextDirection direction) { direction_ = direction; }
 
-    void SetUseContentModifier(bool useContentModifier)
-    {
-        useContentModifier_ = useContentModifier;
-    }
+  void SetUseContentModifier(bool useContentModifier) {
+    useContentModifier_ = useContentModifier;
+  }
 
-    RefPtr<SwitchModifier> GetSwitchModifier()
-    {
-        return switchModifier_;
-    }
+  RefPtr<SwitchModifier> GetSwitchModifier() { return switchModifier_; }
 
 private:
-    float dragOffsetX_ = 0.0f;
-    float hoverPercent_ = 0.0f;
-    const Dimension radiusGap_ = 2.0_vp;
-    bool enabled_ = true;
-    bool isSelect_ = true;
-    Color clickEffectColor_ = Color::WHITE;
-    Color hoverColor_ = Color::WHITE;
-    Dimension hoverRadius_ = 8.0_vp;
-    bool showHoverEffect_ = true;
-    bool useContentModifier_ = false;
+  float dragOffsetX_ = 0.0f;
+  float hoverPercent_ = 0.0f;
+  const Dimension radiusGap_ = 2.0_vp;
+  bool enabled_ = true;
+  bool isSelect_ = true;
+  Color clickEffectColor_ = Color::WHITE;
+  Color hoverColor_ = Color::WHITE;
+  Dimension hoverRadius_ = 8.0_vp;
+  bool showHoverEffect_ = true;
+  bool useContentModifier_ = false;
 
-    bool isHover_ = false;
-    OffsetF hotZoneOffset_;
-    SizeF hotZoneSize_;
-    TouchHoverAnimationType touchHoverType_ = TouchHoverAnimationType::NONE;
-    TextDirection direction_ = TextDirection::AUTO;
-    bool isDragEvent_ = false;
+  bool isHover_ = false;
+  OffsetF hotZoneOffset_;
+  SizeF hotZoneSize_;
+  TouchHoverAnimationType touchHoverType_ = TouchHoverAnimationType::NONE;
+  TextDirection direction_ = TextDirection::AUTO;
+  bool isDragEvent_ = false;
 
-    RefPtr<SwitchModifier> switchModifier_;
+  RefPtr<SwitchModifier> switchModifier_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SwitchPaintMethod);
+  ACE_DISALLOW_COPY_AND_MOVE(SwitchPaintMethod);
 };
 } // namespace OHOS::Ace::NG
 

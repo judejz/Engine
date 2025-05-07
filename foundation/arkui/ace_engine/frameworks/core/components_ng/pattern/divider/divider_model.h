@@ -26,18 +26,18 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT DividerModel {
 public:
-    static DividerModel* GetInstance();
-    virtual ~DividerModel() = default;
+  static DividerModel *GetInstance();
+  virtual ~DividerModel() = default;
 
-    virtual void Create() = 0;
-    virtual void Vertical(bool value) = 0;
-    virtual void DividerColor(const Color& value) = 0;
-    virtual void StrokeWidth(const Dimension& value) = 0;
-    virtual void LineCap(const LineCap& value) = 0;
+  virtual void Create() = 0;
+  virtual void Vertical(bool value) = 0;
+  virtual void DividerColor(const Color &value) = 0;
+  virtual void StrokeWidth(const Dimension &value) = 0;
+  virtual void LineCap(const LineCap &value) = 0;
 
 private:
-    static std::unique_ptr<DividerModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<DividerModel> instance_;
+  static std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace

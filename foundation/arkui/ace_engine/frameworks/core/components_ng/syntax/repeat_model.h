@@ -19,9 +19,9 @@
 #include <cstdint>
 #include <functional>
 #include <list>
+#include <memory>
 #include <string>
 #include <vector>
-#include <memory>
 
 #include "base/utils/macros.h"
 
@@ -29,19 +29,19 @@ namespace OHOS::Ace {
 
 class ACE_EXPORT RepeatModel {
 public:
-    static RepeatModel* GetInstance();
-    virtual ~RepeatModel() = default;
+  static RepeatModel *GetInstance();
+  virtual ~RepeatModel() = default;
 
-    // Only implemented by RepeatModelNG
-    virtual void StartRender() = 0;
-    virtual void FinishRender(std::list<int32_t>& removedElmtId) = 0;
+  // Only implemented by RepeatModelNG
+  virtual void StartRender() = 0;
+  virtual void FinishRender(std::list<int32_t> &removedElmtId) = 0;
 
-    virtual void MoveChild(uint32_t fromIndex) = 0;
+  virtual void MoveChild(uint32_t fromIndex) = 0;
 
-    virtual void CreateNewChildStart(const std::string& key) = 0;
-    virtual void CreateNewChildFinish(const std::string& key) = 0;
-    virtual void OnMove(std::function<void(int32_t, int32_t)>&& onMove) = 0;
+  virtual void CreateNewChildStart(const std::string &key) = 0;
+  virtual void CreateNewChildFinish(const std::string &key) = 0;
+  virtual void OnMove(std::function<void(int32_t, int32_t)> &&onMove) = 0;
 };
-} // namespace OHOS::Ace::NG
+} // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_REPEAT_H

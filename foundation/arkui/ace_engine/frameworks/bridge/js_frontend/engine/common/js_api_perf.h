@@ -27,25 +27,25 @@
 namespace OHOS::Ace::Framework {
 
 struct TimeStamp {
-    std::string name;
-    int64_t startTime = 0;
+  std::string name;
+  int64_t startTime = 0;
 };
 
 class ACE_EXPORT JsApiPerf : public NonCopyable {
 public:
-    static JsApiPerf& GetInstance();
+  static JsApiPerf &GetInstance();
 
-    void InsertJsBeginLog(const std::string& functionName, int64_t timeStamp = 0);
-    void InsertJsEndLog(const std::string& functionName, int64_t timeStamp = 0);
+  void InsertJsBeginLog(const std::string &functionName, int64_t timeStamp = 0);
+  void InsertJsEndLog(const std::string &functionName, int64_t timeStamp = 0);
 
-    std::string PrintToLogs() const;
+  std::string PrintToLogs() const;
 
 private:
-    void InsertPerfLog(const std::string& functionName, int64_t timeConsumed);
+  void InsertPerfLog(const std::string &functionName, int64_t timeConsumed);
 
-    std::map<std::string, std::vector<int64_t>> data_;
-    std::stack<TimeStamp> startTimeData_;
-    static JsApiPerf instance_;
+  std::map<std::string, std::vector<int64_t>> data_;
+  std::stack<TimeStamp> startTimeData_;
+  static JsApiPerf instance_;
 };
 
 } // namespace OHOS::Ace::Framework

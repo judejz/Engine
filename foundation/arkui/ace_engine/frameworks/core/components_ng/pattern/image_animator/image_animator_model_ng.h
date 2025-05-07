@@ -22,44 +22,50 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ImageAnimatorModelNG : public OHOS::Ace::ImageAnimatorModel {
 public:
-    void Create() override;
-    void SetImages(const std::vector<ImageProperties>& images) override;
-    void SetState(int32_t state) override;
-    void SetDuration(int32_t duration) override;
-    void SetIteration(int32_t iteration) override;
-    void SetFillMode(int32_t fillMode) override;
-    void SetPreDecode(int32_t preDecode) override;
-    void SetIsReverse(bool isReverse) override;
-    void SetFixedSize(bool fixedSize) override;
-    void SetOnStart(std::function<void()>&& OnStart) override;
-    void SetOnPause(std::function<void()>&& OnPause) override;
-    void SetOnRepeat(std::function<void()>&& OnRepeat) override;
-    void SetOnCancel(std::function<void()>&& OnCancel) override;
-    void SetOnFinish(std::function<void()>&& OnFinish) override;
+  void Create() override;
+  void SetImages(const std::vector<ImageProperties> &images) override;
+  void SetState(int32_t state) override;
+  void SetDuration(int32_t duration) override;
+  void SetIteration(int32_t iteration) override;
+  void SetFillMode(int32_t fillMode) override;
+  void SetPreDecode(int32_t preDecode) override;
+  void SetIsReverse(bool isReverse) override;
+  void SetFixedSize(bool fixedSize) override;
+  void SetOnStart(std::function<void()> &&OnStart) override;
+  void SetOnPause(std::function<void()> &&OnPause) override;
+  void SetOnRepeat(std::function<void()> &&OnRepeat) override;
+  void SetOnCancel(std::function<void()> &&OnCancel) override;
+  void SetOnFinish(std::function<void()> &&OnFinish) override;
 
-    static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
-    static void SetImages(FrameNode* frameNode, const std::vector<ImageProperties>& images);
-    static void SetIsReverse(FrameNode* frameNode, bool isReverse);
-    static void SetDuration(FrameNode* frameNode, int32_t duration);
-    static void SetState(FrameNode* frameNode, int32_t state);
-    static void SetFixedSize(FrameNode* frameNode, bool fixedSize);
-    static void SetFillMode(FrameNode* frameNode, int32_t fillMode);
-    static void SetIteration(FrameNode* frameNode, int32_t iteration);
-    static bool IsReverse(FrameNode* frameNode);
-    static int32_t GetDuration(FrameNode* frameNode);
-    static int32_t GetState(FrameNode* frameNode);
-    static bool IsFixedSize(FrameNode* frameNode);
-    static int32_t GetFillMode(FrameNode* frameNode);
-    static int32_t GetIteration(FrameNode* frameNode);
-    static int32_t GetImagesSize(FrameNode* frameNode);
-    static void SetOnStart(FrameNode* frameNode, std::function<void()>&& onStart);
-    static void SetOnPause(FrameNode* frameNode, std::function<void()>&& onPause);
-    static void SetOnRepeat(FrameNode* frameNode, std::function<void()>&& onRepeat);
-    static void SetOnCancel(FrameNode* frameNode, std::function<void()>&& onCancel);
-    static void SetOnFinish(FrameNode* frameNode, std::function<void()>&& onFinish);
+  static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
+  static void SetImages(FrameNode *frameNode,
+                        const std::vector<ImageProperties> &images);
+  static void SetIsReverse(FrameNode *frameNode, bool isReverse);
+  static void SetDuration(FrameNode *frameNode, int32_t duration);
+  static void SetState(FrameNode *frameNode, int32_t state);
+  static void SetFixedSize(FrameNode *frameNode, bool fixedSize);
+  static void SetFillMode(FrameNode *frameNode, int32_t fillMode);
+  static void SetIteration(FrameNode *frameNode, int32_t iteration);
+  static bool IsReverse(FrameNode *frameNode);
+  static int32_t GetDuration(FrameNode *frameNode);
+  static int32_t GetState(FrameNode *frameNode);
+  static bool IsFixedSize(FrameNode *frameNode);
+  static int32_t GetFillMode(FrameNode *frameNode);
+  static int32_t GetIteration(FrameNode *frameNode);
+  static int32_t GetImagesSize(FrameNode *frameNode);
+  static void SetOnStart(FrameNode *frameNode, std::function<void()> &&onStart);
+  static void SetOnPause(FrameNode *frameNode, std::function<void()> &&onPause);
+  static void SetOnRepeat(FrameNode *frameNode,
+                          std::function<void()> &&onRepeat);
+  static void SetOnCancel(FrameNode *frameNode,
+                          std::function<void()> &&onCancel);
+  static void SetOnFinish(FrameNode *frameNode,
+                          std::function<void()> &&onFinish);
+
 private:
-    static RefPtr<ImageAnimatorPattern> GetImageAnimatorPattern();
-    static RefPtr<ImageAnimatorPattern> GetImageAnimatorPattern(FrameNode* frameNode);
+  static RefPtr<ImageAnimatorPattern> GetImageAnimatorPattern();
+  static RefPtr<ImageAnimatorPattern>
+  GetImageAnimatorPattern(FrameNode *frameNode);
 };
 } // namespace OHOS::Ace::NG
 

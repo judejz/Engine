@@ -21,10 +21,10 @@
 namespace OHOS::Ace {
 
 class ScoringElement : public SoleChildElement {
-    DECLARE_ACE_TYPE(ScoringElement, SoleChildElement);
+  DECLARE_ACE_TYPE(ScoringElement, SoleChildElement);
 
 public:
-    void PerformBuild() override;
+  void PerformBuild() override;
 };
 
 } // namespace OHOS::Ace

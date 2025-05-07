@@ -17,38 +17,37 @@
 
 #include "base/utils/utils.h"
 #include "core/components_ng/base/modifier.h"
+#include "core/components_ng/render/divider_painter.h"
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
-#include "core/components_ng/render/divider_painter.h"
 
 namespace OHOS::Ace::NG {
-DividerModifier::DividerModifier()
-{
-    color_ = AceType::MakeRefPtr<AnimatablePropertyColor>(LinearColor::BLUE);
-    strokeWidth_ = AceType::MakeRefPtr<AnimatablePropertyFloat>(0.0);
-    dividerLength_ = AceType::MakeRefPtr<PropertyFloat>(0.0);
-    lineCap_ = AceType::MakeRefPtr<PropertyInt>(0);
-    vertical_ = AceType::MakeRefPtr<PropertyBool>(false);
-    offset_ = AceType::MakeRefPtr<PropertyOffsetF>(OffsetF());
-    strokeWidthLimitation_ = AceType::MakeRefPtr<PropertyBool>(true);
+DividerModifier::DividerModifier() {
+  color_ = AceType::MakeRefPtr<AnimatablePropertyColor>(LinearColor::BLUE);
+  strokeWidth_ = AceType::MakeRefPtr<AnimatablePropertyFloat>(0.0);
+  dividerLength_ = AceType::MakeRefPtr<PropertyFloat>(0.0);
+  lineCap_ = AceType::MakeRefPtr<PropertyInt>(0);
+  vertical_ = AceType::MakeRefPtr<PropertyBool>(false);
+  offset_ = AceType::MakeRefPtr<PropertyOffsetF>(OffsetF());
+  strokeWidthLimitation_ = AceType::MakeRefPtr<PropertyBool>(true);
 
-    AttachProperty(color_);
-    AttachProperty(strokeWidth_);
-    AttachProperty(dividerLength_);
-    AttachProperty(lineCap_);
-    AttachProperty(vertical_);
-    AttachProperty(offset_);
-    AttachProperty(strokeWidthLimitation_);
+  AttachProperty(color_);
+  AttachProperty(strokeWidth_);
+  AttachProperty(dividerLength_);
+  AttachProperty(lineCap_);
+  AttachProperty(vertical_);
+  AttachProperty(offset_);
+  AttachProperty(strokeWidthLimitation_);
 }
 
-void DividerModifier::onDraw(DrawingContext& context)
-{
-    LineCap lineCap = LineCap(lineCap_->Get());
-    if (strokeWidthLimitation_->Get()) {
-        lineCap = lineCap == LineCap::BUTT ? LineCap::SQUARE : lineCap;
-    }
-    DividerPainter dividerPainter(
-        strokeWidth_->Get(), dividerLength_->Get(), vertical_->Get(), color_->Get().ToColor(), lineCap);
-    dividerPainter.DrawLine(context.canvas, offset_->Get());
+void DividerModifier::onDraw(DrawingContext &context) {
+  LineCap lineCap = LineCap(lineCap_->Get());
+  if (strokeWidthLimitation_->Get()) {
+    lineCap = lineCap == LineCap::BUTT ? LineCap::SQUARE : lineCap;
+  }
+  DividerPainter dividerPainter(strokeWidth_->Get(), dividerLength_->Get(),
+                                vertical_->Get(), color_->Get().ToColor(),
+                                lineCap);
+  dividerPainter.DrawLine(context.canvas, offset_->Get());
 }
 } // namespace OHOS::Ace::NG

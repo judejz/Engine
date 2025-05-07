@@ -24,52 +24,56 @@
 namespace OHOS::Ace {
 
 class RosenRenderSwitch : public RenderSwitch, public RosenCheckablePainter {
-    DECLARE_ACE_TYPE(RosenRenderSwitch, RenderSwitch);
+  DECLARE_ACE_TYPE(RosenRenderSwitch, RenderSwitch);
 
 public:
-
 #ifdef USE_ROSEN_DRAWING
-    struct RosenPaint {
-        RSPen pen;
-        RSBrush brush;
-        bool useBrush;
-    };
+  struct RosenPaint {
+    RSPen pen;
+    RSBrush brush;
+    bool useBrush;
+  };
 #endif
 
-    RosenRenderSwitch() = default;
-    ~RosenRenderSwitch() override = default;
+  RosenRenderSwitch() = default;
+  ~RosenRenderSwitch() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 #ifndef USE_ROSEN_DRAWING
-    void SetPaintStyle(
-        double& originX, double& originY, uint32_t& trackColor, uint32_t& pointColor, SkPaint& trackPaint);
+  void SetPaintStyle(double &originX, double &originY, uint32_t &trackColor,
+                     uint32_t &pointColor, SkPaint &trackPaint);
 #else
-    void SetPaintStyle(
-        double& originX, double& originY, uint32_t& trackColor, uint32_t& pointColor, RosenPaint& trackPaint);
+  void SetPaintStyle(double &originX, double &originY, uint32_t &trackColor,
+                     uint32_t &pointColor, RosenPaint &trackPaint);
 #endif
-    Size CalculateTextSize(const std::string& text, RefPtr<RenderText>& renderText) override;
+  Size CalculateTextSize(const std::string &text,
+                         RefPtr<RenderText> &renderText) override;
 
 private:
 #ifndef USE_ROSEN_DRAWING
-    void DrawTrackAnimation(const Offset& paintOffset, SkCanvas* canvas, SkPaint& trackPaint) const;
-    void DrawTrackOffAndOn(const Offset& paintOffset, double trackRadius, SkCanvas* canvas, SkPaint& trackPaint) const;
-    void PaintCenterPoint(
-        SkCanvas* canvas, SkPaint& paint, double pointOriginX, double pointOriginY, uint32_t pointColor) const;
-    void PaintTrack(SkCanvas* canvas, SkPaint& trackPaint, double originX, double originY, uint32_t trackColor) const;
+  void DrawTrackAnimation(const Offset &paintOffset, SkCanvas *canvas,
+                          SkPaint &trackPaint) const;
+  void DrawTrackOffAndOn(const Offset &paintOffset, double trackRadius,
+                         SkCanvas *canvas, SkPaint &trackPaint) const;
+  void PaintCenterPoint(SkCanvas *canvas, SkPaint &paint, double pointOriginX,
+                        double pointOriginY, uint32_t pointColor) const;
+  void PaintTrack(SkCanvas *canvas, SkPaint &trackPaint, double originX,
+                  double originY, uint32_t trackColor) const;
 #else
-    void DrawTrackAnimation(
-        const Offset& paintOffset, RSCanvas* canvas, RosenPaint& trackPaint) const;
-    void DrawTrackOffAndOn(const Offset& paintOffset, double trackRadius,
-        RSCanvas* canvas, RosenPaint& trackPaint) const;
-    void PaintCenterPoint(RSCanvas* canvas, double pointOriginX, double pointOriginY, uint32_t pointColor) const;
-    void PaintTrack(RSCanvas* canvas, RosenPaint& trackPaint,
-        double originX, double originY, uint32_t trackColor) const;
+  void DrawTrackAnimation(const Offset &paintOffset, RSCanvas *canvas,
+                          RosenPaint &trackPaint) const;
+  void DrawTrackOffAndOn(const Offset &paintOffset, double trackRadius,
+                         RSCanvas *canvas, RosenPaint &trackPaint) const;
+  void PaintCenterPoint(RSCanvas *canvas, double pointOriginX,
+                        double pointOriginY, uint32_t pointColor) const;
+  void PaintTrack(RSCanvas *canvas, RosenPaint &trackPaint, double originX,
+                  double originY, uint32_t trackColor) const;
 #endif
-    void PaintFocusBorder(RenderContext& context, const Offset& offset);
-    void PaintTouchBoard(const Offset& offset, RenderContext& context);
-    void PaintHoverBoard(const Offset& offset, RenderContext& context);
+  void PaintFocusBorder(RenderContext &context, const Offset &offset);
+  void PaintTouchBoard(const Offset &offset, RenderContext &context);
+  void PaintHoverBoard(const Offset &offset, RenderContext &context);
 
-    Size paintTrackSize_;
+  Size paintTrackSize_;
 };
 
 } // namespace OHOS::Ace

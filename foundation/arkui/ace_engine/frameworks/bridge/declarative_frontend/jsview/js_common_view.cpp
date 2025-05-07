@@ -22,48 +22,55 @@ namespace OHOS::Ace {
 std::unique_ptr<CommonViewModel> CommonViewModel::instance_ = nullptr;
 std::mutex CommonViewModel::mutex_;
 
-CommonViewModel* CommonViewModel::GetInstance()
-{
+CommonViewModel *CommonViewModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::CommonViewModelNG());
+      instance_.reset(new NG::CommonViewModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::CommonViewModelNG());
-            } else {
-                instance_.reset(new Framework::CommonViewModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::CommonViewModelNG());
+      } else {
+        instance_.reset(new Framework::CommonViewModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
-void JSCommonView::Create(const JSCallbackInfo& info)
-{
-    CommonViewModel::GetInstance()->Create(false);
+void JSCommonView::Create(const JSCallbackInfo &info) {
+  CommonViewModel::GetInstance()->Create(false);
 }
 
-void JSCommonView::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSCommonView>::Declare("__Common__");
-    MethodOptions opt = MethodOptions::NONE;
-    JSClass<JSCommonView>::StaticMethod("create", &JSCommonView::Create, opt);
-    JSClass<JSCommonView>::StaticMethod("onAttach", &JSInteractableView::JsOnAttach);
-    JSClass<JSCommonView>::StaticMethod("onAppear", &JSInteractableView::JsOnAppear);
-    JSClass<JSCommonView>::StaticMethod("onDetach", &JSInteractableView::JsOnDetach);
-    JSClass<JSCommonView>::StaticMethod("onDisAppear", &JSInteractableView::JsOnDisAppear);
-    JSClass<JSCommonView>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
-    JSClass<JSCommonView>::StaticMethod("onHover", &JSInteractableView::JsOnHover);
-    JSClass<JSCommonView>::StaticMethod("onKeyEvent", &JSInteractableView::JsOnKey);
-    JSClass<JSCommonView>::StaticMethod("onDeleteEvent", &JSInteractableView::JsOnDelete);
-    JSClass<JSCommonView>::StaticMethod("onClick", &JSInteractableView::JsOnClick);
-    JSClass<JSCommonView>::StaticMethod("remoteMessage", &JSInteractableView::JsCommonRemoteMessage);
+void JSCommonView::JSBind(BindingTarget globalObj) {
+  JSClass<JSCommonView>::Declare("__Common__");
+  MethodOptions opt = MethodOptions::NONE;
+  JSClass<JSCommonView>::StaticMethod("create", &JSCommonView::Create, opt);
+  JSClass<JSCommonView>::StaticMethod("onAttach",
+                                      &JSInteractableView::JsOnAttach);
+  JSClass<JSCommonView>::StaticMethod("onAppear",
+                                      &JSInteractableView::JsOnAppear);
+  JSClass<JSCommonView>::StaticMethod("onDetach",
+                                      &JSInteractableView::JsOnDetach);
+  JSClass<JSCommonView>::StaticMethod("onDisAppear",
+                                      &JSInteractableView::JsOnDisAppear);
+  JSClass<JSCommonView>::StaticMethod("onTouch",
+                                      &JSInteractableView::JsOnTouch);
+  JSClass<JSCommonView>::StaticMethod("onHover",
+                                      &JSInteractableView::JsOnHover);
+  JSClass<JSCommonView>::StaticMethod("onKeyEvent",
+                                      &JSInteractableView::JsOnKey);
+  JSClass<JSCommonView>::StaticMethod("onDeleteEvent",
+                                      &JSInteractableView::JsOnDelete);
+  JSClass<JSCommonView>::StaticMethod("onClick",
+                                      &JSInteractableView::JsOnClick);
+  JSClass<JSCommonView>::StaticMethod(
+      "remoteMessage", &JSInteractableView::JsCommonRemoteMessage);
 
-    JSClass<JSCommonView>::InheritAndBind<JSContainerBase>(globalObj);
+  JSClass<JSCommonView>::InheritAndBind<JSContainerBase>(globalObj);
 }
 } // namespace OHOS::Ace::Framework

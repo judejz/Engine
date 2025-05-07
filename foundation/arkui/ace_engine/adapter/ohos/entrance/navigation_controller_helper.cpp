@@ -21,34 +21,36 @@
 
 namespace OHOS {
 namespace Ace {
-extern "C" ACE_FORCE_EXPORT void* OHOS_ACE_GetNavigationController(
-    UIContent* uiContent, const char* navigationId)
-{
-    return NavigationControllerHelper::GetNavigationController(uiContent, navigationId);
+extern "C" ACE_FORCE_EXPORT void *
+OHOS_ACE_GetNavigationController(UIContent *uiContent,
+                                 const char *navigationId) {
+  return NavigationControllerHelper::GetNavigationController(uiContent,
+                                                             navigationId);
 }
 
-NavigationController* NavigationControllerHelper::GetNavigationController(
-    UIContent* uiContent, const std::string& navigationId)
-{
-    if (navigationId.empty()) {
-        TAG_LOGW(AceLogTag::ACE_NAVIGATION, "navigationId is empty");
-        return nullptr;
-    }
+NavigationController *NavigationControllerHelper::GetNavigationController(
+    UIContent *uiContent, const std::string &navigationId) {
+  if (navigationId.empty()) {
+    TAG_LOGW(AceLogTag::ACE_NAVIGATION, "navigationId is empty");
+    return nullptr;
+  }
 
-    OHOS::Ace::UIContentImpl* uiContentImpl = reinterpret_cast<OHOS::Ace::UIContentImpl*>(uiContent);
-    if (uiContentImpl == nullptr) {
-        TAG_LOGW(AceLogTag::ACE_NAVIGATION, "uiContentImpl is null");
-        return nullptr;
-    }
+  OHOS::Ace::UIContentImpl *uiContentImpl =
+      reinterpret_cast<OHOS::Ace::UIContentImpl *>(uiContent);
+  if (uiContentImpl == nullptr) {
+    TAG_LOGW(AceLogTag::ACE_NAVIGATION, "uiContentImpl is null");
+    return nullptr;
+  }
 
-    int32_t instanceId = uiContentImpl->GetInstanceId();
-    auto container = Platform::AceContainer::GetContainer(instanceId);
-    if (!container) {
-        TAG_LOGW(AceLogTag::ACE_NAVIGATION, "container is nullptr, instanceId is %{public}d", instanceId);
-        return nullptr;
-    }
+  int32_t instanceId = uiContentImpl->GetInstanceId();
+  auto container = Platform::AceContainer::GetContainer(instanceId);
+  if (!container) {
+    TAG_LOGW(AceLogTag::ACE_NAVIGATION,
+             "container is nullptr, instanceId is %{public}d", instanceId);
+    return nullptr;
+  }
 
-    return container->GetNavigationController(navigationId).get();
+  return container->GetNavigationController(navigationId).get();
 }
 } // namespace Ace
 } // namespace OHOS

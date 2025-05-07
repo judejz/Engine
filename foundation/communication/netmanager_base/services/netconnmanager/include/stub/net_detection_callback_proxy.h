@@ -24,18 +24,18 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetDetectionCallbackProxy : public IRemoteProxy<INetDetectionCallback> {
 public:
-    explicit NetDetectionCallbackProxy(const sptr<IRemoteObject> &impl);
-    virtual ~NetDetectionCallbackProxy();
+  explicit NetDetectionCallbackProxy(const sptr<IRemoteObject> &impl);
+  virtual ~NetDetectionCallbackProxy();
 
 public:
-    int32_t OnNetDetectionResultChanged(
-        NetDetectionResultCode detectionResult, const std::string &urlRedirect) override;
+  int32_t OnNetDetectionResultChanged(NetDetectionResultCode detectionResult,
+                                      const std::string &urlRedirect) override;
 
 private:
-    bool WriteInterfaceToken(MessageParcel &data);
+  bool WriteInterfaceToken(MessageParcel &data);
 
 private:
-    static inline BrokerDelegator<NetDetectionCallbackProxy> delegator_;
+  static inline BrokerDelegator<NetDetectionCallbackProxy> delegator_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

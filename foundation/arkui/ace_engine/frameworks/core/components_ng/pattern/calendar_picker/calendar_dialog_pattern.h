@@ -28,169 +28,151 @@
 
 namespace OHOS::Ace::NG {
 class CalendarDialogPattern : public LinearLayoutPattern {
-    DECLARE_ACE_TYPE(CalendarDialogPattern, LinearLayoutPattern);
+  DECLARE_ACE_TYPE(CalendarDialogPattern, LinearLayoutPattern);
 
 public:
-    CalendarDialogPattern() : LinearLayoutPattern(true) {};
-    ~CalendarDialogPattern() override = default;
+  CalendarDialogPattern() : LinearLayoutPattern(true){};
+  ~CalendarDialogPattern() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return true;
+  bool IsAtomicNode() const override { return true; }
+
+  void SetEntryNode(const WeakPtr<FrameNode> &node) { entryNode_ = node; }
+
+  const OffsetF GetDialogOffset() const { return dialogOffset_; }
+
+  void SetDialogOffset(const OffsetF &offset) { dialogOffset_ = offset; }
+
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                bool /* skipMeasure */,
+                                bool /* skipLayout */) override {
+    if (isFirstAddhotZoneRect_) {
+      AddHotZoneRect();
+      isFirstAddhotZoneRect_ = false;
     }
+    return true;
+  }
 
-    void SetEntryNode(const WeakPtr<FrameNode>& node)
-    {
-        entryNode_ = node;
-    }
+  void HandleClickEvent(const GestureEvent &info);
 
-    const OffsetF GetDialogOffset() const
-    {
-        return dialogOffset_;
-    }
+  FocusPattern GetFocusPattern() const override {
+    auto pipeline = PipelineBase::GetCurrentContext();
+    CHECK_NULL_RETURN(pipeline, FocusPattern());
+    auto pickerTheme = pipeline->GetTheme<PickerTheme>();
+    RefPtr<CalendarTheme> calendarTheme = pipeline->GetTheme<CalendarTheme>();
+    CHECK_NULL_RETURN(pickerTheme, FocusPattern());
+    CHECK_NULL_RETURN(calendarTheme, FocusPattern());
+    auto focusColor = pickerTheme->GetFocusColor();
+    FocusPaintParam focusPaintParams;
+    focusPaintParams.SetPaintColor(focusColor);
+    auto focusPaintWidth = calendarTheme->GetCalendarDayKeyFocusedPenWidth();
+    focusPaintParams.SetPaintWidth(focusPaintWidth);
+    return {FocusType::NODE, true, FocusStyleType::CUSTOM_REGION,
+            focusPaintParams};
+  }
 
-    void SetDialogOffset(const OffsetF& offset)
-    {
-        dialogOffset_ = offset;
-    }
+  void SetHoverState(bool state) { hoverState_ = state; }
 
-    bool OnDirtyLayoutWrapperSwap(
-        const RefPtr<LayoutWrapper>& dirty, bool /* skipMeasure */, bool /* skipLayout */) override
-    {
-        if (isFirstAddhotZoneRect_) {
-            AddHotZoneRect();
-            isFirstAddhotZoneRect_ = false;
-        }
-        return true;
-    }
+  bool GetHoverState() const { return hoverState_; }
 
-    void HandleClickEvent(const GestureEvent& info);
+  void GetCalendarMonthData(int32_t year, int32_t month,
+                            ObtainedMonth &calendarMonthData);
+  CalendarMonth GetNextMonth(const CalendarMonth &calendarMonth);
+  CalendarMonth GetLastMonth(const CalendarMonth &calendarMonth);
+  void SetOptionsButtonUpdateColorFlags(size_t index, bool isUpdate);
 
-    FocusPattern GetFocusPattern() const override
-    {
-        auto pipeline = PipelineBase::GetCurrentContext();
-        CHECK_NULL_RETURN(pipeline, FocusPattern());
-        auto pickerTheme = pipeline->GetTheme<PickerTheme>();
-        RefPtr<CalendarTheme> calendarTheme = pipeline->GetTheme<CalendarTheme>();
-        CHECK_NULL_RETURN(pickerTheme, FocusPattern());
-        CHECK_NULL_RETURN(calendarTheme, FocusPattern());
-        auto focusColor = pickerTheme->GetFocusColor();
-        FocusPaintParam focusPaintParams;
-        focusPaintParams.SetPaintColor(focusColor);
-        auto focusPaintWidth = calendarTheme->GetCalendarDayKeyFocusedPenWidth();
-        focusPaintParams.SetPaintWidth(focusPaintWidth);
-        return { FocusType::NODE, true, FocusStyleType::CUSTOM_REGION, focusPaintParams };
-    }
+  void SetCurrentButtonInfo(const std::vector<ButtonInfo> &buttonInfos) {
+    currentButtonInfos_ = buttonInfos;
+  }
 
-    void SetHoverState(bool state)
-    {
-        hoverState_ = state;
-    }
+  void SetCurrentSettingData(const CalendarSettingData &settingData) {
+    currentSettingData_ = settingData;
+  }
 
-    bool GetHoverState() const
-    {
-        return hoverState_;
-    }
+  void OnLanguageConfigurationUpdate() override;
 
-    void GetCalendarMonthData(int32_t year, int32_t month, ObtainedMonth& calendarMonthData);
-    CalendarMonth GetNextMonth(const CalendarMonth& calendarMonth);
-    CalendarMonth GetLastMonth(const CalendarMonth& calendarMonth);
-    void SetOptionsButtonUpdateColorFlags(size_t index, bool isUpdate);
+  void UpdateCaretInfoToController();
 
-    void SetCurrentButtonInfo(const std::vector<ButtonInfo>& buttonInfos)
-    {
-        currentButtonInfos_ = buttonInfos;
-    }
+  bool HasSurfaceChangedCallback() {
+    return surfaceChangedCallbackId_.has_value();
+  }
 
-    void SetCurrentSettingData(const CalendarSettingData& settingData)
-    {
-        currentSettingData_ = settingData;
-    }
+  void UpdateSurfaceChangedCallbackId(int32_t id) {
+    surfaceChangedCallbackId_ = id;
+  }
 
-    void OnLanguageConfigurationUpdate() override;
+  void HandleSurfaceChanged(int32_t newWidth, int32_t newHeight,
+                            int32_t prevWidth, int32_t prevHeight);
 
-    void UpdateCaretInfoToController();
-
-    bool HasSurfaceChangedCallback()
-    {
-        return surfaceChangedCallbackId_.has_value();
-    }
-
-    void UpdateSurfaceChangedCallbackId(int32_t id)
-    {
-        surfaceChangedCallbackId_ = id;
-    }
-
-    void HandleSurfaceChanged(int32_t newWidth, int32_t newHeight, int32_t prevWidth, int32_t prevHeight);
-
-    void InitSurfaceChangedCallback();
+  void InitSurfaceChangedCallback();
 
 private:
-    void OnModifyDone() override;
-    void InitClickEvent();
-    void InitOnKeyEvent();
-    void InitOnTouchEvent();
-    void InitTitleArrowsEvent();
-    void InitEntryChangeEvent();
-    void InitHoverEvent();
-    void AddHotZoneRect();
-    bool HandleKeyEvent(const KeyEvent& event);
-    void GetInnerFocusPaintRect(RoundRect& paintRect);
-    void PaintFocusState();
-    void HandleTitleArrowsClickEvent(int32_t nodeIndex);
-    void HandleEntryChange(const std::string& info);
-    void HandleEntryLayoutChange();
-    void ClearCalendarFocusedState();
-    bool HandleCalendarNodeKeyEvent(const KeyEvent& event);
-    bool ActClick(int32_t focusAreaID, int32_t focusAreaChildID);
-    void PaintCurrentMonthFocusState();
-    void PaintNonCurrentMonthFocusState(int32_t focusedDayIndex);
-    void ChangeEntryState();
-    void FocusedLastFocusedDay();
-    int32_t GetIndexByFocusedDay();
-    bool HandleTabKeyEvent(const KeyEvent& event);
-    void FireChangeByKeyEvent(PickerDate& selectedDay);
-    bool IsIndexInCurrentMonth(int32_t focusedDayIndex, const ObtainedMonth& currentMonthData);
-    bool IsInEntryRegion(const Offset& globalLocation);
-    void HandleEntryNodeHoverEvent(bool state, const Offset& globalLocation);
-    void HandleEntryNodeTouchEvent(bool isPressed, const Offset& globalLocation);
-    void UpdateDialogBackgroundColor();
-    void UpdateTitleArrowsColor();
-    void UpdateOptionsButtonColor();
-    void OnEnterKeyEvent(const KeyEvent& event);
-    void UpdateTitleArrowsImage();
-    void UpdateImage(const RefPtr<FrameNode>& buttonNode, const InternalResource::ResourceId& resourceId);
-    void UpdateOptionsButton();
-    void UpdateCalendarLayout();
-    void UpdateNonCurrentMonthFocusedDay(int32_t focusedDayIndex);
-    void PaintMonthFocusState(int32_t focusedDayIndex);
+  void OnModifyDone() override;
+  void InitClickEvent();
+  void InitOnKeyEvent();
+  void InitOnTouchEvent();
+  void InitTitleArrowsEvent();
+  void InitEntryChangeEvent();
+  void InitHoverEvent();
+  void AddHotZoneRect();
+  bool HandleKeyEvent(const KeyEvent &event);
+  void GetInnerFocusPaintRect(RoundRect &paintRect);
+  void PaintFocusState();
+  void HandleTitleArrowsClickEvent(int32_t nodeIndex);
+  void HandleEntryChange(const std::string &info);
+  void HandleEntryLayoutChange();
+  void ClearCalendarFocusedState();
+  bool HandleCalendarNodeKeyEvent(const KeyEvent &event);
+  bool ActClick(int32_t focusAreaID, int32_t focusAreaChildID);
+  void PaintCurrentMonthFocusState();
+  void PaintNonCurrentMonthFocusState(int32_t focusedDayIndex);
+  void ChangeEntryState();
+  void FocusedLastFocusedDay();
+  int32_t GetIndexByFocusedDay();
+  bool HandleTabKeyEvent(const KeyEvent &event);
+  void FireChangeByKeyEvent(PickerDate &selectedDay);
+  bool IsIndexInCurrentMonth(int32_t focusedDayIndex,
+                             const ObtainedMonth &currentMonthData);
+  bool IsInEntryRegion(const Offset &globalLocation);
+  void HandleEntryNodeHoverEvent(bool state, const Offset &globalLocation);
+  void HandleEntryNodeTouchEvent(bool isPressed, const Offset &globalLocation);
+  void UpdateDialogBackgroundColor();
+  void UpdateTitleArrowsColor();
+  void UpdateOptionsButtonColor();
+  void OnEnterKeyEvent(const KeyEvent &event);
+  void UpdateTitleArrowsImage();
+  void UpdateImage(const RefPtr<FrameNode> &buttonNode,
+                   const InternalResource::ResourceId &resourceId);
+  void UpdateOptionsButton();
+  void UpdateCalendarLayout();
+  void UpdateNonCurrentMonthFocusedDay(int32_t focusedDayIndex);
+  void PaintMonthFocusState(int32_t focusedDayIndex);
 
-    RefPtr<FrameNode> GetCalendarFrameNode();
-    RefPtr<CalendarPattern> GetCalendarPattern();
-    RefPtr<FrameNode> GetSwiperFrameNode();
-    RefPtr<SwiperPattern> GetSwiperPattern();
+  RefPtr<FrameNode> GetCalendarFrameNode();
+  RefPtr<CalendarPattern> GetCalendarPattern();
+  RefPtr<FrameNode> GetSwiperFrameNode();
+  RefPtr<SwiperPattern> GetSwiperPattern();
 
-    void UpdateSwiperNode(const ObtainedMonth& monthData, bool isPrev);
-    void UpdateSwiperNodeFocusedDay(const CalendarDay& focusedDay, bool isPrev);
+  void UpdateSwiperNode(const ObtainedMonth &monthData, bool isPrev);
+  void UpdateSwiperNodeFocusedDay(const CalendarDay &focusedDay, bool isPrev);
 
-    int32_t focusAreaID_ = 0;
-    int32_t focusAreaChildID_ = 0;
-    CalendarDay focusedDay_ = { .day = -1 };
-    bool isFirstAddhotZoneRect_ = true;
-    bool isFocused_ = false;
-    bool isCalendarFirstFocused_ = false;
-    bool hoverState_ = false;
-    std::vector<bool> updateColorFlags = {true, true, true, true};
-    OffsetF dialogOffset_;
-    WeakPtr<FrameNode> entryNode_ = nullptr;
-    std::map<int32_t, RefPtr<ClickEvent>> clickEvents_;
-    RefPtr<TouchEventImpl> touchListener_ = nullptr;
-    RefPtr<InputEvent> hoverListener_ = nullptr;
-    ACE_DISALLOW_COPY_AND_MOVE(CalendarDialogPattern);
-    bool hasTabKeyDown_ = false;
-    std::vector<ButtonInfo> currentButtonInfos_;
-    CalendarSettingData currentSettingData_;
-    std::optional<int32_t> surfaceChangedCallbackId_;
+  int32_t focusAreaID_ = 0;
+  int32_t focusAreaChildID_ = 0;
+  CalendarDay focusedDay_ = {.day = -1};
+  bool isFirstAddhotZoneRect_ = true;
+  bool isFocused_ = false;
+  bool isCalendarFirstFocused_ = false;
+  bool hoverState_ = false;
+  std::vector<bool> updateColorFlags = {true, true, true, true};
+  OffsetF dialogOffset_;
+  WeakPtr<FrameNode> entryNode_ = nullptr;
+  std::map<int32_t, RefPtr<ClickEvent>> clickEvents_;
+  RefPtr<TouchEventImpl> touchListener_ = nullptr;
+  RefPtr<InputEvent> hoverListener_ = nullptr;
+  ACE_DISALLOW_COPY_AND_MOVE(CalendarDialogPattern);
+  bool hasTabKeyDown_ = false;
+  std::vector<ButtonInfo> currentButtonInfos_;
+  CalendarSettingData currentSettingData_;
+  std::optional<int32_t> surfaceChangedCallbackId_;
 };
 } // namespace OHOS::Ace::NG
 

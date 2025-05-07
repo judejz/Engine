@@ -21,10 +21,9 @@ namespace Mock {
 HdiDeviceMock::HdiDeviceMock() = default;
 HdiDeviceMock::~HdiDeviceMock() = default;
 
-HdiDeviceMock* HdiDeviceMock::GetInstance()
-{
-    static HdiDeviceMock instance;
-    return &instance;
+HdiDeviceMock *HdiDeviceMock::GetInstance() {
+  static HdiDeviceMock instance;
+  return &instance;
 }
 } // namespace Mock
 } // namespace Rosen

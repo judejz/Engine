@@ -24,33 +24,39 @@
 namespace OHOS::Ace::NG {
 
 struct PostEventAction {
-    RefPtr<NG::UINode> targetNode = nullptr;
-    TouchEvent touchEvent;
+  RefPtr<NG::UINode> targetNode = nullptr;
+  TouchEvent touchEvent;
 };
 
 class ACE_FORCE_EXPORT PostEventManager : public virtual AceType {
-    DECLARE_ACE_TYPE(PostEventManager, AceType);
+  DECLARE_ACE_TYPE(PostEventManager, AceType);
 
 public:
-    PostEventManager() = default;
-    ~PostEventManager() override = default;
+  PostEventManager() = default;
+  ~PostEventManager() override = default;
 
-    bool PostEvent(const RefPtr<NG::UINode>& uiNode, TouchEvent& touchEvent);
+  bool PostEvent(const RefPtr<NG::UINode> &uiNode, TouchEvent &touchEvent);
 
 private:
-    bool CheckPointValidity(const TouchEvent& touchEvent);
-    bool PostDownEvent(const RefPtr<NG::UINode>& targetNode, const TouchEvent& touchEvent);
-    bool PostMoveEvent(const RefPtr<NG::UINode>& targetNode, const TouchEvent& touchEvent);
-    bool PostUpEvent(const RefPtr<NG::UINode>& targetNode, const TouchEvent& touchEvent);
+  bool CheckPointValidity(const TouchEvent &touchEvent);
+  bool PostDownEvent(const RefPtr<NG::UINode> &targetNode,
+                     const TouchEvent &touchEvent);
+  bool PostMoveEvent(const RefPtr<NG::UINode> &targetNode,
+                     const TouchEvent &touchEvent);
+  bool PostUpEvent(const RefPtr<NG::UINode> &targetNode,
+                   const TouchEvent &touchEvent);
 
-    void HandlePostEvent(const RefPtr<NG::UINode>& targetNode, const TouchEvent& touchEvent);
+  void HandlePostEvent(const RefPtr<NG::UINode> &targetNode,
+                       const TouchEvent &touchEvent);
 
-    void CheckAndClearPostEventAction(const RefPtr<NG::UINode>& targetNode, int32_t id);
+  void CheckAndClearPostEventAction(const RefPtr<NG::UINode> &targetNode,
+                                    int32_t id);
 
-    bool HaveReceiveDownEvent(const RefPtr<NG::UINode>& targetNode, int32_t id);
-    bool HaveReceiveUpOrCancelEvent(const RefPtr<NG::UINode>& targetNode, int32_t id);
-    std::list<PostEventAction> postEventAction_;
-    std::map<int32_t, PostEventAction> lastEventMap_;
+  bool HaveReceiveDownEvent(const RefPtr<NG::UINode> &targetNode, int32_t id);
+  bool HaveReceiveUpOrCancelEvent(const RefPtr<NG::UINode> &targetNode,
+                                  int32_t id);
+  std::list<PostEventAction> postEventAction_;
+  std::map<int32_t, PostEventAction> lastEventMap_;
 };
 } // namespace OHOS::Ace::NG
 

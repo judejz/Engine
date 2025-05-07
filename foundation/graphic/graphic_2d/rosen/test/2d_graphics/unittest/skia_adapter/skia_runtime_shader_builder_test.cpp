@@ -13,13 +13,13 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
 #include "draw/surface.h"
 #include "effect/runtime_effect.h"
 #include "effect/runtime_shader_builder.h"
 #include "effect/shader_effect.h"
 #include "skia_adapter/skia_runtime_shader_builder.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -29,10 +29,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaRuntimeShaderBuilderTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaRuntimeShaderBuilderTest::SetUpTestCase() {}
@@ -46,12 +46,11 @@ void SkiaRuntimeShaderBuilderTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I91EQ7
  */
-HWTEST_F(SkiaRuntimeShaderBuilderTest, MakeShader001, TestSize.Level1)
-{
-    SkiaRuntimeShaderBuilder skiaRuntimeShaderBuilder;
-    skiaRuntimeShaderBuilder.MakeShader(nullptr, false);
-    Matrix matrix;
-    skiaRuntimeShaderBuilder.MakeShader(&matrix, false);
+HWTEST_F(SkiaRuntimeShaderBuilderTest, MakeShader001, TestSize.Level1) {
+  SkiaRuntimeShaderBuilder skiaRuntimeShaderBuilder;
+  skiaRuntimeShaderBuilder.MakeShader(nullptr, false);
+  Matrix matrix;
+  skiaRuntimeShaderBuilder.MakeShader(&matrix, false);
 }
 
 /**
@@ -60,15 +59,14 @@ HWTEST_F(SkiaRuntimeShaderBuilderTest, MakeShader001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EQ7
  */
-HWTEST_F(SkiaRuntimeShaderBuilderTest, SetUniform001, TestSize.Level1)
-{
-    SkiaRuntimeShaderBuilder skiaRuntimeShaderBuilder;
-    skiaRuntimeShaderBuilder.SetUniform("lightPos", 1.0f);
-    skiaRuntimeShaderBuilder.SetUniform("lightPos", 1.0f, 1.0f);
-    skiaRuntimeShaderBuilder.SetUniform("lightPos", 1.0f, 1.0f, 1.0f);
-    skiaRuntimeShaderBuilder.SetUniform("lightPos", 1.0f, 1.0f, 1.0f, 1.0f);
-    Matrix44 matrix;
-    skiaRuntimeShaderBuilder.SetUniform("lightPos", matrix);
+HWTEST_F(SkiaRuntimeShaderBuilderTest, SetUniform001, TestSize.Level1) {
+  SkiaRuntimeShaderBuilder skiaRuntimeShaderBuilder;
+  skiaRuntimeShaderBuilder.SetUniform("lightPos", 1.0f);
+  skiaRuntimeShaderBuilder.SetUniform("lightPos", 1.0f, 1.0f);
+  skiaRuntimeShaderBuilder.SetUniform("lightPos", 1.0f, 1.0f, 1.0f);
+  skiaRuntimeShaderBuilder.SetUniform("lightPos", 1.0f, 1.0f, 1.0f, 1.0f);
+  Matrix44 matrix;
+  skiaRuntimeShaderBuilder.SetUniform("lightPos", matrix);
 }
 
 /**
@@ -77,10 +75,9 @@ HWTEST_F(SkiaRuntimeShaderBuilderTest, SetUniform001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EQ7
  */
-HWTEST_F(SkiaRuntimeShaderBuilderTest, SetUniformVec4001, TestSize.Level1)
-{
-    SkiaRuntimeShaderBuilder skiaRuntimeShaderBuilder;
-    skiaRuntimeShaderBuilder.SetUniformVec4("lightPos", 1.0f, 1.0f, 1.0f, 1.0f);
+HWTEST_F(SkiaRuntimeShaderBuilderTest, SetUniformVec4001, TestSize.Level1) {
+  SkiaRuntimeShaderBuilder skiaRuntimeShaderBuilder;
+  skiaRuntimeShaderBuilder.SetUniformVec4("lightPos", 1.0f, 1.0f, 1.0f, 1.0f);
 }
 
 /**
@@ -89,9 +86,8 @@ HWTEST_F(SkiaRuntimeShaderBuilderTest, SetUniformVec4001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EQ7
  */
-HWTEST_F(SkiaRuntimeShaderBuilderTest, SetUniformVec4002, TestSize.Level1)
-{
-    std::string shaderString(R"(
+HWTEST_F(SkiaRuntimeShaderBuilderTest, SetUniformVec4002, TestSize.Level1) {
+  std::string shaderString(R"(
         uniform shader imageInput;
 
         half4 main(float2 xy) {
@@ -99,9 +95,10 @@ HWTEST_F(SkiaRuntimeShaderBuilderTest, SetUniformVec4002, TestSize.Level1)
             return half4(c.rgb, 1.0);
         }
     )");
-    std::shared_ptr<RuntimeEffect> effect = RuntimeEffect::CreateForShader(shaderString);
-    SkiaRuntimeShaderBuilder skiaRuntimeShaderBuilder{effect};
-    skiaRuntimeShaderBuilder.SetUniformVec4("lightPos", 1.0f, 1.0f, 1.0f, 1.0f);
+  std::shared_ptr<RuntimeEffect> effect =
+      RuntimeEffect::CreateForShader(shaderString);
+  SkiaRuntimeShaderBuilder skiaRuntimeShaderBuilder{effect};
+  skiaRuntimeShaderBuilder.SetUniformVec4("lightPos", 1.0f, 1.0f, 1.0f, 1.0f);
 }
 } // namespace Drawing
 } // namespace Rosen

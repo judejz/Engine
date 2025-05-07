@@ -22,30 +22,30 @@
 namespace OHOS {
 namespace AbilityDelegatorJs {
 enum class AbilityLifecycleState {
-    /**
-     * Indicates that the ability has not been initialized.
-     */
-    UNINITIALIZED,
-    /**
-     * Indicates that the ability is in the created state.
-     */
-    CREATE,
-    /**
-     * Indicates that the ability is in the foreground state.
-     */
-    FOREGROUND,
-    /**
-     * Indicates that the ability is in the background state.
-     */
-    BACKGROUND,
-    /**
-     * Indicates that the ability is in the destroyed state.
-     */
-    DESTROY,
+  /**
+   * Indicates that the ability has not been initialized.
+   */
+  UNINITIALIZED,
+  /**
+   * Indicates that the ability is in the created state.
+   */
+  CREATE,
+  /**
+   * Indicates that the ability is in the foreground state.
+   */
+  FOREGROUND,
+  /**
+   * Indicates that the ability is in the background state.
+   */
+  BACKGROUND,
+  /**
+   * Indicates that the ability is in the destroyed state.
+   */
+  DESTROY,
 };
 
 napi_value JsAbilityDelegatorRegistryInit(napi_env env, napi_value exportObj);
 napi_value AbilityLifecycleStateInit(napi_env env);
-}  // namespace AbilityDelegatorJs
-}  // namespace OHOS
+} // namespace AbilityDelegatorJs
+} // namespace OHOS
 #endif // OHOS_ABILITY_RUNTIME_JS_ABILITY_DELEGATOR_REGISTRY_H

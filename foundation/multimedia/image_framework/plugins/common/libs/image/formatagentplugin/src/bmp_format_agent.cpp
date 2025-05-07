@@ -31,36 +31,31 @@ namespace ImagePlugin {
 using namespace MultimediaPlugin;
 namespace {
 const std::string FORMAT_TYPE = "image/bmp";
-constexpr uint8_t BMP_HEADER[] = { 0x42, 0x4D };
+constexpr uint8_t BMP_HEADER[] = {0x42, 0x4D};
 } // namespace
 
-std::string BmpFormatAgent::GetFormatType()
-{
-    return FORMAT_TYPE;
-}
+std::string BmpFormatAgent::GetFormatType() { return FORMAT_TYPE; }
 
-uint32_t BmpFormatAgent::GetHeaderSize()
-{
-    return sizeof(BMP_HEADER);
-}
+uint32_t BmpFormatAgent::GetHeaderSize() { return sizeof(BMP_HEADER); }
 
-bool BmpFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize)
-{
-    if (headerData == nullptr) {
-        IMAGE_LOGE("check format failed: header data is null.");
-        return false;
-    }
-    uint32_t headerSize = sizeof(BMP_HEADER);
-    if (dataSize < headerSize) {
-        IMAGE_LOGE("read head size:[%{public}u] less than header size:[%{public}u].", dataSize, headerSize);
-        return false;
-    }
+bool BmpFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize) {
+  if (headerData == nullptr) {
+    IMAGE_LOGE("check format failed: header data is null.");
+    return false;
+  }
+  uint32_t headerSize = sizeof(BMP_HEADER);
+  if (dataSize < headerSize) {
+    IMAGE_LOGE(
+        "read head size:[%{public}u] less than header size:[%{public}u].",
+        dataSize, headerSize);
+    return false;
+  }
 
-    if (memcmp(headerData, BMP_HEADER, headerSize) != 0) {
-        IMAGE_LOGD("header stamp mismatch.");
-        return false;
-    }
-    return true;
+  if (memcmp(headerData, BMP_HEADER, headerSize) != 0) {
+    IMAGE_LOGD("header stamp mismatch.");
+    return false;
+  }
+  return true;
 }
 } // namespace ImagePlugin
 } // namespace OHOS

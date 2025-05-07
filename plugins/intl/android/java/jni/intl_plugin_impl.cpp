@@ -19,28 +19,21 @@
 #include <string>
 
 namespace OHOS::Plugin {
-std::unique_ptr<INTL> INTL::Create()
-{
-    return std::make_unique<INTLPluginImpl>();
+std::unique_ptr<INTL> INTL::Create() {
+  return std::make_unique<INTLPluginImpl>();
 }
 
-bool INTLPluginImpl::Is24HourClock()
-{
-    return INTLPluginJni::Is24HourClock();
+bool INTLPluginImpl::Is24HourClock() { return INTLPluginJni::Is24HourClock(); }
+
+std::string INTLPluginImpl::GetSystemLocale() {
+  return INTLPluginJni::GetSystemLocale();
 }
 
-std::string INTLPluginImpl::GetSystemLocale()
-{
-    return INTLPluginJni::GetSystemLocale();
+std::string INTLPluginImpl::GetSystemTimezone() {
+  return INTLPluginJni::GetSystemTimezone();
 }
 
-std::string INTLPluginImpl::GetSystemTimezone()
-{
-    return INTLPluginJni::GetSystemTimezone();
-}
-
-std::string INTLPluginImpl::GetDeviceType()
-{
-    return INTLPluginJni::GetDeviceType();
+std::string INTLPluginImpl::GetDeviceType() {
+  return INTLPluginJni::GetDeviceType();
 }
 } // namespace OHOS::Plugin

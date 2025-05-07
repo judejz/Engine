@@ -20,18 +20,18 @@
 #include "core/components_ng/pattern/badge/badge_layout_property.h"
 
 namespace OHOS::Ace::NG {
-std::string BadgeAccessibilityProperty::GetText() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, "");
-    auto badgeLayoutProperty = frameNode->GetLayoutProperty<NG::BadgeLayoutProperty>();
-    CHECK_NULL_RETURN(badgeLayoutProperty, "");
-    auto badgeCount = badgeLayoutProperty->GetBadgeCount();
-    if (badgeCount.has_value()) {
-        return std::to_string(badgeCount.value_or(0));
-    } else {
-        auto badgeValue = badgeLayoutProperty->GetBadgeValue();
-        return badgeValue.value_or("");
-    }
+std::string BadgeAccessibilityProperty::GetText() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, "");
+  auto badgeLayoutProperty =
+      frameNode->GetLayoutProperty<NG::BadgeLayoutProperty>();
+  CHECK_NULL_RETURN(badgeLayoutProperty, "");
+  auto badgeCount = badgeLayoutProperty->GetBadgeCount();
+  if (badgeCount.has_value()) {
+    return std::to_string(badgeCount.value_or(0));
+  } else {
+    auto badgeValue = badgeLayoutProperty->GetBadgeValue();
+    return badgeValue.value_or("");
+  }
 }
 } // namespace OHOS::Ace::NG

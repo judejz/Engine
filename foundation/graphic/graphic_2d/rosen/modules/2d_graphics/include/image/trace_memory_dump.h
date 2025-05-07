@@ -24,44 +24,43 @@ namespace Rosen {
 namespace Drawing {
 class TraceMemoryDump {
 public:
-    TraceMemoryDump(const char* categoryKey, bool itemizeType);
-    ~TraceMemoryDump() {}
+  TraceMemoryDump(const char *categoryKey, bool itemizeType);
+  ~TraceMemoryDump() {}
 
-    /**
-     * @brief Appends a new memory dump (i.e. a row) to the trace memory infrastructure.
-     * If dumpName does not exist yet, a new one is created. Otherwise, a new column is appended to
-     * the previously created dump.
-     *
-     * @param dumpName an absolute, slash-separated, name for the item being dumped
-     * e.g., "Drawing/CacheX/EntryY".
-     * @param valueName a string indicating the name of the column.
-     * e.g., "size", "active_size", "number_of_objects".
-     * This string is supposed to be long lived and is NOT copied.
-     * @param units a string indicating the units for the value. e.g., "bytes", "objects".
-     * This string is supposed to be long lived and is NOT copied.
-     * @param value the actual value being dumped.
-     */
-    void DumpNumericValue(const char* dumpName, const char* valueName, const char* units, uint64_t value);
+  /**
+   * @brief Appends a new memory dump (i.e. a row) to the trace memory
+   * infrastructure. If dumpName does not exist yet, a new one is created.
+   * Otherwise, a new column is appended to the previously created dump.
+   *
+   * @param dumpName an absolute, slash-separated, name for the item being
+   * dumped e.g., "Drawing/CacheX/EntryY".
+   * @param valueName a string indicating the name of the column.
+   * e.g., "size", "active_size", "number_of_objects".
+   * This string is supposed to be long lived and is NOT copied.
+   * @param units a string indicating the units for the value. e.g., "bytes",
+   * "objects". This string is supposed to be long lived and is NOT copied.
+   * @param value the actual value being dumped.
+   */
+  void DumpNumericValue(const char *dumpName, const char *valueName,
+                        const char *units, uint64_t value);
 
-    void DumpStringValue(const char* dumpName, const char* valueName, const char* value);
+  void DumpStringValue(const char *dumpName, const char *valueName,
+                       const char *value);
 
-    void LogOutput(OHOS::Rosen::DfxString& log);
+  void LogOutput(OHOS::Rosen::DfxString &log);
 
-    void LogTotals(OHOS::Rosen::DfxString& log);
+  void LogTotals(OHOS::Rosen::DfxString &log);
 
-    float GetGpuMemorySizeInMB() const;
+  float GetGpuMemorySizeInMB() const;
 
-    float GetGLMemorySize() const;
+  float GetGLMemorySize() const;
 
-    template<typename T>
-    T* GetImpl() const
-    {
-        return impl_->DowncastingTo<T>();
-    }
+  template <typename T> T *GetImpl() const { return impl_->DowncastingTo<T>(); }
+
 private:
-    std::shared_ptr<TraceMemoryDumpImpl> impl_;
+  std::shared_ptr<TraceMemoryDumpImpl> impl_;
 };
-}
-}
-}
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS
 #endif // TRACE_MEMORY_DUMP_H

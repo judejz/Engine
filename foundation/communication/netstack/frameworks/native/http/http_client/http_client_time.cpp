@@ -26,40 +26,42 @@ namespace HttpClient {
 
 static constexpr const char *GMT_TIME = "%a, %d %b %Y %H:%M:%S GMT";
 static constexpr const int MAX_TIME_LEN = 128;
-std::string HttpTime::GetNowTimeGMT()
-{
-    auto now = std::chrono::system_clock::now();
-    time_t timeSeconds = std::chrono::duration_cast<std::chrono::seconds>(now.time_since_epoch()).count();
-    std::tm timeInfo = {0};
+std::string HttpTime::GetNowTimeGMT() {
+  auto now = std::chrono::system_clock::now();
+  time_t timeSeconds =
+      std::chrono::duration_cast<std::chrono::seconds>(now.time_since_epoch())
+          .count();
+  std::tm timeInfo = {0};
 #ifdef WINDOWS_PLATFORM
-    if (gmtime_s(&timeInfo, &timeSeconds) == 0) {
+  if (gmtime_s(&timeInfo, &timeSeconds) == 0) {
 #else
-    if (gmtime_r(&timeSeconds, &timeInfo) == nullptr) {
+  if (gmtime_r(&timeSeconds, &timeInfo) == nullptr) {
 #endif
-        return {};
-    }
-    char s[MAX_TIME_LEN] = {0};
-    if (strftime(s, sizeof(s), GMT_TIME, &timeInfo) == 0) {
-        return {};
-    }
-    return s;
+    return {};
+  }
+  char s[MAX_TIME_LEN] = {0};
+  if (strftime(s, sizeof(s), GMT_TIME, &timeInfo) == 0) {
+    return {};
+  }
+  return s;
 }
 
-time_t HttpTime::GetNowTimeSeconds()
-{
-    auto now = std::chrono::system_clock::now();
-    return std::chrono::duration_cast<std::chrono::seconds>(now.time_since_epoch()).count();
+time_t HttpTime::GetNowTimeSeconds() {
+  auto now = std::chrono::system_clock::now();
+  return std::chrono::duration_cast<std::chrono::seconds>(
+             now.time_since_epoch())
+      .count();
 }
 
-time_t HttpTime::StrTimeToTimestamp(const std::string &time_str)
-{
-    std::tm tm = {0};
-    std::stringstream ss(time_str);
-    ss >> std::get_time(&tm, GMT_TIME);
-    auto tp = std::chrono::system_clock::from_time_t(std::mktime(&tm));
+time_t HttpTime::StrTimeToTimestamp(const std::string &time_str) {
+  std::tm tm = {0};
+  std::stringstream ss(time_str);
+  ss >> std::get_time(&tm, GMT_TIME);
+  auto tp = std::chrono::system_clock::from_time_t(std::mktime(&tm));
 
-    auto tmp = std::chrono::duration_cast<std::chrono::seconds>(tp.time_since_epoch());
-    return tmp.count();
+  auto tmp =
+      std::chrono::duration_cast<std::chrono::seconds>(tp.time_since_epoch());
+  return tmp.count();
 }
 } // namespace HttpClient
 } // namespace NetStack

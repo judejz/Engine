@@ -18,31 +18,31 @@
 
 namespace OHOS::Ace::Framework {
 
-static const std::unordered_map<std::string, std::function<void(BindingTarget)>> extraBindFuncs = {
-    /*
-     * Binding function map sample:
-      { "XXX", JSXXX::JSBind },
-     */
-    { "CachedImage", JSCachedImage::JSBind },
-    { "MediaCachedImage", JSCachedImage::JSBindMediaCachedImage },
+static const std::unordered_map<std::string, std::function<void(BindingTarget)>>
+    extraBindFuncs = {
+        /*
+         * Binding function map sample:
+          { "XXX", JSXXX::JSBind },
+         */
+        {"CachedImage", JSCachedImage::JSBind},
+        {"MediaCachedImage", JSCachedImage::JSBindMediaCachedImage},
 };
 
-void RegisterExtraViews(BindingTarget globalObj)
-{
-    for (const auto& iter : extraBindFuncs) {
-        iter.second(globalObj);
-    }
+void RegisterExtraViews(BindingTarget globalObj) {
+  for (const auto &iter : extraBindFuncs) {
+    iter.second(globalObj);
+  }
 }
 
-bool RegisterExtraViewByName(BindingTarget globalObj, const std::string& moduleName)
-{
-    auto func = extraBindFuncs.find(moduleName);
-    if (func == extraBindFuncs.end()) {
-        LOGW("JS module not exist in extra, name: %{public}s", moduleName.c_str());
-        return false;
-    }
-    (*func).second(globalObj);
-    return true;
+bool RegisterExtraViewByName(BindingTarget globalObj,
+                             const std::string &moduleName) {
+  auto func = extraBindFuncs.find(moduleName);
+  if (func == extraBindFuncs.end()) {
+    LOGW("JS module not exist in extra, name: %{public}s", moduleName.c_str());
+    return false;
+  }
+  (*func).second(globalObj);
+  return true;
 }
 
 } // namespace OHOS::Ace::Framework

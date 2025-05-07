@@ -21,30 +21,24 @@
 
 namespace OHOS::Ace::NG {
 class ListItemGroupAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(ListItemGroupAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(ListItemGroupAccessibilityProperty, AccessibilityProperty);
 
 public:
-    ListItemGroupAccessibilityProperty() = default;
+  ListItemGroupAccessibilityProperty() = default;
 
-    ~ListItemGroupAccessibilityProperty() override = default;
+  ~ListItemGroupAccessibilityProperty() override = default;
 
-    int32_t GetBeginIndex() const override;
+  int32_t GetBeginIndex() const override;
 
-    int32_t GetEndIndex() const override;
+  int32_t GetEndIndex() const override;
 
-    int32_t GetCollectionItemCounts() const override
-    {
-        return itemCounts_;
-    }
+  int32_t GetCollectionItemCounts() const override { return itemCounts_; }
 
-    void SetCollectionItemCounts(int32_t itemCounts)
-    {
-        itemCounts_ = itemCounts;
-    }
+  void SetCollectionItemCounts(int32_t itemCounts) { itemCounts_ = itemCounts; }
 
 private:
-    int32_t itemCounts_ = 0;
-    ACE_DISALLOW_COPY_AND_MOVE(ListItemGroupAccessibilityProperty);
+  int32_t itemCounts_ = 0;
+  ACE_DISALLOW_COPY_AND_MOVE(ListItemGroupAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

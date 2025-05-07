@@ -23,62 +23,53 @@ namespace OHOS {
 namespace Rosen {
 class WebGLShaderPrecisionFormat final : public NExporter, public WebGLObject {
 public:
-    inline static const std::string className = "WebGLShaderPrecisionFormat";
-    inline static const int objectType = WEBGL_OBJECT_SHADER;
+  inline static const std::string className = "WebGLShaderPrecisionFormat";
+  inline static const int objectType = WEBGL_OBJECT_SHADER;
 
-    bool Export(napi_env env, napi_value exports) override;
+  bool Export(napi_env env, napi_value exports) override;
 
-    std::string GetClassName() override;
+  std::string GetClassName() override;
 
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static WebGLShaderPrecisionFormat *GetObjectFromArg(napi_env env, napi_callback_info info);
-    static napi_value GetShaderPrecisionFormatRangeMin(napi_env env, napi_callback_info info);
-    static napi_value GetShaderPrecisionFormatRangeMax(napi_env env, napi_callback_info info);
-    static napi_value GetShaderPrecisionFormatPrecision(napi_env env, napi_callback_info info);
-    static NVal CreateObjectInstance(napi_env env, WebGLShaderPrecisionFormat **instance)
-    {
-        return WebGLObject::CreateObjectInstance<WebGLShaderPrecisionFormat>(env, instance);
-    }
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static WebGLShaderPrecisionFormat *GetObjectFromArg(napi_env env,
+                                                      napi_callback_info info);
+  static napi_value GetShaderPrecisionFormatRangeMin(napi_env env,
+                                                     napi_callback_info info);
+  static napi_value GetShaderPrecisionFormatRangeMax(napi_env env,
+                                                     napi_callback_info info);
+  static napi_value GetShaderPrecisionFormatPrecision(napi_env env,
+                                                      napi_callback_info info);
+  static NVal CreateObjectInstance(napi_env env,
+                                   WebGLShaderPrecisionFormat **instance) {
+    return WebGLObject::CreateObjectInstance<WebGLShaderPrecisionFormat>(
+        env, instance);
+  }
 
-    void SetShaderPrecisionFormatRangeMin(int rangeMin)
-    {
-        rangeMin_ = rangeMin;
-    }
+  void SetShaderPrecisionFormatRangeMin(int rangeMin) { rangeMin_ = rangeMin; }
 
-    void SetShaderPrecisionFormatRangeMax(int rangeMax)
-    {
-        rangeMax_ = rangeMax;
-    }
+  void SetShaderPrecisionFormatRangeMax(int rangeMax) { rangeMax_ = rangeMax; }
 
-    void SetShaderPrecisionFormatPrecision(int precision)
-    {
-        precision_ = precision;
-    }
+  void SetShaderPrecisionFormatPrecision(int precision) {
+    precision_ = precision;
+  }
 
-    int GetShaderPrecisionFormatRangeMin() const
-    {
-        return rangeMin_;
-    }
+  int GetShaderPrecisionFormatRangeMin() const { return rangeMin_; }
 
-    int GetShaderPrecisionFormatRangeMax() const
-    {
-        return rangeMax_;
-    }
+  int GetShaderPrecisionFormatRangeMax() const { return rangeMax_; }
 
-    int GetShaderPrecisionFormatPrecision() const
-    {
-        return precision_;
-    }
-    explicit WebGLShaderPrecisionFormat() : rangeMin_(0), rangeMax_(0), precision_(0) {};
+  int GetShaderPrecisionFormatPrecision() const { return precision_; }
+  explicit WebGLShaderPrecisionFormat()
+      : rangeMin_(0), rangeMax_(0), precision_(0){};
 
-    WebGLShaderPrecisionFormat(napi_env env, napi_value exports) : NExporter(env, exports),
-        rangeMin_(0), rangeMax_(0), precision_(0) {};
+  WebGLShaderPrecisionFormat(napi_env env, napi_value exports)
+      : NExporter(env, exports), rangeMin_(0), rangeMax_(0), precision_(0){};
 
-    ~WebGLShaderPrecisionFormat() {};
+  ~WebGLShaderPrecisionFormat(){};
+
 private:
-    int rangeMin_;
-    int rangeMax_;
-    int precision_;
+  int rangeMin_;
+  int rangeMax_;
+  int precision_;
 };
 } // namespace Rosen
 } // namespace OHOS

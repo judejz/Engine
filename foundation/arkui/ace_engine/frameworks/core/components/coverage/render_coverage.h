@@ -22,41 +22,30 @@
 namespace OHOS::Ace {
 
 class RenderCoverage : public RenderNode {
-    DECLARE_ACE_TYPE(RenderCoverage, RenderNode);
+  DECLARE_ACE_TYPE(RenderCoverage, RenderNode);
 
 public:
-    RenderCoverage();
-    ~RenderCoverage() override = default;
+  RenderCoverage();
+  ~RenderCoverage() override = default;
 
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    const Dimension& GetX() const
-    {
-        return x_;
-    }
+  const Dimension &GetX() const { return x_; }
 
-    const Alignment& GetAlignment() const
-    {
-        return align_;
-    }
+  const Alignment &GetAlignment() const { return align_; }
 
-    const Dimension& GetY() const
-    {
-        return y_;
-    }
+  const Dimension &GetY() const { return y_; }
 
-    const std::string GetTextVal() const
-    {
-        return title_;
-    }
+  const std::string GetTextVal() const { return title_; }
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+
 private:
-    Dimension y_;
-    Alignment align_;
-    Dimension x_;
-    std::string title_;
+  Dimension y_;
+  Alignment align_;
+  Dimension x_;
+  std::string title_;
 };
 
 } // namespace OHOS::Ace

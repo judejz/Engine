@@ -14,9 +14,9 @@
  */
 #include <memory>
 
-#include "gtest/gtest.h"
 #include "core/components_ng/render/adapter/gradient_style_modifier.h"
 #include "core/components_ng/render/adapter/rosen_render_context.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -27,43 +27,43 @@ namespace {
 constexpr double MAX_COLOR_STOP = 100.0;
 }
 
-class GradientStyleModifierTest : public testing::Test {
-};
+class GradientStyleModifierTest : public testing::Test {};
 
 /**
  * @tc.name: gradientPropertyTest007
  * @tc.desc: LinearGradientToJson
  * @tc.type: FUNC
  */
-HWTEST_F(GradientStyleModifierTest, gradientStyleModifierTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create and init Gradient.
-     */
-    Gradient gradient;
-    GradientColor colorBegin;
-    GradientColor colorEnd;
-    colorBegin.SetColor(Color::BLACK);
-    colorBegin.SetDimension(Dimension(0, DimensionUnit::PERCENT));
-    colorEnd.SetColor(Color::RED);
-    colorEnd.SetDimension(Dimension(MAX_COLOR_STOP, DimensionUnit::PERCENT));
-    gradient.AddColor(colorEnd);
-    /**
-     * @tc.steps: step2. create animatable color and color stop .
-     */
-    ColorAnimatableArithmetic colors(gradient);
-    ColorStopAnimatableArithmetic colorStops(gradient);
-    /**
-     * @tc.steps: step3. padding color and color stop .
-     */
-    auto context = RosenRenderContext();
-    auto modifier = std::make_shared<GradientStyleModifier>(AceType::WeakClaim(&context));
-    modifier->SetGradient(gradient);
-    modifier->PaddingColorStops(colorStops);
-    auto outputGradient = modifier->GetGradient();
-    /**
-     * @tc.steps: step4. check data size.
-     */
-    EXPECT_EQ(outputGradient.GetColors().size(), gradient.GetColors().size());
+HWTEST_F(GradientStyleModifierTest, gradientStyleModifierTest001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create and init Gradient.
+   */
+  Gradient gradient;
+  GradientColor colorBegin;
+  GradientColor colorEnd;
+  colorBegin.SetColor(Color::BLACK);
+  colorBegin.SetDimension(Dimension(0, DimensionUnit::PERCENT));
+  colorEnd.SetColor(Color::RED);
+  colorEnd.SetDimension(Dimension(MAX_COLOR_STOP, DimensionUnit::PERCENT));
+  gradient.AddColor(colorEnd);
+  /**
+   * @tc.steps: step2. create animatable color and color stop .
+   */
+  ColorAnimatableArithmetic colors(gradient);
+  ColorStopAnimatableArithmetic colorStops(gradient);
+  /**
+   * @tc.steps: step3. padding color and color stop .
+   */
+  auto context = RosenRenderContext();
+  auto modifier =
+      std::make_shared<GradientStyleModifier>(AceType::WeakClaim(&context));
+  modifier->SetGradient(gradient);
+  modifier->PaddingColorStops(colorStops);
+  auto outputGradient = modifier->GetGradient();
+  /**
+   * @tc.steps: step4. check data size.
+   */
+  EXPECT_EQ(outputGradient.GetColors().size(), gradient.GetColors().size());
 }
 } // namespace OHOS::Ace::NG

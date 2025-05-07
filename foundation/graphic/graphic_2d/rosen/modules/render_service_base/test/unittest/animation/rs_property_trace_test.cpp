@@ -17,8 +17,8 @@
 
 #include <fstream>
 
-#include "property/rs_property_trace.h"
 #include "platform/common/rs_log.h"
+#include "property/rs_property_trace.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -27,21 +27,17 @@ namespace OHOS {
 namespace Rosen {
 class RSPropertyTraceTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
-void RSPropertyTraceTest::SetUpTestCase()
-{
-    system("mount -o remount,rw /");
-    system("mkdir /etc/rosen/");
+void RSPropertyTraceTest::SetUpTestCase() {
+  system("mount -o remount,rw /");
+  system("mkdir /etc/rosen/");
 }
-void RSPropertyTraceTest::TearDownTestCase()
-{
-    system("rm -rf /etc/rosen");
-}
+void RSPropertyTraceTest::TearDownTestCase() { system("rm -rf /etc/rosen"); }
 void RSPropertyTraceTest::SetUp() {}
 void RSPropertyTraceTest::TearDown() {}
 
@@ -50,22 +46,21 @@ void RSPropertyTraceTest::TearDown() {}
  * @tc.desc: Verify the trace
  * @tc.type:FUNC
  */
-HWTEST_F(RSPropertyTraceTest, RSPropertyTraceTest002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSPropertyTraceTest RSPropertyTraceTest002 start";
-    const std::string configStr = R"("ID:all;")";
-    std::ofstream outFile;
-    outFile.open("/etc/rosen/property.config");
-    outFile << configStr.c_str() << std::endl;
-    outFile.close();
+HWTEST_F(RSPropertyTraceTest, RSPropertyTraceTest002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSPropertyTraceTest RSPropertyTraceTest002 start";
+  const std::string configStr = R"("ID:all;")";
+  std::ofstream outFile;
+  outFile.open("/etc/rosen/property.config");
+  outFile << configStr.c_str() << std::endl;
+  outFile.close();
 
-    RSPropertyTrace::GetInstance().RefreshNodeTraceInfo();
-    RSPropertyTrace::GetInstance().RefreshNodeTraceInfo();
+  RSPropertyTrace::GetInstance().RefreshNodeTraceInfo();
+  RSPropertyTrace::GetInstance().RefreshNodeTraceInfo();
 
-    auto rect = std::make_shared<RSObjAbsGeometry>();
-    EXPECT_TRUE(rect != nullptr);
-    RSPropertyTrace::GetInstance().PropertiesDisplayByTrace(1000, rect);
-    GTEST_LOG_(INFO) << "RSPropertyTraceTest RSPropertyTraceTest002 end";
+  auto rect = std::make_shared<RSObjAbsGeometry>();
+  EXPECT_TRUE(rect != nullptr);
+  RSPropertyTrace::GetInstance().PropertiesDisplayByTrace(1000, rect);
+  GTEST_LOG_(INFO) << "RSPropertyTraceTest RSPropertyTraceTest002 end";
 }
 
 /**
@@ -73,22 +68,21 @@ HWTEST_F(RSPropertyTraceTest, RSPropertyTraceTest002, TestSize.Level1)
  * @tc.desc: Verify the trace
  * @tc.type:FUNC
  */
-HWTEST_F(RSPropertyTraceTest, RSPropertyTraceTest003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSPropertyTraceTest RSPropertyTraceTest003 start";
-    const std::string configStr = R"("ID:1000;")";
-    std::ofstream outFile;
-    outFile.open("/etc/rosen/property.config");
-    outFile << configStr.c_str() << std::endl;
-    outFile.close();
+HWTEST_F(RSPropertyTraceTest, RSPropertyTraceTest003, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSPropertyTraceTest RSPropertyTraceTest003 start";
+  const std::string configStr = R"("ID:1000;")";
+  std::ofstream outFile;
+  outFile.open("/etc/rosen/property.config");
+  outFile << configStr.c_str() << std::endl;
+  outFile.close();
 
-    RSPropertyTrace::GetInstance().RefreshNodeTraceInfo();
-    RSPropertyTrace::GetInstance().RefreshNodeTraceInfo();
-    auto rect = std::make_shared<RSObjAbsGeometry>();
-    EXPECT_TRUE(rect != nullptr);
-    RSPropertyTrace::GetInstance().PropertiesDisplayByTrace(1000, rect);
-    RSPropertyTrace::GetInstance().PropertiesDisplayByTrace(1001, rect);
-    GTEST_LOG_(INFO) << "RSPropertyTraceTest RSPropertyTraceTest003 end";
+  RSPropertyTrace::GetInstance().RefreshNodeTraceInfo();
+  RSPropertyTrace::GetInstance().RefreshNodeTraceInfo();
+  auto rect = std::make_shared<RSObjAbsGeometry>();
+  EXPECT_TRUE(rect != nullptr);
+  RSPropertyTrace::GetInstance().PropertiesDisplayByTrace(1000, rect);
+  RSPropertyTrace::GetInstance().PropertiesDisplayByTrace(1001, rect);
+  GTEST_LOG_(INFO) << "RSPropertyTraceTest RSPropertyTraceTest003 end";
 }
 
 /**
@@ -96,17 +90,16 @@ HWTEST_F(RSPropertyTraceTest, RSPropertyTraceTest003, TestSize.Level1)
  * @tc.desc: Verify the trace
  * @tc.type:FUNC
  */
-HWTEST_F(RSPropertyTraceTest, RSPropertyTraceTest004, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSPropertyTraceTest RSPropertyTraceTest004 start";
-    const std::string configStr = R"("id:1000;")";
-    std::ofstream outFile;
-    outFile.open("/etc/rosen/property.config");
-    outFile << configStr.c_str() << std::endl;
-    outFile.close();
+HWTEST_F(RSPropertyTraceTest, RSPropertyTraceTest004, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSPropertyTraceTest RSPropertyTraceTest004 start";
+  const std::string configStr = R"("id:1000;")";
+  std::ofstream outFile;
+  outFile.open("/etc/rosen/property.config");
+  outFile << configStr.c_str() << std::endl;
+  outFile.close();
 
-    RSPropertyTrace::GetInstance().RefreshNodeTraceInfo();
-    GTEST_LOG_(INFO) << "RSPropertyTraceTest RSPropertyTraceTest004 end";
+  RSPropertyTrace::GetInstance().RefreshNodeTraceInfo();
+  GTEST_LOG_(INFO) << "RSPropertyTraceTest RSPropertyTraceTest004 end";
 }
 
 /**
@@ -114,17 +107,16 @@ HWTEST_F(RSPropertyTraceTest, RSPropertyTraceTest004, TestSize.Level1)
  * @tc.desc: Verify the trace
  * @tc.type:FUNC
  */
-HWTEST_F(RSPropertyTraceTest, RSPropertyTraceTest005, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSPropertyTraceTest RSPropertyTraceTest005 start";
-    const std::string configStr = R"(":1000;")";
-    std::ofstream outFile;
-    outFile.open("/etc/rosen/property.config");
-    outFile << configStr.c_str() << std::endl;
-    outFile.close();
+HWTEST_F(RSPropertyTraceTest, RSPropertyTraceTest005, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSPropertyTraceTest RSPropertyTraceTest005 start";
+  const std::string configStr = R"(":1000;")";
+  std::ofstream outFile;
+  outFile.open("/etc/rosen/property.config");
+  outFile << configStr.c_str() << std::endl;
+  outFile.close();
 
-    RSPropertyTrace::GetInstance().RefreshNodeTraceInfo();
-    GTEST_LOG_(INFO) << "RSPropertyTraceTest RSPropertyTraceTest005 end";
+  RSPropertyTrace::GetInstance().RefreshNodeTraceInfo();
+  GTEST_LOG_(INFO) << "RSPropertyTraceTest RSPropertyTraceTest005 end";
 }
 
 /**
@@ -132,17 +124,16 @@ HWTEST_F(RSPropertyTraceTest, RSPropertyTraceTest005, TestSize.Level1)
  * @tc.desc: Verify the trace
  * @tc.type:FUNC
  */
-HWTEST_F(RSPropertyTraceTest, RSPropertyTraceTest006, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSPropertyTraceTest RSPropertyTraceTest006 start";
-    const std::string configStr = R"(";")";
-    std::ofstream outFile;
-    outFile.open("/etc/rosen/property.config");
-    outFile << configStr.c_str() << std::endl;
-    outFile.close();
+HWTEST_F(RSPropertyTraceTest, RSPropertyTraceTest006, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSPropertyTraceTest RSPropertyTraceTest006 start";
+  const std::string configStr = R"(";")";
+  std::ofstream outFile;
+  outFile.open("/etc/rosen/property.config");
+  outFile << configStr.c_str() << std::endl;
+  outFile.close();
 
-    RSPropertyTrace::GetInstance().RefreshNodeTraceInfo();
-    GTEST_LOG_(INFO) << "RSPropertyTraceTest RSPropertyTraceTest006 end";
+  RSPropertyTrace::GetInstance().RefreshNodeTraceInfo();
+  GTEST_LOG_(INFO) << "RSPropertyTraceTest RSPropertyTraceTest006 end";
 }
 
 } // namespace Rosen

@@ -24,25 +24,24 @@ namespace OHOS::Ace {
 
 // Progress element implementation
 class ProgressElement : public RenderElement {
-    DECLARE_ACE_TYPE(ProgressElement, RenderElement);
+  DECLARE_ACE_TYPE(ProgressElement, RenderElement);
 
 public:
-    void Update() override
-    {
-        customComponent_ = component_;
-        RenderElement::Update();
-    }
+  void Update() override {
+    customComponent_ = component_;
+    RenderElement::Update();
+  }
 
-    bool CanUpdate(const RefPtr<Component>& newComponent) override
-    {
-        if (Container::IsCurrentUsePartialUpdate()) {
-            return Element::CanUpdate(newComponent);
-        }
-        return (newComponent == customComponent_) && Element::CanUpdate(newComponent);
+  bool CanUpdate(const RefPtr<Component> &newComponent) override {
+    if (Container::IsCurrentUsePartialUpdate()) {
+      return Element::CanUpdate(newComponent);
     }
+    return (newComponent == customComponent_) &&
+           Element::CanUpdate(newComponent);
+  }
 
 private:
-    WeakPtr<Component> customComponent_;
+  WeakPtr<Component> customComponent_;
 };
 
 } // namespace OHOS::Ace

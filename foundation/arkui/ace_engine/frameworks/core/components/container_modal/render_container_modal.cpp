@@ -27,103 +27,101 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> RenderContainerModal::Create()
-{
-    return AceType::MakeRefPtr<RenderContainerModal>();
+RefPtr<RenderNode> RenderContainerModal::Create() {
+  return AceType::MakeRefPtr<RenderContainerModal>();
 }
 
-void RenderContainerModal::UpdateStyle(const RefPtr<Component>& component) const
-{
-    auto containerModal = AceType::DynamicCast<ContainerModalComponent>(component);
-    if (!containerModal) {
-        return;
-    }
-    auto themeManager = GetThemeManager();
-    if (!themeManager) {
-        LOGE("get theme manager failed");
-        return;
-    }
-    auto themeConstants = themeManager->GetThemeConstants();
-    if (!themeConstants) {
-        LOGE("get theme constants failed");
-        return;
-    }
-    auto context = GetContext().Upgrade();
-    if (!context) {
-        LOGE("get pipeline context failed");
-        return;
-    }
-    auto labelId = context->GetWindowManager()->GetAppLabelId();
-    auto appLabelComponent = containerModal->GetTitleLabel();
-    if (appLabelComponent && labelId != 0) {
-        auto appLabel = themeConstants->GetString(labelId);
-        appLabelComponent->SetData(appLabel);
-    }
+void RenderContainerModal::UpdateStyle(
+    const RefPtr<Component> &component) const {
+  auto containerModal =
+      AceType::DynamicCast<ContainerModalComponent>(component);
+  if (!containerModal) {
+    return;
+  }
+  auto themeManager = GetThemeManager();
+  if (!themeManager) {
+    LOGE("get theme manager failed");
+    return;
+  }
+  auto themeConstants = themeManager->GetThemeConstants();
+  if (!themeConstants) {
+    LOGE("get theme constants failed");
+    return;
+  }
+  auto context = GetContext().Upgrade();
+  if (!context) {
+    LOGE("get pipeline context failed");
+    return;
+  }
+  auto labelId = context->GetWindowManager()->GetAppLabelId();
+  auto appLabelComponent = containerModal->GetTitleLabel();
+  if (appLabelComponent && labelId != 0) {
+    auto appLabel = themeConstants->GetString(labelId);
+    appLabelComponent->SetData(appLabel);
+  }
 
-    auto iconId = context->GetWindowManager()->GetAppIconId();
-    auto appIconComponent = containerModal->GetTitleIcon();
-    if (appIconComponent && iconId != 0) {
-        auto appIconSrc = themeConstants->GetMediaPath(iconId);
-        appIconComponent->SetSrc(appIconSrc);
-    }
+  auto iconId = context->GetWindowManager()->GetAppIconId();
+  auto appIconComponent = containerModal->GetTitleIcon();
+  if (appIconComponent && iconId != 0) {
+    auto appIconSrc = themeConstants->GetMediaPath(iconId);
+    appIconComponent->SetSrc(appIconSrc);
+  }
 }
 
-void RenderContainerModal::Update(const RefPtr<Component>& component)
-{
-    auto containerModal = AceType::DynamicCast<ContainerModalComponent>(component);
-    if (!containerModal) {
-        LOGE("containerModal update with nullptr");
-        EventReport::SendRenderException(RenderExcepType::RENDER_COMPONENT_ERR);
-        return;
-    }
-    UpdateStyle(component);
-    MarkNeedLayout();
+void RenderContainerModal::Update(const RefPtr<Component> &component) {
+  auto containerModal =
+      AceType::DynamicCast<ContainerModalComponent>(component);
+  if (!containerModal) {
+    LOGE("containerModal update with nullptr");
+    EventReport::SendRenderException(RenderExcepType::RENDER_COMPONENT_ERR);
+    return;
+  }
+  UpdateStyle(component);
+  MarkNeedLayout();
 }
 
-bool RenderContainerModal::ParseRequiredRenderNodes()
-{
-    auto containerBox = AceType::DynamicCast<RenderBox>(GetFirstChild());
-    if (!containerBox) {
-        LOGE("Container box render node is null!");
-        return false;
-    }
-    containerBox_ = AceType::WeakClaim(AceType::RawPtr(containerBox));
-    return true;
+bool RenderContainerModal::ParseRequiredRenderNodes() {
+  auto containerBox = AceType::DynamicCast<RenderBox>(GetFirstChild());
+  if (!containerBox) {
+    LOGE("Container box render node is null!");
+    return false;
+  }
+  containerBox_ = AceType::WeakClaim(AceType::RawPtr(containerBox));
+  return true;
 }
 
-void RenderContainerModal::PerformLayout()
-{
-    // Only 2 children are allowed in RenderContainerModal
-    if (GetChildren().empty()) {
-        LOGE("Children size wrong in container modal");
-        return;
-    }
-    ParseRequiredRenderNodes();
+void RenderContainerModal::PerformLayout() {
+  // Only 2 children are allowed in RenderContainerModal
+  if (GetChildren().empty()) {
+    LOGE("Children size wrong in container modal");
+    return;
+  }
+  ParseRequiredRenderNodes();
 
-    // ContainerModalComponent's size is as large as the root's.
-    auto maxSize = GetLayoutParam().GetMaxSize();
-    auto columnInfo = GridSystemManager::GetInstance().GetInfoByType(GridColumnType::PANEL);
-    columnInfo->GetParent()->BuildColumnWidth();
-    SetLayoutSize(maxSize);
+  // ContainerModalComponent's size is as large as the root's.
+  auto maxSize = GetLayoutParam().GetMaxSize();
+  auto columnInfo =
+      GridSystemManager::GetInstance().GetInfoByType(GridColumnType::PANEL);
+  columnInfo->GetParent()->BuildColumnWidth();
+  SetLayoutSize(maxSize);
 
-    ContainerBoxLayout();
+  ContainerBoxLayout();
 }
 
-void RenderContainerModal::ContainerBoxLayout()
-{
-    auto maxSize = GetLayoutParam().GetMaxSize();
-    // layout container box
-    auto containerBox = containerBox_.Upgrade();
-    if (!containerBox) {
-        LOGE("Container box render node is null, layout failed.");
-        return;
-    }
+void RenderContainerModal::ContainerBoxLayout() {
+  auto maxSize = GetLayoutParam().GetMaxSize();
+  // layout container box
+  auto containerBox = containerBox_.Upgrade();
+  if (!containerBox) {
+    LOGE("Container box render node is null, layout failed.");
+    return;
+  }
 
-    LayoutParam containerLayoutParam;
-    containerLayoutParam.SetMinSize(Size());
-    containerLayoutParam.SetMaxSize(Size(maxSize.Width(), maxSize.Height()));
-    containerBox->Layout(containerLayoutParam);
-    containerBox->SetPosition(Offset(0.0, 0.0));
+  LayoutParam containerLayoutParam;
+  containerLayoutParam.SetMinSize(Size());
+  containerLayoutParam.SetMaxSize(Size(maxSize.Width(), maxSize.Height()));
+  containerBox->Layout(containerLayoutParam);
+  containerBox->SetPosition(Offset(0.0, 0.0));
 }
 
 } // namespace OHOS::Ace

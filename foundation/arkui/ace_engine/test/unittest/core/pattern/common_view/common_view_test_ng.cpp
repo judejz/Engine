@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/common_view/common_view_model_ng.h"
 #include "core/components_ng/pattern/common_view/common_view_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -27,8 +27,8 @@ namespace {} // namespace
 
 class CommonViewTestNg : public testing::Test {
 public:
-    static void SetUpTestSuite() {};
-    static void TearDownTestSuite() {};
+  static void SetUpTestSuite(){};
+  static void TearDownTestSuite(){};
 };
 
 /**
@@ -36,14 +36,14 @@ public:
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(CommonViewTestNg, CommonViewTest001, TestSize.Level1)
-{
-    CommonViewModelNG view;
-    view.Create(false);
-    auto blankNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_FALSE(blankNode == nullptr);
-    EXPECT_EQ(blankNode->GetTag(), V2::COMMON_VIEW_ETS_TAG);
-    EXPECT_EQ(blankNode->IsAtomicNode(), false);
+HWTEST_F(CommonViewTestNg, CommonViewTest001, TestSize.Level1) {
+  CommonViewModelNG view;
+  view.Create(false);
+  auto blankNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_FALSE(blankNode == nullptr);
+  EXPECT_EQ(blankNode->GetTag(), V2::COMMON_VIEW_ETS_TAG);
+  EXPECT_EQ(blankNode->IsAtomicNode(), false);
 }
 
 } // namespace OHOS::Ace::NG

@@ -22,12 +22,12 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface BridgeTaskQueueHandler : NSObject
-@property(nonatomic, strong) BridgeTaskQueue* outputTaskQueue;
-@property(nonatomic, strong) BridgeTaskQueue* inputTaskQueue;
-@property (nonatomic, assign) BOOL isUseTaskQueue;
-@property (nonatomic, assign) BOOL isSerial;
+@property(nonatomic, strong) BridgeTaskQueue *outputTaskQueue;
+@property(nonatomic, strong) BridgeTaskQueue *inputTaskQueue;
+@property(nonatomic, assign) BOOL isUseTaskQueue;
+@property(nonatomic, assign) BOOL isSerial;
 
-- (void)dispatchTaskInfo:(BridgeTaskInfo*)taskInfo;
+- (void)dispatchTaskInfo:(BridgeTaskInfo *)taskInfo;
 @end
 
 NS_ASSUME_NONNULL_END

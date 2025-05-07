@@ -22,13 +22,13 @@
 namespace OHOS::Ace {
 
 class ToolBarElement : public ComponentGroupElement, public FocusGroup {
-    DECLARE_ACE_TYPE(ToolBarElement, ComponentGroupElement, FocusGroup);
+  DECLARE_ACE_TYPE(ToolBarElement, ComponentGroupElement, FocusGroup);
 
 public:
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override
-    {
-        return GoToNextFocus(reverse, rect);
-    }
+  bool RequestNextFocus(bool vertical, bool reverse,
+                        const Rect &rect) override {
+    return GoToNextFocus(reverse, rect);
+  }
 };
 
 } // namespace OHOS::Ace

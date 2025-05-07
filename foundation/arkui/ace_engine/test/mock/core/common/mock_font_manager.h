@@ -22,12 +22,12 @@
 
 namespace OHOS::Ace {
 class MockFontManager : public FontManager {
-    DECLARE_ACE_TYPE(MockFontManager, FontManager);
+  DECLARE_ACE_TYPE(MockFontManager, FontManager);
 
 public:
-    MOCK_METHOD0(VaryFontCollectionWithFontWeightScale, void());
-    MOCK_METHOD0(VaryFontCollectionWithFontWeightScaleNG, void());
-    MOCK_METHOD0(LoadSystemFont, void());
+  MOCK_METHOD0(VaryFontCollectionWithFontWeightScale, void());
+  MOCK_METHOD0(VaryFontCollectionWithFontWeightScaleNG, void());
+  MOCK_METHOD0(LoadSystemFont, void());
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_TEST_MOCK_CORE_COMMON_MOCK_FONT_MANAGER_H

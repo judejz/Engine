@@ -26,48 +26,48 @@
 namespace OHOS::Ace {
 
 class RosenRenderSlider final : public RenderSlider {
-    DECLARE_ACE_TYPE(RosenRenderSlider, RenderSlider);
+  DECLARE_ACE_TYPE(RosenRenderSlider, RenderSlider);
 
 public:
-    RosenRenderSlider() = default;
-    ~RosenRenderSlider() override = default;
+  RosenRenderSlider() = default;
+  ~RosenRenderSlider() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void OnMouseHoverEnterTest() override;
-    void OnMouseHoverExitTest() override;
-    void PaintTrackFocus(RenderContext& context, const Offset& offset);
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void OnMouseHoverEnterTest() override;
+  void OnMouseHoverExitTest() override;
+  void PaintTrackFocus(RenderContext &context, const Offset &offset);
 
-    RefPtr<RenderBlock> GetRenderBlock()
-    {
-        return AceType::DynamicCast<RenderBlock>(block_);
-    }
+  RefPtr<RenderBlock> GetRenderBlock() {
+    return AceType::DynamicCast<RenderBlock>(block_);
+  }
 
-    RefPtr<RenderTrack> GetRenderTrack()
-    {
-        return AceType::DynamicCast<RenderTrack>(track_);
-    }
+  RefPtr<RenderTrack> GetRenderTrack() {
+    return AceType::DynamicCast<RenderTrack>(track_);
+  }
 
 private:
-    void AddTipChild();
-    void ProcessBlock(const Offset& currentPosition);
-    void ProcessTrack(const Offset& currentPosition);
-    void SetTipPosition(double blockOffset);
-    void StartHoverAnimation(RefPtr<Animator> controller, RefPtr<KeyframeAnimation<Color>>& colorAnimation);
-    void ResetController(RefPtr<Animator>& controller);
-    void CreateColorAnimation(
-        RefPtr<KeyframeAnimation<Color>>& colorAnimation, const Color& beginValue, const Color& endValue, bool hover);
+  void AddTipChild();
+  void ProcessBlock(const Offset &currentPosition);
+  void ProcessTrack(const Offset &currentPosition);
+  void SetTipPosition(double blockOffset);
+  void StartHoverAnimation(RefPtr<Animator> controller,
+                           RefPtr<KeyframeAnimation<Color>> &colorAnimation);
+  void ResetController(RefPtr<Animator> &controller);
+  void CreateColorAnimation(RefPtr<KeyframeAnimation<Color>> &colorAnimation,
+                            const Color &beginValue, const Color &endValue,
+                            bool hover);
 
-    RefPtr<Animator> controllerEnter_;
-    RefPtr<Animator> controllerExit_;
-    RefPtr<KeyframeAnimation<Color>> colorAnimationEnter_;
-    RefPtr<KeyframeAnimation<Color>> colorAnimationExit_;
-    bool initialUpdate_ = true;
+  RefPtr<Animator> controllerEnter_;
+  RefPtr<Animator> controllerExit_;
+  RefPtr<KeyframeAnimation<Color>> colorAnimationEnter_;
+  RefPtr<KeyframeAnimation<Color>> colorAnimationExit_;
+  bool initialUpdate_ = true;
 
-    RefPtr<Decoration> backDecoration_;
-    Color hoverColorBegin_ = Color::TRANSPARENT;
-    Color hoverColor_ = Color::TRANSPARENT;
+  RefPtr<Decoration> backDecoration_;
+  Color hoverColorBegin_ = Color::TRANSPARENT;
+  Color hoverColor_ = Color::TRANSPARENT;
 };
 
 } // namespace OHOS::Ace

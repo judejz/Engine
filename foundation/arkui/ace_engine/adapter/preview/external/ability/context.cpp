@@ -33,28 +33,29 @@ constexpr char DELIMITER[] = "/";
 #endif
 } // namespace
 
-RefPtr<Context> Context::CreateContext(bool isStage, const std::string& rootDir)
-{
-    std::string filename = rootDir + DELIMITER + (isStage ? MODULE_JSON : CONFIG_JSON);
-    std::string contents;
-    std::ostringstream formatMessage;
-    std::ifstream fin(filename, std::ios::in);
-    if (!fin) {
-        LOGW("Unable to open input file: %{public}s", filename.c_str());
-        return nullptr;
-    }
-    while (fin >> contents) {
-        formatMessage << contents;
-    }
-    contents = formatMessage.str();
-    fin.close();
-    RefPtr<Context> context;
-    if (isStage) {
-        context = AceType::MakeRefPtr<StageContext>();
-    } else {
-        context = AceType::MakeRefPtr<FaContext>();
-    }
-    context->Parse(contents);
-    return context;
+RefPtr<Context> Context::CreateContext(bool isStage,
+                                       const std::string &rootDir) {
+  std::string filename =
+      rootDir + DELIMITER + (isStage ? MODULE_JSON : CONFIG_JSON);
+  std::string contents;
+  std::ostringstream formatMessage;
+  std::ifstream fin(filename, std::ios::in);
+  if (!fin) {
+    LOGW("Unable to open input file: %{public}s", filename.c_str());
+    return nullptr;
+  }
+  while (fin >> contents) {
+    formatMessage << contents;
+  }
+  contents = formatMessage.str();
+  fin.close();
+  RefPtr<Context> context;
+  if (isStage) {
+    context = AceType::MakeRefPtr<StageContext>();
+  } else {
+    context = AceType::MakeRefPtr<FaContext>();
+  }
+  context->Parse(contents);
+  return context;
 }
 } // namespace OHOS::Ace

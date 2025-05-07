@@ -16,13 +16,14 @@
 #ifndef OHOS_ACE_FRAMEWORK_CJ_VIEW_CONTEXT_H
 #define OHOS_ACE_FRAMEWORK_CJ_VIEW_CONTEXT_H
 
-#include "cj_common_ffi.h"
 #include "cj_animate_param_ffi.h"
+#include "cj_common_ffi.h"
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkViewContextAnimation(NativeOptionAnimateParam animateOptParam);
-CJ_EXPORT void FfiOHOSAceFrameworkViewContextAnimationTo(NativeAnimateParam animateParam, void (*callback)(),
-                                                         bool isImmediately);
+CJ_EXPORT void FfiOHOSAceFrameworkViewContextAnimation(
+    NativeOptionAnimateParam animateOptParam);
+CJ_EXPORT void FfiOHOSAceFrameworkViewContextAnimationTo(
+    NativeAnimateParam animateParam, void (*callback)(), bool isImmediately);
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_VIEW_CONTEXT_H

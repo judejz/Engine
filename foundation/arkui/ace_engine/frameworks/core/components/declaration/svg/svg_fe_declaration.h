@@ -20,154 +20,158 @@
 
 namespace OHOS::Ace {
 
-enum class ColorInterpolationType {
-    LINEAR_RGB,
-    SRGB,
-    AUTO
-};
+enum class ColorInterpolationType { LINEAR_RGB, SRGB, AUTO };
 
 enum class FeInType {
-    SOURCE_GRAPHIC,
-    SOURCE_ALPHA,
-    BACKGROUND_IMAGE,
-    BACKGROUND_ALPHA,
-    FILL_PAINT,
-    STROKE_PAINT,
-    PRIMITIVE
+  SOURCE_GRAPHIC,
+  SOURCE_ALPHA,
+  BACKGROUND_IMAGE,
+  BACKGROUND_ALPHA,
+  FILL_PAINT,
+  STROKE_PAINT,
+  PRIMITIVE
 };
 
 struct FeIn {
-    FeInType in = FeInType::PRIMITIVE;
-    std::string id;
+  FeInType in = FeInType::PRIMITIVE;
+  std::string id;
 };
 
 struct SvgFeAttribute : SvgBaseAttribute {
-    Dimension x = Dimension(0.0, DimensionUnit::PERCENT);
-    Dimension y = Dimension(0.0, DimensionUnit::PERCENT);
-    Dimension height = Dimension(1.0, DimensionUnit::PERCENT);
-    Dimension width = Dimension(1.0, DimensionUnit::PERCENT);
-    std::string result;
-    FeIn in;
-    ColorInterpolationType colorInterpolationType = ColorInterpolationType::SRGB;
+  Dimension x = Dimension(0.0, DimensionUnit::PERCENT);
+  Dimension y = Dimension(0.0, DimensionUnit::PERCENT);
+  Dimension height = Dimension(1.0, DimensionUnit::PERCENT);
+  Dimension width = Dimension(1.0, DimensionUnit::PERCENT);
+  std::string result;
+  FeIn in;
+  ColorInterpolationType colorInterpolationType = ColorInterpolationType::SRGB;
 };
 
 class SvgFeDeclaration : public SvgBaseDeclaration {
-    DECLARE_ACE_TYPE(SvgFeDeclaration, SvgBaseDeclaration);
+  DECLARE_ACE_TYPE(SvgFeDeclaration, SvgBaseDeclaration);
 
 public:
-    SvgFeDeclaration() = default;
-    ~SvgFeDeclaration() override = default;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
+  SvgFeDeclaration() = default;
+  ~SvgFeDeclaration() override = default;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
 
-    void SetX(const Dimension& x)
-    {
-        auto& attribute = MaybeResetAttribute<SvgFeAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.x = x;
+  void SetX(const Dimension &x) {
+    auto &attribute =
+        MaybeResetAttribute<SvgFeAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.x = x;
+  }
+
+  Dimension &GetX() const {
+    auto &attribute = static_cast<SvgFeAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.x;
+  }
+
+  void SetY(const Dimension &y) {
+    auto &attribute =
+        MaybeResetAttribute<SvgFeAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.y = y;
+  }
+
+  Dimension &GetY() const {
+    auto &attribute = static_cast<SvgFeAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.y;
+  }
+
+  void SetHeight(const Dimension &height) {
+    auto &attribute =
+        MaybeResetAttribute<SvgFeAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.height = height;
+  }
+
+  Dimension &GetHeight() const {
+    auto &attribute = static_cast<SvgFeAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.height;
+  }
+
+  void SetWidth(const Dimension &width) {
+    auto &attribute =
+        MaybeResetAttribute<SvgFeAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.width = width;
+  }
+
+  Dimension &GetWidth() const {
+    auto &attribute = static_cast<SvgFeAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.width;
+  }
+
+  void SetResult(const std::string &result) {
+    auto &attribute = static_cast<SvgFeAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    attribute.result = result;
+  }
+
+  const std::string &GetResult() const {
+    auto &attribute = static_cast<SvgFeAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.result;
+  }
+
+  void SetIn(const std::string &in) {
+    static const LinearMapNode<FeInType> IN_TABLE[] = {
+        {"BackgroundAlpha", FeInType::BACKGROUND_ALPHA},
+        {"BackgroundImage", FeInType::BACKGROUND_IMAGE},
+        {"FillPaint", FeInType::FILL_PAINT},
+        {"SourceAlpha", FeInType::SOURCE_ALPHA},
+        {"SourceGraphic", FeInType::SOURCE_GRAPHIC},
+        {"StrokePaint", FeInType::STROKE_PAINT},
+    };
+    int64_t inIndex =
+        BinarySearchFindIndex(IN_TABLE, ArraySize(IN_TABLE), in.c_str());
+    auto &attribute =
+        MaybeResetAttribute<SvgFeAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    if (inIndex != -1) {
+      attribute.in.in = IN_TABLE[inIndex].value;
+    } else {
+      attribute.in.id = in;
     }
+  }
 
-    Dimension& GetX() const
-    {
-        auto& attribute = static_cast<SvgFeAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.x;
-    }
+  const FeIn &GetIn() const {
+    auto &attribute = static_cast<SvgFeAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.in;
+  }
 
-    void SetY(const Dimension& y)
-    {
-        auto& attribute = MaybeResetAttribute<SvgFeAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.y = y;
-    }
-
-    Dimension& GetY() const
-    {
-        auto& attribute = static_cast<SvgFeAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.y;
-    }
-
-    void SetHeight(const Dimension& height)
-    {
-        auto& attribute = MaybeResetAttribute<SvgFeAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.height = height;
-    }
-
-    Dimension& GetHeight() const
-    {
-        auto& attribute = static_cast<SvgFeAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.height;
-    }
-
-    void SetWidth(const Dimension& width)
-    {
-        auto& attribute = MaybeResetAttribute<SvgFeAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.width = width;
-    }
-
-    Dimension& GetWidth() const
-    {
-        auto& attribute = static_cast<SvgFeAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.width;
-    }
-
-    void SetResult(const std::string& result)
-    {
-        auto& attribute = static_cast<SvgFeAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        attribute.result = result;
-    }
-
-    const std::string& GetResult() const
-    {
-        auto& attribute = static_cast<SvgFeAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.result;
-    }
-
-    void SetIn(const std::string& in)
-    {
-        static const LinearMapNode<FeInType> IN_TABLE[] = {
-            { "BackgroundAlpha", FeInType::BACKGROUND_ALPHA },
-            { "BackgroundImage", FeInType::BACKGROUND_IMAGE },
-            { "FillPaint", FeInType::FILL_PAINT },
-            { "SourceAlpha", FeInType::SOURCE_ALPHA },
-            { "SourceGraphic", FeInType::SOURCE_GRAPHIC },
-            { "StrokePaint", FeInType::STROKE_PAINT },
+  void SetColorInterpolationType(const std::string &colorInterpolationType) {
+    static const LinearMapNode<ColorInterpolationType>
+        COLOR_INTERPOLATION_TYPE_TABLE[] = {
+            {"auto", ColorInterpolationType::AUTO},
+            {"linearRGB", ColorInterpolationType::LINEAR_RGB},
+            {"sRGB", ColorInterpolationType::SRGB},
         };
-        int64_t inIndex = BinarySearchFindIndex(IN_TABLE, ArraySize(IN_TABLE), in.c_str());
-        auto& attribute = MaybeResetAttribute<SvgFeAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        if (inIndex != -1) {
-            attribute.in.in = IN_TABLE[inIndex].value;
-        } else {
-            attribute.in.id = in;
-        }
+    int64_t inIndex =
+        BinarySearchFindIndex(COLOR_INTERPOLATION_TYPE_TABLE,
+                              ArraySize(COLOR_INTERPOLATION_TYPE_TABLE),
+                              colorInterpolationType.c_str());
+    if (inIndex != -1) {
+      auto &attribute =
+          MaybeResetAttribute<SvgFeAttribute>(AttributeTag::SPECIALIZED_ATTR);
+      attribute.colorInterpolationType =
+          COLOR_INTERPOLATION_TYPE_TABLE[inIndex].value;
     }
+  }
 
-    const FeIn& GetIn() const
-    {
-        auto& attribute = static_cast<SvgFeAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.in;
-    }
-
-    void SetColorInterpolationType(const std::string& colorInterpolationType)
-    {
-        static const LinearMapNode<ColorInterpolationType> COLOR_INTERPOLATION_TYPE_TABLE[] = {
-            { "auto", ColorInterpolationType::AUTO },
-            { "linearRGB", ColorInterpolationType::LINEAR_RGB },
-            { "sRGB", ColorInterpolationType::SRGB },
-        };
-        int64_t inIndex = BinarySearchFindIndex(
-            COLOR_INTERPOLATION_TYPE_TABLE, ArraySize(COLOR_INTERPOLATION_TYPE_TABLE), colorInterpolationType.c_str());
-        if (inIndex != -1) {
-            auto& attribute = MaybeResetAttribute<SvgFeAttribute>(AttributeTag::SPECIALIZED_ATTR);
-            attribute.colorInterpolationType = COLOR_INTERPOLATION_TYPE_TABLE[inIndex].value;
-        }
-    }
-
-    const ColorInterpolationType& GetColorInterpolationType() const
-    {
-        auto& attribute = static_cast<SvgFeAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.colorInterpolationType;
-    }
+  const ColorInterpolationType &GetColorInterpolationType() const {
+    auto &attribute = static_cast<SvgFeAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.colorInterpolationType;
+  }
 
 protected:
-    virtual bool SetSpecializedValue(const std::pair<std::string, std::string>& attr);
+  virtual bool
+  SetSpecializedValue(const std::pair<std::string, std::string> &attr);
 };
 
 } // namespace OHOS::Ace

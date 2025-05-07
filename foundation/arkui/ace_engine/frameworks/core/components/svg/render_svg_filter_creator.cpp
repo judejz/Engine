@@ -16,16 +16,15 @@
 #include "rosen_render_svg_filter.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderSvgFilter::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderSvgFilter::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderSvgFilter>();
+    return AceType::MakeRefPtr<RosenRenderSvgFilter>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

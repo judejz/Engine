@@ -26,53 +26,37 @@
 namespace OHOS::Ace {
 
 class RenderSvgTextPath : public RenderSvgBase {
-    DECLARE_ACE_TYPE(RenderSvgTextPath, RenderSvgBase)
+  DECLARE_ACE_TYPE(RenderSvgTextPath, RenderSvgBase)
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    bool PrepareSelfAnimation(const RefPtr<SvgAnimate>& svgAnimate) override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  bool PrepareSelfAnimation(const RefPtr<SvgAnimate> &svgAnimate) override;
 
-    const std::string& GetTextData() const
-    {
-        return textData_;
-    }
+  const std::string &GetTextData() const { return textData_; }
 
-    void SetTextData(const std::string& textData)
-    {
-        textData_ = textData;
-    }
+  void SetTextData(const std::string &textData) { textData_ = textData; }
 
-    const std::string& GetPath() const
-    {
-        return path_;
-    }
+  const std::string &GetPath() const { return path_; }
 
-    void SetPath(const std::string& path)
-    {
-        path_ = path;
-    }
+  void SetPath(const std::string &path) { path_ = path; }
 
-    void SetStartOffset(const Dimension& startOffset)
-    {
-        startOffset_ = startOffset;
-    }
+  void SetStartOffset(const Dimension &startOffset) {
+    startOffset_ = startOffset;
+  }
 
-    const Dimension& GetStartOffset() const
-    {
-        return startOffset_;
-    }
+  const Dimension &GetStartOffset() const { return startOffset_; }
 
 protected:
-    Dimension startOffset_ = Dimension(0.0);
-    std::string path_;
-    std::string textData_;
+  Dimension startOffset_ = Dimension(0.0);
+  std::string path_;
+  std::string textData_;
 
 private:
-    void PrepareAnimations(const RefPtr<Component>& component);
-    bool SetProperty(const std::string& attrName, const Dimension& value);
-    bool GetProperty(const std::string& attrName, Dimension& dimension) const;
+  void PrepareAnimations(const RefPtr<Component> &component);
+  bool SetProperty(const std::string &attrName, const Dimension &value);
+  bool GetProperty(const std::string &attrName, Dimension &dimension) const;
 };
 
 } // namespace OHOS::Ace

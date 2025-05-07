@@ -30,19 +30,18 @@ namespace Rosen {
 namespace Drawing {
 class CameraTest {
 public:
-    using TestFunc = std::function<void(Canvas&, uint32_t, uint32_t)>;
-    inline static CameraTest& GetInstance()
-    {
-        static CameraTest cameraTestCase;
-        return cameraTestCase;
-    }
+  using TestFunc = std::function<void(Canvas &, uint32_t, uint32_t)>;
+  inline static CameraTest &GetInstance() {
+    static CameraTest cameraTestCase;
+    return cameraTestCase;
+  }
 
-    static void TestCamera(Canvas& canvas, uint32_t width, uint32_t height);
-    std::vector<TestFunc> CameraTestCase();
+  static void TestCamera(Canvas &canvas, uint32_t width, uint32_t height);
+  std::vector<TestFunc> CameraTestCase();
 
 private:
-    CameraTest() = default;
-    virtual ~CameraTest() = default;
+  CameraTest() = default;
+  virtual ~CameraTest() = default;
 };
 } // namespace Drawing
 } // namespace Rosen

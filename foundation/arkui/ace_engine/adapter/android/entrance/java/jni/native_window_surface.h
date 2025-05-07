@@ -26,10 +26,9 @@ namespace OHOS::Ace {
 
 class ACE_EXPORT NativeWindowFromSurface {
 public:
-    static ANativeWindow* GetWindow(JNIEnv* env, jobject jsurface)
-    {
-        return ANativeWindow_fromSurface(env, jsurface);
-    }
+  static ANativeWindow *GetWindow(JNIEnv *env, jobject jsurface) {
+    return ANativeWindow_fromSurface(env, jsurface);
+  }
 };
 
 } // namespace OHOS::Ace

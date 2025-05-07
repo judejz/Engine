@@ -25,12 +25,14 @@ namespace OHOS {
 namespace NetManagerStandard {
 class INetFactoryResetCallback : public IRemoteBroker {
 public:
-    virtual ~INetFactoryResetCallback() = default;
-public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetManagerStandard.INetFactoryResetCallback");
+  virtual ~INetFactoryResetCallback() = default;
 
 public:
-    virtual int32_t OnNetFactoryReset() = 0;
+  DECLARE_INTERFACE_DESCRIPTOR(
+      u"OHOS.NetManagerStandard.INetFactoryResetCallback");
+
+public:
+  virtual int32_t OnNetFactoryReset() = 0;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

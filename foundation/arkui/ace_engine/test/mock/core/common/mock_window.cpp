@@ -16,15 +16,16 @@
 #include "core/common/window.h"
 
 namespace OHOS::Ace {
-Window::Window(std::unique_ptr<PlatformWindow> platformWindow) : platformWindow_(std::move(platformWindow)) {}
+Window::Window(std::unique_ptr<PlatformWindow> platformWindow)
+    : platformWindow_(std::move(platformWindow)) {}
 
 void Window::OnVsync(uint64_t nanoTimestamp, uint32_t frameCount) {}
 
 void Window::RequestFrame() {}
 
-void Window::SetRootRenderNode(const RefPtr<RenderNode>& root) {}
+void Window::SetRootRenderNode(const RefPtr<RenderNode> &root) {}
 
-void Window::SetVsyncCallback(AceVsyncCallback&& callback) {}
+void Window::SetVsyncCallback(AceVsyncCallback &&callback) {}
 
 void Window::SetUiDvsyncSwitch(bool dvsyncSwitch) {}
 } // namespace OHOS::Ace

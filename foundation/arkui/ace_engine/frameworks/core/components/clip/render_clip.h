@@ -23,97 +23,85 @@
 namespace OHOS::Ace {
 
 class RenderClip : public RenderNode {
-    DECLARE_ACE_TYPE(RenderClip, RenderNode);
+  DECLARE_ACE_TYPE(RenderClip, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
-    void PerformLayout() override;
+  void PerformLayout() override;
 
-    bool IsFollowChildSize() const
-    {
-        return followChildSize_;
+  bool IsFollowChildSize() const { return followChildSize_; }
+
+  virtual void SetOffsetX(double offsetX) {
+    if (offsetX < 0.0) {
+      return;
     }
+    offsetX_ = offsetX;
+    MarkNeedRender();
+  }
 
-    virtual void SetOffsetX(double offsetX)
-    {
-        if (offsetX < 0.0) {
-            return;
-        }
-        offsetX_ = offsetX;
-        MarkNeedRender();
+  virtual void SetOffsetY(double offsetY) {
+    if (offsetY < 0.0) {
+      return;
     }
+    offsetY_ = offsetY;
+    MarkNeedRender();
+  }
 
-    virtual void SetOffsetY(double offsetY)
-    {
-        if (offsetY < 0.0) {
-            return;
-        }
-        offsetY_ = offsetY;
-        MarkNeedRender();
+  Rect GetClipRect(const Offset &offset) const;
+
+  virtual void SetWidth(double width) {
+    if (width < 0.0) {
+      return;
     }
+    width_ = width;
+    MarkNeedRender();
+  }
 
-    Rect GetClipRect(const Offset& offset) const;
-
-    virtual void SetWidth(double width)
-    {
-        if (width < 0.0) {
-            return;
-        }
-        width_ = width;
-        MarkNeedRender();
+  virtual void SetHeight(double height) {
+    if (height < 0.0) {
+      return;
     }
+    height_ = height;
+    MarkNeedRender();
+  }
 
-    virtual void SetHeight(double height)
-    {
-        if (height < 0.0) {
-            return;
-        }
-        height_ = height;
-        MarkNeedRender();
-    }
+  double GetHeight() const { return height_; }
 
-    double GetHeight() const
-    {
-        return height_;
-    }
+  void SetShadowBoxOffset(const Offset &shadowBoxOffset) {
+    shadowBoxOffset_ = shadowBoxOffset;
+  }
 
-    void SetShadowBoxOffset(const Offset& shadowBoxOffset)
-    {
-        shadowBoxOffset_ = shadowBoxOffset;
-    }
+  void Dump() override;
 
-    void Dump() override;
-
-    void SetClipRadius(const Radius& clipRadius)
-    {
-        topLeftRadius_ = clipRadius;
-        topRightRadius_ = clipRadius;
-        bottomLeftRadius_ = clipRadius;
-        bottomRightRadius_ = clipRadius;
-        MarkNeedRender();
-    }
+  void SetClipRadius(const Radius &clipRadius) {
+    topLeftRadius_ = clipRadius;
+    topRightRadius_ = clipRadius;
+    bottomLeftRadius_ = clipRadius;
+    bottomRightRadius_ = clipRadius;
+    MarkNeedRender();
+  }
 
 protected:
-    double width_ = 0.0;
-    double height_ = 0.0;
-    double offsetX_ = 0.0;
-    double offsetY_ = 0.0;
+  double width_ = 0.0;
+  double height_ = 0.0;
+  double offsetX_ = 0.0;
+  double offsetY_ = 0.0;
 
-    Radius topLeftRadius_;
-    Radius topRightRadius_;
-    Radius bottomLeftRadius_;
-    Radius bottomRightRadius_;
+  Radius topLeftRadius_;
+  Radius topRightRadius_;
+  Radius bottomLeftRadius_;
+  Radius bottomRightRadius_;
 
 private:
-    FloatPropertyAnimatable::SetterMap GetFloatPropertySetterMap() override;
-    FloatPropertyAnimatable::GetterMap GetFloatPropertyGetterMap() override;
-    void UpdateBoxForShadowAnimation();
-    bool followChildSize_ = false;
-    bool clipWithShadow_ = false;
-    Offset shadowBoxOffset_;
+  FloatPropertyAnimatable::SetterMap GetFloatPropertySetterMap() override;
+  FloatPropertyAnimatable::GetterMap GetFloatPropertyGetterMap() override;
+  void UpdateBoxForShadowAnimation();
+  bool followChildSize_ = false;
+  bool clipWithShadow_ = false;
+  Offset shadowBoxOffset_;
 };
 
 } // namespace OHOS::Ace

@@ -12,21 +12,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef ROSEN_RENDER_SERVICE_BASE_IPOINTER_LUMINANCE_CHANGE_CALLBACK_H
 #define ROSEN_RENDER_SERVICE_BASE_IPOINTER_LUMINANCE_CHANGE_CALLBACK_H
- 
+
 #include <iremote_broker.h>
- 
+
 namespace OHOS {
 namespace Rosen {
 class RSIPointerLuminanceChangeCallback : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.PointerLuminanceChangeCallback");
-    RSIPointerLuminanceChangeCallback() = default;
-    virtual ~RSIPointerLuminanceChangeCallback() noexcept = default;
-    virtual void OnPointerLuminanceChanged(int32_t brightness) = 0;
+  DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.PointerLuminanceChangeCallback");
+  RSIPointerLuminanceChangeCallback() = default;
+  virtual ~RSIPointerLuminanceChangeCallback() noexcept = default;
+  virtual void OnPointerLuminanceChanged(int32_t brightness) = 0;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

@@ -17,63 +17,60 @@
 
 namespace OHOS::Ace {
 
-std::unique_ptr<JsonValue> ResponseData::GetResultString() const
-{
-    auto resultJson = JsonUtil::Create(true);
-    if (code_ == HTTP_OK) {
-        resultJson->Put(std::string("code").c_str(), ACTION_SUCCESS);
-        resultJson->Put(std::string("data").c_str(), GetStringValue());
+std::unique_ptr<JsonValue> ResponseData::GetResultString() const {
+  auto resultJson = JsonUtil::Create(true);
+  if (code_ == HTTP_OK) {
+    resultJson->Put(std::string("code").c_str(), ACTION_SUCCESS);
+    resultJson->Put(std::string("data").c_str(), GetStringValue());
+  } else {
+    resultJson->Put(std::string("code").c_str(), COMMON_ERROR_CODE);
+    resultJson->Put(std::string("data").c_str(), GetStringValue());
+  }
+
+  return resultJson;
+}
+
+std::unique_ptr<JsonValue> ResponseData::GetStringValue() const {
+  auto responseJson = JsonUtil::Create(true);
+  responseJson->Put(std::string("code").c_str(), code_);
+  responseJson->Put(std::string("data").c_str(), data_.c_str());
+
+  if (code_ == HTTP_OK) {
+    std::string headersStr = "{";
+    for (auto &&[key, value] : headers_) {
+      headersStr += key + ":" + value + ",";
+    }
+    headersStr[headersStr.size() - 1] = '}';
+    responseJson->Put(std::string("headers").c_str(), headersStr.c_str());
+  }
+  return responseJson;
+}
+
+void ResponseData::SetHeaders(std::string headersStr) {
+  const char separator = '\n';
+  size_t posSeparator = headersStr.find(separator);
+  while (std::string::npos != posSeparator) {
+    std::string header = headersStr.substr(0, posSeparator - 1);
+    if (header == "") {
+      break;
+    }
+    size_t posColon = header.find(':');
+    if (std::string::npos == posColon) {
+      headers_["null"] = "[\"" + header + "\"]";
     } else {
-        resultJson->Put(std::string("code").c_str(), COMMON_ERROR_CODE);
-        resultJson->Put(std::string("data").c_str(), GetStringValue());
+      headers_["\"" + header.substr(0, posColon) + "\""] =
+          "[\"" + header.substr(posColon + 2) + "\"]";
     }
-
-    return resultJson;
+    headersStr = headersStr.substr(posSeparator + 1);
+    posSeparator = headersStr.find(separator);
+  }
 }
 
-std::unique_ptr<JsonValue> ResponseData::GetStringValue() const
-{
-    auto responseJson = JsonUtil::Create(true);
-    responseJson->Put(std::string("code").c_str(), code_);
-    responseJson->Put(std::string("data").c_str(), data_.c_str());
-
-    if (code_ == HTTP_OK) {
-        std::string headersStr = "{";
-        for (auto&& [key, value] : headers_) {
-            headersStr += key + ":" + value + ",";
-        }
-        headersStr[headersStr.size() - 1] = '}';
-        responseJson->Put(std::string("headers").c_str(), headersStr.c_str());
-    }
-    return responseJson;
-}
-
-void ResponseData::SetHeaders(std::string headersStr)
-{
-    const char separator = '\n';
-    size_t posSeparator = headersStr.find(separator);
-    while (std::string::npos != posSeparator) {
-        std::string header = headersStr.substr(0, posSeparator - 1);
-        if (header == "") {
-            break;
-        }
-        size_t posColon = header.find(':');
-        if (std::string::npos == posColon) {
-            headers_["null"] = "[\"" + header + "\"]";
-        } else {
-            headers_["\"" + header.substr(0, posColon) + "\""] = "[\"" + header.substr(posColon + 2) + "\"]";
-        }
-        headersStr = headersStr.substr(posSeparator + 1);
-        posSeparator = headersStr.find(separator);
-    }
-}
-
-int ResponseData::GetActionCode() const
-{
-    if (code_ == HTTP_OK) {
-        return ACTION_SUCCESS;
-    } else {
-        return ACTION_FAIL;
-    }
+int ResponseData::GetActionCode() const {
+  if (code_ == HTTP_OK) {
+    return ACTION_SUCCESS;
+  } else {
+    return ACTION_FAIL;
+  }
 }
 } // namespace OHOS::Ace

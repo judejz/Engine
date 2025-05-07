@@ -25,43 +25,43 @@
 
 namespace OHOS::Ace {
 class StageAppInfo : public AceType {
-    DECLARE_ACE_TYPE(StageAppInfo, AceType);
+  DECLARE_ACE_TYPE(StageAppInfo, AceType);
 
 public:
-    StageAppInfo() = default;
-    ~StageAppInfo() override = default;
-    void Parse(const std::unique_ptr<JsonValue>& root);
-    const std::string& GetApiReleaseType() const;
-    const std::string& GetBundleName() const;
-    const std::string& GetIcon() const;
-    const std::string& GetLabel() const;
-    const std::string& GetVendor() const;
-    const std::string& GetVersionName() const;
-    bool GetDebug() const;
-    bool GetDistributedNotificationEnabled() const;
-    uint32_t GetIconId() const;
-    uint32_t GetLabelId() const;
-    uint32_t GetMinAPIVersion() const;
-    uint32_t GetTargetAPIVersion() const;
-    uint32_t GetVersionCode() const;
-    bool IsInstallationFree() const;
+  StageAppInfo() = default;
+  ~StageAppInfo() override = default;
+  void Parse(const std::unique_ptr<JsonValue> &root);
+  const std::string &GetApiReleaseType() const;
+  const std::string &GetBundleName() const;
+  const std::string &GetIcon() const;
+  const std::string &GetLabel() const;
+  const std::string &GetVendor() const;
+  const std::string &GetVersionName() const;
+  bool GetDebug() const;
+  bool GetDistributedNotificationEnabled() const;
+  uint32_t GetIconId() const;
+  uint32_t GetLabelId() const;
+  uint32_t GetMinAPIVersion() const;
+  uint32_t GetTargetAPIVersion() const;
+  uint32_t GetVersionCode() const;
+  bool IsInstallationFree() const;
 
 private:
-    std::string apiReleaseType_;
-    std::string bundleName_;
-    std::string bundleType_;
-    std::string icon_;
-    std::string label_;
-    std::string vendor_;
-    std::string versionName_;
-    bool debug_ = false;
-    bool distributedNotificationEnabled_ = true;
-    uint32_t iconId_;
-    uint32_t labelId_ = 0;
-    uint32_t minAPIVersion_ = 0;
-    uint32_t targetAPIVersion_ = 0;
-    uint32_t versionCode_ = 0;
-    ACE_DISALLOW_COPY_AND_MOVE(StageAppInfo);
+  std::string apiReleaseType_;
+  std::string bundleName_;
+  std::string bundleType_;
+  std::string icon_;
+  std::string label_;
+  std::string vendor_;
+  std::string versionName_;
+  bool debug_ = false;
+  bool distributedNotificationEnabled_ = true;
+  uint32_t iconId_;
+  uint32_t labelId_ = 0;
+  uint32_t minAPIVersion_ = 0;
+  uint32_t targetAPIVersion_ = 0;
+  uint32_t versionCode_ = 0;
+  ACE_DISALLOW_COPY_AND_MOVE(StageAppInfo);
 };
 } // namespace OHOS::Ace
 

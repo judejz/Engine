@@ -16,13 +16,15 @@
 #include "core/components_ng/pattern/custom/custom_title_node.h"
 
 namespace OHOS::Ace::NG {
-RefPtr<CustomTitleNode> CustomTitleNode::CreateCustomTitleNode(int32_t nodeId, const std::string& viewKey)
-{
-    auto node = MakeRefPtr<CustomTitleNode>(nodeId, viewKey);
-    ElementRegister::GetInstance()->AddUINode(node);
-    return node;
+RefPtr<CustomTitleNode>
+CustomTitleNode::CreateCustomTitleNode(int32_t nodeId,
+                                       const std::string &viewKey) {
+  auto node = MakeRefPtr<CustomTitleNode>(nodeId, viewKey);
+  ElementRegister::GetInstance()->AddUINode(node);
+  return node;
 }
 
-CustomTitleNode::CustomTitleNode(int32_t nodeId, const std::string& viewKey) : CustomNode(nodeId, viewKey) {}
+CustomTitleNode::CustomTitleNode(int32_t nodeId, const std::string &viewKey)
+    : CustomNode(nodeId, viewKey) {}
 
 } // namespace OHOS::Ace::NG

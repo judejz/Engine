@@ -25,29 +25,25 @@ namespace OHOS::Ace::Framework {
 
 class JSCanvasGradient : public Referenced {
 public:
-    JSCanvasGradient();
-    ~JSCanvasGradient() override = default;
+  JSCanvasGradient();
+  ~JSCanvasGradient() override = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void Constructor(const JSCallbackInfo& args);
-    static void Destructor(JSCanvasGradient* scroller);
+  static void JSBind(BindingTarget globalObj);
+  static void Constructor(const JSCallbackInfo &args);
+  static void Destructor(JSCanvasGradient *scroller);
 
-    void addColorStop(const JSCallbackInfo& args);
+  void addColorStop(const JSCallbackInfo &args);
 
-    std::shared_ptr<Gradient> GetGradient() const
-    {
-        return gradient_;
-    }
-    void SetGradient(const std::shared_ptr<Gradient>& gradient)
-    {
-        gradient_ = gradient;
-    }
+  std::shared_ptr<Gradient> GetGradient() const { return gradient_; }
+  void SetGradient(const std::shared_ptr<Gradient> &gradient) {
+    gradient_ = gradient;
+  }
 
-    ACE_DISALLOW_COPY_AND_MOVE(JSCanvasGradient);
+  ACE_DISALLOW_COPY_AND_MOVE(JSCanvasGradient);
 
 private:
-    std::shared_ptr<Gradient> gradient_;
-    bool isColorStopValid_ = false;
+  std::shared_ptr<Gradient> gradient_;
+  bool isColorStopValid_ = false;
 };
 
 } // namespace OHOS::Ace::Framework

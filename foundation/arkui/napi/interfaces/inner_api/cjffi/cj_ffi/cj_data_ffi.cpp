@@ -18,20 +18,13 @@
 using namespace OHOS::FFI;
 
 extern "C" {
-void FfiOHOSFFIFFIDataRelease(int64_t id)
-{
-    FFIData::Release(id);
-}
+void FfiOHOSFFIFFIDataRelease(int64_t id) { FFIData::Release(id); }
 
-bool FfiOHOSFFIFFIDataExist(int64_t id)
-{
-    return FFIData::Exist(id);
-}
+bool FfiOHOSFFIFFIDataExist(int64_t id) { return FFIData::Exist(id); }
 
-void FfiOHOSFFIRegisterCJFuncs(FFIAtCPackage cjFuncs)
-{
-    if (!CJFFIFnInvoker::GetInstance()->CJFuncsLoaded()) {
-        CJFFIFnInvoker::GetInstance()->RegisterCJFuncs(cjFuncs);
-    }
+void FfiOHOSFFIRegisterCJFuncs(FFIAtCPackage cjFuncs) {
+  if (!CJFFIFnInvoker::GetInstance()->CJFuncsLoaded()) {
+    CJFFIFnInvoker::GetInstance()->RegisterCJFuncs(cjFuncs);
+  }
 }
 }

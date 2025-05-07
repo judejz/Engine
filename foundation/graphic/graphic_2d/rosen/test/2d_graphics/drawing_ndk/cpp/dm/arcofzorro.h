@@ -16,22 +16,22 @@
 #define ARCOFZORRO_H
 #include "test_base.h"
 #include <bits/alltypes.h>
-#include <native_drawing/drawing_rect.h>
 #include <native_drawing/drawing_canvas.h>
+#include <native_drawing/drawing_rect.h>
 
 class ArcOfZorro : public TestBase {
 public:
-    ArcOfZorro();
-    ~ArcOfZorro() override;
+  ArcOfZorro();
+  ~ArcOfZorro() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas *canvas) override;
-    float x = 10;
-    float y = 10;
-    float w = 200;
-    float h = 200;
-    int xOffset = 0;
-    int yOffset = 0;
-    int direction = 0;
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
+  float x = 10;
+  float y = 10;
+  float w = 200;
+  float h = 200;
+  int xOffset = 0;
+  int yOffset = 0;
+  int direction = 0;
 };
 #endif // ARCOFZORRO_H

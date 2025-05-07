@@ -24,35 +24,36 @@
 
 namespace OHOS::Ace::NG {
 
-// Effect when rowsTemplate and columnsTemplate are not setted, this algorithm effect these attribute:
-// columnsGap | rowsGap | layoutDirection | maxCount | minCount | cellLength.
+// Effect when rowsTemplate and columnsTemplate are not setted, this algorithm
+// effect these attribute: columnsGap | rowsGap | layoutDirection | maxCount |
+// minCount | cellLength.
 class ACE_EXPORT GridAdaptiveLayoutAlgorithm : public GridLayoutBaseAlgorithm {
-    DECLARE_ACE_TYPE(GridAdaptiveLayoutAlgorithm, GridLayoutBaseAlgorithm);
+  DECLARE_ACE_TYPE(GridAdaptiveLayoutAlgorithm, GridLayoutBaseAlgorithm);
 
 public:
-    explicit GridAdaptiveLayoutAlgorithm(GridLayoutInfo gridLayoutInfo)
-        : GridLayoutBaseAlgorithm(std::move(gridLayoutInfo)) {};
-    ~GridAdaptiveLayoutAlgorithm() override = default;
+  explicit GridAdaptiveLayoutAlgorithm(GridLayoutInfo gridLayoutInfo)
+      : GridLayoutBaseAlgorithm(std::move(gridLayoutInfo)){};
+  ~GridAdaptiveLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    OffsetF CalculateChildOffset(int32_t index, LayoutWrapper* layoutWrapper);
+  OffsetF CalculateChildOffset(int32_t index, LayoutWrapper *layoutWrapper);
 
-    // cell size of grid.
-    SizeF gridCellSize_;
-    // grid cell count in main axis.
-    int32_t mainCount_ = 0;
-    // grid cell count in cross axis.
-    int32_t crossCount_ = 0;
-    // total count has shown.
-    int32_t displayCount_ = 0;
+  // cell size of grid.
+  SizeF gridCellSize_;
+  // grid cell count in main axis.
+  int32_t mainCount_ = 0;
+  // grid cell count in cross axis.
+  int32_t crossCount_ = 0;
+  // total count has shown.
+  int32_t displayCount_ = 0;
 
-    int32_t rowCount_ = 0;
-    int32_t columnCount_ = 0;
+  int32_t rowCount_ = 0;
+  int32_t columnCount_ = 0;
 
-    ACE_DISALLOW_COPY_AND_MOVE(GridAdaptiveLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(GridAdaptiveLayoutAlgorithm);
 };
 
 } // namespace OHOS::Ace::NG

@@ -23,40 +23,42 @@
 #include "core/components/video/video_controller_v2.h"
 
 namespace OHOS::Ace {
-using VideoEventFunc = std::function<void(const std::string&)>;
+using VideoEventFunc = std::function<void(const std::string &)>;
 class ACE_FORCE_EXPORT VideoModel {
 public:
-    static VideoModel* GetInstance();
-    virtual ~VideoModel() = default;
+  static VideoModel *GetInstance();
+  virtual ~VideoModel() = default;
 
-    virtual void Create(const RefPtr<VideoControllerV2>& videoController) = 0;
-    virtual void SetSrc(const std::string& src) = 0;
-    virtual void SetProgressRate(double progressRate) = 0;
-    virtual void SetPosterSourceInfo(const std::string& posterUrl, const std::string &bundleName,
-        const std::string &moduleName) = 0;
-    virtual void SetPosterSourceByPixelMap(RefPtr<PixelMap>& pixMap) = 0;
-    virtual void SetMuted(bool muted) = 0;
-    virtual void SetAutoPlay(bool autoPlay) = 0;
-    virtual void SetControls(bool controls) = 0;
-    virtual void SetObjectFit(ImageFit objectFit) = 0;
-    virtual void SetLoop(bool loop) = 0;
+  virtual void Create(const RefPtr<VideoControllerV2> &videoController) = 0;
+  virtual void SetSrc(const std::string &src) = 0;
+  virtual void SetProgressRate(double progressRate) = 0;
+  virtual void SetPosterSourceInfo(const std::string &posterUrl,
+                                   const std::string &bundleName,
+                                   const std::string &moduleName) = 0;
+  virtual void SetPosterSourceByPixelMap(RefPtr<PixelMap> &pixMap) = 0;
+  virtual void SetMuted(bool muted) = 0;
+  virtual void SetAutoPlay(bool autoPlay) = 0;
+  virtual void SetControls(bool controls) = 0;
+  virtual void SetObjectFit(ImageFit objectFit) = 0;
+  virtual void SetLoop(bool loop) = 0;
 
-    virtual void SetOnStart(VideoEventFunc&& onStart) = 0;
-    virtual void SetOnPause(VideoEventFunc&& onPause) = 0;
-    virtual void SetOnFinish(VideoEventFunc&& onFinish) = 0;
-    virtual void SetOnError(VideoEventFunc&& onError) = 0;
-    virtual void SetOnPrepared(VideoEventFunc&& onPrepared) = 0;
-    virtual void SetOnSeeking(VideoEventFunc&& onSeeking) = 0;
-    virtual void SetOnSeeked(VideoEventFunc&& onSeeked) = 0;
-    virtual void SetOnUpdate(VideoEventFunc&& onUpdate) = 0;
-    virtual void SetOnFullScreenChange(VideoEventFunc&& onFullScreenChange) = 0;
-    virtual void SetOnStop(VideoEventFunc&& onStop) {};
-    virtual void EnableAnalyzer(bool enable) {}
-    virtual void SetImageAnalyzerConfig(void* config) {}
-    virtual void SetImageAIOptions(void* options) {}
+  virtual void SetOnStart(VideoEventFunc &&onStart) = 0;
+  virtual void SetOnPause(VideoEventFunc &&onPause) = 0;
+  virtual void SetOnFinish(VideoEventFunc &&onFinish) = 0;
+  virtual void SetOnError(VideoEventFunc &&onError) = 0;
+  virtual void SetOnPrepared(VideoEventFunc &&onPrepared) = 0;
+  virtual void SetOnSeeking(VideoEventFunc &&onSeeking) = 0;
+  virtual void SetOnSeeked(VideoEventFunc &&onSeeked) = 0;
+  virtual void SetOnUpdate(VideoEventFunc &&onUpdate) = 0;
+  virtual void SetOnFullScreenChange(VideoEventFunc &&onFullScreenChange) = 0;
+  virtual void SetOnStop(VideoEventFunc &&onStop){};
+  virtual void EnableAnalyzer(bool enable) {}
+  virtual void SetImageAnalyzerConfig(void *config) {}
+  virtual void SetImageAIOptions(void *options) {}
+
 private:
-    static std::unique_ptr<VideoModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<VideoModel> instance_;
+  static std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace

@@ -21,25 +21,21 @@
 namespace OHOS::Ace::NG {
 
 class SvgGroup : public SvgNode {
-    DECLARE_ACE_TYPE(SvgGroup, SvgNode);
+  DECLARE_ACE_TYPE(SvgGroup, SvgNode);
 
 public:
-    SvgGroup() : SvgNode()
-    {
-        InitGroupFlag();
-    }
-    ~SvgGroup() override = default;
+  SvgGroup() : SvgNode() { InitGroupFlag(); }
+  ~SvgGroup() override = default;
 
 protected:
-    // svg g use
-    void InitGroupFlag()
-    {
-        hrefFill_ = true;
-        hrefRender_ = true;
-        passStyle_ = true;
-        inheritStyle_ = true;
-        drawTraversed_ = true;
-    }
+  // svg g use
+  void InitGroupFlag() {
+    hrefFill_ = true;
+    hrefRender_ = true;
+    passStyle_ = true;
+    inheritStyle_ = true;
+    drawTraversed_ = true;
+  }
 };
 
 } // namespace OHOS::Ace::NG

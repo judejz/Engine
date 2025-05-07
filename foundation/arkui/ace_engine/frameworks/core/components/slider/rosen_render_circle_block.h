@@ -25,18 +25,18 @@
 namespace OHOS::Ace {
 
 class RosenRenderCircleBlock final : public RenderBlock {
-    DECLARE_ACE_TYPE(RosenRenderCircleBlock, RenderBlock);
+  DECLARE_ACE_TYPE(RosenRenderCircleBlock, RenderBlock);
 
 public:
-    RosenRenderCircleBlock() = default;
-    ~RosenRenderCircleBlock() override = default;
+  RosenRenderCircleBlock() = default;
+  ~RosenRenderCircleBlock() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void SyncGeometryProperties() override;
+  void Update(const RefPtr<Component> &component) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void SyncGeometryProperties() override;
 
 private:
-    void PaintShadow(RenderContext& context, const Offset& offset, double radius);
+  void PaintShadow(RenderContext &context, const Offset &offset, double radius);
 };
 
 } // namespace OHOS::Ace

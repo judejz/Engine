@@ -22,18 +22,19 @@
 namespace OHOS::Ace {
 class ThreadModelImpl {
 public:
-    ThreadModelImpl(ThreadContainer threadContainer, TaskRunners taskRunners);
-    ~ThreadModelImpl() = default;
+  ThreadModelImpl(ThreadContainer threadContainer, TaskRunners taskRunners);
+  ~ThreadModelImpl() = default;
 
-    static std::unique_ptr<ThreadModelImpl> CreateThreadModel(
-        bool useCurrentEventRunner, bool hasUiThread, bool useGpuThread);
+  static std::unique_ptr<ThreadModelImpl>
+  CreateThreadModel(bool useCurrentEventRunner, bool hasUiThread,
+                    bool useGpuThread);
 
-    const TaskRunners& GetTaskRunners() const;
+  const TaskRunners &GetTaskRunners() const;
 
 private:
-    const ThreadContainer threadContainer_;
-    const TaskRunners taskRunners_;
-    ACE_DISALLOW_COPY_AND_MOVE(ThreadModelImpl);
+  const ThreadContainer threadContainer_;
+  const TaskRunners taskRunners_;
+  ACE_DISALLOW_COPY_AND_MOVE(ThreadModelImpl);
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_COMMON_THREAD_MODEL_IMPL_H

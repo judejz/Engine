@@ -16,33 +16,34 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_PATH_MODEL_NG_CPP
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_PATH_MODEL_NG_CPP
 
+#include "core/components_ng/pattern/shape/path_model_ng.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
-#include "core/components_ng/pattern/shape/path_model_ng.h"
 #include "core/components_ng/pattern/shape/path_paint_property.h"
 #include "core/components_ng/pattern/shape/path_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
 namespace OHOS::Ace::NG {
 
-void PathModelNG::Create()
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::PATH_ETS_TAG, nodeId);
-    auto frameNode =
-        FrameNode::GetOrCreateFrameNode(V2::PATH_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<PathPattern>(); });
-    stack->Push(frameNode);
+void PathModelNG::Create() {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::PATH_ETS_TAG, nodeId);
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::PATH_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<PathPattern>();
+      });
+  stack->Push(frameNode);
 }
 
-void PathModelNG::SetCommands(const std::string& pathCmd)
-{
-    ACE_UPDATE_PAINT_PROPERTY(PathPaintProperty, Commands, pathCmd);
+void PathModelNG::SetCommands(const std::string &pathCmd) {
+  ACE_UPDATE_PAINT_PROPERTY(PathPaintProperty, Commands, pathCmd);
 }
 
-void PathModelNG::SetCommands(FrameNode* frameNode, const std::string& pathCmd)
-{
-    ACE_UPDATE_NODE_PAINT_PROPERTY(PathPaintProperty, Commands, pathCmd, frameNode);
+void PathModelNG::SetCommands(FrameNode *frameNode,
+                              const std::string &pathCmd) {
+  ACE_UPDATE_NODE_PAINT_PROPERTY(PathPaintProperty, Commands, pathCmd,
+                                 frameNode);
 }
 
 } // namespace OHOS::Ace::NG

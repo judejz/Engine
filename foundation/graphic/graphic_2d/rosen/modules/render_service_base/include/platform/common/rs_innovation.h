@@ -19,30 +19,30 @@ namespace OHOS {
 namespace Rosen {
 class RSInnovation {
 public:
-    ~RSInnovation() = default;
-    static void OpenInnovationSo();
-    static void CloseInnovationSo();
+  ~RSInnovation() = default;
+  static void OpenInnovationSo();
+  static void CloseInnovationSo();
 
-    static inline void* innovationHandle = nullptr;
+  static inline void *innovationHandle = nullptr;
 
-    // parallel composition
-    static bool GetParallelCompositionEnabled(bool isUniRender);
+  // parallel composition
+  static bool GetParallelCompositionEnabled(bool isUniRender);
 
-    static inline bool _s_parallelCompositionLoaded = false;
-    static inline void* _s_createParallelSyncSignal = nullptr;
-    static inline void* _s_signalCountDown = nullptr;
-    static inline void* _s_signalAwait = nullptr;
-    static inline void* _s_assignTask = nullptr;
-    static inline void* _s_removeStoppedThreads = nullptr;
-    static inline void* _s_checkForSerialForced = nullptr;
+  static inline bool _s_parallelCompositionLoaded = false;
+  static inline void *_s_createParallelSyncSignal = nullptr;
+  static inline void *_s_signalCountDown = nullptr;
+  static inline void *_s_signalAwait = nullptr;
+  static inline void *_s_assignTask = nullptr;
+  static inline void *_s_removeStoppedThreads = nullptr;
+  static inline void *_s_checkForSerialForced = nullptr;
 
 private:
-    RSInnovation() = default;
+  RSInnovation() = default;
 
-    static void GetParallelCompositionFunc();
-    static void ResetParallelCompositionFunc();
+  static void GetParallelCompositionFunc();
+  static void ResetParallelCompositionFunc();
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 
 #endif // RENDER_SERVICE_BASE_COMMON_RS_INNOVATION_H

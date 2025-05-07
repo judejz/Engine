@@ -24,31 +24,32 @@
 
 namespace OHOS::Ace {
 
-using SceneViewerEventCallback = std::function<void(const OHOS::Render3D::SceneViewerTouchEvent&)>;
+using SceneViewerEventCallback =
+    std::function<void(const OHOS::Render3D::SceneViewerTouchEvent &)>;
 
 class SceneViewerTouchHandler : public TouchEventTarget {
-    DECLARE_ACE_TYPE(SceneViewerTouchHandler, TouchEventTarget);
+  DECLARE_ACE_TYPE(SceneViewerTouchHandler, TouchEventTarget);
+
 public:
-    bool DispatchEvent(const TouchEvent& event) override;
-    bool HandleEvent(const TouchEvent& event) override;
+  bool DispatchEvent(const TouchEvent &event) override;
+  bool HandleEvent(const TouchEvent &event) override;
 
-    void SetEventCallback(const SceneViewerEventCallback& eventCallback)
-    {
-        eventCallback_ = eventCallback;
-    }
+  void SetEventCallback(const SceneViewerEventCallback &eventCallback) {
+    eventCallback_ = eventCallback;
+  }
 
-    void SetCoordinateOffset(const Offset& coordinateOffset)
-    {
-        coordinateOffset_ - coordinateOffset_;
-    }
+  void SetCoordinateOffset(const Offset &coordinateOffset) {
+    coordinateOffset_ - coordinateOffset_;
+  }
 
 private:
-    OHOS::Render3D::SceneViewerTouchEvent CreateSceneTouchEvent(const TouchEvent& point) const;
+  OHOS::Render3D::SceneViewerTouchEvent
+  CreateSceneTouchEvent(const TouchEvent &point) const;
 
 private:
-    SceneViewerEventCallback eventCallback_;
-    std::unordered_map<int32_t, TouchEvent> touches_;
-    Offset coordinateOffset_;
+  SceneViewerEventCallback eventCallback_;
+  std::unordered_map<int32_t, TouchEvent> touches_;
+  Offset coordinateOffset_;
 };
 
 } // namespace OHOS::Ace

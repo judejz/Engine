@@ -35,118 +35,125 @@
 
 namespace OHOS::Ace {
 enum class LayoutStyle {
-    ALWAYS_CENTER,
-    ALWAYS_AVERAGE_SPLIT,
-    SPACE_BETWEEN_OR_CENTER,
+  ALWAYS_CENTER,
+  ALWAYS_AVERAGE_SPLIT,
+  SPACE_BETWEEN_OR_CENTER,
 };
 
 struct TabsItemDivider final {
-    Dimension strokeWidth = 0.0_vp;
-    Dimension startMargin = 0.0_vp;
-    Dimension endMargin = 0.0_vp;
-    Color color = Color::BLACK;
-    bool isNull = false;
-    TabsItemDivider()
-    {
-        auto pipelineContext = PipelineContext::GetCurrentContext();
-        if (!pipelineContext) {
-            return;
-        }
-        auto tabTheme = pipelineContext->GetTheme<TabTheme>();
-        if (!tabTheme) {
-            return;
-        }
-        color = tabTheme->GetDividerColor();
+  Dimension strokeWidth = 0.0_vp;
+  Dimension startMargin = 0.0_vp;
+  Dimension endMargin = 0.0_vp;
+  Color color = Color::BLACK;
+  bool isNull = false;
+  TabsItemDivider() {
+    auto pipelineContext = PipelineContext::GetCurrentContext();
+    if (!pipelineContext) {
+      return;
     }
-    bool operator==(const TabsItemDivider& itemDivider) const
-    {
-        return (strokeWidth == itemDivider.strokeWidth) && (startMargin == itemDivider.startMargin) &&
-               (endMargin == itemDivider.endMargin) && (color == itemDivider.color) && (isNull == itemDivider.isNull);
+    auto tabTheme = pipelineContext->GetTheme<TabTheme>();
+    if (!tabTheme) {
+      return;
     }
+    color = tabTheme->GetDividerColor();
+  }
+  bool operator==(const TabsItemDivider &itemDivider) const {
+    return (strokeWidth == itemDivider.strokeWidth) &&
+           (startMargin == itemDivider.startMargin) &&
+           (endMargin == itemDivider.endMargin) &&
+           (color == itemDivider.color) && (isNull == itemDivider.isNull);
+  }
 };
 
 struct BarGridColumnOptions final {
-    int32_t sm = -1;
-    int32_t md = -1;
-    int32_t lg = -1;
-    Dimension gutter = 0.0_vp;
-    Dimension margin = 0.0_vp;
+  int32_t sm = -1;
+  int32_t md = -1;
+  int32_t lg = -1;
+  Dimension gutter = 0.0_vp;
+  Dimension margin = 0.0_vp;
 
-    BarGridColumnOptions()
-    {
-        auto pipelineContext = PipelineContext::GetCurrentContext();
-        if (!pipelineContext) {
-            return;
-        }
-        auto tabTheme = pipelineContext->GetTheme<TabTheme>();
-        if (!tabTheme) {
-            return;
-        }
-        gutter = tabTheme->GetTabBarColumnGutter();
-        margin = tabTheme->GetTabBarColumnMargin();
+  BarGridColumnOptions() {
+    auto pipelineContext = PipelineContext::GetCurrentContext();
+    if (!pipelineContext) {
+      return;
     }
+    auto tabTheme = pipelineContext->GetTheme<TabTheme>();
+    if (!tabTheme) {
+      return;
+    }
+    gutter = tabTheme->GetTabBarColumnGutter();
+    margin = tabTheme->GetTabBarColumnMargin();
+  }
 
-    bool operator==(const BarGridColumnOptions& option) const
-    {
-        return (sm == option.sm) && (md == option.md) && (lg == option.lg) && (margin == option.margin) &&
-               (gutter == option.gutter);
-    }
+  bool operator==(const BarGridColumnOptions &option) const {
+    return (sm == option.sm) && (md == option.md) && (lg == option.lg) &&
+           (margin == option.margin) && (gutter == option.gutter);
+  }
 };
 
 struct ScrollableBarModeOptions final {
-    Dimension margin = 0.0_vp;
-    LayoutStyle nonScrollableLayoutStyle = LayoutStyle::ALWAYS_CENTER;
+  Dimension margin = 0.0_vp;
+  LayoutStyle nonScrollableLayoutStyle = LayoutStyle::ALWAYS_CENTER;
 
-    bool operator==(const ScrollableBarModeOptions& option) const
-    {
-        return (margin == option.margin) && (nonScrollableLayoutStyle == option.nonScrollableLayoutStyle);
-    }
+  bool operator==(const ScrollableBarModeOptions &option) const {
+    return (margin == option.margin) &&
+           (nonScrollableLayoutStyle == option.nonScrollableLayoutStyle);
+  }
 };
 
-using TabsCustomAnimationEvent = std::function<TabContentAnimatedTransition(int32_t from, int32_t to)>;
+using TabsCustomAnimationEvent =
+    std::function<TabContentAnimatedTransition(int32_t from, int32_t to)>;
 
 class ACE_FORCE_EXPORT TabsModel {
 public:
-    static TabsModel* GetInstance();
-    virtual ~TabsModel() = default;
+  static TabsModel *GetInstance();
+  virtual ~TabsModel() = default;
 
-    virtual void Create(BarPosition barPosition, int32_t index, const RefPtr<TabController>& tabController,
-        const RefPtr<SwiperController>& swiperController) = 0;
-    virtual void Pop() = 0;
-    virtual void SetIndex(int32_t index) = 0;
-    virtual void SetTabBarPosition(BarPosition tabBarPosition) = 0;
-    virtual void SetBarBackgroundBlurStyle(BlurStyle tabBarBlurStyle) {}
-    virtual void SetTabBarMode(TabBarMode tabBarMode) = 0;
-    virtual void SetTabBarWidth(const Dimension& tabBarWidth) = 0;
-    virtual void SetTabBarHeight(const Dimension& tabBarHeight) = 0;
-    virtual void SetWidthAuto(bool isAuto) = 0;
-    virtual void SetHeightAuto(bool isAuto) = 0;
-    virtual void SetBarAdaptiveHeight(bool barAdaptiveHeight) = 0;
-    virtual void SetIsVertical(bool isVertical) = 0;
-    virtual void SetScrollable(bool scrollable) = 0;
-    virtual void SetAnimationDuration(float duration) = 0;
-    virtual void SetOnChange(std::function<void(const BaseEventInfo*)>&& onChange) = 0;
-    virtual void SetOnTabBarClick(std::function<void(const BaseEventInfo*)>&& onTabBarClick) = 0;
-    virtual void SetOnAnimationStart(AnimationStartEvent&& onAnimationStart) {}
-    virtual void SetOnAnimationEnd(AnimationEndEvent&& onAnimationEnd) {}
-    virtual void SetOnGestureSwipe(GestureSwipeEvent&& gestureSwipe) {}
-    virtual void SetDivider(const TabsItemDivider& divider) = 0;
-    virtual void SetFadingEdge(bool fadingEdge) = 0;
-    virtual void SetBarOverlap(bool barOverlap) = 0;
-    virtual void SetOnChangeEvent(std::function<void(const BaseEventInfo*)>&& onChangeEvent) = 0;
-    virtual void SetBarBackgroundColor(const Color& backgroundColor) = 0;
-    virtual void SetClipEdge(bool clipEdge) = 0;
-    virtual void SetScrollableBarModeOptions(const ScrollableBarModeOptions& option) = 0;
-    virtual void SetBarGridAlign(const BarGridColumnOptions& BarGridColumnOptions) = 0;
-    virtual void SetIsCustomAnimation(bool isCustom) {}
-    virtual void SetOnCustomAnimation(TabsCustomAnimationEvent&& onCustomAnimation) {}
-    virtual void SetOnContentWillChange(std::function<bool(int32_t, int32_t)>&& callback) {}
-    virtual void SetAnimateMode(TabAnimateMode mode) {}
-    virtual void SetEdgeEffect(EdgeEffect edgeEffect) {}
+  virtual void Create(BarPosition barPosition, int32_t index,
+                      const RefPtr<TabController> &tabController,
+                      const RefPtr<SwiperController> &swiperController) = 0;
+  virtual void Pop() = 0;
+  virtual void SetIndex(int32_t index) = 0;
+  virtual void SetTabBarPosition(BarPosition tabBarPosition) = 0;
+  virtual void SetBarBackgroundBlurStyle(BlurStyle tabBarBlurStyle) {}
+  virtual void SetTabBarMode(TabBarMode tabBarMode) = 0;
+  virtual void SetTabBarWidth(const Dimension &tabBarWidth) = 0;
+  virtual void SetTabBarHeight(const Dimension &tabBarHeight) = 0;
+  virtual void SetWidthAuto(bool isAuto) = 0;
+  virtual void SetHeightAuto(bool isAuto) = 0;
+  virtual void SetBarAdaptiveHeight(bool barAdaptiveHeight) = 0;
+  virtual void SetIsVertical(bool isVertical) = 0;
+  virtual void SetScrollable(bool scrollable) = 0;
+  virtual void SetAnimationDuration(float duration) = 0;
+  virtual void
+  SetOnChange(std::function<void(const BaseEventInfo *)> &&onChange) = 0;
+  virtual void SetOnTabBarClick(
+      std::function<void(const BaseEventInfo *)> &&onTabBarClick) = 0;
+  virtual void SetOnAnimationStart(AnimationStartEvent &&onAnimationStart) {}
+  virtual void SetOnAnimationEnd(AnimationEndEvent &&onAnimationEnd) {}
+  virtual void SetOnGestureSwipe(GestureSwipeEvent &&gestureSwipe) {}
+  virtual void SetDivider(const TabsItemDivider &divider) = 0;
+  virtual void SetFadingEdge(bool fadingEdge) = 0;
+  virtual void SetBarOverlap(bool barOverlap) = 0;
+  virtual void SetOnChangeEvent(
+      std::function<void(const BaseEventInfo *)> &&onChangeEvent) = 0;
+  virtual void SetBarBackgroundColor(const Color &backgroundColor) = 0;
+  virtual void SetClipEdge(bool clipEdge) = 0;
+  virtual void
+  SetScrollableBarModeOptions(const ScrollableBarModeOptions &option) = 0;
+  virtual void
+  SetBarGridAlign(const BarGridColumnOptions &BarGridColumnOptions) = 0;
+  virtual void SetIsCustomAnimation(bool isCustom) {}
+  virtual void
+  SetOnCustomAnimation(TabsCustomAnimationEvent &&onCustomAnimation) {}
+  virtual void
+  SetOnContentWillChange(std::function<bool(int32_t, int32_t)> &&callback) {}
+  virtual void SetAnimateMode(TabAnimateMode mode) {}
+  virtual void SetEdgeEffect(EdgeEffect edgeEffect) {}
 
 private:
-    static std::unique_ptr<TabsModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<TabsModel> instance_;
+  static std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace

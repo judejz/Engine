@@ -15,36 +15,42 @@
 
 #include "rs_upload_resource_thread.h"
 
+#include "platform/common/rs_log.h"
 #include "platform/common/rs_system_properties.h"
 #include "rs_trace.h"
-#include "platform/common/rs_log.h"
 
 namespace OHOS::Rosen {
 
-void UploadTextureWithDrawing(bool paraUpload, const std::shared_ptr<Drawing::Image>& imageUp,
-    const std::shared_ptr<Media::PixelMap>& pixelMapUp, uint64_t uniqueId)
-{
-    auto& instance = RSUploadResourceThread::Instance();
-    if (paraUpload && instance.IsEnable() && imageUp &&
-        (instance.ImageSupportParallelUpload(imageUp->GetWidth(), imageUp->GetHeight()))) {
-        std::function<void()> uploadTexturetask =
-            [image = imageUp, pixelMap = pixelMapUp, count = instance.GetFrameCount()]() -> void {
-            auto& instance = RSUploadResourceThread::Instance();
-            auto grContext = instance.GetShareGrContext();
-            if (grContext && image && pixelMap && instance.TaskIsValid(count)) {
-                RS_TRACE_NAME_FMT("parallel upload texture w%d h%d", image->GetWidth(), image->GetHeight());
+void UploadTextureWithDrawing(
+    bool paraUpload, const std::shared_ptr<Drawing::Image> &imageUp,
+    const std::shared_ptr<Media::PixelMap> &pixelMapUp, uint64_t uniqueId) {
+  auto &instance = RSUploadResourceThread::Instance();
+  if (paraUpload && instance.IsEnable() && imageUp &&
+      (instance.ImageSupportParallelUpload(imageUp->GetWidth(),
+                                           imageUp->GetHeight()))) {
+    std::function<void()> uploadTexturetask =
+        [image = imageUp, pixelMap = pixelMapUp,
+         count = instance.GetFrameCount()]() -> void {
+      auto &instance = RSUploadResourceThread::Instance();
+      auto grContext = instance.GetShareGrContext();
+      if (grContext && image && pixelMap && instance.TaskIsValid(count)) {
+        RS_TRACE_NAME_FMT("parallel upload texture w%d h%d", image->GetWidth(),
+                          image->GetHeight());
 #ifdef ACE_ENABLE_GPU
-                // Need To Pin Image here.
+        // Need To Pin Image here.
 #endif
 #ifdef RS_ENABLE_VK
-                if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::VULKAN ||
-                    OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::DDGR) {
-                    RSUploadResourceThread::Instance().GetShareGrContext()->Submit();
-                }
+        if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() ==
+                OHOS::Rosen::GpuApiType::VULKAN ||
+            OHOS::Rosen::RSSystemProperties::GetGpuApiType() ==
+                OHOS::Rosen::GpuApiType::DDGR) {
+          RSUploadResourceThread::Instance().GetShareGrContext()->Submit();
+        }
 #endif // RS_ENABLE_VK
-            }
-        };
-        RSUploadResourceThread::Instance().PostTask(uploadTexturetask, std::to_string(uniqueId));
-    }
+      }
+    };
+    RSUploadResourceThread::Instance().PostTask(uploadTexturetask,
+                                                std::to_string(uniqueId));
+  }
 }
-}
+} // namespace OHOS::Rosen

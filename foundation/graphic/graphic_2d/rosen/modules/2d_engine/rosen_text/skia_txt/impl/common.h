@@ -23,23 +23,23 @@
 
 namespace OHOS {
 #ifdef TXT_TRACE_DISABLE
-#define DRAWING_TRACE_NAME_FMT_LEVEL(Level, fmt, ...)                       \
-    do {                                                                    \
-        (void)Level;                                                        \
-    } while (0)
+#define DRAWING_TRACE_NAME_FMT_LEVEL(Level, fmt, ...)                          \
+  do {                                                                         \
+    (void)Level;                                                               \
+  } while (0)
 #else
-#define DRAWING_TRACE_NAME_FMT_LEVEL(Level, fmt, ...)                       \
-    do {                                                                    \
-        if (GetDebugTraceLevel() >= Level) {                                \
-            HITRACE_METER_FMT(HITRACE_TAG_GRAPHIC_AGP, fmt, ##__VA_ARGS__); \
-        }                                                                   \
-    } while (0)
+#define DRAWING_TRACE_NAME_FMT_LEVEL(Level, fmt, ...)                          \
+  do {                                                                         \
+    if (GetDebugTraceLevel() >= Level) {                                       \
+      HITRACE_METER_FMT(HITRACE_TAG_GRAPHIC_AGP, fmt, ##__VA_ARGS__);          \
+    }                                                                          \
+  } while (0)
 
-int GetDebugTraceLevel()
-{
-    static int openDebugTraceLevel =
-        std::atoi((OHOS::system::GetParameter("persist.sys.graphic.openDebugTrace", "0")).c_str());
-    return openDebugTraceLevel;
+int GetDebugTraceLevel() {
+  static int openDebugTraceLevel = std::atoi(
+      (OHOS::system::GetParameter("persist.sys.graphic.openDebugTrace", "0"))
+          .c_str());
+  return openDebugTraceLevel;
 }
 #endif
 } // namespace OHOS

@@ -23,17 +23,18 @@
 
 namespace OHOS {
 namespace Rosen {
-class RSHgmConfigChangeCallbackProxy : public IRemoteProxy<RSIHgmConfigChangeCallback> {
+class RSHgmConfigChangeCallbackProxy
+    : public IRemoteProxy<RSIHgmConfigChangeCallback> {
 public:
-    explicit RSHgmConfigChangeCallbackProxy(const sptr<IRemoteObject>& impl);
-    virtual ~RSHgmConfigChangeCallbackProxy() noexcept = default;
+  explicit RSHgmConfigChangeCallbackProxy(const sptr<IRemoteObject> &impl);
+  virtual ~RSHgmConfigChangeCallbackProxy() noexcept = default;
 
-    void OnHgmConfigChanged(std::shared_ptr<RSHgmConfigData> configData) override;
-    void OnHgmRefreshRateModeChanged(int32_t refreshRateMode) override;
-    void OnHgmRefreshRateUpdate(int32_t refreshRate) override;
+  void OnHgmConfigChanged(std::shared_ptr<RSHgmConfigData> configData) override;
+  void OnHgmRefreshRateModeChanged(int32_t refreshRateMode) override;
+  void OnHgmRefreshRateUpdate(int32_t refreshRate) override;
 
 private:
-    static inline BrokerDelegator<RSHgmConfigChangeCallbackProxy> delegator_;
+  static inline BrokerDelegator<RSHgmConfigChangeCallbackProxy> delegator_;
 };
 } // namespace Rosen
 } // namespace OHOS

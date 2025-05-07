@@ -19,19 +19,17 @@
 
 namespace OHOS::Ace::NG {
 
-size_t PixmapData::GetSize() const
-{
-    return pixmap_ ? pixmap_->GetByteCount() : 0;
+size_t PixmapData::GetSize() const {
+  return pixmap_ ? pixmap_->GetByteCount() : 0;
 }
-const void* PixmapData::GetData() const
-{
-    return pixmap_ ? pixmap_->GetPixels() : nullptr;
+const void *PixmapData::GetData() const {
+  return pixmap_ ? pixmap_->GetPixels() : nullptr;
 }
 
-std::string PixmapData::ToString() const
-{
-    return "PixmapData-> pixelMapId: " + pixmap_->GetId() + ",[width*height]:" + "[" +
-           std::to_string(pixmap_->GetWidth()) + "*" + std::to_string(pixmap_->GetHeight()) + "]" +
-           ", ByteCount: " + std::to_string(pixmap_->GetByteCount()) + "(B)";
+std::string PixmapData::ToString() const {
+  return "PixmapData-> pixelMapId: " + pixmap_->GetId() +
+         ",[width*height]:" + "[" + std::to_string(pixmap_->GetWidth()) + "*" +
+         std::to_string(pixmap_->GetHeight()) + "]" +
+         ", ByteCount: " + std::to_string(pixmap_->GetByteCount()) + "(B)";
 }
 } // namespace OHOS::Ace::NG

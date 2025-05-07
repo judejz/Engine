@@ -20,19 +20,18 @@
 
 namespace OHOS::Ace {
 
-struct SvgFeMergeNodeAttribute : SvgFeAttribute {
-};
+struct SvgFeMergeNodeAttribute : SvgFeAttribute {};
 
 class SvgFeMergeNodeDeclaration : public SvgFeDeclaration {
-    DECLARE_ACE_TYPE(SvgFeMergeNodeDeclaration, SvgFeDeclaration);
+  DECLARE_ACE_TYPE(SvgFeMergeNodeDeclaration, SvgFeDeclaration);
 
 public:
-    SvgFeMergeNodeDeclaration() = default;
-    ~SvgFeMergeNodeDeclaration() override = default;
-    void InitializeStyle() override;
+  SvgFeMergeNodeDeclaration() = default;
+  ~SvgFeMergeNodeDeclaration() override = default;
+  void InitializeStyle() override;
 
 protected:
-    void InitSpecialized() override;
+  void InitSpecialized() override;
 };
 
 } // namespace OHOS::Ace

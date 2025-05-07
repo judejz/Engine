@@ -16,8 +16,8 @@
 #ifndef RS_OFFSCREEN_RENDER_THREAD_H
 #define RS_OFFSCREEN_RENDER_THREAD_H
 
-#include <functional>
 #include <event_handler.h>
+#include <functional>
 #include <map>
 #include <mutex>
 #include <sched.h>
@@ -28,31 +28,31 @@ namespace OHOS::Rosen {
 class RenderContext;
 class RSB_EXPORT RSOffscreenRenderThread {
 public:
-    static RSOffscreenRenderThread& Instance();
-    void PostTask(const std::function<void()>& task);
-    void InSertCaptureTask(NodeId nodeId, std::function<void()>& task);
-    const std::function<void()> GetCaptureTask(NodeId nodeId);
+  static RSOffscreenRenderThread &Instance();
+  void PostTask(const std::function<void()> &task);
+  void InSertCaptureTask(NodeId nodeId, std::function<void()> &task);
+  const std::function<void()> GetCaptureTask(NodeId nodeId);
 #ifdef ROSEN_OHOS
-    const std::shared_ptr<RenderContext>& GetRenderContext();
-    void CleanGrResource();
+  const std::shared_ptr<RenderContext> &GetRenderContext();
+  void CleanGrResource();
 #endif
 private:
-    RSOffscreenRenderThread();
-    ~RSOffscreenRenderThread() = default;
-    RSOffscreenRenderThread(const RSOffscreenRenderThread&);
-    RSOffscreenRenderThread(const RSOffscreenRenderThread&&);
-    RSOffscreenRenderThread& operator=(const RSOffscreenRenderThread&);
-    RSOffscreenRenderThread& operator=(const RSOffscreenRenderThread&&);
+  RSOffscreenRenderThread();
+  ~RSOffscreenRenderThread() = default;
+  RSOffscreenRenderThread(const RSOffscreenRenderThread &);
+  RSOffscreenRenderThread(const RSOffscreenRenderThread &&);
+  RSOffscreenRenderThread &operator=(const RSOffscreenRenderThread &);
+  RSOffscreenRenderThread &operator=(const RSOffscreenRenderThread &&);
 
-    std::mutex mutex_;
-    int offscreenRenderNum_ = 0;
+  std::mutex mutex_;
+  int offscreenRenderNum_ = 0;
 
-    std::shared_ptr<AppExecFwk::EventRunner> runner_ = nullptr;
-    std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
+  std::shared_ptr<AppExecFwk::EventRunner> runner_ = nullptr;
+  std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
 #ifdef ROSEN_OHOS
-    std::shared_ptr<RenderContext> renderContext_ = nullptr;
+  std::shared_ptr<RenderContext> renderContext_ = nullptr;
 #endif
-    std::map<NodeId, std::function<void()>> taskMap_;
+  std::map<NodeId, std::function<void()>> taskMap_;
 };
-}
+} // namespace OHOS::Rosen
 #endif // RS_OFFSCREEN_RENDER_THREAD_H

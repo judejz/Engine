@@ -25,29 +25,30 @@ namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT NativeCanvasPath : public OHOS::FFI::FFIData {
 public:
-    NativeCanvasPath();
-    explicit NativeCanvasPath(const std::string& capStr);
-    ~NativeCanvasPath() override;
+  NativeCanvasPath();
+  explicit NativeCanvasPath(const std::string &capStr);
+  ~NativeCanvasPath() override;
 
-    void AddPath(const sptr<NativeCanvasPath>& path);
-    void SetTransform(double scaleX, double skewX, double skewY, double scaleY, double translateX, double translateY);
-    void MoveTo(double x, double y);
-    void LineTo(double x, double y);
-    void Arc(double x, double y, double radius, double startAngle, double endAngle, bool anticlockwise);
-    void ArcTo(double x1, double y1, double x2, double y2, double radius);
-    void QuadraticCurveTo(double cpx, double cpy, double x, double y);
-    void BezierCurveTo(double cp1x, double cp1y, double cp2x, double cp2y, double x, double y);
-    void Ellipse(double x, double y, double radiusX, double radiusY, double rotation, double startAngle,
-        double endAngle, bool anticlockwise);
-    void Rect(double x, double y, double width, double height);
-    void ClosePath();
-    RefPtr<CanvasPath2D> GetCanvasPath2d() const
-    {
-        return path2d_;
-    }
+  void AddPath(const sptr<NativeCanvasPath> &path);
+  void SetTransform(double scaleX, double skewX, double skewY, double scaleY,
+                    double translateX, double translateY);
+  void MoveTo(double x, double y);
+  void LineTo(double x, double y);
+  void Arc(double x, double y, double radius, double startAngle,
+           double endAngle, bool anticlockwise);
+  void ArcTo(double x1, double y1, double x2, double y2, double radius);
+  void QuadraticCurveTo(double cpx, double cpy, double x, double y);
+  void BezierCurveTo(double cp1x, double cp1y, double cp2x, double cp2y,
+                     double x, double y);
+  void Ellipse(double x, double y, double radiusX, double radiusY,
+               double rotation, double startAngle, double endAngle,
+               bool anticlockwise);
+  void Rect(double x, double y, double width, double height);
+  void ClosePath();
+  RefPtr<CanvasPath2D> GetCanvasPath2d() const { return path2d_; }
 
 protected:
-    RefPtr<CanvasPath2D> path2d_;
+  RefPtr<CanvasPath2D> path2d_;
 };
 
 } // namespace OHOS::Ace::Framework

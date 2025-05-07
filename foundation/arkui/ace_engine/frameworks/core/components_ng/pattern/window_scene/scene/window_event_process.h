@@ -25,31 +25,38 @@
 
 namespace OHOS::Ace::NG {
 class WindowEventProcess {
-    DECLARE_DELAYED_SINGLETON(WindowEventProcess);
+  DECLARE_DELAYED_SINGLETON(WindowEventProcess);
+
 public:
-    DISALLOW_COPY_AND_MOVE(WindowEventProcess);
-    void ProcessWindowMouseEvent(int32_t nodeId, sptr<Rosen::Session> session,
-        const std::shared_ptr<MMI::PointerEvent>& pointerEvent);
-    void ProcessWindowDragEvent(int32_t nodeId, sptr<Rosen::Session> session,
-        const std::shared_ptr<MMI::PointerEvent>& pointerEvent);
-    void CleanWindowDragEvent();
+  DISALLOW_COPY_AND_MOVE(WindowEventProcess);
+  void ProcessWindowMouseEvent(
+      int32_t nodeId, sptr<Rosen::Session> session,
+      const std::shared_ptr<MMI::PointerEvent> &pointerEvent);
+  void ProcessWindowDragEvent(
+      int32_t nodeId, sptr<Rosen::Session> session,
+      const std::shared_ptr<MMI::PointerEvent> &pointerEvent);
+  void CleanWindowDragEvent();
 
 private:
-    void UpdateWindowMouseRecord(int32_t nodeId, sptr<Rosen::Session> session,
-        const std::shared_ptr<MMI::PointerEvent>& pointerEvent);
-    void CleanWindowMouseRecord();
-    void ProcessEnterLeaveEvent(int32_t nodeId, sptr<Rosen::Session> session,
-        const std::shared_ptr<MMI::PointerEvent>& pointerEvent);
-    void DispatchPointerEvent(sptr<Rosen::Session> session,
-        const std::shared_ptr<MMI::PointerEvent>& pointerEvent);
-private:
-    int32_t lastWindowNodeId_ { -1 };
-    wptr<Rosen::Session> lastWeakSession_ { nullptr };
-    std::shared_ptr<MMI::PointerEvent> lastPointEvent_ { nullptr };
+  void UpdateWindowMouseRecord(
+      int32_t nodeId, sptr<Rosen::Session> session,
+      const std::shared_ptr<MMI::PointerEvent> &pointerEvent);
+  void CleanWindowMouseRecord();
+  void ProcessEnterLeaveEvent(
+      int32_t nodeId, sptr<Rosen::Session> session,
+      const std::shared_ptr<MMI::PointerEvent> &pointerEvent);
+  void
+  DispatchPointerEvent(sptr<Rosen::Session> session,
+                       const std::shared_ptr<MMI::PointerEvent> &pointerEvent);
 
-    int32_t lastDragWindowNodeId_  { -1 };
-    wptr<Rosen::Session> lastDragSession_ { nullptr };
-    std::shared_ptr<MMI::PointerEvent> lastDragPointEvent_ { nullptr };
+private:
+  int32_t lastWindowNodeId_{-1};
+  wptr<Rosen::Session> lastWeakSession_{nullptr};
+  std::shared_ptr<MMI::PointerEvent> lastPointEvent_{nullptr};
+
+  int32_t lastDragWindowNodeId_{-1};
+  wptr<Rosen::Session> lastDragSession_{nullptr};
+  std::shared_ptr<MMI::PointerEvent> lastDragPointEvent_{nullptr};
 };
 } // namespace OHOS::Ace::NG
 #endif // OHOS_ACE_NG_WINDOW_SCENE_WINDOW_EVENT_PROCESS_H

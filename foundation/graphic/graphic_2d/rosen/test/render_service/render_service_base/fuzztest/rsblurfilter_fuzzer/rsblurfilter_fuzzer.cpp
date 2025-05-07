@@ -37,207 +37,196 @@ namespace Rosen {
 using namespace Drawing;
 
 namespace {
-const uint8_t* g_data = nullptr;
+const uint8_t *g_data = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 } // namespace
 
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
-bool DoOtherFunc(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoOtherFunc(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    float blurRadiusX = GetData<float>();
-    float blurRadiusY = GetData<float>();
-    auto rsBlurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    rsBlurFilter->GetBlurRadiusX();
-    rsBlurFilter->GetBlurRadiusY();
-    rsBlurFilter->IsValid();
-    rsBlurFilter->GetDescription();
-    rsBlurFilter->GetDetailedDescription();
-    rsBlurFilter->Negate();
-    rsBlurFilter->CanSkipFrame();
+  float blurRadiusX = GetData<float>();
+  float blurRadiusY = GetData<float>();
+  auto rsBlurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  rsBlurFilter->GetBlurRadiusX();
+  rsBlurFilter->GetBlurRadiusY();
+  rsBlurFilter->IsValid();
+  rsBlurFilter->GetDescription();
+  rsBlurFilter->GetDetailedDescription();
+  rsBlurFilter->Negate();
+  rsBlurFilter->CanSkipFrame();
 
-    return true;
+  return true;
 }
-bool DoCompose(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoCompose(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    float blurRadiusX = GetData<float>();
-    float blurRadiusY = GetData<float>();
-    auto blurFilter1 = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    auto blurFilter2 = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    auto composedFilter = blurFilter1->Compose(blurFilter2);
-    return true;
+  float blurRadiusX = GetData<float>();
+  float blurRadiusY = GetData<float>();
+  auto blurFilter1 = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  auto blurFilter2 = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  auto composedFilter = blurFilter1->Compose(blurFilter2);
+  return true;
 }
-bool DoAdd(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoAdd(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    float blurRadiusX = GetData<float>();
-    float blurRadiusY = GetData<float>();
-    auto rsBlurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  float blurRadiusX = GetData<float>();
+  float blurRadiusY = GetData<float>();
+  auto rsBlurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
 
-    auto rhs = RSFilter::CreateBlurFilter(blurRadiusX, blurRadiusY);
-    rsBlurFilter->Add(rhs);
-    rsBlurFilter->Sub(rhs);
-    return true;
+  auto rhs = RSFilter::CreateBlurFilter(blurRadiusX, blurRadiusY);
+  rsBlurFilter->Add(rhs);
+  rsBlurFilter->Sub(rhs);
+  return true;
 }
-bool DoMultiply(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoMultiply(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    float blurRadiusX = GetData<float>();
-    float blurRadiusY = GetData<float>();
-    auto rsBlurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  float blurRadiusX = GetData<float>();
+  float blurRadiusY = GetData<float>();
+  auto rsBlurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
 
-    float rhs = GetData<float>();
-    rsBlurFilter->Multiply(rhs);
-    return true;
+  float rhs = GetData<float>();
+  rsBlurFilter->Multiply(rhs);
+  return true;
 }
-bool DoDrawImageRect(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoDrawImageRect(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    float blurRadiusX = GetData<float>();
-    float blurRadiusY = GetData<float>();
-    auto rsBlurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    int32_t width = GetData<int32_t>();
-    int32_t height = GetData<int32_t>();
-    Canvas canvas(width, height);
-    auto image = std::make_shared<Image>();
-    float l = GetData<float>();
-    float t = GetData<float>();
-    float r = GetData<float>();
-    float b = GetData<float>();
-    float l2 = GetData<float>();
-    float t2 = GetData<float>();
-    float r2 = GetData<float>();
-    float b2 = GetData<float>();
-    Rect src(l, t, r, b);
-    Rect dst(l2, t2, r2, b2);
-    rsBlurFilter->DrawImageRect(canvas, image, src, dst);
-    return true;
+  float blurRadiusX = GetData<float>();
+  float blurRadiusY = GetData<float>();
+  auto rsBlurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  int32_t width = GetData<int32_t>();
+  int32_t height = GetData<int32_t>();
+  Canvas canvas(width, height);
+  auto image = std::make_shared<Image>();
+  float l = GetData<float>();
+  float t = GetData<float>();
+  float r = GetData<float>();
+  float b = GetData<float>();
+  float l2 = GetData<float>();
+  float t2 = GetData<float>();
+  float r2 = GetData<float>();
+  float b2 = GetData<float>();
+  Rect src(l, t, r, b);
+  Rect dst(l2, t2, r2, b2);
+  rsBlurFilter->DrawImageRect(canvas, image, src, dst);
+  return true;
 }
-bool DoSetGreyCoef(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetGreyCoef(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
-    float blurRadiusX = GetData<float>();
-    float blurRadiusY = GetData<float>();
-    auto rsBlurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    std::optional<Vector2f> greyCoef;
-    rsBlurFilter->SetGreyCoef(greyCoef);
-    return true;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
+  float blurRadiusX = GetData<float>();
+  float blurRadiusY = GetData<float>();
+  auto rsBlurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  std::optional<Vector2f> greyCoef;
+  rsBlurFilter->SetGreyCoef(greyCoef);
+  return true;
 }
-bool DoIsNearEqual(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoIsNearEqual(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    float blurRadiusX = GetData<float>();
-    float blurRadiusY = GetData<float>();
-    auto rsBlurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    auto rhs = RSFilter::CreateBlurFilter(blurRadiusX, blurRadiusY);
-    float threshold = GetData<float>();
-    rsBlurFilter->IsNearEqual(rhs, threshold);
-    return true;
+  float blurRadiusX = GetData<float>();
+  float blurRadiusY = GetData<float>();
+  auto rsBlurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  auto rhs = RSFilter::CreateBlurFilter(blurRadiusX, blurRadiusY);
+  float threshold = GetData<float>();
+  rsBlurFilter->IsNearEqual(rhs, threshold);
+  return true;
 }
-bool DoIsNearZero(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoIsNearZero(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    float blurRadiusX = GetData<float>();
-    float blurRadiusY = GetData<float>();
-    auto rsBlurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  float blurRadiusX = GetData<float>();
+  float blurRadiusY = GetData<float>();
+  auto rsBlurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
 
-    float threshold = GetData<float>();
-    rsBlurFilter->IsNearZero(threshold);
-    return true;
+  float threshold = GetData<float>();
+  rsBlurFilter->IsNearZero(threshold);
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoOtherFunc(data, size);
-    OHOS::Rosen::DoCompose(data, size);
-    OHOS::Rosen::DoAdd(data, size);
-    OHOS::Rosen::DoMultiply(data, size);
-    OHOS::Rosen::DoDrawImageRect(data, size);
-    OHOS::Rosen::DoSetGreyCoef(data, size);
-    OHOS::Rosen::DoIsNearEqual(data, size);
-    OHOS::Rosen::DoIsNearZero(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoOtherFunc(data, size);
+  OHOS::Rosen::DoCompose(data, size);
+  OHOS::Rosen::DoAdd(data, size);
+  OHOS::Rosen::DoMultiply(data, size);
+  OHOS::Rosen::DoDrawImageRect(data, size);
+  OHOS::Rosen::DoSetGreyCoef(data, size);
+  OHOS::Rosen::DoIsNearEqual(data, size);
+  OHOS::Rosen::DoIsNearZero(data, size);
+  return 0;
 }

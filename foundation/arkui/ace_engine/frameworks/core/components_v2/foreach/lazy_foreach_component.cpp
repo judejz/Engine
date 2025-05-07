@@ -19,42 +19,38 @@
 
 namespace OHOS::Ace::V2 {
 
-RefPtr<Element> LazyForEachComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<LazyForEachElement>(GetId());
+RefPtr<Element> LazyForEachComponent::CreateElement() {
+  return AceType::MakeRefPtr<LazyForEachElement>(GetId());
 }
 
-size_t LazyForEachComponent::TotalCount()
-{
-    return expanded_ ? GetChildren().size() : OnGetTotalCount();
+size_t LazyForEachComponent::TotalCount() {
+  return expanded_ ? GetChildren().size() : OnGetTotalCount();
 }
 
-RefPtr<Component> LazyForEachComponent::GetChildByIndex(size_t index)
-{
-    if (!expanded_) {
-        return OnGetChildByIndex(index);
-    }
+RefPtr<Component> LazyForEachComponent::GetChildByIndex(size_t index) {
+  if (!expanded_) {
+    return OnGetChildByIndex(index);
+  }
 
-    const auto& children = GetChildren();
-    if (index >= children.size()) {
-        return nullptr;
-    }
+  const auto &children = GetChildren();
+  if (index >= children.size()) {
+    return nullptr;
+  }
 
-    auto it = children.begin();
-    std::advance(it, index);
-    return *it;
+  auto it = children.begin();
+  std::advance(it, index);
+  return *it;
 }
 
-std::list<RefPtr<Component>>& LazyForEachComponent::ExpandChildren()
-{
-    if (!expanded_) {
-        size_t totalCount = OnGetTotalCount();
-        for (size_t idx = 0; idx < totalCount; ++idx) {
-            children_.emplace_back(OnGetChildByIndex(idx));
-        }
-        expanded_ = true;
+std::list<RefPtr<Component>> &LazyForEachComponent::ExpandChildren() {
+  if (!expanded_) {
+    size_t totalCount = OnGetTotalCount();
+    for (size_t idx = 0; idx < totalCount; ++idx) {
+      children_.emplace_back(OnGetChildByIndex(idx));
     }
-    return children_;
+    expanded_ = true;
+  }
+  return children_;
 }
 
 } // namespace OHOS::Ace::V2

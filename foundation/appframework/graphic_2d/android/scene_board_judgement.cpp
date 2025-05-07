@@ -17,19 +17,15 @@
 
 namespace OHOS {
 namespace Rosen {
-bool SceneBoardJudgement::IsSceneBoardEnabled()
-{
-    return false;
+bool SceneBoardJudgement::IsSceneBoardEnabled() { return false; }
+
+std::ifstream &SceneBoardJudgement::SafeGetLine(std::ifstream &configFile,
+                                                std::string &line) {
+  static std::ifstream ifs;
+  return ifs;
 }
 
-std::ifstream& SceneBoardJudgement::SafeGetLine(std::ifstream& configFile, std::string& line)
-{
-    static std::ifstream ifs;
-    return ifs;
-}
-
-void SceneBoardJudgement::InitWithConfigFile(const char* filePath, bool& enabled)
-{
-}
+void SceneBoardJudgement::InitWithConfigFile(const char *filePath,
+                                             bool &enabled) {}
 } // namespace Rosen
 } // namespace OHOS

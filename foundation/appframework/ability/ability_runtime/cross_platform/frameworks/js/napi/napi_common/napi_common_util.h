@@ -22,8 +22,9 @@
 
 namespace OHOS {
 namespace AppExecFwk {
-bool IsTypeForNapiValue(napi_env env, napi_value param, napi_valuetype expectType);
-bool UnwrapString(napi_env env, napi_value param, std::string& value);
+bool IsTypeForNapiValue(napi_env env, napi_value param,
+                        napi_valuetype expectType);
+bool UnwrapString(napi_env env, napi_value param, std::string &value);
 
 /**
  * @brief Get the native string from the JSObject of the given property name.
@@ -35,7 +36,8 @@ bool UnwrapString(napi_env env, napi_value param, std::string& value);
  *
  * @return Return true if successful, else return false.
  */
-bool UnwrapStringByPropertyName(napi_env env, napi_value jsObject, const char* propertyName, std::string& value);
+bool UnwrapStringByPropertyName(napi_env env, napi_value jsObject,
+                                const char *propertyName, std::string &value);
 
 /**
  * @brief Get the JSValue of the specified name from the JS object.
@@ -45,12 +47,15 @@ bool UnwrapStringByPropertyName(napi_env env, napi_value jsObject, const char* p
  * @param propertyName Indicates the name of the property.
  * @param expectType Indicates expected JS data type.
  *
- * @return Return the property value of the specified property name int jsObject on success, otherwise return nullptr.
+ * @return Return the property value of the specified property name int jsObject
+ * on success, otherwise return nullptr.
  */
-napi_value GetPropertyValueByPropertyName(
-    napi_env env, napi_value jsObject, const char* propertyName, napi_valuetype expectType);
+napi_value GetPropertyValueByPropertyName(napi_env env, napi_value jsObject,
+                                          const char *propertyName,
+                                          napi_valuetype expectType);
 
-bool SetPropertyValueByPropertyName(napi_env env, napi_value jsObject, const char *propertyName, napi_value value);
+bool SetPropertyValueByPropertyName(napi_env env, napi_value jsObject,
+                                    const char *propertyName, napi_value value);
 
 /**
  * @brief Indicates the specified attribute exists in the object passed by JS.
@@ -61,9 +66,11 @@ bool SetPropertyValueByPropertyName(napi_env env, napi_value jsObject, const cha
  *
  * @return Returns true if the attribute exists, else returns false.
  */
-bool IsExistsByPropertyName(napi_env env, napi_value jsObject, const char* propertyName);
+bool IsExistsByPropertyName(napi_env env, napi_value jsObject,
+                            const char *propertyName);
 
-std::string UnwrapStringFromJS(napi_env env, napi_value param, const std::string& defaultValue = "");
+std::string UnwrapStringFromJS(napi_env env, napi_value param,
+                               const std::string &defaultValue = "");
 } // namespace AppExecFwk
 } // namespace OHOS
 #endif // OHOS_ABILITY_RUNTIME_NAPI_COMMON_UTIL_H

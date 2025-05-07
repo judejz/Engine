@@ -30,38 +30,39 @@ class RSEffectRenderNode;
 
 class RSNodeVisitor : public std::enable_shared_from_this<RSNodeVisitor> {
 public:
-    RSNodeVisitor() = default;
-    RSNodeVisitor(const RSNodeVisitor&) = delete;
-    RSNodeVisitor(const RSNodeVisitor&&) = delete;
-    RSNodeVisitor& operator=(const RSNodeVisitor&) = delete;
-    RSNodeVisitor& operator=(const RSNodeVisitor&&) = delete;
-    virtual ~RSNodeVisitor() = default;
+  RSNodeVisitor() = default;
+  RSNodeVisitor(const RSNodeVisitor &) = delete;
+  RSNodeVisitor(const RSNodeVisitor &&) = delete;
+  RSNodeVisitor &operator=(const RSNodeVisitor &) = delete;
+  RSNodeVisitor &operator=(const RSNodeVisitor &&) = delete;
+  virtual ~RSNodeVisitor() = default;
 
-    virtual void QuickPrepareDisplayRenderNode(RSDisplayRenderNode& node) {};
-    virtual void QuickPrepareSurfaceRenderNode(RSSurfaceRenderNode& node) {};
-    virtual void QuickPrepareCanvasRenderNode(RSCanvasRenderNode& node) {};
-    virtual void QuickPrepareEffectRenderNode(RSEffectRenderNode& node) {};
-    virtual void QuickPrepareChildren(RSRenderNode& node) {};
+  virtual void QuickPrepareDisplayRenderNode(RSDisplayRenderNode &node){};
+  virtual void QuickPrepareSurfaceRenderNode(RSSurfaceRenderNode &node){};
+  virtual void QuickPrepareCanvasRenderNode(RSCanvasRenderNode &node){};
+  virtual void QuickPrepareEffectRenderNode(RSEffectRenderNode &node){};
+  virtual void QuickPrepareChildren(RSRenderNode &node){};
 
-    virtual void PrepareChildren(RSRenderNode& node) = 0;
-    virtual void PrepareCanvasRenderNode(RSCanvasRenderNode& node) = 0;
-    virtual void PrepareDisplayRenderNode(RSDisplayRenderNode& node) = 0;
-    virtual void PrepareProxyRenderNode(RSProxyRenderNode& node) = 0;
-    virtual void PrepareRootRenderNode(RSRootRenderNode& node) = 0;
-    virtual void PrepareSurfaceRenderNode(RSSurfaceRenderNode& node) = 0;
-    virtual void PrepareEffectRenderNode(RSEffectRenderNode& node) = 0;
+  virtual void PrepareChildren(RSRenderNode &node) = 0;
+  virtual void PrepareCanvasRenderNode(RSCanvasRenderNode &node) = 0;
+  virtual void PrepareDisplayRenderNode(RSDisplayRenderNode &node) = 0;
+  virtual void PrepareProxyRenderNode(RSProxyRenderNode &node) = 0;
+  virtual void PrepareRootRenderNode(RSRootRenderNode &node) = 0;
+  virtual void PrepareSurfaceRenderNode(RSSurfaceRenderNode &node) = 0;
+  virtual void PrepareEffectRenderNode(RSEffectRenderNode &node) = 0;
 
-    virtual void ProcessChildren(RSRenderNode& node) = 0;
-    virtual void ProcessCanvasRenderNode(RSCanvasRenderNode& node) = 0;
-    virtual void ProcessDisplayRenderNode(RSDisplayRenderNode& node) = 0;
-    virtual void ProcessProxyRenderNode(RSProxyRenderNode& node) = 0;
-    virtual void ProcessRootRenderNode(RSRootRenderNode& node) = 0;
-    virtual void ProcessSurfaceRenderNode(RSSurfaceRenderNode& node) = 0;
-    virtual void ProcessEffectRenderNode(RSEffectRenderNode& node) = 0;
+  virtual void ProcessChildren(RSRenderNode &node) = 0;
+  virtual void ProcessCanvasRenderNode(RSCanvasRenderNode &node) = 0;
+  virtual void ProcessDisplayRenderNode(RSDisplayRenderNode &node) = 0;
+  virtual void ProcessProxyRenderNode(RSProxyRenderNode &node) = 0;
+  virtual void ProcessRootRenderNode(RSRootRenderNode &node) = 0;
+  virtual void ProcessSurfaceRenderNode(RSSurfaceRenderNode &node) = 0;
+  virtual void ProcessEffectRenderNode(RSEffectRenderNode &node) = 0;
 
-    virtual void AddSurfaceChangedCallBack(uint64_t id,
-        const std::function<void(float, float, float, float)>& callback) {};
-    virtual void RemoveSurfaceChangedCallBack(uint64_t id) {};
+  virtual void AddSurfaceChangedCallBack(
+      uint64_t id,
+      const std::function<void(float, float, float, float)> &callback){};
+  virtual void RemoveSurfaceChangedCallBack(uint64_t id){};
 };
 
 } // namespace Rosen

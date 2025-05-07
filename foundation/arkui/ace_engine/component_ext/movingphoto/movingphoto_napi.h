@@ -30,6 +30,7 @@ napi_value JsOnFinish(napi_env env, napi_callback_info info);
 napi_value JsOnError(napi_env env, napi_callback_info info);
 napi_value StartPlayback(napi_env env, napi_callback_info info);
 napi_value StopPlayback(napi_env env, napi_callback_info info);
-napi_value MovingPhotoControllerConstructor(napi_env env, napi_callback_info info);
+napi_value MovingPhotoControllerConstructor(napi_env env,
+                                            napi_callback_info info);
 } // namespace OHOS::Ace
 #endif // COMPONENT_EXT_MOVING_PHOTO_MOVING_PHOTO_NAPI_H

@@ -23,20 +23,21 @@
 namespace OHOS::Ace {
 
 class WebElement : public RenderElement, public FocusNode {
-    DECLARE_ACE_TYPE(WebElement, RenderElement, FocusNode);
+  DECLARE_ACE_TYPE(WebElement, RenderElement, FocusNode);
 
 public:
-    void SetNewComponent(const RefPtr<Component>& newComponent) override;
+  void SetNewComponent(const RefPtr<Component> &newComponent) override;
 
-    void Update() override;
+  void Update() override;
 
-    void OnFocus() override;
+  void OnFocus() override;
 
-    void OnBlur() override;
+  void OnBlur() override;
 
-    bool OnKeyEvent(const KeyEvent& keyEvent) override;
+  bool OnKeyEvent(const KeyEvent &keyEvent) override;
+
 private:
-    std::string webSrc_;
+  std::string webSrc_;
 };
 
 } // namespace OHOS::Ace

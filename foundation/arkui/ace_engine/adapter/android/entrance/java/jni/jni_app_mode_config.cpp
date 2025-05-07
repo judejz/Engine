@@ -22,49 +22,47 @@
 #include "base/utils/utils.h"
 
 namespace OHOS::Ace::Platform {
-bool JniAppModeConfig::Register()
-{
-    LOGI("JniAppModeConfig register start.");
-    static const JNINativeMethod methods[] = {
-        {
-            .name = "nativeInitAppMode",
-            .signature = "()V",
-            .fnPtr = reinterpret_cast<void*>(&InitAppMode),
-        },
-    };
+bool JniAppModeConfig::Register() {
+  LOGI("JniAppModeConfig register start.");
+  static const JNINativeMethod methods[] = {
+      {
+          .name = "nativeInitAppMode",
+          .signature = "()V",
+          .fnPtr = reinterpret_cast<void *>(&InitAppMode),
+      },
+  };
 
-    auto env = JniEnvironment::GetInstance().GetJniEnv();
-    if (!env) {
-        LOGE("JNI JniAppModeConfig: null java env");
-        return false;
-    }
+  auto env = JniEnvironment::GetInstance().GetJniEnv();
+  if (!env) {
+    LOGE("JNI JniAppModeConfig: null java env");
+    return false;
+  }
 
-    const jclass clazz = env->FindClass("ohos/ace/adapter/AppModeConfig");
-    if (clazz == nullptr) {
-        LOGE("JNI JniAppModeConfig: can't find java class AppModeConfig");
-        return false;
-    }
-    bool ret = env->RegisterNatives(clazz, methods, Ace::ArraySize(methods)) == 0;
-    env->DeleteLocalRef(clazz);
-    return ret;
+  const jclass clazz = env->FindClass("ohos/ace/adapter/AppModeConfig");
+  if (clazz == nullptr) {
+    LOGE("JNI JniAppModeConfig: can't find java class AppModeConfig");
+    return false;
+  }
+  bool ret = env->RegisterNatives(clazz, methods, Ace::ArraySize(methods)) == 0;
+  env->DeleteLocalRef(clazz);
+  return ret;
 }
 
-void JniAppModeConfig::InitAppMode(JNIEnv* env, jclass myclass)
-{
-    LOGI("JniAppModeConfig: SetAppMode");
-    if (env == nullptr) {
-        LOGE("env is nullptr");
-        return;
-    }
+void JniAppModeConfig::InitAppMode(JNIEnv *env, jclass myclass) {
+  LOGI("JniAppModeConfig: SetAppMode");
+  if (env == nullptr) {
+    LOGE("env is nullptr");
+    return;
+  }
 
-    LOGI("Register stage mode jni.");
-    if (!OHOS::AbilityRuntime::Platform::StageJniRegistry::Register()) {
-        LOGE("JNI Onload: failed to register StageJniRegistry");
-        return;
-    }
-    if (!OHOS::Ace::Platform::JniRegistry::Register()) {
-        LOGE("JNI Onload: failed to call JniRegistry");
-        return;
-    }
+  LOGI("Register stage mode jni.");
+  if (!OHOS::AbilityRuntime::Platform::StageJniRegistry::Register()) {
+    LOGE("JNI Onload: failed to register StageJniRegistry");
+    return;
+  }
+  if (!OHOS::Ace::Platform::JniRegistry::Register()) {
+    LOGE("JNI Onload: failed to call JniRegistry");
+    return;
+  }
 }
 } // namespace OHOS::Ace::Platform

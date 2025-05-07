@@ -52,65 +52,62 @@ constexpr int32_t SIGNAL_FOR_GC = 60;
 constexpr int32_t GC_CHECK_PERIOD = 1;
 pthread_t g_signalThread;
 
-void CheckGcSignal()
-{
-    // Check if GC signal is in pending signal set
-    sigset_t sigSet;
-    sigemptyset(&sigSet);
-    sigaddset(&sigSet, SIGNAL_FOR_GC);
-    struct timespec interval = {
-        .tv_sec = 0,
-        .tv_nsec = 0,
-    };
-    int32_t result = sigtimedwait(&sigSet, nullptr, &interval);
-    if (result < 0) {
-        if (errno != EAGAIN && errno != EINTR) {
-            LOGE("Failed to wait signals, errno = %{public}d", errno);
-            return;
-        }
-    } else {
-        ACE_DCHECK(result == SIGNAL_FOR_GC);
-
-        // Start GC
-        LOGE("Receive GC signal");
-        AceEngine::Get().TriggerGarbageCollection();
+void CheckGcSignal() {
+  // Check if GC signal is in pending signal set
+  sigset_t sigSet;
+  sigemptyset(&sigSet);
+  sigaddset(&sigSet, SIGNAL_FOR_GC);
+  struct timespec interval = {
+      .tv_sec = 0,
+      .tv_nsec = 0,
+  };
+  int32_t result = sigtimedwait(&sigSet, nullptr, &interval);
+  if (result < 0) {
+    if (errno != EAGAIN && errno != EINTR) {
+      LOGE("Failed to wait signals, errno = %{public}d", errno);
+      return;
     }
+  } else {
+    ACE_DCHECK(result == SIGNAL_FOR_GC);
 
-    // Check again
-    AnrThread::AnrThread::PostTaskToTaskRunner(CheckGcSignal, GC_CHECK_PERIOD, "ArkUIWatchDogCheckGcSignal");
+    // Start GC
+    LOGE("Receive GC signal");
+    AceEngine::Get().TriggerGarbageCollection();
+  }
+
+  // Check again
+  AnrThread::AnrThread::PostTaskToTaskRunner(CheckGcSignal, GC_CHECK_PERIOD,
+                                             "ArkUIWatchDogCheckGcSignal");
 }
 
-inline int32_t BlockGcSignal()
-{
-    // Block GC signal on current thread.
-    sigset_t sigSet;
-    sigemptyset(&sigSet);
-    sigaddset(&sigSet, SIGNAL_FOR_GC);
-    return pthread_sigmask(SIG_BLOCK, &sigSet, nullptr);
+inline int32_t BlockGcSignal() {
+  // Block GC signal on current thread.
+  sigset_t sigSet;
+  sigemptyset(&sigSet);
+  sigaddset(&sigSet, SIGNAL_FOR_GC);
+  return pthread_sigmask(SIG_BLOCK, &sigSet, nullptr);
 }
 
-void OnSignalReceive(int32_t sigNum)
-{
-    // Forward GC signal to signal handling thread
-    pthread_kill(g_signalThread, sigNum);
-    BlockGcSignal();
+void OnSignalReceive(int32_t sigNum) {
+  // Forward GC signal to signal handling thread
+  pthread_kill(g_signalThread, sigNum);
+  BlockGcSignal();
 }
 
-void InitializeGcTrigger()
-{
-    // Record watch dog thread as signal handling thread
-    g_signalThread = pthread_self();
+void InitializeGcTrigger() {
+  // Record watch dog thread as signal handling thread
+  g_signalThread = pthread_self();
 
-    int32_t result = BlockGcSignal();
-    if (result != 0) {
-        LOGE("Failed to block GC signal, errno = %{public}d", result);
-        return;
-    }
+  int32_t result = BlockGcSignal();
+  if (result != 0) {
+    LOGE("Failed to block GC signal, errno = %{public}d", result);
+    return;
+  }
 
-    // Start to receive GC signal
-    signal(SIGNAL_FOR_GC, OnSignalReceive);
-    // Start check GC signal
-    CheckGcSignal();
+  // Start to receive GC signal
+  signal(SIGNAL_FOR_GC, OnSignalReceive);
+  // Start check GC signal
+  CheckGcSignal();
 }
 #endif // #if defined(OHOS_PLATFORM) || defined(ANDROID_PLATFORM)
 
@@ -118,388 +115,386 @@ void InitializeGcTrigger()
 
 class ThreadWatcher final : public Referenced {
 public:
-    ThreadWatcher(int32_t instanceId, TaskExecutor::TaskType type, bool useUIAsJSThread = false);
-    ~ThreadWatcher() override;
+  ThreadWatcher(int32_t instanceId, TaskExecutor::TaskType type,
+                bool useUIAsJSThread = false);
+  ~ThreadWatcher() override;
 
-    void SetTaskExecutor(const RefPtr<TaskExecutor>& taskExecutor);
+  void SetTaskExecutor(const RefPtr<TaskExecutor> &taskExecutor);
 
-    void BuriedBomb(uint64_t bombId);
-    void DefusingBomb();
+  void BuriedBomb(uint64_t bombId);
+  void DefusingBomb();
 
 private:
-    void InitThreadName();
-    void CheckAndResetIfNeeded();
-    bool IsThreadStuck();
-    void HiviewReport() const;
-    void RawReport(RawEventType type) const;
-    void PostCheckTask();
-    void TagIncrease();
-    void Check();
-    void ShowDialog() const;
-    void DefusingTopBomb();
-    void DetonatedBomb();
+  void InitThreadName();
+  void CheckAndResetIfNeeded();
+  bool IsThreadStuck();
+  void HiviewReport() const;
+  void RawReport(RawEventType type) const;
+  void PostCheckTask();
+  void TagIncrease();
+  void Check();
+  void ShowDialog() const;
+  void DefusingTopBomb();
+  void DetonatedBomb();
 
-    mutable std::shared_mutex mutex_;
-    int32_t instanceId_ = 0;
-    TaskExecutor::TaskType type_;
-    std::string threadName_;
-    int32_t loopTime_ = 0;
-    int32_t threadTag_ = 0;
-    int32_t lastLoopTime_ = 0;
-    int32_t lastThreadTag_ = 0;
-    int32_t freezeCount_ = 0;
-    int64_t lastTaskId_ = -1;
-    State state_ = State::NORMAL;
-    WeakPtr<TaskExecutor> taskExecutor_;
-    std::queue<uint64_t> inputTaskIds_;
-    bool canShowDialog_ = true;
-    int32_t showDialogCount_ = 0;
-    bool useUIAsJSThread_ = false;
+  mutable std::shared_mutex mutex_;
+  int32_t instanceId_ = 0;
+  TaskExecutor::TaskType type_;
+  std::string threadName_;
+  int32_t loopTime_ = 0;
+  int32_t threadTag_ = 0;
+  int32_t lastLoopTime_ = 0;
+  int32_t lastThreadTag_ = 0;
+  int32_t freezeCount_ = 0;
+  int64_t lastTaskId_ = -1;
+  State state_ = State::NORMAL;
+  WeakPtr<TaskExecutor> taskExecutor_;
+  std::queue<uint64_t> inputTaskIds_;
+  bool canShowDialog_ = true;
+  int32_t showDialogCount_ = 0;
+  bool useUIAsJSThread_ = false;
 };
 
-ThreadWatcher::ThreadWatcher(int32_t instanceId, TaskExecutor::TaskType type, bool useUIAsJSThread)
-    : instanceId_(instanceId), type_(type), useUIAsJSThread_(useUIAsJSThread)
-{
-    InitThreadName();
-    AnrThread::PostTaskToTaskRunner(
-        [weak = Referenced::WeakClaim(this)]() {
-            auto sp = weak.Upgrade();
-            CHECK_NULL_VOID(sp);
-            sp->Check();
-        },
-        NORMAL_CHECK_PERIOD, "ArkUIWatchDogCheck");
+ThreadWatcher::ThreadWatcher(int32_t instanceId, TaskExecutor::TaskType type,
+                             bool useUIAsJSThread)
+    : instanceId_(instanceId), type_(type), useUIAsJSThread_(useUIAsJSThread) {
+  InitThreadName();
+  AnrThread::PostTaskToTaskRunner(
+      [weak = Referenced::WeakClaim(this)]() {
+        auto sp = weak.Upgrade();
+        CHECK_NULL_VOID(sp);
+        sp->Check();
+      },
+      NORMAL_CHECK_PERIOD, "ArkUIWatchDogCheck");
 }
 
 ThreadWatcher::~ThreadWatcher() {}
 
-void ThreadWatcher::SetTaskExecutor(const RefPtr<TaskExecutor>& taskExecutor)
-{
-    taskExecutor_ = taskExecutor;
+void ThreadWatcher::SetTaskExecutor(const RefPtr<TaskExecutor> &taskExecutor) {
+  taskExecutor_ = taskExecutor;
 }
 
-void ThreadWatcher::BuriedBomb(uint64_t bombId)
-{
-    std::unique_lock<std::shared_mutex> lock(mutex_);
-    inputTaskIds_.emplace(bombId);
+void ThreadWatcher::BuriedBomb(uint64_t bombId) {
+  std::unique_lock<std::shared_mutex> lock(mutex_);
+  inputTaskIds_.emplace(bombId);
 }
 
-void ThreadWatcher::DefusingBomb()
-{
-    auto taskExecutor = taskExecutor_.Upgrade();
-    CHECK_NULL_VOID(taskExecutor);
+void ThreadWatcher::DefusingBomb() {
+  auto taskExecutor = taskExecutor_.Upgrade();
+  CHECK_NULL_VOID(taskExecutor);
+  taskExecutor->PostTask(
+      [weak = Referenced::WeakClaim(this)]() {
+        auto sp = weak.Upgrade();
+        if (sp) {
+          sp->DefusingTopBomb();
+        }
+      },
+      type_, "ArkUIWatchDogDefusingTopBomb");
+}
+
+void ThreadWatcher::DefusingTopBomb() {
+  std::unique_lock<std::shared_mutex> lock(mutex_);
+  if (inputTaskIds_.empty()) {
+    return;
+  }
+
+  inputTaskIds_.pop();
+}
+
+void ThreadWatcher::InitThreadName() {
+  switch (type_) {
+  case TaskExecutor::TaskType::JS:
+    threadName_ = JS_THREAD_NAME;
+    break;
+  case TaskExecutor::TaskType::UI:
+    threadName_ = UI_THREAD_NAME;
+    break;
+  default:
+    threadName_ = UNKNOWN_THREAD_NAME;
+    break;
+  }
+}
+
+void ThreadWatcher::DetonatedBomb() {
+  std::shared_lock<std::shared_mutex> lock(mutex_);
+  if (inputTaskIds_.empty()) {
+    return;
+  }
+
+  uint64_t currentTime = GetMilliseconds();
+  uint64_t bombId = inputTaskIds_.front();
+  if (currentTime - bombId > ANR_INPUT_FREEZE_TIME) {
+    LOGE("Detonated the Bomb, which bombId is %{public}s and currentTime is "
+         "%{public}s",
+         std::to_string(bombId).c_str(), std::to_string(currentTime).c_str());
+    if (canShowDialog_) {
+      ShowDialog();
+      canShowDialog_ = false;
+      showDialogCount_ = 0;
+    } else {
+      LOGE("Can not show dialog when detonated the Bomb.");
+    }
+
+    std::queue<uint64_t> empty;
+    std::swap(empty, inputTaskIds_);
+  }
+}
+
+void ThreadWatcher::Check() {
+  int32_t period = NORMAL_CHECK_PERIOD;
+  if (!IsThreadStuck()) {
+    if (state_ == State::FREEZE) {
+      RawReport(RawEventType::RECOVER);
+    }
+    freezeCount_ = 0;
+    state_ = State::NORMAL;
+    canShowDialog_ = true;
+    showDialogCount_ = 0;
+  } else {
+    if (state_ == State::NORMAL) {
+      HiviewReport();
+      RawReport(RawEventType::WARNING);
+      state_ = State::WARNING;
+      period = WARNING_CHECK_PERIOD;
+    } else if (state_ == State::WARNING) {
+      RawReport(RawEventType::FREEZE);
+      state_ = State::FREEZE;
+      period = FREEZE_CHECK_PERIOD;
+      DetonatedBomb();
+    } else {
+      if (!canShowDialog_) {
+        showDialogCount_++;
+        if (showDialogCount_ >= ANR_DIALOG_BLOCK_TIME) {
+          canShowDialog_ = true;
+          showDialogCount_ = 0;
+        }
+      }
+
+      if (++freezeCount_ >= 5) {
+        RawReport(RawEventType::FREEZE);
+        freezeCount_ = 0;
+      }
+      period = FREEZE_CHECK_PERIOD;
+      DetonatedBomb();
+    }
+  }
+
+  AnrThread::PostTaskToTaskRunner(
+      [weak = Referenced::WeakClaim(this)]() {
+        auto sp = weak.Upgrade();
+        CHECK_NULL_VOID(sp);
+        sp->Check();
+      },
+      period, "ArkUIWatchDogThreadStateCheck");
+}
+
+void ThreadWatcher::CheckAndResetIfNeeded() {
+  {
+    std::shared_lock<std::shared_mutex> lock(mutex_);
+    if (loopTime_ < INT32_MAX) {
+      return;
+    }
+  }
+
+  std::unique_lock<std::shared_mutex> lock(mutex_);
+  loopTime_ = 0;
+  threadTag_ = 0;
+}
+
+bool ThreadWatcher::IsThreadStuck() {
+  bool res = false;
+  auto taskExecutor = taskExecutor_.Upgrade();
+  CHECK_NULL_RETURN(taskExecutor, false);
+  uint32_t taskId = taskExecutor->GetTotalTaskNum(type_);
+  if (useUIAsJSThread_) {
+    taskId += taskExecutor->GetTotalTaskNum(TaskExecutor::TaskType::JS);
+  }
+  {
+    std::shared_lock<std::shared_mutex> lock(mutex_);
+    if (((loopTime_ - threadTag_) > (lastLoopTime_ - lastThreadTag_)) &&
+        (lastTaskId_ == taskId)) {
+      std::string abilityName;
+      if (AceEngine::Get().GetContainer(instanceId_) != nullptr) {
+        abilityName =
+            AceEngine::Get().GetContainer(instanceId_)->GetHostClassName();
+      }
+      LOGE("thread stuck, ability: %{public}s, instanceId: %{public}d, thread: "
+           "%{public}s, looptime: %{public}d, "
+           "checktime: %{public}d",
+           abilityName.c_str(), instanceId_, threadName_.c_str(), loopTime_,
+           threadTag_);
+      res = true;
+    }
+    lastTaskId_ = taskId;
+    lastLoopTime_ = loopTime_;
+    lastThreadTag_ = threadTag_;
+  }
+  CheckAndResetIfNeeded();
+  PostCheckTask();
+  return res;
+}
+
+void ThreadWatcher::HiviewReport() const {
+  if (type_ == TaskExecutor::TaskType::JS) {
+    EventReport::SendJsException(JsExcepType::JS_THREAD_STUCK);
+  } else if (type_ == TaskExecutor::TaskType::UI) {
+    EventReport::SendRenderException(RenderExcepType::UI_THREAD_STUCK);
+  }
+}
+
+void ThreadWatcher::RawReport(RawEventType type) const {
+  std::string message;
+  int32_t tid = 0;
+  auto taskExecutor = taskExecutor_.Upgrade();
+  if (taskExecutor) {
+    if (type == RawEventType::FREEZE &&
+        (type_ == TaskExecutor::TaskType::JS ||
+         (useUIAsJSThread_ && (type_ == TaskExecutor::TaskType::UI)))) {
+      auto m = std::make_shared<std::mutex>();
+      std::lock_guard lk(*m);
+      auto engine = EngineHelper::GetEngine(instanceId_);
+      message = engine ? engine->GetStacktraceMessage() : "";
+
+      taskExecutor->PostTask(
+          [engine, m]() mutable {
+            std::lock_guard lk(*m);
+            engine.Reset();
+          },
+          TaskExecutor::TaskType::JS, "ArkUIWatchDogEngineReset");
+    }
+    tid = taskExecutor->GetTid(type_);
+  }
+
+  std::string threadInfo = "Blocked thread id = " + std::to_string(tid) + "\n";
+  threadInfo += "JSVM instance id = " + std::to_string(instanceId_) + "\n";
+  message = threadInfo + message;
+  EventReport::ANRRawReport(type, AceApplicationInfo::GetInstance().GetUid(),
+                            AceApplicationInfo::GetInstance().GetPackageName(),
+                            AceApplicationInfo::GetInstance().GetProcessName(),
+                            message);
+}
+
+void ThreadWatcher::ShowDialog() const {
+  EventReport::ANRShowDialog(
+      AceApplicationInfo::GetInstance().GetUid(),
+      AceApplicationInfo::GetInstance().GetPackageName(),
+      AceApplicationInfo::GetInstance().GetProcessName());
+}
+
+void ThreadWatcher::PostCheckTask() {
+  auto taskExecutor = taskExecutor_.Upgrade();
+  if (taskExecutor) {
+    // post task to specified thread to check it
     taskExecutor->PostTask(
         [weak = Referenced::WeakClaim(this)]() {
-            auto sp = weak.Upgrade();
-            if (sp) {
-                sp->DefusingTopBomb();
-            }
+          auto sp = weak.Upgrade();
+          CHECK_NULL_VOID(sp);
+          sp->TagIncrease();
         },
-        type_, "ArkUIWatchDogDefusingTopBomb");
-}
-
-void ThreadWatcher::DefusingTopBomb()
-{
+        type_, "ArkUIWatchDogTagIncrease");
     std::unique_lock<std::shared_mutex> lock(mutex_);
-    if (inputTaskIds_.empty()) {
-        return;
-    }
-
-    inputTaskIds_.pop();
-}
-
-void ThreadWatcher::InitThreadName()
-{
-    switch (type_) {
-        case TaskExecutor::TaskType::JS:
-            threadName_ = JS_THREAD_NAME;
-            break;
-        case TaskExecutor::TaskType::UI:
-            threadName_ = UI_THREAD_NAME;
-            break;
-        default:
-            threadName_ = UNKNOWN_THREAD_NAME;
-            break;
-    }
-}
-
-void ThreadWatcher::DetonatedBomb()
-{
-    std::shared_lock<std::shared_mutex> lock(mutex_);
-    if (inputTaskIds_.empty()) {
-        return;
-    }
-
-    uint64_t currentTime = GetMilliseconds();
-    uint64_t bombId = inputTaskIds_.front();
-    if (currentTime - bombId > ANR_INPUT_FREEZE_TIME) {
-        LOGE("Detonated the Bomb, which bombId is %{public}s and currentTime is %{public}s",
-            std::to_string(bombId).c_str(), std::to_string(currentTime).c_str());
-        if (canShowDialog_) {
-            ShowDialog();
-            canShowDialog_ = false;
-            showDialogCount_ = 0;
-        } else {
-            LOGE("Can not show dialog when detonated the Bomb.");
-        }
-
-        std::queue<uint64_t> empty;
-        std::swap(empty, inputTaskIds_);
-    }
-}
-
-void ThreadWatcher::Check()
-{
-    int32_t period = NORMAL_CHECK_PERIOD;
-    if (!IsThreadStuck()) {
-        if (state_ == State::FREEZE) {
-            RawReport(RawEventType::RECOVER);
-        }
-        freezeCount_ = 0;
-        state_ = State::NORMAL;
-        canShowDialog_ = true;
-        showDialogCount_ = 0;
-    } else {
-        if (state_ == State::NORMAL) {
-            HiviewReport();
-            RawReport(RawEventType::WARNING);
-            state_ = State::WARNING;
-            period = WARNING_CHECK_PERIOD;
-        } else if (state_ == State::WARNING) {
-            RawReport(RawEventType::FREEZE);
-            state_ = State::FREEZE;
-            period = FREEZE_CHECK_PERIOD;
-            DetonatedBomb();
-        } else {
-            if (!canShowDialog_) {
-                showDialogCount_++;
-                if (showDialogCount_ >= ANR_DIALOG_BLOCK_TIME) {
-                    canShowDialog_ = true;
-                    showDialogCount_ = 0;
-                }
-            }
-
-            if (++freezeCount_ >= 5) {
-                RawReport(RawEventType::FREEZE);
-                freezeCount_ = 0;
-            }
-            period = FREEZE_CHECK_PERIOD;
-            DetonatedBomb();
-        }
-    }
-
-    AnrThread::PostTaskToTaskRunner(
-        [weak = Referenced::WeakClaim(this)]() {
-            auto sp = weak.Upgrade();
-            CHECK_NULL_VOID(sp);
-            sp->Check();
-        },
-        period, "ArkUIWatchDogThreadStateCheck");
-}
-
-void ThreadWatcher::CheckAndResetIfNeeded()
-{
-    {
-        std::shared_lock<std::shared_mutex> lock(mutex_);
-        if (loopTime_ < INT32_MAX) {
-            return;
-        }
-    }
-
-    std::unique_lock<std::shared_mutex> lock(mutex_);
-    loopTime_ = 0;
-    threadTag_ = 0;
-}
-
-bool ThreadWatcher::IsThreadStuck()
-{
-    bool res = false;
-    auto taskExecutor = taskExecutor_.Upgrade();
-    CHECK_NULL_RETURN(taskExecutor, false);
-    uint32_t taskId = taskExecutor->GetTotalTaskNum(type_);
-    if (useUIAsJSThread_) {
-        taskId += taskExecutor->GetTotalTaskNum(TaskExecutor::TaskType::JS);
-    }
-    {
-        std::shared_lock<std::shared_mutex> lock(mutex_);
-        if (((loopTime_ - threadTag_) > (lastLoopTime_ - lastThreadTag_)) && (lastTaskId_ == taskId)) {
-            std::string abilityName;
-            if (AceEngine::Get().GetContainer(instanceId_) != nullptr) {
-                abilityName = AceEngine::Get().GetContainer(instanceId_)->GetHostClassName();
-            }
-            LOGE("thread stuck, ability: %{public}s, instanceId: %{public}d, thread: %{public}s, looptime: %{public}d, "
-                 "checktime: %{public}d",
-                abilityName.c_str(), instanceId_, threadName_.c_str(), loopTime_, threadTag_);
-            res = true;
-        }
-        lastTaskId_ = taskId;
-        lastLoopTime_ = loopTime_;
-        lastThreadTag_ = threadTag_;
-    }
-    CheckAndResetIfNeeded();
-    PostCheckTask();
-    return res;
-}
-
-void ThreadWatcher::HiviewReport() const
-{
-    if (type_ == TaskExecutor::TaskType::JS) {
-        EventReport::SendJsException(JsExcepType::JS_THREAD_STUCK);
-    } else if (type_ == TaskExecutor::TaskType::UI) {
-        EventReport::SendRenderException(RenderExcepType::UI_THREAD_STUCK);
-    }
-}
-
-void ThreadWatcher::RawReport(RawEventType type) const
-{
-    std::string message;
-    int32_t tid = 0;
-    auto taskExecutor = taskExecutor_.Upgrade();
-    if (taskExecutor) {
-        if (type == RawEventType::FREEZE &&
-            (type_ == TaskExecutor::TaskType::JS || (useUIAsJSThread_ && (type_ == TaskExecutor::TaskType::UI)))) {
-            auto m = std::make_shared<std::mutex>();
-            std::lock_guard lk(*m);
-            auto engine = EngineHelper::GetEngine(instanceId_);
-            message = engine ? engine->GetStacktraceMessage() : "";
-                
-            taskExecutor->PostTask(
-                [engine, m]() mutable {
-                    std::lock_guard lk(*m);
-                    engine.Reset();
-                },
-                TaskExecutor::TaskType::JS, "ArkUIWatchDogEngineReset");
-        }
-        tid = taskExecutor->GetTid(type_);
-    }
-    
-    std::string threadInfo = "Blocked thread id = " + std::to_string(tid) + "\n";
-    threadInfo += "JSVM instance id = " + std::to_string(instanceId_) + "\n";
-    message = threadInfo + message;
-    EventReport::ANRRawReport(type, AceApplicationInfo::GetInstance().GetUid(),
-        AceApplicationInfo::GetInstance().GetPackageName(), AceApplicationInfo::GetInstance().GetProcessName(),
-        message);
-}
-
-void ThreadWatcher::ShowDialog() const
-{
-    EventReport::ANRShowDialog(AceApplicationInfo::GetInstance().GetUid(),
-        AceApplicationInfo::GetInstance().GetPackageName(), AceApplicationInfo::GetInstance().GetProcessName());
-}
-
-void ThreadWatcher::PostCheckTask()
-{
-    auto taskExecutor = taskExecutor_.Upgrade();
-    if (taskExecutor) {
-        // post task to specified thread to check it
-        taskExecutor->PostTask(
-            [weak = Referenced::WeakClaim(this)]() {
-                auto sp = weak.Upgrade();
-                CHECK_NULL_VOID(sp);
-                sp->TagIncrease();
-            },
-            type_, "ArkUIWatchDogTagIncrease");
-        std::unique_lock<std::shared_mutex> lock(mutex_);
-        ++loopTime_;
-        if (state_ != State::NORMAL) {
-            LOGW("thread check, instanceId: %{public}d, thread: %{public}s, looptime: %{public}d, "
-                 "checktime: %{public}d",
-                instanceId_, threadName_.c_str(), loopTime_, threadTag_);
-        }
-    } else {
-        LOGW("task executor with instanceId %{public}d invalid when check %{public}s thread whether stuck or not",
-            instanceId_, threadName_.c_str());
-    }
-}
-
-void ThreadWatcher::TagIncrease()
-{
-    std::unique_lock<std::shared_mutex> lock(mutex_);
-    ++threadTag_;
+    ++loopTime_;
     if (state_ != State::NORMAL) {
-        LOGW("thread check, instanceId: %{public}d, thread: %{public}s, looptime: %{public}d, "
-             "checktime: %{public}d",
-            instanceId_, threadName_.c_str(), loopTime_, threadTag_);
+      LOGW("thread check, instanceId: %{public}d, thread: %{public}s, "
+           "looptime: %{public}d, "
+           "checktime: %{public}d",
+           instanceId_, threadName_.c_str(), loopTime_, threadTag_);
     }
+  } else {
+    LOGW("task executor with instanceId %{public}d invalid when check "
+         "%{public}s thread whether stuck or not",
+         instanceId_, threadName_.c_str());
+  }
 }
 
-WatchDog::WatchDog()
-{
-    AnrThread::Start();
+void ThreadWatcher::TagIncrease() {
+  std::unique_lock<std::shared_mutex> lock(mutex_);
+  ++threadTag_;
+  if (state_ != State::NORMAL) {
+    LOGW("thread check, instanceId: %{public}d, thread: %{public}s, looptime: "
+         "%{public}d, "
+         "checktime: %{public}d",
+         instanceId_, threadName_.c_str(), loopTime_, threadTag_);
+  }
+}
+
+WatchDog::WatchDog() {
+  AnrThread::Start();
 #if defined(OHOS_PLATFORM) || defined(ANDROID_PLATFORM)
-    AnrThread::PostTaskToTaskRunner(InitializeGcTrigger, GC_CHECK_PERIOD, "ArkUIWatchDogInitGcTrigger");
+  AnrThread::PostTaskToTaskRunner(InitializeGcTrigger, GC_CHECK_PERIOD,
+                                  "ArkUIWatchDogInitGcTrigger");
 #endif
 }
 
-WatchDog::~WatchDog()
-{
-    AnrThread::Stop();
+WatchDog::~WatchDog() { AnrThread::Stop(); }
+
+void WatchDog::Register(int32_t instanceId,
+                        const RefPtr<TaskExecutor> &taskExecutor,
+                        bool useUIAsJSThread) {
+  Watchers watchers = {
+      .jsWatcher = AceType::MakeRefPtr<ThreadWatcher>(
+          instanceId, TaskExecutor::TaskType::JS),
+      .uiWatcher = AceType::MakeRefPtr<ThreadWatcher>(
+          instanceId, TaskExecutor::TaskType::UI, useUIAsJSThread),
+  };
+  watchers.uiWatcher->SetTaskExecutor(taskExecutor);
+  if (!useUIAsJSThread) {
+    watchers.jsWatcher->SetTaskExecutor(taskExecutor);
+  } else {
+    watchers.jsWatcher = nullptr;
+  }
+  const auto resExecutor = watchMap_.try_emplace(instanceId, watchers);
+  if (!resExecutor.second) {
+    LOGW("Duplicate instance id: %{public}d when register to watch dog",
+         instanceId);
+  }
 }
 
-void WatchDog::Register(int32_t instanceId, const RefPtr<TaskExecutor>& taskExecutor, bool useUIAsJSThread)
-{
-    Watchers watchers = {
-        .jsWatcher = AceType::MakeRefPtr<ThreadWatcher>(instanceId, TaskExecutor::TaskType::JS),
-        .uiWatcher = AceType::MakeRefPtr<ThreadWatcher>(instanceId, TaskExecutor::TaskType::UI, useUIAsJSThread),
-    };
-    watchers.uiWatcher->SetTaskExecutor(taskExecutor);
-    if (!useUIAsJSThread) {
-        watchers.jsWatcher->SetTaskExecutor(taskExecutor);
-    } else {
-        watchers.jsWatcher = nullptr;
-    }
-    const auto resExecutor = watchMap_.try_emplace(instanceId, watchers);
-    if (!resExecutor.second) {
-        LOGW("Duplicate instance id: %{public}d when register to watch dog", instanceId);
-    }
+void WatchDog::Unregister(int32_t instanceId) {
+  auto num = watchMap_.erase(instanceId);
+  if (num == 0) {
+    LOGW("Unregister from watch dog failed with instanceID %{public}d",
+         instanceId);
+  }
 }
 
-void WatchDog::Unregister(int32_t instanceId)
-{
-    auto num = watchMap_.erase(instanceId);
-    if (num == 0) {
-        LOGW("Unregister from watch dog failed with instanceID %{public}d", instanceId);
-    }
+void WatchDog::BuriedBomb(int32_t instanceId, uint64_t bombId) {
+  auto iter = watchMap_.find(instanceId);
+  if (iter == watchMap_.end()) {
+    return;
+  }
+
+  Watchers watchers = iter->second;
+  AnrThread::PostTaskToTaskRunner(
+      [watchers, bombId]() {
+        if (watchers.jsWatcher) {
+          watchers.jsWatcher->BuriedBomb(bombId);
+        }
+
+        if (watchers.uiWatcher) {
+          watchers.uiWatcher->BuriedBomb(bombId);
+        }
+      },
+      IMMEDIATELY_PERIOD, "ArkUIWatchDogBuriedBomb");
 }
 
-void WatchDog::BuriedBomb(int32_t instanceId, uint64_t bombId)
-{
-    auto iter = watchMap_.find(instanceId);
-    if (iter == watchMap_.end()) {
-        return;
-    }
+void WatchDog::DefusingBomb(int32_t instanceId) {
+  auto iter = watchMap_.find(instanceId);
+  if (iter == watchMap_.end()) {
+    return;
+  }
 
-    Watchers watchers = iter->second;
-    AnrThread::PostTaskToTaskRunner(
-        [watchers, bombId]() {
-            if (watchers.jsWatcher) {
-                watchers.jsWatcher->BuriedBomb(bombId);
-            }
+  Watchers watchers = iter->second;
+  AnrThread::PostTaskToTaskRunner(
+      [watchers]() {
+        if (watchers.jsWatcher) {
+          watchers.jsWatcher->DefusingBomb();
+        }
 
-            if (watchers.uiWatcher) {
-                watchers.uiWatcher->BuriedBomb(bombId);
-            }
-        },
-        IMMEDIATELY_PERIOD, "ArkUIWatchDogBuriedBomb");
-}
-
-void WatchDog::DefusingBomb(int32_t instanceId)
-{
-    auto iter = watchMap_.find(instanceId);
-    if (iter == watchMap_.end()) {
-        return;
-    }
-
-    Watchers watchers = iter->second;
-    AnrThread::PostTaskToTaskRunner(
-        [watchers]() {
-            if (watchers.jsWatcher) {
-                watchers.jsWatcher->DefusingBomb();
-            }
-
-            if (watchers.uiWatcher) {
-                watchers.uiWatcher->DefusingBomb();
-            }
-        },
-        IMMEDIATELY_PERIOD, "ArkUIWatchDogDefusingBomb");
+        if (watchers.uiWatcher) {
+          watchers.uiWatcher->DefusingBomb();
+        }
+      },
+      IMMEDIATELY_PERIOD, "ArkUIWatchDogDefusingBomb");
 }
 } // namespace OHOS::Ace

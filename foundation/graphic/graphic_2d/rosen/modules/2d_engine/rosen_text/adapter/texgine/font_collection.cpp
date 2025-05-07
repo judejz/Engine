@@ -25,67 +25,60 @@ namespace OHOS {
 namespace Rosen {
 std::shared_ptr<FontCollection> g_instance;
 
-std::shared_ptr<FontCollection> FontCollection::Create()
-{
-    if (g_instance == nullptr) {
-        g_instance = std::make_shared<AdapterTextEngine::FontCollection>();
-    }
-    return g_instance;
+std::shared_ptr<FontCollection> FontCollection::Create() {
+  if (g_instance == nullptr) {
+    g_instance = std::make_shared<AdapterTextEngine::FontCollection>();
+  }
+  return g_instance;
 }
 
-std::shared_ptr<FontCollection> FontCollection::From(std::shared_ptr<txt::FontCollection> fontCollection)
-{
-    return std::make_shared<AdapterTextEngine::FontCollection>();
+std::shared_ptr<FontCollection>
+FontCollection::From(std::shared_ptr<txt::FontCollection> fontCollection) {
+  return std::make_shared<AdapterTextEngine::FontCollection>();
 }
 
 namespace AdapterTextEngine {
-FontCollection::FontCollection() : fontProviders_(TextEngine::FontProviders::Create()),
-    dfprovider_(TextEngine::DynamicFontProvider::Create()),
-    tfprovider_(TextEngine::ThemeFontProvider::GetInstance()) {}
+FontCollection::FontCollection()
+    : fontProviders_(TextEngine::FontProviders::Create()),
+      dfprovider_(TextEngine::DynamicFontProvider::Create()),
+      tfprovider_(TextEngine::ThemeFontProvider::GetInstance()) {}
 
-std::shared_ptr<TextEngine::FontProviders> FontCollection::Get()
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    if (fontProviders_ == nullptr) {
-        fontProviders_ = TextEngine::FontProviders::Create();
+std::shared_ptr<TextEngine::FontProviders> FontCollection::Get() {
+  std::lock_guard<std::mutex> lock(mutex_);
+  if (fontProviders_ == nullptr) {
+    fontProviders_ = TextEngine::FontProviders::Create();
+  }
+  if (dfprovider_ == nullptr) {
+    dfprovider_ = TextEngine::DynamicFontProvider::Create();
+  }
+  if (tfprovider_ == nullptr) {
+    tfprovider_ = TextEngine::ThemeFontProvider::GetInstance();
+  }
+  fontProviders_->AppendFontProvider(dfprovider_);
+  fontProviders_->AppendFontProvider(tfprovider_);
+  if (!disableSystemFont_) {
+    if (sysprovider_ == nullptr) {
+      sysprovider_ = TextEngine::SystemFontProvider::GetInstance();
     }
-    if (dfprovider_ == nullptr) {
-        dfprovider_ = TextEngine::DynamicFontProvider::Create();
-    }
-    if (tfprovider_ == nullptr) {
-        tfprovider_ = TextEngine::ThemeFontProvider::GetInstance();
-    }
-    fontProviders_->AppendFontProvider(dfprovider_);
-    fontProviders_->AppendFontProvider(tfprovider_);
-    if (!disableSystemFont_) {
-        if (sysprovider_ == nullptr) {
-            sysprovider_ = TextEngine::SystemFontProvider::GetInstance();
-        }
-        fontProviders_->AppendFontProvider(sysprovider_);
-    }
-    return fontProviders_;
+    fontProviders_->AppendFontProvider(sysprovider_);
+  }
+  return fontProviders_;
 }
 
-void FontCollection::DisableFallback()
-{
-    fontProviders_->DisableFallback();
+void FontCollection::DisableFallback() { fontProviders_->DisableFallback(); }
+
+void FontCollection::DisableSystemFont() { disableSystemFont_ = true; }
+
+void FontCollection::LoadFont(const std::string &familyName,
+                              const uint8_t *data, size_t datalen) {
+  dfprovider_->LoadFont(familyName, data, datalen);
+  fontProviders_->Clear();
 }
 
-void FontCollection::DisableSystemFont()
-{
-    disableSystemFont_ = true;
-}
-
-void FontCollection::LoadFont(const std::string &familyName, const uint8_t *data, size_t datalen)
-{
-    dfprovider_->LoadFont(familyName, data, datalen);
-    fontProviders_->Clear();
-}
-
-void FontCollection::LoadThemeFont(const std::string &familyName, const uint8_t *data, size_t datalen)
-{
-    tfprovider_->LoadFont(familyName, data, datalen);
-    fontProviders_->Clear();
+void FontCollection::LoadThemeFont(const std::string &familyName,
+                                   const uint8_t *data, size_t datalen) {
+  tfprovider_->LoadFont(familyName, data, datalen);
+  fontProviders_->Clear();
 }
 } // namespace AdapterTextEngine
 } // namespace Rosen

@@ -25,30 +25,31 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSScreenModeInfo : public Parcelable {
 public:
-    RSScreenModeInfo() = default;
-    RSScreenModeInfo(int32_t width, int32_t height, uint32_t refreshRate, int32_t id);
-    ~RSScreenModeInfo() noexcept = default;
+  RSScreenModeInfo() = default;
+  RSScreenModeInfo(int32_t width, int32_t height, uint32_t refreshRate,
+                   int32_t id);
+  ~RSScreenModeInfo() noexcept = default;
 
-    RSScreenModeInfo(const RSScreenModeInfo& other);
-    RSScreenModeInfo& operator=(const RSScreenModeInfo& other);
+  RSScreenModeInfo(const RSScreenModeInfo &other);
+  RSScreenModeInfo &operator=(const RSScreenModeInfo &other);
 
-    bool Marshalling(Parcel &parcel) const override;
-    static RSScreenModeInfo *Unmarshalling(Parcel &parcel);
+  bool Marshalling(Parcel &parcel) const override;
+  static RSScreenModeInfo *Unmarshalling(Parcel &parcel);
 
-    int32_t GetScreenWidth() const;
-    int32_t GetScreenHeight() const;
-    uint32_t GetScreenRefreshRate() const;
-    int32_t GetScreenModeId() const;
-    void SetScreenWidth(int32_t width);
-    void SetScreenHeight(int32_t height);
-    void SetScreenRefreshRate(uint32_t refreshRate);
-    void SetScreenModeId(int32_t id);
+  int32_t GetScreenWidth() const;
+  int32_t GetScreenHeight() const;
+  uint32_t GetScreenRefreshRate() const;
+  int32_t GetScreenModeId() const;
+  void SetScreenWidth(int32_t width);
+  void SetScreenHeight(int32_t height);
+  void SetScreenRefreshRate(uint32_t refreshRate);
+  void SetScreenModeId(int32_t id);
 
 private:
-    int32_t width_ = -1;
-    int32_t height_ = -1;
-    uint32_t refreshRate_ = 0;
-    int32_t modeId_ = -1;
+  int32_t width_ = -1;
+  int32_t height_ = -1;
+  uint32_t refreshRate_ = 0;
+  int32_t modeId_ = -1;
 };
 } // namespace Rosen
 } // namespace OHOS

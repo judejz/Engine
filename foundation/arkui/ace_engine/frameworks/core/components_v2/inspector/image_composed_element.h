@@ -24,36 +24,36 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT ImageComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(ImageComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(ImageComposedElement, InspectorComposedElement)
 
 public:
-    explicit ImageComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~ImageComposedElement() override = default;
+  explicit ImageComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~ImageComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetSrc() const;
-    std::string GetAlt() const;
-    std::string GetObjectFit() const;
-    std::string GetObjectRepeat() const;
-    std::string GetInterpolation() const;
-    std::string GetRenderMode() const;
-    std::string GetSourceSize() const;
-    std::string GetSyncLoad() const;
+  std::string GetSrc() const;
+  std::string GetAlt() const;
+  std::string GetObjectFit() const;
+  std::string GetObjectRepeat() const;
+  std::string GetInterpolation() const;
+  std::string GetRenderMode() const;
+  std::string GetSourceSize() const;
+  std::string GetSyncLoad() const;
 
-    std::string GetBorderStyle() const override;
-    std::string GetBorderWidth() const override;
-    std::string GetBorderColor() const override;
-    std::string GetBorderRadius() const override;
+  std::string GetBorderStyle() const override;
+  std::string GetBorderWidth() const override;
+  std::string GetBorderColor() const override;
+  std::string GetBorderRadius() const override;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return ImageElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return ImageElement::TypeId();
+  }
 
 private:
-    RefPtr<RenderImage> GetRenderImage() const;
+  RefPtr<RenderImage> GetRenderImage() const;
 };
 
 } // namespace OHOS::Ace::V2

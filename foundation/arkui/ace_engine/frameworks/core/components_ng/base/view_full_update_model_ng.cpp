@@ -21,26 +21,28 @@
 
 namespace OHOS::Ace::NG {
 
-RefPtr<AceType> ViewFullUpdateModelNG::CreateNode(NodeInfo&& info)
-{
-    ACE_SCOPED_TRACE("JSView::CreateSpecializedComponent");
-    // create component, return new something, need to set proper ID
-    std::string key = NG::ViewStackProcessor::GetInstance()->ProcessViewId(info.viewId);
-    auto composedNode = NG::CustomNode::CreateCustomNode(ElementRegister::GetInstance()->MakeUniqueId(), key);
-    if (info.appearFunc) {
-        info.appearFunc();
-    }
-    if (info.updateNodeFunc) {
-        info.updateNodeFunc(composedNode);
-    }
+RefPtr<AceType> ViewFullUpdateModelNG::CreateNode(NodeInfo &&info) {
+  ACE_SCOPED_TRACE("JSView::CreateSpecializedComponent");
+  // create component, return new something, need to set proper ID
+  std::string key =
+      NG::ViewStackProcessor::GetInstance()->ProcessViewId(info.viewId);
+  auto composedNode = NG::CustomNode::CreateCustomNode(
+      ElementRegister::GetInstance()->MakeUniqueId(), key);
+  if (info.appearFunc) {
+    info.appearFunc();
+  }
+  if (info.updateNodeFunc) {
+    info.updateNodeFunc(composedNode);
+  }
 
-    auto renderFunction = [internalRender = std::move(info.renderFunc)]() -> RefPtr<UINode> {
-        auto uiNode = internalRender();
-        return AceType::DynamicCast<UINode>(uiNode);
-    };
-    composedNode->SetRenderFunction(std::move(renderFunction));
-    composedNode->SetPageTransitionFunction(std::move(info.pageTransitionFunc));
-    return composedNode;
+  auto renderFunction = [internalRender =
+                             std::move(info.renderFunc)]() -> RefPtr<UINode> {
+    auto uiNode = internalRender();
+    return AceType::DynamicCast<UINode>(uiNode);
+  };
+  composedNode->SetRenderFunction(std::move(renderFunction));
+  composedNode->SetPageTransitionFunction(std::move(info.pageTransitionFunc));
+  return composedNode;
 }
 
 } // namespace OHOS::Ace::NG

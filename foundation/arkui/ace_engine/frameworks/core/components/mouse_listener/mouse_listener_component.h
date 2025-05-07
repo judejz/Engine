@@ -24,74 +24,59 @@
 
 namespace OHOS::Ace {
 
-using OnHoverCallback = std::function<void(bool, HoverInfo& info)>;
+using OnHoverCallback = std::function<void(bool, HoverInfo &info)>;
 
 class ACE_EXPORT MouseListenerComponent final : public SoleChildComponent {
-    DECLARE_ACE_TYPE(MouseListenerComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(MouseListenerComponent, SoleChildComponent);
 
 public:
-    MouseListenerComponent() = default;
-    explicit MouseListenerComponent(const RefPtr<Component>& child) : SoleChildComponent(child) {}
-    ~MouseListenerComponent() override = default;
+  MouseListenerComponent() = default;
+  explicit MouseListenerComponent(const RefPtr<Component> &child)
+      : SoleChildComponent(child) {}
+  ~MouseListenerComponent() override = default;
 
-    RefPtr<Element> CreateElement() override
-    {
-        return MakeRefPtr<MouseListenerElement>();
-    }
+  RefPtr<Element> CreateElement() override {
+    return MakeRefPtr<MouseListenerElement>();
+  }
 
-    RefPtr<RenderNode> CreateRenderNode() override
-    {
-        return RenderMouseListener::Create();
-    }
+  RefPtr<RenderNode> CreateRenderNode() override {
+    return RenderMouseListener::Create();
+  }
 
-    void SetOnMouseId(const EventMarker& onMouseId)
-    {
-        onMouseId_ = onMouseId;
-    }
+  void SetOnMouseId(const EventMarker &onMouseId) { onMouseId_ = onMouseId; }
 
-    const EventMarker& GetOnMouseId() const
-    {
-        return onMouseId_;
-    }
+  const EventMarker &GetOnMouseId() const { return onMouseId_; }
 
-    void SetOnMouseHoverId(const EventMarker& onMouseHoverId)
-    {
-        onMouseHoverId_ = onMouseHoverId;
-    }
+  void SetOnMouseHoverId(const EventMarker &onMouseHoverId) {
+    onMouseHoverId_ = onMouseHoverId;
+  }
 
-    void SetOnHoverId(const OnHoverCallback& onHoverId)
-    {
-        onHoverId_ = std::make_unique<OnHoverCallback>(onHoverId);
-    }
+  void SetOnHoverId(const OnHoverCallback &onHoverId) {
+    onHoverId_ = std::make_unique<OnHoverCallback>(onHoverId);
+  }
 
-    OnHoverCallback GetOnHoverId() const
-    {
-        if (!onHoverId_) {
-            return nullptr;
-        }
-        return *onHoverId_;
+  OnHoverCallback GetOnHoverId() const {
+    if (!onHoverId_) {
+      return nullptr;
     }
+    return *onHoverId_;
+  }
 
-    const EventMarker& GetOnMouseHoverId() const
-    {
-        return onMouseHoverId_;
-    }
+  const EventMarker &GetOnMouseHoverId() const { return onMouseHoverId_; }
 
-    void SetOnMouseHoverExitId(const EventMarker& onMouseHoverExitId)
-    {
-        onMouseHoverExitId_ = onMouseHoverExitId;
-    }
+  void SetOnMouseHoverExitId(const EventMarker &onMouseHoverExitId) {
+    onMouseHoverExitId_ = onMouseHoverExitId;
+  }
 
-    const EventMarker& GetOnMouseHoverExitId() const
-    {
-        return onMouseHoverExitId_;
-    }
+  const EventMarker &GetOnMouseHoverExitId() const {
+    return onMouseHoverExitId_;
+  }
 
 private:
-    EventMarker onMouseId_;
-    EventMarker onMouseHoverId_;
-    EventMarker onMouseHoverExitId_;
-    std::unique_ptr<OnHoverCallback> onHoverId_;
+  EventMarker onMouseId_;
+  EventMarker onMouseHoverId_;
+  EventMarker onMouseHoverExitId_;
+  std::unique_ptr<OnHoverCallback> onHoverId_;
 };
 
 } // namespace OHOS::Ace

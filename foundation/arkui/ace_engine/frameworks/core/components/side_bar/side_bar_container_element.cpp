@@ -18,13 +18,13 @@
 #include "core/components/side_bar/side_bar_container_component.h"
 
 namespace OHOS::Ace {
-void SideBarContainerElement::PerformBuild()
-{
-    auto sidebarContainer = AceType::DynamicCast<SideBarContainerComponent>(component_);
-    if (!sidebarContainer) {
-        return;
-    }
-    sidebarContainer->Build();
-    StackElement::PerformBuild();
+void SideBarContainerElement::PerformBuild() {
+  auto sidebarContainer =
+      AceType::DynamicCast<SideBarContainerComponent>(component_);
+  if (!sidebarContainer) {
+    return;
+  }
+  sidebarContainer->Build();
+  StackElement::PerformBuild();
 }
 } // namespace OHOS::Ace

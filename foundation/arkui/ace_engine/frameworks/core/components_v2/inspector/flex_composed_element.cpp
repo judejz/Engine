@@ -25,136 +25,127 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string,
-    std::function<std::unique_ptr<JsonValue>(const FlexComposedElement&)>> CREATE_JSON_MAP {
-    { "constructor", [](const FlexComposedElement& inspector) { return inspector.GetConstructor(); } }
-};
+const std::unordered_map<std::string, std::function<std::unique_ptr<JsonValue>(
+                                          const FlexComposedElement &)>>
+    CREATE_JSON_MAP{{"constructor", [](const FlexComposedElement &inspector) {
+                       return inspector.GetConstructor();
+                     }}};
 
 }
 
-void FlexComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("direction: ").append(GetFlexDirection()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("wrap: ").append(GetWrap()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("justifyContent: ").append(GetJustifyContent()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("alignItems: ").append(GetAlignItems()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("alignContent: ").append(GetAlignContent()));
+void FlexComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(
+      std::string("direction: ").append(GetFlexDirection()));
+  DumpLog::GetInstance().AddDesc(std::string("wrap: ").append(GetWrap()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("justifyContent: ").append(GetJustifyContent()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("alignItems: ").append(GetAlignItems()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("alignContent: ").append(GetAlignContent()));
 }
 
-std::unique_ptr<JsonValue> FlexComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this));
-    }
-    return resultJson;
+std::unique_ptr<JsonValue> FlexComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this));
+  }
+  return resultJson;
 }
 
-std::unique_ptr<JsonValue> FlexComposedElement::GetConstructor() const
-{
-    auto jsonValue = JsonUtil::Create(true);
-    jsonValue->Put("direction", GetFlexDirection().c_str());
-    jsonValue->Put("wrap", GetWrap().c_str());
-    jsonValue->Put("justifyContent", GetJustifyContent().c_str());
-    jsonValue->Put("alignItems", GetAlignItems().c_str());
-    jsonValue->Put("alignContent", GetAlignContent().c_str());
-    return jsonValue;
+std::unique_ptr<JsonValue> FlexComposedElement::GetConstructor() const {
+  auto jsonValue = JsonUtil::Create(true);
+  jsonValue->Put("direction", GetFlexDirection().c_str());
+  jsonValue->Put("wrap", GetWrap().c_str());
+  jsonValue->Put("justifyContent", GetJustifyContent().c_str());
+  jsonValue->Put("alignItems", GetAlignItems().c_str());
+  jsonValue->Put("alignContent", GetAlignContent().c_str());
+  return jsonValue;
 }
 
-std::string FlexComposedElement::GetFlexDirection() const
-{
-    auto node = GetInspectorNode(FlexElement::TypeId());
-    if (!node) {
-        return "FlexDirection.Row";
-    }
-    auto renderFlex = AceType::DynamicCast<RenderFlex>(node);
-    if (renderFlex) {
-        return ConvertFlexDirectionToStirng(renderFlex->GetDirection());
-    }
+std::string FlexComposedElement::GetFlexDirection() const {
+  auto node = GetInspectorNode(FlexElement::TypeId());
+  if (!node) {
     return "FlexDirection.Row";
+  }
+  auto renderFlex = AceType::DynamicCast<RenderFlex>(node);
+  if (renderFlex) {
+    return ConvertFlexDirectionToStirng(renderFlex->GetDirection());
+  }
+  return "FlexDirection.Row";
 }
 
-std::string FlexComposedElement::GetWrap() const
-{
-    return "FlexWrap.NoWrap";
-}
+std::string FlexComposedElement::GetWrap() const { return "FlexWrap.NoWrap"; }
 
-std::string FlexComposedElement::GetJustifyContent() const
-{
-    auto node = GetInspectorNode(FlexElement::TypeId());
-    if (!node) {
-        return "FlexAlign.Start";
-    }
-    auto renderFlex = AceType::DynamicCast<RenderFlex>(node);
-    if (renderFlex) {
-        return ConvertFlexAlignToStirng(renderFlex->GetJustifyContent());
-    }
+std::string FlexComposedElement::GetJustifyContent() const {
+  auto node = GetInspectorNode(FlexElement::TypeId());
+  if (!node) {
     return "FlexAlign.Start";
+  }
+  auto renderFlex = AceType::DynamicCast<RenderFlex>(node);
+  if (renderFlex) {
+    return ConvertFlexAlignToStirng(renderFlex->GetJustifyContent());
+  }
+  return "FlexAlign.Start";
 }
 
-std::string FlexComposedElement::GetAlignItems() const
-{
-    auto node = GetInspectorNode(FlexElement::TypeId());
-    if (!node) {
-        return "FlexAlign.Start";
-    }
-    auto renderFlex = AceType::DynamicCast<RenderFlex>(node);
-    if (renderFlex) {
-        return ConvertFlexAlignToStirng(renderFlex->GetAlignItems());
-    }
+std::string FlexComposedElement::GetAlignItems() const {
+  auto node = GetInspectorNode(FlexElement::TypeId());
+  if (!node) {
     return "FlexAlign.Start";
+  }
+  auto renderFlex = AceType::DynamicCast<RenderFlex>(node);
+  if (renderFlex) {
+    return ConvertFlexAlignToStirng(renderFlex->GetAlignItems());
+  }
+  return "FlexAlign.Start";
 }
 
-std::string FlexComposedElement::GetAlignContent() const
-{
-    auto node = GetInspectorNode(FlexElement::TypeId());
-    if (!node) {
-        return "FlexAlign.Start";
-    }
+std::string FlexComposedElement::GetAlignContent() const {
+  auto node = GetInspectorNode(FlexElement::TypeId());
+  if (!node) {
     return "FlexAlign.Start";
+  }
+  return "FlexAlign.Start";
 }
 
-void FlexComposedElement::AddChildWithSlot(int32_t slot, const RefPtr<Component>& newComponent)
-{
-    auto flexElement = GetContentElement<FlexElement>(FlexElement::TypeId());
-    if (!flexElement) {
-        LOGE("get GetFlexElement failed");
-        return;
-    }
-    auto newFlexItemComponent = FlexComponentV2::AddFlexItemComponent(newComponent);
-    flexElement->UpdateChildWithSlot(nullptr, newFlexItemComponent, slot, slot);
-    flexElement->MarkDirty();
+void FlexComposedElement::AddChildWithSlot(
+    int32_t slot, const RefPtr<Component> &newComponent) {
+  auto flexElement = GetContentElement<FlexElement>(FlexElement::TypeId());
+  if (!flexElement) {
+    LOGE("get GetFlexElement failed");
+    return;
+  }
+  auto newFlexItemComponent =
+      FlexComponentV2::AddFlexItemComponent(newComponent);
+  flexElement->UpdateChildWithSlot(nullptr, newFlexItemComponent, slot, slot);
+  flexElement->MarkDirty();
 }
 
-void FlexComposedElement::UpdateChildWithSlot(int32_t slot, const RefPtr<Component>& newComponent)
-{
-    auto flexElement = GetContentElement<FlexElement>(FlexElement::TypeId());
-    if (!flexElement) {
-        LOGE("get GetFlexElement failed");
-        return;
-    }
-    auto child = flexElement->GetChildBySlot(slot);
-    auto newFlexItemComponent = FlexComponentV2::AddFlexItemComponent(newComponent);
-    flexElement->UpdateChildWithSlot(child, newFlexItemComponent, slot, slot);
-    flexElement->MarkDirty();
+void FlexComposedElement::UpdateChildWithSlot(
+    int32_t slot, const RefPtr<Component> &newComponent) {
+  auto flexElement = GetContentElement<FlexElement>(FlexElement::TypeId());
+  if (!flexElement) {
+    LOGE("get GetFlexElement failed");
+    return;
+  }
+  auto child = flexElement->GetChildBySlot(slot);
+  auto newFlexItemComponent =
+      FlexComponentV2::AddFlexItemComponent(newComponent);
+  flexElement->UpdateChildWithSlot(child, newFlexItemComponent, slot, slot);
+  flexElement->MarkDirty();
 }
 
-void FlexComposedElement::DeleteChildWithSlot(int32_t slot)
-{
-    auto flexElement = GetContentElement<FlexElement>(FlexElement::TypeId());
-    if (!flexElement) {
-        LOGE("get GetFlexElement failed");
-        return;
-    }
-    auto child = flexElement->GetChildBySlot(slot);
-    flexElement->UpdateChildWithSlot(child, nullptr, slot, slot);
-    flexElement->MarkDirty();
+void FlexComposedElement::DeleteChildWithSlot(int32_t slot) {
+  auto flexElement = GetContentElement<FlexElement>(FlexElement::TypeId());
+  if (!flexElement) {
+    LOGE("get GetFlexElement failed");
+    return;
+  }
+  auto child = flexElement->GetChildBySlot(slot);
+  flexElement->UpdateChildWithSlot(child, nullptr, slot, slot);
+  flexElement->MarkDirty();
 }
 
 } // namespace OHOS::Ace::V2

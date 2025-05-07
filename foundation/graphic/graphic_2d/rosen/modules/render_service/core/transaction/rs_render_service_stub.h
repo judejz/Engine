@@ -20,23 +20,24 @@
 #include <message_option.h>
 #include <message_parcel.h>
 
+#include "ipc_security/rs_ipc_interface_code_security_manager.h"
 #include "platform/ohos/rs_irender_service.h"
 #include "platform/ohos/rs_irender_service_ipc_interface_code_access_verifier.h"
-#include "ipc_security/rs_ipc_interface_code_security_manager.h"
 #include "rs_render_service_security_utils.h"
 
 namespace OHOS {
 namespace Rosen {
 class RSRenderServiceStub : public IRemoteStub<RSIRenderService> {
 public:
-    RSRenderServiceStub() = default;
-    ~RSRenderServiceStub() noexcept = default;
+  RSRenderServiceStub() = default;
+  ~RSRenderServiceStub() noexcept = default;
 
-    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
+  int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option) override;
 
 private:
-    static const RSInterfaceCodeSecurityManager securityManager_;
-    RSRenderServiceSecurityUtils securityUtils_;
+  static const RSInterfaceCodeSecurityManager securityManager_;
+  RSRenderServiceSecurityUtils securityUtils_;
 };
 } // namespace Rosen
 } // namespace OHOS

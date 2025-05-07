@@ -18,42 +18,39 @@
 #include "base/utils/measure_util.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderCustomPaint::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderCustomPaint::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderCustomPaint>();
+    return AceType::MakeRefPtr<RosenRenderCustomPaint>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 
-double RenderCustomPaint::PaintMeasureText(const MeasureContext& context)
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+double RenderCustomPaint::PaintMeasureText(const MeasureContext &context) {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return RosenRenderCustomPaint::MeasureTextInner(context);
+    return RosenRenderCustomPaint::MeasureTextInner(context);
 #else
-        return 0.0;
+    return 0.0;
 #endif
-    } else {
-        return 0.0;
-    }
+  } else {
+    return 0.0;
+  }
 }
 
-Size RenderCustomPaint::MeasureTextSize(const MeasureContext& context)
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+Size RenderCustomPaint::MeasureTextSize(const MeasureContext &context) {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return RosenRenderCustomPaint::MeasureTextSizeInner(context);
+    return RosenRenderCustomPaint::MeasureTextSizeInner(context);
 #else
-        return Size(0.0, 0.0);
+    return Size(0.0, 0.0);
 #endif
-    } else {
-        return Size(0.0, 0.0);
-    }
+  } else {
+    return Size(0.0, 0.0);
+  }
 }
 } // namespace OHOS::Ace

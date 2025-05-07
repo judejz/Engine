@@ -23,253 +23,182 @@
 namespace OHOS::Ace {
 
 struct GestureItemInfo {
-    int32_t offsetX;
-    int32_t offsetY;
-    RefPtr<PixelMap> pixelMap;
+  int32_t offsetX;
+  int32_t offsetY;
+  RefPtr<PixelMap> pixelMap;
 };
 using OnGestureFunc = std::function<GestureItemInfo()>;
 class GestureListenerComponent final : public SoleChildComponent {
-    DECLARE_ACE_TYPE(GestureListenerComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(GestureListenerComponent, SoleChildComponent);
 
 public:
-    GestureListenerComponent() = default;
-    explicit GestureListenerComponent(const RefPtr<Component>& child) : SoleChildComponent(child) {}
-    ~GestureListenerComponent() override = default;
+  GestureListenerComponent() = default;
+  explicit GestureListenerComponent(const RefPtr<Component> &child)
+      : SoleChildComponent(child) {}
+  ~GestureListenerComponent() override = default;
 
-    RefPtr<Element> CreateElement() override
-    {
-        return MakeRefPtr<GestureListenerElement>();
-    }
+  RefPtr<Element> CreateElement() override {
+    return MakeRefPtr<GestureListenerElement>();
+  }
 
-    RefPtr<RenderNode> CreateRenderNode() override
-    {
-        return RenderGestureListener::Create();
-    }
+  RefPtr<RenderNode> CreateRenderNode() override {
+    return RenderGestureListener::Create();
+  }
 
-    const EventMarker& GetOnClickId() const
-    {
-        return onClickId_;
-    }
-    void SetOnClickId(const EventMarker& onClickId)
-    {
-        onClickId_ = onClickId;
-    }
+  const EventMarker &GetOnClickId() const { return onClickId_; }
+  void SetOnClickId(const EventMarker &onClickId) { onClickId_ = onClickId; }
 
-    const EventMarker& GetRemoteMessageId() const
-    {
-        return remoteMessage_;
-    }
-    
-    void SetRemoteMessageId(const EventMarker& remoteMessage)
-    {
-        remoteMessage_ = remoteMessage;
-    }
+  const EventMarker &GetRemoteMessageId() const { return remoteMessage_; }
 
-    const EventMarker& GetOnDoubleClickId() const
-    {
-        return onDoubleClickId_;
-    }
-    void SetOnDoubleClickId(const EventMarker& onDoubleClickId)
-    {
-        onDoubleClickId_ = onDoubleClickId;
-    }
+  void SetRemoteMessageId(const EventMarker &remoteMessage) {
+    remoteMessage_ = remoteMessage;
+  }
 
-    const EventMarker& GetOnLongPressId() const
-    {
-        return onLongPressId_;
-    }
-    void SetOnLongPressId(const EventMarker& onLongPressId)
-    {
-        onLongPressId_ = onLongPressId;
-    }
+  const EventMarker &GetOnDoubleClickId() const { return onDoubleClickId_; }
+  void SetOnDoubleClickId(const EventMarker &onDoubleClickId) {
+    onDoubleClickId_ = onDoubleClickId;
+  }
 
-    const EventMarker& GetOnPinchStartId() const
-    {
-        return onPinchStartId_;
-    }
-    void SetOnPinchStartId(const EventMarker& onPinchStartId)
-    {
-        onPinchStartId_ = onPinchStartId;
-    }
+  const EventMarker &GetOnLongPressId() const { return onLongPressId_; }
+  void SetOnLongPressId(const EventMarker &onLongPressId) {
+    onLongPressId_ = onLongPressId;
+  }
 
-    const EventMarker& GetOnPinchUpdateId() const
-    {
-        return onPinchUpdateId_;
-    }
-    void SetOnPinchUpdateId(const EventMarker& onPinchUpdateId)
-    {
-        onPinchUpdateId_ = onPinchUpdateId;
-    }
+  const EventMarker &GetOnPinchStartId() const { return onPinchStartId_; }
+  void SetOnPinchStartId(const EventMarker &onPinchStartId) {
+    onPinchStartId_ = onPinchStartId;
+  }
 
-    const EventMarker& GetOnPinchEndId() const
-    {
-        return onPinchEndId_;
-    }
-    void SetOnPinchEndId(const EventMarker& onPinchEndId)
-    {
-        onPinchEndId_ = onPinchEndId;
-    }
+  const EventMarker &GetOnPinchUpdateId() const { return onPinchUpdateId_; }
+  void SetOnPinchUpdateId(const EventMarker &onPinchUpdateId) {
+    onPinchUpdateId_ = onPinchUpdateId;
+  }
 
-    const EventMarker& GetOnPinchCancelId() const
-    {
-        return onPinchCancelId_;
-    }
-    void SetOnPinchCancelId(const EventMarker& onPinchCancelId)
-    {
-        onPinchCancelId_ = onPinchCancelId;
-    }
+  const EventMarker &GetOnPinchEndId() const { return onPinchEndId_; }
+  void SetOnPinchEndId(const EventMarker &onPinchEndId) {
+    onPinchEndId_ = onPinchEndId;
+  }
 
-    const EventMarker& GetOnHorizontalDragStartId() const
-    {
-        return onHorizontalDragStartId_;
-    }
-    void SetOnHorizontalDragStartId(const EventMarker& onHorizontalDragStartId)
-    {
-        onHorizontalDragStartId_ = onHorizontalDragStartId;
-    }
+  const EventMarker &GetOnPinchCancelId() const { return onPinchCancelId_; }
+  void SetOnPinchCancelId(const EventMarker &onPinchCancelId) {
+    onPinchCancelId_ = onPinchCancelId;
+  }
 
-    const EventMarker& GetOnHorizontalDragUpdateId() const
-    {
-        return onHorizontalDragUpdateId_;
-    }
-    void SetOnHorizontalDragUpdateId(const EventMarker& onHorizontalDragUpdateId)
-    {
-        onHorizontalDragUpdateId_ = onHorizontalDragUpdateId;
-    }
+  const EventMarker &GetOnHorizontalDragStartId() const {
+    return onHorizontalDragStartId_;
+  }
+  void SetOnHorizontalDragStartId(const EventMarker &onHorizontalDragStartId) {
+    onHorizontalDragStartId_ = onHorizontalDragStartId;
+  }
 
-    const EventMarker& GetOnHorizontalDragEndId() const
-    {
-        return onHorizontalDragEndId_;
-    }
-    void SetOnHorizontalDragEndId(const EventMarker& onHorizontalDragEndId)
-    {
-        onHorizontalDragEndId_ = onHorizontalDragEndId;
-    }
+  const EventMarker &GetOnHorizontalDragUpdateId() const {
+    return onHorizontalDragUpdateId_;
+  }
+  void
+  SetOnHorizontalDragUpdateId(const EventMarker &onHorizontalDragUpdateId) {
+    onHorizontalDragUpdateId_ = onHorizontalDragUpdateId;
+  }
 
-    const EventMarker& GetOnHorizontalDragCancelId() const
-    {
-        return onHorizontalDragCancelId_;
-    }
-    void SetOnHorizontalDragCancelId(const EventMarker& onHorizontalDragCancelId)
-    {
-        onHorizontalDragCancelId_ = onHorizontalDragCancelId;
-    }
+  const EventMarker &GetOnHorizontalDragEndId() const {
+    return onHorizontalDragEndId_;
+  }
+  void SetOnHorizontalDragEndId(const EventMarker &onHorizontalDragEndId) {
+    onHorizontalDragEndId_ = onHorizontalDragEndId;
+  }
 
-    const EventMarker& GetOnVerticalDragStartId() const
-    {
-        return onVerticalDragStartId_;
-    }
-    void SetOnVerticalDragStartId(const EventMarker& onVerticalDragStartId)
-    {
-        onVerticalDragStartId_ = onVerticalDragStartId;
-    }
+  const EventMarker &GetOnHorizontalDragCancelId() const {
+    return onHorizontalDragCancelId_;
+  }
+  void
+  SetOnHorizontalDragCancelId(const EventMarker &onHorizontalDragCancelId) {
+    onHorizontalDragCancelId_ = onHorizontalDragCancelId;
+  }
 
-    const EventMarker& GetOnVerticalDragUpdateId() const
-    {
-        return onVerticalDragUpdateId_;
-    }
-    void SetOnVerticalDragUpdateId(const EventMarker& onVerticalDragUpdateId)
-    {
-        onVerticalDragUpdateId_ = onVerticalDragUpdateId;
-    }
+  const EventMarker &GetOnVerticalDragStartId() const {
+    return onVerticalDragStartId_;
+  }
+  void SetOnVerticalDragStartId(const EventMarker &onVerticalDragStartId) {
+    onVerticalDragStartId_ = onVerticalDragStartId;
+  }
 
-    const EventMarker& GetOnVerticalDragEndId() const
-    {
-        return onVerticalDragEndId_;
-    }
-    void SetOnVerticalDragEndId(const EventMarker& onVerticalDragEndId)
-    {
-        onVerticalDragEndId_ = onVerticalDragEndId;
-    }
+  const EventMarker &GetOnVerticalDragUpdateId() const {
+    return onVerticalDragUpdateId_;
+  }
+  void SetOnVerticalDragUpdateId(const EventMarker &onVerticalDragUpdateId) {
+    onVerticalDragUpdateId_ = onVerticalDragUpdateId;
+  }
 
-    const EventMarker& GetOnVerticalDragCancelId() const
-    {
-        return onVerticalDragCancelId_;
-    }
-    void SetOnVerticalDragCancelId(const EventMarker& onVerticalDragCancelId)
-    {
-        onVerticalDragCancelId_ = onVerticalDragCancelId;
-    }
+  const EventMarker &GetOnVerticalDragEndId() const {
+    return onVerticalDragEndId_;
+  }
+  void SetOnVerticalDragEndId(const EventMarker &onVerticalDragEndId) {
+    onVerticalDragEndId_ = onVerticalDragEndId;
+  }
 
-    const EventMarker& GetOnFreeDragStartId() const
-    {
-        return onFreeDragStartId_;
-    }
-    void SetOnFreeDragStartId(const EventMarker& onFreeDragStartId)
-    {
-        onFreeDragStartId_ = onFreeDragStartId;
-    }
+  const EventMarker &GetOnVerticalDragCancelId() const {
+    return onVerticalDragCancelId_;
+  }
+  void SetOnVerticalDragCancelId(const EventMarker &onVerticalDragCancelId) {
+    onVerticalDragCancelId_ = onVerticalDragCancelId;
+  }
 
-    const EventMarker& GetOnFreeDragUpdateId() const
-    {
-        return onFreeDragUpdateId_;
-    }
-    void SetOnFreeDragUpdateId(const EventMarker& onFreeDragUpdateId)
-    {
-        onFreeDragUpdateId_ = onFreeDragUpdateId;
-    }
+  const EventMarker &GetOnFreeDragStartId() const { return onFreeDragStartId_; }
+  void SetOnFreeDragStartId(const EventMarker &onFreeDragStartId) {
+    onFreeDragStartId_ = onFreeDragStartId;
+  }
 
-    const EventMarker& GetOnFreeDragEndId() const
-    {
-        return onFreeDragEndId_;
-    }
-    void SetOnFreeDragEndId(const EventMarker& onFreeDragEndId)
-    {
-        onFreeDragEndId_ = onFreeDragEndId;
-    }
+  const EventMarker &GetOnFreeDragUpdateId() const {
+    return onFreeDragUpdateId_;
+  }
+  void SetOnFreeDragUpdateId(const EventMarker &onFreeDragUpdateId) {
+    onFreeDragUpdateId_ = onFreeDragUpdateId;
+  }
 
-    const EventMarker& GetOnFreeDragCancelId() const
-    {
-        return onFreeDragCancelId_;
-    }
-    void SetOnFreeDragCancelId(const EventMarker& onFreeDragCancelId)
-    {
-        onFreeDragCancelId_ = onFreeDragCancelId;
-    }
+  const EventMarker &GetOnFreeDragEndId() const { return onFreeDragEndId_; }
+  void SetOnFreeDragEndId(const EventMarker &onFreeDragEndId) {
+    onFreeDragEndId_ = onFreeDragEndId;
+  }
 
-    bool IsVisible() const
-    {
-        return isVisible_;
-    }
+  const EventMarker &GetOnFreeDragCancelId() const {
+    return onFreeDragCancelId_;
+  }
+  void SetOnFreeDragCancelId(const EventMarker &onFreeDragCancelId) {
+    onFreeDragCancelId_ = onFreeDragCancelId;
+  }
 
-    void SetIsVisible(bool isVisible)
-    {
-        isVisible_ = isVisible;
-    }
+  bool IsVisible() const { return isVisible_; }
 
-    OnGestureFunc GetOnDragStartId() const
-    {
-        return onDragStartId_;
-    }
-    void SetOnDragStartId(const OnGestureFunc& onDragStartId)
-    {
-        onDragStartId_ = onDragStartId;
-    }
+  void SetIsVisible(bool isVisible) { isVisible_ = isVisible; }
+
+  OnGestureFunc GetOnDragStartId() const { return onDragStartId_; }
+  void SetOnDragStartId(const OnGestureFunc &onDragStartId) {
+    onDragStartId_ = onDragStartId;
+  }
 
 private:
-    EventMarker remoteMessage_;
-    EventMarker onClickId_;
-    EventMarker onDoubleClickId_;
-    EventMarker onLongPressId_;
-    EventMarker onPinchStartId_;
-    EventMarker onPinchUpdateId_;
-    EventMarker onPinchEndId_;
-    EventMarker onPinchCancelId_;
-    EventMarker onHorizontalDragStartId_;
-    EventMarker onHorizontalDragUpdateId_;
-    EventMarker onHorizontalDragEndId_;
-    EventMarker onHorizontalDragCancelId_;
-    EventMarker onVerticalDragStartId_;
-    EventMarker onVerticalDragUpdateId_;
-    EventMarker onVerticalDragEndId_;
-    EventMarker onVerticalDragCancelId_;
-    EventMarker onFreeDragStartId_;
-    EventMarker onFreeDragUpdateId_;
-    EventMarker onFreeDragEndId_;
-    EventMarker onFreeDragCancelId_;
+  EventMarker remoteMessage_;
+  EventMarker onClickId_;
+  EventMarker onDoubleClickId_;
+  EventMarker onLongPressId_;
+  EventMarker onPinchStartId_;
+  EventMarker onPinchUpdateId_;
+  EventMarker onPinchEndId_;
+  EventMarker onPinchCancelId_;
+  EventMarker onHorizontalDragStartId_;
+  EventMarker onHorizontalDragUpdateId_;
+  EventMarker onHorizontalDragEndId_;
+  EventMarker onHorizontalDragCancelId_;
+  EventMarker onVerticalDragStartId_;
+  EventMarker onVerticalDragUpdateId_;
+  EventMarker onVerticalDragEndId_;
+  EventMarker onVerticalDragCancelId_;
+  EventMarker onFreeDragStartId_;
+  EventMarker onFreeDragUpdateId_;
+  EventMarker onFreeDragEndId_;
+  EventMarker onFreeDragCancelId_;
 
-    bool isVisible_ = true;
-    OnGestureFunc onDragStartId_;
+  bool isVisible_ = true;
+  OnGestureFunc onDragStartId_;
 };
 
 } // namespace OHOS::Ace

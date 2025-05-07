@@ -16,9 +16,9 @@
 #include <gtest/gtest.h>
 #include <test_header.h>
 
-#include "frame_saver.h"
 #include "frame_collector.h"
 #include "frame_painter.h"
+#include "frame_saver.h"
 using namespace testing;
 using namespace testing::ext;
 
@@ -26,10 +26,10 @@ namespace OHOS {
 namespace Rosen {
 class FrameSaverTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void FrameSaverTest::SetUpTestCase() {}
@@ -43,11 +43,10 @@ void FrameSaverTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I6R1BQ
  */
-HWTEST_F(FrameSaverTest, FrameSaverTest, TestSize.Level1)
-{
-    FrameSaver* frameSaver = new FrameSaver();
-    delete frameSaver;
-    ASSERT_FALSE(frameSaver->ofs_.is_open());
+HWTEST_F(FrameSaverTest, FrameSaverTest, TestSize.Level1) {
+  FrameSaver *frameSaver = new FrameSaver();
+  delete frameSaver;
+  ASSERT_FALSE(frameSaver->ofs_.is_open());
 }
 
 /**
@@ -56,12 +55,11 @@ HWTEST_F(FrameSaverTest, FrameSaverTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I6R1BQ
  */
-HWTEST_F(FrameSaverTest, SaveFrameEventTest1, TestSize.Level1)
-{
-    FrameSaver* frameSaver = new FrameSaver();
-    frameSaver->SaveFrameEvent(FrameEventType::DrawStart, 6);
-    delete frameSaver;
-    ASSERT_FALSE(frameSaver->ofs_.is_open());
+HWTEST_F(FrameSaverTest, SaveFrameEventTest1, TestSize.Level1) {
+  FrameSaver *frameSaver = new FrameSaver();
+  frameSaver->SaveFrameEvent(FrameEventType::DrawStart, 6);
+  delete frameSaver;
+  ASSERT_FALSE(frameSaver->ofs_.is_open());
 }
 
 /**
@@ -70,14 +68,13 @@ HWTEST_F(FrameSaverTest, SaveFrameEventTest1, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I6R1BQ
  */
-HWTEST_F(FrameSaverTest, SaveFrameEventTest2, TestSize.Level1)
-{
-    FrameSaver* frameSaver = new FrameSaver();
-    frameSaver->ofs_.open("/data/frame_render/8888.log");
-    ASSERT_TRUE(frameSaver->ofs_.is_open());
-    frameSaver->SaveFrameEvent(FrameEventType::DrawStart, 6);
-    delete frameSaver;
-    ASSERT_FALSE(frameSaver->ofs_.is_open());
+HWTEST_F(FrameSaverTest, SaveFrameEventTest2, TestSize.Level1) {
+  FrameSaver *frameSaver = new FrameSaver();
+  frameSaver->ofs_.open("/data/frame_render/8888.log");
+  ASSERT_TRUE(frameSaver->ofs_.is_open());
+  frameSaver->SaveFrameEvent(FrameEventType::DrawStart, 6);
+  delete frameSaver;
+  ASSERT_FALSE(frameSaver->ofs_.is_open());
 }
 
 } // namespace Rosen

@@ -24,30 +24,29 @@
 namespace OHOS::Ace::Framework {
 class JSTextEditableController final : public Referenced {
 public:
-    JSTextEditableController() = default;
-    ~JSTextEditableController() override = default;
+  JSTextEditableController() = default;
+  ~JSTextEditableController() override = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void Constructor(const JSCallbackInfo& args);
-    static void Destructor(JSTextEditableController* scroller);
-    void CaretPosition(int32_t caretPosition);
-    void SetTextSelection(const JSCallbackInfo& info);
-    void ShowPassword(const JSCallbackInfo& info);
-    void HidePassword(const JSCallbackInfo& info);
-    void StopEditing();
-    void GetTextContentRect(const JSCallbackInfo& info);
-    void GetTextContentLinesNum(const JSCallbackInfo& info);
-    void GetCaretOffset(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Constructor(const JSCallbackInfo &args);
+  static void Destructor(JSTextEditableController *scroller);
+  void CaretPosition(int32_t caretPosition);
+  void SetTextSelection(const JSCallbackInfo &info);
+  void ShowPassword(const JSCallbackInfo &info);
+  void HidePassword(const JSCallbackInfo &info);
+  void StopEditing();
+  void GetTextContentRect(const JSCallbackInfo &info);
+  void GetTextContentLinesNum(const JSCallbackInfo &info);
+  void GetCaretOffset(const JSCallbackInfo &info);
 
-    void SetController(const RefPtr<TextFieldControllerBase>& controller)
-    {
-        controllerWeak_ = controller;
-    }
+  void SetController(const RefPtr<TextFieldControllerBase> &controller) {
+    controllerWeak_ = controller;
+  }
 
 private:
-    WeakPtr<TextFieldControllerBase> controllerWeak_;
-    JSRef<JSObject> CreateRectangle(const Rect& info);
-    ACE_DISALLOW_COPY_AND_MOVE(JSTextEditableController);
+  WeakPtr<TextFieldControllerBase> controllerWeak_;
+  JSRef<JSObject> CreateRectangle(const Rect &info);
+  ACE_DISALLOW_COPY_AND_MOVE(JSTextEditableController);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_TEXT_EDITABLE_CONTROLLER_H

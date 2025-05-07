@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "pixel_map_from_surface.h"
 #include "iconsumer_surface.h"
+#include "pixel_map_from_surface.h"
 #include <gtest/gtest.h>
 
 using namespace testing;
@@ -24,8 +24,8 @@ namespace OHOS {
 namespace Rosen {
 class PixelMapFromSurfaceTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
 };
 
 void PixelMapFromSurfaceTest::SetUpTestCase() {}
@@ -39,29 +39,34 @@ namespace {
 * Rank: Important(2)
 * EnvConditions: N/A
 * CaseDescription:
-    1. call CreatePixelMapFromSurface with nullptr suface and should return nullptr
-    2. call CreatePixelMapFromSurface with incorrect rect.left and should return nullptr
-    3. call CreatePixelMapFromSurface with incorrect rect.top and should return nullptr
-    4. call CreatePixelMapFromSurface with incorrect rect.width and should return nullptr
-    5. call CreatePixelMapFromSurface with incorrect rect.height and should return nullptr
+    1. call CreatePixelMapFromSurface with nullptr suface and should return
+nullptr
+    2. call CreatePixelMapFromSurface with incorrect rect.left and should return
+nullptr
+    3. call CreatePixelMapFromSurface with incorrect rect.top and should return
+nullptr
+    4. call CreatePixelMapFromSurface with incorrect rect.width and should
+return nullptr
+    5. call CreatePixelMapFromSurface with incorrect rect.height and should
+return nullptr
  */
-HWTEST_F(PixelMapFromSurfaceTest, CreatePixelMapFromSurface001, Function | MediumTest| Level3)
-{
-    OHOS::Media::Rect srcRect = {0, 0, 100, 100};
-    ASSERT_EQ(OHOS::Rosen::CreatePixelMapFromSurface(nullptr, srcRect), nullptr);
-    auto cSurface = IConsumerSurface::Create();
-    ASSERT_NE(cSurface, nullptr);
-    auto producer = cSurface->GetProducer();
-    auto pSurface = Surface::CreateSurfaceAsProducer(producer);
-    ASSERT_NE(pSurface, nullptr);
-    srcRect = {-1, 0, 100, 100};
-    ASSERT_EQ(OHOS::Rosen::CreatePixelMapFromSurface(pSurface, srcRect), nullptr);
-    srcRect = {0, -1, 100, 100};
-    ASSERT_EQ(OHOS::Rosen::CreatePixelMapFromSurface(pSurface, srcRect), nullptr);
-    srcRect = {0, 0, 0, 100};
-    ASSERT_EQ(OHOS::Rosen::CreatePixelMapFromSurface(pSurface, srcRect), nullptr);
-    srcRect = {0, 0, 100, 0};
-    ASSERT_EQ(OHOS::Rosen::CreatePixelMapFromSurface(pSurface, srcRect), nullptr);
+HWTEST_F(PixelMapFromSurfaceTest, CreatePixelMapFromSurface001,
+         Function | MediumTest | Level3) {
+  OHOS::Media::Rect srcRect = {0, 0, 100, 100};
+  ASSERT_EQ(OHOS::Rosen::CreatePixelMapFromSurface(nullptr, srcRect), nullptr);
+  auto cSurface = IConsumerSurface::Create();
+  ASSERT_NE(cSurface, nullptr);
+  auto producer = cSurface->GetProducer();
+  auto pSurface = Surface::CreateSurfaceAsProducer(producer);
+  ASSERT_NE(pSurface, nullptr);
+  srcRect = {-1, 0, 100, 100};
+  ASSERT_EQ(OHOS::Rosen::CreatePixelMapFromSurface(pSurface, srcRect), nullptr);
+  srcRect = {0, -1, 100, 100};
+  ASSERT_EQ(OHOS::Rosen::CreatePixelMapFromSurface(pSurface, srcRect), nullptr);
+  srcRect = {0, 0, 0, 100};
+  ASSERT_EQ(OHOS::Rosen::CreatePixelMapFromSurface(pSurface, srcRect), nullptr);
+  srcRect = {0, 0, 100, 0};
+  ASSERT_EQ(OHOS::Rosen::CreatePixelMapFromSurface(pSurface, srcRect), nullptr);
 }
 } // namespace
 } // namespace Rosen

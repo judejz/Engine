@@ -16,20 +16,21 @@
 #ifndef RENDER_SERVICE_CORE_RS_RCD_RENDER_LISTENER_H
 #define RENDER_SERVICE_CORE_RS_RCD_RENDER_LISTENER_H
 
-#include <ibuffer_consumer_listener.h>
 #include "rs_rcd_surface_render_node.h"
+#include <ibuffer_consumer_listener.h>
 
 namespace OHOS {
 namespace Rosen {
 class RSRcdRenderListener : public IBufferConsumerListener {
 public:
-    explicit RSRcdRenderListener(std::weak_ptr<RSRcdSurfaceRenderNode> surfaceRenderNode);
-    ~RSRcdRenderListener() override;
-    void OnBufferAvailable() override;
-    void OnGoBackground() override;
+  explicit RSRcdRenderListener(
+      std::weak_ptr<RSRcdSurfaceRenderNode> surfaceRenderNode);
+  ~RSRcdRenderListener() override;
+  void OnBufferAvailable() override;
+  void OnGoBackground() override;
 
 private:
-    std::weak_ptr<RSRcdSurfaceRenderNode> surfaceRenderNode_;
+  std::weak_ptr<RSRcdSurfaceRenderNode> surfaceRenderNode_;
 };
 } // namespace Rosen
 } // namespace OHOS

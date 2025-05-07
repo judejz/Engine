@@ -23,16 +23,16 @@ namespace OHOS::Ace::Framework {
 
 class JSStepperItem : public JSContainerBase {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
 
-    static void SetPrevLabel(const JSCallbackInfo& info);
-    static void SetNextLabel(const JSCallbackInfo& info);
-    static void SetStatus(const JSCallbackInfo& info);
+  static void SetPrevLabel(const JSCallbackInfo &info);
+  static void SetNextLabel(const JSCallbackInfo &info);
+  static void SetStatus(const JSCallbackInfo &info);
 
 private:
-    RefPtr<FlexComponent> flexComponent_;
-    RefPtr<DisplayComponent> displayComponent_;
+  RefPtr<FlexComponent> flexComponent_;
+  RefPtr<DisplayComponent> displayComponent_;
 };
 
 } // namespace OHOS::Ace::Framework

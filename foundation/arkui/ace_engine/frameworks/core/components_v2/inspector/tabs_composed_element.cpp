@@ -24,160 +24,182 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string, std::function<std::string(const TabsComposedElement&)>> CREATE_JSON_MAP {
-    { "barPosition", [](const TabsComposedElement& inspector) { return inspector.GetBarPosition(); } },
-    { "index", [](const TabsComposedElement& inspector) { return inspector.GetIndex(); } },
-    { "vertical", [](const TabsComposedElement& inspector) { return inspector.GetVertical(); } },
-    { "barMode", [](const TabsComposedElement& inspector) { return inspector.GetBarMode(); } },
-    { "barWidth", [](const TabsComposedElement& inspector) { return inspector.GetBarWidth(); } },
-    { "barHeight", [](const TabsComposedElement& inspector) { return inspector.GetBarHeight(); } },
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const TabsComposedElement &)>>
+    CREATE_JSON_MAP{
+        {"barPosition",
+         [](const TabsComposedElement &inspector) {
+           return inspector.GetBarPosition();
+         }},
+        {"index",
+         [](const TabsComposedElement &inspector) {
+           return inspector.GetIndex();
+         }},
+        {"vertical",
+         [](const TabsComposedElement &inspector) {
+           return inspector.GetVertical();
+         }},
+        {"barMode",
+         [](const TabsComposedElement &inspector) {
+           return inspector.GetBarMode();
+         }},
+        {"barWidth",
+         [](const TabsComposedElement &inspector) {
+           return inspector.GetBarWidth();
+         }},
+        {"barHeight",
+         [](const TabsComposedElement &inspector) {
+           return inspector.GetBarHeight();
+         }},
+    };
 
-const std::unordered_map<std::string, std::function<float(const TabsComposedElement&)>> CREATE_JSON_FLOAT_MAP {
-    { "animationDuration", [](const TabsComposedElement& inspector) { return inspector.GetAnimationDuration(); } },
-};
+const std::unordered_map<std::string,
+                         std::function<float(const TabsComposedElement &)>>
+    CREATE_JSON_FLOAT_MAP{
+        {"animationDuration",
+         [](const TabsComposedElement &inspector) {
+           return inspector.GetAnimationDuration();
+         }},
+    };
 
 } // namespace
 
-void TabsComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(std::string("barPosition: ").append(GetBarPosition()));
-    DumpLog::GetInstance().AddDesc(std::string("index: ").append(GetIndex()));
-    DumpLog::GetInstance().AddDesc(std::string("vertical: ").append(GetVertical()));
-    DumpLog::GetInstance().AddDesc(std::string("scrollable: ").append(ConvertBoolToString(GetScrollable())));
-    DumpLog::GetInstance().AddDesc(std::string("barMode: ").append(GetBarMode()));
-    DumpLog::GetInstance().AddDesc(std::string("barWidth: ").append(GetBarWidth()));
-    DumpLog::GetInstance().AddDesc(std::string("barHeight: ").append(GetBarHeight()));
+void TabsComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(
+      std::string("barPosition: ").append(GetBarPosition()));
+  DumpLog::GetInstance().AddDesc(std::string("index: ").append(GetIndex()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("vertical: ").append(GetVertical()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("scrollable: ").append(ConvertBoolToString(GetScrollable())));
+  DumpLog::GetInstance().AddDesc(std::string("barMode: ").append(GetBarMode()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("barWidth: ").append(GetBarWidth()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("barHeight: ").append(GetBarHeight()));
 }
 
-std::unique_ptr<JsonValue> TabsComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    for (const auto& value : CREATE_JSON_FLOAT_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this));
-    }
-    return resultJson;
+std::unique_ptr<JsonValue> TabsComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  for (const auto &value : CREATE_JSON_FLOAT_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this));
+  }
+  return resultJson;
 }
 
-std::string TabsComposedElement::GetBarPosition() const
-{
-    auto renderTabBar = GetRenderTabBar(GetRenderFlex());
-    auto barPosition = renderTabBar ? renderTabBar->GetBarPosition() : BarPosition::START;
-    return ConvertBarPositionToString(barPosition);
+std::string TabsComposedElement::GetBarPosition() const {
+  auto renderTabBar = GetRenderTabBar(GetRenderFlex());
+  auto barPosition =
+      renderTabBar ? renderTabBar->GetBarPosition() : BarPosition::START;
+  return ConvertBarPositionToString(barPosition);
 }
 
-std::string TabsComposedElement::GetIndex() const
-{
-    auto renderTabContent = GetRenderTabContent(GetRenderFlex());
-    auto index = renderTabContent ? renderTabContent->GetCurrentIndex() : 0;
-    return std::to_string(index);
+std::string TabsComposedElement::GetIndex() const {
+  auto renderTabContent = GetRenderTabContent(GetRenderFlex());
+  auto index = renderTabContent ? renderTabContent->GetCurrentIndex() : 0;
+  return std::to_string(index);
 }
 
-std::string TabsComposedElement::GetVertical() const
-{
-    auto renderFlex = GetRenderFlex();
-    auto vertical = renderFlex ? renderFlex->GetDirection() == FlexDirection::ROW : false;
-    return ConvertBoolToString(vertical);
+std::string TabsComposedElement::GetVertical() const {
+  auto renderFlex = GetRenderFlex();
+  auto vertical =
+      renderFlex ? renderFlex->GetDirection() == FlexDirection::ROW : false;
+  return ConvertBoolToString(vertical);
 }
 
-bool TabsComposedElement::GetScrollable() const
-{
-    auto renderTabContent = GetRenderTabContent(GetRenderFlex());
-    return renderTabContent ? renderTabContent->IsScrollable() : true;
+bool TabsComposedElement::GetScrollable() const {
+  auto renderTabContent = GetRenderTabContent(GetRenderFlex());
+  return renderTabContent ? renderTabContent->IsScrollable() : true;
 }
 
-std::string TabsComposedElement::GetBarMode() const
-{
-    auto renderTabBar = GetRenderTabBar(GetRenderFlex());
-    auto barMode = renderTabBar ? renderTabBar->GetBarMode() : TabBarMode::FIXED;
-    return ConvertTabBarModeToString(barMode);
+std::string TabsComposedElement::GetBarMode() const {
+  auto renderTabBar = GetRenderTabBar(GetRenderFlex());
+  auto barMode = renderTabBar ? renderTabBar->GetBarMode() : TabBarMode::FIXED;
+  return ConvertTabBarModeToString(barMode);
 }
 
-std::string TabsComposedElement::GetBarWidth() const
-{
-    auto renderBox = GetRenderBox(GetRenderTabBar(GetRenderFlex()));
-    auto barWidth = renderBox ? renderBox->GetWidth() : 0.0;
-    return std::to_string(barWidth);
+std::string TabsComposedElement::GetBarWidth() const {
+  auto renderBox = GetRenderBox(GetRenderTabBar(GetRenderFlex()));
+  auto barWidth = renderBox ? renderBox->GetWidth() : 0.0;
+  return std::to_string(barWidth);
 }
 
-std::string TabsComposedElement::GetBarHeight() const
-{
-    auto renderBox = GetRenderBox(GetRenderTabBar(GetRenderFlex()));
-    auto barHeight = renderBox ? renderBox->GetHeight() : 0.0;
-    return std::to_string(barHeight);
+std::string TabsComposedElement::GetBarHeight() const {
+  auto renderBox = GetRenderBox(GetRenderTabBar(GetRenderFlex()));
+  auto barHeight = renderBox ? renderBox->GetHeight() : 0.0;
+  return std::to_string(barHeight);
 }
 
-float TabsComposedElement::GetAnimationDuration() const
-{
-    auto renderTabContent = GetRenderTabContent(GetRenderFlex());
-    auto animationDuration = renderTabContent ? renderTabContent->GetScrollDuration() : 200.0;
-    return animationDuration;
+float TabsComposedElement::GetAnimationDuration() const {
+  auto renderTabContent = GetRenderTabContent(GetRenderFlex());
+  auto animationDuration =
+      renderTabContent ? renderTabContent->GetScrollDuration() : 200.0;
+  return animationDuration;
 }
 
-RefPtr<RenderFlex> TabsComposedElement::GetRenderFlex() const
-{
-    auto node = GetInspectorNode(TabsElement::TypeId());
-    if (node) {
-        return AceType::DynamicCast<RenderFlex>(node);
-    }
+RefPtr<RenderFlex> TabsComposedElement::GetRenderFlex() const {
+  auto node = GetInspectorNode(TabsElement::TypeId());
+  if (node) {
+    return AceType::DynamicCast<RenderFlex>(node);
+  }
+  return nullptr;
+}
+
+RefPtr<RenderTabBar>
+TabsComposedElement::GetRenderTabBar(const RefPtr<RenderNode> &node) const {
+  if (!node) {
     return nullptr;
+  }
+
+  auto renderTabBar = AceType::DynamicCast<RenderTabBar>(node);
+  if (renderTabBar) {
+    return renderTabBar;
+  }
+
+  for (const auto &child : node->GetChildren()) {
+    auto result = GetRenderTabBar(child);
+    if (result) {
+      return result;
+    }
+  }
+  return nullptr;
 }
 
-RefPtr<RenderTabBar> TabsComposedElement::GetRenderTabBar(const RefPtr<RenderNode>& node) const
-{
-    if (!node) {
-        return nullptr;
-    }
-
-    auto renderTabBar = AceType::DynamicCast<RenderTabBar>(node);
-    if (renderTabBar) {
-        return renderTabBar;
-    }
-
-    for (const auto& child : node->GetChildren()) {
-        auto result = GetRenderTabBar(child);
-        if (result) {
-            return result;
-        }
-    }
+RefPtr<RenderTabContent>
+TabsComposedElement::GetRenderTabContent(const RefPtr<RenderNode> &node) const {
+  if (!node) {
     return nullptr;
+  }
+
+  auto renderTabContent = AceType::DynamicCast<RenderTabContent>(node);
+  if (renderTabContent) {
+    return renderTabContent;
+  }
+
+  for (const auto &child : node->GetChildren()) {
+    auto result = GetRenderTabContent(child);
+    if (result) {
+      return result;
+    }
+  }
+  return nullptr;
 }
 
-RefPtr<RenderTabContent> TabsComposedElement::GetRenderTabContent(const RefPtr<RenderNode>& node) const
-{
-    if (!node) {
-        return nullptr;
+RefPtr<RenderBox>
+TabsComposedElement::GetRenderBox(const RefPtr<RenderNode> &node) const {
+  auto current = node;
+  while (current) {
+    auto renderBox = AceType::DynamicCast<RenderBox>(current);
+    if (renderBox) {
+      return renderBox;
     }
-
-    auto renderTabContent = AceType::DynamicCast<RenderTabContent>(node);
-    if (renderTabContent) {
-        return renderTabContent;
-    }
-
-    for (const auto& child : node->GetChildren()) {
-        auto result = GetRenderTabContent(child);
-        if (result) {
-            return result;
-        }
-    }
-    return nullptr;
-}
-
-RefPtr<RenderBox> TabsComposedElement::GetRenderBox(const RefPtr<RenderNode>& node) const
-{
-    auto current = node;
-    while (current) {
-        auto renderBox = AceType::DynamicCast<RenderBox>(current);
-        if (renderBox) {
-            return renderBox;
-        }
-        current = current->GetParent().Upgrade();
-    }
-    return nullptr;
+    current = current->GetParent().Upgrade();
+  }
+  return nullptr;
 }
 
 } // namespace OHOS::Ace::V2

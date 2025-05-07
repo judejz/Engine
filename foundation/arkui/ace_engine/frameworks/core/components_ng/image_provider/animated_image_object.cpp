@@ -23,28 +23,27 @@
 #include "frameworks/core/components_ng/render/adapter/animated_image.h"
 
 namespace OHOS::Ace::NG {
-void AnimatedImageObject::MakeCanvasImage(const RefPtr<ImageLoadingContext>& ctx, const SizeF& size, bool forceResize,
-    bool /*syncLoad*/, bool /*loadInVipChannel*/)
-{
-    AnimatedImage::ResizeParam params { .width = size.Width(),
-        .height = size.Height(),
-        .forceResize = forceResize,
-        .imageQuality = ctx->GetImageQuality() };
+void AnimatedImageObject::MakeCanvasImage(
+    const RefPtr<ImageLoadingContext> &ctx, const SizeF &size, bool forceResize,
+    bool /*syncLoad*/, bool /*loadInVipChannel*/) {
+  AnimatedImage::ResizeParam params{.width = size.Width(),
+                                    .height = size.Height(),
+                                    .forceResize = forceResize,
+                                    .imageQuality = ctx->GetImageQuality()};
 
 #ifndef USE_ROSEN_DRAWING
-    auto image = AnimatedImage::Create(DynamicCast<SkiaImageData>(data_), params, src_.GetKey());
+  auto image = AnimatedImage::Create(DynamicCast<SkiaImageData>(data_), params,
+                                     src_.GetKey());
 #else
-    auto image = AnimatedImage::Create(DynamicCast<DrawingImageData>(data_), params, src_.GetKey());
+  auto image = AnimatedImage::Create(DynamicCast<DrawingImageData>(data_),
+                                     params, src_.GetKey());
 #endif
-    CHECK_NULL_VOID(ctx);
-    if (!image) {
-        ctx->FailCallback("failed to create animated image");
-    }
-    ctx->SuccessCallback(image);
+  CHECK_NULL_VOID(ctx);
+  if (!image) {
+    ctx->FailCallback("failed to create animated image");
+  }
+  ctx->SuccessCallback(image);
 }
 
-RefPtr<ImageObject> AnimatedImageObject::Clone()
-{
-    return Claim(this);
-}
+RefPtr<ImageObject> AnimatedImageObject::Clone() { return Claim(this); }
 } // namespace OHOS::Ace::NG

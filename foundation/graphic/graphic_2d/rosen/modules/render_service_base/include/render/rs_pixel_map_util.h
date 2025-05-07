@@ -19,31 +19,35 @@
 #include <memory>
 
 #include "common/rs_common_def.h"
-#include "pixel_map.h"
-#include "pipeline/rs_paint_filter_canvas.h"
 #include "include/core/SkRRect.h"
+#include "pipeline/rs_paint_filter_canvas.h"
+#include "pixel_map.h"
 
 #include "draw/canvas.h"
-#include "image/image.h"
 #include "image/gpu_context.h"
+#include "image/image.h"
 
 namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSPixelMapUtil {
 public:
-    // The generated SkImage already holds the shared_ptr of the source PixelMap,
-    // and the PixelMap should not hold SkImage to avoid circular references.
-    static std::shared_ptr<Drawing::ColorSpace> GetPixelmapColorSpace(
-        const std::shared_ptr<Media::PixelMap>& pixelMap);
-    static std::shared_ptr<Drawing::Image> ExtractDrawingImage(std::shared_ptr<Media::PixelMap> pixelMap);
-    static void TransformDataSetForAstc(std::shared_ptr<Media::PixelMap> pixelMap,
-                                        Drawing::Rect& src, Drawing::Rect& dst, Drawing::Canvas& canvas);
-    static void DrawPixelMap(Drawing::Canvas& canvas, Media::PixelMap& pixelMap,
-                             const Drawing::scalar px, const Drawing::scalar py);
-    static bool IsYUVFormat(std::shared_ptr<Media::PixelMap> pixelMap);
-    static bool IsSupportZeroCopy(std::shared_ptr<Media::PixelMap> pixelMap, const Drawing::SamplingOptions& sampling);
-    static std::shared_ptr<Drawing::Image> ConvertYUVPixelMapToDrawingImage(
-        std::shared_ptr<Drawing::GPUContext> gpuContext, std::shared_ptr<Media::PixelMap> pixelMap);
+  // The generated SkImage already holds the shared_ptr of the source PixelMap,
+  // and the PixelMap should not hold SkImage to avoid circular references.
+  static std::shared_ptr<Drawing::ColorSpace>
+  GetPixelmapColorSpace(const std::shared_ptr<Media::PixelMap> &pixelMap);
+  static std::shared_ptr<Drawing::Image>
+  ExtractDrawingImage(std::shared_ptr<Media::PixelMap> pixelMap);
+  static void TransformDataSetForAstc(std::shared_ptr<Media::PixelMap> pixelMap,
+                                      Drawing::Rect &src, Drawing::Rect &dst,
+                                      Drawing::Canvas &canvas);
+  static void DrawPixelMap(Drawing::Canvas &canvas, Media::PixelMap &pixelMap,
+                           const Drawing::scalar px, const Drawing::scalar py);
+  static bool IsYUVFormat(std::shared_ptr<Media::PixelMap> pixelMap);
+  static bool IsSupportZeroCopy(std::shared_ptr<Media::PixelMap> pixelMap,
+                                const Drawing::SamplingOptions &sampling);
+  static std::shared_ptr<Drawing::Image> ConvertYUVPixelMapToDrawingImage(
+      std::shared_ptr<Drawing::GPUContext> gpuContext,
+      std::shared_ptr<Media::PixelMap> pixelMap);
 };
 } // namespace Rosen
 } // namespace OHOS

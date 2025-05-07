@@ -27,61 +27,65 @@ class RSAnimationLog;
 
 class RSB_EXPORT RSRenderPropertyAnimation : public RSRenderAnimation {
 public:
-    virtual ~RSRenderPropertyAnimation() = default;
+  virtual ~RSRenderPropertyAnimation() = default;
 
-    void DumpAnimationType(std::string& out) const override;
+  void DumpAnimationType(std::string &out) const override;
 
-    PropertyId GetPropertyId() const override;
+  PropertyId GetPropertyId() const override;
 
-    void SetAdditive(bool isAdditive);
+  void SetAdditive(bool isAdditive);
 
-    bool GetAdditive();
+  bool GetAdditive();
 
-    void AttachRenderProperty(const std::shared_ptr<RSRenderPropertyBase>& property) override;
-    bool Marshalling(Parcel& parcel) const override;
-protected:
-    RSRenderPropertyAnimation(AnimationId id, const PropertyId& propertyId,
-        const std::shared_ptr<RSRenderPropertyBase>& originValue);
-    RSRenderPropertyAnimation(AnimationId id, const PropertyId& propertyId) : RSRenderAnimation(id)
-    {
-        propertyId_ = propertyId;
-    }
-    RSRenderPropertyAnimation() =default;
-    bool ParseParam(Parcel& parcel) override;
-    void SetPropertyValue(const std::shared_ptr<RSRenderPropertyBase>& value);
-
-    const std::shared_ptr<RSRenderPropertyBase> GetPropertyValue() const;
-
-    const std::shared_ptr<RSRenderPropertyBase>& GetOriginValue() const;
-
-    const std::shared_ptr<RSRenderPropertyBase>& GetLastValue() const;
-
-    void SetAnimationValue(const std::shared_ptr<RSRenderPropertyBase>& value);
-
-    const std::shared_ptr<RSRenderPropertyBase> GetAnimationValue(const std::shared_ptr<RSRenderPropertyBase>& value);
-
-    void OnRemoveOnCompletion() override;
-
-    void RecordLastAnimateValue() override;
-
-    void UpdateAnimateVelocity(float frameInterval) override;
-
-    void ProcessAnimateVelocityUnderAngleRotation(float frameInterval) override;
-
-    virtual void InitValueEstimator() {}
-
-    void DumpFraction(float fraction, int64_t time) override;
+  void AttachRenderProperty(
+      const std::shared_ptr<RSRenderPropertyBase> &property) override;
+  bool Marshalling(Parcel &parcel) const override;
 
 protected:
-    PropertyId propertyId_;
-    std::shared_ptr<RSRenderPropertyBase> originValue_;
-    std::shared_ptr<RSRenderPropertyBase> lastValue_;
-    std::shared_ptr<RSRenderPropertyBase> property_;
-    std::shared_ptr<RSRenderPropertyBase> lastAnimateValue_;
-    std::shared_ptr<RSValueEstimator> valueEstimator_;
+  RSRenderPropertyAnimation(
+      AnimationId id, const PropertyId &propertyId,
+      const std::shared_ptr<RSRenderPropertyBase> &originValue);
+  RSRenderPropertyAnimation(AnimationId id, const PropertyId &propertyId)
+      : RSRenderAnimation(id) {
+    propertyId_ = propertyId;
+  }
+  RSRenderPropertyAnimation() = default;
+  bool ParseParam(Parcel &parcel) override;
+  void SetPropertyValue(const std::shared_ptr<RSRenderPropertyBase> &value);
+
+  const std::shared_ptr<RSRenderPropertyBase> GetPropertyValue() const;
+
+  const std::shared_ptr<RSRenderPropertyBase> &GetOriginValue() const;
+
+  const std::shared_ptr<RSRenderPropertyBase> &GetLastValue() const;
+
+  void SetAnimationValue(const std::shared_ptr<RSRenderPropertyBase> &value);
+
+  const std::shared_ptr<RSRenderPropertyBase>
+  GetAnimationValue(const std::shared_ptr<RSRenderPropertyBase> &value);
+
+  void OnRemoveOnCompletion() override;
+
+  void RecordLastAnimateValue() override;
+
+  void UpdateAnimateVelocity(float frameInterval) override;
+
+  void ProcessAnimateVelocityUnderAngleRotation(float frameInterval) override;
+
+  virtual void InitValueEstimator() {}
+
+  void DumpFraction(float fraction, int64_t time) override;
+
+protected:
+  PropertyId propertyId_;
+  std::shared_ptr<RSRenderPropertyBase> originValue_;
+  std::shared_ptr<RSRenderPropertyBase> lastValue_;
+  std::shared_ptr<RSRenderPropertyBase> property_;
+  std::shared_ptr<RSRenderPropertyBase> lastAnimateValue_;
+  std::shared_ptr<RSValueEstimator> valueEstimator_;
 
 private:
-    bool isAdditive_ { true };
+  bool isAdditive_{true};
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -17,54 +17,52 @@
 
 namespace OHOS::Ace::Framework {
 
-void JSPathShape::ConstructorCallback(const JSCallbackInfo& info)
-{
-    auto jsPath = AceType::MakeRefPtr<JSPathShape>();
-    auto path = AceType::MakeRefPtr<Path>();
+void JSPathShape::ConstructorCallback(const JSCallbackInfo &info) {
+  auto jsPath = AceType::MakeRefPtr<JSPathShape>();
+  auto path = AceType::MakeRefPtr<Path>();
 
-    if (info.Length() > 0 && info[0]->IsObject()) {
-        JSRef<JSObject> params = JSRef<JSObject>::Cast(info[0]);
-        JSRef<JSVal> commands = params->GetProperty("commands");
+  if (info.Length() > 0 && info[0]->IsObject()) {
+    JSRef<JSObject> params = JSRef<JSObject>::Cast(info[0]);
+    JSRef<JSVal> commands = params->GetProperty("commands");
 
-        if (commands->IsString()) {
-            path->SetValue(commands->ToString());
-        }
+    if (commands->IsString()) {
+      path->SetValue(commands->ToString());
     }
+  }
 
-    jsPath->SetBasicShape(path);
-    jsPath->IncRefCount();
-    info.SetReturnValue(AceType::RawPtr(jsPath));
+  jsPath->SetBasicShape(path);
+  jsPath->IncRefCount();
+  info.SetReturnValue(AceType::RawPtr(jsPath));
 }
 
-void JSPathShape::DestructorCallback(JSPathShape* jsPathShape)
-{
-    if (jsPathShape != nullptr) {
-        jsPathShape->DecRefCount();
-    }
+void JSPathShape::DestructorCallback(JSPathShape *jsPathShape) {
+  if (jsPathShape != nullptr) {
+    jsPathShape->DecRefCount();
+  }
 }
 
-void JSPathShape::ObjectCommands(const JSCallbackInfo& info)
-{
-    info.ReturnSelf();
-    if (info.Length() > 0 && info[0]->IsString()) {
-        auto path = AceType::DynamicCast<Path>(basicShape_);
-        if (path) {
-            path->SetValue(info[0]->ToString());
-        }
+void JSPathShape::ObjectCommands(const JSCallbackInfo &info) {
+  info.ReturnSelf();
+  if (info.Length() > 0 && info[0]->IsString()) {
+    auto path = AceType::DynamicCast<Path>(basicShape_);
+    if (path) {
+      path->SetValue(info[0]->ToString());
     }
+  }
 }
 
-void JSPathShape::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSPathShape>::Declare("__PathShape__");
+void JSPathShape::JSBind(BindingTarget globalObj) {
+  JSClass<JSPathShape>::Declare("__PathShape__");
 
-    JSClass<JSPathShape>::CustomMethod("commands", &JSPathShape::ObjectCommands);
-    JSClass<JSPathShape>::CustomMethod("offset", &JSShapeAbstract::ObjectOffset);
-    JSClass<JSPathShape>::CustomMethod("fill", &JSShapeAbstract::ObjectFill);
-    JSClass<JSPathShape>::CustomMethod("position", &JSShapeAbstract::ObjectPosition);
+  JSClass<JSPathShape>::CustomMethod("commands", &JSPathShape::ObjectCommands);
+  JSClass<JSPathShape>::CustomMethod("offset", &JSShapeAbstract::ObjectOffset);
+  JSClass<JSPathShape>::CustomMethod("fill", &JSShapeAbstract::ObjectFill);
+  JSClass<JSPathShape>::CustomMethod("position",
+                                     &JSShapeAbstract::ObjectPosition);
 
-    JSClass<JSPathShape>::InheritAndBind<JSShapeAbstract>(
-        globalObj, JSPathShape::ConstructorCallback, JSPathShape::DestructorCallback);
+  JSClass<JSPathShape>::InheritAndBind<JSShapeAbstract>(
+      globalObj, JSPathShape::ConstructorCallback,
+      JSPathShape::DestructorCallback);
 }
 
 } // namespace OHOS::Ace::Framework

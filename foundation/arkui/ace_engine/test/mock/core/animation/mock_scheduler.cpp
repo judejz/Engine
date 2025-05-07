@@ -18,40 +18,32 @@
 namespace OHOS::Ace {
 void Scheduler::OnFrame(uint64_t nanoTimestamp) {}
 
-void Scheduler::Start()
-{
-    isRunning_ = true;
-}
+void Scheduler::Start() { isRunning_ = true; }
 
-void Scheduler::Stop()
-{
-    isRunning_ = false;
-}
+void Scheduler::Stop() { isRunning_ = false; }
 
-bool Scheduler::Animate(const AnimationOption& option, const RefPtr<Curve>& curve,
-    const std::function<void()> propertyCallback, const std::function<void()>& finishCallBack)
-{
-    return false;
+bool Scheduler::Animate(const AnimationOption &option,
+                        const RefPtr<Curve> &curve,
+                        const std::function<void()> propertyCallback,
+                        const std::function<void()> &finishCallBack) {
+  return false;
 }
 
 void Scheduler::OpenImplicitAnimation(
-    const AnimationOption& option, const RefPtr<Curve>& curve, const std::function<void()>& finishCallBack)
-{}
+    const AnimationOption &option, const RefPtr<Curve> &curve,
+    const std::function<void()> &finishCallBack) {}
 
-bool Scheduler::CloseImplicitAnimation()
-{
-    scheduleId_ = 0;
-    startupTimestamp_ = 0;
-    return false;
+bool Scheduler::CloseImplicitAnimation() {
+  scheduleId_ = 0;
+  startupTimestamp_ = 0;
+  return false;
 }
 
-void Scheduler::AddKeyFrame(float fraction, const RefPtr<Curve>& curve, const std::function<void()>& propertyCallback)
-{}
+void Scheduler::AddKeyFrame(float fraction, const RefPtr<Curve> &curve,
+                            const std::function<void()> &propertyCallback) {}
 
-void Scheduler::AddKeyFrame(float fraction, const std::function<void()>& propertyCallback) {}
+void Scheduler::AddKeyFrame(float fraction,
+                            const std::function<void()> &propertyCallback) {}
 
-bool Scheduler::PrintVsyncInfoIfNeed() const
-{
-    return false;
-}
+bool Scheduler::PrintVsyncInfoIfNeed() const { return false; }
 } // namespace OHOS::Ace

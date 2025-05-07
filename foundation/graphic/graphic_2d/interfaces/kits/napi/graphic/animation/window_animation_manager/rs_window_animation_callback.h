@@ -23,13 +23,14 @@ namespace OHOS {
 namespace Rosen {
 class RSWindowAnimationCallback : public RSWindowAnimationFinishedCallback {
 public:
-    explicit RSWindowAnimationCallback(const sptr<RSIWindowAnimationFinishedCallback>& finishedCallback);
-    virtual ~RSWindowAnimationCallback() = default;
+  explicit RSWindowAnimationCallback(
+      const sptr<RSIWindowAnimationFinishedCallback> &finishedCallback);
+  virtual ~RSWindowAnimationCallback() = default;
 
-    void OnAnimationFinished() override;
+  void OnAnimationFinished() override;
 
 private:
-    sptr<RSIWindowAnimationFinishedCallback> finishedCallback_;
+  sptr<RSIWindowAnimationFinishedCallback> finishedCallback_;
 };
 } // namespace Rosen
 } // namespace OHOS

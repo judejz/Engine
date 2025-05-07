@@ -21,25 +21,29 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT MultiMenuLayoutAlgorithm : public MenuLayoutAlgorithm {
-    DECLARE_ACE_TYPE(MultiMenuLayoutAlgorithm, MenuLayoutAlgorithm)
+  DECLARE_ACE_TYPE(MultiMenuLayoutAlgorithm, MenuLayoutAlgorithm)
 public:
-    MultiMenuLayoutAlgorithm() = default;
-    ~MultiMenuLayoutAlgorithm() override = default;
+  MultiMenuLayoutAlgorithm() = default;
+  ~MultiMenuLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    // if child has user defined width, reset 2c min width.
-    static LayoutConstraintF ResetLayoutConstraintMinWidth(
-        const RefPtr<LayoutWrapper>& child, const LayoutConstraintF& layoutConstraint);
+  // if child has user defined width, reset 2c min width.
+  static LayoutConstraintF
+  ResetLayoutConstraintMinWidth(const RefPtr<LayoutWrapper> &child,
+                                const LayoutConstraintF &layoutConstraint);
 
 private:
-    void UpdateSelfSize(LayoutWrapper* layoutWrapper, LayoutConstraintF& childConstraint,
-        std::optional<LayoutConstraintF>& layoutConstraint);
-    void UpdateConstraintBaseOnMenuItems(LayoutWrapper* layoutWrapper, LayoutConstraintF& constraint);
-    float GetChildrenMaxWidth(LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint);
+  void UpdateSelfSize(LayoutWrapper *layoutWrapper,
+                      LayoutConstraintF &childConstraint,
+                      std::optional<LayoutConstraintF> &layoutConstraint);
+  void UpdateConstraintBaseOnMenuItems(LayoutWrapper *layoutWrapper,
+                                       LayoutConstraintF &constraint);
+  float GetChildrenMaxWidth(LayoutWrapper *layoutWrapper,
+                            const LayoutConstraintF &layoutConstraint);
 
-    ACE_DISALLOW_COPY_AND_MOVE(MultiMenuLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(MultiMenuLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

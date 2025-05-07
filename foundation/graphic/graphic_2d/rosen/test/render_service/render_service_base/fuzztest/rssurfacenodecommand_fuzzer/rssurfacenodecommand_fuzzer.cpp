@@ -25,112 +25,115 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-const uint8_t* g_data = nullptr;
+const uint8_t *g_data = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 constexpr size_t STRING_LEN = 10;
 } // namespace
 
 /*
- * describe: get data from outside untrusted data(g_data) which size is according to sizeof(T)
- * tips: only support basic type
+ * describe: get data from outside untrusted data(g_data) which size is
+ * according to sizeof(T) tips: only support basic type
  */
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
 
-bool DoSurfacenodecommand(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSurfacenodecommand(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSContext context;
-    Drawing::Matrix matrix;
-    Drawing::Rect clipRect;
-    Vector4f bounds = {GetData<float>(), GetData<float>(), GetData<float>(), GetData<float>()};
-    uint64_t screenId = GetData<uint64_t>();
-    SurfaceId surfaceId = GetData<SurfaceId>();
-    SurfaceNodeCommandHelper::Create(context, id);
-    SurfaceNodeCommandHelper::SetContextMatrix(context, id, matrix);
-    SurfaceNodeCommandHelper::SetContextAlpha(context, id, GetData<float>());
-    SurfaceNodeCommandHelper::SetContextClipRegion(context, id, clipRect);
-    SurfaceNodeCommandHelper::SetSecurityLayer(context, id, GetData<bool>());
-    SurfaceNodeCommandHelper::SetSkipLayer(context, id, GetData<bool>());
-    SurfaceNodeCommandHelper::SetFingerprint(context, id, GetData<bool>());
-    SurfaceNodeCommandHelper::SetColorSpace(context, id, GetData<GraphicColorGamut>());
-    SurfaceNodeCommandHelper::UpdateSurfaceDefaultSize(context, id, GetData<float>(), GetData<float>());
-    SurfaceNodeCommandHelper::ConnectToNodeInRenderService(context, id);
-    SurfaceNodeCommandHelper::SetCallbackForRenderThreadRefresh(context, id, GetData<bool>());
-    SurfaceNodeCommandHelper::SetContextBounds(context, id, bounds);
-    SurfaceNodeCommandHelper::SetIsTextureExportNode(context, id, GetData<bool>());
-    SurfaceNodeCommandHelper::SetAbilityBGAlpha(context, id, GetData<uint8_t>());
-    SurfaceNodeCommandHelper::SetIsNotifyUIBufferAvailable(context, id, GetData<bool>());
-    SurfaceNodeCommandHelper::MarkUIHidden(context, id, GetData<bool>());
-    SurfaceNodeCommandHelper::SetSurfaceNodeType(context, id, GetData<uint8_t>());
-    SurfaceNodeCommandHelper::SetContainerWindow(context, id, GetData<bool>(), GetData<float>());
-    SurfaceNodeCommandHelper::SetAnimationFinished(context, id);
-    SurfaceNodeCommandHelper::AttachToDisplay(context, id, screenId);
-    SurfaceNodeCommandHelper::DetachToDisplay(context, id, screenId);
-    SurfaceNodeCommandHelper::SetBootAnimation(context, id, GetData<bool>());
-    SurfaceNodeCommandHelper::SetForceHardwareAndFixRotation(context, id, GetData<bool>());
-    SurfaceNodeCommandHelper::SetForeground(context, id, GetData<bool>());
-    SurfaceNodeCommandHelper::SetSurfaceId(context, id, surfaceId);
-    SurfaceNodeCommandHelper::SetForceUIFirst(context, id, GetData<bool>());
-    SurfaceNodeCommandHelper::SetAncoForceDoDirect(context, id, GetData<bool>());
-    SurfaceNodeCommandHelper::SetHDRPresent(context, id, GetData<bool>());
-    return true;
+  // test
+  NodeId id = GetData<NodeId>();
+  RSContext context;
+  Drawing::Matrix matrix;
+  Drawing::Rect clipRect;
+  Vector4f bounds = {GetData<float>(), GetData<float>(), GetData<float>(),
+                     GetData<float>()};
+  uint64_t screenId = GetData<uint64_t>();
+  SurfaceId surfaceId = GetData<SurfaceId>();
+  SurfaceNodeCommandHelper::Create(context, id);
+  SurfaceNodeCommandHelper::SetContextMatrix(context, id, matrix);
+  SurfaceNodeCommandHelper::SetContextAlpha(context, id, GetData<float>());
+  SurfaceNodeCommandHelper::SetContextClipRegion(context, id, clipRect);
+  SurfaceNodeCommandHelper::SetSecurityLayer(context, id, GetData<bool>());
+  SurfaceNodeCommandHelper::SetSkipLayer(context, id, GetData<bool>());
+  SurfaceNodeCommandHelper::SetFingerprint(context, id, GetData<bool>());
+  SurfaceNodeCommandHelper::SetColorSpace(context, id,
+                                          GetData<GraphicColorGamut>());
+  SurfaceNodeCommandHelper::UpdateSurfaceDefaultSize(
+      context, id, GetData<float>(), GetData<float>());
+  SurfaceNodeCommandHelper::ConnectToNodeInRenderService(context, id);
+  SurfaceNodeCommandHelper::SetCallbackForRenderThreadRefresh(context, id,
+                                                              GetData<bool>());
+  SurfaceNodeCommandHelper::SetContextBounds(context, id, bounds);
+  SurfaceNodeCommandHelper::SetIsTextureExportNode(context, id,
+                                                   GetData<bool>());
+  SurfaceNodeCommandHelper::SetAbilityBGAlpha(context, id, GetData<uint8_t>());
+  SurfaceNodeCommandHelper::SetIsNotifyUIBufferAvailable(context, id,
+                                                         GetData<bool>());
+  SurfaceNodeCommandHelper::MarkUIHidden(context, id, GetData<bool>());
+  SurfaceNodeCommandHelper::SetSurfaceNodeType(context, id, GetData<uint8_t>());
+  SurfaceNodeCommandHelper::SetContainerWindow(context, id, GetData<bool>(),
+                                               GetData<float>());
+  SurfaceNodeCommandHelper::SetAnimationFinished(context, id);
+  SurfaceNodeCommandHelper::AttachToDisplay(context, id, screenId);
+  SurfaceNodeCommandHelper::DetachToDisplay(context, id, screenId);
+  SurfaceNodeCommandHelper::SetBootAnimation(context, id, GetData<bool>());
+  SurfaceNodeCommandHelper::SetForceHardwareAndFixRotation(context, id,
+                                                           GetData<bool>());
+  SurfaceNodeCommandHelper::SetForeground(context, id, GetData<bool>());
+  SurfaceNodeCommandHelper::SetSurfaceId(context, id, surfaceId);
+  SurfaceNodeCommandHelper::SetForceUIFirst(context, id, GetData<bool>());
+  SurfaceNodeCommandHelper::SetAncoForceDoDirect(context, id, GetData<bool>());
+  SurfaceNodeCommandHelper::SetHDRPresent(context, id, GetData<bool>());
+  return true;
 }
 
-bool DoCreateWithConfig(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoCreateWithConfig(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSContext context;
-    std::string name(STRING_LEN, GetData<char>());
-    uint8_t type = GetData<uint8_t>();
-    std::string bundleName(STRING_LEN, GetData<char>());
-    enum SurfaceWindowType windowType = SurfaceWindowType::DEFAULT_WINDOW;
-    SurfaceNodeCommandHelper::CreateWithConfig(context, id, name, type, bundleName, windowType);
-    return true;
+  // test
+  NodeId id = GetData<NodeId>();
+  RSContext context;
+  std::string name(STRING_LEN, GetData<char>());
+  uint8_t type = GetData<uint8_t>();
+  std::string bundleName(STRING_LEN, GetData<char>());
+  enum SurfaceWindowType windowType = SurfaceWindowType::DEFAULT_WINDOW;
+  SurfaceNodeCommandHelper::CreateWithConfig(context, id, name, type,
+                                             bundleName, windowType);
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoSurfacenodecommand(data, size);
-    OHOS::Rosen::DoCreateWithConfig(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoSurfacenodecommand(data, size);
+  OHOS::Rosen::DoCreateWithConfig(data, size);
+  return 0;
 }
-

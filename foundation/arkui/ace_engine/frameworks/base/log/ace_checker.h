@@ -23,61 +23,37 @@
 namespace OHOS::Ace {
 class ACE_EXPORT AceChecker final {
 public:
-    static bool IsPerformanceCheckEnabled();
+  static bool IsPerformanceCheckEnabled();
 
-    static void NotifyCaution(const std::string& tag);
+  static void NotifyCaution(const std::string &tag);
 
-    static void InitPerformanceParameters();
+  static void InitPerformanceParameters();
 
-    static int32_t GetPageNodes()
-    {
-        return pageNodes_;
-    }
+  static int32_t GetPageNodes() { return pageNodes_; }
 
-    static int32_t GetPageDepth()
-    {
-        return pageDepth_;
-    }
+  static int32_t GetPageDepth() { return pageDepth_; }
 
-    static int32_t GetNodeChildren()
-    {
-        return nodeChildren_;
-    }
+  static int32_t GetNodeChildren() { return nodeChildren_; }
 
-    static int32_t GetFunctionTimeout()
-    {
-        return functionTimeout_;
-    }
+  static int32_t GetFunctionTimeout() { return functionTimeout_; }
 
-    static int32_t GetVsyncTimeout()
-    {
-        return vsyncTimeout_;
-    }
+  static int32_t GetVsyncTimeout() { return vsyncTimeout_; }
 
-    static int32_t GetNodeTimeout()
-    {
-        return nodeTimeout_;
-    }
+  static int32_t GetNodeTimeout() { return nodeTimeout_; }
 
-    static int32_t GetForeachItems()
-    {
-        return foreachItems_;
-    }
+  static int32_t GetForeachItems() { return foreachItems_; }
 
-    static int32_t GetFlexLayouts()
-    {
-        return flexLayouts_;
-    }
+  static int32_t GetFlexLayouts() { return flexLayouts_; }
 
 private:
-    static int32_t pageNodes_;
-    static int32_t pageDepth_;
-    static int32_t nodeChildren_;
-    static int32_t functionTimeout_;
-    static int32_t vsyncTimeout_;
-    static int32_t nodeTimeout_;
-    static int32_t foreachItems_;
-    static int32_t flexLayouts_;
+  static int32_t pageNodes_;
+  static int32_t pageDepth_;
+  static int32_t nodeChildren_;
+  static int32_t functionTimeout_;
+  static int32_t vsyncTimeout_;
+  static int32_t nodeTimeout_;
+  static int32_t foreachItems_;
+  static int32_t flexLayouts_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_LOG_ACE_HICHECKER_H

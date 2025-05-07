@@ -21,37 +21,38 @@
 namespace OHOS::Ace {
 
 struct OrderResult {
-    /**
-     * the year,month and day sequence,
-     * empty value represent call interface failed
-     */
-    std::string dateOrder;
+  /**
+   * the year,month and day sequence,
+   * empty value represent call interface failed
+   */
+  std::string dateOrder;
 
-    /**
-     * 0 represent time position, 1 represent date position
-     * -1 represent call interface failed
-     */
-    std::string dateTimeOrder;
+  /**
+   * 0 represent time position, 1 represent date position
+   * -1 represent call interface failed
+   */
+  std::string dateTimeOrder;
 
-    /**
-     * 0 represent am/pm position, 1 represent time position
-     * -1 represent call interface failed
-     */
-    std::string amPmTimeOrder;
+  /**
+   * 0 represent am/pm position, 1 represent time position
+   * -1 represent call interface failed
+   */
+  std::string amPmTimeOrder;
 
-    // whether datetime format string starts with zero
-    bool startsWithZero;
+  // whether datetime format string starts with zero
+  bool startsWithZero;
 };
 
 class DateTimeSequence {
 public:
-   static OrderResult GetDateOrder(const std::string& locale);
-   static OrderResult GetDateTimeOrder(const std::string& locale);
-   static OrderResult GetAmPmTimeOrder(const std::string& locale);
+  static OrderResult GetDateOrder(const std::string &locale);
+  static OrderResult GetDateTimeOrder(const std::string &locale);
+  static OrderResult GetAmPmTimeOrder(const std::string &locale);
 
 private:
-   static std::string ModifyOrder(std::string& pattern);
-   static void ProcessNormal(char ch, int* order, size_t orderSize, int* lengths, size_t lengsSize);
+  static std::string ModifyOrder(std::string &pattern);
+  static void ProcessNormal(char ch, int *order, size_t orderSize, int *lengths,
+                            size_t lengsSize);
 };
 } // namespace OHOS::Ace
 #endif

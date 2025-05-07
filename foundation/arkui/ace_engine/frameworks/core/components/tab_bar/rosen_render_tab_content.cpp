@@ -19,14 +19,13 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderTabContent::Update(const RefPtr<Component>& component)
-{
-    RenderTabContent::Update(component);
-    auto rsNode = GetRSNode();
-    if (rsNode == nullptr) {
-        return;
-    }
-    rsNode->SetClipToFrame(true);
+void RosenRenderTabContent::Update(const RefPtr<Component> &component) {
+  RenderTabContent::Update(component);
+  auto rsNode = GetRSNode();
+  if (rsNode == nullptr) {
+    return;
+  }
+  rsNode->SetClipToFrame(true);
 }
 
 } // namespace OHOS::Ace

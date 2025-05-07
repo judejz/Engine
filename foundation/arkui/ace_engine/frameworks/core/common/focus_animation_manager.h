@@ -29,38 +29,40 @@ class RenderFocusAnimation;
 class RenderShadow;
 
 class FocusAnimationManager : public virtual AceType {
-    DECLARE_ACE_TYPE(FocusAnimationManager, AceType);
+  DECLARE_ACE_TYPE(FocusAnimationManager, AceType);
 
 public:
-    FocusAnimationManager() = default;
-    ~FocusAnimationManager() override = default;
+  FocusAnimationManager() = default;
+  ~FocusAnimationManager() override = default;
 
-    void SetFocusAnimationProperties(
-        const RRect& rrect, const Color& color, const Offset& offset, bool isIndented) const;
-    void SetFocusAnimationProperties(
-        const RRect& rrect, const Color& color, const Offset& offset, const Rect& clipRect) const;
-    void SetAvailableRect(const Rect& paintRect);
-    void CancelFocusAnimation() const;
-    void PushFocusAnimationElement(const RefPtr<Element>& element);
-    void PopFocusAnimationElement();
-    void PopRootFocusAnimationElement();
-    void PushShadow(const RefPtr<Element>& element);
-    void PopShadow();
-    void StartFocusAnimation() const;
-    void StopFocusAnimation() const;
-    void SetShadowProperties(const RRect& rrect, const Offset& offset);
-    void SetShadowProperties(const RRect& rrect, const Offset& offset, const Rect& clipRect);
-    void CancelShadow() const;
-    void SetUseRoot(bool useRoot);
-    void SetIsKeyEvent(bool isKeyEvent);
-    RefPtr<RenderFocusAnimation> GetRenderFocusAnimation() const;
+  void SetFocusAnimationProperties(const RRect &rrect, const Color &color,
+                                   const Offset &offset, bool isIndented) const;
+  void SetFocusAnimationProperties(const RRect &rrect, const Color &color,
+                                   const Offset &offset,
+                                   const Rect &clipRect) const;
+  void SetAvailableRect(const Rect &paintRect);
+  void CancelFocusAnimation() const;
+  void PushFocusAnimationElement(const RefPtr<Element> &element);
+  void PopFocusAnimationElement();
+  void PopRootFocusAnimationElement();
+  void PushShadow(const RefPtr<Element> &element);
+  void PopShadow();
+  void StartFocusAnimation() const;
+  void StopFocusAnimation() const;
+  void SetShadowProperties(const RRect &rrect, const Offset &offset);
+  void SetShadowProperties(const RRect &rrect, const Offset &offset,
+                           const Rect &clipRect);
+  void CancelShadow() const;
+  void SetUseRoot(bool useRoot);
+  void SetIsKeyEvent(bool isKeyEvent);
+  RefPtr<RenderFocusAnimation> GetRenderFocusAnimation() const;
 
 private:
-    Rect availableRect_;
-    bool useRoot_ = false;
-    std::stack<WeakPtr<RenderFocusAnimation>> rootFocusAnimationStack_;
-    std::stack<WeakPtr<RenderFocusAnimation>> focusAnimationStack_;
-    std::stack<WeakPtr<RenderShadow>> shadowStack_;
+  Rect availableRect_;
+  bool useRoot_ = false;
+  std::stack<WeakPtr<RenderFocusAnimation>> rootFocusAnimationStack_;
+  std::stack<WeakPtr<RenderFocusAnimation>> focusAnimationStack_;
+  std::stack<WeakPtr<RenderShadow>> shadowStack_;
 };
 
 } // namespace OHOS::Ace

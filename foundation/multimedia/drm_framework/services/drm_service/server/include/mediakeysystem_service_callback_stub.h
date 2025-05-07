@@ -21,15 +21,17 @@
 
 namespace OHOS {
 namespace DrmStandard {
-class MediaKeySystemServiceCallbackStub : public IRemoteStub<IMediaKeySystemServiceCallback> {
+class MediaKeySystemServiceCallbackStub
+    : public IRemoteStub<IMediaKeySystemServiceCallback> {
 public:
-    MediaKeySystemServiceCallbackStub() = default;
-    ~MediaKeySystemServiceCallbackStub() = default;
-    virtual int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-        MessageOption &option) override;
+  MediaKeySystemServiceCallbackStub() = default;
+  ~MediaKeySystemServiceCallbackStub() = default;
+  virtual int32_t OnRemoteRequest(uint32_t code, MessageParcel &data,
+                                  MessageParcel &reply,
+                                  MessageOption &option) override;
 
 private:
-    int32_t HandleSendEvent(MessageParcel &data);
+  int32_t HandleSendEvent(MessageParcel &data);
 };
 } // namespace DrmStandard
 } // namespace OHOS

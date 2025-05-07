@@ -20,67 +20,59 @@
 
 namespace OHOS::Ace::Framework {
 
-void InteractableView::SetFocusable(bool focusable)
-{
-    ViewAbstractModel::GetInstance()->SetFocusable(focusable);
+void InteractableView::SetFocusable(bool focusable) {
+  ViewAbstractModel::GetInstance()->SetFocusable(focusable);
 }
 
-void InteractableView::SetFocusNode(bool isFocusNode)
-{
-    ViewAbstractModel::GetInstance()->SetFocusNode(isFocusNode);
+void InteractableView::SetFocusNode(bool isFocusNode) {
+  ViewAbstractModel::GetInstance()->SetFocusNode(isFocusNode);
 }
 
-static GestureEventFunc GestureEventWrapper(std::function<void(const ClickInfo& clickInfo)> callback)
-{
-    return [callback](GestureEvent& info) {
-        LOGI("About to call InteractableView::GetTapGesture callback method on cj");
-        // js frontend has no fingerid either
-        ClickInfo ffiClickInfo(-1);
-        ffiClickInfo.SetGlobalLocation(info.GetGlobalLocation());
-        ffiClickInfo.SetLocalLocation(info.GetLocalLocation());
-        callback(ffiClickInfo);
-    };
+static GestureEventFunc
+GestureEventWrapper(std::function<void(const ClickInfo &clickInfo)> callback) {
+  return [callback](GestureEvent &info) {
+    LOGI("About to call InteractableView::GetTapGesture callback method on cj");
+    // js frontend has no fingerid either
+    ClickInfo ffiClickInfo(-1);
+    ffiClickInfo.SetGlobalLocation(info.GetGlobalLocation());
+    ffiClickInfo.SetLocalLocation(info.GetLocalLocation());
+    callback(ffiClickInfo);
+  };
 }
 
-void InteractableView::OnClick(std::function<void(const ClickInfo& clickInfo)> callback)
-{
-    ViewAbstractModel::GetInstance()->SetOnClick(
-        GestureEventWrapper(callback), [callback](const ClickInfo* info)->void {
-        callback(*info);
-    });
+void InteractableView::OnClick(
+    std::function<void(const ClickInfo &clickInfo)> callback) {
+  ViewAbstractModel::GetInstance()->SetOnClick(
+      GestureEventWrapper(callback),
+      [callback](const ClickInfo *info) -> void { callback(*info); });
 }
 
-void InteractableView::OnTouch(std::function<void(TouchEventInfo& touchInfo)> callback)
-{
-    LOGI("InteractableView::OnTouch start!");
-    ViewAbstractModel::GetInstance()->SetOnTouch(std::move(callback));
+void InteractableView::OnTouch(
+    std::function<void(TouchEventInfo &touchInfo)> callback) {
+  LOGI("InteractableView::OnTouch start!");
+  ViewAbstractModel::GetInstance()->SetOnTouch(std::move(callback));
 }
 
-void InteractableView::OnAppear(std::function<void()> callback)
-{
-    ViewAbstractModel::GetInstance()->SetOnAppear(std::move(callback));
+void InteractableView::OnAppear(std::function<void()> callback) {
+  ViewAbstractModel::GetInstance()->SetOnAppear(std::move(callback));
 }
 
-void InteractableView::OnDisAppear(std::function<void()> callback)
-{
-    ViewAbstractModel::GetInstance()->SetOnDisAppear(std::move(callback));
+void InteractableView::OnDisAppear(std::function<void()> callback) {
+  ViewAbstractModel::GetInstance()->SetOnDisAppear(std::move(callback));
 }
 
-void InteractableView::OnHover(std::function<void(bool)> callback)
-{
-    ViewAbstractModel::GetInstance()->SetOnHover([callback](bool v, HoverInfo& info) {
-        callback(v);
-    });
+void InteractableView::OnHover(std::function<void(bool)> callback) {
+  ViewAbstractModel::GetInstance()->SetOnHover(
+      [callback](bool v, HoverInfo &info) { callback(v); });
 }
 
-void InteractableView::OnKey(std::function<void(KeyEventInfo& keyInfo)> callback)
-{
-    ViewAbstractModel::GetInstance()->SetOnKeyEvent(std::move(callback));
+void InteractableView::OnKey(
+    std::function<void(KeyEventInfo &keyInfo)> callback) {
+  ViewAbstractModel::GetInstance()->SetOnKeyEvent(std::move(callback));
 }
 
-void InteractableView::OnDelete(std::function<void()> callback)
-{
-    ViewAbstractModel::GetInstance()->SetOnDelete(std::move(callback));
+void InteractableView::OnDelete(std::function<void()> callback) {
+  ViewAbstractModel::GetInstance()->SetOnDelete(std::move(callback));
 }
 
 } // namespace OHOS::Ace::Framework

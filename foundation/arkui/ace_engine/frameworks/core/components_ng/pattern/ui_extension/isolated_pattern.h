@@ -22,64 +22,74 @@
 namespace OHOS::Ace::NG {
 
 struct IsolatedDumpInfo {
-    int64_t createLimitedWorkerTime = 0;
+  int64_t createLimitedWorkerTime = 0;
 };
 
 class IsolatedPattern : public PlatformPattern {
-    DECLARE_ACE_TYPE(IsolatedPattern, PlatformPattern);
+  DECLARE_ACE_TYPE(IsolatedPattern, PlatformPattern);
 
 public:
-    IsolatedPattern();
-    ~IsolatedPattern() override;
+  IsolatedPattern();
+  ~IsolatedPattern() override;
 
-    void InitializeDynamicComponent(const std::string& hapPath,
-        const std::string& abcPath, const std::string& entryPoint, void* runtime);
-    void InitializeIsolatedComponent(
-        const RefPtr<OHOS::Ace::WantWrap>& wantWrap, void* runtime);
-    bool OnDirtyLayoutWrapperSwap(
-        const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
-    void OnDetachFromFrameNode(FrameNode* frameNode) override;
-    int32_t GetUiExtensionId() override;
-    int64_t WrapExtensionAbilityId(int64_t extensionOffset, int64_t abilityId) override;
+  void InitializeDynamicComponent(const std::string &hapPath,
+                                  const std::string &abcPath,
+                                  const std::string &entryPoint, void *runtime);
+  void InitializeIsolatedComponent(const RefPtr<OHOS::Ace::WantWrap> &wantWrap,
+                                   void *runtime);
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
+  void OnDetachFromFrameNode(FrameNode *frameNode) override;
+  int32_t GetUiExtensionId() override;
+  int64_t WrapExtensionAbilityId(int64_t extensionOffset,
+                                 int64_t abilityId) override;
 
-    void SetAdaptiveWidth(bool state);
-    void SetAdaptiveHeight(bool state);
+  void SetAdaptiveWidth(bool state);
+  void SetAdaptiveHeight(bool state);
 
-    virtual void SearchExtensionElementInfoByAccessibilityId(int64_t elementId, int32_t mode, int64_t baseParent,
-        std::list<Accessibility::AccessibilityElementInfo>& output) override;
-    virtual void SearchElementInfosByText(int64_t elementId, const std::string& text, int64_t baseParent,
-        std::list<Accessibility::AccessibilityElementInfo>& output) override;
-    virtual void FindFocusedElementInfo(int64_t elementId, int32_t focusType, int64_t baseParent,
-        Accessibility::AccessibilityElementInfo& output) override;
-    virtual void FocusMoveSearch(int64_t elementId, int32_t direction, int64_t baseParent,
-        Accessibility::AccessibilityElementInfo& output) override;
-    virtual bool TransferExecuteAction(int64_t elementId, const std::map<std::string, std::string>& actionArguments,
-        int32_t action, int64_t offset) override;
+  virtual void SearchExtensionElementInfoByAccessibilityId(
+      int64_t elementId, int32_t mode, int64_t baseParent,
+      std::list<Accessibility::AccessibilityElementInfo> &output) override;
+  virtual void SearchElementInfosByText(
+      int64_t elementId, const std::string &text, int64_t baseParent,
+      std::list<Accessibility::AccessibilityElementInfo> &output) override;
+  virtual void FindFocusedElementInfo(
+      int64_t elementId, int32_t focusType, int64_t baseParent,
+      Accessibility::AccessibilityElementInfo &output) override;
+  virtual void
+  FocusMoveSearch(int64_t elementId, int32_t direction, int64_t baseParent,
+                  Accessibility::AccessibilityElementInfo &output) override;
+  virtual bool TransferExecuteAction(
+      int64_t elementId,
+      const std::map<std::string, std::string> &actionArguments, int32_t action,
+      int64_t offset) override;
 
-    void DumpInfo() override;
-    void FireOnErrorCallbackOnUI(
-        int32_t code, const std::string& name, const std::string& msg);
+  void DumpInfo() override;
+  void FireOnErrorCallbackOnUI(int32_t code, const std::string &name,
+                               const std::string &msg);
 
 private:
-    void InitializeRender(void* runtime);
+  void InitializeRender(void *runtime);
 
-    void DispatchPointerEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent) override;
-    void DispatchFocusActiveEvent(bool isFocusActive) override;
-    bool HandleKeyEvent(const KeyEvent& event) override;
-    void HandleFocusEvent() override;
-    void HandleBlurEvent() override;
+  void DispatchPointerEvent(
+      const std::shared_ptr<MMI::PointerEvent> &pointerEvent) override;
+  void DispatchFocusActiveEvent(bool isFocusActive) override;
+  bool HandleKeyEvent(const KeyEvent &event) override;
+  void HandleFocusEvent() override;
+  void HandleBlurEvent() override;
 
-    void OnAttachToFrameNode() override;
+  void OnAttachToFrameNode() override;
 
-    RefPtr<DynamicComponentRenderer> dynamicComponentRenderer_;
-    bool adaptiveWidth_ = true;
-    bool adaptiveHeight_ = true;
-    IsolatedInfo curIsolatedInfo_;
-    IsolatedDumpInfo isolatedDumpInfo_;
-    int32_t uiExtensionId_ = 0;
+  RefPtr<DynamicComponentRenderer> dynamicComponentRenderer_;
+  bool adaptiveWidth_ = true;
+  bool adaptiveHeight_ = true;
+  IsolatedInfo curIsolatedInfo_;
+  IsolatedDumpInfo isolatedDumpInfo_;
+  int32_t uiExtensionId_ = 0;
 
-    static int32_t isolatedIdGenerator_; // only run on JS thread, and do not require mutex
-    ACE_DISALLOW_COPY_AND_MOVE(IsolatedPattern);
+  static int32_t
+      isolatedIdGenerator_; // only run on JS thread, and do not require mutex
+  ACE_DISALLOW_COPY_AND_MOVE(IsolatedPattern);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_UI_EXTENSION_ISOLATED_PATTERN_H

@@ -23,11 +23,11 @@
 namespace OHOS::Ace::Framework {
 class JSBadge : public JSContainerBase {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
 
 private:
-    static BadgeParameters CreateBadgeParameters(const JSCallbackInfo& info);
+  static BadgeParameters CreateBadgeParameters(const JSCallbackInfo &info);
 };
 } // namespace OHOS::Ace::Framework
 

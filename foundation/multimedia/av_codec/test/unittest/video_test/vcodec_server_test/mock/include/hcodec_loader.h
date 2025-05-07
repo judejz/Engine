@@ -16,17 +16,17 @@
 #ifndef HCODEC_LOADER_MOCK_H
 #define HCODEC_LOADER_MOCK_H
 
+#include "codecbase.h"
 #include <gmock/gmock.h>
 #include <map>
 #include <string>
-#include "codecbase.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
 class HCodecLoader {
 public:
-    static std::shared_ptr<CodecBase> CreateByName(const std::string &name);
-    static int32_t GetCapabilityList(std::vector<CapabilityData> &caps);
+  static std::shared_ptr<CodecBase> CreateByName(const std::string &name);
+  static int32_t GetCapabilityList(std::vector<CapabilityData> &caps);
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

@@ -16,25 +16,22 @@
 #include "core/common/stylus/stylus_detector_loader.h"
 
 namespace OHOS::Ace {
-std::shared_ptr<StylusDetectorLoader> StylusDetectorLoader::Load()
-{
-    return nullptr;
+std::shared_ptr<StylusDetectorLoader> StylusDetectorLoader::Load() {
+  return nullptr;
 }
 
 StylusDetectorLoader::~StylusDetectorLoader() {}
 
-bool StylusDetectorLoader::Init()
-{
-    libraryHandle_ = nullptr;
-    createStylusDetectorInstance_ = nullptr;
-    destroyStylusDetectorInstance_ = nullptr;
-    stylusSoLoaded_ = true;
-    return false;
+bool StylusDetectorLoader::Init() {
+  libraryHandle_ = nullptr;
+  createStylusDetectorInstance_ = nullptr;
+  destroyStylusDetectorInstance_ = nullptr;
+  stylusSoLoaded_ = true;
+  return false;
 }
 
-StylusDetectorInstance StylusDetectorLoader::CreateStylusDetector()
-{
-    return nullptr;
+StylusDetectorInstance StylusDetectorLoader::CreateStylusDetector() {
+  return nullptr;
 }
 
 void StylusDetectorLoader::Close() {}

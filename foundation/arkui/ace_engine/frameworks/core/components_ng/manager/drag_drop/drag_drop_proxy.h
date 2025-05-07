@@ -25,42 +25,46 @@ namespace OHOS::Ace::NG {
 class FrameNode;
 
 enum class DragEventType {
-    ENTER,
-    LEAVE,
-    MOVE,
-    DROP,
-    START,
+  ENTER,
+  LEAVE,
+  MOVE,
+  DROP,
+  START,
 };
 
 enum class DragType {
-    COMMON,
-    GRID,
-    LIST,
-    TEXT,
+  COMMON,
+  GRID,
+  LIST,
+  TEXT,
 };
 
 class ACE_EXPORT DragDropProxy : public virtual AceType {
-    DECLARE_ACE_TYPE(DragDropProxy, AceType);
+  DECLARE_ACE_TYPE(DragDropProxy, AceType);
 
 public:
-    explicit DragDropProxy(int64_t id) : id_(id) {}
-    ~DragDropProxy() override = default;
+  explicit DragDropProxy(int64_t id) : id_(id) {}
+  ~DragDropProxy() override = default;
 
-    void OnTextDragStart(const std::string& extraInfo);
-    void OnDragStart(const GestureEvent& info, const std::string& extraInfo, const RefPtr<FrameNode>& frameNode);
-    void OnDragMove(const GestureEvent& info);
-    void OnDragEnd(const GestureEvent& info, bool isTextDragEnd = false);
-    void onDragCancel();
-    void OnItemDragStart(const GestureEvent& info, const RefPtr<FrameNode>& frameNode);
-    void OnItemDragMove(const GestureEvent& info, int32_t draggedIndex, DragType dragType);
-    void OnItemDragEnd(const GestureEvent& info, int32_t draggedIndex, DragType dragType);
-    void onItemDragCancel();
-    void DestroyDragWindow();
+  void OnTextDragStart(const std::string &extraInfo);
+  void OnDragStart(const GestureEvent &info, const std::string &extraInfo,
+                   const RefPtr<FrameNode> &frameNode);
+  void OnDragMove(const GestureEvent &info);
+  void OnDragEnd(const GestureEvent &info, bool isTextDragEnd = false);
+  void onDragCancel();
+  void OnItemDragStart(const GestureEvent &info,
+                       const RefPtr<FrameNode> &frameNode);
+  void OnItemDragMove(const GestureEvent &info, int32_t draggedIndex,
+                      DragType dragType);
+  void OnItemDragEnd(const GestureEvent &info, int32_t draggedIndex,
+                     DragType dragType);
+  void onItemDragCancel();
+  void DestroyDragWindow();
 
 private:
-    int64_t id_ = -1;
+  int64_t id_ = -1;
 
-    ACE_DISALLOW_COPY_AND_MOVE(DragDropProxy);
+  ACE_DISALLOW_COPY_AND_MOVE(DragDropProxy);
 };
 } // namespace OHOS::Ace::NG
 

@@ -24,34 +24,33 @@ namespace Rosen {
 namespace Drawing {
 class SkiaMatrix44 : public Matrix44Impl {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
 
-    SkiaMatrix44();
-    ~SkiaMatrix44() override {}
+  SkiaMatrix44();
+  ~SkiaMatrix44() override {}
 
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
-    }
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
 
-    void Translate(scalar dx, scalar dy, scalar dz) override;
-    void Scale(scalar sx, scalar sy, scalar sz) override;
-    void PreTranslate(scalar dx, scalar dy, scalar dz) override;
-    void PostTranslate(scalar dx, scalar dy, scalar dz) override;
-    void PreScale(scalar sx, scalar sy, scalar sz) override;
-    void Multiply(const Matrix44& a, const Matrix44& b) override;
-    void SetCol(int column, scalar x, scalar y, scalar z, scalar w) override;
-    void SetMatrix44ColMajor(const std::array<scalar, MATRIX44_SIZE>& buffer) override;
-    void SetMatrix44RowMajor(const std::array<scalar, MATRIX44_SIZE>& buffer) override;
-    Matrix ConvertToMatrix() override;
+  void Translate(scalar dx, scalar dy, scalar dz) override;
+  void Scale(scalar sx, scalar sy, scalar sz) override;
+  void PreTranslate(scalar dx, scalar dy, scalar dz) override;
+  void PostTranslate(scalar dx, scalar dy, scalar dz) override;
+  void PreScale(scalar sx, scalar sy, scalar sz) override;
+  void Multiply(const Matrix44 &a, const Matrix44 &b) override;
+  void SetCol(int column, scalar x, scalar y, scalar z, scalar w) override;
+  void
+  SetMatrix44ColMajor(const std::array<scalar, MATRIX44_SIZE> &buffer) override;
+  void
+  SetMatrix44RowMajor(const std::array<scalar, MATRIX44_SIZE> &buffer) override;
+  Matrix ConvertToMatrix() override;
 
-    /*
-     * @brief  Export Skia member variables for use by the adaptation layer.
-     */
-    const SkM44& GetSkMatrix44() const;
+  /*
+   * @brief  Export Skia member variables for use by the adaptation layer.
+   */
+  const SkM44 &GetSkMatrix44() const;
 
 private:
-    SkM44 skMatrix44_;
+  SkM44 skMatrix44_;
 };
 } // namespace Drawing
 } // namespace Rosen

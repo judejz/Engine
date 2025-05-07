@@ -31,35 +31,34 @@ namespace Rosen {
 namespace Drawing {
 static constexpr int32_t WIDTH = 300;
 static constexpr int32_t LEFT = 100;
-bool RuntimeEffectFuzzTest(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+bool RuntimeEffectFuzzTest(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    std::shared_ptr<RuntimeEffect> runtimeEffect = RuntimeEffect::CreateForShader("shader");
-    runtimeEffect->GetDrawingType();
-    bool isOpaque = GetObject<bool>();
-    runtimeEffect->MakeShader(nullptr, nullptr, 0, nullptr, isOpaque);
+  std::shared_ptr<RuntimeEffect> runtimeEffect =
+      RuntimeEffect::CreateForShader("shader");
+  runtimeEffect->GetDrawingType();
+  bool isOpaque = GetObject<bool>();
+  runtimeEffect->MakeShader(nullptr, nullptr, 0, nullptr, isOpaque);
 
-    return true;
+  return true;
 }
 
-bool RuntimeShaderFuzzTest(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+bool RuntimeShaderFuzzTest(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    static constexpr char prog[] = R"(
+  static constexpr char prog[] = R"(
         uniform shader imageInput;
         uniform float2 in_blurOffset;
         half4 main(float2 xy) {
@@ -72,49 +71,51 @@ bool RuntimeShaderFuzzTest(const uint8_t* data, size_t size)
         }
     )";
 
-    std::shared_ptr<Drawing::RuntimeEffect> runtimeshader =
-        Drawing::RuntimeEffect::CreateForShader(prog);
-    std::shared_ptr<Drawing::RuntimeShaderBuilder> builder =
-        std::make_shared<Drawing::RuntimeShaderBuilder>(runtimeshader);
-    Rosen::Drawing::Image image;
-    auto encodeData = Drawing::Data::MakeFromFileName("mandrill_256.png");
-    image.MakeFromEncoded(encodeData);
+  std::shared_ptr<Drawing::RuntimeEffect> runtimeshader =
+      Drawing::RuntimeEffect::CreateForShader(prog);
+  std::shared_ptr<Drawing::RuntimeShaderBuilder> builder =
+      std::make_shared<Drawing::RuntimeShaderBuilder>(runtimeshader);
+  Rosen::Drawing::Image image;
+  auto encodeData = Drawing::Data::MakeFromFileName("mandrill_256.png");
+  image.MakeFromEncoded(encodeData);
 
-    Drawing::Matrix matrix;
-    matrix.Translate(LEFT, LEFT);
-    auto imageShader = Drawing::ShaderEffect::CreateImageShader(image, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), matrix);
+  Drawing::Matrix matrix;
+  matrix.Translate(LEFT, LEFT);
+  auto imageShader = Drawing::ShaderEffect::CreateImageShader(
+      image, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP,
+      Drawing::SamplingOptions(), matrix);
 
-    builder->SetChild("imageShader", imageShader);
+  builder->SetChild("imageShader", imageShader);
 
-    float val1 = GetObject<float>();
-    float val2 = GetObject<float>();
-    builder->SetUniform("coefficient1", val1);
-    builder->SetUniform("coefficient2", val2);
+  float val1 = GetObject<float>();
+  float val2 = GetObject<float>();
+  builder->SetUniform("coefficient1", val1);
+  builder->SetUniform("coefficient2", val2);
 
-    bool isOpaque = GetObject<bool>();
-    std::shared_ptr<Drawing::ShaderEffect> shader = builder->MakeShader(nullptr, isOpaque);
+  bool isOpaque = GetObject<bool>();
+  std::shared_ptr<Drawing::ShaderEffect> shader =
+      builder->MakeShader(nullptr, isOpaque);
 
-    Drawing::Brush brush;
-    brush.SetShaderEffect(shader);
-    Drawing::RecordingCanvas playbackCanvas_ = Drawing::RecordingCanvas(WIDTH, WIDTH);
-    playbackCanvas_.AttachBrush(brush);
-    playbackCanvas_.DrawRect(Drawing::Rect(0, 0, WIDTH, WIDTH));
-    playbackCanvas_.DetachBrush();
-    return true;
+  Drawing::Brush brush;
+  brush.SetShaderEffect(shader);
+  Drawing::RecordingCanvas playbackCanvas_ =
+      Drawing::RecordingCanvas(WIDTH, WIDTH);
+  playbackCanvas_.AttachBrush(brush);
+  playbackCanvas_.DrawRect(Drawing::Rect(0, 0, WIDTH, WIDTH));
+  playbackCanvas_.DetachBrush();
+  return true;
 }
 
-bool RuntimeBlenderFuzzTest(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+bool RuntimeBlenderFuzzTest(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    static constexpr char prog[] = R"(
+  static constexpr char prog[] = R"(
         uniform float dynamicLightUpRate;
         uniform float dynamicLightUpDeg;
 
@@ -128,44 +129,44 @@ bool RuntimeBlenderFuzzTest(const uint8_t* data, size_t size)
         }
     )";
 
-    std::shared_ptr<Drawing::RuntimeEffect> runtimeshader =
-        Drawing::RuntimeEffect::CreateForBlender(prog);
-    std::shared_ptr<Drawing::RuntimeBlenderBuilder> builder =
-        std::make_shared<Drawing::RuntimeBlenderBuilder>(runtimeshader);
+  std::shared_ptr<Drawing::RuntimeEffect> runtimeshader =
+      Drawing::RuntimeEffect::CreateForBlender(prog);
+  std::shared_ptr<Drawing::RuntimeBlenderBuilder> builder =
+      std::make_shared<Drawing::RuntimeBlenderBuilder>(runtimeshader);
 
-    float val1 = GetObject<float>();
-    float val2 = GetObject<float>();
-    builder->SetUniform("dynamicLightUpRate", val1);
-    builder->SetUniform("dynamicLightUpDeg", val2);
+  float val1 = GetObject<float>();
+  float val2 = GetObject<float>();
+  builder->SetUniform("dynamicLightUpRate", val1);
+  builder->SetUniform("dynamicLightUpDeg", val2);
 
-    auto blender = builder->MakeBlender();
+  auto blender = builder->MakeBlender();
 
-    Rosen::Drawing::Image image;
-    auto encodeData = Drawing::Data::MakeFromFileName("mandrill_256.png");
-    image.MakeFromEncoded(encodeData);
+  Rosen::Drawing::Image image;
+  auto encodeData = Drawing::Data::MakeFromFileName("mandrill_256.png");
+  image.MakeFromEncoded(encodeData);
 
-    auto rect = Drawing::Rect(0, 0, image.GetWidth(), image.GetHeight());
+  auto rect = Drawing::Rect(0, 0, image.GetWidth(), image.GetHeight());
 
-    Drawing::Brush brush;
-    brush.SetColor(0xFF00FF00);
-    brush.SetBlender(blender);
-    Drawing::RecordingCanvas playbackCanvas_ = Drawing::RecordingCanvas(WIDTH, WIDTH);
-    playbackCanvas_.AttachBrush(brush);
-    playbackCanvas_.DrawRect(Drawing::Rect(0, 0, WIDTH, WIDTH));
-    playbackCanvas_.DetachBrush();
+  Drawing::Brush brush;
+  brush.SetColor(0xFF00FF00);
+  brush.SetBlender(blender);
+  Drawing::RecordingCanvas playbackCanvas_ =
+      Drawing::RecordingCanvas(WIDTH, WIDTH);
+  playbackCanvas_.AttachBrush(brush);
+  playbackCanvas_.DrawRect(Drawing::Rect(0, 0, WIDTH, WIDTH));
+  playbackCanvas_.DetachBrush();
 
-    return true;
+  return true;
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::RuntimeEffectFuzzTest(data, size);
-    OHOS::Rosen::Drawing::RuntimeShaderFuzzTest(data, size);
-    OHOS::Rosen::Drawing::RuntimeBlenderFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::RuntimeEffectFuzzTest(data, size);
+  OHOS::Rosen::Drawing::RuntimeShaderFuzzTest(data, size);
+  OHOS::Rosen::Drawing::RuntimeBlenderFuzzTest(data, size);
+  return 0;
 }

@@ -16,21 +16,22 @@
 #ifndef UTILS_INCLUDE_ACQUIRE_FENCE_TRACKER_H
 #define UTILS_INCLUDE_ACQUIRE_FENCE_TRACKER_H
 
+#include "sync_fence.h"
+#include "sync_fence_tracker.h"
 #include <atomic>
 #include <event_handler.h>
-#include "sync_fence_tracker.h"
-#include "sync_fence.h"
 
 namespace OHOS {
 class AcquireFenceTracker {
 public:
-    AcquireFenceTracker() = default;
-    ~AcquireFenceTracker();
-    static void TrackFence(const sptr<SyncFence>& fence, bool traceTag);
-    static void SetBlurSize(int32_t blurSize);
-    static void SetContainerNodeNum(int containerNodeNum);
+  AcquireFenceTracker() = default;
+  ~AcquireFenceTracker();
+  static void TrackFence(const sptr<SyncFence> &fence, bool traceTag);
+  static void SetBlurSize(int32_t blurSize);
+  static void SetContainerNodeNum(int containerNodeNum);
+
 private:
-    static SyncFenceTracker* tracker_;
+  static SyncFenceTracker *tracker_;
 };
-}
+} // namespace OHOS
 #endif // UTILS_INCLUDE_SYNC_FENCE_TRACKER_H

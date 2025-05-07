@@ -17,61 +17,61 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SHAPE_RECT_PAINT_METHOD_H
 
 #include "base/geometry/ng/radius.h"
-#include "core/components_ng/pattern/shape/shape_paint_method.h"
-#include "core/components_ng/pattern/shape/shape_overlay_modifier.h"
 #include "core/components_ng/pattern/shape/rect_paint_property.h"
+#include "core/components_ng/pattern/shape/shape_overlay_modifier.h"
+#include "core/components_ng/pattern/shape/shape_paint_method.h"
 #include "core/components_ng/render/node_paint_method.h"
 #include "core/components_ng/render/rect_painter.h"
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT RectPaintMethod : public ShapePaintMethod {
-    DECLARE_ACE_TYPE(RectPaintMethod, ShapePaintMethod)
+  DECLARE_ACE_TYPE(RectPaintMethod, ShapePaintMethod)
 public:
-    RectPaintMethod() = default;
-    RectPaintMethod(
-        const RefPtr<ShapePaintProperty>& shapePaintProperty,
-        const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
-        : ShapePaintMethod(shapePaintProperty, shapeOverlayModifier)
-    {}
-    ~RectPaintMethod() override = default;
-    CanvasDrawFunction GetContentDrawFunction(PaintWrapper* paintWrapper) override
-    {
-        CHECK_NULL_RETURN(paintWrapper, nullptr);
-        auto rectPaintProperty = DynamicCast<RectPaintProperty>(paintWrapper->GetPaintProperty()->Clone());
-        CHECK_NULL_RETURN(rectPaintProperty, nullptr);
+  RectPaintMethod() = default;
+  RectPaintMethod(const RefPtr<ShapePaintProperty> &shapePaintProperty,
+                  const RefPtr<ShapeOverlayModifier> &shapeOverlayModifier)
+      : ShapePaintMethod(shapePaintProperty, shapeOverlayModifier) {}
+  ~RectPaintMethod() override = default;
+  CanvasDrawFunction
+  GetContentDrawFunction(PaintWrapper *paintWrapper) override {
+    CHECK_NULL_RETURN(paintWrapper, nullptr);
+    auto rectPaintProperty = DynamicCast<RectPaintProperty>(
+        paintWrapper->GetPaintProperty()->Clone());
+    CHECK_NULL_RETURN(rectPaintProperty, nullptr);
 
-        if (propertiesFromAncestor_) {
-            if (!rectPaintProperty->HasFill() && propertiesFromAncestor_->HasFill()) {
-                auto renderContext = paintWrapper->GetRenderContext();
-                renderContext->UpdateForegroundColor(propertiesFromAncestor_->GetFillValue());
-                renderContext->ResetForegroundColorStrategy();
-            }
-            rectPaintProperty->UpdateShapeProperty(propertiesFromAncestor_);
-        }
-        if (paintWrapper->HasForegroundColor()) {
-            rectPaintProperty->UpdateFill(paintWrapper->GetForegroundColor());
-        } else if (paintWrapper->HasForegroundColorStrategy()) {
-            rectPaintProperty->UpdateFill(Color::FOREGROUND);
-            rectPaintProperty->ResetFillOpacity();
-        }
-        rect_.SetSize(rectPaintProperty->GetContentSize());
-        rect_.SetOffset(rectPaintProperty->GetContentOffset());
-
-        return [rect = rect_, rectPaintProperty, paintWrapper](RSCanvas& canvas) {
-                    RectPainter::DrawRect(canvas, rect, *rectPaintProperty);
-                    if (paintWrapper) {
-                        paintWrapper->FlushOverlayModifier();
-                    }
-                };
+    if (propertiesFromAncestor_) {
+      if (!rectPaintProperty->HasFill() && propertiesFromAncestor_->HasFill()) {
+        auto renderContext = paintWrapper->GetRenderContext();
+        renderContext->UpdateForegroundColor(
+            propertiesFromAncestor_->GetFillValue());
+        renderContext->ResetForegroundColorStrategy();
+      }
+      rectPaintProperty->UpdateShapeProperty(propertiesFromAncestor_);
     }
+    if (paintWrapper->HasForegroundColor()) {
+      rectPaintProperty->UpdateFill(paintWrapper->GetForegroundColor());
+    } else if (paintWrapper->HasForegroundColorStrategy()) {
+      rectPaintProperty->UpdateFill(Color::FOREGROUND);
+      rectPaintProperty->ResetFillOpacity();
+    }
+    rect_.SetSize(rectPaintProperty->GetContentSize());
+    rect_.SetOffset(rectPaintProperty->GetContentOffset());
+
+    return [rect = rect_, rectPaintProperty, paintWrapper](RSCanvas &canvas) {
+      RectPainter::DrawRect(canvas, rect, *rectPaintProperty);
+      if (paintWrapper) {
+        paintWrapper->FlushOverlayModifier();
+      }
+    };
+  }
 
 private:
-    RectF rect_;
-    Radius topLeftRadius_;
-    Radius topRightRadius_;
-    Radius bottomLeftRadius_;
-    Radius bottomRightRadius_;
-    ACE_DISALLOW_COPY_AND_MOVE(RectPaintMethod);
+  RectF rect_;
+  Radius topLeftRadius_;
+  Radius topRightRadius_;
+  Radius bottomLeftRadius_;
+  Radius bottomRightRadius_;
+  ACE_DISALLOW_COPY_AND_MOVE(RectPaintMethod);
 };
 
 } // namespace OHOS::Ace::NG

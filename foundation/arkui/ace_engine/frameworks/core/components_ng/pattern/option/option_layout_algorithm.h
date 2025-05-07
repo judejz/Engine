@@ -22,23 +22,24 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT OptionLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(OptionLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(OptionLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    OptionLayoutAlgorithm() = default;
-    ~OptionLayoutAlgorithm() override = default;
+  OptionLayoutAlgorithm() = default;
+  ~OptionLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    void MeasureRow(const RefPtr<LayoutWrapper>& row, const LayoutConstraintF& constraint);
-    void UpdateIconMargin(LayoutWrapper* layoutWrapper);
-    std::optional<float> GetIdealWidth(LayoutWrapper* layoutWrapper);
-    float horInterval_ = 0.0f;
+  void MeasureRow(const RefPtr<LayoutWrapper> &row,
+                  const LayoutConstraintF &constraint);
+  void UpdateIconMargin(LayoutWrapper *layoutWrapper);
+  std::optional<float> GetIdealWidth(LayoutWrapper *layoutWrapper);
+  float horInterval_ = 0.0f;
 
-    ACE_DISALLOW_COPY_AND_MOVE(OptionLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(OptionLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_OPTION_OPTION_LAYOUT_ALGORITHM_H

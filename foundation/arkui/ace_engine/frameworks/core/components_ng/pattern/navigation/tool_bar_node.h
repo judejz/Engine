@@ -21,55 +21,39 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT NavToolbarNode : public FrameNode {
-    DECLARE_ACE_TYPE(NavToolbarNode, FrameNode)
+  DECLARE_ACE_TYPE(NavToolbarNode, FrameNode)
 public:
-    NavToolbarNode(const std::string& tag, int32_t nodeId);
-    NavToolbarNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern)
-        : FrameNode(tag, nodeId, pattern)
-    {}
-    ~NavToolbarNode() override = default;
-    static RefPtr<NavToolbarNode> GetOrCreateToolbarNode(
-        const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
+  NavToolbarNode(const std::string &tag, int32_t nodeId);
+  NavToolbarNode(const std::string &tag, int32_t nodeId,
+                 const RefPtr<Pattern> &pattern)
+      : FrameNode(tag, nodeId, pattern) {}
+  ~NavToolbarNode() override = default;
+  static RefPtr<NavToolbarNode> GetOrCreateToolbarNode(
+      const std::string &tag, int32_t nodeId,
+      const std::function<RefPtr<Pattern>(void)> &patternCreator);
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    void SetToolbarContainerNode(const RefPtr<UINode>& toolbarContainerNode)
-    {
-        toolbarContainerNode_ = toolbarContainerNode;
-    }
+  void SetToolbarContainerNode(const RefPtr<UINode> &toolbarContainerNode) {
+    toolbarContainerNode_ = toolbarContainerNode;
+  }
 
-    const RefPtr<UINode>& GetToolbarContainerNode() const
-    {
-        return toolbarContainerNode_;
-    }
+  const RefPtr<UINode> &GetToolbarContainerNode() const {
+    return toolbarContainerNode_;
+  }
 
-    void SetIsUseNewToolbar(bool isNewToolbar)
-    {
-        isNewToolbar_ = isNewToolbar;
-    }
+  void SetIsUseNewToolbar(bool isNewToolbar) { isNewToolbar_ = isNewToolbar; }
 
-    bool IsUsedNewToolbar() const
-    {
-        return isNewToolbar_;
-    }
+  bool IsUsedNewToolbar() const { return isNewToolbar_; }
 
-    void SetHasValidContent(bool has)
-    {
-        hasValidContent_ = has;
-    }
+  void SetHasValidContent(bool has) { hasValidContent_ = has; }
 
-    bool HasValidContent() const
-    {
-        return hasValidContent_;
-    }
+  bool HasValidContent() const { return hasValidContent_; }
 
 private:
-    RefPtr<UINode> toolbarContainerNode_;
-    bool isNewToolbar_ = false;
-    bool hasValidContent_ = false;
+  RefPtr<UINode> toolbarContainerNode_;
+  bool isNewToolbar_ = false;
+  bool hasValidContent_ = false;
 };
 } // namespace OHOS::Ace::NG
 

@@ -22,14 +22,13 @@
 
 namespace OHOS::Ace::Framework {
 
-void SearchController::CaretPosition(int32_t caretPosition)
-{
-    auto controller = controller_.Upgrade();
-    if (controller) {
-        controller->CaretPosition(caretPosition);
-    } else {
-        LOGW("CaretPosition failed, controller is null.");
-    }
+void SearchController::CaretPosition(int32_t caretPosition) {
+  auto controller = controller_.Upgrade();
+  if (controller) {
+    controller->CaretPosition(caretPosition);
+  } else {
+    LOGW("CaretPosition failed, controller is null.");
+  }
 }
 
 } // namespace OHOS::Ace::Framework

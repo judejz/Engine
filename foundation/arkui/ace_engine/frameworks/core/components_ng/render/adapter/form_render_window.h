@@ -19,10 +19,10 @@
 #include <memory>
 
 #ifdef ENABLE_ROSEN_BACKEND
-#include <mutex>
 #include "render_service_client/core/ui/rs_frame_rate_linker.h"
 #include "render_service_client/core/ui/rs_ui_director.h"
 #include "vsync_receiver.h"
+#include <mutex>
 #endif
 
 #include "base/thread/task_executor.h"
@@ -34,80 +34,71 @@
 namespace OHOS::Ace {
 class ACE_EXPORT FormRenderWindow : public Window {
 public:
-    using OnVsyncCallback = std::function<void(int64_t, int64_t, void*)>;
-    explicit FormRenderWindow(RefPtr<TaskExecutor> taskExecutor, int32_t id);
-    FormRenderWindow() = default;
-    ~FormRenderWindow() = default;
+  using OnVsyncCallback = std::function<void(int64_t, int64_t, void *)>;
+  explicit FormRenderWindow(RefPtr<TaskExecutor> taskExecutor, int32_t id);
+  FormRenderWindow() = default;
+  ~FormRenderWindow() = default;
 
-    void RequestFrame() override;
-    void Destroy() override;
-    void SetRootRenderNode(const RefPtr<RenderNode>& root) override {}
-    void SetRootFrameNode(const RefPtr<NG::FrameNode>& root) override;
-    void FlushFrameRate(int32_t rate, int32_t animatorExpectedFrameRate, int32_t rateType) override;
+  void RequestFrame() override;
+  void Destroy() override;
+  void SetRootRenderNode(const RefPtr<RenderNode> &root) override {}
+  void SetRootFrameNode(const RefPtr<NG::FrameNode> &root) override;
+  void FlushFrameRate(int32_t rate, int32_t animatorExpectedFrameRate,
+                      int32_t rateType) override;
 
 #ifdef ENABLE_ROSEN_BACKEND
-    std::shared_ptr<OHOS::Rosen::RSUIDirector> GetRsUIDirector() const
-    {
-        return rsUIDirector_;
-    }
+  std::shared_ptr<OHOS::Rosen::RSUIDirector> GetRsUIDirector() const {
+    return rsUIDirector_;
+  }
 
-    std::shared_ptr<Rosen::RSSurfaceNode> GetRSSurfaceNode() const
-    {
-        return rsSurfaceNode_;
-    }
+  std::shared_ptr<Rosen::RSSurfaceNode> GetRSSurfaceNode() const {
+    return rsSurfaceNode_;
+  }
 
-    bool FlushAnimation(uint64_t timeStamp) override
-    {
-        return rsUIDirector_->FlushAnimation(timeStamp);
-    }
+  bool FlushAnimation(uint64_t timeStamp) override {
+    return rsUIDirector_->FlushAnimation(timeStamp);
+  }
 
-    void FlushAnimationStartTime(uint64_t timeStamp) override
-    {
-        rsUIDirector_->FlushAnimationStartTime(timeStamp);
-    }
+  void FlushAnimationStartTime(uint64_t timeStamp) override {
+    rsUIDirector_->FlushAnimationStartTime(timeStamp);
+  }
 
-    void FlushModifier() override
-    {
-        rsUIDirector_->FlushModifier();
-    }
+  void FlushModifier() override { rsUIDirector_->FlushModifier(); }
 
-    bool HasUIRunningAnimation() override
-    {
-        return rsUIDirector_->HasUIRunningAnimation();
-    }
+  bool HasUIRunningAnimation() override {
+    return rsUIDirector_->HasUIRunningAnimation();
+  }
 
-    int32_t GetCurrentRefreshRateMode() const override
-    {
-        return rsUIDirector_->GetCurrentRefreshRateMode();
-    }
+  int32_t GetCurrentRefreshRateMode() const override {
+    return rsUIDirector_->GetCurrentRefreshRateMode();
+  }
 
-    int32_t GetAnimateExpectedRate() const override
-    {
-        return rsUIDirector_->GetAnimateExpectedRate();
-    }
+  int32_t GetAnimateExpectedRate() const override {
+    return rsUIDirector_->GetAnimateExpectedRate();
+  }
 #endif
 
-    void OnShow() override;
-    void OnHide() override;
-    void FlushTasks() override;
+  void OnShow() override;
+  void OnHide() override;
+  void FlushTasks() override;
 
-    void Lock() override;
-    void Unlock() override;
+  void Lock() override;
+  void Unlock() override;
 
 private:
-    WeakPtr<TaskExecutor> taskExecutor_ = nullptr;
-    int32_t id_ = 0;
+  WeakPtr<TaskExecutor> taskExecutor_ = nullptr;
+  int32_t id_ = 0;
 #ifdef ENABLE_ROSEN_BACKEND
-    static std::recursive_mutex globalMutex_;
-    std::shared_ptr<Rosen::VSyncReceiver> receiver_ = nullptr;
-    Rosen::VSyncReceiver::FrameCallback frameCallback_;
-    OnVsyncCallback onVsyncCallback_;
-    std::shared_ptr<OHOS::Rosen::RSUIDirector> rsUIDirector_;
-    std::shared_ptr<Rosen::RSSurfaceNode> rsSurfaceNode_;
-    std::shared_ptr<Rosen::RSFrameRateLinker> frameRateLinker_ = nullptr;
-    std::tuple<int32_t, int32_t, int32_t> frameRateData_{0, 0, 0};
+  static std::recursive_mutex globalMutex_;
+  std::shared_ptr<Rosen::VSyncReceiver> receiver_ = nullptr;
+  Rosen::VSyncReceiver::FrameCallback frameCallback_;
+  OnVsyncCallback onVsyncCallback_;
+  std::shared_ptr<OHOS::Rosen::RSUIDirector> rsUIDirector_;
+  std::shared_ptr<Rosen::RSSurfaceNode> rsSurfaceNode_;
+  std::shared_ptr<Rosen::RSFrameRateLinker> frameRateLinker_ = nullptr;
+  std::tuple<int32_t, int32_t, int32_t> frameRateData_{0, 0, 0};
 #endif
-    ACE_DISALLOW_COPY_AND_MOVE(FormRenderWindow);
+  ACE_DISALLOW_COPY_AND_MOVE(FormRenderWindow);
 };
 } // namespace OHOS::Ace
 

@@ -21,14 +21,14 @@
 namespace OHOS::Ace {
 
 class ScrollElement : public RenderElement {
-    DECLARE_ACE_TYPE(ScrollElement, RenderElement);
+  DECLARE_ACE_TYPE(ScrollElement, RenderElement);
 
 public:
-    void PerformBuild() override;
-    void OnMount() override;
+  void PerformBuild() override;
+  void OnMount() override;
 
 private:
-    RefPtr<Component> child_;
+  RefPtr<Component> child_;
 };
 
 } // namespace OHOS::Ace

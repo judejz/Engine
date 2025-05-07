@@ -23,30 +23,34 @@
 
 namespace OHOS::Ace::NG {
 
-void ScrollBarPaintMethod::UpdateOverlayModifier(PaintWrapper* paintWrapper)
-{
-    CHECK_NULL_VOID(paintWrapper);
-    auto scrollBarOverlayModifier = scrollBarOverlayModifier_.Upgrade();
-    CHECK_NULL_VOID(scrollBarOverlayModifier);
-    auto scrollBar = scrollBar_.Upgrade();
-    CHECK_NULL_VOID(scrollBar);
-    if (scrollBar->GetPositionModeUpdate()) {
-        scrollBarOverlayModifier->SetPositionMode(scrollBar->GetPositionMode());
-    }
+void ScrollBarPaintMethod::UpdateOverlayModifier(PaintWrapper *paintWrapper) {
+  CHECK_NULL_VOID(paintWrapper);
+  auto scrollBarOverlayModifier = scrollBarOverlayModifier_.Upgrade();
+  CHECK_NULL_VOID(scrollBarOverlayModifier);
+  auto scrollBar = scrollBar_.Upgrade();
+  CHECK_NULL_VOID(scrollBar);
+  if (scrollBar->GetPositionModeUpdate()) {
+    scrollBarOverlayModifier->SetPositionMode(scrollBar->GetPositionMode());
+  }
 
-    OffsetF fgOffset(scrollBar->GetActiveRect().Left(), scrollBar->GetActiveRect().Top());
-    if (!hasChild_) {
-        scrollBarOverlayModifier->StartBarAnimation(scrollBar->GetHoverAnimationType(),
-            scrollBar->GetOpacityAnimationType(), scrollBar->GetNeedAdaptAnimation(), scrollBar->GetActiveRect());
-    } else {
-        auto activeRect = scrollBar->GetActiveRect();
-        auto offset = activeRect.GetOffset();
-        scrollBarOverlayModifier->StartBarAnimation(scrollBar->GetHoverAnimationType(),
-            scrollBar->GetOpacityAnimationType(), scrollBar->GetNeedAdaptAnimation(),
-            Rect(offset.GetX(), offset.GetY(), 0.0, 0.0));
-    }
-    scrollBar->SetHoverAnimationType(HoverAnimationType::NONE);
-    scrollBarOverlayModifier->SetBarColor(scrollBar->GetForegroundColor());
-    scrollBar->SetOpacityAnimationType(OpacityAnimationType::NONE);
+  OffsetF fgOffset(scrollBar->GetActiveRect().Left(),
+                   scrollBar->GetActiveRect().Top());
+  if (!hasChild_) {
+    scrollBarOverlayModifier->StartBarAnimation(
+        scrollBar->GetHoverAnimationType(),
+        scrollBar->GetOpacityAnimationType(),
+        scrollBar->GetNeedAdaptAnimation(), scrollBar->GetActiveRect());
+  } else {
+    auto activeRect = scrollBar->GetActiveRect();
+    auto offset = activeRect.GetOffset();
+    scrollBarOverlayModifier->StartBarAnimation(
+        scrollBar->GetHoverAnimationType(),
+        scrollBar->GetOpacityAnimationType(),
+        scrollBar->GetNeedAdaptAnimation(),
+        Rect(offset.GetX(), offset.GetY(), 0.0, 0.0));
+  }
+  scrollBar->SetHoverAnimationType(HoverAnimationType::NONE);
+  scrollBarOverlayModifier->SetBarColor(scrollBar->GetForegroundColor());
+  scrollBar->SetOpacityAnimationType(OpacityAnimationType::NONE);
 }
 } // namespace OHOS::Ace::NG

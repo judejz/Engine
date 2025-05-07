@@ -22,84 +22,86 @@ namespace OHOS {
 namespace AppExecFwk {
 EGLBundleMgrHelper::EGLBundleMgrHelper() {}
 
-EGLBundleMgrHelper::~EGLBundleMgrHelper()
-{
-    if (bundleMgr_ != nullptr && bundleMgr_->AsObject() != nullptr && deathRecipient_ != nullptr) {
-        bundleMgr_->AsObject()->RemoveDeathRecipient(deathRecipient_);
-    }
-}
-
-sptr<IBundleMgr> EGLBundleMgrHelper::Connect()
-{
-    WLOGD("Call EGLBundleMgrHelper::Connect");
-    std::lock_guard<std::mutex> lock(mutex_);
-    if (bundleMgr_ == nullptr) {
-        sptr<ISystemAbilityManager> systemAbilityManager =
-                SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
-        if (systemAbilityManager == nullptr) {
-            WLOGE("Failed to get system ability manager.");
-            return nullptr;
-        }
-        sptr<IRemoteObject> remoteObject_ = systemAbilityManager->GetSystemAbility(
-            BUNDLE_MGR_SERVICE_SYS_ABILITY_ID);
-        if (remoteObject_ == nullptr || (bundleMgr_ = iface_cast<IBundleMgr>(remoteObject_)) == nullptr) {
-            WLOGE("Failed to get bundle mgr service remote object");
-            return nullptr;
-        }
-        std::weak_ptr<EGLBundleMgrHelper> weakPtr = shared_from_this();
-        auto deathCallback = [weakPtr](const wptr<IRemoteObject> &object) {
-            auto sharedPtr = weakPtr.lock();
-            if (sharedPtr == nullptr) {
-                WLOGE("Bundle helper instance is nullptr");
-                return;
-            }
-            sharedPtr->OnDeath();
-        };
-        deathRecipient_ = new(std::nothrow) EGLBundleMgrServiceDeathRecipient(deathCallback);
-        if (deathRecipient_ == nullptr) {
-            WLOGE("Failed to create death recipient ptr deathRecipient_!");
-            return nullptr;
-        }
-        if (bundleMgr_->AsObject() != nullptr) {
-            bundleMgr_->AsObject()->AddDeathRecipient(deathRecipient_);
-        }
-    }
-    return bundleMgr_;
-}
-
-void EGLBundleMgrHelper::OnDeath()
-{
-    WLOGD("Call EGLBundleMgrHelper::OnDeath");
-    std::lock_guard<std::mutex> lock(mutex_);
-    if (bundleMgr_ == nullptr || bundleMgr_->AsObject() == nullptr) {
-        WLOGE("bundleMgr_ is nullptr!");
-        return;
-    }
+EGLBundleMgrHelper::~EGLBundleMgrHelper() {
+  if (bundleMgr_ != nullptr && bundleMgr_->AsObject() != nullptr &&
+      deathRecipient_ != nullptr) {
     bundleMgr_->AsObject()->RemoveDeathRecipient(deathRecipient_);
-    bundleMgr_ = nullptr;
+  }
 }
 
-ErrCode EGLBundleMgrHelper::GetBundleInfoForSelf(AppExecFwk::GetBundleInfoFlag flags, BundleInfo &bundleInfo)
-{
-    WLOGD("Call EGLBundleMgrHealper::GetBundleInfoForSelf.");
-    auto bundleMgr = Connect();
-    if (bundleMgr == nullptr) {
-        WLOGE("Failed to connect.");
-        return -1;
+sptr<IBundleMgr> EGLBundleMgrHelper::Connect() {
+  WLOGD("Call EGLBundleMgrHelper::Connect");
+  std::lock_guard<std::mutex> lock(mutex_);
+  if (bundleMgr_ == nullptr) {
+    sptr<ISystemAbilityManager> systemAbilityManager =
+        SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
+    if (systemAbilityManager == nullptr) {
+      WLOGE("Failed to get system ability manager.");
+      return nullptr;
     }
-    return bundleMgr->GetBundleInfoForSelf(static_cast<int32_t>(flags), bundleInfo);
+    sptr<IRemoteObject> remoteObject_ = systemAbilityManager->GetSystemAbility(
+        BUNDLE_MGR_SERVICE_SYS_ABILITY_ID);
+    if (remoteObject_ == nullptr ||
+        (bundleMgr_ = iface_cast<IBundleMgr>(remoteObject_)) == nullptr) {
+      WLOGE("Failed to get bundle mgr service remote object");
+      return nullptr;
+    }
+    std::weak_ptr<EGLBundleMgrHelper> weakPtr = shared_from_this();
+    auto deathCallback = [weakPtr](const wptr<IRemoteObject> &object) {
+      auto sharedPtr = weakPtr.lock();
+      if (sharedPtr == nullptr) {
+        WLOGE("Bundle helper instance is nullptr");
+        return;
+      }
+      sharedPtr->OnDeath();
+    };
+    deathRecipient_ =
+        new (std::nothrow) EGLBundleMgrServiceDeathRecipient(deathCallback);
+    if (deathRecipient_ == nullptr) {
+      WLOGE("Failed to create death recipient ptr deathRecipient_!");
+      return nullptr;
+    }
+    if (bundleMgr_->AsObject() != nullptr) {
+      bundleMgr_->AsObject()->AddDeathRecipient(deathRecipient_);
+    }
+  }
+  return bundleMgr_;
+}
+
+void EGLBundleMgrHelper::OnDeath() {
+  WLOGD("Call EGLBundleMgrHelper::OnDeath");
+  std::lock_guard<std::mutex> lock(mutex_);
+  if (bundleMgr_ == nullptr || bundleMgr_->AsObject() == nullptr) {
+    WLOGE("bundleMgr_ is nullptr!");
+    return;
+  }
+  bundleMgr_->AsObject()->RemoveDeathRecipient(deathRecipient_);
+  bundleMgr_ = nullptr;
+}
+
+ErrCode
+EGLBundleMgrHelper::GetBundleInfoForSelf(AppExecFwk::GetBundleInfoFlag flags,
+                                         BundleInfo &bundleInfo) {
+  WLOGD("Call EGLBundleMgrHealper::GetBundleInfoForSelf.");
+  auto bundleMgr = Connect();
+  if (bundleMgr == nullptr) {
+    WLOGE("Failed to connect.");
+    return -1;
+  }
+  return bundleMgr->GetBundleInfoForSelf(static_cast<int32_t>(flags),
+                                         bundleInfo);
 }
 
 EGLBundleMgrServiceDeathRecipient::EGLBundleMgrServiceDeathRecipient(
-    const std::function<void(const wptr<IRemoteObject>& object)>& deathCallback)
+    const std::function<void(const wptr<IRemoteObject> &object)> &deathCallback)
     : deathCallback_(deathCallback) {}
 
-void EGLBundleMgrServiceDeathRecipient::OnRemoteDied(const wptr<IRemoteObject>& object)
-{
-    if (deathCallback_ != nullptr) {
-        deathCallback_(object);
-    }
+void EGLBundleMgrServiceDeathRecipient::OnRemoteDied(
+    const wptr<IRemoteObject> &object) {
+  if (deathCallback_ != nullptr) {
+    deathCallback_(object);
+  }
 }
 
-}
-}
+} // namespace AppExecFwk
+} // namespace OHOS

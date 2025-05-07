@@ -30,19 +30,20 @@ namespace OHOS::Ace {
 
 class ACE_EXPORT AbilityComponentModel {
 public:
-    static AbilityComponentModel* GetInstance();
-    virtual ~AbilityComponentModel() = default;
+  static AbilityComponentModel *GetInstance();
+  virtual ~AbilityComponentModel() = default;
 
-    virtual void Create(const std::string& bundleName, const std::string& abilityName) = 0;
-    virtual void SetWant(const std::string& want) = 0;
-    virtual void SetOnConnect(std::function<void()>&& onConnect) = 0;
-    virtual void SetOnDisConnect(std::function<void()>&& onDisConnect) = 0;
-    virtual void SetWidth(Dimension value) {};
-    virtual void SetHeight(Dimension value) {};
+  virtual void Create(const std::string &bundleName,
+                      const std::string &abilityName) = 0;
+  virtual void SetWant(const std::string &want) = 0;
+  virtual void SetOnConnect(std::function<void()> &&onConnect) = 0;
+  virtual void SetOnDisConnect(std::function<void()> &&onDisConnect) = 0;
+  virtual void SetWidth(Dimension value){};
+  virtual void SetHeight(Dimension value){};
 
 private:
-    static std::unique_ptr<AbilityComponentModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<AbilityComponentModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

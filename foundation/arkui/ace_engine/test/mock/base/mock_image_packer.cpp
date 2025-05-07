@@ -18,8 +18,7 @@
 namespace OHOS::Ace {
 RefPtr<MockImagePacker> MockImagePacker::mockImagePacker_ = nullptr;
 
-RefPtr<ImagePacker> ImagePacker::Create()
-{
-    return MockImagePacker::mockImagePacker_;
+RefPtr<ImagePacker> ImagePacker::Create() {
+  return MockImagePacker::mockImagePacker_;
 }
 } // namespace OHOS::Ace

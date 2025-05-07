@@ -23,69 +23,66 @@
 namespace OHOS::Ace {
 namespace {
 #if (defined(__aarch64__) || defined(__x86_64__))
-const std::string STYLUS_CLIENT_SO_PATH = "/system/lib64/libstylus_innerapi.z.so";
+const std::string STYLUS_CLIENT_SO_PATH =
+    "/system/lib64/libstylus_innerapi.z.so";
 #else
 const std::string STYLUS_CLIENT_SO_PATH = "/system/lib/libstylus_innerapi.z.so";
 #endif
 } // namespace
-std::shared_ptr<StylusDetectorLoader> StylusDetectorLoader::Load()
-{
-    auto engLib(std::make_shared<StylusDetectorLoader>());
-    auto ret = engLib->Init();
-    if (!ret) {
-        LOGD("Stylus detector loader instance init failed.");
-        return nullptr;
-    }
-    return engLib;
+std::shared_ptr<StylusDetectorLoader> StylusDetectorLoader::Load() {
+  auto engLib(std::make_shared<StylusDetectorLoader>());
+  auto ret = engLib->Init();
+  if (!ret) {
+    LOGD("Stylus detector loader instance init failed.");
+    return nullptr;
+  }
+  return engLib;
 }
 
-StylusDetectorLoader::~StylusDetectorLoader()
-{
-    Close();
-}
+StylusDetectorLoader::~StylusDetectorLoader() { Close(); }
 
-bool StylusDetectorLoader::Init()
-{
-    if (stylusSoLoaded_ && libraryHandle_ != nullptr && createStylusDetectorInstance_ != nullptr &&
-        destroyStylusDetectorInstance_ != nullptr) {
-        return true;
-    }
-    libraryHandle_ = dlopen(STYLUS_CLIENT_SO_PATH.c_str(), RTLD_LAZY);
-    if (libraryHandle_ == nullptr) {
-        return false;
-    }
-    createStylusDetectorInstance_ =
-        (StylusDetectorInterface* (*)()) dlsym(libraryHandle_, "CreateStylusDetectorInstance");
-    destroyStylusDetectorInstance_ =
-        (void (*)(StylusDetectorInterface*))dlsym(libraryHandle_, "DestroyStylusDetectorInstance");
-    if (createStylusDetectorInstance_ == nullptr || destroyStylusDetectorInstance_ == nullptr) {
-        LOGI("Stylus detector loader instance loading failed.");
-        Close();
-        return false;
-    }
-    stylusSoLoaded_ = true;
+bool StylusDetectorLoader::Init() {
+  if (stylusSoLoaded_ && libraryHandle_ != nullptr &&
+      createStylusDetectorInstance_ != nullptr &&
+      destroyStylusDetectorInstance_ != nullptr) {
     return true;
+  }
+  libraryHandle_ = dlopen(STYLUS_CLIENT_SO_PATH.c_str(), RTLD_LAZY);
+  if (libraryHandle_ == nullptr) {
+    return false;
+  }
+  createStylusDetectorInstance_ = (StylusDetectorInterface * (*)())
+      dlsym(libraryHandle_, "CreateStylusDetectorInstance");
+  destroyStylusDetectorInstance_ = (void (*)(StylusDetectorInterface *))dlsym(
+      libraryHandle_, "DestroyStylusDetectorInstance");
+  if (createStylusDetectorInstance_ == nullptr ||
+      destroyStylusDetectorInstance_ == nullptr) {
+    LOGI("Stylus detector loader instance loading failed.");
+    Close();
+    return false;
+  }
+  stylusSoLoaded_ = true;
+  return true;
 }
 
-StylusDetectorInstance StylusDetectorLoader::CreateStylusDetector()
-{
-    if (!createStylusDetectorInstance_ || !destroyStylusDetectorInstance_) {
-        return nullptr;
-    }
+StylusDetectorInstance StylusDetectorLoader::CreateStylusDetector() {
+  if (!createStylusDetectorInstance_ || !destroyStylusDetectorInstance_) {
+    return nullptr;
+  }
 
-    return { createStylusDetectorInstance_(), [lib = shared_from_this(), destroy = destroyStylusDetectorInstance_](
-                                                  StylusDetectorInterface* e) { destroy(e); } };
+  return {createStylusDetectorInstance_(),
+          [lib = shared_from_this(), destroy = destroyStylusDetectorInstance_](
+              StylusDetectorInterface *e) { destroy(e); }};
 }
 
-void StylusDetectorLoader::Close()
-{
-    if (libraryHandle_ != nullptr) {
-        dlclose(libraryHandle_);
-    }
-    stylusSoLoaded_ = false;
-    libraryHandle_ = nullptr;
-    createStylusDetectorInstance_ = nullptr;
-    destroyStylusDetectorInstance_ = nullptr;
+void StylusDetectorLoader::Close() {
+  if (libraryHandle_ != nullptr) {
+    dlclose(libraryHandle_);
+  }
+  stylusSoLoaded_ = false;
+  libraryHandle_ = nullptr;
+  createStylusDetectorInstance_ = nullptr;
+  destroyStylusDetectorInstance_ = nullptr;
 }
 
 } // namespace OHOS::Ace

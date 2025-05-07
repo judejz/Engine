@@ -20,44 +20,43 @@
 
 namespace OHOS::Ace {
 class RosenRenderClock final : public RenderClock {
-    DECLARE_ACE_TYPE(RosenRenderClock, RenderClock);
+  DECLARE_ACE_TYPE(RosenRenderClock, RenderClock);
 
 public:
-    RosenRenderClock() = default;
-    ~RosenRenderClock() override = default;
+  RosenRenderClock() = default;
+  ~RosenRenderClock() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void PerformLayout() override;
-    void PaintShadowLight(RenderContext& context, const Offset& renderOffset, double faceRadius);
-    void RenderDigit(RenderContext& context, const Offset& offset);
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void PerformLayout() override;
+  void PaintShadowLight(RenderContext &context, const Offset &renderOffset,
+                        double faceRadius);
+  void RenderDigit(RenderContext &context, const Offset &offset);
 };
 
 class RosenRenderClockHand : public RenderClockHand {
-    DECLARE_ACE_TYPE(RosenRenderClockHand, RenderClockHand);
+  DECLARE_ACE_TYPE(RosenRenderClockHand, RenderClockHand);
 
 public:
-    RosenRenderClockHand() = default;
-    ~RosenRenderClockHand() override = default;
+  RosenRenderClockHand() = default;
+  ~RosenRenderClockHand() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void PerformLayout() override;
-    void RequestRenderForNextSecond() override;
-    void LayoutHand(const Offset& offset, const RefPtr<RenderImage>& renderHand, double rotateAngle);
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void PerformLayout() override;
+  void RequestRenderForNextSecond() override;
+  void LayoutHand(const Offset &offset, const RefPtr<RenderImage> &renderHand,
+                  double rotateAngle);
 
-    bool IsRepaintBoundary() const override
-    {
-        return true;
-    }
+  bool IsRepaintBoundary() const override { return true; }
 
 protected:
-    void OnAppShow() override;
-    void OnPreDraw() override;
+  void OnAppShow() override;
+  void OnPreDraw() override;
 
 private:
-    int32_t curMinute_ = -1;
-    int32_t curHour_ = -1;
-    bool onPreDraw_ = false;
-    int32_t stableCnt_ = 0; // used for check weather clock out of screen stably.
+  int32_t curMinute_ = -1;
+  int32_t curHour_ = -1;
+  bool onPreDraw_ = false;
+  int32_t stableCnt_ = 0; // used for check weather clock out of screen stably.
 };
 } // namespace OHOS::Ace
 

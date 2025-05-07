@@ -23,36 +23,36 @@ namespace OHOS::Ace {
 class Curve;
 
 enum class PageTransitionType {
-    ENTER,      // current page enter not specify route type.
-    EXIT,       // current page exit not specify route type.
-    ENTER_POP,  // top page pop from route stack, current page on top.
-    ENTER_PUSH, // current page push into route stack.
-    EXIT_POP,   // current page pop from route stack.
-    EXIT_PUSH,  // another page push info route stack.
-    NONE,
+  ENTER,      // current page enter not specify route type.
+  EXIT,       // current page exit not specify route type.
+  ENTER_POP,  // top page pop from route stack, current page on top.
+  ENTER_PUSH, // current page push into route stack.
+  EXIT_POP,   // current page pop from route stack.
+  EXIT_PUSH,  // another page push info route stack.
+  NONE,
 };
 
 enum class RouteType {
-    NONE,
-    PUSH,
-    POP,
+  NONE,
+  PUSH,
+  POP,
 };
 
 enum class SlideEffect {
-    NONE,
-    LEFT,
-    RIGHT,
-    TOP,
-    BOTTOM,
-    START,
-    END,
+  NONE,
+  LEFT,
+  RIGHT,
+  TOP,
+  BOTTOM,
+  START,
+  END,
 };
 
 struct PageTransitionOption {
-    RouteType routeType = RouteType::NONE;
-    int32_t duration = 0;
-    int32_t delay = 0;
-    RefPtr<Curve> curve;
+  RouteType routeType = RouteType::NONE;
+  int32_t duration = 0;
+  int32_t delay = 0;
+  RefPtr<Curve> curve;
 };
 
 } // namespace OHOS::Ace

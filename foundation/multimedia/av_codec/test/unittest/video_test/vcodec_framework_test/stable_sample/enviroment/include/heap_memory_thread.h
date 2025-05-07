@@ -27,13 +27,13 @@ namespace OHOS {
 namespace MediaAVCodec {
 class HeapMemoryThread {
 public:
-    HeapMemoryThread();
-    ~HeapMemoryThread();
+  HeapMemoryThread();
+  ~HeapMemoryThread();
 
 private:
-    void HeapMemoryLoop() const;
-    std::unique_ptr<std::thread> heapMemoryLoop_ = nullptr;
-    std::atomic<bool> isStopLoop_ = false;
+  void HeapMemoryLoop() const;
+  std::unique_ptr<std::thread> heapMemoryLoop_ = nullptr;
+  std::atomic<bool> isStopLoop_ = false;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

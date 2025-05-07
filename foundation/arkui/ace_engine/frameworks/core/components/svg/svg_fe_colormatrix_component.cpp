@@ -20,42 +20,35 @@
 
 namespace OHOS::Ace {
 
-SvgFeColorMatrixComponent::SvgFeColorMatrixComponent()
-{
-    InitDeclaration();
+SvgFeColorMatrixComponent::SvgFeColorMatrixComponent() { InitDeclaration(); }
+
+SvgFeColorMatrixComponent::SvgFeColorMatrixComponent(
+    const std::list<RefPtr<Component>> &children)
+    : ComponentGroup(children) {
+  InitDeclaration();
 }
 
-SvgFeColorMatrixComponent::SvgFeColorMatrixComponent(const std::list<RefPtr<Component>>& children)
-    : ComponentGroup(children)
-{
-    InitDeclaration();
+void SvgFeColorMatrixComponent::InitDeclaration() {
+  if (!declaration_) {
+    declaration_ = AceType::MakeRefPtr<SvgFeColorMatrixDeclaration>();
+    declaration_->Init();
+    declaration_->InitializeStyle();
+  }
 }
 
-void SvgFeColorMatrixComponent::InitDeclaration()
-{
-    if (!declaration_) {
-        declaration_ = AceType::MakeRefPtr<SvgFeColorMatrixDeclaration>();
-        declaration_->Init();
-        declaration_->InitializeStyle();
-    }
+RefPtr<Element> SvgFeColorMatrixComponent::CreateElement() {
+  return AceType::MakeRefPtr<SvgFeColorMatrixElement>();
 }
 
-RefPtr<Element> SvgFeColorMatrixComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<SvgFeColorMatrixElement>();
+RefPtr<RenderNode> SvgFeColorMatrixComponent::CreateRenderNode() {
+  return RenderSvgFeColorMatrix::Create();
 }
 
-
-RefPtr<RenderNode> SvgFeColorMatrixComponent::CreateRenderNode()
-{
-    return RenderSvgFeColorMatrix::Create();
-}
-
-void SvgFeColorMatrixComponent::SetDeclaration(const RefPtr<SvgFeColorMatrixDeclaration>& declaration)
-{
-    if (declaration) {
-        declaration_ = declaration;
-    }
+void SvgFeColorMatrixComponent::SetDeclaration(
+    const RefPtr<SvgFeColorMatrixDeclaration> &declaration) {
+  if (declaration) {
+    declaration_ = declaration;
+  }
 }
 
 } // namespace OHOS::Ace

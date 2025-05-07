@@ -23,14 +23,14 @@
 namespace txt {
 class FontAssetProvider {
 public:
-    virtual ~FontAssetProvider() = default;
+  virtual ~FontAssetProvider() = default;
 
-    virtual size_t GetFamilyCount() const = 0;
-    virtual std::string GetFamilyName(int index) const = 0;
-    virtual SkFontStyleSet* MatchFamily(const std::string& familyName) = 0;
+  virtual size_t GetFamilyCount() const = 0;
+  virtual std::string GetFamilyName(int index) const = 0;
+  virtual SkFontStyleSet *MatchFamily(const std::string &familyName) = 0;
 
 protected:
-    static std::string CanonicalFamilyName(std::string familyName);
+  static std::string CanonicalFamilyName(std::string familyName);
 };
 } // namespace txt
 

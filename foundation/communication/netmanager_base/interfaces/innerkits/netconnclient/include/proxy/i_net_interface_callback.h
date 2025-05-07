@@ -23,20 +23,24 @@ namespace OHOS {
 namespace NetManagerStandard {
 class INetInterfaceStateCallback : public IRemoteBroker {
 public:
-    virtual ~INetInterfaceStateCallback() = default;
+  virtual ~INetInterfaceStateCallback() = default;
 
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetManagerStandard.INetInterfaceStateCallback");
+  DECLARE_INTERFACE_DESCRIPTOR(
+      u"OHOS.NetManagerStandard.INetInterfaceStateCallback");
 
 public:
-    virtual int32_t OnInterfaceAddressUpdated(const std::string &addr, const std::string &ifName, int32_t flags,
-                                              int32_t scope) = 0;
-    virtual int32_t OnInterfaceAddressRemoved(const std::string &addr, const std::string &ifName, int32_t flags,
-                                              int32_t scope) = 0;
-    virtual int32_t OnInterfaceAdded(const std::string &ifName) = 0;
-    virtual int32_t OnInterfaceRemoved(const std::string &ifName) = 0;
-    virtual int32_t OnInterfaceChanged(const std::string &ifName, bool up) = 0;
-    virtual int32_t OnInterfaceLinkStateChanged(const std::string &ifName, bool up) = 0;
+  virtual int32_t OnInterfaceAddressUpdated(const std::string &addr,
+                                            const std::string &ifName,
+                                            int32_t flags, int32_t scope) = 0;
+  virtual int32_t OnInterfaceAddressRemoved(const std::string &addr,
+                                            const std::string &ifName,
+                                            int32_t flags, int32_t scope) = 0;
+  virtual int32_t OnInterfaceAdded(const std::string &ifName) = 0;
+  virtual int32_t OnInterfaceRemoved(const std::string &ifName) = 0;
+  virtual int32_t OnInterfaceChanged(const std::string &ifName, bool up) = 0;
+  virtual int32_t OnInterfaceLinkStateChanged(const std::string &ifName,
+                                              bool up) = 0;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

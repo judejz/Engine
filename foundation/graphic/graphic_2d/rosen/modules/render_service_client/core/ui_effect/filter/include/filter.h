@@ -21,20 +21,19 @@ namespace OHOS {
 namespace Rosen {
 class Filter final {
 public:
-    Filter() = default;
-    ~Filter() = default;
+  Filter() = default;
+  ~Filter() = default;
 
-    void AddPara(const std::shared_ptr<FilterPara>& para)
-    {
-        filterParas_.emplace_back(para);
-    }
+  void AddPara(const std::shared_ptr<FilterPara> &para) {
+    filterParas_.emplace_back(para);
+  }
 
-    const std::vector<std::shared_ptr<FilterPara>>& GetAllPara() const
-    {
-        return filterParas_;
-    }
+  const std::vector<std::shared_ptr<FilterPara>> &GetAllPara() const {
+    return filterParas_;
+  }
+
 private:
-    std::vector<std::shared_ptr<FilterPara>> filterParas_;
+  std::vector<std::shared_ptr<FilterPara>> filterParas_;
 };
 } // namespace Rosen
 } // namespace OHOS

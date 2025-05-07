@@ -23,22 +23,25 @@
 
 namespace OHOS {
 namespace AudioStandard {
-class IStandardAudioRoutingManagerListener : public IRemoteBroker, public AudioDeviceRefiner {
+class IStandardAudioRoutingManagerListener : public IRemoteBroker,
+                                             public AudioDeviceRefiner {
 public:
-    virtual ~IStandardAudioRoutingManagerListener() = default;
-    virtual void OnDistributedRoutingRoleChange(const sptr<AudioDeviceDescriptor> descriptor, const CastType type) = 0;
-    
-    bool hasBTPermission_ = true;
-    bool hasSystemPermission_ = true;
+  virtual ~IStandardAudioRoutingManagerListener() = default;
+  virtual void
+  OnDistributedRoutingRoleChange(const sptr<AudioDeviceDescriptor> descriptor,
+                                 const CastType type) = 0;
 
-    enum AudioRingerModeUpdateListenerMsg {
-        ON_ERROR = 0,
-        ON_DISTRIBUTED_ROUTING_ROLE_CHANGE,
-        ON_AUDIO_OUTPUT_DEVICE_REFINERD,
-        ON_AUDIO_INPUT_DEVICE_REFINERD,
-    };
+  bool hasBTPermission_ = true;
+  bool hasSystemPermission_ = true;
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardAudioRoutingManagerListener");
+  enum AudioRingerModeUpdateListenerMsg {
+    ON_ERROR = 0,
+    ON_DISTRIBUTED_ROUTING_ROLE_CHANGE,
+    ON_AUDIO_OUTPUT_DEVICE_REFINERD,
+    ON_AUDIO_INPUT_DEVICE_REFINERD,
+  };
+
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardAudioRoutingManagerListener");
 };
 } // namespace AudioStandard
 } // namespace OHOS

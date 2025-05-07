@@ -23,25 +23,28 @@
 namespace OHOS::Ace::NG {
 class RichEditorPattern;
 
-class ACE_EXPORT RichEditorBaseController : virtual public RichEditorBaseControllerBase {
-    DECLARE_ACE_TYPE(RichEditorBaseController, RichEditorBaseControllerBase);
+class ACE_EXPORT RichEditorBaseController
+    : virtual public RichEditorBaseControllerBase {
+  DECLARE_ACE_TYPE(RichEditorBaseController, RichEditorBaseControllerBase);
 
 public:
-    void SetPattern(const WeakPtr<RichEditorPattern>& pattern);
-    int32_t GetCaretOffset() override;
-    bool SetCaretOffset(int32_t caretPosition) override;
-    void SetTypingStyle(std::optional<struct UpdateSpanStyle> typingStyle, std::optional<TextStyle> textStyle) override;
-    std::optional<struct UpdateSpanStyle> GetTypingStyle() override;
-    void CloseSelectionMenu() override;
-    bool IsEditing() override;
-    void StopEditing() override;
-    void SetSelection(int32_t selectionStart, int32_t selectionEnd,
-        const std::optional<SelectionOptions>& options = std::nullopt) override;
-    WeakPtr<LayoutInfoInterface> GetLayoutInfoInterface() override;
-    const PreviewTextInfo GetPreviewTextInfo() const override;
+  void SetPattern(const WeakPtr<RichEditorPattern> &pattern);
+  int32_t GetCaretOffset() override;
+  bool SetCaretOffset(int32_t caretPosition) override;
+  void SetTypingStyle(std::optional<struct UpdateSpanStyle> typingStyle,
+                      std::optional<TextStyle> textStyle) override;
+  std::optional<struct UpdateSpanStyle> GetTypingStyle() override;
+  void CloseSelectionMenu() override;
+  bool IsEditing() override;
+  void StopEditing() override;
+  void SetSelection(
+      int32_t selectionStart, int32_t selectionEnd,
+      const std::optional<SelectionOptions> &options = std::nullopt) override;
+  WeakPtr<LayoutInfoInterface> GetLayoutInfoInterface() override;
+  const PreviewTextInfo GetPreviewTextInfo() const override;
 
 protected:
-    WeakPtr<RichEditorPattern> pattern_;
+  WeakPtr<RichEditorPattern> pattern_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RICH_EDITOR_RICH_EDITOR_BASE_CONTROLLER_H

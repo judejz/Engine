@@ -23,31 +23,31 @@
 namespace OHOS::Ace::NG {
 class ExtSurfaceCallbackInterface : public virtual AceType {
 public:
-    /**
-     * @brief Process surface create event.
-     *
-     */
-    virtual void ProcessSurfaceCreate() = 0;
+  /**
+   * @brief Process surface create event.
+   *
+   */
+  virtual void ProcessSurfaceCreate() = 0;
 
-    /**
-     * @brief Process surface change event.
-     *
-     * @param width Indicates the surface's width currently
-     * @param height Indicates the surface's height currently
-     */
-    virtual void ProcessSurfaceChange(int32_t width, int32_t height) = 0;
+  /**
+   * @brief Process surface change event.
+   *
+   * @param width Indicates the surface's width currently
+   * @param height Indicates the surface's height currently
+   */
+  virtual void ProcessSurfaceChange(int32_t width, int32_t height) = 0;
 
-    /**
-     * @brief Process surface destroy event.
-     *
-     */
-    virtual void ProcessSurfaceDestroy() = 0;
+  /**
+   * @brief Process surface destroy event.
+   *
+   */
+  virtual void ProcessSurfaceDestroy() = 0;
 
-    /**
-     * @brief Process texture refresh event.
-     *
-     */
-    virtual void ProcessTextureRefresh(int32_t instanceId, int64_t textureId) {};
+  /**
+   * @brief Process texture refresh event.
+   *
+   */
+  virtual void ProcessTextureRefresh(int32_t instanceId, int64_t textureId){};
 };
 } // namespace OHOS::Ace::NG
 

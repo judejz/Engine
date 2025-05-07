@@ -19,9 +19,8 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> PanelComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<PanelElement>(GetId());
+RefPtr<Element> PanelComponent::CreateElement() {
+  return AceType::MakeRefPtr<PanelElement>(GetId());
 }
 
 } // namespace OHOS::Ace

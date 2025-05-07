@@ -29,35 +29,30 @@ const int SPLIT_COUNT = 2;
 
 namespace OHOS::Ace::Platform {
 
-AceResourceRegister::AceResourceRegister(void* object) : client_(object)
-{
+AceResourceRegister::AceResourceRegister(void *object) : client_(object) {}
+
+AceResourceRegister::~AceResourceRegister() { client_ = nullptr; }
+
+bool AceResourceRegister::OnMethodCall(const std::string &method,
+                                       const std::string &param,
+                                       std::string &result) {
+  return CallOC_OnMethodCall(client_, method, param, result);
 }
 
-AceResourceRegister::~AceResourceRegister()
-{
-    client_ = nullptr;
+int64_t AceResourceRegister::CreateResource(const std::string &resourceType,
+                                            const std::string &param) {
+  if (client_ == nullptr) {
+    return -1;
+  }
+
+  return CallOC_CreateResource(client_, resourceType, param);
 }
 
-bool AceResourceRegister::OnMethodCall(const std::string& method, const std::string& param, std::string& result)
-{
-    return CallOC_OnMethodCall(client_, method, param, result);
-}
-
-int64_t AceResourceRegister::CreateResource(const std::string& resourceType, const std::string& param)
-{
-    if (client_ == nullptr) {
-        return -1;
-    }
-
-    return CallOC_CreateResource(client_, resourceType, param);
-}
-
-bool AceResourceRegister::ReleaseResource(const std::string& resourceHash)
-{
-    if (client_ == nullptr) {
-        return false;
-    }
-    return CallOC_ReleaseResource(client_, resourceHash);
+bool AceResourceRegister::ReleaseResource(const std::string &resourceHash) {
+  if (client_ == nullptr) {
+    return false;
+  }
+  return CallOC_ReleaseResource(client_, resourceHash);
 }
 
 } // namespace OHOS::Ace::Platform

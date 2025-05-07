@@ -20,44 +20,43 @@
 #include "core/components_ng/pattern/scroll_bar/scroll_bar_pattern.h"
 
 namespace OHOS::Ace::NG {
-bool ScrollBarAccessibilityProperty::IsScrollable() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, false);
-    auto scrollBarPattern = frameNode->GetPattern<ScrollBarPattern>();
-    CHECK_NULL_RETURN(scrollBarPattern, false);
-    if (scrollBarPattern->GetAxis() != Axis::NONE && Positive(scrollBarPattern->GetControlDistance())) {
-        return true;
-    }
-    return false;
+bool ScrollBarAccessibilityProperty::IsScrollable() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, false);
+  auto scrollBarPattern = frameNode->GetPattern<ScrollBarPattern>();
+  CHECK_NULL_RETURN(scrollBarPattern, false);
+  if (scrollBarPattern->GetAxis() != Axis::NONE &&
+      Positive(scrollBarPattern->GetControlDistance())) {
+    return true;
+  }
+  return false;
 }
 
-AccessibilityValue ScrollBarAccessibilityProperty::GetAccessibilityValue() const
-{
-    AccessibilityValue result;
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, result);
-    auto scrollBarPattern = frameNode->GetPattern<ScrollBarPattern>();
-    CHECK_NULL_RETURN(scrollBarPattern, result);
-    result.current = scrollBarPattern->GetCurrentPosition();
-    result.min = 0.0;
-    result.max = scrollBarPattern->GetScrollableDistance();
-    return result;
+AccessibilityValue
+ScrollBarAccessibilityProperty::GetAccessibilityValue() const {
+  AccessibilityValue result;
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, result);
+  auto scrollBarPattern = frameNode->GetPattern<ScrollBarPattern>();
+  CHECK_NULL_RETURN(scrollBarPattern, result);
+  result.current = scrollBarPattern->GetCurrentPosition();
+  result.min = 0.0;
+  result.max = scrollBarPattern->GetScrollableDistance();
+  return result;
 }
 
-void ScrollBarAccessibilityProperty::SetSpecificSupportAction()
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_VOID(frameNode);
-    auto scrollBarPattern = frameNode->GetPattern<ScrollBarPattern>();
-    CHECK_NULL_VOID(scrollBarPattern);
-    if (IsScrollable()) {
-        if (!scrollBarPattern->IsAtTop()) {
-            AddSupportAction(AceAction::ACTION_SCROLL_BACKWARD);
-        }
-        if (!scrollBarPattern->IsAtBottom()) {
-            AddSupportAction(AceAction::ACTION_SCROLL_FORWARD);
-        }
+void ScrollBarAccessibilityProperty::SetSpecificSupportAction() {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_VOID(frameNode);
+  auto scrollBarPattern = frameNode->GetPattern<ScrollBarPattern>();
+  CHECK_NULL_VOID(scrollBarPattern);
+  if (IsScrollable()) {
+    if (!scrollBarPattern->IsAtTop()) {
+      AddSupportAction(AceAction::ACTION_SCROLL_BACKWARD);
     }
+    if (!scrollBarPattern->IsAtBottom()) {
+      AddSupportAction(AceAction::ACTION_SCROLL_FORWARD);
+    }
+  }
 }
 } // namespace OHOS::Ace::NG

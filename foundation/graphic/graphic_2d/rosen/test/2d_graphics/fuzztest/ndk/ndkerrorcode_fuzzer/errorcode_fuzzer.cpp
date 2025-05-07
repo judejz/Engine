@@ -28,17 +28,16 @@ constexpr size_t DATA_MIN_SIZE = 2;
 } // namespace
 
 namespace Drawing {
-void NativeErrorCodeTest(const uint8_t* data, size_t size)
-{
-    if (data == nullptr || size < DATA_MIN_SIZE) {
-        return;
-    }
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void NativeErrorCodeTest(const uint8_t *data, size_t size) {
+  if (data == nullptr || size < DATA_MIN_SIZE) {
+    return;
+  }
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    OH_Drawing_ErrorCodeGet();
+  OH_Drawing_ErrorCodeGet();
 }
 
 } // namespace Drawing
@@ -46,9 +45,8 @@ void NativeErrorCodeTest(const uint8_t* data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeErrorCodeTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::NativeErrorCodeTest(data, size);
+  return 0;
 }

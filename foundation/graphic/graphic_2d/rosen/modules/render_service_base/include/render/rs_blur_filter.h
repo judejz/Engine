@@ -20,48 +20,52 @@
 #include "include/effects/SkRuntimeEffect.h"
 #endif
 
-#include "property/rs_properties_painter.h"
 #include "common/rs_macros.h"
-#include "render/rs_skia_filter.h"
+#include "property/rs_properties_painter.h"
 #include "render/rs_kawase_blur.h"
+#include "render/rs_skia_filter.h"
 
 namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSBlurFilter : public RSDrawingFilterOriginal {
 public:
-    RSBlurFilter(float blurRadiusX, float blurRadiusY);
-    RSBlurFilter(const RSBlurFilter&) = delete;
-    RSBlurFilter operator=(const RSBlurFilter&) = delete;
-    ~RSBlurFilter() override;
-    float GetBlurRadiusX();
-    float GetBlurRadiusY();
-    bool IsValid() const override;
-    std::shared_ptr<RSDrawingFilterOriginal> Compose(
-        const std::shared_ptr<RSDrawingFilterOriginal>& other) const override;
-    std::string GetDescription() override;
-    std::string GetDetailedDescription() override;
+  RSBlurFilter(float blurRadiusX, float blurRadiusY);
+  RSBlurFilter(const RSBlurFilter &) = delete;
+  RSBlurFilter operator=(const RSBlurFilter &) = delete;
+  ~RSBlurFilter() override;
+  float GetBlurRadiusX();
+  float GetBlurRadiusY();
+  bool IsValid() const override;
+  std::shared_ptr<RSDrawingFilterOriginal>
+  Compose(const std::shared_ptr<RSDrawingFilterOriginal> &other) const override;
+  std::string GetDescription() override;
+  std::string GetDetailedDescription() override;
 
-    std::shared_ptr<RSFilter> Add(const std::shared_ptr<RSFilter>& rhs) override;
-    std::shared_ptr<RSFilter> Sub(const std::shared_ptr<RSFilter>& rhs) override;
-    std::shared_ptr<RSFilter> Multiply(float rhs) override;
-    std::shared_ptr<RSFilter> Negate() override;
-    void DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-        const Drawing::Rect& src, const Drawing::Rect& dst) const override;
-    void SetGreyCoef(const std::optional<Vector2f>& greyCoef) override;
+  std::shared_ptr<RSFilter> Add(const std::shared_ptr<RSFilter> &rhs) override;
+  std::shared_ptr<RSFilter> Sub(const std::shared_ptr<RSFilter> &rhs) override;
+  std::shared_ptr<RSFilter> Multiply(float rhs) override;
+  std::shared_ptr<RSFilter> Negate() override;
+  void DrawImageRect(Drawing::Canvas &canvas,
+                     const std::shared_ptr<Drawing::Image> &image,
+                     const Drawing::Rect &src,
+                     const Drawing::Rect &dst) const override;
+  void SetGreyCoef(const std::optional<Vector2f> &greyCoef) override;
 
-    bool CanSkipFrame() const override;
+  bool CanSkipFrame() const override;
 
-    bool IsNearEqual(
-        const std::shared_ptr<RSFilter>& other, float threshold = std::numeric_limits<float>::epsilon()) const override;
-    bool IsNearZero(float threshold = std::numeric_limits<float>::epsilon()) const override;
+  bool IsNearEqual(
+      const std::shared_ptr<RSFilter> &other,
+      float threshold = std::numeric_limits<float>::epsilon()) const override;
+  bool IsNearZero(
+      float threshold = std::numeric_limits<float>::epsilon()) const override;
 
-    bool IsEqual(const std::shared_ptr<RSFilter>& other) const override;
-    bool IsEqualZero() const override;
+  bool IsEqual(const std::shared_ptr<RSFilter> &other) const override;
+  bool IsEqualZero() const override;
 
 private:
-    float blurRadiusX_;
-    float blurRadiusY_;
-    std::optional<Vector2f> greyCoef_;
+  float blurRadiusX_;
+  float blurRadiusY_;
+  std::optional<Vector2f> greyCoef_;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -23,52 +23,60 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT FlexLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(FlexLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(FlexLayoutProperty, LayoutProperty);
 
 public:
-    FlexLayoutProperty() = default;
+  FlexLayoutProperty() = default;
 
-    ~FlexLayoutProperty() override = default;
+  ~FlexLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<FlexLayoutProperty>();
-        Clone(value);
-        return value;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<FlexLayoutProperty>();
+    Clone(value);
+    return value;
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetFlexLayoutAttribute();
-        ResetWrapLayoutAttribute();
-    }
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetFlexLayoutAttribute();
+    ResetWrapLayoutAttribute();
+  }
 
-    ACE_DEFINE_PROPERTY_GROUP(FlexLayoutAttribute, FlexLayoutAttribute);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(FlexLayoutAttribute, FlexDirection, FlexDirection, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(FlexLayoutAttribute, MainAxisAlign, FlexAlign, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(FlexLayoutAttribute, CrossAxisAlign, FlexAlign, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(FlexLayoutAttribute, Space, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(FlexLayoutAttribute, IsReverse, bool, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_GROUP(FlexLayoutAttribute, FlexLayoutAttribute);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(FlexLayoutAttribute, FlexDirection,
+                                      FlexDirection, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(FlexLayoutAttribute, MainAxisAlign,
+                                      FlexAlign, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(FlexLayoutAttribute, CrossAxisAlign,
+                                      FlexAlign, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(FlexLayoutAttribute, Space, Dimension,
+                                      PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(FlexLayoutAttribute, IsReverse, bool,
+                                      PROPERTY_UPDATE_MEASURE);
 
-    ACE_DEFINE_PROPERTY_GROUP(WrapLayoutAttribute, WrapLayoutAttribute);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(WrapLayoutAttribute, WrapDirection, WrapDirection, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(WrapLayoutAttribute, Alignment, WrapAlignment, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(WrapLayoutAttribute, MainAlignment, WrapAlignment, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(WrapLayoutAttribute, CrossAlignment, WrapAlignment, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(WrapLayoutAttribute, CrossSpace, Dimension, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_GROUP(WrapLayoutAttribute, WrapLayoutAttribute);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(WrapLayoutAttribute, WrapDirection,
+                                      WrapDirection, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(WrapLayoutAttribute, Alignment,
+                                      WrapAlignment, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(WrapLayoutAttribute, MainAlignment,
+                                      WrapAlignment, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(WrapLayoutAttribute, CrossAlignment,
+                                      WrapAlignment, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(WrapLayoutAttribute, CrossSpace,
+                                      Dimension, PROPERTY_UPDATE_MEASURE);
 
 protected:
-    void Clone(RefPtr<LayoutProperty> property) const override
-    {
-        auto value = DynamicCast<FlexLayoutProperty>(property);
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propFlexLayoutAttribute_ = CloneFlexLayoutAttribute();
-        value->propWrapLayoutAttribute_ = CloneWrapLayoutAttribute();
-    }
+  void Clone(RefPtr<LayoutProperty> property) const override {
+    auto value = DynamicCast<FlexLayoutProperty>(property);
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propFlexLayoutAttribute_ = CloneFlexLayoutAttribute();
+    value->propWrapLayoutAttribute_ = CloneWrapLayoutAttribute();
+  }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(FlexLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(FlexLayoutProperty);
 };
 
 } // namespace OHOS::Ace::NG

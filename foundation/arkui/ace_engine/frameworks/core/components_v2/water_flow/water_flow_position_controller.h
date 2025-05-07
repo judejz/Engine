@@ -21,17 +21,18 @@
 
 namespace OHOS::Ace::V2 {
 class ACE_EXPORT WaterFlowPositionController : public ScrollController {
-    DECLARE_ACE_TYPE(WaterFlowPositionController, ScrollController);
+  DECLARE_ACE_TYPE(WaterFlowPositionController, ScrollController);
 
 public:
-    WaterFlowPositionController() = default;
-    ~WaterFlowPositionController() override = default;
-    Axis GetScrollDirection() const override;
+  WaterFlowPositionController() = default;
+  ~WaterFlowPositionController() override = default;
+  Axis GetScrollDirection() const override;
 
-    void ScrollToIndex(int32_t index, bool smooth, ScrollAlign align, std::optional<float> extraOffset) override;
+  void ScrollToIndex(int32_t index, bool smooth, ScrollAlign align,
+                     std::optional<float> extraOffset) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(WaterFlowPositionController);
+  ACE_DISALLOW_COPY_AND_MOVE(WaterFlowPositionController);
 };
 } // namespace OHOS::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_WATER_FLOW_WATER_FLOW_POSITION_CONTROLLER_H

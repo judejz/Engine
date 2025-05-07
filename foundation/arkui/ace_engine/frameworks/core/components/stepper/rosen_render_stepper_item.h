@@ -21,10 +21,10 @@
 namespace OHOS::Ace {
 
 class RosenRenderStepperItem : public RenderStepperItem {
-    DECLARE_ACE_TYPE(RosenRenderStepperItem, RenderStepperItem);
+  DECLARE_ACE_TYPE(RosenRenderStepperItem, RenderStepperItem);
 
 public:
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
 private:
 };

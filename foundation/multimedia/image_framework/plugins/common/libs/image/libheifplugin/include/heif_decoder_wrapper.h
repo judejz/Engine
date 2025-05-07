@@ -16,15 +16,16 @@
 #ifndef HEIF_DECODER_WRAPPER_H
 #define HEIF_DECODER_WRAPPER_H
 
-#include <memory>
 #include "heif_decoder_interface.h"
 #include "input_data_stream.h"
+#include <memory>
 
 namespace OHOS {
 namespace ImagePlugin {
 class HeifDecoderWrapper {
 public:
-    static std::unique_ptr<HeifDecoderInterface> CreateHeifDecoderInterface(InputDataStream &stream);
+  static std::unique_ptr<HeifDecoderInterface>
+  CreateHeifDecoderInterface(InputDataStream &stream);
 };
 } // namespace ImagePlugin
 } // namespace OHOS

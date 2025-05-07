@@ -19,25 +19,24 @@
 
 namespace OHOS {
 namespace HdrCapability {
-napi_value HDRFormatInit(napi_env env)
-{
-    if (env == nullptr) {
-        HCLOGE("[NAPI]Engine is nullptr");
-        return nullptr;
-    }
-    napi_value object = nullptr;
-    napi_create_object(env, &object);
-    if (object == nullptr) {
-        HCLOGE("[NAPI]Failed to get object");
-        return nullptr;
-    }
+napi_value HDRFormatInit(napi_env env) {
+  if (env == nullptr) {
+    HCLOGE("[NAPI]Engine is nullptr");
+    return nullptr;
+  }
+  napi_value object = nullptr;
+  napi_create_object(env, &object);
+  if (object == nullptr) {
+    HCLOGE("[NAPI]Failed to get object");
+    return nullptr;
+  }
 
-    for (auto& [HDRFormatName, HDRFormat] : STRING_TO_JS_MAP) {
-        napi_value value = nullptr;
-        napi_create_int32(env, static_cast<int32_t>(HDRFormat), &value);
-        napi_set_named_property(env, object, HDRFormatName.c_str(), value);
-    }
-    return object;
+  for (auto &[HDRFormatName, HDRFormat] : STRING_TO_JS_MAP) {
+    napi_value value = nullptr;
+    napi_create_int32(env, static_cast<int32_t>(HDRFormat), &value);
+    napi_set_named_property(env, object, HDRFormatName.c_str(), value);
+  }
+  return object;
 }
-}  // namespace HdrCapability
-}  // namespace OHOS
+} // namespace HdrCapability
+} // namespace OHOS

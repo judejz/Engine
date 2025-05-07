@@ -23,9 +23,9 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetStatsBaseService : public virtual RefBase {
 public:
-    virtual int32_t GetIfaceStatsDetail(const std::string &iface, uint64_t start, uint64_t end,
-                                        NetStatsInfo &info) = 0;
-    virtual int32_t ResetStatsFactory() = 0;
+  virtual int32_t GetIfaceStatsDetail(const std::string &iface, uint64_t start,
+                                      uint64_t end, NetStatsInfo &info) = 0;
+  virtual int32_t ResetStatsFactory() = 0;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

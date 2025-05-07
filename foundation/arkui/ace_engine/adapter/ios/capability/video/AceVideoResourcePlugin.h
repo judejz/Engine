@@ -23,9 +23,10 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface AceVideoResourcePlugin : AceResourcePlugin
-+ (AceVideoResourcePlugin *)createRegister:(NSString *)moudleName abilityInstanceId:(int32_t)abilityInstanceId;
++ (AceVideoResourcePlugin *)createRegister:(NSString *)moudleName
+                         abilityInstanceId:(int32_t)abilityInstanceId;
 - (id)getObject:(NSString *)incId;
-- (int64_t)create:(NSDictionary <NSString *, NSString *> *)param;
+- (int64_t)create:(NSDictionary<NSString *, NSString *> *)param;
 - (BOOL)release:(NSString *)incId;
 - (void)releaseObject;
 @end

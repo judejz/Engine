@@ -25,202 +25,129 @@
 namespace OHOS::Ace {
 
 class FlexItemComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(FlexItemComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(FlexItemComponent, SoleChildComponent);
 
 public:
-    FlexItemComponent(double flexGrow, double flexShrink, double flexBasis)
-        : flexGrow_(flexGrow), flexShrink_(flexShrink), flexBasis_(Dimension(flexBasis)) {}
-    FlexItemComponent(double flexGrow, double flexShrink, const Dimension& flexBasis)
-        : flexGrow_(flexGrow), flexShrink_(flexShrink), flexBasis_(flexBasis) {}
-    FlexItemComponent(double flexGrow, double flexShrink, double flexBasis, const RefPtr<Component>& child)
-        : SoleChildComponent(child), flexGrow_(flexGrow), flexShrink_(flexShrink), flexBasis_(Dimension(flexBasis)) {}
-    FlexItemComponent(double flexGrow, double flexShrink, const Dimension& flexBasis, const RefPtr<Component>& child)
-        : SoleChildComponent(child), flexGrow_(flexGrow), flexShrink_(flexShrink), flexBasis_(flexBasis) {}
-    FlexItemComponent() : FlexItemComponent(0.0, 1.0, -1.0) {}
-    ~FlexItemComponent() override = default;
+  FlexItemComponent(double flexGrow, double flexShrink, double flexBasis)
+      : flexGrow_(flexGrow), flexShrink_(flexShrink),
+        flexBasis_(Dimension(flexBasis)) {}
+  FlexItemComponent(double flexGrow, double flexShrink,
+                    const Dimension &flexBasis)
+      : flexGrow_(flexGrow), flexShrink_(flexShrink), flexBasis_(flexBasis) {}
+  FlexItemComponent(double flexGrow, double flexShrink, double flexBasis,
+                    const RefPtr<Component> &child)
+      : SoleChildComponent(child), flexGrow_(flexGrow), flexShrink_(flexShrink),
+        flexBasis_(Dimension(flexBasis)) {}
+  FlexItemComponent(double flexGrow, double flexShrink,
+                    const Dimension &flexBasis, const RefPtr<Component> &child)
+      : SoleChildComponent(child), flexGrow_(flexGrow), flexShrink_(flexShrink),
+        flexBasis_(flexBasis) {}
+  FlexItemComponent() : FlexItemComponent(0.0, 1.0, -1.0) {}
+  ~FlexItemComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override
-    {
-        return RenderFlexItem::Create();
-    }
+  RefPtr<RenderNode> CreateRenderNode() override {
+    return RenderFlexItem::Create();
+  }
 
-    RefPtr<Element> CreateElement() override
-    {
-        return AceType::MakeRefPtr<FlexItemElement>();
-    }
+  RefPtr<Element> CreateElement() override {
+    return AceType::MakeRefPtr<FlexItemElement>();
+  }
 
-    double GetFlexGrow() const
-    {
-        return flexGrow_;
-    }
+  double GetFlexGrow() const { return flexGrow_; }
 
-    double GetFlexShrink() const
-    {
-        return flexShrink_;
-    }
+  double GetFlexShrink() const { return flexShrink_; }
 
-    const Dimension& GetFlexBasis() const
-    {
-        return flexBasis_;
-    }
+  const Dimension &GetFlexBasis() const { return flexBasis_; }
 
-    void SetFlexGrow(double flexGrow)
-    {
-        flexGrow_ = flexGrow;
-    }
+  void SetFlexGrow(double flexGrow) { flexGrow_ = flexGrow; }
 
-    void SetFlexShrink(double flexShrink)
-    {
-        flexShrink_ = flexShrink;
-    }
+  void SetFlexShrink(double flexShrink) { flexShrink_ = flexShrink; }
 
-    void SetFlexBasis(const Dimension& flexBasis)
-    {
-        flexBasis_ = flexBasis;
-    }
+  void SetFlexBasis(const Dimension &flexBasis) { flexBasis_ = flexBasis; }
 
-    bool GetStretchFlag() const
-    {
-        return canStretch_;
-    }
+  bool GetStretchFlag() const { return canStretch_; }
 
-    void SetStretchFlag(bool canStretch)
-    {
-        canStretch_ = canStretch;
-    }
+  void SetStretchFlag(bool canStretch) { canStretch_ = canStretch; }
 
-    bool MustStretch() const
-    {
-        return mustStretch_;
-    }
+  bool MustStretch() const { return mustStretch_; }
 
-    void SetMustStretch(bool mustStretch)
-    {
-        mustStretch_ = mustStretch;
-    }
+  void SetMustStretch(bool mustStretch) { mustStretch_ = mustStretch; }
 
-    FlexAlign GetAlignSelf() const
-    {
-        return alignSelf_;
-    }
+  FlexAlign GetAlignSelf() const { return alignSelf_; }
 
-    void SetAlignSelf(FlexAlign alignSelf)
-    {
-        alignSelf_ = alignSelf;
-    }
+  void SetAlignSelf(FlexAlign alignSelf) { alignSelf_ = alignSelf; }
 
-    const LayoutParam& GetConstraints() const
-    {
-        return constraints_;
-    }
+  const LayoutParam &GetConstraints() const { return constraints_; }
 
-    void SetConstraints(const LayoutParam& constraints)
-    {
-        constraints_ = constraints;
-    }
+  void SetConstraints(const LayoutParam &constraints) {
+    constraints_ = constraints;
+  }
 
-    const Dimension& GetMinWidth() const
-    {
-        return minWidth_;
-    }
+  const Dimension &GetMinWidth() const { return minWidth_; }
 
-    void SetMinWidth(const Dimension& minWidth)
-    {
-        minWidth_ = minWidth;
-    }
+  void SetMinWidth(const Dimension &minWidth) { minWidth_ = minWidth; }
 
-    const Dimension& GetMinHeight() const
-    {
-        return minHeight_;
-    }
+  const Dimension &GetMinHeight() const { return minHeight_; }
 
-    void SetMinHeight(const Dimension& minHeight)
-    {
-        minHeight_ = minHeight;
-    }
+  void SetMinHeight(const Dimension &minHeight) { minHeight_ = minHeight; }
 
-    const Dimension& GetMaxWidth() const
-    {
-        return maxWidth_;
-    }
+  const Dimension &GetMaxWidth() const { return maxWidth_; }
 
-    void SetMaxWidth(const Dimension& maxWidth)
-    {
-        maxWidth_ = maxWidth;
-    }
+  void SetMaxWidth(const Dimension &maxWidth) { maxWidth_ = maxWidth; }
 
-    const Dimension& GetMaxHeight() const
-    {
-        return maxHeight_;
-    }
+  const Dimension &GetMaxHeight() const { return maxHeight_; }
 
-    void SetMaxHeight(const Dimension& maxHeight)
-    {
-        maxHeight_ = maxHeight;
-    }
+  void SetMaxHeight(const Dimension &maxHeight) { maxHeight_ = maxHeight; }
 
-    bool IsHidden() const
-    {
-        return isHidden_;
-    }
+  bool IsHidden() const { return isHidden_; }
 
-    void SetIsHidden(bool isHidden)
-    {
-        isHidden_ = isHidden;
-    }
+  void SetIsHidden(bool isHidden) { isHidden_ = isHidden; }
 
-    DisplayType GetDisplayType() const
-    {
-        return displayType_;
-    }
+  DisplayType GetDisplayType() const { return displayType_; }
 
-    void SetDisplayType(DisplayType displayType)
-    {
-        displayType_ = displayType;
-    }
-    void SetGridColumnInfoBuilder(const RefPtr<GridColumnInfo::Builder>& gridColumnInfoBuilder)
-    {
-        gridColumnInfoBuilder_ = gridColumnInfoBuilder;
-    }
+  void SetDisplayType(DisplayType displayType) { displayType_ = displayType; }
+  void SetGridColumnInfoBuilder(
+      const RefPtr<GridColumnInfo::Builder> &gridColumnInfoBuilder) {
+    gridColumnInfoBuilder_ = gridColumnInfoBuilder;
+  }
 
-    RefPtr<GridColumnInfo> GetGridColumnInfo()
-    {
-        if (gridColumnInfoBuilder_) {
-            return gridColumnInfoBuilder_->Build();
-        } else {
-            return nullptr;
-        }
+  RefPtr<GridColumnInfo> GetGridColumnInfo() {
+    if (gridColumnInfoBuilder_) {
+      return gridColumnInfoBuilder_->Build();
+    } else {
+      return nullptr;
     }
-    void SetChainStyle(const ChainInfo& chainInfo) {}
+  }
+  void SetChainStyle(const ChainInfo &chainInfo) {}
 
-    void SetAlignRules(const std::map<AlignDirection, AlignRule>& alignRules)
-    {
-        alignRules_ = alignRules;
-    }
+  void SetAlignRules(const std::map<AlignDirection, AlignRule> &alignRules) {
+    alignRules_ = alignRules;
+  }
 
-    const std::map<AlignDirection, AlignRule>& GetAlignRules() const
-    {
-        return alignRules_;
-    }
+  const std::map<AlignDirection, AlignRule> &GetAlignRules() const {
+    return alignRules_;
+  }
 
 private:
-    double flexGrow_ = 0.0;
-    double flexShrink_ = 0.0;
-    Dimension flexBasis_ = 0.0_px;
-    bool canStretch_ = true;   // Set this flag to tell Flex whether this child can be stretched.
-    bool mustStretch_ = false; // Set this flag to tell Flex this child must be as large as Flex.
+  double flexGrow_ = 0.0;
+  double flexShrink_ = 0.0;
+  Dimension flexBasis_ = 0.0_px;
+  bool canStretch_ =
+      true; // Set this flag to tell Flex whether this child can be stretched.
+  bool mustStretch_ =
+      false; // Set this flag to tell Flex this child must be as large as Flex.
 
-    LayoutParam constraints_;
-    Dimension minWidth_ = Dimension();
-    Dimension minHeight_ = Dimension();
-    Dimension maxWidth_ = Dimension(Size::INFINITE_SIZE);
-    Dimension maxHeight_ = Dimension(Size::INFINITE_SIZE);
-    bool isHidden_ = false;
+  LayoutParam constraints_;
+  Dimension minWidth_ = Dimension();
+  Dimension minHeight_ = Dimension();
+  Dimension maxWidth_ = Dimension(Size::INFINITE_SIZE);
+  Dimension maxHeight_ = Dimension(Size::INFINITE_SIZE);
+  bool isHidden_ = false;
 
-    FlexAlign alignSelf_ = FlexAlign::AUTO;
-    RefPtr<GridColumnInfo::Builder> gridColumnInfoBuilder_;
-    DisplayType displayType_ = DisplayType::NO_SETTING;
-    std::map<AlignDirection, AlignRule> alignRules_;
+  FlexAlign alignSelf_ = FlexAlign::AUTO;
+  RefPtr<GridColumnInfo::Builder> gridColumnInfoBuilder_;
+  DisplayType displayType_ = DisplayType::NO_SETTING;
+  std::map<AlignDirection, AlignRule> alignRules_;
 };
 
 } // namespace OHOS::Ace

@@ -24,59 +24,61 @@
 namespace OHOS::Ace::Framework {
 class JSMock {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static bool PreloadWorkerRequireNative(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& global);
-    static bool InitModule(const shared_ptr<JsRuntime>& runtime, shared_ptr<JsValue>& thisObj,
-        const std::string& moduleName);
+  static void JSBind(BindingTarget globalObj);
+  static bool PreloadWorkerRequireNative(const shared_ptr<JsRuntime> &runtime,
+                                         const shared_ptr<JsValue> &global);
+  static bool InitModule(const shared_ptr<JsRuntime> &runtime,
+                         shared_ptr<JsValue> &thisObj,
+                         const std::string &moduleName);
 };
 
 class JSMockBaseNode {
 public:
-    JSMockBaseNode() = default;
-    ~JSMockBaseNode() = default;
+  JSMockBaseNode() = default;
+  ~JSMockBaseNode() = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void ConstructorCallback(const JSCallbackInfo& info) {}
-    static void DestructorCallback(JSMockBaseNode* node) {}
-    void FinishUpdateFunc(const JSCallbackInfo& info) {}
-    void Create(const JSCallbackInfo& info) {}
-    void PostTouchEvent(const JSCallbackInfo& info) {}
-    void UpdateStart(const JSCallbackInfo& info) {}
-    void UpdateEnd(const JSCallbackInfo& info) {}
-    void Dispose(const JSCallbackInfo& info) {}
+  static void JSBind(BindingTarget globalObj);
+  static void ConstructorCallback(const JSCallbackInfo &info) {}
+  static void DestructorCallback(JSMockBaseNode *node) {}
+  void FinishUpdateFunc(const JSCallbackInfo &info) {}
+  void Create(const JSCallbackInfo &info) {}
+  void PostTouchEvent(const JSCallbackInfo &info) {}
+  void UpdateStart(const JSCallbackInfo &info) {}
+  void UpdateEnd(const JSCallbackInfo &info) {}
+  void Dispose(const JSCallbackInfo &info) {}
 };
 
 class JSMockViewPU {
 public:
-    JSMockViewPU() = default;
-    ~JSMockViewPU() = default;
+  JSMockViewPU() = default;
+  ~JSMockViewPU() = default;
 
-    static void JSBind(BindingTarget globalObj, std::string name);
-    void Id(const JSCallbackInfo& info) {}
-    void UpdateStateVars(const JSCallbackInfo& info) {}
-    void AboutToReuseInternal(const JSCallbackInfo& info) {}
-    void AboutToRecycleInternal(const JSCallbackInfo& info) {}
-    void UpdateDirtyElements(const JSCallbackInfo& info) {}
+  static void JSBind(BindingTarget globalObj, std::string name);
+  void Id(const JSCallbackInfo &info) {}
+  void UpdateStateVars(const JSCallbackInfo &info) {}
+  void AboutToReuseInternal(const JSCallbackInfo &info) {}
+  void AboutToRecycleInternal(const JSCallbackInfo &info) {}
+  void UpdateDirtyElements(const JSCallbackInfo &info) {}
 };
 
 class JSMockScopeUtil {
 public:
-    JSMockScopeUtil() = default;
-    ~JSMockScopeUtil() = default;
+  JSMockScopeUtil() = default;
+  ~JSMockScopeUtil() = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void SyncInstanceId(const JSCallbackInfo& info) {}
-    static void RestoreInstanceId(const JSCallbackInfo& info) {}
+  static void JSBind(BindingTarget globalObj);
+  static void SyncInstanceId(const JSCallbackInfo &info) {}
+  static void RestoreInstanceId(const JSCallbackInfo &info) {}
 };
 
 class MockCustomDialogController {
 public:
-    MockCustomDialogController() = default;
-    ~MockCustomDialogController() = default;
+  MockCustomDialogController() = default;
+  ~MockCustomDialogController() = default;
 
-    static void JSBind(BindingTarget globalObj);
-    void Open(const JSCallbackInfo& info) {}
-    void Close(const JSCallbackInfo& info) {}
+  static void JSBind(BindingTarget globalObj);
+  void Open(const JSCallbackInfo &info) {}
+  void Close(const JSCallbackInfo &info) {}
 };
 
 } // namespace OHOS::Ace::Framework

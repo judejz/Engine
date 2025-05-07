@@ -29,36 +29,36 @@ constexpr int32_t DEFAULT_CANVAS_SIZE = 100;
 constexpr NodeId DEFAULT_ID = 0xFFFF;
 class RSDmaBufferSurfaceRenderNodeDrawableTest : public testing::Test {
 public:
-    std::shared_ptr<RSSurfaceRenderNode> renderNode_;
-    std::shared_ptr<RSSurfaceRenderNodeDrawable> surfaceDrawable_;
-    std::shared_ptr<RSPaintFilterCanvas> canvas_;
-    std::shared_ptr<Drawing::Canvas> drawingCanvas_;
+  std::shared_ptr<RSSurfaceRenderNode> renderNode_;
+  std::shared_ptr<RSSurfaceRenderNodeDrawable> surfaceDrawable_;
+  std::shared_ptr<RSPaintFilterCanvas> canvas_;
+  std::shared_ptr<Drawing::Canvas> drawingCanvas_;
 
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSDmaBufferSurfaceRenderNodeDrawableTest::SetUpTestCase() {}
 void RSDmaBufferSurfaceRenderNodeDrawableTest::TearDownTestCase() {}
-void RSDmaBufferSurfaceRenderNodeDrawableTest::SetUp()
-{
-    renderNode_ = std::make_shared<RSSurfaceRenderNode>(DEFAULT_ID);
-    if (!renderNode_) {
-        RS_LOGE("RSSurfaceRenderNodeDrawableTest: failed to create surface node.");
-        return;
-    }
-    surfaceDrawable_ = std::static_pointer_cast<RSSurfaceRenderNodeDrawable>(
-        DrawableV2::RSRenderNodeDrawableAdapter::OnGenerate(renderNode_));
-    if (!surfaceDrawable_ || !surfaceDrawable_->renderParams_) {
-        RS_LOGE("RSSurfaceRenderNodeDrawableTest: failed to init render params.");
-        return;
-    }
-    drawingCanvas_ = std::make_unique<Drawing::Canvas>(DEFAULT_CANVAS_SIZE, DEFAULT_CANVAS_SIZE);
-    if (drawingCanvas_) {
-        canvas_ = std::make_shared<RSPaintFilterCanvas>(drawingCanvas_.get());
-    }
+void RSDmaBufferSurfaceRenderNodeDrawableTest::SetUp() {
+  renderNode_ = std::make_shared<RSSurfaceRenderNode>(DEFAULT_ID);
+  if (!renderNode_) {
+    RS_LOGE("RSSurfaceRenderNodeDrawableTest: failed to create surface node.");
+    return;
+  }
+  surfaceDrawable_ = std::static_pointer_cast<RSSurfaceRenderNodeDrawable>(
+      DrawableV2::RSRenderNodeDrawableAdapter::OnGenerate(renderNode_));
+  if (!surfaceDrawable_ || !surfaceDrawable_->renderParams_) {
+    RS_LOGE("RSSurfaceRenderNodeDrawableTest: failed to init render params.");
+    return;
+  }
+  drawingCanvas_ = std::make_unique<Drawing::Canvas>(DEFAULT_CANVAS_SIZE,
+                                                     DEFAULT_CANVAS_SIZE);
+  if (drawingCanvas_) {
+    canvas_ = std::make_shared<RSPaintFilterCanvas>(drawingCanvas_.get());
+  }
 }
 void RSDmaBufferSurfaceRenderNodeDrawableTest::TearDown() {}
 
@@ -68,11 +68,11 @@ void RSDmaBufferSurfaceRenderNodeDrawableTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issueIAH6OI
  */
-HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, UseDmaBufferTest, TestSize.Level1)
-{
-    ASSERT_NE(surfaceDrawable_, nullptr);
-    bool result = surfaceDrawable_->UseDmaBuffer();
-    ASSERT_FALSE(result);
+HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, UseDmaBufferTest,
+         TestSize.Level1) {
+  ASSERT_NE(surfaceDrawable_, nullptr);
+  bool result = surfaceDrawable_->UseDmaBuffer();
+  ASSERT_FALSE(result);
 }
 
 /**
@@ -81,11 +81,11 @@ HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, UseDmaBufferTest, TestSize.Le
  * @tc.type: FUNC
  * @tc.require: issueIAH6OI
  */
-HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, GetFrameBufferRequestConfigTest, TestSize.Level1)
-{
-    ASSERT_NE(surfaceDrawable_, nullptr);
-    BufferRequestConfig config = surfaceDrawable_->GetFrameBufferRequestConfig();
-    ASSERT_FALSE(config.timeout);
+HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest,
+         GetFrameBufferRequestConfigTest, TestSize.Level1) {
+  ASSERT_NE(surfaceDrawable_, nullptr);
+  BufferRequestConfig config = surfaceDrawable_->GetFrameBufferRequestConfig();
+  ASSERT_FALSE(config.timeout);
 }
 
 /**
@@ -94,19 +94,20 @@ HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, GetFrameBufferRequestConfigTe
  * @tc.type: FUNC
  * @tc.require: issueIAH6OI
  */
-HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, RequestFrameTest, TestSize.Level1)
-{
-    ASSERT_NE(surfaceDrawable_, nullptr);
-    RenderContext* renderContext = nullptr;
-    std::shared_ptr<Drawing::GPUContext> skContext = std::make_shared<Drawing::GPUContext>();
-    auto result = surfaceDrawable_->RequestFrame(renderContext, skContext);
-    ASSERT_FALSE(result);
+HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, RequestFrameTest,
+         TestSize.Level1) {
+  ASSERT_NE(surfaceDrawable_, nullptr);
+  RenderContext *renderContext = nullptr;
+  std::shared_ptr<Drawing::GPUContext> skContext =
+      std::make_shared<Drawing::GPUContext>();
+  auto result = surfaceDrawable_->RequestFrame(renderContext, skContext);
+  ASSERT_FALSE(result);
 
-    surfaceDrawable_->CreateSurface();
-    ASSERT_TRUE(surfaceDrawable_->surfaceHandlerUiFirst_->GetConsumer());
-    ASSERT_TRUE(surfaceDrawable_->surface_);
-    result = surfaceDrawable_->RequestFrame(renderContext, skContext);
-    ASSERT_FALSE(result);
+  surfaceDrawable_->CreateSurface();
+  ASSERT_TRUE(surfaceDrawable_->surfaceHandlerUiFirst_->GetConsumer());
+  ASSERT_TRUE(surfaceDrawable_->surface_);
+  result = surfaceDrawable_->RequestFrame(renderContext, skContext);
+  ASSERT_FALSE(result);
 }
 
 /**
@@ -115,23 +116,23 @@ HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, RequestFrameTest, TestSize.Le
  * @tc.type: FUNC
  * @tc.require: issueIAH6OI
  */
-HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, CreateSurfaceTest, TestSize.Level1)
-{
-    ASSERT_NE(surfaceDrawable_, nullptr);
-    ASSERT_FALSE(surfaceDrawable_->surfaceHandlerUiFirst_->GetConsumer());
-    ASSERT_FALSE(surfaceDrawable_->surface_);
-    bool result = surfaceDrawable_->CreateSurface();
-    ASSERT_TRUE(result);
-    ASSERT_TRUE(surfaceDrawable_->surfaceHandlerUiFirst_->GetConsumer());
-    ASSERT_TRUE(surfaceDrawable_->surface_);
+HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, CreateSurfaceTest,
+         TestSize.Level1) {
+  ASSERT_NE(surfaceDrawable_, nullptr);
+  ASSERT_FALSE(surfaceDrawable_->surfaceHandlerUiFirst_->GetConsumer());
+  ASSERT_FALSE(surfaceDrawable_->surface_);
+  bool result = surfaceDrawable_->CreateSurface();
+  ASSERT_TRUE(result);
+  ASSERT_TRUE(surfaceDrawable_->surfaceHandlerUiFirst_->GetConsumer());
+  ASSERT_TRUE(surfaceDrawable_->surface_);
 
-    surfaceDrawable_->surface_ = nullptr;
-    result = surfaceDrawable_->CreateSurface();
-    ASSERT_TRUE(result);
-    ASSERT_TRUE(surfaceDrawable_->surfaceHandlerUiFirst_->GetConsumer());
-    ASSERT_TRUE(surfaceDrawable_->surface_);
-    result = surfaceDrawable_->CreateSurface();
-    ASSERT_TRUE(result);
+  surfaceDrawable_->surface_ = nullptr;
+  result = surfaceDrawable_->CreateSurface();
+  ASSERT_TRUE(result);
+  ASSERT_TRUE(surfaceDrawable_->surfaceHandlerUiFirst_->GetConsumer());
+  ASSERT_TRUE(surfaceDrawable_->surface_);
+  result = surfaceDrawable_->CreateSurface();
+  ASSERT_TRUE(result);
 }
 
 /**
@@ -140,29 +141,34 @@ HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, CreateSurfaceTest, TestSize.L
  * @tc.type: FUNC
  * @tc.require: issueIAH6OI
  */
-HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, DrawUIFirstCacheWithDmaTest, TestSize.Level1)
-{
-    ASSERT_NE(surfaceDrawable_, nullptr);
-    auto surfaceParams = static_cast<RSSurfaceRenderParams*>(surfaceDrawable_->renderParams_.get());
-    ASSERT_NE(surfaceParams, nullptr);
-    bool result = surfaceDrawable_->DrawUIFirstCacheWithDma(*canvas_, *surfaceParams);
-    ASSERT_FALSE(result);
+HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, DrawUIFirstCacheWithDmaTest,
+         TestSize.Level1) {
+  ASSERT_NE(surfaceDrawable_, nullptr);
+  auto surfaceParams = static_cast<RSSurfaceRenderParams *>(
+      surfaceDrawable_->renderParams_.get());
+  ASSERT_NE(surfaceParams, nullptr);
+  bool result =
+      surfaceDrawable_->DrawUIFirstCacheWithDma(*canvas_, *surfaceParams);
+  ASSERT_FALSE(result);
 
-    surfaceDrawable_->surfaceHandlerUiFirst_->bufferAvailableCount_ = DEFAULT_CANVAS_SIZE;
-    result = surfaceDrawable_->DrawUIFirstCacheWithDma(*canvas_, *surfaceParams);
-    ASSERT_FALSE(result);
-    surfaceDrawable_->surfaceHandlerUiFirst_->buffer_.buffer = OHOS::SurfaceBuffer::Create();
-    result = surfaceDrawable_->DrawUIFirstCacheWithDma(*canvas_, *surfaceParams);
-    ASSERT_FALSE(result);
+  surfaceDrawable_->surfaceHandlerUiFirst_->bufferAvailableCount_ =
+      DEFAULT_CANVAS_SIZE;
+  result = surfaceDrawable_->DrawUIFirstCacheWithDma(*canvas_, *surfaceParams);
+  ASSERT_FALSE(result);
+  surfaceDrawable_->surfaceHandlerUiFirst_->buffer_.buffer =
+      OHOS::SurfaceBuffer::Create();
+  result = surfaceDrawable_->DrawUIFirstCacheWithDma(*canvas_, *surfaceParams);
+  ASSERT_FALSE(result);
 
-    surfaceDrawable_->surfaceHandlerUiFirst_->bufferAvailableCount_ = 0;
-    RSUniRenderThread::Instance().uniRenderEngine_ = std::make_shared<RSUniRenderEngine>();
-    result = surfaceDrawable_->DrawUIFirstCacheWithDma(*canvas_, *surfaceParams);
-    ASSERT_TRUE(result);
-    RSUniRenderThread::Instance().uniRenderEngine_ = nullptr;
-    surfaceParams->isHardwareEnabled_ = true;
-    result = surfaceDrawable_->DrawUIFirstCacheWithDma(*canvas_, *surfaceParams);
-    ASSERT_TRUE(result);
+  surfaceDrawable_->surfaceHandlerUiFirst_->bufferAvailableCount_ = 0;
+  RSUniRenderThread::Instance().uniRenderEngine_ =
+      std::make_shared<RSUniRenderEngine>();
+  result = surfaceDrawable_->DrawUIFirstCacheWithDma(*canvas_, *surfaceParams);
+  ASSERT_TRUE(result);
+  RSUniRenderThread::Instance().uniRenderEngine_ = nullptr;
+  surfaceParams->isHardwareEnabled_ = true;
+  result = surfaceDrawable_->DrawUIFirstCacheWithDma(*canvas_, *surfaceParams);
+  ASSERT_TRUE(result);
 }
 
 /**
@@ -171,14 +177,16 @@ HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, DrawUIFirstCacheWithDmaTest, 
  * @tc.type: FUNC
  * @tc.require: issueIAH6OI
  */
-HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, DrawDmaBufferWithGPUTest, TestSize.Level1)
-{
-    ASSERT_NE(surfaceDrawable_, nullptr);
-    surfaceDrawable_->surfaceHandlerUiFirst_->buffer_.buffer = OHOS::SurfaceBuffer::Create();
-    RSUniRenderThread::Instance().uniRenderEngine_ = std::make_shared<RSUniRenderEngine>();
-    surfaceDrawable_->DrawDmaBufferWithGPU(*canvas_);
-    ASSERT_TRUE(surfaceDrawable_->surfaceHandlerUiFirst_->GetBuffer());
-    RSUniRenderThread::Instance().uniRenderEngine_ = nullptr;
+HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, DrawDmaBufferWithGPUTest,
+         TestSize.Level1) {
+  ASSERT_NE(surfaceDrawable_, nullptr);
+  surfaceDrawable_->surfaceHandlerUiFirst_->buffer_.buffer =
+      OHOS::SurfaceBuffer::Create();
+  RSUniRenderThread::Instance().uniRenderEngine_ =
+      std::make_shared<RSUniRenderEngine>();
+  surfaceDrawable_->DrawDmaBufferWithGPU(*canvas_);
+  ASSERT_TRUE(surfaceDrawable_->surfaceHandlerUiFirst_->GetBuffer());
+  RSUniRenderThread::Instance().uniRenderEngine_ = nullptr;
 }
 
 /**
@@ -187,15 +195,15 @@ HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, DrawDmaBufferWithGPUTest, Tes
  * @tc.type: FUNC
  * @tc.require: issueIAH6OI
  */
-HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, ClipRoundRectTest, TestSize.Level1)
-{
-    ASSERT_NE(surfaceDrawable_, nullptr);
-    ASSERT_NE(drawingCanvas_, nullptr);
-    ASSERT_FALSE(!surfaceDrawable_->uifirstRenderParams_);
-    surfaceDrawable_->ClipRoundRect(*drawingCanvas_);
-    surfaceDrawable_->uifirstRenderParams_ = nullptr;
-    surfaceDrawable_->ClipRoundRect(*drawingCanvas_);
-    ASSERT_TRUE(!surfaceDrawable_->uifirstRenderParams_);
+HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, ClipRoundRectTest,
+         TestSize.Level1) {
+  ASSERT_NE(surfaceDrawable_, nullptr);
+  ASSERT_NE(drawingCanvas_, nullptr);
+  ASSERT_FALSE(!surfaceDrawable_->uifirstRenderParams_);
+  surfaceDrawable_->ClipRoundRect(*drawingCanvas_);
+  surfaceDrawable_->uifirstRenderParams_ = nullptr;
+  surfaceDrawable_->ClipRoundRect(*drawingCanvas_);
+  ASSERT_TRUE(!surfaceDrawable_->uifirstRenderParams_);
 }
 
 /**
@@ -204,15 +212,15 @@ HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, ClipRoundRectTest, TestSize.L
  * @tc.type: FUNC
  * @tc.require: issueIAH6OI
  */
-HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, ClearBufferQueueTest, TestSize.Level1)
-{
-    ASSERT_NE(surfaceDrawable_, nullptr);
-    surfaceDrawable_->ClearBufferQueue();
-    surfaceDrawable_->CreateSurface();
-    ASSERT_TRUE(surfaceDrawable_->surfaceHandlerUiFirst_->GetConsumer());
-    ASSERT_TRUE(surfaceDrawable_->surface_);
-    surfaceDrawable_->ClearBufferQueue();
-    ASSERT_FALSE(surfaceDrawable_->surfaceHandlerUiFirst_->GetConsumer());
-    ASSERT_FALSE(surfaceDrawable_->surface_);
+HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, ClearBufferQueueTest,
+         TestSize.Level1) {
+  ASSERT_NE(surfaceDrawable_, nullptr);
+  surfaceDrawable_->ClearBufferQueue();
+  surfaceDrawable_->CreateSurface();
+  ASSERT_TRUE(surfaceDrawable_->surfaceHandlerUiFirst_->GetConsumer());
+  ASSERT_TRUE(surfaceDrawable_->surface_);
+  surfaceDrawable_->ClearBufferQueue();
+  ASSERT_FALSE(surfaceDrawable_->surfaceHandlerUiFirst_->GetConsumer());
+  ASSERT_FALSE(surfaceDrawable_->surface_);
 }
-}
+} // namespace OHOS::Rosen

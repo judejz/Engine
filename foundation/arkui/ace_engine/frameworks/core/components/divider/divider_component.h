@@ -23,61 +23,38 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT DividerComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(DividerComponent, RenderComponent);
+  DECLARE_ACE_TYPE(DividerComponent, RenderComponent);
 
 public:
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    RefPtr<Element> CreateElement() override
-    {
-        return AceType::MakeRefPtr<DividerElement>();
-    }
+  RefPtr<Element> CreateElement() override {
+    return AceType::MakeRefPtr<DividerElement>();
+  }
 
-    const Color& GetDividerColor() const
-    {
-        return dividerColor_;
-    }
+  const Color &GetDividerColor() const { return dividerColor_; }
 
-    bool IsVertical() const
-    {
-        return vertical_;
-    }
+  bool IsVertical() const { return vertical_; }
 
-    void SetDividerColor(const Color& color)
-    {
-        dividerColor_ = color;
-    }
+  void SetDividerColor(const Color &color) { dividerColor_ = color; }
 
-    void SetVertical(bool vertical)
-    {
-        vertical_ = vertical;
-    }
+  void SetVertical(bool vertical) { vertical_ = vertical; }
 
-    const Dimension& GetStrokeWidth() const
-    {
-        return strokeWidth_;
-    }
+  const Dimension &GetStrokeWidth() const { return strokeWidth_; }
 
-    void SetStrokeWidth(const Dimension& strokeWidth)
-    {
-        strokeWidth_ = strokeWidth;
-    }
+  void SetStrokeWidth(const Dimension &strokeWidth) {
+    strokeWidth_ = strokeWidth;
+  }
 
-    LineCap GetLineCap() const
-    {
-        return lineCap_;
-    }
+  LineCap GetLineCap() const { return lineCap_; }
 
-    void SetLineCap(LineCap lineCap)
-    {
-        lineCap_ = lineCap;
-    }
+  void SetLineCap(LineCap lineCap) { lineCap_ = lineCap; }
 
 private:
-    Color dividerColor_;
-    bool vertical_ = false;
-    LineCap lineCap_ = LineCap::BUTT;
-    Dimension strokeWidth_ = Dimension(1.0);
+  Color dividerColor_;
+  bool vertical_ = false;
+  LineCap lineCap_ = LineCap::BUTT;
+  Dimension strokeWidth_ = Dimension(1.0);
 };
 
 } // namespace OHOS::Ace

@@ -23,20 +23,20 @@
 namespace OHOS::Ace {
 
 class PanelElement : public ComposedElement {
-    DECLARE_ACE_TYPE(PanelElement, ComposedElement);
+  DECLARE_ACE_TYPE(PanelElement, ComposedElement);
 
 public:
-    explicit PanelElement(const ComposeId& id) : ComposedElement(id) {}
-    ~PanelElement() override = default;
+  explicit PanelElement(const ComposeId &id) : ComposedElement(id) {}
+  ~PanelElement() override = default;
 
-    void PerformBuild() override;
+  void PerformBuild() override;
 
 private:
-    void ShowPanel();
-    void ClosePanel();
+  void ShowPanel();
+  void ClosePanel();
 
-    RefPtr<PanelComponent> panel_;
-    WeakPtr<Animator> animator_;
+  RefPtr<PanelComponent> panel_;
+  WeakPtr<Animator> animator_;
 };
 
 } // namespace OHOS::Ace

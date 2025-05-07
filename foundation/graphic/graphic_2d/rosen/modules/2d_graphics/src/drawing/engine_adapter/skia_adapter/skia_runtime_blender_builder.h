@@ -25,23 +25,20 @@ namespace Rosen {
 namespace Drawing {
 class SkiaRuntimeBlenderBuilder : public RuntimeBlenderBuilderImpl {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
 
-    SkiaRuntimeBlenderBuilder() noexcept = default;
-    explicit SkiaRuntimeBlenderBuilder(std::shared_ptr<RuntimeEffect>) noexcept;
-    ~SkiaRuntimeBlenderBuilder() override {};
+  SkiaRuntimeBlenderBuilder() noexcept = default;
+  explicit SkiaRuntimeBlenderBuilder(std::shared_ptr<RuntimeEffect>) noexcept;
+  ~SkiaRuntimeBlenderBuilder() override{};
 
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
-    }
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
 
-    std::shared_ptr<Blender> MakeBlender() override;
+  std::shared_ptr<Blender> MakeBlender() override;
 
-    void SetUniform(const std::string& name, float val) override;
+  void SetUniform(const std::string &name, float val) override;
 
 private:
-    std::shared_ptr<SkRuntimeBlendBuilder> skRuntimeBlendBuilder_ = nullptr;
+  std::shared_ptr<SkRuntimeBlendBuilder> skRuntimeBlendBuilder_ = nullptr;
 };
 } // namespace Drawing
 } // namespace Rosen

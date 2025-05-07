@@ -37,24 +37,23 @@ using namespace OHOS::AppExecFwk;
 using DataPlatformFinish = std::function<void()>;
 class DataPlatformEventCallback final : public Platform::PlatformEventCallback {
 public:
-    explicit DataPlatformEventCallback(DataPlatformFinish onFinish) : onFinish_(onFinish) {}
+  explicit DataPlatformEventCallback(DataPlatformFinish onFinish)
+      : onFinish_(onFinish) {}
 
-    ~DataPlatformEventCallback() override = default;
+  ~DataPlatformEventCallback() override = default;
 
-    void OnFinish() const override
-    {
-        LOGI("DataPlatformEventCallback OnFinish");
-        CHECK_NULL_VOID(onFinish_);
-        onFinish_();
-    }
+  void OnFinish() const override {
+    LOGI("DataPlatformEventCallback OnFinish");
+    CHECK_NULL_VOID(onFinish_);
+    onFinish_();
+  }
 
-    void OnStatusBarBgColorChanged(uint32_t color) override
-    {
-        LOGI("DataPlatformEventCallback OnStatusBarBgColorChanged");
-    }
+  void OnStatusBarBgColorChanged(uint32_t color) override {
+    LOGI("DataPlatformEventCallback OnStatusBarBgColorChanged");
+  }
 
 private:
-    DataPlatformFinish onFinish_;
+  DataPlatformFinish onFinish_;
 };
 
 const std::string AceDataAbility::START_PARAMS_KEY = "__startParams";
@@ -62,158 +61,162 @@ const std::string AceDataAbility::URI = "url";
 
 REGISTER_AA(AceDataAbility)
 
-AceDataAbility::AceDataAbility()
-{
-    abilityId_ = Container::GenerateId<PA_DATA_CONTAINER>();
+AceDataAbility::AceDataAbility() {
+  abilityId_ = Container::GenerateId<PA_DATA_CONTAINER>();
 }
 
-void AceDataAbility::OnStart(const OHOS::AAFwk::Want& want, sptr<AAFwk::SessionInfo> sessionInfo)
-{
-    Ability::OnStart(want, sessionInfo);
-    LOGI("AceDataAbility OnStart called");
+void AceDataAbility::OnStart(const OHOS::AAFwk::Want &want,
+                             sptr<AAFwk::SessionInfo> sessionInfo) {
+  Ability::OnStart(want, sessionInfo);
+  LOGI("AceDataAbility OnStart called");
 
-    // get url
-    std::string parsedUrl;
-    if (want.HasParameter(URI)) {
-        parsedUrl = want.GetStringParam(URI);
-    } else {
-        parsedUrl = "data.js";
+  // get url
+  std::string parsedUrl;
+  if (want.HasParameter(URI)) {
+    parsedUrl = want.GetStringParam(URI);
+  } else {
+    parsedUrl = "data.js";
+  }
+
+  // get asset
+  auto packagePathStr = GetBundleCodePath();
+  auto moduleInfo = GetHapModuleInfo();
+  CHECK_NULL_VOID(moduleInfo);
+  packagePathStr += "/" + moduleInfo->package + "/";
+  std::shared_ptr<AbilityInfo> abilityInfo = GetAbilityInfo();
+
+  // init data ability
+  BackendType backendType = BackendType::DATA;
+  SrcLanguage srcLanguage = SrcLanguage::ETS;
+  if (abilityInfo != nullptr && !abilityInfo->srcLanguage.empty()) {
+    if (abilityInfo->srcLanguage == "js") {
+      srcLanguage = SrcLanguage::JS;
     }
+  }
 
-    // get asset
-    auto packagePathStr = GetBundleCodePath();
-    auto moduleInfo = GetHapModuleInfo();
-    CHECK_NULL_VOID(moduleInfo);
-    packagePathStr += "/" + moduleInfo->package + "/";
-    std::shared_ptr<AbilityInfo> abilityInfo = GetAbilityInfo();
+  std::shared_ptr<Platform::WorkerPath> workerPath =
+      std::make_shared<Platform::WorkerPath>();
+  workerPath->packagePathStr = packagePathStr;
+  std::vector<std::string> assetBasePathStr;
 
-    // init data ability
-    BackendType backendType = BackendType::DATA;
-    SrcLanguage srcLanguage = SrcLanguage::ETS;
-    if (abilityInfo != nullptr && !abilityInfo->srcLanguage.empty()) {
-        if (abilityInfo->srcLanguage == "js") {
-            srcLanguage = SrcLanguage::JS;
-        }
-    }
+  AceEngine::InitJsDumpHeadSignal();
+  if (abilityInfo != nullptr && !abilityInfo->srcPath.empty()) {
+    assetBasePathStr = {"assets/js/" + abilityInfo->srcPath + "/",
+                        std::string("assets/js/")};
+  } else {
+    assetBasePathStr = {std::string("assets/js/default/"),
+                        std::string("assets/js/share/")};
+  }
+  workerPath->assetBasePathStr = assetBasePathStr;
 
-    std::shared_ptr<Platform::WorkerPath> workerPath = std::make_shared<Platform::WorkerPath>();
-    workerPath->packagePathStr = packagePathStr;
-    std::vector<std::string> assetBasePathStr;
+  Platform::PaContainerOptions options;
+  options.type = backendType;
+  options.language = srcLanguage;
+  options.hapPath = moduleInfo->hapPath;
+  options.workerPath = workerPath;
 
-    AceEngine::InitJsDumpHeadSignal();
-    if (abilityInfo != nullptr && !abilityInfo->srcPath.empty()) {
-        assetBasePathStr = { "assets/js/" + abilityInfo->srcPath + "/", std::string("assets/js/") };
-    } else {
-        assetBasePathStr = { std::string("assets/js/default/"), std::string("assets/js/share/") };
-    }
-    workerPath->assetBasePathStr = assetBasePathStr;
+  Platform::PaContainer::CreateContainer(
+      abilityId_, this, options,
+      std::make_unique<DataPlatformEventCallback>(
+          [this]() { TerminateAbility(); }));
+  Platform::PaContainer::AddAssetPath(abilityId_, packagePathStr,
+                                      moduleInfo->hapPath, assetBasePathStr);
 
-    Platform::PaContainerOptions options;
-    options.type = backendType;
-    options.language = srcLanguage;
-    options.hapPath = moduleInfo->hapPath;
-    options.workerPath = workerPath;
-
-    Platform::PaContainer::CreateContainer(abilityId_, this, options,
-        std::make_unique<DataPlatformEventCallback>([this]() { TerminateAbility(); }));
-    Platform::PaContainer::AddAssetPath(abilityId_, packagePathStr, moduleInfo->hapPath, assetBasePathStr);
-
-    // run data ability
-    Platform::PaContainer::RunPa(abilityId_, parsedUrl, want);
+  // run data ability
+  Platform::PaContainer::RunPa(abilityId_, parsedUrl, want);
 }
 
-void AceDataAbility::OnStop()
-{
-    LOGI("AceDataAbility OnStop called");
-    Ability::OnStop();
-    Platform::PaContainer::DestroyContainer(abilityId_);
+void AceDataAbility::OnStop() {
+  LOGI("AceDataAbility OnStop called");
+  Ability::OnStop();
+  Platform::PaContainer::DestroyContainer(abilityId_);
 }
 
-int32_t AceDataAbility::Insert(const Uri& uri, const NativeRdb::ValuesBucket& value)
-{
-    LOGI("AceDataAbility Insert called");
-    int32_t ret = Platform::PaContainer::Insert(abilityId_, uri, value);
-    return ret;
+int32_t AceDataAbility::Insert(const Uri &uri,
+                               const NativeRdb::ValuesBucket &value) {
+  LOGI("AceDataAbility Insert called");
+  int32_t ret = Platform::PaContainer::Insert(abilityId_, uri, value);
+  return ret;
 }
 
-std::shared_ptr<NativeRdb::AbsSharedResultSet> AceDataAbility::Query(
-    const Uri& uri, const std::vector<std::string>& columns,
-    const NativeRdb::DataAbilityPredicates& predicates)
-{
-    LOGI("AceDataAbility Query called");
-    auto resultSet = Platform::PaContainer::Query(abilityId_, uri, columns, predicates);
-    return resultSet;
+std::shared_ptr<NativeRdb::AbsSharedResultSet>
+AceDataAbility::Query(const Uri &uri, const std::vector<std::string> &columns,
+                      const NativeRdb::DataAbilityPredicates &predicates) {
+  LOGI("AceDataAbility Query called");
+  auto resultSet =
+      Platform::PaContainer::Query(abilityId_, uri, columns, predicates);
+  return resultSet;
 }
 
-int32_t AceDataAbility::Update(const Uri& uri, const NativeRdb::ValuesBucket& value,
-    const NativeRdb::DataAbilityPredicates& predicates)
-{
-    LOGI("AceDataAbility Update called");
-    int32_t ret = Platform::PaContainer::Update(abilityId_, uri, value, predicates);
-    return ret;
+int32_t
+AceDataAbility::Update(const Uri &uri, const NativeRdb::ValuesBucket &value,
+                       const NativeRdb::DataAbilityPredicates &predicates) {
+  LOGI("AceDataAbility Update called");
+  int32_t ret =
+      Platform::PaContainer::Update(abilityId_, uri, value, predicates);
+  return ret;
 }
 
-int32_t AceDataAbility::Delete(const Uri& uri, const NativeRdb::DataAbilityPredicates& predicates)
-{
-    LOGI("AceDataAbility Delete called");
-    int32_t ret = Platform::PaContainer::Delete(abilityId_, uri, predicates);
-    return ret;
+int32_t
+AceDataAbility::Delete(const Uri &uri,
+                       const NativeRdb::DataAbilityPredicates &predicates) {
+  LOGI("AceDataAbility Delete called");
+  int32_t ret = Platform::PaContainer::Delete(abilityId_, uri, predicates);
+  return ret;
 }
 
-int32_t AceDataAbility::BatchInsert(const Uri& uri, const std::vector<NativeRdb::ValuesBucket>& values)
-{
-    LOGI("AceDataAbility BatchInsert called");
-    int32_t ret = Platform::PaContainer::BatchInsert(abilityId_, uri, values);
-    return ret;
+int32_t AceDataAbility::BatchInsert(
+    const Uri &uri, const std::vector<NativeRdb::ValuesBucket> &values) {
+  LOGI("AceDataAbility BatchInsert called");
+  int32_t ret = Platform::PaContainer::BatchInsert(abilityId_, uri, values);
+  return ret;
 }
 
-std::string AceDataAbility::GetType(const Uri& uri)
-{
-    LOGI("AceDataAbility GetType called");
-    std::string ret = Platform::PaContainer::GetType(abilityId_, uri);
-    return ret;
+std::string AceDataAbility::GetType(const Uri &uri) {
+  LOGI("AceDataAbility GetType called");
+  std::string ret = Platform::PaContainer::GetType(abilityId_, uri);
+  return ret;
 }
 
-std::vector<std::string> AceDataAbility::GetFileTypes(const Uri& uri, const std::string& mimeTypeFilter)
-{
-    LOGI("AceDataAbility GetFileTypes called");
-    std::vector<std::string> ret = Platform::PaContainer::GetFileTypes(abilityId_, uri, mimeTypeFilter);
-    return ret;
+std::vector<std::string>
+AceDataAbility::GetFileTypes(const Uri &uri,
+                             const std::string &mimeTypeFilter) {
+  LOGI("AceDataAbility GetFileTypes called");
+  std::vector<std::string> ret =
+      Platform::PaContainer::GetFileTypes(abilityId_, uri, mimeTypeFilter);
+  return ret;
 }
 
-int32_t AceDataAbility::OpenFile(const Uri& uri, const std::string& mode)
-{
-    LOGI("AceDataAbility OpenFile called");
-    int32_t ret = Platform::PaContainer::OpenFile(abilityId_, uri, mode);
-    return ret;
+int32_t AceDataAbility::OpenFile(const Uri &uri, const std::string &mode) {
+  LOGI("AceDataAbility OpenFile called");
+  int32_t ret = Platform::PaContainer::OpenFile(abilityId_, uri, mode);
+  return ret;
 }
 
-int32_t AceDataAbility::OpenRawFile(const Uri& uri, const std::string& mode)
-{
-    LOGI("AceDataAbility OpenRawFile called");
-    int32_t ret = Platform::PaContainer::OpenRawFile(abilityId_, uri, mode);
-    return ret;
+int32_t AceDataAbility::OpenRawFile(const Uri &uri, const std::string &mode) {
+  LOGI("AceDataAbility OpenRawFile called");
+  int32_t ret = Platform::PaContainer::OpenRawFile(abilityId_, uri, mode);
+  return ret;
 }
 
-Uri AceDataAbility::NormalizeUri(const Uri& uri)
-{
-    LOGI("AceDataAbility NormalizeUri called");
-    Uri ret = Platform::PaContainer::NormalizeUri(abilityId_, uri);
-    return ret;
+Uri AceDataAbility::NormalizeUri(const Uri &uri) {
+  LOGI("AceDataAbility NormalizeUri called");
+  Uri ret = Platform::PaContainer::NormalizeUri(abilityId_, uri);
+  return ret;
 }
 
-Uri AceDataAbility::DenormalizeUri(const Uri& uri)
-{
-    LOGI("AceDataAbility DenormalizeUri called");
-    Uri ret = Platform::PaContainer::DenormalizeUri(abilityId_, uri);
-    return ret;
+Uri AceDataAbility::DenormalizeUri(const Uri &uri) {
+  LOGI("AceDataAbility DenormalizeUri called");
+  Uri ret = Platform::PaContainer::DenormalizeUri(abilityId_, uri);
+  return ret;
 }
 
-std::shared_ptr<AppExecFwk::PacMap> AceDataAbility::Call(const Uri& uri,
-    const std::string& method, const std::string& arg, const AppExecFwk::PacMap& pacMap)
-{
-    std::shared_ptr<AppExecFwk::PacMap> ret = Platform::PaContainer::Call(abilityId_, uri, method, arg, pacMap);
-    return ret;
+std::shared_ptr<AppExecFwk::PacMap>
+AceDataAbility::Call(const Uri &uri, const std::string &method,
+                     const std::string &arg, const AppExecFwk::PacMap &pacMap) {
+  std::shared_ptr<AppExecFwk::PacMap> ret =
+      Platform::PaContainer::Call(abilityId_, uri, method, arg, pacMap);
+  return ret;
 }
 } // namespace Ace
 } // namespace OHOS

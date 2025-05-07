@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "include/core/SkString.h"
 #include "include/core/SkTypeface.h"
 #include "typeface_font_asset_provider.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -25,36 +25,35 @@ using namespace OHOS::Rosen::SPText;
 namespace txt {
 class TypefaceFontAssetProviderTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    static inline std::shared_ptr<TypefaceFontAssetProvider> typefaceFontAssetProvider_ = nullptr;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  static inline std::shared_ptr<TypefaceFontAssetProvider>
+      typefaceFontAssetProvider_ = nullptr;
 };
 
-void TypefaceFontAssetProviderTest::SetUpTestCase()
-{
-    typefaceFontAssetProvider_ = std::make_shared<TypefaceFontAssetProvider>();
-    if (!typefaceFontAssetProvider_) {
-        std::cout << "TypefaceFontAssetProviderTest::SetUpTestCase error typefaceFontAssetProvider_ is nullptr"
-            << std::endl;
-    }
+void TypefaceFontAssetProviderTest::SetUpTestCase() {
+  typefaceFontAssetProvider_ = std::make_shared<TypefaceFontAssetProvider>();
+  if (!typefaceFontAssetProvider_) {
+    std::cout << "TypefaceFontAssetProviderTest::SetUpTestCase error "
+                 "typefaceFontAssetProvider_ is nullptr"
+              << std::endl;
+  }
 }
 
-void TypefaceFontAssetProviderTest::TearDownTestCase()
-{
-}
+void TypefaceFontAssetProviderTest::TearDownTestCase() {}
 
 /*
  * @tc.name: TypefaceFontAssetProviderTest001
  * @tc.desc: test for RegisterTypeface
  * @tc.type: FUNC
  */
-HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest001, TestSize.Level1)
-{
-    EXPECT_EQ(typefaceFontAssetProvider_ != nullptr, true);
-    sk_sp<SkTypeface> skTypeface = SkTypeface::MakeDefault();
-    EXPECT_EQ(skTypeface != nullptr, true);
-    typefaceFontAssetProvider_->RegisterTypeface(skTypeface);
-    EXPECT_EQ(typefaceFontAssetProvider_->GetFamilyCount() > 0, true);
+HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest001,
+         TestSize.Level1) {
+  EXPECT_EQ(typefaceFontAssetProvider_ != nullptr, true);
+  sk_sp<SkTypeface> skTypeface = SkTypeface::MakeDefault();
+  EXPECT_EQ(skTypeface != nullptr, true);
+  typefaceFontAssetProvider_->RegisterTypeface(skTypeface);
+  EXPECT_EQ(typefaceFontAssetProvider_->GetFamilyCount() > 0, true);
 }
 
 /*
@@ -62,10 +61,10 @@ HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest001, TestSi
  * @tc.desc: test for GetFamilyName
  * @tc.type: FUNC
  */
-HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest002, TestSize.Level1)
-{
-    EXPECT_EQ(typefaceFontAssetProvider_ != nullptr, true);
-    EXPECT_EQ(typefaceFontAssetProvider_->GetFamilyName(0).empty(), false);
+HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest002,
+         TestSize.Level1) {
+  EXPECT_EQ(typefaceFontAssetProvider_ != nullptr, true);
+  EXPECT_EQ(typefaceFontAssetProvider_->GetFamilyName(0).empty(), false);
 }
 
 /*
@@ -73,11 +72,12 @@ HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest002, TestSi
  * @tc.desc: test for MatchFamily
  * @tc.type: FUNC
  */
-HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest003, TestSize.Level1)
-{
-    EXPECT_EQ(typefaceFontAssetProvider_ != nullptr, true);
-    std::string familyName = typefaceFontAssetProvider_->GetFamilyName(0);
-    EXPECT_EQ(typefaceFontAssetProvider_->MatchFamily(familyName) != nullptr, true);
+HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest003,
+         TestSize.Level1) {
+  EXPECT_EQ(typefaceFontAssetProvider_ != nullptr, true);
+  std::string familyName = typefaceFontAssetProvider_->GetFamilyName(0);
+  EXPECT_EQ(typefaceFontAssetProvider_->MatchFamily(familyName) != nullptr,
+            true);
 }
 
 /*
@@ -85,15 +85,17 @@ HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest003, TestSi
  * @tc.desc: test for TypefaceFontStyleSet count
  * @tc.type: FUNC
  */
-HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest004, TestSize.Level1)
-{
-    EXPECT_EQ(typefaceFontAssetProvider_ != nullptr, true);
-    std::string familyName = typefaceFontAssetProvider_->GetFamilyName(0);
-    SkFontStyleSet* skFontStyleSet = typefaceFontAssetProvider_->MatchFamily(familyName);
-    EXPECT_EQ(skFontStyleSet != nullptr, true);
-    TypefaceFontStyleSet* typefaceFontStyleSet = static_cast<TypefaceFontStyleSet*>(skFontStyleSet);
-    EXPECT_EQ(typefaceFontStyleSet != nullptr, true);
-    EXPECT_EQ(typefaceFontStyleSet->count() > 0, true);
+HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest004,
+         TestSize.Level1) {
+  EXPECT_EQ(typefaceFontAssetProvider_ != nullptr, true);
+  std::string familyName = typefaceFontAssetProvider_->GetFamilyName(0);
+  SkFontStyleSet *skFontStyleSet =
+      typefaceFontAssetProvider_->MatchFamily(familyName);
+  EXPECT_EQ(skFontStyleSet != nullptr, true);
+  TypefaceFontStyleSet *typefaceFontStyleSet =
+      static_cast<TypefaceFontStyleSet *>(skFontStyleSet);
+  EXPECT_EQ(typefaceFontStyleSet != nullptr, true);
+  EXPECT_EQ(typefaceFontStyleSet->count() > 0, true);
 }
 
 /*
@@ -101,18 +103,20 @@ HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest004, TestSi
  * @tc.desc: test for TypefaceFontStyleSet getStyle
  * @tc.type: FUNC
  */
-HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest005, TestSize.Level1)
-{
-    EXPECT_EQ(typefaceFontAssetProvider_ != nullptr, true);
-    std::string familyName = typefaceFontAssetProvider_->GetFamilyName(0);
-    SkFontStyleSet* skFontStyleSet = typefaceFontAssetProvider_->MatchFamily(familyName);
-    EXPECT_EQ(skFontStyleSet != nullptr, true);
-    TypefaceFontStyleSet* typefaceFontStyleSet = static_cast<TypefaceFontStyleSet*>(skFontStyleSet);
-    EXPECT_EQ(typefaceFontStyleSet != nullptr, true);
-    SkFontStyle style;
-    SkString name;
-    typefaceFontStyleSet->getStyle(0, &style, &name);
-    EXPECT_EQ(name.isEmpty(), true);
+HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest005,
+         TestSize.Level1) {
+  EXPECT_EQ(typefaceFontAssetProvider_ != nullptr, true);
+  std::string familyName = typefaceFontAssetProvider_->GetFamilyName(0);
+  SkFontStyleSet *skFontStyleSet =
+      typefaceFontAssetProvider_->MatchFamily(familyName);
+  EXPECT_EQ(skFontStyleSet != nullptr, true);
+  TypefaceFontStyleSet *typefaceFontStyleSet =
+      static_cast<TypefaceFontStyleSet *>(skFontStyleSet);
+  EXPECT_EQ(typefaceFontStyleSet != nullptr, true);
+  SkFontStyle style;
+  SkString name;
+  typefaceFontStyleSet->getStyle(0, &style, &name);
+  EXPECT_EQ(name.isEmpty(), true);
 }
 
 /*
@@ -120,16 +124,18 @@ HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest005, TestSi
  * @tc.desc: test for TypefaceFontStyleSet matchStyle
  * @tc.type: FUNC
  */
-HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest006, TestSize.Level1)
-{
-    EXPECT_EQ(typefaceFontAssetProvider_ != nullptr, true);
-    std::string familyName = typefaceFontAssetProvider_->GetFamilyName(0);
-    SkFontStyleSet* skFontStyleSet = typefaceFontAssetProvider_->MatchFamily(familyName);
-    EXPECT_EQ(skFontStyleSet != nullptr, true);
-    TypefaceFontStyleSet* typefaceFontStyleSet = static_cast<TypefaceFontStyleSet*>(skFontStyleSet);
-    EXPECT_EQ(typefaceFontStyleSet != nullptr, true);
-    SkFontStyle pattern;
-    EXPECT_EQ(typefaceFontStyleSet->matchStyle(pattern) != nullptr, true);
+HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest006,
+         TestSize.Level1) {
+  EXPECT_EQ(typefaceFontAssetProvider_ != nullptr, true);
+  std::string familyName = typefaceFontAssetProvider_->GetFamilyName(0);
+  SkFontStyleSet *skFontStyleSet =
+      typefaceFontAssetProvider_->MatchFamily(familyName);
+  EXPECT_EQ(skFontStyleSet != nullptr, true);
+  TypefaceFontStyleSet *typefaceFontStyleSet =
+      static_cast<TypefaceFontStyleSet *>(skFontStyleSet);
+  EXPECT_EQ(typefaceFontStyleSet != nullptr, true);
+  SkFontStyle pattern;
+  EXPECT_EQ(typefaceFontStyleSet->matchStyle(pattern) != nullptr, true);
 }
 
 /*
@@ -137,16 +143,18 @@ HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest006, TestSi
  * @tc.desc: test for TypefaceFontStyleSet createTypeface
  * @tc.type: FUNC
  */
-HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest007, TestSize.Level1)
-{
-    EXPECT_EQ(typefaceFontAssetProvider_ != nullptr, true);
-    std::string familyName = typefaceFontAssetProvider_->GetFamilyName(0);
-    SkFontStyleSet* skFontStyleSet = typefaceFontAssetProvider_->MatchFamily(familyName);
-    EXPECT_EQ(skFontStyleSet != nullptr, true);
-    TypefaceFontStyleSet* typefaceFontStyleSet = static_cast<TypefaceFontStyleSet*>(skFontStyleSet);
-    EXPECT_EQ(typefaceFontStyleSet != nullptr, true);
-    EXPECT_EQ(typefaceFontStyleSet->createTypeface(0) != nullptr, true);
-    EXPECT_EQ(typefaceFontStyleSet->count() > 0, true);
+HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest007,
+         TestSize.Level1) {
+  EXPECT_EQ(typefaceFontAssetProvider_ != nullptr, true);
+  std::string familyName = typefaceFontAssetProvider_->GetFamilyName(0);
+  SkFontStyleSet *skFontStyleSet =
+      typefaceFontAssetProvider_->MatchFamily(familyName);
+  EXPECT_EQ(skFontStyleSet != nullptr, true);
+  TypefaceFontStyleSet *typefaceFontStyleSet =
+      static_cast<TypefaceFontStyleSet *>(skFontStyleSet);
+  EXPECT_EQ(typefaceFontStyleSet != nullptr, true);
+  EXPECT_EQ(typefaceFontStyleSet->createTypeface(0) != nullptr, true);
+  EXPECT_EQ(typefaceFontStyleSet->count() > 0, true);
 }
 
 /*
@@ -154,15 +162,17 @@ HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest007, TestSi
  * @tc.desc: test for TypefaceFontStyleSet unregisterTypefaces
  * @tc.type: FUNC
  */
-HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest008, TestSize.Level1)
-{
-    EXPECT_EQ(typefaceFontAssetProvider_ != nullptr, true);
-    std::string familyName = typefaceFontAssetProvider_->GetFamilyName(0);
-    SkFontStyleSet* skFontStyleSet = typefaceFontAssetProvider_->MatchFamily(familyName);
-    EXPECT_EQ(skFontStyleSet != nullptr, true);
-    TypefaceFontStyleSet* typefaceFontStyleSet = static_cast<TypefaceFontStyleSet*>(skFontStyleSet);
-    EXPECT_EQ(typefaceFontStyleSet != nullptr, true);
-    typefaceFontStyleSet->unregisterTypefaces();
-    EXPECT_EQ(typefaceFontStyleSet->count(), 0);
+HWTEST_F(TypefaceFontAssetProviderTest, TypefaceFontAssetProviderTest008,
+         TestSize.Level1) {
+  EXPECT_EQ(typefaceFontAssetProvider_ != nullptr, true);
+  std::string familyName = typefaceFontAssetProvider_->GetFamilyName(0);
+  SkFontStyleSet *skFontStyleSet =
+      typefaceFontAssetProvider_->MatchFamily(familyName);
+  EXPECT_EQ(skFontStyleSet != nullptr, true);
+  TypefaceFontStyleSet *typefaceFontStyleSet =
+      static_cast<TypefaceFontStyleSet *>(skFontStyleSet);
+  EXPECT_EQ(typefaceFontStyleSet != nullptr, true);
+  typefaceFontStyleSet->unregisterTypefaces();
+  EXPECT_EQ(typefaceFontStyleSet->count(), 0);
 }
 } // namespace txt

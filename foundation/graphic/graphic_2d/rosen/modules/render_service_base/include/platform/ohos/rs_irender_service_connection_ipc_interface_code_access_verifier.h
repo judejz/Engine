@@ -21,42 +21,46 @@
 
 namespace OHOS {
 namespace Rosen {
-class RSIRenderServiceConnectionInterfaceCodeAccessVerifier : public RSInterfaceCodeAccessVerifierBase {
+class RSIRenderServiceConnectionInterfaceCodeAccessVerifier
+    : public RSInterfaceCodeAccessVerifierBase {
 public:
-    /*
-     * specify the enum class of the associated interface code (i.e. CodeEnumType) here
-     * note that term **CodeEnumType** should not be changed
-     */
-    using CodeEnumType = RSIRenderServiceConnectionInterfaceCode;
-    static inline const std::string codeEnumTypeName_ {"RSIRenderServiceConnectionInterfaceCode"};
+  /*
+   * specify the enum class of the associated interface code (i.e. CodeEnumType)
+   * here note that term **CodeEnumType** should not be changed
+   */
+  using CodeEnumType = RSIRenderServiceConnectionInterfaceCode;
+  static inline const std::string codeEnumTypeName_{
+      "RSIRenderServiceConnectionInterfaceCode"};
 
-    /* specify constructor and destructor here */
-    RSIRenderServiceConnectionInterfaceCodeAccessVerifier();
-    ~RSIRenderServiceConnectionInterfaceCodeAccessVerifier() noexcept override = default;
+  /* specify constructor and destructor here */
+  RSIRenderServiceConnectionInterfaceCodeAccessVerifier();
+  ~RSIRenderServiceConnectionInterfaceCodeAccessVerifier() noexcept override =
+      default;
 #ifdef ENABLE_IPC_SECURITY
-    bool IsAccessTimesVerificationPassed(CodeUnderlyingType code, uint32_t times) const override;
+  bool IsAccessTimesVerificationPassed(CodeUnderlyingType code,
+                                       uint32_t times) const override;
 #endif
 
 protected:
-    /* specify exclusive verification rules here */
-    bool IsExclusiveVerificationPassed(CodeUnderlyingType code) override;
+  /* specify exclusive verification rules here */
+  bool IsExclusiveVerificationPassed(CodeUnderlyingType code) override;
 
 private:
-    DISALLOW_COPY_AND_MOVE(RSIRenderServiceConnectionInterfaceCodeAccessVerifier);
+  DISALLOW_COPY_AND_MOVE(RSIRenderServiceConnectionInterfaceCodeAccessVerifier);
 #ifdef ENABLE_IPC_SECURITY
-    void AddRSIRenderServiceConnectionInterfaceCodePermission();
-    static inline const std::vector<std::pair<CodeEnumType, PermissionType>>
-        permissionRSIRenderServiceConnectionInterfaceMappings_ {
-            { CodeEnumType::TAKE_SURFACE_CAPTURE, PermissionType::CAPTURE_SCREEN },
-            { CodeEnumType::SET_REFRESH_RATE_MODE, PermissionType::UPDATE_CONFIGURATION },
-            { CodeEnumType::GET_MEMORY_GRAPHICS, PermissionType::GET_RUNNING_INFO },
-            { CodeEnumType::SHOW_WATERMARK, PermissionType::UPDATE_CONFIGURATION }
-        };
-    static inline const std::unordered_map<CodeEnumType, uint32_t>
-        accessRSIRenderServiceConnectionInterfaceTimesRestrictions_ {
-            { CodeEnumType::REGISTER_APPLICATION_AGENT, 15 },
-            { CodeEnumType::CREATE_VSYNC_CONNECTION, 256 },
-        };
+  void AddRSIRenderServiceConnectionInterfaceCodePermission();
+  static inline const std::vector<std::pair<CodeEnumType, PermissionType>>
+      permissionRSIRenderServiceConnectionInterfaceMappings_{
+          {CodeEnumType::TAKE_SURFACE_CAPTURE, PermissionType::CAPTURE_SCREEN},
+          {CodeEnumType::SET_REFRESH_RATE_MODE,
+           PermissionType::UPDATE_CONFIGURATION},
+          {CodeEnumType::GET_MEMORY_GRAPHICS, PermissionType::GET_RUNNING_INFO},
+          {CodeEnumType::SHOW_WATERMARK, PermissionType::UPDATE_CONFIGURATION}};
+  static inline const std::unordered_map<CodeEnumType, uint32_t>
+      accessRSIRenderServiceConnectionInterfaceTimesRestrictions_{
+          {CodeEnumType::REGISTER_APPLICATION_AGENT, 15},
+          {CodeEnumType::CREATE_VSYNC_CONNECTION, 256},
+      };
 #endif
 };
 } // namespace Rosen

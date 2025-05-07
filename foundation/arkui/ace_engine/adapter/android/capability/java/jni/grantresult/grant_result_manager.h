@@ -24,18 +24,20 @@
 
 namespace OHOS::Ace::Platform {
 using GrantResult =
-    std::function<void(const std::vector<std::string>& permissions, const std::vector<int>& grantResults)>;
+    std::function<void(const std::vector<std::string> &permissions,
+                       const std::vector<int> &grantResults)>;
 class ACE_EXPORT GrantResultManager final {
 public:
-    GrantResultManager() = default;
-    ~GrantResultManager() = default;
+  GrantResultManager() = default;
+  ~GrantResultManager() = default;
 
-    static void JSRegisterGrantResult(GrantResult callback);
-    static void OnRequestPremissionCallback(
-        const std::vector<std::string>& permissions, const std::vector<int>& grantResults);
+  static void JSRegisterGrantResult(GrantResult callback);
+  static void
+  OnRequestPremissionCallback(const std::vector<std::string> &permissions,
+                              const std::vector<int> &grantResults);
 
 private:
-    static GrantResult grantResult_;
+  static GrantResult grantResult_;
 };
 } // namespace OHOS::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_CAPABILITY_JAVA_JNI_GRANT_RESULT_MANAGER_H

@@ -26,27 +26,28 @@ class WaterFlowElement : public RenderElement,
                          public FlushEvent,
                          private WaterFlowItemGenerator,
                          private V2::ElementProxyHost {
-    DECLARE_ACE_TYPE(WaterFlowElement, RenderElement);
+  DECLARE_ACE_TYPE(WaterFlowElement, RenderElement);
 
 public:
-    void Update() override;
-    void PerformBuild() override;
+  void Update() override;
+  void PerformBuild() override;
 
-    size_t TotalCount();
-    bool BuildChildByIndex(size_t index);
-    void DeleteChildByIndex(size_t index);
-    void OnPostFlush() override;
-    void Dump() override;
-    RefPtr<RenderNode> RequestWaterFlowFooter() override;
+  size_t TotalCount();
+  bool BuildChildByIndex(size_t index);
+  void DeleteChildByIndex(size_t index);
+  void OnPostFlush() override;
+  void Dump() override;
+  RefPtr<RenderNode> RequestWaterFlowFooter() override;
 
 private:
-    RefPtr<RenderNode> CreateRenderNode() override;
-    void ApplyRenderChild(const RefPtr<RenderElement>& renderChild) override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  void ApplyRenderChild(const RefPtr<RenderElement> &renderChild) override;
 
-    RefPtr<Element> OnUpdateElement(const RefPtr<Element>& element, const RefPtr<Component>& component) override;
-    RefPtr<Component> OnMakeEmptyComponent() override;
-    void OnDataSourceUpdated(size_t startIndex) override;
-    RefPtr<Element> footerElement_;
+  RefPtr<Element> OnUpdateElement(const RefPtr<Element> &element,
+                                  const RefPtr<Component> &component) override;
+  RefPtr<Component> OnMakeEmptyComponent() override;
+  void OnDataSourceUpdated(size_t startIndex) override;
+  RefPtr<Element> footerElement_;
 };
 } // namespace OHOS::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_WATER_FLOW_WATER_FLOW_ELEMENT_H

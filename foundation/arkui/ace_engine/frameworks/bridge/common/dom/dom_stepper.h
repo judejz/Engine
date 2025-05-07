@@ -23,38 +23,40 @@
 namespace OHOS::Ace::Framework {
 
 class DOMStepper final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMStepper, DOMNode);
+  DECLARE_ACE_TYPE(DOMStepper, DOMNode);
 
 public:
-    DOMStepper(NodeId nodeId, const std::string& nodeName);
-    ~DOMStepper() override = default;
+  DOMStepper(NodeId nodeId, const std::string &nodeName);
+  ~DOMStepper() override = default;
 
-    void CallSpecializedMethod(const std::string& method, const std::string& args) override;
+  void CallSpecializedMethod(const std::string &method,
+                             const std::string &args) override;
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return stepperComponent_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override {
+    return stepperComponent_;
+  }
 
 protected:
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
 
-    void PrepareSpecializedComponent() override;
-    void ResetInitializedStyle() override;
+  void PrepareSpecializedComponent() override;
+  void ResetInitializedStyle() override;
 
 private:
-    RefPtr<StepperComponent> stepperComponent_;
-    EventMarker finishEventId_;
-    EventMarker skipEventId_;
-    EventMarker changeEventId_;
-    EventMarker nextEventId_;
-    EventMarker backEventId_;
+  RefPtr<StepperComponent> stepperComponent_;
+  EventMarker finishEventId_;
+  EventMarker skipEventId_;
+  EventMarker changeEventId_;
+  EventMarker nextEventId_;
+  EventMarker backEventId_;
 };
 
 } // namespace OHOS::Ace::Framework

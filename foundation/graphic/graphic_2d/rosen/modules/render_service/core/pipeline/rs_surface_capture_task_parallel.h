@@ -28,61 +28,73 @@ namespace Rosen {
 #if defined(ROSEN_OHOS) && defined(RS_ENABLE_VK)
 class DmaMem {
 public:
-    DmaMem() = default;
-    ~DmaMem();
-    sptr<SurfaceBuffer> DmaMemAlloc(Drawing::ImageInfo &dstInfo, const std::unique_ptr<Media::PixelMap>& pixelMap);
-    std::shared_ptr<Drawing::Surface> GetSurfaceFromSurfaceBuffer(sptr<SurfaceBuffer> surfaceBuffer,
-        std::shared_ptr<Drawing::GPUContext> gpuContext);
-    void ReleaseDmaMemory();
+  DmaMem() = default;
+  ~DmaMem();
+  sptr<SurfaceBuffer>
+  DmaMemAlloc(Drawing::ImageInfo &dstInfo,
+              const std::unique_ptr<Media::PixelMap> &pixelMap);
+  std::shared_ptr<Drawing::Surface>
+  GetSurfaceFromSurfaceBuffer(sptr<SurfaceBuffer> surfaceBuffer,
+                              std::shared_ptr<Drawing::GPUContext> gpuContext);
+  void ReleaseDmaMemory();
+
 private:
-    OHNativeWindowBuffer* nativeWindowBuffer_ = nullptr;
+  OHNativeWindowBuffer *nativeWindowBuffer_ = nullptr;
 };
 #endif
 
 class RSSurfaceCaptureTaskParallel {
 public:
-    explicit RSSurfaceCaptureTaskParallel(NodeId nodeId, const RSSurfaceCaptureConfig& captureConfig)
-        : nodeId_(nodeId), captureConfig_(captureConfig) {}
-    ~RSSurfaceCaptureTaskParallel() = default;
+  explicit RSSurfaceCaptureTaskParallel(
+      NodeId nodeId, const RSSurfaceCaptureConfig &captureConfig)
+      : nodeId_(nodeId), captureConfig_(captureConfig) {}
+  ~RSSurfaceCaptureTaskParallel() = default;
 
-    // Confirm whether the node is occlusive which should apply modifiers
-    static void CheckModifiers(NodeId id);
-    // Do capture pipeline task
-    static void Capture(NodeId id,
-        sptr<RSISurfaceCaptureCallback> callback, const RSSurfaceCaptureConfig& captureConfig);
+  // Confirm whether the node is occlusive which should apply modifiers
+  static void CheckModifiers(NodeId id);
+  // Do capture pipeline task
+  static void Capture(NodeId id, sptr<RSISurfaceCaptureCallback> callback,
+                      const RSSurfaceCaptureConfig &captureConfig);
 
 #ifdef RS_ENABLE_UNI_RENDER
-    static std::function<void()> CreateSurfaceSyncCopyTask(std::shared_ptr<Drawing::Surface> surface,
-        std::unique_ptr<Media::PixelMap> pixelMap, NodeId id, sptr<RSISurfaceCaptureCallback> callback,
-        int32_t rotation = 0, bool useDma = false);
+  static std::function<void()>
+  CreateSurfaceSyncCopyTask(std::shared_ptr<Drawing::Surface> surface,
+                            std::unique_ptr<Media::PixelMap> pixelMap,
+                            NodeId id, sptr<RSISurfaceCaptureCallback> callback,
+                            int32_t rotation = 0, bool useDma = false);
 #endif
 
-    bool CreateResources();
-    
-    bool Run(sptr<RSISurfaceCaptureCallback> callback);
+  bool CreateResources();
+
+  bool Run(sptr<RSISurfaceCaptureCallback> callback);
 
 private:
-    std::shared_ptr<Drawing::Surface> CreateSurface(const std::unique_ptr<Media::PixelMap>& pixelmap);
+  std::shared_ptr<Drawing::Surface>
+  CreateSurface(const std::unique_ptr<Media::PixelMap> &pixelmap);
 
-    std::unique_ptr<Media::PixelMap> CreatePixelMapBySurfaceNode(std::shared_ptr<RSSurfaceRenderNode> node);
+  std::unique_ptr<Media::PixelMap>
+  CreatePixelMapBySurfaceNode(std::shared_ptr<RSSurfaceRenderNode> node);
 
-    std::unique_ptr<Media::PixelMap> CreatePixelMapByDisplayNode(std::shared_ptr<RSDisplayRenderNode> node);
+  std::unique_ptr<Media::PixelMap>
+  CreatePixelMapByDisplayNode(std::shared_ptr<RSDisplayRenderNode> node);
 
-    void SetupGpuContext();
+  void SetupGpuContext();
 
-    int32_t CalPixelMapRotation();
+  int32_t CalPixelMapRotation();
 
-    std::unique_ptr<Media::PixelMap> pixelMap_ = nullptr;
-    std::shared_ptr<DrawableV2::RSRenderNodeDrawable> surfaceNodeDrawable_ = nullptr;
-    std::shared_ptr<DrawableV2::RSRenderNodeDrawable> displayNodeDrawable_ = nullptr;
-    NodeId nodeId_;
-    RSSurfaceCaptureConfig captureConfig_;
-    ScreenRotation screenCorrection_ = ScreenRotation::ROTATION_0;
-    ScreenRotation screenRotation_ = ScreenRotation::ROTATION_0;
-    int32_t finalRotationAngle_ = RS_ROTATION_0;
+  std::unique_ptr<Media::PixelMap> pixelMap_ = nullptr;
+  std::shared_ptr<DrawableV2::RSRenderNodeDrawable> surfaceNodeDrawable_ =
+      nullptr;
+  std::shared_ptr<DrawableV2::RSRenderNodeDrawable> displayNodeDrawable_ =
+      nullptr;
+  NodeId nodeId_;
+  RSSurfaceCaptureConfig captureConfig_;
+  ScreenRotation screenCorrection_ = ScreenRotation::ROTATION_0;
+  ScreenRotation screenRotation_ = ScreenRotation::ROTATION_0;
+  int32_t finalRotationAngle_ = RS_ROTATION_0;
 
-    // only used for RSUniRenderThread
-    std::shared_ptr<Drawing::GPUContext> gpuContext_ = nullptr;
+  // only used for RSUniRenderThread
+  std::shared_ptr<Drawing::GPUContext> gpuContext_ = nullptr;
 };
 
 } // namespace Rosen

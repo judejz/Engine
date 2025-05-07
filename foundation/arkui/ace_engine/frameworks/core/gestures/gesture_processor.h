@@ -26,121 +26,103 @@
 namespace OHOS::Ace {
 
 class GestureProcessor : public virtual AceType {
-    DECLARE_ACE_TYPE(GestureProcessor, AceType)
+  DECLARE_ACE_TYPE(GestureProcessor, AceType)
 public:
-    GestureProcessor() = default;
-    ~GestureProcessor() override = default;
+  GestureProcessor() = default;
+  ~GestureProcessor() override = default;
 
-    void SetPriority(GesturePriority priority)
-    {
-        priority_ = priority;
+  void SetPriority(GesturePriority priority) { priority_ = priority; }
+
+  GesturePriority GetPriority() { return priority_; }
+
+  void SetGestureMask(GestureMask gestureMask) { gestureMask_ = gestureMask; }
+
+  GestureMask GetGestureMask() { return gestureMask_; }
+
+  void PushGesture(const RefPtr<Gesture> &gesture) {
+    gestureStack_.push(gesture);
+  }
+
+  void PopGesture() {
+    if (gestureStack_.size() <= 1) {
+      return;
     }
 
-    GesturePriority GetPriority()
-    {
-        return priority_;
+    auto gesture = gestureStack_.top();
+    gestureStack_.pop();
+
+    auto gestureGroup = AceType::DynamicCast<GestureGroup>(gestureStack_.top());
+    if (gestureGroup) {
+      gestureGroup->AddGesture(gesture);
     }
 
-    void SetGestureMask(GestureMask gestureMask)
-    {
-        gestureMask_ = gestureMask;
+    auto container =
+        AceType::DynamicCast<SingleChildGesture>(gestureStack_.top());
+    if (container) {
+      container->SetChild(std::move(gesture));
+    }
+  }
+
+  RefPtr<Gesture> TopGesture() {
+    if (gestureStack_.empty()) {
+      return nullptr;
+    }
+    return gestureStack_.top();
+  }
+
+  RefPtr<Gesture> FinishGesture() {
+    if (gestureStack_.empty()) {
+      return nullptr;
     }
 
-    GestureMask GetGestureMask()
-    {
-        return gestureMask_;
+    auto gesture = gestureStack_.top();
+    gestureStack_.pop();
+
+    return gesture;
+  }
+
+  void PushGestureNG(const RefPtr<NG::Gesture> &gesture) {
+    gestureStackNG_.push(gesture);
+  }
+
+  void PopGestureNG() {
+    if (gestureStackNG_.size() <= 1) {
+      return;
     }
 
-    void PushGesture(const RefPtr<Gesture>& gesture)
-    {
-        gestureStack_.push(gesture);
+    auto gesture = gestureStackNG_.top();
+    gestureStackNG_.pop();
+
+    auto gestureGroup =
+        AceType::DynamicCast<NG::GestureGroup>(gestureStackNG_.top());
+    if (gestureGroup) {
+      gestureGroup->AddGesture(gesture);
+    }
+  }
+
+  RefPtr<NG::Gesture> TopGestureNG() {
+    if (gestureStackNG_.empty()) {
+      return nullptr;
+    }
+    return gestureStackNG_.top();
+  }
+
+  RefPtr<NG::Gesture> FinishGestureNG() {
+    if (gestureStackNG_.empty()) {
+      return nullptr;
     }
 
-    void PopGesture()
-    {
-        if (gestureStack_.size() <= 1) {
-            return;
-        }
+    auto gesture = gestureStackNG_.top();
+    gestureStackNG_.pop();
 
-        auto gesture = gestureStack_.top();
-        gestureStack_.pop();
-
-        auto gestureGroup = AceType::DynamicCast<GestureGroup>(gestureStack_.top());
-        if (gestureGroup) {
-            gestureGroup->AddGesture(gesture);
-        }
-
-        auto container = AceType::DynamicCast<SingleChildGesture>(gestureStack_.top());
-        if (container) {
-            container->SetChild(std::move(gesture));
-        }
-    }
-
-    RefPtr<Gesture> TopGesture()
-    {
-        if (gestureStack_.empty()) {
-            return nullptr;
-        }
-        return gestureStack_.top();
-    }
-
-    RefPtr<Gesture> FinishGesture()
-    {
-        if (gestureStack_.empty()) {
-            return nullptr;
-        }
-
-        auto gesture = gestureStack_.top();
-        gestureStack_.pop();
-
-        return gesture;
-    }
-
-    void PushGestureNG(const RefPtr<NG::Gesture>& gesture)
-    {
-        gestureStackNG_.push(gesture);
-    }
-
-    void PopGestureNG()
-    {
-        if (gestureStackNG_.size() <= 1) {
-            return;
-        }
-
-        auto gesture = gestureStackNG_.top();
-        gestureStackNG_.pop();
-
-        auto gestureGroup = AceType::DynamicCast<NG::GestureGroup>(gestureStackNG_.top());
-        if (gestureGroup) {
-            gestureGroup->AddGesture(gesture);
-        }
-    }
-
-    RefPtr<NG::Gesture> TopGestureNG()
-    {
-        if (gestureStackNG_.empty()) {
-            return nullptr;
-        }
-        return gestureStackNG_.top();
-    }
-
-    RefPtr<NG::Gesture> FinishGestureNG()
-    {
-        if (gestureStackNG_.empty()) {
-            return nullptr;
-        }
-
-        auto gesture = gestureStackNG_.top();
-        gestureStackNG_.pop();
-
-        return gesture;
-    }
+    return gesture;
+  }
 
 private:
-    GesturePriority priority_ = GesturePriority::Low;
-    GestureMask gestureMask_ = GestureMask::Normal;
-    std::stack<RefPtr<Gesture>> gestureStack_;
-    std::stack<RefPtr<NG::Gesture>> gestureStackNG_;
+  GesturePriority priority_ = GesturePriority::Low;
+  GestureMask gestureMask_ = GestureMask::Normal;
+  std::stack<RefPtr<Gesture>> gestureStack_;
+  std::stack<RefPtr<NG::Gesture>> gestureStackNG_;
 };
 } // namespace OHOS::Ace
 

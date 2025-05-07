@@ -22,17 +22,17 @@
 extern "C" {
 #endif
 struct ArkUIWaterFlowSection {
-    int32_t itemsCount = 0;
-    int32_t crossCount;
-    float columnsGap;
-    float rowsGap;
-    float margin[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
-    void* onGetItemMainSizeByIndex;
-    void* userData;
+  int32_t itemsCount = 0;
+  int32_t crossCount;
+  float columnsGap;
+  float rowsGap;
+  float margin[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+  void *onGetItemMainSizeByIndex;
+  void *userData;
 };
 
 struct ArkUI_WaterFlowSectionOption {
-    std::vector<ArkUIWaterFlowSection> sections;
+  std::vector<ArkUIWaterFlowSection> sections;
 };
 
 #ifdef __cplusplus

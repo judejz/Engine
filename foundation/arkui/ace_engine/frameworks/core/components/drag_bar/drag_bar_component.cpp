@@ -20,14 +20,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> DragBarComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<DragBarElement>();
+RefPtr<Element> DragBarComponent::CreateElement() {
+  return AceType::MakeRefPtr<DragBarElement>();
 }
 
-RefPtr<RenderNode> DragBarComponent::CreateRenderNode()
-{
-    return RenderDragBar::Create();
+RefPtr<RenderNode> DragBarComponent::CreateRenderNode() {
+  return RenderDragBar::Create();
 }
 
 } // namespace OHOS::Ace

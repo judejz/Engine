@@ -27,21 +27,18 @@ namespace Rosen {
 namespace Drawing {
 class SkiaMemoryStream : public MemoryStreamImpl {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
 
-    SkiaMemoryStream();
-    SkiaMemoryStream(const void* data, size_t length, bool copyData);
-    ~SkiaMemoryStream() override = default;
+  SkiaMemoryStream();
+  SkiaMemoryStream(const void *data, size_t length, bool copyData);
+  ~SkiaMemoryStream() override = default;
 
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
-    }
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
 
-    std::unique_ptr<SkMemoryStream> GetSkMemoryStream();
+  std::unique_ptr<SkMemoryStream> GetSkMemoryStream();
 
 private:
-    std::unique_ptr<SkMemoryStream> skMemoryStream_;
+  std::unique_ptr<SkMemoryStream> skMemoryStream_;
 };
 } // namespace Drawing
 } // namespace Rosen

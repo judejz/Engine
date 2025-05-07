@@ -30,44 +30,44 @@
 
 namespace OHOS::Ace::NG {
 class QRCodeModifier : public ContentModifier {
-    DECLARE_ACE_TYPE(QRCodeModifier, ContentModifier);
+  DECLARE_ACE_TYPE(QRCodeModifier, ContentModifier);
 
-    union BGRA {
-        struct {
-            uint8_t red;
-            uint8_t green;
-            uint8_t blue;
-            uint8_t alpha;
-        } argb;
+  union BGRA {
+    struct {
+      uint8_t red;
+      uint8_t green;
+      uint8_t blue;
+      uint8_t alpha;
+    } argb;
 
-        uint32_t value;
-    };
+    uint32_t value;
+  };
 
 public:
-    QRCodeModifier();
-    ~QRCodeModifier() override = default;
-    void onDraw(DrawingContext& context) override;
+  QRCodeModifier();
+  ~QRCodeModifier() override = default;
+  void onDraw(DrawingContext &context) override;
 
-    void SetQRCodeOpacity(float opacity);
-    void SetQRCodeSize(float qrCodeSize);
-    void SetQRCodeValue(const std::string& value);
-    void SetPaintOffset(const OffsetF& paintOffset);
-    void SetQRCodeColor(const Color& color);
-    void SetQRCodeBackgroundColor(const Color& bgColor);
+  void SetQRCodeOpacity(float opacity);
+  void SetQRCodeSize(float qrCodeSize);
+  void SetQRCodeValue(const std::string &value);
+  void SetPaintOffset(const OffsetF &paintOffset);
+  void SetQRCodeColor(const Color &color);
+  void SetQRCodeBackgroundColor(const Color &bgColor);
 
 private:
-    RSBitmap CreateBitMap(
-        int32_t width, const qrcodegen::QrCode& qrCode, const Color& color, const Color& backgroundColor) const;
-    uint32_t ConvertColorFromHighToLow(const Color& color) const;
+  RSBitmap CreateBitMap(int32_t width, const qrcodegen::QrCode &qrCode,
+                        const Color &color, const Color &backgroundColor) const;
+  uint32_t ConvertColorFromHighToLow(const Color &color) const;
 
-    RefPtr<AnimatablePropertyFloat> opacity_;
-    RefPtr<PropertyFloat> qrCodeSize_;
-    RefPtr<PropertyString> value_;
-    RefPtr<PropertyOffsetF> paintOffset_;
-    RefPtr<PropertyColor> color_;
-    RefPtr<PropertyColor> backgroundColor_;
+  RefPtr<AnimatablePropertyFloat> opacity_;
+  RefPtr<PropertyFloat> qrCodeSize_;
+  RefPtr<PropertyString> value_;
+  RefPtr<PropertyOffsetF> paintOffset_;
+  RefPtr<PropertyColor> color_;
+  RefPtr<PropertyColor> backgroundColor_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(QRCodeModifier);
+  ACE_DISALLOW_COPY_AND_MOVE(QRCodeModifier);
 };
 } // namespace OHOS::Ace::NG
 

@@ -20,23 +20,23 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 enum class TextEncoding {
-    UTF8,
-    UTF16,
-    UTF32,
-    GLYPH_ID,
+  UTF8,
+  UTF16,
+  UTF32,
+  GLYPH_ID,
 };
 
 enum class FontHinting {
-    NONE,
-    SLIGHT,
-    NORMAL,
-    FULL,
+  NONE,
+  SLIGHT,
+  NORMAL,
+  FULL,
 };
 
 enum class FontEdging {
-    ALIAS,
-    ANTI_ALIAS,
-    SUBPIXEL_ANTI_ALIAS,
+  ALIAS,
+  ANTI_ALIAS,
+  SUBPIXEL_ANTI_ALIAS,
 };
 } // namespace Drawing
 } // namespace Rosen

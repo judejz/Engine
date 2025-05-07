@@ -19,13 +19,11 @@
 #include "core/components/remote_window/render_remote_window.h"
 
 namespace OHOS::Ace {
-RefPtr<Element> RemoteWindowComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<RemoteWindowElement>();
+RefPtr<Element> RemoteWindowComponent::CreateElement() {
+  return AceType::MakeRefPtr<RemoteWindowElement>();
 }
 
-RefPtr<RenderNode> RemoteWindowComponent::CreateRenderNode()
-{
-    return RenderRemoteWindow::Create();
+RefPtr<RenderNode> RemoteWindowComponent::CreateRenderNode() {
+  return RenderRemoteWindow::Create();
 }
 } // namespace OHOS::Ace

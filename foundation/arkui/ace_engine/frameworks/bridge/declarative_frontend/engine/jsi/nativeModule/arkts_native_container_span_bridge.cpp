@@ -21,33 +21,41 @@ namespace {
 constexpr int BORDER_RADIUS_START_INDEX = 2; // Border Radius args start index
 } // namespace
 
-ArkUINativeModuleValue ContainerSpanBridge::SetTextBackgroundStyle(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Color color;
-    std::vector<ArkUI_Float32> radiusArray;
-    std::vector<ArkUI_Int32> valueUnits;
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> secondArg = runtimeCallInfo->GetCallArgRef(1);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    if (!ArkTSUtils::ParseJsColorAlpha(vm, secondArg, color)) {
-        GetArkUINodeModifiers()->getContainerSpanModifier()->resetContainerSpanTextBackgroundStyle(nativeNode);
-    } else {
-        ArkTSUtils::ParseOuterBorderRadius(runtimeCallInfo, vm, radiusArray, valueUnits, BORDER_RADIUS_START_INDEX);
-        GetArkUINodeModifiers()->getContainerSpanModifier()->setContainerSpanTextBackgroundStyle(nativeNode,
-            color.GetValue(), radiusArray.data(), valueUnits.data(), static_cast<int32_t>(radiusArray.size()));
-    }
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue ContainerSpanBridge::SetTextBackgroundStyle(
+    ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Color color;
+  std::vector<ArkUI_Float32> radiusArray;
+  std::vector<ArkUI_Int32> valueUnits;
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  Local<JSValueRef> secondArg = runtimeCallInfo->GetCallArgRef(1);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  if (!ArkTSUtils::ParseJsColorAlpha(vm, secondArg, color)) {
+    GetArkUINodeModifiers()
+        ->getContainerSpanModifier()
+        ->resetContainerSpanTextBackgroundStyle(nativeNode);
+  } else {
+    ArkTSUtils::ParseOuterBorderRadius(runtimeCallInfo, vm, radiusArray,
+                                       valueUnits, BORDER_RADIUS_START_INDEX);
+    GetArkUINodeModifiers()
+        ->getContainerSpanModifier()
+        ->setContainerSpanTextBackgroundStyle(
+            nativeNode, color.GetValue(), radiusArray.data(), valueUnits.data(),
+            static_cast<int32_t>(radiusArray.size()));
+  }
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue ContainerSpanBridge::ResetTextBackgroundStyle(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getContainerSpanModifier()->resetContainerSpanTextBackgroundStyle(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue ContainerSpanBridge::ResetTextBackgroundStyle(
+    ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()
+      ->getContainerSpanModifier()
+      ->resetContainerSpanTextBackgroundStyle(nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
 } // namespace OHOS::Ace::NG

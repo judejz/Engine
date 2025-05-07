@@ -17,59 +17,36 @@
 
 namespace OHOS::Ace {
 
-ImageAnalyzerManager::ImageAnalyzerManager(const RefPtr<NG::FrameNode>& frameNode, ImageAnalyzerHolder holder)
-{
-    holder_ = holder;
-    overlayData_ = nullptr;
-    isAnalyzerOverlayBuild_ = false;
+ImageAnalyzerManager::ImageAnalyzerManager(
+    const RefPtr<NG::FrameNode> &frameNode, ImageAnalyzerHolder holder) {
+  holder_ = holder;
+  overlayData_ = nullptr;
+  isAnalyzerOverlayBuild_ = false;
 }
 
-void ImageAnalyzerManager::CreateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap,
-    const NG::OffsetF& offset)
-{
-}
+void ImageAnalyzerManager::CreateAnalyzerOverlay(
+    const RefPtr<OHOS::Ace::PixelMap> &pixelMap, const NG::OffsetF &offset) {}
 
-void ImageAnalyzerManager::UpdateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap,
-    const NG::OffsetF& offset)
-{
-}
+void ImageAnalyzerManager::UpdateAnalyzerOverlay(
+    const RefPtr<OHOS::Ace::PixelMap> &pixelMap, const NG::OffsetF &offset) {}
 
-void ImageAnalyzerManager::DestroyAnalyzerOverlay()
-{
-}
+void ImageAnalyzerManager::DestroyAnalyzerOverlay() {}
 
-bool ImageAnalyzerManager::IsSupportImageAnalyzerFeature()
-{
-    return false;
-}
+bool ImageAnalyzerManager::IsSupportImageAnalyzerFeature() { return false; }
 
-bool ImageAnalyzerManager::IsOverlayCreated()
-{
-    return false;
-}
+bool ImageAnalyzerManager::IsOverlayCreated() { return false; }
 
-void ImageAnalyzerManager::UpdateAnalyzerOverlayLayout()
-{
-}
+void ImageAnalyzerManager::UpdateAnalyzerOverlayLayout() {}
 
-void ImageAnalyzerManager::UpdateAnalyzerUIConfig(const RefPtr<NG::GeometryNode>& geometryNode,
-    const PixelMapInfo& info)
-{
-}
+void ImageAnalyzerManager::UpdateAnalyzerUIConfig(
+    const RefPtr<NG::GeometryNode> &geometryNode, const PixelMapInfo &info) {}
 
-void ImageAnalyzerManager::SetImageAnalyzerConfig(void* config)
-{
-}
+void ImageAnalyzerManager::SetImageAnalyzerConfig(void *config) {}
 
-void ImageAnalyzerManager::SetImageAIOptions(void* options)
-{
-}
+void ImageAnalyzerManager::SetImageAIOptions(void *options) {}
 
-void ImageAnalyzerManager::SetImageAnalyzerCallback(OnAnalyzedCallback& callback)
-{
-}
+void ImageAnalyzerManager::SetImageAnalyzerCallback(
+    OnAnalyzedCallback &callback) {}
 
-void ImageAnalyzerManager::ReleaseImageAnalyzer()
-{
-}
+void ImageAnalyzerManager::ReleaseImageAnalyzer() {}
 } // namespace OHOS::Ace

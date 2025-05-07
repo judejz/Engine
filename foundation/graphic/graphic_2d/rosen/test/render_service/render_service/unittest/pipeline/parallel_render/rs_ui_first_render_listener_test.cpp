@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "pipeline/parallel_render/rs_ui_first_render_listener.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -22,10 +22,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSUIFirstRenderListenerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSUIFirstRenderListenerTest::SetUpTestCase() {}
@@ -39,17 +39,17 @@ void RSUIFirstRenderListenerTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issueIAE59W
  */
-HWTEST_F(RSUIFirstRenderListenerTest, OnBufferAvailable001, TestSize.Level1)
-{
-    std::shared_ptr<RSSurfaceHandler> handler = nullptr;
-    std::weak_ptr<RSSurfaceHandler> surfaceHandler = handler;
-    RSUIFirstRenderListener listener(surfaceHandler);
-    listener.OnBufferAvailable();
-    EXPECT_FALSE(handler);
+HWTEST_F(RSUIFirstRenderListenerTest, OnBufferAvailable001, TestSize.Level1) {
+  std::shared_ptr<RSSurfaceHandler> handler = nullptr;
+  std::weak_ptr<RSSurfaceHandler> surfaceHandler = handler;
+  RSUIFirstRenderListener listener(surfaceHandler);
+  listener.OnBufferAvailable();
+  EXPECT_FALSE(handler);
 
-    std::shared_ptr<RSSurfaceHandler> sharedSurfaceHandler = std::make_shared<RSSurfaceHandler>(0);
-    listener.surfaceHandler_ = sharedSurfaceHandler;
-    listener.OnBufferAvailable();
-    EXPECT_TRUE(sharedSurfaceHandler);
+  std::shared_ptr<RSSurfaceHandler> sharedSurfaceHandler =
+      std::make_shared<RSSurfaceHandler>(0);
+  listener.surfaceHandler_ = sharedSurfaceHandler;
+  listener.OnBufferAvailable();
+  EXPECT_TRUE(sharedSurfaceHandler);
 }
-}
+} // namespace OHOS::Rosen

@@ -16,29 +16,32 @@
 #ifndef FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_FORWARD_COMPATIBILITY_H
 #define FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_FORWARD_COMPATIBILITY_H
 
-#include <string>
 #include "macros.h"
+#include <string>
 
 namespace OHOS {
 namespace Ace {
 // only work in app start progress, not multi-threads safe
 class ACE_FORCE_EXPORT AceForwardCompatibility final {
 public:
-    ~AceForwardCompatibility() = default;
+  ~AceForwardCompatibility() = default;
 
-    static void Init(const std::string& bundleName, const uint32_t apiCompatibleVersion, bool forceFullUpdate);
-    static bool IsForceOldPipeline();
-    static bool IsNewPipeline(); // true for using libace, false for using libace_compatible
-    static bool IsUseNG(); // true for using newpipeline in ace engine
-    static bool PipelineChanged();
-    static const char* GetAceLibName();
-    static void ReclaimFileCache(int32_t pid);
+  static void Init(const std::string &bundleName,
+                   const uint32_t apiCompatibleVersion, bool forceFullUpdate);
+  static bool IsForceOldPipeline();
+  static bool
+  IsNewPipeline(); // true for using libace, false for using libace_compatible
+  static bool IsUseNG(); // true for using newpipeline in ace engine
+  static bool PipelineChanged();
+  static const char *GetAceLibName();
+  static void ReclaimFileCache(int32_t pid);
+
 private:
-    AceForwardCompatibility() = default;
-    static inline bool isForceOldPipeline_ = true;
-    static inline bool isNewPipeline_ = true;
-    static inline bool isNewAppspawn_ = true;
-    static inline bool isInited_ = false;
+  AceForwardCompatibility() = default;
+  static inline bool isForceOldPipeline_ = true;
+  static inline bool isNewPipeline_ = true;
+  static inline bool isNewAppspawn_ = true;
+  static inline bool isInited_ = false;
 };
 } // namespace Ace
 } // namespace OHOS

@@ -28,30 +28,27 @@
 namespace OHOS::Ace::NG {
 class DebugBoundaryPainter {
 public:
-    DebugBoundaryPainter() = default;
-    DebugBoundaryPainter(const SizeF& content, const SizeF& frame) : contentSize_(content), frameMarginSize_(frame) {}
-    ~DebugBoundaryPainter() = default;
+  DebugBoundaryPainter() = default;
+  DebugBoundaryPainter(const SizeF &content, const SizeF &frame)
+      : contentSize_(content), frameMarginSize_(frame) {}
+  ~DebugBoundaryPainter() = default;
 
-    void DrawDebugBoundaries(RSCanvas& canvas, const OffsetF& offset) const
-    {
-        PaintDebugBoundary(canvas, offset);
-        PaintDebugCorner(canvas, offset);
-        PaintDebugMargin(canvas, offset);
-    }
+  void DrawDebugBoundaries(RSCanvas &canvas, const OffsetF &offset) const {
+    PaintDebugBoundary(canvas, offset);
+    PaintDebugCorner(canvas, offset);
+    PaintDebugMargin(canvas, offset);
+  }
 
-    void SetFrameOffset(const OffsetF& offset)
-    {
-        contentOffset_ = offset;
-    }
+  void SetFrameOffset(const OffsetF &offset) { contentOffset_ = offset; }
 
 private:
-    void PaintDebugBoundary(RSCanvas& canvas, const OffsetF& offset) const;
-    void PaintDebugMargin(RSCanvas& canvas, const OffsetF& offset) const;
-    void PaintDebugCorner(RSCanvas& canvas, const OffsetF& offset) const;
+  void PaintDebugBoundary(RSCanvas &canvas, const OffsetF &offset) const;
+  void PaintDebugMargin(RSCanvas &canvas, const OffsetF &offset) const;
+  void PaintDebugCorner(RSCanvas &canvas, const OffsetF &offset) const;
 
-    SizeF contentSize_;
-    SizeF frameMarginSize_;
-    OffsetF contentOffset_;
+  SizeF contentSize_;
+  SizeF frameMarginSize_;
+  OffsetF contentOffset_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_DEBUG_BOUNDARY_PAINTER_H

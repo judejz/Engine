@@ -16,50 +16,50 @@
 #ifndef ROSEN_TEXT_UI_TYPOGRAPHY_H_
 #define ROSEN_TEXT_UI_TYPOGRAPHY_H_
 
-#include <vector>
+#include "draw/canvas.h"
+#include "rosen_text/properties/text_style.h"
 #include "rosen_text/properties/typography_base.h"
 #include "rosen_text/properties/typography_create_base.h"
-#include "rosen_text/properties/text_style.h"
 #include "rosen_text/properties/typography_style.h"
-#include "draw/canvas.h"
+#include <vector>
 
 namespace rosen {
 using namespace OHOS::Rosen::Drawing;
 class DRAWING_API Typography {
 public:
-    Typography();
-    ~Typography() = default;
-    void Init(std::shared_ptr<TypographyCreateBase> typographyCreateBase);
-    double GetMaxWidth();
-    double GetHeight();
-    double GetLongestLine();
-    double GetMinIntrinsicWidth();
-    double GetMaxIntrinsicWidth();
-    double GetAlphabeticBaseline();
-    double GetIdeographicBaseline();
-    bool DidExceedMaxLines();
-    void Layout(double width);
-    void Paint(Canvas* canvas, double x, double y);
+  Typography();
+  ~Typography() = default;
+  void Init(std::shared_ptr<TypographyCreateBase> typographyCreateBase);
+  double GetMaxWidth();
+  double GetHeight();
+  double GetLongestLine();
+  double GetMinIntrinsicWidth();
+  double GetMaxIntrinsicWidth();
+  double GetAlphabeticBaseline();
+  double GetIdeographicBaseline();
+  bool DidExceedMaxLines();
+  void Layout(double width);
+  void Paint(Canvas *canvas, double x, double y);
 
-    std::vector<TypographyProperties::TextBox> GetRectsForRange(
-        size_t start,
-        size_t end,
-        TypographyProperties::RectHeightStyle heightStyle,
-        TypographyProperties::RectWidthStyle widthStyle);
-    std::vector<TypographyProperties::TextBox> GetRectsForPlaceholders();
-    TypographyProperties::PositionAndAffinity GetGlyphPositionAtCoordinate(double dx,
-        double dy);
+  std::vector<TypographyProperties::TextBox>
+  GetRectsForRange(size_t start, size_t end,
+                   TypographyProperties::RectHeightStyle heightStyle,
+                   TypographyProperties::RectWidthStyle widthStyle);
+  std::vector<TypographyProperties::TextBox> GetRectsForPlaceholders();
+  TypographyProperties::PositionAndAffinity
+  GetGlyphPositionAtCoordinate(double dx, double dy);
 
-    TypographyProperties::PositionAndAffinity GetGlyphPositionAtCoordinateWithCluster(double dx,
-        double dy);
-    TypographyProperties::Range<size_t> GetWordBoundary(size_t offset);
-    TypographyProperties::Range<size_t> GetActualTextRange(int lineNumber, bool includeSpaces);
-    size_t GetLineCount();
-    double GetLineHeight(int lineNumber);
-    double GetLineWidth(int lineNumber);
+  TypographyProperties::PositionAndAffinity
+  GetGlyphPositionAtCoordinateWithCluster(double dx, double dy);
+  TypographyProperties::Range<size_t> GetWordBoundary(size_t offset);
+  TypographyProperties::Range<size_t> GetActualTextRange(int lineNumber,
+                                                         bool includeSpaces);
+  size_t GetLineCount();
+  double GetLineHeight(int lineNumber);
+  double GetLineWidth(int lineNumber);
 
 private:
-    std::unique_ptr<TypographyBase> typography_;
+  std::unique_ptr<TypographyBase> typography_;
 };
 } // namespace rosen
 #endif // ROSEN_TEXT_UI_TYPOGRAPHY_H_

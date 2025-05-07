@@ -22,52 +22,50 @@
 namespace OHOS::Ace {
 
 struct TaskInfo {
-    std::string tag_;
-    int32_t id_ = -1;
-    uint64_t time_ = 0;
+  std::string tag_;
+  int32_t id_ = -1;
+  uint64_t time_ = 0;
 
-    const std::string ToString() const
-    {
-        std::string info;
-        info.append(tag_);
-        info.append("(");
-        info.append(std::to_string(id_));
-        info.append("), \ttime cost: ");
-        info.append(std::to_string(time_));
-        return info;
-    }
+  const std::string ToString() const {
+    std::string info;
+    info.append(tag_);
+    info.append("(");
+    info.append(std::to_string(id_));
+    info.append("), \ttime cost: ");
+    info.append(std::to_string(time_));
+    return info;
+  }
 };
 
 struct FrameInfo {
-    enum class TaskType { LAYOUT, RENDER };
+  enum class TaskType { LAYOUT, RENDER };
 
-    uint64_t frameRecvTime_ = 0;
-    uint64_t frameTimeStamp_ = 0;
-    std::vector<TaskInfo> layoutInfos_;
-    std::vector<TaskInfo> renderInfos_;
+  uint64_t frameRecvTime_ = 0;
+  uint64_t frameTimeStamp_ = 0;
+  std::vector<TaskInfo> layoutInfos_;
+  std::vector<TaskInfo> renderInfos_;
 
-    void AddTaskInfo(const std::string& tag, const int32_t id, uint64_t time, TaskType type)
-    {
-        switch (type) {
-            case TaskType::LAYOUT:
-                layoutInfos_.push_back({ tag, id, time});
-                break;
-            case TaskType::RENDER:
-                renderInfos_.push_back({ tag, id, time});
-                break;
-        }
+  void AddTaskInfo(const std::string &tag, const int32_t id, uint64_t time,
+                   TaskType type) {
+    switch (type) {
+    case TaskType::LAYOUT:
+      layoutInfos_.push_back({tag, id, time});
+      break;
+    case TaskType::RENDER:
+      renderInfos_.push_back({tag, id, time});
+      break;
     }
+  }
 
-    const std::string GetTimeInfo() const
-    {
-        std::string info;
-        info.append("VsyncTimeStamp: ");
-        info.append(std::to_string(frameTimeStamp_));
-        info.append("\t");
-        info.append("recvTime: ");
-        info.append(std::to_string(frameRecvTime_));
-        return info;
-    }
+  const std::string GetTimeInfo() const {
+    std::string info;
+    info.append("VsyncTimeStamp: ");
+    info.append(std::to_string(frameTimeStamp_));
+    info.append("\t");
+    info.append("recvTime: ");
+    info.append(std::to_string(frameRecvTime_));
+    return info;
+  }
 };
 } // namespace OHOS::Ace
 

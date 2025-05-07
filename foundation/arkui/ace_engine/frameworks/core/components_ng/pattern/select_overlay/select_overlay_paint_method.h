@@ -28,72 +28,75 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT SelectOverlayPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(SelectOverlayPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(SelectOverlayPaintMethod, NodePaintMethod)
 public:
-    SelectOverlayPaintMethod(const RefPtr<SelectOverlayModifier>& selectOverlayModifier,
-        const RefPtr<SelectOverlayContentModifier>& selectOverlayContentModifier, SelectOverlayInfo info,
-        const OffsetF& endOffset, float selectMenuHeight, bool hasExtensionMenu, bool hasShowAnimation, bool isCreated,
-        bool isHiddenHandle, const OffsetF& startOffset, bool isReverse)
-        : selectOverlayModifier_(selectOverlayModifier), selectOverlayContentModifier_(selectOverlayContentModifier),
-          info_(std::move(info)), defaultMenuEndOffset_(endOffset), selectMenuHeight_(selectMenuHeight),
-          hasExtensionMenu_(hasExtensionMenu), hasShowAnimation_(hasShowAnimation), isCreated_(isCreated),
-          isHiddenHandle_(isHiddenHandle), defaultMenuStartOffset_(startOffset), isReversePaint_(isReverse)
-    {}
-    ~SelectOverlayPaintMethod() override = default;
+  SelectOverlayPaintMethod(
+      const RefPtr<SelectOverlayModifier> &selectOverlayModifier,
+      const RefPtr<SelectOverlayContentModifier> &selectOverlayContentModifier,
+      SelectOverlayInfo info, const OffsetF &endOffset, float selectMenuHeight,
+      bool hasExtensionMenu, bool hasShowAnimation, bool isCreated,
+      bool isHiddenHandle, const OffsetF &startOffset, bool isReverse)
+      : selectOverlayModifier_(selectOverlayModifier),
+        selectOverlayContentModifier_(selectOverlayContentModifier),
+        info_(std::move(info)), defaultMenuEndOffset_(endOffset),
+        selectMenuHeight_(selectMenuHeight),
+        hasExtensionMenu_(hasExtensionMenu),
+        hasShowAnimation_(hasShowAnimation), isCreated_(isCreated),
+        isHiddenHandle_(isHiddenHandle), defaultMenuStartOffset_(startOffset),
+        isReversePaint_(isReverse) {}
+  ~SelectOverlayPaintMethod() override = default;
 
-    RefPtr<Modifier> GetOverlayModifier(PaintWrapper* paintWrapper) override
-    {
-        CHECK_NULL_RETURN(selectOverlayModifier_, nullptr);
-        // custom menu do not need to draw the overlay icon of default system menu
-        if (info_.menuInfo.menuBuilder) {
-            return nullptr;
-        }
-        return selectOverlayModifier_;
+  RefPtr<Modifier> GetOverlayModifier(PaintWrapper *paintWrapper) override {
+    CHECK_NULL_RETURN(selectOverlayModifier_, nullptr);
+    // custom menu do not need to draw the overlay icon of default system menu
+    if (info_.menuInfo.menuBuilder) {
+      return nullptr;
     }
+    return selectOverlayModifier_;
+  }
 
-    RefPtr<Modifier> GetContentModifier(PaintWrapper* paintWrapper) override
-    {
-        CHECK_NULL_RETURN(selectOverlayContentModifier_, nullptr);
-        return selectOverlayContentModifier_;
-    }
+  RefPtr<Modifier> GetContentModifier(PaintWrapper *paintWrapper) override {
+    CHECK_NULL_RETURN(selectOverlayContentModifier_, nullptr);
+    return selectOverlayContentModifier_;
+  }
 
-    void UpdateOverlayModifier(PaintWrapper* paintWrapper) override;
+  void UpdateOverlayModifier(PaintWrapper *paintWrapper) override;
 
-    void UpdateContentModifier(PaintWrapper* paintWrapper) override;
+  void UpdateContentModifier(PaintWrapper *paintWrapper) override;
 
 private:
-    void CheckCirclesAndBackArrowIsShown();
+  void CheckCirclesAndBackArrowIsShown();
 
-    void CheckHasExtensionMenu();
+  void CheckHasExtensionMenu();
 
-    void CheckHandleIsShown();
+  void CheckHandleIsShown();
 
-    RefPtr<SelectOverlayModifier> selectOverlayModifier_;
+  RefPtr<SelectOverlayModifier> selectOverlayModifier_;
 
-    RefPtr<SelectOverlayContentModifier> selectOverlayContentModifier_;
+  RefPtr<SelectOverlayContentModifier> selectOverlayContentModifier_;
 
-    SelectOverlayInfo info_;
+  SelectOverlayInfo info_;
 
-    OffsetF defaultMenuEndOffset_;
+  OffsetF defaultMenuEndOffset_;
 
-    float selectMenuHeight_ = 0.0f;
+  float selectMenuHeight_ = 0.0f;
 
-    bool hasExtensionMenu_ = false;
+  bool hasExtensionMenu_ = false;
 
-    bool hasShowAnimation_ = false;
+  bool hasShowAnimation_ = false;
 
-    bool isCreated_ = false;
+  bool isCreated_ = false;
 
-    bool handleIsShown_ = false;
+  bool handleIsShown_ = false;
 
-    bool circlesAndBackArrowIsShown_ = false;
-    bool isHiddenHandle_ = false;
+  bool circlesAndBackArrowIsShown_ = false;
+  bool isHiddenHandle_ = false;
 
-    OffsetF defaultMenuStartOffset_;
+  OffsetF defaultMenuStartOffset_;
 
-    bool isReversePaint_ = false;
+  bool isReversePaint_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayPaintMethod);
+  ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayPaintMethod);
 };
 
 } // namespace OHOS::Ace::NG

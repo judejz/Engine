@@ -16,8 +16,8 @@
 #ifndef NETMANAGER_BASE_NET_SECURITY_CONFIG_H
 #define NETMANAGER_BASE_NET_SECURITY_CONFIG_H
 
-#include <string>
 #include <set>
+#include <string>
 #include <vector>
 
 #include "cJSON.h"
@@ -27,72 +27,77 @@ namespace OHOS {
 namespace NetManagerStandard {
 
 struct Domain {
-    std::string domainName_;
-    bool includeSubDomains_;
+  std::string domainName_;
+  bool includeSubDomains_;
 };
 
 struct TrustAnchors {
-    std::vector<std::string> certs_;
+  std::vector<std::string> certs_;
 };
 
 struct Pin {
-    std::string digestAlgorithm_;
-    std::string digest_;
+  std::string digestAlgorithm_;
+  std::string digest_;
 };
 
 struct PinSet {
-    bool isOpenMode = false;
-    std::vector<Pin> pins_;
-    std::string expiration_;
+  bool isOpenMode = false;
+  std::vector<Pin> pins_;
+  std::string expiration_;
 };
 
 struct BaseConfig {
-    TrustAnchors trustAnchors_;
+  TrustAnchors trustAnchors_;
 };
 
 struct DomainConfig {
-    std::vector<Domain> domains_;
-    TrustAnchors trustAnchors_;
-    PinSet pinSet_;
+  std::vector<Domain> domains_;
+  TrustAnchors trustAnchors_;
+  PinSet pinSet_;
 };
 
 class NetworkSecurityConfig final {
 public:
-    static NetworkSecurityConfig& GetInstance();
-    int32_t GetPinSetForHostName(const std::string &hostname, std::string &pins);
-    bool IsPinOpenMode(const std::string &hostname);
-    int32_t GetTrustAnchorsForHostName(const std::string &hostname, std::vector<std::string> &certs);
+  static NetworkSecurityConfig &GetInstance();
+  int32_t GetPinSetForHostName(const std::string &hostname, std::string &pins);
+  bool IsPinOpenMode(const std::string &hostname);
+  int32_t GetTrustAnchorsForHostName(const std::string &hostname,
+                                     std::vector<std::string> &certs);
 
 private:
-    int32_t GetConfig();
-    bool IsCACertFileName(const char *fileName);
-    void GetCAFilesFromPath(const std::string caPath, std::vector<std::string> &caFiles);
-    void AddSurfixToCACertFileName(const std::string &caPath,
-                                   std::set<std::string> &allFileNames, std::string &caFile);
-    X509 *ReadCertFile(const std::string &fileName);
-    std::string GetRehashedCADirName(const std::string &caPath);
-    std::string BuildRehasedCAPath(const std::string &caPath);
-    std::string GetRehasedCAPath(const std::string &caPath);
-    std::string ReHashCAPathForX509(const std::string &caPath);
-    int32_t CreateRehashedCertFiles();
-    int32_t GetJsonFromBundle(std::string &jsonProfile);
-    int32_t ParseJsonConfig(const std::string &content);
-    void ParseJsonBaseConfig(const cJSON* const root, BaseConfig &baseConfig);
-    void ParseJsonDomainConfigs(const cJSON* const root, std::vector<DomainConfig> &domainConfigs);
-    void ParseJsonTrustAnchors(const cJSON* const root, TrustAnchors &trustAnchors);
-    void ParseJsonDomains(const cJSON* const root, std::vector<Domain> &domains);
-    void ParseJsonPinSet(const cJSON* const root, PinSet &pinSet);
-    bool ValidateDate(const std::string &dateStr);
-    void DumpConfigs();
-    std::string GetJsonProfile();
+  int32_t GetConfig();
+  bool IsCACertFileName(const char *fileName);
+  void GetCAFilesFromPath(const std::string caPath,
+                          std::vector<std::string> &caFiles);
+  void AddSurfixToCACertFileName(const std::string &caPath,
+                                 std::set<std::string> &allFileNames,
+                                 std::string &caFile);
+  X509 *ReadCertFile(const std::string &fileName);
+  std::string GetRehashedCADirName(const std::string &caPath);
+  std::string BuildRehasedCAPath(const std::string &caPath);
+  std::string GetRehasedCAPath(const std::string &caPath);
+  std::string ReHashCAPathForX509(const std::string &caPath);
+  int32_t CreateRehashedCertFiles();
+  int32_t GetJsonFromBundle(std::string &jsonProfile);
+  int32_t ParseJsonConfig(const std::string &content);
+  void ParseJsonBaseConfig(const cJSON *const root, BaseConfig &baseConfig);
+  void ParseJsonDomainConfigs(const cJSON *const root,
+                              std::vector<DomainConfig> &domainConfigs);
+  void ParseJsonTrustAnchors(const cJSON *const root,
+                             TrustAnchors &trustAnchors);
+  void ParseJsonDomains(const cJSON *const root, std::vector<Domain> &domains);
+  void ParseJsonPinSet(const cJSON *const root, PinSet &pinSet);
+  bool ValidateDate(const std::string &dateStr);
+  void DumpConfigs();
+  std::string GetJsonProfile();
 
 private:
-    NetworkSecurityConfig();
-    ~NetworkSecurityConfig();
-    BaseConfig baseConfig_;
-    std::vector<DomainConfig> domainConfigs_;
+  NetworkSecurityConfig();
+  ~NetworkSecurityConfig();
+  BaseConfig baseConfig_;
+  std::vector<DomainConfig> domainConfigs_;
 };
 
-}
-}
+} // namespace NetManagerStandard
+} // namespace OHOS
 #endif /* NETMANAGER_BASE_NET_SECURITY_CONFIG_H */

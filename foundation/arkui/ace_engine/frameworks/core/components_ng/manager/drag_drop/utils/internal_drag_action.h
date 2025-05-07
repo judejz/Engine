@@ -39,36 +39,37 @@ enum class DragAdapterState { INIT, PENDING, SENDING, REJECT, SUCCESS };
 
 enum class DragAdapterStatus { UNKNOWN = -1, STARTED, ENDED };
 struct ArkUIInternalDragAndDropInfo {
-    OHOS::Ace::NG::DragEvent dragEvent;
-    DragAdapterStatus dragStatus;
+  OHOS::Ace::NG::DragEvent dragEvent;
+  DragAdapterStatus dragStatus;
 };
 
 struct ArkUIInteralDragAction {
-    int32_t instanceId;
-    int32_t pointer;
-    void** pixelMapArray;
-    int32_t size;
-    int32_t x;
-    int32_t y;
-    void* data;
-    int32_t displayId = 0;
-    OHOS::Ace::NG::ArkUIInternalDragAndDropInfo* dropInfo;
-    OHOS::Ace::NG::DragPreviewOption previewOption;
-    DragAdapterState dragState = DragAdapterState::INIT;
-    RefPtr<OHOS::Ace::UnifiedData> unifiedData;
-    std::string extraParams;
-    int32_t sourceType = 0;
-    float dipScale = 0.0;
-    void* userData;
-    std::function<void(const OHOS::Ace::DragNotifyMsg& info, int32_t status)> callback;
-    float windowScale = 1.0f;
-    std::mutex mutex;
-    std::mutex dragStateMutex;
-    std::vector<RefPtr<PixelMap>> pixelMapList;
-    bool hasHandle = false;
-    float touchPointX = 0.0;
-    float touchPointY = 0.0;
-    bool hasTouchPoint = false;
+  int32_t instanceId;
+  int32_t pointer;
+  void **pixelMapArray;
+  int32_t size;
+  int32_t x;
+  int32_t y;
+  void *data;
+  int32_t displayId = 0;
+  OHOS::Ace::NG::ArkUIInternalDragAndDropInfo *dropInfo;
+  OHOS::Ace::NG::DragPreviewOption previewOption;
+  DragAdapterState dragState = DragAdapterState::INIT;
+  RefPtr<OHOS::Ace::UnifiedData> unifiedData;
+  std::string extraParams;
+  int32_t sourceType = 0;
+  float dipScale = 0.0;
+  void *userData;
+  std::function<void(const OHOS::Ace::DragNotifyMsg &info, int32_t status)>
+      callback;
+  float windowScale = 1.0f;
+  std::mutex mutex;
+  std::mutex dragStateMutex;
+  std::vector<RefPtr<PixelMap>> pixelMapList;
+  bool hasHandle = false;
+  float touchPointX = 0.0;
+  float touchPointY = 0.0;
+  bool hasTouchPoint = false;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_DRAG_DROP_UTILS_INTERNAL_DRAG_ACTION_H

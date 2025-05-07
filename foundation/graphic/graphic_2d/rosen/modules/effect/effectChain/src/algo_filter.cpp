@@ -17,57 +17,51 @@
 
 namespace OHOS {
 namespace Rosen {
-AlgoFilter::AlgoFilter()
-{
-    mesh_ = std::make_shared<Mesh>();
-    mesh_->Use();
+AlgoFilter::AlgoFilter() {
+  mesh_ = std::make_shared<Mesh>();
+  mesh_->Use();
 }
 
-void AlgoFilter::Prepare(ProcessData& data)
-{
-    glBindTexture(GL_TEXTURE_2D, data.dstTextureID);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, data.textureWidth, data.textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
-    glBindFramebuffer(GL_FRAMEBUFFER, data.frameBufferID);
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, data.dstTextureID, 0);
-    glViewport(0, 0, data.textureWidth, data.textureHeight);
-    glClearColor(1.0f, 0.0f, 0.0f, 0.0f);
-    glClear(GL_COLOR_BUFFER_BIT);
+void AlgoFilter::Prepare(ProcessData &data) {
+  glBindTexture(GL_TEXTURE_2D, data.dstTextureID);
+  glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, data.textureWidth, data.textureHeight,
+               0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
+  glBindFramebuffer(GL_FRAMEBUFFER, data.frameBufferID);
+  glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,
+                         data.dstTextureID, 0);
+  glViewport(0, 0, data.textureWidth, data.textureHeight);
+  glClearColor(1.0f, 0.0f, 0.0f, 0.0f);
+  glClear(GL_COLOR_BUFFER_BIT);
 }
 
-void AlgoFilter::Draw(ProcessData& data)
-{
-    Use();
-    glBindVertexArray(mesh_->VAO_);
-    glBindTexture(GL_TEXTURE_2D, data.srcTextureID);
-    glDrawElements(GL_TRIANGLES, DRAW_ELEMENTS_NUMBER, GL_UNSIGNED_INT, 0);
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+void AlgoFilter::Draw(ProcessData &data) {
+  Use();
+  glBindVertexArray(mesh_->VAO_);
+  glBindTexture(GL_TEXTURE_2D, data.srcTextureID);
+  glDrawElements(GL_TRIANGLES, DRAW_ELEMENTS_NUMBER, GL_UNSIGNED_INT, 0);
+  glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
-void AlgoFilter::CreateProgram(const std::string& vertexString, const std::string& fragmentString)
-{
-    program_ = std::make_shared<Program>();
-    program_->Compile(vertexString, fragmentString);
+void AlgoFilter::CreateProgram(const std::string &vertexString,
+                               const std::string &fragmentString) {
+  program_ = std::make_shared<Program>();
+  program_->Compile(vertexString, fragmentString);
 }
 
-void AlgoFilter::Use()
-{
-    if (program_ == nullptr) {
-        LOGD("The AlgoFilter Use Program Faild!");
-        return;
-    }
-    program_->UseProgram();
+void AlgoFilter::Use() {
+  if (program_ == nullptr) {
+    LOGD("The AlgoFilter Use Program Faild!");
+    return;
+  }
+  program_->UseProgram();
 }
 
-FILTER_TYPE AlgoFilter::GetFilterType()
-{
-    return FILTER_TYPE::ALGOFILTER;
-}
+FILTER_TYPE AlgoFilter::GetFilterType() { return FILTER_TYPE::ALGOFILTER; }
 
-void AlgoFilter::DoProcess(ProcessData& data)
-{
-    Prepare(data);
-    LoadFilterParams();
-    Draw(data);
+void AlgoFilter::DoProcess(ProcessData &data) {
+  Prepare(data);
+  LoadFilterParams();
+  Draw(data);
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

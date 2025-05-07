@@ -27,208 +27,166 @@
 
 namespace OHOS::Ace::NG {
 class CalendarPickerPattern : public LinearLayoutPattern {
-    DECLARE_ACE_TYPE(CalendarPickerPattern, LinearLayoutPattern);
+  DECLARE_ACE_TYPE(CalendarPickerPattern, LinearLayoutPattern);
 
 public:
-    CalendarPickerPattern() : LinearLayoutPattern(false) {};
-    ~CalendarPickerPattern() override = default;
+  CalendarPickerPattern() : LinearLayoutPattern(false){};
+  ~CalendarPickerPattern() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return true;
+  bool IsAtomicNode() const override { return true; }
+
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<CalendarPickerEventHub>();
+  }
+
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<CalendarPickerLayoutProperty>();
+  }
+
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::NODE, true, FocusStyleType::CUSTOM_REGION};
+  }
+
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<CalendarPickerLayoutAlgorithm>();
+  }
+
+  void SetCalendarEdgeAlign(CalendarEdgeAlign align) { align_ = align; }
+
+  CalendarEdgeAlign GetCalendarEdgeAlign() const { return align_; }
+
+  void SetCalendarDialogOffset(const DimensionOffset &offset) {
+    offset_ = offset;
+  }
+
+  DimensionOffset GetCalendarDialogOffset() const { return offset_; }
+
+  void SetCalendarData(const CalendarSettingData &data) {
+    calendarData_ = data;
+  }
+
+  CalendarSettingData GetCalendarData() const { return calendarData_; }
+
+  void HandleClickEvent(const Offset &globalLocation);
+  void HandleTextHoverEvent(bool state, int32_t index);
+  void HandleAddButtonClick();
+  void HandleSubButtonClick();
+  bool HandleNumberKeyEvent(const KeyEvent &event);
+
+  bool HandleKeyEvent(const KeyEvent &event);
+  bool HandleFocusEvent(const KeyEvent &event);
+  bool HandleBlurEvent(const KeyEvent &event);
+
+  void OnValueChange();
+  bool IsDialogShow() const { return isDialogShow_; }
+  void SetDialogShow(bool flag) { isDialogShow_ = flag; }
+
+  CalendarPickerSelectedType CheckRegion(const Offset &globalLocation);
+  CalendarPickerSelectedType GetSelectedType() const { return selected_; }
+  void SetSelectedType(CalendarPickerSelectedType type);
+
+  bool HasSubNode() const { return subId_.has_value(); }
+  int32_t GetSubId() {
+    if (!subId_.has_value()) {
+      subId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return subId_.value();
+  }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<CalendarPickerEventHub>();
+  bool HasContentNode() const { return contentId_.has_value(); }
+  int32_t GetContentId() {
+    if (!contentId_.has_value()) {
+      contentId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return contentId_.value();
+  }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<CalendarPickerLayoutProperty>();
+  bool HasAddNode() const { return addId_.has_value(); }
+  int32_t GetAddId() {
+    if (!addId_.has_value()) {
+      addId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return addId_.value();
+  }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::NODE, true, FocusStyleType::CUSTOM_REGION };
+  bool HasButtonFlexNode() const { return buttonFlexId_.has_value(); }
+  int32_t GetButtonFlexId() {
+    if (!buttonFlexId_.has_value()) {
+      buttonFlexId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return buttonFlexId_.value();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<CalendarPickerLayoutAlgorithm>();
-    }
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                bool /* skipMeasure */,
+                                bool /* skipLayout */) override;
 
-    void SetCalendarEdgeAlign(CalendarEdgeAlign align)
-    {
-        align_ = align;
-    }
+  OffsetF CalculateDialogOffset();
+  void HandleHoverEvent(bool state, const Offset &globalLocation);
+  void HandleTouchEvent(bool isPressed, const Offset &globalLocation);
 
-    CalendarEdgeAlign GetCalendarEdgeAlign() const
-    {
-        return align_;
-    }
+  bool IsContainerModal();
 
-    void SetCalendarDialogOffset(const DimensionOffset& offset)
-    {
-        offset_ = offset;
-    }
+  void SetDate(const std::string &info);
 
-    DimensionOffset GetCalendarDialogOffset() const
-    {
-        return offset_;
-    }
-
-    void SetCalendarData(const CalendarSettingData& data)
-    {
-        calendarData_ = data;
-    }
-
-    CalendarSettingData GetCalendarData() const
-    {
-        return calendarData_;
-    }
-
-    void HandleClickEvent(const Offset& globalLocation);
-    void HandleTextHoverEvent(bool state, int32_t index);
-    void HandleAddButtonClick();
-    void HandleSubButtonClick();
-    bool HandleNumberKeyEvent(const KeyEvent& event);
-
-    bool HandleKeyEvent(const KeyEvent& event);
-    bool HandleFocusEvent(const KeyEvent& event);
-    bool HandleBlurEvent(const KeyEvent& event);
-
-    void OnValueChange();
-    bool IsDialogShow() const
-    {
-        return isDialogShow_;
-    }
-    void SetDialogShow(bool flag)
-    {
-        isDialogShow_ = flag;
-    }
-
-    CalendarPickerSelectedType CheckRegion(const Offset& globalLocation);
-    CalendarPickerSelectedType GetSelectedType() const
-    {
-        return selected_;
-    }
-    void SetSelectedType(CalendarPickerSelectedType type);
-
-    bool HasSubNode() const
-    {
-        return subId_.has_value();
-    }
-    int32_t GetSubId()
-    {
-        if (!subId_.has_value()) {
-            subId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return subId_.value();
-    }
-
-    bool HasContentNode() const
-    {
-        return contentId_.has_value();
-    }
-    int32_t GetContentId()
-    {
-        if (!contentId_.has_value()) {
-            contentId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return contentId_.value();
-    }
-
-    bool HasAddNode() const
-    {
-        return addId_.has_value();
-    }
-    int32_t GetAddId()
-    {
-        if (!addId_.has_value()) {
-            addId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return addId_.value();
-    }
-
-    bool HasButtonFlexNode() const
-    {
-        return buttonFlexId_.has_value();
-    }
-    int32_t GetButtonFlexId()
-    {
-        if (!buttonFlexId_.has_value()) {
-            buttonFlexId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return buttonFlexId_.value();
-    }
-
-    bool OnDirtyLayoutWrapperSwap(
-        const RefPtr<LayoutWrapper>& dirty, bool /* skipMeasure */, bool /* skipLayout */) override;
-
-    OffsetF CalculateDialogOffset();
-    void HandleHoverEvent(bool state, const Offset& globalLocation);
-    void HandleTouchEvent(bool isPressed, const Offset& globalLocation);
-
-    bool IsContainerModal();
-
-    void SetDate(const std::string& info);
 private:
-    void OnModifyDone() override;
-    void OnWindowSizeChanged(int32_t width, int32_t height, WindowSizeChangeReason type) override;
-    void InitDateIndex();
-    void InitClickEvent();
-    void InitOnKeyEvent();
-    void InitOnHoverEvent();
-    void ShowDialog();
-    void InitDialogProperties(DialogProperties& properties);
-    void PostTaskToUI(const std::function<void()>& task, const std::string& name);
-    void HandleTaskCallback();
-    void HandleZeroStartTaskCallback();
-    void HandleTextFocusEvent(int32_t index);
-    void HandleBlurEvent();
-    void HandleButtonHoverEvent(bool state, int32_t index);
-    void HandleButtonTouchEvent(bool isPressed, int32_t index);
-    void ResetTextState();
-    void ResetTextStateByNode(const RefPtr<FrameNode>& textFrameNode);
-    void FlushTextStyle();
-    bool IsInNodeRegion(const RefPtr<FrameNode>& node, const PointF& point);
-    bool HandleYearKeyWaitingEvent(
-        const uint32_t number, const std::function<void()>& task, const std::function<void()>& zeroStartTask);
-    bool HandleYearKeyEvent(uint32_t number);
-    bool HandleMonthKeyEvent(uint32_t number);
-    bool HandleDayKeyEvent(uint32_t number);
-    void FireChangeEvents(const std::string& info);
-    void UpdateEntryButtonColor();
-    void UpdateEntryButtonBorderWidth();
-    void UpdateEdgeAlign();
+  void OnModifyDone() override;
+  void OnWindowSizeChanged(int32_t width, int32_t height,
+                           WindowSizeChangeReason type) override;
+  void InitDateIndex();
+  void InitClickEvent();
+  void InitOnKeyEvent();
+  void InitOnHoverEvent();
+  void ShowDialog();
+  void InitDialogProperties(DialogProperties &properties);
+  void PostTaskToUI(const std::function<void()> &task, const std::string &name);
+  void HandleTaskCallback();
+  void HandleZeroStartTaskCallback();
+  void HandleTextFocusEvent(int32_t index);
+  void HandleBlurEvent();
+  void HandleButtonHoverEvent(bool state, int32_t index);
+  void HandleButtonTouchEvent(bool isPressed, int32_t index);
+  void ResetTextState();
+  void ResetTextStateByNode(const RefPtr<FrameNode> &textFrameNode);
+  void FlushTextStyle();
+  bool IsInNodeRegion(const RefPtr<FrameNode> &node, const PointF &point);
+  bool HandleYearKeyWaitingEvent(const uint32_t number,
+                                 const std::function<void()> &task,
+                                 const std::function<void()> &zeroStartTask);
+  bool HandleYearKeyEvent(uint32_t number);
+  bool HandleMonthKeyEvent(uint32_t number);
+  bool HandleDayKeyEvent(uint32_t number);
+  void FireChangeEvents(const std::string &info);
+  void UpdateEntryButtonColor();
+  void UpdateEntryButtonBorderWidth();
+  void UpdateEdgeAlign();
 
-    std::string GetEntryDateInfo();
+  std::string GetEntryDateInfo();
 
-    uint32_t yearEnterCount_ = 0;
-    uint32_t yearPrefixZeroCount_ = 0;
-    uint32_t monthPrefixZeroCount_ = 0;
-    uint32_t dayPrefixZeroCount_ = 0;
-	
-    int32_t yearIndex_ = 0;
-    int32_t monthIndex_ = 2;
-    int32_t dayIndex_ = 4;
+  uint32_t yearEnterCount_ = 0;
+  uint32_t yearPrefixZeroCount_ = 0;
+  uint32_t monthPrefixZeroCount_ = 0;
+  uint32_t dayPrefixZeroCount_ = 0;
 
-    std::optional<int32_t> subId_;
-    std::optional<int32_t> contentId_;
-    std::optional<int32_t> addId_;
-    std::optional<int32_t> buttonFlexId_;
-    int32_t taskCount_ = 0;
-    CalendarEdgeAlign align_ = CalendarEdgeAlign::EDGE_ALIGN_END;
-    DimensionOffset offset_;
-    CalendarSettingData calendarData_;
-    bool isDialogShow_ = false;
-    bool isKeyWaiting_ = false;
-    bool isFirtFocus_ = true;
-    RefPtr<ClickEvent> clickListener_;
-    RefPtr<InputEvent> hoverListener_;
-    CalendarPickerSelectedType selected_ = CalendarPickerSelectedType::OTHER;
-    ACE_DISALLOW_COPY_AND_MOVE(CalendarPickerPattern);
+  int32_t yearIndex_ = 0;
+  int32_t monthIndex_ = 2;
+  int32_t dayIndex_ = 4;
+
+  std::optional<int32_t> subId_;
+  std::optional<int32_t> contentId_;
+  std::optional<int32_t> addId_;
+  std::optional<int32_t> buttonFlexId_;
+  int32_t taskCount_ = 0;
+  CalendarEdgeAlign align_ = CalendarEdgeAlign::EDGE_ALIGN_END;
+  DimensionOffset offset_;
+  CalendarSettingData calendarData_;
+  bool isDialogShow_ = false;
+  bool isKeyWaiting_ = false;
+  bool isFirtFocus_ = true;
+  RefPtr<ClickEvent> clickListener_;
+  RefPtr<InputEvent> hoverListener_;
+  CalendarPickerSelectedType selected_ = CalendarPickerSelectedType::OTHER;
+  ACE_DISALLOW_COPY_AND_MOVE(CalendarPickerPattern);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CALENDAR_PICKER_CALENDAR_PICKER_PATTERN_H

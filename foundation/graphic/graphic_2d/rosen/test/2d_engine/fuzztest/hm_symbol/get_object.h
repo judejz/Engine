@@ -21,24 +21,22 @@
 namespace OHOS {
 namespace Rosen {
 namespace SPText {
-static const uint8_t* g_data = nullptr;
+static const uint8_t *g_data = nullptr;
 static size_t g_size = 0;
 static size_t g_pos = 0;
 
-template<class T>
-T GetObject()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetObject() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
 } // namespace SPText
 } // namespace Rosen

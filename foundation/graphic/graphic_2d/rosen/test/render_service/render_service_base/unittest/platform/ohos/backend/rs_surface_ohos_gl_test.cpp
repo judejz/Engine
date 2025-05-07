@@ -27,10 +27,10 @@ namespace OHOS {
 namespace Rosen {
 class RSSurfaceOhosGlTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSSurfaceOhosGlTest::SetUpTestCase() {}
@@ -44,21 +44,20 @@ void RSSurfaceOhosGlTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require: issueI9K9FU
  */
-HWTEST_F(RSSurfaceOhosGlTest, FlushFrame001, TestSize.Level1)
-{
+HWTEST_F(RSSurfaceOhosGlTest, FlushFrame001, TestSize.Level1) {
+  sptr<Surface> producer = nullptr;
+  RSSurfaceOhosGl rsSurface(producer);
+  uint64_t uiTimestamp = 1;
+  std::unique_ptr<RSSurfaceFrame> frame = nullptr;
+  rsSurface.SetUiTimeStamp(frame, uiTimestamp);
+  EXPECT_FALSE(rsSurface.FlushFrame(frame, uiTimestamp));
+  {
     sptr<Surface> producer = nullptr;
     RSSurfaceOhosGl rsSurface(producer);
-    uint64_t uiTimestamp = 1;
-    std::unique_ptr<RSSurfaceFrame> frame = nullptr;
-    rsSurface.SetUiTimeStamp(frame, uiTimestamp);
-    EXPECT_FALSE(rsSurface.FlushFrame(frame, uiTimestamp));
-    {
-        sptr<Surface> producer = nullptr;
-        RSSurfaceOhosGl rsSurface(producer);
-        RenderContext renderContext;
-        rsSurface.SetRenderContext(&renderContext);
-        ASSERT_TRUE(rsSurface.FlushFrame(frame, uiTimestamp));
-    }
+    RenderContext renderContext;
+    rsSurface.SetRenderContext(&renderContext);
+    ASSERT_TRUE(rsSurface.FlushFrame(frame, uiTimestamp));
+  }
 }
 
 /**
@@ -67,19 +66,19 @@ HWTEST_F(RSSurfaceOhosGlTest, FlushFrame001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9K9FU
  */
-HWTEST_F(RSSurfaceOhosGlTest, ClearBuffer001, TestSize.Level1)
-{
-    sptr<Surface> producer = nullptr;
-    RSSurfaceOhosGl rsSurface(producer);
-    rsSurface.ClearBuffer();
+HWTEST_F(RSSurfaceOhosGlTest, ClearBuffer001, TestSize.Level1) {
+  sptr<Surface> producer = nullptr;
+  RSSurfaceOhosGl rsSurface(producer);
+  rsSurface.ClearBuffer();
 
-    RenderContext* renderContext = RenderContextFactory::GetInstance().CreateEngine();
-    rsSurface.SetRenderContext(renderContext);
-    rsSurface.ClearBuffer();
+  RenderContext *renderContext =
+      RenderContextFactory::GetInstance().CreateEngine();
+  rsSurface.SetRenderContext(renderContext);
+  rsSurface.ClearBuffer();
 
-    EGLSurface mEglSurface = EGL_NO_CONTEXT;
-    rsSurface.mEglSurface = mEglSurface;
-    rsSurface.ClearBuffer();
+  EGLSurface mEglSurface = EGL_NO_CONTEXT;
+  rsSurface.mEglSurface = mEglSurface;
+  rsSurface.ClearBuffer();
 }
 
 /**
@@ -88,50 +87,51 @@ HWTEST_F(RSSurfaceOhosGlTest, ClearBuffer001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9K9FU
  */
-HWTEST_F(RSSurfaceOhosGlTest, ClearBuffer002, TestSize.Level1)
-{
+HWTEST_F(RSSurfaceOhosGlTest, ClearBuffer002, TestSize.Level1) {
+  sptr<IConsumerSurface> cSurface = IConsumerSurface::Create("DisplayNode");
+  ASSERT_TRUE(cSurface != nullptr);
+  sptr<IBufferProducer> bp = cSurface->GetProducer();
+  sptr<Surface> pSurface = Surface::CreateSurfaceAsProducer(bp);
+  RSSurfaceOhosGl rsSurface(pSurface);
+#ifdef ACE_ENABLE_GPU
+  RenderContext *renderContext =
+      RenderContextFactory::GetInstance().CreateEngine();
+  if (renderContext) {
+    renderContext->InitializeEglContext();
+    rsSurface.SetRenderContext(renderContext);
+    int32_t width = 1;
+    int32_t height = 1;
+    uint64_t uiTimestamp = 1;
+    bool useAFBC = true;
+    rsSurface.RequestFrame(width, height, uiTimestamp, useAFBC);
+  }
+#endif
+  rsSurface.ClearBuffer();
+
+  {
     sptr<IConsumerSurface> cSurface = IConsumerSurface::Create("DisplayNode");
     ASSERT_TRUE(cSurface != nullptr);
     sptr<IBufferProducer> bp = cSurface->GetProducer();
     sptr<Surface> pSurface = Surface::CreateSurfaceAsProducer(bp);
     RSSurfaceOhosGl rsSurface(pSurface);
 #ifdef ACE_ENABLE_GPU
-    RenderContext* renderContext = RenderContextFactory::GetInstance().CreateEngine();
+    RenderContext *renderContext =
+        RenderContextFactory::GetInstance().CreateEngine();
     if (renderContext) {
-        renderContext->InitializeEglContext();
-        rsSurface.SetRenderContext(renderContext);
-        int32_t width = 1;
-        int32_t height = 1;
-        uint64_t uiTimestamp = 1;
-        bool useAFBC = true;
-        rsSurface.RequestFrame(width, height, uiTimestamp, useAFBC);
+      renderContext->InitializeEglContext();
+      rsSurface.SetRenderContext(renderContext);
+      int32_t width = 1;
+      int32_t height = 1;
+      uint64_t uiTimestamp = 1;
+      bool useAFBC = true;
+      rsSurface.RequestFrame(width, height, uiTimestamp, useAFBC);
     }
 #endif
+    EGLSurface mEglSurface = EGL_NO_CONTEXT;
+    rsSurface.mEglSurface = mEglSurface;
     rsSurface.ClearBuffer();
-
-    {
-        sptr<IConsumerSurface> cSurface = IConsumerSurface::Create("DisplayNode");
-        ASSERT_TRUE(cSurface != nullptr);
-        sptr<IBufferProducer> bp = cSurface->GetProducer();
-        sptr<Surface> pSurface = Surface::CreateSurfaceAsProducer(bp);
-        RSSurfaceOhosGl rsSurface(pSurface);
-#ifdef ACE_ENABLE_GPU
-        RenderContext* renderContext = RenderContextFactory::GetInstance().CreateEngine();
-        if (renderContext) {
-            renderContext->InitializeEglContext();
-            rsSurface.SetRenderContext(renderContext);
-            int32_t width = 1;
-            int32_t height = 1;
-            uint64_t uiTimestamp = 1;
-            bool useAFBC = true;
-            rsSurface.RequestFrame(width, height, uiTimestamp, useAFBC);
-        }
-#endif
-        EGLSurface mEglSurface = EGL_NO_CONTEXT;
-        rsSurface.mEglSurface = mEglSurface;
-        rsSurface.ClearBuffer();
-        ASSERT_EQ(rsSurface.mEglSurface, EGL_NO_SURFACE);
-    }
+    ASSERT_EQ(rsSurface.mEglSurface, EGL_NO_SURFACE);
+  }
 }
 
 /**
@@ -140,20 +140,20 @@ HWTEST_F(RSSurfaceOhosGlTest, ClearBuffer002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9K9FU
  */
-HWTEST_F(RSSurfaceOhosGlTest, ResetBufferAge001, TestSize.Level1)
-{
-    sptr<Surface> producer = nullptr;
-    RSSurfaceOhosGl rsSurface(producer);
-    rsSurface.ResetBufferAge();
+HWTEST_F(RSSurfaceOhosGlTest, ResetBufferAge001, TestSize.Level1) {
+  sptr<Surface> producer = nullptr;
+  RSSurfaceOhosGl rsSurface(producer);
+  rsSurface.ResetBufferAge();
 
-    RenderContext* renderContext = RenderContextFactory::GetInstance().CreateEngine();
-    rsSurface.SetRenderContext(renderContext);
-    rsSurface.ResetBufferAge();
+  RenderContext *renderContext =
+      RenderContextFactory::GetInstance().CreateEngine();
+  rsSurface.SetRenderContext(renderContext);
+  rsSurface.ResetBufferAge();
 
-    EGLSurface mEglSurface = EGL_NO_CONTEXT;
-    rsSurface.mEglSurface = mEglSurface;
-    rsSurface.ResetBufferAge();
-    ASSERT_EQ(rsSurface.mWindow, nullptr);
+  EGLSurface mEglSurface = EGL_NO_CONTEXT;
+  rsSurface.mEglSurface = mEglSurface;
+  rsSurface.ResetBufferAge();
+  ASSERT_EQ(rsSurface.mWindow, nullptr);
 }
 
 /**
@@ -162,51 +162,52 @@ HWTEST_F(RSSurfaceOhosGlTest, ResetBufferAge001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9K9FU
  */
-HWTEST_F(RSSurfaceOhosGlTest, ResetBufferAge002, TestSize.Level1)
-{
+HWTEST_F(RSSurfaceOhosGlTest, ResetBufferAge002, TestSize.Level1) {
+  sptr<IConsumerSurface> cSurface = IConsumerSurface::Create("DisplayNode");
+  ASSERT_TRUE(cSurface != nullptr);
+  sptr<IBufferProducer> bp = cSurface->GetProducer();
+  sptr<Surface> pSurface = Surface::CreateSurfaceAsProducer(bp);
+  RSSurfaceOhosGl rsSurface(pSurface);
+#ifdef ACE_ENABLE_GPU
+  RenderContext *renderContext =
+      RenderContextFactory::GetInstance().CreateEngine();
+  if (renderContext) {
+    renderContext->InitializeEglContext();
+    rsSurface.SetRenderContext(renderContext);
+    int32_t width = 1;
+    int32_t height = 1;
+    uint64_t uiTimestamp = 1;
+    bool useAFBC = true;
+    rsSurface.RequestFrame(width, height, uiTimestamp, useAFBC);
+  }
+#endif
+  rsSurface.ResetBufferAge();
+  EXPECT_EQ(rsSurface.mEglSurface, EGL_NO_SURFACE);
+
+  {
     sptr<IConsumerSurface> cSurface = IConsumerSurface::Create("DisplayNode");
     ASSERT_TRUE(cSurface != nullptr);
     sptr<IBufferProducer> bp = cSurface->GetProducer();
     sptr<Surface> pSurface = Surface::CreateSurfaceAsProducer(bp);
     RSSurfaceOhosGl rsSurface(pSurface);
 #ifdef ACE_ENABLE_GPU
-    RenderContext* renderContext = RenderContextFactory::GetInstance().CreateEngine();
+    RenderContext *renderContext =
+        RenderContextFactory::GetInstance().CreateEngine();
     if (renderContext) {
-        renderContext->InitializeEglContext();
-        rsSurface.SetRenderContext(renderContext);
-        int32_t width = 1;
-        int32_t height = 1;
-        uint64_t uiTimestamp = 1;
-        bool useAFBC = true;
-        rsSurface.RequestFrame(width, height, uiTimestamp, useAFBC);
+      renderContext->InitializeEglContext();
+      rsSurface.SetRenderContext(renderContext);
+      int32_t width = 1;
+      int32_t height = 1;
+      uint64_t uiTimestamp = 1;
+      bool useAFBC = true;
+      rsSurface.RequestFrame(width, height, uiTimestamp, useAFBC);
     }
 #endif
+    EGLSurface mEglSurface = EGL_NO_CONTEXT;
+    rsSurface.mEglSurface = mEglSurface;
     rsSurface.ResetBufferAge();
     EXPECT_EQ(rsSurface.mEglSurface, EGL_NO_SURFACE);
-    
-    {
-        sptr<IConsumerSurface> cSurface = IConsumerSurface::Create("DisplayNode");
-        ASSERT_TRUE(cSurface != nullptr);
-        sptr<IBufferProducer> bp = cSurface->GetProducer();
-        sptr<Surface> pSurface = Surface::CreateSurfaceAsProducer(bp);
-        RSSurfaceOhosGl rsSurface(pSurface);
-#ifdef ACE_ENABLE_GPU
-        RenderContext* renderContext = RenderContextFactory::GetInstance().CreateEngine();
-        if (renderContext) {
-            renderContext->InitializeEglContext();
-            rsSurface.SetRenderContext(renderContext);
-            int32_t width = 1;
-            int32_t height = 1;
-            uint64_t uiTimestamp = 1;
-            bool useAFBC = true;
-            rsSurface.RequestFrame(width, height, uiTimestamp, useAFBC);
-        }
-#endif
-        EGLSurface mEglSurface = EGL_NO_CONTEXT;
-        rsSurface.mEglSurface = mEglSurface;
-        rsSurface.ResetBufferAge();
-        EXPECT_EQ(rsSurface.mEglSurface, EGL_NO_SURFACE);
-    }
+  }
 }
 
 /**
@@ -215,28 +216,29 @@ HWTEST_F(RSSurfaceOhosGlTest, ResetBufferAge002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9K9FU
  */
-HWTEST_F(RSSurfaceOhosGlTest, RequestFrame001, TestSize.Level1)
-{
-    sptr<IConsumerSurface> cSurface = IConsumerSurface::Create("DisplayNode");
-    ASSERT_TRUE(cSurface != nullptr);
-    sptr<IBufferProducer> bp = cSurface->GetProducer();
-    sptr<Surface> pSurface = Surface::CreateSurfaceAsProducer(bp);
-    RSSurfaceOhosGl rsSurface(pSurface);
-    int32_t width = 1;
-    int32_t height = 1;
-    uint64_t uiTimestamp = 1;
-    bool useAFBC = true;
-    rsSurface.RequestFrame(width, height, uiTimestamp, useAFBC);
+HWTEST_F(RSSurfaceOhosGlTest, RequestFrame001, TestSize.Level1) {
+  sptr<IConsumerSurface> cSurface = IConsumerSurface::Create("DisplayNode");
+  ASSERT_TRUE(cSurface != nullptr);
+  sptr<IBufferProducer> bp = cSurface->GetProducer();
+  sptr<Surface> pSurface = Surface::CreateSurfaceAsProducer(bp);
+  RSSurfaceOhosGl rsSurface(pSurface);
+  int32_t width = 1;
+  int32_t height = 1;
+  uint64_t uiTimestamp = 1;
+  bool useAFBC = true;
+  rsSurface.RequestFrame(width, height, uiTimestamp, useAFBC);
 
-    RenderContext* renderContext = RenderContextFactory::GetInstance().CreateEngine();
-    rsSurface.SetRenderContext(renderContext);
-    rsSurface.RequestFrame(width, height, uiTimestamp, useAFBC);
+  RenderContext *renderContext =
+      RenderContextFactory::GetInstance().CreateEngine();
+  rsSurface.SetRenderContext(renderContext);
+  rsSurface.RequestFrame(width, height, uiTimestamp, useAFBC);
 
-    rsSurface.mWindow = CreateNativeWindowFromSurface(&rsSurface.producer_);
-    rsSurface.RequestFrame(width, height, uiTimestamp, useAFBC);
+  rsSurface.mWindow = CreateNativeWindowFromSurface(&rsSurface.producer_);
+  rsSurface.RequestFrame(width, height, uiTimestamp, useAFBC);
 
-    rsSurface.mEglSurface = EGL_NO_CONTEXT;
-    ASSERT_EQ(rsSurface.RequestFrame(width, height, uiTimestamp, useAFBC), nullptr);
+  rsSurface.mEglSurface = EGL_NO_CONTEXT;
+  ASSERT_EQ(rsSurface.RequestFrame(width, height, uiTimestamp, useAFBC),
+            nullptr);
 }
 } // namespace Rosen
 } // namespace OHOS

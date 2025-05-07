@@ -22,97 +22,60 @@
 namespace OHOS::Ace {
 
 class RenderBlock : public RenderNode {
-    DECLARE_ACE_TYPE(RenderBlock, RenderNode);
+  DECLARE_ACE_TYPE(RenderBlock, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
-    void PerformLayout() override;
+  void PerformLayout() override;
 
-    const Color& GetBlockColor() const
-    {
-        return blockColor_;
+  const Color &GetBlockColor() const { return blockColor_; }
+
+  const Color &GetHoverColor() const { return hoverColor_; }
+
+  void SetHoverColor(const Color &hoverColor) { hoverColor_ = hoverColor; }
+
+  Size Measure();
+
+  void SetFocus(bool focus) { isFocus_ = focus; }
+
+  bool GetFocus() const { return isFocus_; }
+
+  void SetRadiusScale(double radiusScale) {
+    if (radiusScale >= 1.0) {
+      radiusScale_ = radiusScale;
     }
+  }
 
-    const Color& GetHoverColor() const
-    {
-        return hoverColor_;
-    }
+  const Dimension &GetBlockSize() const { return blockSize_; }
 
-    void SetHoverColor(const Color& hoverColor)
-    {
-        hoverColor_ = hoverColor;
-    }
+  const Dimension &GetHotRegionWidth() const { return hotRegionWidth_; }
 
-    Size Measure();
+  const Dimension &GetHotRegionHeight() const { return hotRegionHeight_; }
 
-    void SetFocus(bool focus)
-    {
-        isFocus_ = focus;
-    }
+  void SetHover(bool isHover) { isHover_ = isHover; }
 
-    bool GetFocus() const
-    {
-        return isFocus_;
-    }
+  void SetPress(bool isPress) { isPress_ = isPress; }
 
-    void SetRadiusScale(double radiusScale)
-    {
-        if (radiusScale >= 1.0) {
-            radiusScale_ = radiusScale;
-        }
-    }
+  SliderMode GetMode() const { return mode_; }
 
-    const Dimension& GetBlockSize() const
-    {
-        return blockSize_;
-    }
-
-    const Dimension& GetHotRegionWidth() const
-    {
-        return hotRegionWidth_;
-    }
-
-    const Dimension& GetHotRegionHeight() const
-    {
-        return hotRegionHeight_;
-    }
-
-    void SetHover(bool isHover)
-    {
-        isHover_ = isHover;
-    }
-
-    void SetPress(bool isPress)
-    {
-        isPress_ = isPress;
-    }
-
-    SliderMode GetMode() const
-    {
-        return mode_;
-    }
-
-    void SetMode(SliderMode mode)
-    {
-        mode_ = mode;
-    }
+  void SetMode(SliderMode mode) { mode_ = mode; }
 
 protected:
-    bool isFocus_ = false;
-    bool isHover_ = false;
-    bool isPress_ = false;
-    double radiusScale_ = 1.0;
-    Dimension blockSize_;
-    Dimension hotRegionWidth_;
-    Dimension hotRegionHeight_;
+  bool isFocus_ = false;
+  bool isHover_ = false;
+  bool isPress_ = false;
+  double radiusScale_ = 1.0;
+  Dimension blockSize_;
+  Dimension hotRegionWidth_;
+  Dimension hotRegionHeight_;
 
 private:
-    Color blockColor_;
-    Color hoverColor_;
-    SliderMode mode_ = SliderMode::OUTSET;
+  Color blockColor_;
+  Color hoverColor_;
+  SliderMode mode_ = SliderMode::OUTSET;
 };
 
 } // namespace OHOS::Ace

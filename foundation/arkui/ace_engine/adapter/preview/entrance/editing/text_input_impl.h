@@ -27,11 +27,13 @@ namespace OHOS::Ace::Platform {
 
 class TextInputImpl : public TextInput {
 public:
-    TextInputImpl() = default;
-    ~TextInputImpl() override = default;
+  TextInputImpl() = default;
+  ~TextInputImpl() override = default;
 
-    RefPtr<TextInputConnection> Attach(const WeakPtr<TextInputClient>& client, const TextInputConfiguration& config,
-        const RefPtr<TaskExecutor>& taskExecutor, int32_t instanceId) override;
+  RefPtr<TextInputConnection> Attach(const WeakPtr<TextInputClient> &client,
+                                     const TextInputConfiguration &config,
+                                     const RefPtr<TaskExecutor> &taskExecutor,
+                                     int32_t instanceId) override;
 };
 
 } // namespace OHOS::Ace::Platform

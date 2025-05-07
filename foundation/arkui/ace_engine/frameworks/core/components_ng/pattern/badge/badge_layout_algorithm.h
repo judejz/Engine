@@ -22,42 +22,41 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT BadgeLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(BadgeLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(BadgeLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    BadgeLayoutAlgorithm() = default;
+  BadgeLayoutAlgorithm() = default;
 
-    ~BadgeLayoutAlgorithm() override = default;
+  ~BadgeLayoutAlgorithm() override = default;
 
-    void OnReset() override {}
+  void OnReset() override {}
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    void PerformMeasureSelf(LayoutWrapper* layoutWrapper);
+  void PerformMeasureSelf(LayoutWrapper *layoutWrapper);
 
-    inline double GetFontSizeInit(const std::optional<Dimension>& badgeFontSize)
-    {
-        if (badgeFontSize->Unit() == DimensionUnit::FP) {
-            return badgeFontSize->Value();
-        } else {
-            return badgeFontSize->ConvertToVp();
-        }
+  inline double GetFontSizeInit(const std::optional<Dimension> &badgeFontSize) {
+    if (badgeFontSize->Unit() == DimensionUnit::FP) {
+      return badgeFontSize->Value();
+    } else {
+      return badgeFontSize->ConvertToVp();
     }
+  }
 
-    inline double GetBadgeSizeInit(const std::optional<Dimension>& badgeCircleSize)
-    {
-        if (badgeCircleSize->Unit() == DimensionUnit::FP) {
-            return badgeCircleSize->Value();
-        } else {
-            return badgeCircleSize->ConvertToVp();
-        }
+  inline double
+  GetBadgeSizeInit(const std::optional<Dimension> &badgeCircleSize) {
+    if (badgeCircleSize->Unit() == DimensionUnit::FP) {
+      return badgeCircleSize->Value();
+    } else {
+      return badgeCircleSize->ConvertToVp();
     }
+  }
 
-    bool hasFontSize_ = true;
+  bool hasFontSize_ = true;
 
-    ACE_DISALLOW_COPY_AND_MOVE(BadgeLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(BadgeLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

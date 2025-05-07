@@ -23,26 +23,27 @@
 
 namespace OHOS::Ace::V2 {
 
-class ACE_EXPORT CheckboxGroupComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(CheckboxGroupComposedElement, InspectorComposedElement)
+class ACE_EXPORT CheckboxGroupComposedElement
+    : public InspectorComposedElement {
+  DECLARE_ACE_TYPE(CheckboxGroupComposedElement, InspectorComposedElement)
 
 public:
-    explicit CheckboxGroupComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~CheckboxGroupComposedElement() override = default;
+  explicit CheckboxGroupComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~CheckboxGroupComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetGroupName() const;
-    std::string GetSelectAll() const;
-    std::string GetSelectedColor() const;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetGroupName() const;
+  std::string GetSelectAll() const;
+  std::string GetSelectedColor() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return CheckableElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return CheckableElement::TypeId();
+  }
 
 private:
-    RefPtr<RenderCheckbox> GetRenderCheckbox() const;
+  RefPtr<RenderCheckbox> GetRenderCheckbox() const;
 };
 
 } // namespace OHOS::Ace::V2

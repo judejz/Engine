@@ -30,46 +30,38 @@ namespace OHOS::Ace::Framework {
 
 class ACE_FORCE_EXPORT ManifestParser : public Referenced {
 public:
-    ManifestParser();
-    ~ManifestParser() override = default;
+  ManifestParser();
+  ~ManifestParser() override = default;
 
-    const RefPtr<ManifestAppInfo>& GetAppInfo() const;
-    const RefPtr<ManifestRouter>& GetRouter() const;
-    const RefPtr<ManifestWidgetGroup>& GetWidget() const;
-    WindowConfig& GetWindowConfig();
+  const RefPtr<ManifestAppInfo> &GetAppInfo() const;
+  const RefPtr<ManifestRouter> &GetRouter() const;
+  const RefPtr<ManifestWidgetGroup> &GetWidget() const;
+  WindowConfig &GetWindowConfig();
 
-    bool IsWebFeature() const
-    {
-        return webFeature_;
-    }
-    bool IsUseLiteStyle() const
-    {
-        return useLiteStyle_;
-    }
-    int32_t GetMinPlatformVersion() const
-    {
-        return manifestAppInfo_->GetMinPlatformVersion();
-    }
+  bool IsWebFeature() const { return webFeature_; }
+  bool IsUseLiteStyle() const { return useLiteStyle_; }
+  int32_t GetMinPlatformVersion() const {
+    return manifestAppInfo_->GetMinPlatformVersion();
+  }
 
-    void SetPagePath(const std::string& pagePath)
-    {
-        if (manifestRouter_) {
-            manifestRouter_->InsertPageList(pagePath);
-        }
+  void SetPagePath(const std::string &pagePath) {
+    if (manifestRouter_) {
+      manifestRouter_->InsertPageList(pagePath);
     }
+  }
 
-    void Parse(const std::string& url);
-    void Printer();
+  void Parse(const std::string &url);
+  void Printer();
 
 private:
-    RefPtr<ManifestAppInfo> manifestAppInfo_;
-    RefPtr<ManifestRouter> manifestRouter_;
-    RefPtr<ManifestWidgetGroup> manifestWidget_;
-    RefPtr<ManifestWindow> manifestWindow_;
-    bool webFeature_ = false;
-    bool useLiteStyle_ = false;
+  RefPtr<ManifestAppInfo> manifestAppInfo_;
+  RefPtr<ManifestRouter> manifestRouter_;
+  RefPtr<ManifestWidgetGroup> manifestWidget_;
+  RefPtr<ManifestWindow> manifestWindow_;
+  bool webFeature_ = false;
+  bool useLiteStyle_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ManifestParser);
+  ACE_DISALLOW_COPY_AND_MOVE(ManifestParser);
 };
 
 } // namespace OHOS::Ace::Framework

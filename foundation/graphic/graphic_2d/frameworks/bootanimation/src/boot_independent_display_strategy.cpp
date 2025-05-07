@@ -19,37 +19,40 @@
 #include "transaction/rs_interfaces.h"
 
 using namespace OHOS;
-void BootIndependentDisplayStrategy::Display(int32_t duration, std::vector<BootAnimationConfig>& configs)
-{
-    LOGI("BootIndependentDisplayStrategy START");
-    Rosen::RSInterfaces& interface = Rosen::RSInterfaces::GetInstance();
-    BootAnimationConfig screenConfig;
-    for (const auto& config : configs) {
-        interface.SetScreenPowerStatus(config.screenId, Rosen::ScreenPowerStatus::POWER_STATUS_ON);
-        Rosen::RSScreenModeInfo modeInfo = interface.GetScreenActiveMode(config.screenId);
-        int screenWidth = modeInfo.GetScreenWidth();
-        int screenHeight = modeInfo.GetScreenHeight();
-        std::shared_ptr<BootAnimationOperation> op = std::make_shared<BootAnimationOperation>();
-        Rosen::ScreenId defaultId = interface.GetDefaultScreenId();
-        if (config.screenId != defaultId) {
-            op->SetSoundEnable(false);
-        } else {
-            screenConfig = config;
-        }
-        op->Init(config, screenWidth, screenHeight, duration);
-        operators_.emplace_back(op);
+void BootIndependentDisplayStrategy::Display(
+    int32_t duration, std::vector<BootAnimationConfig> &configs) {
+  LOGI("BootIndependentDisplayStrategy START");
+  Rosen::RSInterfaces &interface = Rosen::RSInterfaces::GetInstance();
+  BootAnimationConfig screenConfig;
+  for (const auto &config : configs) {
+    interface.SetScreenPowerStatus(config.screenId,
+                                   Rosen::ScreenPowerStatus::POWER_STATUS_ON);
+    Rosen::RSScreenModeInfo modeInfo =
+        interface.GetScreenActiveMode(config.screenId);
+    int screenWidth = modeInfo.GetScreenWidth();
+    int screenHeight = modeInfo.GetScreenHeight();
+    std::shared_ptr<BootAnimationOperation> op =
+        std::make_shared<BootAnimationOperation>();
+    Rosen::ScreenId defaultId = interface.GetDefaultScreenId();
+    if (config.screenId != defaultId) {
+      op->SetSoundEnable(false);
+    } else {
+      screenConfig = config;
     }
+    op->Init(config, screenWidth, screenHeight, duration);
+    operators_.emplace_back(op);
+  }
 
-    for (const auto& op : operators_) {
-        op->GetThread().join();
-    }
+  for (const auto &op : operators_) {
+    op->GetThread().join();
+  }
 
-    if (CheckNeedOtaCompile()) {
-        bootCompileProgress_ = std::make_shared<BootCompileProgress>();
-        bootCompileProgress_->Init(screenConfig);
-    }
+  if (CheckNeedOtaCompile()) {
+    bootCompileProgress_ = std::make_shared<BootCompileProgress>();
+    bootCompileProgress_->Init(screenConfig);
+  }
 
-    while (!CheckExitAnimation()) {
-        usleep(SLEEP_TIME_US);
-    }
+  while (!CheckExitAnimation()) {
+    usleep(SLEEP_TIME_US);
+  }
 }

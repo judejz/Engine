@@ -30,17 +30,14 @@ class Context;
 
 class CJAbilityStageContext : public FFI::FFIData {
 public:
-    explicit CJAbilityStageContext(std::weak_ptr<Context> &&abilityStageContext)
-        :abilityStageContext_(std::move(abilityStageContext)){};
+  explicit CJAbilityStageContext(std::weak_ptr<Context> &&abilityStageContext)
+      : abilityStageContext_(std::move(abilityStageContext)){};
 
-    std::shared_ptr<AppExecFwk::HapModuleInfo> GetHapModuleInfo();
-    std::shared_ptr<Context> GetContext()
-    {
-        return abilityStageContext_.lock();
-    }
+  std::shared_ptr<AppExecFwk::HapModuleInfo> GetHapModuleInfo();
+  std::shared_ptr<Context> GetContext() { return abilityStageContext_.lock(); }
 
 private:
-    std::weak_ptr<Context> abilityStageContext_;
+  std::weak_ptr<Context> abilityStageContext_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

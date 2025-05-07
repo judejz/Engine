@@ -20,15 +20,15 @@
 
 namespace OHOS::Ace::Framework {
 
-NG::HitTestMode JsTouchInterceptFunction::Execute(TouchEventInfo& info)
-{
-    JSRef<JSVal> param = JSRef<JSObject>::Cast(JsTouchFunction::CreateJSEventInfo(info));
-    auto jsValue = JsFunction::ExecuteJS(1, &param);
-    auto returnValue = NG::HitTestMode::HTMDEFAULT;
-    if (jsValue->IsNumber()) {
-        returnValue = static_cast<NG::HitTestMode>(jsValue->ToNumber<int32_t>());
-    }
-    return returnValue;
+NG::HitTestMode JsTouchInterceptFunction::Execute(TouchEventInfo &info) {
+  JSRef<JSVal> param =
+      JSRef<JSObject>::Cast(JsTouchFunction::CreateJSEventInfo(info));
+  auto jsValue = JsFunction::ExecuteJS(1, &param);
+  auto returnValue = NG::HitTestMode::HTMDEFAULT;
+  if (jsValue->IsNumber()) {
+    returnValue = static_cast<NG::HitTestMode>(jsValue->ToNumber<int32_t>());
+  }
+  return returnValue;
 }
 
 } // namespace OHOS::Ace::Framework

@@ -27,78 +27,88 @@ namespace OHOS::Ace {
 std::unique_ptr<ViewContextModel> ViewContextModel::instance_ = nullptr;
 std::mutex ViewContextModel::mutex_;
 
-ViewContextModel* ViewContextModel::GetInstance()
-{
+ViewContextModel *ViewContextModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::ViewContextModelNG());
+      instance_.reset(new NG::ViewContextModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::ViewContextModelNG());
-            } else {
-                instance_.reset(new Framework::ViewContextModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::ViewContextModelNG());
+      } else {
+        instance_.reset(new Framework::ViewContextModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::NG {
-void ViewContextModelNG::closeAnimation(const AnimationOption& option, bool needFlush)
-{
-    NG::ViewStackProcessor::GetInstance()->SetImplicitAnimationOption(option);
-    if (needFlush) {
-        NG::ViewStackProcessor::GetInstance()->FlushImplicitAnimation();
-    }
-    auto container = Container::Current();
-    CHECK_NULL_VOID(container);
-    auto pipelineContext = AceType::DynamicCast<PipelineContext>(container->GetPipelineContext());
-    CHECK_NULL_VOID(pipelineContext);
-    pipelineContext->CloseFrontendAnimation();
+void ViewContextModelNG::closeAnimation(const AnimationOption &option,
+                                        bool needFlush) {
+  NG::ViewStackProcessor::GetInstance()->SetImplicitAnimationOption(option);
+  if (needFlush) {
+    NG::ViewStackProcessor::GetInstance()->FlushImplicitAnimation();
+  }
+  auto container = Container::Current();
+  CHECK_NULL_VOID(container);
+  auto pipelineContext =
+      AceType::DynamicCast<PipelineContext>(container->GetPipelineContext());
+  CHECK_NULL_VOID(pipelineContext);
+  pipelineContext->CloseFrontendAnimation();
 }
 
-void ViewContextModelNG::openAnimation(const AnimationOption& option)
-{
-    NG::ViewStackProcessor::GetInstance()->SetImplicitAnimationOption(option);
-    NG::ViewStackProcessor::GetInstance()->FlushImplicitAnimation();
+void ViewContextModelNG::openAnimation(const AnimationOption &option) {
+  NG::ViewStackProcessor::GetInstance()->SetImplicitAnimationOption(option);
+  NG::ViewStackProcessor::GetInstance()->FlushImplicitAnimation();
 
-    auto container = Container::Current();
-    CHECK_NULL_VOID(container);
-    auto pipelineContext = AceType::DynamicCast<PipelineContext>(container->GetPipelineContext());
-    CHECK_NULL_VOID(pipelineContext);
-    pipelineContext->OpenFrontendAnimation(option, option.GetCurve(), option.GetOnFinishEvent());
+  auto container = Container::Current();
+  CHECK_NULL_VOID(container);
+  auto pipelineContext =
+      AceType::DynamicCast<PipelineContext>(container->GetPipelineContext());
+  CHECK_NULL_VOID(pipelineContext);
+  pipelineContext->OpenFrontendAnimation(option, option.GetCurve(),
+                                         option.GetOnFinishEvent());
 }
 
 int32_t ViewContextModelNG::OpenBindSheet(
-    const RefPtr<NG::FrameNode>& sheetContentNode, std::function<void()>&& titleBuildFunc, NG::SheetStyle& sheetStyle,
-    std::function<void()>&& onAppear, std::function<void()>&& onDisappear, std::function<void()>&& shouldDismiss,
-    std::function<void(const int32_t info)>&& onWillDismiss, std::function<void()>&& onWillAppear,
-    std::function<void()>&& onWillDisappear, std::function<void(const float)>&& onHeightDidChange,
-    std::function<void(const float)>&& onDetentsDidChange, std::function<void(const float)>&& onWidthDidChange,
-    std::function<void(const float)>&& onTypeDidChange, std::function<void()>&& sheetSpringBack,
-    int32_t currentInstanceId, int32_t targetId)
-{
-    return SheetManager::GetInstance().OpenBindSheetByUIContext(sheetContentNode, std::move(titleBuildFunc),
-        sheetStyle, std::move(onAppear), std::move(onDisappear), std::move(shouldDismiss), std::move(onWillDismiss),
-        std::move(onWillAppear), std::move(onWillDisappear), std::move(onHeightDidChange),
-        std::move(onDetentsDidChange), std::move(onWidthDidChange), std::move(onTypeDidChange),
-        std::move(sheetSpringBack), currentInstanceId, targetId);
+    const RefPtr<NG::FrameNode> &sheetContentNode,
+    std::function<void()> &&titleBuildFunc, NG::SheetStyle &sheetStyle,
+    std::function<void()> &&onAppear, std::function<void()> &&onDisappear,
+    std::function<void()> &&shouldDismiss,
+    std::function<void(const int32_t info)> &&onWillDismiss,
+    std::function<void()> &&onWillAppear,
+    std::function<void()> &&onWillDisappear,
+    std::function<void(const float)> &&onHeightDidChange,
+    std::function<void(const float)> &&onDetentsDidChange,
+    std::function<void(const float)> &&onWidthDidChange,
+    std::function<void(const float)> &&onTypeDidChange,
+    std::function<void()> &&sheetSpringBack, int32_t currentInstanceId,
+    int32_t targetId) {
+  return SheetManager::GetInstance().OpenBindSheetByUIContext(
+      sheetContentNode, std::move(titleBuildFunc), sheetStyle,
+      std::move(onAppear), std::move(onDisappear), std::move(shouldDismiss),
+      std::move(onWillDismiss), std::move(onWillAppear),
+      std::move(onWillDisappear), std::move(onHeightDidChange),
+      std::move(onDetentsDidChange), std::move(onWidthDidChange),
+      std::move(onTypeDidChange), std::move(sheetSpringBack), currentInstanceId,
+      targetId);
 }
 
-int32_t ViewContextModelNG::UpdateBindSheet(const RefPtr<NG::FrameNode>& sheetContentNode,
-    NG::SheetStyle& sheetStyle, bool isPartialUpdate, int32_t currentInstanceId)
-{
-    return SheetManager::GetInstance().UpdateBindSheetByUIContext(
-        sheetContentNode, sheetStyle, isPartialUpdate, currentInstanceId);
+int32_t ViewContextModelNG::UpdateBindSheet(
+    const RefPtr<NG::FrameNode> &sheetContentNode, NG::SheetStyle &sheetStyle,
+    bool isPartialUpdate, int32_t currentInstanceId) {
+  return SheetManager::GetInstance().UpdateBindSheetByUIContext(
+      sheetContentNode, sheetStyle, isPartialUpdate, currentInstanceId);
 }
 
-int32_t ViewContextModelNG::CloseBindSheet(const RefPtr<NG::FrameNode>& sheetContentNode, int32_t currentInstanceId)
-{
-    return SheetManager::GetInstance().CloseBindSheetByUIContext(sheetContentNode, currentInstanceId);
+int32_t ViewContextModelNG::CloseBindSheet(
+    const RefPtr<NG::FrameNode> &sheetContentNode, int32_t currentInstanceId) {
+  return SheetManager::GetInstance().CloseBindSheetByUIContext(
+      sheetContentNode, currentInstanceId);
 }
 } // namespace OHOS::Ace::NG

@@ -20,18 +20,27 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkMenuItemCreateByBuilder(void(*builder)());
-CJ_EXPORT void FfiOHOSAceFrameworkMenuItemCreateByOption(const char* startIcon,
-    const char* content, const char* endIcon, const char* labelInfo, void(*builder)());
+CJ_EXPORT void FfiOHOSAceFrameworkMenuItemCreateByBuilder(void (*builder)());
+CJ_EXPORT void FfiOHOSAceFrameworkMenuItemCreateByOption(const char *startIcon,
+                                                         const char *content,
+                                                         const char *endIcon,
+                                                         const char *labelInfo,
+                                                         void (*builder)());
 CJ_EXPORT void FfiOHOSAceFrameworkMenuItemIsSelected(bool value);
 CJ_EXPORT void FfiOHOSAceFrameworkMenuItemSelectIconByBool(bool value);
-CJ_EXPORT void FfiOHOSAceFrameworkMenuItemSelectIconByResource(const char* value);
-CJ_EXPORT void FfiOHOSAceFrameworkMenuItemContentFont(
-    double size, int32_t unit, const char* weight, const char* family, int32_t style);
+CJ_EXPORT void
+FfiOHOSAceFrameworkMenuItemSelectIconByResource(const char *value);
+CJ_EXPORT void FfiOHOSAceFrameworkMenuItemContentFont(double size, int32_t unit,
+                                                      const char *weight,
+                                                      const char *family,
+                                                      int32_t style);
 CJ_EXPORT void FfiOHOSAceFrameworkMenuItemContentFontColor(uint32_t value);
-CJ_EXPORT void FfiOHOSAceFrameworkMenuItemLabelFont(
-    double size, int32_t unit, const char* weight, const char* family, int32_t style);
+CJ_EXPORT void FfiOHOSAceFrameworkMenuItemLabelFont(double size, int32_t unit,
+                                                    const char *weight,
+                                                    const char *family,
+                                                    int32_t style);
 CJ_EXPORT void FfiOHOSAceFrameworkMenuItemLabelFontColor(uint32_t value);
-CJ_EXPORT void FfiOHOSAceFrameworkMenuItemOnChange(void (*callback)(bool isChecked));
+CJ_EXPORT void
+FfiOHOSAceFrameworkMenuItemOnChange(void (*callback)(bool isChecked));
 }
 #endif // OHOS_ACE_FRAMEWORK_CJ_MENU_ITEM_FFI_H

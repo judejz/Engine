@@ -23,19 +23,20 @@ namespace UDMF {
 constexpr int MAX_TEXT_LEN = 20 * 1024 * 1024;
 class API_EXPORT Text : public UnifiedRecord {
 public:
-    Text();
-    explicit Text(UDDetails &variantMap);
-    Text(UDType type, ValueType value);
+  Text();
+  explicit Text(UDDetails &variantMap);
+  Text(UDType type, ValueType value);
 
-    int64_t GetSize() override;
+  int64_t GetSize() override;
 
-    void SetDetails(UDDetails &variantMap);
-    UDDetails GetDetails() const;
+  void SetDetails(UDDetails &variantMap);
+  UDDetails GetDetails() const;
 
 protected:
-    UDDetails details_;
+  UDDetails details_;
+
 private:
-    void InitObject();
+  void InitObject();
 };
 } // namespace UDMF
 } // namespace OHOS

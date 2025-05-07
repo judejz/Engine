@@ -16,18 +16,14 @@
 #include "base/view_data/view_data_wrap.h"
 
 namespace OHOS::Ace {
-RefPtr<PageNodeInfoWrap> PageNodeInfoWrap::CreatePageNodeInfoWrap()
-{
-    return nullptr;
+RefPtr<PageNodeInfoWrap> PageNodeInfoWrap::CreatePageNodeInfoWrap() {
+  return nullptr;
 }
 
-RefPtr<ViewDataWrap> ViewDataWrap::CreateViewDataWrap()
-{
-    return nullptr;
-}
+RefPtr<ViewDataWrap> ViewDataWrap::CreateViewDataWrap() { return nullptr; }
 
-RefPtr<ViewDataWrap> ViewDataWrap::CreateViewDataWrap(const AbilityBase::ViewData& viewData)
-{
-    return nullptr;
+RefPtr<ViewDataWrap>
+ViewDataWrap::CreateViewDataWrap(const AbilityBase::ViewData &viewData) {
+  return nullptr;
 }
 } // namespace OHOS::Ace

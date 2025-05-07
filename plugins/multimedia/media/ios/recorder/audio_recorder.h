@@ -18,17 +18,16 @@
 
 #import <AVFoundation/AVFoundation.h>
 
-@interface AudioRecorder : NSObject<AVAudioRecorderDelegate>
-{
-    NSURL *strUrl_;
-    AVAudioRecorder *avAudioRecorder_;
-    bool isPause_;
-    NSDictionary *dicSetting_;
-    int audioEncoder_;
-    float audioSampleRate_;
-    int audioChannels_;
-    int audioEncodingBitRate_;
-    int audioOutputFormat_;
+@interface AudioRecorder : NSObject <AVAudioRecorderDelegate> {
+  NSURL *strUrl_;
+  AVAudioRecorder *avAudioRecorder_;
+  bool isPause_;
+  NSDictionary *dicSetting_;
+  int audioEncoder_;
+  float audioSampleRate_;
+  int audioChannels_;
+  int audioEncodingBitRate_;
+  int audioOutputFormat_;
 }
 
 - (void)initDicSetting;
@@ -49,4 +48,4 @@
 - (void)reset;
 - (void)releaseAudioRecorder;
 @end
-#endif //MULTIMEDIA_MEDIA_IOS_RECORDER_AUDIO_RECORDER_H
+#endif // MULTIMEDIA_MEDIA_IOS_RECORDER_AUDIO_RECORDER_H

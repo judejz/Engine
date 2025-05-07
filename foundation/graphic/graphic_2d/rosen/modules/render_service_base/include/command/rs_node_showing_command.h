@@ -26,107 +26,107 @@ namespace Rosen {
 class RSRenderPropertyBase;
 
 enum RSNodeShowingCommandType : uint16_t {
-    GET_RENDER_PROPERTY,
-    GET_RENDER_PROPERTIES,
-    GET_VALUE_FRACTION,
+  GET_RENDER_PROPERTY,
+  GET_RENDER_PROPERTIES,
+  GET_VALUE_FRACTION,
 };
 
-class RSB_EXPORT RSNodeGetShowingPropertyAndCancelAnimation : public RSSyncTask {
-    constexpr static uint16_t commandType = RS_NODE_SYNCHRONOUS_READ_PROPERTY;
-    constexpr static uint16_t commandSubType = GET_RENDER_PROPERTY;
+class RSB_EXPORT RSNodeGetShowingPropertyAndCancelAnimation
+    : public RSSyncTask {
+  constexpr static uint16_t commandType = RS_NODE_SYNCHRONOUS_READ_PROPERTY;
+  constexpr static uint16_t commandSubType = GET_RENDER_PROPERTY;
 
 public:
-    explicit RSNodeGetShowingPropertyAndCancelAnimation(
-        NodeId targetId, std::shared_ptr<RSRenderPropertyBase> property, uint64_t timeoutNS = 1e8)
-        : RSSyncTask(timeoutNS), targetId_(targetId), property_(property)
-    {}
-    ~RSNodeGetShowingPropertyAndCancelAnimation() override = default;
+  explicit RSNodeGetShowingPropertyAndCancelAnimation(
+      NodeId targetId, std::shared_ptr<RSRenderPropertyBase> property,
+      uint64_t timeoutNS = 1e8)
+      : RSSyncTask(timeoutNS), targetId_(targetId), property_(property) {}
+  ~RSNodeGetShowingPropertyAndCancelAnimation() override = default;
 
-    bool Marshalling(Parcel& parcel) const override;
-    static RSCommand* Unmarshalling(Parcel& parcel);
+  bool Marshalling(Parcel &parcel) const override;
+  static RSCommand *Unmarshalling(Parcel &parcel);
 
-    bool CheckHeader(Parcel& parcel) const override;
-    bool ReadFromParcel(Parcel& parcel) override;
+  bool CheckHeader(Parcel &parcel) const override;
+  bool ReadFromParcel(Parcel &parcel) override;
 
-    void Process(RSContext& context) override;
-    std::shared_ptr<RSRenderPropertyBase> GetProperty() const
-    {
-        return property_;
-    }
-    bool IsTimeout() const
-    {
-        return isTimeout_;
-    }
+  void Process(RSContext &context) override;
+  std::shared_ptr<RSRenderPropertyBase> GetProperty() const {
+    return property_;
+  }
+  bool IsTimeout() const { return isTimeout_; }
 
 private:
-    NodeId targetId_ = 0;
-    std::shared_ptr<RSRenderPropertyBase> property_;
-    bool isTimeout_ = true;
-    using Registrar = RSCommandRegister<commandType, commandSubType, Unmarshalling>;
-    static Registrar instance_;
+  NodeId targetId_ = 0;
+  std::shared_ptr<RSRenderPropertyBase> property_;
+  bool isTimeout_ = true;
+  using Registrar =
+      RSCommandRegister<commandType, commandSubType, Unmarshalling>;
+  static Registrar instance_;
 };
 
-class RSB_EXPORT RSNodeGetShowingPropertiesAndCancelAnimation : public RSSyncTask {
-    constexpr static uint16_t commandType = RS_NODE_SYNCHRONOUS_READ_PROPERTY;
-    constexpr static uint16_t commandSubType = GET_RENDER_PROPERTIES;
+class RSB_EXPORT RSNodeGetShowingPropertiesAndCancelAnimation
+    : public RSSyncTask {
+  constexpr static uint16_t commandType = RS_NODE_SYNCHRONOUS_READ_PROPERTY;
+  constexpr static uint16_t commandSubType = GET_RENDER_PROPERTIES;
 
 public:
-    using PropertiesMap = std::map<std::pair<NodeId, PropertyId>,
-        std::pair<std::shared_ptr<RSRenderPropertyBase>, std::vector<AnimationId>>>;
-    explicit RSNodeGetShowingPropertiesAndCancelAnimation(uint64_t timeoutNS, PropertiesMap&& map)
-        : RSSyncTask(timeoutNS), propertiesMap_(std::move(map))
-    {}
-    ~RSNodeGetShowingPropertiesAndCancelAnimation() override = default;
+  using PropertiesMap =
+      std::map<std::pair<NodeId, PropertyId>,
+               std::pair<std::shared_ptr<RSRenderPropertyBase>,
+                         std::vector<AnimationId>>>;
+  explicit RSNodeGetShowingPropertiesAndCancelAnimation(uint64_t timeoutNS,
+                                                        PropertiesMap &&map)
+      : RSSyncTask(timeoutNS), propertiesMap_(std::move(map)) {}
+  ~RSNodeGetShowingPropertiesAndCancelAnimation() override = default;
 
-    bool Marshalling(Parcel& parcel) const override;
-    static RSCommand* Unmarshalling(Parcel& parcel);
+  bool Marshalling(Parcel &parcel) const override;
+  static RSCommand *Unmarshalling(Parcel &parcel);
 
-    bool CheckHeader(Parcel& parcel) const override;
-    bool ReadFromParcel(Parcel& parcel) override;
+  bool CheckHeader(Parcel &parcel) const override;
+  bool ReadFromParcel(Parcel &parcel) override;
 
-    void Process(RSContext& context) override;
+  void Process(RSContext &context) override;
 
-    const PropertiesMap& GetProperties() const
-    {
-        return this->propertiesMap_;
-    }
+  const PropertiesMap &GetProperties() const { return this->propertiesMap_; }
 
 private:
-    RSNodeGetShowingPropertiesAndCancelAnimation(uint64_t timeoutNS): RSSyncTask(timeoutNS) {}
-    PropertiesMap propertiesMap_;
-    using Registrar = RSCommandRegister<commandType, commandSubType, Unmarshalling>;
-    static Registrar instance_;
+  RSNodeGetShowingPropertiesAndCancelAnimation(uint64_t timeoutNS)
+      : RSSyncTask(timeoutNS) {}
+  PropertiesMap propertiesMap_;
+  using Registrar =
+      RSCommandRegister<commandType, commandSubType, Unmarshalling>;
+  static Registrar instance_;
 };
 
-class RSB_EXPORT RSNodeGetAnimationsValueFraction: public RSSyncTask {
-    constexpr static uint16_t commandType = RS_NODE_SYNCHRONOUS_GET_VALUE_FRACTION;
-    constexpr static uint16_t commandSubType = GET_VALUE_FRACTION;
+class RSB_EXPORT RSNodeGetAnimationsValueFraction : public RSSyncTask {
+  constexpr static uint16_t commandType =
+      RS_NODE_SYNCHRONOUS_GET_VALUE_FRACTION;
+  constexpr static uint16_t commandSubType = GET_VALUE_FRACTION;
 
 public:
-    explicit RSNodeGetAnimationsValueFraction(uint64_t timeoutNS, NodeId nodeId, AnimationId animationId)
-        : RSSyncTask(timeoutNS), nodeId_(nodeId), animationId_(animationId)
-    {}
-    ~RSNodeGetAnimationsValueFraction() override = default;
+  explicit RSNodeGetAnimationsValueFraction(uint64_t timeoutNS, NodeId nodeId,
+                                            AnimationId animationId)
+      : RSSyncTask(timeoutNS), nodeId_(nodeId), animationId_(animationId) {}
+  ~RSNodeGetAnimationsValueFraction() override = default;
 
-    bool Marshalling(Parcel& parcel) const override;
-    static RSCommand* Unmarshalling(Parcel& parcel);
+  bool Marshalling(Parcel &parcel) const override;
+  static RSCommand *Unmarshalling(Parcel &parcel);
 
-    bool CheckHeader(Parcel& parcel) const override;
-    bool ReadFromParcel(Parcel& parcel) override;
+  bool CheckHeader(Parcel &parcel) const override;
+  bool ReadFromParcel(Parcel &parcel) override;
 
-    void Process(RSContext& context) override;
+  void Process(RSContext &context) override;
 
-    float GetFraction() const
-    {
-        return fraction_;
-    }
+  float GetFraction() const { return fraction_; }
 
 private:
-    RSNodeGetAnimationsValueFraction(uint64_t timeoutNS): RSSyncTask(timeoutNS) {}
-    NodeId nodeId_;
-    AnimationId animationId_;
-    float fraction_ { 0.0f };
-    static inline RSCommandRegister<commandType, commandSubType, Unmarshalling> registry;
+  RSNodeGetAnimationsValueFraction(uint64_t timeoutNS)
+      : RSSyncTask(timeoutNS) {}
+  NodeId nodeId_;
+  AnimationId animationId_;
+  float fraction_{0.0f};
+  static inline RSCommandRegister<commandType, commandSubType, Unmarshalling>
+      registry;
 };
 } // namespace Rosen
 } // namespace OHOS

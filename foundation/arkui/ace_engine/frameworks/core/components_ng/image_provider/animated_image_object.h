@@ -20,25 +20,26 @@
 
 namespace OHOS::Ace::NG {
 class AnimatedImageObject : public ImageObject {
-    DECLARE_ACE_TYPE(AnimatedImageObject, ImageObject);
+  DECLARE_ACE_TYPE(AnimatedImageObject, ImageObject);
 
 public:
-    AnimatedImageObject(const ImageSourceInfo& src, const SizeF& imageSize, const RefPtr<ImageData>& data)
-        : ImageObject(src, imageSize, data)
-    {}
-    ~AnimatedImageObject() override = default;
+  AnimatedImageObject(const ImageSourceInfo &src, const SizeF &imageSize,
+                      const RefPtr<ImageData> &data)
+      : ImageObject(src, imageSize, data) {}
+  ~AnimatedImageObject() override = default;
 
-    void MakeCanvasImage(const RefPtr<ImageLoadingContext>& ctx, const SizeF& resizeTarget, bool forceResize,
-        bool syncLoad, bool loadInVipChannel) override;
+  void MakeCanvasImage(const RefPtr<ImageLoadingContext> &ctx,
+                       const SizeF &resizeTarget, bool forceResize,
+                       bool syncLoad, bool loadInVipChannel) override;
 
-    RefPtr<ImageObject> Clone() override;
+  RefPtr<ImageObject> Clone() override;
 
-    void ClearData() override
-    {
-        // do nothing. AnimatedImage keeps data in memory.
-    }
+  void ClearData() override {
+    // do nothing. AnimatedImage keeps data in memory.
+  }
+
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(AnimatedImageObject);
+  ACE_DISALLOW_COPY_AND_MOVE(AnimatedImageObject);
 };
 } // namespace OHOS::Ace::NG
 

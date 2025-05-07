@@ -23,9 +23,9 @@ namespace OHOS::Ace::Framework {
 
 class JSCamera : public JSViewAbstract, public JSInteractableView {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void JsDevicePosition(int32_t value);
-    static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void JsDevicePosition(int32_t value);
+  static void JSBind(BindingTarget globalObj);
 };
 
 } // namespace OHOS::Ace::Framework

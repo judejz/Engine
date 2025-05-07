@@ -15,19 +15,21 @@
 #ifndef FOUNDATION_ACE_ADAPTER_IOS_ENTRANCE_ACE_PLATFORM_PLUGIN_H
 #define FOUNDATION_ACE_ADAPTER_IOS_ENTRANCE_ACE_PLATFORM_PLUGIN_H
 
-#import <Foundation/Foundation.h>
-#import "adapter/ios/entrance/resource/AceResourceRegisterOC.h"
 #import "PlatformViewFactory.h"
+#import "adapter/ios/entrance/resource/AceResourceRegisterOC.h"
+#import <Foundation/Foundation.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface AcePlatformPlugin : NSObject
 
 - (instancetype)initPlatformPlugin:(id)target
-    instanceId:(int32_t)instanceId moduleName:(NSString *_Nonnull)moduleName;
+                        instanceId:(int32_t)instanceId
+                        moduleName:(NSString *_Nonnull)moduleName;
 - (void)notifyLifecycleChanged:(BOOL)isBackground;
 - (void)platformRelease;
-- (void)registerPlatformViewFactory:(NSObject<PlatformViewFactory> *)platformViewFactory;
+- (void)registerPlatformViewFactory:
+    (NSObject<PlatformViewFactory> *)platformViewFactory;
 @end
 
 NS_ASSUME_NONNULL_END

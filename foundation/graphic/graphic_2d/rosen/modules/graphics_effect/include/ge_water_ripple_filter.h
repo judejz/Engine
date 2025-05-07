@@ -14,12 +14,12 @@
  */
 #ifndef GRAPHICS_EFFECT_GE_WATER_RIPPLE_FILTER_H
 #define GRAPHICS_EFFECT_GE_WATER_RIPPLE_FILTER_H
- 
+
 #include <memory>
- 
+
 #include "ge_shader_filter.h"
 #include "ge_visual_effect.h"
- 
+
 #include "draw/canvas.h"
 #include "effect/color_filter.h"
 #include "effect/runtime_effect.h"
@@ -27,27 +27,30 @@
 #include "image/image.h"
 #include "utils/matrix.h"
 #include "utils/rect.h"
- 
+
 namespace OHOS {
 namespace Rosen {
 class GEWaterRippleFilter : public GEShaderFilter {
 public:
-    GEWaterRippleFilter(const Drawing::GEWaterRippleFilterParams& params);
-    ~GEWaterRippleFilter() override = default;
- 
-    std::shared_ptr<Drawing::Image> ProcessImage(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image> image,
-        const Drawing::Rect& src, const Drawing::Rect& dst) override;
- 
-private:
-    std::shared_ptr<Drawing::RuntimeEffect> GetWaterRippleEffectSM(const int rippleMode);
-    std::shared_ptr<Drawing::RuntimeEffect> GetWaterRippleEffectSS();
-    float progress_ = 0.0f;
-    uint32_t waveCount_ = 2;
-    float rippleCenterX_ = 0.5f;
-    float rippleCenterY_ = 0.7f;
-    uint32_t rippleMode_ = 1;
+  GEWaterRippleFilter(const Drawing::GEWaterRippleFilterParams &params);
+  ~GEWaterRippleFilter() override = default;
 
-    inline static const std::string shaderStringSMsend = R"(
+  std::shared_ptr<Drawing::Image>
+  ProcessImage(Drawing::Canvas &canvas,
+               const std::shared_ptr<Drawing::Image> image,
+               const Drawing::Rect &src, const Drawing::Rect &dst) override;
+
+private:
+  std::shared_ptr<Drawing::RuntimeEffect>
+  GetWaterRippleEffectSM(const int rippleMode);
+  std::shared_ptr<Drawing::RuntimeEffect> GetWaterRippleEffectSS();
+  float progress_ = 0.0f;
+  uint32_t waveCount_ = 2;
+  float rippleCenterX_ = 0.5f;
+  float rippleCenterY_ = 0.7f;
+  uint32_t rippleMode_ = 1;
+
+  inline static const std::string shaderStringSMsend = R"(
         uniform shader image;
         uniform half2 iResolution;
         uniform half progress;
@@ -108,8 +111,8 @@ private:
             return half4(color, 1.0);
         }
     )";
-    
-    inline static const std::string shaderStringSSmutual = R"(
+
+  inline static const std::string shaderStringSSmutual = R"(
         uniform shader image;
         uniform vec2 iResolution;
         uniform float progress;
@@ -231,7 +234,7 @@ private:
         }
     )";
 
-    inline static const std::string shaderStringSMrecv = R"(
+  inline static const std::string shaderStringSMrecv = R"(
         uniform shader image;
         uniform vec2 iResolution;
         uniform float progress;
@@ -297,8 +300,8 @@ private:
         }
     )";
 };
- 
+
 } // namespace Rosen
 } // namespace OHOS
- 
+
 #endif // GRAPHICS_EFFECT_GE_WATER_RIPPLE_FILTER_H

@@ -23,24 +23,26 @@ class Window;
 }
 
 @interface WindowView : UIView
-@property (nonatomic, assign) UIInterfaceOrientationMask OrientationMask;
-@property (nonatomic, assign) UIViewController*viewController;
-@property (nonatomic, assign) UIInterfaceOrientation orientation;
-@property (nonatomic, assign) BOOL focusable;
-@property (nonatomic, assign) BOOL isFocused;
-@property (nonatomic, assign) BOOL fullScreen;
-@property (nonatomic, assign) NSInteger zOrder;
+@property(nonatomic, assign) UIInterfaceOrientationMask OrientationMask;
+@property(nonatomic, assign) UIViewController *viewController;
+@property(nonatomic, assign) UIInterfaceOrientation orientation;
+@property(nonatomic, assign) BOOL focusable;
+@property(nonatomic, assign) BOOL isFocused;
+@property(nonatomic, assign) BOOL fullScreen;
+@property(nonatomic, assign) NSInteger zOrder;
 
-- (UIViewController*)getViewController;
+- (UIViewController *)getViewController;
 
 - (void)setNewOrientation:(UIInterfaceOrientation)Orientation;
 - (void)setWindowDelegate:(std::shared_ptr<OHOS::Rosen::Window>)window;
 - (void)createSurfaceNode;
 - (BOOL)requestFocus;
 - (void)setTouchHotAreas:(CGRect[])rects size:(NSInteger)size;
-- (BOOL)showOnView:(UIView*)rootView;
+- (BOOL)showOnView:(UIView *)rootView;
 - (BOOL)hide;
-- (void)notifySurfaceChangedWithWidth:(int32_t)width height:(int32_t)height density:(float)density;
+- (void)notifySurfaceChangedWithWidth:(int32_t)width
+                               height:(int32_t)height
+                              density:(float)density;
 - (void)notifySurfaceDestroyed;
 - (void)notifyForeground;
 - (void)notifyBackground;
@@ -52,4 +54,4 @@ class Window;
 - (BOOL)processBackPressed;
 @end
 
-#endif  // FOUNDATION_ACE_ADAPTER_IOS_ENTRANCE_WINDOW_VIEW_H
+#endif // FOUNDATION_ACE_ADAPTER_IOS_ENTRANCE_WINDOW_VIEW_H

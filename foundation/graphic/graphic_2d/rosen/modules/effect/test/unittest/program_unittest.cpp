@@ -14,10 +14,10 @@
  */
 
 #include "program_unittest.h"
-#include "program.h"
 #include "horizontal_blur_filter.h"
-#include "vertical_blur_filter.h"
+#include "program.h"
 #include "saturation_filter.h"
+#include "vertical_blur_filter.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -31,20 +31,19 @@ namespace Rosen {
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(ProgramUnittest, Compile001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ProgramUnittest Compile001 start";
-    /**
-     * @tc.steps: step1. Create a Program pointer
-     */
-    auto program = std::make_shared<Program>();
-    bool testResult = program != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call Compile to compile the program
-     */
-    auto horizon = std::make_shared<HorizontalBlurFilter>();
-    program->Compile(horizon->GetVertexShader(), horizon->GetFragmentShader());
+HWTEST_F(ProgramUnittest, Compile001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ProgramUnittest Compile001 start";
+  /**
+   * @tc.steps: step1. Create a Program pointer
+   */
+  auto program = std::make_shared<Program>();
+  bool testResult = program != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call Compile to compile the program
+   */
+  auto horizon = std::make_shared<HorizontalBlurFilter>();
+  program->Compile(horizon->GetVertexShader(), horizon->GetFragmentShader());
 }
 
 /**
@@ -54,20 +53,19 @@ HWTEST_F(ProgramUnittest, Compile001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(ProgramUnittest, Compile002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ProgramUnittest Compile002 start";
-    /**
-     * @tc.steps: step1. Create a Program pointer
-     */
-    auto program = std::make_shared<Program>();
-    bool testResult = program != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call Compile to compile the program
-     */
-    auto vertical = std::make_shared<VerticalBlurFilter>();
-    program->Compile(vertical->GetVertexShader(), vertical->GetFragmentShader());
+HWTEST_F(ProgramUnittest, Compile002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ProgramUnittest Compile002 start";
+  /**
+   * @tc.steps: step1. Create a Program pointer
+   */
+  auto program = std::make_shared<Program>();
+  bool testResult = program != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call Compile to compile the program
+   */
+  auto vertical = std::make_shared<VerticalBlurFilter>();
+  program->Compile(vertical->GetVertexShader(), vertical->GetFragmentShader());
 }
 
 /**
@@ -77,20 +75,20 @@ HWTEST_F(ProgramUnittest, Compile002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(ProgramUnittest, Compile003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ProgramUnittest Compile003 start";
-    /**
-     * @tc.steps: step1. Create a Program pointer
-     */
-    auto program = std::make_shared<Program>();
-    bool testResult = program != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call Compile to compile the program
-     */
-    auto saturation = std::make_shared<SaturationFilter>();
-    program->Compile(saturation->GetVertexShader(), saturation->GetFragmentShader());
+HWTEST_F(ProgramUnittest, Compile003, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ProgramUnittest Compile003 start";
+  /**
+   * @tc.steps: step1. Create a Program pointer
+   */
+  auto program = std::make_shared<Program>();
+  bool testResult = program != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call Compile to compile the program
+   */
+  auto saturation = std::make_shared<SaturationFilter>();
+  program->Compile(saturation->GetVertexShader(),
+                   saturation->GetFragmentShader());
 }
 
 /**
@@ -100,22 +98,22 @@ HWTEST_F(ProgramUnittest, Compile003, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(ProgramUnittest, UseProgram001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ProgramUnittest UseProgram001 start";
-    /**
-     * @tc.steps: step1. Create a Program pointer
-     */
-    auto program = std::make_shared<Program>();
-    bool testResult = program != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call UseProgram to use the program
-     */
-    auto saturation = std::make_shared<SaturationFilter>();
-    program->Compile(saturation->GetVertexShader(), saturation->GetFragmentShader());
-    EXPECT_TRUE(program->programID_ >= 0);
-    program->UseProgram();
+HWTEST_F(ProgramUnittest, UseProgram001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ProgramUnittest UseProgram001 start";
+  /**
+   * @tc.steps: step1. Create a Program pointer
+   */
+  auto program = std::make_shared<Program>();
+  bool testResult = program != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call UseProgram to use the program
+   */
+  auto saturation = std::make_shared<SaturationFilter>();
+  program->Compile(saturation->GetVertexShader(),
+                   saturation->GetFragmentShader());
+  EXPECT_TRUE(program->programID_ >= 0);
+  program->UseProgram();
 }
 } // namespace Rosen
 } // namespace OHOS

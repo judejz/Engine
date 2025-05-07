@@ -25,10 +25,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSRectTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSRectTest::SetUpTestCase() {}
@@ -42,15 +42,14 @@ void RSRectTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require: issueI9LJFJ
  */
-HWTEST_F(RSRectTest, FilterRectIComparator, TestSize.Level1)
-{
-    NodeId id = 1;
-    RectI rect;
-    auto p1 = std::pair<NodeId, RectI>(id, rect);
-    id++;
-    auto p2 = std::pair<NodeId, RectI>(id, rect);
-    FilterRectIComparator comp;
-    ASSERT_TRUE(comp(p1, p2));
+HWTEST_F(RSRectTest, FilterRectIComparator, TestSize.Level1) {
+  NodeId id = 1;
+  RectI rect;
+  auto p1 = std::pair<NodeId, RectI>(id, rect);
+  id++;
+  auto p2 = std::pair<NodeId, RectI>(id, rect);
+  FilterRectIComparator comp;
+  ASSERT_TRUE(comp(p1, p2));
 }
 
 /**
@@ -59,15 +58,14 @@ HWTEST_F(RSRectTest, FilterRectIComparator, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9LJFJ
  */
-HWTEST_F(RSRectTest, RectIComparator, TestSize.Level1)
-{
-    NodeId id = 1;
-    RectI rect;
-    auto p1 = std::pair<NodeId, RectI>(id, rect);
-    id++;
-    auto p2 = std::pair<NodeId, RectI>(id, rect.MakeOutset(1));
-    RectIComparator comp;
-    ASSERT_FALSE(comp(p1, p2));
+HWTEST_F(RSRectTest, RectIComparator, TestSize.Level1) {
+  NodeId id = 1;
+  RectI rect;
+  auto p1 = std::pair<NodeId, RectI>(id, rect);
+  id++;
+  auto p2 = std::pair<NodeId, RectI>(id, rect.MakeOutset(1));
+  RectIComparator comp;
+  ASSERT_FALSE(comp(p1, p2));
 }
 
 /**
@@ -76,14 +74,13 @@ HWTEST_F(RSRectTest, RectIComparator, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9LJFJ
  */
-HWTEST_F(RSRectTest, Filter_RectI_Hash_Func, TestSize.Level1)
-{
-    NodeId id = 1;
-    RectI rect;
-    auto p1 = std::pair<NodeId, RectI>(id, rect);
-    auto p2 = std::pair<NodeId, RectI>(id, rect.MakeOutset(1));
-    Filter_RectI_Hash_Func hashFunc;
-    ASSERT_EQ(hashFunc(p1), hashFunc(p2));
+HWTEST_F(RSRectTest, Filter_RectI_Hash_Func, TestSize.Level1) {
+  NodeId id = 1;
+  RectI rect;
+  auto p1 = std::pair<NodeId, RectI>(id, rect);
+  auto p2 = std::pair<NodeId, RectI>(id, rect.MakeOutset(1));
+  Filter_RectI_Hash_Func hashFunc;
+  ASSERT_EQ(hashFunc(p1), hashFunc(p2));
 }
 
 /**
@@ -92,14 +89,13 @@ HWTEST_F(RSRectTest, Filter_RectI_Hash_Func, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRectTest, SetAll001, TestSize.Level1)
-{
-    RectF rect;
-    rect.SetAll(1.f, 1.f, 1.f, 1.f);
-    EXPECT_EQ(rect.data_[0], 1.f);
-    EXPECT_EQ(rect.data_[1], 1.f);
-    EXPECT_EQ(rect.data_[2], 1.f);
-    EXPECT_EQ(rect.data_[3], 1.f);
+HWTEST_F(RSRectTest, SetAll001, TestSize.Level1) {
+  RectF rect;
+  rect.SetAll(1.f, 1.f, 1.f, 1.f);
+  EXPECT_EQ(rect.data_[0], 1.f);
+  EXPECT_EQ(rect.data_[1], 1.f);
+  EXPECT_EQ(rect.data_[2], 1.f);
+  EXPECT_EQ(rect.data_[3], 1.f);
 }
 
 /**
@@ -108,11 +104,10 @@ HWTEST_F(RSRectTest, SetAll001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRectTest, GetRight001, TestSize.Level1)
-{
-    RectF rect;
-    rect.SetRight(1.f);
-    EXPECT_EQ(rect.GetRight(), 1.f);
+HWTEST_F(RSRectTest, GetRight001, TestSize.Level1) {
+  RectF rect;
+  rect.SetRight(1.f);
+  EXPECT_EQ(rect.GetRight(), 1.f);
 }
 
 /**
@@ -121,10 +116,9 @@ HWTEST_F(RSRectTest, GetRight001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRectTest, GetLeft001, TestSize.Level1)
-{
-    RectF rect;
-    EXPECT_EQ(rect.GetLeft(), 0.f);
+HWTEST_F(RSRectTest, GetLeft001, TestSize.Level1) {
+  RectF rect;
+  EXPECT_EQ(rect.GetLeft(), 0.f);
 }
 
 /**
@@ -133,11 +127,10 @@ HWTEST_F(RSRectTest, GetLeft001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRectTest, GetBottom001, TestSize.Level1)
-{
-    RectF rect;
-    rect.SetBottom(1.f);
-    EXPECT_EQ(rect.GetBottom(), 1.f);
+HWTEST_F(RSRectTest, GetBottom001, TestSize.Level1) {
+  RectF rect;
+  rect.SetBottom(1.f);
+  EXPECT_EQ(rect.GetBottom(), 1.f);
 }
 
 /**
@@ -146,10 +139,9 @@ HWTEST_F(RSRectTest, GetBottom001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRectTest, GetTop001, TestSize.Level1)
-{
-    RectF rect;
-    EXPECT_EQ(rect.GetTop(), 0.f);
+HWTEST_F(RSRectTest, GetTop001, TestSize.Level1) {
+  RectF rect;
+  EXPECT_EQ(rect.GetTop(), 0.f);
 }
 
 /**
@@ -158,10 +150,9 @@ HWTEST_F(RSRectTest, GetTop001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRectTest, GetWidth001, TestSize.Level1)
-{
-    RectF rect;
-    EXPECT_EQ(rect.GetWidth(), 0.f);
+HWTEST_F(RSRectTest, GetWidth001, TestSize.Level1) {
+  RectF rect;
+  EXPECT_EQ(rect.GetWidth(), 0.f);
 }
 
 /**
@@ -170,14 +161,13 @@ HWTEST_F(RSRectTest, GetWidth001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRectTest, Move001, TestSize.Level1)
-{
-    RectF rect;
-    EXPECT_EQ(rect.GetLeft(), 0.f);
-    EXPECT_EQ(rect.GetTop(), 0.f);
-    rect.Move(1.f, 1.f);
-    EXPECT_EQ(rect.GetLeft(), 1.f);
-    EXPECT_EQ(rect.GetTop(), 1.f);
+HWTEST_F(RSRectTest, Move001, TestSize.Level1) {
+  RectF rect;
+  EXPECT_EQ(rect.GetLeft(), 0.f);
+  EXPECT_EQ(rect.GetTop(), 0.f);
+  rect.Move(1.f, 1.f);
+  EXPECT_EQ(rect.GetLeft(), 1.f);
+  EXPECT_EQ(rect.GetTop(), 1.f);
 }
 
 /**
@@ -186,19 +176,18 @@ HWTEST_F(RSRectTest, Move001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRectTest, Clear001, TestSize.Level1)
-{
-    RectF rect;
-    rect.SetAll(1.f, 1.f, 1.f, 1.f);
-    EXPECT_EQ(rect.GetLeft(), 1.f);
-    EXPECT_EQ(rect.GetTop(), 1.f);
-    EXPECT_EQ(rect.GetHeight(), 1.f);
-    EXPECT_EQ(rect.GetWidth(), 1.f);
-    rect.Clear();
-    EXPECT_EQ(rect.GetLeft(), 0.f);
-    EXPECT_EQ(rect.GetTop(), 0.f);
-    EXPECT_EQ(rect.GetHeight(), 0.f);
-    EXPECT_EQ(rect.GetWidth(), 0.f);
+HWTEST_F(RSRectTest, Clear001, TestSize.Level1) {
+  RectF rect;
+  rect.SetAll(1.f, 1.f, 1.f, 1.f);
+  EXPECT_EQ(rect.GetLeft(), 1.f);
+  EXPECT_EQ(rect.GetTop(), 1.f);
+  EXPECT_EQ(rect.GetHeight(), 1.f);
+  EXPECT_EQ(rect.GetWidth(), 1.f);
+  rect.Clear();
+  EXPECT_EQ(rect.GetLeft(), 0.f);
+  EXPECT_EQ(rect.GetTop(), 0.f);
+  EXPECT_EQ(rect.GetHeight(), 0.f);
+  EXPECT_EQ(rect.GetWidth(), 0.f);
 }
 
 /**
@@ -207,12 +196,11 @@ HWTEST_F(RSRectTest, Clear001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRectTest, IsEmpty001, TestSize.Level1)
-{
-    RectF rect;
-    ASSERT_TRUE(rect.IsEmpty());
-    rect.SetAll(1.f, 1.f, 1.f, 1.f);
-    ASSERT_FALSE(rect.IsEmpty());
+HWTEST_F(RSRectTest, IsEmpty001, TestSize.Level1) {
+  RectF rect;
+  ASSERT_TRUE(rect.IsEmpty());
+  rect.SetAll(1.f, 1.f, 1.f, 1.f);
+  ASSERT_FALSE(rect.IsEmpty());
 }
 
 /**
@@ -221,13 +209,12 @@ HWTEST_F(RSRectTest, IsEmpty001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRectTest, Intersect001, TestSize.Level1)
-{
-    RectF rect1;
-    RectF rect2;
-    rect1.SetAll(1.f, 1.f, 1.f, 1.f);
-    rect2.SetAll(0.f, 0.f, 2.f, 2.f);
-    ASSERT_TRUE(rect1.Intersect(rect2));
+HWTEST_F(RSRectTest, Intersect001, TestSize.Level1) {
+  RectF rect1;
+  RectF rect2;
+  rect1.SetAll(1.f, 1.f, 1.f, 1.f);
+  rect2.SetAll(0.f, 0.f, 2.f, 2.f);
+  ASSERT_TRUE(rect1.Intersect(rect2));
 }
 
 /**
@@ -236,11 +223,10 @@ HWTEST_F(RSRectTest, Intersect001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRectTest, Intersect002, TestSize.Level1)
-{
-    RectF rect;
-    rect.SetAll(1.f, 1.f, 1.f, 1.f);
-    ASSERT_TRUE(rect.Intersect(1.5, 1.5));
+HWTEST_F(RSRectTest, Intersect002, TestSize.Level1) {
+  RectF rect;
+  rect.SetAll(1.f, 1.f, 1.f, 1.f);
+  ASSERT_TRUE(rect.Intersect(1.5, 1.5));
 }
 
 /**
@@ -249,13 +235,12 @@ HWTEST_F(RSRectTest, Intersect002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRectTest, IsInsideOf001, TestSize.Level1)
-{
-    RectF rect1;
-    RectF rect2;
-    rect1.SetAll(1.f, 1.f, 1.f, 1.f);
-    rect2.SetAll(0.f, 0.f, 3.f, 3.f);
-    ASSERT_TRUE(rect1.IsInsideOf(rect2));
+HWTEST_F(RSRectTest, IsInsideOf001, TestSize.Level1) {
+  RectF rect1;
+  RectF rect2;
+  rect1.SetAll(1.f, 1.f, 1.f, 1.f);
+  rect2.SetAll(0.f, 0.f, 3.f, 3.f);
+  ASSERT_TRUE(rect1.IsInsideOf(rect2));
 }
 
 /**
@@ -264,14 +249,13 @@ HWTEST_F(RSRectTest, IsInsideOf001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRectTest, IntersectRect001, TestSize.Level1)
-{
-    RectF rect1;
-    RectF rect2;
-    rect1.SetAll(0.f, 0.f, 2.f, 2.f);
-    rect2.SetAll(1.f, 1.f, 3.f, 3.f);
-    RectF rect;
-    EXPECT_NE(rect1.IntersectRect(rect2), rect);
+HWTEST_F(RSRectTest, IntersectRect001, TestSize.Level1) {
+  RectF rect1;
+  RectF rect2;
+  rect1.SetAll(0.f, 0.f, 2.f, 2.f);
+  rect2.SetAll(1.f, 1.f, 3.f, 3.f);
+  RectF rect;
+  EXPECT_NE(rect1.IntersectRect(rect2), rect);
 }
 
 /**
@@ -280,14 +264,13 @@ HWTEST_F(RSRectTest, IntersectRect001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRectTest, JoinRect001, TestSize.Level1)
-{
-    RectF rect1;
-    RectF rect2;
-    rect1.SetAll(1.f, 1.f, 1.f, 1.f);
-    rect2.SetAll(0.f, 0.f, 2.f, 2.f);
-    RectF rect;
-    EXPECT_NE(rect1.JoinRect(rect2), rect);
+HWTEST_F(RSRectTest, JoinRect001, TestSize.Level1) {
+  RectF rect1;
+  RectF rect2;
+  rect1.SetAll(1.f, 1.f, 1.f, 1.f);
+  rect2.SetAll(0.f, 0.f, 2.f, 2.f);
+  RectF rect;
+  EXPECT_NE(rect1.JoinRect(rect2), rect);
 }
 
 /**
@@ -296,12 +279,11 @@ HWTEST_F(RSRectTest, JoinRect001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRectTest, Offset001, TestSize.Level1)
-{
-    RectF rect;
-    RectF rect1;
-    rect.SetAll(1.f, 1.f, 1.f, 1.f);
-    EXPECT_NE(rect.Offset(1.f, 1.f), rect1);
+HWTEST_F(RSRectTest, Offset001, TestSize.Level1) {
+  RectF rect;
+  RectF rect1;
+  rect.SetAll(1.f, 1.f, 1.f, 1.f);
+  EXPECT_NE(rect.Offset(1.f, 1.f), rect1);
 }
 
 /**
@@ -310,13 +292,14 @@ HWTEST_F(RSRectTest, Offset001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSRectTest, ToString001, TestSize.Level1)
-{
-    RectF rect;
-    rect.SetAll(1.f, 1.f, 1.f, 1.f);
-    std::string str = std::string("[") + std::to_string(rect.GetLeft()) + ", " + std::to_string(rect.GetTop())
-        + ", " + std::to_string(rect.GetWidth()) + ", " + std::to_string(rect.GetHeight()) + "]";
-    EXPECT_EQ(rect.ToString(), str);
+HWTEST_F(RSRectTest, ToString001, TestSize.Level1) {
+  RectF rect;
+  rect.SetAll(1.f, 1.f, 1.f, 1.f);
+  std::string str = std::string("[") + std::to_string(rect.GetLeft()) + ", " +
+                    std::to_string(rect.GetTop()) + ", " +
+                    std::to_string(rect.GetWidth()) + ", " +
+                    std::to_string(rect.GetHeight()) + "]";
+  EXPECT_EQ(rect.ToString(), str);
 }
 
 /**
@@ -325,13 +308,12 @@ HWTEST_F(RSRectTest, ToString001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSRectTest, MakeOutset001, TestSize.Level1)
-{
-    RectF rect;
-    RectF rect1;
-    rect.SetAll(1.f, 1.f, 1.f, 1.f);
-    Vector4f outset = { 1.f, 1.f, 0.f, 0.f };
-    EXPECT_NE(rect.MakeOutset(outset), rect1);
+HWTEST_F(RSRectTest, MakeOutset001, TestSize.Level1) {
+  RectF rect;
+  RectF rect1;
+  rect.SetAll(1.f, 1.f, 1.f, 1.f);
+  Vector4f outset = {1.f, 1.f, 0.f, 0.f};
+  EXPECT_NE(rect.MakeOutset(outset), rect1);
 }
 
 /**
@@ -340,12 +322,11 @@ HWTEST_F(RSRectTest, MakeOutset001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSRectTest, Marshalling001, TestSize.Level1)
-{
-    Parcel parcel;
-    RectF rect;
-    rect.SetAll(1.f, 1.f, 1.f, 1.f);
-    ASSERT_TRUE(rect.Marshalling(parcel));
+HWTEST_F(RSRectTest, Marshalling001, TestSize.Level1) {
+  Parcel parcel;
+  RectF rect;
+  rect.SetAll(1.f, 1.f, 1.f, 1.f);
+  ASSERT_TRUE(rect.Marshalling(parcel));
 }
 
 /**
@@ -354,11 +335,10 @@ HWTEST_F(RSRectTest, Marshalling001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSRectTest, Unmarshalling001, TestSize.Level1)
-{
-    Parcel parcel;
-    RectF rect;
-    rect.SetAll(1.f, 1.f, 1.f, 1.f);
-    ASSERT_FALSE(rect.Unmarshalling(parcel));
+HWTEST_F(RSRectTest, Unmarshalling001, TestSize.Level1) {
+  Parcel parcel;
+  RectF rect;
+  rect.SetAll(1.f, 1.f, 1.f, 1.f);
+  ASSERT_FALSE(rect.Unmarshalling(parcel));
 }
 } // namespace OHOS::Rosen

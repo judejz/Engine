@@ -26,20 +26,20 @@ namespace OHOS::Ace::Platform {
 
 class VibratorJni final {
 public:
-    static bool Register(std::shared_ptr<JNIEnv> env);
-    // Called by Java
-    static void NativeInit(JNIEnv* env, jobject jobj);
-    // Called by C++
-    static void Vibrate(int32_t duration);
-    // Called by C++
-    static void Vibrate(const std::string& effectId);
+  static bool Register(std::shared_ptr<JNIEnv> env);
+  // Called by Java
+  static void NativeInit(JNIEnv *env, jobject jobj);
+  // Called by C++
+  static void Vibrate(int32_t duration);
+  // Called by C++
+  static void Vibrate(const std::string &effectId);
 
 private:
-    VibratorJni() = delete;
-    ~VibratorJni() = delete;
-    ACE_DISALLOW_COPY_AND_MOVE(VibratorJni);
+  VibratorJni() = delete;
+  ~VibratorJni() = delete;
+  ACE_DISALLOW_COPY_AND_MOVE(VibratorJni);
 
-    static void OnJniRegistered();
+  static void OnJniRegistered();
 };
 
 } // namespace OHOS::Ace::Platform

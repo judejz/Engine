@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TABS_TAB_BAR_MODIFIER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TABS_TAB_BAR_MODIFIER_H
 
-#include "base/memory/ace_type.h"
 #include "base/geometry/axis.h"
+#include "base/memory/ace_type.h"
 #include "core/components/common/properties/color.h"
 #include "core/components_ng/base/modifier.h"
 #include "core/components_ng/pattern/tabs/tab_content_model.h"
@@ -27,43 +27,42 @@
 
 namespace OHOS::Ace::NG {
 class TabBarModifier : public ContentModifier {
-    DECLARE_ACE_TYPE(TabBarModifier, ContentModifier);
+  DECLARE_ACE_TYPE(TabBarModifier, ContentModifier);
 
 public:
-    TabBarModifier();
+  TabBarModifier();
 
-    ~TabBarModifier() override = default;
-    
-    void SetIndicatorOffset(const OffsetF& indicatorOffset);
+  ~TabBarModifier() override = default;
 
-    void SetIndicatorColor(const LinearColor& indicatorColor);
+  void SetIndicatorOffset(const OffsetF &indicatorOffset);
 
-    void SetIndicatorWidth(float indicatorWidth);
+  void SetIndicatorColor(const LinearColor &indicatorColor);
 
-    void SetIndicatorHeight(float indicatorHeight);
+  void SetIndicatorWidth(float indicatorWidth);
 
-    void SetIndicatorBorderRadius(float indicatorBorderRadius);
+  void SetIndicatorHeight(float indicatorHeight);
 
-    void SetIndicatorMarginTop(float indicatorMarginTop);
+  void SetIndicatorBorderRadius(float indicatorBorderRadius);
 
-    void SetHasIndicator(bool hasIndicator);
+  void SetIndicatorMarginTop(float indicatorMarginTop);
 
-    void onDraw(DrawingContext& context) override;
+  void SetHasIndicator(bool hasIndicator);
+
+  void onDraw(DrawingContext &context) override;
 
 private:
+  void PaintIndicator(DrawingContext &context);
 
-    void PaintIndicator(DrawingContext& context);
+  RefPtr<AnimatablePropertyColor> indicatorColor_;
+  RefPtr<AnimatablePropertyFloat> indicatorLeft_;
+  RefPtr<AnimatablePropertyFloat> indicatorTop_;
+  RefPtr<AnimatablePropertyFloat> indicatorWidth_;
+  RefPtr<AnimatablePropertyFloat> indicatorHeight_;
+  RefPtr<AnimatablePropertyFloat> indicatorBorderRadius_;
+  RefPtr<AnimatablePropertyFloat> indicatorMarginTop_;
+  RefPtr<PropertyBool> hasIndicator_;
 
-    RefPtr<AnimatablePropertyColor> indicatorColor_;
-    RefPtr<AnimatablePropertyFloat> indicatorLeft_;
-    RefPtr<AnimatablePropertyFloat> indicatorTop_;
-    RefPtr<AnimatablePropertyFloat> indicatorWidth_;
-    RefPtr<AnimatablePropertyFloat> indicatorHeight_;
-    RefPtr<AnimatablePropertyFloat> indicatorBorderRadius_;
-    RefPtr<AnimatablePropertyFloat> indicatorMarginTop_;
-    RefPtr<PropertyBool> hasIndicator_;
-
-    ACE_DISALLOW_COPY_AND_MOVE(TabBarModifier);
+  ACE_DISALLOW_COPY_AND_MOVE(TabBarModifier);
 };
 } // namespace OHOS::Ace::NG
 

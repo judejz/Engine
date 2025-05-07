@@ -21,18 +21,19 @@ TextInputProxy::TextInputProxy() = default;
 
 TextInputProxy::~TextInputProxy() = default;
 
-void TextInputProxy::SetDelegate(std::unique_ptr<TextInput>&& delegate)
-{
-    delegate_ = std::move(delegate);
+void TextInputProxy::SetDelegate(std::unique_ptr<TextInput> &&delegate) {
+  delegate_ = std::move(delegate);
 }
 
-RefPtr<TextInputConnection> TextInputProxy::Attach(const WeakPtr<TextInputClient>& client,
-    const TextInputConfiguration& config, const RefPtr<TaskExecutor>& taskExecutor, int32_t instanceId)
-{
-    if (!delegate_) {
-        return nullptr;
-    }
-    return delegate_->Attach(client, config, taskExecutor, instanceId);
+RefPtr<TextInputConnection>
+TextInputProxy::Attach(const WeakPtr<TextInputClient> &client,
+                       const TextInputConfiguration &config,
+                       const RefPtr<TaskExecutor> &taskExecutor,
+                       int32_t instanceId) {
+  if (!delegate_) {
+    return nullptr;
+  }
+  return delegate_->Attach(client, config, taskExecutor, instanceId);
 }
 
 } // namespace OHOS::Ace

@@ -26,36 +26,36 @@
 #endif
 namespace OHOS::Ace::NG {
 
-void StaticImageObject::MakeCanvasImage(const RefPtr<ImageLoadingContext>& ctx, const SizeF& targetSize,
-    bool forceResize, bool syncLoad, bool loadInVipChannel)
-{
-    RefPtr<CanvasImage> cachedImage;
-    auto key = ImageUtils::GenerateImageKey(src_, targetSize);
-    if (SystemProperties::GetImageFrameworkEnabled()) {
-        cachedImage = PixelMapImage::QueryFromCache(key);
-    } else {
+void StaticImageObject::MakeCanvasImage(const RefPtr<ImageLoadingContext> &ctx,
+                                        const SizeF &targetSize,
+                                        bool forceResize, bool syncLoad,
+                                        bool loadInVipChannel) {
+  RefPtr<CanvasImage> cachedImage;
+  auto key = ImageUtils::GenerateImageKey(src_, targetSize);
+  if (SystemProperties::GetImageFrameworkEnabled()) {
+    cachedImage = PixelMapImage::QueryFromCache(key);
+  } else {
 #ifndef USE_ROSEN_DRAWING
-        cachedImage = SkiaImage::QueryFromCache(key);
+    cachedImage = SkiaImage::QueryFromCache(key);
 #else
-        cachedImage = DrawingImage::QueryFromCache(key);
+    cachedImage = DrawingImage::QueryFromCache(key);
 #endif
-    }
-    if (cachedImage) {
-        ctx->SuccessCallback(cachedImage);
-        return;
-    }
-    ImageProvider::MakeCanvasImage(Claim(this), ctx, targetSize, {
-        .forceResize = forceResize,
-        .sync = syncLoad,
-        .loadInVipChannel = loadInVipChannel,
-        .dynamicMode = ctx->GetDynamicRangeMode(),
-        .imageQuality = ctx->GetImageQuality(),
-        .isHdrDecoderNeed = ctx->GetIsHdrDecoderNeed()
-    });
+  }
+  if (cachedImage) {
+    ctx->SuccessCallback(cachedImage);
+    return;
+  }
+  ImageProvider::MakeCanvasImage(
+      Claim(this), ctx, targetSize,
+      {.forceResize = forceResize,
+       .sync = syncLoad,
+       .loadInVipChannel = loadInVipChannel,
+       .dynamicMode = ctx->GetDynamicRangeMode(),
+       .imageQuality = ctx->GetImageQuality(),
+       .isHdrDecoderNeed = ctx->GetIsHdrDecoderNeed()});
 }
 
-RefPtr<ImageObject> StaticImageObject::Clone()
-{
-    return MakeRefPtr<StaticImageObject>(src_, imageSize_, data_);
+RefPtr<ImageObject> StaticImageObject::Clone() {
+  return MakeRefPtr<StaticImageObject>(src_, imageSize_, data_);
 }
 } // namespace OHOS::Ace::NG

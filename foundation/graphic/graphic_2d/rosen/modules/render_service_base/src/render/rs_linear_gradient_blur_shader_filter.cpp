@@ -16,47 +16,48 @@
 
 #include "src/core/SkOpts.h"
 
-
 namespace OHOS {
 namespace Rosen {
 RSLinearGradientBlurShaderFilter::RSLinearGradientBlurShaderFilter(
-    const std::shared_ptr<RSLinearGradientBlurPara>& para, const float geoWidth, const float geoHeight)
-    : linearGradientBlurPara_(para)
-{
-    type_ = ShaderFilterType::LINEAR_GRADIENT_BLUR;
-    geoWidth_ = geoWidth;
-    geoHeight_ = geoHeight;
-    hash_ = SkOpts::hash(&linearGradientBlurPara_, sizeof(linearGradientBlurPara_), 0);
-    hash_ = SkOpts::hash(&geoWidth_, sizeof(geoWidth_), hash_);
-    hash_ = SkOpts::hash(&geoHeight_, sizeof(geoHeight_), hash_);
+    const std::shared_ptr<RSLinearGradientBlurPara> &para, const float geoWidth,
+    const float geoHeight)
+    : linearGradientBlurPara_(para) {
+  type_ = ShaderFilterType::LINEAR_GRADIENT_BLUR;
+  geoWidth_ = geoWidth;
+  geoHeight_ = geoHeight;
+  hash_ = SkOpts::hash(&linearGradientBlurPara_,
+                       sizeof(linearGradientBlurPara_), 0);
+  hash_ = SkOpts::hash(&geoWidth_, sizeof(geoWidth_), hash_);
+  hash_ = SkOpts::hash(&geoHeight_, sizeof(geoHeight_), hash_);
 }
 
 RSLinearGradientBlurShaderFilter::~RSLinearGradientBlurShaderFilter() = default;
 
 void RSLinearGradientBlurShaderFilter::GenerateGEVisualEffect(
-    std::shared_ptr<Drawing::GEVisualEffectContainer> visualEffectContainer)
-{
-    auto gelinearGradientBlurFilter = std::make_shared<Drawing::GEVisualEffect>(
-        "LINEAR_GRADIENT_BLUR", Drawing::DrawingPaintType::BRUSH);
-    gelinearGradientBlurFilter->SetParam("BLURRADIUS", linearGradientBlurPara_->blurRadius_);
-    gelinearGradientBlurFilter->SetParam("GEOWIDTH", geoWidth_);
-    gelinearGradientBlurFilter->SetParam("GEOHEIGHT", geoHeight_);
-    gelinearGradientBlurFilter->SetParam("TRANX", tranX_);
-    gelinearGradientBlurFilter->SetParam("TRANY", tranY_);
-    gelinearGradientBlurFilter->SetParam("CANVASMAT", mat_);
-    gelinearGradientBlurFilter->SetParam("FRACTIONSTOPS", linearGradientBlurPara_->fractionStops_);
-    gelinearGradientBlurFilter->SetParam("DIRECTION", (int)linearGradientBlurPara_->direction_);
-    gelinearGradientBlurFilter->SetParam("ISOFFSCREEN", isOffscreenCanvas_);
+    std::shared_ptr<Drawing::GEVisualEffectContainer> visualEffectContainer) {
+  auto gelinearGradientBlurFilter = std::make_shared<Drawing::GEVisualEffect>(
+      "LINEAR_GRADIENT_BLUR", Drawing::DrawingPaintType::BRUSH);
+  gelinearGradientBlurFilter->SetParam("BLURRADIUS",
+                                       linearGradientBlurPara_->blurRadius_);
+  gelinearGradientBlurFilter->SetParam("GEOWIDTH", geoWidth_);
+  gelinearGradientBlurFilter->SetParam("GEOHEIGHT", geoHeight_);
+  gelinearGradientBlurFilter->SetParam("TRANX", tranX_);
+  gelinearGradientBlurFilter->SetParam("TRANY", tranY_);
+  gelinearGradientBlurFilter->SetParam("CANVASMAT", mat_);
+  gelinearGradientBlurFilter->SetParam("FRACTIONSTOPS",
+                                       linearGradientBlurPara_->fractionStops_);
+  gelinearGradientBlurFilter->SetParam(
+      "DIRECTION", (int)linearGradientBlurPara_->direction_);
+  gelinearGradientBlurFilter->SetParam("ISOFFSCREEN", isOffscreenCanvas_);
 
-    visualEffectContainer->AddToChainedFilter(gelinearGradientBlurFilter);
+  visualEffectContainer->AddToChainedFilter(gelinearGradientBlurFilter);
 }
 
-float RSLinearGradientBlurShaderFilter::GetLinearGradientBlurRadius() const
-{
-    if (linearGradientBlurPara_ == nullptr) {
-        return 0;
-    }
-    return linearGradientBlurPara_->blurRadius_;
+float RSLinearGradientBlurShaderFilter::GetLinearGradientBlurRadius() const {
+  if (linearGradientBlurPara_ == nullptr) {
+    return 0;
+  }
+  return linearGradientBlurPara_->blurRadius_;
 }
 } // namespace Rosen
 } // namespace OHOS

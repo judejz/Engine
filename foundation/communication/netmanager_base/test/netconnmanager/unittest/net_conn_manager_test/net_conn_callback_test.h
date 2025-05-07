@@ -25,26 +25,27 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetConnCallbackTest : public NetConnCallbackStub {
 public:
-    NetConnCallbackTest();
-    ~NetConnCallbackTest() override;
-    int32_t NetAvailable(sptr<NetHandle> &netHandle) override;
-    int32_t NetCapabilitiesChange(sptr<NetHandle> &netHandle, const sptr<NetAllCapabilities> &netAllCap) override;
-    int32_t NetConnectionPropertiesChange(sptr<NetHandle> &netHandle, const sptr<NetLinkInfo> &info) override;
-    int32_t NetLost(sptr<NetHandle> &netHandle) override;
-    int32_t NetUnavailable() override;
-    int32_t NetBlockStatusChange(sptr<NetHandle> &netHandle, bool blocked) override;
-    void WaitFor(int timeoutSecond);
+  NetConnCallbackTest();
+  ~NetConnCallbackTest() override;
+  int32_t NetAvailable(sptr<NetHandle> &netHandle) override;
+  int32_t
+  NetCapabilitiesChange(sptr<NetHandle> &netHandle,
+                        const sptr<NetAllCapabilities> &netAllCap) override;
+  int32_t NetConnectionPropertiesChange(sptr<NetHandle> &netHandle,
+                                        const sptr<NetLinkInfo> &info) override;
+  int32_t NetLost(sptr<NetHandle> &netHandle) override;
+  int32_t NetUnavailable() override;
+  int32_t NetBlockStatusChange(sptr<NetHandle> &netHandle,
+                               bool blocked) override;
+  void WaitFor(int timeoutSecond);
 
-    int GetNetState() const
-    {
-        return netState_;
-    }
+  int GetNetState() const { return netState_; }
 
 private:
-    void NotifyAll();
-    int32_t netState_ = 0;
-    std::mutex callbackMutex_;
-    std::condition_variable cv_;
+  void NotifyAll();
+  int32_t netState_ = 0;
+  std::mutex callbackMutex_;
+  std::condition_variable cv_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

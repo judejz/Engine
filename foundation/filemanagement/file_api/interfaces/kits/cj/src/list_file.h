@@ -16,37 +16,36 @@
 #ifndef OHOS_FILE_FS_LIST_FILE_H
 #define OHOS_FILE_FS_LIST_FILE_H
 
-#include <string>
 #include "cj_common_ffi.h"
 #include "file_filter.h"
-
+#include <string>
 
 namespace OHOS {
 namespace CJSystemapi {
 
 struct RetDataCArrStringN {
-    int code;
-    CArrString data;
+  int code;
+  CArrString data;
 };
 
 struct CFilter {
-    CArrString suffix;
-    CArrString displayName;
-    CArrString mimeType;
-    int64_t fileSizeOver;
-    double lastModifiedAfter;
-    bool excludeMedia;
+  CArrString suffix;
+  CArrString displayName;
+  CArrString mimeType;
+  int64_t fileSizeOver;
+  double lastModifiedAfter;
+  bool excludeMedia;
 };
 
 struct CListFileOptions {
-    bool recursion;
-    int listNum;
-    CFilter filter;
+  bool recursion;
+  int listNum;
+  CFilter filter;
 };
 
 struct NameListArg {
-    struct dirent** namelist = { nullptr };
-    int direntNum = 0;
+  struct dirent **namelist = {nullptr};
+  int direntNum = 0;
 };
 
 constexpr int DEFAULT_SIZE = -1;
@@ -56,33 +55,33 @@ constexpr int FILTER_DISMATCH = 0;
 const int32_t MAX_SUFFIX_LENGTH = 256;
 
 struct OptionArgs {
-    OHOS::FileManagement::ModuleFileIO::FileFilter filter = OHOS::FileManagement::ModuleFileIO::FileFilterBuilder()
-        .SetFileSizeOver(DEFAULT_SIZE)
-        .SetLastModifiedAfter(DEFAULT_MODIFY_AFTER)
-        .Build();
-    int listNum = 0;
-    int countNum = 0;
-    bool recursion = false;
-    std::string path = "";
-    void Clear()
-    {
-        filter.FilterClear();
-        filter.SetFileSizeOver(DEFAULT_SIZE);
-        filter.SetLastModifiedAfter(DEFAULT_MODIFY_AFTER);
-        listNum = 0;
-        countNum = 0;
-        recursion = false;
-        path = "";
-    }
+  OHOS::FileManagement::ModuleFileIO::FileFilter filter =
+      OHOS::FileManagement::ModuleFileIO::FileFilterBuilder()
+          .SetFileSizeOver(DEFAULT_SIZE)
+          .SetLastModifiedAfter(DEFAULT_MODIFY_AFTER)
+          .Build();
+  int listNum = 0;
+  int countNum = 0;
+  bool recursion = false;
+  std::string path = "";
+  void Clear() {
+    filter.FilterClear();
+    filter.SetFileSizeOver(DEFAULT_SIZE);
+    filter.SetLastModifiedAfter(DEFAULT_MODIFY_AFTER);
+    listNum = 0;
+    countNum = 0;
+    recursion = false;
+    path = "";
+  }
 };
 
 class ListFileImpl {
 public:
-    static RetDataCArrStringN ListFile(const std::string &path, CListFileOptions options);
+  static RetDataCArrStringN ListFile(const std::string &path,
+                                     CListFileOptions options);
 };
 
-}
-}
-
+} // namespace CJSystemapi
+} // namespace OHOS
 
 #endif // OHOS_FILE_FS_LIST_FILE_H

@@ -19,13 +19,13 @@
 #include <iostream>
 #include <map>
 
-#include "ffrt.h"
 #include "dns_resolv_config.h"
+#include "ffrt.h"
 #include "netnative_log_wrapper.h"
 #include "uid_range.h"
 #ifdef FEATURE_NET_FIREWALL_ENABLE
-#include "netfirewall_parcel.h"
 #include "i_netfirewall_callback.h"
+#include "netfirewall_parcel.h"
 #include "suffix_match_trie.h"
 #include <unordered_map>
 #endif
@@ -44,139 +44,160 @@ using namespace OHOS::NetManagerStandard;
 #endif
 class DnsParamCache {
 public:
-    ~DnsParamCache() = default;
+  ~DnsParamCache() = default;
 
-    static DnsParamCache &GetInstance();
+  static DnsParamCache &GetInstance();
 
-    // for net_conn_service
-    int32_t SetResolverConfig(uint16_t netId, uint16_t baseTimeoutMsec, uint8_t retryCount,
-                              const std::vector<std::string> &servers, const std::vector<std::string> &domains);
+  // for net_conn_service
+  int32_t SetResolverConfig(uint16_t netId, uint16_t baseTimeoutMsec,
+                            uint8_t retryCount,
+                            const std::vector<std::string> &servers,
+                            const std::vector<std::string> &domains);
 
-    int32_t CreateCacheForNet(uint16_t netId);
+  int32_t CreateCacheForNet(uint16_t netId);
 
-    void SetDefaultNetwork(uint16_t netId);
+  void SetDefaultNetwork(uint16_t netId);
 
-    // for client
-    void SetDnsCache(uint16_t netId, const std::string &hostName, const AddrInfo &addrInfo);
+  // for client
+  void SetDnsCache(uint16_t netId, const std::string &hostName,
+                   const AddrInfo &addrInfo);
 
-    void SetCacheDelayed(uint16_t netId, const std::string &hostName);
+  void SetCacheDelayed(uint16_t netId, const std::string &hostName);
 
-    std::vector<AddrInfo> GetDnsCache(uint16_t netId, const std::string &hostName);
+  std::vector<AddrInfo> GetDnsCache(uint16_t netId,
+                                    const std::string &hostName);
 
-    int32_t GetResolverConfig(uint16_t netId, std::vector<std::string> &servers, std::vector<std::string> &domains,
-                              uint16_t &baseTimeoutMsec, uint8_t &retryCount);
+  int32_t GetResolverConfig(uint16_t netId, std::vector<std::string> &servers,
+                            std::vector<std::string> &domains,
+                            uint16_t &baseTimeoutMsec, uint8_t &retryCount);
 
-    int32_t GetResolverConfig(uint16_t netId, uint32_t uid, std::vector<std::string> &servers,
-                              std::vector<std::string> &domains, uint16_t &baseTimeoutMsec, uint8_t &retryCount);
+  int32_t GetResolverConfig(uint16_t netId, uint32_t uid,
+                            std::vector<std::string> &servers,
+                            std::vector<std::string> &domains,
+                            uint16_t &baseTimeoutMsec, uint8_t &retryCount);
 
-    int32_t GetDefaultNetwork() const;
+  int32_t GetDefaultNetwork() const;
 
-    void GetDumpInfo(std::string &info);
+  void GetDumpInfo(std::string &info);
 
-    int32_t DestroyNetworkCache(uint16_t netId);
+  int32_t DestroyNetworkCache(uint16_t netId);
 
-    bool IsIpv6Enable(uint16_t netId);
+  bool IsIpv6Enable(uint16_t netId);
 
-    void EnableIpv6(uint16_t netId);
+  void EnableIpv6(uint16_t netId);
 
-    int32_t AddUidRange(uint32_t netId, const std::vector<NetManagerStandard::UidRange> &uidRanges);
+  int32_t
+  AddUidRange(uint32_t netId,
+              const std::vector<NetManagerStandard::UidRange> &uidRanges);
 
-    int32_t DelUidRange(uint32_t netId, const std::vector<NetManagerStandard::UidRange> &uidRanges);
+  int32_t
+  DelUidRange(uint32_t netId,
+              const std::vector<NetManagerStandard::UidRange> &uidRanges);
 
-    bool IsVpnOpen() const;
+  bool IsVpnOpen() const;
 
 #ifdef FEATURE_NET_FIREWALL_ENABLE
-    int32_t SetFirewallDefaultAction(FirewallRuleAction inDefault, FirewallRuleAction outDefault);
+  int32_t SetFirewallDefaultAction(FirewallRuleAction inDefault,
+                                   FirewallRuleAction outDefault);
 
-    int32_t SetFirewallCurrentUserId(int32_t userId)
-    {
-        currentUserId_ = userId;
-        return 0;
-    }
+  int32_t SetFirewallCurrentUserId(int32_t userId) {
+    currentUserId_ = userId;
+    return 0;
+  }
 
-    int32_t SetFirewallRules(NetFirewallRuleType type, const std::vector<sptr<NetFirewallBaseRule>> &ruleList,
-                             bool isFinish);
+  int32_t
+  SetFirewallRules(NetFirewallRuleType type,
+                   const std::vector<sptr<NetFirewallBaseRule>> &ruleList,
+                   bool isFinish);
 
-    int32_t ClearFirewallRules(NetFirewallRuleType type);
+  int32_t ClearFirewallRules(NetFirewallRuleType type);
 
-    void SetCallingUid(uint32_t callingUid)
-    {
-        callingUid_ = callingUid;
-    }
+  void SetCallingUid(uint32_t callingUid) { callingUid_ = callingUid; }
 
-    uint32_t GetCallingUid()
-    {
-        return callingUid_;
-    }
+  uint32_t GetCallingUid() { return callingUid_; }
 
-    int32_t RegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback> &callback);
+  int32_t RegisterNetFirewallCallback(
+      const sptr<NetsysNative::INetFirewallCallback> &callback);
 
-    int32_t UnRegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback> &callback);
+  int32_t UnRegisterNetFirewallCallback(
+      const sptr<NetsysNative::INetFirewallCallback> &callback);
 #endif
 
 private:
-    DnsParamCache();
+  DnsParamCache();
 
-    std::vector<NetManagerStandard::UidRange> vpnUidRanges_;
+  std::vector<NetManagerStandard::UidRange> vpnUidRanges_;
 
-    int32_t vpnNetId_;
+  int32_t vpnNetId_;
 
-    ffrt::mutex cacheMutex_;
+  ffrt::mutex cacheMutex_;
 
-    ffrt::mutex uidRangeMutex_;
+  ffrt::mutex uidRangeMutex_;
 
-    std::atomic_uint defaultNetId_;
+  std::atomic_uint defaultNetId_;
 
-    std::map<uint16_t, DnsResolvConfig> serverConfigMap_;
+  std::map<uint16_t, DnsResolvConfig> serverConfigMap_;
 
-    static std::vector<std::string> SelectNameservers(const std::vector<std::string> &servers);
+  static std::vector<std::string>
+  SelectNameservers(const std::vector<std::string> &servers);
 
 #ifdef FEATURE_NET_FIREWALL_ENABLE
-    int32_t GetUserId(int32_t appUid);
+  int32_t GetUserId(int32_t appUid);
 
-    bool GetDnsServersByAppUid(int32_t appUid, std::vector<std::string> &servers);
+  bool GetDnsServersByAppUid(int32_t appUid, std::vector<std::string> &servers);
 
-    void BuildFirewallDomainLsmTrie(const sptr<NetFirewallDomainRule> &rule, const std::string &domain);
+  void BuildFirewallDomainLsmTrie(const sptr<NetFirewallDomainRule> &rule,
+                                  const std::string &domain);
 
-    void BuildFirewallDomainMap(const sptr<NetFirewallDomainRule> &rule, const std::string &domain);
+  void BuildFirewallDomainMap(const sptr<NetFirewallDomainRule> &rule,
+                              const std::string &domain);
 
-    int32_t SetFirewallDnsRules(const std::vector<sptr<NetFirewallDnsRule>> &ruleList);
+  int32_t
+  SetFirewallDnsRules(const std::vector<sptr<NetFirewallDnsRule>> &ruleList);
 
-    int32_t SetFirewallDomainRules(const std::vector<sptr<NetFirewallDomainRule>> &ruleList);
+  int32_t SetFirewallDomainRules(
+      const std::vector<sptr<NetFirewallDomainRule>> &ruleList);
 
-    FirewallRuleAction GetFirewallRuleAction(int32_t appUid, const std::vector<sptr<NetFirewallDomainRule>> &rules);
+  FirewallRuleAction
+  GetFirewallRuleAction(int32_t appUid,
+                        const std::vector<sptr<NetFirewallDomainRule>> &rules);
 
-    bool checkEmpty4InterceptDomain(const std::string &hostName);
+  bool checkEmpty4InterceptDomain(const std::string &hostName);
 
-    bool IsInterceptDomain(int32_t appUid, const std::string &host);
+  bool IsInterceptDomain(int32_t appUid, const std::string &host);
 
-    void NotifyDomianIntercept(int32_t appUid, const std::string &host);
+  void NotifyDomianIntercept(int32_t appUid, const std::string &host);
 
-    std::vector<sptr<NetFirewallDomainRule>> firewallDomainRules_;
+  std::vector<sptr<NetFirewallDomainRule>> firewallDomainRules_;
 
-    std::vector<sptr<NetFirewallDnsRule>> firewallDnsRules_;
+  std::vector<sptr<NetFirewallDnsRule>> firewallDnsRules_;
 
-    sptr<NetManagerStandard::InterceptRecord> oldRecord_ = nullptr;
+  sptr<NetManagerStandard::InterceptRecord> oldRecord_ = nullptr;
 
-    std::unordered_map<int32_t, std::vector<sptr<NetFirewallDnsRule>>> netFirewallDnsRuleMap_;
+  std::unordered_map<int32_t, std::vector<sptr<NetFirewallDnsRule>>>
+      netFirewallDnsRuleMap_;
 
-    std::unordered_map<std::string, std::vector<sptr<NetFirewallDomainRule>>> netFirewallDomainRulesAllowMap_;
+  std::unordered_map<std::string, std::vector<sptr<NetFirewallDomainRule>>>
+      netFirewallDomainRulesAllowMap_;
 
-    std::unordered_map<std::string, std::vector<sptr<NetFirewallDomainRule>>> netFirewallDomainRulesDenyMap_;
+  std::unordered_map<std::string, std::vector<sptr<NetFirewallDomainRule>>>
+      netFirewallDomainRulesDenyMap_;
 
-    std::shared_ptr<NetManagerStandard::SuffixMatchTrie<std::vector<sptr<NetFirewallDomainRule>>>> domainAllowLsmTrie_ =
-        nullptr;
+  std::shared_ptr<NetManagerStandard::SuffixMatchTrie<
+      std::vector<sptr<NetFirewallDomainRule>>>>
+      domainAllowLsmTrie_ = nullptr;
 
-    std::shared_ptr<NetManagerStandard::SuffixMatchTrie<std::vector<sptr<NetFirewallDomainRule>>>> domainDenyLsmTrie_ =
-        nullptr;
+  std::shared_ptr<NetManagerStandard::SuffixMatchTrie<
+      std::vector<sptr<NetFirewallDomainRule>>>>
+      domainDenyLsmTrie_ = nullptr;
 
-    uint32_t callingUid_;
+  uint32_t callingUid_;
 
-    int32_t currentUserId_ = 0;
+  int32_t currentUserId_ = 0;
 
-    std::vector<sptr<NetsysNative::INetFirewallCallback>> callbacks_;
+  std::vector<sptr<NetsysNative::INetFirewallCallback>> callbacks_;
 
-    FirewallRuleAction firewallDefaultAction_ = FirewallRuleAction::RULE_INVALID;
+  FirewallRuleAction firewallDefaultAction_ = FirewallRuleAction::RULE_INVALID;
 #endif
 };
 } // namespace OHOS::nmd

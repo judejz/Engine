@@ -16,16 +16,15 @@
 #include "rosen_render_positioned.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderPositioned::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderPositioned::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderPositioned>();
+    return AceType::MakeRefPtr<RosenRenderPositioned>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return AceType::MakeRefPtr<RenderPositioned>();
-    }
+  } else {
+    return AceType::MakeRefPtr<RenderPositioned>();
+  }
 }
 } // namespace OHOS::Ace

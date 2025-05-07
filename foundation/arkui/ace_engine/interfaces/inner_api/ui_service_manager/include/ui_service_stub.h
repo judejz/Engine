@@ -15,11 +15,11 @@
 #ifndef OHOS_AAFWK_UI_SERVICE_STUB_H
 #define OHOS_AAFWK_UI_SERVICE_STUB_H
 
-#include <memory>
 #include <map>
+#include <memory>
 
-#include "ui_service_interface.h"
 #include "nocopyable.h"
+#include "ui_service_interface.h"
 
 #include <iremote_object.h>
 #include <iremote_stub.h>
@@ -30,18 +30,20 @@ namespace OHOS {
 namespace Ace {
 class ACE_FORCE_EXPORT UIServiceStub : public IRemoteStub<IUIService> {
 public:
-    UIServiceStub();
-    ~UIServiceStub() override;
-    int32_t OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
+  UIServiceStub();
+  ~UIServiceStub() override;
+  int32_t OnRemoteRequest(uint32_t code, MessageParcel &data,
+                          MessageParcel &reply, MessageOption &option) override;
 
 private:
-    int32_t OnRequestCallBackInner(MessageParcel& data, MessageParcel& reply);
-    int32_t OnPushCallBackInner(MessageParcel& data, MessageParcel& reply);
-    int32_t OnReturnRequestInner(MessageParcel& data, MessageParcel& reply);
-    using RequestFuncType = int32_t (UIServiceStub::*)(MessageParcel& data, MessageParcel& reply);
-    std::map<uint32_t, RequestFuncType> requestFuncMap_;
+  int32_t OnRequestCallBackInner(MessageParcel &data, MessageParcel &reply);
+  int32_t OnPushCallBackInner(MessageParcel &data, MessageParcel &reply);
+  int32_t OnReturnRequestInner(MessageParcel &data, MessageParcel &reply);
+  using RequestFuncType = int32_t (UIServiceStub::*)(MessageParcel &data,
+                                                     MessageParcel &reply);
+  std::map<uint32_t, RequestFuncType> requestFuncMap_;
 
-    DISALLOW_COPY_AND_MOVE(UIServiceStub);
+  DISALLOW_COPY_AND_MOVE(UIServiceStub);
 };
 
 /**
@@ -50,14 +52,14 @@ private:
  */
 class UIServiceCallbackRecipient : public IRemoteObject::DeathRecipient {
 public:
-    using RemoteDiedHandler = std::function<void(const wptr<IRemoteObject>&)>;
-    explicit UIServiceCallbackRecipient(RemoteDiedHandler handler);
-    ~UIServiceCallbackRecipient() override;
-    void OnRemoteDied(const wptr<IRemoteObject>& remote) override;
+  using RemoteDiedHandler = std::function<void(const wptr<IRemoteObject> &)>;
+  explicit UIServiceCallbackRecipient(RemoteDiedHandler handler);
+  ~UIServiceCallbackRecipient() override;
+  void OnRemoteDied(const wptr<IRemoteObject> &remote) override;
 
 private:
-    RemoteDiedHandler handler_;
+  RemoteDiedHandler handler_;
 };
-}  // namespace Ace
-}  // namespace OHOS
-#endif  // OHOS_AAFWK_UI_SERVICE_STUB_H
+} // namespace Ace
+} // namespace OHOS
+#endif // OHOS_AAFWK_UI_SERVICE_STUB_H

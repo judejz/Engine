@@ -31,118 +31,114 @@
 namespace OHOS::Ace {
 
 class RenderOption : public RenderNode {
-    DECLARE_ACE_TYPE(RenderOption, RenderNode);
+  DECLARE_ACE_TYPE(RenderOption, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    ~RenderOption() override;
+  ~RenderOption() override;
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    void OnPaintFinish() override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  void OnPaintFinish() override;
 
-    void SetFixedWidth(double width)
-    {
-        minWidth_ = width;
-        maxWidth_ = width;
+  void SetFixedWidth(double width) {
+    minWidth_ = width;
+    maxWidth_ = width;
+  }
+
+  void SetMaxWidth(double width) { maxWidth_ = width; }
+
+  bool OnBack();
+
+  void OnClick(bool focus);
+
+  void OnFocus(bool focus);
+
+  void OnTouch(bool down);
+
+  void SetWeakNode(const WeakPtr<FocusNode> &value) { weakNode_ = value; }
+
+  bool GetSelected() const {
+    if (!data_) {
+      return false;
     }
+    return data_->GetSelected();
+  }
 
-    void SetMaxWidth(double width)
-    {
-        maxWidth_ = width;
-    }
+  void UpdateSelfStatus();
 
-    bool OnBack();
-
-    void OnClick(bool focus);
-
-    void OnFocus(bool focus);
-
-    void OnTouch(bool down);
-
-    void SetWeakNode(const WeakPtr<FocusNode>& value)
-    {
-        weakNode_ = value;
-    }
-
-    bool GetSelected() const
-    {
-        if (!data_) {
-            return false;
-        }
-        return data_->GetSelected();
-    }
-
-    void UpdateSelfStatus();
-
-    void ProcessTouchUp(const TouchEventInfo& info);
-    void ProcessTouchDown(const TouchEventInfo& info);
+  void ProcessTouchUp(const TouchEventInfo &info);
+  void ProcessTouchDown(const TouchEventInfo &info);
 
 protected:
-    void OnTouchTestHit(
-        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
-    void OnMouseHoverEnterTest() override;
-    void OnMouseHoverExitTest() override;
-    void HandleMouseHoverEvent(const MouseState mouseState) override;
-    bool HandleMouseEvent(const MouseEvent& event) override;
+  void OnTouchTestHit(const Offset &coordinateOffset,
+                      const TouchRestrict &touchRestrict,
+                      TouchTestResult &result) override;
+  void OnMouseHoverEnterTest() override;
+  void OnMouseHoverExitTest() override;
+  void HandleMouseHoverEvent(const MouseState mouseState) override;
+  bool HandleMouseEvent(const MouseEvent &event) override;
 
-    void UpdateAccessibilityInfo(Size size, Offset offset, bool isSelected);
+  void UpdateAccessibilityInfo(Size size, Offset offset, bool isSelected);
 
-    RefPtr<RenderText> GetRenderText(const RefPtr<RenderNode>& render) const;
-    RefPtr<RenderImage> GetRenderImage(const RefPtr<RenderNode>& render) const;
+  RefPtr<RenderText> GetRenderText(const RefPtr<RenderNode> &render) const;
+  RefPtr<RenderImage> GetRenderImage(const RefPtr<RenderNode> &render) const;
 
-    void InitClickEvent();
-    void InitTouchEvent();
+  void InitClickEvent();
+  void InitTouchEvent();
 
-    void LayoutText(const RefPtr<RenderText>& text);
-    void LayoutTextImage(const RefPtr<RenderText>& text, const RefPtr<RenderImage>& image);
+  void LayoutText(const RefPtr<RenderText> &text);
+  void LayoutTextImage(const RefPtr<RenderText> &text,
+                       const RefPtr<RenderImage> &image);
 
-    bool IsRTL() const;
+  bool IsRTL() const;
 
-    void RequestFocus();
-    void GetAllOptions(std::list<RefPtr<RenderOption>>& result, const RefPtr<RenderNode>& parent) const;
-    std::list<RefPtr<RenderOption>> GetAllOptions() const;
-    void OnSelect(uint32_t selectIndex);
-    void UpdateStatus();
-    void UpdateDownStatus();
-    void UpdateTvFocusedStatus();
-    void UpdateClickedStatus();
-    void UpdateHoveredStatus();
-    void UpdateSelectedStatus();
-    void UpdateOthersStatus();
-    RefPtr<RenderOption> GetUpOption() const;
-    RefPtr<RenderOption> GetDownOption() const;
-    bool IsNormalStatus() const;
-    void UpdateNormalText();
-    void UpdateSelectedText();
-    void UpdateFocusedText();
-    void UpdateTextColor(bool selected, bool focused);
-    void AdjustScrollPosition();
-    void PlayEventEffectAnimation(const Color& endColor, int32_t duration, bool isHoverExists = false);
+  void RequestFocus();
+  void GetAllOptions(std::list<RefPtr<RenderOption>> &result,
+                     const RefPtr<RenderNode> &parent) const;
+  std::list<RefPtr<RenderOption>> GetAllOptions() const;
+  void OnSelect(uint32_t selectIndex);
+  void UpdateStatus();
+  void UpdateDownStatus();
+  void UpdateTvFocusedStatus();
+  void UpdateClickedStatus();
+  void UpdateHoveredStatus();
+  void UpdateSelectedStatus();
+  void UpdateOthersStatus();
+  RefPtr<RenderOption> GetUpOption() const;
+  RefPtr<RenderOption> GetDownOption() const;
+  bool IsNormalStatus() const;
+  void UpdateNormalText();
+  void UpdateSelectedText();
+  void UpdateFocusedText();
+  void UpdateTextColor(bool selected, bool focused);
+  void AdjustScrollPosition();
+  void PlayEventEffectAnimation(const Color &endColor, int32_t duration,
+                                bool isHoverExists = false);
 
-    RefPtr<ClickRecognizer> click_;
-    RefPtr<RawRecognizer> touch_;
-    RefPtr<OptionComponent> data_;
-    WeakPtr<FocusNode> weakNode_;
+  RefPtr<ClickRecognizer> click_;
+  RefPtr<RawRecognizer> touch_;
+  RefPtr<OptionComponent> data_;
+  WeakPtr<FocusNode> weakNode_;
 
-    std::function<void()> onClickEvent_;
+  std::function<void()> onClickEvent_;
 
-    double minWidth_ = 0.0;
-    double maxWidth_ = Size::INFINITE_SIZE;
-    bool focusJumped_ = false;
-    bool needLine_ = true;
-    bool needDrawDividerLine_ = true;
-    Color backColor_ = Color::TRANSPARENT;
-    Color clickedColor_ = Color::TRANSPARENT;
-    Color hoveredColor_ = Color::TRANSPARENT;
-    Color lineColor_;
-    bool isTv_ = SystemProperties::GetDeviceType() == DeviceType::TV;
-    RefPtr<Animator> eventEffectController_;
-    bool hovered_ = false;
-    TouchRegion optionRegion_;
-    Offset firstTouchDownOffset_;
-    Offset firstTouchUpOffset_;
+  double minWidth_ = 0.0;
+  double maxWidth_ = Size::INFINITE_SIZE;
+  bool focusJumped_ = false;
+  bool needLine_ = true;
+  bool needDrawDividerLine_ = true;
+  Color backColor_ = Color::TRANSPARENT;
+  Color clickedColor_ = Color::TRANSPARENT;
+  Color hoveredColor_ = Color::TRANSPARENT;
+  Color lineColor_;
+  bool isTv_ = SystemProperties::GetDeviceType() == DeviceType::TV;
+  RefPtr<Animator> eventEffectController_;
+  bool hovered_ = false;
+  TouchRegion optionRegion_;
+  Offset firstTouchDownOffset_;
+  Offset firstTouchUpOffset_;
 };
 
 } // namespace OHOS::Ace

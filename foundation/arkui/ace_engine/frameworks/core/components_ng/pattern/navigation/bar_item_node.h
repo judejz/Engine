@@ -25,71 +25,49 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT BarItemNode : public FrameNode {
-    DECLARE_ACE_TYPE(BarItemNode, FrameNode)
+  DECLARE_ACE_TYPE(BarItemNode, FrameNode)
 public:
-    BarItemNode(const std::string& tag, int32_t nodeId);
-    BarItemNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern)
-        : FrameNode(tag, nodeId, pattern), isMoreItemNode_(false)
-    {}
-    ~BarItemNode() override = default;
+  BarItemNode(const std::string &tag, int32_t nodeId);
+  BarItemNode(const std::string &tag, int32_t nodeId,
+              const RefPtr<Pattern> &pattern)
+      : FrameNode(tag, nodeId, pattern), isMoreItemNode_(false) {}
+  ~BarItemNode() override = default;
 
-    static RefPtr<BarItemNode> GetOrCreateBarItemNode(
-        const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  static RefPtr<BarItemNode> GetOrCreateBarItemNode(
+      const std::string &tag, int32_t nodeId,
+      const std::function<RefPtr<Pattern>(void)> &patternCreator);
+  bool IsAtomicNode() const override { return false; }
 
-    void SetTextNode(const RefPtr<UINode>& text)
-    {
-        text_ = text;
-    }
+  void SetTextNode(const RefPtr<UINode> &text) { text_ = text; }
 
-    const RefPtr<UINode>& GetTextNode() const
-    {
-        return text_;
-    }
+  const RefPtr<UINode> &GetTextNode() const { return text_; }
 
-    void SetIconNode(const RefPtr<UINode>& icon)
-    {
-        icon_ = icon;
-    }
+  void SetIconNode(const RefPtr<UINode> &icon) { icon_ = icon; }
 
-    const RefPtr<UINode>& GetIconNode() const
-    {
-        return icon_;
-    }
+  const RefPtr<UINode> &GetIconNode() const { return icon_; }
 
-    void SetBarItemUsedInToolbarConfiguration(bool isInToolbar)
-    {
-        isInToolbar_ = isInToolbar;
-    }
+  void SetBarItemUsedInToolbarConfiguration(bool isInToolbar) {
+    isInToolbar_ = isInToolbar;
+  }
 
-    bool IsBarItemUsedInToolbarConfiguration() const
-    {
-        return isInToolbar_;
-    }
+  bool IsBarItemUsedInToolbarConfiguration() const { return isInToolbar_; }
 
-    void SetIsMoreItemNode(bool isMoreItemNode)
-    {
-        isMoreItemNode_ = isMoreItemNode;
-    }
+  void SetIsMoreItemNode(bool isMoreItemNode) {
+    isMoreItemNode_ = isMoreItemNode;
+  }
 
-    bool IsMoreItemNode() const
-    {
-        return isMoreItemNode_;
-    }
+  bool IsMoreItemNode() const { return isMoreItemNode_; }
 
-    ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(IconSrc, std::string);
-    void OnIconSrcUpdate(const std::string& value) {}
-    ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(Text, std::string);
-    void OnTextUpdate(const std::string& value) {}
+  ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(IconSrc, std::string);
+  void OnIconSrcUpdate(const std::string &value) {}
+  ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(Text, std::string);
+  void OnTextUpdate(const std::string &value) {}
 
 private:
-    RefPtr<UINode> text_;
-    RefPtr<UINode> icon_;
-    bool isInToolbar_ = false;
-    bool isMoreItemNode_ = false;
+  RefPtr<UINode> text_;
+  RefPtr<UINode> icon_;
+  bool isInToolbar_ = false;
+  bool isMoreItemNode_ = false;
 };
 
 } // namespace OHOS::Ace::NG

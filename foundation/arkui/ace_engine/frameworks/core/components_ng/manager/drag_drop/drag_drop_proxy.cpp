@@ -22,129 +22,135 @@
 
 namespace OHOS::Ace::NG {
 
-void DragDropProxy::OnTextDragStart(const std::string& extraInfo)
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto manager = pipeline->GetDragDropManager();
-    CHECK_NULL_VOID(manager);
-    CHECK_NULL_VOID(manager->CheckDragDropProxy(id_));
+void DragDropProxy::OnTextDragStart(const std::string &extraInfo) {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto manager = pipeline->GetDragDropManager();
+  CHECK_NULL_VOID(manager);
+  CHECK_NULL_VOID(manager->CheckDragDropProxy(id_));
 }
 
-void DragDropProxy::OnDragStart(
-    const GestureEvent& info, const std::string& extraInfo, const RefPtr<FrameNode>& frameNode)
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto manager = pipeline->GetDragDropManager();
-    CHECK_NULL_VOID(manager);
-    CHECK_NULL_VOID(manager->CheckDragDropProxy(id_));
+void DragDropProxy::OnDragStart(const GestureEvent &info,
+                                const std::string &extraInfo,
+                                const RefPtr<FrameNode> &frameNode) {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto manager = pipeline->GetDragDropManager();
+  CHECK_NULL_VOID(manager);
+  CHECK_NULL_VOID(manager->CheckDragDropProxy(id_));
 
-    auto point = Point(info.GetGlobalPoint().GetX(), info.GetGlobalPoint().GetY(), info.GetScreenLocation().GetX(),
-        info.GetScreenLocation().GetY());
-    auto pointerEvent = PointerEvent(info.GetGlobalPoint().GetX(), info.GetGlobalPoint().GetY(),
-        info.GetScreenLocation().GetX(), info.GetScreenLocation().GetY());
-    manager->OnDragStart(point, frameNode);
-    manager->OnDragMove(pointerEvent, extraInfo);
-    manager->SetExtraInfo(extraInfo);
+  auto point =
+      Point(info.GetGlobalPoint().GetX(), info.GetGlobalPoint().GetY(),
+            info.GetScreenLocation().GetX(), info.GetScreenLocation().GetY());
+  auto pointerEvent = PointerEvent(
+      info.GetGlobalPoint().GetX(), info.GetGlobalPoint().GetY(),
+      info.GetScreenLocation().GetX(), info.GetScreenLocation().GetY());
+  manager->OnDragStart(point, frameNode);
+  manager->OnDragMove(pointerEvent, extraInfo);
+  manager->SetExtraInfo(extraInfo);
 }
 
-void DragDropProxy::OnDragMove(const GestureEvent& info)
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto manager = pipeline->GetDragDropManager();
-    CHECK_NULL_VOID(manager);
-    CHECK_NULL_VOID(manager->CheckDragDropProxy(id_));
+void DragDropProxy::OnDragMove(const GestureEvent &info) {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto manager = pipeline->GetDragDropManager();
+  CHECK_NULL_VOID(manager);
+  CHECK_NULL_VOID(manager->CheckDragDropProxy(id_));
 
-    std::string extraInfo = manager->GetExtraInfo();
-    manager->OnDragMove(PointerEvent(info.GetGlobalPoint().GetX(), info.GetGlobalPoint().GetY(),
-        info.GetScreenLocation().GetX(), info.GetScreenLocation().GetY()), extraInfo);
+  std::string extraInfo = manager->GetExtraInfo();
+  manager->OnDragMove(PointerEvent(info.GetGlobalPoint().GetX(),
+                                   info.GetGlobalPoint().GetY(),
+                                   info.GetScreenLocation().GetX(),
+                                   info.GetScreenLocation().GetY()),
+                      extraInfo);
 }
 
-void DragDropProxy::OnDragEnd(const GestureEvent& info, bool isTextDragEnd)
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto manager = pipeline->GetDragDropManager();
-    CHECK_NULL_VOID(manager);
-    CHECK_NULL_VOID(manager->CheckDragDropProxy(id_));
-    std::string extraInfo = manager->GetExtraInfo();
-    if (isTextDragEnd) {
-        manager->OnTextDragEnd(static_cast<float>(info.GetGlobalPoint().GetX()),
-            static_cast<float>(info.GetGlobalPoint().GetY()), extraInfo);
-    } else {
-        manager->OnDragEnd(PointerEvent(info.GetGlobalPoint().GetX(), info.GetGlobalPoint().GetY(),
-            info.GetScreenLocation().GetX(), info.GetScreenLocation().GetY()), extraInfo);
-    }
+void DragDropProxy::OnDragEnd(const GestureEvent &info, bool isTextDragEnd) {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto manager = pipeline->GetDragDropManager();
+  CHECK_NULL_VOID(manager);
+  CHECK_NULL_VOID(manager->CheckDragDropProxy(id_));
+  std::string extraInfo = manager->GetExtraInfo();
+  if (isTextDragEnd) {
+    manager->OnTextDragEnd(static_cast<float>(info.GetGlobalPoint().GetX()),
+                           static_cast<float>(info.GetGlobalPoint().GetY()),
+                           extraInfo);
+  } else {
+    manager->OnDragEnd(PointerEvent(info.GetGlobalPoint().GetX(),
+                                    info.GetGlobalPoint().GetY(),
+                                    info.GetScreenLocation().GetX(),
+                                    info.GetScreenLocation().GetY()),
+                       extraInfo);
+  }
 }
 
-void DragDropProxy::onDragCancel()
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto manager = pipeline->GetDragDropManager();
-    CHECK_NULL_VOID(manager);
-    CHECK_NULL_VOID(manager->CheckDragDropProxy(id_));
-    manager->onDragCancel();
+void DragDropProxy::onDragCancel() {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto manager = pipeline->GetDragDropManager();
+  CHECK_NULL_VOID(manager);
+  CHECK_NULL_VOID(manager->CheckDragDropProxy(id_));
+  manager->onDragCancel();
 }
 
-void DragDropProxy::OnItemDragStart(const GestureEvent& info, const RefPtr<FrameNode>& frameNode)
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto manager = pipeline->GetDragDropManager();
-    CHECK_NULL_VOID(manager);
-    CHECK_NULL_VOID(manager->CheckDragDropProxy(id_));
+void DragDropProxy::OnItemDragStart(const GestureEvent &info,
+                                    const RefPtr<FrameNode> &frameNode) {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto manager = pipeline->GetDragDropManager();
+  CHECK_NULL_VOID(manager);
+  CHECK_NULL_VOID(manager->CheckDragDropProxy(id_));
 
-    manager->OnItemDragStart(
-        static_cast<float>(info.GetGlobalPoint().GetX()), static_cast<float>(info.GetGlobalPoint().GetY()), frameNode);
+  manager->OnItemDragStart(static_cast<float>(info.GetGlobalPoint().GetX()),
+                           static_cast<float>(info.GetGlobalPoint().GetY()),
+                           frameNode);
 }
 
-void DragDropProxy::OnItemDragMove(const GestureEvent& info, int32_t draggedIndex, DragType dragType)
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto manager = pipeline->GetDragDropManager();
-    CHECK_NULL_VOID(manager);
-    CHECK_NULL_VOID(manager->CheckDragDropProxy(id_));
+void DragDropProxy::OnItemDragMove(const GestureEvent &info,
+                                   int32_t draggedIndex, DragType dragType) {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto manager = pipeline->GetDragDropManager();
+  CHECK_NULL_VOID(manager);
+  CHECK_NULL_VOID(manager->CheckDragDropProxy(id_));
 
-    manager->OnItemDragMove(static_cast<float>(info.GetGlobalPoint().GetX()),
-        static_cast<float>(info.GetGlobalPoint().GetY()), draggedIndex, dragType);
+  manager->OnItemDragMove(static_cast<float>(info.GetGlobalPoint().GetX()),
+                          static_cast<float>(info.GetGlobalPoint().GetY()),
+                          draggedIndex, dragType);
 }
 
-void DragDropProxy::OnItemDragEnd(const GestureEvent& info, int32_t draggedIndex, DragType dragType)
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto manager = pipeline->GetDragDropManager();
-    CHECK_NULL_VOID(manager);
-    CHECK_NULL_VOID(manager->CheckDragDropProxy(id_));
+void DragDropProxy::OnItemDragEnd(const GestureEvent &info,
+                                  int32_t draggedIndex, DragType dragType) {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto manager = pipeline->GetDragDropManager();
+  CHECK_NULL_VOID(manager);
+  CHECK_NULL_VOID(manager->CheckDragDropProxy(id_));
 
-    manager->OnItemDragEnd(static_cast<float>(info.GetGlobalPoint().GetX()),
-        static_cast<float>(info.GetGlobalPoint().GetY()), draggedIndex, dragType);
+  manager->OnItemDragEnd(static_cast<float>(info.GetGlobalPoint().GetX()),
+                         static_cast<float>(info.GetGlobalPoint().GetY()),
+                         draggedIndex, dragType);
 }
 
-void DragDropProxy::onItemDragCancel()
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto manager = pipeline->GetDragDropManager();
-    CHECK_NULL_VOID(manager);
-    CHECK_NULL_VOID(manager->CheckDragDropProxy(id_));
+void DragDropProxy::onItemDragCancel() {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto manager = pipeline->GetDragDropManager();
+  CHECK_NULL_VOID(manager);
+  CHECK_NULL_VOID(manager->CheckDragDropProxy(id_));
 
-    manager->onItemDragCancel();
+  manager->onItemDragCancel();
 }
 
-void DragDropProxy::DestroyDragWindow()
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto manager = pipeline->GetDragDropManager();
-    CHECK_NULL_VOID(manager);
-    CHECK_NULL_VOID(manager->CheckDragDropProxy(id_));
+void DragDropProxy::DestroyDragWindow() {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto manager = pipeline->GetDragDropManager();
+  CHECK_NULL_VOID(manager);
+  CHECK_NULL_VOID(manager->CheckDragDropProxy(id_));
 
-    manager->DestroyDragWindow();
+  manager->DestroyDragWindow();
 }
 
 } // namespace OHOS::Ace::NG

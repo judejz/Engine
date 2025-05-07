@@ -23,41 +23,41 @@
 namespace OHOS::Ace {
 
 class RenderStage : public RenderStack {
-    DECLARE_ACE_TYPE(RenderStage, RenderStack);
+  DECLARE_ACE_TYPE(RenderStage, RenderStack);
 
 public:
-    ~RenderStage() override = default;
+  ~RenderStage() override = default;
 
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
-    void OnTouchTestHit(
-        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
+  void OnTouchTestHit(const Offset &coordinateOffset,
+                      const TouchRestrict &touchRestrict,
+                      TouchTestResult &result) override;
 
-    void SetForbidSwipeToRight(bool forbidSwipeToRight)
-    {
-        forbidSwipeToRight_ = forbidSwipeToRight;
-    }
+  void SetForbidSwipeToRight(bool forbidSwipeToRight) {
+    forbidSwipeToRight_ = forbidSwipeToRight;
+  }
 
 private:
-    void WatchDragToBack();
+  void WatchDragToBack();
 
-    void HandleDragUpdate(double deltaX);
+  void HandleDragUpdate(double deltaX);
 
-    void HandleDragStart();
+  void HandleDragStart();
 
-    void HandleDragEnd();
+  void HandleDragEnd();
 
-    void GetControllers();
+  void GetControllers();
 
-    RefPtr<Animator> controllerIn_;
-    RefPtr<Animator> controllerOut_;
-    RefPtr<DragRecognizer> dragDetector_;
-    double dragOffsetX_ = 0.0;
-    double tickTime_ = 0.0;
-    bool isRightToLeft_ = false;
-    bool forbidSwipeToRight_ = false;
+  RefPtr<Animator> controllerIn_;
+  RefPtr<Animator> controllerOut_;
+  RefPtr<DragRecognizer> dragDetector_;
+  double dragOffsetX_ = 0.0;
+  double tickTime_ = 0.0;
+  bool isRightToLeft_ = false;
+  bool forbidSwipeToRight_ = false;
 };
 
 } // namespace OHOS::Ace

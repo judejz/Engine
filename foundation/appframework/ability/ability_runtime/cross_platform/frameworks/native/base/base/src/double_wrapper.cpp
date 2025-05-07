@@ -21,45 +21,42 @@ IINTERFACE_IMPL_1(Double, Object, IDouble);
 
 ErrCode Double::GetValue(double &value) /* [out] */
 {
-    VALIDATE_NOT_NULL(&value);
+  VALIDATE_NOT_NULL(&value);
 
-    value = value_;
-    return ERR_OK;
+  value = value_;
+  return ERR_OK;
 }
 
 bool Double::Equals(IObject &other) /* [in] */
 {
-    Double *otherObj = static_cast<Double *>(IDouble::Query(&other));
-    return otherObj != nullptr && otherObj->value_ == value_;
+  Double *otherObj = static_cast<Double *>(IDouble::Query(&other));
+  return otherObj != nullptr && otherObj->value_ == value_;
 }
 
-std::string Double::ToString()
-{
-    return std::to_string(value_);
-}
+std::string Double::ToString() { return std::to_string(value_); }
 
 sptr<IDouble> Double::Box(double value) /* [in] */
 {
-    sptr<IDouble> object = new Double(value);
-    return object;
+  sptr<IDouble> object = new Double(value);
+  return object;
 }
 
 double Double::Unbox(IDouble *object) /* [in] */
 {
-    double value;
-    object->GetValue(value);
-    return value;
+  double value;
+  object->GetValue(value);
+  return value;
 }
 
 sptr<IDouble> Double::Parse(const std::string &str) /* [in] */
 {
-    sptr<IDouble> object;
-    std::size_t idx;
-    double value = std::stod(str, &idx);
-    if (idx != 0) {
-        object = new Double(value);
-    }
-    return object;
+  sptr<IDouble> object;
+  std::size_t idx;
+  double value = std::stod(str, &idx);
+  if (idx != 0) {
+    object = new Double(value);
+  }
+  return object;
 }
-}  // namespace AAFwk
-}  // namespace OHOS
+} // namespace AAFwk
+} // namespace OHOS

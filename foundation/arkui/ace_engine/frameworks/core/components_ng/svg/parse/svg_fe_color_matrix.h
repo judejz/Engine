@@ -21,40 +21,41 @@
 namespace OHOS::Ace::NG {
 
 class SvgFeColorMatrix : public SvgFe {
-    DECLARE_ACE_TYPE(SvgFeColorMatrix, SvgFe);
+  DECLARE_ACE_TYPE(SvgFeColorMatrix, SvgFe);
 
 public:
-    SvgFeColorMatrix();
-    ~SvgFeColorMatrix() override = default;
-    static RefPtr<SvgNode> Create();
+  SvgFeColorMatrix();
+  ~SvgFeColorMatrix() override = default;
+  static RefPtr<SvgNode> Create();
 
-    void MakeMatrix(const std::string& values);
-    void MakeSaturate(const std::string& values);
-    void MakeHueRotate(const std::string& values);
-    void MakeLuminanceToAlpha();
+  void MakeMatrix(const std::string &values);
+  void MakeSaturate(const std::string &values);
+  void MakeHueRotate(const std::string &values);
+  void MakeLuminanceToAlpha();
 
-    void OnInitStyle() override;
+  void OnInitStyle() override;
 
 #ifndef USE_ROSEN_DRAWING
-    void OnAsImageFilter(sk_sp<SkImageFilter>& imageFilter,
-        const ColorInterpolationType& srcColor, ColorInterpolationType& currentColor) const override;
+  void OnAsImageFilter(sk_sp<SkImageFilter> &imageFilter,
+                       const ColorInterpolationType &srcColor,
+                       ColorInterpolationType &currentColor) const override;
 #else
-    void OnAsImageFilter(std::shared_ptr<RSImageFilter>& imageFilter,
-        const SvgColorInterpolationType& srcColor, SvgColorInterpolationType& currentColor,
-        std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>& resultHash) const override;
+  void OnAsImageFilter(
+      std::shared_ptr<RSImageFilter> &imageFilter,
+      const SvgColorInterpolationType &srcColor,
+      SvgColorInterpolationType &currentColor,
+      std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>
+          &resultHash) const override;
 #endif
 
-    bool ParseAndSetSpecializedAttr(const std::string& name, const std::string& value) override;
+  bool ParseAndSetSpecializedAttr(const std::string &name,
+                                  const std::string &value) override;
 
 private:
-    // default matrix, don't change the RGBA in origin image
-    std::vector<float> matrix_ = {
-        1, 0, 0, 0, 0,
-        0, 1, 0, 0, 0,
-        0, 0, 1, 0, 0,
-        0, 0, 0, 1, 0
-    }; // 5 * 4 matrix
-    SvgFeColorMatrixAttribute matrixAttr_;
+  // default matrix, don't change the RGBA in origin image
+  std::vector<float> matrix_ = {1, 0, 0, 0, 0, 0, 1, 0, 0, 0,
+                                0, 0, 1, 0, 0, 0, 0, 0, 1, 0}; // 5 * 4 matrix
+  SvgFeColorMatrixAttribute matrixAttr_;
 };
 
 } // namespace OHOS::Ace::NG

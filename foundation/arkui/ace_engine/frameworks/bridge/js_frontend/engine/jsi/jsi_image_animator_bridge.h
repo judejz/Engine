@@ -23,7 +23,8 @@ namespace OHOS::Ace::Framework {
 
 class JsiImageAnimatorBridge {
 public:
-    static shared_ptr<JsValue> JsGetState(const shared_ptr<JsRuntime>& runtime, NodeId nodeId);
+  static shared_ptr<JsValue> JsGetState(const shared_ptr<JsRuntime> &runtime,
+                                        NodeId nodeId);
 };
 
 } // namespace OHOS::Ace::Framework

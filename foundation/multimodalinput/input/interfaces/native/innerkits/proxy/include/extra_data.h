@@ -21,36 +21,36 @@
 namespace OHOS {
 namespace MMI {
 struct ExtraData {
-    /*
-     * buffer的最大个数
-     *
-     * @since 9
-     */
-    static constexpr int32_t MAX_BUFFER_SIZE = 1024;
-    /*
-     * 是否添加buffer信息
-     *
-     * @since 9
-     */
-    bool appended { false };
-    /*
-     * buffer信息
-     *
-     * @since 9
-     */
-    std::vector<uint8_t> buffer;
-    /*
-     * 事件类型
-     *
-     * @since 9
-     */
-    int32_t sourceType { -1 };
-    /*
-     * 事件触发的pointer id
-     *
-     * @since 9
-     */
-    int32_t pointerId { -1 };
+  /*
+   * buffer的最大个数
+   *
+   * @since 9
+   */
+  static constexpr int32_t MAX_BUFFER_SIZE = 1024;
+  /*
+   * 是否添加buffer信息
+   *
+   * @since 9
+   */
+  bool appended{false};
+  /*
+   * buffer信息
+   *
+   * @since 9
+   */
+  std::vector<uint8_t> buffer;
+  /*
+   * 事件类型
+   *
+   * @since 9
+   */
+  int32_t sourceType{-1};
+  /*
+   * 事件触发的pointer id
+   *
+   * @since 9
+   */
+  int32_t pointerId{-1};
 };
 } // namespace MMI
 } // namespace OHOS

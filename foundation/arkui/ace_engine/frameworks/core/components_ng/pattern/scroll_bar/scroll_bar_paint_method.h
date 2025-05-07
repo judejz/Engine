@@ -22,33 +22,29 @@
 namespace OHOS::Ace::NG {
 
 class ScrollBarPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(ScrollBarPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(ScrollBarPaintMethod, NodePaintMethod)
 
 public:
-    explicit ScrollBarPaintMethod(bool hasChild) : hasChild_(hasChild) {};
-    ~ScrollBarPaintMethod() override = default;
+  explicit ScrollBarPaintMethod(bool hasChild) : hasChild_(hasChild){};
+  ~ScrollBarPaintMethod() override = default;
 
-    void SetScrollBar(WeakPtr<ScrollBar>&& scrollBar)
-    {
-        scrollBar_ = scrollBar;
-    }
+  void SetScrollBar(WeakPtr<ScrollBar> &&scrollBar) { scrollBar_ = scrollBar; }
 
-    void SetScrollBarOverlayModifier(WeakPtr<ScrollBarOverlayModifier>&& scrollBarOverlayModifier)
-    {
-        scrollBarOverlayModifier_ = scrollBarOverlayModifier;
-    }
+  void SetScrollBarOverlayModifier(
+      WeakPtr<ScrollBarOverlayModifier> &&scrollBarOverlayModifier) {
+    scrollBarOverlayModifier_ = scrollBarOverlayModifier;
+  }
 
-    RefPtr<Modifier> GetOverlayModifier(PaintWrapper* paintWrapper) override
-    {
-        return scrollBarOverlayModifier_.Upgrade();
-    }
+  RefPtr<Modifier> GetOverlayModifier(PaintWrapper *paintWrapper) override {
+    return scrollBarOverlayModifier_.Upgrade();
+  }
 
-    void UpdateOverlayModifier(PaintWrapper* paintWrapper) override;
+  void UpdateOverlayModifier(PaintWrapper *paintWrapper) override;
 
 private:
-    bool hasChild_ = false;
-    WeakPtr<ScrollBar> scrollBar_;
-    WeakPtr<ScrollBarOverlayModifier> scrollBarOverlayModifier_;
+  bool hasChild_ = false;
+  WeakPtr<ScrollBar> scrollBar_;
+  WeakPtr<ScrollBarOverlayModifier> scrollBarOverlayModifier_;
 };
 } // namespace OHOS::Ace::NG
 

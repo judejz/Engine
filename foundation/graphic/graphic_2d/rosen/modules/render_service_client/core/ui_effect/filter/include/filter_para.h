@@ -21,37 +21,35 @@
 namespace OHOS {
 namespace Rosen {
 enum class TileMode : uint32_t {
-    CLAMP = 0,
-    REPEAT = 1,
-    MIRROR = 2,
-    DECAL = 3,
+  CLAMP = 0,
+  REPEAT = 1,
+  MIRROR = 2,
+  DECAL = 3,
 };
 
 const std::map<std::string, TileMode> STRING_TO_JS_MAP = {
-    { "CLAMP", TileMode::CLAMP },
-    { "REPEAT", TileMode::REPEAT },
-    { "MIRROR", TileMode::MIRROR },
-    { "DECAL", TileMode::DECAL },
+    {"CLAMP", TileMode::CLAMP},
+    {"REPEAT", TileMode::REPEAT},
+    {"MIRROR", TileMode::MIRROR},
+    {"DECAL", TileMode::DECAL},
 };
 
 class FilterPara {
 public:
-    enum ParaType {
-        NONE,
-        BLUR,
-        PIXEL_STRETCH,
-        WATER_RIPPLE,
-        FLY_OUT,
-    };
+  enum ParaType {
+    NONE,
+    BLUR,
+    PIXEL_STRETCH,
+    WATER_RIPPLE,
+    FLY_OUT,
+  };
 
-    FilterPara()  = default;
-    virtual ~FilterPara() = default;
-    ParaType GetParaType()
-    {
-        return type_;
-    }
+  FilterPara() = default;
+  virtual ~FilterPara() = default;
+  ParaType GetParaType() { return type_; }
+
 protected:
-    ParaType type_;
+  ParaType type_;
 };
 } // namespace Rosen
 } // namespace OHOS

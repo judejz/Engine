@@ -20,7 +20,7 @@
 
 namespace OHOS::Ace::NG::ContentSlotModel {
 
-void Create(NodeContent* content);
+void Create(NodeContent *content);
 
 } // namespace OHOS::Ace::NG::ContentSlotModel
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_CONTENT_SLOT_MODEL_NG_H

@@ -25,10 +25,10 @@ namespace Rosen {
 namespace Drawing {
 class PictureTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void PictureTest::SetUpTestCase() {}
@@ -43,11 +43,10 @@ void PictureTest::TearDown() {}
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(PictureTest, PictureCreateAndDestroy001, TestSize.Level1)
-{
-    // The best way to create Picture.
-    std::unique_ptr<Picture> picture = std::make_unique<Picture>();
-    ASSERT_TRUE(picture != nullptr);
+HWTEST_F(PictureTest, PictureCreateAndDestroy001, TestSize.Level1) {
+  // The best way to create Picture.
+  std::unique_ptr<Picture> picture = std::make_unique<Picture>();
+  ASSERT_TRUE(picture != nullptr);
 }
 } // namespace Drawing
 } // namespace Rosen

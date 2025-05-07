@@ -22,9 +22,10 @@ namespace OHOS::Ace::Framework {
 
 class LinearSplitModelImpl : public OHOS::Ace::LinearSplitModel {
 public:
-    void Create(NG::SplitType splitType) override;
-    void SetResizable(NG::SplitType splitType, bool resizable) override;
-    void SetDivider(NG::SplitType splitType, const NG::ItemDivider& divider) override;
+  void Create(NG::SplitType splitType) override;
+  void SetResizable(NG::SplitType splitType, bool resizable) override;
+  void SetDivider(NG::SplitType splitType,
+                  const NG::ItemDivider &divider) override;
 };
 
 } // namespace OHOS::Ace::Framework

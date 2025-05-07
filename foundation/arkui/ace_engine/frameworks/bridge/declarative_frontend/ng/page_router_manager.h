@@ -26,216 +26,220 @@
 #include "base/thread/task_executor.h"
 #include "base/utils/noncopyable.h"
 #include "bridge/declarative_frontend/ng/entry_page_info.h"
+#include "bridge/js_frontend/frontend_delegate.h"
 #include "core/components_ng/base/frame_node.h"
 #include "frameworks/bridge/common/manifest/manifest_parser.h"
 #include "interfaces/inner_api/ace/constants.h"
-#include "bridge/js_frontend/frontend_delegate.h"
 
 namespace OHOS::Ace::NG {
 
-using LoadPageCallback = std::function<bool(const std::string&,
-    const std::function<void(const std::string&, int32_t)>&)>;
+using LoadPageCallback = std::function<bool(
+    const std::string &,
+    const std::function<void(const std::string &, int32_t)> &)>;
 using LoadPageByBufferCallback = std::function<bool(
-    const std::shared_ptr<std::vector<uint8_t>>& content,  const std::function<void(const std::string&, int32_t)>&)>;
-using LoadCardCallback = std::function<bool(const std::string&, int64_t cardId, const std::string&)>;
-using LoadNamedRouterCallback = std::function<bool(const std::string&, bool isTriggeredByJs)>;
+    const std::shared_ptr<std::vector<uint8_t>> &content,
+    const std::function<void(const std::string &, int32_t)> &)>;
+using LoadCardCallback = std::function<bool(const std::string &, int64_t cardId,
+                                            const std::string &)>;
+using LoadNamedRouterCallback =
+    std::function<bool(const std::string &, bool isTriggeredByJs)>;
 using UpdateRootComponentCallback = std::function<bool()>;
 #if defined(PREVIEW)
 using IsComponentPreviewCallback = std::function<bool()>;
 #endif
 
 enum class RouterMode {
-    STANDARD = 0,
-    SINGLE,
+  STANDARD = 0,
+  SINGLE,
 };
 
 struct RouterPageInfo {
-    std::string url;
-    std::string params;
-    RouterMode routerMode = RouterMode::STANDARD;
-    std::function<void(const std::string&, int32_t)> errorCallback;
-    std::string path;
-    bool isNamedRouterMode = false;
-    std::shared_ptr<std::vector<uint8_t>> content;
+  std::string url;
+  std::string params;
+  RouterMode routerMode = RouterMode::STANDARD;
+  std::function<void(const std::string &, int32_t)> errorCallback;
+  std::string path;
+  bool isNamedRouterMode = false;
+  std::shared_ptr<std::vector<uint8_t>> content;
 };
 
 class PageRouterManager : public AceType {
-    DECLARE_ACE_TYPE(PageRouterManager, AceType)
+  DECLARE_ACE_TYPE(PageRouterManager, AceType)
 public:
-    PageRouterManager() = default;
-    ~PageRouterManager() override = default;
+  PageRouterManager() = default;
+  ~PageRouterManager() override = default;
 
-    void RunPage(const std::string& url, const std::string& params);
-    void RunPage(const std::shared_ptr<std::vector<uint8_t>>& content, const std::string& params);
-    void RunPageByNamedRouter(const std::string& name, const std::string& params);
-    UIContentErrorCode RunCard(
-        const std::string& url, const std::string& params, int64_t cardId, const std::string& entryPoint = "");
+  void RunPage(const std::string &url, const std::string &params);
+  void RunPage(const std::shared_ptr<std::vector<uint8_t>> &content,
+               const std::string &params);
+  void RunPageByNamedRouter(const std::string &name, const std::string &params);
+  UIContentErrorCode RunCard(const std::string &url, const std::string &params,
+                             int64_t cardId,
+                             const std::string &entryPoint = "");
 
-    void SetManifestParser(const RefPtr<Framework::ManifestParser>& manifestParser)
-    {
-        manifestParser_ = manifestParser;
-    }
+  void
+  SetManifestParser(const RefPtr<Framework::ManifestParser> &manifestParser) {
+    manifestParser_ = manifestParser;
+  }
 
-    void SetLoadJsCallback(LoadPageCallback&& callback)
-    {
-        loadJs_ = std::move(callback);
-    }
+  void SetLoadJsCallback(LoadPageCallback &&callback) {
+    loadJs_ = std::move(callback);
+  }
 
-    void SetLoadJsByBufferCallback(LoadPageByBufferCallback&& callback)
-    {
-        loadJsByBuffer_ = std::move(callback);
-    }
+  void SetLoadJsByBufferCallback(LoadPageByBufferCallback &&callback) {
+    loadJsByBuffer_ = std::move(callback);
+  }
 
-    void SetLoadCardCallback(const LoadCardCallback& callback)
-    {
-        loadCard_ = callback;
-    }
+  void SetLoadCardCallback(const LoadCardCallback &callback) {
+    loadCard_ = callback;
+  }
 
-    void SetLoadNamedRouterCallback(LoadNamedRouterCallback&& callback)
-    {
-        loadNamedRouter_ = callback;
-    }
+  void SetLoadNamedRouterCallback(LoadNamedRouterCallback &&callback) {
+    loadNamedRouter_ = callback;
+  }
 
-    void SetUpdateRootComponentCallback(UpdateRootComponentCallback&& callback)
-    {
-        updateRootComponent_ = callback;
-    }
+  void SetUpdateRootComponentCallback(UpdateRootComponentCallback &&callback) {
+    updateRootComponent_ = callback;
+  }
 #if defined(PREVIEW)
-    void SetIsComponentPreview(IsComponentPreviewCallback&& callback)
-    {
-        isComponentPreview_ = callback;
-    }
+  void SetIsComponentPreview(IsComponentPreviewCallback &&callback) {
+    isComponentPreview_ = callback;
+  }
 #endif
 
-    void EnableAlertBeforeBackPage(const std::string& message, std::function<void(int32_t)>&& callback);
+  void EnableAlertBeforeBackPage(const std::string &message,
+                                 std::function<void(int32_t)> &&callback);
 
-    void DisableAlertBeforeBackPage();
+  void DisableAlertBeforeBackPage();
 
-    // router operation
-    void Push(const RouterPageInfo& target);
-    void PushNamedRoute(const RouterPageInfo& target);
-    bool Pop();
-    void Replace(const RouterPageInfo& target);
-    void ReplaceNamedRoute(const RouterPageInfo& target);
-    void BackWithTarget(const RouterPageInfo& target);
-    void BackToIndexWithTarget(int32_t index, const std::string& params);
-    void Clear();
-    int32_t GetStackSize() const;
-    RouterPageInfo GetPageInfoByIndex(int32_t index, const std::string& params);
+  // router operation
+  void Push(const RouterPageInfo &target);
+  void PushNamedRoute(const RouterPageInfo &target);
+  bool Pop();
+  void Replace(const RouterPageInfo &target);
+  void ReplaceNamedRoute(const RouterPageInfo &target);
+  void BackWithTarget(const RouterPageInfo &target);
+  void BackToIndexWithTarget(int32_t index, const std::string &params);
+  void Clear();
+  int32_t GetStackSize() const;
+  RouterPageInfo GetPageInfoByIndex(int32_t index, const std::string &params);
 
-    void GetState(int32_t& index, std::string& name, std::string& path);
+  void GetState(int32_t &index, std::string &name, std::string &path);
 
-    int32_t GetPageIndex(const WeakPtr<FrameNode>& page);
+  int32_t GetPageIndex(const WeakPtr<FrameNode> &page);
 
-    std::string GetParams() const;
+  std::string GetParams() const;
 
-    int32_t GetIndexByUrl(const std::string& url) const;
+  int32_t GetIndexByUrl(const std::string &url) const;
 
-    RefPtr<FrameNode> GetCurrentPageNode() const
-    {
-        if (pageRouterStack_.empty()) {
-            return nullptr;
-        }
-        return pageRouterStack_.back().Upgrade();
+  RefPtr<FrameNode> GetCurrentPageNode() const {
+    if (pageRouterStack_.empty()) {
+      return nullptr;
     }
+    return pageRouterStack_.back().Upgrade();
+  }
 
-    std::string GetCurrentPageUrl();
+  std::string GetCurrentPageUrl();
 
-    // Get the currently running JS page information in NG structure.
-    RefPtr<Framework::RevSourceMap> GetCurrentPageSourceMap(const RefPtr<AssetManager>& assetManager);
+  // Get the currently running JS page information in NG structure.
+  RefPtr<Framework::RevSourceMap>
+  GetCurrentPageSourceMap(const RefPtr<AssetManager> &assetManager);
 
-    void SetIsCard()
-    {
-        isCardRouter_ = true;
-    }
+  void SetIsCard() { isCardRouter_ = true; }
 
-    void FlushFrontend();
+  void FlushFrontend();
 
-    std::unique_ptr<JsonValue> GetStackInfo();
+  std::unique_ptr<JsonValue> GetStackInfo();
 
-    std::pair<std::string, UIContentErrorCode> RestoreRouterStack(std::unique_ptr<JsonValue> stackInfo);
+  std::pair<std::string, UIContentErrorCode>
+  RestoreRouterStack(std::unique_ptr<JsonValue> stackInfo);
 
 protected:
-    class RouterOptScope {
-    public:
-        explicit RouterOptScope(PageRouterManager* manager) : manager_(manager)
-        {
-            manager_->inRouterOpt_ = true;
-        }
-        ~RouterOptScope()
-        {
-            manager_->inRouterOpt_ = false;
-        }
-
-    private:
-        PageRouterManager* manager_ = nullptr;
-    };
-
-    // page id manage
-    int32_t GenerateNextPageId();
-
-    virtual int32_t GetLastPageIndex()
-    {
-        return static_cast<int32_t>(pageRouterStack_.size()) - 1;
+  class RouterOptScope {
+  public:
+    explicit RouterOptScope(PageRouterManager *manager) : manager_(manager) {
+      manager_->inRouterOpt_ = true;
     }
+    ~RouterOptScope() { manager_->inRouterOpt_ = false; }
 
-    std::pair<int32_t, RefPtr<FrameNode>> FindPageInStack(const std::string& url, bool needIgnoreBegin = false);
+  private:
+    PageRouterManager *manager_ = nullptr;
+  };
 
-    void LoadOhmUrl(const RouterPageInfo& target);
-    void PushOhmUrl(const RouterPageInfo& target);
-    void ReplaceOhmUrl(const RouterPageInfo& target);
-    void StartPush(const RouterPageInfo& target);
-    void StartReplace(const RouterPageInfo& target);
-    void StartBack(const RouterPageInfo& target);
-    void StartBackToIndex(int32_t index, const std::string& params);
-    bool StartPop();
-    void StartRestore(const RouterPageInfo& target);
-    void BackCheckAlert(const RouterPageInfo& target);
-    void BackToIndexCheckAlert(int32_t index, const std::string& params);
-    void StartClean();
-    void CleanPageOverlay();
+  // page id manage
+  int32_t GenerateNextPageId();
 
-    // page operations
-    virtual void LoadPage(int32_t pageId, const RouterPageInfo& target,
-        bool needHideLast = true, bool needTransition = true, bool isPush = false);
-    void MovePageToFront(int32_t index, const RefPtr<FrameNode>& pageNode, const RouterPageInfo& target,
-        bool needHideLast, bool forceShowCurrent = false, bool needTransition = true);
-    void PopPage(const std::string& params, bool needShowNext, bool needTransition);
-    void PopPageToIndex(int32_t index, const std::string& params, bool needShowNext, bool needTransition);
-    void DealReplacePage(const RouterPageInfo& target);
+  virtual int32_t GetLastPageIndex() {
+    return static_cast<int32_t>(pageRouterStack_.size()) - 1;
+  }
 
-    static bool OnPageReady(const RefPtr<FrameNode>& pageNode, bool needHideLast, bool needTransition,
-        bool isCardRouter = false, int64_t cardId = 0);
-    static bool OnPopPage(bool needShowNext, bool needTransition);
-    static bool OnPopPageToIndex(int32_t index, bool needShowNext, bool needTransition);
-    static bool OnCleanPageStack();
+  std::pair<int32_t, RefPtr<FrameNode>>
+  FindPageInStack(const std::string &url, bool needIgnoreBegin = false);
 
-    UIContentErrorCode LoadCard(int32_t pageId, const RouterPageInfo& target, const std::string& params, int64_t cardId,
-        bool isRestore = false, bool needHideLast = true, const std::string& entryPoint = "");
+  void LoadOhmUrl(const RouterPageInfo &target);
+  void PushOhmUrl(const RouterPageInfo &target);
+  void ReplaceOhmUrl(const RouterPageInfo &target);
+  void StartPush(const RouterPageInfo &target);
+  void StartReplace(const RouterPageInfo &target);
+  void StartBack(const RouterPageInfo &target);
+  void StartBackToIndex(int32_t index, const std::string &params);
+  bool StartPop();
+  void StartRestore(const RouterPageInfo &target);
+  void BackCheckAlert(const RouterPageInfo &target);
+  void BackToIndexCheckAlert(int32_t index, const std::string &params);
+  void StartClean();
+  void CleanPageOverlay();
 
-    bool CheckIndexValid(int32_t index) const;
-    bool CheckOhmUrlValid(const std::string& ohmUrl);
-    void ThrowError(const std::string& msg, int32_t code);
+  // page operations
+  virtual void LoadPage(int32_t pageId, const RouterPageInfo &target,
+                        bool needHideLast = true, bool needTransition = true,
+                        bool isPush = false);
+  void MovePageToFront(int32_t index, const RefPtr<FrameNode> &pageNode,
+                       const RouterPageInfo &target, bool needHideLast,
+                       bool forceShowCurrent = false,
+                       bool needTransition = true);
+  void PopPage(const std::string &params, bool needShowNext,
+               bool needTransition);
+  void PopPageToIndex(int32_t index, const std::string &params,
+                      bool needShowNext, bool needTransition);
+  void DealReplacePage(const RouterPageInfo &target);
 
-    RefPtr<Framework::ManifestParser> manifestParser_;
+  static bool OnPageReady(const RefPtr<FrameNode> &pageNode, bool needHideLast,
+                          bool needTransition, bool isCardRouter = false,
+                          int64_t cardId = 0);
+  static bool OnPopPage(bool needShowNext, bool needTransition);
+  static bool OnPopPageToIndex(int32_t index, bool needShowNext,
+                               bool needTransition);
+  static bool OnCleanPageStack();
 
-    bool inRouterOpt_ = false;
-    LoadPageCallback loadJs_;
-    LoadPageByBufferCallback loadJsByBuffer_;
-    LoadCardCallback loadCard_;
-    LoadNamedRouterCallback loadNamedRouter_;
-    UpdateRootComponentCallback updateRootComponent_;
-    bool isCardRouter_ = false;
-    int32_t pageId_ = 0;
-    std::list<WeakPtr<FrameNode>> pageRouterStack_;
-    std::list<std::string> restorePageStack_;
-    RouterPageInfo ngBackTarget_;
-    bool isNewPageReplacing_ = false;
+  UIContentErrorCode LoadCard(int32_t pageId, const RouterPageInfo &target,
+                              const std::string &params, int64_t cardId,
+                              bool isRestore = false, bool needHideLast = true,
+                              const std::string &entryPoint = "");
+
+  bool CheckIndexValid(int32_t index) const;
+  bool CheckOhmUrlValid(const std::string &ohmUrl);
+  void ThrowError(const std::string &msg, int32_t code);
+
+  RefPtr<Framework::ManifestParser> manifestParser_;
+
+  bool inRouterOpt_ = false;
+  LoadPageCallback loadJs_;
+  LoadPageByBufferCallback loadJsByBuffer_;
+  LoadCardCallback loadCard_;
+  LoadNamedRouterCallback loadNamedRouter_;
+  UpdateRootComponentCallback updateRootComponent_;
+  bool isCardRouter_ = false;
+  int32_t pageId_ = 0;
+  std::list<WeakPtr<FrameNode>> pageRouterStack_;
+  std::list<std::string> restorePageStack_;
+  RouterPageInfo ngBackTarget_;
+  bool isNewPageReplacing_ = false;
 #if defined(PREVIEW)
-    IsComponentPreviewCallback isComponentPreview_;
+  IsComponentPreviewCallback isComponentPreview_;
 #endif
 
-    ACE_DISALLOW_COPY_AND_MOVE(PageRouterManager);
+  ACE_DISALLOW_COPY_AND_MOVE(PageRouterManager);
 };
 
 } // namespace OHOS::Ace::NG

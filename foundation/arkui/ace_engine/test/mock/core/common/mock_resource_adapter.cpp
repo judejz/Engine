@@ -15,8 +15,7 @@
 #include "core/components/theme/resource_adapter.h"
 
 namespace OHOS::Ace {
-RefPtr<ResourceAdapter> ResourceAdapter::Create()
-{
-    return RefPtr<ResourceAdapter>();
+RefPtr<ResourceAdapter> ResourceAdapter::Create() {
+  return RefPtr<ResourceAdapter>();
 }
 } // namespace OHOS::Ace

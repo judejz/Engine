@@ -39,104 +39,107 @@
 namespace OHOS::Ace {
 struct DragNotifyMsg;
 class UnifiedData;
-}
+} // namespace OHOS::Ace
 
 enum class MenuPreviewMode {
-    NONE,
-    IMAGE,
-    CUSTOM,
+  NONE,
+  IMAGE,
+  CUSTOM,
 };
 namespace OHOS::Ace::NG {
 
 enum class HitTestMode {
-    /**
-     *  Both self and children respond to the hit test for touch events,
-     *  but block hit test of the other nodes which is masked by this node.
-     */
-    HTMDEFAULT = 0,
+  /**
+   *  Both self and children respond to the hit test for touch events,
+   *  but block hit test of the other nodes which is masked by this node.
+   */
+  HTMDEFAULT = 0,
 
-    /**
-     * Self respond to the hit test for touch events,
-     * but block hit test of children and other nodes which is masked by this node.
-     */
-    HTMBLOCK,
+  /**
+   * Self respond to the hit test for touch events,
+   * but block hit test of children and other nodes which is masked by this
+   * node.
+   */
+  HTMBLOCK,
 
-    /**
-     * Self and child respond to the hit test for touch events,
-     * and allow hit test of other nodes which is masked by this node.
-     */
-    HTMTRANSPARENT,
+  /**
+   * Self and child respond to the hit test for touch events,
+   * and allow hit test of other nodes which is masked by this node.
+   */
+  HTMTRANSPARENT,
 
-    /**
-     * Self not respond to the hit test for touch events,
-     * but children respond to the hit test for touch events.
-     */
-    HTMNONE,
+  /**
+   * Self not respond to the hit test for touch events,
+   * but children respond to the hit test for touch events.
+   */
+  HTMNONE,
 
-    /**
-     * Self and child respond to the hit test for touch events,
-     * when self consumed allow hit test of other nodes which is masked by this node,
-     * when child consumed block hit test of other nodes.
-     */
-    HTMTRANSPARENT_SELF,
+  /**
+   * Self and child respond to the hit test for touch events,
+   * when self consumed allow hit test of other nodes which is masked by this
+   * node, when child consumed block hit test of other nodes.
+   */
+  HTMTRANSPARENT_SELF,
 };
 
-using TouchInterceptFunc = std::function<NG::HitTestMode(TouchEventInfo&)>;
+using TouchInterceptFunc = std::function<NG::HitTestMode(TouchEventInfo &)>;
 
-using ShouldBuiltInRecognizerParallelWithFunc = std::function<RefPtr<NGGestureRecognizer>(
-    const RefPtr<NGGestureRecognizer>&, const std::vector<RefPtr<NGGestureRecognizer>>&)>;
+using ShouldBuiltInRecognizerParallelWithFunc =
+    std::function<RefPtr<NGGestureRecognizer>(
+        const RefPtr<NGGestureRecognizer> &,
+        const std::vector<RefPtr<NGGestureRecognizer>> &)>;
 
-enum class TouchTestStrategy {
-    DEFAULT = 0,
-    FORWARD_COMPETITION,
-    FORWARD
-};
+enum class TouchTestStrategy { DEFAULT = 0, FORWARD_COMPETITION, FORWARD };
 
 struct TouchTestInfo {
-    PointF windowPoint;
-    PointF currentCmpPoint;
-    PointF subCmpPoint;
-    RectF subRect;
-    std::string id;
+  PointF windowPoint;
+  PointF currentCmpPoint;
+  PointF subCmpPoint;
+  RectF subRect;
+  std::string id;
 };
 
 struct TouchResult {
-    TouchTestStrategy strategy;
-    std::string id;
+  TouchTestStrategy strategy;
+  std::string id;
 };
 
 enum class HitTestResult {
-    // The touch point is located outside the current component area;
-    OUT_OF_REGION,
-    // node consumption events and prevent bubbling;
-    STOP_BUBBLING,
-    // node process events and bubble;
-    BUBBLING,
-    // node process events and bubble;
-    SELF_TRANSPARENT,
+  // The touch point is located outside the current component area;
+  OUT_OF_REGION,
+  // node consumption events and prevent bubbling;
+  STOP_BUBBLING,
+  // node process events and bubble;
+  BUBBLING,
+  // node process events and bubble;
+  SELF_TRANSPARENT,
 };
 
 struct DragDropBaseInfo {
-    RefPtr<AceType> node;
-    RefPtr<PixelMap> pixelMap;
-    std::string extraInfo;
+  RefPtr<AceType> node;
+  RefPtr<PixelMap> pixelMap;
+  std::string extraInfo;
 };
 
-using OnDragStartFunc = std::function<DragDropBaseInfo(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>;
-using OnDragDropFunc = std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>;
-using OnChildTouchTestFunc = std::function<TouchResult(const std::vector<TouchTestInfo>& touchInfo)>;
-using OnReponseRegionFunc = std::function<void(const std::vector<DimensionRect>&)>;
+using OnDragStartFunc = std::function<DragDropBaseInfo(
+    const RefPtr<OHOS::Ace::DragEvent> &, const std::string &)>;
+using OnDragDropFunc = std::function<void(const RefPtr<OHOS::Ace::DragEvent> &,
+                                          const std::string &)>;
+using OnChildTouchTestFunc =
+    std::function<TouchResult(const std::vector<TouchTestInfo> &touchInfo)>;
+using OnReponseRegionFunc =
+    std::function<void(const std::vector<DimensionRect> &)>;
 struct DragDropInfo {
-    RefPtr<UINode> customNode;
-    RefPtr<PixelMap> pixelMap;
-    std::string extraInfo;
-    // The inspectorId acts as a preview surrogate identifier which is used
-    // to retrieve a preview image for the item being dragged.
-    std::string inspectorId;
+  RefPtr<UINode> customNode;
+  RefPtr<PixelMap> pixelMap;
+  std::string extraInfo;
+  // The inspectorId acts as a preview surrogate identifier which is used
+  // to retrieve a preview image for the item being dragged.
+  std::string inspectorId;
 };
 
 using DragNotifyMsgCore = OHOS::Ace::DragNotifyMsg;
-using OnDragCallbackCore = std::function<void(const DragNotifyMsgCore&)>;
+using OnDragCallbackCore = std::function<void(const DragNotifyMsgCore &)>;
 constexpr float PIXELMAP_WIDTH_RATE = -0.5f;
 constexpr float PIXELMAP_HEIGHT_RATE = -0.2f;
 constexpr float PIXELMAP_DEFALUT_LIMIT_SCALE = 0.5f;
@@ -150,649 +153,595 @@ class EventHub;
 // The gesture event hub is mainly used to handle common gesture events.
 class ACE_FORCE_EXPORT GestureEventHub : public Referenced {
 public:
-    explicit GestureEventHub(const WeakPtr<EventHub>& eventHub);
-    ~GestureEventHub() override = default;
+  explicit GestureEventHub(const WeakPtr<EventHub> &eventHub);
+  ~GestureEventHub() override = default;
 
-    void AddGesture(const RefPtr<NG::Gesture>& gesture)
-    {
-        if (!recreateGesture_) {
-            gestures_.clear();
-            backupGestures_.clear();
-        }
-        gestures_.emplace_back(gesture);
-        backupGestures_.emplace_back(gesture);
-        recreateGesture_ = true;
+  void AddGesture(const RefPtr<NG::Gesture> &gesture) {
+    if (!recreateGesture_) {
+      gestures_.clear();
+      backupGestures_.clear();
     }
+    gestures_.emplace_back(gesture);
+    backupGestures_.emplace_back(gesture);
+    recreateGesture_ = true;
+  }
 
-    // call by CAPI do distinguish with AddGesture called by ARKUI;
-    void AttachGesture(const RefPtr<NG::Gesture>& gesture)
-    {
-        modifierGestures_.emplace_back(gesture);
-        backupModifierGestures_.emplace_back(gesture);
-        recreateGesture_ = true;
-        OnModifyDone();
+  // call by CAPI do distinguish with AddGesture called by ARKUI;
+  void AttachGesture(const RefPtr<NG::Gesture> &gesture) {
+    modifierGestures_.emplace_back(gesture);
+    backupModifierGestures_.emplace_back(gesture);
+    recreateGesture_ = true;
+    OnModifyDone();
+  }
+
+  void RemoveGesture(const RefPtr<NG::Gesture> &gesture) {
+    modifierGestures_.remove(gesture);
+    backupModifierGestures_.remove(gesture);
+    recreateGesture_ = true;
+    OnModifyDone();
+  }
+
+  void RemoveGesturesByTag(const std::string &gestureTag);
+
+  void ClearModifierGesture();
+
+  void AddScrollableEvent(const RefPtr<ScrollableEvent> &scrollableEvent) {
+    if (!scrollableActuator_) {
+      scrollableActuator_ = MakeRefPtr<ScrollableActuator>(WeakClaim(this));
     }
+    scrollableActuator_->AddScrollableEvent(scrollableEvent);
+  }
 
-    void RemoveGesture(const RefPtr<NG::Gesture>& gesture)
-    {
-        modifierGestures_.remove(gesture);
-        backupModifierGestures_.remove(gesture);
-        recreateGesture_ = true;
-        OnModifyDone();
+  void RemoveScrollableEvent(const RefPtr<ScrollableEvent> &scrollableEvent) {
+    if (!scrollableActuator_) {
+      return;
     }
+    scrollableActuator_->RemoveScrollableEvent(scrollableEvent);
+  }
 
-    void RemoveGesturesByTag(const std::string& gestureTag);
-
-    void ClearModifierGesture();
-
-    void AddScrollableEvent(const RefPtr<ScrollableEvent>& scrollableEvent)
-    {
-        if (!scrollableActuator_) {
-            scrollableActuator_ = MakeRefPtr<ScrollableActuator>(WeakClaim(this));
-        }
-        scrollableActuator_->AddScrollableEvent(scrollableEvent);
+  void AddScrollEdgeEffect(const Axis &axis,
+                           RefPtr<ScrollEdgeEffect> &scrollEffect) {
+    if (!scrollableActuator_) {
+      scrollableActuator_ = MakeRefPtr<ScrollableActuator>(WeakClaim(this));
     }
+    scrollableActuator_->AddScrollEdgeEffect(axis, scrollEffect);
+  }
 
-    void RemoveScrollableEvent(const RefPtr<ScrollableEvent>& scrollableEvent)
-    {
-        if (!scrollableActuator_) {
-            return;
-        }
-        scrollableActuator_->RemoveScrollableEvent(scrollableEvent);
+  void RemoveScrollEdgeEffect(const RefPtr<ScrollEdgeEffect> &scrollEffect) {
+    if (!scrollableActuator_) {
+      return;
     }
+    scrollableActuator_->RemoveScrollEdgeEffect(scrollEffect);
+  }
 
-    void AddScrollEdgeEffect(const Axis& axis, RefPtr<ScrollEdgeEffect>& scrollEffect)
-    {
-        if (!scrollableActuator_) {
-            scrollableActuator_ = MakeRefPtr<ScrollableActuator>(WeakClaim(this));
-        }
-        scrollableActuator_->AddScrollEdgeEffect(axis, scrollEffect);
+  void AddPreviewMenuHandleDragEnd(GestureEventFunc &&actionEnd) {
+    if (!scrollableActuator_) {
+      scrollableActuator_ = MakeRefPtr<ScrollableActuator>(WeakClaim(this));
     }
+    scrollableActuator_->AddPreviewMenuHandleDragEnd(std::move(actionEnd));
+  }
 
-    void RemoveScrollEdgeEffect(const RefPtr<ScrollEdgeEffect>& scrollEffect)
-    {
-        if (!scrollableActuator_) {
-            return;
-        }
-        scrollableActuator_->RemoveScrollEdgeEffect(scrollEffect);
+  // Set by user define, which will replace old one.
+  void SetTouchEvent(TouchEventFunc &&touchEventFunc) {
+    if (!touchEventActuator_) {
+      touchEventActuator_ = MakeRefPtr<TouchEventActuator>();
     }
+    touchEventActuator_->ReplaceTouchEvent(std::move(touchEventFunc));
+  }
 
-    void AddPreviewMenuHandleDragEnd(GestureEventFunc&& actionEnd)
-    {
-        if (!scrollableActuator_) {
-            scrollableActuator_ = MakeRefPtr<ScrollableActuator>(WeakClaim(this));
-        }
-        scrollableActuator_->AddPreviewMenuHandleDragEnd(std::move(actionEnd));
+  // Set by node container.
+  void SetOnTouchEvent(TouchEventFunc &&touchEventFunc);
+  // Set by JS FrameNode.
+  void SetJSFrameNodeOnTouchEvent(TouchEventFunc &&touchEventFunc);
+
+  void AddTouchEvent(const RefPtr<TouchEventImpl> &touchEvent) {
+    if (!touchEventActuator_) {
+      touchEventActuator_ = MakeRefPtr<TouchEventActuator>();
     }
+    touchEventActuator_->AddTouchEvent(touchEvent);
+  }
 
-    // Set by user define, which will replace old one.
-    void SetTouchEvent(TouchEventFunc&& touchEventFunc)
-    {
-        if (!touchEventActuator_) {
-            touchEventActuator_ = MakeRefPtr<TouchEventActuator>();
-        }
-        touchEventActuator_->ReplaceTouchEvent(std::move(touchEventFunc));
+  void AddTouchAfterEvent(const RefPtr<TouchEventImpl> &touchEvent) {
+    if (!touchEventActuator_) {
+      touchEventActuator_ = MakeRefPtr<TouchEventActuator>();
     }
+    touchEventActuator_->AddTouchAfterEvent(touchEvent);
+  }
 
-    // Set by node container.
-    void SetOnTouchEvent(TouchEventFunc&& touchEventFunc);
-    // Set by JS FrameNode.
-    void SetJSFrameNodeOnTouchEvent(TouchEventFunc&& touchEventFunc);
-
-    void AddTouchEvent(const RefPtr<TouchEventImpl>& touchEvent)
-    {
-        if (!touchEventActuator_) {
-            touchEventActuator_ = MakeRefPtr<TouchEventActuator>();
-        }
-        touchEventActuator_->AddTouchEvent(touchEvent);
+  void RemoveTouchEvent(const RefPtr<TouchEventImpl> &touchEvent) {
+    if (!touchEventActuator_) {
+      return;
     }
+    touchEventActuator_->RemoveTouchEvent(touchEvent);
+  }
 
-    void AddTouchAfterEvent(const RefPtr<TouchEventImpl>& touchEvent)
-    {
-        if (!touchEventActuator_) {
-            touchEventActuator_ = MakeRefPtr<TouchEventActuator>();
-        }
-        touchEventActuator_->AddTouchAfterEvent(touchEvent);
+  void SetFocusClickEvent(GestureEventFunc &&clickEvent);
+
+  bool IsClickable() const { return clickEventActuator_ != nullptr; }
+
+  bool IsUserClickable() const {
+    return clickEventActuator_ != nullptr &&
+           clickEventActuator_->IsUserClickable();
+  }
+
+  bool IsAccessibilityClickable();
+  bool IsAccessibilityLongClickable();
+
+  bool ActClick(std::shared_ptr<JsonValue> secComphandle = nullptr);
+
+  void CheckClickActuator();
+  // Set by user define, which will replace old one.
+  void SetUserOnClick(
+      GestureEventFunc &&clickEvent,
+      double distanceThreshold = std::numeric_limits<double>::infinity());
+
+  // Set by JS FrameNode.
+  void SetJSFrameNodeOnClick(GestureEventFunc &&clickEvent);
+
+  void SetOnGestureJudgeBegin(GestureJudgeFunc &&gestureJudgeFunc);
+
+  void SetOnTouchIntercept(TouchInterceptFunc &&touchInterceptFunc);
+
+  TouchInterceptFunc GetOnTouchIntercept() const;
+
+  void SetShouldBuildinRecognizerParallelWithFunc(
+      ShouldBuiltInRecognizerParallelWithFunc &&parallelGestureToFunc);
+
+  ShouldBuiltInRecognizerParallelWithFunc GetParallelInnerGestureToFunc() const;
+
+  void SetOnGestureRecognizerJudgeBegin(
+      GestureRecognizerJudgeFunc &&gestureRecognizerJudgeFunc);
+
+  GestureRecognizerJudgeFunc GetOnGestureRecognizerJudgeBegin() const;
+
+  void SetOnGestureJudgeNativeBegin(GestureJudgeFunc &&gestureJudgeFunc);
+
+  GestureJudgeFunc GetOnGestureJudgeBeginCallback() const {
+    return gestureJudgeFunc_;
+  }
+
+  GestureJudgeFunc GetOnGestureJudgeNativeBeginCallback() const {
+    return gestureJudgeNativeFunc_;
+  }
+
+  // When the event param is undefined, it will clear the callback.
+  void ClearUserOnClick();
+  void ClearUserOnTouch();
+
+  void ClearJSFrameNodeOnClick();
+  void ClearJSFrameNodeOnTouch();
+
+  void AddClickEvent(const RefPtr<ClickEvent> &clickEvent);
+  void AddClickAfterEvent(const RefPtr<ClickEvent> &clickEvent);
+
+  void RemoveClickEvent(const RefPtr<ClickEvent> &clickEvent) {
+    if (!clickEventActuator_) {
+      return;
     }
+    clickEventActuator_->RemoveClickEvent(clickEvent);
+  }
 
-    void RemoveTouchEvent(const RefPtr<TouchEventImpl>& touchEvent)
-    {
-        if (!touchEventActuator_) {
-            return;
-        }
-        touchEventActuator_->RemoveTouchEvent(touchEvent);
+  bool IsClickEventsEmpty() const {
+    if (!clickEventActuator_) {
+      return true;
     }
+    return clickEventActuator_->IsClickEventsEmpty();
+  }
 
-    void SetFocusClickEvent(GestureEventFunc&& clickEvent);
-
-    bool IsClickable() const
-    {
-        return clickEventActuator_ != nullptr;
+  GestureEventFunc GetClickEvent() {
+    if (!IsClickable()) {
+      return nullptr;
     }
+    return clickEventActuator_->GetClickEvent();
+  }
 
-    bool IsUserClickable() const
-    {
-        return clickEventActuator_ != nullptr && clickEventActuator_->IsUserClickable();
+  void BindMenu(GestureEventFunc &&showMenu);
+
+  bool IsLongClickable() const { return longPressEventActuator_ != nullptr; }
+
+  void SetRedirectClick(bool redirectClick) { redirectClick_ = redirectClick; }
+
+  bool ActLongClick();
+
+  void SetLongPressEvent(const RefPtr<LongPressEvent> &event,
+                         bool isForDrag = false,
+                         bool isDisableMouseLeft = false,
+                         int32_t duration = 500) {
+    if (!longPressEventActuator_) {
+      longPressEventActuator_ =
+          MakeRefPtr<LongPressEventActuator>(WeakClaim(this));
+      longPressEventActuator_->SetOnAccessibility(
+          GetOnAccessibilityEventFunc());
     }
+    longPressEventActuator_->SetLongPressEvent(event, isForDrag,
+                                               isDisableMouseLeft);
+    longPressEventActuator_->SetDuration(duration);
+  }
 
-    bool IsAccessibilityClickable();
-    bool IsAccessibilityLongClickable();
-
-    bool ActClick(std::shared_ptr<JsonValue> secComphandle = nullptr);
-
-    void CheckClickActuator();
-    // Set by user define, which will replace old one.
-    void SetUserOnClick(GestureEventFunc&& clickEvent,
-        double distanceThreshold = std::numeric_limits<double>::infinity());
-
-     // Set by JS FrameNode.
-    void SetJSFrameNodeOnClick(GestureEventFunc&& clickEvent);
-
-    void SetOnGestureJudgeBegin(GestureJudgeFunc&& gestureJudgeFunc);
-
-    void SetOnTouchIntercept(TouchInterceptFunc&& touchInterceptFunc);
-
-    TouchInterceptFunc GetOnTouchIntercept() const;
-
-    void SetShouldBuildinRecognizerParallelWithFunc(ShouldBuiltInRecognizerParallelWithFunc&& parallelGestureToFunc);
-
-    ShouldBuiltInRecognizerParallelWithFunc GetParallelInnerGestureToFunc() const;
-
-    void SetOnGestureRecognizerJudgeBegin(GestureRecognizerJudgeFunc&& gestureRecognizerJudgeFunc);
-
-    GestureRecognizerJudgeFunc GetOnGestureRecognizerJudgeBegin() const;
-
-    void SetOnGestureJudgeNativeBegin(GestureJudgeFunc&& gestureJudgeFunc);
-
-    GestureJudgeFunc GetOnGestureJudgeBeginCallback() const
-    {
-        return gestureJudgeFunc_;
+  // Set by user define, which will replace old one.
+  void SetPanEvent(const RefPtr<PanEvent> &panEvent, PanDirection direction,
+                   int32_t fingers, Dimension distance) {
+    if (!panEventActuator_) {
+      panEventActuator_ = MakeRefPtr<PanEventActuator>(
+          WeakClaim(this), direction, fingers, distance.ConvertToPx());
     }
+    panEventActuator_->ReplacePanEvent(panEvent);
+  }
 
-    GestureJudgeFunc GetOnGestureJudgeNativeBeginCallback() const
-    {
-        return gestureJudgeNativeFunc_;
+  void AddPanEvent(const RefPtr<PanEvent> &panEvent, PanDirection direction,
+                   int32_t fingers, Dimension distance) {
+    if (!panEventActuator_ ||
+        direction.type != panEventActuator_->GetDirection().type) {
+      panEventActuator_ = MakeRefPtr<PanEventActuator>(
+          WeakClaim(this), direction, fingers, distance.ConvertToPx());
     }
+    panEventActuator_->AddPanEvent(panEvent);
+  }
 
-    // When the event param is undefined, it will clear the callback.
-    void ClearUserOnClick();
-    void ClearUserOnTouch();
-
-
-    void ClearJSFrameNodeOnClick();
-    void ClearJSFrameNodeOnTouch();
-
-    void AddClickEvent(const RefPtr<ClickEvent>& clickEvent);
-    void AddClickAfterEvent(const RefPtr<ClickEvent>& clickEvent);
-
-    void RemoveClickEvent(const RefPtr<ClickEvent>& clickEvent)
-    {
-        if (!clickEventActuator_) {
-            return;
-        }
-        clickEventActuator_->RemoveClickEvent(clickEvent);
+  void RemovePanEvent(const RefPtr<PanEvent> &panEvent) {
+    if (!panEventActuator_) {
+      return;
     }
+    panEventActuator_->RemovePanEvent(panEvent);
+  }
 
-    bool IsClickEventsEmpty() const
-    {
-        if (!clickEventActuator_) {
-            return true;
-        }
-        return clickEventActuator_->IsClickEventsEmpty();
+  void SetPanEventType(GestureTypeName typeName) {
+    CHECK_NULL_VOID(panEventActuator_);
+    panEventActuator_->SetPanEventType(typeName);
+  }
+
+  // Set by user define, which will replace old one.
+  void SetDragEvent(const RefPtr<DragEvent> &dragEvent, PanDirection direction,
+                    int32_t fingers, Dimension distance) {
+    if (!dragEventActuator_) {
+      dragEventActuator_ = MakeRefPtr<DragEventActuator>(
+          WeakClaim(this), direction, fingers, distance.ConvertToPx());
     }
+    dragEventActuator_->ReplaceDragEvent(dragEvent);
+  }
 
-    GestureEventFunc GetClickEvent()
-    {
-        if (!IsClickable()) {
-            return nullptr;
-        }
-        return clickEventActuator_->GetClickEvent();
+  void SetCustomDragEvent(const RefPtr<DragEvent> &dragEvent,
+                          PanDirection direction, int32_t fingers,
+                          Dimension distance) {
+    if (!dragEventActuator_) {
+      dragEventActuator_ = MakeRefPtr<DragEventActuator>(
+          WeakClaim(this), direction, fingers, distance.ConvertToPx());
     }
+    dragEventActuator_->SetCustomDragEvent(dragEvent);
+  }
 
-    void BindMenu(GestureEventFunc&& showMenu);
+  bool HasDragEvent() const {
+    return dragEventActuator_ && dragEventActuator_->HasDragEvent();
+  }
 
-    bool IsLongClickable() const
-    {
-        return longPressEventActuator_ != nullptr;
+  // the return value means prevents event bubbling.
+  bool ProcessTouchTestHit(const OffsetF &coordinateOffset,
+                           const TouchRestrict &touchRestrict,
+                           TouchTestResult &innerTargets,
+                           TouchTestResult &finalResult, int32_t touchId,
+                           const PointF &localPoint,
+                           const RefPtr<TargetComponent> &targetComponent,
+                           ResponseLinkResult &responseLinkResult);
+
+  RefPtr<FrameNode> GetFrameNode() const;
+
+  void OnContextAttached() {}
+
+  std::string GetHitTestModeStr() const;
+
+  HitTestMode GetHitTestMode() const { return hitTestMode_; }
+
+  void SetHitTestMode(HitTestMode hitTestMode) { hitTestMode_ = hitTestMode; }
+
+  void RemoveDragEvent() {
+    if (!dragEventActuator_) {
+      return;
     }
+    dragEventActuator_->ClearDragEvent();
+  }
 
-    void SetRedirectClick(bool redirectClick)
-    {
-        redirectClick_ = redirectClick;
+  void CombineIntoExclusiveRecognizer(const PointF &globalPoint,
+                                      const PointF &localPoint,
+                                      TouchTestResult &result, int32_t touchId);
+
+  const std::vector<DimensionRect> &GetResponseRegion() const {
+    return responseRegion_;
+  }
+
+  const std::vector<DimensionRect> &GetMouseResponseRegion() const {
+    return mouseResponseRegion_;
+  }
+
+  void SetResponseRegionFunc(const OnReponseRegionFunc &func) {
+    responseRegionFunc_ = func;
+  }
+
+  void SetResponseRegion(const std::vector<DimensionRect> &responseRegion);
+
+  void SetOnTouchTestFunc(OnChildTouchTestFunc &&callback) {
+    onChildTouchTestFunc_ = callback;
+  }
+
+  const OnChildTouchTestFunc &GetOnTouchTestFunc() {
+    return onChildTouchTestFunc_;
+  }
+
+  void SetMouseResponseRegion(
+      const std::vector<DimensionRect> &mouseResponseRegion) {
+    mouseResponseRegion_ = mouseResponseRegion;
+    if (!mouseResponseRegion_.empty()) {
+      isResponseRegion_ = true;
     }
+  }
 
-    bool ActLongClick();
+  void AddResponseRect(const DimensionRect &responseRect) {
+    responseRegion_.emplace_back(responseRect);
+    isResponseRegion_ = true;
 
-    void SetLongPressEvent(const RefPtr<LongPressEvent>& event, bool isForDrag = false, bool isDisableMouseLeft = false,
-        int32_t duration = 500)
-    {
-        if (!longPressEventActuator_) {
-            longPressEventActuator_ = MakeRefPtr<LongPressEventActuator>(WeakClaim(this));
-            longPressEventActuator_->SetOnAccessibility(GetOnAccessibilityEventFunc());
-        }
-        longPressEventActuator_->SetLongPressEvent(event, isForDrag, isDisableMouseLeft);
-        longPressEventActuator_->SetDuration(duration);
+    if (responseRegionFunc_) {
+      responseRegionFunc_(responseRegion_);
     }
+  }
 
-    // Set by user define, which will replace old one.
-    void SetPanEvent(const RefPtr<PanEvent>& panEvent, PanDirection direction, int32_t fingers, Dimension distance)
-    {
-        if (!panEventActuator_) {
-            panEventActuator_ =
-                MakeRefPtr<PanEventActuator>(WeakClaim(this), direction, fingers, distance.ConvertToPx());
-        }
-        panEventActuator_->ReplacePanEvent(panEvent);
+  void RemoveLastResponseRect();
+
+  bool GetTouchable() const { return touchable_; }
+
+  void SetTouchable(bool touchable) { touchable_ = touchable; }
+
+  void SetThumbnailCallback(std::function<void(Offset)> &&callback) {
+    if (dragEventActuator_) {
+      dragEventActuator_->SetThumbnailCallback(std::move(callback));
     }
+  }
 
-    void AddPanEvent(const RefPtr<PanEvent>& panEvent, PanDirection direction, int32_t fingers, Dimension distance)
-    {
-        if (!panEventActuator_ || direction.type != panEventActuator_->GetDirection().type) {
-            panEventActuator_ =
-                MakeRefPtr<PanEventActuator>(WeakClaim(this), direction, fingers, distance.ConvertToPx());
-        }
-        panEventActuator_->AddPanEvent(panEvent);
-    }
+  bool IsDragForbidden();
 
-    void RemovePanEvent(const RefPtr<PanEvent>& panEvent)
-    {
-        if (!panEventActuator_) {
-            return;
-        }
-        panEventActuator_->RemovePanEvent(panEvent);
-    }
+  void SetDragForbiddenForcely(bool isDragForbidden);
 
-    void SetPanEventType(GestureTypeName typeName)
-    {
-        CHECK_NULL_VOID(panEventActuator_);
-        panEventActuator_->SetPanEventType(typeName);
-    }
+  bool GetTextDraggable() const { return textDraggable_; }
 
-    // Set by user define, which will replace old one.
-    void SetDragEvent(const RefPtr<DragEvent>& dragEvent, PanDirection direction, int32_t fingers, Dimension distance)
-    {
-        if (!dragEventActuator_) {
-            dragEventActuator_ =
-                MakeRefPtr<DragEventActuator>(WeakClaim(this), direction, fingers, distance.ConvertToPx());
-        }
-        dragEventActuator_->ReplaceDragEvent(dragEvent);
-    }
+  void SetTextDraggable(bool draggable) { textDraggable_ = draggable; }
 
-    void SetCustomDragEvent(
-        const RefPtr<DragEvent>& dragEvent, PanDirection direction, int32_t fingers, Dimension distance)
-    {
-        if (!dragEventActuator_) {
-            dragEventActuator_ =
-                MakeRefPtr<DragEventActuator>(WeakClaim(this), direction, fingers, distance.ConvertToPx());
-        }
-        dragEventActuator_->SetCustomDragEvent(dragEvent);
-    }
+  void SetIsTextDraggable(bool isTextDraggable) {
+    isTextDraggable_ = isTextDraggable;
+  }
 
-    bool HasDragEvent() const
-    {
-        return dragEventActuator_ && dragEventActuator_->HasDragEvent();
-    }
+  bool GetIsTextDraggable() { return isTextDraggable_; }
 
-    // the return value means prevents event bubbling.
-    bool ProcessTouchTestHit(const OffsetF& coordinateOffset, const TouchRestrict& touchRestrict,
-        TouchTestResult& innerTargets, TouchTestResult& finalResult, int32_t touchId, const PointF& localPoint,
-        const RefPtr<TargetComponent>& targetComponent, ResponseLinkResult& responseLinkResult);
+  void SetPreviewMode(MenuPreviewMode mode) { previewMode_ = mode; }
 
-    RefPtr<FrameNode> GetFrameNode() const;
+  MenuPreviewMode GetPreviewMode() { return previewMode_; }
 
-    void OnContextAttached() {}
+  void SetContextMenuShowStatus(bool contextMenuShowStatus) {
+    contextMenuShowStatus_ = contextMenuShowStatus;
+  }
 
-    std::string GetHitTestModeStr() const;
+  bool GetContextMenuShowStatus() { return contextMenuShowStatus_; }
 
-    HitTestMode GetHitTestMode() const
-    {
-        return hitTestMode_;
-    }
+  void SetPixelMap(RefPtr<PixelMap> pixelMap) { pixelMap_ = pixelMap; }
 
-    void SetHitTestMode(HitTestMode hitTestMode)
-    {
-        hitTestMode_ = hitTestMode;
-    }
+  RefPtr<PixelMap> GetPixelMap() { return pixelMap_; }
 
-    void RemoveDragEvent()
-    {
-        if (!dragEventActuator_) {
-            return;
-        }
-        dragEventActuator_->ClearDragEvent();
-    }
+  void SetDragPreviewPixelMap(RefPtr<PixelMap> pixelMap) {
+    dragPreviewPixelMap_ = pixelMap;
+  }
 
-    void CombineIntoExclusiveRecognizer(
-        const PointF& globalPoint, const PointF& localPoint, TouchTestResult& result, int32_t touchId);
+  RefPtr<LongPressRecognizer> GetLongPressRecognizer() const {
+    CHECK_NULL_RETURN(longPressEventActuator_, nullptr);
+    return longPressEventActuator_->GetLongPressRecognizer();
+  }
 
-    const std::vector<DimensionRect>& GetResponseRegion() const
-    {
-        return responseRegion_;
-    }
+  void SetIsAllowMouse(bool isAllowMouse) const {
+    CHECK_NULL_VOID(panEventActuator_);
+    panEventActuator_->SetIsAllowMouse(isAllowMouse);
+  }
 
-    const std::vector<DimensionRect>& GetMouseResponseRegion() const
-    {
-        return mouseResponseRegion_;
-    }
+  const RefPtr<ClickEventActuator> &GetUserClickEventActuator() {
+    return userParallelClickEventActuator_;
+  }
 
-    void SetResponseRegionFunc(const OnReponseRegionFunc& func)
-    {
-        responseRegionFunc_ = func;
-    }
+  int32_t SetDragData(const RefPtr<UnifiedData> &unifiedData,
+                      std::string &udKey);
+  OnDragCallbackCore GetDragCallback(const RefPtr<PipelineBase> &context,
+                                     const WeakPtr<EventHub> &hub);
 
-    void SetResponseRegion(const std::vector<DimensionRect>& responseRegion);
+  void GenerateMousePixelMap(const GestureEvent &info);
+  OffsetF GetPixelMapOffset(const GestureEvent &info, const SizeF &size,
+                            const float scale = 1.0f,
+                            bool isCalculateInSubwindow = false) const;
+  RefPtr<PixelMap>
+  GetPreScaledPixelMapIfExist(float targetScale,
+                              RefPtr<PixelMap> defaultPixelMap);
+  float GetPixelMapScale(const int32_t height, const int32_t width) const;
+  bool IsPixelMapNeedScale() const;
+  void InitDragDropEvent();
+  void HandleOnDragStart(const GestureEvent &info);
+  void HandleOnDragUpdate(const GestureEvent &info);
+  void HandleOnDragEnd(const GestureEvent &info);
+  void HandleOnDragCancel();
 
-    void SetOnTouchTestFunc(OnChildTouchTestFunc&& callback)
-    {
-        onChildTouchTestFunc_ = callback;
-    }
+  void StartLongPressActionForWeb();
+  void CancelDragForWeb();
+  void StartDragTaskForWeb();
+  void ResetDragActionForWeb();
 
-    const OnChildTouchTestFunc& GetOnTouchTestFunc()
-    {
-        return onChildTouchTestFunc_;
-    }
+  void OnModifyDone();
+  bool KeyBoardShortCutClick(const KeyEvent &event,
+                             const WeakPtr<NG::FrameNode> &node);
+  bool IsAllowedDrag(RefPtr<EventHub> eventHub);
+  void HandleNotallowDrag(const GestureEvent &info);
 
-    void SetMouseResponseRegion(const std::vector<DimensionRect>& mouseResponseRegion)
-    {
-        mouseResponseRegion_ = mouseResponseRegion;
-        if (!mouseResponseRegion_.empty()) {
-            isResponseRegion_ = true;
-        }
-    }
+  RefPtr<DragEventActuator> GetDragEventActuator() {
+    return dragEventActuator_;
+  }
 
-    void AddResponseRect(const DimensionRect& responseRect)
-    {
-        responseRegion_.emplace_back(responseRect);
-        isResponseRegion_ = true;
+  bool GetMonopolizeEvents() const;
 
-        if (responseRegionFunc_) {
-            responseRegionFunc_(responseRegion_);
-        }
-    }
+  void SetMonopolizeEvents(bool monopolizeEvents);
+  virtual RefPtr<NGGestureRecognizer>
+  PackInnerRecognizer(const Offset &offset,
+                      std::list<RefPtr<NGGestureRecognizer>> &innerRecognizers,
+                      int32_t touchId,
+                      const RefPtr<TargetComponent> &targetComponent);
 
-    void RemoveLastResponseRect();
+  void CleanExternalRecognizers() {
+    externalParallelRecognizer_.clear();
+    externalExclusiveRecognizer_.clear();
+  }
 
-    bool GetTouchable() const
-    {
-        return touchable_;
-    }
+  void CleanInnerRecognizer() { innerExclusiveRecognizer_ = nullptr; }
 
-    void SetTouchable(bool touchable)
-    {
-        touchable_ = touchable;
-    }
+  void CleanNodeRecognizer() {
+    nodeParallelRecognizer_ = nullptr;
+    nodeExclusiveRecognizer_ = nullptr;
+  }
 
-    void SetThumbnailCallback(std::function<void(Offset)>&& callback)
-    {
-        if (dragEventActuator_) {
-            dragEventActuator_->SetThumbnailCallback(std::move(callback));
-        }
-    }
+  bool parallelCombineClick = false;
+  RefPtr<ParallelRecognizer> innerParallelRecognizer_;
 
-    bool IsDragForbidden();
+  void CopyGestures(const RefPtr<GestureEventHub> &gestureEventHub);
 
-    void SetDragForbiddenForcely(bool isDragForbidden);
+  void CopyEvent(const RefPtr<GestureEventHub> &gestureEventHub);
 
-    bool GetTextDraggable() const
-    {
-        return textDraggable_;
-    }
+  bool IsTextCategoryComponent(const std::string &frameTag);
 
-    void SetTextDraggable(bool draggable)
-    {
-        textDraggable_ = draggable;
-    }
+  int32_t RegisterCoordinationListener(const RefPtr<PipelineBase> &context);
 
-    void SetIsTextDraggable(bool isTextDraggable)
-    {
-        isTextDraggable_ = isTextDraggable;
-    }
+  DragDropInfo GetDragDropInfo(const GestureEvent &info,
+                               const RefPtr<FrameNode> frameNode,
+                               DragDropInfo &dragPreviewInfo,
+                               const RefPtr<OHOS::Ace::DragEvent> &dragEvent);
 
-    bool GetIsTextDraggable()
-    {
-        return isTextDraggable_;
-    }
+  RefPtr<UnifiedData>
+  GetUnifiedData(const std::string &frameTag, DragDropInfo &dragDropInfo,
+                 const RefPtr<OHOS::Ace::DragEvent> &dragEvent);
+  int32_t GetSelectItemSize();
 
-    void SetPreviewMode(MenuPreviewMode mode)
-    {
-        previewMode_ = mode;
-    }
-
-    MenuPreviewMode GetPreviewMode()
-    {
-        return previewMode_;
-    }
-
-    void SetContextMenuShowStatus(bool contextMenuShowStatus)
-    {
-        contextMenuShowStatus_ = contextMenuShowStatus;
-    }
-
-    bool GetContextMenuShowStatus()
-    {
-        return contextMenuShowStatus_;
-    }
-
-    void SetPixelMap(RefPtr<PixelMap> pixelMap)
-    {
-        pixelMap_ = pixelMap;
-    }
-
-    RefPtr<PixelMap> GetPixelMap()
-    {
-        return pixelMap_;
-    }
-
-    void SetDragPreviewPixelMap(RefPtr<PixelMap> pixelMap)
-    {
-        dragPreviewPixelMap_ = pixelMap;
-    }
-
-    RefPtr<LongPressRecognizer> GetLongPressRecognizer() const
-    {
-        CHECK_NULL_RETURN(longPressEventActuator_, nullptr);
-        return longPressEventActuator_->GetLongPressRecognizer();
-    }
-
-    void SetIsAllowMouse(bool isAllowMouse) const
-    {
-        CHECK_NULL_VOID(panEventActuator_);
-        panEventActuator_->SetIsAllowMouse(isAllowMouse);
-    }
-
-    const RefPtr<ClickEventActuator>& GetUserClickEventActuator()
-    {
-        return userParallelClickEventActuator_;
-    }
-
-    int32_t SetDragData(const RefPtr<UnifiedData>& unifiedData, std::string& udKey);
-    OnDragCallbackCore GetDragCallback(const RefPtr<PipelineBase>& context, const WeakPtr<EventHub>& hub);
-
-    void GenerateMousePixelMap(const GestureEvent& info);
-    OffsetF GetPixelMapOffset(const GestureEvent& info, const SizeF& size, const float scale = 1.0f,
-        bool isCalculateInSubwindow = false) const;
-    RefPtr<PixelMap> GetPreScaledPixelMapIfExist(float targetScale, RefPtr<PixelMap> defaultPixelMap);
-    float GetPixelMapScale(const int32_t height, const int32_t width) const;
-    bool IsPixelMapNeedScale() const;
-    void InitDragDropEvent();
-    void HandleOnDragStart(const GestureEvent& info);
-    void HandleOnDragUpdate(const GestureEvent& info);
-    void HandleOnDragEnd(const GestureEvent& info);
-    void HandleOnDragCancel();
-
-    void StartLongPressActionForWeb();
-    void CancelDragForWeb();
-    void StartDragTaskForWeb();
-    void ResetDragActionForWeb();
-
-    void OnModifyDone();
-    bool KeyBoardShortCutClick(const KeyEvent& event, const WeakPtr<NG::FrameNode>& node);
-    bool IsAllowedDrag(RefPtr<EventHub> eventHub);
-    void HandleNotallowDrag(const GestureEvent& info);
-
-    RefPtr<DragEventActuator> GetDragEventActuator()
-    {
-        return dragEventActuator_;
-    }
-
-    bool GetMonopolizeEvents() const;
-
-    void SetMonopolizeEvents(bool monopolizeEvents);
-    virtual RefPtr<NGGestureRecognizer> PackInnerRecognizer(
-        const Offset& offset, std::list<RefPtr<NGGestureRecognizer>>& innerRecognizers, int32_t touchId,
-        const RefPtr<TargetComponent>& targetComponent);
-
-    void CleanExternalRecognizers()
-    {
-        externalParallelRecognizer_.clear();
-        externalExclusiveRecognizer_.clear();
-    }
-
-    void CleanInnerRecognizer()
-    {
-        innerExclusiveRecognizer_ = nullptr;
-    }
-
-    void CleanNodeRecognizer()
-    {
-        nodeParallelRecognizer_ = nullptr;
-        nodeExclusiveRecognizer_ = nullptr;
-    }
-
-    bool parallelCombineClick = false;
-    RefPtr<ParallelRecognizer> innerParallelRecognizer_;
-
-    void CopyGestures(const RefPtr<GestureEventHub>& gestureEventHub);
-
-    void CopyEvent(const RefPtr<GestureEventHub>& gestureEventHub);
-
-    bool IsTextCategoryComponent(const std::string& frameTag);
-
-    int32_t RegisterCoordinationListener(const RefPtr<PipelineBase>& context);
-
-    DragDropInfo GetDragDropInfo(const GestureEvent& info, const RefPtr<FrameNode> frameNode,
-        DragDropInfo& dragPreviewInfo, const RefPtr<OHOS::Ace::DragEvent>& dragEvent);
-
-    RefPtr<UnifiedData> GetUnifiedData(const std::string& frameTag, DragDropInfo& dragDropInfo,
-        const RefPtr<OHOS::Ace::DragEvent>& dragEvent);
-    int32_t GetSelectItemSize();
-
-    bool IsNeedSwitchToSubWindow() const;
-    RefPtr<PixelMap> GetDragPreviewPixelMap()
-    {
-        return dragPreviewPixelMap_;
-    }
-    void SetDragGatherPixelMaps(const GestureEvent& info);
-    void SetMouseDragGatherPixelMaps();
-    void SetNotMouseDragGatherPixelMaps();
-    void FireCustomerOnDragEnd(const RefPtr<PipelineBase>& context, const WeakPtr<EventHub>& hub);
-    void SetMouseDragMonitorState(bool state);
+  bool IsNeedSwitchToSubWindow() const;
+  RefPtr<PixelMap> GetDragPreviewPixelMap() { return dragPreviewPixelMap_; }
+  void SetDragGatherPixelMaps(const GestureEvent &info);
+  void SetMouseDragGatherPixelMaps();
+  void SetNotMouseDragGatherPixelMaps();
+  void FireCustomerOnDragEnd(const RefPtr<PipelineBase> &context,
+                             const WeakPtr<EventHub> &hub);
+  void SetMouseDragMonitorState(bool state);
 #if defined(PIXEL_MAP_SUPPORTED)
-    static void PrintBuilderNode(const RefPtr<UINode>& customNode);
-    static void PrintIfImageNode(
-        const RefPtr<UINode>& builderNode, int32_t depth, bool& hasImageNode, std::list<RefPtr<FrameNode>>& imageNodes);
-    static void CheckImageDecode(std::list<RefPtr<FrameNode>>& imageNodes);
-    void StartDragForCustomBuilder(const GestureEvent& info, const RefPtr<PipelineBase>& pipeline,
-        const RefPtr<FrameNode> frameNode, DragDropInfo dragDropInfo, const RefPtr<OHOS::Ace::DragEvent>& event);
- 
+  static void PrintBuilderNode(const RefPtr<UINode> &customNode);
+  static void PrintIfImageNode(const RefPtr<UINode> &builderNode, int32_t depth,
+                               bool &hasImageNode,
+                               std::list<RefPtr<FrameNode>> &imageNodes);
+  static void CheckImageDecode(std::list<RefPtr<FrameNode>> &imageNodes);
+  void StartDragForCustomBuilder(const GestureEvent &info,
+                                 const RefPtr<PipelineBase> &pipeline,
+                                 const RefPtr<FrameNode> frameNode,
+                                 DragDropInfo dragDropInfo,
+                                 const RefPtr<OHOS::Ace::DragEvent> &event);
+
 #endif
 
-    void SetMenuPreviewScale(float menuPreviewScale)
-    {
-        menuPreviewScale_ = menuPreviewScale;
-    }
+  void SetMenuPreviewScale(float menuPreviewScale) {
+    menuPreviewScale_ = menuPreviewScale;
+  }
 
-    float GetMenuPreviewScale() const
-    {
-        return menuPreviewScale_;
-    }
+  float GetMenuPreviewScale() const { return menuPreviewScale_; }
 
 private:
-    void ProcessTouchTestHierarchy(const OffsetF& coordinateOffset, const TouchRestrict& touchRestrict,
-        std::list<RefPtr<NGGestureRecognizer>>& innerRecognizers, TouchTestResult& finalResult, int32_t touchId,
-        const RefPtr<TargetComponent>& targetComponent, ResponseLinkResult& responseLinkResult);
+  void ProcessTouchTestHierarchy(
+      const OffsetF &coordinateOffset, const TouchRestrict &touchRestrict,
+      std::list<RefPtr<NGGestureRecognizer>> &innerRecognizers,
+      TouchTestResult &finalResult, int32_t touchId,
+      const RefPtr<TargetComponent> &targetComponent,
+      ResponseLinkResult &responseLinkResult);
 
-    void UpdateGestureHierarchy();
+  void UpdateGestureHierarchy();
 
-    void AddGestureToGestureHierarchy(const RefPtr<NG::Gesture>& gesture);
+  void AddGestureToGestureHierarchy(const RefPtr<NG::Gesture> &gesture);
 
-    // old path.
-    void UpdateExternalNGGestureRecognizer();
+  // old path.
+  void UpdateExternalNGGestureRecognizer();
 
-    OnAccessibilityEventFunc GetOnAccessibilityEventFunc();
+  OnAccessibilityEventFunc GetOnAccessibilityEventFunc();
 
-    void OnDragStart(const GestureEvent& info, const RefPtr<PipelineBase>& context, const RefPtr<FrameNode> frameNode,
-        DragDropInfo dragDropInfo, const RefPtr<OHOS::Ace::DragEvent>& dragEvent);
-    void UpdateExtraInfo(const RefPtr<FrameNode>& frameNode, std::unique_ptr<JsonValue>& arkExtraInfoJson,
-        float scale);
+  void OnDragStart(const GestureEvent &info,
+                   const RefPtr<PipelineBase> &context,
+                   const RefPtr<FrameNode> frameNode, DragDropInfo dragDropInfo,
+                   const RefPtr<OHOS::Ace::DragEvent> &dragEvent);
+  void UpdateExtraInfo(const RefPtr<FrameNode> &frameNode,
+                       std::unique_ptr<JsonValue> &arkExtraInfoJson,
+                       float scale);
 
-    template<typename T>
-    const RefPtr<T> GetAccessibilityRecognizer();
+  template <typename T> const RefPtr<T> GetAccessibilityRecognizer();
 
-    template<typename T>
-    const RefPtr<T> AccessibilityRecursionSearchRecognizer(const RefPtr<NGGestureRecognizer>& recognizer);
+  template <typename T>
+  const RefPtr<T> AccessibilityRecursionSearchRecognizer(
+      const RefPtr<NGGestureRecognizer> &recognizer);
 
-    WeakPtr<EventHub> eventHub_;
-    RefPtr<ScrollableActuator> scrollableActuator_;
-    RefPtr<TouchEventActuator> touchEventActuator_;
-    RefPtr<ClickEventActuator> clickEventActuator_;
-    RefPtr<ClickEventActuator> userParallelClickEventActuator_;
-    RefPtr<LongPressEventActuator> longPressEventActuator_;
-    RefPtr<PanEventActuator> panEventActuator_;
-    RefPtr<DragEventActuator> dragEventActuator_;
-    RefPtr<ExclusiveRecognizer> innerExclusiveRecognizer_;
-    RefPtr<ExclusiveRecognizer> nodeExclusiveRecognizer_;
-    RefPtr<ParallelRecognizer> nodeParallelRecognizer_;
-    std::vector<RefPtr<ExclusiveRecognizer>> externalExclusiveRecognizer_;
-    std::vector<RefPtr<ParallelRecognizer>> externalParallelRecognizer_;
-    RefPtr<DragDropProxy> dragDropProxy_;
+  WeakPtr<EventHub> eventHub_;
+  RefPtr<ScrollableActuator> scrollableActuator_;
+  RefPtr<TouchEventActuator> touchEventActuator_;
+  RefPtr<ClickEventActuator> clickEventActuator_;
+  RefPtr<ClickEventActuator> userParallelClickEventActuator_;
+  RefPtr<LongPressEventActuator> longPressEventActuator_;
+  RefPtr<PanEventActuator> panEventActuator_;
+  RefPtr<DragEventActuator> dragEventActuator_;
+  RefPtr<ExclusiveRecognizer> innerExclusiveRecognizer_;
+  RefPtr<ExclusiveRecognizer> nodeExclusiveRecognizer_;
+  RefPtr<ParallelRecognizer> nodeParallelRecognizer_;
+  std::vector<RefPtr<ExclusiveRecognizer>> externalExclusiveRecognizer_;
+  std::vector<RefPtr<ParallelRecognizer>> externalParallelRecognizer_;
+  RefPtr<DragDropProxy> dragDropProxy_;
 
-    // Set by use gesture, priorityGesture and parallelGesture attribute function.
-    std::list<RefPtr<NG::Gesture>> gestures_;
-    // set by CAPI or modifier do distinguish with gestures_;
-    std::list<RefPtr<NG::Gesture>> modifierGestures_;
-    std::list<RefPtr<NG::Gesture>> backupGestures_;
-    std::list<RefPtr<NG::Gesture>> backupModifierGestures_;
-    std::list<RefPtr<NGGestureRecognizer>> gestureHierarchy_;
+  // Set by use gesture, priorityGesture and parallelGesture attribute function.
+  std::list<RefPtr<NG::Gesture>> gestures_;
+  // set by CAPI or modifier do distinguish with gestures_;
+  std::list<RefPtr<NG::Gesture>> modifierGestures_;
+  std::list<RefPtr<NG::Gesture>> backupGestures_;
+  std::list<RefPtr<NG::Gesture>> backupModifierGestures_;
+  std::list<RefPtr<NGGestureRecognizer>> gestureHierarchy_;
 
-    // used in bindMenu, need to delete the old callback when bindMenu runs again
-    RefPtr<ClickEvent> showMenu_;
+  // used in bindMenu, need to delete the old callback when bindMenu runs again
+  RefPtr<ClickEvent> showMenu_;
 
-    HitTestMode hitTestMode_ = HitTestMode::HTMDEFAULT;
-    bool recreateGesture_ = true;
-    bool needRecollect_ = false;
-    bool isResponseRegion_ = false;
-    std::vector<DimensionRect> responseRegion_;
-    std::vector<DimensionRect> mouseResponseRegion_;
-    bool touchable_ = true;
-    RefPtr<PixelMap> pixelMap_;
+  HitTestMode hitTestMode_ = HitTestMode::HTMDEFAULT;
+  bool recreateGesture_ = true;
+  bool needRecollect_ = false;
+  bool isResponseRegion_ = false;
+  std::vector<DimensionRect> responseRegion_;
+  std::vector<DimensionRect> mouseResponseRegion_;
+  bool touchable_ = true;
+  RefPtr<PixelMap> pixelMap_;
 
-    // Save dragPreview pixelMap of user setting, transfer to drag framework on drag start.
-    RefPtr<PixelMap> dragPreviewPixelMap_;
+  // Save dragPreview pixelMap of user setting, transfer to drag framework on
+  // drag start.
+  RefPtr<PixelMap> dragPreviewPixelMap_;
 
-    OffsetF frameNodeOffset_;
-    SizeF frameNodeSize_;
-    std::shared_ptr<GestureEvent> gestureInfoForWeb_;
-    bool isReceivedDragGestureInfo_ = false;
-    OnChildTouchTestFunc onChildTouchTestFunc_;
-    OnReponseRegionFunc responseRegionFunc_;
-    bool redirectClick_  = false;
+  OffsetF frameNodeOffset_;
+  SizeF frameNodeSize_;
+  std::shared_ptr<GestureEvent> gestureInfoForWeb_;
+  bool isReceivedDragGestureInfo_ = false;
+  OnChildTouchTestFunc onChildTouchTestFunc_;
+  OnReponseRegionFunc responseRegionFunc_;
+  bool redirectClick_ = false;
 
-    GestureJudgeFunc gestureJudgeFunc_;
-    GestureJudgeFunc gestureJudgeNativeFunc_;
+  GestureJudgeFunc gestureJudgeFunc_;
+  GestureJudgeFunc gestureJudgeNativeFunc_;
 
-    TouchInterceptFunc touchInterceptFunc_;
+  TouchInterceptFunc touchInterceptFunc_;
 
-    ShouldBuiltInRecognizerParallelWithFunc shouldBuildinRecognizerParallelWithFunc_;
-    GestureRecognizerJudgeFunc gestureRecognizerJudgeFunc_;
+  ShouldBuiltInRecognizerParallelWithFunc
+      shouldBuildinRecognizerParallelWithFunc_;
+  GestureRecognizerJudgeFunc gestureRecognizerJudgeFunc_;
 
-    MenuPreviewMode previewMode_ = MenuPreviewMode::NONE;
-    // the value from show parameter of context menu, which is controlled by caller manually
-    bool contextMenuShowStatus_  = false;
-    bool isDragForbidden_ = false;
-    bool textDraggable_ = false;
-    bool isTextDraggable_ = false;
-    bool monopolizeEvents_ = false;
-    float menuPreviewScale_ = DEFALUT_DRAG_PPIXELMAP_SCALE;
+  MenuPreviewMode previewMode_ = MenuPreviewMode::NONE;
+  // the value from show parameter of context menu, which is controlled by
+  // caller manually
+  bool contextMenuShowStatus_ = false;
+  bool isDragForbidden_ = false;
+  bool textDraggable_ = false;
+  bool isTextDraggable_ = false;
+  bool monopolizeEvents_ = false;
+  float menuPreviewScale_ = DEFALUT_DRAG_PPIXELMAP_SCALE;
 };
 
 } // namespace OHOS::Ace::NG

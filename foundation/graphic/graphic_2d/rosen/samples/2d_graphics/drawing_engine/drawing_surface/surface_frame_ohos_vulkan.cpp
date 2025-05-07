@@ -18,33 +18,27 @@
 namespace OHOS {
 namespace Rosen {
 
-SurfaceFrameOhosVulkan::SurfaceFrameOhosVulkan(std::shared_ptr<Drawing::Surface> surface, int32_t width, int32_t height)
-    : SurfaceFrameOhos(width, height), surface_(surface), colorSpace_(GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB)
-{
+SurfaceFrameOhosVulkan::SurfaceFrameOhosVulkan(
+    std::shared_ptr<Drawing::Surface> surface, int32_t width, int32_t height)
+    : SurfaceFrameOhos(width, height), surface_(surface),
+      colorSpace_(GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB) {}
+
+SurfaceFrameOhosVulkan::~SurfaceFrameOhosVulkan() {}
+
+void SurfaceFrameOhosVulkan::SetColorSpace(GraphicColorGamut colorSpace) {
+  colorSpace_ = colorSpace;
 }
 
-SurfaceFrameOhosVulkan::~SurfaceFrameOhosVulkan()
-{
+GraphicColorGamut SurfaceFrameOhosVulkan::GetColorSpace() const {
+  return colorSpace_;
 }
 
-void SurfaceFrameOhosVulkan::SetColorSpace(GraphicColorGamut colorSpace)
-{
-    colorSpace_ = colorSpace;
+Drawing::Canvas *SurfaceFrameOhosVulkan::GetCanvas() {
+  return surface_ != nullptr ? surface_->GetCanvas().get() : nullptr;
 }
 
-GraphicColorGamut SurfaceFrameOhosVulkan::GetColorSpace() const
-{
-    return colorSpace_;
-}
-
-Drawing::Canvas* SurfaceFrameOhosVulkan::GetCanvas()
-{
-    return surface_ != nullptr ? surface_->GetCanvas().get() : nullptr;
-}
-
-Drawing::Surface* SurfaceFrameOhosVulkan::GetSurface()
-{
-    return surface_ != nullptr ? surface_.get() : nullptr;
+Drawing::Surface *SurfaceFrameOhosVulkan::GetSurface() {
+  return surface_ != nullptr ? surface_.get() : nullptr;
 }
 } // namespace Rosen
 } // namespace OHOS

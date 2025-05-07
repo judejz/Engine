@@ -32,90 +32,95 @@ namespace OHOS::Ace {
 
 class DataProviderRes {
 public:
-    DataProviderRes(std::unique_ptr<void, decltype(&std::free)>&& data, int64_t size)
-        : data_(std::move(data)), size_(size)
-    {}
-    ~DataProviderRes() = default;
+  DataProviderRes(std::unique_ptr<void, decltype(&std::free)> &&data,
+                  int64_t size)
+      : data_(std::move(data)), size_(size) {}
+  ~DataProviderRes() = default;
 
-    std::unique_ptr<void, decltype(&std::free)>&& GetData()
-    {
-        return std::move(data_);
-    }
-    int64_t GetSize() const
-    {
-        return size_;
-    }
+  std::unique_ptr<void, decltype(&std::free)> &&GetData() {
+    return std::move(data_);
+  }
+  int64_t GetSize() const { return size_; }
 
 private:
-    std::unique_ptr<void, decltype(&std::free)> data_;
-    int64_t size_ = 0;
+  std::unique_ptr<void, decltype(&std::free)> data_;
+  int64_t size_ = 0;
 
-    ACE_DISALLOW_COPY_AND_MOVE(DataProviderRes);
+  ACE_DISALLOW_COPY_AND_MOVE(DataProviderRes);
 };
 
 class DataProviderManagerInterface : public AceType {
-    DECLARE_ACE_TYPE(DataProviderManagerInterface, AceType)
+  DECLARE_ACE_TYPE(DataProviderManagerInterface, AceType)
 
 public:
-    DataProviderManagerInterface() = default;
-    ~DataProviderManagerInterface() override = default;
+  DataProviderManagerInterface() = default;
+  ~DataProviderManagerInterface() override = default;
 
-    virtual std::unique_ptr<DataProviderRes> GetDataProviderResFromUri(const std::string& uriStr) = 0;
-    virtual void* GetDataProviderThumbnailResFromUri(const std::string& uriStr) = 0;
-    virtual int32_t GetDataProviderFile(const std::string& uriStr, const std::string& mode) = 0;
+  virtual std::unique_ptr<DataProviderRes>
+  GetDataProviderResFromUri(const std::string &uriStr) = 0;
+  virtual void *
+  GetDataProviderThumbnailResFromUri(const std::string &uriStr) = 0;
+  virtual int32_t GetDataProviderFile(const std::string &uriStr,
+                                      const std::string &mode) = 0;
 
-    ACE_DISALLOW_COPY_AND_MOVE(DataProviderManagerInterface);
+  ACE_DISALLOW_COPY_AND_MOVE(DataProviderManagerInterface);
 };
 
-using DataProviderImpl = std::function<std::unique_ptr<DataProviderRes>(const std::string& uriStr)>;
+using DataProviderImpl =
+    std::function<std::unique_ptr<DataProviderRes>(const std::string &uriStr)>;
 class DataProviderManager : public DataProviderManagerInterface {
-    DECLARE_ACE_TYPE(DataProviderManager, DataProviderManagerInterface)
+  DECLARE_ACE_TYPE(DataProviderManager, DataProviderManagerInterface)
 public:
-    explicit DataProviderManager(DataProviderImpl dataProvider) : platformImpl_(std::move(dataProvider)) {}
-    ~DataProviderManager() override = default;
+  explicit DataProviderManager(DataProviderImpl dataProvider)
+      : platformImpl_(std::move(dataProvider)) {}
+  ~DataProviderManager() override = default;
 
-    std::unique_ptr<DataProviderRes> GetDataProviderResFromUri(const std::string& uriStr) override;
-    void* GetDataProviderThumbnailResFromUri(const std::string& /* uriStr */) override
-    {
-        return nullptr;
-    };
-    int32_t GetDataProviderFile(const std::string& /* uriStr */, const std::string& /* mode */) override
-    {
-        return -1;
-    }
+  std::unique_ptr<DataProviderRes>
+  GetDataProviderResFromUri(const std::string &uriStr) override;
+  void *GetDataProviderThumbnailResFromUri(
+      const std::string & /* uriStr */) override {
+    return nullptr;
+  };
+  int32_t GetDataProviderFile(const std::string & /* uriStr */,
+                              const std::string & /* mode */) override {
+    return -1;
+  }
 
 private:
-    DataProviderImpl platformImpl_;
+  DataProviderImpl platformImpl_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(DataProviderManager);
+  ACE_DISALLOW_COPY_AND_MOVE(DataProviderManager);
 };
 
 using DataAbilityHelperImpl = std::function<RefPtr<DataAbilityHelper>()>;
-class ACE_FORCE_EXPORT DataProviderManagerStandard : public DataProviderManagerInterface {
-    DECLARE_ACE_TYPE(DataProviderManagerStandard, DataProviderManagerInterface)
+class ACE_FORCE_EXPORT DataProviderManagerStandard
+    : public DataProviderManagerInterface {
+  DECLARE_ACE_TYPE(DataProviderManagerStandard, DataProviderManagerInterface)
 
 public:
-    explicit DataProviderManagerStandard(DataAbilityHelperImpl dataAbilityHelperImpl)
-        : dataAbilityHelperImpl_(std::move(dataAbilityHelperImpl))
-    {}
+  explicit DataProviderManagerStandard(
+      DataAbilityHelperImpl dataAbilityHelperImpl)
+      : dataAbilityHelperImpl_(std::move(dataAbilityHelperImpl)) {}
 
-    ~DataProviderManagerStandard() override = default;
+  ~DataProviderManagerStandard() override = default;
 
-    std::unique_ptr<DataProviderRes> GetDataProviderResFromUri(const std::string& uriStr) override;
-    void* GetDataProviderThumbnailResFromUri(const std::string& uriStr) override;
+  std::unique_ptr<DataProviderRes>
+  GetDataProviderResFromUri(const std::string &uriStr) override;
+  void *GetDataProviderThumbnailResFromUri(const std::string &uriStr) override;
 
-    int32_t GetDataProviderFile(const std::string& uriStr, const std::string& mode) override;
-    int32_t ReadMovingPhotoVideo(const std::string &uri);
-    std::string GetMovingPhotoImageUri(const std::string& uri);
+  int32_t GetDataProviderFile(const std::string &uriStr,
+                              const std::string &mode) override;
+  int32_t ReadMovingPhotoVideo(const std::string &uri);
+  std::string GetMovingPhotoImageUri(const std::string &uri);
 
 private:
-    void InitHelper();
+  void InitHelper();
 
-    std::shared_mutex helperMutex_;
-    DataAbilityHelperImpl dataAbilityHelperImpl_;
-    RefPtr<DataAbilityHelper> helper_;
+  std::shared_mutex helperMutex_;
+  DataAbilityHelperImpl dataAbilityHelperImpl_;
+  RefPtr<DataAbilityHelper> helper_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(DataProviderManagerStandard);
+  ACE_DISALLOW_COPY_AND_MOVE(DataProviderManagerStandard);
 };
 
 } // namespace OHOS::Ace

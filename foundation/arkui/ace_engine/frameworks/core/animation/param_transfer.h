@@ -22,58 +22,50 @@
 namespace OHOS::Ace {
 
 class ParamTransfer : public AceType {
-    DECLARE_ACE_TYPE(ParamTransfer, AceType);
+  DECLARE_ACE_TYPE(ParamTransfer, AceType);
 
 public:
-    explicit ParamTransfer(double value) : value_(value) {}
-    ~ParamTransfer() override = default;
+  explicit ParamTransfer(double value) : value_(value) {}
+  ~ParamTransfer() override = default;
 
-    static constexpr double CURVE_COEFFICIENT = 0.18;
+  static constexpr double CURVE_COEFFICIENT = 0.18;
 
-    // value control value
-    // delta the distance between current index and control index
-    virtual double Transfer(double value, int32_t delta) = 0;
+  // value control value
+  // delta the distance between current index and control index
+  virtual double Transfer(double value, int32_t delta) = 0;
 
-    double GetParam() const
-    {
-        return value_;
-    }
+  double GetParam() const { return value_; }
 
-    void SetParam(double value)
-    {
-        value_ = value;
-    }
+  void SetParam(double value) { value_ = value; }
 
 protected:
-    double value_ = 0.0;
+  double value_ = 0.0;
 };
 
 // Linear Transfer
 class LinearParamTransfer : public ParamTransfer {
-    DECLARE_ACE_TYPE(LinearParamTransfer, ParamTransfer);
+  DECLARE_ACE_TYPE(LinearParamTransfer, ParamTransfer);
 
 public:
-    explicit LinearParamTransfer(double value) : ParamTransfer(value) {}
-    ~LinearParamTransfer() override = default;
+  explicit LinearParamTransfer(double value) : ParamTransfer(value) {}
+  ~LinearParamTransfer() override = default;
 
-    double Transfer(double value, int32_t delta) override
-    {
-        return value - value_ * delta;
-    }
+  double Transfer(double value, int32_t delta) override {
+    return value - value_ * delta;
+  }
 };
 
 // Exponential Transfer
 class ExpParamTransfer : public ParamTransfer {
-    DECLARE_ACE_TYPE(ExpParamTransfer, ParamTransfer);
+  DECLARE_ACE_TYPE(ExpParamTransfer, ParamTransfer);
 
 public:
-    explicit ExpParamTransfer(double value) : ParamTransfer(value) {}
-    ~ExpParamTransfer() override = default;
+  explicit ExpParamTransfer(double value) : ParamTransfer(value) {}
+  ~ExpParamTransfer() override = default;
 
-    double Transfer(double value, int32_t delta) override
-    {
-        return std::pow(delta + 1, -value_ * CURVE_COEFFICIENT) * value;
-    }
+  double Transfer(double value, int32_t delta) override {
+    return std::pow(delta + 1, -value_ * CURVE_COEFFICIENT) * value;
+  }
 };
 
 } // namespace OHOS::Ace

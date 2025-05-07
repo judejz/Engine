@@ -16,11 +16,11 @@
 #ifndef IMAGE_CODEC_PARAM_BUNDLE_H
 #define IMAGE_CODEC_PARAM_BUNDLE_H
 
-#include <string>
-#include <unordered_map>
 #include <any>
 #include <memory>
 #include <mutex>
+#include <string>
+#include <unordered_map>
 
 namespace OHOS::ImagePlugin {
 class ParamBundle;
@@ -28,36 +28,32 @@ using ParamSP = std::shared_ptr<ParamBundle>;
 
 class ParamBundle {
 public:
-    ParamBundle() = default;
-    ~ParamBundle() = default;
+  ParamBundle() = default;
+  ~ParamBundle() = default;
 
-    template<typename T>
-    void SetValue(const std::string &key, const T &value)
-    {
-        std::lock_guard<std::mutex> lock(m_mtx);
-        m_items[key] = value;
+  template <typename T> void SetValue(const std::string &key, const T &value) {
+    std::lock_guard<std::mutex> lock(m_mtx);
+    m_items[key] = value;
+  }
+
+  template <typename T> bool GetValue(const std::string &key, T &value) const {
+    std::lock_guard<std::mutex> lock(m_mtx);
+    const auto it = m_items.find(key);
+    if (it == m_items.end()) {
+      return false;
     }
+    value = std::any_cast<T>(it->second);
+    return true;
+  }
 
-    template<typename T>
-    bool GetValue(const std::string &key, T &value) const
-    {
-        std::lock_guard<std::mutex> lock(m_mtx);
-        const auto it = m_items.find(key);
-        if (it == m_items.end()) {
-            return false;
-        }
-        value = std::any_cast<T>(it->second);
-        return true;
-    }
-
-    ParamBundle(const ParamBundle &) = delete;
-    ParamBundle &operator=(const ParamBundle &) = delete;
-    ParamBundle(ParamBundle &&) = delete;
-    ParamBundle &operator=(ParamBundle &&) = delete;
+  ParamBundle(const ParamBundle &) = delete;
+  ParamBundle &operator=(const ParamBundle &) = delete;
+  ParamBundle(ParamBundle &&) = delete;
+  ParamBundle &operator=(ParamBundle &&) = delete;
 
 private:
-    mutable std::mutex m_mtx;
-    std::unordered_map<std::string, std::any> m_items;
+  mutable std::mutex m_mtx;
+  std::unordered_map<std::string, std::any> m_items;
 };
 } // namespace OHOS::ImagePlugin
 #endif // IMAGE_CODEC_PARAM_BUNDLE_H

@@ -16,53 +16,46 @@
 #include "common/rs_common_hook.h"
 
 namespace OHOS::Rosen {
-RsCommonHook& RsCommonHook::Instance()
-{
-    static RsCommonHook rch;
-    return rch;
+RsCommonHook &RsCommonHook::Instance() {
+  static RsCommonHook rch;
+  return rch;
 }
 
-void RsCommonHook::RegisterStartNewAnimationListener(std::function<void()> listener)
-{
-    startNewAniamtionFunc_ = listener;
+void RsCommonHook::RegisterStartNewAnimationListener(
+    std::function<void()> listener) {
+  startNewAniamtionFunc_ = listener;
 }
 
-void RsCommonHook::OnStartNewAnimation()
-{
-    if (startNewAniamtionFunc_) {
-        startNewAniamtionFunc_();
-    }
+void RsCommonHook::OnStartNewAnimation() {
+  if (startNewAniamtionFunc_) {
+    startNewAniamtionFunc_();
+  }
 }
 
-void RsCommonHook::SetVideoSurfaceFlag(bool videoSurfaceFlag)
-{
-    videoSurfaceFlag_ = videoSurfaceFlag;
+void RsCommonHook::SetVideoSurfaceFlag(bool videoSurfaceFlag) {
+  videoSurfaceFlag_ = videoSurfaceFlag;
 }
 
-bool RsCommonHook::GetVideoSurfaceFlag() const
-{
-    return videoSurfaceFlag_;
-}
+bool RsCommonHook::GetVideoSurfaceFlag() const { return videoSurfaceFlag_; }
 
 // skip hwcnode hardware state updating
-void RsCommonHook::SetHardwareEnabledByHwcnodeBelowSelfInAppFlag(bool hardwareEnabledByHwcnodeSkippedFlag)
-{
-    hardwareEnabledByHwcnodeSkippedFlag_ = hardwareEnabledByHwcnodeSkippedFlag;
+void RsCommonHook::SetHardwareEnabledByHwcnodeBelowSelfInAppFlag(
+    bool hardwareEnabledByHwcnodeSkippedFlag) {
+  hardwareEnabledByHwcnodeSkippedFlag_ = hardwareEnabledByHwcnodeSkippedFlag;
 }
 
-void RsCommonHook::SetHardwareEnabledByBackgroundAlphaFlag(bool hardwareEnabledByBackgroundAlphaSkippedFlag)
-{
-    hardwareEnabledByBackgroundAlphaSkippedFlag_ = hardwareEnabledByBackgroundAlphaSkippedFlag;
+void RsCommonHook::SetHardwareEnabledByBackgroundAlphaFlag(
+    bool hardwareEnabledByBackgroundAlphaSkippedFlag) {
+  hardwareEnabledByBackgroundAlphaSkippedFlag_ =
+      hardwareEnabledByBackgroundAlphaSkippedFlag;
 }
 
-bool RsCommonHook::GetHardwareEnabledByHwcnodeBelowSelfInAppFlag() const
-{
-    return hardwareEnabledByHwcnodeSkippedFlag_;
+bool RsCommonHook::GetHardwareEnabledByHwcnodeBelowSelfInAppFlag() const {
+  return hardwareEnabledByHwcnodeSkippedFlag_;
 }
 
-bool RsCommonHook::GetHardwareEnabledByBackgroundAlphaFlag() const
-{
-    return hardwareEnabledByBackgroundAlphaSkippedFlag_;
+bool RsCommonHook::GetHardwareEnabledByBackgroundAlphaFlag() const {
+  return hardwareEnabledByBackgroundAlphaSkippedFlag_;
 }
 
 } // namespace OHOS::Rosen

@@ -19,8 +19,8 @@
 namespace OHOS::Ace::Testing {
 class TestingColorSpace {
 public:
-    TestingColorSpace() = default;
-    virtual ~TestingColorSpace() = default;
+  TestingColorSpace() = default;
+  virtual ~TestingColorSpace() = default;
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_COLOR_SPACE_H

@@ -29,15 +29,18 @@ namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT StandardFunctionCodec final : public FunctionCodec {
 public:
-    StandardFunctionCodec() = default;
-    ~StandardFunctionCodec() override = default;
+  StandardFunctionCodec() = default;
+  ~StandardFunctionCodec() override = default;
 
-    bool EncodeFunctionCall(const FunctionCall& functionCall, std::vector<uint8_t>& resultBuffer) override;
-    bool DecodeFunctionCall(const std::vector<uint8_t>& buffer, FunctionCall& functionCall) override;
-    bool DecodePlatformMessage(const std::vector<uint8_t>& buffer, CodecData& platformMessage) override;
+  bool EncodeFunctionCall(const FunctionCall &functionCall,
+                          std::vector<uint8_t> &resultBuffer) override;
+  bool DecodeFunctionCall(const std::vector<uint8_t> &buffer,
+                          FunctionCall &functionCall) override;
+  bool DecodePlatformMessage(const std::vector<uint8_t> &buffer,
+                             CodecData &platformMessage) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(StandardFunctionCodec);
+  ACE_DISALLOW_COPY_AND_MOVE(StandardFunctionCodec);
 };
 
 } // namespace OHOS::Ace::Framework

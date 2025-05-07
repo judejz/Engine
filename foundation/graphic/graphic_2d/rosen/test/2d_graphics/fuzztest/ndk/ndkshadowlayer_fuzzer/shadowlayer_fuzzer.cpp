@@ -29,25 +29,26 @@ constexpr size_t DATA_MIN_SIZE = 2;
 } // namespace
 
 namespace Drawing {
-void NativeShadowLayerTest(const uint8_t* data, size_t size)
-{
-    if (data == nullptr || size < DATA_MIN_SIZE) {
-        return;
-    }
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void NativeShadowLayerTest(const uint8_t *data, size_t size) {
+  if (data == nullptr || size < DATA_MIN_SIZE) {
+    return;
+  }
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    uint32_t color = GetObject<uint32_t>();
-    float blurRadius = GetObject<float>();
-    float x = GetObject<float>();
-    float y = GetObject<float>();
+  uint32_t color = GetObject<uint32_t>();
+  float blurRadius = GetObject<float>();
+  float x = GetObject<float>();
+  float y = GetObject<float>();
 
-    OH_Drawing_ShadowLayer* shadowLayer = OH_Drawing_ShadowLayerCreate(blurRadius, x, y, color);
-    OH_Drawing_ShadowLayer* shadowLayerTwo = OH_Drawing_ShadowLayerCreate(-blurRadius, x, y, color);
-    OH_Drawing_ShadowLayerDestroy(shadowLayer);
-    OH_Drawing_ShadowLayerDestroy(shadowLayerTwo);
+  OH_Drawing_ShadowLayer *shadowLayer =
+      OH_Drawing_ShadowLayerCreate(blurRadius, x, y, color);
+  OH_Drawing_ShadowLayer *shadowLayerTwo =
+      OH_Drawing_ShadowLayerCreate(-blurRadius, x, y, color);
+  OH_Drawing_ShadowLayerDestroy(shadowLayer);
+  OH_Drawing_ShadowLayerDestroy(shadowLayerTwo);
 }
 
 } // namespace Drawing
@@ -55,9 +56,8 @@ void NativeShadowLayerTest(const uint8_t* data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeShadowLayerTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::NativeShadowLayerTest(data, size);
+  return 0;
 }

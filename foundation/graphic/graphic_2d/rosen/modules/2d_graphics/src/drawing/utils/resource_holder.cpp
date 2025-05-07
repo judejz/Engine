@@ -20,22 +20,16 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-ResourceHolder::ResourceHolder() : impl_(ImplFactory::CreateResourceHolderImpl()) {}
+ResourceHolder::ResourceHolder()
+    : impl_(ImplFactory::CreateResourceHolderImpl()) {}
 
-void ResourceHolder::HoldResource(const std::shared_ptr<Drawing::Image>& img)
-{
-    impl_->HoldResource(img);
+void ResourceHolder::HoldResource(const std::shared_ptr<Drawing::Image> &img) {
+  impl_->HoldResource(img);
 }
 
-void ResourceHolder::ReleaseResource()
-{
-    impl_->ReleaseResource();
-}
+void ResourceHolder::ReleaseResource() { impl_->ReleaseResource(); }
 
-bool ResourceHolder::IsEmpty()
-{
-    return impl_->IsEmpty();
-}
+bool ResourceHolder::IsEmpty() { return impl_->IsEmpty(); }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS

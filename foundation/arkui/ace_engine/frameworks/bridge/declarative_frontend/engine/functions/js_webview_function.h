@@ -20,17 +20,14 @@
 
 namespace OHOS::Ace::Framework {
 class JsWebViewFunction : public JsFunction {
-    DECLARE_ACE_TYPE(JsWebViewFunction, JsFunction)
+  DECLARE_ACE_TYPE(JsWebViewFunction, JsFunction)
 
 public:
-    explicit JsWebViewFunction(const JSRef<JSFunc>& jsFunction)
-        : JsFunction(JSRef<JSObject>(), jsFunction) {}
-    ~JsWebViewFunction() override = default;
-    void Execute() override
-    {
-        ExecuteJS();
-    }
-    void Execute(const std::string& result);
+  explicit JsWebViewFunction(const JSRef<JSFunc> &jsFunction)
+      : JsFunction(JSRef<JSObject>(), jsFunction) {}
+  ~JsWebViewFunction() override = default;
+  void Execute() override { ExecuteJS(); }
+  void Execute(const std::string &result);
 };
 } // namespace OHOS::Ace::Framework
 

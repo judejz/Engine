@@ -26,24 +26,24 @@
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT TextTimerModel {
 public:
-    static TextTimerModel* GetInstance();
-    virtual ~TextTimerModel() = default;
+  static TextTimerModel *GetInstance();
+  virtual ~TextTimerModel() = default;
 
-    virtual RefPtr<TextTimerController> Create() = 0;
-    virtual void SetFormat(const std::string& format) = 0;
-    virtual void SetIsCountDown(bool isCountDown) = 0;
-    virtual void SetInputCount(double count) = 0;
-    virtual void SetFontSize(const Dimension& value) = 0;
-    virtual void SetTextColor(const Color& value) = 0;
-    virtual void SetItalicFontStyle(Ace::FontStyle value) = 0;
-    virtual void SetFontWeight(FontWeight value) = 0;
-    virtual void SetFontFamily(const std::vector<std::string>& value) = 0;
-    virtual void SetOnTimer(std::function<void(int64_t, int64_t)> &&onChange) = 0;
-    virtual void SetTextShadow(const std::vector<Shadow>& value) = 0;
+  virtual RefPtr<TextTimerController> Create() = 0;
+  virtual void SetFormat(const std::string &format) = 0;
+  virtual void SetIsCountDown(bool isCountDown) = 0;
+  virtual void SetInputCount(double count) = 0;
+  virtual void SetFontSize(const Dimension &value) = 0;
+  virtual void SetTextColor(const Color &value) = 0;
+  virtual void SetItalicFontStyle(Ace::FontStyle value) = 0;
+  virtual void SetFontWeight(FontWeight value) = 0;
+  virtual void SetFontFamily(const std::vector<std::string> &value) = 0;
+  virtual void SetOnTimer(std::function<void(int64_t, int64_t)> &&onChange) = 0;
+  virtual void SetTextShadow(const std::vector<Shadow> &value) = 0;
 
 private:
-    static std::unique_ptr<TextTimerModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<TextTimerModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

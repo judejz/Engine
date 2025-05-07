@@ -20,12 +20,12 @@
 
 namespace OHOS::Ace::Framework {
 class InspectSwiper : public InspectNode {
-    DECLARE_ACE_TYPE(InspectSwiper, InspectNode);
+  DECLARE_ACE_TYPE(InspectSwiper, InspectNode);
 
 public:
-    InspectSwiper(NodeId nodeId, const std::string& nodeName);
-    ~InspectSwiper() override = default;
-    void PackAttrAndStyle() override;
+  InspectSwiper(NodeId nodeId, const std::string &nodeName);
+  ~InspectSwiper() override = default;
+  void PackAttrAndStyle() override;
 };
 } // namespace OHOS::Ace::Framework
 

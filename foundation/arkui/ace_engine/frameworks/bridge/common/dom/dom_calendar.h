@@ -22,30 +22,32 @@
 namespace OHOS::Ace::Framework {
 
 class DomCalendar : public DOMNode {
-    DECLARE_ACE_TYPE(DomCalendar, DOMNode);
+  DECLARE_ACE_TYPE(DomCalendar, DOMNode);
 
 public:
-    DomCalendar(NodeId nodeId, const std::string& nodeName);
-    ~DomCalendar() override = default;
+  DomCalendar(NodeId nodeId, const std::string &nodeName);
+  ~DomCalendar() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return calendarComponent_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override {
+    return calendarComponent_;
+  }
 
 protected:
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    void CallSpecializedMethod(const std::string& method, const std::string& args) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  void CallSpecializedMethod(const std::string &method,
+                             const std::string &args) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
 
 private:
-    bool ParseDataAdapter(const std::string& value);
-    void HandleGoTo(const std::string& args);
+  bool ParseDataAdapter(const std::string &value);
+  void HandleGoTo(const std::string &args);
 
-    EventMarker selectedChangeEvent_;
-    EventMarker requestDataEvent_;
-    RefPtr<CalendarComponent> calendarComponent_;
+  EventMarker selectedChangeEvent_;
+  EventMarker requestDataEvent_;
+  RefPtr<CalendarComponent> calendarComponent_;
 };
 
 } // namespace OHOS::Ace::Framework

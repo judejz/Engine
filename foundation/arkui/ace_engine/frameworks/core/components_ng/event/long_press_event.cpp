@@ -23,45 +23,47 @@
 
 namespace OHOS::Ace::NG {
 
-LongPressEventActuator::LongPressEventActuator(const WeakPtr<GestureEventHub>& gestureEventHub)
-    : gestureEventHub_(gestureEventHub)
-{}
+LongPressEventActuator::LongPressEventActuator(
+    const WeakPtr<GestureEventHub> &gestureEventHub)
+    : gestureEventHub_(gestureEventHub) {}
 
-void LongPressEventActuator::OnCollectTouchTarget(const OffsetF& coordinateOffset, const TouchRestrict& touchRestrict,
-    const GetEventTargetImpl& getEventTargetImpl, TouchTestResult& result, ResponseLinkResult& responseLinkResult)
-{
-    CHECK_NULL_VOID(longPressEvent_);
-    auto gestureHub = gestureEventHub_.Upgrade();
-    CHECK_NULL_VOID(gestureHub);
-    auto frameNode = gestureHub->GetFrameNode();
-    CHECK_NULL_VOID(frameNode);
+void LongPressEventActuator::OnCollectTouchTarget(
+    const OffsetF &coordinateOffset, const TouchRestrict &touchRestrict,
+    const GetEventTargetImpl &getEventTargetImpl, TouchTestResult &result,
+    ResponseLinkResult &responseLinkResult) {
+  CHECK_NULL_VOID(longPressEvent_);
+  auto gestureHub = gestureEventHub_.Upgrade();
+  CHECK_NULL_VOID(gestureHub);
+  auto frameNode = gestureHub->GetFrameNode();
+  CHECK_NULL_VOID(frameNode);
 
-    if (!longPressRecognizer_) {
-        longPressRecognizer_ = MakeRefPtr<LongPressRecognizer>(isForDrag_, isDisableMouseLeft_);
-    }
+  if (!longPressRecognizer_) {
+    longPressRecognizer_ =
+        MakeRefPtr<LongPressRecognizer>(isForDrag_, isDisableMouseLeft_);
+  }
 
-    longPressRecognizer_->SetIsSystemGesture(true);
-    longPressRecognizer_->SetRecognizerType(GestureTypeName::LONG_PRESS_GESTURE);
-    longPressRecognizer_->SetOnAction(GetGestureEventFunc());
-    longPressRecognizer_->SetCoordinateOffset(Offset(coordinateOffset.GetX(), coordinateOffset.GetY()));
-    longPressRecognizer_->SetGetEventTargetImpl(getEventTargetImpl);
-    result.emplace_back(longPressRecognizer_);
-    responseLinkResult.emplace_back(longPressRecognizer_);
+  longPressRecognizer_->SetIsSystemGesture(true);
+  longPressRecognizer_->SetRecognizerType(GestureTypeName::LONG_PRESS_GESTURE);
+  longPressRecognizer_->SetOnAction(GetGestureEventFunc());
+  longPressRecognizer_->SetCoordinateOffset(
+      Offset(coordinateOffset.GetX(), coordinateOffset.GetY()));
+  longPressRecognizer_->SetGetEventTargetImpl(getEventTargetImpl);
+  result.emplace_back(longPressRecognizer_);
+  responseLinkResult.emplace_back(longPressRecognizer_);
 }
 
-GestureEventFunc LongPressEventActuator::GetGestureEventFunc()
-{
-    auto callback = [weak = WeakClaim(this)](GestureEvent& info) {
-        auto actuator = weak.Upgrade();
-        CHECK_NULL_VOID(actuator);
-        if (actuator->longPressEvent_) {
-            (*actuator->longPressEvent_)(info);
-        }
-        if (actuator->onAccessibilityEventFunc_) {
-            actuator->onAccessibilityEventFunc_(AccessibilityEventType::LONG_PRESS);
-        }
-    };
-    return callback;
+GestureEventFunc LongPressEventActuator::GetGestureEventFunc() {
+  auto callback = [weak = WeakClaim(this)](GestureEvent &info) {
+    auto actuator = weak.Upgrade();
+    CHECK_NULL_VOID(actuator);
+    if (actuator->longPressEvent_) {
+      (*actuator->longPressEvent_)(info);
+    }
+    if (actuator->onAccessibilityEventFunc_) {
+      actuator->onAccessibilityEventFunc_(AccessibilityEventType::LONG_PRESS);
+    }
+  };
+  return callback;
 }
 
 } // namespace OHOS::Ace::NG

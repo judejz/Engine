@@ -18,17 +18,17 @@
 
 #include <cmath>
 
-double FloatingAbs(double floating)
-{
-    return fabs(floating);
-}
+double FloatingAbs(double floating) { return fabs(floating); }
 
 #define FLOATING_EPSILON 1e-6
-#define FLOATING_EQ(LEFT, RIGHT) (FloatingAbs((LEFT) - (RIGHT)) < FLOATING_EPSILON)
+#define FLOATING_EQ(LEFT, RIGHT)                                               \
+  (FloatingAbs((LEFT) - (RIGHT)) < FLOATING_EPSILON)
 #define FLOATING_NE(LEFT, RIGHT) (!FLOATING_EQ(LEFT, RIGHT))
-#define FLOATING_GE(LEFT, RIGHT) (FLOATING_GT(LEFT, RIGHT) || FLOATING_EQ(LEFT, RIGHT))
+#define FLOATING_GE(LEFT, RIGHT)                                               \
+  (FLOATING_GT(LEFT, RIGHT) || FLOATING_EQ(LEFT, RIGHT))
 #define FLOATING_GT(LEFT, RIGHT) (((LEFT) - (RIGHT)) > FLOATING_EPSILON)
-#define FLOATING_LE(LEFT, RIGHT) (FLOATING_LT(LEFT, RIGHT) || FLOATING_EQ(LEFT, RIGHT))
+#define FLOATING_LE(LEFT, RIGHT)                                               \
+  (FLOATING_LT(LEFT, RIGHT) || FLOATING_EQ(LEFT, RIGHT))
 #define FLOATING_LT(LEFT, RIGHT) FLOATING_GT(RIGHT, LEFT)
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_FLOATING_H

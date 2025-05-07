@@ -30,37 +30,38 @@ namespace OHOS {
 namespace NetManagerStandard {
 class GetTrafficStatsByUidNetworkContext final : public BaseContext {
 public:
-    GetTrafficStatsByUidNetworkContext() = delete;
-    explicit GetTrafficStatsByUidNetworkContext(napi_env env, EventManager *manager);
+  GetTrafficStatsByUidNetworkContext() = delete;
+  explicit GetTrafficStatsByUidNetworkContext(napi_env env,
+                                              EventManager *manager);
 
-    void SetUid(uint32_t uid);
-    void SetNetBearType(uint32_t bearerType);
-    void SetStartTime(uint32_t startTime);
-    void SetEndTime(uint32_t endTime);
-    void SetSimId(uint32_t simId);
-    uint32_t GetUid() const;
-    uint32_t GetNetBearType() const;
-    uint32_t GetStartTime() const;
-    uint32_t GetEndTime() const;
-    uint32_t GetSimId() const;
+  void SetUid(uint32_t uid);
+  void SetNetBearType(uint32_t bearerType);
+  void SetStartTime(uint32_t startTime);
+  void SetEndTime(uint32_t endTime);
+  void SetSimId(uint32_t simId);
+  uint32_t GetUid() const;
+  uint32_t GetNetBearType() const;
+  uint32_t GetStartTime() const;
+  uint32_t GetEndTime() const;
+  uint32_t GetSimId() const;
 
-    std::vector<NetStatsInfoSequence> &GetNetStatsInfoSequence();
+  std::vector<NetStatsInfoSequence> &GetNetStatsInfoSequence();
 
-    void ParseParams(napi_value *params, size_t paramsCount);
-
-private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
-
-    bool CheckNetworkParams(napi_value *params, size_t paramsCount);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
 private:
-    uint32_t uid_ = 0;
-    uint32_t netBearType_ = 0;
-    uint32_t startTime_ = 0;
-    uint32_t endTime_ = 0;
-    uint32_t simId_ = UINT32_MAX;
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 
-    std::vector<NetStatsInfoSequence> stats_;
+  bool CheckNetworkParams(napi_value *params, size_t paramsCount);
+
+private:
+  uint32_t uid_ = 0;
+  uint32_t netBearType_ = 0;
+  uint32_t startTime_ = 0;
+  uint32_t endTime_ = 0;
+  uint32_t simId_ = UINT32_MAX;
+
+  std::vector<NetStatsInfoSequence> stats_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

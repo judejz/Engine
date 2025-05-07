@@ -19,492 +19,243 @@
 
 namespace OHOS {
 namespace Rosen {
-#if (defined (ACE_ENABLE_GL) && defined (ACE_ENABLE_VK)) || (defined (RS_ENABLE_GL) && defined (RS_ENABLE_VK))
+#if (defined(ACE_ENABLE_GL) && defined(ACE_ENABLE_VK)) ||                      \
+    (defined(RS_ENABLE_GL) && defined(RS_ENABLE_VK))
 const GpuApiType RSSystemProperties::systemGpuApiType_ = GpuApiType::OPENGL;
-#elif defined (ACE_ENABLE_GL) || defined (RS_ENABLE_GL)
+#elif defined(ACE_ENABLE_GL) || defined(RS_ENABLE_GL)
 const GpuApiType RSSystemProperties::systemGpuApiType_ = GpuApiType::OPENGL;
 #else
 const GpuApiType RSSystemProperties::systemGpuApiType_ = GpuApiType::VULKAN;
 #endif
 
-int RSSystemProperties::GetDumpFrameNum()
-{
-    return 0;
+int RSSystemProperties::GetDumpFrameNum() { return 0; }
+
+int RSSystemProperties::GetRecordingEnabled() { return 0; }
+
+bool RSSystemProperties::IsSceneBoardEnabled() { return false; }
+
+void RSSystemProperties::SetRecordingDisenabled() { return; }
+
+std::string RSSystemProperties::GetRecordingFile() { return ""; }
+
+bool RSSystemProperties::GetVkQueueDividedEnable() { return false; }
+
+bool RSSystemProperties::GetUniRenderEnabled() { return isUniRenderEnabled_; }
+
+bool RSSystemProperties::GetDrawOpTraceEnabled() { return false; }
+
+bool RSSystemProperties::GetRenderNodeTraceEnabled() { return {}; }
+
+bool RSSystemProperties::GetAnimationTraceEnabled() { return false; }
+
+DirtyRegionDebugType RSSystemProperties::GetDirtyRegionDebugType() {
+  return {};
 }
 
-int RSSystemProperties::GetRecordingEnabled()
-{
-    return 0;
+PartialRenderType RSSystemProperties::GetPartialRenderEnabled() { return {}; }
+
+PartialRenderType RSSystemProperties::GetUniPartialRenderEnabled() {
+  return {};
 }
 
-bool RSSystemProperties::IsSceneBoardEnabled()
-{
-    return false;
+float RSSystemProperties::GetClipRectThreshold() { return 1.f; }
+
+bool RSSystemProperties::GetAllSurfaceVisibleDebugEnabled() { return false; }
+
+bool RSSystemProperties::GetVirtualDirtyDebugEnabled() { return {}; }
+
+bool RSSystemProperties::GetVirtualDirtyEnabled() { return {}; }
+
+bool RSSystemProperties::GetExpandScreenDirtyEnabled() { return false; }
+
+bool RSSystemProperties::GetOcclusionEnabled() { return {}; }
+
+std::string
+RSSystemProperties::GetRSEventProperty(const std::string &paraName) {
+  return {};
 }
 
-void RSSystemProperties::SetRecordingDisenabled()
-{
-    return;
-}
+bool RSSystemProperties::GetDirectClientCompEnableStatus() { return {}; }
 
-std::string RSSystemProperties::GetRecordingFile()
-{
-    return "";
-}
+bool RSSystemProperties::GetHighContrastStatus() { return {}; }
 
-bool RSSystemProperties::GetVkQueueDividedEnable()
-{
-    return false;
-}
+uint32_t RSSystemProperties::GetCorrectionMode() { return {}; }
 
-bool RSSystemProperties::GetUniRenderEnabled()
-{
-    return isUniRenderEnabled_;
-}
+DumpSurfaceType RSSystemProperties::GetDumpSurfaceType() { return {}; }
 
-bool RSSystemProperties::GetDrawOpTraceEnabled()
-{
-    return false;
-}
+long long int RSSystemProperties::GetDumpSurfaceId() { return {}; }
 
-bool RSSystemProperties::GetRenderNodeTraceEnabled()
-{
-    return {};
-}
+void RSSystemProperties::SetDrawTextAsBitmap(bool flag) {}
 
-bool RSSystemProperties::GetAnimationTraceEnabled()
-{
-    return false;
-}
+bool RSSystemProperties::GetDrawTextAsBitmap() { return {}; }
 
-DirtyRegionDebugType RSSystemProperties::GetDirtyRegionDebugType()
-{
-    return {};
-}
+void RSSystemProperties::SetCacheEnabledForRotation(bool flag) {}
 
-PartialRenderType RSSystemProperties::GetPartialRenderEnabled()
-{
-    return {};
-}
+bool RSSystemProperties::GetCacheEnabledForRotation() { return {}; }
 
-PartialRenderType RSSystemProperties::GetUniPartialRenderEnabled()
-{
-    return {};
-}
+void RSSystemProperties::SetDefaultDeviceRotationOffset(uint32_t offset) {}
 
-float RSSystemProperties::GetClipRectThreshold()
-{
-    return 1.f;
-}
-
-bool RSSystemProperties::GetAllSurfaceVisibleDebugEnabled()
-{
-    return false;
-}
-
-bool RSSystemProperties::GetVirtualDirtyDebugEnabled()
-{
-    return {};
-}
-
-bool RSSystemProperties::GetVirtualDirtyEnabled()
-{
-    return {};
-}
-
-bool RSSystemProperties::GetExpandScreenDirtyEnabled()
-{
-    return false;
-}
-
-bool RSSystemProperties::GetOcclusionEnabled()
-{
-    return {};
-}
-
-std::string RSSystemProperties::GetRSEventProperty(const std::string &paraName)
-{
-    return {};
-}
-
-bool RSSystemProperties::GetDirectClientCompEnableStatus()
-{
-    return {};
-}
-
-bool RSSystemProperties::GetHighContrastStatus()
-{
-    return {};
-}
-
-uint32_t RSSystemProperties::GetCorrectionMode()
-{
-    return {};
-}
-
-DumpSurfaceType RSSystemProperties::GetDumpSurfaceType()
-{
-    return {};
-}
-
-long long int RSSystemProperties::GetDumpSurfaceId()
-{
-    return {};
-}
-
-void RSSystemProperties::SetDrawTextAsBitmap(bool flag)
-{
-}
-
-bool RSSystemProperties::GetDrawTextAsBitmap()
-{
-    return {};
-}
-
-void RSSystemProperties::SetCacheEnabledForRotation(bool flag)
-{
-}
-
-bool RSSystemProperties::GetCacheEnabledForRotation()
-{
-    return {};
-}
-
-void RSSystemProperties::SetDefaultDeviceRotationOffset(uint32_t offset)
-{
-}
-
-uint32_t RSSystemProperties::GetDefaultDeviceRotationOffset()
-{
-    return {};
-}
+uint32_t RSSystemProperties::GetDefaultDeviceRotationOffset() { return {}; }
 
 #ifndef NEW_SKIA
-bool RSSystemProperties::GetReleaseResourceEnabled()
-{
-    return {};
-}
+bool RSSystemProperties::GetReleaseResourceEnabled() { return {}; }
 #endif
 
-ParallelRenderingType RSSystemProperties::GetPrepareParallelRenderingEnabled()
-{
-    return {};
+ParallelRenderingType RSSystemProperties::GetPrepareParallelRenderingEnabled() {
+  return {};
 }
 
-ParallelRenderingType RSSystemProperties::GetParallelRenderingEnabled()
-{
-    return {};
+ParallelRenderingType RSSystemProperties::GetParallelRenderingEnabled() {
+  return {};
 }
 
-HgmRefreshRates RSSystemProperties::GetHgmRefreshRatesEnabled()
-{
-    return {};
+HgmRefreshRates RSSystemProperties::GetHgmRefreshRatesEnabled() { return {}; }
+
+void RSSystemProperties::SetHgmRefreshRateModesEnabled(std::string param) {
+  return;
 }
 
-void RSSystemProperties::SetHgmRefreshRateModesEnabled(std::string param)
-{
-    return;
+HgmRefreshRateModes RSSystemProperties::GetHgmRefreshRateModesEnabled() {
+  return {};
 }
 
-HgmRefreshRateModes RSSystemProperties::GetHgmRefreshRateModesEnabled()
-{
-    return {};
+bool RSSystemProperties::GetSkipForAlphaZeroEnabled() { return {}; }
+
+bool RSSystemProperties::GetSkipGeometryNotChangeEnabled() { return {}; }
+
+bool RSSystemProperties::GetAnimationCacheEnabled() { return {}; }
+
+float RSSystemProperties::GetAnimationScale() { return 1.f; }
+
+bool RSSystemProperties::GetProxyNodeDebugEnabled() { return false; }
+
+bool RSSystemProperties::GetFilterCacheEnabled() { return false; }
+
+int RSSystemProperties::GetFilterCacheUpdateInterval() { return 0; }
+
+int RSSystemProperties::GetFilterCacheSizeThreshold() { return 0; }
+
+bool RSSystemProperties::GetMaskLinearBlurEnabled() { return true; }
+
+bool RSSystemProperties::GetMotionBlurEnabled() { return true; }
+
+bool RSSystemProperties::GetDynamicBrightnessEnabled() { return true; }
+
+bool RSSystemProperties::GetMagnifierEnabled() { return true; }
+
+bool RSSystemProperties::GetDebugTraceEnabled() { return false; }
+
+int RSSystemProperties::GetDebugTraceLevel() { return 0; }
+
+bool RSSystemProperties::FindNodeInTargetList(std::string node) {
+  return false;
 }
 
-bool RSSystemProperties::GetSkipForAlphaZeroEnabled()
-{
-    return {};
+bool RSSystemProperties::IsFoldScreenFlag() { return false; }
+
+bool RSSystemProperties::GetKawaseEnabled() { return false; }
+
+void RSSystemProperties::SetForceHpsBlurDisabled(bool flag) {
+  forceHpsBlurDisabled_ = flag;
 }
 
-bool RSSystemProperties::GetSkipGeometryNotChangeEnabled()
-{
-    return {};
+bool RSSystemProperties::GetHpsBlurEnabled() { return false; }
+
+float RSSystemProperties::GetKawaseRandomColorFactor() { return 0.f; }
+
+bool RSSystemProperties::GetRandomColorEnabled() { return false; }
+
+bool RSSystemProperties::GetKawaseOriginalEnabled() { return false; }
+
+bool RSSystemProperties::GetBlurEnabled() { return true; }
+
+bool RSSystemProperties::GetForegroundFilterEnabled() { return true; }
+
+const std::vector<float> &RSSystemProperties::GetAiInvertCoef() {
+  // Configure AiInvertCoef: Low, High, Threshold, Opacity, Saturation, Filter
+  // Radius.
+  std::vector<float> aiInvertCoef = {0.0, 1.0, 0.55, 0.4, 1.6, 45.0};
+  return aiInvertCoef;
 }
 
-bool RSSystemProperties::GetAnimationCacheEnabled()
-{
-    return {};
+bool RSSystemProperties::GetBoolSystemProperty(const char *name,
+                                               bool defaultValue) {
+  return {};
 }
 
-float RSSystemProperties::GetAnimationScale()
-{
-    return 1.f;
+int RSSystemProperties::WatchSystemProperty(const char *name,
+                                            OnSystemPropertyChanged func,
+                                            void *context) {
+  return {};
 }
 
-bool RSSystemProperties::GetProxyNodeDebugEnabled()
-{
-    return false;
+bool RSSystemProperties::GetAFBCEnabled() { return {}; }
+
+bool RSSystemProperties::GetASTCEnabled() { return false; }
+
+bool RSSystemProperties::GetCachedBlurPartialRenderEnabled() { return false; }
+
+bool RSSystemProperties::GetImageGpuResourceCacheEnable(int width, int height) {
+  return false;
 }
 
-bool RSSystemProperties::GetFilterCacheEnabled()
-{
-    return false;
+bool RSSystemProperties::IsPhoneType() { return false; }
+
+bool RSSystemProperties::IsTabletType() { return false; }
+
+bool RSSystemProperties::IsPcType() { return false; }
+
+bool RSSystemProperties::GetSyncTransactionEnabled() { return false; }
+
+int RSSystemProperties::GetSyncTransactionWaitDelay() { return 0; }
+
+bool RSSystemProperties::GetSingleFrameComposerEnabled() { return false; }
+
+bool RSSystemProperties::GetSingleFrameComposerCanvasNodeEnabled() {
+  return false;
 }
 
-int RSSystemProperties::GetFilterCacheUpdateInterval()
-{
-    return 0;
+bool RSSystemProperties::GetDrawFilterWithoutSnapshotEnabled() { return false; }
+
+bool RSSystemProperties::GetBlurExtraFilterEnabled() { return false; }
+
+bool RSSystemProperties::GetSubSurfaceEnabled() { return false; }
+bool RSSystemProperties::GetSecurityPermissionCheckEnabled() { return false; }
+
+bool RSSystemProperties::GetEffectMergeEnabled() { return true; }
+
+bool RSSystemProperties::GetDumpUICaptureEnabled() { return false; }
+
+bool RSSystemProperties::GetDumpUIPixelmapEnabled() { return false; }
+
+int RSSystemProperties::GetVirtualScreenScaleModeDFX() { return {}; }
+
+bool RSSystemProperties::GetHwcRegionDfxEnabled() { return false; }
+
+bool RSSystemProperties::GetPixelmapDfxEnabled() { return false; }
+
+SubTreePrepareCheckType RSSystemProperties::GetSubTreePrepareCheckType() {
+  return SubTreePrepareCheckType::ENABLED;
 }
 
-int RSSystemProperties::GetFilterCacheSizeThreshold()
-{
-    return 0;
-}
+bool RSSystemProperties::GetRenderParallelEnabled() { return false; }
 
-bool RSSystemProperties::GetMaskLinearBlurEnabled()
-{
-    return true;
-}
+bool RSSystemProperties::IsForceClient() { return false; }
 
-bool RSSystemProperties::GetMotionBlurEnabled()
-{
-    return true;
-}
+bool RSSystemProperties::GetDrmMarkedFilterEnabled() { return false; }
 
-bool RSSystemProperties::GetDynamicBrightnessEnabled()
-{
-    return true;
-}
+bool RSSystemProperties::GetTextBlobAsPixelMap() { return false; }
 
-bool RSSystemProperties::GetMagnifierEnabled()
-{
-    return true;
-}
+bool RSSystemProperties::GetUnmarshParallelFlag() { return false; }
 
-bool RSSystemProperties::GetDebugTraceEnabled()
-{
-    return false;
-}
+uint32_t RSSystemProperties::GetUnMarshParallelSize() { return UINT32_MAX; }
 
-int RSSystemProperties::GetDebugTraceLevel()
-{
-    return 0;
-}
+bool RSSystemProperties::GetGpuOverDrawBufferOptimizeEnabled() { return false; }
 
-bool RSSystemProperties::FindNodeInTargetList(std::string node)
-{
-    return false;
-}
+bool RSSystemProperties::GetSkipDisplayIfScreenOffEnabled() { return false; }
 
-bool RSSystemProperties::IsFoldScreenFlag()
-{
-    return false;
-}
+std::string RSSystemProperties::GetVersionType() { return ""; }
 
-bool RSSystemProperties::GetKawaseEnabled()
-{
-    return false;
-}
-
-void RSSystemProperties::SetForceHpsBlurDisabled(bool flag)
-{
-    forceHpsBlurDisabled_ = flag;
-}
-
-bool RSSystemProperties::GetHpsBlurEnabled()
-{
-    return false;
-}
-
-float RSSystemProperties::GetKawaseRandomColorFactor()
-{
-    return 0.f;
-}
-
-bool RSSystemProperties::GetRandomColorEnabled()
-{
-    return false;
-}
-
-bool RSSystemProperties::GetKawaseOriginalEnabled()
-{
-    return false;
-}
-
-bool RSSystemProperties::GetBlurEnabled()
-{
-    return true;
-}
-
-bool RSSystemProperties::GetForegroundFilterEnabled()
-{
-    return true;
-}
-
-const std::vector<float>& RSSystemProperties::GetAiInvertCoef()
-{
-    // Configure AiInvertCoef: Low, High, Threshold, Opacity, Saturation, Filter Radius.
-    std::vector<float> aiInvertCoef = {0.0, 1.0, 0.55, 0.4, 1.6, 45.0};
-    return aiInvertCoef;
-}
-
-bool RSSystemProperties::GetBoolSystemProperty(const char* name, bool defaultValue)
-{
-    return {};
-}
-
-int RSSystemProperties::WatchSystemProperty(const char* name, OnSystemPropertyChanged func, void* context)
-{
-    return {};
-}
-
-bool RSSystemProperties::GetAFBCEnabled()
-{
-    return {};
-}
-
-bool RSSystemProperties::GetASTCEnabled()
-{
-    return false;
-}
-
-bool RSSystemProperties::GetCachedBlurPartialRenderEnabled()
-{
-    return false;
-}
-
-bool RSSystemProperties::GetImageGpuResourceCacheEnable(int width, int height)
-{
-    return false;
-}
-
-bool RSSystemProperties::IsPhoneType()
-{
-    return false;
-}
-
-bool RSSystemProperties::IsTabletType()
-{
-    return false;
-}
-
-bool RSSystemProperties::IsPcType()
-{
-    return false;
-}
-
-bool RSSystemProperties::GetSyncTransactionEnabled()
-{
-    return false;
-}
-
-int RSSystemProperties::GetSyncTransactionWaitDelay()
-{
-    return 0;
-}
-
-bool RSSystemProperties::GetSingleFrameComposerEnabled()
-{
-    return false;
-}
-
-bool RSSystemProperties::GetSingleFrameComposerCanvasNodeEnabled()
-{
-    return false;
-}
-
-bool RSSystemProperties::GetDrawFilterWithoutSnapshotEnabled()
-{
-    return false;
-}
-
-bool RSSystemProperties::GetBlurExtraFilterEnabled()
-{
-    return false;
-}
-
-bool RSSystemProperties::GetSubSurfaceEnabled()
-{
-    return false;
-}
-bool RSSystemProperties::GetSecurityPermissionCheckEnabled()
-{
-    return false;
-}
-
-bool RSSystemProperties::GetEffectMergeEnabled()
-{
-    return true;
-}
-
-bool RSSystemProperties::GetDumpUICaptureEnabled()
-{
-    return false;
-}
-
-bool RSSystemProperties::GetDumpUIPixelmapEnabled()
-{
-    return false;
-}
-
-int RSSystemProperties::GetVirtualScreenScaleModeDFX()
-{
-    return {};
-}
-
-bool RSSystemProperties::GetHwcRegionDfxEnabled()
-{
-    return false;
-}
-
-bool RSSystemProperties::GetPixelmapDfxEnabled()
-{
-    return false;
-}
-
-SubTreePrepareCheckType RSSystemProperties::GetSubTreePrepareCheckType()
-{
-    return SubTreePrepareCheckType::ENABLED;
-}
-
-bool RSSystemProperties::GetRenderParallelEnabled()
-{
-    return false;
-}
-
-bool RSSystemProperties::IsForceClient()
-{
-    return false;
-}
-
-bool RSSystemProperties::GetDrmMarkedFilterEnabled()
-{
-    return false;
-}
-
-bool RSSystemProperties::GetTextBlobAsPixelMap()
-{
-    return false;
-}
-
-bool RSSystemProperties::GetUnmarshParallelFlag()
-{
-    return false;
-}
-
-uint32_t RSSystemProperties::GetUnMarshParallelSize()
-{
-    return UINT32_MAX;
-}
-
-bool RSSystemProperties::GetGpuOverDrawBufferOptimizeEnabled()
-{
-    return false;
-}
-
-bool RSSystemProperties::GetSkipDisplayIfScreenOffEnabled()
-{
-    return false;
-}
-
-std::string RSSystemProperties::GetVersionType()
-{
-    return "";
-}
-
-bool RSSystemProperties::GetLayerCursorEnable()
-{
-    return false;
-}
+bool RSSystemProperties::GetLayerCursorEnable() { return false; }
 } // namespace Rosen
 } // namespace OHOS

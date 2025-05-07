@@ -23,10 +23,10 @@
 
 class PathInterior : public TestBase {
 public:
-    PathInterior();
-    ~PathInterior() override {};
+  PathInterior();
+  ~PathInterior() override{};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
 };
 #endif // AA_RECT_MODES_H

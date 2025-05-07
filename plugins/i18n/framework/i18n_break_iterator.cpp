@@ -21,102 +21,90 @@
 namespace OHOS {
 namespace Global {
 namespace I18n {
-I18nBreakIterator::I18nBreakIterator(std::string localeTag)
-{
-    UErrorCode status = U_ZERO_ERROR;
-    iter = icu::BreakIterator::createLineInstance(localeTag.c_str(), status);
-    if (!U_SUCCESS(status)) {
-        if (iter != nullptr) {
-            delete iter;
-        }
-        iter = nullptr;
+I18nBreakIterator::I18nBreakIterator(std::string localeTag) {
+  UErrorCode status = U_ZERO_ERROR;
+  iter = icu::BreakIterator::createLineInstance(localeTag.c_str(), status);
+  if (!U_SUCCESS(status)) {
+    if (iter != nullptr) {
+      delete iter;
     }
+    iter = nullptr;
+  }
 }
 
-I18nBreakIterator::~I18nBreakIterator()
-{
-    if (iter != nullptr) {
-        delete iter;
-    }
+I18nBreakIterator::~I18nBreakIterator() {
+  if (iter != nullptr) {
+    delete iter;
+  }
 }
 
-int32_t I18nBreakIterator::Current()
-{
-    if (iter != nullptr) {
-        return iter->current();
-    }
-    return OFF_BOUND;
+int32_t I18nBreakIterator::Current() {
+  if (iter != nullptr) {
+    return iter->current();
+  }
+  return OFF_BOUND;
 }
 
-int32_t I18nBreakIterator::First()
-{
-    if (iter != nullptr) {
-        return iter->first();
-    }
-    return OFF_BOUND;
+int32_t I18nBreakIterator::First() {
+  if (iter != nullptr) {
+    return iter->first();
+  }
+  return OFF_BOUND;
 }
 
-int32_t I18nBreakIterator::Last()
-{
-    if (iter != nullptr) {
-        return iter->last();
-    }
-    return OFF_BOUND;
+int32_t I18nBreakIterator::Last() {
+  if (iter != nullptr) {
+    return iter->last();
+  }
+  return OFF_BOUND;
 }
 
-int32_t I18nBreakIterator::Previous()
-{
-    if (iter != nullptr) {
-        return iter->previous();
-    }
-    return OFF_BOUND;
+int32_t I18nBreakIterator::Previous() {
+  if (iter != nullptr) {
+    return iter->previous();
+  }
+  return OFF_BOUND;
 }
 
-int32_t I18nBreakIterator::Next(int32_t number)
-{
-    if (iter != nullptr) {
-        return iter->next(number);
-    }
-    return OFF_BOUND;
+int32_t I18nBreakIterator::Next(int32_t number) {
+  if (iter != nullptr) {
+    return iter->next(number);
+  }
+  return OFF_BOUND;
 }
 
-int32_t I18nBreakIterator::Next()
-{
-    if (iter != nullptr) {
-        return iter->next();
-    }
-    return OFF_BOUND;
+int32_t I18nBreakIterator::Next() {
+  if (iter != nullptr) {
+    return iter->next();
+  }
+  return OFF_BOUND;
 }
 
-int32_t I18nBreakIterator::Following(int32_t offset)
-{
-    if (iter != nullptr) {
-        return iter->following(offset);
-    }
-    return OFF_BOUND;
+int32_t I18nBreakIterator::Following(int32_t offset) {
+  if (iter != nullptr) {
+    return iter->following(offset);
+  }
+  return OFF_BOUND;
 }
 
-void I18nBreakIterator::SetText(const char *text)
-{
-    if (iter != nullptr) {
-        ftext = text;
-        iter->setText(ftext);
-    }
+void I18nBreakIterator::SetText(const char *text) {
+  if (iter != nullptr) {
+    ftext = text;
+    iter->setText(ftext);
+  }
 }
 
-void I18nBreakIterator::GetText(std::string &str)
-{
-    if (iter != nullptr) {
-        ftext.toUTF8String(str);
-    }
+void I18nBreakIterator::GetText(std::string &str) {
+  if (iter != nullptr) {
+    ftext.toUTF8String(str);
+  }
 }
 
-bool I18nBreakIterator::IsBoundary(int32_t offset)
-{
-    if (iter != nullptr) {
-        return iter->isBoundary(offset);
-    }
-    return false;
+bool I18nBreakIterator::IsBoundary(int32_t offset) {
+  if (iter != nullptr) {
+    return iter->isBoundary(offset);
+  }
+  return false;
 }
 } // namespace I18n
 } // namespace Global

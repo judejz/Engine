@@ -27,45 +27,45 @@
 namespace OHOS::Ace {
 
 class RenderBadge : public RenderNode {
-    DECLARE_ACE_TYPE(RenderBadge, RenderNode);
+  DECLARE_ACE_TYPE(RenderBadge, RenderNode);
 
 public:
-    RenderBadge();
-    ~RenderBadge() override;
+  RenderBadge();
+  ~RenderBadge() override;
 
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    virtual Size CalculateTextSize(const std::string& text, const TextStyle& textStyle,
-        RefPtr<RenderText>& renderText) = 0;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  virtual Size CalculateTextSize(const std::string &text,
+                                 const TextStyle &textStyle,
+                                 RefPtr<RenderText> &renderText) = 0;
 
-    const RefPtr<BadgeComponent>& GetBadgeComponent() const
-    {
-        return badge_;
-    }
+  const RefPtr<BadgeComponent> &GetBadgeComponent() const { return badge_; }
 
 protected:
-    void OnTouchTestHit(
-        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
-    void HandleClickEvent();
-    void InitialBadgeText();
-    void UpdateBadgeText();
-    bool ParseBadgeStatus(const std::optional<std::string>& label, int64_t messageCount, int64_t countLimit);
+  void OnTouchTestHit(const Offset &coordinateOffset,
+                      const TouchRestrict &touchRestrict,
+                      TouchTestResult &result) override;
+  void HandleClickEvent();
+  void InitialBadgeText();
+  void UpdateBadgeText();
+  bool ParseBadgeStatus(const std::optional<std::string> &label,
+                        int64_t messageCount, int64_t countLimit);
 
-    double width_ = 0.0;
-    double height_ = 0.0;
-    Size badgeSize_;
-    std::string textData_;
-    bool showMessage_ = true;
-    std::function<void()> onClick_;
-    RefPtr<ClickRecognizer> clickRecognizer_;
-    RefPtr<RenderText> badgeRenderText_;
-    RefPtr<TextComponent> badgeTextComponent_;
-    TextStyle textStyle_;
-    RefPtr<BadgeComponent> badge_;
-    Offset badgeChildInitialOffset_;
-    double dipScale_ = 1.0;
+  double width_ = 0.0;
+  double height_ = 0.0;
+  Size badgeSize_;
+  std::string textData_;
+  bool showMessage_ = true;
+  std::function<void()> onClick_;
+  RefPtr<ClickRecognizer> clickRecognizer_;
+  RefPtr<RenderText> badgeRenderText_;
+  RefPtr<TextComponent> badgeTextComponent_;
+  TextStyle textStyle_;
+  RefPtr<BadgeComponent> badge_;
+  Offset badgeChildInitialOffset_;
+  double dipScale_ = 1.0;
 };
 
 } // namespace OHOS::Ace

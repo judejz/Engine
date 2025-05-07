@@ -25,39 +25,41 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMLabel::DOMLabel(NodeId nodeId, const std::string& nodeName) : DOMText(nodeId, nodeName) {}
+DOMLabel::DOMLabel(NodeId nodeId, const std::string &nodeName)
+    : DOMText(nodeId, nodeName) {}
 
-DOMLabel::~DOMLabel()
-{
-    BackEndEventManager<void(const TouchEventInfo&)>::GetInstance().RemoveBackEndEvent(clickMarker_);
+DOMLabel::~DOMLabel() {
+  BackEndEventManager<void(const TouchEventInfo &)>::GetInstance()
+      .RemoveBackEndEvent(clickMarker_);
 }
 
-void DOMLabel::PrepareSpecializedComponent()
-{
-    DOMText::PrepareSpecializedComponent();
-    if (!labelComponent_) {
-        labelComponent_ = AceType::MakeRefPtr<TouchListenerComponent>(textChild_);
-    }
+void DOMLabel::PrepareSpecializedComponent() {
+  DOMText::PrepareSpecializedComponent();
+  if (!labelComponent_) {
+    labelComponent_ = AceType::MakeRefPtr<TouchListenerComponent>(textChild_);
+  }
 
-    clickMarker_ = BackEndEventManager<void(const TouchEventInfo&)>::GetInstance().GetAvailableMarker();
-    BackEndEventManager<void(const TouchEventInfo&)>::GetInstance().BindBackendEvent(
-        clickMarker_, [weak = WeakClaim(this)](const TouchEventInfo& info) {
-            auto labelComponent = weak.Upgrade();
-            if (!labelComponent) {
-                return;
-            }
-            auto trigger = labelComponent->GetLabelTrigger();
-            if (!trigger) {
-                return;
-            }
-            trigger->Click();
-        });
-    labelComponent_->SetOnTouchDownId(clickMarker_);
+  clickMarker_ =
+      BackEndEventManager<void(const TouchEventInfo &)>::GetInstance()
+          .GetAvailableMarker();
+  BackEndEventManager<void(const TouchEventInfo &)>::GetInstance()
+      .BindBackendEvent(clickMarker_,
+                        [weak = WeakClaim(this)](const TouchEventInfo &info) {
+                          auto labelComponent = weak.Upgrade();
+                          if (!labelComponent) {
+                            return;
+                          }
+                          auto trigger = labelComponent->GetLabelTrigger();
+                          if (!trigger) {
+                            return;
+                          }
+                          trigger->Click();
+                        });
+  labelComponent_->SetOnTouchDownId(clickMarker_);
 }
 
-RefPtr<Component> DOMLabel::GetSpecializedComponent()
-{
-    return labelComponent_;
+RefPtr<Component> DOMLabel::GetSpecializedComponent() {
+  return labelComponent_;
 }
 
 } // namespace OHOS::Ace::Framework

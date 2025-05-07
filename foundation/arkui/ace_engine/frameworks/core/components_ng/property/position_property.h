@@ -22,17 +22,20 @@
 
 namespace OHOS::Ace::NG {
 struct PositionProperty {
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(Alignment, Alignment);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(Alignment, Alignment);
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
-    {
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        json->PutExtAttr("align",
-            propAlignment.value_or(Alignment::CENTER).GetAlignmentStr(TextDirection::LTR).c_str(), filter);
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const {
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    json->PutExtAttr("align",
+                     propAlignment.value_or(Alignment::CENTER)
+                         .GetAlignmentStr(TextDirection::LTR)
+                         .c_str(),
+                     filter);
+  }
 };
 } // namespace OHOS::Ace::NG
 

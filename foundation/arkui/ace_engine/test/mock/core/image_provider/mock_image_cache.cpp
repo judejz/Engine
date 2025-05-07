@@ -17,30 +17,28 @@
 #include "core/image/image_file_cache.h"
 
 namespace OHOS::Ace {
-void ImageCache::CacheImage(const std::string& key, const std::shared_ptr<CachedImage>& image) {}
+void ImageCache::CacheImage(const std::string &key,
+                            const std::shared_ptr<CachedImage> &image) {}
 
-RefPtr<NG::ImageObject> ImageCache::GetCacheImgObjNG(const std::string& key)
-{
-    return nullptr;
+RefPtr<NG::ImageObject> ImageCache::GetCacheImgObjNG(const std::string &key) {
+  return nullptr;
 }
 
-void ImageCache::CacheImgObjNG(const std::string& key, const RefPtr<NG::ImageObject>& imgObj) {}
+void ImageCache::CacheImgObjNG(const std::string &key,
+                               const RefPtr<NG::ImageObject> &imgObj) {}
 
-RefPtr<ImageCache> ImageCache::Create()
-{
-    return nullptr;
+RefPtr<ImageCache> ImageCache::Create() { return nullptr; }
+
+RefPtr<NG::ImageData> ImageCache::GetCacheImageData(const std::string &key) {
+  return nullptr;
 }
 
-RefPtr<NG::ImageData> ImageCache::GetCacheImageData(const std::string& key)
-{
-    return nullptr;
-}
-
-void ImageCache::CacheImageData(const std::string& key, const RefPtr<NG::ImageData>& imageData) {}
+void ImageCache::CacheImageData(const std::string &key,
+                                const RefPtr<NG::ImageData> &imageData) {}
 
 void ImageCache::Purge() {}
 
-void ImageCache::ClearCacheImage(const std::string& key) {}
+void ImageCache::ClearCacheImage(const std::string &key) {}
 void ImageCache::Clear() {}
 void ImageCache::DumpCacheInfo() {}
 } // namespace OHOS::Ace

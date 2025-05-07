@@ -29,82 +29,79 @@ using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS {
-class OH_Drawing_TextShadowTest : public testing::Test {
-};
+class OH_Drawing_TextShadowTest : public testing::Test {};
 
 /*
  * @tc.name: OH_Drawing_TextShadowTest002
  * @tc.desc: test for TextShadow
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TextShadowTest, OH_Drawing_TextShadowTest001, TestSize.Level1)
-{
-    OHOS::Rosen::Drawing::Point offset;
-    offset.SetX(2.0f);
-    TextShadow textShadow(Rosen::Drawing::Color::COLOR_BLACK, offset, 0.0);
-    TextShadow textShadow2(Rosen::Drawing::Color::COLOR_BLACK, offset, 0.0);
-    EXPECT_EQ(textShadow == textShadow2, true);
+HWTEST_F(OH_Drawing_TextShadowTest, OH_Drawing_TextShadowTest001,
+         TestSize.Level1) {
+  OHOS::Rosen::Drawing::Point offset;
+  offset.SetX(2.0f);
+  TextShadow textShadow(Rosen::Drawing::Color::COLOR_BLACK, offset, 0.0);
+  TextShadow textShadow2(Rosen::Drawing::Color::COLOR_BLACK, offset, 0.0);
+  EXPECT_EQ(textShadow == textShadow2, true);
 #ifndef USE_GRAPHIC_TEXT_GINE
-    textShadow2.blurRadius_ = 1.0;
+  textShadow2.blurRadius_ = 1.0;
 #else
-    textShadow2.blurRadius = 1.0;
+  textShadow2.blurRadius = 1.0;
 #endif
-    EXPECT_EQ(textShadow == textShadow2, false);
-    EXPECT_EQ(textShadow != textShadow2, true);
+  EXPECT_EQ(textShadow == textShadow2, false);
+  EXPECT_EQ(textShadow != textShadow2, true);
 #ifndef USE_GRAPHIC_TEXT_GINE
-    textShadow2.offset_.SetX(3.0f);
+  textShadow2.offset_.SetX(3.0f);
 #else
-    textShadow2.offset.SetX(3.0f);
+  textShadow2.offset.SetX(3.0f);
 #endif
-    EXPECT_EQ(textShadow == textShadow2, false);
+  EXPECT_EQ(textShadow == textShadow2, false);
 #ifndef USE_GRAPHIC_TEXT_GINE
-    textShadow2.color_ = Rosen::Drawing::Color::COLOR_RED;
+  textShadow2.color_ = Rosen::Drawing::Color::COLOR_RED;
 #else
-    textShadow2.color = Rosen::Drawing::Color::COLOR_RED;
+  textShadow2.color = Rosen::Drawing::Color::COLOR_RED;
 #endif
-    EXPECT_EQ(textShadow == textShadow2, false);
+  EXPECT_EQ(textShadow == textShadow2, false);
 }
 
-HWTEST_F(OH_Drawing_TextShadowTest, OH_Drawing_TextShadowTest002, TestSize.Level1)
-{
-    OHOS::Rosen::Drawing::Point offset;
-    TextShadow textShadow(Rosen::Drawing::Color::COLOR_BLACK, offset, 0.0);
+HWTEST_F(OH_Drawing_TextShadowTest, OH_Drawing_TextShadowTest002,
+         TestSize.Level1) {
+  OHOS::Rosen::Drawing::Point offset;
+  TextShadow textShadow(Rosen::Drawing::Color::COLOR_BLACK, offset, 0.0);
 #ifndef USE_GRAPHIC_TEXT_GINE
-    EXPECT_EQ(textShadow.hasShadow(), false);
-    textShadow.blurRadius_ = 1.0f;
-    EXPECT_EQ(textShadow.hasShadow(), true);
-    textShadow.offset_.SetY(1.0f);
-    EXPECT_EQ(textShadow.hasShadow(), true);
-    textShadow.offset_.SetX(1.0f);
-    EXPECT_EQ(textShadow.hasShadow(), true);
+  EXPECT_EQ(textShadow.hasShadow(), false);
+  textShadow.blurRadius_ = 1.0f;
+  EXPECT_EQ(textShadow.hasShadow(), true);
+  textShadow.offset_.SetY(1.0f);
+  EXPECT_EQ(textShadow.hasShadow(), true);
+  textShadow.offset_.SetX(1.0f);
+  EXPECT_EQ(textShadow.hasShadow(), true);
 #else
-    EXPECT_EQ(textShadow.HasShadow(), false);
-    textShadow.blurRadius = 1.0f;
-    EXPECT_EQ(textShadow.HasShadow(), true);
-    textShadow.offset.SetY(1.0f);
-    EXPECT_EQ(textShadow.HasShadow(), true);
-    textShadow.offset.SetX(1.0f);
-    EXPECT_EQ(textShadow.HasShadow(), true);
+  EXPECT_EQ(textShadow.HasShadow(), false);
+  textShadow.blurRadius = 1.0f;
+  EXPECT_EQ(textShadow.HasShadow(), true);
+  textShadow.offset.SetY(1.0f);
+  EXPECT_EQ(textShadow.HasShadow(), true);
+  textShadow.offset.SetX(1.0f);
+  EXPECT_EQ(textShadow.HasShadow(), true);
 #endif
 }
 
-
-class OH_Drawing_TextStyleTest : public testing::Test {
-};
+class OH_Drawing_TextStyleTest : public testing::Test {};
 
 /*
  * @tc.name: OH_Drawing_TextStyleTest001
  * @tc.desc: test for TextStyle comparison
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TextStyleTest, OH_Drawing_TextStyleTest001, TestSize.Level1)
-{
-    TextStyle textStyle;
-    TextStyle textStyle2;
+HWTEST_F(OH_Drawing_TextStyleTest, OH_Drawing_TextStyleTest001,
+         TestSize.Level1) {
+  TextStyle textStyle;
+  TextStyle textStyle2;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    EXPECT_EQ(textStyle.equals(textStyle2), true);
+  EXPECT_EQ(textStyle.equals(textStyle2), true);
 #else
-    EXPECT_EQ(textStyle, textStyle2);
+  EXPECT_EQ(textStyle, textStyle2);
 #endif
 }
 
@@ -113,14 +110,14 @@ HWTEST_F(OH_Drawing_TextStyleTest, OH_Drawing_TextStyleTest001, TestSize.Level1)
  * @tc.desc: test for TextStyle font features
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TextStyleTest, OH_Drawing_TextStyleTest002, TestSize.Level1)
-{
-    TextStyle textStyle;
+HWTEST_F(OH_Drawing_TextStyleTest, OH_Drawing_TextStyleTest002,
+         TestSize.Level1) {
+  TextStyle textStyle;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    std::string features = textStyle.fontFeatures_.GetFeatureSettings();
+  std::string features = textStyle.fontFeatures_.GetFeatureSettings();
 #else
-    std::string features = textStyle.fontFeatures.GetFeatureSettings();
+  std::string features = textStyle.fontFeatures.GetFeatureSettings();
 #endif
-    EXPECT_EQ(features.empty(), true);
+  EXPECT_EQ(features.empty(), true);
 }
-}
+} // namespace OHOS

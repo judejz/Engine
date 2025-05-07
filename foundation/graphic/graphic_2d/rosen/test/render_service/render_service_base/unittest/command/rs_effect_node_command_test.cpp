@@ -24,10 +24,10 @@ namespace OHOS {
 namespace Rosen {
 class EffectNodeCommandTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void EffectNodeCommandTest::SetUpTestCase() {}
@@ -40,11 +40,10 @@ void EffectNodeCommandTest::TearDown() {}
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EffectNodeCommandTest, Create, TestSize.Level1)
-{
-    RSContext context;
-    NodeId nodeId = static_cast<NodeId>(0);
-    EffectNodeCommandHelper::Create(context, nodeId);
+HWTEST_F(EffectNodeCommandTest, Create, TestSize.Level1) {
+  RSContext context;
+  NodeId nodeId = static_cast<NodeId>(0);
+  EffectNodeCommandHelper::Create(context, nodeId);
 }
 
 } // namespace Rosen

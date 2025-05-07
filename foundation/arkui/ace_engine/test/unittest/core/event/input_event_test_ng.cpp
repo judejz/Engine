@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
-#include "test/unittest/core/event/event_manager_test_ng.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
+#include "test/unittest/core/event/event_manager_test_ng.h"
+#include "gtest/gtest.h"
 
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/event/event_hub.h"
@@ -38,59 +38,54 @@ const std::string RESULT_SUCCESS_TWO = "sucess2";
 
 class InputEventTestNg : public testing::Test {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+  void SetUp() override;
+  void TearDown() override;
 };
 
-void InputEventTestNg::SetUpTestSuite()
-{
-    GTEST_LOG_(INFO) << "InputEventTestNg SetUpTestCase";
+void InputEventTestNg::SetUpTestSuite() {
+  GTEST_LOG_(INFO) << "InputEventTestNg SetUpTestCase";
 }
 
-void InputEventTestNg::TearDownTestSuite()
-{
-    GTEST_LOG_(INFO) << "InputEventTestNg TearDownTestCase";
+void InputEventTestNg::TearDownTestSuite() {
+  GTEST_LOG_(INFO) << "InputEventTestNg TearDownTestCase";
 }
 
-void InputEventTestNg::SetUp()
-{
-    MockPipelineContext::SetUp();
-}
+void InputEventTestNg::SetUp() { MockPipelineContext::SetUp(); }
 
-void InputEventTestNg::TearDown()
-{
-    MockPipelineContext::TearDown();
-}
+void InputEventTestNg::TearDown() { MockPipelineContext::TearDown(); }
 
 /**
  * @tc.name: InputEventTest001
  * @tc.desc: test InputEvent
  * @tc.type: FUNC
  */
-HWTEST_F(InputEventTestNg, InputEventTest001, TestSize.Level1)
-{
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    eventHub->AttachHost(frameNode);
-    auto inputEventHub = AceType::MakeRefPtr<InputEventHub>(AceType::WeakClaim(AceType::RawPtr(eventHub)));
-    inputEventHub->mouseEventActuator_ =
-        AceType::MakeRefPtr<InputEventActuator>(AceType::WeakClaim(AceType::RawPtr(inputEventHub)));
-    inputEventHub->hoverEventActuator_ =
-        AceType::MakeRefPtr<InputEventActuator>(AceType::WeakClaim(AceType::RawPtr(inputEventHub)));
-    const OnMouseEventFunc onMouse = [](MouseInfo& info) {};
-    OnMouseEventFunc onMouse1 = onMouse;
-    inputEventHub->SetJSFrameNodeOnMouseEvent(std::move(onMouse1));
-    OnMouseEventFunc onMouse2 = onMouse;
-    inputEventHub->SetMouseEvent(std::move(onMouse2));
+HWTEST_F(InputEventTestNg, InputEventTest001, TestSize.Level1) {
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  eventHub->AttachHost(frameNode);
+  auto inputEventHub = AceType::MakeRefPtr<InputEventHub>(
+      AceType::WeakClaim(AceType::RawPtr(eventHub)));
+  inputEventHub->mouseEventActuator_ = AceType::MakeRefPtr<InputEventActuator>(
+      AceType::WeakClaim(AceType::RawPtr(inputEventHub)));
+  inputEventHub->hoverEventActuator_ = AceType::MakeRefPtr<InputEventActuator>(
+      AceType::WeakClaim(AceType::RawPtr(inputEventHub)));
+  const OnMouseEventFunc onMouse = [](MouseInfo &info) {};
+  OnMouseEventFunc onMouse1 = onMouse;
+  inputEventHub->SetJSFrameNodeOnMouseEvent(std::move(onMouse1));
+  OnMouseEventFunc onMouse2 = onMouse;
+  inputEventHub->SetMouseEvent(std::move(onMouse2));
 
-    TouchTestResult Result;
-    auto getEventTargetImpl = eventHub->CreateGetEventTargetImpl();
-    inputEventHub->mouseEventActuator_->OnCollectMouseEvent(COORDINATE_OFFSET, getEventTargetImpl, Result);
-    MouseInfo mouse;
-    inputEventHub->mouseEventActuator_->mouseEventTarget_->onMouseCallback_(mouse);
-    EXPECT_NE(inputEventHub, nullptr);
+  TouchTestResult Result;
+  auto getEventTargetImpl = eventHub->CreateGetEventTargetImpl();
+  inputEventHub->mouseEventActuator_->OnCollectMouseEvent(
+      COORDINATE_OFFSET, getEventTargetImpl, Result);
+  MouseInfo mouse;
+  inputEventHub->mouseEventActuator_->mouseEventTarget_->onMouseCallback_(
+      mouse);
+  EXPECT_NE(inputEventHub, nullptr);
 }
 
 /**
@@ -98,31 +93,34 @@ HWTEST_F(InputEventTestNg, InputEventTest001, TestSize.Level1)
  * @tc.desc: test InputEvent
  * @tc.type: FUNC
  */
-HWTEST_F(InputEventTestNg, InputEventTest002, TestSize.Level1)
-{
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    eventHub->AttachHost(frameNode);
-    auto inputEventHub = AceType::MakeRefPtr<InputEventHub>(AceType::WeakClaim(AceType::RawPtr(eventHub)));
-    inputEventHub->hoverEventActuator_ =
-        AceType::MakeRefPtr<InputEventActuator>(AceType::WeakClaim(AceType::RawPtr(inputEventHub)));
-    OnHoverFunc onHoverEventFunc;
-    OnHoverFunc onHoverEventFunc2;
-    inputEventHub->SetJSFrameNodeOnHoverEvent(std::move(onHoverEventFunc));
-    inputEventHub->SetHoverEvent(std::move(onHoverEventFunc2));
+HWTEST_F(InputEventTestNg, InputEventTest002, TestSize.Level1) {
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  eventHub->AttachHost(frameNode);
+  auto inputEventHub = AceType::MakeRefPtr<InputEventHub>(
+      AceType::WeakClaim(AceType::RawPtr(eventHub)));
+  inputEventHub->hoverEventActuator_ = AceType::MakeRefPtr<InputEventActuator>(
+      AceType::WeakClaim(AceType::RawPtr(inputEventHub)));
+  OnHoverFunc onHoverEventFunc;
+  OnHoverFunc onHoverEventFunc2;
+  inputEventHub->SetJSFrameNodeOnHoverEvent(std::move(onHoverEventFunc));
+  inputEventHub->SetHoverEvent(std::move(onHoverEventFunc2));
 
-    const OnHoverFunc onHover = [](bool, HoverInfo) {};
-    OnHoverFunc onHover1 = onHover;
-    auto onHoverEvent = AceType::MakeRefPtr<InputEvent>(std::move(onHover1));
-    inputEventHub->AddOnHoverEvent(onHoverEvent);
-    inputEventHub->AddOnHoverEvent(nullptr);
+  const OnHoverFunc onHover = [](bool, HoverInfo) {};
+  OnHoverFunc onHover1 = onHover;
+  auto onHoverEvent = AceType::MakeRefPtr<InputEvent>(std::move(onHover1));
+  inputEventHub->AddOnHoverEvent(onHoverEvent);
+  inputEventHub->AddOnHoverEvent(nullptr);
 
-    TouchTestResult hoverResult;
-    auto getEventTargetImpl = eventHub->CreateGetEventTargetImpl();
-    inputEventHub->hoverEventActuator_->OnCollectHoverEvent(COORDINATE_OFFSET, getEventTargetImpl, hoverResult);
-    HoverInfo hover;
-    inputEventHub->hoverEventActuator_->hoverEventTarget_->onHoverEventCallback_(true, hover);
-    EXPECT_NE(inputEventHub, nullptr);
+  TouchTestResult hoverResult;
+  auto getEventTargetImpl = eventHub->CreateGetEventTargetImpl();
+  inputEventHub->hoverEventActuator_->OnCollectHoverEvent(
+      COORDINATE_OFFSET, getEventTargetImpl, hoverResult);
+  HoverInfo hover;
+  inputEventHub->hoverEventActuator_->hoverEventTarget_->onHoverEventCallback_(
+      true, hover);
+  EXPECT_NE(inputEventHub, nullptr);
 }
 
 /**
@@ -130,23 +128,26 @@ HWTEST_F(InputEventTestNg, InputEventTest002, TestSize.Level1)
  * @tc.desc: test InputEvent
  * @tc.type: FUNC
  */
-HWTEST_F(InputEventTestNg, InputEventTest003, TestSize.Level1)
-{
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    eventHub->AttachHost(frameNode);
-    auto inputEventHub = AceType::MakeRefPtr<InputEventHub>(AceType::WeakClaim(AceType::RawPtr(eventHub)));
-    inputEventHub->hoverEventActuator_ =
-        AceType::MakeRefPtr<InputEventActuator>(AceType::WeakClaim(AceType::RawPtr(inputEventHub)));
-    OnHoverFunc onHoverEventFunc;
-    inputEventHub->SetHoverEvent(std::move(onHoverEventFunc));
+HWTEST_F(InputEventTestNg, InputEventTest003, TestSize.Level1) {
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  eventHub->AttachHost(frameNode);
+  auto inputEventHub = AceType::MakeRefPtr<InputEventHub>(
+      AceType::WeakClaim(AceType::RawPtr(eventHub)));
+  inputEventHub->hoverEventActuator_ = AceType::MakeRefPtr<InputEventActuator>(
+      AceType::WeakClaim(AceType::RawPtr(inputEventHub)));
+  OnHoverFunc onHoverEventFunc;
+  inputEventHub->SetHoverEvent(std::move(onHoverEventFunc));
 
-    TouchTestResult hoverResult;
-    auto getEventTargetImpl = eventHub->CreateGetEventTargetImpl();
-    inputEventHub->hoverEventActuator_->OnCollectHoverEvent(COORDINATE_OFFSET, getEventTargetImpl, hoverResult);
-    HoverInfo hover;
-    inputEventHub->hoverEventActuator_->hoverEventTarget_->onHoverEventCallback_(true, hover);
-    EXPECT_NE(inputEventHub, nullptr);
+  TouchTestResult hoverResult;
+  auto getEventTargetImpl = eventHub->CreateGetEventTargetImpl();
+  inputEventHub->hoverEventActuator_->OnCollectHoverEvent(
+      COORDINATE_OFFSET, getEventTargetImpl, hoverResult);
+  HoverInfo hover;
+  inputEventHub->hoverEventActuator_->hoverEventTarget_->onHoverEventCallback_(
+      true, hover);
+  EXPECT_NE(inputEventHub, nullptr);
 }
 
 /**
@@ -154,23 +155,26 @@ HWTEST_F(InputEventTestNg, InputEventTest003, TestSize.Level1)
  * @tc.desc: test InputEvent
  * @tc.type: FUNC
  */
-HWTEST_F(InputEventTestNg, InputEventTest004, TestSize.Level1)
-{
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    eventHub->AttachHost(frameNode);
-    auto inputEventHub = AceType::MakeRefPtr<InputEventHub>(AceType::WeakClaim(AceType::RawPtr(eventHub)));
-    inputEventHub->hoverEventActuator_ =
-        AceType::MakeRefPtr<InputEventActuator>(AceType::WeakClaim(AceType::RawPtr(inputEventHub)));
-    OnHoverFunc onHoverEventFunc;
-    inputEventHub->SetJSFrameNodeOnHoverEvent(std::move(onHoverEventFunc));
+HWTEST_F(InputEventTestNg, InputEventTest004, TestSize.Level1) {
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  eventHub->AttachHost(frameNode);
+  auto inputEventHub = AceType::MakeRefPtr<InputEventHub>(
+      AceType::WeakClaim(AceType::RawPtr(eventHub)));
+  inputEventHub->hoverEventActuator_ = AceType::MakeRefPtr<InputEventActuator>(
+      AceType::WeakClaim(AceType::RawPtr(inputEventHub)));
+  OnHoverFunc onHoverEventFunc;
+  inputEventHub->SetJSFrameNodeOnHoverEvent(std::move(onHoverEventFunc));
 
-    TouchTestResult hoverResult;
-    auto getEventTargetImpl = eventHub->CreateGetEventTargetImpl();
-    inputEventHub->hoverEventActuator_->OnCollectHoverEvent(COORDINATE_OFFSET, getEventTargetImpl, hoverResult);
-    HoverInfo hover;
-    inputEventHub->hoverEventActuator_->hoverEventTarget_->onHoverEventCallback_(true, hover);
-    EXPECT_NE(inputEventHub, nullptr);
+  TouchTestResult hoverResult;
+  auto getEventTargetImpl = eventHub->CreateGetEventTargetImpl();
+  inputEventHub->hoverEventActuator_->OnCollectHoverEvent(
+      COORDINATE_OFFSET, getEventTargetImpl, hoverResult);
+  HoverInfo hover;
+  inputEventHub->hoverEventActuator_->hoverEventTarget_->onHoverEventCallback_(
+      true, hover);
+  EXPECT_NE(inputEventHub, nullptr);
 }
 
 /**
@@ -178,19 +182,21 @@ HWTEST_F(InputEventTestNg, InputEventTest004, TestSize.Level1)
  * @tc.desc: test InputEvent
  * @tc.type: FUNC
  */
-HWTEST_F(InputEventTestNg, InputEventTest005, TestSize.Level1)
-{
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    eventHub->AttachHost(frameNode);
-    auto inputEventHub = AceType::MakeRefPtr<InputEventHub>(AceType::WeakClaim(AceType::RawPtr(eventHub)));
-    inputEventHub->hoverEventActuator_ =
-        AceType::MakeRefPtr<InputEventActuator>(AceType::WeakClaim(AceType::RawPtr(inputEventHub)));
+HWTEST_F(InputEventTestNg, InputEventTest005, TestSize.Level1) {
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  eventHub->AttachHost(frameNode);
+  auto inputEventHub = AceType::MakeRefPtr<InputEventHub>(
+      AceType::WeakClaim(AceType::RawPtr(eventHub)));
+  inputEventHub->hoverEventActuator_ = AceType::MakeRefPtr<InputEventActuator>(
+      AceType::WeakClaim(AceType::RawPtr(inputEventHub)));
 
-    TouchTestResult hoverResult;
-    auto getEventTargetImpl = eventHub->CreateGetEventTargetImpl();
-    inputEventHub->hoverEventActuator_->OnCollectHoverEvent(COORDINATE_OFFSET, getEventTargetImpl, hoverResult);
-    EXPECT_NE(inputEventHub, nullptr);
+  TouchTestResult hoverResult;
+  auto getEventTargetImpl = eventHub->CreateGetEventTargetImpl();
+  inputEventHub->hoverEventActuator_->OnCollectHoverEvent(
+      COORDINATE_OFFSET, getEventTargetImpl, hoverResult);
+  EXPECT_NE(inputEventHub, nullptr);
 }
 
 /**
@@ -198,27 +204,30 @@ HWTEST_F(InputEventTestNg, InputEventTest005, TestSize.Level1)
  * @tc.desc: test InputEvent
  * @tc.type: FUNC
  */
-HWTEST_F(InputEventTestNg, InputEventTest006, TestSize.Level1)
-{
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    eventHub->AttachHost(frameNode);
-    auto inputEventHub = AceType::MakeRefPtr<InputEventHub>(AceType::WeakClaim(AceType::RawPtr(eventHub)));
-    inputEventHub->axisEventActuator_ =
-        AceType::MakeRefPtr<InputEventActuator>(AceType::WeakClaim(AceType::RawPtr(inputEventHub)));
+HWTEST_F(InputEventTestNg, InputEventTest006, TestSize.Level1) {
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  eventHub->AttachHost(frameNode);
+  auto inputEventHub = AceType::MakeRefPtr<InputEventHub>(
+      AceType::WeakClaim(AceType::RawPtr(eventHub)));
+  inputEventHub->axisEventActuator_ = AceType::MakeRefPtr<InputEventActuator>(
+      AceType::WeakClaim(AceType::RawPtr(inputEventHub)));
 
-    OnMouseEventFunc onAxis = [](MouseInfo& info) {};
-    auto onAxisEvent = AceType::MakeRefPtr<InputEvent>(std::move(onAxis));
-    inputEventHub->AddOnAxisEvent(onAxisEvent);
-    inputEventHub->AddOnAxisEvent(nullptr);
-    inputEventHub->axisEventActuator_->userCallback_ = onAxisEvent;
+  OnMouseEventFunc onAxis = [](MouseInfo &info) {};
+  auto onAxisEvent = AceType::MakeRefPtr<InputEvent>(std::move(onAxis));
+  inputEventHub->AddOnAxisEvent(onAxisEvent);
+  inputEventHub->AddOnAxisEvent(nullptr);
+  inputEventHub->axisEventActuator_->userCallback_ = onAxisEvent;
 
-    AxisTestResult Result;
-    auto getEventTargetImpl = eventHub->CreateGetEventTargetImpl();
-    inputEventHub->axisEventActuator_->OnCollectAxisEvent(COORDINATE_OFFSET, getEventTargetImpl, Result);
-    AxisInfo axisInfo;
-    inputEventHub->axisEventActuator_->axisEventTarget_->onAxisCallback_(axisInfo);
-    EXPECT_NE(inputEventHub, nullptr);
+  AxisTestResult Result;
+  auto getEventTargetImpl = eventHub->CreateGetEventTargetImpl();
+  inputEventHub->axisEventActuator_->OnCollectAxisEvent(
+      COORDINATE_OFFSET, getEventTargetImpl, Result);
+  AxisInfo axisInfo;
+  inputEventHub->axisEventActuator_->axisEventTarget_->onAxisCallback_(
+      axisInfo);
+  EXPECT_NE(inputEventHub, nullptr);
 }
 
 /**
@@ -226,25 +235,28 @@ HWTEST_F(InputEventTestNg, InputEventTest006, TestSize.Level1)
  * @tc.desc: test InputEvent
  * @tc.type: FUNC
  */
-HWTEST_F(InputEventTestNg, InputEventTest007, TestSize.Level1)
-{
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    eventHub->AttachHost(frameNode);
-    auto inputEventHub = AceType::MakeRefPtr<InputEventHub>(AceType::WeakClaim(AceType::RawPtr(eventHub)));
-    inputEventHub->axisEventActuator_ =
-        AceType::MakeRefPtr<InputEventActuator>(AceType::WeakClaim(AceType::RawPtr(inputEventHub)));
+HWTEST_F(InputEventTestNg, InputEventTest007, TestSize.Level1) {
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  eventHub->AttachHost(frameNode);
+  auto inputEventHub = AceType::MakeRefPtr<InputEventHub>(
+      AceType::WeakClaim(AceType::RawPtr(eventHub)));
+  inputEventHub->axisEventActuator_ = AceType::MakeRefPtr<InputEventActuator>(
+      AceType::WeakClaim(AceType::RawPtr(inputEventHub)));
 
-    OnMouseEventFunc onAxis = [](MouseInfo& info) {};
-    auto onAxisEvent = AceType::MakeRefPtr<InputEvent>(std::move(onAxis));
-    inputEventHub->axisEventActuator_->userCallback_ = onAxisEvent;
+  OnMouseEventFunc onAxis = [](MouseInfo &info) {};
+  auto onAxisEvent = AceType::MakeRefPtr<InputEvent>(std::move(onAxis));
+  inputEventHub->axisEventActuator_->userCallback_ = onAxisEvent;
 
-    AxisTestResult Result;
-    auto getEventTargetImpl = eventHub->CreateGetEventTargetImpl();
-    inputEventHub->axisEventActuator_->OnCollectAxisEvent(COORDINATE_OFFSET, getEventTargetImpl, Result);
-    AxisInfo axisInfo;
-    inputEventHub->axisEventActuator_->axisEventTarget_->onAxisCallback_(axisInfo);
-    EXPECT_NE(inputEventHub, nullptr);
+  AxisTestResult Result;
+  auto getEventTargetImpl = eventHub->CreateGetEventTargetImpl();
+  inputEventHub->axisEventActuator_->OnCollectAxisEvent(
+      COORDINATE_OFFSET, getEventTargetImpl, Result);
+  AxisInfo axisInfo;
+  inputEventHub->axisEventActuator_->axisEventTarget_->onAxisCallback_(
+      axisInfo);
+  EXPECT_NE(inputEventHub, nullptr);
 }
 
 /**
@@ -252,26 +264,29 @@ HWTEST_F(InputEventTestNg, InputEventTest007, TestSize.Level1)
  * @tc.desc: test InputEvent
  * @tc.type: FUNC
  */
-HWTEST_F(InputEventTestNg, InputEventTest008, TestSize.Level1)
-{
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    eventHub->AttachHost(frameNode);
-    auto inputEventHub = AceType::MakeRefPtr<InputEventHub>(AceType::WeakClaim(AceType::RawPtr(eventHub)));
-    inputEventHub->axisEventActuator_ =
-        AceType::MakeRefPtr<InputEventActuator>(AceType::WeakClaim(AceType::RawPtr(inputEventHub)));
+HWTEST_F(InputEventTestNg, InputEventTest008, TestSize.Level1) {
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  eventHub->AttachHost(frameNode);
+  auto inputEventHub = AceType::MakeRefPtr<InputEventHub>(
+      AceType::WeakClaim(AceType::RawPtr(eventHub)));
+  inputEventHub->axisEventActuator_ = AceType::MakeRefPtr<InputEventActuator>(
+      AceType::WeakClaim(AceType::RawPtr(inputEventHub)));
 
-    OnMouseEventFunc onAxis = [](MouseInfo& info) {};
-    auto onAxisEvent = AceType::MakeRefPtr<InputEvent>(std::move(onAxis));
-    inputEventHub->AddOnAxisEvent(onAxisEvent);
-    inputEventHub->AddOnAxisEvent(nullptr);
+  OnMouseEventFunc onAxis = [](MouseInfo &info) {};
+  auto onAxisEvent = AceType::MakeRefPtr<InputEvent>(std::move(onAxis));
+  inputEventHub->AddOnAxisEvent(onAxisEvent);
+  inputEventHub->AddOnAxisEvent(nullptr);
 
-    AxisTestResult Result;
-    auto getEventTargetImpl = eventHub->CreateGetEventTargetImpl();
-    inputEventHub->axisEventActuator_->OnCollectAxisEvent(COORDINATE_OFFSET, getEventTargetImpl, Result);
-    AxisInfo axisInfo;
-    inputEventHub->axisEventActuator_->axisEventTarget_->onAxisCallback_(axisInfo);
-    EXPECT_NE(inputEventHub, nullptr);
+  AxisTestResult Result;
+  auto getEventTargetImpl = eventHub->CreateGetEventTargetImpl();
+  inputEventHub->axisEventActuator_->OnCollectAxisEvent(
+      COORDINATE_OFFSET, getEventTargetImpl, Result);
+  AxisInfo axisInfo;
+  inputEventHub->axisEventActuator_->axisEventTarget_->onAxisCallback_(
+      axisInfo);
+  EXPECT_NE(inputEventHub, nullptr);
 }
 
 /**
@@ -279,18 +294,20 @@ HWTEST_F(InputEventTestNg, InputEventTest008, TestSize.Level1)
  * @tc.desc: test InputEvent
  * @tc.type: FUNC
  */
-HWTEST_F(InputEventTestNg, InputEventTest009, TestSize.Level1)
-{
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto frameNode = AceType::MakeRefPtr<FrameNode>(V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    eventHub->AttachHost(frameNode);
-    auto inputEventHub = AceType::MakeRefPtr<InputEventHub>(AceType::WeakClaim(AceType::RawPtr(eventHub)));
-    inputEventHub->axisEventActuator_ =
-        AceType::MakeRefPtr<InputEventActuator>(AceType::WeakClaim(AceType::RawPtr(inputEventHub)));
+HWTEST_F(InputEventTestNg, InputEventTest009, TestSize.Level1) {
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto frameNode = AceType::MakeRefPtr<FrameNode>(
+      V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  eventHub->AttachHost(frameNode);
+  auto inputEventHub = AceType::MakeRefPtr<InputEventHub>(
+      AceType::WeakClaim(AceType::RawPtr(eventHub)));
+  inputEventHub->axisEventActuator_ = AceType::MakeRefPtr<InputEventActuator>(
+      AceType::WeakClaim(AceType::RawPtr(inputEventHub)));
 
-    AxisTestResult Result;
-    auto getEventTargetImpl = eventHub->CreateGetEventTargetImpl();
-    inputEventHub->axisEventActuator_->OnCollectAxisEvent(COORDINATE_OFFSET, getEventTargetImpl, Result);
-    EXPECT_NE(inputEventHub, nullptr);
+  AxisTestResult Result;
+  auto getEventTargetImpl = eventHub->CreateGetEventTargetImpl();
+  inputEventHub->axisEventActuator_->OnCollectAxisEvent(
+      COORDINATE_OFFSET, getEventTargetImpl, Result);
+  EXPECT_NE(inputEventHub, nullptr);
 }
 } // namespace OHOS::Ace::NG

@@ -14,43 +14,42 @@
  */
 #include "test/mock/core/common/mock_data_detector_mgr.h"
 namespace OHOS::Ace {
-DataDetectorMgr& DataDetectorMgr::GetInstance()
-{
-    static DataDetectorMgr instance;
-    return instance;
+DataDetectorMgr &DataDetectorMgr::GetInstance() {
+  static DataDetectorMgr instance;
+  return instance;
 }
 
 DataDetectorMgr::DataDetectorMgr() {}
 
-bool DataDetectorMgr::IsDataDetectorSupported()
-{
-    return false;
-}
+bool DataDetectorMgr::IsDataDetectorSupported() { return false; }
 
-void DataDetectorMgr::GetAIEntityMenu(TextDataDetectResult& textDataDetectResult) {}
+void DataDetectorMgr::GetAIEntityMenu(
+    TextDataDetectResult &textDataDetectResult) {}
 
-void DataDetectorMgr::DataDetect(const TextDataDetectInfo& info, const TextDetectResultFunc& func) {}
+void DataDetectorMgr::DataDetect(const TextDataDetectInfo &info,
+                                 const TextDetectResultFunc &func) {}
 
 void DataDetectorMgr::AdjustCursorPosition(
-    int32_t& caretPos, const std::string& content, TimeStamp& lastAiPosTimeStamp, const TimeStamp& lastClickTimeStamp)
-{
-    caretPos = GetCursorPosition(content, caretPos);
+    int32_t &caretPos, const std::string &content,
+    TimeStamp &lastAiPosTimeStamp, const TimeStamp &lastClickTimeStamp) {
+  caretPos = GetCursorPosition(content, caretPos);
 }
 
-void DataDetectorMgr::AdjustWordSelection(int32_t& caretPos, const std::string& content, int32_t& start, int32_t& end)
-{
-    auto ret = GetWordSelection(content, caretPos);
-    start = ret[0];
-    end = ret[1];
+void DataDetectorMgr::AdjustWordSelection(int32_t &caretPos,
+                                          const std::string &content,
+                                          int32_t &start, int32_t &end) {
+  auto ret = GetWordSelection(content, caretPos);
+  start = ret[0];
+  end = ret[1];
 }
 
-std::vector<int8_t> DataDetectorMgr::GetWordSelection(const std::string& text, int8_t offset)
-{
-    return std::vector<int8_t> { -1, -1 };
+std::vector<int8_t> DataDetectorMgr::GetWordSelection(const std::string &text,
+                                                      int8_t offset) {
+  return std::vector<int8_t>{-1, -1};
 }
 
-int8_t DataDetectorMgr::GetCursorPosition(const std::string& text, int8_t offset)
-{
-    return -1;
+int8_t DataDetectorMgr::GetCursorPosition(const std::string &text,
+                                          int8_t offset) {
+  return -1;
 }
 } // namespace OHOS::Ace

@@ -26,39 +26,37 @@
 namespace OHOS::Ace::NG {
 
 class RectPattern : public ShapePattern {
-    DECLARE_ACE_TYPE(RectPattern, ShapePattern);
+  DECLARE_ACE_TYPE(RectPattern, ShapePattern);
 
 public:
-    RectPattern() = default;
-    ~RectPattern() override = default;
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        if (!shapeOverlayModifier_) {
-            shapeOverlayModifier_ = MakeRefPtr<ShapeOverlayModifier>();
-        }
-        return MakeRefPtr<RectPaintMethod>(GetAncestorPaintProperty(), shapeOverlayModifier_);
+  RectPattern() = default;
+  ~RectPattern() override = default;
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    if (!shapeOverlayModifier_) {
+      shapeOverlayModifier_ = MakeRefPtr<ShapeOverlayModifier>();
     }
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<RectPaintProperty>();
-    }
+    return MakeRefPtr<RectPaintMethod>(GetAncestorPaintProperty(),
+                                       shapeOverlayModifier_);
+  }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<RectPaintProperty>();
+  }
 
-    void OnPixelRoundFinish(const SizeF& pixelGridRoundSize) override
-    {
-        auto host = GetHost();
-        CHECK_NULL_VOID(host);
-        auto geometryNode = host->GetGeometryNode();
-        CHECK_NULL_VOID(geometryNode);
-        auto pixelRoundContentOffset = geometryNode->GetPixelRoundContentOffset();
-        auto pixelRoundContentSize = geometryNode->GetPixelRoundContentSize();
-        auto rectPaintProperty = host->GetPaintProperty<RectPaintProperty>();
-        CHECK_NULL_VOID(rectPaintProperty);
-        rectPaintProperty->SetContentOffset(pixelRoundContentOffset);
-        rectPaintProperty->SetContentSize(pixelRoundContentSize);
-    }
+  void OnPixelRoundFinish(const SizeF &pixelGridRoundSize) override {
+    auto host = GetHost();
+    CHECK_NULL_VOID(host);
+    auto geometryNode = host->GetGeometryNode();
+    CHECK_NULL_VOID(geometryNode);
+    auto pixelRoundContentOffset = geometryNode->GetPixelRoundContentOffset();
+    auto pixelRoundContentSize = geometryNode->GetPixelRoundContentSize();
+    auto rectPaintProperty = host->GetPaintProperty<RectPaintProperty>();
+    CHECK_NULL_VOID(rectPaintProperty);
+    rectPaintProperty->SetContentOffset(pixelRoundContentOffset);
+    rectPaintProperty->SetContentSize(pixelRoundContentSize);
+  }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(RectPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(RectPattern);
 };
 
 } // namespace OHOS::Ace::NG

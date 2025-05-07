@@ -24,60 +24,60 @@ TestNotifyCallback::TestNotifyCallback() {}
 
 TestNotifyCallback::~TestNotifyCallback() {}
 
-int32_t TestNotifyCallback::OnInterfaceAddressUpdated(const std::string &, const std::string &, int, int)
-{
-    NETNATIVE_LOGI("Begin to TestNotifyCallback::OnInterfaceAddressUpdated");
+int32_t TestNotifyCallback::OnInterfaceAddressUpdated(const std::string &,
+                                                      const std::string &, int,
+                                                      int) {
+  NETNATIVE_LOGI("Begin to TestNotifyCallback::OnInterfaceAddressUpdated");
 
-    return 0;
+  return 0;
 }
 
-int32_t TestNotifyCallback::OnInterfaceAddressRemoved(const std::string &, const std::string &, int, int)
-{
-    NETNATIVE_LOGI("Begin to TestNotifyCallback::OnInterfaceAddressRemoved");
+int32_t TestNotifyCallback::OnInterfaceAddressRemoved(const std::string &,
+                                                      const std::string &, int,
+                                                      int) {
+  NETNATIVE_LOGI("Begin to TestNotifyCallback::OnInterfaceAddressRemoved");
 
-    return 0;
+  return 0;
 }
 
-int32_t TestNotifyCallback::OnInterfaceAdded(const std::string &)
-{
-    NETNATIVE_LOGI("Begin to TestNotifyCallback::OnInterfaceAdded");
+int32_t TestNotifyCallback::OnInterfaceAdded(const std::string &) {
+  NETNATIVE_LOGI("Begin to TestNotifyCallback::OnInterfaceAdded");
 
-    return 0;
+  return 0;
 }
 
-int32_t TestNotifyCallback::OnInterfaceRemoved(const std::string &)
-{
-    NETNATIVE_LOGI("Begin to TestNotifyCallback::OnInterfaceRemoved");
+int32_t TestNotifyCallback::OnInterfaceRemoved(const std::string &) {
+  NETNATIVE_LOGI("Begin to TestNotifyCallback::OnInterfaceRemoved");
 
-    return 0;
+  return 0;
 }
 
-int32_t TestNotifyCallback::OnInterfaceChanged(const std::string &, bool)
-{
-    NETNATIVE_LOGI("Begin to TestNotifyCallback::OnInterfaceChanged");
+int32_t TestNotifyCallback::OnInterfaceChanged(const std::string &, bool) {
+  NETNATIVE_LOGI("Begin to TestNotifyCallback::OnInterfaceChanged");
 
-    return 0;
+  return 0;
 }
 
-int32_t TestNotifyCallback::OnInterfaceLinkStateChanged(const std::string &, bool)
-{
-    NETNATIVE_LOGI("Begin to TestNotifyCallback::OnInterfaceLinkStateChanged");
+int32_t TestNotifyCallback::OnInterfaceLinkStateChanged(const std::string &,
+                                                        bool) {
+  NETNATIVE_LOGI("Begin to TestNotifyCallback::OnInterfaceLinkStateChanged");
 
-    return 0;
+  return 0;
 }
 
-int32_t TestNotifyCallback::OnRouteChanged(bool, const std::string &, const std::string &, const std::string &)
-{
-    NETNATIVE_LOGI("Begin to TestNotifyCallback::OnRouteChanged");
+int32_t TestNotifyCallback::OnRouteChanged(bool, const std::string &,
+                                           const std::string &,
+                                           const std::string &) {
+  NETNATIVE_LOGI("Begin to TestNotifyCallback::OnRouteChanged");
 
-    return 0;
+  return 0;
 }
 
-int32_t TestNotifyCallback::OnDhcpSuccess(sptr<OHOS::NetsysNative::DhcpResultParcel> &dhcpResult)
-{
-    NETNATIVE_LOGI("Begin to TestNotifyCallback::OnDhcpSuccess");
+int32_t TestNotifyCallback::OnDhcpSuccess(
+    sptr<OHOS::NetsysNative::DhcpResultParcel> &dhcpResult) {
+  NETNATIVE_LOGI("Begin to TestNotifyCallback::OnDhcpSuccess");
 
-    return 0;
+  return 0;
 }
 } // namespace NetsysNative
 } // namespace OHOS

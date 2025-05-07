@@ -19,12 +19,11 @@
 #include "core/components_ng/pattern/menu/menu_item_group/menu_item_group_pattern.h"
 
 namespace OHOS::Ace::NG {
-std::string MenuItemGroupAccessibilityProperty::GetText() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, "");
-    auto menuItemGroupPattern = frameNode->GetPattern<MenuItemGroupPattern>();
-    CHECK_NULL_RETURN(menuItemGroupPattern, "");
-    return menuItemGroupPattern->GetHeaderContent();
+std::string MenuItemGroupAccessibilityProperty::GetText() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, "");
+  auto menuItemGroupPattern = frameNode->GetPattern<MenuItemGroupPattern>();
+  CHECK_NULL_RETURN(menuItemGroupPattern, "");
+  return menuItemGroupPattern->GetHeaderContent();
 }
 } // namespace OHOS::Ace::NG

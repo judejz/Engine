@@ -23,10 +23,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSVBlankIdleCorrectorTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSVBlankIdleCorrectorTest::SetUpTestCase() {}
@@ -40,13 +40,12 @@ void RSVBlankIdleCorrectorTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSVBlankIdleCorrectorTest, SetScreenVBlankIdle001, TestSize.Level1)
-{
-    auto rsVBlankIdleCorrector = std::make_shared<RSVBlankIdleCorrector>();
-    ASSERT_NE(nullptr, rsVBlankIdleCorrector);
-    // device id is 0
-    rsVBlankIdleCorrector->SetScreenVBlankIdle(0);
-    sleep(1); // wait 1s for processing data
-    rsVBlankIdleCorrector = nullptr;
+HWTEST_F(RSVBlankIdleCorrectorTest, SetScreenVBlankIdle001, TestSize.Level1) {
+  auto rsVBlankIdleCorrector = std::make_shared<RSVBlankIdleCorrector>();
+  ASSERT_NE(nullptr, rsVBlankIdleCorrector);
+  // device id is 0
+  rsVBlankIdleCorrector->SetScreenVBlankIdle(0);
+  sleep(1); // wait 1s for processing data
+  rsVBlankIdleCorrector = nullptr;
 }
 } // namespace OHOS::Rosen

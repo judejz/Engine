@@ -31,19 +31,19 @@
 namespace OHOS::Ace {
 class ACE_EXPORT SymbolSpanModel {
 public:
-    static SymbolSpanModel* GetInstance();
-    virtual ~SymbolSpanModel() = default;
+  static SymbolSpanModel *GetInstance();
+  virtual ~SymbolSpanModel() = default;
 
-    virtual void Create(const uint32_t& unicode) = 0;
-    virtual void SetFontSize(const Dimension& value) = 0;
-    virtual void SetFontWeight(FontWeight value) = 0;
-    virtual void SetFontColor(std::vector<Color>& symbolColor) = 0;
-    virtual void SetSymbolRenderingStrategy(const uint32_t renderingStrategy) = 0;
-    virtual void SetSymbolEffect(const uint32_t effectStrategy) = 0;
+  virtual void Create(const uint32_t &unicode) = 0;
+  virtual void SetFontSize(const Dimension &value) = 0;
+  virtual void SetFontWeight(FontWeight value) = 0;
+  virtual void SetFontColor(std::vector<Color> &symbolColor) = 0;
+  virtual void SetSymbolRenderingStrategy(const uint32_t renderingStrategy) = 0;
+  virtual void SetSymbolEffect(const uint32_t effectStrategy) = 0;
 
 private:
-    static std::unique_ptr<SymbolSpanModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<SymbolSpanModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

@@ -26,37 +26,34 @@ namespace OHOS::Ace::NG {
 class PipelineContext;
 
 class ACE_EXPORT IndexerLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(IndexerLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(IndexerLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    IndexerLayoutAlgorithm(int32_t itemCount_) : itemCount_(itemCount_) {}
+  IndexerLayoutAlgorithm(int32_t itemCount_) : itemCount_(itemCount_) {}
 
-    float GetItemHeight() const
-    {
-        return itemHeight_;
-    }
+  float GetItemHeight() const { return itemHeight_; }
 
-    float GetMaxContentHeight() const
-    {
-        return maxContentHeight_;
-    }
+  float GetMaxContentHeight() const { return maxContentHeight_; }
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    void InitializeIndexer(LayoutWrapper* layoutWrapper);
-    OffsetT<Dimension> GetPositionOfPopupNode(const RefPtr<IndexerLayoutProperty>& layoutProperty, float indexerWidth);
-    bool IsPopupAtLeft(const RefPtr<IndexerLayoutProperty>& layoutProperty, NG::AlignStyle alignment) const;
-    float GetMaxItemWidth(LayoutWrapper* layoutWrapper);
-    void MeasurePopup(LayoutWrapper* layoutWrapper, uint32_t childCount);
-    uint32_t popupSize_ = 0;
-    int32_t itemCount_ = 0;
-    float itemSize_ = 0.0f;
-    float itemWidth_ = 0.0f;
-    float itemHeight_ = 0.0f;
-    float maxContentHeight_ = 0.0f;
+  void InitializeIndexer(LayoutWrapper *layoutWrapper);
+  OffsetT<Dimension>
+  GetPositionOfPopupNode(const RefPtr<IndexerLayoutProperty> &layoutProperty,
+                         float indexerWidth);
+  bool IsPopupAtLeft(const RefPtr<IndexerLayoutProperty> &layoutProperty,
+                     NG::AlignStyle alignment) const;
+  float GetMaxItemWidth(LayoutWrapper *layoutWrapper);
+  void MeasurePopup(LayoutWrapper *layoutWrapper, uint32_t childCount);
+  uint32_t popupSize_ = 0;
+  int32_t itemCount_ = 0;
+  float itemSize_ = 0.0f;
+  float itemWidth_ = 0.0f;
+  float itemHeight_ = 0.0f;
+  float maxContentHeight_ = 0.0f;
 };
 } // namespace OHOS::Ace::NG
 

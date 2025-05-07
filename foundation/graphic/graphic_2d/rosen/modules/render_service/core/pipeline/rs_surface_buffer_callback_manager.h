@@ -32,37 +32,46 @@ class RSISurfaceBufferCallback;
 
 class RSSurfaceBufferCallbackManager {
 public:
-    void RegisterSurfaceBufferCallback(pid_t pid, uint64_t uid,
-        sptr<RSISurfaceBufferCallback> callback);
-    void UnregisterSurfaceBufferCallback(pid_t pid);
-    void UnregisterSurfaceBufferCallback(pid_t pid, uint64_t uid);
+  void RegisterSurfaceBufferCallback(pid_t pid, uint64_t uid,
+                                     sptr<RSISurfaceBufferCallback> callback);
+  void UnregisterSurfaceBufferCallback(pid_t pid);
+  void UnregisterSurfaceBufferCallback(pid_t pid, uint64_t uid);
 
-    std::function<void(pid_t, uint64_t, uint32_t)> GetSurfaceBufferOpItemCallback() const;
+  std::function<void(pid_t, uint64_t, uint32_t)>
+  GetSurfaceBufferOpItemCallback() const;
 
-    static RSSurfaceBufferCallbackManager& Instance();
+  static RSSurfaceBufferCallbackManager &Instance();
+
 private:
-    RSSurfaceBufferCallbackManager() = default;
-    ~RSSurfaceBufferCallbackManager() noexcept = default;
+  RSSurfaceBufferCallbackManager() = default;
+  ~RSSurfaceBufferCallbackManager() noexcept = default;
 
-    RSSurfaceBufferCallbackManager(const RSSurfaceBufferCallbackManager&) = delete;
-    RSSurfaceBufferCallbackManager(RSSurfaceBufferCallbackManager&&) = delete;
-    RSSurfaceBufferCallbackManager& operator=(const RSSurfaceBufferCallbackManager&) = delete;
-    RSSurfaceBufferCallbackManager& operator=(RSSurfaceBufferCallbackManager&&) = delete;
+  RSSurfaceBufferCallbackManager(const RSSurfaceBufferCallbackManager &) =
+      delete;
+  RSSurfaceBufferCallbackManager(RSSurfaceBufferCallbackManager &&) = delete;
+  RSSurfaceBufferCallbackManager &
+  operator=(const RSSurfaceBufferCallbackManager &) = delete;
+  RSSurfaceBufferCallbackManager &
+  operator=(RSSurfaceBufferCallbackManager &&) = delete;
 
-    sptr<RSISurfaceBufferCallback> GetSurfaceBufferCallback(pid_t pid, uint64_t uid) const;
-    size_t GetSurfaceBufferCallbackSize() const;
-    
-    void EnqueueSurfaceBufferId(pid_t pid, uint64_t uid, uint32_t surfaceBufferId);
-    void OnSurfaceBufferOpItemDestruct(pid_t pid, uint64_t uid, uint32_t surfaceBufferId);
-    void RunSurfaceBufferCallback();
+  sptr<RSISurfaceBufferCallback> GetSurfaceBufferCallback(pid_t pid,
+                                                          uint64_t uid) const;
+  size_t GetSurfaceBufferCallbackSize() const;
 
-    std::map<std::pair<pid_t, uint64_t>, sptr<RSISurfaceBufferCallback>>
-        surfaceBufferCallbacks_;
-    std::map<std::pair<pid_t, uint64_t>, std::vector<uint32_t>> stagingSurfaceBufferIds_;
-    mutable std::shared_mutex registerSurfaceBufferCallbackMutex_;
-    std::mutex surfaceBufferOpItemMutex_;
+  void EnqueueSurfaceBufferId(pid_t pid, uint64_t uid,
+                              uint32_t surfaceBufferId);
+  void OnSurfaceBufferOpItemDestruct(pid_t pid, uint64_t uid,
+                                     uint32_t surfaceBufferId);
+  void RunSurfaceBufferCallback();
 
-    friend class RSDrawFrame;
+  std::map<std::pair<pid_t, uint64_t>, sptr<RSISurfaceBufferCallback>>
+      surfaceBufferCallbacks_;
+  std::map<std::pair<pid_t, uint64_t>, std::vector<uint32_t>>
+      stagingSurfaceBufferIds_;
+  mutable std::shared_mutex registerSurfaceBufferCallbackMutex_;
+  std::mutex surfaceBufferOpItemMutex_;
+
+  friend class RSDrawFrame;
 };
 } // namespace Rosen
 } // namespace OHOS

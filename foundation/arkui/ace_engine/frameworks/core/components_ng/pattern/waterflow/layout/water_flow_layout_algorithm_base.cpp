@@ -19,114 +19,118 @@
 
 namespace OHOS::Ace::NG {
 std::list<int32_t> WaterFlowLayoutBase::LayoutCachedItem(
-    LayoutWrapper* layoutWrapper, const RefPtr<WaterFlowLayoutInfoBase>& info, int32_t cacheCount)
-{
-    std::list<int32_t> predictBuildList;
-    auto currIndex = info->NodeIdx(info->endIndex_ + 1);
-    auto totalCount = layoutWrapper->GetTotalChildCount();
-    for (int32_t i = 0; i < cacheCount && currIndex + i < totalCount; ++i) {
-        int32_t index = currIndex + i;
-        auto wrapper = layoutWrapper->GetChildByIndex(index, true);
-        if (!wrapper) {
-            predictBuildList.emplace_back(index);
-            continue;
-        }
-        wrapper->SetActive(false);
+    LayoutWrapper *layoutWrapper, const RefPtr<WaterFlowLayoutInfoBase> &info,
+    int32_t cacheCount) {
+  std::list<int32_t> predictBuildList;
+  auto currIndex = info->NodeIdx(info->endIndex_ + 1);
+  auto totalCount = layoutWrapper->GetTotalChildCount();
+  for (int32_t i = 0; i < cacheCount && currIndex + i < totalCount; ++i) {
+    int32_t index = currIndex + i;
+    auto wrapper = layoutWrapper->GetChildByIndex(index, true);
+    if (!wrapper) {
+      predictBuildList.emplace_back(index);
+      continue;
     }
-
-    currIndex = info->NodeIdx(info->FirstIdx() - 1);
-    for (int32_t i = 0; i < cacheCount && currIndex - i >= info->NodeIdx(0); ++i) {
-        int32_t index = currIndex - i;
-        auto wrapper = layoutWrapper->GetChildByIndex(index, true);
-        if (!wrapper) {
-            predictBuildList.emplace_back(index);
-            continue;
-        }
-        wrapper->SetActive(false);
-    }
-    return predictBuildList;
-}
-
-void WaterFlowLayoutBase::PreBuildItems(LayoutWrapper* layoutWrapper, const RefPtr<WaterFlowLayoutInfoBase>& info,
-    const LayoutConstraintF& constraint, int32_t cachedCount)
-{
-    if (cachedCount > 0) {
-        auto items = LayoutCachedItem(layoutWrapper, info, cachedCount);
-        if (!items.empty()) {
-            PostIdleTask(layoutWrapper->GetHostNode(), { items, constraint });
-        } else {
-            auto host = layoutWrapper->GetHostNode();
-            CHECK_NULL_VOID(host);
-            auto pattern = host->GetPattern<WaterFlowPattern>();
-            CHECK_NULL_VOID(pattern);
-            pattern->SetPredictLayoutParam(std::nullopt);
-        }
-    }
-}
-
-bool WaterFlowLayoutBase::PredictBuildItem(RefPtr<LayoutWrapper> wrapper, const LayoutConstraintF& constraint)
-{
-    CHECK_NULL_RETURN(wrapper, false);
     wrapper->SetActive(false);
+  }
 
-    auto frameNode = wrapper->GetHostNode();
-    CHECK_NULL_RETURN(frameNode, false);
-    frameNode->GetGeometryNode()->SetParentLayoutConstraint(constraint);
-    FrameNode::ProcessOffscreenNode(frameNode);
-    return true;
+  currIndex = info->NodeIdx(info->FirstIdx() - 1);
+  for (int32_t i = 0; i < cacheCount && currIndex - i >= info->NodeIdx(0);
+       ++i) {
+    int32_t index = currIndex - i;
+    auto wrapper = layoutWrapper->GetChildByIndex(index, true);
+    if (!wrapper) {
+      predictBuildList.emplace_back(index);
+      continue;
+    }
+    wrapper->SetActive(false);
+  }
+  return predictBuildList;
 }
 
-void WaterFlowLayoutBase::PostIdleTask(RefPtr<FrameNode> frameNode, const PredictLayoutParam& param)
-{
+void WaterFlowLayoutBase::PreBuildItems(
+    LayoutWrapper *layoutWrapper, const RefPtr<WaterFlowLayoutInfoBase> &info,
+    const LayoutConstraintF &constraint, int32_t cachedCount) {
+  if (cachedCount > 0) {
+    auto items = LayoutCachedItem(layoutWrapper, info, cachedCount);
+    if (!items.empty()) {
+      PostIdleTask(layoutWrapper->GetHostNode(), {items, constraint});
+    } else {
+      auto host = layoutWrapper->GetHostNode();
+      CHECK_NULL_VOID(host);
+      auto pattern = host->GetPattern<WaterFlowPattern>();
+      CHECK_NULL_VOID(pattern);
+      pattern->SetPredictLayoutParam(std::nullopt);
+    }
+  }
+}
+
+bool WaterFlowLayoutBase::PredictBuildItem(
+    RefPtr<LayoutWrapper> wrapper, const LayoutConstraintF &constraint) {
+  CHECK_NULL_RETURN(wrapper, false);
+  wrapper->SetActive(false);
+
+  auto frameNode = wrapper->GetHostNode();
+  CHECK_NULL_RETURN(frameNode, false);
+  frameNode->GetGeometryNode()->SetParentLayoutConstraint(constraint);
+  FrameNode::ProcessOffscreenNode(frameNode);
+  return true;
+}
+
+void WaterFlowLayoutBase::PostIdleTask(RefPtr<FrameNode> frameNode,
+                                       const PredictLayoutParam &param) {
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<WaterFlowPattern>();
+  CHECK_NULL_VOID(pattern);
+  if (pattern->GetPredictLayoutParam()) {
+    pattern->SetPredictLayoutParam(param);
+    return;
+  }
+  pattern->SetPredictLayoutParam(param);
+  auto *context = frameNode->GetContext();
+  CHECK_NULL_VOID(context);
+  context->AddPredictTask([weak = WeakClaim(RawPtr(frameNode))](
+                              int64_t deadline, bool canUseLongPredictTask) {
+    ACE_SCOPED_TRACE("WaterFlow predict");
+    auto frameNode = weak.Upgrade();
     CHECK_NULL_VOID(frameNode);
     auto pattern = frameNode->GetPattern<WaterFlowPattern>();
     CHECK_NULL_VOID(pattern);
-    if (pattern->GetPredictLayoutParam()) {
-        pattern->SetPredictLayoutParam(param);
-        return;
+    if (!pattern->GetPredictLayoutParam().has_value()) {
+      return;
     }
-    pattern->SetPredictLayoutParam(param);
-    auto* context = frameNode->GetContext();
-    CHECK_NULL_VOID(context);
-    context->AddPredictTask([weak = WeakClaim(RawPtr(frameNode))](int64_t deadline, bool canUseLongPredictTask) {
-        ACE_SCOPED_TRACE("WaterFlow predict");
-        auto frameNode = weak.Upgrade();
-        CHECK_NULL_VOID(frameNode);
-        auto pattern = frameNode->GetPattern<WaterFlowPattern>();
-        CHECK_NULL_VOID(pattern);
-        if (!pattern->GetPredictLayoutParam().has_value()) {
-            return;
-        }
-        bool needMarkDirty = false;
-        auto param = pattern->GetPredictLayoutParam().value();
-        for (auto it = param.items.begin(); it != param.items.end();) {
-            if (GetSysTimestamp() > deadline) {
-                break;
-            }
-            auto wrapper = frameNode->GetOrCreateChildByIndex(*it, false, true);
-            if (wrapper && wrapper->GetHostNode() && !wrapper->GetHostNode()->RenderCustomChild(deadline)) {
-                break;
-            }
-            needMarkDirty = PredictBuildItem(wrapper, param.layoutConstraint) || needMarkDirty;
-            param.items.erase(it++);
-        }
-        if (needMarkDirty) {
-            frameNode->MarkDirtyNode(PROPERTY_UPDATE_LAYOUT);
-        }
-        pattern->SetPredictLayoutParam(std::nullopt);
-        if (!param.items.empty()) {
-            WaterFlowLayoutBase::PostIdleTask(frameNode, param);
-            pattern->SetPredictLayoutParam(param);
-        }
-    });
+    bool needMarkDirty = false;
+    auto param = pattern->GetPredictLayoutParam().value();
+    for (auto it = param.items.begin(); it != param.items.end();) {
+      if (GetSysTimestamp() > deadline) {
+        break;
+      }
+      auto wrapper = frameNode->GetOrCreateChildByIndex(*it, false, true);
+      if (wrapper && wrapper->GetHostNode() &&
+          !wrapper->GetHostNode()->RenderCustomChild(deadline)) {
+        break;
+      }
+      needMarkDirty =
+          PredictBuildItem(wrapper, param.layoutConstraint) || needMarkDirty;
+      param.items.erase(it++);
+    }
+    if (needMarkDirty) {
+      frameNode->MarkDirtyNode(PROPERTY_UPDATE_LAYOUT);
+    }
+    pattern->SetPredictLayoutParam(std::nullopt);
+    if (!param.items.empty()) {
+      WaterFlowLayoutBase::PostIdleTask(frameNode, param);
+      pattern->SetPredictLayoutParam(param);
+    }
+  });
 }
 
-int32_t WaterFlowLayoutBase::GetUpdateIdx(LayoutWrapper* host, int32_t footerIdx)
-{
-    int32_t updateIdx = host->GetHostNode()->GetChildrenUpdated();
-    if (updateIdx > 0 && footerIdx == 0) {
-        --updateIdx;
-    }
-    return updateIdx;
+int32_t WaterFlowLayoutBase::GetUpdateIdx(LayoutWrapper *host,
+                                          int32_t footerIdx) {
+  int32_t updateIdx = host->GetHostNode()->GetChildrenUpdated();
+  if (updateIdx > 0 && footerIdx == 0) {
+    --updateIdx;
+  }
+  return updateIdx;
 }
 } // namespace OHOS::Ace::NG

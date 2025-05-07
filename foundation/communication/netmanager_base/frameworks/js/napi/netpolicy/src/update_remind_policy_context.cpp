@@ -22,42 +22,51 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-UpdateRemindPolicyContext::UpdateRemindPolicyContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+UpdateRemindPolicyContext::UpdateRemindPolicyContext(napi_env env,
+                                                     EventManager *manager)
+    : BaseContext(env, manager) {}
 
-void UpdateRemindPolicyContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(params, paramsCount)) {
-        NETMANAGER_BASE_LOGE("Check params failed");
-        SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
-        SetNeedThrowException(true);
-        return;
-    }
-    netType_ = NapiUtils::GetInt32FromValue(GetEnv(), params[ARG_INDEX_0]);
-    iccid_ = NapiUtils::GetStringFromValueUtf8(GetEnv(), params[ARG_INDEX_1]);
-    remindType_ = NapiUtils::GetInt32FromValue(GetEnv(), params[ARG_INDEX_2]);
-    if (paramsCount == PARAM_TRIPLE_OPTIONS_AND_CALLBACK) {
-        SetParseOK(SetCallback(params[ARG_INDEX_3]) == napi_ok);
-        return;
-    }
-    SetParseOK(true);
+void UpdateRemindPolicyContext::ParseParams(napi_value *params,
+                                            size_t paramsCount) {
+  if (!CheckParamsType(params, paramsCount)) {
+    NETMANAGER_BASE_LOGE("Check params failed");
+    SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
+    SetNeedThrowException(true);
+    return;
+  }
+  netType_ = NapiUtils::GetInt32FromValue(GetEnv(), params[ARG_INDEX_0]);
+  iccid_ = NapiUtils::GetStringFromValueUtf8(GetEnv(), params[ARG_INDEX_1]);
+  remindType_ = NapiUtils::GetInt32FromValue(GetEnv(), params[ARG_INDEX_2]);
+  if (paramsCount == PARAM_TRIPLE_OPTIONS_AND_CALLBACK) {
+    SetParseOK(SetCallback(params[ARG_INDEX_3]) == napi_ok);
+    return;
+  }
+  SetParseOK(true);
 }
 
-bool UpdateRemindPolicyContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_TRIPLE_OPTIONS) {
-        return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_number &&
-               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_string &&
-               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_2]) == napi_number;
-    }
+bool UpdateRemindPolicyContext::CheckParamsType(napi_value *params,
+                                                size_t paramsCount) {
+  if (paramsCount == PARAM_TRIPLE_OPTIONS) {
+    return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) ==
+               napi_number &&
+           NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) ==
+               napi_string &&
+           NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_2]) ==
+               napi_number;
+  }
 
-    if (paramsCount == PARAM_TRIPLE_OPTIONS_AND_CALLBACK) {
-        return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_number &&
-               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_string &&
-               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_2]) == napi_number &&
-               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_3]) == napi_function;
-        ;
-    }
-    return false;
+  if (paramsCount == PARAM_TRIPLE_OPTIONS_AND_CALLBACK) {
+    return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) ==
+               napi_number &&
+           NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) ==
+               napi_string &&
+           NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_2]) ==
+               napi_number &&
+           NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_3]) ==
+               napi_function;
+    ;
+  }
+  return false;
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

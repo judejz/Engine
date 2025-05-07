@@ -21,22 +21,23 @@
 
 namespace OHOS::Ace::NG {
 class ListItemAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(ListItemAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(ListItemAccessibilityProperty, AccessibilityProperty);
 
 public:
-    ListItemAccessibilityProperty() = default;
+  ListItemAccessibilityProperty() = default;
 
-    ~ListItemAccessibilityProperty() override = default;
+  ~ListItemAccessibilityProperty() override = default;
 
-    bool IsSelected() const override;
+  bool IsSelected() const override;
 
-    void GetExtraElementInfo(Accessibility::ExtraElementInfo& extraElementInfo) override;
+  void GetExtraElementInfo(
+      Accessibility::ExtraElementInfo &extraElementInfo) override;
 
 protected:
-    void SetSpecificSupportAction() override;
+  void SetSpecificSupportAction() override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(ListItemAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(ListItemAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

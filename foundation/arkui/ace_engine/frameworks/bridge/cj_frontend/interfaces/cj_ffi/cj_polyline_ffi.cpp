@@ -28,32 +28,36 @@ const int SIZE_CHECK = 2;
 }
 
 extern "C" {
-void FfiOHOSAceFrameworkPolylineCreate(double width, int32_t widthUnit, double height, int32_t heightUnit)
-{
-    PolygonModel::GetInstance()->Create(false);
-    if (width > 0.0) {
-        FfiOHOSAceFrameworkShapeSetWidth(width, widthUnit);
-    }
-    if (height > 0.0) {
-        FfiOHOSAceFrameworkShapeSetHeight(height, heightUnit);
-    }
+void FfiOHOSAceFrameworkPolylineCreate(double width, int32_t widthUnit,
+                                       double height, int32_t heightUnit) {
+  PolygonModel::GetInstance()->Create(false);
+  if (width > 0.0) {
+    FfiOHOSAceFrameworkShapeSetWidth(width, widthUnit);
+  }
+  if (height > 0.0) {
+    FfiOHOSAceFrameworkShapeSetHeight(height, heightUnit);
+  }
 }
 
-void FfiOHOSAceFrameworkPolylineSetPoints(VectorFloat64Ptr xPointVec, VectorFloat64Ptr yPointVec)
-{
-    ShapePoint point;
-    ShapePoints points;
-    const auto& xPointVector = *reinterpret_cast<std::vector<double>*>(xPointVec);
-    const auto& yPointVector = *reinterpret_cast<std::vector<double>*>(yPointVec);
-    if (xPointVector.size() < SIZE_CHECK || xPointVector.size() != yPointVector.size()) {
-        LOGE("Polyline set points error: params requires at least 2 points or point data loss");
-        return;
-    }
-    for (size_t i = 0; i < xPointVector.size(); ++i) {
-        point.first = Dimension(xPointVector[i], DimensionUnit::VP);
-        point.second = Dimension(yPointVector[i], DimensionUnit::VP);
-        points.push_back(point);
-    }
-    PolygonModel::GetInstance()->SetPoints(points);
+void FfiOHOSAceFrameworkPolylineSetPoints(VectorFloat64Ptr xPointVec,
+                                          VectorFloat64Ptr yPointVec) {
+  ShapePoint point;
+  ShapePoints points;
+  const auto &xPointVector =
+      *reinterpret_cast<std::vector<double> *>(xPointVec);
+  const auto &yPointVector =
+      *reinterpret_cast<std::vector<double> *>(yPointVec);
+  if (xPointVector.size() < SIZE_CHECK ||
+      xPointVector.size() != yPointVector.size()) {
+    LOGE("Polyline set points error: params requires at least 2 points or "
+         "point data loss");
+    return;
+  }
+  for (size_t i = 0; i < xPointVector.size(); ++i) {
+    point.first = Dimension(xPointVector[i], DimensionUnit::VP);
+    point.second = Dimension(yPointVector[i], DimensionUnit::VP);
+    points.push_back(point);
+  }
+  PolygonModel::GetInstance()->SetPoints(points);
 }
 }

@@ -21,196 +21,211 @@
 
 namespace OHOS::Ace::Framework {
 
-shared_ptr<JsValue> JsiComponentApiBridge::JsGetScrollOffset(const shared_ptr<JsRuntime>& runtime, NodeId nodeId)
-{
-    if (!runtime) {
-        LOGE("JsGetScrollOffset failed. runtime is null.");
-        return nullptr;
+shared_ptr<JsValue>
+JsiComponentApiBridge::JsGetScrollOffset(const shared_ptr<JsRuntime> &runtime,
+                                         NodeId nodeId) {
+  if (!runtime) {
+    LOGE("JsGetScrollOffset failed. runtime is null.");
+    return nullptr;
+  }
+  auto engine = static_cast<JsiEngineInstance *>(runtime->GetEmbedderData());
+  if (!engine) {
+    LOGE("JsGetScrollOffset failed. engine is null.");
+    return runtime->NewUndefined();
+  }
+  auto page = engine->GetRunningPage();
+  if (!page) {
+    LOGE("JsGetScrollOffset failed. page is null.");
+    return runtime->NewUndefined();
+  }
+  Offset offset;
+  auto task = [nodeId, page, &offset]() {
+    auto domDoc = page->GetDomDocument();
+    if (!domDoc) {
+      return;
     }
-    auto engine = static_cast<JsiEngineInstance*>(runtime->GetEmbedderData());
-    if (!engine) {
-        LOGE("JsGetScrollOffset failed. engine is null.");
-        return runtime->NewUndefined();
+    auto domNode = domDoc->GetDOMNodeById(nodeId);
+    if (!domNode) {
+      return;
     }
-    auto page = engine->GetRunningPage();
-    if (!page) {
-        LOGE("JsGetScrollOffset failed. page is null.");
-        return runtime->NewUndefined();
+    auto domList = AceType::DynamicCast<DOMList>(domNode);
+    if (domList) {
+      offset = domList->GetCurrentOffset();
+      return;
     }
-    Offset offset;
-    auto task = [nodeId, page, &offset]() {
-        auto domDoc = page->GetDomDocument();
-        if (!domDoc) {
-            return;
-        }
-        auto domNode = domDoc->GetDOMNodeById(nodeId);
-        if (!domNode) {
-            return;
-        }
-        auto domList = AceType::DynamicCast<DOMList>(domNode);
-        if (domList) {
-            offset = domList->GetCurrentOffset();
-            return;
-        }
 
-        auto scrollComponent = domNode->GetScrollComponent();
-        if (!scrollComponent) {
-            return;
-        }
-        auto controller = scrollComponent->GetScrollPositionController();
-        if (!controller) {
-            return;
-        }
-        offset = controller->GetCurrentOffset();
-    };
-    auto delegate = engine->GetFrontendDelegate();
-    if (!delegate) {
-        LOGE("JsGetScrollOffset failed. delegate is null.");
-        return runtime->NewUndefined();
+    auto scrollComponent = domNode->GetScrollComponent();
+    if (!scrollComponent) {
+      return;
     }
-    delegate->PostSyncTaskToPage(task, "ArkUIJsGetScrollOffset");
-    shared_ptr<JsValue> offsetContext = runtime->NewObject();
-    offsetContext->SetProperty(runtime, "x", runtime->NewNumber(offset.GetX()));
-    offsetContext->SetProperty(runtime, "y", runtime->NewNumber(offset.GetY()));
-    return offsetContext;
+    auto controller = scrollComponent->GetScrollPositionController();
+    if (!controller) {
+      return;
+    }
+    offset = controller->GetCurrentOffset();
+  };
+  auto delegate = engine->GetFrontendDelegate();
+  if (!delegate) {
+    LOGE("JsGetScrollOffset failed. delegate is null.");
+    return runtime->NewUndefined();
+  }
+  delegate->PostSyncTaskToPage(task, "ArkUIJsGetScrollOffset");
+  shared_ptr<JsValue> offsetContext = runtime->NewObject();
+  offsetContext->SetProperty(runtime, "x", runtime->NewNumber(offset.GetX()));
+  offsetContext->SetProperty(runtime, "y", runtime->NewNumber(offset.GetY()));
+  return offsetContext;
 }
 
-shared_ptr<JsValue> JsiComponentApiBridge::JsGetBoundingRect(const shared_ptr<JsRuntime>& runtime, NodeId nodeId)
-{
-    if (!runtime) {
-        LOGE("JsGetBoundingRect failed. runtime is null.");
-        return nullptr;
-    }
-    auto engine = static_cast<JsiEngineInstance*>(runtime->GetEmbedderData());
-    if (!engine) {
-        LOGE("JsGetBoundingRect failed. engine is null.");
-        return runtime->NewUndefined();
-    }
-    auto delegate = engine->GetFrontendDelegate();
-    if (!delegate) {
-        LOGE("JsGetBoundingRect failed. delegate is null.");
-        return runtime->NewUndefined();
-    }
-    Rect boundingRect = delegate->GetBoundingRectData(nodeId);
-    shared_ptr<JsValue> rectContext = runtime->NewObject();
-    rectContext->SetProperty(runtime, "width", runtime->NewNumber(boundingRect.Width()));
-    rectContext->SetProperty(runtime, "height", runtime->NewNumber(boundingRect.Height()));
-    rectContext->SetProperty(runtime, "top", runtime->NewNumber(boundingRect.Top()));
-    rectContext->SetProperty(runtime, "left", runtime->NewNumber(boundingRect.Left()));
-    return rectContext;
+shared_ptr<JsValue>
+JsiComponentApiBridge::JsGetBoundingRect(const shared_ptr<JsRuntime> &runtime,
+                                         NodeId nodeId) {
+  if (!runtime) {
+    LOGE("JsGetBoundingRect failed. runtime is null.");
+    return nullptr;
+  }
+  auto engine = static_cast<JsiEngineInstance *>(runtime->GetEmbedderData());
+  if (!engine) {
+    LOGE("JsGetBoundingRect failed. engine is null.");
+    return runtime->NewUndefined();
+  }
+  auto delegate = engine->GetFrontendDelegate();
+  if (!delegate) {
+    LOGE("JsGetBoundingRect failed. delegate is null.");
+    return runtime->NewUndefined();
+  }
+  Rect boundingRect = delegate->GetBoundingRectData(nodeId);
+  shared_ptr<JsValue> rectContext = runtime->NewObject();
+  rectContext->SetProperty(runtime, "width",
+                           runtime->NewNumber(boundingRect.Width()));
+  rectContext->SetProperty(runtime, "height",
+                           runtime->NewNumber(boundingRect.Height()));
+  rectContext->SetProperty(runtime, "top",
+                           runtime->NewNumber(boundingRect.Top()));
+  rectContext->SetProperty(runtime, "left",
+                           runtime->NewNumber(boundingRect.Left()));
+  return rectContext;
 }
 
-shared_ptr<JsValue> JsiComponentApiBridge::JsGetInspector(const shared_ptr<JsRuntime>& runtime, NodeId nodeId)
-{
-    if (!runtime) {
-        LOGE("JsGetInspector failed. runtime is null.");
-        return nullptr;
-    }
-    auto engine = static_cast<JsiEngineInstance*>(runtime->GetEmbedderData());
-    if (!engine) {
-        LOGE("JsGetInspector failed. engine is null.");
-        return runtime->NewUndefined();
-    }
-    auto delegate = engine->GetFrontendDelegate();
-    if (!delegate) {
-        LOGE("JsGetInspector failed. delegate is null.");
-        return runtime->NewUndefined();
-    }
-    auto attributes = delegate->GetInspector(nodeId);
-    shared_ptr<JsValue> result = runtime->NewString(attributes);
-    return result;
+shared_ptr<JsValue>
+JsiComponentApiBridge::JsGetInspector(const shared_ptr<JsRuntime> &runtime,
+                                      NodeId nodeId) {
+  if (!runtime) {
+    LOGE("JsGetInspector failed. runtime is null.");
+    return nullptr;
+  }
+  auto engine = static_cast<JsiEngineInstance *>(runtime->GetEmbedderData());
+  if (!engine) {
+    LOGE("JsGetInspector failed. engine is null.");
+    return runtime->NewUndefined();
+  }
+  auto delegate = engine->GetFrontendDelegate();
+  if (!delegate) {
+    LOGE("JsGetInspector failed. delegate is null.");
+    return runtime->NewUndefined();
+  }
+  auto attributes = delegate->GetInspector(nodeId);
+  shared_ptr<JsValue> result = runtime->NewString(attributes);
+  return result;
 }
 
-void JsiComponentApiBridge::JsScrollTo(
-    const shared_ptr<JsRuntime>& runtime, const std::string& arguments, NodeId nodeId)
-{
-    if (!runtime) {
-        LOGE("JsScrollTo failed. runtime is null.");
-        return;
+void JsiComponentApiBridge::JsScrollTo(const shared_ptr<JsRuntime> &runtime,
+                                       const std::string &arguments,
+                                       NodeId nodeId) {
+  if (!runtime) {
+    LOGE("JsScrollTo failed. runtime is null.");
+    return;
+  }
+  auto engine = static_cast<JsiEngineInstance *>(runtime->GetEmbedderData());
+  if (!engine) {
+    LOGE("JsScrollTo failed. engine is null.");
+    return;
+  }
+  auto page = engine->GetRunningPage();
+  if (!page) {
+    LOGE("JsScrollTo failed. page is null.");
+    return;
+  }
+  auto task = [nodeId, page, arguments]() {
+    auto domDoc = page->GetDomDocument();
+    if (!domDoc) {
+      LOGE("JsScrollTo failed. dom document is null!");
+      return;
     }
-    auto engine = static_cast<JsiEngineInstance*>(runtime->GetEmbedderData());
-    if (!engine) {
-        LOGE("JsScrollTo failed. engine is null.");
-        return;
+    auto domNode = domDoc->GetDOMNodeById(nodeId);
+    if (!domNode) {
+      LOGE("JsScrollTo failed. dom node is null!");
+      return;
     }
-    auto page = engine->GetRunningPage();
-    if (!page) {
-        LOGE("JsScrollTo failed. page is null.");
-        return;
+    std::unique_ptr<JsonValue> argsValue = JsonUtil::ParseJsonString(arguments);
+    if (!argsValue || !argsValue->IsArray() || argsValue->GetArraySize() < 1) {
+      LOGE("JsScrollTo failed. parse args error");
+      return;
     }
-    auto task = [nodeId, page, arguments]() {
-        auto domDoc = page->GetDomDocument();
-        if (!domDoc) {
-            LOGE("JsScrollTo failed. dom document is null!");
-            return;
-        }
-        auto domNode = domDoc->GetDOMNodeById(nodeId);
-        if (!domNode) {
-            LOGE("JsScrollTo failed. dom node is null!");
-            return;
-        }
-        std::unique_ptr<JsonValue> argsValue = JsonUtil::ParseJsonString(arguments);
-        if (!argsValue || !argsValue->IsArray() || argsValue->GetArraySize() < 1) {
-            LOGE("JsScrollTo failed. parse args error");
-            return;
-        }
-        std::unique_ptr<JsonValue> scrollToPara = argsValue->GetArrayItem(0);
-        int32_t index = scrollToPara->GetInt("index", 0);
-        auto domList = AceType::DynamicCast<DOMList>(domNode);
-        if (domList) {
-            // list has specialized scrollTo method.
-            domList->ScrollToMethod(index);
-            return;
-        }
+    std::unique_ptr<JsonValue> scrollToPara = argsValue->GetArrayItem(0);
+    int32_t index = scrollToPara->GetInt("index", 0);
+    auto domList = AceType::DynamicCast<DOMList>(domNode);
+    if (domList) {
+      // list has specialized scrollTo method.
+      domList->ScrollToMethod(index);
+      return;
+    }
 
-        auto scrollComponent = domNode->GetScrollComponent();
-        if (!scrollComponent) {
-            return;
-        }
-        auto controller = scrollComponent->GetScrollPositionController();
-        if (!controller) {
-            return;
-        }
+    auto scrollComponent = domNode->GetScrollComponent();
+    if (!scrollComponent) {
+      return;
+    }
+    auto controller = scrollComponent->GetScrollPositionController();
+    if (!controller) {
+      return;
+    }
 
-        std::string id = scrollToPara->GetString("id", "");
-        double position = scrollToPara->GetDouble("position", 0.0);
-        double duration = scrollToPara->GetDouble("duration", 300.0); // Default duration is 300ms.
-        std::string timingFunction = scrollToPara->GetString("timingFunction", "ease");
-        std::string successId = scrollToPara->GetString("success", "");
-        std::string failId = scrollToPara->GetString("fail", "");
-        std::string completeId = scrollToPara->GetString("complete", "");
-        auto context = domNode->GetPipelineContext();
-        auto callback = [context, successId, completeId]() {
-            auto refContext = context.Upgrade();
-            if (refContext) {
-                refContext->SendCallbackMessageToFrontend(successId, std::string("\"success\",null"));
-                refContext->SendCallbackMessageToFrontend(completeId, std::string("\"complete\",null"));
-            }
-        };
-
-        bool result = false;
-        if (scrollToPara->Contains("position")) {
-            result = controller->AnimateTo(position, duration, CreateCurve(timingFunction), false, callback);
-        } else if (scrollToPara->Contains("id") && !id.empty()) {
-            result = controller->AnimateToTarget(id, duration, CreateCurve(timingFunction), false, callback);
-        } else {
-            LOGW("JsScrollTo failed. param not valid.");
-        }
-        if (!result) {
-            auto refContext = context.Upgrade();
-            if (refContext) {
-                refContext->SendCallbackMessageToFrontend(failId, std::string("\"fail\",null"));
-                refContext->SendCallbackMessageToFrontend(completeId, std::string("\"complete\",null"));
-            }
-        }
+    std::string id = scrollToPara->GetString("id", "");
+    double position = scrollToPara->GetDouble("position", 0.0);
+    double duration = scrollToPara->GetDouble(
+        "duration", 300.0); // Default duration is 300ms.
+    std::string timingFunction =
+        scrollToPara->GetString("timingFunction", "ease");
+    std::string successId = scrollToPara->GetString("success", "");
+    std::string failId = scrollToPara->GetString("fail", "");
+    std::string completeId = scrollToPara->GetString("complete", "");
+    auto context = domNode->GetPipelineContext();
+    auto callback = [context, successId, completeId]() {
+      auto refContext = context.Upgrade();
+      if (refContext) {
+        refContext->SendCallbackMessageToFrontend(
+            successId, std::string("\"success\",null"));
+        refContext->SendCallbackMessageToFrontend(
+            completeId, std::string("\"complete\",null"));
+      }
     };
 
-    auto delegate = engine->GetFrontendDelegate();
-    if (!delegate) {
-        LOGE("JsScrollTo failed. delegate is null.");
-        return;
+    bool result = false;
+    if (scrollToPara->Contains("position")) {
+      result = controller->AnimateTo(
+          position, duration, CreateCurve(timingFunction), false, callback);
+    } else if (scrollToPara->Contains("id") && !id.empty()) {
+      result = controller->AnimateToTarget(
+          id, duration, CreateCurve(timingFunction), false, callback);
+    } else {
+      LOGW("JsScrollTo failed. param not valid.");
     }
-    delegate->PostSyncTaskToPage(task, "ArkUIJsScrollTo");
+    if (!result) {
+      auto refContext = context.Upgrade();
+      if (refContext) {
+        refContext->SendCallbackMessageToFrontend(failId,
+                                                  std::string("\"fail\",null"));
+        refContext->SendCallbackMessageToFrontend(
+            completeId, std::string("\"complete\",null"));
+      }
+    }
+  };
+
+  auto delegate = engine->GetFrontendDelegate();
+  if (!delegate) {
+    LOGE("JsScrollTo failed. delegate is null.");
+    return;
+  }
+  delegate->PostSyncTaskToPage(task, "ArkUIJsScrollTo");
 }
 
 } // namespace OHOS::Ace::Framework

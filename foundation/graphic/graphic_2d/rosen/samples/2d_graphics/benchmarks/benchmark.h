@@ -15,26 +15,26 @@
 #ifndef BenchMark_H
 #define BenchMark_H
 
+#include "benchmark_result.h"
+#include "include/core/SkBitmap.h"
+#include "include/core/SkCanvas.h"
+#include "include/core/SkImage.h"
+#include "include/core/SkPaint.h"
+#include "recording/draw_cmd_list.h"
 #include <iostream>
 #include <vector>
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkImage.h"
-#include "recording/draw_cmd_list.h"
-#include "benchmark_result.h"
 
 namespace OHOS {
 namespace Rosen {
 class BenchMark {
 public:
-    BenchMark() {}
-    virtual ~BenchMark() {}
-    virtual void Start() = 0;
-    virtual void Stop() = 0;
-    virtual void Test(Drawing::Canvas* canvas, int width, int height) = 0;
-    virtual void Output() = 0;
+  BenchMark() {}
+  virtual ~BenchMark() {}
+  virtual void Start() = 0;
+  virtual void Stop() = 0;
+  virtual void Test(Drawing::Canvas *canvas, int width, int height) = 0;
+  virtual void Output() = 0;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

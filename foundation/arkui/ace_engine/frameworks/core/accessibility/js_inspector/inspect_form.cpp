@@ -18,9 +18,8 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectForm::InspectForm(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectForm::InspectForm(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectForm::PackAttrAndStyle()
-{}
+void InspectForm::PackAttrAndStyle() {}
 } // namespace OHOS::Ace::Framework

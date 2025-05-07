@@ -23,30 +23,35 @@ namespace OHOS {
 namespace Media {
 class AVFormatInnerMock : public FormatMock {
 public:
-    explicit AVFormatInnerMock(const Format &format) : format_(format) {}
-    AVFormatInnerMock() = default;
-    bool PutIntValue(const std::string_view &key, int32_t value) override;
-    bool GetIntValue(const std::string_view &key, int32_t &value) override;
-    bool PutStringValue(const std::string_view &key, const std::string_view &value) override;
-    bool GetStringValue(const std::string_view &key, std::string &value) override;
-    void Destroy() override;
-    bool PutLongValue(const std::string_view &key, int64_t value) override;
-    bool GetLongValue(const std::string_view &key, int64_t &value) override;
-    bool PutFloatValue(const std::string_view &key, float value) override;
-    bool GetFloatValue(const std::string_view &key, float &value) override;
-    bool PutDoubleValue(const std::string_view &key, double value) override;
-    bool GetDoubleValue(const std::string_view &key, double &value) override;
-    bool GetBuffer(const std::string_view &key, uint8_t **addr, size_t &size) override;
-    bool PutBuffer(const std::string_view &key, const uint8_t *addr, size_t size) override;
-    void InitTrackFormat() override{};
-    void InitAudioTrackFormat(const std::string_view &mimeType, int32_t sampleRate, int32_t channelCount) override;
-    void InitVideoTrackFormat(const std::string_view &mimeType, int32_t width, int32_t height) override;
-    const char *DumpInfo() override;
-    Format &GetFormat();
+  explicit AVFormatInnerMock(const Format &format) : format_(format) {}
+  AVFormatInnerMock() = default;
+  bool PutIntValue(const std::string_view &key, int32_t value) override;
+  bool GetIntValue(const std::string_view &key, int32_t &value) override;
+  bool PutStringValue(const std::string_view &key,
+                      const std::string_view &value) override;
+  bool GetStringValue(const std::string_view &key, std::string &value) override;
+  void Destroy() override;
+  bool PutLongValue(const std::string_view &key, int64_t value) override;
+  bool GetLongValue(const std::string_view &key, int64_t &value) override;
+  bool PutFloatValue(const std::string_view &key, float value) override;
+  bool GetFloatValue(const std::string_view &key, float &value) override;
+  bool PutDoubleValue(const std::string_view &key, double value) override;
+  bool GetDoubleValue(const std::string_view &key, double &value) override;
+  bool GetBuffer(const std::string_view &key, uint8_t **addr,
+                 size_t &size) override;
+  bool PutBuffer(const std::string_view &key, const uint8_t *addr,
+                 size_t size) override;
+  void InitTrackFormat() override{};
+  void InitAudioTrackFormat(const std::string_view &mimeType,
+                            int32_t sampleRate, int32_t channelCount) override;
+  void InitVideoTrackFormat(const std::string_view &mimeType, int32_t width,
+                            int32_t height) override;
+  const char *DumpInfo() override;
+  Format &GetFormat();
 
 private:
-    Format format_;
-    char *dumpInfo_ = nullptr;
+  Format format_;
+  char *dumpInfo_ = nullptr;
 };
 } // namespace Media
 } // namespace OHOS

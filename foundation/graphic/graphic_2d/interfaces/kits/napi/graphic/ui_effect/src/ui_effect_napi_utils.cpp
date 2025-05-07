@@ -20,17 +20,15 @@
 namespace OHOS {
 namespace Rosen {
 
-napi_valuetype UIEffectNapiUtils::getType(napi_env env, napi_value root)
-{
-    napi_valuetype res = napi_undefined;
-    napi_typeof(env, root, &res);
-    return res;
+napi_valuetype UIEffectNapiUtils::getType(napi_env env, napi_value root) {
+  napi_valuetype res = napi_undefined;
+  napi_typeof(env, root, &res);
+  return res;
 }
 
-bool UIEffectNapiUtils::IsSystemApp()
-{
-    uint64_t tokenId = OHOS::IPCSkeleton::GetCallingFullTokenID();
-    return Security::AccessToken::TokenIdKit::IsSystemAppByFullTokenID(tokenId);
+bool UIEffectNapiUtils::IsSystemApp() {
+  uint64_t tokenId = OHOS::IPCSkeleton::GetCallingFullTokenID();
+  return Security::AccessToken::TokenIdKit::IsSystemAppByFullTokenID(tokenId);
 }
 
 } // namespace Rosen

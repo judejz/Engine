@@ -24,34 +24,32 @@ constexpr int32_t TEST_TYPE = 0;
 constexpr int32_t TEST_SIM_ID = 1;
 constexpr int64_t TEST_START_TIME = 100;
 constexpr int64_t TEST_END_TIME = 200;
-NetStatsNetwork GetNetworkData()
-{
-    NetStatsNetwork network;
-    network.type_ = TEST_TYPE;
-    network.startTime_ = TEST_START_TIME;
-    network.endTime_ = TEST_END_TIME;
-    network.simId_ = TEST_SIM_ID;
-    return network;
+NetStatsNetwork GetNetworkData() {
+  NetStatsNetwork network;
+  network.type_ = TEST_TYPE;
+  network.startTime_ = TEST_START_TIME;
+  network.endTime_ = TEST_END_TIME;
+  network.simId_ = TEST_SIM_ID;
+  return network;
 }
-sptr<NetStatsNetwork> GetSptrNetworkData()
-{
-    sptr<NetStatsNetwork> network = new (std::nothrow) NetStatsNetwork();
-    network->type_ = TEST_TYPE;
-    network->startTime_ = TEST_START_TIME;
-    network->endTime_ = TEST_END_TIME;
-    network->simId_ = TEST_SIM_ID;
-    return network;
+sptr<NetStatsNetwork> GetSptrNetworkData() {
+  sptr<NetStatsNetwork> network = new (std::nothrow) NetStatsNetwork();
+  network->type_ = TEST_TYPE;
+  network->startTime_ = TEST_START_TIME;
+  network->endTime_ = TEST_END_TIME;
+  network->simId_ = TEST_SIM_ID;
+  return network;
 }
 } // namespace
 
 using namespace testing::ext;
 class NetStatsNetworkTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
-    uint32_t GetTestTime();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
+  uint32_t GetTestTime();
 };
 
 void NetStatsNetworkTest::SetUpTestCase() {}
@@ -62,28 +60,28 @@ void NetStatsNetworkTest::SetUp() {}
 
 void NetStatsNetworkTest::TearDown() {}
 
-HWTEST_F(NetStatsNetworkTest, MarshallingAndUnmarshallingTest001, TestSize.Level1)
-{
-    Parcel parcel;
-    NetStatsNetwork info = GetNetworkData();
-    EXPECT_TRUE(info.Marshalling(parcel));
-    sptr<NetStatsNetwork> result = NetStatsNetwork::Unmarshalling(parcel);
-    EXPECT_EQ(result->type_, info.type_);
-    EXPECT_EQ(result->startTime_, info.startTime_);
-    EXPECT_EQ(result->endTime_, info.endTime_);
-    EXPECT_EQ(result->simId_, info.simId_);
+HWTEST_F(NetStatsNetworkTest, MarshallingAndUnmarshallingTest001,
+         TestSize.Level1) {
+  Parcel parcel;
+  NetStatsNetwork info = GetNetworkData();
+  EXPECT_TRUE(info.Marshalling(parcel));
+  sptr<NetStatsNetwork> result = NetStatsNetwork::Unmarshalling(parcel);
+  EXPECT_EQ(result->type_, info.type_);
+  EXPECT_EQ(result->startTime_, info.startTime_);
+  EXPECT_EQ(result->endTime_, info.endTime_);
+  EXPECT_EQ(result->simId_, info.simId_);
 }
 
-HWTEST_F(NetStatsNetworkTest, MarshallingAndUnmarshallingTest002, TestSize.Level1)
-{
-    Parcel parcel;
-    sptr<NetStatsNetwork> info = GetSptrNetworkData();
-    EXPECT_TRUE(NetStatsNetwork::Marshalling(parcel, info));
-    sptr<NetStatsNetwork> result = NetStatsNetwork::Unmarshalling(parcel);
-    EXPECT_EQ(result->type_, info->type_);
-    EXPECT_EQ(result->startTime_, info->startTime_);
-    EXPECT_EQ(result->endTime_, info->endTime_);
-    EXPECT_EQ(result->simId_, info->simId_);
+HWTEST_F(NetStatsNetworkTest, MarshallingAndUnmarshallingTest002,
+         TestSize.Level1) {
+  Parcel parcel;
+  sptr<NetStatsNetwork> info = GetSptrNetworkData();
+  EXPECT_TRUE(NetStatsNetwork::Marshalling(parcel, info));
+  sptr<NetStatsNetwork> result = NetStatsNetwork::Unmarshalling(parcel);
+  EXPECT_EQ(result->type_, info->type_);
+  EXPECT_EQ(result->startTime_, info->startTime_);
+  EXPECT_EQ(result->endTime_, info->endTime_);
+  EXPECT_EQ(result->simId_, info->simId_);
 }
 
 } // namespace NetManagerStandard

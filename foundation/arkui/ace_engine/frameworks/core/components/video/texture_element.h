@@ -22,7 +22,7 @@
 namespace OHOS::Ace {
 
 class TextureElement : public RenderElement {
-    DECLARE_ACE_TYPE(TextureElement, RenderElement);
+  DECLARE_ACE_TYPE(TextureElement, RenderElement);
 };
 
 } // namespace OHOS::Ace

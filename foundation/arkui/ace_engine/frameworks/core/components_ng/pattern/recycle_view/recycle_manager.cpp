@@ -29,63 +29,56 @@
 
 namespace OHOS::Ace::NG {
 
-void RecycleManager::Push(int32_t elmtId, WeakPtr<CustomNodeBase> &&node)
-{
-    auto context = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(context);
-    context->GetRecycleManager()->PushNode(elmtId, std::move(node));
+void RecycleManager::Push(int32_t elmtId, WeakPtr<CustomNodeBase> &&node) {
+  auto context = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(context);
+  context->GetRecycleManager()->PushNode(elmtId, std::move(node));
 }
 
-void RecycleManager::Pop(int32_t elmtId)
-{
-    auto context = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(context);
-    context->GetRecycleManager()->PopNode(elmtId);
+void RecycleManager::Pop(int32_t elmtId) {
+  auto context = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(context);
+  context->GetRecycleManager()->PopNode(elmtId);
 }
 
-void RecycleManager::Erase(int32_t elmtId)
-{
-    auto context = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(context);
-    context->GetRecycleManager()->EraseNode(elmtId);
+void RecycleManager::Erase(int32_t elmtId) {
+  auto context = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(context);
+  context->GetRecycleManager()->EraseNode(elmtId);
 }
 
-void RecycleManager::Notify(const ConfigurationChange &config)
-{
-    auto context = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(context);
-    context->GetRecycleManager()->NotifyConfigurationChange(config);
+void RecycleManager::Notify(const ConfigurationChange &config) {
+  auto context = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(context);
+  context->GetRecycleManager()->NotifyConfigurationChange(config);
 }
 
-void RecycleManager::PushNode(int32_t elmtId, WeakPtr<CustomNodeBase>&& node)
-{
-    recyclePool_.try_emplace(elmtId, std::make_unique<RecycleNodeState>(std::move(node)));
+void RecycleManager::PushNode(int32_t elmtId, WeakPtr<CustomNodeBase> &&node) {
+  recyclePool_.try_emplace(elmtId,
+                           std::make_unique<RecycleNodeState>(std::move(node)));
 }
 
-void RecycleManager::PopNode(int32_t elmtId)
-{
-    auto it = recyclePool_.find(elmtId);
-    CHECK_EQUAL_VOID(it, recyclePool_.end());
-    auto node = it->second->node.Upgrade();
-    if (!node) {
-        recyclePool_.erase(it);
-        return;
-    }
-    if (it->second->config.IsNeedUpdate()) {
-        AceType::DynamicCast<UINode>(node)->UpdateConfigurationUpdate(it->second->config);
-    }
+void RecycleManager::PopNode(int32_t elmtId) {
+  auto it = recyclePool_.find(elmtId);
+  CHECK_EQUAL_VOID(it, recyclePool_.end());
+  auto node = it->second->node.Upgrade();
+  if (!node) {
     recyclePool_.erase(it);
+    return;
+  }
+  if (it->second->config.IsNeedUpdate()) {
+    AceType::DynamicCast<UINode>(node)->UpdateConfigurationUpdate(
+        it->second->config);
+  }
+  recyclePool_.erase(it);
 }
 
-void RecycleManager::EraseNode(int32_t elmtId)
-{
-    recyclePool_.erase(elmtId);
-}
+void RecycleManager::EraseNode(int32_t elmtId) { recyclePool_.erase(elmtId); }
 
-void RecycleManager::NotifyConfigurationChange(const ConfigurationChange& config)
-{
-    for (auto& state : recyclePool_) {
-        state.second->MergeConfig(config);
-    }
+void RecycleManager::NotifyConfigurationChange(
+    const ConfigurationChange &config) {
+  for (auto &state : recyclePool_) {
+    state.second->MergeConfig(config);
+  }
 }
 } // namespace OHOS::Ace::NG

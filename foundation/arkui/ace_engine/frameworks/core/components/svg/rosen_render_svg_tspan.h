@@ -21,23 +21,23 @@
 namespace OHOS::Ace {
 
 class RosenRenderSvgTspan : public RosenRenderSvgText {
-    DECLARE_ACE_TYPE(RosenRenderSvgTspan, RenderSvgText);
+  DECLARE_ACE_TYPE(RosenRenderSvgTspan, RenderSvgText);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
-    void DrawTextPath(RenderContext& context, PathOffset& pathOffset);
+  void DrawTextPath(RenderContext &context, PathOffset &pathOffset);
 
-    void MeasureTextPathBounds(PathOffset& pathOffset, Rect& bounds);
+  void MeasureTextPathBounds(PathOffset &pathOffset, Rect &bounds);
 
 protected:
-    void OnNotifyRender() override;
+  void OnNotifyRender() override;
 
 private:
-    void UpdateDrawOffset(DrawOffset& drawOffset) override;
-    void UpdatePathOffset(PathOffset& pathOffset);
-    double OnDrawTextPath(RenderContext& context, const PathOffset& pathOffset);
-    double OnMeasureTextPathBounds(const PathOffset& pathOffset, Rect& bounds);
+  void UpdateDrawOffset(DrawOffset &drawOffset) override;
+  void UpdatePathOffset(PathOffset &pathOffset);
+  double OnDrawTextPath(RenderContext &context, const PathOffset &pathOffset);
+  double OnMeasureTextPathBounds(const PathOffset &pathOffset, Rect &bounds);
 };
 
 } // namespace OHOS::Ace

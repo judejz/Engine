@@ -24,39 +24,49 @@ namespace AbilityRuntime {
 namespace Platform {
 class AbilityStageContext : public Context {
 public:
-    AbilityStageContext() = default;
-    ~AbilityStageContext() = default;
+  AbilityStageContext() = default;
+  ~AbilityStageContext() = default;
 
-    std::string GetBundleName() const override;
-    std::shared_ptr<AppExecFwk::ApplicationInfo> GetApplicationInfo() const override;
-    std::shared_ptr<Global::Resource::ResourceManager> GetResourceManager() const override;
-    void SetResourceManager(std::shared_ptr<Global::Resource::ResourceManager> rmg);
-    std::string GetBundleCodePath() const override;
-    std::string GetBundleCodeDir() override;
-    std::string GetCacheDir() override;
-    std::string GetTempDir() override;
-    std::string GetFilesDir() override;
-    std::string GetDatabaseDir() override;
-    std::string GetPreferencesDir() override;
-    int GetSystemDatabaseDir(const std::string &groupId, bool checkExist, std::string &databaseDir) override;
-    int GetSystemPreferencesDir(const std::string &groupId, bool checkExist, std::string &preferencesDir) override;
-    std::shared_ptr<AppExecFwk::HapModuleInfo> GetHapModuleInfo() const override;
-    std::shared_ptr<Configuration> GetConfiguration() override;
-    std::shared_ptr<Context> CreateModuleContext(const std::string &moduleName) override;
-    void SetHapModuleInfo(const std::shared_ptr<AppExecFwk::HapModuleInfo>& hapModuleInfo);
-    void SetApplicationContext(const std::shared_ptr<Context>& applicationContext);
-    void SetConfiguration(const std::shared_ptr<Configuration>& configuration);
-    void InitResourceManeger();
-    void GetResourcePaths(std::string& appResourcePath, std::string& sysResourcePath) override;
-    void GetResourcePaths(std::vector<std::string>& appResourcePaths, std::string& sysResourcePath) override;
+  std::string GetBundleName() const override;
+  std::shared_ptr<AppExecFwk::ApplicationInfo>
+  GetApplicationInfo() const override;
+  std::shared_ptr<Global::Resource::ResourceManager>
+  GetResourceManager() const override;
+  void
+  SetResourceManager(std::shared_ptr<Global::Resource::ResourceManager> rmg);
+  std::string GetBundleCodePath() const override;
+  std::string GetBundleCodeDir() override;
+  std::string GetCacheDir() override;
+  std::string GetTempDir() override;
+  std::string GetFilesDir() override;
+  std::string GetDatabaseDir() override;
+  std::string GetPreferencesDir() override;
+  int GetSystemDatabaseDir(const std::string &groupId, bool checkExist,
+                           std::string &databaseDir) override;
+  int GetSystemPreferencesDir(const std::string &groupId, bool checkExist,
+                              std::string &preferencesDir) override;
+  std::shared_ptr<AppExecFwk::HapModuleInfo> GetHapModuleInfo() const override;
+  std::shared_ptr<Configuration> GetConfiguration() override;
+  std::shared_ptr<Context>
+  CreateModuleContext(const std::string &moduleName) override;
+  void SetHapModuleInfo(
+      const std::shared_ptr<AppExecFwk::HapModuleInfo> &hapModuleInfo);
+  void
+  SetApplicationContext(const std::shared_ptr<Context> &applicationContext);
+  void SetConfiguration(const std::shared_ptr<Configuration> &configuration);
+  void InitResourceManeger();
+  void GetResourcePaths(std::string &appResourcePath,
+                        std::string &sysResourcePath) override;
+  void GetResourcePaths(std::vector<std::string> &appResourcePaths,
+                        std::string &sysResourcePath) override;
 
 private:
-    std::shared_ptr<Context> applicationContext_ = nullptr;
-    std::shared_ptr<AppExecFwk::HapModuleInfo> hapModuleInfo_ = nullptr;
-    std::shared_ptr<Configuration> configuration_ = nullptr;
-    std::shared_ptr<Global::Resource::ResourceManager> resourceManager_ = nullptr;
-    std::string appResourcePath_ { "" };
-    std::string sysResourcePath_ { "" };
+  std::shared_ptr<Context> applicationContext_ = nullptr;
+  std::shared_ptr<AppExecFwk::HapModuleInfo> hapModuleInfo_ = nullptr;
+  std::shared_ptr<Configuration> configuration_ = nullptr;
+  std::shared_ptr<Global::Resource::ResourceManager> resourceManager_ = nullptr;
+  std::string appResourcePath_{""};
+  std::string sysResourcePath_{""};
 };
 } // namespace Platform
 } // namespace AbilityRuntime

@@ -15,8 +15,8 @@
 
 #include "gtest/gtest.h"
 
-#include "ui/rs_effect_node.h"
 #include "transaction/rs_transaction_proxy.h"
+#include "ui/rs_effect_node.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -25,10 +25,10 @@ namespace OHOS {
 namespace Rosen {
 class RSEffectNodeTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSEffectNodeTest::SetUpTestCase() {}
@@ -41,10 +41,9 @@ void RSEffectNodeTest::TearDown() {}
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSEffectNodeTest, Create001, TestSize.Level1)
-{
-    RSEffectNode::SharedPtr effectNode = RSEffectNode::Create(true);
-    ASSERT_TRUE(effectNode != nullptr);
+HWTEST_F(RSEffectNodeTest, Create001, TestSize.Level1) {
+  RSEffectNode::SharedPtr effectNode = RSEffectNode::Create(true);
+  ASSERT_TRUE(effectNode != nullptr);
 }
 
 /**
@@ -53,13 +52,12 @@ HWTEST_F(RSEffectNodeTest, Create001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9KDPI
  */
-HWTEST_F(RSEffectNodeTest, Create002, TestSize.Level1)
-{
-    delete RSTransactionProxy::instance_;
-    RSTransactionProxy::instance_ = nullptr;
-    RSEffectNode::SharedPtr effectNode = RSEffectNode::Create(true);
-    EXPECT_TRUE(effectNode != nullptr);
-    RSTransactionProxy::instance_ = new RSTransactionProxy();
+HWTEST_F(RSEffectNodeTest, Create002, TestSize.Level1) {
+  delete RSTransactionProxy::instance_;
+  RSTransactionProxy::instance_ = nullptr;
+  RSEffectNode::SharedPtr effectNode = RSEffectNode::Create(true);
+  EXPECT_TRUE(effectNode != nullptr);
+  RSTransactionProxy::instance_ = new RSTransactionProxy();
 }
 
 /**
@@ -68,22 +66,21 @@ HWTEST_F(RSEffectNodeTest, Create002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9KDPI
  */
-HWTEST_F(RSEffectNodeTest, SetFreeze, TestSize.Level1)
-{
-    RSEffectNode::SharedPtr effectNode = RSEffectNode::Create(true);
-    effectNode->SetFreeze(true);
-    ASSERT_TRUE(effectNode != nullptr);
+HWTEST_F(RSEffectNodeTest, SetFreeze, TestSize.Level1) {
+  RSEffectNode::SharedPtr effectNode = RSEffectNode::Create(true);
+  effectNode->SetFreeze(true);
+  ASSERT_TRUE(effectNode != nullptr);
 
-    RSSystemProperties::GetUniRenderEnabled();
-    RSSystemProperties::isUniRenderEnabled_ = true;
-    effectNode->SetFreeze(true);
-    ASSERT_TRUE(RSSystemProperties::isUniRenderEnabled_);
+  RSSystemProperties::GetUniRenderEnabled();
+  RSSystemProperties::isUniRenderEnabled_ = true;
+  effectNode->SetFreeze(true);
+  ASSERT_TRUE(RSSystemProperties::isUniRenderEnabled_);
 
-    delete RSTransactionProxy::instance_;
-    RSTransactionProxy::instance_ = nullptr;
-    effectNode->SetFreeze(true);
-    ASSERT_TRUE(RSSystemProperties::isUniRenderEnabled_);
-    RSTransactionProxy::instance_ = new RSTransactionProxy();
+  delete RSTransactionProxy::instance_;
+  RSTransactionProxy::instance_ = nullptr;
+  effectNode->SetFreeze(true);
+  ASSERT_TRUE(RSSystemProperties::isUniRenderEnabled_);
+  RSTransactionProxy::instance_ = new RSTransactionProxy();
 }
 } // namespace Rosen
 } // namespace OHOS

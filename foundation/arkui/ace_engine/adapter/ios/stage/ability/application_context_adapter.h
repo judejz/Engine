@@ -26,15 +26,15 @@ namespace AbilityRuntime {
 namespace Platform {
 class ApplicationContextAdapter {
 public:
-    ApplicationContextAdapter() = default;
-    ~ApplicationContextAdapter() = default;
+  ApplicationContextAdapter() = default;
+  ~ApplicationContextAdapter() = default;
 
-    static std::shared_ptr<ApplicationContextAdapter> GetInstance();
-    std::vector<RunningProcessInfo> GetRunningProcessInformation();
+  static std::shared_ptr<ApplicationContextAdapter> GetInstance();
+  std::vector<RunningProcessInfo> GetRunningProcessInformation();
 
 private:
-    static std::shared_ptr<ApplicationContextAdapter> instance_;
-    static std::mutex mutex_;
+  static std::shared_ptr<ApplicationContextAdapter> instance_;
+  static std::mutex mutex_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

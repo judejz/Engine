@@ -22,34 +22,33 @@
 
 namespace OHOS::Ace::NG {
 class TabBarItemAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(TabBarItemAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(TabBarItemAccessibilityProperty, AccessibilityProperty);
 
 public:
-    TabBarItemAccessibilityProperty() = default;
+  TabBarItemAccessibilityProperty() = default;
 
-    ~TabBarItemAccessibilityProperty() override = default;
+  ~TabBarItemAccessibilityProperty() override = default;
 
-    bool IsSelected() const override
-    {
-        auto tabBarItem = host_.Upgrade();
-        CHECK_NULL_RETURN(tabBarItem, false);
-        auto tabBar = AceType::DynamicCast<FrameNode>(tabBarItem->GetParent());
-        CHECK_NULL_RETURN(tabBar, false);
-        auto layoutProperty = tabBar->GetLayoutProperty<TabBarLayoutProperty>();
-        CHECK_NULL_RETURN(layoutProperty, false);
-        auto selectedIndex = layoutProperty->GetIndicatorValue(0);
-        auto index = tabBar->GetChildFlatIndex(tabBarItem->GetId()).second;
-        return index == selectedIndex;
-    }
+  bool IsSelected() const override {
+    auto tabBarItem = host_.Upgrade();
+    CHECK_NULL_RETURN(tabBarItem, false);
+    auto tabBar = AceType::DynamicCast<FrameNode>(tabBarItem->GetParent());
+    CHECK_NULL_RETURN(tabBar, false);
+    auto layoutProperty = tabBar->GetLayoutProperty<TabBarLayoutProperty>();
+    CHECK_NULL_RETURN(layoutProperty, false);
+    auto selectedIndex = layoutProperty->GetIndicatorValue(0);
+    auto index = tabBar->GetChildFlatIndex(tabBarItem->GetId()).second;
+    return index == selectedIndex;
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        AccessibilityProperty::ToJsonValue(json, filter);
-        json->PutExtAttr("label", GetGroupText(true).c_str(), filter);
-    }
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    AccessibilityProperty::ToJsonValue(json, filter);
+    json->PutExtAttr("label", GetGroupText(true).c_str(), filter);
+  }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(TabBarItemAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(TabBarItemAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

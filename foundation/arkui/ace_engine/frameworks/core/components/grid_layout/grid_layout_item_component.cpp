@@ -20,48 +20,42 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> GridLayoutItemComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<GridLayoutItemElement>();
+RefPtr<Element> GridLayoutItemComponent::CreateElement() {
+  return AceType::MakeRefPtr<GridLayoutItemElement>();
 }
 
-RefPtr<RenderNode> GridLayoutItemComponent::CreateRenderNode()
-{
-    return RenderGridLayoutItem::Create();
+RefPtr<RenderNode> GridLayoutItemComponent::CreateRenderNode() {
+  return RenderGridLayoutItem::Create();
 }
 
-void GridLayoutItemComponent::SetColumnIndex(int32_t columnIndex)
-{
-    if (columnIndex < 0) {
-        return;
-    }
-    columnIndex_ = columnIndex;
+void GridLayoutItemComponent::SetColumnIndex(int32_t columnIndex) {
+  if (columnIndex < 0) {
+    return;
+  }
+  columnIndex_ = columnIndex;
 }
 
-void GridLayoutItemComponent::SetRowIndex(int32_t rowIndex)
-{
-    if (rowIndex < 0) {
-        return;
-    }
-    rowIndex_ = rowIndex;
+void GridLayoutItemComponent::SetRowIndex(int32_t rowIndex) {
+  if (rowIndex < 0) {
+    return;
+  }
+  rowIndex_ = rowIndex;
 }
 
-void GridLayoutItemComponent::SetColumnSpan(int32_t columnSpan)
-{
-    if (columnSpan <= 0) {
-        LOGW("Invalid columnSpan %{public}d", columnSpan);
-        return;
-    }
-    columnSpan_ = columnSpan;
+void GridLayoutItemComponent::SetColumnSpan(int32_t columnSpan) {
+  if (columnSpan <= 0) {
+    LOGW("Invalid columnSpan %{public}d", columnSpan);
+    return;
+  }
+  columnSpan_ = columnSpan;
 }
 
-void GridLayoutItemComponent::SetRowSpan(int32_t rowSpan)
-{
-    if (rowSpan <= 0) {
-        LOGW("Invalid rowSpan %{public}d", rowSpan);
-        return;
-    }
-    rowSpan_ = rowSpan;
+void GridLayoutItemComponent::SetRowSpan(int32_t rowSpan) {
+  if (rowSpan <= 0) {
+    LOGW("Invalid rowSpan %{public}d", rowSpan);
+    return;
+  }
+  rowSpan_ = rowSpan;
 }
 
 } // namespace OHOS::Ace

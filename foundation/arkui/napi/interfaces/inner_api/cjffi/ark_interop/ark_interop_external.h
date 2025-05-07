@@ -16,15 +16,15 @@
 #ifndef NAPI_ARK_INTEROP_EXTERNAL_H
 #define NAPI_ARK_INTEROP_EXTERNAL_H
 
-#include "ecmascript/napi/include/jsnapi.h"
 #include "ark_interop_napi.h"
+#include "ecmascript/napi/include/jsnapi.h"
 
 // below interface will be export, but not available for user
 
 DECL_START
 
-EXPORT void ARKTS_SetCJModuleCallback(struct ARKTS_ModuleCallbacks* callback);
-EXPORT panda::JSValueRef* ARKTS_LoadModule(ARKTS_Env env, const char* dllName);
+EXPORT void ARKTS_SetCJModuleCallback(struct ARKTS_ModuleCallbacks *callback);
+EXPORT panda::JSValueRef *ARKTS_LoadModule(ARKTS_Env env, const char *dllName);
 
 DECL_END
 

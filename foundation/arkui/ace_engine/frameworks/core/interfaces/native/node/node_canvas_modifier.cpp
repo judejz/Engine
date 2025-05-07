@@ -20,16 +20,15 @@
 
 namespace OHOS::Ace::NG::NodeModifier {
 
-void SetCanvasOnReady(ArkUINodeHandle node, void* extraParam)
-{
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto onChange = []() {
-        ArkUINodeEvent event;
-        event.kind = COMPONENT_ASYNC_EVENT;
-        event.componentAsyncEvent.subKind = ON_CANVAS_READY;
-        SendArkUIAsyncEvent(&event);
-    };
-    CanvasModelNG::SetOnReady(frameNode, std::move(onChange));
+void SetCanvasOnReady(ArkUINodeHandle node, void *extraParam) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto onChange = []() {
+    ArkUINodeEvent event;
+    event.kind = COMPONENT_ASYNC_EVENT;
+    event.componentAsyncEvent.subKind = ON_CANVAS_READY;
+    SendArkUIAsyncEvent(&event);
+  };
+  CanvasModelNG::SetOnReady(frameNode, std::move(onChange));
 }
 } // namespace OHOS::Ace::NG::NodeModifier

@@ -43,36 +43,35 @@ constexpr int NEGATIVE_BIG_INT = -100000000;
 constexpr int CHILD_NODE_ID = 100;
 constexpr Color SELECTED_COLOR = Color(0XFFFF0000);
 constexpr Color SWITCH_POINT_COLOR = Color(0XFFFFFF00);
-const std::vector<NG::ToggleType> TOGGLE_TYPE = { ToggleType::CHECKBOX, ToggleType::BUTTON, ToggleType::SWITCH };
+const std::vector<NG::ToggleType> TOGGLE_TYPE = {
+    ToggleType::CHECKBOX, ToggleType::BUTTON, ToggleType::SWITCH};
 } // namespace
 
 class ToggleContentModifierAddTestNg : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
 
 protected:
-    static PaddingPropertyF CreatePadding(Dimension length);
+  static PaddingPropertyF CreatePadding(Dimension length);
 };
 
-void ToggleContentModifierAddTestNg::SetUpTestCase()
-{
-    MockPipelineContext::SetUp();
+void ToggleContentModifierAddTestNg::SetUpTestCase() {
+  MockPipelineContext::SetUp();
 }
 
-void ToggleContentModifierAddTestNg::TearDownTestCase()
-{
-    MockPipelineContext::TearDown();
+void ToggleContentModifierAddTestNg::TearDownTestCase() {
+  MockPipelineContext::TearDown();
 }
 
-PaddingPropertyF ToggleContentModifierAddTestNg::CreatePadding(Dimension length)
-{
-    PaddingPropertyF padding;
-    padding.left = length.ConvertToPx();
-    padding.right = length.ConvertToPx();
-    padding.top = length.ConvertToPx();
-    padding.bottom = length.ConvertToPx();
-    return padding;
+PaddingPropertyF
+ToggleContentModifierAddTestNg::CreatePadding(Dimension length) {
+  PaddingPropertyF padding;
+  padding.left = length.ConvertToPx();
+  padding.right = length.ConvertToPx();
+  padding.top = length.ConvertToPx();
+  padding.bottom = length.ConvertToPx();
+  return padding;
 }
 
 /**
@@ -80,34 +79,36 @@ PaddingPropertyF ToggleContentModifierAddTestNg::CreatePadding(Dimension length)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[1], IS_ON);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<ToggleButtonPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. get parament to pattern SwitchIsOn
-     */
-    pattern->SetButtonPress(BIG_INT);
-    /**
-     * @tc.steps: step3.get paint property.
-     * @tc.expected: check the switch property value.
-     */
-    auto switchPaintProperty = frameNode->GetPaintProperty<ToggleButtonPaintProperty>();
-    ASSERT_NE(switchPaintProperty, nullptr);
-    bool isOn = false;
-    if (switchPaintProperty->HasIsOn()) {
-        isOn = switchPaintProperty->GetIsOnValue();
-    } else {
-        isOn = false;
-    }
-    EXPECT_EQ(isOn, IS_ON);
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[1], IS_ON);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<ToggleButtonPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. get parament to pattern SwitchIsOn
+   */
+  pattern->SetButtonPress(BIG_INT);
+  /**
+   * @tc.steps: step3.get paint property.
+   * @tc.expected: check the switch property value.
+   */
+  auto switchPaintProperty =
+      frameNode->GetPaintProperty<ToggleButtonPaintProperty>();
+  ASSERT_NE(switchPaintProperty, nullptr);
+  bool isOn = false;
+  if (switchPaintProperty->HasIsOn()) {
+    isOn = switchPaintProperty->GetIsOnValue();
+  } else {
+    isOn = false;
+  }
+  EXPECT_EQ(isOn, IS_ON);
 }
 
 /**
@@ -115,34 +116,36 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg001, Test
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<CheckBoxPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. get parament to pattern SwitchIsOn
-     */
-    pattern->SetCheckBoxSelect(IS_ON);
-    /**
-     * @tc.steps: step3.get paint property.
-     * @tc.expected: check the switch property value.
-     */
-    auto switchPaintProperty = frameNode->GetPaintProperty<CheckBoxPaintProperty>();
-    ASSERT_NE(switchPaintProperty, nullptr);
-    bool isOn = false;
-    if (switchPaintProperty->HasCheckBoxSelect()) {
-        isOn = switchPaintProperty->GetCheckBoxSelectValue();
-    } else {
-        isOn = false;
-    }
-    EXPECT_EQ(isOn, IS_ON);
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg002,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<CheckBoxPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. get parament to pattern SwitchIsOn
+   */
+  pattern->SetCheckBoxSelect(IS_ON);
+  /**
+   * @tc.steps: step3.get paint property.
+   * @tc.expected: check the switch property value.
+   */
+  auto switchPaintProperty =
+      frameNode->GetPaintProperty<CheckBoxPaintProperty>();
+  ASSERT_NE(switchPaintProperty, nullptr);
+  bool isOn = false;
+  if (switchPaintProperty->HasCheckBoxSelect()) {
+    isOn = switchPaintProperty->GetCheckBoxSelectValue();
+  } else {
+    isOn = false;
+  }
+  EXPECT_EQ(isOn, IS_ON);
 }
 
 /**
@@ -150,34 +153,36 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg002, Test
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<CheckBoxPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. get parament to pattern SwitchIsOn
-     */
-    pattern->SetCheckBoxSelect(false);
-    /**
-     * @tc.steps: step3.get paint property.
-     * @tc.expected: check the switch property value.
-     */
-    auto switchPaintProperty = frameNode->GetPaintProperty<CheckBoxPaintProperty>();
-    ASSERT_NE(switchPaintProperty, nullptr);
-    bool isOn = false;
-    if (switchPaintProperty->HasCheckBoxSelect()) {
-        isOn = switchPaintProperty->GetCheckBoxSelectValue();
-    } else {
-        isOn = false;
-    }
-    EXPECT_EQ(isOn, false);
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg003,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<CheckBoxPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. get parament to pattern SwitchIsOn
+   */
+  pattern->SetCheckBoxSelect(false);
+  /**
+   * @tc.steps: step3.get paint property.
+   * @tc.expected: check the switch property value.
+   */
+  auto switchPaintProperty =
+      frameNode->GetPaintProperty<CheckBoxPaintProperty>();
+  ASSERT_NE(switchPaintProperty, nullptr);
+  bool isOn = false;
+  if (switchPaintProperty->HasCheckBoxSelect()) {
+    isOn = switchPaintProperty->GetCheckBoxSelectValue();
+  } else {
+    isOn = false;
+  }
+  EXPECT_EQ(isOn, false);
 }
 
 /**
@@ -185,34 +190,36 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg003, Test
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<CheckBoxPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. get parament to pattern SwitchIsOn
-     */
-    pattern->SetCheckBoxSelect(0);
-    /**
-     * @tc.steps: step3.get paint property.
-     * @tc.expected: check the switch property value.
-     */
-    auto switchPaintProperty = frameNode->GetPaintProperty<CheckBoxPaintProperty>();
-    ASSERT_NE(switchPaintProperty, nullptr);
-    bool isOn = false;
-    if (switchPaintProperty->HasCheckBoxSelect()) {
-        isOn = switchPaintProperty->GetCheckBoxSelectValue();
-    } else {
-        isOn = false;
-    }
-    EXPECT_EQ(isOn, false);
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg004,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<CheckBoxPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. get parament to pattern SwitchIsOn
+   */
+  pattern->SetCheckBoxSelect(0);
+  /**
+   * @tc.steps: step3.get paint property.
+   * @tc.expected: check the switch property value.
+   */
+  auto switchPaintProperty =
+      frameNode->GetPaintProperty<CheckBoxPaintProperty>();
+  ASSERT_NE(switchPaintProperty, nullptr);
+  bool isOn = false;
+  if (switchPaintProperty->HasCheckBoxSelect()) {
+    isOn = switchPaintProperty->GetCheckBoxSelectValue();
+  } else {
+    isOn = false;
+  }
+  EXPECT_EQ(isOn, false);
 }
 
 /**
@@ -220,34 +227,36 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg004, Test
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<CheckBoxPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. get parament to pattern SwitchIsOn
-     */
-    pattern->SetCheckBoxSelect(NEGATIVE_BIG_INT);
-    /**
-     * @tc.steps: step3.get paint property.
-     * @tc.expected: check the switch property value.
-     */
-    auto switchPaintProperty = frameNode->GetPaintProperty<CheckBoxPaintProperty>();
-    ASSERT_NE(switchPaintProperty, nullptr);
-    bool isOn = false;
-    if (switchPaintProperty->HasCheckBoxSelect()) {
-        isOn = switchPaintProperty->GetCheckBoxSelectValue();
-    } else {
-        isOn = false;
-    }
-    EXPECT_EQ(isOn, IS_ON);
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg005,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<CheckBoxPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. get parament to pattern SwitchIsOn
+   */
+  pattern->SetCheckBoxSelect(NEGATIVE_BIG_INT);
+  /**
+   * @tc.steps: step3.get paint property.
+   * @tc.expected: check the switch property value.
+   */
+  auto switchPaintProperty =
+      frameNode->GetPaintProperty<CheckBoxPaintProperty>();
+  ASSERT_NE(switchPaintProperty, nullptr);
+  bool isOn = false;
+  if (switchPaintProperty->HasCheckBoxSelect()) {
+    isOn = switchPaintProperty->GetCheckBoxSelectValue();
+  } else {
+    isOn = false;
+  }
+  EXPECT_EQ(isOn, IS_ON);
 }
 
 /**
@@ -255,47 +264,48 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg005, Test
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg006, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init CheckBox node
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<CheckBoxPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set ToggleConfiguration
-     */
-    pattern->SetCheckBoxSelect(NEGATIVE_BIG_INT);
-    auto eventHub = frameNode->GetEventHub<NG::CheckBoxEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(IS_ON);
-    /**
-     * @tc.steps: step3. Make builderFunc
-     */
-    auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_ON, config.isOn_);
-                EXPECT_EQ(IS_ON, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", 0, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetToggleBuilderFunc(node);
-    pattern->FireBuilder();
-    /**
-     * @tc.steps: step5. Test GetContentModifierNode
-     */
-    auto buildNode = pattern->GetContentModifierNode();
-    /**
-     * @tc.expected: Check the CheckBox child id
-     */
-    EXPECT_EQ(0, buildNode->GetId());
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg006,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init CheckBox node
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<CheckBoxPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set ToggleConfiguration
+   */
+  pattern->SetCheckBoxSelect(NEGATIVE_BIG_INT);
+  auto eventHub = frameNode->GetEventHub<NG::CheckBoxEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(IS_ON);
+  /**
+   * @tc.steps: step3. Make builderFunc
+   */
+  auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(IS_ON, config.isOn_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", 0, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetToggleBuilderFunc(node);
+  pattern->FireBuilder();
+  /**
+   * @tc.steps: step5. Test GetContentModifierNode
+   */
+  auto buildNode = pattern->GetContentModifierNode();
+  /**
+   * @tc.expected: Check the CheckBox child id
+   */
+  EXPECT_EQ(0, buildNode->GetId());
 }
 
 /**
@@ -303,47 +313,48 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg006, Test
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init CheckBox node
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<CheckBoxPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set ToggleConfiguration
-     */
-    pattern->SetCheckBoxSelect(NEGATIVE_BIG_INT);
-    auto eventHub = frameNode->GetEventHub<NG::CheckBoxEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(IS_ON);
-    /**
-     * @tc.steps: step3. Make builderFunc
-     */
-    auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_ON, config.isOn_);
-                EXPECT_EQ(IS_ON, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", BIG_INT, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetToggleBuilderFunc(node);
-    pattern->FireBuilder();
-    /**
-     * @tc.steps: step5. Test GetContentModifierNode
-     */
-    auto buildNode = pattern->GetContentModifierNode();
-    /**
-     * @tc.expected: Check the CheckBox child id
-     */
-    EXPECT_EQ(BIG_INT, buildNode->GetId());
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg007,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init CheckBox node
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<CheckBoxPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set ToggleConfiguration
+   */
+  pattern->SetCheckBoxSelect(NEGATIVE_BIG_INT);
+  auto eventHub = frameNode->GetEventHub<NG::CheckBoxEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(IS_ON);
+  /**
+   * @tc.steps: step3. Make builderFunc
+   */
+  auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(IS_ON, config.isOn_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", BIG_INT, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetToggleBuilderFunc(node);
+  pattern->FireBuilder();
+  /**
+   * @tc.steps: step5. Test GetContentModifierNode
+   */
+  auto buildNode = pattern->GetContentModifierNode();
+  /**
+   * @tc.expected: Check the CheckBox child id
+   */
+  EXPECT_EQ(BIG_INT, buildNode->GetId());
 }
 
 /**
@@ -351,47 +362,48 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg007, Test
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg008, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init CheckBox node
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<CheckBoxPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set ToggleConfiguration
-     */
-    pattern->SetCheckBoxSelect(NEGATIVE_BIG_INT);
-    auto eventHub = frameNode->GetEventHub<NG::CheckBoxEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(IS_ON);
-    /**
-     * @tc.steps: step3. Make builderFunc
-     */
-    auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_ON, config.isOn_);
-                EXPECT_EQ(IS_ON, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", NEGATIVE_BIG_INT, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetToggleBuilderFunc(node);
-    pattern->FireBuilder();
-    /**
-     * @tc.steps: step5. Test GetContentModifierNode
-     */
-    auto buildNode = pattern->GetContentModifierNode();
-    /**
-     * @tc.expected: Check the CheckBox child id
-     */
-    EXPECT_EQ(NEGATIVE_BIG_INT, buildNode->GetId());
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg008,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init CheckBox node
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<CheckBoxPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set ToggleConfiguration
+   */
+  pattern->SetCheckBoxSelect(NEGATIVE_BIG_INT);
+  auto eventHub = frameNode->GetEventHub<NG::CheckBoxEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(IS_ON);
+  /**
+   * @tc.steps: step3. Make builderFunc
+   */
+  auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(IS_ON, config.isOn_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", NEGATIVE_BIG_INT, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetToggleBuilderFunc(node);
+  pattern->FireBuilder();
+  /**
+   * @tc.steps: step5. Test GetContentModifierNode
+   */
+  auto buildNode = pattern->GetContentModifierNode();
+  /**
+   * @tc.expected: Check the CheckBox child id
+   */
+  EXPECT_EQ(NEGATIVE_BIG_INT, buildNode->GetId());
 }
 
 /**
@@ -399,47 +411,48 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg008, Test
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg009, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init CheckBox node
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<CheckBoxPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set ToggleConfiguration
-     */
-    pattern->SetCheckBoxSelect(IS_ON);
-    auto eventHub = frameNode->GetEventHub<NG::CheckBoxEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(IS_ON);
-    /**
-     * @tc.steps: step3. Make builderFunc
-     */
-    auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_ON, config.isOn_);
-                EXPECT_EQ(IS_ON, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", NEGATIVE_BIG_INT, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetToggleBuilderFunc(node);
-    pattern->FireBuilder();
-    /**
-     * @tc.steps: step5. Test GetContentModifierNode
-     */
-    auto buildNode = pattern->GetContentModifierNode();
-    /**
-     * @tc.expected: Check the CheckBox child id
-     */
-    EXPECT_EQ(NEGATIVE_BIG_INT, buildNode->GetId());
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg009,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init CheckBox node
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<CheckBoxPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set ToggleConfiguration
+   */
+  pattern->SetCheckBoxSelect(IS_ON);
+  auto eventHub = frameNode->GetEventHub<NG::CheckBoxEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(IS_ON);
+  /**
+   * @tc.steps: step3. Make builderFunc
+   */
+  auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(IS_ON, config.isOn_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", NEGATIVE_BIG_INT, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetToggleBuilderFunc(node);
+  pattern->FireBuilder();
+  /**
+   * @tc.steps: step5. Test GetContentModifierNode
+   */
+  auto buildNode = pattern->GetContentModifierNode();
+  /**
+   * @tc.expected: Check the CheckBox child id
+   */
+  EXPECT_EQ(NEGATIVE_BIG_INT, buildNode->GetId());
 }
 
 /**
@@ -447,47 +460,48 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg009, Test
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg010, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init CheckBox node
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<CheckBoxPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set ToggleConfiguration
-     */
-    pattern->SetCheckBoxSelect(1);
-    auto eventHub = frameNode->GetEventHub<NG::CheckBoxEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(IS_ON);
-    /**
-     * @tc.steps: step3. Make builderFunc
-     */
-    auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_ON, config.isOn_);
-                EXPECT_EQ(IS_ON, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", NEGATIVE_BIG_INT, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetToggleBuilderFunc(node);
-    pattern->FireBuilder();
-    /**
-     * @tc.steps: step5. Test GetContentModifierNode
-     */
-    auto buildNode = pattern->GetContentModifierNode();
-    /**
-     * @tc.expected: Check the CheckBox child id
-     */
-    EXPECT_EQ(NEGATIVE_BIG_INT, buildNode->GetId());
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg010,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init CheckBox node
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<CheckBoxPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set ToggleConfiguration
+   */
+  pattern->SetCheckBoxSelect(1);
+  auto eventHub = frameNode->GetEventHub<NG::CheckBoxEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(IS_ON);
+  /**
+   * @tc.steps: step3. Make builderFunc
+   */
+  auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(IS_ON, config.isOn_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", NEGATIVE_BIG_INT, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetToggleBuilderFunc(node);
+  pattern->FireBuilder();
+  /**
+   * @tc.steps: step5. Test GetContentModifierNode
+   */
+  auto buildNode = pattern->GetContentModifierNode();
+  /**
+   * @tc.expected: Check the CheckBox child id
+   */
+  EXPECT_EQ(NEGATIVE_BIG_INT, buildNode->GetId());
 }
 
 /**
@@ -495,47 +509,48 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg010, Test
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg011, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init CheckBox node
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<CheckBoxPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set ToggleConfiguration
-     */
-    pattern->SetCheckBoxSelect(BIG_INT);
-    auto eventHub = frameNode->GetEventHub<NG::CheckBoxEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(IS_ON);
-    /**
-     * @tc.steps: step3. Make builderFunc
-     */
-    auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_ON, config.isOn_);
-                EXPECT_EQ(IS_ON, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", NEGATIVE_BIG_INT, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetToggleBuilderFunc(node);
-    pattern->FireBuilder();
-    /**
-     * @tc.steps: step5. Test GetContentModifierNode
-     */
-    auto buildNode = pattern->GetContentModifierNode();
-    /**
-     * @tc.expected: Check the CheckBox child id
-     */
-    EXPECT_EQ(NEGATIVE_BIG_INT, buildNode->GetId());
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg011,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init CheckBox node
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<CheckBoxPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set ToggleConfiguration
+   */
+  pattern->SetCheckBoxSelect(BIG_INT);
+  auto eventHub = frameNode->GetEventHub<NG::CheckBoxEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(IS_ON);
+  /**
+   * @tc.steps: step3. Make builderFunc
+   */
+  auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(IS_ON, config.isOn_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", NEGATIVE_BIG_INT, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetToggleBuilderFunc(node);
+  pattern->FireBuilder();
+  /**
+   * @tc.steps: step5. Test GetContentModifierNode
+   */
+  auto buildNode = pattern->GetContentModifierNode();
+  /**
+   * @tc.expected: Check the CheckBox child id
+   */
+  EXPECT_EQ(NEGATIVE_BIG_INT, buildNode->GetId());
 }
 
 /**
@@ -543,39 +558,40 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg011, Test
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg012, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Toggle node
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<CheckBoxPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set toggleConfiguration
-     */
-    pattern->SetCheckBoxSelect(NEGATIVE_BIG_INT);
-    auto eventHub = frameNode->GetEventHub<NG::CheckBoxEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(IS_ON);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_ON, config.isOn_);
-                EXPECT_EQ(IS_ON, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    toggleModelNG.SetBuilderFunc(AceType::RawPtr(frameNode), node);
-    pattern->BuildContentModifierNode();
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg012,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Toggle node
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<CheckBoxPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set toggleConfiguration
+   */
+  pattern->SetCheckBoxSelect(NEGATIVE_BIG_INT);
+  auto eventHub = frameNode->GetEventHub<NG::CheckBoxEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(IS_ON);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(IS_ON, config.isOn_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  toggleModelNG.SetBuilderFunc(AceType::RawPtr(frameNode), node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -583,39 +599,40 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg012, Test
  * @tc.desc: SetToggleBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg013, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Toggle node
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[1], IS_ON);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<ToggleButtonPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set toggleConfiguration
-     */
-    pattern->SetButtonPress(IS_ON);
-    auto eventHub = frameNode->GetEventHub<NG::ToggleButtonEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(IS_ON);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_ON, config.isOn_);
-                EXPECT_EQ(IS_ON, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    toggleModelNG.SetBuilderFunc(AceType::RawPtr(frameNode), node);
-    pattern->BuildContentModifierNode();
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg013,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Toggle node
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[1], IS_ON);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<ToggleButtonPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set toggleConfiguration
+   */
+  pattern->SetButtonPress(IS_ON);
+  auto eventHub = frameNode->GetEventHub<NG::ToggleButtonEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(IS_ON);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(IS_ON, config.isOn_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  toggleModelNG.SetBuilderFunc(AceType::RawPtr(frameNode), node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -623,39 +640,40 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg013, Test
  * @tc.desc: SetToggleBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg014, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Toggle node
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<SwitchPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set toggleConfiguration
-     */
-    pattern->SetSwitchIsOn(IS_ON);
-    auto eventHub = frameNode->GetEventHub<NG::SwitchEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(IS_ON);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_ON, config.isOn_);
-                EXPECT_EQ(IS_ON, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    toggleModelNG.SetBuilderFunc(AceType::RawPtr(frameNode), node);
-    pattern->BuildContentModifierNode();
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg014,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Toggle node
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<SwitchPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set toggleConfiguration
+   */
+  pattern->SetSwitchIsOn(IS_ON);
+  auto eventHub = frameNode->GetEventHub<NG::SwitchEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(IS_ON);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(IS_ON, config.isOn_);
+    EXPECT_EQ(IS_ON, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  toggleModelNG.SetBuilderFunc(AceType::RawPtr(frameNode), node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -663,34 +681,36 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg014, Test
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg015, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<CheckBoxPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. get parament to pattern SwitchIsOn
-     */
-    toggleModelNG.SetChangeValue(AceType::RawPtr(frameNode), -1);
-    /**
-     * @tc.steps: step3.get paint property.
-     * @tc.expected: check the switch property value.
-     */
-    auto switchPaintProperty = frameNode->GetPaintProperty<CheckBoxPaintProperty>();
-    ASSERT_NE(switchPaintProperty, nullptr);
-    bool isOn = false;
-    if (switchPaintProperty->HasCheckBoxSelect()) {
-        isOn = switchPaintProperty->GetCheckBoxSelectValue();
-    } else {
-        isOn = false;
-    }
-    EXPECT_EQ(isOn, IS_ON);
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg015,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<CheckBoxPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. get parament to pattern SwitchIsOn
+   */
+  toggleModelNG.SetChangeValue(AceType::RawPtr(frameNode), -1);
+  /**
+   * @tc.steps: step3.get paint property.
+   * @tc.expected: check the switch property value.
+   */
+  auto switchPaintProperty =
+      frameNode->GetPaintProperty<CheckBoxPaintProperty>();
+  ASSERT_NE(switchPaintProperty, nullptr);
+  bool isOn = false;
+  if (switchPaintProperty->HasCheckBoxSelect()) {
+    isOn = switchPaintProperty->GetCheckBoxSelectValue();
+  } else {
+    isOn = false;
+  }
+  EXPECT_EQ(isOn, IS_ON);
 }
 
 /**
@@ -698,34 +718,36 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg015, Test
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg016, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[1], IS_ON);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<ToggleButtonPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. get parament to pattern SwitchIsOn
-     */
-    toggleModelNG.SetChangeValue(AceType::RawPtr(frameNode), IS_ON);
-    /**
-     * @tc.steps: step3.get paint property.
-     * @tc.expected: check the switch property value.
-     */
-    auto switchPaintProperty = frameNode->GetPaintProperty<ToggleButtonPaintProperty>();
-    ASSERT_NE(switchPaintProperty, nullptr);
-    bool isOn = false;
-    if (switchPaintProperty->HasIsOn()) {
-        isOn = switchPaintProperty->GetIsOnValue();
-    } else {
-        isOn = false;
-    }
-    EXPECT_EQ(isOn, IS_ON);
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg016,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[1], IS_ON);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<ToggleButtonPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. get parament to pattern SwitchIsOn
+   */
+  toggleModelNG.SetChangeValue(AceType::RawPtr(frameNode), IS_ON);
+  /**
+   * @tc.steps: step3.get paint property.
+   * @tc.expected: check the switch property value.
+   */
+  auto switchPaintProperty =
+      frameNode->GetPaintProperty<ToggleButtonPaintProperty>();
+  ASSERT_NE(switchPaintProperty, nullptr);
+  bool isOn = false;
+  if (switchPaintProperty->HasIsOn()) {
+    isOn = switchPaintProperty->GetIsOnValue();
+  } else {
+    isOn = false;
+  }
+  EXPECT_EQ(isOn, IS_ON);
 }
 
 /**
@@ -733,34 +755,35 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg016, Test
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg017, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<SwitchPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. get parament to pattern SwitchIsOn
-     */
-    toggleModelNG.SetChangeValue(AceType::RawPtr(frameNode), IS_ON);
-    /**
-     * @tc.steps: step3.get paint property.
-     * @tc.expected: check the switch property value.
-     */
-    auto switchPaintProperty = frameNode->GetPaintProperty<SwitchPaintProperty>();
-    ASSERT_NE(switchPaintProperty, nullptr);
-    bool isOn = false;
-    if (switchPaintProperty->HasIsOn()) {
-        isOn = switchPaintProperty->GetIsOnValue();
-    } else {
-        isOn = false;
-    }
-    EXPECT_EQ(isOn, IS_ON);
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg017,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<SwitchPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. get parament to pattern SwitchIsOn
+   */
+  toggleModelNG.SetChangeValue(AceType::RawPtr(frameNode), IS_ON);
+  /**
+   * @tc.steps: step3.get paint property.
+   * @tc.expected: check the switch property value.
+   */
+  auto switchPaintProperty = frameNode->GetPaintProperty<SwitchPaintProperty>();
+  ASSERT_NE(switchPaintProperty, nullptr);
+  bool isOn = false;
+  if (switchPaintProperty->HasIsOn()) {
+    isOn = switchPaintProperty->GetIsOnValue();
+  } else {
+    isOn = false;
+  }
+  EXPECT_EQ(isOn, IS_ON);
 }
 
 /**
@@ -768,36 +791,39 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg017, Test
  * @tc.desc: Test event function of toggle with checkbox.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg018, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create toggle and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
-    auto checkBoxFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(checkBoxFrameNode, nullptr);
-    EXPECT_EQ(checkBoxFrameNode->GetTag(), V2::CHECKBOX_ETS_TAG);
-    toggleModelNG.SetSelectedColor(AceType::RawPtr(checkBoxFrameNode), SELECTED_COLOR);
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg018,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create toggle and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
+  auto checkBoxFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(checkBoxFrameNode, nullptr);
+  EXPECT_EQ(checkBoxFrameNode->GetTag(), V2::CHECKBOX_ETS_TAG);
+  toggleModelNG.SetSelectedColor(AceType::RawPtr(checkBoxFrameNode),
+                                 SELECTED_COLOR);
 
-    /**
-     * @tc.steps: step2. set toggle event.
-     * @tc.expected: step2. function is called.
-     */
-    bool stateChange = true;
-    auto onChange = [&stateChange](bool flag) { stateChange = flag; };
-    toggleModelNG.OnChange(AceType::RawPtr(checkBoxFrameNode), onChange);
+  /**
+   * @tc.steps: step2. set toggle event.
+   * @tc.expected: step2. function is called.
+   */
+  bool stateChange = true;
+  auto onChange = [&stateChange](bool flag) { stateChange = flag; };
+  toggleModelNG.OnChange(AceType::RawPtr(checkBoxFrameNode), onChange);
 
-    /**
-     * @tc.steps: step3. call the event entry function.
-     * @tc.expected: step3. check whether the value is correct.
-     */
-    auto pattern = AceType::DynamicCast<CheckBoxPattern>(checkBoxFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<CheckBoxPaintProperty>();
-    EXPECT_NE(paintProperty, nullptr);
-    EXPECT_EQ(paintProperty->GetCheckBoxSelect(), IS_ON);
-    EXPECT_EQ(paintProperty->GetCheckBoxSelectedColor(), SELECTED_COLOR);
+  /**
+   * @tc.steps: step3. call the event entry function.
+   * @tc.expected: step3. check whether the value is correct.
+   */
+  auto pattern =
+      AceType::DynamicCast<CheckBoxPattern>(checkBoxFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<CheckBoxPaintProperty>();
+  EXPECT_NE(paintProperty, nullptr);
+  EXPECT_EQ(paintProperty->GetCheckBoxSelect(), IS_ON);
+  EXPECT_EQ(paintProperty->GetCheckBoxSelectedColor(), SELECTED_COLOR);
 }
 
 /**
@@ -805,34 +831,37 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg018, Test
  * @tc.desc: Test event function of toggle with button.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg019, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create toggle and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[1], IS_ON);
-    auto buttonFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(buttonFrameNode, nullptr);
-    EXPECT_EQ(buttonFrameNode->GetTag(), V2::TOGGLE_ETS_TAG);
-    toggleModelNG.SetSelectedColor(AceType::RawPtr(buttonFrameNode), SELECTED_COLOR);
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg019,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create toggle and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[1], IS_ON);
+  auto buttonFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(buttonFrameNode, nullptr);
+  EXPECT_EQ(buttonFrameNode->GetTag(), V2::TOGGLE_ETS_TAG);
+  toggleModelNG.SetSelectedColor(AceType::RawPtr(buttonFrameNode),
+                                 SELECTED_COLOR);
 
-    /**
-     * @tc.steps: step2. set toggle event.
-     * @tc.expected: step2. function is called.
-     */
-    bool stateChange = true;
-    auto onChange = [&stateChange](bool flag) { stateChange = flag; };
-    toggleModelNG.OnChange(AceType::RawPtr(buttonFrameNode), onChange);
+  /**
+   * @tc.steps: step2. set toggle event.
+   * @tc.expected: step2. function is called.
+   */
+  bool stateChange = true;
+  auto onChange = [&stateChange](bool flag) { stateChange = flag; };
+  toggleModelNG.OnChange(AceType::RawPtr(buttonFrameNode), onChange);
 
-    /**
-     * @tc.steps: step3. call the event entry function.
-     * @tc.expected: step3. check whether the value is correct.
-     */
-    auto paintProperty = buttonFrameNode->GetPaintProperty<ToggleButtonPaintProperty>();
-    EXPECT_NE(paintProperty, nullptr);
-    EXPECT_EQ(paintProperty->GetIsOn(), IS_ON);
-    EXPECT_EQ(paintProperty->GetSelectedColor(), SELECTED_COLOR);
+  /**
+   * @tc.steps: step3. call the event entry function.
+   * @tc.expected: step3. check whether the value is correct.
+   */
+  auto paintProperty =
+      buttonFrameNode->GetPaintProperty<ToggleButtonPaintProperty>();
+  EXPECT_NE(paintProperty, nullptr);
+  EXPECT_EQ(paintProperty->GetIsOn(), IS_ON);
+  EXPECT_EQ(paintProperty->GetSelectedColor(), SELECTED_COLOR);
 }
 
 /**
@@ -840,35 +869,37 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg019, Test
  * @tc.desc: Test event function of toggle with switch.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg020, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create toggle and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(switchFrameNode, nullptr);
-    EXPECT_EQ(switchFrameNode->GetTag(), V2::TOGGLE_ETS_TAG);
-    toggleModelNG.SetSelectedColor(AceType::RawPtr(switchFrameNode), SELECTED_COLOR);
-    toggleModelNG.SetSwitchPointColor(SWITCH_POINT_COLOR);
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg020,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create toggle and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(switchFrameNode, nullptr);
+  EXPECT_EQ(switchFrameNode->GetTag(), V2::TOGGLE_ETS_TAG);
+  toggleModelNG.SetSelectedColor(AceType::RawPtr(switchFrameNode),
+                                 SELECTED_COLOR);
+  toggleModelNG.SetSwitchPointColor(SWITCH_POINT_COLOR);
 
-    /**
-     * @tc.steps: step2. set toggle event.
-     * @tc.expected: step2. function is called.
-     */
-    bool stateChange = true;
-    auto onChange = [&stateChange](bool flag) { stateChange = flag; };
-    toggleModelNG.OnChange(AceType::RawPtr(switchFrameNode), onChange);
+  /**
+   * @tc.steps: step2. set toggle event.
+   * @tc.expected: step2. function is called.
+   */
+  bool stateChange = true;
+  auto onChange = [&stateChange](bool flag) { stateChange = flag; };
+  toggleModelNG.OnChange(AceType::RawPtr(switchFrameNode), onChange);
 
-    /**
-     * @tc.steps: step3. call the event entry function.
-     * @tc.expected: step3. check whether the value is correct.
-     */
-    auto eventHub = switchFrameNode->GetEventHub<SwitchEventHub>();
-    EXPECT_NE(eventHub, nullptr);
-    eventHub->UpdateChangeEvent(true);
-    EXPECT_EQ(stateChange, true);
+  /**
+   * @tc.steps: step3. call the event entry function.
+   * @tc.expected: step3. check whether the value is correct.
+   */
+  auto eventHub = switchFrameNode->GetEventHub<SwitchEventHub>();
+  EXPECT_NE(eventHub, nullptr);
+  eventHub->UpdateChangeEvent(true);
+  EXPECT_EQ(stateChange, true);
 }
 
 /**
@@ -876,22 +907,22 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg020, Test
  * @tc.desc: Test SetHoverEffect of toggle with HoverEffectType OPACITY.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg021, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create toggle and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    /**
-     * @tc.steps: step2. set toggle event.
-     * @tc.expected: step2. function is called.
-     */
-    toggleModelNG.SetHoverEffect(HoverEffectType::OPACITY);
-    auto switchPattern = frameNode->GetPattern<SwitchPattern>();
-    EXPECT_TRUE(switchPattern->showHoverEffect_);
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg021,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create toggle and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  /**
+   * @tc.steps: step2. set toggle event.
+   * @tc.expected: step2. function is called.
+   */
+  toggleModelNG.SetHoverEffect(HoverEffectType::OPACITY);
+  auto switchPattern = frameNode->GetPattern<SwitchPattern>();
+  EXPECT_TRUE(switchPattern->showHoverEffect_);
 }
 
 /**
@@ -899,22 +930,22 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg021, Test
  * @tc.desc: Test SetHoverEffect of toggle with HoverEffectType BOARD.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg022, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create toggle and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    /**
-     * @tc.steps: step2. set toggle event.
-     * @tc.expected: step2. function is called.
-     */
-    toggleModelNG.SetHoverEffect(HoverEffectType::BOARD);
-    auto switchPattern = frameNode->GetPattern<SwitchPattern>();
-    EXPECT_TRUE(switchPattern->showHoverEffect_);
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg022,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create toggle and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  /**
+   * @tc.steps: step2. set toggle event.
+   * @tc.expected: step2. function is called.
+   */
+  toggleModelNG.SetHoverEffect(HoverEffectType::BOARD);
+  auto switchPattern = frameNode->GetPattern<SwitchPattern>();
+  EXPECT_TRUE(switchPattern->showHoverEffect_);
 }
 
 /**
@@ -922,23 +953,23 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg022, Test
  * @tc.desc: Test SetHoverEffect of toggle when pattern is null.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg023, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create toggle and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    /**
-     * @tc.steps: step2. set toggle event.
-     * @tc.expected: step2. function is called.
-     */
-    auto pattern = frameNode->pattern_;
-    frameNode->pattern_ = nullptr;
-    toggleModelNG.SetHoverEffect(HoverEffectType::OPACITY);
-    frameNode->pattern_ = pattern;
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg023,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create toggle and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  /**
+   * @tc.steps: step2. set toggle event.
+   * @tc.expected: step2. function is called.
+   */
+  auto pattern = frameNode->pattern_;
+  frameNode->pattern_ = nullptr;
+  toggleModelNG.SetHoverEffect(HoverEffectType::OPACITY);
+  frameNode->pattern_ = pattern;
 }
 
 /**
@@ -946,22 +977,22 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg023, Test
  * @tc.desc: Test SetHoverEffect of toggle with HoverEffectType OPACITY.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg024, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create toggle and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    /**
-     * @tc.steps: step2. set toggle event.
-     * @tc.expected: step2. function is called.
-     */
-    toggleModelNG.SetHoverEffect(frameNode, HoverEffectType::OPACITY);
-    auto switchPattern = frameNode->GetPattern<SwitchPattern>();
-    EXPECT_TRUE(switchPattern->showHoverEffect_);
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg024,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create toggle and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  /**
+   * @tc.steps: step2. set toggle event.
+   * @tc.expected: step2. function is called.
+   */
+  toggleModelNG.SetHoverEffect(frameNode, HoverEffectType::OPACITY);
+  auto switchPattern = frameNode->GetPattern<SwitchPattern>();
+  EXPECT_TRUE(switchPattern->showHoverEffect_);
 }
 
 /**
@@ -969,22 +1000,22 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg024, Test
  * @tc.desc: Test SetHoverEffect of toggle with HoverEffectType BOARD.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg025, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create toggle and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    /**
-     * @tc.steps: step2. set toggle event.
-     * @tc.expected: step2. function is called.
-     */
-    toggleModelNG.SetHoverEffect(frameNode, HoverEffectType::BOARD);
-    auto switchPattern = frameNode->GetPattern<SwitchPattern>();
-    EXPECT_TRUE(switchPattern->showHoverEffect_);
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg025,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create toggle and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  /**
+   * @tc.steps: step2. set toggle event.
+   * @tc.expected: step2. function is called.
+   */
+  toggleModelNG.SetHoverEffect(frameNode, HoverEffectType::BOARD);
+  auto switchPattern = frameNode->GetPattern<SwitchPattern>();
+  EXPECT_TRUE(switchPattern->showHoverEffect_);
 }
 
 /**
@@ -992,23 +1023,23 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg025, Test
  * @tc.desc: Test SetHoverEffect of toggle when pattern is null.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg026, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create toggle and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    /**
-     * @tc.steps: step2. set toggle event.
-     * @tc.expected: step2. function is called.
-     */
-    auto pattern = frameNode->pattern_;
-    frameNode->pattern_ = nullptr;
-    toggleModelNG.SetHoverEffect(frameNode, HoverEffectType::OPACITY);
-    frameNode->pattern_ = pattern;
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg026,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create toggle and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  /**
+   * @tc.steps: step2. set toggle event.
+   * @tc.expected: step2. function is called.
+   */
+  auto pattern = frameNode->pattern_;
+  frameNode->pattern_ = nullptr;
+  toggleModelNG.SetHoverEffect(frameNode, HoverEffectType::OPACITY);
+  frameNode->pattern_ = pattern;
 }
 
 /**
@@ -1016,25 +1047,28 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg026, Test
  * @tc.desc: Test SetPointRadius of toggle.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg027, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create toggle and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(switchFrameNode, nullptr);
-    toggleModelNG.SetPointRadius(AceType::RawPtr(switchFrameNode), Dimension(10));
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg027,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create toggle and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(switchFrameNode, nullptr);
+  toggleModelNG.SetPointRadius(AceType::RawPtr(switchFrameNode), Dimension(10));
 
-    /**
-     * @tc.steps: step2.get switch property and check whether the property value is correct.
-     */
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    EXPECT_NE(paintProperty, nullptr);
-    EXPECT_EQ(paintProperty->GetPointRadius(), Dimension(10));
+  /**
+   * @tc.steps: step2.get switch property and check whether the property value
+   * is correct.
+   */
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  EXPECT_NE(paintProperty, nullptr);
+  EXPECT_EQ(paintProperty->GetPointRadius(), Dimension(10));
 }
 
 /**
@@ -1042,27 +1076,30 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg027, Test
  * @tc.desc: Test ResetPointRadius of toggle.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg028, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create toggle and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(switchFrameNode, nullptr);
-    toggleModelNG.ResetPointRadius(AceType::RawPtr(switchFrameNode));
-    toggleModelNG.ResetTrackBorderRadius();
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg028,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create toggle and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(switchFrameNode, nullptr);
+  toggleModelNG.ResetPointRadius(AceType::RawPtr(switchFrameNode));
+  toggleModelNG.ResetTrackBorderRadius();
 
-    /**
-     * @tc.steps: step2.get switch property and check whether the property value is correct.
-     */
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    EXPECT_NE(paintProperty, nullptr);
-    EXPECT_FALSE(paintProperty->GetPointRadius().has_value());
-    EXPECT_FALSE(paintProperty->GetTrackBorderRadius().has_value());
+  /**
+   * @tc.steps: step2.get switch property and check whether the property value
+   * is correct.
+   */
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  EXPECT_NE(paintProperty, nullptr);
+  EXPECT_FALSE(paintProperty->GetPointRadius().has_value());
+  EXPECT_FALSE(paintProperty->GetTrackBorderRadius().has_value());
 }
 
 /**
@@ -1070,38 +1107,41 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg028, Test
  * @tc.desc: Test SetSelectedColor of toggle with checkbox.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg029, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create toggle and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    std::optional<Color> selectedColor = std::optional<Color>();
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg029,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create toggle and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  std::optional<Color> selectedColor = std::optional<Color>();
 
-    toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
-    auto checkBoxFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(checkBoxFrameNode, nullptr);
-    EXPECT_EQ(checkBoxFrameNode->GetTag(), V2::CHECKBOX_ETS_TAG);
-    toggleModelNG.SetSelectedColor(AceType::RawPtr(checkBoxFrameNode), selectedColor);
+  toggleModelNG.Create(TOGGLE_TYPE[0], IS_ON);
+  auto checkBoxFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(checkBoxFrameNode, nullptr);
+  EXPECT_EQ(checkBoxFrameNode->GetTag(), V2::CHECKBOX_ETS_TAG);
+  toggleModelNG.SetSelectedColor(AceType::RawPtr(checkBoxFrameNode),
+                                 selectedColor);
 
-    /**
-     * @tc.steps: step2. set toggle event.
-     * @tc.expected: step2. function is called.
-     */
-    bool stateChange = true;
-    auto onChange = [&stateChange](bool flag) { stateChange = flag; };
-    toggleModelNG.OnChange(AceType::RawPtr(checkBoxFrameNode), onChange);
+  /**
+   * @tc.steps: step2. set toggle event.
+   * @tc.expected: step2. function is called.
+   */
+  bool stateChange = true;
+  auto onChange = [&stateChange](bool flag) { stateChange = flag; };
+  toggleModelNG.OnChange(AceType::RawPtr(checkBoxFrameNode), onChange);
 
-    /**
-     * @tc.steps: step3. call the event entry function.
-     * @tc.expected: step3. check whether the value is correct.
-     */
-    auto pattern = AceType::DynamicCast<CheckBoxPattern>(checkBoxFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<CheckBoxPaintProperty>();
-    EXPECT_NE(paintProperty, nullptr);
-    EXPECT_EQ(paintProperty->GetCheckBoxSelect(), IS_ON);
-    EXPECT_EQ(paintProperty->GetCheckBoxSelectedColor(), selectedColor);
+  /**
+   * @tc.steps: step3. call the event entry function.
+   * @tc.expected: step3. check whether the value is correct.
+   */
+  auto pattern =
+      AceType::DynamicCast<CheckBoxPattern>(checkBoxFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<CheckBoxPaintProperty>();
+  EXPECT_NE(paintProperty, nullptr);
+  EXPECT_EQ(paintProperty->GetCheckBoxSelect(), IS_ON);
+  EXPECT_EQ(paintProperty->GetCheckBoxSelectedColor(), selectedColor);
 }
 
 /**
@@ -1109,36 +1149,39 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg029, Test
  * @tc.desc: Test event function of toggle with button.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg030, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create toggle and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    std::optional<Color> selectedColor = std::optional<Color>();
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg030,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create toggle and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  std::optional<Color> selectedColor = std::optional<Color>();
 
-    toggleModelNG.Create(TOGGLE_TYPE[1], IS_ON);
-    auto buttonFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(buttonFrameNode, nullptr);
-    EXPECT_EQ(buttonFrameNode->GetTag(), V2::TOGGLE_ETS_TAG);
-    toggleModelNG.SetSelectedColor(AceType::RawPtr(buttonFrameNode), selectedColor);
+  toggleModelNG.Create(TOGGLE_TYPE[1], IS_ON);
+  auto buttonFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(buttonFrameNode, nullptr);
+  EXPECT_EQ(buttonFrameNode->GetTag(), V2::TOGGLE_ETS_TAG);
+  toggleModelNG.SetSelectedColor(AceType::RawPtr(buttonFrameNode),
+                                 selectedColor);
 
-    /**
-     * @tc.steps: step2. set toggle event.
-     * @tc.expected: step2. function is called.
-     */
-    bool stateChange = true;
-    auto onChange = [&stateChange](bool flag) { stateChange = flag; };
-    toggleModelNG.OnChange(AceType::RawPtr(buttonFrameNode), onChange);
+  /**
+   * @tc.steps: step2. set toggle event.
+   * @tc.expected: step2. function is called.
+   */
+  bool stateChange = true;
+  auto onChange = [&stateChange](bool flag) { stateChange = flag; };
+  toggleModelNG.OnChange(AceType::RawPtr(buttonFrameNode), onChange);
 
-    /**
-     * @tc.steps: step3. call the event entry function.
-     * @tc.expected: step3. check whether the value is correct.
-     */
-    auto paintProperty = buttonFrameNode->GetPaintProperty<ToggleButtonPaintProperty>();
-    EXPECT_NE(paintProperty, nullptr);
-    EXPECT_EQ(paintProperty->GetIsOn(), IS_ON);
-    EXPECT_EQ(paintProperty->GetSelectedColor(), selectedColor);
+  /**
+   * @tc.steps: step3. call the event entry function.
+   * @tc.expected: step3. check whether the value is correct.
+   */
+  auto paintProperty =
+      buttonFrameNode->GetPaintProperty<ToggleButtonPaintProperty>();
+  EXPECT_NE(paintProperty, nullptr);
+  EXPECT_EQ(paintProperty->GetIsOn(), IS_ON);
+  EXPECT_EQ(paintProperty->GetSelectedColor(), selectedColor);
 }
 
 /**
@@ -1146,38 +1189,41 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg030, Test
  * @tc.desc: Test event function of toggle with switch.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg031, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create toggle and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    std::optional<Color> selectedColor = std::optional<Color>();
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg031,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create toggle and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  std::optional<Color> selectedColor = std::optional<Color>();
 
-    toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(switchFrameNode, nullptr);
-    EXPECT_EQ(switchFrameNode->GetTag(), V2::TOGGLE_ETS_TAG);
-    toggleModelNG.SetSelectedColor(AceType::RawPtr(switchFrameNode), selectedColor);
-    toggleModelNG.SetSwitchPointColor(AceType::RawPtr(switchFrameNode), SWITCH_POINT_COLOR);
+  toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(switchFrameNode, nullptr);
+  EXPECT_EQ(switchFrameNode->GetTag(), V2::TOGGLE_ETS_TAG);
+  toggleModelNG.SetSelectedColor(AceType::RawPtr(switchFrameNode),
+                                 selectedColor);
+  toggleModelNG.SetSwitchPointColor(AceType::RawPtr(switchFrameNode),
+                                    SWITCH_POINT_COLOR);
 
-    /**
-     * @tc.steps: step2. set toggle event.
-     * @tc.expected: step2. function is called.
-     */
-    bool stateChange = true;
-    auto onChange = [&stateChange](bool flag) { stateChange = flag; };
-    toggleModelNG.OnChange(AceType::RawPtr(switchFrameNode), onChange);
+  /**
+   * @tc.steps: step2. set toggle event.
+   * @tc.expected: step2. function is called.
+   */
+  bool stateChange = true;
+  auto onChange = [&stateChange](bool flag) { stateChange = flag; };
+  toggleModelNG.OnChange(AceType::RawPtr(switchFrameNode), onChange);
 
-    /**
-     * @tc.steps: step3. call the event entry function.
-     * @tc.expected: step3. check whether the value is correct.
-     */
-    auto paintProperty = switchFrameNode->GetPaintProperty<SwitchPaintProperty>();
-    EXPECT_NE(paintProperty, nullptr);
-    EXPECT_EQ(paintProperty->GetIsOn(), IS_ON);
-    EXPECT_EQ(paintProperty->GetSelectedColor(), selectedColor);
-    EXPECT_EQ(paintProperty->GetSwitchPointColor(), SWITCH_POINT_COLOR);
+  /**
+   * @tc.steps: step3. call the event entry function.
+   * @tc.expected: step3. check whether the value is correct.
+   */
+  auto paintProperty = switchFrameNode->GetPaintProperty<SwitchPaintProperty>();
+  EXPECT_NE(paintProperty, nullptr);
+  EXPECT_EQ(paintProperty->GetIsOn(), IS_ON);
+  EXPECT_EQ(paintProperty->GetSelectedColor(), selectedColor);
+  EXPECT_EQ(paintProperty->GetSwitchPointColor(), SWITCH_POINT_COLOR);
 }
 
 /**
@@ -1185,25 +1231,28 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg031, Test
  * @tc.desc: Test SetPointRadius of toggle.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg032, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create toggle and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(switchFrameNode, nullptr);
-    switchFrameNode->paintProperty_ = nullptr;
-    toggleModelNG.SetPointRadius(AceType::RawPtr(switchFrameNode), Dimension(10));
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg032,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create toggle and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(switchFrameNode, nullptr);
+  switchFrameNode->paintProperty_ = nullptr;
+  toggleModelNG.SetPointRadius(AceType::RawPtr(switchFrameNode), Dimension(10));
 
-    /**
-     * @tc.steps: step2.get switch property and check whether the property value is correct.
-     */
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    EXPECT_EQ(paintProperty, nullptr);
+  /**
+   * @tc.steps: step2.get switch property and check whether the property value
+   * is correct.
+   */
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  EXPECT_EQ(paintProperty, nullptr);
 }
 
 /**
@@ -1211,26 +1260,29 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg032, Test
  * @tc.desc: Test ResetPointRadius of toggle.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg033, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create toggle and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(switchFrameNode, nullptr);
-    switchFrameNode->paintProperty_ = nullptr;
-    toggleModelNG.ResetPointRadius(AceType::RawPtr(switchFrameNode));
-    toggleModelNG.ResetTrackBorderRadius();
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg033,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create toggle and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(switchFrameNode, nullptr);
+  switchFrameNode->paintProperty_ = nullptr;
+  toggleModelNG.ResetPointRadius(AceType::RawPtr(switchFrameNode));
+  toggleModelNG.ResetTrackBorderRadius();
 
-    /**
-     * @tc.steps: step2.get switch property and check whether the property value is correct.
-     */
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    EXPECT_EQ(paintProperty, nullptr);
+  /**
+   * @tc.steps: step2.get switch property and check whether the property value
+   * is correct.
+   */
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  EXPECT_EQ(paintProperty, nullptr);
 }
 
 /**
@@ -1238,25 +1290,28 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg033, Test
  * @tc.desc: Test event function of toggle with switch.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg034, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create toggle and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(switchFrameNode, nullptr);
-    EXPECT_EQ(switchFrameNode->GetTag(), V2::TOGGLE_ETS_TAG);
-    switchFrameNode->paintProperty_ = nullptr;
-    toggleModelNG.SetSelectedColor(AceType::RawPtr(switchFrameNode), SELECTED_COLOR);
-    toggleModelNG.SetSwitchPointColor(AceType::RawPtr(switchFrameNode), SWITCH_POINT_COLOR);
+HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg034,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create toggle and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(TOGGLE_TYPE[2], IS_ON);
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(switchFrameNode, nullptr);
+  EXPECT_EQ(switchFrameNode->GetTag(), V2::TOGGLE_ETS_TAG);
+  switchFrameNode->paintProperty_ = nullptr;
+  toggleModelNG.SetSelectedColor(AceType::RawPtr(switchFrameNode),
+                                 SELECTED_COLOR);
+  toggleModelNG.SetSwitchPointColor(AceType::RawPtr(switchFrameNode),
+                                    SWITCH_POINT_COLOR);
 
-    /**
-     * @tc.steps: step2. get the paintProperty.
-     * @tc.expected: step2. check whether the value is correct.
-     */
-    auto paintProperty = switchFrameNode->GetPaintProperty<SwitchPaintProperty>();
-    EXPECT_EQ(paintProperty, nullptr);
+  /**
+   * @tc.steps: step2. get the paintProperty.
+   * @tc.expected: step2. check whether the value is correct.
+   */
+  auto paintProperty = switchFrameNode->GetPaintProperty<SwitchPaintProperty>();
+  EXPECT_EQ(paintProperty, nullptr);
 }
 } // namespace OHOS::Ace::NG

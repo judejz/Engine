@@ -18,8 +18,7 @@
 #include "core/common/font_manager.h"
 
 namespace OHOS::Ace {
-RefPtr<FontManager> FontManager::Create()
-{
-    return AceType::MakeRefPtr<MockFontManager>();
+RefPtr<FontManager> FontManager::Create() {
+  return AceType::MakeRefPtr<MockFontManager>();
 }
 } // namespace OHOS::Ace

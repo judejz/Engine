@@ -20,12 +20,13 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-std::shared_ptr<TexginePathEffect> TexgineDashPathEffect::Make(const float intervals[], int count, float phase)
-{
-    std::shared_ptr<RSPathEffect> effect = RSPathEffect::CreateDashPathEffect(intervals, count, phase);
-    auto pathEffect = std::make_shared<TexginePathEffect>();
-    pathEffect->SetPathEffect(effect);
-    return pathEffect;
+std::shared_ptr<TexginePathEffect>
+TexgineDashPathEffect::Make(const float intervals[], int count, float phase) {
+  std::shared_ptr<RSPathEffect> effect =
+      RSPathEffect::CreateDashPathEffect(intervals, count, phase);
+  auto pathEffect = std::make_shared<TexginePathEffect>();
+  pathEffect->SetPathEffect(effect);
+  return pathEffect;
 }
 } // namespace TextEngine
 } // namespace Rosen

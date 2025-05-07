@@ -25,33 +25,31 @@
 
 namespace OHOS::Ace::NG {
 
-using StateChangeEvent = std::function<void(const std::string&)>;
+using StateChangeEvent = std::function<void(const std::string &)>;
 
 class BubbleEventHub : public EventHub {
-    DECLARE_ACE_TYPE(BubbleEventHub, EventHub)
+  DECLARE_ACE_TYPE(BubbleEventHub, EventHub)
 
 public:
-    BubbleEventHub() = default;
-    ~BubbleEventHub() override = default;
+  BubbleEventHub() = default;
+  ~BubbleEventHub() override = default;
 
-    void SetOnStateChange(StateChangeEvent&& changeEvent)
-    {
-        changeEvent_ = std::move(changeEvent);
-    }
+  void SetOnStateChange(StateChangeEvent &&changeEvent) {
+    changeEvent_ = std::move(changeEvent);
+  }
 
-    void FireChangeEvent(bool isVisible)
-    {
-        if (changeEvent_) {
-            auto json = JsonUtil::Create(true);
-            json->Put("isVisible", isVisible);
-            changeEvent_(json->ToString());
-        }
+  void FireChangeEvent(bool isVisible) {
+    if (changeEvent_) {
+      auto json = JsonUtil::Create(true);
+      json->Put("isVisible", isVisible);
+      changeEvent_(json->ToString());
     }
+  }
 
 private:
-    StateChangeEvent changeEvent_;
-    
-    ACE_DISALLOW_COPY_AND_MOVE(BubbleEventHub);
+  StateChangeEvent changeEvent_;
+
+  ACE_DISALLOW_COPY_AND_MOVE(BubbleEventHub);
 };
 
 } // namespace OHOS::Ace::NG

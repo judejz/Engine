@@ -25,49 +25,52 @@ const std::string UNIT_AUTO = "auto";
 
 } // namespace
 
-std::string GridUtils::ParseArgs(const std::string& args)
-{
-    if (args.empty() || args.find(UNIT_AUTO) == std::string::npos) {
-        return args;
+std::string GridUtils::ParseArgs(const std::string &args) {
+  if (args.empty() || args.find(UNIT_AUTO) == std::string::npos) {
+    return args;
+  }
+  std::string rowsArgs;
+  std::vector<std::string> strs;
+  StringUtils::StringSplitter(args, ' ', strs);
+  std::string current;
+  size_t rowArgSize = strs.size();
+  for (size_t i = 0; i < rowArgSize; ++i) {
+    current = strs[i];
+    // "auto" means 1fr in grid
+    if (strs[i] == std::string(UNIT_AUTO)) {
+      current = "1fr";
     }
-    std::string rowsArgs;
-    std::vector<std::string> strs;
-    StringUtils::StringSplitter(args, ' ', strs);
-    std::string current;
-    size_t rowArgSize = strs.size();
-    for (size_t i = 0; i < rowArgSize; ++i) {
-        current = strs[i];
-        // "auto" means 1fr in grid
-        if (strs[i] == std::string(UNIT_AUTO)) {
-            current = "1fr";
-        }
-        rowsArgs += " " + current;
-    }
-    return rowsArgs;
+    rowsArgs += " " + current;
+  }
+  return rowsArgs;
 }
 
 namespace {
-inline float GetRowGap(const RefPtr<GridLayoutProperty>& props, float frameHeight)
-{
-    auto scale = props->GetLayoutConstraint()->scaleProperty;
-    return ConvertToPx(props->GetRowsGap().value_or(0.0_vp), scale, frameHeight).value_or(0);
+inline float GetRowGap(const RefPtr<GridLayoutProperty> &props,
+                       float frameHeight) {
+  auto scale = props->GetLayoutConstraint()->scaleProperty;
+  return ConvertToPx(props->GetRowsGap().value_or(0.0_vp), scale, frameHeight)
+      .value_or(0);
 }
 
-inline float GetColumnGap(const RefPtr<GridLayoutProperty>& props, float frameWidth)
-{
-    auto scale = props->GetLayoutConstraint()->scaleProperty;
-    return ConvertToPx(props->GetColumnsGap().value_or(0.0_vp), scale, frameWidth).value_or(0);
+inline float GetColumnGap(const RefPtr<GridLayoutProperty> &props,
+                          float frameWidth) {
+  auto scale = props->GetLayoutConstraint()->scaleProperty;
+  return ConvertToPx(props->GetColumnsGap().value_or(0.0_vp), scale, frameWidth)
+      .value_or(0);
 }
 } // namespace
 
-float GridUtils::GetMainGap(const RefPtr<GridLayoutProperty>& props, const SizeF& frameSize, Axis axis)
-{
-    return axis == Axis::HORIZONTAL ? GetColumnGap(props, frameSize.Width()) : GetRowGap(props, frameSize.Height());
+float GridUtils::GetMainGap(const RefPtr<GridLayoutProperty> &props,
+                            const SizeF &frameSize, Axis axis) {
+  return axis == Axis::HORIZONTAL ? GetColumnGap(props, frameSize.Width())
+                                  : GetRowGap(props, frameSize.Height());
 }
 
-float GridUtils::GetCrossGap(const RefPtr<GridLayoutProperty>& props, const SizeF& frameSize, Axis axis)
-{
-    return axis == Axis::HORIZONTAL ? GetRowGap(props, frameSize.Height()) : GetColumnGap(props, frameSize.Width());
+float GridUtils::GetCrossGap(const RefPtr<GridLayoutProperty> &props,
+                             const SizeF &frameSize, Axis axis) {
+  return axis == Axis::HORIZONTAL ? GetRowGap(props, frameSize.Height())
+                                  : GetColumnGap(props, frameSize.Width());
 }
 
 } // namespace OHOS::Ace::NG

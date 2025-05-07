@@ -23,17 +23,17 @@
 
 namespace OHOS::Ace::NG {
 class WebAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(WebAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(WebAccessibilityProperty, AccessibilityProperty);
 
 public:
-    WebAccessibilityProperty() = default;
+  WebAccessibilityProperty() = default;
 
-    ~WebAccessibilityProperty() override = default;
+  ~WebAccessibilityProperty() override = default;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(WebAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(WebAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

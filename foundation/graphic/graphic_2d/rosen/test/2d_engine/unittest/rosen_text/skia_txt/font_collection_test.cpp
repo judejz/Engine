@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "font_collection.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -22,32 +22,30 @@ using namespace testing::ext;
 namespace txt {
 class FontCollectionTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    static inline std::shared_ptr<FontCollection> fontCollection_ = nullptr;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  static inline std::shared_ptr<FontCollection> fontCollection_ = nullptr;
 };
 
-void FontCollectionTest::SetUpTestCase()
-{
-    fontCollection_ = std::make_shared<FontCollection>();
-    if (!fontCollection_) {
-        std::cout << "FontCollectionTest::SetUpTestCase error fontCollection_ is nullptr" << std::endl;
-    }
+void FontCollectionTest::SetUpTestCase() {
+  fontCollection_ = std::make_shared<FontCollection>();
+  if (!fontCollection_) {
+    std::cout
+        << "FontCollectionTest::SetUpTestCase error fontCollection_ is nullptr"
+        << std::endl;
+  }
 }
 
-void FontCollectionTest::TearDownTestCase()
-{
-}
+void FontCollectionTest::TearDownTestCase() {}
 
 /*
  * @tc.name: FontCollectionTest001
  * @tc.desc: test for GetFontManagersCount
  * @tc.type: FUNC
  */
-HWTEST_F(FontCollectionTest, FontCollectionTest001, TestSize.Level1)
-{
-    EXPECT_EQ(fontCollection_ != nullptr, true);
-    EXPECT_EQ(fontCollection_->GetFontManagersCount(), 0);
+HWTEST_F(FontCollectionTest, FontCollectionTest001, TestSize.Level1) {
+  EXPECT_EQ(fontCollection_ != nullptr, true);
+  EXPECT_EQ(fontCollection_->GetFontManagersCount(), 0);
 }
 
 /*
@@ -55,11 +53,10 @@ HWTEST_F(FontCollectionTest, FontCollectionTest001, TestSize.Level1)
  * @tc.desc: test for SetupDefaultFontManager
  * @tc.type: FUNC
  */
-HWTEST_F(FontCollectionTest, FontCollectionTest002, TestSize.Level1)
-{
-    EXPECT_EQ(fontCollection_ != nullptr, true);
-    fontCollection_->SetupDefaultFontManager();
-    EXPECT_EQ(fontCollection_->defaultFontManager_ != nullptr, true);
+HWTEST_F(FontCollectionTest, FontCollectionTest002, TestSize.Level1) {
+  EXPECT_EQ(fontCollection_ != nullptr, true);
+  fontCollection_->SetupDefaultFontManager();
+  EXPECT_EQ(fontCollection_->defaultFontManager_ != nullptr, true);
 }
 
 /*
@@ -67,11 +64,10 @@ HWTEST_F(FontCollectionTest, FontCollectionTest002, TestSize.Level1)
  * @tc.desc: test for SetDefaultFontManager
  * @tc.type: FUNC
  */
-HWTEST_F(FontCollectionTest, FontCollectionTest003, TestSize.Level1)
-{
-    EXPECT_EQ(fontCollection_ != nullptr, true);
-    fontCollection_->SetDefaultFontManager(nullptr);
-    EXPECT_EQ(fontCollection_->defaultFontManager_, nullptr);
+HWTEST_F(FontCollectionTest, FontCollectionTest003, TestSize.Level1) {
+  EXPECT_EQ(fontCollection_ != nullptr, true);
+  fontCollection_->SetDefaultFontManager(nullptr);
+  EXPECT_EQ(fontCollection_->defaultFontManager_, nullptr);
 }
 
 /*
@@ -79,11 +75,10 @@ HWTEST_F(FontCollectionTest, FontCollectionTest003, TestSize.Level1)
  * @tc.desc: test for SetAssetFontManager
  * @tc.type: FUNC
  */
-HWTEST_F(FontCollectionTest, FontCollectionTest004, TestSize.Level1)
-{
-    EXPECT_EQ(fontCollection_ != nullptr, true);
-    fontCollection_->SetAssetFontManager(nullptr);
-    EXPECT_EQ(fontCollection_->assetFontManager_, nullptr);
+HWTEST_F(FontCollectionTest, FontCollectionTest004, TestSize.Level1) {
+  EXPECT_EQ(fontCollection_ != nullptr, true);
+  fontCollection_->SetAssetFontManager(nullptr);
+  EXPECT_EQ(fontCollection_->assetFontManager_, nullptr);
 }
 
 /*
@@ -91,11 +86,10 @@ HWTEST_F(FontCollectionTest, FontCollectionTest004, TestSize.Level1)
  * @tc.desc: test for SetDynamicFontManager
  * @tc.type: FUNC
  */
-HWTEST_F(FontCollectionTest, FontCollectionTest005, TestSize.Level1)
-{
-    EXPECT_EQ(fontCollection_ != nullptr, true);
-    fontCollection_->SetDynamicFontManager(nullptr);
-    EXPECT_EQ(fontCollection_->dynamicFontManager_, nullptr);
+HWTEST_F(FontCollectionTest, FontCollectionTest005, TestSize.Level1) {
+  EXPECT_EQ(fontCollection_ != nullptr, true);
+  fontCollection_->SetDynamicFontManager(nullptr);
+  EXPECT_EQ(fontCollection_->dynamicFontManager_, nullptr);
 }
 
 /*
@@ -103,23 +97,20 @@ HWTEST_F(FontCollectionTest, FontCollectionTest005, TestSize.Level1)
  * @tc.desc: test for SetTestFontManager
  * @tc.type: FUNC
  */
-HWTEST_F(FontCollectionTest, FontCollectionTest006, TestSize.Level1)
-{
-    EXPECT_EQ(fontCollection_ != nullptr, true);
-    fontCollection_->SetTestFontManager(nullptr);
-    EXPECT_EQ(fontCollection_->testFontManager_, nullptr);
+HWTEST_F(FontCollectionTest, FontCollectionTest006, TestSize.Level1) {
+  EXPECT_EQ(fontCollection_ != nullptr, true);
+  fontCollection_->SetTestFontManager(nullptr);
+  EXPECT_EQ(fontCollection_->testFontManager_, nullptr);
 }
-
 
 /*
  * @tc.name: FontCollectionTest007
  * @tc.desc: test for GetFontManagerOrder
  * @tc.type: FUNC
  */
-HWTEST_F(FontCollectionTest, FontCollectionTest007, TestSize.Level1)
-{
-    EXPECT_EQ(fontCollection_ != nullptr, true);
-    EXPECT_EQ(fontCollection_->GetFontManagerOrder().size(), 0);
+HWTEST_F(FontCollectionTest, FontCollectionTest007, TestSize.Level1) {
+  EXPECT_EQ(fontCollection_ != nullptr, true);
+  EXPECT_EQ(fontCollection_->GetFontManagerOrder().size(), 0);
 }
 
 /*
@@ -127,11 +118,10 @@ HWTEST_F(FontCollectionTest, FontCollectionTest007, TestSize.Level1)
  * @tc.desc: test for DisableFontFallback
  * @tc.type: FUNC
  */
-HWTEST_F(FontCollectionTest, FontCollectionTest008, TestSize.Level1)
-{
-    EXPECT_EQ(fontCollection_ != nullptr, true);
-    fontCollection_->DisableFontFallback();
-    EXPECT_EQ(fontCollection_->sktFontCollection_, nullptr);
+HWTEST_F(FontCollectionTest, FontCollectionTest008, TestSize.Level1) {
+  EXPECT_EQ(fontCollection_ != nullptr, true);
+  fontCollection_->DisableFontFallback();
+  EXPECT_EQ(fontCollection_->sktFontCollection_, nullptr);
 }
 
 /*
@@ -139,11 +129,10 @@ HWTEST_F(FontCollectionTest, FontCollectionTest008, TestSize.Level1)
  * @tc.desc: test for ClearFontFamilyCache
  * @tc.type: FUNC
  */
-HWTEST_F(FontCollectionTest, FontCollectionTest009, TestSize.Level1)
-{
-    EXPECT_EQ(fontCollection_ != nullptr, true);
-    fontCollection_->ClearFontFamilyCache();
-    EXPECT_EQ(fontCollection_->sktFontCollection_, nullptr);
+HWTEST_F(FontCollectionTest, FontCollectionTest009, TestSize.Level1) {
+  EXPECT_EQ(fontCollection_ != nullptr, true);
+  fontCollection_->ClearFontFamilyCache();
+  EXPECT_EQ(fontCollection_->sktFontCollection_, nullptr);
 }
 
 /*
@@ -151,9 +140,8 @@ HWTEST_F(FontCollectionTest, FontCollectionTest009, TestSize.Level1)
  * @tc.desc: test for CreateSktFontCollection
  * @tc.type: FUNC
  */
-HWTEST_F(FontCollectionTest, FontCollectionTest010, TestSize.Level1)
-{
-    EXPECT_EQ(fontCollection_ != nullptr, true);
-    EXPECT_EQ(fontCollection_->CreateSktFontCollection() != nullptr, true);
+HWTEST_F(FontCollectionTest, FontCollectionTest010, TestSize.Level1) {
+  EXPECT_EQ(fontCollection_ != nullptr, true);
+  EXPECT_EQ(fontCollection_->CreateSktFontCollection() != nullptr, true);
 }
 } // namespace txt

@@ -17,18 +17,17 @@
 
 #include <iostream>
 
-int32_t main(int32_t argc, const char *argv[])
-{
-    std::vector<std::string> runArgs;
-    runArgs.resize(static_cast<uint32_t>(argc));
+int32_t main(int32_t argc, const char *argv[]) {
+  std::vector<std::string> runArgs;
+  runArgs.resize(static_cast<uint32_t>(argc));
 
-    for (int32_t i = 0; i < argc; i++) {
-        std::cout << "argv[" << i << "]: " << argv[i] << std::endl;
-        runArgs[i] = argv[i];
-    }
+  for (int32_t i = 0; i < argc; i++) {
+    std::cout << "argv[" << i << "]: " << argv[i] << std::endl;
+    runArgs[i] = argv[i];
+  }
 
-    OHOS::Rosen::HelloComposer m;
-    m.Run(runArgs);
+  OHOS::Rosen::HelloComposer m;
+  m.Run(runArgs);
 
-    return 0;
+  return 0;
 }

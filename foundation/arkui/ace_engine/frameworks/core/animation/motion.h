@@ -22,27 +22,25 @@
 namespace OHOS::Ace {
 
 class Motion : public TimeEvent, public ValueListenable<double> {
-    DECLARE_ACE_TYPE(Motion, TimeEvent);
+  DECLARE_ACE_TYPE(Motion, TimeEvent);
 
 public:
-    virtual double GetCurrentPosition() = 0;
-    virtual double GetCurrentVelocity() = 0;
-    virtual bool IsCompleted() = 0;
+  virtual double GetCurrentPosition() = 0;
+  virtual double GetCurrentVelocity() = 0;
+  virtual bool IsCompleted() = 0;
 
-    virtual std::string GetMotionType() const
-    {
-        return "motion";
-    }
+  virtual std::string GetMotionType() const { return "motion"; }
 
-    // Each subclass should override this method to perform motion in each timestamp.
-    virtual void Move(float offsetTime) = 0;
+  // Each subclass should override this method to perform motion in each
+  // timestamp.
+  virtual void Move(float offsetTime) = 0;
 
-    // Motion do not have duration, normalizedTime always zero
-    void OnTimestampChanged(float timestamp, float normalizedTime, bool reverse) final
-    {
-        Move(timestamp);
-        NotifyListener(GetCurrentPosition());
-    }
+  // Motion do not have duration, normalizedTime always zero
+  void OnTimestampChanged(float timestamp, float normalizedTime,
+                          bool reverse) final {
+    Move(timestamp);
+    NotifyListener(GetCurrentPosition());
+  }
 };
 
 } // namespace OHOS::Ace

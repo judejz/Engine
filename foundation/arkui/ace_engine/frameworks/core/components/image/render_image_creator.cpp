@@ -17,16 +17,15 @@
 #include "rosen_render_image.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderImage::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderImage::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderImage>();
+    return AceType::MakeRefPtr<RosenRenderImage>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

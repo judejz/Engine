@@ -23,37 +23,39 @@ namespace NetsysNative {
 namespace {
 using namespace OHOS::NetManagerStandard;
 } // namespace
-NetDiagCallbackProxy::NetDiagCallbackProxy(const sptr<IRemoteObject> &impl) : IRemoteProxy<INetDiagCallback>(impl) {}
+NetDiagCallbackProxy::NetDiagCallbackProxy(const sptr<IRemoteObject> &impl)
+    : IRemoteProxy<INetDiagCallback>(impl) {}
 
-int32_t NetDiagCallbackProxy::OnNotifyPingResult(const NetDiagPingResult &pingResult)
-{
-    NETNATIVE_LOGI("Proxy OnNotifyPingResult");
-    MessageParcel data;
-    if (!data.WriteInterfaceToken(NetDiagCallbackProxy::GetDescriptor())) {
-        NETNATIVE_LOGE("WriteInterfaceToken failed");
-        return NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL;
-    }
+int32_t
+NetDiagCallbackProxy::OnNotifyPingResult(const NetDiagPingResult &pingResult) {
+  NETNATIVE_LOGI("Proxy OnNotifyPingResult");
+  MessageParcel data;
+  if (!data.WriteInterfaceToken(NetDiagCallbackProxy::GetDescriptor())) {
+    NETNATIVE_LOGE("WriteInterfaceToken failed");
+    return NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL;
+  }
 
-    if (!pingResult.Marshalling(data)) {
-        NETNATIVE_LOGE("NetDiagPingResult Marshalling failed");
-        return NETMANAGER_ERR_WRITE_DATA_FAIL;
-    }
+  if (!pingResult.Marshalling(data)) {
+    NETNATIVE_LOGE("NetDiagPingResult Marshalling failed");
+    return NETMANAGER_ERR_WRITE_DATA_FAIL;
+  }
 
-    sptr<IRemoteObject> remote = Remote();
-    if (remote == nullptr) {
-        NETNATIVE_LOGE("Remote is null");
-        return NETMANAGER_ERR_IPC_CONNECT_STUB_FAIL;
-    }
+  sptr<IRemoteObject> remote = Remote();
+  if (remote == nullptr) {
+    NETNATIVE_LOGE("Remote is null");
+    return NETMANAGER_ERR_IPC_CONNECT_STUB_FAIL;
+  }
 
-    MessageParcel reply;
-    MessageOption option;
-    int32_t ret =
-        remote->SendRequest(static_cast<uint32_t>(NetDiagInterfaceCode::ON_NOTIFY_PING_RESULT), data, reply, option);
-    if (ret != ERR_NONE) {
-        NETNATIVE_LOGE("proxy SendRequest failed, error: [%{public}d]", ret);
-        return NETMANAGER_ERR_OPERATION_FAILED;
-    }
-    return NETMANAGER_SUCCESS;
+  MessageParcel reply;
+  MessageOption option;
+  int32_t ret = remote->SendRequest(
+      static_cast<uint32_t>(NetDiagInterfaceCode::ON_NOTIFY_PING_RESULT), data,
+      reply, option);
+  if (ret != ERR_NONE) {
+    NETNATIVE_LOGE("proxy SendRequest failed, error: [%{public}d]", ret);
+    return NETMANAGER_ERR_OPERATION_FAILED;
+  }
+  return NETMANAGER_SUCCESS;
 }
 } // namespace NetsysNative
 } // namespace OHOS

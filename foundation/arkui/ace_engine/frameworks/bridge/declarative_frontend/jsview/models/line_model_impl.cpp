@@ -13,39 +13,39 @@
  * limitations under the License.
  */
 
-#include "base/memory/referenced.h"
 #include "bridge/declarative_frontend/jsview/models/line_model_impl.h"
+#include "base/memory/referenced.h"
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/shape/shape_component.h"
 
 namespace OHOS::Ace::Framework {
 
-void LineModelImpl::Create()
-{
-    RefPtr<ShapeComponent> lineComponent = AceType::MakeRefPtr<OHOS::Ace::ShapeComponent>(ShapeType::LINE);
-    ViewStackProcessor::GetInstance()->ClaimElementId(lineComponent);
-    lineComponent->SetStroke(Color::BLACK);
-    ViewStackProcessor::GetInstance()->Push(lineComponent);
+void LineModelImpl::Create() {
+  RefPtr<ShapeComponent> lineComponent =
+      AceType::MakeRefPtr<OHOS::Ace::ShapeComponent>(ShapeType::LINE);
+  ViewStackProcessor::GetInstance()->ClaimElementId(lineComponent);
+  lineComponent->SetStroke(Color::BLACK);
+  ViewStackProcessor::GetInstance()->Push(lineComponent);
 }
 
-void LineModelImpl::StartPoint(const ShapePoint &value)
-{
-    auto line = AceType::DynamicCast<ShapeComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (!line) {
-        LOGE("startPointComponent is null.");
-        return;
-    }
-    line->SetStart(value);
+void LineModelImpl::StartPoint(const ShapePoint &value) {
+  auto line = AceType::DynamicCast<ShapeComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (!line) {
+    LOGE("startPointComponent is null.");
+    return;
+  }
+  line->SetStart(value);
 }
 
-void LineModelImpl::EndPoint(const ShapePoint &value)
-{
-    auto line = AceType::DynamicCast<ShapeComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (!line) {
-        LOGE("startPointComponent is null.");
-        return;
-    }
-    line->SetEnd(value);
+void LineModelImpl::EndPoint(const ShapePoint &value) {
+  auto line = AceType::DynamicCast<ShapeComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (!line) {
+    LOGE("startPointComponent is null.");
+    return;
+  }
+  line->SetEnd(value);
 }
 
 } // namespace OHOS::Ace::Framework

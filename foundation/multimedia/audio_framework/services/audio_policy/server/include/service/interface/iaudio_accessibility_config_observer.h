@@ -22,8 +22,8 @@ namespace OHOS {
 namespace AudioStandard {
 class IAudioAccessibilityConfigObserver {
 public:
-    virtual void OnMonoAudioConfigChanged(bool audioMono) = 0;
-    virtual void OnAudioBalanceChanged(float audioBalance) = 0;
+  virtual void OnMonoAudioConfigChanged(bool audioMono) = 0;
+  virtual void OnAudioBalanceChanged(float audioBalance) = 0;
 };
 } // namespace AudioStandard
 } // namespace OHOS

@@ -20,56 +20,60 @@
 
 namespace OHOS::Ace {
 
-void RenderSvgUse::Update(const RefPtr<Component>& component)
-{
-    const RefPtr<SvgUseComponent> svgUseComponent = AceType::DynamicCast<SvgUseComponent>(component);
-    if (!svgUseComponent) {
-        LOGW("component is null");
-        return;
-    }
-    x_ = svgUseComponent->GetX();
-    y_ = svgUseComponent->GetY();
-    RenderSvgBase::SetPresentationAttrs(component, svgUseComponent->GetDeclaration());
+void RenderSvgUse::Update(const RefPtr<Component> &component) {
+  const RefPtr<SvgUseComponent> svgUseComponent =
+      AceType::DynamicCast<SvgUseComponent>(component);
+  if (!svgUseComponent) {
+    LOGW("component is null");
+    return;
+  }
+  x_ = svgUseComponent->GetX();
+  y_ = svgUseComponent->GetY();
+  RenderSvgBase::SetPresentationAttrs(component,
+                                      svgUseComponent->GetDeclaration());
 
-    if (!GetFirstChild()) {
-        // Need to actively add child node in ace 1.0 only when child added with svg parse in ace 2.0.
-        auto href = svgUseComponent->GetDeclaration()->GetHref();
-        if (href.empty()) {
-            LOGW("used href is empty");
-            return;
-        }
-        auto refComponent = AceType::DynamicCast<RenderComponent>(GetComponentHrefFromRoot(href));
-        if (!refComponent) {
-            LOGW("ref RenderComponent is null, href:%{public}s", href.c_str());
-            return;
-        }
-        auto renderNode = AceType::DynamicCast<RenderSvgBase>(refComponent->CreateRenderNode());
-        if (!renderNode) {
-            LOGW("create svg use child fail, href:%{public}s", href.c_str());
-            return;
-        }
-        renderNode->Attach(context_);
-        renderNode->Update(refComponent);
-        renderNode->Inherit(svgUseComponent->GetDeclaration(), GetDeclarationHrefFromRoot(href));
-        AddChild(renderNode);
+  if (!GetFirstChild()) {
+    // Need to actively add child node in ace 1.0 only when child added with svg
+    // parse in ace 2.0.
+    auto href = svgUseComponent->GetDeclaration()->GetHref();
+    if (href.empty()) {
+      LOGW("used href is empty");
+      return;
     }
+    auto refComponent =
+        AceType::DynamicCast<RenderComponent>(GetComponentHrefFromRoot(href));
+    if (!refComponent) {
+      LOGW("ref RenderComponent is null, href:%{public}s", href.c_str());
+      return;
+    }
+    auto renderNode =
+        AceType::DynamicCast<RenderSvgBase>(refComponent->CreateRenderNode());
+    if (!renderNode) {
+      LOGW("create svg use child fail, href:%{public}s", href.c_str());
+      return;
+    }
+    renderNode->Attach(context_);
+    renderNode->Update(refComponent);
+    renderNode->Inherit(svgUseComponent->GetDeclaration(),
+                        GetDeclarationHrefFromRoot(href));
+    AddChild(renderNode);
+  }
 
-    MarkNeedLayout();
+  MarkNeedLayout();
 }
 
-void RenderSvgUse::PerformLayout()
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("context is null");
-        return;
-    }
+void RenderSvgUse::PerformLayout() {
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("context is null");
+    return;
+  }
 
-    const auto& child = GetFirstChild();
-    if (child) {
-        child->Layout(GetLayoutParam());
-        SetLayoutSize(child->GetLayoutSize());
-    }
+  const auto &child = GetFirstChild();
+  if (child) {
+    child->Layout(GetLayoutParam());
+    SetLayoutSize(child->GetLayoutSize());
+  }
 }
 
 } // namespace OHOS::Ace

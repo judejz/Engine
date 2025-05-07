@@ -17,12 +17,12 @@
 
 namespace OHOS::Ace {
 
-TextInputAction CastToTextInputAction(int32_t value)
-{
-    if (value < static_cast<int32_t>(TextInputAction::BEGIN) || value > static_cast<int32_t>(TextInputAction::END)) {
-        return TextInputAction::UNSPECIFIED;
-    }
-    return static_cast<TextInputAction>(value);
+TextInputAction CastToTextInputAction(int32_t value) {
+  if (value < static_cast<int32_t>(TextInputAction::BEGIN) ||
+      value > static_cast<int32_t>(TextInputAction::END)) {
+    return TextInputAction::UNSPECIFIED;
+  }
+  return static_cast<TextInputAction>(value);
 }
 
 } // namespace OHOS::Ace

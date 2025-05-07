@@ -15,43 +15,43 @@
 
 #ifndef SK_RESOURCE_MANAGER_H
 #define SK_RESOURCE_MANAGER_H
+#include "common/rs_macros.h"
+#include "draw/surface.h"
+#include "utils/resource_holder.h"
 #include <list>
 #include <map>
 #include <mutex>
 #include <set>
 #include <unistd.h>
-#include "utils/resource_holder.h"
-#include "draw/surface.h"
-#include "common/rs_macros.h"
 
 namespace OHOS::Rosen {
 
 #if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
 struct SharedTextureContext {
-    SharedTextureContext(std::shared_ptr<Drawing::Image> sharedImage)
-        : sharedImage_(sharedImage) {}
+  SharedTextureContext(std::shared_ptr<Drawing::Image> sharedImage)
+      : sharedImage_(sharedImage) {}
 
 private:
-    std::shared_ptr<Drawing::Image> sharedImage_;
+  std::shared_ptr<Drawing::Image> sharedImage_;
 };
 #endif
 
 class RSB_EXPORT SKResourceManager final {
 public:
-    static SKResourceManager& Instance();
-    void HoldResource(const std::shared_ptr<Drawing::Image> &img);
-    void HoldResource(std::shared_ptr<Drawing::Surface> surface);
-    void ReleaseResource();
+  static SKResourceManager &Instance();
+  void HoldResource(const std::shared_ptr<Drawing::Image> &img);
+  void HoldResource(std::shared_ptr<Drawing::Surface> surface);
+  void ReleaseResource();
 #if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
-    static void DeleteSharedTextureContext(void* context);
+  static void DeleteSharedTextureContext(void *context);
 #endif
 private:
-    SKResourceManager() = default;
-    ~SKResourceManager() = default;
+  SKResourceManager() = default;
+  ~SKResourceManager() = default;
 
-    std::recursive_mutex mutex_;
-    std::map<pid_t, std::shared_ptr<Drawing::ResourceHolder>> images_;
-    std::map<pid_t, std::list<std::shared_ptr<Drawing::Surface>>> skSurfaces_;
+  std::recursive_mutex mutex_;
+  std::map<pid_t, std::shared_ptr<Drawing::ResourceHolder>> images_;
+  std::map<pid_t, std::list<std::shared_ptr<Drawing::Surface>>> skSurfaces_;
 };
-} // OHOS::Rosen
+} // namespace OHOS::Rosen
 #endif // SK_RESOURCE_MANAGER_H

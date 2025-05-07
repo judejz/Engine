@@ -22,26 +22,24 @@
 namespace OHOS::Ace {
 
 class SvgFilter : public SvgNode {
-    DECLARE_ACE_TYPE(SvgFilter, SvgNode);
+  DECLARE_ACE_TYPE(SvgFilter, SvgNode);
 
 public:
-    SvgFilter();
-    ~SvgFilter() override = default;
-    static RefPtr<SvgNode> Create();
+  SvgFilter();
+  ~SvgFilter() override = default;
+  static RefPtr<SvgNode> Create();
 
-    void SetAttr(const std::string& name, const std::string& value) override;
-    RefPtr<RenderNode> CreateRender(
-        const LayoutParam& layoutParam, const RefPtr<SvgBaseDeclaration>& parent, bool useBox = true) override;
-    void AppendChild(const RefPtr<SvgNode>& child) override;
-    void Update(RefPtr<RenderNode>& node) override;
+  void SetAttr(const std::string &name, const std::string &value) override;
+  RefPtr<RenderNode> CreateRender(const LayoutParam &layoutParam,
+                                  const RefPtr<SvgBaseDeclaration> &parent,
+                                  bool useBox = true) override;
+  void AppendChild(const RefPtr<SvgNode> &child) override;
+  void Update(RefPtr<RenderNode> &node) override;
 
-    RefPtr<Component> GetComponent() const override
-    {
-        return component_;
-    }
+  RefPtr<Component> GetComponent() const override { return component_; }
 
 private:
-    RefPtr<SvgFilterComponent> component_;
+  RefPtr<SvgFilterComponent> component_;
 };
 
 } // namespace OHOS::Ace

@@ -21,7 +21,7 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT RelativeContainerElement : public ComponentGroupElement {
-    DECLARE_ACE_TYPE(RelativeContainerElement, ComponentGroupElement);
+  DECLARE_ACE_TYPE(RelativeContainerElement, ComponentGroupElement);
 };
 
 } // namespace OHOS::Ace

@@ -22,62 +22,36 @@
 namespace OHOS::Ace {
 class RequestData {
 public:
-    const std::string GetUrl() const
-    {
-        return url_;
-    }
+  const std::string GetUrl() const { return url_; }
 
-    void SetUrl(const std::string url)
-    {
-        url_ = url;
-    }
+  void SetUrl(const std::string url) { url_ = url; }
 
-    const std::string GetData() const
-    {
-        return data_;
-    }
+  const std::string GetData() const { return data_; }
 
-    void SetData(const std::string data)
-    {
-        data_ = data;
-    }
+  void SetData(const std::string data) { data_ = data; }
 
-    const std::map<std::string, std::string> GetHeader() const
-    {
-        return header_;
-    }
+  const std::map<std::string, std::string> GetHeader() const { return header_; }
 
-    void SetHeader(const std::map<std::string, std::string> header)
-    {
-        header_ = header;
-    }
+  void SetHeader(const std::map<std::string, std::string> header) {
+    header_ = header;
+  }
 
-    const std::string GetMethod() const
-    {
-        return method_;
-    }
+  const std::string GetMethod() const { return method_; }
 
-    void SetMethod(const std::string method)
-    {
-        method_ = method;
-    }
+  void SetMethod(const std::string method) { method_ = method; }
 
-    const std::string GetResponseType() const
-    {
-        return responseType_;
-    }
+  const std::string GetResponseType() const { return responseType_; }
 
-    void SetResponseType(const std::string responseType)
-    {
-        responseType_ = responseType;
-    }
+  void SetResponseType(const std::string responseType) {
+    responseType_ = responseType;
+  }
 
 private:
-    std::string url_;
-    std::string data_;
-    std::map<std::string, std::string> header_;
-    std::string method_;
-    std::string responseType_;
+  std::string url_;
+  std::string data_;
+  std::map<std::string, std::string> header_;
+  std::string method_;
+  std::string responseType_;
 };
 } // namespace OHOS::Ace
 

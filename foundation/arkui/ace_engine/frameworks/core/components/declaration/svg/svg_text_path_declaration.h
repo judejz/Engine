@@ -21,62 +21,64 @@
 namespace OHOS::Ace {
 
 struct SvgTextPathAttribute : SvgBaseAttribute {
-    Dimension startOffset;
-    std::string path;
-    std::string value;
+  Dimension startOffset;
+  std::string path;
+  std::string value;
 };
 
 class SvgTextPathDeclaration : public SvgBaseDeclaration {
-    DECLARE_ACE_TYPE(SvgTextPathDeclaration, SvgBaseDeclaration);
+  DECLARE_ACE_TYPE(SvgTextPathDeclaration, SvgBaseDeclaration);
 
 public:
-    SvgTextPathDeclaration() = default;
-    ~SvgTextPathDeclaration() override = default;
-    void InitializeStyle() override;
+  SvgTextPathDeclaration() = default;
+  ~SvgTextPathDeclaration() override = default;
+  void InitializeStyle() override;
 
-    const std::string& GetTextData() const
-    {
-        auto& attribute = static_cast<SvgTextPathAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.value;
-    }
+  const std::string &GetTextData() const {
+    auto &attribute = static_cast<SvgTextPathAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.value;
+  }
 
-    void SetTextData(const std::string& textData)
-    {
-        auto& attribute = MaybeResetAttribute<SvgTextPathAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.value = textData;
-    }
+  void SetTextData(const std::string &textData) {
+    auto &attribute = MaybeResetAttribute<SvgTextPathAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.value = textData;
+  }
 
-    const std::string& GetPath() const
-    {
-        auto& attribute = static_cast<SvgTextPathAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.path;
-    }
+  const std::string &GetPath() const {
+    auto &attribute = static_cast<SvgTextPathAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.path;
+  }
 
-    void SetPath(const std::string& path)
-    {
-        auto& attribute = MaybeResetAttribute<SvgTextPathAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.path = path;
-    }
+  void SetPath(const std::string &path) {
+    auto &attribute = MaybeResetAttribute<SvgTextPathAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.path = path;
+  }
 
-    void SetStartOffset(const Dimension& startOffset)
-    {
-        auto& attribute = MaybeResetAttribute<SvgTextPathAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.startOffset = startOffset;
-    }
+  void SetStartOffset(const Dimension &startOffset) {
+    auto &attribute = MaybeResetAttribute<SvgTextPathAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.startOffset = startOffset;
+  }
 
-    const Dimension& GetStartOffset() const
-    {
-        auto& attribute = static_cast<SvgTextPathAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.startOffset;
-    }
+  const Dimension &GetStartOffset() const {
+    auto &attribute = static_cast<SvgTextPathAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.startOffset;
+  }
 
 protected:
-    void InitSpecialized() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
+  void InitSpecialized() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
 
 private:
-    bool SetSpecializedValue(const std::pair<std::string, std::string>& attr);
+  bool SetSpecializedValue(const std::pair<std::string, std::string> &attr);
 };
 
 } // namespace OHOS::Ace

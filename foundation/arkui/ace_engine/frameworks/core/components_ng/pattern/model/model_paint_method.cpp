@@ -15,38 +15,37 @@
 
 #include "core/components_ng/pattern/model/model_paint_method.h"
 
-
 namespace OHOS::Ace::NG {
 
-ModelPaintMethod::ModelPaintMethod(const WeakPtr<ModelAdapterWrapper>& adapter) : modelAdapter_(adapter)
-{}
+ModelPaintMethod::ModelPaintMethod(const WeakPtr<ModelAdapterWrapper> &adapter)
+    : modelAdapter_(adapter) {}
 
-CanvasDrawFunction ModelPaintMethod::GetContentDrawFunction(PaintWrapper* paintWrapper)
-{
-    auto adapter = modelAdapter_.Upgrade();
-    CHECK_NULL_RETURN(adapter, nullptr);
-    return [weak = WeakClaim(this), paintWrapper](RSCanvas& canvas) {
-        auto model = weak.Upgrade();
-        if (model) {
-            model->PerformPaint(canvas, paintWrapper);
-            model->OnPaintFinish();
-        }
-    };
+CanvasDrawFunction
+ModelPaintMethod::GetContentDrawFunction(PaintWrapper *paintWrapper) {
+  auto adapter = modelAdapter_.Upgrade();
+  CHECK_NULL_RETURN(adapter, nullptr);
+  return [weak = WeakClaim(this), paintWrapper](RSCanvas &canvas) {
+    auto model = weak.Upgrade();
+    if (model) {
+      model->PerformPaint(canvas, paintWrapper);
+      model->OnPaintFinish();
+    }
+  };
 }
 
-void ModelPaintMethod::OnPaintFinish()
-{
-    auto adapter = modelAdapter_.Upgrade();
-    CHECK_NULL_VOID(adapter);
-    adapter->OnPaintFinish();
+void ModelPaintMethod::OnPaintFinish() {
+  auto adapter = modelAdapter_.Upgrade();
+  CHECK_NULL_VOID(adapter);
+  adapter->OnPaintFinish();
 }
 
-void ModelPaintMethod::PerformPaint(RSCanvas& canvas, PaintWrapper* paintWrapper)
-{
-    auto adapter = modelAdapter_.Upgrade();
-    CHECK_NULL_VOID(adapter);
-    auto paintProperty = DynamicCast<ModelPaintProperty>(paintWrapper->GetPaintProperty());
-    CHECK_NULL_VOID(paintProperty);
-    adapter->OnPaint3D(paintProperty);
+void ModelPaintMethod::PerformPaint(RSCanvas &canvas,
+                                    PaintWrapper *paintWrapper) {
+  auto adapter = modelAdapter_.Upgrade();
+  CHECK_NULL_VOID(adapter);
+  auto paintProperty =
+      DynamicCast<ModelPaintProperty>(paintWrapper->GetPaintProperty());
+  CHECK_NULL_VOID(paintProperty);
+  adapter->OnPaint3D(paintProperty);
 }
 } // namespace OHOS::Ace::NG

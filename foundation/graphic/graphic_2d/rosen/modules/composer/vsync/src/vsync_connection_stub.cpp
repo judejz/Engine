@@ -14,82 +14,82 @@
  */
 
 #include "vsync_connection_stub.h"
-#include <unistd.h>
-#include "graphic_common.h"
 #include "accesstoken_kit.h"
+#include "graphic_common.h"
 #include "ipc_skeleton.h"
 #include "vsync_log.h"
+#include <unistd.h>
 
 namespace OHOS {
 namespace Rosen {
 namespace {
-    const std::string RSS_PROCESS_NAME = "resource_schedule_service";
+const std::string RSS_PROCESS_NAME = "resource_schedule_service";
 }
 
 int32_t VSyncConnectionStub::OnRemoteRequest(uint32_t code, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option)
-{
-    auto remoteDescriptor = data.ReadInterfaceToken();
-    if (GetDescriptor() != remoteDescriptor) {
-        return ERR_INVALID_STATE;
-    }
+                                             MessageParcel &reply,
+                                             MessageOption &option) {
+  auto remoteDescriptor = data.ReadInterfaceToken();
+  if (GetDescriptor() != remoteDescriptor) {
+    return ERR_INVALID_STATE;
+  }
 
-    switch (code) {
-        case IVSYNC_CONNECTION_REQUEST_NEXT_VSYNC: {
-            RequestNextVSync();
-            break;
-        }
-        case IVSYNC_CONNECTION_GET_RECEIVE_FD: {
-            int32_t fd = -1;
-            int32_t ret = GetReceiveFd(fd);
-            if (ret != VSYNC_ERROR_OK) {
-                // check add log
-                return ret;
-            }
-            reply.WriteFileDescriptor(fd);
-            break;
-        }
-        case IVSYNC_CONNECTION_SET_RATE: {
-            int32_t rate = data.ReadInt32();
-            int32_t ret = SetVSyncRate(rate);
-            if (ret != VSYNC_ERROR_OK) {
-                // check add log
-                return ret;
-            }
-            break;
-        }
-        case IVSYNC_CONNECTION_DESTROY: {
-            return Destroy();
-        }
-        case IVSYNC_CONNECTION_SET_UI_DVSYNC_SWITCH: {
-            auto dvsyncOn = data.ReadBool();
-            return SetUiDvsyncSwitch(dvsyncOn);
-        }
-        case IVSYNC_CONNECTION_SET_UI_DVSYNC_CONFIG: {
-            if (!CheckCallingPermission()) {
-                return VSYNC_ERROR_UNKOWN;
-            }
-            int32_t bufferCount = data.ReadInt32();
-            return SetUiDvsyncConfig(bufferCount);
-        }
-        default: {
-            // check add log
-            return VSYNC_ERROR_INVALID_OPERATING;
-        }
+  switch (code) {
+  case IVSYNC_CONNECTION_REQUEST_NEXT_VSYNC: {
+    RequestNextVSync();
+    break;
+  }
+  case IVSYNC_CONNECTION_GET_RECEIVE_FD: {
+    int32_t fd = -1;
+    int32_t ret = GetReceiveFd(fd);
+    if (ret != VSYNC_ERROR_OK) {
+      // check add log
+      return ret;
     }
-    return 0;
+    reply.WriteFileDescriptor(fd);
+    break;
+  }
+  case IVSYNC_CONNECTION_SET_RATE: {
+    int32_t rate = data.ReadInt32();
+    int32_t ret = SetVSyncRate(rate);
+    if (ret != VSYNC_ERROR_OK) {
+      // check add log
+      return ret;
+    }
+    break;
+  }
+  case IVSYNC_CONNECTION_DESTROY: {
+    return Destroy();
+  }
+  case IVSYNC_CONNECTION_SET_UI_DVSYNC_SWITCH: {
+    auto dvsyncOn = data.ReadBool();
+    return SetUiDvsyncSwitch(dvsyncOn);
+  }
+  case IVSYNC_CONNECTION_SET_UI_DVSYNC_CONFIG: {
+    if (!CheckCallingPermission()) {
+      return VSYNC_ERROR_UNKOWN;
+    }
+    int32_t bufferCount = data.ReadInt32();
+    return SetUiDvsyncConfig(bufferCount);
+  }
+  default: {
+    // check add log
+    return VSYNC_ERROR_INVALID_OPERATING;
+  }
+  }
+  return 0;
 }
 
-bool VSyncConnectionStub::CheckCallingPermission()
-{
-    Security::AccessToken::AccessTokenID tokenId = OHOS::IPCSkeleton::GetCallingTokenID();
-    Security::AccessToken::AccessTokenID rssToken =
-        Security::AccessToken::AccessTokenKit::GetNativeTokenId(RSS_PROCESS_NAME);
-    if (tokenId != rssToken) {
-        VLOGE("CheckPermissionFailed, calling process illegal");
-        return false;
-    }
-    return true;
+bool VSyncConnectionStub::CheckCallingPermission() {
+  Security::AccessToken::AccessTokenID tokenId =
+      OHOS::IPCSkeleton::GetCallingTokenID();
+  Security::AccessToken::AccessTokenID rssToken =
+      Security::AccessToken::AccessTokenKit::GetNativeTokenId(RSS_PROCESS_NAME);
+  if (tokenId != rssToken) {
+    VLOGE("CheckPermissionFailed, calling process illegal");
+    return false;
+  }
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS

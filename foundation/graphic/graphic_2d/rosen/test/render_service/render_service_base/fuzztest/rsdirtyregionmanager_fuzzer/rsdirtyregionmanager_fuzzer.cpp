@@ -31,106 +31,102 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-const uint8_t* g_data = nullptr;
+const uint8_t *g_data = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 } // namespace
 
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
-bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSomethingInterestingWithMyAPI(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
-    int left = GetData<int>();
-    int top = GetData<int>();
-    int width = GetData<int>();
-    int height = GetData<int>();
-    uint64_t id = GetData<uint64_t>();
-    int32_t alignedBits = GetData<int32_t>();
-    int age = GetData<int>();
-    int offsetX = GetData<int>();
-    int offsetY = GetData<int>();
-    auto targetManager = std::make_shared<RSDirtyRegionManager>();
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
+  int left = GetData<int>();
+  int top = GetData<int>();
+  int width = GetData<int>();
+  int height = GetData<int>();
+  uint64_t id = GetData<uint64_t>();
+  int32_t alignedBits = GetData<int32_t>();
+  int age = GetData<int>();
+  int offsetX = GetData<int>();
+  int offsetY = GetData<int>();
+  auto targetManager = std::make_shared<RSDirtyRegionManager>();
 
-    DirtyRegionDebugType dirtyDebugType = (DirtyRegionDebugType)age;
-    DebugRegionType var = (DebugRegionType)age;
-    RectI myRect(left, top, width, height);
-    std::vector<RectI> rects;
-    rects.push_back(myRect);
-    RSDirtyRegionManager rsDirtyRegionManager;
-    rsDirtyRegionManager.MergeDirtyRect(myRect);
-    rsDirtyRegionManager.MergeDirtyRectIfIntersect(myRect);
-    rsDirtyRegionManager.MergeDirtyRectAfterMergeHistory(myRect);
-    rsDirtyRegionManager.IntersectDirtyRect(myRect);
-    rsDirtyRegionManager.ClipDirtyRectWithinSurface();
-    rsDirtyRegionManager.Clear();
-    rsDirtyRegionManager.UpdateVisitedDirtyRects(rects);
-    rsDirtyRegionManager.GetIntersectedVisitedDirtyRect(myRect);
-    rsDirtyRegionManager.UpdateCacheableFilterRect(myRect);
-    rsDirtyRegionManager.IfCacheableFilterRectFullyCover(myRect);
-    rsDirtyRegionManager.IsCacheableFilterRectEmpty();
-    rsDirtyRegionManager.InvalidateFilterCacheRect();
-    rsDirtyRegionManager.IsFilterCacheRectValid();
-    rsDirtyRegionManager.GetCurrentFrameDirtyRegion();
-    rsDirtyRegionManager.GetDirtyRegion();
-    rsDirtyRegionManager.SetCurrentFrameDirtyRect(myRect);
-    rsDirtyRegionManager.GetDirtyRegionFlipWithinSurface();
-    rsDirtyRegionManager.GetLatestDirtyRegion();
-    rsDirtyRegionManager.GetRectFlipWithinSurface(myRect);
-    rsDirtyRegionManager.IsCurrentFrameDirty();
-    rsDirtyRegionManager.IsDirty();
-    rsDirtyRegionManager.UpdateDirty();
-    rsDirtyRegionManager.UpdateDirtyByAligned(alignedBits);
-    rsDirtyRegionManager.SetBufferAge(age);
-    rsDirtyRegionManager.SetSurfaceSize(width, height);
-    rsDirtyRegionManager.GetSurfaceRect();
-    rsDirtyRegionManager.MergeSurfaceRect();
-    rsDirtyRegionManager.ResetDirtyAsSurfaceSize();
-    rsDirtyRegionManager.UpdateDebugRegionTypeEnable(dirtyDebugType);
-    rsDirtyRegionManager.IsDebugRegionTypeEnable(var);
-    rsDirtyRegionManager.OnSync(targetManager);
-    rsDirtyRegionManager.UpdateDirtyRegionInfoForDfx(id);
-    rsDirtyRegionManager.MarkAsTargetForDfx();
-    rsDirtyRegionManager.IsTargetForDfx();
-    rsDirtyRegionManager.HasOffset();
-    rsDirtyRegionManager.SetOffset(offsetX, offsetY);
-    rsDirtyRegionManager.GetOffsetedDirtyRegion();
-    rsDirtyRegionManager.GetMergedDirtyRegions();
-    rsDirtyRegionManager.MergeHistory(age, myRect);
-    rsDirtyRegionManager.PushHistory(myRect);
-    rsDirtyRegionManager.GetHistory(age);
-    rsDirtyRegionManager.AlignHistory();
-    RSDirtyRegionManager::GetPixelAlignedRect(myRect);
+  DirtyRegionDebugType dirtyDebugType = (DirtyRegionDebugType)age;
+  DebugRegionType var = (DebugRegionType)age;
+  RectI myRect(left, top, width, height);
+  std::vector<RectI> rects;
+  rects.push_back(myRect);
+  RSDirtyRegionManager rsDirtyRegionManager;
+  rsDirtyRegionManager.MergeDirtyRect(myRect);
+  rsDirtyRegionManager.MergeDirtyRectIfIntersect(myRect);
+  rsDirtyRegionManager.MergeDirtyRectAfterMergeHistory(myRect);
+  rsDirtyRegionManager.IntersectDirtyRect(myRect);
+  rsDirtyRegionManager.ClipDirtyRectWithinSurface();
+  rsDirtyRegionManager.Clear();
+  rsDirtyRegionManager.UpdateVisitedDirtyRects(rects);
+  rsDirtyRegionManager.GetIntersectedVisitedDirtyRect(myRect);
+  rsDirtyRegionManager.UpdateCacheableFilterRect(myRect);
+  rsDirtyRegionManager.IfCacheableFilterRectFullyCover(myRect);
+  rsDirtyRegionManager.IsCacheableFilterRectEmpty();
+  rsDirtyRegionManager.InvalidateFilterCacheRect();
+  rsDirtyRegionManager.IsFilterCacheRectValid();
+  rsDirtyRegionManager.GetCurrentFrameDirtyRegion();
+  rsDirtyRegionManager.GetDirtyRegion();
+  rsDirtyRegionManager.SetCurrentFrameDirtyRect(myRect);
+  rsDirtyRegionManager.GetDirtyRegionFlipWithinSurface();
+  rsDirtyRegionManager.GetLatestDirtyRegion();
+  rsDirtyRegionManager.GetRectFlipWithinSurface(myRect);
+  rsDirtyRegionManager.IsCurrentFrameDirty();
+  rsDirtyRegionManager.IsDirty();
+  rsDirtyRegionManager.UpdateDirty();
+  rsDirtyRegionManager.UpdateDirtyByAligned(alignedBits);
+  rsDirtyRegionManager.SetBufferAge(age);
+  rsDirtyRegionManager.SetSurfaceSize(width, height);
+  rsDirtyRegionManager.GetSurfaceRect();
+  rsDirtyRegionManager.MergeSurfaceRect();
+  rsDirtyRegionManager.ResetDirtyAsSurfaceSize();
+  rsDirtyRegionManager.UpdateDebugRegionTypeEnable(dirtyDebugType);
+  rsDirtyRegionManager.IsDebugRegionTypeEnable(var);
+  rsDirtyRegionManager.OnSync(targetManager);
+  rsDirtyRegionManager.UpdateDirtyRegionInfoForDfx(id);
+  rsDirtyRegionManager.MarkAsTargetForDfx();
+  rsDirtyRegionManager.IsTargetForDfx();
+  rsDirtyRegionManager.HasOffset();
+  rsDirtyRegionManager.SetOffset(offsetX, offsetY);
+  rsDirtyRegionManager.GetOffsetedDirtyRegion();
+  rsDirtyRegionManager.GetMergedDirtyRegions();
+  rsDirtyRegionManager.MergeHistory(age, myRect);
+  rsDirtyRegionManager.PushHistory(myRect);
+  rsDirtyRegionManager.GetHistory(age);
+  rsDirtyRegionManager.AlignHistory();
+  RSDirtyRegionManager::GetPixelAlignedRect(myRect);
 
-    return true;
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoSomethingInterestingWithMyAPI(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoSomethingInterestingWithMyAPI(data, size);
+  return 0;
 }

@@ -23,47 +23,43 @@
 namespace OHOS::Ace::Framework {
 class JSTextClock : public JSViewAbstract, public JSInteractableView {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void SetFormat(const JSCallbackInfo& info);
-    static void JsOnDateChange(const JSCallbackInfo& info);
-    static void SetTextColor(const JSCallbackInfo& info);
-    static void SetFontSize(const JSCallbackInfo& info);
-    static void SetFontWeight(const JSCallbackInfo& info);
-    static void SetFontStyle(int32_t value);
-    static void SetFontFamily(const JSCallbackInfo& info);
-    static void SetTextShadow(const JSCallbackInfo& info);
-    static void SetFontFeature(const JSCallbackInfo& info);
-    static void SetDateTimeOptions(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void SetFormat(const JSCallbackInfo &info);
+  static void JsOnDateChange(const JSCallbackInfo &info);
+  static void SetTextColor(const JSCallbackInfo &info);
+  static void SetFontSize(const JSCallbackInfo &info);
+  static void SetFontWeight(const JSCallbackInfo &info);
+  static void SetFontStyle(int32_t value);
+  static void SetFontFamily(const JSCallbackInfo &info);
+  static void SetTextShadow(const JSCallbackInfo &info);
+  static void SetFontFeature(const JSCallbackInfo &info);
+  static void SetDateTimeOptions(const JSCallbackInfo &info);
 
 protected:
-    static void SetFontDefault();
+  static void SetFontDefault();
 };
 
 class JSTextClockController final : public Referenced {
 public:
-    JSTextClockController() = default;
-    ~JSTextClockController() override = default;
+  JSTextClockController() = default;
+  ~JSTextClockController() override = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void Constructor(const JSCallbackInfo& args);
-    static void Destructor(JSTextClockController* scroller);
-    void Start();
-    void Stop();
-    void AddController(const RefPtr<TextClockController>& controller)
-    {
-        controller_.emplace_back(controller);
-    }
+  static void JSBind(BindingTarget globalObj);
+  static void Constructor(const JSCallbackInfo &args);
+  static void Destructor(JSTextClockController *scroller);
+  void Start();
+  void Stop();
+  void AddController(const RefPtr<TextClockController> &controller) {
+    controller_.emplace_back(controller);
+  }
 
-    void SetInstanceId(int32_t id)
-    {
-        instanceId_ = id;
-    }
+  void SetInstanceId(int32_t id) { instanceId_ = id; }
 
 private:
-    int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
-    std::vector<RefPtr<TextClockController>> controller_;
-    ACE_DISALLOW_COPY_AND_MOVE(JSTextClockController);
+  int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
+  std::vector<RefPtr<TextClockController>> controller_;
+  ACE_DISALLOW_COPY_AND_MOVE(JSTextClockController);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_TEXT_CLOCK_H

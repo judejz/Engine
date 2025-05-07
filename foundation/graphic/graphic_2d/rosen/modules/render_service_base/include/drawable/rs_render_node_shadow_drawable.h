@@ -21,14 +21,15 @@
 namespace OHOS::Rosen::DrawableV2 {
 class RSRenderNodeShadowDrawable : public RSRenderNodeDrawableAdapter {
 public:
-    explicit RSRenderNodeShadowDrawable(
-        std::shared_ptr<const RSRenderNode> node, std::shared_ptr<RSRenderNodeDrawableAdapter> nodeDrawable);
-    ~RSRenderNodeShadowDrawable() override = default;
+  explicit RSRenderNodeShadowDrawable(
+      std::shared_ptr<const RSRenderNode> node,
+      std::shared_ptr<RSRenderNodeDrawableAdapter> nodeDrawable);
+  ~RSRenderNodeShadowDrawable() override = default;
 
-    void Draw(Drawing::Canvas& canvas) override;
+  void Draw(Drawing::Canvas &canvas) override;
 
 private:
-    RSRenderNodeDrawableAdapter::SharedPtr nodeDrawable_;
+  RSRenderNodeDrawableAdapter::SharedPtr nodeDrawable_;
 };
 
 } // namespace OHOS::Rosen::DrawableV2

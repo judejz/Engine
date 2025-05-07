@@ -22,42 +22,42 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetManagerBaseAccessToken {
 public:
-    NetManagerBaseAccessToken();
-    ~NetManagerBaseAccessToken();
+  NetManagerBaseAccessToken();
+  ~NetManagerBaseAccessToken();
 
 private:
-    Security::AccessToken::AccessTokenID currentID_ = 0;
-    Security::AccessToken::AccessTokenID accessID_ = 0;
+  Security::AccessToken::AccessTokenID currentID_ = 0;
+  Security::AccessToken::AccessTokenID accessID_ = 0;
 };
 
 class NetManagerBaseNotSystemToken {
 public:
-    NetManagerBaseNotSystemToken();
-    ~NetManagerBaseNotSystemToken();
+  NetManagerBaseNotSystemToken();
+  ~NetManagerBaseNotSystemToken();
 
 private:
-    Security::AccessToken::AccessTokenID currentID_ = 0;
-    Security::AccessToken::AccessTokenID accessID_ = 0;
+  Security::AccessToken::AccessTokenID currentID_ = 0;
+  Security::AccessToken::AccessTokenID accessID_ = 0;
 };
 
 class NetManagerBaseNoPermissionToken {
 public:
-    NetManagerBaseNoPermissionToken();
-    ~NetManagerBaseNoPermissionToken();
+  NetManagerBaseNoPermissionToken();
+  ~NetManagerBaseNoPermissionToken();
 
 private:
-    Security::AccessToken::AccessTokenID currentID_ = 0;
-    Security::AccessToken::AccessTokenID accessID_ = 0;
+  Security::AccessToken::AccessTokenID currentID_ = 0;
+  Security::AccessToken::AccessTokenID accessID_ = 0;
 };
 
 class NetManagerBaseDataShareToken {
 public:
-    NetManagerBaseDataShareToken();
-    ~NetManagerBaseDataShareToken();
+  NetManagerBaseDataShareToken();
+  ~NetManagerBaseDataShareToken();
 
 private:
-    Security::AccessToken::AccessTokenID currentID_ = 0;
-    Security::AccessToken::AccessTokenID accessID_ = 0;
+  Security::AccessToken::AccessTokenID currentID_ = 0;
+  Security::AccessToken::AccessTokenID accessID_ = 0;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

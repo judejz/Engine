@@ -42,36 +42,38 @@ namespace Rosen {
 
 class DrawingDemo {
 public:
-    DrawingDemo(int argc, char* argv[]);
-    ~DrawingDemo();
-    int Test(TestDisplayCanvas* canvas);
-    enum {
-        FUNCTION_CPU = 0,
-        FUNCTION_GPU_UPSCREEN,
-        PERFORMANCE_CPU,
-        PERFORMANCE_GPU_UPSCREEN,
-    };
+  DrawingDemo(int argc, char *argv[]);
+  ~DrawingDemo();
+  int Test(TestDisplayCanvas *canvas);
+  enum {
+    FUNCTION_CPU = 0,
+    FUNCTION_GPU_UPSCREEN,
+    PERFORMANCE_CPU,
+    PERFORMANCE_GPU_UPSCREEN,
+  };
 
 protected:
-    int InitWindow();
-    int CreateWindow();
-    int GetFunctionalParam(std::unordered_map<std::string, std::function<std::shared_ptr<TestBase>()>>& map);
-    int TestFunction(int type);
-    int GetPerformanceParam(std::shared_ptr<TestBase>& testCase);
-    int TestPerformance(TestDisplayCanvas* canvasExt, int type);
+  int InitWindow();
+  int CreateWindow();
+  int GetFunctionalParam(
+      std::unordered_map<std::string,
+                         std::function<std::shared_ptr<TestBase>()>> &map);
+  int TestFunction(int type);
+  int GetPerformanceParam(std::shared_ptr<TestBase> &testCase);
+  int TestPerformance(TestDisplayCanvas *canvasExt, int type);
 
-    int argc_ = 0;
-    std::vector<std::string> argv_;
-    std::shared_ptr<RSNode> rootNode_ = nullptr;
-    std::shared_ptr<RSCanvasNode> canvasNode_ = nullptr;
-    sptr<OHOS::Rosen::Window> window_ = nullptr;
-    std::shared_ptr<RSUIDirector> rsUiDirector_ = nullptr;
-    Rect rect_;
-    std::string testType_;
-    std::string drawingType_;
-    std::string caseName_ = ALL_TAST_CASE;
-    int displayTime_ = DEFAULT_DISPLAY_TIME;
-    int testCount_ = DEFAULT_TEST_COUNT;
+  int argc_ = 0;
+  std::vector<std::string> argv_;
+  std::shared_ptr<RSNode> rootNode_ = nullptr;
+  std::shared_ptr<RSCanvasNode> canvasNode_ = nullptr;
+  sptr<OHOS::Rosen::Window> window_ = nullptr;
+  std::shared_ptr<RSUIDirector> rsUiDirector_ = nullptr;
+  Rect rect_;
+  std::string testType_;
+  std::string drawingType_;
+  std::string caseName_ = ALL_TAST_CASE;
+  int displayTime_ = DEFAULT_DISPLAY_TIME;
+  int testCount_ = DEFAULT_TEST_COUNT;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -19,15 +19,23 @@
 #ifndef ROSEN_TRACE_DISABLE
 #include "hitrace_meter.h"
 #define ROSEN_TRACE_BEGIN(tag, name) StartTrace(tag, name)
-#define RS_TRACE_BEGIN(name) ROSEN_TRACE_BEGIN(HITRACE_TAG_GRAPHIC_AGP | HITRACE_TAG_COMMERCIAL, name)
+#define RS_TRACE_BEGIN(name)                                                   \
+  ROSEN_TRACE_BEGIN(HITRACE_TAG_GRAPHIC_AGP | HITRACE_TAG_COMMERCIAL, name)
 #define ROSEN_TRACE_END(tag) FinishTrace(tag)
-#define RS_TRACE_END() ROSEN_TRACE_END(HITRACE_TAG_GRAPHIC_AGP | HITRACE_TAG_COMMERCIAL)
-#define RS_TRACE_NAME(name) HITRACE_METER_NAME(HITRACE_TAG_GRAPHIC_AGP | HITRACE_TAG_COMMERCIAL, name)
-#define RS_TRACE_NAME_FMT(fmt, ...) \
-    HITRACE_METER_FMT(HITRACE_TAG_GRAPHIC_AGP | HITRACE_TAG_COMMERCIAL, fmt, ##__VA_ARGS__)
-#define RS_ASYNC_TRACE_BEGIN(name, value) StartAsyncTrace(HITRACE_TAG_GRAPHIC_AGP | HITRACE_TAG_COMMERCIAL, name, value)
-#define RS_ASYNC_TRACE_END(name, value) FinishAsyncTrace(HITRACE_TAG_GRAPHIC_AGP | HITRACE_TAG_COMMERCIAL, name, value)
-#define RS_TRACE_INT(name, value) CountTrace(HITRACE_TAG_GRAPHIC_AGP | HITRACE_TAG_COMMERCIAL, name, value)
+#define RS_TRACE_END()                                                         \
+  ROSEN_TRACE_END(HITRACE_TAG_GRAPHIC_AGP | HITRACE_TAG_COMMERCIAL)
+#define RS_TRACE_NAME(name)                                                    \
+  HITRACE_METER_NAME(HITRACE_TAG_GRAPHIC_AGP | HITRACE_TAG_COMMERCIAL, name)
+#define RS_TRACE_NAME_FMT(fmt, ...)                                            \
+  HITRACE_METER_FMT(HITRACE_TAG_GRAPHIC_AGP | HITRACE_TAG_COMMERCIAL, fmt,     \
+                    ##__VA_ARGS__)
+#define RS_ASYNC_TRACE_BEGIN(name, value)                                      \
+  StartAsyncTrace(HITRACE_TAG_GRAPHIC_AGP | HITRACE_TAG_COMMERCIAL, name, value)
+#define RS_ASYNC_TRACE_END(name, value)                                        \
+  FinishAsyncTrace(HITRACE_TAG_GRAPHIC_AGP | HITRACE_TAG_COMMERCIAL, name,     \
+                   value)
+#define RS_TRACE_INT(name, value)                                              \
+  CountTrace(HITRACE_TAG_GRAPHIC_AGP | HITRACE_TAG_COMMERCIAL, name, value)
 #define RS_TRACE_FUNC() RS_TRACE_NAME(__func__)
 
 #elif defined(ROSEN_ANDROID) && !defined(RUNTIME_MODE_RELEASE)
@@ -44,6 +52,6 @@
 #define RS_TRACE_INT(name, value)
 #define RS_TRACE_NAME(name)
 #define RS_TRACE_FUNC()
-#endif //ROSEN_TRACE_DISABLE
+#endif // ROSEN_TRACE_DISABLE
 
 #endif // GRAPHIC_RS_TRACE_H

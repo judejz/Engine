@@ -29,41 +29,41 @@ namespace OHOS::Ace::Framework {
 
 class ManifestWidget : public Referenced {
 public:
-    ManifestWidget(const std::string& name, const std::string& path) : widgetName_(name), widgetPath_(path) {}
-    ~ManifestWidget() override = default;
+  ManifestWidget(const std::string &name, const std::string &path)
+      : widgetName_(name), widgetPath_(path) {}
+  ~ManifestWidget() override = default;
 
-    // widget description.
-    const std::string& GetWidgetName() const;
-    const std::string& GetWidgetPath() const;
+  // widget description.
+  const std::string &GetWidgetName() const;
+  const std::string &GetWidgetPath() const;
 
 private:
-    std::string widgetName_;
-    std::string widgetPath_;
+  std::string widgetName_;
+  std::string widgetPath_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ManifestWidget);
+  ACE_DISALLOW_COPY_AND_MOVE(ManifestWidget);
 };
 
 class ManifestWidgetGroup : public Referenced {
 public:
-    ManifestWidgetGroup() = default;
-    ~ManifestWidgetGroup() override = default;
+  ManifestWidgetGroup() = default;
+  ~ManifestWidgetGroup() override = default;
 
-    void WidgetParse(const std::unique_ptr<JsonValue>& root);
+  void WidgetParse(const std::unique_ptr<JsonValue> &root);
 
-    uint32_t GetWidgetNum() const
-    {
-        return static_cast<uint32_t>(widgets_.size());
-    }
+  uint32_t GetWidgetNum() const {
+    return static_cast<uint32_t>(widgets_.size());
+  }
 
-    const std::unordered_map<std::string, RefPtr<ManifestWidget>>& GetWidgetList() const
-    {
-        return widgets_;
-    }
+  const std::unordered_map<std::string, RefPtr<ManifestWidget>> &
+  GetWidgetList() const {
+    return widgets_;
+  }
 
 private:
-    std::unordered_map<std::string, RefPtr<ManifestWidget>> widgets_;
+  std::unordered_map<std::string, RefPtr<ManifestWidget>> widgets_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ManifestWidgetGroup);
+  ACE_DISALLOW_COPY_AND_MOVE(ManifestWidgetGroup);
 };
 
 } // namespace OHOS::Ace::Framework

@@ -16,24 +16,28 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_PARSE_SVG_STYLE_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_PARSE_SVG_STYLE_H
 
-#include "frameworks/core/components_ng/svg/svg_context.h"
 #include "frameworks/core/components_ng/svg/parse/svg_node.h"
+#include "frameworks/core/components_ng/svg/svg_context.h"
 
 namespace OHOS::Ace::NG {
 
-using PushAttr = std::function<void(const std::string&, const std::pair<std::string, std::string>&)>;
+using PushAttr = std::function<void(
+    const std::string &, const std::pair<std::string, std::string> &)>;
 
 class SvgStyle : public SvgNode {
-    DECLARE_ACE_TYPE(SvgStyle, SvgNode);
+  DECLARE_ACE_TYPE(SvgStyle, SvgNode);
 
 public:
-    SvgStyle() = default;
-    ~SvgStyle() override = default;
+  SvgStyle() = default;
+  ~SvgStyle() override = default;
 
-    static RefPtr<SvgNode> Create();
-    static void ParseCssStyle(const std::string& styleValue, const PushAttr& callback);
-    static void ParseCssAttrs(const std::string& styleName, const std::string& attrs, const PushAttr& callback);
-    static std::vector<std::string> SplitString(const std::string& srcString, const std::string& splitString);
+  static RefPtr<SvgNode> Create();
+  static void ParseCssStyle(const std::string &styleValue,
+                            const PushAttr &callback);
+  static void ParseCssAttrs(const std::string &styleName,
+                            const std::string &attrs, const PushAttr &callback);
+  static std::vector<std::string> SplitString(const std::string &srcString,
+                                              const std::string &splitString);
 };
 
 } // namespace OHOS::Ace::NG

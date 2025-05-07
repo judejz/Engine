@@ -23,61 +23,56 @@
 
 namespace OHOS::Ace::NG {
 
+void RepeatModelNG::StartRender() {
+  ACE_SCOPED_TRACE("RepeatModelNG::StartRender");
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  auto repeatNode = RepeatNode::GetOrCreateRepeatNode(nodeId);
+  stack->Push(repeatNode);
 
-void RepeatModelNG::StartRender()
-{
-    ACE_SCOPED_TRACE("RepeatModelNG::StartRender");
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    auto repeatNode = RepeatNode::GetOrCreateRepeatNode(nodeId);
-    stack->Push(repeatNode);
-
-    // move current id array and children to temp
-    repeatNode->CreateTempItems();
+  // move current id array and children to temp
+  repeatNode->CreateTempItems();
 }
 
-void RepeatModelNG::FinishRender(std::list<int32_t>& removedElmtId)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto repeatNode = AceType::DynamicCast<RepeatNode>(stack->GetMainElementNode());
-    CHECK_NULL_VOID(repeatNode);
-    repeatNode->FinishRepeatRender(removedElmtId);
-    stack->PopContainer();
+void RepeatModelNG::FinishRender(std::list<int32_t> &removedElmtId) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto repeatNode =
+      AceType::DynamicCast<RepeatNode>(stack->GetMainElementNode());
+  CHECK_NULL_VOID(repeatNode);
+  repeatNode->FinishRepeatRender(removedElmtId);
+  stack->PopContainer();
 }
 
-void RepeatModelNG::MoveChild(uint32_t fromIndex)
-{
-    ACE_SCOPED_TRACE("RepeatModelNG::MoveChild()");
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto repeatNode = AceType::DynamicCast<RepeatNode>(stack->GetMainElementNode());
-    CHECK_NULL_VOID(repeatNode);
-    repeatNode->MoveChild(fromIndex);
+void RepeatModelNG::MoveChild(uint32_t fromIndex) {
+  ACE_SCOPED_TRACE("RepeatModelNG::MoveChild()");
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto repeatNode =
+      AceType::DynamicCast<RepeatNode>(stack->GetMainElementNode());
+  CHECK_NULL_VOID(repeatNode);
+  repeatNode->MoveChild(fromIndex);
 }
 
-void RepeatModelNG::CreateNewChildStart(const std::string& key)
-{
-    ACE_SCOPED_TRACE("RepeatModelNG::CreateNewChildStart()");
-    auto* stack = NG::ViewStackProcessor::GetInstance();
-    stack->PushKey(key);
-    const auto stacksKey = stack->GetKey();
-    auto node = AceType::MakeRefPtr<SyntaxItem>(stacksKey);
-    ElementRegister::GetInstance()->AddUINode(node);
-    stack->Push(node);
+void RepeatModelNG::CreateNewChildStart(const std::string &key) {
+  ACE_SCOPED_TRACE("RepeatModelNG::CreateNewChildStart()");
+  auto *stack = NG::ViewStackProcessor::GetInstance();
+  stack->PushKey(key);
+  const auto stacksKey = stack->GetKey();
+  auto node = AceType::MakeRefPtr<SyntaxItem>(stacksKey);
+  ElementRegister::GetInstance()->AddUINode(node);
+  stack->Push(node);
 }
 
-void RepeatModelNG::CreateNewChildFinish(const std::string& key)
-{
-    ACE_SCOPED_TRACE("RepeatModelNG::CreateNewChildFinish()");
-    auto* stack = ViewStackProcessor::GetInstance();
-    stack->PopKey();
-    stack->PopContainer();
+void RepeatModelNG::CreateNewChildFinish(const std::string &key) {
+  ACE_SCOPED_TRACE("RepeatModelNG::CreateNewChildFinish()");
+  auto *stack = ViewStackProcessor::GetInstance();
+  stack->PopKey();
+  stack->PopContainer();
 }
 
-void RepeatModelNG::OnMove(std::function<void(int32_t, int32_t)>&& onMove)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto node = AceType::DynamicCast<RepeatNode>(stack->GetMainElementNode());
-    CHECK_NULL_VOID(node);
-    node->SetOnMove(std::move(onMove));
+void RepeatModelNG::OnMove(std::function<void(int32_t, int32_t)> &&onMove) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto node = AceType::DynamicCast<RepeatNode>(stack->GetMainElementNode());
+  CHECK_NULL_VOID(node);
+  node->SetOnMove(std::move(onMove));
 }
 } // namespace OHOS::Ace::NG

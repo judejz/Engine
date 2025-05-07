@@ -26,7 +26,6 @@
 #include "js_module_reader.h"
 #include "native_engine/native_engine.h"
 #include "runtime.h"
-#include "js_module_reader.h"
 
 class NativeEngine;
 namespace OHOS {
@@ -38,64 +37,69 @@ namespace AbilityRuntime {
 class TimerTask;
 class ModSourceMap;
 
-inline void* DetachCallbackFunc(napi_env env, void* value, void*)
-{
-    return value;
+inline void *DetachCallbackFunc(napi_env env, void *value, void *) {
+  return value;
 }
 
 class JsRuntime : public Runtime {
 public:
-    static std::unique_ptr<Runtime> Create(const Options& options);
+  static std::unique_ptr<Runtime> Create(const Options &options);
 
-    static std::unique_ptr<NativeReference> LoadSystemModuleByEngine(
-        napi_env env, const std::string& moduleName, const napi_value* argv, size_t argc);
+  static std::unique_ptr<NativeReference>
+  LoadSystemModuleByEngine(napi_env env, const std::string &moduleName,
+                           const napi_value *argv, size_t argc);
 
-    ~JsRuntime() override = default;
-    
-    napi_env GetNapiEnv() const;
+  ~JsRuntime() override = default;
 
-    Language GetLanguage() const override
-    {
-        return Language::JS;
-    }
+  napi_env GetNapiEnv() const;
 
-    std::unique_ptr<NativeReference> LoadModule(
-        const std::string& moduleName, const std::string& modulePath, std::vector<uint8_t>& buffer,
-        const std::string& srcEntrance, bool esmodule);
-    std::unique_ptr<NativeReference> LoadSystemModule(
-        const std::string& moduleName, napi_value* const *argv = nullptr, size_t argc = 0);
-    void PostTask(const std::function<void()>& task, const std::string& name, int64_t delayTime);
-    void RemoveTask(const std::string& name);
-    virtual bool RunScript(const std::string& path, const std::string& hapPath, bool useCommonChunk = false) = 0;
-    void StartDebugMode(bool needBreakPoint);
-    bool StartDebugMode(const std::string& bundleName, bool needBreakPoint, uint32_t instanceId,
-        const DebuggerPostTask& debuggerPostTask = {});
+  Language GetLanguage() const override { return Language::JS; }
+
+  std::unique_ptr<NativeReference> LoadModule(const std::string &moduleName,
+                                              const std::string &modulePath,
+                                              std::vector<uint8_t> &buffer,
+                                              const std::string &srcEntrance,
+                                              bool esmodule);
+  std::unique_ptr<NativeReference>
+  LoadSystemModule(const std::string &moduleName,
+                   napi_value *const *argv = nullptr, size_t argc = 0);
+  void PostTask(const std::function<void()> &task, const std::string &name,
+                int64_t delayTime);
+  void RemoveTask(const std::string &name);
+  virtual bool RunScript(const std::string &path, const std::string &hapPath,
+                         bool useCommonChunk = false) = 0;
+  void StartDebugMode(bool needBreakPoint);
+  bool StartDebugMode(const std::string &bundleName, bool needBreakPoint,
+                      uint32_t instanceId,
+                      const DebuggerPostTask &debuggerPostTask = {});
 
 protected:
-    JsRuntime() = default;
+  JsRuntime() = default;
 
-    virtual bool Initialize(const Options& options);
-    void Deinitialize();
+  virtual bool Initialize(const Options &options);
+  void Deinitialize();
 
-    napi_value LoadJsBundle(const std::string& path, std::vector<uint8_t>& buffer);
-    virtual napi_value LoadJsModule(const std::string& path, std::vector<uint8_t>& buffer) = 0;
+  napi_value LoadJsBundle(const std::string &path,
+                          std::vector<uint8_t> &buffer);
+  virtual napi_value LoadJsModule(const std::string &path,
+                                  std::vector<uint8_t> &buffer) = 0;
 
-    bool isArkEngine_ = false;
-    bool preloaded_ = false;
-    bool debugMode_ = false;
-    bool isBundle_ = true;
-    napi_env env_ = nullptr;
-    std::string codePath_;
-    std::string appLibPath_;
-    std::string moduleName_;
-    std::unique_ptr<NativeReference> methodRequireNapiRef_;
-    std::shared_ptr<AppExecFwk::EventHandler> eventHandler_;
-    std::unordered_map<std::string, NativeReference*> modules_;
-    static std::atomic<bool> hasInstance;
+  bool isArkEngine_ = false;
+  bool preloaded_ = false;
+  bool debugMode_ = false;
+  bool isBundle_ = true;
+  napi_env env_ = nullptr;
+  std::string codePath_;
+  std::string appLibPath_;
+  std::string moduleName_;
+  std::unique_ptr<NativeReference> methodRequireNapiRef_;
+  std::shared_ptr<AppExecFwk::EventHandler> eventHandler_;
+  std::unordered_map<std::string, NativeReference *> modules_;
+  static std::atomic<bool> hasInstance;
 
-    std::string bundleName_;
-    uint32_t instanceId_ = 0;
-    panda::ecmascript::EcmaVM* vm_ = nullptr;
+  std::string bundleName_;
+  uint32_t instanceId_ = 0;
+  panda::ecmascript::EcmaVM *vm_ = nullptr;
 };
 } // namespace AbilityRuntime
 } // namespace OHOS

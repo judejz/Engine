@@ -25,65 +25,64 @@
 #include "core/components_ng/pattern/xcomponent/inner_xcomponent_controller.h"
 
 namespace OHOS::Ace {
-using LoadEvent = std::function<void(const std::string&)>;
+using LoadEvent = std::function<void(const std::string &)>;
 using DestroyEvent = std::function<void()>;
-using DetachCallback = std::function<void(const std::string&)>;
-using SurfaceCreatedEvent = std::function<void(const std::string&)>;
-using SurfaceChangedEvent = std::function<void(const std::string&, const NG::RectF&)>;
-using SurfaceDestroyedEvent = std::function<void(const std::string&)>;
+using DetachCallback = std::function<void(const std::string &)>;
+using SurfaceCreatedEvent = std::function<void(const std::string &)>;
+using SurfaceChangedEvent =
+    std::function<void(const std::string &, const NG::RectF &)>;
+using SurfaceDestroyedEvent = std::function<void(const std::string &)>;
 
 class XComponentModel {
 public:
-    static XComponentModel* GetInstance();
-    static bool IsBackGroundColorAvailable(const XComponentType& type)
-    {
-        return type == XComponentType::TEXTURE || type == XComponentType::NODE ||
-               (type == XComponentType::SURFACE && Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_ELEVEN));
-    }
-    static bool IsCommonEventAvailable(const XComponentType& type, std::optional<std::string>& libraryName)
-    {
-        return type == XComponentType::NODE ||
-               (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_TWELVE) && !libraryName.has_value());
-    }
-    virtual ~XComponentModel() = default;
+  static XComponentModel *GetInstance();
+  static bool IsBackGroundColorAvailable(const XComponentType &type) {
+    return type == XComponentType::TEXTURE || type == XComponentType::NODE ||
+           (type == XComponentType::SURFACE &&
+            Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_ELEVEN));
+  }
+  static bool IsCommonEventAvailable(const XComponentType &type,
+                                     std::optional<std::string> &libraryName) {
+    return type == XComponentType::NODE ||
+           (Container::GreatOrEqualAPIVersion(
+                PlatformVersion::VERSION_TWELVE) &&
+            !libraryName.has_value());
+  }
+  virtual ~XComponentModel() = default;
 
-    virtual void Create(const std::optional<std::string>& id, XComponentType type,
-        const std::optional<std::string>& libraryname,
-        const std::shared_ptr<InnerXComponentController>& xcomponentController) = 0;
-    virtual RefPtr<AceType> Create(int32_t /* nodeId */, float /* width */, float /* height */,
-        const std::string& /* id */, XComponentType /* type */, const std::string& /* libraryname */,
-        const std::shared_ptr<InnerXComponentController>& /* xcomponentController */)
-    {
-        return nullptr;
-    };
-    virtual void SetSoPath(const std::string& soPath) = 0;
-    virtual void SetOnLoad(LoadEvent&& onLoad) = 0;
-    virtual void SetOnDestroy(DestroyEvent&& onDestroy) = 0;
-    virtual void RegisterOnCreate(const RefPtr<AceType>& node, LoadEvent&& onLoad) {};
-    virtual void RegisterOnDestroy(const RefPtr<AceType>& node, DestroyEvent&& onDestroy) {};
-    virtual bool IsTexture()
-    {
-        return false;
-    }
-    virtual void SetDetachCallback(DetachCallback&& onDetach) {}
-    virtual XComponentType GetType()
-    {
-        return XComponentType::UNKNOWN;
-    }
-    virtual void SetControllerOnCreated(SurfaceCreatedEvent&& onCreated) {}
-    virtual void SetControllerOnChanged(SurfaceChangedEvent&& onChanged) {}
-    virtual void SetControllerOnDestroyed(SurfaceDestroyedEvent&& onDestroyed) {}
-    virtual std::optional<std::string> GetLibraryName()
-    {
-        return std::nullopt;
-    }
-    virtual void EnableAnalyzer(bool enable) {}
-    virtual void SetImageAIOptions(void* options) {}
-    virtual void SetRenderFit(RenderFit renderFit) {}
+  virtual void Create(const std::optional<std::string> &id, XComponentType type,
+                      const std::optional<std::string> &libraryname,
+                      const std::shared_ptr<InnerXComponentController>
+                          &xcomponentController) = 0;
+  virtual RefPtr<AceType>
+  Create(int32_t /* nodeId */, float /* width */, float /* height */,
+         const std::string & /* id */, XComponentType /* type */,
+         const std::string & /* libraryname */,
+         const std::shared_ptr<InnerXComponentController>
+             & /* xcomponentController */) {
+    return nullptr;
+  };
+  virtual void SetSoPath(const std::string &soPath) = 0;
+  virtual void SetOnLoad(LoadEvent &&onLoad) = 0;
+  virtual void SetOnDestroy(DestroyEvent &&onDestroy) = 0;
+  virtual void RegisterOnCreate(const RefPtr<AceType> &node,
+                                LoadEvent &&onLoad){};
+  virtual void RegisterOnDestroy(const RefPtr<AceType> &node,
+                                 DestroyEvent &&onDestroy){};
+  virtual bool IsTexture() { return false; }
+  virtual void SetDetachCallback(DetachCallback &&onDetach) {}
+  virtual XComponentType GetType() { return XComponentType::UNKNOWN; }
+  virtual void SetControllerOnCreated(SurfaceCreatedEvent &&onCreated) {}
+  virtual void SetControllerOnChanged(SurfaceChangedEvent &&onChanged) {}
+  virtual void SetControllerOnDestroyed(SurfaceDestroyedEvent &&onDestroyed) {}
+  virtual std::optional<std::string> GetLibraryName() { return std::nullopt; }
+  virtual void EnableAnalyzer(bool enable) {}
+  virtual void SetImageAIOptions(void *options) {}
+  virtual void SetRenderFit(RenderFit renderFit) {}
 
 private:
-    static std::unique_ptr<XComponentModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<XComponentModel> instance_;
+  static std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace

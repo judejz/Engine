@@ -22,31 +22,31 @@
 namespace OHOS::Ace::Framework {
 
 class DOMMarquee final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMMarquee, DOMNode);
+  DECLARE_ACE_TYPE(DOMMarquee, DOMNode);
 
 public:
-    DOMMarquee(NodeId nodeId, const std::string& nodeName);
-    ~DOMMarquee() override = default;
+  DOMMarquee(NodeId nodeId, const std::string &nodeName);
+  ~DOMMarquee() override = default;
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
-    void CallSpecializedMethod(const std::string& method, const std::string& args) override;
+  void CallSpecializedMethod(const std::string &method,
+                             const std::string &args) override;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return marqueeChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override { return marqueeChild_; }
 
 protected:
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
-    void PrepareSpecializedComponent() override;
-    void ResetInitializedStyle() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
+  void PrepareSpecializedComponent() override;
+  void ResetInitializedStyle() override;
 
 private:
-    RefPtr<MarqueeComponent> marqueeChild_;
-    TextStyle textStyle_;
+  RefPtr<MarqueeComponent> marqueeChild_;
+  TextStyle textStyle_;
 };
 
 } // namespace OHOS::Ace::Framework

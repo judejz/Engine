@@ -26,20 +26,21 @@ namespace OHOS::Ace::Framework {
 
 class DOMCheckboxUtil final {
 public:
-    DOMCheckboxUtil() = delete;
-    ~DOMCheckboxUtil() = delete;
+  DOMCheckboxUtil() = delete;
+  ~DOMCheckboxUtil() = delete;
 
-    static RefPtr<CheckboxComponent> CreateComponentAndSetChildAttr(
-        const std::map<std::string, std::string>& attrs, DOMInput& node);
+  static RefPtr<CheckboxComponent> CreateComponentAndSetChildAttr(
+      const std::map<std::string, std::string> &attrs, DOMInput &node);
 
-    static void SetChildAttr(
-        const RefPtr<CheckboxComponent>& component, const std::map<std::string, std::string>& attrs);
+  static void SetChildAttr(const RefPtr<CheckboxComponent> &component,
+                           const std::map<std::string, std::string> &attrs);
 
-    static void AddChildEvent(const RefPtr<CheckboxComponent>& component, int32_t pageId, const std::string& nodeId,
-        const std::vector<std::string>& events);
+  static void AddChildEvent(const RefPtr<CheckboxComponent> &component,
+                            int32_t pageId, const std::string &nodeId,
+                            const std::vector<std::string> &events);
 
 private:
-    static void InitDefaultValue(const RefPtr<CheckboxComponent>& component);
+  static void InitDefaultValue(const RefPtr<CheckboxComponent> &component);
 };
 
 } // namespace OHOS::Ace::Framework

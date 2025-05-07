@@ -27,33 +27,30 @@
 
 namespace OHOS::Ace::Framework {
 class JsiXComponentBridge : public BaseXComponentBridge {
-    DECLARE_ACE_TYPE(JsiXComponentBridge, BaseXComponentBridge)
+  DECLARE_ACE_TYPE(JsiXComponentBridge, BaseXComponentBridge)
 
 public:
-    JsiXComponentBridge();
-    ~JsiXComponentBridge() override;
-    void HandleContext(const shared_ptr<JsRuntime>& runtime, NodeId id, const std::string& args);
+  JsiXComponentBridge();
+  ~JsiXComponentBridge() override;
+  void HandleContext(const shared_ptr<JsRuntime> &runtime, NodeId id,
+                     const std::string &args);
 
-    void OnJsEngineDestroy() override
-    {
-        renderContext_.reset();
-    }
+  void OnJsEngineDestroy() override { renderContext_.reset(); }
 
-    const shared_ptr<JsValue>& GetRenderContext() const
-    {
-        return renderContext_;
-    }
+  const shared_ptr<JsValue> &GetRenderContext() const { return renderContext_; }
 
-    static shared_ptr<JsValue> JsGetXComponentSurfaceId(const shared_ptr<JsRuntime>& runtime, NodeId nodeId);
-    static void JsSetXComponentSurfaceSize(
-        const shared_ptr<JsRuntime>& runtime, const std::string& arguments, NodeId nodeId);
+  static shared_ptr<JsValue>
+  JsGetXComponentSurfaceId(const shared_ptr<JsRuntime> &runtime, NodeId nodeId);
+  static void JsSetXComponentSurfaceSize(const shared_ptr<JsRuntime> &runtime,
+                                         const std::string &arguments,
+                                         NodeId nodeId);
 
 private:
-    shared_ptr<JsValue> renderContext_;
-    OH_NativeXComponent *nativeXComponent_ = nullptr;
-    RefPtr<NativeXComponentImpl> nativeXcomponentImpl_;
+  shared_ptr<JsValue> renderContext_;
+  OH_NativeXComponent *nativeXComponent_ = nullptr;
+  RefPtr<NativeXComponentImpl> nativeXcomponentImpl_;
 
-    bool hasPluginLoaded_ = false;
+  bool hasPluginLoaded_ = false;
 };
 } // namespace OHOS::Ace::Framework
 

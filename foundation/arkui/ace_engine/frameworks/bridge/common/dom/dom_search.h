@@ -24,40 +24,39 @@
 namespace OHOS::Ace::Framework {
 
 class DOMSearch final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMSearch, DOMNode);
+  DECLARE_ACE_TYPE(DOMSearch, DOMNode);
 
 public:
-    DOMSearch(NodeId nodeId, const std::string& nodeName);
-    ~DOMSearch() override = default;
+  DOMSearch(NodeId nodeId, const std::string &nodeName);
+  ~DOMSearch() override = default;
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return searchChild_;
-    }
-    void OnRequestFocus(bool shouldFocus) override;
+  RefPtr<Component> GetSpecializedComponent() override { return searchChild_; }
+  void OnRequestFocus(bool shouldFocus) override;
 
-    void SetInputOptions(const std::vector<InputOption>& inputOptions)
-    {
-        inputOptions_ = inputOptions;
-    }
+  void SetInputOptions(const std::vector<InputOption> &inputOptions) {
+    inputOptions_ = inputOptions;
+  }
 
 protected:
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
-    void CallSpecializedMethod(const std::string& method, const std::string& args) override;
-    void PrepareSpecializedComponent() override;
-    void ResetInitializedStyle() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
+  void CallSpecializedMethod(const std::string &method,
+                             const std::string &args) override;
+  void PrepareSpecializedComponent() override;
+  void ResetInitializedStyle() override;
 
 private:
-    bool hasBoxRadius_ = false;
-    TextStyle textStyle_;
-    RefPtr<SearchComponent> searchChild_;
-    RefPtr<TextFieldComponent> textFieldComponent_;
-    bool isPaddingChanged_ = true;
-    std::vector<InputOption> inputOptions_;
+  bool hasBoxRadius_ = false;
+  TextStyle textStyle_;
+  RefPtr<SearchComponent> searchChild_;
+  RefPtr<TextFieldComponent> textFieldComponent_;
+  bool isPaddingChanged_ = true;
+  std::vector<InputOption> inputOptions_;
 };
 
 } // namespace OHOS::Ace::Framework

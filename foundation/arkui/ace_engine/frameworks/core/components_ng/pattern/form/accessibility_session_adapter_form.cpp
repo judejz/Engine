@@ -15,28 +15,29 @@
 
 #include "core/components_ng/pattern/form/accessibility_session_adapter_form.h"
 
-#include <cinttypes>
 #include "base/log/log.h"
 #include "core/accessibility/accessibility_constants.h"
 #include "core/components/form/resource/form_manager_delegate.h"
 #include "core/event/ace_events.h"
+#include <cinttypes>
 
 namespace OHOS::Ace::NG {
-bool AccessibilitySessionAdapterForm::IgnoreHostNode() const
-{
-    return true;
-}
+bool AccessibilitySessionAdapterForm::IgnoreHostNode() const { return true; }
 
-void AccessibilitySessionAdapterForm::TransferHoverEvent(const PointF &point, SourceType source,
-    AccessibilityHoverEventType eventType, TimeStamp time)
-{
-    auto formManagerDelegate = formManagerDelegate_.Upgrade();
-    CHECK_NULL_VOID(formManagerDelegate);
-    int64_t timeMs = std::chrono::time_point_cast<std::chrono::milliseconds>(time).time_since_epoch().count();
-    TAG_LOGI(AceLogTag::ACE_ACCESSIBILITY, "TransferHoverEvent point:%{public}s, sourceType:%{public}d, "
-                                           "eventType:%{public}d, timeMs:%{public}" PRId64,
-        point.ToString().c_str(), source, eventType, timeMs);
-    formManagerDelegate->OnAccessibilityTransferHoverEvent(point.GetX(), point.GetY(),
-        static_cast<int32_t>(source), static_cast<int32_t>(eventType), timeMs);
+void AccessibilitySessionAdapterForm::TransferHoverEvent(
+    const PointF &point, SourceType source,
+    AccessibilityHoverEventType eventType, TimeStamp time) {
+  auto formManagerDelegate = formManagerDelegate_.Upgrade();
+  CHECK_NULL_VOID(formManagerDelegate);
+  int64_t timeMs = std::chrono::time_point_cast<std::chrono::milliseconds>(time)
+                       .time_since_epoch()
+                       .count();
+  TAG_LOGI(AceLogTag::ACE_ACCESSIBILITY,
+           "TransferHoverEvent point:%{public}s, sourceType:%{public}d, "
+           "eventType:%{public}d, timeMs:%{public}" PRId64,
+           point.ToString().c_str(), source, eventType, timeMs);
+  formManagerDelegate->OnAccessibilityTransferHoverEvent(
+      point.GetX(), point.GetY(), static_cast<int32_t>(source),
+      static_cast<int32_t>(eventType), timeMs);
 }
 } // namespace OHOS::Ace::NG

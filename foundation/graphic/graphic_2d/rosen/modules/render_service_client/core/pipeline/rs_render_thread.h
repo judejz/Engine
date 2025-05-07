@@ -17,12 +17,12 @@
 
 #include <atomic>
 #include <condition_variable>
+#include <event_handler.h>
 #include <functional>
 #include <mutex>
 #include <thread>
 #include <unordered_map>
 #include <vector>
-#include <event_handler.h>
 
 #include "common/rs_thread_handler.h"
 #include "common/rs_thread_looper.h"
@@ -31,8 +31,8 @@
 #include "pipeline/rs_render_thread_visitor.h"
 #include "platform/drawing/rs_vsync_client.h"
 #ifdef NEW_RENDER_CONTEXT
-#include "render_backend/render_context_factory.h"
 #include "drawing_context.h"
+#include "render_backend/render_context_factory.h"
 #else
 #include "render_context/render_context.h"
 #endif
@@ -44,152 +44,128 @@ namespace Rosen {
 class HighContrastObserver;
 class RSRenderThread final {
 public:
-    static RSRenderThread& Instance();
+  static RSRenderThread &Instance();
 
-    void Start();
-    void Stop();
+  void Start();
+  void Stop();
 
-    void Detach(NodeId id);
-    void RecvTransactionData(std::unique_ptr<RSTransactionData>& transactionData);
-    void RequestNextVSync();
-    void PostTask(RSTaskMessage::RSTask task);
-    void PostSyncTask(RSTaskMessage::RSTask task);
-    void PostPreTask();
-    void UpdateWindowStatus(bool active);
+  void Detach(NodeId id);
+  void RecvTransactionData(std::unique_ptr<RSTransactionData> &transactionData);
+  void RequestNextVSync();
+  void PostTask(RSTaskMessage::RSTask task);
+  void PostSyncTask(RSTaskMessage::RSTask task);
+  void PostPreTask();
+  void UpdateWindowStatus(bool active);
 
-    int32_t GetTid();
+  int32_t GetTid();
 
-    std::string DumpRenderTree() const;
+  std::string DumpRenderTree() const;
 #ifdef NEW_RENDER_CONTEXT
-    std::shared_ptr<RenderContextBase> GetRenderContext() const
-    {
-        return renderContext_;
-    }
-    std::shared_ptr<DrawingContext> GetDrawingContext() const
-    {
-        return drawingContext_;
-    }
+  std::shared_ptr<RenderContextBase> GetRenderContext() const {
+    return renderContext_;
+  }
+  std::shared_ptr<DrawingContext> GetDrawingContext() const {
+    return drawingContext_;
+  }
 #else
-    RenderContext* GetRenderContext()
-    {
-        return renderContext_;
-    }
+  RenderContext *GetRenderContext() { return renderContext_; }
 #endif
-    RSContext& GetContext()
-    {
-        return *context_;
-    }
-    const RSContext& GetContext() const
-    {
-        return *context_;
-    }
-    uint64_t GetUITimestamp() const
-    {
-        return uiTimestamp_;
-    }
-    void SetHighContrast(bool enabled)
-    {
-        isHighContrastEnabled_  = enabled;
-    }
-    bool isHighContrastEnabled() const
-    {
-        return isHighContrastEnabled_;
-    }
-    void SetCacheDir(const std::string& filePath)
-    {
-        cacheDir_ = filePath;
-    }
+  RSContext &GetContext() { return *context_; }
+  const RSContext &GetContext() const { return *context_; }
+  uint64_t GetUITimestamp() const { return uiTimestamp_; }
+  void SetHighContrast(bool enabled) { isHighContrastEnabled_ = enabled; }
+  bool isHighContrastEnabled() const { return isHighContrastEnabled_; }
+  void SetCacheDir(const std::string &filePath) { cacheDir_ = filePath; }
 
-    // If disabled partial render, rt forces to render whole frame
-    void SetRTRenderForced(bool isRenderForced)
-    {
-        if ((isRTRenderForced_ != isRenderForced)) {
-            isRTRenderForced_ = isRenderForced;
-        }
+  // If disabled partial render, rt forces to render whole frame
+  void SetRTRenderForced(bool isRenderForced) {
+    if ((isRTRenderForced_ != isRenderForced)) {
+      isRTRenderForced_ = isRenderForced;
     }
+  }
 
-    void AddSurfaceChangedCallBack(uint64_t id,
-        const std::function<void(float, float, float, float)>& callback)
-    {
-        if (visitor_ == nullptr) {
-            visitor_ = std::make_shared<RSRenderThreadVisitor>();
-        }
-        visitor_->AddSurfaceChangedCallBack(id, callback);
+  void AddSurfaceChangedCallBack(
+      uint64_t id,
+      const std::function<void(float, float, float, float)> &callback) {
+    if (visitor_ == nullptr) {
+      visitor_ = std::make_shared<RSRenderThreadVisitor>();
     }
+    visitor_->AddSurfaceChangedCallBack(id, callback);
+  }
 
-    void RemoveSurfaceChangedCallBack(uint64_t id)
-    {
-        if (visitor_) {
-            visitor_->RemoveSurfaceChangedCallBack(id);
-        }
+  void RemoveSurfaceChangedCallBack(uint64_t id) {
+    if (visitor_) {
+      visitor_->RemoveSurfaceChangedCallBack(id);
     }
+  }
 
 private:
-    RSRenderThread();
-    ~RSRenderThread();
+  RSRenderThread();
+  ~RSRenderThread();
 
-    RSRenderThread(const RSRenderThread&) = delete;
-    RSRenderThread(const RSRenderThread&&) = delete;
-    RSRenderThread& operator=(const RSRenderThread&) = delete;
-    RSRenderThread& operator=(const RSRenderThread&&) = delete;
+  RSRenderThread(const RSRenderThread &) = delete;
+  RSRenderThread(const RSRenderThread &&) = delete;
+  RSRenderThread &operator=(const RSRenderThread &) = delete;
+  RSRenderThread &operator=(const RSRenderThread &&) = delete;
 
-    void RenderLoop();
-    void CreateAndInitRenderContextIfNeed();
+  void RenderLoop();
+  void CreateAndInitRenderContextIfNeed();
 
-    void OnVsync(uint64_t timestamp, int64_t frameCount);
-    void ProcessCommands();
-    void Animate(uint64_t timestamp);
-    void Render();
-    void SendCommands();
-    void ReleasePixelMapInBackgroundThread();
+  void OnVsync(uint64_t timestamp, int64_t frameCount);
+  void ProcessCommands();
+  void Animate(uint64_t timestamp);
+  void Render();
+  void SendCommands();
+  void ReleasePixelMapInBackgroundThread();
 #ifdef CROSS_PLATFORM
-    void PrepareCommandForCrossPlatform(std::vector<std::unique_ptr<RSTransactionData>>& cmds);
+  void PrepareCommandForCrossPlatform(
+      std::vector<std::unique_ptr<RSTransactionData>> &cmds);
 #endif
 
-    std::atomic_bool running_ = false;
-    std::atomic_bool hasSkipVsync_ = false;
-    std::atomic_int activeWindowCnt_ = 0;
-    std::unique_ptr<std::thread> thread_ = nullptr;
-    std::shared_ptr<AppExecFwk::EventRunner> runner_ = nullptr;
-    std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
-    std::shared_ptr<VSyncReceiver> receiver_ = nullptr;
-    RSTaskMessage::RSTask preTask_ = nullptr;
-    RSTaskMessage::RSTask mainFunc_;
+  std::atomic_bool running_ = false;
+  std::atomic_bool hasSkipVsync_ = false;
+  std::atomic_int activeWindowCnt_ = 0;
+  std::unique_ptr<std::thread> thread_ = nullptr;
+  std::shared_ptr<AppExecFwk::EventRunner> runner_ = nullptr;
+  std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
+  std::shared_ptr<VSyncReceiver> receiver_ = nullptr;
+  RSTaskMessage::RSTask preTask_ = nullptr;
+  RSTaskMessage::RSTask mainFunc_;
 
-    std::mutex mutex_;
-    std::mutex cmdMutex_;
-    std::mutex rtMutex_;
-    std::vector<std::unique_ptr<RSTransactionData>> cmds_;
-    bool hasRunningAnimation_ = false;
-    std::shared_ptr<RSRenderThreadVisitor> visitor_;
+  std::mutex mutex_;
+  std::mutex cmdMutex_;
+  std::mutex rtMutex_;
+  std::vector<std::unique_ptr<RSTransactionData>> cmds_;
+  bool hasRunningAnimation_ = false;
+  std::shared_ptr<RSRenderThreadVisitor> visitor_;
 
-    uint64_t timestamp_ = 0;
-    uint64_t prevTimestamp_ = 0;
-    uint64_t lastAnimateTimestamp_ = 0;
-    int32_t tid_ = -1;
-    uint64_t mValue = 0;
+  uint64_t timestamp_ = 0;
+  uint64_t prevTimestamp_ = 0;
+  uint64_t lastAnimateTimestamp_ = 0;
+  int32_t tid_ = -1;
+  uint64_t mValue = 0;
 
-    uint64_t uiTimestamp_ = 0;
-    uint64_t commandTimestamp_ = 0;
+  uint64_t uiTimestamp_ = 0;
+  uint64_t commandTimestamp_ = 0;
 
-    // for jank frame detector
-    std::shared_ptr<RSJankDetector> jankDetector_;
+  // for jank frame detector
+  std::shared_ptr<RSJankDetector> jankDetector_;
 
-    std::shared_ptr<RSContext> context_;
+  std::shared_ptr<RSContext> context_;
 
 #ifdef NEW_RENDER_CONTEXT
-    std::shared_ptr<RenderContextBase> renderContext_;
-    std::shared_ptr<Rosen::DrawingContext> drawingContext_;
+  std::shared_ptr<RenderContextBase> renderContext_;
+  std::shared_ptr<Rosen::DrawingContext> drawingContext_;
 #else
-    RenderContext* renderContext_ = nullptr;
+  RenderContext *renderContext_ = nullptr;
 #endif
-    std::shared_ptr<HighContrastObserver> highContrastObserver_;
-    std::atomic_bool isHighContrastEnabled_ = false;
+  std::shared_ptr<HighContrastObserver> highContrastObserver_;
+  std::atomic_bool isHighContrastEnabled_ = false;
 
-    std::string cacheDir_;
-    bool isRTRenderForced_ = false;
+  std::string cacheDir_;
+  bool isRTRenderForced_ = false;
 #ifdef ROSEN_PREVIEW
-    std::atomic_bool isRunning_ = false;
+  std::atomic_bool isRunning_ = false;
 #endif
 };
 } // namespace Rosen

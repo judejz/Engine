@@ -32,94 +32,111 @@
 
 namespace OHOS::Ace::NG {
 enum class TouchingBoundaryType {
-    NotTouchBoundary = 0,
-    TouchBottomBoundary,
-    TouchRightBoundary,
+  NotTouchBoundary = 0,
+  TouchBottomBoundary,
+  TouchRightBoundary,
 };
 // DialogLayoutAlgorithm uses for Dialog Node.
 class ACE_EXPORT DialogLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(DialogLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(DialogLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    DialogLayoutAlgorithm() = default;
-    ~DialogLayoutAlgorithm() override = default;
+  DialogLayoutAlgorithm() = default;
+  ~DialogLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    RectF GetTouchRegion() const
-    {
-        return touchRegion_;
-    }
+  RectF GetTouchRegion() const { return touchRegion_; }
 
 private:
-    LayoutConstraintF CreateDialogChildConstraint(LayoutWrapper* layoutWrapper, float height, float width);
-    void Distribute(float& scrollHeight, float& listHeight, float restHeight);
-    void AnalysisHeightOfChild(LayoutWrapper* layoutWrapper);
-    void AnalysisLayoutOfContent(LayoutWrapper* layoutWrapper, const RefPtr<LayoutWrapper>& scroll);
+  LayoutConstraintF CreateDialogChildConstraint(LayoutWrapper *layoutWrapper,
+                                                float height, float width);
+  void Distribute(float &scrollHeight, float &listHeight, float restHeight);
+  void AnalysisHeightOfChild(LayoutWrapper *layoutWrapper);
+  void AnalysisLayoutOfContent(LayoutWrapper *layoutWrapper,
+                               const RefPtr<LayoutWrapper> &scroll);
 
-    bool ComputeInnerLayoutSizeParam(LayoutConstraintF& innerLayout, const RefPtr<DialogLayoutProperty>& dialogProp);
-    bool IsGetExpandDisplayValidHeight();
-    RefPtr<PipelineContext> GetCurrentPipelineContext();
-    void ComputeInnerLayoutParam(LayoutConstraintF& innerLayout, const RefPtr<DialogLayoutProperty>& dialogProp);
-    double GetMaxWidthBasedOnGridType(const RefPtr<GridColumnInfo>& info, GridSizeType type, DeviceType deviceType);
-    int32_t GetDeviceColumns(GridSizeType type, DeviceType deviceType);
-    OffsetF ComputeChildPosition(
-        const SizeF& childSize, const RefPtr<DialogLayoutProperty>& prop, const SizeF& slefSize);
-    bool SetAlignmentSwitch(const SizeF& maxSize, const SizeF& childSize, OffsetF& topLeftPoint);
-    bool SetAlignmentSwitchLessThanAPITwelve(const SizeF& maxSize, const SizeF& childSize, OffsetF& topLeftPoint);
-    bool IsAlignmentByWholeScreen();
-    bool IsDialogTouchingBoundary(OffsetF topLeftPoint, SizeF childSize, SizeF selfSize);
-    void MultipleDialog(const RefPtr<DialogLayoutProperty>& dialogProp, const SizeF& childSize, const SizeF& selfSize,
-        const RefPtr<OverlayManager> subOverlayManager);
-    void ProcessMaskRect(std::optional<DimensionRect> maskRect, const RefPtr<FrameNode>& dialog, bool isMask = false);
-    void SetSubWindowHotarea(
-        const RefPtr<DialogLayoutProperty>& dialogProp, SizeF childSize, SizeF selfSize, int32_t frameNodeId);
-    std::optional<DimensionRect> GetMaskRect(const RefPtr<FrameNode>& dialog);
+  bool
+  ComputeInnerLayoutSizeParam(LayoutConstraintF &innerLayout,
+                              const RefPtr<DialogLayoutProperty> &dialogProp);
+  bool IsGetExpandDisplayValidHeight();
+  RefPtr<PipelineContext> GetCurrentPipelineContext();
+  void ComputeInnerLayoutParam(LayoutConstraintF &innerLayout,
+                               const RefPtr<DialogLayoutProperty> &dialogProp);
+  double GetMaxWidthBasedOnGridType(const RefPtr<GridColumnInfo> &info,
+                                    GridSizeType type, DeviceType deviceType);
+  int32_t GetDeviceColumns(GridSizeType type, DeviceType deviceType);
+  OffsetF ComputeChildPosition(const SizeF &childSize,
+                               const RefPtr<DialogLayoutProperty> &prop,
+                               const SizeF &slefSize);
+  bool SetAlignmentSwitch(const SizeF &maxSize, const SizeF &childSize,
+                          OffsetF &topLeftPoint);
+  bool SetAlignmentSwitchLessThanAPITwelve(const SizeF &maxSize,
+                                           const SizeF &childSize,
+                                           OffsetF &topLeftPoint);
+  bool IsAlignmentByWholeScreen();
+  bool IsDialogTouchingBoundary(OffsetF topLeftPoint, SizeF childSize,
+                                SizeF selfSize);
+  void MultipleDialog(const RefPtr<DialogLayoutProperty> &dialogProp,
+                      const SizeF &childSize, const SizeF &selfSize,
+                      const RefPtr<OverlayManager> subOverlayManager);
+  void ProcessMaskRect(std::optional<DimensionRect> maskRect,
+                       const RefPtr<FrameNode> &dialog, bool isMask = false);
+  void SetSubWindowHotarea(const RefPtr<DialogLayoutProperty> &dialogProp,
+                           SizeF childSize, SizeF selfSize,
+                           int32_t frameNodeId);
+  std::optional<DimensionRect> GetMaskRect(const RefPtr<FrameNode> &dialog);
 
-    void UpdateTouchRegion();
+  void UpdateTouchRegion();
 
-    double GetPaddingBottom() const;
+  double GetPaddingBottom() const;
 
-    OffsetF AdjustChildPosition(
-        OffsetF& topLeftPoint, const OffsetF& dialogOffset, const SizeF& childSize, bool needAvoidKeyboard);
+  OffsetF AdjustChildPosition(OffsetF &topLeftPoint,
+                              const OffsetF &dialogOffset,
+                              const SizeF &childSize, bool needAvoidKeyboard);
 
-    SizeF UpdateHeightWithSafeArea(SizeF size);
-    void UpdateSafeArea();
-    void UpdateChildLayoutConstraint(const RefPtr<DialogLayoutProperty>& dialogProp,
-        LayoutConstraintF& childLayoutConstraint, RefPtr<LayoutWrapper>& childLayoutWrapper);
-    void ClipUIExtensionSubWindowContent(const RefPtr<FrameNode>& dialog, bool isClip);
-    void AdjustHeightForKeyboard(LayoutWrapper* layoutWrapper, const RefPtr<LayoutWrapper>& child);
-    void UpdateIsScrollHeightNegative(LayoutWrapper* layoutWrapper, float height);
-    void ParseSubwindowId(const RefPtr<DialogLayoutProperty>& dialogProp);
+  SizeF UpdateHeightWithSafeArea(SizeF size);
+  void UpdateSafeArea();
+  void
+  UpdateChildLayoutConstraint(const RefPtr<DialogLayoutProperty> &dialogProp,
+                              LayoutConstraintF &childLayoutConstraint,
+                              RefPtr<LayoutWrapper> &childLayoutWrapper);
+  void ClipUIExtensionSubWindowContent(const RefPtr<FrameNode> &dialog,
+                                       bool isClip);
+  void AdjustHeightForKeyboard(LayoutWrapper *layoutWrapper,
+                               const RefPtr<LayoutWrapper> &child);
+  void UpdateIsScrollHeightNegative(LayoutWrapper *layoutWrapper, float height);
+  void ParseSubwindowId(const RefPtr<DialogLayoutProperty> &dialogProp);
 
-    RectF touchRegion_;
-    OffsetF topLeftPoint_;
-    bool customSize_ = false;
-    SafeAreaInsets safeAreaInsets_;
-    bool isModal_ = true;
-    bool isShowInSubWindow_ = false;
-    bool isSuitableForElderly_ = false;
-    bool isSuitOldMeasure_ = false;
-    float dialogMaxHeight_ = 0.0f;
-    int32_t gridCount_ = -1;
-    int32_t subWindowId_ = -1;
-    DimensionOffset dialogOffset_;
-    DialogAlignment alignment_ = DialogAlignment::DEFAULT;
-    TouchingBoundaryType touchingBoundaryFlag_ = TouchingBoundaryType::NotTouchBoundary;
+  RectF touchRegion_;
+  OffsetF topLeftPoint_;
+  bool customSize_ = false;
+  SafeAreaInsets safeAreaInsets_;
+  bool isModal_ = true;
+  bool isShowInSubWindow_ = false;
+  bool isSuitableForElderly_ = false;
+  bool isSuitOldMeasure_ = false;
+  float dialogMaxHeight_ = 0.0f;
+  int32_t gridCount_ = -1;
+  int32_t subWindowId_ = -1;
+  DimensionOffset dialogOffset_;
+  DialogAlignment alignment_ = DialogAlignment::DEFAULT;
+  TouchingBoundaryType touchingBoundaryFlag_ =
+      TouchingBoundaryType::NotTouchBoundary;
 
-    bool expandDisplay_ = false;
-    double expandDisplayValidHeight_ = 0.0;
-    bool isUIExtensionSubWindow_ = false;
-    RectF hostWindowRect_;
+  bool expandDisplay_ = false;
+  double expandDisplayValidHeight_ = 0.0;
+  bool isUIExtensionSubWindow_ = false;
+  RectF hostWindowRect_;
 
-    SizeF dialogChildSize_;
-    bool resizeFlag_ = false;
+  SizeF dialogChildSize_;
+  bool resizeFlag_ = false;
 
-    KeyboardAvoidMode keyboardAvoidMode_ = KeyboardAvoidMode::DEFAULT;
+  KeyboardAvoidMode keyboardAvoidMode_ = KeyboardAvoidMode::DEFAULT;
 
-    ACE_DISALLOW_COPY_AND_MOVE(DialogLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(DialogLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_DIALOG_DIALOG_LAYOUT_ALGORITHM_H

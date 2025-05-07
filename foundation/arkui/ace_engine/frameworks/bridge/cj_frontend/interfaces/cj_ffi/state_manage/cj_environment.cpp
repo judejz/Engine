@@ -15,92 +15,83 @@
 
 #include "cj_environment.h"
 
+#include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "core/common/ace_application_info.h"
 #include "core/common/container.h"
 #include "core/common/environment/environment_proxy.h"
 #include "frameworks/base/i18n/localization.h"
-#include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 
 using namespace OHOS::Ace;
 using namespace OHOS::FFI;
 using namespace OHOS::Ace::Framework;
 
 extern "C" {
-NativeOptionBool FfiOHOSAceFrameworkEnvironmentGetAccessibilityEnabled()
-{
-    NativeOptionBool result {.hasValue = false, .value = false };
+NativeOptionBool FfiOHOSAceFrameworkEnvironmentGetAccessibilityEnabled() {
+  NativeOptionBool result{.hasValue = false, .value = false};
 #if defined(PREVIEW)
-    return result;
+  return result;
 #else
-    auto container = Container::Current();
-    if (!container) {
-        LOGW("container is null");
-        return result;
-    }
-    auto executor = container->GetTaskExecutor();
+  auto container = Container::Current();
+  if (!container) {
+    LOGW("container is null");
+    return result;
+  }
+  auto executor = container->GetTaskExecutor();
 
-    result.hasValue = true;
-    std::string val = EnvironmentProxy::GetInstance()->GetEnvironment(executor)->GetAccessibilityEnabled();
+  result.hasValue = true;
+  std::string val = EnvironmentProxy::GetInstance()
+                        ->GetEnvironment(executor)
+                        ->GetAccessibilityEnabled();
 #endif
-    result.value = val.c_str();
-    return result;
+  result.value = val.c_str();
+  return result;
 }
 
-NativeOptionInt32 FfiOHOSAceFrameworkEnvironmentGetColorMode()
-{
-    NativeOptionInt32 result {
-        .hasValue = true,
-        .value = static_cast<int32_t>(SystemProperties::GetColorMode())
-    };
-    return result;
+NativeOptionInt32 FfiOHOSAceFrameworkEnvironmentGetColorMode() {
+  NativeOptionInt32 result{
+      .hasValue = true,
+      .value = static_cast<int32_t>(SystemProperties::GetColorMode())};
+  return result;
 }
 
-NativeOptionFloat32 FfiOHOSAceFrameworkEnvironmentGetFontScale()
-{
-    NativeOptionFloat32 result {.hasValue = false, .value = 0.0};
+NativeOptionFloat32 FfiOHOSAceFrameworkEnvironmentGetFontScale() {
+  NativeOptionFloat32 result{.hasValue = false, .value = 0.0};
 
-    auto container = Container::Current();
-    if (!container) {
-        LOGW("container is null");
-        return result;
-    }
-    auto context = container->GetPipelineContext();
-    result.hasValue = true;
-    result.value = context->GetFontScale();
+  auto container = Container::Current();
+  if (!container) {
+    LOGW("container is null");
     return result;
+  }
+  auto context = container->GetPipelineContext();
+  result.hasValue = true;
+  result.value = context->GetFontScale();
+  return result;
 }
 
-NativeOptionFloat32 FfiOHOSAceFrameworkEnvironmentGetFontWeightScale()
-{
-    NativeOptionFloat32 result {
-        .hasValue = true,
-        .value = SystemProperties::GetFontWeightScale()
-    };
-    return result;
+NativeOptionFloat32 FfiOHOSAceFrameworkEnvironmentGetFontWeightScale() {
+  NativeOptionFloat32 result{.hasValue = true,
+                             .value = SystemProperties::GetFontWeightScale()};
+  return result;
 }
 
-NativeOptionInt32 FfiOHOSAceFrameworkEnvironmentGetLayoutDirection()
-{
-    auto isRTL = AceApplicationInfo::GetInstance().IsRightToLeft();
-    NativeOptionInt32 result {
-        .hasValue = true,
-        .value =  isRTL ? 0 : 1
-    };
-    return result;
+NativeOptionInt32 FfiOHOSAceFrameworkEnvironmentGetLayoutDirection() {
+  auto isRTL = AceApplicationInfo::GetInstance().IsRightToLeft();
+  NativeOptionInt32 result{.hasValue = true, .value = isRTL ? 0 : 1};
+  return result;
 }
 
-NativeOptionCString FfiOHOSAceFrameworkEnvironmentGetLanguageCode()
-{
-    NativeOptionCString result {.hasValue = false, .value = Utils::MallocCString("").value};
-    auto container = Container::Current();
-    if (!container) {
-        LOGW("Initialize is not complete, cannot get the language");
-        return result;
-    }
-    auto location = Localization::GetInstance();
-    auto language = location->GetLanguage();
-    result.hasValue = true;
-    result.value = Utils::MallocCString(language).value;
+NativeOptionCString FfiOHOSAceFrameworkEnvironmentGetLanguageCode() {
+  NativeOptionCString result{.hasValue = false,
+                             .value = Utils::MallocCString("").value};
+  auto container = Container::Current();
+  if (!container) {
+    LOGW("Initialize is not complete, cannot get the language");
     return result;
+  }
+  auto location = Localization::GetInstance();
+  auto language = location->GetLanguage();
+  result.hasValue = true;
+  result.value = Utils::MallocCString(language).value;
+  return result;
 }
 }

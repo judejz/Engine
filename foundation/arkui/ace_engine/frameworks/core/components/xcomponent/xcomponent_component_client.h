@@ -24,57 +24,60 @@
 namespace OHOS::Ace::Framework {
 class XComponentComponentClient {
 public:
-    XComponentComponentClient& operator=(const XComponentComponentClient&) = delete;
-    XComponentComponentClient(const XComponentComponentClient&) = delete;
-    ~XComponentComponentClient() = default;
+  XComponentComponentClient &
+  operator=(const XComponentComponentClient &) = delete;
+  XComponentComponentClient(const XComponentComponentClient &) = delete;
+  ~XComponentComponentClient() = default;
 
-    static XComponentComponentClient& GetInstance()
-    {
-        static XComponentComponentClient instance;
-        return instance;
-    }
+  static XComponentComponentClient &GetInstance() {
+    static XComponentComponentClient instance;
+    return instance;
+  }
 
-    RefPtr<XComponentComponent> GetXComponentFromXcomponentsMap(const std::string& xcomponentId)
-    {
-        auto idWithContainerId = xcomponentId + std::to_string(Container::CurrentId());
-        auto iter = xcomponentsMap_.find(idWithContainerId);
-        if (iter == xcomponentsMap_.end()) {
-            LOGE("xcomponent: %s not exists", xcomponentId.c_str());
-            return nullptr;
-        }
-        return AceType::DynamicCast<XComponentComponent>(iter->second.Upgrade());
+  RefPtr<XComponentComponent>
+  GetXComponentFromXcomponentsMap(const std::string &xcomponentId) {
+    auto idWithContainerId =
+        xcomponentId + std::to_string(Container::CurrentId());
+    auto iter = xcomponentsMap_.find(idWithContainerId);
+    if (iter == xcomponentsMap_.end()) {
+      LOGE("xcomponent: %s not exists", xcomponentId.c_str());
+      return nullptr;
     }
+    return AceType::DynamicCast<XComponentComponent>(iter->second.Upgrade());
+  }
 
-    void AddXComponentToXcomponentsMap(const std::string& xcomponentId, const RefPtr<XComponentComponent>& component)
-    {
-        auto idWithContainerId = xcomponentId + std::to_string(Container::CurrentId());
-        auto result = xcomponentsMap_.try_emplace(idWithContainerId, component);
-        if (!result.second) {
-            auto oldXcomponent = result.first->second.Upgrade();
-            if (oldXcomponent) {
-                oldXcomponent->SetDeleteCallbackToNull();
-            }
-            result.first->second = component;
-        }
+  void
+  AddXComponentToXcomponentsMap(const std::string &xcomponentId,
+                                const RefPtr<XComponentComponent> &component) {
+    auto idWithContainerId =
+        xcomponentId + std::to_string(Container::CurrentId());
+    auto result = xcomponentsMap_.try_emplace(idWithContainerId, component);
+    if (!result.second) {
+      auto oldXcomponent = result.first->second.Upgrade();
+      if (oldXcomponent) {
+        oldXcomponent->SetDeleteCallbackToNull();
+      }
+      result.first->second = component;
     }
+  }
 
-    void DeleteFromXcomponentsMapById(const std::string& xcomponentId)
-    {
-        auto idWithContainerId = xcomponentId + std::to_string(Container::CurrentId());
-        auto it = xcomponentsMap_.find(idWithContainerId);
-        if (it == xcomponentsMap_.end()) {
-            return;
-        }
-        auto xcomponent = it->second.Upgrade();
-        if (xcomponent) {
-            xcomponent->SetDeleteCallbackToNull();
-        }
-        xcomponentsMap_.erase(it);
+  void DeleteFromXcomponentsMapById(const std::string &xcomponentId) {
+    auto idWithContainerId =
+        xcomponentId + std::to_string(Container::CurrentId());
+    auto it = xcomponentsMap_.find(idWithContainerId);
+    if (it == xcomponentsMap_.end()) {
+      return;
     }
+    auto xcomponent = it->second.Upgrade();
+    if (xcomponent) {
+      xcomponent->SetDeleteCallbackToNull();
+    }
+    xcomponentsMap_.erase(it);
+  }
 
 private:
-    XComponentComponentClient() = default;
-    std::unordered_map<std::string, WeakPtr<XComponentComponent>> xcomponentsMap_;
+  XComponentComponentClient() = default;
+  std::unordered_map<std::string, WeakPtr<XComponentComponent>> xcomponentsMap_;
 };
 
 } // namespace OHOS::Ace::Framework

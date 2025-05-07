@@ -25,96 +25,89 @@
 #include "core/components_ng/property/property.h"
 
 namespace OHOS::Ace::NG {
-// ProgressPattern is the base class for text render node to perform paint progress.
+// ProgressPattern is the base class for text render node to perform paint
+// progress.
 class LoadingProgressPattern : public Pattern {
-    DECLARE_ACE_TYPE(LoadingProgressPattern, Pattern);
+  DECLARE_ACE_TYPE(LoadingProgressPattern, Pattern);
 
 public:
-    LoadingProgressPattern() = default;
-    ~LoadingProgressPattern() override = default;
+  LoadingProgressPattern() = default;
+  ~LoadingProgressPattern() override = default;
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        if (!loadingProgressModifier_) {
-            auto host = GetHost();
-            CHECK_NULL_RETURN(host, nullptr);
-            auto paintProperty = GetPaintProperty<LoadingProgressPaintProperty>();
-            CHECK_NULL_RETURN(paintProperty, nullptr);
-            auto loadingOwner =
-                paintProperty->GetLoadingProgressOwner().value_or(LoadingProgressOwner::SELF);
-            loadingProgressModifier_ = AceType::MakeRefPtr<LoadingProgressModifier>(loadingOwner);
-            loadingProgressModifier_->SetUseContentModifier(UseContentModifier());
-        }
-        return MakeRefPtr<LoadingProgressPaintMethod>(loadingProgressModifier_);
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    if (!loadingProgressModifier_) {
+      auto host = GetHost();
+      CHECK_NULL_RETURN(host, nullptr);
+      auto paintProperty = GetPaintProperty<LoadingProgressPaintProperty>();
+      CHECK_NULL_RETURN(paintProperty, nullptr);
+      auto loadingOwner = paintProperty->GetLoadingProgressOwner().value_or(
+          LoadingProgressOwner::SELF);
+      loadingProgressModifier_ =
+          AceType::MakeRefPtr<LoadingProgressModifier>(loadingOwner);
+      loadingProgressModifier_->SetUseContentModifier(UseContentModifier());
     }
+    return MakeRefPtr<LoadingProgressPaintMethod>(loadingProgressModifier_);
+  }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<LoadingProgressLayoutProperty>();
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<LoadingProgressLayoutProperty>();
+  }
+
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<LoadingProgressLayoutAlgorithm>();
+  }
+
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<LoadingProgressPaintProperty>();
+  }
+
+  void OnVisibleChange(bool isVisible) override;
+
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::NODE, true};
+  }
+
+  void SetBuilderFunc(LoadingProgressMakeCallback &&makeFunc) {
+    if (makeFunc == nullptr) {
+      makeFunc_ = std::nullopt;
+      contentModifierNode_ = nullptr;
+      OnModifyDone();
+      return;
     }
+    makeFunc_ = std::move(makeFunc);
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<LoadingProgressLayoutAlgorithm>();
-    }
+  const RefPtr<FrameNode> &GetContentModifierNode() const {
+    return contentModifierNode_;
+  }
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<LoadingProgressPaintProperty>();
-    }
-
-    void OnVisibleChange(bool isVisible) override;
-
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::NODE, true };
-    }
-
-    void SetBuilderFunc(LoadingProgressMakeCallback&& makeFunc)
-    {
-        if (makeFunc == nullptr) {
-            makeFunc_ = std::nullopt;
-            contentModifierNode_ = nullptr;
-            OnModifyDone();
-            return;
-        }
-        makeFunc_ = std::move(makeFunc);
-    }
-
-    const RefPtr<FrameNode>& GetContentModifierNode() const
-    {
-        return contentModifierNode_;
-    }
-
-    bool UseContentModifier() const
-    {
-        return contentModifierNode_ != nullptr;
-    }
+  bool UseContentModifier() const { return contentModifierNode_ != nullptr; }
 
 private:
-    void RegisterVisibleAreaChange();
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, bool skipMeasure, bool skipLayout) override;
-    void OnAttachToFrameNode() override;
-    void OnDetachFromFrameNode(FrameNode* frameNode) override;
-    void OnModifyDone() override;
-    void OnWindowHide() override;
-    void OnWindowShow() override;
-    void DumpInfo() override;
-    void StartAnimation();
-    void StopAnimation();
-    void FireBuilder();
-    RefPtr<FrameNode> BuildContentModifierNode();
+  void RegisterVisibleAreaChange();
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                bool skipMeasure, bool skipLayout) override;
+  void OnAttachToFrameNode() override;
+  void OnDetachFromFrameNode(FrameNode *frameNode) override;
+  void OnModifyDone() override;
+  void OnWindowHide() override;
+  void OnWindowShow() override;
+  void DumpInfo() override;
+  void StartAnimation();
+  void StopAnimation();
+  void FireBuilder();
+  RefPtr<FrameNode> BuildContentModifierNode();
 
-    std::optional<LoadingProgressMakeCallback> makeFunc_;
-    RefPtr<FrameNode> contentModifierNode_;
+  std::optional<LoadingProgressMakeCallback> makeFunc_;
+  RefPtr<FrameNode> contentModifierNode_;
 
-    bool hasVisibleChangeRegistered_ = false;
-    bool enableLoading_ = true;
-    bool isVisibleArea_ = false;
-    bool isVisible_ = true;
-    bool isShow_ = true;
-    RefPtr<LoadingProgressModifier> loadingProgressModifier_;
-    ACE_DISALLOW_COPY_AND_MOVE(LoadingProgressPattern);
+  bool hasVisibleChangeRegistered_ = false;
+  bool enableLoading_ = true;
+  bool isVisibleArea_ = false;
+  bool isVisible_ = true;
+  bool isShow_ = true;
+  RefPtr<LoadingProgressModifier> loadingProgressModifier_;
+  ACE_DISALLOW_COPY_AND_MOVE(LoadingProgressPattern);
 };
 } // namespace OHOS::Ace::NG
 

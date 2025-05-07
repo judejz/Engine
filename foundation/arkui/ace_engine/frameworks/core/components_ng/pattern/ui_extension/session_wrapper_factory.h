@@ -24,17 +24,20 @@
 
 namespace OHOS::Ace::NG {
 struct SessionCreateParam {
-    WeakPtr<SecurityUIExtensionPattern> hostPattern = nullptr;
-    int32_t instanceId = 0;
-    bool isTransferringCaller = false;
+  WeakPtr<SecurityUIExtensionPattern> hostPattern = nullptr;
+  int32_t instanceId = 0;
+  bool isTransferringCaller = false;
 };
 
 class SessionWrapperFactory {
 public:
-    static RefPtr<SessionWrapper> CreateSessionWrapper(SessionType sessionType,
-        const WeakPtr<UIExtensionPattern>& hostPattern, int32_t instanceId, bool isTransferringCaller);
-    static RefPtr<SessionWrapper> CreateSessionWrapper(
-        SessionType sessionType, const SessionCreateParam& sessionCreateParam);
+  static RefPtr<SessionWrapper>
+  CreateSessionWrapper(SessionType sessionType,
+                       const WeakPtr<UIExtensionPattern> &hostPattern,
+                       int32_t instanceId, bool isTransferringCaller);
+  static RefPtr<SessionWrapper>
+  CreateSessionWrapper(SessionType sessionType,
+                       const SessionCreateParam &sessionCreateParam);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_UI_EXTENSION_SESSION_WRAPPER_FACTORY_H

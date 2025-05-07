@@ -18,103 +18,117 @@
 #include "bridge/js_frontend/engine/jsi/ark_js_value.h"
 
 namespace OHOS::Ace::Framework {
-void JSMockBaseNode::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSMockBaseNode>::Declare("__JSBaseNode__");
+void JSMockBaseNode::JSBind(BindingTarget globalObj) {
+  JSClass<JSMockBaseNode>::Declare("__JSBaseNode__");
 
-    JSClass<JSMockBaseNode>::CustomMethod("create", &JSMockBaseNode::Create);
-    JSClass<JSMockBaseNode>::CustomMethod("finishUpdateFunc", &JSMockBaseNode::FinishUpdateFunc);
-    JSClass<JSMockBaseNode>::CustomMethod("postTouchEvent", &JSMockBaseNode::PostTouchEvent);
-    JSClass<JSMockBaseNode>::CustomMethod("disposeNode", &JSMockBaseNode::Dispose);
-    JSClass<JSMockBaseNode>::CustomMethod("updateStart", &JSMockBaseNode::UpdateStart);
-    JSClass<JSMockBaseNode>::CustomMethod("updateEnd", &JSMockBaseNode::UpdateEnd);
+  JSClass<JSMockBaseNode>::CustomMethod("create", &JSMockBaseNode::Create);
+  JSClass<JSMockBaseNode>::CustomMethod("finishUpdateFunc",
+                                        &JSMockBaseNode::FinishUpdateFunc);
+  JSClass<JSMockBaseNode>::CustomMethod("postTouchEvent",
+                                        &JSMockBaseNode::PostTouchEvent);
+  JSClass<JSMockBaseNode>::CustomMethod("disposeNode",
+                                        &JSMockBaseNode::Dispose);
+  JSClass<JSMockBaseNode>::CustomMethod("updateStart",
+                                        &JSMockBaseNode::UpdateStart);
+  JSClass<JSMockBaseNode>::CustomMethod("updateEnd",
+                                        &JSMockBaseNode::UpdateEnd);
 
-    JSClass<JSMockBaseNode>::Bind(globalObj, JSMockBaseNode::ConstructorCallback, JSMockBaseNode::DestructorCallback);
+  JSClass<JSMockBaseNode>::Bind(globalObj, JSMockBaseNode::ConstructorCallback,
+                                JSMockBaseNode::DestructorCallback);
 }
 
-void JSMockViewPU::JSBind(BindingTarget globalObj, std::string name)
-{
-    JSClass<JSMockViewPU>::Declare(name.c_str());
+void JSMockViewPU::JSBind(BindingTarget globalObj, std::string name) {
+  JSClass<JSMockViewPU>::Declare(name.c_str());
 
-    JSClass<JSMockViewPU>::CustomMethod("id__", &JSMockViewPU::Id);
-    JSClass<JSMockViewPU>::CustomMethod("updateStateVars", &JSMockViewPU::UpdateStateVars);
-    JSClass<JSMockViewPU>::CustomMethod("aboutToReuseInternal", &JSMockViewPU::AboutToReuseInternal);
-    JSClass<JSMockViewPU>::CustomMethod("aboutToRecycleInternal", &JSMockViewPU::AboutToRecycleInternal);
-    JSClass<JSMockViewPU>::CustomMethod("updateDirtyElements", &JSMockViewPU::UpdateDirtyElements);
+  JSClass<JSMockViewPU>::CustomMethod("id__", &JSMockViewPU::Id);
+  JSClass<JSMockViewPU>::CustomMethod("updateStateVars",
+                                      &JSMockViewPU::UpdateStateVars);
+  JSClass<JSMockViewPU>::CustomMethod("aboutToReuseInternal",
+                                      &JSMockViewPU::AboutToReuseInternal);
+  JSClass<JSMockViewPU>::CustomMethod("aboutToRecycleInternal",
+                                      &JSMockViewPU::AboutToRecycleInternal);
+  JSClass<JSMockViewPU>::CustomMethod("updateDirtyElements",
+                                      &JSMockViewPU::UpdateDirtyElements);
 
-    JSClass<JSMockViewPU>::Bind(globalObj);
+  JSClass<JSMockViewPU>::Bind(globalObj);
 }
 
-void JSMockScopeUtil::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSMockScopeUtil>::Declare("__JSScopeUtil__");
-    JSClass<JSMockScopeUtil>::StaticMethod("syncInstanceId", &JSMockScopeUtil::SyncInstanceId);
-    JSClass<JSMockScopeUtil>::StaticMethod("restoreInstanceId", &JSMockScopeUtil::RestoreInstanceId);
+void JSMockScopeUtil::JSBind(BindingTarget globalObj) {
+  JSClass<JSMockScopeUtil>::Declare("__JSScopeUtil__");
+  JSClass<JSMockScopeUtil>::StaticMethod("syncInstanceId",
+                                         &JSMockScopeUtil::SyncInstanceId);
+  JSClass<JSMockScopeUtil>::StaticMethod("restoreInstanceId",
+                                         &JSMockScopeUtil::RestoreInstanceId);
 
-    JSClass<JSMockScopeUtil>::Bind(globalObj);
+  JSClass<JSMockScopeUtil>::Bind(globalObj);
 }
 
-void MockCustomDialogController::JSBind(BindingTarget globalObj)
-{
-    JSClass<MockCustomDialogController>::Declare("CustomDialogController");
+void MockCustomDialogController::JSBind(BindingTarget globalObj) {
+  JSClass<MockCustomDialogController>::Declare("CustomDialogController");
 
-    JSClass<MockCustomDialogController>::CustomMethod("open", &MockCustomDialogController::Open);
-    JSClass<MockCustomDialogController>::CustomMethod("close", &MockCustomDialogController::Close);
+  JSClass<MockCustomDialogController>::CustomMethod(
+      "open", &MockCustomDialogController::Open);
+  JSClass<MockCustomDialogController>::CustomMethod(
+      "close", &MockCustomDialogController::Close);
 
-    JSClass<JSMockBaseNode>::Bind(globalObj);
+  JSClass<JSMockBaseNode>::Bind(globalObj);
 }
 
-void JSMock::JSBind(BindingTarget globalObj)
-{
-    JSMockBaseNode::JSBind(globalObj);
-    JSMockViewPU::JSBind(globalObj, "ViewPU");
-    JSMockViewPU::JSBind(globalObj, "PUV2ViewBase");
-    JSMockScopeUtil::JSBind(globalObj);
-    MockCustomDialogController::JSBind(globalObj);
+void JSMock::JSBind(BindingTarget globalObj) {
+  JSMockBaseNode::JSBind(globalObj);
+  JSMockViewPU::JSBind(globalObj, "ViewPU");
+  JSMockViewPU::JSBind(globalObj, "PUV2ViewBase");
+  JSMockScopeUtil::JSBind(globalObj);
+  MockCustomDialogController::JSBind(globalObj);
 }
 
-bool JSMock::InitModule(
-    const shared_ptr<JsRuntime>& runtime, shared_ptr<JsValue>& thisObj, const std::string& moduleName)
-{
-    static const std::unordered_map<std::string,
-        void (*)(const shared_ptr<JsRuntime>& runtime, shared_ptr<JsValue>& thisObj)>
-        MODULE_LIST = {
-            { "ohos.curves", [](const shared_ptr<JsRuntime>& runtime,
-                                 shared_ptr<JsValue>& thisObj) { InitCurvesModule(runtime, thisObj); } },
-        };
-    auto iter = MODULE_LIST.find(moduleName);
-    if (iter != MODULE_LIST.end()) {
-        iter->second(runtime, thisObj);
-        return true;
-    } else {
-        return false;
-    }
+bool JSMock::InitModule(const shared_ptr<JsRuntime> &runtime,
+                        shared_ptr<JsValue> &thisObj,
+                        const std::string &moduleName) {
+  static const std::unordered_map<std::string,
+                                  void (*)(const shared_ptr<JsRuntime> &runtime,
+                                           shared_ptr<JsValue> &thisObj)>
+      MODULE_LIST = {
+          {"ohos.curves",
+           [](const shared_ptr<JsRuntime> &runtime,
+              shared_ptr<JsValue> &thisObj) {
+             InitCurvesModule(runtime, thisObj);
+           }},
+      };
+  auto iter = MODULE_LIST.find(moduleName);
+  if (iter != MODULE_LIST.end()) {
+    iter->second(runtime, thisObj);
+    return true;
+  } else {
+    return false;
+  }
 }
 
-shared_ptr<JsValue> MockRequireNativeModule(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& thisObj,
-    const std::vector<shared_ptr<JsValue>>& argv, int32_t argc)
-{
-    std::string moduleName = argv[0]->ToString(runtime);
+shared_ptr<JsValue> MockRequireNativeModule(
+    const shared_ptr<JsRuntime> &runtime, const shared_ptr<JsValue> &thisObj,
+    const std::vector<shared_ptr<JsValue>> &argv, int32_t argc) {
+  std::string moduleName = argv[0]->ToString(runtime);
 
-    // has already init module object
-    shared_ptr<JsValue> global = runtime->GetGlobal();
-    shared_ptr<JsValue> moduleObject = global->GetProperty(runtime, moduleName);
-    if (moduleObject != nullptr && moduleObject->IsObject(runtime)) {
-        return moduleObject;
-    }
+  // has already init module object
+  shared_ptr<JsValue> global = runtime->GetGlobal();
+  shared_ptr<JsValue> moduleObject = global->GetProperty(runtime, moduleName);
+  if (moduleObject != nullptr && moduleObject->IsObject(runtime)) {
+    return moduleObject;
+  }
 
-    // init module object first time
-    shared_ptr<JsValue> newObject = runtime->NewObject();
-    if (JSMock::InitModule(runtime, newObject, moduleName)) {
-        global->SetProperty(runtime, moduleName, newObject);
-        return newObject;
-    }
+  // init module object first time
+  shared_ptr<JsValue> newObject = runtime->NewObject();
+  if (JSMock::InitModule(runtime, newObject, moduleName)) {
+    global->SetProperty(runtime, moduleName, newObject);
+    return newObject;
+  }
 
-    return runtime->NewNull();
+  return runtime->NewNull();
 }
 
-bool JSMock::PreloadWorkerRequireNative(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& global)
-{
-    return global->SetProperty(runtime, "requireNativeModule", runtime->NewFunction(MockRequireNativeModule));
+bool JSMock::PreloadWorkerRequireNative(const shared_ptr<JsRuntime> &runtime,
+                                        const shared_ptr<JsValue> &global) {
+  return global->SetProperty(runtime, "requireNativeModule",
+                             runtime->NewFunction(MockRequireNativeModule));
 }
 } // namespace OHOS::Ace::Framework

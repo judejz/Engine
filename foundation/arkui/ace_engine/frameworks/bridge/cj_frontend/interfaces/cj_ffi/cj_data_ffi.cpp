@@ -18,13 +18,7 @@
 using namespace OHOS::FFI;
 
 extern "C" {
-void FfiOHOSAceFrameworkFFIDataRelease(int64_t id)
-{
-    FFIData::Release(id);
-}
+void FfiOHOSAceFrameworkFFIDataRelease(int64_t id) { FFIData::Release(id); }
 
-bool FfiOHOSAceFrameworkFFIDataExist(int64_t id)
-{
-    return FFIData::Exist(id);
-}
+bool FfiOHOSAceFrameworkFFIDataExist(int64_t id) { return FFIData::Exist(id); }
 }

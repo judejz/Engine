@@ -24,19 +24,21 @@ namespace AbilityRuntime {
 namespace Platform {
 class StageApplicationInfoAdapter {
 public:
-    StageApplicationInfoAdapter();
-    ~StageApplicationInfoAdapter();
+  StageApplicationInfoAdapter();
+  ~StageApplicationInfoAdapter();
 
-    static std::shared_ptr<StageApplicationInfoAdapter> GetInstance();
-    void SetLocale(const std::string& language, const std::string& country, const std::string& script);
-    void GetLocale(std::string& language, std::string& country, std::string& script);
+  static std::shared_ptr<StageApplicationInfoAdapter> GetInstance();
+  void SetLocale(const std::string &language, const std::string &country,
+                 const std::string &script);
+  void GetLocale(std::string &language, std::string &country,
+                 std::string &script);
 
 private:
-    static std::shared_ptr<StageApplicationInfoAdapter> instance_;
-    static std::mutex mutex_;
-    std::string language_ { "" };
-    std::string country_ { "" };
-    std::string script_ { "" };
+  static std::shared_ptr<StageApplicationInfoAdapter> instance_;
+  static std::mutex mutex_;
+  std::string language_{""};
+  std::string country_{""};
+  std::string script_{""};
 };
 } // namespace Platform
 } // namespace AbilityRuntime

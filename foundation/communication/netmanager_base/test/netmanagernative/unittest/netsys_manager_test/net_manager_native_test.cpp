@@ -31,16 +31,15 @@ using namespace testing::ext;
 
 class NetManagerNativeTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
-    static inline std::shared_ptr<NetManagerNative> instance_ = nullptr;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
+  static inline std::shared_ptr<NetManagerNative> instance_ = nullptr;
 };
 
-void NetManagerNativeTest::SetUpTestCase()
-{
-    instance_ = std::make_shared<NetManagerNative>();
+void NetManagerNativeTest::SetUpTestCase() {
+  instance_ = std::make_shared<NetManagerNative>();
 }
 
 void NetManagerNativeTest::TearDownTestCase() {}
@@ -49,159 +48,141 @@ void NetManagerNativeTest::SetUp() {}
 
 void NetManagerNativeTest::TearDown() {}
 
-HWTEST_F(NetManagerNativeTest, UpdateInterfaceIndex001, TestSize.Level1)
-{
-    uint32_t interfaceIndex = 10090;
-    instance_->UpdateInterfaceIndex(interfaceIndex);
-    auto result = instance_->GetCurrentInterfaceIndex();
-    auto findResult = std::find(result.begin(), result.end(), interfaceIndex);
-    EXPECT_NE(findResult, result.end());
+HWTEST_F(NetManagerNativeTest, UpdateInterfaceIndex001, TestSize.Level1) {
+  uint32_t interfaceIndex = 10090;
+  instance_->UpdateInterfaceIndex(interfaceIndex);
+  auto result = instance_->GetCurrentInterfaceIndex();
+  auto findResult = std::find(result.begin(), result.end(), interfaceIndex);
+  EXPECT_NE(findResult, result.end());
 }
 
-HWTEST_F(NetManagerNativeTest, SetInternetPermission001, TestSize.Level1)
-{
-    uint32_t uid = 0;
-    uint8_t allow = 1;
-    uint8_t isBroker = 0;
-    auto ret = instance_->SetInternetPermission(uid, allow, isBroker);
-    EXPECT_EQ(ret, NETMANAGER_ERROR);
+HWTEST_F(NetManagerNativeTest, SetInternetPermission001, TestSize.Level1) {
+  uint32_t uid = 0;
+  uint8_t allow = 1;
+  uint8_t isBroker = 0;
+  auto ret = instance_->SetInternetPermission(uid, allow, isBroker);
+  EXPECT_EQ(ret, NETMANAGER_ERROR);
 }
 
-HWTEST_F(NetManagerNativeTest, NetworkCreateVirtual001, TestSize.Level1)
-{
-    int32_t netid = 12235;
-    bool hasDns = false;
-    auto ret = instance_->NetworkCreateVirtual(netid, hasDns);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(NetManagerNativeTest, NetworkCreateVirtual001, TestSize.Level1) {
+  int32_t netid = 12235;
+  bool hasDns = false;
+  auto ret = instance_->NetworkCreateVirtual(netid, hasDns);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
-HWTEST_F(NetManagerNativeTest, NetworkAddUids001, TestSize.Level1)
-{
-    int32_t netId = 12235;
-    std::vector<UidRange> uidRanges;
-    auto ret = instance_->NetworkAddUids(netId, uidRanges);
-    EXPECT_EQ(ret, 0);
+HWTEST_F(NetManagerNativeTest, NetworkAddUids001, TestSize.Level1) {
+  int32_t netId = 12235;
+  std::vector<UidRange> uidRanges;
+  auto ret = instance_->NetworkAddUids(netId, uidRanges);
+  EXPECT_EQ(ret, 0);
 }
 
-HWTEST_F(NetManagerNativeTest, NetworkDelUids001, TestSize.Level1)
-{
-    int32_t netId = 12235;
-    std::vector<UidRange> uidRanges;
-    auto ret = instance_->NetworkDelUids(netId, uidRanges);
-    EXPECT_EQ(ret, 0);
+HWTEST_F(NetManagerNativeTest, NetworkDelUids001, TestSize.Level1) {
+  int32_t netId = 12235;
+  std::vector<UidRange> uidRanges;
+  auto ret = instance_->NetworkDelUids(netId, uidRanges);
+  EXPECT_EQ(ret, 0);
 }
 
-HWTEST_F(NetManagerNativeTest, NetworkSetPermissionForNetwork001, TestSize.Level1)
-{
-    int32_t netId = 12235;
-    auto ret = instance_->NetworkSetPermissionForNetwork(netId, NetworkPermission::PERMISSION_NONE);
-    EXPECT_EQ(ret, NETMANAGER_ERROR);
+HWTEST_F(NetManagerNativeTest, NetworkSetPermissionForNetwork001,
+         TestSize.Level1) {
+  int32_t netId = 12235;
+  auto ret = instance_->NetworkSetPermissionForNetwork(
+      netId, NetworkPermission::PERMISSION_NONE);
+  EXPECT_EQ(ret, NETMANAGER_ERROR);
 }
 
-HWTEST_F(NetManagerNativeTest, GetCellularRxBytes001, TestSize.Level1)
-{
-    auto ret = instance_->GetCellularRxBytes();
-    EXPECT_EQ(ret, 0);
+HWTEST_F(NetManagerNativeTest, GetCellularRxBytes001, TestSize.Level1) {
+  auto ret = instance_->GetCellularRxBytes();
+  EXPECT_EQ(ret, 0);
 }
 
-HWTEST_F(NetManagerNativeTest, GetCellularTxBytes001, TestSize.Level1)
-{
-    auto ret = instance_->GetCellularTxBytes();
-    EXPECT_EQ(ret, 0);
+HWTEST_F(NetManagerNativeTest, GetCellularTxBytes001, TestSize.Level1) {
+  auto ret = instance_->GetCellularTxBytes();
+  EXPECT_EQ(ret, 0);
 }
 
-HWTEST_F(NetManagerNativeTest, GetAllRxBytes001, TestSize.Level1)
-{
-    auto ret = instance_->GetAllRxBytes();
-    EXPECT_GE(ret, 0);
+HWTEST_F(NetManagerNativeTest, GetAllRxBytes001, TestSize.Level1) {
+  auto ret = instance_->GetAllRxBytes();
+  EXPECT_GE(ret, 0);
 }
 
-HWTEST_F(NetManagerNativeTest, GetAllTxBytes001, TestSize.Level1)
-{
-    auto ret = instance_->GetAllTxBytes();
-    EXPECT_GE(ret, 0);
+HWTEST_F(NetManagerNativeTest, GetAllTxBytes001, TestSize.Level1) {
+  auto ret = instance_->GetAllTxBytes();
+  EXPECT_GE(ret, 0);
 }
 
-HWTEST_F(NetManagerNativeTest, GetUidTxBytes001, TestSize.Level1)
-{
-    int32_t uid = 10012;
-    auto ret = instance_->GetUidTxBytes(uid);
-    EXPECT_EQ(ret, 0);
+HWTEST_F(NetManagerNativeTest, GetUidTxBytes001, TestSize.Level1) {
+  int32_t uid = 10012;
+  auto ret = instance_->GetUidTxBytes(uid);
+  EXPECT_EQ(ret, 0);
 }
 
-HWTEST_F(NetManagerNativeTest, GetUidRxBytes001, TestSize.Level1)
-{
-    int32_t uid = 10012;
-    auto ret = instance_->GetUidRxBytes(uid);
-    EXPECT_EQ(ret, 0);
+HWTEST_F(NetManagerNativeTest, GetUidRxBytes001, TestSize.Level1) {
+  int32_t uid = 10012;
+  auto ret = instance_->GetUidRxBytes(uid);
+  EXPECT_EQ(ret, 0);
 }
 
-HWTEST_F(NetManagerNativeTest, GetIfaceRxBytes001, TestSize.Level1)
-{
-    std::string testIface = "testIface";
-    auto ret = instance_->GetIfaceRxBytes(testIface);
-    EXPECT_EQ(ret, 0);
+HWTEST_F(NetManagerNativeTest, GetIfaceRxBytes001, TestSize.Level1) {
+  std::string testIface = "testIface";
+  auto ret = instance_->GetIfaceRxBytes(testIface);
+  EXPECT_EQ(ret, 0);
 }
 
-HWTEST_F(NetManagerNativeTest, GetIfaceTxBytes001, TestSize.Level1)
-{
-    std::string testIface = "testIface";
-    auto ret = instance_->GetIfaceTxBytes(testIface);
-    EXPECT_EQ(ret, 0);
+HWTEST_F(NetManagerNativeTest, GetIfaceTxBytes001, TestSize.Level1) {
+  std::string testIface = "testIface";
+  auto ret = instance_->GetIfaceTxBytes(testIface);
+  EXPECT_EQ(ret, 0);
 }
 
-HWTEST_F(NetManagerNativeTest, FirewallSetUidRule001, TestSize.Level1)
-{
-    uint32_t chain = NetManagerStandard::ChainType::CHAIN_NONE;
-    std::vector<uint32_t> uids;
-    uint32_t firewallRule = NetManagerStandard::FirewallRule::RULE_ALLOW;
-    auto ret = instance_->FirewallSetUidRule(chain, uids, firewallRule);
-    EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
+HWTEST_F(NetManagerNativeTest, FirewallSetUidRule001, TestSize.Level1) {
+  uint32_t chain = NetManagerStandard::ChainType::CHAIN_NONE;
+  std::vector<uint32_t> uids;
+  uint32_t firewallRule = NetManagerStandard::FirewallRule::RULE_ALLOW;
+  auto ret = instance_->FirewallSetUidRule(chain, uids, firewallRule);
+  EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 
-HWTEST_F(NetManagerNativeTest, DnsGetAddrInfo001, TestSize.Level1)
-{
-    std::string hostName;
-    std::string serverName;
-    AddrInfo hints;
-    uint16_t netId = 0;
-    std::vector<AddrInfo> res;
-    auto ret = instance_->DnsGetAddrInfo(hostName, serverName, hints, netId, res);
-    EXPECT_EQ(ret, NETMANAGER_ERROR);
+HWTEST_F(NetManagerNativeTest, DnsGetAddrInfo001, TestSize.Level1) {
+  std::string hostName;
+  std::string serverName;
+  AddrInfo hints;
+  uint16_t netId = 0;
+  std::vector<AddrInfo> res;
+  auto ret = instance_->DnsGetAddrInfo(hostName, serverName, hints, netId, res);
+  EXPECT_EQ(ret, NETMANAGER_ERROR);
 }
 
-HWTEST_F(NetManagerNativeTest, AddStaticArpTest001, TestSize.Level1)
-{
-    std::string ipAddr = "192.168.1.100";
-    std::string macAddr = "aa:bb:cc:dd:ee:ff";
-    std::string ifName = "wlan0";
-    auto ret = instance_->AddStaticArp(ipAddr, macAddr, ifName);
-    EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
+HWTEST_F(NetManagerNativeTest, AddStaticArpTest001, TestSize.Level1) {
+  std::string ipAddr = "192.168.1.100";
+  std::string macAddr = "aa:bb:cc:dd:ee:ff";
+  std::string ifName = "wlan0";
+  auto ret = instance_->AddStaticArp(ipAddr, macAddr, ifName);
+  EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 
-HWTEST_F(NetManagerNativeTest, DelStaticArpTest001, TestSize.Level1)
-{
-    std::string ipAddr = "192.168.1.100";
-    std::string macAddr = "aa:bb:cc:dd:ee:ff";
-    std::string ifName = "wlan0";
-    auto ret = instance_->DelStaticArp(ipAddr, macAddr, ifName);
-    EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
+HWTEST_F(NetManagerNativeTest, DelStaticArpTest001, TestSize.Level1) {
+  std::string ipAddr = "192.168.1.100";
+  std::string macAddr = "aa:bb:cc:dd:ee:ff";
+  std::string ifName = "wlan0";
+  auto ret = instance_->DelStaticArp(ipAddr, macAddr, ifName);
+  EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 
-HWTEST_F(NetManagerNativeTest, CreateVnic001, TestSize.Level1)
-{
-    uint16_t mtu = 1500;
-    std::string tunAddr = "192.168.1.100";
-    int32_t prefix = 24;
-    std::set<int32_t> uids;
-    auto ret = instance_->CreateVnic(mtu, tunAddr, prefix, uids);
-    EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
+HWTEST_F(NetManagerNativeTest, CreateVnic001, TestSize.Level1) {
+  uint16_t mtu = 1500;
+  std::string tunAddr = "192.168.1.100";
+  int32_t prefix = 24;
+  std::set<int32_t> uids;
+  auto ret = instance_->CreateVnic(mtu, tunAddr, prefix, uids);
+  EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 
-HWTEST_F(NetManagerNativeTest, DestroyVnic001, TestSize.Level1)
-{
-    auto ret = instance_->DestroyVnic();
-    EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
+HWTEST_F(NetManagerNativeTest, DestroyVnic001, TestSize.Level1) {
+  auto ret = instance_->DestroyVnic();
+  EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 } // namespace nmd
 } // namespace OHOS

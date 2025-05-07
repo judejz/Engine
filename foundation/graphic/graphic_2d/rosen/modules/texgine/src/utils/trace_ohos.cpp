@@ -21,24 +21,17 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-void Trace::Start(const std::string &proc)
-{
-    StartTrace(HITRACE_TAG_GRAPHIC_AGP, proc);
+void Trace::Start(const std::string &proc) {
+  StartTrace(HITRACE_TAG_GRAPHIC_AGP, proc);
 }
 
-void Trace::Finish()
-{
-    FinishTrace(HITRACE_TAG_GRAPHIC_AGP);
+void Trace::Finish() { FinishTrace(HITRACE_TAG_GRAPHIC_AGP); }
+
+void Trace::Count(const std::string &key, int val) {
+  CountTrace(HITRACE_TAG_GRAPHIC_AGP, key, val);
 }
 
-void Trace::Count(const std::string &key, int val)
-{
-    CountTrace(HITRACE_TAG_GRAPHIC_AGP, key, val);
-}
-
-void Trace::Disable()
-{
-}
+void Trace::Disable() {}
 } // namespace TextEngine
 } // namespace Rosen
 } // namespace OHOS

@@ -22,24 +22,19 @@ namespace OHOS {
 namespace Rosen {
 class BackgroundColorEffectPara : public VisualEffectPara {
 public:
-    BackgroundColorEffectPara()
-    {
-        this->type_ = VisualEffectPara::ParaType::BACKGROUND_COLOR_EFFECT;
-    }
-    ~BackgroundColorEffectPara() override = default;
+  BackgroundColorEffectPara() {
+    this->type_ = VisualEffectPara::ParaType::BACKGROUND_COLOR_EFFECT;
+  }
+  ~BackgroundColorEffectPara() override = default;
 
-    void SetBlender(const std::shared_ptr<Blender>& blender)
-    {
-        blender_ = blender;
-    }
+  void SetBlender(const std::shared_ptr<Blender> &blender) {
+    blender_ = blender;
+  }
 
-    const std::shared_ptr<Blender>& GetBlender() const
-    {
-        return blender_;
-    }
+  const std::shared_ptr<Blender> &GetBlender() const { return blender_; }
 
 private:
-    std::shared_ptr<Blender> blender_;
+  std::shared_ptr<Blender> blender_;
 };
 } // namespace Rosen
 } // namespace OHOS

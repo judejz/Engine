@@ -19,11 +19,10 @@
 
 namespace OHOS::Ace::Framework {
 
-void JsAnimatorFunction::Execute(float progress)
-{
-    JSRef<JSVal> params[1];
-    params[0] = JSRef<JSVal>::Make(ToJSValue(progress));
-    JsFunction::ExecuteJS(1, params);
+void JsAnimatorFunction::Execute(float progress) {
+  JSRef<JSVal> params[1];
+  params[0] = JSRef<JSVal>::Make(ToJSValue(progress));
+  JsFunction::ExecuteJS(1, params);
 }
 
 } // namespace OHOS::Ace::Framework

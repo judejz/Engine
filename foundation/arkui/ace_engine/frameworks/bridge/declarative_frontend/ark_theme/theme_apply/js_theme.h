@@ -83,261 +83,196 @@
 namespace OHOS::Ace::Framework {
 class JSThemeColors {
 public:
-    JSThemeColors() = default;
-    virtual ~JSThemeColors() = default;
+  JSThemeColors() = default;
+  virtual ~JSThemeColors() = default;
 
-    void SetColors(const JSRef<JSArray>& colors)
-    {
-        for (int i = 0; i < COLORS_NUMBER; i++) {
-            colors_.push_back(colors->GetValueAt(i));
-        }
+  void SetColors(const JSRef<JSArray> &colors) {
+    for (int i = 0; i < COLORS_NUMBER; i++) {
+      colors_.push_back(colors->GetValueAt(i));
     }
+  }
 
-    Color Brand() const
-    {
-        return ConvertJsValueToColor(colors_[BRAND]);
-    }
-    Color Warning() const
-    {
-        return ConvertJsValueToColor(colors_[WARNING]);
-    }
-    Color Alert() const
-    {
-        return ConvertJsValueToColor(colors_[ALERT]);
-    }
-    Color Confirm() const
-    {
-        return ConvertJsValueToColor(colors_[CONFIRM]);
-    }
+  Color Brand() const { return ConvertJsValueToColor(colors_[BRAND]); }
+  Color Warning() const { return ConvertJsValueToColor(colors_[WARNING]); }
+  Color Alert() const { return ConvertJsValueToColor(colors_[ALERT]); }
+  Color Confirm() const { return ConvertJsValueToColor(colors_[CONFIRM]); }
 
-    Color FontPrimary() const
-    {
-        return ConvertJsValueToColor(colors_[FONT_PRIMARY]);
-    }
-    Color FontSecondary() const
-    {
-        return ConvertJsValueToColor(colors_[FONT_SECONDARY]);
-    }
-    Color FontTertiary() const
-    {
-        return ConvertJsValueToColor(colors_[FONT_TERTIARY]);
-    }
-    Color FontFourth() const
-    {
-        return ConvertJsValueToColor(colors_[FONT_FOURTH]);
-    }
-    Color FontEmphasize() const
-    {
-        return ConvertJsValueToColor(colors_[FONT_EMPHASIZE]);
-    }
+  Color FontPrimary() const {
+    return ConvertJsValueToColor(colors_[FONT_PRIMARY]);
+  }
+  Color FontSecondary() const {
+    return ConvertJsValueToColor(colors_[FONT_SECONDARY]);
+  }
+  Color FontTertiary() const {
+    return ConvertJsValueToColor(colors_[FONT_TERTIARY]);
+  }
+  Color FontFourth() const {
+    return ConvertJsValueToColor(colors_[FONT_FOURTH]);
+  }
+  Color FontEmphasize() const {
+    return ConvertJsValueToColor(colors_[FONT_EMPHASIZE]);
+  }
 
-    Color FontOnPrimary() const
-    {
-        return ConvertJsValueToColor(colors_[FONT_ON_PRIMARY]);
-    }
-    Color FontOnSecondary() const
-    {
-        return ConvertJsValueToColor(colors_[FONT_ON_SECONDARY]);
-    }
-    Color FontOnTertiary() const
-    {
-        return ConvertJsValueToColor(colors_[FONT_ON_TERTIARY]);
-    }
-    Color FontOnFourth() const
-    {
-        return ConvertJsValueToColor(colors_[FONT_ON_FOURTH]);
-    }
+  Color FontOnPrimary() const {
+    return ConvertJsValueToColor(colors_[FONT_ON_PRIMARY]);
+  }
+  Color FontOnSecondary() const {
+    return ConvertJsValueToColor(colors_[FONT_ON_SECONDARY]);
+  }
+  Color FontOnTertiary() const {
+    return ConvertJsValueToColor(colors_[FONT_ON_TERTIARY]);
+  }
+  Color FontOnFourth() const {
+    return ConvertJsValueToColor(colors_[FONT_ON_FOURTH]);
+  }
 
-    Color IconPrimary() const
-    {
-        return ConvertJsValueToColor(colors_[ICON_PRIMARY]);
-    }
-    Color IconSecondary() const
-    {
-        return ConvertJsValueToColor(colors_[ICON_SECONDARY]);
-    }
-    Color IconTertiary() const
-    {
-        return ConvertJsValueToColor(colors_[ICON_TERTIARY]);
-    }
-    Color IconFourth() const
-    {
-        return ConvertJsValueToColor(colors_[ICON_FOURTH]);
-    }
-    Color IconEmphasize() const
-    {
-        return ConvertJsValueToColor(colors_[ICON_EMPHASIZE]);
-    }
-    Color IconSubEmphasize() const
-    {
-        return ConvertJsValueToColor(colors_[ICON_SUB_EMPHASIZE]);
-    }
+  Color IconPrimary() const {
+    return ConvertJsValueToColor(colors_[ICON_PRIMARY]);
+  }
+  Color IconSecondary() const {
+    return ConvertJsValueToColor(colors_[ICON_SECONDARY]);
+  }
+  Color IconTertiary() const {
+    return ConvertJsValueToColor(colors_[ICON_TERTIARY]);
+  }
+  Color IconFourth() const {
+    return ConvertJsValueToColor(colors_[ICON_FOURTH]);
+  }
+  Color IconEmphasize() const {
+    return ConvertJsValueToColor(colors_[ICON_EMPHASIZE]);
+  }
+  Color IconSubEmphasize() const {
+    return ConvertJsValueToColor(colors_[ICON_SUB_EMPHASIZE]);
+  }
 
-    Color IconOnPrimary() const
-    {
-        return ConvertJsValueToColor(colors_[ICON_ON_PRIMARY]);
-    }
-    Color IconOnSecondary() const
-    {
-        return ConvertJsValueToColor(colors_[ICON_ON_SECONDARY]);
-    }
-    Color IconOnTertiary() const
-    {
-        return ConvertJsValueToColor(colors_[ICON_ON_TERTIARY]);
-    }
-    Color IconOnFourth() const
-    {
-        return ConvertJsValueToColor(colors_[ICON_ON_FOURTH]);
-    }
+  Color IconOnPrimary() const {
+    return ConvertJsValueToColor(colors_[ICON_ON_PRIMARY]);
+  }
+  Color IconOnSecondary() const {
+    return ConvertJsValueToColor(colors_[ICON_ON_SECONDARY]);
+  }
+  Color IconOnTertiary() const {
+    return ConvertJsValueToColor(colors_[ICON_ON_TERTIARY]);
+  }
+  Color IconOnFourth() const {
+    return ConvertJsValueToColor(colors_[ICON_ON_FOURTH]);
+  }
 
-    Color BackgroundPrimary() const
-    {
-        return ConvertJsValueToColor(colors_[BACKGROUND_PRIMARY]);
-    }
-    Color BackgroundSecondary() const
-    {
-        return ConvertJsValueToColor(colors_[BACKGROUND_SECONDARY]);
-    }
-    Color BackgroundTertiary() const
-    {
-        return ConvertJsValueToColor(colors_[BACKGROUND_TERTIARY]);
-    }
-    Color BackgroundFourth() const
-    {
-        return ConvertJsValueToColor(colors_[BACKGROUND_FOURTH]);
-    }
-    Color BackgroundEmphasize() const
-    {
-        return ConvertJsValueToColor(colors_[BACKGROUND_EMPHASIZE]);
-    }
+  Color BackgroundPrimary() const {
+    return ConvertJsValueToColor(colors_[BACKGROUND_PRIMARY]);
+  }
+  Color BackgroundSecondary() const {
+    return ConvertJsValueToColor(colors_[BACKGROUND_SECONDARY]);
+  }
+  Color BackgroundTertiary() const {
+    return ConvertJsValueToColor(colors_[BACKGROUND_TERTIARY]);
+  }
+  Color BackgroundFourth() const {
+    return ConvertJsValueToColor(colors_[BACKGROUND_FOURTH]);
+  }
+  Color BackgroundEmphasize() const {
+    return ConvertJsValueToColor(colors_[BACKGROUND_EMPHASIZE]);
+  }
 
-    Color CompForegroundPrimary() const
-    {
-        return ConvertJsValueToColor(colors_[COMP_FOREGROUND_PRIMARY]);
-    }
-    Color CompBackgroundPrimary() const
-    {
-        return ConvertJsValueToColor(colors_[COMP_BACKGROUND_PRIMARY]);
-    }
-    Color CompBackgroundPrimaryTran() const
-    {
-        return ConvertJsValueToColor(colors_[COMP_BACKGROUND_PRIMARY_TRAN]);
-    }
-    Color CompBackgroundPrimaryContrary() const
-    {
-        return ConvertJsValueToColor(colors_[COMP_BACKGROUND_PRIMARY_CONTRARY]);
-    }
-    Color CompBackgroundGray() const
-    {
-        return ConvertJsValueToColor(colors_[COMP_BACKGROUND_GRAY]);
-    }
-    Color CompBackgroundSecondary() const
-    {
-        return ConvertJsValueToColor(colors_[COMP_BACKGROUND_SECONDARY]);
-    }
-    Color CompBackgroundTertiary() const
-    {
-        return ConvertJsValueToColor(colors_[COMP_BACKGROUND_TERTIARY]);
-    }
-    Color CompBackgroundEmphasize() const
-    {
-        return ConvertJsValueToColor(colors_[COMP_BACKGROUND_EMPHASIZE]);
-    }
-    Color CompBackgroundNeutral() const
-    {
-        return ConvertJsValueToColor(colors_[COMP_BACKGROUND_NEUTRAL]);
-    }
-    Color CompEmphasizeSecondary() const
-    {
-        return ConvertJsValueToColor(colors_[COMP_EMPHASIZE_SECONDARY]);
-    }
-    Color CompEmphasizeTertiary() const
-    {
-        return ConvertJsValueToColor(colors_[COMP_EMPHASIZE_TERTIARY]);
-    }
-    Color CompDivider() const
-    {
-        return ConvertJsValueToColor(colors_[COMP_DIVIDER]);
-    }
-    Color CompCommonContrary() const
-    {
-        return ConvertJsValueToColor(colors_[COMP_COMMON_CONTRARY]);
-    }
-    Color CompBackgroundFocus() const
-    {
-        return ConvertJsValueToColor(colors_[COMP_BACKGROUND_FOCUS]);
-    }
-    Color CompFocusedPrimary() const
-    {
-        return ConvertJsValueToColor(colors_[COMP_FOCUSED_PRIMARY]);
-    }
-    Color CompFocusedSecondary() const
-    {
-        return ConvertJsValueToColor(colors_[COMP_FOCUSED_SECONDARY]);
-    }
-    Color CompFocusedTertiary() const
-    {
-        return ConvertJsValueToColor(colors_[COMP_FOCUSED_TERTIARY]);
-    }
+  Color CompForegroundPrimary() const {
+    return ConvertJsValueToColor(colors_[COMP_FOREGROUND_PRIMARY]);
+  }
+  Color CompBackgroundPrimary() const {
+    return ConvertJsValueToColor(colors_[COMP_BACKGROUND_PRIMARY]);
+  }
+  Color CompBackgroundPrimaryTran() const {
+    return ConvertJsValueToColor(colors_[COMP_BACKGROUND_PRIMARY_TRAN]);
+  }
+  Color CompBackgroundPrimaryContrary() const {
+    return ConvertJsValueToColor(colors_[COMP_BACKGROUND_PRIMARY_CONTRARY]);
+  }
+  Color CompBackgroundGray() const {
+    return ConvertJsValueToColor(colors_[COMP_BACKGROUND_GRAY]);
+  }
+  Color CompBackgroundSecondary() const {
+    return ConvertJsValueToColor(colors_[COMP_BACKGROUND_SECONDARY]);
+  }
+  Color CompBackgroundTertiary() const {
+    return ConvertJsValueToColor(colors_[COMP_BACKGROUND_TERTIARY]);
+  }
+  Color CompBackgroundEmphasize() const {
+    return ConvertJsValueToColor(colors_[COMP_BACKGROUND_EMPHASIZE]);
+  }
+  Color CompBackgroundNeutral() const {
+    return ConvertJsValueToColor(colors_[COMP_BACKGROUND_NEUTRAL]);
+  }
+  Color CompEmphasizeSecondary() const {
+    return ConvertJsValueToColor(colors_[COMP_EMPHASIZE_SECONDARY]);
+  }
+  Color CompEmphasizeTertiary() const {
+    return ConvertJsValueToColor(colors_[COMP_EMPHASIZE_TERTIARY]);
+  }
+  Color CompDivider() const {
+    return ConvertJsValueToColor(colors_[COMP_DIVIDER]);
+  }
+  Color CompCommonContrary() const {
+    return ConvertJsValueToColor(colors_[COMP_COMMON_CONTRARY]);
+  }
+  Color CompBackgroundFocus() const {
+    return ConvertJsValueToColor(colors_[COMP_BACKGROUND_FOCUS]);
+  }
+  Color CompFocusedPrimary() const {
+    return ConvertJsValueToColor(colors_[COMP_FOCUSED_PRIMARY]);
+  }
+  Color CompFocusedSecondary() const {
+    return ConvertJsValueToColor(colors_[COMP_FOCUSED_SECONDARY]);
+  }
+  Color CompFocusedTertiary() const {
+    return ConvertJsValueToColor(colors_[COMP_FOCUSED_TERTIARY]);
+  }
 
-    Color InteractiveHover() const
-    {
-        return ConvertJsValueToColor(colors_[INTERACTIVE_HOVER]);
-    }
-    Color InteractivePressed() const
-    {
-        return ConvertJsValueToColor(colors_[INTERACTIVE_PRESSED]);
-    }
-    Color InteractiveFocus() const
-    {
-        return ConvertJsValueToColor(colors_[INTERACTIVE_FOCUS]);
-    }
-    Color InteractiveActive() const
-    {
-        return ConvertJsValueToColor(colors_[INTERACTIVE_ACTIVE]);
-    }
-    Color InteractiveSelect() const
-    {
-        return ConvertJsValueToColor(colors_[INTERACTIVE_SELECT]);
-    }
-    Color InteractiveClick() const
-    {
-        return ConvertJsValueToColor(colors_[INTERACTIVE_CLICK]);
-    }
+  Color InteractiveHover() const {
+    return ConvertJsValueToColor(colors_[INTERACTIVE_HOVER]);
+  }
+  Color InteractivePressed() const {
+    return ConvertJsValueToColor(colors_[INTERACTIVE_PRESSED]);
+  }
+  Color InteractiveFocus() const {
+    return ConvertJsValueToColor(colors_[INTERACTIVE_FOCUS]);
+  }
+  Color InteractiveActive() const {
+    return ConvertJsValueToColor(colors_[INTERACTIVE_ACTIVE]);
+  }
+  Color InteractiveSelect() const {
+    return ConvertJsValueToColor(colors_[INTERACTIVE_SELECT]);
+  }
+  Color InteractiveClick() const {
+    return ConvertJsValueToColor(colors_[INTERACTIVE_CLICK]);
+  }
+
 private:
-    Color ConvertJsValueToColor(const JSRef<JSVal>& jsValue) const
-    {
-        Color color;
-        JSViewAbstract::ParseJsColor(jsValue, color);
-        return color;
-    }
+  Color ConvertJsValueToColor(const JSRef<JSVal> &jsValue) const {
+    Color color;
+    JSViewAbstract::ParseJsColor(jsValue, color);
+    return color;
+  }
 
-    std::vector<JSRef<JSVal>> colors_;
+  std::vector<JSRef<JSVal>> colors_;
 };
 
 class JSTheme {
 public:
-    JSTheme() = default;
-    virtual ~JSTheme() = default;
+  JSTheme() = default;
+  virtual ~JSTheme() = default;
 
-    void SetColors(const JSThemeColors& colors)
-    {
-        colors_ = colors;
-    }
+  void SetColors(const JSThemeColors &colors) { colors_ = colors; }
 
-    const JSThemeColors& Colors() const
-    {
-        return colors_;
-    }
+  const JSThemeColors &Colors() const { return colors_; }
+
 private:
-    JSThemeColors colors_;
+  JSThemeColors colors_;
 };
 
 class JSThemeScope {
 public:
-    static std::map<int32_t, JSTheme> jsThemes;
-    // indicates whether application use WithTheme containers
-    inline static bool jsThemeScopeEnabled = false;
+  static std::map<int32_t, JSTheme> jsThemes;
+  // indicates whether application use WithTheme containers
+  inline static bool jsThemeScopeEnabled = false;
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_THEME_H

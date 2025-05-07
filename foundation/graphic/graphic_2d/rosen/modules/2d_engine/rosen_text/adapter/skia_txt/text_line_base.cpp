@@ -20,51 +20,48 @@
 namespace OHOS {
 namespace Rosen {
 namespace AdapterTxt {
-TextLineBaseImpl::TextLineBaseImpl(std::unique_ptr<SPText::TextLineBase> textlinebase)
-    : textlinebase_(std::move(textlinebase))
-{
+TextLineBaseImpl::TextLineBaseImpl(
+    std::unique_ptr<SPText::TextLineBase> textlinebase)
+    : textlinebase_(std::move(textlinebase)) {}
+
+size_t TextLineBaseImpl::GetGlyphCount() const {
+  if (!textlinebase_) {
+    return 0;
+  }
+  return textlinebase_->GetGlyphCount();
 }
 
-size_t TextLineBaseImpl::GetGlyphCount() const
-{
-    if (!textlinebase_) {
-        return 0;
-    }
-    return textlinebase_->GetGlyphCount();
+std::vector<std::unique_ptr<Run>> TextLineBaseImpl::GetGlyphRuns() const {
+  if (!textlinebase_) {
+    return {};
+  }
+
+  std::vector<std::unique_ptr<SPText::Run>> textRuns =
+      textlinebase_->GetGlyphRuns();
+  std::vector<std::unique_ptr<Run>> runs;
+
+  for (std::unique_ptr<SPText::Run> &textRun : textRuns) {
+    std::unique_ptr<RunImpl> runPtr =
+        std::make_unique<RunImpl>(std::move(textRun));
+    runs.emplace_back(std::move(runPtr));
+  }
+  return runs;
 }
 
-std::vector<std::unique_ptr<Run>> TextLineBaseImpl::GetGlyphRuns() const
-{
-    if (!textlinebase_) {
-        return {};
-    }
+Boundary TextLineBaseImpl::GetTextRange() const {
+  if (!textlinebase_) {
+    Boundary boundary(0, 0);
+    return boundary;
+  }
 
-    std::vector<std::unique_ptr<SPText::Run>> textRuns = textlinebase_->GetGlyphRuns();
-    std::vector<std::unique_ptr<Run>> runs;
-
-    for (std::unique_ptr<SPText::Run>& textRun : textRuns) {
-        std::unique_ptr<RunImpl> runPtr = std::make_unique<RunImpl>(std::move(textRun));
-        runs.emplace_back(std::move(runPtr));
-    }
-    return runs;
+  return Convert(textlinebase_->GetTextRange());
 }
 
-Boundary TextLineBaseImpl::GetTextRange() const
-{
-    if (!textlinebase_) {
-        Boundary boundary(0, 0);
-        return boundary;
-    }
-
-    return Convert(textlinebase_->GetTextRange());
-}
-
-void TextLineBaseImpl::Paint(Drawing::Canvas *canvas, double x, double y)
-{
-    if (!textlinebase_) {
-        return;
-    }
-    return textlinebase_->Paint(canvas, x, y);
+void TextLineBaseImpl::Paint(Drawing::Canvas *canvas, double x, double y) {
+  if (!textlinebase_) {
+    return;
+  }
+  return textlinebase_->Paint(canvas, x, y);
 }
 } // namespace AdapterTxt
 } // namespace Rosen

@@ -25,17 +25,17 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT CloseIconLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(CloseIconLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(CloseIconLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    CloseIconLayoutAlgorithm() = default;
-    ~CloseIconLayoutAlgorithm() override = default;
+  CloseIconLayoutAlgorithm() = default;
+  ~CloseIconLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(CloseIconLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(CloseIconLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

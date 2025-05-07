@@ -27,76 +27,79 @@ constexpr int32_t ROTATION_DIVISOR = 64;
 constexpr int8_t ACTION_POINT = 1;
 
 struct alignas(8) AceActionData {
-    enum class ActionType : int64_t {
-        UNKNOWN = -1,
-        CANCEL = 0,
-        ADD,
-        REMOVE,
-        HOVER,
-        DOWN,
-        MOVE,
-        UP,
-    };
+  enum class ActionType : int64_t {
+    UNKNOWN = -1,
+    CANCEL = 0,
+    ADD,
+    REMOVE,
+    HOVER,
+    DOWN,
+    MOVE,
+    UP,
+  };
 
-    int64_t timeStamp = 0;
-    ActionType actionType = ActionType::UNKNOWN;
-    int64_t actionId = 0;
-    double physicalX = 0.0;
-    double physicalY = 0.0;
+  int64_t timeStamp = 0;
+  ActionType actionType = ActionType::UNKNOWN;
+  int64_t actionId = 0;
+  double physicalX = 0.0;
+  double physicalY = 0.0;
 
-    double pressure = 0.0;
-    double maxPressure = 0.0;
-    double size = 0.0;
-    int64_t sourceDevice = 0;
-    int64_t sourceDeviceId = 0;
-    int8_t actionPoint = 0;
+  double pressure = 0.0;
+  double maxPressure = 0.0;
+  double size = 0.0;
+  int64_t sourceDevice = 0;
+  int64_t sourceDeviceId = 0;
+  int8_t actionPoint = 0;
 };
 
 struct alignas(8) AceMouseData {
-    enum class Action : int64_t {
-        NONE,
-        PRESS,
-        RELEASE,
-        MOVE,
-        HOVER_ENTER,
-        HOVER_MOVE,
-        HOVER_EXIT,
-    };
+  enum class Action : int64_t {
+    NONE,
+    PRESS,
+    RELEASE,
+    MOVE,
+    HOVER_ENTER,
+    HOVER_MOVE,
+    HOVER_EXIT,
+  };
 
-    enum class ActionButton : int64_t {
-        NONE_BUTTON = 0,
-        LEFT_BUTTON = 1,
-        RIGHT_BUTTON = 2,
-        MIDDLE_BUTTON = 4,
-        BACK_BUTTON = 8,
-        FORWARD_BUTTON = 16,
-    };
+  enum class ActionButton : int64_t {
+    NONE_BUTTON = 0,
+    LEFT_BUTTON = 1,
+    RIGHT_BUTTON = 2,
+    MIDDLE_BUTTON = 4,
+    BACK_BUTTON = 8,
+    FORWARD_BUTTON = 16,
+  };
 
-    double physicalX;
-    double physicalY;
-    double physicalZ;
-    double deltaX;
-    double deltaY;
-    double deltaZ;
-    double scrollDeltaX;
-    double scrollDeltaY;
-    double scrollDeltaZ;
-    Action action;
-    ActionButton actionButton;
-    int64_t pressedButtons;
-    int64_t timeStamp;
-    int64_t deviceId;
-    int64_t deviceType;
+  double physicalX;
+  double physicalY;
+  double physicalZ;
+  double deltaX;
+  double deltaY;
+  double deltaZ;
+  double scrollDeltaX;
+  double scrollDeltaY;
+  double scrollDeltaZ;
+  Action action;
+  ActionButton actionButton;
+  int64_t pressedButtons;
+  int64_t timeStamp;
+  int64_t deviceId;
+  int64_t deviceType;
 };
 
-void ConvertTouchEvent(const std::vector<uint8_t>& data, std::vector<TouchEvent>& events);
+void ConvertTouchEvent(const std::vector<uint8_t> &data,
+                       std::vector<TouchEvent> &events);
 
 void SetTouchEventType(AceActionData::ActionType actionType, int8_t actionPoint,
-                       TouchEvent& point, std::vector<TouchEvent>& events, std::vector<TouchEvent>& allEvents);
+                       TouchEvent &point, std::vector<TouchEvent> &events,
+                       std::vector<TouchEvent> &allEvents);
 
-void UpdateTouchEvent(std::vector<TouchEvent>& events, std::vector<TouchEvent>& allEvents);
+void UpdateTouchEvent(std::vector<TouchEvent> &events,
+                      std::vector<TouchEvent> &allEvents);
 
-void ConvertMouseEvent(const std::vector<uint8_t>& data, MouseEvent& events);
+void ConvertMouseEvent(const std::vector<uint8_t> &data, MouseEvent &events);
 
 } // namespace OHOS::Ace
 

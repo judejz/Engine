@@ -26,44 +26,43 @@ extern const char _binary_customtitle_abc_start[];
 extern const char _binary_customtitle_abc_end[];
 
 namespace OHOS::Ace::NG {
-bool ExecuteCustomTitleAbc()
-{
-    uint8_t* binaryBuff = nullptr;
-    int32_t binarySize = 0;
-    std::vector<uint8_t> buffer;
+bool ExecuteCustomTitleAbc() {
+  uint8_t *binaryBuff = nullptr;
+  int32_t binarySize = 0;
+  std::vector<uint8_t> buffer;
 
-    auto filePath = SystemProperties::GetCustomTitleFilePath();
-    if (!filePath.empty()) {
-        // read abc file
-        std::ifstream readFile(filePath, std::ifstream::binary);
-        if (!readFile.is_open()) {
-            LOGE("open abc file failed!");
-            return false;
-        }
-        readFile.seekg(0, std::ios::end);
-        binarySize = static_cast<int32_t>(readFile.tellg());
-        readFile.seekg(0, std::ios::beg);
-        buffer.resize(binarySize);
-        if (!readFile.read((char*)buffer.data(), binarySize)) {
-            LOGE("read abc file failed!");
-            readFile.close();
-            return false;
-        }
-        binaryBuff = buffer.data();
-        readFile.close();
-    } else {
-        // use default abc file
-        binaryBuff = (uint8_t*)_binary_customtitle_abc_start;
-        binarySize = _binary_customtitle_abc_end - _binary_customtitle_abc_start;
+  auto filePath = SystemProperties::GetCustomTitleFilePath();
+  if (!filePath.empty()) {
+    // read abc file
+    std::ifstream readFile(filePath, std::ifstream::binary);
+    if (!readFile.is_open()) {
+      LOGE("open abc file failed!");
+      return false;
     }
+    readFile.seekg(0, std::ios::end);
+    binarySize = static_cast<int32_t>(readFile.tellg());
+    readFile.seekg(0, std::ios::beg);
+    buffer.resize(binarySize);
+    if (!readFile.read((char *)buffer.data(), binarySize)) {
+      LOGE("read abc file failed!");
+      readFile.close();
+      return false;
+    }
+    binaryBuff = buffer.data();
+    readFile.close();
+  } else {
+    // use default abc file
+    binaryBuff = (uint8_t *)_binary_customtitle_abc_start;
+    binarySize = _binary_customtitle_abc_end - _binary_customtitle_abc_start;
+  }
 
-    // run abc file
-    auto jsEngine = EngineHelper::GetCurrentEngine();
-    CHECK_NULL_RETURN(jsEngine, false);
-    if (!jsEngine->ExecuteJs(binaryBuff, binarySize)) {
-        LOGE("execute abc file failed!");
-        return false;
-    }
-    return true;
+  // run abc file
+  auto jsEngine = EngineHelper::GetCurrentEngine();
+  CHECK_NULL_RETURN(jsEngine, false);
+  if (!jsEngine->ExecuteJs(binaryBuff, binarySize)) {
+    LOGE("execute abc file failed!");
+    return false;
+  }
+  return true;
 }
 } // namespace OHOS::Ace::NG

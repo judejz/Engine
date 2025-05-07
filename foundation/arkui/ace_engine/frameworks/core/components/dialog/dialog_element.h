@@ -22,24 +22,21 @@
 namespace OHOS::Ace {
 
 class DialogElement : public RenderElement, public FocusGroup {
-    DECLARE_ACE_TYPE(DialogElement, RenderElement, FocusGroup);
+  DECLARE_ACE_TYPE(DialogElement, RenderElement, FocusGroup);
 
 public:
-    DialogElement() = default;
-    ~DialogElement() override = default;
+  DialogElement() = default;
+  ~DialogElement() override = default;
 
-    void PerformBuild() override;
+  void PerformBuild() override;
 
-    int32_t GetDialogId() const
-    {
-        return dialogId_;
-    }
+  int32_t GetDialogId() const { return dialogId_; }
 
 protected:
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override;
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect) override;
 
 private:
-    int32_t dialogId_ = -1;
+  int32_t dialogId_ = -1;
 };
 
 } // namespace OHOS::Ace

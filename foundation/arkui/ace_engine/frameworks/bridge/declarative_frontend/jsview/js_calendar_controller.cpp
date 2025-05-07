@@ -20,74 +20,72 @@
 #include "core/components_ng/pattern/calendar/calendar_controller_model_ng.h"
 
 namespace OHOS::Ace {
-std::unique_ptr<CalendarControllerModel> CalendarControllerModel::instance_ = nullptr;
+std::unique_ptr<CalendarControllerModel> CalendarControllerModel::instance_ =
+    nullptr;
 std::mutex CalendarControllerModel::mutex_;
 
-CalendarControllerModel* CalendarControllerModel::GetInstance()
-{
+CalendarControllerModel *CalendarControllerModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::CalendarControllerModelNG());
+      instance_.reset(new NG::CalendarControllerModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::CalendarControllerModelNG());
-            } else {
-                instance_.reset(new Framework::CalendarControllerModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::CalendarControllerModelNG());
+      } else {
+        instance_.reset(new Framework::CalendarControllerModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
-void JSCalendarController::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSCalendarController>::Declare("CalendarController");
-    JSClass<JSCalendarController>::CustomMethod("backToToday", &JSCalendarController::BackToToday);
-    JSClass<JSCalendarController>::CustomMethod("goTo", &JSCalendarController::GoTo);
-    JSClass<JSCalendarController>::Bind(globalObj,
-        JSCalendarController::Constructor, JSCalendarController::Destructor);
+void JSCalendarController::JSBind(BindingTarget globalObj) {
+  JSClass<JSCalendarController>::Declare("CalendarController");
+  JSClass<JSCalendarController>::CustomMethod(
+      "backToToday", &JSCalendarController::BackToToday);
+  JSClass<JSCalendarController>::CustomMethod("goTo",
+                                              &JSCalendarController::GoTo);
+  JSClass<JSCalendarController>::Bind(globalObj,
+                                      JSCalendarController::Constructor,
+                                      JSCalendarController::Destructor);
 }
 
-void JSCalendarController::Constructor(const JSCallbackInfo& args)
-{
-    auto jsCalendarController = Referenced::MakeRefPtr<JSCalendarController>();
-    auto controller = CalendarControllerModel::GetInstance()->GetController();
-    jsCalendarController->SetController(controller);
-    jsCalendarController->IncRefCount();
-    args.SetReturnValue(Referenced::RawPtr(jsCalendarController));
+void JSCalendarController::Constructor(const JSCallbackInfo &args) {
+  auto jsCalendarController = Referenced::MakeRefPtr<JSCalendarController>();
+  auto controller = CalendarControllerModel::GetInstance()->GetController();
+  jsCalendarController->SetController(controller);
+  jsCalendarController->IncRefCount();
+  args.SetReturnValue(Referenced::RawPtr(jsCalendarController));
 }
 
-void JSCalendarController::Destructor(JSCalendarController* controller)
-{
-    if (controller != nullptr) {
-        controller->DecRefCount();
-    }
+void JSCalendarController::Destructor(JSCalendarController *controller) {
+  if (controller != nullptr) {
+    controller->DecRefCount();
+  }
 }
 
-void JSCalendarController::BackToToday(const JSCallbackInfo& args)
-{
-    ContainerScope scope(instanceId_);
-    CalendarControllerModel::GetInstance()->BackToToday(controller_);
+void JSCalendarController::BackToToday(const JSCallbackInfo &args) {
+  ContainerScope scope(instanceId_);
+  CalendarControllerModel::GetInstance()->BackToToday(controller_);
 }
 
-void JSCalendarController::GoTo(const JSCallbackInfo& info)
-{
-    ContainerScope scope(instanceId_);
-    if (info.Length() != 1 || !info[0]->IsObject()) {
-        return;
-    }
-    auto obj = JSRef<JSObject>::Cast(info[0]);
-    int32_t year = 0;
-    int32_t month = 0;
-    int32_t day = 0;
-    ConvertFromJSValue(obj->GetProperty("year"), year);
-    ConvertFromJSValue(obj->GetProperty("month"), month);
-    ConvertFromJSValue(obj->GetProperty("day"), day);
-    CalendarControllerModel::GetInstance()->GoTo(year, month, day, controller_);
+void JSCalendarController::GoTo(const JSCallbackInfo &info) {
+  ContainerScope scope(instanceId_);
+  if (info.Length() != 1 || !info[0]->IsObject()) {
+    return;
+  }
+  auto obj = JSRef<JSObject>::Cast(info[0]);
+  int32_t year = 0;
+  int32_t month = 0;
+  int32_t day = 0;
+  ConvertFromJSValue(obj->GetProperty("year"), year);
+  ConvertFromJSValue(obj->GetProperty("month"), month);
+  ConvertFromJSValue(obj->GetProperty("day"), day);
+  CalendarControllerModel::GetInstance()->GoTo(year, month, day, controller_);
 }
 } // namespace OHOS::Ace::Framework

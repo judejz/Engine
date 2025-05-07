@@ -16,77 +16,81 @@
 #include "search_base.h"
 
 namespace OHOS::Ace::NG {
-void SearchBases::SetUpTestSuite()
-{
-    MockContainer::SetUp();
-    MockPipelineContext::SetUp();
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    auto textFieldTheme = AceType::MakeRefPtr<TextFieldTheme>();
-    auto searchTheme = AceType::MakeRefPtr<SearchTheme>();
-    searchTheme->iconHeight_ = 24.0_px;
-    searchTheme->height_ = 60.0_px;
-    searchTheme->searchButtonTextColor_ = Color::RED;
-    searchTheme->placeholderColor_ = Color::RED;
-    textFieldTheme->bgColor_ = Color::RED;
-    auto iconTheme = AceType::MakeRefPtr<IconTheme>();
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly([=](ThemeType type) -> RefPtr<Theme> {
+void SearchBases::SetUpTestSuite() {
+  MockContainer::SetUp();
+  MockPipelineContext::SetUp();
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  auto textFieldTheme = AceType::MakeRefPtr<TextFieldTheme>();
+  auto searchTheme = AceType::MakeRefPtr<SearchTheme>();
+  searchTheme->iconHeight_ = 24.0_px;
+  searchTheme->height_ = 60.0_px;
+  searchTheme->searchButtonTextColor_ = Color::RED;
+  searchTheme->placeholderColor_ = Color::RED;
+  textFieldTheme->bgColor_ = Color::RED;
+  auto iconTheme = AceType::MakeRefPtr<IconTheme>();
+  EXPECT_CALL(*themeManager, GetTheme(_))
+      .WillRepeatedly([=](ThemeType type) -> RefPtr<Theme> {
         if (type == SearchTheme::TypeId()) {
-            return searchTheme;
+          return searchTheme;
         }
         if (type == IconTheme::TypeId()) {
-            return iconTheme;
+          return iconTheme;
         }
         return textFieldTheme;
-    });
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    MockContainer::Current()->taskExecutor_ = AceType::MakeRefPtr<MockTaskExecutor>();
-    SearchModelNG searchModelInstance;
-    searchModelInstance.Create(EMPTY_VALUE, PLACEHOLDER, SEARCH_SVG);
+      });
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  MockContainer::Current()->taskExecutor_ =
+      AceType::MakeRefPtr<MockTaskExecutor>();
+  SearchModelNG searchModelInstance;
+  searchModelInstance.Create(EMPTY_VALUE, PLACEHOLDER, SEARCH_SVG);
 }
 
-void SearchBases::TearDownTestSuite()
-{
-    MockContainer::TearDown();
-    MockPipelineContext::TearDown();
+void SearchBases::TearDownTestSuite() {
+  MockContainer::TearDown();
+  MockPipelineContext::TearDown();
 }
 
-std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>> SearchBases::CreateColumn()
-{
-    auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto columnFrameNode =
-        FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG, nodeId, AceType::MakeRefPtr<LinearLayoutPattern>(true));
-    EXPECT_NE(columnFrameNode, nullptr);
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    EXPECT_NE(geometryNode, nullptr);
-    RefPtr<LayoutWrapperNode> layoutWrapper =
-        AceType::MakeRefPtr<LayoutWrapperNode>(columnFrameNode, geometryNode, columnFrameNode->GetLayoutProperty());
+std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>>
+SearchBases::CreateColumn() {
+  auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
+  auto columnFrameNode = FrameNode::CreateFrameNode(
+      V2::COLUMN_ETS_TAG, nodeId,
+      AceType::MakeRefPtr<LinearLayoutPattern>(true));
+  EXPECT_NE(columnFrameNode, nullptr);
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  EXPECT_NE(geometryNode, nullptr);
+  RefPtr<LayoutWrapperNode> layoutWrapper =
+      AceType::MakeRefPtr<LayoutWrapperNode>(
+          columnFrameNode, geometryNode, columnFrameNode->GetLayoutProperty());
 
-    auto columnLayoutPattern = columnFrameNode->GetPattern<LinearLayoutPattern>();
-    EXPECT_NE(columnLayoutPattern, nullptr);
-    auto rowLayoutProperty = columnLayoutPattern->GetLayoutProperty<LinearLayoutProperty>();
-    EXPECT_NE(rowLayoutProperty, nullptr);
+  auto columnLayoutPattern = columnFrameNode->GetPattern<LinearLayoutPattern>();
+  EXPECT_NE(columnLayoutPattern, nullptr);
+  auto rowLayoutProperty =
+      columnLayoutPattern->GetLayoutProperty<LinearLayoutProperty>();
+  EXPECT_NE(rowLayoutProperty, nullptr);
 
-    layoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
-        CalcSize(CalcLength(FULL_SCREEN_WIDTH), CalcLength(COLUMN_HEIGHT)));
-    LayoutConstraintF parentLayoutConstraint;
-    parentLayoutConstraint.maxSize = CONTAINER_SIZE;
-    parentLayoutConstraint.percentReference = CONTAINER_SIZE;
+  layoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
+      CalcSize(CalcLength(FULL_SCREEN_WIDTH), CalcLength(COLUMN_HEIGHT)));
+  LayoutConstraintF parentLayoutConstraint;
+  parentLayoutConstraint.maxSize = CONTAINER_SIZE;
+  parentLayoutConstraint.percentReference = CONTAINER_SIZE;
 
-    PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
-    layoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
-    layoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(parentLayoutConstraint);
-    layoutWrapper->GetLayoutProperty()->UpdateContentConstraint();
+  PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
+  layoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
+  layoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(
+      parentLayoutConstraint);
+  layoutWrapper->GetLayoutProperty()->UpdateContentConstraint();
 
-    return { columnFrameNode, layoutWrapper };
+  return {columnFrameNode, layoutWrapper};
 }
 
-PaddingProperty SearchBases::CreatePadding(float left, float top, float right, float bottom)
-{
-    PaddingProperty padding;
-    padding.left = CalcLength(left);
-    padding.right = CalcLength(right);
-    padding.top = CalcLength(top);
-    padding.bottom = CalcLength(bottom);
-    return padding;
+PaddingProperty SearchBases::CreatePadding(float left, float top, float right,
+                                           float bottom) {
+  PaddingProperty padding;
+  padding.left = CalcLength(left);
+  padding.right = CalcLength(right);
+  padding.top = CalcLength(top);
+  padding.bottom = CalcLength(bottom);
+  return padding;
 }
 } // namespace OHOS::Ace::NG

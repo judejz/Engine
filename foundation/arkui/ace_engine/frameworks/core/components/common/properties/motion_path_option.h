@@ -23,68 +23,38 @@ namespace OHOS::Ace {
 
 class MotionPathOption final {
 public:
-    MotionPathOption(const std::string& path = "", float begin = 0.0f, float end = 1.0f, bool rotate = false)
-        : path_(path), begin_(begin), end_(end), rotate_(rotate)
-    {}
-    ~MotionPathOption() = default;
+  MotionPathOption(const std::string &path = "", float begin = 0.0f,
+                   float end = 1.0f, bool rotate = false)
+      : path_(path), begin_(begin), end_(end), rotate_(rotate) {}
+  ~MotionPathOption() = default;
 
-    void SetPath(const std::string& path)
-    {
-        path_ = path;
-    }
-    const std::string& GetPath() const
-    {
-        return path_;
-    }
+  void SetPath(const std::string &path) { path_ = path; }
+  const std::string &GetPath() const { return path_; }
 
-    void SetBegin(float value)
-    {
-        begin_ = value;
-    }
+  void SetBegin(float value) { begin_ = value; }
 
-    float GetBegin() const
-    {
-        return begin_;
-    }
+  float GetBegin() const { return begin_; }
 
-    void SetEnd(float value)
-    {
-        end_ = value;
-    }
+  void SetEnd(float value) { end_ = value; }
 
-    float GetEnd() const
-    {
-        return end_;
-    }
+  float GetEnd() const { return end_; }
 
-    void SetRotate(bool value)
-    {
-        rotate_ = value;
-    }
+  void SetRotate(bool value) { rotate_ = value; }
 
-    bool GetRotate() const
-    {
-        return rotate_;
-    }
+  bool GetRotate() const { return rotate_; }
 
-    bool IsValid() const
-    {
-        return !path_.empty();
-    }
+  bool IsValid() const { return !path_.empty(); }
 
-    bool operator==(const MotionPathOption& other) const
-    {
-        return (path_ == other.path_ &&
-                begin_ == other.begin_ &&
-                end_ == other.end_ &&
-                rotate_ == other.rotate_);
-    }
+  bool operator==(const MotionPathOption &other) const {
+    return (path_ == other.path_ && begin_ == other.begin_ &&
+            end_ == other.end_ && rotate_ == other.rotate_);
+  }
 
 private:
-    std::string path_;
-    float begin_ = 0.0f;
-    float end_ = 1.0f;
-    bool rotate_ = false;
+  std::string path_;
+  float begin_ = 0.0f;
+  float end_ = 1.0f;
+  bool rotate_ = false;
 };
 
 } // namespace OHOS::Ace

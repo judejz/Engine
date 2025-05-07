@@ -21,20 +21,17 @@
 namespace OHOS::Ace {
 
 class FocusAnimationElement : public RenderElement {
-    DECLARE_ACE_TYPE(FocusAnimationElement, RenderElement);
+  DECLARE_ACE_TYPE(FocusAnimationElement, RenderElement);
 
 public:
-    explicit FocusAnimationElement(bool isRoot = false) : isRoot_(isRoot) {}
+  explicit FocusAnimationElement(bool isRoot = false) : isRoot_(isRoot) {}
 
-    ~FocusAnimationElement() override = default;
+  ~FocusAnimationElement() override = default;
 
-    bool IsRoot() const
-    {
-        return isRoot_;
-    }
+  bool IsRoot() const { return isRoot_; }
 
 private:
-    bool isRoot_ = false;
+  bool isRoot_ = false;
 };
 
 } // namespace OHOS::Ace

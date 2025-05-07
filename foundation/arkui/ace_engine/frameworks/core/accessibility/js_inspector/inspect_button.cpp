@@ -18,32 +18,31 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectButton::InspectButton(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectButton::InspectButton(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectButton::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("placement", "end"));
-    attrs_.insert(std::make_pair("waiting", "false"));
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("focusable", "true"));
+void InspectButton::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("placement", "end"));
+  attrs_.insert(std::make_pair("waiting", "false"));
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("focusable", "true"));
 
-    // add for the styles
-    DeviceType deviceType = SystemProperties::GetDeviceType();
-    if (deviceType == DeviceType::PHONE) {
-        styles_.insert(std::make_pair("text-color", "#ff007dff"));
-        styles_.insert(std::make_pair("font-size", "16px"));
-    } else if (deviceType == DeviceType::TV) {
-        styles_.insert(std::make_pair("text-color", "#e5ffffff"));
-        styles_.insert(std::make_pair("font-size", "18px"));
-    } else if (deviceType == DeviceType::WATCH) {
-        styles_.insert(std::make_pair("text-color", "#ff45a5ff"));
-        styles_.insert(std::make_pair("font-size", "16px"));
-    }
-    styles_.insert(std::make_pair("allow-scale", "true"));
-    styles_.insert(std::make_pair("font-style", "normal"));
-    styles_.insert(std::make_pair("font-weight", "normal"));
-    styles_.insert(std::make_pair("font-family", "sans-serif"));
+  // add for the styles
+  DeviceType deviceType = SystemProperties::GetDeviceType();
+  if (deviceType == DeviceType::PHONE) {
+    styles_.insert(std::make_pair("text-color", "#ff007dff"));
+    styles_.insert(std::make_pair("font-size", "16px"));
+  } else if (deviceType == DeviceType::TV) {
+    styles_.insert(std::make_pair("text-color", "#e5ffffff"));
+    styles_.insert(std::make_pair("font-size", "18px"));
+  } else if (deviceType == DeviceType::WATCH) {
+    styles_.insert(std::make_pair("text-color", "#ff45a5ff"));
+    styles_.insert(std::make_pair("font-size", "16px"));
+  }
+  styles_.insert(std::make_pair("allow-scale", "true"));
+  styles_.insert(std::make_pair("font-style", "normal"));
+  styles_.insert(std::make_pair("font-weight", "normal"));
+  styles_.insert(std::make_pair("font-family", "sans-serif"));
 }
 } // namespace OHOS::Ace::Framework

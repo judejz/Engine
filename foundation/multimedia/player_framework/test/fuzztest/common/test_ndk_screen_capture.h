@@ -16,41 +16,45 @@
 #ifndef TEST_NDK_SCREEN_CAPTURE_H
 #define TEST_NDK_SCREEN_CAPTURE_H
 
-#include <fcntl.h>
-#include <thread>
-#include <cstdio>
-#include <iostream>
-#include "nativetoken_kit.h"
 #include "accesstoken_kit.h"
-#include "token_setproc.h"
+#include "aw_common.h"
+#include "media_errors.h"
 #include "native_avscreen_capture.h"
 #include "native_avscreen_capture_base.h"
 #include "native_avscreen_capture_errors.h"
-#include "aw_common.h"
-#include "media_errors.h"
+#include "nativetoken_kit.h"
+#include "token_setproc.h"
+#include <cstdio>
+#include <fcntl.h>
+#include <iostream>
+#include <thread>
 
 namespace OHOS {
 namespace Media {
-#define RETURN_IF(cond, ret, ...)        \
-do {                                     \
-    if (!(cond)) {                       \
-        return ret;                      \
-    }                                    \
-} while (0)
+#define RETURN_IF(cond, ret, ...)                                              \
+  do {                                                                         \
+    if (!(cond)) {                                                             \
+      return ret;                                                              \
+    }                                                                          \
+  } while (0)
 
 class TestNdkScreenCapture : public NoCopyable {
 public:
-    TestNdkScreenCapture();
-    ~TestNdkScreenCapture();
+  TestNdkScreenCapture();
+  ~TestNdkScreenCapture();
 };
 
-class TestScreenCaptureNdkCallback : public OH_AVScreenCaptureCallback, public NoCopyable {
+class TestScreenCaptureNdkCallback : public OH_AVScreenCaptureCallback,
+                                     public NoCopyable {
 public:
-    TestScreenCaptureNdkCallback() {}
-    ~TestScreenCaptureNdkCallback() = default;
-    static void OnError(OH_AVScreenCapture *screenCapture, int32_t errorCode);
-    static void OnAudioBufferAvailable(OH_AVScreenCapture *screenCapture, bool isReady, OH_AudioCaptureSourceType type);
-    static void OnVideoBufferAvailable(OH_AVScreenCapture *screenCapture, bool isReady);
+  TestScreenCaptureNdkCallback() {}
+  ~TestScreenCaptureNdkCallback() = default;
+  static void OnError(OH_AVScreenCapture *screenCapture, int32_t errorCode);
+  static void OnAudioBufferAvailable(OH_AVScreenCapture *screenCapture,
+                                     bool isReady,
+                                     OH_AudioCaptureSourceType type);
+  static void OnVideoBufferAvailable(OH_AVScreenCapture *screenCapture,
+                                     bool isReady);
 };
 } // namespace Media
 } // namespace OHOS

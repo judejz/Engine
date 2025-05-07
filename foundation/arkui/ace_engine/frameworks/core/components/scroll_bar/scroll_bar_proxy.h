@@ -22,63 +22,70 @@
 namespace OHOS::Ace {
 
 struct ScrollableNodeInfo {
-    WeakPtr<RenderNode> scrollableNode;
-    std::function<bool(double, int32_t source)> onPositionChanged;
+  WeakPtr<RenderNode> scrollableNode;
+  std::function<bool(double, int32_t source)> onPositionChanged;
 
-    bool operator==(const ScrollableNodeInfo& info) const
-    {
-        return scrollableNode == info.scrollableNode;
-    }
+  bool operator==(const ScrollableNodeInfo &info) const {
+    return scrollableNode == info.scrollableNode;
+  }
 };
 
 class RenderScrollBar;
 class ACE_EXPORT ScrollBarProxy : public ScrollProxy {
-    DECLARE_ACE_TYPE(ScrollBarProxy, ScrollProxy);
+  DECLARE_ACE_TYPE(ScrollBarProxy, ScrollProxy);
 
 public:
-    ScrollBarProxy() = default;
-    ~ScrollBarProxy() override = default;
+  ScrollBarProxy() = default;
+  ~ScrollBarProxy() override = default;
 
-    // Register scrollable node and scroll bar, scrollable node and scroll bar communicate through proxy.
-    void RegisterScrollableNode(const ScrollableNodeInfo& scrollableNode);
-    void RegisterScrollBar(const WeakPtr<RenderScrollBar>& scrollBar);
+  // Register scrollable node and scroll bar, scrollable node and scroll bar
+  // communicate through proxy.
+  void RegisterScrollableNode(const ScrollableNodeInfo &scrollableNode);
+  void RegisterScrollBar(const WeakPtr<RenderScrollBar> &scrollBar);
 
-    // UnRegister scrollable node and scroll bar.
-    void UnRegisterScrollableNode(const WeakPtr<RenderNode>& scrollableNode);
-    void UnRegisterScrollBar(const WeakPtr<RenderScrollBar>& scrollBar);
+  // UnRegister scrollable node and scroll bar.
+  void UnRegisterScrollableNode(const WeakPtr<RenderNode> &scrollableNode);
+  void UnRegisterScrollBar(const WeakPtr<RenderScrollBar> &scrollBar);
 
-    /*
-     * Notify scrollable node to update state, called by scroll bar.
-     * @param distance absolute distance that scroll bar has scrolled.
-     */
-    void NotifyScrollableNode(double distance, const WeakPtr<RenderScrollBar>& weakScrollBar) const;
+  /*
+   * Notify scrollable node to update state, called by scroll bar.
+   * @param distance absolute distance that scroll bar has scrolled.
+   */
+  void
+  NotifyScrollableNode(double distance,
+                       const WeakPtr<RenderScrollBar> &weakScrollBar) const;
 
-    /*
-     * Notify scroll bar to update state, called by scrollable node.
-     * @param distance absolute distance that scrollable node has scrolled.
-     */
-    void NotifyScrollBar(const WeakPtr<RenderNode>& weakScrollableNode) const;
+  /*
+   * Notify scroll bar to update state, called by scrollable node.
+   * @param distance absolute distance that scrollable node has scrolled.
+   */
+  void NotifyScrollBar(const WeakPtr<RenderNode> &weakScrollableNode) const;
 
-    /*
-     * Start animation of ScrollBar.
-     */
-    void StartScrollBarAnimator() const;
+  /*
+   * Start animation of ScrollBar.
+   */
+  void StartScrollBarAnimator() const;
 
-    /*
-     * Stop animation of ScrollBar, and show ScrollBar if needed, when scrollable node is scrolling.
-     */
-    void StopScrollBarAnimator() const;
+  /*
+   * Stop animation of ScrollBar, and show ScrollBar if needed, when scrollable
+   * node is scrolling.
+   */
+  void StopScrollBarAnimator() const;
 
 private:
-    bool CheckScrollable(const RefPtr<RenderNode>& node) const;
-    Axis GetScrollableAxis(const RefPtr<RenderNode>& node) const;
-    Size GetScrollableChildSize(
-        const RefPtr<RenderNode>& scrollable, const Size& scrollableChildSize, Axis scrollBarAxis) const;
-    void AdjustParam(const RefPtr<RenderNode>& scrollable, Axis scrollBarAxis, Axis& scrollableAxis,
-        Size& scrollableChildSize, Offset& scrollableChildPosition) const;
+  bool CheckScrollable(const RefPtr<RenderNode> &node) const;
+  Axis GetScrollableAxis(const RefPtr<RenderNode> &node) const;
+  Size GetScrollableChildSize(const RefPtr<RenderNode> &scrollable,
+                              const Size &scrollableChildSize,
+                              Axis scrollBarAxis) const;
+  void AdjustParam(const RefPtr<RenderNode> &scrollable, Axis scrollBarAxis,
+                   Axis &scrollableAxis, Size &scrollableChildSize,
+                   Offset &scrollableChildPosition) const;
 
-    std::list<ScrollableNodeInfo> scrollableNodes_;  // Scrollable nodes, like list, grid, scroll, etc.
-    std::list<WeakPtr<RenderScrollBar>> scrollBars_; // ScrollBar should effect with scrollable node.
+  std::list<ScrollableNodeInfo>
+      scrollableNodes_; // Scrollable nodes, like list, grid, scroll, etc.
+  std::list<WeakPtr<RenderScrollBar>>
+      scrollBars_; // ScrollBar should effect with scrollable node.
 };
 
 } // namespace OHOS::Ace

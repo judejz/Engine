@@ -24,36 +24,29 @@
 namespace OHOS::Ace::Framework {
 class JSCalendarController : public Referenced {
 public:
-    JSCalendarController() = default;
-    ~JSCalendarController() override = default;
+  JSCalendarController() = default;
+  ~JSCalendarController() override = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void Constructor(const JSCallbackInfo& args);
-    static void Destructor(JSCalendarController* scroller);
+  static void JSBind(BindingTarget globalObj);
+  static void Constructor(const JSCallbackInfo &args);
+  static void Destructor(JSCalendarController *scroller);
 
-    void BackToToday(const JSCallbackInfo& args);
-    void GoTo(const JSCallbackInfo& args);
+  void BackToToday(const JSCallbackInfo &args);
+  void GoTo(const JSCallbackInfo &args);
 
-    const RefPtr<AceType>& GetController() const
-    {
-        return controller_;
-    }
+  const RefPtr<AceType> &GetController() const { return controller_; }
 
-    void SetController(const RefPtr<AceType>& controller)
-    {
-        controller_ = controller;
-    }
+  void SetController(const RefPtr<AceType> &controller) {
+    controller_ = controller;
+  }
 
-    void SetInstanceId(int32_t id)
-    {
-        instanceId_ = id;
-    }
+  void SetInstanceId(int32_t id) { instanceId_ = id; }
 
 private:
-    int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
-    RefPtr<AceType> controller_;
+  int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
+  RefPtr<AceType> controller_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(JSCalendarController);
+  ACE_DISALLOW_COPY_AND_MOVE(JSCalendarController);
 };
 } // namespace OHOS::Ace::Framework
 

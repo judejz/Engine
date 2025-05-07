@@ -23,23 +23,25 @@
 namespace OHOS::Ace::Framework {
 
 class DomGridRow : public DOMDiv {
-    DECLARE_ACE_TYPE(DomGridRow, DOMDiv);
+  DECLARE_ACE_TYPE(DomGridRow, DOMDiv);
 
 public:
-    DomGridRow(NodeId nodeId, const std::string& nodeName);
-    ~DomGridRow() override = default;
+  DomGridRow(NodeId nodeId, const std::string &nodeName);
+  ~DomGridRow() override = default;
 
-    void SetParentGridInfo(const RefPtr<GridContainerInfo>& parent);
+  void SetParentGridInfo(const RefPtr<GridContainerInfo> &parent);
 
 protected:
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
 
 private:
-    RefPtr<GridContainerInfo> gridContainerInfo_;
-    GridColumnType columnType_ = GridColumnType::NONE;
+  RefPtr<GridContainerInfo> gridContainerInfo_;
+  GridColumnType columnType_ = GridColumnType::NONE;
 };
 
 } // namespace OHOS::Ace::Framework

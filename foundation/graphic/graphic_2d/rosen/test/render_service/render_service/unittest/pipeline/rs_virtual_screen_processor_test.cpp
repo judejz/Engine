@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Copyright (c) 2021 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,13 +13,13 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "limit_number.h"
+#include "pipeline/round_corner_display/rs_rcd_surface_render_node.h"
 #include "pipeline/rs_main_thread.h"
 #include "pipeline/rs_processor_factory.h"
 #include "pipeline/rs_uni_render_engine.h"
 #include "pipeline/rs_virtual_screen_processor.h"
-#include "pipeline/round_corner_display/rs_rcd_surface_render_node.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -27,10 +27,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSVirtualScreenProcessorTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSVirtualScreenProcessorTest::SetUpTestCase() {}
@@ -45,10 +45,10 @@ void RSVirtualScreenProcessorTest::TearDown() {}
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(RSVirtualScreenProcessorTest, CreateAndDestroy001, TestSize.Level1)
-{
-    // The best way to create RSSoftwareProcessor.
-    auto p = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::SOFTWARE_COMPOSITE);
+HWTEST_F(RSVirtualScreenProcessorTest, CreateAndDestroy001, TestSize.Level1) {
+  // The best way to create RSSoftwareProcessor.
+  auto p = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::SOFTWARE_COMPOSITE);
 }
 
 /**
@@ -58,11 +58,11 @@ HWTEST_F(RSVirtualScreenProcessorTest, CreateAndDestroy001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(RSVirtualScreenProcessorTest, CreateAndDestroy002, TestSize.Level1)
-{
-    RSProcessorFactory factory;
-    auto p = factory.CreateProcessor(RSDisplayRenderNode::CompositeType::SOFTWARE_COMPOSITE);
-    EXPECT_NE(p.get(), nullptr);
+HWTEST_F(RSVirtualScreenProcessorTest, CreateAndDestroy002, TestSize.Level1) {
+  RSProcessorFactory factory;
+  auto p = factory.CreateProcessor(
+      RSDisplayRenderNode::CompositeType::SOFTWARE_COMPOSITE);
+  EXPECT_NE(p.get(), nullptr);
 }
 
 /**
@@ -72,24 +72,25 @@ HWTEST_F(RSVirtualScreenProcessorTest, CreateAndDestroy002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(RSVirtualScreenProcessorTest, Init, TestSize.Level1)
-{
-    RSDisplayNodeConfig config;
-    NodeId id = 0;
-    int32_t offsetX = 0;
-    int32_t offsetY = 0;
-    RSDisplayRenderNode rsDisplayRenderNode(id, config);
-    auto rsSoftwareProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        SOFTWARE_COMPOSITE);
-    auto& uniRenderThread = RSUniRenderThread::Instance();
-    uniRenderThread.uniRenderEngine_ = std::make_shared<RSUniRenderEngine>();
-    auto renderEngine = uniRenderThread.GetRenderEngine();
-    ASSERT_NE(nullptr, rsSoftwareProcessor);
-    ASSERT_EQ(false, rsSoftwareProcessor->Init(rsDisplayRenderNode, offsetX, offsetY, INVALID_SCREEN_ID, renderEngine));
+HWTEST_F(RSVirtualScreenProcessorTest, Init, TestSize.Level1) {
+  RSDisplayNodeConfig config;
+  NodeId id = 0;
+  int32_t offsetX = 0;
+  int32_t offsetY = 0;
+  RSDisplayRenderNode rsDisplayRenderNode(id, config);
+  auto rsSoftwareProcessor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::SOFTWARE_COMPOSITE);
+  auto &uniRenderThread = RSUniRenderThread::Instance();
+  uniRenderThread.uniRenderEngine_ = std::make_shared<RSUniRenderEngine>();
+  auto renderEngine = uniRenderThread.GetRenderEngine();
+  ASSERT_NE(nullptr, rsSoftwareProcessor);
+  ASSERT_EQ(false,
+            rsSoftwareProcessor->Init(rsDisplayRenderNode, offsetX, offsetY,
+                                      INVALID_SCREEN_ID, renderEngine));
 
-    RSSurfaceRenderNodeConfig sConfig;
-    RSSurfaceRenderNode rsSurfaceRenderNode(sConfig);
-    rsSoftwareProcessor->ProcessSurface(rsSurfaceRenderNode);
+  RSSurfaceRenderNodeConfig sConfig;
+  RSSurfaceRenderNode rsSurfaceRenderNode(sConfig);
+  rsSoftwareProcessor->ProcessSurface(rsSurfaceRenderNode);
 }
 
 /**
@@ -99,13 +100,12 @@ HWTEST_F(RSVirtualScreenProcessorTest, Init, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(RSVirtualScreenProcessorTest, ProcessSurface001, TestSize.Level1)
-{
-    RSSurfaceRenderNodeConfig config;
-    RSSurfaceRenderNode rsSurfaceRenderNode(config);
-    auto rsSoftwareProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        SOFTWARE_COMPOSITE);
-    rsSoftwareProcessor->ProcessSurface(rsSurfaceRenderNode);
+HWTEST_F(RSVirtualScreenProcessorTest, ProcessSurface001, TestSize.Level1) {
+  RSSurfaceRenderNodeConfig config;
+  RSSurfaceRenderNode rsSurfaceRenderNode(config);
+  auto rsSoftwareProcessor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::SOFTWARE_COMPOSITE);
+  rsSoftwareProcessor->ProcessSurface(rsSurfaceRenderNode);
 }
 
 /**
@@ -115,15 +115,14 @@ HWTEST_F(RSVirtualScreenProcessorTest, ProcessSurface001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(RSVirtualScreenProcessorTest, ProcessDisplaySurface, TestSize.Level1)
-{
-    RSDisplayNodeConfig config;
-    NodeId id = 0;
-    RSDisplayRenderNode rsDisplayRenderNode(id, config);
-    auto rsSoftwareProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        SOFTWARE_COMPOSITE);
-    ASSERT_NE(nullptr, rsSoftwareProcessor);
-    rsSoftwareProcessor->ProcessDisplaySurface(rsDisplayRenderNode);
+HWTEST_F(RSVirtualScreenProcessorTest, ProcessDisplaySurface, TestSize.Level1) {
+  RSDisplayNodeConfig config;
+  NodeId id = 0;
+  RSDisplayRenderNode rsDisplayRenderNode(id, config);
+  auto rsSoftwareProcessor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::SOFTWARE_COMPOSITE);
+  ASSERT_NE(nullptr, rsSoftwareProcessor);
+  rsSoftwareProcessor->ProcessDisplaySurface(rsDisplayRenderNode);
 }
 
 /**
@@ -133,11 +132,10 @@ HWTEST_F(RSVirtualScreenProcessorTest, ProcessDisplaySurface, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(RSVirtualScreenProcessorTest, PostProcess001, TestSize.Level1)
-{
-    auto rsSoftwareProcessor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        SOFTWARE_COMPOSITE);
-    rsSoftwareProcessor->PostProcess();
+HWTEST_F(RSVirtualScreenProcessorTest, PostProcess001, TestSize.Level1) {
+  auto rsSoftwareProcessor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::SOFTWARE_COMPOSITE);
+  rsSoftwareProcessor->PostProcess();
 }
 
 /**
@@ -147,12 +145,11 @@ HWTEST_F(RSVirtualScreenProcessorTest, PostProcess001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(RSVirtualScreenProcessorTest, ProcessSurfaceTest, TestSize.Level1)
-{
-    RSSurfaceRenderNodeConfig config;
-    RSSurfaceRenderNode rsSurfaceRenderNode(config);
-    RSVirtualScreenProcessor rsVirtualScreenProcessor;
-    rsVirtualScreenProcessor.ProcessSurface(rsSurfaceRenderNode);
+HWTEST_F(RSVirtualScreenProcessorTest, ProcessSurfaceTest, TestSize.Level1) {
+  RSSurfaceRenderNodeConfig config;
+  RSSurfaceRenderNode rsSurfaceRenderNode(config);
+  RSVirtualScreenProcessor rsVirtualScreenProcessor;
+  rsVirtualScreenProcessor.ProcessSurface(rsSurfaceRenderNode);
 }
 
 /**
@@ -162,13 +159,13 @@ HWTEST_F(RSVirtualScreenProcessorTest, ProcessSurfaceTest, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(RSVirtualScreenProcessorTest, ProcessDisplaySurfaceTest, TestSize.Level1)
-{
-    RSDisplayNodeConfig config;
-    NodeId id = 0;
-    RSDisplayRenderNode rsDisplayRenderNode(id, config);
-    RSVirtualScreenProcessor rsVirtualScreenProcessor;
-    rsVirtualScreenProcessor.ProcessDisplaySurface(rsDisplayRenderNode);
+HWTEST_F(RSVirtualScreenProcessorTest, ProcessDisplaySurfaceTest,
+         TestSize.Level1) {
+  RSDisplayNodeConfig config;
+  NodeId id = 0;
+  RSDisplayRenderNode rsDisplayRenderNode(id, config);
+  RSVirtualScreenProcessor rsVirtualScreenProcessor;
+  rsVirtualScreenProcessor.ProcessDisplaySurface(rsDisplayRenderNode);
 }
 
 /**
@@ -177,12 +174,11 @@ HWTEST_F(RSVirtualScreenProcessorTest, ProcessDisplaySurfaceTest, TestSize.Level
  * @tc.type:  FUNC
  * @tc.require: issueI9KDPI
  */
-HWTEST_F(RSVirtualScreenProcessorTest, ProcessRcdSurfaceTest, TestSize.Level1)
-{
-    NodeId id = 0;
-    RCDSurfaceType type = RCDSurfaceType::BOTTOM;
-    RSRcdSurfaceRenderNode node(id, type);
-    RSVirtualScreenProcessor rsVirtualScreenProcessor;
-    rsVirtualScreenProcessor.ProcessRcdSurface(node);
+HWTEST_F(RSVirtualScreenProcessorTest, ProcessRcdSurfaceTest, TestSize.Level1) {
+  NodeId id = 0;
+  RCDSurfaceType type = RCDSurfaceType::BOTTOM;
+  RSRcdSurfaceRenderNode node(id, type);
+  RSVirtualScreenProcessor rsVirtualScreenProcessor;
+  rsVirtualScreenProcessor.ProcessRcdSurface(node);
 }
 } // namespace OHOS::Rosen

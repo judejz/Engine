@@ -36,159 +36,155 @@ const char ATTR_NAME_RY[] = "ry";
 const char ATTR_NAME_OPACITY[] = "opacity";
 
 enum class LengthType {
-    HORIZONTAL,
-    VERTICAL,
-    OTHER,
+  HORIZONTAL,
+  VERTICAL,
+  OTHER,
 };
 
 class RenderSvgBase : public RenderNode {
-    DECLARE_ACE_TYPE(RenderSvgBase, RenderNode);
+  DECLARE_ACE_TYPE(RenderSvgBase, RenderNode);
 
 public:
-    ~RenderSvgBase() override;
+  ~RenderSvgBase() override;
 
-    virtual void PaintDirectly(RenderContext& context, const Offset& offset);
+  virtual void PaintDirectly(RenderContext &context, const Offset &offset);
 
-    virtual void UpdateMotion(const std::string& path, const std::string& rotate, double percent) {}
+  virtual void UpdateMotion(const std::string &path, const std::string &rotate,
+                            double percent) {}
 
-    virtual bool PrepareSelfAnimation(const RefPtr<SvgAnimate>& SvgAnimate)
-    {
-        return false;
-    }
+  virtual bool PrepareSelfAnimation(const RefPtr<SvgAnimate> &SvgAnimate) {
+    return false;
+  }
 
-    // return paint bounds of svg element path
-    virtual Rect GetPaintBounds(const Offset& offset)
-    {
-        return GetPaintRect();
-    }
+  // return paint bounds of svg element path
+  virtual Rect GetPaintBounds(const Offset &offset) { return GetPaintRect(); }
 
-    const FillState& GetFillState() const
-    {
-        return fillState_;
-    }
+  const FillState &GetFillState() const { return fillState_; }
 
-    const StrokeState GetStrokeState() const
-    {
-        return strokeState_;
-    }
+  const StrokeState GetStrokeState() const { return strokeState_; }
 
-    const SvgTextStyle GetTextStyle() const
-    {
-        return textStyle_;
-    }
+  const SvgTextStyle GetTextStyle() const { return textStyle_; }
 
-    const ClipState GetClipState() const
-    {
-        return clipState_;
-    }
+  const ClipState GetClipState() const { return clipState_; }
 
-    bool IsSvgNode() const
-    {
-        return isSvgNode_;
-    }
+  bool IsSvgNode() const { return isSvgNode_; }
 
-    bool NeedTransform() const
-    {
-        return (!animateTransformAttrs_.empty() || !transform_.empty());
-    }
+  bool NeedTransform() const {
+    return (!animateTransformAttrs_.empty() || !transform_.empty());
+  }
 
-    const std::unordered_map<std::string, RefPtr<Animator>>& GetAnimators() const
-    {
-        return animators_;
-    }
+  const std::unordered_map<std::string, RefPtr<Animator>> &
+  GetAnimators() const {
+    return animators_;
+  }
 
-    void SetSvgRoot(const RefPtr<RenderSvgBase>& svgRoot)
-    {
-        rootSvgNode_ = svgRoot;
-    }
+  void SetSvgRoot(const RefPtr<RenderSvgBase> &svgRoot) {
+    rootSvgNode_ = svgRoot;
+  }
 
-    RefPtr<Component> GetComponentHrefFromRoot(const std::string& id);
-    RefPtr<SvgBaseDeclaration> GetDeclarationHrefFromRoot(const std::string& id);
-    RefPtr<RenderSvgBase> GetHrefFromRoot(const std::string& id);
-    RefPtr<RenderSvgBase> GetMaskFromRoot(const std::string& id);
-    RefPtr<RenderSvgBase> GetPatternFromRoot(const std::string& id);
-    RefPtr<RenderSvgBase> GetFilterFromRoot(const std::string& id);
+  RefPtr<Component> GetComponentHrefFromRoot(const std::string &id);
+  RefPtr<SvgBaseDeclaration> GetDeclarationHrefFromRoot(const std::string &id);
+  RefPtr<RenderSvgBase> GetHrefFromRoot(const std::string &id);
+  RefPtr<RenderSvgBase> GetMaskFromRoot(const std::string &id);
+  RefPtr<RenderSvgBase> GetPatternFromRoot(const std::string &id);
+  RefPtr<RenderSvgBase> GetFilterFromRoot(const std::string &id);
 
-    void Inherit(const RefPtr<SvgBaseDeclaration>& parent, const RefPtr<SvgBaseDeclaration>& self);
+  void Inherit(const RefPtr<SvgBaseDeclaration> &parent,
+               const RefPtr<SvgBaseDeclaration> &self);
 
 protected:
-    bool PrepareBaseAnimation(const RefPtr<SvgAnimate>& animateComponent);
-    template<typename T>
-    bool CreatePropertyAnimation(
-        const RefPtr<SvgAnimate>& component, const T& originalValue, std::function<void(T value)>&& callback);
-    template<typename T>
-    bool SetPresentationProperty(const std::string& attrName, const T& val, bool isSelf = true);
+  bool PrepareBaseAnimation(const RefPtr<SvgAnimate> &animateComponent);
+  template <typename T>
+  bool CreatePropertyAnimation(const RefPtr<SvgAnimate> &component,
+                               const T &originalValue,
+                               std::function<void(T value)> &&callback);
+  template <typename T>
+  bool SetPresentationProperty(const std::string &attrName, const T &val,
+                               bool isSelf = true);
 
-    bool SetTransformProperty(
-        const std::string& type, const std::vector<float>& from, const std::vector<float>& to, double value);
+  bool SetTransformProperty(const std::string &type,
+                            const std::vector<float> &from,
+                            const std::vector<float> &to, double value);
 
-    double ConvertDimensionToPx(const Dimension& value, double baseValue);
+  double ConvertDimensionToPx(const Dimension &value, double baseValue);
 
-    double ConvertDimensionToPx(const Dimension& value, LengthType type, bool isRoot = false);
+  double ConvertDimensionToPx(const Dimension &value, LengthType type,
+                              bool isRoot = false);
 
-    void SetPresentationAttrs(const RefPtr<SvgBaseDeclaration>& baseDeclaration);
-    void SetPresentationAttrs(const RefPtr<Component>& component, const RefPtr<SvgBaseDeclaration>& baseDeclaration);
+  void SetPresentationAttrs(const RefPtr<SvgBaseDeclaration> &baseDeclaration);
+  void SetPresentationAttrs(const RefPtr<Component> &component,
+                            const RefPtr<SvgBaseDeclaration> &baseDeclaration);
 
-    void PrepareWeightAnimate(const RefPtr<SvgAnimate>& svgAnimate, std::vector<std::string>& valueVector,
-        const std::string& originalValue, bool& isBy);
+  void PrepareWeightAnimate(const RefPtr<SvgAnimate> &svgAnimate,
+                            std::vector<std::string> &valueVector,
+                            const std::string &originalValue, bool &isBy);
 
-    void PrepareAnimation(const std::list<RefPtr<Component>>& componentChildren);
-    bool PreparePropertyAnimation(const RefPtr<SvgAnimate>& svgAnimate);
+  void PrepareAnimation(const std::list<RefPtr<Component>> &componentChildren);
+  bool PreparePropertyAnimation(const RefPtr<SvgAnimate> &svgAnimate);
 
-    std::tuple<const Matrix4, float, float> GetRawTransformInfo();
-    const Matrix4 GetTransformMatrix4();
-    const Matrix4 GetTransformMatrix4Raw(); // for directly paint
-    const Matrix4 UpdateTransformMatrix4();
+  std::tuple<const Matrix4, float, float> GetRawTransformInfo();
+  const Matrix4 GetTransformMatrix4();
+  const Matrix4 GetTransformMatrix4Raw(); // for directly paint
+  const Matrix4 UpdateTransformMatrix4();
 
-    void AddComponentHrefToRoot(const std::string& id, const RefPtr<Component>& component);
-    void AddDeclarationHrefToRoot(const std::string& id, const RefPtr<SvgBaseDeclaration>& declaration);
-    void AddHrefToRoot(const std::string& id, const RefPtr<RenderSvgBase>& node);
-    void AddMaskToRoot(const std::string& id, const RefPtr<RenderSvgBase>& mask);
-    void AddPatternToRoot(const std::string& id, const RefPtr<RenderSvgBase>& pattern);
-    void AddFilterToRoot(const std::string& id, const RefPtr<RenderSvgBase>& filter);
-    const Rect GetViewBoxFromRoot();
+  void AddComponentHrefToRoot(const std::string &id,
+                              const RefPtr<Component> &component);
+  void AddDeclarationHrefToRoot(const std::string &id,
+                                const RefPtr<SvgBaseDeclaration> &declaration);
+  void AddHrefToRoot(const std::string &id, const RefPtr<RenderSvgBase> &node);
+  void AddMaskToRoot(const std::string &id, const RefPtr<RenderSvgBase> &mask);
+  void AddPatternToRoot(const std::string &id,
+                        const RefPtr<RenderSvgBase> &pattern);
+  void AddFilterToRoot(const std::string &id,
+                       const RefPtr<RenderSvgBase> &filter);
+  const Rect GetViewBoxFromRoot();
 
-    void PaintMaskLayer(RenderContext& context, const Offset& svg, const Offset& current);
-    void PaintMaskLayer(RenderContext& context, const Offset& svg, const Rect& bounds); // used for tspan on textpath
-    void UpdateGradient(FillState& fillState);
-    std::pair<Dimension, Dimension> CreateTransformOrigin(const std::string& transformOrigin_) const;
-    Offset GetTransformOffset(bool isRoot = false);
+  void PaintMaskLayer(RenderContext &context, const Offset &svg,
+                      const Offset &current);
+  void PaintMaskLayer(RenderContext &context, const Offset &svg,
+                      const Rect &bounds); // used for tspan on textpath
+  void UpdateGradient(FillState &fillState);
+  std::pair<Dimension, Dimension>
+  CreateTransformOrigin(const std::string &transformOrigin_) const;
+  Offset GetTransformOffset(bool isRoot = false);
 
-    FillState fillState_;
-    StrokeState strokeState_;
-    SvgTextStyle textStyle_;
-    ClipState clipState_;
-    std::unordered_map<std::string, RefPtr<Animator>> animators_;
-    bool isSvgNode_ = false;
-    Size svgViewPort_;
-    std::string maskId_;
-    std::string filterId_;
-    std::string transform_;
-    std::pair<Dimension, Dimension> transformOrigin_;
-    std::map<std::string, std::vector<float>> transformAttrs_;
-    std::map<std::string, std::vector<float>> animateTransformAttrs_;
-    std::optional<TransformInfo> transformInfo_ = std::nullopt;
-    WeakPtr<RenderSvgBase> rootSvgNode_ = nullptr;
-    std::optional<Rect> svgViewBox_ = std::nullopt; // which contains viewBox
-    std::string id_;
+  FillState fillState_;
+  StrokeState strokeState_;
+  SvgTextStyle textStyle_;
+  ClipState clipState_;
+  std::unordered_map<std::string, RefPtr<Animator>> animators_;
+  bool isSvgNode_ = false;
+  Size svgViewPort_;
+  std::string maskId_;
+  std::string filterId_;
+  std::string transform_;
+  std::pair<Dimension, Dimension> transformOrigin_;
+  std::map<std::string, std::vector<float>> transformAttrs_;
+  std::map<std::string, std::vector<float>> animateTransformAttrs_;
+  std::optional<TransformInfo> transformInfo_ = std::nullopt;
+  WeakPtr<RenderSvgBase> rootSvgNode_ = nullptr;
+  std::optional<Rect> svgViewBox_ = std::nullopt; // which contains viewBox
+  std::string id_;
 
-    virtual void OnNotifyRender()
-    {
-        MarkNeedRender(true);
-    }
+  virtual void OnNotifyRender() { MarkNeedRender(true); }
 
 private:
-    template<typename T>
-    void PreparePresentationAnimation(const RefPtr<SvgAnimate>& svgAnimate, const T& originalValue);
-    bool PrepareAnimateMotion(const RefPtr<SvgAnimate>& svgAnimate);
-    void PrepareTransformAnimation(const RefPtr<SvgAnimate>& svgAnimate, double originalValue);
-    void PrepareTransformValueAnimation(const RefPtr<SvgAnimate>& svgAnimate, double originalValue);
-    void PrepareTransformFrameAnimation(const RefPtr<SvgAnimate>& svgAnimate, double originalValue);
-    template<typename T>
-    void ChangeChildInheritValue(const RefPtr<RenderNode>& svgBase, const std::string& attrName, T value);
-    bool IsSelfValue(const std::string& attrName);
-    bool HasAnimator(const std::string& attrName);
-    std::string ParseIdFromUrl(const std::string& url);
+  template <typename T>
+  void PreparePresentationAnimation(const RefPtr<SvgAnimate> &svgAnimate,
+                                    const T &originalValue);
+  bool PrepareAnimateMotion(const RefPtr<SvgAnimate> &svgAnimate);
+  void PrepareTransformAnimation(const RefPtr<SvgAnimate> &svgAnimate,
+                                 double originalValue);
+  void PrepareTransformValueAnimation(const RefPtr<SvgAnimate> &svgAnimate,
+                                      double originalValue);
+  void PrepareTransformFrameAnimation(const RefPtr<SvgAnimate> &svgAnimate,
+                                      double originalValue);
+  template <typename T>
+  void ChangeChildInheritValue(const RefPtr<RenderNode> &svgBase,
+                               const std::string &attrName, T value);
+  bool IsSelfValue(const std::string &attrName);
+  bool HasAnimator(const std::string &attrName);
+  std::string ParseIdFromUrl(const std::string &url);
 };
 
 } // namespace OHOS::Ace

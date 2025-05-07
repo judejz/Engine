@@ -27,150 +27,158 @@
 
 namespace OHOS::Ace::NG {
 class FlexLayoutPattern : public Pattern {
-    DECLARE_ACE_TYPE(FlexLayoutPattern, Pattern);
+  DECLARE_ACE_TYPE(FlexLayoutPattern, Pattern);
 
 public:
-    FlexLayoutPattern() = default;
-    explicit FlexLayoutPattern(bool wrap) : isWrap_(wrap) {};
-    ~FlexLayoutPattern() override = default;
+  FlexLayoutPattern() = default;
+  explicit FlexLayoutPattern(bool wrap) : isWrap_(wrap){};
+  ~FlexLayoutPattern() override = default;
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<FlexLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<FlexLayoutProperty>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        if (isWrap_) {
-            return MakeRefPtr<WrapLayoutAlgorithm>(isDialogStretch_);
-        }
-        return MakeRefPtr<FlexLayoutAlgorithm>();
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    if (isWrap_) {
+      return MakeRefPtr<WrapLayoutAlgorithm>(isDialogStretch_);
     }
+    return MakeRefPtr<FlexLayoutAlgorithm>();
+  }
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    bool IsNeedPercent() const override
-    {
-        return true;
-    }
+  bool IsNeedPercent() const override { return true; }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
 
-    ScopeFocusAlgorithm GetScopeFocusAlgorithm() override
-    {
-        auto property = GetLayoutProperty<FlexLayoutProperty>();
-        if (!property) {
-            return {};
-        }
-        bool isVertical = false;
-        if (property->GetFlexDirection().has_value()) {
-            isVertical = property->GetFlexDirection().value() == FlexDirection::COLUMN ||
-                         property->GetFlexDirection().value() == FlexDirection::COLUMN_REVERSE;
-        }
-        return { isVertical, true, isWrap_ ? ScopeType::PROJECT_AREA : ScopeType::FLEX };
+  ScopeFocusAlgorithm GetScopeFocusAlgorithm() override {
+    auto property = GetLayoutProperty<FlexLayoutProperty>();
+    if (!property) {
+      return {};
     }
+    bool isVertical = false;
+    if (property->GetFlexDirection().has_value()) {
+      isVertical =
+          property->GetFlexDirection().value() == FlexDirection::COLUMN ||
+          property->GetFlexDirection().value() == FlexDirection::COLUMN_REVERSE;
+    }
+    return {isVertical, true,
+            isWrap_ ? ScopeType::PROJECT_AREA : ScopeType::FLEX};
+  }
 
-    void SetDialogStretch(bool stretch)
-    {
-        isDialogStretch_ = stretch;
-    }
+  void SetDialogStretch(bool stretch) { isDialogStretch_ = stretch; }
 
-    void DumpInfo() override
-    {
-        DumpLog::GetInstance().AddDesc(std::string("Type: ").append(isWrap_ ? "Wrap" : "NoWrap"));
-    }
+  void DumpInfo() override {
+    DumpLog::GetInstance().AddDesc(
+        std::string("Type: ").append(isWrap_ ? "Wrap" : "NoWrap"));
+  }
 
-    bool GetIsWrap() const
-    {
-        return isWrap_;
-    }
-    
-    void SetIsWrap(bool isWrap)
-    {
-        isWrap_ = isWrap;
-    }
+  bool GetIsWrap() const { return isWrap_; }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        auto property = GetLayoutProperty<FlexLayoutProperty>();
-        CHECK_NULL_VOID(property);
-        auto jsonConstructor = JsonUtil::Create(true);
-        auto direction = property->GetFlexDirection().value_or(FlexDirection::ROW);
-        jsonConstructor->Put("direction", V2::ConvertFlexDirectionToStirng(direction).c_str());
-        if (!isWrap_) {
-            jsonConstructor->Put("wrap", "FlexWrap.NoWrap");
-            jsonConstructor->Put("justifyContent",
-                V2::ConvertFlexAlignToStirng(property->GetMainAxisAlign().value_or(FlexAlign::FLEX_START)).c_str());
-            jsonConstructor->Put("alignItems",
-                V2::ConvertItemAlignToStirng(property->GetCrossAxisAlign().value_or(FlexAlign::FLEX_START)).c_str());
-            jsonConstructor->Put("alignContent", "FlexAlign.Start");
-        } else {
-            auto wrapDirection = property->GetWrapDirection().value_or(WrapDirection::HORIZONTAL);
-            if (static_cast<int32_t>(direction) <= 1) {
-                auto wrap = (static_cast<int32_t>(wrapDirection) - static_cast<int32_t>(direction)) / 2 + 1;
-                jsonConstructor->Put("wrap", wrap == 1 ? "FlexWrap.Wrap" : "FlexWrap.WrapReverse");
-            } else {
-                auto wrap = (static_cast<int32_t>(wrapDirection) + static_cast<int32_t>(direction)) / 2 + 1;
-                jsonConstructor->Put("wrap", wrap == 1 ? "FlexWrap.Wrap" : "FlexWrap.WrapReverse");
-            }
-            jsonConstructor->Put("justifyContent",
-                V2::ConvertWrapAlignmentToStirng(property->GetMainAlignment().value_or(WrapAlignment::START)).c_str());
-            jsonConstructor->Put("alignItems",
-                V2::ConvertItemAlignToStirng(property->GetCrossAlignment().value_or(WrapAlignment::START)).c_str());
-            jsonConstructor->Put("alignContent",
-                V2::ConvertWrapAlignmentToStirng(property->GetAlignment().value_or(WrapAlignment::START)).c_str());
-        }
-        json->PutExtAttr("constructor", jsonConstructor, filter);
-        json->PutExtAttr("space", SpaceToString().c_str(), filter);
-    }
+  void SetIsWrap(bool isWrap) { isWrap_ = isWrap; }
 
-    void FromJson(const std::unique_ptr<JsonValue>& json) override
-    {
-        auto property = GetLayoutProperty<FlexLayoutProperty>();
-        CHECK_NULL_VOID(property);
-        if (json->Contains("constructor")) {
-            auto constructor = json->GetValue("constructor");
-            property->UpdateFlexDirection(V2::ConvertStringToFlexDirection(constructor->GetString("direction")));
-            property->UpdateMainAxisAlign(V2::ConvertStringToFlexAlign(constructor->GetString("justifyContent")));
-            property->UpdateCrossAxisAlign(V2::ConvertStringToFlexAlign(constructor->GetString("alignItems")));
-            if (constructor->GetString("wrap") == "FlexWrap.NoWrap") {
-                SetIsWrap(false);
-                property->UpdateMainAxisAlign(V2::ConvertStringToFlexAlign(constructor->GetString("justifyContent")));
-                property->UpdateCrossAxisAlign(V2::ConvertStringToItemAlign(constructor->GetString("alignItems")));
-            }
-        }
-        Pattern::FromJson(json);
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    auto property = GetLayoutProperty<FlexLayoutProperty>();
+    CHECK_NULL_VOID(property);
+    auto jsonConstructor = JsonUtil::Create(true);
+    auto direction = property->GetFlexDirection().value_or(FlexDirection::ROW);
+    jsonConstructor->Put("direction",
+                         V2::ConvertFlexDirectionToStirng(direction).c_str());
+    if (!isWrap_) {
+      jsonConstructor->Put("wrap", "FlexWrap.NoWrap");
+      jsonConstructor->Put(
+          "justifyContent",
+          V2::ConvertFlexAlignToStirng(
+              property->GetMainAxisAlign().value_or(FlexAlign::FLEX_START))
+              .c_str());
+      jsonConstructor->Put(
+          "alignItems",
+          V2::ConvertItemAlignToStirng(
+              property->GetCrossAxisAlign().value_or(FlexAlign::FLEX_START))
+              .c_str());
+      jsonConstructor->Put("alignContent", "FlexAlign.Start");
+    } else {
+      auto wrapDirection =
+          property->GetWrapDirection().value_or(WrapDirection::HORIZONTAL);
+      if (static_cast<int32_t>(direction) <= 1) {
+        auto wrap = (static_cast<int32_t>(wrapDirection) -
+                     static_cast<int32_t>(direction)) /
+                        2 +
+                    1;
+        jsonConstructor->Put("wrap", wrap == 1 ? "FlexWrap.Wrap"
+                                               : "FlexWrap.WrapReverse");
+      } else {
+        auto wrap = (static_cast<int32_t>(wrapDirection) +
+                     static_cast<int32_t>(direction)) /
+                        2 +
+                    1;
+        jsonConstructor->Put("wrap", wrap == 1 ? "FlexWrap.Wrap"
+                                               : "FlexWrap.WrapReverse");
+      }
+      jsonConstructor->Put(
+          "justifyContent",
+          V2::ConvertWrapAlignmentToStirng(
+              property->GetMainAlignment().value_or(WrapAlignment::START))
+              .c_str());
+      jsonConstructor->Put(
+          "alignItems",
+          V2::ConvertItemAlignToStirng(
+              property->GetCrossAlignment().value_or(WrapAlignment::START))
+              .c_str());
+      jsonConstructor->Put(
+          "alignContent",
+          V2::ConvertWrapAlignmentToStirng(
+              property->GetAlignment().value_or(WrapAlignment::START))
+              .c_str());
+    }
+    json->PutExtAttr("constructor", jsonConstructor, filter);
+    json->PutExtAttr("space", SpaceToString().c_str(), filter);
+  }
 
-    std::string SpaceToString() const
-    {
-        auto host = GetHost();
-        CHECK_NULL_RETURN(host, Dimension().ToString());
-        auto layoutProperty = host->GetLayoutProperty<FlexLayoutProperty>();
-        CHECK_NULL_RETURN(layoutProperty, Dimension().ToString());
-        return layoutProperty->GetSpaceValue(Dimension()).ToString();
+  void FromJson(const std::unique_ptr<JsonValue> &json) override {
+    auto property = GetLayoutProperty<FlexLayoutProperty>();
+    CHECK_NULL_VOID(property);
+    if (json->Contains("constructor")) {
+      auto constructor = json->GetValue("constructor");
+      property->UpdateFlexDirection(V2::ConvertStringToFlexDirection(
+          constructor->GetString("direction")));
+      property->UpdateMainAxisAlign(V2::ConvertStringToFlexAlign(
+          constructor->GetString("justifyContent")));
+      property->UpdateCrossAxisAlign(
+          V2::ConvertStringToFlexAlign(constructor->GetString("alignItems")));
+      if (constructor->GetString("wrap") == "FlexWrap.NoWrap") {
+        SetIsWrap(false);
+        property->UpdateMainAxisAlign(V2::ConvertStringToFlexAlign(
+            constructor->GetString("justifyContent")));
+        property->UpdateCrossAxisAlign(
+            V2::ConvertStringToItemAlign(constructor->GetString("alignItems")));
+      }
     }
+    Pattern::FromJson(json);
+  }
 
-    bool IsNeedInitClickEventRecorder() const override
-    {
-        return true;
-    }
+  std::string SpaceToString() const {
+    auto host = GetHost();
+    CHECK_NULL_RETURN(host, Dimension().ToString());
+    auto layoutProperty = host->GetLayoutProperty<FlexLayoutProperty>();
+    CHECK_NULL_RETURN(layoutProperty, Dimension().ToString());
+    return layoutProperty->GetSpaceValue(Dimension()).ToString();
+  }
+
+  bool IsNeedInitClickEventRecorder() const override { return true; }
 
 private:
-    bool isWrap_ = false;
-    bool isDialogStretch_ = false;
+  bool isWrap_ = false;
+  bool isDialogStretch_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(FlexLayoutPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(FlexLayoutPattern);
 };
 } // namespace OHOS::Ace::NG
 

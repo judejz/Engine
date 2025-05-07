@@ -23,35 +23,33 @@
 
 namespace OHOS::Ace::V2 {
 class ACE_EXPORT AbilityComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(V2::AbilityComponent, RenderComponent);
+  DECLARE_ACE_TYPE(V2::AbilityComponent, RenderComponent);
 
 public:
-    AbilityComponent() = default;
-    ~AbilityComponent() override = default;
+  AbilityComponent() = default;
+  ~AbilityComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    ACE_DEFINE_COMPONENT_PROP(Want, std::string, "");
-    ACE_DEFINE_COMPONENT_PROP(Width, Dimension, 0.0_px);
-    ACE_DEFINE_COMPONENT_PROP(Height, Dimension, 0.0_px);
+  ACE_DEFINE_COMPONENT_PROP(Want, std::string, "");
+  ACE_DEFINE_COMPONENT_PROP(Width, Dimension, 0.0_px);
+  ACE_DEFINE_COMPONENT_PROP(Height, Dimension, 0.0_px);
 
-    ACE_DEFINE_COMPONENT_EVENT(OnConnected, void());
-    ACE_DEFINE_COMPONENT_EVENT(OnDisconnected, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnConnected, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnDisconnected, void());
 
-    void FireOnConnected()
-    {
-        if (eventOnConnected_) {
-            (*eventOnConnected_)();
-        }
+  void FireOnConnected() {
+    if (eventOnConnected_) {
+      (*eventOnConnected_)();
     }
+  }
 
-    void FireOnDisconnected()
-    {
-        if (eventOnDisconnected_) {
-            (*eventOnDisconnected_)();
-        }
+  void FireOnDisconnected() {
+    if (eventOnDisconnected_) {
+      (*eventOnDisconnected_)();
     }
+  }
 };
 } // namespace OHOS::Ace::V2
 

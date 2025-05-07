@@ -24,14 +24,15 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ContainerModalViewFactory {
 public:
-    static RefPtr<FrameNode> GetView(RefPtr<FrameNode>& content, MaximizeMode mode) {
-        if (mode == MaximizeMode::MODE_AVOID_SYSTEM_BAR ||
-            mode == MaximizeMode::MODE_FULL_FILL) {
-            return ContainerModalViewEnhance::Create(content);
-        } else {
-            return ContainerModalView::Create(content);
-        }
+  static RefPtr<FrameNode> GetView(RefPtr<FrameNode> &content,
+                                   MaximizeMode mode) {
+    if (mode == MaximizeMode::MODE_AVOID_SYSTEM_BAR ||
+        mode == MaximizeMode::MODE_FULL_FILL) {
+      return ContainerModalViewEnhance::Create(content);
+    } else {
+      return ContainerModalView::Create(content);
     }
+  }
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CONTAINER_MODAL_CONTAINER_MODAL_VIEW_FACTORY_H

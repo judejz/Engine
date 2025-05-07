@@ -26,24 +26,22 @@ using namespace OHOS;
 using namespace Rosen;
 using namespace Drawing;
 
-static MemoryStream* CastToMemoryStream(OH_Drawing_MemoryStream* cCanvas)
-{
-    return reinterpret_cast<MemoryStream*>(cCanvas);
+static MemoryStream *CastToMemoryStream(OH_Drawing_MemoryStream *cCanvas) {
+  return reinterpret_cast<MemoryStream *>(cCanvas);
 }
 
-OH_Drawing_MemoryStream* OH_Drawing_MemoryStreamCreate(const void* data, size_t length, bool copyData)
-{
-    if (data == nullptr || length == 0) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
-        return nullptr;
-    }
-    return (OH_Drawing_MemoryStream*)new MemoryStream(data, length, copyData);
+OH_Drawing_MemoryStream *
+OH_Drawing_MemoryStreamCreate(const void *data, size_t length, bool copyData) {
+  if (data == nullptr || length == 0) {
+    g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+    return nullptr;
+  }
+  return (OH_Drawing_MemoryStream *)new MemoryStream(data, length, copyData);
 }
 
-void OH_Drawing_MemoryStreamDestroy(OH_Drawing_MemoryStream* cMemoryStream)
-{
-    if (cMemoryStream == nullptr) {
-        return;
-    }
-    delete CastToMemoryStream(cMemoryStream);
+void OH_Drawing_MemoryStreamDestroy(OH_Drawing_MemoryStream *cMemoryStream) {
+  if (cMemoryStream == nullptr) {
+    return;
+  }
+  delete CastToMemoryStream(cMemoryStream);
 }

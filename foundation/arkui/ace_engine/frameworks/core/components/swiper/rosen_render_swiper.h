@@ -28,45 +28,49 @@
 
 namespace OHOS::Ace {
 class RosenRenderSwiper : public RenderSwiper {
-    DECLARE_ACE_TYPE(RosenRenderSwiper, RenderSwiper);
+  DECLARE_ACE_TYPE(RosenRenderSwiper, RenderSwiper);
 
 public:
-    void Update(const RefPtr<Component>& component) override;
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Update(const RefPtr<Component> &component) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
-    void UpdateIndicator() override;
-    void PaintIndicator(RenderContext& context, const Offset& offset);
-    void PaintMask(RenderContext& context, const Offset& offset) const;
-    void LayoutDigitalIndicator();
-    void CanvasDrawIndicator(RenderContext& context, const Offset& offset);
-    void PaintFade(RenderContext& context, const Offset& offset);
+  void UpdateIndicator() override;
+  void PaintIndicator(RenderContext &context, const Offset &offset);
+  void PaintMask(RenderContext &context, const Offset &offset) const;
+  void LayoutDigitalIndicator();
+  void CanvasDrawIndicator(RenderContext &context, const Offset &offset);
+  void PaintFade(RenderContext &context, const Offset &offset);
 #ifndef USE_ROSEN_DRAWING
-    void PaintShadow(SkCanvas* canvas, const Offset& offset);
+  void PaintShadow(SkCanvas *canvas, const Offset &offset);
 #else
-    void PaintShadow(RSCanvas* canvas, const Offset& offset);
+  void PaintShadow(RSCanvas *canvas, const Offset &offset);
 #endif
-    IndicatorProperties PrepareIndicatorProperties() const;
+  IndicatorProperties PrepareIndicatorProperties() const;
 
-    void DrawIndicator(RenderContext& context, const Offset& offset);
-    void DrawIndicatorHoverBackground(RenderContext& context, const Offset& offset);
-    void DrawIndicatorBackground(RenderContext& context, const Offset& offset);
-    void DrawIndicatorItems(RenderContext& context, const Offset& offset);
-    void DrawIndicatorFocus(RenderContext& context, const Offset& offset);
+  void DrawIndicator(RenderContext &context, const Offset &offset);
+  void DrawIndicatorHoverBackground(RenderContext &context,
+                                    const Offset &offset);
+  void DrawIndicatorBackground(RenderContext &context, const Offset &offset);
+  void DrawIndicatorItems(RenderContext &context, const Offset &offset);
+  void DrawIndicatorFocus(RenderContext &context, const Offset &offset);
 
 #ifndef USE_ROSEN_DRAWING
-    void GetRRect(SkRRect& rRect, double& startOffset, double& endOffset, const Offset& offset);
+  void GetRRect(SkRRect &rRect, double &startOffset, double &endOffset,
+                const Offset &offset);
 #else
-    void GetRRect(RSRoundRect& rRect, double& startOffset, double& endOffset, const Offset& offset);
+  void GetRRect(RSRoundRect &rRect, double &startOffset, double &endOffset,
+                const Offset &offset);
 #endif
-    bool HideIndicatorPoint(int32_t index, const IndicatorOffsetInfo& pointInfo, const Offset& offset);
-    void GetIndicatorPointMoveOffset(int32_t index, Offset& animationMove);
-    void InitMoveRange();
+  bool HideIndicatorPoint(int32_t index, const IndicatorOffsetInfo &pointInfo,
+                          const Offset &offset);
+  void GetIndicatorPointMoveOffset(int32_t index, Offset &animationMove);
+  void InitMoveRange();
 
-    RefPtr<RenderText> renderDigitalIndicator_;
+  RefPtr<RenderText> renderDigitalIndicator_;
 
-    int32_t moveStartIndex_ = 0;
-    int32_t moveEndIndex_ = 0;
+  int32_t moveStartIndex_ = 0;
+  int32_t moveEndIndex_ = 0;
 };
 
 } // namespace OHOS::Ace

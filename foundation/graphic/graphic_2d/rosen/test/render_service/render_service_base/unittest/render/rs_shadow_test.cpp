@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "include/render/rs_shadow.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -22,10 +22,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSShadowTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSShadowTest::SetUpTestCase() {}
@@ -38,11 +38,10 @@ void RSShadowTest::TearDown() {}
  * @tc.desc: Verify function SetColor
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, SetColorTest001, TestSize.Level1)
-{
-    auto rsShadow = std::make_shared<RSShadow>();
-    rsShadow->SetColor(Color(1, 1, 1));
-    EXPECT_EQ(rsShadow->color_.GetBlue(), 1);
+HWTEST_F(RSShadowTest, SetColorTest001, TestSize.Level1) {
+  auto rsShadow = std::make_shared<RSShadow>();
+  rsShadow->SetColor(Color(1, 1, 1));
+  EXPECT_EQ(rsShadow->color_.GetBlue(), 1);
 }
 
 /**
@@ -50,11 +49,10 @@ HWTEST_F(RSShadowTest, SetColorTest001, TestSize.Level1)
  * @tc.desc: Verify function SetOffsetX
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, SetOffsetXTest001, TestSize.Level1)
-{
-    auto rsShadow = std::make_shared<RSShadow>();
-    rsShadow->SetOffsetX(1.0f);
-    EXPECT_EQ(rsShadow->offsetX_, 1.0f);
+HWTEST_F(RSShadowTest, SetOffsetXTest001, TestSize.Level1) {
+  auto rsShadow = std::make_shared<RSShadow>();
+  rsShadow->SetOffsetX(1.0f);
+  EXPECT_EQ(rsShadow->offsetX_, 1.0f);
 }
 
 /**
@@ -62,11 +60,10 @@ HWTEST_F(RSShadowTest, SetOffsetXTest001, TestSize.Level1)
  * @tc.desc: Verify function SetOffsetY
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, SetOffsetYTest001, TestSize.Level1)
-{
-    auto rsShadow = std::make_shared<RSShadow>();
-    rsShadow->SetOffsetY(1.0f);
-    EXPECT_EQ(rsShadow->offsetY_, 1.0f);
+HWTEST_F(RSShadowTest, SetOffsetYTest001, TestSize.Level1) {
+  auto rsShadow = std::make_shared<RSShadow>();
+  rsShadow->SetOffsetY(1.0f);
+  EXPECT_EQ(rsShadow->offsetY_, 1.0f);
 }
 
 /**
@@ -74,11 +71,10 @@ HWTEST_F(RSShadowTest, SetOffsetYTest001, TestSize.Level1)
  * @tc.desc: Verify function SetAlpha
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, SetAlphaTest001, TestSize.Level1)
-{
-    auto rsShadow = std::make_shared<RSShadow>();
-    rsShadow->SetAlpha(1.0f);
-    EXPECT_EQ(rsShadow->color_.GetBlue(), 0);
+HWTEST_F(RSShadowTest, SetAlphaTest001, TestSize.Level1) {
+  auto rsShadow = std::make_shared<RSShadow>();
+  rsShadow->SetAlpha(1.0f);
+  EXPECT_EQ(rsShadow->color_.GetBlue(), 0);
 }
 
 /**
@@ -86,15 +82,14 @@ HWTEST_F(RSShadowTest, SetAlphaTest001, TestSize.Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, LifeCycle001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create RSMask by Gradient
-     */
-    std::shared_ptr<RSShadow> rsShadow = std::make_shared<RSShadow>();
-    ASSERT_FALSE(rsShadow->IsValid());
-    rsShadow->SetElevation(5.f);
-    ASSERT_FALSE(rsShadow->IsValid());
+HWTEST_F(RSShadowTest, LifeCycle001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create RSMask by Gradient
+   */
+  std::shared_ptr<RSShadow> rsShadow = std::make_shared<RSShadow>();
+  ASSERT_FALSE(rsShadow->IsValid());
+  rsShadow->SetElevation(5.f);
+  ASSERT_FALSE(rsShadow->IsValid());
 }
 
 /**
@@ -102,11 +97,10 @@ HWTEST_F(RSShadowTest, LifeCycle001, TestSize.Level1)
  * @tc.desc: IsValid test.
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, TestRSShadow001, TestSize.Level1)
-{
-    RSShadow shadow;
-    shadow.SetRadius(0.1);
-    shadow.IsValid();
+HWTEST_F(RSShadowTest, TestRSShadow001, TestSize.Level1) {
+  RSShadow shadow;
+  shadow.SetRadius(0.1);
+  shadow.IsValid();
 }
 
 /**
@@ -114,12 +108,11 @@ HWTEST_F(RSShadowTest, TestRSShadow001, TestSize.Level1)
  * @tc.desc: Verify function SetPath
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, SetPathTest001, TestSize.Level1)
-{
-    auto rsShadow = std::make_shared<RSShadow>();
-    auto path = std::make_shared<RSPath>();
-    rsShadow->SetPath(path);
-    EXPECT_NE(rsShadow->path_, nullptr);
+HWTEST_F(RSShadowTest, SetPathTest001, TestSize.Level1) {
+  auto rsShadow = std::make_shared<RSShadow>();
+  auto path = std::make_shared<RSPath>();
+  rsShadow->SetPath(path);
+  EXPECT_NE(rsShadow->path_, nullptr);
 }
 
 /**
@@ -127,11 +120,10 @@ HWTEST_F(RSShadowTest, SetPathTest001, TestSize.Level1)
  * @tc.desc: Verify function SetMask
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, SetMaskTest001, TestSize.Level1)
-{
-    auto rsShadow = std::make_shared<RSShadow>();
-    rsShadow->SetMask(true);
-    EXPECT_TRUE(rsShadow->imageMask_);
+HWTEST_F(RSShadowTest, SetMaskTest001, TestSize.Level1) {
+  auto rsShadow = std::make_shared<RSShadow>();
+  rsShadow->SetMask(true);
+  EXPECT_TRUE(rsShadow->imageMask_);
 }
 
 /**
@@ -139,11 +131,10 @@ HWTEST_F(RSShadowTest, SetMaskTest001, TestSize.Level1)
  * @tc.desc: Verify function SetIsFilled
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, SetIsFilledTest001, TestSize.Level1)
-{
-    auto rsShadow = std::make_shared<RSShadow>();
-    rsShadow->SetIsFilled(true);
-    EXPECT_TRUE(rsShadow->isFilled_);
+HWTEST_F(RSShadowTest, SetIsFilledTest001, TestSize.Level1) {
+  auto rsShadow = std::make_shared<RSShadow>();
+  rsShadow->SetIsFilled(true);
+  EXPECT_TRUE(rsShadow->isFilled_);
 }
 
 /**
@@ -151,11 +142,10 @@ HWTEST_F(RSShadowTest, SetIsFilledTest001, TestSize.Level1)
  * @tc.desc: Verify function SetColorStrategy
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, SetColorStrategyTest001, TestSize.Level1)
-{
-    auto rsShadow = std::make_shared<RSShadow>();
-    rsShadow->SetColorStrategy(1);
-    EXPECT_EQ(rsShadow->colorStrategy_, 1);
+HWTEST_F(RSShadowTest, SetColorStrategyTest001, TestSize.Level1) {
+  auto rsShadow = std::make_shared<RSShadow>();
+  rsShadow->SetColorStrategy(1);
+  EXPECT_EQ(rsShadow->colorStrategy_, 1);
 }
 
 /**
@@ -163,10 +153,9 @@ HWTEST_F(RSShadowTest, SetColorStrategyTest001, TestSize.Level1)
  * @tc.desc: Verify function GetColor
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, GetColorTest001, TestSize.Level1)
-{
-    auto rsShadow = std::make_shared<RSShadow>();
-    EXPECT_EQ(rsShadow->GetColor().GetBlue(), 0);
+HWTEST_F(RSShadowTest, GetColorTest001, TestSize.Level1) {
+  auto rsShadow = std::make_shared<RSShadow>();
+  EXPECT_EQ(rsShadow->GetColor().GetBlue(), 0);
 }
 
 /**
@@ -174,10 +163,9 @@ HWTEST_F(RSShadowTest, GetColorTest001, TestSize.Level1)
  * @tc.desc: Verify function GetOffsetX
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, GetOffsetXTest001, TestSize.Level1)
-{
-    auto rsShadow = std::make_shared<RSShadow>();
-    EXPECT_NE(rsShadow->GetOffsetX(), 1.0f);
+HWTEST_F(RSShadowTest, GetOffsetXTest001, TestSize.Level1) {
+  auto rsShadow = std::make_shared<RSShadow>();
+  EXPECT_NE(rsShadow->GetOffsetX(), 1.0f);
 }
 
 /**
@@ -185,10 +173,9 @@ HWTEST_F(RSShadowTest, GetOffsetXTest001, TestSize.Level1)
  * @tc.desc: Verify function GetOffsetY
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, GetOffsetYTest001, TestSize.Level1)
-{
-    auto rsShadow = std::make_shared<RSShadow>();
-    EXPECT_NE(rsShadow->GetOffsetY(), 1.0f);
+HWTEST_F(RSShadowTest, GetOffsetYTest001, TestSize.Level1) {
+  auto rsShadow = std::make_shared<RSShadow>();
+  EXPECT_NE(rsShadow->GetOffsetY(), 1.0f);
 }
 
 /**
@@ -196,10 +183,9 @@ HWTEST_F(RSShadowTest, GetOffsetYTest001, TestSize.Level1)
  * @tc.desc: Verify function GetAlpha
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, GetAlphaTest001, TestSize.Level1)
-{
-    auto rsShadow = std::make_shared<RSShadow>();
-    EXPECT_NE(rsShadow->GetOffsetY(), 1.0f);
+HWTEST_F(RSShadowTest, GetAlphaTest001, TestSize.Level1) {
+  auto rsShadow = std::make_shared<RSShadow>();
+  EXPECT_NE(rsShadow->GetOffsetY(), 1.0f);
 }
 
 /**
@@ -207,10 +193,9 @@ HWTEST_F(RSShadowTest, GetAlphaTest001, TestSize.Level1)
  * @tc.desc: Verify function GetElevation
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, GetElevationTest001, TestSize.Level1)
-{
-    auto rsShadow = std::make_shared<RSShadow>();
-    EXPECT_NE(rsShadow->GetElevation(), 1.0f);
+HWTEST_F(RSShadowTest, GetElevationTest001, TestSize.Level1) {
+  auto rsShadow = std::make_shared<RSShadow>();
+  EXPECT_NE(rsShadow->GetElevation(), 1.0f);
 }
 
 /**
@@ -218,10 +203,9 @@ HWTEST_F(RSShadowTest, GetElevationTest001, TestSize.Level1)
  * @tc.desc: Verify function GetRadius
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, GetRadiusTest001, TestSize.Level1)
-{
-    auto rsShadow = std::make_shared<RSShadow>();
-    EXPECT_NE(rsShadow->GetRadius(), 1.0f);
+HWTEST_F(RSShadowTest, GetRadiusTest001, TestSize.Level1) {
+  auto rsShadow = std::make_shared<RSShadow>();
+  EXPECT_NE(rsShadow->GetRadius(), 1.0f);
 }
 
 /**
@@ -229,10 +213,9 @@ HWTEST_F(RSShadowTest, GetRadiusTest001, TestSize.Level1)
  * @tc.desc: Verify function GetPath
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, GetPathTest001, TestSize.Level1)
-{
-    auto rsShadow = std::make_shared<RSShadow>();
-    EXPECT_EQ(rsShadow->GetPath(), nullptr);
+HWTEST_F(RSShadowTest, GetPathTest001, TestSize.Level1) {
+  auto rsShadow = std::make_shared<RSShadow>();
+  EXPECT_EQ(rsShadow->GetPath(), nullptr);
 }
 
 /**
@@ -240,10 +223,9 @@ HWTEST_F(RSShadowTest, GetPathTest001, TestSize.Level1)
  * @tc.desc: Verify function GetMask
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, GetMaskTest001, TestSize.Level1)
-{
-    auto rsShadow = std::make_shared<RSShadow>();
-    EXPECT_FALSE(rsShadow->GetMask());
+HWTEST_F(RSShadowTest, GetMaskTest001, TestSize.Level1) {
+  auto rsShadow = std::make_shared<RSShadow>();
+  EXPECT_FALSE(rsShadow->GetMask());
 }
 
 /**
@@ -251,10 +233,9 @@ HWTEST_F(RSShadowTest, GetMaskTest001, TestSize.Level1)
  * @tc.desc: Verify function GetIsFilled
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, GetIsFilledTest001, TestSize.Level1)
-{
-    auto rsShadow = std::make_shared<RSShadow>();
-    EXPECT_FALSE(rsShadow->GetIsFilled());
+HWTEST_F(RSShadowTest, GetIsFilledTest001, TestSize.Level1) {
+  auto rsShadow = std::make_shared<RSShadow>();
+  EXPECT_FALSE(rsShadow->GetIsFilled());
 }
 
 /**
@@ -262,10 +243,9 @@ HWTEST_F(RSShadowTest, GetIsFilledTest001, TestSize.Level1)
  * @tc.desc: Verify function GetColorStrategy
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, GetColorStrategyTest001, TestSize.Level1)
-{
-    auto rsShadow = std::make_shared<RSShadow>();
-    EXPECT_NE(rsShadow->GetColorStrategy(), 1);
+HWTEST_F(RSShadowTest, GetColorStrategyTest001, TestSize.Level1) {
+  auto rsShadow = std::make_shared<RSShadow>();
+  EXPECT_NE(rsShadow->GetColorStrategy(), 1);
 }
 
 /**
@@ -273,11 +253,10 @@ HWTEST_F(RSShadowTest, GetColorStrategyTest001, TestSize.Level1)
  * @tc.desc: IsValid test.
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, TestRSShadow002, TestSize.Level1)
-{
-    RSShadow shadow;
-    shadow.SetElevation(0.1);
-    shadow.IsValid();
+HWTEST_F(RSShadowTest, TestRSShadow002, TestSize.Level1) {
+  RSShadow shadow;
+  shadow.SetElevation(0.1);
+  shadow.IsValid();
 }
 
 /**
@@ -285,10 +264,9 @@ HWTEST_F(RSShadowTest, TestRSShadow002, TestSize.Level1)
  * @tc.desc: GetColorStrategy test.
  * @tc.type: FUNC
  */
-HWTEST_F(RSShadowTest, TestRSShadow003, TestSize.Level1)
-{
-    RSShadow shadow;
-    shadow.SetColorStrategy(SHADOW_COLOR_STRATEGY::COLOR_STRATEGY_AVERAGE);
-    EXPECT_EQ(shadow.GetColorStrategy(), 1);
+HWTEST_F(RSShadowTest, TestRSShadow003, TestSize.Level1) {
+  RSShadow shadow;
+  shadow.SetColorStrategy(SHADOW_COLOR_STRATEGY::COLOR_STRATEGY_AVERAGE);
+  EXPECT_EQ(shadow.GetColorStrategy(), 1);
 }
 } // namespace OHOS::Rosen

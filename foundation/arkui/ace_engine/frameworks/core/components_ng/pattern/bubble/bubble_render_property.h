@@ -26,51 +26,58 @@ namespace OHOS::Ace::NG {
 
 // PaintProperty are used to set render properties.
 class BubbleRenderProperty : public PaintProperty {
-    DECLARE_ACE_TYPE(BubbleRenderProperty, PaintProperty)
+  DECLARE_ACE_TYPE(BubbleRenderProperty, PaintProperty)
 public:
-    BubbleRenderProperty() = default;
-    ~BubbleRenderProperty() override = default;
-    RefPtr<PaintProperty> Clone() const override
-    {
-        auto paintProperty = MakeRefPtr<BubbleRenderProperty>();
-        paintProperty->UpdatePaintProperty(this);
-        paintProperty->propAutoCancel_ = CloneAutoCancel();
-        paintProperty->propMaskColor_ = CloneMaskColor();
-        paintProperty->propEnableArrow_ = CloneEnableArrow();
-        paintProperty->propUseCustom_ = CloneUseCustom();
-        paintProperty->propBackgroundColor_ = CloneBackgroundColor();
-        paintProperty->propArrowOffset_ = CloneArrowOffset();
-        paintProperty->propPlacement_ = ClonePlacement();
-        paintProperty->propPrimaryButtonShow_ = ClonePrimaryButtonShow();
-        paintProperty->propSecondaryButtonShow_ = CloneSecondaryButtonShow();
-        return paintProperty;
-    }
+  BubbleRenderProperty() = default;
+  ~BubbleRenderProperty() override = default;
+  RefPtr<PaintProperty> Clone() const override {
+    auto paintProperty = MakeRefPtr<BubbleRenderProperty>();
+    paintProperty->UpdatePaintProperty(this);
+    paintProperty->propAutoCancel_ = CloneAutoCancel();
+    paintProperty->propMaskColor_ = CloneMaskColor();
+    paintProperty->propEnableArrow_ = CloneEnableArrow();
+    paintProperty->propUseCustom_ = CloneUseCustom();
+    paintProperty->propBackgroundColor_ = CloneBackgroundColor();
+    paintProperty->propArrowOffset_ = CloneArrowOffset();
+    paintProperty->propPlacement_ = ClonePlacement();
+    paintProperty->propPrimaryButtonShow_ = ClonePrimaryButtonShow();
+    paintProperty->propSecondaryButtonShow_ = CloneSecondaryButtonShow();
+    return paintProperty;
+  }
 
-    void Reset() override
-    {
-        PaintProperty::Reset();
-        ResetAutoCancel();
-        ResetBackgroundColor();
-        ResetEnableArrow();
-        ResetMaskColor();
-        ResetUseCustom();
-        ResetPlacement();
-        ResetArrowOffset();
-        ResetPrimaryButtonShow();
-        ResetSecondaryButtonShow();
-    }
+  void Reset() override {
+    PaintProperty::Reset();
+    ResetAutoCancel();
+    ResetBackgroundColor();
+    ResetEnableArrow();
+    ResetMaskColor();
+    ResetUseCustom();
+    ResetPlacement();
+    ResetArrowOffset();
+    ResetPrimaryButtonShow();
+    ResetSecondaryButtonShow();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(AutoCancel, bool, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(MaskColor, Color, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BackgroundColor, Color, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Placement, Placement, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(EnableArrow, bool, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(UseCustom, bool, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ArrowOffset, Dimension, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PrimaryButtonShow, bool, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SecondaryButtonShow, bool, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(AutoCancel, bool,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(MaskColor, Color,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BackgroundColor, Color,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Placement, Placement,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(EnableArrow, bool,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(UseCustom, bool,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ArrowOffset, Dimension,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PrimaryButtonShow, bool,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SecondaryButtonShow, bool,
+                                         PROPERTY_UPDATE_RENDER);
 
-    ACE_DISALLOW_COPY_AND_MOVE(BubbleRenderProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(BubbleRenderProperty);
 };
 
 } // namespace OHOS::Ace::NG

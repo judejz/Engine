@@ -62,28 +62,29 @@ constexpr Dimension TRIGGER_REFRESH_DISTANCE = 64.0_vp;
 
 class RefreshTestNg : public TestNG {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
-    void SetUp() override;
-    void TearDown() override;
-    void GetInstance();
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+  void SetUp() override;
+  void TearDown() override;
+  void GetInstance();
 
-    void Create(const std::function<void(RefreshModelNG)>& callback = nullptr);
-    void CreateRefresh(const std::function<void(RefreshModelNG)>& callback = nullptr);
-    void CreateNestedSwiper();
-    void CreateScroll();
-    static RefPtr<FrameNode> CreateCustomNode();
-    void VersionElevenHandleDragEnd(float speed, float targetOffsetY);
+  void Create(const std::function<void(RefreshModelNG)> &callback = nullptr);
+  void
+  CreateRefresh(const std::function<void(RefreshModelNG)> &callback = nullptr);
+  void CreateNestedSwiper();
+  void CreateScroll();
+  static RefPtr<FrameNode> CreateCustomNode();
+  void VersionElevenHandleDragEnd(float speed, float targetOffsetY);
 
-    RefPtr<FrameNode> frameNode_;
-    RefPtr<FrameNode> swiper_;
-    RefPtr<FrameNode> scroll_;
-    RefPtr<RefreshPattern> pattern_;
-    RefPtr<SwiperPattern> swiperPattern_;
-    RefPtr<ScrollPattern> scrollPattern_;
-    RefPtr<RefreshEventHub> eventHub_;
-    RefPtr<RefreshLayoutProperty> layoutProperty_;
-    RefPtr<RefreshAccessibilityProperty> accessibilityProperty_;
+  RefPtr<FrameNode> frameNode_;
+  RefPtr<FrameNode> swiper_;
+  RefPtr<FrameNode> scroll_;
+  RefPtr<RefreshPattern> pattern_;
+  RefPtr<SwiperPattern> swiperPattern_;
+  RefPtr<ScrollPattern> scrollPattern_;
+  RefPtr<RefreshEventHub> eventHub_;
+  RefPtr<RefreshLayoutProperty> layoutProperty_;
+  RefPtr<RefreshAccessibilityProperty> accessibilityProperty_;
 };
 } // namespace OHOS::Ace::NG
 

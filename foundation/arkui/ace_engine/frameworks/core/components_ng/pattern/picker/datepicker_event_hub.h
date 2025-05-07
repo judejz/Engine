@@ -22,96 +22,86 @@
 
 namespace OHOS::Ace::NG {
 
-using DateChangeEvent = std::function<void(const BaseEventInfo* info)>;
-using DialogEvent = std::function<void(const std::string&)>;
+using DateChangeEvent = std::function<void(const BaseEventInfo *info)>;
+using DialogEvent = std::function<void(const std::string &)>;
 using DialogCancelEvent = std::function<void()>;
-using DialogGestureEvent = std::function<void(const GestureEvent& info)>;
+using DialogGestureEvent = std::function<void(const GestureEvent &info)>;
 
 class DatePickerEventHub : public EventHub {
-    DECLARE_ACE_TYPE(DatePickerEventHub, EventHub)
+  DECLARE_ACE_TYPE(DatePickerEventHub, EventHub)
 
 public:
-    DatePickerEventHub() = default;
-    ~DatePickerEventHub() override = default;
+  DatePickerEventHub() = default;
+  ~DatePickerEventHub() override = default;
 
-    void SetOnChange(DateChangeEvent&& onChange)
-    {
-        changeEvent_ = std::move(onChange);
-    }
+  void SetOnChange(DateChangeEvent &&onChange) {
+    changeEvent_ = std::move(onChange);
+  }
 
-    void SetOnDateChange(DateChangeEvent&& onChange)
-    {
-        dateChangeEvent_ = std::move(onChange);
-    }
+  void SetOnDateChange(DateChangeEvent &&onChange) {
+    dateChangeEvent_ = std::move(onChange);
+  }
 
-    void FireChangeEvent(const BaseEventInfo* info) const
-    {
-        if (selectedChangeEvent_) {
-            selectedChangeEvent_(info);
-        }
-        if (changeEvent_) {
-            changeEvent_(info);
-        }
-        if (dateChangeEvent_) {
-            dateChangeEvent_(info);
-        }
+  void FireChangeEvent(const BaseEventInfo *info) const {
+    if (selectedChangeEvent_) {
+      selectedChangeEvent_(info);
     }
+    if (changeEvent_) {
+      changeEvent_(info);
+    }
+    if (dateChangeEvent_) {
+      dateChangeEvent_(info);
+    }
+  }
 
-    void SetDialogChange(DialogEvent&& onChange)
-    {
-        dialogChangeEvent_ = std::move(onChange);
-    }
+  void SetDialogChange(DialogEvent &&onChange) {
+    dialogChangeEvent_ = std::move(onChange);
+  }
 
-    void FireDialogChangeEvent(const std::string& info) const
-    {
-        if (dialogChangeEvent_) {
-            dialogChangeEvent_(info);
-        }
-        if (dialogDateChangeEvent_) {
-            dialogDateChangeEvent_(info);
-        }
+  void FireDialogChangeEvent(const std::string &info) const {
+    if (dialogChangeEvent_) {
+      dialogChangeEvent_(info);
     }
+    if (dialogDateChangeEvent_) {
+      dialogDateChangeEvent_(info);
+    }
+  }
 
-    void SetDialogAcceptEvent(DialogEvent&& onChange)
-    {
-        dialogAcceptEvent_ = std::move(onChange);
-    }
+  void SetDialogAcceptEvent(DialogEvent &&onChange) {
+    dialogAcceptEvent_ = std::move(onChange);
+  }
 
-    void FireDialogAcceptEvent(const std::string& info) const
-    {
-        if (dialogAcceptEvent_) {
-            dialogAcceptEvent_(info);
-        }
-        if (dialogDateAcceptEvent_) {
-            dialogDateAcceptEvent_(info);
-        }
+  void FireDialogAcceptEvent(const std::string &info) const {
+    if (dialogAcceptEvent_) {
+      dialogAcceptEvent_(info);
     }
+    if (dialogDateAcceptEvent_) {
+      dialogDateAcceptEvent_(info);
+    }
+  }
 
-    void SetDialogDateChange(DialogEvent&& onChange)
-    {
-        dialogDateChangeEvent_ = std::move(onChange);
-    }
+  void SetDialogDateChange(DialogEvent &&onChange) {
+    dialogDateChangeEvent_ = std::move(onChange);
+  }
 
-    void SetDialogDateAcceptEvent(DialogEvent&& onChange)
-    {
-        dialogDateAcceptEvent_ = std::move(onChange);
-    }
+  void SetDialogDateAcceptEvent(DialogEvent &&onChange) {
+    dialogDateAcceptEvent_ = std::move(onChange);
+  }
 
-    void SetChangeEvent(DateChangeEvent&& onChange)
-    {
-        selectedChangeEvent_ = std::move(onChange);
-    }
+  void SetChangeEvent(DateChangeEvent &&onChange) {
+    selectedChangeEvent_ = std::move(onChange);
+  }
 
 private:
-    DateChangeEvent changeEvent_;
-    DateChangeEvent dateChangeEvent_;
-    DialogEvent dialogChangeEvent_;
-    DialogEvent dialogAcceptEvent_;
-    DialogEvent dialogDateChangeEvent_;
-    DialogEvent dialogDateAcceptEvent_;
-    DateChangeEvent selectedChangeEvent_;
+  DateChangeEvent changeEvent_;
+  DateChangeEvent dateChangeEvent_;
+  DialogEvent dialogChangeEvent_;
+  DialogEvent dialogAcceptEvent_;
+  DialogEvent dialogDateChangeEvent_;
+  DialogEvent dialogDateAcceptEvent_;
+  DateChangeEvent selectedChangeEvent_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(DatePickerEventHub);
+  ACE_DISALLOW_COPY_AND_MOVE(DatePickerEventHub);
 };
 
 } // namespace OHOS::Ace::NG

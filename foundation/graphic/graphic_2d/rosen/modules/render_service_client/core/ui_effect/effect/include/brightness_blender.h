@@ -22,101 +22,54 @@ namespace OHOS {
 namespace Rosen {
 class BrightnessBlender : public Blender {
 public:
-    BrightnessBlender()
-    {
-        this->blenderType_ = Blender::BRIGHTNESS_BLENDER;
-    }
-    ~BrightnessBlender() override = default;
+  BrightnessBlender() { this->blenderType_ = Blender::BRIGHTNESS_BLENDER; }
+  ~BrightnessBlender() override = default;
 
-    void SetCubicRate(float cubicRate)
-    {
-        cubicRate_ = cubicRate;
-    }
+  void SetCubicRate(float cubicRate) { cubicRate_ = cubicRate; }
 
-    float GetCubicRate() const
-    {
-        return cubicRate_;
-    }
+  float GetCubicRate() const { return cubicRate_; }
 
-    void SetQuadRate(float quadRate)
-    {
-        quadRate_ = quadRate;
-    }
+  void SetQuadRate(float quadRate) { quadRate_ = quadRate; }
 
-    float GetQuadRate() const
-    {
-        return quadRate_;
-    }
+  float GetQuadRate() const { return quadRate_; }
 
-    void SetLinearRate(float linearRate)
-    {
-        linearRate_ = linearRate;
-    }
+  void SetLinearRate(float linearRate) { linearRate_ = linearRate; }
 
-    float GetLinearRate() const
-    {
-        return linearRate_;
-    }
+  float GetLinearRate() const { return linearRate_; }
 
-    void SetDegree(float degree)
-    {
-        degree_ = degree;
-    }
+  void SetDegree(float degree) { degree_ = degree; }
 
-    float GetDegree() const
-    {
-        return degree_;
-    }
+  float GetDegree() const { return degree_; }
 
-    void SetSaturation(float saturation)
-    {
-        saturation_ = saturation;
-    }
+  void SetSaturation(float saturation) { saturation_ = saturation; }
 
-    float GetSaturation() const
-    {
-        return saturation_;
-    }
+  float GetSaturation() const { return saturation_; }
 
-    void SetPositiveCoeff(Vector3f positiveCoeff)
-    {
-        positiveCoeff_ = positiveCoeff;
-    }
+  void SetPositiveCoeff(Vector3f positiveCoeff) {
+    positiveCoeff_ = positiveCoeff;
+  }
 
-    const Vector3f& GetPositiveCoeff() const
-    {
-        return positiveCoeff_;
-    }
+  const Vector3f &GetPositiveCoeff() const { return positiveCoeff_; }
 
-    void SetNegativeCoeff(Vector3f negativeCoeff)
-    {
-        negativeCoeff_ = negativeCoeff;
-    }
+  void SetNegativeCoeff(Vector3f negativeCoeff) {
+    negativeCoeff_ = negativeCoeff;
+  }
 
-    const Vector3f& GetNegativeCoeff() const
-    {
-        return negativeCoeff_;
-    }
+  const Vector3f &GetNegativeCoeff() const { return negativeCoeff_; }
 
-    void SetFraction(float fraction)
-    {
-        fraction_ = fraction;
-    }
+  void SetFraction(float fraction) { fraction_ = fraction; }
 
-    float GetFraction() const
-    {
-        return fraction_;
-    }
+  float GetFraction() const { return fraction_; }
 
 private:
-    float cubicRate_ = 0.0f;
-    float quadRate_ = 0.0f;
-    float linearRate_ = 1.0f;
-    float degree_ = 0.0f;
-    float saturation_ = 1.0f;
-    Vector3f positiveCoeff_;
-    Vector3f negativeCoeff_;
-    float fraction_ = 1.0f;
+  float cubicRate_ = 0.0f;
+  float quadRate_ = 0.0f;
+  float linearRate_ = 1.0f;
+  float degree_ = 0.0f;
+  float saturation_ = 1.0f;
+  Vector3f positiveCoeff_;
+  Vector3f negativeCoeff_;
+  float fraction_ = 1.0f;
 };
 } // namespace Rosen
 } // namespace OHOS

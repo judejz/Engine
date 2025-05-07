@@ -21,61 +21,57 @@
 
 namespace OHOS::Ace {
 
-void PickerValueElement::OnClick()
-{
-    auto render = AceType::DynamicCast<RenderPickerValue>(renderNode_);
-    if (!render) {
-        LOGE("render is null.");
-        return;
-    }
-    render->HandleClickCallback();
+void PickerValueElement::OnClick() {
+  auto render = AceType::DynamicCast<RenderPickerValue>(renderNode_);
+  if (!render) {
+    LOGE("render is null.");
+    return;
+  }
+  render->HandleClickCallback();
 }
 
-RefPtr<RenderBox> PickerValueElement::GetRenderBox() const
-{
-    auto element = GetElementParent().Upgrade();
-    while (element && !AceType::InstanceOf<ComposedElement>(element)) {
-        auto box = AceType::DynamicCast<BoxElement>(element);
-        if (box) {
-            return AceType::DynamicCast<RenderBox>(box->GetRenderNode());
-        }
-        element = element->GetElementParent().Upgrade();
+RefPtr<RenderBox> PickerValueElement::GetRenderBox() const {
+  auto element = GetElementParent().Upgrade();
+  while (element && !AceType::InstanceOf<ComposedElement>(element)) {
+    auto box = AceType::DynamicCast<BoxElement>(element);
+    if (box) {
+      return AceType::DynamicCast<RenderBox>(box->GetRenderNode());
     }
-    return nullptr;
+    element = element->GetElementParent().Upgrade();
+  }
+  return nullptr;
 }
 
-void PickerValueElement::HandleSelfFocus(bool focus)
-{
-    auto render = AceType::DynamicCast<RenderPickerValue>(renderNode_);
-    if (!render) {
-        LOGE("render is null.");
-        return;
-    }
+void PickerValueElement::HandleSelfFocus(bool focus) {
+  auto render = AceType::DynamicCast<RenderPickerValue>(renderNode_);
+  if (!render) {
+    LOGE("render is null.");
+    return;
+  }
 
-    auto box = GetRenderBox();
-    if (!box) {
-        LOGE("box is null.");
-        return;
-    }
+  auto box = GetRenderBox();
+  if (!box) {
+    LOGE("box is null.");
+    return;
+  }
 
-    render->HandleFocus(box, focus);
+  render->HandleFocus(box, focus);
 }
 
-void PickerValueElement::HandleSelfFocus()
-{
-    auto render = AceType::DynamicCast<RenderPickerValue>(renderNode_);
-    if (!render) {
-        LOGE("render is null.");
-        return;
-    }
+void PickerValueElement::HandleSelfFocus() {
+  auto render = AceType::DynamicCast<RenderPickerValue>(renderNode_);
+  if (!render) {
+    LOGE("render is null.");
+    return;
+  }
 
-    auto box = GetRenderBox();
-    if (!box) {
-        LOGE("box is null.");
-        return;
-    }
+  auto box = GetRenderBox();
+  if (!box) {
+    LOGE("box is null.");
+    return;
+  }
 
-    render->HandleFocus(box);
+  render->HandleFocus(box);
 }
 
 } // namespace OHOS::Ace

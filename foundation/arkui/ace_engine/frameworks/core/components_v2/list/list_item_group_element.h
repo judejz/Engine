@@ -19,8 +19,8 @@
 #include "core/components_v2/list/list_item_element.h"
 
 #include "core/components_v2/common/element_proxy.h"
-#include "core/components_v2/list/render_list_item_group.h"
 #include "core/components_v2/list/list_item_generator.h"
+#include "core/components_v2/list/render_list_item_group.h"
 #include "core/focus/focus_node.h"
 #include "core/pipeline/base/render_element.h"
 
@@ -30,30 +30,32 @@ class ListItemGroupElement : public RenderElement,
                              public FlushEvent,
                              private ListItemGenerator,
                              private ElementProxyHost {
-    DECLARE_ACE_TYPE(V2::ListItemGroupElement, RenderElement, FlushEvent);
+  DECLARE_ACE_TYPE(V2::ListItemGroupElement, RenderElement, FlushEvent);
 
 public:
-    ListItemGroupElement() = default;
-    ~ListItemGroupElement() override = default;
+  ListItemGroupElement() = default;
+  ~ListItemGroupElement() override = default;
 
-    void PerformBuild() override;
-    RefPtr<RenderListItem> RequestListItem(size_t index) override;
-    RefPtr<RenderNode> RequestListItemHeader(void) override;
-    RefPtr<RenderNode> RequestListItemFooter(void) override;
-    RefPtr<Element> GetListItemBySlot(size_t index);
-    void RecycleListItem(size_t index) override;
-    size_t TotalCount() override;
-    void OnPostFlush() override;
+  void PerformBuild() override;
+  RefPtr<RenderListItem> RequestListItem(size_t index) override;
+  RefPtr<RenderNode> RequestListItemHeader(void) override;
+  RefPtr<RenderNode> RequestListItemFooter(void) override;
+  RefPtr<Element> GetListItemBySlot(size_t index);
+  void RecycleListItem(size_t index) override;
+  size_t TotalCount() override;
+  void OnPostFlush() override;
+
 private:
-    RefPtr<Element> OnUpdateElement(const RefPtr<Element>& element, const RefPtr<Component>& component) override;
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Component> OnMakeEmptyComponent() override;
-    void OnDataSourceUpdated(size_t startIndex) override;
+  RefPtr<Element> OnUpdateElement(const RefPtr<Element> &element,
+                                  const RefPtr<Component> &component) override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Component> OnMakeEmptyComponent() override;
+  void OnDataSourceUpdated(size_t startIndex) override;
 
-    RefPtr<RenderListItemGroup> renderListItemGroup_;
-    RefPtr<Element> headerElement_;
-    RefPtr<Element> footerElement_;
-    ACE_DISALLOW_COPY_AND_MOVE(ListItemGroupElement);
+  RefPtr<RenderListItemGroup> renderListItemGroup_;
+  RefPtr<Element> headerElement_;
+  RefPtr<Element> footerElement_;
+  ACE_DISALLOW_COPY_AND_MOVE(ListItemGroupElement);
 };
 
 } // namespace OHOS::Ace::V2

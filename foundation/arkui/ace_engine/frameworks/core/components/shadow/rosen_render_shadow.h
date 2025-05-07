@@ -21,10 +21,10 @@
 namespace OHOS::Ace {
 
 class RosenRenderShadow : public RenderShadow {
-    DECLARE_ACE_TYPE(RosenRenderShadow, RenderShadow);
+  DECLARE_ACE_TYPE(RosenRenderShadow, RenderShadow);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
 };

@@ -24,14 +24,14 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT AtomicServiceLayoutAlgorithm : public LinearLayoutAlgorithm {
-    DECLARE_ACE_TYPE(AtomicServiceLayoutAlgorithm, LinearLayoutAlgorithm);
+  DECLARE_ACE_TYPE(AtomicServiceLayoutAlgorithm, LinearLayoutAlgorithm);
 
 public:
-    AtomicServiceLayoutAlgorithm() = default;
-    ~AtomicServiceLayoutAlgorithm() override = default;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  AtomicServiceLayoutAlgorithm() = default;
+  ~AtomicServiceLayoutAlgorithm() override = default;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    ACE_DISALLOW_COPY_AND_MOVE(AtomicServiceLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(AtomicServiceLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_ATOMIC_SERVICE_LAYOUT_ALGORITHM_H

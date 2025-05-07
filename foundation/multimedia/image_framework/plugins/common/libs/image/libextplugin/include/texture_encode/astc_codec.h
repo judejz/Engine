@@ -22,21 +22,26 @@ namespace OHOS {
 namespace ImagePlugin {
 class AstcCodec {
 public:
-    AstcCodec() {};
-    ~AstcCodec() {};
-    uint32_t SetAstcEncode(OutputDataStream* outputStream, PlEncodeOptions &option, Media::PixelMap* pixelMap);
-    uint32_t ASTCEncode();
-    uint32_t AstcSoftwareEncode(TextureEncodeOptions &param, bool enableQualityCheck,
-        int32_t blocksNum, uint8_t *outBuffer, int32_t outSize);
-    static bool AstcSoftwareEncodeCore(TextureEncodeOptions &param, uint8_t *pixmapIn, uint8_t *astcBuffer);
-    bool InitAstcExtendInfo(AstcExtendInfo &extendInfo);
-    void ReleaseExtendInfoMemory(AstcExtendInfo &extendInfo);
-    void WriteAstcExtendInfo(uint8_t* outBuffer, uint32_t offset, AstcExtendInfo &extendInfo);
+  AstcCodec(){};
+  ~AstcCodec(){};
+  uint32_t SetAstcEncode(OutputDataStream *outputStream,
+                         PlEncodeOptions &option, Media::PixelMap *pixelMap);
+  uint32_t ASTCEncode();
+  uint32_t AstcSoftwareEncode(TextureEncodeOptions &param,
+                              bool enableQualityCheck, int32_t blocksNum,
+                              uint8_t *outBuffer, int32_t outSize);
+  static bool AstcSoftwareEncodeCore(TextureEncodeOptions &param,
+                                     uint8_t *pixmapIn, uint8_t *astcBuffer);
+  bool InitAstcExtendInfo(AstcExtendInfo &extendInfo);
+  void ReleaseExtendInfoMemory(AstcExtendInfo &extendInfo);
+  void WriteAstcExtendInfo(uint8_t *outBuffer, uint32_t offset,
+                           AstcExtendInfo &extendInfo);
+
 private:
-    DISALLOW_COPY_AND_MOVE(AstcCodec);
-    OutputDataStream* astcOutput_ = nullptr;
-    PlEncodeOptions astcOpts_;
-    Media::PixelMap* astcPixelMap_ = nullptr;
+  DISALLOW_COPY_AND_MOVE(AstcCodec);
+  OutputDataStream *astcOutput_ = nullptr;
+  PlEncodeOptions astcOpts_;
+  Media::PixelMap *astcPixelMap_ = nullptr;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

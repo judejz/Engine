@@ -18,50 +18,44 @@
 #include "napi/native_api.h"
 #include "napi/native_common.h"
 
-enum TestEnum {
-    ONE = 1,
-    TWO,
-    THREE,
-    FOUR
-};
+enum TestEnum { ONE = 1, TWO, THREE, FOUR };
 
 /*
  * Constructor
  */
-static napi_value NumberConstructor(napi_env env, napi_callback_info info)
-{
-    napi_value thisArg = nullptr;
-    void* data = nullptr;
-    napi_get_cb_info(env, info, nullptr, nullptr, &thisArg, &data);
-    // Do nothing
-    return thisArg;
+static napi_value NumberConstructor(napi_env env, napi_callback_info info) {
+  napi_value thisArg = nullptr;
+  void *data = nullptr;
+  napi_get_cb_info(env, info, nullptr, nullptr, &thisArg, &data);
+  // Do nothing
+  return thisArg;
 }
 
-static napi_value Export(napi_env env, napi_value exports)
-{
-    napi_value one = nullptr;
-    napi_value two = nullptr;
-    napi_value three = nullptr;
-    napi_value four = nullptr;
+static napi_value Export(napi_env env, napi_value exports) {
+  napi_value one = nullptr;
+  napi_value two = nullptr;
+  napi_value three = nullptr;
+  napi_value four = nullptr;
 
-    napi_create_int32(env, TestEnum::ONE, &one);
-    napi_create_int32(env, TestEnum::TWO, &two);
-    napi_create_int32(env, TestEnum::THREE, &three);
-    napi_create_int32(env, TestEnum::FOUR, &four);
+  napi_create_int32(env, TestEnum::ONE, &one);
+  napi_create_int32(env, TestEnum::TWO, &two);
+  napi_create_int32(env, TestEnum::THREE, &three);
+  napi_create_int32(env, TestEnum::FOUR, &four);
 
-    napi_property_descriptor descriptors[] = {
-        DECLARE_NAPI_STATIC_PROPERTY("ONE", one),
-        DECLARE_NAPI_STATIC_PROPERTY("TWO", two),
-        DECLARE_NAPI_STATIC_PROPERTY("THREE", three),
-        DECLARE_NAPI_STATIC_PROPERTY("FOUR", four),
-    };
+  napi_property_descriptor descriptors[] = {
+      DECLARE_NAPI_STATIC_PROPERTY("ONE", one),
+      DECLARE_NAPI_STATIC_PROPERTY("TWO", two),
+      DECLARE_NAPI_STATIC_PROPERTY("THREE", three),
+      DECLARE_NAPI_STATIC_PROPERTY("FOUR", four),
+  };
 
-    napi_value result = nullptr;
-    napi_define_class(env, "Number", NAPI_AUTO_LENGTH, NumberConstructor, nullptr,
-        sizeof(descriptors) / sizeof(*descriptors), descriptors, &result);
+  napi_value result = nullptr;
+  napi_define_class(env, "Number", NAPI_AUTO_LENGTH, NumberConstructor, nullptr,
+                    sizeof(descriptors) / sizeof(*descriptors), descriptors,
+                    &result);
 
-    napi_set_named_property(env, exports, "Number", result);
-    return exports;
+  napi_set_named_property(env, exports, "Number", result);
+  return exports;
 }
 
 static napi_module numberModule = {
@@ -70,11 +64,10 @@ static napi_module numberModule = {
     .nm_filename = nullptr,
     .nm_register_func = Export,
     .nm_modname = "number",
-    .nm_priv = ((void*)0),
-    .reserved = { 0 },
+    .nm_priv = ((void *)0),
+    .reserved = {0},
 };
 
-extern "C" __attribute__((constructor)) void NumberRegister()
-{
-    napi_module_register(&numberModule);
+extern "C" __attribute__((constructor)) void NumberRegister() {
+  napi_module_register(&numberModule);
 }

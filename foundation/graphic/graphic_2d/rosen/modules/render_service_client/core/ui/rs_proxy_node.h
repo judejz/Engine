@@ -24,51 +24,45 @@ namespace OHOS {
 namespace Rosen {
 class RSC_EXPORT RSProxyNode : public RSNode {
 public:
-    using WeakPtr = std::weak_ptr<RSProxyNode>;
-    using SharedPtr = std::shared_ptr<RSProxyNode>;
-    static inline constexpr RSUINodeType Type = RSUINodeType::PROXY_NODE;
-    RSUINodeType GetType() const override
-    {
-        return Type;
-    }
+  using WeakPtr = std::weak_ptr<RSProxyNode>;
+  using SharedPtr = std::shared_ptr<RSProxyNode>;
+  static inline constexpr RSUINodeType Type = RSUINodeType::PROXY_NODE;
+  RSUINodeType GetType() const override { return Type; }
 
-    static SharedPtr Create(NodeId targetNodeId, std::string name = "ProxyNode");
-    ~RSProxyNode() override;
+  static SharedPtr Create(NodeId targetNodeId, std::string name = "ProxyNode");
+  ~RSProxyNode() override;
 
-    void ResetContextVariableCache() const;
+  void ResetContextVariableCache() const;
 
-    const std::string& GetName() const
-    {
-        return name_;
-    }
+  const std::string &GetName() const { return name_; }
 
-    void AddChild(std::shared_ptr<RSBaseNode> child, int index) override;
-    void RemoveChild(std::shared_ptr<RSBaseNode> child) override;
-    void ClearChildren() override;
+  void AddChild(std::shared_ptr<RSBaseNode> child, int index) override;
+  void RemoveChild(std::shared_ptr<RSBaseNode> child) override;
+  void ClearChildren() override;
 
-    void SetBounds(const Vector4f& bounds) override {}
-    void SetBounds(float positionX, float positionY, float width, float height) override {}
-    void SetBoundsWidth(float width) override {}
-    void SetBoundsHeight(float height) override {}
+  void SetBounds(const Vector4f &bounds) override {}
+  void SetBounds(float positionX, float positionY, float width,
+                 float height) override {}
+  void SetBoundsWidth(float width) override {}
+  void SetBoundsHeight(float height) override {}
 
-    void SetFrame(const Vector4f& frame) override {}
-    void SetFrame(float positionX, float positionY, float width, float height) override {}
-    void SetFramePositionX(float positionX) override {}
-    void SetFramePositionY(float positionY) override {}
+  void SetFrame(const Vector4f &frame) override {}
+  void SetFrame(float positionX, float positionY, float width,
+                float height) override {}
+  void SetFramePositionX(float positionX) override {}
+  void SetFramePositionY(float positionY) override {}
 
 protected:
-    explicit RSProxyNode(NodeId targetNodeId, std::string name);
+  explicit RSProxyNode(NodeId targetNodeId, std::string name);
 
-    // when add/remove/update child, construct command using proxy node id, not target node id
-    NodeId GetHierarchyCommandNodeId() const override
-    {
-        return proxyNodeId_;
-    }
+  // when add/remove/update child, construct command using proxy node id, not
+  // target node id
+  NodeId GetHierarchyCommandNodeId() const override { return proxyNodeId_; }
 
 private:
-    void CreateProxyRenderNode();
-    NodeId proxyNodeId_;
-    std::string name_;
+  void CreateProxyRenderNode();
+  NodeId proxyNodeId_;
+  std::string name_;
 };
 } // namespace Rosen
 } // namespace OHOS

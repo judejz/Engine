@@ -22,137 +22,146 @@ static constexpr uint32_t MAX_NET_BEARTYPE_NUM = 7;
 
 namespace OHOS {
 namespace NetManagerStandard {
-NetSupplierCallbackStub::NetSupplierCallbackStub()
-{
-    memberFuncMap_[static_cast<uint32_t>(SupplierInterfaceCode::NET_SUPPLIER_REQUEST_NETWORK)] =
-        &NetSupplierCallbackStub::OnRequestNetwork;
-    memberFuncMap_[static_cast<uint32_t>(SupplierInterfaceCode::NET_SUPPLIER_RELEASE_NETWORK)] =
-        &NetSupplierCallbackStub::OnReleaseNetwork;
+NetSupplierCallbackStub::NetSupplierCallbackStub() {
+  memberFuncMap_[static_cast<uint32_t>(
+      SupplierInterfaceCode::NET_SUPPLIER_REQUEST_NETWORK)] =
+      &NetSupplierCallbackStub::OnRequestNetwork;
+  memberFuncMap_[static_cast<uint32_t>(
+      SupplierInterfaceCode::NET_SUPPLIER_RELEASE_NETWORK)] =
+      &NetSupplierCallbackStub::OnReleaseNetwork;
 }
 
 NetSupplierCallbackStub::~NetSupplierCallbackStub() {}
 
-void NetSupplierCallbackStub::RegisterSupplierCallbackImpl(const sptr<NetSupplierCallbackBase> &callback)
-{
-    callback_ = callback;
+void NetSupplierCallbackStub::RegisterSupplierCallbackImpl(
+    const sptr<NetSupplierCallbackBase> &callback) {
+  callback_ = callback;
 }
 
-int32_t NetSupplierCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-                                                 MessageOption &option)
-{
-    NETMGR_LOG_D("Net supplier callback stub call start, code:[%{public}d]", code);
-    std::u16string myDescripter = NetSupplierCallbackStub::GetDescriptor();
-    std::u16string remoteDescripter = data.ReadInterfaceToken();
-    if (myDescripter != remoteDescripter) {
-        NETMGR_LOG_I("Descriptor checked failed");
-        return NETMANAGER_ERR_DESCRIPTOR_MISMATCH;
-    }
+int32_t NetSupplierCallbackStub::OnRemoteRequest(uint32_t code,
+                                                 MessageParcel &data,
+                                                 MessageParcel &reply,
+                                                 MessageOption &option) {
+  NETMGR_LOG_D("Net supplier callback stub call start, code:[%{public}d]",
+               code);
+  std::u16string myDescripter = NetSupplierCallbackStub::GetDescriptor();
+  std::u16string remoteDescripter = data.ReadInterfaceToken();
+  if (myDescripter != remoteDescripter) {
+    NETMGR_LOG_I("Descriptor checked failed");
+    return NETMANAGER_ERR_DESCRIPTOR_MISMATCH;
+  }
 
-    auto itFunc = memberFuncMap_.find(code);
-    if (itFunc != memberFuncMap_.end()) {
-        auto requestFunc = itFunc->second;
-        if (requestFunc != nullptr) {
-            return (this->*requestFunc)(data, reply);
-        }
+  auto itFunc = memberFuncMap_.find(code);
+  if (itFunc != memberFuncMap_.end()) {
+    auto requestFunc = itFunc->second;
+    if (requestFunc != nullptr) {
+      return (this->*requestFunc)(data, reply);
     }
+  }
 
-    NETMGR_LOG_I("Stub default case, need check");
-    return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
+  NETMGR_LOG_I("Stub default case, need check");
+  return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t NetSupplierCallbackStub::OnRequestNetwork(MessageParcel &data, MessageParcel &reply)
-{
-    std::string ident;
-    std::set<NetCap> netCaps;
+int32_t NetSupplierCallbackStub::OnRequestNetwork(MessageParcel &data,
+                                                  MessageParcel &reply) {
+  std::string ident;
+  std::set<NetCap> netCaps;
 
-    data.ReadString(ident);
-    uint32_t size = 0;
-    uint32_t value = 0;
-    data.ReadUint32(size);
-    if (size > MAX_NET_CAP_NUM) {
-        NETMGR_LOG_E("Net cap size is too large");
-        return NETMANAGER_ERR_INVALID_PARAMETER;
+  data.ReadString(ident);
+  uint32_t size = 0;
+  uint32_t value = 0;
+  data.ReadUint32(size);
+  if (size > MAX_NET_CAP_NUM) {
+    NETMGR_LOG_E("Net cap size is too large");
+    return NETMANAGER_ERR_INVALID_PARAMETER;
+  }
+  for (uint32_t i = 0; i < size; i++) {
+    data.ReadUint32(value);
+    if (value < NET_CAPABILITY_END) {
+      netCaps.insert(static_cast<NetCap>(value));
     }
-    for (uint32_t i = 0; i < size; i++) {
-        data.ReadUint32(value);
-        if (value < NET_CAPABILITY_END) {
-            netCaps.insert(static_cast<NetCap>(value));
-        }
+  }
+  int32_t registerType = 0;
+  data.ReadInt32(registerType);
+  std::set<NetBearType> netBearTypes;
+  uint32_t bearTypeSize = 0;
+  data.ReadUint32(bearTypeSize);
+  if (bearTypeSize > MAX_NET_BEARTYPE_NUM) {
+    NETMGR_LOG_E("Net beartype size is too large");
+    return NETMANAGER_ERR_INVALID_PARAMETER;
+  }
+  for (uint32_t i = 0; i < bearTypeSize; i++) {
+    data.ReadUint32(value);
+    if (value <= BEARER_DEFAULT) {
+      netBearTypes.insert(static_cast<NetBearType>(value));
     }
-    int32_t registerType = 0;
-    data.ReadInt32(registerType);
-    std::set<NetBearType> netBearTypes;
-    uint32_t bearTypeSize = 0;
-    data.ReadUint32(bearTypeSize);
-    if (bearTypeSize > MAX_NET_BEARTYPE_NUM) {
-        NETMGR_LOG_E("Net beartype size is too large");
-        return NETMANAGER_ERR_INVALID_PARAMETER;
-    }
-    for (uint32_t i = 0; i < bearTypeSize; i++) {
-        data.ReadUint32(value);
-        if (value <= BEARER_DEFAULT) {
-            netBearTypes.insert(static_cast<NetBearType>(value));
-        }
-    }
-    uint32_t uid = 0;
-    data.ReadUint32(uid);
-    uint32_t requestId = 0;
-    data.ReadUint32(requestId);
-    std::string requestIdent;
-    data.ReadString(requestIdent);
-    NetRequest netRequest(registerType, netBearTypes, uid, requestId, requestIdent);
-    RequestNetwork(ident, netCaps, netRequest);
+  }
+  uint32_t uid = 0;
+  data.ReadUint32(uid);
+  uint32_t requestId = 0;
+  data.ReadUint32(requestId);
+  std::string requestIdent;
+  data.ReadString(requestIdent);
+  NetRequest netRequest(registerType, netBearTypes, uid, requestId,
+                        requestIdent);
+  RequestNetwork(ident, netCaps, netRequest);
 
-    reply.WriteInt32(0);
-    return NETMANAGER_SUCCESS;
+  reply.WriteInt32(0);
+  return NETMANAGER_SUCCESS;
 }
 
-int32_t NetSupplierCallbackStub::OnReleaseNetwork(MessageParcel &data, MessageParcel &reply)
-{
-    std::string ident;
-    std::set<NetCap> netCaps;
+int32_t NetSupplierCallbackStub::OnReleaseNetwork(MessageParcel &data,
+                                                  MessageParcel &reply) {
+  std::string ident;
+  std::set<NetCap> netCaps;
 
-    data.ReadString(ident);
-    uint32_t size = 0;
-    uint32_t value = 0;
-    data.ReadUint32(size);
-    size = (size > MAX_NET_CAP_NUM) ? MAX_NET_CAP_NUM : size;
-    for (uint32_t i = 0; i < size; i++) {
-        data.ReadUint32(value);
-        if (value < NET_CAPABILITY_END) {
-            netCaps.insert(static_cast<NetCap>(value));
-        }
+  data.ReadString(ident);
+  uint32_t size = 0;
+  uint32_t value = 0;
+  data.ReadUint32(size);
+  size = (size > MAX_NET_CAP_NUM) ? MAX_NET_CAP_NUM : size;
+  for (uint32_t i = 0; i < size; i++) {
+    data.ReadUint32(value);
+    if (value < NET_CAPABILITY_END) {
+      netCaps.insert(static_cast<NetCap>(value));
     }
+  }
 
-    ReleaseNetwork(ident, netCaps);
+  ReleaseNetwork(ident, netCaps);
 
-    reply.WriteInt32(0);
-    return NETMANAGER_SUCCESS;
+  reply.WriteInt32(0);
+  return NETMANAGER_SUCCESS;
 }
 
-int32_t NetSupplierCallbackStub::RequestNetwork(const std::string &ident, const std::set<NetCap> &netCaps,
-    const NetRequest &netrequest)
-{
-    if (callback_ != nullptr) {
-        auto startTime = std::chrono::steady_clock::now();
-        callback_->RequestNetwork(ident, netCaps, netrequest);
-        auto endTime = std::chrono::steady_clock::now();
-        auto durationNs = std::chrono::duration_cast<std::chrono::nanoseconds>(endTime - startTime);
-        NETMGR_LOG_I("RequestNetwork[%{public}s], cost=%{public}lld", ident.c_str(), durationNs.count());
-    }
-    return 0;
+int32_t NetSupplierCallbackStub::RequestNetwork(const std::string &ident,
+                                                const std::set<NetCap> &netCaps,
+                                                const NetRequest &netrequest) {
+  if (callback_ != nullptr) {
+    auto startTime = std::chrono::steady_clock::now();
+    callback_->RequestNetwork(ident, netCaps, netrequest);
+    auto endTime = std::chrono::steady_clock::now();
+    auto durationNs = std::chrono::duration_cast<std::chrono::nanoseconds>(
+        endTime - startTime);
+    NETMGR_LOG_I("RequestNetwork[%{public}s], cost=%{public}lld", ident.c_str(),
+                 durationNs.count());
+  }
+  return 0;
 }
 
-int32_t NetSupplierCallbackStub::ReleaseNetwork(const std::string &ident, const std::set<NetCap> &netCaps)
-{
-    if (callback_ != nullptr) {
-        auto startTime = std::chrono::steady_clock::now();
-        callback_->ReleaseNetwork(ident, netCaps);
-        auto endTime = std::chrono::steady_clock::now();
-        auto durationNs = std::chrono::duration_cast<std::chrono::nanoseconds>(endTime - startTime);
-        NETMGR_LOG_I("ReleaseNetwork[%{public}s], cost=%{public}lld", ident.c_str(), durationNs.count());
-    }
-    return 0;
+int32_t
+NetSupplierCallbackStub::ReleaseNetwork(const std::string &ident,
+                                        const std::set<NetCap> &netCaps) {
+  if (callback_ != nullptr) {
+    auto startTime = std::chrono::steady_clock::now();
+    callback_->ReleaseNetwork(ident, netCaps);
+    auto endTime = std::chrono::steady_clock::now();
+    auto durationNs = std::chrono::duration_cast<std::chrono::nanoseconds>(
+        endTime - startTime);
+    NETMGR_LOG_I("ReleaseNetwork[%{public}s], cost=%{public}lld", ident.c_str(),
+                 durationNs.count());
+  }
+  return 0;
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

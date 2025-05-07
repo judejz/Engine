@@ -27,25 +27,25 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT CounterModel {
 public:
-    static CounterModel* GetInstance();
-    virtual ~CounterModel() = default;
+  static CounterModel *GetInstance();
+  virtual ~CounterModel() = default;
 
-    using CounterEventFunc = std::function<void()>;
+  using CounterEventFunc = std::function<void()>;
 
-    virtual void Create() = 0;
-    virtual void SetOnInc(CounterEventFunc&& onInc) = 0;
-    virtual void SetOnDec(CounterEventFunc&& onDec) = 0;
-    virtual void SetHeight(const Dimension& value) = 0;
-    virtual void SetWidth(const Dimension& value) = 0;
-    virtual void SetControlWidth(const Dimension& value) = 0;
-    virtual void SetStateChange(bool value) = 0;
-    virtual void SetBackgroundColor(const Color& value) = 0;
-    virtual void SetEnableDec(bool enableDec) = 0;
-    virtual void SetEnableInc(bool enableInc) = 0;
+  virtual void Create() = 0;
+  virtual void SetOnInc(CounterEventFunc &&onInc) = 0;
+  virtual void SetOnDec(CounterEventFunc &&onDec) = 0;
+  virtual void SetHeight(const Dimension &value) = 0;
+  virtual void SetWidth(const Dimension &value) = 0;
+  virtual void SetControlWidth(const Dimension &value) = 0;
+  virtual void SetStateChange(bool value) = 0;
+  virtual void SetBackgroundColor(const Color &value) = 0;
+  virtual void SetEnableDec(bool enableDec) = 0;
+  virtual void SetEnableInc(bool enableInc) = 0;
 
 private:
-    static std::unique_ptr<CounterModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<CounterModel> instance_;
+  static std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace

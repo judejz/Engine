@@ -27,39 +27,48 @@ class ImageAnalyzerAdapter;
 
 namespace OHOS::Ace {
 class ImageAnalyzerManager : public AceType {
-    DECLARE_ACE_TYPE(ImageAnalyzerManager, AceType);
+  DECLARE_ACE_TYPE(ImageAnalyzerManager, AceType);
+
 public:
-    ImageAnalyzerManager(const RefPtr<NG::FrameNode>& frameNode, ImageAnalyzerHolder holder);
-    ~ImageAnalyzerManager() = default;
-    
-    bool IsSupportImageAnalyzerFeature();
-    void CreateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset = { 0.0f, 0.0f });
-    void UpdateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset = { 0.0f, 0.0f });
-    void UpdateAnalyzerOverlayLayout();
-    void UpdateAnalyzerUIConfig(const RefPtr<NG::GeometryNode>& geometryNode, const PixelMapInfo& info = {});
-    void DestroyAnalyzerOverlay();
-    void ReleaseImageAnalyzer();
-    void SetImageAnalyzerConfig(void* config);
-    void SetImageAnalyzerCallback(OnAnalyzedCallback& callback);
-    void SetImageAIOptions(void* options);
-    bool IsOverlayCreated();
-    void UpdatePressOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, int offsetX, int offsetY, int rectWidth,
-        int rectHeight, int pointX, int pointY, OnTextSelectedCallback callback);
-    void UpdateOverlayTouchInfo(int touchPointX, int touchPointY, TouchType touchType);
-    void UpdateOverlayStatus(bool status, int offsetX, int offsetY, int rectWidth, int rectHeight);
-    void UpdateAIButtonConfig(AIButtonConfig config);
-    void UpdateOverlayActiveStatus(bool status);
+  ImageAnalyzerManager(const RefPtr<NG::FrameNode> &frameNode,
+                       ImageAnalyzerHolder holder);
+  ~ImageAnalyzerManager() = default;
+
+  bool IsSupportImageAnalyzerFeature();
+  void CreateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMap> &pixelMap,
+                             const NG::OffsetF &offset = {0.0f, 0.0f});
+  void UpdateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMap> &pixelMap,
+                             const NG::OffsetF &offset = {0.0f, 0.0f});
+  void UpdateAnalyzerOverlayLayout();
+  void UpdateAnalyzerUIConfig(const RefPtr<NG::GeometryNode> &geometryNode,
+                              const PixelMapInfo &info = {});
+  void DestroyAnalyzerOverlay();
+  void ReleaseImageAnalyzer();
+  void SetImageAnalyzerConfig(void *config);
+  void SetImageAnalyzerCallback(OnAnalyzedCallback &callback);
+  void SetImageAIOptions(void *options);
+  bool IsOverlayCreated();
+  void UpdatePressOverlay(const RefPtr<OHOS::Ace::PixelMap> &pixelMap,
+                          int offsetX, int offsetY, int rectWidth,
+                          int rectHeight, int pointX, int pointY,
+                          OnTextSelectedCallback callback);
+  void UpdateOverlayTouchInfo(int touchPointX, int touchPointY,
+                              TouchType touchType);
+  void UpdateOverlayStatus(bool status, int offsetX, int offsetY, int rectWidth,
+                           int rectHeight);
+  void UpdateAIButtonConfig(AIButtonConfig config);
+  void UpdateOverlayActiveStatus(bool status);
 
 private:
-    bool UpdateVideoConfig(const PixelMapInfo& info);
+  bool UpdateVideoConfig(const PixelMapInfo &info);
 
-    WeakPtr<NG::FrameNode> frameNode_;
-    ImageAnalyzerHolder holder_;
-    ImageAnalyzerInnerConfig analyzerUIConfig_;
-    std::shared_ptr<ImageAnalyzerAdapter> imageAnalyzerAdapter_;
-    void* overlayData_ = nullptr;
+  WeakPtr<NG::FrameNode> frameNode_;
+  ImageAnalyzerHolder holder_;
+  ImageAnalyzerInnerConfig analyzerUIConfig_;
+  std::shared_ptr<ImageAnalyzerAdapter> imageAnalyzerAdapter_;
+  void *overlayData_ = nullptr;
 
-    bool isAnalyzerOverlayBuild_ = false;
+  bool isAnalyzerOverlayBuild_ = false;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_IMAGE_ANALYZER_MANAGER_H

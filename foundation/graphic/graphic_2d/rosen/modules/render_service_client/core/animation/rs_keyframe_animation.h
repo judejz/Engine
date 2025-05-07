@@ -33,38 +33,47 @@ class RSRenderKeyframeAnimation;
 
 class RSC_EXPORT RSKeyframeAnimation : public RSPropertyAnimation {
 public:
-    RSKeyframeAnimation(std::shared_ptr<RSPropertyBase> property);
-    virtual ~RSKeyframeAnimation() = default;
+  RSKeyframeAnimation(std::shared_ptr<RSPropertyBase> property);
+  virtual ~RSKeyframeAnimation() = default;
 
-    void AddKeyFrame(float fraction, const std::shared_ptr<RSPropertyBase>& value,
-        const RSAnimationTimingCurve& timingCurve);
+  void AddKeyFrame(float fraction, const std::shared_ptr<RSPropertyBase> &value,
+                   const RSAnimationTimingCurve &timingCurve);
 
-    void AddKeyFrames(const
-        std::vector<std::tuple<float, std::shared_ptr<RSPropertyBase>, RSAnimationTimingCurve>>& keyframes);
+  void AddKeyFrames(
+      const std::vector<std::tuple<float, std::shared_ptr<RSPropertyBase>,
+                                   RSAnimationTimingCurve>> &keyframes);
 
-    void AddKeyFrame(int startDuration, int endDuration, const std::shared_ptr<RSPropertyBase>& value,
-        const RSAnimationTimingCurve& timingCurve);
+  void AddKeyFrame(int startDuration, int endDuration,
+                   const std::shared_ptr<RSPropertyBase> &value,
+                   const RSAnimationTimingCurve &timingCurve);
 
-    void SetDurationKeyframe(bool isDuration);
+  void SetDurationKeyframe(bool isDuration);
 
-    bool IsSupportInteractiveAnimator() override { return false; }
+  bool IsSupportInteractiveAnimator() override { return false; }
+
 protected:
-    void OnStart() override;
+  void OnStart() override;
 
-    void InitInterpolationValue() override;
+  void InitInterpolationValue() override;
 
 private:
-    void StartRenderAnimation(const std::shared_ptr<RSRenderKeyframeAnimation>& animation);
+  void StartRenderAnimation(
+      const std::shared_ptr<RSRenderKeyframeAnimation> &animation);
 
-    void StartUIAnimation(const std::shared_ptr<RSRenderKeyframeAnimation>& animation);
+  void
+  StartUIAnimation(const std::shared_ptr<RSRenderKeyframeAnimation> &animation);
 
-    std::vector<std::tuple<float, std::shared_ptr<RSPropertyBase>, RSAnimationTimingCurve>> keyframes_;
+  std::vector<std::tuple<float, std::shared_ptr<RSPropertyBase>,
+                         RSAnimationTimingCurve>>
+      keyframes_;
 
-    std::vector<std::tuple<int, int, std::shared_ptr<RSPropertyBase>, RSAnimationTimingCurve>> durationKeyframes_;
+  std::vector<std::tuple<int, int, std::shared_ptr<RSPropertyBase>,
+                         RSAnimationTimingCurve>>
+      durationKeyframes_;
 
-    bool isDurationKeyframe_ { false };
+  bool isDurationKeyframe_{false};
 
-    friend class RSImplicitKeyframeAnimationParam;
+  friend class RSImplicitKeyframeAnimationParam;
 };
 } // namespace Rosen
 } // namespace OHOS

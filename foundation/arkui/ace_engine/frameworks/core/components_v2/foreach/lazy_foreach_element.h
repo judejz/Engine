@@ -24,20 +24,20 @@
 namespace OHOS::Ace::V2 {
 
 class LazyForEachElement : public V1::ForEachElement {
-    DECLARE_ACE_TYPE(V2::LazyForEachElement, V1::ForEachElement);
+  DECLARE_ACE_TYPE(V2::LazyForEachElement, V1::ForEachElement);
 
 public:
-    explicit LazyForEachElement(const std::string& id) : V1::ForEachElement(id) {}
-    ~LazyForEachElement() override = default;
+  explicit LazyForEachElement(const std::string &id) : V1::ForEachElement(id) {}
+  ~LazyForEachElement() override = default;
 
-    bool CanUpdate(const RefPtr<Component>& newComponent) override;
-    void Update() override;
-    void SetNewComponent(const RefPtr<Component>& newComponent) override;
+  bool CanUpdate(const RefPtr<Component> &newComponent) override;
+  void Update() override;
+  void SetNewComponent(const RefPtr<Component> &newComponent) override;
 
 private:
-    RefPtr<LazyForEachComponent> lazyForEachComponent_;
+  RefPtr<LazyForEachComponent> lazyForEachComponent_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(LazyForEachElement);
+  ACE_DISALLOW_COPY_AND_MOVE(LazyForEachElement);
 };
 
 } // namespace OHOS::Ace::V2

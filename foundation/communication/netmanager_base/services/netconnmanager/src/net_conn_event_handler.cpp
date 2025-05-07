@@ -17,29 +17,29 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-NetConnEventHandler::NetConnEventHandler(const std::shared_ptr<AppExecFwk::EventRunner> &runner)
-    : AppExecFwk::EventHandler(runner)
-{
+NetConnEventHandler::NetConnEventHandler(
+    const std::shared_ptr<AppExecFwk::EventRunner> &runner)
+    : AppExecFwk::EventHandler(runner) {}
+
+bool NetConnEventHandler::PostAsyncTask(const Callback &callback,
+                                        int64_t delayTime) {
+  return AppExecFwk::EventHandler::PostTask(callback, delayTime,
+                                            Priority::HIGH);
 }
 
-bool NetConnEventHandler::PostAsyncTask(const Callback &callback, int64_t delayTime)
-{
-    return AppExecFwk::EventHandler::PostTask(callback, delayTime, Priority::HIGH);
+bool NetConnEventHandler::PostAsyncTask(const Callback &callback,
+                                        const std::string &taskName,
+                                        int64_t delayTime) {
+  return AppExecFwk::EventHandler::PostTask(callback, taskName, delayTime,
+                                            Priority::HIGH);
 }
 
-bool NetConnEventHandler::PostAsyncTask(const Callback &callback, const std::string& taskName, int64_t delayTime)
-{
-    return AppExecFwk::EventHandler::PostTask(callback, taskName, delayTime, Priority::HIGH);
+bool NetConnEventHandler::PostSyncTask(const Callback &callback) {
+  return AppExecFwk::EventHandler::PostSyncTask(callback, Priority::HIGH);
 }
 
-bool NetConnEventHandler::PostSyncTask(const Callback &callback)
-{
-    return AppExecFwk::EventHandler::PostSyncTask(callback, Priority::HIGH);
-}
-
-void NetConnEventHandler::RemoveAsyncTask(const std::string &name)
-{
-    AppExecFwk::EventHandler::RemoveTask(name);
+void NetConnEventHandler::RemoveAsyncTask(const std::string &name) {
+  AppExecFwk::EventHandler::RemoveTask(name);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

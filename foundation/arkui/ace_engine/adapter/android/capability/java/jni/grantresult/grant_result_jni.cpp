@@ -25,50 +25,51 @@ namespace {
 const char CLASS_NAME[] = "ohos/ace/adapter/capability/grantresult/GrantResult";
 
 static const JNINativeMethod METHODS[] = {
-    { "onRequestPremissionCallback", "([Ljava/lang/String;[I)V",
-        reinterpret_cast<void*>(GrantResultJni::OnRequestPremissionCallback) },
+    {"onRequestPremissionCallback", "([Ljava/lang/String;[I)V",
+     reinterpret_cast<void *>(GrantResultJni::OnRequestPremissionCallback)},
 };
 } // namespace
-bool GrantResultJni::Register(std::shared_ptr<JNIEnv> env)
-{
-    if (!env) {
-        LOGE("Clipborad JNI: null env");
-        return false;
-    }
-    jclass cls = env->FindClass(CLASS_NAME);
-    if (cls == nullptr) {
-        LOGE("GrantResultJni JNI: class not found");
-        return false;
-    }
+bool GrantResultJni::Register(std::shared_ptr<JNIEnv> env) {
+  if (!env) {
+    LOGE("Clipborad JNI: null env");
+    return false;
+  }
+  jclass cls = env->FindClass(CLASS_NAME);
+  if (cls == nullptr) {
+    LOGE("GrantResultJni JNI: class not found");
+    return false;
+  }
 
-    bool ret = env->RegisterNatives(cls, METHODS, sizeof(METHODS) / sizeof(METHODS[0])) == 0;
-    env->DeleteLocalRef(cls);
-    if (!ret) {
-        LOGE("GrantResultJni JNI: register failed");
-        return false;
-    }
-    return true;
+  bool ret = env->RegisterNatives(cls, METHODS,
+                                  sizeof(METHODS) / sizeof(METHODS[0])) == 0;
+  env->DeleteLocalRef(cls);
+  if (!ret) {
+    LOGE("GrantResultJni JNI: register failed");
+    return false;
+  }
+  return true;
 }
 
-void GrantResultJni::OnRequestPremissionCallback(JNIEnv* env, jobject obj, jobjectArray stringArray, jintArray intArray)
-{
-    jsize arrayLength = env->GetArrayLength(stringArray);
-    std::vector<std::string> stringVector;
-    for (int i = 0; i < arrayLength; i++) {
-        jstring stringObject = (jstring)env->GetObjectArrayElement(stringArray, i);
-        const char* stringChars = env->GetStringUTFChars(stringObject, nullptr);
-        stringVector.push_back(stringChars);
-        env->ReleaseStringUTFChars(stringObject, stringChars);
-        env->DeleteLocalRef(stringObject);
-    }
+void GrantResultJni::OnRequestPremissionCallback(JNIEnv *env, jobject obj,
+                                                 jobjectArray stringArray,
+                                                 jintArray intArray) {
+  jsize arrayLength = env->GetArrayLength(stringArray);
+  std::vector<std::string> stringVector;
+  for (int i = 0; i < arrayLength; i++) {
+    jstring stringObject = (jstring)env->GetObjectArrayElement(stringArray, i);
+    const char *stringChars = env->GetStringUTFChars(stringObject, nullptr);
+    stringVector.push_back(stringChars);
+    env->ReleaseStringUTFChars(stringObject, stringChars);
+    env->DeleteLocalRef(stringObject);
+  }
 
-    jsize intArrayLength = env->GetArrayLength(intArray);
-    std::vector<int> intVector(intArrayLength);
-    jint* intArrayElements = env->GetIntArrayElements(intArray, nullptr);
-    for (int i = 0; i < intArrayLength; i++) {
-        intVector[i] = intArrayElements[i];
-    }
-    env->ReleaseIntArrayElements(intArray, intArrayElements, JNI_ABORT);
-    GrantResultManager::OnRequestPremissionCallback(stringVector, intVector);
+  jsize intArrayLength = env->GetArrayLength(intArray);
+  std::vector<int> intVector(intArrayLength);
+  jint *intArrayElements = env->GetIntArrayElements(intArray, nullptr);
+  for (int i = 0; i < intArrayLength; i++) {
+    intVector[i] = intArrayElements[i];
+  }
+  env->ReleaseIntArrayElements(intArray, intArrayElements, JNI_ABORT);
+  GrantResultManager::OnRequestPremissionCallback(stringVector, intVector);
 }
 } // namespace OHOS::Ace::Platform

@@ -20,7 +20,8 @@
  * @addtogroup Drawing
  * @{
  *
- * @brief Provides functions such as 2D graphics rendering, text drawing, and image display.
+ * @brief Provides functions such as 2D graphics rendering, text drawing, and
+ * image display.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  *
@@ -31,7 +32,8 @@
 /**
  * @file drawing_mask_filter.h
  *
- * @brief Declares functions related to the <b>maskFilter</b> object in the drawing module.
+ * @brief Declares functions related to the <b>maskFilter</b> object in the
+ * drawing module.
  *
  * @since 11
  * @version 1.0
@@ -50,22 +52,22 @@ extern "C" {
  * @version 1.0
  */
 typedef enum {
-    /**
-     * Fuzzy inside and outside.
-     */
-    NORMAL,
-    /**
-     * Solid inside, fuzzy outside.
-     */
-    SOLID,
-    /**
-     * Nothing inside, fuzzy outside.
-     */
-    OUTER,
-    /**
-     * Fuzzy inside, nothing outside.
-     */
-    INNER,
+  /**
+   * Fuzzy inside and outside.
+   */
+  NORMAL,
+  /**
+   * Solid inside, fuzzy outside.
+   */
+  SOLID,
+  /**
+   * Nothing inside, fuzzy outside.
+   */
+  OUTER,
+  /**
+   * Fuzzy inside, nothing outside.
+   */
+  INNER,
 } OH_Drawing_BlurType;
 
 /**
@@ -73,23 +75,30 @@ typedef enum {
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  * @param blurType Indicates the blur type.
- * @param sigma Indicates the standard deviation of the Gaussian blur to apply. Must be > 0.
- * @param respectCTM Indicates the blur's sigma is modified by the CTM, default is true.
- * @return Returns the pointer to the <b>OH_Drawing_MaskFilter</b> object created.
+ * @param sigma Indicates the standard deviation of the Gaussian blur to apply.
+ * Must be > 0.
+ * @param respectCTM Indicates the blur's sigma is modified by the CTM, default
+ * is true.
+ * @return Returns the pointer to the <b>OH_Drawing_MaskFilter</b> object
+ * created.
  * @since 11
  * @version 1.0
  */
-OH_Drawing_MaskFilter* OH_Drawing_MaskFilterCreateBlur(OH_Drawing_BlurType blurType, float sigma, bool respectCTM);
+OH_Drawing_MaskFilter *
+OH_Drawing_MaskFilterCreateBlur(OH_Drawing_BlurType blurType, float sigma,
+                                bool respectCTM);
 
 /**
- * @brief Destroys an <b>OH_Drawing_MaskFilter</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>OH_Drawing_MaskFilter</b> object and reclaims the
+ * memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_MaskFilter Indicates the pointer to an <b>OH_Drawing_MaskFilter</b> object.
+ * @param OH_Drawing_MaskFilter Indicates the pointer to an
+ * <b>OH_Drawing_MaskFilter</b> object.
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_MaskFilterDestroy(OH_Drawing_MaskFilter*);
+void OH_Drawing_MaskFilterDestroy(OH_Drawing_MaskFilter *);
 
 #ifdef __cplusplus
 }

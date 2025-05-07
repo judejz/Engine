@@ -19,31 +19,27 @@
 #include "frameworks/core/components_ng/pattern/navigation/navigation_route.h"
 
 class MockNavigationRoute : public OHOS::Ace::NG::NavigationRoute {
-    DECLARE_ACE_TYPE(MockNavigationRoute, OHOS::Ace::NG::NavigationRoute);
+  DECLARE_ACE_TYPE(MockNavigationRoute, OHOS::Ace::NG::NavigationRoute);
 
 public:
-    explicit MockNavigationRoute(const std::string& bundleName) {}
+  explicit MockNavigationRoute(const std::string &bundleName) {}
 
-    ~MockNavigationRoute() = default;
+  ~MockNavigationRoute() = default;
 
-    int32_t LoadPage(const std::string& name) override
-    {
-        if (std::find(names_.begin(), names_.end(), name) != names_.end()) {
-            return 0;
-        }
-        if (name == "error") {
-            return -1;
-        }
-        names_.push_back(name);
-        return 0;
+  int32_t LoadPage(const std::string &name) override {
+    if (std::find(names_.begin(), names_.end(), name) != names_.end()) {
+      return 0;
     }
-
-    std::vector<std::string> GetPageNames() const
-    {
-        return names_;
+    if (name == "error") {
+      return -1;
     }
+    names_.push_back(name);
+    return 0;
+  }
+
+  std::vector<std::string> GetPageNames() const { return names_; }
 
 private:
-    std::vector<std::string> names_;
+  std::vector<std::string> names_;
 };
 #endif

@@ -19,49 +19,43 @@
 #include "utils/rect.h"
 
 namespace OHOS::Ace::NG {
-const RefPtr<SvgDomBase>& SvgCanvasImage::GetSVGDom() const
-{
-    return svgDom_;
+const RefPtr<SvgDomBase> &SvgCanvasImage::GetSVGDom() const { return svgDom_; }
+
+void SvgCanvasImage::DrawToRSCanvas(RSCanvas &canvas, const RSRect &srcRect,
+                                    const RSRect & /* dstRect */,
+                                    const BorderRadiusArray &radiusXY) {
+  CHECK_NULL_VOID(svgDom_);
+  svgDom_->SetRadius(radiusXY);
+  svgDom_->DrawImage(canvas, GetPaintConfig().imageFit_,
+                     Size(srcRect.GetWidth(), srcRect.GetHeight()));
 }
 
-void SvgCanvasImage::DrawToRSCanvas(
-    RSCanvas& canvas, const RSRect& srcRect, const RSRect& /* dstRect */, const BorderRadiusArray& radiusXY)
-{
-    CHECK_NULL_VOID(svgDom_);
-    svgDom_->SetRadius(radiusXY);
-    svgDom_->DrawImage(canvas, GetPaintConfig().imageFit_, Size(srcRect.GetWidth(), srcRect.GetHeight()));
+void SvgCanvasImage::DrawRect(RSCanvas &canvas, const RSRect & /* srcRect */,
+                              const RSRect &dstRect) {
+  OffsetF offset(dstRect.GetLeft(), dstRect.GetTop());
+  SizeF contentSize(dstRect.GetWidth(), dstRect.GetHeight());
+  auto clipRect = RSRect(0, 0, dstRect.GetWidth(), dstRect.GetHeight());
+  canvas.Save();
+  canvas.Translate(dstRect.GetLeft(), dstRect.GetTop());
+  canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
+  DrawToRSCanvas(canvas, dstRect, dstRect, BorderRadiusArray());
+  canvas.Restore();
 }
 
-void SvgCanvasImage::DrawRect(RSCanvas& canvas, const RSRect& /* srcRect */, const RSRect& dstRect)
-{
-    OffsetF offset(dstRect.GetLeft(), dstRect.GetTop());
-    SizeF contentSize(dstRect.GetWidth(), dstRect.GetHeight());
-    auto clipRect = RSRect(0, 0, dstRect.GetWidth(), dstRect.GetHeight());
-    canvas.Save();
-    canvas.Translate(dstRect.GetLeft(), dstRect.GetTop());
-    canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
-    DrawToRSCanvas(canvas, dstRect, dstRect, BorderRadiusArray());
-    canvas.Restore();
+bool SvgCanvasImage::IsStatic() {
+  CHECK_NULL_RETURN(svgDom_, true);
+  return svgDom_->IsStatic();
 }
 
-bool SvgCanvasImage::IsStatic()
-{
-    CHECK_NULL_RETURN(svgDom_, true);
-    return svgDom_->IsStatic();
+void SvgCanvasImage::SetRedrawCallback(std::function<void()> &&callback) {
+  svgDom_->SetAnimationCallback(std::move(callback), WeakClaim(this));
 }
 
-void SvgCanvasImage::SetRedrawCallback(std::function<void()>&& callback)
-{
-    svgDom_->SetAnimationCallback(std::move(callback), WeakClaim(this));
+void SvgCanvasImage::SetOnFinishCallback(std::function<void()> &&callback) {
+  svgDom_->SetAnimationOnFinishCallback(callback);
 }
 
-void SvgCanvasImage::SetOnFinishCallback(std::function<void()>&& callback)
-{
-    svgDom_->SetAnimationOnFinishCallback(callback);
-}
-
-void SvgCanvasImage::ControlAnimation(bool play)
-{
-    svgDom_->ControlAnimation(play);
+void SvgCanvasImage::ControlAnimation(bool play) {
+  svgDom_->ControlAnimation(play);
 }
 } // namespace OHOS::Ace::NG

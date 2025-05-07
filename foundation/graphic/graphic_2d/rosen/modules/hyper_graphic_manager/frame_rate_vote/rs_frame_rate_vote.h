@@ -18,45 +18,47 @@
 
 #include <iconsumer_surface.h>
 
-#include "rs_video_frame_rate_vote.h"
 #include "ffrt.h"
 #include "hgm_frame_rate_manager.h"
+#include "rs_video_frame_rate_vote.h"
 #include "singleton.h"
 
 namespace OHOS {
 namespace Rosen {
 class RSFrameRateVote {
-    DECLARE_DELAYED_SINGLETON(RSFrameRateVote);
+  DECLARE_DELAYED_SINGLETON(RSFrameRateVote);
 
 public:
-    /**
-     * @brief vote frame rate by video rate
-     *
-     * @param surfaceNodeId the surfaceNode unique id
-     * @param sourceType the buffer queue type of the surfaceNode
-     * @param buffer the buffer queue
-     */
-    void VideoFrameRateVote(uint64_t surfaceNodeId, OHSurfaceSource sourceType, sptr<SurfaceBuffer>& buffer);
+  /**
+   * @brief vote frame rate by video rate
+   *
+   * @param surfaceNodeId the surfaceNode unique id
+   * @param sourceType the buffer queue type of the surfaceNode
+   * @param buffer the buffer queue
+   */
+  void VideoFrameRateVote(uint64_t surfaceNodeId, OHSurfaceSource sourceType,
+                          sptr<SurfaceBuffer> &buffer);
 
 private:
-    void ReleaseSurfaceMap(uint64_t surfaceNodeId);
-    void SurfaceVideoVote(uint64_t surfaceNodeId, uint32_t rate);
-    void VoteRate(pid_t pid, std::string eventName, uint32_t rate);
-    void CancelVoteRate(pid_t pid, std::string eventName);
-    void NotifyRefreshRateEvent(pid_t pid, EventInfo eventInfo);
+  void ReleaseSurfaceMap(uint64_t surfaceNodeId);
+  void SurfaceVideoVote(uint64_t surfaceNodeId, uint32_t rate);
+  void VoteRate(pid_t pid, std::string eventName, uint32_t rate);
+  void CancelVoteRate(pid_t pid, std::string eventName);
+  void NotifyRefreshRateEvent(pid_t pid, EventInfo eventInfo);
 
 private:
-    bool isSwitchOn_ {false};
-    pid_t lastVotedPid_ {DEFAULT_PID};
-    uint32_t lastVotedRate_ {OLED_NULL_HZ};
-    bool isVoted_ {false};
-    std::shared_ptr<HgmFrameRateManager> frameRateMgr_ {nullptr};
-    std::unordered_map<uint64_t, std::shared_ptr<RSVideoFrameRateVote>> surfaceVideoFrameRateVote_ {};
-    std::unordered_map<uint64_t, uint32_t> surfaceVideoRate_ {};
-    std::mutex mutex_;
-    std::shared_ptr<ffrt::queue> ffrtQueue_ {nullptr};
-    ffrt::mutex ffrtMutex_;
-    ffrt::task_handle taskHandler_ {nullptr};
+  bool isSwitchOn_{false};
+  pid_t lastVotedPid_{DEFAULT_PID};
+  uint32_t lastVotedRate_{OLED_NULL_HZ};
+  bool isVoted_{false};
+  std::shared_ptr<HgmFrameRateManager> frameRateMgr_{nullptr};
+  std::unordered_map<uint64_t, std::shared_ptr<RSVideoFrameRateVote>>
+      surfaceVideoFrameRateVote_{};
+  std::unordered_map<uint64_t, uint32_t> surfaceVideoRate_{};
+  std::mutex mutex_;
+  std::shared_ptr<ffrt::queue> ffrtQueue_{nullptr};
+  ffrt::mutex ffrtMutex_;
+  ffrt::task_handle taskHandler_{nullptr};
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -20,25 +20,24 @@
 using namespace OHOS::Rosen;
 using namespace std;
 
-int main()
-{
-    RSInterfaces& rsInterfaces = RSInterfaces::GetInstance();
-    auto screenId = rsInterfaces.GetDefaultScreenId();
-    if (screenId == INVALID_SCREEN_ID) {
-        cout << "Default Screen Id is INVALID_SCREEN_ID !" << std::endl;
-    }
-    std::cout << "ScreenID : " << screenId << endl;
+int main() {
+  RSInterfaces &rsInterfaces = RSInterfaces::GetInstance();
+  auto screenId = rsInterfaces.GetDefaultScreenId();
+  if (screenId == INVALID_SCREEN_ID) {
+    cout << "Default Screen Id is INVALID_SCREEN_ID !" << std::endl;
+  }
+  std::cout << "ScreenID : " << screenId << endl;
 
-    auto screenData = rsInterfaces.GetScreenData(screenId);
+  auto screenData = rsInterfaces.GetScreenData(screenId);
 
-    auto screenCapability = screenData.GetCapability();
+  auto screenCapability = screenData.GetCapability();
 
-    cout << "Name : " << screenCapability.GetName() << endl;
-    cout << "PhiWidth : " << screenCapability.GetPhyWidth() << endl;
-    cout << "PhiHeight : " << screenCapability.GetPhyHeight() << endl;
+  cout << "Name : " << screenCapability.GetName() << endl;
+  cout << "PhiWidth : " << screenCapability.GetPhyWidth() << endl;
+  cout << "PhiHeight : " << screenCapability.GetPhyHeight() << endl;
 
-    auto modeInfo = screenData.GetActivityModeInfo();
-    cout << "RefreshRate : " << modeInfo.GetScreenRefreshRate() << endl;
-    cout << "ScreenHeight : " << modeInfo.GetScreenHeight() << endl;
-    cout << "ScreenWidth : " << modeInfo.GetScreenWidth() << endl;
+  auto modeInfo = screenData.GetActivityModeInfo();
+  cout << "RefreshRate : " << modeInfo.GetScreenRefreshRate() << endl;
+  cout << "ScreenHeight : " << modeInfo.GetScreenHeight() << endl;
+  cout << "ScreenWidth : " << modeInfo.GetScreenWidth() << endl;
 }

@@ -21,47 +21,33 @@
 namespace OHOS::Ace {
 class RectF {
 public:
-    RectF() = default;
-    ~RectF() = default;
+  RectF() = default;
+  ~RectF() = default;
 
-    RectF(float x, float y, float width, float height)
-    {
-        SetRect(x, y, width, height);
-    }
+  RectF(float x, float y, float width, float height) {
+    SetRect(x, y, width, height);
+  }
 
-    void SetRect(float x, float y, float width, float height)
-    {
-        x_ = x;
-        y_ = y;
-        width_ = width;
-        height_ = height;
-    }
+  void SetRect(float x, float y, float width, float height) {
+    x_ = x;
+    y_ = y;
+    width_ = width;
+    height_ = height;
+  }
 
-    float GetX() const
-    {
-        return x_;
-    }
+  float GetX() const { return x_; }
 
-    float GetY() const
-    {
-        return y_;
-    }
+  float GetY() const { return y_; }
 
-    float Width() const
-    {
-        return width_;
-    }
+  float Width() const { return width_; }
 
-    float Height() const
-    {
-        return height_;
-    }
+  float Height() const { return height_; }
 
 private:
-    float x_ = 0.0f;
-    float y_ = 0.0f;
-    float width_ = 0.0f;
-    float height_ = 0.0f;
+  float x_ = 0.0f;
+  float y_ = 0.0f;
+  float width_ = 0.0f;
+  float height_ = 0.0f;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_ARKUI_RECT_H

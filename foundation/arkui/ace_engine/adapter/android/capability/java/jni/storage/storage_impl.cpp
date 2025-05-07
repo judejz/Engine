@@ -21,51 +21,50 @@ namespace OHOS::Ace::Platform {
 
 StorageImpl::StorageImpl() : Storage() {}
 
-void StorageImpl::SetString(const std::string& key, const std::string& value)
-{
-    if (taskExecutor_) {
-        taskExecutor_->PostSyncTask(
-            [key, value] { StorageJni::Set(key, value); }, TaskExecutor::TaskType::JS, "ArkUI-XStotageSetString");
-    }
+void StorageImpl::SetString(const std::string &key, const std::string &value) {
+  if (taskExecutor_) {
+    taskExecutor_->PostSyncTask([key, value] { StorageJni::Set(key, value); },
+                                TaskExecutor::TaskType::JS,
+                                "ArkUI-XStotageSetString");
+  }
 }
 
-std::string StorageImpl::GetString(const std::string& key)
-{
-    std::string result;
-    if (taskExecutor_) {
-        taskExecutor_->PostSyncTask(
-            [key, &result] { result = StorageJni::Get(key); }, TaskExecutor::TaskType::JS, "ArkUI-XStotageGetString");
-    }
-    return result;
+std::string StorageImpl::GetString(const std::string &key) {
+  std::string result;
+  if (taskExecutor_) {
+    taskExecutor_->PostSyncTask(
+        [key, &result] { result = StorageJni::Get(key); },
+        TaskExecutor::TaskType::JS, "ArkUI-XStotageGetString");
+  }
+  return result;
 }
 
-void StorageImpl::SetDouble(const std::string& key, const double value) {}
+void StorageImpl::SetDouble(const std::string &key, const double value) {}
 
-bool StorageImpl::GetDouble(const std::string& key, double& value)
-{
-    return false;
+bool StorageImpl::GetDouble(const std::string &key, double &value) {
+  return false;
 }
 
-void StorageImpl::SetBoolean(const std::string& key, const bool value) {}
+void StorageImpl::SetBoolean(const std::string &key, const bool value) {}
 
-bool StorageImpl::GetBoolean(const std::string& key, bool& value)
-{
-    return false;
+bool StorageImpl::GetBoolean(const std::string &key, bool &value) {
+  return false;
 }
 
-void StorageImpl::Clear()
-{
-    if (taskExecutor_) {
-        taskExecutor_->PostSyncTask([] { StorageJni::Clear(); }, TaskExecutor::TaskType::JS, "ArkUI-XStotageClear");
-    }
+void StorageImpl::Clear() {
+  if (taskExecutor_) {
+    taskExecutor_->PostSyncTask([] { StorageJni::Clear(); },
+                                TaskExecutor::TaskType::JS,
+                                "ArkUI-XStotageClear");
+  }
 }
 
-void StorageImpl::Delete(const std::string& key)
-{
-    if (taskExecutor_) {
-        taskExecutor_->PostSyncTask(
-            [key] { StorageJni::Delete(key); }, TaskExecutor::TaskType::JS, "ArkUI-XStotageDelete");
-    }
+void StorageImpl::Delete(const std::string &key) {
+  if (taskExecutor_) {
+    taskExecutor_->PostSyncTask([key] { StorageJni::Delete(key); },
+                                TaskExecutor::TaskType::JS,
+                                "ArkUI-XStotageDelete");
+  }
 }
 
 } // namespace OHOS::Ace::Platform

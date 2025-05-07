@@ -25,27 +25,21 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT NavDestinationLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(NavDestinationLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(NavDestinationLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    NavDestinationLayoutAlgorithm() = default;
-    ~NavDestinationLayoutAlgorithm() override = default;
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
-    ACE_DISALLOW_COPY_AND_MOVE(NavDestinationLayoutAlgorithm);
+  NavDestinationLayoutAlgorithm() = default;
+  ~NavDestinationLayoutAlgorithm() override = default;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
+  ACE_DISALLOW_COPY_AND_MOVE(NavDestinationLayoutAlgorithm);
 
-    void SetIsShown(bool isShown)
-    {
-        isShown_ = isShown;
-    }
+  void SetIsShown(bool isShown) { isShown_ = isShown; }
 
-    bool IsOnShown() const
-    {
-        return isShown_;
-    }
+  bool IsOnShown() const { return isShown_; }
 
 private:
-    bool isShown_ = false;
+  bool isShown_ = false;
 };
 
 } // namespace OHOS::Ace::NG

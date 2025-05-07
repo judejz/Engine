@@ -21,7 +21,7 @@
 namespace OHOS {
 namespace Rosen {
 enum class RSIRenderServiceInterfaceCode : CodeUnderlyingType {
-    CREATE_CONNECTION = 0,
+  CREATE_CONNECTION = 0,
 };
 } // namespace Rosen
 } // namespace OHOS

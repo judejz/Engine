@@ -25,10 +25,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class EglCoreTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
-    void SetUp() {}
-    void TearDown() {}
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
+  void SetUp() {}
+  void TearDown() {}
 };
 
 /**
@@ -36,10 +36,9 @@ public:
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglCoreTest, EglCoreInit001, Level1)
-{
-    auto result = EglCoreInit();
-    ASSERT_TRUE(result);
+HWTEST_F(EglCoreTest, EglCoreInit001, Level1) {
+  auto result = EglCoreInit();
+  ASSERT_TRUE(result);
 }
 
 /**
@@ -47,14 +46,13 @@ HWTEST_F(EglCoreTest, EglCoreInit001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglCoreTest, EglCoreInit002, Level2)
-{
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = true;
+HWTEST_F(EglCoreTest, EglCoreInit002, Level2) {
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = true;
 
-    auto result = EglCoreInit();
-    ASSERT_TRUE(result);
+  auto result = EglCoreInit();
+  ASSERT_TRUE(result);
 
-    gWrapperHook.isLoad = temp;
+  gWrapperHook.isLoad = temp;
 }
-} // OHOS::Rosen
+} // namespace OHOS::Rosen

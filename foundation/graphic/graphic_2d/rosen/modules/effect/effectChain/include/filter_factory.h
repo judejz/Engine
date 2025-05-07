@@ -16,30 +16,22 @@
 #ifndef FILTER_FACTORY_H
 #define FILTER_FACTORY_H
 
-#include <memory>
-#include <unordered_set>
-#include <string>
 #include "filter.h"
+#include <memory>
+#include <string>
+#include <unordered_set>
 
 namespace OHOS {
 namespace Rosen {
 class FilterFactory {
 public:
-    std::shared_ptr<Filter> GetFilter(std::string filterType);
+  std::shared_ptr<Filter> GetFilter(std::string filterType);
 
 private:
-    std::unordered_set<std::string> filterSet_ {
-        "Input",
-        "Output",
-        "GaussianBlur",
-        "HorizontalBlur",
-        "VerticalBlur",
-        "Scale",
-        "Saturation",
-        "Contrast",
-        "Brightness"
-    };
+  std::unordered_set<std::string> filterSet_{
+      "Input", "Output",     "GaussianBlur", "HorizontalBlur", "VerticalBlur",
+      "Scale", "Saturation", "Contrast",     "Brightness"};
 };
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS
 #endif // FILTER_FACTORY_H

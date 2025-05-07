@@ -22,23 +22,20 @@
 namespace OHOS::Ace {
 
 class SvgAnimation : public SvgNode {
-    DECLARE_ACE_TYPE(SvgAnimation, SvgNode);
+  DECLARE_ACE_TYPE(SvgAnimation, SvgNode);
 
 public:
-    explicit SvgAnimation(SvgAnimateType svgAnimateType);
-    ~SvgAnimation() override = default;
-    static RefPtr<SvgNode> CreateAnimate();
-    static RefPtr<SvgNode> CreateAnimateTransform();
-    static RefPtr<SvgNode> CreateAnimateMotion();
-    void SetAttr(const std::string& name, const std::string& value) override;
+  explicit SvgAnimation(SvgAnimateType svgAnimateType);
+  ~SvgAnimation() override = default;
+  static RefPtr<SvgNode> CreateAnimate();
+  static RefPtr<SvgNode> CreateAnimateTransform();
+  static RefPtr<SvgNode> CreateAnimateMotion();
+  void SetAttr(const std::string &name, const std::string &value) override;
 
-    RefPtr<Component> GetComponent() const override
-    {
-        return component_;
-    }
+  RefPtr<Component> GetComponent() const override { return component_; }
 
 private:
-    RefPtr<SvgAnimateComponent> component_;
+  RefPtr<SvgAnimateComponent> component_;
 };
 
 } // namespace OHOS::Ace

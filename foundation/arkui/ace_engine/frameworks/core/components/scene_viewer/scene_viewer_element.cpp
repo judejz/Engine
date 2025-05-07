@@ -19,14 +19,14 @@
 
 namespace OHOS::Ace {
 
-void SceneViewerElement::PerformBuild()
-{
-    RefPtr<SceneViewerComponent> svComponent = AceType::DynamicCast<SceneViewerComponent>(component_);
-    if (svComponent) {
-        RenderElement::PerformBuild();
-    } else {
-        LOGW("ACE-3D SceneViewerElement::PerformBuild() svComponent NOT OK");
-    }
+void SceneViewerElement::PerformBuild() {
+  RefPtr<SceneViewerComponent> svComponent =
+      AceType::DynamicCast<SceneViewerComponent>(component_);
+  if (svComponent) {
+    RenderElement::PerformBuild();
+  } else {
+    LOGW("ACE-3D SceneViewerElement::PerformBuild() svComponent NOT OK");
+  }
 }
 
 } // namespace OHOS::Ace

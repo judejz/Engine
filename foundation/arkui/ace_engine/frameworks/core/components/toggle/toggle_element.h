@@ -24,16 +24,16 @@
 namespace OHOS::Ace {
 
 class ToggleElement : public SoleChildElement, public FocusNode {
-    DECLARE_ACE_TYPE(ToggleElement, SoleChildElement, FocusNode);
+  DECLARE_ACE_TYPE(ToggleElement, SoleChildElement, FocusNode);
 
 public:
-    void Update() override;
+  void Update() override;
 
 private:
-    void OnFocus() override;
-    void OnBlur() override;
+  void OnFocus() override;
+  void OnBlur() override;
 
-    RefPtr<RenderToggle> toggle_;
+  RefPtr<RenderToggle> toggle_;
 };
 
 } // namespace OHOS::Ace

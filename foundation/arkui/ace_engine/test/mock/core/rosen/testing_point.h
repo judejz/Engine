@@ -19,61 +19,40 @@
 namespace OHOS::Ace::Testing {
 class TestingPoint {
 public:
-    TestingPoint() = default;
-    virtual ~TestingPoint() = default;
+  TestingPoint() = default;
+  virtual ~TestingPoint() = default;
 
-    TestingPoint(const TestingPoint& point) : x_(point.x_), y_(point.y_) {}
+  TestingPoint(const TestingPoint &point) : x_(point.x_), y_(point.y_) {}
 
-    TestingPoint(float xP, float yP) : x_(xP), y_(yP) {}
+  TestingPoint(float xP, float yP) : x_(xP), y_(yP) {}
 
-    virtual float GetX() const
-    {
-        return x_;
-    }
+  virtual float GetX() const { return x_; }
 
-    virtual float GetY() const
-    {
-        return y_;
-    }
+  virtual float GetY() const { return y_; }
 
-    virtual void SetX(float xP)
-    {
-        x_ = xP;
-    }
+  virtual void SetX(float xP) { x_ = xP; }
 
-    virtual void SetY(float yP)
-    {
-        y_ = yP;
-    }
+  virtual void SetY(float yP) { y_ = yP; }
 
-    virtual TestingPoint& operator+=(const TestingPoint& /* other */)
-    {
-        return *this;
-    }
+  virtual TestingPoint &operator+=(const TestingPoint & /* other */) {
+    return *this;
+  }
 
-    virtual TestingPoint& operator-=(const TestingPoint& /* other */)
-    {
-        return *this;
-    }
+  virtual TestingPoint &operator-=(const TestingPoint & /* other */) {
+    return *this;
+  }
 
-    virtual TestingPoint& operator*=(float /* scale */)
-    {
-        return *this;
-    }
+  virtual TestingPoint &operator*=(float /* scale */) { return *this; }
 
-    virtual TestingPoint& operator/=(float /* divisor */)
-    {
-        return *this;
-    }
+  virtual TestingPoint &operator/=(float /* divisor */) { return *this; }
 
-    friend bool operator==(const TestingPoint& p1, const TestingPoint& p2)
-    {
-        return false;
-    }
+  friend bool operator==(const TestingPoint &p1, const TestingPoint &p2) {
+    return false;
+  }
 
 private:
-    float x_;
-    float y_;
+  float x_;
+  float y_;
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_POINT_H

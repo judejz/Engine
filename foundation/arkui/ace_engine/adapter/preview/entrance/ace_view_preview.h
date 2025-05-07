@@ -23,193 +23,176 @@
 #include "adapter/preview/external/multimodalinput/pointer_event.h"
 #include "base/utils/noncopyable.h"
 #include "core/common/ace_view.h"
-#include "core/event/key_event_recognizer.h"
 #include "core/common/thread_model_impl.h"
+#include "core/event/key_event_recognizer.h"
 
 namespace OHOS::Ace::Platform {
 using ReleaseCallback = std::function<void()>;
 
 class AceViewPreview : public AceView {
-    DECLARE_ACE_TYPE(AceViewPreview, AceView);
+  DECLARE_ACE_TYPE(AceViewPreview, AceView);
 
 public:
-    AceViewPreview(int32_t instanceId, std::unique_ptr<ThreadModelImpl> threadModelImpl);
-    ~AceViewPreview() override = default;
-    static AceViewPreview* CreateView(
-        int32_t instanceId, bool useCurrentEventRunner = false, bool usePlatformThread = false);
+  AceViewPreview(int32_t instanceId,
+                 std::unique_ptr<ThreadModelImpl> threadModelImpl);
+  ~AceViewPreview() override = default;
+  static AceViewPreview *CreateView(int32_t instanceId,
+                                    bool useCurrentEventRunner = false,
+                                    bool usePlatformThread = false);
 
-    void Launch() override {}
-    int32_t GetInstanceId() const override
-    {
-        return instanceId_;
-    }
+  void Launch() override {}
+  int32_t GetInstanceId() const override { return instanceId_; }
 
-    void RegisterTouchEventCallback(TouchEventCallback&& callback) override
-    {
-        ACE_DCHECK(callback);
-        touchEventCallback_ = std::move(callback);
-    }
-    
-    void RegisterKeyEventCallback(KeyEventCallback&& callback) override
-    {
-        ACE_DCHECK(callback);
-        keyEventCallback_ = std::move(callback);
-    }
-    
-    void RegisterMouseEventCallback(MouseEventCallback&& callback) override
-    {
-        ACE_DCHECK(callback);
-        mouseEventCallback_ = std::move(callback);
-    }
+  void RegisterTouchEventCallback(TouchEventCallback &&callback) override {
+    ACE_DCHECK(callback);
+    touchEventCallback_ = std::move(callback);
+  }
 
-    void RegisterAxisEventCallback(AxisEventCallback&& callback) override
-    {
-        ACE_DCHECK(callback);
-        axisEventCallback_ = std::move(callback);
-    }
-    
-    void RegisterRotationEventCallback(RotationEventCallBack&& callback) override
-    {
-        ACE_DCHECK(callback);
-        rotationEventCallBack_ = std::move(callback);
-    }
-    
-    void RegisterDragEventCallback(DragEventCallBack&& callback) override {}
+  void RegisterKeyEventCallback(KeyEventCallback &&callback) override {
+    ACE_DCHECK(callback);
+    keyEventCallback_ = std::move(callback);
+  }
 
-    void RegisterCardViewPositionCallback(CardViewPositionCallBack&& callback) override
-    {
-        ACE_DCHECK(callback);
-        cardViewPositionCallBack_ = std::move(callback);
-    }
+  void RegisterMouseEventCallback(MouseEventCallback &&callback) override {
+    ACE_DCHECK(callback);
+    mouseEventCallback_ = std::move(callback);
+  }
 
-    void RegisterCardViewAccessibilityParamsCallback(CardViewAccessibilityParamsCallback&& callback) override
-    {
-        ACE_DCHECK(callback);
-        cardViewAccessibilityParamsCallback_ = std::move(callback);
-    }
+  void RegisterAxisEventCallback(AxisEventCallback &&callback) override {
+    ACE_DCHECK(callback);
+    axisEventCallback_ = std::move(callback);
+  }
 
-    void RegisterViewChangeCallback(ViewChangeCallback&& callback) override
-    {
-        ACE_DCHECK(callback);
-        viewChangeCallback_ = std::move(callback);
-    }
+  void
+  RegisterRotationEventCallback(RotationEventCallBack &&callback) override {
+    ACE_DCHECK(callback);
+    rotationEventCallBack_ = std::move(callback);
+  }
 
-    void RegisterViewPositionChangeCallback(ViewPositionChangeCallback&& callback) override {}
+  void RegisterDragEventCallback(DragEventCallBack &&callback) override {}
 
-    void RegisterDensityChangeCallback(DensityChangeCallback&& callback) override
-    {
-        ACE_DCHECK(callback);
-        densityChangeCallback_ = std::move(callback);
-    }
+  void RegisterCardViewPositionCallback(
+      CardViewPositionCallBack &&callback) override {
+    ACE_DCHECK(callback);
+    cardViewPositionCallBack_ = std::move(callback);
+  }
 
-    void RegisterTransformHintChangeCallback(TransformHintChangeCallback&& callback) override {}
+  void RegisterCardViewAccessibilityParamsCallback(
+      CardViewAccessibilityParamsCallback &&callback) override {
+    ACE_DCHECK(callback);
+    cardViewAccessibilityParamsCallback_ = std::move(callback);
+  }
 
-    void RegisterSystemBarHeightChangeCallback(SystemBarHeightChangeCallback&& callback) override
-    {
-        ACE_DCHECK(callback);
-        systemBarHeightChangeCallback_ = std::move(callback);
-    }
+  void RegisterViewChangeCallback(ViewChangeCallback &&callback) override {
+    ACE_DCHECK(callback);
+    viewChangeCallback_ = std::move(callback);
+  }
 
-    void RegisterSurfaceDestroyCallback(SurfaceDestroyCallback&& callback) override
-    {
-        ACE_DCHECK(callback);
-        surfaceDestroyCallback_ = std::move(callback);
-    }
+  void RegisterViewPositionChangeCallback(
+      ViewPositionChangeCallback &&callback) override {}
 
-    void RegisterIdleCallback(IdleCallback&& callback) override
-    {
-        ACE_DCHECK(callback);
-        idleCallback_ = std::move(callback);
-    }
+  void
+  RegisterDensityChangeCallback(DensityChangeCallback &&callback) override {
+    ACE_DCHECK(callback);
+    densityChangeCallback_ = std::move(callback);
+  }
 
-    void NotifyDensityChanged(double density) const
-    {
-        CHECK_NULL_VOID(densityChangeCallback_);
-        densityChangeCallback_(density);
-    }
+  void RegisterTransformHintChangeCallback(
+      TransformHintChangeCallback &&callback) override {}
 
-    void NotifySystemBarHeightChanged(double statusBar, double navigationBar) const
-    {
-        CHECK_NULL_VOID(systemBarHeightChangeCallback_);
-        systemBarHeightChangeCallback_(statusBar, navigationBar);
-    }
+  void RegisterSystemBarHeightChangeCallback(
+      SystemBarHeightChangeCallback &&callback) override {
+    ACE_DCHECK(callback);
+    systemBarHeightChangeCallback_ = std::move(callback);
+  }
 
-    void NotifySurfaceDestroyed() const
-    {
-        CHECK_NULL_VOID(surfaceDestroyCallback_);
-        surfaceDestroyCallback_();
-    }
+  void
+  RegisterSurfaceDestroyCallback(SurfaceDestroyCallback &&callback) override {
+    ACE_DCHECK(callback);
+    surfaceDestroyCallback_ = std::move(callback);
+  }
 
-    bool HandleKeyEvent(const KeyEvent& keyEvent) override
-    {
-        return keyEventCallback_ && keyEventCallback_(keyEvent);
-    }
+  void RegisterIdleCallback(IdleCallback &&callback) override {
+    ACE_DCHECK(callback);
+    idleCallback_ = std::move(callback);
+  }
 
-    const RefPtr<PlatformResRegister>& GetPlatformResRegister() const override
-    {
-        return resRegister_;
-    }
+  void NotifyDensityChanged(double density) const {
+    CHECK_NULL_VOID(densityChangeCallback_);
+    densityChangeCallback_(density);
+  }
 
-    bool Dump(const std::vector<std::string>& params) override
-    {
-        return false;
-    }
+  void NotifySystemBarHeightChanged(double statusBar,
+                                    double navigationBar) const {
+    CHECK_NULL_VOID(systemBarHeightChangeCallback_);
+    systemBarHeightChangeCallback_(statusBar, navigationBar);
+  }
 
-    void ProcessIdleEvent(int64_t deadline)
-    {
-        CHECK_NULL_VOID(idleCallback_);
-        idleCallback_(deadline);
-    }
+  void NotifySurfaceDestroyed() const {
+    CHECK_NULL_VOID(surfaceDestroyCallback_);
+    surfaceDestroyCallback_();
+  }
 
-    ViewType GetViewType() const override
-    {
-        return AceView::ViewType::SURFACE_VIEW;
-    }
+  bool HandleKeyEvent(const KeyEvent &keyEvent) override {
+    return keyEventCallback_ && keyEventCallback_(keyEvent);
+  }
 
-    std::unique_ptr<PlatformWindow> GetPlatformWindow() override
-    {
-        return nullptr;
-    }
+  const RefPtr<PlatformResRegister> &GetPlatformResRegister() const override {
+    return resRegister_;
+  }
 
-    const void* GetNativeWindowById(uint64_t textureId) override
-    {
-        return nullptr;
-    }
+  bool Dump(const std::vector<std::string> &params) override { return false; }
 
-    ThreadModelImpl* GetThreadModelImpl() const
-    {
-        return threadModelImpl_.get();
-    }
+  void ProcessIdleEvent(int64_t deadline) {
+    CHECK_NULL_VOID(idleCallback_);
+    idleCallback_(deadline);
+  }
 
-    void NotifySurfaceChanged(
-        int32_t width, int32_t height, WindowSizeChangeReason type = WindowSizeChangeReason::UNDEFINED,
-        const std::shared_ptr<Rosen::RSTransaction>& rsTransaction = nullptr);
+  ViewType GetViewType() const override {
+    return AceView::ViewType::SURFACE_VIEW;
+  }
 
-    bool HandleMouseEvent(const MouseEvent& mouseEvent);
-    bool HandleAxisEvent(const AxisEvent& axisEvent);
-    bool HandleTouchEvent(const TouchEvent& touchEvent) override;
-    std::unique_ptr<DrawDelegate> GetDrawDelegate() override;
+  std::unique_ptr<PlatformWindow> GetPlatformWindow() override {
+    return nullptr;
+  }
+
+  const void *GetNativeWindowById(uint64_t textureId) override {
+    return nullptr;
+  }
+
+  ThreadModelImpl *GetThreadModelImpl() const { return threadModelImpl_.get(); }
+
+  void NotifySurfaceChanged(
+      int32_t width, int32_t height,
+      WindowSizeChangeReason type = WindowSizeChangeReason::UNDEFINED,
+      const std::shared_ptr<Rosen::RSTransaction> &rsTransaction = nullptr);
+
+  bool HandleMouseEvent(const MouseEvent &mouseEvent);
+  bool HandleAxisEvent(const AxisEvent &axisEvent);
+  bool HandleTouchEvent(const TouchEvent &touchEvent) override;
+  std::unique_ptr<DrawDelegate> GetDrawDelegate() override;
 
 private:
-    int32_t instanceId_ = 0;
-    RefPtr<PlatformResRegister> resRegister_ = Referenced::MakeRefPtr<AceResourceRegister>();
+  int32_t instanceId_ = 0;
+  RefPtr<PlatformResRegister> resRegister_ =
+      Referenced::MakeRefPtr<AceResourceRegister>();
 
-    TouchEventCallback touchEventCallback_;
-    MouseEventCallback mouseEventCallback_;
-    AxisEventCallback axisEventCallback_;
-    RotationEventCallBack rotationEventCallBack_;
-    CardViewPositionCallBack cardViewPositionCallBack_;
-    CardViewAccessibilityParamsCallback cardViewAccessibilityParamsCallback_;
-    ViewChangeCallback viewChangeCallback_;
-    DensityChangeCallback densityChangeCallback_;
-    SystemBarHeightChangeCallback systemBarHeightChangeCallback_;
-    SurfaceDestroyCallback surfaceDestroyCallback_;
-    IdleCallback idleCallback_;
-    KeyEventCallback keyEventCallback_;
-    KeyEventRecognizer keyEventRecognizer_;
-    std::unique_ptr<ThreadModelImpl> threadModelImpl_;
+  TouchEventCallback touchEventCallback_;
+  MouseEventCallback mouseEventCallback_;
+  AxisEventCallback axisEventCallback_;
+  RotationEventCallBack rotationEventCallBack_;
+  CardViewPositionCallBack cardViewPositionCallBack_;
+  CardViewAccessibilityParamsCallback cardViewAccessibilityParamsCallback_;
+  ViewChangeCallback viewChangeCallback_;
+  DensityChangeCallback densityChangeCallback_;
+  SystemBarHeightChangeCallback systemBarHeightChangeCallback_;
+  SurfaceDestroyCallback surfaceDestroyCallback_;
+  IdleCallback idleCallback_;
+  KeyEventCallback keyEventCallback_;
+  KeyEventRecognizer keyEventRecognizer_;
+  std::unique_ptr<ThreadModelImpl> threadModelImpl_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(AceViewPreview);
+  ACE_DISALLOW_COPY_AND_MOVE(AceViewPreview);
 };
 } // namespace OHOS::Ace::Platform
 

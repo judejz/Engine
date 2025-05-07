@@ -26,34 +26,26 @@ class PipelineContext;
 // The root component of a component tree,
 // Bridge the Element to RenderNode.
 class RootComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(RootComponent, RenderComponent);
+  DECLARE_ACE_TYPE(RootComponent, RenderComponent);
 
 public:
-    explicit RootComponent(const RefPtr<Component>& child);
-    ~RootComponent() override = default;
+  explicit RootComponent(const RefPtr<Component> &child);
+  ~RootComponent() override = default;
 
-    static RefPtr<RootComponent> Create(const RefPtr<Component>& child);
+  static RefPtr<RootComponent> Create(const RefPtr<Component> &child);
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RootElement> SetupElementTree(const RefPtr<PipelineContext>& context);
-    const RefPtr<Component>& GetChild() const
-    {
-        return child_;
-    }
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RootElement> SetupElementTree(const RefPtr<PipelineContext> &context);
+  const RefPtr<Component> &GetChild() const { return child_; }
 
-    void MarkContextMenu()
-    {
-        isContextMenu_ = true;
-    }
+  void MarkContextMenu() { isContextMenu_ = true; }
 
-    bool IsContextMenu()
-    {
-        return isContextMenu_;
-    }
+  bool IsContextMenu() { return isContextMenu_; }
+
 private:
-    RefPtr<Component> child_;
-    bool isContextMenu_ = false;
+  RefPtr<Component> child_;
+  bool isContextMenu_ = false;
 };
 
 } // namespace OHOS::Ace

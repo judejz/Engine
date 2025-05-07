@@ -24,21 +24,21 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 struct NET_SYMBOL_VISIBLE NetSpecifier final : public Parcelable {
-    std::string ident_;
-    NetAllCapabilities netCapabilities_;
+  std::string ident_;
+  NetAllCapabilities netCapabilities_;
 
-    bool SpecifierIsValid() const;
-    void SetCapabilities(const std::set<NetCap> &netCaps);
-    void SetCapability(NetCap netCap);
-    void SetTypes(const std::set<NetBearType> &bearerTypes);
-    void SetType(NetBearType bearerType);
+  bool SpecifierIsValid() const;
+  void SetCapabilities(const std::set<NetCap> &netCaps);
+  void SetCapability(NetCap netCap);
+  void SetTypes(const std::set<NetBearType> &bearerTypes);
+  void SetType(NetBearType bearerType);
 
-    bool Marshalling(Parcel &parcel) const override;
-    static sptr<NetSpecifier> Unmarshalling(Parcel &parcel);
-    static bool Marshalling(Parcel &parcel, const sptr<NetSpecifier> &object);
-    std::string ToString(const std::string &tab) const;
+  bool Marshalling(Parcel &parcel) const override;
+  static sptr<NetSpecifier> Unmarshalling(Parcel &parcel);
+  static bool Marshalling(Parcel &parcel, const sptr<NetSpecifier> &object);
+  std::string ToString(const std::string &tab) const;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

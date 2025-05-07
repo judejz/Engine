@@ -19,8 +19,8 @@
 #include "form_renderer_dispatcher_stub.h"
 
 #include "base/utils/macros.h"
-#include "ui_content.h"
 #include "event_handler.h"
+#include "ui_content.h"
 
 namespace OHOS {
 namespace AppExecFwk {
@@ -32,39 +32,46 @@ class FormRenderer;
  * @class FormRendererDispatcher
  * FormRendererDispatcher interface is used to form renderer dispatcher.
  */
-class ACE_EXPORT FormRendererDispatcherImpl : public FormRendererDispatcherStub {
+class ACE_EXPORT FormRendererDispatcherImpl
+    : public FormRendererDispatcherStub {
 public:
-    FormRendererDispatcherImpl(const std::shared_ptr<UIContent> uiContent,
-        const std::shared_ptr<FormRenderer> formRenderer,
-        std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler);
-    ~FormRendererDispatcherImpl() override = default;
-    /**
-     * @brief Dispatcher pointer event.
-     * @param pointerEvent The pointer event info.
-     */
-    void DispatchPointerEvent(
-        const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent,
-        SerializedGesture& serializedGesture) override;
-    /**
-     * @brief Set AllowUpdate.
-     * @param allowUpdate The allowUpdate.
-     */
-    void SetAllowUpdate(bool allowUpdate) override;
-    bool IsAllowUpdate();
+  FormRendererDispatcherImpl(
+      const std::shared_ptr<UIContent> uiContent,
+      const std::shared_ptr<FormRenderer> formRenderer,
+      std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler);
+  ~FormRendererDispatcherImpl() override = default;
+  /**
+   * @brief Dispatcher pointer event.
+   * @param pointerEvent The pointer event info.
+   */
+  void DispatchPointerEvent(
+      const std::shared_ptr<OHOS::MMI::PointerEvent> &pointerEvent,
+      SerializedGesture &serializedGesture) override;
+  /**
+   * @brief Set AllowUpdate.
+   * @param allowUpdate The allowUpdate.
+   */
+  void SetAllowUpdate(bool allowUpdate) override;
+  bool IsAllowUpdate();
 
-    void DispatchSurfaceChangeEvent(float width, float height, float borderWidth = 0.0) override;
-    void SetObscured(bool isObscured) override;
-    void OnAccessibilityChildTreeRegister(uint32_t windowId, int32_t treeId, int64_t accessibilityId) override;
-    void OnAccessibilityChildTreeDeregister() override;
-    void OnAccessibilityDumpChildInfo(const std::vector<std::string>& params, std::vector<std::string>& info) override;
-    void OnAccessibilityTransferHoverEvent(float pointX, float pointY, int32_t sourceType,
-        int32_t eventType, int64_t timeMs) override;
+  void DispatchSurfaceChangeEvent(float width, float height,
+                                  float borderWidth = 0.0) override;
+  void SetObscured(bool isObscured) override;
+  void OnAccessibilityChildTreeRegister(uint32_t windowId, int32_t treeId,
+                                        int64_t accessibilityId) override;
+  void OnAccessibilityChildTreeDeregister() override;
+  void OnAccessibilityDumpChildInfo(const std::vector<std::string> &params,
+                                    std::vector<std::string> &info) override;
+  void OnAccessibilityTransferHoverEvent(float pointX, float pointY,
+                                         int32_t sourceType, int32_t eventType,
+                                         int64_t timeMs) override;
+
 private:
-    std::weak_ptr<UIContent> uiContent_;
-    std::weak_ptr<FormRenderer> formRenderer_;
-    std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler_;
-    bool allowUpdate_ = true;
+  std::weak_ptr<UIContent> uiContent_;
+  std::weak_ptr<FormRenderer> formRenderer_;
+  std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler_;
+  bool allowUpdate_ = true;
 };
 } // namespace Ace
 } // namespace OHOS
-#endif  // FOUNDATION_ACE_INTERFACE_INNERKITS_FORM_RENDERER_DISPATCHER_IMPL_H
+#endif // FOUNDATION_ACE_INTERFACE_INNERKITS_FORM_RENDERER_DISPATCHER_IMPL_H

@@ -22,33 +22,41 @@
 
 namespace OHOS::Ace {
 class MockResourceAdapter : public ResourceAdapter {
-    DECLARE_ACE_TYPE(MockResourceAdapter, ResourceAdapter);
+  DECLARE_ACE_TYPE(MockResourceAdapter, ResourceAdapter);
 
 public:
-    MockResourceAdapter() = default;
-    ~MockResourceAdapter() override = default;
-    MOCK_METHOD0(Create, RefPtr<ResourceAdapter>());
-    MOCK_METHOD1(Init, void(const ResourceInfo& resourceInfo));
-    MOCK_METHOD2(UpdateConfig, void(const ResourceConfiguration& config, bool themeFlag));
-    MOCK_METHOD1(GetTheme, RefPtr<ThemeStyle>(int32_t themeId));
-    MOCK_METHOD1(GetColor, Color(uint32_t resId));
-    MOCK_METHOD1(GetDimension, Dimension(uint32_t resId));
-    MOCK_METHOD1(GetString, std::string(uint32_t resId));
-    MOCK_METHOD1(GetDouble, double(uint32_t resId));
-    MOCK_METHOD1(GetInt, int32_t(uint32_t resId));
-    MOCK_METHOD2(GetPluralString, std::string(uint32_t resId, int quantity));
-    MOCK_METHOD1(GetMediaPath, std::string(uint32_t resId));
-    MOCK_METHOD1(GetRawfile, std::string(const std::string& fileName));
-    MOCK_METHOD3(GetRawFileData, bool(const std::string& rawFile, size_t& len, std::unique_ptr<uint8_t[]>& dest));
-    MOCK_METHOD3(GetMediaData, bool(uint32_t resId, size_t& len, std::unique_ptr<uint8_t[]>& dest));
-    MOCK_METHOD3(GetMediaData, bool(const std::string& resName, size_t& len, std::unique_ptr<uint8_t[]>& dest));
-    MOCK_METHOD2(UpdateResourceManager, void(const std::string& bundleName, const std::string& moduleName));
-    MOCK_CONST_METHOD1(GetBoolean, bool(uint32_t resId));
-    MOCK_CONST_METHOD1(GetIntArray, std::vector<uint32_t>(uint32_t resId));
-    MOCK_CONST_METHOD2(GetResource, bool(uint32_t resId, std::ostream& dest));
-    MOCK_CONST_METHOD2(GetResource, bool(const std::string& resId, std::ostream& dest));
-    MOCK_CONST_METHOD3(GetIdByName, bool(const std::string& resName, const std::string& resType, uint32_t& resId));
-    MOCK_CONST_METHOD1(GetStringArray, std::vector<std::string>(uint32_t resId));
+  MockResourceAdapter() = default;
+  ~MockResourceAdapter() override = default;
+  MOCK_METHOD0(Create, RefPtr<ResourceAdapter>());
+  MOCK_METHOD1(Init, void(const ResourceInfo &resourceInfo));
+  MOCK_METHOD2(UpdateConfig,
+               void(const ResourceConfiguration &config, bool themeFlag));
+  MOCK_METHOD1(GetTheme, RefPtr<ThemeStyle>(int32_t themeId));
+  MOCK_METHOD1(GetColor, Color(uint32_t resId));
+  MOCK_METHOD1(GetDimension, Dimension(uint32_t resId));
+  MOCK_METHOD1(GetString, std::string(uint32_t resId));
+  MOCK_METHOD1(GetDouble, double(uint32_t resId));
+  MOCK_METHOD1(GetInt, int32_t(uint32_t resId));
+  MOCK_METHOD2(GetPluralString, std::string(uint32_t resId, int quantity));
+  MOCK_METHOD1(GetMediaPath, std::string(uint32_t resId));
+  MOCK_METHOD1(GetRawfile, std::string(const std::string &fileName));
+  MOCK_METHOD3(GetRawFileData, bool(const std::string &rawFile, size_t &len,
+                                    std::unique_ptr<uint8_t[]> &dest));
+  MOCK_METHOD3(GetMediaData, bool(uint32_t resId, size_t &len,
+                                  std::unique_ptr<uint8_t[]> &dest));
+  MOCK_METHOD3(GetMediaData, bool(const std::string &resName, size_t &len,
+                                  std::unique_ptr<uint8_t[]> &dest));
+  MOCK_METHOD2(UpdateResourceManager, void(const std::string &bundleName,
+                                           const std::string &moduleName));
+  MOCK_CONST_METHOD1(GetBoolean, bool(uint32_t resId));
+  MOCK_CONST_METHOD1(GetIntArray, std::vector<uint32_t>(uint32_t resId));
+  MOCK_CONST_METHOD2(GetResource, bool(uint32_t resId, std::ostream &dest));
+  MOCK_CONST_METHOD2(GetResource,
+                     bool(const std::string &resId, std::ostream &dest));
+  MOCK_CONST_METHOD3(GetIdByName,
+                     bool(const std::string &resName,
+                          const std::string &resType, uint32_t &resId));
+  MOCK_CONST_METHOD1(GetStringArray, std::vector<std::string>(uint32_t resId));
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_MOCK_RESOURCE_MOCK_RESOURCE_ADAPTER_H

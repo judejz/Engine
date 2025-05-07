@@ -25,14 +25,16 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetmanagerHiTrace {
 public:
-    static void NetmanagerStartSyncTrace(const std::string &value);
-    static void NetmanagerFinishSyncTrace(const std::string &value);
-    static void NetmanagerStartAsyncTrace(const std::string &value, int32_t taskId);
-    static void NetmanagerFinishAsyncTrace(const std::string &value, int32_t taskId);
+  static void NetmanagerStartSyncTrace(const std::string &value);
+  static void NetmanagerFinishSyncTrace(const std::string &value);
+  static void NetmanagerStartAsyncTrace(const std::string &value,
+                                        int32_t taskId);
+  static void NetmanagerFinishAsyncTrace(const std::string &value,
+                                         int32_t taskId);
 
 private:
-    NetmanagerHiTrace() = default;
-    ~NetmanagerHiTrace() = default;
+  NetmanagerHiTrace() = default;
+  ~NetmanagerHiTrace() = default;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -32,48 +32,53 @@ enum class FontEdging;
 
 class FontImpl : public BaseImpl {
 public:
-    ~FontImpl() override = default;
+  ~FontImpl() override = default;
 
-    virtual void SetEdging(FontEdging edging) = 0;
-    virtual void SetBaselineSnap(bool baselineSnap) = 0;
-    virtual void SetForceAutoHinting(bool isForceAutoHinting) = 0;
-    virtual void SetSubpixel(bool isSubpixel) = 0;
-    virtual void SetHinting(FontHinting hintingLevel) = 0;
-    virtual void SetEmbeddedBitmaps(bool embeddedBitmaps) = 0;
-    virtual void SetTypeface(std::shared_ptr<Typeface> typeface) = 0;
-    virtual void SetSize(scalar textSize) = 0;
-    virtual void SetEmbolden(bool isEmbolden) = 0;
-    virtual void SetScaleX(scalar scaleX) = 0;
-    virtual void SetSkewX(scalar skewX) = 0;
-    virtual void SetLinearMetrics(bool isLinearMetrics) = 0;
+  virtual void SetEdging(FontEdging edging) = 0;
+  virtual void SetBaselineSnap(bool baselineSnap) = 0;
+  virtual void SetForceAutoHinting(bool isForceAutoHinting) = 0;
+  virtual void SetSubpixel(bool isSubpixel) = 0;
+  virtual void SetHinting(FontHinting hintingLevel) = 0;
+  virtual void SetEmbeddedBitmaps(bool embeddedBitmaps) = 0;
+  virtual void SetTypeface(std::shared_ptr<Typeface> typeface) = 0;
+  virtual void SetSize(scalar textSize) = 0;
+  virtual void SetEmbolden(bool isEmbolden) = 0;
+  virtual void SetScaleX(scalar scaleX) = 0;
+  virtual void SetSkewX(scalar skewX) = 0;
+  virtual void SetLinearMetrics(bool isLinearMetrics) = 0;
 
-    virtual scalar GetMetrics(FontMetrics* metrics) const = 0;
-    virtual void GetWidths(const uint16_t glyphs[], int count, scalar widths[]) const = 0;
-    virtual void GetWidths(const uint16_t glyphs[], int count, scalar widths[], Rect bounds[]) const = 0;
-    virtual scalar GetSize() const = 0;
-    virtual std::shared_ptr<Typeface> GetTypeface() const = 0;
+  virtual scalar GetMetrics(FontMetrics *metrics) const = 0;
+  virtual void GetWidths(const uint16_t glyphs[], int count,
+                         scalar widths[]) const = 0;
+  virtual void GetWidths(const uint16_t glyphs[], int count, scalar widths[],
+                         Rect bounds[]) const = 0;
+  virtual scalar GetSize() const = 0;
+  virtual std::shared_ptr<Typeface> GetTypeface() const = 0;
 
-    virtual FontEdging GetEdging() const = 0;
-    virtual FontHinting GetHinting() const = 0;
-    virtual scalar GetScaleX() const = 0;
-    virtual scalar GetSkewX() const = 0;
-    virtual bool IsBaselineSnap() const = 0;
-    virtual bool IsEmbeddedBitmaps() const = 0;
-    virtual bool IsEmbolden() const = 0;
-    virtual bool IsForceAutoHinting() const = 0;
-    virtual bool IsLinearMetrics() const = 0;
-    virtual bool IsSubpixel() const = 0;
+  virtual FontEdging GetEdging() const = 0;
+  virtual FontHinting GetHinting() const = 0;
+  virtual scalar GetScaleX() const = 0;
+  virtual scalar GetSkewX() const = 0;
+  virtual bool IsBaselineSnap() const = 0;
+  virtual bool IsEmbeddedBitmaps() const = 0;
+  virtual bool IsEmbolden() const = 0;
+  virtual bool IsForceAutoHinting() const = 0;
+  virtual bool IsLinearMetrics() const = 0;
+  virtual bool IsSubpixel() const = 0;
 
-    virtual uint16_t UnicharToGlyph(int32_t uni) const = 0;
-    virtual int TextToGlyphs(const void* text, size_t byteLength, TextEncoding encoding,
-        uint16_t glyphs[], int maxGlyphCount) const = 0;
+  virtual uint16_t UnicharToGlyph(int32_t uni) const = 0;
+  virtual int TextToGlyphs(const void *text, size_t byteLength,
+                           TextEncoding encoding, uint16_t glyphs[],
+                           int maxGlyphCount) const = 0;
 
-    virtual scalar MeasureText(const void* text, size_t byteLength, TextEncoding encoding,
-        Rect* bounds = nullptr) const = 0;
-    virtual int CountText(const void* text, size_t byteLength, TextEncoding encoding) const = 0;
+  virtual scalar MeasureText(const void *text, size_t byteLength,
+                             TextEncoding encoding,
+                             Rect *bounds = nullptr) const = 0;
+  virtual int CountText(const void *text, size_t byteLength,
+                        TextEncoding encoding) const = 0;
 
 protected:
-    FontImpl() noexcept = default;
+  FontImpl() noexcept = default;
 };
 } // namespace Drawing
 } // namespace Rosen

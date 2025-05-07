@@ -26,41 +26,39 @@ namespace OHOS::Ace::Framework {
 DeclarativeEngineLoader::DeclarativeEngineLoader() = default;
 DeclarativeEngineLoader::~DeclarativeEngineLoader() = default;
 
-RefPtr<JsEngine> DeclarativeEngineLoader::CreateJsEngine(int32_t instanceId) const
-{
+RefPtr<JsEngine>
+DeclarativeEngineLoader::CreateJsEngine(int32_t instanceId) const {
 #ifdef USE_ARK_ENGINE
-    return AceType::MakeRefPtr<JsiDeclarativeEngine>(instanceId);
+  return AceType::MakeRefPtr<JsiDeclarativeEngine>(instanceId);
 #endif
 }
 
-RefPtr<JsEngine> DeclarativeEngineLoader::CreateJsEngineUsingSharedRuntime(int32_t instanceId, void* runtime) const
-{
+RefPtr<JsEngine>
+DeclarativeEngineLoader::CreateJsEngineUsingSharedRuntime(int32_t instanceId,
+                                                          void *runtime) const {
 #ifdef USE_ARK_ENGINE
-    return AceType::MakeRefPtr<JsiDeclarativeEngine>(instanceId, runtime);
+  return AceType::MakeRefPtr<JsiDeclarativeEngine>(instanceId, runtime);
 #else
-    return nullptr;
+  return nullptr;
 #endif
 }
 
-RefPtr<BaseCanvasBridge> DeclarativeEngineLoader::CreateCanvasBridge() const
-{
-    return nullptr;
+RefPtr<BaseCanvasBridge> DeclarativeEngineLoader::CreateCanvasBridge() const {
+  return nullptr;
 }
 
-RefPtr<BaseXComponentBridge> DeclarativeEngineLoader::CreateXComponentBridge() const
-{
-    return nullptr;
+RefPtr<BaseXComponentBridge>
+DeclarativeEngineLoader::CreateXComponentBridge() const {
+  return nullptr;
 }
 
 #if defined(BUILT_IN_JS_ENGINE)
-JsEngineLoader& JsEngineLoader::GetDeclarative(const char*)
-{
-    return DeclarativeEngineLoader::GetInstance();
+JsEngineLoader &JsEngineLoader::GetDeclarative(const char *) {
+  return DeclarativeEngineLoader::GetInstance();
 }
 #else
-extern "C" ACE_FORCE_EXPORT void* OHOS_ACE_GetJsEngineLoader()
-{
-    return &DeclarativeEngineLoader::GetInstance();
+extern "C" ACE_FORCE_EXPORT void *OHOS_ACE_GetJsEngineLoader() {
+  return &DeclarativeEngineLoader::GetInstance();
 }
 #endif
 

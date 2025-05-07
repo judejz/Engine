@@ -62,22 +62,22 @@ constexpr int8_t RENDERINGMODE_SINGLE_COLOR = 1;
 
 class PipelineContextTestNg : public testing::Test {
 public:
-    static void ResetEventFlag(int32_t testFlag);
+  static void ResetEventFlag(int32_t testFlag);
 
-    static bool GetEventFlag(int32_t testFlag);
+  static bool GetEventFlag(int32_t testFlag);
 
-    static void SetUpTestSuite();
+  static void SetUpTestSuite();
 
-    static void TearDownTestSuite();
+  static void TearDownTestSuite();
 
-    static void CreateCycleDirtyNode(int cycle, bool& flagUpdate);
+  static void CreateCycleDirtyNode(int cycle, bool &flagUpdate);
 
 private:
-    static ElementIdType frameNodeId_;
-    static ElementIdType customNodeId_;
-    static RefPtr<FrameNode> frameNode_;
-    static RefPtr<CustomNode> customNode_;
-    static RefPtr<PipelineContext> context_;
+  static ElementIdType frameNodeId_;
+  static ElementIdType customNodeId_;
+  static RefPtr<FrameNode> frameNode_;
+  static RefPtr<CustomNode> customNode_;
+  static RefPtr<PipelineContext> context_;
 };
 } // namespace NG
 } // namespace OHOS::Ace

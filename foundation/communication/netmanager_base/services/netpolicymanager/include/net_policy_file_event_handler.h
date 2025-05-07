@@ -16,8 +16,8 @@
 #ifndef NET_POLICY_FILE_EVENT_HANDLER_H
 #define NET_POLICY_FILE_EVENT_HANDLER_H
 
-#include <iostream>
 #include <dirent.h>
+#include <iostream>
 
 #include "event_handler.h"
 #include "event_runner.h"
@@ -25,31 +25,33 @@
 #include "singleton.h"
 
 struct PolicyFileEvent {
-    std::string json;
+  std::string json;
 };
 
 namespace OHOS {
 namespace NetManagerStandard {
 class NetPolicyFileEventHandler {
 public:
-    static constexpr uint32_t MSG_POLICY_FILE_WRITE = 2;
-    static constexpr uint32_t MSG_POLICY_FILE_DELETE = 3;
-    static constexpr uint32_t MSG_POLICY_FILE_COMMIT = 4;
+  static constexpr uint32_t MSG_POLICY_FILE_WRITE = 2;
+  static constexpr uint32_t MSG_POLICY_FILE_DELETE = 3;
+  static constexpr uint32_t MSG_POLICY_FILE_COMMIT = 4;
 
-    explicit NetPolicyFileEventHandler(const char *queueName);
-    virtual ~NetPolicyFileEventHandler() = default;
-    void SendWriteEvent(AppExecFwk::InnerEvent::Pointer &event);
+  explicit NetPolicyFileEventHandler(const char *queueName);
+  virtual ~NetPolicyFileEventHandler() = default;
+  void SendWriteEvent(AppExecFwk::InnerEvent::Pointer &event);
 
 private:
-    bool Write();
-    bool DeleteBak();
+  bool Write();
+  bool DeleteBak();
 
-    void SendEvent(const AppExecFwk::InnerEvent::Pointer &event, uint32_t delayTime = 0);
-    void ProcessEvent(uint32_t eventId, std::shared_ptr<PolicyFileEvent> eventData);
-    std::atomic<int64_t> timeStamp_ = 0;
-    std::atomic<bool> commitWait_ = false;
-    std::string fileContent_;
-    ffrt::queue netPolicyFileEventQueue_;
+  void SendEvent(const AppExecFwk::InnerEvent::Pointer &event,
+                 uint32_t delayTime = 0);
+  void ProcessEvent(uint32_t eventId,
+                    std::shared_ptr<PolicyFileEvent> eventData);
+  std::atomic<int64_t> timeStamp_ = 0;
+  std::atomic<bool> commitWait_ = false;
+  std::string fileContent_;
+  ffrt::queue netPolicyFileEventQueue_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

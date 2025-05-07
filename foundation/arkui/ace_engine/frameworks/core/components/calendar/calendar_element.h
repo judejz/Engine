@@ -24,61 +24,61 @@
 namespace OHOS::Ace {
 
 class CalendarElement : public ComposedElement, public FocusGroup {
-    DECLARE_ACE_TYPE(CalendarElement, ComposedElement, FocusGroup);
+  DECLARE_ACE_TYPE(CalendarElement, ComposedElement, FocusGroup);
 
 public:
-    explicit CalendarElement(const ComposeId& id) : ComposedElement(id) {}
-    ~CalendarElement() override = default;
+  explicit CalendarElement(const ComposeId &id) : ComposedElement(id) {}
+  ~CalendarElement() override = default;
 
-    void PerformBuild() override;
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override
-    {
-        return false;
+  void PerformBuild() override;
+  bool RequestNextFocus(bool vertical, bool reverse,
+                        const Rect &rect) override {
+    return false;
+  }
+
+  void OnFocus() override {
+    FocusGroup::OnFocus();
+    if (calendarController_) {
+      calendarController_->NotifyFocusChanged(true);
     }
+  }
 
-    void OnFocus() override
-    {
-        FocusGroup::OnFocus();
-        if (calendarController_) {
-            calendarController_->NotifyFocusChanged(true);
-        }
+  void OnBlur() override {
+    FocusGroup::OnBlur();
+    if (calendarController_) {
+      calendarController_->NotifyFocusChanged(false);
     }
+  }
 
-    void OnBlur() override
-    {
-        FocusGroup::OnBlur();
-        if (calendarController_) {
-            calendarController_->NotifyFocusChanged(false);
-        }
-    }
-
-    void BuildCardCalendar(const RefPtr<CalendarComponent>& calendar, const RefPtr<Element>& element);
+  void BuildCardCalendar(const RefPtr<CalendarComponent> &calendar,
+                         const RefPtr<Element> &element);
 
 private:
-    void UpdateAttr(const RefPtr<CalendarComponent>& calendar);
-    void SetArrowImage(const RefPtr<Element>& element, bool isLeft);
-    void RegisterChangeEndListener(const RefPtr<CalendarComponent>& calendar, const RefPtr<Element>& element);
-    RefPtr<TextElement> GetTextElement(const RefPtr<Element>& flex);
+  void UpdateAttr(const RefPtr<CalendarComponent> &calendar);
+  void SetArrowImage(const RefPtr<Element> &element, bool isLeft);
+  void RegisterChangeEndListener(const RefPtr<CalendarComponent> &calendar,
+                                 const RefPtr<Element> &element);
+  RefPtr<TextElement> GetTextElement(const RefPtr<Element> &flex);
 
-    RefPtr<CalendarController> calendarController_;
-    RefPtr<RenderSwiper> renderSwiper_;
-    std::function<void(const std::string&)> dateEvent_;
+  RefPtr<CalendarController> calendarController_;
+  RefPtr<RenderSwiper> renderSwiper_;
+  std::function<void(const std::string &)> dateEvent_;
 };
 
 class CalendarMonthElement : public RenderElement, public FocusNode {
-    DECLARE_ACE_TYPE(CalendarMonthElement, RenderElement, FocusNode);
+  DECLARE_ACE_TYPE(CalendarMonthElement, RenderElement, FocusNode);
 
 public:
-    CalendarMonthElement() = default;
-    ~CalendarMonthElement() override = default;
+  CalendarMonthElement() = default;
+  ~CalendarMonthElement() override = default;
 
-    void Update() override;
-    bool OnKeyEvent(const KeyEvent& keyEvent) override;
-    void OnFocus() override;
-    void OnBlur() override;
+  void Update() override;
+  bool OnKeyEvent(const KeyEvent &keyEvent) override;
+  void OnFocus() override;
+  void OnBlur() override;
 
 private:
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect);
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect);
 };
 
 } // namespace OHOS::Ace

@@ -26,32 +26,32 @@ namespace OHOS::Rosen {
 namespace Drawing {
 class JsRegion final {
 public:
-    explicit JsRegion(std::shared_ptr<Region> region) : m_region(region) {};
-    ~JsRegion() {};
+  explicit JsRegion(std::shared_ptr<Region> region) : m_region(region){};
+  ~JsRegion(){};
 
-    static napi_value Init(napi_env env, napi_value exportObj);
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void* nativeObject, void* finalize);
+  static napi_value Init(napi_env env, napi_value exportObj);
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *nativeObject, void *finalize);
 
-    static napi_value IsPointContained(napi_env env, napi_callback_info info);
-    static napi_value IsRegionContained(napi_env env, napi_callback_info info);
-    static napi_value Op(napi_env env, napi_callback_info info);
-    static napi_value QuickReject(napi_env env, napi_callback_info info);
-    static napi_value SetRect(napi_env env, napi_callback_info info);
-    static napi_value SetPath(napi_env env, napi_callback_info info);
+  static napi_value IsPointContained(napi_env env, napi_callback_info info);
+  static napi_value IsRegionContained(napi_env env, napi_callback_info info);
+  static napi_value Op(napi_env env, napi_callback_info info);
+  static napi_value QuickReject(napi_env env, napi_callback_info info);
+  static napi_value SetRect(napi_env env, napi_callback_info info);
+  static napi_value SetPath(napi_env env, napi_callback_info info);
 
-    Region* GetRegion();
+  Region *GetRegion();
 
 private:
-    napi_value OnIsPointContained(napi_env env, napi_callback_info info);
-    napi_value OnIsRegionContained(napi_env env, napi_callback_info info);
-    napi_value OnOp(napi_env env, napi_callback_info info);
-    napi_value OnQuickReject(napi_env env, napi_callback_info info);
-    napi_value OnSetRect(napi_env env, napi_callback_info info);
-    napi_value OnSetPath(napi_env env, napi_callback_info info);
+  napi_value OnIsPointContained(napi_env env, napi_callback_info info);
+  napi_value OnIsRegionContained(napi_env env, napi_callback_info info);
+  napi_value OnOp(napi_env env, napi_callback_info info);
+  napi_value OnQuickReject(napi_env env, napi_callback_info info);
+  napi_value OnSetRect(napi_env env, napi_callback_info info);
+  napi_value OnSetPath(napi_env env, napi_callback_info info);
 
-    static thread_local napi_ref constructor_;
-    std::shared_ptr<Region> m_region = nullptr;
+  static thread_local napi_ref constructor_;
+  std::shared_ptr<Region> m_region = nullptr;
 };
 } // namespace Drawing
 } // namespace OHOS::Rosen

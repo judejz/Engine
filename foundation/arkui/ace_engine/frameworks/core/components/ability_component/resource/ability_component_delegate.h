@@ -23,47 +23,50 @@
 namespace OHOS::Ace {
 
 class AbilityComponentDelegate : public AbilityComponentResource {
-    DECLARE_ACE_TYPE(AbilityComponentDelegate, AbilityComponentResource);
+  DECLARE_ACE_TYPE(AbilityComponentDelegate, AbilityComponentResource);
 
 public:
-    enum class State : char {
-        WAITING_FOR_SIZE,
-        CREATING,
-        CREATED,
-        CREATE_FAILED,
-        RELEASED,
-    };
+  enum class State : char {
+    WAITING_FOR_SIZE,
+    CREATING,
+    CREATED,
+    CREATE_FAILED,
+    RELEASED,
+  };
 
-    AbilityComponentDelegate() = delete;
-    ~AbilityComponentDelegate() override;
-    AbilityComponentDelegate(const RefPtr<AbilityComponent>& abilityComponent, const WeakPtr<PipelineContext>& context,
-        const std::string& type);
+  AbilityComponentDelegate() = delete;
+  ~AbilityComponentDelegate() override;
+  AbilityComponentDelegate(const RefPtr<AbilityComponent> &abilityComponent,
+                           const WeakPtr<PipelineContext> &context,
+                           const std::string &type);
 
-    void CreatePlatformResource(const WeakPtr<PipelineContext>& context, const Rect& rect);
-    void ReleasePlatformResource();
-    void UpdateRenderRect(const Rect& rect);
+  void CreatePlatformResource(const WeakPtr<PipelineContext> &context,
+                              const Rect &rect);
+  void ReleasePlatformResource();
+  void UpdateRenderRect(const Rect &rect);
 
 private:
-    void CreatePluginResource(const WeakPtr<PipelineContext>& context, const Rect& rect);
-    void Stop();
-    void RegisterEvent();
-    void UnregisterEvent();
-    void InitControllerImpl();
+  void CreatePluginResource(const WeakPtr<PipelineContext> &context,
+                            const Rect &rect);
+  void Stop();
+  void RegisterEvent();
+  void UnregisterEvent();
+  void InitControllerImpl();
 
-    // Events of ability component.
-    void OnReady() const;
-    void OnDestroy() const;
-    void OnAbilityCreated(const std::string& param) const;
-    void OnAbilityMovedFront() const;
-    void OnAbilityWillRemove() const;
+  // Events of ability component.
+  void OnReady() const;
+  void OnDestroy() const;
+  void OnAbilityCreated(const std::string &param) const;
+  void OnAbilityMovedFront() const;
+  void OnAbilityWillRemove() const;
 
-    // Implement of methods of ability component.
-    void StartAbility(const std::string& want);
-    void PerformBackPress();
-    int32_t GetStackCount();
+  // Implement of methods of ability component.
+  void StartAbility(const std::string &want);
+  void PerformBackPress();
+  int32_t GetStackCount();
 
-    RefPtr<AbilityComponent> abilityComponent_;
-    State state_ { State::WAITING_FOR_SIZE };
+  RefPtr<AbilityComponent> abilityComponent_;
+  State state_{State::WAITING_FOR_SIZE};
 };
 
 } // namespace OHOS::Ace

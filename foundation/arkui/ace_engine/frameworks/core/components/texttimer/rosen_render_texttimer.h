@@ -22,13 +22,13 @@
 
 namespace OHOS::Ace {
 class RosenRenderTextTimer : public RenderTextTimer {
-    DECLARE_ACE_TYPE(RosenRenderTextTimer, RenderTextTimer);
+  DECLARE_ACE_TYPE(RosenRenderTextTimer, RenderTextTimer);
 
 public:
-    RosenRenderTextTimer() = default;
-    ~RosenRenderTextTimer() override = default;
+  RosenRenderTextTimer() = default;
+  ~RosenRenderTextTimer() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 };
 } // namespace OHOS::Ace
 

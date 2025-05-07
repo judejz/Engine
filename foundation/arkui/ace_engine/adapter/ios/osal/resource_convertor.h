@@ -16,19 +16,22 @@
 #ifndef FOUNDATION_ACE_ADAPTER_IOS_OSAL_RESOURCE_CONVERTOR_H
 #define FOUNDATION_ACE_ADAPTER_IOS_OSAL_RESOURCE_CONVERTOR_H
 
-#include "resource_manager.h"
-#include "base/utils/utils.h"
 #include "base/utils/resource_configuration.h"
+#include "base/utils/utils.h"
 #include "core/common/ace_application_info.h"
+#include "resource_manager.h"
 
 namespace OHOS::Ace {
 Global::Resource::DeviceType ConvertDeviceTypeToGlobal(DeviceType type);
-Global::Resource::Direction ConvertDirectionToGlobal(DeviceOrientation orientation);
+Global::Resource::Direction
+ConvertDirectionToGlobal(DeviceOrientation orientation);
 Global::Resource::ScreenDensity ConvertDensityToGlobal(double density);
-std::shared_ptr<Global::Resource::ResConfig> ConvertConfigToGlobal(const ResourceConfiguration& config);
+std::shared_ptr<Global::Resource::ResConfig>
+ConvertConfigToGlobal(const ResourceConfiguration &config);
 
 DeviceType ConvertDeviceTypeToAce(Global::Resource::DeviceType type);
-DeviceOrientation ConvertDirectionToAce(Global::Resource::Direction orientation);
+DeviceOrientation
+ConvertDirectionToAce(Global::Resource::Direction orientation);
 double ConvertDensityToAce(Global::Resource::ScreenDensity density);
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_ADAPTER_IOS_OSAL_RESOURCE_CONVERTOR_H

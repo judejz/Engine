@@ -31,35 +31,36 @@ constexpr int32_t MAX_SURFACE_SIZE = 8000;
 namespace OHOS::Ace::NG {
 WebLayoutAlgorithm::WebLayoutAlgorithm() = default;
 
-void WebLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
-{
-    CHECK_NULL_VOID(layoutWrapper);
-    auto host = layoutWrapper->GetHostNode();
-    CHECK_NULL_VOID(host);
-    auto pattern = DynamicCast<WebPattern>(host->GetPattern());
-    CHECK_NULL_VOID(pattern);
-    auto geometryNode = layoutWrapper->GetGeometryNode();
-    CHECK_NULL_VOID(geometryNode);
-    BoxLayoutAlgorithm::Measure(layoutWrapper);
-    int frameWidth = geometryNode->GetFrameSize().Width();
-    int rootLayerHeight = pattern->GetRootLayerHeight();
-    auto renderMode = pattern->GetRenderMode();
-    if (pattern->GetLayoutMode() == WebLayoutMode::FIT_CONTENT && IsValidRootLayer(frameWidth, renderMode) &&
-        IsValidRootLayer(rootLayerHeight, renderMode)) {
-        auto drawSize = SizeF(frameWidth, rootLayerHeight);
-        TAG_LOGD(AceLogTag::ACE_WEB, "WebLayoutAlgorithm::Measure,drawSize : %{public}s", drawSize.ToString().c_str());
-        layoutWrapper->GetGeometryNode()->SetFrameSize(drawSize);
-    }
+void WebLayoutAlgorithm::Measure(LayoutWrapper *layoutWrapper) {
+  CHECK_NULL_VOID(layoutWrapper);
+  auto host = layoutWrapper->GetHostNode();
+  CHECK_NULL_VOID(host);
+  auto pattern = DynamicCast<WebPattern>(host->GetPattern());
+  CHECK_NULL_VOID(pattern);
+  auto geometryNode = layoutWrapper->GetGeometryNode();
+  CHECK_NULL_VOID(geometryNode);
+  BoxLayoutAlgorithm::Measure(layoutWrapper);
+  int frameWidth = geometryNode->GetFrameSize().Width();
+  int rootLayerHeight = pattern->GetRootLayerHeight();
+  auto renderMode = pattern->GetRenderMode();
+  if (pattern->GetLayoutMode() == WebLayoutMode::FIT_CONTENT &&
+      IsValidRootLayer(frameWidth, renderMode) &&
+      IsValidRootLayer(rootLayerHeight, renderMode)) {
+    auto drawSize = SizeF(frameWidth, rootLayerHeight);
+    TAG_LOGD(AceLogTag::ACE_WEB,
+             "WebLayoutAlgorithm::Measure,drawSize : %{public}s",
+             drawSize.ToString().c_str());
+    layoutWrapper->GetGeometryNode()->SetFrameSize(drawSize);
+  }
 }
 
-bool WebLayoutAlgorithm::IsValidRootLayer(int32_t x, RenderMode renderMode)
-{
-    int32_t maxSize = 0;
-    if (renderMode == RenderMode::SYNC_RENDER) {
-        maxSize = MAX_TEXTURE_SIZE;
-    } else {
-        maxSize = MAX_SURFACE_SIZE;
-    }
-    return x > 0 && x <= maxSize;
+bool WebLayoutAlgorithm::IsValidRootLayer(int32_t x, RenderMode renderMode) {
+  int32_t maxSize = 0;
+  if (renderMode == RenderMode::SYNC_RENDER) {
+    maxSize = MAX_TEXTURE_SIZE;
+  } else {
+    maxSize = MAX_SURFACE_SIZE;
+  }
+  return x > 0 && x <= maxSize;
 }
 } // namespace OHOS::Ace::NG

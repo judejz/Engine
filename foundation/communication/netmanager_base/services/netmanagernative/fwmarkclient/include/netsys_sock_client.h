@@ -23,7 +23,8 @@
 extern "C" {
 #endif
 
-bool ohos_socket_hook_initialize(const SocketDispatchType*, bool*, const char*);
+bool ohos_socket_hook_initialize(const SocketDispatchType *, bool *,
+                                 const char *);
 void ohos_socket_hook_finalize(void);
 bool ohos_socket_hook_get_hook_flag(void);
 bool ohos_socket_hook_set_hook_flag(bool);

@@ -24,23 +24,23 @@ namespace OHOS {
 namespace Media {
 class AVSharedMemoryExt : public AVMemory {
 public:
-    AVSharedMemoryExt();
-    ~AVSharedMemoryExt() override;
-    uint8_t *GetAddr() override;
-    MemoryType GetMemoryType() override;
-    int32_t GetFileDescriptor() override;
-    MemoryFlag GetMemoryFlag() override;
+  AVSharedMemoryExt();
+  ~AVSharedMemoryExt() override;
+  uint8_t *GetAddr() override;
+  MemoryType GetMemoryType() override;
+  int32_t GetFileDescriptor() override;
+  MemoryFlag GetMemoryFlag() override;
 
 private:
-    Status Init() override;
-    Status Init(MessageParcel &parcel) override;
-    bool WriteToMessageParcel(MessageParcel &parcel) override;
-    bool ReadFromMessageParcel(MessageParcel &parcel) override;
-    void UnMapMemoryAddr() noexcept;
-    Status MapMemoryAddr();
-    int32_t fd_;
-    bool isFirstFlag_;
-    MemoryFlag memFlag_;
+  Status Init() override;
+  Status Init(MessageParcel &parcel) override;
+  bool WriteToMessageParcel(MessageParcel &parcel) override;
+  bool ReadFromMessageParcel(MessageParcel &parcel) override;
+  void UnMapMemoryAddr() noexcept;
+  Status MapMemoryAddr();
+  int32_t fd_;
+  bool isFirstFlag_;
+  MemoryFlag memFlag_;
 };
 } // namespace Media
 } // namespace OHOS

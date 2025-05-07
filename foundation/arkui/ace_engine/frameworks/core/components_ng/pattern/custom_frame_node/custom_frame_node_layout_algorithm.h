@@ -21,27 +21,27 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT CustomFrameNodeLayoutAlgorithm : public StackLayoutAlgorithm {
-    DECLARE_ACE_TYPE(CustomFrameNodeLayoutAlgorithm, StackLayoutAlgorithm);
+  DECLARE_ACE_TYPE(CustomFrameNodeLayoutAlgorithm, StackLayoutAlgorithm);
 
 public:
-    CustomFrameNodeLayoutAlgorithm() = default;
-    ~CustomFrameNodeLayoutAlgorithm() override = default;
+  CustomFrameNodeLayoutAlgorithm() = default;
+  ~CustomFrameNodeLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override
-    {
-        auto layoutConstraint = layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
-        for (auto&& child : layoutWrapper->GetAllChildrenWithBuild()) {
-            if (child->GetHostTag() == "RenderNode") {
-                child->Measure(std::nullopt);
-            } else {
-                child->Measure(layoutConstraint);
-            }
-        }
-        PerformMeasureSelf(layoutWrapper);
+  void Measure(LayoutWrapper *layoutWrapper) override {
+    auto layoutConstraint =
+        layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
+    for (auto &&child : layoutWrapper->GetAllChildrenWithBuild()) {
+      if (child->GetHostTag() == "RenderNode") {
+        child->Measure(std::nullopt);
+      } else {
+        child->Measure(layoutConstraint);
+      }
     }
+    PerformMeasureSelf(layoutWrapper);
+  }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(CustomFrameNodeLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(CustomFrameNodeLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

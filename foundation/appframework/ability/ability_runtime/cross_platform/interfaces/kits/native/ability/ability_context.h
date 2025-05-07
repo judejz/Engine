@@ -23,38 +23,42 @@ namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {
 using ErrCode = int32_t;
-using RuntimeTask = std::function<void(int, const AAFwk::Want&)>;
+using RuntimeTask = std::function<void(int, const AAFwk::Want &)>;
 
 class AbilityContext : public Context {
 public:
-    virtual ~AbilityContext() = default;
+  virtual ~AbilityContext() = default;
 
-    virtual int32_t StartAbility(const AAFwk::Want& want, int requestCode) = 0;
+  virtual int32_t StartAbility(const AAFwk::Want &want, int requestCode) = 0;
 
-    virtual std::shared_ptr<AppExecFwk::AbilityInfo> GetAbilityInfo() const = 0;
+  virtual std::shared_ptr<AppExecFwk::AbilityInfo> GetAbilityInfo() const = 0;
 
-    virtual int32_t TerminateSelf() = 0;
+  virtual int32_t TerminateSelf() = 0;
 
-    virtual int32_t CloseAbility() = 0;
+  virtual int32_t CloseAbility() = 0;
 
-    virtual std::shared_ptr<Configuration> GetConfiguration() override;
+  virtual std::shared_ptr<Configuration> GetConfiguration() override;
 
-    virtual int32_t StartAbilityForResult(const AAFwk::Want& want, int32_t requestCode, RuntimeTask&& task) = 0;
+  virtual int32_t StartAbilityForResult(const AAFwk::Want &want,
+                                        int32_t requestCode,
+                                        RuntimeTask &&task) = 0;
 
-    virtual int32_t TerminateAbilityWithResult(const AAFwk::Want& want, int32_t resultCode) = 0;
+  virtual int32_t TerminateAbilityWithResult(const AAFwk::Want &want,
+                                             int32_t resultCode) = 0;
 
-    virtual void OnAbilityResult(int32_t requestCode, int32_t resultCode, const AAFwk::Want& resultWant) = 0;
+  virtual void OnAbilityResult(int32_t requestCode, int32_t resultCode,
+                               const AAFwk::Want &resultWant) = 0;
 
-    virtual int32_t ReportDrawnCompleted() = 0;
+  virtual int32_t ReportDrawnCompleted() = 0;
 
-    using SelfType = AbilityContext;
-    static const size_t CONTEXT_TYPE_ID;
+  using SelfType = AbilityContext;
+  static const size_t CONTEXT_TYPE_ID;
 
 protected:
-    bool IsContext(size_t contextTypeId) override
-    {
-        return contextTypeId == CONTEXT_TYPE_ID || Context::IsContext(contextTypeId);
-    }
+  bool IsContext(size_t contextTypeId) override {
+    return contextTypeId == CONTEXT_TYPE_ID ||
+           Context::IsContext(contextTypeId);
+  }
 };
 } // namespace Platform
 } // namespace AbilityRuntime

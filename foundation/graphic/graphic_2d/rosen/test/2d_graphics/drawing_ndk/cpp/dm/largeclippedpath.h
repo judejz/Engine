@@ -20,21 +20,20 @@
 #include "test_base.h"
 
 class LargeClippedPath : public TestBase {
-    uint32_t defaultBitmapWidth = 1000;  // 1000是位图宽度
-    uint32_t defaultBitmapHeight = 1000; // 1000是位图高度
+  uint32_t defaultBitmapWidth = 1000;  // 1000是位图宽度
+  uint32_t defaultBitmapHeight = 1000; // 1000是位图高度
 
 public:
-    explicit LargeClippedPath(OH_Drawing_PathFillType type) : fType(type)
-    {
-        bitmapWidth_ = defaultBitmapWidth;
-        bitmapHeight_ = defaultBitmapHeight;
-        fileName_ = "largeclippedpath";
-    }
+  explicit LargeClippedPath(OH_Drawing_PathFillType type) : fType(type) {
+    bitmapWidth_ = defaultBitmapWidth;
+    bitmapHeight_ = defaultBitmapHeight;
+    fileName_ = "largeclippedpath";
+  }
 
-    ~LargeClippedPath() override {};
+  ~LargeClippedPath() override{};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
-    OH_Drawing_PathFillType fType;
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
+  OH_Drawing_PathFillType fType;
 };
 #endif // LARGE_CLIPPED_PATH_H

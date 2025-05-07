@@ -17,23 +17,24 @@
 #define RENDER_SERVICE_CORE_PIPELINE_RS_RCD_CONFIG_H
 
 #pragma once
+#include "image/bitmap.h"
+#include <cstdlib>
+#include <cstring>
+#include <iostream>
 #include <libxml/parser.h>
 #include <libxml/tree.h>
-#include "image/bitmap.h"
-#include <cstring>
-#include <vector>
-#include <iostream>
-#include <cstdlib>
 #include <unordered_map>
+#include <vector>
 
-#include "securec.h"
 #include "platform/common/rs_log.h"
+#include "securec.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace rs_rcd {
 
-const char PATH_CONFIG_FILE[] = "/sys_prod/etc/display/RoundCornerDisplay/config.xml";
+const char PATH_CONFIG_FILE[] =
+    "/sys_prod/etc/display/RoundCornerDisplay/config.xml";
 const char PATH_CONFIG_DIR[] = "/sys_prod/etc/display/RoundCornerDisplay";
 
 const char NODE_ROUNDCORNERDISPLAY[] = "RoundCornerDisplay";
@@ -71,108 +72,113 @@ const char ATTR_CLDHEIGHT[] = "CldHeight";
 const char ATTR_DEFAULT[] = "default";
 
 struct XMLReader {
-    static bool RegexMatch(const std::string& str, const std::string& pattern);
-    static bool RegexMatchNum(std::string& str);
-    static xmlNodePtr FindNode(const xmlNodePtr& src, const std::string& index);
-    static std::string ReadAttrStr(const xmlNodePtr& src, const std::string& attr);
-    static int ReadAttrInt(const xmlNodePtr& src, const std::string& attr);
-    static float ReadAttrFloat(const xmlNodePtr& src, const std::string& attr);
-    static bool ReadAttrBool(const xmlNodePtr& src, const std::string& attr);
+  static bool RegexMatch(const std::string &str, const std::string &pattern);
+  static bool RegexMatchNum(std::string &str);
+  static xmlNodePtr FindNode(const xmlNodePtr &src, const std::string &index);
+  static std::string ReadAttrStr(const xmlNodePtr &src,
+                                 const std::string &attr);
+  static int ReadAttrInt(const xmlNodePtr &src, const std::string &attr);
+  static float ReadAttrFloat(const xmlNodePtr &src, const std::string &attr);
+  static bool ReadAttrBool(const xmlNodePtr &src, const std::string &attr);
 };
 
 struct SupportConfig {
-    bool support = false;
-    int mode = 0;
-    bool ReadXmlNode(const xmlNodePtr& ptr, const std::string& supportAttr, const std::string& modeAttr);
+  bool support = false;
+  int mode = 0;
+  bool ReadXmlNode(const xmlNodePtr &ptr, const std::string &supportAttr,
+                   const std::string &modeAttr);
 };
 
 struct RoundCornerLayer {
-    std::string fileName;
-    int offsetX = 0;
-    int offsetY = 0;
-    std::string binFileName;
-    int bufferSize = 0;
-    int cldWidth = 0;
-    int cldHeight = 0;
-    uint32_t layerWidth = 0;
-    uint32_t layerHeight = 0;
-    Drawing::Bitmap* curBitmap = nullptr;
-    bool ReadXmlNode(const xmlNodePtr& ptr, const std::vector<std::string>& attrArray);
+  std::string fileName;
+  int offsetX = 0;
+  int offsetY = 0;
+  std::string binFileName;
+  int bufferSize = 0;
+  int cldWidth = 0;
+  int cldHeight = 0;
+  uint32_t layerWidth = 0;
+  uint32_t layerHeight = 0;
+  Drawing::Bitmap *curBitmap = nullptr;
+  bool ReadXmlNode(const xmlNodePtr &ptr,
+                   const std::vector<std::string> &attrArray);
 };
 
 struct RoundCornerHardware {
-    bool resourceChanged = false;
-    RoundCornerLayer* topLayer = nullptr;
-    RoundCornerLayer* bottomLayer = nullptr;
+  bool resourceChanged = false;
+  RoundCornerLayer *topLayer = nullptr;
+  RoundCornerLayer *bottomLayer = nullptr;
 };
 
 struct RogPortrait {
-    RoundCornerLayer layerUp;
-    RoundCornerLayer layerDown;
-    RoundCornerLayer layerHide;
-    bool ReadXmlNode(const xmlNodePtr& portraitNodePtr);
+  RoundCornerLayer layerUp;
+  RoundCornerLayer layerDown;
+  RoundCornerLayer layerHide;
+  bool ReadXmlNode(const xmlNodePtr &portraitNodePtr);
 };
 
 struct RogLandscape {
-    RoundCornerLayer layerUp;
-    bool ReadXmlNode(const xmlNodePtr& landNodePtr);
+  RoundCornerLayer layerUp;
+  bool ReadXmlNode(const xmlNodePtr &landNodePtr);
 };
 
 struct ROGSetting {
-    int width = 0;
-    int height = 0;
-    std::unordered_map<std::string, RogPortrait> portraitMap;
-    std::unordered_map<std::string, RogLandscape> landscapeMap;
-    bool ReadXmlNode(const xmlNodePtr& rogNodePtr);
+  int width = 0;
+  int height = 0;
+  std::unordered_map<std::string, RogPortrait> portraitMap;
+  std::unordered_map<std::string, RogLandscape> landscapeMap;
+  bool ReadXmlNode(const xmlNodePtr &rogNodePtr);
 };
 
 struct SurfaceConfig {
-    SupportConfig topSurface;
-    SupportConfig bottomSurface;
-    bool ReadXmlNode(const xmlNodePtr& surfaceConfigNodePtr);
+  SupportConfig topSurface;
+  SupportConfig bottomSurface;
+  bool ReadXmlNode(const xmlNodePtr &surfaceConfigNodePtr);
 };
 
 struct SideRegionConfig {
-    SupportConfig sideRegion;
-    bool ReadXmlNode(const xmlNodePtr& sideRegionNodePtr);
+  SupportConfig sideRegion;
+  bool ReadXmlNode(const xmlNodePtr &sideRegionNodePtr);
 };
 
 struct HardwareComposer {
-    bool support = false;
-    bool ReadXmlNode(const xmlNodePtr& ptr, const std::string& supportAttr);
+  bool support = false;
+  bool ReadXmlNode(const xmlNodePtr &ptr, const std::string &supportAttr);
 };
 
 struct HardwareComposerConfig {
-    HardwareComposer hardwareComposer;
-    bool ReadXmlNode(const xmlNodePtr& hardwareComposerNodePtr);
+  HardwareComposer hardwareComposer;
+  bool ReadXmlNode(const xmlNodePtr &hardwareComposerNodePtr);
 };
 
 struct LCDModel {
-    LCDModel() {}
-    virtual ~LCDModel();
-    std::string name;
-    SurfaceConfig surfaceConfig;
-    SideRegionConfig sideRegionConfig;
-    HardwareComposerConfig hardwareConfig;
-    std::vector<ROGSetting*> rogs;
-    bool ReadXmlNode(const xmlNodePtr& lcdNodePtr);
-    SurfaceConfig GetSurfaceConfig() const;
-    SideRegionConfig GetSideRegionConfig() const;
-    HardwareComposerConfig GetHardwareComposerConfig() const;
-    ROGSetting* GetRog(const int w, const int h) const;
+  LCDModel() {}
+  virtual ~LCDModel();
+  std::string name;
+  SurfaceConfig surfaceConfig;
+  SideRegionConfig sideRegionConfig;
+  HardwareComposerConfig hardwareConfig;
+  std::vector<ROGSetting *> rogs;
+  bool ReadXmlNode(const xmlNodePtr &lcdNodePtr);
+  SurfaceConfig GetSurfaceConfig() const;
+  SideRegionConfig GetSideRegionConfig() const;
+  HardwareComposerConfig GetHardwareComposerConfig() const;
+  ROGSetting *GetRog(const int w, const int h) const;
 };
 
 struct RCDConfig {
-    RCDConfig() {}
-    virtual ~RCDConfig();
-    static void PrintLayer(const std::string& name, const rs_rcd::RoundCornerLayer& layer);
-    static void PrintParseRog(rs_rcd::ROGSetting* rog);
-    LCDModel* GetLcdModel(const std::string& name) const;
-    bool Load(const std::string& configFile);
+  RCDConfig() {}
+  virtual ~RCDConfig();
+  static void PrintLayer(const std::string &name,
+                         const rs_rcd::RoundCornerLayer &layer);
+  static void PrintParseRog(rs_rcd::ROGSetting *rog);
+  LCDModel *GetLcdModel(const std::string &name) const;
+  bool Load(const std::string &configFile);
+
 private:
-    xmlDocPtr pDoc = nullptr;
-    xmlNodePtr pRoot = nullptr;
-    std::vector<LCDModel*> lcdModels;
+  xmlDocPtr pDoc = nullptr;
+  xmlNodePtr pRoot = nullptr;
+  std::vector<LCDModel *> lcdModels;
 };
 } // namespace rs_rcd
 } // namespace Rosen

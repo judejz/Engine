@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "interfaces/inner_api/ace/ui_event_observer.h"
+#include "gtest/gtest.h"
 
 #include "base/log/log.h"
 #include "base/memory/ace_type.h"
@@ -33,50 +33,52 @@ using namespace testing::ext;
 namespace OHOS::Ace {
 class DemoUIEventObserver : public UIEventObserver {
 public:
-    DemoUIEventObserver() = default;
-    ~DemoUIEventObserver() override = default;
+  DemoUIEventObserver() = default;
+  ~DemoUIEventObserver() override = default;
 
-    int32_t GetEventType() const
-    {
-        return eventType_;
-    }
+  int32_t GetEventType() const { return eventType_; }
 
-    virtual void NotifyUIEvent(int32_t eventType, const std::unordered_map<std::string, std::string>& eventParams)
-    {
-        LOGI("NotifyUIEvent eventType %{public}d", eventType);
-        eventType_ = eventType;
-    }
+  virtual void NotifyUIEvent(
+      int32_t eventType,
+      const std::unordered_map<std::string, std::string> &eventParams) {
+    LOGI("NotifyUIEvent eventType %{public}d", eventType);
+    eventType_ = eventType;
+  }
 
 private:
-    int32_t eventType_;
+  int32_t eventType_;
 };
 
 class EventRecorderTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
-    void SetUp() {}
-    void TearDown() {}
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
+  void SetUp() {}
+  void TearDown() {}
 };
 
-void GetConfig(std::string& config)
-{
-    config =
-        "{\"enable\":true,\"switch\":{\"page\":true,\"component\":true,\"exposure\":true},\"config\":[{\"pageUrl\":"
-        "\"pages/"
-        "Index\",\"shareNode\":[\"hahaha\",\"btn_TitleExpand\",\"btn_OpenSelf\",\"btn_Screenshot\",\"btn_inspect\","
-        "\"btn_xxx\",\"\"],\"exposureCfg\":[{\"id\":\"btn_Grid\",\"ratio\":0.75,\"duration\":5000},{\"id\":\"btn_"
-        "TitleExpand\",\"ratio\":0.9,\"duration\":1000}]},{\"pageUrl\":\"pages/"
-        "ScrollPage\",\"shareNode\":[\"scroll_item_1\"],\"exposureCfg\":[{\"id\":\"scroll_item_2\",\"ratio\":0.85,"
-        "\"duration\":5000},{\"id\":\"scroll_item_12\",\"ratio\":0.4,\"duration\":3000}]}]}";
+void GetConfig(std::string &config) {
+  config =
+      "{\"enable\":true,\"switch\":{\"page\":true,\"component\":true,"
+      "\"exposure\":true},\"config\":[{\"pageUrl\":"
+      "\"pages/"
+      "Index\",\"shareNode\":[\"hahaha\",\"btn_TitleExpand\",\"btn_OpenSelf\","
+      "\"btn_Screenshot\",\"btn_inspect\","
+      "\"btn_xxx\",\"\"],\"exposureCfg\":[{\"id\":\"btn_Grid\",\"ratio\":0.75,"
+      "\"duration\":5000},{\"id\":\"btn_"
+      "TitleExpand\",\"ratio\":0.9,\"duration\":1000}]},{\"pageUrl\":\"pages/"
+      "ScrollPage\",\"shareNode\":[\"scroll_item_1\"],\"exposureCfg\":[{\"id\":"
+      "\"scroll_item_2\",\"ratio\":0.85,"
+      "\"duration\":5000},{\"id\":\"scroll_item_12\",\"ratio\":0.4,"
+      "\"duration\":3000}]}]}";
 }
 
-RefPtr<NG::FrameNode> CreatePageNode(const std::string pageUrl)
-{
-    auto pageNodeId = ElementRegister::GetInstance()->MakeUniqueId();
-    return NG::FrameNode::GetOrCreateFrameNode("page", pageNodeId, [pageUrl]() {
-        return AceType::MakeRefPtr<NG::PagePattern>(AceType::MakeRefPtr<NG::PageInfo>(1, pageUrl, pageUrl + ".js"));
-    });
+RefPtr<NG::FrameNode> CreatePageNode(const std::string pageUrl) {
+  auto pageNodeId = ElementRegister::GetInstance()->MakeUniqueId();
+  return NG::FrameNode::GetOrCreateFrameNode("page", pageNodeId, [pageUrl]() {
+    return AceType::MakeRefPtr<NG::PagePattern>(
+        AceType::MakeRefPtr<NG::PageInfo>(1, pageUrl, pageUrl + ".js"));
+  });
 }
 
 /**
@@ -84,50 +86,54 @@ RefPtr<NG::FrameNode> CreatePageNode(const std::string pageUrl)
  * @tc.desc: Test register.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, EventRecorderTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. call the Register first.
-     * @tc.expected: step1. register success.
-     */
-    std::string config;
-    GetConfig(config);
-    auto observer = std::make_shared<DemoUIEventObserver>();
-    Recorder::EventController::Get().Register(config, observer);
+HWTEST_F(EventRecorderTest, EventRecorderTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. call the Register first.
+   * @tc.expected: step1. register success.
+   */
+  std::string config;
+  GetConfig(config);
+  auto observer = std::make_shared<DemoUIEventObserver>();
+  Recorder::EventController::Get().Register(config, observer);
 
-    Recorder::NodeDataCache::Get().OnPageShow("pages/Index");
+  Recorder::NodeDataCache::Get().OnPageShow("pages/Index");
 
-    Recorder::ExposureCfg exposureCfg = { "", 0.0, 0 };
-    Recorder::NodeDataCache::Get().GetExposureCfg("pages/Index", "btn_Grid", exposureCfg);
-    EXPECT_EQ(exposureCfg.id, "btn_Grid");
-    EXPECT_EQ(exposureCfg.duration, 5000);
+  Recorder::ExposureCfg exposureCfg = {"", 0.0, 0};
+  Recorder::NodeDataCache::Get().GetExposureCfg("pages/Index", "btn_Grid",
+                                                exposureCfg);
+  EXPECT_EQ(exposureCfg.id, "btn_Grid");
+  EXPECT_EQ(exposureCfg.duration, 5000);
 
-    exposureCfg = { "", 0.0, 0 };
-    Recorder::NodeDataCache::Get().GetExposureCfg("pages/Index", "", exposureCfg);
-    EXPECT_EQ(exposureCfg.id, "");
+  exposureCfg = {"", 0.0, 0};
+  Recorder::NodeDataCache::Get().GetExposureCfg("pages/Index", "", exposureCfg);
+  EXPECT_EQ(exposureCfg.id, "");
 
-    exposureCfg = { "", 0.0, 0 };
-    Recorder::NodeDataCache::Get().GetExposureCfg("pages/Index", "xyz", exposureCfg);
-    EXPECT_EQ(exposureCfg.id, "");
+  exposureCfg = {"", 0.0, 0};
+  Recorder::NodeDataCache::Get().GetExposureCfg("pages/Index", "xyz",
+                                                exposureCfg);
+  EXPECT_EQ(exposureCfg.id, "");
 
-    Recorder::NodeDataCache::Get().OnPageShow("pages/ScrollPage");
-    exposureCfg = { "", 0.0, 0 };
-    Recorder::NodeDataCache::Get().GetExposureCfg("pages/ScrollPage", "btn_Grid", exposureCfg);
-    EXPECT_EQ(exposureCfg.id, "");
+  Recorder::NodeDataCache::Get().OnPageShow("pages/ScrollPage");
+  exposureCfg = {"", 0.0, 0};
+  Recorder::NodeDataCache::Get().GetExposureCfg("pages/ScrollPage", "btn_Grid",
+                                                exposureCfg);
+  EXPECT_EQ(exposureCfg.id, "");
 
-    exposureCfg = { "", 0.0, 0 };
-    Recorder::NodeDataCache::Get().GetExposureCfg("pages/ScrollPage", "scroll_item_2", exposureCfg);
-    EXPECT_EQ(exposureCfg.id, "scroll_item_2");
-    EXPECT_NEAR(exposureCfg.ratio, 0.85, 0.00001f);
+  exposureCfg = {"", 0.0, 0};
+  Recorder::NodeDataCache::Get().GetExposureCfg("pages/ScrollPage",
+                                                "scroll_item_2", exposureCfg);
+  EXPECT_EQ(exposureCfg.id, "scroll_item_2");
+  EXPECT_NEAR(exposureCfg.ratio, 0.85, 0.00001f);
 
-    /**
-     * @tc.steps: step2. call the Unregister first.
-     * @tc.expected: step2. unregister success.
-     */
-    Recorder::EventController::Get().Unregister(observer);
-    exposureCfg = { "", 0.0, 0 };
-    Recorder::NodeDataCache::Get().GetExposureCfg("pages/ScrollPage", "scroll_item_2", exposureCfg);
-    EXPECT_EQ(exposureCfg.id, "");
+  /**
+   * @tc.steps: step2. call the Unregister first.
+   * @tc.expected: step2. unregister success.
+   */
+  Recorder::EventController::Get().Unregister(observer);
+  exposureCfg = {"", 0.0, 0};
+  Recorder::NodeDataCache::Get().GetExposureCfg("pages/ScrollPage",
+                                                "scroll_item_2", exposureCfg);
+  EXPECT_EQ(exposureCfg.id, "");
 }
 
 /**
@@ -135,63 +141,65 @@ HWTEST_F(EventRecorderTest, EventRecorderTest001, TestSize.Level1)
  * @tc.desc: Test node data cache.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, EventRecorderTest002, TestSize.Level1)
-{
-    std::string config;
-    GetConfig(config);
-    auto observer = std::make_shared<DemoUIEventObserver>();
-    Recorder::EventController::Get().Register(config, observer);
+HWTEST_F(EventRecorderTest, EventRecorderTest002, TestSize.Level1) {
+  std::string config;
+  GetConfig(config);
+  auto observer = std::make_shared<DemoUIEventObserver>();
+  Recorder::EventController::Get().Register(config, observer);
 
-    /**
-     * @tc.steps: step1. test index page.
-     * @tc.expected: step1. get value success.
-     */
-    Recorder::NodeDataCache::Get().OnPageShow("pages/Index");
-    auto pageNode = CreatePageNode("pages/Index");
+  /**
+   * @tc.steps: step1. test index page.
+   * @tc.expected: step1. get value success.
+   */
+  Recorder::NodeDataCache::Get().OnPageShow("pages/Index");
+  auto pageNode = CreatePageNode("pages/Index");
 
-    Recorder::NodeDataCache::Get().PutString(pageNode, "btn_TitleExpand", "abc");
-    Recorder::NodeDataCache::Get().PutInt(pageNode, "btn_OpenSelf", 2);
-    Recorder::NodeDataCache::Get().PutBool(pageNode, "btn_Screenshot", true);
-    Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_inspect", "inspect", 11);
-    Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_xxx", "xxx", true);
-    std::vector<std::string> values = { "a", "b", "c" };
-    Recorder::NodeDataCache::Get().PutMultiple(pageNode, "hahaha", "xixi", values);
-    auto nodeValues = std::unordered_map<std::string, std::string>();
-    nodeValues.emplace("btn_TitleExpand", "");
-    nodeValues.emplace("btn_OpenSelf", "");
-    nodeValues.emplace("btn_Screenshot", "");
-    nodeValues.emplace("btn_inspect", "");
-    nodeValues.emplace("btn_xxx", "");
-    nodeValues.emplace("hahaha", "");
-    nodeValues.emplace("hello", "");
-    nodeValues.emplace("world", "xyz");
-    Recorder::NodeDataCache::Get().GetNodeData("pages/Index", nodeValues);
+  Recorder::NodeDataCache::Get().PutString(pageNode, "btn_TitleExpand", "abc");
+  Recorder::NodeDataCache::Get().PutInt(pageNode, "btn_OpenSelf", 2);
+  Recorder::NodeDataCache::Get().PutBool(pageNode, "btn_Screenshot", true);
+  Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_inspect", "inspect",
+                                             11);
+  Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_xxx", "xxx", true);
+  std::vector<std::string> values = {"a", "b", "c"};
+  Recorder::NodeDataCache::Get().PutMultiple(pageNode, "hahaha", "xixi",
+                                             values);
+  auto nodeValues = std::unordered_map<std::string, std::string>();
+  nodeValues.emplace("btn_TitleExpand", "");
+  nodeValues.emplace("btn_OpenSelf", "");
+  nodeValues.emplace("btn_Screenshot", "");
+  nodeValues.emplace("btn_inspect", "");
+  nodeValues.emplace("btn_xxx", "");
+  nodeValues.emplace("hahaha", "");
+  nodeValues.emplace("hello", "");
+  nodeValues.emplace("world", "xyz");
+  Recorder::NodeDataCache::Get().GetNodeData("pages/Index", nodeValues);
 
-    auto iter = nodeValues.find("btn_TitleExpand");
-    EXPECT_EQ(iter->second, "abc");
+  auto iter = nodeValues.find("btn_TitleExpand");
+  EXPECT_EQ(iter->second, "abc");
 
-    iter = nodeValues.find("btn_OpenSelf");
-    EXPECT_EQ(iter->second, "2");
+  iter = nodeValues.find("btn_OpenSelf");
+  EXPECT_EQ(iter->second, "2");
 
-    iter = nodeValues.find("btn_Screenshot");
-    EXPECT_EQ(iter->second, "true");
+  iter = nodeValues.find("btn_Screenshot");
+  EXPECT_EQ(iter->second, "true");
 
-    iter = nodeValues.find("btn_inspect");
-    EXPECT_EQ(iter->second, "{\"text\":\"inspect\",\"index\":11}");
+  iter = nodeValues.find("btn_inspect");
+  EXPECT_EQ(iter->second, "{\"text\":\"inspect\",\"index\":11}");
 
-    iter = nodeValues.find("btn_xxx");
-    EXPECT_EQ(iter->second, "{\"text\":\"xxx\",\"checked\":true}");
+  iter = nodeValues.find("btn_xxx");
+  EXPECT_EQ(iter->second, "{\"text\":\"xxx\",\"checked\":true}");
 
-    iter = nodeValues.find("hahaha");
-    EXPECT_EQ(iter->second, "{\"text\":\"xixi\",\"textArray\":[\"a\",\"b\",\"c\"]}");
+  iter = nodeValues.find("hahaha");
+  EXPECT_EQ(iter->second,
+            "{\"text\":\"xixi\",\"textArray\":[\"a\",\"b\",\"c\"]}");
 
-    iter = nodeValues.find("hello");
-    EXPECT_EQ(iter->second, "");
+  iter = nodeValues.find("hello");
+  EXPECT_EQ(iter->second, "");
 
-    iter = nodeValues.find("world");
-    EXPECT_EQ(iter->second, "xyz");
+  iter = nodeValues.find("world");
+  EXPECT_EQ(iter->second, "xyz");
 
-    Recorder::EventController::Get().Unregister(observer);
+  Recorder::EventController::Get().Unregister(observer);
 }
 
 /**
@@ -199,45 +207,47 @@ HWTEST_F(EventRecorderTest, EventRecorderTest002, TestSize.Level1)
  * @tc.desc: Test node data cache.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, EventRecorderTest003, TestSize.Level1)
-{
-    std::string config;
-    GetConfig(config);
-    auto observer = std::make_shared<DemoUIEventObserver>();
-    Recorder::EventController::Get().Register(config, observer);
+HWTEST_F(EventRecorderTest, EventRecorderTest003, TestSize.Level1) {
+  std::string config;
+  GetConfig(config);
+  auto observer = std::make_shared<DemoUIEventObserver>();
+  Recorder::EventController::Get().Register(config, observer);
 
-    Recorder::NodeDataCache::Get().OnPageShow("pages/Index");
-    auto pageNode = CreatePageNode("pages/Index");
+  Recorder::NodeDataCache::Get().OnPageShow("pages/Index");
+  auto pageNode = CreatePageNode("pages/Index");
 
-    Recorder::NodeDataCache::Get().PutString(pageNode, "btn_TitleExpand", "abc");
-    Recorder::NodeDataCache::Get().PutInt(pageNode, "btn_OpenSelf", 2);
-    Recorder::NodeDataCache::Get().PutBool(pageNode, "btn_Screenshot", true);
-    Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_inspect", "inspect", 11);
-    Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_xxx", "xxx", true);
-    std::vector<std::string> values = { "a", "b", "c" };
-    Recorder::NodeDataCache::Get().PutMultiple(pageNode, "hahaha", "xixi", values);
+  Recorder::NodeDataCache::Get().PutString(pageNode, "btn_TitleExpand", "abc");
+  Recorder::NodeDataCache::Get().PutInt(pageNode, "btn_OpenSelf", 2);
+  Recorder::NodeDataCache::Get().PutBool(pageNode, "btn_Screenshot", true);
+  Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_inspect", "inspect",
+                                             11);
+  Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_xxx", "xxx", true);
+  std::vector<std::string> values = {"a", "b", "c"};
+  Recorder::NodeDataCache::Get().PutMultiple(pageNode, "hahaha", "xixi",
+                                             values);
 
-    /**
-     * @tc.steps: step1. test scroll page.
-     * @tc.expected: step1. get value success.
-     */
-    Recorder::NodeDataCache::Get().OnPageShow("pages/ScrollPage");
-    auto pageNode2 = CreatePageNode("pages/ScrollPage");
+  /**
+   * @tc.steps: step1. test scroll page.
+   * @tc.expected: step1. get value success.
+   */
+  Recorder::NodeDataCache::Get().OnPageShow("pages/ScrollPage");
+  auto pageNode2 = CreatePageNode("pages/ScrollPage");
 
-    std::vector<std::string> values2 = { "x", "y", "z" };
-    Recorder::NodeDataCache::Get().PutStringArray(pageNode2, "scroll_item_1", values2);
-    auto nodeValues2 = std::unordered_map<std::string, std::string>();
-    nodeValues2.emplace("btn_TitleExpand", "");
-    nodeValues2.emplace("scroll_item_1", "");
-    Recorder::NodeDataCache::Get().GetNodeData("pages/ScrollPage", nodeValues2);
+  std::vector<std::string> values2 = {"x", "y", "z"};
+  Recorder::NodeDataCache::Get().PutStringArray(pageNode2, "scroll_item_1",
+                                                values2);
+  auto nodeValues2 = std::unordered_map<std::string, std::string>();
+  nodeValues2.emplace("btn_TitleExpand", "");
+  nodeValues2.emplace("scroll_item_1", "");
+  Recorder::NodeDataCache::Get().GetNodeData("pages/ScrollPage", nodeValues2);
 
-    auto iter2 = nodeValues2.find("btn_TitleExpand");
-    EXPECT_NE(iter2->second, "abc");
+  auto iter2 = nodeValues2.find("btn_TitleExpand");
+  EXPECT_NE(iter2->second, "abc");
 
-    iter2 = nodeValues2.find("scroll_item_1");
-    EXPECT_EQ(iter2->second, "[\"x\",\"y\",\"z\"]");
+  iter2 = nodeValues2.find("scroll_item_1");
+  EXPECT_EQ(iter2->second, "[\"x\",\"y\",\"z\"]");
 
-    Recorder::EventController::Get().Unregister(observer);
+  Recorder::EventController::Get().Unregister(observer);
 }
 
 /**
@@ -245,48 +255,50 @@ HWTEST_F(EventRecorderTest, EventRecorderTest003, TestSize.Level1)
  * @tc.desc: Test node data cache.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, EventRecorderTest004, TestSize.Level1)
-{
-    std::string config;
-    GetConfig(config);
-    auto observer = std::make_shared<DemoUIEventObserver>();
-    Recorder::EventController::Get().Register(config, observer);
+HWTEST_F(EventRecorderTest, EventRecorderTest004, TestSize.Level1) {
+  std::string config;
+  GetConfig(config);
+  auto observer = std::make_shared<DemoUIEventObserver>();
+  Recorder::EventController::Get().Register(config, observer);
 
-    Recorder::NodeDataCache::Get().OnPageShow("pages/Index");
-    auto pageNode = CreatePageNode("pages/Index");
+  Recorder::NodeDataCache::Get().OnPageShow("pages/Index");
+  auto pageNode = CreatePageNode("pages/Index");
 
-    Recorder::NodeDataCache::Get().PutString(pageNode, "btn_TitleExpand", "abc");
-    Recorder::NodeDataCache::Get().PutInt(pageNode, "btn_OpenSelf", 2);
-    Recorder::NodeDataCache::Get().PutBool(pageNode, "btn_Screenshot", true);
-    Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_inspect", "inspect", 11);
-    Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_xxx", "xxx", true);
-    std::vector<std::string> values = { "a", "b", "c" };
-    Recorder::NodeDataCache::Get().PutMultiple(pageNode, "hahaha", "xixi", values);
+  Recorder::NodeDataCache::Get().PutString(pageNode, "btn_TitleExpand", "abc");
+  Recorder::NodeDataCache::Get().PutInt(pageNode, "btn_OpenSelf", 2);
+  Recorder::NodeDataCache::Get().PutBool(pageNode, "btn_Screenshot", true);
+  Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_inspect", "inspect",
+                                             11);
+  Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_xxx", "xxx", true);
+  std::vector<std::string> values = {"a", "b", "c"};
+  Recorder::NodeDataCache::Get().PutMultiple(pageNode, "hahaha", "xixi",
+                                             values);
 
-    Recorder::NodeDataCache::Get().OnPageShow("pages/ScrollPage");
-    auto pageNode2 = CreatePageNode("pages/ScrollPage");
+  Recorder::NodeDataCache::Get().OnPageShow("pages/ScrollPage");
+  auto pageNode2 = CreatePageNode("pages/ScrollPage");
 
-    std::vector<std::string> values2 = { "x", "y", "z" };
-    Recorder::NodeDataCache::Get().PutStringArray(pageNode2, "scroll_item_1", values2);
+  std::vector<std::string> values2 = {"x", "y", "z"};
+  Recorder::NodeDataCache::Get().PutStringArray(pageNode2, "scroll_item_1",
+                                                values2);
 
-    /**
-     * @tc.steps: step1. test pop scroll page.
-     * @tc.expected: step1. get value success.
-     */
-    Recorder::NodeDataCache::Get().OnBeforePagePop();
+  /**
+   * @tc.steps: step1. test pop scroll page.
+   * @tc.expected: step1. get value success.
+   */
+  Recorder::NodeDataCache::Get().OnBeforePagePop();
 
-    auto nodeValues3 = std::unordered_map<std::string, std::string>();
-    nodeValues3.emplace("btn_TitleExpand", "");
-    nodeValues3.emplace("scroll_item_1", "");
-    Recorder::NodeDataCache::Get().GetNodeData("pages/ScrollPage", nodeValues3);
+  auto nodeValues3 = std::unordered_map<std::string, std::string>();
+  nodeValues3.emplace("btn_TitleExpand", "");
+  nodeValues3.emplace("scroll_item_1", "");
+  Recorder::NodeDataCache::Get().GetNodeData("pages/ScrollPage", nodeValues3);
 
-    auto iter3 = nodeValues3.find("scroll_item_1");
-    EXPECT_EQ(iter3->second, "");
+  auto iter3 = nodeValues3.find("scroll_item_1");
+  EXPECT_EQ(iter3->second, "");
 
-    iter3 = nodeValues3.find("btn_TitleExpand");
-    EXPECT_EQ(iter3->second, "");
+  iter3 = nodeValues3.find("btn_TitleExpand");
+  EXPECT_EQ(iter3->second, "");
 
-    Recorder::EventController::Get().Unregister(observer);
+  Recorder::EventController::Get().Unregister(observer);
 }
 
 /**
@@ -294,56 +306,58 @@ HWTEST_F(EventRecorderTest, EventRecorderTest004, TestSize.Level1)
  * @tc.desc: Test node data cache.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, EventRecorderTest005, TestSize.Level1)
-{
-    std::string config;
-    GetConfig(config);
-    auto observer = std::make_shared<DemoUIEventObserver>();
-    Recorder::EventController::Get().Register(config, observer);
+HWTEST_F(EventRecorderTest, EventRecorderTest005, TestSize.Level1) {
+  std::string config;
+  GetConfig(config);
+  auto observer = std::make_shared<DemoUIEventObserver>();
+  Recorder::EventController::Get().Register(config, observer);
 
-    /**
-     * @tc.steps: step1. test index page.
-     * @tc.expected: step1. get value success.
-     */
-    Recorder::NodeDataCache::Get().OnPageShow("pages/Index");
-    auto pageNode = CreatePageNode("pages/Index");
+  /**
+   * @tc.steps: step1. test index page.
+   * @tc.expected: step1. get value success.
+   */
+  Recorder::NodeDataCache::Get().OnPageShow("pages/Index");
+  auto pageNode = CreatePageNode("pages/Index");
 
-    Recorder::NodeDataCache::Get().PutString(pageNode, "btn_TitleExpand", "abc");
-    Recorder::NodeDataCache::Get().PutInt(pageNode, "btn_OpenSelf", 2);
-    Recorder::NodeDataCache::Get().PutBool(pageNode, "btn_Screenshot", true);
-    Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_inspect", "inspect", 11);
-    Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_xxx", "xxx", true);
-    std::vector<std::string> values = { "a", "b", "c" };
-    Recorder::NodeDataCache::Get().PutMultiple(pageNode, "hahaha", "xixi", values);
+  Recorder::NodeDataCache::Get().PutString(pageNode, "btn_TitleExpand", "abc");
+  Recorder::NodeDataCache::Get().PutInt(pageNode, "btn_OpenSelf", 2);
+  Recorder::NodeDataCache::Get().PutBool(pageNode, "btn_Screenshot", true);
+  Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_inspect", "inspect",
+                                             11);
+  Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_xxx", "xxx", true);
+  std::vector<std::string> values = {"a", "b", "c"};
+  Recorder::NodeDataCache::Get().PutMultiple(pageNode, "hahaha", "xixi",
+                                             values);
 
-    Recorder::NodeDataCache::Get().OnPageShow("pages/ScrollPage");
-    auto pageNode2 = CreatePageNode("pages/ScrollPage");
+  Recorder::NodeDataCache::Get().OnPageShow("pages/ScrollPage");
+  auto pageNode2 = CreatePageNode("pages/ScrollPage");
 
-    std::vector<std::string> values2 = { "x", "y", "z" };
-    Recorder::NodeDataCache::Get().PutStringArray(pageNode2, "scroll_item_1", values2);
+  std::vector<std::string> values2 = {"x", "y", "z"};
+  Recorder::NodeDataCache::Get().PutStringArray(pageNode2, "scroll_item_1",
+                                                values2);
 
-    Recorder::NodeDataCache::Get().OnBeforePagePop();
+  Recorder::NodeDataCache::Get().OnBeforePagePop();
 
-    /**
-     * @tc.steps: step1. test index page.
-     * @tc.expected: step1. get value success.
-     */
-    auto nodeValues4 = std::unordered_map<std::string, std::string>();
-    nodeValues4.emplace("btn_TitleExpand", "");
-    nodeValues4.emplace("btn_OpenSelf", "");
-    nodeValues4.emplace("btn_Screenshot", "");
-    Recorder::NodeDataCache::Get().GetNodeData("pages/Index", nodeValues4);
+  /**
+   * @tc.steps: step1. test index page.
+   * @tc.expected: step1. get value success.
+   */
+  auto nodeValues4 = std::unordered_map<std::string, std::string>();
+  nodeValues4.emplace("btn_TitleExpand", "");
+  nodeValues4.emplace("btn_OpenSelf", "");
+  nodeValues4.emplace("btn_Screenshot", "");
+  Recorder::NodeDataCache::Get().GetNodeData("pages/Index", nodeValues4);
 
-    auto iter4 = nodeValues4.find("btn_TitleExpand");
-    EXPECT_EQ(iter4->second, "abc");
+  auto iter4 = nodeValues4.find("btn_TitleExpand");
+  EXPECT_EQ(iter4->second, "abc");
 
-    iter4 = nodeValues4.find("btn_OpenSelf");
-    EXPECT_EQ(iter4->second, "2");
+  iter4 = nodeValues4.find("btn_OpenSelf");
+  EXPECT_EQ(iter4->second, "2");
 
-    iter4 = nodeValues4.find("btn_Screenshot");
-    EXPECT_EQ(iter4->second, "true");
+  iter4 = nodeValues4.find("btn_Screenshot");
+  EXPECT_EQ(iter4->second, "true");
 
-    Recorder::EventController::Get().Unregister(observer);
+  Recorder::EventController::Get().Unregister(observer);
 }
 
 /**
@@ -351,50 +365,53 @@ HWTEST_F(EventRecorderTest, EventRecorderTest005, TestSize.Level1)
  * @tc.desc: Test node data cache.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, EventRecorderTest006, TestSize.Level1)
-{
-    std::string config;
-    GetConfig(config);
-    auto observer = std::make_shared<DemoUIEventObserver>();
-    Recorder::EventController::Get().Register(config, observer);
+HWTEST_F(EventRecorderTest, EventRecorderTest006, TestSize.Level1) {
+  std::string config;
+  GetConfig(config);
+  auto observer = std::make_shared<DemoUIEventObserver>();
+  Recorder::EventController::Get().Register(config, observer);
 
-    /**
-     * @tc.steps: step1. test index page.
-     * @tc.expected: step1. get value success.
-     */
-    Recorder::NodeDataCache::Get().OnPageShow("pages/Index");
-    auto pageNode = CreatePageNode("pages/Index");
+  /**
+   * @tc.steps: step1. test index page.
+   * @tc.expected: step1. get value success.
+   */
+  Recorder::NodeDataCache::Get().OnPageShow("pages/Index");
+  auto pageNode = CreatePageNode("pages/Index");
 
-    Recorder::NodeDataCache::Get().PutString(pageNode, "btn_TitleExpand", "abc");
-    Recorder::NodeDataCache::Get().PutInt(pageNode, "btn_OpenSelf", 2);
-    Recorder::NodeDataCache::Get().PutBool(pageNode, "btn_Screenshot", true);
-    Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_inspect", "inspect", 11);
-    Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_xxx", "xxx", true);
-    std::vector<std::string> values = { "a", "b", "c" };
-    Recorder::NodeDataCache::Get().PutMultiple(pageNode, "hahaha", "xixi", values);
+  Recorder::NodeDataCache::Get().PutString(pageNode, "btn_TitleExpand", "abc");
+  Recorder::NodeDataCache::Get().PutInt(pageNode, "btn_OpenSelf", 2);
+  Recorder::NodeDataCache::Get().PutBool(pageNode, "btn_Screenshot", true);
+  Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_inspect", "inspect",
+                                             11);
+  Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_xxx", "xxx", true);
+  std::vector<std::string> values = {"a", "b", "c"};
+  Recorder::NodeDataCache::Get().PutMultiple(pageNode, "hahaha", "xixi",
+                                             values);
 
-    Recorder::NodeDataCache::Get().OnPageShow("pages/ScrollPage");
-    auto pageNode2 = CreatePageNode("pages/ScrollPage");
+  Recorder::NodeDataCache::Get().OnPageShow("pages/ScrollPage");
+  auto pageNode2 = CreatePageNode("pages/ScrollPage");
 
-    std::vector<std::string> values2 = { "x", "y", "z" };
-    Recorder::NodeDataCache::Get().PutStringArray(pageNode2, "scroll_item_1", values2);
+  std::vector<std::string> values2 = {"x", "y", "z"};
+  Recorder::NodeDataCache::Get().PutStringArray(pageNode2, "scroll_item_1",
+                                                values2);
 
-    Recorder::NodeDataCache::Get().OnBeforePagePop();
-    Recorder::NodeDataCache::Get().OnPageShow("pages/Index");
+  Recorder::NodeDataCache::Get().OnBeforePagePop();
+  Recorder::NodeDataCache::Get().OnPageShow("pages/Index");
 
-    /**
-     * @tc.steps: step1. test update value.
-     * @tc.expected: step1. get value success.
-     */
-    Recorder::NodeDataCache::Get().PutString(pageNode, "btn_TitleExpand", "hello");
-    auto nodeValues5 = std::unordered_map<std::string, std::string>();
-    nodeValues5.emplace("btn_TitleExpand", "");
-    Recorder::NodeDataCache::Get().GetNodeData("pages/Index", nodeValues5);
+  /**
+   * @tc.steps: step1. test update value.
+   * @tc.expected: step1. get value success.
+   */
+  Recorder::NodeDataCache::Get().PutString(pageNode, "btn_TitleExpand",
+                                           "hello");
+  auto nodeValues5 = std::unordered_map<std::string, std::string>();
+  nodeValues5.emplace("btn_TitleExpand", "");
+  Recorder::NodeDataCache::Get().GetNodeData("pages/Index", nodeValues5);
 
-    auto iter5 = nodeValues5.find("btn_TitleExpand");
-    EXPECT_EQ(iter5->second, "hello");
+  auto iter5 = nodeValues5.find("btn_TitleExpand");
+  EXPECT_EQ(iter5->second, "hello");
 
-    Recorder::EventController::Get().Unregister(observer);
+  Recorder::EventController::Get().Unregister(observer);
 }
 
 /**
@@ -402,45 +419,48 @@ HWTEST_F(EventRecorderTest, EventRecorderTest006, TestSize.Level1)
  * @tc.desc: Test node data cache.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, EventRecorderTest007, TestSize.Level1)
-{
-    std::string config;
-    GetConfig(config);
-    auto observer = std::make_shared<DemoUIEventObserver>();
-    Recorder::EventController::Get().Register(config, observer);
+HWTEST_F(EventRecorderTest, EventRecorderTest007, TestSize.Level1) {
+  std::string config;
+  GetConfig(config);
+  auto observer = std::make_shared<DemoUIEventObserver>();
+  Recorder::EventController::Get().Register(config, observer);
 
-    Recorder::NodeDataCache::Get().OnPageShow("pages/Index");
-    auto pageNode = CreatePageNode("pages/Index");
+  Recorder::NodeDataCache::Get().OnPageShow("pages/Index");
+  auto pageNode = CreatePageNode("pages/Index");
 
-    Recorder::NodeDataCache::Get().PutString(pageNode, "btn_TitleExpand", "abc");
-    Recorder::NodeDataCache::Get().PutInt(pageNode, "btn_OpenSelf", 2);
-    Recorder::NodeDataCache::Get().PutBool(pageNode, "btn_Screenshot", true);
-    Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_inspect", "inspect", 11);
-    Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_xxx", "xxx", true);
-    std::vector<std::string> values = { "a", "b", "c" };
-    Recorder::NodeDataCache::Get().PutMultiple(pageNode, "hahaha", "xixi", values);
+  Recorder::NodeDataCache::Get().PutString(pageNode, "btn_TitleExpand", "abc");
+  Recorder::NodeDataCache::Get().PutInt(pageNode, "btn_OpenSelf", 2);
+  Recorder::NodeDataCache::Get().PutBool(pageNode, "btn_Screenshot", true);
+  Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_inspect", "inspect",
+                                             11);
+  Recorder::NodeDataCache::Get().PutMultiple(pageNode, "btn_xxx", "xxx", true);
+  std::vector<std::string> values = {"a", "b", "c"};
+  Recorder::NodeDataCache::Get().PutMultiple(pageNode, "hahaha", "xixi",
+                                             values);
 
-    Recorder::NodeDataCache::Get().OnPageShow("pages/ScrollPage");
-    auto pageNode2 = CreatePageNode("pages/ScrollPage");
+  Recorder::NodeDataCache::Get().OnPageShow("pages/ScrollPage");
+  auto pageNode2 = CreatePageNode("pages/ScrollPage");
 
-    std::vector<std::string> values2 = { "x", "y", "z" };
-    Recorder::NodeDataCache::Get().PutStringArray(pageNode2, "scroll_item_1", values2);
+  std::vector<std::string> values2 = {"x", "y", "z"};
+  Recorder::NodeDataCache::Get().PutStringArray(pageNode2, "scroll_item_1",
+                                                values2);
 
-    Recorder::NodeDataCache::Get().OnBeforePagePop();
+  Recorder::NodeDataCache::Get().OnBeforePagePop();
 
-    Recorder::NodeDataCache::Get().PutString(pageNode, "btn_TitleExpand", "hello");
+  Recorder::NodeDataCache::Get().PutString(pageNode, "btn_TitleExpand",
+                                           "hello");
 
-    /**
-     * @tc.steps: step1. test clear.
-     * @tc.expected: step1. get value success.
-     */
-    Recorder::NodeDataCache::Get().Clear("pages/Index");
-    auto nodeValues6 = std::unordered_map<std::string, std::string>();
-    nodeValues6.emplace("btn_TitleExpand", "");
-    auto iter6 = nodeValues6.find("btn_TitleExpand");
-    EXPECT_EQ(iter6->second, "");
+  /**
+   * @tc.steps: step1. test clear.
+   * @tc.expected: step1. get value success.
+   */
+  Recorder::NodeDataCache::Get().Clear("pages/Index");
+  auto nodeValues6 = std::unordered_map<std::string, std::string>();
+  nodeValues6.emplace("btn_TitleExpand", "");
+  auto iter6 = nodeValues6.find("btn_TitleExpand");
+  EXPECT_EQ(iter6->second, "");
 
-    Recorder::EventController::Get().Unregister(observer);
+  Recorder::EventController::Get().Unregister(observer);
 }
 
 /**
@@ -448,23 +468,24 @@ HWTEST_F(EventRecorderTest, EventRecorderTest007, TestSize.Level1)
  * @tc.desc: Test node exposure.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, EventRecorderTest008, TestSize.Level1)
-{
-    std::string config;
-    GetConfig(config);
-    auto observer = std::make_shared<DemoUIEventObserver>();
-    Recorder::EventController::Get().Register(config, observer);
-    Recorder::NodeDataCache::Get().OnPageShow("pages/Index");
-    auto exposure = AceType::MakeRefPtr<Recorder::ExposureProcessor>("pages/Index", "btn_TitleExpand");
-    EXPECT_TRUE(exposure->IsNeedRecord());
-    EXPECT_NEAR(exposure->GetRatio(), 0.9, 0.00001f);
-    exposure->OnVisibleChange(true);
-    sleep(2);
-    exposure->OnVisibleChange(false);
+HWTEST_F(EventRecorderTest, EventRecorderTest008, TestSize.Level1) {
+  std::string config;
+  GetConfig(config);
+  auto observer = std::make_shared<DemoUIEventObserver>();
+  Recorder::EventController::Get().Register(config, observer);
+  Recorder::NodeDataCache::Get().OnPageShow("pages/Index");
+  auto exposure = AceType::MakeRefPtr<Recorder::ExposureProcessor>(
+      "pages/Index", "btn_TitleExpand");
+  EXPECT_TRUE(exposure->IsNeedRecord());
+  EXPECT_NEAR(exposure->GetRatio(), 0.9, 0.00001f);
+  exposure->OnVisibleChange(true);
+  sleep(2);
+  exposure->OnVisibleChange(false);
 
-    sleep(1);
-    EXPECT_EQ(observer->GetEventType(), static_cast<int32_t>(Recorder::EventType::EXPOSURE));
-    Recorder::EventController::Get().Unregister(observer);
+  sleep(1);
+  EXPECT_EQ(observer->GetEventType(),
+            static_cast<int32_t>(Recorder::EventType::EXPOSURE));
+  Recorder::EventController::Get().Unregister(observer);
 }
 
 /**
@@ -472,57 +493,65 @@ HWTEST_F(EventRecorderTest, EventRecorderTest008, TestSize.Level1)
  * @tc.desc: Test node recorder.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, EventRecorderTest009, TestSize.Level1)
-{
-    std::string config;
-    GetConfig(config);
-    auto observer = std::make_shared<DemoUIEventObserver>();
-    Recorder::EventController::Get().Register(config, observer);
+HWTEST_F(EventRecorderTest, EventRecorderTest009, TestSize.Level1) {
+  std::string config;
+  GetConfig(config);
+  auto observer = std::make_shared<DemoUIEventObserver>();
+  Recorder::EventController::Get().Register(config, observer);
 
-    Recorder::EventParamsBuilder builder1;
-    builder1.SetId("hello").SetPageUrl("pages/Index").SetText("world");
-    LOGI("OnClick");
-    Recorder::EventRecorder::Get().OnClick(std::move(builder1));
-    sleep(1);
+  Recorder::EventParamsBuilder builder1;
+  builder1.SetId("hello").SetPageUrl("pages/Index").SetText("world");
+  LOGI("OnClick");
+  Recorder::EventRecorder::Get().OnClick(std::move(builder1));
+  sleep(1);
 
-    Recorder::EventParamsBuilder builder2;
-    builder2.SetId("hello").SetPageUrl("pages/Index").SetText("world").SetChecked(true);
-    LOGI("OnChange");
-    Recorder::EventRecorder::Get().OnChange(std::move(builder2));
-    sleep(1);
-    EXPECT_EQ(observer->GetEventType(), static_cast<int32_t>(Recorder::EventType::CHANGE));
+  Recorder::EventParamsBuilder builder2;
+  builder2.SetId("hello")
+      .SetPageUrl("pages/Index")
+      .SetText("world")
+      .SetChecked(true);
+  LOGI("OnChange");
+  Recorder::EventRecorder::Get().OnChange(std::move(builder2));
+  sleep(1);
+  EXPECT_EQ(observer->GetEventType(),
+            static_cast<int32_t>(Recorder::EventType::CHANGE));
 
-    Recorder::EventParamsBuilder builder3;
-    builder3.SetId("hello")
-        .SetPageUrl("pages/Index")
-        .SetText("weather")
-        .SetEventType(Recorder::EventType::SEARCH_SUBMIT);
-    LOGI("OnEvent");
-    Recorder::EventRecorder::Get().OnEvent(std::move(builder3));
-    sleep(1);
-    EXPECT_EQ(observer->GetEventType(), static_cast<int32_t>(Recorder::EventType::SEARCH_SUBMIT));
+  Recorder::EventParamsBuilder builder3;
+  builder3.SetId("hello")
+      .SetPageUrl("pages/Index")
+      .SetText("weather")
+      .SetEventType(Recorder::EventType::SEARCH_SUBMIT);
+  LOGI("OnEvent");
+  Recorder::EventRecorder::Get().OnEvent(std::move(builder3));
+  sleep(1);
+  EXPECT_EQ(observer->GetEventType(),
+            static_cast<int32_t>(Recorder::EventType::SEARCH_SUBMIT));
 
-    Recorder::EventRecorder::Get().OnPageShow("pages/Index", "from moon");
-    sleep(1);
-    EXPECT_EQ(observer->GetEventType(), static_cast<int32_t>(Recorder::EventType::PAGE_SHOW));
+  Recorder::EventRecorder::Get().OnPageShow("pages/Index", "from moon");
+  sleep(1);
+  EXPECT_EQ(observer->GetEventType(),
+            static_cast<int32_t>(Recorder::EventType::PAGE_SHOW));
 
-    Recorder::EventRecorder::Get().OnPageHide("pages/Index", 10000);
-    sleep(1);
-    EXPECT_EQ(observer->GetEventType(), static_cast<int32_t>(Recorder::EventType::PAGE_HIDE));
+  Recorder::EventRecorder::Get().OnPageHide("pages/Index", 10000);
+  sleep(1);
+  EXPECT_EQ(observer->GetEventType(),
+            static_cast<int32_t>(Recorder::EventType::PAGE_HIDE));
 
-    Recorder::EventParamsBuilder builder4;
-    builder4.SetText("tom");
-    Recorder::EventRecorder::Get().OnNavDstShow(std::move(builder4));
-    sleep(1);
-    EXPECT_EQ(observer->GetEventType(), static_cast<int32_t>(Recorder::EventType::PAGE_SHOW));
+  Recorder::EventParamsBuilder builder4;
+  builder4.SetText("tom");
+  Recorder::EventRecorder::Get().OnNavDstShow(std::move(builder4));
+  sleep(1);
+  EXPECT_EQ(observer->GetEventType(),
+            static_cast<int32_t>(Recorder::EventType::PAGE_SHOW));
 
-    Recorder::EventParamsBuilder builder5;
-    builder5.SetText("tom");
-    Recorder::EventRecorder::Get().OnNavDstHide(std::move(builder5));
-    sleep(1);
-    EXPECT_EQ(observer->GetEventType(), static_cast<int32_t>(Recorder::EventType::PAGE_HIDE));
+  Recorder::EventParamsBuilder builder5;
+  builder5.SetText("tom");
+  Recorder::EventRecorder::Get().OnNavDstHide(std::move(builder5));
+  sleep(1);
+  EXPECT_EQ(observer->GetEventType(),
+            static_cast<int32_t>(Recorder::EventType::PAGE_HIDE));
 
-    Recorder::EventController::Get().Unregister(observer);
+  Recorder::EventController::Get().Unregister(observer);
 }
 
 /**
@@ -530,21 +559,22 @@ HWTEST_F(EventRecorderTest, EventRecorderTest009, TestSize.Level1)
  * @tc.desc: Test ToString MapToString
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, EventRecorderTest010, TestSize.Level1)
-{
-    Recorder::EventParamsBuilder eventBuilder;
-    std::string ret = eventBuilder.ToString();
-    EXPECT_EQ(ret, "{}");
-    std::string ret2 = eventBuilder.SetEventType(Recorder::EventType::PAGE_SHOW).ToString();
-    EXPECT_EQ(ret2, "{eventType:1, }");
-    const std::shared_ptr<std::unordered_map<std::string, std::string>> input = nullptr;
-    std::string ret3 = Recorder::MapToString(input);
-    EXPECT_EQ(ret3, "");
-    const std::shared_ptr<std::unordered_map<std::string, std::string>> input2 =
-        std::make_shared<std::unordered_map<std::string, std::string>>();
-    input2->emplace("key1", "value1");
-    std::string ret4 = Recorder::MapToString(input2);
-    EXPECT_EQ(ret4, "{key1:value1, }");
+HWTEST_F(EventRecorderTest, EventRecorderTest010, TestSize.Level1) {
+  Recorder::EventParamsBuilder eventBuilder;
+  std::string ret = eventBuilder.ToString();
+  EXPECT_EQ(ret, "{}");
+  std::string ret2 =
+      eventBuilder.SetEventType(Recorder::EventType::PAGE_SHOW).ToString();
+  EXPECT_EQ(ret2, "{eventType:1, }");
+  const std::shared_ptr<std::unordered_map<std::string, std::string>> input =
+      nullptr;
+  std::string ret3 = Recorder::MapToString(input);
+  EXPECT_EQ(ret3, "");
+  const std::shared_ptr<std::unordered_map<std::string, std::string>> input2 =
+      std::make_shared<std::unordered_map<std::string, std::string>>();
+  input2->emplace("key1", "value1");
+  std::string ret4 = Recorder::MapToString(input2);
+  EXPECT_EQ(ret4, "{key1:value1, }");
 }
 
 /**
@@ -552,25 +582,24 @@ HWTEST_F(EventRecorderTest, EventRecorderTest010, TestSize.Level1)
  * @tc.desc: Test SetContainerInfo
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, EventRecorderTest011, TestSize.Level1)
-{
-    // windowName = "$HA_FLOAT_WINDOW$"
-    std::string windowName = "$HA_FLOAT_WINDOW$";
-    int32_t id = 1;
-    bool foreground = true;
-    Recorder::EventRecorder::Get().SetContainerInfo(windowName, id, foreground);
-    EXPECT_EQ(Recorder::EventRecorder::Get().GetContainerId() == -1, true);
-    Recorder::EventRecorder::Get().SetFocusContainerInfo(windowName, id);
-    EXPECT_EQ(Recorder::EventRecorder::Get().GetContainerId() == -1, true);
-    // windowName = "pages/Index",foreground = true
-    windowName = "pages/Index";
-    Recorder::EventRecorder::Get().SetContainerInfo(windowName, id, true);
-    EXPECT_EQ(Recorder::EventRecorder::Get().GetContainerId() == -1, true);
-    Recorder::EventRecorder::Get().SetFocusContainerInfo(windowName, 2);
-    EXPECT_EQ(Recorder::EventRecorder::Get().GetContainerId() == 2, true);
-    // windowName = "pages/Index",foreground = false
-    Recorder::EventRecorder::Get().SetContainerInfo(windowName, id, false);
-    EXPECT_EQ(Recorder::EventRecorder::Get().GetContainerId() == -1, true);
+HWTEST_F(EventRecorderTest, EventRecorderTest011, TestSize.Level1) {
+  // windowName = "$HA_FLOAT_WINDOW$"
+  std::string windowName = "$HA_FLOAT_WINDOW$";
+  int32_t id = 1;
+  bool foreground = true;
+  Recorder::EventRecorder::Get().SetContainerInfo(windowName, id, foreground);
+  EXPECT_EQ(Recorder::EventRecorder::Get().GetContainerId() == -1, true);
+  Recorder::EventRecorder::Get().SetFocusContainerInfo(windowName, id);
+  EXPECT_EQ(Recorder::EventRecorder::Get().GetContainerId() == -1, true);
+  // windowName = "pages/Index",foreground = true
+  windowName = "pages/Index";
+  Recorder::EventRecorder::Get().SetContainerInfo(windowName, id, true);
+  EXPECT_EQ(Recorder::EventRecorder::Get().GetContainerId() == -1, true);
+  Recorder::EventRecorder::Get().SetFocusContainerInfo(windowName, 2);
+  EXPECT_EQ(Recorder::EventRecorder::Get().GetContainerId() == 2, true);
+  // windowName = "pages/Index",foreground = false
+  Recorder::EventRecorder::Get().SetContainerInfo(windowName, id, false);
+  EXPECT_EQ(Recorder::EventRecorder::Get().GetContainerId() == -1, true);
 }
 
 /**
@@ -578,15 +607,16 @@ HWTEST_F(EventRecorderTest, EventRecorderTest011, TestSize.Level1)
  * @tc.desc: Test SetDescription/SetNavDst
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, EventRecorderTest012, TestSize.Level1)
-{
-    Recorder::EventParamsBuilder eventBuilder;
-    std::string desc = "desc";
-    std::shared_ptr<std::unordered_map<std::string, std::string>> ret = eventBuilder.SetDescription(desc).build();
-    EXPECT_EQ(ret->size(), 1);
-    std::string dstName = "dstName";
-    std::shared_ptr<std::unordered_map<std::string, std::string>> ret2 = eventBuilder.SetNavDst(dstName).build();
-    EXPECT_EQ(ret2->size(), 2);
+HWTEST_F(EventRecorderTest, EventRecorderTest012, TestSize.Level1) {
+  Recorder::EventParamsBuilder eventBuilder;
+  std::string desc = "desc";
+  std::shared_ptr<std::unordered_map<std::string, std::string>> ret =
+      eventBuilder.SetDescription(desc).build();
+  EXPECT_EQ(ret->size(), 1);
+  std::string dstName = "dstName";
+  std::shared_ptr<std::unordered_map<std::string, std::string>> ret2 =
+      eventBuilder.SetNavDst(dstName).build();
+  EXPECT_EQ(ret2->size(), 2);
 }
 
 /**
@@ -594,11 +624,10 @@ HWTEST_F(EventRecorderTest, EventRecorderTest012, TestSize.Level1)
  * @tc.desc: Test SetContainerInfo.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, SetContainerInfo001, TestSize.Level1)
-{
-    std::string windowName = "$HA_FLOAT_WINDOW$";
-    Recorder::EventRecorder::Get().SetContainerInfo(windowName, 0, true);
-    EXPECT_EQ(Recorder::EventRecorder::Get().GetContainerId(), -1);
+HWTEST_F(EventRecorderTest, SetContainerInfo001, TestSize.Level1) {
+  std::string windowName = "$HA_FLOAT_WINDOW$";
+  Recorder::EventRecorder::Get().SetContainerInfo(windowName, 0, true);
+  EXPECT_EQ(Recorder::EventRecorder::Get().GetContainerId(), -1);
 }
 
 /**
@@ -606,11 +635,10 @@ HWTEST_F(EventRecorderTest, SetContainerInfo001, TestSize.Level1)
  * @tc.desc: Test SetContainerInfo.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, SetContainerInfo002, TestSize.Level1)
-{
-    std::string windowName = "";
-    Recorder::EventRecorder::Get().SetContainerInfo(windowName, 0, true);
-    EXPECT_NE(Recorder::EventRecorder::Get().GetContainerId(), 0);
+HWTEST_F(EventRecorderTest, SetContainerInfo002, TestSize.Level1) {
+  std::string windowName = "";
+  Recorder::EventRecorder::Get().SetContainerInfo(windowName, 0, true);
+  EXPECT_NE(Recorder::EventRecorder::Get().GetContainerId(), 0);
 }
 
 /**
@@ -618,11 +646,10 @@ HWTEST_F(EventRecorderTest, SetContainerInfo002, TestSize.Level1)
  * @tc.desc: Test SetContainerInfo.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, SetContainerInfo003, TestSize.Level1)
-{
-    std::string windowName = "";
-    Recorder::EventRecorder::Get().SetContainerInfo(windowName, 0, false);
-    EXPECT_EQ(Recorder::EventRecorder::Get().GetContainerId(), -1);
+HWTEST_F(EventRecorderTest, SetContainerInfo003, TestSize.Level1) {
+  std::string windowName = "";
+  Recorder::EventRecorder::Get().SetContainerInfo(windowName, 0, false);
+  EXPECT_EQ(Recorder::EventRecorder::Get().GetContainerId(), -1);
 }
 
 /**
@@ -630,11 +657,10 @@ HWTEST_F(EventRecorderTest, SetContainerInfo003, TestSize.Level1)
  * @tc.desc: Test SetFocusContainerInfo.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, SetFocusContainerInfo001, TestSize.Level1)
-{
-    std::string windowName = "$HA_FLOAT_WINDOW$";
-    Recorder::EventRecorder::Get().SetFocusContainerInfo(windowName, 0);
-    EXPECT_EQ(Recorder::EventRecorder::Get().GetContainerId(), -1);
+HWTEST_F(EventRecorderTest, SetFocusContainerInfo001, TestSize.Level1) {
+  std::string windowName = "$HA_FLOAT_WINDOW$";
+  Recorder::EventRecorder::Get().SetFocusContainerInfo(windowName, 0);
+  EXPECT_EQ(Recorder::EventRecorder::Get().GetContainerId(), -1);
 }
 
 /**
@@ -642,11 +668,10 @@ HWTEST_F(EventRecorderTest, SetFocusContainerInfo001, TestSize.Level1)
  * @tc.desc: Test SetFocusContainerInfo.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, SetFocusContainerInfo002, TestSize.Level1)
-{
-    std::string windowName = "";
-    Recorder::EventRecorder::Get().SetFocusContainerInfo(windowName, 0);
-    EXPECT_NE(Recorder::EventRecorder::Get().GetContainerId(), 0);
+HWTEST_F(EventRecorderTest, SetFocusContainerInfo002, TestSize.Level1) {
+  std::string windowName = "";
+  Recorder::EventRecorder::Get().SetFocusContainerInfo(windowName, 0);
+  EXPECT_NE(Recorder::EventRecorder::Get().GetContainerId(), 0);
 }
 
 /**
@@ -654,10 +679,9 @@ HWTEST_F(EventRecorderTest, SetFocusContainerInfo002, TestSize.Level1)
  * @tc.desc: Test Init.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, Init001, TestSize.Level1)
-{
-    Recorder::EventConfig* config = new Recorder::EventConfig();
-    config->Init("");
+HWTEST_F(EventRecorderTest, Init001, TestSize.Level1) {
+  Recorder::EventConfig *config = new Recorder::EventConfig();
+  config->Init("");
 }
 
 /**
@@ -665,9 +689,8 @@ HWTEST_F(EventRecorderTest, Init001, TestSize.Level1)
  * @tc.desc: Test IsPageRecordEnable.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, IsPageRecordEnable001, TestSize.Level1)
-{
-    EXPECT_TRUE(Recorder::EventRecorder::Get().IsPageRecordEnable());
+HWTEST_F(EventRecorderTest, IsPageRecordEnable001, TestSize.Level1) {
+  EXPECT_TRUE(Recorder::EventRecorder::Get().IsPageRecordEnable());
 }
 
 /**
@@ -675,9 +698,8 @@ HWTEST_F(EventRecorderTest, IsPageRecordEnable001, TestSize.Level1)
  * @tc.desc: Test IsComponentRecordEnable.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, IsComponentRecordEnable001, TestSize.Level1)
-{
-    EXPECT_FALSE(Recorder::EventRecorder::Get().IsComponentRecordEnable());
+HWTEST_F(EventRecorderTest, IsComponentRecordEnable001, TestSize.Level1) {
+  EXPECT_FALSE(Recorder::EventRecorder::Get().IsComponentRecordEnable());
 }
 
 /**
@@ -685,9 +707,8 @@ HWTEST_F(EventRecorderTest, IsComponentRecordEnable001, TestSize.Level1)
  * @tc.desc: Test IsCacheAvaliable.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, IsCacheAvaliable001, TestSize.Level1)
-{
-    EXPECT_FALSE(Recorder::IsCacheAvaliable());
+HWTEST_F(EventRecorderTest, IsCacheAvaliable001, TestSize.Level1) {
+  EXPECT_FALSE(Recorder::IsCacheAvaliable());
 }
 
 /**
@@ -695,15 +716,14 @@ HWTEST_F(EventRecorderTest, IsCacheAvaliable001, TestSize.Level1)
  * @tc.desc: Test PutString.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, PutString001, TestSize.Level1)
-{
-    Recorder::ExposureCfg cfg;
-    Recorder::NodeDataCache::Get().Clear("");
-    auto pageNode = CreatePageNode("pages/Index");
-    bool result = Recorder::NodeDataCache::Get().PutString(pageNode, "", "1");
-    std::unordered_map<std::string, std::string> nodes;
-    Recorder::NodeDataCache::Get().GetNodeData("", nodes);
-    EXPECT_FALSE(result);
+HWTEST_F(EventRecorderTest, PutString001, TestSize.Level1) {
+  Recorder::ExposureCfg cfg;
+  Recorder::NodeDataCache::Get().Clear("");
+  auto pageNode = CreatePageNode("pages/Index");
+  bool result = Recorder::NodeDataCache::Get().PutString(pageNode, "", "1");
+  std::unordered_map<std::string, std::string> nodes;
+  Recorder::NodeDataCache::Get().GetNodeData("", nodes);
+  EXPECT_FALSE(result);
 }
 
 /**
@@ -711,12 +731,11 @@ HWTEST_F(EventRecorderTest, PutString001, TestSize.Level1)
  * @tc.desc: Test PutString.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, PutString002, TestSize.Level1)
-{
-    auto pageNode = CreatePageNode("pages/Index");
-    std::string value;
-    bool result = Recorder::NodeDataCache::Get().PutString(pageNode, "", value);
-    EXPECT_FALSE(result);
+HWTEST_F(EventRecorderTest, PutString002, TestSize.Level1) {
+  auto pageNode = CreatePageNode("pages/Index");
+  std::string value;
+  bool result = Recorder::NodeDataCache::Get().PutString(pageNode, "", value);
+  EXPECT_FALSE(result);
 }
 
 /**
@@ -724,10 +743,9 @@ HWTEST_F(EventRecorderTest, PutString002, TestSize.Level1)
  * @tc.desc: Test OnBeforePagePop.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, OnBeforePagePop001, TestSize.Level1)
-{
-    Recorder::NodeDataCache::Get().OnBeforePagePop(true);
-    EXPECT_FALSE(Recorder::NodeDataCache::Get().ShouldCollectData());
+HWTEST_F(EventRecorderTest, OnBeforePagePop001, TestSize.Level1) {
+  Recorder::NodeDataCache::Get().OnBeforePagePop(true);
+  EXPECT_FALSE(Recorder::NodeDataCache::Get().ShouldCollectData());
 }
 
 /**
@@ -735,11 +753,10 @@ HWTEST_F(EventRecorderTest, OnBeforePagePop001, TestSize.Level1)
  * @tc.desc: Test GetExposureCfg.
  * @tc.type: FUNC
  */
-HWTEST_F(EventRecorderTest, GetExposureCfg001, TestSize.Level1)
-{
-    Recorder::ExposureCfg cfg;
-    string pageUrl = "";
-    Recorder::NodeDataCache::Get().GetExposureCfg(pageUrl, "", cfg);
-    EXPECT_TRUE(pageUrl.empty());
+HWTEST_F(EventRecorderTest, GetExposureCfg001, TestSize.Level1) {
+  Recorder::ExposureCfg cfg;
+  string pageUrl = "";
+  Recorder::NodeDataCache::Get().GetExposureCfg(pageUrl, "", cfg);
+  EXPECT_TRUE(pageUrl.empty());
 }
 } // namespace OHOS::Ace

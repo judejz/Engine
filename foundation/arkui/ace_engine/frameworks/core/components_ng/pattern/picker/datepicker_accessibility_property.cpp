@@ -20,22 +20,23 @@
 #include "core/components_ng/pattern/picker/datepicker_pattern.h"
 
 namespace OHOS::Ace::NG {
-std::string DatePickerAccessibilityProperty::GetText() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, "");
-    auto pattern = frameNode->GetPattern<DatePickerPattern>();
-    CHECK_NULL_RETURN(pattern, "");
+std::string DatePickerAccessibilityProperty::GetText() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, "");
+  auto pattern = frameNode->GetPattern<DatePickerPattern>();
+  CHECK_NULL_RETURN(pattern, "");
 
-    auto pickerDate = pattern->GetCurrentDate();
+  auto pickerDate = pattern->GetCurrentDate();
 
-    if (!pattern->IsShowLunar()) {
-        return std::to_string(pickerDate.GetYear()) + "-" + std::to_string(pickerDate.GetMonth()) + "-" +
-               std::to_string(pickerDate.GetDay());
-    } else {
-        auto lunarDate = pattern->SolarToLunar(pickerDate);
-        return std::to_string(lunarDate.year) + "-" + std::to_string(lunarDate.month) + "-" +
-               std::to_string(lunarDate.day);
-    }
+  if (!pattern->IsShowLunar()) {
+    return std::to_string(pickerDate.GetYear()) + "-" +
+           std::to_string(pickerDate.GetMonth()) + "-" +
+           std::to_string(pickerDate.GetDay());
+  } else {
+    auto lunarDate = pattern->SolarToLunar(pickerDate);
+    return std::to_string(lunarDate.year) + "-" +
+           std::to_string(lunarDate.month) + "-" +
+           std::to_string(lunarDate.day);
+  }
 }
 } // namespace OHOS::Ace::NG

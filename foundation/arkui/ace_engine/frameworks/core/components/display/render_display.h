@@ -23,130 +23,110 @@
 namespace OHOS::Ace {
 
 class RenderDisplay : public RenderNode {
-    DECLARE_ACE_TYPE(RenderDisplay, RenderNode);
+  DECLARE_ACE_TYPE(RenderDisplay, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 
-    void Dump() override;
+  void Dump() override;
 
-    void OnAttachContext() override
-    {
-        animatableOpacity_.SetContextAndCallback(
-            context_, std::bind(&RenderDisplay::OnOpacityAnimationCallback, this));
+  void OnAttachContext() override {
+    animatableOpacity_.SetContextAndCallback(
+        context_, std::bind(&RenderDisplay::OnOpacityAnimationCallback, this));
+  }
+
+  void UpdateVisibleType(VisibleType type);
+
+  void SetVisible(bool visible, bool inRecursion = false) override;
+
+  void UpdateHidden(bool hidden) {
+    if (GetHidden() != hidden) {
+      SetSelfHidden(hidden);
+      MarkNeedLayout();
     }
+  }
 
-    void UpdateVisibleType(VisibleType type);
-
-    void SetVisible(bool visible, bool inRecursion = false) override;
-
-    void UpdateHidden(bool hidden)
-    {
-        if (GetHidden() != hidden) {
-            SetSelfHidden(hidden);
-            MarkNeedLayout();
-        }
+  void UpdateOpacity() {
+    auto display = displayComponent_.Upgrade();
+    if (display) {
+      display->SetOpacity(transitionOpacity_);
     }
+  }
 
-    void UpdateOpacity()
-    {
-        auto display = displayComponent_.Upgrade();
-        if (display) {
-            display->SetOpacity(transitionOpacity_);
-        }
+  void UpdateOpacity(uint8_t opacity) override {
+    if (disableLayer_) {
+      for (auto &callback : opacityCallbacks_) {
+        callback(opacity);
+      }
+      return;
     }
-
-    void UpdateOpacity(uint8_t opacity) override
-    {
-        if (disableLayer_) {
-            for (auto& callback : opacityCallbacks_) {
-                callback(opacity);
-            }
-            return;
-        }
-        if (opacity_ != opacity) {
-            opacity_ = opacity;
-            MarkNeedRender();
-        }
+    if (opacity_ != opacity) {
+      opacity_ = opacity;
+      MarkNeedRender();
     }
+  }
 
-    double GetTransitionOpacity() const
-    {
-        return transitionOpacity_;
+  double GetTransitionOpacity() const { return transitionOpacity_; }
+
+  VisibleType GetVisibleType() { return visible_; }
+
+  void GetOpacityCallbacks();
+
+  bool GetVisible() const override;
+
+  void OnStatusStyleChanged(VisualState style) override;
+
+  void OnTransition(TransitionType type, int32_t id) override;
+
+  bool HasDisappearingTransition(int32_t nodeId) override;
+
+  RefPtr<StateAttributes<DisplayStateAttribute>> GetStateAttributes() {
+    if (stateAttributeList_ == nullptr) {
+      stateAttributeList_ =
+          MakeRefPtr<StateAttributes<DisplayStateAttribute>>();
     }
+    return stateAttributeList_;
+  }
 
-    VisibleType GetVisibleType()
-    {
-        return visible_;
-    }
+  bool HasStateAttributes() { return stateAttributeList_ != nullptr; }
 
-    void GetOpacityCallbacks();
+  bool HasBackgroundMask() const { return backgroundMask_.has_value(); }
 
-    bool GetVisible() const override;
+  const Color &GetBackgroundMask() const { return backgroundMask_.value(); }
 
-    void OnStatusStyleChanged(VisualState style) override;
-
-    void OnTransition(TransitionType type, int32_t id) override;
-
-    bool HasDisappearingTransition(int32_t nodeId) override;
-
-    RefPtr<StateAttributes<DisplayStateAttribute>> GetStateAttributes()
-    {
-        if (stateAttributeList_ == nullptr) {
-            stateAttributeList_ = MakeRefPtr<StateAttributes<DisplayStateAttribute>>();
-        }
-        return stateAttributeList_;
-    }
-
-    bool HasStateAttributes()
-    {
-        return stateAttributeList_ != nullptr;
-    }
-
-    bool HasBackgroundMask() const
-    {
-        return backgroundMask_.has_value();
-    }
-
-    const Color& GetBackgroundMask() const
-    {
-        return backgroundMask_.value();
-    }
-
-    void SetBackgroundMask(const Color& backgroundMask)
-    {
-        backgroundMask_ = backgroundMask;
-    }
+  void SetBackgroundMask(const Color &backgroundMask) {
+    backgroundMask_ = backgroundMask;
+  }
 
 protected:
-    void OnOpacityAnimationCallback();
-    void OnOpacityDisappearingCallback();
-    void ClearRenderObject() override;
-    int32_t GetCardAppearingDuration();
-    void CreateAppearingAnimation(uint8_t opacity, int32_t limit);
-    void ResetAppearingAnimation();
+  void OnOpacityAnimationCallback();
+  void OnOpacityDisappearingCallback();
+  void ClearRenderObject() override;
+  int32_t GetCardAppearingDuration();
+  void CreateAppearingAnimation(uint8_t opacity, int32_t limit);
+  void ResetAppearingAnimation();
 
-    int32_t duration_ = 0;
-    double transitionOpacity_ = 0.0;
-    VisibleType visible_ = VisibleType::VISIBLE;
-    AnimatableDouble animatableOpacity_ = AnimatableDouble(1.0);
-    double appearingOpacity_ = 0.0;
-    double disappearingOpacity_ = 0.0;
-    bool hasDisappearTransition_ = false;
-    bool hasAppearTransition_ = false;
-    bool pendingAppearing_ = false;
-    bool disableLayer_ = false;
-    std::list<OpacityCallback> opacityCallbacks_;
-    WeakPtr<DisplayComponent> displayComponent_;
-    RefPtr<CurveAnimation<uint8_t>> appearingAnimation_;
-    RefPtr<Animator> animator_;
-    RefPtr<StateAttributes<DisplayStateAttribute>> stateAttributeList_;
-    std::optional<Color> backgroundMask_;
+  int32_t duration_ = 0;
+  double transitionOpacity_ = 0.0;
+  VisibleType visible_ = VisibleType::VISIBLE;
+  AnimatableDouble animatableOpacity_ = AnimatableDouble(1.0);
+  double appearingOpacity_ = 0.0;
+  double disappearingOpacity_ = 0.0;
+  bool hasDisappearTransition_ = false;
+  bool hasAppearTransition_ = false;
+  bool pendingAppearing_ = false;
+  bool disableLayer_ = false;
+  std::list<OpacityCallback> opacityCallbacks_;
+  WeakPtr<DisplayComponent> displayComponent_;
+  RefPtr<CurveAnimation<uint8_t>> appearingAnimation_;
+  RefPtr<Animator> animator_;
+  RefPtr<StateAttributes<DisplayStateAttribute>> stateAttributeList_;
+  std::optional<Color> backgroundMask_;
 
 private:
-    void OnVisibleChange(VisibleType type);
+  void OnVisibleChange(VisibleType type);
 };
 
 } // namespace OHOS::Ace

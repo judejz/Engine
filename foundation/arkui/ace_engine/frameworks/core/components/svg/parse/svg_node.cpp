@@ -22,95 +22,96 @@
 
 namespace OHOS::Ace {
 
-double SvgNode::ConvertDimensionToPx(const Dimension& value, const Size& viewPort, SvgLengthType type) const
-{
-    switch (value.Unit()) {
-        case DimensionUnit::PERCENT: {
-            if (type == SvgLengthType::HORIZONTAL) {
-                return value.Value() * viewPort.Width();
-            }
-            if (type == SvgLengthType::VERTICAL) {
-                return value.Value() * viewPort.Height();
-            }
-            if (type == SvgLengthType::OTHER) {
-                return value.Value() * sqrt(viewPort.Width() * viewPort.Height());
-            }
-            return 0.0;
-        }
-        case DimensionUnit::PX:
-            return value.Value();
-        default:
-            auto context = context_.Upgrade();
-            if (context) {
-                return context->NormalizeToPx(value);
-            }
-            return 0.0;
+double SvgNode::ConvertDimensionToPx(const Dimension &value,
+                                     const Size &viewPort,
+                                     SvgLengthType type) const {
+  switch (value.Unit()) {
+  case DimensionUnit::PERCENT: {
+    if (type == SvgLengthType::HORIZONTAL) {
+      return value.Value() * viewPort.Width();
     }
+    if (type == SvgLengthType::VERTICAL) {
+      return value.Value() * viewPort.Height();
+    }
+    if (type == SvgLengthType::OTHER) {
+      return value.Value() * sqrt(viewPort.Width() * viewPort.Height());
+    }
+    return 0.0;
+  }
+  case DimensionUnit::PX:
+    return value.Value();
+  default:
+    auto context = context_.Upgrade();
+    if (context) {
+      return context->NormalizeToPx(value);
+    }
+    return 0.0;
+  }
 }
 
-std::string SvgNode::AsClipPathCommands(const Size& viewPort,
-    const std::string& href) const
-{
-    auto svgContext = svgContext_.Upgrade();
-    if (!svgContext) {
-        LOGE("AsClipPathCommands failed, svgContext is null");
-        return "";
-    }
-    if (href.empty()) {
-        return "";
-    }
-    auto refSvgNode = svgContext->GetSvgNodeById(href);
-    if (!refSvgNode) {
-        LOGE("refSvgNode is null");
-        return "";
-    }
+std::string SvgNode::AsClipPathCommands(const Size &viewPort,
+                                        const std::string &href) const {
+  auto svgContext = svgContext_.Upgrade();
+  if (!svgContext) {
+    LOGE("AsClipPathCommands failed, svgContext is null");
+    return "";
+  }
+  if (href.empty()) {
+    return "";
+  }
+  auto refSvgNode = svgContext->GetSvgNodeById(href);
+  if (!refSvgNode) {
+    LOGE("refSvgNode is null");
+    return "";
+  }
 #ifndef USE_ROSEN_DRAWING
-    auto skPath = refSvgNode->AsPath(viewPort);
-    SkString outString;
-    SkParsePath::ToSVGString(skPath, &outString);
-    return outString.c_str();
+  auto skPath = refSvgNode->AsPath(viewPort);
+  SkString outString;
+  SkParsePath::ToSVGString(skPath, &outString);
+  return outString.c_str();
 #else
-    auto rsPath = refSvgNode->AsPath(viewPort);
-    return rsPath.ConvertToSVGString();
+  auto rsPath = refSvgNode->AsPath(viewPort);
+  return rsPath.ConvertToSVGString();
 #endif
 }
 
-std::optional<Gradient> SvgNode::GetGradient(const std::string& href)
-{
-    auto svgContext = svgContext_.Upgrade();
-    if (!svgContext) {
-        LOGE("Gradient failed, svgContext is null");
-        return std::nullopt;
-    }
-    if (href.empty()) {
-        return std::nullopt;
-    }
-    auto refSvgNode = svgContext->GetSvgNodeById(href);
-    if (!refSvgNode) {
-        LOGE("refSvgNode is null");
-        return std::nullopt;
-    }
-    auto svgGradient = DynamicCast<SvgGradient>(refSvgNode);
-    if (svgGradient) {
-        return std::make_optional(svgGradient->GetGradient());
-    }
+std::optional<Gradient> SvgNode::GetGradient(const std::string &href) {
+  auto svgContext = svgContext_.Upgrade();
+  if (!svgContext) {
+    LOGE("Gradient failed, svgContext is null");
     return std::nullopt;
+  }
+  if (href.empty()) {
+    return std::nullopt;
+  }
+  auto refSvgNode = svgContext->GetSvgNodeById(href);
+  if (!refSvgNode) {
+    LOGE("refSvgNode is null");
+    return std::nullopt;
+  }
+  auto svgGradient = DynamicCast<SvgGradient>(refSvgNode);
+  if (svgGradient) {
+    return std::make_optional(svgGradient->GetGradient());
+  }
+  return std::nullopt;
 }
 
-RefPtr<BoxComponent> SvgNode::CreateBoxComponent(const LayoutParam& layoutParam, const std::string& clipPathHref)
-{
-    auto boxComponent = AceType::MakeRefPtr<BoxComponent>();
-    if (!clipPathHref.empty()) {
-        auto pathCommands = AsClipPathCommands(layoutParam.GetMaxSize(), clipPathHref);
-        if (!pathCommands.empty()) {
-            auto clipPath = AceType::MakeRefPtr<ClipPath>();
-            auto path = AceType::MakeRefPtr<Path>();
-            path->SetValue(pathCommands);
-            clipPath->SetBasicShape(path);
-            boxComponent->SetClipPath(clipPath);
-        }
+RefPtr<BoxComponent>
+SvgNode::CreateBoxComponent(const LayoutParam &layoutParam,
+                            const std::string &clipPathHref) {
+  auto boxComponent = AceType::MakeRefPtr<BoxComponent>();
+  if (!clipPathHref.empty()) {
+    auto pathCommands =
+        AsClipPathCommands(layoutParam.GetMaxSize(), clipPathHref);
+    if (!pathCommands.empty()) {
+      auto clipPath = AceType::MakeRefPtr<ClipPath>();
+      auto path = AceType::MakeRefPtr<Path>();
+      path->SetValue(pathCommands);
+      clipPath->SetBasicShape(path);
+      boxComponent->SetClipPath(clipPath);
     }
-    return boxComponent;
+  }
+  return boxComponent;
 }
 
 } // namespace OHOS::Ace

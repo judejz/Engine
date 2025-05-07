@@ -19,41 +19,38 @@
 #include "core/components_v2/indexer/render_popup_list_item.h"
 
 namespace OHOS::Ace::V2 {
-RefPtr<Element> PopupListItemComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<PopupListItemElement>();
+RefPtr<Element> PopupListItemComponent::CreateElement() {
+  return AceType::MakeRefPtr<PopupListItemElement>();
 }
 
-RefPtr<RenderNode> PopupListItemComponent::CreateRenderNode()
-{
-    return RenderPopupListItem::Create();
+RefPtr<RenderNode> PopupListItemComponent::CreateRenderNode() {
+  return RenderPopupListItem::Create();
 }
 
-void PopupListItemComponent::BuildItem()
-{
-    if (!boxComponent_) {
-        boxComponent_ = AceType::MakeRefPtr<BoxComponent>();
-    }
-    boxComponent_->SetFlex(BoxFlex::FLEX_NO);
-    boxComponent_->SetAlignment(Alignment::CENTER);
-    boxComponent_->SetWidth(POPUP_BOX_SIZE, DimensionUnit::VP);
-    boxComponent_->SetHeight(POPUP_BOX_SIZE, DimensionUnit::VP);
+void PopupListItemComponent::BuildItem() {
+  if (!boxComponent_) {
+    boxComponent_ = AceType::MakeRefPtr<BoxComponent>();
+  }
+  boxComponent_->SetFlex(BoxFlex::FLEX_NO);
+  boxComponent_->SetAlignment(Alignment::CENTER);
+  boxComponent_->SetWidth(POPUP_BOX_SIZE, DimensionUnit::VP);
+  boxComponent_->SetHeight(POPUP_BOX_SIZE, DimensionUnit::VP);
 
-    if (!boxDecoration_) {
-        boxDecoration_ = AceType::MakeRefPtr<Decoration>();
-    }
-    boxDecoration_->SetBackgroundColor(Color::TRANSPARENT);
-    boxComponent_->SetBackDecoration(boxDecoration_);
+  if (!boxDecoration_) {
+    boxDecoration_ = AceType::MakeRefPtr<Decoration>();
+  }
+  boxDecoration_->SetBackgroundColor(Color::TRANSPARENT);
+  boxComponent_->SetBackDecoration(boxDecoration_);
 
-    if (!boxText_) {
-        boxText_ = AceType::MakeRefPtr<TextComponent>(label_);
-    }
-    textStyle_.SetTextAlign(TextAlign::CENTER);
-    textStyle_.SetFontSize(Dimension(POPUP_FONT_SIZE, DimensionUnit::VP));
-    textStyle_.SetTextColor(Color::BLACK);
-    boxText_->SetTextStyle(textStyle_);
-    boxComponent_->SetChild(boxText_);
+  if (!boxText_) {
+    boxText_ = AceType::MakeRefPtr<TextComponent>(label_);
+  }
+  textStyle_.SetTextAlign(TextAlign::CENTER);
+  textStyle_.SetFontSize(Dimension(POPUP_FONT_SIZE, DimensionUnit::VP));
+  textStyle_.SetTextColor(Color::BLACK);
+  boxText_->SetTextStyle(textStyle_);
+  boxComponent_->SetChild(boxText_);
 
-    AppendChild(boxComponent_);
+  AppendChild(boxComponent_);
 }
 } // namespace OHOS::Ace::V2

@@ -21,10 +21,10 @@
 namespace OHOS::Ace {
 
 class RosenRenderSingleChildScroll : public RenderSingleChildScroll {
-    DECLARE_ACE_TYPE(RosenRenderSingleChildScroll, RenderSingleChildScroll);
+  DECLARE_ACE_TYPE(RosenRenderSingleChildScroll, RenderSingleChildScroll);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
 };

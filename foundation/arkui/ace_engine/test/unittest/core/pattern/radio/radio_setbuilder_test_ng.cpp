@@ -64,41 +64,41 @@ public:
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set radioConfiguration
-     */
-    pattern->SetRadioChecked(CHECKED);
-    auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetValue(VALUE);
-    eventHub->SetEnabled(CHECKED);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set radioConfiguration
+   */
+  pattern->SetRadioChecked(CHECKED);
+  auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetValue(VALUE);
+  eventHub->SetEnabled(CHECKED);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(VALUE, config.value_);
+    EXPECT_EQ(CHECKED, config.checked_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -106,41 +106,41 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest001, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set radioConfiguration
-     */
-    pattern->SetRadioChecked(CHECKED);
-    auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetValue(VALUE);
-    eventHub->SetEnabled(UNCHECKED);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(UNCHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set radioConfiguration
+   */
+  pattern->SetRadioChecked(CHECKED);
+  auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetValue(VALUE);
+  eventHub->SetEnabled(UNCHECKED);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(VALUE, config.value_);
+    EXPECT_EQ(CHECKED, config.checked_);
+    EXPECT_EQ(UNCHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -148,41 +148,41 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest002, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set radioConfiguration
-     */
-    pattern->SetRadioChecked(CHECKED);
-    auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetValue(VALUE);
-    eventHub->SetEnabled(0);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(UNCHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest003, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set radioConfiguration
+   */
+  pattern->SetRadioChecked(CHECKED);
+  auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetValue(VALUE);
+  eventHub->SetEnabled(0);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(VALUE, config.value_);
+    EXPECT_EQ(CHECKED, config.checked_);
+    EXPECT_EQ(UNCHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -190,41 +190,41 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest003, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set radioConfiguration
-     */
-    pattern->SetRadioChecked(CHECKED);
-    auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetValue(VALUE);
-    eventHub->SetEnabled(1);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest004, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set radioConfiguration
+   */
+  pattern->SetRadioChecked(CHECKED);
+  auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetValue(VALUE);
+  eventHub->SetEnabled(1);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(VALUE, config.value_);
+    EXPECT_EQ(CHECKED, config.checked_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -232,41 +232,41 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest004, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set radioConfiguration
-     */
-    pattern->SetRadioChecked(CHECKED);
-    auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetValue(VALUE);
-    eventHub->SetEnabled(-1);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest005, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set radioConfiguration
+   */
+  pattern->SetRadioChecked(CHECKED);
+  auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetValue(VALUE);
+  eventHub->SetEnabled(-1);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(VALUE, config.value_);
+    EXPECT_EQ(CHECKED, config.checked_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -274,41 +274,41 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest005, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest006, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set radioConfiguration
-     */
-    pattern->SetRadioChecked(1);
-    auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetValue(VALUE);
-    eventHub->SetEnabled(CHECKED);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest006, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set radioConfiguration
+   */
+  pattern->SetRadioChecked(1);
+  auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetValue(VALUE);
+  eventHub->SetEnabled(CHECKED);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(VALUE, config.value_);
+    EXPECT_EQ(CHECKED, config.checked_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -316,41 +316,41 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest006, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set radioConfiguration
-     */
-    pattern->SetRadioChecked(0);
-    auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetValue(VALUE);
-    eventHub->SetEnabled(CHECKED);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(UNCHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest007, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set radioConfiguration
+   */
+  pattern->SetRadioChecked(0);
+  auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetValue(VALUE);
+  eventHub->SetEnabled(CHECKED);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(VALUE, config.value_);
+    EXPECT_EQ(UNCHECKED, config.checked_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -358,42 +358,42 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest007, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest008, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set radioConfiguration
-     */
-    pattern->SetRadioChecked(-1);
-    auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetValue(VALUE);
-    eventHub->SetEnabled(CHECKED);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest008, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set radioConfiguration
+   */
+  pattern->SetRadioChecked(-1);
+  auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetValue(VALUE);
+  eventHub->SetEnabled(CHECKED);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(VALUE, config.value_);
+    EXPECT_EQ(CHECKED, config.checked_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -401,42 +401,42 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest008, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest009, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set radioConfiguration
-     */
-    pattern->SetRadioChecked(CHECKED);
-    auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetValue(VALUE);
-    eventHub->SetEnabled(BIG_INT);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest009, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set radioConfiguration
+   */
+  pattern->SetRadioChecked(CHECKED);
+  auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetValue(VALUE);
+  eventHub->SetEnabled(BIG_INT);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(VALUE, config.value_);
+    EXPECT_EQ(CHECKED, config.checked_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -444,41 +444,41 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest009, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest010, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set radioConfiguration
-     */
-    pattern->SetRadioChecked(CHECKED);
-    auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetValue(VALUE);
-    eventHub->SetEnabled(NEGATIVE_BIG_INT);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest010, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set radioConfiguration
+   */
+  pattern->SetRadioChecked(CHECKED);
+  auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetValue(VALUE);
+  eventHub->SetEnabled(NEGATIVE_BIG_INT);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(VALUE, config.value_);
+    EXPECT_EQ(CHECKED, config.checked_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -486,41 +486,41 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest010, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest011, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set radioConfiguration
-     */
-    pattern->SetRadioChecked(BIG_INT);
-    auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetValue(VALUE);
-    eventHub->SetEnabled(CHECKED);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest011, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set radioConfiguration
+   */
+  pattern->SetRadioChecked(BIG_INT);
+  auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetValue(VALUE);
+  eventHub->SetEnabled(CHECKED);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(VALUE, config.value_);
+    EXPECT_EQ(CHECKED, config.checked_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -528,41 +528,41 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest011, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest012, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set radioConfiguration
-     */
-    pattern->SetRadioChecked(NEGATIVE_BIG_INT);
-    auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetValue(VALUE);
-    eventHub->SetEnabled(CHECKED);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest012, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set radioConfiguration
+   */
+  pattern->SetRadioChecked(NEGATIVE_BIG_INT);
+  auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetValue(VALUE);
+  eventHub->SetEnabled(CHECKED);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(VALUE, config.value_);
+    EXPECT_EQ(CHECKED, config.checked_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -570,34 +570,34 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest012, TestSize.Level1)
  * @tc.desc: Test SetRadioChecked and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest013, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern radioSelect
-     */
-    pattern->SetRadioChecked(-1);
-    /**
-     * @tc.steps: step3. Get paint property
-     * @tc.expected: Check the Radio property value
-     */
-    auto radioPaintProperty = frameNode->GetPaintProperty<RadioPaintProperty>();
-    ASSERT_NE(radioPaintProperty, nullptr);
-    bool isChecked = false;
-    if (radioPaintProperty->HasRadioCheck()) {
-        isChecked = radioPaintProperty->GetRadioCheckValue();
-    } else {
-        isChecked = false;
-    }
-    EXPECT_EQ(isChecked, CHECKED);
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest013, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern radioSelect
+   */
+  pattern->SetRadioChecked(-1);
+  /**
+   * @tc.steps: step3. Get paint property
+   * @tc.expected: Check the Radio property value
+   */
+  auto radioPaintProperty = frameNode->GetPaintProperty<RadioPaintProperty>();
+  ASSERT_NE(radioPaintProperty, nullptr);
+  bool isChecked = false;
+  if (radioPaintProperty->HasRadioCheck()) {
+    isChecked = radioPaintProperty->GetRadioCheckValue();
+  } else {
+    isChecked = false;
+  }
+  EXPECT_EQ(isChecked, CHECKED);
 }
 
 /**
@@ -605,34 +605,34 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest013, TestSize.Level1)
  * @tc.desc: Test SetRadioChecked and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest014, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern radioSelect
-     */
-    pattern->SetRadioChecked(BIG_INT);
-    /**
-     * @tc.steps: step3. Get paint property
-     * @tc.expected: Check the Radio property value
-     */
-    auto radioPaintProperty = frameNode->GetPaintProperty<RadioPaintProperty>();
-    ASSERT_NE(radioPaintProperty, nullptr);
-    bool isChecked = false;
-    if (radioPaintProperty->HasRadioCheck()) {
-        isChecked = radioPaintProperty->GetRadioCheckValue();
-    } else {
-        isChecked = false;
-    }
-    EXPECT_EQ(isChecked, CHECKED);
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest014, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern radioSelect
+   */
+  pattern->SetRadioChecked(BIG_INT);
+  /**
+   * @tc.steps: step3. Get paint property
+   * @tc.expected: Check the Radio property value
+   */
+  auto radioPaintProperty = frameNode->GetPaintProperty<RadioPaintProperty>();
+  ASSERT_NE(radioPaintProperty, nullptr);
+  bool isChecked = false;
+  if (radioPaintProperty->HasRadioCheck()) {
+    isChecked = radioPaintProperty->GetRadioCheckValue();
+  } else {
+    isChecked = false;
+  }
+  EXPECT_EQ(isChecked, CHECKED);
 }
 
 /**
@@ -640,34 +640,34 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest014, TestSize.Level1)
  * @tc.desc: Test SetRadioChecked and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest015, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern radioSelect
-     */
-    pattern->SetRadioChecked(NEGATIVE_BIG_INT);
-    /**
-     * @tc.steps: step3. Get paint property
-     * @tc.expected: Check the Radio property value
-     */
-    auto radioPaintProperty = frameNode->GetPaintProperty<RadioPaintProperty>();
-    ASSERT_NE(radioPaintProperty, nullptr);
-    bool isChecked = false;
-    if (radioPaintProperty->HasRadioCheck()) {
-        isChecked = radioPaintProperty->GetRadioCheckValue();
-    } else {
-        isChecked = false;
-    }
-    EXPECT_EQ(isChecked, CHECKED);
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest015, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern radioSelect
+   */
+  pattern->SetRadioChecked(NEGATIVE_BIG_INT);
+  /**
+   * @tc.steps: step3. Get paint property
+   * @tc.expected: Check the Radio property value
+   */
+  auto radioPaintProperty = frameNode->GetPaintProperty<RadioPaintProperty>();
+  ASSERT_NE(radioPaintProperty, nullptr);
+  bool isChecked = false;
+  if (radioPaintProperty->HasRadioCheck()) {
+    isChecked = radioPaintProperty->GetRadioCheckValue();
+  } else {
+    isChecked = false;
+  }
+  EXPECT_EQ(isChecked, CHECKED);
 }
 
 /**
@@ -675,34 +675,34 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest015, TestSize.Level1)
  * @tc.desc: Test SetRadioChecked and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest016, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern radioSelect
-     */
-    pattern->SetRadioChecked(0);
-    /**
-     * @tc.steps: step3. Get paint property
-     * @tc.expected: Check the Radio property value
-     */
-    auto radioPaintProperty = frameNode->GetPaintProperty<RadioPaintProperty>();
-    ASSERT_NE(radioPaintProperty, nullptr);
-    bool isChecked = false;
-    if (radioPaintProperty->HasRadioCheck()) {
-        isChecked = radioPaintProperty->GetRadioCheckValue();
-    } else {
-        isChecked = false;
-    }
-    EXPECT_EQ(isChecked, UNCHECKED);
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest016, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern radioSelect
+   */
+  pattern->SetRadioChecked(0);
+  /**
+   * @tc.steps: step3. Get paint property
+   * @tc.expected: Check the Radio property value
+   */
+  auto radioPaintProperty = frameNode->GetPaintProperty<RadioPaintProperty>();
+  ASSERT_NE(radioPaintProperty, nullptr);
+  bool isChecked = false;
+  if (radioPaintProperty->HasRadioCheck()) {
+    isChecked = radioPaintProperty->GetRadioCheckValue();
+  } else {
+    isChecked = false;
+  }
+  EXPECT_EQ(isChecked, UNCHECKED);
 }
 
 /**
@@ -710,34 +710,34 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest016, TestSize.Level1)
  * @tc.desc: Test SetRadioChecked and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest017, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern radioSelect
-     */
-    pattern->SetRadioChecked(1);
-    /**
-     * @tc.steps: step3. Get paint property
-     * @tc.expected: Check the Radio property value
-     */
-    auto radioPaintProperty = frameNode->GetPaintProperty<RadioPaintProperty>();
-    ASSERT_NE(radioPaintProperty, nullptr);
-    bool isChecked = false;
-    if (radioPaintProperty->HasRadioCheck()) {
-        isChecked = radioPaintProperty->GetRadioCheckValue();
-    } else {
-        isChecked = false;
-    }
-    EXPECT_EQ(isChecked, CHECKED);
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest017, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern radioSelect
+   */
+  pattern->SetRadioChecked(1);
+  /**
+   * @tc.steps: step3. Get paint property
+   * @tc.expected: Check the Radio property value
+   */
+  auto radioPaintProperty = frameNode->GetPaintProperty<RadioPaintProperty>();
+  ASSERT_NE(radioPaintProperty, nullptr);
+  bool isChecked = false;
+  if (radioPaintProperty->HasRadioCheck()) {
+    isChecked = radioPaintProperty->GetRadioCheckValue();
+  } else {
+    isChecked = false;
+  }
+  EXPECT_EQ(isChecked, CHECKED);
 }
 
 /**
@@ -745,34 +745,34 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest017, TestSize.Level1)
  * @tc.desc: Test SetRadioChecked and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest018, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern radioSelect
-     */
-    pattern->SetRadioChecked(NEGATIVE_NNORMAL_INT);
-    /**
-     * @tc.steps: step3. Get paint property
-     * @tc.expected: Check the Radio property value
-     */
-    auto radioPaintProperty = frameNode->GetPaintProperty<RadioPaintProperty>();
-    ASSERT_NE(radioPaintProperty, nullptr);
-    bool isChecked = false;
-    if (radioPaintProperty->HasRadioCheck()) {
-        isChecked = radioPaintProperty->GetRadioCheckValue();
-    } else {
-        isChecked = false;
-    }
-    EXPECT_EQ(isChecked, CHECKED);
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest018, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern radioSelect
+   */
+  pattern->SetRadioChecked(NEGATIVE_NNORMAL_INT);
+  /**
+   * @tc.steps: step3. Get paint property
+   * @tc.expected: Check the Radio property value
+   */
+  auto radioPaintProperty = frameNode->GetPaintProperty<RadioPaintProperty>();
+  ASSERT_NE(radioPaintProperty, nullptr);
+  bool isChecked = false;
+  if (radioPaintProperty->HasRadioCheck()) {
+    isChecked = radioPaintProperty->GetRadioCheckValue();
+  } else {
+    isChecked = false;
+  }
+  EXPECT_EQ(isChecked, CHECKED);
 }
 
 /**
@@ -780,42 +780,42 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest018, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest019, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set radioConfiguration
-     */
-    pattern->SetRadioChecked(CHECKED);
-    auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetValue(EMPTY_VALUE);
-    eventHub->SetEnabled(CHECKED);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(EMPTY_VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest019, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set radioConfiguration
+   */
+  pattern->SetRadioChecked(CHECKED);
+  auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetValue(EMPTY_VALUE);
+  eventHub->SetEnabled(CHECKED);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(EMPTY_VALUE, config.value_);
+    EXPECT_EQ(CHECKED, config.checked_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -823,42 +823,42 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest019, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest020, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set radioConfiguration
-     */
-    pattern->SetRadioChecked(NEGATIVE_NNORMAL_INT);
-    auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetValue(VALUE);
-    eventHub->SetEnabled(CHECKED);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest020, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set radioConfiguration
+   */
+  pattern->SetRadioChecked(NEGATIVE_NNORMAL_INT);
+  auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetValue(VALUE);
+  eventHub->SetEnabled(CHECKED);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(VALUE, config.value_);
+    EXPECT_EQ(CHECKED, config.checked_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -866,42 +866,42 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest020, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest021, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set radioConfiguration
-     */
-    pattern->SetRadioChecked(CHECKED);
-    auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetValue(VALUE);
-    eventHub->SetEnabled(NEGATIVE_NNORMAL_INT);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest021, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set radioConfiguration
+   */
+  pattern->SetRadioChecked(CHECKED);
+  auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetValue(VALUE);
+  eventHub->SetEnabled(NEGATIVE_NNORMAL_INT);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(VALUE, config.value_);
+    EXPECT_EQ(CHECKED, config.checked_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 
 /**
@@ -909,41 +909,41 @@ HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest021, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest022, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init Radio node
-     */
-    RadioModelNG radioModelNG;
-    radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<RadioPattern>();
-    ASSERT_NE(pattern, nullptr);
-    /**
-     * @tc.steps: step2. Set radioConfiguration
-     */
-    pattern->SetRadioChecked(NEGATIVE_NNORMAL_INT);
-    auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetValue(EMPTY_VALUE);
-    eventHub->SetEnabled(NEGATIVE_NNORMAL_INT);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(EMPTY_VALUE, config.value_);
-                EXPECT_EQ(CHECKED, config.checked_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    pattern->SetBuilderFunc(node);
-    pattern->BuildContentModifierNode();
+HWTEST_F(RadioSetBuilderTestNg, RadioSetBuilderTest022, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init Radio node
+   */
+  RadioModelNG radioModelNG;
+  radioModelNG.Create(VALUE, GROUP_NAME, INDICATOR_TYPE_TICK);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<RadioPattern>();
+  ASSERT_NE(pattern, nullptr);
+  /**
+   * @tc.steps: step2. Set radioConfiguration
+   */
+  pattern->SetRadioChecked(NEGATIVE_NNORMAL_INT);
+  auto eventHub = frameNode->GetEventHub<NG::RadioEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetValue(EMPTY_VALUE);
+  eventHub->SetEnabled(NEGATIVE_NNORMAL_INT);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(EMPTY_VALUE, config.value_);
+    EXPECT_EQ(CHECKED, config.checked_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  pattern->SetBuilderFunc(node);
+  pattern->BuildContentModifierNode();
 }
 } // namespace OHOS::Ace::NG

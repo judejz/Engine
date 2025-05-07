@@ -24,14 +24,12 @@ namespace Rosen {
 namespace Drawing {
 Blender::Blender() noexcept : impl_(ImplFactory::CreateBlenderImpl()) {}
 
-void Blender::SetSkBlender(sk_sp<SkBlender> blender)
-{
-    GetImpl<SkiaBlender>()->SetSkBlender(blender);
+void Blender::SetSkBlender(sk_sp<SkBlender> blender) {
+  GetImpl<SkiaBlender>()->SetSkBlender(blender);
 }
 
-std::shared_ptr<Blender> Blender::CreateWithBlendMode(BlendMode mode)
-{
-    return StaticFactory::CreateWithBlendMode(mode);
+std::shared_ptr<Blender> Blender::CreateWithBlendMode(BlendMode mode) {
+  return StaticFactory::CreateWithBlendMode(mode);
 }
 } // namespace Drawing
 } // namespace Rosen

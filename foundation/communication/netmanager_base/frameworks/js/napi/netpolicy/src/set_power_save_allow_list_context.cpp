@@ -23,53 +23,58 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-SetPowerSaveTrustlistContext::SetPowerSaveTrustlistContext(napi_env env, EventManager *manager)
-    : BaseContext(env, manager)
-{
+SetPowerSaveTrustlistContext::SetPowerSaveTrustlistContext(
+    napi_env env, EventManager *manager)
+    : BaseContext(env, manager) {}
+
+void SetPowerSaveTrustlistContext::ParseParams(napi_value *params,
+                                               size_t paramsCount) {
+  if (!CheckParamsType(params, paramsCount)) {
+    NETMANAGER_BASE_LOGE("Check params failed");
+    SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
+    SetNeedThrowException(true);
+    return;
+  }
+
+  uint32_t arrayLength =
+      NapiUtils::GetArrayLength(GetEnv(), params[ARG_INDEX_0]);
+  arrayLength = arrayLength > ARRAY_LIMIT ? ARRAY_LIMIT : arrayLength;
+  napi_value elementValue = nullptr;
+  for (uint32_t i = 0; i < arrayLength; i++) {
+    elementValue = NapiUtils::GetArrayElement(GetEnv(), params[ARG_INDEX_0], i);
+    auto uid = NapiUtils::GetInt32FromValue(GetEnv(), elementValue);
+    if (uid > 0) {
+      uids_.push_back(static_cast<uint32_t>(uid));
+    } else {
+      NETMANAGER_BASE_LOGE("uid : %{public}d Setting error !!!", uid);
+    }
+  }
+  isAllow_ = NapiUtils::GetBooleanValue(GetEnv(), params[ARG_INDEX_1]);
+  if (paramsCount == PARAM_DOUBLE_OPTIONS_AND_CALLBACK) {
+    SetParseOK(SetCallback(params[ARG_INDEX_2]) == napi_ok);
+    return;
+  }
+  SetParseOK(true);
 }
 
-void SetPowerSaveTrustlistContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(params, paramsCount)) {
-        NETMANAGER_BASE_LOGE("Check params failed");
-        SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
-        SetNeedThrowException(true);
-        return;
-    }
+bool SetPowerSaveTrustlistContext::CheckParamsType(napi_value *params,
+                                                   size_t paramsCount) {
+  if (paramsCount == PARAM_DOUBLE_OPTIONS) {
+    return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) ==
+               napi_object &&
+           NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) ==
+               napi_boolean;
+  }
 
-    uint32_t arrayLength = NapiUtils::GetArrayLength(GetEnv(), params[ARG_INDEX_0]);
-    arrayLength = arrayLength > ARRAY_LIMIT ? ARRAY_LIMIT : arrayLength;
-    napi_value elementValue = nullptr;
-    for (uint32_t i = 0; i < arrayLength; i++) {
-        elementValue = NapiUtils::GetArrayElement(GetEnv(), params[ARG_INDEX_0], i);
-        auto uid = NapiUtils::GetInt32FromValue(GetEnv(), elementValue);
-        if (uid > 0) {
-            uids_.push_back(static_cast<uint32_t>(uid));
-        } else {
-            NETMANAGER_BASE_LOGE("uid : %{public}d Setting error !!!", uid);
-        }
-    }
-    isAllow_ = NapiUtils::GetBooleanValue(GetEnv(), params[ARG_INDEX_1]);
-    if (paramsCount == PARAM_DOUBLE_OPTIONS_AND_CALLBACK) {
-        SetParseOK(SetCallback(params[ARG_INDEX_2]) == napi_ok);
-        return;
-    }
-    SetParseOK(true);
-}
-
-bool SetPowerSaveTrustlistContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_DOUBLE_OPTIONS) {
-        return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_object
-               && NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_boolean;
-    }
-
-    if (paramsCount == PARAM_DOUBLE_OPTIONS_AND_CALLBACK) {
-        return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_object &&
-               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_boolean &&
-               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_2]) == napi_function;
-    }
-    return false;
+  if (paramsCount == PARAM_DOUBLE_OPTIONS_AND_CALLBACK) {
+    return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) ==
+               napi_object &&
+           NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) ==
+               napi_boolean &&
+           NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_2]) ==
+               napi_function;
+  }
+  return false;
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

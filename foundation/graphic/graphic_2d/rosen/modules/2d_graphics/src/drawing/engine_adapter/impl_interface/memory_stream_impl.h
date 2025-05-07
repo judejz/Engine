@@ -23,10 +23,10 @@ namespace Rosen {
 namespace Drawing {
 class MemoryStreamImpl : public BaseImpl {
 public:
-    ~MemoryStreamImpl() override = default;
+  ~MemoryStreamImpl() override = default;
 
 protected:
-    MemoryStreamImpl() noexcept = default;
+  MemoryStreamImpl() noexcept = default;
 };
 } // namespace Drawing
 } // namespace Rosen

@@ -21,38 +21,38 @@
 NS_ASSUME_NONNULL_BEGIN
 
 typedef enum : int {
-    BRIDGE_ERROR_NO = 0,
-    BRIDGE_NAME_ERROR,
-    BRIDGE_CREATE_ERROR,
-    BRIDGE_INVALID,
-    BRIDGE_METHOD_NAME_ERROR,
-    BRIDGE_METHOD_RUNNING,
-    BRIDGE_METHOD_UNIMPL,
-    BRIDGE_METHOD_PARAM_ERROR,
-    BRIDGE_METHOD_EXISTS,
-    BRIDGE_DATA_ERROR,
-    BRIDGE_BOTTOM_COMMUNICATION_ERROR,
-    BRIDGE_CODEC_TYPE_MISMATCH,
-    BRIDGE_CODEC_INVALID,
-    BRIDGE_END,
+  BRIDGE_ERROR_NO = 0,
+  BRIDGE_NAME_ERROR,
+  BRIDGE_CREATE_ERROR,
+  BRIDGE_INVALID,
+  BRIDGE_METHOD_NAME_ERROR,
+  BRIDGE_METHOD_RUNNING,
+  BRIDGE_METHOD_UNIMPL,
+  BRIDGE_METHOD_PARAM_ERROR,
+  BRIDGE_METHOD_EXISTS,
+  BRIDGE_DATA_ERROR,
+  BRIDGE_BOTTOM_COMMUNICATION_ERROR,
+  BRIDGE_CODEC_TYPE_MISMATCH,
+  BRIDGE_CODEC_INVALID,
+  BRIDGE_END,
 } ErrorCode;
 
-extern NSString* const BRIDGE_ERROR_NO_MESSAGE;
-extern NSString*const BRIDGE_NAME_ERROR_MESSAGE;
-extern NSString* const BRIDGE_CREATE_ERROR_MESSAGE;
-extern NSString* const BRIDGE_INVALID_MESSAGE;
-extern NSString* const BRIDGE_METHOD_NAME_ERROR_MESSAGE;
-extern NSString* const BRIDGE_METHOD_RUNNING_MESSAGE;
-extern NSString* const BRIDGE_METHOD_UNIMPL_MESSAGE;
-extern NSString* const BRIDGE_METHOD_PARAM_ERROR_MESSAGE;
-extern NSString* const BRIDGE_METHOD_EXISTS_MESSAGE;
-extern NSString* const BRIDGE_DATA_ERROR_MESSAGE;
-extern NSString* const BRIDGE_BOTTOM_COMMUNICATION_ERROR_MESSAGE;
-extern NSString* const BRIDGE_CODEC_TYPE_MISMATCH_MESSAGE;
-extern NSString* const BRIDGE_CODEC_INVALID_MESSAGE;
-extern NSString* const BRIDGE_END_MESSAGE;
+extern NSString *const BRIDGE_ERROR_NO_MESSAGE;
+extern NSString *const BRIDGE_NAME_ERROR_MESSAGE;
+extern NSString *const BRIDGE_CREATE_ERROR_MESSAGE;
+extern NSString *const BRIDGE_INVALID_MESSAGE;
+extern NSString *const BRIDGE_METHOD_NAME_ERROR_MESSAGE;
+extern NSString *const BRIDGE_METHOD_RUNNING_MESSAGE;
+extern NSString *const BRIDGE_METHOD_UNIMPL_MESSAGE;
+extern NSString *const BRIDGE_METHOD_PARAM_ERROR_MESSAGE;
+extern NSString *const BRIDGE_METHOD_EXISTS_MESSAGE;
+extern NSString *const BRIDGE_DATA_ERROR_MESSAGE;
+extern NSString *const BRIDGE_BOTTOM_COMMUNICATION_ERROR_MESSAGE;
+extern NSString *const BRIDGE_CODEC_TYPE_MISMATCH_MESSAGE;
+extern NSString *const BRIDGE_CODEC_INVALID_MESSAGE;
+extern NSString *const BRIDGE_END_MESSAGE;
 
-extern NSString* const ResultValueError(ErrorCode type);
+extern NSString *const ResultValueError(ErrorCode type);
 
 @interface ResultValue : NSObject
 
@@ -61,28 +61,28 @@ extern NSString* const ResultValueError(ErrorCode type);
  *
  * @since 10
  */
-@property (nonatomic, strong) NSString* methodName;
+@property(nonatomic, strong) NSString *methodName;
 
 /**
  * ArkUI return data
  *
  * @since 10
  */
-@property (nonatomic, strong) NSString* result;
+@property(nonatomic, strong) NSString *result;
 
 /**
  * Return error code, please refer to the ErrorCode for details
  *
  * @since 10
  */
-@property (nonatomic, assign) ErrorCode errorCode;
+@property(nonatomic, assign) ErrorCode errorCode;
 
 /**
  * Return error errorMessage info
  *
  * @since 10
  */
-@property (nonatomic, strong) NSString* errorMessage;
+@property(nonatomic, strong) NSString *errorMessage;
 
 /**
  * Initializes ResultValue
@@ -93,10 +93,10 @@ extern NSString* const ResultValueError(ErrorCode type);
  * @param errorMessage  error message
  * @since 10
  */
-- (instancetype)initWithMethodName:(NSString*)methodName
-                            result:(NSString*)result
-                            errorCode:(ErrorCode)errorCode
-                            errorMessage:(NSString*)errorMessage;
+- (instancetype)initWithMethodName:(NSString *)methodName
+                            result:(NSString *)result
+                         errorCode:(ErrorCode)errorCode
+                      errorMessage:(NSString *)errorMessage;
 @end
 
 NS_ASSUME_NONNULL_END

@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_TEXTCLOCK_COMPOSED_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_TEXTCLOCK_COMPOSED_ELEMENT_H
 
-#include "core/components/text_clock/render_text_clock.h"
 #include "core/components/text/render_text.h"
+#include "core/components/text_clock/render_text_clock.h"
 #include "core/components/text_clock/text_clock_element.h"
 #include "core/components_v2/inspector/inspector_composed_element.h"
 #include "core/pipeline/base/composed_element.h"
@@ -25,33 +25,34 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT TextClockComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(TextClockComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(TextClockComposedElement, InspectorComposedElement)
 
 public:
-    explicit TextClockComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~TextClockComposedElement() override = default;
+  explicit TextClockComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~TextClockComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetTimeZoneOffset() const;
-    std::string GeFormat() const;
+  std::string GetTimeZoneOffset() const;
+  std::string GeFormat() const;
 
-    std::string GetTextFontColor() const;
-    std::string GetTextFontStyle() const;
-    std::string GetTextFontWeight() const;
-    std::string GetTextFontFamily() const;
-    std::string GetTextFontSize() const;
+  std::string GetTextFontColor() const;
+  std::string GetTextFontStyle() const;
+  std::string GetTextFontWeight() const;
+  std::string GetTextFontFamily() const;
+  std::string GetTextFontSize() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return TextClockElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return TextClockElement::TypeId();
+  }
 
 private:
-    RefPtr<RenderTextClock> GetRenderTextClock() const;
-    RefPtr<RenderText> GetRenderText() const;
-    std::string ConvertFontFamily(const std::vector<std::string>& fontFamily) const;
+  RefPtr<RenderTextClock> GetRenderTextClock() const;
+  RefPtr<RenderText> GetRenderText() const;
+  std::string
+  ConvertFontFamily(const std::vector<std::string> &fontFamily) const;
 };
 
 } // namespace OHOS::Ace::V2

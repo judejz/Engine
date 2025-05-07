@@ -21,10 +21,10 @@
 namespace OHOS::Ace {
 
 class RosenRenderDivider : public RenderDivider {
-    DECLARE_ACE_TYPE(RosenRenderDivider, RenderDivider);
+  DECLARE_ACE_TYPE(RosenRenderDivider, RenderDivider);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 };
 
 } // namespace OHOS::Ace

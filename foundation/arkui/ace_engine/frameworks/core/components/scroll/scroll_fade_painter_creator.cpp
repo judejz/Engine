@@ -19,16 +19,15 @@
 
 namespace OHOS::Ace {
 
-RefPtr<ScrollFadePainter> ScrollFadePainter::CreatePainter()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<ScrollFadePainter> ScrollFadePainter::CreatePainter() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenScrollFadePainter>();
+    return AceType::MakeRefPtr<RosenScrollFadePainter>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

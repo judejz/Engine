@@ -25,30 +25,30 @@
 #include <string>
 
 namespace StorageBufferSize {
-    constexpr size_t EVENT_TYPE_SIZE = 32;
-    constexpr size_t KEY_BUFFER_SIZE = 32;
-    constexpr size_t VALUE_BUFFER_SIZE = 128;
-};
+constexpr size_t EVENT_TYPE_SIZE = 32;
+constexpr size_t KEY_BUFFER_SIZE = 32;
+constexpr size_t VALUE_BUFFER_SIZE = 128;
+}; // namespace StorageBufferSize
 
 enum StorageArgIndex {
-    FIRST_ARG = 0,
-    SECOND_ARG,
-    THIRD_ARG,
-    FOURTH_ARG,
+  FIRST_ARG = 0,
+  SECOND_ARG,
+  THIRD_ARG,
+  FOURTH_ARG,
 };
 
 enum StorageEvent {
-    STORAGE_EVENT_UNKNOWN = -1,
-    STORAGE_EVENT_CHANGE,
-    STORAGE_EVENT_CLEAR,
-    STORAGE_EVENT_ERROR,
+  STORAGE_EVENT_UNKNOWN = -1,
+  STORAGE_EVENT_CHANGE,
+  STORAGE_EVENT_CLEAR,
+  STORAGE_EVENT_ERROR,
 };
 
 enum GetParaType {
-    GET = 0,
-    SET,
-    DELETE,
-    CLEAR,
+  GET = 0,
+  SET,
+  DELETE,
+  CLEAR,
 };
 
 /***********************************************
@@ -56,75 +56,81 @@ enum GetParaType {
  ***********************************************/
 
 struct EventHandler {
-    napi_ref callbackRef = nullptr;
-    EventHandler* next = nullptr;
+  napi_ref callbackRef = nullptr;
+  EventHandler *next = nullptr;
 };
 
 class EventListener {
 public:
-    EventListener() : type_(nullptr), handlers_(nullptr) {}
+  EventListener() : type_(nullptr), handlers_(nullptr) {}
 
-    virtual ~EventListener() {}
+  virtual ~EventListener() {}
 
-    void Add(napi_env env, napi_value handler);
+  void Add(napi_env env, napi_value handler);
 
-    void Del(napi_env env, napi_value handler);
+  void Del(napi_env env, napi_value handler);
 
-    void Clear(napi_env env);
+  void Clear(napi_env env);
 
-    const char* type_;
-    EventHandler* handlers_;
+  const char *type_;
+  EventHandler *handlers_;
 
 protected:
-    EventHandler* Find(napi_env env, napi_value handler);
+  EventHandler *Find(napi_env env, napi_value handler);
 };
 
 class StorageObjectInfo {
 public:
-    explicit StorageObjectInfo(napi_env env);
+  explicit StorageObjectInfo(napi_env env);
 
-    virtual ~StorageObjectInfo();
+  virtual ~StorageObjectInfo();
 
-    void On(const char* type, napi_value handler);
+  void On(const char *type, napi_value handler);
 
-    void Off(const char* type, napi_value handler = nullptr);
+  void Off(const char *type, napi_value handler = nullptr);
 
-    void Emit(napi_value thisArg, const char* type);
+  void Emit(napi_value thisArg, const char *type);
 
 protected:
-    StorageEvent Find(const char* type) const;
+  StorageEvent Find(const char *type) const;
 
 private:
-    napi_env env_;
-    EventListener listeners_[3];
+  napi_env env_;
+  EventListener listeners_[3];
 };
 
 struct StorageAsyncContext {
-    napi_env env = nullptr;
-    napi_async_work work = nullptr;
+  napi_env env = nullptr;
+  napi_async_work work = nullptr;
 
-    char key[StorageBufferSize::KEY_BUFFER_SIZE] = { 0 };
-    size_t keyLen = 0;
-    char value[StorageBufferSize::VALUE_BUFFER_SIZE] = { 0 };
-    size_t valueLen = 0;
-    napi_deferred deferred = nullptr;
-    napi_ref callbackRef = nullptr;
+  char key[StorageBufferSize::KEY_BUFFER_SIZE] = {0};
+  size_t keyLen = 0;
+  char value[StorageBufferSize::VALUE_BUFFER_SIZE] = {0};
+  size_t valueLen = 0;
+  napi_deferred deferred = nullptr;
+  napi_ref callbackRef = nullptr;
 
-    int status = 0;
-    StorageObjectInfo* objectInfo = nullptr;
+  int status = 0;
+  StorageObjectInfo *objectInfo = nullptr;
 };
 
 /***********************************************
  * Method in Storage
  ***********************************************/
 
-bool GetParameOfGet(napi_env env, size_t argc, napi_value *argv, StorageAsyncContext *asyncContext);
+bool GetParameOfGet(napi_env env, size_t argc, napi_value *argv,
+                    StorageAsyncContext *asyncContext);
 bool JSStorageGetParameterFromArg(napi_env env, size_t argc, napi_value *argv,
-                                  StorageAsyncContext *asyncContext, GetParaType paraType);
+                                  StorageAsyncContext *asyncContext,
+                                  GetParaType paraType);
 
-void CreateAsyncWorkOfGet(napi_env env, StorageAsyncContext *asyncContext, napi_value resource, napi_value result);
-void CreateAsyncWorkOfSet(napi_env env, StorageAsyncContext *asyncContext, napi_value resource, napi_value result);
-void CreateAsyncWorkOfDelete(napi_env env, StorageAsyncContext *asyncContext, napi_value resource, napi_value result);
-void CreateAsyncWorkOfClear(napi_env env, StorageAsyncContext *asyncContext, napi_value resource, napi_value result);
+void CreateAsyncWorkOfGet(napi_env env, StorageAsyncContext *asyncContext,
+                          napi_value resource, napi_value result);
+void CreateAsyncWorkOfSet(napi_env env, StorageAsyncContext *asyncContext,
+                          napi_value resource, napi_value result);
+void CreateAsyncWorkOfDelete(napi_env env, StorageAsyncContext *asyncContext,
+                             napi_value resource, napi_value result);
+void CreateAsyncWorkOfClear(napi_env env, StorageAsyncContext *asyncContext,
+                            napi_value resource, napi_value result);
 
 #endif

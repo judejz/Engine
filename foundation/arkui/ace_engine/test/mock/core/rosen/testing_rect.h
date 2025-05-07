@@ -19,66 +19,42 @@
 namespace OHOS::Ace::Testing {
 class TestingRect {
 public:
-    TestingRect() = default;
-    virtual ~TestingRect() = default;
+  TestingRect() = default;
+  virtual ~TestingRect() = default;
 
-    TestingRect(const TestingRect& rect) = default;
+  TestingRect(const TestingRect &rect) = default;
 
-    TestingRect(const float left, const float top, const float right, const float bottom)
-        : left_(left), right_(right), top_(top), bottom_(bottom)
-    {}
+  TestingRect(const float left, const float top, const float right,
+              const float bottom)
+      : left_(left), right_(right), top_(top), bottom_(bottom) {}
 
-    virtual bool IsValid() const
-    {
-        return true;
-    }
+  virtual bool IsValid() const { return true; }
 
-    virtual float GetLeft() const
-    {
-        return left_;
-    }
+  virtual float GetLeft() const { return left_; }
 
-    virtual float GetTop() const
-    {
-        return top_;
-    }
+  virtual float GetTop() const { return top_; }
 
-    virtual float GetRight() const
-    {
-        return right_;
-    }
+  virtual float GetRight() const { return right_; }
 
-    virtual float GetBottom() const
-    {
-        return bottom_;
-    }
+  virtual float GetBottom() const { return bottom_; }
 
-    virtual float GetWidth() const
-    {
-        return left_ - right_;
-    }
+  virtual float GetWidth() const { return left_ - right_; }
 
-    virtual float GetHeight() const
-    {
-        return bottom_ - top_;
-    }
+  virtual float GetHeight() const { return bottom_ - top_; }
 
-    virtual void SetLeft(float pos) {}
-    virtual void SetTop(float pos) {}
-    virtual void SetRight(float pos) {}
-    virtual void SetBottom(float pos) {}
-    virtual void Offset(float dx, float dy) {}
+  virtual void SetLeft(float pos) {}
+  virtual void SetTop(float pos) {}
+  virtual void SetRight(float pos) {}
+  virtual void SetBottom(float pos) {}
+  virtual void Offset(float dx, float dy) {}
 
-    bool Join(const TestingRect& other)
-    {
-        return true;
-    }
+  bool Join(const TestingRect &other) { return true; }
 
 private:
-    float left_;
-    float right_;
-    float top_;
-    float bottom_;
+  float left_;
+  float right_;
+  float top_;
+  float bottom_;
 };
 
 } // namespace OHOS::Ace::Testing

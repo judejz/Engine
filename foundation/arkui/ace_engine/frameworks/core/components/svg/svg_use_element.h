@@ -21,7 +21,7 @@
 namespace OHOS::Ace {
 
 class SvgUseElement : public ComponentGroupElement {
-    DECLARE_ACE_TYPE(SvgUseElement, ComponentGroupElement);
+  DECLARE_ACE_TYPE(SvgUseElement, ComponentGroupElement);
 };
 
 } // namespace OHOS::Ace

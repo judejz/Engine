@@ -25,46 +25,49 @@
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT UiReportProxy : public IRemoteProxy<ReportService> {
 public:
-    explicit UiReportProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<ReportService>(impl) {};
+  explicit UiReportProxy(const sptr<IRemoteObject> &impl)
+      : IRemoteProxy<ReportService>(impl){};
 
-    /**
-     * @description: notify stub side to execute click callback
-     */
-    void ReportClickEvent(const std::string& data) override;
+  /**
+   * @description: notify stub side to execute click callback
+   */
+  void ReportClickEvent(const std::string &data) override;
 
-    /**
-     * @description: notify stub side to execute switch callback
-     */
-    void ReportRouterChangeEvent(const std::string& data) override;
+  /**
+   * @description: notify stub side to execute switch callback
+   */
+  void ReportRouterChangeEvent(const std::string &data) override;
 
-    /**
-     * @description: notify stub side to execute component callback
-     */
-    void ReportComponentChangeEvent(const std::string& data) override;
+  /**
+   * @description: notify stub side to execute component callback
+   */
+  void ReportComponentChangeEvent(const std::string &data) override;
 
-    /**
-     * @description: notify stub side to execute search callback
-     */
-    void ReportSearchEvent(const std::string& data) override;
+  /**
+   * @description: notify stub side to execute search callback
+   */
+  void ReportSearchEvent(const std::string &data) override;
 
-    /**
-     * @description: notify stub side to report inspector value
-     */
-    void ReportInspectorTreeValue(const std::string& data, int32_t partNum, bool isLastPart) override;
+  /**
+   * @description: notify stub side to report inspector value
+   */
+  void ReportInspectorTreeValue(const std::string &data, int32_t partNum,
+                                bool isLastPart) override;
 
-    /**
-     * @description: notify stub side to report web unfocus value
-     */
-    void ReportWebUnfocusEvent(int64_t accessibilityId, const std::string& data) override;
+  /**
+   * @description: notify stub side to report web unfocus value
+   */
+  void ReportWebUnfocusEvent(int64_t accessibilityId,
+                             const std::string &data) override;
 
-    /**
-     * @description: notify stub side to report web unfocus value
-     */
-    void SendBaseInfo(const std::string& data) override;
-    void OnComponentChange(const std::string& key, const std::string& value);
+  /**
+   * @description: notify stub side to report web unfocus value
+   */
+  void SendBaseInfo(const std::string &data) override;
+  void OnComponentChange(const std::string &key, const std::string &value);
 
 private:
-    static inline BrokerDelegator<UiReportProxy> delegator_;
+  static inline BrokerDelegator<UiReportProxy> delegator_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_INTERFACE_UI_CONTENT_PROXY_H

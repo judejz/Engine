@@ -19,17 +19,17 @@
 #include "base/utils/macros.h"
 
 namespace OHOS::Ace {
-typedef void* EventReport;
+typedef void *EventReport;
 
 class ACE_EXPORT ILongFrame final {
 public:
-    ILongFrame() = default;
-    ~ILongFrame() = default;
-    void ReportStartEvent();
-    void ReportEndEvent();
+  ILongFrame() = default;
+  ~ILongFrame() = default;
+  void ReportStartEvent();
+  void ReportEndEvent();
 
 private:
-    EventReport reporter = nullptr;
+  EventReport reporter = nullptr;
 };
 } // namespace OHOS::Ace
 

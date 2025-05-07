@@ -22,17 +22,20 @@
 namespace OHOS::AppExecFwk {
 class MOCKIBundleMgr : public IBundleMgr {
 public:
-    MOCKIBundleMgr() = default;
-    ~MOCKIBundleMgr() override {};
+  MOCKIBundleMgr() = default;
+  ~MOCKIBundleMgr() override{};
 
-    static void ReleaseInstance();
-    static void CreateInstance();
-    static sptr<IBundleMgr> GetInstance();
+  static void ReleaseInstance();
+  static void CreateInstance();
+  static sptr<IBundleMgr> GetInstance();
 
-    MOCK_METHOD4(GetBundleInfo,
-        bool(const std::string& bundleName, const BundleFlag flag, BundleInfo& bundleInfo, int32_t userId));
-    MOCK_METHOD4(QueryAbilityInfo, bool(const Want& want, int32_t flags, int32_t userId, AbilityInfo& abilityInfo));
-    MOCK_METHOD0(AsObject, sptr<IRemoteObject>());
+  MOCK_METHOD4(GetBundleInfo,
+               bool(const std::string &bundleName, const BundleFlag flag,
+                    BundleInfo &bundleInfo, int32_t userId));
+  MOCK_METHOD4(QueryAbilityInfo,
+               bool(const Want &want, int32_t flags, int32_t userId,
+                    AbilityInfo &abilityInfo));
+  MOCK_METHOD0(AsObject, sptr<IRemoteObject>());
 };
 } // namespace OHOS::AppExecFwk
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_PATTERN_PLUGIN_MOCK_MOCK_BUNDLEMGR_BUNDLE_MGR_INTERFACE_H

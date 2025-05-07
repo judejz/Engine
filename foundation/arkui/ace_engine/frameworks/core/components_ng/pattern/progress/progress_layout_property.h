@@ -26,52 +26,60 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ProgressLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(ProgressLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(ProgressLayoutProperty, LayoutProperty);
 
 public:
-    ProgressLayoutProperty() = default;
+  ProgressLayoutProperty() = default;
 
-    ~ProgressLayoutProperty() override = default;
+  ~ProgressLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<ProgressLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propType_ = CloneType();
-        value->propStrokeWidth_ = CloneStrokeWidth();
-        return value;
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<ProgressLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propType_ = CloneType();
+    value->propStrokeWidth_ = CloneStrokeWidth();
+    return value;
+  }
+
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetType();
+    ResetStrokeWidth();
+  }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    LayoutProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    auto pipeline = PipelineBase::GetCurrentContext();
+    CHECK_NULL_VOID(pipeline);
+    auto progressTheme = pipeline->GetTheme<ProgressTheme>();
+    CHECK_NULL_VOID(progressTheme);
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetType();
-        ResetStrokeWidth();
-    }
+    json->PutExtAttr("type",
+                     (ProgressTypeUtils::ConvertProgressTypeToString(
+                          propType_.value_or(ProgressType::LINEAR)))
+                         .c_str(),
+                     filter);
+    json->PutExtAttr(
+        "strokeWidth",
+        propStrokeWidth_.value_or(progressTheme->GetTrackThickness())
+            .ToString()
+            .c_str(),
+        filter);
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        LayoutProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        auto pipeline = PipelineBase::GetCurrentContext();
-        CHECK_NULL_VOID(pipeline);
-        auto progressTheme = pipeline->GetTheme<ProgressTheme>();
-        CHECK_NULL_VOID(progressTheme);
-
-        json->PutExtAttr("type",
-            (ProgressTypeUtils::ConvertProgressTypeToString(propType_.value_or(ProgressType::LINEAR))).c_str(), filter);
-        json->PutExtAttr("strokeWidth",
-            propStrokeWidth_.value_or(progressTheme->GetTrackThickness()).ToString().c_str(), filter);
-    }
-
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Type, ProgressType, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(StrokeWidth, Dimension, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Type, ProgressType,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(StrokeWidth, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(ProgressLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(ProgressLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 

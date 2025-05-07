@@ -26,31 +26,29 @@ namespace TextEngine {
 #define MAX_INT_VALUE 0x7FFFFFFF
 
 struct LineMetrics {
-    std::vector<VariantSpan> lineSpans;
-    double width = 0.0;
-    double indent = 0.0;
+  std::vector<VariantSpan> lineSpans;
+  double width = 0.0;
+  double indent = 0.0;
 
-    void AddSpanAndUpdateMetrics(const VariantSpan &span);
+  void AddSpanAndUpdateMetrics(const VariantSpan &span);
 
-    double GetAllSpanWidth() const
-    {
-        double allSpanWidth = 0.0;
-        for (const auto &span : lineSpans) {
-            allSpanWidth += span.GetWidth();
-        }
-        return allSpanWidth;
+  double GetAllSpanWidth() const {
+    double allSpanWidth = 0.0;
+    for (const auto &span : lineSpans) {
+      allSpanWidth += span.GetWidth();
     }
+    return allSpanWidth;
+  }
 
-    double GetMaxHeight() const
-    {
-        double maxHeight = 0.0;
-        for (const auto &span : lineSpans) {
-            if (span.GetHeight() > maxHeight) {
-                maxHeight = span.GetHeight();
-            }
-        }
-        return maxHeight;
+  double GetMaxHeight() const {
+    double maxHeight = 0.0;
+    for (const auto &span : lineSpans) {
+      if (span.GetHeight() > maxHeight) {
+        maxHeight = span.GetHeight();
+      }
     }
+    return maxHeight;
+  }
 };
 } // namespace TextEngine
 } // namespace Rosen

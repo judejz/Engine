@@ -30,153 +30,145 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-const uint8_t* g_data = nullptr;
+const uint8_t *g_data = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 } // namespace
 
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
-bool DoPostTask(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoPostTask(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    RSBackgroundThread::Instance().PostTask([]() {});
-    return true;
+  RSBackgroundThread::Instance().PostTask([]() {});
+  return true;
 }
-bool DoPostSyncTask(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoPostSyncTask(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
-    RSBackgroundThread::Instance().PostSyncTask([]() {});
-    return true;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
+  RSBackgroundThread::Instance().PostSyncTask([]() {});
+  return true;
 }
-#if defined(RS_ENABLE_UNI_RENDER) && (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
+#if defined(RS_ENABLE_UNI_RENDER) &&                                           \
+    (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
 #ifdef RS_ENABLE_GL
-bool DoCreateShareEglContext(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoCreateShareEglContext(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
-    RSBackgroundThread::Instance().CreateShareEglContext();
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
+  RSBackgroundThread::Instance().CreateShareEglContext();
 
 #if defined(ACE_ENABLE_GL) || defined(RS_ENABLE_GL)
-    RSBackgroundThread::Instance().CreateShareEglContext();
-    RSBackgroundThread::Instance().renderContext_ = new RenderContext();
-    delete RSBackgroundThread::Instance().renderContext_;
-    RSBackgroundThread::Instance().renderContext_ = nullptr;
+  RSBackgroundThread::Instance().CreateShareEglContext();
+  RSBackgroundThread::Instance().renderContext_ = new RenderContext();
+  delete RSBackgroundThread::Instance().renderContext_;
+  RSBackgroundThread::Instance().renderContext_ = nullptr;
 #endif
-    return true;
+  return true;
 }
 #endif
-bool DoInitRenderContext(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoInitRenderContext(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
-    RenderContext* context = new RenderContext();
-    RSBackgroundThread::Instance().InitRenderContext(context);
-    return true;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
+  RenderContext *context = new RenderContext();
+  RSBackgroundThread::Instance().InitRenderContext(context);
+  return true;
 }
-bool DoGetShareGPUContext(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetShareGPUContext(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
-    RSBackgroundThread::Instance().GetShareGPUContext();
-    return true;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
+  RSBackgroundThread::Instance().GetShareGPUContext();
+  return true;
 }
-bool DoCreateShareGPUContext(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoCreateShareGPUContext(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
-    RSBackgroundThread::Instance().GetShareGPUContext();
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
+  RSBackgroundThread::Instance().GetShareGPUContext();
 #ifdef RS_ENABLE_GL
-    RSBackgroundThread::Instance().GetShareGPUContext();
+  RSBackgroundThread::Instance().GetShareGPUContext();
 #endif
 #ifdef RS_ENABLE_VK
-    RSBackgroundThread::Instance().GetShareGPUContext();
+  RSBackgroundThread::Instance().GetShareGPUContext();
 #endif
-    return true;
+  return true;
 }
-bool DoCleanGrResource(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoCleanGrResource(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
-    RSBackgroundThread::Instance().CleanGrResource();
-    return true;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
+  RSBackgroundThread::Instance().CleanGrResource();
+  return true;
 }
 #endif
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoPostTask(data, size);     // PostTask
-    OHOS::Rosen::DoPostSyncTask(data, size); // PostSyncTask
-#if defined(RS_ENABLE_UNI_RENDER) && (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoPostTask(data, size);     // PostTask
+  OHOS::Rosen::DoPostSyncTask(data, size); // PostSyncTask
+#if defined(RS_ENABLE_UNI_RENDER) &&                                           \
+    (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
 #ifdef RS_ENABLE_GL
-    OHOS::Rosen::DoCreateShareEglContext(data, size); // CreateShareEglContext
+  OHOS::Rosen::DoCreateShareEglContext(data, size); // CreateShareEglContext
 #endif
-    OHOS::Rosen::DoInitRenderContext(data, size);     // InitRenderContext
-    OHOS::Rosen::DoGetShareGPUContext(data, size);    // GetShareGPUContext
-    OHOS::Rosen::DoCreateShareGPUContext(data, size); // CreateShareGPUContext
-    OHOS::Rosen::DoCleanGrResource(data, size);       // CleanGrResource
+  OHOS::Rosen::DoInitRenderContext(data, size);     // InitRenderContext
+  OHOS::Rosen::DoGetShareGPUContext(data, size);    // GetShareGPUContext
+  OHOS::Rosen::DoCreateShareGPUContext(data, size); // CreateShareGPUContext
+  OHOS::Rosen::DoCleanGrResource(data, size);       // CleanGrResource
 #endif
-    return 0;
+  return 0;
 }

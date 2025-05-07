@@ -16,14 +16,14 @@
 #include "rosen_text/properties/placeholder_run.h"
 
 namespace rosen {
-PlaceholderRun::PlaceholderRun(double width,
-    double height, PlaceholderAlignment placeholderAlignment,
-    TextBaseline textbaseline, double baselineOffset)
-{
-    width_ = width;
-    height_ = height;
-    placeholderalignment_ = placeholderAlignment;
-    textbaseline_ = textbaseline;
-    baselineOffset_ = baselineOffset;
+PlaceholderRun::PlaceholderRun(double width, double height,
+                               PlaceholderAlignment placeholderAlignment,
+                               TextBaseline textbaseline,
+                               double baselineOffset) {
+  width_ = width;
+  height_ = height;
+  placeholderalignment_ = placeholderAlignment;
+  textbaseline_ = textbaseline;
+  baselineOffset_ = baselineOffset;
 }
 } // namespace rosen

@@ -22,37 +22,35 @@
 
 namespace OHOS::Ace::NG {
 
-void NodeContainerEventHub::FireOnAppear()
-{
-    if (onAppearCallback_) {
-        auto host = GetFrameNode();
-        CHECK_NULL_VOID(host);
-        auto pipeline = host->GetContext();
-        CHECK_NULL_VOID(pipeline);
-        auto taskScheduler = pipeline->GetTaskExecutor();
-        CHECK_NULL_VOID(taskScheduler);
-        taskScheduler->PostTask(
-            [weak = WeakClaim(this)]() {
-                auto eventHub = weak.Upgrade();
-                CHECK_NULL_VOID(eventHub);
-                if (eventHub->onAppearCallback_) {
-                    // callback may be overwritten in its invoke so we copy it first
-                    auto onAppear = eventHub->onAppearCallback_;
-                    onAppear();
-                }
-            },
-            TaskExecutor::TaskType::UI, "ArkUINodeControllerAboutToAppearEvent");
-    }
-    EventHub::FireOnAppear();
+void NodeContainerEventHub::FireOnAppear() {
+  if (onAppearCallback_) {
+    auto host = GetFrameNode();
+    CHECK_NULL_VOID(host);
+    auto pipeline = host->GetContext();
+    CHECK_NULL_VOID(pipeline);
+    auto taskScheduler = pipeline->GetTaskExecutor();
+    CHECK_NULL_VOID(taskScheduler);
+    taskScheduler->PostTask(
+        [weak = WeakClaim(this)]() {
+          auto eventHub = weak.Upgrade();
+          CHECK_NULL_VOID(eventHub);
+          if (eventHub->onAppearCallback_) {
+            // callback may be overwritten in its invoke so we copy it first
+            auto onAppear = eventHub->onAppearCallback_;
+            onAppear();
+          }
+        },
+        TaskExecutor::TaskType::UI, "ArkUINodeControllerAboutToAppearEvent");
+  }
+  EventHub::FireOnAppear();
 }
 
-void NodeContainerEventHub::FireOnDisappear()
-{
-    if (onDisAppearCallback_) {
-        // callback may be overwritten in its invoke so we copy it first
-        auto onDisappear = onDisAppearCallback_;
-        onDisappear();
-    }
-    EventHub::FireOnDisappear();
+void NodeContainerEventHub::FireOnDisappear() {
+  if (onDisAppearCallback_) {
+    // callback may be overwritten in its invoke so we copy it first
+    auto onDisappear = onDisAppearCallback_;
+    onDisappear();
+  }
+  EventHub::FireOnDisappear();
 }
 } // namespace OHOS::Ace::NG

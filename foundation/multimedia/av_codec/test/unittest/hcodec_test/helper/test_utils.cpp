@@ -15,53 +15,49 @@
 
 #include "test_utils.h"
 #include "hcodec_api.h"
-#include "hcodec_utils.h"
 #include "hcodec_log.h"
+#include "hcodec_utils.h"
 
 namespace OHOS::MediaAVCodec {
 using namespace std;
 using namespace std::chrono;
 
-string GetCodecName(bool isEncoder, const string& mime)
-{
-    vector<CapabilityData> caps;
-    int32_t ret = GetHCodecCapabilityList(caps);
-    if (ret != 0) {
-        return {};
-    }
-    AVCodecType targetType = isEncoder ? AVCODEC_TYPE_VIDEO_ENCODER : AVCODEC_TYPE_VIDEO_DECODER;
-    auto it = find_if(caps.begin(), caps.end(), [&mime, targetType](const CapabilityData& cap) {
-        return cap.mimeType == mime && cap.codecType == targetType;
-    });
-    if (it != caps.end()) {
-        return it->codecName;
-    }
+string GetCodecName(bool isEncoder, const string &mime) {
+  vector<CapabilityData> caps;
+  int32_t ret = GetHCodecCapabilityList(caps);
+  if (ret != 0) {
     return {};
+  }
+  AVCodecType targetType =
+      isEncoder ? AVCODEC_TYPE_VIDEO_ENCODER : AVCODEC_TYPE_VIDEO_DECODER;
+  auto it = find_if(
+      caps.begin(), caps.end(), [&mime, targetType](const CapabilityData &cap) {
+        return cap.mimeType == mime && cap.codecType == targetType;
+      });
+  if (it != caps.end()) {
+    return it->codecName;
+  }
+  return {};
 }
 
-CostRecorder& CostRecorder::Instance()
-{
-    static CostRecorder inst;
-    return inst;
+CostRecorder &CostRecorder::Instance() {
+  static CostRecorder inst;
+  return inst;
 }
 
-void CostRecorder::Clear()
-{
-    records_.clear();
+void CostRecorder::Clear() { records_.clear(); }
+
+void CostRecorder::Update(steady_clock::time_point begin,
+                          const string &apiName) {
+  auto cost = duration_cast<microseconds>(steady_clock::now() - begin).count();
+  records_[apiName].totalCost += cost;
+  records_[apiName].totalCnt++;
 }
 
-void CostRecorder::Update(steady_clock::time_point begin, const string& apiName)
-{
-    auto cost = duration_cast<microseconds>(steady_clock::now() - begin).count();
-    records_[apiName].totalCost += cost;
-    records_[apiName].totalCnt++;
+void CostRecorder::Print() const {
+  for (const auto &one : records_) {
+    TLOGI("%s everage cost %.3f ms", one.first.c_str(),
+          one.second.totalCost / US_TO_MS / one.second.totalCnt);
+  }
 }
-
-void CostRecorder::Print() const
-{
-    for (const auto& one : records_) {
-        TLOGI("%s everage cost %.3f ms", one.first.c_str(),
-              one.second.totalCost / US_TO_MS / one.second.totalCnt);
-    }
-}
-}
+} // namespace OHOS::MediaAVCodec

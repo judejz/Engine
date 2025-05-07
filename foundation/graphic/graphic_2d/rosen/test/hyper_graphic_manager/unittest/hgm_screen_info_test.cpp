@@ -26,10 +26,10 @@ namespace OHOS {
 namespace Rosen {
 class HgmScreenInfoTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
-    void SetUp() {}
-    void TearDown() {}
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
+  void SetUp() {}
+  void TearDown() {}
 };
 
 /**
@@ -38,11 +38,10 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(HgmScreenInfoTest, GetScreenType, Function | SmallTest | Level1)
-{
-    auto& hgmScreenInfo = HgmScreenInfo::GetInstance();
-    ScreenId id = 0;
-    ASSERT_NO_FATAL_FAILURE({hgmScreenInfo.GetScreenType(id);});
+HWTEST_F(HgmScreenInfoTest, GetScreenType, Function | SmallTest | Level1) {
+  auto &hgmScreenInfo = HgmScreenInfo::GetInstance();
+  ScreenId id = 0;
+  ASSERT_NO_FATAL_FAILURE({ hgmScreenInfo.GetScreenType(id); });
 }
 
 /**
@@ -51,12 +50,11 @@ HWTEST_F(HgmScreenInfoTest, GetScreenType, Function | SmallTest | Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(HgmScreenInfoTest, IsLtpoType001, Function | SmallTest | Level1)
-{
-    auto& hgmScreenInfo = HgmScreenInfo::GetInstance();
-    HgmScreenType screenType = HgmScreenType::LTPO;
-    bool ret = hgmScreenInfo.IsLtpoType(screenType);
-    ASSERT_EQ(ret, true);
+HWTEST_F(HgmScreenInfoTest, IsLtpoType001, Function | SmallTest | Level1) {
+  auto &hgmScreenInfo = HgmScreenInfo::GetInstance();
+  HgmScreenType screenType = HgmScreenType::LTPO;
+  bool ret = hgmScreenInfo.IsLtpoType(screenType);
+  ASSERT_EQ(ret, true);
 }
 
 /**
@@ -65,12 +63,11 @@ HWTEST_F(HgmScreenInfoTest, IsLtpoType001, Function | SmallTest | Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(HgmScreenInfoTest, IsLtpoType002, Function | SmallTest | Level1)
-{
-    auto& hgmScreenInfo = HgmScreenInfo::GetInstance();
-    HgmScreenType screenType = HgmScreenType::LTPS;
-    bool ret = hgmScreenInfo.IsLtpoType(screenType);
-    ASSERT_NE(ret, true);
+HWTEST_F(HgmScreenInfoTest, IsLtpoType002, Function | SmallTest | Level1) {
+  auto &hgmScreenInfo = HgmScreenInfo::GetInstance();
+  HgmScreenType screenType = HgmScreenType::LTPS;
+  bool ret = hgmScreenInfo.IsLtpoType(screenType);
+  ASSERT_NE(ret, true);
 }
 
 /**
@@ -79,10 +76,9 @@ HWTEST_F(HgmScreenInfoTest, IsLtpoType002, Function | SmallTest | Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(HgmScreenInfoTest, Init, Function | SmallTest | Level1)
-{
-    auto& hgmScreenInfo = HgmScreenInfo::GetInstance();
-    ASSERT_NO_FATAL_FAILURE({hgmScreenInfo.Init();});
+HWTEST_F(HgmScreenInfoTest, Init, Function | SmallTest | Level1) {
+  auto &hgmScreenInfo = HgmScreenInfo::GetInstance();
+  ASSERT_NO_FATAL_FAILURE({ hgmScreenInfo.Init(); });
 }
 
 /**
@@ -91,11 +87,10 @@ HWTEST_F(HgmScreenInfoTest, Init, Function | SmallTest | Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(HgmScreenInfoTest, GetPanelInfo, Function | SmallTest | Level1)
-{
-    auto& hgmScreenInfo = HgmScreenInfo::GetInstance();
-    std::string panelInfo;
-    ASSERT_NO_FATAL_FAILURE({hgmScreenInfo.GetPanelInfo(panelInfo);});
+HWTEST_F(HgmScreenInfoTest, GetPanelInfo, Function | SmallTest | Level1) {
+  auto &hgmScreenInfo = HgmScreenInfo::GetInstance();
+  std::string panelInfo;
+  ASSERT_NO_FATAL_FAILURE({ hgmScreenInfo.GetPanelInfo(panelInfo); });
 }
 
 /**
@@ -104,11 +99,10 @@ HWTEST_F(HgmScreenInfoTest, GetPanelInfo, Function | SmallTest | Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(HgmScreenInfoTest, InitPanelTypeMap, Function | SmallTest | Level1)
-{
-    auto& hgmScreenInfo = HgmScreenInfo::GetInstance();
-    std::string panelInfo;
-    ASSERT_NO_FATAL_FAILURE({hgmScreenInfo.InitPanelTypeMap(panelInfo);});
+HWTEST_F(HgmScreenInfoTest, InitPanelTypeMap, Function | SmallTest | Level1) {
+  auto &hgmScreenInfo = HgmScreenInfo::GetInstance();
+  std::string panelInfo;
+  ASSERT_NO_FATAL_FAILURE({ hgmScreenInfo.InitPanelTypeMap(panelInfo); });
 }
 
 } // namespace Rosen

@@ -21,378 +21,269 @@
 #include "core/components_ng/pattern/canvas/offscreen_canvas_pattern.h"
 
 namespace OHOS::Ace::NG {
-void SaveOp::Draw(CanvasPaintMethod* method) const
-{
-    method->Save();
+void SaveOp::Draw(CanvasPaintMethod *method) const { method->Save(); }
+
+void RestoreOp::Draw(CanvasPaintMethod *method) const { method->Restore(); }
+
+void FillRectOp::Draw(CanvasPaintMethod *method) const {
+  method->FillRect(rect);
 }
 
-void RestoreOp::Draw(CanvasPaintMethod* method) const
-{
-    method->Restore();
+void FillTextOp::Draw(CanvasPaintMethod *method) const {
+  method->FillText(text, x, y, maxWidth);
 }
 
-void FillRectOp::Draw(CanvasPaintMethod* method) const
-{
-    method->FillRect(rect);
+void BezierCurveToOp::Draw(CanvasPaintMethod *method) const {
+  method->BezierCurveTo(param);
 }
 
-void FillTextOp::Draw(CanvasPaintMethod* method) const
-{
-    method->FillText(text, x, y, maxWidth);
+void SetTransformOp::Draw(CanvasPaintMethod *method) const {
+  method->SetTransform(param);
 }
 
-void BezierCurveToOp::Draw(CanvasPaintMethod* method) const
-{
-    method->BezierCurveTo(param);
+void SetFillColorOp::Draw(CanvasPaintMethod *method) const {
+  method->SetFillColor(color);
 }
 
-void SetTransformOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetTransform(param);
+void SetFillGradientOp::Draw(CanvasPaintMethod *method) const {
+  auto ptr = gradient.lock();
+  CHECK_NULL_VOID(ptr);
+  method->SetFillGradient(*ptr);
 }
 
-void SetFillColorOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetFillColor(color);
+void SetFillPatternNGOp::Draw(CanvasPaintMethod *method) const {
+  method->SetFillPatternNG(pattern);
 }
 
-void SetFillGradientOp::Draw(CanvasPaintMethod* method) const
-{
-    auto ptr = gradient.lock();
-    CHECK_NULL_VOID(ptr);
-    method->SetFillGradient(*ptr);
+void SetAlphaOp::Draw(CanvasPaintMethod *method) const {
+  method->SetAlpha(alpha);
 }
 
-void SetFillPatternNGOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetFillPatternNG(pattern);
+void SetFillRuleForPathOp::Draw(CanvasPaintMethod *method) const {
+  method->SetFillRuleForPath(rule);
 }
 
-void SetAlphaOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetAlpha(alpha);
+void SetFillRuleForPath2DOp::Draw(CanvasPaintMethod *method) const {
+  method->SetFillRuleForPath2D(rule);
 }
 
-void SetFillRuleForPathOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetFillRuleForPath(rule);
+void FillOp::Draw(CanvasPaintMethod *method) const { method->Fill(); }
+
+void Fill2DOp::Draw(CanvasPaintMethod *method) const { method->Fill(path); }
+
+void MoveToOp::Draw(CanvasPaintMethod *method) const { method->MoveTo(x, y); }
+
+void BeginPathOp::Draw(CanvasPaintMethod *method) const { method->BeginPath(); }
+
+void SetFilterParamOp::Draw(CanvasPaintMethod *method) const {
+  method->SetFilterParam(filterStr);
 }
 
-void SetFillRuleForPath2DOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetFillRuleForPath2D(rule);
+void ClosePathOp::Draw(CanvasPaintMethod *method) const { method->ClosePath(); }
+
+void ClearRectOp::Draw(CanvasPaintMethod *method) const {
+  method->ClearRect(rect);
 }
 
-void FillOp::Draw(CanvasPaintMethod* method) const
-{
-    method->Fill();
+void SetStrokeColorOp::Draw(CanvasPaintMethod *method) const {
+  method->SetStrokeColor(color);
 }
 
-void Fill2DOp::Draw(CanvasPaintMethod* method) const
-{
-    method->Fill(path);
+void SetStrokeGradientOp::Draw(CanvasPaintMethod *method) const {
+  auto ptr = gradient.lock();
+  CHECK_NULL_VOID(ptr);
+  method->SetStrokeGradient(*ptr);
 }
 
-void MoveToOp::Draw(CanvasPaintMethod* method) const
-{
-    method->MoveTo(x, y);
+void SetStrokePatternNGOp::Draw(CanvasPaintMethod *method) const {
+  method->SetStrokePatternNG(pattern);
 }
 
-void BeginPathOp::Draw(CanvasPaintMethod* method) const
-{
-    method->BeginPath();
+void LineToOp::Draw(CanvasPaintMethod *method) const { method->LineTo(x, y); }
+
+void SetLineJoinOp::Draw(CanvasPaintMethod *method) const {
+  method->SetLineJoin(style);
 }
 
-void SetFilterParamOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetFilterParam(filterStr);
+void SetLineCapOp::Draw(CanvasPaintMethod *method) const {
+  method->SetLineCap(style);
 }
 
-void ClosePathOp::Draw(CanvasPaintMethod* method) const
-{
-    method->ClosePath();
+void SetLineWidthOp::Draw(CanvasPaintMethod *method) const {
+  method->SetLineWidth(width);
 }
 
-void ClearRectOp::Draw(CanvasPaintMethod* method) const
-{
-    method->ClearRect(rect);
+void SetMiterLimitOp::Draw(CanvasPaintMethod *method) const {
+  method->SetMiterLimit(limit);
 }
 
-void SetStrokeColorOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetStrokeColor(color);
+void StrokeOp::Draw(CanvasPaintMethod *method) const { method->Stroke(); }
+
+void Stroke2DOp::Draw(CanvasPaintMethod *method) const { method->Stroke(path); }
+
+void SetCompositeTypeOp::Draw(CanvasPaintMethod *method) const {
+  method->SetCompositeType(operation);
 }
 
-void SetStrokeGradientOp::Draw(CanvasPaintMethod* method) const
-{
-    auto ptr = gradient.lock();
-    CHECK_NULL_VOID(ptr);
-    method->SetStrokeGradient(*ptr);
+void ClipOp::Draw(CanvasPaintMethod *method) const { method->Clip(); }
+
+void Clip2DOp::Draw(CanvasPaintMethod *method) const { method->Clip(path); }
+
+void StrokeRectOp::Draw(CanvasPaintMethod *method) const {
+  method->StrokeRect(rect);
 }
 
-void SetStrokePatternNGOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetStrokePatternNG(pattern);
+void ArcOp::Draw(CanvasPaintMethod *method) const { method->Arc(param); }
+
+void ArcToOp::Draw(CanvasPaintMethod *method) const { method->ArcTo(param); }
+
+void AddRectOp::Draw(CanvasPaintMethod *method) const { method->AddRect(rect); }
+
+void EllipseOp::Draw(CanvasPaintMethod *method) const {
+  method->Ellipse(param);
 }
 
-void LineToOp::Draw(CanvasPaintMethod* method) const
-{
-    method->LineTo(x, y);
+void QuadraticCurveToOp::Draw(CanvasPaintMethod *method) const {
+  method->QuadraticCurveTo(param);
 }
 
-void SetLineJoinOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetLineJoin(style);
+void PutImageDataOp::Draw(CanvasPaintMethod *method) const {
+  method->PutImageData(imageData);
 }
 
-void SetLineCapOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetLineCap(style);
+void ScaleOp::Draw(CanvasPaintMethod *method) const { method->Scale(x, y); }
+
+void RotateOp::Draw(CanvasPaintMethod *method) const { method->Rotate(angle); }
+
+void TransformOp::Draw(CanvasPaintMethod *method) const {
+  method->Transform(param);
 }
 
-void SetLineWidthOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetLineWidth(width);
+void TranslateOp::Draw(CanvasPaintMethod *method) const {
+  method->Translate(x, y);
 }
 
-void SetMiterLimitOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetMiterLimit(limit);
+void SaveLayerOp::Draw(CanvasPaintMethod *method) const { method->SaveLayer(); }
+
+void RestoreLayerOp::Draw(CanvasPaintMethod *method) const {
+  method->RestoreLayer();
 }
 
-void StrokeOp::Draw(CanvasPaintMethod* method) const
-{
-    method->Stroke();
+void SetAntiAliasOp::Draw(CanvasPaintMethod *method) const {
+  method->SetAntiAlias(isEnabled);
 }
 
-void Stroke2DOp::Draw(CanvasPaintMethod* method) const
-{
-    method->Stroke(path);
+void SetTextDirectionOp::Draw(CanvasPaintMethod *method) const {
+  method->SetTextDirection(direction);
 }
 
-void SetCompositeTypeOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetCompositeType(operation);
+void SetLineDashOffsetOp::Draw(CanvasPaintMethod *method) const {
+  method->SetLineDashOffset(offset);
 }
 
-void ClipOp::Draw(CanvasPaintMethod* method) const
-{
-    method->Clip();
+void SetLineDashOp::Draw(CanvasPaintMethod *method) const {
+  method->SetLineDash(segments);
 }
 
-void Clip2DOp::Draw(CanvasPaintMethod* method) const
-{
-    method->Clip(path);
+void SetTextAlignOp::Draw(CanvasPaintMethod *method) const {
+  method->SetTextAlign(align);
 }
 
-void StrokeRectOp::Draw(CanvasPaintMethod* method) const
-{
-    method->StrokeRect(rect);
+void SetTextBaselineOp::Draw(CanvasPaintMethod *method) const {
+  method->SetTextBaseline(baseline);
 }
 
-void ArcOp::Draw(CanvasPaintMethod* method) const
-{
-    method->Arc(param);
+void SetShadowColorOp::Draw(CanvasPaintMethod *method) const {
+  method->SetShadowColor(color);
 }
 
-void ArcToOp::Draw(CanvasPaintMethod* method) const
-{
-    method->ArcTo(param);
+void SetShadowBlurOp::Draw(CanvasPaintMethod *method) const {
+  method->SetShadowBlur(blur);
 }
 
-void AddRectOp::Draw(CanvasPaintMethod* method) const
-{
-    method->AddRect(rect);
+void SetShadowOffsetXOp::Draw(CanvasPaintMethod *method) const {
+  method->SetShadowOffsetX(x);
 }
 
-void EllipseOp::Draw(CanvasPaintMethod* method) const
-{
-    method->Ellipse(param);
+void SetShadowOffsetYOp::Draw(CanvasPaintMethod *method) const {
+  method->SetShadowOffsetY(y);
 }
 
-void QuadraticCurveToOp::Draw(CanvasPaintMethod* method) const
-{
-    method->QuadraticCurveTo(param);
+void SetSmoothingEnabledOp::Draw(CanvasPaintMethod *method) const {
+  method->SetSmoothingEnabled(enabled);
 }
 
-void PutImageDataOp::Draw(CanvasPaintMethod* method) const
-{
-    method->PutImageData(imageData);
+void SetSmoothingQualityOp::Draw(CanvasPaintMethod *method) const {
+  method->SetSmoothingQuality(quality);
 }
 
-void ScaleOp::Draw(CanvasPaintMethod* method) const
-{
-    method->Scale(x, y);
+void SetFontSizeOp::Draw(CanvasPaintMethod *method) const {
+  method->SetFontSize(size);
 }
 
-void RotateOp::Draw(CanvasPaintMethod* method) const
-{
-    method->Rotate(angle);
+void SetFontStyleOp::Draw(CanvasPaintMethod *method) const {
+  method->SetFontStyle(style);
 }
 
-void TransformOp::Draw(CanvasPaintMethod* method) const
-{
-    method->Transform(param);
+void SetFontWeightOp::Draw(CanvasPaintMethod *method) const {
+  method->SetFontWeight(weight);
 }
 
-void TranslateOp::Draw(CanvasPaintMethod* method) const
-{
-    method->Translate(x, y);
+void SetFontFamiliesOp::Draw(CanvasPaintMethod *method) const {
+  method->SetFontFamilies(fontFamilies);
 }
 
-void SaveLayerOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SaveLayer();
+void DrawSvgImageOp::Draw(CanvasPaintMethod *method) const {
+  method->DrawSvgImage(svgDom, canvasImage, imageFit);
 }
 
-void RestoreLayerOp::Draw(CanvasPaintMethod* method) const
-{
-    method->RestoreLayer();
+void DrawImageOp::Draw(CanvasPaintMethod *method) const {
+  method->DrawImage(canvasImage, width, height);
 }
 
-void SetAntiAliasOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetAntiAlias(isEnabled);
-}
-
-void SetTextDirectionOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetTextDirection(direction);
-}
-
-void SetLineDashOffsetOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetLineDashOffset(offset);
-}
-
-void SetLineDashOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetLineDash(segments);
-}
-
-void SetTextAlignOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetTextAlign(align);
-}
-
-void SetTextBaselineOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetTextBaseline(baseline);
-}
-
-void SetShadowColorOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetShadowColor(color);
-}
-
-void SetShadowBlurOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetShadowBlur(blur);
-}
-
-void SetShadowOffsetXOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetShadowOffsetX(x);
-}
-
-void SetShadowOffsetYOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetShadowOffsetY(y);
-}
-
-void SetSmoothingEnabledOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetSmoothingEnabled(enabled);
-}
-
-void SetSmoothingQualityOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetSmoothingQuality(quality);
-}
-
-void SetFontSizeOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetFontSize(size);
-}
-
-void SetFontStyleOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetFontStyle(style);
-}
-
-void SetFontWeightOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetFontWeight(weight);
-}
-
-void SetFontFamiliesOp::Draw(CanvasPaintMethod* method) const
-{
-    method->SetFontFamilies(fontFamilies);
-}
-
-void DrawSvgImageOp::Draw(CanvasPaintMethod* method) const
-{
-    method->DrawSvgImage(svgDom, canvasImage, imageFit);
-}
-
-void DrawImageOp::Draw(CanvasPaintMethod* method) const
-{
-    method->DrawImage(canvasImage, width, height);
-}
-
-void DrawPixelMapOp::Draw(CanvasPaintMethod* method) const
-{
-    method->DrawPixelMap(pixelMap, canvasImage);
+void DrawPixelMapOp::Draw(CanvasPaintMethod *method) const {
+  method->DrawPixelMap(pixelMap, canvasImage);
 }
 
 #ifdef PIXEL_MAP_SUPPORTED
-void TransferFromImageBitmapOp::Draw(CanvasPaintMethod* method) const
-{
-    method->TransferFromImageBitmap(pixelMap);
+void TransferFromImageBitmapOp::Draw(CanvasPaintMethod *method) const {
+  method->TransferFromImageBitmap(pixelMap);
 }
 #endif
 
-void StrokeTextOp::Draw(CanvasPaintMethod* method) const
-{
-    method->StrokeText(text, x, y, maxWidth);
+void StrokeTextOp::Draw(CanvasPaintMethod *method) const {
+  method->StrokeText(text, x, y, maxWidth);
 }
 
-void ResetCanvasOp::Draw(CanvasPaintMethod* method) const
-{
-    method->Reset();
+void ResetCanvasOp::Draw(CanvasPaintMethod *method) const { method->Reset(); }
+
+void ResetTransformOp::Draw(CanvasPaintMethod *method) const {
+  method->ResetTransform();
 }
 
-void ResetTransformOp::Draw(CanvasPaintMethod* method) const
-{
-    method->ResetTransform();
+void SetInvalidateOp::Draw(CanvasPaintMethod *method) const {}
+
+void CanvasPaintOp::Draw(CanvasPaintMethod *method) const {
+  Map(DRAW_FNS, method);
 }
 
-void SetInvalidateOp::Draw(CanvasPaintMethod* method) const {}
-
-void CanvasPaintOp::Draw(CanvasPaintMethod* method) const
-{
-    Map(DRAW_FNS, method);
-}
-
-void CanvasPaintOp::Reset()
-{
-    Map(DTOR_FBS);
-    fUsed = 0;
+void CanvasPaintOp::Reset() {
+  Map(DTOR_FBS);
+  fUsed = 0;
 }
 
 template <typename Fn, typename... Args>
-inline void CanvasPaintOp::Map(const Fn fns[], Args... args) const
-{
-    auto end = fBytes.get() + fUsed;
-    for (const uint8_t* ptr = fBytes.get(); ptr < end;) {
-        auto op = (const Op*)ptr;
-        auto type = op->type;
-        auto skip = op->skip;
-        if (auto fn = fns[type]) {
-            fn(op, args...);
-        }
-        ptr += skip;
+inline void CanvasPaintOp::Map(const Fn fns[], Args... args) const {
+  auto end = fBytes.get() + fUsed;
+  for (const uint8_t *ptr = fBytes.get(); ptr < end;) {
+    auto op = (const Op *)ptr;
+    auto type = op->type;
+    auto skip = op->skip;
+    if (auto fn = fns[type]) {
+      fn(op, args...);
     }
+    ptr += skip;
+  }
 }
 
 } // namespace OHOS::Ace::NG

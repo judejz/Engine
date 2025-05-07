@@ -20,75 +20,58 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-Vertices::Vertices() noexcept : verticesImplPtr_(ImplFactory::CreateVerticesImpl()) {}
+Vertices::Vertices() noexcept
+    : verticesImplPtr_(ImplFactory::CreateVerticesImpl()) {}
 
 Vertices::Vertices(std::shared_ptr<VerticesImpl> vertices) noexcept
     : verticesImplPtr_(vertices) {}
 
-bool Vertices::MakeCopy(VertexMode mode,
-    int vertexCount, const Point positions[], const Point texs[], const ColorQuad colors[],
-    int indexCount, const uint16_t indices[])
-{
-    if (verticesImplPtr_ == nullptr) {
-        return false;
-    }
-    return verticesImplPtr_->MakeCopy(mode, vertexCount, positions, texs, colors,
-        indexCount, indices);
+bool Vertices::MakeCopy(VertexMode mode, int vertexCount,
+                        const Point positions[], const Point texs[],
+                        const ColorQuad colors[], int indexCount,
+                        const uint16_t indices[]) {
+  if (verticesImplPtr_ == nullptr) {
+    return false;
+  }
+  return verticesImplPtr_->MakeCopy(mode, vertexCount, positions, texs, colors,
+                                    indexCount, indices);
 }
 
-bool Vertices::MakeCopy(VertexMode mode,
-    int vertexCount, const Point positions[], const Point texs[], const ColorQuad colors[])
-{
-    if (verticesImplPtr_ == nullptr) {
-        return false;
-    }
-    return verticesImplPtr_->MakeCopy(mode, vertexCount, positions, texs, colors);
+bool Vertices::MakeCopy(VertexMode mode, int vertexCount,
+                        const Point positions[], const Point texs[],
+                        const ColorQuad colors[]) {
+  if (verticesImplPtr_ == nullptr) {
+    return false;
+  }
+  return verticesImplPtr_->MakeCopy(mode, vertexCount, positions, texs, colors);
 }
 
-std::shared_ptr<Data> Vertices::Serialize() const
-{
-    return verticesImplPtr_->Serialize();
+std::shared_ptr<Data> Vertices::Serialize() const {
+  return verticesImplPtr_->Serialize();
 }
 
-bool Vertices::Deserialize(std::shared_ptr<Data> data)
-{
-    return verticesImplPtr_->Deserialize(data);
+bool Vertices::Deserialize(std::shared_ptr<Data> data) {
+  return verticesImplPtr_->Deserialize(data);
 }
 
-Vertices::Builder::Builder(VertexMode mode, int vertexCount, int indexCount, uint32_t flags)
-    : builderImplPtr_(ImplFactory::CreateVerticesBuilderImpl())
-{
-    builderImplPtr_->Init(mode, vertexCount, indexCount, flags);
+Vertices::Builder::Builder(VertexMode mode, int vertexCount, int indexCount,
+                           uint32_t flags)
+    : builderImplPtr_(ImplFactory::CreateVerticesBuilderImpl()) {
+  builderImplPtr_->Init(mode, vertexCount, indexCount, flags);
 }
 
-bool Vertices::Builder::IsValid()
-{
-    return builderImplPtr_->IsValid();
-}
+bool Vertices::Builder::IsValid() { return builderImplPtr_->IsValid(); }
 
-Point* Vertices::Builder::Positions()
-{
-    return builderImplPtr_->Positions();
-}
+Point *Vertices::Builder::Positions() { return builderImplPtr_->Positions(); }
 
-uint16_t* Vertices::Builder::Indices()
-{
-    return builderImplPtr_->Indices();
-}
+uint16_t *Vertices::Builder::Indices() { return builderImplPtr_->Indices(); }
 
-Point* Vertices::Builder::TexCoords()
-{
-    return builderImplPtr_->TexCoords();
-}
+Point *Vertices::Builder::TexCoords() { return builderImplPtr_->TexCoords(); }
 
-ColorQuad* Vertices::Builder::Colors()
-{
-    return builderImplPtr_->Colors();
-}
+ColorQuad *Vertices::Builder::Colors() { return builderImplPtr_->Colors(); }
 
-std::shared_ptr<Vertices> Vertices::Builder::Detach()
-{
-    return std::make_shared<Vertices>(builderImplPtr_->Detach());
+std::shared_ptr<Vertices> Vertices::Builder::Detach() {
+  return std::make_shared<Vertices>(builderImplPtr_->Detach());
 }
 
 } // namespace Drawing

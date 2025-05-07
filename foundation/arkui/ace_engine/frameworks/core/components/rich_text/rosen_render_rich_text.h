@@ -21,13 +21,13 @@
 namespace OHOS::Ace {
 
 class RosenRenderRichText final : public RenderRichText {
-    DECLARE_ACE_TYPE(RosenRenderRichText, RenderRichText);
+  DECLARE_ACE_TYPE(RosenRenderRichText, RenderRichText);
 
 public:
-    void DumpTree(int32_t depth) override;
+  void DumpTree(int32_t depth) override;
 
 private:
-    void PerformLayout() override;
+  void PerformLayout() override;
 };
 
 } // namespace OHOS::Ace

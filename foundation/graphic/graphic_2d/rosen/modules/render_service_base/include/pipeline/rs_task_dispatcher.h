@@ -16,29 +16,32 @@
 #ifndef RENDER_SERVICE_BASE_PIPELINE_RS_TASK_DISPATCHER_H
 #define RENDER_SERVICE_BASE_PIPELINE_RS_TASK_DISPATCHER_H
 
-#include <functional>
-#include <unordered_map>
-#include <unistd.h>
 #include "common/rs_macros.h"
+#include <functional>
+#include <unistd.h>
+#include <unordered_map>
 
 namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSTaskDispatcher final {
 public:
-using RSTask = std::function<void()>;
+  using RSTask = std::function<void()>;
 
-    static RSTaskDispatcher& GetInstance();
-    void RegisterTaskDispatchFunc(pid_t tid, const std::function<void(RSTask, bool)>& taskDispatchFunc);
-    void PostTask(pid_t tid, const RSTask& task, bool isSyncTask = false);
-    bool HasRegisteredTask(pid_t tid) const;
+  static RSTaskDispatcher &GetInstance();
+  void RegisterTaskDispatchFunc(
+      pid_t tid, const std::function<void(RSTask, bool)> &taskDispatchFunc);
+  void PostTask(pid_t tid, const RSTask &task, bool isSyncTask = false);
+  bool HasRegisteredTask(pid_t tid) const;
+
 private:
-    RSTaskDispatcher() = default;
-    ~RSTaskDispatcher() = default;
-    RSTaskDispatcher(const RSTaskDispatcher&);
-    RSTaskDispatcher(const RSTaskDispatcher&&);
-    RSTaskDispatcher& operator=(const RSTaskDispatcher&);
-    RSTaskDispatcher& operator=(const RSTaskDispatcher&&);
-    std::unordered_map<pid_t, std::function<void(RSTask, bool)>> taskDispatchFuncMap_;
+  RSTaskDispatcher() = default;
+  ~RSTaskDispatcher() = default;
+  RSTaskDispatcher(const RSTaskDispatcher &);
+  RSTaskDispatcher(const RSTaskDispatcher &&);
+  RSTaskDispatcher &operator=(const RSTaskDispatcher &);
+  RSTaskDispatcher &operator=(const RSTaskDispatcher &&);
+  std::unordered_map<pid_t, std::function<void(RSTask, bool)>>
+      taskDispatchFuncMap_;
 };
 } // namespace Rosen
 } // namespace OHOS

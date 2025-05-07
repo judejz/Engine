@@ -21,17 +21,21 @@
 #include "base/utils/system_properties.h"
 
 namespace OHOS::Ace::Framework {
-void JsOnSizeChangeFunction::Execute(const NG::RectF& oldRect, const NG::RectF& rect)
-{
-    JSRef<JSObject> oldSize = JSRef<JSObject>::New();
-    JSRef<JSObject> newSize = JSRef<JSObject>::New();
-    oldSize->SetProperty<double>("width", PipelineBase::Px2VpWithCurrentDensity(oldRect.Width()));
-    oldSize->SetProperty<double>("height", PipelineBase::Px2VpWithCurrentDensity(oldRect.Height()));
-    newSize->SetProperty<double>("width", PipelineBase::Px2VpWithCurrentDensity(rect.Width()));
-    newSize->SetProperty<double>("height", PipelineBase::Px2VpWithCurrentDensity(rect.Height()));
-    JSRef<JSVal> params[2];
-    params[0] = oldSize;
-    params[1] = newSize;
-    JsFunction::ExecuteJS(2, params);
+void JsOnSizeChangeFunction::Execute(const NG::RectF &oldRect,
+                                     const NG::RectF &rect) {
+  JSRef<JSObject> oldSize = JSRef<JSObject>::New();
+  JSRef<JSObject> newSize = JSRef<JSObject>::New();
+  oldSize->SetProperty<double>(
+      "width", PipelineBase::Px2VpWithCurrentDensity(oldRect.Width()));
+  oldSize->SetProperty<double>(
+      "height", PipelineBase::Px2VpWithCurrentDensity(oldRect.Height()));
+  newSize->SetProperty<double>(
+      "width", PipelineBase::Px2VpWithCurrentDensity(rect.Width()));
+  newSize->SetProperty<double>(
+      "height", PipelineBase::Px2VpWithCurrentDensity(rect.Height()));
+  JSRef<JSVal> params[2];
+  params[0] = oldSize;
+  params[1] = newSize;
+  JsFunction::ExecuteJS(2, params);
 }
 } // namespace OHOS::Ace::Framework

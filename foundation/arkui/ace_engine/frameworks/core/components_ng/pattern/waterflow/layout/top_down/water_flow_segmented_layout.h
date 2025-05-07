@@ -23,147 +23,154 @@
 namespace OHOS::Ace::NG {
 // inherited by SegmentedLayout and SWLayout
 class WaterFlowSegmentLayoutBase : public WaterFlowLayoutBase {
-    DECLARE_ACE_TYPE(WaterFlowSegmentLayoutBase, WaterFlowLayoutBase);
+  DECLARE_ACE_TYPE(WaterFlowSegmentLayoutBase, WaterFlowLayoutBase);
 
 protected:
-    /**
-     * @brief init member variables for segmented WaterFlow with section info.
-     *
-     * @param options vector of SectionInfo
-     * @param margins of each section.
-     * @param frameSize of WaterFlow.
-     */
-    void SegmentedInit(const std::vector<WaterFlowSections::Section>& options,
-        const std::vector<PaddingPropertyF>& margins, const SizeF& frameSize);
+  /**
+   * @brief init member variables for segmented WaterFlow with section info.
+   *
+   * @param options vector of SectionInfo
+   * @param margins of each section.
+   * @param frameSize of WaterFlow.
+   */
+  void SegmentedInit(const std::vector<WaterFlowSections::Section> &options,
+                     const std::vector<PaddingPropertyF> &margins,
+                     const SizeF &frameSize);
 
-    /**
-     * @brief Check if Sections info align with actual children
-     */
-    static bool IsDataValid(const RefPtr<WaterFlowLayoutInfoBase>& info, int32_t childrenCnt);
+  /**
+   * @brief Check if Sections info align with actual children
+   */
+  static bool IsDataValid(const RefPtr<WaterFlowLayoutInfoBase> &info,
+                          int32_t childrenCnt);
 
-    LayoutWrapper* wrapper_ {};
-    Axis axis_ = Axis::VERTICAL;
-    // [segmentIdx, [crossIdx, item's width]]
-    std::vector<std::vector<float>> itemsCrossSize_;
+  LayoutWrapper *wrapper_{};
+  Axis axis_ = Axis::VERTICAL;
+  // [segmentIdx, [crossIdx, item's width]]
+  std::vector<std::vector<float>> itemsCrossSize_;
 
-    // rowGap and columnGap for each segment
-    std::vector<float> crossGaps_;
-    std::vector<float> mainGaps_;
+  // rowGap and columnGap for each segment
+  std::vector<float> crossGaps_;
+  std::vector<float> mainGaps_;
 };
 
 class WaterFlowSegmentedLayout : public WaterFlowSegmentLayoutBase {
-    DECLARE_ACE_TYPE(WaterFlowSegmentedLayout, WaterFlowSegmentLayoutBase);
+  DECLARE_ACE_TYPE(WaterFlowSegmentedLayout, WaterFlowSegmentLayoutBase);
 
 public:
-    explicit WaterFlowSegmentedLayout(const RefPtr<WaterFlowLayoutInfo>& layoutInfo) : info_(layoutInfo) {}
-    ~WaterFlowSegmentedLayout() override = default;
+  explicit WaterFlowSegmentedLayout(
+      const RefPtr<WaterFlowLayoutInfo> &layoutInfo)
+      : info_(layoutInfo) {}
+  ~WaterFlowSegmentedLayout() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    void SetCanOverScroll(bool value) override
-    {
-        overScroll_ = value;
-    }
+  void SetCanOverScroll(bool value) override { overScroll_ = value; }
 
 private:
-    /**
-     * @brief Initialize member variables from LayoutProperty.
-     *
-     * @param frameSize of WaterFlow component.
-     */
-    void Init(const SizeF& frameSize);
+  /**
+   * @brief Initialize member variables from LayoutProperty.
+   *
+   * @param frameSize of WaterFlow component.
+   */
+  void Init(const SizeF &frameSize);
 
-    /**
-     * @brief init regular WaterFlow with a single segment.
-     *
-     * @param frameSize
-     */
-    void RegularInit(const SizeF& frameSize);
-    void InitFooter(float crossSize);
+  /**
+   * @brief init regular WaterFlow with a single segment.
+   *
+   * @param frameSize
+   */
+  void RegularInit(const SizeF &frameSize);
+  void InitFooter(float crossSize);
 
-    /**
-     * @brief Measure self after measuring children. Only when pre-measure failed.
-     *
-     * @param size ideal content size from parent.
-     */
-    void PostMeasureSelf(SizeF size);
+  /**
+   * @brief Measure self after measuring children. Only when pre-measure failed.
+   *
+   * @param size ideal content size from parent.
+   */
+  void PostMeasureSelf(SizeF size);
 
-    void MeasureOnOffset();
+  void MeasureOnOffset();
 
-    /**
-     * @brief Fills the viewport with new items.
-     *
-     * WaterFlow's item map only supports orderly forward layout,
-     * because the position of a new item always depends on previous items.
-     *
-     * @param startIdx index of the first new FlowItem.
-     */
-    void Fill(int32_t startIdx);
+  /**
+   * @brief Fills the viewport with new items.
+   *
+   * WaterFlow's item map only supports orderly forward layout,
+   * because the position of a new item always depends on previous items.
+   *
+   * @param startIdx index of the first new FlowItem.
+   */
+  void Fill(int32_t startIdx);
 
-    /**
-     * @brief Obtain sizes of new FlowItems up to [targetIdx] and record them in ItemMap.
-     *
-     * If user has defined a size for any FlowItem, use that size instead of calling child->Measure.
-     *
-     * @param targetIdx index of the last FlowItem to measure.
-     */
-    void MeasureToTarget(int32_t targetIdx);
+  /**
+   * @brief Obtain sizes of new FlowItems up to [targetIdx] and record them in
+   * ItemMap.
+   *
+   * If user has defined a size for any FlowItem, use that size instead of
+   * calling child->Measure.
+   *
+   * @param targetIdx index of the last FlowItem to measure.
+   */
+  void MeasureToTarget(int32_t targetIdx);
 
-    /**
-     * @brief Helper to measure a single FlowItems.
-     *
-     * @param props LayoutProps.
-     * @param idx index of the FlowItem.
-     * @param crossIdx column (when vertical) index of the target FlowItem.
-     * @param userDefMainSize user-defined main-axis size of the FlowItem.
-     * @return LayoutWrapper of the FlowItem.
-     */
-    RefPtr<LayoutWrapper> MeasureItem(
-        const RefPtr<WaterFlowLayoutProperty>& props, int32_t idx, int32_t crossIdx, float userDefMainSize) const;
+  /**
+   * @brief Helper to measure a single FlowItems.
+   *
+   * @param props LayoutProps.
+   * @param idx index of the FlowItem.
+   * @param crossIdx column (when vertical) index of the target FlowItem.
+   * @param userDefMainSize user-defined main-axis size of the FlowItem.
+   * @return LayoutWrapper of the FlowItem.
+   */
+  RefPtr<LayoutWrapper>
+  MeasureItem(const RefPtr<WaterFlowLayoutProperty> &props, int32_t idx,
+              int32_t crossIdx, float userDefMainSize) const;
 
-    /**
-     * @brief Layout a FlowItem at [idx].
-     *
-     * @param idx FlowItem index.
-     * @param padding top-left padding of WaterFlow component.
-     * @param isReverse need to layout in reverse.
-     */
-    void LayoutItem(int32_t idx, float crossPos, const OffsetF& padding, bool isReverse);
+  /**
+   * @brief Layout a FlowItem at [idx].
+   *
+   * @param idx FlowItem index.
+   * @param padding top-left padding of WaterFlow component.
+   * @param isReverse need to layout in reverse.
+   */
+  void LayoutItem(int32_t idx, float crossPos, const OffsetF &padding,
+                  bool isReverse);
 
-    void MeasureOnJump(int32_t jumpIdx);
+  void MeasureOnJump(int32_t jumpIdx);
 
-    /**
-     * @brief Parse AUTO align value. If jump item is above viewport, use START; if it's below viewport, use END.
-     *
-     * @param item ItemInfo of the FlowItem to jump to.
-     * @return transformed ScrollAlign value.
-     */
-    ScrollAlign TransformAutoScroll(const WaterFlowLayoutInfo::ItemInfo& item) const;
+  /**
+   * @brief Parse AUTO align value. If jump item is above viewport, use START;
+   * if it's below viewport, use END.
+   *
+   * @param item ItemInfo of the FlowItem to jump to.
+   * @return transformed ScrollAlign value.
+   */
+  ScrollAlign
+  TransformAutoScroll(const WaterFlowLayoutInfo::ItemInfo &item) const;
 
-    /**
-     * @brief Calculate the new offset after jumping to the target item.
-     *
-     * @param item  ItemInfo of the FlowItem to jump to.
-     * @return new offset after jumping.
-     */
-    float SolveJumpOffset(const WaterFlowLayoutInfo::ItemInfo& item) const;
+  /**
+   * @brief Calculate the new offset after jumping to the target item.
+   *
+   * @param item  ItemInfo of the FlowItem to jump to.
+   * @return new offset after jumping.
+   */
+  float SolveJumpOffset(const WaterFlowLayoutInfo::ItemInfo &item) const;
 
-    RefPtr<WaterFlowSections> sections_;
+  RefPtr<WaterFlowSections> sections_;
 
-    // WaterFlow node's main-axis length
-    float mainSize_ = 0.0f;
+  // WaterFlow node's main-axis length
+  float mainSize_ = 0.0f;
 
-    // offset to apply after a ResetAndJump
-    float postJumpOffset_ = 0.0f;
+  // offset to apply after a ResetAndJump
+  float postJumpOffset_ = 0.0f;
 
-    RefPtr<WaterFlowLayoutInfo> info_;
+  RefPtr<WaterFlowLayoutInfo> info_;
 
-    // true if WaterFlow can be overScrolled
-    bool overScroll_ = false;
+  // true if WaterFlow can be overScrolled
+  bool overScroll_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(WaterFlowSegmentedLayout);
+  ACE_DISALLOW_COPY_AND_MOVE(WaterFlowSegmentedLayout);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WATERFLOW_WATER_FLOW_SEGMENTED_LAYOUT_H

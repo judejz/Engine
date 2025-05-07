@@ -18,22 +18,19 @@
 namespace OHOS {
 namespace Rosen {
 
-RSRTRefreshCallback& RSRTRefreshCallback::Instance()
-{
-    static RSRTRefreshCallback instance;
-    return instance;
+RSRTRefreshCallback &RSRTRefreshCallback::Instance() {
+  static RSRTRefreshCallback instance;
+  return instance;
 }
 
-void RSRTRefreshCallback::ExecuteRefresh()
-{
-    if (callback_) {
-        callback_();
-    }
+void RSRTRefreshCallback::ExecuteRefresh() {
+  if (callback_) {
+    callback_();
+  }
 }
 
-void RSRTRefreshCallback::SetRefresh(std::function<void(void)> callback)
-{
-    callback_ = callback;
+void RSRTRefreshCallback::SetRefresh(std::function<void(void)> callback) {
+  callback_ = callback;
 }
 
 } // namespace Rosen

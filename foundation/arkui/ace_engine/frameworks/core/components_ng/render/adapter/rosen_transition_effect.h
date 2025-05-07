@@ -26,55 +26,59 @@
 namespace OHOS::Ace::NG {
 class RosenRenderContext;
 
-// Base class for transition effect, providing basic functions for transition effect.
-// Implementations of transition effect should inherit from this class, see rosen_transition_effect_impl.h for details.
+// Base class for transition effect, providing basic functions for transition
+// effect. Implementations of transition effect should inherit from this class,
+// see rosen_transition_effect_impl.h for details.
 class RosenTransitionEffect : public AceType {
 public:
-    RosenTransitionEffect() = default;
-    ~RosenTransitionEffect() override = default;
+  RosenTransitionEffect() = default;
+  ~RosenTransitionEffect() override = default;
 
-    void Attach(const RefPtr<RosenRenderContext>& context, bool activeTransition);
-    void Detach(RosenRenderContext* context);
+  void Attach(const RefPtr<RosenRenderContext> &context, bool activeTransition);
+  void Detach(RosenRenderContext *context);
 
-    void UpdateTransitionContext(
-        const RefPtr<RosenRenderContext>& context, const RectF& selfRect, const SizeF& viewSize);
+  void UpdateTransitionContext(const RefPtr<RosenRenderContext> &context,
+                               const RectF &selfRect, const SizeF &viewSize);
 
-    void Appear();
-    void Disappear(bool activeTransition = true);
+  void Appear();
+  void Disappear(bool activeTransition = true);
 
-    // Chain with another transition effect, the chained effect will be applied after this effect.
-    void CombineWith(const RefPtr<RosenTransitionEffect>& effect);
-    virtual void SetAnimationOption(const std::shared_ptr<AnimationOption>& option);
+  // Chain with another transition effect, the chained effect will be applied
+  // after this effect.
+  void CombineWith(const RefPtr<RosenTransitionEffect> &effect);
+  virtual void
+  SetAnimationOption(const std::shared_ptr<AnimationOption> &option);
 
-    // If disappearing effect is non Identity, return true
-    virtual bool HasDisappearTransition() const
-    {
-        return true;
-    }
+  // If disappearing effect is non Identity, return true
+  virtual bool HasDisappearTransition() const { return true; }
 
-    static RefPtr<RosenTransitionEffect> ConvertToRosenTransitionEffect(const RefPtr<ChainedTransitionEffect>& effect);
-    static bool UpdateRosenTransitionEffect(
-        const RefPtr<RosenTransitionEffect>& rosenEffect, const RefPtr<ChainedTransitionEffect>& chainedEffect);
+  static RefPtr<RosenTransitionEffect>
+  ConvertToRosenTransitionEffect(const RefPtr<ChainedTransitionEffect> &effect);
+  static bool UpdateRosenTransitionEffect(
+      const RefPtr<RosenTransitionEffect> &rosenEffect,
+      const RefPtr<ChainedTransitionEffect> &chainedEffect);
 
-    static RefPtr<RosenTransitionEffect> CreateDefaultRosenTransitionEffect();
+  static RefPtr<RosenTransitionEffect> CreateDefaultRosenTransitionEffect();
 
 protected:
-    virtual void OnAttach(const RefPtr<RosenRenderContext>& context, bool activeTransition) {}
-    virtual void OnDetach(RosenRenderContext* context) {}
-    virtual void OnAppear() {}
-    virtual void OnDisappear(bool activeTransition) {}
-    virtual void OnUpdateTransitionContext(
-        const RefPtr<RosenRenderContext>& context, const RectF& selfRect, const SizeF& viewSize)
-    {}
+  virtual void OnAttach(const RefPtr<RosenRenderContext> &context,
+                        bool activeTransition) {}
+  virtual void OnDetach(RosenRenderContext *context) {}
+  virtual void OnAppear() {}
+  virtual void OnDisappear(bool activeTransition) {}
+  virtual void
+  OnUpdateTransitionContext(const RefPtr<RosenRenderContext> &context,
+                            const RectF &selfRect, const SizeF &viewSize) {}
 
 private:
-    RefPtr<RosenTransitionEffect> chainedEffect_ = nullptr;
-    std::shared_ptr<AnimationOption> animationOption_ = nullptr;
+  RefPtr<RosenTransitionEffect> chainedEffect_ = nullptr;
+  std::shared_ptr<AnimationOption> animationOption_ = nullptr;
 
-    void ApplyAnimationOption(const std::function<void()>& func, bool withAnimation = true);
+  void ApplyAnimationOption(const std::function<void()> &func,
+                            bool withAnimation = true);
 
-    DECLARE_ACE_TYPE(RosenTransitionEffect, AceType);
-    ACE_DISALLOW_COPY_AND_MOVE(RosenTransitionEffect);
+  DECLARE_ACE_TYPE(RosenTransitionEffect, AceType);
+  ACE_DISALLOW_COPY_AND_MOVE(RosenTransitionEffect);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PAINTS_ADAPTER_ROSEN_TRANSITION_EFFECT_H

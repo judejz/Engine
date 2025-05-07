@@ -26,13 +26,13 @@
 
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
-#include "test/mock/base/mock_task_executor.h"
 #include "core/common/ace_application_info.h"
 #include "core/common/hdc_register.h"
 #include "core/common/platform_window.h"
 #include "core/common/watch_dog.h"
 #include "core/common/window.h"
 #include "core/pipeline/pipeline_context.h"
+#include "test/mock/base/mock_task_executor.h"
 
 #undef private
 #undef protected
@@ -43,7 +43,7 @@ using ::testing::_;
 
 namespace OHOS::Ace {
 namespace {
-using StartRegister = void (*)(const std::string& pkgName);
+using StartRegister = void (*)(const std::string &pkgName);
 using StopRegister = void (*)();
 } // namespace
 
@@ -54,25 +54,24 @@ class HdcRegisterTest : public testing::Test {};
  * @tc.desc: Verify the StartHdcRegister.
  * @tc.type: FUNC
  */
-HWTEST_F(HdcRegisterTest, HdcRegisterTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Call LoadRegisterSo.
-     * @tc.expect: registerHandler_ is not null
-     */
-    AceApplicationInfo::GetInstance().isDebugVersion_ = true;
-    HdcRegister::Get().LoadRegisterSo();
-    EXPECT_NE(HdcRegister::Get().registerHandler_, nullptr);
+HWTEST_F(HdcRegisterTest, HdcRegisterTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Call LoadRegisterSo.
+   * @tc.expect: registerHandler_ is not null
+   */
+  AceApplicationInfo::GetInstance().isDebugVersion_ = true;
+  HdcRegister::Get().LoadRegisterSo();
+  EXPECT_NE(HdcRegister::Get().registerHandler_, nullptr);
 
-    /**
-     * @tc.steps: step2. Call StartHdcRegister with instanceId > 0.
-     */
-    HdcRegister::Get().StartHdcRegister(1);
+  /**
+   * @tc.steps: step2. Call StartHdcRegister with instanceId > 0.
+   */
+  HdcRegister::Get().StartHdcRegister(1);
 
-    /**
-     * @tc.steps: step3. Call StartHdcRegister with instanceId = 0.
-     */
-    HdcRegister::Get().StartHdcRegister(0);
+  /**
+   * @tc.steps: step3. Call StartHdcRegister with instanceId = 0.
+   */
+  HdcRegister::Get().StartHdcRegister(0);
 }
 
 /**
@@ -80,29 +79,28 @@ HWTEST_F(HdcRegisterTest, HdcRegisterTest001, TestSize.Level1)
  * @tc.desc: Verify the StopHdcRegister.
  * @tc.type: FUNC
  */
-HWTEST_F(HdcRegisterTest, HdcRegisterTest002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Call LoadRegisterSo.
-     * @tc.expect: registerHandler_ is not null
-     */
-    AceApplicationInfo::GetInstance().isDebugVersion_ = true;
-    HdcRegister::Get().LoadRegisterSo();
-    EXPECT_NE(HdcRegister::Get().registerHandler_, nullptr);
+HWTEST_F(HdcRegisterTest, HdcRegisterTest002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Call LoadRegisterSo.
+   * @tc.expect: registerHandler_ is not null
+   */
+  AceApplicationInfo::GetInstance().isDebugVersion_ = true;
+  HdcRegister::Get().LoadRegisterSo();
+  EXPECT_NE(HdcRegister::Get().registerHandler_, nullptr);
 
-    /**
-     * @tc.steps: step2. Call StopHdcRegister with instanceId > 0.
-     * @tc.expect: registerHandler_ is not null
-     */
-    HdcRegister::Get().StopHdcRegister(1);
-    EXPECT_NE(HdcRegister::Get().registerHandler_, nullptr);
+  /**
+   * @tc.steps: step2. Call StopHdcRegister with instanceId > 0.
+   * @tc.expect: registerHandler_ is not null
+   */
+  HdcRegister::Get().StopHdcRegister(1);
+  EXPECT_NE(HdcRegister::Get().registerHandler_, nullptr);
 
-    /**
-     * @tc.steps: step3. Call StopHdcRegister with instanceId = 0.
-     * @tc.expect: registerHandler_ is not null
-     */
-    HdcRegister::Get().StopHdcRegister(0);
-    EXPECT_TRUE(AceApplicationInfo::GetInstance().IsDebugVersion());
-    EXPECT_EQ(HdcRegister::Get().registerHandler_, nullptr);
+  /**
+   * @tc.steps: step3. Call StopHdcRegister with instanceId = 0.
+   * @tc.expect: registerHandler_ is not null
+   */
+  HdcRegister::Get().StopHdcRegister(0);
+  EXPECT_TRUE(AceApplicationInfo::GetInstance().IsDebugVersion());
+  EXPECT_EQ(HdcRegister::Get().registerHandler_, nullptr);
 }
 } // namespace OHOS::Ace

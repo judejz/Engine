@@ -24,12 +24,12 @@ namespace OHOS::Rosen {
 namespace Drawing {
 class JsEnum {
 public:
-    JsEnum() = default;
-    ~JsEnum() = default;
-    static napi_value Init(napi_env env, napi_value exports);
+  JsEnum() = default;
+  ~JsEnum() = default;
+  static napi_value Init(napi_env env, napi_value exports);
 
 private:
-    static napi_value JsEnumIntInit(napi_env env, napi_value exports);
+  static napi_value JsEnumIntInit(napi_env env, napi_value exports);
 };
 } // namespace Drawing
 } // namespace OHOS::Rosen

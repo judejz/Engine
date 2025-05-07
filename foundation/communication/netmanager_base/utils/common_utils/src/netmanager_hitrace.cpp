@@ -19,28 +19,28 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-void NetmanagerHiTrace::NetmanagerStartSyncTrace(const std::string &value)
-{
-    StartTrace(HITRACE_TAG_NET, value);
-    NETMGR_LOG_D("NetmanagerStartSyncTrace value:%{public}s", value.c_str());
+void NetmanagerHiTrace::NetmanagerStartSyncTrace(const std::string &value) {
+  StartTrace(HITRACE_TAG_NET, value);
+  NETMGR_LOG_D("NetmanagerStartSyncTrace value:%{public}s", value.c_str());
 }
 
-void NetmanagerHiTrace::NetmanagerFinishSyncTrace(const std::string &value)
-{
-    FinishTrace(HITRACE_TAG_NET);
-    NETMGR_LOG_D("NetmanagerFinishSyncTrace value:%{public}s", value.c_str());
+void NetmanagerHiTrace::NetmanagerFinishSyncTrace(const std::string &value) {
+  FinishTrace(HITRACE_TAG_NET);
+  NETMGR_LOG_D("NetmanagerFinishSyncTrace value:%{public}s", value.c_str());
 }
 
-void NetmanagerHiTrace::NetmanagerStartAsyncTrace(const std::string &value, int32_t taskId)
-{
-    StartAsyncTrace(HITRACE_TAG_NET, value, taskId);
-    NETMGR_LOG_I("NetmanagerStartAsyncTrace value:%{public}s, taskId:%{public}d", value.c_str(), taskId);
+void NetmanagerHiTrace::NetmanagerStartAsyncTrace(const std::string &value,
+                                                  int32_t taskId) {
+  StartAsyncTrace(HITRACE_TAG_NET, value, taskId);
+  NETMGR_LOG_I("NetmanagerStartAsyncTrace value:%{public}s, taskId:%{public}d",
+               value.c_str(), taskId);
 }
 
-void NetmanagerHiTrace::NetmanagerFinishAsyncTrace(const std::string &value, int32_t taskId)
-{
-    FinishAsyncTrace(HITRACE_TAG_NET, value, taskId);
-    NETMGR_LOG_I("NetmanagerFinishAsyncTrace value:%{public}s, taskId:%{public}d", value.c_str(), taskId);
+void NetmanagerHiTrace::NetmanagerFinishAsyncTrace(const std::string &value,
+                                                   int32_t taskId) {
+  FinishAsyncTrace(HITRACE_TAG_NET, value, taskId);
+  NETMGR_LOG_I("NetmanagerFinishAsyncTrace value:%{public}s, taskId:%{public}d",
+               value.c_str(), taskId);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

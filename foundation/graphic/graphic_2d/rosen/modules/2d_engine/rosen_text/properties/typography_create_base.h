@@ -16,10 +16,10 @@
 #ifndef ROSEN_TEXT_PROPERTIES_TYPOGRAPHY_CREATE_BASE_H_
 #define ROSEN_TEXT_PROPERTIES_TYPOGRAPHY_CREATE_BASE_H_
 
-#include <memory>
-#include <string>
 #include "rosen_text/ui/font_collection.h"
 #include "rosen_text/ui/typography.h"
+#include <memory>
+#include <string>
 
 #include "rosen_text/properties/placeholder_run.h"
 #include "rosen_text/properties/text_style.h"
@@ -29,16 +29,17 @@ namespace rosen {
 class Typography;
 class TypographyCreateBase {
 public:
-    TypographyCreateBase() {};
-    TypographyCreateBase(const TypographyStyle& style, std::shared_ptr<FontCollection> font_collection);
-    virtual ~TypographyCreateBase() {};
-    virtual void PushStyle(const TextStyle& style);
-    virtual void Pop();
-    virtual void AddText(const std::u16string& text);
-    virtual void AddPlaceholder(PlaceholderRun& span);
-    virtual std::unique_ptr<Typography> Build();
-    TypographyCreateBase(const TypographyCreateBase&) = delete;
-    TypographyCreateBase& operator=(const TypographyCreateBase&) = delete;
+  TypographyCreateBase(){};
+  TypographyCreateBase(const TypographyStyle &style,
+                       std::shared_ptr<FontCollection> font_collection);
+  virtual ~TypographyCreateBase(){};
+  virtual void PushStyle(const TextStyle &style);
+  virtual void Pop();
+  virtual void AddText(const std::u16string &text);
+  virtual void AddPlaceholder(PlaceholderRun &span);
+  virtual std::unique_ptr<Typography> Build();
+  TypographyCreateBase(const TypographyCreateBase &) = delete;
+  TypographyCreateBase &operator=(const TypographyCreateBase &) = delete;
 };
 } // namespace rosen
 #endif // ROSEN_TEXT_PROPERTIES_TYPOGRAPHY_CREATE_BASE_H_

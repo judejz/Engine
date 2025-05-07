@@ -20,41 +20,42 @@
 #include "core/event/ace_event_handler.h"
 
 namespace OHOS::Ace::Framework {
-RefPtr<AceType> CanvasModelImpl::Create()
-{
-    auto paintChild = AceType::MakeRefPtr<OHOS::Ace::CustomPaintComponent>();
-    if (!paintChild) {
-        return nullptr;
-    }
-    ViewStackProcessor::GetInstance()->ClaimElementId(paintChild);
-    ViewStackProcessor::GetInstance()->Push(paintChild);
-    return AceType::DynamicCast<OHOS::Ace::CustomPaintComponent>(paintChild)->GetTaskPool();
+RefPtr<AceType> CanvasModelImpl::Create() {
+  auto paintChild = AceType::MakeRefPtr<OHOS::Ace::CustomPaintComponent>();
+  if (!paintChild) {
+    return nullptr;
+  }
+  ViewStackProcessor::GetInstance()->ClaimElementId(paintChild);
+  ViewStackProcessor::GetInstance()->Push(paintChild);
+  return AceType::DynamicCast<OHOS::Ace::CustomPaintComponent>(paintChild)
+      ->GetTaskPool();
 }
 
-void CanvasModelImpl::SetOnReady(std::function<void(uint32_t)>&& readyEvent)
-{
-    auto container = Container::Current();
-    if (!container) {
-        LOGE("No container");
-        return;
-    }
-    auto context = AceType::DynamicCast<PipelineContext>(container->GetPipelineContext());
-    if (!context) {
-        LOGE("No PipelineContext");
-        return;
-    }
-    auto component = AceType::DynamicCast<CustomPaintComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (!component) {
-        LOGE("No CustomPaintComponent");
-        return;
-    }
+void CanvasModelImpl::SetOnReady(std::function<void(uint32_t)> &&readyEvent) {
+  auto container = Container::Current();
+  if (!container) {
+    LOGE("No container");
+    return;
+  }
+  auto context =
+      AceType::DynamicCast<PipelineContext>(container->GetPipelineContext());
+  if (!context) {
+    LOGE("No PipelineContext");
+    return;
+  }
+  auto component = AceType::DynamicCast<CustomPaintComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (!component) {
+    LOGE("No CustomPaintComponent");
+    return;
+  }
 
-    auto elmtId = component->GetElementId();
-    auto fun = readyEvent;
-    auto onReadEvent = [fun, elmtId]() { fun(elmtId); };
+  auto elmtId = component->GetElementId();
+  auto fun = readyEvent;
+  auto onReadEvent = [fun, elmtId]() { fun(elmtId); };
 
-    auto onReadyEvent = EventMarker(std::move(onReadEvent));
+  auto onReadyEvent = EventMarker(std::move(onReadEvent));
 
-    component->SetOnReadyEvent(onReadyEvent, context);
+  component->SetOnReadyEvent(onReadyEvent, context);
 }
 } // namespace OHOS::Ace::Framework

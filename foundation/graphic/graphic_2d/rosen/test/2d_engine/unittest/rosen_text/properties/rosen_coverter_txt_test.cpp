@@ -19,8 +19,8 @@
 #include "rosen_converter_txt.h"
 #include "text_style.h"
 #else
-#include "txt/convert.h"
 #include "rosen_text/text_style.h"
+#include "txt/convert.h"
 #endif
 
 #ifndef USE_GRAPHIC_TEXT_GINE
@@ -32,8 +32,7 @@ using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS {
-class OH_Drawing_RosenConverterTest : public testing::Test {
-};
+class OH_Drawing_RosenConverterTest : public testing::Test {};
 
 /*
  * @tc.name: OH_Drawing_RosenConverterTest001
@@ -41,93 +40,93 @@ class OH_Drawing_RosenConverterTest : public testing::Test {
  * @tc.type: FUNC
  */
 
-HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest001, TestSize.Level1)
-{
-    TextStyle style;
+HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest001,
+         TestSize.Level1) {
+  TextStyle style;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.fontWeight_ = FontWeight::W100;
+  style.fontWeight_ = FontWeight::W100;
 #else
-    style.fontWeight = FontWeight::W100;
+  style.fontWeight = FontWeight::W100;
 #endif
-    txt::TextStyle txtStyle;
+  txt::TextStyle txtStyle;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    RosenConvertTxtStyle(style, txtStyle);
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.font_weight, txt::FontWeight::w100);
+  EXPECT_EQ(txtStyle.font_weight, txt::FontWeight::w100);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.fontWeight_ = FontWeight::W200;
-    RosenConvertTxtStyle(style, txtStyle);
+  style.fontWeight_ = FontWeight::W200;
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    style.fontWeight = FontWeight::W200;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.fontWeight = FontWeight::W200;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.font_weight, txt::FontWeight::w200);
+  EXPECT_EQ(txtStyle.font_weight, txt::FontWeight::w200);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.fontWeight_ = FontWeight::W300;
-    RosenConvertTxtStyle(style, txtStyle);
+  style.fontWeight_ = FontWeight::W300;
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    style.fontWeight = FontWeight::W300;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.fontWeight = FontWeight::W300;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.font_weight, txt::FontWeight::w300);
+  EXPECT_EQ(txtStyle.font_weight, txt::FontWeight::w300);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.fontWeight_ = FontWeight::W400;
-    RosenConvertTxtStyle(style, txtStyle);
+  style.fontWeight_ = FontWeight::W400;
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    style.fontWeight = FontWeight::W400;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.fontWeight = FontWeight::W400;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.font_weight, txt::FontWeight::w400);
+  EXPECT_EQ(txtStyle.font_weight, txt::FontWeight::w400);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.fontWeight_ = FontWeight::W500;
-    RosenConvertTxtStyle(style, txtStyle);
+  style.fontWeight_ = FontWeight::W500;
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    style.fontWeight = FontWeight::W500;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.fontWeight = FontWeight::W500;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.font_weight, txt::FontWeight::w500);
+  EXPECT_EQ(txtStyle.font_weight, txt::FontWeight::w500);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.fontWeight_ = FontWeight::W600;
-    RosenConvertTxtStyle(style, txtStyle);
+  style.fontWeight_ = FontWeight::W600;
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    style.fontWeight = FontWeight::W600;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.fontWeight = FontWeight::W600;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.font_weight, txt::FontWeight::w600);
+  EXPECT_EQ(txtStyle.font_weight, txt::FontWeight::w600);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.fontWeight_ = FontWeight::W700;
-    RosenConvertTxtStyle(style, txtStyle);
+  style.fontWeight_ = FontWeight::W700;
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    style.fontWeight = FontWeight::W700;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.fontWeight = FontWeight::W700;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.font_weight, txt::FontWeight::w700);
+  EXPECT_EQ(txtStyle.font_weight, txt::FontWeight::w700);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.fontWeight_ = FontWeight::W800;
-    RosenConvertTxtStyle(style, txtStyle);
+  style.fontWeight_ = FontWeight::W800;
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    style.fontWeight = FontWeight::W800;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.fontWeight = FontWeight::W800;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.font_weight, txt::FontWeight::w800);
+  EXPECT_EQ(txtStyle.font_weight, txt::FontWeight::w800);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.fontWeight_ = FontWeight::W900;
-    RosenConvertTxtStyle(style, txtStyle);
+  style.fontWeight_ = FontWeight::W900;
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    style.fontWeight = FontWeight::W900;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.fontWeight = FontWeight::W900;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.font_weight, txt::FontWeight::w900);
+  EXPECT_EQ(txtStyle.font_weight, txt::FontWeight::w900);
 }
 
 /*
@@ -136,30 +135,30 @@ HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest001, TestSi
  * @tc.type: FUNC
  */
 
-HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest002, TestSize.Level1)
-{
-    TextStyle style;
+HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest002,
+         TestSize.Level1) {
+  TextStyle style;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.fontStyle_ = FontStyle::NORMAL;
+  style.fontStyle_ = FontStyle::NORMAL;
 #else
-    style.fontStyle = FontStyle::NORMAL;
+  style.fontStyle = FontStyle::NORMAL;
 #endif
-    txt::TextStyle txtStyle;
+  txt::TextStyle txtStyle;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    RosenConvertTxtStyle(style, txtStyle);
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.font_style, txt::FontStyle::normal);
+  EXPECT_EQ(txtStyle.font_style, txt::FontStyle::normal);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.fontStyle_ = FontStyle::ITALIC;
-    RosenConvertTxtStyle(style, txtStyle);
+  style.fontStyle_ = FontStyle::ITALIC;
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    style.fontStyle = FontStyle::ITALIC;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.fontStyle = FontStyle::ITALIC;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.font_style, txt::FontStyle::italic);
+  EXPECT_EQ(txtStyle.font_style, txt::FontStyle::italic);
 }
 
 /*
@@ -168,30 +167,30 @@ HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest002, TestSi
  * @tc.type: FUNC
  */
 
-HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest003, TestSize.Level1)
-{
-    TextStyle style;
+HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest003,
+         TestSize.Level1) {
+  TextStyle style;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.textBaseline_ = TextBaseline::ALPHABETIC;
+  style.textBaseline_ = TextBaseline::ALPHABETIC;
 #else
-    style.baseline = TextBaseline::ALPHABETIC;
+  style.baseline = TextBaseline::ALPHABETIC;
 #endif
-    txt::TextStyle txtStyle;
+  txt::TextStyle txtStyle;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    RosenConvertTxtStyle(style, txtStyle);
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.text_baseline, txt::TextBaseline::kAlphabetic);
+  EXPECT_EQ(txtStyle.text_baseline, txt::TextBaseline::kAlphabetic);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.textBaseline_ = TextBaseline::IDEOGRAPHIC;
-    RosenConvertTxtStyle(style, txtStyle);
+  style.textBaseline_ = TextBaseline::IDEOGRAPHIC;
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    style.baseline = TextBaseline::IDEOGRAPHIC;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.baseline = TextBaseline::IDEOGRAPHIC;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.text_baseline, txt::TextBaseline::kIdeographic);
+  EXPECT_EQ(txtStyle.text_baseline, txt::TextBaseline::kIdeographic);
 }
 
 /*
@@ -200,48 +199,48 @@ HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest003, TestSi
  * @tc.type: FUNC
  */
 
-HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest004, TestSize.Level1)
-{
-    TextStyle style;
+HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest004,
+         TestSize.Level1) {
+  TextStyle style;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.decoration_ = TextDecoration::NONE;
+  style.decoration_ = TextDecoration::NONE;
 #else
-    style.decoration = TextDecoration::NONE;
+  style.decoration = TextDecoration::NONE;
 #endif
-    txt::TextStyle txtStyle;
+  txt::TextStyle txtStyle;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    RosenConvertTxtStyle(style, txtStyle);
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.decoration, txt::TextDecoration::kNone);
+  EXPECT_EQ(txtStyle.decoration, txt::TextDecoration::kNone);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.decoration_ = TextDecoration::UNDERLINE;
-    RosenConvertTxtStyle(style, txtStyle);
+  style.decoration_ = TextDecoration::UNDERLINE;
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    style.decoration = TextDecoration::UNDERLINE;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.decoration = TextDecoration::UNDERLINE;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.decoration, txt::TextDecoration::kUnderline);
+  EXPECT_EQ(txtStyle.decoration, txt::TextDecoration::kUnderline);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.decoration_ = TextDecoration::OVERLINE;
-    RosenConvertTxtStyle(style, txtStyle);
+  style.decoration_ = TextDecoration::OVERLINE;
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    style.decoration = TextDecoration::OVERLINE;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.decoration = TextDecoration::OVERLINE;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.decoration, txt::TextDecoration::kOverline);
+  EXPECT_EQ(txtStyle.decoration, txt::TextDecoration::kOverline);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.decoration_ = TextDecoration::LINETHROUGH;
-    RosenConvertTxtStyle(style, txtStyle);
+  style.decoration_ = TextDecoration::LINETHROUGH;
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    style.decoration = TextDecoration::LINE_THROUGH;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.decoration = TextDecoration::LINE_THROUGH;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.decoration, txt::TextDecoration::kLineThrough);
+  EXPECT_EQ(txtStyle.decoration, txt::TextDecoration::kLineThrough);
 }
 
 /*
@@ -250,57 +249,57 @@ HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest004, TestSi
  * @tc.type: FUNC
  */
 
-HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest005, TestSize.Level1)
-{
-    TextStyle style;
+HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest005,
+         TestSize.Level1) {
+  TextStyle style;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.decorationStyle_ = TextDecorationStyle::SOLID;
+  style.decorationStyle_ = TextDecorationStyle::SOLID;
 #else
-    style.decorationStyle = TextDecorationStyle::SOLID;
+  style.decorationStyle = TextDecorationStyle::SOLID;
 #endif
-    txt::TextStyle txtStyle;
+  txt::TextStyle txtStyle;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    RosenConvertTxtStyle(style, txtStyle);
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.decoration_style, txt::TextDecorationStyle::kSolid);
+  EXPECT_EQ(txtStyle.decoration_style, txt::TextDecorationStyle::kSolid);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.decorationStyle_ = TextDecorationStyle::DOUBLE;
-    RosenConvertTxtStyle(style, txtStyle);
+  style.decorationStyle_ = TextDecorationStyle::DOUBLE;
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    style.decorationStyle = TextDecorationStyle::DOUBLE;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.decorationStyle = TextDecorationStyle::DOUBLE;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.decoration_style, txt::TextDecorationStyle::kDouble);
+  EXPECT_EQ(txtStyle.decoration_style, txt::TextDecorationStyle::kDouble);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.decorationStyle_ = TextDecorationStyle::DOTTED;
-    RosenConvertTxtStyle(style, txtStyle);
+  style.decorationStyle_ = TextDecorationStyle::DOTTED;
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    style.decorationStyle = TextDecorationStyle::DOTTED;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.decorationStyle = TextDecorationStyle::DOTTED;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.decoration_style, txt::TextDecorationStyle::kDotted);
+  EXPECT_EQ(txtStyle.decoration_style, txt::TextDecorationStyle::kDotted);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.decorationStyle_ = TextDecorationStyle::DASHED;
-    RosenConvertTxtStyle(style, txtStyle);
+  style.decorationStyle_ = TextDecorationStyle::DASHED;
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    style.decorationStyle = TextDecorationStyle::DASHED;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.decorationStyle = TextDecorationStyle::DASHED;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.decoration_style, txt::TextDecorationStyle::kDashed);
+  EXPECT_EQ(txtStyle.decoration_style, txt::TextDecorationStyle::kDashed);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.decorationStyle_ = TextDecorationStyle::WAVY;
-    RosenConvertTxtStyle(style, txtStyle);
+  style.decorationStyle_ = TextDecorationStyle::WAVY;
+  RosenConvertTxtStyle(style, txtStyle);
 #else
-    style.decorationStyle = TextDecorationStyle::WAVY;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.decorationStyle = TextDecorationStyle::WAVY;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.decoration_style, txt::TextDecorationStyle::kWavy);
+  EXPECT_EQ(txtStyle.decoration_style, txt::TextDecorationStyle::kWavy);
 }
 
 /*
@@ -309,39 +308,42 @@ HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest005, TestSi
  * @tc.type: FUNC
  */
 
-HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest006, TestSize.Level1)
-{
-    TypographyStyle style;
+HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest006,
+         TestSize.Level1) {
+  TypographyStyle style;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.breakStrategy_ = BreakStrategy::BreakStrategyGreedy;
+  style.breakStrategy_ = BreakStrategy::BreakStrategyGreedy;
 #else
-    style.breakStrategy = BreakStrategy::GREEDY;
+  style.breakStrategy = BreakStrategy::GREEDY;
 #endif
-    txt::ParagraphStyle txtStyle;
+  txt::ParagraphStyle txtStyle;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    RosenConvertTypographyStyle(style, txtStyle);
+  RosenConvertTypographyStyle(style, txtStyle);
 #else
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.break_strategy, minikin::BreakStrategy::kBreakStrategy_Greedy);
+  EXPECT_EQ(txtStyle.break_strategy,
+            minikin::BreakStrategy::kBreakStrategy_Greedy);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.breakStrategy_ = BreakStrategy::BreakStrategyHighQuality;
-    RosenConvertTypographyStyle(style, txtStyle);
+  style.breakStrategy_ = BreakStrategy::BreakStrategyHighQuality;
+  RosenConvertTypographyStyle(style, txtStyle);
 #else
-    style.breakStrategy = BreakStrategy::HIGH_QUALITY;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.breakStrategy = BreakStrategy::HIGH_QUALITY;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.break_strategy, minikin::BreakStrategy::kBreakStrategy_HighQuality);
+  EXPECT_EQ(txtStyle.break_strategy,
+            minikin::BreakStrategy::kBreakStrategy_HighQuality);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.breakStrategy_ = BreakStrategy::BreakStrategyBalanced;
-    RosenConvertTypographyStyle(style, txtStyle);
+  style.breakStrategy_ = BreakStrategy::BreakStrategyBalanced;
+  RosenConvertTypographyStyle(style, txtStyle);
 #else
-    style.breakStrategy = BreakStrategy::BALANCED;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.breakStrategy = BreakStrategy::BALANCED;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.break_strategy, minikin::BreakStrategy::kBreakStrategy_Balanced);
+  EXPECT_EQ(txtStyle.break_strategy,
+            minikin::BreakStrategy::kBreakStrategy_Balanced);
 }
 
 /*
@@ -350,39 +352,42 @@ HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest006, TestSi
  * @tc.type: FUNC
  */
 #ifndef NEW_SKIA
-HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest007, TestSize.Level1)
-{
-    TypographyStyle style;
+HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest007,
+         TestSize.Level1) {
+  TypographyStyle style;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.wordBreakType_ = WordBreakType::WordBreakTypeNormal;
+  style.wordBreakType_ = WordBreakType::WordBreakTypeNormal;
 #else
-    style.wordBreakType = WordBreakType::BREAK_WORD;
+  style.wordBreakType = WordBreakType::BREAK_WORD;
 #endif
-    txt::ParagraphStyle txtStyle;
+  txt::ParagraphStyle txtStyle;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    RosenConvertTypographyStyle(style, txtStyle);
+  RosenConvertTypographyStyle(style, txtStyle);
 #else
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.word_break_type, minikin::WordBreakType::kWordBreakType_Normal);
+  EXPECT_EQ(txtStyle.word_break_type,
+            minikin::WordBreakType::kWordBreakType_Normal);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.wordBreakType_ = WordBreakType::WordBreakTypeBreakAll;
-    RosenConvertTypographyStyle(style, txtStyle);
+  style.wordBreakType_ = WordBreakType::WordBreakTypeBreakAll;
+  RosenConvertTypographyStyle(style, txtStyle);
 #else
-    style.wordBreakType = WordBreakType::BREAK_ALL;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.wordBreakType = WordBreakType::BREAK_ALL;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.word_break_type, minikin::WordBreakType::kWordBreakType_BreakAll);
+  EXPECT_EQ(txtStyle.word_break_type,
+            minikin::WordBreakType::kWordBreakType_BreakAll);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.wordBreakType_ = WordBreakType::WordBreakTypeBreakWord;
-    RosenConvertTypographyStyle(style, txtStyle);
+  style.wordBreakType_ = WordBreakType::WordBreakTypeBreakWord;
+  RosenConvertTypographyStyle(style, txtStyle);
 #else
-    style.wordBreakType = WordBreakType::BREAK_WORD;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.wordBreakType = WordBreakType::BREAK_WORD;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.word_break_type, minikin::WordBreakType::kWordBreakType_BreakWord);
+  EXPECT_EQ(txtStyle.word_break_type,
+            minikin::WordBreakType::kWordBreakType_BreakWord);
 }
 #endif
 /*
@@ -391,35 +396,37 @@ HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest007, TestSi
  * @tc.type: FUNC
  */
 
-HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest008, TestSize.Level1)
-{
-    TypographyStyle style;
+HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest008,
+         TestSize.Level1) {
+  TypographyStyle style;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.textDirection_ = TextDirection::RTL;
+  style.textDirection_ = TextDirection::RTL;
 #else
-    style.textDirection = TextDirection::RTL;
+  style.textDirection = TextDirection::RTL;
 #endif
-    txt::ParagraphStyle txtStyle;
+  txt::ParagraphStyle txtStyle;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    RosenConvertTypographyStyle(style, txtStyle);
+  RosenConvertTypographyStyle(style, txtStyle);
 #else
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.text_direction, txt::TextDirection::rtl);
+  EXPECT_EQ(txtStyle.text_direction, txt::TextDirection::rtl);
 #ifndef USE_GRAPHIC_TEXT_GINE
-    EXPECT_EQ(TxtConvertRosenTextDirection(txtStyle.text_direction), style.textDirection_);
+  EXPECT_EQ(TxtConvertRosenTextDirection(txtStyle.text_direction),
+            style.textDirection_);
 #endif
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.textDirection_ = TextDirection::LTR;
-    RosenConvertTypographyStyle(style, txtStyle);
+  style.textDirection_ = TextDirection::LTR;
+  RosenConvertTypographyStyle(style, txtStyle);
 #else
-    style.textDirection = TextDirection::LTR;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.textDirection = TextDirection::LTR;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.text_direction, txt::TextDirection::ltr);
+  EXPECT_EQ(txtStyle.text_direction, txt::TextDirection::ltr);
 #ifndef USE_GRAPHIC_TEXT_GINE
-    EXPECT_EQ(TxtConvertRosenTextDirection(txtStyle.text_direction), style.textDirection_);
+  EXPECT_EQ(TxtConvertRosenTextDirection(txtStyle.text_direction),
+            style.textDirection_);
 #endif
 }
 
@@ -429,66 +436,66 @@ HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest008, TestSi
  * @tc.type: FUNC
  */
 
-HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest009, TestSize.Level1)
-{
-    TypographyStyle style;
+HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest009,
+         TestSize.Level1) {
+  TypographyStyle style;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.textAlign_ = TextAlign::LEFT;
+  style.textAlign_ = TextAlign::LEFT;
 #else
-    style.textAlign = TextAlign::LEFT;
+  style.textAlign = TextAlign::LEFT;
 #endif
-    txt::ParagraphStyle txtStyle;
+  txt::ParagraphStyle txtStyle;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    RosenConvertTypographyStyle(style, txtStyle);
+  RosenConvertTypographyStyle(style, txtStyle);
 #else
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.text_align, txt::TextAlign::left);
+  EXPECT_EQ(txtStyle.text_align, txt::TextAlign::left);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.textAlign_ = TextAlign::RIGHT;
-    RosenConvertTypographyStyle(style, txtStyle);
+  style.textAlign_ = TextAlign::RIGHT;
+  RosenConvertTypographyStyle(style, txtStyle);
 #else
-    style.textAlign = TextAlign::RIGHT;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.textAlign = TextAlign::RIGHT;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.text_align, txt::TextAlign::right);
+  EXPECT_EQ(txtStyle.text_align, txt::TextAlign::right);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.textAlign_ = TextAlign::CENTER;
-    RosenConvertTypographyStyle(style, txtStyle);
+  style.textAlign_ = TextAlign::CENTER;
+  RosenConvertTypographyStyle(style, txtStyle);
 #else
-    style.textAlign = TextAlign::CENTER;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.textAlign = TextAlign::CENTER;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.text_align, txt::TextAlign::center);
+  EXPECT_EQ(txtStyle.text_align, txt::TextAlign::center);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.textAlign_ = TextAlign::JUSTIFY;
-    RosenConvertTypographyStyle(style, txtStyle);
+  style.textAlign_ = TextAlign::JUSTIFY;
+  RosenConvertTypographyStyle(style, txtStyle);
 #else
-    style.textAlign = TextAlign::JUSTIFY;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.textAlign = TextAlign::JUSTIFY;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.text_align, txt::TextAlign::justify);
+  EXPECT_EQ(txtStyle.text_align, txt::TextAlign::justify);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.textAlign_ = TextAlign::START;
-    RosenConvertTypographyStyle(style, txtStyle);
+  style.textAlign_ = TextAlign::START;
+  RosenConvertTypographyStyle(style, txtStyle);
 #else
-    style.textAlign = TextAlign::START;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.textAlign = TextAlign::START;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.text_align, txt::TextAlign::start);
+  EXPECT_EQ(txtStyle.text_align, txt::TextAlign::start);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.textAlign_ = TextAlign::END;
-    RosenConvertTypographyStyle(style, txtStyle);
+  style.textAlign_ = TextAlign::END;
+  RosenConvertTypographyStyle(style, txtStyle);
 #else
-    style.textAlign = TextAlign::END;
-    txtStyle = Rosen::AdapterTxt::Convert(style);
+  style.textAlign = TextAlign::END;
+  txtStyle = Rosen::AdapterTxt::Convert(style);
 #endif
-    EXPECT_EQ(txtStyle.text_align, txt::TextAlign::end);
+  EXPECT_EQ(txtStyle.text_align, txt::TextAlign::end);
 }
 
 /*
@@ -497,27 +504,27 @@ HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest009, TestSi
  * @tc.type: FUNC
  */
 
-HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest010, TestSize.Level1)
-{
-    OHOS::Rosen::Drawing::Point offset;
-    TextShadow textShadow(Rosen::Drawing::Color::COLOR_BLACK, offset, 0.0);
-    TextStyle style;
+HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest010,
+         TestSize.Level1) {
+  OHOS::Rosen::Drawing::Point offset;
+  TextShadow textShadow(Rosen::Drawing::Color::COLOR_BLACK, offset, 0.0);
+  TextStyle style;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    style.textShadows_.push_back(textShadow);
+  style.textShadows_.push_back(textShadow);
 #else
-    style.shadows.push_back(textShadow);
+  style.shadows.push_back(textShadow);
 #endif
-    txt::TextStyle txtStyle;
+  txt::TextStyle txtStyle;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    RosenConvertTxtStyle(style, txtStyle);
+  RosenConvertTxtStyle(style, txtStyle);
 #if defined(USE_CANVASKIT0310_SKIA) || defined(NEW_SKIA)
-    EXPECT_EQ(txtStyle.text_shadows[0].blur_sigma, 0.0);
+  EXPECT_EQ(txtStyle.text_shadows[0].blur_sigma, 0.0);
 #else
-    EXPECT_EQ(txtStyle.text_shadows[0].blur_radius, 0.0);
+  EXPECT_EQ(txtStyle.text_shadows[0].blur_radius, 0.0);
 #endif
 #else
-    txtStyle = Rosen::AdapterTxt::Convert(style);
-    EXPECT_EQ(txtStyle.text_shadows[0].blur_sigma, 0.0);
+  txtStyle = Rosen::AdapterTxt::Convert(style);
+  EXPECT_EQ(txtStyle.text_shadows[0].blur_sigma, 0.0);
 #endif
 }
 
@@ -527,12 +534,12 @@ HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest010, TestSi
  * @tc.type: FUNC
  */
 
-HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest011, TestSize.Level1)
-{
-    TextStyle style;
-    TextStyle placeholderRun;
+HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest011,
+         TestSize.Level1) {
+  TextStyle style;
+  TextStyle placeholderRun;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    txt::PlaceholderRun RosenConvertPlaceholderRun();
+  txt::PlaceholderRun RosenConvertPlaceholderRun();
 #endif
 }
 
@@ -542,11 +549,11 @@ HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest011, TestSi
  * @tc.type: FUNC
  */
 
-HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest012, TestSize.Level1)
-{
-    TextStyle style;
+HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest012,
+         TestSize.Level1) {
+  TextStyle style;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    TypographyProperties::TextBox TxtConvertRosenTextBox();
+  TypographyProperties::TextBox TxtConvertRosenTextBox();
 #endif
 }
 
@@ -556,12 +563,12 @@ HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest012, TestSi
  * @tc.type: FUNC
  */
 
-HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest013, TestSize.Level1)
-{
-    TextStyle style;
-    TextStyle placeholderRun;
+HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest013,
+         TestSize.Level1) {
+  TextStyle style;
+  TextStyle placeholderRun;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    TypographyProperties::Affinity TxtConvertRosenAffinity();
+  TypographyProperties::Affinity TxtConvertRosenAffinity();
 #endif
 }
 
@@ -571,12 +578,12 @@ HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest013, TestSi
  * @tc.type: FUNC
  */
 
-HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest014, TestSize.Level1)
-{
-    TextStyle style;
-    TextStyle placeholderRun;
+HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest014,
+         TestSize.Level1) {
+  TextStyle style;
+  TextStyle placeholderRun;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    TypographyProperties::PositionAndAffinity TxtConvertPosAndAffinity();
+  TypographyProperties::PositionAndAffinity TxtConvertPosAndAffinity();
 #endif
 }
-}
+} // namespace OHOS

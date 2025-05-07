@@ -22,100 +22,73 @@
 namespace OHOS::Ace {
 
 class ListItemElement : public SoleChildElement, public FocusGroup {
-    DECLARE_ACE_TYPE(ListItemElement, SoleChildElement, FocusGroup);
+  DECLARE_ACE_TYPE(ListItemElement, SoleChildElement, FocusGroup);
 
 public:
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override;
-    virtual void HandleOnFocus();
-    virtual void HandleOnBlur();
-    virtual void HandleOnClick();
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect) override;
+  virtual void HandleOnFocus();
+  virtual void HandleOnBlur();
+  virtual void HandleOnClick();
 
-    bool CanUpdate(const RefPtr<Component>& newComponent) override;
+  bool CanUpdate(const RefPtr<Component> &newComponent) override;
 
-    std::string GetItemType() const
-    {
-        return type_;
+  std::string GetItemType() const { return type_; }
+
+  uint32_t GetFlags() const { return flags_; }
+
+  bool TestFlag(uint32_t flag) const { return (flags_ & flag); }
+
+  void RemoveFlag(uint32_t flag) { flags_ &= ~flag; }
+
+  int32_t GetIndex() const { return index_; }
+
+  void SetIndex(int32_t index) {
+    index_ = index;
+    if (listItemComponent_) {
+      listItemComponent_->SetIndex(index);
     }
+  }
 
-    uint32_t GetFlags() const
-    {
-        return flags_;
+  void AttachRenderNode(const RefPtr<RenderNode> &proxyNode) {
+    proxyNode_ = proxyNode;
+  }
+
+  RefPtr<RenderNode> GetProxyRenderNode() const { return proxyNode_; }
+
+  bool OnKeyEvent(const KeyEvent &keyEvent) override;
+
+  static RefPtr<ListItemElement> GetListItem(const RefPtr<Element> &element) {
+    RefPtr<Element> listItem = element;
+    while (listItem) {
+      if (AceType::InstanceOf<ListItemElement>(listItem)) {
+        return AceType::DynamicCast<ListItemElement>(listItem);
+      }
+      listItem = listItem->GetFirstChild();
     }
+    return nullptr;
+  }
 
-    bool TestFlag(uint32_t flag) const
-    {
-        return (flags_ & flag);
-    }
+  int32_t GetKey() const { return key_; }
 
-    void RemoveFlag(uint32_t flag)
-    {
-        flags_ &= ~flag;
-    }
-
-    int32_t GetIndex() const
-    {
-        return index_;
-    }
-
-    void SetIndex(int32_t index)
-    {
-        index_ = index;
-        if (listItemComponent_) {
-            listItemComponent_->SetIndex(index);
-        }
-    }
-
-    void AttachRenderNode(const RefPtr<RenderNode>& proxyNode)
-    {
-        proxyNode_ = proxyNode;
-    }
-
-    RefPtr<RenderNode> GetProxyRenderNode() const
-    {
-        return proxyNode_;
-    }
-
-    bool OnKeyEvent(const KeyEvent& keyEvent) override;
-
-    static RefPtr<ListItemElement> GetListItem(const RefPtr<Element>& element)
-    {
-        RefPtr<Element> listItem = element;
-        while (listItem) {
-            if (AceType::InstanceOf<ListItemElement>(listItem)) {
-                return AceType::DynamicCast<ListItemElement>(listItem);
-            }
-            listItem = listItem->GetFirstChild();
-        }
-        return nullptr;
-    }
-
-    int32_t GetKey() const
-    {
-        return key_;
-    }
-
-    void SetKey(int32_t key)
-    {
-        key_ = key;
-    }
+  void SetKey(int32_t key) { key_ = key; }
 
 private:
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void Update() override;
-    void PerformBuild() override;
+  void Update() override;
+  void PerformBuild() override;
 
-    uint32_t flags_ = 0;
-    std::string type_;
-    int32_t index_ = -1;
-    Radius topLeftRadius_;
-    Radius topRightRadius_;
-    Radius bottomLeftRadius_;
-    Radius bottomRightRadius_;
-    int32_t key_ = -1;
+  uint32_t flags_ = 0;
+  std::string type_;
+  int32_t index_ = -1;
+  Radius topLeftRadius_;
+  Radius topRightRadius_;
+  Radius bottomLeftRadius_;
+  Radius bottomRightRadius_;
+  int32_t key_ = -1;
 
-    RefPtr<RenderNode> proxyNode_;
-    RefPtr<ListItemComponent> listItemComponent_;
+  RefPtr<RenderNode> proxyNode_;
+  RefPtr<ListItemComponent> listItemComponent_;
 };
 
 } // namespace OHOS::Ace

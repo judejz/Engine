@@ -20,16 +20,18 @@
 
 namespace OHOS::Ace {
 class RosenRenderCapsuleTrack : public RenderCapsuleTrack {
-    DECLARE_ACE_TYPE(RosenRenderCapsuleTrack, RenderCapsuleTrack);
+  DECLARE_ACE_TYPE(RosenRenderCapsuleTrack, RenderCapsuleTrack);
 
 public:
-    RosenRenderCapsuleTrack() = default;
-    ~RosenRenderCapsuleTrack() override = default;
+  RosenRenderCapsuleTrack() = default;
+  ~RosenRenderCapsuleTrack() override = default;
 
-    void DrawShape(RenderContext& context, const Offset& offset);
-    void DrawCapsuleProgressAnimation(RenderContext& context, const Offset& offset);
-    void DrawCapsuleProgressVerticalAnimation(RenderContext& context, const Offset& offset);
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void DrawShape(RenderContext &context, const Offset &offset);
+  void DrawCapsuleProgressAnimation(RenderContext &context,
+                                    const Offset &offset);
+  void DrawCapsuleProgressVerticalAnimation(RenderContext &context,
+                                            const Offset &offset);
+  void Paint(RenderContext &context, const Offset &offset) override;
 };
 } // namespace OHOS::Ace
 

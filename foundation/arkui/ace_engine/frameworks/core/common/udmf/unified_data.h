@@ -20,12 +20,12 @@
 
 namespace OHOS::Ace {
 class UnifiedData : public AceType {
-    DECLARE_ACE_TYPE(UnifiedData, AceType);
+  DECLARE_ACE_TYPE(UnifiedData, AceType);
 
 public:
-    UnifiedData() = default;
-    ~UnifiedData() = default;
-    virtual int64_t GetSize() = 0;
+  UnifiedData() = default;
+  ~UnifiedData() = default;
+  virtual int64_t GetSize() = 0;
 };
 } // namespace OHOS::Ace
 #endif

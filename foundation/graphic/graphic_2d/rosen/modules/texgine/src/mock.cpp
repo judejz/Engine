@@ -22,49 +22,42 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-MockIFStream::MockIFStream(const std::string &filename, std::ios_base::openmode mode)
+MockIFStream::MockIFStream(const std::string &filename,
+                           std::ios_base::openmode mode)
     : std::ifstream(filename, mode) {}
 
-bool MockIFStream::StdFilesystemIsOpen() const
-{
-    return std::ifstream::is_open();
+bool MockIFStream::StdFilesystemIsOpen() const {
+  return std::ifstream::is_open();
 }
 
-std::istream &MockIFStream::StdFilesystemSeekg(pos_type pos)
-{
-    return std::ifstream::seekg(pos);
+std::istream &MockIFStream::StdFilesystemSeekg(pos_type pos) {
+  return std::ifstream::seekg(pos);
 }
 
-std::istream &MockIFStream::StdFilesystemSeekg(off_type off, std::ios_base::seekdir dir)
-{
-    return std::ifstream::seekg(off, dir);
+std::istream &MockIFStream::StdFilesystemSeekg(off_type off,
+                                               std::ios_base::seekdir dir) {
+  return std::ifstream::seekg(off, dir);
 }
 
-std::ifstream::pos_type MockIFStream::StdFilesystemTellg()
-{
-    return std::ifstream::tellg();
+std::ifstream::pos_type MockIFStream::StdFilesystemTellg() {
+  return std::ifstream::tellg();
 }
 
-std::istream &MockIFStream::StdFilesystemRead(char_type *s, std::streamsize count)
-{
-    return std::ifstream::read(s, count);
+std::istream &MockIFStream::StdFilesystemRead(char_type *s,
+                                              std::streamsize count) {
+  return std::ifstream::read(s, count);
 }
 
-void MockIFStream::StdFilestystemClose()
-{
-    std::ifstream::close();
-}
+void MockIFStream::StdFilestystemClose() { std::ifstream::close(); }
 
 #ifdef BUILD_NON_SDK_VER
-bool StdFilesystemExists(const std::string &p, std::error_code &ec)
-{
-    return std::filesystem::exists(p, ec);
+bool StdFilesystemExists(const std::string &p, std::error_code &ec) {
+  return std::filesystem::exists(p, ec);
 }
 #else
-bool StdFilesystemExists(const std::string &p)
-{
-    std::ifstream f(p.c_str());
-    return f.good();
+bool StdFilesystemExists(const std::string &p) {
+  std::ifstream f(p.c_str());
+  return f.good();
 }
 #endif
 } // namespace TextEngine

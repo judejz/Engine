@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef IF_MMI_CLIENT_H
 #define IF_MMI_CLIENT_H
 
@@ -26,22 +26,22 @@ class NetPacket;
 class IfMMIClient;
 using MMIClientPtr = std::shared_ptr<IfMMIClient>;
 using EventHandlerPtr = std::shared_ptr<AppExecFwk::EventHandler>;
-typedef std::function<void(const IfMMIClient&)> ConnectCallback;
+typedef std::function<void(const IfMMIClient &)> ConnectCallback;
 class IfMMIClient {
 public:
-    virtual MMIClientPtr GetSharedPtr() = 0;
-    virtual bool GetCurrentConnectedStatus() const = 0;
-    virtual bool Start() = 0;
-    virtual bool SendMessage(const NetPacket& pkt) const = 0;
-    virtual void RegisterConnectedFunction(ConnectCallback fun) = 0;
-    virtual void RegisterDisconnectedFunction(ConnectCallback fun) = 0;
-    virtual void OnRecvMsg(const char *buf, size_t size) = 0;
-    virtual int32_t Reconnect() = 0;
-    virtual void OnDisconnect() = 0;
-    virtual void SetEventHandler(EventHandlerPtr eventHandler) = 0;
-    virtual void MarkIsEventHandlerChanged(EventHandlerPtr eventHandler) = 0;
-    virtual bool IsEventHandlerChanged() = 0;
-    virtual EventHandlerPtr GetEventHandler() const = 0;
+  virtual MMIClientPtr GetSharedPtr() = 0;
+  virtual bool GetCurrentConnectedStatus() const = 0;
+  virtual bool Start() = 0;
+  virtual bool SendMessage(const NetPacket &pkt) const = 0;
+  virtual void RegisterConnectedFunction(ConnectCallback fun) = 0;
+  virtual void RegisterDisconnectedFunction(ConnectCallback fun) = 0;
+  virtual void OnRecvMsg(const char *buf, size_t size) = 0;
+  virtual int32_t Reconnect() = 0;
+  virtual void OnDisconnect() = 0;
+  virtual void SetEventHandler(EventHandlerPtr eventHandler) = 0;
+  virtual void MarkIsEventHandlerChanged(EventHandlerPtr eventHandler) = 0;
+  virtual bool IsEventHandlerChanged() = 0;
+  virtual EventHandlerPtr GetEventHandler() const = 0;
 };
 } // namespace MMI
 } // namespace OHOS

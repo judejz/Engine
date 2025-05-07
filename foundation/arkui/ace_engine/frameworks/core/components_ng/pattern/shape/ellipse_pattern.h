@@ -26,22 +26,22 @@
 
 namespace OHOS::Ace::NG {
 class EllipsePattern : public ShapePattern {
-    DECLARE_ACE_TYPE(EllipsePattern, ShapePattern);
+  DECLARE_ACE_TYPE(EllipsePattern, ShapePattern);
 
 public:
-    EllipsePattern() = default;
-    ~EllipsePattern() override = default;
+  EllipsePattern() = default;
+  ~EllipsePattern() override = default;
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        if (!shapeOverlayModifier_) {
-            shapeOverlayModifier_ = MakeRefPtr<ShapeOverlayModifier>();
-        }
-        return MakeRefPtr<EllipsePaintMethod>(GetAncestorPaintProperty(), shapeOverlayModifier_);
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    if (!shapeOverlayModifier_) {
+      shapeOverlayModifier_ = MakeRefPtr<ShapeOverlayModifier>();
     }
+    return MakeRefPtr<EllipsePaintMethod>(GetAncestorPaintProperty(),
+                                          shapeOverlayModifier_);
+  }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(EllipsePattern);
+  ACE_DISALLOW_COPY_AND_MOVE(EllipsePattern);
 };
 } // namespace OHOS::Ace::NG
 

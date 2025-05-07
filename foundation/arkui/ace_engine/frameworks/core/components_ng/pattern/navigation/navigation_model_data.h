@@ -21,21 +21,19 @@
 
 namespace OHOS::Ace {
 class ACE_EXPORT NavigationTitleModeChangeEvent : public BaseEventInfo {
-    DECLARE_RELATIONSHIP_OF_CLASSES(NavigationTitleModeChangeEvent, BaseEventInfo);
+  DECLARE_RELATIONSHIP_OF_CLASSES(NavigationTitleModeChangeEvent,
+                                  BaseEventInfo);
 
 public:
-    explicit NavigationTitleModeChangeEvent(bool isMiniBar)
-        : BaseEventInfo("NavigationTitleModeChangeEvent"), isMiniBar_(isMiniBar)
-    {}
-    ~NavigationTitleModeChangeEvent() = default;
+  explicit NavigationTitleModeChangeEvent(bool isMiniBar)
+      : BaseEventInfo("NavigationTitleModeChangeEvent"), isMiniBar_(isMiniBar) {
+  }
+  ~NavigationTitleModeChangeEvent() = default;
 
-    bool IsMiniBar() const
-    {
-        return isMiniBar_;
-    }
+  bool IsMiniBar() const { return isMiniBar_; }
 
 private:
-    bool isMiniBar_ = 0;
+  bool isMiniBar_ = 0;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVIGATION_NAVIGATION_MODEL_DATA_H

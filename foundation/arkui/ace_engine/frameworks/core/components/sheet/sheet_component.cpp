@@ -19,9 +19,8 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> SheetComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<SheetElement>();
+RefPtr<Element> SheetComponent::CreateElement() {
+  return AceType::MakeRefPtr<SheetElement>();
 }
 
 } // namespace OHOS::Ace

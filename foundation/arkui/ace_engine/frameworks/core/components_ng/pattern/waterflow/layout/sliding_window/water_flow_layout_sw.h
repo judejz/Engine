@@ -25,148 +25,154 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT WaterFlowLayoutSW : public WaterFlowSegmentLayoutBase {
-    DECLARE_ACE_TYPE(WaterFlowLayoutSW, WaterFlowSegmentLayoutBase);
+  DECLARE_ACE_TYPE(WaterFlowLayoutSW, WaterFlowSegmentLayoutBase);
 
 public:
-    explicit WaterFlowLayoutSW(const RefPtr<WaterFlowLayoutInfoSW>& info) : info_(info) {}
-    void Measure(LayoutWrapper* wrapper) override;
-    void Layout(LayoutWrapper* wrapper) override;
+  explicit WaterFlowLayoutSW(const RefPtr<WaterFlowLayoutInfoSW> &info)
+      : info_(info) {}
+  void Measure(LayoutWrapper *wrapper) override;
+  void Layout(LayoutWrapper *wrapper) override;
 
-    void SetCanOverScroll(bool value) override
-    {
-        overScroll_ = value;
-    }
+  void SetCanOverScroll(bool value) override { overScroll_ = value; }
 
 private:
-    void Init(const SizeF& frameSize);
-    /* init WaterFlow without Sections */
-    void SingleInit(const SizeF& frameSize);
-    void CheckReset();
+  void Init(const SizeF &frameSize);
+  /* init WaterFlow without Sections */
+  void SingleInit(const SizeF &frameSize);
+  void CheckReset();
 
-    void MeasureOnOffset(float delta);
+  void MeasureOnOffset(float delta);
 
-    void ApplyDelta(float delta);
+  void ApplyDelta(float delta);
 
-    void MeasureToTarget(int32_t targetIdx);
+  void MeasureToTarget(int32_t targetIdx);
 
-    /**
-     * @brief When the item is within or close to viewport, layout is preserved and we merely apply an offset.
-     * When jumping to an item further away, the current layout would be reset for better layout performance.
-     *
-     * @param jumpIdx
-     * @param align ScrollAlign
-     * @param mainSize of the viewport
-     */
-    void MeasureOnJump(int32_t jumpIdx, ScrollAlign align);
+  /**
+   * @brief When the item is within or close to viewport, layout is preserved
+   * and we merely apply an offset. When jumping to an item further away, the
+   * current layout would be reset for better layout performance.
+   *
+   * @param jumpIdx
+   * @param align ScrollAlign
+   * @param mainSize of the viewport
+   */
+  void MeasureOnJump(int32_t jumpIdx, ScrollAlign align);
 
-    /**
-     * @brief Helper to perform jumping to an item.
-     *
-     * @param noSkip true if we can directly apply offset to reach the target.
-     */
-    void Jump(int32_t jumpIdx, ScrollAlign align, bool noSkip);
+  /**
+   * @brief Helper to perform jumping to an item.
+   *
+   * @param noSkip true if we can directly apply offset to reach the target.
+   */
+  void Jump(int32_t jumpIdx, ScrollAlign align, bool noSkip);
 
-    /**
-     * @brief convert Auto align to other Align types.
-     *
-     * @param inView true if item is between startIndex and endIndex.
-     * @return converted ScrollAlign type.
-     */
-    ScrollAlign ParseAutoAlign(int32_t jumpIdx, bool inView);
+  /**
+   * @brief convert Auto align to other Align types.
+   *
+   * @param inView true if item is between startIndex and endIndex.
+   * @return converted ScrollAlign type.
+   */
+  ScrollAlign ParseAutoAlign(int32_t jumpIdx, bool inView);
 
-    /**
-     * @brief fills the viewport backward until [viewportBound] is reached / idx < minChildIdx.
-     *
-     * @param viewportBound boundary to fill towards.
-     * @param idx first item index to fill with.
-     * @param minChildIdx smallest item index to fill before stopping.
-     */
-    void FillFront(float viewportBound, int32_t idx, int32_t minChildIdx);
-    /**
-     * @brief fills backward with one section.
-     *
-     * @return true if viewportBound is reached. False implies idx > maxChildIdx.
-     */
-    bool FillFrontSection(float viewportBound, int32_t& idx, int32_t minChildIdx);
-    /**
-     * @brief fills the viewport backward with cached idx -> lane mapping.
-     */
-    void RecoverFront(float viewportBound, int32_t& idx, int32_t minChildIdx);
-    /**
-     * @return new startPos of the filled lane.
-     */
-    float FillFrontHelper(const RefPtr<WaterFlowLayoutProperty>& props, int32_t idx, size_t laneIdx);
-    /**
-     * @brief Clear items above the viewport.
-     * Iterate by index to keep item range continuous.
-     */
-    void ClearFront();
+  /**
+   * @brief fills the viewport backward until [viewportBound] is reached / idx <
+   * minChildIdx.
+   *
+   * @param viewportBound boundary to fill towards.
+   * @param idx first item index to fill with.
+   * @param minChildIdx smallest item index to fill before stopping.
+   */
+  void FillFront(float viewportBound, int32_t idx, int32_t minChildIdx);
+  /**
+   * @brief fills backward with one section.
+   *
+   * @return true if viewportBound is reached. False implies idx > maxChildIdx.
+   */
+  bool FillFrontSection(float viewportBound, int32_t &idx, int32_t minChildIdx);
+  /**
+   * @brief fills the viewport backward with cached idx -> lane mapping.
+   */
+  void RecoverFront(float viewportBound, int32_t &idx, int32_t minChildIdx);
+  /**
+   * @return new startPos of the filled lane.
+   */
+  float FillFrontHelper(const RefPtr<WaterFlowLayoutProperty> &props,
+                        int32_t idx, size_t laneIdx);
+  /**
+   * @brief Clear items above the viewport.
+   * Iterate by index to keep item range continuous.
+   */
+  void ClearFront();
 
-    /**
-     * @brief fills the viewport forward until [viewportBound] is reached / idx > maxChildIdx.
-     *
-     * @param viewportBound boundary to fill towards.
-     * @param idx first item index to fill with.
-     * @param maxChildIdx greatest item index to fill before stopping.
-     */
-    void FillBack(float viewportBound, int32_t idx, int32_t maxChildIdx);
-    /**
-     * @brief fills forward with one section.
-     *
-     * @return true if viewportBound is reached. False implies idx > maxChildIdx.
-     */
-    bool FillBackSection(float viewportBound, int32_t& idx, int32_t maxChildIdx);
-    /**
-     * @brief fills the viewport forward with cached idx -> lane mapping.
-     */
-    void RecoverBack(float viewportBound, int32_t& idx, int32_t maxChildIdx);
-    /**
-     * @return new endPos of the filled lane.
-     */
-    float FillBackHelper(const RefPtr<WaterFlowLayoutProperty>& props, int32_t idx, size_t laneIdx);
-    /**
-     * @brief Clear items below the viewport.
-     *
-     * @param bound of the viewport
-     */
-    void ClearBack(float bound);
+  /**
+   * @brief fills the viewport forward until [viewportBound] is reached / idx >
+   * maxChildIdx.
+   *
+   * @param viewportBound boundary to fill towards.
+   * @param idx first item index to fill with.
+   * @param maxChildIdx greatest item index to fill before stopping.
+   */
+  void FillBack(float viewportBound, int32_t idx, int32_t maxChildIdx);
+  /**
+   * @brief fills forward with one section.
+   *
+   * @return true if viewportBound is reached. False implies idx > maxChildIdx.
+   */
+  bool FillBackSection(float viewportBound, int32_t &idx, int32_t maxChildIdx);
+  /**
+   * @brief fills the viewport forward with cached idx -> lane mapping.
+   */
+  void RecoverBack(float viewportBound, int32_t &idx, int32_t maxChildIdx);
+  /**
+   * @return new endPos of the filled lane.
+   */
+  float FillBackHelper(const RefPtr<WaterFlowLayoutProperty> &props,
+                       int32_t idx, size_t laneIdx);
+  /**
+   * @brief Clear items below the viewport.
+   *
+   * @param bound of the viewport
+   */
+  void ClearBack(float bound);
 
-    void AdjustOverScroll();
+  void AdjustOverScroll();
 
-    /**
-     * @brief If need to match children size, adjust self size after measuring children.
-     */
-    void PostMeasureSelf(float selfCrossLen);
+  /**
+   * @brief If need to match children size, adjust self size after measuring
+   * children.
+   */
+  void PostMeasureSelf(float selfCrossLen);
 
-    float MeasureChild(const RefPtr<WaterFlowLayoutProperty>& props, int32_t idx, size_t lane) const;
+  float MeasureChild(const RefPtr<WaterFlowLayoutProperty> &props, int32_t idx,
+                     size_t lane) const;
 
-    /**
-     * @brief Measure all items in view to check if any item's height changed.
-     */
-    bool ItemHeightChanged() const;
+  /**
+   * @brief Measure all items in view to check if any item's height changed.
+   */
+  bool ItemHeightChanged() const;
 
-    /**
-     * @brief Layout a single section of items
-     *
-     * @param idx section index.
-     * @param paddingOffset WaterFlow padding, need to add to the child offset.
-     * @param selfCrossLen cross length of WaterFlow.
-     * @param reverse true if reverse layout
-     * @param rtl true if layout right to left
-     */
-    void LayoutSection(size_t idx, const OffsetF& paddingOffset, float selfCrossLen, bool reverse, bool rtl);
-    void LayoutFooter(const OffsetF& paddingOffset, bool reverse);
+  /**
+   * @brief Layout a single section of items
+   *
+   * @param idx section index.
+   * @param paddingOffset WaterFlow padding, need to add to the child offset.
+   * @param selfCrossLen cross length of WaterFlow.
+   * @param reverse true if reverse layout
+   * @param rtl true if layout right to left
+   */
+  void LayoutSection(size_t idx, const OffsetF &paddingOffset,
+                     float selfCrossLen, bool reverse, bool rtl);
+  void LayoutFooter(const OffsetF &paddingOffset, bool reverse);
 
-    // convert FlowItem's index to children node index.
-    inline int32_t nodeIdx(int32_t idx) const;
+  // convert FlowItem's index to children node index.
+  inline int32_t nodeIdx(int32_t idx) const;
 
-    RefPtr<WaterFlowLayoutInfoSW> info_;
-    RefPtr<WaterFlowSections> sections_;
+  RefPtr<WaterFlowLayoutInfoSW> info_;
+  RefPtr<WaterFlowSections> sections_;
 
-    int32_t itemCnt_ = 0;
-    float mainLen_ = 0.0f;
+  int32_t itemCnt_ = 0;
+  float mainLen_ = 0.0f;
 
-    bool overScroll_ = true;
+  bool overScroll_ = true;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WATERFLOW_WATER_FLOW_SW_LAYOUT_H

@@ -22,33 +22,34 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-GetNetQuotaPoliciesContext::GetNetQuotaPoliciesContext(napi_env env, EventManager *manager) : BaseContext(env, manager)
-{
+GetNetQuotaPoliciesContext::GetNetQuotaPoliciesContext(napi_env env,
+                                                       EventManager *manager)
+    : BaseContext(env, manager) {}
+
+void GetNetQuotaPoliciesContext::ParseParams(napi_value *params,
+                                             size_t paramsCount) {
+  if (!CheckParamsType(params, paramsCount)) {
+    return;
+  }
+
+  if (paramsCount == PARAM_JUST_CALLBACK) {
+    SetParseOK(SetCallback(params[ARG_INDEX_0]) == napi_ok);
+    return;
+  }
+  SetParseOK(true);
 }
 
-void GetNetQuotaPoliciesContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(params, paramsCount)) {
-        return;
-    }
+bool GetNetQuotaPoliciesContext::CheckParamsType(napi_value *params,
+                                                 size_t paramsCount) {
+  if (paramsCount == PARAM_NONE) {
+    return true;
+  }
 
-    if (paramsCount == PARAM_JUST_CALLBACK) {
-        SetParseOK(SetCallback(params[ARG_INDEX_0]) == napi_ok);
-        return;
-    }
-    SetParseOK(true);
-}
-
-bool GetNetQuotaPoliciesContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_NONE) {
-        return true;
-    }
-
-    if (paramsCount == PARAM_JUST_CALLBACK) {
-        return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_function;
-    }
-    return false;
+  if (paramsCount == PARAM_JUST_CALLBACK) {
+    return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) ==
+           napi_function;
+  }
+  return false;
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -22,19 +22,21 @@
 namespace OHOS::Ace::Framework {
 class JSPatternLockTheme {
 public:
-    static void ApplyTheme()
-    {
-        auto themeColors = JSThemeUtils::GetThemeColors();
-        if (!themeColors) {
-            // no need to apply custom theme colors
-            return;
-        }
-
-        PatternLockModel::GetInstance()->SetRegularColor(themeColors->CompBackgroundNeutral());
-        PatternLockModel::GetInstance()->SetActiveColor(themeColors->CompBackgroundNeutral());
-        PatternLockModel::GetInstance()->SetSelectedColor(themeColors->CompBackgroundNeutral());
-        PatternLockModel::GetInstance()->SetPathColor(themeColors->CompDivider());
+  static void ApplyTheme() {
+    auto themeColors = JSThemeUtils::GetThemeColors();
+    if (!themeColors) {
+      // no need to apply custom theme colors
+      return;
     }
+
+    PatternLockModel::GetInstance()->SetRegularColor(
+        themeColors->CompBackgroundNeutral());
+    PatternLockModel::GetInstance()->SetActiveColor(
+        themeColors->CompBackgroundNeutral());
+    PatternLockModel::GetInstance()->SetSelectedColor(
+        themeColors->CompBackgroundNeutral());
+    PatternLockModel::GetInstance()->SetPathColor(themeColors->CompDivider());
+  }
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_PATTERN_LOCK_THEME_H

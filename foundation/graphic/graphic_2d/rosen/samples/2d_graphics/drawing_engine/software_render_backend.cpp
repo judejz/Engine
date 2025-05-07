@@ -20,27 +20,31 @@
 
 namespace OHOS {
 namespace Rosen {
-SkCanvas* SoftwareRenderBackend::AcquireSkCanvas(std::unique_ptr<SurfaceFrame>& frame)
-{
-    SurfaceFrameOhosRaster* framePtr = static_cast<SurfaceFrameOhosRaster*>(frame.get());
-    sptr<SurfaceBuffer> buffer = framePtr->GetBuffer();
-    if ((buffer == nullptr) || (buffer->GetWidth() <= 0) || (buffer->GetHeight() <= 0)) {
-        LOGE("Buffer is invalide");
-        return nullptr;
-    }
+SkCanvas *
+SoftwareRenderBackend::AcquireSkCanvas(std::unique_ptr<SurfaceFrame> &frame) {
+  SurfaceFrameOhosRaster *framePtr =
+      static_cast<SurfaceFrameOhosRaster *>(frame.get());
+  sptr<SurfaceBuffer> buffer = framePtr->GetBuffer();
+  if ((buffer == nullptr) || (buffer->GetWidth() <= 0) ||
+      (buffer->GetHeight() <= 0)) {
+    LOGE("Buffer is invalide");
+    return nullptr;
+  }
 
-    auto addr = static_cast<uint32_t*>(buffer->GetVirAddr());
-    if (addr == nullptr) {
-        LOGE("buffer addr is invalid");
-        return nullptr;
-    }
-    SkImageInfo info =
-        SkImageInfo::Make(buffer->GetWidth(), buffer->GetHeight(), kRGBA_8888_SkColorType, kPremul_SkAlphaType);
-    auto uniqueCanvasPtr = SkCanvas::MakeRasterDirect(info, addr, buffer->GetSize() / buffer->GetHeight());
-    skCanvas_ = std::move(uniqueCanvasPtr);
+  auto addr = static_cast<uint32_t *>(buffer->GetVirAddr());
+  if (addr == nullptr) {
+    LOGE("buffer addr is invalid");
+    return nullptr;
+  }
+  SkImageInfo info =
+      SkImageInfo::Make(buffer->GetWidth(), buffer->GetHeight(),
+                        kRGBA_8888_SkColorType, kPremul_SkAlphaType);
+  auto uniqueCanvasPtr = SkCanvas::MakeRasterDirect(
+      info, addr, buffer->GetSize() / buffer->GetHeight());
+  skCanvas_ = std::move(uniqueCanvasPtr);
 
-    LOGD("SoftwareRenderBackend::AcquireCanvas canvas");
-    return skCanvas_.get();
+  LOGD("SoftwareRenderBackend::AcquireCanvas canvas");
+  return skCanvas_.get();
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

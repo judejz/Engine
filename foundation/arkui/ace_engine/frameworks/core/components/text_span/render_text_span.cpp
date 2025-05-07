@@ -19,64 +19,56 @@
 
 namespace OHOS::Ace {
 
-RenderTextSpan::~RenderTextSpan()
-{
-    auto pipelineContext = context_.Upgrade();
-    if (!pipelineContext) {
-        return;
+RenderTextSpan::~RenderTextSpan() {
+  auto pipelineContext = context_.Upgrade();
+  if (!pipelineContext) {
+    return;
+  }
+  auto fontManager = pipelineContext->GetFontManager();
+  if (fontManager) {
+    fontManager->UnRegisterCallback(AceType::WeakClaim(this));
+  }
+}
+
+void RenderTextSpan::Update(const RefPtr<Component> &component) {
+  spanComponent_ = AceType::DynamicCast<TextSpanComponent>(component);
+  if (!spanComponent_) {
+    return;
+  }
+  if (spanComponent_->HasNewStyle()) {
+    spanStyle_ = spanComponent_->GetTextStyle();
+  }
+
+  MarkNeedLayout();
+
+  // Register callback for fonts.
+  auto pipelineContext = context_.Upgrade();
+  if (!pipelineContext) {
+    return;
+  }
+  auto callback = [span = AceType::WeakClaim(this)] {
+    auto refPtr = span.Upgrade();
+    if (refPtr) {
+      refPtr->isCallbackCalled_ = true;
+      refPtr->MarkNeedLayout();
     }
+  };
+  for (const auto &familyName : spanStyle_.GetFontFamilies()) {
     auto fontManager = pipelineContext->GetFontManager();
     if (fontManager) {
-        fontManager->UnRegisterCallback(AceType::WeakClaim(this));
+      fontManager->RegisterCallback(AceType::WeakClaim(this), familyName,
+                                    callback);
     }
+  }
 }
 
-void RenderTextSpan::Update(const RefPtr<Component>& component)
-{
-    spanComponent_ = AceType::DynamicCast<TextSpanComponent>(component);
-    if (!spanComponent_) {
-        return;
-    }
-    if (spanComponent_->HasNewStyle()) {
-        spanStyle_ = spanComponent_->GetTextStyle();
-    }
+bool RenderTextSpan::IsCallbackCalled() const { return isCallbackCalled_; }
 
-    MarkNeedLayout();
+const TextStyle &RenderTextSpan::GetSpanStyle() const { return spanStyle_; }
 
-    // Register callback for fonts.
-    auto pipelineContext = context_.Upgrade();
-    if (!pipelineContext) {
-        return;
-    }
-    auto callback = [span = AceType::WeakClaim(this)] {
-        auto refPtr = span.Upgrade();
-        if (refPtr) {
-            refPtr->isCallbackCalled_ = true;
-            refPtr->MarkNeedLayout();
-        }
-    };
-    for (const auto& familyName : spanStyle_.GetFontFamilies()) {
-        auto fontManager = pipelineContext->GetFontManager();
-        if (fontManager) {
-            fontManager->RegisterCallback(AceType::WeakClaim(this), familyName, callback);
-        }
-    }
-}
-
-bool RenderTextSpan::IsCallbackCalled() const
-{
-    return isCallbackCalled_;
-}
-
-const TextStyle& RenderTextSpan::GetSpanStyle() const
-{
-    return spanStyle_;
-}
-
-const std::string& RenderTextSpan::GetSpanData() const
-{
-    static std::string defaultData;
-    return spanComponent_ ? spanComponent_->GetSpanData() : defaultData;
+const std::string &RenderTextSpan::GetSpanData() const {
+  static std::string defaultData;
+  return spanComponent_ ? spanComponent_->GetSpanData() : defaultData;
 }
 
 } // namespace OHOS::Ace

@@ -16,22 +16,22 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PATH_PATH_MODEL_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PATH_PATH_MODEL_H
 
+#include "base/utils/macros.h"
 #include <memory>
 #include <mutex>
-#include "base/utils/macros.h"
 
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT PathModel {
 public:
-    static PathModel* GetInstance();
-    virtual ~PathModel() = default;
+  static PathModel *GetInstance();
+  virtual ~PathModel() = default;
 
-    virtual void Create();
-    virtual void SetCommands(const std::string& pathCmd);
+  virtual void Create();
+  virtual void SetCommands(const std::string &pathCmd);
 
 private:
-    static std::unique_ptr<PathModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<PathModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PATH_PATH_MODEL_H

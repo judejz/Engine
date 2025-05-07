@@ -28,19 +28,25 @@ namespace OHOS {
 namespace Rosen {
 class DrawingContext {
 public:
-    explicit DrawingContext(RenderType renderType) : renderType_(renderType) {}
-    ~DrawingContext() = default;
-    sk_sp<SkSurface> AcquireSurface(const std::shared_ptr<RSRenderSurfaceFrame>& frame);
-    bool SetUpDrawingContext();
-    GPUContext* GetDrawingContext() const;
+  explicit DrawingContext(RenderType renderType) : renderType_(renderType) {}
+  ~DrawingContext() = default;
+  sk_sp<SkSurface>
+  AcquireSurface(const std::shared_ptr<RSRenderSurfaceFrame> &frame);
+  bool SetUpDrawingContext();
+  GPUContext *GetDrawingContext() const;
+
 private:
-    sk_sp<SkSurface> AcquireSurfaceInGLES(const std::shared_ptr<RSRenderSurfaceFrame>& frame);
-    sk_sp<SkSurface> AcquireSurfaceInRaster(const std::shared_ptr<RSRenderSurfaceFrame>& frame);
-    sk_sp<SkSurface> AcquireSurfaceInVulkan(const std::shared_ptr<RSRenderSurfaceFrame>& frame);
-    sk_sp<SkColorSpace> GetSkColorSpace(const std::shared_ptr<RSRenderSurfaceFrame>& frame);
-    std::shared_ptr<GPUContext> gpuContext_ = nullptr;
-    RenderType renderType_;
+  sk_sp<SkSurface>
+  AcquireSurfaceInGLES(const std::shared_ptr<RSRenderSurfaceFrame> &frame);
+  sk_sp<SkSurface>
+  AcquireSurfaceInRaster(const std::shared_ptr<RSRenderSurfaceFrame> &frame);
+  sk_sp<SkSurface>
+  AcquireSurfaceInVulkan(const std::shared_ptr<RSRenderSurfaceFrame> &frame);
+  sk_sp<SkColorSpace>
+  GetSkColorSpace(const std::shared_ptr<RSRenderSurfaceFrame> &frame);
+  std::shared_ptr<GPUContext> gpuContext_ = nullptr;
+  RenderType renderType_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

@@ -24,55 +24,49 @@
 namespace OHOS::Ace {
 
 class RenderFocusAnimation : public RenderNode {
-    DECLARE_ACE_TYPE(RenderFocusAnimation, RenderNode);
+  DECLARE_ACE_TYPE(RenderFocusAnimation, RenderNode);
 
 public:
-    RenderFocusAnimation() : RenderNode(true) {}
-    ~RenderFocusAnimation() override = default;
-    static RefPtr<RenderNode> Create();
-    void PerformLayout() override;
-    void Update(const RefPtr<Component>& component) override;
-    bool MarkNeedRenderSpecial() override;
-    void SetFocusAnimationProperties(const RRect& rrect, const Color& color, const Offset& offset, bool isIndented);
-    void SetFocusAnimationProperties(const RRect& rrect, const Color& color, const Offset& offset,
-        const Rect& clipRect);
-    void SetFocusAnimationProperties(const RRect& rrect, const Offset& offset);
-    void CancelFocusAnimation();
-    void StopFocusAnimation();
-    void StartFocusAnimation();
-    void SetIsKeyEvent(bool isKeyEvent);
-    bool MouseHoverTest(const Point& parentLocalPoint) override
-    {
-        // this node is not require hover state.
-        return false;
-    }
-    bool IsRepaintBoundary() const override
-    {
-        return true;
-    }
+  RenderFocusAnimation() : RenderNode(true) {}
+  ~RenderFocusAnimation() override = default;
+  static RefPtr<RenderNode> Create();
+  void PerformLayout() override;
+  void Update(const RefPtr<Component> &component) override;
+  bool MarkNeedRenderSpecial() override;
+  void SetFocusAnimationProperties(const RRect &rrect, const Color &color,
+                                   const Offset &offset, bool isIndented);
+  void SetFocusAnimationProperties(const RRect &rrect, const Color &color,
+                                   const Offset &offset, const Rect &clipRect);
+  void SetFocusAnimationProperties(const RRect &rrect, const Offset &offset);
+  void CancelFocusAnimation();
+  void StopFocusAnimation();
+  void StartFocusAnimation();
+  void SetIsKeyEvent(bool isKeyEvent);
+  bool MouseHoverTest(const Point &parentLocalPoint) override {
+    // this node is not require hover state.
+    return false;
+  }
+  bool IsRepaintBoundary() const override { return true; }
 
-    bool IsRoot() const
-    {
-        return isRoot_;
-    }
+  bool IsRoot() const { return isRoot_; }
 
 protected:
-    float progress_ = 0.0f;
-    Dimension blurMaskRadius_ = 8.0_vp;
-    bool isRoot_ = false;
-    bool isDisplay_ = false;
-    bool isIndented_ = false;
-    bool isNeedClip_ = false;
-    bool isKeyEvent_ = false;
-    bool animationParamsSet_ = false;
-    Rect clipRect_;
-    RRect rrect_;
-    Offset offset_;
-    Size layoutSize_;
-    Color pathColor_;
-    RefPtr<FocusAnimationTheme> focusTheme_;
-    RefPtr<CurveAnimation<float>> focusAnimation_;
-    RefPtr<Animator> animator_;
+  float progress_ = 0.0f;
+  Dimension blurMaskRadius_ = 8.0_vp;
+  bool isRoot_ = false;
+  bool isDisplay_ = false;
+  bool isIndented_ = false;
+  bool isNeedClip_ = false;
+  bool isKeyEvent_ = false;
+  bool animationParamsSet_ = false;
+  Rect clipRect_;
+  RRect rrect_;
+  Offset offset_;
+  Size layoutSize_;
+  Color pathColor_;
+  RefPtr<FocusAnimationTheme> focusTheme_;
+  RefPtr<CurveAnimation<float>> focusAnimation_;
+  RefPtr<Animator> animator_;
 };
 
 } // namespace OHOS::Ace

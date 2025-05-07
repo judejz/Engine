@@ -24,111 +24,104 @@
 namespace OHOS::Ace::NG {
 
 // REPEAT
-RefPtr<RepeatNode> RepeatNode::GetOrCreateRepeatNode(int32_t nodeId)
-{
-    auto node = ElementRegister::GetInstance()->GetSpecificItemById<RepeatNode>(nodeId);
-    if (node) {
-        return node;
-    }
-    node = MakeRefPtr<RepeatNode>(nodeId);
-    ElementRegister::GetInstance()->AddUINode(node);
+RefPtr<RepeatNode> RepeatNode::GetOrCreateRepeatNode(int32_t nodeId) {
+  auto node =
+      ElementRegister::GetInstance()->GetSpecificItemById<RepeatNode>(nodeId);
+  if (node) {
     return node;
+  }
+  node = MakeRefPtr<RepeatNode>(nodeId);
+  ElementRegister::GetInstance()->AddUINode(node);
+  return node;
 }
 
 // REPEAT
-void RepeatNode::CreateTempItems()
-{
-    std::swap(ids_, tempIds_);
-    TraversingCheck();
-    std::swap(ModifyChildren(), tempChildren_);
+void RepeatNode::CreateTempItems() {
+  std::swap(ids_, tempIds_);
+  TraversingCheck();
+  std::swap(ModifyChildren(), tempChildren_);
 
-    tempChildrenOfRepeat_ = std::vector<RefPtr<UINode>>(tempChildren_.begin(), tempChildren_.end());
+  tempChildrenOfRepeat_ =
+      std::vector<RefPtr<UINode>>(tempChildren_.begin(), tempChildren_.end());
 }
 
 // RepeatNode only
-void RepeatNode::FinishRepeatRender(std::list<int32_t>& removedElmtId)
-{
-    ACE_SCOPED_TRACE("RepeatNode::FinishRepeatRender");
+void RepeatNode::FinishRepeatRender(std::list<int32_t> &removedElmtId) {
+  ACE_SCOPED_TRACE("RepeatNode::FinishRepeatRender");
 
-    // Required to build unordered_set of RefPtr<UINodes>
-    struct Hash {
-        size_t operator()(const RefPtr<UINode>& node) const
-        {
-            return node->GetId();
-        }
-    };
-
-    // includes "newly-added" and "reused" children
-    const auto& children = GetChildren();
-
-    std::unordered_set<RefPtr<UINode>, Hash>
-        newNodeSet(children.begin(), children.end());
-
-    // remove "unused" children
-    for (const auto& oldNode: tempChildrenOfRepeat_) {
-        if (newNodeSet.find(oldNode) == newNodeSet.end()) {
-            // Adding silently, so that upon removal node is a part the tree.
-            AddChild(oldNode, DEFAULT_NODE_SLOT, true);
-            // Remove and trigger all Detach callback.
-            RemoveChild(oldNode, true);
-            // Collect IDs of removed nodes starting from 'oldNode' (incl.)
-            CollectRemovedChildren({ oldNode }, removedElmtId, false);
-        }
+  // Required to build unordered_set of RefPtr<UINodes>
+  struct Hash {
+    size_t operator()(const RefPtr<UINode> &node) const {
+      return node->GetId();
     }
+  };
 
-    tempChildren_.clear();
-    tempChildrenOfRepeat_.clear();
+  // includes "newly-added" and "reused" children
+  const auto &children = GetChildren();
 
-    auto frameNode = GetParentFrameNode();
-    if (frameNode) {
-        frameNode->ChildrenUpdatedFrom(0);
+  std::unordered_set<RefPtr<UINode>, Hash> newNodeSet(children.begin(),
+                                                      children.end());
+
+  // remove "unused" children
+  for (const auto &oldNode : tempChildrenOfRepeat_) {
+    if (newNodeSet.find(oldNode) == newNodeSet.end()) {
+      // Adding silently, so that upon removal node is a part the tree.
+      AddChild(oldNode, DEFAULT_NODE_SLOT, true);
+      // Remove and trigger all Detach callback.
+      RemoveChild(oldNode, true);
+      // Collect IDs of removed nodes starting from 'oldNode' (incl.)
+      CollectRemovedChildren({oldNode}, removedElmtId, false);
     }
+  }
+
+  tempChildren_.clear();
+  tempChildrenOfRepeat_.clear();
+
+  auto frameNode = GetParentFrameNode();
+  if (frameNode) {
+    frameNode->ChildrenUpdatedFrom(0);
+  }
 }
 
 // RepeatNode only
-void RepeatNode::MoveChild(uint32_t fromIndex)
-{
-    // copy child from tempChildrenOfRepeat_[fromIndex] and append to children_
-    if (fromIndex < tempChildrenOfRepeat_.size()) {
-        auto& node = tempChildrenOfRepeat_.at(fromIndex);
-        AddChild(node, DEFAULT_NODE_SLOT, true);
-    }
+void RepeatNode::MoveChild(uint32_t fromIndex) {
+  // copy child from tempChildrenOfRepeat_[fromIndex] and append to children_
+  if (fromIndex < tempChildrenOfRepeat_.size()) {
+    auto &node = tempChildrenOfRepeat_.at(fromIndex);
+    AddChild(node, DEFAULT_NODE_SLOT, true);
+  }
 }
 
 // Repeat
-void RepeatNode::SetOnMove(std::function<void(int32_t, int32_t)>&& onMove)
-{
-   // To do
+void RepeatNode::SetOnMove(std::function<void(int32_t, int32_t)> &&onMove) {
+  // To do
 }
 
 // FOREACH
-void RepeatNode::MoveData(int32_t from, int32_t to)
-{
-    // To do
+void RepeatNode::MoveData(int32_t from, int32_t to) {
+  // To do
 }
 
-void RepeatNode::FlushUpdateAndMarkDirty()
-{
-    tempIds_.clear();
-    // mark parent dirty to flush measure.
-    MarkNeedSyncRenderTree(true);
-    MarkNeedFrameFlushDirty(PROPERTY_UPDATE_MEASURE_SELF_AND_PARENT | PROPERTY_UPDATE_BY_CHILD_REQUEST);
+void RepeatNode::FlushUpdateAndMarkDirty() {
+  tempIds_.clear();
+  // mark parent dirty to flush measure.
+  MarkNeedSyncRenderTree(true);
+  MarkNeedFrameFlushDirty(PROPERTY_UPDATE_MEASURE_SELF_AND_PARENT |
+                          PROPERTY_UPDATE_BY_CHILD_REQUEST);
 }
 
 // STATE_MGMT_NOTE called from where ?
-RefPtr<FrameNode> RepeatNode::GetFrameNode(int32_t index)
-{
-    return AceType::DynamicCast<FrameNode>(GetFrameChildByIndex(index, false, false));
+RefPtr<FrameNode> RepeatNode::GetFrameNode(int32_t index) {
+  return AceType::DynamicCast<FrameNode>(
+      GetFrameChildByIndex(index, false, false));
 }
 
-void RepeatNode::InitDragManager(const RefPtr<UINode>& child)
-{
-    // To do
+void RepeatNode::InitDragManager(const RefPtr<UINode> &child) {
+  // To do
 }
 
-void RepeatNode::InitAllChildrenDragManager(bool init)
-{
-    // To do
+void RepeatNode::InitAllChildrenDragManager(bool init) {
+  // To do
 }
 
 } // namespace OHOS::Ace::NG

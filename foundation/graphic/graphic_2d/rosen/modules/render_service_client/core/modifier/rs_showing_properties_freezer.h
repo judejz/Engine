@@ -25,60 +25,60 @@ class RSNode;
 
 class RSC_EXPORT RSShowingPropertiesFreezer {
 public:
-    RSShowingPropertiesFreezer(NodeId id);
-    virtual ~RSShowingPropertiesFreezer() = default;
+  RSShowingPropertiesFreezer(NodeId id);
+  virtual ~RSShowingPropertiesFreezer() = default;
 
-    std::optional<Vector4f> GetBounds() const;
-    std::optional<Vector4f> GetFrame() const;
-    std::optional<float> GetPositionZ() const;
+  std::optional<Vector4f> GetBounds() const;
+  std::optional<Vector4f> GetFrame() const;
+  std::optional<float> GetPositionZ() const;
 
-    std::optional<Vector2f> GetPivot() const;
-    std::optional<float> GetPivotZ() const;
-    std::optional<Quaternion> GetQuaternion() const;
-    std::optional<float> GetRotation() const;
-    std::optional<float> GetRotationX() const;
-    std::optional<float> GetRotationY() const;
-    std::optional<float> GetCameraDistance() const;
-    std::optional<Vector2f> GetTranslate() const;
-    std::optional<float> GetTranslateZ() const;
-    std::optional<Vector2f> GetScale() const;
-    std::optional<Vector2f> GetSkew() const;
-    std::optional<Vector2f> GetPersp() const;
+  std::optional<Vector2f> GetPivot() const;
+  std::optional<float> GetPivotZ() const;
+  std::optional<Quaternion> GetQuaternion() const;
+  std::optional<float> GetRotation() const;
+  std::optional<float> GetRotationX() const;
+  std::optional<float> GetRotationY() const;
+  std::optional<float> GetCameraDistance() const;
+  std::optional<Vector2f> GetTranslate() const;
+  std::optional<float> GetTranslateZ() const;
+  std::optional<Vector2f> GetScale() const;
+  std::optional<Vector2f> GetSkew() const;
+  std::optional<Vector2f> GetPersp() const;
 
-    std::optional<float> GetAlpha() const;
-    std::optional<Vector4f> GetCornerRadius() const;
+  std::optional<float> GetAlpha() const;
+  std::optional<Vector4f> GetCornerRadius() const;
 
-    std::optional<Color> GetForegroundColor() const;
-    std::optional<Color> GetBackgroundColor() const;
-    std::optional<Color> GetSurfaceBgColor() const;
-    std::optional<float> GetBgImageWidth() const;
-    std::optional<float> GetBgImageHeight() const;
-    std::optional<float> GetBgImagePositionX() const;
-    std::optional<float> GetBgImagePositionY() const;
+  std::optional<Color> GetForegroundColor() const;
+  std::optional<Color> GetBackgroundColor() const;
+  std::optional<Color> GetSurfaceBgColor() const;
+  std::optional<float> GetBgImageWidth() const;
+  std::optional<float> GetBgImageHeight() const;
+  std::optional<float> GetBgImagePositionX() const;
+  std::optional<float> GetBgImagePositionY() const;
 
-    std::optional<Vector4<Color>> GetBorderColor() const;
-    std::optional<Vector4f> GetBorderWidth() const;
-    std::optional<Vector4f> GetBorderDashWidth() const;
-    std::optional<Vector4f> GetBorderDashGap() const;
+  std::optional<Vector4<Color>> GetBorderColor() const;
+  std::optional<Vector4f> GetBorderWidth() const;
+  std::optional<Vector4f> GetBorderDashWidth() const;
+  std::optional<Vector4f> GetBorderDashGap() const;
 
-    std::optional<std::shared_ptr<RSFilter>> GetBackgroundFilter() const;
-    std::optional<std::shared_ptr<RSFilter>> GetFilter() const;
+  std::optional<std::shared_ptr<RSFilter>> GetBackgroundFilter() const;
+  std::optional<std::shared_ptr<RSFilter>> GetFilter() const;
 
-    std::optional<Color> GetShadowColor() const;
-    std::optional<float> GetShadowOffsetX() const;
-    std::optional<float> GetShadowOffsetY() const;
-    std::optional<float> GetShadowAlpha() const;
-    std::optional<float> GetShadowElevation() const;
-    std::optional<float> GetShadowRadius() const;
+  std::optional<Color> GetShadowColor() const;
+  std::optional<float> GetShadowOffsetX() const;
+  std::optional<float> GetShadowOffsetY() const;
+  std::optional<float> GetShadowAlpha() const;
+  std::optional<float> GetShadowElevation() const;
+  std::optional<float> GetShadowRadius() const;
 
-    std::optional<float> GetSpherizeDegree() const;
-    std::optional<float> GetLightUpEffectDegree() const;
-    std::optional<float> GetDynamicDimDegree() const;
+  std::optional<float> GetSpherizeDegree() const;
+  std::optional<float> GetLightUpEffectDegree() const;
+  std::optional<float> GetDynamicDimDegree() const;
 
 private:
-    NodeId id_;
-    template<typename T, RSModifierType Type>
-    std::optional<T> GetPropertyImpl() const;
+  NodeId id_;
+  template <typename T, RSModifierType Type>
+  std::optional<T> GetPropertyImpl() const;
 };
 } // namespace Rosen
 } // namespace OHOS

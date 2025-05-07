@@ -23,30 +23,25 @@ namespace OHOS::Ace::NG {
 
 SvgG::SvgG() : SvgGroup() {}
 
-RefPtr<SvgNode> SvgG::Create()
-{
-    return AceType::MakeRefPtr<SvgG>();
-}
+RefPtr<SvgNode> SvgG::Create() { return AceType::MakeRefPtr<SvgG>(); }
 
 #ifndef USE_ROSEN_DRAWING
-SkPath SvgG::AsPath(const Size& viewPort) const
-{
-    SkPath path;
-    for (auto child : children_) {
-        const SkPath childPath = child->AsPath(viewPort);
-        Op(path, childPath, kUnion_SkPathOp, &path);
-    }
-    return path;
+SkPath SvgG::AsPath(const Size &viewPort) const {
+  SkPath path;
+  for (auto child : children_) {
+    const SkPath childPath = child->AsPath(viewPort);
+    Op(path, childPath, kUnion_SkPathOp, &path);
+  }
+  return path;
 }
 #else
-RSRecordingPath SvgG::AsPath(const Size& viewPort) const
-{
-    RSRecordingPath path;
-    for (const auto& child : children_) {
-        auto childPath = child->AsPath(viewPort);
-        path.Op(path, childPath, RSPathOp::UNION);
-    }
-    return path;
+RSRecordingPath SvgG::AsPath(const Size &viewPort) const {
+  RSRecordingPath path;
+  for (const auto &child : children_) {
+    auto childPath = child->AsPath(viewPort);
+    path.Op(path, childPath, RSPathOp::UNION);
+  }
+  return path;
 }
 #endif
 

@@ -21,41 +21,49 @@
 namespace OHOS::Ace::Framework {
 class JSCalendarPicker : public JSViewAbstract, public JSInteractableView {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
 
-    static void SetEdgeAlign(const JSCallbackInfo& info);
-    static void SetTextStyle(const JSCallbackInfo& info);
-    static void SetOnChange(const JSCallbackInfo& info);
-    static void SetBorder(const JSCallbackInfo& info);
-    static void JsPadding(const JSCallbackInfo& info);
+  static void SetEdgeAlign(const JSCallbackInfo &info);
+  static void SetTextStyle(const JSCallbackInfo &info);
+  static void SetOnChange(const JSCallbackInfo &info);
+  static void SetBorder(const JSCallbackInfo &info);
+  static void JsPadding(const JSCallbackInfo &info);
 
 private:
-    static void ParseTextStyle(const JSRef<JSObject>& paramObj, NG::PickerTextStyle& textStyle);
-    static void ParseSelectedDateObject(const JSCallbackInfo& info, const JSRef<JSObject>& selectedObject);
-    static PickerDate ParseDate(const JSRef<JSVal>& dateVal);
-    static void ParseCalendarPickerBorderColor(const JSRef<JSVal>& args);
-    static NG::PaddingProperty SetPaddings(const std::optional<CalcDimension>& top,
-        const std::optional<CalcDimension>& bottom, const std::optional<CalcDimension>& left,
-        const std::optional<CalcDimension>& right);
+  static void ParseTextStyle(const JSRef<JSObject> &paramObj,
+                             NG::PickerTextStyle &textStyle);
+  static void ParseSelectedDateObject(const JSCallbackInfo &info,
+                                      const JSRef<JSObject> &selectedObject);
+  static PickerDate ParseDate(const JSRef<JSVal> &dateVal);
+  static void ParseCalendarPickerBorderColor(const JSRef<JSVal> &args);
+  static NG::PaddingProperty
+  SetPaddings(const std::optional<CalcDimension> &top,
+              const std::optional<CalcDimension> &bottom,
+              const std::optional<CalcDimension> &left,
+              const std::optional<CalcDimension> &right);
 };
 
 class JSCalendarPickerDialog : JSAlertDialog {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Show(const JSCallbackInfo& info);
-    static void CalendarPickerDialogShow(const JSRef<JSObject>& paramObj,
-        const std::map<std::string, NG::DialogEvent>& dialogEvent,
-        const std::map<std::string, NG::DialogGestureEvent>& dialogCancelEvent,
-        const std::map<std::string, NG::DialogCancelEvent>& dialogLifeCycleEvent,
-        const std::vector<ButtonInfo>& buttonInfos);
+  static void JSBind(BindingTarget globalObj);
+  static void Show(const JSCallbackInfo &info);
+  static void CalendarPickerDialogShow(
+      const JSRef<JSObject> &paramObj,
+      const std::map<std::string, NG::DialogEvent> &dialogEvent,
+      const std::map<std::string, NG::DialogGestureEvent> &dialogCancelEvent,
+      const std::map<std::string, NG::DialogCancelEvent> &dialogLifeCycleEvent,
+      const std::vector<ButtonInfo> &buttonInfos);
 
 private:
-    static std::map<std::string, NG::DialogEvent> ChangeDialogEvent(const JSCallbackInfo& info);
-    static std::map<std::string, NG::DialogGestureEvent> DialogCancelEvent(const JSCallbackInfo& info);
-    static std::map<std::string, NG::DialogCancelEvent> LifeCycleDialogEvent(const JSCallbackInfo& info);
+  static std::map<std::string, NG::DialogEvent>
+  ChangeDialogEvent(const JSCallbackInfo &info);
+  static std::map<std::string, NG::DialogGestureEvent>
+  DialogCancelEvent(const JSCallbackInfo &info);
+  static std::map<std::string, NG::DialogCancelEvent>
+  LifeCycleDialogEvent(const JSCallbackInfo &info);
 
-    static PickerDate ParseDate(const JSRef<JSVal>& dateVal);
+  static PickerDate ParseDate(const JSRef<JSVal> &dateVal);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_CALENDAR_PICKER_H

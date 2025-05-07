@@ -20,14 +20,15 @@
 #include <string>
 
 namespace OHOS::Plugin::Request {
-using OnRequestCallback = void(*)(int64_t, const std::string &, const std::string &);
+using OnRequestCallback = void (*)(int64_t, const std::string &,
+                                   const std::string &);
 class ITaskAdp {
 public:
-    virtual ~ITaskAdp() = default;
-    virtual int32_t Start(int64_t taskId) = 0;
-    virtual int32_t Pause(int64_t taskId) = 0;
-    virtual int32_t Resume(int64_t taskId) = 0;
-    virtual int32_t Stop(int64_t taskId) = 0;
+  virtual ~ITaskAdp() = default;
+  virtual int32_t Start(int64_t taskId) = 0;
+  virtual int32_t Pause(int64_t taskId) = 0;
+  virtual int32_t Resume(int64_t taskId) = 0;
+  virtual int32_t Stop(int64_t taskId) = 0;
 };
 } // namespace OHOS::Plugin::Request
 #endif // PLUGINS_REQUEST_I_TASK_ADP_H

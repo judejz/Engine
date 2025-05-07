@@ -27,30 +27,33 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSScreenHDRCapability : public Parcelable {
 public:
-    RSScreenHDRCapability() = default;
-    RSScreenHDRCapability(float maxLum, float minLum, float maxAverageLum, const std::vector<ScreenHDRFormat>& formats);
-    ~RSScreenHDRCapability() noexcept = default;
+  RSScreenHDRCapability() = default;
+  RSScreenHDRCapability(float maxLum, float minLum, float maxAverageLum,
+                        const std::vector<ScreenHDRFormat> &formats);
+  ~RSScreenHDRCapability() noexcept = default;
 
-    bool Marshalling(Parcel &parcel) const override;
-    static RSScreenHDRCapability *Unmarshalling(Parcel &parcel);
+  bool Marshalling(Parcel &parcel) const override;
+  static RSScreenHDRCapability *Unmarshalling(Parcel &parcel);
 
-    float GetMaxLum() const;
-    float GetMinLum() const;
-    float GetMaxAverageLum() const;
-    const std::vector<ScreenHDRFormat>& GetHdrFormats() const;
+  float GetMaxLum() const;
+  float GetMinLum() const;
+  float GetMaxAverageLum() const;
+  const std::vector<ScreenHDRFormat> &GetHdrFormats() const;
 
-    void SetMaxLum(float maxLum);
-    void SetMinLum(float minLum);
-    void SetMaxAverageLum(float maxAverageLum);
-    void SetHdrFormats(const std::vector<ScreenHDRFormat>& formats);
+  void SetMaxLum(float maxLum);
+  void SetMinLum(float minLum);
+  void SetMaxAverageLum(float maxAverageLum);
+  void SetHdrFormats(const std::vector<ScreenHDRFormat> &formats);
 
 private:
-    bool WriteVector(const std::vector<ScreenHDRFormat>& formats, Parcel &parcel) const;
-    static bool ReadVector(std::vector<ScreenHDRFormat>& unmarFormats, Parcel &parcel);
-    float maxLum_ = 0.f;
-    float minLum_ = 0.f;
-    float maxAverageLum_ = 0.f;
-    std::vector<ScreenHDRFormat> hdrFormats_;
+  bool WriteVector(const std::vector<ScreenHDRFormat> &formats,
+                   Parcel &parcel) const;
+  static bool ReadVector(std::vector<ScreenHDRFormat> &unmarFormats,
+                         Parcel &parcel);
+  float maxLum_ = 0.f;
+  float minLum_ = 0.f;
+  float maxAverageLum_ = 0.f;
+  std::vector<ScreenHDRFormat> hdrFormats_;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -23,133 +23,118 @@ namespace OHOS::Rosen {
 std::mutex ImageCache::mutex_;
 std::map<uint64_t, Image> ImageCache::cache_;
 
-bool Image::IsValid() const
-{
-    return (!data.empty()) && (data.size() < maxSize);
+bool Image::IsValid() const {
+  return (!data.empty()) && (data.size() < maxSize);
 }
 
-void Image::Serialize(Archive& archive)
-{
-    archive.Serialize(data);
-    archive.Serialize(parcelSkipBytes);
-    archive.Serialize(dmaSize);
-    archive.Serialize(dmaWidth);
-    archive.Serialize(dmaHeight);
-    archive.Serialize(dmaStride);
-    archive.Serialize(dmaFormat);
-    archive.Serialize(dmaUsage);
+void Image::Serialize(Archive &archive) {
+  archive.Serialize(data);
+  archive.Serialize(parcelSkipBytes);
+  archive.Serialize(dmaSize);
+  archive.Serialize(dmaWidth);
+  archive.Serialize(dmaHeight);
+  archive.Serialize(dmaStride);
+  archive.Serialize(dmaFormat);
+  archive.Serialize(dmaUsage);
 }
 
 // ImageCache
-uint64_t ImageCache::New()
-{
-    static uint32_t id = 0u;
-    return Utils::ComposeNodeId(Utils::GetPid(), id++);
+uint64_t ImageCache::New() {
+  static uint32_t id = 0u;
+  return Utils::ComposeNodeId(Utils::GetPid(), id++);
 }
 
-bool ImageCache::Exists(uint64_t id)
-{
+bool ImageCache::Exists(uint64_t id) {
+  const std::lock_guard<std::mutex> guard(mutex_);
+  return (cache_.count(id) > 0);
+}
+
+bool ImageCache::Add(uint64_t id, Image &&image) {
+  if (image.IsValid() && !Exists(id)) {
     const std::lock_guard<std::mutex> guard(mutex_);
-    return (cache_.count(id) > 0);
+    cache_.insert({id, image});
+    return true;
+  }
+  return false;
 }
 
-bool ImageCache::Add(uint64_t id, Image&& image)
-{
-    if (image.IsValid() && !Exists(id)) {
-        const std::lock_guard<std::mutex> guard(mutex_);
-        cache_.insert({ id, image });
-        return true;
-    }
-    return false;
+Image *ImageCache::Get(uint64_t id) {
+  const std::lock_guard<std::mutex> guard(mutex_);
+  const auto item = cache_.find(id);
+  return (item != cache_.end()) ? &item->second : nullptr;
 }
 
-Image* ImageCache::Get(uint64_t id)
-{
-    const std::lock_guard<std::mutex> guard(mutex_);
-    const auto item = cache_.find(id);
-    return (item != cache_.end()) ? &item->second : nullptr;
+size_t ImageCache::Size() {
+  const std::lock_guard<std::mutex> guard(mutex_);
+  return cache_.size();
 }
 
-size_t ImageCache::Size()
-{
-    const std::lock_guard<std::mutex> guard(mutex_);
-    return cache_.size();
+void ImageCache::Reset() {
+  const std::lock_guard<std::mutex> guard(mutex_);
+  cache_.clear();
 }
 
-void ImageCache::Reset()
-{
-    const std::lock_guard<std::mutex> guard(mutex_);
-    cache_.clear();
-}
-
-void ImageCache::Serialize(Archive& archive)
-{
-    const std::lock_guard<std::mutex> guard(mutex_);
-    uint32_t count = cache_.size();
-    archive.Serialize(count);
-    for (auto& item : cache_) {
-        archive.Serialize(const_cast<uint64_t&>(item.first));
-        item.second.Serialize(archive);
-    }
+void ImageCache::Serialize(Archive &archive) {
+  const std::lock_guard<std::mutex> guard(mutex_);
+  uint32_t count = cache_.size();
+  archive.Serialize(count);
+  for (auto &item : cache_) {
+    archive.Serialize(const_cast<uint64_t &>(item.first));
+    item.second.Serialize(archive);
+  }
 }
 
 // temporary: code has to be moved to Serialize due to Archive's architecture
-void ImageCache::Deserialize(Archive& archive)
-{
-    Reset();
+void ImageCache::Deserialize(Archive &archive) {
+  Reset();
 
-    const std::lock_guard<std::mutex> guard(mutex_);
-    uint32_t count = 0u;
-    archive.Serialize(count);
-    for (uint32_t i = 0; i < count; i++) {
-        uint64_t id = 0u;
-        archive.Serialize(id);
+  const std::lock_guard<std::mutex> guard(mutex_);
+  uint32_t count = 0u;
+  archive.Serialize(count);
+  for (uint32_t i = 0; i < count; i++) {
+    uint64_t id = 0u;
+    archive.Serialize(id);
 
-        Image image {};
-        image.Serialize(archive);
-        cache_.insert({ id, image });
-    }
+    Image image{};
+    image.Serialize(archive);
+    cache_.insert({id, image});
+  }
 }
 
 // deprecated
-void ImageCache::Serialize(FILE* file)
-{
-    FileWriter archive(file);
-    Serialize(archive);
+void ImageCache::Serialize(FILE *file) {
+  FileWriter archive(file);
+  Serialize(archive);
 }
 
 // deprecated
-void ImageCache::Deserialize(FILE* file)
-{
-    FileReader archive(file);
-    Deserialize(archive);
+void ImageCache::Deserialize(FILE *file) {
+  FileReader archive(file);
+  Deserialize(archive);
 }
 
 // deprecated
-void ImageCache::Serialize(std::stringstream& stream)
-{
-    StringStreamWriter archive(stream);
-    Serialize(archive);
+void ImageCache::Serialize(std::stringstream &stream) {
+  StringStreamWriter archive(stream);
+  Serialize(archive);
 }
 
 // deprecated
-void ImageCache::Deserialize(std::stringstream& stream)
-{
-    StringStreamReader archive(stream);
-    Deserialize(archive);
+void ImageCache::Deserialize(std::stringstream &stream) {
+  StringStreamReader archive(stream);
+  Deserialize(archive);
 }
 
-std::string ImageCache::Dump()
-{
-    std::string out;
+std::string ImageCache::Dump() {
+  std::string out;
 
-    const std::lock_guard<std::mutex> guard(mutex_);
-    for (const auto& item : cache_) {
-        out += std::to_string(Utils::ExtractPid(item.first)) + ":" + std::to_string(Utils::ExtractNodeId(item.first)) +
-               " ";
-    }
+  const std::lock_guard<std::mutex> guard(mutex_);
+  for (const auto &item : cache_) {
+    out += std::to_string(Utils::ExtractPid(item.first)) + ":" +
+           std::to_string(Utils::ExtractNodeId(item.first)) + " ";
+  }
 
-    return out;
+  return out;
 }
 
 } // namespace OHOS::Rosen

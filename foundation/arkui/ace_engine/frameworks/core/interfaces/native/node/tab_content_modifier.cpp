@@ -21,48 +21,40 @@
 
 namespace OHOS::Ace::NG {
 
-void SetTabContentBuilder(ArkUINodeHandle node, ArkUI_Int32 methodId)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto builder = [methodId]() {
-        auto engine = EngineHelper::GetCurrentEngine();
-        CHECK_NULL_VOID(engine);
-        NativeEngine* nativeEngine = engine->GetNativeEngine();
-        ArkUIEventCallbackArg args[] = {};
-        auto dispatch = ViewModel::GetCallbackMethod();
-        CHECK_NULL_VOID(dispatch);
-        auto vmContext = reinterpret_cast<ArkUIVMContext>(nativeEngine);
-        CHECK_NULL_VOID(vmContext);
-        dispatch->CallInt(vmContext, methodId, 0, args);
-    };
-    TabContentModelNG::SetTabBarBuilder(frameNode, std::move(builder));
+void SetTabContentBuilder(ArkUINodeHandle node, ArkUI_Int32 methodId) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto builder = [methodId]() {
+    auto engine = EngineHelper::GetCurrentEngine();
+    CHECK_NULL_VOID(engine);
+    NativeEngine *nativeEngine = engine->GetNativeEngine();
+    ArkUIEventCallbackArg args[] = {};
+    auto dispatch = ViewModel::GetCallbackMethod();
+    CHECK_NULL_VOID(dispatch);
+    auto vmContext = reinterpret_cast<ArkUIVMContext>(nativeEngine);
+    CHECK_NULL_VOID(vmContext);
+    dispatch->CallInt(vmContext, methodId, 0, args);
+  };
+  TabContentModelNG::SetTabBarBuilder(frameNode, std::move(builder));
 }
 
-void SetTabContentLabel(ArkUINodeHandle node, ArkUI_CharPtr label)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    TabContentModelNG::SetTabBarLabel(frameNode, label);
+void SetTabContentLabel(ArkUINodeHandle node, ArkUI_CharPtr label) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  TabContentModelNG::SetTabBarLabel(frameNode, label);
 }
 
 namespace NodeModifier {
-const ArkUITabContentModifier* GetTabContentModifier()
-{
-    static const ArkUITabContentModifier modifier = {
-        SetTabContentBuilder,
-        SetTabContentLabel
-    };
-    return &modifier;
+const ArkUITabContentModifier *GetTabContentModifier() {
+  static const ArkUITabContentModifier modifier = {SetTabContentBuilder,
+                                                   SetTabContentLabel};
+  return &modifier;
 }
 
-const CJUITabContentModifier* GetCJUITabContentModifier()
-{
-    static const CJUITabContentModifier modifier = {
-        SetTabContentBuilder,
-        SetTabContentLabel
-    };
-    return &modifier;
+const CJUITabContentModifier *GetCJUITabContentModifier() {
+  static const CJUITabContentModifier modifier = {SetTabContentBuilder,
+                                                  SetTabContentLabel};
+  return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

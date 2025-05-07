@@ -23,27 +23,27 @@
 using namespace OHOS::Ace;
 
 extern "C" {
-void FfiOHOSAceFrameworkContextMenuClose()
-{
+void FfiOHOSAceFrameworkContextMenuClose() {
 #if defined(MULTIPLE_WINDOW_SUPPORTED)
-    SubwindowManager::GetInstance()->HideMenuNG();
+  SubwindowManager::GetInstance()->HideMenuNG();
 #endif
-    // Close context menu.
-    auto container = Container::CurrentSafely();
-    if (!container) {
-        return;
-    }
-    auto context = AceType::DynamicCast<PipelineContext>(container->GetPipelineContext());
-    auto executor = container->GetTaskExecutor();
-    if (!executor) {
-        return;
-    }
-    executor->PostTask(
-        [context]() {
-            if (context) {
-                context->CloseContextMenu();
-            }
-        },
-        TaskExecutor::TaskType::UI, "FfiOHOSAceFrameworkContextMenuClose");
+  // Close context menu.
+  auto container = Container::CurrentSafely();
+  if (!container) {
+    return;
+  }
+  auto context =
+      AceType::DynamicCast<PipelineContext>(container->GetPipelineContext());
+  auto executor = container->GetTaskExecutor();
+  if (!executor) {
+    return;
+  }
+  executor->PostTask(
+      [context]() {
+        if (context) {
+          context->CloseContextMenu();
+        }
+      },
+      TaskExecutor::TaskType::UI, "FfiOHOSAceFrameworkContextMenuClose");
 }
 }

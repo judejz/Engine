@@ -26,10 +26,10 @@ namespace Rosen {
 
 class RSDividedUICaptureTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSDividedUICaptureTest::SetUpTestCase() {}
@@ -43,55 +43,54 @@ void RSDividedUICaptureTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSDividedUICaptureTest, TakeLocalCapture, TestSize.Level1)
-{
-    RSDividedUICapture rsDividedUICapture(1, 1.0, 1.0);
-    auto pixelmap = rsDividedUICapture.TakeLocalCapture();
-    EXPECT_EQ(nullptr, pixelmap);
+HWTEST_F(RSDividedUICaptureTest, TakeLocalCapture, TestSize.Level1) {
+  RSDividedUICapture rsDividedUICapture(1, 1.0, 1.0);
+  auto pixelmap = rsDividedUICapture.TakeLocalCapture();
+  EXPECT_EQ(nullptr, pixelmap);
 
-    rsDividedUICapture.scaleX_ = 0.f;
-    pixelmap = rsDividedUICapture.TakeLocalCapture();
-    EXPECT_EQ(nullptr, pixelmap);
+  rsDividedUICapture.scaleX_ = 0.f;
+  pixelmap = rsDividedUICapture.TakeLocalCapture();
+  EXPECT_EQ(nullptr, pixelmap);
 
-    rsDividedUICapture.scaleY_ = 0.f;
-    pixelmap = rsDividedUICapture.TakeLocalCapture();
-    EXPECT_EQ(nullptr, pixelmap);
+  rsDividedUICapture.scaleY_ = 0.f;
+  pixelmap = rsDividedUICapture.TakeLocalCapture();
+  EXPECT_EQ(nullptr, pixelmap);
 
-    rsDividedUICapture.scaleY_ = -1.f;
-    pixelmap = rsDividedUICapture.TakeLocalCapture();
-    EXPECT_EQ(nullptr, pixelmap);
+  rsDividedUICapture.scaleY_ = -1.f;
+  pixelmap = rsDividedUICapture.TakeLocalCapture();
+  EXPECT_EQ(nullptr, pixelmap);
 
-    rsDividedUICapture.scaleX_ = -1.f;
-    pixelmap = rsDividedUICapture.TakeLocalCapture();
-    EXPECT_EQ(nullptr, pixelmap);
+  rsDividedUICapture.scaleX_ = -1.f;
+  pixelmap = rsDividedUICapture.TakeLocalCapture();
+  EXPECT_EQ(nullptr, pixelmap);
 
-    rsDividedUICapture.scaleY_ = 0.f;
-    pixelmap = rsDividedUICapture.TakeLocalCapture();
-    EXPECT_EQ(nullptr, pixelmap);
+  rsDividedUICapture.scaleY_ = 0.f;
+  pixelmap = rsDividedUICapture.TakeLocalCapture();
+  EXPECT_EQ(nullptr, pixelmap);
 
-    rsDividedUICapture.scaleX_ = 1.f;
-    pixelmap = rsDividedUICapture.TakeLocalCapture();
-    EXPECT_EQ(nullptr, pixelmap);
+  rsDividedUICapture.scaleX_ = 1.f;
+  pixelmap = rsDividedUICapture.TakeLocalCapture();
+  EXPECT_EQ(nullptr, pixelmap);
 
-    rsDividedUICapture.scaleY_ = -1.f;
-    pixelmap = rsDividedUICapture.TakeLocalCapture();
-    EXPECT_EQ(nullptr, pixelmap);
+  rsDividedUICapture.scaleY_ = -1.f;
+  pixelmap = rsDividedUICapture.TakeLocalCapture();
+  EXPECT_EQ(nullptr, pixelmap);
 
-    rsDividedUICapture.scaleX_ = -1.f;
-    pixelmap = rsDividedUICapture.TakeLocalCapture();
-    EXPECT_EQ(nullptr, pixelmap);
+  rsDividedUICapture.scaleX_ = -1.f;
+  pixelmap = rsDividedUICapture.TakeLocalCapture();
+  EXPECT_EQ(nullptr, pixelmap);
 
-    rsDividedUICapture.scaleY_ = 1.f;
-    pixelmap = rsDividedUICapture.TakeLocalCapture();
-    EXPECT_EQ(nullptr, pixelmap);
+  rsDividedUICapture.scaleY_ = 1.f;
+  pixelmap = rsDividedUICapture.TakeLocalCapture();
+  EXPECT_EQ(nullptr, pixelmap);
 
-    rsDividedUICapture.scaleX_ = 1.f;
-    pixelmap = rsDividedUICapture.TakeLocalCapture();
-    EXPECT_EQ(nullptr, pixelmap);
+  rsDividedUICapture.scaleX_ = 1.f;
+  pixelmap = rsDividedUICapture.TakeLocalCapture();
+  EXPECT_EQ(nullptr, pixelmap);
 
-    rsDividedUICapture.nodeId_ = 0;
-    pixelmap = rsDividedUICapture.TakeLocalCapture();
-    EXPECT_EQ(nullptr, pixelmap);
+  rsDividedUICapture.nodeId_ = 0;
+  pixelmap = rsDividedUICapture.TakeLocalCapture();
+  EXPECT_EQ(nullptr, pixelmap);
 }
 
 /**
@@ -100,13 +99,12 @@ HWTEST_F(RSDividedUICaptureTest, TakeLocalCapture, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSDividedUICaptureTest, CreatePixelMapByNode, TestSize.Level1)
-{
-    RSDividedUICapture rsDividedUICapture(1, 1.0, 1.0);
-    NodeId id = 1;
-    auto node = std::make_shared<RSRenderNode>(id);
-    auto pixelmap = rsDividedUICapture.CreatePixelMapByNode(node);
-    EXPECT_EQ(pixelmap, nullptr);
+HWTEST_F(RSDividedUICaptureTest, CreatePixelMapByNode, TestSize.Level1) {
+  RSDividedUICapture rsDividedUICapture(1, 1.0, 1.0);
+  NodeId id = 1;
+  auto node = std::make_shared<RSRenderNode>(id);
+  auto pixelmap = rsDividedUICapture.CreatePixelMapByNode(node);
+  EXPECT_EQ(pixelmap, nullptr);
 }
 
 /**
@@ -115,16 +113,15 @@ HWTEST_F(RSDividedUICaptureTest, CreatePixelMapByNode, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSDividedUICaptureTest, CreateSurface, TestSize.Level1)
-{
-    RSDividedUICapture rsDividedUICapture(1, 1.0, 1.0);
-    std::shared_ptr<Media::PixelMap> pixelmap = nullptr;
-    auto surface = rsDividedUICapture.CreateSurface(pixelmap);
-    EXPECT_EQ(surface, nullptr);
+HWTEST_F(RSDividedUICaptureTest, CreateSurface, TestSize.Level1) {
+  RSDividedUICapture rsDividedUICapture(1, 1.0, 1.0);
+  std::shared_ptr<Media::PixelMap> pixelmap = nullptr;
+  auto surface = rsDividedUICapture.CreateSurface(pixelmap);
+  EXPECT_EQ(surface, nullptr);
 
-    pixelmap = std::make_shared<Media::PixelMap>();
-    surface = rsDividedUICapture.CreateSurface(pixelmap);
-    EXPECT_EQ(surface, nullptr);
+  pixelmap = std::make_shared<Media::PixelMap>();
+  surface = rsDividedUICapture.CreateSurface(pixelmap);
+  EXPECT_EQ(surface, nullptr);
 }
 
 /**
@@ -133,18 +130,18 @@ HWTEST_F(RSDividedUICaptureTest, CreateSurface, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSDividedUICaptureTest, SetCanvas, TestSize.Level1)
-{
-    RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(1, 1.0, 1.0);
-    std::shared_ptr<ExtendRecordingCanvas> canvas;
-    rsDividedUICaptureVisitor.SetCanvas(canvas);
-    EXPECT_TRUE(true);
+HWTEST_F(RSDividedUICaptureTest, SetCanvas, TestSize.Level1) {
+  RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(
+      1, 1.0, 1.0);
+  std::shared_ptr<ExtendRecordingCanvas> canvas;
+  rsDividedUICaptureVisitor.SetCanvas(canvas);
+  EXPECT_TRUE(true);
 
-    int width = 1;
-    int weight = 1;
-    canvas = std::make_shared<ExtendRecordingCanvas>(width, weight);
-    rsDividedUICaptureVisitor.SetCanvas(canvas);
-    EXPECT_TRUE(true);
+  int width = 1;
+  int weight = 1;
+  canvas = std::make_shared<ExtendRecordingCanvas>(width, weight);
+  rsDividedUICaptureVisitor.SetCanvas(canvas);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -153,17 +150,17 @@ HWTEST_F(RSDividedUICaptureTest, SetCanvas, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSDividedUICaptureTest, SetPaintFilterCanvas, TestSize.Level1)
-{
-    RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(1, 1.0, 1.0);
-    std::shared_ptr<RSPaintFilterCanvas> filterCanvas;
-    Drawing::Canvas canvas;
-    rsDividedUICaptureVisitor.SetPaintFilterCanvas(filterCanvas);
-    EXPECT_TRUE(true);
+HWTEST_F(RSDividedUICaptureTest, SetPaintFilterCanvas, TestSize.Level1) {
+  RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(
+      1, 1.0, 1.0);
+  std::shared_ptr<RSPaintFilterCanvas> filterCanvas;
+  Drawing::Canvas canvas;
+  rsDividedUICaptureVisitor.SetPaintFilterCanvas(filterCanvas);
+  EXPECT_TRUE(true);
 
-    filterCanvas = std::make_shared<RSPaintFilterCanvas>(&canvas);
-    rsDividedUICaptureVisitor.SetPaintFilterCanvas(filterCanvas);
-    EXPECT_TRUE(true);
+  filterCanvas = std::make_shared<RSPaintFilterCanvas>(&canvas);
+  rsDividedUICaptureVisitor.SetPaintFilterCanvas(filterCanvas);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -172,22 +169,23 @@ HWTEST_F(RSDividedUICaptureTest, SetPaintFilterCanvas, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSDividedUICaptureTest, PostTaskToRTRecord, TestSize.Level1)
-{
-    RSDividedUICapture rsDividedUICapture(1, 1.0, 1.0);
-    int width = 1;
-    int weight = 1;
-    auto canvas = std::make_shared<ExtendRecordingCanvas>(width, weight);
-    NodeId id = 1;
-    auto node = std::make_shared<RSRenderNode>(id);
-    auto visitor = std::make_shared<RSDividedUICapture::RSDividedUICaptureVisitor>(1, 1.0, 1.0);
-    node->isOnTheTree_ = false;
-    rsDividedUICapture.PostTaskToRTRecord(canvas, node, visitor);
-    EXPECT_TRUE(!node->isOnTheTree_);
+HWTEST_F(RSDividedUICaptureTest, PostTaskToRTRecord, TestSize.Level1) {
+  RSDividedUICapture rsDividedUICapture(1, 1.0, 1.0);
+  int width = 1;
+  int weight = 1;
+  auto canvas = std::make_shared<ExtendRecordingCanvas>(width, weight);
+  NodeId id = 1;
+  auto node = std::make_shared<RSRenderNode>(id);
+  auto visitor =
+      std::make_shared<RSDividedUICapture::RSDividedUICaptureVisitor>(1, 1.0,
+                                                                      1.0);
+  node->isOnTheTree_ = false;
+  rsDividedUICapture.PostTaskToRTRecord(canvas, node, visitor);
+  EXPECT_TRUE(!node->isOnTheTree_);
 
-    node->isOnTheTree_ = true;
-    rsDividedUICapture.PostTaskToRTRecord(canvas, node, visitor);
-    EXPECT_TRUE(node->isOnTheTree_);
+  node->isOnTheTree_ = true;
+  rsDividedUICapture.PostTaskToRTRecord(canvas, node, visitor);
+  EXPECT_TRUE(node->isOnTheTree_);
 }
 
 /**
@@ -196,12 +194,12 @@ HWTEST_F(RSDividedUICaptureTest, PostTaskToRTRecord, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSDividedUICaptureTest, ProcessChildren, TestSize.Level1)
-{
-    RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(1, 1.0, 1.0);
-    RSRenderNode node(1);
-    rsDividedUICaptureVisitor.ProcessChildren(node);
-    EXPECT_TRUE(true);
+HWTEST_F(RSDividedUICaptureTest, ProcessChildren, TestSize.Level1) {
+  RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(
+      1, 1.0, 1.0);
+  RSRenderNode node(1);
+  rsDividedUICaptureVisitor.ProcessChildren(node);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -210,23 +208,24 @@ HWTEST_F(RSDividedUICaptureTest, ProcessChildren, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSDividedUICaptureTest, ProcessRootRenderNode, TestSize.Level1)
-{
-    RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(1, 1.0, 1.0);
-    RSRootRenderNode node(1);
-    node.shouldPaint_ = true;
-    rsDividedUICaptureVisitor.canvas_ = nullptr;
-    rsDividedUICaptureVisitor.ProcessRootRenderNode(node);
-    EXPECT_TRUE(rsDividedUICaptureVisitor.canvas_ == nullptr);
+HWTEST_F(RSDividedUICaptureTest, ProcessRootRenderNode, TestSize.Level1) {
+  RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(
+      1, 1.0, 1.0);
+  RSRootRenderNode node(1);
+  node.shouldPaint_ = true;
+  rsDividedUICaptureVisitor.canvas_ = nullptr;
+  rsDividedUICaptureVisitor.ProcessRootRenderNode(node);
+  EXPECT_TRUE(rsDividedUICaptureVisitor.canvas_ == nullptr);
 
-    Drawing::Canvas canvas;
-    rsDividedUICaptureVisitor.canvas_ = std::make_shared<RSPaintFilterCanvas>(&canvas);
-    rsDividedUICaptureVisitor.ProcessRootRenderNode(node);
-    EXPECT_TRUE(rsDividedUICaptureVisitor.canvas_ != nullptr);
+  Drawing::Canvas canvas;
+  rsDividedUICaptureVisitor.canvas_ =
+      std::make_shared<RSPaintFilterCanvas>(&canvas);
+  rsDividedUICaptureVisitor.ProcessRootRenderNode(node);
+  EXPECT_TRUE(rsDividedUICaptureVisitor.canvas_ != nullptr);
 
-    node.shouldPaint_ = false;
-    rsDividedUICaptureVisitor.ProcessRootRenderNode(node);
-    EXPECT_TRUE(!node.shouldPaint_);
+  node.shouldPaint_ = false;
+  rsDividedUICaptureVisitor.ProcessRootRenderNode(node);
+  EXPECT_TRUE(!node.shouldPaint_);
 }
 
 /**
@@ -235,27 +234,28 @@ HWTEST_F(RSDividedUICaptureTest, ProcessRootRenderNode, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSDividedUICaptureTest, ProcessCanvasRenderNode, TestSize.Level1)
-{
-    RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(1, 1.0, 1.0);
-    RSCanvasRenderNode node(1);
-    node.shouldPaint_ = true;
-    rsDividedUICaptureVisitor.canvas_ = nullptr;
-    rsDividedUICaptureVisitor.ProcessCanvasRenderNode(node);
-    EXPECT_TRUE(rsDividedUICaptureVisitor.canvas_ == nullptr);
+HWTEST_F(RSDividedUICaptureTest, ProcessCanvasRenderNode, TestSize.Level1) {
+  RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(
+      1, 1.0, 1.0);
+  RSCanvasRenderNode node(1);
+  node.shouldPaint_ = true;
+  rsDividedUICaptureVisitor.canvas_ = nullptr;
+  rsDividedUICaptureVisitor.ProcessCanvasRenderNode(node);
+  EXPECT_TRUE(rsDividedUICaptureVisitor.canvas_ == nullptr);
 
-    Drawing::Canvas canvas;
-    rsDividedUICaptureVisitor.canvas_ = std::make_shared<RSPaintFilterCanvas>(&canvas);
-    rsDividedUICaptureVisitor.ProcessCanvasRenderNode(node);
-    EXPECT_TRUE(rsDividedUICaptureVisitor.canvas_ != nullptr);
+  Drawing::Canvas canvas;
+  rsDividedUICaptureVisitor.canvas_ =
+      std::make_shared<RSPaintFilterCanvas>(&canvas);
+  rsDividedUICaptureVisitor.ProcessCanvasRenderNode(node);
+  EXPECT_TRUE(rsDividedUICaptureVisitor.canvas_ != nullptr);
 
-    rsDividedUICaptureVisitor.nodeId_ = 0;
-    rsDividedUICaptureVisitor.ProcessCanvasRenderNode(node);
-    EXPECT_TRUE(!rsDividedUICaptureVisitor.nodeId_);
+  rsDividedUICaptureVisitor.nodeId_ = 0;
+  rsDividedUICaptureVisitor.ProcessCanvasRenderNode(node);
+  EXPECT_TRUE(!rsDividedUICaptureVisitor.nodeId_);
 
-    node.shouldPaint_ = false;
-    rsDividedUICaptureVisitor.ProcessCanvasRenderNode(node);
-    EXPECT_TRUE(!node.shouldPaint_);
+  node.shouldPaint_ = false;
+  rsDividedUICaptureVisitor.ProcessCanvasRenderNode(node);
+  EXPECT_TRUE(!node.shouldPaint_);
 }
 
 /**
@@ -264,23 +264,24 @@ HWTEST_F(RSDividedUICaptureTest, ProcessCanvasRenderNode, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSDividedUICaptureTest, ProcessEffectRenderNode, TestSize.Level1)
-{
-    RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(1, 1.0, 1.0);
-    RSEffectRenderNode node(1);
-    node.shouldPaint_ = true;
-    rsDividedUICaptureVisitor.canvas_ = nullptr;
-    rsDividedUICaptureVisitor.ProcessEffectRenderNode(node);
-    EXPECT_TRUE(rsDividedUICaptureVisitor.canvas_ == nullptr);
+HWTEST_F(RSDividedUICaptureTest, ProcessEffectRenderNode, TestSize.Level1) {
+  RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(
+      1, 1.0, 1.0);
+  RSEffectRenderNode node(1);
+  node.shouldPaint_ = true;
+  rsDividedUICaptureVisitor.canvas_ = nullptr;
+  rsDividedUICaptureVisitor.ProcessEffectRenderNode(node);
+  EXPECT_TRUE(rsDividedUICaptureVisitor.canvas_ == nullptr);
 
-    Drawing::Canvas canvas;
-    rsDividedUICaptureVisitor.canvas_ = std::make_shared<RSPaintFilterCanvas>(&canvas);
-    rsDividedUICaptureVisitor.ProcessEffectRenderNode(node);
-    EXPECT_TRUE(rsDividedUICaptureVisitor.canvas_ != nullptr);
+  Drawing::Canvas canvas;
+  rsDividedUICaptureVisitor.canvas_ =
+      std::make_shared<RSPaintFilterCanvas>(&canvas);
+  rsDividedUICaptureVisitor.ProcessEffectRenderNode(node);
+  EXPECT_TRUE(rsDividedUICaptureVisitor.canvas_ != nullptr);
 
-    node.shouldPaint_ = false;
-    rsDividedUICaptureVisitor.ProcessEffectRenderNode(node);
-    EXPECT_TRUE(!node.shouldPaint_);
+  node.shouldPaint_ = false;
+  rsDividedUICaptureVisitor.ProcessEffectRenderNode(node);
+  EXPECT_TRUE(!node.shouldPaint_);
 }
 
 /**
@@ -289,22 +290,23 @@ HWTEST_F(RSDividedUICaptureTest, ProcessEffectRenderNode, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSDividedUICaptureTest, ProcessSurfaceRenderNode, TestSize.Level1)
-{
-    RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(1, 1.0, 1.0);
-    RSSurfaceRenderNode node(1);
-    rsDividedUICaptureVisitor.canvas_ = nullptr;
-    rsDividedUICaptureVisitor.ProcessSurfaceRenderNode(node);
-    EXPECT_TRUE(rsDividedUICaptureVisitor.canvas_ == nullptr);
+HWTEST_F(RSDividedUICaptureTest, ProcessSurfaceRenderNode, TestSize.Level1) {
+  RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(
+      1, 1.0, 1.0);
+  RSSurfaceRenderNode node(1);
+  rsDividedUICaptureVisitor.canvas_ = nullptr;
+  rsDividedUICaptureVisitor.ProcessSurfaceRenderNode(node);
+  EXPECT_TRUE(rsDividedUICaptureVisitor.canvas_ == nullptr);
 
-    Drawing::Canvas canvas;
-    rsDividedUICaptureVisitor.canvas_ = std::make_shared<RSPaintFilterCanvas>(&canvas);
-    rsDividedUICaptureVisitor.ProcessSurfaceRenderNode(node);
-    EXPECT_TRUE(rsDividedUICaptureVisitor.canvas_ != nullptr);
+  Drawing::Canvas canvas;
+  rsDividedUICaptureVisitor.canvas_ =
+      std::make_shared<RSPaintFilterCanvas>(&canvas);
+  rsDividedUICaptureVisitor.ProcessSurfaceRenderNode(node);
+  EXPECT_TRUE(rsDividedUICaptureVisitor.canvas_ != nullptr);
 
-    node.renderContent_->GetMutableRenderProperties().visible_ = false;
-    rsDividedUICaptureVisitor.ProcessSurfaceRenderNode(node);
-    EXPECT_TRUE(rsDividedUICaptureVisitor.canvas_ != nullptr);
+  node.renderContent_->GetMutableRenderProperties().visible_ = false;
+  rsDividedUICaptureVisitor.ProcessSurfaceRenderNode(node);
+  EXPECT_TRUE(rsDividedUICaptureVisitor.canvas_ != nullptr);
 }
 
 /**
@@ -313,12 +315,12 @@ HWTEST_F(RSDividedUICaptureTest, ProcessSurfaceRenderNode, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSDividedUICaptureTest, PrepareChildren, TestSize.Level1)
-{
-    RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(1, 1.0, 1.0);
-    RSRenderNode node(1);
-    rsDividedUICaptureVisitor.PrepareChildren(node);
-    EXPECT_TRUE(true);
+HWTEST_F(RSDividedUICaptureTest, PrepareChildren, TestSize.Level1) {
+  RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(
+      1, 1.0, 1.0);
+  RSRenderNode node(1);
+  rsDividedUICaptureVisitor.PrepareChildren(node);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -327,12 +329,12 @@ HWTEST_F(RSDividedUICaptureTest, PrepareChildren, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSDividedUICaptureTest, PrepareCanvasRenderNode, TestSize.Level1)
-{
-    RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(1, 1.0, 1.0);
-    RSCanvasRenderNode node(1);
-    rsDividedUICaptureVisitor.PrepareCanvasRenderNode(node);
-    EXPECT_TRUE(true);
+HWTEST_F(RSDividedUICaptureTest, PrepareCanvasRenderNode, TestSize.Level1) {
+  RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(
+      1, 1.0, 1.0);
+  RSCanvasRenderNode node(1);
+  rsDividedUICaptureVisitor.PrepareCanvasRenderNode(node);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -341,12 +343,12 @@ HWTEST_F(RSDividedUICaptureTest, PrepareCanvasRenderNode, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSDividedUICaptureTest, PrepareSurfaceRenderNode, TestSize.Level1)
-{
-    RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(1, 1.0, 1.0);
-    RSSurfaceRenderNode node(1);
-    rsDividedUICaptureVisitor.PrepareSurfaceRenderNode(node);
-    EXPECT_TRUE(true);
+HWTEST_F(RSDividedUICaptureTest, PrepareSurfaceRenderNode, TestSize.Level1) {
+  RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(
+      1, 1.0, 1.0);
+  RSSurfaceRenderNode node(1);
+  rsDividedUICaptureVisitor.PrepareSurfaceRenderNode(node);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -355,12 +357,12 @@ HWTEST_F(RSDividedUICaptureTest, PrepareSurfaceRenderNode, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSDividedUICaptureTest, PrepareRootRenderNode, TestSize.Level1)
-{
-    RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(1, 1.0, 1.0);
-    RSRootRenderNode node(1);
-    rsDividedUICaptureVisitor.PrepareRootRenderNode(node);
-    EXPECT_TRUE(true);
+HWTEST_F(RSDividedUICaptureTest, PrepareRootRenderNode, TestSize.Level1) {
+  RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(
+      1, 1.0, 1.0);
+  RSRootRenderNode node(1);
+  rsDividedUICaptureVisitor.PrepareRootRenderNode(node);
+  EXPECT_TRUE(true);
 }
 
 /**
@@ -369,12 +371,12 @@ HWTEST_F(RSDividedUICaptureTest, PrepareRootRenderNode, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSDividedUICaptureTest, PrepareEffectRenderNode, TestSize.Level1)
-{
-    RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(1, 1.0, 1.0);
-    RSEffectRenderNode node(1);
-    rsDividedUICaptureVisitor.PrepareEffectRenderNode(node);
-    EXPECT_TRUE(true);
+HWTEST_F(RSDividedUICaptureTest, PrepareEffectRenderNode, TestSize.Level1) {
+  RSDividedUICapture::RSDividedUICaptureVisitor rsDividedUICaptureVisitor(
+      1, 1.0, 1.0);
+  RSEffectRenderNode node(1);
+  rsDividedUICaptureVisitor.PrepareEffectRenderNode(node);
+  EXPECT_TRUE(true);
 }
 } // namespace Rosen
 } // namespace OHOS

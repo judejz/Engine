@@ -22,15 +22,18 @@
 #include "core/components_ng/base/view_stack_processor.h"
 
 namespace OHOS::Ace::NG {
-RefPtr<ControlPartsStackNode> ControlPartsStackNode::GetOrCreateControlPartsStackNode(
-    const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
-{
-    auto frameNode = GetFrameNode(tag, nodeId);
-    CHECK_NULL_RETURN(!frameNode, AceType::DynamicCast<ControlPartsStackNode>(frameNode));
-    auto pattern = patternCreator ? patternCreator() : MakeRefPtr<Pattern>();
-    auto controlPartsStackNode = AceType::MakeRefPtr<ControlPartsStackNode>(tag, nodeId, pattern);
-    controlPartsStackNode->InitializePatternAndContext();
-    ElementRegister::GetInstance()->AddUINode(controlPartsStackNode);
-    return controlPartsStackNode;
+RefPtr<ControlPartsStackNode>
+ControlPartsStackNode::GetOrCreateControlPartsStackNode(
+    const std::string &tag, int32_t nodeId,
+    const std::function<RefPtr<Pattern>(void)> &patternCreator) {
+  auto frameNode = GetFrameNode(tag, nodeId);
+  CHECK_NULL_RETURN(!frameNode,
+                    AceType::DynamicCast<ControlPartsStackNode>(frameNode));
+  auto pattern = patternCreator ? patternCreator() : MakeRefPtr<Pattern>();
+  auto controlPartsStackNode =
+      AceType::MakeRefPtr<ControlPartsStackNode>(tag, nodeId, pattern);
+  controlPartsStackNode->InitializePatternAndContext();
+  ElementRegister::GetInstance()->AddUINode(controlPartsStackNode);
+  return controlPartsStackNode;
 }
 } // namespace OHOS::Ace::NG

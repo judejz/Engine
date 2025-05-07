@@ -22,23 +22,24 @@ namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT GridContainerModelImpl : public GridContainerModel {
 public:
-    void Create(const RefPtr<GridContainerInfo>& containerInfo) override;
+  void Create(const RefPtr<GridContainerInfo> &containerInfo) override;
 
-    void Pop() override;
+  void Pop() override;
 
-    static RefPtr<GridContainerInfo> GetContainer()
-    {
-        return gridContainerStack_.empty() ? nullptr : gridContainerStack_.back();
-    }
+  static RefPtr<GridContainerInfo> GetContainer() {
+    return gridContainerStack_.empty() ? nullptr : gridContainerStack_.back();
+  }
 
 private:
-    /*
-     * GridContainer layout info is stored in box component in non-declarative_fronted bridge instead of
-     * creating a new component.
-     * Using thread_local stack is a compromise for compatibility, as child node cannot get info from its ancestors.
-     * In NG framework, layout info is stored in a frameNode and this stack is obsoleted.
-     */
-    static thread_local std::vector<RefPtr<GridContainerInfo>> gridContainerStack_;
+  /*
+   * GridContainer layout info is stored in box component in
+   * non-declarative_fronted bridge instead of creating a new component. Using
+   * thread_local stack is a compromise for compatibility, as child node cannot
+   * get info from its ancestors. In NG framework, layout info is stored in a
+   * frameNode and this stack is obsoleted.
+   */
+  static thread_local std::vector<RefPtr<GridContainerInfo>>
+      gridContainerStack_;
 };
 
 } // namespace OHOS::Ace::Framework

@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
-#include "platform/ohos/rs_jank_stats.h"
-#include "hisysevent.h"
 #include "common/rs_common_def.h"
+#include "hisysevent.h"
+#include "platform/ohos/rs_jank_stats.h"
+#include <gtest/gtest.h>
 
 #include <algorithm>
 #include <chrono>
@@ -33,10 +33,10 @@ const int64_t ASSERTION_MIN = 99;
 const int64_t ASSERTION_MAX = 2988;
 class RSJankStatsTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSJankStatsTest::SetUpTestCase() {}
@@ -44,16 +44,18 @@ void RSJankStatsTest::TearDownTestCase() {}
 void RSJankStatsTest::SetUp() {}
 void RSJankStatsTest::TearDown() {}
 
-void SetRSJankStatsTest(std::shared_ptr<RSJankStats> rsJankStats, int64_t rtEndTimeSteady,
-    uint32_t dynamicRefreshRate = 0, bool skipJankStats = false)
-{
-    // dynamicRefreshRate is retained for future algorithm adjustment, keep it unused currently
-    rsJankStats->isNeedReportJankStats_ = false;
-    rsJankStats->rtEndTimeSteady_ = rtEndTimeSteady;
-    rsJankStats->SetRSJankStats(skipJankStats, dynamicRefreshRate);
-    if (ASSERTION_MIN < rtEndTimeSteady && rtEndTimeSteady < ASSERTION_MAX) {
-        EXPECT_TRUE(rsJankStats->isNeedReportJankStats_);
-    }
+void SetRSJankStatsTest(std::shared_ptr<RSJankStats> rsJankStats,
+                        int64_t rtEndTimeSteady,
+                        uint32_t dynamicRefreshRate = 0,
+                        bool skipJankStats = false) {
+  // dynamicRefreshRate is retained for future algorithm adjustment, keep it
+  // unused currently
+  rsJankStats->isNeedReportJankStats_ = false;
+  rsJankStats->rtEndTimeSteady_ = rtEndTimeSteady;
+  rsJankStats->SetRSJankStats(skipJankStats, dynamicRefreshRate);
+  if (ASSERTION_MIN < rtEndTimeSteady && rtEndTimeSteady < ASSERTION_MAX) {
+    EXPECT_TRUE(rsJankStats->isNeedReportJankStats_);
+  }
 }
 
 /**
@@ -62,15 +64,15 @@ void SetRSJankStatsTest(std::shared_ptr<RSJankStats> rsJankStats, int64_t rtEndT
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSJankStatsTest, SetEndTimeTest, TestSize.Level1)
-{
-    auto& rsJankStats = RSJankStats::GetInstance();
-    rsJankStats.SetEndTime(false);
-    rsJankStats.SetStartTime();
-    rsJankStats.SetOnVsyncStartTime(TIMESTAMP_INITIAL, TIMESTAMP_INITIAL, TIMESTAMP_INITIAL_FLOAT);
-    pid_t appPid = 1;
-    rsJankStats.SetAppFirstFrame(appPid);
-    rsJankStats.SetEndTime(true);
+HWTEST_F(RSJankStatsTest, SetEndTimeTest, TestSize.Level1) {
+  auto &rsJankStats = RSJankStats::GetInstance();
+  rsJankStats.SetEndTime(false);
+  rsJankStats.SetStartTime();
+  rsJankStats.SetOnVsyncStartTime(TIMESTAMP_INITIAL, TIMESTAMP_INITIAL,
+                                  TIMESTAMP_INITIAL_FLOAT);
+  pid_t appPid = 1;
+  rsJankStats.SetAppFirstFrame(appPid);
+  rsJankStats.SetEndTime(true);
 }
 
 /**
@@ -79,20 +81,20 @@ HWTEST_F(RSJankStatsTest, SetEndTimeTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSJankStatsTest, HandleDirectCompositionTest, TestSize.Level1)
-{
-    auto& rsJankStats = RSJankStats::GetInstance();
-    rsJankStats.SetStartTime();
-    rsJankStats.SetEndTime(true);
-    rsJankStats.SetOnVsyncStartTime(TIMESTAMP_INITIAL, TIMESTAMP_INITIAL, TIMESTAMP_INITIAL_FLOAT);
-    rsJankStats.SetEndTime(false);
-    rsJankStats.SetStartTime();
-    JankDurationParams rsParams;
-    rsParams.timeStart_ = rsJankStats.GetCurrentSystimeMs();
-    rsParams.timeStartSteady_ = rsJankStats.GetCurrentSteadyTimeMs();
-    rsParams.timeEnd_ = rsJankStats.GetCurrentSystimeMs();
-    rsParams.timeEndSteady_ = rsJankStats.GetCurrentSteadyTimeMs();
-    rsJankStats.HandleDirectComposition(rsParams, true);
+HWTEST_F(RSJankStatsTest, HandleDirectCompositionTest, TestSize.Level1) {
+  auto &rsJankStats = RSJankStats::GetInstance();
+  rsJankStats.SetStartTime();
+  rsJankStats.SetEndTime(true);
+  rsJankStats.SetOnVsyncStartTime(TIMESTAMP_INITIAL, TIMESTAMP_INITIAL,
+                                  TIMESTAMP_INITIAL_FLOAT);
+  rsJankStats.SetEndTime(false);
+  rsJankStats.SetStartTime();
+  JankDurationParams rsParams;
+  rsParams.timeStart_ = rsJankStats.GetCurrentSystimeMs();
+  rsParams.timeStartSteady_ = rsJankStats.GetCurrentSteadyTimeMs();
+  rsParams.timeEnd_ = rsJankStats.GetCurrentSystimeMs();
+  rsParams.timeEndSteady_ = rsJankStats.GetCurrentSteadyTimeMs();
+  rsJankStats.HandleDirectComposition(rsParams, true);
 }
 
 /**
@@ -101,12 +103,11 @@ HWTEST_F(RSJankStatsTest, HandleDirectCompositionTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSJankStatsTest, ReportJankStatsTest, TestSize.Level1)
-{
-    auto& rsJankStats = RSJankStats::GetInstance();
-    rsJankStats.SetStartTime();
-    rsJankStats.SetEndTime(false);
-    rsJankStats.ReportJankStats();
+HWTEST_F(RSJankStatsTest, ReportJankStatsTest, TestSize.Level1) {
+  auto &rsJankStats = RSJankStats::GetInstance();
+  rsJankStats.SetStartTime();
+  rsJankStats.SetEndTime(false);
+  rsJankStats.ReportJankStats();
 }
 
 /**
@@ -115,17 +116,16 @@ HWTEST_F(RSJankStatsTest, ReportJankStatsTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSJankStatsTest, SetReportEventResponseTest, TestSize.Level1)
-{
-    auto& rsJankStats = RSJankStats::GetInstance();
-    DataBaseRs info1;
-    info1.uniqueId = 0;
-    rsJankStats.SetReportEventResponse(info1);
-    rsJankStats.SetReportEventResponse(info1);
-    info1.uniqueId = 1;
-    rsJankStats.SetReportEventResponse(info1);
-    rsJankStats.SetStartTime();
-    rsJankStats.SetEndTime(false);
+HWTEST_F(RSJankStatsTest, SetReportEventResponseTest, TestSize.Level1) {
+  auto &rsJankStats = RSJankStats::GetInstance();
+  DataBaseRs info1;
+  info1.uniqueId = 0;
+  rsJankStats.SetReportEventResponse(info1);
+  rsJankStats.SetReportEventResponse(info1);
+  info1.uniqueId = 1;
+  rsJankStats.SetReportEventResponse(info1);
+  rsJankStats.SetStartTime();
+  rsJankStats.SetEndTime(false);
 }
 
 /**
@@ -134,17 +134,16 @@ HWTEST_F(RSJankStatsTest, SetReportEventResponseTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSJankStatsTest, SetReportEventCompleteTest, TestSize.Level1)
-{
-    auto& rsJankStats = RSJankStats::GetInstance();
-    DataBaseRs info1;
-    info1.uniqueId = 2;
-    rsJankStats.SetReportEventComplete(info1);
-    rsJankStats.SetReportEventComplete(info1);
-    info1.uniqueId = 3;
-    rsJankStats.SetReportEventComplete(info1);
-    rsJankStats.SetStartTime();
-    rsJankStats.SetEndTime(false);
+HWTEST_F(RSJankStatsTest, SetReportEventCompleteTest, TestSize.Level1) {
+  auto &rsJankStats = RSJankStats::GetInstance();
+  DataBaseRs info1;
+  info1.uniqueId = 2;
+  rsJankStats.SetReportEventComplete(info1);
+  rsJankStats.SetReportEventComplete(info1);
+  info1.uniqueId = 3;
+  rsJankStats.SetReportEventComplete(info1);
+  rsJankStats.SetStartTime();
+  rsJankStats.SetEndTime(false);
 }
 
 /**
@@ -153,16 +152,15 @@ HWTEST_F(RSJankStatsTest, SetReportEventCompleteTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSJankStatsTest, SetReportEventJankFrameTest, TestSize.Level1)
-{
-    auto& rsJankStats = RSJankStats::GetInstance();
-    DataBaseRs info1;
-    info1.uniqueId = 1;
-    rsJankStats.SetReportEventJankFrame(info1, false);
-    info1.uniqueId = 4;
-    rsJankStats.SetReportEventJankFrame(info1, true);
-    rsJankStats.SetStartTime();
-    rsJankStats.SetEndTime(false);
+HWTEST_F(RSJankStatsTest, SetReportEventJankFrameTest, TestSize.Level1) {
+  auto &rsJankStats = RSJankStats::GetInstance();
+  DataBaseRs info1;
+  info1.uniqueId = 1;
+  rsJankStats.SetReportEventJankFrame(info1, false);
+  info1.uniqueId = 4;
+  rsJankStats.SetReportEventJankFrame(info1, true);
+  rsJankStats.SetStartTime();
+  rsJankStats.SetEndTime(false);
 }
 
 /**
@@ -171,34 +169,33 @@ HWTEST_F(RSJankStatsTest, SetReportEventJankFrameTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSJankStatsTest, ConvertTimeToSystimeTest, TestSize.Level1)
-{
-    auto& rsJankStats = RSJankStats::GetInstance();
-    rsJankStats.SetStartTime();
-    DataBaseRs info1;
-    info1.uniqueId = 0;
-    rsJankStats.SetReportEventResponse(info1);
-    usleep(50 * 1000);
-    rsJankStats.SetEndTime(false);
-    usleep(100 * 1000);
-    rsJankStats.SetEndTime(false); // JANK_FRAME_6_FREQ
-    rsJankStats.SetReportEventResponse(info1);
-    usleep(240 * 1000);
-    rsJankStats.SetEndTime(false); // JANK_FRAME_15_FREQ
-    usleep(300 * 1000);
-    rsJankStats.SetEndTime(false); // JANK_FRAME_20_FREQ
-    usleep(500 * 1000);
-    rsJankStats.SetEndTime(false); // JANK_FRAME_36_FREQ
-    usleep(700 * 1000);
-    rsJankStats.SetEndTime(false); // JANK_FRAME_48_FREQ
-    usleep(900 * 1000);
-    rsJankStats.SetEndTime(false); // JANK_FRAME_60_FREQ
-    usleep(1900 * 1000);
-    rsJankStats.SetEndTime(false); // JANK_FRAME_120_FREQ
-    usleep(2900 * 1000);
-    rsJankStats.SetEndTime(false); // JANK_FRAME_180_FREQ
-    usleep(3000 * 1000);
-    rsJankStats.SetEndTime(false); // jank frames skip more than 180
+HWTEST_F(RSJankStatsTest, ConvertTimeToSystimeTest, TestSize.Level1) {
+  auto &rsJankStats = RSJankStats::GetInstance();
+  rsJankStats.SetStartTime();
+  DataBaseRs info1;
+  info1.uniqueId = 0;
+  rsJankStats.SetReportEventResponse(info1);
+  usleep(50 * 1000);
+  rsJankStats.SetEndTime(false);
+  usleep(100 * 1000);
+  rsJankStats.SetEndTime(false); // JANK_FRAME_6_FREQ
+  rsJankStats.SetReportEventResponse(info1);
+  usleep(240 * 1000);
+  rsJankStats.SetEndTime(false); // JANK_FRAME_15_FREQ
+  usleep(300 * 1000);
+  rsJankStats.SetEndTime(false); // JANK_FRAME_20_FREQ
+  usleep(500 * 1000);
+  rsJankStats.SetEndTime(false); // JANK_FRAME_36_FREQ
+  usleep(700 * 1000);
+  rsJankStats.SetEndTime(false); // JANK_FRAME_48_FREQ
+  usleep(900 * 1000);
+  rsJankStats.SetEndTime(false); // JANK_FRAME_60_FREQ
+  usleep(1900 * 1000);
+  rsJankStats.SetEndTime(false); // JANK_FRAME_120_FREQ
+  usleep(2900 * 1000);
+  rsJankStats.SetEndTime(false); // JANK_FRAME_180_FREQ
+  usleep(3000 * 1000);
+  rsJankStats.SetEndTime(false); // jank frames skip more than 180
 }
 
 /**
@@ -207,13 +204,12 @@ HWTEST_F(RSJankStatsTest, ConvertTimeToSystimeTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issuesI9K7SJ
  */
-HWTEST_F(RSJankStatsTest, RecordJankFrameSingleTest, TestSize.Level1)
-{
-    auto& rsJankStats = RSJankStats::GetInstance();
-    JankFrameRecordStats recordStats = {"test", 1};
-    recordStats.isRecorded_ = false;
-    rsJankStats.RecordJankFrameSingle(1, recordStats);
-    ASSERT_EQ(recordStats.isRecorded_, true);
+HWTEST_F(RSJankStatsTest, RecordJankFrameSingleTest, TestSize.Level1) {
+  auto &rsJankStats = RSJankStats::GetInstance();
+  JankFrameRecordStats recordStats = {"test", 1};
+  recordStats.isRecorded_ = false;
+  rsJankStats.RecordJankFrameSingle(1, recordStats);
+  ASSERT_EQ(recordStats.isRecorded_, true);
 }
 
 /**
@@ -222,15 +218,14 @@ HWTEST_F(RSJankStatsTest, RecordJankFrameSingleTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issuesI9K7SJ
  */
-HWTEST_F(RSJankStatsTest, ReportEventCompleteTest, TestSize.Level1)
-{
-    auto& rsJankStats = RSJankStats::GetInstance();
-    DataBaseRs info1;
-    info1.uniqueId = 1;
-    rsJankStats.SetReportEventResponse(info1);
-    rsJankStats.SetReportEventComplete(info1);
-    rsJankStats.SetStartTime();
-    rsJankStats.SetEndTime(false, true);
+HWTEST_F(RSJankStatsTest, ReportEventCompleteTest, TestSize.Level1) {
+  auto &rsJankStats = RSJankStats::GetInstance();
+  DataBaseRs info1;
+  info1.uniqueId = 1;
+  rsJankStats.SetReportEventResponse(info1);
+  rsJankStats.SetReportEventComplete(info1);
+  rsJankStats.SetStartTime();
+  rsJankStats.SetEndTime(false, true);
 }
 
 /**
@@ -239,47 +234,47 @@ HWTEST_F(RSJankStatsTest, ReportEventCompleteTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9TD1K
  */
-HWTEST_F(RSJankStatsTest, SetRSJankStatsTest001, TestSize.Level1)
-{
-    std::shared_ptr<RSJankStats> rsJankStats = std::make_shared<RSJankStats>();
-    EXPECT_NE(rsJankStats, nullptr);
+HWTEST_F(RSJankStatsTest, SetRSJankStatsTest001, TestSize.Level1) {
+  std::shared_ptr<RSJankStats> rsJankStats = std::make_shared<RSJankStats>();
+  EXPECT_NE(rsJankStats, nullptr);
 
-    rsJankStats->rtLastEndTimeSteady_ = 0;
-    rsJankStats->rsStartTimeSteady_ = 0;
-    // isCurrentFrameSwitchToNotDoDirectComposition_ is false
-    rsJankStats->rtEndTimeSteady_ = 1;
-    EXPECT_EQ(rsJankStats->GetEffectiveFrameTime(false), 1);
-    // isCurrentFrameSwitchToNotDoDirectComposition_ is true
-    rsJankStats->isCurrentFrameSwitchToNotDoDirectComposition_ = true;
-    EXPECT_EQ(rsJankStats->GetEffectiveFrameTime(false), 1);
-    // isConsiderRsStartTime is true
-    EXPECT_EQ(rsJankStats->GetEffectiveFrameTime(true), 1);
+  rsJankStats->rtLastEndTimeSteady_ = 0;
+  rsJankStats->rsStartTimeSteady_ = 0;
+  // isCurrentFrameSwitchToNotDoDirectComposition_ is false
+  rsJankStats->rtEndTimeSteady_ = 1;
+  EXPECT_EQ(rsJankStats->GetEffectiveFrameTime(false), 1);
+  // isCurrentFrameSwitchToNotDoDirectComposition_ is true
+  rsJankStats->isCurrentFrameSwitchToNotDoDirectComposition_ = true;
+  EXPECT_EQ(rsJankStats->GetEffectiveFrameTime(false), 1);
+  // isConsiderRsStartTime is true
+  EXPECT_EQ(rsJankStats->GetEffectiveFrameTime(true), 1);
 
-    // dynamicRefreshRate is retained for future algorithm adjustment, keep it unused currently
-    uint32_t dynamicRefreshRate = 0;
-    // isConsiderRsStartTime is true
-    rsJankStats->SetRSJankStats(true, dynamicRefreshRate);
-    // SetRSJankStatsTest is missedVsync = 0
-    rsJankStats->rsJankStats_[0] = USHRT_MAX;
-    SetRSJankStatsTest(rsJankStats, 1);
-    // SetRSJankStatsTest is missedVsync = 1
-    SetRSJankStatsTest(rsJankStats, 17);
-    // SetRSJankStatsTest is missedVsync = 10
-    SetRSJankStatsTest(rsJankStats, 166);
-    // SetRSJankStatsTest is missedVsync = 15
-    SetRSJankStatsTest(rsJankStats, 249);
-    // SetRSJankStatsTest is missedVsync = 20
-    SetRSJankStatsTest(rsJankStats, 332);
-    // SetRSJankStatsTest is missedVsync = 36
-    SetRSJankStatsTest(rsJankStats, 598);
-    // SetRSJankStatsTest is missedVsync = 48
-    SetRSJankStatsTest(rsJankStats, 797);
-    // SetRSJankStatsTest is missedVsync = 60
-    SetRSJankStatsTest(rsJankStats, 996);
-    // SetRSJankStatsTest is missedVsync = 120
-    SetRSJankStatsTest(rsJankStats, 1992);
-    // SetRSJankStatsTest is missedVsync = 180
-    SetRSJankStatsTest(rsJankStats, 2988);
+  // dynamicRefreshRate is retained for future algorithm adjustment, keep it
+  // unused currently
+  uint32_t dynamicRefreshRate = 0;
+  // isConsiderRsStartTime is true
+  rsJankStats->SetRSJankStats(true, dynamicRefreshRate);
+  // SetRSJankStatsTest is missedVsync = 0
+  rsJankStats->rsJankStats_[0] = USHRT_MAX;
+  SetRSJankStatsTest(rsJankStats, 1);
+  // SetRSJankStatsTest is missedVsync = 1
+  SetRSJankStatsTest(rsJankStats, 17);
+  // SetRSJankStatsTest is missedVsync = 10
+  SetRSJankStatsTest(rsJankStats, 166);
+  // SetRSJankStatsTest is missedVsync = 15
+  SetRSJankStatsTest(rsJankStats, 249);
+  // SetRSJankStatsTest is missedVsync = 20
+  SetRSJankStatsTest(rsJankStats, 332);
+  // SetRSJankStatsTest is missedVsync = 36
+  SetRSJankStatsTest(rsJankStats, 598);
+  // SetRSJankStatsTest is missedVsync = 48
+  SetRSJankStatsTest(rsJankStats, 797);
+  // SetRSJankStatsTest is missedVsync = 60
+  SetRSJankStatsTest(rsJankStats, 996);
+  // SetRSJankStatsTest is missedVsync = 120
+  SetRSJankStatsTest(rsJankStats, 1992);
+  // SetRSJankStatsTest is missedVsync = 180
+  SetRSJankStatsTest(rsJankStats, 2988);
 }
 
 /**
@@ -288,85 +283,86 @@ HWTEST_F(RSJankStatsTest, SetRSJankStatsTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9TD1K
  */
-HWTEST_F(RSJankStatsTest, ReportJankStatsTest002, TestSize.Level1)
-{
-    std::shared_ptr<RSJankStats> rsJankStats = std::make_shared<RSJankStats>();
-    EXPECT_NE(rsJankStats, nullptr);
+HWTEST_F(RSJankStatsTest, ReportJankStatsTest002, TestSize.Level1) {
+  std::shared_ptr<RSJankStats> rsJankStats = std::make_shared<RSJankStats>();
+  EXPECT_NE(rsJankStats, nullptr);
 
-    // ReportJankStats test
-    rsJankStats->ReportJankStats();
+  // ReportJankStats test
+  rsJankStats->ReportJankStats();
 
-    rsJankStats->lastReportTime_ = 1;
-    rsJankStats->lastReportTimeSteady_ = 1;
-    rsJankStats->lastJankFrame6FreqTimeSteady_ = 1;
-    rsJankStats->ReportJankStats();
+  rsJankStats->lastReportTime_ = 1;
+  rsJankStats->lastReportTimeSteady_ = 1;
+  rsJankStats->lastJankFrame6FreqTimeSteady_ = 1;
+  rsJankStats->ReportJankStats();
 
-    EXPECT_EQ(rsJankStats->lastJankFrame6FreqTimeSteady_, -1);
-    rsJankStats->isNeedReportJankStats_ = true;
-    rsJankStats->ReportJankStats();
-    EXPECT_FALSE(rsJankStats->isNeedReportJankStats_);
+  EXPECT_EQ(rsJankStats->lastJankFrame6FreqTimeSteady_, -1);
+  rsJankStats->isNeedReportJankStats_ = true;
+  rsJankStats->ReportJankStats();
+  EXPECT_FALSE(rsJankStats->isNeedReportJankStats_);
 
-    // HandleImplicitAnimationEndInAdvance test
-    JankFrames jankFrames;
-    jankFrames.isDisplayAnimator_ = true;
-    rsJankStats->HandleImplicitAnimationEndInAdvance(jankFrames, false);
+  // HandleImplicitAnimationEndInAdvance test
+  JankFrames jankFrames;
+  jankFrames.isDisplayAnimator_ = true;
+  rsJankStats->HandleImplicitAnimationEndInAdvance(jankFrames, false);
 
-    jankFrames.isDisplayAnimator_ = false;
-    jankFrames.isSetReportEventComplete_ = true;
-    jankFrames.isSetReportEventJankFrame_ = true;
-    rsJankStats->HandleImplicitAnimationEndInAdvance(jankFrames, false);
-    EXPECT_FALSE(jankFrames.isSetReportEventComplete_);
-    EXPECT_FALSE(jankFrames.isSetReportEventJankFrame_);
+  jankFrames.isDisplayAnimator_ = false;
+  jankFrames.isSetReportEventComplete_ = true;
+  jankFrames.isSetReportEventJankFrame_ = true;
+  rsJankStats->HandleImplicitAnimationEndInAdvance(jankFrames, false);
+  EXPECT_FALSE(jankFrames.isSetReportEventComplete_);
+  EXPECT_FALSE(jankFrames.isSetReportEventJankFrame_);
 
-    jankFrames.isSetReportEventJankFrame_ = true;
-    rsJankStats->HandleImplicitAnimationEndInAdvance(jankFrames, false);
-    EXPECT_FALSE(jankFrames.isSetReportEventJankFrame_);
+  jankFrames.isSetReportEventJankFrame_ = true;
+  rsJankStats->HandleImplicitAnimationEndInAdvance(jankFrames, false);
+  EXPECT_FALSE(jankFrames.isSetReportEventJankFrame_);
 }
 
 /**
  * @tc.name: SetImplicitAnimationEndTest003
- * @tc.desc: SetImplicitAnimationEnd ReportEventJankFrame ReportEventHitchTimeRatio ReportEventFirstFrame test
+ * @tc.desc: SetImplicitAnimationEnd ReportEventJankFrame
+ * ReportEventHitchTimeRatio ReportEventFirstFrame test
  * @tc.type: FUNC
  * @tc.require: issuesI9TD1K
  */
-HWTEST_F(RSJankStatsTest, SetImplicitAnimationEnd003, TestSize.Level1)
-{
-    std::shared_ptr<RSJankStats> rsJankStats = std::make_shared<RSJankStats>();
-    EXPECT_NE(rsJankStats, nullptr);
+HWTEST_F(RSJankStatsTest, SetImplicitAnimationEnd003, TestSize.Level1) {
+  std::shared_ptr<RSJankStats> rsJankStats = std::make_shared<RSJankStats>();
+  EXPECT_NE(rsJankStats, nullptr);
 
-    // SetImplicitAnimationEnd test
-    rsJankStats->SetImplicitAnimationEnd(false);
-    JankFrames jankFramesTest1;
-    jankFramesTest1.isDisplayAnimator_ = true;
-    JankFrames jankFramesTest2;
-    rsJankStats->animateJankFrames_.emplace(std::make_pair(1, ""), jankFramesTest1);
-    rsJankStats->animateJankFrames_.emplace(std::make_pair(2, ""), jankFramesTest2);
-    rsJankStats->SetImplicitAnimationEnd(true);
+  // SetImplicitAnimationEnd test
+  rsJankStats->SetImplicitAnimationEnd(false);
+  JankFrames jankFramesTest1;
+  jankFramesTest1.isDisplayAnimator_ = true;
+  JankFrames jankFramesTest2;
+  rsJankStats->animateJankFrames_.emplace(std::make_pair(1, ""),
+                                          jankFramesTest1);
+  rsJankStats->animateJankFrames_.emplace(std::make_pair(2, ""),
+                                          jankFramesTest2);
+  rsJankStats->SetImplicitAnimationEnd(true);
 
-    // ReportEventJankFrame and ReportEventHitchTimeRatio test
-    JankFrames jankFramesTest3;
-    jankFramesTest3.totalFrames_ = 0;
-    rsJankStats->ReportEventJankFrame(jankFramesTest3, false);
-    jankFramesTest3.totalFrameTimeSteadyForHTR_ = 0;
-    rsJankStats->ReportEventHitchTimeRatio(jankFramesTest3, false);
-    jankFramesTest3.totalFrames_ = 1;
-    rsJankStats->ReportEventJankFrame(jankFramesTest3, false);
-    jankFramesTest3.totalFrameTimeSteadyForHTR_ = 0;
-    rsJankStats->ReportEventHitchTimeRatio(jankFramesTest3, false);
-    jankFramesTest3.totalFrames_ = 0;
-    rsJankStats->ReportEventJankFrame(jankFramesTest3, true);
-    jankFramesTest3.totalFrameTimeSteadyForHTR_ = 0;
-    rsJankStats->ReportEventHitchTimeRatio(jankFramesTest3, true);
-    jankFramesTest3.totalFrames_ = 1;
-    rsJankStats->ReportEventJankFrame(jankFramesTest3, true);
-    jankFramesTest3.totalFrameTimeSteadyForHTR_ = 1;
-    rsJankStats->ReportEventHitchTimeRatio(jankFramesTest3, true);
+  // ReportEventJankFrame and ReportEventHitchTimeRatio test
+  JankFrames jankFramesTest3;
+  jankFramesTest3.totalFrames_ = 0;
+  rsJankStats->ReportEventJankFrame(jankFramesTest3, false);
+  jankFramesTest3.totalFrameTimeSteadyForHTR_ = 0;
+  rsJankStats->ReportEventHitchTimeRatio(jankFramesTest3, false);
+  jankFramesTest3.totalFrames_ = 1;
+  rsJankStats->ReportEventJankFrame(jankFramesTest3, false);
+  jankFramesTest3.totalFrameTimeSteadyForHTR_ = 0;
+  rsJankStats->ReportEventHitchTimeRatio(jankFramesTest3, false);
+  jankFramesTest3.totalFrames_ = 0;
+  rsJankStats->ReportEventJankFrame(jankFramesTest3, true);
+  jankFramesTest3.totalFrameTimeSteadyForHTR_ = 0;
+  rsJankStats->ReportEventHitchTimeRatio(jankFramesTest3, true);
+  jankFramesTest3.totalFrames_ = 1;
+  rsJankStats->ReportEventJankFrame(jankFramesTest3, true);
+  jankFramesTest3.totalFrameTimeSteadyForHTR_ = 1;
+  rsJankStats->ReportEventHitchTimeRatio(jankFramesTest3, true);
 
-    // ReportEventFirstFrame test
-    rsJankStats->firstFrameAppPids_.emplace(1);
-    EXPECT_EQ(rsJankStats->firstFrameAppPids_.size(), 1);
-    rsJankStats->ReportEventFirstFrame();
-    EXPECT_EQ(rsJankStats->firstFrameAppPids_.size(), 0);
+  // ReportEventFirstFrame test
+  rsJankStats->firstFrameAppPids_.emplace(1);
+  EXPECT_EQ(rsJankStats->firstFrameAppPids_.size(), 1);
+  rsJankStats->ReportEventFirstFrame();
+  EXPECT_EQ(rsJankStats->firstFrameAppPids_.size(), 0);
 }
 
 /**
@@ -375,26 +371,25 @@ HWTEST_F(RSJankStatsTest, SetImplicitAnimationEnd003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9TD1K
  */
-HWTEST_F(RSJankStatsTest, RecordJankFrameTest004, TestSize.Level1)
-{
-    // RecordJankFrame test
-    std::shared_ptr<RSJankStats> rsJankStats = std::make_shared<RSJankStats>();
-    EXPECT_NE(rsJankStats, nullptr);
+HWTEST_F(RSJankStatsTest, RecordJankFrameTest004, TestSize.Level1) {
+  // RecordJankFrame test
+  std::shared_ptr<RSJankStats> rsJankStats = std::make_shared<RSJankStats>();
+  EXPECT_NE(rsJankStats, nullptr);
 
-    rsJankStats->accumulatedBufferCount_ = 6;
-    rsJankStats->rtEndTimeSteady_ = 266;
-    rsJankStats->rtLastEndTimeSteady_ = 0;
-    rsJankStats->rsStartTimeSteady_ = 0;
-    rsJankStats->explicitAnimationTotal_ = 1;
-    rsJankStats->isFirstSetEnd_ = true;
-    rsJankStats->implicitAnimationTotal_ = 1;
-    rsJankStats->RecordJankFrame(0);
+  rsJankStats->accumulatedBufferCount_ = 6;
+  rsJankStats->rtEndTimeSteady_ = 266;
+  rsJankStats->rtLastEndTimeSteady_ = 0;
+  rsJankStats->rsStartTimeSteady_ = 0;
+  rsJankStats->explicitAnimationTotal_ = 1;
+  rsJankStats->isFirstSetEnd_ = true;
+  rsJankStats->implicitAnimationTotal_ = 1;
+  rsJankStats->RecordJankFrame(0);
 
-    // RecordJankFrameSingle test
-    JankFrameRecordStats recordStats = { "test", 1 };
-    recordStats.isRecorded_ = true;
-    rsJankStats->RecordJankFrameSingle(1, recordStats);
-    ASSERT_EQ(recordStats.isRecorded_, true);
+  // RecordJankFrameSingle test
+  JankFrameRecordStats recordStats = {"test", 1};
+  recordStats.isRecorded_ = true;
+  rsJankStats->RecordJankFrameSingle(1, recordStats);
+  ASSERT_EQ(recordStats.isRecorded_, true);
 }
 
 /**
@@ -403,45 +398,45 @@ HWTEST_F(RSJankStatsTest, RecordJankFrameTest004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueIA61E9
  */
-HWTEST_F(RSJankStatsTest, RecordAnimationDynamicFrameRateTest005, TestSize.Level1)
-{
-    std::shared_ptr<RSJankStats> rsJankStats = std::make_shared<RSJankStats>();
-    EXPECT_NE(rsJankStats, nullptr);
+HWTEST_F(RSJankStatsTest, RecordAnimationDynamicFrameRateTest005,
+         TestSize.Level1) {
+  std::shared_ptr<RSJankStats> rsJankStats = std::make_shared<RSJankStats>();
+  EXPECT_NE(rsJankStats, nullptr);
 
-    JankFrames jankFrames;
-    jankFrames.isFrameRateRecorded_ = true;
-    rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, false);
+  JankFrames jankFrames;
+  jankFrames.isFrameRateRecorded_ = true;
+  rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, false);
 
-    jankFrames.isFrameRateRecorded_ = false;
-    rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, false);
+  jankFrames.isFrameRateRecorded_ = false;
+  rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, false);
 
-    jankFrames.traceId_ = 0;
-    rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, false);
-    rsJankStats->animationAsyncTraces_.emplace(0, AnimationTraceStats());
-    rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, true);
+  jankFrames.traceId_ = 0;
+  rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, false);
+  rsJankStats->animationAsyncTraces_.emplace(0, AnimationTraceStats());
+  rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, true);
 
-    jankFrames.totalFrames_ = 1;
-    rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, false);
-    jankFrames.lastTotalFrames_ = 1;
-    rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, true);
+  jankFrames.totalFrames_ = 1;
+  rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, false);
+  jankFrames.lastTotalFrames_ = 1;
+  rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, true);
 
-    jankFrames.startTimeSteady_ = 1;
-    rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, false);
-    rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, true);
+  jankFrames.startTimeSteady_ = 1;
+  rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, false);
+  rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, true);
 
-    jankFrames.endTimeSteady_ = 1;
-    rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, false);
-    jankFrames.lastEndTimeSteady_ = 1;
-    rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, true);
+  jankFrames.endTimeSteady_ = 1;
+  rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, false);
+  jankFrames.lastEndTimeSteady_ = 1;
+  rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, true);
 
-    jankFrames.endTimeSteady_ = 2;
-    jankFrames.isFrameRateRecorded_ = false;
-    rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, false);
-    EXPECT_FALSE(jankFrames.isFrameRateRecorded_);
-    jankFrames.lastEndTimeSteady_ = 2;
-    jankFrames.isFrameRateRecorded_ = false;
-    rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, true);
-    EXPECT_FALSE(jankFrames.isFrameRateRecorded_);
+  jankFrames.endTimeSteady_ = 2;
+  jankFrames.isFrameRateRecorded_ = false;
+  rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, false);
+  EXPECT_FALSE(jankFrames.isFrameRateRecorded_);
+  jankFrames.lastEndTimeSteady_ = 2;
+  jankFrames.isFrameRateRecorded_ = false;
+  rsJankStats->RecordAnimationDynamicFrameRate(jankFrames, true);
+  EXPECT_FALSE(jankFrames.isFrameRateRecorded_);
 }
 
 /**
@@ -450,27 +445,26 @@ HWTEST_F(RSJankStatsTest, RecordAnimationDynamicFrameRateTest005, TestSize.Level
  * @tc.type: FUNC
  * @tc.require: issuesI9TD1K
  */
-HWTEST_F(RSJankStatsTest, SetAnimationTraceBeginTest006, TestSize.Level1)
-{
-    std::shared_ptr<RSJankStats> rsJankStats = std::make_shared<RSJankStats>();
-    EXPECT_NE(rsJankStats, nullptr);
+HWTEST_F(RSJankStatsTest, SetAnimationTraceBeginTest006, TestSize.Level1) {
+  std::shared_ptr<RSJankStats> rsJankStats = std::make_shared<RSJankStats>();
+  EXPECT_NE(rsJankStats, nullptr);
 
-    JankFrames jankFrames;
-    std::pair<int64_t, std::string> animationId = { 0, "test" };
-    rsJankStats->SetAnimationTraceBegin(animationId, jankFrames);
+  JankFrames jankFrames;
+  std::pair<int64_t, std::string> animationId = {0, "test"};
+  rsJankStats->SetAnimationTraceBegin(animationId, jankFrames);
 
-    jankFrames.traceId_ = 0;
-    rsJankStats->animationAsyncTraces_.emplace(0, AnimationTraceStats());
-    rsJankStats->SetAnimationTraceBegin(animationId, jankFrames);
+  jankFrames.traceId_ = 0;
+  rsJankStats->animationAsyncTraces_.emplace(0, AnimationTraceStats());
+  rsJankStats->SetAnimationTraceBegin(animationId, jankFrames);
 
-    rsJankStats->animationAsyncTraces_.clear();
-    rsJankStats->SetAnimationTraceBegin(animationId, jankFrames);
-    EXPECT_EQ(rsJankStats->implicitAnimationTotal_, 1);
+  rsJankStats->animationAsyncTraces_.clear();
+  rsJankStats->SetAnimationTraceBegin(animationId, jankFrames);
+  EXPECT_EQ(rsJankStats->implicitAnimationTotal_, 1);
 
-    jankFrames.info_.isDisplayAnimator = true;
-    rsJankStats->animationAsyncTraces_.clear();
-    rsJankStats->SetAnimationTraceBegin(animationId, jankFrames);
-    EXPECT_EQ(rsJankStats->explicitAnimationTotal_, 1);
+  jankFrames.info_.isDisplayAnimator = true;
+  rsJankStats->animationAsyncTraces_.clear();
+  rsJankStats->SetAnimationTraceBegin(animationId, jankFrames);
+  EXPECT_EQ(rsJankStats->explicitAnimationTotal_, 1);
 }
 
 /**
@@ -479,28 +473,27 @@ HWTEST_F(RSJankStatsTest, SetAnimationTraceBeginTest006, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9TD1K
  */
-HWTEST_F(RSJankStatsTest, SetAnimationTraceEndTest007, TestSize.Level1)
-{
-    std::shared_ptr<RSJankStats> rsJankStats = std::make_shared<RSJankStats>();
-    EXPECT_NE(rsJankStats, nullptr);
+HWTEST_F(RSJankStatsTest, SetAnimationTraceEndTest007, TestSize.Level1) {
+  std::shared_ptr<RSJankStats> rsJankStats = std::make_shared<RSJankStats>();
+  EXPECT_NE(rsJankStats, nullptr);
 
-    JankFrames jankFrames;
-    rsJankStats->SetAnimationTraceEnd(jankFrames);
+  JankFrames jankFrames;
+  rsJankStats->SetAnimationTraceEnd(jankFrames);
 
-    jankFrames.traceId_ = 0;
-    rsJankStats->SetAnimationTraceEnd(jankFrames);
+  jankFrames.traceId_ = 0;
+  rsJankStats->SetAnimationTraceEnd(jankFrames);
 
-    rsJankStats->animationAsyncTraces_.emplace(0, AnimationTraceStats());
-    rsJankStats->animationAsyncTraces_.at(0).isDisplayAnimator_ = false;
-    rsJankStats->implicitAnimationTotal_ = 1;
-    rsJankStats->SetAnimationTraceEnd(jankFrames);
-    EXPECT_EQ(rsJankStats->implicitAnimationTotal_, 0);
+  rsJankStats->animationAsyncTraces_.emplace(0, AnimationTraceStats());
+  rsJankStats->animationAsyncTraces_.at(0).isDisplayAnimator_ = false;
+  rsJankStats->implicitAnimationTotal_ = 1;
+  rsJankStats->SetAnimationTraceEnd(jankFrames);
+  EXPECT_EQ(rsJankStats->implicitAnimationTotal_, 0);
 
-    rsJankStats->animationAsyncTraces_.emplace(0, AnimationTraceStats());
-    rsJankStats->animationAsyncTraces_.at(0).isDisplayAnimator_ = true;
-    rsJankStats->explicitAnimationTotal_ = 1;
-    rsJankStats->SetAnimationTraceEnd(jankFrames);
-    EXPECT_EQ(rsJankStats->explicitAnimationTotal_, 0);
+  rsJankStats->animationAsyncTraces_.emplace(0, AnimationTraceStats());
+  rsJankStats->animationAsyncTraces_.at(0).isDisplayAnimator_ = true;
+  rsJankStats->explicitAnimationTotal_ = 1;
+  rsJankStats->SetAnimationTraceEnd(jankFrames);
+  EXPECT_EQ(rsJankStats->explicitAnimationTotal_, 0);
 }
 
 /**
@@ -509,27 +502,26 @@ HWTEST_F(RSJankStatsTest, SetAnimationTraceEndTest007, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9TD1K
  */
-HWTEST_F(RSJankStatsTest, CheckAnimationTraceTimeoutTest008, TestSize.Level1)
-{
-    std::shared_ptr<RSJankStats> rsJankStats = std::make_shared<RSJankStats>();
-    EXPECT_NE(rsJankStats, nullptr);
+HWTEST_F(RSJankStatsTest, CheckAnimationTraceTimeoutTest008, TestSize.Level1) {
+  std::shared_ptr<RSJankStats> rsJankStats = std::make_shared<RSJankStats>();
+  EXPECT_NE(rsJankStats, nullptr);
 
-    rsJankStats->CheckAnimationTraceTimeout();
-    rsJankStats->animationTraceCheckCnt_ = 20;
-    rsJankStats->CheckAnimationTraceTimeout();
-    EXPECT_EQ(rsJankStats->animationTraceCheckCnt_, 0);
+  rsJankStats->CheckAnimationTraceTimeout();
+  rsJankStats->animationTraceCheckCnt_ = 20;
+  rsJankStats->CheckAnimationTraceTimeout();
+  EXPECT_EQ(rsJankStats->animationTraceCheckCnt_, 0);
 
-    rsJankStats->rtEndTimeSteady_ = 5000;
-    rsJankStats->animationTraceCheckCnt_ = 20;
-    rsJankStats->explicitAnimationTotal_ = 1;
-    rsJankStats->implicitAnimationTotal_ = 1;
-    rsJankStats->animationAsyncTraces_.emplace(0, AnimationTraceStats());
-    rsJankStats->animationAsyncTraces_.at(0).isDisplayAnimator_ = false;
-    rsJankStats->animationAsyncTraces_.emplace(1, AnimationTraceStats());
-    rsJankStats->animationAsyncTraces_.at(1).isDisplayAnimator_ = true;
-    rsJankStats->CheckAnimationTraceTimeout();
-    EXPECT_EQ(rsJankStats->explicitAnimationTotal_, 0);
-    EXPECT_EQ(rsJankStats->implicitAnimationTotal_, 0);
+  rsJankStats->rtEndTimeSteady_ = 5000;
+  rsJankStats->animationTraceCheckCnt_ = 20;
+  rsJankStats->explicitAnimationTotal_ = 1;
+  rsJankStats->implicitAnimationTotal_ = 1;
+  rsJankStats->animationAsyncTraces_.emplace(0, AnimationTraceStats());
+  rsJankStats->animationAsyncTraces_.at(0).isDisplayAnimator_ = false;
+  rsJankStats->animationAsyncTraces_.emplace(1, AnimationTraceStats());
+  rsJankStats->animationAsyncTraces_.at(1).isDisplayAnimator_ = true;
+  rsJankStats->CheckAnimationTraceTimeout();
+  EXPECT_EQ(rsJankStats->explicitAnimationTotal_, 0);
+  EXPECT_EQ(rsJankStats->implicitAnimationTotal_, 0);
 }
 
 /**
@@ -538,33 +530,32 @@ HWTEST_F(RSJankStatsTest, CheckAnimationTraceTimeoutTest008, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9TD1K
  */
-HWTEST_F(RSJankStatsTest, GetTraceIdInitTest009, TestSize.Level1)
-{
-    std::shared_ptr<RSJankStats> rsJankStats = std::make_shared<RSJankStats>();
-    EXPECT_NE(rsJankStats, nullptr);
+HWTEST_F(RSJankStatsTest, GetTraceIdInitTest009, TestSize.Level1) {
+  std::shared_ptr<RSJankStats> rsJankStats = std::make_shared<RSJankStats>();
+  EXPECT_NE(rsJankStats, nullptr);
 
-    // GetTraceIdInit test
-    DataBaseRs info;
-    info.uniqueId = 0;
-    EXPECT_EQ(rsJankStats->GetTraceIdInit(info, 0), 0);
-    EXPECT_EQ(rsJankStats->traceIdRemainder_.size(), 1);
+  // GetTraceIdInit test
+  DataBaseRs info;
+  info.uniqueId = 0;
+  EXPECT_EQ(rsJankStats->GetTraceIdInit(info, 0), 0);
+  EXPECT_EQ(rsJankStats->traceIdRemainder_.size(), 1);
 
-    rsJankStats->traceIdRemainder_.at(0).remainder_ = 10;
-    EXPECT_EQ(rsJankStats->GetTraceIdInit(info, 0), 0);
-    EXPECT_EQ(rsJankStats->traceIdRemainder_.at(0).remainder_, 1);
+  rsJankStats->traceIdRemainder_.at(0).remainder_ = 10;
+  EXPECT_EQ(rsJankStats->GetTraceIdInit(info, 0), 0);
+  EXPECT_EQ(rsJankStats->traceIdRemainder_.at(0).remainder_, 1);
 
-    // GetEffectiveFrameTimeFloat test
-    rsJankStats->rtLastEndTimeSteadyFloat_ = 0;
-    rsJankStats->rsStartTimeSteadyFloat_ = 0;
-    rsJankStats->rtEndTimeSteadyFloat_ = 1;
-    EXPECT_EQ(rsJankStats->GetEffectiveFrameTimeFloat(false), 1);
-    rsJankStats->isCurrentFrameSwitchToNotDoDirectComposition_ = true;
-    EXPECT_EQ(rsJankStats->GetEffectiveFrameTimeFloat(false), 1);
-    EXPECT_EQ(rsJankStats->GetEffectiveFrameTimeFloat(true), 1);
+  // GetEffectiveFrameTimeFloat test
+  rsJankStats->rtLastEndTimeSteadyFloat_ = 0;
+  rsJankStats->rsStartTimeSteadyFloat_ = 0;
+  rsJankStats->rtEndTimeSteadyFloat_ = 1;
+  EXPECT_EQ(rsJankStats->GetEffectiveFrameTimeFloat(false), 1);
+  rsJankStats->isCurrentFrameSwitchToNotDoDirectComposition_ = true;
+  EXPECT_EQ(rsJankStats->GetEffectiveFrameTimeFloat(false), 1);
+  EXPECT_EQ(rsJankStats->GetEffectiveFrameTimeFloat(true), 1);
 
-    // ConvertTimeToSystime test
-    EXPECT_EQ(rsJankStats->ConvertTimeToSystime(0), 0);
-    EXPECT_NE(rsJankStats->ConvertTimeToSystime(1), 0);
+  // ConvertTimeToSystime test
+  EXPECT_EQ(rsJankStats->ConvertTimeToSystime(0), 0);
+  EXPECT_NE(rsJankStats->ConvertTimeToSystime(1), 0);
 }
 } // namespace Rosen
 } // namespace OHOS

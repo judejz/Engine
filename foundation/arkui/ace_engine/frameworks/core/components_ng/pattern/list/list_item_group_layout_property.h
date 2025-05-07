@@ -26,52 +26,59 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ListItemGroupLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(ListItemGroupLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(ListItemGroupLayoutProperty, LayoutProperty);
 
 public:
-    ListItemGroupLayoutProperty() = default;
+  ListItemGroupLayoutProperty() = default;
 
-    ~ListItemGroupLayoutProperty() override = default;
+  ~ListItemGroupLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<ListItemGroupLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propSpace_ = CloneSpace();
-        value->propDivider_ = CloneDivider();
-        return value;
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<ListItemGroupLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propSpace_ = CloneSpace();
+    value->propDivider_ = CloneDivider();
+    return value;
+  }
+
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetSpace();
+    ResetDivider();
+  }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    LayoutProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
-
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetSpace();
-        ResetDivider();
+    json->PutExtAttr(
+        "space",
+        propSpace_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(),
+        filter);
+    if (propDivider_.has_value()) {
+      auto divider = JsonUtil::Create(true);
+      divider->Put("strokeWidth",
+                   propDivider_.value().strokeWidth.ToString().c_str());
+      divider->Put("startMargin",
+                   propDivider_.value().startMargin.ToString().c_str());
+      divider->Put("endMargin",
+                   propDivider_.value().endMargin.ToString().c_str());
+      divider->Put("color", propDivider_.value().color.ColorToString().c_str());
+      json->PutExtAttr("divider", divider, filter);
+    } else {
+      auto divider = JsonUtil::Create(true);
+      json->PutExtAttr("divider", divider, filter);
     }
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        LayoutProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        json->PutExtAttr("space", propSpace_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
-        if (propDivider_.has_value()) {
-            auto divider = JsonUtil::Create(true);
-            divider->Put("strokeWidth", propDivider_.value().strokeWidth.ToString().c_str());
-            divider->Put("startMargin", propDivider_.value().startMargin.ToString().c_str());
-            divider->Put("endMargin", propDivider_.value().endMargin.ToString().c_str());
-            divider->Put("color", propDivider_.value().color.ColorToString().c_str());
-            json->PutExtAttr("divider", divider, filter);
-        } else {
-            auto divider = JsonUtil::Create(true);
-            json->PutExtAttr("divider", divider, filter);
-        }
-    }
-
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Space, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Divider, V2::ItemDivider, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Space, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Divider, V2::ItemDivider,
+                                         PROPERTY_UPDATE_MEASURE);
 };
 } // namespace OHOS::Ace::NG
 

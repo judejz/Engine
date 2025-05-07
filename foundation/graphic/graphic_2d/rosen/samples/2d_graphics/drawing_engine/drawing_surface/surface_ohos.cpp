@@ -26,42 +26,39 @@
 
 namespace OHOS {
 namespace Rosen {
-SurfaceOhos::SurfaceOhos(const sptr<Surface>& producer)
-    : producer_(producer)
-{
-    producer_->SetQueueSize(5);
+SurfaceOhos::SurfaceOhos(const sptr<Surface> &producer) : producer_(producer) {
+  producer_->SetQueueSize(5);
 }
 
-std::shared_ptr<SurfaceBase> SurfaceOhos::CreateSurface(sptr<Surface> surface)
-{
-    auto type = Setting::GetRenderBackendType();
-    std::shared_ptr<SurfaceBase> producer = nullptr;
-    switch (type) {
-        case RenderBackendType::VULKAN:
+std::shared_ptr<SurfaceBase> SurfaceOhos::CreateSurface(sptr<Surface> surface) {
+  auto type = Setting::GetRenderBackendType();
+  std::shared_ptr<SurfaceBase> producer = nullptr;
+  switch (type) {
+  case RenderBackendType::VULKAN:
 #ifdef ACE_ENABLE_VK
-            if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
-                RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-                LOGI("SurfaceOhos::CreateSurface with vulkan backend");
-                producer = std::make_shared<SurfaceOhosVulkan>(surface);
-            }
-#endif
-            break;
-        case RenderBackendType::GLES:
-#ifdef ACE_ENABLE_GL
-            if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL) {
-                LOGI("SurfaceOhos::CreateSurface with gles backend");
-                producer = std::make_shared<SurfaceOhosGl>(surface);
-            }
-#endif
-            break;
-        case RenderBackendType::SOFTWARE:
-            LOGI("SurfaceOhos::CreateSurface with software backend");
-            producer = std::make_shared<SurfaceOhosRaster>(surface);
-            break;
-        default:
-            break;
+    if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
+        RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+      LOGI("SurfaceOhos::CreateSurface with vulkan backend");
+      producer = std::make_shared<SurfaceOhosVulkan>(surface);
     }
-    return producer;
+#endif
+    break;
+  case RenderBackendType::GLES:
+#ifdef ACE_ENABLE_GL
+    if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL) {
+      LOGI("SurfaceOhos::CreateSurface with gles backend");
+      producer = std::make_shared<SurfaceOhosGl>(surface);
+    }
+#endif
+    break;
+  case RenderBackendType::SOFTWARE:
+    LOGI("SurfaceOhos::CreateSurface with software backend");
+    producer = std::make_shared<SurfaceOhosRaster>(surface);
+    break;
+  default:
+    break;
+  }
+  return producer;
 }
 } // namespace Rosen
 } // namespace OHOS

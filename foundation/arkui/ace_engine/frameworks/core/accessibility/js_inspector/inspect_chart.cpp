@@ -18,37 +18,36 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectChart::InspectChart(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectChart::InspectChart(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectChart::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("type", "line"));
-    attrs_.insert(std::make_pair("effects", "true"));
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("focusable", "false"));
-    attrs_.insert(std::make_pair("strokeColor", "#ff6384"));
-    attrs_.insert(std::make_pair("fillColor", "#ff6384"));
-    attrs_.insert(std::make_pair("gradient", "false"));
-    attrs_.insert(std::make_pair("min", "0"));
-    attrs_.insert(std::make_pair("max", "100"));
-    attrs_.insert(std::make_pair("axisTick", "10"));
-    attrs_.insert(std::make_pair("display", "false"));
-    attrs_.insert(std::make_pair("color", "#c0c0c0"));
-    attrs_.insert(std::make_pair("width", "1px"));
-    attrs_.insert(std::make_pair("smooth", "false"));
-    attrs_.insert(std::make_pair("shape", "circle"));
-    attrs_.insert(std::make_pair("size", "5px"));
-    attrs_.insert(std::make_pair("strokeWidth", "1px"));
-    attrs_.insert(std::make_pair("strokeColor", "#ff0000"));
-    attrs_.insert(std::make_pair("fillColor", "#ff0000"));
-    attrs_.insert(std::make_pair("margin", "1"));
-    attrs_.insert(std::make_pair("percent", "0"));
+void InspectChart::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("type", "line"));
+  attrs_.insert(std::make_pair("effects", "true"));
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("focusable", "false"));
+  attrs_.insert(std::make_pair("strokeColor", "#ff6384"));
+  attrs_.insert(std::make_pair("fillColor", "#ff6384"));
+  attrs_.insert(std::make_pair("gradient", "false"));
+  attrs_.insert(std::make_pair("min", "0"));
+  attrs_.insert(std::make_pair("max", "100"));
+  attrs_.insert(std::make_pair("axisTick", "10"));
+  attrs_.insert(std::make_pair("display", "false"));
+  attrs_.insert(std::make_pair("color", "#c0c0c0"));
+  attrs_.insert(std::make_pair("width", "1px"));
+  attrs_.insert(std::make_pair("smooth", "false"));
+  attrs_.insert(std::make_pair("shape", "circle"));
+  attrs_.insert(std::make_pair("size", "5px"));
+  attrs_.insert(std::make_pair("strokeWidth", "1px"));
+  attrs_.insert(std::make_pair("strokeColor", "#ff0000"));
+  attrs_.insert(std::make_pair("fillColor", "#ff0000"));
+  attrs_.insert(std::make_pair("margin", "1"));
+  attrs_.insert(std::make_pair("percent", "0"));
 
-    // add for the styles
-    styles_.insert(std::make_pair("stroke-width", "32px"));
-    styles_.insert(std::make_pair("start-angle", "240"));
-    styles_.insert(std::make_pair("total-angle", "240"));
+  // add for the styles
+  styles_.insert(std::make_pair("stroke-width", "32px"));
+  styles_.insert(std::make_pair("start-angle", "240"));
+  styles_.insert(std::make_pair("total-angle", "240"));
 }
 } // namespace OHOS::Ace::Framework

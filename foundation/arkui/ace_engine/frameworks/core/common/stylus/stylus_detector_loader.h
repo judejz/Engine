@@ -22,28 +22,31 @@
 #include "interfaces/inner_api/ace/stylus/stylus_detector_interface.h"
 
 namespace OHOS::Ace {
-using StylusDetectorInstance = std::unique_ptr<StylusDetectorInterface, std::function<void(StylusDetectorInterface*)>>;
+using StylusDetectorInstance =
+    std::unique_ptr<StylusDetectorInterface,
+                    std::function<void(StylusDetectorInterface *)>>;
 
-class StylusDetectorLoader final : public std::enable_shared_from_this<StylusDetectorLoader> {
+class StylusDetectorLoader final
+    : public std::enable_shared_from_this<StylusDetectorLoader> {
 public:
-    static std::shared_ptr<StylusDetectorLoader> Load();
-    StylusDetectorLoader() = default;
-    virtual ~StylusDetectorLoader();
+  static std::shared_ptr<StylusDetectorLoader> Load();
+  StylusDetectorLoader() = default;
+  virtual ~StylusDetectorLoader();
 
-    StylusDetectorLoader(const StylusDetectorLoader&) = delete;
-    StylusDetectorLoader(StylusDetectorLoader&&) = delete;
-    StylusDetectorLoader& operator=(const StylusDetectorLoader&) = delete;
-    StylusDetectorLoader& operator=(StylusDetectorLoader&&) = delete;
-    StylusDetectorInstance CreateStylusDetector();
+  StylusDetectorLoader(const StylusDetectorLoader &) = delete;
+  StylusDetectorLoader(StylusDetectorLoader &&) = delete;
+  StylusDetectorLoader &operator=(const StylusDetectorLoader &) = delete;
+  StylusDetectorLoader &operator=(StylusDetectorLoader &&) = delete;
+  StylusDetectorInstance CreateStylusDetector();
 
 private:
-    bool Init();
-    void Close();
+  bool Init();
+  void Close();
 
-    void* libraryHandle_ = nullptr;
-    StylusDetectorInterface* (*createStylusDetectorInstance_)() = nullptr;
-    void (*destroyStylusDetectorInstance_)(StylusDetectorInterface*) = nullptr;
-    bool stylusSoLoaded_ = false;
+  void *libraryHandle_ = nullptr;
+  StylusDetectorInterface *(*createStylusDetectorInstance_)() = nullptr;
+  void (*destroyStylusDetectorInstance_)(StylusDetectorInterface *) = nullptr;
+  bool stylusSoLoaded_ = false;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_STYLUS_STYLUS_DETECTOR_DEFAULT_H

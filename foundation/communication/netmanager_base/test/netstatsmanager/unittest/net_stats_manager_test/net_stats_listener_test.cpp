@@ -21,8 +21,8 @@
 #endif
 
 #include "common_event_support.h"
-#include "net_stats_listener.h"
 #include "net_stats_constants.h"
+#include "net_stats_listener.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -34,21 +34,20 @@ constexpr uint32_t SAVE_MODE = 601;
 
 class NetStatsListenerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 
-    static inline std::shared_ptr<NetStatsListener> instance_ = nullptr;
+  static inline std::shared_ptr<NetStatsListener> instance_ = nullptr;
 };
 
-void NetStatsListenerTest::SetUpTestCase()
-{
-    EventFwk::MatchingSkills matchingSkills;
-    matchingSkills.AddEvent(EventFwk::CommonEventSupport::COMMON_EVENT_SHUTDOWN);
-    EventFwk::CommonEventSubscribeInfo subscribeInfo(matchingSkills);
-    subscribeInfo.SetPriority(1);
-    instance_ = std::make_shared<NetStatsListener>(subscribeInfo);
+void NetStatsListenerTest::SetUpTestCase() {
+  EventFwk::MatchingSkills matchingSkills;
+  matchingSkills.AddEvent(EventFwk::CommonEventSupport::COMMON_EVENT_SHUTDOWN);
+  EventFwk::CommonEventSubscribeInfo subscribeInfo(matchingSkills);
+  subscribeInfo.SetPriority(1);
+  instance_ = std::make_shared<NetStatsListener>(subscribeInfo);
 }
 
 void NetStatsListenerTest::TearDownTestCase() {}
@@ -57,68 +56,67 @@ void NetStatsListenerTest::SetUp() {}
 
 void NetStatsListenerTest::TearDown() {}
 
-HWTEST_F(NetStatsListenerTest, OnReceiveEvent001, TestSize.Level1)
-{
-    instance_->RegisterStatsCallback(EventFwk::CommonEventSupport::COMMON_EVENT_SHUTDOWN,
-                                     [this](const EventFwk::Want &want) { return 0; });
-    EventFwk::Want wantErr;
-    wantErr.SetAction(EventFwk::CommonEventSupport::COMMON_EVENT_POWER_SAVE_MODE_CHANGED);
-    EventFwk::CommonEventData eventData;
-    eventData.SetCode(SAVE_MODE);
-    eventData.SetWant(wantErr);
-    ASSERT_NE(instance_, nullptr);
-    instance_->OnReceiveEvent(eventData);
+HWTEST_F(NetStatsListenerTest, OnReceiveEvent001, TestSize.Level1) {
+  instance_->RegisterStatsCallback(
+      EventFwk::CommonEventSupport::COMMON_EVENT_SHUTDOWN,
+      [this](const EventFwk::Want &want) { return 0; });
+  EventFwk::Want wantErr;
+  wantErr.SetAction(
+      EventFwk::CommonEventSupport::COMMON_EVENT_POWER_SAVE_MODE_CHANGED);
+  EventFwk::CommonEventData eventData;
+  eventData.SetCode(SAVE_MODE);
+  eventData.SetWant(wantErr);
+  ASSERT_NE(instance_, nullptr);
+  instance_->OnReceiveEvent(eventData);
 
-    EventFwk::Want wantOk;
-    wantOk.SetAction(EventFwk::CommonEventSupport::COMMON_EVENT_SHUTDOWN);
-    eventData.SetCode(SAVE_MODE);
-    eventData.SetWant(wantOk);
-    ASSERT_NE(instance_, nullptr);
-    instance_->OnReceiveEvent(eventData);
+  EventFwk::Want wantOk;
+  wantOk.SetAction(EventFwk::CommonEventSupport::COMMON_EVENT_SHUTDOWN);
+  eventData.SetCode(SAVE_MODE);
+  eventData.SetWant(wantOk);
+  ASSERT_NE(instance_, nullptr);
+  instance_->OnReceiveEvent(eventData);
 }
 
-HWTEST_F(NetStatsListenerTest, OnReceiveEvent002, TestSize.Level1)
-{
-    EventFwk::Want want;
-    want.SetAction(EventFwk::CommonEventSupport::COMMON_EVENT_PACKAGE_REMOVED);
-    EventFwk::CommonEventData data;
-    data.SetWant(want);
-    instance_->OnReceiveEvent(data);
-    ASSERT_NE(instance_, nullptr);
+HWTEST_F(NetStatsListenerTest, OnReceiveEvent002, TestSize.Level1) {
+  EventFwk::Want want;
+  want.SetAction(EventFwk::CommonEventSupport::COMMON_EVENT_PACKAGE_REMOVED);
+  EventFwk::CommonEventData data;
+  data.SetWant(want);
+  instance_->OnReceiveEvent(data);
+  ASSERT_NE(instance_, nullptr);
 }
 
-HWTEST_F(NetStatsListenerTest, OnReceiveEvent003, TestSize.Level1)
-{
-    EventFwk::Want want;
-    want.SetAction("net stats test action");
-    EventFwk::CommonEventData data;
-    data.SetWant(want);
-    instance_->OnReceiveEvent(data);
-    ASSERT_NE(instance_, nullptr);
+HWTEST_F(NetStatsListenerTest, OnReceiveEvent003, TestSize.Level1) {
+  EventFwk::Want want;
+  want.SetAction("net stats test action");
+  EventFwk::CommonEventData data;
+  data.SetWant(want);
+  instance_->OnReceiveEvent(data);
+  ASSERT_NE(instance_, nullptr);
 }
 
-HWTEST_F(NetStatsListenerTest, OnReceiveEvent004, TestSize.Level1)
-{
-    const std::string testAction = "net stats test action";
-    NetStatsListener::StatsCallback testCallback = [](const EventFwk::Want &want) { return -1; };
-    instance_->RegisterStatsCallback(testAction, testCallback);
-    EventFwk::Want want;
-    want.SetAction(testAction);
-    EventFwk::CommonEventData data;
-    data.SetWant(want);
-    instance_->OnReceiveEvent(data);
-    ASSERT_NE(instance_, nullptr);
+HWTEST_F(NetStatsListenerTest, OnReceiveEvent004, TestSize.Level1) {
+  const std::string testAction = "net stats test action";
+  NetStatsListener::StatsCallback testCallback =
+      [](const EventFwk::Want &want) { return -1; };
+  instance_->RegisterStatsCallback(testAction, testCallback);
+  EventFwk::Want want;
+  want.SetAction(testAction);
+  EventFwk::CommonEventData data;
+  data.SetWant(want);
+  instance_->OnReceiveEvent(data);
+  ASSERT_NE(instance_, nullptr);
 }
 
-HWTEST_F(NetStatsListenerTest, RegisterStatsCallback001, TestSize.Level1)
-{
-    instance_->RegisterStatsCallback(EventFwk::CommonEventSupport::COMMON_EVENT_PACKAGE_REMOVED, nullptr);
-    EventFwk::Want want;
-    want.SetAction(EventFwk::CommonEventSupport::COMMON_EVENT_PACKAGE_REMOVED);
-    EventFwk::CommonEventData data;
-    data.SetWant(want);
-    instance_->OnReceiveEvent(data);
-    ASSERT_NE(instance_, nullptr);
+HWTEST_F(NetStatsListenerTest, RegisterStatsCallback001, TestSize.Level1) {
+  instance_->RegisterStatsCallback(
+      EventFwk::CommonEventSupport::COMMON_EVENT_PACKAGE_REMOVED, nullptr);
+  EventFwk::Want want;
+  want.SetAction(EventFwk::CommonEventSupport::COMMON_EVENT_PACKAGE_REMOVED);
+  EventFwk::CommonEventData data;
+  data.SetWant(want);
+  instance_->OnReceiveEvent(data);
+  ASSERT_NE(instance_, nullptr);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

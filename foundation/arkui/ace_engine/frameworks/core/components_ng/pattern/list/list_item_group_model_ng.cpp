@@ -29,156 +29,155 @@ namespace OHOS::Ace {
 std::unique_ptr<ListItemGroupModel> ListItemGroupModel::instance_ = nullptr;
 std::mutex ListItemGroupModel::mutex_;
 
-ListItemGroupModel* ListItemGroupModel::GetInstance()
-{
+ListItemGroupModel *ListItemGroupModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::ListItemGroupModelNG());
+      instance_.reset(new NG::ListItemGroupModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::ListItemGroupModelNG());
-            } else {
-                instance_.reset(new Framework::ListItemGroupModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::ListItemGroupModelNG());
+      } else {
+        instance_.reset(new Framework::ListItemGroupModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::NG {
 
-void ListItemGroupModelNG::Create(V2::ListItemGroupStyle listItemGroupStyle)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::LIST_ITEM_GROUP_ETS_TAG, nodeId);
-    auto frameNode =
-        FrameNode::GetOrCreateFrameNode(V2::LIST_ITEM_GROUP_ETS_TAG, nodeId, [itemGroupStyle = listItemGroupStyle]() {
-            return AceType::MakeRefPtr<ListItemGroupPattern>(nullptr, itemGroupStyle);
-        });
-    stack->Push(frameNode);
+void ListItemGroupModelNG::Create(V2::ListItemGroupStyle listItemGroupStyle) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::LIST_ITEM_GROUP_ETS_TAG,
+                          nodeId);
+  auto frameNode = FrameNode::GetOrCreateFrameNode(
+      V2::LIST_ITEM_GROUP_ETS_TAG, nodeId,
+      [itemGroupStyle = listItemGroupStyle]() {
+        return AceType::MakeRefPtr<ListItemGroupPattern>(nullptr,
+                                                         itemGroupStyle);
+      });
+  stack->Push(frameNode);
 }
 
-RefPtr<FrameNode> ListItemGroupModelNG::CreateFrameNode(int32_t nodeId)
-{
-    auto frameNode = FrameNode::CreateFrameNode(V2::LIST_ITEM_GROUP_ETS_TAG, nodeId,
-        AceType::MakeRefPtr<ListItemGroupPattern>(nullptr, V2::ListItemGroupStyle::NONE));
-    return frameNode;
+RefPtr<FrameNode> ListItemGroupModelNG::CreateFrameNode(int32_t nodeId) {
+  auto frameNode =
+      FrameNode::CreateFrameNode(V2::LIST_ITEM_GROUP_ETS_TAG, nodeId,
+                                 AceType::MakeRefPtr<ListItemGroupPattern>(
+                                     nullptr, V2::ListItemGroupStyle::NONE));
+  return frameNode;
 }
 
-void ListItemGroupModelNG::SetSpace(const Dimension& space)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(ListItemGroupLayoutProperty, Space, space);
+void ListItemGroupModelNG::SetSpace(const Dimension &space) {
+  ACE_UPDATE_LAYOUT_PROPERTY(ListItemGroupLayoutProperty, Space, space);
 }
 
-void ListItemGroupModelNG::SetDivider(const V2::ItemDivider& divider)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(ListItemGroupLayoutProperty, Divider, divider);
+void ListItemGroupModelNG::SetDivider(const V2::ItemDivider &divider) {
+  ACE_UPDATE_LAYOUT_PROPERTY(ListItemGroupLayoutProperty, Divider, divider);
 }
 
-void ListItemGroupModelNG::SetHeader(std::function<void()>&& header)
-{
-    RefPtr<NG::UINode> headerNode;
-    if (header) {
-        NG::ScopedViewStackProcessor builderViewStackProcessor;
-        header();
-        headerNode = NG::ViewStackProcessor::GetInstance()->Finish();
-    }
-    CHECK_NULL_VOID(headerNode);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<ListItemGroupPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->AddHeader(headerNode);
+void ListItemGroupModelNG::SetHeader(std::function<void()> &&header) {
+  RefPtr<NG::UINode> headerNode;
+  if (header) {
+    NG::ScopedViewStackProcessor builderViewStackProcessor;
+    header();
+    headerNode = NG::ViewStackProcessor::GetInstance()->Finish();
+  }
+  CHECK_NULL_VOID(headerNode);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<ListItemGroupPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->AddHeader(headerNode);
 }
 
-void ListItemGroupModelNG::SetFooter(std::function<void()>&& footer)
-{
-    RefPtr<NG::UINode> footerNode;
-    if (footer) {
-        NG::ScopedViewStackProcessor builderViewStackProcessor;
-        footer();
-        footerNode = NG::ViewStackProcessor::GetInstance()->Finish();
-    }
-    CHECK_NULL_VOID(footerNode);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<ListItemGroupPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->AddFooter(footerNode);
+void ListItemGroupModelNG::SetFooter(std::function<void()> &&footer) {
+  RefPtr<NG::UINode> footerNode;
+  if (footer) {
+    NG::ScopedViewStackProcessor builderViewStackProcessor;
+    footer();
+    footerNode = NG::ViewStackProcessor::GetInstance()->Finish();
+  }
+  CHECK_NULL_VOID(footerNode);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<ListItemGroupPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->AddFooter(footerNode);
 }
 
-void ListItemGroupModelNG::SetDivider(FrameNode* frameNode, const V2::ItemDivider& divider)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(ListItemGroupLayoutProperty, Divider, divider, frameNode);
+void ListItemGroupModelNG::SetDivider(FrameNode *frameNode,
+                                      const V2::ItemDivider &divider) {
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(ListItemGroupLayoutProperty, Divider, divider,
+                                  frameNode);
 }
 
-void ListItemGroupModelNG::SetHeader(FrameNode* frameNode, FrameNode* headerNode)
-{
-    CHECK_NULL_VOID(headerNode);
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<ListItemGroupPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->AddHeader(AceType::Claim<UINode>(headerNode));
+void ListItemGroupModelNG::SetHeader(FrameNode *frameNode,
+                                     FrameNode *headerNode) {
+  CHECK_NULL_VOID(headerNode);
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<ListItemGroupPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->AddHeader(AceType::Claim<UINode>(headerNode));
 }
 
-void ListItemGroupModelNG::SetFooter(FrameNode* frameNode, FrameNode* footerNode)
-{
-    CHECK_NULL_VOID(footerNode);
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<ListItemGroupPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->AddFooter(AceType::Claim<UINode>(footerNode));
+void ListItemGroupModelNG::SetFooter(FrameNode *frameNode,
+                                     FrameNode *footerNode) {
+  CHECK_NULL_VOID(footerNode);
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<ListItemGroupPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->AddFooter(AceType::Claim<UINode>(footerNode));
 }
 
-RefPtr<ListChildrenMainSize> ListItemGroupModelNG::GetOrCreateListChildrenMainSize()
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_RETURN(frameNode, nullptr);
-    auto pattern = frameNode->GetPattern<ListItemGroupPattern>();
-    CHECK_NULL_RETURN(pattern, nullptr);
-    return pattern->GetOrCreateListChildrenMainSize();
+RefPtr<ListChildrenMainSize>
+ListItemGroupModelNG::GetOrCreateListChildrenMainSize() {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_RETURN(frameNode, nullptr);
+  auto pattern = frameNode->GetPattern<ListItemGroupPattern>();
+  CHECK_NULL_RETURN(pattern, nullptr);
+  return pattern->GetOrCreateListChildrenMainSize();
 }
 
 void ListItemGroupModelNG::SetListChildrenMainSize(
-    FrameNode* frameNode, float defaultSize, const std::vector<float>& mainSize)
-{
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<ListItemGroupPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->SetListChildrenMainSize(defaultSize, mainSize);
+    FrameNode *frameNode, float defaultSize,
+    const std::vector<float> &mainSize) {
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<ListItemGroupPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->SetListChildrenMainSize(defaultSize, mainSize);
 }
 
-void ListItemGroupModelNG::ResetListChildrenMainSize(FrameNode* frameNode)
-{
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<ListItemGroupPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->ResetChildrenSize();
+void ListItemGroupModelNG::ResetListChildrenMainSize(FrameNode *frameNode) {
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<ListItemGroupPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->ResetChildrenSize();
 }
 
-V2::ItemDivider ListItemGroupModelNG::GetDivider(FrameNode* frameNode)
-{
-    V2::ItemDivider value;
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(ListItemGroupLayoutProperty, Divider, value, frameNode, value);
-    return value;
+V2::ItemDivider ListItemGroupModelNG::GetDivider(FrameNode *frameNode) {
+  V2::ItemDivider value;
+  ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+      ListItemGroupLayoutProperty, Divider, value, frameNode, value);
+  return value;
 }
 
-void ListItemGroupModelNG::SetSpace(FrameNode* frameNode, const Dimension& space)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(ListItemGroupLayoutProperty, Space, space, frameNode);
+void ListItemGroupModelNG::SetSpace(FrameNode *frameNode,
+                                    const Dimension &space) {
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(ListItemGroupLayoutProperty, Space, space,
+                                  frameNode);
 }
 
-void ListItemGroupModelNG::SetStyle(FrameNode* frameNode, V2::ListItemGroupStyle style)
-{
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<ListItemGroupPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->SetListItemGroupStyle(style);
+void ListItemGroupModelNG::SetStyle(FrameNode *frameNode,
+                                    V2::ListItemGroupStyle style) {
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<ListItemGroupPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->SetListItemGroupStyle(style);
 }
 } // namespace OHOS::Ace::NG

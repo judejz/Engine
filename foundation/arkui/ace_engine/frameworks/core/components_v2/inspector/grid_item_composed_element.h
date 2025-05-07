@@ -24,31 +24,30 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT GridItemComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(GridItemComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(GridItemComposedElement, InspectorComposedElement)
 
 public:
-    explicit GridItemComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~GridItemComposedElement() override = default;
+  explicit GridItemComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~GridItemComposedElement() override = default;
 
-    void Dump() override;
+  void Dump() override;
 
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetRowStart() const;
-    std::string GetRowEnd() const;
-    std::string GetColumnStart() const;
-    std::string GetColumnEnd() const;
-    std::string GetForceRebuild() const;
-    std::string GetSelectable() const;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetRowStart() const;
+  std::string GetRowEnd() const;
+  std::string GetColumnStart() const;
+  std::string GetColumnEnd() const;
+  std::string GetForceRebuild() const;
+  std::string GetSelectable() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return GridLayoutItemElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return GridLayoutItemElement::TypeId();
+  }
 
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<BoxElement>(BoxElement::TypeId());
-    }
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<BoxElement>(BoxElement::TypeId());
+  }
 };
 
 } // namespace OHOS::Ace::V2

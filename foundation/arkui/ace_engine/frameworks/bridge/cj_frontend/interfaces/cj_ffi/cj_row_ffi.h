@@ -23,7 +23,8 @@
 
 extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkRowCreate();
-CJ_EXPORT void FfiOHOSAceFrameworkRowCreateWithSpace(double space, int32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkRowCreateWithSpace(double space,
+                                                     int32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkRowSetAlignItems(int32_t alignItems);
 CJ_EXPORT void FfiOHOSAceFrameworkRowSetJustifyContent(int32_t justifyContent);
 CJ_EXPORT void FfiOHOSAceFrameworkRowSetHeight(double height, int32_t unit);

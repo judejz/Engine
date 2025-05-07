@@ -28,64 +28,60 @@ constexpr int32_t DEFAULT_CIRCLE_RADIUS = 14;
 constexpr int32_t DEFAULT_STROKE_WIDTH = 34;
 
 class PatternCompleteEvent : public BaseEventInfo {
-    DECLARE_RELATIONSHIP_OF_CLASSES(PatternCompleteEvent, BaseEventInfo);
+  DECLARE_RELATIONSHIP_OF_CLASSES(PatternCompleteEvent, BaseEventInfo);
 
 public:
-    explicit PatternCompleteEvent(std::vector<int> input) : BaseEventInfo("patternCompleteEvent"), input_(input) {}
-    ~PatternCompleteEvent() = default;
-    std::vector<int> GetInput() const
-    {
-        return input_;
-    }
+  explicit PatternCompleteEvent(std::vector<int> input)
+      : BaseEventInfo("patternCompleteEvent"), input_(input) {}
+  ~PatternCompleteEvent() = default;
+  std::vector<int> GetInput() const { return input_; }
 
 private:
-    std::vector<int> input_;
+  std::vector<int> input_;
 };
 class ACE_EXPORT PatternLockComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(PatternLockComponent, RenderComponent);
+  DECLARE_ACE_TYPE(PatternLockComponent, RenderComponent);
 
 public:
-    PatternLockComponent();
-    ~PatternLockComponent() override = default;
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
-    void SetCircleRadius(const Dimension& circleRadius);
-    void SetSideLength(const Dimension& sideLength);
-    void SetRegularColor(const Color& regularColor);
-    void SetSelectedColor(const Color& selectedColor);
-    void SetActiveColor(const Color& regularColor);
-    void SetPathColor(const Color& regularColor);
-    void SetStrokeWidth(const Dimension& lineWidth);
-    void SetAutoReset(bool isAutoReset);
-    const Dimension& GetCircleRadius() const;
-    const Dimension& GetSideLength() const;
-    const Dimension& GetStrokeWidth() const;
-    const Color& GetRegularColor() const;
-    const Color& GetSelectedColor() const;
-    const Color& GetActiveColor() const;
-    const Color& GetPathColor() const;
-    bool GetAutoReset() const;
-    void SetPatternCompleteEvent(const EventMarker& event)
-    {
-        patternCompleteEvent_ = event;
-    }
-    const EventMarker& GetPatternCompleteEvent() const
-    {
-        return patternCompleteEvent_;
-    }
-    RefPtr<V2::PatternLockController> GetPatternLockController() const;
+  PatternLockComponent();
+  ~PatternLockComponent() override = default;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  void SetCircleRadius(const Dimension &circleRadius);
+  void SetSideLength(const Dimension &sideLength);
+  void SetRegularColor(const Color &regularColor);
+  void SetSelectedColor(const Color &selectedColor);
+  void SetActiveColor(const Color &regularColor);
+  void SetPathColor(const Color &regularColor);
+  void SetStrokeWidth(const Dimension &lineWidth);
+  void SetAutoReset(bool isAutoReset);
+  const Dimension &GetCircleRadius() const;
+  const Dimension &GetSideLength() const;
+  const Dimension &GetStrokeWidth() const;
+  const Color &GetRegularColor() const;
+  const Color &GetSelectedColor() const;
+  const Color &GetActiveColor() const;
+  const Color &GetPathColor() const;
+  bool GetAutoReset() const;
+  void SetPatternCompleteEvent(const EventMarker &event) {
+    patternCompleteEvent_ = event;
+  }
+  const EventMarker &GetPatternCompleteEvent() const {
+    return patternCompleteEvent_;
+  }
+  RefPtr<V2::PatternLockController> GetPatternLockController() const;
 
 private:
-    Dimension circleRadius_ { DEFAULT_CIRCLE_RADIUS, DimensionUnit::VP };
-    Dimension sideLength_ { DEFAULT_SIDE_LENGTH, DimensionUnit::VP };
-    Color regularColor_;
-    Color selectedColor_;
-    Color pathColor_;
-    Color activeColor_;
-    EventMarker patternCompleteEvent_;
-    RefPtr<V2::PatternLockController> patternLockController_;
-    Dimension strokeWidth_ { DEFAULT_STROKE_WIDTH, DimensionUnit::VP };
-    bool autoReset_ = true;
+  Dimension circleRadius_{DEFAULT_CIRCLE_RADIUS, DimensionUnit::VP};
+  Dimension sideLength_{DEFAULT_SIDE_LENGTH, DimensionUnit::VP};
+  Color regularColor_;
+  Color selectedColor_;
+  Color pathColor_;
+  Color activeColor_;
+  EventMarker patternCompleteEvent_;
+  RefPtr<V2::PatternLockController> patternLockController_;
+  Dimension strokeWidth_{DEFAULT_STROKE_WIDTH, DimensionUnit::VP};
+  bool autoReset_ = true;
 };
 } // namespace OHOS::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_PATTERN_LOCK_PATTERN_LOCK_COMPONENT_H

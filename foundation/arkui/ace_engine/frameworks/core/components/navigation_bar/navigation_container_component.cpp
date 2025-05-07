@@ -38,123 +38,136 @@ constexpr double SECTION_CONTENT_PART_WEIGHT = 2.0;
 
 } // namespace
 
-RefPtr<RenderNode> NavigationContainerComponent::CreateRenderNode()
-{
+RefPtr<RenderNode> NavigationContainerComponent::CreateRenderNode() {
 #ifndef WEARABLE_PRODUCT
-    return RenderNavigationContainer::Create();
+  return RenderNavigationContainer::Create();
 #else
-    return RenderFlex::Create();
+  return RenderFlex::Create();
 #endif
 }
 
-RefPtr<Element> NavigationContainerComponent::CreateElement()
-{
+RefPtr<Element> NavigationContainerComponent::CreateElement() {
 #ifndef WEARABLE_PRODUCT
-    return AceType::MakeRefPtr<NavigationContainerElement>();
+  return AceType::MakeRefPtr<NavigationContainerElement>();
 #else
-    return AceType::MakeRefPtr<FlexElement>();
+  return AceType::MakeRefPtr<FlexElement>();
 #endif
 }
 
-uint32_t NavigationContainerComponent::GetGlobalTabControllerId()
-{
-    return ++g_navigationTabControllerId;
+uint32_t NavigationContainerComponent::GetGlobalTabControllerId() {
+  return ++g_navigationTabControllerId;
 }
 
 RefPtr<ComposedComponent> NavigationContainerComponent::BuildToolBar(
-    const RefPtr<NavigationDeclaration>& declaration, const RefPtr<TabController>& controller)
-{
+    const RefPtr<NavigationDeclaration> &declaration,
+    const RefPtr<TabController> &controller) {
 #ifndef WEARABLE_PRODUCT
-    std::list<RefPtr<Component>> tabBarItems;
-    for (const auto& item : declaration->toolbarItems) {
-        if (!item->icon.empty()) {
-            auto itemContainer = AceType::MakeRefPtr<ColumnComponent>(
-                FlexAlign::CENTER, FlexAlign::CENTER, std::list<RefPtr<OHOS::Ace::Component>>());
-            auto iconBox = AceType::MakeRefPtr<BoxComponent>();
-            iconBox->SetChild(AceType::MakeRefPtr<ImageComponent>(item->icon));
-            iconBox->SetHeight(BOTTOM_TAB_ICON_SIZE, DimensionUnit::VP);
-            iconBox->SetWidth(BOTTOM_TAB_ICON_SIZE, DimensionUnit::VP);
-            itemContainer->AppendChild(iconBox);
-            auto padding = AceType::MakeRefPtr<PaddingComponent>();
-            padding->SetPaddingTop(Dimension(BOTTOM_TAB_ICON_AND_TEXT_PADDING, DimensionUnit::VP));
-            itemContainer->AppendChild(padding);
-            itemContainer->AppendChild(AceType::MakeRefPtr<TextComponent>(item->value));
-            tabBarItems.push_back(AceType::MakeRefPtr<TabBarItemComponent>(itemContainer));
-        } else {
-            tabBarItems.push_back(
-                AceType::MakeRefPtr<TabBarItemComponent>(AceType::MakeRefPtr<TextComponent>(item->value)));
-        }
-    }
-    auto tabBar = AceType::MakeRefPtr<TabBarComponent>(tabBarItems, controller);
-    auto theme = AceType::MakeRefPtr<ThemeManagerImpl>()->GetTheme<TabTheme>();
-    tabBar->InitBottomTabStyle(theme);
-
-    auto component = declaration->toolBarBuilder;
-    auto display = AceType::MakeRefPtr<DisplayComponent>();
-    if (component) {
-        display->SetChild(component);
+  std::list<RefPtr<Component>> tabBarItems;
+  for (const auto &item : declaration->toolbarItems) {
+    if (!item->icon.empty()) {
+      auto itemContainer = AceType::MakeRefPtr<ColumnComponent>(
+          FlexAlign::CENTER, FlexAlign::CENTER,
+          std::list<RefPtr<OHOS::Ace::Component>>());
+      auto iconBox = AceType::MakeRefPtr<BoxComponent>();
+      iconBox->SetChild(AceType::MakeRefPtr<ImageComponent>(item->icon));
+      iconBox->SetHeight(BOTTOM_TAB_ICON_SIZE, DimensionUnit::VP);
+      iconBox->SetWidth(BOTTOM_TAB_ICON_SIZE, DimensionUnit::VP);
+      itemContainer->AppendChild(iconBox);
+      auto padding = AceType::MakeRefPtr<PaddingComponent>();
+      padding->SetPaddingTop(
+          Dimension(BOTTOM_TAB_ICON_AND_TEXT_PADDING, DimensionUnit::VP));
+      itemContainer->AppendChild(padding);
+      itemContainer->AppendChild(
+          AceType::MakeRefPtr<TextComponent>(item->value));
+      tabBarItems.push_back(
+          AceType::MakeRefPtr<TabBarItemComponent>(itemContainer));
     } else {
-        display->SetChild(tabBar);
+      tabBarItems.push_back(AceType::MakeRefPtr<TabBarItemComponent>(
+          AceType::MakeRefPtr<TextComponent>(item->value)));
     }
-    RefPtr<BoxComponent> tabBarBox = AceType::MakeRefPtr<BoxComponent>();
-    tabBarBox->SetChild(display);
-    tabBarBox->SetDeliverMinToChild(false);
-    tabBarBox->SetEnableDebugBoundary(true);
-    if (!declaration->HasToolBar()) {
-        display->SetOpacity(0.0, declaration->animationOption);
-        tabBarBox->SetHeight(Dimension(0.0, DimensionUnit::VP), declaration->animationOption);
-    } else {
-        display->SetOpacity(1.0, declaration->animationOption);
-        tabBarBox->SetHeight(theme->GetDefaultHeight(), declaration->animationOption);
-    }
+  }
+  auto tabBar = AceType::MakeRefPtr<TabBarComponent>(tabBarItems, controller);
+  auto theme = AceType::MakeRefPtr<ThemeManagerImpl>()->GetTheme<TabTheme>();
+  tabBar->InitBottomTabStyle(theme);
 
-    return AceType::MakeRefPtr<ComposedComponent>("navigation", "navigationToolBarComposed", tabBarBox);
+  auto component = declaration->toolBarBuilder;
+  auto display = AceType::MakeRefPtr<DisplayComponent>();
+  if (component) {
+    display->SetChild(component);
+  } else {
+    display->SetChild(tabBar);
+  }
+  RefPtr<BoxComponent> tabBarBox = AceType::MakeRefPtr<BoxComponent>();
+  tabBarBox->SetChild(display);
+  tabBarBox->SetDeliverMinToChild(false);
+  tabBarBox->SetEnableDebugBoundary(true);
+  if (!declaration->HasToolBar()) {
+    display->SetOpacity(0.0, declaration->animationOption);
+    tabBarBox->SetHeight(Dimension(0.0, DimensionUnit::VP),
+                         declaration->animationOption);
+  } else {
+    display->SetOpacity(1.0, declaration->animationOption);
+    tabBarBox->SetHeight(theme->GetDefaultHeight(),
+                         declaration->animationOption);
+  }
+
+  return AceType::MakeRefPtr<ComposedComponent>(
+      "navigation", "navigationToolBarComposed", tabBarBox);
 #else
-    return nullptr;
+  return nullptr;
 #endif
 }
 
-bool NavigationContainerComponent::NeedSection() const
-{
-    bool isSupportDeviceType = SystemProperties::GetDeviceType() == DeviceType::TABLET ||
-        SystemProperties::GetDeviceType() == DeviceType::TWO_IN_ONE;
-    bool isWideScreen = SystemProperties::GetDeviceOrientation() == DeviceOrientation::LANDSCAPE;
-    return isSupportDeviceType && isWideScreen;
+bool NavigationContainerComponent::NeedSection() const {
+  bool isSupportDeviceType =
+      SystemProperties::GetDeviceType() == DeviceType::TABLET ||
+      SystemProperties::GetDeviceType() == DeviceType::TWO_IN_ONE;
+  bool isWideScreen =
+      SystemProperties::GetDeviceOrientation() == DeviceOrientation::LANDSCAPE;
+  return isSupportDeviceType && isWideScreen;
 }
 
-void NavigationContainerComponent::Build(const WeakPtr<PipelineContext>& context, int32_t menuCount)
-{
-    if (!declaration_) {
-        return;
-    }
+void NavigationContainerComponent::Build(
+    const WeakPtr<PipelineContext> &context, int32_t menuCount) {
+  if (!declaration_) {
+    return;
+  }
 
-    auto content = GetChildren();
-    ClearChildren();
+  auto content = GetChildren();
+  ClearChildren();
 
-    auto originalContent = AceType::MakeRefPtr<ColumnComponent>(FlexAlign::FLEX_START, FlexAlign::FLEX_START, content);
-    RefPtr<ColumnComponent> fixPart = AceType::MakeRefPtr<ColumnComponent>(
-        FlexAlign::FLEX_START, FlexAlign::FLEX_START, std::list<RefPtr<OHOS::Ace::Component>>());
-    fixPart->AppendChild(NavigationBarBuilder(declaration_, "navigationBar", direction_).Build(context, menuCount));
-    auto originalFlexItem = AceType::MakeRefPtr<FlexItemComponent>(1.0, 1.0, 0.0, originalContent);
-    originalFlexItem->SetFlexWeight(0.0);
-    fixPart->AppendChild(originalFlexItem);
-    tabController_ = TabController::GetController(GetGlobalTabControllerId());
-    fixPart->AppendChild(NavigationContainerComponent::BuildToolBar(declaration_, tabController_));
+  auto originalContent = AceType::MakeRefPtr<ColumnComponent>(
+      FlexAlign::FLEX_START, FlexAlign::FLEX_START, content);
+  RefPtr<ColumnComponent> fixPart = AceType::MakeRefPtr<ColumnComponent>(
+      FlexAlign::FLEX_START, FlexAlign::FLEX_START,
+      std::list<RefPtr<OHOS::Ace::Component>>());
+  fixPart->AppendChild(
+      NavigationBarBuilder(declaration_, "navigationBar", direction_)
+          .Build(context, menuCount));
+  auto originalFlexItem =
+      AceType::MakeRefPtr<FlexItemComponent>(1.0, 1.0, 0.0, originalContent);
+  originalFlexItem->SetFlexWeight(0.0);
+  fixPart->AppendChild(originalFlexItem);
+  tabController_ = TabController::GetController(GetGlobalTabControllerId());
+  fixPart->AppendChild(
+      NavigationContainerComponent::BuildToolBar(declaration_, tabController_));
 
-    if (NeedSection()) {
-        auto rootContainer = AceType::MakeRefPtr<RowComponent>(
-            FlexAlign::FLEX_START, FlexAlign::FLEX_START, std::list<RefPtr<OHOS::Ace::Component>>());
-        fixPart->SetFlexWeight(SECTION_INDEX_PART_WEIGHT);
-        rootContainer->AppendChild(fixPart);
+  if (NeedSection()) {
+    auto rootContainer = AceType::MakeRefPtr<RowComponent>(
+        FlexAlign::FLEX_START, FlexAlign::FLEX_START,
+        std::list<RefPtr<OHOS::Ace::Component>>());
+    fixPart->SetFlexWeight(SECTION_INDEX_PART_WEIGHT);
+    rootContainer->AppendChild(fixPart);
 
-        auto sectionPart = AceType::MakeRefPtr<StageComponent>(std::list<RefPtr<Component>>(), true);
-        sectionPart->SetFlexWeight(SECTION_CONTENT_PART_WEIGHT);
-        rootContainer->AppendChild(sectionPart);
+    auto sectionPart = AceType::MakeRefPtr<StageComponent>(
+        std::list<RefPtr<Component>>(), true);
+    sectionPart->SetFlexWeight(SECTION_CONTENT_PART_WEIGHT);
+    rootContainer->AppendChild(sectionPart);
 
-        AppendChild(rootContainer);
-    } else {
-        AppendChild(fixPart);
-    }
+    AppendChild(rootContainer);
+  } else {
+    AppendChild(fixPart);
+  }
 }
 
 } // namespace OHOS::Ace

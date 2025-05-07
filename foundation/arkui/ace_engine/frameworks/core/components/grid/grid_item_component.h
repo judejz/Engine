@@ -24,27 +24,24 @@
 namespace OHOS::Ace {
 
 class GridItemComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(GridItemComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(GridItemComponent, SoleChildComponent);
 
 public:
-    GridItemComponent() = default;
-    explicit GridItemComponent(const RefPtr<Component>& child)
-        : SoleChildComponent(child) {}
-    ~GridItemComponent() override = default;
+  GridItemComponent() = default;
+  explicit GridItemComponent(const RefPtr<Component> &child)
+      : SoleChildComponent(child) {}
+  ~GridItemComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 
-    void SetColumnSpan(int32_t columnSpan);
+  void SetColumnSpan(int32_t columnSpan);
 
-    int32_t GetColumnSpan() const
-    {
-        return columnSpan_;
-    }
+  int32_t GetColumnSpan() const { return columnSpan_; }
 
 private:
-    int32_t columnSpan_ = DEFAULT_COLUMN_SPAN;
+  int32_t columnSpan_ = DEFAULT_COLUMN_SPAN;
 };
 
 } // namespace OHOS::Ace

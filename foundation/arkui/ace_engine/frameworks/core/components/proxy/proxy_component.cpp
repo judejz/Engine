@@ -18,8 +18,7 @@
 #include "core/components/proxy/proxy_element.h"
 
 namespace OHOS::Ace {
-RefPtr<Element> ProxyComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<ProxyElement>();
+RefPtr<Element> ProxyComponent::CreateElement() {
+  return AceType::MakeRefPtr<ProxyElement>();
 }
 } // namespace OHOS::Ace

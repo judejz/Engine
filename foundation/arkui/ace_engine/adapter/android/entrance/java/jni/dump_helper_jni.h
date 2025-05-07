@@ -24,14 +24,14 @@ namespace OHOS::Ace::Platform {
 
 class DumpHelperJni {
 public:
-    DumpHelperJni() = default;
-    ~DumpHelperJni() = default;
+  DumpHelperJni() = default;
+  ~DumpHelperJni() = default;
 
-    static bool Register(const std::shared_ptr<JNIEnv>& env);
+  static bool Register(const std::shared_ptr<JNIEnv> &env);
 
 private:
-    static void Dump(
-        JNIEnv* env, jclass myClass, jint instanceId, jstring prefix, jobject fileDescriptor, jobjectArray args);
+  static void Dump(JNIEnv *env, jclass myClass, jint instanceId, jstring prefix,
+                   jobject fileDescriptor, jobjectArray args);
 };
 
 } // namespace OHOS::Ace::Platform

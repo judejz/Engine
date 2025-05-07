@@ -30,114 +30,92 @@ class InspectorFilter;
 
 // CustomNode is the frame node of @Component struct.
 class ACE_EXPORT CustomNode : public UINode, public CustomNodeBase {
-    DECLARE_ACE_TYPE(CustomNode, UINode, CustomNodeBase);
+  DECLARE_ACE_TYPE(CustomNode, UINode, CustomNodeBase);
 
 public:
-    static RefPtr<CustomNode> CreateCustomNode(int32_t nodeId, const std::string& viewKey);
+  static RefPtr<CustomNode> CreateCustomNode(int32_t nodeId,
+                                             const std::string &viewKey);
 
-    CustomNode(int32_t nodeId, const std::string& viewKey);
-    ~CustomNode() override = default;
+  CustomNode(int32_t nodeId, const std::string &viewKey);
+  ~CustomNode() override = default;
 
-    void AdjustLayoutWrapperTree(const RefPtr<LayoutWrapperNode>& parent, bool forceMeasure, bool forceLayout) override;
+  void AdjustLayoutWrapperTree(const RefPtr<LayoutWrapperNode> &parent,
+                               bool forceMeasure, bool forceLayout) override;
 
-    RefPtr<LayoutWrapperNode> CreateLayoutWrapper(bool forceMeasure = false, bool forceLayout = false) override;
+  RefPtr<LayoutWrapperNode>
+  CreateLayoutWrapper(bool forceMeasure = false,
+                      bool forceLayout = false) override;
 
-    bool IsAtomicNode() const override
-    {
-        return true;
+  bool IsAtomicNode() const override { return true; }
+
+  void SetRenderFunction(const RenderFunction &renderFunction) override {
+    renderFunction_ = renderFunction;
+  }
+
+  void Build(std::shared_ptr<std::list<ExtraInfo>> extraInfos) override;
+
+  int32_t FrameCount() const override { return 1; }
+
+  int32_t CurrentFrameCount() const override { return 1; }
+
+  void Render();
+
+  void SetCompleteReloadFunc(RenderFunction &&func) override {
+    completeReloadFunc_ = std::move(func);
+  }
+  ACE_FORCE_EXPORT void FlushReload();
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    json->PutExtAttr("viewKey", viewKey_.c_str(), filter);
+  }
 
-    void SetRenderFunction(const RenderFunction& renderFunction) override
-    {
-        renderFunction_ = renderFunction;
-    }
+  void FromJson(const std::unique_ptr<JsonValue> &json) override {}
 
-    void Build(std::shared_ptr<std::list<ExtraInfo>> extraInfos) override;
+  std::string GetCustomTag() override { return jsViewName_; }
 
-    int32_t FrameCount() const override
-    {
-        return 1;
-    }
+  void MarkNeedSyncRenderTree(bool needRebuild = false) override;
+  RefPtr<UINode> GetFrameChildByIndex(uint32_t index, bool needBuild,
+                                      bool isCache = false,
+                                      bool addToRenderTree = false) override;
+  bool RenderCustomChild(int64_t deadline) override;
+  void SetJSViewActive(bool active, bool isLazyForEachNode = false) override;
 
-    int32_t CurrentFrameCount() const override
-    {
-        return 1;
-    }
+  bool GetJsActive() { return prevJsActive_; }
 
-    void Render();
+  void SetJsActive(bool active) { prevJsActive_ = active; }
 
-    void SetCompleteReloadFunc(RenderFunction&& func) override
-    {
-        completeReloadFunc_ = std::move(func);
-    }
-    ACE_FORCE_EXPORT void FlushReload();
+  void SetExtraInfos(const std::list<ExtraInfo> extraInfos) {
+    extraInfos_ = std::move(extraInfos);
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        json->PutExtAttr("viewKey", viewKey_.c_str(), filter);
-    }
+  const std::list<ExtraInfo> GetExtraInfos() const { return extraInfos_; }
 
-    void FromJson(const std::unique_ptr<JsonValue>& json) override {}
+  void DoSetActiveChildRange(int32_t start, int32_t end, int32_t cacheStart,
+                             int32_t cacheEnd) override;
 
-    std::string GetCustomTag() override
-    {
-        return jsViewName_;
-    }
+  const WeakPtr<UINode> &GetNavigationNode() const { return navigationNode_; }
 
-    void MarkNeedSyncRenderTree(bool needRebuild = false) override;
-    RefPtr<UINode> GetFrameChildByIndex(uint32_t index, bool needBuild, bool isCache = false,
-        bool addToRenderTree = false) override;
-    bool RenderCustomChild(int64_t deadline) override;
-    void SetJSViewActive(bool active, bool isLazyForEachNode = false) override;
+  void SetNavigationNode(const WeakPtr<UINode> &navigationNode) {
+    navigationNode_ = navigationNode;
+  }
 
-    bool GetJsActive()
-    {
-        return prevJsActive_;
-    }
+  std::unique_ptr<JsonValue> GetStateInspectorInfo();
 
-    void SetJsActive(bool active)
-    {
-        prevJsActive_ = active;
-    }
-
-    void SetExtraInfos(const std::list<ExtraInfo> extraInfos)
-    {
-        extraInfos_ = std::move(extraInfos);
-    }
-
-    const std::list<ExtraInfo> GetExtraInfos() const
-    {
-        return extraInfos_;
-    }
-
-    void DoSetActiveChildRange(int32_t start, int32_t end, int32_t cacheStart, int32_t cacheEnd) override;
-
-    const WeakPtr<UINode>& GetNavigationNode() const
-    {
-        return navigationNode_;
-    }
-
-    void SetNavigationNode(const WeakPtr<UINode>& navigationNode)
-    {
-        navigationNode_ = navigationNode;
-    }
-
-    std::unique_ptr<JsonValue> GetStateInspectorInfo();
-
-    void FireCustomDisappear() override;
+  void FireCustomDisappear() override;
 
 private:
-    std::string viewKey_;
-    RenderFunction renderFunction_;
-    RenderFunction completeReloadFunc_;
-    bool needMarkParent_ = true;
-    bool prevJsActive_ = true;
-    std::list<ExtraInfo> extraInfos_;
-    WeakPtr<UINode> navigationNode_;
+  std::string viewKey_;
+  RenderFunction renderFunction_;
+  RenderFunction completeReloadFunc_;
+  bool needMarkParent_ = true;
+  bool prevJsActive_ = true;
+  std::list<ExtraInfo> extraInfos_;
+  WeakPtr<UINode> navigationNode_;
 };
 } // namespace OHOS::Ace::NG
 

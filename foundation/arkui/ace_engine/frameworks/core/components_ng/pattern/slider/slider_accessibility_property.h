@@ -20,30 +20,25 @@
 
 namespace OHOS::Ace::NG {
 class SliderAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(SliderAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(SliderAccessibilityProperty, AccessibilityProperty);
 
 public:
-    SliderAccessibilityProperty() = default;
+  SliderAccessibilityProperty() = default;
 
-    ~SliderAccessibilityProperty() override = default;
+  ~SliderAccessibilityProperty() override = default;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
-    bool HasRange() const override
-    {
-        return true;
-    }
+  bool HasRange() const override { return true; }
 
-    AccessibilityValue GetAccessibilityValue() const override;
+  AccessibilityValue GetAccessibilityValue() const override;
 
-    bool IsScrollable() const override
-    {
-        return true;
-    }
+  bool IsScrollable() const override { return true; }
 
-    void SetSpecificSupportAction() override;
+  void SetSpecificSupportAction() override;
+
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(SliderAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(SliderAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

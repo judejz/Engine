@@ -16,26 +16,24 @@
 #include "core/components/plugin/plugin_window.h"
 
 namespace OHOS::Ace {
-void PluginWindow::RequestFrame()
-{
-    auto context = outSidePipelineContext_.Upgrade();
-    if (!context) {
-        return;
-    }
-    auto window = context->GetWindow();
-    if (!window) {
-        return;
-    }
+void PluginWindow::RequestFrame() {
+  auto context = outSidePipelineContext_.Upgrade();
+  if (!context) {
+    return;
+  }
+  auto window = context->GetWindow();
+  if (!window) {
+    return;
+  }
 
-    window->RequestFrame();
+  window->RequestFrame();
 }
 
-void PluginWindow::SetVsyncCallback(AceVsyncCallback&& callback)
-{
-    auto context = outSidePipelineContext_.Upgrade();
-    if (!context) {
-        return;
-    }
-    context->SetSubWindowVsyncCallback(std::move(callback), pluginWindowId_);
+void PluginWindow::SetVsyncCallback(AceVsyncCallback &&callback) {
+  auto context = outSidePipelineContext_.Upgrade();
+  if (!context) {
+    return;
+  }
+  context->SetSubWindowVsyncCallback(std::move(callback), pluginWindowId_);
 }
 } // namespace OHOS::Ace

@@ -35,89 +35,88 @@
 
 namespace OHOS::Ace {
 
-enum CameraState : int32_t {
-    STATE_UNDEFINED,
-    STATE_ENABLE,
-    STATE_DISABLE
-};
+enum CameraState : int32_t { STATE_UNDEFINED, STATE_ENABLE, STATE_DISABLE };
 
 class CameraElement : public RenderElement, public FocusNode {
-    DECLARE_ACE_TYPE(CameraElement, RenderElement, FocusNode);
+  DECLARE_ACE_TYPE(CameraElement, RenderElement, FocusNode);
 
 public:
-    using ErrorCallback = std::function<void(const std::string&, const std::string&)>;
-    using EventCallback = std::function<void(const std::string&)>;
+  using ErrorCallback =
+      std::function<void(const std::string &, const std::string &)>;
+  using EventCallback = std::function<void(const std::string &)>;
 
-    CameraElement() = default;
-    ~CameraElement() override;
+  CameraElement() = default;
+  ~CameraElement() override;
 
-    void Prepare(const WeakPtr<Element>& parent) override;
-    void SetNewComponent(const RefPtr<Component>& newComponent) override;
-    void TakePhoto(const TakePhotoParams& params);
+  void Prepare(const WeakPtr<Element> &parent) override;
+  void SetNewComponent(const RefPtr<Component> &newComponent) override;
+  void TakePhoto(const TakePhotoParams &params);
 
 #ifdef OHOS_STANDARD_SYSTEM
-    void StartRecord();
-    void CloseRecorder(const std::string& params);
-    void StartPreview();
-    void StopPreview();
+  void StartRecord();
+  void CloseRecorder(const std::string &params);
+  void StartPreview();
+  void StopPreview();
 #endif
 
 private:
-    void SetMethodCall(const RefPtr<CameraComponent>& cameraComponent);
-    void OnTextureSize(int64_t textureId, int32_t textureWidth, int32_t textureHeight);
-    void CreatePlatformResource();
-    void ReleasePlatformResource();
-    void InitListener();
-    void OnTakePhotoCallBack(const std::map<std::string, std::string>& result);
-    void ExecuteJsCallback(const std::string& callbackId, const std::string& result);
-    void InitEvent(const RefPtr<CameraComponent>& cameraComponent);
-    void OnError(const std::string& errorcode, const std::string& errormsg);
-    void HiddenChange(bool hidden);
-    void OnPrepared();
+  void SetMethodCall(const RefPtr<CameraComponent> &cameraComponent);
+  void OnTextureSize(int64_t textureId, int32_t textureWidth,
+                     int32_t textureHeight);
+  void CreatePlatformResource();
+  void ReleasePlatformResource();
+  void InitListener();
+  void OnTakePhotoCallBack(const std::map<std::string, std::string> &result);
+  void ExecuteJsCallback(const std::string &callbackId,
+                         const std::string &result);
+  void InitEvent(const RefPtr<CameraComponent> &cameraComponent);
+  void OnError(const std::string &errorcode, const std::string &errormsg);
+  void HiddenChange(bool hidden);
+  void OnPrepared();
 
 #ifdef OHOS_STANDARD_SYSTEM
-    void CreateCamera();
-    void OnRecorderCallBack(const std::map<std::string, std::string>& result);
-    void OnTextureOffset(int64_t textureId, int32_t x, int32_t y);
-    void TakePhoto(const Size& size);
-    void CloseRecorder();
+  void CreateCamera();
+  void OnRecorderCallBack(const std::map<std::string, std::string> &result);
+  void OnTextureOffset(int64_t textureId, int32_t x, int32_t y);
+  void TakePhoto(const Size &size);
+  void CloseRecorder();
 
-    std::string recorderBackId_;
-    bool isRecording_ = false;
-    bool isPreViewing_ = false;
+  std::string recorderBackId_;
+  bool isRecording_ = false;
+  bool isPreViewing_ = false;
 #else
-    void CreateTexture();
-    void CreateCamera(int64_t id, ErrorCallback &&errorCallback);
-    void UpdateCamera(const RefPtr<CameraComponent>& cameraComponent);
-    void OnPreViewSizeChange(int32_t preViewWidth, int32_t preViewHeight);
-    void InitDeclarativePara(const RefPtr<CameraComponent>& cameraComponent);
-    void HandleDeclarativePara();
-    void ReleaseDeclarativePara();
-    void OnTextureRefresh();
+  void CreateTexture();
+  void CreateCamera(int64_t id, ErrorCallback &&errorCallback);
+  void UpdateCamera(const RefPtr<CameraComponent> &cameraComponent);
+  void OnPreViewSizeChange(int32_t preViewWidth, int32_t preViewHeight);
+  void InitDeclarativePara(const RefPtr<CameraComponent> &cameraComponent);
+  void HandleDeclarativePara();
+  void ReleaseDeclarativePara();
+  void OnTextureRefresh();
 
-    RefPtr<Texture> texture_;
-    FlashType flash_ = FlashType::AUTO;
-    DevicePosition devicePosition_ = DevicePosition::CAMERA_FACING_BACK;
-    int32_t preViewWidth_ = 0;
-    int32_t preViewHeight_ = 0;
-    int32_t resolutionWidth_ = 0;
-    int32_t resolutionHeight_ = 0;
-    bool isSetResolution_ = false;
-    std::string cameraId_;
+  RefPtr<Texture> texture_;
+  FlashType flash_ = FlashType::AUTO;
+  DevicePosition devicePosition_ = DevicePosition::CAMERA_FACING_BACK;
+  int32_t preViewWidth_ = 0;
+  int32_t preViewHeight_ = 0;
+  int32_t resolutionWidth_ = 0;
+  int32_t resolutionHeight_ = 0;
+  bool isSetResolution_ = false;
+  std::string cameraId_;
 #endif
 #if defined(PREVIEW)
-    void UpdateChildInner(const RefPtr<Component>& childComponent);
-    const RefPtr<Component> CreateErrorText(const std::string& errorMsg);
-    TextDirection textDirection_ = TextDirection::LTR;
+  void UpdateChildInner(const RefPtr<Component> &childComponent);
+  const RefPtr<Component> CreateErrorText(const std::string &errorMsg);
+  TextDirection textDirection_ = TextDirection::LTR;
 #endif
 
-    EventCallback onTakePhotoEvent_;
-    EventCallback onError_;
-    TakePhotoParams callbackIds_;
-    RefPtr<CameraTheme> theme_;
-    RefPtr<Camera> camera_;
+  EventCallback onTakePhotoEvent_;
+  EventCallback onError_;
+  TakePhotoParams callbackIds_;
+  RefPtr<CameraTheme> theme_;
+  RefPtr<Camera> camera_;
 
-    CameraState cameraState_ = CameraState::STATE_UNDEFINED;
+  CameraState cameraState_ = CameraState::STATE_UNDEFINED;
 };
 
 } // namespace OHOS::Ace

@@ -30,43 +30,48 @@ class IRemoteObject;
 
 namespace OHOS::Ace {
 constexpr int32_t UNSUPPORTED_CODE = 801;
-using FuncVariant = std::variant<std::function<std::string()>, std::function<void(sptr<IRemoteObject>, std::string)>,
-    std::function<void(int32_t, std::string)>,
-    std::function<void(int32_t, std::string, std::string, int32_t, std::string)>>;
+using FuncVariant =
+    std::variant<std::function<std::string()>,
+                 std::function<void(sptr<IRemoteObject>, std::string)>,
+                 std::function<void(int32_t, std::string)>,
+                 std::function<void(int32_t, std::string, std::string, int32_t,
+                                    std::string)>>;
 
 struct TextDataDetectInfo {
-    std::string text;
-    std::string module;
-    bool isWordPosEnabled = false;
+  std::string text;
+  std::string module;
+  bool isWordPosEnabled = false;
 };
 
 struct TextDataDetectResult {
-    int32_t code = UNSUPPORTED_CODE;
-    std::string entity;
-    std::string wordPos;
-    std::unordered_map<std::string, std::vector<std::pair<std::string, FuncVariant>>> menuOptionAndAction;
+  int32_t code = UNSUPPORTED_CODE;
+  std::string entity;
+  std::string wordPos;
+  std::unordered_map<std::string,
+                     std::vector<std::pair<std::string, FuncVariant>>>
+      menuOptionAndAction;
 };
 
 using TextDetectResultFunc = std::function<void(const TextDataDetectResult)>;
 
 class DataDetectorInterface {
 public:
-    virtual bool IsDataDetectorSupported() = 0;
-    virtual void GetAIEntityMenu(TextDataDetectResult& textDataDetectResult) = 0;
-    virtual void DataDetect(const TextDataDetectInfo& info, const TextDetectResultFunc& resultFunc) = 0;
+  virtual bool IsDataDetectorSupported() = 0;
+  virtual void GetAIEntityMenu(TextDataDetectResult &textDataDetectResult) = 0;
+  virtual void DataDetect(const TextDataDetectInfo &info,
+                          const TextDetectResultFunc &resultFunc) = 0;
 
-    virtual int8_t GetCursorPosition(const std::string& text, int8_t offset)
-    {
-        return -1;
-    }
+  virtual int8_t GetCursorPosition(const std::string &text, int8_t offset) {
+    return -1;
+  }
 
-    virtual std::vector<int8_t> GetWordSelection(const std::string& text, int8_t offset)
-    {
-        return std::vector<int8_t> { -1, -1 };
-    }
+  virtual std::vector<int8_t> GetWordSelection(const std::string &text,
+                                               int8_t offset) {
+    return std::vector<int8_t>{-1, -1};
+  }
 
 protected:
-    virtual ~DataDetectorInterface() {}
+  virtual ~DataDetectorInterface() {}
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_DATA_DETECTOR_INTERFACE_H

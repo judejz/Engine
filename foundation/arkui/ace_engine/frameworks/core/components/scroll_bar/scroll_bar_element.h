@@ -21,13 +21,13 @@
 namespace OHOS::Ace {
 
 class ScrollBarElement : public SoleChildElement {
-    DECLARE_ACE_TYPE(ScrollBarElement, SoleChildElement);
+  DECLARE_ACE_TYPE(ScrollBarElement, SoleChildElement);
 
 public:
-    ScrollBarElement() = default;
-    ~ScrollBarElement() override = default;
+  ScrollBarElement() = default;
+  ~ScrollBarElement() override = default;
 
-    void PerformBuild() override;
+  void PerformBuild() override;
 };
 
 } // namespace OHOS::Ace

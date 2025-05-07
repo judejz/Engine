@@ -17,47 +17,39 @@
 
 namespace OHOS {
 namespace Rosen {
-LayerComposeCollection& LayerComposeCollection::GetInstance()
-{
-    static LayerComposeCollection instance;
-    return instance;
+LayerComposeCollection &LayerComposeCollection::GetInstance() {
+  static LayerComposeCollection instance;
+  return instance;
 }
 
-LayerComposeCollection::LayerComposeCollection()
-{
+LayerComposeCollection::LayerComposeCollection() {}
+
+LayerComposeCollection::~LayerComposeCollection() noexcept {}
+
+void LayerComposeCollection::UpdateUniformOrOfflineComposeFrameNumberForDFX(
+    size_t layerSize) {
+  std::lock_guard<std::mutex> lock(layerMtx_);
+  if (layerSize == 1) {
+    ++layerComposeInfo_.uniformRenderFrameNumber;
+    return;
+  }
+  ++layerComposeInfo_.offlineComposeFrameNumber;
 }
 
-LayerComposeCollection::~LayerComposeCollection() noexcept
-{
+void LayerComposeCollection::UpdateRedrawFrameNumberForDFX() {
+  std::lock_guard<std::mutex> lock(layerMtx_);
+  --layerComposeInfo_.offlineComposeFrameNumber;
+  ++layerComposeInfo_.redrawFrameNumber;
 }
 
-void LayerComposeCollection::UpdateUniformOrOfflineComposeFrameNumberForDFX(size_t layerSize)
-{
-    std::lock_guard<std::mutex> lock(layerMtx_);
-    if (layerSize == 1) {
-        ++layerComposeInfo_.uniformRenderFrameNumber;
-        return;
-    }
-    ++layerComposeInfo_.offlineComposeFrameNumber;
+LayerComposeInfo LayerComposeCollection::GetLayerComposeInfo() const {
+  std::lock_guard<std::mutex> lock(layerMtx_);
+  return layerComposeInfo_;
 }
 
-void LayerComposeCollection::UpdateRedrawFrameNumberForDFX()
-{
-    std::lock_guard<std::mutex> lock(layerMtx_);
-    --layerComposeInfo_.offlineComposeFrameNumber;
-    ++layerComposeInfo_.redrawFrameNumber;
-}
-
-LayerComposeInfo LayerComposeCollection::GetLayerComposeInfo() const
-{
-    std::lock_guard<std::mutex> lock(layerMtx_);
-    return layerComposeInfo_;
-}
-
-void LayerComposeCollection::ResetLayerComposeInfo()
-{
-    std::lock_guard<std::mutex> lock(layerMtx_);
-    layerComposeInfo_ = LayerComposeInfo {};
+void LayerComposeCollection::ResetLayerComposeInfo() {
+  std::lock_guard<std::mutex> lock(layerMtx_);
+  layerComposeInfo_ = LayerComposeInfo{};
 }
 } // namespace Rosen
 } // namespace OHOS

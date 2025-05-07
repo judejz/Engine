@@ -14,51 +14,50 @@
  */
 #include "core/interfaces/native/node/polygon_modifier.h"
 
-#include "core/pipeline/base/element_register.h"
-#include "core/components_ng/base/frame_node.h"
-#include "core/components/common/layout/constants.h"
-#include "core/components_ng/pattern/shape/polygon_model_ng.h"
 #include "base/geometry/shape.h"
+#include "core/components/common/layout/constants.h"
+#include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/pattern/shape/polygon_model_ng.h"
+#include "core/pipeline/base/element_register.h"
 
 namespace OHOS::Ace::NG {
-void SetPolygonPoints(ArkUINodeHandle node, const ArkUI_Float32* pointX, const ArkUI_Float32* pointY, int32_t length)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ShapePoint shapePoint;
-    ShapePoints shapePoints;
-    for (int32_t i = 0; i < length; i++) {
-        auto xVal = pointX[i];
-        auto yVal = pointY[i];
-        shapePoint.first = Dimension(xVal, DimensionUnit::VP);
-        shapePoint.second = Dimension(yVal, DimensionUnit::VP);
-        shapePoints.push_back(shapePoint);
-    }
+void SetPolygonPoints(ArkUINodeHandle node, const ArkUI_Float32 *pointX,
+                      const ArkUI_Float32 *pointY, int32_t length) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ShapePoint shapePoint;
+  ShapePoints shapePoints;
+  for (int32_t i = 0; i < length; i++) {
+    auto xVal = pointX[i];
+    auto yVal = pointY[i];
+    shapePoint.first = Dimension(xVal, DimensionUnit::VP);
+    shapePoint.second = Dimension(yVal, DimensionUnit::VP);
+    shapePoints.push_back(shapePoint);
+  }
 
-    PolygonModelNG::SetPoints(frameNode, shapePoints);
+  PolygonModelNG::SetPoints(frameNode, shapePoints);
 }
 
-void ResetPolygonPoints(ArkUINodeHandle node)
-{
-    ShapePoints points;
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    PolygonModelNG::SetPoints(frameNode, points);
+void ResetPolygonPoints(ArkUINodeHandle node) {
+  ShapePoints points;
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  PolygonModelNG::SetPoints(frameNode, points);
 }
 
 namespace NodeModifier {
-const ArkUIPolygonModifier* GetPolygonModifier()
-{
-    static const ArkUIPolygonModifier modifier = {SetPolygonPoints, ResetPolygonPoints};
+const ArkUIPolygonModifier *GetPolygonModifier() {
+  static const ArkUIPolygonModifier modifier = {SetPolygonPoints,
+                                                ResetPolygonPoints};
 
-    return &modifier;
+  return &modifier;
 }
 
-const CJUIPolygonModifier* GetCJUIPolygonModifier()
-{
-    static const CJUIPolygonModifier modifier = {SetPolygonPoints, ResetPolygonPoints};
+const CJUIPolygonModifier *GetCJUIPolygonModifier() {
+  static const CJUIPolygonModifier modifier = {SetPolygonPoints,
+                                               ResetPolygonPoints};
 
-    return &modifier;
+  return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

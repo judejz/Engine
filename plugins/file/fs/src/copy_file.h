@@ -25,16 +25,16 @@ namespace ModuleFileIO {
 using namespace std;
 class CopyFile final {
 public:
-    static napi_value Async(napi_env env, napi_callback_info info);
-    static napi_value Sync(napi_env env, napi_callback_info info);
+  static napi_value Async(napi_env env, napi_callback_info info);
+  static napi_value Sync(napi_env env, napi_callback_info info);
 };
 
 class Para {
 public:
-    FileInfo src_;
-    FileInfo dest_;
+  FileInfo src_;
+  FileInfo dest_;
 
-    Para(FileInfo src, FileInfo dest) : src_(move(src)), dest_(move(dest)) {};
+  Para(FileInfo src, FileInfo dest) : src_(move(src)), dest_(move(dest)){};
 };
 constexpr size_t MAX_SIZE = 0x7ffff000;
 #ifdef IOS_PLATFORM

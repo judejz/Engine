@@ -16,8 +16,7 @@
 #include "drawing_lattice_android.h"
 
 namespace OHOS::Ace {
-RefPtr<DrawingLattice> DrawingLattice::CreateDrawingLattice(void* sptrAddr)
-{
-    return nullptr;
+RefPtr<DrawingLattice> DrawingLattice::CreateDrawingLattice(void *sptrAddr) {
+  return nullptr;
 }
 } // namespace OHOS::Ace

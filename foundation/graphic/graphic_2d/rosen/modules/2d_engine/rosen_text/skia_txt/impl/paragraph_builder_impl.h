@@ -27,30 +27,35 @@ namespace Rosen {
 namespace SPText {
 class ParagraphBuilderImpl : public ParagraphBuilder {
 public:
-    ParagraphBuilderImpl(const ParagraphStyle& style, std::shared_ptr<txt::FontCollection> fontCollection);
+  ParagraphBuilderImpl(const ParagraphStyle &style,
+                       std::shared_ptr<txt::FontCollection> fontCollection);
 
-    virtual ~ParagraphBuilderImpl();
+  virtual ~ParagraphBuilderImpl();
 
-    void PushStyle(const TextStyle& style) override;
-    void Pop() override;
-    void AddText(const std::u16string& text) override;
-    void AddPlaceholder(PlaceholderRun& span) override;
-    std::unique_ptr<Paragraph> Build() override;
+  void PushStyle(const TextStyle &style) override;
+  void Pop() override;
+  void AddText(const std::u16string &text) override;
+  void AddPlaceholder(PlaceholderRun &span) override;
+  std::unique_ptr<Paragraph> Build() override;
 
-    static skia::textlayout::TextStyle ConvertTextStyleToSkStyle(const TextStyle& txt);
+  static skia::textlayout::TextStyle
+  ConvertTextStyleToSkStyle(const TextStyle &txt);
 
 private:
-    void RecordDifferentPthreadCall(const char* caller) const;
-    skia::textlayout::ParagraphPainter::PaintID AllocPaintID(const PaintRecord& paint);
-    skia::textlayout::ParagraphStyle TextStyleToSkStyle(const ParagraphStyle& txt);
-    skia::textlayout::TextStyle TextStyleToSkStyle(const TextStyle& txt);
-    void CopyTextStylePaint(const TextStyle& txt, skia::textlayout::TextStyle& skStyle);
+  void RecordDifferentPthreadCall(const char *caller) const;
+  skia::textlayout::ParagraphPainter::PaintID
+  AllocPaintID(const PaintRecord &paint);
+  skia::textlayout::ParagraphStyle
+  TextStyleToSkStyle(const ParagraphStyle &txt);
+  skia::textlayout::TextStyle TextStyleToSkStyle(const TextStyle &txt);
+  void CopyTextStylePaint(const TextStyle &txt,
+                          skia::textlayout::TextStyle &skStyle);
 
-    std::shared_ptr<skia::textlayout::ParagraphBuilder> builder_;
-    TextStyle baseStyle_;
+  std::shared_ptr<skia::textlayout::ParagraphBuilder> builder_;
+  TextStyle baseStyle_;
 
-    std::vector<PaintRecord> paints_;
-    mutable pthread_t threadId_;
+  std::vector<PaintRecord> paints_;
+  mutable pthread_t threadId_;
 };
 } // namespace SPText
 } // namespace Rosen

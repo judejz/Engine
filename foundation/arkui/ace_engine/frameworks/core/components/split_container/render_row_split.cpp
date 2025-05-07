@@ -29,63 +29,63 @@ constexpr size_t DEFAULT_DRAG_INDEX = -1;
 
 } // namespace
 
-void RenderRowSplit::HandleDragStart(const Offset& startPoint)
-{
-    dragedSplitIndex_ = DEFAULT_DRAG_INDEX;
-    isDragedMoving_ = true;
-    if (splitRects_.size() < 1) {
-        return;
-    }
-    for (std::size_t i = 0; i < splitRects_.size() - 1; i++) {
-        if (splitRects_[i].IsInRegion(Point(startPoint.GetX(), startPoint.GetY()))) {
-            auto context = GetContext().Upgrade();
-            if (context) {
-                auto windowId = context->GetWindowId();
-                MouseFormat leftRightStyle = MouseFormat::WEST_EAST;
-                auto mouseStyle = MouseStyle::CreateMouseStyle();
-                mouseStyle->SetPointerStyle(windowId, leftRightStyle);
-            }
-            dragedSplitIndex_ = i;
-            break;
-        }
-    }
-    startX_ = startPoint.GetX();
-}
-
-void RenderRowSplit::HandleDragUpdate(const Offset& currentPoint)
-{
-    if (dragedSplitIndex_ == DEFAULT_DRAG_INDEX) {
-        return;
-    }
-    Rect dragRect(Offset(0.0, 0.0), GetPaintRect().GetSize());
-    if (!dragRect.IsInRegion(Point(currentPoint.GetX(), currentPoint.GetY()))) {
-        return;
-    }
-    dragSplitOffset_[dragedSplitIndex_] += (currentPoint.GetX() - startX_);
-    dragSplitOffset_[dragedSplitIndex_] =
-        dragSplitOffset_[dragedSplitIndex_] < 0.0 ? 0.0 : dragSplitOffset_[dragedSplitIndex_];
-    startX_ = currentPoint.GetX();
-    auto context = GetContext().Upgrade();
-    if (context) {
+void RenderRowSplit::HandleDragStart(const Offset &startPoint) {
+  dragedSplitIndex_ = DEFAULT_DRAG_INDEX;
+  isDragedMoving_ = true;
+  if (splitRects_.size() < 1) {
+    return;
+  }
+  for (std::size_t i = 0; i < splitRects_.size() - 1; i++) {
+    if (splitRects_[i].IsInRegion(
+            Point(startPoint.GetX(), startPoint.GetY()))) {
+      auto context = GetContext().Upgrade();
+      if (context) {
         auto windowId = context->GetWindowId();
         MouseFormat leftRightStyle = MouseFormat::WEST_EAST;
         auto mouseStyle = MouseStyle::CreateMouseStyle();
         mouseStyle->SetPointerStyle(windowId, leftRightStyle);
+      }
+      dragedSplitIndex_ = i;
+      break;
     }
-    MarkNeedLayout();
+  }
+  startX_ = startPoint.GetX();
 }
 
-void RenderRowSplit::HandleDragEnd(const Offset& endPoint, double velocity)
-{
-    startX_ = 0.0;
-    isDragedMoving_ = false;
-    auto context = GetContext().Upgrade();
-    if (context) {
-        auto windowId = context->GetWindowId();
-        MouseFormat defaultStyle = MouseFormat::DEFAULT;
-        auto mouseStyle = MouseStyle::CreateMouseStyle();
-        mouseStyle->SetPointerStyle(windowId, defaultStyle);
-    }
+void RenderRowSplit::HandleDragUpdate(const Offset &currentPoint) {
+  if (dragedSplitIndex_ == DEFAULT_DRAG_INDEX) {
+    return;
+  }
+  Rect dragRect(Offset(0.0, 0.0), GetPaintRect().GetSize());
+  if (!dragRect.IsInRegion(Point(currentPoint.GetX(), currentPoint.GetY()))) {
+    return;
+  }
+  dragSplitOffset_[dragedSplitIndex_] += (currentPoint.GetX() - startX_);
+  dragSplitOffset_[dragedSplitIndex_] =
+      dragSplitOffset_[dragedSplitIndex_] < 0.0
+          ? 0.0
+          : dragSplitOffset_[dragedSplitIndex_];
+  startX_ = currentPoint.GetX();
+  auto context = GetContext().Upgrade();
+  if (context) {
+    auto windowId = context->GetWindowId();
+    MouseFormat leftRightStyle = MouseFormat::WEST_EAST;
+    auto mouseStyle = MouseStyle::CreateMouseStyle();
+    mouseStyle->SetPointerStyle(windowId, leftRightStyle);
+  }
+  MarkNeedLayout();
+}
+
+void RenderRowSplit::HandleDragEnd(const Offset &endPoint, double velocity) {
+  startX_ = 0.0;
+  isDragedMoving_ = false;
+  auto context = GetContext().Upgrade();
+  if (context) {
+    auto windowId = context->GetWindowId();
+    MouseFormat defaultStyle = MouseFormat::DEFAULT;
+    auto mouseStyle = MouseStyle::CreateMouseStyle();
+    mouseStyle->SetPointerStyle(windowId, defaultStyle);
+  }
 }
 
 } // namespace OHOS::Ace

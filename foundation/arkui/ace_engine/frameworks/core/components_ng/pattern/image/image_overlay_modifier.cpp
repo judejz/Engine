@@ -23,39 +23,38 @@
 #include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
-ImageOverlayModifier::ImageOverlayModifier()
-{
-    offset_ = AceType::MakeRefPtr<PropertyOffsetF>(OffsetF());
-    AttachProperty(offset_);
-    isSelected_ = AceType::MakeRefPtr<PropertyBool>(false);
-    AttachProperty(isSelected_);
-    size_ = AceType::MakeRefPtr<PropertySizeF>(SizeF());
-    AttachProperty(size_);
+ImageOverlayModifier::ImageOverlayModifier() {
+  offset_ = AceType::MakeRefPtr<PropertyOffsetF>(OffsetF());
+  AttachProperty(offset_);
+  isSelected_ = AceType::MakeRefPtr<PropertyBool>(false);
+  AttachProperty(isSelected_);
+  size_ = AceType::MakeRefPtr<PropertySizeF>(SizeF());
+  AttachProperty(size_);
 }
 
-void ImageOverlayModifier::onDraw(DrawingContext& drawingContext)
-{
-    CHECK_NULL_VOID(isSelected_->Get());
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto theme = pipeline->GetTheme<TextTheme>();
-    CHECK_NULL_VOID(theme);
-    auto selectedColor = theme->GetSelectedColor();
-    auto& canvas = drawingContext.canvas;
-    canvas.Save();
-    RSBrush brush;
-    brush.SetAntiAlias(true);
-    brush.SetColor(selectedColor.GetValue());
-    canvas.AttachBrush(brush);
+void ImageOverlayModifier::onDraw(DrawingContext &drawingContext) {
+  CHECK_NULL_VOID(isSelected_->Get());
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto theme = pipeline->GetTheme<TextTheme>();
+  CHECK_NULL_VOID(theme);
+  auto selectedColor = theme->GetSelectedColor();
+  auto &canvas = drawingContext.canvas;
+  canvas.Save();
+  RSBrush brush;
+  brush.SetAntiAlias(true);
+  brush.SetColor(selectedColor.GetValue());
+  canvas.AttachBrush(brush);
 
-    auto offset = offset_->Get();
-    auto size = size_->Get();
+  auto offset = offset_->Get();
+  auto size = size_->Get();
 
-    canvas.DrawRect(
-        RSRect(offset.GetX(), offset.GetY(), offset.GetX() + size.Width(), offset.GetY() + size.Height()));
+  canvas.DrawRect(RSRect(offset.GetX(), offset.GetY(),
+                         offset.GetX() + size.Width(),
+                         offset.GetY() + size.Height()));
 
-    canvas.DetachBrush();
-    canvas.Restore();
+  canvas.DetachBrush();
+  canvas.Restore();
 }
 
 } // namespace OHOS::Ace::NG

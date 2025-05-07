@@ -21,21 +21,36 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
-using VectorDoubleHandle = void*;
-using VectorInt32Handle = void*;
+using VectorDoubleHandle = void *;
+using VectorInt32Handle = void *;
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkRectCreate(double width, int32_t widthUnit, double height, int32_t heightUnit);
-CJ_EXPORT int64_t FfiOHOSAceFrameworkRectInsCreate(double width, int32_t widthUnit, double height, int32_t heightUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkRectSetRadiusWidth(double radiusWidth, int32_t radiusWidthUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkRectSetRadiusHeight(double radiusHeight, int32_t radiusHeightUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkRectSetRadius(double radius, int32_t radiusUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkRectSetRadiusArray(VectorDoubleHandle voidValue, VectorInt32Handle voidUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkRectSetRadiusTupleArray(VectorDoubleHandle voidWidthValue,
-    VectorInt32Handle voidWidthUnit, VectorDoubleHandle voidHeightValue, VectorInt32Handle voidHeightUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkRectSetInsRadiusWidth(int64_t shapeId, double radiusWidth, int32_t radiusWidthUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkRectSetInsRadiusHeight(
-    int64_t shapeId, double radiusHeight, int32_t radiusHeightUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkRectSetInsRadius(int64_t shapeId, double radius, int32_t radiusUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkRectCreate(double width, int32_t widthUnit,
+                                             double height, int32_t heightUnit);
+CJ_EXPORT int64_t FfiOHOSAceFrameworkRectInsCreate(double width,
+                                                   int32_t widthUnit,
+                                                   double height,
+                                                   int32_t heightUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkRectSetRadiusWidth(double radiusWidth,
+                                                     int32_t radiusWidthUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkRectSetRadiusHeight(double radiusHeight,
+                                                      int32_t radiusHeightUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkRectSetRadius(double radius,
+                                                int32_t radiusUnit);
+CJ_EXPORT void
+FfiOHOSAceFrameworkRectSetRadiusArray(VectorDoubleHandle voidValue,
+                                      VectorInt32Handle voidUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkRectSetRadiusTupleArray(
+    VectorDoubleHandle voidWidthValue, VectorInt32Handle voidWidthUnit,
+    VectorDoubleHandle voidHeightValue, VectorInt32Handle voidHeightUnit);
+CJ_EXPORT void
+FfiOHOSAceFrameworkRectSetInsRadiusWidth(int64_t shapeId, double radiusWidth,
+                                         int32_t radiusWidthUnit);
+CJ_EXPORT void
+FfiOHOSAceFrameworkRectSetInsRadiusHeight(int64_t shapeId, double radiusHeight,
+                                          int32_t radiusHeightUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkRectSetInsRadius(int64_t shapeId,
+                                                   double radius,
+                                                   int32_t radiusUnit);
 };
 #endif

@@ -16,12 +16,11 @@
 #ifndef ROSENRENDER_ROSEN_WEBGL2_RENDERING_CONTEXT_OVERLOADS
 #define ROSENRENDER_ROSEN_WEBGL2_RENDERING_CONTEXT_OVERLOADS
 
-
 #include "GLES3/gl3.h"
+#include "napi/n_exporter.h"
 #include "securec.h"
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
-#include "napi/n_exporter.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -31,43 +30,44 @@ namespace OHOS {
 namespace Rosen {
 class WebGL2RenderingContextOverloads {
 public:
-    static const uint32_t INPUTFLOAT_LENGTH = 128;
+  static const uint32_t INPUTFLOAT_LENGTH = 128;
 
-    static napi_value BufferData(napi_env env, napi_callback_info info);
+  static napi_value BufferData(napi_env env, napi_callback_info info);
 
-    static napi_value BufferSubData(napi_env env, napi_callback_info info);
+  static napi_value BufferSubData(napi_env env, napi_callback_info info);
 
-    static napi_value TexImage2D(napi_env env, napi_callback_info info);
+  static napi_value TexImage2D(napi_env env, napi_callback_info info);
 
-    static napi_value TexSubImage2D(napi_env env, napi_callback_info info);
+  static napi_value TexSubImage2D(napi_env env, napi_callback_info info);
 
-    static napi_value CompressedTexImage2D(napi_env env, napi_callback_info info);
+  static napi_value CompressedTexImage2D(napi_env env, napi_callback_info info);
 
-    static napi_value CompressedTexSubImage2D(napi_env env, napi_callback_info info);
+  static napi_value CompressedTexSubImage2D(napi_env env,
+                                            napi_callback_info info);
 
-    static napi_value Uniform1fv(napi_env env, napi_callback_info info);
+  static napi_value Uniform1fv(napi_env env, napi_callback_info info);
 
-    static napi_value Uniform2fv(napi_env env, napi_callback_info info);
+  static napi_value Uniform2fv(napi_env env, napi_callback_info info);
 
-    static napi_value Uniform3fv(napi_env env, napi_callback_info info);
+  static napi_value Uniform3fv(napi_env env, napi_callback_info info);
 
-    static napi_value Uniform4fv(napi_env env, napi_callback_info info);
+  static napi_value Uniform4fv(napi_env env, napi_callback_info info);
 
-    static napi_value Uniform1iv(napi_env env, napi_callback_info info);
+  static napi_value Uniform1iv(napi_env env, napi_callback_info info);
 
-    static napi_value Uniform2iv(napi_env env, napi_callback_info info);
+  static napi_value Uniform2iv(napi_env env, napi_callback_info info);
 
-    static napi_value Uniform3iv(napi_env env, napi_callback_info info);
+  static napi_value Uniform3iv(napi_env env, napi_callback_info info);
 
-    static napi_value Uniform4iv(napi_env env, napi_callback_info info);
+  static napi_value Uniform4iv(napi_env env, napi_callback_info info);
 
-    static napi_value UniformMatrix2fv(napi_env env, napi_callback_info info);
+  static napi_value UniformMatrix2fv(napi_env env, napi_callback_info info);
 
-    static napi_value UniformMatrix3fv(napi_env env, napi_callback_info info);
+  static napi_value UniformMatrix3fv(napi_env env, napi_callback_info info);
 
-    static napi_value UniformMatrix4fv(napi_env env, napi_callback_info info);
+  static napi_value UniformMatrix4fv(napi_env env, napi_callback_info info);
 
-    static napi_value ReadPixels(napi_env env, napi_callback_info info);
+  static napi_value ReadPixels(napi_env env, napi_callback_info info);
 };
 } // namespace Rosen
 } // namespace OHOS

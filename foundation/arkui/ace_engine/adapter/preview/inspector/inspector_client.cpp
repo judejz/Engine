@@ -17,57 +17,53 @@
 
 namespace OHOS::Ace::Framework {
 
-InspectorClient& InspectorClient::GetInstance()
-{
-    static InspectorClient instance;
-    return instance;
+InspectorClient &InspectorClient::GetInstance() {
+  static InspectorClient instance;
+  return instance;
 }
 
-void InspectorClient::RegisterJSONTreeCallback(AssembleJSONTreeCallback&& callback)
-{
-    assembleJSONTreeCallback_ = callback;
+void InspectorClient::RegisterJSONTreeCallback(
+    AssembleJSONTreeCallback &&callback) {
+  assembleJSONTreeCallback_ = callback;
 }
 
-void InspectorClient::RegisterDefaultJSONTreeCallback(AssembleDefaultJSONTreeCallback&& callback)
-{
-    assembleDefaultJSONTreeCallback_ = callback;
+void InspectorClient::RegisterDefaultJSONTreeCallback(
+    AssembleDefaultJSONTreeCallback &&callback) {
+  assembleDefaultJSONTreeCallback_ = callback;
 }
 
-void InspectorClient::RegisterOperateComponentCallback(OperateComponentCallback&& callback)
-{
-    operateComponentCallback_ = callback;
+void InspectorClient::RegisterOperateComponentCallback(
+    OperateComponentCallback &&callback) {
+  operateComponentCallback_ = callback;
 }
 
-void InspectorClient::RegisterFastPreviewErrorCallback(FastPreviewErrorCallback&& callback)
-{
-    onError_ = callback;
+void InspectorClient::RegisterFastPreviewErrorCallback(
+    FastPreviewErrorCallback &&callback) {
+  onError_ = callback;
 }
 
-bool InspectorClient::AssembleJSONTreeStr(std::string& jsonTreeStr)
-{
-    if (assembleJSONTreeCallback_) {
-        return assembleJSONTreeCallback_(jsonTreeStr);
-    } else {
-        return false;
-    }
+bool InspectorClient::AssembleJSONTreeStr(std::string &jsonTreeStr) {
+  if (assembleJSONTreeCallback_) {
+    return assembleJSONTreeCallback_(jsonTreeStr);
+  } else {
+    return false;
+  }
 }
 
-bool InspectorClient::AssembleDefaultJSONTreeStr(std::string &jsonTreeStr)
-{
-    if (assembleDefaultJSONTreeCallback_) {
-        return assembleDefaultJSONTreeCallback_(jsonTreeStr);
-    } else {
-        return false;
-    }
+bool InspectorClient::AssembleDefaultJSONTreeStr(std::string &jsonTreeStr) {
+  if (assembleDefaultJSONTreeCallback_) {
+    return assembleDefaultJSONTreeCallback_(jsonTreeStr);
+  } else {
+    return false;
+  }
 }
 
-bool InspectorClient::OperateComponent(const std::string &attrsJson)
-{
-    if (operateComponentCallback_) {
-        return operateComponentCallback_(attrsJson);
-    } else {
-        return false;
-    }
+bool InspectorClient::OperateComponent(const std::string &attrsJson) {
+  if (operateComponentCallback_) {
+    return operateComponentCallback_(attrsJson);
+  } else {
+    return false;
+  }
 }
 
 } // namespace OHOS::Ace::Framework

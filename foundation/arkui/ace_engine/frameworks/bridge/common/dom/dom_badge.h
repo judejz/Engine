@@ -24,34 +24,31 @@
 namespace OHOS::Ace::Framework {
 
 struct BadgeConfig {
-    std::pair<Color, bool> badgeColor { Color::RED, false};
-    std::pair<Color, bool> textColor{ Color::WHITE, false};
-    std::pair<Dimension, bool> badgeSize { 0.0_px, false};
-    std::pair<Dimension, bool> textSize { 0.0_px, false};
+  std::pair<Color, bool> badgeColor{Color::RED, false};
+  std::pair<Color, bool> textColor{Color::WHITE, false};
+  std::pair<Dimension, bool> badgeSize{0.0_px, false};
+  std::pair<Dimension, bool> textSize{0.0_px, false};
 };
 
 class DOMBadge final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMBadge, DOMNode);
+  DECLARE_ACE_TYPE(DOMBadge, DOMNode);
 
 public:
-    DOMBadge(NodeId nodeId, const std::string& nodeName);
-    ~DOMBadge() override = default;
+  DOMBadge(NodeId nodeId, const std::string &nodeName);
+  ~DOMBadge() override = default;
 
-    void SetBadgeConfig(const BadgeConfig& badgeConfig);
+  void SetBadgeConfig(const BadgeConfig &badgeConfig);
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return badgeChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override { return badgeChild_; }
 
 protected:
-    void PrepareSpecializedComponent() override;
-    void ResetInitializedStyle() override;
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
+  void PrepareSpecializedComponent() override;
+  void ResetInitializedStyle() override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
 
 private:
-    RefPtr<BadgeComponent> badgeChild_;
+  RefPtr<BadgeComponent> badgeChild_;
 };
 
 } // namespace OHOS::Ace::Framework

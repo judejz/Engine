@@ -21,7 +21,7 @@
 namespace OHOS::Ace {
 
 class MultimodalElement final : public SoleChildElement {
-    DECLARE_ACE_TYPE(MultimodalElement, SoleChildElement);
+  DECLARE_ACE_TYPE(MultimodalElement, SoleChildElement);
 };
 
 } // namespace OHOS::Ace

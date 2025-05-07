@@ -28,26 +28,28 @@ namespace OHOS::Ace::Platform {
 
 class ClipboardJni final {
 public:
-    static bool Register(std::shared_ptr<JNIEnv> env);
+  static bool Register(std::shared_ptr<JNIEnv> env);
 
-    static void NativeInit(JNIEnv* env, jobject object);
+  static void NativeInit(JNIEnv *env, jobject object);
 
-    static bool SetData(const std::string& data);
+  static bool SetData(const std::string &data);
 
-    static bool GetData(
-        const std::function<void(const std::string&)>& callback, const WeakPtr<TaskExecutor>& taskExecutor);
+  static bool GetData(const std::function<void(const std::string &)> &callback,
+                      const WeakPtr<TaskExecutor> &taskExecutor);
 
-    static bool HasData(const std::function<void(const bool)>& callback, const WeakPtr<TaskExecutor>& taskExecutor);
+  static bool HasData(const std::function<void(const bool)> &callback,
+                      const WeakPtr<TaskExecutor> &taskExecutor);
 
-    static bool Clear();
+  static bool Clear();
 
-    ClipboardJni() = delete;
+  ClipboardJni() = delete;
 
-    ~ClipboardJni() = delete;
+  ~ClipboardJni() = delete;
+
 private:
-    static void OnJniRegistered();
+  static void OnJniRegistered();
 
-    ACE_DISALLOW_COPY_AND_MOVE(ClipboardJni);
+  ACE_DISALLOW_COPY_AND_MOVE(ClipboardJni);
 };
 
 } // namespace OHOS::Ace::Platform

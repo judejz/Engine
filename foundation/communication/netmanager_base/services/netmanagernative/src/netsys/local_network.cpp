@@ -24,36 +24,39 @@ using namespace NetManagerStandard;
 
 LocalNetwork::LocalNetwork(uint16_t netId) : NetsysNetwork(netId) {}
 
-int32_t LocalNetwork::AddInterface(std::string &interfaceName)
-{
-    NETNATIVE_LOGI("Entry LocalNetwork::AddInterface %{public}s", interfaceName.c_str());
-    if (ExistInterface(interfaceName)) {
-        return NETMANAGER_SUCCESS;
-    }
-
-    if (RouteManager::AddInterfaceToLocalNetwork(netId_, interfaceName) != 0) {
-        NETNATIVE_LOGE("Failed to add interface %{public}s to netId_ %{public}u", interfaceName.c_str(), netId_);
-        return NETMANAGER_ERROR;
-    }
-
-    interfaces_.insert(interfaceName);
+int32_t LocalNetwork::AddInterface(std::string &interfaceName) {
+  NETNATIVE_LOGI("Entry LocalNetwork::AddInterface %{public}s",
+                 interfaceName.c_str());
+  if (ExistInterface(interfaceName)) {
     return NETMANAGER_SUCCESS;
+  }
+
+  if (RouteManager::AddInterfaceToLocalNetwork(netId_, interfaceName) != 0) {
+    NETNATIVE_LOGE("Failed to add interface %{public}s to netId_ %{public}u",
+                   interfaceName.c_str(), netId_);
+    return NETMANAGER_ERROR;
+  }
+
+  interfaces_.insert(interfaceName);
+  return NETMANAGER_SUCCESS;
 }
 
-int32_t LocalNetwork::RemoveInterface(std::string &interfaceName)
-{
-    NETNATIVE_LOGI("Entry LocalNetwork::RemoveInterface %{public}s", interfaceName.c_str());
-    if (!ExistInterface(interfaceName)) {
-        return NETMANAGER_SUCCESS;
-    }
-
-    if (RouteManager::RemoveInterfaceFromLocalNetwork(netId_, interfaceName) != 0) {
-        NETNATIVE_LOGE("Failed to remove interface %{public}s to netId_ %{public}u", interfaceName.c_str(), netId_);
-        return NETMANAGER_ERROR;
-    }
-
-    interfaces_.erase(interfaceName);
+int32_t LocalNetwork::RemoveInterface(std::string &interfaceName) {
+  NETNATIVE_LOGI("Entry LocalNetwork::RemoveInterface %{public}s",
+                 interfaceName.c_str());
+  if (!ExistInterface(interfaceName)) {
     return NETMANAGER_SUCCESS;
+  }
+
+  if (RouteManager::RemoveInterfaceFromLocalNetwork(netId_, interfaceName) !=
+      0) {
+    NETNATIVE_LOGE("Failed to remove interface %{public}s to netId_ %{public}u",
+                   interfaceName.c_str(), netId_);
+    return NETMANAGER_ERROR;
+  }
+
+  interfaces_.erase(interfaceName);
+  return NETMANAGER_SUCCESS;
 }
 } // namespace nmd
 } // namespace OHOS

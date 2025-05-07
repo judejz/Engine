@@ -29,15 +29,15 @@ namespace OHOS::Ace {
 
 class RosenCheckablePainter {
 public:
-    RosenCheckablePainter() = default;
-    ~RosenCheckablePainter() = default;
+  RosenCheckablePainter() = default;
+  ~RosenCheckablePainter() = default;
 
 #ifndef USE_ROSEN_DRAWING
-    void SetStrokeWidth(double strokeWidth, SkPaint& paint) const;
+  void SetStrokeWidth(double strokeWidth, SkPaint &paint) const;
 #else
-    void SetStrokeWidth(double strokeWidth, RSPen& pen) const;
+  void SetStrokeWidth(double strokeWidth, RSPen &pen) const;
 #endif
-    float ConfigureOpacity(bool disabled);
+  float ConfigureOpacity(bool disabled);
 
 protected:
 };

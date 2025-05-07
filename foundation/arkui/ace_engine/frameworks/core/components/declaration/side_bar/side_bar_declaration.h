@@ -20,177 +20,176 @@
 
 namespace OHOS::Ace {
 struct SideBarContainerAttribute : Attribute {
-    bool isShow = true;
-    SideBarContainerType style = SideBarContainerType::EMBED;
-    bool isShowButton = true;
-    double left = 16.0;
-    double top = 48.0;
-    double sidebarWidth = 200.0;
-    double width = 32.0;
-    double height = 32.0;
-    std::string exicon;
-    std::string changing;
-    std::string inicon;
+  bool isShow = true;
+  SideBarContainerType style = SideBarContainerType::EMBED;
+  bool isShowButton = true;
+  double left = 16.0;
+  double top = 48.0;
+  double sidebarWidth = 200.0;
+  double width = 32.0;
+  double height = 32.0;
+  std::string exicon;
+  std::string changing;
+  std::string inicon;
 };
 
 struct RegionEvent : Event {
-    EventMarker clickEventId = EventMarker("-1");
+  EventMarker clickEventId = EventMarker("-1");
 };
 
 class SideBarDeclaration : public Declaration {
-    DECLARE_ACE_TYPE(SideBarDeclaration, Declaration);
+  DECLARE_ACE_TYPE(SideBarDeclaration, Declaration);
 
 public:
-    SideBarDeclaration() = default;
-    ~SideBarDeclaration() override = default;
+  SideBarDeclaration() = default;
+  ~SideBarDeclaration() override = default;
 
-    bool IsShowSideBar() const
-    {
-        auto& attribute = static_cast<SideBarContainerAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.isShow;
-    }
+  bool IsShowSideBar() const {
+    auto &attribute = static_cast<SideBarContainerAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.isShow;
+  }
 
-    void SetShowSideBar(bool isShow)
-    {
-        auto& attribute = MaybeResetAttribute<SideBarContainerAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.isShow = isShow;
-    }
+  void SetShowSideBar(bool isShow) {
+    auto &attribute = MaybeResetAttribute<SideBarContainerAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.isShow = isShow;
+  }
 
-    SideBarContainerType GetSideBarContainerType() const
-    {
-        auto& attribute = static_cast<SideBarContainerAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.style;
-    }
+  SideBarContainerType GetSideBarContainerType() const {
+    auto &attribute = static_cast<SideBarContainerAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.style;
+  }
 
-    void SetSideBarContainerType(SideBarContainerType style)
-    {
-        auto& attribute = MaybeResetAttribute<SideBarContainerAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.style = style;
-    }
+  void SetSideBarContainerType(SideBarContainerType style) {
+    auto &attribute = MaybeResetAttribute<SideBarContainerAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.style = style;
+  }
 
-    bool IsShowControlButton() const
-    {
-        auto& attribute = static_cast<SideBarContainerAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.isShowButton;
-    }
+  bool IsShowControlButton() const {
+    auto &attribute = static_cast<SideBarContainerAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.isShowButton;
+  }
 
-    void SetShowControlButton(bool isShow)
-    {
-        auto& attribute = MaybeResetAttribute<SideBarContainerAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.isShowButton = isShow;
-    }
+  void SetShowControlButton(bool isShow) {
+    auto &attribute = MaybeResetAttribute<SideBarContainerAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.isShowButton = isShow;
+  }
 
-    void SetImageWidth(double width)
-    {
-        auto& attribute = MaybeResetAttribute<SideBarContainerAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.width = width;
-    }
+  void SetImageWidth(double width) {
+    auto &attribute = MaybeResetAttribute<SideBarContainerAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.width = width;
+  }
 
-    double GetImageWidth()
-    {
-        auto& attribute = static_cast<SideBarContainerAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.width;
-    }
+  double GetImageWidth() {
+    auto &attribute = static_cast<SideBarContainerAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.width;
+  }
 
-    void SetImageHeight(double height)
-    {
-        auto& attribute = MaybeResetAttribute<SideBarContainerAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.height = height;
-    }
+  void SetImageHeight(double height) {
+    auto &attribute = MaybeResetAttribute<SideBarContainerAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.height = height;
+  }
 
-    double GetImageHeight()
-    {
-        auto& attribute = static_cast<SideBarContainerAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.height;
-    }
+  double GetImageHeight() {
+    auto &attribute = static_cast<SideBarContainerAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.height;
+  }
 
-    void SetShowIcon(const std::string& path)
-    {
-        auto& attribute = MaybeResetAttribute<SideBarContainerAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.exicon = std::move(path);
-    }
+  void SetShowIcon(const std::string &path) {
+    auto &attribute = MaybeResetAttribute<SideBarContainerAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.exicon = std::move(path);
+  }
 
-    std::string& GetShowIcon()
-    {
-        auto& attribute = static_cast<SideBarContainerAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.exicon;
-    }
+  std::string &GetShowIcon() {
+    auto &attribute = static_cast<SideBarContainerAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.exicon;
+  }
 
-    void SetHiddenIcon(const std::string& path)
-    {
-        auto& attribute = MaybeResetAttribute<SideBarContainerAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.inicon = std::move(path);
-    }
+  void SetHiddenIcon(const std::string &path) {
+    auto &attribute = MaybeResetAttribute<SideBarContainerAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.inicon = std::move(path);
+  }
 
-    std::string& GetHiddenIcon()
-    {
-        auto& attribute = static_cast<SideBarContainerAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.inicon;
-    }
+  std::string &GetHiddenIcon() {
+    auto &attribute = static_cast<SideBarContainerAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.inicon;
+  }
 
-    void SetSwitchIcon(const std::string& path)
-    {
-        auto& attribute = MaybeResetAttribute<SideBarContainerAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.changing = std::move(path);
-    }
+  void SetSwitchIcon(const std::string &path) {
+    auto &attribute = MaybeResetAttribute<SideBarContainerAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.changing = std::move(path);
+  }
 
-    std::string& GetSwitchIcon()
-    {
-        auto& attribute = static_cast<SideBarContainerAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.changing;
-    }
+  std::string &GetSwitchIcon() {
+    auto &attribute = static_cast<SideBarContainerAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.changing;
+  }
 
-    double GetLeft() const
-    {
-        auto& attribute = static_cast<SideBarContainerAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.left;
-    }
+  double GetLeft() const {
+    auto &attribute = static_cast<SideBarContainerAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.left;
+  }
 
-    double GetTop() const
-    {
-        auto& attribute = static_cast<SideBarContainerAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.top;
-    }
+  double GetTop() const {
+    auto &attribute = static_cast<SideBarContainerAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.top;
+  }
 
-    double GetSidebarWidth() const
-    {
-        auto& attribute = static_cast<SideBarContainerAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.sidebarWidth;
-    }
+  double GetSidebarWidth() const {
+    auto &attribute = static_cast<SideBarContainerAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.sidebarWidth;
+  }
 
-    void SetLeft(double left)
-    {
-        auto& attribute = MaybeResetAttribute<SideBarContainerAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.left = left;
-    }
+  void SetLeft(double left) {
+    auto &attribute = MaybeResetAttribute<SideBarContainerAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.left = left;
+  }
 
-    void SetTop(double top)
-    {
-        auto& attribute = MaybeResetAttribute<SideBarContainerAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.top = top;
-    }
+  void SetTop(double top) {
+    auto &attribute = MaybeResetAttribute<SideBarContainerAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.top = top;
+  }
 
-    void SetSidebarWidth(double width)
-    {
-        auto& attribute = MaybeResetAttribute<SideBarContainerAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.sidebarWidth = width;
-    }
+  void SetSidebarWidth(double width) {
+    auto &attribute = MaybeResetAttribute<SideBarContainerAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.sidebarWidth = width;
+  }
 
-    const EventMarker& GetClickedEventId() const
-    {
-        auto& event = static_cast<RegionEvent&>(GetEvent(EventTag::SPECIALIZED_EVENT));
-        return event.clickEventId;
-    }
+  const EventMarker &GetClickedEventId() const {
+    auto &event =
+        static_cast<RegionEvent &>(GetEvent(EventTag::SPECIALIZED_EVENT));
+    return event.clickEventId;
+  }
 
-    void SetClickedFunction(std::function<void()>&& callback)
-    {
-        auto& event = MaybeResetEvent<RegionEvent>(EventTag::SPECIALIZED_EVENT);
-        event.clickEventId.SetPreFunction(std::move(callback));
-    }
+  void SetClickedFunction(std::function<void()> &&callback) {
+    auto &event = MaybeResetEvent<RegionEvent>(EventTag::SPECIALIZED_EVENT);
+    event.clickEventId.SetPreFunction(std::move(callback));
+  }
 
 protected:
-    void InitSpecialized() override;
+  void InitSpecialized() override;
 };
 } // namespace OHOS::Ace
 
-#endif  // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_DECLARATION_SIDE_BAR_DECLARATION_H
+#endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_DECLARATION_SIDE_BAR_DECLARATION_H

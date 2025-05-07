@@ -29,56 +29,54 @@ using namespace Rosen;
 using namespace Drawing;
 
 static std::mutex g_surfaceMutex;
-static std::unordered_map<void*, std::shared_ptr<Surface>> g_surfaceMap;
+static std::unordered_map<void *, std::shared_ptr<Surface>> g_surfaceMap;
 
-static Surface* CastToSurface(OH_Drawing_Surface* cSurface)
-{
-    return reinterpret_cast<Surface*>(cSurface);
+static Surface *CastToSurface(OH_Drawing_Surface *cSurface) {
+  return reinterpret_cast<Surface *>(cSurface);
 }
 
-static GPUContext* CastToGpuContext(OH_Drawing_GpuContext* cGpuContext)
-{
-    return reinterpret_cast<GPUContext*>(cGpuContext);
+static GPUContext *CastToGpuContext(OH_Drawing_GpuContext *cGpuContext) {
+  return reinterpret_cast<GPUContext *>(cGpuContext);
 }
 
-OH_Drawing_Surface* OH_Drawing_SurfaceCreateFromGpuContext(OH_Drawing_GpuContext* cGpuContext,
-    bool budgeted, OH_Drawing_Image_Info cImageInfo)
-{
-    if (cGpuContext == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
-        return nullptr;
-    }
-    ImageInfo imageInfo(cImageInfo.width, cImageInfo.height,
-        static_cast<ColorType>(cImageInfo.colorType), static_cast<AlphaType>(cImageInfo.alphaType));
-    std::shared_ptr<Surface> surface = Surface::MakeRenderTarget(CastToGpuContext(cGpuContext),
-        budgeted, imageInfo);
-    if (surface == nullptr) {
-        return nullptr;
-    }
-    std::lock_guard<std::mutex> lock(g_surfaceMutex);
-    g_surfaceMap.insert({surface.get(), surface});
-    return (OH_Drawing_Surface*)(surface.get());
+OH_Drawing_Surface *
+OH_Drawing_SurfaceCreateFromGpuContext(OH_Drawing_GpuContext *cGpuContext,
+                                       bool budgeted,
+                                       OH_Drawing_Image_Info cImageInfo) {
+  if (cGpuContext == nullptr) {
+    g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+    return nullptr;
+  }
+  ImageInfo imageInfo(cImageInfo.width, cImageInfo.height,
+                      static_cast<ColorType>(cImageInfo.colorType),
+                      static_cast<AlphaType>(cImageInfo.alphaType));
+  std::shared_ptr<Surface> surface = Surface::MakeRenderTarget(
+      CastToGpuContext(cGpuContext), budgeted, imageInfo);
+  if (surface == nullptr) {
+    return nullptr;
+  }
+  std::lock_guard<std::mutex> lock(g_surfaceMutex);
+  g_surfaceMap.insert({surface.get(), surface});
+  return (OH_Drawing_Surface *)(surface.get());
 }
 
-OH_Drawing_Canvas* OH_Drawing_SurfaceGetCanvas(OH_Drawing_Surface* cSurface)
-{
-    Surface* surface = CastToSurface(cSurface);
-    if (surface == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
-        return nullptr;
-    }
-    return (OH_Drawing_Canvas*)(surface->GetCanvas().get());
+OH_Drawing_Canvas *OH_Drawing_SurfaceGetCanvas(OH_Drawing_Surface *cSurface) {
+  Surface *surface = CastToSurface(cSurface);
+  if (surface == nullptr) {
+    g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+    return nullptr;
+  }
+  return (OH_Drawing_Canvas *)(surface->GetCanvas().get());
 }
 
-void OH_Drawing_SurfaceDestroy(OH_Drawing_Surface* cSurface)
-{
-    if (cSurface == nullptr) {
-        return;
-    }
-    std::lock_guard<std::mutex> lock(g_surfaceMutex);
-    auto it = g_surfaceMap.find(cSurface);
-    if (it == g_surfaceMap.end()) {
-        return;
-    }
-    g_surfaceMap.erase(it);
+void OH_Drawing_SurfaceDestroy(OH_Drawing_Surface *cSurface) {
+  if (cSurface == nullptr) {
+    return;
+  }
+  std::lock_guard<std::mutex> lock(g_surfaceMutex);
+  auto it = g_surfaceMap.find(cSurface);
+  if (it == g_surfaceMap.end()) {
+    return;
+  }
+  g_surfaceMap.erase(it);
 }

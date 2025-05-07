@@ -19,38 +19,39 @@
 
 namespace OHOS::Ace::NG {
 
-Rect ListPositionController::GetItemRectInGroup(int32_t index, int32_t indexInGroup) const
-{
-    auto listPattern = AceType::DynamicCast<ListPattern>(scroll_.Upgrade());
-    CHECK_NULL_RETURN(listPattern, Rect());
-    auto pxRect = listPattern->GetItemRectInGroup(index, indexInGroup);
-    auto pxOffset = pxRect.GetOffset();
-    return Rect(Dimension(pxOffset.GetX(), DimensionUnit::PX).ConvertToVp(),
-                Dimension(pxOffset.GetY(), DimensionUnit::PX).ConvertToVp(),
-                Dimension(pxRect.Width(), DimensionUnit::PX).ConvertToVp(),
-                Dimension(pxRect.Height(), DimensionUnit::PX).ConvertToVp());
+Rect ListPositionController::GetItemRectInGroup(int32_t index,
+                                                int32_t indexInGroup) const {
+  auto listPattern = AceType::DynamicCast<ListPattern>(scroll_.Upgrade());
+  CHECK_NULL_RETURN(listPattern, Rect());
+  auto pxRect = listPattern->GetItemRectInGroup(index, indexInGroup);
+  auto pxOffset = pxRect.GetOffset();
+  return Rect(Dimension(pxOffset.GetX(), DimensionUnit::PX).ConvertToVp(),
+              Dimension(pxOffset.GetY(), DimensionUnit::PX).ConvertToVp(),
+              Dimension(pxRect.Width(), DimensionUnit::PX).ConvertToVp(),
+              Dimension(pxRect.Height(), DimensionUnit::PX).ConvertToVp());
 }
 
-void ListPositionController::JumpToItemInGroup(int32_t index, int32_t indexInGroup, bool smooth,
-    ScrollAlign align, int32_t source)
-{
-    auto pattern = scroll_.Upgrade();
-    CHECK_NULL_VOID(pattern);
-    auto listPattern = AceType::DynamicCast<ListPattern>(pattern);
-    CHECK_NULL_VOID(listPattern);
-    if (align == ScrollAlign::NONE) {
-        align = ScrollAlign::START;
-    }
-    listPattern->ScrollToItemInGroup(index, indexInGroup, smooth, align);
+void ListPositionController::JumpToItemInGroup(int32_t index,
+                                               int32_t indexInGroup,
+                                               bool smooth, ScrollAlign align,
+                                               int32_t source) {
+  auto pattern = scroll_.Upgrade();
+  CHECK_NULL_VOID(pattern);
+  auto listPattern = AceType::DynamicCast<ListPattern>(pattern);
+  CHECK_NULL_VOID(listPattern);
+  if (align == ScrollAlign::NONE) {
+    align = ScrollAlign::START;
+  }
+  listPattern->ScrollToItemInGroup(index, indexInGroup, smooth, align);
 }
 
-void ListPositionController::CloseAllSwipeActions(OnFinishFunc&& onFinishCallback)
-{
-    auto pattern = scroll_.Upgrade();
-    CHECK_NULL_VOID(pattern);
-    auto listPattern = AceType::DynamicCast<ListPattern>(pattern);
-    CHECK_NULL_VOID(listPattern);
-    return listPattern->CloseAllSwipeActions(std::move(onFinishCallback));
+void ListPositionController::CloseAllSwipeActions(
+    OnFinishFunc &&onFinishCallback) {
+  auto pattern = scroll_.Upgrade();
+  CHECK_NULL_VOID(pattern);
+  auto listPattern = AceType::DynamicCast<ListPattern>(pattern);
+  CHECK_NULL_VOID(listPattern);
+  return listPattern->CloseAllSwipeActions(std::move(onFinishCallback));
 }
 
 } // namespace OHOS::Ace::NG

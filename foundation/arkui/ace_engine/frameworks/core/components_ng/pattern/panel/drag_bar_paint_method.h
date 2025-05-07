@@ -24,37 +24,29 @@
 namespace OHOS::Ace::NG {
 
 class DragBarPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(DragBarPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(DragBarPaintMethod, NodePaintMethod)
 public:
-    DragBarPaintMethod() = default;
-    ~DragBarPaintMethod() override = default;
-    CanvasDrawFunction GetContentDrawFunction(PaintWrapper* paintWrapper) override;
+  DragBarPaintMethod() = default;
+  ~DragBarPaintMethod() override = default;
+  CanvasDrawFunction
+  GetContentDrawFunction(PaintWrapper *paintWrapper) override;
 
-    void SetIconOffset(OffsetF iconOffset)
-    {
-        iconOffset_ = iconOffset;
-    }
+  void SetIconOffset(OffsetF iconOffset) { iconOffset_ = iconOffset; }
 
-    void SetScaleWidth(float scaleWidth)
-    {
-        scaleWidth_ = scaleWidth;
-    }
+  void SetScaleWidth(float scaleWidth) { scaleWidth_ = scaleWidth; }
 
-    void SetPanelMode(PanelMode panelMode)
-    {
-        panelMode_ = panelMode;
-    }
+  void SetPanelMode(PanelMode panelMode) { panelMode_ = panelMode; }
 
 protected:
-    OffsetF iconOffset_;
-    float scaleWidth_ = 1.0f;
+  OffsetF iconOffset_;
+  float scaleWidth_ = 1.0f;
 
 private:
-    void Paint(RSCanvas& canvas, PaintWrapper* paintWrapper) const;
+  void Paint(RSCanvas &canvas, PaintWrapper *paintWrapper) const;
 
-    PanelMode panelMode_ = PanelMode::HALF;
+  PanelMode panelMode_ = PanelMode::HALF;
 
-    ACE_DISALLOW_COPY_AND_MOVE(DragBarPaintMethod);
+  ACE_DISALLOW_COPY_AND_MOVE(DragBarPaintMethod);
 };
 
 } // namespace OHOS::Ace::NG

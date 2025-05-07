@@ -17,41 +17,40 @@
 #include "core/components_ng/render/render_context.h"
 
 namespace OHOS::Ace::NG {
-void FocusBox::SetStyle(const FocusBoxStyle& style)
-{
-    paintStyle_ = style;
+void FocusBox::SetStyle(const FocusBoxStyle &style) {
+  paintStyle_ = style;
 
-    if (paintStyle_->strokeWidth.has_value() && paintStyle_->strokeWidth->IsNegative()) {
-        paintStyle_->strokeWidth.reset();
-    }
-    if (!paintStyle_->strokeColor && !paintStyle_->strokeWidth && !paintStyle_->margin) {
-        paintStyle_.reset();
-        return;
-    }
+  if (paintStyle_->strokeWidth.has_value() &&
+      paintStyle_->strokeWidth->IsNegative()) {
+    paintStyle_->strokeWidth.reset();
+  }
+  if (!paintStyle_->strokeColor && !paintStyle_->strokeWidth &&
+      !paintStyle_->margin) {
+    paintStyle_.reset();
+    return;
+  }
 }
 
-bool FocusBox::HasCustomStyle() const
-{
-    return paintStyle_.has_value();
-}
+bool FocusBox::HasCustomStyle() const { return paintStyle_.has_value(); }
 
-std::unique_ptr<JsonValue> FocusBox::ToJsonValue(const FocusBox& box)
-{
-    if (!box.HasCustomStyle()) {
-        return nullptr;
+std::unique_ptr<JsonValue> FocusBox::ToJsonValue(const FocusBox &box) {
+  if (!box.HasCustomStyle()) {
+    return nullptr;
+  }
+  auto json = JsonUtil::Create(false);
+  if (json) {
+    if (box.paintStyle_->strokeColor) {
+      json->Put("strokeColor",
+                box.paintStyle_->strokeColor.value().ToString().c_str());
     }
-    auto json = JsonUtil::Create(false);
-    if (json) {
-        if (box.paintStyle_->strokeColor) {
-            json->Put("strokeColor", box.paintStyle_->strokeColor.value().ToString().c_str());
-        }
-        if (box.paintStyle_->strokeWidth) {
-            json->Put("strokeWidth", box.paintStyle_->strokeWidth.value().ToString().c_str());
-        }
-        if (box.paintStyle_->margin) {
-            json->Put("margin", box.paintStyle_->margin.value().ToString().c_str());
-        }
+    if (box.paintStyle_->strokeWidth) {
+      json->Put("strokeWidth",
+                box.paintStyle_->strokeWidth.value().ToString().c_str());
     }
-    return json;
+    if (box.paintStyle_->margin) {
+      json->Put("margin", box.paintStyle_->margin.value().ToString().c_str());
+    }
+  }
+  return json;
 }
 } // namespace OHOS::Ace::NG

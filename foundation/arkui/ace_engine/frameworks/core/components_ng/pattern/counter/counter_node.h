@@ -22,23 +22,25 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT CounterNode : public GroupNode {
-    DECLARE_ACE_TYPE(CounterNode, GroupNode);
+  DECLARE_ACE_TYPE(CounterNode, GroupNode);
 
 public:
-    CounterNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot = false)
-        : GroupNode(tag, nodeId, pattern, isRoot)
-    {}
-    ~CounterNode() override = default;
+  CounterNode(const std::string &tag, int32_t nodeId,
+              const RefPtr<Pattern> &pattern, bool isRoot = false)
+      : GroupNode(tag, nodeId, pattern, isRoot) {}
+  ~CounterNode() override = default;
 
-    static RefPtr<CounterNode> GetOrCreateCounterNode(
-        const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
+  static RefPtr<CounterNode> GetOrCreateCounterNode(
+      const std::string &tag, int32_t nodeId,
+      const std::function<RefPtr<Pattern>(void)> &patternCreator);
 
-    void AddChildToGroup(const RefPtr<UINode>& child, int32_t slot = DEFAULT_NODE_SLOT) override;
-    
-    void DeleteChildFromGroup(int32_t slot = DEFAULT_NODE_SLOT) override;
+  void AddChildToGroup(const RefPtr<UINode> &child,
+                       int32_t slot = DEFAULT_NODE_SLOT) override;
+
+  void DeleteChildFromGroup(int32_t slot = DEFAULT_NODE_SLOT) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(CounterNode);
+  ACE_DISALLOW_COPY_AND_MOVE(CounterNode);
 };
 
 } // namespace OHOS::Ace::NG

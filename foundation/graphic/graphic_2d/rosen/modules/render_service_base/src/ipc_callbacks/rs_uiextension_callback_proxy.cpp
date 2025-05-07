@@ -22,29 +22,30 @@
 
 namespace OHOS {
 namespace Rosen {
-RSUIExtensionCallbackProxy::RSUIExtensionCallbackProxy(const sptr<IRemoteObject>& impl)
-    : IRemoteProxy<RSIUIExtensionCallback>(impl)
-{
-}
+RSUIExtensionCallbackProxy::RSUIExtensionCallbackProxy(
+    const sptr<IRemoteObject> &impl)
+    : IRemoteProxy<RSIUIExtensionCallback>(impl) {}
 
-void RSUIExtensionCallbackProxy::OnUIExtension(std::shared_ptr<RSUIExtensionData> uiExtensionData, uint64_t userId)
-{
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+void RSUIExtensionCallbackProxy::OnUIExtension(
+    std::shared_ptr<RSUIExtensionData> uiExtensionData, uint64_t userId) {
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    if (!data.WriteInterfaceToken(RSIUIExtensionCallback::GetDescriptor())) {
-        return;
-    }
+  if (!data.WriteInterfaceToken(RSIUIExtensionCallback::GetDescriptor())) {
+    return;
+  }
 
-    option.SetFlags(MessageOption::TF_ASYNC);
-    data.WriteParcelable(uiExtensionData.get());
-    data.WriteUint64(userId);
-    uint32_t code = static_cast<uint32_t>(RSIUIExtensionCallbackInterfaceCode::ON_UIEXTENSION);
-    int32_t err = Remote()->SendRequest(code, data, reply, option);
-    if (err != NO_ERROR) {
-        ROSEN_LOGE("RSUIExtensionCallbackProxy::OnUIExtension error = %{public}d", err);
-    }
+  option.SetFlags(MessageOption::TF_ASYNC);
+  data.WriteParcelable(uiExtensionData.get());
+  data.WriteUint64(userId);
+  uint32_t code = static_cast<uint32_t>(
+      RSIUIExtensionCallbackInterfaceCode::ON_UIEXTENSION);
+  int32_t err = Remote()->SendRequest(code, data, reply, option);
+  if (err != NO_ERROR) {
+    ROSEN_LOGE("RSUIExtensionCallbackProxy::OnUIExtension error = %{public}d",
+               err);
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -27,14 +27,15 @@
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ControlPartsStackNode : public GroupNode {
-    DECLARE_ACE_TYPE(ControlPartsStackNode, GroupNode)
+  DECLARE_ACE_TYPE(ControlPartsStackNode, GroupNode)
 public:
-    ControlPartsStackNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern)
-        : GroupNode(tag, nodeId, pattern)
-    {}
-    ~ControlPartsStackNode() override = default;
-    static RefPtr<ControlPartsStackNode> GetOrCreateControlPartsStackNode(
-        const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
+  ControlPartsStackNode(const std::string &tag, int32_t nodeId,
+                        const RefPtr<Pattern> &pattern)
+      : GroupNode(tag, nodeId, pattern) {}
+  ~ControlPartsStackNode() override = default;
+  static RefPtr<ControlPartsStackNode> GetOrCreateControlPartsStackNode(
+      const std::string &tag, int32_t nodeId,
+      const std::function<RefPtr<Pattern>(void)> &patternCreator);
 };
 } // namespace OHOS::Ace::NG
 #endif

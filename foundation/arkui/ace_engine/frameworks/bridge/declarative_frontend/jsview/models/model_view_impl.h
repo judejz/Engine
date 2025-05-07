@@ -23,28 +23,32 @@ namespace OHOS::Ace::Framework {
 
 class ModelViewImpl : public OHOS::Ace::ModelView {
 public:
-    void Create(const std::string& src) override;
-    void SetBackground(const std::string& src) override;
-    void SetHandleCameraMove(const bool value) override;
-    void SetTransparent(const bool value) override;
-    void SetCameraPosition(AnimatableFloat x, AnimatableFloat y, AnimatableFloat z,
-        AnimatableFloat distance, bool isAngular) override;
-    void SetCameraRotation(Quaternion quat) override;
-    void SetCameraFrustum(float zNear, float zFar, float fovDegrees) override;
-    void SetCameraLookAt(Vec3 lookAtVec) override;
-    void SetCameraUp(Vec3 upVec) override;
-    void AddLight(const RefPtr<OHOS::Render3D::SVLight>& light) override;
-    void AddGeometry(const RefPtr<OHOS::Render3D::SVGeometry>& shape) override;
-    void AddGLTFAnimation(const RefPtr<OHOS::Render3D::GLTFAnimation>& animation) override;
-    void AddCustomRender(const RefPtr<OHOS::Render3D::SVCustomRenderDescriptor>& customRender) override;
-    void SetWidth(Dimension& width) override;
-    void SetHeight(Dimension& height) override;
-    void SetRenderWidth(Dimension& width) override;
-    void SetRenderHeight(Dimension& height) override;
-    void SetRenderFrameRate(float rate) override;
-    void SetShader(const std::string& path) override;
-    void AddShaderImageTexture(const std::string& path) override;
-    void AddShaderInputBuffer(const RefPtr<OHOS::Render3D::ShaderInputBuffer>& buffer) override;
+  void Create(const std::string &src) override;
+  void SetBackground(const std::string &src) override;
+  void SetHandleCameraMove(const bool value) override;
+  void SetTransparent(const bool value) override;
+  void SetCameraPosition(AnimatableFloat x, AnimatableFloat y,
+                         AnimatableFloat z, AnimatableFloat distance,
+                         bool isAngular) override;
+  void SetCameraRotation(Quaternion quat) override;
+  void SetCameraFrustum(float zNear, float zFar, float fovDegrees) override;
+  void SetCameraLookAt(Vec3 lookAtVec) override;
+  void SetCameraUp(Vec3 upVec) override;
+  void AddLight(const RefPtr<OHOS::Render3D::SVLight> &light) override;
+  void AddGeometry(const RefPtr<OHOS::Render3D::SVGeometry> &shape) override;
+  void AddGLTFAnimation(
+      const RefPtr<OHOS::Render3D::GLTFAnimation> &animation) override;
+  void AddCustomRender(const RefPtr<OHOS::Render3D::SVCustomRenderDescriptor>
+                           &customRender) override;
+  void SetWidth(Dimension &width) override;
+  void SetHeight(Dimension &height) override;
+  void SetRenderWidth(Dimension &width) override;
+  void SetRenderHeight(Dimension &height) override;
+  void SetRenderFrameRate(float rate) override;
+  void SetShader(const std::string &path) override;
+  void AddShaderImageTexture(const std::string &path) override;
+  void AddShaderInputBuffer(
+      const RefPtr<OHOS::Render3D::ShaderInputBuffer> &buffer) override;
 };
 
 } // namespace OHOS::Ace::Framework

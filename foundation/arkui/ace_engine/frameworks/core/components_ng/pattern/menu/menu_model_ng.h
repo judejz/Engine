@@ -21,35 +21,46 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT MenuModelNG : public OHOS::Ace::MenuModel {
 public:
-    void Create() override;
-    void SetFontSize(const Dimension& fontSize) override;
-    void SetFontWeight(FontWeight weight) override;
-    void SetFontStyle(Ace::FontStyle style) override;
-    void SetFontColor(const std::optional<Color>& color) override;
-    void SetFontFamily(const std::vector<std::string> &families) override;
-    void ResetFontFamily() override;
-    void SetWidth(const Dimension& width) override;
-    void SetBorderRadius(const Dimension& radius) override;
-    void ResetBorderRadius() override;
-    void SetBorderRadius(const std::optional<Dimension>& radiusTopLeft, const std::optional<Dimension>& radiusTopRight,
-        const std::optional<Dimension>& radiusBottomLeft, const std::optional<Dimension>& radiusBottomRight) override;
-    void SetExpandingMode(const SubMenuExpandingMode& expandingMode) override;
-    void SetItemDivider(const V2::ItemDivider& divider) override;
-    void SetItemGroupDivider(const V2::ItemDivider& divider) override;
-    static void SetFontColor(FrameNode* frameNode, const std::optional<Color>& color);
-    static void SetFontSize(FrameNode* frameNode, const Dimension& fontSize);
-    static void SetFontWeight(FrameNode* frameNode, FontWeight weight);
-    static void SetFontStyle(FrameNode* frameNode, Ace::FontStyle style);
-    static void SetFontFamily(FrameNode* frameNode, const std::vector<std::string>& families);
-    static void SetBorderRadius(FrameNode* frameNode, const Dimension& radius);
-    static void ResetBorderRadius(FrameNode* frameNode);
-    static void SetBorderRadius(FrameNode* frameNode, const std::optional<Dimension>& radiusTopLeft,
-        const std::optional<Dimension>& radiusTopRight, const std::optional<Dimension>& radiusBottomLeft,
-        const std::optional<Dimension>& radiusBottomRight);
-    static void SetWidth(FrameNode* frameNode, const Dimension& width);
-    static void SetItemDivider(FrameNode* frameNode, const V2::ItemDivider& divider);
-    static void SetItemGroupDivider(FrameNode* frameNode, const V2::ItemDivider& divider);
-    static void SetExpandingMode(FrameNode* frameNode, const SubMenuExpandingMode& expandingMode);
+  void Create() override;
+  void SetFontSize(const Dimension &fontSize) override;
+  void SetFontWeight(FontWeight weight) override;
+  void SetFontStyle(Ace::FontStyle style) override;
+  void SetFontColor(const std::optional<Color> &color) override;
+  void SetFontFamily(const std::vector<std::string> &families) override;
+  void ResetFontFamily() override;
+  void SetWidth(const Dimension &width) override;
+  void SetBorderRadius(const Dimension &radius) override;
+  void ResetBorderRadius() override;
+  void
+  SetBorderRadius(const std::optional<Dimension> &radiusTopLeft,
+                  const std::optional<Dimension> &radiusTopRight,
+                  const std::optional<Dimension> &radiusBottomLeft,
+                  const std::optional<Dimension> &radiusBottomRight) override;
+  void SetExpandingMode(const SubMenuExpandingMode &expandingMode) override;
+  void SetItemDivider(const V2::ItemDivider &divider) override;
+  void SetItemGroupDivider(const V2::ItemDivider &divider) override;
+  static void SetFontColor(FrameNode *frameNode,
+                           const std::optional<Color> &color);
+  static void SetFontSize(FrameNode *frameNode, const Dimension &fontSize);
+  static void SetFontWeight(FrameNode *frameNode, FontWeight weight);
+  static void SetFontStyle(FrameNode *frameNode, Ace::FontStyle style);
+  static void SetFontFamily(FrameNode *frameNode,
+                            const std::vector<std::string> &families);
+  static void SetBorderRadius(FrameNode *frameNode, const Dimension &radius);
+  static void ResetBorderRadius(FrameNode *frameNode);
+  static void
+  SetBorderRadius(FrameNode *frameNode,
+                  const std::optional<Dimension> &radiusTopLeft,
+                  const std::optional<Dimension> &radiusTopRight,
+                  const std::optional<Dimension> &radiusBottomLeft,
+                  const std::optional<Dimension> &radiusBottomRight);
+  static void SetWidth(FrameNode *frameNode, const Dimension &width);
+  static void SetItemDivider(FrameNode *frameNode,
+                             const V2::ItemDivider &divider);
+  static void SetItemGroupDivider(FrameNode *frameNode,
+                                  const V2::ItemDivider &divider);
+  static void SetExpandingMode(FrameNode *frameNode,
+                               const SubMenuExpandingMode &expandingMode);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MENU_MENU_MODEL_NG_H

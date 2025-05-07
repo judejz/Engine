@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "animation/rs_keyframe_animation.h"
 #include "animation/rs_render_keyframe_animation.h"
 #include "modifier/rs_property.h"
+#include "gtest/gtest.h"
 #include <sys/types.h>
 #include <unistd.h>
 #ifdef ROSEN_OHOS
@@ -29,10 +29,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSKeyframeAnimationTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSKeyframeAnimationTest::SetUpTestCase() {}
@@ -45,13 +45,12 @@ void RSKeyframeAnimationTest::TearDown() {}
  * @tc.desc: RemoveModifier test.
  * @tc.type: FUNC
  */
-HWTEST_F(RSKeyframeAnimationTest, AddKeyFrameTest001, Level1)
-{
-    auto value = std::make_shared<RSPropertyBase>();
-    RSKeyframeAnimation rsKeyframeAnimation(value);
-    RSAnimationTimingCurve timingCurve;
-    rsKeyframeAnimation.AddKeyFrame(3.f, value, timingCurve);
-    ASSERT_NE(value, nullptr);
+HWTEST_F(RSKeyframeAnimationTest, AddKeyFrameTest001, Level1) {
+  auto value = std::make_shared<RSPropertyBase>();
+  RSKeyframeAnimation rsKeyframeAnimation(value);
+  RSAnimationTimingCurve timingCurve;
+  rsKeyframeAnimation.AddKeyFrame(3.f, value, timingCurve);
+  ASSERT_NE(value, nullptr);
 }
 
 /**
@@ -59,15 +58,14 @@ HWTEST_F(RSKeyframeAnimationTest, AddKeyFrameTest001, Level1)
  * @tc.desc: RemoveModifier test.
  * @tc.type: FUNC
  */
-HWTEST_F(RSKeyframeAnimationTest, StartRenderAnimationTest, Level1)
-{
-    auto value = std::make_shared<RSPropertyBase>();
-    auto animation = std::make_shared<RSRenderKeyframeAnimation>();
-    RSKeyframeAnimation rsKeyframeAnimation(value);
-    RSAnimationTimingCurve timingCurve;
-    rsKeyframeAnimation.StartInner(nullptr);
-    rsKeyframeAnimation.StartRenderAnimation(animation);
-    ASSERT_NE(value, nullptr);
+HWTEST_F(RSKeyframeAnimationTest, StartRenderAnimationTest, Level1) {
+  auto value = std::make_shared<RSPropertyBase>();
+  auto animation = std::make_shared<RSRenderKeyframeAnimation>();
+  RSKeyframeAnimation rsKeyframeAnimation(value);
+  RSAnimationTimingCurve timingCurve;
+  rsKeyframeAnimation.StartInner(nullptr);
+  rsKeyframeAnimation.StartRenderAnimation(animation);
+  ASSERT_NE(value, nullptr);
 }
 
 /**
@@ -75,13 +73,12 @@ HWTEST_F(RSKeyframeAnimationTest, StartRenderAnimationTest, Level1)
  * @tc.desc: RemoveModifier test.
  * @tc.type: FUNC
  */
-HWTEST_F(RSKeyframeAnimationTest, StartUIAnimationTest, Level1)
-{
-    auto value = std::make_shared<RSPropertyBase>();
-    auto animation = std::make_shared<RSRenderKeyframeAnimation>();
-    RSKeyframeAnimation rsKeyframeAnimation(value);
-    RSAnimationTimingCurve timingCurve;
-    rsKeyframeAnimation.StartUIAnimation(animation);
-    ASSERT_NE(value, nullptr);
+HWTEST_F(RSKeyframeAnimationTest, StartUIAnimationTest, Level1) {
+  auto value = std::make_shared<RSPropertyBase>();
+  auto animation = std::make_shared<RSRenderKeyframeAnimation>();
+  RSKeyframeAnimation rsKeyframeAnimation(value);
+  RSAnimationTimingCurve timingCurve;
+  rsKeyframeAnimation.StartUIAnimation(animation);
+  ASSERT_NE(value, nullptr);
 }
-}
+} // namespace OHOS::Rosen

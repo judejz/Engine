@@ -30,109 +30,111 @@ namespace OHOS::Ace {
 std::unique_ptr<ColumnModel> ColumnModel::instance_ = nullptr;
 std::mutex ColumnModel::mutex_;
 
-ColumnModel* ColumnModel::GetInstance()
-{
+ColumnModel *ColumnModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::ColumnModelNG());
+      instance_.reset(new NG::ColumnModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::ColumnModelNG());
-            } else {
-                instance_.reset(new Framework::ColumnModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::ColumnModelNG());
+      } else {
+        instance_.reset(new Framework::ColumnModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 } // namespace OHOS::Ace
-    
+
 namespace OHOS::Ace::NG {
 
-void ColumnModelNG::Create(const std::optional<Dimension>& space, AlignDeclaration*, const std::string&)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::COLUMN_ETS_TAG, nodeId);
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::COLUMN_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
-    stack->Push(frameNode);
-    ACE_UPDATE_LAYOUT_PROPERTY(LinearLayoutProperty, FlexDirection, FlexDirection::COLUMN);
+void ColumnModelNG::Create(const std::optional<Dimension> &space,
+                           AlignDeclaration *, const std::string &) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::COLUMN_ETS_TAG, nodeId);
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::COLUMN_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<LinearLayoutPattern>(true);
+      });
+  stack->Push(frameNode);
+  ACE_UPDATE_LAYOUT_PROPERTY(LinearLayoutProperty, FlexDirection,
+                             FlexDirection::COLUMN);
 
-    CHECK_NULL_VOID(space);
-    if (GreatOrEqual(space->Value(), 0.0)) {
-        ACE_UPDATE_LAYOUT_PROPERTY(LinearLayoutProperty, Space, space.value());
-    } else {
-        LOGE("Column: the space value is illegal due to space is less than zero");
-    }
+  CHECK_NULL_VOID(space);
+  if (GreatOrEqual(space->Value(), 0.0)) {
+    ACE_UPDATE_LAYOUT_PROPERTY(LinearLayoutProperty, Space, space.value());
+  } else {
+    LOGE("Column: the space value is illegal due to space is less than zero");
+  }
 }
 
-void ColumnModelNG::SetSpace(FrameNode* frameNode, const std::optional<Dimension>& space)
-{
-    CHECK_NULL_VOID(space);
-    if (GreatOrEqual(space->Value(), 0.0)) {
-        ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearLayoutProperty, Space, space.value(), frameNode);
-    } else {
-        LOGE("Column: the space value is illegal due to space is less than zero");
-    }
+void ColumnModelNG::SetSpace(FrameNode *frameNode,
+                             const std::optional<Dimension> &space) {
+  CHECK_NULL_VOID(space);
+  if (GreatOrEqual(space->Value(), 0.0)) {
+    ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearLayoutProperty, Space, space.value(),
+                                    frameNode);
+  } else {
+    LOGE("Column: the space value is illegal due to space is less than zero");
+  }
 }
 
-RefPtr<FrameNode> ColumnModelNG::CreateFrameNode(int32_t nodeId)
-{
-    auto frameNode = FrameNode::CreateFrameNode(
-        V2::COLUMN_ETS_TAG, nodeId, AceType::MakeRefPtr<LinearLayoutPattern>(true));
-    auto castLinearLayoutProperty = frameNode->GetLayoutProperty<LinearLayoutProperty>();
-    if (castLinearLayoutProperty) {
-        castLinearLayoutProperty->UpdateFlexDirection(FlexDirection::COLUMN);
-    }
-    return frameNode;
+RefPtr<FrameNode> ColumnModelNG::CreateFrameNode(int32_t nodeId) {
+  auto frameNode = FrameNode::CreateFrameNode(
+      V2::COLUMN_ETS_TAG, nodeId,
+      AceType::MakeRefPtr<LinearLayoutPattern>(true));
+  auto castLinearLayoutProperty =
+      frameNode->GetLayoutProperty<LinearLayoutProperty>();
+  if (castLinearLayoutProperty) {
+    castLinearLayoutProperty->UpdateFlexDirection(FlexDirection::COLUMN);
+  }
+  return frameNode;
 }
 
-void ColumnModelNG::SetAlignItems(FlexAlign flexAlign)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(LinearLayoutProperty, CrossAxisAlign, flexAlign);
+void ColumnModelNG::SetAlignItems(FlexAlign flexAlign) {
+  ACE_UPDATE_LAYOUT_PROPERTY(LinearLayoutProperty, CrossAxisAlign, flexAlign);
 }
 
-void ColumnModelNG::SetJustifyContent(FlexAlign flexAlign)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(LinearLayoutProperty, MainAxisAlign, flexAlign);
+void ColumnModelNG::SetJustifyContent(FlexAlign flexAlign) {
+  ACE_UPDATE_LAYOUT_PROPERTY(LinearLayoutProperty, MainAxisAlign, flexAlign);
 }
 
-void ColumnModelNG::SetIsReverse(bool isReverse)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, IsReverse, isReverse);
+void ColumnModelNG::SetIsReverse(bool isReverse) {
+  ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, IsReverse, isReverse);
 }
 
-void ColumnModelNG::SetIsReverse(FrameNode* frameNode, bool isReverse)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(FlexLayoutProperty, IsReverse, isReverse, frameNode);
+void ColumnModelNG::SetIsReverse(FrameNode *frameNode, bool isReverse) {
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(FlexLayoutProperty, IsReverse, isReverse,
+                                  frameNode);
 }
 
-void ColumnModelNG::SetJustifyContent(FrameNode* frameNode, FlexAlign flexAlign)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearLayoutProperty, MainAxisAlign, flexAlign, frameNode);
+void ColumnModelNG::SetJustifyContent(FrameNode *frameNode,
+                                      FlexAlign flexAlign) {
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearLayoutProperty, MainAxisAlign,
+                                  flexAlign, frameNode);
 }
 
-void ColumnModelNG::SetAlignItems(FrameNode* frameNode, FlexAlign flexAlign)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearLayoutProperty, CrossAxisAlign, flexAlign, frameNode);
+void ColumnModelNG::SetAlignItems(FrameNode *frameNode, FlexAlign flexAlign) {
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearLayoutProperty, CrossAxisAlign,
+                                  flexAlign, frameNode);
 }
 
-FlexAlign ColumnModelNG::GetJustifyContent(FrameNode* frameNode)
-{
-    FlexAlign value = FlexAlign::AUTO;
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(LinearLayoutProperty, MainAxisAlign, value, frameNode, value);
-    return value;
+FlexAlign ColumnModelNG::GetJustifyContent(FrameNode *frameNode) {
+  FlexAlign value = FlexAlign::AUTO;
+  ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+      LinearLayoutProperty, MainAxisAlign, value, frameNode, value);
+  return value;
 }
 
-FlexAlign ColumnModelNG::GetAlignItems(FrameNode* frameNode)
-{
-    FlexAlign value = FlexAlign::CENTER;
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(LinearLayoutProperty, CrossAxisAlign, value, frameNode, value);
-    return value;
+FlexAlign ColumnModelNG::GetAlignItems(FrameNode *frameNode) {
+  FlexAlign value = FlexAlign::CENTER;
+  ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+      LinearLayoutProperty, CrossAxisAlign, value, frameNode, value);
+  return value;
 }
 } // namespace OHOS::Ace::NG

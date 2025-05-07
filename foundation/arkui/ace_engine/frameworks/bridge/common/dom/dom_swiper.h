@@ -22,27 +22,24 @@
 namespace OHOS::Ace::Framework {
 
 class DOMSwiper final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMSwiper, DOMNode);
+  DECLARE_ACE_TYPE(DOMSwiper, DOMNode);
 
 public:
-    DOMSwiper(NodeId nodeId, const std::string& nodeName);
-    ~DOMSwiper() override = default;
+  DOMSwiper(NodeId nodeId, const std::string &nodeName);
+  ~DOMSwiper() override = default;
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return swiperChild_;
-    }
-    void AdjustSpecialParamInLiteMode() override;
+  RefPtr<Component> GetSpecializedComponent() override { return swiperChild_; }
+  void AdjustSpecialParamInLiteMode() override;
 
 protected:
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
-    void PrepareSpecializedComponent() override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
+  void PrepareSpecializedComponent() override;
 
 private:
-    RefPtr<SwiperComponent> swiperChild_;
+  RefPtr<SwiperComponent> swiperChild_;
 };
 
 } // namespace OHOS::Ace::Framework

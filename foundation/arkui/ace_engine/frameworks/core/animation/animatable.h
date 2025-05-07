@@ -25,75 +25,67 @@
 namespace OHOS::Ace {
 
 enum class AnimatableType {
-    PROPERTY_WIDTH,
-    PROPERTY_HEIGHT,
-    PROPERTY_BG_COLOR,
-    PROPERTY_OPACITY,
-    PROPERTY_MARGIN_LEFT, // margin
-    PROPERTY_MARGIN_TOP,
-    PROPERTY_MARGIN_RIGHT,
-    PROPERTY_MARGIN_BOTTOM,
-    PROPERTY_PADDING_LEFT, // padding
-    PROPERTY_PADDING_TOP,
-    PROPERTY_PADDING_RIGHT,
-    PROPERTY_PADDING_BOTTOM,
-    PROPERTY_BACKGROUND_POSITION,
-    PROPERTY_BACKGROUND_SIZE,
-    PROPERTY_BORDER_LEFT_WIDTH, // border
-    PROPERTY_BORDER_TOP_WIDTH,
-    PROPERTY_BORDER_RIGHT_WIDTH,
-    PROPERTY_BORDER_BOTTOM_WIDTH,
-    PROPERTY_BORDER_LEFT_COLOR,
-    PROPERTY_BORDER_TOP_COLOR,
-    PROPERTY_BORDER_RIGHT_COLOR,
-    PROPERTY_BORDER_BOTTOM_COLOR,
-    PROPERTY_BORDER_TOP_LEFT_RADIUS,
-    PROPERTY_BORDER_TOP_RIGHT_RADIUS,
-    PROPERTY_BORDER_BOTTOM_LEFT_RADIUS,
-    PROPERTY_BORDER_BOTTOM_RIGHT_RADIUS,
-    PROPERTY_BORDER_LEFT_STYLE,
-    PROPERTY_BORDER_RIGHT_STYLE,
-    PROPERTY_BORDER_TOP_STYLE,
-    PROPERTY_BORDER_BOTTOM_STYLE,
-    PROPERTY_FILTER_BLUR,          // filter
-    PROPERTY_BACKDROP_FILTER_BLUR, // backdrop filter
-    PROPERTY_WINDOW_FILTER_BLUR,   // window blur
-    PROPERTY_BOX_SHADOW,           // shadow
-    PROPERTY_POSITION_LEFT,        // position
-    PROPERTY_POSITION_TOP,
-    PROPERTY_POSITION_RIGHT,
-    PROPERTY_POSITION_BOTTOM,
+  PROPERTY_WIDTH,
+  PROPERTY_HEIGHT,
+  PROPERTY_BG_COLOR,
+  PROPERTY_OPACITY,
+  PROPERTY_MARGIN_LEFT, // margin
+  PROPERTY_MARGIN_TOP,
+  PROPERTY_MARGIN_RIGHT,
+  PROPERTY_MARGIN_BOTTOM,
+  PROPERTY_PADDING_LEFT, // padding
+  PROPERTY_PADDING_TOP,
+  PROPERTY_PADDING_RIGHT,
+  PROPERTY_PADDING_BOTTOM,
+  PROPERTY_BACKGROUND_POSITION,
+  PROPERTY_BACKGROUND_SIZE,
+  PROPERTY_BORDER_LEFT_WIDTH, // border
+  PROPERTY_BORDER_TOP_WIDTH,
+  PROPERTY_BORDER_RIGHT_WIDTH,
+  PROPERTY_BORDER_BOTTOM_WIDTH,
+  PROPERTY_BORDER_LEFT_COLOR,
+  PROPERTY_BORDER_TOP_COLOR,
+  PROPERTY_BORDER_RIGHT_COLOR,
+  PROPERTY_BORDER_BOTTOM_COLOR,
+  PROPERTY_BORDER_TOP_LEFT_RADIUS,
+  PROPERTY_BORDER_TOP_RIGHT_RADIUS,
+  PROPERTY_BORDER_BOTTOM_LEFT_RADIUS,
+  PROPERTY_BORDER_BOTTOM_RIGHT_RADIUS,
+  PROPERTY_BORDER_LEFT_STYLE,
+  PROPERTY_BORDER_RIGHT_STYLE,
+  PROPERTY_BORDER_TOP_STYLE,
+  PROPERTY_BORDER_BOTTOM_STYLE,
+  PROPERTY_FILTER_BLUR,          // filter
+  PROPERTY_BACKDROP_FILTER_BLUR, // backdrop filter
+  PROPERTY_WINDOW_FILTER_BLUR,   // window blur
+  PROPERTY_BOX_SHADOW,           // shadow
+  PROPERTY_POSITION_LEFT,        // position
+  PROPERTY_POSITION_TOP,
+  PROPERTY_POSITION_RIGHT,
+  PROPERTY_POSITION_BOTTOM,
 };
 
 class Animatable : public AceType {
-    DECLARE_ACE_TYPE(Animatable, AceType);
+  DECLARE_ACE_TYPE(Animatable, AceType);
 
 public:
-    void SetTimePoint(float timePoint)
-    {
-        timePoint_ = std::clamp(timePoint, 0.0f, 1.0f);
-    }
+  void SetTimePoint(float timePoint) {
+    timePoint_ = std::clamp(timePoint, 0.0f, 1.0f);
+  }
 
-    float GetTimePoint() const
-    {
-        return timePoint_;
-    }
+  float GetTimePoint() const { return timePoint_; }
 
-    void SetCurve(const RefPtr<Curve>& curve)
-    {
-        if (curve) {
-            curve_ = curve;
-        }
+  void SetCurve(const RefPtr<Curve> &curve) {
+    if (curve) {
+      curve_ = curve;
     }
+  }
 
-    const RefPtr<Curve>& GetCurve() const
-    {
-        return curve_;
-    }
+  const RefPtr<Curve> &GetCurve() const { return curve_; }
 
 protected:
-    float timePoint_ = 0.0f; // between 0.0 to 1.0
-    RefPtr<Curve> curve_ = Curves::LINEAR;
+  float timePoint_ = 0.0f; // between 0.0 to 1.0
+  RefPtr<Curve> curve_ = Curves::LINEAR;
 };
 
 } // namespace OHOS::Ace

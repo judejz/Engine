@@ -17,22 +17,20 @@
 
 namespace OHOS::Ace::NG {
 
-SymbolEffectOptions::SymbolEffectOptions(SymbolEffectType effectType)
-{
-    effectType_ = effectType;
+SymbolEffectOptions::SymbolEffectOptions(SymbolEffectType effectType) {
+  effectType_ = effectType;
 }
 
-bool SymbolEffectOptions::operator==(const SymbolEffectOptions& other) const
-{
-    return effectType_ == other.effectType_ && scopeType_ == other.scopeType_ &&
-           commonSubType_ == other.commonSubType_ && fillStyle_ == other.fillStyle_ &&
-           repeatCount_ == other.repeatCount_ && isActive_ == other.isActive_ && isTxtActive_ == other.isTxtActive_ &&
-           triggerNum_ == other.triggerNum_;
+bool SymbolEffectOptions::operator==(const SymbolEffectOptions &other) const {
+  return effectType_ == other.effectType_ && scopeType_ == other.scopeType_ &&
+         commonSubType_ == other.commonSubType_ &&
+         fillStyle_ == other.fillStyle_ && repeatCount_ == other.repeatCount_ &&
+         isActive_ == other.isActive_ && isTxtActive_ == other.isTxtActive_ &&
+         triggerNum_ == other.triggerNum_;
 }
 
-bool SymbolEffectOptions::operator!=(const SymbolEffectOptions& other) const
-{
-    return !(operator==(other));
+bool SymbolEffectOptions::operator!=(const SymbolEffectOptions &other) const {
+  return !(operator==(other));
 }
 
 } // namespace OHOS::Ace::NG

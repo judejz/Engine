@@ -16,24 +16,22 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_DIALOG_RENDER_DIALOG_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_DIALOG_RENDER_DIALOG_H
 
-#include "core/pipeline/base/render_node.h"
 #include "core/components/dialog/dialog_component.h"
+#include "core/pipeline/base/render_node.h"
 
 namespace OHOS::Ace {
 
 class RenderDialog : public RenderNode {
-    DECLARE_ACE_TYPE(RenderDialog, RenderNode);
+  DECLARE_ACE_TYPE(RenderDialog, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    const DialogProperties& GetDialogProperties()
-    {
-        return properties_;
-    }
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  const DialogProperties &GetDialogProperties() { return properties_; }
+
 private:
-    DialogProperties properties_;
+  DialogProperties properties_;
 };
 
 } // namespace OHOS::Ace

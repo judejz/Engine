@@ -21,24 +21,23 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT ScrollSpringEffect final : public ScrollEdgeEffect {
-    DECLARE_ACE_TYPE(ScrollSpringEffect, ScrollEdgeEffect);
+  DECLARE_ACE_TYPE(ScrollSpringEffect, ScrollEdgeEffect);
 
 public:
-    ScrollSpringEffect() : ScrollEdgeEffect(EdgeEffect::SPRING) {}
-    ~ScrollSpringEffect() override = default;
+  ScrollSpringEffect() : ScrollEdgeEffect(EdgeEffect::SPRING) {}
+  ~ScrollSpringEffect() override = default;
 
-    void RegisterSpringCallback() override;
-    void InitialEdgeEffect() override;
-    void ProcessScrollOver(double velocity) override;
-    void ProcessSpringUpdate() override;
+  void RegisterSpringCallback() override;
+  void InitialEdgeEffect() override;
+  void ProcessScrollOver(double velocity) override;
+  void ProcessSpringUpdate() override;
 
-    void SetOutBoundaryCallback(const OutBoundaryCallback& outBoundaryCallback)
-    {
-        outBoundaryCallback_ = outBoundaryCallback;
-    }
+  void SetOutBoundaryCallback(const OutBoundaryCallback &outBoundaryCallback) {
+    outBoundaryCallback_ = outBoundaryCallback;
+  }
 
 private:
-    OutBoundaryCallback outBoundaryCallback_;
+  OutBoundaryCallback outBoundaryCallback_;
 };
 
 } // namespace OHOS::Ace::NG

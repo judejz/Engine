@@ -17,65 +17,54 @@
 #include "platform/common/rs_log.h"
 #include "render_context/render_context.h"
 
-#include <hilog/log.h>
 #include "pipeline/rs_render_thread.h"
+#include <hilog/log.h>
 
 namespace OHOS {
 namespace Rosen {
 
 RSSurfaceFrameOhosGl::RSSurfaceFrameOhosGl(int32_t width, int32_t height)
-    : width_(width), height_(height)
-{
+    : width_(width), height_(height) {}
+
+void RSSurfaceFrameOhosGl::SetDamageRegion(int32_t left, int32_t top,
+                                           int32_t width, int32_t height) {
+  renderContext_->DamageFrame(left, top, width, height);
 }
 
-void RSSurfaceFrameOhosGl::SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height)
-{
-    renderContext_->DamageFrame(left, top, width, height);
+void RSSurfaceFrameOhosGl::SetDamageRegion(const std::vector<RectI> &rects) {
+  renderContext_->DamageFrame(rects);
 }
 
-void RSSurfaceFrameOhosGl::SetDamageRegion(const std::vector<RectI> &rects)
-{
-    renderContext_->DamageFrame(rects);
+int32_t RSSurfaceFrameOhosGl::GetBufferAge() const {
+  return static_cast<int32_t>(renderContext_->QueryEglBufferAge());
 }
 
-int32_t RSSurfaceFrameOhosGl::GetBufferAge() const
-{
-    return static_cast<int32_t>(renderContext_->QueryEglBufferAge());
-}
-
-Drawing::Canvas* RSSurfaceFrameOhosGl::GetCanvas()
-{
+Drawing::Canvas *RSSurfaceFrameOhosGl::GetCanvas() {
+  if (surface_ == nullptr) {
+    CreateSurface();
     if (surface_ == nullptr) {
-        CreateSurface();
-        if (surface_ == nullptr) {
-            RS_LOGE("GetCanvas: surface is nullptr");
-            return nullptr;
-        }
+      RS_LOGE("GetCanvas: surface is nullptr");
+      return nullptr;
     }
-    return surface_->GetCanvas().get();
+  }
+  return surface_->GetCanvas().get();
 }
 
-std::shared_ptr<Drawing::Surface> RSSurfaceFrameOhosGl::GetSurface()
-{
-    if (surface_ == nullptr) {
-        CreateSurface();
-    }
-    return surface_;
+std::shared_ptr<Drawing::Surface> RSSurfaceFrameOhosGl::GetSurface() {
+  if (surface_ == nullptr) {
+    CreateSurface();
+  }
+  return surface_;
 }
 
-int32_t RSSurfaceFrameOhosGl::GetReleaseFence() const
-{
-    return releaseFence_;
+int32_t RSSurfaceFrameOhosGl::GetReleaseFence() const { return releaseFence_; }
+
+void RSSurfaceFrameOhosGl::SetReleaseFence(const int32_t &fence) {
+  releaseFence_ = fence;
 }
 
-void RSSurfaceFrameOhosGl::SetReleaseFence(const int32_t& fence)
-{
-    releaseFence_ = fence;
-}
-
-void RSSurfaceFrameOhosGl::CreateSurface()
-{
-    surface_ = renderContext_->AcquireSurface(width_, height_);
+void RSSurfaceFrameOhosGl::CreateSurface() {
+  surface_ = renderContext_->AcquireSurface(width_, height_);
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -16,21 +16,16 @@
 #include "core/common/ai/image_analyzer_adapter_impl.h"
 
 namespace OHOS::Ace {
-void ImageAnalyzerAdapterImpl::SetImageAnalyzerConfig(void* config, bool isOptions) {};
+void ImageAnalyzerAdapterImpl::SetImageAnalyzerConfig(void *config,
+                                                      bool isOptions){};
 
-void* ImageAnalyzerAdapterImpl::GetImageAnalyzerConfig()
-{
-    return nullptr;
+void *ImageAnalyzerAdapterImpl::GetImageAnalyzerConfig() { return nullptr; }
+
+void *
+ImageAnalyzerAdapterImpl::ConvertPixmapNapi(const RefPtr<PixelMap> &pixelMap) {
+  return nullptr;
 }
 
-void* ImageAnalyzerAdapterImpl::ConvertPixmapNapi(const RefPtr<PixelMap>& pixelMap)
-{
-    return nullptr;
-}
-
-ImageAnalyzerAdapter* CreateImageAnalyzerAdapter()
-{
-    return nullptr;
-}
+ImageAnalyzerAdapter *CreateImageAnalyzerAdapter() { return nullptr; }
 
 } // namespace OHOS::Ace

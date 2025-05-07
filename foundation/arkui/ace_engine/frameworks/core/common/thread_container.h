@@ -21,23 +21,23 @@
 namespace OHOS::Ace {
 class ThreadContainer {
 public:
-    enum ThreadType {
-        Platform = 1 << 0,
-        UI = 1 << 1,
-        GPU = 1 << 2,
-        IO = 1 << 3,
-    };
+  enum ThreadType {
+    Platform = 1 << 0,
+    UI = 1 << 1,
+    GPU = 1 << 2,
+    IO = 1 << 3,
+  };
 
-    ThreadContainer() = default;
-    ThreadContainer(ThreadContainer&&) = default;
-    ThreadContainer(std::string namePrefix, uint64_t typeMask);
-    ~ThreadContainer() = default;
-    ThreadContainer& operator=(ThreadContainer&&) = default;
+  ThreadContainer() = default;
+  ThreadContainer(ThreadContainer &&) = default;
+  ThreadContainer(std::string namePrefix, uint64_t typeMask);
+  ~ThreadContainer() = default;
+  ThreadContainer &operator=(ThreadContainer &&) = default;
 
-    RefPtr<TaskRunnerAdapter> platformThread;
-    RefPtr<TaskRunnerAdapter> uiThread;
-    RefPtr<TaskRunnerAdapter> gpuThread;
-    RefPtr<TaskRunnerAdapter> ioThread;
+  RefPtr<TaskRunnerAdapter> platformThread;
+  RefPtr<TaskRunnerAdapter> uiThread;
+  RefPtr<TaskRunnerAdapter> gpuThread;
+  RefPtr<TaskRunnerAdapter> ioThread;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_COMMON_THREAD_CONTAINER_H

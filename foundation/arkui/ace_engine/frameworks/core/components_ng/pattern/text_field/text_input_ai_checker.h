@@ -24,16 +24,19 @@
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT InputAIChecker {
 public:
-    constexpr static float FLOAT_DIFF_COMPARE = 1.0f;
-    constexpr static uint32_t SECONDS_TO_MILLISECONDS = 1000;
-    constexpr static float AIPOS_RECTIFIED_INTERVAL_MS = 1000.0f;
+  constexpr static float FLOAT_DIFF_COMPARE = 1.0f;
+  constexpr static uint32_t SECONDS_TO_MILLISECONDS = 1000;
+  constexpr static float AIPOS_RECTIFIED_INTERVAL_MS = 1000.0f;
 
-    static bool NeedAIAnalysis(const std::string& content, NG::CaretUpdateType targetType,
-        std::chrono::duration<float, std::ratio<1, SECONDS_TO_MILLISECONDS>> timeout);
+  static bool NeedAIAnalysis(
+      const std::string &content, NG::CaretUpdateType targetType,
+      std::chrono::duration<float, std::ratio<1, SECONDS_TO_MILLISECONDS>>
+          timeout);
 
-    static bool IsSingleClickAtBoundary(int32_t position, int32_t textLength);
+  static bool IsSingleClickAtBoundary(int32_t position, int32_t textLength);
 
-    static bool IsMultiClickAtBoundary(const NG::OffsetF& handleOffset, const NG::RectF& textRect);
+  static bool IsMultiClickAtBoundary(const NG::OffsetF &handleOffset,
+                                     const NG::RectF &textRect);
 };
 } // namespace OHOS::Ace
 

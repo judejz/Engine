@@ -19,19 +19,16 @@
 
 namespace OHOS::Ace::NG {
 
-RefPtr<ColorFilter> ColorFilter::MakeFromMatrix(const float rowMajor[20])
-{
-    return AceType::MakeRefPtr<SkiaColorFilter>(rowMajor);
+RefPtr<ColorFilter> ColorFilter::MakeFromMatrix(const float rowMajor[20]) {
+  return AceType::MakeRefPtr<SkiaColorFilter>(rowMajor);
 }
 
-SkiaColorFilter::SkiaColorFilter(const float rowMajor[20])
-{
-    rawColorFilter_ = SkColorFilters::Matrix(rowMajor);
+SkiaColorFilter::SkiaColorFilter(const float rowMajor[20]) {
+  rawColorFilter_ = SkColorFilters::Matrix(rowMajor);
 }
 
-sk_sp<SkColorFilter> SkiaColorFilter::GetSkColorFilter() const
-{
-    return rawColorFilter_;
+sk_sp<SkColorFilter> SkiaColorFilter::GetSkColorFilter() const {
+  return rawColorFilter_;
 }
 
 } // namespace OHOS::Ace::NG

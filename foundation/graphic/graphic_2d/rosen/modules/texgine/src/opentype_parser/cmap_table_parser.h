@@ -25,27 +25,27 @@ namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
 struct EncodingRecord {
-    OpenTypeBasicType::Uint16 platformID;
-    OpenTypeBasicType::Uint16 encodingID;
-    OpenTypeBasicType::Uint32 subtableOffset;
+  OpenTypeBasicType::Uint16 platformID;
+  OpenTypeBasicType::Uint16 encodingID;
+  OpenTypeBasicType::Uint32 subtableOffset;
 };
 
 struct CmapTables {
-    OpenTypeBasicType::Uint16 version;
-    OpenTypeBasicType::Uint16 numTables;
-    struct EncodingRecord encodingRecords[];
+  OpenTypeBasicType::Uint16 version;
+  OpenTypeBasicType::Uint16 numTables;
+  struct EncodingRecord encodingRecords[];
 };
 
 class CmapTableParser {
 public:
-    CmapTableParser() {}
-    CmapTableParser(const char* data, int32_t size) : data_(data), size_(size) {}
-    static const struct CmapTables* Parse(const char* data, int32_t size);
-    void Dump() const;
+  CmapTableParser() {}
+  CmapTableParser(const char *data, int32_t size) : data_(data), size_(size) {}
+  static const struct CmapTables *Parse(const char *data, int32_t size);
+  void Dump() const;
 
 private:
-    const char* data_ = nullptr;
-    int32_t size_ = 0;
+  const char *data_ = nullptr;
+  int32_t size_ = 0;
 };
 } // namespace TextEngine
 } // namespace Rosen

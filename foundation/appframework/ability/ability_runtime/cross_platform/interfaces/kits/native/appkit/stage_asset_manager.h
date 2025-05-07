@@ -25,36 +25,44 @@ namespace AbilityRuntime {
 namespace Platform {
 class StageAssetManager {
 public:
-    StageAssetManager() = default;
-    ~StageAssetManager() = default;
+  StageAssetManager() = default;
+  ~StageAssetManager() = default;
 
-    static std::shared_ptr<StageAssetManager> GetInstance();
-    std::list<std::vector<uint8_t>> GetModuleJsonBufferList();
-    std::vector<uint8_t> GetModuleBuffer(const std::string& moduleName, std::string& modulePath, bool esmodule);
-    std::vector<uint8_t> GetModuleAbilityBuffer(
-        const std::string& moduleName, const std::string& abilityName, std::string& modulePath, bool esmodule);
-    std::string GetBundleCodeDir() const;
-    std::string GetCacheDir() const;
-    std::string GetTempDir() const;
-    std::string GetFilesDir() const;
-    std::string GetDatabaseDir() const;
-    std::string GetPreferencesDir() const;
-    std::string GetAppLibDir() const;
+  static std::shared_ptr<StageAssetManager> GetInstance();
+  std::list<std::vector<uint8_t>> GetModuleJsonBufferList();
+  std::vector<uint8_t> GetModuleBuffer(const std::string &moduleName,
+                                       std::string &modulePath, bool esmodule);
+  std::vector<uint8_t> GetModuleAbilityBuffer(const std::string &moduleName,
+                                              const std::string &abilityName,
+                                              std::string &modulePath,
+                                              bool esmodule);
+  std::string GetBundleCodeDir() const;
+  std::string GetCacheDir() const;
+  std::string GetTempDir() const;
+  std::string GetFilesDir() const;
+  std::string GetDatabaseDir() const;
+  std::string GetPreferencesDir() const;
+  std::string GetAppLibDir() const;
 #ifdef ANDROID_PLATFORM
-    std::string GetAppDataLibDir() const;
-    void CopyHspResourcePath(const std::string& moduleName);
-    void CopyNativeLibToAppDataModuleDir(const std::string& bundleName);
-    void SetNativeLibPaths(const std::string& bundleName, const std::vector<std::string>& moduleNames);
+  std::string GetAppDataLibDir() const;
+  void CopyHspResourcePath(const std::string &moduleName);
+  void CopyNativeLibToAppDataModuleDir(const std::string &bundleName);
+  void SetNativeLibPaths(const std::string &bundleName,
+                         const std::vector<std::string> &moduleNames);
 #endif
-    void GetResIndexPath(const std::string& moduleName, std::string& appResIndexPath, std::string& sysResIndexPath);
-    std::string GetAppDataModuleDir() const;
-    bool GetAppDataModuleAssetList(const std::string& path, std::vector<std::string>& fileFullPaths, bool onlyChild);
-    std::vector<uint8_t> GetBufferByAppDataPath(const std::string& fileFullPath);
-    std::vector<uint8_t> GetAotBuffer(const std::string &fileName);
+  void GetResIndexPath(const std::string &moduleName,
+                       std::string &appResIndexPath,
+                       std::string &sysResIndexPath);
+  std::string GetAppDataModuleDir() const;
+  bool GetAppDataModuleAssetList(const std::string &path,
+                                 std::vector<std::string> &fileFullPaths,
+                                 bool onlyChild);
+  std::vector<uint8_t> GetBufferByAppDataPath(const std::string &fileFullPath);
+  std::vector<uint8_t> GetAotBuffer(const std::string &fileName);
 
 private:
-    static std::shared_ptr<StageAssetManager> instance_;
-    static std::mutex mutex_;
+  static std::shared_ptr<StageAssetManager> instance_;
+  static std::mutex mutex_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

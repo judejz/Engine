@@ -42,89 +42,84 @@ GlHookTable g_glHookSingle;
 #undef HOOK_API_ENTRY
 #define HOOK_API_ENTRY(r, api, ...) #api,
 
-char const * const gWrapperApiNames[EGL_API_NUM] = {
+char const *const gWrapperApiNames[EGL_API_NUM] = {
 #include "wrapper_hook_entries.in"
-    nullptr
-};
+    nullptr};
 
-char const * const gEglApiNames[EGL_API_NUM] = {
+char const *const gEglApiNames[EGL_API_NUM] = {
 #include "egl_hook_entries.in"
-    nullptr
-};
+    nullptr};
 
-char const * const gGlApiNames1[GL_API_NUM] = {
+char const *const gGlApiNames1[GL_API_NUM] = {
 #include "gl1_hook_entries.in"
-    nullptr
-};
+    nullptr};
 
-char const * const gGlApiNames2[GL_API_NUM] = {
+char const *const gGlApiNames2[GL_API_NUM] = {
 #include "gl2_hook_entries.in"
-    nullptr
-};
+    nullptr};
 
-char const * const gGlApiNames3[GL_API_NUM] = {
+char const *const gGlApiNames3[GL_API_NUM] = {
 #include "gl3_hook_entries.in"
-    nullptr
-};
+    nullptr};
 
 using namespace OHOS;
 
 static std::mutex gInitMutex;
 static EglPreInitializer preInitializer;
 
-void WrapperHookTableInit() noexcept
-{
-    WLOGD("");
-    char const * const *apiName = gWrapperApiNames;
-    EglWrapperFuncPointer *curr = reinterpret_cast<EglWrapperFuncPointer*>(&gWrapperHook.wrapper);
-    while (*apiName) {
-        std::string name = *apiName;
-        EglWrapperFuncPointer addr = FindEglWrapperApi(name);
-        if (addr == nullptr) {
-            WLOGW("No addr found in wrapper entries lookup table for %{public}s", *apiName);
-        }
-        *curr++ = addr;
-        apiName++;
+void WrapperHookTableInit() noexcept {
+  WLOGD("");
+  char const *const *apiName = gWrapperApiNames;
+  EglWrapperFuncPointer *curr =
+      reinterpret_cast<EglWrapperFuncPointer *>(&gWrapperHook.wrapper);
+  while (*apiName) {
+    std::string name = *apiName;
+    EglWrapperFuncPointer addr = FindEglWrapperApi(name);
+    if (addr == nullptr) {
+      WLOGW("No addr found in wrapper entries lookup table for %{public}s",
+            *apiName);
     }
+    *curr++ = addr;
+    apiName++;
+  }
 }
 
-bool EglCoreInit()
-{
-    std::lock_guard<std::mutex> lock(gInitMutex);
+bool EglCoreInit() {
+  std::lock_guard<std::mutex> lock(gInitMutex);
 
-    if (gWrapperHook.isLoad) {
-        return true;
-    }
+  if (gWrapperHook.isLoad) {
+    return true;
+  }
 
-    if (!preInitializer.InitStat()) {
-        WLOGE("preInit Error.");
-        return false;
-    }
+  if (!preInitializer.InitStat()) {
+    WLOGE("preInit Error.");
+    return false;
+  }
 
-    WrapperHookTableInit();
-    EglWrapperLoader& loader(EglWrapperLoader::GetInstance());
-    if (!loader.Load(&gWrapperHook)) {
-        WLOGE("EglWrapperLoader Load Failed.");
-        return false;
-    }
+  WrapperHookTableInit();
+  EglWrapperLoader &loader(EglWrapperLoader::GetInstance());
+  if (!loader.Load(&gWrapperHook)) {
+    WLOGE("EglWrapperLoader Load Failed.");
+    return false;
+  }
 
-    EglWrapperLayer& layer(EglWrapperLayer::GetInstance());
-    if (!layer.Init(&gWrapperHook)) {
-        WLOGE("EglWrapperLayer Init Failed.");
-    }
+  EglWrapperLayer &layer(EglWrapperLayer::GetInstance());
+  if (!layer.Init(&gWrapperHook)) {
+    WLOGE("EglWrapperLayer Init Failed.");
+  }
 
 #if USE_IGRAPHICS_EXTENDS_HOOKS
-    if (!layer.GetIGraphicsLogicStatus()) {
-        return true;
-    }
-
-    EglWrapperHook& hookLayer(EglWrapperHook::GetInstance());
-    if (!hookLayer.Hook(&gWrapperHook)) {
-        WLOGE("EglWrapperHookLayer init Failed!");
-    } else {
-        WLOGI("EglWrapperHookLayer init Success!");
-    }
-#endif
+  if (!layer.GetIGraphicsLogicStatus()) {
     return true;
+  }
+
+  EglWrapperHook &hookLayer(EglWrapperHook::GetInstance());
+  if (!hookLayer.Hook(&gWrapperHook)) {
+    WLOGE("EglWrapperHookLayer init Failed!");
+  } else {
+    WLOGI("EglWrapperHookLayer init Success!");
+  }
+#endif
+  return true;
 }
 }; // namespace OHOS

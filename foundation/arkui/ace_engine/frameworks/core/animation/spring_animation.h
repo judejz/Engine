@@ -22,49 +22,49 @@
 
 namespace OHOS::Ace {
 
-// Spring interpolator for elastic animation. Reference config:Mass(1.0) stiffness(100.0) damping(15.0).
+// Spring interpolator for elastic animation. Reference config:Mass(1.0)
+// stiffness(100.0) damping(15.0).
 class SpringAnimation : public Animation<float> {
-    DECLARE_ACE_TYPE(SpringAnimation, Animation);
+  DECLARE_ACE_TYPE(SpringAnimation, Animation);
 
 public:
-    explicit SpringAnimation(const RefPtr<SpringProperty>& property);
-    SpringAnimation(const RefPtr<SpringProperty>& property, float velocity);
-    SpringAnimation(const RefPtr<SpringProperty>& property, float velocity, float valueThreshold);
-    ~SpringAnimation() override = default;
+  explicit SpringAnimation(const RefPtr<SpringProperty> &property);
+  SpringAnimation(const RefPtr<SpringProperty> &property, float velocity);
+  SpringAnimation(const RefPtr<SpringProperty> &property, float velocity,
+                  float valueThreshold);
+  ~SpringAnimation() override = default;
 
-    const float& GetValue() const override
-    {
-        return currentPosition_;
-    }
+  const float &GetValue() const override { return currentPosition_; }
 
 private:
-    void SetEndPosition(float endPosition, float startVelocity);
+  void SetEndPosition(float endPosition, float startVelocity);
 
-    void UpdatePosition(float normalized);
+  void UpdatePosition(float normalized);
 
-    void InitEstimateDuration();
+  void InitEstimateDuration();
 
-    void OnNormalizedTimestampChanged(float normalized, bool reverse) override
-    {
-        if (normalized < NORMALIZED_DURATION_MIN || normalized > NORMALIZED_DURATION_MAX) {
-            LOGE("normalized time check failed. normalized: %{public}f", normalized);
-            return;
-        }
-        UpdatePosition(normalized);
-        NotifyListener(currentPosition_);
+  void OnNormalizedTimestampChanged(float normalized, bool reverse) override {
+    if (normalized < NORMALIZED_DURATION_MIN ||
+        normalized > NORMALIZED_DURATION_MAX) {
+      LOGE("normalized time check failed. normalized: %{public}f", normalized);
+      return;
     }
+    UpdatePosition(normalized);
+    NotifyListener(currentPosition_);
+  }
 
-    RefPtr<Curve> GetCurve() override;
+  RefPtr<Curve> GetCurve() override;
 
-    float estimateDuration_ = 1.0f;
-    float currentPosition_ = 0.0f;
-    float currentVelocity_ = 0.0f;
-    float valueThreshold_ = 0.001f;
-    float velocityThreshold_ = 0.001f;
-    float startPosition_ = 0.0f;
-    float endPosition_ = 0.0f;
-    RefPtr<SpringProperty> property_; // Contain: mass & stiffness & damping
-    RefPtr<SpringModel> solution_; // Maybe: CriticalDamped or Overdamped or Underdamped
+  float estimateDuration_ = 1.0f;
+  float currentPosition_ = 0.0f;
+  float currentVelocity_ = 0.0f;
+  float valueThreshold_ = 0.001f;
+  float velocityThreshold_ = 0.001f;
+  float startPosition_ = 0.0f;
+  float endPosition_ = 0.0f;
+  RefPtr<SpringProperty> property_; // Contain: mass & stiffness & damping
+  RefPtr<SpringModel>
+      solution_; // Maybe: CriticalDamped or Overdamped or Underdamped
 };
 
 } // namespace OHOS::Ace

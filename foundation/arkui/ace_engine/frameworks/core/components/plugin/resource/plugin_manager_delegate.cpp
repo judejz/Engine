@@ -36,171 +36,176 @@ constexpr char NTC_PARAM_RICH_TEXT[] = "pluginAdaptor";
 
 PluginManagerDelegate::~PluginManagerDelegate() {}
 
-void PluginManagerDelegate::UnregisterEvent()
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        return;
-    }
-    auto resRegister = context->GetPlatformResRegister();
-    resRegister->UnregisterEvent(MakeEventHash(PLUGIN_EVENT_ON_PLUGIN_COMPLETE));
-    resRegister->UnregisterEvent(MakeEventHash(PLUGIN_EVENT_ON_UPDATE_PLUGIN));
-    resRegister->UnregisterEvent(MakeEventHash(PLUGIN_EVENT_ON_ERROR));
+void PluginManagerDelegate::UnregisterEvent() {
+  auto context = context_.Upgrade();
+  if (!context) {
+    return;
+  }
+  auto resRegister = context->GetPlatformResRegister();
+  resRegister->UnregisterEvent(MakeEventHash(PLUGIN_EVENT_ON_PLUGIN_COMPLETE));
+  resRegister->UnregisterEvent(MakeEventHash(PLUGIN_EVENT_ON_UPDATE_PLUGIN));
+  resRegister->UnregisterEvent(MakeEventHash(PLUGIN_EVENT_ON_ERROR));
 }
 
-void PluginManagerDelegate::RegisterEvent()
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        return;
-    }
-    auto resRegister = context->GetPlatformResRegister();
-    resRegister->RegisterEvent(
-        MakeEventHash(PLUGIN_EVENT_ON_PLUGIN_COMPLETE), [weak = WeakClaim(this)](const std::string& param) {
-            auto delegate = weak.Upgrade();
-            if (delegate) {
-                delegate->OnPluginComplete(param);
-            }
-        });
-    resRegister->RegisterEvent(
-        MakeEventHash(PLUGIN_EVENT_ON_UPDATE_PLUGIN), [weak = WeakClaim(this)](const std::string& param) {
-            auto delegate = weak.Upgrade();
-            if (delegate) {
-                delegate->OnPluginUpdate(param);
-            }
-        });
-    resRegister->RegisterEvent(
-        MakeEventHash(PLUGIN_EVENT_ON_ERROR), [weak = WeakClaim(this)](const std::string& param) {
-            auto delegate = weak.Upgrade();
-            if (delegate) {
-                delegate->OnPluginError(param);
-            }
-        });
-}
-
-void PluginManagerDelegate::CreatePlatformResource(const WeakPtr<PipelineBase>& context, const RequestPluginInfo& info)
-{
-    context_ = context;
-    state_ = State::CREATING;
-
-    auto pipelineContext = context.Upgrade();
-    if (!pipelineContext) {
-        state_ = State::CREATEFAILED;
-        OnPluginError("internal error");
-        return;
-    }
-    auto platformTaskExecutor =
-        SingleTaskExecutor::Make(pipelineContext->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
-    auto resRegister = pipelineContext->GetPlatformResRegister();
-    auto weakRes = AceType::WeakClaim(AceType::RawPtr(resRegister));
-    platformTaskExecutor.PostTask(
-        [weak = WeakClaim(this), weakRes, info] {
-            auto delegate = weak.Upgrade();
-            if (!delegate) {
-                return;
-            }
-            auto resRegister = weakRes.Upgrade();
-            auto context = delegate->context_.Upgrade();
-            if (!resRegister || !context) {
-                return;
-            }
-
-            delegate->id_ = CREATING_ID;
-
-            std::stringstream paramStream;
-            paramStream << NTC_PARAM_RICH_TEXT << PLUGIN_MANAGER_PARAM_EQUALS << delegate->id_
-                        << PLUGIN_MANAGER_PARAM_AND << "bundle" << PLUGIN_MANAGER_PARAM_EQUALS << info.bundleName
-                        << PLUGIN_MANAGER_PARAM_AND << "ability" << PLUGIN_MANAGER_PARAM_EQUALS << info.abilityName
-                        << PLUGIN_MANAGER_PARAM_AND << "module" << PLUGIN_MANAGER_PARAM_EQUALS << info.moduleName
-                        << PLUGIN_MANAGER_PARAM_AND << "name" << PLUGIN_MANAGER_PARAM_EQUALS << info.pluginName
-                        << PLUGIN_MANAGER_PARAM_AND << "dimension" << PLUGIN_MANAGER_PARAM_EQUALS << info.dimension
-                        << PLUGIN_MANAGER_PARAM_AND << "id" << PLUGIN_MANAGER_PARAM_EQUALS << info.id
-                        << PLUGIN_MANAGER_PARAM_AND;
-
-            std::string param = paramStream.str();
-            delegate->id_ = resRegister->CreateResource(PLUGIN_ADAPTOR_RESOURCE_NAME, param);
-            if (delegate->id_ == INVALID_ID) {
-                return;
-            }
-            delegate->state_ = State::CREATED;
-            delegate->hash_ = delegate->MakeResourceHash();
-            delegate->RegisterEvent();
-        },
-        "ArkUIPluginCreatePlatformResource");
-    OnPluginComplete("Complete");
-}
-
-void PluginManagerDelegate::AddPlugin(const WeakPtr<PipelineBase>& context, const RequestPluginInfo& info)
-{
-    CreatePlatformResource(context, info);
-}
-
-void PluginManagerDelegate::AddPluginCompleteCallback(const OnPluginCompleteCallback& callback)
-{
-    if (!callback || state_ == State::RELEASED) {
-        return;
-    }
-    onPluginCompleteCallback_ = callback;
-}
-
-void PluginManagerDelegate::AddPluginUpdateCallback(const OnPluginUpdateCallback& callback)
-{
-    if (!callback || state_ == State::RELEASED) {
-        return;
-    }
-    onPluginUpdateCallback_ = callback;
-}
-
-void PluginManagerDelegate::AddPluginErrorCallback(const OnPluginErrorCallback& callback)
-{
-    if (!callback || state_ == State::RELEASED) {
-        return;
-    }
-    onPluginErrorCallback_ = callback;
-}
-
-void PluginManagerDelegate::OnActionEvent(const std::string& action)
-{
-    auto eventAction = JsonUtil::ParseJsonString(action);
-    if (!eventAction->IsValid()) {
-        return;
-    }
-    auto actionType = eventAction->GetValue("action");
-    if (!actionType->IsValid()) {
-        return;
-    }
-
-    auto type = actionType->GetString();
-    if (type != "router" && type != "message") {
-        return;
-    }
-}
-
-void PluginManagerDelegate::OnPluginComplete(const std::string& param)
-{
-    auto result = ParseMapFromString(param);
-    if (onPluginCompleteCallback_) {
-        onPluginCompleteCallback_();
-    }
-}
-
-void PluginManagerDelegate::OnPluginUpdate(const std::string& param)
-{
-    auto result = ParseMapFromString(param);
-    if (onPluginUpdateCallback_) {
-        onPluginUpdateCallback_(StringUtils::StringToLongInt(result["pluginId"]), result["data"]);
-    }
-}
-
-void PluginManagerDelegate::OnPluginError(const std::string& param)
-{
-    auto result = ParseMapFromString(param);
-    if (onPluginErrorCallback_) {
-        if (result["code"].empty()) {
-            result["code"] = "-1";
-            result["msg"] = param;
+void PluginManagerDelegate::RegisterEvent() {
+  auto context = context_.Upgrade();
+  if (!context) {
+    return;
+  }
+  auto resRegister = context->GetPlatformResRegister();
+  resRegister->RegisterEvent(
+      MakeEventHash(PLUGIN_EVENT_ON_PLUGIN_COMPLETE),
+      [weak = WeakClaim(this)](const std::string &param) {
+        auto delegate = weak.Upgrade();
+        if (delegate) {
+          delegate->OnPluginComplete(param);
         }
-        onPluginErrorCallback_(result["code"], result["msg"]);
+      });
+  resRegister->RegisterEvent(
+      MakeEventHash(PLUGIN_EVENT_ON_UPDATE_PLUGIN),
+      [weak = WeakClaim(this)](const std::string &param) {
+        auto delegate = weak.Upgrade();
+        if (delegate) {
+          delegate->OnPluginUpdate(param);
+        }
+      });
+  resRegister->RegisterEvent(
+      MakeEventHash(PLUGIN_EVENT_ON_ERROR),
+      [weak = WeakClaim(this)](const std::string &param) {
+        auto delegate = weak.Upgrade();
+        if (delegate) {
+          delegate->OnPluginError(param);
+        }
+      });
+}
+
+void PluginManagerDelegate::CreatePlatformResource(
+    const WeakPtr<PipelineBase> &context, const RequestPluginInfo &info) {
+  context_ = context;
+  state_ = State::CREATING;
+
+  auto pipelineContext = context.Upgrade();
+  if (!pipelineContext) {
+    state_ = State::CREATEFAILED;
+    OnPluginError("internal error");
+    return;
+  }
+  auto platformTaskExecutor = SingleTaskExecutor::Make(
+      pipelineContext->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
+  auto resRegister = pipelineContext->GetPlatformResRegister();
+  auto weakRes = AceType::WeakClaim(AceType::RawPtr(resRegister));
+  platformTaskExecutor.PostTask(
+      [weak = WeakClaim(this), weakRes, info] {
+        auto delegate = weak.Upgrade();
+        if (!delegate) {
+          return;
+        }
+        auto resRegister = weakRes.Upgrade();
+        auto context = delegate->context_.Upgrade();
+        if (!resRegister || !context) {
+          return;
+        }
+
+        delegate->id_ = CREATING_ID;
+
+        std::stringstream paramStream;
+        paramStream << NTC_PARAM_RICH_TEXT << PLUGIN_MANAGER_PARAM_EQUALS
+                    << delegate->id_ << PLUGIN_MANAGER_PARAM_AND << "bundle"
+                    << PLUGIN_MANAGER_PARAM_EQUALS << info.bundleName
+                    << PLUGIN_MANAGER_PARAM_AND << "ability"
+                    << PLUGIN_MANAGER_PARAM_EQUALS << info.abilityName
+                    << PLUGIN_MANAGER_PARAM_AND << "module"
+                    << PLUGIN_MANAGER_PARAM_EQUALS << info.moduleName
+                    << PLUGIN_MANAGER_PARAM_AND << "name"
+                    << PLUGIN_MANAGER_PARAM_EQUALS << info.pluginName
+                    << PLUGIN_MANAGER_PARAM_AND << "dimension"
+                    << PLUGIN_MANAGER_PARAM_EQUALS << info.dimension
+                    << PLUGIN_MANAGER_PARAM_AND << "id"
+                    << PLUGIN_MANAGER_PARAM_EQUALS << info.id
+                    << PLUGIN_MANAGER_PARAM_AND;
+
+        std::string param = paramStream.str();
+        delegate->id_ =
+            resRegister->CreateResource(PLUGIN_ADAPTOR_RESOURCE_NAME, param);
+        if (delegate->id_ == INVALID_ID) {
+          return;
+        }
+        delegate->state_ = State::CREATED;
+        delegate->hash_ = delegate->MakeResourceHash();
+        delegate->RegisterEvent();
+      },
+      "ArkUIPluginCreatePlatformResource");
+  OnPluginComplete("Complete");
+}
+
+void PluginManagerDelegate::AddPlugin(const WeakPtr<PipelineBase> &context,
+                                      const RequestPluginInfo &info) {
+  CreatePlatformResource(context, info);
+}
+
+void PluginManagerDelegate::AddPluginCompleteCallback(
+    const OnPluginCompleteCallback &callback) {
+  if (!callback || state_ == State::RELEASED) {
+    return;
+  }
+  onPluginCompleteCallback_ = callback;
+}
+
+void PluginManagerDelegate::AddPluginUpdateCallback(
+    const OnPluginUpdateCallback &callback) {
+  if (!callback || state_ == State::RELEASED) {
+    return;
+  }
+  onPluginUpdateCallback_ = callback;
+}
+
+void PluginManagerDelegate::AddPluginErrorCallback(
+    const OnPluginErrorCallback &callback) {
+  if (!callback || state_ == State::RELEASED) {
+    return;
+  }
+  onPluginErrorCallback_ = callback;
+}
+
+void PluginManagerDelegate::OnActionEvent(const std::string &action) {
+  auto eventAction = JsonUtil::ParseJsonString(action);
+  if (!eventAction->IsValid()) {
+    return;
+  }
+  auto actionType = eventAction->GetValue("action");
+  if (!actionType->IsValid()) {
+    return;
+  }
+
+  auto type = actionType->GetString();
+  if (type != "router" && type != "message") {
+    return;
+  }
+}
+
+void PluginManagerDelegate::OnPluginComplete(const std::string &param) {
+  auto result = ParseMapFromString(param);
+  if (onPluginCompleteCallback_) {
+    onPluginCompleteCallback_();
+  }
+}
+
+void PluginManagerDelegate::OnPluginUpdate(const std::string &param) {
+  auto result = ParseMapFromString(param);
+  if (onPluginUpdateCallback_) {
+    onPluginUpdateCallback_(StringUtils::StringToLongInt(result["pluginId"]),
+                            result["data"]);
+  }
+}
+
+void PluginManagerDelegate::OnPluginError(const std::string &param) {
+  auto result = ParseMapFromString(param);
+  if (onPluginErrorCallback_) {
+    if (result["code"].empty()) {
+      result["code"] = "-1";
+      result["msg"] = param;
     }
+    onPluginErrorCallback_(result["code"], result["msg"]);
+  }
 }
 } // namespace OHOS::Ace

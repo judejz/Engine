@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "limit_number.h"
 #include "parameters.h"
+#include "gtest/gtest.h"
 
 #include "touch_screen/touch_screen.h"
 
@@ -25,10 +25,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class TouchScreenTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void TouchScreenTest::SetUpTestCase() {}
@@ -42,11 +42,10 @@ void TouchScreenTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issueI5ZK2I
  */
-HWTEST_F(TouchScreenTest, InitTouchScreen_001, TestSize.Level1)
-{
-    ASSERT_EQ(nullptr, TOUCH_SCREEN->tsSetFeatureConfig_);
-    TOUCH_SCREEN->InitTouchScreen();
-    ASSERT_NE(nullptr, TOUCH_SCREEN->tsSetFeatureConfig_);
+HWTEST_F(TouchScreenTest, InitTouchScreen_001, TestSize.Level1) {
+  ASSERT_EQ(nullptr, TOUCH_SCREEN->tsSetFeatureConfig_);
+  TOUCH_SCREEN->InitTouchScreen();
+  ASSERT_NE(nullptr, TOUCH_SCREEN->tsSetFeatureConfig_);
 }
 
 /*
@@ -55,19 +54,19 @@ HWTEST_F(TouchScreenTest, InitTouchScreen_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5ZK2I
  */
-HWTEST_F(TouchScreenTest, SetFeatureConfig_001, TestSize.Level1)
-{
-    TOUCH_SCREEN->InitTouchScreen();
-    ASSERT_NE(nullptr, TOUCH_SCREEN->tsSetFeatureConfig_);
+HWTEST_F(TouchScreenTest, SetFeatureConfig_001, TestSize.Level1) {
+  TOUCH_SCREEN->InitTouchScreen();
+  ASSERT_NE(nullptr, TOUCH_SCREEN->tsSetFeatureConfig_);
 
-    int32_t feature = 12;
-    const char* config = "0";
-    bool isFlodScreen = system::GetParameter("const.window.foldscreen.type", "") != "";
-    if (isFlodScreen) {
-        ASSERT_EQ(TOUCH_SCREEN->tsSetFeatureConfig_(feature, config), 0);
-    } else {
-        ASSERT_LT(TOUCH_SCREEN->tsSetFeatureConfig_(feature, config), 0);
-    }
+  int32_t feature = 12;
+  const char *config = "0";
+  bool isFlodScreen =
+      system::GetParameter("const.window.foldscreen.type", "") != "";
+  if (isFlodScreen) {
+    ASSERT_EQ(TOUCH_SCREEN->tsSetFeatureConfig_(feature, config), 0);
+  } else {
+    ASSERT_LT(TOUCH_SCREEN->tsSetFeatureConfig_(feature, config), 0);
+  }
 }
 
 /*
@@ -76,19 +75,19 @@ HWTEST_F(TouchScreenTest, SetFeatureConfig_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5ZK2I
  */
-HWTEST_F(TouchScreenTest, SetFeatureConfig_002, TestSize.Level1)
-{
-    TOUCH_SCREEN->InitTouchScreen();
-    ASSERT_NE(nullptr, TOUCH_SCREEN->tsSetFeatureConfig_);
+HWTEST_F(TouchScreenTest, SetFeatureConfig_002, TestSize.Level1) {
+  TOUCH_SCREEN->InitTouchScreen();
+  ASSERT_NE(nullptr, TOUCH_SCREEN->tsSetFeatureConfig_);
 
-    int32_t feature = 12;
-    const char* config = "1";
-    bool isFlodScreen = system::GetParameter("const.window.foldscreen.type", "") != "";
-    if (isFlodScreen) {
-        ASSERT_EQ(TOUCH_SCREEN->tsSetFeatureConfig_(feature, config), 0);
-    } else {
-        ASSERT_LT(TOUCH_SCREEN->tsSetFeatureConfig_(feature, config), 0);
-    }
+  int32_t feature = 12;
+  const char *config = "1";
+  bool isFlodScreen =
+      system::GetParameter("const.window.foldscreen.type", "") != "";
+  if (isFlodScreen) {
+    ASSERT_EQ(TOUCH_SCREEN->tsSetFeatureConfig_(feature, config), 0);
+  } else {
+    ASSERT_LT(TOUCH_SCREEN->tsSetFeatureConfig_(feature, config), 0);
+  }
 }
 
 /*
@@ -97,14 +96,13 @@ HWTEST_F(TouchScreenTest, SetFeatureConfig_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5ZK2I
  */
-HWTEST_F(TouchScreenTest, SetFeatureConfig_003, TestSize.Level1)
-{
-    TOUCH_SCREEN->InitTouchScreen();
-    ASSERT_NE(nullptr, TOUCH_SCREEN->tsSetFeatureConfig_);
+HWTEST_F(TouchScreenTest, SetFeatureConfig_003, TestSize.Level1) {
+  TOUCH_SCREEN->InitTouchScreen();
+  ASSERT_NE(nullptr, TOUCH_SCREEN->tsSetFeatureConfig_);
 
-    int32_t feature = 12;
-    const char* config = "-1";
-    ASSERT_LT(TOUCH_SCREEN->tsSetFeatureConfig_(feature, config), 0);
+  int32_t feature = 12;
+  const char *config = "-1";
+  ASSERT_LT(TOUCH_SCREEN->tsSetFeatureConfig_(feature, config), 0);
 }
 
-}
+} // namespace OHOS::Rosen

@@ -24,53 +24,75 @@
 namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {
-class ApplicationContext : public Context, public std::enable_shared_from_this<ApplicationContext> {
+class ApplicationContext
+    : public Context,
+      public std::enable_shared_from_this<ApplicationContext> {
 public:
-    ApplicationContext() = default;
-    ~ApplicationContext() = default;
+  ApplicationContext() = default;
+  ~ApplicationContext() = default;
 
-    std::string GetBundleName() const override;
-    std::shared_ptr<AppExecFwk::ApplicationInfo> GetApplicationInfo() const override;
-    void SetApplicationInfo(const std::shared_ptr<AppExecFwk::ApplicationInfo>& info);
-    void SetConfiguration(const std::shared_ptr<Configuration>& configuration);
-    void SetBundleContainer(const std::shared_ptr<AppExecFwk::BundleContainer>& bundleContainer);
-    std::shared_ptr<Global::Resource::ResourceManager> GetResourceManager() const override;
-    std::string GetBundleCodePath() const override;
-    std::string GetBundleCodeDir() override;
-    std::string GetCacheDir() override;
-    std::string GetTempDir() override;
-    std::string GetFilesDir() override;
-    std::string GetDatabaseDir() override;
-    std::string GetPreferencesDir() override;
-    int GetSystemDatabaseDir(const std::string &groupId, bool checkExist, std::string &databaseDir) override;
-    int GetSystemPreferencesDir(const std::string &groupId, bool checkExist, std::string &preferencesDir) override;
-    std::shared_ptr<AppExecFwk::HapModuleInfo> GetHapModuleInfo() const override;
-    void GetResourcePaths(std::string& hapResPath, std::string& sysResPath) override;
-    void GetResourcePaths(std::vector<std::string>& appResourcePaths, std::string& sysResourcePath) override;
-    std::shared_ptr<Context> CreateModuleContext(const std::string &moduleName) override;
-    std::shared_ptr<Configuration> GetConfiguration() override;
-    static std::shared_ptr<ApplicationContext> GetInstance();
-    void RegisterAbilityLifecycleCallback(const std::shared_ptr<AbilityLifecycleCallback>& abilityLifecycleCallback);
-    void UnregisterAbilityLifecycleCallback(const std::shared_ptr<AbilityLifecycleCallback>& abilityLifecycleCallback);
+  std::string GetBundleName() const override;
+  std::shared_ptr<AppExecFwk::ApplicationInfo>
+  GetApplicationInfo() const override;
+  void
+  SetApplicationInfo(const std::shared_ptr<AppExecFwk::ApplicationInfo> &info);
+  void SetConfiguration(const std::shared_ptr<Configuration> &configuration);
+  void SetBundleContainer(
+      const std::shared_ptr<AppExecFwk::BundleContainer> &bundleContainer);
+  std::shared_ptr<Global::Resource::ResourceManager>
+  GetResourceManager() const override;
+  std::string GetBundleCodePath() const override;
+  std::string GetBundleCodeDir() override;
+  std::string GetCacheDir() override;
+  std::string GetTempDir() override;
+  std::string GetFilesDir() override;
+  std::string GetDatabaseDir() override;
+  std::string GetPreferencesDir() override;
+  int GetSystemDatabaseDir(const std::string &groupId, bool checkExist,
+                           std::string &databaseDir) override;
+  int GetSystemPreferencesDir(const std::string &groupId, bool checkExist,
+                              std::string &preferencesDir) override;
+  std::shared_ptr<AppExecFwk::HapModuleInfo> GetHapModuleInfo() const override;
+  void GetResourcePaths(std::string &hapResPath,
+                        std::string &sysResPath) override;
+  void GetResourcePaths(std::vector<std::string> &appResourcePaths,
+                        std::string &sysResourcePath) override;
+  std::shared_ptr<Context>
+  CreateModuleContext(const std::string &moduleName) override;
+  std::shared_ptr<Configuration> GetConfiguration() override;
+  static std::shared_ptr<ApplicationContext> GetInstance();
+  void RegisterAbilityLifecycleCallback(
+      const std::shared_ptr<AbilityLifecycleCallback>
+          &abilityLifecycleCallback);
+  void UnregisterAbilityLifecycleCallback(
+      const std::shared_ptr<AbilityLifecycleCallback>
+          &abilityLifecycleCallback);
 
-    void DispatchOnAbilityCreate(const std::shared_ptr<NativeReference>& ability);
-    void DispatchOnAbilityDestroy(const std::shared_ptr<NativeReference>& ability);
-    void DispatchOnWindowStageCreate(
-        const std::shared_ptr<NativeReference>& ability, const std::shared_ptr<NativeReference>& windowStage);
-    void DispatchOnWindowStageDestroy(
-        const std::shared_ptr<NativeReference>& ability, const std::shared_ptr<NativeReference>& windowStage);
-    void DispatchOnAbilityForeground(const std::shared_ptr<NativeReference>& ability);
-    void DispatchOnAbilityBackground(const std::shared_ptr<NativeReference>& ability);
-    int32_t GetProcessRunningInformation(std::vector<RunningProcessInfo>& processInfos);
-    void SetResourceManager(const std::shared_ptr<Global::Resource::ResourceManager> &resMgr);
+  void DispatchOnAbilityCreate(const std::shared_ptr<NativeReference> &ability);
+  void
+  DispatchOnAbilityDestroy(const std::shared_ptr<NativeReference> &ability);
+  void DispatchOnWindowStageCreate(
+      const std::shared_ptr<NativeReference> &ability,
+      const std::shared_ptr<NativeReference> &windowStage);
+  void DispatchOnWindowStageDestroy(
+      const std::shared_ptr<NativeReference> &ability,
+      const std::shared_ptr<NativeReference> &windowStage);
+  void
+  DispatchOnAbilityForeground(const std::shared_ptr<NativeReference> &ability);
+  void
+  DispatchOnAbilityBackground(const std::shared_ptr<NativeReference> &ability);
+  int32_t
+  GetProcessRunningInformation(std::vector<RunningProcessInfo> &processInfos);
+  void SetResourceManager(
+      const std::shared_ptr<Global::Resource::ResourceManager> &resMgr);
 
 private:
-    std::shared_ptr<AppExecFwk::ApplicationInfo> applicationInfo_ = nullptr;
-    std::shared_ptr<Configuration> configuration_ = nullptr;
-    std::shared_ptr<AppExecFwk::BundleContainer> bundleContainer_ = nullptr;
-    static std::vector<std::shared_ptr<AbilityLifecycleCallback>> callbacks_;
-    std::mutex callbackLock_;
-    std::shared_ptr<Global::Resource::ResourceManager> resourceMgr_;
+  std::shared_ptr<AppExecFwk::ApplicationInfo> applicationInfo_ = nullptr;
+  std::shared_ptr<Configuration> configuration_ = nullptr;
+  std::shared_ptr<AppExecFwk::BundleContainer> bundleContainer_ = nullptr;
+  static std::vector<std::shared_ptr<AbilityLifecycleCallback>> callbacks_;
+  std::mutex callbackLock_;
+  std::shared_ptr<Global::Resource::ResourceManager> resourceMgr_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

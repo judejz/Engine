@@ -27,81 +27,81 @@
 
 namespace OHOS::Ace {
 
-// Note that this class is not thread-safe, and is processed on the UI thread of ACE uniformly.
-// Uses BackEndEventManager to get available id.
-// This class is only used by BackEndEventManager.
-class ACE_FORCE_EXPORT BackEndEventIdManager final : public Singleton<BackEndEventIdManager> {
-    DECLARE_SINGLETON(BackEndEventIdManager);
+// Note that this class is not thread-safe, and is processed on the UI thread of
+// ACE uniformly. Uses BackEndEventManager to get available id. This class is
+// only used by BackEndEventManager.
+class ACE_FORCE_EXPORT BackEndEventIdManager final
+    : public Singleton<BackEndEventIdManager> {
+  DECLARE_SINGLETON(BackEndEventIdManager);
 
 public:
-    std::string GetAvailableId();
+  std::string GetAvailableId();
 };
 
+// Note that this class is not thread-safe, and is processed on the UI thread of
+// ACE uniformly. Need to use the void return type event, if you need to return
+// the result, use the reference out parameter.
+template <class> class BackEndEventManager;
 
-// Note that this class is not thread-safe, and is processed on the UI thread of ACE uniformly.
-// Need to use the void return type event, if you need to return the result, use the reference out parameter.
-template<class>
-class BackEndEventManager;
-
-template<class... Args>
-class BackEndEventManager<void(Args...)> final : public Singleton<BackEndEventManager<void(Args...)>> {
-    DECLARE_SINGLETON(BackEndEventManager<void(Args...)>);
+template <class... Args>
+class BackEndEventManager<void(Args...)> final
+    : public Singleton<BackEndEventManager<void(Args...)>> {
+  DECLARE_SINGLETON(BackEndEventManager<void(Args...)>);
 
 public:
-    // Gets the globally unique event ID of the backend for subsequent event binding.
-    EventMarker GetAvailableMarker() const
-    {
-        // For back end event, the page id is -1.
-        constexpr int32_t pageId = -1;
-        return EventMarker(BackEndEventIdManager::GetInstance().GetAvailableId(), "", pageId, false);
-    }
+  // Gets the globally unique event ID of the backend for subsequent event
+  // binding.
+  EventMarker GetAvailableMarker() const {
+    // For back end event, the page id is -1.
+    constexpr int32_t pageId = -1;
+    return EventMarker(BackEndEventIdManager::GetInstance().GetAvailableId(),
+                       "", pageId, false);
+  }
 
-    void BindBackendEvent(const EventMarker& marker, const std::function<void(Args...)>& event)
+  void BindBackendEvent(const EventMarker &marker,
+                        const std::function<void(Args...)> &event) {
+    bool isSuccess = false;
     {
-        bool isSuccess = false;
-        {
-            std::lock_guard<std::mutex> lock(mutex_);
-            auto result = eventMap_.try_emplace(marker.GetData().eventId, event);
-            isSuccess = result.second;
-        }
-        if (!isSuccess) {
-            LOGE("fail to bind back end event due to event id is duplicate!");
-        }
+      std::lock_guard<std::mutex> lock(mutex_);
+      auto result = eventMap_.try_emplace(marker.GetData().eventId, event);
+      isSuccess = result.second;
     }
+    if (!isSuccess) {
+      LOGE("fail to bind back end event due to event id is duplicate!");
+    }
+  }
 
-    void FireBackEndEvent(const EventMarker& marker, Args&&... args)
+  void FireBackEndEvent(const EventMarker &marker, Args &&...args) {
+    std::function<void(Args...)> func;
     {
-        std::function<void(Args...)> func;
-        {
-            std::lock_guard<std::mutex> lock(mutex_);
-            auto iter = eventMap_.find(marker.GetData().eventId);
-            if (iter != eventMap_.end()) {
-                func = iter->second;
-            }
-        }
-        if (!func) {
-            LOGE("fail to trigger back end event due to no such event!");
-            return;
-        }
-        func(std::forward<Args>(args)...);
+      std::lock_guard<std::mutex> lock(mutex_);
+      auto iter = eventMap_.find(marker.GetData().eventId);
+      if (iter != eventMap_.end()) {
+        func = iter->second;
+      }
     }
+    if (!func) {
+      LOGE("fail to trigger back end event due to no such event!");
+      return;
+    }
+    func(std::forward<Args>(args)...);
+  }
 
-    // When the event does not need to be used, release the corresponding event ID
-    void RemoveBackEndEvent(const EventMarker& marker)
-    {
-        std::lock_guard<std::mutex> lock(mutex_);
-        eventMap_.erase(marker.GetData().eventId);
-    }
+  // When the event does not need to be used, release the corresponding event ID
+  void RemoveBackEndEvent(const EventMarker &marker) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    eventMap_.erase(marker.GetData().eventId);
+  }
 
 private:
-    std::mutex mutex_;
-    std::unordered_map<std::string, std::function<void(Args...)>> eventMap_;
+  std::mutex mutex_;
+  std::unordered_map<std::string, std::function<void(Args...)>> eventMap_;
 };
 
-template<class... Args>
+template <class... Args>
 BackEndEventManager<void(Args...)>::BackEndEventManager() = default;
 
-template<class... Args>
+template <class... Args>
 BackEndEventManager<void(Args...)>::~BackEndEventManager() = default;
 
 } // namespace OHOS::Ace

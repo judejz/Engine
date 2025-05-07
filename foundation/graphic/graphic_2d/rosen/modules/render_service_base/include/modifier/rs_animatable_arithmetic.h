@@ -27,59 +27,34 @@
 
 namespace OHOS {
 namespace Rosen {
-template<typename T>
-class RSB_EXPORT RSArithmetic {
+template <typename T> class RSB_EXPORT RSArithmetic {
 public:
-    RSArithmetic() = default;
-    virtual ~RSArithmetic() = default;
+  RSArithmetic() = default;
+  virtual ~RSArithmetic() = default;
 
-    virtual bool IsEqual(const T& value) const = 0;
+  virtual bool IsEqual(const T &value) const = 0;
 
-    bool operator==(const T& value) const
-    {
-        return IsEqual(value);
-    }
+  bool operator==(const T &value) const { return IsEqual(value); }
 
-    bool operator!=(const T& value) const
-    {
-        return !IsEqual(value);
-    }
+  bool operator!=(const T &value) const { return !IsEqual(value); }
 };
 
-template<typename T>
+template <typename T>
 class RSB_EXPORT RSAnimatableArithmetic : public RSArithmetic<T> {
 public:
-    RSAnimatableArithmetic() = default;
-    virtual ~RSAnimatableArithmetic() = default;
+  RSAnimatableArithmetic() = default;
+  virtual ~RSAnimatableArithmetic() = default;
 
-    virtual T Add(const T& value) const = 0;
-    virtual T Minus(const T& value) const = 0;
-    virtual T Multiply(const float scale) const = 0;
+  virtual T Add(const T &value) const = 0;
+  virtual T Minus(const T &value) const = 0;
+  virtual T Multiply(const float scale) const = 0;
 
-    T operator+(const T& value) const
-    {
-        return Add(value);
-    }
-    T operator+=(const T& value) const
-    {
-        return Add(value);
-    }
-    T operator-(const T& value) const
-    {
-        return Minus(value);
-    }
-    T operator-=(const T& value) const
-    {
-        return Minus(value);
-    }
-    T operator*(const float scale) const
-    {
-        return Multiply(scale);
-    }
-    T operator*=(const float scale) const
-    {
-        return Multiply(scale);
-    }
+  T operator+(const T &value) const { return Add(value); }
+  T operator+=(const T &value) const { return Add(value); }
+  T operator-(const T &value) const { return Minus(value); }
+  T operator-=(const T &value) const { return Minus(value); }
+  T operator*(const float scale) const { return Multiply(scale); }
+  T operator*=(const float scale) const { return Multiply(scale); }
 };
 } // namespace Rosen
 } // namespace OHOS

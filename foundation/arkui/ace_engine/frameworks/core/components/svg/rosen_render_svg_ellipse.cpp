@@ -27,129 +27,132 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderSvgEllipse::Paint(RenderContext& context, const Offset& offset)
-{
-    const auto renderContext = static_cast<RosenRenderContext*>(&context);
-    auto rsNode = renderContext->GetRSNode();
-    auto canvas = renderContext->GetCanvas();
-    if (!canvas) {
-        LOGE("Paint canvas is null");
-        return;
-    }
+void RosenRenderSvgEllipse::Paint(RenderContext &context,
+                                  const Offset &offset) {
+  const auto renderContext = static_cast<RosenRenderContext *>(&context);
+  auto rsNode = renderContext->GetRSNode();
+  auto canvas = renderContext->GetCanvas();
+  if (!canvas) {
+    LOGE("Paint canvas is null");
+    return;
+  }
 
-    if (rsNode && NeedTransform()) {
-        auto [transform, pivotX, pivotY] = GetRawTransformInfo();
-        rsNode->SetPivot(pivotX, pivotY);
-        RosenRenderTransform::SyncTransformToRsNode(rsNode, transform);
-    }
+  if (rsNode && NeedTransform()) {
+    auto [transform, pivotX, pivotY] = GetRawTransformInfo();
+    rsNode->SetPivot(pivotX, pivotY);
+    RosenRenderTransform::SyncTransformToRsNode(rsNode, transform);
+  }
 
 #ifndef USE_ROSEN_DRAWING
-    SkAutoCanvasRestore save(canvas, false);
-    PaintMaskLayer(context, offset, offset);
+  SkAutoCanvasRestore save(canvas, false);
+  PaintMaskLayer(context, offset, offset);
 
-    SkPath path;
+  SkPath path;
 #else
-    RSAutoCanvasRestore save(*canvas, false);
-    PaintMaskLayer(context, offset, offset);
+  RSAutoCanvasRestore save(*canvas, false);
+  PaintMaskLayer(context, offset, offset);
 
-    RSPath path;
+  RSPath path;
 #endif
-    GetPath(path);
-    UpdateGradient(fillState_);
+  GetPath(path);
+  UpdateGradient(fillState_);
 
-    RenderInfo renderInfo = { AceType::Claim(this), offset, opacity_, true };
-    RosenSvgPainter::SetFillStyle(canvas, path, fillState_, renderInfo);
-    RosenSvgPainter::SetStrokeStyle(canvas, path, strokeState_, renderInfo);
-    RenderNode::Paint(context, offset);
+  RenderInfo renderInfo = {AceType::Claim(this), offset, opacity_, true};
+  RosenSvgPainter::SetFillStyle(canvas, path, fillState_, renderInfo);
+  RosenSvgPainter::SetStrokeStyle(canvas, path, strokeState_, renderInfo);
+  RenderNode::Paint(context, offset);
 }
 
-void RosenRenderSvgEllipse::PaintDirectly(RenderContext& context, const Offset& offset)
-{
-    auto canvas = static_cast<RosenRenderContext*>(&context)->GetCanvas();
-    if (!canvas) {
-        LOGE("Paint canvas is null");
-        return;
-    }
+void RosenRenderSvgEllipse::PaintDirectly(RenderContext &context,
+                                          const Offset &offset) {
+  auto canvas = static_cast<RosenRenderContext *>(&context)->GetCanvas();
+  if (!canvas) {
+    LOGE("Paint canvas is null");
+    return;
+  }
 #ifndef USE_ROSEN_DRAWING
-    SkAutoCanvasRestore save(canvas, true);
-    if (NeedTransform()) {
-        canvas->concat(RosenSvgPainter::ToSkMatrix(GetTransformMatrix4Raw()));
-    }
-    PaintMaskLayer(context, offset, offset);
+  SkAutoCanvasRestore save(canvas, true);
+  if (NeedTransform()) {
+    canvas->concat(RosenSvgPainter::ToSkMatrix(GetTransformMatrix4Raw()));
+  }
+  PaintMaskLayer(context, offset, offset);
 
-    SkPath path;
+  SkPath path;
 #else
-    RSAutoCanvasRestore save(*canvas, true);
-    if (NeedTransform()) {
-        canvas->ConcatMatrix(RosenSvgPainter::ToDrawingMatrix(GetTransformMatrix4Raw()));
-    }
-    PaintMaskLayer(context, offset, offset);
+  RSAutoCanvasRestore save(*canvas, true);
+  if (NeedTransform()) {
+    canvas->ConcatMatrix(
+        RosenSvgPainter::ToDrawingMatrix(GetTransformMatrix4Raw()));
+  }
+  PaintMaskLayer(context, offset, offset);
 
-    RSPath path;
+  RSPath path;
 #endif
-    GetPath(path);
-    UpdateGradient(fillState_);
-    RosenSvgPainter::SetFillStyle(canvas, path, fillState_, opacity_);
-    RosenSvgPainter::SetStrokeStyle(canvas, path, strokeState_, opacity_);
+  GetPath(path);
+  UpdateGradient(fillState_);
+  RosenSvgPainter::SetFillStyle(canvas, path, fillState_, opacity_);
+  RosenSvgPainter::SetStrokeStyle(canvas, path, strokeState_, opacity_);
 }
 
-void RosenRenderSvgEllipse::UpdateMotion(const std::string& path, const std::string& rotate, double percent)
-{
-    auto rsNode = GetRSNode();
-    if (!rsNode) {
-        LOGE("transformLayer is null");
-        return;
-    }
-    RosenSvgPainter::UpdateMotionMatrix(rsNode, path, rotate, percent);
+void RosenRenderSvgEllipse::UpdateMotion(const std::string &path,
+                                         const std::string &rotate,
+                                         double percent) {
+  auto rsNode = GetRSNode();
+  if (!rsNode) {
+    LOGE("transformLayer is null");
+    return;
+  }
+  RosenSvgPainter::UpdateMotionMatrix(rsNode, path, rotate, percent);
 }
 
-Rect RosenRenderSvgEllipse::GetPaintBounds(const Offset& offset)
-{
+Rect RosenRenderSvgEllipse::GetPaintBounds(const Offset &offset) {
 #ifndef USE_ROSEN_DRAWING
-    SkPath path;
-    GetPath(path);
-    auto& bounds = path.getBounds();
-    return Rect(bounds.left(), bounds.top(), bounds.width(), bounds.height());
+  SkPath path;
+  GetPath(path);
+  auto &bounds = path.getBounds();
+  return Rect(bounds.left(), bounds.top(), bounds.width(), bounds.height());
 #else
-    RSPath path;
-    GetPath(path);
-    auto bounds = path.GetBounds();
-    return Rect(bounds.GetLeft(), bounds.GetTop(), bounds.GetWidth(), bounds.GetHeight());
+  RSPath path;
+  GetPath(path);
+  auto bounds = path.GetBounds();
+  return Rect(bounds.GetLeft(), bounds.GetTop(), bounds.GetWidth(),
+              bounds.GetHeight());
 #endif
 }
 
 #ifndef USE_ROSEN_DRAWING
-void RosenRenderSvgEllipse::GetPath(SkPath& path)
+void RosenRenderSvgEllipse::GetPath(SkPath &path)
 #else
-void RosenRenderSvgEllipse::GetPath(RSPath& path)
+void RosenRenderSvgEllipse::GetPath(RSPath &path)
 #endif
 {
-    double rx = 0.0;
-    if (GreatOrEqual(rx_.Value(), 0.0)) {
-        rx = ConvertDimensionToPx(rx_, LengthType::HORIZONTAL);
-    } else {
-        if (GreatNotEqual(ry_.Value(), 0.0)) {
-            rx = ConvertDimensionToPx(ry_, LengthType::VERTICAL);
-        }
+  double rx = 0.0;
+  if (GreatOrEqual(rx_.Value(), 0.0)) {
+    rx = ConvertDimensionToPx(rx_, LengthType::HORIZONTAL);
+  } else {
+    if (GreatNotEqual(ry_.Value(), 0.0)) {
+      rx = ConvertDimensionToPx(ry_, LengthType::VERTICAL);
     }
-    double ry = 0.0;
-    if (GreatOrEqual(ry_.Value(), 0.0)) {
-        ry = ConvertDimensionToPx(ry_, LengthType::VERTICAL);
-    } else {
-        if (GreatNotEqual(rx_.Value(), 0.0)) {
-            ry = ConvertDimensionToPx(rx_, LengthType::HORIZONTAL);
-        }
+  }
+  double ry = 0.0;
+  if (GreatOrEqual(ry_.Value(), 0.0)) {
+    ry = ConvertDimensionToPx(ry_, LengthType::VERTICAL);
+  } else {
+    if (GreatNotEqual(rx_.Value(), 0.0)) {
+      ry = ConvertDimensionToPx(rx_, LengthType::HORIZONTAL);
     }
+  }
 #ifndef USE_ROSEN_DRAWING
-    SkRect rect = SkRect::MakeXYWH(ConvertDimensionToPx(cx_, LengthType::HORIZONTAL) - rx,
-        ConvertDimensionToPx(cy_, LengthType::VERTICAL) - ry, rx + rx, ry + ry);
-    path.addOval(rect);
+  SkRect rect = SkRect::MakeXYWH(
+      ConvertDimensionToPx(cx_, LengthType::HORIZONTAL) - rx,
+      ConvertDimensionToPx(cy_, LengthType::VERTICAL) - ry, rx + rx, ry + ry);
+  path.addOval(rect);
 #else
-    auto rect = RSRect(ConvertDimensionToPx(cx_, LengthType::HORIZONTAL) - rx,
-        ConvertDimensionToPx(cy_, LengthType::VERTICAL) - ry,
-        rx + ConvertDimensionToPx(cx_, LengthType::HORIZONTAL),
-        ry + ConvertDimensionToPx(cy_, LengthType::VERTICAL));
-    path.AddOval(rect);
+  auto rect = RSRect(ConvertDimensionToPx(cx_, LengthType::HORIZONTAL) - rx,
+                     ConvertDimensionToPx(cy_, LengthType::VERTICAL) - ry,
+                     rx + ConvertDimensionToPx(cx_, LengthType::HORIZONTAL),
+                     ry + ConvertDimensionToPx(cy_, LengthType::VERTICAL));
+  path.AddOval(rect);
 #endif
 }
 

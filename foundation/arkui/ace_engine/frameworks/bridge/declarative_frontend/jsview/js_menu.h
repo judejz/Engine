@@ -20,27 +20,23 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_abstract.h"
 namespace OHOS::Ace::Framework {
 
-enum class SubMenuExpandingMode {
-    SIDE = 0,
-    EMBEDDED,
-    STACK
-};
+enum class SubMenuExpandingMode { SIDE = 0, EMBEDDED, STACK };
 
 class JSMenu : public JSViewAbstract, public JSInteractableView {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
-    static void FontSize(const JSCallbackInfo& info);
-    static void Font(const JSCallbackInfo& info);
-    static void FontColor(const JSCallbackInfo& info);
-    static void SetWidth(const JSCallbackInfo& info);
-    static void SetRadius(const JSCallbackInfo& info);
-    static void SetExpandingMode(const JSCallbackInfo& info);
-    static void SetItemDivider(const JSCallbackInfo& args);
-    static void SetItemGroupDivider(const JSCallbackInfo& args);
+  static void Create(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
+  static void FontSize(const JSCallbackInfo &info);
+  static void Font(const JSCallbackInfo &info);
+  static void FontColor(const JSCallbackInfo &info);
+  static void SetWidth(const JSCallbackInfo &info);
+  static void SetRadius(const JSCallbackInfo &info);
+  static void SetExpandingMode(const JSCallbackInfo &info);
+  static void SetItemDivider(const JSCallbackInfo &args);
+  static void SetItemGroupDivider(const JSCallbackInfo &args);
 
 private:
-    static void HandleDifferentRadius(const JSRef<JSVal>& args);
+  static void HandleDifferentRadius(const JSRef<JSVal> &args);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_MENU_H

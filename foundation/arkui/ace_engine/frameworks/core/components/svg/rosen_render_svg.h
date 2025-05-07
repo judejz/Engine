@@ -21,13 +21,13 @@
 namespace OHOS::Ace {
 
 class RosenRenderSvg : public RenderSvg {
-    DECLARE_ACE_TYPE(RosenRenderSvg, RenderSvg);
+  DECLARE_ACE_TYPE(RosenRenderSvg, RenderSvg);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
-    void UpdateTransformByGlobalOffset(const std::shared_ptr<RSNode>& rsNode);
+  void UpdateTransformByGlobalOffset(const std::shared_ptr<RSNode> &rsNode);
 };
 
 } // namespace OHOS::Ace

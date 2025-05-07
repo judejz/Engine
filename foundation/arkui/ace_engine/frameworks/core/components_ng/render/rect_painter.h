@@ -24,9 +24,10 @@
 namespace OHOS::Ace::NG {
 class RectPainter {
 public:
-    RectPainter() = default;
-    ~RectPainter() = default;
-    static void DrawRect(RSCanvas& canvas, const RectF& rect, RectPaintProperty& rectPaintProperty);
+  RectPainter() = default;
+  ~RectPainter() = default;
+  static void DrawRect(RSCanvas &canvas, const RectF &rect,
+                       RectPaintProperty &rectPaintProperty);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_RECT_PAINTER_H

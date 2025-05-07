@@ -24,25 +24,25 @@
 namespace OHOS::Ace {
 
 class ToolBarItemElement : public SoleChildElement, public FocusNode {
-    DECLARE_ACE_TYPE(ToolBarItemElement, SoleChildElement, FocusNode);
+  DECLARE_ACE_TYPE(ToolBarItemElement, SoleChildElement, FocusNode);
 
 public:
-    using OptionChildrenCallBack = std::function<std::list<RefPtr<Component>>()>;
+  using OptionChildrenCallBack = std::function<std::list<RefPtr<Component>>()>;
 
-    void OnTargetCallback(const Offset& leftTop, const Offset& rightBottom);
-    void OnOptionCallback(std::size_t index);
-    void Prepare(const WeakPtr<Element>& parent) override;
-    void Update() override;
-    void OnFocus() override;
-    void OnBlur() override;
-    void OnClick() override;
+  void OnTargetCallback(const Offset &leftTop, const Offset &rightBottom);
+  void OnOptionCallback(std::size_t index);
+  void Prepare(const WeakPtr<Element> &parent) override;
+  void Update() override;
+  void OnFocus() override;
+  void OnBlur() override;
+  void OnClick() override;
 
 private:
-    void InitSelectPopup();
+  void InitSelectPopup();
 
-    bool isEndItem_ = false;
-    RefPtr<SelectPopupComponent> popup_;
-    OptionChildrenCallBack optionChildrenCallBack_;
+  bool isEndItem_ = false;
+  RefPtr<SelectPopupComponent> popup_;
+  OptionChildrenCallBack optionChildrenCallBack_;
 };
 
 } // namespace OHOS::Ace

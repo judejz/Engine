@@ -29,34 +29,36 @@ namespace Rosen {
 namespace AdapterTxt {
 class Typography : public ::OHOS::Rosen::Typography {
 public:
-    Typography(std::unique_ptr<txt::Paragraph> paragraph);
+  Typography(std::unique_ptr<txt::Paragraph> paragraph);
 
-    double GetMaxWidth() const override;
-    double GetHeight() const override;
-    double GetActualWidth() const override;
-    double GetMinIntrinsicWidth() override;
-    double GetMaxIntrinsicWidth() override;
-    double GetAlphabeticBaseline() override;
-    double GetIdeographicBaseline() override;
-    bool DidExceedMaxLines() const override;
-    int GetLineCount() const override;
+  double GetMaxWidth() const override;
+  double GetHeight() const override;
+  double GetActualWidth() const override;
+  double GetMinIntrinsicWidth() override;
+  double GetMaxIntrinsicWidth() override;
+  double GetAlphabeticBaseline() override;
+  double GetIdeographicBaseline() override;
+  bool DidExceedMaxLines() const override;
+  int GetLineCount() const override;
 
-    void SetIndents(const std::vector<float>& indents) override;
-    void Layout(double width) override;
-    void Paint(SkCanvas *canvas, double x, double y) override;
-    void Paint(Drawing::Canvas *drawCanvas, double x, double y) override;
+  void SetIndents(const std::vector<float> &indents) override;
+  void Layout(double width) override;
+  void Paint(SkCanvas *canvas, double x, double y) override;
+  void Paint(Drawing::Canvas *drawCanvas, double x, double y) override;
 
-    std::vector<TextRect> GetTextRectsByBoundary(size_t left, size_t right,
-        TextRectHeightStyle heightStyle, TextRectWidthStyle widthStyle) override;
-    std::vector<TextRect> GetTextRectsOfPlaceholders() override;
-    IndexAndAffinity GetGlyphIndexByCoordinate(double x, double y) override;
-    Boundary GetWordBoundaryByIndex(size_t index) override;
-    Boundary GetActualTextRange(int lineNumber, bool includeSpaces) override;
-    double GetLineHeight(int lineNumber) override;
-    double GetLineWidth(int lineNumber) override;
+  std::vector<TextRect>
+  GetTextRectsByBoundary(size_t left, size_t right,
+                         TextRectHeightStyle heightStyle,
+                         TextRectWidthStyle widthStyle) override;
+  std::vector<TextRect> GetTextRectsOfPlaceholders() override;
+  IndexAndAffinity GetGlyphIndexByCoordinate(double x, double y) override;
+  Boundary GetWordBoundaryByIndex(size_t index) override;
+  Boundary GetActualTextRange(int lineNumber, bool includeSpaces) override;
+  double GetLineHeight(int lineNumber) override;
+  double GetLineWidth(int lineNumber) override;
 
 private:
-    std::unique_ptr<txt::Paragraph> paragraph_ = nullptr;
+  std::unique_ptr<txt::Paragraph> paragraph_ = nullptr;
 };
 } // namespace AdapterTxt
 } // namespace Rosen

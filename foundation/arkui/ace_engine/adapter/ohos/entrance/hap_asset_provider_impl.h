@@ -30,50 +30,51 @@
 
 namespace OHOS::Ace {
 class ACE_EXPORT HapAssetProviderImpl : public AssetProviderImpl {
-    DECLARE_ACE_TYPE(HapAssetProviderImpl, AssetProviderImpl);
-public:
-    HapAssetProviderImpl() = default;
-    ~HapAssetProviderImpl() override = default;
+  DECLARE_ACE_TYPE(HapAssetProviderImpl, AssetProviderImpl);
 
-    bool Initialize(const std::string& hapPath, const std::vector<std::string>& assetBasePaths, bool useCache = true);
-    std::unique_ptr<AssetMapping> GetAsMapping(const std::string& assetName) const override;
-    std::vector<std::unique_ptr<AssetMapping>> GetAsMappingFromI18n(const std::string& assetName) const override;
-    bool IsValid() const override;
-    std::string GetAssetPath(const std::string& assetName, bool isAddHapPath) override;
-    void GetAssetList(const std::string& path, std::vector<std::string>& assetList) override;
-    bool GetFileInfo(const std::string& fileName, MediaFileInfo& fileInfo) const override;
-    void Reload() override;
+public:
+  HapAssetProviderImpl() = default;
+  ~HapAssetProviderImpl() override = default;
+
+  bool Initialize(const std::string &hapPath,
+                  const std::vector<std::string> &assetBasePaths,
+                  bool useCache = true);
+  std::unique_ptr<AssetMapping>
+  GetAsMapping(const std::string &assetName) const override;
+  std::vector<std::unique_ptr<AssetMapping>>
+  GetAsMappingFromI18n(const std::string &assetName) const override;
+  bool IsValid() const override;
+  std::string GetAssetPath(const std::string &assetName,
+                           bool isAddHapPath) override;
+  void GetAssetList(const std::string &path,
+                    std::vector<std::string> &assetList) override;
+  bool GetFileInfo(const std::string &fileName,
+                   MediaFileInfo &fileInfo) const override;
+  void Reload() override;
 
 private:
-    class HapAssetImplMapping : public AssetMapping {
-    public:
-        explicit HapAssetImplMapping(const std::ostringstream& ostream)
-        {
-            const std::string& content = ostream.str();
-            data_.assign(content.data(), content.data() + content.size());
-        }
+  class HapAssetImplMapping : public AssetMapping {
+  public:
+    explicit HapAssetImplMapping(const std::ostringstream &ostream) {
+      const std::string &content = ostream.str();
+      data_.assign(content.data(), content.data() + content.size());
+    }
 
-        ~HapAssetImplMapping() override = default;
+    ~HapAssetImplMapping() override = default;
 
-        size_t GetSize() const override
-        {
-            return data_.size();
-        }
+    size_t GetSize() const override { return data_.size(); }
 
-        const uint8_t* GetAsset() const override
-        {
-            return data_.data();
-        }
+    const uint8_t *GetAsset() const override { return data_.data(); }
 
-    private:
-        std::vector<uint8_t> data_;
-    };
+  private:
+    std::vector<uint8_t> data_;
+  };
 
-    mutable std::mutex mutex_;
-    std::string hapPath_;
-    std::string loadPath_;
-    std::shared_ptr<AbilityBase::Extractor> runtimeExtractor_;
-    std::vector<std::string> assetBasePaths_;
+  mutable std::mutex mutex_;
+  std::string hapPath_;
+  std::string loadPath_;
+  std::shared_ptr<AbilityBase::Extractor> runtimeExtractor_;
+  std::vector<std::string> assetBasePaths_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_HAP_ASSET_PROVIDER_IMPL_H

@@ -19,10 +19,10 @@
 
 class SkBug8955 : public TestBase {
 public:
-    SkBug8955();
-    ~SkBug8955() override {};
+  SkBug8955();
+  ~SkBug8955() override{};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
 };
 #endif // SKBUG_8955_H

@@ -26,94 +26,98 @@ namespace OHOS::Ace::NG {
 namespace {
 constexpr int32_t TYPE_CYCLE = 0;
 
-void SetDefaultBorderRadius(void)
-{
-    if (Container::LessThanAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
-        return;
-    }
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto theme = pipeline->GetTheme<DataPanelTheme>();
-    CHECK_NULL_VOID(theme);
-    auto defaultRadiusDimension = theme->GetDefaultBorderRadius();
-    ViewAbstract::SetBorderRadius(defaultRadiusDimension);
-    ViewAbstract::SetClipEdge(true);
+void SetDefaultBorderRadius(void) {
+  if (Container::LessThanAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
+    return;
+  }
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto theme = pipeline->GetTheme<DataPanelTheme>();
+  CHECK_NULL_VOID(theme);
+  auto defaultRadiusDimension = theme->GetDefaultBorderRadius();
+  ViewAbstract::SetBorderRadius(defaultRadiusDimension);
+  ViewAbstract::SetClipEdge(true);
 }
 } // namespace
 
-void DataPanelModelNG::Create(const std::vector<double>& values, double max, int32_t dataPanelType)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::DATA_PANEL_ETS_TAG, nodeId);
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::DATA_PANEL_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<DataPanelPattern>(); });
-    stack->Push(frameNode);
+void DataPanelModelNG::Create(const std::vector<double> &values, double max,
+                              int32_t dataPanelType) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::DATA_PANEL_ETS_TAG,
+                          nodeId);
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::DATA_PANEL_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<DataPanelPattern>();
+      });
+  stack->Push(frameNode);
 
-    ACE_UPDATE_PAINT_PROPERTY(DataPanelPaintProperty, Values, values);
-    ACE_UPDATE_PAINT_PROPERTY(DataPanelPaintProperty, Max, max);
-    ACE_UPDATE_PAINT_PROPERTY(DataPanelPaintProperty, DataPanelType, dataPanelType);
+  ACE_UPDATE_PAINT_PROPERTY(DataPanelPaintProperty, Values, values);
+  ACE_UPDATE_PAINT_PROPERTY(DataPanelPaintProperty, Max, max);
+  ACE_UPDATE_PAINT_PROPERTY(DataPanelPaintProperty, DataPanelType,
+                            dataPanelType);
 
-    if (dataPanelType != TYPE_CYCLE) {
-        SetDefaultBorderRadius();
-    }
+  if (dataPanelType != TYPE_CYCLE) {
+    SetDefaultBorderRadius();
+  }
 }
 
-void DataPanelModelNG::SetEffect(bool isCloseEffect)
-{
-    ACE_UPDATE_PAINT_PROPERTY(DataPanelPaintProperty, Effect, !isCloseEffect);
+void DataPanelModelNG::SetEffect(bool isCloseEffect) {
+  ACE_UPDATE_PAINT_PROPERTY(DataPanelPaintProperty, Effect, !isCloseEffect);
 }
 
-void DataPanelModelNG::SetValueColors(const std::vector<Gradient>& valueColors)
-{
-    ACE_UPDATE_PAINT_PROPERTY(DataPanelPaintProperty, ValueColors, valueColors);
+void DataPanelModelNG::SetValueColors(
+    const std::vector<Gradient> &valueColors) {
+  ACE_UPDATE_PAINT_PROPERTY(DataPanelPaintProperty, ValueColors, valueColors);
 }
 
-void DataPanelModelNG::SetTrackBackground(const Color& trackBackgroundColor)
-{
-    ACE_UPDATE_PAINT_PROPERTY(DataPanelPaintProperty, TrackBackground, trackBackgroundColor);
+void DataPanelModelNG::SetTrackBackground(const Color &trackBackgroundColor) {
+  ACE_UPDATE_PAINT_PROPERTY(DataPanelPaintProperty, TrackBackground,
+                            trackBackgroundColor);
 }
 
-void DataPanelModelNG::SetStrokeWidth(const Dimension& strokeWidth)
-{
-    ACE_UPDATE_PAINT_PROPERTY(DataPanelPaintProperty, StrokeWidth, strokeWidth);
+void DataPanelModelNG::SetStrokeWidth(const Dimension &strokeWidth) {
+  ACE_UPDATE_PAINT_PROPERTY(DataPanelPaintProperty, StrokeWidth, strokeWidth);
 }
 
-void DataPanelModelNG::SetShadowOption(const DataPanelShadow& shadowOption)
-{
-    ACE_UPDATE_PAINT_PROPERTY(DataPanelPaintProperty, ShadowOption, shadowOption);
+void DataPanelModelNG::SetShadowOption(const DataPanelShadow &shadowOption) {
+  ACE_UPDATE_PAINT_PROPERTY(DataPanelPaintProperty, ShadowOption, shadowOption);
 }
 
-void DataPanelModelNG::SetCloseEffect(FrameNode* frameNode, bool isClose)
-{
-    ACE_UPDATE_NODE_PAINT_PROPERTY(DataPanelPaintProperty, Effect, !isClose, frameNode);
+void DataPanelModelNG::SetCloseEffect(FrameNode *frameNode, bool isClose) {
+  ACE_UPDATE_NODE_PAINT_PROPERTY(DataPanelPaintProperty, Effect, !isClose,
+                                 frameNode);
 }
 
-void DataPanelModelNG::SetTrackBackground(FrameNode* frameNode, const Color& trackBackgroundColor)
-{
-    ACE_UPDATE_NODE_PAINT_PROPERTY(DataPanelPaintProperty, TrackBackground, trackBackgroundColor, frameNode);
+void DataPanelModelNG::SetTrackBackground(FrameNode *frameNode,
+                                          const Color &trackBackgroundColor) {
+  ACE_UPDATE_NODE_PAINT_PROPERTY(DataPanelPaintProperty, TrackBackground,
+                                 trackBackgroundColor, frameNode);
 }
 
-void DataPanelModelNG::SetStrokeWidth(FrameNode* frameNode, const Dimension& strokeWidth)
-{
-    ACE_UPDATE_NODE_PAINT_PROPERTY(DataPanelPaintProperty, StrokeWidth, strokeWidth, frameNode);
+void DataPanelModelNG::SetStrokeWidth(FrameNode *frameNode,
+                                      const Dimension &strokeWidth) {
+  ACE_UPDATE_NODE_PAINT_PROPERTY(DataPanelPaintProperty, StrokeWidth,
+                                 strokeWidth, frameNode);
 }
 
-void DataPanelModelNG::SetShadowOption(FrameNode* frameNode, const DataPanelShadow& shadowOption)
-{
-    ACE_UPDATE_NODE_PAINT_PROPERTY(DataPanelPaintProperty, ShadowOption, shadowOption, frameNode);
+void DataPanelModelNG::SetShadowOption(FrameNode *frameNode,
+                                       const DataPanelShadow &shadowOption) {
+  ACE_UPDATE_NODE_PAINT_PROPERTY(DataPanelPaintProperty, ShadowOption,
+                                 shadowOption, frameNode);
 }
 
-void DataPanelModelNG::SetValueColors(FrameNode* frameNode, const std::vector<Gradient>& valueColors)
-{
-    ACE_UPDATE_NODE_PAINT_PROPERTY(DataPanelPaintProperty, ValueColors, valueColors, frameNode);
+void DataPanelModelNG::SetValueColors(
+    FrameNode *frameNode, const std::vector<Gradient> &valueColors) {
+  ACE_UPDATE_NODE_PAINT_PROPERTY(DataPanelPaintProperty, ValueColors,
+                                 valueColors, frameNode);
 }
 
-void DataPanelModelNG::SetBuilderFunc(FrameNode* frameNode, NG::DataPanelMakeCallback&& makeFunc)
-{
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<DataPanelPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->SetBuilderFunc(std::move(makeFunc));
+void DataPanelModelNG::SetBuilderFunc(FrameNode *frameNode,
+                                      NG::DataPanelMakeCallback &&makeFunc) {
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<DataPanelPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->SetBuilderFunc(std::move(makeFunc));
 }
 } // namespace OHOS::Ace::NG

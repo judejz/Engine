@@ -16,30 +16,37 @@
 #ifndef NET_STATS_DATA_HANDLER_H
 #define NET_STATS_DATA_HANDLER_H
 
-#include "net_stats_info.h"
 #include "net_stats_database_defines.h"
+#include "net_stats_info.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
 
 class NetStatsDataHandler {
 public:
-    NetStatsDataHandler() = default;
-    ~NetStatsDataHandler() = default;
-    int32_t WriteStatsData(const std::vector<NetStatsInfo> &infos, const std::string &tableName);
-    int32_t ReadStatsData(std::vector<NetStatsInfo> &infos, uint64_t start, uint64_t end);
-    int32_t ReadStatsData(std::vector<NetStatsInfo> &infos, uint64_t uid, uint64_t start, uint64_t end);
-    int32_t ReadStatsData(std::vector<NetStatsInfo> &infos, const std::string &iface, uint64_t start, uint64_t end);
-    int32_t ReadStatsData(std::vector<NetStatsInfo> &infos, const std::string &iface, const uint32_t uid,
-                          uint64_t start, uint64_t end);
-    int32_t ReadStatsDataByIdent(std::vector<NetStatsInfo> &infos, const std::string &ident, uint64_t start,
-                                 uint64_t end);
-    int32_t ReadStatsData(std::vector<NetStatsInfo> &infos, uint32_t uid, const std::string &ident, uint64_t start,
-                          uint64_t end);
-    int32_t DeleteByUid(uint64_t uid);
-    int32_t DeleteSimStatsByUid(uint64_t uid);
-    int32_t DeleteByDate(const std::string &tableName, uint64_t start, uint64_t end);
-    int32_t ClearData();
+  NetStatsDataHandler() = default;
+  ~NetStatsDataHandler() = default;
+  int32_t WriteStatsData(const std::vector<NetStatsInfo> &infos,
+                         const std::string &tableName);
+  int32_t ReadStatsData(std::vector<NetStatsInfo> &infos, uint64_t start,
+                        uint64_t end);
+  int32_t ReadStatsData(std::vector<NetStatsInfo> &infos, uint64_t uid,
+                        uint64_t start, uint64_t end);
+  int32_t ReadStatsData(std::vector<NetStatsInfo> &infos,
+                        const std::string &iface, uint64_t start, uint64_t end);
+  int32_t ReadStatsData(std::vector<NetStatsInfo> &infos,
+                        const std::string &iface, const uint32_t uid,
+                        uint64_t start, uint64_t end);
+  int32_t ReadStatsDataByIdent(std::vector<NetStatsInfo> &infos,
+                               const std::string &ident, uint64_t start,
+                               uint64_t end);
+  int32_t ReadStatsData(std::vector<NetStatsInfo> &infos, uint32_t uid,
+                        const std::string &ident, uint64_t start, uint64_t end);
+  int32_t DeleteByUid(uint64_t uid);
+  int32_t DeleteSimStatsByUid(uint64_t uid);
+  int32_t DeleteByDate(const std::string &tableName, uint64_t start,
+                       uint64_t end);
+  int32_t ClearData();
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

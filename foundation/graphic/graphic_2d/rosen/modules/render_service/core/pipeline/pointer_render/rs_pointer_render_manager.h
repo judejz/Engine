@@ -27,83 +27,93 @@ namespace OHOS::Rosen {
 
 class RSPointerRenderManager {
 public:
-    RSPointerRenderManager() = default;
-    ~RSPointerRenderManager() = default;
+  RSPointerRenderManager() = default;
+  ~RSPointerRenderManager() = default;
 
-#if defined (RS_ENABLE_VK)
-    static void InitInstance(const std::shared_ptr<RSVkImageManager>& vkImageManager);
+#if defined(RS_ENABLE_VK)
+  static void
+  InitInstance(const std::shared_ptr<RSVkImageManager> &vkImageManager);
 #endif
 
-#if defined (RS_ENABLE_GL) && defined (RS_ENABLE_EGLIMAGE)
-    static void InitInstance(const std::shared_ptr<RSEglImageManager>& eglImageManager);
+#if defined(RS_ENABLE_GL) && defined(RS_ENABLE_EGLIMAGE)
+  static void
+  InitInstance(const std::shared_ptr<RSEglImageManager> &eglImageManager);
 #endif
 
-    static RSPointerRenderManager& GetInstance();
-    static int64_t GetCurrentTime();
-    void ProcessColorPicker(std::shared_ptr<RSProcessor> processor, std::shared_ptr<Drawing::GPUContext> gpuContext);
-    void SetPointerColorInversionConfig(float darkBuffer, float brightBuffer, int64_t interval, int32_t rangeSize);
-    void SetPointerColorInversionEnabled(bool enable);
-    void RegisterPointerLuminanceChangeCallback(pid_t pid, sptr<RSIPointerLuminanceChangeCallback> callback);
-    void UnRegisterPointerLuminanceChangeCallback(pid_t pid);
-    void SetCacheImgForPointer(std::shared_ptr<Drawing::Image> cacheImgForPointer)
-    {
-        cacheImgForPointer_ = cacheImgForPointer;
-    }
-
-private:
-    void ExecutePointerLuminanceChangeCallback(int32_t brightness);
-    void CallPointerLuminanceChange(int32_t brightness);
-    bool CheckColorPickerEnabled();
-    void CalculateColorRange(RectI& pRect);
-    bool CalculateTargetLayer(std::shared_ptr<RSProcessor> processor);
-    void RunColorPickerTask();
-    std::shared_ptr<Drawing::Image> GetIntersectImageByLayer(const BufferDrawParam& param);
-    bool GetIntersectImageBySubset(std::shared_ptr<Drawing::GPUContext> gpuContext);
-#if defined (RS_ENABLE_VK)
-    std::shared_ptr<Drawing::Image> GetIntersectImageFromVK(Drawing::RectI& imgCutRect,
-    std::shared_ptr<Drawing::GPUContext>& context, const BufferDrawParam& param);
-#endif
-#if defined (RS_ENABLE_GL) && defined (RS_ENABLE_EGLIMAGE)
-    std::shared_ptr<Drawing::Image> GetIntersectImageFromGL(Drawing::RectI& imgCutRect,
-    std::shared_ptr<Drawing::GPUContext>& context, const BufferDrawParam& param);
-#endif
-    std::shared_ptr<Drawing::Image> GetImageTexture(std::shared_ptr<Drawing::Image>& image);
-    void GetRectAndTargetLayer(std::vector<LayerInfoPtr>& layers, RectI& pRect, int displayNodeIndex);
-    void RunColorPickerTaskBackground(const BufferDrawParam& param);
-    int16_t CalcAverageLuminance(std::shared_ptr<Drawing::Image> image);
+  static RSPointerRenderManager &GetInstance();
+  static int64_t GetCurrentTime();
+  void ProcessColorPicker(std::shared_ptr<RSProcessor> processor,
+                          std::shared_ptr<Drawing::GPUContext> gpuContext);
+  void SetPointerColorInversionConfig(float darkBuffer, float brightBuffer,
+                                      int64_t interval, int32_t rangeSize);
+  void SetPointerColorInversionEnabled(bool enable);
+  void RegisterPointerLuminanceChangeCallback(
+      pid_t pid, sptr<RSIPointerLuminanceChangeCallback> callback);
+  void UnRegisterPointerLuminanceChangeCallback(pid_t pid);
+  void
+  SetCacheImgForPointer(std::shared_ptr<Drawing::Image> cacheImgForPointer) {
+    cacheImgForPointer_ = cacheImgForPointer;
+  }
 
 private:
-    RectI rect_;
-    LayerInfoPtr target_;
-#if defined (RS_ENABLE_VK)
-    std::shared_ptr<RSVkImageManager> vkImageManager_ = nullptr;
+  void ExecutePointerLuminanceChangeCallback(int32_t brightness);
+  void CallPointerLuminanceChange(int32_t brightness);
+  bool CheckColorPickerEnabled();
+  void CalculateColorRange(RectI &pRect);
+  bool CalculateTargetLayer(std::shared_ptr<RSProcessor> processor);
+  void RunColorPickerTask();
+  std::shared_ptr<Drawing::Image>
+  GetIntersectImageByLayer(const BufferDrawParam &param);
+  bool
+  GetIntersectImageBySubset(std::shared_ptr<Drawing::GPUContext> gpuContext);
+#if defined(RS_ENABLE_VK)
+  std::shared_ptr<Drawing::Image>
+  GetIntersectImageFromVK(Drawing::RectI &imgCutRect,
+                          std::shared_ptr<Drawing::GPUContext> &context,
+                          const BufferDrawParam &param);
 #endif
-#if defined (RS_ENABLE_GL) && defined (RS_ENABLE_EGLIMAGE)
-    std::shared_ptr<RSEglImageManager> eglImageManager_ = nullptr;
+#if defined(RS_ENABLE_GL) && defined(RS_ENABLE_EGLIMAGE)
+  std::shared_ptr<Drawing::Image>
+  GetIntersectImageFromGL(Drawing::RectI &imgCutRect,
+                          std::shared_ptr<Drawing::GPUContext> &context,
+                          const BufferDrawParam &param);
 #endif
-    int16_t luminance_ = 0;
-    bool forceCPU_ = false;
-    std::shared_ptr<Drawing::Image> image_ = nullptr;
-    Drawing::BackendTexture backendTexture_;
-    Drawing::BackendTexture backendTexturePre_;
-    Drawing::BitmapFormat bitmapFormat_;
-    std::atomic<bool> taskDoing_ = false;
-    bool isEnableCursorInversion_ = false;
-    std::shared_ptr<Drawing::Image> cacheImgForPointer_ = nullptr;
-    std::mutex mtx_;
-    std::mutex cursorInvertMutex_;
-    std::map<pid_t, sptr<RSIPointerLuminanceChangeCallback>> colorChangeListeners_;
-    enum class CursorBrightness {
-        NONE,
-        BRIGHT,
-        DARK
-    };
-    CursorBrightness brightnessMode_ = CursorBrightness::NONE;
-    int64_t lastColorPickerTime_ = 0;
-    int64_t colorSamplingInterval_ = 50;
-    int32_t rangeSize_ = 0;
-    float darkBuffer_ = 0.58f;
-    float brightBuffer_ = 0.40f;
+  std::shared_ptr<Drawing::Image>
+  GetImageTexture(std::shared_ptr<Drawing::Image> &image);
+  void GetRectAndTargetLayer(std::vector<LayerInfoPtr> &layers, RectI &pRect,
+                             int displayNodeIndex);
+  void RunColorPickerTaskBackground(const BufferDrawParam &param);
+  int16_t CalcAverageLuminance(std::shared_ptr<Drawing::Image> image);
+
+private:
+  RectI rect_;
+  LayerInfoPtr target_;
+#if defined(RS_ENABLE_VK)
+  std::shared_ptr<RSVkImageManager> vkImageManager_ = nullptr;
+#endif
+#if defined(RS_ENABLE_GL) && defined(RS_ENABLE_EGLIMAGE)
+  std::shared_ptr<RSEglImageManager> eglImageManager_ = nullptr;
+#endif
+  int16_t luminance_ = 0;
+  bool forceCPU_ = false;
+  std::shared_ptr<Drawing::Image> image_ = nullptr;
+  Drawing::BackendTexture backendTexture_;
+  Drawing::BackendTexture backendTexturePre_;
+  Drawing::BitmapFormat bitmapFormat_;
+  std::atomic<bool> taskDoing_ = false;
+  bool isEnableCursorInversion_ = false;
+  std::shared_ptr<Drawing::Image> cacheImgForPointer_ = nullptr;
+  std::mutex mtx_;
+  std::mutex cursorInvertMutex_;
+  std::map<pid_t, sptr<RSIPointerLuminanceChangeCallback>>
+      colorChangeListeners_;
+  enum class CursorBrightness { NONE, BRIGHT, DARK };
+  CursorBrightness brightnessMode_ = CursorBrightness::NONE;
+  int64_t lastColorPickerTime_ = 0;
+  int64_t colorSamplingInterval_ = 50;
+  int32_t rangeSize_ = 0;
+  float darkBuffer_ = 0.58f;
+  float brightBuffer_ = 0.40f;
 };
-}
+} // namespace OHOS::Rosen
 #endif // RS_POINTER_RENDER_MANAGER_H

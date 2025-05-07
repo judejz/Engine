@@ -22,103 +22,110 @@
 
 namespace OHOS::Ace {
 
-std::unique_ptr<RelativeContainerModel> RelativeContainerModel::instance_ = nullptr;
+std::unique_ptr<RelativeContainerModel> RelativeContainerModel::instance_ =
+    nullptr;
 std::mutex RelativeContainerModel::mutex_;
 constexpr int32_t LOCALIZED_BARRIER_DIRECTION_START = 4;
 
-RelativeContainerModel* RelativeContainerModel::GetInstance()
-{
+RelativeContainerModel *RelativeContainerModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::RelativeContainerModelNG());
+      instance_.reset(new NG::RelativeContainerModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::RelativeContainerModelNG());
-            } else {
-                instance_.reset(new Framework::RelativeContainerModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::RelativeContainerModelNG());
+      } else {
+        instance_.reset(new Framework::RelativeContainerModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::NG {
-void RelativeContainerModelNG::Create()
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    int32_t nodeId = stack->ClaimNodeId();
-    auto frameNode = FrameNode::GetOrCreateFrameNode(V2::RELATIVE_CONTAINER_ETS_TAG, nodeId,
-        []() { return AceType::MakeRefPtr<OHOS::Ace::NG::RelativeContainerPattern>(); });
-    ViewStackProcessor::GetInstance()->Push(frameNode);
+void RelativeContainerModelNG::Create() {
+  auto *stack = ViewStackProcessor::GetInstance();
+  int32_t nodeId = stack->ClaimNodeId();
+  auto frameNode = FrameNode::GetOrCreateFrameNode(
+      V2::RELATIVE_CONTAINER_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<OHOS::Ace::NG::RelativeContainerPattern>();
+      });
+  ViewStackProcessor::GetInstance()->Push(frameNode);
 }
 
-void RelativeContainerModelNG::SetBarrier(const std::vector<BarrierInfo>& barrierInfo)
-{
-    if (!ViewStackProcessor::GetInstance()->IsCurrentVisualStateProcess()) {
-        return;
-    }
-    ACE_UPDATE_LAYOUT_PROPERTY(RelativeContainerLayoutProperty, Barrier, barrierInfo);
+void RelativeContainerModelNG::SetBarrier(
+    const std::vector<BarrierInfo> &barrierInfo) {
+  if (!ViewStackProcessor::GetInstance()->IsCurrentVisualStateProcess()) {
+    return;
+  }
+  ACE_UPDATE_LAYOUT_PROPERTY(RelativeContainerLayoutProperty, Barrier,
+                             barrierInfo);
 }
 
-void RelativeContainerModelNG::SetGuideline(const std::vector<GuidelineInfo>& guidelineInfo)
-{
-    if (!ViewStackProcessor::GetInstance()->IsCurrentVisualStateProcess()) {
-        return;
-    }
-    ACE_UPDATE_LAYOUT_PROPERTY(RelativeContainerLayoutProperty, Guideline, guidelineInfo);
+void RelativeContainerModelNG::SetGuideline(
+    const std::vector<GuidelineInfo> &guidelineInfo) {
+  if (!ViewStackProcessor::GetInstance()->IsCurrentVisualStateProcess()) {
+    return;
+  }
+  ACE_UPDATE_LAYOUT_PROPERTY(RelativeContainerLayoutProperty, Guideline,
+                             guidelineInfo);
 }
 
-RefPtr<FrameNode> RelativeContainerModelNG::CreateFrameNode(int32_t nodeId)
-{
-    auto frameNode = FrameNode::GetOrCreateFrameNode(V2::RELATIVE_CONTAINER_ETS_TAG, nodeId,
-        []() { return AceType::MakeRefPtr<OHOS::Ace::NG::RelativeContainerPattern>(); });
-    CHECK_NULL_RETURN(frameNode, frameNode);
-    return frameNode;
+RefPtr<FrameNode> RelativeContainerModelNG::CreateFrameNode(int32_t nodeId) {
+  auto frameNode = FrameNode::GetOrCreateFrameNode(
+      V2::RELATIVE_CONTAINER_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<OHOS::Ace::NG::RelativeContainerPattern>();
+      });
+  CHECK_NULL_RETURN(frameNode, frameNode);
+  return frameNode;
 }
 
-void RelativeContainerModelNG::SetBarrier(FrameNode* frameNode, const std::vector<BarrierInfo>& barrierInfo)
-{
-    CHECK_NULL_VOID(frameNode);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(RelativeContainerLayoutProperty, Barrier, barrierInfo, frameNode);
+void RelativeContainerModelNG::SetBarrier(
+    FrameNode *frameNode, const std::vector<BarrierInfo> &barrierInfo) {
+  CHECK_NULL_VOID(frameNode);
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(RelativeContainerLayoutProperty, Barrier,
+                                  barrierInfo, frameNode);
 }
 
-void RelativeContainerModelNG::SetGuideline(FrameNode* frameNode, const std::vector<GuidelineInfo>& guidelineInfo)
-{
-    CHECK_NULL_VOID(frameNode);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(RelativeContainerLayoutProperty, Guideline, guidelineInfo, frameNode);
+void RelativeContainerModelNG::SetGuideline(
+    FrameNode *frameNode, const std::vector<GuidelineInfo> &guidelineInfo) {
+  CHECK_NULL_VOID(frameNode);
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(RelativeContainerLayoutProperty, Guideline,
+                                  guidelineInfo, frameNode);
 }
 
-std::vector<BarrierInfo> RelativeContainerModelNG::GetBarrier(FrameNode* frameNode)
-{
-    std::vector<BarrierInfo> value;
-    CHECK_NULL_RETURN(frameNode, value);
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(RelativeContainerLayoutProperty, Barrier, value, frameNode, value);
-    return value;
+std::vector<BarrierInfo>
+RelativeContainerModelNG::GetBarrier(FrameNode *frameNode) {
+  std::vector<BarrierInfo> value;
+  CHECK_NULL_RETURN(frameNode, value);
+  ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+      RelativeContainerLayoutProperty, Barrier, value, frameNode, value);
+  return value;
 }
 
-std::vector<GuidelineInfo> RelativeContainerModelNG::GetGuideline(FrameNode* frameNode)
-{
-    std::vector<GuidelineInfo> value;
-    CHECK_NULL_RETURN(frameNode, value);
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
-        RelativeContainerLayoutProperty, Guideline, value, frameNode, value);
-    return value;
+std::vector<GuidelineInfo>
+RelativeContainerModelNG::GetGuideline(FrameNode *frameNode) {
+  std::vector<GuidelineInfo> value;
+  CHECK_NULL_RETURN(frameNode, value);
+  ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+      RelativeContainerLayoutProperty, Guideline, value, frameNode, value);
+  return value;
 }
 
-void RelativeContainerModelNG::ResetGuideline(FrameNode* frameNode)
-{
-    CHECK_NULL_VOID(frameNode);
-    ACE_RESET_NODE_LAYOUT_PROPERTY(RelativeContainerLayoutProperty, Guideline, frameNode);
+void RelativeContainerModelNG::ResetGuideline(FrameNode *frameNode) {
+  CHECK_NULL_VOID(frameNode);
+  ACE_RESET_NODE_LAYOUT_PROPERTY(RelativeContainerLayoutProperty, Guideline,
+                                 frameNode);
 }
 
-void RelativeContainerModelNG::ResetBarrier(FrameNode* frameNode)
-{
-    CHECK_NULL_VOID(frameNode);
-    ACE_RESET_NODE_LAYOUT_PROPERTY(RelativeContainerLayoutProperty, Barrier, frameNode);
+void RelativeContainerModelNG::ResetBarrier(FrameNode *frameNode) {
+  CHECK_NULL_VOID(frameNode);
+  ACE_RESET_NODE_LAYOUT_PROPERTY(RelativeContainerLayoutProperty, Barrier,
+                                 frameNode);
 }
 } // namespace OHOS::Ace::NG

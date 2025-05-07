@@ -20,27 +20,25 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> StepperItemElement::CreateRenderNode()
-{
-    return SoleChildElement::CreateRenderNode();
+RefPtr<RenderNode> StepperItemElement::CreateRenderNode() {
+  return SoleChildElement::CreateRenderNode();
 }
 
-void StepperItemElement::Update()
-{
-    auto item = AceType::DynamicCast<StepperItemComponent>(component_);
-    if (item) {
-        SoleChildElement::Update();
-        SetElementId(item->GetElementId());
-    }
+void StepperItemElement::Update() {
+  auto item = AceType::DynamicCast<StepperItemComponent>(component_);
+  if (item) {
+    SoleChildElement::Update();
+    SetElementId(item->GetElementId());
+  }
 }
 
-void StepperItemElement::PerformBuild()
-{
-    RefPtr<StepperItemComponent> component = AceType::DynamicCast<StepperItemComponent>(component_);
-    if (component) {
-        const auto& child = children_.empty() ? nullptr : children_.front();
-        UpdateChild(child, component->GetChild());
-    }
+void StepperItemElement::PerformBuild() {
+  RefPtr<StepperItemComponent> component =
+      AceType::DynamicCast<StepperItemComponent>(component_);
+  if (component) {
+    const auto &child = children_.empty() ? nullptr : children_.front();
+    UpdateChild(child, component->GetChild());
+  }
 }
 
 } // namespace OHOS::Ace

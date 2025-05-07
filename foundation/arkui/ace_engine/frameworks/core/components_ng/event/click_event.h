@@ -29,160 +29,137 @@ namespace OHOS::Ace::NG {
 class GestureEventHub;
 
 class ClickEvent : public AceType {
-    DECLARE_ACE_TYPE(ClickEvent, AceType)
+  DECLARE_ACE_TYPE(ClickEvent, AceType)
 public:
-    explicit ClickEvent(GestureEventFunc&& callback) : callback_(std::move(callback)) {}
-    ~ClickEvent() override = default;
+  explicit ClickEvent(GestureEventFunc &&callback)
+      : callback_(std::move(callback)) {}
+  ~ClickEvent() override = default;
 
-    const GestureEventFunc& GetGestureEventFunc() const
-    {
-        return callback_;
-    }
+  const GestureEventFunc &GetGestureEventFunc() const { return callback_; }
 
-    void operator()(GestureEvent& info) const
-    {
-        if (callback_) {
-            callback_(info);
-        }
+  void operator()(GestureEvent &info) const {
+    if (callback_) {
+      callback_(info);
     }
+  }
 
-    void SetSysJudge(const GestureJudgeFunc& sysJudge)
-    {
-        sysJudge_ = sysJudge;
-    }
+  void SetSysJudge(const GestureJudgeFunc &sysJudge) { sysJudge_ = sysJudge; }
 
-    bool HasSysGestureJudge() const
-    {
-        return sysJudge_.has_value();
-    }
+  bool HasSysGestureJudge() const { return sysJudge_.has_value(); }
 
-    std::optional<GestureJudgeFunc> GetSysJudge() const
-    {
-        if (sysJudge_.has_value()) {
-            return sysJudge_.value();
-        }
-        return nullptr;
+  std::optional<GestureJudgeFunc> GetSysJudge() const {
+    if (sysJudge_.has_value()) {
+      return sysJudge_.value();
     }
+    return nullptr;
+  }
 
 private:
-    GestureEventFunc callback_;
+  GestureEventFunc callback_;
 
-    std::optional<GestureJudgeFunc> sysJudge_ = nullptr;
+  std::optional<GestureJudgeFunc> sysJudge_ = nullptr;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ClickEvent);
+  ACE_DISALLOW_COPY_AND_MOVE(ClickEvent);
 };
 
 class ACE_EXPORT ClickEventActuator : public GestureEventActuator {
-    DECLARE_ACE_TYPE(ClickEventActuator, GestureEventActuator)
+  DECLARE_ACE_TYPE(ClickEventActuator, GestureEventActuator)
 public:
-    explicit ClickEventActuator(const WeakPtr<GestureEventHub>& gestureEventHub);
-    ~ClickEventActuator() override = default;
+  explicit ClickEventActuator(const WeakPtr<GestureEventHub> &gestureEventHub);
+  ~ClickEventActuator() override = default;
 
-    void SetUserCallback(GestureEventFunc&& callback)
-    {
-        userCallback_ = MakeRefPtr<ClickEvent>(std::move(callback));
+  void SetUserCallback(GestureEventFunc &&callback) {
+    userCallback_ = MakeRefPtr<ClickEvent>(std::move(callback));
+  }
+
+  void ClearUserCallback() {
+    // When the event param is undefined, it will clear the callback.
+    if (userCallback_) {
+      userCallback_.Reset();
     }
+  }
 
-    void ClearUserCallback()
-    {
-        // When the event param is undefined, it will clear the callback.
-        if (userCallback_) {
-            userCallback_.Reset();
-        }
+  bool IsUserClickable() const { return userCallback_ != nullptr; }
+
+  void AddClickEvent(const RefPtr<ClickEvent> &clickEvent) {
+    if (clickEvents_.empty()) {
+      clickEvents_.emplace_back(clickEvent);
+      return;
     }
-
-    bool IsUserClickable() const
-    {
-        return userCallback_ != nullptr;
+    if (std::find(clickEvents_.begin(), clickEvents_.end(), clickEvent) ==
+        clickEvents_.end()) {
+      clickEvents_.emplace_back(clickEvent);
     }
+  }
 
-    void AddClickEvent(const RefPtr<ClickEvent>& clickEvent)
-    {
-        if (clickEvents_.empty()) {
-            clickEvents_.emplace_back(clickEvent);
-            return;
-        }
-        if (std::find(clickEvents_.begin(), clickEvents_.end(), clickEvent) == clickEvents_.end()) {
-            clickEvents_.emplace_back(clickEvent);
-        }
+  void RemoveClickEvent(const RefPtr<ClickEvent> &clickEvent) {
+    clickEvents_.remove(clickEvent);
+  }
+
+  bool IsClickEventsEmpty() const { return clickEvents_.empty(); }
+
+  void AddClickAfterEvent(const RefPtr<ClickEvent> &clickEvent) {
+    clickAfterEvents_ = std::move(clickEvent);
+  }
+
+  void ClearClickAfterEvent() {
+    // When the event param is undefined, it will clear the callback.
+    if (clickAfterEvents_) {
+      clickAfterEvents_.Reset();
     }
+  }
 
-    void RemoveClickEvent(const RefPtr<ClickEvent>& clickEvent)
-    {
-        clickEvents_.remove(clickEvent);
+  void OnCollectTouchTarget(const OffsetF &coordinateOffset,
+                            const TouchRestrict &touchRestrict,
+                            const GetEventTargetImpl &getEventTargetImpl,
+                            TouchTestResult &result,
+                            ResponseLinkResult &responseLinkResult) override;
+
+  GestureEventFunc GetClickEvent();
+  std::optional<GestureJudgeFunc> GetSysJudgeFunc() const;
+
+  const RefPtr<ClickRecognizer> &GetClickRecognizer() {
+    if (!clickRecognizer_) {
+      clickRecognizer_ = MakeRefPtr<ClickRecognizer>();
     }
+    return clickRecognizer_;
+  }
 
-    bool IsClickEventsEmpty() const
-    {
-        return clickEvents_.empty();
+  void SetJSFrameNodeCallback(GestureEventFunc &&callback) {
+    if (jsFrameNodeCallback_) {
+      jsFrameNodeCallback_.Reset();
     }
-
-    void AddClickAfterEvent(const RefPtr<ClickEvent>& clickEvent)
-    {
-        clickAfterEvents_ = std::move(clickEvent);
+    jsFrameNodeCallback_ = MakeRefPtr<ClickEvent>(std::move(callback));
+    if (!clickRecognizer_) {
+      clickRecognizer_ = MakeRefPtr<ClickRecognizer>();
     }
+  }
 
-    void ClearClickAfterEvent()
-    {
-        // When the event param is undefined, it will clear the callback.
-        if (clickAfterEvents_) {
-            clickAfterEvents_.Reset();
-        }
+  void ClearJSFrameNodeCallback() {
+    // When the event param is undefined, it will clear the callback.
+    if (jsFrameNodeCallback_) {
+      jsFrameNodeCallback_.Reset();
     }
+  }
 
-    void OnCollectTouchTarget(const OffsetF& coordinateOffset, const TouchRestrict& touchRestrict,
-        const GetEventTargetImpl& getEventTargetImpl, TouchTestResult& result,
-        ResponseLinkResult& responseLinkResult) override;
-
-    GestureEventFunc GetClickEvent();
-    std::optional<GestureJudgeFunc> GetSysJudgeFunc() const;
-
-    const RefPtr<ClickRecognizer>& GetClickRecognizer()
-    {
-        if (!clickRecognizer_) {
-            clickRecognizer_ = MakeRefPtr<ClickRecognizer>();
-        }
-        return clickRecognizer_;
+  void CopyClickEvent(const RefPtr<ClickEventActuator> &clickEventActuator) {
+    clickEvents_ = clickEventActuator->clickEvents_;
+    userCallback_ = clickEventActuator->userCallback_;
+    jsFrameNodeCallback_ = clickEventActuator->jsFrameNodeCallback_;
+    if (clickEventActuator->clickRecognizer_) {
+      clickRecognizer_ = MakeRefPtr<ClickRecognizer>();
     }
+  }
 
-    void SetJSFrameNodeCallback(GestureEventFunc&& callback)
-    {
-        if (jsFrameNodeCallback_) {
-            jsFrameNodeCallback_.Reset();
-        }
-        jsFrameNodeCallback_ = MakeRefPtr<ClickEvent>(std::move(callback));
-        if (!clickRecognizer_) {
-            clickRecognizer_ = MakeRefPtr<ClickRecognizer>();
-        }
-    }
-
-    void ClearJSFrameNodeCallback()
-    {
-        // When the event param is undefined, it will clear the callback.
-        if (jsFrameNodeCallback_) {
-            jsFrameNodeCallback_.Reset();
-        }
-    }
-
-    void CopyClickEvent(const RefPtr<ClickEventActuator>& clickEventActuator)
-    {
-        clickEvents_ = clickEventActuator->clickEvents_;
-        userCallback_ = clickEventActuator->userCallback_;
-        jsFrameNodeCallback_ = clickEventActuator->jsFrameNodeCallback_;
-        if (clickEventActuator->clickRecognizer_) {
-            clickRecognizer_ = MakeRefPtr<ClickRecognizer>();
-        }
-    }
-    
 private:
-    WeakPtr<GestureEventHub> gestureEventHub_;
-    std::list<RefPtr<ClickEvent>> clickEvents_;
-    RefPtr<ClickEvent> clickAfterEvents_;
-    RefPtr<ClickEvent> userCallback_;
-    RefPtr<ClickEvent> jsFrameNodeCallback_;
-    RefPtr<ClickRecognizer> clickRecognizer_;
+  WeakPtr<GestureEventHub> gestureEventHub_;
+  std::list<RefPtr<ClickEvent>> clickEvents_;
+  RefPtr<ClickEvent> clickAfterEvents_;
+  RefPtr<ClickEvent> userCallback_;
+  RefPtr<ClickEvent> jsFrameNodeCallback_;
+  RefPtr<ClickRecognizer> clickRecognizer_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ClickEventActuator);
+  ACE_DISALLOW_COPY_AND_MOVE(ClickEventActuator);
 };
 
 } // namespace OHOS::Ace::NG

@@ -27,173 +27,169 @@ namespace OHOS::Ace {
 std::unique_ptr<GridItemModel> GridItemModel::instance_ = nullptr;
 std::mutex GridItemModel::mutex_;
 
-GridItemModel* GridItemModel::GetInstance()
-{
+GridItemModel *GridItemModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::GridItemModelNG());
+      instance_.reset(new NG::GridItemModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::GridItemModelNG());
-            } else {
-                instance_.reset(new Framework::GridItemModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::GridItemModelNG());
+      } else {
+        instance_.reset(new Framework::GridItemModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::NG {
 
-void GridItemModelNG::Create(GridItemStyle gridItemStyle)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::GRID_ITEM_ETS_TAG, nodeId);
-    auto frameNode = ScrollableItemPool::GetInstance().Allocate(V2::GRID_ITEM_ETS_TAG, nodeId,
-        [itemStyle = gridItemStyle]() { return AceType::MakeRefPtr<GridItemPattern>(nullptr, itemStyle); });
-    stack->Push(frameNode);
+void GridItemModelNG::Create(GridItemStyle gridItemStyle) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::GRID_ITEM_ETS_TAG, nodeId);
+  auto frameNode = ScrollableItemPool::GetInstance().Allocate(
+      V2::GRID_ITEM_ETS_TAG, nodeId, [itemStyle = gridItemStyle]() {
+        return AceType::MakeRefPtr<GridItemPattern>(nullptr, itemStyle);
+      });
+  stack->Push(frameNode);
 }
 
-void GridItemModelNG::Create(std::function<void(int32_t)>&& deepRenderFunc, bool isLazy, GridItemStyle gridItemStyle)
-{
-    if (!isLazy) {
-        Create(gridItemStyle);
-        return;
-    }
+void GridItemModelNG::Create(std::function<void(int32_t)> &&deepRenderFunc,
+                             bool isLazy, GridItemStyle gridItemStyle) {
+  if (!isLazy) {
+    Create(gridItemStyle);
+    return;
+  }
 
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    auto deepRender = [nodeId, deepRenderFunc = std::move(deepRenderFunc)]() -> RefPtr<UINode> {
-        CHECK_NULL_RETURN(deepRenderFunc, nullptr);
-        ScopedViewStackProcessor scopedViewStackProcessor;
-        deepRenderFunc(nodeId);
-        return ViewStackProcessor::GetInstance()->Finish();
-    };
-    auto frameNode = FrameNode::GetOrCreateFrameNode(V2::GRID_ITEM_ETS_TAG, nodeId,
-        [shallowBuilder = AceType::MakeRefPtr<ShallowBuilder>(std::move(deepRender)), itemStyle = gridItemStyle]() {
-            return AceType::MakeRefPtr<GridItemPattern>(shallowBuilder, itemStyle);
-        });
-    stack->Push(frameNode);
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  auto deepRender =
+      [nodeId, deepRenderFunc = std::move(deepRenderFunc)]() -> RefPtr<UINode> {
+    CHECK_NULL_RETURN(deepRenderFunc, nullptr);
+    ScopedViewStackProcessor scopedViewStackProcessor;
+    deepRenderFunc(nodeId);
+    return ViewStackProcessor::GetInstance()->Finish();
+  };
+  auto frameNode = FrameNode::GetOrCreateFrameNode(
+      V2::GRID_ITEM_ETS_TAG, nodeId,
+      [shallowBuilder =
+           AceType::MakeRefPtr<ShallowBuilder>(std::move(deepRender)),
+       itemStyle = gridItemStyle]() {
+        return AceType::MakeRefPtr<GridItemPattern>(shallowBuilder, itemStyle);
+      });
+  stack->Push(frameNode);
 }
 
-RefPtr<FrameNode> GridItemModelNG::CreateFrameNode(int32_t nodeId)
-{
-    auto frameNode = ScrollableItemPool::GetInstance().Allocate(V2::GRID_ITEM_ETS_TAG, nodeId,
-        [itemStyle = GridItemStyle::NONE]() { return AceType::MakeRefPtr<GridItemPattern>(nullptr, itemStyle); });
+RefPtr<FrameNode> GridItemModelNG::CreateFrameNode(int32_t nodeId) {
+  auto frameNode = ScrollableItemPool::GetInstance().Allocate(
+      V2::GRID_ITEM_ETS_TAG, nodeId, [itemStyle = GridItemStyle::NONE]() {
+        return AceType::MakeRefPtr<GridItemPattern>(nullptr, itemStyle);
+      });
 
-    return frameNode;
+  return frameNode;
 }
 
-void GridItemModelNG::SetRowStart(int32_t value)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(GridItemLayoutProperty, RowStart, value);
+void GridItemModelNG::SetRowStart(int32_t value) {
+  ACE_UPDATE_LAYOUT_PROPERTY(GridItemLayoutProperty, RowStart, value);
 }
 
-void GridItemModelNG::SetRowEnd(int32_t value)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(GridItemLayoutProperty, RowEnd, value);
+void GridItemModelNG::SetRowEnd(int32_t value) {
+  ACE_UPDATE_LAYOUT_PROPERTY(GridItemLayoutProperty, RowEnd, value);
 }
 
-void GridItemModelNG::SetColumnStart(int32_t value)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(GridItemLayoutProperty, ColumnStart, value);
+void GridItemModelNG::SetColumnStart(int32_t value) {
+  ACE_UPDATE_LAYOUT_PROPERTY(GridItemLayoutProperty, ColumnStart, value);
 }
 
-void GridItemModelNG::SetColumnEnd(int32_t value)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(GridItemLayoutProperty, ColumnEnd, value);
+void GridItemModelNG::SetColumnEnd(int32_t value) {
+  ACE_UPDATE_LAYOUT_PROPERTY(GridItemLayoutProperty, ColumnEnd, value);
 }
 
-void GridItemModelNG::SetForceRebuild(bool value)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<GridItemPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->SetForceRebuild(value);
+void GridItemModelNG::SetForceRebuild(bool value) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<GridItemPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->SetForceRebuild(value);
 }
 
-void GridItemModelNG::SetSelectable(bool value)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<GridItemPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->SetSelectable(value);
+void GridItemModelNG::SetSelectable(bool value) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<GridItemPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->SetSelectable(value);
 }
 
-void GridItemModelNG::SetSelected(bool selected)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<GridItemPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->SetSelected(selected);
-    auto eventHub = frameNode->GetEventHub<GridItemEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetCurrentUIState(UI_STATE_SELECTED, selected);
+void GridItemModelNG::SetSelected(bool selected) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<GridItemPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->SetSelected(selected);
+  auto eventHub = frameNode->GetEventHub<GridItemEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetCurrentUIState(UI_STATE_SELECTED, selected);
 }
 
-void GridItemModelNG::SetSelectChangeEvent(std::function<void(bool)>&& changeEvent)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<GridItemEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetSelectChangeEvent(std::move(changeEvent));
+void GridItemModelNG::SetSelectChangeEvent(
+    std::function<void(bool)> &&changeEvent) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<GridItemEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetSelectChangeEvent(std::move(changeEvent));
 }
 
-void GridItemModelNG::SetOnSelect(SelectFunc&& onSelect)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<GridItemEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetOnSelect(std::move(onSelect));
+void GridItemModelNG::SetOnSelect(SelectFunc &&onSelect) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<GridItemEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetOnSelect(std::move(onSelect));
 }
 
-void GridItemModelNG::SetSelectable(FrameNode* frameNode, bool selectable)
-{
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<GridItemPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->SetSelectable(selectable);
+void GridItemModelNG::SetSelectable(FrameNode *frameNode, bool selectable) {
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<GridItemPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->SetSelectable(selectable);
 }
 
-void GridItemModelNG::SetSelected(FrameNode* frameNode, bool selected)
-{
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<GridItemPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->SetSelected(selected);
-    auto eventHub = frameNode->GetEventHub<GridItemEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetCurrentUIState(UI_STATE_SELECTED, selected);
+void GridItemModelNG::SetSelected(FrameNode *frameNode, bool selected) {
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<GridItemPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->SetSelected(selected);
+  auto eventHub = frameNode->GetEventHub<GridItemEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetCurrentUIState(UI_STATE_SELECTED, selected);
 }
 
-void GridItemModelNG::SetRowStart(FrameNode* frameNode, int32_t rowStart)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridItemLayoutProperty, RowStart, rowStart, frameNode);
+void GridItemModelNG::SetRowStart(FrameNode *frameNode, int32_t rowStart) {
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridItemLayoutProperty, RowStart, rowStart,
+                                  frameNode);
 }
 
-void GridItemModelNG::SetRowEnd(FrameNode* frameNode, int32_t rowEnd)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridItemLayoutProperty, RowEnd, rowEnd, frameNode);
+void GridItemModelNG::SetRowEnd(FrameNode *frameNode, int32_t rowEnd) {
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridItemLayoutProperty, RowEnd, rowEnd,
+                                  frameNode);
 }
 
-void GridItemModelNG::SetColumnStart(FrameNode* frameNode, int32_t columnStart)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridItemLayoutProperty, ColumnStart, columnStart, frameNode);
+void GridItemModelNG::SetColumnStart(FrameNode *frameNode,
+                                     int32_t columnStart) {
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridItemLayoutProperty, ColumnStart,
+                                  columnStart, frameNode);
 }
 
-void GridItemModelNG::SetColumnEnd(FrameNode* frameNode, int32_t columnEnd)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridItemLayoutProperty, ColumnEnd, columnEnd, frameNode);
+void GridItemModelNG::SetColumnEnd(FrameNode *frameNode, int32_t columnEnd) {
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridItemLayoutProperty, ColumnEnd, columnEnd,
+                                  frameNode);
 }
 } // namespace OHOS::Ace::NG

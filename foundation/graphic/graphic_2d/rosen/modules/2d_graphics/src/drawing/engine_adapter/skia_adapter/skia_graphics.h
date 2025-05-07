@@ -25,14 +25,14 @@ namespace Rosen {
 namespace Drawing {
 class DRAWING_API SkiaGraphics {
 public:
-    static size_t GetFontCacheUsed();
-    static int GetFontCacheCountUsed();
-    static void DumpMemoryStatistics(SkTraceMemoryDump* dump);
-    static size_t GetResourceCacheTotalByteLimit();
-    static size_t GetFontCacheLimit();
-    static void PurgeResourceCache();
+  static size_t GetFontCacheUsed();
+  static int GetFontCacheCountUsed();
+  static void DumpMemoryStatistics(SkTraceMemoryDump *dump);
+  static size_t GetResourceCacheTotalByteLimit();
+  static size_t GetFontCacheLimit();
+  static void PurgeResourceCache();
 };
-}
-}
-}
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS
 #endif

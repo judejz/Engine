@@ -24,10 +24,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RsFilterSubThreadTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RsFilterSubThreadTest::SetUpTestCase() {}
@@ -41,12 +41,11 @@ void RsFilterSubThreadTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RsFilterSubThreadTest, PostTaskTest, TestSize.Level1)
-{
-    auto curThread = std::make_shared<RSFilterSubThread>(nullptr);
-    ASSERT_TRUE(curThread != nullptr);
-    curThread->PostTask([] {});
-    usleep(1000 * 1000); // 1000 * 1000us
+HWTEST_F(RsFilterSubThreadTest, PostTaskTest, TestSize.Level1) {
+  auto curThread = std::make_shared<RSFilterSubThread>(nullptr);
+  ASSERT_TRUE(curThread != nullptr);
+  curThread->PostTask([] {});
+  usleep(1000 * 1000); // 1000 * 1000us
 }
 
 /**
@@ -55,12 +54,11 @@ HWTEST_F(RsFilterSubThreadTest, PostTaskTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RsFilterSubThreadTest, PostSyncTaskTest, TestSize.Level1)
-{
-    auto curThread = std::make_shared<RSFilterSubThread>(nullptr);
-    ASSERT_TRUE(curThread != nullptr);
-    curThread->PostSyncTask([] {});
-    usleep(1000 * 1000); // 1000 * 1000us
+HWTEST_F(RsFilterSubThreadTest, PostSyncTaskTest, TestSize.Level1) {
+  auto curThread = std::make_shared<RSFilterSubThread>(nullptr);
+  ASSERT_TRUE(curThread != nullptr);
+  curThread->PostSyncTask([] {});
+  usleep(1000 * 1000); // 1000 * 1000us
 }
 
 /**
@@ -69,12 +67,11 @@ HWTEST_F(RsFilterSubThreadTest, PostSyncTaskTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RsFilterSubThreadTest, ResetGrContextTest, TestSize.Level1)
-{
-    auto curThread = std::make_shared<RSFilterSubThread>(nullptr);
-    ASSERT_TRUE(curThread != nullptr);
-    curThread->ResetGrContext();
-    usleep(1000 * 1000); // 1000 * 1000us
+HWTEST_F(RsFilterSubThreadTest, ResetGrContextTest, TestSize.Level1) {
+  auto curThread = std::make_shared<RSFilterSubThread>(nullptr);
+  ASSERT_TRUE(curThread != nullptr);
+  curThread->ResetGrContext();
+  usleep(1000 * 1000); // 1000 * 1000us
 }
 
 /**
@@ -83,11 +80,10 @@ HWTEST_F(RsFilterSubThreadTest, ResetGrContextTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RsFilterSubThreadTest, GetAppGpuMemoryInMBTest, TestSize.Level1)
-{
-    auto curThread = std::make_shared<RSFilterSubThread>(nullptr);
-    ASSERT_TRUE(curThread != nullptr);
-    curThread->GetAppGpuMemoryInMB();
-    usleep(1000 * 1000); // 1000 * 1000us
+HWTEST_F(RsFilterSubThreadTest, GetAppGpuMemoryInMBTest, TestSize.Level1) {
+  auto curThread = std::make_shared<RSFilterSubThread>(nullptr);
+  ASSERT_TRUE(curThread != nullptr);
+  curThread->GetAppGpuMemoryInMB();
+  usleep(1000 * 1000); // 1000 * 1000us
 }
 } // namespace OHOS::Rosen

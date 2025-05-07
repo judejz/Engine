@@ -18,125 +18,110 @@
 
 namespace OHOS {
 namespace Rosen {
-RSScreenHDRCapability::RSScreenHDRCapability(float maxLum, float minLum, float maxAverageLum,
-    const std::vector<ScreenHDRFormat>& formats) : maxLum_(maxLum), minLum_(minLum),
-    maxAverageLum_(maxAverageLum), hdrFormats_(formats)
-{
+RSScreenHDRCapability::RSScreenHDRCapability(
+    float maxLum, float minLum, float maxAverageLum,
+    const std::vector<ScreenHDRFormat> &formats)
+    : maxLum_(maxLum), minLum_(minLum), maxAverageLum_(maxAverageLum),
+      hdrFormats_(formats) {}
+
+float RSScreenHDRCapability::GetMaxLum() const { return maxLum_; }
+
+float RSScreenHDRCapability::GetMinLum() const { return minLum_; }
+
+float RSScreenHDRCapability::GetMaxAverageLum() const { return maxAverageLum_; }
+
+const std::vector<ScreenHDRFormat> &
+RSScreenHDRCapability::GetHdrFormats() const {
+  return hdrFormats_;
 }
 
-float RSScreenHDRCapability::GetMaxLum() const
-{
-    return maxLum_;
+void RSScreenHDRCapability::SetMaxLum(float maxLum) { maxLum_ = maxLum; }
+
+void RSScreenHDRCapability::SetMinLum(float minLum) { minLum_ = minLum; }
+
+void RSScreenHDRCapability::SetMaxAverageLum(float maxAverageLum) {
+  maxAverageLum_ = maxAverageLum;
 }
 
-float RSScreenHDRCapability::GetMinLum() const
-{
-    return minLum_;
+void RSScreenHDRCapability::SetHdrFormats(
+    const std::vector<ScreenHDRFormat> &formats) {
+  hdrFormats_ = formats;
 }
 
-float RSScreenHDRCapability::GetMaxAverageLum() const
-{
-    return maxAverageLum_;
+bool RSScreenHDRCapability::WriteVector(
+    const std::vector<ScreenHDRFormat> &formats, Parcel &parcel) const {
+  if (!parcel.WriteUint32(static_cast<uint32_t>(formats.size()))) {
+    return false;
+  }
+  for (ScreenHDRFormat format : formats) {
+    if (!parcel.WriteUint32(static_cast<uint32_t>(format))) {
+      return false;
+    }
+  }
+  return true;
 }
 
-const std::vector<ScreenHDRFormat>& RSScreenHDRCapability::GetHdrFormats() const
-{
-    return hdrFormats_;
+bool RSScreenHDRCapability::ReadVector(
+    std::vector<ScreenHDRFormat> &unmarFormats, Parcel &parcel) {
+  uint32_t size;
+  if (!parcel.ReadUint32(size)) {
+    return false;
+  }
+  size_t readableSize = parcel.GetReadableBytes() / sizeof(ScreenHDRFormat);
+  size_t len = static_cast<size_t>(size);
+  if (len > readableSize || len > unmarFormats.max_size()) {
+    RS_LOGE("RSScreenHDRCapability ReadVector Failed to read vector, "
+            "size:%{public}zu,"
+            " readableSize:%{public}zu",
+            len, readableSize);
+    return false;
+  }
+  for (uint32_t index = 0; index < size; index++) {
+    uint32_t format;
+    if (!parcel.ReadUint32(format)) {
+      return false;
+    }
+    unmarFormats.push_back(static_cast<ScreenHDRFormat>(format));
+  }
+  return true;
 }
 
-void RSScreenHDRCapability::SetMaxLum(float maxLum)
-{
-    maxLum_ = maxLum;
+bool RSScreenHDRCapability::Marshalling(Parcel &parcel) const {
+  if (!parcel.WriteFloat(maxLum_)) {
+    return false;
+  }
+  if (!parcel.WriteFloat(minLum_)) {
+    return false;
+  }
+  if (!parcel.WriteFloat(maxAverageLum_)) {
+    return false;
+  }
+  if (!WriteVector(hdrFormats_, parcel)) {
+    return false;
+  }
+  return true;
 }
 
-void RSScreenHDRCapability::SetMinLum(float minLum)
-{
-    minLum_ = minLum;
-}
-
-void RSScreenHDRCapability::SetMaxAverageLum(float maxAverageLum)
-{
-    maxAverageLum_ = maxAverageLum;
-}
-
-void RSScreenHDRCapability::SetHdrFormats(const std::vector<ScreenHDRFormat>& formats)
-{
-    hdrFormats_ = formats;
-}
-
-bool RSScreenHDRCapability::WriteVector(const std::vector<ScreenHDRFormat>& formats, Parcel &parcel) const
-{
-    if (!parcel.WriteUint32(static_cast<uint32_t>(formats.size()))) {
-        return false;
-    }
-    for (ScreenHDRFormat format : formats) {
-        if (!parcel.WriteUint32(static_cast<uint32_t>(format))) {
-            return false;
-        }
-    }
-    return true;
-}
-
-bool RSScreenHDRCapability::ReadVector(std::vector<ScreenHDRFormat>& unmarFormats, Parcel &parcel)
-{
-    uint32_t size;
-    if (!parcel.ReadUint32(size)) {
-        return false;
-    }
-    size_t readableSize = parcel.GetReadableBytes() / sizeof(ScreenHDRFormat);
-    size_t len = static_cast<size_t>(size);
-    if (len > readableSize || len > unmarFormats.max_size()) {
-        RS_LOGE("RSScreenHDRCapability ReadVector Failed to read vector, size:%{public}zu,"
-            " readableSize:%{public}zu", len, readableSize);
-        return false;
-    }
-    for (uint32_t index = 0; index < size; index++) {
-        uint32_t format;
-        if (!parcel.ReadUint32(format)) {
-            return false;
-        }
-        unmarFormats.push_back(static_cast<ScreenHDRFormat>(format));
-    }
-    return true;
-}
-
-bool RSScreenHDRCapability::Marshalling(Parcel &parcel) const
-{
-    if (!parcel.WriteFloat(maxLum_)) {
-        return false;
-    }
-    if (!parcel.WriteFloat(minLum_)) {
-        return false;
-    }
-    if (!parcel.WriteFloat(maxAverageLum_)) {
-        return false;
-    }
-    if (!WriteVector(hdrFormats_, parcel)) {
-        return false;
-    }
-    return true;
-}
-
-RSScreenHDRCapability* RSScreenHDRCapability::Unmarshalling(Parcel &parcel)
-{
-    float maxLum;
-    float minLum;
-    float maxAverageLum;
-    std::vector<ScreenHDRFormat> formats;
-    if (!parcel.ReadFloat(maxLum)) {
-        return nullptr;
-    }
-    if (!parcel.ReadFloat(minLum)) {
-        return nullptr;
-    }
-    if (!parcel.ReadFloat(maxAverageLum)) {
-        return nullptr;
-    }
-    if (!ReadVector(formats, parcel)) {
-        return nullptr;
-    }
-    RSScreenHDRCapability* screenHdrCapability = new RSScreenHDRCapability(maxLum, minLum, maxAverageLum, formats);
-    return screenHdrCapability;
+RSScreenHDRCapability *RSScreenHDRCapability::Unmarshalling(Parcel &parcel) {
+  float maxLum;
+  float minLum;
+  float maxAverageLum;
+  std::vector<ScreenHDRFormat> formats;
+  if (!parcel.ReadFloat(maxLum)) {
+    return nullptr;
+  }
+  if (!parcel.ReadFloat(minLum)) {
+    return nullptr;
+  }
+  if (!parcel.ReadFloat(maxAverageLum)) {
+    return nullptr;
+  }
+  if (!ReadVector(formats, parcel)) {
+    return nullptr;
+  }
+  RSScreenHDRCapability *screenHdrCapability =
+      new RSScreenHDRCapability(maxLum, minLum, maxAverageLum, formats);
+  return screenHdrCapability;
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -20,13 +20,13 @@ namespace OHOS {
 namespace Rosen {
 class DrawingMultithread : public BenchMark {
 public:
-    DrawingMultithread() {}
-    ~DrawingMultithread() {}
-    virtual void Start() override;
-    virtual void Stop() override;
-    virtual void Test(Drawing::Canvas* canvas, int width, int height) override;
-    virtual void Output() override;
+  DrawingMultithread() {}
+  ~DrawingMultithread() {}
+  virtual void Start() override;
+  virtual void Stop() override;
+  virtual void Test(Drawing::Canvas *canvas, int width, int height) override;
+  virtual void Output() override;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

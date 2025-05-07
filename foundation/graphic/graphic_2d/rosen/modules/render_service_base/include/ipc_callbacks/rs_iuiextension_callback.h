@@ -24,12 +24,13 @@ namespace OHOS {
 namespace Rosen {
 class RSIUIExtensionCallback : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.uiextensioncallback");
-    RSIUIExtensionCallback() = default;
-    virtual ~RSIUIExtensionCallback() noexcept = default;
-    virtual void OnUIExtension(std::shared_ptr<RSUIExtensionData> data, uint64_t userId) = 0;
+  DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.uiextensioncallback");
+  RSIUIExtensionCallback() = default;
+  virtual ~RSIUIExtensionCallback() noexcept = default;
+  virtual void OnUIExtension(std::shared_ptr<RSUIExtensionData> data,
+                             uint64_t userId) = 0;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

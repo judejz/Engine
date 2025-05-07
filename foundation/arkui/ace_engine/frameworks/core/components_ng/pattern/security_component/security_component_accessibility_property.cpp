@@ -24,46 +24,45 @@
 #include "security_component_theme.h"
 
 namespace OHOS::Ace::NG {
-std::string SecurityComponentAccessibilityProperty::GetText() const
-{
-    std::string value = "";
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, value);
-    for (const auto& child : frameNode->GetChildren()) {
-        auto node = AceType::DynamicCast<FrameNode, UINode>(child);
-        CHECK_NULL_RETURN(node, value);
-        if (node->GetTag() == V2::TEXT_ETS_TAG) {
-            auto textLayoutProperty = node->GetLayoutProperty<TextLayoutProperty>();
-            if (textLayoutProperty == nullptr) {
-                break;
-            }
-            value = textLayoutProperty->GetContentValue(value);
-            break;
-        }
+std::string SecurityComponentAccessibilityProperty::GetText() const {
+  std::string value = "";
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, value);
+  for (const auto &child : frameNode->GetChildren()) {
+    auto node = AceType::DynamicCast<FrameNode, UINode>(child);
+    CHECK_NULL_RETURN(node, value);
+    if (node->GetTag() == V2::TEXT_ETS_TAG) {
+      auto textLayoutProperty = node->GetLayoutProperty<TextLayoutProperty>();
+      if (textLayoutProperty == nullptr) {
+        break;
+      }
+      value = textLayoutProperty->GetContentValue(value);
+      break;
     }
-    if (value.empty()) {
-        std::string nodeType = frameNode->GetTag();
-        auto pipeline = frameNode->GetContextRefPtr();
-        if (pipeline == nullptr) {
-            LOGE("Pipeline is null.");
-            return std::string();
-        }
-        auto theme = pipeline->GetTheme<SecurityComponentTheme>();
-        if (theme == nullptr) {
-            LOGE("Theme is null.");
-            return std::string();
-        }
-        if (nodeType == V2::LOCATION_BUTTON_ETS_TAG) {
-            value = theme->GetLocationDescriptions(
-                static_cast<int32_t>(LocationButtonLocationDescription::LOCATING));
-        } else if (nodeType == V2::PASTE_BUTTON_ETS_TAG) {
-            value = theme->GetPasteDescriptions(
-                static_cast<int32_t>(PasteButtonPasteDescription::PASTE));
-        } else if (nodeType == V2::SAVE_BUTTON_ETS_TAG) {
-            value = theme->GetSaveDescriptions(
-                static_cast<int32_t>(SaveButtonSaveDescription::SAVE));
-        }
+  }
+  if (value.empty()) {
+    std::string nodeType = frameNode->GetTag();
+    auto pipeline = frameNode->GetContextRefPtr();
+    if (pipeline == nullptr) {
+      LOGE("Pipeline is null.");
+      return std::string();
     }
-    return value;
+    auto theme = pipeline->GetTheme<SecurityComponentTheme>();
+    if (theme == nullptr) {
+      LOGE("Theme is null.");
+      return std::string();
+    }
+    if (nodeType == V2::LOCATION_BUTTON_ETS_TAG) {
+      value = theme->GetLocationDescriptions(
+          static_cast<int32_t>(LocationButtonLocationDescription::LOCATING));
+    } else if (nodeType == V2::PASTE_BUTTON_ETS_TAG) {
+      value = theme->GetPasteDescriptions(
+          static_cast<int32_t>(PasteButtonPasteDescription::PASTE));
+    } else if (nodeType == V2::SAVE_BUTTON_ETS_TAG) {
+      value = theme->GetSaveDescriptions(
+          static_cast<int32_t>(SaveButtonSaveDescription::SAVE));
+    }
+  }
+  return value;
 }
 } // namespace OHOS::Ace::NG

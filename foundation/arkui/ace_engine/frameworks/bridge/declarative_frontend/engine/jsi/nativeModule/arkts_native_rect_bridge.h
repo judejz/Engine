@@ -21,20 +21,30 @@
 namespace OHOS::Ace::NG {
 class RectBridge {
 public:
-    static ArkUINativeModuleValue SetRadiusWidth(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetRadiusWidth(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetRadiusHeight(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetRadiusHeight(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetRadius(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetRadius(ArkUIRuntimeCallInfo* runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetRadiusWidth(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetRadiusWidth(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetRadiusHeight(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetRadiusHeight(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetRadius(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetRadius(ArkUIRuntimeCallInfo *runtimeCallInfo);
 
 private:
-    static void SetRadiusWithArray(const EcmaVM* vm, const Local<JSValueRef>& jsValue,
-        std::vector<ArkUI_Float32>& radiusValues, std::vector<int32_t>& radiusUnits,
-        std::vector<uint32_t>& radiusValidPairs);
-    static void SetRadiusArraysInvalidValue(std::vector<ArkUI_Float32>& radiusValues,
-        std::vector<int32_t>& radiusUnits,
-        std::vector<uint32_t>& radiusValidPairs, int index);
+  static void SetRadiusWithArray(const EcmaVM *vm,
+                                 const Local<JSValueRef> &jsValue,
+                                 std::vector<ArkUI_Float32> &radiusValues,
+                                 std::vector<int32_t> &radiusUnits,
+                                 std::vector<uint32_t> &radiusValidPairs);
+  static void
+  SetRadiusArraysInvalidValue(std::vector<ArkUI_Float32> &radiusValues,
+                              std::vector<int32_t> &radiusUnits,
+                              std::vector<uint32_t> &radiusValidPairs,
+                              int index);
 };
 } // namespace OHOS::Ace::NG
 

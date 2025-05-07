@@ -27,42 +27,47 @@ namespace OHOS::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT GridRowLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(GridRowLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(GridRowLayoutProperty, LayoutProperty);
 
 public:
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<GridRowLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(this);
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<GridRowLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(this);
 
-        value->propColumns_ = CloneColumns();
-        value->propGutter_ = CloneGutter();
-        value->propBreakPoints_ = CloneBreakPoints();
-        value->propDirection_ = CloneDirection();
-        value->propSizeType_ = CloneSizeType();
-        value->propAlignItems_ = CloneAlignItems();
-        return value;
-    }
+    value->propColumns_ = CloneColumns();
+    value->propGutter_ = CloneGutter();
+    value->propBreakPoints_ = CloneBreakPoints();
+    value->propDirection_ = CloneDirection();
+    value->propSizeType_ = CloneSizeType();
+    value->propAlignItems_ = CloneAlignItems();
+    return value;
+  }
 
-    void Reset() override
-    {
-        ResetColumns();
-        ResetGutter();
-        ResetBreakPoints();
-        ResetDirection();
-        ResetSizeType();
-        ResetAlignItems();
-        LayoutProperty::Reset();
-    }
+  void Reset() override {
+    ResetColumns();
+    ResetGutter();
+    ResetBreakPoints();
+    ResetDirection();
+    ResetSizeType();
+    ResetAlignItems();
+    LayoutProperty::Reset();
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Columns, V2::GridContainerSize, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Gutter, V2::Gutter, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BreakPoints, V2::BreakPoints, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Direction, V2::GridRowDirection, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SizeType, V2::GridSizeType, PROPERTY_UPDATE_NORMAL);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(AlignItems, FlexAlign, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Columns, V2::GridContainerSize,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Gutter, V2::Gutter,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BreakPoints, V2::BreakPoints,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Direction, V2::GridRowDirection,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SizeType, V2::GridSizeType,
+                                         PROPERTY_UPDATE_NORMAL);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(AlignItems, FlexAlign,
+                                         PROPERTY_UPDATE_MEASURE);
 };
 } // namespace OHOS::Ace::NG
 #endif

@@ -23,49 +23,49 @@
 
 namespace OHOS::Ace::Framework {
 namespace {
-RefPtr<NG::PagePattern> GetCurrentPage()
-{
-    RefPtr<NG::FrameNode> pageNode;
+RefPtr<NG::PagePattern> GetCurrentPage() {
+  RefPtr<NG::FrameNode> pageNode;
 #ifdef PLUGIN_COMPONENT_SUPPORTED
-    if (Container::CurrentId() >= MIN_PLUGIN_SUBCONTAINER_ID) {
-        auto pluginContainer = PluginManager::GetInstance().GetPluginSubContainer(Container::CurrentId());
-        CHECK_NULL_RETURN(pluginContainer, nullptr);
-        pageNode = pluginContainer->GetPluginNode().Upgrade();
-        CHECK_NULL_RETURN(pageNode, nullptr);
-    } else
+  if (Container::CurrentId() >= MIN_PLUGIN_SUBCONTAINER_ID) {
+    auto pluginContainer = PluginManager::GetInstance().GetPluginSubContainer(
+        Container::CurrentId());
+    CHECK_NULL_RETURN(pluginContainer, nullptr);
+    pageNode = pluginContainer->GetPluginNode().Upgrade();
+    CHECK_NULL_RETURN(pageNode, nullptr);
+  } else
 #endif
-    {
-        auto container = Container::Current();
-        CHECK_NULL_RETURN(container, nullptr);
-        auto frontEnd = AceType::DynamicCast<DeclarativeFrontendNG>(container->GetFrontend());
-        CHECK_NULL_RETURN(frontEnd, nullptr);
-        auto pageRouterManager = frontEnd->GetPageRouterManager();
-        CHECK_NULL_RETURN(pageRouterManager, nullptr);
-        pageNode = pageRouterManager->GetCurrentPageNode();
-        CHECK_NULL_RETURN(pageNode, nullptr);
-    }
-    return pageNode->GetPattern<NG::PagePattern>();
+  {
+    auto container = Container::Current();
+    CHECK_NULL_RETURN(container, nullptr);
+    auto frontEnd =
+        AceType::DynamicCast<DeclarativeFrontendNG>(container->GetFrontend());
+    CHECK_NULL_RETURN(frontEnd, nullptr);
+    auto pageRouterManager = frontEnd->GetPageRouterManager();
+    CHECK_NULL_RETURN(pageRouterManager, nullptr);
+    pageNode = pageRouterManager->GetCurrentPageNode();
+    CHECK_NULL_RETURN(pageNode, nullptr);
+  }
+  return pageNode->GetPattern<NG::PagePattern>();
 }
 } // namespace
 
-void AnimatorModelNG::Create(const std::string& animatorId)
-{
-    auto page = GetCurrentPage();
-    CHECK_NULL_VOID(page);
-    auto animatorInfo = page->GetJsAnimator(animatorId);
-    if (!animatorInfo) {
-        animatorInfo = AceType::MakeRefPtr<AnimatorInfo>();
-        auto animator = CREATE_ANIMATOR(animatorId.c_str());
-        animatorInfo->SetAnimator(animator);
-        page->AddJsAnimator(animatorId, animatorInfo);
-    }
+void AnimatorModelNG::Create(const std::string &animatorId) {
+  auto page = GetCurrentPage();
+  CHECK_NULL_VOID(page);
+  auto animatorInfo = page->GetJsAnimator(animatorId);
+  if (!animatorInfo) {
+    animatorInfo = AceType::MakeRefPtr<AnimatorInfo>();
+    auto animator = CREATE_ANIMATOR(animatorId.c_str());
+    animatorInfo->SetAnimator(animator);
+    page->AddJsAnimator(animatorId, animatorInfo);
+  }
 }
 
-RefPtr<AnimatorInfo> AnimatorModelNG::GetAnimatorInfo(const std::string& animatorId)
-{
-    auto page = GetCurrentPage();
-    CHECK_NULL_RETURN(page, nullptr);
-    auto animatorInfo = page->GetJsAnimator(animatorId);
-    return animatorInfo;
+RefPtr<AnimatorInfo>
+AnimatorModelNG::GetAnimatorInfo(const std::string &animatorId) {
+  auto page = GetCurrentPage();
+  CHECK_NULL_RETURN(page, nullptr);
+  auto animatorInfo = page->GetJsAnimator(animatorId);
+  return animatorInfo;
 }
 } // namespace OHOS::Ace::Framework

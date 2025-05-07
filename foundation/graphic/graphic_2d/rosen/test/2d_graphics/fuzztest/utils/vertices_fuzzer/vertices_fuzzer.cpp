@@ -32,85 +32,87 @@ constexpr size_t MATH_TWO = 2;
 } // namespace
 
 namespace Drawing {
-void VerticesFuzzTest000(const uint8_t* data, size_t size)
-{
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void VerticesFuzzTest000(const uint8_t *data, size_t size) {
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    uint32_t mode = GetObject<uint32_t>();
-    uint32_t arr_size = GetObject<uint32_t>() % ARRAY_MAX_SIZE;
-    scalar xRad = GetObject<scalar>();
-    scalar yRad = GetObject<scalar>();
+  uint32_t mode = GetObject<uint32_t>();
+  uint32_t arr_size = GetObject<uint32_t>() % ARRAY_MAX_SIZE;
+  scalar xRad = GetObject<scalar>();
+  scalar yRad = GetObject<scalar>();
 
-    Vertices ver;
-    Vertices ver1 = Vertices(nullptr);
-    Point* positions = new Point[arr_size];
-    Point* texs = new Point[arr_size];
-    ColorQuad* colors = new ColorQuad[arr_size];
-    uint16_t* indices = new uint16_t[arr_size];
-    for (size_t i = 0; i < arr_size; i++) {
-        positions[i].Set(xRad, yRad);
-        texs[i].Set(xRad, yRad);
-        colors[i] = GetObject<ColorQuad>();
-        indices[i] = GetObject<uint16_t>();
-    }
-    ver.MakeCopy(static_cast<VertexMode>(mode % MATH_THREE), MATH_TWO, positions, texs, colors, arr_size, indices);
-    ver1.MakeCopy(static_cast<VertexMode>(mode % MATH_THREE), MATH_TWO, positions, texs, colors, arr_size, indices);
-    ver.MakeCopy(static_cast<VertexMode>(mode % MATH_THREE), MATH_TWO, positions, texs, colors);
-    ver1.MakeCopy(static_cast<VertexMode>(mode % MATH_THREE), MATH_TWO, positions, texs, colors);
-    ver.GetImpl<SkiaMatrix>();
-    std::shared_ptr<Data> data1 = ver.Serialize();
-    ver.Deserialize(data1);
-    if (positions != nullptr) {
-        delete [] positions;
-        positions = nullptr;
-    }
-    if (texs != nullptr) {
-        delete [] texs;
-        texs = nullptr;
-    }
-    if (colors != nullptr) {
-        delete [] colors;
-        colors = nullptr;
-    }
-    if (indices != nullptr) {
-        delete [] indices;
-        indices = nullptr;
-    }
+  Vertices ver;
+  Vertices ver1 = Vertices(nullptr);
+  Point *positions = new Point[arr_size];
+  Point *texs = new Point[arr_size];
+  ColorQuad *colors = new ColorQuad[arr_size];
+  uint16_t *indices = new uint16_t[arr_size];
+  for (size_t i = 0; i < arr_size; i++) {
+    positions[i].Set(xRad, yRad);
+    texs[i].Set(xRad, yRad);
+    colors[i] = GetObject<ColorQuad>();
+    indices[i] = GetObject<uint16_t>();
+  }
+  ver.MakeCopy(static_cast<VertexMode>(mode % MATH_THREE), MATH_TWO, positions,
+               texs, colors, arr_size, indices);
+  ver1.MakeCopy(static_cast<VertexMode>(mode % MATH_THREE), MATH_TWO, positions,
+                texs, colors, arr_size, indices);
+  ver.MakeCopy(static_cast<VertexMode>(mode % MATH_THREE), MATH_TWO, positions,
+               texs, colors);
+  ver1.MakeCopy(static_cast<VertexMode>(mode % MATH_THREE), MATH_TWO, positions,
+                texs, colors);
+  ver.GetImpl<SkiaMatrix>();
+  std::shared_ptr<Data> data1 = ver.Serialize();
+  ver.Deserialize(data1);
+  if (positions != nullptr) {
+    delete[] positions;
+    positions = nullptr;
+  }
+  if (texs != nullptr) {
+    delete[] texs;
+    texs = nullptr;
+  }
+  if (colors != nullptr) {
+    delete[] colors;
+    colors = nullptr;
+  }
+  if (indices != nullptr) {
+    delete[] indices;
+    indices = nullptr;
+  }
 }
 
-void VerticesFuzzTest001(const uint8_t* data, size_t size)
-{
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void VerticesFuzzTest001(const uint8_t *data, size_t size) {
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    int vertexCount = GetObject<int>() % ARRAY_MAX_SIZE;
-    int indexCount = GetObject<int>() % ARRAY_MAX_SIZE;
-    uint32_t flags = GetObject<uint32_t>() % ARRAY_MAX_SIZE;
-    uint32_t mode = GetObject<uint32_t>();
+  int vertexCount = GetObject<int>() % ARRAY_MAX_SIZE;
+  int indexCount = GetObject<int>() % ARRAY_MAX_SIZE;
+  uint32_t flags = GetObject<uint32_t>() % ARRAY_MAX_SIZE;
+  uint32_t mode = GetObject<uint32_t>();
 
-    Vertices::Builder builder = Vertices::Builder(static_cast<VertexMode>(mode % MATH_THREE), vertexCount, indexCount,
-        flags);
-    builder.IsValid();
-    builder.Positions();
-    builder.Indices();
-    builder.TexCoords();
-    builder.Colors();
-    builder.Detach();
+  Vertices::Builder builder =
+      Vertices::Builder(static_cast<VertexMode>(mode % MATH_THREE), vertexCount,
+                        indexCount, flags);
+  builder.IsValid();
+  builder.Positions();
+  builder.Indices();
+  builder.TexCoords();
+  builder.Colors();
+  builder.Detach();
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::VerticesFuzzTest000(data, size);
-    OHOS::Rosen::Drawing::VerticesFuzzTest001(data, size);
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::VerticesFuzzTest000(data, size);
+  OHOS::Rosen::Drawing::VerticesFuzzTest001(data, size);
 
-    return 0;
+  return 0;
 }

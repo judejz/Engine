@@ -25,39 +25,40 @@ const std::string JSON_SIZES = "sizes";
 const std::string JSON_EXTRAS = "extras";
 const std::string JSON_BODY_BYTES = "bodyBytes";
 
-void to_json(Json &json, const Progress &progress)
-{
-    json = Json({{JSON_STATE, progress.state},
-                {JSON_INDEX, progress.index},
-                {JSON_PROCESSED, progress.processed},
-                {JSON_TOTAL_PROCESSED, progress.totalProcessed},
-                {JSON_SIZES, progress.sizes},
-                {JSON_EXTRAS, progress.extras},
-                {JSON_BODY_BYTES, progress.bodyBytes}});
+void to_json(Json &json, const Progress &progress) {
+  json = Json({{JSON_STATE, progress.state},
+               {JSON_INDEX, progress.index},
+               {JSON_PROCESSED, progress.processed},
+               {JSON_TOTAL_PROCESSED, progress.totalProcessed},
+               {JSON_SIZES, progress.sizes},
+               {JSON_EXTRAS, progress.extras},
+               {JSON_BODY_BYTES, progress.bodyBytes}});
 }
 
-void from_json(const Json &json, Progress &progress)
-{
-    if (json.find(JSON_STATE) != json.end() && json[JSON_STATE].is_number()) {
-        json.at(JSON_STATE).get_to(progress.state);
-    }
-    if (json.find(JSON_INDEX) != json.end() && json[JSON_INDEX].is_number()) {
-        json.at(JSON_INDEX).get_to(progress.index);
-    }
-    if (json.find(JSON_PROCESSED) != json.end() && json[JSON_PROCESSED].is_number()) {
-        json.at(JSON_PROCESSED).get_to(progress.processed);
-    }
-    if (json.find(JSON_TOTAL_PROCESSED) != json.end() && json[JSON_TOTAL_PROCESSED].is_number()) {
-        json.at(JSON_TOTAL_PROCESSED).get_to(progress.totalProcessed);
-    }
-    if (json.find(JSON_SIZES) != json.end() && json[JSON_SIZES].is_array()) {
-        json.at(JSON_SIZES).get_to(progress.sizes);
-    }
-    if (json.find(JSON_EXTRAS) != json.end() && json[JSON_EXTRAS].is_object()) {
-        json.at(JSON_EXTRAS).get_to(progress.extras);
-    }
-    if (json.find(JSON_BODY_BYTES) != json.end() && json[JSON_BODY_BYTES].is_array()) {
-        json.at(JSON_BODY_BYTES).get_to(progress.bodyBytes);
-    }
+void from_json(const Json &json, Progress &progress) {
+  if (json.find(JSON_STATE) != json.end() && json[JSON_STATE].is_number()) {
+    json.at(JSON_STATE).get_to(progress.state);
+  }
+  if (json.find(JSON_INDEX) != json.end() && json[JSON_INDEX].is_number()) {
+    json.at(JSON_INDEX).get_to(progress.index);
+  }
+  if (json.find(JSON_PROCESSED) != json.end() &&
+      json[JSON_PROCESSED].is_number()) {
+    json.at(JSON_PROCESSED).get_to(progress.processed);
+  }
+  if (json.find(JSON_TOTAL_PROCESSED) != json.end() &&
+      json[JSON_TOTAL_PROCESSED].is_number()) {
+    json.at(JSON_TOTAL_PROCESSED).get_to(progress.totalProcessed);
+  }
+  if (json.find(JSON_SIZES) != json.end() && json[JSON_SIZES].is_array()) {
+    json.at(JSON_SIZES).get_to(progress.sizes);
+  }
+  if (json.find(JSON_EXTRAS) != json.end() && json[JSON_EXTRAS].is_object()) {
+    json.at(JSON_EXTRAS).get_to(progress.extras);
+  }
+  if (json.find(JSON_BODY_BYTES) != json.end() &&
+      json[JSON_BODY_BYTES].is_array()) {
+    json.at(JSON_BODY_BYTES).get_to(progress.bodyBytes);
+  }
 }
 } // namespace OHOS::Plugin::Request

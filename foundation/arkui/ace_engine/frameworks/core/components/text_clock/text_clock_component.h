@@ -16,43 +16,44 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXT_CLOCK_TEXT_CLOCK_COMPONENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXT_CLOCK_TEXT_CLOCK_COMPONENT_H
 
-#include <float.h>
 #include "base/resource/internal_resource.h"
 #include "base/utils/utils.h"
-#include "core/components_v2/common/common_def.h"
 #include "core/components/text/text_component_v2.h"
 #include "core/components/text_clock/text_clock_controller.h"
+#include "core/components_v2/common/common_def.h"
 #include "core/pipeline/base/constants.h"
 #include "core/pipeline/base/element.h"
+#include <float.h>
 
 namespace OHOS::Ace {
-    
+
 const std::string DEFAULT_FORMAT = "hms";
 class ACE_EXPORT TextClockComponent : public TextComponentV2 {
-    DECLARE_ACE_TYPE(TextClockComponent, TextComponentV2);
+  DECLARE_ACE_TYPE(TextClockComponent, TextComponentV2);
 
 public:
-    explicit TextClockComponent(const std::string& data) : TextComponentV2(data) {}
-    ~TextClockComponent() override = default;
+  explicit TextClockComponent(const std::string &data)
+      : TextComponentV2(data) {}
+  ~TextClockComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    void SetHoursWest(int32_t hoursWest);
-    int32_t GetHoursWest() const;
+  void SetHoursWest(int32_t hoursWest);
+  int32_t GetHoursWest() const;
 
-    void SetFormat(const std::string& format);
-    std::string GetFormat() const;
+  void SetFormat(const std::string &format);
+  std::string GetFormat() const;
 
-    void SetTextClockController(RefPtr<TextClockController> textClockController);
+  void SetTextClockController(RefPtr<TextClockController> textClockController);
 
-    RefPtr<TextClockController> GetTextClockController() const;
-    ACE_DEFINE_COMPONENT_EVENT(OnDateChange, void(const std::string));
+  RefPtr<TextClockController> GetTextClockController() const;
+  ACE_DEFINE_COMPONENT_EVENT(OnDateChange, void(const std::string));
 
 private:
-    std::string format_ = DEFAULT_FORMAT;
-    int32_t hoursWest_ = INT_MAX;
-    RefPtr<TextClockController> textClockController_;
+  std::string format_ = DEFAULT_FORMAT;
+  int32_t hoursWest_ = INT_MAX;
+  RefPtr<TextClockController> textClockController_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXT_CLOCK_TEXT_CLOCK_COMPONENT_H

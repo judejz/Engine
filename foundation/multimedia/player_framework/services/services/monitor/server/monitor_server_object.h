@@ -16,28 +16,28 @@
 #ifndef MONITOR_SERVER_OBJECT_H
 #define MONITOR_SERVER_OBJECT_H
 
-#include <mutex>
 #include "refbase.h"
+#include <mutex>
 
 namespace OHOS {
 namespace Media {
 class MonitorServerObject : public virtual RefBase {
 public:
-    virtual ~MonitorServerObject() = default;
+  virtual ~MonitorServerObject() = default;
 
-    virtual int32_t DoIpcAbnormality() = 0;
-    virtual int32_t DoIpcRecovery(bool fromMonitor) = 0;
-    int32_t IpcAbnormality();
-    int32_t IpcRecovery(bool fromMonitor);
-    void SetIpcAlarmedFlag();
-    void UnSetIpcAlarmedFlag();
+  virtual int32_t DoIpcAbnormality() = 0;
+  virtual int32_t DoIpcRecovery(bool fromMonitor) = 0;
+  int32_t IpcAbnormality();
+  int32_t IpcRecovery(bool fromMonitor);
+  void SetIpcAlarmedFlag();
+  void UnSetIpcAlarmedFlag();
 
 protected:
-    int32_t RegisterMonitor(int32_t pid);
-    int32_t CancellationMonitor(int32_t pid);
+  int32_t RegisterMonitor(int32_t pid);
+  int32_t CancellationMonitor(int32_t pid);
 
-    std::mutex monitorMutex_;
-    bool alarmed_ = false;
+  std::mutex monitorMutex_;
+  bool alarmed_ = false;
 };
 } // namespace Media
 } // namespace OHOS

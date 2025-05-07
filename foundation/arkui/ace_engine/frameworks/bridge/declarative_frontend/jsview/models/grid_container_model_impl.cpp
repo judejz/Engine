@@ -22,24 +22,24 @@
 
 namespace OHOS::Ace::Framework {
 
-thread_local std::vector<RefPtr<GridContainerInfo>> GridContainerModelImpl::gridContainerStack_;
+thread_local std::vector<RefPtr<GridContainerInfo>>
+    GridContainerModelImpl::gridContainerStack_;
 
-void GridContainerModelImpl::Create(const RefPtr<GridContainerInfo>& containerInfo)
-{
-    ColumnModelImpl::GetInstance()->Create(std::nullopt, nullptr, V2::GRIDCONTAINER_ETS_TAG);
-    gridContainerStack_.emplace_back(containerInfo);
-    ViewStackProcessor::GetInstance()->GetBoxComponent()->SetGridLayoutInfo(containerInfo);
+void GridContainerModelImpl::Create(
+    const RefPtr<GridContainerInfo> &containerInfo) {
+  ColumnModelImpl::GetInstance()->Create(std::nullopt, nullptr,
+                                         V2::GRIDCONTAINER_ETS_TAG);
+  gridContainerStack_.emplace_back(containerInfo);
+  ViewStackProcessor::GetInstance()->GetBoxComponent()->SetGridLayoutInfo(
+      containerInfo);
 
-    auto main = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto column = AceType::DynamicCast<FlexComponent>(main);
-    if (column) {
-        column->SetCrossAxisSize(CrossAxisSize::MAX);
-    }
+  auto main = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto column = AceType::DynamicCast<FlexComponent>(main);
+  if (column) {
+    column->SetCrossAxisSize(CrossAxisSize::MAX);
+  }
 }
 
-void GridContainerModelImpl::Pop()
-{
-    gridContainerStack_.pop_back();
-}
+void GridContainerModelImpl::Pop() { gridContainerStack_.pop_back(); }
 
 } // namespace OHOS::Ace::Framework

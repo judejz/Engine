@@ -25,18 +25,18 @@ NS_ASSUME_NONNULL_BEGIN
 typedef void (^BridgeTaskHandler)(void);
 
 typedef enum : int {
-    INPUT, //js call native
-    OUTPUT, //native call js
+  INPUT,  // js call native
+  OUTPUT, // native call js
 } QueueInOutType;
 
 @interface BridgeTaskInfo : NSObject
-@property (nonatomic, copy) NSString* bridgeName;
-@property (nonatomic, copy) BridgeTaskHandler handler;
-@property (nonatomic, assign) QueueInOutType inOutType;
+@property(nonatomic, copy) NSString *bridgeName;
+@property(nonatomic, copy) BridgeTaskHandler handler;
+@property(nonatomic, assign) QueueInOutType inOutType;
 
-+ (BridgeTaskInfo*)bridgeTaskInfoFactory:(NSString*)bridgeName
-        queueInOutType:(QueueInOutType)inOutType
-        handler:(BridgeTaskHandler)handler;
++ (BridgeTaskInfo *)bridgeTaskInfoFactory:(NSString *)bridgeName
+                           queueInOutType:(QueueInOutType)inOutType
+                                  handler:(BridgeTaskHandler)handler;
 @end
 
 NS_ASSUME_NONNULL_END

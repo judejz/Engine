@@ -18,34 +18,33 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectRefresh::InspectRefresh(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectRefresh::InspectRefresh(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectRefresh::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("refreshing", "false"));
-    attrs_.insert(std::make_pair("type", "auto"));
-    attrs_.insert(std::make_pair("lasttime", "false"));
-    DeviceType deviceType = SystemProperties::GetDeviceType();
-    if (deviceType == DeviceType::PHONE) {
-        attrs_.insert(std::make_pair("friction", "42"));
-    } else if (deviceType == DeviceType::WATCH) {
-        styles_.insert(std::make_pair("friction", "62"));
-    }
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("focusable", "true"));
+void InspectRefresh::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("refreshing", "false"));
+  attrs_.insert(std::make_pair("type", "auto"));
+  attrs_.insert(std::make_pair("lasttime", "false"));
+  DeviceType deviceType = SystemProperties::GetDeviceType();
+  if (deviceType == DeviceType::PHONE) {
+    attrs_.insert(std::make_pair("friction", "42"));
+  } else if (deviceType == DeviceType::WATCH) {
+    styles_.insert(std::make_pair("friction", "62"));
+  }
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("focusable", "true"));
 
-    // add for the styles
-    if (deviceType == DeviceType::PHONE) {
-        styles_.insert(std::make_pair("background-color", "white"));
-        styles_.insert(std::make_pair("progress-color", "black"));
-    } else {
-        styles_.insert(std::make_pair("background-color", "black"));
-        styles_.insert(std::make_pair("progress-color", "white"));
-    }
-    styles_.insert(std::make_pair("min-width", "0"));
-    styles_.insert(std::make_pair("min-height", "0"));
-    styles_.insert(std::make_pair("box-shadow", "0"));
+  // add for the styles
+  if (deviceType == DeviceType::PHONE) {
+    styles_.insert(std::make_pair("background-color", "white"));
+    styles_.insert(std::make_pair("progress-color", "black"));
+  } else {
+    styles_.insert(std::make_pair("background-color", "black"));
+    styles_.insert(std::make_pair("progress-color", "white"));
+  }
+  styles_.insert(std::make_pair("min-width", "0"));
+  styles_.insert(std::make_pair("min-height", "0"));
+  styles_.insert(std::make_pair("box-shadow", "0"));
 }
 } // namespace OHOS::Ace::Framework

@@ -16,27 +16,28 @@
 #ifndef CANVAS_CONTEXT_H
 #define CANVAS_CONTEXT_H
 
-#include "surface.h"
 #include "interface_render_backend.h"
+#include "surface.h"
 
 namespace OHOS {
 namespace Rosen {
 class CanvasContext {
 public:
-    CanvasContext() = delete;
-    static CanvasContext* Create();
-    virtual ~CanvasContext();
-    void RenderFrame();
-    SkCanvas* AcquireSkCanvas(std::unique_ptr<SurfaceFrame>& frame);
-    Drawing::Canvas* AcquireDrCanvas(std::unique_ptr<SurfaceFrame>& frame);
-    void InitDrawContext();
-    void MakeCurrent();
-    void* CreateSurface(void* window);
-    void SwapBuffers();
+  CanvasContext() = delete;
+  static CanvasContext *Create();
+  virtual ~CanvasContext();
+  void RenderFrame();
+  SkCanvas *AcquireSkCanvas(std::unique_ptr<SurfaceFrame> &frame);
+  Drawing::Canvas *AcquireDrCanvas(std::unique_ptr<SurfaceFrame> &frame);
+  void InitDrawContext();
+  void MakeCurrent();
+  void *CreateSurface(void *window);
+  void SwapBuffers();
+
 private:
-    explicit CanvasContext(std::unique_ptr<IRenderBackend> renderBackend);
-    std::unique_ptr<IRenderBackend> renderBackend_;
+  explicit CanvasContext(std::unique_ptr<IRenderBackend> renderBackend);
+  std::unique_ptr<IRenderBackend> renderBackend_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

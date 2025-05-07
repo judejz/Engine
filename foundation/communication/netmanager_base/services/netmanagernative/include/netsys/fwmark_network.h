@@ -22,11 +22,11 @@ namespace OHOS {
 namespace nmd {
 class FwmarkNetwork {
 public:
-    FwmarkNetwork();
-    ~FwmarkNetwork();
+  FwmarkNetwork();
+  ~FwmarkNetwork();
 
 private:
-    void ListenerClient();
+  void ListenerClient();
 };
 } // namespace nmd
 } // namespace OHOS

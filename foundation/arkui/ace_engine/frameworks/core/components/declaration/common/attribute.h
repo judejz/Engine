@@ -23,79 +23,70 @@
 namespace OHOS::Ace {
 
 enum class AttributeTag {
-    COMMON_ATTR = 0,
-    COMMON_DISABLED_ATTR,
-    COMMON_FOCUSABLE_ATTR,
-    COMMON_TOUCHABLE_ATTR,
-    COMMON_DATA_ATTR,
-    COMMON_CLICK_EFFECT_ATTR,
-    COMMON_RENDER_ATTR,
-    COMMON_MULTIMODAL_ATTR,
-    SPECIALIZED_ATTR,
-    UNKNOWN,
-    DEFAULT,
+  COMMON_ATTR = 0,
+  COMMON_DISABLED_ATTR,
+  COMMON_FOCUSABLE_ATTR,
+  COMMON_TOUCHABLE_ATTR,
+  COMMON_DATA_ATTR,
+  COMMON_CLICK_EFFECT_ATTR,
+  COMMON_RENDER_ATTR,
+  COMMON_MULTIMODAL_ATTR,
+  SPECIALIZED_ATTR,
+  UNKNOWN,
+  DEFAULT,
 };
 
 struct Attribute {
-    bool IsValid() const
-    {
-        return tag != AttributeTag::UNKNOWN;
-    }
+  bool IsValid() const { return tag != AttributeTag::UNKNOWN; }
 
-    bool IsShared() const
-    {
-        return isShared;
-    }
+  bool IsShared() const { return isShared; }
 
-    bool isShared = true;
-    AttributeTag tag = AttributeTag::DEFAULT;
+  bool isShared = true;
+  AttributeTag tag = AttributeTag::DEFAULT;
 };
 
 struct CommonAttribute : Attribute {
-    std::string id;
-    std::string style;
-    std::string className;
-    std::string ref;
-    bool isRightToLeft = false;
-    TextDirection direction = TextDirection::AUTO;
+  std::string id;
+  std::string style;
+  std::string className;
+  std::string ref;
+  bool isRightToLeft = false;
+  TextDirection direction = TextDirection::AUTO;
 };
 
 struct CommonDisabledAttribute : Attribute {
-    bool disabled = false;
+  bool disabled = false;
 };
 
 struct CommonFocusableAttribute : Attribute {
-    std::pair<bool, bool> focusable = { false, false };
+  std::pair<bool, bool> focusable = {false, false};
 };
 
 struct CommonTouchableAttribute : Attribute {
-    bool touchable = true;
+  bool touchable = true;
 };
 
 struct CommonDataAttribute : Attribute {
-    std::string data;
+  std::string data;
 };
 
 struct CommonClickEffectAttribute : Attribute {
-    ClickSpringEffectType clickEffect = ClickSpringEffectType::NONE;
+  ClickSpringEffectType clickEffect = ClickSpringEffectType::NONE;
 };
 
 struct CommonRenderAttribute : Attribute {
-    std::string forAttr;
-    std::string ifAttr;
-    std::string show;
+  std::string forAttr;
+  std::string ifAttr;
+  std::string show;
 };
 
 struct CommonMultimodalAttribute : Attribute {
-    std::string voiceLabel;
-    std::string subscriptLabel;
-    bool useSubscript = false;
-    SceneLabel scene = SceneLabel::PAGE;
+  std::string voiceLabel;
+  std::string subscriptLabel;
+  bool useSubscript = false;
+  SceneLabel scene = SceneLabel::PAGE;
 
-    bool IsUnavailable() const
-    {
-        return voiceLabel.empty() && !useSubscript;
-    }
+  bool IsUnavailable() const { return voiceLabel.empty() && !useSubscript; }
 };
 
 } // namespace OHOS::Ace

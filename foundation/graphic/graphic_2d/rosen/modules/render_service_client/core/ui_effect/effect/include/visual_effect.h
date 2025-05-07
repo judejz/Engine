@@ -21,20 +21,19 @@ namespace OHOS {
 namespace Rosen {
 class VisualEffect final {
 public:
-    VisualEffect() = default;
-    ~VisualEffect() = default;
+  VisualEffect() = default;
+  ~VisualEffect() = default;
 
-    void AddPara(const std::shared_ptr<VisualEffectPara>& para)
-    {
-        visualEffectParas_.emplace_back(para);
-    }
+  void AddPara(const std::shared_ptr<VisualEffectPara> &para) {
+    visualEffectParas_.emplace_back(para);
+  }
 
-    const std::vector<std::shared_ptr<VisualEffectPara>>& GetAllPara() const
-    {
-        return visualEffectParas_;
-    }
+  const std::vector<std::shared_ptr<VisualEffectPara>> &GetAllPara() const {
+    return visualEffectParas_;
+  }
+
 private:
-    std::vector<std::shared_ptr<VisualEffectPara>> visualEffectParas_;
+  std::vector<std::shared_ptr<VisualEffectPara>> visualEffectParas_;
 };
 } // namespace Rosen
 } // namespace OHOS

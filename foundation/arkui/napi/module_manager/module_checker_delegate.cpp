@@ -15,7 +15,4 @@
 
 #include "module_checker_delegate.h"
 
-bool ModuleCheckerDelegate::DiskCheckOnly()
-{
-    return true;
-}
+bool ModuleCheckerDelegate::DiskCheckOnly() { return true; }

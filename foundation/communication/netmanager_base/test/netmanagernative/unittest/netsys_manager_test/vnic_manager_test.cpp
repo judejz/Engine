@@ -32,10 +32,10 @@ using namespace testing::ext;
 
 class VnicManagerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void VnicManagerTest::SetUpTestCase() {}
@@ -46,53 +46,48 @@ void VnicManagerTest::SetUp() {}
 
 void VnicManagerTest::TearDown() {}
 
-HWTEST_F(VnicManagerTest, CreateVnicInterface001, TestSize.Level1)
-{
-    auto result = VnicManager::GetInstance().CreateVnicInterface();
-    EXPECT_EQ(result, NETMANAGER_SUCCESS);
+HWTEST_F(VnicManagerTest, CreateVnicInterface001, TestSize.Level1) {
+  auto result = VnicManager::GetInstance().CreateVnicInterface();
+  EXPECT_EQ(result, NETMANAGER_SUCCESS);
 
-    VnicManager::GetInstance().DestroyVnicInterface();
+  VnicManager::GetInstance().DestroyVnicInterface();
 }
 
-HWTEST_F(VnicManagerTest, SetVnicMtu001, TestSize.Level1)
-{
-    std::string ifName = "";
-    int32_t testNumber = 0;
-    auto result = VnicManager::GetInstance().SetVnicMtu(ifName, testNumber);
-    EXPECT_EQ(result, NETMANAGER_ERROR);
+HWTEST_F(VnicManagerTest, SetVnicMtu001, TestSize.Level1) {
+  std::string ifName = "";
+  int32_t testNumber = 0;
+  auto result = VnicManager::GetInstance().SetVnicMtu(ifName, testNumber);
+  EXPECT_EQ(result, NETMANAGER_ERROR);
 
-    testNumber = 1;
-    result = VnicManager::GetInstance().SetVnicMtu(ifName, testNumber);
-    EXPECT_EQ(result, NETMANAGER_SUCCESS);
+  testNumber = 1;
+  result = VnicManager::GetInstance().SetVnicMtu(ifName, testNumber);
+  EXPECT_EQ(result, NETMANAGER_SUCCESS);
 }
 
-HWTEST_F(VnicManagerTest, SetVnicAddress001, TestSize.Level1)
-{
-    std::string ifName = "";
-    std::string tunAddr = "";
-    int32_t testNumber = 0;
-    auto result = VnicManager::GetInstance().SetVnicAddress(ifName, tunAddr, testNumber);
-    EXPECT_EQ(result, NETMANAGER_ERROR);
+HWTEST_F(VnicManagerTest, SetVnicAddress001, TestSize.Level1) {
+  std::string ifName = "";
+  std::string tunAddr = "";
+  int32_t testNumber = 0;
+  auto result =
+      VnicManager::GetInstance().SetVnicAddress(ifName, tunAddr, testNumber);
+  EXPECT_EQ(result, NETMANAGER_ERROR);
 }
 
-HWTEST_F(VnicManagerTest, SetVnicUp001, TestSize.Level1)
-{
-    auto result = VnicManager::GetInstance().SetVnicUp();
-    EXPECT_EQ(result, NETMANAGER_SUCCESS);
+HWTEST_F(VnicManagerTest, SetVnicUp001, TestSize.Level1) {
+  auto result = VnicManager::GetInstance().SetVnicUp();
+  EXPECT_EQ(result, NETMANAGER_SUCCESS);
 }
 
-HWTEST_F(VnicManagerTest, SetVnicDown001, TestSize.Level1)
-{
-    auto result = VnicManager::GetInstance().SetVnicDown();
-    EXPECT_EQ(result, NETMANAGER_SUCCESS);
+HWTEST_F(VnicManagerTest, SetVnicDown001, TestSize.Level1) {
+  auto result = VnicManager::GetInstance().SetVnicDown();
+  EXPECT_EQ(result, NETMANAGER_SUCCESS);
 }
 
-HWTEST_F(VnicManagerTest, InitIfreq001, TestSize.Level1)
-{
-    ifreq ifr;
-    std::string cardName = "";
-    auto result = VnicManager::GetInstance().InitIfreq(ifr, cardName);
-    EXPECT_EQ(result, NETMANAGER_SUCCESS);
+HWTEST_F(VnicManagerTest, InitIfreq001, TestSize.Level1) {
+  ifreq ifr;
+  std::string cardName = "";
+  auto result = VnicManager::GetInstance().InitIfreq(ifr, cardName);
+  EXPECT_EQ(result, NETMANAGER_SUCCESS);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

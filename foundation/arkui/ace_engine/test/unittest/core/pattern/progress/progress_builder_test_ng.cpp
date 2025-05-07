@@ -72,7 +72,7 @@ constexpr Dimension TEST_PROGRESS_DEFAULT_DIAMETER = 72.0_vp;
 constexpr Dimension TEST_PROGRESS_SCALE_WIDTH = 2.0_vp;
 const Color TEST_COLOR = Color::BLUE;
 const LinearColor TEST_LINEARCOLOR = LinearColor(TEST_COLOR);
-const std::vector<std::string> FONT_FAMILY = { "serif" };
+const std::vector<std::string> FONT_FAMILY = {"serif"};
 
 ProgressModelNG progressModel;
 RefPtr<ProgressTheme> progressTheme;
@@ -81,82 +81,81 @@ RefPtr<MockThemeManager> themeManager;
 
 class ProgressBuilderTestNg : public TestNG {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
-    void SetUp() override;
-    void TearDown() override;
-    void GetProgress();
-    ProgressModelNG CreateProgress(double value, double max, NG::ProgressType type);
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+  void SetUp() override;
+  void TearDown() override;
+  void GetProgress();
+  ProgressModelNG CreateProgress(double value, double max,
+                                 NG::ProgressType type);
 
-    RefPtr<FrameNode> frameNode_;
-    RefPtr<ProgressPattern> pattern_;
-    RefPtr<EventHub> eventHub_;
-    RefPtr<ProgressLayoutProperty> layoutProperty_;
-    RefPtr<ProgressPaintProperty> paintProperty_;
-    RefPtr<ProgressAccessibilityProperty> accessibilityProperty_;
+  RefPtr<FrameNode> frameNode_;
+  RefPtr<ProgressPattern> pattern_;
+  RefPtr<EventHub> eventHub_;
+  RefPtr<ProgressLayoutProperty> layoutProperty_;
+  RefPtr<ProgressPaintProperty> paintProperty_;
+  RefPtr<ProgressAccessibilityProperty> accessibilityProperty_;
 };
 
-void ProgressBuilderTestNg::SetUpTestSuite()
-{
-    MockPipelineContext::SetUp();
-    auto pipeline = PipelineContext::GetCurrentContext();
-    pipeline->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_TEN));
-    themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    progressTheme = AceType::MakeRefPtr<ProgressTheme>();
-    progressTheme->trackThickness_ = TEST_PROGRESS_THICKNESS;
-    progressTheme->scaleLength_ = TEST_PROGRESS_STROKE_WIDTH;
-    progressTheme->ringDiameter_ = TEST_PROGRESS_DEFAULT_DIAMETER;
-    progressTheme->trackBgColor_ = BG_COLOR;
-    progressTheme->trackSelectedColor_ = FRONT_COLOR;
-    progressTheme->scaleNumber_ = SCALE_COUNT;
-    progressTheme->scaleWidth_ = TEST_PROGRESS_SCALE_WIDTH;
+void ProgressBuilderTestNg::SetUpTestSuite() {
+  MockPipelineContext::SetUp();
+  auto pipeline = PipelineContext::GetCurrentContext();
+  pipeline->SetMinPlatformVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_TEN));
+  themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  progressTheme = AceType::MakeRefPtr<ProgressTheme>();
+  progressTheme->trackThickness_ = TEST_PROGRESS_THICKNESS;
+  progressTheme->scaleLength_ = TEST_PROGRESS_STROKE_WIDTH;
+  progressTheme->ringDiameter_ = TEST_PROGRESS_DEFAULT_DIAMETER;
+  progressTheme->trackBgColor_ = BG_COLOR;
+  progressTheme->trackSelectedColor_ = FRONT_COLOR;
+  progressTheme->scaleNumber_ = SCALE_COUNT;
+  progressTheme->scaleWidth_ = TEST_PROGRESS_SCALE_WIDTH;
 }
 
-void ProgressBuilderTestNg::TearDownTestSuite()
-{
-    MockPipelineContext::TearDown();
-    progressTheme = nullptr;
-    themeManager = nullptr;
+void ProgressBuilderTestNg::TearDownTestSuite() {
+  MockPipelineContext::TearDown();
+  progressTheme = nullptr;
+  themeManager = nullptr;
 }
 
-void ProgressBuilderTestNg::SetUp()
-{
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(progressTheme));
+void ProgressBuilderTestNg::SetUp() {
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(progressTheme));
 }
 
-void ProgressBuilderTestNg::TearDown()
-{
-    frameNode_ = nullptr;
-    pattern_ = nullptr;
-    eventHub_ = nullptr;
-    layoutProperty_ = nullptr;
-    paintProperty_ = nullptr;
-    accessibilityProperty_ = nullptr;
-    ClearOldNodes(); // Each testcase will create new node at begin
+void ProgressBuilderTestNg::TearDown() {
+  frameNode_ = nullptr;
+  pattern_ = nullptr;
+  eventHub_ = nullptr;
+  layoutProperty_ = nullptr;
+  paintProperty_ = nullptr;
+  accessibilityProperty_ = nullptr;
+  ClearOldNodes(); // Each testcase will create new node at begin
 }
 
-void ProgressBuilderTestNg::GetProgress()
-{
-    RefPtr<UINode> element = ViewStackProcessor::GetInstance()->GetMainElementNode();
-    frameNode_ = AceType::DynamicCast<FrameNode>(element);
-    pattern_ = frameNode_->GetPattern<ProgressPattern>();
-    eventHub_ = frameNode_->GetEventHub<EventHub>();
-    layoutProperty_ = frameNode_->GetLayoutProperty<ProgressLayoutProperty>();
-    paintProperty_ = frameNode_->GetPaintProperty<ProgressPaintProperty>();
-    accessibilityProperty_ = frameNode_->GetAccessibilityProperty<ProgressAccessibilityProperty>();
+void ProgressBuilderTestNg::GetProgress() {
+  RefPtr<UINode> element =
+      ViewStackProcessor::GetInstance()->GetMainElementNode();
+  frameNode_ = AceType::DynamicCast<FrameNode>(element);
+  pattern_ = frameNode_->GetPattern<ProgressPattern>();
+  eventHub_ = frameNode_->GetEventHub<EventHub>();
+  layoutProperty_ = frameNode_->GetLayoutProperty<ProgressLayoutProperty>();
+  paintProperty_ = frameNode_->GetPaintProperty<ProgressPaintProperty>();
+  accessibilityProperty_ =
+      frameNode_->GetAccessibilityProperty<ProgressAccessibilityProperty>();
 }
 
-ProgressModelNG ProgressBuilderTestNg::CreateProgress(double value, double max, NG::ProgressType type)
-{
-    ResetElmtId();
-    ViewStackProcessor::GetInstance()->StartGetAccessRecordingFor(GetElmtId());
-    ProgressModelNG model;
-    model.Create(MIN_VALUE, value, MIN_VALUE, max, type);
-    ViewAbstract::SetWidth(CalcLength(PROGRESS_COMPONENT_WIDTH));
-    ViewAbstract::SetHeight(CalcLength(PROGRESS_COMPONENT_HEIGHT));
-    GetProgress();
-    return model;
+ProgressModelNG ProgressBuilderTestNg::CreateProgress(double value, double max,
+                                                      NG::ProgressType type) {
+  ResetElmtId();
+  ViewStackProcessor::GetInstance()->StartGetAccessRecordingFor(GetElmtId());
+  ProgressModelNG model;
+  model.Create(MIN_VALUE, value, MIN_VALUE, max, type);
+  ViewAbstract::SetWidth(CalcLength(PROGRESS_COMPONENT_WIDTH));
+  ViewAbstract::SetHeight(CalcLength(PROGRESS_COMPONENT_HEIGHT));
+  GetProgress();
+  return model;
 }
 
 /**
@@ -164,42 +163,43 @@ ProgressModelNG ProgressBuilderTestNg::CreateProgress(double value, double max, 
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create progress model and set relative properties.
-     */
-    auto model = CreateProgress(MAX_VALUE_OF_PROGRESS, MAX_VALUE_OF_PROGRESS, PROGRESS_TYPE_LINEAR);
-    model.SetStrokeWidth(500.0_vp);
-    model.SetShowText(true);
-    model.SetBackgroundColor(Color::GRAY);
-    CreateDone(frameNode_);
-    auto eventHub = frameNode_->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(true);
+HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create progress model and set relative properties.
+   */
+  auto model = CreateProgress(MAX_VALUE_OF_PROGRESS, MAX_VALUE_OF_PROGRESS,
+                              PROGRESS_TYPE_LINEAR);
+  model.SetStrokeWidth(500.0_vp);
+  model.SetShowText(true);
+  model.SetBackgroundColor(Color::GRAY);
+  CreateDone(frameNode_);
+  auto eventHub = frameNode_->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(true);
 
-    auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
-    ASSERT_NE(progressPaintProperty, nullptr);
-    progressPaintProperty->UpdateMaxValue(MAX_VALUE_OF_PROGRESS);
-    auto pattern = frameNode_->GetPattern<ProgressPattern>();
-    ASSERT_NE(pattern, nullptr);
+  auto progressPaintProperty =
+      frameNode_->GetPaintProperty<ProgressPaintProperty>();
+  ASSERT_NE(progressPaintProperty, nullptr);
+  progressPaintProperty->UpdateMaxValue(MAX_VALUE_OF_PROGRESS);
+  auto pattern = frameNode_->GetPattern<ProgressPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Init Progress node.
-     * @tc.expected: step2. Check the value_ of config is equal to 100000.0.
-     */
-    auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(config.value_, MAX_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.total_, MAX_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.enabled_, true);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step2. Init Progress node.
+   * @tc.expected: step2. Check the value_ of config is equal to 100000.0.
+   */
+  auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.value_, MAX_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.total_, MAX_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.enabled_, true);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step3. Set parameters to pattern builderFunc
-     */
-    pattern_->SetBuilderFunc(node);
-    pattern_->BuildContentModifierNode();
+  /**
+   * @tc.steps: step3. Set parameters to pattern builderFunc
+   */
+  pattern_->SetBuilderFunc(node);
+  pattern_->BuildContentModifierNode();
 }
 
 /**
@@ -207,43 +207,44 @@ HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest001, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create progress model and set relative properties.
-     */
-    auto model = CreateProgress(MAX_NEG_VALUE_OF_PROGRESS, MAX_VALUE_OF_PROGRESS, PROGRESS_TYPE_LINEAR);
-    model.SetStrokeWidth(500.0_vp);
-    model.SetShowText(true);
-    model.SetBackgroundColor(Color::GRAY);
-    CreateDone(frameNode_);
+HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create progress model and set relative properties.
+   */
+  auto model = CreateProgress(MAX_NEG_VALUE_OF_PROGRESS, MAX_VALUE_OF_PROGRESS,
+                              PROGRESS_TYPE_LINEAR);
+  model.SetStrokeWidth(500.0_vp);
+  model.SetShowText(true);
+  model.SetBackgroundColor(Color::GRAY);
+  CreateDone(frameNode_);
 
-    auto eventHub = frameNode_->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(true);
+  auto eventHub = frameNode_->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(true);
 
-    auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
-    ASSERT_NE(progressPaintProperty, nullptr);
-    progressPaintProperty->UpdateMaxValue(MAX_VALUE_OF_PROGRESS);
-    auto pattern = frameNode_->GetPattern<ProgressPattern>();
-    ASSERT_NE(pattern, nullptr);
+  auto progressPaintProperty =
+      frameNode_->GetPaintProperty<ProgressPaintProperty>();
+  ASSERT_NE(progressPaintProperty, nullptr);
+  progressPaintProperty->UpdateMaxValue(MAX_VALUE_OF_PROGRESS);
+  auto pattern = frameNode_->GetPattern<ProgressPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Init Progress node.
-     * @tc.expected: step2. Check the value_ of config is equal to 100000.0.
-     */
-    auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(config.value_, MAX_NEG_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.total_, MAX_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.enabled_, true);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step2. Init Progress node.
+   * @tc.expected: step2. Check the value_ of config is equal to 100000.0.
+   */
+  auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.value_, MAX_NEG_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.total_, MAX_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.enabled_, true);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step3. Set parameters to pattern builderFunc
-     */
-    pattern_->SetBuilderFunc(node);
-    pattern_->BuildContentModifierNode();
+  /**
+   * @tc.steps: step3. Set parameters to pattern builderFunc
+   */
+  pattern_->SetBuilderFunc(node);
+  pattern_->BuildContentModifierNode();
 }
 
 /**
@@ -251,43 +252,44 @@ HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest002, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create progress model and set relative properties.
-     */
-    auto model = CreateProgress(MAX_VALUE, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_LINEAR);
-    model.SetStrokeWidth(500.0_vp);
-    model.SetShowText(true);
-    model.SetBackgroundColor(Color::GRAY);
-    CreateDone(frameNode_);
+HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest003, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create progress model and set relative properties.
+   */
+  auto model = CreateProgress(MAX_VALUE, MAX_NEG_VALUE_OF_PROGRESS,
+                              PROGRESS_TYPE_LINEAR);
+  model.SetStrokeWidth(500.0_vp);
+  model.SetShowText(true);
+  model.SetBackgroundColor(Color::GRAY);
+  CreateDone(frameNode_);
 
-    auto eventHub = frameNode_->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(true);
+  auto eventHub = frameNode_->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(true);
 
-    auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
-    ASSERT_NE(progressPaintProperty, nullptr);
-    progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
-    auto pattern = frameNode_->GetPattern<ProgressPattern>();
-    ASSERT_NE(pattern, nullptr);
+  auto progressPaintProperty =
+      frameNode_->GetPaintProperty<ProgressPaintProperty>();
+  ASSERT_NE(progressPaintProperty, nullptr);
+  progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
+  auto pattern = frameNode_->GetPattern<ProgressPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Init Progress node.
-     * @tc.expected: step2. Check the value_ of config is equal to 1.0.
-     */
-    auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(config.value_, MAX_VALUE);
-        EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.enabled_, true);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step2. Init Progress node.
+   * @tc.expected: step2. Check the value_ of config is equal to 1.0.
+   */
+  auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.value_, MAX_VALUE);
+    EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.enabled_, true);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step3. Set parameters to pattern builderFunc
-     */
-    pattern_->SetBuilderFunc(node);
-    pattern_->BuildContentModifierNode();
+  /**
+   * @tc.steps: step3. Set parameters to pattern builderFunc
+   */
+  pattern_->SetBuilderFunc(node);
+  pattern_->BuildContentModifierNode();
 }
 
 /**
@@ -295,40 +297,40 @@ HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest003, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create progress.
-     */
-    CreateProgress(MIN_VALUE, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_LINEAR);
-    CreateDone(frameNode_);
+HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest004, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create progress.
+   */
+  CreateProgress(MIN_VALUE, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_LINEAR);
+  CreateDone(frameNode_);
 
-    auto eventHub = frameNode_->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(true);
+  auto eventHub = frameNode_->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(true);
 
-    auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
-    ASSERT_NE(progressPaintProperty, nullptr);
-    progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
-    auto pattern = frameNode_->GetPattern<ProgressPattern>();
-    ASSERT_NE(pattern, nullptr);
+  auto progressPaintProperty =
+      frameNode_->GetPaintProperty<ProgressPaintProperty>();
+  ASSERT_NE(progressPaintProperty, nullptr);
+  progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
+  auto pattern = frameNode_->GetPattern<ProgressPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Init Progress node.
-     * @tc.expected: step2. Check the value_ of config is equal to 0.0.
-     */
-    auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(config.value_, MIN_VALUE);
-        EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.enabled_, true);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step2. Init Progress node.
+   * @tc.expected: step2. Check the value_ of config is equal to 0.0.
+   */
+  auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.value_, MIN_VALUE);
+    EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.enabled_, true);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step3. Set parameters to pattern builderFunc
-     */
-    pattern_->SetBuilderFunc(node);
-    pattern_->BuildContentModifierNode();
+  /**
+   * @tc.steps: step3. Set parameters to pattern builderFunc
+   */
+  pattern_->SetBuilderFunc(node);
+  pattern_->BuildContentModifierNode();
 }
 
 /**
@@ -336,43 +338,44 @@ HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest004, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create progress model and set relative properties.
-     */
-    ProgressModelNG model = CreateProgress(NEG_VALUE, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_LINEAR);
-    model.SetStrokeWidth(500.0_vp);
-    model.SetColor(FRONT_COLOR);
-    model.SetBackgroundColor(BG_COLOR);
-    CreateDone(frameNode_);
+HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest005, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create progress model and set relative properties.
+   */
+  ProgressModelNG model = CreateProgress(NEG_VALUE, MAX_NEG_VALUE_OF_PROGRESS,
+                                         PROGRESS_TYPE_LINEAR);
+  model.SetStrokeWidth(500.0_vp);
+  model.SetColor(FRONT_COLOR);
+  model.SetBackgroundColor(BG_COLOR);
+  CreateDone(frameNode_);
 
-    auto eventHub = frameNode_->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(true);
+  auto eventHub = frameNode_->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(true);
 
-    auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
-    ASSERT_NE(progressPaintProperty, nullptr);
-    progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
-    auto pattern = frameNode_->GetPattern<ProgressPattern>();
-    ASSERT_NE(pattern, nullptr);
+  auto progressPaintProperty =
+      frameNode_->GetPaintProperty<ProgressPaintProperty>();
+  ASSERT_NE(progressPaintProperty, nullptr);
+  progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
+  auto pattern = frameNode_->GetPattern<ProgressPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Init Progress node.
-     * @tc.expected: step2. Check the value_ of config is equal to -1.0.
-     */
-    auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(config.value_, NEG_VALUE);
-        EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.enabled_, true);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step2. Init Progress node.
+   * @tc.expected: step2. Check the value_ of config is equal to -1.0.
+   */
+  auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.value_, NEG_VALUE);
+    EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.enabled_, true);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step3. Set parameters to pattern builderFunc
-     */
-    pattern_->SetBuilderFunc(node);
-    pattern_->BuildContentModifierNode();
+  /**
+   * @tc.steps: step3. Set parameters to pattern builderFunc
+   */
+  pattern_->SetBuilderFunc(node);
+  pattern_->BuildContentModifierNode();
 }
 
 /**
@@ -380,43 +383,44 @@ HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest005, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest006, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create progress model and set relative properties.
-     */
-    ProgressModelNG model = CreateProgress(VALUE_OF_PROGRESS, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_LINEAR);
-    model.SetStrokeWidth(500.0_vp);
-    model.SetColor(FRONT_COLOR);
-    model.SetBackgroundColor(BG_COLOR);
-    CreateDone(frameNode_);
+HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest006, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create progress model and set relative properties.
+   */
+  ProgressModelNG model = CreateProgress(
+      VALUE_OF_PROGRESS, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_LINEAR);
+  model.SetStrokeWidth(500.0_vp);
+  model.SetColor(FRONT_COLOR);
+  model.SetBackgroundColor(BG_COLOR);
+  CreateDone(frameNode_);
 
-    auto eventHub = frameNode_->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(true);
+  auto eventHub = frameNode_->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(true);
 
-    auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
-    ASSERT_NE(progressPaintProperty, nullptr);
-    progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
-    auto pattern = frameNode_->GetPattern<ProgressPattern>();
-    ASSERT_NE(pattern, nullptr);
+  auto progressPaintProperty =
+      frameNode_->GetPaintProperty<ProgressPaintProperty>();
+  ASSERT_NE(progressPaintProperty, nullptr);
+  progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
+  auto pattern = frameNode_->GetPattern<ProgressPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Init Progress node.
-     * @tc.expected: step2. Check the value_ of config is equal to 100.0.
-     */
-    auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(config.value_, VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.enabled_, true);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step2. Init Progress node.
+   * @tc.expected: step2. Check the value_ of config is equal to 100.0.
+   */
+  auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.value_, VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.enabled_, true);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step3. Set parameters to pattern builderFunc
-     */
-    pattern_->SetBuilderFunc(node);
-    pattern_->BuildContentModifierNode();
+  /**
+   * @tc.steps: step3. Set parameters to pattern builderFunc
+   */
+  pattern_->SetBuilderFunc(node);
+  pattern_->BuildContentModifierNode();
 }
 
 /**
@@ -424,43 +428,44 @@ HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest006, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create progress model and set relative properties.
-     */
-    ProgressModelNG model = CreateProgress(NEG_VALUE_OF_PROGRESS, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_LINEAR);
-    model.SetStrokeWidth(500.0_vp);
-    model.SetColor(FRONT_COLOR);
-    model.SetBackgroundColor(BG_COLOR);
-    CreateDone(frameNode_);
+HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest007, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create progress model and set relative properties.
+   */
+  ProgressModelNG model = CreateProgress(
+      NEG_VALUE_OF_PROGRESS, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_LINEAR);
+  model.SetStrokeWidth(500.0_vp);
+  model.SetColor(FRONT_COLOR);
+  model.SetBackgroundColor(BG_COLOR);
+  CreateDone(frameNode_);
 
-    auto eventHub = frameNode_->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(true);
+  auto eventHub = frameNode_->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(true);
 
-    auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
-    ASSERT_NE(progressPaintProperty, nullptr);
-    progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
-    auto pattern = frameNode_->GetPattern<ProgressPattern>();
-    ASSERT_NE(pattern, nullptr);
+  auto progressPaintProperty =
+      frameNode_->GetPaintProperty<ProgressPaintProperty>();
+  ASSERT_NE(progressPaintProperty, nullptr);
+  progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
+  auto pattern = frameNode_->GetPattern<ProgressPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Init Progress node.
-     * @tc.expected: step2. Check the value_ of config is equal to -100.0.
-     */
-    auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(config.value_, NEG_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.enabled_, true);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step2. Init Progress node.
+   * @tc.expected: step2. Check the value_ of config is equal to -100.0.
+   */
+  auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.value_, NEG_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.enabled_, true);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step3. Set parameters to pattern builderFunc
-     */
-    pattern_->SetBuilderFunc(node);
-    pattern_->BuildContentModifierNode();
+  /**
+   * @tc.steps: step3. Set parameters to pattern builderFunc
+   */
+  pattern_->SetBuilderFunc(node);
+  pattern_->BuildContentModifierNode();
 }
 
 /**
@@ -468,43 +473,44 @@ HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest007, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest008, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create progress model and set relative properties.
-     */
-    ProgressModelNG model = CreateProgress(MAX_VALUE_OF_PROGRESS, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_LINEAR);
-    model.SetStrokeWidth(500.0_vp);
-    model.SetColor(FRONT_COLOR);
-    model.SetBackgroundColor(BG_COLOR);
-    CreateDone(frameNode_);
+HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest008, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create progress model and set relative properties.
+   */
+  ProgressModelNG model = CreateProgress(
+      MAX_VALUE_OF_PROGRESS, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_LINEAR);
+  model.SetStrokeWidth(500.0_vp);
+  model.SetColor(FRONT_COLOR);
+  model.SetBackgroundColor(BG_COLOR);
+  CreateDone(frameNode_);
 
-    auto eventHub = frameNode_->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(true);
+  auto eventHub = frameNode_->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(true);
 
-    auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
-    ASSERT_NE(progressPaintProperty, nullptr);
-    progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
-    auto pattern = frameNode_->GetPattern<ProgressPattern>();
-    ASSERT_NE(pattern, nullptr);
+  auto progressPaintProperty =
+      frameNode_->GetPaintProperty<ProgressPaintProperty>();
+  ASSERT_NE(progressPaintProperty, nullptr);
+  progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
+  auto pattern = frameNode_->GetPattern<ProgressPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Init Progress node.
-     * @tc.expected: step2. Check the value_ of config is equal to 100000.0.
-     */
-    auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(config.value_, MAX_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.enabled_, true);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step2. Init Progress node.
+   * @tc.expected: step2. Check the value_ of config is equal to 100000.0.
+   */
+  auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.value_, MAX_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.enabled_, true);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step3. Set parameters to pattern builderFunc
-     */
-    pattern_->SetBuilderFunc(node);
-    pattern_->BuildContentModifierNode();
+  /**
+   * @tc.steps: step3. Set parameters to pattern builderFunc
+   */
+  pattern_->SetBuilderFunc(node);
+  pattern_->BuildContentModifierNode();
 }
 
 /**
@@ -512,43 +518,45 @@ HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest008, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest009, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create progress model and set relative properties.
-     */
-    ProgressModelNG model = CreateProgress(MAX_NEG_VALUE_OF_PROGRESS, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_LINEAR);
-    model.SetStrokeWidth(500.0_vp);
-    model.SetColor(FRONT_COLOR);
-    model.SetBackgroundColor(BG_COLOR);
-    CreateDone(frameNode_);
+HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest009, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create progress model and set relative properties.
+   */
+  ProgressModelNG model =
+      CreateProgress(MAX_NEG_VALUE_OF_PROGRESS, MAX_NEG_VALUE_OF_PROGRESS,
+                     PROGRESS_TYPE_LINEAR);
+  model.SetStrokeWidth(500.0_vp);
+  model.SetColor(FRONT_COLOR);
+  model.SetBackgroundColor(BG_COLOR);
+  CreateDone(frameNode_);
 
-    auto eventHub = frameNode_->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(true);
+  auto eventHub = frameNode_->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(true);
 
-    auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
-    ASSERT_NE(progressPaintProperty, nullptr);
-    progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
-    auto pattern = frameNode_->GetPattern<ProgressPattern>();
-    ASSERT_NE(pattern, nullptr);
+  auto progressPaintProperty =
+      frameNode_->GetPaintProperty<ProgressPaintProperty>();
+  ASSERT_NE(progressPaintProperty, nullptr);
+  progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
+  auto pattern = frameNode_->GetPattern<ProgressPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Init Progress node.
-     * @tc.expected: step2. Check the value_ of config is equal to 100000.0.
-     */
-    auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(config.value_, MAX_NEG_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.enabled_, true);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step2. Init Progress node.
+   * @tc.expected: step2. Check the value_ of config is equal to 100000.0.
+   */
+  auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.value_, MAX_NEG_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.enabled_, true);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step3. Set parameters to pattern builderFunc
-     */
-    pattern_->SetBuilderFunc(node);
-    pattern_->BuildContentModifierNode();
+  /**
+   * @tc.steps: step3. Set parameters to pattern builderFunc
+   */
+  pattern_->SetBuilderFunc(node);
+  pattern_->BuildContentModifierNode();
 }
 
 /**
@@ -556,42 +564,43 @@ HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest009, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest010, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create progress model and set relative properties.
-     */
-    auto model = CreateProgress(MAX_VALUE_OF_PROGRESS, MAX_VALUE_OF_PROGRESS, PROGRESS_TYPE_SCALE);
-    model.SetStrokeWidth(500.0_vp);
-    model.SetShowText(true);
-    model.SetBackgroundColor(Color::GRAY);
-    CreateDone(frameNode_);
-    auto eventHub = frameNode_->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(true);
+HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest010, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create progress model and set relative properties.
+   */
+  auto model = CreateProgress(MAX_VALUE_OF_PROGRESS, MAX_VALUE_OF_PROGRESS,
+                              PROGRESS_TYPE_SCALE);
+  model.SetStrokeWidth(500.0_vp);
+  model.SetShowText(true);
+  model.SetBackgroundColor(Color::GRAY);
+  CreateDone(frameNode_);
+  auto eventHub = frameNode_->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(true);
 
-    auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
-    ASSERT_NE(progressPaintProperty, nullptr);
-    progressPaintProperty->UpdateMaxValue(MAX_VALUE_OF_PROGRESS);
-    auto pattern = frameNode_->GetPattern<ProgressPattern>();
-    ASSERT_NE(pattern, nullptr);
+  auto progressPaintProperty =
+      frameNode_->GetPaintProperty<ProgressPaintProperty>();
+  ASSERT_NE(progressPaintProperty, nullptr);
+  progressPaintProperty->UpdateMaxValue(MAX_VALUE_OF_PROGRESS);
+  auto pattern = frameNode_->GetPattern<ProgressPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Init Progress node.
-     * @tc.expected: step2. Check the value_ of config is equal to 100000.0.
-     */
-    auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(config.value_, MAX_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.total_, MAX_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.enabled_, true);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step2. Init Progress node.
+   * @tc.expected: step2. Check the value_ of config is equal to 100000.0.
+   */
+  auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.value_, MAX_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.total_, MAX_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.enabled_, true);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step3. Set parameters to pattern builderFunc
-     */
-    pattern_->SetBuilderFunc(node);
-    pattern_->BuildContentModifierNode();
+  /**
+   * @tc.steps: step3. Set parameters to pattern builderFunc
+   */
+  pattern_->SetBuilderFunc(node);
+  pattern_->BuildContentModifierNode();
 }
 
 /**
@@ -599,43 +608,44 @@ HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest010, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest011, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create progress model and set relative properties.
-     */
-    auto model = CreateProgress(MAX_NEG_VALUE_OF_PROGRESS, MAX_VALUE_OF_PROGRESS, PROGRESS_TYPE_SCALE);
-    model.SetStrokeWidth(500.0_vp);
-    model.SetShowText(true);
-    model.SetBackgroundColor(Color::GRAY);
-    CreateDone(frameNode_);
+HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest011, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create progress model and set relative properties.
+   */
+  auto model = CreateProgress(MAX_NEG_VALUE_OF_PROGRESS, MAX_VALUE_OF_PROGRESS,
+                              PROGRESS_TYPE_SCALE);
+  model.SetStrokeWidth(500.0_vp);
+  model.SetShowText(true);
+  model.SetBackgroundColor(Color::GRAY);
+  CreateDone(frameNode_);
 
-    auto eventHub = frameNode_->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(true);
+  auto eventHub = frameNode_->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(true);
 
-    auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
-    ASSERT_NE(progressPaintProperty, nullptr);
-    progressPaintProperty->UpdateMaxValue(MAX_VALUE_OF_PROGRESS);
-    auto pattern = frameNode_->GetPattern<ProgressPattern>();
-    ASSERT_NE(pattern, nullptr);
+  auto progressPaintProperty =
+      frameNode_->GetPaintProperty<ProgressPaintProperty>();
+  ASSERT_NE(progressPaintProperty, nullptr);
+  progressPaintProperty->UpdateMaxValue(MAX_VALUE_OF_PROGRESS);
+  auto pattern = frameNode_->GetPattern<ProgressPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Init Progress node.
-     * @tc.expected: step2. Check the value_ of config is equal to 100000.0.
-     */
-    auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(config.value_, MAX_NEG_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.total_, MAX_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.enabled_, true);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step2. Init Progress node.
+   * @tc.expected: step2. Check the value_ of config is equal to 100000.0.
+   */
+  auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.value_, MAX_NEG_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.total_, MAX_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.enabled_, true);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step3. Set parameters to pattern builderFunc
-     */
-    pattern_->SetBuilderFunc(node);
-    pattern_->BuildContentModifierNode();
+  /**
+   * @tc.steps: step3. Set parameters to pattern builderFunc
+   */
+  pattern_->SetBuilderFunc(node);
+  pattern_->BuildContentModifierNode();
 }
 
 /**
@@ -643,43 +653,44 @@ HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest011, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest012, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create progress model and set relative properties.
-     */
-    auto model = CreateProgress(MAX_VALUE, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_SCALE);
-    model.SetStrokeWidth(500.0_vp);
-    model.SetShowText(true);
-    model.SetBackgroundColor(Color::GRAY);
-    CreateDone(frameNode_);
+HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest012, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create progress model and set relative properties.
+   */
+  auto model =
+      CreateProgress(MAX_VALUE, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_SCALE);
+  model.SetStrokeWidth(500.0_vp);
+  model.SetShowText(true);
+  model.SetBackgroundColor(Color::GRAY);
+  CreateDone(frameNode_);
 
-    auto eventHub = frameNode_->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(true);
+  auto eventHub = frameNode_->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(true);
 
-    auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
-    ASSERT_NE(progressPaintProperty, nullptr);
-    progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
-    auto pattern = frameNode_->GetPattern<ProgressPattern>();
-    ASSERT_NE(pattern, nullptr);
+  auto progressPaintProperty =
+      frameNode_->GetPaintProperty<ProgressPaintProperty>();
+  ASSERT_NE(progressPaintProperty, nullptr);
+  progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
+  auto pattern = frameNode_->GetPattern<ProgressPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Init Progress node.
-     * @tc.expected: step2. Check the value_ of config is equal to 1.0.
-     */
-    auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(config.value_, MAX_VALUE);
-        EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.enabled_, true);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step2. Init Progress node.
+   * @tc.expected: step2. Check the value_ of config is equal to 1.0.
+   */
+  auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.value_, MAX_VALUE);
+    EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.enabled_, true);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step3. Set parameters to pattern builderFunc
-     */
-    pattern_->SetBuilderFunc(node);
-    pattern_->BuildContentModifierNode();
+  /**
+   * @tc.steps: step3. Set parameters to pattern builderFunc
+   */
+  pattern_->SetBuilderFunc(node);
+  pattern_->BuildContentModifierNode();
 }
 
 /**
@@ -687,40 +698,40 @@ HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest012, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest013, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create progress.
-     */
-    CreateProgress(MIN_VALUE, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_SCALE);
-    CreateDone(frameNode_);
+HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest013, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create progress.
+   */
+  CreateProgress(MIN_VALUE, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_SCALE);
+  CreateDone(frameNode_);
 
-    auto eventHub = frameNode_->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(true);
+  auto eventHub = frameNode_->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(true);
 
-    auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
-    ASSERT_NE(progressPaintProperty, nullptr);
-    progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
-    auto pattern = frameNode_->GetPattern<ProgressPattern>();
-    ASSERT_NE(pattern, nullptr);
+  auto progressPaintProperty =
+      frameNode_->GetPaintProperty<ProgressPaintProperty>();
+  ASSERT_NE(progressPaintProperty, nullptr);
+  progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
+  auto pattern = frameNode_->GetPattern<ProgressPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Init Progress node.
-     * @tc.expected: step2. Check the value_ of config is equal to 0.0.
-     */
-    auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(config.value_, MIN_VALUE);
-        EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.enabled_, true);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step2. Init Progress node.
+   * @tc.expected: step2. Check the value_ of config is equal to 0.0.
+   */
+  auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.value_, MIN_VALUE);
+    EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.enabled_, true);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step3. Set parameters to pattern builderFunc
-     */
-    pattern_->SetBuilderFunc(node);
-    pattern_->BuildContentModifierNode();
+  /**
+   * @tc.steps: step3. Set parameters to pattern builderFunc
+   */
+  pattern_->SetBuilderFunc(node);
+  pattern_->BuildContentModifierNode();
 }
 
 /**
@@ -728,43 +739,44 @@ HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest013, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest014, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create progress model and set relative properties.
-     */
-    ProgressModelNG model = CreateProgress(NEG_VALUE, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_SCALE);
-    model.SetStrokeWidth(500.0_vp);
-    model.SetColor(FRONT_COLOR);
-    model.SetBackgroundColor(BG_COLOR);
-    CreateDone(frameNode_);
+HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest014, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create progress model and set relative properties.
+   */
+  ProgressModelNG model =
+      CreateProgress(NEG_VALUE, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_SCALE);
+  model.SetStrokeWidth(500.0_vp);
+  model.SetColor(FRONT_COLOR);
+  model.SetBackgroundColor(BG_COLOR);
+  CreateDone(frameNode_);
 
-    auto eventHub = frameNode_->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(true);
+  auto eventHub = frameNode_->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(true);
 
-    auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
-    ASSERT_NE(progressPaintProperty, nullptr);
-    progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
-    auto pattern = frameNode_->GetPattern<ProgressPattern>();
-    ASSERT_NE(pattern, nullptr);
+  auto progressPaintProperty =
+      frameNode_->GetPaintProperty<ProgressPaintProperty>();
+  ASSERT_NE(progressPaintProperty, nullptr);
+  progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
+  auto pattern = frameNode_->GetPattern<ProgressPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Init Progress node.
-     * @tc.expected: step2. Check the value_ of config is equal to -1.0.
-     */
-    auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(config.value_, NEG_VALUE);
-        EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.enabled_, true);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step2. Init Progress node.
+   * @tc.expected: step2. Check the value_ of config is equal to -1.0.
+   */
+  auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.value_, NEG_VALUE);
+    EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.enabled_, true);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step3. Set parameters to pattern builderFunc
-     */
-    pattern_->SetBuilderFunc(node);
-    pattern_->BuildContentModifierNode();
+  /**
+   * @tc.steps: step3. Set parameters to pattern builderFunc
+   */
+  pattern_->SetBuilderFunc(node);
+  pattern_->BuildContentModifierNode();
 }
 
 /**
@@ -772,43 +784,44 @@ HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest014, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest015, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create progress model and set relative properties.
-     */
-    ProgressModelNG model = CreateProgress(VALUE_OF_PROGRESS, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_SCALE);
-    model.SetStrokeWidth(500.0_vp);
-    model.SetColor(FRONT_COLOR);
-    model.SetBackgroundColor(BG_COLOR);
-    CreateDone(frameNode_);
+HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest015, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create progress model and set relative properties.
+   */
+  ProgressModelNG model = CreateProgress(
+      VALUE_OF_PROGRESS, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_SCALE);
+  model.SetStrokeWidth(500.0_vp);
+  model.SetColor(FRONT_COLOR);
+  model.SetBackgroundColor(BG_COLOR);
+  CreateDone(frameNode_);
 
-    auto eventHub = frameNode_->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(true);
+  auto eventHub = frameNode_->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(true);
 
-    auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
-    ASSERT_NE(progressPaintProperty, nullptr);
-    progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
-    auto pattern = frameNode_->GetPattern<ProgressPattern>();
-    ASSERT_NE(pattern, nullptr);
+  auto progressPaintProperty =
+      frameNode_->GetPaintProperty<ProgressPaintProperty>();
+  ASSERT_NE(progressPaintProperty, nullptr);
+  progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
+  auto pattern = frameNode_->GetPattern<ProgressPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Init Progress node.
-     * @tc.expected: step2. Check the value_ of config is equal to 100.0.
-     */
-    auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(config.value_, VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.enabled_, true);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step2. Init Progress node.
+   * @tc.expected: step2. Check the value_ of config is equal to 100.0.
+   */
+  auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.value_, VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.enabled_, true);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step3. Set parameters to pattern builderFunc
-     */
-    pattern_->SetBuilderFunc(node);
-    pattern_->BuildContentModifierNode();
+  /**
+   * @tc.steps: step3. Set parameters to pattern builderFunc
+   */
+  pattern_->SetBuilderFunc(node);
+  pattern_->BuildContentModifierNode();
 }
 
 /**
@@ -816,43 +829,44 @@ HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest015, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest016, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create progress model and set relative properties.
-     */
-    ProgressModelNG model = CreateProgress(NEG_VALUE_OF_PROGRESS, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_SCALE);
-    model.SetStrokeWidth(500.0_vp);
-    model.SetColor(FRONT_COLOR);
-    model.SetBackgroundColor(BG_COLOR);
-    CreateDone(frameNode_);
+HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest016, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create progress model and set relative properties.
+   */
+  ProgressModelNG model = CreateProgress(
+      NEG_VALUE_OF_PROGRESS, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_SCALE);
+  model.SetStrokeWidth(500.0_vp);
+  model.SetColor(FRONT_COLOR);
+  model.SetBackgroundColor(BG_COLOR);
+  CreateDone(frameNode_);
 
-    auto eventHub = frameNode_->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(true);
+  auto eventHub = frameNode_->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(true);
 
-    auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
-    ASSERT_NE(progressPaintProperty, nullptr);
-    progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
-    auto pattern = frameNode_->GetPattern<ProgressPattern>();
-    ASSERT_NE(pattern, nullptr);
+  auto progressPaintProperty =
+      frameNode_->GetPaintProperty<ProgressPaintProperty>();
+  ASSERT_NE(progressPaintProperty, nullptr);
+  progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
+  auto pattern = frameNode_->GetPattern<ProgressPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Init Progress node.
-     * @tc.expected: step2. Check the value_ of config is equal to -100.0.
-     */
-    auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(config.value_, NEG_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.enabled_, true);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step2. Init Progress node.
+   * @tc.expected: step2. Check the value_ of config is equal to -100.0.
+   */
+  auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.value_, NEG_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.enabled_, true);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step3. Set parameters to pattern builderFunc
-     */
-    pattern_->SetBuilderFunc(node);
-    pattern_->BuildContentModifierNode();
+  /**
+   * @tc.steps: step3. Set parameters to pattern builderFunc
+   */
+  pattern_->SetBuilderFunc(node);
+  pattern_->BuildContentModifierNode();
 }
 
 /**
@@ -860,43 +874,44 @@ HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest016, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest017, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create progress model and set relative properties.
-     */
-    ProgressModelNG model = CreateProgress(MAX_VALUE_OF_PROGRESS, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_SCALE);
-    model.SetStrokeWidth(500.0_vp);
-    model.SetColor(FRONT_COLOR);
-    model.SetBackgroundColor(BG_COLOR);
-    CreateDone(frameNode_);
+HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest017, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create progress model and set relative properties.
+   */
+  ProgressModelNG model = CreateProgress(
+      MAX_VALUE_OF_PROGRESS, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_SCALE);
+  model.SetStrokeWidth(500.0_vp);
+  model.SetColor(FRONT_COLOR);
+  model.SetBackgroundColor(BG_COLOR);
+  CreateDone(frameNode_);
 
-    auto eventHub = frameNode_->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(true);
+  auto eventHub = frameNode_->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(true);
 
-    auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
-    ASSERT_NE(progressPaintProperty, nullptr);
-    progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
-    auto pattern = frameNode_->GetPattern<ProgressPattern>();
-    ASSERT_NE(pattern, nullptr);
+  auto progressPaintProperty =
+      frameNode_->GetPaintProperty<ProgressPaintProperty>();
+  ASSERT_NE(progressPaintProperty, nullptr);
+  progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
+  auto pattern = frameNode_->GetPattern<ProgressPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Init Progress node.
-     * @tc.expected: step2. Check the value_ of config is equal to 100000.0.
-     */
-    auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(config.value_, MAX_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.enabled_, true);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step2. Init Progress node.
+   * @tc.expected: step2. Check the value_ of config is equal to 100000.0.
+   */
+  auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.value_, MAX_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.enabled_, true);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step3. Set parameters to pattern builderFunc
-     */
-    pattern_->SetBuilderFunc(node);
-    pattern_->BuildContentModifierNode();
+  /**
+   * @tc.steps: step3. Set parameters to pattern builderFunc
+   */
+  pattern_->SetBuilderFunc(node);
+  pattern_->BuildContentModifierNode();
 }
 
 /**
@@ -904,43 +919,45 @@ HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest017, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest018, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create progress model and set relative properties.
-     */
-    ProgressModelNG model = CreateProgress(MAX_NEG_VALUE_OF_PROGRESS, MAX_NEG_VALUE_OF_PROGRESS, PROGRESS_TYPE_SCALE);
-    model.SetStrokeWidth(500.0_vp);
-    model.SetColor(FRONT_COLOR);
-    model.SetBackgroundColor(BG_COLOR);
-    CreateDone(frameNode_);
+HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest018, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create progress model and set relative properties.
+   */
+  ProgressModelNG model =
+      CreateProgress(MAX_NEG_VALUE_OF_PROGRESS, MAX_NEG_VALUE_OF_PROGRESS,
+                     PROGRESS_TYPE_SCALE);
+  model.SetStrokeWidth(500.0_vp);
+  model.SetColor(FRONT_COLOR);
+  model.SetBackgroundColor(BG_COLOR);
+  CreateDone(frameNode_);
 
-    auto eventHub = frameNode_->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(true);
+  auto eventHub = frameNode_->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(true);
 
-    auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
-    ASSERT_NE(progressPaintProperty, nullptr);
-    progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
-    auto pattern = frameNode_->GetPattern<ProgressPattern>();
-    ASSERT_NE(pattern, nullptr);
+  auto progressPaintProperty =
+      frameNode_->GetPaintProperty<ProgressPaintProperty>();
+  ASSERT_NE(progressPaintProperty, nullptr);
+  progressPaintProperty->UpdateMaxValue(MAX_NEG_VALUE_OF_PROGRESS);
+  auto pattern = frameNode_->GetPattern<ProgressPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Init Progress node.
-     * @tc.expected: step2. Check the value_ of config is equal to 100000.0.
-     */
-    auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(config.value_, MAX_NEG_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.enabled_, true);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step2. Init Progress node.
+   * @tc.expected: step2. Check the value_ of config is equal to 100000.0.
+   */
+  auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.value_, MAX_NEG_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.total_, MAX_NEG_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.enabled_, true);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step3. Set parameters to pattern builderFunc
-     */
-    pattern_->SetBuilderFunc(node);
-    pattern_->BuildContentModifierNode();
+  /**
+   * @tc.steps: step3. Set parameters to pattern builderFunc
+   */
+  pattern_->SetBuilderFunc(node);
+  pattern_->BuildContentModifierNode();
 }
 
 /**
@@ -948,38 +965,40 @@ HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest018, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest019, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create progress.
-     */
-    CreateProgress(MAX_VALUE_OF_PROGRESS, MAX_VALUE_OF_PROGRESS, PROGRESS_TYPE_MOON);
-    CreateDone(frameNode_);
-    auto eventHub = frameNode_->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetEnabled(true);
+HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest019, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create progress.
+   */
+  CreateProgress(MAX_VALUE_OF_PROGRESS, MAX_VALUE_OF_PROGRESS,
+                 PROGRESS_TYPE_MOON);
+  CreateDone(frameNode_);
+  auto eventHub = frameNode_->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetEnabled(true);
 
-    auto progressPaintProperty = frameNode_->GetPaintProperty<ProgressPaintProperty>();
-    ASSERT_NE(progressPaintProperty, nullptr);
-    progressPaintProperty->UpdateMaxValue(MAX_VALUE_OF_PROGRESS);
-    auto pattern = frameNode_->GetPattern<ProgressPattern>();
-    ASSERT_NE(pattern, nullptr);
+  auto progressPaintProperty =
+      frameNode_->GetPaintProperty<ProgressPaintProperty>();
+  ASSERT_NE(progressPaintProperty, nullptr);
+  progressPaintProperty->UpdateMaxValue(MAX_VALUE_OF_PROGRESS);
+  auto pattern = frameNode_->GetPattern<ProgressPattern>();
+  ASSERT_NE(pattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Init Progress node.
-     * @tc.expected: step2. Check the value_ of config is equal to MAX_VALUE_OF_PROGRESS.
-     */
-    auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
-        EXPECT_EQ(config.value_, MAX_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.total_, MAX_VALUE_OF_PROGRESS);
-        EXPECT_EQ(config.enabled_, true);
-        return nullptr;
-    };
+  /**
+   * @tc.steps: step2. Init Progress node.
+   * @tc.expected: step2. Check the value_ of config is equal to
+   * MAX_VALUE_OF_PROGRESS.
+   */
+  auto node = [](ProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.value_, MAX_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.total_, MAX_VALUE_OF_PROGRESS);
+    EXPECT_EQ(config.enabled_, true);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step3. Set parameters to pattern builderFunc
-     */
-    pattern_->SetBuilderFunc(node);
-    pattern_->BuildContentModifierNode();
+  /**
+   * @tc.steps: step3. Set parameters to pattern builderFunc
+   */
+  pattern_->SetBuilderFunc(node);
+  pattern_->BuildContentModifierNode();
 }
 } // namespace OHOS::Ace::NG

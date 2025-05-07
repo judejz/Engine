@@ -33,19 +33,19 @@
 
 namespace OHOS::Ace::NG {
 enum class NestedState {
-    GESTURE = 0,
-    CHILD_SCROLL,
-    CHILD_OVER_SCROLL,
+  GESTURE = 0,
+  CHILD_SCROLL,
+  CHILD_OVER_SCROLL,
 };
 
 struct OverScrollOffset {
-    double start;
-    double end;
+  double start;
+  double end;
 };
 
 struct ScrollResult {
-    double remain;
-    bool reachEdge;
+  double remain;
+  bool reachEdge;
 };
 
 using ScrollEventCallback = std::function<void()>;
@@ -53,17 +53,21 @@ using OutBoundaryCallback = std::function<bool()>;
 using ScrollOverCallback = std::function<void(double velocity)>;
 using WatchFixCallback = std::function<double(double final, double current)>;
 using ScrollBeginCallback = std::function<ScrollInfo(Dimension, Dimension)>;
-using ScrollFrameBeginCallback = std::function<ScrollFrameResult(Dimension, ScrollState)>;
+using ScrollFrameBeginCallback =
+    std::function<ScrollFrameResult(Dimension, ScrollState)>;
 using DragEndForRefreshCallback = std::function<void()>;
 using DragCancelRefreshCallback = std::function<void()>;
 using MouseLeftButtonScroll = std::function<bool()>;
-using ScrollSnapCallback = std::function<bool(double targetOffset, double velocity)>;
+using ScrollSnapCallback =
+    std::function<bool(double targetOffset, double velocity)>;
 using ContinuousSlidingCallback = std::function<double()>;
-using CalePredictSnapOffsetCallback =
-    std::function<std::optional<float>(float delta, float dragDistance, float velocity)>;
+using CalePredictSnapOffsetCallback = std::function<std::optional<float>(
+    float delta, float dragDistance, float velocity)>;
 using NeedScrollSnapToSideCallback = std::function<bool(float delta)>;
-using NestableScrollCallback = std::function<ScrollResult(float, int32_t, NestedState)>;
-using DragFRCSceneCallback = std::function<void(double velocity, NG::SceneStatus sceneStatus)>;
+using NestableScrollCallback =
+    std::function<ScrollResult(float, int32_t, NestedState)>;
+using DragFRCSceneCallback =
+    std::function<void(double velocity, NG::SceneStatus sceneStatus)>;
 using IsReverseCallback = std::function<bool()>;
 using RemainVelocityCallback = std::function<bool(float)>;
 
@@ -71,524 +75,419 @@ class FrameNode;
 class PipelineContext;
 
 class Scrollable : public TouchEventTarget {
-    DECLARE_ACE_TYPE(Scrollable, TouchEventTarget);
+  DECLARE_ACE_TYPE(Scrollable, TouchEventTarget);
 
 public:
-    Scrollable();
-    Scrollable(ScrollPositionCallback&& callback, Axis axis);
-    Scrollable(const ScrollPositionCallback& callback, Axis axis);
-    ~Scrollable() override;
+  Scrollable();
+  Scrollable(ScrollPositionCallback &&callback, Axis axis);
+  Scrollable(const ScrollPositionCallback &callback, Axis axis);
+  ~Scrollable() override;
 
-    static void SetVelocityScale(double sVelocityScale);
-    static double GetVelocityScale();
-    static void SetFriction(double sFriction);
+  static void SetVelocityScale(double sVelocityScale);
+  static double GetVelocityScale();
+  static void SetFriction(double sFriction);
 
-    void Initialize(const WeakPtr<PipelineBase>& context);
+  void Initialize(const WeakPtr<PipelineBase> &context);
 
-    void Initialize(PipelineContext* context);
+  void Initialize(PipelineContext *context);
 
-    bool IsMotionStop() const
-    {
-        return isSpringAnimationStop_ && isFrictionAnimationStop_ && !moved_;
-    }
+  bool IsMotionStop() const {
+    return isSpringAnimationStop_ && isFrictionAnimationStop_ && !moved_;
+  }
 
-    bool IsSpringMotionRunning() const
-    {
-        return !isSpringAnimationStop_;
-    }
+  bool IsSpringMotionRunning() const { return !isSpringAnimationStop_; }
 
-    bool IsDragging() const
-    {
-        return isTouching_ && !isFrictionAnimationStop_;
-    }
+  bool IsDragging() const { return isTouching_ && !isFrictionAnimationStop_; }
 
-    void SetAxis(Axis axis);
+  void SetAxis(Axis axis);
 
-    double GetMainOffset(const Offset& offset) const
-    {
-        return axis_ == Axis::HORIZONTAL ? offset.GetX() : offset.GetY();
-    }
+  double GetMainOffset(const Offset &offset) const {
+    return axis_ == Axis::HORIZONTAL ? offset.GetX() : offset.GetY();
+  }
 
-    double GetMainSize(const Size& size) const
-    {
-        return axis_ == Axis::HORIZONTAL ? size.Width() : size.Height();
-    }
+  double GetMainSize(const Size &size) const {
+    return axis_ == Axis::HORIZONTAL ? size.Width() : size.Height();
+  }
 
-    void SetCallback(const ScrollPositionCallback& callback)
-    {
-        callback_ = callback;
-    }
+  void SetCallback(const ScrollPositionCallback &callback) {
+    callback_ = callback;
+  }
 
-    void SetCoordinateOffset(const Offset& offset) const
-    {
-        if (panRecognizerNG_) {
-            panRecognizerNG_->SetCoordinateOffset(offset);
-        }
+  void SetCoordinateOffset(const Offset &offset) const {
+    if (panRecognizerNG_) {
+      panRecognizerNG_->SetCoordinateOffset(offset);
     }
+  }
 
-    void OnCollectTouchTarget(TouchTestResult& result, const RefPtr<FrameNode>& frameNode,
-        const RefPtr<TargetComponent>& targetComponent, ResponseLinkResult& responseLinkResult);
-
-    void SetDragTouchRestrict(const TouchRestrict& touchRestrict)
-    {
-        if (panRecognizerNG_) {
-            panRecognizerNG_->SetTouchRestrict(touchRestrict);
-        }
-    }
+  void OnCollectTouchTarget(TouchTestResult &result,
+                            const RefPtr<FrameNode> &frameNode,
+                            const RefPtr<TargetComponent> &targetComponent,
+                            ResponseLinkResult &responseLinkResult);
 
-    void SetScrollEndCallback(const ScrollEventCallback& scrollEndCallback)
-    {
-        scrollEndCallback_ = scrollEndCallback;
+  void SetDragTouchRestrict(const TouchRestrict &touchRestrict) {
+    if (panRecognizerNG_) {
+      panRecognizerNG_->SetTouchRestrict(touchRestrict);
     }
+  }
 
-    void SetScrollTouchUpCallback(const ScrollEventCallback& scrollTouchUpCallback)
-    {
-        scrollTouchUpCallback_ = scrollTouchUpCallback;
-    }
+  void SetScrollEndCallback(const ScrollEventCallback &scrollEndCallback) {
+    scrollEndCallback_ = scrollEndCallback;
+  }
 
-    void SetUnstaticFriction(double friction)
-    {
-        friction_ = friction;
-    }
+  void
+  SetScrollTouchUpCallback(const ScrollEventCallback &scrollTouchUpCallback) {
+    scrollTouchUpCallback_ = scrollTouchUpCallback;
+  }
 
-    void HandleTouchDown();
-    void HandleTouchUp();
-    void HandleTouchCancel();
-    void HandleDragStart(const GestureEvent& info);
-    void HandleDragUpdate(const GestureEvent& info);
-    void HandleDragEnd(const GestureEvent& info);
-    void HandleScrollEnd(const std::optional<float>& velocity);
-    bool HandleOverScroll(double velocity);
-    ScrollResult HandleScroll(double offset, int32_t source, NestedState state);
-    void LayoutDirectionEst(double& correctVelocity);
-
-    void SetMoved(bool value)
-    {
-        moved_ = value;
-    }
-    void SetCanOverScroll(bool value)
-    {
-        canOverScroll_ = value;
-    }
-    bool CanOverScroll() const
-    {
-        return canOverScroll_;
-    }
+  void SetUnstaticFriction(double friction) { friction_ = friction; }
 
-    void ProcessScrollMotionStop(bool StopFriction);
+  void HandleTouchDown();
+  void HandleTouchUp();
+  void HandleTouchCancel();
+  void HandleDragStart(const GestureEvent &info);
+  void HandleDragUpdate(const GestureEvent &info);
+  void HandleDragEnd(const GestureEvent &info);
+  void HandleScrollEnd(const std::optional<float> &velocity);
+  bool HandleOverScroll(double velocity);
+  ScrollResult HandleScroll(double offset, int32_t source, NestedState state);
+  void LayoutDirectionEst(double &correctVelocity);
 
-    bool DispatchEvent(const TouchEvent& point) override
-    {
-        return true;
-    }
-    bool HandleEvent(const TouchEvent& event) override
-    {
-        if (!available_) {
-            return true;
-        }
-        return true;
-    }
-    bool HandleEvent(const AxisEvent& event) override
-    {
-        return false;
-    }
+  void SetMoved(bool value) { moved_ = value; }
+  void SetCanOverScroll(bool value) { canOverScroll_ = value; }
+  bool CanOverScroll() const { return canOverScroll_; }
 
-    void SetScrollEnd(const ScrollEventCallback& scrollEnd)
-    {
-        scrollEnd_ = scrollEnd;
-    }
+  void ProcessScrollMotionStop(bool StopFriction);
 
-    void SetRemainVelocityCallback(const RemainVelocityCallback& remainVelocityCallback)
-    {
-        remainVelocityCallback_ = remainVelocityCallback;
+  bool DispatchEvent(const TouchEvent &point) override { return true; }
+  bool HandleEvent(const TouchEvent &event) override {
+    if (!available_) {
+      return true;
     }
+    return true;
+  }
+  bool HandleEvent(const AxisEvent &event) override { return false; }
 
-    void SetScrollOverCallBack(const ScrollOverCallback& scrollOverCallback)
-    {
-        scrollOverCallback_ = scrollOverCallback;
-    }
+  void SetScrollEnd(const ScrollEventCallback &scrollEnd) {
+    scrollEnd_ = scrollEnd;
+  }
 
-    void SetNotifyScrollOverCallBack(const ScrollOverCallback& scrollOverCallback)
-    {
-        notifyScrollOverCallback_ = scrollOverCallback;
-    }
+  void SetRemainVelocityCallback(
+      const RemainVelocityCallback &remainVelocityCallback) {
+    remainVelocityCallback_ = remainVelocityCallback;
+  }
 
-    void SetCurrentPositionCallback(const std::function<double()>& currentPositionCallback)
-    {
-        currentPositionCallback_ = currentPositionCallback;
-    }
+  void SetScrollOverCallBack(const ScrollOverCallback &scrollOverCallback) {
+    scrollOverCallback_ = scrollOverCallback;
+  }
 
-    void SetOutBoundaryCallback(const OutBoundaryCallback& outBoundaryCallback)
-    {
-        outBoundaryCallback_ = outBoundaryCallback;
-    }
+  void
+  SetNotifyScrollOverCallBack(const ScrollOverCallback &scrollOverCallback) {
+    notifyScrollOverCallback_ = scrollOverCallback;
+  }
 
-    void SetDragEndCallback(const DragEndForRefreshCallback& dragEndCallback)
-    {
-        dragEndCallback_ = dragEndCallback;
-    }
+  void SetCurrentPositionCallback(
+      const std::function<double()> &currentPositionCallback) {
+    currentPositionCallback_ = currentPositionCallback;
+  }
 
-    void SetDragCancelCallback(const DragCancelRefreshCallback& dragCancelCallback)
-    {
-        dragCancelCallback_ = dragCancelCallback;
-    }
+  void SetOutBoundaryCallback(const OutBoundaryCallback &outBoundaryCallback) {
+    outBoundaryCallback_ = outBoundaryCallback;
+  }
 
-    const DragEndForRefreshCallback& GetDragEndCallback() const
-    {
-        return dragEndCallback_;
-    }
+  void SetDragEndCallback(const DragEndForRefreshCallback &dragEndCallback) {
+    dragEndCallback_ = dragEndCallback;
+  }
 
-    const DragCancelRefreshCallback& GetDragCancelCallback() const
-    {
-        return dragCancelCallback_;
-    }
+  void
+  SetDragCancelCallback(const DragCancelRefreshCallback &dragCancelCallback) {
+    dragCancelCallback_ = dragCancelCallback;
+  }
 
-    void SetWatchFixCallback(const WatchFixCallback& watchFixCallback)
-    {
-        watchFixCallback_ = watchFixCallback;
-    }
+  const DragEndForRefreshCallback &GetDragEndCallback() const {
+    return dragEndCallback_;
+  }
 
-    void MarkNeedCenterFix(bool needFix)
-    {
-        needCenterFix_ = needFix;
-    }
+  const DragCancelRefreshCallback &GetDragCancelCallback() const {
+    return dragCancelCallback_;
+  }
 
-    double GetCurrentVelocity() const
-    {
-        return currentVelocity_;
-    };
-
-    void SetIsReverseCallback(const IsReverseCallback& isReverseCallback)
-    {
-        isReverseCallback_ = isReverseCallback;
-    }
+  void SetWatchFixCallback(const WatchFixCallback &watchFixCallback) {
+    watchFixCallback_ = watchFixCallback;
+  }
 
-    void OnAnimateStop();
-    void ProcessScrollSnapStop();
-    void StartSpringMotion(
-        double mainPosition, double mainVelocity, const ExtentPair& extent, const ExtentPair& initExtent);
-    void UpdateSpringMotion(double mainPosition, const ExtentPair& extent, const ExtentPair& initExtent);
+  void MarkNeedCenterFix(bool needFix) { needCenterFix_ = needFix; }
 
-    void UpdateScrollSnapStartOffset(double offset);
-    void StartScrollSnapMotion(float predictSnapOffset, float scrollSnapVelocity);
-    void UpdateScrollSnapEndWithOffset(double offset);
+  double GetCurrentVelocity() const { return currentVelocity_; };
 
-    bool IsAnimationNotRunning() const;
+  void SetIsReverseCallback(const IsReverseCallback &isReverseCallback) {
+    isReverseCallback_ = isReverseCallback;
+  }
 
-    bool Idle() const;
+  void OnAnimateStop();
+  void ProcessScrollSnapStop();
+  void StartSpringMotion(double mainPosition, double mainVelocity,
+                         const ExtentPair &extent,
+                         const ExtentPair &initExtent);
+  void UpdateSpringMotion(double mainPosition, const ExtentPair &extent,
+                          const ExtentPair &initExtent);
 
-    bool IsStopped() const;
+  void UpdateScrollSnapStartOffset(double offset);
+  void StartScrollSnapMotion(float predictSnapOffset, float scrollSnapVelocity);
+  void UpdateScrollSnapEndWithOffset(double offset);
 
-    bool IsSpringStopped() const;
+  bool IsAnimationNotRunning() const;
 
-    bool IsSnapStopped() const;
+  bool Idle() const;
 
-    void StopScrollable();
+  bool IsStopped() const;
 
-    bool Available() const
-    {
-        return available_;
-    }
+  bool IsSpringStopped() const;
 
-    void MarkAvailable(bool available)
-    {
-        available_ = available;
-    }
+  bool IsSnapStopped() const;
 
-    WeakPtr<PipelineBase> GetContext() const
-    {
-        return context_;
-    }
+  void StopScrollable();
 
-    void SetNodeId(int32_t nodeId)
-    {
-        nodeId_ = nodeId;
-    }
+  bool Available() const { return available_; }
 
-    void SetNodeTag(const std::string& nodeTag)
-    {
-        nodeTag_ = nodeTag;
-    }
+  void MarkAvailable(bool available) { available_ = available; }
 
-    void ProcessScrollOverCallback(double velocity);
+  WeakPtr<PipelineBase> GetContext() const { return context_; }
 
-    void SetSlipFactor(double SlipFactor);
+  void SetNodeId(int32_t nodeId) { nodeId_ = nodeId; }
 
-    void ChangeMoveStatus(bool flag)
-    {
-        moved_ = flag;
-    }
+  void SetNodeTag(const std::string &nodeTag) { nodeTag_ = nodeTag; }
 
-    void SetOnScrollBegin(const ScrollBeginCallback& scrollBeginCallback)
-    {
-        scrollBeginCallback_ = scrollBeginCallback;
-    }
+  void ProcessScrollOverCallback(double velocity);
 
-    void SetOnContinuousSliding(const ContinuousSlidingCallback& continuousSlidingCallback)
-    {
-        continuousSlidingCallback_ = continuousSlidingCallback;
-    }
+  void SetSlipFactor(double SlipFactor);
 
-    void SetHandleScrollCallback(NestableScrollCallback&& func)
-    {
-        handleScrollCallback_ = std::move(func);
-    }
-    void SetOverScrollCallback(std::function<bool(float)>&& func)
-    {
-        overScrollCallback_ = std::move(func);
-    }
-    void StartScrollAnimation(float mainPosition, float velocity);
-    void SetOnScrollStartRec(std::function<void(float)>&& func)
-    {
-        onScrollStartRec_ = std::move(func);
-    }
-    void SetOnScrollEndRec(std::function<void(const std::optional<float>&)>&& func)
-    {
-        onScrollEndRec_ = std::move(func);
-    }
+  void ChangeMoveStatus(bool flag) { moved_ = flag; }
 
-    void SetEdgeEffect(EdgeEffect effect)
-    {
-        edgeEffect_ = effect;
-    }
+  void SetOnScrollBegin(const ScrollBeginCallback &scrollBeginCallback) {
+    scrollBeginCallback_ = scrollBeginCallback;
+  }
 
-    void SetOnScrollSnapCallback(const ScrollSnapCallback& scrollSnapCallback)
-    {
-        scrollSnapCallback_ = scrollSnapCallback;
-    }
-    void SetContinuousDragStatus(bool status)
-    {
-        continuousDragStatus_ = status;
-    }
-    void IncreaseContinueDragCount()
-    {
-        dragCount_++;
-    }
-    void ResetContinueDragCount()
-    {
-        dragCount_ = 1;
-    }
-    void SetDragStartPosition(double position)
-    {
-        dragStartPosition_ = position;
-    }
-    void SetDragEndPosition(double position)
-    {
-        dragEndPosition_ = position;
-    }
-    double GetDragOffset()
-    {
-        return dragEndPosition_ - dragStartPosition_;
-    }
+  void SetOnContinuousSliding(
+      const ContinuousSlidingCallback &continuousSlidingCallback) {
+    continuousSlidingCallback_ = continuousSlidingCallback;
+  }
 
-    void SetCalePredictSnapOffsetCallback(CalePredictSnapOffsetCallback&& calePredictSnapOffsetCallback)
-    {
-        calePredictSnapOffsetCallback_ = std::move(calePredictSnapOffsetCallback);
-    }
+  void SetHandleScrollCallback(NestableScrollCallback &&func) {
+    handleScrollCallback_ = std::move(func);
+  }
+  void SetOverScrollCallback(std::function<bool(float)> &&func) {
+    overScrollCallback_ = std::move(func);
+  }
+  void StartScrollAnimation(float mainPosition, float velocity);
+  void SetOnScrollStartRec(std::function<void(float)> &&func) {
+    onScrollStartRec_ = std::move(func);
+  }
+  void
+  SetOnScrollEndRec(std::function<void(const std::optional<float> &)> &&func) {
+    onScrollEndRec_ = std::move(func);
+  }
 
-    void SetNeedScrollSnapToSideCallback(NeedScrollSnapToSideCallback&& needScrollSnapToSideCallback)
-    {
-        needScrollSnapToSideCallback_ = std::move(needScrollSnapToSideCallback);
-    }
+  void SetEdgeEffect(EdgeEffect effect) { edgeEffect_ = effect; }
 
-    void ProcessScrollSnapSpringMotion(float scrollSnapDelta, float scrollSnapVelocity);
+  void SetOnScrollSnapCallback(const ScrollSnapCallback &scrollSnapCallback) {
+    scrollSnapCallback_ = scrollSnapCallback;
+  }
+  void SetContinuousDragStatus(bool status) { continuousDragStatus_ = status; }
+  void IncreaseContinueDragCount() { dragCount_++; }
+  void ResetContinueDragCount() { dragCount_ = 1; }
+  void SetDragStartPosition(double position) { dragStartPosition_ = position; }
+  void SetDragEndPosition(double position) { dragEndPosition_ = position; }
+  double GetDragOffset() { return dragEndPosition_ - dragStartPosition_; }
 
-    void StopSnapController()
-    {
-        if (!isSnapAnimationStop_) {
-            StopSnapAnimation();
-        }
-    }
+  void SetCalePredictSnapOffsetCallback(
+      CalePredictSnapOffsetCallback &&calePredictSnapOffsetCallback) {
+    calePredictSnapOffsetCallback_ = std::move(calePredictSnapOffsetCallback);
+  }
 
-    double GetCurrentPos() const
-    {
-        return currentPos_;
-    }
+  void SetNeedScrollSnapToSideCallback(
+      NeedScrollSnapToSideCallback &&needScrollSnapToSideCallback) {
+    needScrollSnapToSideCallback_ = std::move(needScrollSnapToSideCallback);
+  }
 
-    bool GetNeedScrollSnapChange() const
-    {
-        return needScrollSnapChange_;
-    }
+  void ProcessScrollSnapSpringMotion(float scrollSnapDelta,
+                                     float scrollSnapVelocity);
 
-    void AddPreviewMenuHandleDragEnd(GestureEventFunc&& actionEnd)
-    {
-        actionEnd_ = std::move(actionEnd);
+  void StopSnapController() {
+    if (!isSnapAnimationStop_) {
+      StopSnapAnimation();
     }
+  }
 
-    bool GetIsDragging() const
-    {
-        return isDragging_;
-    }
+  double GetCurrentPos() const { return currentPos_; }
 
-    void SetDragFRCSceneCallback(DragFRCSceneCallback&& dragFRCSceneCallback)
-    {
-        dragFRCSceneCallback_ = std::move(dragFRCSceneCallback);
-    }
+  bool GetNeedScrollSnapChange() const { return needScrollSnapChange_; }
 
-    float GetFinalPosition()
-    {
-        return finalPosition_;
-    }
+  void AddPreviewMenuHandleDragEnd(GestureEventFunc &&actionEnd) {
+    actionEnd_ = std::move(actionEnd);
+  }
 
-    float GetSnapFinalPosition()
-    {
-        return endPos_;
-    }
+  bool GetIsDragging() const { return isDragging_; }
 
-    void SetMaxFlingVelocity(double max)
-    {
-        double density = PipelineBase::GetCurrentDensity();
-        maxFlingVelocity_ = max * density;
-    }
+  void SetDragFRCSceneCallback(DragFRCSceneCallback &&dragFRCSceneCallback) {
+    dragFRCSceneCallback_ = std::move(dragFRCSceneCallback);
+  }
 
-    double GetMaxFlingVelocity() const
-    {
-        return maxFlingVelocity_;
-    }
+  float GetFinalPosition() { return finalPosition_; }
 
-    void StopFrictionAnimation();
-    void StopSpringAnimation();
-    void StopSnapAnimation();
-
-    RefPtr<NodeAnimatablePropertyFloat> GetFrictionProperty();
-    RefPtr<NodeAnimatablePropertyFloat> GetSpringProperty();
-    RefPtr<NodeAnimatablePropertyFloat> GetSnapProperty();
-
-    Axis GetPanDirection() const
-    {
-        CHECK_NULL_RETURN(panRecognizerNG_, Axis::NONE);
-        return panRecognizerNG_->GetAxisDirection();
-    }
+  float GetSnapFinalPosition() { return endPos_; }
 
-    void SetNestedScrolling(bool nestedScrolling)
-    {
-        nestedScrolling_ = nestedScrolling;
-    }
+  void SetMaxFlingVelocity(double max) {
+    double density = PipelineBase::GetCurrentDensity();
+    maxFlingVelocity_ = max * density;
+  }
 
-    bool GetNestedScrolling() const
-    {
-        return nestedScrolling_;
-    }
+  double GetMaxFlingVelocity() const { return maxFlingVelocity_; }
+
+  void StopFrictionAnimation();
+  void StopSpringAnimation();
+  void StopSnapAnimation();
+
+  RefPtr<NodeAnimatablePropertyFloat> GetFrictionProperty();
+  RefPtr<NodeAnimatablePropertyFloat> GetSpringProperty();
+  RefPtr<NodeAnimatablePropertyFloat> GetSnapProperty();
+
+  Axis GetPanDirection() const {
+    CHECK_NULL_RETURN(panRecognizerNG_, Axis::NONE);
+    return panRecognizerNG_->GetAxisDirection();
+  }
+
+  void SetNestedScrolling(bool nestedScrolling) {
+    nestedScrolling_ = nestedScrolling;
+  }
+
+  bool GetNestedScrolling() const { return nestedScrolling_; }
 
 private:
-    bool UpdateScrollPosition(double offset, int32_t source) const;
-    void ProcessSpringMotion(double position);
-    void ProcessScrollMotion(double position);
-    void ProcessScrollSnapMotion(double position);
-    void FixScrollMotion(float position, float initVelocity);
-    void ExecuteScrollBegin(double& mainDelta);
-    double ComputeCap(int dragCount);
-    double GetGain(double delta);
-    void SetDelayedTask();
-    void MarkNeedFlushAnimationStartTime();
-    float GetFrictionVelocityByFinalPosition(
-        float final, float position, float signum, float friction, float threshold = DEFAULT_MULTIPLIER);
+  bool UpdateScrollPosition(double offset, int32_t source) const;
+  void ProcessSpringMotion(double position);
+  void ProcessScrollMotion(double position);
+  void ProcessScrollSnapMotion(double position);
+  void FixScrollMotion(float position, float initVelocity);
+  void ExecuteScrollBegin(double &mainDelta);
+  double ComputeCap(int dragCount);
+  double GetGain(double delta);
+  void SetDelayedTask();
+  void MarkNeedFlushAnimationStartTime();
+  float
+  GetFrictionVelocityByFinalPosition(float final, float position, float signum,
+                                     float friction,
+                                     float threshold = DEFAULT_MULTIPLIER);
 
-    /**
-     * @brief Checks if the scroll event is caused by a mouse wheel.
-     *
-     * @param info The GestureEvent containing the scroll event information.
-     * @return true if the scroll event is caused by a mouse wheel, false otherwise.
-     */
-    static inline bool IsMouseWheelScroll(const GestureEvent& info);
+  /**
+   * @brief Checks if the scroll event is caused by a mouse wheel.
+   *
+   * @param info The GestureEvent containing the scroll event information.
+   * @return true if the scroll event is caused by a mouse wheel, false
+   * otherwise.
+   */
+  static inline bool IsMouseWheelScroll(const GestureEvent &info);
 
-    ScrollPositionCallback callback_;
-    ScrollEventCallback scrollEnd_;
-    ScrollEventCallback scrollEndCallback_;
-    ScrollEventCallback scrollTouchUpCallback_;
-    ScrollOverCallback scrollOverCallback_;       // scroll motion controller when edge set to spring
-    ScrollOverCallback notifyScrollOverCallback_; // scroll motion controller when edge set to spring
-    OutBoundaryCallback outBoundaryCallback_;     // whether out of boundary check when edge set to spring
-    std::function<double()> currentPositionCallback_;
-    IsReverseCallback isReverseCallback_;
+  ScrollPositionCallback callback_;
+  ScrollEventCallback scrollEnd_;
+  ScrollEventCallback scrollEndCallback_;
+  ScrollEventCallback scrollTouchUpCallback_;
+  ScrollOverCallback
+      scrollOverCallback_; // scroll motion controller when edge set to spring
+  ScrollOverCallback notifyScrollOverCallback_; // scroll motion controller when
+                                                // edge set to spring
+  OutBoundaryCallback outBoundaryCallback_;     // whether out of boundary check
+                                                // when edge set to spring
+  std::function<double()> currentPositionCallback_;
+  IsReverseCallback isReverseCallback_;
 
-    WatchFixCallback watchFixCallback_;
-    ScrollBeginCallback scrollBeginCallback_;
-    ScrollSnapCallback scrollSnapCallback_;
-    DragEndForRefreshCallback dragEndCallback_;
-    DragCancelRefreshCallback dragCancelCallback_;
-    ContinuousSlidingCallback continuousSlidingCallback_;
-    Axis axis_ = Axis::VERTICAL;
-    // used for ng structure.
-    RefPtr<NG::PanRecognizer> panRecognizerNG_;
+  WatchFixCallback watchFixCallback_;
+  ScrollBeginCallback scrollBeginCallback_;
+  ScrollSnapCallback scrollSnapCallback_;
+  DragEndForRefreshCallback dragEndCallback_;
+  DragCancelRefreshCallback dragCancelCallback_;
+  ContinuousSlidingCallback continuousSlidingCallback_;
+  Axis axis_ = Axis::VERTICAL;
+  // used for ng structure.
+  RefPtr<NG::PanRecognizer> panRecognizerNG_;
 
-    WeakPtr<PipelineBase> context_;
-    double currentPos_ = 0.0;
-    double currentVelocity_ = 0.0;
-    double maxFlingVelocity_ = 0.0;
-    bool scrollPause_ = false;
-    bool touchUp_ = false;
-    bool moved_ = false;
-    bool isTouching_ = false;
-    bool isDragging_ = false;
-    bool available_ = true;
-    bool needCenterFix_ = false;
-    bool isDragUpdateStop_ = false;
-    bool isFadingAway_ = false;
-    // The accessibilityId of UINode
-    int32_t nodeId_ = 0;
-    // The tag of UINode
-    std::string nodeTag_ = "Scrollable";
-    double slipFactor_ = 0.0;
-    static std::optional<double> sFriction_;
-    static std::optional<double> sVelocityScale_;
-    bool continuousDragStatus_ = false;
-    CancelableCallback<void()> task_;
-    int32_t dragCount_ = 0;
-    double lastPos_ = 0.0;
-    double dragStartPosition_ = 0.0;
-    double dragEndPosition_ = 0.0;
-    double lastVelocity_ = 0.0;
-    double friction_ = -1.0;
-    double velocityScale_ = 0.0;
-    double preGain_ = 1.0;
+  WeakPtr<PipelineBase> context_;
+  double currentPos_ = 0.0;
+  double currentVelocity_ = 0.0;
+  double maxFlingVelocity_ = 0.0;
+  bool scrollPause_ = false;
+  bool touchUp_ = false;
+  bool moved_ = false;
+  bool isTouching_ = false;
+  bool isDragging_ = false;
+  bool available_ = true;
+  bool needCenterFix_ = false;
+  bool isDragUpdateStop_ = false;
+  bool isFadingAway_ = false;
+  // The accessibilityId of UINode
+  int32_t nodeId_ = 0;
+  // The tag of UINode
+  std::string nodeTag_ = "Scrollable";
+  double slipFactor_ = 0.0;
+  static std::optional<double> sFriction_;
+  static std::optional<double> sVelocityScale_;
+  bool continuousDragStatus_ = false;
+  CancelableCallback<void()> task_;
+  int32_t dragCount_ = 0;
+  double lastPos_ = 0.0;
+  double dragStartPosition_ = 0.0;
+  double dragEndPosition_ = 0.0;
+  double lastVelocity_ = 0.0;
+  double friction_ = -1.0;
+  double velocityScale_ = 0.0;
+  double preGain_ = 1.0;
 #ifdef OHOS_PLATFORM
-    int64_t startIncreaseTime_ = 0;
+  int64_t startIncreaseTime_ = 0;
 #endif
 
-    // ScrollablePattern::HandleScroll
-    NestableScrollCallback handleScrollCallback_;
-    // ScrollablePattern::HandleOverScroll
-    std::function<bool(float)> overScrollCallback_;
-    // ScrollablePattern::onScrollStartRecursiveInner
-    std::function<void(float)> onScrollStartRec_;
-    // ScrollablePattern::onScrollEndRecursiveInner
-    std::function<void(const std::optional<float>&)> onScrollEndRec_;
-    // ScrollablePattern::RemainVelocityToChild
-    RemainVelocityCallback remainVelocityCallback_;
+  // ScrollablePattern::HandleScroll
+  NestableScrollCallback handleScrollCallback_;
+  // ScrollablePattern::HandleOverScroll
+  std::function<bool(float)> overScrollCallback_;
+  // ScrollablePattern::onScrollStartRecursiveInner
+  std::function<void(float)> onScrollStartRec_;
+  // ScrollablePattern::onScrollEndRecursiveInner
+  std::function<void(const std::optional<float> &)> onScrollEndRec_;
+  // ScrollablePattern::RemainVelocityToChild
+  RemainVelocityCallback remainVelocityCallback_;
 
-    EdgeEffect edgeEffect_ = EdgeEffect::NONE;
-    bool canOverScroll_ = true;
+  EdgeEffect edgeEffect_ = EdgeEffect::NONE;
+  bool canOverScroll_ = true;
 
-    // scrollSnap
-    bool needScrollSnapChange_ = false;
-    CalePredictSnapOffsetCallback calePredictSnapOffsetCallback_;
-    NeedScrollSnapToSideCallback needScrollSnapToSideCallback_;
-    GestureEventFunc actionEnd_;
+  // scrollSnap
+  bool needScrollSnapChange_ = false;
+  CalePredictSnapOffsetCallback calePredictSnapOffsetCallback_;
+  NeedScrollSnapToSideCallback needScrollSnapToSideCallback_;
+  GestureEventFunc actionEnd_;
 
-    DragFRCSceneCallback dragFRCSceneCallback_;
+  DragFRCSceneCallback dragFRCSceneCallback_;
 
-    uint64_t lastVsyncTime_ = 0;
-    RefPtr<NodeAnimatablePropertyFloat> frictionOffsetProperty_;
-    float finalPosition_ = 0.0f;
-    float lastPosition_ = 0.0f;
-    float initVelocity_ = 0.0f;
-    float frictionVelocity_ = 0.0f;
-    bool isFrictionAnimationStop_ = true;
+  uint64_t lastVsyncTime_ = 0;
+  RefPtr<NodeAnimatablePropertyFloat> frictionOffsetProperty_;
+  float finalPosition_ = 0.0f;
+  float lastPosition_ = 0.0f;
+  float initVelocity_ = 0.0f;
+  float frictionVelocity_ = 0.0f;
+  bool isFrictionAnimationStop_ = true;
 
-    RefPtr<NodeAnimatablePropertyFloat> springOffsetProperty_;
-    bool isSpringAnimationStop_ = true;
-    bool skipRestartSpring_ = false; // set to true when need to skip repeated spring animation
-    uint32_t updateSnapAnimationCount_ = 0;
-    uint32_t springAnimationCount_ = 0;
+  RefPtr<NodeAnimatablePropertyFloat> springOffsetProperty_;
+  bool isSpringAnimationStop_ = true;
+  bool skipRestartSpring_ =
+      false; // set to true when need to skip repeated spring animation
+  uint32_t updateSnapAnimationCount_ = 0;
+  uint32_t springAnimationCount_ = 0;
 
-    RefPtr<NodeAnimatablePropertyFloat> snapOffsetProperty_;
-    bool isSnapAnimationStop_ = true;
-    bool isSnapScrollAnimationStop_ = true;
-    float snapVelocity_ = 0.0f;
-    float endPos_ = 0.0;
-    bool isSnapAnimation_ = false;
-    bool nestedScrolling_ = false;
+  RefPtr<NodeAnimatablePropertyFloat> snapOffsetProperty_;
+  bool isSnapAnimationStop_ = true;
+  bool isSnapScrollAnimationStop_ = true;
+  float snapVelocity_ = 0.0f;
+  float endPos_ = 0.0;
+  bool isSnapAnimation_ = false;
+  bool nestedScrolling_ = false;
 };
 
 } // namespace OHOS::Ace::NG

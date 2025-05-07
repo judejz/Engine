@@ -18,8 +18,8 @@
 
 #include "resource_manager.h"
 
-#include "base/utils/utils.h"
 #include "base/utils/resource_configuration.h"
+#include "base/utils/utils.h"
 #include "core/common/ace_application_info.h"
 
 namespace OHOS::Ace {
@@ -27,13 +27,16 @@ namespace OHOS::Ace {
 constexpr double DPI_BASE = 160.0;
 
 Global::Resource::DeviceType ConvertDeviceTypeToGlobal(DeviceType type);
-Global::Resource::Direction ConvertDirectionToGlobal(DeviceOrientation orientation);
+Global::Resource::Direction
+ConvertDirectionToGlobal(DeviceOrientation orientation);
 Global::Resource::ScreenDensity ConvertDensityToGlobal(double density);
 Global::Resource::ColorMode ConvertColorModeToGlobal(ColorMode colorMode);
-std::shared_ptr<Global::Resource::ResConfig> ConvertConfigToGlobal(const ResourceConfiguration& config);
+std::shared_ptr<Global::Resource::ResConfig>
+ConvertConfigToGlobal(const ResourceConfiguration &config);
 
 DeviceType ConvertDeviceTypeToAce(Global::Resource::DeviceType type);
-DeviceOrientation ConvertDirectionToAce(Global::Resource::Direction orientation);
+DeviceOrientation
+ConvertDirectionToAce(Global::Resource::Direction orientation);
 double ConvertDensityToAce(Global::Resource::ScreenDensity density);
 
 } // namespace OHOS::Ace

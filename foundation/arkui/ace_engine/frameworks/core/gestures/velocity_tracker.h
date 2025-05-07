@@ -26,119 +26,100 @@ namespace OHOS::Ace {
 
 class VelocityTracker final {
 public:
-    VelocityTracker() = default;
-    explicit VelocityTracker(Axis mainAxis) : mainAxis_(mainAxis) {}
-    ~VelocityTracker() = default;
+  VelocityTracker() = default;
+  explicit VelocityTracker(Axis mainAxis) : mainAxis_(mainAxis) {}
+  ~VelocityTracker() = default;
 
-    static constexpr int32_t LEAST_SQUARE_PARAM_NUM = 3;
-    static constexpr int32_t POINT_NUMBER = 5;
+  static constexpr int32_t LEAST_SQUARE_PARAM_NUM = 3;
+  static constexpr int32_t POINT_NUMBER = 5;
 
-    void Reset()
-    {
-        lastPosition_.Reset();
-        velocity_.Reset();
-        delta_.Reset();
-        isFirstPoint_ = true;
-        xAxis_.Reset();
-        yAxis_.Reset();
+  void Reset() {
+    lastPosition_.Reset();
+    velocity_.Reset();
+    delta_.Reset();
+    isFirstPoint_ = true;
+    xAxis_.Reset();
+    yAxis_.Reset();
+  }
+
+  void UpdateTouchPoint(const TouchEvent &event, bool end = false);
+
+  void UpdateTrackerPoint(double x, double y, const TimeStamp &time,
+                          bool end = false);
+
+  const TouchEvent &GetFirstTrackPoint() const { return firstTrackPoint_; }
+
+  const TouchEvent &GetCurrentTrackPoint() const { return currentTrackPoint_; }
+
+  const Offset &GetPosition() const { return lastPosition_; }
+
+  const Offset &GetDelta() const { return delta_; }
+
+  const Velocity &GetVelocity() {
+    UpdateVelocity();
+    return velocity_;
+  }
+
+  void SetMainAxis(Axis axis) { mainAxis_ = axis; }
+
+  double GetMainAxisPos() const {
+    switch (mainAxis_) {
+    case Axis::FREE:
+      return lastPosition_.GetDistance();
+    case Axis::HORIZONTAL:
+      return lastPosition_.GetX();
+    case Axis::VERTICAL:
+      return lastPosition_.GetY();
+    default:
+      return 0.0;
     }
+  }
 
-    void UpdateTouchPoint(const TouchEvent& event, bool end = false);
-
-    void UpdateTrackerPoint(double x, double y, const TimeStamp& time, bool end = false);
-
-    const TouchEvent& GetFirstTrackPoint() const
-    {
-        return firstTrackPoint_;
+  double GetMainAxisDeltaPos() const {
+    switch (mainAxis_) {
+    case Axis::FREE:
+      return delta_.GetDistance();
+    case Axis::HORIZONTAL:
+      return delta_.GetX();
+    case Axis::VERTICAL:
+      return delta_.GetY();
+    default:
+      return 0.0;
     }
+  }
 
-    const TouchEvent& GetCurrentTrackPoint() const
-    {
-        return currentTrackPoint_;
+  double GetMainAxisVelocity() {
+    UpdateVelocity();
+    switch (mainAxis_) {
+    case Axis::FREE:
+      return velocity_.GetVelocityValue();
+    case Axis::HORIZONTAL:
+      return velocity_.GetVelocityX();
+    case Axis::VERTICAL:
+      return velocity_.GetVelocityY();
+    default:
+      return 0.0;
     }
+  }
 
-    const Offset& GetPosition() const
-    {
-        return lastPosition_;
-    }
-
-    const Offset& GetDelta() const
-    {
-        return delta_;
-    }
-
-    const Velocity& GetVelocity()
-    {
-        UpdateVelocity();
-        return velocity_;
-    }
-
-    void SetMainAxis(Axis axis)
-    {
-        mainAxis_ = axis;
-    }
-
-    double GetMainAxisPos() const
-    {
-        switch (mainAxis_) {
-            case Axis::FREE:
-                return lastPosition_.GetDistance();
-            case Axis::HORIZONTAL:
-                return lastPosition_.GetX();
-            case Axis::VERTICAL:
-                return lastPosition_.GetY();
-            default:
-                return 0.0;
-        }
-    }
-
-    double GetMainAxisDeltaPos() const
-    {
-        switch (mainAxis_) {
-            case Axis::FREE:
-                return delta_.GetDistance();
-            case Axis::HORIZONTAL:
-                return delta_.GetX();
-            case Axis::VERTICAL:
-                return delta_.GetY();
-            default:
-                return 0.0;
-        }
-    }
-
-    double GetMainAxisVelocity()
-    {
-        UpdateVelocity();
-        switch (mainAxis_) {
-            case Axis::FREE:
-                return velocity_.GetVelocityValue();
-            case Axis::HORIZONTAL:
-                return velocity_.GetVelocityX();
-            case Axis::VERTICAL:
-                return velocity_.GetVelocityY();
-            default:
-                return 0.0;
-        }
-    }
-
-    void DumpVelocityPoints() const;
+  void DumpVelocityPoints() const;
 
 private:
-    void UpdateVelocity();
+  void UpdateVelocity();
 
-    Axis mainAxis_ { Axis::FREE };
-    TouchEvent firstTrackPoint_;
-    TouchEvent currentTrackPoint_;
-    Offset lastPosition_;
-    Velocity velocity_;
-    Offset delta_;
-    Offset offset_;
-    bool isFirstPoint_ = true;
-    TimeStamp lastTimePoint_;
-    TimeStamp firstPointTime_;
-    LeastSquareImpl xAxis_ { LEAST_SQUARE_PARAM_NUM, POINT_NUMBER };
-    LeastSquareImpl yAxis_ { LEAST_SQUARE_PARAM_NUM, POINT_NUMBER };
-    bool isVelocityDone_ = false;
+  Axis mainAxis_{Axis::FREE};
+  TouchEvent firstTrackPoint_;
+  TouchEvent currentTrackPoint_;
+  Offset lastPosition_;
+  Velocity velocity_;
+  Offset delta_;
+  Offset offset_;
+  bool isFirstPoint_ = true;
+  TimeStamp lastTimePoint_;
+  TimeStamp firstPointTime_;
+  LeastSquareImpl xAxis_{LEAST_SQUARE_PARAM_NUM, POINT_NUMBER};
+  LeastSquareImpl yAxis_{LEAST_SQUARE_PARAM_NUM, POINT_NUMBER};
+  bool isVelocityDone_ = false;
 };
 
 } // namespace OHOS::Ace

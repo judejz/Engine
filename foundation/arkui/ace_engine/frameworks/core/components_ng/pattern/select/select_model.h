@@ -28,82 +28,87 @@
 
 namespace OHOS::Ace {
 enum class ArrowPosition {
-    END = 0,
-    START,
+  END = 0,
+  START,
 };
 
 enum class MenuAlignType {
-    START = 0,
-    CENTER,
-    END,
+  START = 0,
+  CENTER,
+  END,
 };
 
 struct MenuAlign {
-    MenuAlignType alignType = MenuAlignType::START;
-    DimensionOffset offset = DimensionOffset(Dimension(0, DimensionUnit::VP), Dimension(0, DimensionUnit::VP));
+  MenuAlignType alignType = MenuAlignType::START;
+  DimensionOffset offset = DimensionOffset(Dimension(0, DimensionUnit::VP),
+                                           Dimension(0, DimensionUnit::VP));
 };
 
 struct SelectParam {
-    std::string text;
-    std::string icon;
-    std::function<void(WeakPtr<NG::FrameNode>)> symbolIcon = nullptr;
-    RefPtr<SymbolModifier> symbolModifier = nullptr;
+  std::string text;
+  std::string icon;
+  std::function<void(WeakPtr<NG::FrameNode>)> symbolIcon = nullptr;
+  RefPtr<SymbolModifier> symbolModifier = nullptr;
 };
 
 class ACE_FORCE_EXPORT SelectModel {
 public:
-    static SelectModel* GetInstance();
-    virtual ~SelectModel() = default;
+  static SelectModel *GetInstance();
+  virtual ~SelectModel() = default;
 
-    virtual void Create(const std::vector<SelectParam>& params);
-    virtual void SetSelected(int32_t idx);
-    virtual void SetValue(const std::string& value);
-    virtual void SetFontSize(const Dimension& value);
-    virtual void SetFontWeight(const FontWeight& value);
-    virtual void SetFontFamily(const std::vector<std::string>& value);
-    virtual void SetItalicFontStyle(const Ace::FontStyle& value);
-    virtual void SetFontColor(const Color& color);
-    virtual void SetSelectedOptionBgColor(const Color& color);
-    virtual void SetSelectedOptionFontSize(const Dimension& value);
-    virtual void SetSelectedOptionFontWeight(const FontWeight& value);
-    virtual void SetSelectedOptionFontFamily(const std::vector<std::string>& value);
-    virtual void SetSelectedOptionItalicFontStyle(const Ace::FontStyle& value);
-    virtual void SetSelectedOptionFontColor(const Color& color);
-    virtual void SetOptionBgColor(const Color& color);
-    virtual void SetOptionFontSize(const Dimension& value);
-    virtual void SetOptionFontWeight(const FontWeight& value);
-    virtual void SetOptionFontFamily(const std::vector<std::string>& value);
-    virtual void SetOptionItalicFontStyle(const Ace::FontStyle& value);
-    virtual void SetOptionFontColor(const Color& color);
-    virtual void SetOnSelect(NG::SelectEvent&& onSelect);
-    virtual void SetWidth(Dimension& value);
-    virtual void SetHeight(Dimension& value);
-    virtual void SetSize(Dimension& width, Dimension& height);
-    virtual void SetPaddings(const std::optional<CalcDimension>& top, const std::optional<CalcDimension>& bottom,
-        const std::optional<CalcDimension>& left, const std::optional<CalcDimension>& right);
-    virtual void SetPadding(const CalcDimension& value);
-    virtual void SetPaddingLeft(const CalcDimension& value);
-    virtual void SetPaddingTop(const CalcDimension& value);
-    virtual void SetPaddingRight(const CalcDimension& value);
-    virtual void SetPaddingBottom(const CalcDimension& value);
-    virtual void SetSpace(const Dimension& value);
-    virtual void SetArrowPosition(const ArrowPosition value);
-    virtual void SetMenuAlign(const MenuAlign& menuAlign);
-    virtual void SetSelectChangeEvent(NG::SelectChangeEvent&& selectChangeEvent);
-    virtual void SetValueChangeEvent(NG::ValueChangeEvent&& valueChangeEvent);
-    virtual void SetOptionWidth(const Dimension& value);
-    virtual void SetOptionHeight(const Dimension& value);
-    virtual void SetOptionWidthFitTrigger(bool isFitTrigger);
-    virtual void SetHasOptionWidth(bool hasOptionWidth);
-    virtual void SetMenuBackgroundColor(const Color& color);
-    virtual void SetMenuBackgroundBlurStyle(const BlurStyleOption& blurStyle);
-    virtual void SetDivider(const NG::SelectDivider& divider);
-    virtual void SetControlSize(const std::optional<ControlSize>& controlSize);
-    virtual void SetLayoutDirection(TextDirection value);
-    virtual ControlSize GetControlSize();
+  virtual void Create(const std::vector<SelectParam> &params);
+  virtual void SetSelected(int32_t idx);
+  virtual void SetValue(const std::string &value);
+  virtual void SetFontSize(const Dimension &value);
+  virtual void SetFontWeight(const FontWeight &value);
+  virtual void SetFontFamily(const std::vector<std::string> &value);
+  virtual void SetItalicFontStyle(const Ace::FontStyle &value);
+  virtual void SetFontColor(const Color &color);
+  virtual void SetSelectedOptionBgColor(const Color &color);
+  virtual void SetSelectedOptionFontSize(const Dimension &value);
+  virtual void SetSelectedOptionFontWeight(const FontWeight &value);
+  virtual void
+  SetSelectedOptionFontFamily(const std::vector<std::string> &value);
+  virtual void SetSelectedOptionItalicFontStyle(const Ace::FontStyle &value);
+  virtual void SetSelectedOptionFontColor(const Color &color);
+  virtual void SetOptionBgColor(const Color &color);
+  virtual void SetOptionFontSize(const Dimension &value);
+  virtual void SetOptionFontWeight(const FontWeight &value);
+  virtual void SetOptionFontFamily(const std::vector<std::string> &value);
+  virtual void SetOptionItalicFontStyle(const Ace::FontStyle &value);
+  virtual void SetOptionFontColor(const Color &color);
+  virtual void SetOnSelect(NG::SelectEvent &&onSelect);
+  virtual void SetWidth(Dimension &value);
+  virtual void SetHeight(Dimension &value);
+  virtual void SetSize(Dimension &width, Dimension &height);
+  virtual void SetPaddings(const std::optional<CalcDimension> &top,
+                           const std::optional<CalcDimension> &bottom,
+                           const std::optional<CalcDimension> &left,
+                           const std::optional<CalcDimension> &right);
+  virtual void SetPadding(const CalcDimension &value);
+  virtual void SetPaddingLeft(const CalcDimension &value);
+  virtual void SetPaddingTop(const CalcDimension &value);
+  virtual void SetPaddingRight(const CalcDimension &value);
+  virtual void SetPaddingBottom(const CalcDimension &value);
+  virtual void SetSpace(const Dimension &value);
+  virtual void SetArrowPosition(const ArrowPosition value);
+  virtual void SetMenuAlign(const MenuAlign &menuAlign);
+  virtual void SetSelectChangeEvent(NG::SelectChangeEvent &&selectChangeEvent);
+  virtual void SetValueChangeEvent(NG::ValueChangeEvent &&valueChangeEvent);
+  virtual void SetOptionWidth(const Dimension &value);
+  virtual void SetOptionHeight(const Dimension &value);
+  virtual void SetOptionWidthFitTrigger(bool isFitTrigger);
+  virtual void SetHasOptionWidth(bool hasOptionWidth);
+  virtual void SetMenuBackgroundColor(const Color &color);
+  virtual void SetMenuBackgroundBlurStyle(const BlurStyleOption &blurStyle);
+  virtual void SetDivider(const NG::SelectDivider &divider);
+  virtual void SetControlSize(const std::optional<ControlSize> &controlSize);
+  virtual void SetLayoutDirection(TextDirection value);
+  virtual ControlSize GetControlSize();
+
 private:
-    static std::unique_ptr<SelectModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<SelectModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

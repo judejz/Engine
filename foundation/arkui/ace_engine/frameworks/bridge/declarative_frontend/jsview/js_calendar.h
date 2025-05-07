@@ -24,38 +24,43 @@ namespace OHOS::Ace::Framework {
 
 class JSCalendar : public JSViewAbstract, public JSInteractableView {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
 
-    static void SetCalendarData(
-        const JSRef<JSObject>& obj, MonthState monthState, const RefPtr<CalendarComponentV2>& component);
-    static ObtainedMonth GetCalendarData(const JSRef<JSObject>& obj, MonthState monthState);
-    static void SetCurrentData(const JSRef<JSObject>& obj, const RefPtr<CalendarComponentV2>& component);
-    static ObtainedMonth GetCurrentData(const JSRef<JSObject>& obj);
-    static void SetPreData(const JSRef<JSObject>& obj, const RefPtr<CalendarComponentV2>& component);
-    static ObtainedMonth GetPreData(const JSRef<JSObject>& obj);
-    static void SetNextData(const JSRef<JSObject>& obj, const RefPtr<CalendarComponentV2>& component);
-    static ObtainedMonth GetNextData(const JSRef<JSObject>& obj);
-    static void SetCardCalendar(bool cardCalendar);
-    static void SetDate(const JSRef<JSObject>& obj, const RefPtr<CalendarComponentV2>& component);
-    static void SetHolidays(const std::string& holidays);
-    static void SetOffDays(int32_t offDays);
-    static void SetShowHoliday(const JSCallbackInfo& info);
-    static void SetShowLunar(const JSCallbackInfo& info);
-    static void SetNeedSlide(const JSCallbackInfo& info);
-    static void SetStartOfWeek(const JSCallbackInfo& info);
-    static void SetWorkDays(const std::string& workDays);
-    static void SetDirection(const JSCallbackInfo& info);
-    static void SetCurrentDayStyle(const JSCallbackInfo& info);
-    static void SetNonCurrentDayStyle(const JSCallbackInfo& info);
-    static void SetTodayStyle(const JSCallbackInfo& info);
-    static void SetWeekStyle(const JSCallbackInfo& info);
-    static void SetWorkStateStyle(const JSCallbackInfo& info);
-    static void JsOnSelectedChange(const JSCallbackInfo& info);
-    static void JsOnRequestData(const JSCallbackInfo& info);
+  static void SetCalendarData(const JSRef<JSObject> &obj, MonthState monthState,
+                              const RefPtr<CalendarComponentV2> &component);
+  static ObtainedMonth GetCalendarData(const JSRef<JSObject> &obj,
+                                       MonthState monthState);
+  static void SetCurrentData(const JSRef<JSObject> &obj,
+                             const RefPtr<CalendarComponentV2> &component);
+  static ObtainedMonth GetCurrentData(const JSRef<JSObject> &obj);
+  static void SetPreData(const JSRef<JSObject> &obj,
+                         const RefPtr<CalendarComponentV2> &component);
+  static ObtainedMonth GetPreData(const JSRef<JSObject> &obj);
+  static void SetNextData(const JSRef<JSObject> &obj,
+                          const RefPtr<CalendarComponentV2> &component);
+  static ObtainedMonth GetNextData(const JSRef<JSObject> &obj);
+  static void SetCardCalendar(bool cardCalendar);
+  static void SetDate(const JSRef<JSObject> &obj,
+                      const RefPtr<CalendarComponentV2> &component);
+  static void SetHolidays(const std::string &holidays);
+  static void SetOffDays(int32_t offDays);
+  static void SetShowHoliday(const JSCallbackInfo &info);
+  static void SetShowLunar(const JSCallbackInfo &info);
+  static void SetNeedSlide(const JSCallbackInfo &info);
+  static void SetStartOfWeek(const JSCallbackInfo &info);
+  static void SetWorkDays(const std::string &workDays);
+  static void SetDirection(const JSCallbackInfo &info);
+  static void SetCurrentDayStyle(const JSCallbackInfo &info);
+  static void SetNonCurrentDayStyle(const JSCallbackInfo &info);
+  static void SetTodayStyle(const JSCallbackInfo &info);
+  static void SetWeekStyle(const JSCallbackInfo &info);
+  static void SetWorkStateStyle(const JSCallbackInfo &info);
+  static void JsOnSelectedChange(const JSCallbackInfo &info);
+  static void JsOnRequestData(const JSCallbackInfo &info);
 
 private:
-    static RefPtr<CalendarComponentV2> GetComponent();
+  static RefPtr<CalendarComponentV2> GetComponent();
 };
 
 } // namespace OHOS::Ace::Framework

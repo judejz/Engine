@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <netdb.h>
 #include <gtest/gtest.h>
+#include <netdb.h>
 #include <sys/socket.h>
 
 #include "i_net_monitor_callback.h"
@@ -31,62 +31,56 @@ constexpr uint32_t TEST_NETID = 999;
 
 class TestMonitorCallback : public INetMonitorCallback {
 public:
-    inline void OnHandleNetMonitorResult(NetDetectionStatus netDetectionState, const std::string &urlRedirect) override
-    {
-        (void)netDetectionState;
-        (void)urlRedirect;
-    }
+  inline void
+  OnHandleNetMonitorResult(NetDetectionStatus netDetectionState,
+                           const std::string &urlRedirect) override {
+    (void)netDetectionState;
+    (void)urlRedirect;
+  }
 };
 } // namespace
 
 class NetMonitorTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
-    static inline std::shared_ptr<INetMonitorCallback> callback_ = std::make_shared<TestMonitorCallback>();
-    static inline std::shared_ptr<NetMonitor> instance_ =
-        std::make_shared<NetMonitor>(TEST_NETID, BEARER_DEFAULT, NetLinkInfo(), callback_);
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
+  static inline std::shared_ptr<INetMonitorCallback> callback_ =
+      std::make_shared<TestMonitorCallback>();
+  static inline std::shared_ptr<NetMonitor> instance_ =
+      std::make_shared<NetMonitor>(TEST_NETID, BEARER_DEFAULT, NetLinkInfo(),
+                                   callback_);
 };
 
-void NetMonitorTest::SetUpTestCase()
-{
-    instance_->Start();
-}
+void NetMonitorTest::SetUpTestCase() { instance_->Start(); }
 
-void NetMonitorTest::TearDownTestCase()
-{
-    instance_->Stop();
-}
+void NetMonitorTest::TearDownTestCase() { instance_->Stop(); }
 
 void NetMonitorTest::SetUp() {}
 
 void NetMonitorTest::TearDown() {}
 
-HWTEST_F(NetMonitorTest, IsDetectingTest001, TestSize.Level1)
-{
-    bool ret = instance_->IsDetecting();
-    EXPECT_TRUE(ret);
-    instance_->Detection();
-    instance_->Stop();
+HWTEST_F(NetMonitorTest, IsDetectingTest001, TestSize.Level1) {
+  bool ret = instance_->IsDetecting();
+  EXPECT_TRUE(ret);
+  instance_->Detection();
+  instance_->Stop();
 }
 
-HWTEST_F(NetMonitorTest, SendHttpProbe001, TestSize.Level1)
-{
-    std::string domain;
-    std::string urlPath;
-    NetHttpProbeResult probeResult = instance_->SendProbe();
-    EXPECT_EQ(probeResult.IsFailed(), true);
+HWTEST_F(NetMonitorTest, SendHttpProbe001, TestSize.Level1) {
+  std::string domain;
+  std::string urlPath;
+  NetHttpProbeResult probeResult = instance_->SendProbe();
+  EXPECT_EQ(probeResult.IsFailed(), true);
 }
 
-HWTEST_F(NetMonitorTest, GetHttpProbeUrlFromConfig001, TestSize.Level1)
-{
-    instance_->GetHttpProbeUrlFromConfig();
-    EXPECT_FALSE(instance_->httpUrl_.empty());
-    EXPECT_FALSE(instance_->httpsUrl_.empty());
-    EXPECT_FALSE(instance_->fallbackHttpUrl_.empty());
-    EXPECT_FALSE(instance_->fallbackHttpsUrl_.empty());
+HWTEST_F(NetMonitorTest, GetHttpProbeUrlFromConfig001, TestSize.Level1) {
+  instance_->GetHttpProbeUrlFromConfig();
+  EXPECT_FALSE(instance_->httpUrl_.empty());
+  EXPECT_FALSE(instance_->httpsUrl_.empty());
+  EXPECT_FALSE(instance_->fallbackHttpUrl_.empty());
+  EXPECT_FALSE(instance_->fallbackHttpsUrl_.empty());
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -22,48 +22,54 @@
 
 namespace OHOS::Ace::NG {
 class MockPattern : public Pattern {
-    DECLARE_ACE_TYPE(MockPattern, Pattern);
+  DECLARE_ACE_TYPE(MockPattern, Pattern);
 
 public:
-    MockPattern() = default;
-    ~MockPattern() override = default;
+  MockPattern() = default;
+  ~MockPattern() override = default;
 
-    MOCK_CONST_METHOD0(IsAtomicNode, bool());
-    MOCK_CONST_METHOD0(GetContextParam, std::optional<RenderContext::ContextParam>());
-    MOCK_CONST_METHOD0(GetOverridePaintRect, std::optional<RectF>());
-    MOCK_METHOD0(CreateAccessibilityProperty, RefPtr<AccessibilityProperty>());
-    MOCK_METHOD0(CreatePaintProperty, RefPtr<PaintProperty>());
-    MOCK_METHOD0(CreateLayoutProperty, RefPtr<LayoutProperty>());
-    MOCK_METHOD0(CreateLayoutAlgorithm, RefPtr<LayoutAlgorithm>());
-    MOCK_METHOD0(CreateNodePaintMethod, RefPtr<NodePaintMethod>());
-    MOCK_METHOD0(CreateEventHub, RefPtr<EventHub>());
-    MOCK_METHOD0(OnContextAttached, void());
-    MOCK_METHOD0(OnModifyDone, void());
-    MOCK_METHOD0(OnMountToParentDone, void());
-    MOCK_CONST_METHOD0(IsRootPattern, bool());
-    MOCK_CONST_METHOD0(IsMeasureBoundary, bool());
-    MOCK_CONST_METHOD0(IsRenderBoundary, bool());
-    MOCK_METHOD3(OnDirtyLayoutWrapperSwap, bool(const RefPtr<LayoutWrapper>& dirty, bool skipMeasure, bool skipLayout));
-    MOCK_METHOD2(
-        OnDirtyLayoutWrapperSwap, bool(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& changeConfig));
-    MOCK_METHOD0(DumpInfo, void());
-    MOCK_METHOD0(OnRebuildFrame, void());
-    MOCK_METHOD0(BeforeCreateLayoutWrapper, void());
-    MOCK_METHOD0(BeforeCreatePaintWrapper, void());
-    MOCK_METHOD0(GetScopeFocusAlgorithm, ScopeFocusAlgorithm());
-    MOCK_METHOD0(OnInActive, void());
-    MOCK_METHOD0(OnActive, void());
-    MOCK_METHOD0(OnWindowShow, void());
-    MOCK_METHOD0(OnWindowHide, void());
-    MOCK_METHOD0(OnWindowFocused, void());
-    MOCK_METHOD0(OnWindowUnfocused, void());
-    MOCK_METHOD1(OnNotifyMemoryLevel, void(int32_t level));
-    MOCK_METHOD0(OnAttachToFrameNode, void());
-    MOCK_METHOD1(OnDetachFromFrameNode, void(FrameNode* frameNode));
-    MOCK_CONST_METHOD2(ToJsonValue, void(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter));
-    MOCK_METHOD0(ProvideRestoreInfo, std::string());
-    MOCK_METHOD0(OnAreaChangedInner, void());
-    MOCK_METHOD3(OnWindowSizeChanged, void(int32_t width, int32_t height, WindowSizeChangeReason type));
+  MOCK_CONST_METHOD0(IsAtomicNode, bool());
+  MOCK_CONST_METHOD0(GetContextParam,
+                     std::optional<RenderContext::ContextParam>());
+  MOCK_CONST_METHOD0(GetOverridePaintRect, std::optional<RectF>());
+  MOCK_METHOD0(CreateAccessibilityProperty, RefPtr<AccessibilityProperty>());
+  MOCK_METHOD0(CreatePaintProperty, RefPtr<PaintProperty>());
+  MOCK_METHOD0(CreateLayoutProperty, RefPtr<LayoutProperty>());
+  MOCK_METHOD0(CreateLayoutAlgorithm, RefPtr<LayoutAlgorithm>());
+  MOCK_METHOD0(CreateNodePaintMethod, RefPtr<NodePaintMethod>());
+  MOCK_METHOD0(CreateEventHub, RefPtr<EventHub>());
+  MOCK_METHOD0(OnContextAttached, void());
+  MOCK_METHOD0(OnModifyDone, void());
+  MOCK_METHOD0(OnMountToParentDone, void());
+  MOCK_CONST_METHOD0(IsRootPattern, bool());
+  MOCK_CONST_METHOD0(IsMeasureBoundary, bool());
+  MOCK_CONST_METHOD0(IsRenderBoundary, bool());
+  MOCK_METHOD3(OnDirtyLayoutWrapperSwap,
+               bool(const RefPtr<LayoutWrapper> &dirty, bool skipMeasure,
+                    bool skipLayout));
+  MOCK_METHOD2(OnDirtyLayoutWrapperSwap,
+               bool(const RefPtr<LayoutWrapper> &dirty,
+                    const DirtySwapConfig &changeConfig));
+  MOCK_METHOD0(DumpInfo, void());
+  MOCK_METHOD0(OnRebuildFrame, void());
+  MOCK_METHOD0(BeforeCreateLayoutWrapper, void());
+  MOCK_METHOD0(BeforeCreatePaintWrapper, void());
+  MOCK_METHOD0(GetScopeFocusAlgorithm, ScopeFocusAlgorithm());
+  MOCK_METHOD0(OnInActive, void());
+  MOCK_METHOD0(OnActive, void());
+  MOCK_METHOD0(OnWindowShow, void());
+  MOCK_METHOD0(OnWindowHide, void());
+  MOCK_METHOD0(OnWindowFocused, void());
+  MOCK_METHOD0(OnWindowUnfocused, void());
+  MOCK_METHOD1(OnNotifyMemoryLevel, void(int32_t level));
+  MOCK_METHOD0(OnAttachToFrameNode, void());
+  MOCK_METHOD1(OnDetachFromFrameNode, void(FrameNode *frameNode));
+  MOCK_CONST_METHOD2(ToJsonValue, void(std::unique_ptr<JsonValue> &json,
+                                       const InspectorFilter &filter));
+  MOCK_METHOD0(ProvideRestoreInfo, std::string());
+  MOCK_METHOD0(OnAreaChangedInner, void());
+  MOCK_METHOD3(OnWindowSizeChanged, void(int32_t width, int32_t height,
+                                         WindowSizeChangeReason type));
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_PATTERN_H

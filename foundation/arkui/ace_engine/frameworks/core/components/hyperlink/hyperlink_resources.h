@@ -26,25 +26,27 @@ namespace OHOS::Ace {
 constexpr int64_t INVALID_ID = -1;
 
 class HyperlinkResources : public virtual AceType {
-    DECLARE_ACE_TYPE(HyperlinkResources, AceType);
+  DECLARE_ACE_TYPE(HyperlinkResources, AceType);
 
 public:
-    explicit HyperlinkResources(const WeakPtr<PipelineContext>& context) : context_(context) {}
-    ~HyperlinkResources() override;
-    std::string CallResRegisterMethod(const std::string& method, const std::string& param);
-    void StartAbility(const std::string& address);
-    void CreatePlatformResource(const WeakPtr<PipelineContext>& context);
+  explicit HyperlinkResources(const WeakPtr<PipelineContext> &context)
+      : context_(context) {}
+  ~HyperlinkResources() override;
+  std::string CallResRegisterMethod(const std::string &method,
+                                    const std::string &param);
+  void StartAbility(const std::string &address);
+  void CreatePlatformResource(const WeakPtr<PipelineContext> &context);
 
 protected:
-    std::string MakeResourceHash() const;
-    std::string MakeMethodHash(const std::string& method) const;
-    WeakPtr<PipelineContext> context_;
+  std::string MakeResourceHash() const;
+  std::string MakeMethodHash(const std::string &method) const;
+  WeakPtr<PipelineContext> context_;
 
 private:
-    void CreatePluginResource(const WeakPtr<PipelineContext>& context);
-    void ReleasePluginResource();
-    int64_t id_ = INVALID_ID;
-    std::string hash_;
+  void CreatePluginResource(const WeakPtr<PipelineContext> &context);
+  void ReleasePluginResource();
+  int64_t id_ = INVALID_ID;
+  std::string hash_;
 };
 
 } // namespace OHOS::Ace

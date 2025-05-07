@@ -23,10 +23,10 @@ namespace OHOS {
 namespace Rosen {
 class RSKawaseBlurShaderFilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSKawaseBlurShaderFilterTest::SetUpTestCase() {}
@@ -40,11 +40,10 @@ void RSKawaseBlurShaderFilterTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require: issuesI9UWCD
  */
-HWTEST_F(RSKawaseBlurShaderFilterTest, GetRadiusTest, TestSize.Level1)
-{
-    int radius = 1;
-    auto kawaseShaderFilter = std::make_shared<RSKawaseBlurShaderFilter>(radius);
-    EXPECT_EQ(kawaseShaderFilter->GetRadius(), 1);
+HWTEST_F(RSKawaseBlurShaderFilterTest, GetRadiusTest, TestSize.Level1) {
+  int radius = 1;
+  auto kawaseShaderFilter = std::make_shared<RSKawaseBlurShaderFilter>(radius);
+  EXPECT_EQ(kawaseShaderFilter->GetRadius(), 1);
 }
 
 /**
@@ -53,13 +52,15 @@ HWTEST_F(RSKawaseBlurShaderFilterTest, GetRadiusTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issuesI9UWCD
  */
-HWTEST_F(RSKawaseBlurShaderFilterTest, GenerateGEVisualEffectTest, TestSize.Level1)
-{
-    int radius = 0;
-    auto kawaseBlurShaderFilter = std::make_shared<RSKawaseBlurShaderFilter>(radius);
-    auto visualEffectContainer = std::make_shared<Drawing::GEVisualEffectContainer>();
-    kawaseBlurShaderFilter->GenerateGEVisualEffect(visualEffectContainer);
-    EXPECT_FALSE(visualEffectContainer->filterVec_.empty());
+HWTEST_F(RSKawaseBlurShaderFilterTest, GenerateGEVisualEffectTest,
+         TestSize.Level1) {
+  int radius = 0;
+  auto kawaseBlurShaderFilter =
+      std::make_shared<RSKawaseBlurShaderFilter>(radius);
+  auto visualEffectContainer =
+      std::make_shared<Drawing::GEVisualEffectContainer>();
+  kawaseBlurShaderFilter->GenerateGEVisualEffect(visualEffectContainer);
+  EXPECT_FALSE(visualEffectContainer->filterVec_.empty());
 }
 } // namespace Rosen
 } // namespace OHOS

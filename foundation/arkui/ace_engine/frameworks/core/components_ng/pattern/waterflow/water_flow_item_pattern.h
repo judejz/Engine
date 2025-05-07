@@ -21,33 +21,22 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT WaterFlowItemPattern : public Pattern {
-    DECLARE_ACE_TYPE(WaterFlowItemPattern, Pattern);
+  DECLARE_ACE_TYPE(WaterFlowItemPattern, Pattern);
 
 public:
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<WaterFlowItemLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<WaterFlowItemLayoutProperty>();
+  }
 
-    bool IsNeedInitClickEventRecorder() const override
-    {
-        return true;
-    }
+  bool IsNeedInitClickEventRecorder() const override { return true; }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
 
-    OPINC_TYPE_E OpIncType() override
-    {
-        return OPINC_NODE;
-    }
+  OPINC_TYPE_E OpIncType() override { return OPINC_NODE; }
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_WATERFLOW_WATER_FLOW_ITEM_PATTERN_H

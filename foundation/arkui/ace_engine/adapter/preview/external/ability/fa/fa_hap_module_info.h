@@ -25,21 +25,21 @@
 
 namespace OHOS::Ace {
 class FaHapModuleInfo : public AceType {
-    DECLARE_ACE_TYPE(FaHapModuleInfo, AceType);
+  DECLARE_ACE_TYPE(FaHapModuleInfo, AceType);
 
 public:
-    FaHapModuleInfo() = default;
-    ~FaHapModuleInfo() override = default;
-    void Parse(const std::unique_ptr<JsonValue>& root);
-    const std::string& GetMainAbility() const;
-    const std::string& GetModuleName() const;
-    const std::string& GetPackage() const;
+  FaHapModuleInfo() = default;
+  ~FaHapModuleInfo() override = default;
+  void Parse(const std::unique_ptr<JsonValue> &root);
+  const std::string &GetMainAbility() const;
+  const std::string &GetModuleName() const;
+  const std::string &GetPackage() const;
 
 private:
-    std::string mainAbility_;
-    std::string moduleName_;
-    std::string package_;
-    ACE_DISALLOW_COPY_AND_MOVE(FaHapModuleInfo);
+  std::string mainAbility_;
+  std::string moduleName_;
+  std::string package_;
+  ACE_DISALLOW_COPY_AND_MOVE(FaHapModuleInfo);
 };
 } // namespace OHOS::Ace
 

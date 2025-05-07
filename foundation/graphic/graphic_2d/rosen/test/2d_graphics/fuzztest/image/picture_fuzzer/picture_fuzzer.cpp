@@ -30,30 +30,29 @@ constexpr size_t MAX_ARRAY_SIZE = 5000;
 } // namespace
 
 namespace Drawing {
-bool PictureFuzzTest(const uint8_t* data, size_t size)
-{
-    if (data == nullptr || size < DATA_MIN_SIZE) {
-        return false;
-    }
-    Picture picture;
-    auto dataVal = std::make_shared<Data>();
-    size_t length = GetObject<size_t>() % MAX_ARRAY_SIZE + 1;
-    char* dataText = new char[length];
-    if (dataText == nullptr) {
-        return false;
-    }
-    for (size_t i = 0; i < length; i++) {
-        dataText[i] = GetObject<char>();
-    }
-    dataText[length - 1] = '\0';
-    dataVal->BuildWithoutCopy(dataText, length);
-    picture.Deserialize(dataVal);
-    picture.Serialize();
-    if (dataText != nullptr) {
-        delete [] dataText;
-        dataText = nullptr;
-    }
-    return true;
+bool PictureFuzzTest(const uint8_t *data, size_t size) {
+  if (data == nullptr || size < DATA_MIN_SIZE) {
+    return false;
+  }
+  Picture picture;
+  auto dataVal = std::make_shared<Data>();
+  size_t length = GetObject<size_t>() % MAX_ARRAY_SIZE + 1;
+  char *dataText = new char[length];
+  if (dataText == nullptr) {
+    return false;
+  }
+  for (size_t i = 0; i < length; i++) {
+    dataText[i] = GetObject<char>();
+  }
+  dataText[length - 1] = '\0';
+  dataVal->BuildWithoutCopy(dataText, length);
+  picture.Deserialize(dataVal);
+  picture.Serialize();
+  if (dataText != nullptr) {
+    delete[] dataText;
+    dataText = nullptr;
+  }
+  return true;
 }
 
 } // namespace Drawing
@@ -61,9 +60,8 @@ bool PictureFuzzTest(const uint8_t* data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::PictureFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::PictureFuzzTest(data, size);
+  return 0;
 }

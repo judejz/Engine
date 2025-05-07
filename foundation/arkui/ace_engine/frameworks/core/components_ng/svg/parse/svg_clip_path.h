@@ -21,12 +21,12 @@
 namespace OHOS::Ace::NG {
 
 class SvgClipPath : public SvgQuote {
-    DECLARE_ACE_TYPE(SvgClipPath, SvgQuote);
+  DECLARE_ACE_TYPE(SvgClipPath, SvgQuote);
 
 public:
-    SvgClipPath() = default;
-    ~SvgClipPath() override = default;
-    static RefPtr<SvgNode> Create();
+  SvgClipPath() = default;
+  ~SvgClipPath() override = default;
+  static RefPtr<SvgNode> Create();
 };
 
 } // namespace OHOS::Ace::NG

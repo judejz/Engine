@@ -22,7 +22,7 @@
 namespace OHOS::Ace {
 
 class SvgFeGaussianBlurElement : public ComponentGroupElement {
-    DECLARE_ACE_TYPE(SvgFeGaussianBlurElement, ComponentGroupElement);
+  DECLARE_ACE_TYPE(SvgFeGaussianBlurElement, ComponentGroupElement);
 };
 
 } // namespace OHOS::Ace

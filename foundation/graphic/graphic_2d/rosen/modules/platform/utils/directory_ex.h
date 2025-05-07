@@ -17,16 +17,16 @@
 #define DIRECTORY_EX_H
 
 #include <string>
-#include <vector>
 #include <sys/stat.h>
+#include <vector>
 
 namespace OHOS {
 
 /**
  * @brief Get the full absolute path to the current program.
  *
- * /proc/self/exe represents the current program, and its source path can be 
- * read with the readlink function to get the absolute path of the current 
+ * /proc/self/exe represents the current program, and its source path can be
+ * read with the readlink function to get the absolute path of the current
  * program.
  */
 std::string GetCurrentProcFullFileName();
@@ -40,34 +40,34 @@ std::string GetCurrentProcPath();
 /**
  * @brief Obtain the path to the corresponding file by the full path.
  */
-std::string ExtractFilePath(const std::string& fileFullName);
+std::string ExtractFilePath(const std::string &fileFullName);
 
 /**
  * @brief Obtain the name to the corresponding file by the full path.
  */
-std::string ExtractFileName(const std::string& fileFullName);
+std::string ExtractFileName(const std::string &fileFullName);
 
 /**
- * @brief Obtain the filename extension to the corresponding file by the full 
+ * @brief Obtain the filename extension to the corresponding file by the full
  * path.
  */
-std::string ExtractFileExt(const std::string& fileName);
+std::string ExtractFileExt(const std::string &fileName);
 
 /**
  * @brief Exclude the end '/' from the strPath.
  *
- * Determine whether the path has ended with '/', and returns the path after 
+ * Determine whether the path has ended with '/', and returns the path after
  * removing '/', otherwise returns the path directly.
  */
-std::string ExcludeTrailingPathDelimiter(const std::string& path);
+std::string ExcludeTrailingPathDelimiter(const std::string &path);
 
 /**
  * @brief Include the end '/' from the strPath.
  *
- * Determine whether the path has ended with "/", and returns the path after 
+ * Determine whether the path has ended with "/", and returns the path after
  * adding '/', otherwise returns the path directly.
  */
-std::string IncludeTrailingPathDelimiter(const std::string& path);
+std::string IncludeTrailingPathDelimiter(const std::string &path);
 
 /**
  * @brief Get names of all files under `path` recursively.
@@ -75,25 +75,25 @@ std::string IncludeTrailingPathDelimiter(const std::string& path);
  * @param path Input path.
  * @param files Target `std::vector` to store the file names.
  */
-void GetDirFiles(const std::string& path, std::vector<std::string>& files);
+void GetDirFiles(const std::string &path, std::vector<std::string> &files);
 
 /**
  * @brief Judge if the path is empty.
  *
  * @return Return true if is empty, else false.
  */
-bool IsEmptyFolder(const std::string& path);
+bool IsEmptyFolder(const std::string &path);
 
 /**
  * @brief Create the dir recursively.
  *
  * Parent directory can be created at the same time when it does not exist.
  *
- * @note If there are problems such as 'Permission Denied', the creation may 
+ * @note If there are problems such as 'Permission Denied', the creation may
  * also fail.
  * @return Return true if create success, else false.
  */
-bool ForceCreateDirectory(const std::string& path);
+bool ForceCreateDirectory(const std::string &path);
 
 /**
  * @brief Delete the specified dir.
@@ -101,23 +101,23 @@ bool ForceCreateDirectory(const std::string& path);
  * All subdirs and files will also be deleted.
  *
  * @note It is not necessarily successful to delete.
- * @note If there are problems such as 'Permission Denied', the deletion may 
+ * @note If there are problems such as 'Permission Denied', the deletion may
  * also fail.
  * @return Return true if delete success, else false.
  */
-bool ForceRemoveDirectory(const std::string& path);
+bool ForceRemoveDirectory(const std::string &path);
 
 /**
  * @brief Remove the file specified by fileName.
  *
  * @return Return true if remove success, else false.
  */
-bool RemoveFile(const std::string& fileName);
+bool RemoveFile(const std::string &fileName);
 
 /**
  * @brief Get the folder size(bytes).
  */
-uint64_t GetFolderSize(const std::string& path);
+uint64_t GetFolderSize(const std::string &path);
 
 /**
  * @brief Change the file authority.
@@ -125,22 +125,22 @@ uint64_t GetFolderSize(const std::string& path);
  * @param mode Specify the changed permissions, see chmod().
  * @return Return true if change success, else false.
  */
-bool ChangeModeFile(const std::string& fileName, const mode_t& mode);
+bool ChangeModeFile(const std::string &fileName, const mode_t &mode);
 
 /**
- * @brief Change authority of the directory specified by path and all of its 
+ * @brief Change authority of the directory specified by path and all of its
  * subdirectories.
  *
  * @param mode Specify the changed permissions, see chmod().
  * @return Return true if change success, else false.
  */
-bool ChangeModeDirectory(const std::string& path, const mode_t& mode);
+bool ChangeModeDirectory(const std::string &path, const mode_t &mode);
 
 /**
  * @brief Get real path from relative path.
  *
  * @return Return true if get success, else false.
  */
-bool PathToRealPath(const std::string& path, std::string& realPath);
-} // OHOS
+bool PathToRealPath(const std::string &path, std::string &realPath);
+} // namespace OHOS
 #endif

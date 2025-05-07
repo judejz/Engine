@@ -16,40 +16,42 @@
 #ifndef VSYNC_IVSYNC_CONNECTION_H
 #define VSYNC_IVSYNC_CONNECTION_H
 
-#include <iremote_broker.h>
 #include "graphic_common.h"
+#include <iremote_broker.h>
 
 namespace OHOS {
 namespace Rosen {
 class IVSyncConnection : public IRemoteBroker {
 public:
-    virtual VsyncError RequestNextVSync() = 0;
-    virtual VsyncError RequestNextVSync(const std::string& fromWhom, int64_t lastVSyncTS) = 0;
+  virtual VsyncError RequestNextVSync() = 0;
+  virtual VsyncError RequestNextVSync(const std::string &fromWhom,
+                                      int64_t lastVSyncTS) = 0;
 
-    virtual VsyncError GetReceiveFd(int32_t &fd) = 0;
+  virtual VsyncError GetReceiveFd(int32_t &fd) = 0;
 
-    // We assume that the vsync frequency is FREQ:
-    // if rate <= 0, we just return error
-    // if rate > 0, we will continue to send Vsync signals at a frequency of FREQ / rate
-    virtual VsyncError SetVSyncRate(int32_t rate) = 0;
+  // We assume that the vsync frequency is FREQ:
+  // if rate <= 0, we just return error
+  // if rate > 0, we will continue to send Vsync signals at a frequency of FREQ
+  // / rate
+  virtual VsyncError SetVSyncRate(int32_t rate) = 0;
 
-    virtual VsyncError Destroy() = 0;
-    virtual VsyncError SetUiDvsyncSwitch(bool dvsyncSwitch) = 0;
-    virtual VsyncError SetUiDvsyncConfig(int32_t bufferCount) = 0;
+  virtual VsyncError Destroy() = 0;
+  virtual VsyncError SetUiDvsyncSwitch(bool dvsyncSwitch) = 0;
+  virtual VsyncError SetUiDvsyncConfig(int32_t bufferCount) = 0;
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"IVSyncConnection");
+  DECLARE_INTERFACE_DESCRIPTOR(u"IVSyncConnection");
 
 protected:
-    enum {
-        IVSYNC_CONNECTION_REQUEST_NEXT_VSYNC,
-        IVSYNC_CONNECTION_GET_RECEIVE_FD,
-        IVSYNC_CONNECTION_SET_RATE,
-        IVSYNC_CONNECTION_DESTROY,
-        IVSYNC_CONNECTION_SET_UI_DVSYNC_SWITCH,
-        IVSYNC_CONNECTION_SET_UI_DVSYNC_CONFIG,
-    };
+  enum {
+    IVSYNC_CONNECTION_REQUEST_NEXT_VSYNC,
+    IVSYNC_CONNECTION_GET_RECEIVE_FD,
+    IVSYNC_CONNECTION_SET_RATE,
+    IVSYNC_CONNECTION_DESTROY,
+    IVSYNC_CONNECTION_SET_UI_DVSYNC_SWITCH,
+    IVSYNC_CONNECTION_SET_UI_DVSYNC_CONFIG,
+  };
 };
-} // namespace Vsync
+} // namespace Rosen
 } // namespace OHOS
 
 #endif // VSYNC_IVSYNC_CONNECTION_H

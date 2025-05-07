@@ -16,34 +16,35 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_CUSTOMDIALOG_COMPOSED_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_CUSTOMDIALOG_COMPOSED_ELEMENT_H
 
+#include "core/components/dialog/dialog_element.h"
 #include "core/components/dialog/render_dialog.h"
 #include "core/components_v2/inspector/inspector_composed_element.h"
 #include "core/pipeline/base/composed_element.h"
-#include "core/components/dialog/dialog_element.h"
 
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT CustomDialogComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(CustomDialogComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(CustomDialogComposedElement, InspectorComposedElement)
 
 public:
-    explicit CustomDialogComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~CustomDialogComposedElement() override = default;
+  explicit CustomDialogComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~CustomDialogComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string Open() const;
-    std::string GetAutoCancel() const;
-    std::string GetAlignment() const;
-    std::unique_ptr<JsonValue> GetDialogOffset() const;
-    std::string GetCustomStyle() const;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string Open() const;
+  std::string GetAutoCancel() const;
+  std::string GetAlignment() const;
+  std::unique_ptr<JsonValue> GetDialogOffset() const;
+  std::string GetCustomStyle() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return DialogElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return DialogElement::TypeId();
+  }
+
 private:
-    RefPtr<RenderDialog> GetRenderDialog() const;
+  RefPtr<RenderDialog> GetRenderDialog() const;
 };
 
 } // namespace OHOS::Ace::V2

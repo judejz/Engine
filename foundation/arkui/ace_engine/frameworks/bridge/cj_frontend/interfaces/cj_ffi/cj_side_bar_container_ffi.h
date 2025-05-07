@@ -22,27 +22,32 @@
 
 extern "C" {
 struct CJSideBarIconStyle {
-    const char* shown;
-    const char* hidden;
-    const char* switching;
+  const char *shown;
+  const char *hidden;
+  const char *switching;
 };
 
 struct CJSideBarButtonStyle {
-    double left;
-    double top;
-    double width;
-    double height;
-    CJSideBarIconStyle icons;
+  double left;
+  double top;
+  double width;
+  double height;
+  CJSideBarIconStyle icons;
 };
 
 CJ_EXPORT void FfiOHOSAceFrameworkSideBarCreate(int32_t type);
 CJ_EXPORT void FfiOHOSAceFrameworkSideBarShowSideBar(bool isShow);
-CJ_EXPORT void FfiOHOSAceFrameworkSideBarControlButton(CJSideBarButtonStyle style);
+CJ_EXPORT void
+FfiOHOSAceFrameworkSideBarControlButton(CJSideBarButtonStyle style);
 CJ_EXPORT void FfiOHOSAceFrameworkSideBarShowControlButton(bool isShow);
-CJ_EXPORT void FfiOHOSAceFrameworkSideBarOnChange(void (*callback)(bool isShow));
-CJ_EXPORT void FfiOHOSAceFrameworkSideBarSideBarWidth(double width, int32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkSideBarMinSideBarWidth(double width, int32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkSideBarMaxSideBarWidth(double width, int32_t unit);
+CJ_EXPORT void
+FfiOHOSAceFrameworkSideBarOnChange(void (*callback)(bool isShow));
+CJ_EXPORT void FfiOHOSAceFrameworkSideBarSideBarWidth(double width,
+                                                      int32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkSideBarMinSideBarWidth(double width,
+                                                         int32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkSideBarMaxSideBarWidth(double width,
+                                                         int32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkSideBarAutoHide(bool autoHide);
 CJ_EXPORT void FfiOHOSAceFrameworkSideBarSideBarPosition(int32_t position);
 CJ_EXPORT void FfiOHOSAceFrameworkSideBarPop();

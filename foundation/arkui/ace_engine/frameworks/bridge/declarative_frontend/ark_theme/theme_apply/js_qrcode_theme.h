@@ -25,45 +25,45 @@
 namespace OHOS::Ace::Framework {
 class JSQRCodeTheme {
 public:
-    static void ApplyTheme()
-    {
-        auto themeColors = JSThemeUtils::GetThemeColors();
-        if (!themeColors) {
-            return;
-        }
-
-        // normal
-        ViewStackModel::GetInstance()->SetVisualState(VisualState::NORMAL);
-        QRCodeModel::GetInstance()->SetQRCodeColor(themeColors->CompForegroundPrimary());
-        QRCodeModel::GetInstance()->SetQRBackgroundColor(themeColors->BackgroundPrimary());
-
-        // focused
-        ViewStackModel::GetInstance()->SetVisualState(VisualState::FOCUSED);
-        ViewAbstractModel::GetInstance()->SetOuterBorderColor(themeColors->InteractiveFocus());
-
-        // clear state
-        ViewStackModel::GetInstance()->ClearVisualState();
+  static void ApplyTheme() {
+    auto themeColors = JSThemeUtils::GetThemeColors();
+    if (!themeColors) {
+      return;
     }
 
-    static bool ObtainQRCodeColor(Color &qrcodeColor)
-    {
-        auto themeColors = JSThemeUtils::GetThemeColors();
-        if (!themeColors) {
-            return false;
-        }
-        qrcodeColor = themeColors->CompForegroundPrimary();
-        return true;
-    }
+    // normal
+    ViewStackModel::GetInstance()->SetVisualState(VisualState::NORMAL);
+    QRCodeModel::GetInstance()->SetQRCodeColor(
+        themeColors->CompForegroundPrimary());
+    QRCodeModel::GetInstance()->SetQRBackgroundColor(
+        themeColors->BackgroundPrimary());
 
-    static bool ObtainBackgroundColor(Color &bgColor)
-    {
-        auto themeColors = JSThemeUtils::GetThemeColors();
-        if (!themeColors) {
-            return false;
-        }
-        bgColor = themeColors->BackgroundPrimary();
-        return true;
+    // focused
+    ViewStackModel::GetInstance()->SetVisualState(VisualState::FOCUSED);
+    ViewAbstractModel::GetInstance()->SetOuterBorderColor(
+        themeColors->InteractiveFocus());
+
+    // clear state
+    ViewStackModel::GetInstance()->ClearVisualState();
+  }
+
+  static bool ObtainQRCodeColor(Color &qrcodeColor) {
+    auto themeColors = JSThemeUtils::GetThemeColors();
+    if (!themeColors) {
+      return false;
     }
+    qrcodeColor = themeColors->CompForegroundPrimary();
+    return true;
+  }
+
+  static bool ObtainBackgroundColor(Color &bgColor) {
+    auto themeColors = JSThemeUtils::GetThemeColors();
+    if (!themeColors) {
+      return false;
+    }
+    bgColor = themeColors->BackgroundPrimary();
+    return true;
+  }
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_QRCODE_THEME_H

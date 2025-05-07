@@ -22,12 +22,12 @@
 
 namespace OHOS::Ace::Framework {
 
-void RelativeContainerModelImpl::Create()
-{
-    std::list<RefPtr<Component>> children;
-    RefPtr<OHOS::Ace::RelativeContainerComponent> component = AceType::MakeRefPtr<RelativeContainerComponent>(children);
-    ViewStackProcessor::GetInstance()->Push(component);
-    JSInteractableView::SetFocusNode(true);
+void RelativeContainerModelImpl::Create() {
+  std::list<RefPtr<Component>> children;
+  RefPtr<OHOS::Ace::RelativeContainerComponent> component =
+      AceType::MakeRefPtr<RelativeContainerComponent>(children);
+  ViewStackProcessor::GetInstance()->Push(component);
+  JSInteractableView::SetFocusNode(true);
 }
 
 } // namespace OHOS::Ace::Framework

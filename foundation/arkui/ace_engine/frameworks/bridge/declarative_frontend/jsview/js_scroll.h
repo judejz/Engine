@@ -23,34 +23,34 @@ namespace OHOS::Ace::Framework {
 
 class JSScroll : public JSScrollableBase {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
 
-    static void SetScrollable(int32_t value);
+  static void SetScrollable(int32_t value);
 
-    static void OnScrollBeginCallback(const JSCallbackInfo& args);
-    static void OnScrollFrameBeginCallback(const JSCallbackInfo& args);
-    static void OnScrollCallback(const JSCallbackInfo& args);
-    static void OnWillScrollCallback(const JSCallbackInfo& args);
-    static void OnDidScrollCallback(const JSCallbackInfo& args);
-    static void OnScrollEdgeCallback(const JSCallbackInfo& args);
-    static void OnScrollEndCallback(const JSCallbackInfo& args);
-    static void OnScrollStartCallback(const JSCallbackInfo& args);
-    static void OnScrollStopCallback(const JSCallbackInfo& args);
-    static void ReachStartCallback(const JSCallbackInfo& args);
-    static void ReachEndCallback(const JSCallbackInfo& args);
-    static void SetScrollBarColor(const JSCallbackInfo& args);
-    static void SetScrollBarWidth(const JSCallbackInfo& args);
-    static void SetScrollBar(const JSCallbackInfo& args);
-    static void SetEdgeEffect(const JSCallbackInfo& args);
-    static void JsWidth(const JSCallbackInfo& info);
-    static void JsHeight(const JSCallbackInfo& info);
-    static void SetNestedScroll(const JSCallbackInfo& args);
-    static void SetScrollEnabled(const JSCallbackInfo& args);
-    static void SetFriction(const JSCallbackInfo& info);
-    static void SetScrollSnap(const JSCallbackInfo& args);
-    static void SetEnablePaging(const JSCallbackInfo& args);
-    static void SetInitialOffset(const JSCallbackInfo& args);
+  static void OnScrollBeginCallback(const JSCallbackInfo &args);
+  static void OnScrollFrameBeginCallback(const JSCallbackInfo &args);
+  static void OnScrollCallback(const JSCallbackInfo &args);
+  static void OnWillScrollCallback(const JSCallbackInfo &args);
+  static void OnDidScrollCallback(const JSCallbackInfo &args);
+  static void OnScrollEdgeCallback(const JSCallbackInfo &args);
+  static void OnScrollEndCallback(const JSCallbackInfo &args);
+  static void OnScrollStartCallback(const JSCallbackInfo &args);
+  static void OnScrollStopCallback(const JSCallbackInfo &args);
+  static void ReachStartCallback(const JSCallbackInfo &args);
+  static void ReachEndCallback(const JSCallbackInfo &args);
+  static void SetScrollBarColor(const JSCallbackInfo &args);
+  static void SetScrollBarWidth(const JSCallbackInfo &args);
+  static void SetScrollBar(const JSCallbackInfo &args);
+  static void SetEdgeEffect(const JSCallbackInfo &args);
+  static void JsWidth(const JSCallbackInfo &info);
+  static void JsHeight(const JSCallbackInfo &info);
+  static void SetNestedScroll(const JSCallbackInfo &args);
+  static void SetScrollEnabled(const JSCallbackInfo &args);
+  static void SetFriction(const JSCallbackInfo &info);
+  static void SetScrollSnap(const JSCallbackInfo &args);
+  static void SetEnablePaging(const JSCallbackInfo &args);
+  static void SetInitialOffset(const JSCallbackInfo &args);
 };
 
 } // namespace OHOS::Ace::Framework

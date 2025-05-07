@@ -22,13 +22,12 @@
 namespace OHOS::Ace::Framework {
 class JSGridRow : public JSContainerBase {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void JsBreakpointEvent(const JSCallbackInfo& info);
-    static void Height(const JSCallbackInfo& info);
-    static void AlignItems(const JSCallbackInfo& info);
-    static void ParseAlignItems(int32_t alignItem);
-
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void JsBreakpointEvent(const JSCallbackInfo &info);
+  static void Height(const JSCallbackInfo &info);
+  static void AlignItems(const JSCallbackInfo &info);
+  static void ParseAlignItems(int32_t alignItem);
 };
 
 } // namespace OHOS::Ace::Framework

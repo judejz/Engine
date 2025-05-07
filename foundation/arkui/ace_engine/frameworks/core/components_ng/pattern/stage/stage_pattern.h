@@ -24,48 +24,37 @@
 namespace OHOS::Ace::NG {
 // StagePattern is the base class for root render node to perform page switch.
 class ACE_EXPORT StagePattern : public Pattern {
-    DECLARE_ACE_TYPE(StagePattern, Pattern);
+  DECLARE_ACE_TYPE(StagePattern, Pattern);
 
 public:
-    StagePattern() = default;
-    ~StagePattern() override = default;
+  StagePattern() = default;
+  ~StagePattern() override = default;
 
-    bool IsMeasureBoundary() const override
-    {
-        return true;
+  bool IsMeasureBoundary() const override { return true; }
+
+  bool IsAtomicNode() const override { return false; }
+
+  void OnAttachToFrameNode() override;
+
+  void OnRebuildFrame() override {
+    if (onRebuildFrameCallback_) {
+      onRebuildFrameCallback_();
     }
+  }
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  void SetOnRebuildFrameCallback(std::function<void()> &&callback) {
+    onRebuildFrameCallback_ = std::move(callback);
+  }
 
-    void OnAttachToFrameNode() override;
+  virtual void SetPrimaryPage(const RefPtr<FrameNode> &primaryPage) {}
 
-    void OnRebuildFrame() override
-    {
-        if (onRebuildFrameCallback_) {
-            onRebuildFrameCallback_();
-        }
-    }
-
-    void SetOnRebuildFrameCallback(std::function<void()>&& callback)
-    {
-        onRebuildFrameCallback_ = std::move(callback);
-    }
-
-    virtual void SetPrimaryPage(const RefPtr<FrameNode>& primaryPage) {}
-
-    void SetCurrentPageIndex(int32_t index)
-    {
-        currentPageIndex_ = index;
-    }
+  void SetCurrentPageIndex(int32_t index) { currentPageIndex_ = index; }
 
 protected:
-    std::function<void()> onRebuildFrameCallback_;
-    int32_t currentPageIndex_ = 0;
+  std::function<void()> onRebuildFrameCallback_;
+  int32_t currentPageIndex_ = 0;
 
-    ACE_DISALLOW_COPY_AND_MOVE(StagePattern);
+  ACE_DISALLOW_COPY_AND_MOVE(StagePattern);
 };
 } // namespace OHOS::Ace::NG
 

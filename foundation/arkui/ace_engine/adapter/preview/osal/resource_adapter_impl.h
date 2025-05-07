@@ -24,37 +24,42 @@
 namespace OHOS::Ace {
 
 class ResourceAdapterImpl : public ResourceAdapter {
-    DECLARE_ACE_TYPE(ResourceAdapterImpl, ResourceAdapter);
+  DECLARE_ACE_TYPE(ResourceAdapterImpl, ResourceAdapter);
 
 public:
-    ResourceAdapterImpl() = default;
-    explicit ResourceAdapterImpl(std::shared_ptr<Global::Resource::ResourceManager> resourceManager);
-    ~ResourceAdapterImpl() override = default;
+  ResourceAdapterImpl() = default;
+  explicit ResourceAdapterImpl(
+      std::shared_ptr<Global::Resource::ResourceManager> resourceManager);
+  ~ResourceAdapterImpl() override = default;
 
-    void Init(const ResourceInfo& resourceInfo) override;
-    void UpdateConfig(const ResourceConfiguration& config, bool themeFlag = false) override;
+  void Init(const ResourceInfo &resourceInfo) override;
+  void UpdateConfig(const ResourceConfiguration &config,
+                    bool themeFlag = false) override;
 
-    RefPtr<ThemeStyle> GetTheme(int32_t themeId) override;
+  RefPtr<ThemeStyle> GetTheme(int32_t themeId) override;
 
-    Color GetColor(uint32_t resId) override;
-    Dimension GetDimension(uint32_t resId) override;
-    std::string GetString(uint32_t resId) override;
-    std::string GetPluralString(uint32_t resId, int quantity) override;
-    std::vector<std::string> GetStringArray(uint32_t resId) const override;
-    double GetDouble(uint32_t resId) override;
-    int32_t GetInt(uint32_t resId) override;
-    bool GetResource(uint32_t resId, std::ostream& dest) const override;
-    bool GetResource(const std::string& path, std::ostream& dest) const override;
-    bool GetIdByName(const std::string& resName, const std::string& resType, uint32_t& resId) const override;
-    std::string GetMediaPath(uint32_t resId) override;
-    std::string GetRawfile(const std::string& fileName) override;
-    uint32_t GetSymbolById(uint32_t resId) const override;
+  Color GetColor(uint32_t resId) override;
+  Dimension GetDimension(uint32_t resId) override;
+  std::string GetString(uint32_t resId) override;
+  std::string GetPluralString(uint32_t resId, int quantity) override;
+  std::vector<std::string> GetStringArray(uint32_t resId) const override;
+  double GetDouble(uint32_t resId) override;
+  int32_t GetInt(uint32_t resId) override;
+  bool GetResource(uint32_t resId, std::ostream &dest) const override;
+  bool GetResource(const std::string &path, std::ostream &dest) const override;
+  bool GetIdByName(const std::string &resName, const std::string &resType,
+                   uint32_t &resId) const override;
+  std::string GetMediaPath(uint32_t resId) override;
+  std::string GetRawfile(const std::string &fileName) override;
+  uint32_t GetSymbolById(uint32_t resId) const override;
 
 private:
-    bool ConvertToGlobalResourceType(const std::string& resTypeName, Global::Resource::ResourceType& resType) const;
-    Global::Resource::ResourceManager resourceManger_;
+  bool
+  ConvertToGlobalResourceType(const std::string &resTypeName,
+                              Global::Resource::ResourceType &resType) const;
+  Global::Resource::ResourceManager resourceManger_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ResourceAdapterImpl);
+  ACE_DISALLOW_COPY_AND_MOVE(ResourceAdapterImpl);
 };
 
 } // namespace OHOS::Ace

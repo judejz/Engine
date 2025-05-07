@@ -47,51 +47,48 @@
 namespace OHOS::Ace::Framework {
 
 enum class Align {
-    TOP_LEFT,
-    TOP_CENTER,
-    TOP_RIGHT,
-    CENTER_LEFT,
-    CENTER,
-    CENTER_RIGHT,
-    BOTTOM_LEFT,
-    BOTTOM_CENTER,
-    BOTTOM_RIGHT,
+  TOP_LEFT,
+  TOP_CENTER,
+  TOP_RIGHT,
+  CENTER_LEFT,
+  CENTER,
+  CENTER_RIGHT,
+  BOTTOM_LEFT,
+  BOTTOM_CENTER,
+  BOTTOM_RIGHT,
 };
 
 enum class CJResponseType : int32_t {
-    RIGHT_CLICK = 0,
-    LONGPRESS,
+  RIGHT_CLICK = 0,
+  LONGPRESS,
 };
 
 class ACE_EXPORT ViewAbstract : public OHOS::FFI::FFIData {
-DECL_TYPE(ViewAbstract, OHOS::FFI::FFIData)
+  DECL_TYPE(ViewAbstract, OHOS::FFI::FFIData)
 public:
-    ViewAbstract() : FFIData() {}
+  ViewAbstract() : FFIData() {}
 
-    template<typename T>
-    static RefPtr<T> GetTheme()
-    {
-        auto currentObj = Container::Current();
-        if (!currentObj) {
-            LOGW("container is null");
-            return nullptr;
-        }
-        auto pipelineContext = currentObj->GetPipelineContext();
-        if (!pipelineContext) {
-            LOGE("pipelineContext is null!");
-            return nullptr;
-        }
-        auto themeManager = pipelineContext->GetThemeManager();
-        if (!themeManager) {
-            LOGE("themeManager is null!");
-            return nullptr;
-        }
-        return themeManager->GetTheme<T>();
+  template <typename T> static RefPtr<T> GetTheme() {
+    auto currentObj = Container::Current();
+    if (!currentObj) {
+      LOGW("container is null");
+      return nullptr;
     }
+    auto pipelineContext = currentObj->GetPipelineContext();
+    if (!pipelineContext) {
+      LOGE("pipelineContext is null!");
+      return nullptr;
+    }
+    auto themeManager = pipelineContext->GetThemeManager();
+    if (!themeManager) {
+      LOGE("themeManager is null!");
+      return nullptr;
+    }
+    return themeManager->GetTheme<T>();
+  }
 
-    static RefPtr<ThemeConstants> GetThemeConstants();
-    static void CjEnabled(bool enabled);
-
+  static RefPtr<ThemeConstants> GetThemeConstants();
+  static void CjEnabled(bool enabled);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_VIEW_ABSTRACT_H

@@ -20,7 +20,8 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkHyperlinkCreate(const char* address, const char* content);
+CJ_EXPORT void FfiOHOSAceFrameworkHyperlinkCreate(const char *address,
+                                                  const char *content);
 CJ_EXPORT void FfiOHOSAceFrameworkHyperlinkColor(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkHyperlinkPop();
 };

@@ -23,16 +23,15 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderDropFilter::Update(const RefPtr<Component>& component)
-{
-    RenderDropFilter::Update(component);
-    auto rsNode = GetRSNode();
-    if (rsNode == nullptr) {
-        return;
-    }
+void RosenRenderDropFilter::Update(const RefPtr<Component> &component) {
+  RenderDropFilter::Update(component);
+  auto rsNode = GetRSNode();
+  if (rsNode == nullptr) {
+    return;
+  }
 
-    auto backFilter = Rosen::RSFilter::CreateBlurFilter(sigmaX_, sigmaY_);
-    rsNode->SetBackgroundFilter(backFilter);
+  auto backFilter = Rosen::RSFilter::CreateBlurFilter(sigmaX_, sigmaY_);
+  rsNode->SetBackgroundFilter(backFilter);
 }
 
 } // namespace OHOS::Ace

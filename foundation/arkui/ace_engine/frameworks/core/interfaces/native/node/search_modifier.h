@@ -19,13 +19,13 @@
 #include "core/interfaces/native/node/node_api.h"
 
 namespace OHOS::Ace::NG::NodeModifier {
-const ArkUISearchModifier* GetSearchModifier();
-const CJUISearchModifier* GetCJUISearchModifier();
-void SetOnSearchSubmit(ArkUINodeHandle node, void* extraParam);
-void SetOnSearchChange(ArkUINodeHandle node, void* extraParam);
-void SetOnSearchCopy(ArkUINodeHandle node, void* extraParam);
-void SetOnSearchCut(ArkUINodeHandle node, void* extraParam);
-void SetOnSearchPaste(ArkUINodeHandle node, void* extraParam);
-}
+const ArkUISearchModifier *GetSearchModifier();
+const CJUISearchModifier *GetCJUISearchModifier();
+void SetOnSearchSubmit(ArkUINodeHandle node, void *extraParam);
+void SetOnSearchChange(ArkUINodeHandle node, void *extraParam);
+void SetOnSearchCopy(ArkUINodeHandle node, void *extraParam);
+void SetOnSearchCut(ArkUINodeHandle node, void *extraParam);
+void SetOnSearchPaste(ArkUINodeHandle node, void *extraParam);
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_SEARCH_MODIFIER_H

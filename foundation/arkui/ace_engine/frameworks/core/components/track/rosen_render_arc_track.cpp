@@ -34,8 +34,8 @@
 #include "txt/paragraph_builder.h"
 #include "txt/paragraph_txt.h"
 #else
-#include "rosen_text/typography_create.h"
 #include "rosen_text/typography.h"
+#include "rosen_text/typography_create.h"
 #endif
 
 #include "core/components/font/rosen_font_collection.h"
@@ -49,238 +49,258 @@ constexpr double HEIGHT_OFFSET = 5.0;
 constexpr double INDICATOR_STROKE_WIDTH = 5.0;
 constexpr int8_t UNSELECT_ALPHA = 125;
 
-void DrawGauge(RenderContext& context, const RenderRingInfo& trackInfo)
-{
-    auto canvas = static_cast<RosenRenderContext*>(&context)->GetCanvas();
-    if (!canvas) {
-        LOGE("Paint canvas is null");
-        return;
-    }
-    double thickness = trackInfo.thickness;
+void DrawGauge(RenderContext &context, const RenderRingInfo &trackInfo) {
+  auto canvas = static_cast<RosenRenderContext *>(&context)->GetCanvas();
+  if (!canvas) {
+    LOGE("Paint canvas is null");
+    return;
+  }
+  double thickness = trackInfo.thickness;
 #ifndef USE_ROSEN_DRAWING
-    SkPaint paint;
-    paint.setAntiAlias(true);
-    paint.setColor(trackInfo.color.GetValue());
-    paint.setStyle(SkPaint::Style::kStroke_Style);
-    paint.setStrokeWidth(thickness);
-    paint.setStrokeCap(SkPaint::kRound_Cap);
+  SkPaint paint;
+  paint.setAntiAlias(true);
+  paint.setColor(trackInfo.color.GetValue());
+  paint.setStyle(SkPaint::Style::kStroke_Style);
+  paint.setStrokeWidth(thickness);
+  paint.setStrokeCap(SkPaint::kRound_Cap);
 
-    canvas->drawArc({ trackInfo.center.GetX() + (thickness / 2) - trackInfo.radius,
-                        trackInfo.center.GetY() + (thickness / 2) - trackInfo.radius,
-                        trackInfo.center.GetX() + trackInfo.radius - (thickness / 2),
-                        trackInfo.center.GetY() + trackInfo.radius - (thickness / 2) },
-        trackInfo.startDegree - 90, trackInfo.sweepDegree, false, paint);
+  canvas->drawArc(
+      {trackInfo.center.GetX() + (thickness / 2) - trackInfo.radius,
+       trackInfo.center.GetY() + (thickness / 2) - trackInfo.radius,
+       trackInfo.center.GetX() + trackInfo.radius - (thickness / 2),
+       trackInfo.center.GetY() + trackInfo.radius - (thickness / 2)},
+      trackInfo.startDegree - 90, trackInfo.sweepDegree, false, paint);
 #else
-    RSPen pen;
-    pen.SetAntiAlias(true);
-    pen.SetColor(trackInfo.color.GetValue());
-    pen.SetWidth(thickness);
-    pen.SetCapStyle(RSPen::CapStyle::ROUND_CAP);
+  RSPen pen;
+  pen.SetAntiAlias(true);
+  pen.SetColor(trackInfo.color.GetValue());
+  pen.SetWidth(thickness);
+  pen.SetCapStyle(RSPen::CapStyle::ROUND_CAP);
 
-    canvas->AttachPen(pen);
-    canvas->DrawArc(
-        RSRect(trackInfo.center.GetX() + (thickness / 2) - trackInfo.radius,
-            trackInfo.center.GetY() + (thickness / 2) - trackInfo.radius,
-            trackInfo.center.GetX() + trackInfo.radius - (thickness / 2),
-            trackInfo.center.GetY() + trackInfo.radius - (thickness / 2)),
-        trackInfo.startDegree - 90, trackInfo.sweepDegree);
-    canvas->DetachPen();
+  canvas->AttachPen(pen);
+  canvas->DrawArc(
+      RSRect(trackInfo.center.GetX() + (thickness / 2) - trackInfo.radius,
+             trackInfo.center.GetY() + (thickness / 2) - trackInfo.radius,
+             trackInfo.center.GetX() + trackInfo.radius - (thickness / 2),
+             trackInfo.center.GetY() + trackInfo.radius - (thickness / 2)),
+      trackInfo.startDegree - 90, trackInfo.sweepDegree);
+  canvas->DetachPen();
 #endif
 }
 
-bool ShouldHighLight(const double start, const double interval, const double percent)
-{
-    if (LessOrEqual(percent, start + interval) && GreatOrEqual(percent, start)) {
-        return true;
-    }
-    return false;
+bool ShouldHighLight(const double start, const double interval,
+                     const double percent) {
+  if (LessOrEqual(percent, start + interval) && GreatOrEqual(percent, start)) {
+    return true;
+  }
+  return false;
 }
 
 #ifndef USE_ROSEN_DRAWING
-void SetTextStyle(SkCanvas* canvas, const RenderRingInfo& trackInfo, const std::string& markedText,
-    const Color markedColor, const Rect dataRegion)
+void SetTextStyle(SkCanvas *canvas, const RenderRingInfo &trackInfo,
+                  const std::string &markedText, const Color markedColor,
+                  const Rect dataRegion)
 #else
-void SetTextStyle(RSCanvas* canvas, const RenderRingInfo& trackInfo, const std::string& markedText,
-    const Color markedColor, const Rect dataRegion)
+void SetTextStyle(RSCanvas *canvas, const RenderRingInfo &trackInfo,
+                  const std::string &markedText, const Color markedColor,
+                  const Rect dataRegion)
 #endif
 {
-    if (!canvas) {
-        LOGE("Paint canvas is null");
-        return;
-    }
-    auto fontCollection = RosenFontCollection::GetInstance().GetFontCollection();
-    if (!fontCollection) {
-        LOGW("PaintText: fontCollection is null");
-        return;
-    }
-    double pathStartVertexX = trackInfo.center.GetX();
-    double pathStartVertexY = trackInfo.center.GetY() - trackInfo.radius + (trackInfo.thickness / 2);
+  if (!canvas) {
+    LOGE("Paint canvas is null");
+    return;
+  }
+  auto fontCollection = RosenFontCollection::GetInstance().GetFontCollection();
+  if (!fontCollection) {
+    LOGW("PaintText: fontCollection is null");
+    return;
+  }
+  double pathStartVertexX = trackInfo.center.GetX();
+  double pathStartVertexY =
+      trackInfo.center.GetY() - trackInfo.radius + (trackInfo.thickness / 2);
 #ifndef USE_GRAPHIC_TEXT_GINE
-    txt::ParagraphStyle style;
-    txt::TextStyle txtStyle;
-    txtStyle.font_size = 80;
-    txtStyle.font_weight = txt::FontWeight::w400;
+  txt::ParagraphStyle style;
+  txt::TextStyle txtStyle;
+  txtStyle.font_size = 80;
+  txtStyle.font_weight = txt::FontWeight::w400;
 #else
-    Rosen::TypographyStyle style;
-    Rosen::TextStyle txtStyle;
-    txtStyle.fontSize = 80;
-    txtStyle.fontWeight = Rosen::FontWeight::W400;
+  Rosen::TypographyStyle style;
+  Rosen::TextStyle txtStyle;
+  txtStyle.fontSize = 80;
+  txtStyle.fontWeight = Rosen::FontWeight::W400;
 #endif
-    txtStyle.color = markedColor.GetValue();
+  txtStyle.color = markedColor.GetValue();
 #ifndef USE_GRAPHIC_TEXT_GINE
-    std::unique_ptr<txt::ParagraphBuilder> builder;
-    style.max_lines = 1;
-    builder = txt::ParagraphBuilder::CreateTxtBuilder(style, fontCollection);
+  std::unique_ptr<txt::ParagraphBuilder> builder;
+  style.max_lines = 1;
+  builder = txt::ParagraphBuilder::CreateTxtBuilder(style, fontCollection);
 #else
-    std::unique_ptr<Rosen::TypographyCreate> builder;
-    style.maxLines = 1;
-    builder = Rosen::TypographyCreate::Create(style, fontCollection);
+  std::unique_ptr<Rosen::TypographyCreate> builder;
+  style.maxLines = 1;
+  builder = Rosen::TypographyCreate::Create(style, fontCollection);
 #endif
-    builder->PushStyle(txtStyle);
+  builder->PushStyle(txtStyle);
 #ifndef USE_GRAPHIC_TEXT_GINE
-    builder->AddText(StringUtils::Str8ToStr16(markedText));
-    auto paragraph = builder->Build();
+  builder->AddText(StringUtils::Str8ToStr16(markedText));
+  auto paragraph = builder->Build();
 #else
-    builder->AppendText(StringUtils::Str8ToStr16(markedText));
-    auto paragraph = builder->CreateTypography();
+  builder->AppendText(StringUtils::Str8ToStr16(markedText));
+  auto paragraph = builder->CreateTypography();
 #endif
-    paragraph->Layout(dataRegion.Width());
+  paragraph->Layout(dataRegion.Width());
 #ifndef USE_GRAPHIC_TEXT_GINE
-    paragraph->Paint(canvas, pathStartVertexX - txtStyle.font_size, pathStartVertexY + EDGE + HEIGHT_OFFSET * 2);
+  paragraph->Paint(canvas, pathStartVertexX - txtStyle.font_size,
+                   pathStartVertexY + EDGE + HEIGHT_OFFSET * 2);
 #else
-    paragraph->Paint(canvas, pathStartVertexX - txtStyle.fontSize, pathStartVertexY + EDGE + HEIGHT_OFFSET * 2);
+  paragraph->Paint(canvas, pathStartVertexX - txtStyle.fontSize,
+                   pathStartVertexY + EDGE + HEIGHT_OFFSET * 2);
 #endif
 }
 
-void DrawIndicator(RenderContext& context, const RenderRingInfo& trackInfo, const std::string& markedText,
-    const Color markedColor, const Rect dataRegion)
-{
-    auto canvas = static_cast<RosenRenderContext*>(&context)->GetCanvas();
-    if (!canvas) {
-        LOGE("Paint canvas is null");
-        return;
-    }
+void DrawIndicator(RenderContext &context, const RenderRingInfo &trackInfo,
+                   const std::string &markedText, const Color markedColor,
+                   const Rect dataRegion) {
+  auto canvas = static_cast<RosenRenderContext *>(&context)->GetCanvas();
+  if (!canvas) {
+    LOGE("Paint canvas is null");
+    return;
+  }
 #ifndef USE_ROSEN_DRAWING
-    canvas->save();
+  canvas->save();
 
-    SkPath path;
-    double pathStartVertexX = trackInfo.center.GetX();
-    double pathStartVertexY = trackInfo.center.GetY() - trackInfo.radius + (trackInfo.thickness / 2);
-    path.moveTo(pathStartVertexX, pathStartVertexY);
-    path.lineTo(pathStartVertexX - EDGE, pathStartVertexY + EDGE);
-    path.lineTo(pathStartVertexX - EDGE, pathStartVertexY + EDGE + HEIGHT_OFFSET);
-    path.lineTo(pathStartVertexX + EDGE, pathStartVertexY + EDGE + HEIGHT_OFFSET);
-    path.lineTo(pathStartVertexX + EDGE, pathStartVertexY + EDGE);
-    path.lineTo(pathStartVertexX, pathStartVertexY);
+  SkPath path;
+  double pathStartVertexX = trackInfo.center.GetX();
+  double pathStartVertexY =
+      trackInfo.center.GetY() - trackInfo.radius + (trackInfo.thickness / 2);
+  path.moveTo(pathStartVertexX, pathStartVertexY);
+  path.lineTo(pathStartVertexX - EDGE, pathStartVertexY + EDGE);
+  path.lineTo(pathStartVertexX - EDGE, pathStartVertexY + EDGE + HEIGHT_OFFSET);
+  path.lineTo(pathStartVertexX + EDGE, pathStartVertexY + EDGE + HEIGHT_OFFSET);
+  path.lineTo(pathStartVertexX + EDGE, pathStartVertexY + EDGE);
+  path.lineTo(pathStartVertexX, pathStartVertexY);
 
-    canvas->rotate(trackInfo.startDegree + trackInfo.sweepDegree, trackInfo.center.GetX(), trackInfo.center.GetY());
-    SkPaint paint;
-    paint.setStyle(SkPaint::kFill_Style);
-    paint.setColor(Color::WHITE.GetValue());
-    paint.setStrokeCap(SkPaint::kSquare_Cap);
-    paint.setStrokeWidth(INDICATOR_STROKE_WIDTH);
-    canvas->drawPath(path, paint);
-    SetTextStyle(canvas, trackInfo, markedText, markedColor, dataRegion);
+  canvas->rotate(trackInfo.startDegree + trackInfo.sweepDegree,
+                 trackInfo.center.GetX(), trackInfo.center.GetY());
+  SkPaint paint;
+  paint.setStyle(SkPaint::kFill_Style);
+  paint.setColor(Color::WHITE.GetValue());
+  paint.setStrokeCap(SkPaint::kSquare_Cap);
+  paint.setStrokeWidth(INDICATOR_STROKE_WIDTH);
+  canvas->drawPath(path, paint);
+  SetTextStyle(canvas, trackInfo, markedText, markedColor, dataRegion);
 
-    paint.setStyle(SkPaint::kStroke_Style);
-    paint.setColor(Color::BLACK.GetValue());
-    canvas->drawPath(path, paint);
-    canvas->restore();
+  paint.setStyle(SkPaint::kStroke_Style);
+  paint.setColor(Color::BLACK.GetValue());
+  canvas->drawPath(path, paint);
+  canvas->restore();
 #else
-    canvas->Save();
+  canvas->Save();
 
-    RSRecordingPath path;
-    double pathStartVertexX = trackInfo.center.GetX();
-    double pathStartVertexY = trackInfo.center.GetY() - trackInfo.radius + (trackInfo.thickness / 2);
-    path.MoveTo(pathStartVertexX, pathStartVertexY);
-    path.LineTo(pathStartVertexX - EDGE, pathStartVertexY + EDGE);
-    path.LineTo(pathStartVertexX - EDGE, pathStartVertexY + EDGE + HEIGHT_OFFSET);
-    path.LineTo(pathStartVertexX + EDGE, pathStartVertexY + EDGE + HEIGHT_OFFSET);
-    path.LineTo(pathStartVertexX + EDGE, pathStartVertexY + EDGE);
-    path.LineTo(pathStartVertexX, pathStartVertexY);
+  RSRecordingPath path;
+  double pathStartVertexX = trackInfo.center.GetX();
+  double pathStartVertexY =
+      trackInfo.center.GetY() - trackInfo.radius + (trackInfo.thickness / 2);
+  path.MoveTo(pathStartVertexX, pathStartVertexY);
+  path.LineTo(pathStartVertexX - EDGE, pathStartVertexY + EDGE);
+  path.LineTo(pathStartVertexX - EDGE, pathStartVertexY + EDGE + HEIGHT_OFFSET);
+  path.LineTo(pathStartVertexX + EDGE, pathStartVertexY + EDGE + HEIGHT_OFFSET);
+  path.LineTo(pathStartVertexX + EDGE, pathStartVertexY + EDGE);
+  path.LineTo(pathStartVertexX, pathStartVertexY);
 
-    canvas->Rotate(trackInfo.startDegree + trackInfo.sweepDegree, trackInfo.center.GetX(), trackInfo.center.GetY());
-    RSBrush brush;
-    RSPen pen;
+  canvas->Rotate(trackInfo.startDegree + trackInfo.sweepDegree,
+                 trackInfo.center.GetX(), trackInfo.center.GetY());
+  RSBrush brush;
+  RSPen pen;
 
-    brush.SetColor(Color::WHITE.GetValue());
-    canvas->AttachBrush(brush);
-    canvas->DrawPath(path);
-    canvas->DetachBrush();
-    SetTextStyle(canvas, trackInfo, markedText, markedColor, dataRegion);
+  brush.SetColor(Color::WHITE.GetValue());
+  canvas->AttachBrush(brush);
+  canvas->DrawPath(path);
+  canvas->DetachBrush();
+  SetTextStyle(canvas, trackInfo, markedText, markedColor, dataRegion);
 
-    pen.SetCapStyle(RSPen::CapStyle::SQUARE_CAP);
-    pen.SetWidth(INDICATOR_STROKE_WIDTH);
-    pen.SetColor(Color::BLACK.GetValue());
-    canvas->AttachPen(pen);
-    canvas->DrawPath(path);
-    canvas->DetachPen();
+  pen.SetCapStyle(RSPen::CapStyle::SQUARE_CAP);
+  pen.SetWidth(INDICATOR_STROKE_WIDTH);
+  pen.SetColor(Color::BLACK.GetValue());
+  canvas->AttachPen(pen);
+  canvas->DrawPath(path);
+  canvas->DetachPen();
 
-    canvas->Restore();
+  canvas->Restore();
 #endif
 }
 } // namespace
 
-void RosenRenderArcTrack::Paint(RenderContext& context, const Offset& offset)
-{
-    RenderRingInfo data = paintData_;
-    Rect dataRegion =
-        Rect(offset.GetX() + 20, offset.GetY() + 2, GetLayoutSize().Width() - 40, GetLayoutSize().Height() - 4);
-    // now depend on box to clip
-    if (data.center.GetX() < 0.0 || data.center.GetY() < 0.0) {
-        data.center = Offset(GetLayoutSize().Width() / 2, GetLayoutSize().Height() / 2);
+void RosenRenderArcTrack::Paint(RenderContext &context, const Offset &offset) {
+  RenderRingInfo data = paintData_;
+  Rect dataRegion =
+      Rect(offset.GetX() + 20, offset.GetY() + 2, GetLayoutSize().Width() - 40,
+           GetLayoutSize().Height() - 4);
+  // now depend on box to clip
+  if (data.center.GetX() < 0.0 || data.center.GetY() < 0.0) {
+    data.center =
+        Offset(GetLayoutSize().Width() / 2, GetLayoutSize().Height() / 2);
+  }
+  if (data.radius < 0.0) {
+    data.radius = GetLayoutSize().Width() / 2;
+  }
+  data.center += offset;
+  if (!showIndicator_) {
+    data.startDegree = leftToRight_
+                           ? paintData_.startDegree
+                           : paintData_.startDegree + paintData_.sweepDegree;
+    data.sweepDegree =
+        leftToRight_ ? paintData_.sweepDegree : -1 * paintData_.sweepDegree;
+    // draw background
+    data.color = GetBackgroundColor();
+    DrawGauge(context, data);
+    data.color = GetSelectColor();
+    data.sweepDegree = data.sweepDegree * GetTotalRatio();
+    // draw content
+    DrawGauge(context, data);
+  } else {
+    if (colors_.size() == 0 || colors_.size() != weights_.size()) {
+      return;
     }
-    if (data.radius < 0.0) {
-        data.radius = GetLayoutSize().Width() / 2;
+    double totalWeight = 0.0;
+    for (const auto &weight : weights_) {
+      totalWeight += weight;
     }
-    data.center += offset;
-    if (!showIndicator_) {
-        data.startDegree = leftToRight_ ? paintData_.startDegree : paintData_.startDegree + paintData_.sweepDegree;
-        data.sweepDegree = leftToRight_ ? paintData_.sweepDegree : -1 * paintData_.sweepDegree;
-        // draw background
-        data.color = GetBackgroundColor();
-        DrawGauge(context, data);
-        data.color = GetSelectColor();
-        data.sweepDegree = data.sweepDegree * GetTotalRatio();
-        // draw content
-        DrawGauge(context, data);
-    } else {
-        if (colors_.size() == 0 || colors_.size() != weights_.size()) {
-            return;
-        }
-        double totalWeight = 0.0;
-        for (const auto& weight : weights_) {
-            totalWeight += weight;
-        }
-        if (NearEqual(totalWeight, 0.0)) {
-            LOGE("total weight is 0.0");
-            return;
-        }
-        double currentStart = 0.0;
-        double highLightStart = 0.0;
-        size_t highLightIndex = 0;
-        double ratio = leftToRight_ ? GetTotalRatio() : 1 - GetTotalRatio();
-        for (int32_t index = static_cast<int32_t>(colors_.size()) - 1; index >= 0; --index) {
-            data.color = colors_[index];
-            data.color.ChangeAlpha(UNSELECT_ALPHA);
-            currentStart += weights_[index];
-            if (ShouldHighLight(totalWeight - currentStart, weights_[index], ratio * totalWeight)) {
-                highLightIndex = static_cast<size_t>(index);
-                highLightStart = totalWeight - currentStart;
-            }
-            data.startDegree = paintData_.startDegree + (1 - currentStart / totalWeight) * paintData_.sweepDegree;
-            data.sweepDegree = (weights_[index] / totalWeight) * paintData_.sweepDegree;
-            DrawGauge(context, data);
-        }
-        // draw highlight part
-        data.color = colors_[highLightIndex];
-        data.startDegree = paintData_.startDegree + (highLightStart / totalWeight) * paintData_.sweepDegree;
-        data.sweepDegree = (weights_[highLightIndex] / totalWeight) * paintData_.sweepDegree;
-        DrawGauge(context, data);
-        data.startDegree = paintData_.startDegree;
-        data.sweepDegree = paintData_.sweepDegree * ratio;
-        DrawIndicator(context, data, markedText_, markedTextColor_, dataRegion);
+    if (NearEqual(totalWeight, 0.0)) {
+      LOGE("total weight is 0.0");
+      return;
     }
+    double currentStart = 0.0;
+    double highLightStart = 0.0;
+    size_t highLightIndex = 0;
+    double ratio = leftToRight_ ? GetTotalRatio() : 1 - GetTotalRatio();
+    for (int32_t index = static_cast<int32_t>(colors_.size()) - 1; index >= 0;
+         --index) {
+      data.color = colors_[index];
+      data.color.ChangeAlpha(UNSELECT_ALPHA);
+      currentStart += weights_[index];
+      if (ShouldHighLight(totalWeight - currentStart, weights_[index],
+                          ratio * totalWeight)) {
+        highLightIndex = static_cast<size_t>(index);
+        highLightStart = totalWeight - currentStart;
+      }
+      data.startDegree =
+          paintData_.startDegree +
+          (1 - currentStart / totalWeight) * paintData_.sweepDegree;
+      data.sweepDegree =
+          (weights_[index] / totalWeight) * paintData_.sweepDegree;
+      DrawGauge(context, data);
+    }
+    // draw highlight part
+    data.color = colors_[highLightIndex];
+    data.startDegree = paintData_.startDegree +
+                       (highLightStart / totalWeight) * paintData_.sweepDegree;
+    data.sweepDegree =
+        (weights_[highLightIndex] / totalWeight) * paintData_.sweepDegree;
+    DrawGauge(context, data);
+    data.startDegree = paintData_.startDegree;
+    data.sweepDegree = paintData_.sweepDegree * ratio;
+    DrawIndicator(context, data, markedText_, markedTextColor_, dataRegion);
+  }
 }
 
 } // namespace OHOS::Ace

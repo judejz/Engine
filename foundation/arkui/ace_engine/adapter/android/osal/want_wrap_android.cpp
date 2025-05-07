@@ -16,8 +16,8 @@
 #include "base/want/want_wrap.h"
 
 namespace OHOS::Ace {
-RefPtr<WantWrap> WantWrap::CreateWantWrap(const std::string& bundleName, const std::string& abilityName)
-{
-    return nullptr;
+RefPtr<WantWrap> WantWrap::CreateWantWrap(const std::string &bundleName,
+                                          const std::string &abilityName) {
+  return nullptr;
 }
 } // namespace OHOS::Ace

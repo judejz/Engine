@@ -25,20 +25,19 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetStatsCallbackTestCb : public NetStatsCallbackStub {
 public:
-    NetStatsCallbackTestCb() = default;
-    ~NetStatsCallbackTestCb() override {};
+  NetStatsCallbackTestCb() = default;
+  ~NetStatsCallbackTestCb() override{};
 
-    int32_t NetIfaceStatsChanged(const std::string &iface) override
-    {
-        NETMGR_LOG_I("NetIfaceStatsChanged iface:%{public}s", iface.c_str());
-        return NETMANAGER_SUCCESS;
-    }
+  int32_t NetIfaceStatsChanged(const std::string &iface) override {
+    NETMGR_LOG_I("NetIfaceStatsChanged iface:%{public}s", iface.c_str());
+    return NETMANAGER_SUCCESS;
+  }
 
-    int32_t NetUidStatsChanged(const std::string &iface, uint32_t uid) override
-    {
-        NETMGR_LOG_I("NetIfaceStatsChanged iface:%{public}s uid:%{public}d", iface.c_str(), uid);
-        return NETMANAGER_SUCCESS;
-    }
+  int32_t NetUidStatsChanged(const std::string &iface, uint32_t uid) override {
+    NETMGR_LOG_I("NetIfaceStatsChanged iface:%{public}s uid:%{public}d",
+                 iface.c_str(), uid);
+    return NETMANAGER_SUCCESS;
+  }
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

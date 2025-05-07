@@ -23,139 +23,125 @@ namespace OHOS {
 namespace Rosen {
 class RSC_EXPORT RSModifier : public std::enable_shared_from_this<RSModifier> {
 public:
-    explicit RSModifier(const std::shared_ptr<RSPropertyBase>& property)
-        : property_(property ? property : std::make_shared<RSPropertyBase>())
-    {}
+  explicit RSModifier(const std::shared_ptr<RSPropertyBase> &property)
+      : property_(property ? property : std::make_shared<RSPropertyBase>()) {}
 
-    virtual ~RSModifier() = default;
+  virtual ~RSModifier() = default;
 
-    std::shared_ptr<RSPropertyBase> GetProperty()
-    {
-        return property_;
-    }
+  std::shared_ptr<RSPropertyBase> GetProperty() { return property_; }
 
-    PropertyId GetPropertyId()
-    {
-        return property_->id_;
-    }
+  PropertyId GetPropertyId() { return property_->id_; }
 
 protected:
-    RSModifier(const std::shared_ptr<RSPropertyBase>& property, const RSModifierType type)
-        : property_(property ? property : std::make_shared<RSPropertyBase>())
-    {
-        property_->type_ = type;
+  RSModifier(const std::shared_ptr<RSPropertyBase> &property,
+             const RSModifierType type)
+      : property_(property ? property : std::make_shared<RSPropertyBase>()) {
+    property_->type_ = type;
+  }
+
+  virtual RSModifierType GetModifierType() const {
+    return RSModifierType::INVALID;
+  }
+
+  std::string GetModifierTypeString() const {
+    auto iter = RS_MODIFIER_TYPE_TO_STRING.find(GetModifierType());
+    if (iter != RS_MODIFIER_TYPE_TO_STRING.end()) {
+      return iter->second;
+    } else {
+      return "UNKNOWN";
     }
+  }
 
-    virtual RSModifierType GetModifierType() const
-    {
-        return RSModifierType::INVALID;
-    }
+  void AttachProperty(const std::shared_ptr<RSPropertyBase> &property);
 
-    std::string GetModifierTypeString() const
-    {
-        auto iter = RS_MODIFIER_TYPE_TO_STRING.find(GetModifierType());
-        if (iter != RS_MODIFIER_TYPE_TO_STRING.end()) {
-            return iter->second;
-        } else {
-            return "UNKNOWN";
-        }
-    }
+  void AttachToNode(const std::shared_ptr<RSNode> target) {
+    property_->target_ = std::weak_ptr<RSNode>(target);
+    OnAttachToNode(target);
+  }
 
-    void AttachProperty(const std::shared_ptr<RSPropertyBase>& property);
+  void DetachFromNode() { property_->target_.reset(); }
 
-    void AttachToNode(const std::shared_ptr<RSNode> target)
-    {
-        property_->target_ = std::weak_ptr<RSNode>(target);
-        OnAttachToNode(target);
-    }
+  void SetMotionPathOption(
+      const std::shared_ptr<RSMotionPathOption> &motionPathOption) {
+    property_->SetMotionPathOption(motionPathOption);
+  }
 
-    void DetachFromNode()
-    {
-        property_->target_.reset();
-    }
+  std::shared_ptr<RSRenderPropertyBase> GetRenderProperty() const {
+    return property_->GetRenderProperty();
+  }
 
-    void SetMotionPathOption(const std::shared_ptr<RSMotionPathOption>& motionPathOption)
-    {
-        property_->SetMotionPathOption(motionPathOption);
-    }
+  virtual std::shared_ptr<RSRenderModifier> CreateRenderModifier() const = 0;
 
-    std::shared_ptr<RSRenderPropertyBase> GetRenderProperty() const
-    {
-        return property_->GetRenderProperty();
-    }
+  virtual void UpdateToRender() {}
 
-    virtual std::shared_ptr<RSRenderModifier> CreateRenderModifier() const = 0;
+  virtual void OnAttachToNode(const std::weak_ptr<RSNode> &target) {}
 
-    virtual void UpdateToRender() {}
+  void SetDirty(const bool isDirty);
 
-    virtual void OnAttachToNode(const std::weak_ptr<RSNode>& target) {}
+  void ResetRSNodeExtendModifierDirty();
 
-    void SetDirty(const bool isDirty);
+  bool isDirty_{false};
+  std::shared_ptr<RSPropertyBase> property_;
 
-    void ResetRSNodeExtendModifierDirty();
-
-    bool isDirty_ { false };
-    std::shared_ptr<RSPropertyBase> property_;
-
-    friend class RSModifierExtractor;
-    friend class RSModifierManager;
-    friend class RSNode;
-    friend class RSPathAnimation;
-    friend class RSPropertyBase;
+  friend class RSModifierExtractor;
+  friend class RSModifierManager;
+  friend class RSNode;
+  friend class RSPathAnimation;
+  friend class RSPropertyBase;
 };
 
 class RSC_EXPORT RSGeometryModifier : public RSModifier {
 public:
-    RSGeometryModifier(const std::shared_ptr<RSPropertyBase>& property, const RSModifierType type)
-        : RSModifier(property, type)
-    {}
+  RSGeometryModifier(const std::shared_ptr<RSPropertyBase> &property,
+                     const RSModifierType type)
+      : RSModifier(property, type) {}
 
-    virtual ~RSGeometryModifier() = default;
+  virtual ~RSGeometryModifier() = default;
 };
 
 class RSC_EXPORT RSBackgroundModifier : public RSModifier {
 public:
-    RSBackgroundModifier(const std::shared_ptr<RSPropertyBase>& property, const RSModifierType type)
-        : RSModifier(property, type)
-    {}
+  RSBackgroundModifier(const std::shared_ptr<RSPropertyBase> &property,
+                       const RSModifierType type)
+      : RSModifier(property, type) {}
 
-    virtual ~RSBackgroundModifier() = default;
+  virtual ~RSBackgroundModifier() = default;
 };
 
 class RSC_EXPORT RSContentModifier : public RSModifier {
 public:
-    RSContentModifier(const std::shared_ptr<RSPropertyBase>& property, const RSModifierType type)
-        : RSModifier(property, type)
-    {}
+  RSContentModifier(const std::shared_ptr<RSPropertyBase> &property,
+                    const RSModifierType type)
+      : RSModifier(property, type) {}
 
-    virtual ~RSContentModifier() = default;
+  virtual ~RSContentModifier() = default;
 };
 
 class RSC_EXPORT RSForegroundModifier : public RSModifier {
 public:
-    RSForegroundModifier(const std::shared_ptr<RSPropertyBase>& property, const RSModifierType type)
-        : RSModifier(property, type)
-    {}
+  RSForegroundModifier(const std::shared_ptr<RSPropertyBase> &property,
+                       const RSModifierType type)
+      : RSModifier(property, type) {}
 
-    virtual ~RSForegroundModifier() = default;
+  virtual ~RSForegroundModifier() = default;
 };
 
 class RSC_EXPORT RSOverlayModifier : public RSModifier {
 public:
-    RSOverlayModifier(const std::shared_ptr<RSPropertyBase>& property, const RSModifierType type)
-        : RSModifier(property, type)
-    {}
+  RSOverlayModifier(const std::shared_ptr<RSPropertyBase> &property,
+                    const RSModifierType type)
+      : RSModifier(property, type) {}
 
-    virtual ~RSOverlayModifier() = default;
+  virtual ~RSOverlayModifier() = default;
 };
 
 class RSC_EXPORT RSAppearanceModifier : public RSModifier {
 public:
-    RSAppearanceModifier(const std::shared_ptr<RSPropertyBase>& property, const RSModifierType type)
-        : RSModifier(property, type)
-    {}
+  RSAppearanceModifier(const std::shared_ptr<RSPropertyBase> &property,
+                       const RSModifierType type)
+      : RSModifier(property, type) {}
 
-    virtual ~RSAppearanceModifier() = default;
+  virtual ~RSAppearanceModifier() = default;
 };
 } // namespace Rosen
 } // namespace OHOS

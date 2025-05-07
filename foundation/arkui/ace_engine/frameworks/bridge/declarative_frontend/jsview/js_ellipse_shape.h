@@ -22,12 +22,12 @@
 namespace OHOS::Ace::Framework {
 
 class JSEllipseShape : public JSShapeAbstract {
-    DECLARE_ACE_TYPE(JSEllipseShape, JSShapeAbstract);
+  DECLARE_ACE_TYPE(JSEllipseShape, JSShapeAbstract);
 
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void ConstructorCallback(const JSCallbackInfo& info);
-    static void DestructorCallback(JSEllipseShape* obj);
+  static void JSBind(BindingTarget globalObj);
+  static void ConstructorCallback(const JSCallbackInfo &info);
+  static void DestructorCallback(JSEllipseShape *obj);
 };
 
 } // namespace OHOS::Ace::Framework

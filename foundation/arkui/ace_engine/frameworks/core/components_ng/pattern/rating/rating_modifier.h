@@ -27,203 +27,206 @@
 
 namespace OHOS::Ace::NG {
 class RatingModifier : public ContentModifier {
-    DECLARE_ACE_TYPE(RatingModifier, ContentModifier);
+  DECLARE_ACE_TYPE(RatingModifier, ContentModifier);
 
 public:
-    RatingModifier();
-    ~RatingModifier() override = default;
+  RatingModifier();
+  ~RatingModifier() override = default;
 
-    enum class RatingAnimationType {
-        NONE = 0,
-        HOVER,
-        HOVERTOPRESS,
-        PRESSTOHOVER,
-        PRESS,
-    };
+  enum class RatingAnimationType {
+    NONE = 0,
+    HOVER,
+    HOVERTOPRESS,
+    PRESSTOHOVER,
+    PRESS,
+  };
 
-    void PaintBoard(DrawingContext& context);
-    void PaintStar(DrawingContext& context);
-    void PaintReverseStar(DrawingContext& context);
+  void PaintBoard(DrawingContext &context);
+  void PaintStar(DrawingContext &context);
+  void PaintReverseStar(DrawingContext &context);
 
-    void onDraw(DrawingContext& context) override;
+  void onDraw(DrawingContext &context) override;
 
-    void UpdateCanvasImage(const RefPtr<CanvasImage>& foregroundImageCanvas,
-        const RefPtr<CanvasImage>& secondaryImageCanvas, const RefPtr<CanvasImage>& backgroundImageCanvas,
-        const ImagePaintConfig& foregroundConfig, const ImagePaintConfig& secondaryConfig,
-        const ImagePaintConfig& backgroundConfig)
-    {
-        SetNeedDraw(true);
-        foregroundImageCanvas_ = foregroundImageCanvas;
-        secondaryImageCanvas_ = secondaryImageCanvas;
-        backgroundImageCanvas_ = backgroundImageCanvas;
-        foregroundImageCanvas_->SetPaintConfig(foregroundConfig);
-        secondaryImageCanvas_->SetPaintConfig(secondaryConfig);
-        backgroundImageCanvas_->SetPaintConfig(backgroundConfig);
+  void UpdateCanvasImage(const RefPtr<CanvasImage> &foregroundImageCanvas,
+                         const RefPtr<CanvasImage> &secondaryImageCanvas,
+                         const RefPtr<CanvasImage> &backgroundImageCanvas,
+                         const ImagePaintConfig &foregroundConfig,
+                         const ImagePaintConfig &secondaryConfig,
+                         const ImagePaintConfig &backgroundConfig) {
+    SetNeedDraw(true);
+    foregroundImageCanvas_ = foregroundImageCanvas;
+    secondaryImageCanvas_ = secondaryImageCanvas;
+    backgroundImageCanvas_ = backgroundImageCanvas;
+    foregroundImageCanvas_->SetPaintConfig(foregroundConfig);
+    secondaryImageCanvas_->SetPaintConfig(secondaryConfig);
+    backgroundImageCanvas_->SetPaintConfig(backgroundConfig);
+  }
+
+  void UpdateImageSourceInfo(const ImageSourceInfo &foreground,
+                             const ImageSourceInfo &secondary,
+                             const ImageSourceInfo &background) {
+    foreground_ = foreground;
+    secondary_ = secondary;
+    background_ = background;
+  }
+
+  bool JudgeImageSourceInfo(const ImageSourceInfo &foreground,
+                            const ImageSourceInfo &secondary,
+                            const ImageSourceInfo &background,
+                            const ImagePaintConfig &foregroundConfig) {
+    if (foreground_ != foreground) {
+      return true;
     }
-
-    void UpdateImageSourceInfo(
-        const ImageSourceInfo& foreground, const ImageSourceInfo& secondary, const ImageSourceInfo& background)
-    {
-        foreground_ = foreground;
-        secondary_ = secondary;
-        background_ = background;
+    if (secondary_ != secondary) {
+      return true;
     }
-
-    bool JudgeImageSourceInfo(const ImageSourceInfo& foreground, const ImageSourceInfo& secondary,
-        const ImageSourceInfo& background, const ImagePaintConfig& foregroundConfig)
-    {
-        if (foreground_ != foreground) {
-            return true;
-        }
-        if (secondary_ != secondary) {
-            return true;
-        }
-        if (background_ != background) {
-            return true;
-        }
-        CHECK_NULL_RETURN(foregroundImageCanvas_, true);
-        if (foregroundImageCanvas_->GetPaintConfig().dstRect_ != foregroundConfig.dstRect_) {
-            return true;
-        }
-        if (foregroundImageCanvas_->GetPaintConfig().scaleX_ != foregroundConfig.scaleX_ ||
-            foregroundImageCanvas_->GetPaintConfig().scaleY_ != foregroundConfig.scaleY_) {
-            return true;
-        }
-        // No need to update three CanvasImages
-        return false;
+    if (background_ != background) {
+      return true;
     }
-
-    void SetNeedDraw(bool flag)
-    {
-        if (needDraw_) {
-            needDraw_->Set(flag);
-        }
+    CHECK_NULL_RETURN(foregroundImageCanvas_, true);
+    if (foregroundImageCanvas_->GetPaintConfig().dstRect_ !=
+        foregroundConfig.dstRect_) {
+      return true;
     }
-
-    void SetBoardColor(LinearColor color, int32_t duratuion, const RefPtr<CubicCurve>& curve)
-    {
-        if (boardColor_) {
-            AnimationOption option = AnimationOption();
-            option.SetDuration(duratuion);
-            option.SetCurve(curve);
-            AnimationUtils::Animate(option, [&]() { boardColor_->Set(color); });
-        }
+    if (foregroundImageCanvas_->GetPaintConfig().scaleX_ !=
+            foregroundConfig.scaleX_ ||
+        foregroundImageCanvas_->GetPaintConfig().scaleY_ !=
+            foregroundConfig.scaleY_) {
+      return true;
     }
+    // No need to update three CanvasImages
+    return false;
+  }
 
-    void SetContentOffset(OffsetF contentOffset)
-    {
-        if (contentOffset_) {
-            contentOffset_->Set(contentOffset);
-        }
+  void SetNeedDraw(bool flag) {
+    if (needDraw_) {
+      needDraw_->Set(flag);
     }
+  }
 
-    void SetContentSize(SizeF contentSize)
-    {
-        if (contentSize_) {
-            contentSize_->Set(contentSize);
-        }
+  void SetBoardColor(LinearColor color, int32_t duratuion,
+                     const RefPtr<CubicCurve> &curve) {
+    if (boardColor_) {
+      AnimationOption option = AnimationOption();
+      option.SetDuration(duratuion);
+      option.SetCurve(curve);
+      AnimationUtils::Animate(option, [&]() { boardColor_->Set(color); });
     }
+  }
 
-    void SetDrawScore(double drawScore)
-    {
-        if (drawScore_) {
-            drawScore_->Set(static_cast<float>(drawScore));
-        }
+  void SetContentOffset(OffsetF contentOffset) {
+    if (contentOffset_) {
+      contentOffset_->Set(contentOffset);
     }
+  }
 
-    void SetStepSize(double stepSize)
-    {
-        if (stepSize_) {
-            stepSize_->Set(static_cast<float>(stepSize));
-        }
+  void SetContentSize(SizeF contentSize) {
+    if (contentSize_) {
+      contentSize_->Set(contentSize);
     }
+  }
 
-    void SetTouchStar(int32_t touchStar)
-    {
-        if (touchStar < 0 || touchStar >= starNum_->Get() || touchStar_->Get() != touchStar) {
-            SetHoverState(RatingAnimationType::NONE);
-        }
-        if (touchStar_) {
-            touchStar_->Set(touchStar);
-        }
+  void SetDrawScore(double drawScore) {
+    if (drawScore_) {
+      drawScore_->Set(static_cast<float>(drawScore));
     }
+  }
 
-    void SetStartNum(int32_t starNum)
-    {
-        if (starNum_) {
-            starNum_->Set(starNum);
-        }
+  void SetStepSize(double stepSize) {
+    if (stepSize_) {
+      stepSize_->Set(static_cast<float>(stepSize));
     }
+  }
 
-    void SetUseContentModifier(bool useContentModifier)
-    {
-        if (useContentModifier_) {
-            useContentModifier_->Set(useContentModifier);
-        }
+  void SetTouchStar(int32_t touchStar) {
+    if (touchStar < 0 || touchStar >= starNum_->Get() ||
+        touchStar_->Get() != touchStar) {
+      SetHoverState(RatingAnimationType::NONE);
     }
+    if (touchStar_) {
+      touchStar_->Set(touchStar);
+    }
+  }
 
-    void SetHoverState(const RatingAnimationType& state)
-    {
-        if (state_ == state) {
-            return;
-        }
-        state_ = state;
-        auto pipeline = PipelineBase::GetCurrentContext();
-        CHECK_NULL_VOID(pipeline);
-        auto ratingTheme = pipeline->GetTheme<RatingTheme>();
-        CHECK_NULL_VOID(ratingTheme);
-        auto hoverDuration = static_cast<int32_t>(ratingTheme->GetHoverAnimationDuration());
-        auto pressDuration = static_cast<int32_t>(ratingTheme->GetPressAnimationDuration());
-        switch (state) {
-            case RatingAnimationType::HOVER:
-                SetBoardColor(LinearColor(ratingTheme->GetHoverColor()), hoverDuration, Curves::FRICTION);
-                break;
-            case RatingAnimationType::HOVERTOPRESS:
-                SetBoardColor(LinearColor(ratingTheme->GetPressColor()), pressDuration, Curves::SHARP);
-                break;
-            case RatingAnimationType::PRESSTOHOVER:
-                SetBoardColor(LinearColor(ratingTheme->GetHoverColor()), pressDuration, Curves::SHARP);
-                break;
-            case RatingAnimationType::PRESS:
-                SetBoardColor(LinearColor(ratingTheme->GetPressColor()), hoverDuration, Curves::SHARP);
-                break;
-            case RatingAnimationType::NONE:
-                SetBoardColor(LinearColor(Color::TRANSPARENT), hoverDuration, Curves::FRICTION);
-                break;
-            default:
-                break;
-        }
+  void SetStartNum(int32_t starNum) {
+    if (starNum_) {
+      starNum_->Set(starNum);
     }
+  }
 
-    void SetReverse(bool reverse)
-    {
-        if (reverse_) {
-            reverse_->Set(reverse);
-        }
+  void SetUseContentModifier(bool useContentModifier) {
+    if (useContentModifier_) {
+      useContentModifier_->Set(useContentModifier);
     }
+  }
+
+  void SetHoverState(const RatingAnimationType &state) {
+    if (state_ == state) {
+      return;
+    }
+    state_ = state;
+    auto pipeline = PipelineBase::GetCurrentContext();
+    CHECK_NULL_VOID(pipeline);
+    auto ratingTheme = pipeline->GetTheme<RatingTheme>();
+    CHECK_NULL_VOID(ratingTheme);
+    auto hoverDuration =
+        static_cast<int32_t>(ratingTheme->GetHoverAnimationDuration());
+    auto pressDuration =
+        static_cast<int32_t>(ratingTheme->GetPressAnimationDuration());
+    switch (state) {
+    case RatingAnimationType::HOVER:
+      SetBoardColor(LinearColor(ratingTheme->GetHoverColor()), hoverDuration,
+                    Curves::FRICTION);
+      break;
+    case RatingAnimationType::HOVERTOPRESS:
+      SetBoardColor(LinearColor(ratingTheme->GetPressColor()), pressDuration,
+                    Curves::SHARP);
+      break;
+    case RatingAnimationType::PRESSTOHOVER:
+      SetBoardColor(LinearColor(ratingTheme->GetHoverColor()), pressDuration,
+                    Curves::SHARP);
+      break;
+    case RatingAnimationType::PRESS:
+      SetBoardColor(LinearColor(ratingTheme->GetPressColor()), hoverDuration,
+                    Curves::SHARP);
+      break;
+    case RatingAnimationType::NONE:
+      SetBoardColor(LinearColor(Color::TRANSPARENT), hoverDuration,
+                    Curves::FRICTION);
+      break;
+    default:
+      break;
+    }
+  }
+
+  void SetReverse(bool reverse) {
+    if (reverse_) {
+      reverse_->Set(reverse);
+    }
+  }
 
 private:
-    // others
-    RatingAnimationType state_ = RatingAnimationType::NONE;
-    RefPtr<CanvasImage> foregroundImageCanvas_;
-    RefPtr<CanvasImage> secondaryImageCanvas_;
-    RefPtr<CanvasImage> backgroundImageCanvas_;
-    ImageSourceInfo foreground_;
-    ImageSourceInfo secondary_;
-    ImageSourceInfo background_;
-    // non-animatable property
-    RefPtr<PropertyBool> needDraw_;
-    RefPtr<PropertyInt> starNum_;
-    RefPtr<PropertyInt> touchStar_;
-    RefPtr<PropertyFloat> drawScore_;
-    RefPtr<PropertyFloat> stepSize_;
-    RefPtr<PropertyBool> useContentModifier_;
-    RefPtr<PropertyOffsetF> contentOffset_;
-    RefPtr<PropertySizeF> contentSize_;
-    // animatable property
-    RefPtr<AnimatablePropertyColor> boardColor_;
-    RefPtr<PropertyBool> reverse_;
-    ACE_DISALLOW_COPY_AND_MOVE(RatingModifier);
+  // others
+  RatingAnimationType state_ = RatingAnimationType::NONE;
+  RefPtr<CanvasImage> foregroundImageCanvas_;
+  RefPtr<CanvasImage> secondaryImageCanvas_;
+  RefPtr<CanvasImage> backgroundImageCanvas_;
+  ImageSourceInfo foreground_;
+  ImageSourceInfo secondary_;
+  ImageSourceInfo background_;
+  // non-animatable property
+  RefPtr<PropertyBool> needDraw_;
+  RefPtr<PropertyInt> starNum_;
+  RefPtr<PropertyInt> touchStar_;
+  RefPtr<PropertyFloat> drawScore_;
+  RefPtr<PropertyFloat> stepSize_;
+  RefPtr<PropertyBool> useContentModifier_;
+  RefPtr<PropertyOffsetF> contentOffset_;
+  RefPtr<PropertySizeF> contentSize_;
+  // animatable property
+  RefPtr<AnimatablePropertyColor> boardColor_;
+  RefPtr<PropertyBool> reverse_;
+  ACE_DISALLOW_COPY_AND_MOVE(RatingModifier);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RATING_RATING_MODIFIER_H

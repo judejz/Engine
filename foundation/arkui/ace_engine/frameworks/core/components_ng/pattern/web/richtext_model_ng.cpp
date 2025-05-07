@@ -28,54 +28,61 @@
 #include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
-void RichTextModelNG::Create(const std::string& webData)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::WEB_ETS_TAG, nodeId);
-    auto frameNode =
-        FrameNode::GetOrCreateFrameNode(V2::WEB_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<WebPattern>(); });
-    frameNode->AddFlag(NodeFlag::WEB_TAG);
-    stack->Push(frameNode);
+void RichTextModelNG::Create(const std::string &webData) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::WEB_ETS_TAG, nodeId);
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::WEB_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<WebPattern>();
+      });
+  frameNode->AddFlag(NodeFlag::WEB_TAG);
+  stack->Push(frameNode);
 
-    auto webPattern = frameNode->GetPattern<WebPattern>();
-    CHECK_NULL_VOID(webPattern);
+  auto webPattern = frameNode->GetPattern<WebPattern>();
+  CHECK_NULL_VOID(webPattern);
 #ifdef ANDROID_PLATFORM
-    webPattern->RichTextInit();
+  webPattern->RichTextInit();
 #endif
-    webPattern->SetWebData(webData);
-    isDataEmpty_ = webData.empty();
-    auto pipeline = NG::PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    pipeline->AddWindowStateChangedCallback(nodeId);
-    pipeline->AddWindowSizeChangeCallback(nodeId);
+  webPattern->SetWebData(webData);
+  isDataEmpty_ = webData.empty();
+  auto pipeline = NG::PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  pipeline->AddWindowStateChangedCallback(nodeId);
+  pipeline->AddWindowSizeChangeCallback(nodeId);
 }
 
-void RichTextModelNG::SetOnPageStart(std::function<void(const BaseEventInfo*)>&& onPageStarted)
-{
+void RichTextModelNG::SetOnPageStart(
+    std::function<void(const BaseEventInfo *)> &&onPageStarted) {
 #ifdef IOS_PLATFORM
-    if (isDataEmpty_) {
-        return;
-    }
+  if (isDataEmpty_) {
+    return;
+  }
 #endif
-    auto func = onPageStarted;
-    auto onPageStartedEvent = [func](const std::shared_ptr<BaseEventInfo>& info) { func(info.get()); };
-    auto webEventHub = ViewStackProcessor::GetInstance()->GetMainFrameNodeEventHub<WebEventHub>();
-    CHECK_NULL_VOID(webEventHub);
-    webEventHub->SetOnPageStartedEvent(std::move(onPageStartedEvent));
+  auto func = onPageStarted;
+  auto onPageStartedEvent = [func](const std::shared_ptr<BaseEventInfo> &info) {
+    func(info.get());
+  };
+  auto webEventHub = ViewStackProcessor::GetInstance()
+                         ->GetMainFrameNodeEventHub<WebEventHub>();
+  CHECK_NULL_VOID(webEventHub);
+  webEventHub->SetOnPageStartedEvent(std::move(onPageStartedEvent));
 }
 
-void RichTextModelNG::SetOnPageFinish(std::function<void(const BaseEventInfo*)>&& onPageFinish)
-{
+void RichTextModelNG::SetOnPageFinish(
+    std::function<void(const BaseEventInfo *)> &&onPageFinish) {
 #ifdef IOS_PLATFORM
-    if (isDataEmpty_) {
-        return;
-    }
+  if (isDataEmpty_) {
+    return;
+  }
 #endif
-    auto func = onPageFinish;
-    auto onPageFinishEvent = [func](const std::shared_ptr<BaseEventInfo>& info) { func(info.get()); };
-    auto webEventHub = ViewStackProcessor::GetInstance()->GetMainFrameNodeEventHub<WebEventHub>();
-    CHECK_NULL_VOID(webEventHub);
-    webEventHub->SetOnPageFinishedEvent(std::move(onPageFinishEvent));
+  auto func = onPageFinish;
+  auto onPageFinishEvent = [func](const std::shared_ptr<BaseEventInfo> &info) {
+    func(info.get());
+  };
+  auto webEventHub = ViewStackProcessor::GetInstance()
+                         ->GetMainFrameNodeEventHub<WebEventHub>();
+  CHECK_NULL_VOID(webEventHub);
+  webEventHub->SetOnPageFinishedEvent(std::move(onPageFinishEvent));
 }
 } // namespace OHOS::Ace::NG

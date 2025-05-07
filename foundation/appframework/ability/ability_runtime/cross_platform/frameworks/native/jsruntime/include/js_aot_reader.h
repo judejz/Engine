@@ -24,19 +24,19 @@ namespace OHOS {
 namespace AbilityRuntime {
 class JsAotReader {
 public:
+  JsAotReader() = default;
+  ~JsAotReader() = default;
 
-    JsAotReader() = default;
-    ~JsAotReader() = default;
+  JsAotReader(const JsAotReader &) = default;
+  JsAotReader(JsAotReader &&) = default;
+  JsAotReader &operator=(const JsAotReader &) = default;
+  JsAotReader &operator=(JsAotReader &&) = default;
 
-    JsAotReader(const JsAotReader&) = default;
-    JsAotReader(JsAotReader&&) = default;
-    JsAotReader& operator=(const JsAotReader&) = default;
-    JsAotReader& operator=(JsAotReader&&) = default;
-
-    bool operator()(const std::string &fileName, uint8_t **buff, size_t *buffSize);
+  bool operator()(const std::string &fileName, uint8_t **buff,
+                  size_t *buffSize);
 
 private:
-    std::vector<uint8_t> aotBuffer_;
+  std::vector<uint8_t> aotBuffer_;
 };
 } // namespace AbilityRuntime
 } // namespace OHOS

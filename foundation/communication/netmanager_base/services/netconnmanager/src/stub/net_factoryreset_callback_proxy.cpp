@@ -19,44 +19,45 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-NetFactoryResetCallbackProxy::NetFactoryResetCallbackProxy(const sptr<IRemoteObject> &impl)
-    : IRemoteProxy<INetFactoryResetCallback>(impl)
-{}
+NetFactoryResetCallbackProxy::NetFactoryResetCallbackProxy(
+    const sptr<IRemoteObject> &impl)
+    : IRemoteProxy<INetFactoryResetCallback>(impl) {}
 
 NetFactoryResetCallbackProxy::~NetFactoryResetCallbackProxy() {}
 
-int32_t NetFactoryResetCallbackProxy::OnNetFactoryReset()
-{
-    MessageParcel data;
-    if (!WriteInterfaceToken(data)) {
-        NETMGR_LOG_E("WriteInterfaceToken failed");
-        return NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL;
-    }
+int32_t NetFactoryResetCallbackProxy::OnNetFactoryReset() {
+  MessageParcel data;
+  if (!WriteInterfaceToken(data)) {
+    NETMGR_LOG_E("WriteInterfaceToken failed");
+    return NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL;
+  }
 
-    sptr<IRemoteObject> remote = Remote();
-    if (remote == nullptr) {
-        NETMGR_LOG_E("Remote is null");
-        return NETMANAGER_ERR_IPC_CONNECT_STUB_FAIL;
-    }
-    MessageParcel replyParcel;
-    MessageOption option;
-    int32_t retCode = remote->SendRequest(static_cast<uint32_t>(FactoryResetCallbackInterfaceCode::NET_FACTORYRESET),
-                                          data, replyParcel, option);
-    if (retCode != ERR_NONE) {
-        NETMGR_LOG_E("proxy SendRequest failed, retCode: [%{public}d]", retCode);
-        return retCode;
-    }
+  sptr<IRemoteObject> remote = Remote();
+  if (remote == nullptr) {
+    NETMGR_LOG_E("Remote is null");
+    return NETMANAGER_ERR_IPC_CONNECT_STUB_FAIL;
+  }
+  MessageParcel replyParcel;
+  MessageOption option;
+  int32_t retCode = remote->SendRequest(
+      static_cast<uint32_t>(
+          FactoryResetCallbackInterfaceCode::NET_FACTORYRESET),
+      data, replyParcel, option);
+  if (retCode != ERR_NONE) {
+    NETMGR_LOG_E("proxy SendRequest failed, retCode: [%{public}d]", retCode);
+    return retCode;
+  }
 
-    return replyParcel.ReadInt32();
+  return replyParcel.ReadInt32();
 }
 
-bool NetFactoryResetCallbackProxy::WriteInterfaceToken(MessageParcel &data)
-{
-    if (!data.WriteInterfaceToken(NetFactoryResetCallbackProxy::GetDescriptor())) {
-        NETMGR_LOG_E("WriteInterfaceToken failed");
-        return false;
-    }
-    return true;
+bool NetFactoryResetCallbackProxy::WriteInterfaceToken(MessageParcel &data) {
+  if (!data.WriteInterfaceToken(
+          NetFactoryResetCallbackProxy::GetDescriptor())) {
+    NETMGR_LOG_E("WriteInterfaceToken failed");
+    return false;
+  }
+  return true;
 }
 
 } // namespace NetManagerStandard

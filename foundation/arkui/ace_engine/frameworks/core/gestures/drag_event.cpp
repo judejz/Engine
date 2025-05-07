@@ -16,23 +16,15 @@
 #include "drag_event.h"
 
 namespace OHOS::Ace {
-void DragEvent::SetData(const RefPtr<UnifiedData>& unifiedData)
-{
-    unifiedData_ = unifiedData;
+void DragEvent::SetData(const RefPtr<UnifiedData> &unifiedData) {
+  unifiedData_ = unifiedData;
 }
 
-RefPtr<UnifiedData>& DragEvent::GetData()
-{
-    return unifiedData_;
+RefPtr<UnifiedData> &DragEvent::GetData() { return unifiedData_; }
+
+void DragEvent::SetDragInfo(const RefPtr<UnifiedData> &dragInfo) {
+  dragInfo_ = dragInfo;
 }
 
-void DragEvent::SetDragInfo(const RefPtr<UnifiedData>& dragInfo)
-{
-    dragInfo_ = dragInfo;
-}
-
-RefPtr<UnifiedData>& DragEvent::GetDragInfo()
-{
-    return dragInfo_;
-}
+RefPtr<UnifiedData> &DragEvent::GetDragInfo() { return dragInfo_; }
 } // namespace OHOS::Ace

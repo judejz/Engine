@@ -19,10 +19,10 @@
 namespace OHOS {
 class IWindowManagerDisplayListenerClazz {
 public:
-    virtual ~IWindowManagerDisplayListenerClazz() = default;
+  virtual ~IWindowManagerDisplayListenerClazz() = default;
 
-    virtual void OnScreenPlugin(int32_t did) = 0;
-    virtual void OnScreenPlugout(int32_t did) = 0;
+  virtual void OnScreenPlugin(int32_t did) = 0;
+  virtual void OnScreenPlugout(int32_t did) = 0;
 };
 } // namespace OHOS
 

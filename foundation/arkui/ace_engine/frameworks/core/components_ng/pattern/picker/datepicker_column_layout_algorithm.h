@@ -22,42 +22,44 @@
 
 namespace OHOS::Ace::NG {
 
-class ACE_EXPORT DatePickerColumnLayoutAlgorithm : public LinearLayoutAlgorithm {
-    DECLARE_ACE_TYPE(DatePickerColumnLayoutAlgorithm, LinearLayoutAlgorithm);
+class ACE_EXPORT DatePickerColumnLayoutAlgorithm
+    : public LinearLayoutAlgorithm {
+  DECLARE_ACE_TYPE(DatePickerColumnLayoutAlgorithm, LinearLayoutAlgorithm);
 
 public:
-    DatePickerColumnLayoutAlgorithm() = default;
-    ~DatePickerColumnLayoutAlgorithm() override = default;
+  DatePickerColumnLayoutAlgorithm() = default;
+  ~DatePickerColumnLayoutAlgorithm() override = default;
 
-    void OnReset() override {}
+  void OnReset() override {}
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
-    void MeasureText(LayoutWrapper* layoutWrapper, const SizeF& size);
-    void ChangeTextStyle(uint32_t index, uint32_t showOptionCount, const SizeF& size,
-        const RefPtr<LayoutWrapper>& childLayoutWrapper, LayoutWrapper* layoutWrapper);
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
+  void MeasureText(LayoutWrapper *layoutWrapper, const SizeF &size);
+  void ChangeTextStyle(uint32_t index, uint32_t showOptionCount,
+                       const SizeF &size,
+                       const RefPtr<LayoutWrapper> &childLayoutWrapper,
+                       LayoutWrapper *layoutWrapper);
 
-    std::vector<int32_t> GetCurrentOffset() const
-    {
-        return currentOffset_;
-    }
+  std::vector<int32_t> GetCurrentOffset() const { return currentOffset_; }
 
-    void SetCurrentOffset(const std::vector<int32_t>& currentOffset)
-    {
-        currentOffset_ = currentOffset;
-    }
+  void SetCurrentOffset(const std::vector<int32_t> &currentOffset) {
+    currentOffset_ = currentOffset;
+  }
 
 private:
-    float pickerItemHeight_ = 0.0f;
-    float dividerSpacingFontScale_ = 1.0f;
-    float gradientFontScale_ = 1.0f;
-    std::vector<int32_t> currentOffset_;
-    void InitGradient(const float& gradientPercent, const RefPtr<FrameNode> blendNode,
-        const RefPtr<FrameNode> columnNode);
-    const Dimension AdjustFontSizeScale(const Dimension& fontSizeValue, double fontScale);
-    bool NeedAdaptForAging();
-    float ReCalcItemHeightScale(const Dimension& userSetHeight, bool isDividerSpacing = true);
-    ACE_DISALLOW_COPY_AND_MOVE(DatePickerColumnLayoutAlgorithm);
+  float pickerItemHeight_ = 0.0f;
+  float dividerSpacingFontScale_ = 1.0f;
+  float gradientFontScale_ = 1.0f;
+  std::vector<int32_t> currentOffset_;
+  void InitGradient(const float &gradientPercent,
+                    const RefPtr<FrameNode> blendNode,
+                    const RefPtr<FrameNode> columnNode);
+  const Dimension AdjustFontSizeScale(const Dimension &fontSizeValue,
+                                      double fontScale);
+  bool NeedAdaptForAging();
+  float ReCalcItemHeightScale(const Dimension &userSetHeight,
+                              bool isDividerSpacing = true);
+  ACE_DISALLOW_COPY_AND_MOVE(DatePickerColumnLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

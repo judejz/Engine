@@ -31,176 +31,118 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSTransactionData : public Parcelable {
 public:
-    RSTransactionData() = default;
-    RSTransactionData(const RSTransactionData&) = delete;
-    RSTransactionData& operator=(const RSTransactionData&) = delete;
-    RSTransactionData(RSTransactionData&& other)
-        : payload_(std::move(other.payload_)), timestamp_(std::move(other.timestamp_)),
-          abilityName_(std::move(other.abilityName_)), pid_(other.pid_), index_(other.index_)
-    {}
-    ~RSTransactionData() override;
+  RSTransactionData() = default;
+  RSTransactionData(const RSTransactionData &) = delete;
+  RSTransactionData &operator=(const RSTransactionData &) = delete;
+  RSTransactionData(RSTransactionData &&other)
+      : payload_(std::move(other.payload_)),
+        timestamp_(std::move(other.timestamp_)),
+        abilityName_(std::move(other.abilityName_)), pid_(other.pid_),
+        index_(other.index_) {}
+  ~RSTransactionData() override;
 
-    [[nodiscard]] static RSTransactionData* Unmarshalling(Parcel& parcel);
-    bool Marshalling(Parcel& parcel) const override;
-    void AlarmRsNodeLog() const;
+  [[nodiscard]] static RSTransactionData *Unmarshalling(Parcel &parcel);
+  bool Marshalling(Parcel &parcel) const override;
+  void AlarmRsNodeLog() const;
 
-    unsigned long GetCommandCount() const
-    {
-        return payload_.size();
-    }
+  unsigned long GetCommandCount() const { return payload_.size(); }
 
-    bool IsEmpty() const
-    {
-        return payload_.empty();
-    }
+  bool IsEmpty() const { return payload_.empty(); }
 
-    void Process(RSContext& context);
-    void ProcessBySingleFrameComposer(RSContext& context);
-    static void AddAlarmLog(std::function<void(uint64_t, int, int)> func);
+  void Process(RSContext &context);
+  void ProcessBySingleFrameComposer(RSContext &context);
+  static void AddAlarmLog(std::function<void(uint64_t, int, int)> func);
 
-    void Clear();
+  void Clear();
 
-    uint64_t GetTimestamp() const
-    {
-        return timestamp_;
-    }
+  uint64_t GetTimestamp() const { return timestamp_; }
 
-    void SetTimestamp(const uint64_t timestamp)
-    {
-        timestamp_ = timestamp;
-    }
+  void SetTimestamp(const uint64_t timestamp) { timestamp_ = timestamp; }
 
-    std::string GetAbilityName() const
-    {
-        return abilityName_;
-    }
+  std::string GetAbilityName() const { return abilityName_; }
 
-    void SetAbilityName(const std::string& abilityName)
-    {
-        abilityName_ = abilityName;
-    }
+  void SetAbilityName(const std::string &abilityName) {
+    abilityName_ = abilityName;
+  }
 
-    void SetIsCached(bool isCached)
-    {
-        isCached_ = isCached;
-    }
+  void SetIsCached(bool isCached) { isCached_ = isCached; }
 
-    bool GetIsCached()
-    {
-        return isCached_;
-    }
+  bool GetIsCached() { return isCached_; }
 
-    void SetSendingPid(pid_t pid)
-    {
-        pid_ = pid;
-    }
+  void SetSendingPid(pid_t pid) { pid_ = pid; }
 
-    pid_t GetSendingPid() const
-    {
-        return pid_;
-    }
+  pid_t GetSendingPid() const { return pid_; }
 
-    void SetIndex(uint64_t index)
-    {
-        index_ = index;
-    }
+  void SetIndex(uint64_t index) { index_ = index; }
 
-    uint64_t GetIndex() const
-    {
-        return index_;
-    }
+  uint64_t GetIndex() const { return index_; }
 
-    size_t GetMarshallingIndex() const
-    {
-        return marshallingIndex_;
-    }
+  size_t GetMarshallingIndex() const { return marshallingIndex_; }
 
-    std::vector<std::tuple<NodeId, FollowType, std::unique_ptr<RSCommand>>>& GetPayload()
-    {
-        return payload_;
-    }
+  std::vector<std::tuple<NodeId, FollowType, std::unique_ptr<RSCommand>>> &
+  GetPayload() {
+    return payload_;
+  }
 
-    bool IsNeedSync() const
-    {
-        return needSync_;
-    }
+  bool IsNeedSync() const { return needSync_; }
 
-    bool IsNeedCloseSync() const
-    {
-        return needCloseSync_;
-    }
+  bool IsNeedCloseSync() const { return needCloseSync_; }
 
-    void MarkNeedSync()
-    {
-        needSync_ = true;
-    }
+  void MarkNeedSync() { needSync_ = true; }
 
-    void MarkNeedCloseSync()
-    {
-        needCloseSync_ = true;
-    }
+  void MarkNeedCloseSync() { needCloseSync_ = true; }
 
-    void SetSyncTransactionNum(const int32_t syncTransactionCount)
-    {
-        syncTransactionCount_ = syncTransactionCount;
-    }
+  void SetSyncTransactionNum(const int32_t syncTransactionCount) {
+    syncTransactionCount_ = syncTransactionCount;
+  }
 
-    int32_t GetSyncTransactionNum() const
-    {
-        return syncTransactionCount_;
-    }
+  int32_t GetSyncTransactionNum() const { return syncTransactionCount_; }
 
-    void SetSyncId(const uint64_t syncId)
-    {
-        syncId_ = syncId;
-    }
+  void SetSyncId(const uint64_t syncId) { syncId_ = syncId; }
 
-    uint64_t GetSyncId() const
-    {
-        return syncId_;
-    }
+  uint64_t GetSyncId() const { return syncId_; }
 
-    void SetParentPid(const int32_t parentPid)
-    {
-        parentPid_ = parentPid;
-    }
+  void SetParentPid(const int32_t parentPid) { parentPid_ = parentPid; }
 
-    int32_t GetParentPid() const
-    {
-        return parentPid_;
-    }
+  int32_t GetParentPid() const { return parentPid_; }
 
-    bool IsCallingPidValid(pid_t callingPid, const RSRenderNodeMap& nodeMap, pid_t& conflictCommandPid,
-        std::string& commandMapDesc) const;
+  bool IsCallingPidValid(pid_t callingPid, const RSRenderNodeMap &nodeMap,
+                         pid_t &conflictCommandPid,
+                         std::string &commandMapDesc) const;
 
 private:
-    void AddCommand(std::unique_ptr<RSCommand>& command, NodeId nodeId, FollowType followType);
-    void AddCommand(std::unique_ptr<RSCommand>&& command, NodeId nodeId, FollowType followType);
+  void AddCommand(std::unique_ptr<RSCommand> &command, NodeId nodeId,
+                  FollowType followType);
+  void AddCommand(std::unique_ptr<RSCommand> &&command, NodeId nodeId,
+                  FollowType followType);
 
-    bool UnmarshallingCommand(Parcel& parcel);
+  bool UnmarshallingCommand(Parcel &parcel);
 
-    std::string PrintCommandMapDesc(
-        const std::unordered_map<NodeId, std::set<std::pair<uint16_t, uint16_t>>>& commandTypeMap) const;
+  std::string PrintCommandMapDesc(
+      const std::unordered_map<NodeId, std::set<std::pair<uint16_t, uint16_t>>>
+          &commandTypeMap) const;
 
-    std::vector<std::tuple<NodeId, FollowType, std::unique_ptr<RSCommand>>> payload_ = {};
-    uint64_t timestamp_ = 0;
-    std::string abilityName_;
-    pid_t pid_ = 0;
-    uint64_t index_ = 0;
-    mutable size_t marshallingIndex_ = 0;
-    bool needSync_ { false };
-    bool needCloseSync_ { false };
-    bool isCached_ { false };
-    int32_t syncTransactionCount_ { 0 };
-    int32_t parentPid_ { -1 };
-    uint64_t syncId_ { 0 };
-    static std::function<void(uint64_t, int, int)> alarmLogFunc;
-    mutable std::mutex commandMutex_;
+  std::vector<std::tuple<NodeId, FollowType, std::unique_ptr<RSCommand>>>
+      payload_ = {};
+  uint64_t timestamp_ = 0;
+  std::string abilityName_;
+  pid_t pid_ = 0;
+  uint64_t index_ = 0;
+  mutable size_t marshallingIndex_ = 0;
+  bool needSync_{false};
+  bool needCloseSync_{false};
+  bool isCached_{false};
+  int32_t syncTransactionCount_{0};
+  int32_t parentPid_{-1};
+  uint64_t syncId_{0};
+  static std::function<void(uint64_t, int, int)> alarmLogFunc;
+  mutable std::mutex commandMutex_;
 
-    friend class RSTransactionProxy;
-    friend class RSMessageProcessor;
+  friend class RSTransactionProxy;
+  friend class RSMessageProcessor;
 };
-using TransactionDataMap = std::unordered_map<pid_t, std::vector<std::unique_ptr<RSTransactionData>>>;
+using TransactionDataMap =
+    std::unordered_map<pid_t, std::vector<std::unique_ptr<RSTransactionData>>>;
 } // namespace Rosen
 } // namespace OHOS
 

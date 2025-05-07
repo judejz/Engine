@@ -20,29 +20,31 @@
 #include <message_option.h>
 #include <message_parcel.h>
 
+#include "ipc_security/rs_ipc_interface_code_security_manager.h"
 #include "platform/ohos/rs_irender_service_connection.h"
 #include "platform/ohos/rs_irender_service_connection_ipc_interface_code_access_verifier.h"
-#include "ipc_security/rs_ipc_interface_code_security_manager.h"
 #include "rs_render_service_security_utils.h"
 
 namespace OHOS {
 namespace Rosen {
-class RSRenderServiceConnectionStub : public IRemoteStub<RSIRenderServiceConnection> {
+class RSRenderServiceConnectionStub
+    : public IRemoteStub<RSIRenderServiceConnection> {
 public:
-    RSRenderServiceConnectionStub() = default;
-    ~RSRenderServiceConnectionStub() noexcept = default;
+  RSRenderServiceConnectionStub() = default;
+  ~RSRenderServiceConnectionStub() noexcept = default;
 
-    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
+  int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option) override;
 
-    void SetOnRemoteDiedCallback(const OnRemoteDiedCallback& callback) override {};
-    void RunOnRemoteDiedCallback() override {};
+  void SetOnRemoteDiedCallback(const OnRemoteDiedCallback &callback) override{};
+  void RunOnRemoteDiedCallback() override{};
 
 private:
-    static const RSInterfaceCodeSecurityManager securityManager_;
+  static const RSInterfaceCodeSecurityManager securityManager_;
 
-    void ReadDataBaseRs(DataBaseRs& info, MessageParcel& data);
-    void ReadGameStateDataRs(GameStateData& info, MessageParcel& data);
-    RSRenderServiceSecurityUtils securityUtils_;
+  void ReadDataBaseRs(DataBaseRs &info, MessageParcel &data);
+  void ReadGameStateDataRs(GameStateData &info, MessageParcel &data);
+  RSRenderServiceSecurityUtils securityUtils_;
 };
 } // namespace Rosen
 } // namespace OHOS

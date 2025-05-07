@@ -28,28 +28,27 @@ inline constexpr int32_t MAX_PAGE_ID_SIZE = sizeof(uint64_t) * 8;
 
 class PageIdPool final : private NonCopyable {
 public:
-    int32_t GenerateNextPageId()
-    {
-        for (int32_t idx = 0; idx < MAX_PAGE_ID_SIZE; ++idx) {
-            uint64_t bitMask = (1ULL << idx);
-            if ((bitMask & pageIdPool_.fetch_or(bitMask, std::memory_order_relaxed)) == 0) {
-                return idx;
-            }
-        }
-        return INVALID_PAGE_ID;
+  int32_t GenerateNextPageId() {
+    for (int32_t idx = 0; idx < MAX_PAGE_ID_SIZE; ++idx) {
+      uint64_t bitMask = (1ULL << idx);
+      if ((bitMask &
+           pageIdPool_.fetch_or(bitMask, std::memory_order_relaxed)) == 0) {
+        return idx;
+      }
     }
+    return INVALID_PAGE_ID;
+  }
 
-    void RecyclePageId(int32_t pageId)
-    {
-        if (pageId < 0 || pageId >= MAX_PAGE_ID_SIZE) {
-            return;
-        }
-        uint64_t bitMask = (1ULL << pageId);
-        pageIdPool_.fetch_and(~bitMask, std::memory_order_relaxed);
+  void RecyclePageId(int32_t pageId) {
+    if (pageId < 0 || pageId >= MAX_PAGE_ID_SIZE) {
+      return;
     }
+    uint64_t bitMask = (1ULL << pageId);
+    pageIdPool_.fetch_and(~bitMask, std::memory_order_relaxed);
+  }
 
 private:
-    std::atomic<uint64_t> pageIdPool_ = 0;
+  std::atomic<uint64_t> pageIdPool_ = 0;
 };
 
 } // namespace OHOS::Ace::Framework

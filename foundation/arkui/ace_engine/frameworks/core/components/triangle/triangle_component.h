@@ -22,56 +22,32 @@
 namespace OHOS::Ace {
 
 class TriangleComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(TriangleComponent, RenderComponent);
+  DECLARE_ACE_TYPE(TriangleComponent, RenderComponent);
 
 public:
-    TriangleComponent() = default;
-    ~TriangleComponent() override = default;
+  TriangleComponent() = default;
+  ~TriangleComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    const Dimension& GetWidth() const
-    {
-        return width_;
-    }
-    void SetWidth(const Dimension& width)
-    {
-        width_ = width;
-    }
+  const Dimension &GetWidth() const { return width_; }
+  void SetWidth(const Dimension &width) { width_ = width; }
 
-    const Dimension& GetHeight() const
-    {
-        return height_;
-    }
-    void SetHeight(const Dimension& height)
-    {
-        height_ = height;
-    }
+  const Dimension &GetHeight() const { return height_; }
+  void SetHeight(const Dimension &height) { height_ = height; }
 
-    const Color& GetColor() const
-    {
-        return color_;
-    }
-    void SetColor(const Color& color)
-    {
-        color_ = color;
-    }
+  const Color &GetColor() const { return color_; }
+  void SetColor(const Color &color) { color_ = color; }
 
-    const Dimension& GetPadding() const
-    {
-        return padding_;
-    }
-    void SetPadding(const Dimension& value)
-    {
-        padding_ = value;
-    }
+  const Dimension &GetPadding() const { return padding_; }
+  void SetPadding(const Dimension &value) { padding_ = value; }
 
 private:
-    Dimension width_;
-    Dimension height_;
-    Dimension padding_;
-    Color color_;
+  Dimension width_;
+  Dimension height_;
+  Dimension padding_;
+  Color color_;
 };
 
 } // namespace OHOS::Ace

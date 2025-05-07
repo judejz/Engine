@@ -16,9 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PROGRESS_RENDER_BUBBLE_PROGRESS_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PROGRESS_RENDER_BUBBLE_PROGRESS_H
 
-#include <vector>
-#include <unordered_map>
 #include <array>
+#include <unordered_map>
+#include <vector>
 
 #include "core/animation/animator.h"
 #include "core/animation/flush_event.h"
@@ -29,51 +29,48 @@
 namespace OHOS::Ace {
 
 class RenderBubbleProgress : public RenderNode, public FlushEvent {
-    DECLARE_ACE_TYPE(RenderBubbleProgress, RenderNode, FlushEvent);
+  DECLARE_ACE_TYPE(RenderBubbleProgress, RenderNode, FlushEvent);
 
 public:
-    RenderBubbleProgress();
-    ~RenderBubbleProgress() override = default;
+  RenderBubbleProgress();
+  ~RenderBubbleProgress() override = default;
 
-    void OnPostFlush() override;
+  void OnPostFlush() override;
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
-    void SetDiameter(double diameter)
-    {
-        diameter_ = diameter;
-    }
+  void SetDiameter(double diameter) { diameter_ = diameter; }
 
-    void PerformLayout() override;
+  void PerformLayout() override;
 
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void OnAppShow() override;
-    void OnAppHide() override;
+  void OnAppShow() override;
+  void OnAppHide() override;
 
 protected:
-    void CalculateCirclePosition();
-    void OnVisibleChanged() override;
-    void OnHiddenChanged(bool hidden) override;
-    void AnimationChanged();
+  void CalculateCirclePosition();
+  void OnVisibleChanged() override;
+  void OnHiddenChanged(bool hidden) override;
+  void AnimationChanged();
 
-    double diameter_ = 0.0;
+  double diameter_ = 0.0;
 
-    using Vertex = Offset;
-    Vertex center_;
-    double radius_ = 0.0;
-    double maxCircleRadius_ = 0.0;
-    std::vector<Vertex> subCircleCenter_;
+  using Vertex = Offset;
+  Vertex center_;
+  double radius_ = 0.0;
+  double maxCircleRadius_ = 0.0;
+  std::vector<Vertex> subCircleCenter_;
 
-    // frame animation
-    int32_t step_ = 0;
-    int32_t progress_ = 0;
-    Color lightToDark_;
-    Color darkToLight_;
-    RefPtr<PictureAnimation<int32_t>> pictureFrames_;
-    RefPtr<Animator> animatorController_;
+  // frame animation
+  int32_t step_ = 0;
+  int32_t progress_ = 0;
+  Color lightToDark_;
+  Color darkToLight_;
+  RefPtr<PictureAnimation<int32_t>> pictureFrames_;
+  RefPtr<Animator> animatorController_;
 
-    bool simulationPrepared_ = false;
+  bool simulationPrepared_ = false;
 };
 
 } // namespace OHOS::Ace

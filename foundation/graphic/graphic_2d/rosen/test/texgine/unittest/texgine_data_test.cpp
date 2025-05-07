@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
 
 #include "texgine_data.h"
 
@@ -22,34 +22,28 @@ using namespace testing;
 using namespace testing::ext;
 
 struct MockVars {
-    std::shared_ptr<RSData> skData_ = std::make_shared<RSData>();
+  std::shared_ptr<RSData> skData_ = std::make_shared<RSData>();
 } g_tdMockvars;
 
-void InitTdMockVars(struct MockVars &&vars)
-{
-    g_tdMockvars = std::move(vars);
-}
-
+void InitTdMockVars(struct MockVars &&vars) { g_tdMockvars = std::move(vars); }
 
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TexgineDataTest : public testing::Test {
-};
+class TexgineDataTest : public testing::Test {};
 
 /**
  * @tc.name:MakeFromFileName
  * @tc.desc: Verify the MakeFromFileName
  * @tc.type:FUNC
  */
-HWTEST_F(TexgineDataTest, MakeFromFileName, TestSize.Level1)
-{
-    EXPECT_NO_THROW({
-        InitTdMockVars({});
-        std::string str = "";
-        auto td = TexgineData::MakeFromFileName(str);
-        EXPECT_NE(td->GetData(), g_tdMockvars.skData_);
-    });
+HWTEST_F(TexgineDataTest, MakeFromFileName, TestSize.Level1) {
+  EXPECT_NO_THROW({
+    InitTdMockVars({});
+    std::string str = "";
+    auto td = TexgineData::MakeFromFileName(str);
+    EXPECT_NE(td->GetData(), g_tdMockvars.skData_);
+  });
 }
 } // namespace TextEngine
 } // namespace Rosen

@@ -27,72 +27,69 @@ namespace OHOS::Ace {
 class PipelineBase;
 
 class ACE_FORCE_EXPORT Scheduler : public ScheduleTask {
-    DECLARE_ACE_TYPE(Scheduler, ScheduleTask);
+  DECLARE_ACE_TYPE(Scheduler, ScheduleTask);
 
 public:
-    using OnFrameCallback = std::function<void(uint64_t)>;
+  using OnFrameCallback = std::function<void(uint64_t)>;
 
-    Scheduler(OnFrameCallback&& callback, const WeakPtr<PipelineBase>& context)
-        : callback_(std::move(callback)), context_(context)
-    {}
+  Scheduler(OnFrameCallback &&callback, const WeakPtr<PipelineBase> &context)
+      : callback_(std::move(callback)), context_(context) {}
 
-    Scheduler() = delete;
+  Scheduler() = delete;
 
-    ~Scheduler() override
-    {
-        if (IsActive()) {
-            Stop();
-        }
+  ~Scheduler() override {
+    if (IsActive()) {
+      Stop();
     }
+  }
 
-    void OnFrame(uint64_t nanoTimestamp) override;
+  void OnFrame(uint64_t nanoTimestamp) override;
 
-    void Start();
+  void Start();
 
-    void Stop();
+  void Stop();
 
-    bool IsActive() const
-    {
-        return isRunning_;
-    }
+  bool IsActive() const { return isRunning_; }
 
-    WeakPtr<PipelineBase> GetContext()
-    {
-        return context_;
-    }
+  WeakPtr<PipelineBase> GetContext() { return context_; }
 
-    bool Animate(const AnimationOption& option, const RefPtr<Curve>& curve,
-        const std::function<void()> propertyCallback, const std::function<void()>& finishCallBack = nullptr);
+  bool Animate(const AnimationOption &option, const RefPtr<Curve> &curve,
+               const std::function<void()> propertyCallback,
+               const std::function<void()> &finishCallBack = nullptr);
 
-    void OpenImplicitAnimation(const AnimationOption& option, const RefPtr<Curve>& curve,
-        const std::function<void()>& finishCallBack = nullptr);
+  void
+  OpenImplicitAnimation(const AnimationOption &option,
+                        const RefPtr<Curve> &curve,
+                        const std::function<void()> &finishCallBack = nullptr);
 
-    bool CloseImplicitAnimation();
+  bool CloseImplicitAnimation();
 
-    void AddKeyFrame(
-        float fraction, const RefPtr<Curve>& curve, const std::function<void()>& propertyCallback);
+  void AddKeyFrame(float fraction, const RefPtr<Curve> &curve,
+                   const std::function<void()> &propertyCallback);
 
-    void AddKeyFrame(float fraction, const std::function<void()>& propertyCallback);
+  void AddKeyFrame(float fraction,
+                   const std::function<void()> &propertyCallback);
 
-    bool PrintVsyncInfoIfNeed() const;
+  bool PrintVsyncInfoIfNeed() const;
 
-    void SetExpectedFrameRateRange(const FrameRateRange& frameRateRange);
+  void SetExpectedFrameRateRange(const FrameRateRange &frameRateRange);
 
 private:
-    int32_t scheduleId_ = 0;
-    bool isRunning_ = false;
-    uint64_t startupTimestamp_ = 0;
-    OnFrameCallback callback_ = nullptr;
-    WeakPtr<PipelineBase> context_;
-    RefPtr<UIDisplaySync> displaySync_ = AceType::MakeRefPtr<UIDisplaySync>(UIObjectType::DISPLAYSYNC_ANIMATOR);
+  int32_t scheduleId_ = 0;
+  bool isRunning_ = false;
+  uint64_t startupTimestamp_ = 0;
+  OnFrameCallback callback_ = nullptr;
+  WeakPtr<PipelineBase> context_;
+  RefPtr<UIDisplaySync> displaySync_ =
+      AceType::MakeRefPtr<UIDisplaySync>(UIObjectType::DISPLAYSYNC_ANIMATOR);
 };
 
 class SchedulerBuilder {
 public:
-    static RefPtr<Scheduler> Build(Scheduler::OnFrameCallback&& callback, const WeakPtr<PipelineBase>& context)
-    {
-        return AceType::MakeRefPtr<Scheduler>(std::move(callback), context);
-    }
+  static RefPtr<Scheduler> Build(Scheduler::OnFrameCallback &&callback,
+                                 const WeakPtr<PipelineBase> &context) {
+    return AceType::MakeRefPtr<Scheduler>(std::move(callback), context);
+  }
 };
 
 } // namespace OHOS::Ace

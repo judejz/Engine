@@ -20,9 +20,8 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> VideoComponentV2::CreateElement()
-{
-    return AceType::MakeRefPtr<VideoElementV2>();
+RefPtr<Element> VideoComponentV2::CreateElement() {
+  return AceType::MakeRefPtr<VideoElementV2>();
 }
 
 } // namespace OHOS::Ace

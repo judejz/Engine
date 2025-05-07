@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "rs_profiler_archive.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -22,10 +22,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSProfilerArchiveTest : public testing::Test {
 public:
-    static void SetUpTestCase() {};
-    static void TearDownTestCase() {};
-    void SetUp() override {};
-    void TearDown() override {};
+  static void SetUpTestCase(){};
+  static void TearDownTestCase(){};
+  void SetUp() override{};
+  void TearDown() override{};
 };
 
 /*
@@ -34,34 +34,34 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerArchiveTest, SerializeCharTest, testing::ext::TestSize.Level1)
-{
-    std::vector<char> buf;
-    DataWriter writer(buf);
-    DataReader reader(buf);
-    char initial = 'A';
-    char result = 'a';
-    writer.Serialize(initial);
-    reader.Serialize(result);
-    EXPECT_EQ(initial, result);
+HWTEST_F(RSProfilerArchiveTest, SerializeCharTest,
+         testing::ext::TestSize.Level1) {
+  std::vector<char> buf;
+  DataWriter writer(buf);
+  DataReader reader(buf);
+  char initial = 'A';
+  char result = 'a';
+  writer.Serialize(initial);
+  reader.Serialize(result);
+  EXPECT_EQ(initial, result);
 }
- 
+
 /*
  * @tc.name: SerializeFloatTest
  * @tc.desc: Test Archive float serialization
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerArchiveTest, SerializeFloatTest, testing::ext::TestSize.Level1)
-{
-    std::vector<char> buf;
-    DataWriter writer(buf);
-    DataReader reader(buf);
-    float initial = 27.0f;
-    float result = 0.0f;
-    writer.Serialize(initial);
-    reader.Serialize(result);
-    EXPECT_EQ(initial, result);
+HWTEST_F(RSProfilerArchiveTest, SerializeFloatTest,
+         testing::ext::TestSize.Level1) {
+  std::vector<char> buf;
+  DataWriter writer(buf);
+  DataReader reader(buf);
+  float initial = 27.0f;
+  float result = 0.0f;
+  writer.Serialize(initial);
+  reader.Serialize(result);
+  EXPECT_EQ(initial, result);
 }
 
 /*
@@ -70,16 +70,16 @@ HWTEST_F(RSProfilerArchiveTest, SerializeFloatTest, testing::ext::TestSize.Level
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerArchiveTest, SerializeDoubleTest, testing::ext::TestSize.Level1)
-{
-    std::vector<char> buf;
-    DataWriter writer(buf);
-    DataReader reader(buf);
-    double initial = 87.0;
-    double result = 0.0;
-    writer.Serialize(initial);
-    reader.Serialize(result);
-    EXPECT_EQ(initial, result);
+HWTEST_F(RSProfilerArchiveTest, SerializeDoubleTest,
+         testing::ext::TestSize.Level1) {
+  std::vector<char> buf;
+  DataWriter writer(buf);
+  DataReader reader(buf);
+  double initial = 87.0;
+  double result = 0.0;
+  writer.Serialize(initial);
+  reader.Serialize(result);
+  EXPECT_EQ(initial, result);
 }
 
 /*
@@ -88,16 +88,16 @@ HWTEST_F(RSProfilerArchiveTest, SerializeDoubleTest, testing::ext::TestSize.Leve
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerArchiveTest, SerializeInt8Test, testing::ext::TestSize.Level1)
-{
-    std::vector<char> buf;
-    DataWriter writer(buf);
-    DataReader reader(buf);
-    int8_t initial = -87;
-    int8_t result = 0;
-    writer.Serialize(initial);
-    reader.Serialize(result);
-    EXPECT_EQ(initial, result);
+HWTEST_F(RSProfilerArchiveTest, SerializeInt8Test,
+         testing::ext::TestSize.Level1) {
+  std::vector<char> buf;
+  DataWriter writer(buf);
+  DataReader reader(buf);
+  int8_t initial = -87;
+  int8_t result = 0;
+  writer.Serialize(initial);
+  reader.Serialize(result);
+  EXPECT_EQ(initial, result);
 }
 
 /*
@@ -106,16 +106,16 @@ HWTEST_F(RSProfilerArchiveTest, SerializeInt8Test, testing::ext::TestSize.Level1
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerArchiveTest, SerializeInt32Test, testing::ext::TestSize.Level1)
-{
-    std::vector<char> buf;
-    DataWriter writer(buf);
-    DataReader reader(buf);
-    int32_t initial = 564;
-    int32_t result = 0;
-    writer.Serialize(initial);
-    reader.Serialize(result);
-    EXPECT_EQ(initial, result);
+HWTEST_F(RSProfilerArchiveTest, SerializeInt32Test,
+         testing::ext::TestSize.Level1) {
+  std::vector<char> buf;
+  DataWriter writer(buf);
+  DataReader reader(buf);
+  int32_t initial = 564;
+  int32_t result = 0;
+  writer.Serialize(initial);
+  reader.Serialize(result);
+  EXPECT_EQ(initial, result);
 }
 
 /*
@@ -124,18 +124,17 @@ HWTEST_F(RSProfilerArchiveTest, SerializeInt32Test, testing::ext::TestSize.Level
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerArchiveTest, SerializeUInt8Test, testing::ext::TestSize.Level1)
-{
-    std::vector<char> buf;
-    DataWriter writer(buf);
-    DataReader reader(buf);
-    uint8_t initial = 87;
-    uint8_t result = 0;
-    writer.Serialize(initial);
-    reader.Serialize(result);
-    EXPECT_EQ(initial, result);
+HWTEST_F(RSProfilerArchiveTest, SerializeUInt8Test,
+         testing::ext::TestSize.Level1) {
+  std::vector<char> buf;
+  DataWriter writer(buf);
+  DataReader reader(buf);
+  uint8_t initial = 87;
+  uint8_t result = 0;
+  writer.Serialize(initial);
+  reader.Serialize(result);
+  EXPECT_EQ(initial, result);
 }
-
 
 /*
  * @tc.name: SerializeUint32Test
@@ -143,16 +142,16 @@ HWTEST_F(RSProfilerArchiveTest, SerializeUInt8Test, testing::ext::TestSize.Level
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerArchiveTest, SerializeUint32Test, testing::ext::TestSize.Level1)
-{
-    std::vector<char> buf;
-    DataWriter writer(buf);
-    DataReader reader(buf);
-    uint32_t initial = 3644;
-    uint32_t result = 0;
-    writer.Serialize(initial);
-    reader.Serialize(result);
-    EXPECT_EQ(initial, result);
+HWTEST_F(RSProfilerArchiveTest, SerializeUint32Test,
+         testing::ext::TestSize.Level1) {
+  std::vector<char> buf;
+  DataWriter writer(buf);
+  DataReader reader(buf);
+  uint32_t initial = 3644;
+  uint32_t result = 0;
+  writer.Serialize(initial);
+  reader.Serialize(result);
+  EXPECT_EQ(initial, result);
 }
 
 /*
@@ -161,16 +160,16 @@ HWTEST_F(RSProfilerArchiveTest, SerializeUint32Test, testing::ext::TestSize.Leve
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerArchiveTest, SerializeSizeTTest, testing::ext::TestSize.Level1)
-{
-    std::vector<char> buf;
-    DataWriter writer(buf);
-    DataReader reader(buf);
-    size_t initial = 1056;
-    size_t result = 0;
-    writer.Serialize(initial);
-    reader.Serialize(result);
-    EXPECT_EQ(initial, result);
+HWTEST_F(RSProfilerArchiveTest, SerializeSizeTTest,
+         testing::ext::TestSize.Level1) {
+  std::vector<char> buf;
+  DataWriter writer(buf);
+  DataReader reader(buf);
+  size_t initial = 1056;
+  size_t result = 0;
+  writer.Serialize(initial);
+  reader.Serialize(result);
+  EXPECT_EQ(initial, result);
 }
 
 /*
@@ -179,37 +178,34 @@ HWTEST_F(RSProfilerArchiveTest, SerializeSizeTTest, testing::ext::TestSize.Level
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerArchiveTest, SerializeStringTest, testing::ext::TestSize.Level1)
-{
-    std::vector<char> buf;
-    DataWriter writer(buf);
-    DataReader reader(buf);
-    std::string initial = "sample text";
-    std::string result = "";
-    writer.Serialize(initial);
-    reader.Serialize(result);
-    EXPECT_EQ(initial, result);
+HWTEST_F(RSProfilerArchiveTest, SerializeStringTest,
+         testing::ext::TestSize.Level1) {
+  std::vector<char> buf;
+  DataWriter writer(buf);
+  DataReader reader(buf);
+  std::string initial = "sample text";
+  std::string result = "";
+  writer.Serialize(initial);
+  reader.Serialize(result);
+  EXPECT_EQ(initial, result);
 }
 
 struct SomeStruct {
-    static void Serialize(Archive& archive, SomeStruct& value)
-    {
-        value.Serialize(archive);
-    }
+  static void Serialize(Archive &archive, SomeStruct &value) {
+    value.Serialize(archive);
+  }
 
-    void Serialize(Archive& archive)
-    {
-        archive.Serialize(intData);
-        archive.Serialize(stringData);
-    }
+  void Serialize(Archive &archive) {
+    archive.Serialize(intData);
+    archive.Serialize(stringData);
+  }
 
-    bool operator==(const SomeStruct& other) const
-    {
-        return intData == other.intData && stringData == other.stringData;
-    }
+  bool operator==(const SomeStruct &other) const {
+    return intData == other.intData && stringData == other.stringData;
+  }
 
-    int intData = 0;
-    std::string stringData = "";
+  int intData = 0;
+  std::string stringData = "";
 };
 
 /*
@@ -218,16 +214,16 @@ struct SomeStruct {
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerArchiveTest, SerializeVectorNonFlatTest, testing::ext::TestSize.Level1)
-{
-    std::vector<char> buf;
-    DataWriter writer(buf);
-    DataReader reader(buf);
-    std::vector<SomeStruct> initial = { { 892, "qwe" }, { 457, "asd" }, { 2065, "zxc" } };
-    std::vector<SomeStruct> result = {};
-    writer.SerializeNonFlat(initial);
-    reader.SerializeNonFlat(result);
-    EXPECT_EQ(initial, result);
+HWTEST_F(RSProfilerArchiveTest, SerializeVectorNonFlatTest,
+         testing::ext::TestSize.Level1) {
+  std::vector<char> buf;
+  DataWriter writer(buf);
+  DataReader reader(buf);
+  std::vector<SomeStruct> initial = {{892, "qwe"}, {457, "asd"}, {2065, "zxc"}};
+  std::vector<SomeStruct> result = {};
+  writer.SerializeNonFlat(initial);
+  reader.SerializeNonFlat(result);
+  EXPECT_EQ(initial, result);
 }
 
 /*
@@ -236,16 +232,17 @@ HWTEST_F(RSProfilerArchiveTest, SerializeVectorNonFlatTest, testing::ext::TestSi
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerArchiveTest, SerializeVectorCustomSerializerTest, testing::ext::TestSize.Level1)
-{
-    std::vector<char> buf;
-    DataWriter writer(buf);
-    DataReader reader(buf);
-    std::vector<SomeStruct> initial = { { -546, "ioreh" }, { -135, "gbseg" }, { 968, "gvpwg" } };
-    std::vector<SomeStruct> result = {};
-    writer.Serialize(initial, SomeStruct::Serialize);
-    reader.Serialize(result, SomeStruct::Serialize);
-    EXPECT_EQ(initial, result);
+HWTEST_F(RSProfilerArchiveTest, SerializeVectorCustomSerializerTest,
+         testing::ext::TestSize.Level1) {
+  std::vector<char> buf;
+  DataWriter writer(buf);
+  DataReader reader(buf);
+  std::vector<SomeStruct> initial = {
+      {-546, "ioreh"}, {-135, "gbseg"}, {968, "gvpwg"}};
+  std::vector<SomeStruct> result = {};
+  writer.Serialize(initial, SomeStruct::Serialize);
+  reader.Serialize(result, SomeStruct::Serialize);
+  EXPECT_EQ(initial, result);
 }
 
 } // namespace OHOS::Rosen

@@ -21,4 +21,5 @@
 
 void DemoJavascriptClassInit(napi_env env, napi_value exports);
 
-#endif /* FOUNDATION_ACE_NAPI_TEST_NATIVE_MODULE_DEMO_DEMO_JAVASCRIPT_CLASS_H */
+#endif /* FOUNDATION_ACE_NAPI_TEST_NATIVE_MODULE_DEMO_DEMO_JAVASCRIPT_CLASS_H  \
+        */

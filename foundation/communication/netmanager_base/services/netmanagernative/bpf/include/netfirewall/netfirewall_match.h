@@ -17,11 +17,11 @@
 
 #include <bpf/bpf_helpers.h>
 
-#include "netfirewall_utils.h"
 #include "netfirewall_bitmap.h"
-#include "netfirewall_map.h"
-#include "netfirewall_event.h"
 #include "netfirewall_def.h"
+#include "netfirewall_event.h"
+#include "netfirewall_map.h"
+#include "netfirewall_utils.h"
 
 /**
  * @brief Get the user id from sock_uid
@@ -29,20 +29,19 @@
  * @param sock_uid bpf_get_socket_uid
  * @return user id with type __u32
  */
-static __always_inline __u32 get_user_id(__u32 sock_uid)
-{
-    __u32 user_id = sock_uid / USER_ID_DIVIDOR;
-    if (user_id > 0) {
-        return user_id;
-    }
+static __always_inline __u32 get_user_id(__u32 sock_uid) {
+  __u32 user_id = sock_uid / USER_ID_DIVIDOR;
+  if (user_id > 0) {
+    return user_id;
+  }
 
-    current_user_id_key key = CURRENT_USER_ID_KEY;
-    uid_key *current_user_id = bpf_map_lookup_elem(&CURRENT_UID_MAP, &key);
-    if (!current_user_id) {
-        return DEFAULT_USER_ID;
-    }
+  current_user_id_key key = CURRENT_USER_ID_KEY;
+  uid_key *current_user_id = bpf_map_lookup_elem(&CURRENT_UID_MAP, &key);
+  if (!current_user_id) {
+    return DEFAULT_USER_ID;
+  }
 
-    return *current_user_id;
+  return *current_user_id;
 }
 
 /**
@@ -50,11 +49,10 @@ static __always_inline __u32 get_user_id(__u32 sock_uid)
  *
  * @param tuple struct match_tuple
  */
-static __always_inline void swap_tuple_ports(struct match_tuple *tuple)
-{
-    __be16 tmp = tuple->sport;
-    tuple->sport = tuple->dport;
-    tuple->dport = tmp;
+static __always_inline void swap_tuple_ports(struct match_tuple *tuple) {
+  __be16 tmp = tuple->sport;
+  tuple->sport = tuple->dport;
+  tuple->dport = tmp;
 }
 
 /**
@@ -62,17 +60,16 @@ static __always_inline void swap_tuple_ports(struct match_tuple *tuple)
  *
  * @param tuple struct match_tuple
  */
-static __always_inline void swap_tuple_addrs(struct match_tuple *tuple)
-{
-    if (tuple->family == AF_INET) {
-        __be32 tmp = tuple->ipv4.saddr;
-        tuple->ipv4.saddr = tuple->ipv4.daddr;
-        tuple->ipv4.daddr = tmp;
-    } else {
-        struct in6_addr tmp = tuple->ipv6.saddr;
-        tuple->ipv6.saddr = tuple->ipv6.daddr;
-        tuple->ipv6.daddr = tmp;
-    }
+static __always_inline void swap_tuple_addrs(struct match_tuple *tuple) {
+  if (tuple->family == AF_INET) {
+    __be32 tmp = tuple->ipv4.saddr;
+    tuple->ipv4.saddr = tuple->ipv4.daddr;
+    tuple->ipv4.daddr = tmp;
+  } else {
+    struct in6_addr tmp = tuple->ipv6.saddr;
+    tuple->ipv6.saddr = tuple->ipv6.daddr;
+    tuple->ipv6.daddr = tmp;
+  }
 }
 
 /**
@@ -83,41 +80,42 @@ static __always_inline void swap_tuple_addrs(struct match_tuple *tuple)
  * @param dir enum stream_dir
  * @return true if success or false if an error occurred
  */
-static __always_inline bool get_match_tuple(struct __sk_buff *skb, struct match_tuple *tuple, enum stream_dir dir)
-{
-    if (!skb || !tuple) {
-        return false;
-    }
+static __always_inline bool get_match_tuple(struct __sk_buff *skb,
+                                            struct match_tuple *tuple,
+                                            enum stream_dir dir) {
+  if (!skb || !tuple) {
+    return false;
+  }
 
-    __u32 l3_nhoff = get_l3_nhoff(skb);
-    __u32 l4_nhoff = get_l4_nhoff(skb);
-    __u8 protocol = 0;
-    if (skb->family == AF_INET) {
-        load_l3_v4_addrs(skb, l3_nhoff, &(tuple->ipv4.saddr), &(tuple->ipv4.daddr));
-    } else {
-        load_l3_v6_addrs(skb, l3_nhoff, &(tuple->ipv6.saddr), &(tuple->ipv6.daddr));
-    }
-    if (!load_l4_protocol(skb, l3_nhoff, &protocol)) {
-        return false;
-    }
-    tuple->dir = dir;
-    tuple->family = skb->family;
-    __u32 sock_uid = bpf_get_socket_uid(skb);
-    tuple->appuid = sock_uid;
-    tuple->uid = get_user_id(sock_uid);
-    tuple->protocol = protocol;
+  __u32 l3_nhoff = get_l3_nhoff(skb);
+  __u32 l4_nhoff = get_l4_nhoff(skb);
+  __u8 protocol = 0;
+  if (skb->family == AF_INET) {
+    load_l3_v4_addrs(skb, l3_nhoff, &(tuple->ipv4.saddr), &(tuple->ipv4.daddr));
+  } else {
+    load_l3_v6_addrs(skb, l3_nhoff, &(tuple->ipv6.saddr), &(tuple->ipv6.daddr));
+  }
+  if (!load_l4_protocol(skb, l3_nhoff, &protocol)) {
+    return false;
+  }
+  tuple->dir = dir;
+  tuple->family = skb->family;
+  __u32 sock_uid = bpf_get_socket_uid(skb);
+  tuple->appuid = sock_uid;
+  tuple->uid = get_user_id(sock_uid);
+  tuple->protocol = protocol;
 
-    if (protocol == IPPROTO_TCP || protocol == IPPROTO_UDP) {
-        load_l4_ports(skb, l4_nhoff, protocol, &(tuple->sport), &(tuple->dport));
-        if (protocol == IPPROTO_TCP) {
-            load_l4_header_flags(skb, l4_nhoff, &(tuple->rst));
-        }
+  if (protocol == IPPROTO_TCP || protocol == IPPROTO_UDP) {
+    load_l4_ports(skb, l4_nhoff, protocol, &(tuple->sport), &(tuple->dport));
+    if (protocol == IPPROTO_TCP) {
+      load_l4_header_flags(skb, l4_nhoff, &(tuple->rst));
     }
-    if (dir == EGRESS) {
-        swap_tuple_addrs(tuple);
-        swap_tuple_ports(tuple);
-    }
-    return true;
+  }
+  if (dir == EGRESS) {
+    swap_tuple_addrs(tuple);
+    swap_tuple_ports(tuple);
+  }
+  return true;
 }
 
 /**
@@ -128,13 +126,13 @@ static __always_inline bool get_match_tuple(struct __sk_buff *skb, struct match_
  * @param other_key when key not found, then lookup other_key
  * @return value with type struct bitmap of the key or other_key
  */
-static __always_inline struct bitmap *lookup_map(void *map, void *key, void *other_key)
-{
-    struct bitmap *result = bpf_map_lookup_elem(map, key);
-    if (!result) {
-        result = bpf_map_lookup_elem(map, other_key);
-    }
-    return result;
+static __always_inline struct bitmap *lookup_map(void *map, void *key,
+                                                 void *other_key) {
+  struct bitmap *result = bpf_map_lookup_elem(map, key);
+  if (!result) {
+    result = bpf_map_lookup_elem(map, other_key);
+  }
+  return result;
 }
 
 /**
@@ -144,61 +142,63 @@ static __always_inline struct bitmap *lookup_map(void *map, void *key, void *oth
  * @param key out param for lookup result
  * @return true if success or false if an error occurred
  */
-static __always_inline bool match_addrs(struct match_tuple *tuple, struct bitmap *key)
-{
-    if (!tuple || !key) {
-        return false;
+static __always_inline bool match_addrs(struct match_tuple *tuple,
+                                        struct bitmap *key) {
+  if (!tuple || !key) {
+    return false;
+  }
+
+  struct bitmap *result = NULL;
+  bool ingress = tuple->dir == INGRESS;
+
+  if (tuple->family == AF_INET) {
+    struct ipv4_lpm_key other_lpm_key = {
+        .prefixlen = 32,
+        .data = OTHER_IP4_KEY,
+    };
+    struct ipv4_lpm_key lpm_key = {
+        .prefixlen = 32,
+        .data = tuple->ipv4.saddr,
+    };
+
+    result = lookup_map(GET_MAP(ingress, saddr), &lpm_key, &other_lpm_key);
+    if (result) {
+      log_dbg2(DBG_MATCH_SADDR, tuple->dir, (__u32)tuple->ipv4.saddr,
+               result->val[0]);
+      bitmap_and(key->val, result->val);
+      result = NULL;
     }
 
-    struct bitmap *result = NULL;
-    bool ingress = tuple->dir == INGRESS;
-
-    if (tuple->family == AF_INET) {
-        struct ipv4_lpm_key other_lpm_key = {
-            .prefixlen = 32,
-            .data = OTHER_IP4_KEY,
-        };
-        struct ipv4_lpm_key lpm_key = {
-            .prefixlen = 32,
-            .data = tuple->ipv4.saddr,
-        };
-
-        result = lookup_map(GET_MAP(ingress, saddr), &lpm_key, &other_lpm_key);
-        if (result) {
-            log_dbg2(DBG_MATCH_SADDR, tuple->dir, (__u32)tuple->ipv4.saddr, result->val[0]);
-            bitmap_and(key->val, result->val);
-            result = NULL;
-        }
-
-        lpm_key.data = tuple->ipv4.daddr;
-        result = lookup_map(GET_MAP(ingress, daddr), &lpm_key, &other_lpm_key);
-        if (result) {
-            log_dbg2(DBG_MATCH_DADDR, tuple->dir, (__u32)tuple->ipv4.daddr, result->val[0]);
-            bitmap_and(key->val, result->val);
-        }
-    } else {
-        struct ipv6_lpm_key other_lpm_key = {
-            .prefixlen = 128,
-        };
-        struct ipv6_lpm_key lpm_key = {
-            .prefixlen = 128,
-        };
-        memset(&(other_lpm_key.data), 0xff, sizeof(other_lpm_key.data));
-
-        memcpy(&(lpm_key.data), &(tuple->ipv6.saddr), sizeof(lpm_key.data));
-        result = lookup_map(GET_MAP(ingress, saddr6), &lpm_key, &other_lpm_key);
-        if (result) {
-            bitmap_and(key->val, result->val);
-            result = NULL;
-        }
-
-        memcpy(&(lpm_key.data), &(tuple->ipv6.daddr), sizeof(lpm_key.data));
-        result = lookup_map(GET_MAP(ingress, daddr6), &lpm_key, &other_lpm_key);
-        if (result) {
-            bitmap_and(key->val, result->val);
-        }
+    lpm_key.data = tuple->ipv4.daddr;
+    result = lookup_map(GET_MAP(ingress, daddr), &lpm_key, &other_lpm_key);
+    if (result) {
+      log_dbg2(DBG_MATCH_DADDR, tuple->dir, (__u32)tuple->ipv4.daddr,
+               result->val[0]);
+      bitmap_and(key->val, result->val);
     }
-    return true;
+  } else {
+    struct ipv6_lpm_key other_lpm_key = {
+        .prefixlen = 128,
+    };
+    struct ipv6_lpm_key lpm_key = {
+        .prefixlen = 128,
+    };
+    memset(&(other_lpm_key.data), 0xff, sizeof(other_lpm_key.data));
+
+    memcpy(&(lpm_key.data), &(tuple->ipv6.saddr), sizeof(lpm_key.data));
+    result = lookup_map(GET_MAP(ingress, saddr6), &lpm_key, &other_lpm_key);
+    if (result) {
+      bitmap_and(key->val, result->val);
+      result = NULL;
+    }
+
+    memcpy(&(lpm_key.data), &(tuple->ipv6.daddr), sizeof(lpm_key.data));
+    result = lookup_map(GET_MAP(ingress, daddr6), &lpm_key, &other_lpm_key);
+    if (result) {
+      bitmap_and(key->val, result->val);
+    }
+  }
+  return true;
 }
 
 /**
@@ -208,28 +208,30 @@ static __always_inline bool match_addrs(struct match_tuple *tuple, struct bitmap
  * @param key out param for lookup result
  * @return true if success or false if an error occurred
  */
-static __always_inline bool match_ports(struct match_tuple *tuple, struct bitmap *key)
-{
-    if (!tuple || !key) {
-        return false;
-    }
-    __u8 protocol = tuple->protocol;
-    port_key other_port_key = OTHER_PORT_KEY;
-    bool ingress = tuple->dir == INGRESS;
-    struct bitmap *result = NULL;
+static __always_inline bool match_ports(struct match_tuple *tuple,
+                                        struct bitmap *key) {
+  if (!tuple || !key) {
+    return false;
+  }
+  __u8 protocol = tuple->protocol;
+  port_key other_port_key = OTHER_PORT_KEY;
+  bool ingress = tuple->dir == INGRESS;
+  struct bitmap *result = NULL;
 
-    result = lookup_map(GET_MAP(ingress, sport), &(tuple->sport), &other_port_key);
-    if (result) {
-        log_dbg2(DBG_MATCH_SPORT, tuple->dir, (__u32)tuple->sport, result->val[0]);
-        bitmap_and(key->val, result->val);
-        result = NULL;
-    }
-    result = lookup_map(GET_MAP(ingress, dport), &(tuple->dport), &other_port_key);
-    if (result) {
-        log_dbg2(DBG_MATCH_DPORT, tuple->dir, (__u32)tuple->dport, result->val[0]);
-        bitmap_and(key->val, result->val);
-    }
-    return true;
+  result =
+      lookup_map(GET_MAP(ingress, sport), &(tuple->sport), &other_port_key);
+  if (result) {
+    log_dbg2(DBG_MATCH_SPORT, tuple->dir, (__u32)tuple->sport, result->val[0]);
+    bitmap_and(key->val, result->val);
+    result = NULL;
+  }
+  result =
+      lookup_map(GET_MAP(ingress, dport), &(tuple->dport), &other_port_key);
+  if (result) {
+    log_dbg2(DBG_MATCH_DPORT, tuple->dir, (__u32)tuple->dport, result->val[0]);
+    bitmap_and(key->val, result->val);
+  }
+  return true;
 }
 
 /**
@@ -239,23 +241,25 @@ static __always_inline bool match_ports(struct match_tuple *tuple, struct bitmap
  * @param key out param for lookup result
  * @return true if success or false if an error occurred
  */
-static __always_inline bool match_protocol(struct match_tuple *tuple, struct bitmap *key)
-{
-    if (!tuple || !key) {
-        return false;
-    }
+static __always_inline bool match_protocol(struct match_tuple *tuple,
+                                           struct bitmap *key) {
+  if (!tuple || !key) {
+    return false;
+  }
 
-    proto_key other_proto_key = OTHER_PROTO_KEY;
-    bool ingress = tuple->dir == INGRESS;
-    struct bitmap *result = NULL;
+  proto_key other_proto_key = OTHER_PROTO_KEY;
+  bool ingress = tuple->dir == INGRESS;
+  struct bitmap *result = NULL;
 
-    result = lookup_map(GET_MAP(ingress, proto), &(tuple->protocol), &other_proto_key);
-    if (result) {
-        log_dbg2(DBG_MATCH_PROTO, tuple->dir, (__u32)tuple->protocol, result->val[0]);
-        bitmap_and(key->val, result->val);
-    }
+  result =
+      lookup_map(GET_MAP(ingress, proto), &(tuple->protocol), &other_proto_key);
+  if (result) {
+    log_dbg2(DBG_MATCH_PROTO, tuple->dir, (__u32)tuple->protocol,
+             result->val[0]);
+    bitmap_and(key->val, result->val);
+  }
 
-    return true;
+  return true;
 }
 
 /**
@@ -265,23 +269,24 @@ static __always_inline bool match_protocol(struct match_tuple *tuple, struct bit
  * @param key out param for lookup result
  * @return true if success or false if an error occurred
  */
-static __always_inline bool match_appuid(struct match_tuple *tuple, struct bitmap *key)
-{
-    if (!tuple || !key) {
-        return false;
-    }
+static __always_inline bool match_appuid(struct match_tuple *tuple,
+                                         struct bitmap *key) {
+  if (!tuple || !key) {
+    return false;
+  }
 
-    appuid_key other_appuid_key = OTHER_APPUID_KEY;
-    bool ingress = tuple->dir == INGRESS;
-    struct bitmap *result = NULL;
+  appuid_key other_appuid_key = OTHER_APPUID_KEY;
+  bool ingress = tuple->dir == INGRESS;
+  struct bitmap *result = NULL;
 
-    result = lookup_map(GET_MAP(ingress, appuid), &(tuple->appuid), &other_appuid_key);
-    if (result) {
-        log_dbg2(DBG_MATCH_APPUID, tuple->dir, tuple->appuid, result->val[0]);
-        bitmap_and(key->val, result->val);
-    }
+  result =
+      lookup_map(GET_MAP(ingress, appuid), &(tuple->appuid), &other_appuid_key);
+  if (result) {
+    log_dbg2(DBG_MATCH_APPUID, tuple->dir, tuple->appuid, result->val[0]);
+    bitmap_and(key->val, result->val);
+  }
 
-    return true;
+  return true;
 }
 
 /**
@@ -291,23 +296,23 @@ static __always_inline bool match_appuid(struct match_tuple *tuple, struct bitma
  * @param key out param for lookup result
  * @return true if success or false if an error occurred
  */
-static __always_inline bool match_uid(struct match_tuple *tuple, struct bitmap *key)
-{
-    if (!tuple || !key) {
-        return false;
-    }
+static __always_inline bool match_uid(struct match_tuple *tuple,
+                                      struct bitmap *key) {
+  if (!tuple || !key) {
+    return false;
+  }
 
-    uid_key other_uid_key = OTHER_UID_KEY;
-    bool ingress = tuple->dir == INGRESS;
-    struct bitmap *result = NULL;
+  uid_key other_uid_key = OTHER_UID_KEY;
+  bool ingress = tuple->dir == INGRESS;
+  struct bitmap *result = NULL;
 
-    result = lookup_map(GET_MAP(ingress, uid), &(tuple->uid), &other_uid_key);
-    if (result) {
-        log_dbg2(DBG_MATCH_UID, tuple->dir, tuple->uid, result->val[0]);
-        bitmap_and(key->val, result->val);
-    }
+  result = lookup_map(GET_MAP(ingress, uid), &(tuple->uid), &other_uid_key);
+  if (result) {
+    log_dbg2(DBG_MATCH_UID, tuple->dir, tuple->uid, result->val[0]);
+    bitmap_and(key->val, result->val);
+  }
 
-    return true;
+  return true;
 }
 
 /**
@@ -317,36 +322,36 @@ static __always_inline bool match_uid(struct match_tuple *tuple, struct bitmap *
  * @param key out param for lookup result
  * @return true if success or false if an error occurred
  */
-static __always_inline bool match_action_key(struct match_tuple *tuple, struct bitmap *key)
-{
-    if (!tuple || !key) {
-        return false;
-    }
+static __always_inline bool match_action_key(struct match_tuple *tuple,
+                                             struct bitmap *key) {
+  if (!tuple || !key) {
+    return false;
+  }
 
-    memset(key, 0xff, sizeof(struct bitmap));
+  memset(key, 0xff, sizeof(struct bitmap));
 
-    if (!match_addrs(tuple, key)) {
-        return false;
-    }
+  if (!match_addrs(tuple, key)) {
+    return false;
+  }
 
-    if (!match_protocol(tuple, key)) {
-        return false;
-    }
+  if (!match_protocol(tuple, key)) {
+    return false;
+  }
 
-    if (!match_ports(tuple, key)) {
-        return false;
-    }
+  if (!match_ports(tuple, key)) {
+    return false;
+  }
 
-    if (!match_appuid(tuple, key)) {
-        return false;
-    }
+  if (!match_appuid(tuple, key)) {
+    return false;
+  }
 
-    if (!match_uid(tuple, key)) {
-        return false;
-    }
+  if (!match_uid(tuple, key)) {
+    return false;
+  }
 
-    log_dbg(DBG_ACTION_KEY, tuple->dir, key->val[0]);
-    return true;
+  log_dbg(DBG_ACTION_KEY, tuple->dir, key->val[0]);
+  return true;
 }
 
 /**
@@ -356,39 +361,42 @@ static __always_inline bool match_action_key(struct match_tuple *tuple, struct b
  * @param key out param for lookup result
  * @return true if success or false if an error occurred
  */
-static __always_inline enum sk_action match_action(struct match_tuple *tuple, struct bitmap *key)
-{
-    if (!tuple || !key) {
-        return SK_PASS;
+static __always_inline enum sk_action match_action(struct match_tuple *tuple,
+                                                   struct bitmap *key) {
+  if (!tuple || !key) {
+    return SK_PASS;
+  }
+  bool ingress = tuple->dir == INGRESS;
+  default_action_key default_key =
+      ingress ? DEFAULT_ACT_IN_KEY : DEFAULT_ACT_OUT_KEY;
+  enum sk_action *default_action =
+      bpf_map_lookup_elem(&DEFAULT_ACTION_MAP, &default_key);
+  enum sk_action sk_act = !default_action ? *default_action : SK_PASS;
+  action_key akey = 1;
+  struct bitmap *action_bitmap =
+      bpf_map_lookup_elem(GET_MAP(ingress, action), &akey);
+  /*
+   * Conflict & Repetition Algorithm
+   * eg: matched 0110, action 1100 : 1:drop 0:pass
+   * 1 default drop: Match the rule with the action's bitmap bit by and, and if
+   * any bit is 1, it is drop (0110&1100->0100) 2 default pass: 2.1 Reverse the
+   * action, 0011(1:pass, 0:drop) 2.2 Match results bit by and, and if any bit
+   * is 1, it is pass(0110&0011->0010)
+   */
+  if (action_bitmap && bitmap_positive(key->val)) {
+    if (sk_act == SK_DROP) {
+      bitmap_and(key->val, action_bitmap->val);
+      if (!bitmap_positive(key->val)) {
+        sk_act = SK_PASS;
+      }
+    } else {
+      bitmap_and_inv(key->val, action_bitmap->val);
+      if (!bitmap_positive(key->val)) {
+        sk_act = SK_DROP;
+      }
     }
-    bool ingress = tuple->dir == INGRESS;
-    default_action_key default_key = ingress ? DEFAULT_ACT_IN_KEY : DEFAULT_ACT_OUT_KEY;
-    enum sk_action *default_action = bpf_map_lookup_elem(&DEFAULT_ACTION_MAP, &default_key);
-    enum sk_action sk_act = !default_action ? *default_action : SK_PASS;
-    action_key akey = 1;
-    struct bitmap *action_bitmap = bpf_map_lookup_elem(GET_MAP(ingress, action), &akey);
-    /*
-     * Conflict & Repetition Algorithm
-     * eg: matched 0110, action 1100 : 1:drop 0:pass
-     * 1 default drop: Match the rule with the action's bitmap bit by and, and if any bit is 1, it is drop
-     * (0110&1100->0100)
-     * 2 default pass: 2.1 Reverse the action, 0011(1:pass, 0:drop) 2.2 Match results bit by and, and if
-     * any bit is 1, it is pass(0110&0011->0010)
-     */
-    if (action_bitmap && bitmap_positive(key->val)) {
-        if (sk_act == SK_DROP) {
-            bitmap_and(key->val, action_bitmap->val);
-            if (!bitmap_positive(key->val)) {
-                sk_act = SK_PASS;
-            }
-        } else {
-            bitmap_and_inv(key->val, action_bitmap->val);
-            if (!bitmap_positive(key->val)) {
-                sk_act = SK_DROP;
-            }
-        }
-    }
-    log_dbg(DBG_MATCH_ACTION, tuple->dir, sk_act);
-    return sk_act;
+  }
+  log_dbg(DBG_MATCH_ACTION, tuple->dir, sk_act);
+  return sk_act;
 }
 #endif // NET_FIREWALL_MATCH_H

@@ -20,8 +20,8 @@
 
 #include "drawing.h"
 
-#include "texgine_rect.h"
 #include "texgine_paint.h"
+#include "texgine_rect.h"
 #include "texgine_text_blob.h"
 
 namespace OHOS {
@@ -29,71 +29,78 @@ namespace Rosen {
 namespace TextEngine {
 class TexgineCanvas {
 public:
-    /*
-     * @brief Draws line segment from (x0, y0) to (x1, y1) using clip, SkMatrix, and SkPaint paint.
-     */
-    void DrawLine(double x0, double y0, double x1, double y1, const TexginePaint &paint);
+  /*
+   * @brief Draws line segment from (x0, y0) to (x1, y1) using clip, SkMatrix,
+   * and SkPaint paint.
+   */
+  void DrawLine(double x0, double y0, double x1, double y1,
+                const TexginePaint &paint);
 
-    /*
-     * @brief Draws SkRect rect using clip, SkMatrix, and SkPaint paint.
-     */
-    void DrawRect(const TexgineRect &rect, const TexginePaint &paint) const;
+  /*
+   * @brief Draws SkRect rect using clip, SkMatrix, and SkPaint paint.
+   */
+  void DrawRect(const TexgineRect &rect, const TexginePaint &paint) const;
 
-    /*
-     * @brief Draws SkRRect rect using SkPaint paint.
-     */
-    void DrawRRect(const TexgineRect &rect, const TexginePaint &paint) const;
+  /*
+   * @brief Draws SkRRect rect using SkPaint paint.
+   */
+  void DrawRRect(const TexgineRect &rect, const TexginePaint &paint) const;
 
-    /*
-     * @brief Draws SkTextBlob blob at (x, y), using clip, SkMatrix, and SkPaint paint.
-     */
-    void DrawTextBlob(const std::shared_ptr<TexgineTextBlob> &blob, float x, float y, const TexginePaint &paint);
+  /*
+   * @brief Draws SkTextBlob blob at (x, y), using clip, SkMatrix, and SkPaint
+   * paint.
+   */
+  void DrawTextBlob(const std::shared_ptr<TexgineTextBlob> &blob, float x,
+                    float y, const TexginePaint &paint);
 
-    /*
-     * @brief Draws symbol at point, using clip, SkMatrix, and paint.
-     */
-    void DrawSymbol(const RSHMSymbolData &symbol, RSPoint locate, const TexginePaint &paint);
+  /*
+   * @brief Draws symbol at point, using clip, SkMatrix, and paint.
+   */
+  void DrawSymbol(const RSHMSymbolData &symbol, RSPoint locate,
+                  const TexginePaint &paint);
 
-    /*
-     * @brief Draws Path , using SkPath path and SkPaint paint.
-     */
-    void DrawPath(const RSPath &path, const TexginePaint &paint);
+  /*
+   * @brief Draws Path , using SkPath path and SkPaint paint.
+   */
+  void DrawPath(const RSPath &path, const TexginePaint &paint);
 
-    /*
-     * @brief Fills clip with color color using SkBlendMode::kSrc.
-     *        This has the effect of replacing all pixels contained by clip with color.
-     * @param color unpremultiplied ARGB
-     */
-    void Clear(uint32_t color) const;
+  /*
+   * @brief Fills clip with color color using SkBlendMode::kSrc.
+   *        This has the effect of replacing all pixels contained by clip with
+   * color.
+   * @param color unpremultiplied ARGB
+   */
+  void Clear(uint32_t color) const;
 
-    /*
-     * @brief Saves SkMatrix and clip, and allocates a SkBitmap for subsequent drawing.
-     */
-    int Save() const;
+  /*
+   * @brief Saves SkMatrix and clip, and allocates a SkBitmap for subsequent
+   * drawing.
+   */
+  int Save() const;
 
-    /*
-     * @brief Translates SkMatrix by dx along the x-axis and dy along the y-axis.
-     */
-    void Translate(float dx, float dy) const;
+  /*
+   * @brief Translates SkMatrix by dx along the x-axis and dy along the y-axis.
+   */
+  void Translate(float dx, float dy) const;
 
-    /*
-     * @brief Returns the pointer of SkCanvas what user sets to TexgineCanvas
-     */
-    RSCanvas *GetCanvas() const;
+  /*
+   * @brief Returns the pointer of SkCanvas what user sets to TexgineCanvas
+   */
+  RSCanvas *GetCanvas() const;
 
-    /*
-     * @brief Removes changes to SkMatrix and clip since SkCanvas state was
-              last saved. The state is removed from the stack.
-    */
-    void Restore() const;
+  /*
+   * @brief Removes changes to SkMatrix and clip since SkCanvas state was
+            last saved. The state is removed from the stack.
+  */
+  void Restore() const;
 
-    /*
-     * @brief Sets SkCanvas to TexgineCanvas what user want
-     */
-    void SetCanvas(RSCanvas *canvas);
+  /*
+   * @brief Sets SkCanvas to TexgineCanvas what user want
+   */
+  void SetCanvas(RSCanvas *canvas);
 
 private:
-    RSCanvas *canvas_ = nullptr;
+  RSCanvas *canvas_ = nullptr;
 };
 } // namespace TextEngine
 } // namespace Rosen

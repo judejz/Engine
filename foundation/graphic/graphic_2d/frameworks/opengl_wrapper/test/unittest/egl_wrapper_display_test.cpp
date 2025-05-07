@@ -26,10 +26,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class EglWrapperDisplayTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
-    void SetUp() {}
-    void TearDown() {}
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
+  void SetUp() {}
+  void TearDown() {}
 };
 
 /**
@@ -37,10 +37,10 @@ public:
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, GetWrapperDisplay001, Level1)
-{
-    auto result = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
-    ASSERT_NE(nullptr, result);
+HWTEST_F(EglWrapperDisplayTest, GetWrapperDisplay001, Level1) {
+  auto result = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+  ASSERT_NE(nullptr, result);
 }
 
 /**
@@ -48,10 +48,9 @@ HWTEST_F(EglWrapperDisplayTest, GetWrapperDisplay001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, GetWrapperDisplay002, Level2)
-{
-    auto result = EglWrapperDisplay::GetWrapperDisplay(nullptr);
-    ASSERT_EQ(nullptr, result);
+HWTEST_F(EglWrapperDisplayTest, GetWrapperDisplay002, Level2) {
+  auto result = EglWrapperDisplay::GetWrapperDisplay(nullptr);
+  ASSERT_EQ(nullptr, result);
 }
 
 /**
@@ -59,27 +58,25 @@ HWTEST_F(EglWrapperDisplayTest, GetWrapperDisplay002, Level2)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, GetEglNativeDisplayEXT001, Level1)
-{
-    auto result = gWrapperHook.wrapper.eglGetPlatformDisplayEXT(0, nullptr, 0);
-    ASSERT_EQ(EGL_NO_DISPLAY, result);
+HWTEST_F(EglWrapperDisplayTest, GetEglNativeDisplayEXT001, Level1) {
+  auto result = gWrapperHook.wrapper.eglGetPlatformDisplayEXT(0, nullptr, 0);
+  ASSERT_EQ(EGL_NO_DISPLAY, result);
 }
-
 
 /**
  * @tc.name: MakeCurrent001
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, MakeCurrent001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
-    EGLSurface draw = EGL_NO_SURFACE;
-    EGLSurface read = EGL_NO_SURFACE;
-    EGLContext ctx = EGL_NO_CONTEXT;
+HWTEST_F(EglWrapperDisplayTest, MakeCurrent001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+  EGLSurface draw = EGL_NO_SURFACE;
+  EGLSurface read = EGL_NO_SURFACE;
+  EGLContext ctx = EGL_NO_CONTEXT;
 
-    auto result = eglWrapperDisplay->MakeCurrent(draw, read, ctx);
-    ASSERT_EQ(EGL_TRUE, result);
+  auto result = eglWrapperDisplay->MakeCurrent(draw, read, ctx);
+  ASSERT_EQ(EGL_TRUE, result);
 }
 
 /**
@@ -87,16 +84,16 @@ HWTEST_F(EglWrapperDisplayTest, MakeCurrent001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreateEglContext001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreateEglContext001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->CreateEglContext(nullptr, nullptr, 0);
-    ASSERT_EQ(EGL_NO_CONTEXT, result);
-    gWrapperHook.isLoad = temp;
+  auto result = eglWrapperDisplay->CreateEglContext(nullptr, nullptr, 0);
+  ASSERT_EQ(EGL_NO_CONTEXT, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -104,16 +101,16 @@ HWTEST_F(EglWrapperDisplayTest, CreateEglContext001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreateEglContext002, Level2)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreateEglContext002, Level2) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->CreateEglContext(nullptr, EGL_NO_CONTEXT, 0);
-    ASSERT_EQ(EGL_NO_CONTEXT, result);
-    gWrapperHook.isLoad = temp;
+  auto result = eglWrapperDisplay->CreateEglContext(nullptr, EGL_NO_CONTEXT, 0);
+  ASSERT_EQ(EGL_NO_CONTEXT, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -121,12 +118,12 @@ HWTEST_F(EglWrapperDisplayTest, CreateEglContext002, Level2)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreateEglContext003, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreateEglContext003, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->CreateEglContext(nullptr, nullptr, 0);
-    ASSERT_EQ(EGL_NO_CONTEXT, result);
+  auto result = eglWrapperDisplay->CreateEglContext(nullptr, nullptr, 0);
+  ASSERT_EQ(EGL_NO_CONTEXT, result);
 }
 
 /**
@@ -134,12 +131,12 @@ HWTEST_F(EglWrapperDisplayTest, CreateEglContext003, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreateEglSurface001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreateEglSurface001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->CreateEglSurface(nullptr, 0, 0);
-    ASSERT_EQ(EGL_NO_SURFACE, result);
+  auto result = eglWrapperDisplay->CreateEglSurface(nullptr, 0, 0);
+  ASSERT_EQ(EGL_NO_SURFACE, result);
 }
 
 /**
@@ -147,17 +144,17 @@ HWTEST_F(EglWrapperDisplayTest, CreateEglSurface001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreateEglSurface002, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreateEglSurface002, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    NativeWindowType window = nullptr;
-    auto result = eglWrapperDisplay->CreateEglSurface(nullptr, window, 0);
-    ASSERT_EQ(EGL_NO_SURFACE, result);
-    gWrapperHook.isLoad = temp;
+  NativeWindowType window = nullptr;
+  auto result = eglWrapperDisplay->CreateEglSurface(nullptr, window, 0);
+  ASSERT_EQ(EGL_NO_SURFACE, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -165,12 +162,12 @@ HWTEST_F(EglWrapperDisplayTest, CreateEglSurface002, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreatePixmapSurface001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreatePixmapSurface001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->CreatePixmapSurface(nullptr, 0, 0);
-    ASSERT_EQ(EGL_NO_SURFACE, result);
+  auto result = eglWrapperDisplay->CreatePixmapSurface(nullptr, 0, 0);
+  ASSERT_EQ(EGL_NO_SURFACE, result);
 }
 
 /**
@@ -178,17 +175,17 @@ HWTEST_F(EglWrapperDisplayTest, CreatePixmapSurface001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreatePixmapSurface002, Level2)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreatePixmapSurface002, Level2) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    EGLNativePixmapType window = nullptr;
-    auto result = eglWrapperDisplay->CreatePixmapSurface(nullptr, window, 0);
-    ASSERT_EQ(EGL_NO_SURFACE, result);
-    gWrapperHook.isLoad = temp;
+  EGLNativePixmapType window = nullptr;
+  auto result = eglWrapperDisplay->CreatePixmapSurface(nullptr, window, 0);
+  ASSERT_EQ(EGL_NO_SURFACE, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -196,12 +193,12 @@ HWTEST_F(EglWrapperDisplayTest, CreatePixmapSurface002, Level2)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, QueryContext001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, QueryContext001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->QueryContext(nullptr, 0, 0);
-    ASSERT_EQ(EGL_FALSE, result);
+  auto result = eglWrapperDisplay->QueryContext(nullptr, 0, 0);
+  ASSERT_EQ(EGL_FALSE, result);
 }
 
 /**
@@ -209,16 +206,16 @@ HWTEST_F(EglWrapperDisplayTest, QueryContext001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, QueryContext002, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, QueryContext002, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->QueryContext(nullptr, 0, 0);
-    ASSERT_EQ(EGL_FALSE, result);
-    gWrapperHook.isLoad = temp;
+  auto result = eglWrapperDisplay->QueryContext(nullptr, 0, 0);
+  ASSERT_EQ(EGL_FALSE, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -226,12 +223,12 @@ HWTEST_F(EglWrapperDisplayTest, QueryContext002, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, QuerySurface001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, QuerySurface001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->QuerySurface(nullptr, 0, 0);
-    ASSERT_EQ(EGL_FALSE, result);
+  auto result = eglWrapperDisplay->QuerySurface(nullptr, 0, 0);
+  ASSERT_EQ(EGL_FALSE, result);
 }
 
 /**
@@ -239,16 +236,16 @@ HWTEST_F(EglWrapperDisplayTest, QuerySurface001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, QuerySurface002, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, QuerySurface002, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->QuerySurface(nullptr, 0, 0);
-    ASSERT_EQ(EGL_FALSE, result);
-    gWrapperHook.isLoad = temp;
+  auto result = eglWrapperDisplay->QuerySurface(nullptr, 0, 0);
+  ASSERT_EQ(EGL_FALSE, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -256,12 +253,12 @@ HWTEST_F(EglWrapperDisplayTest, QuerySurface002, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, BindTexImage001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, BindTexImage001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->BindTexImage(nullptr, 0);
-    ASSERT_EQ(EGL_FALSE, result);
+  auto result = eglWrapperDisplay->BindTexImage(nullptr, 0);
+  ASSERT_EQ(EGL_FALSE, result);
 }
 
 /**
@@ -269,16 +266,16 @@ HWTEST_F(EglWrapperDisplayTest, BindTexImage001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, BindTexImage002, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, BindTexImage002, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->BindTexImage(nullptr, 0);
-    ASSERT_EQ(EGL_FALSE, result);
-    gWrapperHook.isLoad = temp;
+  auto result = eglWrapperDisplay->BindTexImage(nullptr, 0);
+  ASSERT_EQ(EGL_FALSE, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -286,12 +283,12 @@ HWTEST_F(EglWrapperDisplayTest, BindTexImage002, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, ReleaseTexImage001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, ReleaseTexImage001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->ReleaseTexImage(nullptr, 0);
-    ASSERT_EQ(EGL_FALSE, result);
+  auto result = eglWrapperDisplay->ReleaseTexImage(nullptr, 0);
+  ASSERT_EQ(EGL_FALSE, result);
 }
 
 /**
@@ -299,16 +296,16 @@ HWTEST_F(EglWrapperDisplayTest, ReleaseTexImage001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, ReleaseTexImage002, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, ReleaseTexImage002, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->ReleaseTexImage(nullptr, 0);
-    ASSERT_EQ(EGL_FALSE, result);
-    gWrapperHook.isLoad = temp;
+  auto result = eglWrapperDisplay->ReleaseTexImage(nullptr, 0);
+  ASSERT_EQ(EGL_FALSE, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -316,12 +313,12 @@ HWTEST_F(EglWrapperDisplayTest, ReleaseTexImage002, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, SurfaceAttrib001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, SurfaceAttrib001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->SurfaceAttrib(nullptr, 0, 0);
-    ASSERT_EQ(EGL_FALSE, result);
+  auto result = eglWrapperDisplay->SurfaceAttrib(nullptr, 0, 0);
+  ASSERT_EQ(EGL_FALSE, result);
 }
 
 /**
@@ -329,34 +326,34 @@ HWTEST_F(EglWrapperDisplayTest, SurfaceAttrib001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, SurfaceAttrib002, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, SurfaceAttrib002, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->SurfaceAttrib(nullptr, 0, 0);
-    ASSERT_EQ(EGL_FALSE, result);
-    gWrapperHook.isLoad = temp;
+  auto result = eglWrapperDisplay->SurfaceAttrib(nullptr, 0, 0);
+  ASSERT_EQ(EGL_FALSE, result);
+  gWrapperHook.isLoad = temp;
 }
-
 
 /**
  * @tc.name: CreatePbufferFromClientBuffer001
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreatePbufferFromClientBuffer001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreatePbufferFromClientBuffer001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->CreatePbufferFromClientBuffer(0, nullptr, nullptr, 0);
-    ASSERT_EQ(EGL_NO_SURFACE, result);
-    gWrapperHook.isLoad = temp;
+  auto result =
+      eglWrapperDisplay->CreatePbufferFromClientBuffer(0, nullptr, nullptr, 0);
+  ASSERT_EQ(EGL_NO_SURFACE, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -364,12 +361,13 @@ HWTEST_F(EglWrapperDisplayTest, CreatePbufferFromClientBuffer001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreatePbufferFromClientBuffer002, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreatePbufferFromClientBuffer002, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->CreatePbufferFromClientBuffer(0, nullptr, nullptr, 0);
-    ASSERT_EQ(EGL_NO_SURFACE, result);
+  auto result =
+      eglWrapperDisplay->CreatePbufferFromClientBuffer(0, nullptr, nullptr, 0);
+  ASSERT_EQ(EGL_NO_SURFACE, result);
 }
 
 /**
@@ -377,16 +375,17 @@ HWTEST_F(EglWrapperDisplayTest, CreatePbufferFromClientBuffer002, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreateImage001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreateImage001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->CreateImage(EGL_NO_CONTEXT, 0, nullptr, nullptr);
-    ASSERT_EQ(EGL_NO_IMAGE_KHR, result);
-    gWrapperHook.isLoad = temp;
+  auto result =
+      eglWrapperDisplay->CreateImage(EGL_NO_CONTEXT, 0, nullptr, nullptr);
+  ASSERT_EQ(EGL_NO_IMAGE_KHR, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -394,12 +393,12 @@ HWTEST_F(EglWrapperDisplayTest, CreateImage001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreateImage002, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreateImage002, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->CreateImage(nullptr, 0, nullptr, nullptr);
-    ASSERT_EQ(EGL_NO_IMAGE_KHR, result);
+  auto result = eglWrapperDisplay->CreateImage(nullptr, 0, nullptr, nullptr);
+  ASSERT_EQ(EGL_NO_IMAGE_KHR, result);
 }
 
 /**
@@ -407,16 +406,16 @@ HWTEST_F(EglWrapperDisplayTest, CreateImage002, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, DestroyImage001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, DestroyImage001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->DestroyImage(nullptr);
-    ASSERT_EQ(EGL_FALSE, result);
-    gWrapperHook.isLoad = temp;
+  auto result = eglWrapperDisplay->DestroyImage(nullptr);
+  ASSERT_EQ(EGL_FALSE, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -424,12 +423,13 @@ HWTEST_F(EglWrapperDisplayTest, DestroyImage001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreatePlatformWindowSurface001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreatePlatformWindowSurface001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->CreatePlatformWindowSurface(nullptr, nullptr, 0);
-    ASSERT_EQ(EGL_NO_SURFACE, result);
+  auto result =
+      eglWrapperDisplay->CreatePlatformWindowSurface(nullptr, nullptr, 0);
+  ASSERT_EQ(EGL_NO_SURFACE, result);
 }
 
 /**
@@ -437,16 +437,17 @@ HWTEST_F(EglWrapperDisplayTest, CreatePlatformWindowSurface001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreatePlatformWindowSurface002, Level2)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreatePlatformWindowSurface002, Level2) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->CreatePlatformWindowSurface(nullptr, &gWrapperHook, 0);
-    ASSERT_EQ(EGL_NO_SURFACE, result);
-    gWrapperHook.isLoad = temp;
+  auto result =
+      eglWrapperDisplay->CreatePlatformWindowSurface(nullptr, &gWrapperHook, 0);
+  ASSERT_EQ(EGL_NO_SURFACE, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -454,12 +455,13 @@ HWTEST_F(EglWrapperDisplayTest, CreatePlatformWindowSurface002, Level2)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreatePlatformPixmapSurface001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreatePlatformPixmapSurface001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->CreatePlatformPixmapSurface(nullptr, nullptr, 0);
-    ASSERT_EQ(EGL_NO_SURFACE, result);
+  auto result =
+      eglWrapperDisplay->CreatePlatformPixmapSurface(nullptr, nullptr, 0);
+  ASSERT_EQ(EGL_NO_SURFACE, result);
 }
 
 /**
@@ -467,16 +469,17 @@ HWTEST_F(EglWrapperDisplayTest, CreatePlatformPixmapSurface001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreatePlatformPixmapSurface002, Level2)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreatePlatformPixmapSurface002, Level2) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->CreatePlatformPixmapSurface(nullptr, &gWrapperHook, 0);
-    ASSERT_EQ(EGL_NO_SURFACE, result);
-    gWrapperHook.isLoad = temp;
+  auto result =
+      eglWrapperDisplay->CreatePlatformPixmapSurface(nullptr, &gWrapperHook, 0);
+  ASSERT_EQ(EGL_NO_SURFACE, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -484,12 +487,12 @@ HWTEST_F(EglWrapperDisplayTest, CreatePlatformPixmapSurface002, Level2)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, LockSurfaceKHR001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, LockSurfaceKHR001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->LockSurfaceKHR(nullptr, 0);
-    ASSERT_EQ(EGL_FALSE, result);
+  auto result = eglWrapperDisplay->LockSurfaceKHR(nullptr, 0);
+  ASSERT_EQ(EGL_FALSE, result);
 }
 
 /**
@@ -497,34 +500,33 @@ HWTEST_F(EglWrapperDisplayTest, LockSurfaceKHR001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, LockSurfaceKHR002, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, LockSurfaceKHR002, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->LockSurfaceKHR(nullptr, 0);
-    ASSERT_EQ(EGL_FALSE, result);
-    gWrapperHook.isLoad = temp;
+  auto result = eglWrapperDisplay->LockSurfaceKHR(nullptr, 0);
+  ASSERT_EQ(EGL_FALSE, result);
+  gWrapperHook.isLoad = temp;
 }
-
 
 /**
  * @tc.name: UnlockSurfaceKHR001
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, UnlockSurfaceKHR001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, UnlockSurfaceKHR001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->UnlockSurfaceKHR(nullptr);
-    ASSERT_EQ(EGL_FALSE, result);
-    gWrapperHook.isLoad = temp;
+  auto result = eglWrapperDisplay->UnlockSurfaceKHR(nullptr);
+  ASSERT_EQ(EGL_FALSE, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -532,12 +534,12 @@ HWTEST_F(EglWrapperDisplayTest, UnlockSurfaceKHR001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, UnLockSurfaceKHR002, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, UnLockSurfaceKHR002, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->UnlockSurfaceKHR(nullptr);
-    ASSERT_EQ(EGL_FALSE, result);
+  auto result = eglWrapperDisplay->UnlockSurfaceKHR(nullptr);
+  ASSERT_EQ(EGL_FALSE, result);
 }
 
 /**
@@ -545,16 +547,17 @@ HWTEST_F(EglWrapperDisplayTest, UnLockSurfaceKHR002, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreateImageKHR001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreateImageKHR001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->CreateImageKHR(EGL_NO_CONTEXT, 0, nullptr, nullptr);
-    ASSERT_EQ(EGL_NO_IMAGE_KHR, result);
-    gWrapperHook.isLoad = temp;
+  auto result =
+      eglWrapperDisplay->CreateImageKHR(EGL_NO_CONTEXT, 0, nullptr, nullptr);
+  ASSERT_EQ(EGL_NO_IMAGE_KHR, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -562,12 +565,12 @@ HWTEST_F(EglWrapperDisplayTest, CreateImageKHR001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreateImageKHR002, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreateImageKHR002, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->CreateImageKHR(nullptr, 0, nullptr, nullptr);
-    ASSERT_EQ(EGL_NO_IMAGE_KHR, result);
+  auto result = eglWrapperDisplay->CreateImageKHR(nullptr, 0, nullptr, nullptr);
+  ASSERT_EQ(EGL_NO_IMAGE_KHR, result);
 }
 
 /**
@@ -575,16 +578,16 @@ HWTEST_F(EglWrapperDisplayTest, CreateImageKHR002, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, DestroyImageKHR001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, DestroyImageKHR001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->DestroyImageKHR(nullptr);
-    ASSERT_EQ(EGL_FALSE, result);
-    gWrapperHook.isLoad = temp;
+  auto result = eglWrapperDisplay->DestroyImageKHR(nullptr);
+  ASSERT_EQ(EGL_FALSE, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -592,16 +595,17 @@ HWTEST_F(EglWrapperDisplayTest, DestroyImageKHR001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreateStreamProducerSurfaceKHR001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreateStreamProducerSurfaceKHR001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->CreateStreamProducerSurfaceKHR(nullptr, nullptr, 0);
-    ASSERT_EQ(EGL_NO_SURFACE, result);
-    gWrapperHook.isLoad = temp;
+  auto result =
+      eglWrapperDisplay->CreateStreamProducerSurfaceKHR(nullptr, nullptr, 0);
+  ASSERT_EQ(EGL_NO_SURFACE, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -609,12 +613,12 @@ HWTEST_F(EglWrapperDisplayTest, CreateStreamProducerSurfaceKHR001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, SwapBuffersWithDamageKHR001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, SwapBuffersWithDamageKHR001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->SwapBuffersWithDamageKHR(nullptr, 0, 0);
-    ASSERT_EQ(EGL_FALSE, result);
+  auto result = eglWrapperDisplay->SwapBuffersWithDamageKHR(nullptr, 0, 0);
+  ASSERT_EQ(EGL_FALSE, result);
 }
 
 /**
@@ -622,16 +626,16 @@ HWTEST_F(EglWrapperDisplayTest, SwapBuffersWithDamageKHR001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, SwapBuffersWithDamageKHR002, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, SwapBuffersWithDamageKHR002, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->SwapBuffersWithDamageKHR(nullptr, 0, 0);
-    ASSERT_EQ(EGL_FALSE, result);
-    gWrapperHook.isLoad = temp;
+  auto result = eglWrapperDisplay->SwapBuffersWithDamageKHR(nullptr, 0, 0);
+  ASSERT_EQ(EGL_FALSE, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -639,12 +643,12 @@ HWTEST_F(EglWrapperDisplayTest, SwapBuffersWithDamageKHR002, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, SwapBuffersWithDamageKHR003, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, SwapBuffersWithDamageKHR003, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->SwapBuffersWithDamageKHR(nullptr, 0, -1);
-    ASSERT_EQ(EGL_FALSE, result);
+  auto result = eglWrapperDisplay->SwapBuffersWithDamageKHR(nullptr, 0, -1);
+  ASSERT_EQ(EGL_FALSE, result);
 }
 
 /**
@@ -652,12 +656,12 @@ HWTEST_F(EglWrapperDisplayTest, SwapBuffersWithDamageKHR003, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, SetDamageRegionKHR001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, SetDamageRegionKHR001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->SetDamageRegionKHR(nullptr, 0, 0);
-    ASSERT_EQ(EGL_FALSE, result);
+  auto result = eglWrapperDisplay->SetDamageRegionKHR(nullptr, 0, 0);
+  ASSERT_EQ(EGL_FALSE, result);
 }
 
 /**
@@ -665,12 +669,12 @@ HWTEST_F(EglWrapperDisplayTest, SetDamageRegionKHR001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, SetDamageRegionKHR002, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, SetDamageRegionKHR002, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->SetDamageRegionKHR(nullptr, 0, -1);
-    ASSERT_EQ(EGL_FALSE, result);
+  auto result = eglWrapperDisplay->SetDamageRegionKHR(nullptr, 0, -1);
+  ASSERT_EQ(EGL_FALSE, result);
 }
 
 /**
@@ -678,16 +682,16 @@ HWTEST_F(EglWrapperDisplayTest, SetDamageRegionKHR002, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, SetDamageRegionKHR003, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, SetDamageRegionKHR003, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->SetDamageRegionKHR(nullptr, 0, 0);
-    ASSERT_EQ(EGL_FALSE, result);
-    gWrapperHook.isLoad = temp;
+  auto result = eglWrapperDisplay->SetDamageRegionKHR(nullptr, 0, 0);
+  ASSERT_EQ(EGL_FALSE, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -695,12 +699,14 @@ HWTEST_F(EglWrapperDisplayTest, SetDamageRegionKHR003, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, GetCompositorTimingSupportedANDROID001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, GetCompositorTimingSupportedANDROID001,
+         Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->GetCompositorTimingSupportedANDROID(nullptr, 0);
-    ASSERT_EQ(EGL_FALSE, result);
+  auto result =
+      eglWrapperDisplay->GetCompositorTimingSupportedANDROID(nullptr, 0);
+  ASSERT_EQ(EGL_FALSE, result);
 }
 
 /**
@@ -708,16 +714,18 @@ HWTEST_F(EglWrapperDisplayTest, GetCompositorTimingSupportedANDROID001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, GetCompositorTimingSupportedANDROID002, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, GetCompositorTimingSupportedANDROID002,
+         Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->GetCompositorTimingSupportedANDROID(nullptr, 0);
-    ASSERT_EQ(EGL_FALSE, result);
-    gWrapperHook.isLoad = temp;
+  auto result =
+      eglWrapperDisplay->GetCompositorTimingSupportedANDROID(nullptr, 0);
+  ASSERT_EQ(EGL_FALSE, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -725,12 +733,13 @@ HWTEST_F(EglWrapperDisplayTest, GetCompositorTimingSupportedANDROID002, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, GetFrameTimestampSupportedANDROID001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, GetFrameTimestampSupportedANDROID001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->GetFrameTimestampSupportedANDROID(nullptr, 0);
-    ASSERT_EQ(EGL_FALSE, result);
+  auto result =
+      eglWrapperDisplay->GetFrameTimestampSupportedANDROID(nullptr, 0);
+  ASSERT_EQ(EGL_FALSE, result);
 }
 
 /**
@@ -738,12 +747,12 @@ HWTEST_F(EglWrapperDisplayTest, GetFrameTimestampSupportedANDROID001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, PresentationTimeANDROID001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, PresentationTimeANDROID001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->PresentationTimeANDROID(nullptr, 0);
-    ASSERT_EQ(EGL_FALSE, result);
+  auto result = eglWrapperDisplay->PresentationTimeANDROID(nullptr, 0);
+  ASSERT_EQ(EGL_FALSE, result);
 }
 
 /**
@@ -751,12 +760,13 @@ HWTEST_F(EglWrapperDisplayTest, PresentationTimeANDROID001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreatePlatformWindowSurfaceEXT001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreatePlatformWindowSurfaceEXT001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->CreatePlatformWindowSurfaceEXT(nullptr, nullptr, nullptr);
-    ASSERT_EQ(EGL_NO_SURFACE, result);
+  auto result = eglWrapperDisplay->CreatePlatformWindowSurfaceEXT(
+      nullptr, nullptr, nullptr);
+  ASSERT_EQ(EGL_NO_SURFACE, result);
 }
 
 /**
@@ -764,16 +774,17 @@ HWTEST_F(EglWrapperDisplayTest, CreatePlatformWindowSurfaceEXT001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreatePlatformWindowSurfaceEXT002, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreatePlatformWindowSurfaceEXT002, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->CreatePlatformWindowSurfaceEXT(nullptr, nullptr, nullptr);
-    ASSERT_EQ(EGL_NO_SURFACE, result);
-    gWrapperHook.isLoad = temp;
+  auto result = eglWrapperDisplay->CreatePlatformWindowSurfaceEXT(
+      nullptr, nullptr, nullptr);
+  ASSERT_EQ(EGL_NO_SURFACE, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -781,12 +792,13 @@ HWTEST_F(EglWrapperDisplayTest, CreatePlatformWindowSurfaceEXT002, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreatePlatformPixmapSurfaceEXT001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreatePlatformPixmapSurfaceEXT001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->CreatePlatformPixmapSurfaceEXT(nullptr, nullptr, nullptr);
-    ASSERT_EQ(EGL_NO_SURFACE, result);
+  auto result = eglWrapperDisplay->CreatePlatformPixmapSurfaceEXT(
+      nullptr, nullptr, nullptr);
+  ASSERT_EQ(EGL_NO_SURFACE, result);
 }
 
 /**
@@ -794,16 +806,17 @@ HWTEST_F(EglWrapperDisplayTest, CreatePlatformPixmapSurfaceEXT001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, CreatePlatformPixmapSurfaceEXT002, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, CreatePlatformPixmapSurfaceEXT002, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto temp = gWrapperHook.isLoad;
-    gWrapperHook.isLoad = false;
+  auto temp = gWrapperHook.isLoad;
+  gWrapperHook.isLoad = false;
 
-    auto result = eglWrapperDisplay->CreatePlatformPixmapSurfaceEXT(nullptr, nullptr, nullptr);
-    ASSERT_EQ(EGL_NO_SURFACE, result);
-    gWrapperHook.isLoad = temp;
+  auto result = eglWrapperDisplay->CreatePlatformPixmapSurfaceEXT(
+      nullptr, nullptr, nullptr);
+  ASSERT_EQ(EGL_NO_SURFACE, result);
+  gWrapperHook.isLoad = temp;
 }
 
 /**
@@ -811,12 +824,13 @@ HWTEST_F(EglWrapperDisplayTest, CreatePlatformPixmapSurfaceEXT002, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, SwapBuffersWithDamageEXT001, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, SwapBuffersWithDamageEXT001, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->SwapBuffersWithDamageEXT(nullptr, nullptr, 0);
-    ASSERT_EQ(EGL_FALSE, result);
+  auto result =
+      eglWrapperDisplay->SwapBuffersWithDamageEXT(nullptr, nullptr, 0);
+  ASSERT_EQ(EGL_FALSE, result);
 }
 
 /**
@@ -824,12 +838,12 @@ HWTEST_F(EglWrapperDisplayTest, SwapBuffersWithDamageEXT001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperDisplayTest, SwapBuffersWithDamageEXT002, Level1)
-{
-    auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
+HWTEST_F(EglWrapperDisplayTest, SwapBuffersWithDamageEXT002, Level1) {
+  auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay(
+      (EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->SetDamageRegionKHR(nullptr, nullptr,   -1);
-    ASSERT_EQ(EGL_FALSE, result);
+  auto result = eglWrapperDisplay->SetDamageRegionKHR(nullptr, nullptr, -1);
+  ASSERT_EQ(EGL_FALSE, result);
 }
 
-} // OHOS::Rosen
+} // namespace OHOS::Rosen

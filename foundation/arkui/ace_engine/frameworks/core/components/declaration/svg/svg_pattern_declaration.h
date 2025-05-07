@@ -21,129 +21,130 @@
 namespace OHOS::Ace {
 
 struct SvgPatternAttribute : SvgBaseAttribute {
-    Dimension x; // x-axis default value
-    Dimension y; // y-axis default value
-    Dimension width; // pattern area width default value
-    Dimension height; // pattern area height default value
-    std::string patternUnits = "objectBoundingBox";
-    std::string patternContentUnits = "userSpaceOnUse";
-    std::string patternTransform;
-    Rect viewBox;
+  Dimension x;      // x-axis default value
+  Dimension y;      // y-axis default value
+  Dimension width;  // pattern area width default value
+  Dimension height; // pattern area height default value
+  std::string patternUnits = "objectBoundingBox";
+  std::string patternContentUnits = "userSpaceOnUse";
+  std::string patternTransform;
+  Rect viewBox;
 };
 
 class SvgPatternDeclaration : public SvgBaseDeclaration {
-    DECLARE_ACE_TYPE(SvgPatternDeclaration, SvgBaseDeclaration);
+  DECLARE_ACE_TYPE(SvgPatternDeclaration, SvgBaseDeclaration);
 
 public:
-    SvgPatternDeclaration() = default;
-    ~SvgPatternDeclaration() override = default;
-    void InitializeStyle() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
+  SvgPatternDeclaration() = default;
+  ~SvgPatternDeclaration() override = default;
+  void InitializeStyle() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
 
-    void SetX(const Dimension& x)
-    {
-        auto& attribute = MaybeResetAttribute<SvgPatternAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.x = x;
-    }
+  void SetX(const Dimension &x) {
+    auto &attribute = MaybeResetAttribute<SvgPatternAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.x = x;
+  }
 
-    Dimension& GetX() const
-    {
-        auto& attribute = static_cast<SvgPatternAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.x;
-    }
+  Dimension &GetX() const {
+    auto &attribute = static_cast<SvgPatternAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.x;
+  }
 
-    void SetY(const Dimension& y)
-    {
-        auto& attribute = MaybeResetAttribute<SvgPatternAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.y = y;
-    }
+  void SetY(const Dimension &y) {
+    auto &attribute = MaybeResetAttribute<SvgPatternAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.y = y;
+  }
 
-    Dimension& GetY() const
-    {
-        auto& attribute = static_cast<SvgPatternAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.y;
-    }
+  Dimension &GetY() const {
+    auto &attribute = static_cast<SvgPatternAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.y;
+  }
 
-    void SetHeight(const Dimension& height)
-    {
-        auto& attribute = MaybeResetAttribute<SvgPatternAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.height = height;
-    }
+  void SetHeight(const Dimension &height) {
+    auto &attribute = MaybeResetAttribute<SvgPatternAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.height = height;
+  }
 
-    Dimension& GetHeight() const
-    {
-        auto& attribute = static_cast<SvgPatternAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.height;
-    }
+  Dimension &GetHeight() const {
+    auto &attribute = static_cast<SvgPatternAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.height;
+  }
 
-    void SetWidth(const Dimension& width)
-    {
-        auto& attribute = MaybeResetAttribute<SvgPatternAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.width = width;
-    }
+  void SetWidth(const Dimension &width) {
+    auto &attribute = MaybeResetAttribute<SvgPatternAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.width = width;
+  }
 
-    Dimension& GetWidth() const
-    {
-        auto& attribute = static_cast<SvgPatternAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.width;
-    }
+  Dimension &GetWidth() const {
+    auto &attribute = static_cast<SvgPatternAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.width;
+  }
 
-    const std::string& GetPatternUnits() const
-    {
-        auto& attribute = static_cast<SvgPatternAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.patternUnits;
-    }
+  const std::string &GetPatternUnits() const {
+    auto &attribute = static_cast<SvgPatternAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.patternUnits;
+  }
 
-    void SetPatternUnits(const std::string& patternUnits)
-    {
-        auto& attribute = MaybeResetAttribute<SvgPatternAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.patternUnits = patternUnits;
-    }
+  void SetPatternUnits(const std::string &patternUnits) {
+    auto &attribute = MaybeResetAttribute<SvgPatternAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.patternUnits = patternUnits;
+  }
 
-    const std::string& GetPatternContentUnits() const
-    {
-        auto& attribute = static_cast<SvgPatternAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.patternContentUnits;
-    }
+  const std::string &GetPatternContentUnits() const {
+    auto &attribute = static_cast<SvgPatternAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.patternContentUnits;
+  }
 
-    void SetPatternContentUnits(const std::string& patternContentUnits)
-    {
-        auto& attribute = MaybeResetAttribute<SvgPatternAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.patternContentUnits = patternContentUnits;
-    }
+  void SetPatternContentUnits(const std::string &patternContentUnits) {
+    auto &attribute = MaybeResetAttribute<SvgPatternAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.patternContentUnits = patternContentUnits;
+  }
 
-    const std::string& GetPatternTransform() const
-    {
-        auto& attribute = static_cast<SvgPatternAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.patternTransform;
-    }
+  const std::string &GetPatternTransform() const {
+    auto &attribute = static_cast<SvgPatternAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.patternTransform;
+  }
 
-    void SetPatternTransform(const std::string& patternTransform)
-    {
-        auto& attribute = MaybeResetAttribute<SvgPatternAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.patternTransform = patternTransform;
-    }
+  void SetPatternTransform(const std::string &patternTransform) {
+    auto &attribute = MaybeResetAttribute<SvgPatternAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.patternTransform = patternTransform;
+  }
 
-    const Rect& GetViewBox() const
-    {
-        auto& attribute = static_cast<SvgPatternAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.viewBox;
-    }
+  const Rect &GetViewBox() const {
+    auto &attribute = static_cast<SvgPatternAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.viewBox;
+  }
 
-    void SetViewBox(const Rect& viewBox)
-    {
-        auto& attribute = MaybeResetAttribute<SvgPatternAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.viewBox = viewBox;
-    }
+  void SetViewBox(const Rect &viewBox) {
+    auto &attribute = MaybeResetAttribute<SvgPatternAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.viewBox = viewBox;
+  }
 
-    const std::string& GetId()
-    {
-        auto& commonAttr = MaybeResetAttribute<CommonAttribute>(AttributeTag::COMMON_ATTR);
-        return commonAttr.id;
-    }
+  const std::string &GetId() {
+    auto &commonAttr =
+        MaybeResetAttribute<CommonAttribute>(AttributeTag::COMMON_ATTR);
+    return commonAttr.id;
+  }
 
 protected:
-    void InitSpecialized() override;
+  void InitSpecialized() override;
 };
 
 } // namespace OHOS::Ace

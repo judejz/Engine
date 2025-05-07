@@ -25,34 +25,29 @@ namespace OHOS::Ace::Framework {
 JsiEngineLoader::JsiEngineLoader() = default;
 JsiEngineLoader::~JsiEngineLoader() = default;
 
-RefPtr<JsEngine> JsiEngineLoader::CreateJsEngine(int32_t instanceId) const
-{
-    return AceType::MakeRefPtr<JsiEngine>(instanceId);
+RefPtr<JsEngine> JsiEngineLoader::CreateJsEngine(int32_t instanceId) const {
+  return AceType::MakeRefPtr<JsiEngine>(instanceId);
 }
 
-RefPtr<BaseCanvasBridge> JsiEngineLoader::CreateCanvasBridge() const
-{
-    return AceType::MakeRefPtr<JsiCanvasBridge>();
+RefPtr<BaseCanvasBridge> JsiEngineLoader::CreateCanvasBridge() const {
+  return AceType::MakeRefPtr<JsiCanvasBridge>();
 }
 
-RefPtr<BaseXComponentBridge> JsiEngineLoader::CreateXComponentBridge() const
-{
+RefPtr<BaseXComponentBridge> JsiEngineLoader::CreateXComponentBridge() const {
 #ifdef XCOMPONENT_SUPPORTED
-    return AceType::MakeRefPtr<JsiXComponentBridge>();
+  return AceType::MakeRefPtr<JsiXComponentBridge>();
 #else
-    return nullptr;
+  return nullptr;
 #endif
 }
 
 #if defined(BUILT_IN_JS_ENGINE)
-JsEngineLoader& JsEngineLoader::Get(const char*)
-{
-    return JsiEngineLoader::GetInstance();
+JsEngineLoader &JsEngineLoader::Get(const char *) {
+  return JsiEngineLoader::GetInstance();
 }
 #else
-extern "C" ACE_FORCE_EXPORT void* OHOS_ACE_GetJsEngineLoader()
-{
-    return &JsiEngineLoader::GetInstance();
+extern "C" ACE_FORCE_EXPORT void *OHOS_ACE_GetJsEngineLoader() {
+  return &JsiEngineLoader::GetInstance();
 }
 #endif
 

@@ -20,14 +20,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> ScoringComponent::CreateRenderNode()
-{
-    return RenderScoring::Create();
+RefPtr<RenderNode> ScoringComponent::CreateRenderNode() {
+  return RenderScoring::Create();
 }
 
-RefPtr<Element> ScoringComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<ScoringElement>();
+RefPtr<Element> ScoringComponent::CreateElement() {
+  return AceType::MakeRefPtr<ScoringElement>();
 }
 
 } // namespace OHOS::Ace

@@ -29,39 +29,41 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSRenderParticleAnimation : public RSRenderPropertyAnimation {
 public:
-    RSRenderParticleAnimation(AnimationId id, const PropertyId& propertyId,
-        const std::vector<std::shared_ptr<ParticleRenderParams>>& particlesRenderParams);
+  RSRenderParticleAnimation(
+      AnimationId id, const PropertyId &propertyId,
+      const std::vector<std::shared_ptr<ParticleRenderParams>>
+          &particlesRenderParams);
 
-    ~RSRenderParticleAnimation() override = default;
-    RSRenderParticleAnimation() = default;
+  ~RSRenderParticleAnimation() override = default;
+  RSRenderParticleAnimation() = default;
 
-    void DumpAnimationType(std::string& out) const override;
+  void DumpAnimationType(std::string &out) const override;
 
-    bool Marshalling(Parcel& parcel) const override;
+  bool Marshalling(Parcel &parcel) const override;
 
-    [[nodiscard]] static RSRenderParticleAnimation* Unmarshalling(Parcel& parcel);
-    const RSRenderParticleVector& GetRenderParticle()
-    {
-        return renderParticleVector_;
-    }
-    bool Animate(int64_t time) override;
-    void UpdateEmitter(const std::vector<std::shared_ptr<EmitterUpdater>>& emitterUpdater);
-    void UpdateNoiseField(const std::shared_ptr<ParticleNoiseFields>& particleNoiseFields);
-    const std::shared_ptr<RSRenderParticleSystem>& GetParticleSystem()
-    {
-        return particleSystem_;
-    }
+  [[nodiscard]] static RSRenderParticleAnimation *Unmarshalling(Parcel &parcel);
+  const RSRenderParticleVector &GetRenderParticle() {
+    return renderParticleVector_;
+  }
+  bool Animate(int64_t time) override;
+  void UpdateEmitter(
+      const std::vector<std::shared_ptr<EmitterUpdater>> &emitterUpdater);
+  void UpdateNoiseField(
+      const std::shared_ptr<ParticleNoiseFields> &particleNoiseFields);
+  const std::shared_ptr<RSRenderParticleSystem> &GetParticleSystem() {
+    return particleSystem_;
+  }
 
 protected:
-    void OnAttach() override;
-    void OnDetach() override;
+  void OnAttach() override;
+  void OnDetach() override;
 
 private:
-    bool ParseParam(Parcel& parcel) override;
-    std::vector<std::shared_ptr<ParticleRenderParams>> particlesRenderParams_;
-    std::shared_ptr<RSRenderParticleSystem> particleSystem_;
-    RSRenderParticleVector renderParticleVector_;
-    std::shared_ptr<ParticleNoiseFields> particleNoiseFields_;
+  bool ParseParam(Parcel &parcel) override;
+  std::vector<std::shared_ptr<ParticleRenderParams>> particlesRenderParams_;
+  std::shared_ptr<RSRenderParticleSystem> particleSystem_;
+  RSRenderParticleVector renderParticleVector_;
+  std::shared_ptr<ParticleNoiseFields> particleNoiseFields_;
 };
 } // namespace Rosen
 } // namespace OHOS

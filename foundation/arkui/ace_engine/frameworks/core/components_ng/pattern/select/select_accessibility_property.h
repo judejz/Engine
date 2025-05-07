@@ -24,25 +24,25 @@
 
 namespace OHOS::Ace::NG {
 class SelectAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(SelectAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(SelectAccessibilityProperty, AccessibilityProperty);
 
 public:
-    SelectAccessibilityProperty() = default;
+  SelectAccessibilityProperty() = default;
 
-    ~SelectAccessibilityProperty() override = default;
+  ~SelectAccessibilityProperty() override = default;
 
-    int32_t GetCurrentIndex() const override;
+  int32_t GetCurrentIndex() const override;
 
-    int32_t GetBeginIndex() const override;
+  int32_t GetBeginIndex() const override;
 
-    int32_t GetEndIndex() const override;
+  int32_t GetEndIndex() const override;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
-    int32_t GetCollectionItemCounts() const override;
+  int32_t GetCollectionItemCounts() const override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(SelectAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(SelectAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

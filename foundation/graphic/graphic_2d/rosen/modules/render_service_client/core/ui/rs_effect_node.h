@@ -22,25 +22,23 @@ namespace Rosen {
 
 class RSC_EXPORT RSEffectNode : public RSNode {
 public:
-    using WeakPtr = std::weak_ptr<RSEffectNode>;
-    using SharedPtr = std::shared_ptr<RSEffectNode>;
-    static inline constexpr RSUINodeType Type = RSUINodeType::EFFECT_NODE;
-    RSUINodeType GetType() const override
-    {
-        return Type;
-    }
+  using WeakPtr = std::weak_ptr<RSEffectNode>;
+  using SharedPtr = std::shared_ptr<RSEffectNode>;
+  static inline constexpr RSUINodeType Type = RSUINodeType::EFFECT_NODE;
+  RSUINodeType GetType() const override { return Type; }
 
-    ~RSEffectNode() override = default;
+  ~RSEffectNode() override = default;
 
-    static SharedPtr Create(bool isRenderServiceNode = false, bool isTextureExportNode = false);
-    void SetFreeze(bool isFreeze) override;
+  static SharedPtr Create(bool isRenderServiceNode = false,
+                          bool isTextureExportNode = false);
+  void SetFreeze(bool isFreeze) override;
 
 protected:
-    RSEffectNode(bool isRenderServiceNode, bool isTextureExportNode = false);
-    RSEffectNode(const RSEffectNode&) = delete;
-    RSEffectNode(const RSEffectNode&&) = delete;
-    RSEffectNode& operator=(const RSEffectNode&) = delete;
-    RSEffectNode& operator=(const RSEffectNode&&) = delete;
+  RSEffectNode(bool isRenderServiceNode, bool isTextureExportNode = false);
+  RSEffectNode(const RSEffectNode &) = delete;
+  RSEffectNode(const RSEffectNode &&) = delete;
+  RSEffectNode &operator=(const RSEffectNode &) = delete;
+  RSEffectNode &operator=(const RSEffectNode &&) = delete;
 };
 } // namespace Rosen
 } // namespace OHOS

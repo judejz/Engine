@@ -25,31 +25,31 @@ using byte = char;
 using zchar = char32_t;
 
 using Uuid = struct Uuid {
-    static constexpr int UUID_SUB5_SIZE = 12;
+  static constexpr int UUID_SUB5_SIZE = 12;
 
-    unsigned int mData1;
-    unsigned short mData2;
-    unsigned short mData3;
-    unsigned short mData4;
-    unsigned char mData5[UUID_SUB5_SIZE];
+  unsigned int mData1;
+  unsigned short mData2;
+  unsigned short mData3;
+  unsigned short mData4;
+  unsigned char mData5[UUID_SUB5_SIZE];
 
-    static const struct Uuid Empty;
+  static const struct Uuid Empty;
 };
 
 using InterfaceID = Uuid;
 using ClassID = Uuid;
 
 inline bool operator==(const InterfaceID &iid1, /* [in] */
-    const InterfaceID &iid2)                    /* [in] */
+                       const InterfaceID &iid2) /* [in] */
 {
-    return !memcmp(&iid1, &iid2, sizeof(InterfaceID));
+  return !memcmp(&iid1, &iid2, sizeof(InterfaceID));
 }
 
 inline bool operator!=(const InterfaceID &iid1, /* [in] */
-    const InterfaceID &iid2)                    /* [in] */
+                       const InterfaceID &iid2) /* [in] */
 {
-    return memcmp(&iid1, &iid2, sizeof(InterfaceID));
+  return memcmp(&iid1, &iid2, sizeof(InterfaceID));
 }
-}  // namespace AAFwk
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_BASE_BASE_TYPES_H
+} // namespace AAFwk
+} // namespace OHOS
+#endif // OHOS_ABILITY_BASE_BASE_TYPES_H

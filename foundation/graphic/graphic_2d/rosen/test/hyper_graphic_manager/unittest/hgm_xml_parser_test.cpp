@@ -25,12 +25,13 @@ namespace OHOS {
 namespace Rosen {
 class HgmXmlParserTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 
-    static constexpr char CONFIG[] = "/sys_prod/etc/graphic/hgm_policy_config.xml";
+  static constexpr char CONFIG[] =
+      "/sys_prod/etc/graphic/hgm_policy_config.xml";
 };
 
 void HgmXmlParserTest::SetUpTestCase() {}
@@ -44,19 +45,16 @@ void HgmXmlParserTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I7DMS1
  */
-HWTEST_F(HgmXmlParserTest, LoadConfiguration, Function | SmallTest | Level1)
-{
-    std::unique_ptr<XMLParser> parser = std::make_unique<XMLParser>();
+HWTEST_F(HgmXmlParserTest, LoadConfiguration, Function | SmallTest | Level1) {
+  std::unique_ptr<XMLParser> parser = std::make_unique<XMLParser>();
 
-    PART("CaseDescription") {
-        STEP("1. get an xml parser") {
-            STEP_ASSERT_NE(parser, nullptr);
-        }
-        STEP("2. check the result of configuration") {
-            int32_t load = parser->LoadConfiguration(CONFIG);
-            STEP_ASSERT_GE(load, 0);
-        }
+  PART("CaseDescription") {
+    STEP("1. get an xml parser") { STEP_ASSERT_NE(parser, nullptr); }
+    STEP("2. check the result of configuration") {
+      int32_t load = parser->LoadConfiguration(CONFIG);
+      STEP_ASSERT_GE(load, 0);
     }
+  }
 }
 
 /**
@@ -65,12 +63,11 @@ HWTEST_F(HgmXmlParserTest, LoadConfiguration, Function | SmallTest | Level1)
  * @tc.type: FUNC
  * @tc.require: I7DMS1
  */
-HWTEST_F(HgmXmlParserTest, Parse, Function | SmallTest | Level1)
-{
-    std::unique_ptr<XMLParser> parser = std::make_unique<XMLParser>();
-    parser->LoadConfiguration(CONFIG);
-    parser->Parse();
-    parser->GetParsedData();
+HWTEST_F(HgmXmlParserTest, Parse, Function | SmallTest | Level1) {
+  std::unique_ptr<XMLParser> parser = std::make_unique<XMLParser>();
+  parser->LoadConfiguration(CONFIG);
+  parser->Parse();
+  parser->GetParsedData();
 }
 } // namespace Rosen
 } // namespace OHOS

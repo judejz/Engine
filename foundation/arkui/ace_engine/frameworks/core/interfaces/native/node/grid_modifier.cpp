@@ -17,11 +17,11 @@
 #include <unordered_map>
 
 #include "core/components/scroll/scroll_bar_theme.h"
-#include "core/components_ng/pattern/grid/grid_model_ng.h"
 #include "core/components_ng/base/ui_node.h"
+#include "core/components_ng/pattern/grid/grid_model_ng.h"
 #include "core/components_ng/pattern/scrollable/scrollable_model_ng.h"
-#include "core/pipeline_ng/pipeline_context.h"
 #include "core/interfaces/native/node/node_adapter_impl.h"
+#include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
 const std::string DEFAULT_ROWS_TEMPLATE = "1fr";
@@ -41,466 +41,500 @@ constexpr bool DEFAULT_SUPPORT_ANIMATION = false;
 const float ERROR_FLOAT_CODE = -1.0f;
 std::string g_strValue;
 
-void SetGridColumnsTemplate(ArkUINodeHandle node, const char* columnsTemplate)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetColumnsTemplate(frameNode, std::string(columnsTemplate));
+void SetGridColumnsTemplate(ArkUINodeHandle node, const char *columnsTemplate) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetColumnsTemplate(frameNode, std::string(columnsTemplate));
 }
 
-void ResetGridColumnsTemplate(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetColumnsTemplate(frameNode, DEFAULT_COLUMNS_TEMPLATE);
+void ResetGridColumnsTemplate(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetColumnsTemplate(frameNode, DEFAULT_COLUMNS_TEMPLATE);
 }
-void SetGridRowsTemplate(ArkUINodeHandle node, const char* rowsTemplate)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetRowsTemplate(frameNode, std::string(rowsTemplate));
+void SetGridRowsTemplate(ArkUINodeHandle node, const char *rowsTemplate) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetRowsTemplate(frameNode, std::string(rowsTemplate));
 }
 
-void ResetGridRowsTemplate(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetRowsTemplate(frameNode, DEFAULT_ROWS_TEMPLATE);
+void ResetGridRowsTemplate(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetRowsTemplate(frameNode, DEFAULT_ROWS_TEMPLATE);
 }
-void SetGridColumnsGap(ArkUINodeHandle node, const struct ArkUIResourceLength* columnsGap)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(columnsGap->unit);
-    Dimension gap;
-    if (unitEnum == DimensionUnit::CALC) {
-        gap = CalcDimension(columnsGap->string, DimensionUnit::CALC);
-    } else {
-        gap = CalcDimension(columnsGap->value, unitEnum);
-    }
-    if (LessOrEqual(gap.Value(), 0.0)) {
-        gap = 0.0_px;
-    }
-    GridModelNG::SetColumnsGap(frameNode, gap);
-}
-
-void ResetGridColumnsGap(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetColumnsGap(frameNode, DEFAULT_COLUMNS_GAP);
+void SetGridColumnsGap(ArkUINodeHandle node,
+                       const struct ArkUIResourceLength *columnsGap) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(columnsGap->unit);
+  Dimension gap;
+  if (unitEnum == DimensionUnit::CALC) {
+    gap = CalcDimension(columnsGap->string, DimensionUnit::CALC);
+  } else {
+    gap = CalcDimension(columnsGap->value, unitEnum);
+  }
+  if (LessOrEqual(gap.Value(), 0.0)) {
+    gap = 0.0_px;
+  }
+  GridModelNG::SetColumnsGap(frameNode, gap);
 }
 
-void SetGridRowsGap(ArkUINodeHandle node, const struct ArkUIResourceLength* rowsGap)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(rowsGap->unit);
-    Dimension gap;
-    if (unitEnum == DimensionUnit::CALC) {
-        gap = CalcDimension(rowsGap->string, DimensionUnit::CALC);
-    } else {
-        gap = CalcDimension(rowsGap->value, unitEnum);
-    }
-    if (LessOrEqual(gap.Value(), 0.0)) {
-        gap = 0.0_px;
-    }
-    GridModelNG::SetRowsGap(frameNode, gap);
+void ResetGridColumnsGap(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetColumnsGap(frameNode, DEFAULT_COLUMNS_GAP);
 }
 
-void ResetGridRowsGap(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetRowsGap(frameNode, DEFAULT_ROWS_GAP);
+void SetGridRowsGap(ArkUINodeHandle node,
+                    const struct ArkUIResourceLength *rowsGap) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(rowsGap->unit);
+  Dimension gap;
+  if (unitEnum == DimensionUnit::CALC) {
+    gap = CalcDimension(rowsGap->string, DimensionUnit::CALC);
+  } else {
+    gap = CalcDimension(rowsGap->value, unitEnum);
+  }
+  if (LessOrEqual(gap.Value(), 0.0)) {
+    gap = 0.0_px;
+  }
+  GridModelNG::SetRowsGap(frameNode, gap);
 }
 
-void SetGridScrollBar(ArkUINodeHandle node, int32_t scrollBar)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    DisplayMode mode = static_cast<DisplayMode>(scrollBar);
-    GridModelNG::SetScrollBarMode(frameNode, mode);
+void ResetGridRowsGap(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetRowsGap(frameNode, DEFAULT_ROWS_GAP);
 }
 
-void ResetGridScrollBar(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetScrollBarMode(frameNode, DEFAULT_SCROLL_BAR);
+void SetGridScrollBar(ArkUINodeHandle node, int32_t scrollBar) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  DisplayMode mode = static_cast<DisplayMode>(scrollBar);
+  GridModelNG::SetScrollBarMode(frameNode, mode);
 }
 
-void SetGridScrollBarWidth(ArkUINodeHandle node, ArkUI_Float32 value, int32_t unit)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    Dimension scrollBarWidth = Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
-    GridModelNG::SetScrollBarWidth(frameNode, scrollBarWidth);
+void ResetGridScrollBar(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetScrollBarMode(frameNode, DEFAULT_SCROLL_BAR);
 }
 
-void ResetGridScrollBarWidth(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetScrollBarWidth(frameNode, DEFAULT_SCROLL_BAR_WIDTH);
+void SetGridScrollBarWidth(ArkUINodeHandle node, ArkUI_Float32 value,
+                           int32_t unit) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  Dimension scrollBarWidth =
+      Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
+  GridModelNG::SetScrollBarWidth(frameNode, scrollBarWidth);
 }
 
-void SetGridScrollBarColor(ArkUINodeHandle node, uint32_t scrollBarColor)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetScrollBarColor(frameNode, Color(scrollBarColor));
+void ResetGridScrollBarWidth(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetScrollBarWidth(frameNode, DEFAULT_SCROLL_BAR_WIDTH);
 }
 
-void ResetGridScrollBarColor(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto* context = frameNode->GetContext();
-    CHECK_NULL_VOID(context);
-    auto themeManager = context->GetThemeManager();
-    CHECK_NULL_VOID(themeManager);
-    auto scrollBarTheme = themeManager->GetTheme<ScrollBarTheme>();
-    GridModelNG::SetScrollBarColor(frameNode, scrollBarTheme->GetForegroundColor());
+void SetGridScrollBarColor(ArkUINodeHandle node, uint32_t scrollBarColor) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetScrollBarColor(frameNode, Color(scrollBarColor));
 }
 
-void SetGridCachedCount(ArkUINodeHandle node, int32_t cachedCount)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetCachedCount(frameNode, cachedCount);
+void ResetGridScrollBarColor(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto *context = frameNode->GetContext();
+  CHECK_NULL_VOID(context);
+  auto themeManager = context->GetThemeManager();
+  CHECK_NULL_VOID(themeManager);
+  auto scrollBarTheme = themeManager->GetTheme<ScrollBarTheme>();
+  GridModelNG::SetScrollBarColor(frameNode,
+                                 scrollBarTheme->GetForegroundColor());
 }
 
-void ResetGridCachedCount(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetCachedCount(frameNode, DEFAULT_CACHED_COUNT);
+void SetGridCachedCount(ArkUINodeHandle node, int32_t cachedCount) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetCachedCount(frameNode, cachedCount);
 }
 
-void SetGridEditMode(ArkUINodeHandle node, ArkUI_Bool editMode)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetEditable(frameNode, editMode);
+void ResetGridCachedCount(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetCachedCount(frameNode, DEFAULT_CACHED_COUNT);
 }
 
-void ResetGridEditMode(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetEditable(frameNode, DEFAULT_EDIT_MODE);
+void SetGridEditMode(ArkUINodeHandle node, ArkUI_Bool editMode) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetEditable(frameNode, editMode);
 }
 
-void SetGridMultiSelectable(ArkUINodeHandle node, ArkUI_Bool multiSelectable)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetMultiSelectable(frameNode, multiSelectable);
+void ResetGridEditMode(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetEditable(frameNode, DEFAULT_EDIT_MODE);
 }
 
-void ResetGridMultiSelectable(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetMultiSelectable(frameNode, DEFAULT_MULTI_SELECTABLE);
+void SetGridMultiSelectable(ArkUINodeHandle node, ArkUI_Bool multiSelectable) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetMultiSelectable(frameNode, multiSelectable);
 }
 
-void SetGridMaxCount(ArkUINodeHandle node, int32_t maxCount)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetMaxCount(frameNode, maxCount);
+void ResetGridMultiSelectable(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetMultiSelectable(frameNode, DEFAULT_MULTI_SELECTABLE);
 }
 
-void ResetGridMaxCount(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetMaxCount(frameNode, DEFAULT_MAX_COUNT);
+void SetGridMaxCount(ArkUINodeHandle node, int32_t maxCount) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetMaxCount(frameNode, maxCount);
 }
 
-void SetGridMinCount(ArkUINodeHandle node, int32_t minCount)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetMinCount(frameNode, minCount);
+void ResetGridMaxCount(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetMaxCount(frameNode, DEFAULT_MAX_COUNT);
 }
 
-void ResetGridMinCount(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetMinCount(frameNode, DEFAULT_MIN_COUNT);
+void SetGridMinCount(ArkUINodeHandle node, int32_t minCount) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetMinCount(frameNode, minCount);
 }
 
-void SetGridCellLength(ArkUINodeHandle node, int32_t cellLength)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetCellLength(frameNode, cellLength);
+void ResetGridMinCount(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetMinCount(frameNode, DEFAULT_MIN_COUNT);
 }
 
-void ResetGridCellLength(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetCellLength(frameNode, DEFAULT_CELL_LENGTH);
+void SetGridCellLength(ArkUINodeHandle node, int32_t cellLength) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetCellLength(frameNode, cellLength);
 }
 
-void SetGridLayoutDirection(ArkUINodeHandle node, int32_t layoutDirection)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    FlexDirection direction = static_cast<FlexDirection>(layoutDirection);
-    GridModelNG::SetLayoutDirection(frameNode, direction);
+void ResetGridCellLength(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetCellLength(frameNode, DEFAULT_CELL_LENGTH);
 }
 
-void ResetGridLayoutDirection(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetLayoutDirection(frameNode, DEFAULT_LAYOUT_DIRECTION);
+void SetGridLayoutDirection(ArkUINodeHandle node, int32_t layoutDirection) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  FlexDirection direction = static_cast<FlexDirection>(layoutDirection);
+  GridModelNG::SetLayoutDirection(frameNode, direction);
 }
 
-void SetGridSupportAnimation(ArkUINodeHandle node, ArkUI_Bool supportAnimation)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetSupportAnimation(frameNode, supportAnimation);
+void ResetGridLayoutDirection(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetLayoutDirection(frameNode, DEFAULT_LAYOUT_DIRECTION);
 }
 
-void ResetGridSupportAnimation(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetSupportAnimation(frameNode, DEFAULT_SUPPORT_ANIMATION);
+void SetGridSupportAnimation(ArkUINodeHandle node,
+                             ArkUI_Bool supportAnimation) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetSupportAnimation(frameNode, supportAnimation);
 }
 
-void SetEdgeEffect(ArkUINodeHandle node, int32_t edgeEffect, ArkUI_Bool alwaysEnabled)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetEdgeEffect(frameNode, static_cast<EdgeEffect>(edgeEffect), alwaysEnabled);
+void ResetGridSupportAnimation(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetSupportAnimation(frameNode, DEFAULT_SUPPORT_ANIMATION);
 }
 
-void ResetEdgeEffect(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    EdgeEffect edgeEffect = EdgeEffect::NONE;
-    ArkUI_Bool alwaysEnabled = false;
-    GridModelNG::SetEdgeEffect(frameNode, edgeEffect, alwaysEnabled);
+void SetEdgeEffect(ArkUINodeHandle node, int32_t edgeEffect,
+                   ArkUI_Bool alwaysEnabled) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetEdgeEffect(frameNode, static_cast<EdgeEffect>(edgeEffect),
+                             alwaysEnabled);
 }
 
-void SetNestedScroll(ArkUINodeHandle node, int32_t forward, int32_t backward)
-{
-    NestedScrollOptions opt = {
-        .forward = static_cast<NestedScrollMode>(forward),
-        .backward = static_cast<NestedScrollMode>(backward),
-    };
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetNestedScroll(frameNode, opt);
+void ResetEdgeEffect(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  EdgeEffect edgeEffect = EdgeEffect::NONE;
+  ArkUI_Bool alwaysEnabled = false;
+  GridModelNG::SetEdgeEffect(frameNode, edgeEffect, alwaysEnabled);
 }
 
-void ResetNestedScroll(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    const NestedScrollOptions nestedOpt = {
-        .forward = NestedScrollMode::SELF_ONLY,
-        .backward = NestedScrollMode::SELF_ONLY,
-    };
-    GridModelNG::SetNestedScroll(frameNode, nestedOpt);
+void SetNestedScroll(ArkUINodeHandle node, int32_t forward, int32_t backward) {
+  NestedScrollOptions opt = {
+      .forward = static_cast<NestedScrollMode>(forward),
+      .backward = static_cast<NestedScrollMode>(backward),
+  };
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetNestedScroll(frameNode, opt);
 }
 
-void SetEnableScroll(ArkUINodeHandle node, ArkUI_Bool ScrollEnabled)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetScrollEnabled(frameNode, ScrollEnabled);
+void ResetNestedScroll(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  const NestedScrollOptions nestedOpt = {
+      .forward = NestedScrollMode::SELF_ONLY,
+      .backward = NestedScrollMode::SELF_ONLY,
+  };
+  GridModelNG::SetNestedScroll(frameNode, nestedOpt);
 }
 
-void ResetEnableScroll(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ArkUI_Bool scrollEnabled = true;
-    GridModelNG::SetScrollEnabled(frameNode, scrollEnabled);
+void SetEnableScroll(ArkUINodeHandle node, ArkUI_Bool ScrollEnabled) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetScrollEnabled(frameNode, ScrollEnabled);
 }
 
-void SetFriction(ArkUINodeHandle node, ArkUI_Float32 friction)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetFriction(frameNode, friction);
+void ResetEnableScroll(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ArkUI_Bool scrollEnabled = true;
+  GridModelNG::SetScrollEnabled(frameNode, scrollEnabled);
 }
 
-void ResetFriction(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ArkUI_Float32 friction = -1.0;
-    GridModelNG::SetFriction(frameNode, friction);
+void SetFriction(ArkUINodeHandle node, ArkUI_Float32 friction) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetFriction(frameNode, friction);
 }
 
-void SetFlingSpeedLimit(ArkUINodeHandle node, ArkUI_Float32 flingSpeedLimit)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ScrollableModelNG::SetMaxFlingSpeed(frameNode, flingSpeedLimit);
+void ResetFriction(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ArkUI_Float32 friction = -1.0;
+  GridModelNG::SetFriction(frameNode, friction);
 }
 
-void ResetFlingSpeedLimit(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    ArkUI_Float32 flingSpeedLimit = -1.0;
-    ScrollableModelNG::SetMaxFlingSpeed(frameNode, flingSpeedLimit);
+void SetFlingSpeedLimit(ArkUINodeHandle node, ArkUI_Float32 flingSpeedLimit) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ScrollableModelNG::SetMaxFlingSpeed(frameNode, flingSpeedLimit);
 }
 
-void SetGridAlignItems(ArkUINodeHandle node, int32_t alignItems)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetAlignItems(frameNode, static_cast<GridItemAlignment>(alignItems));
+void ResetFlingSpeedLimit(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  ArkUI_Float32 flingSpeedLimit = -1.0;
+  ScrollableModelNG::SetMaxFlingSpeed(frameNode, flingSpeedLimit);
 }
 
-void ResetGridAlignItems(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetAlignItems(frameNode, GridItemAlignment::DEFAULT);
+void SetGridAlignItems(ArkUINodeHandle node, int32_t alignItems) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetAlignItems(frameNode,
+                             static_cast<GridItemAlignment>(alignItems));
 }
 
-ArkUI_CharPtr GetColumnsTemplate(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, nullptr);
-    g_strValue = GridModelNG::GetColumnsTemplate(frameNode);
-    return g_strValue.c_str();
+void ResetGridAlignItems(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetAlignItems(frameNode, GridItemAlignment::DEFAULT);
 }
 
-ArkUI_CharPtr GetRowsTemplate(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, nullptr);
-    g_strValue = GridModelNG::GetRowsTemplate(frameNode);
-    return g_strValue.c_str();
+ArkUI_CharPtr GetColumnsTemplate(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, nullptr);
+  g_strValue = GridModelNG::GetColumnsTemplate(frameNode);
+  return g_strValue.c_str();
 }
 
-ArkUI_Float32 GetColumnsGap(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
-    return GridModelNG::GetColumnsGap(frameNode);
+ArkUI_CharPtr GetRowsTemplate(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, nullptr);
+  g_strValue = GridModelNG::GetRowsTemplate(frameNode);
+  return g_strValue.c_str();
 }
 
-ArkUI_Float32 GetRowsGap(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
-    return GridModelNG::GetRowsGap(frameNode);
+ArkUI_Float32 GetColumnsGap(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
+  return GridModelNG::GetColumnsGap(frameNode);
 }
 
-ArkUI_Int32 SetNodeAdapter(ArkUINodeHandle node, ArkUINodeAdapterHandle handle)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, ERROR_CODE_PARAM_INVALID);
-    auto totalChildCount = frameNode->TotalChildCount();
-    if (totalChildCount > 0) {
-        return ERROR_CODE_NATIVE_IMPL_NODE_ADAPTER_CHILD_NODE_EXIST;
-    }
-    NodeAdapter::GetNodeAdapterAPI()->attachHostNode(handle, node);
-    return ERROR_CODE_NO_ERROR;
+ArkUI_Float32 GetRowsGap(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
+  return GridModelNG::GetRowsGap(frameNode);
 }
 
-void ResetNodeAdapter(ArkUINodeHandle node)
-{
-    NodeAdapter::GetNodeAdapterAPI()->detachHostNode(node);
+ArkUI_Int32 SetNodeAdapter(ArkUINodeHandle node,
+                           ArkUINodeAdapterHandle handle) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, ERROR_CODE_PARAM_INVALID);
+  auto totalChildCount = frameNode->TotalChildCount();
+  if (totalChildCount > 0) {
+    return ERROR_CODE_NATIVE_IMPL_NODE_ADAPTER_CHILD_NODE_EXIST;
+  }
+  NodeAdapter::GetNodeAdapterAPI()->attachHostNode(handle, node);
+  return ERROR_CODE_NO_ERROR;
 }
 
-ArkUINodeAdapterHandle GetNodeAdapter(ArkUINodeHandle node)
-{
-    return NodeAdapter::GetNodeAdapterAPI()->getNodeAdapter(node);
+void ResetNodeAdapter(ArkUINodeHandle node) {
+  NodeAdapter::GetNodeAdapterAPI()->detachHostNode(node);
 }
 
-void SetCachedCount(ArkUINodeHandle node, ArkUI_Int32 cachedCount)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetCachedCount(frameNode, cachedCount);
+ArkUINodeAdapterHandle GetNodeAdapter(ArkUINodeHandle node) {
+  return NodeAdapter::GetNodeAdapterAPI()->getNodeAdapter(node);
 }
 
-void ResetCachedCount(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetCachedCount(frameNode, 1);
+void SetCachedCount(ArkUINodeHandle node, ArkUI_Int32 cachedCount) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetCachedCount(frameNode, cachedCount);
 }
 
-ArkUI_Int32 GetCachedCount(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, 1);
-    return GridModelNG::GetCachedCount(frameNode);
+void ResetCachedCount(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetCachedCount(frameNode, 1);
+}
+
+ArkUI_Int32 GetCachedCount(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, 1);
+  return GridModelNG::GetCachedCount(frameNode);
 }
 
 namespace NodeModifier {
-const ArkUIGridModifier* GetGridModifier()
-{
-    static const ArkUIGridModifier modifier = { SetGridColumnsTemplate, ResetGridColumnsTemplate, SetGridRowsTemplate,
-        ResetGridRowsTemplate, SetGridColumnsGap, ResetGridColumnsGap, SetGridRowsGap, ResetGridRowsGap,
-        SetGridScrollBar, ResetGridScrollBar, SetGridScrollBarWidth, ResetGridScrollBarWidth, SetGridScrollBarColor,
-        ResetGridScrollBarColor, SetGridCachedCount, ResetGridCachedCount, SetGridEditMode, ResetGridEditMode,
-        SetGridMultiSelectable, ResetGridMultiSelectable, SetGridMaxCount, ResetGridMaxCount, SetGridMinCount,
-        ResetGridMinCount, SetGridCellLength, ResetGridCellLength, SetGridLayoutDirection, ResetGridLayoutDirection,
-        SetGridSupportAnimation, ResetGridSupportAnimation, SetEdgeEffect, ResetEdgeEffect, SetNestedScroll,
-        ResetNestedScroll, SetEnableScroll, ResetEnableScroll, SetFriction, ResetFriction, GetColumnsTemplate,
-        GetRowsTemplate, GetColumnsGap, GetRowsGap, SetNodeAdapter, ResetNodeAdapter, GetNodeAdapter, SetCachedCount,
-        ResetCachedCount, GetCachedCount, SetFlingSpeedLimit, ResetFlingSpeedLimit, SetGridAlignItems,
-        ResetGridAlignItems };
-    return &modifier;
+const ArkUIGridModifier *GetGridModifier() {
+  static const ArkUIGridModifier modifier = {SetGridColumnsTemplate,
+                                             ResetGridColumnsTemplate,
+                                             SetGridRowsTemplate,
+                                             ResetGridRowsTemplate,
+                                             SetGridColumnsGap,
+                                             ResetGridColumnsGap,
+                                             SetGridRowsGap,
+                                             ResetGridRowsGap,
+                                             SetGridScrollBar,
+                                             ResetGridScrollBar,
+                                             SetGridScrollBarWidth,
+                                             ResetGridScrollBarWidth,
+                                             SetGridScrollBarColor,
+                                             ResetGridScrollBarColor,
+                                             SetGridCachedCount,
+                                             ResetGridCachedCount,
+                                             SetGridEditMode,
+                                             ResetGridEditMode,
+                                             SetGridMultiSelectable,
+                                             ResetGridMultiSelectable,
+                                             SetGridMaxCount,
+                                             ResetGridMaxCount,
+                                             SetGridMinCount,
+                                             ResetGridMinCount,
+                                             SetGridCellLength,
+                                             ResetGridCellLength,
+                                             SetGridLayoutDirection,
+                                             ResetGridLayoutDirection,
+                                             SetGridSupportAnimation,
+                                             ResetGridSupportAnimation,
+                                             SetEdgeEffect,
+                                             ResetEdgeEffect,
+                                             SetNestedScroll,
+                                             ResetNestedScroll,
+                                             SetEnableScroll,
+                                             ResetEnableScroll,
+                                             SetFriction,
+                                             ResetFriction,
+                                             GetColumnsTemplate,
+                                             GetRowsTemplate,
+                                             GetColumnsGap,
+                                             GetRowsGap,
+                                             SetNodeAdapter,
+                                             ResetNodeAdapter,
+                                             GetNodeAdapter,
+                                             SetCachedCount,
+                                             ResetCachedCount,
+                                             GetCachedCount,
+                                             SetFlingSpeedLimit,
+                                             ResetFlingSpeedLimit,
+                                             SetGridAlignItems,
+                                             ResetGridAlignItems};
+  return &modifier;
 }
 
-const CJUIGridModifier* GetCJUIGridModifier()
-{
-    static const CJUIGridModifier modifier = {
-        SetGridColumnsTemplate, ResetGridColumnsTemplate, SetGridRowsTemplate, ResetGridRowsTemplate,
-        SetGridColumnsGap, ResetGridColumnsGap, SetGridRowsGap, ResetGridRowsGap,
-        SetGridScrollBar, ResetGridScrollBar, SetGridScrollBarWidth, ResetGridScrollBarWidth, SetGridScrollBarColor,
-        ResetGridScrollBarColor, SetGridCachedCount, ResetGridCachedCount, SetGridEditMode, ResetGridEditMode,
-        SetGridMultiSelectable, ResetGridMultiSelectable, SetGridMaxCount, ResetGridMaxCount, SetGridMinCount,
-        ResetGridMinCount, SetGridCellLength, ResetGridCellLength, SetGridLayoutDirection, ResetGridLayoutDirection,
-        SetGridSupportAnimation, ResetGridSupportAnimation, SetEdgeEffect, ResetEdgeEffect, SetNestedScroll,
-        ResetNestedScroll, SetEnableScroll, ResetEnableScroll, SetFriction, ResetFriction, GetColumnsTemplate,
-        GetRowsTemplate, GetColumnsGap, GetRowsGap, SetNodeAdapter, ResetNodeAdapter, GetNodeAdapter, SetCachedCount,
-        ResetCachedCount, GetCachedCount, SetFlingSpeedLimit, ResetFlingSpeedLimit };
-    return &modifier;
+const CJUIGridModifier *GetCJUIGridModifier() {
+  static const CJUIGridModifier modifier = {SetGridColumnsTemplate,
+                                            ResetGridColumnsTemplate,
+                                            SetGridRowsTemplate,
+                                            ResetGridRowsTemplate,
+                                            SetGridColumnsGap,
+                                            ResetGridColumnsGap,
+                                            SetGridRowsGap,
+                                            ResetGridRowsGap,
+                                            SetGridScrollBar,
+                                            ResetGridScrollBar,
+                                            SetGridScrollBarWidth,
+                                            ResetGridScrollBarWidth,
+                                            SetGridScrollBarColor,
+                                            ResetGridScrollBarColor,
+                                            SetGridCachedCount,
+                                            ResetGridCachedCount,
+                                            SetGridEditMode,
+                                            ResetGridEditMode,
+                                            SetGridMultiSelectable,
+                                            ResetGridMultiSelectable,
+                                            SetGridMaxCount,
+                                            ResetGridMaxCount,
+                                            SetGridMinCount,
+                                            ResetGridMinCount,
+                                            SetGridCellLength,
+                                            ResetGridCellLength,
+                                            SetGridLayoutDirection,
+                                            ResetGridLayoutDirection,
+                                            SetGridSupportAnimation,
+                                            ResetGridSupportAnimation,
+                                            SetEdgeEffect,
+                                            ResetEdgeEffect,
+                                            SetNestedScroll,
+                                            ResetNestedScroll,
+                                            SetEnableScroll,
+                                            ResetEnableScroll,
+                                            SetFriction,
+                                            ResetFriction,
+                                            GetColumnsTemplate,
+                                            GetRowsTemplate,
+                                            GetColumnsGap,
+                                            GetRowsGap,
+                                            SetNodeAdapter,
+                                            ResetNodeAdapter,
+                                            GetNodeAdapter,
+                                            SetCachedCount,
+                                            ResetCachedCount,
+                                            GetCachedCount,
+                                            SetFlingSpeedLimit,
+                                            ResetFlingSpeedLimit};
+  return &modifier;
 }
 
-void SetOnGridScrollIndex(ArkUINodeHandle node, void* extraParam)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto onEvent = [node, extraParam](int32_t first, int32_t last) {
-        ArkUINodeEvent event;
-        event.kind = COMPONENT_ASYNC_EVENT;
-        event.extraParam = reinterpret_cast<intptr_t>(extraParam);
-        event.componentAsyncEvent.subKind = ON_GRID_SCROLL_TO_INDEX;
-        event.componentAsyncEvent.data[0].i32 = first;
-        event.componentAsyncEvent.data[1].i32 = last;
-        SendArkUIAsyncEvent(&event);
-    };
-    GridModelNG::SetOnScrollIndex(frameNode, std::move(onEvent));
+void SetOnGridScrollIndex(ArkUINodeHandle node, void *extraParam) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto onEvent = [node, extraParam](int32_t first, int32_t last) {
+    ArkUINodeEvent event;
+    event.kind = COMPONENT_ASYNC_EVENT;
+    event.extraParam = reinterpret_cast<intptr_t>(extraParam);
+    event.componentAsyncEvent.subKind = ON_GRID_SCROLL_TO_INDEX;
+    event.componentAsyncEvent.data[0].i32 = first;
+    event.componentAsyncEvent.data[1].i32 = last;
+    SendArkUIAsyncEvent(&event);
+  };
+  GridModelNG::SetOnScrollIndex(frameNode, std::move(onEvent));
 }
 
-void ResetOnGridScrollIndex(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    GridModelNG::SetOnScrollIndex(frameNode, nullptr);
+void ResetOnGridScrollIndex(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  GridModelNG::SetOnScrollIndex(frameNode, nullptr);
 }
 } // namespace NodeModifier
 } // namespace OHOS::Ace::NG

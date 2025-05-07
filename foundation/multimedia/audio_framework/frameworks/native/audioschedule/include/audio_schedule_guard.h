@@ -16,32 +16,34 @@
 #ifndef AUDIO_SCHEDULE_GUARD_H
 #define AUDIO_SCHEDULE_GUARD_H
 
+#include "audio_schedule.h"
 #include <inttypes.h>
 #include <string>
-#include "audio_schedule.h"
 
 namespace OHOS {
 namespace AudioStandard {
 class AudioScheduleGuard {
 public:
-    AudioScheduleGuard(uint32_t pid, uint32_t tid, const std::string &bundleName = "audio_server");
+  AudioScheduleGuard(uint32_t pid, uint32_t tid,
+                     const std::string &bundleName = "audio_server");
 
-    AudioScheduleGuard(const AudioScheduleGuard&) = delete;
+  AudioScheduleGuard(const AudioScheduleGuard &) = delete;
 
-    AudioScheduleGuard operator=(const AudioScheduleGuard&) = delete;
+  AudioScheduleGuard operator=(const AudioScheduleGuard &) = delete;
 
-    AudioScheduleGuard(AudioScheduleGuard&& audioScheduleGuard);
+  AudioScheduleGuard(AudioScheduleGuard &&audioScheduleGuard);
 
-    bool operator==(const AudioScheduleGuard&) const = default;
+  bool operator==(const AudioScheduleGuard &) const = default;
 
-    AudioScheduleGuard& operator=(AudioScheduleGuard&& audioScheduleGuard);
+  AudioScheduleGuard &operator=(AudioScheduleGuard &&audioScheduleGuard);
 
-    ~AudioScheduleGuard();
+  ~AudioScheduleGuard();
+
 private:
-    uint32_t pid_;
-    uint32_t tid_;
-    std::string bundleName_;
-    bool isReported_ = false;
+  uint32_t pid_;
+  uint32_t tid_;
+  std::string bundleName_;
+  bool isReported_ = false;
 };
 } // namespace AudioStandard
 } // namespace OHOS

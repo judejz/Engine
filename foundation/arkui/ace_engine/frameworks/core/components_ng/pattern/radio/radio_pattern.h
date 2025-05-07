@@ -29,225 +29,195 @@
 
 namespace OHOS::Ace::NG {
 class RadioPattern : public Pattern {
-    DECLARE_ACE_TYPE(RadioPattern, Pattern);
+  DECLARE_ACE_TYPE(RadioPattern, Pattern);
 
 public:
-    RadioPattern() = default;
-    ~RadioPattern() override = default;
+  RadioPattern() = default;
+  ~RadioPattern() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return true;
+  bool IsAtomicNode() const override { return true; }
+
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<RadioPaintProperty>();
+  }
+
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<RadioLayoutAlgorithm>();
+  }
+
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    if (!GetHost() || !GetHost()->IsActive()) {
+      return nullptr;
     }
-
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<RadioPaintProperty>();
+    if (!radioModifier_) {
+      radioModifier_ = AceType::MakeRefPtr<RadioModifier>();
     }
+    radioModifier_->SetUseContentModifier(UseContentModifier());
+    auto paintMethod = MakeRefPtr<RadioPaintMethod>(radioModifier_);
+    paintMethod->SetTotalScale(totalScale_);
+    paintMethod->SetPointScale(pointScale_);
+    paintMethod->SetRingPointScale(ringPointScale_);
+    paintMethod->SetUIStatus(uiStatus_);
+    paintMethod->SetEnabled(enabled_);
+    paintMethod->SetIsOnAnimationFlag(isOnAnimationFlag_);
+    paintMethod->SetTouchHoverAnimationType(touchHoverType_);
+    paintMethod->SetIsFirstCreated(isFirstCreated_);
+    paintMethod->SetShowHoverEffect(showHoverEffect_);
+    isFirstCreated_ = false;
+    return paintMethod;
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<RadioLayoutAlgorithm>();
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig & /*config*/) override;
+
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<RadioEventHub>();
+  }
+
+  RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override {
+    return MakeRefPtr<RadioAccessibilityProperty>();
+  }
+
+  const std::optional<std::string> &GetPreValue() { return preValue_; }
+
+  const std::optional<std::string> &GetPreGroup() { return preGroup_; }
+
+  int32_t GetPrePageId() const { return prePageId_; }
+
+  void SetPreValue(const std::string &value) { preValue_ = value; }
+
+  void SetPreGroup(const std::string &group) { preGroup_ = group; }
+
+  void SetPrePageId(int32_t pageId) { prePageId_ = pageId; }
+
+  void SetIsUserSetResponseRegion(bool isUserSetResponseRegion) {
+    isUserSetResponseRegion_ = isUserSetResponseRegion;
+  }
+
+  void SetShowHoverEffect(bool showHoverEffect) {
+    showHoverEffect_ = showHoverEffect;
+  }
+
+  void SetBuilder(const std::function<void()> &&builder) {
+    builder_ = std::move(builder);
+  }
+
+  FocusPattern GetFocusPattern() const override;
+
+  void UpdateUncheckStatus(const RefPtr<FrameNode> &frameNode);
+
+  void MarkIsSelected(bool isSelected);
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    Pattern::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
-
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        if (!GetHost() || !GetHost()->IsActive()) {
-            return nullptr;
-        }
-        if (!radioModifier_) {
-            radioModifier_ = AceType::MakeRefPtr<RadioModifier>();
-        }
-        radioModifier_->SetUseContentModifier(UseContentModifier());
-        auto paintMethod = MakeRefPtr<RadioPaintMethod>(radioModifier_);
-        paintMethod->SetTotalScale(totalScale_);
-        paintMethod->SetPointScale(pointScale_);
-        paintMethod->SetRingPointScale(ringPointScale_);
-        paintMethod->SetUIStatus(uiStatus_);
-        paintMethod->SetEnabled(enabled_);
-        paintMethod->SetIsOnAnimationFlag(isOnAnimationFlag_);
-        paintMethod->SetTouchHoverAnimationType(touchHoverType_);
-        paintMethod->SetIsFirstCreated(isFirstCreated_);
-        paintMethod->SetShowHoverEffect(showHoverEffect_);
-        isFirstCreated_ = false;
-        return paintMethod;
+    auto host = GetHost();
+    CHECK_NULL_VOID(host);
+    auto radioEventHub = host->GetEventHub<NG::RadioEventHub>();
+    auto value = radioEventHub ? radioEventHub->GetValue() : "";
+    auto group = radioEventHub ? radioEventHub->GetGroup() : "";
+    json->PutExtAttr("value", value.c_str(), filter);
+    json->PutExtAttr("group", group.c_str(), filter);
+  }
+  std::string ProvideRestoreInfo() override;
+  void OnRestoreInfo(const std::string &restoreInfo) override;
+  void SetBuilderFunc(RadioMakeCallback &&makeFunc) {
+    if (makeFunc == nullptr) {
+      makeFunc_ = std::nullopt;
+      customNode_ = nullptr;
+      OnModifyDone();
+      return;
     }
+    makeFunc_ = std::move(makeFunc);
+  }
 
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& /*config*/) override;
+  bool UseContentModifier() { return customNode_ != nullptr; }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<RadioEventHub>();
-    }
-
-    RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
-    {
-        return MakeRefPtr<RadioAccessibilityProperty>();
-    }
-
-    const std::optional<std::string>& GetPreValue()
-    {
-        return preValue_;
-    }
-
-    const std::optional<std::string>& GetPreGroup()
-    {
-        return preGroup_;
-    }
-
-    int32_t GetPrePageId() const
-    {
-        return prePageId_;
-    }
-
-    void SetPreValue(const std::string& value)
-    {
-        preValue_ = value;
-    }
-
-    void SetPreGroup(const std::string& group)
-    {
-        preGroup_ = group;
-    }
-
-    void SetPrePageId(int32_t pageId)
-    {
-        prePageId_ = pageId;
-    }
-
-    void SetIsUserSetResponseRegion(bool isUserSetResponseRegion)
-    {
-        isUserSetResponseRegion_ = isUserSetResponseRegion;
-    }
-
-    void SetShowHoverEffect(bool showHoverEffect)
-    {
-        showHoverEffect_ = showHoverEffect;
-    }
-
-    void SetBuilder(const std::function<void()>&& builder)
-    {
-        builder_ = std::move(builder);
-    }
-
-    FocusPattern GetFocusPattern() const override;
-
-    void UpdateUncheckStatus(const RefPtr<FrameNode>& frameNode);
-
-    void MarkIsSelected(bool isSelected);
-
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        Pattern::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        auto host = GetHost();
-        CHECK_NULL_VOID(host);
-        auto radioEventHub = host->GetEventHub<NG::RadioEventHub>();
-        auto value = radioEventHub ? radioEventHub->GetValue() : "";
-        auto group = radioEventHub ? radioEventHub->GetGroup() : "";
-        json->PutExtAttr("value", value.c_str(), filter);
-        json->PutExtAttr("group", group.c_str(), filter);
-    }
-    std::string ProvideRestoreInfo() override;
-    void OnRestoreInfo(const std::string& restoreInfo) override;
-    void SetBuilderFunc(RadioMakeCallback&& makeFunc)
-    {
-        if (makeFunc == nullptr) {
-            makeFunc_ = std::nullopt;
-            customNode_ = nullptr;
-            OnModifyDone();
-            return;
-        }
-        makeFunc_ = std::move(makeFunc);
-    }
-
-    bool UseContentModifier()
-    {
-        return customNode_ != nullptr;
-    }
-
-    void SetRadioChecked(bool check);
-    RefPtr<GroupManager> GetGroupManager();
+  void SetRadioChecked(bool check);
+  RefPtr<GroupManager> GetGroupManager();
 
 private:
-    void OnAttachToFrameNode() override;
-    void OnDetachFromFrameNode(FrameNode* frameNode) override;
-    void OnModifyDone() override;
-    void OnAfterModifyDone() override;
-    void InitClickEvent();
-    void InitTouchEvent();
-    void InitMouseEvent();
-    void OnClick();
-    CalcSize GetChildContentSize();
-    void InitializeParam(
-        Dimension& defaultWidth, Dimension& defaultHeight, Dimension& horizontalPadding, Dimension& verticalPadding);
-    void LoadBuilder();
-    void SetBuilderState();
-    void UpdateIndicatorType();
-    void UpdateState();
-    void UpdateGroupCheckStatus(
-        const RefPtr<FrameNode>& frameNode, const RefPtr<GroupManager>& groupManager, bool check);
-    void OnTouchDown();
-    void OnTouchUp();
-    void CheckPageNode();
-    void HandleEnabled();
-    void HandleMouseEvent(bool isHover);
-    void UpdateUIStatus(bool check);
-    // Init key event
-    void InitOnKeyEvent(const RefPtr<FocusHub>& focusHub);
-    void GetInnerFocusPaintRect(RoundRect& paintRect);
-    void AddHotZoneRect();
-    void RemoveLastHotZoneRect() const;
-    void SetAccessibilityAction();
-    void UpdateSelectStatus(bool isSelected);
-    void FireBuilder();
+  void OnAttachToFrameNode() override;
+  void OnDetachFromFrameNode(FrameNode *frameNode) override;
+  void OnModifyDone() override;
+  void OnAfterModifyDone() override;
+  void InitClickEvent();
+  void InitTouchEvent();
+  void InitMouseEvent();
+  void OnClick();
+  CalcSize GetChildContentSize();
+  void InitializeParam(Dimension &defaultWidth, Dimension &defaultHeight,
+                       Dimension &horizontalPadding,
+                       Dimension &verticalPadding);
+  void LoadBuilder();
+  void SetBuilderState();
+  void UpdateIndicatorType();
+  void UpdateState();
+  void UpdateGroupCheckStatus(const RefPtr<FrameNode> &frameNode,
+                              const RefPtr<GroupManager> &groupManager,
+                              bool check);
+  void OnTouchDown();
+  void OnTouchUp();
+  void CheckPageNode();
+  void HandleEnabled();
+  void HandleMouseEvent(bool isHover);
+  void UpdateUIStatus(bool check);
+  // Init key event
+  void InitOnKeyEvent(const RefPtr<FocusHub> &focusHub);
+  void GetInnerFocusPaintRect(RoundRect &paintRect);
+  void AddHotZoneRect();
+  void RemoveLastHotZoneRect() const;
+  void SetAccessibilityAction();
+  void UpdateSelectStatus(bool isSelected);
+  void FireBuilder();
 
-    void ImageNodeCreate();
-    void startEnterAnimation();
-    void startExitAnimation();
-    ImageSourceInfo GetImageSourceInfoFromTheme(int32_t RadioIndicator);
-    void UpdateInternalResource(ImageSourceInfo& sourceInfo);
-    void SetPrePageIdToLastPageId();
-    RefPtr<FrameNode> BuildContentModifierNode();
-    RefPtr<ClickEvent> clickListener_;
-    RefPtr<TouchEventImpl> touchListener_;
-    RefPtr<InputEvent> mouseEvent_;
-    RefPtr<FrameNode> customNode_;
-    WeakPtr<GroupManager> groupManager_;
+  void ImageNodeCreate();
+  void startEnterAnimation();
+  void startExitAnimation();
+  ImageSourceInfo GetImageSourceInfoFromTheme(int32_t RadioIndicator);
+  void UpdateInternalResource(ImageSourceInfo &sourceInfo);
+  void SetPrePageIdToLastPageId();
+  RefPtr<FrameNode> BuildContentModifierNode();
+  RefPtr<ClickEvent> clickListener_;
+  RefPtr<TouchEventImpl> touchListener_;
+  RefPtr<InputEvent> mouseEvent_;
+  RefPtr<FrameNode> customNode_;
+  WeakPtr<GroupManager> groupManager_;
 
-    std::function<void()> builder_;
-    bool isFirstCreated_ = true;
-    bool preCheck_ = false;
-    std::optional<std::string> preValue_;
-    std::optional<std::string> preGroup_;
-    int32_t prePageId_ = 0;
-    bool isTouch_ = false;
-    bool isHover_ = false;
-    float totalScale_ = 1.0f;
-    float pointScale_ = 0.5f;
-    float ringPointScale_ = 0.0f;
-    UIStatus uiStatus_ = UIStatus::UNSELECTED;
-    Dimension hotZoneHorizontalPadding_;
-    Dimension hotZoneVerticalPadding_;
-    OffsetF offset_;
-    SizeF size_;
-    OffsetF hotZoneOffset_;
-    SizeF hotZoneSize_;
-    bool isGroupChanged_ = false;
-    TouchHoverAnimationType touchHoverType_ = TouchHoverAnimationType::NONE;
-    bool isOnAnimationFlag_ = false;
-    bool preTypeIsBuilder_ = false;
-    RefPtr<FrameNode> builderChildNode_;
-    bool isUserSetResponseRegion_ = false;
-    bool showHoverEffect_ = true;
-    bool enabled_ = true;
-    std::optional<RadioMakeCallback> makeFunc_;
+  std::function<void()> builder_;
+  bool isFirstCreated_ = true;
+  bool preCheck_ = false;
+  std::optional<std::string> preValue_;
+  std::optional<std::string> preGroup_;
+  int32_t prePageId_ = 0;
+  bool isTouch_ = false;
+  bool isHover_ = false;
+  float totalScale_ = 1.0f;
+  float pointScale_ = 0.5f;
+  float ringPointScale_ = 0.0f;
+  UIStatus uiStatus_ = UIStatus::UNSELECTED;
+  Dimension hotZoneHorizontalPadding_;
+  Dimension hotZoneVerticalPadding_;
+  OffsetF offset_;
+  SizeF size_;
+  OffsetF hotZoneOffset_;
+  SizeF hotZoneSize_;
+  bool isGroupChanged_ = false;
+  TouchHoverAnimationType touchHoverType_ = TouchHoverAnimationType::NONE;
+  bool isOnAnimationFlag_ = false;
+  bool preTypeIsBuilder_ = false;
+  RefPtr<FrameNode> builderChildNode_;
+  bool isUserSetResponseRegion_ = false;
+  bool showHoverEffect_ = true;
+  bool enabled_ = true;
+  std::optional<RadioMakeCallback> makeFunc_;
 
-    RefPtr<RadioModifier> radioModifier_;
-    ACE_DISALLOW_COPY_AND_MOVE(RadioPattern);
+  RefPtr<RadioModifier> radioModifier_;
+  ACE_DISALLOW_COPY_AND_MOVE(RadioPattern);
 };
 } // namespace OHOS::Ace::NG
 

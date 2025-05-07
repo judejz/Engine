@@ -23,13 +23,14 @@ namespace OHOS::Ace::Platform {
 
 class ClipboardProxyImpl final : public ClipboardInterface {
 public:
-    ClipboardProxyImpl() = default;
-    ~ClipboardProxyImpl() = default;
+  ClipboardProxyImpl() = default;
+  ~ClipboardProxyImpl() = default;
 
-    RefPtr<Clipboard> GetClipboard(const RefPtr<TaskExecutor>& taskEexcutor) const override;
+  RefPtr<Clipboard>
+  GetClipboard(const RefPtr<TaskExecutor> &taskEexcutor) const override;
+
 private:
-
-    ACE_DISALLOW_COPY_AND_MOVE(ClipboardProxyImpl);
+  ACE_DISALLOW_COPY_AND_MOVE(ClipboardProxyImpl);
 };
 
 } // namespace OHOS::Ace::Platform

@@ -26,16 +26,16 @@ constexpr const char *TEST_DATA = "TEST_DATA";
 
 class NetsysEventMessageTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
-    static inline std::shared_ptr<NetsysEventMessage> instance_ = std::make_shared<NetsysEventMessage>();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
+  static inline std::shared_ptr<NetsysEventMessage> instance_ =
+      std::make_shared<NetsysEventMessage>();
 };
 
-void NetsysEventMessageTest::SetUpTestCase()
-{
-    instance_->PushMessage(NetsysEventMessage::Type::ADDRESS, TEST_DATA);
+void NetsysEventMessageTest::SetUpTestCase() {
+  instance_->PushMessage(NetsysEventMessage::Type::ADDRESS, TEST_DATA);
 }
 
 void NetsysEventMessageTest::TearDownTestCase() {}
@@ -44,18 +44,16 @@ void NetsysEventMessageTest::SetUp() {}
 
 void NetsysEventMessageTest::TearDown() {}
 
-HWTEST_F(NetsysEventMessageTest, GetMessageTest001, TestSize.Level1)
-{
-    std::string result = instance_->GetMessage(NetsysEventMessage::Type::ADDRESS);
-    ASSERT_EQ(result, std::string(TEST_DATA));
+HWTEST_F(NetsysEventMessageTest, GetMessageTest001, TestSize.Level1) {
+  std::string result = instance_->GetMessage(NetsysEventMessage::Type::ADDRESS);
+  ASSERT_EQ(result, std::string(TEST_DATA));
 }
 
-HWTEST_F(NetsysEventMessageTest, GetMessageTest002, TestSize.Level1)
-{
-    instance_->DumpMessage();
+HWTEST_F(NetsysEventMessageTest, GetMessageTest002, TestSize.Level1) {
+  instance_->DumpMessage();
 
-    std::string result = instance_->GetMessage(NetsysEventMessage::Type::GATEWAY);
-    ASSERT_TRUE(result.empty());
+  std::string result = instance_->GetMessage(NetsysEventMessage::Type::GATEWAY);
+  ASSERT_TRUE(result.empty());
 }
 } // namespace nmd
 } // namespace OHOS

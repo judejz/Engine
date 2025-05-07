@@ -31,166 +31,110 @@ using MarqueeStartFunc = std::function<void()>;
 using MarqueeStopFunc = std::function<void()>;
 
 class ACE_EXPORT MarqueeController : public virtual AceType {
-    DECLARE_ACE_TYPE(MarqueeController, AceType);
+  DECLARE_ACE_TYPE(MarqueeController, AceType);
 
 public:
-    void Start() const
-    {
-        if (startFunc_) {
-            startFunc_();
-        }
+  void Start() const {
+    if (startFunc_) {
+      startFunc_();
     }
+  }
 
-    void Stop() const
-    {
-        if (stopFunc_) {
-            stopFunc_();
-        }
+  void Stop() const {
+    if (stopFunc_) {
+      stopFunc_();
     }
+  }
 
-    void SetFunction(const MarqueeStartFunc& startFunc, const MarqueeStopFunc& stopFunc)
-    {
-        startFunc_ = startFunc;
-        stopFunc_ = stopFunc;
-    }
+  void SetFunction(const MarqueeStartFunc &startFunc,
+                   const MarqueeStopFunc &stopFunc) {
+    startFunc_ = startFunc;
+    stopFunc_ = stopFunc;
+  }
 
 private:
-    MarqueeStartFunc startFunc_;
-    MarqueeStopFunc stopFunc_;
+  MarqueeStartFunc startFunc_;
+  MarqueeStopFunc stopFunc_;
 };
 
 class ACE_EXPORT MarqueeComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(MarqueeComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(MarqueeComponent, SoleChildComponent);
 
 public:
-    MarqueeComponent() : SoleChildComponent()
-    {
-        textChild_ = AceType::MakeRefPtr<TextComponent>("");
-        SetChild(textChild_);
-        controller_ = AceType::MakeRefPtr<MarqueeController>();
-    }
+  MarqueeComponent() : SoleChildComponent() {
+    textChild_ = AceType::MakeRefPtr<TextComponent>("");
+    SetChild(textChild_);
+    controller_ = AceType::MakeRefPtr<MarqueeController>();
+  }
 
-    ~MarqueeComponent() override = default;
-    RefPtr<Element> CreateElement() override
-    {
-        return AceType::MakeRefPtr<MarqueeElement>();
-    }
+  ~MarqueeComponent() override = default;
+  RefPtr<Element> CreateElement() override {
+    return AceType::MakeRefPtr<MarqueeElement>();
+  }
 
-    RefPtr<RenderNode> CreateRenderNode() override
-    {
-        return RenderMarquee::Create();
-    }
+  RefPtr<RenderNode> CreateRenderNode() override {
+    return RenderMarquee::Create();
+  }
 
-    const std::string& GetValue() const
-    {
-        return textChild_->GetData();
-    }
+  const std::string &GetValue() const { return textChild_->GetData(); }
 
-    void SetValue(const std::string& value)
-    {
-        textChild_->SetData(value);
-    }
+  void SetValue(const std::string &value) { textChild_->SetData(value); }
 
-    const TextStyle& GetTextStyle() const
-    {
-        return textChild_->GetTextStyle();
-    }
+  const TextStyle &GetTextStyle() const { return textChild_->GetTextStyle(); }
 
-    void SetTextStyle(const TextStyle& textStyle)
-    {
-        textChild_->SetTextStyle(textStyle);
-        textChild_->SetFocusColor(textStyle.GetTextColor());
-    }
+  void SetTextStyle(const TextStyle &textStyle) {
+    textChild_->SetTextStyle(textStyle);
+    textChild_->SetFocusColor(textStyle.GetTextColor());
+  }
 
-    double GetScrollAmount() const
-    {
-        return scrollAmount_;
-    }
+  double GetScrollAmount() const { return scrollAmount_; }
 
-    void SetScrollAmount(double scrollAmount)
-    {
-        scrollAmount_ = scrollAmount;
-    }
+  void SetScrollAmount(double scrollAmount) { scrollAmount_ = scrollAmount; }
 
-    int32_t GetLoop() const
-    {
-        return loop_;
-    }
+  int32_t GetLoop() const { return loop_; }
 
-    void SetLoop(int32_t loop)
-    {
-        loop_ = loop;
-    }
+  void SetLoop(int32_t loop) { loop_ = loop; }
 
-    MarqueeDirection GetDirection() const
-    {
-        return direction_;
-    }
+  MarqueeDirection GetDirection() const { return direction_; }
 
-    void SetDirection(MarqueeDirection direction)
-    {
-        direction_ = direction;
-    }
+  void SetDirection(MarqueeDirection direction) { direction_ = direction; }
 
-    void SetBounceEventId(const EventMarker& eventId)
-    {
-        bounceEventId_ = eventId;
-    }
+  void SetBounceEventId(const EventMarker &eventId) {
+    bounceEventId_ = eventId;
+  }
 
-    const EventMarker& GetBounceEventId() const
-    {
-        return bounceEventId_;
-    }
+  const EventMarker &GetBounceEventId() const { return bounceEventId_; }
 
-    void SetFinishEventId(const EventMarker& eventId)
-    {
-        finishEventId_ = eventId;
-    }
+  void SetFinishEventId(const EventMarker &eventId) {
+    finishEventId_ = eventId;
+  }
 
-    const EventMarker& GetFinishEventId() const
-    {
-        return finishEventId_;
-    }
+  const EventMarker &GetFinishEventId() const { return finishEventId_; }
 
-    void SetStartEventId(const EventMarker& eventId)
-    {
-        startEventId_ = eventId;
-    }
+  void SetStartEventId(const EventMarker &eventId) { startEventId_ = eventId; }
 
-    const EventMarker& GetStartEventId() const
-    {
-        return startEventId_;
-    }
+  const EventMarker &GetStartEventId() const { return startEventId_; }
 
-    RefPtr<MarqueeController> GetController() const
-    {
-        return controller_;
-    }
+  RefPtr<MarqueeController> GetController() const { return controller_; }
 
-    void SetPlayerStatus(bool playerStatus)
-    {
-        playerStatus_ = playerStatus;
-    }
+  void SetPlayerStatus(bool playerStatus) { playerStatus_ = playerStatus; }
 
-    bool GetPlayerStatus() const
-    {
-        return playerStatus_;
-    }
+  bool GetPlayerStatus() const { return playerStatus_; }
 
-    ACE_DEFINE_COMPONENT_EVENT(OnStart, void());
-    ACE_DEFINE_COMPONENT_EVENT(OnBounce, void());
-    ACE_DEFINE_COMPONENT_EVENT(OnFinish, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnStart, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnBounce, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnFinish, void());
 
 private:
-    RefPtr<TextComponent> textChild_;
-    double scrollAmount_ = DEFAULT_MARQUEE_SCROLL_AMOUNT;
-    int32_t loop_ = DEFAULT_MARQUEE_LOOP;
-    bool playerStatus_ = false;
-    MarqueeDirection direction_ { MarqueeDirection::LEFT };
-    EventMarker bounceEventId_;
-    EventMarker finishEventId_;
-    EventMarker startEventId_;
-    RefPtr<MarqueeController> controller_;
+  RefPtr<TextComponent> textChild_;
+  double scrollAmount_ = DEFAULT_MARQUEE_SCROLL_AMOUNT;
+  int32_t loop_ = DEFAULT_MARQUEE_LOOP;
+  bool playerStatus_ = false;
+  MarqueeDirection direction_{MarqueeDirection::LEFT};
+  EventMarker bounceEventId_;
+  EventMarker finishEventId_;
+  EventMarker startEventId_;
+  RefPtr<MarqueeController> controller_;
 };
 
 } // namespace OHOS::Ace

@@ -17,30 +17,32 @@
 
 namespace OHOS {
 namespace AppExecFwk {
-std::shared_ptr<AbilityDelegator> AbilityDelegatorRegistry::abilityDelegator_ {};
-std::shared_ptr<AbilityDelegatorArgs> AbilityDelegatorRegistry::abilityDelegatorArgs_ {};
+std::shared_ptr<AbilityDelegator> AbilityDelegatorRegistry::abilityDelegator_{};
+std::shared_ptr<AbilityDelegatorArgs>
+    AbilityDelegatorRegistry::abilityDelegatorArgs_{};
 
-std::shared_ptr<AbilityDelegator> AbilityDelegatorRegistry::GetAbilityDelegator()
-{
-    return abilityDelegator_;
+std::shared_ptr<AbilityDelegator>
+AbilityDelegatorRegistry::GetAbilityDelegator() {
+  return abilityDelegator_;
 }
 
-// std::shared_ptr<CJAbilityDelegatorImpl> AbilityDelegatorRegistry::GetCJAbilityDelegator()
+// std::shared_ptr<CJAbilityDelegatorImpl>
+// AbilityDelegatorRegistry::GetCJAbilityDelegator()
 // {
-//     auto p = reinterpret_cast<CJAbilityDelegatorImpl*>(abilityDelegator_.get());
+//     auto p =
+//     reinterpret_cast<CJAbilityDelegatorImpl*>(abilityDelegator_.get());
 //     return std::shared_ptr<CJAbilityDelegatorImpl>(abilityDelegator_, p);
 // }
 
-std::shared_ptr<AbilityDelegatorArgs> AbilityDelegatorRegistry::GetArguments()
-{
-    return abilityDelegatorArgs_;
+std::shared_ptr<AbilityDelegatorArgs> AbilityDelegatorRegistry::GetArguments() {
+  return abilityDelegatorArgs_;
 }
 
 void AbilityDelegatorRegistry::RegisterInstance(
-    const std::shared_ptr<AbilityDelegator> &delegator, const std::shared_ptr<AbilityDelegatorArgs> &args)
-{
-    abilityDelegator_ = delegator;
-    abilityDelegatorArgs_ = args;
+    const std::shared_ptr<AbilityDelegator> &delegator,
+    const std::shared_ptr<AbilityDelegatorArgs> &args) {
+  abilityDelegator_ = delegator;
+  abilityDelegatorArgs_ = args;
 }
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS

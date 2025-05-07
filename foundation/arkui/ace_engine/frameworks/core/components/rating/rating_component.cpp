@@ -19,50 +19,45 @@
 
 namespace OHOS::Ace {
 
-void RatingComponent::SetResIdFromTheme(const RefPtr<RatingTheme>& theme)
-{
-    if (!theme) {
-        return;
-    }
-    foregroundResourceId_ = theme->GetForegroundResourceId();
-    secondaryResourceId_ = theme->GetSecondaryResourceId();
-    backgroundResourceId_ = theme->GetBackgroundResourceId();
+void RatingComponent::SetResIdFromTheme(const RefPtr<RatingTheme> &theme) {
+  if (!theme) {
+    return;
+  }
+  foregroundResourceId_ = theme->GetForegroundResourceId();
+  secondaryResourceId_ = theme->GetSecondaryResourceId();
+  backgroundResourceId_ = theme->GetBackgroundResourceId();
 }
 
-void RatingComponent::SetMiniResIdFromTheme(const RefPtr<RatingTheme>& theme)
-{
-    if (!theme) {
-        return;
-    }
-    foregroundResourceId_ = theme->GetForegroundMiniResourceId();
-    secondaryResourceId_ = theme->GetSecondaryMiniResourceId();
-    backgroundResourceId_ = theme->GetBackgroundMiniResourceId();
+void RatingComponent::SetMiniResIdFromTheme(const RefPtr<RatingTheme> &theme) {
+  if (!theme) {
+    return;
+  }
+  foregroundResourceId_ = theme->GetForegroundMiniResourceId();
+  secondaryResourceId_ = theme->GetSecondaryMiniResourceId();
+  backgroundResourceId_ = theme->GetBackgroundMiniResourceId();
 }
 
-RefPtr<RenderNode> RatingComponent::CreateRenderNode()
-{
-    return RenderRating::Create();
+RefPtr<RenderNode> RatingComponent::CreateRenderNode() {
+  return RenderRating::Create();
 }
 
-RefPtr<Element> RatingComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<RatingElement>();
+RefPtr<Element> RatingComponent::CreateElement() {
+  return AceType::MakeRefPtr<RatingElement>();
 }
 
-void RatingComponent::SetThemeStyle(const RefPtr<RatingTheme>& theme)
-{
-    if (!theme) {
-        return;
-    }
-    SetStarNum(theme->GetStarNum());
-    SetStepSize(theme->GetStepSize());
-    SetDefaultHeight(theme->GetRatingHeight());
-    SetDesignedStarAspectRatio(theme->GetDesignedStarAspectRatio());
-    SetFocusBorderWidth(theme->GetFocusBorderWidth());
-    SetFocusBorderRadius(theme->GetFocusBorderRadius());
-    SetHoverColor(theme->GetHoverColor());
-    SetStarColorActive(theme->GetStarColorActive());
-    SetStarColorInactive(theme->GetStarColorInactive());
+void RatingComponent::SetThemeStyle(const RefPtr<RatingTheme> &theme) {
+  if (!theme) {
+    return;
+  }
+  SetStarNum(theme->GetStarNum());
+  SetStepSize(theme->GetStepSize());
+  SetDefaultHeight(theme->GetRatingHeight());
+  SetDesignedStarAspectRatio(theme->GetDesignedStarAspectRatio());
+  SetFocusBorderWidth(theme->GetFocusBorderWidth());
+  SetFocusBorderRadius(theme->GetFocusBorderRadius());
+  SetHoverColor(theme->GetHoverColor());
+  SetStarColorActive(theme->GetStarColorActive());
+  SetStarColorInactive(theme->GetStarColorInactive());
 }
 
 } // namespace OHOS::Ace

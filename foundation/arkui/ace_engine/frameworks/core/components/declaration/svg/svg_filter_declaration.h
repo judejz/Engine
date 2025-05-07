@@ -21,71 +21,74 @@
 namespace OHOS::Ace {
 
 struct SvgFilterAttribute : SvgBaseAttribute {
-    Dimension x = Dimension(-0.1, DimensionUnit::PERCENT); // x-axis default value
-    Dimension y = Dimension(-0.1, DimensionUnit::PERCENT); // y-axis default value
-    Dimension width = Dimension(1.2, DimensionUnit::PERCENT); // masking area width default value
-    Dimension height = Dimension(1.2, DimensionUnit::PERCENT); // masking area height default value
+  Dimension x = Dimension(-0.1, DimensionUnit::PERCENT); // x-axis default value
+  Dimension y = Dimension(-0.1, DimensionUnit::PERCENT); // y-axis default value
+  Dimension width = Dimension(
+      1.2, DimensionUnit::PERCENT); // masking area width default value
+  Dimension height = Dimension(
+      1.2, DimensionUnit::PERCENT); // masking area height default value
 };
 
 class SvgFilterDeclaration : public SvgBaseDeclaration {
-    DECLARE_ACE_TYPE(SvgFilterDeclaration, SvgBaseDeclaration);
+  DECLARE_ACE_TYPE(SvgFilterDeclaration, SvgBaseDeclaration);
 
 public:
-    SvgFilterDeclaration() = default;
-    ~SvgFilterDeclaration() override = default;
-    void InitializeStyle() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
+  SvgFilterDeclaration() = default;
+  ~SvgFilterDeclaration() override = default;
+  void InitializeStyle() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
 
-    void SetX(const Dimension& x)
-    {
-        auto& attribute = MaybeResetAttribute<SvgFilterAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.x = x;
-    }
+  void SetX(const Dimension &x) {
+    auto &attribute =
+        MaybeResetAttribute<SvgFilterAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.x = x;
+  }
 
-    Dimension& GetX() const
-    {
-        auto& attribute = static_cast<SvgFilterAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.x;
-    }
+  Dimension &GetX() const {
+    auto &attribute = static_cast<SvgFilterAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.x;
+  }
 
-    void SetY(const Dimension& y)
-    {
-        auto& attribute = MaybeResetAttribute<SvgFilterAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.y = y;
-    }
+  void SetY(const Dimension &y) {
+    auto &attribute =
+        MaybeResetAttribute<SvgFilterAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.y = y;
+  }
 
-    Dimension& GetY() const
-    {
-        auto& attribute = static_cast<SvgFilterAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.y;
-    }
+  Dimension &GetY() const {
+    auto &attribute = static_cast<SvgFilterAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.y;
+  }
 
-    void SetHeight(const Dimension& height)
-    {
-        auto& attribute = MaybeResetAttribute<SvgFilterAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.height = height;
-    }
+  void SetHeight(const Dimension &height) {
+    auto &attribute =
+        MaybeResetAttribute<SvgFilterAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.height = height;
+  }
 
-    Dimension& GetHeight() const
-    {
-        auto& attribute = static_cast<SvgFilterAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.height;
-    }
+  Dimension &GetHeight() const {
+    auto &attribute = static_cast<SvgFilterAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.height;
+  }
 
-    void SetWidth(const Dimension& width)
-    {
-        auto& attribute = MaybeResetAttribute<SvgFilterAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.width = width;
-    }
+  void SetWidth(const Dimension &width) {
+    auto &attribute =
+        MaybeResetAttribute<SvgFilterAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.width = width;
+  }
 
-    Dimension& GetWidth() const
-    {
-        auto& attribute = static_cast<SvgFilterAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.width;
-    }
+  Dimension &GetWidth() const {
+    auto &attribute = static_cast<SvgFilterAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.width;
+  }
 
 protected:
-    void InitSpecialized() override;
+  void InitSpecialized() override;
 };
 
 } // namespace OHOS::Ace

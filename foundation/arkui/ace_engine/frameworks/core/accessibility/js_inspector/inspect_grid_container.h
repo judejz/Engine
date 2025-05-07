@@ -20,12 +20,12 @@
 
 namespace OHOS::Ace::Framework {
 class InspectGridContainer : public InspectNode {
-    DECLARE_ACE_TYPE(InspectGridContainer, InspectNode);
+  DECLARE_ACE_TYPE(InspectGridContainer, InspectNode);
 
 public:
-    InspectGridContainer(NodeId nodeId, const std::string& nodeName);
-    ~InspectGridContainer() override = default;
-    void PackAttrAndStyle() override;
+  InspectGridContainer(NodeId nodeId, const std::string &nodeName);
+  ~InspectGridContainer() override = default;
+  void PackAttrAndStyle() override;
 };
 } // namespace OHOS::Ace::Framework
 

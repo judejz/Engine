@@ -23,26 +23,26 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT Texture : public Resource {
-    DECLARE_ACE_TYPE(Texture, Resource);
+  DECLARE_ACE_TYPE(Texture, Resource);
+
 public:
-    using RefreshListener = std::function<void()>;
+  using RefreshListener = std::function<void()>;
 
-    Texture(const WeakPtr<PipelineBase>& context, ErrorCallback&& onError)
-        : Resource("texture", context, std::move(onError)) {}
-    ~Texture() override;
+  Texture(const WeakPtr<PipelineBase> &context, ErrorCallback &&onError)
+      : Resource("texture", context, std::move(onError)) {}
+  ~Texture() override;
 
-    void Create(const std::function<void(int64_t)>& onCreate);
-    void CreateTexture(const std::function<void(int64_t)>& onCreate);
-    void OnSize(int64_t textureId, int32_t textureWidth, int32_t textureHeight);
+  void Create(const std::function<void(int64_t)> &onCreate);
+  void CreateTexture(const std::function<void(int64_t)> &onCreate);
+  void OnSize(int64_t textureId, int32_t textureWidth, int32_t textureHeight);
 
-    void SetRefreshListener(RefreshListener&& listener)
-    {
-        onRefreshListener_ = std::move(listener);
-    }
+  void SetRefreshListener(RefreshListener &&listener) {
+    onRefreshListener_ = std::move(listener);
+  }
 
 private:
-    void OnRefresh(const std::string& param);
-    RefreshListener onRefreshListener_;
+  void OnRefresh(const std::string &param);
+  RefreshListener onRefreshListener_;
 };
 
 } // namespace OHOS::Ace

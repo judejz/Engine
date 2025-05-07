@@ -17,43 +17,39 @@
 
 #include "core/components/proxy/proxy_component.h"
 
-
 namespace OHOS::Ace {
 
-void RenderProxy::Update(const RefPtr<Component>& component)
-{
-    auto proxy = AceType::DynamicCast<ProxyComponent>(component);
-    if (!proxy) {
-        return;
-    }
-    passMinSize_ = proxy->GetPassMinSize();
+void RenderProxy::Update(const RefPtr<Component> &component) {
+  auto proxy = AceType::DynamicCast<ProxyComponent>(component);
+  if (!proxy) {
+    return;
+  }
+  passMinSize_ = proxy->GetPassMinSize();
 }
 
-RefPtr<RenderNode> RenderProxy::Create()
-{
-    return AceType::MakeRefPtr<RenderProxy>();
+RefPtr<RenderNode> RenderProxy::Create() {
+  return AceType::MakeRefPtr<RenderProxy>();
 }
 
-void RenderProxy::PerformLayout()
-{
-    if (GetLayoutParam().GetMaxSize() < viewPort_) {
-        // Use smaller one of parent's viewPort and layoutParam max size.
-        viewPort_ = GetLayoutParam().GetMaxSize();
+void RenderProxy::PerformLayout() {
+  if (GetLayoutParam().GetMaxSize() < viewPort_) {
+    // Use smaller one of parent's viewPort and layoutParam max size.
+    viewPort_ = GetLayoutParam().GetMaxSize();
+  }
+  Size layoutSize;
+  const auto &children = GetChildren();
+  if (!children.empty()) {
+    auto child = children.front();
+    auto layoutParamFromParent = GetLayoutParam();
+    if (!passMinSize_) {
+      // Common view not need to pass min size to child
+      layoutParamFromParent.SetMinSize(Size());
     }
-    Size layoutSize;
-    const auto& children = GetChildren();
-    if (!children.empty()) {
-        auto child = children.front();
-        auto layoutParamFromParent = GetLayoutParam();
-        if (!passMinSize_) {
-            // Common view not need to pass min size to child
-            layoutParamFromParent.SetMinSize(Size());
-        }
-        child->Layout(layoutParamFromParent);
-        child->SetPosition(Offset::Zero());
-        layoutSize = child->GetLayoutSize();
-    }
-    SetLayoutSize(layoutSize);
+    child->Layout(layoutParamFromParent);
+    child->SetPosition(Offset::Zero());
+    layoutSize = child->GetLayoutSize();
+  }
+  SetLayoutSize(layoutSize);
 }
 
 } // namespace OHOS::Ace

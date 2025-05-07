@@ -20,15 +20,14 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderScrollBar::Paint(RenderContext& context, const Offset& offset)
-{
-    if (displayMode_ == DisplayMode::OFF) {
-        return;
-    }
-    for (auto& child : GetChildren()) {
-        child->MarkNeedRender();
-    }
-    RenderNode::Paint(context, offset);
+void RosenRenderScrollBar::Paint(RenderContext &context, const Offset &offset) {
+  if (displayMode_ == DisplayMode::OFF) {
+    return;
+  }
+  for (auto &child : GetChildren()) {
+    child->MarkNeedRender();
+  }
+  RenderNode::Paint(context, offset);
 }
 
 } // namespace OHOS::Ace

@@ -22,76 +22,64 @@
 namespace OHOS::Ace {
 
 class RenderRoot : public RenderNode {
-    DECLARE_ACE_TYPE(RenderRoot, RenderNode);
+  DECLARE_ACE_TYPE(RenderRoot, RenderNode);
 
 public:
-    ~RenderRoot() override = default;
+  ~RenderRoot() override = default;
 
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 
-    // Set the design size directly proportional to the real physical pixels.
-    void SetScale(float scale)
-    {
-        if (!NearEqual(scale_, scale)) {
-            scale_ = scale;
-            MarkNeedSyncGeometryProperties();
-        }
+  // Set the design size directly proportional to the real physical pixels.
+  void SetScale(float scale) {
+    if (!NearEqual(scale_, scale)) {
+      scale_ = scale;
+      MarkNeedSyncGeometryProperties();
     }
+  }
 
-    float GetScale() const
-    {
-        return scale_;
+  float GetScale() const { return scale_; }
+
+  virtual void DumpLayerTree();
+
+  bool IsRepaintBoundary() const override { return true; }
+
+  void SetReset(bool reset) { isReset_ = reset; }
+
+  void AnimateToShow(int32_t duration);
+
+  void AnimateToHide(int32_t duration);
+
+  void SetBgColor(const Color &color);
+
+  Color GetBgColor() const;
+
+  void SetDefaultBgColor(bool isTransparent = false);
+
+  void NotifyOnShow() const {
+    for (const auto &child : GetChildren()) {
+      child->OnAppShow();
     }
+  }
 
-    virtual void DumpLayerTree();
-
-    bool IsRepaintBoundary() const override
-    {
-        return true;
+  void NotifyOnHide() const {
+    for (const auto &child : GetChildren()) {
+      child->OnAppHide();
     }
-
-    void SetReset(bool reset)
-    {
-        isReset_ = reset;
-    }
-
-    void AnimateToShow(int32_t duration);
-
-    void AnimateToHide(int32_t duration);
-
-    void SetBgColor(const Color& color);
-
-    Color GetBgColor() const;
-
-    void SetDefaultBgColor(bool isTransparent = false);
-
-    void NotifyOnShow() const
-    {
-        for (const auto& child : GetChildren()) {
-            child->OnAppShow();
-        }
-    }
-
-    void NotifyOnHide() const
-    {
-        for (const auto& child : GetChildren()) {
-            child->OnAppHide();
-        }
-    }
+  }
 
 protected:
-    RenderRoot();
+  RenderRoot();
 
-    float scale_ = 1.0f;
-    Color bgColor_ = Color::WHITE;
-    bool forceColor_ = false;
-    bool isBgColorInit_ = false;
-    bool isReset_ = false;
-    RefPtr<Animator> controller_;
-    bool isContextMenu_ = false;
+  float scale_ = 1.0f;
+  Color bgColor_ = Color::WHITE;
+  bool forceColor_ = false;
+  bool isBgColorInit_ = false;
+  bool isReset_ = false;
+  RefPtr<Animator> controller_;
+  bool isContextMenu_ = false;
 };
 
 } // namespace OHOS::Ace

@@ -21,10 +21,12 @@
 namespace OHOS::Ace::Framework {
 class AlertDialogModelImpl : public OHOS::Ace::AlertDialogModel {
 public:
-    void SetParseButtonObj(std::function<void()>&& eventFuncImpl, ButtonInfo& buttonInfo, DialogProperties& arg,
-        const std::string& property) override;
-    void SetOnCancel(std::function<void()>&& eventFunc, DialogProperties& arg) override;
-    void SetShowDialog(const DialogProperties& arg) override;
+  void SetParseButtonObj(std::function<void()> &&eventFuncImpl,
+                         ButtonInfo &buttonInfo, DialogProperties &arg,
+                         const std::string &property) override;
+  void SetOnCancel(std::function<void()> &&eventFunc,
+                   DialogProperties &arg) override;
+  void SetShowDialog(const DialogProperties &arg) override;
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_ALERT_DIALOG_MODEL_IMPI_H

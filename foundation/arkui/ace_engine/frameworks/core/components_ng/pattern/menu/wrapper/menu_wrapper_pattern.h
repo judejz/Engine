@@ -36,478 +36,393 @@
 namespace OHOS::Ace::NG {
 
 enum class MenuStatus {
-    INIT,              // Neither exists in the menuMap_ nor on the tree
-    ON_SHOW_ANIMATION, // Exists in the menuMap_ also exists on the tree
-    SHOW,              // Exists in the menuMap_ also exists on the tree
-    ON_HIDE_ANIMATION, // Exists in the menuMap_ also exists on the tree
-    HIDE               // Exists in the menuMap_ but not on the tree
+  INIT,              // Neither exists in the menuMap_ nor on the tree
+  ON_SHOW_ANIMATION, // Exists in the menuMap_ also exists on the tree
+  SHOW,              // Exists in the menuMap_ also exists on the tree
+  ON_HIDE_ANIMATION, // Exists in the menuMap_ also exists on the tree
+  HIDE               // Exists in the menuMap_ but not on the tree
 };
 
 // has full screen size
 // used for detecting clicks outside Menu area
 class MenuWrapperPattern : public PopupBasePattern {
-    DECLARE_ACE_TYPE(MenuWrapperPattern, Pattern);
+  DECLARE_ACE_TYPE(MenuWrapperPattern, Pattern);
 
 public:
-    explicit MenuWrapperPattern(int32_t Id) : targetId_(Id) {}
-    ~MenuWrapperPattern() override = default;
+  explicit MenuWrapperPattern(int32_t Id) : targetId_(Id) {}
+  ~MenuWrapperPattern() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return false;
+  bool IsAtomicNode() const override { return false; }
+
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
+
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<MenuWrapperLayoutAlgorithm>();
+  }
+
+  void HandleMouseEvent(const MouseInfo &info,
+                        RefPtr<MenuItemPattern> &menuItem);
+
+  int32_t GetTargetId() const override { return targetId_; }
+
+  void HideMenu();
+
+  bool IsHide() const {
+    return menuStatus_ == MenuStatus::ON_HIDE_ANIMATION ||
+           menuStatus_ == MenuStatus::HIDE;
+  }
+
+  bool IsContextMenu() const {
+    auto menu = GetMenu();
+    CHECK_NULL_RETURN(menu, false);
+    auto menuPattern = menu->GetPattern<MenuPattern>();
+    CHECK_NULL_RETURN(menuPattern, false);
+    return menuPattern->IsContextMenu();
+  }
+
+  MenuPreviewMode GetPreviewMode() const {
+    auto menu = GetMenu();
+    CHECK_NULL_RETURN(menu, MenuPreviewMode::NONE);
+    auto menuPattern = menu->GetPattern<MenuPattern>();
+    CHECK_NULL_RETURN(menuPattern, MenuPreviewMode::NONE);
+    return menuPattern->GetPreviewMode();
+  }
+
+  bool IsSelectMenu() const {
+    auto menu = GetMenu();
+    CHECK_NULL_RETURN(menu, false);
+    auto menuPattern = menu->GetPattern<MenuPattern>();
+    CHECK_NULL_RETURN(menuPattern, false);
+    return menuPattern->IsSelectMenu();
+  }
+
+  void HideSubMenu();
+  RefPtr<FrameNode> MenuFocusViewShow();
+  void HideStackExpandMenu(const RefPtr<UINode> &subMenu);
+
+  RefPtr<FrameNode> GetMenu() const {
+    auto host = GetHost();
+    CHECK_NULL_RETURN(host, nullptr);
+    auto menu = AceType::DynamicCast<FrameNode>(host->GetChildAtIndex(0));
+    CHECK_NULL_RETURN(menu, nullptr);
+    return menu;
+  }
+
+  RefPtr<FrameNode> GetHoverImageFlexNode() const {
+    auto host = GetHost();
+    CHECK_NULL_RETURN(host, nullptr);
+    auto node = AceType::DynamicCast<FrameNode>(host->GetChildAtIndex(1));
+    CHECK_NULL_RETURN(node, nullptr);
+    if (node->GetTag() != V2::FLEX_ETS_TAG) {
+      return nullptr;
     }
+    return node;
+  }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
+  RefPtr<FrameNode> GetHoverImageStackNode() const {
+    auto hoverImageFlexNode = GetHoverImageFlexNode();
+    CHECK_NULL_RETURN(hoverImageFlexNode, nullptr);
+    auto node =
+        AceType::DynamicCast<FrameNode>(hoverImageFlexNode->GetChildAtIndex(0));
+    CHECK_NULL_RETURN(node, nullptr);
+    if (node->GetTag() != V2::STACK_ETS_TAG) {
+      return nullptr;
     }
+    return node;
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<MenuWrapperLayoutAlgorithm>();
+  RefPtr<FrameNode> GetHoverImagePreview() const {
+    auto hoverImageStackNode = GetHoverImageStackNode();
+    CHECK_NULL_RETURN(hoverImageStackNode, nullptr);
+    auto node = AceType::DynamicCast<FrameNode>(
+        hoverImageStackNode->GetChildAtIndex(0));
+    CHECK_NULL_RETURN(node, nullptr);
+    if (node->GetTag() != V2::IMAGE_ETS_TAG) {
+      return nullptr;
     }
+    return node;
+  }
 
-    void HandleMouseEvent(const MouseInfo& info, RefPtr<MenuItemPattern>& menuItem);
-
-    int32_t GetTargetId() const override
-    {
-        return targetId_;
+  RefPtr<FrameNode> GetHoverImageCustomPreview() const {
+    auto hoverImageStackNode = GetHoverImageStackNode();
+    CHECK_NULL_RETURN(hoverImageStackNode, nullptr);
+    auto node = AceType::DynamicCast<FrameNode>(
+        hoverImageStackNode->GetChildAtIndex(1));
+    CHECK_NULL_RETURN(node, nullptr);
+    if (node->GetTag() != V2::MENU_PREVIEW_ETS_TAG) {
+      return nullptr;
     }
+    return node;
+  }
 
-    void HideMenu();
-
-    bool IsHide() const
-    {
-        return menuStatus_ == MenuStatus::ON_HIDE_ANIMATION || menuStatus_ == MenuStatus::HIDE;
+  RefPtr<FrameNode> GetPreview() const {
+    auto host = GetHost();
+    CHECK_NULL_RETURN(host, nullptr);
+    auto preview = AceType::DynamicCast<FrameNode>(host->GetChildAtIndex(1));
+    CHECK_NULL_RETURN(preview, nullptr);
+    if (preview->GetTag() == V2::FLEX_ETS_TAG) {
+      auto hoverImageCustomPreview = GetHoverImageCustomPreview();
+      CHECK_NULL_RETURN(hoverImageCustomPreview, preview);
+      return hoverImageCustomPreview;
     }
+    return preview;
+  }
 
-    bool IsContextMenu() const
-    {
-        auto menu = GetMenu();
-        CHECK_NULL_RETURN(menu, false);
-        auto menuPattern = menu->GetPattern<MenuPattern>();
-        CHECK_NULL_RETURN(menuPattern, false);
-        return menuPattern->IsContextMenu();
-    }
-
-    MenuPreviewMode GetPreviewMode() const
-    {
-        auto menu = GetMenu();
-        CHECK_NULL_RETURN(menu, MenuPreviewMode::NONE);
-        auto menuPattern = menu->GetPattern<MenuPattern>();
-        CHECK_NULL_RETURN(menuPattern, MenuPreviewMode::NONE);
-        return menuPattern->GetPreviewMode();
-    }
-
-    bool IsSelectMenu() const
-    {
-        auto menu = GetMenu();
-        CHECK_NULL_RETURN(menu, false);
-        auto menuPattern = menu->GetPattern<MenuPattern>();
-        CHECK_NULL_RETURN(menuPattern, false);
-        return menuPattern->IsSelectMenu();
-    }
-
-    void HideSubMenu();
-    RefPtr<FrameNode> MenuFocusViewShow();
-    void HideStackExpandMenu(const RefPtr<UINode>& subMenu);
-
-    RefPtr<FrameNode> GetMenu() const
-    {
-        auto host = GetHost();
-        CHECK_NULL_RETURN(host, nullptr);
-        auto menu = AceType::DynamicCast<FrameNode>(host->GetChildAtIndex(0));
-        CHECK_NULL_RETURN(menu, nullptr);
-        return menu;
-    }
-
-    RefPtr<FrameNode> GetHoverImageFlexNode() const
-    {
-        auto host = GetHost();
-        CHECK_NULL_RETURN(host, nullptr);
-        auto node = AceType::DynamicCast<FrameNode>(host->GetChildAtIndex(1));
-        CHECK_NULL_RETURN(node, nullptr);
-        if (node->GetTag() != V2::FLEX_ETS_TAG) {
-            return nullptr;
-        }
+  // used to obtain the Badge node and delete it.
+  RefPtr<FrameNode> GetBadgeNode() const {
+    auto host = GetHost();
+    CHECK_NULL_RETURN(host, nullptr);
+    for (const auto &child : host->GetChildren()) {
+      auto node = DynamicCast<FrameNode>(child);
+      if (node && node->GetTag() == V2::TEXT_ETS_TAG) {
         return node;
+      }
     }
+    return nullptr;
+  }
 
-    RefPtr<FrameNode> GetHoverImageStackNode() const
-    {
-        auto hoverImageFlexNode = GetHoverImageFlexNode();
-        CHECK_NULL_RETURN(hoverImageFlexNode, nullptr);
-        auto node = AceType::DynamicCast<FrameNode>(hoverImageFlexNode->GetChildAtIndex(0));
-        CHECK_NULL_RETURN(node, nullptr);
-        if (node->GetTag() != V2::STACK_ETS_TAG) {
-            return nullptr;
-        }
-        return node;
+  OffsetT<Dimension> GetAnimationOffset();
+  void SetAniamtinOption(const AnimationOption &animationOption);
+
+  void SetMenuPlacementAfterLayout(const Placement &placement) {
+    menuPlacement_ = placement;
+  }
+
+  void SetFirstShow() { isFirstShow_ = true; }
+
+  void SetIsShowHoverImage(bool isShow) { isShowHoverImage_ = isShow; }
+
+  bool GetIsShowHoverImage() const { return isShowHoverImage_; }
+
+  void SetIsStopHoverImageAnimation(bool isStop) {
+    isStopHoverImageAnimation_ = isStop;
+  }
+
+  bool IsStopHoverImageAnimation() const { return isStopHoverImageAnimation_; }
+
+  void SetIsShowHoverImagePreviewStartDrag(bool isStart) {
+    isShowHoverImagePreviewStartDrag_ = isStart;
+  }
+
+  bool GetIsShowHoverImagePreviewStartDrag() const {
+    return isShowHoverImagePreviewStartDrag_;
+  }
+
+  void RegisterMenuCallback(const RefPtr<FrameNode> &menuWrapperNode,
+                            const MenuParam &menuParam);
+
+  void RegisterMenuAppearCallback(const std::function<void()> &onAppear) {
+    onAppearCallback_ = onAppear;
+  }
+
+  void RegisterMenuDisappearCallback(const std::function<void()> &onDisappear) {
+    onDisappearCallback_ = onDisappear;
+  }
+
+  void RegisterMenuAboutToAppearCallback(
+      const std::function<void()> &aboutToAppear) {
+    aboutToAppearCallback_ = aboutToAppear;
+  }
+
+  void RegisterMenuAboutToDisappearCallback(
+      const std::function<void()> &aboutToDisappear) {
+    aboutToDisappearCallback_ = aboutToDisappear;
+  }
+
+  void RegisterMenuStateChangeCallback(
+      const std::function<void(const std::string &)> &callback) {
+    onStateChangeCallback_ = callback;
+  }
+
+  void CallMenuAppearCallback() {
+    if (onAppearCallback_) {
+      onAppearCallback_();
     }
+  }
 
-    RefPtr<FrameNode> GetHoverImagePreview() const
-    {
-        auto hoverImageStackNode = GetHoverImageStackNode();
-        CHECK_NULL_RETURN(hoverImageStackNode, nullptr);
-        auto node = AceType::DynamicCast<FrameNode>(hoverImageStackNode->GetChildAtIndex(0));
-        CHECK_NULL_RETURN(node, nullptr);
-        if (node->GetTag() != V2::IMAGE_ETS_TAG) {
-            return nullptr;
-        }
-        return node;
+  void CallMenuDisappearCallback() {
+    if (onDisappearCallback_) {
+      onDisappearCallback_();
     }
+  }
 
-    RefPtr<FrameNode> GetHoverImageCustomPreview() const
-    {
-        auto hoverImageStackNode = GetHoverImageStackNode();
-        CHECK_NULL_RETURN(hoverImageStackNode, nullptr);
-        auto node = AceType::DynamicCast<FrameNode>(hoverImageStackNode->GetChildAtIndex(1));
-        CHECK_NULL_RETURN(node, nullptr);
-        if (node->GetTag() != V2::MENU_PREVIEW_ETS_TAG) {
-            return nullptr;
-        }
-        return node;
+  void CallMenuAboutToAppearCallback() {
+    if (aboutToAppearCallback_) {
+      aboutToAppearCallback_();
     }
+  }
 
-    RefPtr<FrameNode> GetPreview() const
-    {
-        auto host = GetHost();
-        CHECK_NULL_RETURN(host, nullptr);
-        auto preview = AceType::DynamicCast<FrameNode>(host->GetChildAtIndex(1));
-        CHECK_NULL_RETURN(preview, nullptr);
-        if (preview->GetTag() == V2::FLEX_ETS_TAG) {
-            auto hoverImageCustomPreview = GetHoverImageCustomPreview();
-            CHECK_NULL_RETURN(hoverImageCustomPreview, preview);
-            return hoverImageCustomPreview;
-        }
-        return preview;
+  void CallMenuAboutToDisappearCallback() {
+    if (aboutToDisappearCallback_) {
+      aboutToDisappearCallback_();
     }
+  }
 
-    // used to obtain the Badge node and delete it.
-    RefPtr<FrameNode> GetBadgeNode() const
-    {
-        auto host = GetHost();
-        CHECK_NULL_RETURN(host, nullptr);
-        for (const auto& child : host->GetChildren()) {
-            auto node = DynamicCast<FrameNode>(child);
-            if (node && node->GetTag() == V2::TEXT_ETS_TAG) {
-                return node;
-            }
-        }
-        return nullptr;
+  void CallMenuStateChangeCallback(const std::string &value) {
+    if (onStateChangeCallback_) {
+      onStateChangeCallback_(value);
     }
+  }
 
-    OffsetT<Dimension> GetAnimationOffset();
-    void SetAniamtinOption(const AnimationOption& animationOption);
+  const std::function<void()> &GetMenuDisappearCallback() {
+    return onDisappearCallback_;
+  }
 
-    void SetMenuPlacementAfterLayout(const Placement& placement)
-    {
-        menuPlacement_ = placement;
-    }
+  bool IsShow() const {
+    return menuStatus_ == MenuStatus::ON_SHOW_ANIMATION ||
+           menuStatus_ == MenuStatus::SHOW;
+  }
 
-    void SetFirstShow()
-    {
-        isFirstShow_ = true;
-    }
+  void SetMenuStatus(MenuStatus value) { menuStatus_ = value; }
 
-    void SetIsShowHoverImage(bool isShow)
-    {
-        isShowHoverImage_ = isShow;
-    }
+  MenuStatus GetMenuStatus() const { return menuStatus_; }
 
-    bool GetIsShowHoverImage() const
-    {
-        return isShowHoverImage_;
-    }
+  bool HasTransitionEffect() const { return hasTransitionEffect_; }
 
-    void SetIsStopHoverImageAnimation(bool isStop)
-    {
-        isStopHoverImageAnimation_ = isStop;
-    }
+  void SetHasTransitionEffect(bool hasTransitionEffect) {
+    hasTransitionEffect_ = hasTransitionEffect;
+  }
 
-    bool IsStopHoverImageAnimation() const
-    {
-        return isStopHoverImageAnimation_;
-    }
+  void SetMenuTransitionEffect(const RefPtr<FrameNode> &menuWrapperNode,
+                               const MenuParam &menuParam);
 
-    void SetIsShowHoverImagePreviewStartDrag(bool isStart)
-    {
-        isShowHoverImagePreviewStartDrag_ = isStart;
-    }
+  bool HasPreviewTransitionEffect() const {
+    return hasPreviewTransitionEffect_;
+  }
 
-    bool GetIsShowHoverImagePreviewStartDrag() const
-    {
-        return isShowHoverImagePreviewStartDrag_;
-    }
+  void SetHasPreviewTransitionEffect(bool hasPreviewTransitionEffect) {
+    hasPreviewTransitionEffect_ = hasPreviewTransitionEffect;
+  }
 
-    void RegisterMenuCallback(const RefPtr<FrameNode>& menuWrapperNode, const MenuParam& menuParam);
+  void SetFilterColumnNode(const RefPtr<FrameNode> &columnNode) {
+    filterColumnNode_ = columnNode;
+  }
 
-    void RegisterMenuAppearCallback(const std::function<void()>& onAppear)
-    {
-        onAppearCallback_ = onAppear;
-    }
+  RefPtr<FrameNode> GetFilterColumnNode() { return filterColumnNode_; }
 
-    void RegisterMenuDisappearCallback(const std::function<void()>& onDisappear)
-    {
-        onDisappearCallback_ = onDisappear;
-    }
+  void DumpInfo() override;
 
-    void RegisterMenuAboutToAppearCallback(const std::function<void()>& aboutToAppear)
-    {
-        aboutToAppearCallback_ = aboutToAppear;
-    }
+  MenuDumpInfo GetDumpInfo() const { return dumpInfo_; }
 
-    void RegisterMenuAboutToDisappearCallback(const std::function<void()>& aboutToDisappear)
-    {
-        aboutToDisappearCallback_ = aboutToDisappear;
-    }
+  void SetDumpInfo(const MenuDumpInfo &dumpInfo) {
+    dumpInfo_.menuPreviewMode = dumpInfo.menuPreviewMode;
+    dumpInfo_.menuType = dumpInfo.menuType;
+    dumpInfo_.enableArrow = dumpInfo.enableArrow;
+    dumpInfo_.targetNode = dumpInfo.targetNode;
+    dumpInfo_.targetOffset = dumpInfo.targetOffset;
+    dumpInfo_.targetSize = dumpInfo.targetSize;
+    dumpInfo_.wrapperRect = dumpInfo.wrapperRect;
+    dumpInfo_.previewBeginScale = dumpInfo.previewBeginScale;
+    dumpInfo_.previewEndScale = dumpInfo.previewEndScale;
+    dumpInfo_.top = dumpInfo.top;
+    dumpInfo_.bottom = dumpInfo.bottom;
+    dumpInfo_.globalLocation = dumpInfo.globalLocation;
+    dumpInfo_.originPlacement = dumpInfo.originPlacement;
+    dumpInfo_.finalPosition = dumpInfo.finalPosition;
+    dumpInfo_.finalPlacement = dumpInfo.finalPlacement;
+  }
 
-    void RegisterMenuStateChangeCallback(const std::function<void(const std::string&)>& callback)
-    {
-        onStateChangeCallback_ = callback;
-    }
+  bool GetHasCustomRadius() const { return hasCustomRadius_; }
 
-    void CallMenuAppearCallback()
-    {
-        if (onAppearCallback_) {
-            onAppearCallback_();
-        }
-    }
+  void SetHasCustomRadius(bool hasCustomRadius) {
+    hasCustomRadius_ = hasCustomRadius;
+  }
 
-    void CallMenuDisappearCallback()
-    {
-        if (onDisappearCallback_) {
-            onDisappearCallback_();
-        }
-    }
+  RefPtr<FrameNode> GetLastTouchItem() { return lastTouchItem_; }
 
-    void CallMenuAboutToAppearCallback()
-    {
-        if (aboutToAppearCallback_) {
-            aboutToAppearCallback_();
-        }
-    }
+  void SetLastTouchItem(const RefPtr<FrameNode> &lastTouchItem) {
+    lastTouchItem_ = lastTouchItem;
+  }
 
-    void CallMenuAboutToDisappearCallback()
-    {
-        if (aboutToDisappearCallback_) {
-            aboutToDisappearCallback_();
-        }
-    }
+  RefPtr<FrameNode> GetMenuChild(const RefPtr<UINode> &node);
+  RefPtr<FrameNode> GetShowedSubMenu();
+  bool IsSelectOverlayCustomMenu(const RefPtr<FrameNode> &menu) const;
+  bool HasStackSubMenu();
 
-    void CallMenuStateChangeCallback(const std::string& value)
-    {
-        if (onStateChangeCallback_) {
-            onStateChangeCallback_(value);
-        }
-    }
+  int IncreaseEmbeddedSubMenuCount() { return ++embeddedSubMenuCount_; }
 
-    const std::function<void()>& GetMenuDisappearCallback()
-    {
-        return onDisappearCallback_;
-    }
+  int DecreaseEmbeddedSubMenuCount() { return --embeddedSubMenuCount_; }
 
-    bool IsShow() const
-    {
-        return menuStatus_ == MenuStatus::ON_SHOW_ANIMATION || menuStatus_ == MenuStatus::SHOW;
-    }
+  bool HasEmbeddedSubMenu();
+  void UpdateMenuAnimation(const RefPtr<FrameNode> &host);
+  void ClearAllSubMenu();
+  int embeddedSubMenuCount_ = 0;
+  void StopHoverImageToPreviewAnimation();
 
-    void SetMenuStatus(MenuStatus value)
-    {
-        menuStatus_ = value;
-    }
+  void SetHoverImageToPreviewScale(float scale) {
+    hoverImageToPreviewScale_ = scale;
+  }
 
-    MenuStatus GetMenuStatus() const
-    {
-        return menuStatus_;
-    }
+  float GetHoverImageToPreviewScale() const {
+    return hoverImageToPreviewScale_;
+  }
 
-    bool HasTransitionEffect() const
-    {
-        return hasTransitionEffect_;
-    }
+  void SetHoverImageToPreviewRate(float rate) {
+    hoverImageToPreviewRate_ = rate;
+  }
 
-    void SetHasTransitionEffect(bool hasTransitionEffect)
-    {
-        hasTransitionEffect_ = hasTransitionEffect;
-    }
+  float GetHoverImageToPreviewRate() const { return hoverImageToPreviewRate_; }
 
-    void SetMenuTransitionEffect(const RefPtr<FrameNode>& menuWrapperNode, const MenuParam& menuParam);
+  void SetIsShowFromUser(bool isShow) { isShowFromUser_ = isShow; }
 
-    bool HasPreviewTransitionEffect() const
-    {
-        return hasPreviewTransitionEffect_;
-    }
-
-    void SetHasPreviewTransitionEffect(bool hasPreviewTransitionEffect)
-    {
-        hasPreviewTransitionEffect_ = hasPreviewTransitionEffect;
-    }
-
-    void SetFilterColumnNode(const RefPtr<FrameNode>& columnNode)
-    {
-        filterColumnNode_ = columnNode;
-    }
-
-    RefPtr<FrameNode> GetFilterColumnNode()
-    {
-        return filterColumnNode_;
-    }
-
-    void DumpInfo() override;
-
-    MenuDumpInfo GetDumpInfo() const
-    {
-        return dumpInfo_;
-    }
-
-    void SetDumpInfo(const MenuDumpInfo& dumpInfo)
-    {
-        dumpInfo_.menuPreviewMode = dumpInfo.menuPreviewMode;
-        dumpInfo_.menuType = dumpInfo.menuType;
-        dumpInfo_.enableArrow = dumpInfo.enableArrow;
-        dumpInfo_.targetNode = dumpInfo.targetNode;
-        dumpInfo_.targetOffset = dumpInfo.targetOffset;
-        dumpInfo_.targetSize = dumpInfo.targetSize;
-        dumpInfo_.wrapperRect = dumpInfo.wrapperRect;
-        dumpInfo_.previewBeginScale = dumpInfo.previewBeginScale;
-        dumpInfo_.previewEndScale = dumpInfo.previewEndScale;
-        dumpInfo_.top = dumpInfo.top;
-        dumpInfo_.bottom = dumpInfo.bottom;
-        dumpInfo_.globalLocation = dumpInfo.globalLocation;
-        dumpInfo_.originPlacement = dumpInfo.originPlacement;
-        dumpInfo_.finalPosition = dumpInfo.finalPosition;
-        dumpInfo_.finalPlacement = dumpInfo.finalPlacement;
-    }
-
-    bool GetHasCustomRadius() const
-    {
-        return hasCustomRadius_;
-    }
-
-    void SetHasCustomRadius(bool hasCustomRadius)
-    {
-        hasCustomRadius_ = hasCustomRadius;
-    }
-
-    RefPtr<FrameNode> GetLastTouchItem()
-    {
-        return lastTouchItem_;
-    }
-
-    void SetLastTouchItem(const RefPtr<FrameNode>& lastTouchItem)
-    {
-        lastTouchItem_ = lastTouchItem;
-    }
-
-    RefPtr<FrameNode> GetMenuChild(const RefPtr<UINode>& node);
-    RefPtr<FrameNode> GetShowedSubMenu();
-    bool IsSelectOverlayCustomMenu(const RefPtr<FrameNode>& menu) const;
-    bool HasStackSubMenu();
-
-    int IncreaseEmbeddedSubMenuCount()
-    {
-        return ++embeddedSubMenuCount_;
-    }
-    
-    int DecreaseEmbeddedSubMenuCount()
-    {
-        return --embeddedSubMenuCount_;
-    }
-
-    bool HasEmbeddedSubMenu();
-    void UpdateMenuAnimation(const RefPtr<FrameNode>& host);
-    void ClearAllSubMenu();
-    int embeddedSubMenuCount_ = 0;
-    void StopHoverImageToPreviewAnimation();
-
-    void SetHoverImageToPreviewScale(float scale)
-    {
-        hoverImageToPreviewScale_ = scale;
-    }
-
-    float GetHoverImageToPreviewScale() const
-    {
-        return hoverImageToPreviewScale_;
-    }
-
-    void SetHoverImageToPreviewRate(float rate)
-    {
-        hoverImageToPreviewRate_ = rate;
-    }
-
-    float GetHoverImageToPreviewRate() const
-    {
-        return hoverImageToPreviewRate_;
-    }
-
-    void SetIsShowFromUser(bool isShow)
-    {
-        isShowFromUser_ = isShow;
-    }
-
-    bool GetIsShowFromUser() const
-    {
-        return isShowFromUser_;
-    }
+  bool GetIsShowFromUser() const { return isShowFromUser_; }
 
 protected:
-    void OnTouchEvent(const TouchEventInfo& info);
-    void CheckAndShowAnimation();
+  void OnTouchEvent(const TouchEventInfo &info);
+  void CheckAndShowAnimation();
 
 private:
-    bool AvoidKeyboard() const override
-    {
-        return false;
-    }
-    bool AvoidBottom() const override
-    {
-        return false;
-    }
-    void OnModifyDone() override;
-    void InitFocusEvent();
-    void OnAttachToFrameNode() override;
-    void RegisterOnTouch();
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
-    void SetHotAreas(const RefPtr<LayoutWrapper>& layoutWrapper);
-    void StartShowAnimation();
-    void HandleInteraction(const TouchEventInfo& info);
-    void ChangeCurMenuItemBgColor();
-    void ClearLastMenuItem();
-    RectF GetMenuZone(RefPtr<UINode>& innerMenuNode);
-    RefPtr<FrameNode> FindTouchedMenuItem(const RefPtr<UINode>& menuNode, const OffsetF& position);
+  bool AvoidKeyboard() const override { return false; }
+  bool AvoidBottom() const override { return false; }
+  void OnModifyDone() override;
+  void InitFocusEvent();
+  void OnAttachToFrameNode() override;
+  void RegisterOnTouch();
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
+  void SetHotAreas(const RefPtr<LayoutWrapper> &layoutWrapper);
+  void StartShowAnimation();
+  void HandleInteraction(const TouchEventInfo &info);
+  void ChangeCurMenuItemBgColor();
+  void ClearLastMenuItem();
+  RectF GetMenuZone(RefPtr<UINode> &innerMenuNode);
+  RefPtr<FrameNode> FindTouchedMenuItem(const RefPtr<UINode> &menuNode,
+                                        const OffsetF &position);
 
-    void HideMenu(const RefPtr<FrameNode>& menu);
-    void HideMenu(const RefPtr<MenuPattern>& menuPattern, const RefPtr<FrameNode>& menu, const OffsetF& position);
-    void SetExitAnimation(const RefPtr<FrameNode>& host);
-    std::function<void()> onAppearCallback_ = nullptr;
-    std::function<void()> onDisappearCallback_ = nullptr;
-    std::function<void()> aboutToAppearCallback_ = nullptr;
-    std::function<void()> aboutToDisappearCallback_ = nullptr;
-    std::function<void(const std::string&)> onStateChangeCallback_ = nullptr;
-    RefPtr<TouchEventImpl> onTouch_;
-    RefPtr<FrameNode> lastTouchItem_ = nullptr;
-    RefPtr<FrameNode> currentTouchItem_ = nullptr;
-    // menuId in OverlayManager's map
-    int32_t targetId_ = -1;
+  void HideMenu(const RefPtr<FrameNode> &menu);
+  void HideMenu(const RefPtr<MenuPattern> &menuPattern,
+                const RefPtr<FrameNode> &menu, const OffsetF &position);
+  void SetExitAnimation(const RefPtr<FrameNode> &host);
+  std::function<void()> onAppearCallback_ = nullptr;
+  std::function<void()> onDisappearCallback_ = nullptr;
+  std::function<void()> aboutToAppearCallback_ = nullptr;
+  std::function<void()> aboutToDisappearCallback_ = nullptr;
+  std::function<void(const std::string &)> onStateChangeCallback_ = nullptr;
+  RefPtr<TouchEventImpl> onTouch_;
+  RefPtr<FrameNode> lastTouchItem_ = nullptr;
+  RefPtr<FrameNode> currentTouchItem_ = nullptr;
+  // menuId in OverlayManager's map
+  int32_t targetId_ = -1;
 
-    AnimationOption animationOption_;
-    Placement menuPlacement_ = Placement::NONE;
-    bool isFirstShow_ = true;
-    bool isShowInSubWindow_ = true;
-    bool isShowHoverImage_ = false;
-    bool isStopHoverImageAnimation_ = false;
-    bool isShowHoverImagePreviewStartDrag_ = false;
-    MenuStatus menuStatus_ = MenuStatus::INIT;
-    bool hasTransitionEffect_ = false;
-    bool hasPreviewTransitionEffect_ = false;
-    RefPtr<FrameNode> filterColumnNode_;
-    MenuDumpInfo dumpInfo_;
-    bool hasCustomRadius_ = false;
-    float hoverImageToPreviewRate_ = -1.0;
-    float hoverImageToPreviewScale_ = -1.0;
-    bool isShowFromUser_ = false;
-    ACE_DISALLOW_COPY_AND_MOVE(MenuWrapperPattern);
+  AnimationOption animationOption_;
+  Placement menuPlacement_ = Placement::NONE;
+  bool isFirstShow_ = true;
+  bool isShowInSubWindow_ = true;
+  bool isShowHoverImage_ = false;
+  bool isStopHoverImageAnimation_ = false;
+  bool isShowHoverImagePreviewStartDrag_ = false;
+  MenuStatus menuStatus_ = MenuStatus::INIT;
+  bool hasTransitionEffect_ = false;
+  bool hasPreviewTransitionEffect_ = false;
+  RefPtr<FrameNode> filterColumnNode_;
+  MenuDumpInfo dumpInfo_;
+  bool hasCustomRadius_ = false;
+  float hoverImageToPreviewRate_ = -1.0;
+  float hoverImageToPreviewScale_ = -1.0;
+  bool isShowFromUser_ = false;
+  ACE_DISALLOW_COPY_AND_MOVE(MenuWrapperPattern);
 };
 } // namespace OHOS::Ace::NG
 

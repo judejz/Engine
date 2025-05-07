@@ -23,16 +23,17 @@
 namespace OHOS::Ace {
 class NavRouterModel {
 public:
-    static NavRouterModel* GetInstance();
-    virtual ~NavRouterModel() = default;
+  static NavRouterModel *GetInstance();
+  virtual ~NavRouterModel() = default;
 
-    virtual void Create() = 0;
-    virtual void SetOnStateChange(std::function<void(bool isActivated)>&& onStateChange) = 0;
-    virtual void SetNavRouteMode(int32_t value) = 0;
+  virtual void Create() = 0;
+  virtual void
+  SetOnStateChange(std::function<void(bool isActivated)> &&onStateChange) = 0;
+  virtual void SetNavRouteMode(int32_t value) = 0;
 
 private:
-    static std::unique_ptr<NavRouterModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<NavRouterModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

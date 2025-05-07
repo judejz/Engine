@@ -20,39 +20,40 @@ namespace OHOS {
 namespace AppExecFwk {
 class AbilityLifecycleExecutor {
 public:
-    AbilityLifecycleExecutor() = default;
-    virtual ~AbilityLifecycleExecutor() = default;
-    enum LifecycleState {
-        ACTIVE,
-        BACKGROUND,
-        INACTIVE,
-        INITIAL,
-        UNINITIALIZED,
-        STARTED_NEW,
-        FOREGROUND_NEW,
-        BACKGROUND_NEW,
-        STOPED_NEW
-    };
+  AbilityLifecycleExecutor() = default;
+  virtual ~AbilityLifecycleExecutor() = default;
+  enum LifecycleState {
+    ACTIVE,
+    BACKGROUND,
+    INACTIVE,
+    INITIAL,
+    UNINITIALIZED,
+    STARTED_NEW,
+    FOREGROUND_NEW,
+    BACKGROUND_NEW,
+    STOPED_NEW
+  };
 
-    /**
-     * @brief While Ability's lifecycle changes, dispatch lifecycle state.
-     *
-     * @param state  Lifecycle state.
-     */
-    void DispatchLifecycleState(const AbilityLifecycleExecutor::LifecycleState &state);
+  /**
+   * @brief While Ability's lifecycle changes, dispatch lifecycle state.
+   *
+   * @param state  Lifecycle state.
+   */
+  void
+  DispatchLifecycleState(const AbilityLifecycleExecutor::LifecycleState &state);
 
-    /**
-     * @brief Obtains the int value of the ability lifecycle state represented by the
-     * AbilityLifecycleExecutor.LifecycleState enum constant.
-     *
-     * @return return  Returns the int value of the ability lifecycle state represented
-     * by the AbilityLifecycleExecutor.LifecycleState enum constant.
-     */
-    int GetState() const;
+  /**
+   * @brief Obtains the int value of the ability lifecycle state represented by
+   * the AbilityLifecycleExecutor.LifecycleState enum constant.
+   *
+   * @return return  Returns the int value of the ability lifecycle state
+   * represented by the AbilityLifecycleExecutor.LifecycleState enum constant.
+   */
+  int GetState() const;
 
 private:
-    AbilityLifecycleExecutor::LifecycleState state_ = UNINITIALIZED;
+  AbilityLifecycleExecutor::LifecycleState state_ = UNINITIALIZED;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_RUNTIME_ABILITY_LIFECYCLE_EXECUTOR_H
+} // namespace AppExecFwk
+} // namespace OHOS
+#endif // OHOS_ABILITY_RUNTIME_ABILITY_LIFECYCLE_EXECUTOR_H

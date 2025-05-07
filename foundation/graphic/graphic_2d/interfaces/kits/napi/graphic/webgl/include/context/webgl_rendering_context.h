@@ -16,40 +16,42 @@
 #ifndef ROSENRENDER_ROSEN_WEBGL_RENDERING_CONTEXT
 #define ROSENRENDER_ROSEN_WEBGL_RENDERING_CONTEXT
 
-#include "webgl_rendering_context_base.h"
-#include "webgl_rendering_context_overloads.h"
-#include "webgl_rendering_context_base_impl.h"
 #include "napi/n_exporter.h"
+#include "webgl_rendering_context_base.h"
+#include "webgl_rendering_context_base_impl.h"
+#include "webgl_rendering_context_overloads.h"
 
 namespace OHOS {
 namespace Rosen {
-class WebGLRenderingContext : public WebGLRenderingContextBasicBase, public WebGLRenderingContextBase,
-    public WebGLRenderingContextOverloads, public NExporter {
+class WebGLRenderingContext : public WebGLRenderingContextBasicBase,
+                              public WebGLRenderingContextBase,
+                              public WebGLRenderingContextOverloads,
+                              public NExporter {
 public:
-    inline static const std::string className = "WebGLRenderingContext";
+  inline static const std::string className = "WebGLRenderingContext";
 
-    bool Export(napi_env env, napi_value exports) override;
+  bool Export(napi_env env, napi_value exports) override;
 
-    std::string GetClassName() override;
+  std::string GetClassName() override;
 
-    WebGLRenderingContext(napi_env env, napi_value exports);
+  WebGLRenderingContext(napi_env env, napi_value exports);
 
-    explicit WebGLRenderingContext() : WebGLRenderingContextBasicBase(), contextImpl_(0, this) {};
+  explicit WebGLRenderingContext()
+      : WebGLRenderingContextBasicBase(), contextImpl_(0, this){};
 
-    virtual ~WebGLRenderingContext();
+  virtual ~WebGLRenderingContext();
 
-    Impl::WebGLRenderingContextBaseImpl &GetWebGLRenderingContextImpl()
-    {
-        return contextImpl_;
-    }
+  Impl::WebGLRenderingContextBaseImpl &GetWebGLRenderingContextImpl() {
+    return contextImpl_;
+  }
 
-    void Init() override
-    {
-        WebGLRenderingContextBasicBase::Init();
-        contextImpl_.Init();
-    }
+  void Init() override {
+    WebGLRenderingContextBasicBase::Init();
+    contextImpl_.Init();
+  }
+
 private:
-    Impl::WebGLRenderingContextBaseImpl contextImpl_;
+  Impl::WebGLRenderingContextBaseImpl contextImpl_;
 };
 } // namespace Rosen
 } // namespace OHOS

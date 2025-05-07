@@ -22,30 +22,28 @@
 namespace OHOS::Ace {
 
 class SvgMaskComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(SvgMaskComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(SvgMaskComponent, ComponentGroup);
 
 public:
-    SvgMaskComponent();
-    explicit SvgMaskComponent(const std::list<RefPtr<Component>>& children);
-    ~SvgMaskComponent() override = default;
-    void InitDeclaration();
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  SvgMaskComponent();
+  explicit SvgMaskComponent(const std::list<RefPtr<Component>> &children);
+  ~SvgMaskComponent() override = default;
+  void InitDeclaration();
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    void SetDeclaration(const RefPtr<SvgMaskDeclaration>& declaration);
+  void SetDeclaration(const RefPtr<SvgMaskDeclaration> &declaration);
 
-    const RefPtr<SvgMaskDeclaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
+  const RefPtr<SvgMaskDeclaration> &GetDeclaration() const {
+    return declaration_;
+  }
 
-    void Inherit(const RefPtr<SvgBaseDeclaration>& parent)
-    {
-        declaration_->Inherit(parent);
-    }
+  void Inherit(const RefPtr<SvgBaseDeclaration> &parent) {
+    declaration_->Inherit(parent);
+  }
 
 private:
-    RefPtr<SvgMaskDeclaration> declaration_;
+  RefPtr<SvgMaskDeclaration> declaration_;
 };
 
 } // namespace OHOS::Ace

@@ -30,32 +30,32 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT ViewStackModel {
 public:
-    static ViewStackModel* GetInstance();
-    virtual ~ViewStackModel() = default;
+  static ViewStackModel *GetInstance();
+  virtual ~ViewStackModel() = default;
 
-    virtual void Push(const RefPtr<AceType>& node, bool isCustomView) = 0;
-    virtual void Pop() = 0;
-    virtual void PopContainer() = 0;
-    virtual void PushKey(const std::string& key) = 0;
-    virtual void PopKey() = 0;
-    virtual void NewScope() = 0;
-    virtual RefPtr<AceType> Finish() = 0;
-    virtual std::string ProcessViewId(const std::string& viewId) = 0;
-    virtual AnimationOption GetImplicitAnimationOption() = 0;
-    virtual void ClearVisualState() = 0;
-    virtual void SetVisualState(VisualState state) = 0;
-    virtual void StartGetAccessRecordingFor(int32_t elmtId) = 0;
-    virtual int32_t GetElmtIdToAccountFor() = 0;
-    virtual void SetElmtIdToAccountFor(int32_t elmtId) = 0;
-    virtual void StopGetAccessRecording() = 0;
-    virtual void ImplicitPopBeforeContinue() = 0;
-    virtual void GetAndPushFrameNode(const std::string& tag, int32_t elmtId) = 0;
-    virtual bool CheckTopNodeFirstBuilding() const = 0;
-    virtual bool IsEmptyStack() const = 0;
+  virtual void Push(const RefPtr<AceType> &node, bool isCustomView) = 0;
+  virtual void Pop() = 0;
+  virtual void PopContainer() = 0;
+  virtual void PushKey(const std::string &key) = 0;
+  virtual void PopKey() = 0;
+  virtual void NewScope() = 0;
+  virtual RefPtr<AceType> Finish() = 0;
+  virtual std::string ProcessViewId(const std::string &viewId) = 0;
+  virtual AnimationOption GetImplicitAnimationOption() = 0;
+  virtual void ClearVisualState() = 0;
+  virtual void SetVisualState(VisualState state) = 0;
+  virtual void StartGetAccessRecordingFor(int32_t elmtId) = 0;
+  virtual int32_t GetElmtIdToAccountFor() = 0;
+  virtual void SetElmtIdToAccountFor(int32_t elmtId) = 0;
+  virtual void StopGetAccessRecording() = 0;
+  virtual void ImplicitPopBeforeContinue() = 0;
+  virtual void GetAndPushFrameNode(const std::string &tag, int32_t elmtId) = 0;
+  virtual bool CheckTopNodeFirstBuilding() const = 0;
+  virtual bool IsEmptyStack() const = 0;
 
 private:
-    static std::unique_ptr<ViewStackModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<ViewStackModel> instance_;
+  static std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace

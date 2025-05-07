@@ -27,9 +27,9 @@
 namespace OHOS::Ace::NG {
 
 enum class ToggleType {
-    CHECKBOX = 0,
-    SWITCH,
-    BUTTON,
+  CHECKBOX = 0,
+  SWITCH,
+  BUTTON,
 };
 
 } // namespace OHOS::Ace::NG
@@ -38,31 +38,33 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT ToggleModel {
 public:
-    static ToggleModel* GetInstance();
-    virtual ~ToggleModel() = default;
+  static ToggleModel *GetInstance();
+  virtual ~ToggleModel() = default;
 
-    virtual void Create(NG::ToggleType toggleType, bool isOn) = 0;
-    virtual void SetSelectedColor(const std::optional<Color>& selectedColor) = 0;
-    virtual void SetSwitchPointColor(const Color& switchPointColor) = 0;
-    virtual void OnChange(NG::ChangeEvent&& onChange) = 0;
-    virtual void SetWidth(const Dimension& width) = 0;
-    virtual void SetHeight(const Dimension& height) = 0;
-    virtual void SetBackgroundColor(const Color& color, bool flag) {};
-    virtual bool IsToggle() = 0;
-    virtual void SetPadding(const NG::PaddingPropertyF& args, const NG::PaddingProperty& newArgs) = 0;
-    virtual void OnChangeEvent(NG::ChangeEvent&& onChangeEvent) = 0;
-    virtual void SetResponseRegion(const std::vector<DimensionRect>& responseRegion) = 0;
-    virtual void SetHoverEffect(HoverEffectType hoverEffect) = 0;
-    virtual void Pop() = 0;
-    virtual void SetPointRadius(const Dimension& switchPointRadius) {};
-    virtual void ResetPointRadius() {};
-    virtual void SetUnselectedColor(const Color& unselectedColor) {};
-    virtual void SetTrackBorderRadius(const Dimension& borderRadius) {};
-    virtual void ResetTrackBorderRadius() {};
+  virtual void Create(NG::ToggleType toggleType, bool isOn) = 0;
+  virtual void SetSelectedColor(const std::optional<Color> &selectedColor) = 0;
+  virtual void SetSwitchPointColor(const Color &switchPointColor) = 0;
+  virtual void OnChange(NG::ChangeEvent &&onChange) = 0;
+  virtual void SetWidth(const Dimension &width) = 0;
+  virtual void SetHeight(const Dimension &height) = 0;
+  virtual void SetBackgroundColor(const Color &color, bool flag){};
+  virtual bool IsToggle() = 0;
+  virtual void SetPadding(const NG::PaddingPropertyF &args,
+                          const NG::PaddingProperty &newArgs) = 0;
+  virtual void OnChangeEvent(NG::ChangeEvent &&onChangeEvent) = 0;
+  virtual void
+  SetResponseRegion(const std::vector<DimensionRect> &responseRegion) = 0;
+  virtual void SetHoverEffect(HoverEffectType hoverEffect) = 0;
+  virtual void Pop() = 0;
+  virtual void SetPointRadius(const Dimension &switchPointRadius){};
+  virtual void ResetPointRadius(){};
+  virtual void SetUnselectedColor(const Color &unselectedColor){};
+  virtual void SetTrackBorderRadius(const Dimension &borderRadius){};
+  virtual void ResetTrackBorderRadius(){};
 
 private:
-    static std::unique_ptr<ToggleModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<ToggleModel> instance_;
+  static std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace

@@ -18,33 +18,38 @@
 
 #include <cstdint>
 
-#include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_alert_dialog_ffi.h"
+#include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 extern "C" {
 typedef struct CButtonInfo {
-    const char* text;
-    uint32_t textColor;
+  const char *text;
+  uint32_t textColor;
 } CButtonInfo;
 
 struct NativeBaseOption {
-    NativeRectangle maskRect;
-    int32_t alignment;
-    NativeOffset offset;
-    bool isModal;
-    bool showInSubWindow;
+  NativeRectangle maskRect;
+  int32_t alignment;
+  NativeOffset offset;
+  bool isModal;
+  bool showInSubWindow;
 };
 
 using ShowDialogCallBack = void (*)(int32_t, int32_t);
 using ShowActionMenuCallBack = void (*)(int32_t, int32_t);
 
-CJ_EXPORT void* FfiPromptMallocButtons(int64_t size);
-CJ_EXPORT void FfiPromptShowToast(const char* message, int32_t duration, const char* bottom, int32_t mode);
-CJ_EXPORT void FfiPromptShowDialog(const char* title, const char* message, int32_t size,
-    CButtonInfo* buttonsInfo, ShowDialogCallBack callback);
-CJ_EXPORT void FfiPromptShowActionMenu(
-    const char* title, int32_t buttonSize, CButtonInfo* buttonsInfo, ShowActionMenuCallBack callback);
-CJ_EXPORT void FfiPromptOpenCustomDialog(void(*builder)(), NativeBaseOption options, void(*callback)(int32_t id));
+CJ_EXPORT void *FfiPromptMallocButtons(int64_t size);
+CJ_EXPORT void FfiPromptShowToast(const char *message, int32_t duration,
+                                  const char *bottom, int32_t mode);
+CJ_EXPORT void FfiPromptShowDialog(const char *title, const char *message,
+                                   int32_t size, CButtonInfo *buttonsInfo,
+                                   ShowDialogCallBack callback);
+CJ_EXPORT void FfiPromptShowActionMenu(const char *title, int32_t buttonSize,
+                                       CButtonInfo *buttonsInfo,
+                                       ShowActionMenuCallBack callback);
+CJ_EXPORT void FfiPromptOpenCustomDialog(void (*builder)(),
+                                         NativeBaseOption options,
+                                         void (*callback)(int32_t id));
 CJ_EXPORT void FfiPromptCloseCustomDialog(int32_t id);
 }
 

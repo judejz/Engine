@@ -15,9 +15,9 @@
 #include <parameter.h>
 #include <parameters.h>
 
-#include "gtest/gtest.h"
 #include "limit_number.h"
 #include "rs_test_util.h"
+#include "gtest/gtest.h"
 
 #include "pipeline/rs_main_thread.h"
 #include "pipeline/rs_render_engine.h"
@@ -44,37 +44,38 @@ constexpr int32_t INVALID_VALUE = -1;
 constexpr ScreenId DEFAULT_DISPLAY_SCREEN_ID = 0;
 class RSMainThreadTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    static void* CreateParallelSyncSignal(uint32_t count);
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+  static void *CreateParallelSyncSignal(uint32_t count);
 
 private:
-    static inline BufferRequestConfig requestConfig = {
-        .width = 0x100,
-        .height = 0x100,
-        .strideAlignment = 0x8,
-        .format = GRAPHIC_PIXEL_FMT_YCRCB_420_SP,
-        .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
-        .timeout = 0,
-    };
-    static inline BufferFlushConfig flushConfig = {
-        .damage = { .w = 0x100, .h = 0x100, },
-    };
+  static inline BufferRequestConfig requestConfig = {
+      .width = 0x100,
+      .height = 0x100,
+      .strideAlignment = 0x8,
+      .format = GRAPHIC_PIXEL_FMT_YCRCB_420_SP,
+      .usage =
+          BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
+      .timeout = 0,
+  };
+  static inline BufferFlushConfig flushConfig = {
+      .damage =
+          {
+              .w = 0x100,
+              .h = 0x100,
+          },
+  };
 };
 
-void RSMainThreadTest::SetUpTestCase()
-{
-    RSTestUtil::InitRenderNodeGC();
-}
+void RSMainThreadTest::SetUpTestCase() { RSTestUtil::InitRenderNodeGC(); }
 void RSMainThreadTest::TearDownTestCase() {}
 void RSMainThreadTest::SetUp() {}
 void RSMainThreadTest::TearDown() {}
-void* RSMainThreadTest::CreateParallelSyncSignal(uint32_t count)
-{
-    (void)(count);
-    return nullptr;
+void *RSMainThreadTest::CreateParallelSyncSignal(uint32_t count) {
+  (void)(count);
+  return nullptr;
 }
 
 /**
@@ -83,11 +84,10 @@ void* RSMainThreadTest::CreateParallelSyncSignal(uint32_t count)
  * @tc.type: FUNC
  * @tc.require: issueI60QXK
  */
-HWTEST_F(RSMainThreadTest, Start001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->Start();
+HWTEST_F(RSMainThreadTest, Start001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->Start();
 }
 
 /**
@@ -96,12 +96,11 @@ HWTEST_F(RSMainThreadTest, Start001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI60QXK
  */
-HWTEST_F(RSMainThreadTest, Start002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->runner_ = nullptr;
-    mainThread->Start();
+HWTEST_F(RSMainThreadTest, Start002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->runner_ = nullptr;
+  mainThread->Start();
 }
 
 /**
@@ -110,20 +109,19 @@ HWTEST_F(RSMainThreadTest, Start002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI60QXK
  */
-HWTEST_F(RSMainThreadTest, ProcessCommand, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    auto isUniRender = mainThread->isUniRender_;
-    mainThread->isUniRender_ = false;
-    mainThread->ProcessCommand();
-    mainThread->isUniRender_ = true;
-    mainThread->lastAnimateTimestamp_ = 0;
-    mainThread->timestamp_ = REFRESH_PERIOD + 1;
-    mainThread->context_->purgeType_ = RSContext::PurgeType::GENTLY;
-    mainThread->ProcessCommand();
-    mainThread->context_->purgeType_ = RSContext::PurgeType::STRONGLY;
-    mainThread->isUniRender_ = isUniRender;
+HWTEST_F(RSMainThreadTest, ProcessCommand, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  auto isUniRender = mainThread->isUniRender_;
+  mainThread->isUniRender_ = false;
+  mainThread->ProcessCommand();
+  mainThread->isUniRender_ = true;
+  mainThread->lastAnimateTimestamp_ = 0;
+  mainThread->timestamp_ = REFRESH_PERIOD + 1;
+  mainThread->context_->purgeType_ = RSContext::PurgeType::GENTLY;
+  mainThread->ProcessCommand();
+  mainThread->context_->purgeType_ = RSContext::PurgeType::STRONGLY;
+  mainThread->isUniRender_ = isUniRender;
 }
 
 /**
@@ -132,13 +130,12 @@ HWTEST_F(RSMainThreadTest, ProcessCommand, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI60QXK
  */
-HWTEST_F(RSMainThreadTest, RsEventParamDump, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    std::string str = "";
-    mainThread->RsEventParamDump(str);
-    ASSERT_TRUE(str.empty());
+HWTEST_F(RSMainThreadTest, RsEventParamDump, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  std::string str = "";
+  mainThread->RsEventParamDump(str);
+  ASSERT_TRUE(str.empty());
 }
 
 /**
@@ -147,12 +144,11 @@ HWTEST_F(RSMainThreadTest, RsEventParamDump, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI60QXK
  */
-HWTEST_F(RSMainThreadTest, RemoveRSEventDetector001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->InitRSEventDetector();
-    mainThread->RemoveRSEventDetector();
+HWTEST_F(RSMainThreadTest, RemoveRSEventDetector001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->InitRSEventDetector();
+  mainThread->RemoveRSEventDetector();
 }
 
 /**
@@ -161,11 +157,10 @@ HWTEST_F(RSMainThreadTest, RemoveRSEventDetector001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI60QXK
  */
-HWTEST_F(RSMainThreadTest, RemoveRSEventDetector002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->RemoveRSEventDetector();
+HWTEST_F(RSMainThreadTest, RemoveRSEventDetector002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->RemoveRSEventDetector();
 }
 
 /**
@@ -174,12 +169,11 @@ HWTEST_F(RSMainThreadTest, RemoveRSEventDetector002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI60QXK
  */
-HWTEST_F(RSMainThreadTest, InitRSEventDetector, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->rsCompositionTimeoutDetector_ = nullptr;
-    mainThread->InitRSEventDetector();
+HWTEST_F(RSMainThreadTest, InitRSEventDetector, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->rsCompositionTimeoutDetector_ = nullptr;
+  mainThread->InitRSEventDetector();
 }
 
 /**
@@ -188,12 +182,11 @@ HWTEST_F(RSMainThreadTest, InitRSEventDetector, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI60QXK
  */
-HWTEST_F(RSMainThreadTest, SetRSEventDetectorLoopStartTag001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->InitRSEventDetector();
-    mainThread->SetRSEventDetectorLoopStartTag();
+HWTEST_F(RSMainThreadTest, SetRSEventDetectorLoopStartTag001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->InitRSEventDetector();
+  mainThread->SetRSEventDetectorLoopStartTag();
 }
 
 /**
@@ -202,12 +195,11 @@ HWTEST_F(RSMainThreadTest, SetRSEventDetectorLoopStartTag001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI60QXK
  */
-HWTEST_F(RSMainThreadTest, SetRSEventDetectorLoopStartTag002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->rsCompositionTimeoutDetector_ = nullptr;
-    mainThread->SetRSEventDetectorLoopStartTag();
+HWTEST_F(RSMainThreadTest, SetRSEventDetectorLoopStartTag002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->rsCompositionTimeoutDetector_ = nullptr;
+  mainThread->SetRSEventDetectorLoopStartTag();
 }
 
 /**
@@ -216,17 +208,17 @@ HWTEST_F(RSMainThreadTest, SetRSEventDetectorLoopStartTag002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI60QXK
  */
-HWTEST_F(RSMainThreadTest, SetRSEventDetectorLoopFinishTag001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->InitRSEventDetector();
-    auto isUniRender = mainThread->isUniRender_;
-    mainThread->isUniRender_ = false;
-    mainThread->SetRSEventDetectorLoopFinishTag();
-    mainThread->isUniRender_ = true;
-    mainThread->SetRSEventDetectorLoopFinishTag();
-    mainThread->isUniRender_ = isUniRender;
+HWTEST_F(RSMainThreadTest, SetRSEventDetectorLoopFinishTag001,
+         TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->InitRSEventDetector();
+  auto isUniRender = mainThread->isUniRender_;
+  mainThread->isUniRender_ = false;
+  mainThread->SetRSEventDetectorLoopFinishTag();
+  mainThread->isUniRender_ = true;
+  mainThread->SetRSEventDetectorLoopFinishTag();
+  mainThread->isUniRender_ = isUniRender;
 }
 
 /**
@@ -235,12 +227,12 @@ HWTEST_F(RSMainThreadTest, SetRSEventDetectorLoopFinishTag001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI60QXK
  */
-HWTEST_F(RSMainThreadTest, SetRSEventDetectorLoopFinishTag002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->rsCompositionTimeoutDetector_ = nullptr;
-    mainThread->SetRSEventDetectorLoopFinishTag();
+HWTEST_F(RSMainThreadTest, SetRSEventDetectorLoopFinishTag002,
+         TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->rsCompositionTimeoutDetector_ = nullptr;
+  mainThread->SetRSEventDetectorLoopFinishTag();
 }
 
 /**
@@ -249,13 +241,12 @@ HWTEST_F(RSMainThreadTest, SetRSEventDetectorLoopFinishTag002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI60QXK
  */
-HWTEST_F(RSMainThreadTest, WaitUtilUniRenderFinished, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->NotifyUniRenderFinish();
-    mainThread->WaitUtilUniRenderFinished();
-    ASSERT_EQ(mainThread->uniRenderFinished_, true);
+HWTEST_F(RSMainThreadTest, WaitUtilUniRenderFinished, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->NotifyUniRenderFinish();
+  mainThread->WaitUtilUniRenderFinished();
+  ASSERT_EQ(mainThread->uniRenderFinished_, true);
 }
 
 /**
@@ -264,26 +255,25 @@ HWTEST_F(RSMainThreadTest, WaitUtilUniRenderFinished, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI60QXK
  */
-HWTEST_F(RSMainThreadTest, ProcessCommandForDividedRender001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->ProcessCommandForDividedRender();
+HWTEST_F(RSMainThreadTest, ProcessCommandForDividedRender001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->ProcessCommandForDividedRender();
 }
 
 /**
  * @tc.name: CalcOcclusion
- * @tc.desc: Test RSMainThreadTest.CalcOcclusion, doWindowAnimate_ is false, isUniRender_ is true
+ * @tc.desc: Test RSMainThreadTest.CalcOcclusion, doWindowAnimate_ is false,
+ * isUniRender_ is true
  * @tc.type: FUNC
  * @tc.require: issueI60QXK
  */
-HWTEST_F(RSMainThreadTest, CalcOcclusion, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->doWindowAnimate_ = false;
-    mainThread->isUniRender_ = true;
-    mainThread->CalcOcclusion();
+HWTEST_F(RSMainThreadTest, CalcOcclusion, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->doWindowAnimate_ = false;
+  mainThread->isUniRender_ = true;
+  mainThread->CalcOcclusion();
 }
 
 /**
@@ -292,12 +282,11 @@ HWTEST_F(RSMainThreadTest, CalcOcclusion, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI60QXK
  */
-HWTEST_F(RSMainThreadTest, Animate001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->doWindowAnimate_ = false;
-    mainThread->Animate(0);
+HWTEST_F(RSMainThreadTest, Animate001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->doWindowAnimate_ = false;
+  mainThread->Animate(0);
 }
 
 /**
@@ -306,12 +295,11 @@ HWTEST_F(RSMainThreadTest, Animate001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI60QXK
  */
-HWTEST_F(RSMainThreadTest, Animate002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->doWindowAnimate_ = true;
-    mainThread->Animate(0);
+HWTEST_F(RSMainThreadTest, Animate002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->doWindowAnimate_ = true;
+  mainThread->Animate(0);
 }
 
 /**
@@ -320,11 +308,10 @@ HWTEST_F(RSMainThreadTest, Animate002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI60QXK
  */
-HWTEST_F(RSMainThreadTest, UnRegisterOcclusionChangeCallback, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->UnRegisterOcclusionChangeCallback(0);
+HWTEST_F(RSMainThreadTest, UnRegisterOcclusionChangeCallback, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->UnRegisterOcclusionChangeCallback(0);
 }
 
 /**
@@ -333,26 +320,25 @@ HWTEST_F(RSMainThreadTest, UnRegisterOcclusionChangeCallback, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI60QXK
  */
-HWTEST_F(RSMainThreadTest, RenderServiceTreeDump, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    std::string str = "";
-    mainThread->RenderServiceTreeDump(str);
+HWTEST_F(RSMainThreadTest, RenderServiceTreeDump, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  std::string str = "";
+  mainThread->RenderServiceTreeDump(str);
 }
 
 /**
  * @tc.name: SetFocusAppInfo
- * @tc.desc: Test RSMainThreadTest.SetFocusAppInfo, input pid, uid is -1, str is an empty string
+ * @tc.desc: Test RSMainThreadTest.SetFocusAppInfo, input pid, uid is -1, str is
+ * an empty string
  * @tc.type: FUNC
  * @tc.require: issueI60QXK
  */
-HWTEST_F(RSMainThreadTest, SetFocusAppInfo, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    std::string str = "";
-    int32_t pid = INVALID_VALUE;
-    int32_t uid = INVALID_VALUE;
-    mainThread->SetFocusAppInfo(pid, uid, str, str, 0);
+HWTEST_F(RSMainThreadTest, SetFocusAppInfo, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  std::string str = "";
+  int32_t pid = INVALID_VALUE;
+  int32_t uid = INVALID_VALUE;
+  mainThread->SetFocusAppInfo(pid, uid, str, str, 0);
 }
 
 /**
@@ -361,70 +347,72 @@ HWTEST_F(RSMainThreadTest, SetFocusAppInfo, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9LOXQ
  */
-HWTEST_F(RSMainThreadTest, SetFocusAppInfo002, TestSize.Level2)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
+HWTEST_F(RSMainThreadTest, SetFocusAppInfo002, TestSize.Level2) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
 
-    NodeId id = 0;
-    auto oldFocusNode = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
-    auto newFocusNode = std::make_shared<RSSurfaceRenderNode>(id + 1, mainThread->context_);
-    mainThread->focusNodeId_ = oldFocusNode->GetId();
+  NodeId id = 0;
+  auto oldFocusNode =
+      std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
+  auto newFocusNode =
+      std::make_shared<RSSurfaceRenderNode>(id + 1, mainThread->context_);
+  mainThread->focusNodeId_ = oldFocusNode->GetId();
 
-    std::string str = "";
-    int32_t pid = INVALID_VALUE;
-    int32_t uid = INVALID_VALUE;
-    mainThread->SetFocusAppInfo(pid, uid, str, str, newFocusNode->GetId());
-    ASSERT_EQ(mainThread->GetFocusNodeId(), newFocusNode->GetId());
+  std::string str = "";
+  int32_t pid = INVALID_VALUE;
+  int32_t uid = INVALID_VALUE;
+  mainThread->SetFocusAppInfo(pid, uid, str, str, newFocusNode->GetId());
+  ASSERT_EQ(mainThread->GetFocusNodeId(), newFocusNode->GetId());
 }
 
 /**
  * @tc.name: ProcessSyncRSTransactionData001
- * @tc.desc: Test ProcessSyncRSTransactionData when TransactionData do not need sync
+ * @tc.desc: Test ProcessSyncRSTransactionData when TransactionData do not need
+ * sync
  * @tc.type: FUNC
  * @tc.require: issueI6Q9A2
  */
-HWTEST_F(RSMainThreadTest, ProcessSyncRSTransactionData001, TestSize.Level1)
-{
-    // when IsNeedSync() is false
-    auto mainThread = RSMainThread::Instance();
-    auto rsTransactionData = std::make_unique<RSTransactionData>();
-    pid_t pid = 0;
-    rsTransactionData->SetSyncId(1);
-    mainThread->ProcessSyncRSTransactionData(rsTransactionData, pid);
-    ASSERT_EQ(mainThread->syncTransactionData_.empty(), false);
+HWTEST_F(RSMainThreadTest, ProcessSyncRSTransactionData001, TestSize.Level1) {
+  // when IsNeedSync() is false
+  auto mainThread = RSMainThread::Instance();
+  auto rsTransactionData = std::make_unique<RSTransactionData>();
+  pid_t pid = 0;
+  rsTransactionData->SetSyncId(1);
+  mainThread->ProcessSyncRSTransactionData(rsTransactionData, pid);
+  ASSERT_EQ(mainThread->syncTransactionData_.empty(), false);
 
-    // when syncTransactionData_ is not empty and SyncId is larger
-    rsTransactionData = std::make_unique<RSTransactionData>();
-    rsTransactionData->MarkNeedSync();
-    rsTransactionData->SetSyncId(0);
-    mainThread->ProcessSyncRSTransactionData(rsTransactionData, pid);
-    ASSERT_EQ(mainThread->syncTransactionData_.empty(), false);
+  // when syncTransactionData_ is not empty and SyncId is larger
+  rsTransactionData = std::make_unique<RSTransactionData>();
+  rsTransactionData->MarkNeedSync();
+  rsTransactionData->SetSyncId(0);
+  mainThread->ProcessSyncRSTransactionData(rsTransactionData, pid);
+  ASSERT_EQ(mainThread->syncTransactionData_.empty(), false);
 
-    // when syncTransactionData_ is not empty and SyncId is equal or smaller
-    rsTransactionData->SetSyncTransactionNum(1);
-    rsTransactionData->SetSyncId(1);
-    mainThread->ProcessSyncRSTransactionData(rsTransactionData, pid);
-    ASSERT_EQ(mainThread->syncTransactionData_.empty(), false);
+  // when syncTransactionData_ is not empty and SyncId is equal or smaller
+  rsTransactionData->SetSyncTransactionNum(1);
+  rsTransactionData->SetSyncId(1);
+  mainThread->ProcessSyncRSTransactionData(rsTransactionData, pid);
+  ASSERT_EQ(mainThread->syncTransactionData_.empty(), false);
 }
 
 /**
  * @tc.name: ProcessSyncRSTransactionData002
- * @tc.desc: Test ProcessSyncRSTransactionData when TransactionData do not need sync
+ * @tc.desc: Test ProcessSyncRSTransactionData when TransactionData do not need
+ * sync
  * @tc.type: FUNC
  * @tc.require: issueI6Q9A2
  */
-HWTEST_F(RSMainThreadTest, ProcessSyncRSTransactionData002, TestSize.Level1)
-{
-    // when IsNeedSync() is true & syncTransactionData_ is empty & isNeedCloseSync is true
-    auto mainThread = RSMainThread::Instance();
-    auto rsTransactionData = std::make_unique<RSTransactionData>();
-    pid_t pid = 0;
-    rsTransactionData->MarkNeedSync();
-    rsTransactionData->MarkNeedCloseSync();
-    rsTransactionData->SetSyncTransactionNum(1);
-    mainThread->ProcessSyncRSTransactionData(rsTransactionData, pid);
-    ASSERT_EQ(mainThread->syncTransactionData_.empty(), false);
+HWTEST_F(RSMainThreadTest, ProcessSyncRSTransactionData002, TestSize.Level1) {
+  // when IsNeedSync() is true & syncTransactionData_ is empty & isNeedCloseSync
+  // is true
+  auto mainThread = RSMainThread::Instance();
+  auto rsTransactionData = std::make_unique<RSTransactionData>();
+  pid_t pid = 0;
+  rsTransactionData->MarkNeedSync();
+  rsTransactionData->MarkNeedCloseSync();
+  rsTransactionData->SetSyncTransactionNum(1);
+  mainThread->ProcessSyncRSTransactionData(rsTransactionData, pid);
+  ASSERT_EQ(mainThread->syncTransactionData_.empty(), false);
 }
 
 /**
@@ -433,24 +421,23 @@ HWTEST_F(RSMainThreadTest, ProcessSyncRSTransactionData002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6Q9A2
  */
-HWTEST_F(RSMainThreadTest, ProcessSyncTransactionCount, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    auto rsTransactionData = std::make_unique<RSTransactionData>();
+HWTEST_F(RSMainThreadTest, ProcessSyncTransactionCount, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  auto rsTransactionData = std::make_unique<RSTransactionData>();
 
-    rsTransactionData->SetParentPid(-1);
-    mainThread->ProcessSyncTransactionCount(rsTransactionData);
-    auto parentPid = rsTransactionData->GetParentPid();
-    ASSERT_EQ(parentPid, -1);
+  rsTransactionData->SetParentPid(-1);
+  mainThread->ProcessSyncTransactionCount(rsTransactionData);
+  auto parentPid = rsTransactionData->GetParentPid();
+  ASSERT_EQ(parentPid, -1);
 
-    rsTransactionData->SetSyncTransactionNum(1);
-    mainThread->ProcessSyncTransactionCount(rsTransactionData);
-    ASSERT_EQ(rsTransactionData->GetSyncTransactionNum(), 1);
+  rsTransactionData->SetSyncTransactionNum(1);
+  mainThread->ProcessSyncTransactionCount(rsTransactionData);
+  ASSERT_EQ(rsTransactionData->GetSyncTransactionNum(), 1);
 
-    rsTransactionData->MarkNeedCloseSync();
-    mainThread->ProcessSyncTransactionCount(rsTransactionData);
-    mainThread->StartSyncTransactionFallbackTask(rsTransactionData);
-    ASSERT_EQ(rsTransactionData->IsNeedCloseSync(), true);
+  rsTransactionData->MarkNeedCloseSync();
+  mainThread->ProcessSyncTransactionCount(rsTransactionData);
+  mainThread->StartSyncTransactionFallbackTask(rsTransactionData);
+  ASSERT_EQ(rsTransactionData->IsNeedCloseSync(), true);
 }
 
 /**
@@ -459,12 +446,11 @@ HWTEST_F(RSMainThreadTest, ProcessSyncTransactionCount, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6Q9A2
  */
-HWTEST_F(RSMainThreadTest, GetContext, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    auto& context = mainThread->GetContext();
-    uint64_t time = 0;
-    ASSERT_EQ(context.GetTransactionTimestamp(), time);
+HWTEST_F(RSMainThreadTest, GetContext, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  auto &context = mainThread->GetContext();
+  uint64_t time = 0;
+  ASSERT_EQ(context.GetTransactionTimestamp(), time);
 }
 
 /**
@@ -473,17 +459,16 @@ HWTEST_F(RSMainThreadTest, GetContext, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6Q9A2
  */
-HWTEST_F(RSMainThreadTest, ClassifyRSTransactionData001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    mainThread->pendingEffectiveCommands_.clear();
-    auto rsTransactionData = std::make_unique<RSTransactionData>();
-    std::unique_ptr<RSCommand> command = nullptr;
-    NodeId nodeId = 0;
-    FollowType followType = FollowType::NONE;
-    rsTransactionData->AddCommand(command, nodeId, followType);
-    mainThread->ClassifyRSTransactionData(rsTransactionData);
-    ASSERT_EQ(mainThread->pendingEffectiveCommands_.empty(), true);
+HWTEST_F(RSMainThreadTest, ClassifyRSTransactionData001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  mainThread->pendingEffectiveCommands_.clear();
+  auto rsTransactionData = std::make_unique<RSTransactionData>();
+  std::unique_ptr<RSCommand> command = nullptr;
+  NodeId nodeId = 0;
+  FollowType followType = FollowType::NONE;
+  rsTransactionData->AddCommand(command, nodeId, followType);
+  mainThread->ClassifyRSTransactionData(rsTransactionData);
+  ASSERT_EQ(mainThread->pendingEffectiveCommands_.empty(), true);
 }
 
 /**
@@ -492,17 +477,16 @@ HWTEST_F(RSMainThreadTest, ClassifyRSTransactionData001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6R34I
  */
-HWTEST_F(RSMainThreadTest, ClassifyRSTransactionData002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    mainThread->pendingEffectiveCommands_.clear();
-    auto rsTransactionData = std::make_unique<RSTransactionData>();
-    std::unique_ptr<RSCommand> command = nullptr;
-    NodeId nodeId = 1;
-    FollowType followType = FollowType::NONE;
-    rsTransactionData->AddCommand(command, nodeId, followType);
-    mainThread->ClassifyRSTransactionData(rsTransactionData);
-    ASSERT_EQ(mainThread->pendingEffectiveCommands_.empty(), true);
+HWTEST_F(RSMainThreadTest, ClassifyRSTransactionData002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  mainThread->pendingEffectiveCommands_.clear();
+  auto rsTransactionData = std::make_unique<RSTransactionData>();
+  std::unique_ptr<RSCommand> command = nullptr;
+  NodeId nodeId = 1;
+  FollowType followType = FollowType::NONE;
+  rsTransactionData->AddCommand(command, nodeId, followType);
+  mainThread->ClassifyRSTransactionData(rsTransactionData);
+  ASSERT_EQ(mainThread->pendingEffectiveCommands_.empty(), true);
 }
 
 /**
@@ -511,17 +495,16 @@ HWTEST_F(RSMainThreadTest, ClassifyRSTransactionData002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6R34I
  */
-HWTEST_F(RSMainThreadTest, ClassifyRSTransactionData003, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    mainThread->pendingEffectiveCommands_.clear();
-    auto rsTransactionData = std::make_unique<RSTransactionData>();
-    std::unique_ptr<RSCommand> command = nullptr;
-    NodeId nodeId = 1;
-    FollowType followType = FollowType::FOLLOW_TO_PARENT;
-    rsTransactionData->AddCommand(command, nodeId, followType);
-    mainThread->ClassifyRSTransactionData(rsTransactionData);
-    ASSERT_EQ(mainThread->cachedCommands_[nodeId].empty(), true);
+HWTEST_F(RSMainThreadTest, ClassifyRSTransactionData003, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  mainThread->pendingEffectiveCommands_.clear();
+  auto rsTransactionData = std::make_unique<RSTransactionData>();
+  std::unique_ptr<RSCommand> command = nullptr;
+  NodeId nodeId = 1;
+  FollowType followType = FollowType::FOLLOW_TO_PARENT;
+  rsTransactionData->AddCommand(command, nodeId, followType);
+  mainThread->ClassifyRSTransactionData(rsTransactionData);
+  ASSERT_EQ(mainThread->cachedCommands_[nodeId].empty(), true);
 }
 
 /**
@@ -530,37 +513,36 @@ HWTEST_F(RSMainThreadTest, ClassifyRSTransactionData003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6R34I
  */
-HWTEST_F(RSMainThreadTest, ClassifyRSTransactionData004, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    // build the NodeTree
-    NodeId nodeId = 1;
-    std::weak_ptr<RSContext> context = {};
-    auto node = std::make_shared<RSBaseRenderNode>(nodeId, context);
-    auto childNode = std::make_shared<RSBaseRenderNode>(nodeId + 1, context);
-    int index = 0;
-    node->SetIsOnTheTree(true);
-    node->AddChild(node, index);
-    ASSERT_EQ(static_cast<int>(node->GetChildrenCount()), 0);
-    node->AddChild(childNode, index);
-    ASSERT_EQ(static_cast<int>(node->GetChildrenCount()), 1);
-    ASSERT_TRUE(childNode->IsOnTheTree());
+HWTEST_F(RSMainThreadTest, ClassifyRSTransactionData004, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  // build the NodeTree
+  NodeId nodeId = 1;
+  std::weak_ptr<RSContext> context = {};
+  auto node = std::make_shared<RSBaseRenderNode>(nodeId, context);
+  auto childNode = std::make_shared<RSBaseRenderNode>(nodeId + 1, context);
+  int index = 0;
+  node->SetIsOnTheTree(true);
+  node->AddChild(node, index);
+  ASSERT_EQ(static_cast<int>(node->GetChildrenCount()), 0);
+  node->AddChild(childNode, index);
+  ASSERT_EQ(static_cast<int>(node->GetChildrenCount()), 1);
+  ASSERT_TRUE(childNode->IsOnTheTree());
 
-    mainThread->cachedCommands_.clear();
-    auto rsTransactionData = std::make_unique<RSTransactionData>();
-    std::unique_ptr<RSCommand> command = nullptr;
-    FollowType followType = FollowType::FOLLOW_TO_SELF;
-    rsTransactionData->AddCommand(command, nodeId, followType);
-    mainThread->ClassifyRSTransactionData(rsTransactionData);
-    ASSERT_EQ(mainThread->cachedCommands_[nodeId].empty(), true);
+  mainThread->cachedCommands_.clear();
+  auto rsTransactionData = std::make_unique<RSTransactionData>();
+  std::unique_ptr<RSCommand> command = nullptr;
+  FollowType followType = FollowType::FOLLOW_TO_SELF;
+  rsTransactionData->AddCommand(command, nodeId, followType);
+  mainThread->ClassifyRSTransactionData(rsTransactionData);
+  ASSERT_EQ(mainThread->cachedCommands_[nodeId].empty(), true);
 
-    mainThread->cachedCommands_.clear();
-    rsTransactionData = std::make_unique<RSTransactionData>();
-    command = nullptr;
-    followType = FollowType::FOLLOW_TO_PARENT;
-    rsTransactionData->AddCommand(command, nodeId + 1, followType);
-    mainThread->ClassifyRSTransactionData(rsTransactionData);
-    ASSERT_EQ(mainThread->cachedCommands_[nodeId + 1].empty(), true);
+  mainThread->cachedCommands_.clear();
+  rsTransactionData = std::make_unique<RSTransactionData>();
+  command = nullptr;
+  followType = FollowType::FOLLOW_TO_PARENT;
+  rsTransactionData->AddCommand(command, nodeId + 1, followType);
+  mainThread->ClassifyRSTransactionData(rsTransactionData);
+  ASSERT_EQ(mainThread->cachedCommands_[nodeId + 1].empty(), true);
 }
 
 /**
@@ -569,33 +551,34 @@ HWTEST_F(RSMainThreadTest, ClassifyRSTransactionData004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6Q9A2
  */
-HWTEST_F(RSMainThreadTest, AddActiveNode, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    mainThread->context_->activeNodesInRoot_.clear();
-    // invalid nodeid
-    NodeId id = INVALID_NODEID;
-    auto node = std::make_shared<RSRenderNode>(id, mainThread->context_);
-    mainThread->context_->AddActiveNode(node);
-    ASSERT_EQ(static_cast<int>(mainThread->context_->activeNodesInRoot_.size()), 0);
+HWTEST_F(RSMainThreadTest, AddActiveNode, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  mainThread->context_->activeNodesInRoot_.clear();
+  // invalid nodeid
+  NodeId id = INVALID_NODEID;
+  auto node = std::make_shared<RSRenderNode>(id, mainThread->context_);
+  mainThread->context_->AddActiveNode(node);
+  ASSERT_EQ(static_cast<int>(mainThread->context_->activeNodesInRoot_.size()),
+            0);
 }
 
 /**
  * @tc.name: CheckAndUpdateInstanceContentStaticStatus01
- * @tc.desc: Test static instance(no dirty) would be classify as only basic geo transform
+ * @tc.desc: Test static instance(no dirty) would be classify as only basic geo
+ * transform
  * @tc.type: FUNC
  * @tc.require: issueI8IXTX
  */
-HWTEST_F(RSMainThreadTest, CheckAndUpdateInstanceContentStaticStatus01, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    mainThread->context_->activeNodesInRoot_.clear();
-    // valid nodeid
-    NodeId id = 1;
-    auto node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
-    ASSERT_NE(node, nullptr);
-    mainThread->CheckAndUpdateInstanceContentStaticStatus(node);
-    ASSERT_EQ(node->GetSurfaceCacheContentStatic(), true);
+HWTEST_F(RSMainThreadTest, CheckAndUpdateInstanceContentStaticStatus01,
+         TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  mainThread->context_->activeNodesInRoot_.clear();
+  // valid nodeid
+  NodeId id = 1;
+  auto node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
+  ASSERT_NE(node, nullptr);
+  mainThread->CheckAndUpdateInstanceContentStaticStatus(node);
+  ASSERT_EQ(node->GetSurfaceCacheContentStatic(), true);
 }
 
 /**
@@ -604,127 +587,136 @@ HWTEST_F(RSMainThreadTest, CheckAndUpdateInstanceContentStaticStatus01, TestSize
  * @tc.type: FUNC
  * @tc.require: issueI8IXTX
  */
-HWTEST_F(RSMainThreadTest, CheckAndUpdateInstanceContentStaticStatus02, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    mainThread->context_->activeNodesInRoot_.clear();
-    // valid nodeid
-    NodeId id = 1;
-    auto node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
-    ASSERT_NE(node, nullptr);
-    node->SetIsOnTheTree(true, id, id);
-    node->SetContentDirty();
-    mainThread->context_->AddActiveNode(node);
-    ASSERT_EQ(static_cast<int>(mainThread->context_->activeNodesInRoot_.size()), 1);
-    mainThread->CheckAndUpdateInstanceContentStaticStatus(node);
-    ASSERT_EQ(node->GetSurfaceCacheContentStatic(), false);
+HWTEST_F(RSMainThreadTest, CheckAndUpdateInstanceContentStaticStatus02,
+         TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  mainThread->context_->activeNodesInRoot_.clear();
+  // valid nodeid
+  NodeId id = 1;
+  auto node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
+  ASSERT_NE(node, nullptr);
+  node->SetIsOnTheTree(true, id, id);
+  node->SetContentDirty();
+  mainThread->context_->AddActiveNode(node);
+  ASSERT_EQ(static_cast<int>(mainThread->context_->activeNodesInRoot_.size()),
+            1);
+  mainThread->CheckAndUpdateInstanceContentStaticStatus(node);
+  ASSERT_EQ(node->GetSurfaceCacheContentStatic(), false);
 }
 
 /**
  * @tc.name: IsNeedProcessBySingleFrameComposerTest001
- * @tc.desc: Test IsNeedProcessBySingleFrameComposerTest when TransactionData is null
+ * @tc.desc: Test IsNeedProcessBySingleFrameComposerTest when TransactionData is
+ * null
  * @tc.type: FUNC
  * @tc.require: issueI9HPBS
  */
-HWTEST_F(RSMainThreadTest, IsNeedProcessBySingleFrameComposerTest001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    std::unique_ptr<RSTransactionData> transactionData = nullptr;
-    ASSERT_FALSE(mainThread->IsNeedProcessBySingleFrameComposer(transactionData));
-    transactionData = std::make_unique<RSTransactionData>();
-    mainThread->isUniRender_ = true;
-    ASSERT_FALSE(mainThread->IsNeedProcessBySingleFrameComposer(transactionData));
+HWTEST_F(RSMainThreadTest, IsNeedProcessBySingleFrameComposerTest001,
+         TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  std::unique_ptr<RSTransactionData> transactionData = nullptr;
+  ASSERT_FALSE(mainThread->IsNeedProcessBySingleFrameComposer(transactionData));
+  transactionData = std::make_unique<RSTransactionData>();
+  mainThread->isUniRender_ = true;
+  ASSERT_FALSE(mainThread->IsNeedProcessBySingleFrameComposer(transactionData));
 }
 
 /**
  * @tc.name: IsNeedProcessBySingleFrameComposerTest002
- * @tc.desc: Test IsNeedProcessBySingleFrameComposerTest when SingleFrameComposer enabled by app process
+ * @tc.desc: Test IsNeedProcessBySingleFrameComposerTest when
+ * SingleFrameComposer enabled by app process
  * @tc.type: FUNC
  * @tc.require: issueI9HPBS
  */
-HWTEST_F(RSMainThreadTest, IsNeedProcessBySingleFrameComposerTest002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    auto transactionData = std::make_unique<RSTransactionData>();
-    mainThread->isUniRender_ = true;
-    pid_t pid = 1;
-    transactionData->SetSendingPid(pid);
-    RSSingleFrameComposer::AddOrRemoveAppPidToMap(true, pid);
-    ASSERT_TRUE(mainThread->IsNeedProcessBySingleFrameComposer(transactionData));
+HWTEST_F(RSMainThreadTest, IsNeedProcessBySingleFrameComposerTest002,
+         TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  auto transactionData = std::make_unique<RSTransactionData>();
+  mainThread->isUniRender_ = true;
+  pid_t pid = 1;
+  transactionData->SetSendingPid(pid);
+  RSSingleFrameComposer::AddOrRemoveAppPidToMap(true, pid);
+  ASSERT_TRUE(mainThread->IsNeedProcessBySingleFrameComposer(transactionData));
 }
 
 /**
  * @tc.name: IsNeedProcessBySingleFrameComposerTest003
- * @tc.desc: Test IsNeedProcessBySingleFrameComposerTest when animation node exists
+ * @tc.desc: Test IsNeedProcessBySingleFrameComposerTest when animation node
+ * exists
  * @tc.type: FUNC
  * @tc.require: issueI9HPBS
  */
-HWTEST_F(RSMainThreadTest, IsNeedProcessBySingleFrameComposerTest003, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    auto transactionData = std::make_unique<RSTransactionData>();
-    mainThread->isUniRender_ = true;
-    pid_t pid = 1;
-    transactionData->SetSendingPid(pid);
-    RSSingleFrameComposer::AddOrRemoveAppPidToMap(true, pid);
+HWTEST_F(RSMainThreadTest, IsNeedProcessBySingleFrameComposerTest003,
+         TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  auto transactionData = std::make_unique<RSTransactionData>();
+  mainThread->isUniRender_ = true;
+  pid_t pid = 1;
+  transactionData->SetSendingPid(pid);
+  RSSingleFrameComposer::AddOrRemoveAppPidToMap(true, pid);
 
-    NodeId id = 1;
-    auto node = std::make_shared<RSRenderNode>(id, mainThread->context_);
-    mainThread->context_->RegisterAnimatingRenderNode(node);
-    ASSERT_FALSE(mainThread->IsNeedProcessBySingleFrameComposer(transactionData));
+  NodeId id = 1;
+  auto node = std::make_shared<RSRenderNode>(id, mainThread->context_);
+  mainThread->context_->RegisterAnimatingRenderNode(node);
+  ASSERT_FALSE(mainThread->IsNeedProcessBySingleFrameComposer(transactionData));
 }
 
 /**
  * @tc.name: IsNeedProcessBySingleFrameComposerTest004
- * @tc.desc: Test IsNeedProcessBySingleFrameComposerTest when multi-window shown on screen
+ * @tc.desc: Test IsNeedProcessBySingleFrameComposerTest when multi-window shown
+ * on screen
  * @tc.type: FUNC
  * @tc.require: issueI9HPBS
  */
-HWTEST_F(RSMainThreadTest, IsNeedProcessBySingleFrameComposerTest004, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    auto transactionData = std::make_unique<RSTransactionData>();
-    mainThread->isUniRender_ = true;
-    pid_t pid = 1;
-    transactionData->SetSendingPid(pid);
-    RSSingleFrameComposer::AddOrRemoveAppPidToMap(true, pid);
+HWTEST_F(RSMainThreadTest, IsNeedProcessBySingleFrameComposerTest004,
+         TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  auto transactionData = std::make_unique<RSTransactionData>();
+  mainThread->isUniRender_ = true;
+  pid_t pid = 1;
+  transactionData->SetSendingPid(pid);
+  RSSingleFrameComposer::AddOrRemoveAppPidToMap(true, pid);
 
-    NodeId firstWindowNodeId = 2;
-    auto firstWindowNode = std::make_shared<RSSurfaceRenderNode>(firstWindowNodeId, mainThread->context_);
-    firstWindowNode->SetSurfaceNodeType(RSSurfaceNodeType::LEASH_WINDOW_NODE);
-    NodeId firstWindowChildNodeId = 3;
-    auto firstWindowChildNode = std::make_shared<RSSurfaceRenderNode>(firstWindowChildNodeId, mainThread->context_);
-    firstWindowChildNode->MarkUIHidden(false);
-    firstWindowNode->AddChild(firstWindowChildNode);
-    firstWindowNode->GenerateFullChildrenList();
-    mainThread->context_->nodeMap.RegisterRenderNode(firstWindowNode);
+  NodeId firstWindowNodeId = 2;
+  auto firstWindowNode = std::make_shared<RSSurfaceRenderNode>(
+      firstWindowNodeId, mainThread->context_);
+  firstWindowNode->SetSurfaceNodeType(RSSurfaceNodeType::LEASH_WINDOW_NODE);
+  NodeId firstWindowChildNodeId = 3;
+  auto firstWindowChildNode = std::make_shared<RSSurfaceRenderNode>(
+      firstWindowChildNodeId, mainThread->context_);
+  firstWindowChildNode->MarkUIHidden(false);
+  firstWindowNode->AddChild(firstWindowChildNode);
+  firstWindowNode->GenerateFullChildrenList();
+  mainThread->context_->nodeMap.RegisterRenderNode(firstWindowNode);
 
-    NodeId secondWindowNodeId = 2;
-    auto secondWindowNode = std::make_shared<RSSurfaceRenderNode>(secondWindowNodeId, mainThread->context_);
-    secondWindowNode->SetSurfaceNodeType(RSSurfaceNodeType::LEASH_WINDOW_NODE);
-    NodeId secondWindowChildNodeId = 3;
-    auto secondWindowChildNode = std::make_shared<RSSurfaceRenderNode>(secondWindowChildNodeId, mainThread->context_);
-    secondWindowChildNode->MarkUIHidden(false);
-    secondWindowNode->AddChild(secondWindowChildNode);
-    secondWindowNode->GenerateFullChildrenList();
-    mainThread->context_->nodeMap.RegisterRenderNode(secondWindowNode);
-    ASSERT_FALSE(mainThread->IsNeedProcessBySingleFrameComposer(transactionData));
+  NodeId secondWindowNodeId = 2;
+  auto secondWindowNode = std::make_shared<RSSurfaceRenderNode>(
+      secondWindowNodeId, mainThread->context_);
+  secondWindowNode->SetSurfaceNodeType(RSSurfaceNodeType::LEASH_WINDOW_NODE);
+  NodeId secondWindowChildNodeId = 3;
+  auto secondWindowChildNode = std::make_shared<RSSurfaceRenderNode>(
+      secondWindowChildNodeId, mainThread->context_);
+  secondWindowChildNode->MarkUIHidden(false);
+  secondWindowNode->AddChild(secondWindowChildNode);
+  secondWindowNode->GenerateFullChildrenList();
+  mainThread->context_->nodeMap.RegisterRenderNode(secondWindowNode);
+  ASSERT_FALSE(mainThread->IsNeedProcessBySingleFrameComposer(transactionData));
 }
 
 /**
  * @tc.name: RecvAndProcessRSTransactionDataImmediatelyTest
- * @tc.desc: Test ecvAndProcessRSTransactionDataImmediately when transactionData is null
+ * @tc.desc: Test ecvAndProcessRSTransactionDataImmediately when transactionData
+ * is null
  * @tc.type: FUNC
  * @tc.require: issueI9HPBS
  */
-HWTEST_F(RSMainThreadTest, RecvAndProcessRSTransactionDataImmediatelyTest, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    std::unique_ptr<RSTransactionData> transactionData = nullptr;
-    mainThread->RecvAndProcessRSTransactionDataImmediately(transactionData);
-    ASSERT_EQ(transactionData, nullptr);
+HWTEST_F(RSMainThreadTest, RecvAndProcessRSTransactionDataImmediatelyTest,
+         TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  std::unique_ptr<RSTransactionData> transactionData = nullptr;
+  mainThread->RecvAndProcessRSTransactionDataImmediately(transactionData);
+  ASSERT_EQ(transactionData, nullptr);
 }
-
 
 /**
  * @tc.name: RecvRSTransactionData
@@ -732,12 +724,11 @@ HWTEST_F(RSMainThreadTest, RecvAndProcessRSTransactionDataImmediatelyTest, TestS
  * @tc.type: FUNC
  * @tc.require: issueI6R34I
  */
-HWTEST_F(RSMainThreadTest, RecvRSTransactionData, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    std::unique_ptr<RSTransactionData> transactionData = nullptr;
-    mainThread->RecvRSTransactionData(transactionData);
-    ASSERT_EQ(transactionData, nullptr);
+HWTEST_F(RSMainThreadTest, RecvRSTransactionData, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  std::unique_ptr<RSTransactionData> transactionData = nullptr;
+  mainThread->RecvRSTransactionData(transactionData);
+  ASSERT_EQ(transactionData, nullptr);
 }
 
 /**
@@ -746,11 +737,10 @@ HWTEST_F(RSMainThreadTest, RecvRSTransactionData, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6R34I
  */
-HWTEST_F(RSMainThreadTest, PostSyncTask, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    RSTaskMessage::RSTask task = []() -> void { return; };
-    mainThread->PostSyncTask(task);
+HWTEST_F(RSMainThreadTest, PostSyncTask, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  RSTaskMessage::RSTask task = []() -> void { return; };
+  mainThread->PostSyncTask(task);
 }
 
 /**
@@ -759,19 +749,19 @@ HWTEST_F(RSMainThreadTest, PostSyncTask, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSMainThreadTest, ShowWatermark, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    const uint32_t color[8] = { 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80 };
-    uint32_t colorLength = sizeof(color) / sizeof(color[0]);
-    const int32_t offset = 0;
-    Media::InitializationOptions opts;
-    int32_t stride = 3;
-    std::unique_ptr<Media::PixelMap> pixelMap1 = Media::PixelMap::Create(color, colorLength, offset, stride, opts);
-    mainThread->ShowWatermark(std::move(pixelMap1), true);
-    ASSERT_EQ(mainThread->GetWatermarkFlag(), true);
-    mainThread->ShowWatermark(nullptr, false);
-    ASSERT_EQ(mainThread->GetWatermarkFlag(), false);
+HWTEST_F(RSMainThreadTest, ShowWatermark, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  const uint32_t color[8] = {0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80};
+  uint32_t colorLength = sizeof(color) / sizeof(color[0]);
+  const int32_t offset = 0;
+  Media::InitializationOptions opts;
+  int32_t stride = 3;
+  std::unique_ptr<Media::PixelMap> pixelMap1 =
+      Media::PixelMap::Create(color, colorLength, offset, stride, opts);
+  mainThread->ShowWatermark(std::move(pixelMap1), true);
+  ASSERT_EQ(mainThread->GetWatermarkFlag(), true);
+  mainThread->ShowWatermark(nullptr, false);
+  ASSERT_EQ(mainThread->GetWatermarkFlag(), false);
 }
 
 /**
@@ -780,24 +770,24 @@ HWTEST_F(RSMainThreadTest, ShowWatermark, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI8V6MD
  */
-HWTEST_F(RSMainThreadTest, MergeToEffectiveTransactionDataMap001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    mainThread->Start();
-    ASSERT_EQ(mainThread->effectiveTransactionDataIndexMap_.empty(), true);
-    mainThread->effectiveTransactionDataIndexMap_[0].first = 0;
-    TransactionDataMap dataMap;
-    auto data = std::make_unique<RSTransactionData>();
-    ASSERT_NE(data, nullptr);
-    data->SetIndex(1);
-    dataMap[0].emplace_back(std::move(data));
-    data = std::make_unique<RSTransactionData>();
-    ASSERT_NE(data, nullptr);
-    data->SetIndex(3);
-    dataMap[0].emplace_back(std::move(data));
-    dataMap[0].emplace_back(nullptr);
-    mainThread->MergeToEffectiveTransactionDataMap(dataMap);
-    mainThread->effectiveTransactionDataIndexMap_.clear();
+HWTEST_F(RSMainThreadTest, MergeToEffectiveTransactionDataMap001,
+         TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  mainThread->Start();
+  ASSERT_EQ(mainThread->effectiveTransactionDataIndexMap_.empty(), true);
+  mainThread->effectiveTransactionDataIndexMap_[0].first = 0;
+  TransactionDataMap dataMap;
+  auto data = std::make_unique<RSTransactionData>();
+  ASSERT_NE(data, nullptr);
+  data->SetIndex(1);
+  dataMap[0].emplace_back(std::move(data));
+  data = std::make_unique<RSTransactionData>();
+  ASSERT_NE(data, nullptr);
+  data->SetIndex(3);
+  dataMap[0].emplace_back(std::move(data));
+  dataMap[0].emplace_back(nullptr);
+  mainThread->MergeToEffectiveTransactionDataMap(dataMap);
+  mainThread->effectiveTransactionDataIndexMap_.clear();
 }
 
 /**
@@ -806,37 +796,40 @@ HWTEST_F(RSMainThreadTest, MergeToEffectiveTransactionDataMap001, TestSize.Level
  * @tc.type: FUNC
  * @tc.require: issueI7A39J
  */
-HWTEST_F(RSMainThreadTest, ProcessCommandForUniRender, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_EQ(mainThread->effectiveTransactionDataIndexMap_.empty(), true);
+HWTEST_F(RSMainThreadTest, ProcessCommandForUniRender, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_EQ(mainThread->effectiveTransactionDataIndexMap_.empty(), true);
 
-    // // let lastindex same as timeout index and test timeout case at first
-    mainThread->transactionDataLastWaitTime_[0] = 0;
-    mainThread->timestamp_ = REFRESH_PERIOD * SKIP_COMMAND_FREQ_LIMIT + 1;
-    mainThread->effectiveTransactionDataIndexMap_[0].first = 0;
-    if (mainThread->rsVSyncDistributor_ == nullptr) {
-        auto vsyncGenerator = CreateVSyncGenerator();
-        auto vsyncController = new VSyncController(vsyncGenerator, 0);
-        mainThread->rsVSyncDistributor_ = new VSyncDistributor(vsyncController, "rs");
-        vsyncGenerator->SetRSDistributor(mainThread->rsVSyncDistributor_);
-    }
-    // default data with index 0
-    auto data = std::make_unique<RSTransactionData>();
-    ASSERT_NE(data, nullptr);
-    data->SetIndex(1);
-    mainThread->effectiveTransactionDataIndexMap_[0].second.emplace_back(std::move(data));
-    data = std::make_unique<RSTransactionData>();
-    ASSERT_NE(data, nullptr);
-    data->SetIndex(3);
-    mainThread->effectiveTransactionDataIndexMap_[0].second.emplace_back(std::move(data));
-    data = std::make_unique<RSTransactionData>();
-    ASSERT_NE(data, nullptr);
-    data->SetIndex(2);
-    mainThread->effectiveTransactionDataIndexMap_[0].second.emplace_back(std::move(data));
-    // empty data
-    mainThread->effectiveTransactionDataIndexMap_[0].second.emplace_back(nullptr);
-    mainThread->ProcessCommandForUniRender();
+  // // let lastindex same as timeout index and test timeout case at first
+  mainThread->transactionDataLastWaitTime_[0] = 0;
+  mainThread->timestamp_ = REFRESH_PERIOD * SKIP_COMMAND_FREQ_LIMIT + 1;
+  mainThread->effectiveTransactionDataIndexMap_[0].first = 0;
+  if (mainThread->rsVSyncDistributor_ == nullptr) {
+    auto vsyncGenerator = CreateVSyncGenerator();
+    auto vsyncController = new VSyncController(vsyncGenerator, 0);
+    mainThread->rsVSyncDistributor_ =
+        new VSyncDistributor(vsyncController, "rs");
+    vsyncGenerator->SetRSDistributor(mainThread->rsVSyncDistributor_);
+  }
+  // default data with index 0
+  auto data = std::make_unique<RSTransactionData>();
+  ASSERT_NE(data, nullptr);
+  data->SetIndex(1);
+  mainThread->effectiveTransactionDataIndexMap_[0].second.emplace_back(
+      std::move(data));
+  data = std::make_unique<RSTransactionData>();
+  ASSERT_NE(data, nullptr);
+  data->SetIndex(3);
+  mainThread->effectiveTransactionDataIndexMap_[0].second.emplace_back(
+      std::move(data));
+  data = std::make_unique<RSTransactionData>();
+  ASSERT_NE(data, nullptr);
+  data->SetIndex(2);
+  mainThread->effectiveTransactionDataIndexMap_[0].second.emplace_back(
+      std::move(data));
+  // empty data
+  mainThread->effectiveTransactionDataIndexMap_[0].second.emplace_back(nullptr);
+  mainThread->ProcessCommandForUniRender();
 }
 
 /**
@@ -845,10 +838,9 @@ HWTEST_F(RSMainThreadTest, ProcessCommandForUniRender, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, GetWatermarkImg, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    mainThread->GetWatermarkImg();
+HWTEST_F(RSMainThreadTest, GetWatermarkImg, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  mainThread->GetWatermarkImg();
 }
 
 /**
@@ -857,11 +849,10 @@ HWTEST_F(RSMainThreadTest, GetWatermarkImg, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesIA8LNR
  */
-HWTEST_F(RSMainThreadTest, IsWatermarkFlagChanged, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->IsWatermarkFlagChanged();
+HWTEST_F(RSMainThreadTest, IsWatermarkFlagChanged, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->IsWatermarkFlagChanged();
 }
 
 /**
@@ -870,23 +861,23 @@ HWTEST_F(RSMainThreadTest, IsWatermarkFlagChanged, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, DoParallelComposition, TestSize.Level1)
-{
-    NodeId nodeId = 1;
-    std::weak_ptr<RSContext> context = {};
-    auto node = std::make_shared<RSBaseRenderNode>(nodeId, context);
-    auto childNode = std::make_shared<RSBaseRenderNode>(nodeId + 1, context);
-    int index = 0;
-    node->SetIsOnTheTree(true);
-    node->AddChild(childNode, index);
-    ASSERT_EQ(static_cast<int>(node->GetChildrenCount()), 1);
-    ASSERT_TRUE(childNode->IsOnTheTree());
+HWTEST_F(RSMainThreadTest, DoParallelComposition, TestSize.Level1) {
+  NodeId nodeId = 1;
+  std::weak_ptr<RSContext> context = {};
+  auto node = std::make_shared<RSBaseRenderNode>(nodeId, context);
+  auto childNode = std::make_shared<RSBaseRenderNode>(nodeId + 1, context);
+  int index = 0;
+  node->SetIsOnTheTree(true);
+  node->AddChild(childNode, index);
+  ASSERT_EQ(static_cast<int>(node->GetChildrenCount()), 1);
+  ASSERT_TRUE(childNode->IsOnTheTree());
 
-    auto mainThread = RSMainThread::Instance();
-    RSInnovation::_s_createParallelSyncSignal = (void*)RSMainThreadTest::CreateParallelSyncSignal;
-    if (RSInnovation::GetParallelCompositionEnabled(mainThread->isUniRender_)) {
-        mainThread->DoParallelComposition(node);
-    }
+  auto mainThread = RSMainThread::Instance();
+  RSInnovation::_s_createParallelSyncSignal =
+      (void *)RSMainThreadTest::CreateParallelSyncSignal;
+  if (RSInnovation::GetParallelCompositionEnabled(mainThread->isUniRender_)) {
+    mainThread->DoParallelComposition(node);
+  }
 }
 
 /**
@@ -895,10 +886,9 @@ HWTEST_F(RSMainThreadTest, DoParallelComposition, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, SetIdleTimerExpiredFlag, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    mainThread->SetIdleTimerExpiredFlag(true);
+HWTEST_F(RSMainThreadTest, SetIdleTimerExpiredFlag, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  mainThread->SetIdleTimerExpiredFlag(true);
 }
 
 /**
@@ -907,24 +897,23 @@ HWTEST_F(RSMainThreadTest, SetIdleTimerExpiredFlag, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI8V6MD
  */
-HWTEST_F(RSMainThreadTest, SetFocusLeashWindowId, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    mainThread->Start();
-    NodeId id = 1;
-    auto node1 = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
-    ASSERT_NE(node1, nullptr);
-    RSSurfaceRenderNodeConfig config;
-    auto node2 = std::make_shared<RSSurfaceRenderNode>(config);
-    ASSERT_NE(node2, nullptr);
-    node1->SetParent(node2);
-    node1->nodeType_ = RSSurfaceNodeType::APP_WINDOW_NODE;
-    node2->nodeType_ = RSSurfaceNodeType::LEASH_WINDOW_NODE;
+HWTEST_F(RSMainThreadTest, SetFocusLeashWindowId, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  mainThread->Start();
+  NodeId id = 1;
+  auto node1 = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
+  ASSERT_NE(node1, nullptr);
+  RSSurfaceRenderNodeConfig config;
+  auto node2 = std::make_shared<RSSurfaceRenderNode>(config);
+  ASSERT_NE(node2, nullptr);
+  node1->SetParent(node2);
+  node1->nodeType_ = RSSurfaceNodeType::APP_WINDOW_NODE;
+  node2->nodeType_ = RSSurfaceNodeType::LEASH_WINDOW_NODE;
 
-    mainThread->context_ = std::make_shared<RSContext>();
-    mainThread->context_->nodeMap.renderNodeMap_[0] = node1;
-    mainThread->focusNodeId_ = 0;
-    mainThread->SetFocusLeashWindowId();
+  mainThread->context_ = std::make_shared<RSContext>();
+  mainThread->context_->nodeMap.renderNodeMap_[0] = node1;
+  mainThread->focusNodeId_ = 0;
+  mainThread->SetFocusLeashWindowId();
 }
 
 /**
@@ -933,13 +922,12 @@ HWTEST_F(RSMainThreadTest, SetFocusLeashWindowId, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI98VTC
  */
-HWTEST_F(RSMainThreadTest, SetFocusLeashWindowId002, TestSize.Level2)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
+HWTEST_F(RSMainThreadTest, SetFocusLeashWindowId002, TestSize.Level2) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
 
-    mainThread->SetFocusLeashWindowId();
-    ASSERT_EQ(mainThread->GetFocusLeashWindowId(), INVALID_NODEID);
+  mainThread->SetFocusLeashWindowId();
+  ASSERT_EQ(mainThread->GetFocusLeashWindowId(), INVALID_NODEID);
 }
 
 /**
@@ -948,19 +936,18 @@ HWTEST_F(RSMainThreadTest, SetFocusLeashWindowId002, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI98VTC
  */
-HWTEST_F(RSMainThreadTest, SetFocusLeashWindowId003, TestSize.Level2)
-{
-    auto mainThread = RSMainThread::Instance();
-    auto node = RSTestUtil::CreateSurfaceNode();
-    ASSERT_NE(mainThread, nullptr);
-    ASSERT_NE(node, nullptr);
+HWTEST_F(RSMainThreadTest, SetFocusLeashWindowId003, TestSize.Level2) {
+  auto mainThread = RSMainThread::Instance();
+  auto node = RSTestUtil::CreateSurfaceNode();
+  ASSERT_NE(mainThread, nullptr);
+  ASSERT_NE(node, nullptr);
 
-    ASSERT_NE(mainThread->context_, nullptr);
-    mainThread->context_->nodeMap.renderNodeMap_[node->GetId()] = node;
-    std::string str = "";
-    mainThread->SetFocusAppInfo(-1, -1, str, str, node->GetId());
-    mainThread->SetFocusLeashWindowId();
-    ASSERT_EQ(mainThread->GetFocusLeashWindowId(), INVALID_NODEID);
+  ASSERT_NE(mainThread->context_, nullptr);
+  mainThread->context_->nodeMap.renderNodeMap_[node->GetId()] = node;
+  std::string str = "";
+  mainThread->SetFocusAppInfo(-1, -1, str, str, node->GetId());
+  mainThread->SetFocusLeashWindowId();
+  ASSERT_EQ(mainThread->GetFocusLeashWindowId(), INVALID_NODEID);
 }
 
 /**
@@ -969,52 +956,53 @@ HWTEST_F(RSMainThreadTest, SetFocusLeashWindowId003, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI98VTC
  */
-HWTEST_F(RSMainThreadTest, SetFocusLeashWindowId004, TestSize.Level2)
-{
-    auto mainThread = RSMainThread::Instance();
-    auto childNode = RSTestUtil::CreateSurfaceNode();
-    auto parentNode = RSTestUtil::CreateSurfaceNode();
-    ASSERT_NE(mainThread, nullptr);
-    ASSERT_NE(childNode, nullptr);
-    ASSERT_NE(parentNode, nullptr);
+HWTEST_F(RSMainThreadTest, SetFocusLeashWindowId004, TestSize.Level2) {
+  auto mainThread = RSMainThread::Instance();
+  auto childNode = RSTestUtil::CreateSurfaceNode();
+  auto parentNode = RSTestUtil::CreateSurfaceNode();
+  ASSERT_NE(mainThread, nullptr);
+  ASSERT_NE(childNode, nullptr);
+  ASSERT_NE(parentNode, nullptr);
 
-    parentNode->AddChild(parentNode);
-    childNode->SetSurfaceNodeType(RSSurfaceNodeType::LEASH_WINDOW_NODE);
-    parentNode->SetSurfaceNodeType(RSSurfaceNodeType::LEASH_WINDOW_NODE);
+  parentNode->AddChild(parentNode);
+  childNode->SetSurfaceNodeType(RSSurfaceNodeType::LEASH_WINDOW_NODE);
+  parentNode->SetSurfaceNodeType(RSSurfaceNodeType::LEASH_WINDOW_NODE);
 
-    mainThread->context_->nodeMap.renderNodeMap_[childNode->GetId()] = childNode;
-    mainThread->context_->nodeMap.renderNodeMap_[parentNode->GetId()] = parentNode;
-    std::string str = "";
-    mainThread->SetFocusAppInfo(-1, -1, str, str, childNode->GetId());
-    mainThread->SetFocusLeashWindowId();
-    ASSERT_EQ(mainThread->GetFocusLeashWindowId(), INVALID_NODEID);
+  mainThread->context_->nodeMap.renderNodeMap_[childNode->GetId()] = childNode;
+  mainThread->context_->nodeMap.renderNodeMap_[parentNode->GetId()] =
+      parentNode;
+  std::string str = "";
+  mainThread->SetFocusAppInfo(-1, -1, str, str, childNode->GetId());
+  mainThread->SetFocusLeashWindowId();
+  ASSERT_EQ(mainThread->GetFocusLeashWindowId(), INVALID_NODEID);
 }
 
 /**
  * @tc.name: SetFocusLeashWindowId005
- * @tc.desc: Test SetFocusLeashWindowId while focus node's parent's type don't match
+ * @tc.desc: Test SetFocusLeashWindowId while focus node's parent's type don't
+ * match
  * @tc.type: FUNC
  * @tc.require: issueI98VTC
  */
-HWTEST_F(RSMainThreadTest, SetFocusLeashWindowId005, TestSize.Level2)
-{
-    auto mainThread = RSMainThread::Instance();
-    auto childNode = RSTestUtil::CreateSurfaceNode();
-    auto parentNode = RSTestUtil::CreateSurfaceNode();
-    ASSERT_NE(mainThread, nullptr);
-    ASSERT_NE(childNode, nullptr);
-    ASSERT_NE(parentNode, nullptr);
+HWTEST_F(RSMainThreadTest, SetFocusLeashWindowId005, TestSize.Level2) {
+  auto mainThread = RSMainThread::Instance();
+  auto childNode = RSTestUtil::CreateSurfaceNode();
+  auto parentNode = RSTestUtil::CreateSurfaceNode();
+  ASSERT_NE(mainThread, nullptr);
+  ASSERT_NE(childNode, nullptr);
+  ASSERT_NE(parentNode, nullptr);
 
-    parentNode->AddChild(parentNode);
-    childNode->SetSurfaceNodeType(RSSurfaceNodeType::APP_WINDOW_NODE);
-    parentNode->SetSurfaceNodeType(RSSurfaceNodeType::APP_WINDOW_NODE);
+  parentNode->AddChild(parentNode);
+  childNode->SetSurfaceNodeType(RSSurfaceNodeType::APP_WINDOW_NODE);
+  parentNode->SetSurfaceNodeType(RSSurfaceNodeType::APP_WINDOW_NODE);
 
-    mainThread->context_->nodeMap.renderNodeMap_[childNode->GetId()] = childNode;
-    mainThread->context_->nodeMap.renderNodeMap_[parentNode->GetId()] = parentNode;
-    std::string str = "";
-    mainThread->SetFocusAppInfo(-1, -1, str, str, childNode->GetId());
-    mainThread->SetFocusLeashWindowId();
-    ASSERT_EQ(mainThread->GetFocusLeashWindowId(), INVALID_NODEID);
+  mainThread->context_->nodeMap.renderNodeMap_[childNode->GetId()] = childNode;
+  mainThread->context_->nodeMap.renderNodeMap_[parentNode->GetId()] =
+      parentNode;
+  std::string str = "";
+  mainThread->SetFocusAppInfo(-1, -1, str, str, childNode->GetId());
+  mainThread->SetFocusLeashWindowId();
+  ASSERT_EQ(mainThread->GetFocusLeashWindowId(), INVALID_NODEID);
 }
 
 /**
@@ -1023,11 +1011,10 @@ HWTEST_F(RSMainThreadTest, SetFocusLeashWindowId005, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI8V6MD
  */
-HWTEST_F(RSMainThreadTest, SetIsCachedSurfaceUpdated, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->SetIsCachedSurfaceUpdated(true);
+HWTEST_F(RSMainThreadTest, SetIsCachedSurfaceUpdated, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->SetIsCachedSurfaceUpdated(true);
 }
 
 /**
@@ -1036,11 +1023,10 @@ HWTEST_F(RSMainThreadTest, SetIsCachedSurfaceUpdated, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI8V6MD
  */
-HWTEST_F(RSMainThreadTest, PrintCurrentStatus, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->PrintCurrentStatus();
+HWTEST_F(RSMainThreadTest, PrintCurrentStatus, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->PrintCurrentStatus();
 }
 
 /**
@@ -1049,18 +1035,17 @@ HWTEST_F(RSMainThreadTest, PrintCurrentStatus, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI8V6MD
  */
-HWTEST_F(RSMainThreadTest, SetDeviceType, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    system::SetParameter("const.product.devicetype", "pc");
-    mainThread->SetDeviceType();
-    system::SetParameter("const.product.devicetype", "tablet");
-    mainThread->SetDeviceType();
-    system::SetParameter("const.product.devicetype", "others");
-    mainThread->SetDeviceType();
-    system::SetParameter("const.product.devicetype", "phone");
-    mainThread->SetDeviceType();
+HWTEST_F(RSMainThreadTest, SetDeviceType, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  system::SetParameter("const.product.devicetype", "pc");
+  mainThread->SetDeviceType();
+  system::SetParameter("const.product.devicetype", "tablet");
+  mainThread->SetDeviceType();
+  system::SetParameter("const.product.devicetype", "others");
+  mainThread->SetDeviceType();
+  system::SetParameter("const.product.devicetype", "phone");
+  mainThread->SetDeviceType();
 }
 
 /**
@@ -1069,19 +1054,18 @@ HWTEST_F(RSMainThreadTest, SetDeviceType, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI8V6MD
  */
-HWTEST_F(RSMainThreadTest, CacheCommands, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    auto data = std::make_unique<RSTransactionData>();
-    ASSERT_NE(data, nullptr);
-    data->SetIndex(1);
-    mainThread->cachedSkipTransactionDataMap_[0].emplace_back(std::move(data));
-    data = std::make_unique<RSTransactionData>();
-    ASSERT_NE(data, nullptr);
-    data->SetIndex(2);
-    mainThread->cachedSkipTransactionDataMap_[0].emplace_back(std::move(data));
-    mainThread->CacheCommands();
+HWTEST_F(RSMainThreadTest, CacheCommands, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  auto data = std::make_unique<RSTransactionData>();
+  ASSERT_NE(data, nullptr);
+  data->SetIndex(1);
+  mainThread->cachedSkipTransactionDataMap_[0].emplace_back(std::move(data));
+  data = std::make_unique<RSTransactionData>();
+  ASSERT_NE(data, nullptr);
+  data->SetIndex(2);
+  mainThread->cachedSkipTransactionDataMap_[0].emplace_back(std::move(data));
+  mainThread->CacheCommands();
 }
 
 /**
@@ -1090,15 +1074,14 @@ HWTEST_F(RSMainThreadTest, CacheCommands, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI8V6MD
  */
-HWTEST_F(RSMainThreadTest, CheckIfNodeIsBundle, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    RSSurfaceRenderNodeConfig config;
-    auto node = std::make_shared<RSSurfaceRenderNode>(config);
-    node->name_ = "WallpaperView";
-    mainThread->CheckIfNodeIsBundle(node);
-    ASSERT_TRUE(mainThread->noBundle_);
+HWTEST_F(RSMainThreadTest, CheckIfNodeIsBundle, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  RSSurfaceRenderNodeConfig config;
+  auto node = std::make_shared<RSSurfaceRenderNode>(config);
+  node->name_ = "WallpaperView";
+  mainThread->CheckIfNodeIsBundle(node);
+  ASSERT_TRUE(mainThread->noBundle_);
 }
 
 /**
@@ -1107,15 +1090,14 @@ HWTEST_F(RSMainThreadTest, CheckIfNodeIsBundle, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI8V6MD
  */
-HWTEST_F(RSMainThreadTest, InformHgmNodeInfo, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->currentBundleName_ = "test";
-    mainThread->InformHgmNodeInfo();
-    mainThread->currentBundleName_ = "";
-    mainThread->noBundle_ = true;
-    mainThread->InformHgmNodeInfo();
+HWTEST_F(RSMainThreadTest, InformHgmNodeInfo, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->currentBundleName_ = "test";
+  mainThread->InformHgmNodeInfo();
+  mainThread->currentBundleName_ = "";
+  mainThread->noBundle_ = true;
+  mainThread->InformHgmNodeInfo();
 }
 
 /**
@@ -1124,50 +1106,49 @@ HWTEST_F(RSMainThreadTest, InformHgmNodeInfo, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI8V6MD
  */
-HWTEST_F(RSMainThreadTest, CheckParallelSubThreadNodesStatus, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->subThreadNodes_.clear();
-    mainThread->subThreadNodes_.push_back(nullptr);
-    mainThread->isUiFirstOn_ = false;
-    mainThread->CheckParallelSubThreadNodesStatus();
+HWTEST_F(RSMainThreadTest, CheckParallelSubThreadNodesStatus, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->subThreadNodes_.clear();
+  mainThread->subThreadNodes_.push_back(nullptr);
+  mainThread->isUiFirstOn_ = false;
+  mainThread->CheckParallelSubThreadNodesStatus();
 
-    auto node1 = std::make_shared<RSSurfaceRenderNode>(0xFFFFFFFFFFFFFFFF);
-    node1->cacheProcessStatus_ = CacheProcessStatus::DOING;
-    node1->name_ = "node1";
-    node1->nodeType_ = RSSurfaceNodeType::APP_WINDOW_NODE;
-    node1->hasAbilityComponent_ = true;
-    node1->abilityNodeIds_.emplace(10);
-    node1->abilityNodeIds_.emplace(11);
-    auto node2 = std::make_shared<RSSurfaceRenderNode>(2);
-    node2->cacheProcessStatus_ = CacheProcessStatus::DOING;
-    node2->name_ = "node2";
-    node2->nodeType_ = RSSurfaceNodeType::LEASH_WINDOW_NODE;
-    auto node3 = std::make_shared<RSSurfaceRenderNode>(0xFFFFFFFFFFFFFFF0);
-    node3->cacheProcessStatus_ = CacheProcessStatus::DOING;
-    node3->name_ = "node3";
-    node3->nodeType_ = RSSurfaceNodeType::APP_WINDOW_NODE;
-    node3->hasAbilityComponent_ = false;
-    // create child nodes
-    auto childNode1 = std::make_shared<RSSurfaceRenderNode>(3);
-    childNode1->name_ = "childNode1";
-    childNode1->nodeType_ = RSSurfaceNodeType::APP_WINDOW_NODE;
-    auto childNode2 = std::make_shared<RSSurfaceRenderNode>(4);
-    childNode2->name_ = "childNode2";
-    childNode2->nodeType_ = RSSurfaceNodeType::APP_WINDOW_NODE;
-    auto childNode3 = std::make_shared<RSSurfaceRenderNode>(5);
-    childNode3->name_ = "childNode3";
+  auto node1 = std::make_shared<RSSurfaceRenderNode>(0xFFFFFFFFFFFFFFFF);
+  node1->cacheProcessStatus_ = CacheProcessStatus::DOING;
+  node1->name_ = "node1";
+  node1->nodeType_ = RSSurfaceNodeType::APP_WINDOW_NODE;
+  node1->hasAbilityComponent_ = true;
+  node1->abilityNodeIds_.emplace(10);
+  node1->abilityNodeIds_.emplace(11);
+  auto node2 = std::make_shared<RSSurfaceRenderNode>(2);
+  node2->cacheProcessStatus_ = CacheProcessStatus::DOING;
+  node2->name_ = "node2";
+  node2->nodeType_ = RSSurfaceNodeType::LEASH_WINDOW_NODE;
+  auto node3 = std::make_shared<RSSurfaceRenderNode>(0xFFFFFFFFFFFFFFF0);
+  node3->cacheProcessStatus_ = CacheProcessStatus::DOING;
+  node3->name_ = "node3";
+  node3->nodeType_ = RSSurfaceNodeType::APP_WINDOW_NODE;
+  node3->hasAbilityComponent_ = false;
+  // create child nodes
+  auto childNode1 = std::make_shared<RSSurfaceRenderNode>(3);
+  childNode1->name_ = "childNode1";
+  childNode1->nodeType_ = RSSurfaceNodeType::APP_WINDOW_NODE;
+  auto childNode2 = std::make_shared<RSSurfaceRenderNode>(4);
+  childNode2->name_ = "childNode2";
+  childNode2->nodeType_ = RSSurfaceNodeType::APP_WINDOW_NODE;
+  auto childNode3 = std::make_shared<RSSurfaceRenderNode>(5);
+  childNode3->name_ = "childNode3";
 
-    node2->AddChild(childNode1);
-    node2->AddChild(childNode2);
-    node2->AddChild(childNode3);
-    mainThread->subThreadNodes_.push_back(node1);
-    mainThread->subThreadNodes_.push_back(node2);
-    mainThread->subThreadNodes_.push_back(node3);
+  node2->AddChild(childNode1);
+  node2->AddChild(childNode2);
+  node2->AddChild(childNode3);
+  mainThread->subThreadNodes_.push_back(node1);
+  mainThread->subThreadNodes_.push_back(node2);
+  mainThread->subThreadNodes_.push_back(node3);
 
-    mainThread->cacheCmdSkippedInfo_.clear();
-    mainThread->CheckParallelSubThreadNodesStatus();
+  mainThread->cacheCmdSkippedInfo_.clear();
+  mainThread->CheckParallelSubThreadNodesStatus();
 }
 
 /**
@@ -1176,11 +1157,10 @@ HWTEST_F(RSMainThreadTest, CheckParallelSubThreadNodesStatus, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, IsNeedSkip, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->IsNeedSkip(0, 0);
+HWTEST_F(RSMainThreadTest, IsNeedSkip, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->IsNeedSkip(0, 0);
 }
 
 /**
@@ -1189,12 +1169,11 @@ HWTEST_F(RSMainThreadTest, IsNeedSkip, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, SkipCommandByNodeId001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    std::vector<std::unique_ptr<RSTransactionData>> transactionVec;
-    mainThread->SkipCommandByNodeId(transactionVec, -1);
+HWTEST_F(RSMainThreadTest, SkipCommandByNodeId001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  std::vector<std::unique_ptr<RSTransactionData>> transactionVec;
+  mainThread->SkipCommandByNodeId(transactionVec, -1);
 }
 
 /**
@@ -1203,23 +1182,24 @@ HWTEST_F(RSMainThreadTest, SkipCommandByNodeId001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, SkipCommandByNodeId002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    // prepare transactionVec
-    std::vector<std::unique_ptr<RSTransactionData>> transactionVec;
-    auto data = std::make_unique<RSTransactionData>();
-    data->SetIndex(1);
-    transactionVec.emplace_back(std::move(data));
-    data = std::make_unique<RSTransactionData>();
-    data->SetIndex(2);
-    data->payload_.resize(2);
-    data->payload_[0] = std::tuple<NodeId, FollowType, std::unique_ptr<RSCommand>>(0, FollowType::NONE, nullptr);
-    transactionVec.emplace_back(std::move(data));
-    std::pair<std::vector<NodeId>, bool> info = {{0}, true};
-    mainThread->cacheCmdSkippedInfo_.insert({0, info});
-    mainThread->SkipCommandByNodeId(transactionVec, 0);
+HWTEST_F(RSMainThreadTest, SkipCommandByNodeId002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  // prepare transactionVec
+  std::vector<std::unique_ptr<RSTransactionData>> transactionVec;
+  auto data = std::make_unique<RSTransactionData>();
+  data->SetIndex(1);
+  transactionVec.emplace_back(std::move(data));
+  data = std::make_unique<RSTransactionData>();
+  data->SetIndex(2);
+  data->payload_.resize(2);
+  data->payload_[0] =
+      std::tuple<NodeId, FollowType, std::unique_ptr<RSCommand>>(
+          0, FollowType::NONE, nullptr);
+  transactionVec.emplace_back(std::move(data));
+  std::pair<std::vector<NodeId>, bool> info = {{0}, true};
+  mainThread->cacheCmdSkippedInfo_.insert({0, info});
+  mainThread->SkipCommandByNodeId(transactionVec, 0);
 }
 
 /**
@@ -1228,14 +1208,13 @@ HWTEST_F(RSMainThreadTest, SkipCommandByNodeId002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, ConsumeAndUpdateAllNodes001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    bool isUniRender = mainThread->isUniRender_;
-    mainThread->isUniRender_ = false;
-    mainThread->ConsumeAndUpdateAllNodes();
-    mainThread->isUniRender_ = isUniRender;
+HWTEST_F(RSMainThreadTest, ConsumeAndUpdateAllNodes001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  bool isUniRender = mainThread->isUniRender_;
+  mainThread->isUniRender_ = false;
+  mainThread->ConsumeAndUpdateAllNodes();
+  mainThread->isUniRender_ = isUniRender;
 }
 
 /**
@@ -1244,14 +1223,13 @@ HWTEST_F(RSMainThreadTest, ConsumeAndUpdateAllNodes001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, ConsumeAndUpdateAllNodes002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    bool isUniRender = mainThread->isUniRender_;
-    mainThread->isUniRender_ = false;
-    mainThread->ConsumeAndUpdateAllNodes();
-    mainThread->isUniRender_ = isUniRender;
+HWTEST_F(RSMainThreadTest, ConsumeAndUpdateAllNodes002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  bool isUniRender = mainThread->isUniRender_;
+  mainThread->isUniRender_ = false;
+  mainThread->ConsumeAndUpdateAllNodes();
+  mainThread->isUniRender_ = isUniRender;
 }
 
 /**
@@ -1260,18 +1238,20 @@ HWTEST_F(RSMainThreadTest, ConsumeAndUpdateAllNodes002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, CheckSubThreadNodeStatusIsDoing001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->subThreadNodes_.clear();
-    auto rsSurfaceRenderNode1 = RSTestUtil::CreateSurfaceNode();
-    rsSurfaceRenderNode1->SetCacheSurfaceProcessedStatus(CacheProcessStatus::WAITING);
-    auto rsSurfaceRenderNode2 = RSTestUtil::CreateSurfaceNode();
-    rsSurfaceRenderNode2->SetCacheSurfaceProcessedStatus(CacheProcessStatus::DOING);
-    mainThread->subThreadNodes_.emplace_back(rsSurfaceRenderNode1);
-    mainThread->subThreadNodes_.emplace_back(rsSurfaceRenderNode2);
-    mainThread->CheckSubThreadNodeStatusIsDoing(rsSurfaceRenderNode2->GetId());
+HWTEST_F(RSMainThreadTest, CheckSubThreadNodeStatusIsDoing001,
+         TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->subThreadNodes_.clear();
+  auto rsSurfaceRenderNode1 = RSTestUtil::CreateSurfaceNode();
+  rsSurfaceRenderNode1->SetCacheSurfaceProcessedStatus(
+      CacheProcessStatus::WAITING);
+  auto rsSurfaceRenderNode2 = RSTestUtil::CreateSurfaceNode();
+  rsSurfaceRenderNode2->SetCacheSurfaceProcessedStatus(
+      CacheProcessStatus::DOING);
+  mainThread->subThreadNodes_.emplace_back(rsSurfaceRenderNode1);
+  mainThread->subThreadNodes_.emplace_back(rsSurfaceRenderNode2);
+  mainThread->CheckSubThreadNodeStatusIsDoing(rsSurfaceRenderNode2->GetId());
 }
 
 /**
@@ -1280,17 +1260,18 @@ HWTEST_F(RSMainThreadTest, CheckSubThreadNodeStatusIsDoing001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, CheckSubThreadNodeStatusIsDoing002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->subThreadNodes_.clear();
-    auto rsSurfaceRenderNode1 = RSTestUtil::CreateSurfaceNode();
-    rsSurfaceRenderNode1->SetCacheSurfaceProcessedStatus(CacheProcessStatus::DOING);
-    auto rsSurfaceRenderNode2 = RSTestUtil::CreateSurfaceNode();
-    rsSurfaceRenderNode1->AddChild(rsSurfaceRenderNode2);
-    mainThread->subThreadNodes_.emplace_back(rsSurfaceRenderNode1);
-    mainThread->CheckSubThreadNodeStatusIsDoing(rsSurfaceRenderNode2->GetId());
+HWTEST_F(RSMainThreadTest, CheckSubThreadNodeStatusIsDoing002,
+         TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->subThreadNodes_.clear();
+  auto rsSurfaceRenderNode1 = RSTestUtil::CreateSurfaceNode();
+  rsSurfaceRenderNode1->SetCacheSurfaceProcessedStatus(
+      CacheProcessStatus::DOING);
+  auto rsSurfaceRenderNode2 = RSTestUtil::CreateSurfaceNode();
+  rsSurfaceRenderNode1->AddChild(rsSurfaceRenderNode2);
+  mainThread->subThreadNodes_.emplace_back(rsSurfaceRenderNode1);
+  mainThread->CheckSubThreadNodeStatusIsDoing(rsSurfaceRenderNode2->GetId());
 }
 
 /**
@@ -1299,14 +1280,13 @@ HWTEST_F(RSMainThreadTest, CheckSubThreadNodeStatusIsDoing002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, CollectInfoForHardwareComposer001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    bool isUniRender = mainThread->isUniRender_;
-    mainThread->isUniRender_ = false;
-    mainThread->CollectInfoForHardwareComposer();
-    mainThread->isUniRender_ = isUniRender;
+HWTEST_F(RSMainThreadTest, CollectInfoForHardwareComposer001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  bool isUniRender = mainThread->isUniRender_;
+  mainThread->isUniRender_ = false;
+  mainThread->CollectInfoForHardwareComposer();
+  mainThread->isUniRender_ = isUniRender;
 }
 
 /**
@@ -1315,14 +1295,13 @@ HWTEST_F(RSMainThreadTest, CollectInfoForHardwareComposer001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, CollectInfoForHardwareComposer002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    bool isUniRender = mainThread->isUniRender_;
-    mainThread->isUniRender_ = true;
-    mainThread->CollectInfoForHardwareComposer();
-    mainThread->isUniRender_ = isUniRender;
+HWTEST_F(RSMainThreadTest, CollectInfoForHardwareComposer002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  bool isUniRender = mainThread->isUniRender_;
+  mainThread->isUniRender_ = true;
+  mainThread->CollectInfoForHardwareComposer();
+  mainThread->isUniRender_ = isUniRender;
 }
 
 /**
@@ -1331,25 +1310,23 @@ HWTEST_F(RSMainThreadTest, CollectInfoForHardwareComposer002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, IsLastFrameUIFirstEnbaled001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->subThreadNodes_.clear();
-    // not app window
-    NodeId id = 1;
-    auto node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
-    node->nodeType_ = RSSurfaceNodeType::LEASH_WINDOW_NODE;
-    mainThread->subThreadNodes_.push_back(node);
-    mainThread->IsLastFrameUIFirstEnabled(0);
-    // app window
-    id = 2;
-    node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
-    node->nodeType_ = RSSurfaceNodeType::APP_WINDOW_NODE;
-    mainThread->subThreadNodes_.push_back(node);
-    mainThread->IsLastFrameUIFirstEnabled(2);
+HWTEST_F(RSMainThreadTest, IsLastFrameUIFirstEnbaled001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->subThreadNodes_.clear();
+  // not app window
+  NodeId id = 1;
+  auto node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
+  node->nodeType_ = RSSurfaceNodeType::LEASH_WINDOW_NODE;
+  mainThread->subThreadNodes_.push_back(node);
+  mainThread->IsLastFrameUIFirstEnabled(0);
+  // app window
+  id = 2;
+  node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
+  node->nodeType_ = RSSurfaceNodeType::APP_WINDOW_NODE;
+  mainThread->subThreadNodes_.push_back(node);
+  mainThread->IsLastFrameUIFirstEnabled(2);
 }
-
 
 /**
  * @tc.name: IsLastFrameUIFirstEnbaled002
@@ -1357,22 +1334,21 @@ HWTEST_F(RSMainThreadTest, IsLastFrameUIFirstEnbaled001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, IsLastFrameUIFirstEnbaled002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->subThreadNodes_.clear();
-    // parent
-    NodeId id = 1;
-    auto node1 = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
-    node1->nodeType_ = RSSurfaceNodeType::LEASH_WINDOW_NODE;
-    // child
-    id = 2;
-    auto node2 = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
-    node2->nodeType_ = RSSurfaceNodeType::APP_WINDOW_NODE;
-    node1->AddChild(node2);
-    mainThread->subThreadNodes_.push_back(node1);
-    mainThread->IsLastFrameUIFirstEnabled(2);
+HWTEST_F(RSMainThreadTest, IsLastFrameUIFirstEnbaled002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->subThreadNodes_.clear();
+  // parent
+  NodeId id = 1;
+  auto node1 = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
+  node1->nodeType_ = RSSurfaceNodeType::LEASH_WINDOW_NODE;
+  // child
+  id = 2;
+  auto node2 = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
+  node2->nodeType_ = RSSurfaceNodeType::APP_WINDOW_NODE;
+  node1->AddChild(node2);
+  mainThread->subThreadNodes_.push_back(node1);
+  mainThread->IsLastFrameUIFirstEnabled(2);
 }
 
 /**
@@ -1381,11 +1357,10 @@ HWTEST_F(RSMainThreadTest, IsLastFrameUIFirstEnbaled002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, CheckIfHardwareForcedDisabled, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->CheckIfHardwareForcedDisabled();
+HWTEST_F(RSMainThreadTest, CheckIfHardwareForcedDisabled, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->CheckIfHardwareForcedDisabled();
 }
 
 /**
@@ -1394,13 +1369,13 @@ HWTEST_F(RSMainThreadTest, CheckIfHardwareForcedDisabled, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, WaitUntilUnmarshallingTaskFinished001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    bool isUniRender = mainThread->isUniRender_;
-    mainThread->isUniRender_ = false;
-    mainThread->WaitUntilUnmarshallingTaskFinished();
-    mainThread->isUniRender_ = isUniRender;
+HWTEST_F(RSMainThreadTest, WaitUntilUnmarshallingTaskFinished001,
+         TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  bool isUniRender = mainThread->isUniRender_;
+  mainThread->isUniRender_ = false;
+  mainThread->WaitUntilUnmarshallingTaskFinished();
+  mainThread->isUniRender_ = isUniRender;
 }
 
 /**
@@ -1409,15 +1384,15 @@ HWTEST_F(RSMainThreadTest, WaitUntilUnmarshallingTaskFinished001, TestSize.Level
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, MergeToEffectiveTransactionDataMap, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    TransactionDataMap tsDataMap;
-    tsDataMap.emplace(0, std::vector<std::unique_ptr<RSTransactionData>>());
-    auto data = std::make_unique<RSTransactionData>();
-    data->SetIndex(1);
-    tsDataMap[0].emplace_back(std::move(data));
-    mainThread->MergeToEffectiveTransactionDataMap(tsDataMap);
+HWTEST_F(RSMainThreadTest, MergeToEffectiveTransactionDataMap,
+         TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  TransactionDataMap tsDataMap;
+  tsDataMap.emplace(0, std::vector<std::unique_ptr<RSTransactionData>>());
+  auto data = std::make_unique<RSTransactionData>();
+  data->SetIndex(1);
+  tsDataMap[0].emplace_back(std::move(data));
+  mainThread->MergeToEffectiveTransactionDataMap(tsDataMap);
 }
 
 /**
@@ -1426,23 +1401,23 @@ HWTEST_F(RSMainThreadTest, MergeToEffectiveTransactionDataMap, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, UniRender001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    auto& uniRenderThread = RSUniRenderThread::Instance();
-    uniRenderThread.uniRenderEngine_ = std::make_shared<RSUniRenderEngine>();
-    mainThread->renderThreadParams_ = std::make_unique<RSRenderThreadParams>();
-    // prepare nodes
-    std::shared_ptr<RSContext> context = std::make_shared<RSContext>();
-    const std::shared_ptr<RSBaseRenderNode> rootNode = context->GetGlobalRootRenderNode();
-    NodeId id = 1;
-    RSDisplayNodeConfig config;
-    auto childDisplayNode = std::make_shared<RSDisplayRenderNode>(id, config);
-    rootNode->AddChild(childDisplayNode, 0);
-    rootNode->InitRenderParams();
-    childDisplayNode->InitRenderParams();
-    mainThread->UniRender(rootNode);
+HWTEST_F(RSMainThreadTest, UniRender001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  auto &uniRenderThread = RSUniRenderThread::Instance();
+  uniRenderThread.uniRenderEngine_ = std::make_shared<RSUniRenderEngine>();
+  mainThread->renderThreadParams_ = std::make_unique<RSRenderThreadParams>();
+  // prepare nodes
+  std::shared_ptr<RSContext> context = std::make_shared<RSContext>();
+  const std::shared_ptr<RSBaseRenderNode> rootNode =
+      context->GetGlobalRootRenderNode();
+  NodeId id = 1;
+  RSDisplayNodeConfig config;
+  auto childDisplayNode = std::make_shared<RSDisplayRenderNode>(id, config);
+  rootNode->AddChild(childDisplayNode, 0);
+  rootNode->InitRenderParams();
+  childDisplayNode->InitRenderParams();
+  mainThread->UniRender(rootNode);
 }
 
 /**
@@ -1451,40 +1426,41 @@ HWTEST_F(RSMainThreadTest, UniRender001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, UniRender002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    auto& uniRenderThread = RSUniRenderThread::Instance();
-    uniRenderThread.uniRenderEngine_ = std::make_shared<RSUniRenderEngine>();
-    mainThread->renderThreadParams_ = std::make_unique<RSRenderThreadParams>();
-    // prepare nodes
-    std::shared_ptr<RSContext> context = std::make_shared<RSContext>();
-    const std::shared_ptr<RSBaseRenderNode> rootNode = context->GetGlobalRootRenderNode();
-    NodeId id = 1;
-    RSDisplayNodeConfig config;
-    auto childDisplayNode = std::make_shared<RSDisplayRenderNode>(id, config);
-    rootNode->AddChild(childDisplayNode, 0);
-    // prepare status
-    bool doDirectComposition = mainThread->doDirectComposition_;
-    bool isDirty = mainThread->isDirty_;
-    bool isAccessibilityConfigChanged = mainThread->isAccessibilityConfigChanged_;
-    bool isCachedSurfaceUpdated = mainThread->isCachedSurfaceUpdated_;
-    bool isHardwareEnabledBufferUpdated = mainThread->isHardwareEnabledBufferUpdated_;
-    mainThread->doDirectComposition_ = true;
-    mainThread->isDirty_ = false;
-    mainThread->isAccessibilityConfigChanged_ = false;
-    mainThread->isCachedSurfaceUpdated_ = false;
-    mainThread->isHardwareEnabledBufferUpdated_ = true;
-    rootNode->InitRenderParams();
-    childDisplayNode->InitRenderParams();
-    mainThread->UniRender(rootNode);
-    // status recover
-    mainThread->doDirectComposition_ = doDirectComposition;
-    mainThread->isDirty_ = isDirty;
-    mainThread->isAccessibilityConfigChanged_ = isAccessibilityConfigChanged;
-    mainThread->isCachedSurfaceUpdated_ = isCachedSurfaceUpdated;
-    mainThread->isHardwareEnabledBufferUpdated_ = isHardwareEnabledBufferUpdated;
+HWTEST_F(RSMainThreadTest, UniRender002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  auto &uniRenderThread = RSUniRenderThread::Instance();
+  uniRenderThread.uniRenderEngine_ = std::make_shared<RSUniRenderEngine>();
+  mainThread->renderThreadParams_ = std::make_unique<RSRenderThreadParams>();
+  // prepare nodes
+  std::shared_ptr<RSContext> context = std::make_shared<RSContext>();
+  const std::shared_ptr<RSBaseRenderNode> rootNode =
+      context->GetGlobalRootRenderNode();
+  NodeId id = 1;
+  RSDisplayNodeConfig config;
+  auto childDisplayNode = std::make_shared<RSDisplayRenderNode>(id, config);
+  rootNode->AddChild(childDisplayNode, 0);
+  // prepare status
+  bool doDirectComposition = mainThread->doDirectComposition_;
+  bool isDirty = mainThread->isDirty_;
+  bool isAccessibilityConfigChanged = mainThread->isAccessibilityConfigChanged_;
+  bool isCachedSurfaceUpdated = mainThread->isCachedSurfaceUpdated_;
+  bool isHardwareEnabledBufferUpdated =
+      mainThread->isHardwareEnabledBufferUpdated_;
+  mainThread->doDirectComposition_ = true;
+  mainThread->isDirty_ = false;
+  mainThread->isAccessibilityConfigChanged_ = false;
+  mainThread->isCachedSurfaceUpdated_ = false;
+  mainThread->isHardwareEnabledBufferUpdated_ = true;
+  rootNode->InitRenderParams();
+  childDisplayNode->InitRenderParams();
+  mainThread->UniRender(rootNode);
+  // status recover
+  mainThread->doDirectComposition_ = doDirectComposition;
+  mainThread->isDirty_ = isDirty;
+  mainThread->isAccessibilityConfigChanged_ = isAccessibilityConfigChanged;
+  mainThread->isCachedSurfaceUpdated_ = isCachedSurfaceUpdated;
+  mainThread->isHardwareEnabledBufferUpdated_ = isHardwareEnabledBufferUpdated;
 }
 
 /**
@@ -1493,29 +1469,30 @@ HWTEST_F(RSMainThreadTest, UniRender002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, Render, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    auto& uniRenderThread = RSUniRenderThread::Instance();
-    uniRenderThread.uniRenderEngine_ = std::make_shared<RSUniRenderEngine>();
-    mainThread->renderThreadParams_ = std::make_unique<RSRenderThreadParams>();
-    const std::shared_ptr<RSBaseRenderNode> rootNode = mainThread->context_->globalRootRenderNode_;
-    NodeId id = 1;
-    RSDisplayNodeConfig config;
-    auto childDisplayNode = std::make_shared<RSDisplayRenderNode>(id, config);
-    rootNode->AddChild(childDisplayNode);
-    bool isUniRender = mainThread->isUniRender_;
-    mainThread->runner_ = AppExecFwk::EventRunner::Create(false);
-    mainThread->handler_ = std::make_shared<AppExecFwk::EventHandler>(mainThread->runner_);
-    // uni render
-    mainThread->isUniRender_ = true;
-    rootNode->InitRenderParams();
-    childDisplayNode->InitRenderParams();
-    mainThread->Render();
-    mainThread->runner_ = nullptr;
-    mainThread->handler_ = nullptr;
-    mainThread->isUniRender_ = isUniRender;
+HWTEST_F(RSMainThreadTest, Render, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  auto &uniRenderThread = RSUniRenderThread::Instance();
+  uniRenderThread.uniRenderEngine_ = std::make_shared<RSUniRenderEngine>();
+  mainThread->renderThreadParams_ = std::make_unique<RSRenderThreadParams>();
+  const std::shared_ptr<RSBaseRenderNode> rootNode =
+      mainThread->context_->globalRootRenderNode_;
+  NodeId id = 1;
+  RSDisplayNodeConfig config;
+  auto childDisplayNode = std::make_shared<RSDisplayRenderNode>(id, config);
+  rootNode->AddChild(childDisplayNode);
+  bool isUniRender = mainThread->isUniRender_;
+  mainThread->runner_ = AppExecFwk::EventRunner::Create(false);
+  mainThread->handler_ =
+      std::make_shared<AppExecFwk::EventHandler>(mainThread->runner_);
+  // uni render
+  mainThread->isUniRender_ = true;
+  rootNode->InitRenderParams();
+  childDisplayNode->InitRenderParams();
+  mainThread->Render();
+  mainThread->runner_ = nullptr;
+  mainThread->handler_ = nullptr;
+  mainThread->isUniRender_ = isUniRender;
 }
 
 /**
@@ -1524,18 +1501,17 @@ HWTEST_F(RSMainThreadTest, Render, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, CallbackDrawContextStatusToWMS, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->curDrawStatusVec_.push_back(0);
-    mainThread->curDrawStatusVec_.push_back(1);
-    mainThread->lastDrawStatusMap_.insert({1, 0});
-    mainThread->occlusionListeners_.insert({0, nullptr});
-    mainThread->CallbackDrawContextStatusToWMS();
-    mainThread->curDrawStatusVec_.clear();
-    mainThread->lastDrawStatusMap_.clear();
-    mainThread->occlusionListeners_.clear();
+HWTEST_F(RSMainThreadTest, CallbackDrawContextStatusToWMS, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->curDrawStatusVec_.push_back(0);
+  mainThread->curDrawStatusVec_.push_back(1);
+  mainThread->lastDrawStatusMap_.insert({1, 0});
+  mainThread->occlusionListeners_.insert({0, nullptr});
+  mainThread->CallbackDrawContextStatusToWMS();
+  mainThread->curDrawStatusVec_.clear();
+  mainThread->lastDrawStatusMap_.clear();
+  mainThread->occlusionListeners_.clear();
 }
 
 /**
@@ -1544,19 +1520,18 @@ HWTEST_F(RSMainThreadTest, CallbackDrawContextStatusToWMS, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, CheckSurfaceNeedProcess, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    OcclusionRectISet occRectISet;
-    // not focus node
-    NodeId id = 1;
-    auto node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
-    mainThread->CheckSurfaceNeedProcess(occRectISet, node);
-    // focus node
-    id = mainThread->focusNodeId_;
-    node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
-    mainThread->CheckSurfaceNeedProcess(occRectISet, node);
+HWTEST_F(RSMainThreadTest, CheckSurfaceNeedProcess, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  OcclusionRectISet occRectISet;
+  // not focus node
+  NodeId id = 1;
+  auto node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
+  mainThread->CheckSurfaceNeedProcess(occRectISet, node);
+  // focus node
+  id = mainThread->focusNodeId_;
+  node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
+  mainThread->CheckSurfaceNeedProcess(occRectISet, node);
 }
 
 /**
@@ -1565,13 +1540,12 @@ HWTEST_F(RSMainThreadTest, CheckSurfaceNeedProcess, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, GetRegionVisibleLevel001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    // empty region
-    Occlusion::Region occRegion;
-    mainThread->GetRegionVisibleLevel(occRegion, occRegion);
+HWTEST_F(RSMainThreadTest, GetRegionVisibleLevel001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  // empty region
+  Occlusion::Region occRegion;
+  mainThread->GetRegionVisibleLevel(occRegion, occRegion);
 }
 
 /**
@@ -1580,14 +1554,13 @@ HWTEST_F(RSMainThreadTest, GetRegionVisibleLevel001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, GetRegionVisibleLevel002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    // equal region
-    Occlusion::Region occRegion;
-    occRegion.rects_.emplace_back(Occlusion::Rect(0, 1, 1, 0));
-    mainThread->GetRegionVisibleLevel(occRegion, occRegion);
+HWTEST_F(RSMainThreadTest, GetRegionVisibleLevel002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  // equal region
+  Occlusion::Region occRegion;
+  occRegion.rects_.emplace_back(Occlusion::Rect(0, 1, 1, 0));
+  mainThread->GetRegionVisibleLevel(occRegion, occRegion);
 }
 
 /**
@@ -1596,15 +1569,14 @@ HWTEST_F(RSMainThreadTest, GetRegionVisibleLevel002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, GetRegionVisibleLevel003, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    Occlusion::Region occRegion1;
-    occRegion1.rects_.emplace_back(Occlusion::Rect(0, 1, 1, 0));
-    Occlusion::Region occRegion2;
-    occRegion2.rects_.emplace_back(Occlusion::Rect(0, 2, 2, 0));
-    mainThread->GetRegionVisibleLevel(occRegion1, occRegion2);
+HWTEST_F(RSMainThreadTest, GetRegionVisibleLevel003, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  Occlusion::Region occRegion1;
+  occRegion1.rects_.emplace_back(Occlusion::Rect(0, 1, 1, 0));
+  Occlusion::Region occRegion2;
+  occRegion2.rects_.emplace_back(Occlusion::Rect(0, 2, 2, 0));
+  mainThread->GetRegionVisibleLevel(occRegion1, occRegion2);
 }
 
 /**
@@ -1613,22 +1585,24 @@ HWTEST_F(RSMainThreadTest, GetRegionVisibleLevel003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, CalcOcclusionImplementation, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    RSDisplayNodeConfig config;
-    NodeId displayNodeId = 0;
-    auto displayNode = std::make_shared<RSDisplayRenderNode>(displayNodeId, config, mainThread->context_);
+HWTEST_F(RSMainThreadTest, CalcOcclusionImplementation, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  RSDisplayNodeConfig config;
+  NodeId displayNodeId = 0;
+  auto displayNode = std::make_shared<RSDisplayRenderNode>(
+      displayNodeId, config, mainThread->context_);
 
-    std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
-    NodeId surfaceNodeId = 0;
-    auto surfaceNode = std::make_shared<RSSurfaceRenderNode>(surfaceNodeId, mainThread->context_);
-    curAllSurfaces.emplace_back(nullptr);
-    curAllSurfaces.emplace_back(surfaceNode);
-    VisibleData dstCurVisVec;
-    std::map<NodeId, RSVisibleLevel> dstPidVisMap;
-    mainThread->CalcOcclusionImplementation(displayNode, curAllSurfaces, dstCurVisVec, dstPidVisMap);
+  std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
+  NodeId surfaceNodeId = 0;
+  auto surfaceNode = std::make_shared<RSSurfaceRenderNode>(
+      surfaceNodeId, mainThread->context_);
+  curAllSurfaces.emplace_back(nullptr);
+  curAllSurfaces.emplace_back(surfaceNode);
+  VisibleData dstCurVisVec;
+  std::map<NodeId, RSVisibleLevel> dstPidVisMap;
+  mainThread->CalcOcclusionImplementation(displayNode, curAllSurfaces,
+                                          dstCurVisVec, dstPidVisMap);
 }
 
 /**
@@ -1637,15 +1611,14 @@ HWTEST_F(RSMainThreadTest, CalcOcclusionImplementation, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, CallbackToWMS001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    VisibleData curVisVec;
-    curVisVec.push_back({0, WINDOW_LAYER_INFO_TYPE::ALL_VISIBLE});
-    mainThread->lastVisVec_ = curVisVec;
-    mainThread->CallbackToWMS(curVisVec);
-    mainThread->lastVisVec_.clear();
+HWTEST_F(RSMainThreadTest, CallbackToWMS001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  VisibleData curVisVec;
+  curVisVec.push_back({0, WINDOW_LAYER_INFO_TYPE::ALL_VISIBLE});
+  mainThread->lastVisVec_ = curVisVec;
+  mainThread->CallbackToWMS(curVisVec);
+  mainThread->lastVisVec_.clear();
 }
 
 /**
@@ -1654,19 +1627,18 @@ HWTEST_F(RSMainThreadTest, CallbackToWMS001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, CallbackToWMS002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    VisibleData curVisVec;
-    curVisVec.push_back({0, WINDOW_LAYER_INFO_TYPE::ALL_VISIBLE});
-    curVisVec.push_back({1, WINDOW_LAYER_INFO_TYPE::SEMI_VISIBLE});
-    mainThread->lastVisVec_.push_back({0, WINDOW_LAYER_INFO_TYPE::ALL_VISIBLE});
-    mainThread->lastVisVec_.push_back({1, WINDOW_LAYER_INFO_TYPE::INVISIBLE});
-    mainThread->occlusionListeners_.insert({0, nullptr});
-    mainThread->CallbackToWMS(curVisVec);
-    mainThread->occlusionListeners_.clear();
-    mainThread->lastVisVec_.clear();
+HWTEST_F(RSMainThreadTest, CallbackToWMS002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  VisibleData curVisVec;
+  curVisVec.push_back({0, WINDOW_LAYER_INFO_TYPE::ALL_VISIBLE});
+  curVisVec.push_back({1, WINDOW_LAYER_INFO_TYPE::SEMI_VISIBLE});
+  mainThread->lastVisVec_.push_back({0, WINDOW_LAYER_INFO_TYPE::ALL_VISIBLE});
+  mainThread->lastVisVec_.push_back({1, WINDOW_LAYER_INFO_TYPE::INVISIBLE});
+  mainThread->occlusionListeners_.insert({0, nullptr});
+  mainThread->CallbackToWMS(curVisVec);
+  mainThread->occlusionListeners_.clear();
+  mainThread->lastVisVec_.clear();
 }
 
 /**
@@ -1675,17 +1647,17 @@ HWTEST_F(RSMainThreadTest, CallbackToWMS002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, SurfaceOcclusionCallback001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    // prepare listeners
-    std::tuple<pid_t, sptr<RSISurfaceOcclusionChangeCallback>,
-        std::vector<float>, uint8_t> info(0, nullptr, {}, 0);
-    mainThread->surfaceOcclusionListeners_.insert({0, info});
-    // run
-    mainThread->SurfaceOcclusionCallback();
-    mainThread->surfaceOcclusionListeners_.clear();
+HWTEST_F(RSMainThreadTest, SurfaceOcclusionCallback001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  // prepare listeners
+  std::tuple<pid_t, sptr<RSISurfaceOcclusionChangeCallback>, std::vector<float>,
+             uint8_t>
+      info(0, nullptr, {}, 0);
+  mainThread->surfaceOcclusionListeners_.insert({0, info});
+  // run
+  mainThread->SurfaceOcclusionCallback();
+  mainThread->surfaceOcclusionListeners_.clear();
 }
 
 /**
@@ -1694,35 +1666,35 @@ HWTEST_F(RSMainThreadTest, SurfaceOcclusionCallback001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, SurfaceOcclusionCallback002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    // prepare listeners
-    std::tuple<pid_t, sptr<RSISurfaceOcclusionChangeCallback>,
-        std::vector<float>, uint8_t> info(0, nullptr, {}, 0);
-    mainThread->surfaceOcclusionListeners_.insert({1, info});
-    mainThread->surfaceOcclusionListeners_.insert({2, info});
-    mainThread->surfaceOcclusionListeners_.insert({3, info});
-    //prepare nodemap
-    RSSurfaceRenderNodeConfig config;
-    config.id = 1;
-    auto node1 = std::make_shared<RSSurfaceRenderNode>(config);
-    node1->SetIsOnTheTree(true);
-    config.id = 2;
-    auto node2 = std::make_shared<RSSurfaceRenderNode>(config);
-    node2->SetIsOnTheTree(true);
-    node2->instanceRootNodeId_ = INVALID_NODEID;
-    config.id = 3;
-    auto node3 = std::make_shared<RSSurfaceRenderNode>(config);
-    node3->SetIsOnTheTree(true);
-    node3->instanceRootNodeId_ = 1;
-    mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node1);
-    mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node2);
-    mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node3);
-    // run
-    mainThread->SurfaceOcclusionCallback();
-    mainThread->surfaceOcclusionListeners_.clear();
+HWTEST_F(RSMainThreadTest, SurfaceOcclusionCallback002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  // prepare listeners
+  std::tuple<pid_t, sptr<RSISurfaceOcclusionChangeCallback>, std::vector<float>,
+             uint8_t>
+      info(0, nullptr, {}, 0);
+  mainThread->surfaceOcclusionListeners_.insert({1, info});
+  mainThread->surfaceOcclusionListeners_.insert({2, info});
+  mainThread->surfaceOcclusionListeners_.insert({3, info});
+  // prepare nodemap
+  RSSurfaceRenderNodeConfig config;
+  config.id = 1;
+  auto node1 = std::make_shared<RSSurfaceRenderNode>(config);
+  node1->SetIsOnTheTree(true);
+  config.id = 2;
+  auto node2 = std::make_shared<RSSurfaceRenderNode>(config);
+  node2->SetIsOnTheTree(true);
+  node2->instanceRootNodeId_ = INVALID_NODEID;
+  config.id = 3;
+  auto node3 = std::make_shared<RSSurfaceRenderNode>(config);
+  node3->SetIsOnTheTree(true);
+  node3->instanceRootNodeId_ = 1;
+  mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node1);
+  mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node2);
+  mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node3);
+  // run
+  mainThread->SurfaceOcclusionCallback();
+  mainThread->surfaceOcclusionListeners_.clear();
 }
 
 /**
@@ -1731,37 +1703,36 @@ HWTEST_F(RSMainThreadTest, SurfaceOcclusionCallback002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, CalcOcclusion002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    // prepare states
-    bool doWindowAnimate = mainThread->doWindowAnimate_;
-    mainThread->doWindowAnimate_ = false;
-    auto globalRootRenderNode = mainThread->context_->globalRootRenderNode_;
-    // run with nullptr
-    mainThread->context_->globalRootRenderNode_ = nullptr;
-    mainThread->CalcOcclusion();
-    // run with one child node
-    auto node1 = std::make_shared<RSRenderNode>(0, true);
-    auto node2 = std::make_shared<RSRenderNode>(1, true);
-    node1->AddChild(node2);
-    mainThread->context_->globalRootRenderNode_ = node1;
-    mainThread->CalcOcclusion();
-    // run with more than one node
-    auto node3 = std::make_shared<RSRenderNode>(0, true);
-    RSDisplayNodeConfig config1;
-    auto node4 = std::make_shared<RSDisplayRenderNode>(1, config1);
-    RSSurfaceRenderNodeConfig config2;
-    auto node5 = std::make_shared<RSSurfaceRenderNode>(config2);
-    node3->AddChild(node4);
-    node4->curAllSurfaces_.push_back(nullptr);
-    node4->curAllSurfaces_.push_back(node5);
-    mainThread->context_->globalRootRenderNode_ = node3;
-    mainThread->CalcOcclusion();
-    // recover
-    mainThread->doWindowAnimate_ = doWindowAnimate;
-    mainThread->context_->globalRootRenderNode_ = globalRootRenderNode;
+HWTEST_F(RSMainThreadTest, CalcOcclusion002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  // prepare states
+  bool doWindowAnimate = mainThread->doWindowAnimate_;
+  mainThread->doWindowAnimate_ = false;
+  auto globalRootRenderNode = mainThread->context_->globalRootRenderNode_;
+  // run with nullptr
+  mainThread->context_->globalRootRenderNode_ = nullptr;
+  mainThread->CalcOcclusion();
+  // run with one child node
+  auto node1 = std::make_shared<RSRenderNode>(0, true);
+  auto node2 = std::make_shared<RSRenderNode>(1, true);
+  node1->AddChild(node2);
+  mainThread->context_->globalRootRenderNode_ = node1;
+  mainThread->CalcOcclusion();
+  // run with more than one node
+  auto node3 = std::make_shared<RSRenderNode>(0, true);
+  RSDisplayNodeConfig config1;
+  auto node4 = std::make_shared<RSDisplayRenderNode>(1, config1);
+  RSSurfaceRenderNodeConfig config2;
+  auto node5 = std::make_shared<RSSurfaceRenderNode>(config2);
+  node3->AddChild(node4);
+  node4->curAllSurfaces_.push_back(nullptr);
+  node4->curAllSurfaces_.push_back(node5);
+  mainThread->context_->globalRootRenderNode_ = node3;
+  mainThread->CalcOcclusion();
+  // recover
+  mainThread->doWindowAnimate_ = doWindowAnimate;
+  mainThread->context_->globalRootRenderNode_ = globalRootRenderNode;
 }
 
 /**
@@ -1770,14 +1741,13 @@ HWTEST_F(RSMainThreadTest, CalcOcclusion002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, Aniamte, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    NodeId id = 0;
-    auto node = std::make_shared<RSRenderNode>(id);
-    mainThread->context_->RegisterAnimatingRenderNode(node);
-    mainThread->Animate(mainThread->timestamp_);
+HWTEST_F(RSMainThreadTest, Aniamte, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  NodeId id = 0;
+  auto node = std::make_shared<RSRenderNode>(id);
+  mainThread->context_->RegisterAnimatingRenderNode(node);
+  mainThread->Animate(mainThread->timestamp_);
 }
 
 /**
@@ -1786,18 +1756,17 @@ HWTEST_F(RSMainThreadTest, Aniamte, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, RecvRSTransactionData002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    bool isUniRender = mainThread->isUniRender_;
-    auto transactionData1 = std::make_unique<RSTransactionData>();
-    mainThread->isUniRender_ = true;
-    mainThread->RecvRSTransactionData(transactionData1);
-    auto transactionData2 = std::make_unique<RSTransactionData>();
-    mainThread->isUniRender_ = false;
-    mainThread->RecvRSTransactionData(transactionData2);
-    mainThread->isUniRender_ = isUniRender;
+HWTEST_F(RSMainThreadTest, RecvRSTransactionData002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  bool isUniRender = mainThread->isUniRender_;
+  auto transactionData1 = std::make_unique<RSTransactionData>();
+  mainThread->isUniRender_ = true;
+  mainThread->RecvRSTransactionData(transactionData1);
+  auto transactionData2 = std::make_unique<RSTransactionData>();
+  mainThread->isUniRender_ = false;
+  mainThread->RecvRSTransactionData(transactionData2);
+  mainThread->isUniRender_ = isUniRender;
 }
 
 /**
@@ -1806,32 +1775,31 @@ HWTEST_F(RSMainThreadTest, RecvRSTransactionData002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, ConsumeAndUpdateAllNodes003, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    bool isUniRender = mainThread->isUniRender_;
-    mainThread->isUniRender_ = true;
-    // prepare nodemap
-    mainThread->context_->GetMutableNodeMap().renderNodeMap_.clear();
-    mainThread->context_->GetMutableNodeMap().surfaceNodeMap_.clear();
-    mainThread->context_->GetMutableNodeMap().surfaceNodeMap_.emplace(1, nullptr);
-    RSSurfaceRenderNodeConfig config;
-    config.id = 2;
-    auto node1 = std::make_shared<RSSurfaceRenderNode>(config);
-    node1->nodeType_ = RSSurfaceNodeType::APP_WINDOW_NODE;
-    mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node1);
-    config.id = 3;
-    auto node2 = std::make_shared<RSSurfaceRenderNode>(config);
-    node2->nodeType_ = RSSurfaceNodeType::LEASH_WINDOW_NODE;
-    mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node2);
-    config.id = 4;
-    auto node3 = std::make_shared<RSSurfaceRenderNode>(config);
-    node3->nodeType_ = RSSurfaceNodeType::SELF_DRAWING_NODE;
-    node3->isHardwareEnabledNode_ = true;
-    mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node3);
-    mainThread->ConsumeAndUpdateAllNodes();
-    mainThread->isUniRender_ = isUniRender;
+HWTEST_F(RSMainThreadTest, ConsumeAndUpdateAllNodes003, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  bool isUniRender = mainThread->isUniRender_;
+  mainThread->isUniRender_ = true;
+  // prepare nodemap
+  mainThread->context_->GetMutableNodeMap().renderNodeMap_.clear();
+  mainThread->context_->GetMutableNodeMap().surfaceNodeMap_.clear();
+  mainThread->context_->GetMutableNodeMap().surfaceNodeMap_.emplace(1, nullptr);
+  RSSurfaceRenderNodeConfig config;
+  config.id = 2;
+  auto node1 = std::make_shared<RSSurfaceRenderNode>(config);
+  node1->nodeType_ = RSSurfaceNodeType::APP_WINDOW_NODE;
+  mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node1);
+  config.id = 3;
+  auto node2 = std::make_shared<RSSurfaceRenderNode>(config);
+  node2->nodeType_ = RSSurfaceNodeType::LEASH_WINDOW_NODE;
+  mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node2);
+  config.id = 4;
+  auto node3 = std::make_shared<RSSurfaceRenderNode>(config);
+  node3->nodeType_ = RSSurfaceNodeType::SELF_DRAWING_NODE;
+  node3->isHardwareEnabledNode_ = true;
+  mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node3);
+  mainThread->ConsumeAndUpdateAllNodes();
+  mainThread->isUniRender_ = isUniRender;
 }
 
 /**
@@ -1840,45 +1808,46 @@ HWTEST_F(RSMainThreadTest, ConsumeAndUpdateAllNodes003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueIANQPF
  */
-HWTEST_F(RSMainThreadTest, ConsumeAndUpdateAllNodes004, TestSize.Level1)
-{
+HWTEST_F(RSMainThreadTest, ConsumeAndUpdateAllNodes004, TestSize.Level1) {
 #ifndef ROSEN_CROSS_PLATFORM
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    bool isUniRender = mainThread->isUniRender_;
-    mainThread->isUniRender_ = true;
-    mainThread->timestamp_ = 1000;
-    // prepare nodemap
-    mainThread->context_->GetMutableNodeMap().renderNodeMap_.clear();
-    mainThread->context_->GetMutableNodeMap().surfaceNodeMap_.clear();
-    auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNode();
-    rsSurfaceRenderNode->isHardwareEnabledNode_ = true;
-    mainThread->context_->GetMutableNodeMap().RegisterRenderNode(rsSurfaceRenderNode);
-    auto rsSurfaceHandlerPtr_ = rsSurfaceRenderNode->GetRSSurfaceHandler();
-    ASSERT_NE(rsSurfaceHandlerPtr_, nullptr);
-    auto surfaceConsumer = rsSurfaceRenderNode->GetRSSurfaceHandler()->GetConsumer();
-    ASSERT_NE(surfaceConsumer, nullptr);
-    auto producer = surfaceConsumer->GetProducer();
-    ASSERT_NE(producer, nullptr);
-    sptr<Surface> psurf = Surface::CreateSurfaceAsProducer(producer);
-    ASSERT_NE(psurf, nullptr);
-    psurf->SetQueueSize(5);
-    sptr<SurfaceBuffer> buffer;
-    sptr<SyncFence> requestFence = SyncFence::INVALID_FENCE;
-    GSError ret = psurf->RequestBuffer(buffer, requestFence, requestConfig);
-    ASSERT_EQ(ret, GSERROR_OK);
-    sptr<SyncFence> flushFence = SyncFence::INVALID_FENCE;
-    ret = psurf->FlushBuffer(buffer, flushFence, flushConfig);
-    ASSERT_EQ(ret, GSERROR_OK);
-    RSSurfaceHandler::SurfaceBufferEntry bufferEntry;
-    bufferEntry.timestamp = 0;
-    ret = psurf->RequestBuffer(bufferEntry.buffer, requestFence, requestConfig);
-    ASSERT_EQ(ret, GSERROR_OK);
-    rsSurfaceHandlerPtr_->CacheBuffer(bufferEntry);
-    rsSurfaceHandlerPtr_->SetBufferTransformTypeChanged(true);
-    ASSERT_TRUE(rsSurfaceHandlerPtr_->GetBufferTransformTypeChanged());
-    mainThread->ConsumeAndUpdateAllNodes();
-    mainThread->isUniRender_ = isUniRender;
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  bool isUniRender = mainThread->isUniRender_;
+  mainThread->isUniRender_ = true;
+  mainThread->timestamp_ = 1000;
+  // prepare nodemap
+  mainThread->context_->GetMutableNodeMap().renderNodeMap_.clear();
+  mainThread->context_->GetMutableNodeMap().surfaceNodeMap_.clear();
+  auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNode();
+  rsSurfaceRenderNode->isHardwareEnabledNode_ = true;
+  mainThread->context_->GetMutableNodeMap().RegisterRenderNode(
+      rsSurfaceRenderNode);
+  auto rsSurfaceHandlerPtr_ = rsSurfaceRenderNode->GetRSSurfaceHandler();
+  ASSERT_NE(rsSurfaceHandlerPtr_, nullptr);
+  auto surfaceConsumer =
+      rsSurfaceRenderNode->GetRSSurfaceHandler()->GetConsumer();
+  ASSERT_NE(surfaceConsumer, nullptr);
+  auto producer = surfaceConsumer->GetProducer();
+  ASSERT_NE(producer, nullptr);
+  sptr<Surface> psurf = Surface::CreateSurfaceAsProducer(producer);
+  ASSERT_NE(psurf, nullptr);
+  psurf->SetQueueSize(5);
+  sptr<SurfaceBuffer> buffer;
+  sptr<SyncFence> requestFence = SyncFence::INVALID_FENCE;
+  GSError ret = psurf->RequestBuffer(buffer, requestFence, requestConfig);
+  ASSERT_EQ(ret, GSERROR_OK);
+  sptr<SyncFence> flushFence = SyncFence::INVALID_FENCE;
+  ret = psurf->FlushBuffer(buffer, flushFence, flushConfig);
+  ASSERT_EQ(ret, GSERROR_OK);
+  RSSurfaceHandler::SurfaceBufferEntry bufferEntry;
+  bufferEntry.timestamp = 0;
+  ret = psurf->RequestBuffer(bufferEntry.buffer, requestFence, requestConfig);
+  ASSERT_EQ(ret, GSERROR_OK);
+  rsSurfaceHandlerPtr_->CacheBuffer(bufferEntry);
+  rsSurfaceHandlerPtr_->SetBufferTransformTypeChanged(true);
+  ASSERT_TRUE(rsSurfaceHandlerPtr_->GetBufferTransformTypeChanged());
+  mainThread->ConsumeAndUpdateAllNodes();
+  mainThread->isUniRender_ = isUniRender;
 #endif
 }
 
@@ -1888,34 +1857,33 @@ HWTEST_F(RSMainThreadTest, ConsumeAndUpdateAllNodes004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, CollectInfoForHardwareComposer003, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    bool isUniRender = mainThread->isUniRender_;
-    mainThread->isUniRender_ = true;
-    // prepare nodemap
-    mainThread->context_->GetMutableNodeMap().renderNodeMap_.clear();
-    mainThread->context_->GetMutableNodeMap().surfaceNodeMap_.clear();
-    mainThread->context_->GetMutableNodeMap().surfaceNodeMap_.emplace(1, nullptr);
-    RSSurfaceRenderNodeConfig config;
-    config.id = 2;
-    auto node2 = std::make_shared<RSSurfaceRenderNode>(config);
-    mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node2);
-    config.id = 3;
-    auto node3 = std::make_shared<RSSurfaceRenderNode>(config);
-    node3->SetIsOnTheTree(true);
-    mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node3);
-    auto node4 = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    node4->SetIsOnTheTree(true);
-    mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node4);
-    auto node5 = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    node5->SetIsOnTheTree(true);
-    node5->nodeType_ = RSSurfaceNodeType::SELF_DRAWING_NODE;
-    node5->isHardwareEnabledNode_ = true;
-    mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node5);
-    mainThread->CollectInfoForHardwareComposer();
-    mainThread->isUniRender_ = isUniRender;
+HWTEST_F(RSMainThreadTest, CollectInfoForHardwareComposer003, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  bool isUniRender = mainThread->isUniRender_;
+  mainThread->isUniRender_ = true;
+  // prepare nodemap
+  mainThread->context_->GetMutableNodeMap().renderNodeMap_.clear();
+  mainThread->context_->GetMutableNodeMap().surfaceNodeMap_.clear();
+  mainThread->context_->GetMutableNodeMap().surfaceNodeMap_.emplace(1, nullptr);
+  RSSurfaceRenderNodeConfig config;
+  config.id = 2;
+  auto node2 = std::make_shared<RSSurfaceRenderNode>(config);
+  mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node2);
+  config.id = 3;
+  auto node3 = std::make_shared<RSSurfaceRenderNode>(config);
+  node3->SetIsOnTheTree(true);
+  mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node3);
+  auto node4 = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  node4->SetIsOnTheTree(true);
+  mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node4);
+  auto node5 = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  node5->SetIsOnTheTree(true);
+  node5->nodeType_ = RSSurfaceNodeType::SELF_DRAWING_NODE;
+  node5->isHardwareEnabledNode_ = true;
+  mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node5);
+  mainThread->CollectInfoForHardwareComposer();
+  mainThread->isUniRender_ = isUniRender;
 }
 
 /**
@@ -1924,37 +1892,39 @@ HWTEST_F(RSMainThreadTest, CollectInfoForHardwareComposer003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, ClassifyRSTransactionData005, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    bool isUniRender = mainThread->isUniRender_;
-    mainThread->isUniRender_ = true;
-    // prepare nodemap
-    mainThread->context_->GetMutableNodeMap().renderNodeMap_.clear();
-    mainThread->context_->GetMutableNodeMap().surfaceNodeMap_.clear();
-    mainThread->context_->GetMutableNodeMap().surfaceNodeMap_.emplace(1, nullptr);
-    RSSurfaceRenderNodeConfig config;
-    config.id = 2;
-    auto node2 = std::make_shared<RSSurfaceRenderNode>(config);
-    mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node2);
-    // prepare transactionData
-    auto data = std::make_unique<RSTransactionData>();
-    int dataIndex = 1;
-    data->SetIndex(dataIndex);
-    int dataPayloadSize = 3;
-    data->payload_.resize(dataPayloadSize);
-    NodeId id = 0;
-    data->payload_[id] = std::tuple<NodeId,
-        FollowType, std::unique_ptr<RSCommand>>(id, FollowType::NONE, nullptr);
-    id = 1;
-    data->payload_[id] = std::tuple<NodeId,
-        FollowType, std::unique_ptr<RSCommand>>(id, FollowType::FOLLOW_TO_SELF, nullptr);
-    id = 2;
-    data->payload_[id] = std::tuple<NodeId,
-        FollowType, std::unique_ptr<RSCommand>>(id, FollowType::FOLLOW_TO_PARENT, nullptr);
-    mainThread->ClassifyRSTransactionData(data);
-    mainThread->isUniRender_ = isUniRender;
+HWTEST_F(RSMainThreadTest, ClassifyRSTransactionData005, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  bool isUniRender = mainThread->isUniRender_;
+  mainThread->isUniRender_ = true;
+  // prepare nodemap
+  mainThread->context_->GetMutableNodeMap().renderNodeMap_.clear();
+  mainThread->context_->GetMutableNodeMap().surfaceNodeMap_.clear();
+  mainThread->context_->GetMutableNodeMap().surfaceNodeMap_.emplace(1, nullptr);
+  RSSurfaceRenderNodeConfig config;
+  config.id = 2;
+  auto node2 = std::make_shared<RSSurfaceRenderNode>(config);
+  mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node2);
+  // prepare transactionData
+  auto data = std::make_unique<RSTransactionData>();
+  int dataIndex = 1;
+  data->SetIndex(dataIndex);
+  int dataPayloadSize = 3;
+  data->payload_.resize(dataPayloadSize);
+  NodeId id = 0;
+  data->payload_[id] =
+      std::tuple<NodeId, FollowType, std::unique_ptr<RSCommand>>(
+          id, FollowType::NONE, nullptr);
+  id = 1;
+  data->payload_[id] =
+      std::tuple<NodeId, FollowType, std::unique_ptr<RSCommand>>(
+          id, FollowType::FOLLOW_TO_SELF, nullptr);
+  id = 2;
+  data->payload_[id] =
+      std::tuple<NodeId, FollowType, std::unique_ptr<RSCommand>>(
+          id, FollowType::FOLLOW_TO_PARENT, nullptr);
+  mainThread->ClassifyRSTransactionData(data);
+  mainThread->isUniRender_ = isUniRender;
 }
 
 /**
@@ -1963,40 +1933,39 @@ HWTEST_F(RSMainThreadTest, ClassifyRSTransactionData005, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, ReleaseAllNodesBuffer, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    bool isUniRender = mainThread->isUniRender_;
-    mainThread->isUniRender_ = true;
-    // prepare nodemap
-    mainThread->context_->GetMutableNodeMap().renderNodeMap_.clear();
-    mainThread->context_->GetMutableNodeMap().surfaceNodeMap_.clear();
-    mainThread->context_->GetMutableNodeMap().surfaceNodeMap_.emplace(1, nullptr);
-    RSSurfaceRenderNodeConfig config;
-    config.id = 2;
-    auto node2 = std::make_shared<RSSurfaceRenderNode>(config);
-    mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node2);
-    config.id = 3;
-    auto node3 = std::make_shared<RSSurfaceRenderNode>(config);
-    node3->nodeType_ = RSSurfaceNodeType::SELF_DRAWING_NODE;
-    node3->isHardwareEnabledNode_ = true;
-    mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node3);
-    config.id = 4;
-    auto node4 = std::make_shared<RSSurfaceRenderNode>(config);
-    node4->nodeType_ = RSSurfaceNodeType::SELF_DRAWING_NODE;
-    node4->isHardwareEnabledNode_ = true;
-    node4->isLastFrameHardwareEnabled_ = true;
-    mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node4);
-    config.id = 5;
-    auto node5 = std::make_shared<RSSurfaceRenderNode>(config);
-    node5->nodeType_ = RSSurfaceNodeType::SELF_DRAWING_NODE;
-    node5->isHardwareEnabledNode_ = true;
-    node5->isLastFrameHardwareEnabled_ = true;
-    node5->isCurrentFrameHardwareEnabled_ = false;
-    mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node5);
-    mainThread->ReleaseAllNodesBuffer();
-    mainThread->isUniRender_ = isUniRender;
+HWTEST_F(RSMainThreadTest, ReleaseAllNodesBuffer, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  bool isUniRender = mainThread->isUniRender_;
+  mainThread->isUniRender_ = true;
+  // prepare nodemap
+  mainThread->context_->GetMutableNodeMap().renderNodeMap_.clear();
+  mainThread->context_->GetMutableNodeMap().surfaceNodeMap_.clear();
+  mainThread->context_->GetMutableNodeMap().surfaceNodeMap_.emplace(1, nullptr);
+  RSSurfaceRenderNodeConfig config;
+  config.id = 2;
+  auto node2 = std::make_shared<RSSurfaceRenderNode>(config);
+  mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node2);
+  config.id = 3;
+  auto node3 = std::make_shared<RSSurfaceRenderNode>(config);
+  node3->nodeType_ = RSSurfaceNodeType::SELF_DRAWING_NODE;
+  node3->isHardwareEnabledNode_ = true;
+  mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node3);
+  config.id = 4;
+  auto node4 = std::make_shared<RSSurfaceRenderNode>(config);
+  node4->nodeType_ = RSSurfaceNodeType::SELF_DRAWING_NODE;
+  node4->isHardwareEnabledNode_ = true;
+  node4->isLastFrameHardwareEnabled_ = true;
+  mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node4);
+  config.id = 5;
+  auto node5 = std::make_shared<RSSurfaceRenderNode>(config);
+  node5->nodeType_ = RSSurfaceNodeType::SELF_DRAWING_NODE;
+  node5->isHardwareEnabledNode_ = true;
+  node5->isLastFrameHardwareEnabled_ = true;
+  node5->isCurrentFrameHardwareEnabled_ = false;
+  mainThread->context_->GetMutableNodeMap().RegisterRenderNode(node5);
+  mainThread->ReleaseAllNodesBuffer();
+  mainThread->isUniRender_ = isUniRender;
 }
 
 /**
@@ -2005,16 +1974,16 @@ HWTEST_F(RSMainThreadTest, ReleaseAllNodesBuffer, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, PostTask001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->runner_ = AppExecFwk::EventRunner::Create(false);
-    mainThread->handler_ = std::make_shared<AppExecFwk::EventHandler>(mainThread->runner_);
-    RSTaskMessage::RSTask task = []() -> void { return; };
-    mainThread->PostTask(task);
-    mainThread->runner_ = nullptr;
-    mainThread->handler_ = nullptr;
+HWTEST_F(RSMainThreadTest, PostTask001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->runner_ = AppExecFwk::EventRunner::Create(false);
+  mainThread->handler_ =
+      std::make_shared<AppExecFwk::EventHandler>(mainThread->runner_);
+  RSTaskMessage::RSTask task = []() -> void { return; };
+  mainThread->PostTask(task);
+  mainThread->runner_ = nullptr;
+  mainThread->handler_ = nullptr;
 }
 
 /**
@@ -2023,19 +1992,20 @@ HWTEST_F(RSMainThreadTest, PostTask001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, PostTask002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->runner_ = AppExecFwk::EventRunner::Create(false);
-    mainThread->handler_ = std::make_shared<AppExecFwk::EventHandler>(mainThread->runner_);
-    RSTaskMessage::RSTask task = []() -> void { return; };
-    std::string name = "test";
-    int64_t delayTime = 0;
-    AppExecFwk::EventQueue::Priority priority = AppExecFwk::EventQueue::Priority::IMMEDIATE;
-    mainThread->PostTask(task, name, delayTime, priority);
-    mainThread->runner_ = nullptr;
-    mainThread->handler_ = nullptr;
+HWTEST_F(RSMainThreadTest, PostTask002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->runner_ = AppExecFwk::EventRunner::Create(false);
+  mainThread->handler_ =
+      std::make_shared<AppExecFwk::EventHandler>(mainThread->runner_);
+  RSTaskMessage::RSTask task = []() -> void { return; };
+  std::string name = "test";
+  int64_t delayTime = 0;
+  AppExecFwk::EventQueue::Priority priority =
+      AppExecFwk::EventQueue::Priority::IMMEDIATE;
+  mainThread->PostTask(task, name, delayTime, priority);
+  mainThread->runner_ = nullptr;
+  mainThread->handler_ = nullptr;
 }
 
 /**
@@ -2044,16 +2014,16 @@ HWTEST_F(RSMainThreadTest, PostTask002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, RemoveTask, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->runner_ = AppExecFwk::EventRunner::Create(false);
-    mainThread->handler_ = std::make_shared<AppExecFwk::EventHandler>(mainThread->runner_);
-    std::string name = "test";
-    mainThread->RemoveTask(name);
-    mainThread->runner_ = nullptr;
-    mainThread->handler_ = nullptr;
+HWTEST_F(RSMainThreadTest, RemoveTask, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->runner_ = AppExecFwk::EventRunner::Create(false);
+  mainThread->handler_ =
+      std::make_shared<AppExecFwk::EventHandler>(mainThread->runner_);
+  std::string name = "test";
+  mainThread->RemoveTask(name);
+  mainThread->runner_ = nullptr;
+  mainThread->handler_ = nullptr;
 }
 
 /**
@@ -2062,16 +2032,16 @@ HWTEST_F(RSMainThreadTest, RemoveTask, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, PostSyncTask002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->runner_ = AppExecFwk::EventRunner::Create(false);
-    mainThread->handler_ = std::make_shared<AppExecFwk::EventHandler>(mainThread->runner_);
-    RSTaskMessage::RSTask task = []() -> void { return; };
-    mainThread->PostSyncTask(task);
-    mainThread->runner_ = nullptr;
-    mainThread->handler_ = nullptr;
+HWTEST_F(RSMainThreadTest, PostSyncTask002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->runner_ = AppExecFwk::EventRunner::Create(false);
+  mainThread->handler_ =
+      std::make_shared<AppExecFwk::EventHandler>(mainThread->runner_);
+  RSTaskMessage::RSTask task = []() -> void { return; };
+  mainThread->PostSyncTask(task);
+  mainThread->runner_ = nullptr;
+  mainThread->handler_ = nullptr;
 }
 
 /**
@@ -2080,17 +2050,18 @@ HWTEST_F(RSMainThreadTest, PostSyncTask002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, RegisterSurfaceOcclusionChangeCallBack001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    NodeId id = 0;
-    pid_t pid = 0;
-    sptr<RSISurfaceOcclusionChangeCallback> callback = nullptr;
-    std::vector<float> partitionPoints = {};
-    mainThread->RegisterSurfaceOcclusionChangeCallback(id, pid, callback, partitionPoints);
-    ASSERT_NE(mainThread->surfaceOcclusionListeners_.size(), 0);
-    mainThread->surfaceOcclusionListeners_.clear();
+HWTEST_F(RSMainThreadTest, RegisterSurfaceOcclusionChangeCallBack001,
+         TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  NodeId id = 0;
+  pid_t pid = 0;
+  sptr<RSISurfaceOcclusionChangeCallback> callback = nullptr;
+  std::vector<float> partitionPoints = {};
+  mainThread->RegisterSurfaceOcclusionChangeCallback(id, pid, callback,
+                                                     partitionPoints);
+  ASSERT_NE(mainThread->surfaceOcclusionListeners_.size(), 0);
+  mainThread->surfaceOcclusionListeners_.clear();
 }
 
 /**
@@ -2099,17 +2070,18 @@ HWTEST_F(RSMainThreadTest, RegisterSurfaceOcclusionChangeCallBack001, TestSize.L
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, RegisterSurfaceOcclusionChangeCallBack002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    NodeId id = 0;
-    pid_t pid = 0;
-    sptr<RSISurfaceOcclusionChangeCallback> callback = nullptr;
-    std::vector<float> partitionPoints = {1.0f};
-    mainThread->RegisterSurfaceOcclusionChangeCallback(id, pid, callback, partitionPoints);
-    ASSERT_NE(mainThread->surfaceOcclusionListeners_.size(), 0);
-    mainThread->surfaceOcclusionListeners_.clear();
+HWTEST_F(RSMainThreadTest, RegisterSurfaceOcclusionChangeCallBack002,
+         TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  NodeId id = 0;
+  pid_t pid = 0;
+  sptr<RSISurfaceOcclusionChangeCallback> callback = nullptr;
+  std::vector<float> partitionPoints = {1.0f};
+  mainThread->RegisterSurfaceOcclusionChangeCallback(id, pid, callback,
+                                                     partitionPoints);
+  ASSERT_NE(mainThread->surfaceOcclusionListeners_.size(), 0);
+  mainThread->surfaceOcclusionListeners_.clear();
 }
 
 /**
@@ -2118,24 +2090,26 @@ HWTEST_F(RSMainThreadTest, RegisterSurfaceOcclusionChangeCallBack002, TestSize.L
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, ClearSurfaceOcclusionChangeCallback, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    // prepare listeners
-    pid_t pid = 1;
-    int level = 0;
-    NodeId id = 1;
-    std::tuple<pid_t, sptr<RSISurfaceOcclusionChangeCallback>,
-        std::vector<float>, uint8_t> info1(pid, nullptr, {}, level);
-    mainThread->surfaceOcclusionListeners_.insert({id, info1});
-    id = 2;
-    pid = 2;
-    std::tuple<pid_t, sptr<RSISurfaceOcclusionChangeCallback>,
-        std::vector<float>, uint8_t> info2(pid, nullptr, {}, level);
-    mainThread->surfaceOcclusionListeners_.insert({id, info2});
-    mainThread->ClearSurfaceOcclusionChangeCallback(pid);
-    mainThread->surfaceOcclusionListeners_.clear();
+HWTEST_F(RSMainThreadTest, ClearSurfaceOcclusionChangeCallback,
+         TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  // prepare listeners
+  pid_t pid = 1;
+  int level = 0;
+  NodeId id = 1;
+  std::tuple<pid_t, sptr<RSISurfaceOcclusionChangeCallback>, std::vector<float>,
+             uint8_t>
+      info1(pid, nullptr, {}, level);
+  mainThread->surfaceOcclusionListeners_.insert({id, info1});
+  id = 2;
+  pid = 2;
+  std::tuple<pid_t, sptr<RSISurfaceOcclusionChangeCallback>, std::vector<float>,
+             uint8_t>
+      info2(pid, nullptr, {}, level);
+  mainThread->surfaceOcclusionListeners_.insert({id, info2});
+  mainThread->ClearSurfaceOcclusionChangeCallback(pid);
+  mainThread->surfaceOcclusionListeners_.clear();
 }
 
 /**
@@ -2144,11 +2118,10 @@ HWTEST_F(RSMainThreadTest, ClearSurfaceOcclusionChangeCallback, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, SendCommands, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->SendCommands();
+HWTEST_F(RSMainThreadTest, SendCommands, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->SendCommands();
 }
 
 /**
@@ -2156,14 +2129,13 @@ HWTEST_F(RSMainThreadTest, SendCommands, TestSize.Level1)
  * @tc.desc: SendCommands Test
  * @tc.type: FUNC
  */
-HWTEST_F(RSMainThreadTest, SendCommands001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    NodeId id = 1;
-    AnimationId animationId = 1;
-    mainThread->context_->AddSyncFinishAnimationList(id, animationId);
-    mainThread->SendCommands();
+HWTEST_F(RSMainThreadTest, SendCommands001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  NodeId id = 1;
+  AnimationId animationId = 1;
+  mainThread->context_->AddSyncFinishAnimationList(id, animationId);
+  mainThread->SendCommands();
 }
 
 /**
@@ -2172,12 +2144,11 @@ HWTEST_F(RSMainThreadTest, SendCommands001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, ClearTransactionDataPidInfo001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    int remotePid = 0;
-    mainThread->ClearTransactionDataPidInfo(remotePid);
+HWTEST_F(RSMainThreadTest, ClearTransactionDataPidInfo001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  int remotePid = 0;
+  mainThread->ClearTransactionDataPidInfo(remotePid);
 }
 
 /**
@@ -2186,12 +2157,11 @@ HWTEST_F(RSMainThreadTest, ClearTransactionDataPidInfo001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, ClearTransactionDataPidInfo002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    int remotePid = 1;
-    mainThread->ClearTransactionDataPidInfo(remotePid);
+HWTEST_F(RSMainThreadTest, ClearTransactionDataPidInfo002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  int remotePid = 1;
+  mainThread->ClearTransactionDataPidInfo(remotePid);
 }
 
 /**
@@ -2200,15 +2170,14 @@ HWTEST_F(RSMainThreadTest, ClearTransactionDataPidInfo002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, AddTransactionDataPidInfo001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    auto isUniRender = mainThread->isUniRender_;
-    mainThread->isUniRender_ = false;
-    pid_t pid = 0;
-    mainThread->AddTransactionDataPidInfo(pid);
-    mainThread->isUniRender_ = isUniRender;
+HWTEST_F(RSMainThreadTest, AddTransactionDataPidInfo001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  auto isUniRender = mainThread->isUniRender_;
+  mainThread->isUniRender_ = false;
+  pid_t pid = 0;
+  mainThread->AddTransactionDataPidInfo(pid);
+  mainThread->isUniRender_ = isUniRender;
 }
 
 /**
@@ -2217,15 +2186,14 @@ HWTEST_F(RSMainThreadTest, AddTransactionDataPidInfo001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, AddTransactionDataPidInfo002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    auto isUniRender = mainThread->isUniRender_;
-    mainThread->isUniRender_ = true;
-    pid_t pid = 0;
-    mainThread->AddTransactionDataPidInfo(pid);
-    mainThread->isUniRender_ = isUniRender;
+HWTEST_F(RSMainThreadTest, AddTransactionDataPidInfo002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  auto isUniRender = mainThread->isUniRender_;
+  mainThread->isUniRender_ = true;
+  pid_t pid = 0;
+  mainThread->AddTransactionDataPidInfo(pid);
+  mainThread->isUniRender_ = isUniRender;
 }
 
 /**
@@ -2234,15 +2202,14 @@ HWTEST_F(RSMainThreadTest, AddTransactionDataPidInfo002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, PerfAfterAnim001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    auto isUniRender = mainThread->isUniRender_;
-    mainThread->isUniRender_ = false;
-    bool needRequestNextVsync = true;
-    mainThread->PerfAfterAnim(needRequestNextVsync);
-    mainThread->isUniRender_ = isUniRender;
+HWTEST_F(RSMainThreadTest, PerfAfterAnim001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  auto isUniRender = mainThread->isUniRender_;
+  mainThread->isUniRender_ = false;
+  bool needRequestNextVsync = true;
+  mainThread->PerfAfterAnim(needRequestNextVsync);
+  mainThread->isUniRender_ = isUniRender;
 }
 
 /**
@@ -2251,15 +2218,14 @@ HWTEST_F(RSMainThreadTest, PerfAfterAnim001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, PerfAfterAnim002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    auto isUniRender = mainThread->isUniRender_;
-    mainThread->isUniRender_ = true;
-    bool needRequestNextVsync = true;
-    mainThread->PerfAfterAnim(needRequestNextVsync);
-    mainThread->isUniRender_ = isUniRender;
+HWTEST_F(RSMainThreadTest, PerfAfterAnim002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  auto isUniRender = mainThread->isUniRender_;
+  mainThread->isUniRender_ = true;
+  bool needRequestNextVsync = true;
+  mainThread->PerfAfterAnim(needRequestNextVsync);
+  mainThread->isUniRender_ = isUniRender;
 }
 
 /**
@@ -2268,15 +2234,14 @@ HWTEST_F(RSMainThreadTest, PerfAfterAnim002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, PerfAfterAnim003, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    auto isUniRender = mainThread->isUniRender_;
-    mainThread->isUniRender_ = true;
-    bool needRequestNextVsync = false;
-    mainThread->PerfAfterAnim(needRequestNextVsync);
-    mainThread->isUniRender_ = isUniRender;
+HWTEST_F(RSMainThreadTest, PerfAfterAnim003, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  auto isUniRender = mainThread->isUniRender_;
+  mainThread->isUniRender_ = true;
+  bool needRequestNextVsync = false;
+  mainThread->PerfAfterAnim(needRequestNextVsync);
+  mainThread->isUniRender_ = isUniRender;
 }
 
 /**
@@ -2285,14 +2250,13 @@ HWTEST_F(RSMainThreadTest, PerfAfterAnim003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, ForceRefreshForUni001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    auto isUniRender = mainThread->isUniRender_;
-    mainThread->isUniRender_ = true;
-    mainThread->ForceRefreshForUni();
-    mainThread->isUniRender_ = isUniRender;
+HWTEST_F(RSMainThreadTest, ForceRefreshForUni001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  auto isUniRender = mainThread->isUniRender_;
+  mainThread->isUniRender_ = true;
+  mainThread->ForceRefreshForUni();
+  mainThread->isUniRender_ = isUniRender;
 }
 
 /**
@@ -2301,14 +2265,13 @@ HWTEST_F(RSMainThreadTest, ForceRefreshForUni001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, ForceRefreshForUni002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    auto isUniRender = mainThread->isUniRender_;
-    mainThread->isUniRender_ = false;
-    mainThread->ForceRefreshForUni();
-    mainThread->isUniRender_ = isUniRender;
+HWTEST_F(RSMainThreadTest, ForceRefreshForUni002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  auto isUniRender = mainThread->isUniRender_;
+  mainThread->isUniRender_ = false;
+  mainThread->ForceRefreshForUni();
+  mainThread->isUniRender_ = isUniRender;
 }
 
 /**
@@ -2317,15 +2280,15 @@ HWTEST_F(RSMainThreadTest, ForceRefreshForUni002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, PerfForBlurIfNeeded, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->runner_ = AppExecFwk::EventRunner::Create(false);
-    mainThread->handler_ = std::make_shared<AppExecFwk::EventHandler>(mainThread->runner_);
-    mainThread->PerfForBlurIfNeeded();
-    mainThread->runner_ = nullptr;
-    mainThread->handler_ = nullptr;
+HWTEST_F(RSMainThreadTest, PerfForBlurIfNeeded, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->runner_ = AppExecFwk::EventRunner::Create(false);
+  mainThread->handler_ =
+      std::make_shared<AppExecFwk::EventHandler>(mainThread->runner_);
+  mainThread->PerfForBlurIfNeeded();
+  mainThread->runner_ = nullptr;
+  mainThread->handler_ = nullptr;
 }
 
 /**
@@ -2334,14 +2297,13 @@ HWTEST_F(RSMainThreadTest, PerfForBlurIfNeeded, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, PerfMultiWindow001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    auto isUniRender = mainThread->isUniRender_;
-    mainThread->isUniRender_ = false;
-    mainThread->PerfMultiWindow();
-    mainThread->isUniRender_ = isUniRender;
+HWTEST_F(RSMainThreadTest, PerfMultiWindow001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  auto isUniRender = mainThread->isUniRender_;
+  mainThread->isUniRender_ = false;
+  mainThread->PerfMultiWindow();
+  mainThread->isUniRender_ = isUniRender;
 }
 
 /**
@@ -2350,21 +2312,20 @@ HWTEST_F(RSMainThreadTest, PerfMultiWindow001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, PerfMultiWindow002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    auto isUniRender = mainThread->isUniRender_;
-    mainThread->isUniRender_ = true;
-    auto appWindowNum = mainThread->appWindowNum_;
-    mainThread->appWindowNum_ = MULTI_WINDOW_PERF_START_NUM - 1;
-    mainThread->PerfMultiWindow();
-    mainThread->appWindowNum_ = MULTI_WINDOW_PERF_START_NUM;
-    mainThread->PerfMultiWindow();
-    mainThread->appWindowNum_ = MULTI_WINDOW_PERF_END_NUM + 1;
-    mainThread->PerfMultiWindow();
-    mainThread->isUniRender_ = isUniRender;
-    mainThread->appWindowNum_ = appWindowNum;
+HWTEST_F(RSMainThreadTest, PerfMultiWindow002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  auto isUniRender = mainThread->isUniRender_;
+  mainThread->isUniRender_ = true;
+  auto appWindowNum = mainThread->appWindowNum_;
+  mainThread->appWindowNum_ = MULTI_WINDOW_PERF_START_NUM - 1;
+  mainThread->PerfMultiWindow();
+  mainThread->appWindowNum_ = MULTI_WINDOW_PERF_START_NUM;
+  mainThread->PerfMultiWindow();
+  mainThread->appWindowNum_ = MULTI_WINDOW_PERF_END_NUM + 1;
+  mainThread->PerfMultiWindow();
+  mainThread->isUniRender_ = isUniRender;
+  mainThread->appWindowNum_ = appWindowNum;
 }
 
 /**
@@ -2373,11 +2334,10 @@ HWTEST_F(RSMainThreadTest, PerfMultiWindow002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, RenderFrameStart, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->RenderFrameStart(mainThread->timestamp_);
+HWTEST_F(RSMainThreadTest, RenderFrameStart, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->RenderFrameStart(mainThread->timestamp_);
 }
 
 /**
@@ -2386,28 +2346,27 @@ HWTEST_F(RSMainThreadTest, RenderFrameStart, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    SystemAnimatedScenes scenesInit = mainThread->systemAnimatedScenes_;
-    SystemAnimatedScenes scenes = SystemAnimatedScenes::ENTER_MISSION_CENTER;
-    ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
-    scenes = SystemAnimatedScenes::EXIT_MISSION_CENTER;
-    ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
-    scenes = SystemAnimatedScenes::ENTER_TFS_WINDOW;
-    ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
-    scenes = SystemAnimatedScenes::EXIT_TFU_WINDOW;
-    ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
-    scenes = SystemAnimatedScenes::ENTER_WINDOW_FULL_SCREEN;
-    ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
-    scenes = SystemAnimatedScenes::EXIT_WINDOW_FULL_SCREEN;
-    ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
-    scenes = SystemAnimatedScenes::ENTER_MAX_WINDOW;
-    ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
-    scenes = SystemAnimatedScenes::EXIT_MAX_WINDOW;
-    ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
-    mainThread->systemAnimatedScenes_ = scenesInit;
+HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  SystemAnimatedScenes scenesInit = mainThread->systemAnimatedScenes_;
+  SystemAnimatedScenes scenes = SystemAnimatedScenes::ENTER_MISSION_CENTER;
+  ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
+  scenes = SystemAnimatedScenes::EXIT_MISSION_CENTER;
+  ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
+  scenes = SystemAnimatedScenes::ENTER_TFS_WINDOW;
+  ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
+  scenes = SystemAnimatedScenes::EXIT_TFU_WINDOW;
+  ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
+  scenes = SystemAnimatedScenes::ENTER_WINDOW_FULL_SCREEN;
+  ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
+  scenes = SystemAnimatedScenes::EXIT_WINDOW_FULL_SCREEN;
+  ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
+  scenes = SystemAnimatedScenes::ENTER_MAX_WINDOW;
+  ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
+  scenes = SystemAnimatedScenes::EXIT_MAX_WINDOW;
+  ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
+  mainThread->systemAnimatedScenes_ = scenesInit;
 }
 
 /**
@@ -2416,28 +2375,27 @@ HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    SystemAnimatedScenes scenesInit = mainThread->systemAnimatedScenes_;
-    SystemAnimatedScenes scenes = SystemAnimatedScenes::ENTER_SPLIT_SCREEN;
-    ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
-    scenes = SystemAnimatedScenes::EXIT_SPLIT_SCREEN;
-    ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
-    scenes = SystemAnimatedScenes::ENTER_APP_CENTER;
-    ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
-    scenes = SystemAnimatedScenes::EXIT_APP_CENTER;
-    ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
-    scenes = SystemAnimatedScenes::APPEAR_MISSION_CENTER;
-    ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
-    scenes = SystemAnimatedScenes::ENTER_WIND_CLEAR;
-    ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
-    scenes = SystemAnimatedScenes::ENTER_WIND_RECOVER;
-    ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
-    scenes = SystemAnimatedScenes::OTHERS;
-    ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
-    mainThread->systemAnimatedScenes_ = scenesInit;
+HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  SystemAnimatedScenes scenesInit = mainThread->systemAnimatedScenes_;
+  SystemAnimatedScenes scenes = SystemAnimatedScenes::ENTER_SPLIT_SCREEN;
+  ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
+  scenes = SystemAnimatedScenes::EXIT_SPLIT_SCREEN;
+  ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
+  scenes = SystemAnimatedScenes::ENTER_APP_CENTER;
+  ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
+  scenes = SystemAnimatedScenes::EXIT_APP_CENTER;
+  ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
+  scenes = SystemAnimatedScenes::APPEAR_MISSION_CENTER;
+  ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
+  scenes = SystemAnimatedScenes::ENTER_WIND_CLEAR;
+  ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
+  scenes = SystemAnimatedScenes::ENTER_WIND_RECOVER;
+  ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
+  scenes = SystemAnimatedScenes::OTHERS;
+  ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(scenes));
+  mainThread->systemAnimatedScenes_ = scenesInit;
 }
 
 /**
@@ -2446,14 +2404,14 @@ HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes003, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    auto systemAnimatedScenesEnabled = mainThread->systemAnimatedScenesEnabled_;
-    mainThread->systemAnimatedScenesEnabled_ = false;
-    ASSERT_TRUE(mainThread->SetSystemAnimatedScenes(SystemAnimatedScenes::OTHERS));
-    mainThread->systemAnimatedScenesEnabled_ = systemAnimatedScenesEnabled;
+HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes003, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  auto systemAnimatedScenesEnabled = mainThread->systemAnimatedScenesEnabled_;
+  mainThread->systemAnimatedScenesEnabled_ = false;
+  ASSERT_TRUE(
+      mainThread->SetSystemAnimatedScenes(SystemAnimatedScenes::OTHERS));
+  mainThread->systemAnimatedScenesEnabled_ = systemAnimatedScenesEnabled;
 }
 
 /**
@@ -2462,13 +2420,12 @@ HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, CheckNodeHasToBePreparedByPid001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    NodeId id = 1;
-    bool isClassifyByRoot = true;
-    mainThread->CheckNodeHasToBePreparedByPid(id, isClassifyByRoot);
+HWTEST_F(RSMainThreadTest, CheckNodeHasToBePreparedByPid001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  NodeId id = 1;
+  bool isClassifyByRoot = true;
+  mainThread->CheckNodeHasToBePreparedByPid(id, isClassifyByRoot);
 }
 
 /**
@@ -2477,329 +2434,376 @@ HWTEST_F(RSMainThreadTest, CheckNodeHasToBePreparedByPid001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, CheckNodeHasToBePreparedByPid002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    NodeId id = 1;
-    bool isClassifyByRoot = false;
-    mainThread->CheckNodeHasToBePreparedByPid(id, isClassifyByRoot);
+HWTEST_F(RSMainThreadTest, CheckNodeHasToBePreparedByPid002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  NodeId id = 1;
+  bool isClassifyByRoot = false;
+  mainThread->CheckNodeHasToBePreparedByPid(id, isClassifyByRoot);
 }
 
 /**
  * @tc.name: SetVSyncRateByVisibleLevel001
- * @tc.desc: SetVSyncRateByVisibleLevel Test, Check Vsyncrate when RSVisibleLevel is RS_SEMI_DEFAULT_VISIBLE
+ * @tc.desc: SetVSyncRateByVisibleLevel Test, Check Vsyncrate when
+ * RSVisibleLevel is RS_SEMI_DEFAULT_VISIBLE
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, SetVSyncRateByVisibleLevel001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    if (mainThread->appVSyncDistributor_ == nullptr) {
-        auto vsyncGenerator = CreateVSyncGenerator();
-        auto vsyncController = new VSyncController(vsyncGenerator, 0);
-        mainThread->appVSyncDistributor_ = new VSyncDistributor(vsyncController, "WMVSyncConnection");
-    }
-    auto& vsyncDistributor = mainThread->appVSyncDistributor_;
-    ASSERT_NE(vsyncDistributor, nullptr);
-    vsyncDistributor->connectionsMap_.clear();
-    sptr<VSyncConnection> connection = new VSyncConnection(vsyncDistributor, "WMVSyncConnection_0");
-    uint32_t tmpPid = 0;
-    if (vsyncDistributor->QosGetPidByName(connection->info_.name_, tmpPid) == VSYNC_ERROR_OK) {
-        vsyncDistributor->connectionsMap_[tmpPid].push_back(connection);
-        std::map<NodeId, RSVisibleLevel> pidVisMap;
-        pidVisMap[static_cast<NodeId>(tmpPid)] = RSVisibleLevel::RS_SEMI_DEFAULT_VISIBLE;
-        std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
-        mainThread->lastVisMapForVsyncRate_.clear();
-        mainThread->SetVSyncRateByVisibleLevel(pidVisMap, curAllSurfaces);
-        ASSERT_NE(connection->highPriorityRate_, (int32_t)SIMI_VISIBLE_RATE);
-    }
+HWTEST_F(RSMainThreadTest, SetVSyncRateByVisibleLevel001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  if (mainThread->appVSyncDistributor_ == nullptr) {
+    auto vsyncGenerator = CreateVSyncGenerator();
+    auto vsyncController = new VSyncController(vsyncGenerator, 0);
+    mainThread->appVSyncDistributor_ =
+        new VSyncDistributor(vsyncController, "WMVSyncConnection");
+  }
+  auto &vsyncDistributor = mainThread->appVSyncDistributor_;
+  ASSERT_NE(vsyncDistributor, nullptr);
+  vsyncDistributor->connectionsMap_.clear();
+  sptr<VSyncConnection> connection =
+      new VSyncConnection(vsyncDistributor, "WMVSyncConnection_0");
+  uint32_t tmpPid = 0;
+  if (vsyncDistributor->QosGetPidByName(connection->info_.name_, tmpPid) ==
+      VSYNC_ERROR_OK) {
+    vsyncDistributor->connectionsMap_[tmpPid].push_back(connection);
+    std::map<NodeId, RSVisibleLevel> pidVisMap;
+    pidVisMap[static_cast<NodeId>(tmpPid)] =
+        RSVisibleLevel::RS_SEMI_DEFAULT_VISIBLE;
+    std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
+    mainThread->lastVisMapForVsyncRate_.clear();
+    mainThread->SetVSyncRateByVisibleLevel(pidVisMap, curAllSurfaces);
+    ASSERT_NE(connection->highPriorityRate_, (int32_t)SIMI_VISIBLE_RATE);
+  }
 }
 
 /**
  * @tc.name: SetVSyncRateByVisibleLevel002
- * @tc.desc: SetVSyncRateByVisibleLevel Test, Check Vsyncrate when RSVisibleLevel is RS_SYSTEM_ANIMATE_SCENE
+ * @tc.desc: SetVSyncRateByVisibleLevel Test, Check Vsyncrate when
+ * RSVisibleLevel is RS_SYSTEM_ANIMATE_SCENE
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, SetVSyncRateByVisibleLevel002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    if (mainThread->appVSyncDistributor_ == nullptr) {
-        auto vsyncGenerator = CreateVSyncGenerator();
-        auto vsyncController = new VSyncController(vsyncGenerator, 0);
-        mainThread->appVSyncDistributor_ = new VSyncDistributor(vsyncController, "WMVSyncConnection");
-    }
-    auto& vsyncDistributor = mainThread->appVSyncDistributor_;
-    ASSERT_NE(vsyncDistributor, nullptr);
-    vsyncDistributor->connectionsMap_.clear();
-    sptr<VSyncConnection> connection = new VSyncConnection(vsyncDistributor, "WMVSyncConnection_0");
-    uint32_t tmpPid = 0;
-    if (vsyncDistributor->QosGetPidByName(connection->info_.name_, tmpPid) == VSYNC_ERROR_OK) {
-        vsyncDistributor->connectionsMap_[tmpPid].push_back(connection);
-        std::map<NodeId, RSVisibleLevel> pidVisMap;
-        pidVisMap[static_cast<NodeId>(tmpPid)] = RSVisibleLevel::RS_SYSTEM_ANIMATE_SCENE;
-        std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
-        mainThread->lastVisMapForVsyncRate_.clear();
-        mainThread->SetVSyncRateByVisibleLevel(pidVisMap, curAllSurfaces);
-        ASSERT_NE(connection->highPriorityRate_, (int32_t)SYSTEM_ANIMATED_SCENES_RATE);
-    }
+HWTEST_F(RSMainThreadTest, SetVSyncRateByVisibleLevel002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  if (mainThread->appVSyncDistributor_ == nullptr) {
+    auto vsyncGenerator = CreateVSyncGenerator();
+    auto vsyncController = new VSyncController(vsyncGenerator, 0);
+    mainThread->appVSyncDistributor_ =
+        new VSyncDistributor(vsyncController, "WMVSyncConnection");
+  }
+  auto &vsyncDistributor = mainThread->appVSyncDistributor_;
+  ASSERT_NE(vsyncDistributor, nullptr);
+  vsyncDistributor->connectionsMap_.clear();
+  sptr<VSyncConnection> connection =
+      new VSyncConnection(vsyncDistributor, "WMVSyncConnection_0");
+  uint32_t tmpPid = 0;
+  if (vsyncDistributor->QosGetPidByName(connection->info_.name_, tmpPid) ==
+      VSYNC_ERROR_OK) {
+    vsyncDistributor->connectionsMap_[tmpPid].push_back(connection);
+    std::map<NodeId, RSVisibleLevel> pidVisMap;
+    pidVisMap[static_cast<NodeId>(tmpPid)] =
+        RSVisibleLevel::RS_SYSTEM_ANIMATE_SCENE;
+    std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
+    mainThread->lastVisMapForVsyncRate_.clear();
+    mainThread->SetVSyncRateByVisibleLevel(pidVisMap, curAllSurfaces);
+    ASSERT_NE(connection->highPriorityRate_,
+              (int32_t)SYSTEM_ANIMATED_SCENES_RATE);
+  }
 }
 
 /**
  * @tc.name: SetVSyncRateByVisibleLevel003
- * @tc.desc: SetVSyncRateByVisibleLevel Test, Check Vsyncrate when RSVisibleLevel is RS_INVISIBLE
+ * @tc.desc: SetVSyncRateByVisibleLevel Test, Check Vsyncrate when
+ * RSVisibleLevel is RS_INVISIBLE
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, SetVSyncRateByVisibleLevel003, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    if (mainThread->appVSyncDistributor_ == nullptr) {
-        auto vsyncGenerator = CreateVSyncGenerator();
-        auto vsyncController = new VSyncController(vsyncGenerator, 0);
-        mainThread->appVSyncDistributor_ = new VSyncDistributor(vsyncController, "WMVSyncConnection");
-    }
-    auto& vsyncDistributor = mainThread->appVSyncDistributor_;
-    ASSERT_NE(vsyncDistributor, nullptr);
-    vsyncDistributor->connectionsMap_.clear();
-    sptr<VSyncConnection> connection = new VSyncConnection(vsyncDistributor, "WMVSyncConnection_0");
-    uint32_t tmpPid = 0;
-    if (vsyncDistributor->QosGetPidByName(connection->info_.name_, tmpPid) == VSYNC_ERROR_OK) {
-        vsyncDistributor->connectionsMap_[tmpPid].push_back(connection);
-        std::map<NodeId, RSVisibleLevel> pidVisMap;
-        pidVisMap[static_cast<NodeId>(tmpPid)] = RSVisibleLevel::RS_INVISIBLE;
-        std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
-        mainThread->lastVisMapForVsyncRate_.clear();
-        mainThread->SetVSyncRateByVisibleLevel(pidVisMap, curAllSurfaces);
-        ASSERT_NE(connection->highPriorityRate_, (int32_t)INVISBLE_WINDOW_RATE);
-    }
+HWTEST_F(RSMainThreadTest, SetVSyncRateByVisibleLevel003, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  if (mainThread->appVSyncDistributor_ == nullptr) {
+    auto vsyncGenerator = CreateVSyncGenerator();
+    auto vsyncController = new VSyncController(vsyncGenerator, 0);
+    mainThread->appVSyncDistributor_ =
+        new VSyncDistributor(vsyncController, "WMVSyncConnection");
+  }
+  auto &vsyncDistributor = mainThread->appVSyncDistributor_;
+  ASSERT_NE(vsyncDistributor, nullptr);
+  vsyncDistributor->connectionsMap_.clear();
+  sptr<VSyncConnection> connection =
+      new VSyncConnection(vsyncDistributor, "WMVSyncConnection_0");
+  uint32_t tmpPid = 0;
+  if (vsyncDistributor->QosGetPidByName(connection->info_.name_, tmpPid) ==
+      VSYNC_ERROR_OK) {
+    vsyncDistributor->connectionsMap_[tmpPid].push_back(connection);
+    std::map<NodeId, RSVisibleLevel> pidVisMap;
+    pidVisMap[static_cast<NodeId>(tmpPid)] = RSVisibleLevel::RS_INVISIBLE;
+    std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
+    mainThread->lastVisMapForVsyncRate_.clear();
+    mainThread->SetVSyncRateByVisibleLevel(pidVisMap, curAllSurfaces);
+    ASSERT_NE(connection->highPriorityRate_, (int32_t)INVISBLE_WINDOW_RATE);
+  }
 }
 
 /**
  * @tc.name: SetVSyncRateByVisibleLevel004
- * @tc.desc: SetVSyncRateByVisibleLevel Test, Check Vsyncrate when RSVisibleLevel is RS_UNKNOW_VISIBLE_LEVEL
+ * @tc.desc: SetVSyncRateByVisibleLevel Test, Check Vsyncrate when
+ * RSVisibleLevel is RS_UNKNOW_VISIBLE_LEVEL
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, SetVSyncRateByVisibleLevel004, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    if (mainThread->appVSyncDistributor_ == nullptr) {
-        auto vsyncGenerator = CreateVSyncGenerator();
-        auto vsyncController = new VSyncController(vsyncGenerator, 0);
-        mainThread->appVSyncDistributor_ = new VSyncDistributor(vsyncController, "WMVSyncConnection");
-    }
-    auto& vsyncDistributor = mainThread->appVSyncDistributor_;
-    ASSERT_NE(vsyncDistributor, nullptr);
-    vsyncDistributor->connectionsMap_.clear();
-    sptr<VSyncConnection> connection = new VSyncConnection(vsyncDistributor, "WMVSyncConnection_0");
-    uint32_t tmpPid = 0;
-    if (vsyncDistributor->QosGetPidByName(connection->info_.name_, tmpPid) == VSYNC_ERROR_OK) {
-        vsyncDistributor->connectionsMap_[tmpPid].push_back(connection);
-        std::map<NodeId, RSVisibleLevel> pidVisMap;
-        pidVisMap[static_cast<NodeId>(tmpPid)] = RSVisibleLevel::RS_UNKNOW_VISIBLE_LEVEL;
-        std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
-        mainThread->lastVisMapForVsyncRate_.clear();
-        mainThread->SetVSyncRateByVisibleLevel(pidVisMap, curAllSurfaces);
-        ASSERT_NE(connection->highPriorityRate_, (int32_t)DEFAULT_RATE);
-    }
+HWTEST_F(RSMainThreadTest, SetVSyncRateByVisibleLevel004, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  if (mainThread->appVSyncDistributor_ == nullptr) {
+    auto vsyncGenerator = CreateVSyncGenerator();
+    auto vsyncController = new VSyncController(vsyncGenerator, 0);
+    mainThread->appVSyncDistributor_ =
+        new VSyncDistributor(vsyncController, "WMVSyncConnection");
+  }
+  auto &vsyncDistributor = mainThread->appVSyncDistributor_;
+  ASSERT_NE(vsyncDistributor, nullptr);
+  vsyncDistributor->connectionsMap_.clear();
+  sptr<VSyncConnection> connection =
+      new VSyncConnection(vsyncDistributor, "WMVSyncConnection_0");
+  uint32_t tmpPid = 0;
+  if (vsyncDistributor->QosGetPidByName(connection->info_.name_, tmpPid) ==
+      VSYNC_ERROR_OK) {
+    vsyncDistributor->connectionsMap_[tmpPid].push_back(connection);
+    std::map<NodeId, RSVisibleLevel> pidVisMap;
+    pidVisMap[static_cast<NodeId>(tmpPid)] =
+        RSVisibleLevel::RS_UNKNOW_VISIBLE_LEVEL;
+    std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
+    mainThread->lastVisMapForVsyncRate_.clear();
+    mainThread->SetVSyncRateByVisibleLevel(pidVisMap, curAllSurfaces);
+    ASSERT_NE(connection->highPriorityRate_, (int32_t)DEFAULT_RATE);
+  }
 }
 
 /**
  * @tc.name: SetSystemAnimatedScenes004
- * @tc.desc: SetVSyncRateByVisibleLevel Test, Check Vsyncrate when SystemAnimatedScenes is ENTER_MISSION_CENTER
+ * @tc.desc: SetVSyncRateByVisibleLevel Test, Check Vsyncrate when
+ * SystemAnimatedScenes is ENTER_MISSION_CENTER
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes004, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->SetSystemAnimatedScenes(SystemAnimatedScenes::ENTER_MISSION_CENTER);
-    ASSERT_NE(mainThread->systemAnimatedScenesList_.empty(), true);
-    if (mainThread->appVSyncDistributor_ == nullptr) {
-        auto vsyncGenerator = CreateVSyncGenerator();
-        auto vsyncController = new VSyncController(vsyncGenerator, 0);
-        mainThread->appVSyncDistributor_ = new VSyncDistributor(vsyncController, "WMVSyncConnection");
-    }
-    auto& vsyncDistributor = mainThread->appVSyncDistributor_;
-    ASSERT_NE(vsyncDistributor, nullptr);
-    vsyncDistributor->connectionsMap_.clear();
-    sptr<VSyncConnection> connection = new VSyncConnection(vsyncDistributor, "WMVSyncConnection_0");
-    uint32_t tmpPid = 0;
-    ASSERT_EQ(vsyncDistributor->QosGetPidByName(connection->info_.name_, tmpPid), VSYNC_ERROR_OK);
-    vsyncDistributor->connectionsMap_[tmpPid].push_back(connection);
-    std::map<NodeId, RSVisibleLevel> pidVisMap;
-    pidVisMap[static_cast<NodeId>(tmpPid)] = RSVisibleLevel::RS_UNKNOW_VISIBLE_LEVEL;
-    std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
-    mainThread->lastVisMapForVsyncRate_.clear();
-    mainThread->SetVSyncRateByVisibleLevel(pidVisMap, curAllSurfaces);
-    ASSERT_NE(connection->highPriorityRate_, (int32_t)SYSTEM_ANIMATED_SCENES_RATE);
+HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes004, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->SetSystemAnimatedScenes(
+      SystemAnimatedScenes::ENTER_MISSION_CENTER);
+  ASSERT_NE(mainThread->systemAnimatedScenesList_.empty(), true);
+  if (mainThread->appVSyncDistributor_ == nullptr) {
+    auto vsyncGenerator = CreateVSyncGenerator();
+    auto vsyncController = new VSyncController(vsyncGenerator, 0);
+    mainThread->appVSyncDistributor_ =
+        new VSyncDistributor(vsyncController, "WMVSyncConnection");
+  }
+  auto &vsyncDistributor = mainThread->appVSyncDistributor_;
+  ASSERT_NE(vsyncDistributor, nullptr);
+  vsyncDistributor->connectionsMap_.clear();
+  sptr<VSyncConnection> connection =
+      new VSyncConnection(vsyncDistributor, "WMVSyncConnection_0");
+  uint32_t tmpPid = 0;
+  ASSERT_EQ(vsyncDistributor->QosGetPidByName(connection->info_.name_, tmpPid),
+            VSYNC_ERROR_OK);
+  vsyncDistributor->connectionsMap_[tmpPid].push_back(connection);
+  std::map<NodeId, RSVisibleLevel> pidVisMap;
+  pidVisMap[static_cast<NodeId>(tmpPid)] =
+      RSVisibleLevel::RS_UNKNOW_VISIBLE_LEVEL;
+  std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
+  mainThread->lastVisMapForVsyncRate_.clear();
+  mainThread->SetVSyncRateByVisibleLevel(pidVisMap, curAllSurfaces);
+  ASSERT_NE(connection->highPriorityRate_,
+            (int32_t)SYSTEM_ANIMATED_SCENES_RATE);
 }
 
 /**
  * @tc.name: SetSystemAnimatedScenes005
- * @tc.desc: SetVSyncRateByVisibleLevel Test, Check Vsyncrate when SystemAnimatedScenes is ENTER_TFS_WINDOW
+ * @tc.desc: SetVSyncRateByVisibleLevel Test, Check Vsyncrate when
+ * SystemAnimatedScenes is ENTER_TFS_WINDOW
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes005, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->SetSystemAnimatedScenes(SystemAnimatedScenes::ENTER_TFS_WINDOW);
-    ASSERT_NE(mainThread->systemAnimatedScenesList_.empty(), true);
-    if (mainThread->appVSyncDistributor_ == nullptr) {
-        auto vsyncGenerator = CreateVSyncGenerator();
-        auto vsyncController = new VSyncController(vsyncGenerator, 0);
-        mainThread->appVSyncDistributor_ = new VSyncDistributor(vsyncController, "WMVSyncConnection");
-    }
-    auto& vsyncDistributor = mainThread->appVSyncDistributor_;
-    ASSERT_NE(vsyncDistributor, nullptr);
-    vsyncDistributor->connectionsMap_.clear();
-    sptr<VSyncConnection> connection = new VSyncConnection(vsyncDistributor, "WMVSyncConnection_0");
-    uint32_t tmpPid = 0;
-    ASSERT_EQ(vsyncDistributor->QosGetPidByName(connection->info_.name_, tmpPid), VSYNC_ERROR_OK);
-    vsyncDistributor->connectionsMap_[tmpPid].push_back(connection);
-    std::map<NodeId, RSVisibleLevel> pidVisMap;
-    pidVisMap[static_cast<NodeId>(tmpPid)] = RSVisibleLevel::RS_UNKNOW_VISIBLE_LEVEL;
-    std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
-    mainThread->lastVisMapForVsyncRate_.clear();
-    mainThread->SetVSyncRateByVisibleLevel(pidVisMap, curAllSurfaces);
-    ASSERT_NE(connection->highPriorityRate_, (int32_t)SYSTEM_ANIMATED_SCENES_RATE);
+HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes005, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->SetSystemAnimatedScenes(SystemAnimatedScenes::ENTER_TFS_WINDOW);
+  ASSERT_NE(mainThread->systemAnimatedScenesList_.empty(), true);
+  if (mainThread->appVSyncDistributor_ == nullptr) {
+    auto vsyncGenerator = CreateVSyncGenerator();
+    auto vsyncController = new VSyncController(vsyncGenerator, 0);
+    mainThread->appVSyncDistributor_ =
+        new VSyncDistributor(vsyncController, "WMVSyncConnection");
+  }
+  auto &vsyncDistributor = mainThread->appVSyncDistributor_;
+  ASSERT_NE(vsyncDistributor, nullptr);
+  vsyncDistributor->connectionsMap_.clear();
+  sptr<VSyncConnection> connection =
+      new VSyncConnection(vsyncDistributor, "WMVSyncConnection_0");
+  uint32_t tmpPid = 0;
+  ASSERT_EQ(vsyncDistributor->QosGetPidByName(connection->info_.name_, tmpPid),
+            VSYNC_ERROR_OK);
+  vsyncDistributor->connectionsMap_[tmpPid].push_back(connection);
+  std::map<NodeId, RSVisibleLevel> pidVisMap;
+  pidVisMap[static_cast<NodeId>(tmpPid)] =
+      RSVisibleLevel::RS_UNKNOW_VISIBLE_LEVEL;
+  std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
+  mainThread->lastVisMapForVsyncRate_.clear();
+  mainThread->SetVSyncRateByVisibleLevel(pidVisMap, curAllSurfaces);
+  ASSERT_NE(connection->highPriorityRate_,
+            (int32_t)SYSTEM_ANIMATED_SCENES_RATE);
 }
 
 /**
  * @tc.name: SetSystemAnimatedScenes006
- * @tc.desc: SetVSyncRateByVisibleLevel Test, Check Vsyncrate when SystemAnimatedScenes is ENTER_WINDOW_FULL_SCREEN
+ * @tc.desc: SetVSyncRateByVisibleLevel Test, Check Vsyncrate when
+ * SystemAnimatedScenes is ENTER_WINDOW_FULL_SCREEN
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes006, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->SetSystemAnimatedScenes(SystemAnimatedScenes::ENTER_WINDOW_FULL_SCREEN);
-    ASSERT_NE(mainThread->systemAnimatedScenesList_.empty(), true);
-    if (mainThread->appVSyncDistributor_ == nullptr) {
-        auto vsyncGenerator = CreateVSyncGenerator();
-        auto vsyncController = new VSyncController(vsyncGenerator, 0);
-        mainThread->appVSyncDistributor_ = new VSyncDistributor(vsyncController, "WMVSyncConnection");
-    }
-    auto& vsyncDistributor = mainThread->appVSyncDistributor_;
-    ASSERT_NE(vsyncDistributor, nullptr);
-    vsyncDistributor->connectionsMap_.clear();
-    sptr<VSyncConnection> connection = new VSyncConnection(vsyncDistributor, "WMVSyncConnection_0");
-    uint32_t tmpPid = 0;
-    ASSERT_EQ(vsyncDistributor->QosGetPidByName(connection->info_.name_, tmpPid), VSYNC_ERROR_OK);
-    vsyncDistributor->connectionsMap_[tmpPid].push_back(connection);
-    std::map<NodeId, RSVisibleLevel> pidVisMap;
-    pidVisMap[static_cast<NodeId>(tmpPid)] = RSVisibleLevel::RS_UNKNOW_VISIBLE_LEVEL;
-    std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
-    mainThread->lastVisMapForVsyncRate_.clear();
-    mainThread->SetVSyncRateByVisibleLevel(pidVisMap, curAllSurfaces);
-    ASSERT_NE(connection->highPriorityRate_, (int32_t)SYSTEM_ANIMATED_SCENES_RATE);
+HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes006, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->SetSystemAnimatedScenes(
+      SystemAnimatedScenes::ENTER_WINDOW_FULL_SCREEN);
+  ASSERT_NE(mainThread->systemAnimatedScenesList_.empty(), true);
+  if (mainThread->appVSyncDistributor_ == nullptr) {
+    auto vsyncGenerator = CreateVSyncGenerator();
+    auto vsyncController = new VSyncController(vsyncGenerator, 0);
+    mainThread->appVSyncDistributor_ =
+        new VSyncDistributor(vsyncController, "WMVSyncConnection");
+  }
+  auto &vsyncDistributor = mainThread->appVSyncDistributor_;
+  ASSERT_NE(vsyncDistributor, nullptr);
+  vsyncDistributor->connectionsMap_.clear();
+  sptr<VSyncConnection> connection =
+      new VSyncConnection(vsyncDistributor, "WMVSyncConnection_0");
+  uint32_t tmpPid = 0;
+  ASSERT_EQ(vsyncDistributor->QosGetPidByName(connection->info_.name_, tmpPid),
+            VSYNC_ERROR_OK);
+  vsyncDistributor->connectionsMap_[tmpPid].push_back(connection);
+  std::map<NodeId, RSVisibleLevel> pidVisMap;
+  pidVisMap[static_cast<NodeId>(tmpPid)] =
+      RSVisibleLevel::RS_UNKNOW_VISIBLE_LEVEL;
+  std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
+  mainThread->lastVisMapForVsyncRate_.clear();
+  mainThread->SetVSyncRateByVisibleLevel(pidVisMap, curAllSurfaces);
+  ASSERT_NE(connection->highPriorityRate_,
+            (int32_t)SYSTEM_ANIMATED_SCENES_RATE);
 }
 
 /**
  * @tc.name: SetSystemAnimatedScenes007
- * @tc.desc: SetVSyncRateByVisibleLevel Test, Check Vsyncrate when SystemAnimatedScenes is ENTER_MAX_WINDOW
+ * @tc.desc: SetVSyncRateByVisibleLevel Test, Check Vsyncrate when
+ * SystemAnimatedScenes is ENTER_MAX_WINDOW
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes007, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->SetSystemAnimatedScenes(SystemAnimatedScenes::ENTER_MAX_WINDOW);
-    ASSERT_NE(mainThread->systemAnimatedScenesList_.empty(), true);
-    if (mainThread->appVSyncDistributor_ == nullptr) {
-        auto vsyncGenerator = CreateVSyncGenerator();
-        auto vsyncController = new VSyncController(vsyncGenerator, 0);
-        mainThread->appVSyncDistributor_ = new VSyncDistributor(vsyncController, "WMVSyncConnection");
-    }
-    auto& vsyncDistributor = mainThread->appVSyncDistributor_;
-    ASSERT_NE(vsyncDistributor, nullptr);
-    vsyncDistributor->connectionsMap_.clear();
-    sptr<VSyncConnection> connection = new VSyncConnection(vsyncDistributor, "WMVSyncConnection_0");
-    uint32_t tmpPid = 0;
-    ASSERT_EQ(vsyncDistributor->QosGetPidByName(connection->info_.name_, tmpPid), VSYNC_ERROR_OK);
-    vsyncDistributor->connectionsMap_[tmpPid].push_back(connection);
-    std::map<NodeId, RSVisibleLevel> pidVisMap;
-    pidVisMap[static_cast<NodeId>(tmpPid)] = RSVisibleLevel::RS_UNKNOW_VISIBLE_LEVEL;
-    std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
-    mainThread->lastVisMapForVsyncRate_.clear();
-    mainThread->SetVSyncRateByVisibleLevel(pidVisMap, curAllSurfaces);
-    ASSERT_NE(connection->highPriorityRate_, (int32_t)SYSTEM_ANIMATED_SCENES_RATE);
+HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes007, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->SetSystemAnimatedScenes(SystemAnimatedScenes::ENTER_MAX_WINDOW);
+  ASSERT_NE(mainThread->systemAnimatedScenesList_.empty(), true);
+  if (mainThread->appVSyncDistributor_ == nullptr) {
+    auto vsyncGenerator = CreateVSyncGenerator();
+    auto vsyncController = new VSyncController(vsyncGenerator, 0);
+    mainThread->appVSyncDistributor_ =
+        new VSyncDistributor(vsyncController, "WMVSyncConnection");
+  }
+  auto &vsyncDistributor = mainThread->appVSyncDistributor_;
+  ASSERT_NE(vsyncDistributor, nullptr);
+  vsyncDistributor->connectionsMap_.clear();
+  sptr<VSyncConnection> connection =
+      new VSyncConnection(vsyncDistributor, "WMVSyncConnection_0");
+  uint32_t tmpPid = 0;
+  ASSERT_EQ(vsyncDistributor->QosGetPidByName(connection->info_.name_, tmpPid),
+            VSYNC_ERROR_OK);
+  vsyncDistributor->connectionsMap_[tmpPid].push_back(connection);
+  std::map<NodeId, RSVisibleLevel> pidVisMap;
+  pidVisMap[static_cast<NodeId>(tmpPid)] =
+      RSVisibleLevel::RS_UNKNOW_VISIBLE_LEVEL;
+  std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
+  mainThread->lastVisMapForVsyncRate_.clear();
+  mainThread->SetVSyncRateByVisibleLevel(pidVisMap, curAllSurfaces);
+  ASSERT_NE(connection->highPriorityRate_,
+            (int32_t)SYSTEM_ANIMATED_SCENES_RATE);
 }
 
 /**
  * @tc.name: SetSystemAnimatedScenes008
- * @tc.desc: SetVSyncRateByVisibleLevel Test, Check Vsyncrate when SystemAnimatedScenes is ENTER_SPLIT_SCREEN
+ * @tc.desc: SetVSyncRateByVisibleLevel Test, Check Vsyncrate when
+ * SystemAnimatedScenes is ENTER_SPLIT_SCREEN
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes008, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->SetSystemAnimatedScenes(SystemAnimatedScenes::ENTER_SPLIT_SCREEN);
-    ASSERT_NE(mainThread->systemAnimatedScenesList_.empty(), true);
-    if (mainThread->appVSyncDistributor_ == nullptr) {
-        auto vsyncGenerator = CreateVSyncGenerator();
-        auto vsyncController = new VSyncController(vsyncGenerator, 0);
-        mainThread->appVSyncDistributor_ = new VSyncDistributor(vsyncController, "WMVSyncConnection");
-    }
-    auto& vsyncDistributor = mainThread->appVSyncDistributor_;
-    ASSERT_NE(vsyncDistributor, nullptr);
-    vsyncDistributor->connectionsMap_.clear();
-    sptr<VSyncConnection> connection = new VSyncConnection(vsyncDistributor, "WMVSyncConnection_0");
-    uint32_t tmpPid = 0;
-    ASSERT_EQ(vsyncDistributor->QosGetPidByName(connection->info_.name_, tmpPid), VSYNC_ERROR_OK);
-    vsyncDistributor->connectionsMap_[tmpPid].push_back(connection);
-    std::map<NodeId, RSVisibleLevel> pidVisMap;
-    pidVisMap[static_cast<NodeId>(tmpPid)] = RSVisibleLevel::RS_UNKNOW_VISIBLE_LEVEL;
-    std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
-    mainThread->lastVisMapForVsyncRate_.clear();
-    mainThread->SetVSyncRateByVisibleLevel(pidVisMap, curAllSurfaces);
-    ASSERT_NE(connection->highPriorityRate_, (int32_t)SYSTEM_ANIMATED_SCENES_RATE);
+HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes008, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->SetSystemAnimatedScenes(SystemAnimatedScenes::ENTER_SPLIT_SCREEN);
+  ASSERT_NE(mainThread->systemAnimatedScenesList_.empty(), true);
+  if (mainThread->appVSyncDistributor_ == nullptr) {
+    auto vsyncGenerator = CreateVSyncGenerator();
+    auto vsyncController = new VSyncController(vsyncGenerator, 0);
+    mainThread->appVSyncDistributor_ =
+        new VSyncDistributor(vsyncController, "WMVSyncConnection");
+  }
+  auto &vsyncDistributor = mainThread->appVSyncDistributor_;
+  ASSERT_NE(vsyncDistributor, nullptr);
+  vsyncDistributor->connectionsMap_.clear();
+  sptr<VSyncConnection> connection =
+      new VSyncConnection(vsyncDistributor, "WMVSyncConnection_0");
+  uint32_t tmpPid = 0;
+  ASSERT_EQ(vsyncDistributor->QosGetPidByName(connection->info_.name_, tmpPid),
+            VSYNC_ERROR_OK);
+  vsyncDistributor->connectionsMap_[tmpPid].push_back(connection);
+  std::map<NodeId, RSVisibleLevel> pidVisMap;
+  pidVisMap[static_cast<NodeId>(tmpPid)] =
+      RSVisibleLevel::RS_UNKNOW_VISIBLE_LEVEL;
+  std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
+  mainThread->lastVisMapForVsyncRate_.clear();
+  mainThread->SetVSyncRateByVisibleLevel(pidVisMap, curAllSurfaces);
+  ASSERT_NE(connection->highPriorityRate_,
+            (int32_t)SYSTEM_ANIMATED_SCENES_RATE);
 }
 
 /**
  * @tc.name: SetSystemAnimatedScenes009
- * @tc.desc: SetVSyncRateByVisibleLevel Test, Check Vsyncrate when SystemAnimatedScenes is ENTER_APP_CENTER
+ * @tc.desc: SetVSyncRateByVisibleLevel Test, Check Vsyncrate when
+ * SystemAnimatedScenes is ENTER_APP_CENTER
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes009, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->SetSystemAnimatedScenes(SystemAnimatedScenes::ENTER_APP_CENTER);
-    ASSERT_NE(mainThread->systemAnimatedScenesList_.empty(), true);
-    if (mainThread->appVSyncDistributor_ == nullptr) {
-        auto vsyncGenerator = CreateVSyncGenerator();
-        auto vsyncController = new VSyncController(vsyncGenerator, 0);
-        mainThread->appVSyncDistributor_ = new VSyncDistributor(vsyncController, "WMVSyncConnection");
-    }
-    auto& vsyncDistributor = mainThread->appVSyncDistributor_;
-    ASSERT_NE(vsyncDistributor, nullptr);
-    vsyncDistributor->connectionsMap_.clear();
-    sptr<VSyncConnection> connection = new VSyncConnection(vsyncDistributor, "WMVSyncConnection_0");
-    uint32_t tmpPid = 0;
-    ASSERT_EQ(vsyncDistributor->QosGetPidByName(connection->info_.name_, tmpPid), VSYNC_ERROR_OK);
-    vsyncDistributor->connectionsMap_[tmpPid].push_back(connection);
-    std::map<NodeId, RSVisibleLevel> pidVisMap;
-    pidVisMap[static_cast<NodeId>(tmpPid)] = RSVisibleLevel::RS_UNKNOW_VISIBLE_LEVEL;
-    std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
-    mainThread->lastVisMapForVsyncRate_.clear();
-    mainThread->SetVSyncRateByVisibleLevel(pidVisMap, curAllSurfaces);
-    ASSERT_NE(connection->highPriorityRate_, (int32_t)SYSTEM_ANIMATED_SCENES_RATE);
+HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes009, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->SetSystemAnimatedScenes(SystemAnimatedScenes::ENTER_APP_CENTER);
+  ASSERT_NE(mainThread->systemAnimatedScenesList_.empty(), true);
+  if (mainThread->appVSyncDistributor_ == nullptr) {
+    auto vsyncGenerator = CreateVSyncGenerator();
+    auto vsyncController = new VSyncController(vsyncGenerator, 0);
+    mainThread->appVSyncDistributor_ =
+        new VSyncDistributor(vsyncController, "WMVSyncConnection");
+  }
+  auto &vsyncDistributor = mainThread->appVSyncDistributor_;
+  ASSERT_NE(vsyncDistributor, nullptr);
+  vsyncDistributor->connectionsMap_.clear();
+  sptr<VSyncConnection> connection =
+      new VSyncConnection(vsyncDistributor, "WMVSyncConnection_0");
+  uint32_t tmpPid = 0;
+  ASSERT_EQ(vsyncDistributor->QosGetPidByName(connection->info_.name_, tmpPid),
+            VSYNC_ERROR_OK);
+  vsyncDistributor->connectionsMap_[tmpPid].push_back(connection);
+  std::map<NodeId, RSVisibleLevel> pidVisMap;
+  pidVisMap[static_cast<NodeId>(tmpPid)] =
+      RSVisibleLevel::RS_UNKNOW_VISIBLE_LEVEL;
+  std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
+  mainThread->lastVisMapForVsyncRate_.clear();
+  mainThread->SetVSyncRateByVisibleLevel(pidVisMap, curAllSurfaces);
+  ASSERT_NE(connection->highPriorityRate_,
+            (int32_t)SYSTEM_ANIMATED_SCENES_RATE);
 }
 
 /**
@@ -2808,13 +2812,12 @@ HWTEST_F(RSMainThreadTest, SetSystemAnimatedScenes009, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, IsDrawingGroupChanged, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    NodeId id = 1;
-    auto node = std::make_shared<RSRenderNode>(id);
-    mainThread->IsDrawingGroupChanged(*node);
+HWTEST_F(RSMainThreadTest, IsDrawingGroupChanged, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  NodeId id = 1;
+  auto node = std::make_shared<RSRenderNode>(id);
+  mainThread->IsDrawingGroupChanged(*node);
 }
 
 /**
@@ -2823,11 +2826,11 @@ HWTEST_F(RSMainThreadTest, IsDrawingGroupChanged, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, CheckAndUpdateInstanceContentStaticStatus003, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->CheckAndUpdateInstanceContentStaticStatus(nullptr);
+HWTEST_F(RSMainThreadTest, CheckAndUpdateInstanceContentStaticStatus003,
+         TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->CheckAndUpdateInstanceContentStaticStatus(nullptr);
 }
 
 /**
@@ -2836,21 +2839,20 @@ HWTEST_F(RSMainThreadTest, CheckAndUpdateInstanceContentStaticStatus003, TestSiz
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, UpdateRogSizeIfNeeded, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    // prepare context
-    auto contextInit = mainThread->context_;
-    auto context = std::make_shared<RSContext>();
-    auto rootNode = context->GetGlobalRootRenderNode();
-    NodeId id = 1;
-    RSDisplayNodeConfig config;
-    auto childDisplayNode = std::make_shared<RSDisplayRenderNode>(id, config);
-    rootNode->AddChild(childDisplayNode);
-    mainThread->context_ = context;
-    mainThread->UpdateRogSizeIfNeeded();
-    mainThread->context_ = contextInit;
+HWTEST_F(RSMainThreadTest, UpdateRogSizeIfNeeded, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  // prepare context
+  auto contextInit = mainThread->context_;
+  auto context = std::make_shared<RSContext>();
+  auto rootNode = context->GetGlobalRootRenderNode();
+  NodeId id = 1;
+  RSDisplayNodeConfig config;
+  auto childDisplayNode = std::make_shared<RSDisplayRenderNode>(id, config);
+  rootNode->AddChild(childDisplayNode);
+  mainThread->context_ = context;
+  mainThread->UpdateRogSizeIfNeeded();
+  mainThread->context_ = contextInit;
 }
 
 /**
@@ -2859,14 +2861,13 @@ HWTEST_F(RSMainThreadTest, UpdateRogSizeIfNeeded, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, UpdateUIFirstSwitch001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    auto rootNode = mainThread->context_->globalRootRenderNode_;
-    mainThread->context_->globalRootRenderNode_ = nullptr;
-    mainThread->UpdateUIFirstSwitch();
-    mainThread->context_->globalRootRenderNode_ = rootNode;
+HWTEST_F(RSMainThreadTest, UpdateUIFirstSwitch001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  auto rootNode = mainThread->context_->globalRootRenderNode_;
+  mainThread->context_->globalRootRenderNode_ = nullptr;
+  mainThread->UpdateUIFirstSwitch();
+  mainThread->context_->globalRootRenderNode_ = rootNode;
 }
 
 /**
@@ -2875,20 +2876,19 @@ HWTEST_F(RSMainThreadTest, UpdateUIFirstSwitch001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, UpdateUIFirstSwitch002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    auto rootNode = mainThread->context_->globalRootRenderNode_;
-    // one child
-    NodeId id = 1;
-    auto node1 = std::make_shared<RSRenderNode>(id);
-    id = 2;
-    auto node2 = std::make_shared<RSSurfaceRenderNode>(id);
-    node1->AddChild(node2);
-    mainThread->context_->globalRootRenderNode_ = node1;
-    mainThread->UpdateUIFirstSwitch();
-    mainThread->context_->globalRootRenderNode_ = rootNode;
+HWTEST_F(RSMainThreadTest, UpdateUIFirstSwitch002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  auto rootNode = mainThread->context_->globalRootRenderNode_;
+  // one child
+  NodeId id = 1;
+  auto node1 = std::make_shared<RSRenderNode>(id);
+  id = 2;
+  auto node2 = std::make_shared<RSSurfaceRenderNode>(id);
+  node1->AddChild(node2);
+  mainThread->context_->globalRootRenderNode_ = node1;
+  mainThread->UpdateUIFirstSwitch();
+  mainThread->context_->globalRootRenderNode_ = rootNode;
 }
 
 /**
@@ -2897,21 +2897,20 @@ HWTEST_F(RSMainThreadTest, UpdateUIFirstSwitch002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, UpdateUIFirstSwitch003, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    auto rootNode = mainThread->context_->globalRootRenderNode_;
-    // one child
-    NodeId id = 1;
-    auto node1 = std::make_shared<RSRenderNode>(id);
-    id = 2;
-    RSDisplayNodeConfig config;
-    auto node2 = std::make_shared<RSDisplayRenderNode>(id, config);
-    node1->AddChild(node2);
-    mainThread->context_->globalRootRenderNode_ = node1;
-    mainThread->UpdateUIFirstSwitch();
-    mainThread->context_->globalRootRenderNode_ = rootNode;
+HWTEST_F(RSMainThreadTest, UpdateUIFirstSwitch003, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  auto rootNode = mainThread->context_->globalRootRenderNode_;
+  // one child
+  NodeId id = 1;
+  auto node1 = std::make_shared<RSRenderNode>(id);
+  id = 2;
+  RSDisplayNodeConfig config;
+  auto node2 = std::make_shared<RSDisplayRenderNode>(id, config);
+  node1->AddChild(node2);
+  mainThread->context_->globalRootRenderNode_ = node1;
+  mainThread->UpdateUIFirstSwitch();
+  mainThread->context_->globalRootRenderNode_ = rootNode;
 }
 
 /**
@@ -2920,12 +2919,11 @@ HWTEST_F(RSMainThreadTest, UpdateUIFirstSwitch003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI7HDVG
  */
-HWTEST_F(RSMainThreadTest, ReleaseSurface, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->tmpSurfaces_.push(nullptr);
-    mainThread->ReleaseSurface();
+HWTEST_F(RSMainThreadTest, ReleaseSurface, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->tmpSurfaces_.push(nullptr);
+  mainThread->ReleaseSurface();
 }
 
 /**
@@ -2934,15 +2932,14 @@ HWTEST_F(RSMainThreadTest, ReleaseSurface, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9ABGS
  */
-HWTEST_F(RSMainThreadTest, SetCurtainScreenUsingStatus, TestSize.Level2)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->SetCurtainScreenUsingStatus(true);
-    ASSERT_EQ(mainThread->IsCurtainScreenOn(), true);
+HWTEST_F(RSMainThreadTest, SetCurtainScreenUsingStatus, TestSize.Level2) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->SetCurtainScreenUsingStatus(true);
+  ASSERT_EQ(mainThread->IsCurtainScreenOn(), true);
 
-    // restore curtain screen status
-    mainThread->SetCurtainScreenUsingStatus(false);
+  // restore curtain screen status
+  mainThread->SetCurtainScreenUsingStatus(false);
 }
 
 /**
@@ -2951,13 +2948,12 @@ HWTEST_F(RSMainThreadTest, SetCurtainScreenUsingStatus, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI9ABGS
  */
-HWTEST_F(RSMainThreadTest, SetLuminanceChangingStatus, TestSize.Level2)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    ASSERT_EQ(mainThread->isLuminanceChanged_.load(), false);
-    mainThread->SetLuminanceChangingStatus(true);
-    ASSERT_EQ(mainThread->isLuminanceChanged_.load(), true);
+HWTEST_F(RSMainThreadTest, SetLuminanceChangingStatus, TestSize.Level2) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  ASSERT_EQ(mainThread->isLuminanceChanged_.load(), false);
+  mainThread->SetLuminanceChangingStatus(true);
+  ASSERT_EQ(mainThread->isLuminanceChanged_.load(), true);
 }
 
 /**
@@ -2966,13 +2962,12 @@ HWTEST_F(RSMainThreadTest, SetLuminanceChangingStatus, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI9ABGS
  */
-HWTEST_F(RSMainThreadTest, ExchangeLuminanceChangingStatus, TestSize.Level2)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->SetLuminanceChangingStatus(true);
-    ASSERT_EQ(mainThread->ExchangeLuminanceChangingStatus(), true);
-    ASSERT_EQ(mainThread->isLuminanceChanged_.load(), false);
+HWTEST_F(RSMainThreadTest, ExchangeLuminanceChangingStatus, TestSize.Level2) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->SetLuminanceChangingStatus(true);
+  ASSERT_EQ(mainThread->ExchangeLuminanceChangingStatus(), true);
+  ASSERT_EQ(mainThread->isLuminanceChanged_.load(), false);
 }
 
 /**
@@ -2981,37 +2976,41 @@ HWTEST_F(RSMainThreadTest, ExchangeLuminanceChangingStatus, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI97LXT
  */
-HWTEST_F(RSMainThreadTest, CalcOcclusionImplementation001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
+HWTEST_F(RSMainThreadTest, CalcOcclusionImplementation001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
 
-    NodeId idBottom = 0;
-    auto nodeBottom = std::make_shared<RSSurfaceRenderNode>(idBottom, mainThread->context_);
-    nodeBottom->stagingRenderParams_ = std::make_unique<RSSurfaceRenderParams>(idBottom);
-    RectI rectBottom = RectI(0, 0, 100, 100);
-    nodeBottom->oldDirtyInSurface_ = rectBottom;
-    nodeBottom->SetDstRect(rectBottom);
-    nodeBottom->opaqueRegion_ = Occlusion::Region(rectBottom);
+  NodeId idBottom = 0;
+  auto nodeBottom =
+      std::make_shared<RSSurfaceRenderNode>(idBottom, mainThread->context_);
+  nodeBottom->stagingRenderParams_ =
+      std::make_unique<RSSurfaceRenderParams>(idBottom);
+  RectI rectBottom = RectI(0, 0, 100, 100);
+  nodeBottom->oldDirtyInSurface_ = rectBottom;
+  nodeBottom->SetDstRect(rectBottom);
+  nodeBottom->opaqueRegion_ = Occlusion::Region(rectBottom);
 
-    NodeId idTop = 1;
-    auto nodeTop = std::make_shared<RSSurfaceRenderNode>(idTop, mainThread->context_);
-    nodeTop->stagingRenderParams_ = std::make_unique<RSSurfaceRenderParams>(idTop);
-    RectI rectTop = RectI(100, 100, 100, 100);
-    nodeTop->oldDirtyInSurface_ = rectTop;
-    nodeTop->SetDstRect(rectTop);
-    nodeTop->opaqueRegion_ = Occlusion::Region(rectTop);
+  NodeId idTop = 1;
+  auto nodeTop =
+      std::make_shared<RSSurfaceRenderNode>(idTop, mainThread->context_);
+  nodeTop->stagingRenderParams_ =
+      std::make_unique<RSSurfaceRenderParams>(idTop);
+  RectI rectTop = RectI(100, 100, 100, 100);
+  nodeTop->oldDirtyInSurface_ = rectTop;
+  nodeTop->SetDstRect(rectTop);
+  nodeTop->opaqueRegion_ = Occlusion::Region(rectTop);
 
-    curAllSurfaces.emplace_back(nodeBottom);
-    curAllSurfaces.emplace_back(nodeTop);
-    VisibleData dstCurVisVec;
-    std::map<NodeId, RSVisibleLevel> dstPidVisMap;
-    mainThread->CalcOcclusionImplementation(nullptr, curAllSurfaces, dstCurVisVec, dstPidVisMap);
-    ASSERT_EQ(nodeBottom->GetOcclusionVisible(), true);
-    ASSERT_EQ(nodeTop->GetOcclusionVisible(), true);
-    ASSERT_EQ(nodeBottom->GetVisibleRegion().Size(), 1);
-    ASSERT_EQ(nodeTop->GetVisibleRegion().Size(), 1);
+  curAllSurfaces.emplace_back(nodeBottom);
+  curAllSurfaces.emplace_back(nodeTop);
+  VisibleData dstCurVisVec;
+  std::map<NodeId, RSVisibleLevel> dstPidVisMap;
+  mainThread->CalcOcclusionImplementation(nullptr, curAllSurfaces, dstCurVisVec,
+                                          dstPidVisMap);
+  ASSERT_EQ(nodeBottom->GetOcclusionVisible(), true);
+  ASSERT_EQ(nodeTop->GetOcclusionVisible(), true);
+  ASSERT_EQ(nodeBottom->GetVisibleRegion().Size(), 1);
+  ASSERT_EQ(nodeTop->GetVisibleRegion().Size(), 1);
 }
 
 /**
@@ -3020,37 +3019,41 @@ HWTEST_F(RSMainThreadTest, CalcOcclusionImplementation001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI97LXT
  */
-HWTEST_F(RSMainThreadTest, CalcOcclusionImplementation002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
+HWTEST_F(RSMainThreadTest, CalcOcclusionImplementation002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
 
-    NodeId idBottom = 0;
-    auto nodeBottom = std::make_shared<RSSurfaceRenderNode>(idBottom, mainThread->context_);
-    nodeBottom->stagingRenderParams_ = std::make_unique<RSSurfaceRenderParams>(idBottom);
-    RectI rectBottom = RectI(0, 0, 100, 100);
-    nodeBottom->oldDirtyInSurface_ = rectBottom;
-    nodeBottom->SetDstRect(rectBottom);
-    nodeBottom->opaqueRegion_ = Occlusion::Region(rectBottom);
+  NodeId idBottom = 0;
+  auto nodeBottom =
+      std::make_shared<RSSurfaceRenderNode>(idBottom, mainThread->context_);
+  nodeBottom->stagingRenderParams_ =
+      std::make_unique<RSSurfaceRenderParams>(idBottom);
+  RectI rectBottom = RectI(0, 0, 100, 100);
+  nodeBottom->oldDirtyInSurface_ = rectBottom;
+  nodeBottom->SetDstRect(rectBottom);
+  nodeBottom->opaqueRegion_ = Occlusion::Region(rectBottom);
 
-    NodeId idTop = 1;
-    auto nodeTop = std::make_shared<RSSurfaceRenderNode>(idTop, mainThread->context_);
-    nodeTop->stagingRenderParams_ = std::make_unique<RSSurfaceRenderParams>(idTop);
-    RectI rectTop = RectI(50, 50, 100, 100);
-    nodeTop->oldDirtyInSurface_ = rectTop;
-    nodeTop->SetDstRect(rectTop);
-    nodeTop->opaqueRegion_ = Occlusion::Region(rectTop);
+  NodeId idTop = 1;
+  auto nodeTop =
+      std::make_shared<RSSurfaceRenderNode>(idTop, mainThread->context_);
+  nodeTop->stagingRenderParams_ =
+      std::make_unique<RSSurfaceRenderParams>(idTop);
+  RectI rectTop = RectI(50, 50, 100, 100);
+  nodeTop->oldDirtyInSurface_ = rectTop;
+  nodeTop->SetDstRect(rectTop);
+  nodeTop->opaqueRegion_ = Occlusion::Region(rectTop);
 
-    curAllSurfaces.emplace_back(nodeBottom);
-    curAllSurfaces.emplace_back(nodeTop);
-    VisibleData dstCurVisVec;
-    std::map<NodeId, RSVisibleLevel> dstPidVisMap;
-    mainThread->CalcOcclusionImplementation(nullptr, curAllSurfaces, dstCurVisVec, dstPidVisMap);
-    ASSERT_EQ(nodeBottom->GetOcclusionVisible(), true);
-    ASSERT_EQ(nodeTop->GetOcclusionVisible(), true);
-    ASSERT_EQ(nodeBottom->GetVisibleRegion().Size(), 2);
-    ASSERT_EQ(nodeTop->GetVisibleRegion().Size(), 1);
+  curAllSurfaces.emplace_back(nodeBottom);
+  curAllSurfaces.emplace_back(nodeTop);
+  VisibleData dstCurVisVec;
+  std::map<NodeId, RSVisibleLevel> dstPidVisMap;
+  mainThread->CalcOcclusionImplementation(nullptr, curAllSurfaces, dstCurVisVec,
+                                          dstPidVisMap);
+  ASSERT_EQ(nodeBottom->GetOcclusionVisible(), true);
+  ASSERT_EQ(nodeTop->GetOcclusionVisible(), true);
+  ASSERT_EQ(nodeBottom->GetVisibleRegion().Size(), 2);
+  ASSERT_EQ(nodeTop->GetVisibleRegion().Size(), 1);
 }
 
 /**
@@ -3059,77 +3062,86 @@ HWTEST_F(RSMainThreadTest, CalcOcclusionImplementation002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI97LXT
  */
-HWTEST_F(RSMainThreadTest, CalcOcclusionImplementation003, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
+HWTEST_F(RSMainThreadTest, CalcOcclusionImplementation003, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
 
-    NodeId idBottom = 0;
-    auto nodeBottom = std::make_shared<RSSurfaceRenderNode>(idBottom, mainThread->context_);
-    nodeBottom->stagingRenderParams_ = std::make_unique<RSSurfaceRenderParams>(idBottom);
-    RectI rectBottom = RectI(0, 0, 100, 100);
-    nodeBottom->oldDirtyInSurface_ = rectBottom;
-    nodeBottom->SetDstRect(rectBottom);
-    nodeBottom->opaqueRegion_ = Occlusion::Region(rectBottom);
+  NodeId idBottom = 0;
+  auto nodeBottom =
+      std::make_shared<RSSurfaceRenderNode>(idBottom, mainThread->context_);
+  nodeBottom->stagingRenderParams_ =
+      std::make_unique<RSSurfaceRenderParams>(idBottom);
+  RectI rectBottom = RectI(0, 0, 100, 100);
+  nodeBottom->oldDirtyInSurface_ = rectBottom;
+  nodeBottom->SetDstRect(rectBottom);
+  nodeBottom->opaqueRegion_ = Occlusion::Region(rectBottom);
 
-    NodeId idTop = 1;
-    auto nodeTop = std::make_shared<RSSurfaceRenderNode>(idTop, mainThread->context_);
-    nodeTop->stagingRenderParams_ = std::make_unique<RSSurfaceRenderParams>(idTop);
-    RectI rectTop = RectI(0, 0, 100, 100);
-    nodeTop->oldDirtyInSurface_ = rectTop;
-    nodeTop->SetDstRect(rectTop);
-    nodeTop->opaqueRegion_ = Occlusion::Region(rectTop);
+  NodeId idTop = 1;
+  auto nodeTop =
+      std::make_shared<RSSurfaceRenderNode>(idTop, mainThread->context_);
+  nodeTop->stagingRenderParams_ =
+      std::make_unique<RSSurfaceRenderParams>(idTop);
+  RectI rectTop = RectI(0, 0, 100, 100);
+  nodeTop->oldDirtyInSurface_ = rectTop;
+  nodeTop->SetDstRect(rectTop);
+  nodeTop->opaqueRegion_ = Occlusion::Region(rectTop);
 
-    curAllSurfaces.emplace_back(nodeBottom);
-    curAllSurfaces.emplace_back(nodeTop);
-    VisibleData dstCurVisVec;
-    std::map<NodeId, RSVisibleLevel> dstPidVisMap;
-    mainThread->CalcOcclusionImplementation(nullptr, curAllSurfaces, dstCurVisVec, dstPidVisMap);
-    ASSERT_EQ(nodeBottom->GetOcclusionVisible(), false);
-    ASSERT_EQ(nodeTop->GetOcclusionVisible(), true);
-    ASSERT_EQ(nodeBottom->GetVisibleRegion().Size(), 0);
-    ASSERT_EQ(nodeTop->GetVisibleRegion().Size(), 1);
+  curAllSurfaces.emplace_back(nodeBottom);
+  curAllSurfaces.emplace_back(nodeTop);
+  VisibleData dstCurVisVec;
+  std::map<NodeId, RSVisibleLevel> dstPidVisMap;
+  mainThread->CalcOcclusionImplementation(nullptr, curAllSurfaces, dstCurVisVec,
+                                          dstPidVisMap);
+  ASSERT_EQ(nodeBottom->GetOcclusionVisible(), false);
+  ASSERT_EQ(nodeTop->GetOcclusionVisible(), true);
+  ASSERT_EQ(nodeBottom->GetVisibleRegion().Size(), 0);
+  ASSERT_EQ(nodeTop->GetVisibleRegion().Size(), 1);
 }
 
 /**
  * @tc.name: CalcOcclusionImplementation004
- * @tc.desc: calculate occlusion when the bottom node is occluded completely, and the top node is transparent
+ * @tc.desc: calculate occlusion when the bottom node is occluded completely,
+ * and the top node is transparent
  * @tc.type: FUNC
  * @tc.require: issueI97LXT
  */
-HWTEST_F(RSMainThreadTest, CalcOcclusionImplementation004, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
+HWTEST_F(RSMainThreadTest, CalcOcclusionImplementation004, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
 
-    NodeId idBottom = 0;
-    auto nodeBottom = std::make_shared<RSSurfaceRenderNode>(idBottom, mainThread->context_);
-    nodeBottom->stagingRenderParams_ = std::make_unique<RSSurfaceRenderParams>(idBottom);
-    RectI rectBottom = RectI(0, 0, 100, 100);
-    nodeBottom->oldDirtyInSurface_ = rectBottom;
-    nodeBottom->SetDstRect(rectBottom);
-    nodeBottom->opaqueRegion_ = Occlusion::Region(rectBottom);
+  NodeId idBottom = 0;
+  auto nodeBottom =
+      std::make_shared<RSSurfaceRenderNode>(idBottom, mainThread->context_);
+  nodeBottom->stagingRenderParams_ =
+      std::make_unique<RSSurfaceRenderParams>(idBottom);
+  RectI rectBottom = RectI(0, 0, 100, 100);
+  nodeBottom->oldDirtyInSurface_ = rectBottom;
+  nodeBottom->SetDstRect(rectBottom);
+  nodeBottom->opaqueRegion_ = Occlusion::Region(rectBottom);
 
-    NodeId idTop = 1;
-    auto nodeTop = std::make_shared<RSSurfaceRenderNode>(idTop, mainThread->context_);
-    nodeTop->stagingRenderParams_ = std::make_unique<RSSurfaceRenderParams>(idTop);
-    RectI rectTop = RectI(0, 0, 100, 100);
-    nodeTop->oldDirtyInSurface_ = rectTop;
-    nodeTop->SetDstRect(rectTop);
-    // The top node is transparent
-    nodeTop->SetGlobalAlpha(0.0f);
+  NodeId idTop = 1;
+  auto nodeTop =
+      std::make_shared<RSSurfaceRenderNode>(idTop, mainThread->context_);
+  nodeTop->stagingRenderParams_ =
+      std::make_unique<RSSurfaceRenderParams>(idTop);
+  RectI rectTop = RectI(0, 0, 100, 100);
+  nodeTop->oldDirtyInSurface_ = rectTop;
+  nodeTop->SetDstRect(rectTop);
+  // The top node is transparent
+  nodeTop->SetGlobalAlpha(0.0f);
 
-    curAllSurfaces.emplace_back(nodeBottom);
-    curAllSurfaces.emplace_back(nodeTop);
-    VisibleData dstCurVisVec;
-    std::map<NodeId, RSVisibleLevel> dstPidVisMap;
-    mainThread->CalcOcclusionImplementation(nullptr, curAllSurfaces, dstCurVisVec, dstPidVisMap);
-    ASSERT_EQ(nodeBottom->GetOcclusionVisible(), true);
-    ASSERT_EQ(nodeTop->GetOcclusionVisible(), true);
-    ASSERT_EQ(nodeBottom->GetVisibleRegion().Size(), 1);
-    ASSERT_EQ(nodeTop->GetVisibleRegion().Size(), 1);
+  curAllSurfaces.emplace_back(nodeBottom);
+  curAllSurfaces.emplace_back(nodeTop);
+  VisibleData dstCurVisVec;
+  std::map<NodeId, RSVisibleLevel> dstPidVisMap;
+  mainThread->CalcOcclusionImplementation(nullptr, curAllSurfaces, dstCurVisVec,
+                                          dstPidVisMap);
+  ASSERT_EQ(nodeBottom->GetOcclusionVisible(), true);
+  ASSERT_EQ(nodeTop->GetOcclusionVisible(), true);
+  ASSERT_EQ(nodeBottom->GetVisibleRegion().Size(), 1);
+  ASSERT_EQ(nodeTop->GetVisibleRegion().Size(), 1);
 }
 
 /**
@@ -3139,39 +3151,43 @@ HWTEST_F(RSMainThreadTest, CalcOcclusionImplementation004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI97LXT
  */
-HWTEST_F(RSMainThreadTest, CalcOcclusionImplementation005, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
+HWTEST_F(RSMainThreadTest, CalcOcclusionImplementation005, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  std::vector<RSBaseRenderNode::SharedPtr> curAllSurfaces;
 
-    NodeId idBottom = 0;
-    auto nodeBottom = std::make_shared<RSSurfaceRenderNode>(idBottom, mainThread->context_);
-    nodeBottom->stagingRenderParams_ = std::make_unique<RSSurfaceRenderParams>(idBottom);
-    RectI rectBottom = RectI(0, 0, 100, 100);
-    nodeBottom->oldDirtyInSurface_ = rectBottom;
-    nodeBottom->SetDstRect(rectBottom);
-    nodeBottom->opaqueRegion_ = Occlusion::Region(rectBottom);
+  NodeId idBottom = 0;
+  auto nodeBottom =
+      std::make_shared<RSSurfaceRenderNode>(idBottom, mainThread->context_);
+  nodeBottom->stagingRenderParams_ =
+      std::make_unique<RSSurfaceRenderParams>(idBottom);
+  RectI rectBottom = RectI(0, 0, 100, 100);
+  nodeBottom->oldDirtyInSurface_ = rectBottom;
+  nodeBottom->SetDstRect(rectBottom);
+  nodeBottom->opaqueRegion_ = Occlusion::Region(rectBottom);
 
-    NodeId idTop = 1;
-    auto nodeTop = std::make_shared<RSSurfaceRenderNode>(idTop, mainThread->context_);
-    nodeTop->stagingRenderParams_ = std::make_unique<RSSurfaceRenderParams>(idTop);
-    RectI rectTop = RectI(0, 0, 100, 100);
-    nodeTop->oldDirtyInSurface_ = rectTop;
-    nodeTop->SetDstRect(rectTop);
-    // The top node is transparent
-    nodeTop->SetGlobalAlpha(0.0f);
-    nodeTop->isFilterCacheValidForOcclusion_ = true;
+  NodeId idTop = 1;
+  auto nodeTop =
+      std::make_shared<RSSurfaceRenderNode>(idTop, mainThread->context_);
+  nodeTop->stagingRenderParams_ =
+      std::make_unique<RSSurfaceRenderParams>(idTop);
+  RectI rectTop = RectI(0, 0, 100, 100);
+  nodeTop->oldDirtyInSurface_ = rectTop;
+  nodeTop->SetDstRect(rectTop);
+  // The top node is transparent
+  nodeTop->SetGlobalAlpha(0.0f);
+  nodeTop->isFilterCacheValidForOcclusion_ = true;
 
-    curAllSurfaces.emplace_back(nodeBottom);
-    curAllSurfaces.emplace_back(nodeTop);
-    VisibleData dstCurVisVec;
-    std::map<NodeId, RSVisibleLevel> dstPidVisMap;
-    mainThread->CalcOcclusionImplementation(nullptr, curAllSurfaces, dstCurVisVec, dstPidVisMap);
-    ASSERT_EQ(nodeBottom->GetOcclusionVisible(), false);
-    ASSERT_EQ(nodeTop->GetOcclusionVisible(), true);
-    ASSERT_EQ(nodeBottom->GetVisibleRegion().Size(), 0);
-    ASSERT_EQ(nodeTop->GetVisibleRegion().Size(), 1);
+  curAllSurfaces.emplace_back(nodeBottom);
+  curAllSurfaces.emplace_back(nodeTop);
+  VisibleData dstCurVisVec;
+  std::map<NodeId, RSVisibleLevel> dstPidVisMap;
+  mainThread->CalcOcclusionImplementation(nullptr, curAllSurfaces, dstCurVisVec,
+                                          dstPidVisMap);
+  ASSERT_EQ(nodeBottom->GetOcclusionVisible(), false);
+  ASSERT_EQ(nodeTop->GetOcclusionVisible(), true);
+  ASSERT_EQ(nodeBottom->GetVisibleRegion().Size(), 0);
+  ASSERT_EQ(nodeTop->GetVisibleRegion().Size(), 1);
 }
 
 /**
@@ -3180,14 +3196,13 @@ HWTEST_F(RSMainThreadTest, CalcOcclusionImplementation005, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI97LXT
  */
-HWTEST_F(RSMainThreadTest, UpdateDisplayNodeScreenId001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    ASSERT_NE(mainThread->context_, nullptr);
-    mainThread->context_->globalRootRenderNode_ = nullptr;
-    mainThread->UpdateDisplayNodeScreenId();
-    ASSERT_EQ(mainThread->displayNodeScreenId_, DEFAULT_DISPLAY_SCREEN_ID);
+HWTEST_F(RSMainThreadTest, UpdateDisplayNodeScreenId001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  ASSERT_NE(mainThread->context_, nullptr);
+  mainThread->context_->globalRootRenderNode_ = nullptr;
+  mainThread->UpdateDisplayNodeScreenId();
+  ASSERT_EQ(mainThread->displayNodeScreenId_, DEFAULT_DISPLAY_SCREEN_ID);
 }
 
 /**
@@ -3196,15 +3211,15 @@ HWTEST_F(RSMainThreadTest, UpdateDisplayNodeScreenId001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI97LXT
  */
-HWTEST_F(RSMainThreadTest, UpdateDisplayNodeScreenId002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    ASSERT_NE(mainThread->context_, nullptr);
-    NodeId id = 1;
-    mainThread->context_->globalRootRenderNode_ = std::make_shared<RSRenderNode>(id);
-    mainThread->UpdateDisplayNodeScreenId();
-    ASSERT_EQ(mainThread->displayNodeScreenId_, DEFAULT_DISPLAY_SCREEN_ID);
+HWTEST_F(RSMainThreadTest, UpdateDisplayNodeScreenId002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  ASSERT_NE(mainThread->context_, nullptr);
+  NodeId id = 1;
+  mainThread->context_->globalRootRenderNode_ =
+      std::make_shared<RSRenderNode>(id);
+  mainThread->UpdateDisplayNodeScreenId();
+  ASSERT_EQ(mainThread->displayNodeScreenId_, DEFAULT_DISPLAY_SCREEN_ID);
 }
 
 /**
@@ -3213,21 +3228,21 @@ HWTEST_F(RSMainThreadTest, UpdateDisplayNodeScreenId002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI97LXT
  */
-HWTEST_F(RSMainThreadTest, UpdateDisplayNodeScreenId003, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    NodeId rootId = 0;
-    ASSERT_NE(mainThread->context_, nullptr);
-    mainThread->context_->globalRootRenderNode_ = std::make_shared<RSRenderNode>(rootId);
-    RSDisplayNodeConfig config;
-    NodeId displayId = 1;
-    auto displayNode = std::make_shared<RSDisplayRenderNode>(displayId, config);
-    uint64_t screenId = 1;
-    displayNode->SetScreenId(screenId);
-    mainThread->context_->globalRootRenderNode_->AddChild(displayNode);
-    ASSERT_FALSE(mainThread->context_->globalRootRenderNode_->children_.empty());
-    mainThread->UpdateDisplayNodeScreenId();
+HWTEST_F(RSMainThreadTest, UpdateDisplayNodeScreenId003, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  NodeId rootId = 0;
+  ASSERT_NE(mainThread->context_, nullptr);
+  mainThread->context_->globalRootRenderNode_ =
+      std::make_shared<RSRenderNode>(rootId);
+  RSDisplayNodeConfig config;
+  NodeId displayId = 1;
+  auto displayNode = std::make_shared<RSDisplayRenderNode>(displayId, config);
+  uint64_t screenId = 1;
+  displayNode->SetScreenId(screenId);
+  mainThread->context_->globalRootRenderNode_->AddChild(displayNode);
+  ASSERT_FALSE(mainThread->context_->globalRootRenderNode_->children_.empty());
+  mainThread->UpdateDisplayNodeScreenId();
 }
 
 /**
@@ -3236,11 +3251,10 @@ HWTEST_F(RSMainThreadTest, UpdateDisplayNodeScreenId003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI97LXT
  */
-HWTEST_F(RSMainThreadTest, ProcessScreenHotPlugEvents, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->ProcessScreenHotPlugEvents();
+HWTEST_F(RSMainThreadTest, ProcessScreenHotPlugEvents, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->ProcessScreenHotPlugEvents();
 }
 
 /**
@@ -3249,12 +3263,12 @@ HWTEST_F(RSMainThreadTest, ProcessScreenHotPlugEvents, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI97LXT
  */
-HWTEST_F(RSMainThreadTest, CheckSystemSceneStatus001, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->SetSystemAnimatedScenes(SystemAnimatedScenes::APPEAR_MISSION_CENTER);
-    mainThread->CheckSystemSceneStatus();
+HWTEST_F(RSMainThreadTest, CheckSystemSceneStatus001, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->SetSystemAnimatedScenes(
+      SystemAnimatedScenes::APPEAR_MISSION_CENTER);
+  mainThread->CheckSystemSceneStatus();
 }
 
 /**
@@ -3263,12 +3277,11 @@ HWTEST_F(RSMainThreadTest, CheckSystemSceneStatus001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI97LXT
  */
-HWTEST_F(RSMainThreadTest, CheckSystemSceneStatus002, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->SetSystemAnimatedScenes(SystemAnimatedScenes::ENTER_TFS_WINDOW);
-    mainThread->CheckSystemSceneStatus();
+HWTEST_F(RSMainThreadTest, CheckSystemSceneStatus002, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->SetSystemAnimatedScenes(SystemAnimatedScenes::ENTER_TFS_WINDOW);
+  mainThread->CheckSystemSceneStatus();
 }
 
 /**
@@ -3277,17 +3290,16 @@ HWTEST_F(RSMainThreadTest, CheckSystemSceneStatus002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI97LXT
  */
-HWTEST_F(RSMainThreadTest, DoDirectComposition, TestSize.Level1)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    NodeId rootId = 0;
-    auto rootNode = std::make_shared<RSBaseRenderNode>(rootId);
-    NodeId displayId = 1;
-    RSDisplayNodeConfig config;
-    auto displayNode = std::make_shared<RSDisplayRenderNode>(displayId, config);
-    rootNode->AddChild(displayNode);
-    mainThread->DoDirectComposition(rootNode, false);
+HWTEST_F(RSMainThreadTest, DoDirectComposition, TestSize.Level1) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  NodeId rootId = 0;
+  auto rootNode = std::make_shared<RSBaseRenderNode>(rootId);
+  NodeId displayId = 1;
+  RSDisplayNodeConfig config;
+  auto displayNode = std::make_shared<RSDisplayRenderNode>(displayId, config);
+  rootNode->AddChild(displayNode);
+  mainThread->DoDirectComposition(rootNode, false);
 }
 
 /**
@@ -3296,45 +3308,46 @@ HWTEST_F(RSMainThreadTest, DoDirectComposition, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9LOXQ
  */
-HWTEST_F(RSMainThreadTest, UpdateNeedDrawFocusChange001, TestSize.Level2)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
+HWTEST_F(RSMainThreadTest, UpdateNeedDrawFocusChange001, TestSize.Level2) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
 
-    NodeId id = 0;
-    auto node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
-    ASSERT_NE(node, nullptr);
+  NodeId id = 0;
+  auto node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
+  ASSERT_NE(node, nullptr);
 
-    ASSERT_NE(mainThread->context_, nullptr);
-    mainThread->context_->nodeMap.renderNodeMap_[node->GetId()] = node;
-    mainThread->UpdateNeedDrawFocusChange(id);
-    ASSERT_TRUE(node->GetNeedDrawFocusChange());
+  ASSERT_NE(mainThread->context_, nullptr);
+  mainThread->context_->nodeMap.renderNodeMap_[node->GetId()] = node;
+  mainThread->UpdateNeedDrawFocusChange(id);
+  ASSERT_TRUE(node->GetNeedDrawFocusChange());
 }
 
 /**
  * @tc.name: UpdateNeedDrawFocusChange002
- * @tc.desc: test UpdateNeedDrawFocusChange while node's parent isn't leash window
+ * @tc.desc: test UpdateNeedDrawFocusChange while node's parent isn't leash
+ * window
  * @tc.type: FUNC
  * @tc.require: issueI9LOXQ
  */
-HWTEST_F(RSMainThreadTest, UpdateNeedDrawFocusChange002, TestSize.Level2)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
+HWTEST_F(RSMainThreadTest, UpdateNeedDrawFocusChange002, TestSize.Level2) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
 
-    NodeId id = 0;
-    auto node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
-    auto parentNode = std::make_shared<RSSurfaceRenderNode>(id + 1, mainThread->context_);
-    ASSERT_NE(node, nullptr);
-    ASSERT_NE(parentNode, nullptr);
-    parentNode->AddChild(node);
-    parentNode->SetSurfaceNodeType(RSSurfaceNodeType::APP_WINDOW_NODE);
+  NodeId id = 0;
+  auto node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
+  auto parentNode =
+      std::make_shared<RSSurfaceRenderNode>(id + 1, mainThread->context_);
+  ASSERT_NE(node, nullptr);
+  ASSERT_NE(parentNode, nullptr);
+  parentNode->AddChild(node);
+  parentNode->SetSurfaceNodeType(RSSurfaceNodeType::APP_WINDOW_NODE);
 
-    ASSERT_NE(mainThread->context_, nullptr);
-    mainThread->context_->nodeMap.renderNodeMap_[node->GetId()] = node;
-    mainThread->context_->nodeMap.renderNodeMap_[parentNode->GetId()] = parentNode;
-    mainThread->UpdateNeedDrawFocusChange(id);
-    ASSERT_TRUE(node->GetNeedDrawFocusChange());
+  ASSERT_NE(mainThread->context_, nullptr);
+  mainThread->context_->nodeMap.renderNodeMap_[node->GetId()] = node;
+  mainThread->context_->nodeMap.renderNodeMap_[parentNode->GetId()] =
+      parentNode;
+  mainThread->UpdateNeedDrawFocusChange(id);
+  ASSERT_TRUE(node->GetNeedDrawFocusChange());
 }
 
 /**
@@ -3343,24 +3356,25 @@ HWTEST_F(RSMainThreadTest, UpdateNeedDrawFocusChange002, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI9LOXQ
  */
-HWTEST_F(RSMainThreadTest, UpdateNeedDrawFocusChange003, TestSize.Level2)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
+HWTEST_F(RSMainThreadTest, UpdateNeedDrawFocusChange003, TestSize.Level2) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
 
-    NodeId id = 0;
-    auto node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
-    auto parentNode = std::make_shared<RSSurfaceRenderNode>(id + 1, mainThread->context_);
-    ASSERT_NE(node, nullptr);
-    ASSERT_NE(parentNode, nullptr);
-    parentNode->AddChild(node);
-    parentNode->SetSurfaceNodeType(RSSurfaceNodeType::LEASH_WINDOW_NODE);
+  NodeId id = 0;
+  auto node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
+  auto parentNode =
+      std::make_shared<RSSurfaceRenderNode>(id + 1, mainThread->context_);
+  ASSERT_NE(node, nullptr);
+  ASSERT_NE(parentNode, nullptr);
+  parentNode->AddChild(node);
+  parentNode->SetSurfaceNodeType(RSSurfaceNodeType::LEASH_WINDOW_NODE);
 
-    ASSERT_NE(mainThread->context_, nullptr);
-    mainThread->context_->nodeMap.renderNodeMap_[node->GetId()] = node;
-    mainThread->context_->nodeMap.renderNodeMap_[parentNode->GetId()] = parentNode;
-    mainThread->UpdateNeedDrawFocusChange(id);
-    ASSERT_FALSE(node->GetNeedDrawFocusChange());
+  ASSERT_NE(mainThread->context_, nullptr);
+  mainThread->context_->nodeMap.renderNodeMap_[node->GetId()] = node;
+  mainThread->context_->nodeMap.renderNodeMap_[parentNode->GetId()] =
+      parentNode;
+  mainThread->UpdateNeedDrawFocusChange(id);
+  ASSERT_FALSE(node->GetNeedDrawFocusChange());
 }
 
 /**
@@ -3369,20 +3383,19 @@ HWTEST_F(RSMainThreadTest, UpdateNeedDrawFocusChange003, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI9LOXQ
  */
-HWTEST_F(RSMainThreadTest, UpdateFocusNodeId001, TestSize.Level2)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
+HWTEST_F(RSMainThreadTest, UpdateFocusNodeId001, TestSize.Level2) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
 
-    NodeId id = 0;
-    auto node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
-    ASSERT_NE(node, nullptr);
+  NodeId id = 0;
+  auto node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
+  ASSERT_NE(node, nullptr);
 
-    ASSERT_NE(mainThread->context_, nullptr);
-    mainThread->context_->nodeMap.renderNodeMap_[node->GetId()] = node;
-    mainThread->focusNodeId_ = id;
-    mainThread->UpdateFocusNodeId(id);
-    ASSERT_EQ(mainThread->GetFocusNodeId(), id);
+  ASSERT_NE(mainThread->context_, nullptr);
+  mainThread->context_->nodeMap.renderNodeMap_[node->GetId()] = node;
+  mainThread->focusNodeId_ = id;
+  mainThread->UpdateFocusNodeId(id);
+  ASSERT_EQ(mainThread->GetFocusNodeId(), id);
 }
 
 /**
@@ -3391,20 +3404,19 @@ HWTEST_F(RSMainThreadTest, UpdateFocusNodeId001, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI9LOXQ
  */
-HWTEST_F(RSMainThreadTest, UpdateFocusNodeId002, TestSize.Level2)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
+HWTEST_F(RSMainThreadTest, UpdateFocusNodeId002, TestSize.Level2) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
 
-    NodeId id = 0;
-    auto node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
-    ASSERT_NE(node, nullptr);
+  NodeId id = 0;
+  auto node = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
+  ASSERT_NE(node, nullptr);
 
-    ASSERT_NE(mainThread->context_, nullptr);
-    mainThread->context_->nodeMap.renderNodeMap_[node->GetId()] = node;
-    mainThread->focusNodeId_ = id;
-    mainThread->UpdateFocusNodeId(INVALID_NODEID);
-    ASSERT_EQ(mainThread->GetFocusNodeId(), id);
+  ASSERT_NE(mainThread->context_, nullptr);
+  mainThread->context_->nodeMap.renderNodeMap_[node->GetId()] = node;
+  mainThread->focusNodeId_ = id;
+  mainThread->UpdateFocusNodeId(INVALID_NODEID);
+  ASSERT_EQ(mainThread->GetFocusNodeId(), id);
 }
 
 /**
@@ -3413,22 +3425,25 @@ HWTEST_F(RSMainThreadTest, UpdateFocusNodeId002, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI9LOXQ
  */
-HWTEST_F(RSMainThreadTest, UpdateFocusNodeId003, TestSize.Level2)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
+HWTEST_F(RSMainThreadTest, UpdateFocusNodeId003, TestSize.Level2) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
 
-    NodeId id = 0;
-    auto oldFocusNode = std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
-    auto newFocusNode = std::make_shared<RSSurfaceRenderNode>(id + 1, mainThread->context_);
-    ASSERT_NE(oldFocusNode, nullptr);
-    ASSERT_NE(newFocusNode, nullptr);
+  NodeId id = 0;
+  auto oldFocusNode =
+      std::make_shared<RSSurfaceRenderNode>(id, mainThread->context_);
+  auto newFocusNode =
+      std::make_shared<RSSurfaceRenderNode>(id + 1, mainThread->context_);
+  ASSERT_NE(oldFocusNode, nullptr);
+  ASSERT_NE(newFocusNode, nullptr);
 
-    mainThread->context_->nodeMap.renderNodeMap_[oldFocusNode->GetId()] = oldFocusNode;
-    mainThread->context_->nodeMap.renderNodeMap_[newFocusNode->GetId()] = newFocusNode;
-    mainThread->focusNodeId_ = oldFocusNode->GetId();
-    mainThread->UpdateFocusNodeId(newFocusNode->GetId());
-    ASSERT_EQ(mainThread->GetFocusNodeId(), newFocusNode->GetId());
+  mainThread->context_->nodeMap.renderNodeMap_[oldFocusNode->GetId()] =
+      oldFocusNode;
+  mainThread->context_->nodeMap.renderNodeMap_[newFocusNode->GetId()] =
+      newFocusNode;
+  mainThread->focusNodeId_ = oldFocusNode->GetId();
+  mainThread->UpdateFocusNodeId(newFocusNode->GetId());
+  ASSERT_EQ(mainThread->GetFocusNodeId(), newFocusNode->GetId());
 }
 
 /**
@@ -3437,62 +3452,63 @@ HWTEST_F(RSMainThreadTest, UpdateFocusNodeId003, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueIA6QID
  */
-HWTEST_F(RSMainThreadTest, UiCaptureTasks, TestSize.Level2)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
+HWTEST_F(RSMainThreadTest, UiCaptureTasks, TestSize.Level2) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
 
-    auto node1 = RSTestUtil::CreateSurfaceNode();
-    auto node2 = RSTestUtil::CreateSurfaceNode();
-    auto task = []() {};
+  auto node1 = RSTestUtil::CreateSurfaceNode();
+  auto node2 = RSTestUtil::CreateSurfaceNode();
+  auto task = []() {};
 
-    mainThread->ProcessUiCaptureTasks();
-    ASSERT_EQ(mainThread->pendingUiCaptureTasks_.empty(), true);
+  mainThread->ProcessUiCaptureTasks();
+  ASSERT_EQ(mainThread->pendingUiCaptureTasks_.empty(), true);
 
-    mainThread->context_->nodeMap.RegisterRenderNode(node1);
-    mainThread->AddUiCaptureTask(node1->GetId(), task);
-    mainThread->AddUiCaptureTask(node2->GetId(), task);
-    ASSERT_EQ(mainThread->pendingUiCaptureTasks_.empty(), false);
-    ASSERT_EQ(mainThread->uiCaptureTasks_.empty(), true);
+  mainThread->context_->nodeMap.RegisterRenderNode(node1);
+  mainThread->AddUiCaptureTask(node1->GetId(), task);
+  mainThread->AddUiCaptureTask(node2->GetId(), task);
+  ASSERT_EQ(mainThread->pendingUiCaptureTasks_.empty(), false);
+  ASSERT_EQ(mainThread->uiCaptureTasks_.empty(), true);
 
-    mainThread->PrepareUiCaptureTasks(nullptr);
-    ASSERT_EQ(mainThread->pendingUiCaptureTasks_.empty(), true);
-    ASSERT_EQ(mainThread->uiCaptureTasks_.empty(), false);
+  mainThread->PrepareUiCaptureTasks(nullptr);
+  ASSERT_EQ(mainThread->pendingUiCaptureTasks_.empty(), true);
+  ASSERT_EQ(mainThread->uiCaptureTasks_.empty(), false);
 
-    mainThread->ProcessUiCaptureTasks();
-    ASSERT_EQ(mainThread->pendingUiCaptureTasks_.empty(), true);
-    ASSERT_EQ(mainThread->uiCaptureTasks_.empty(), true);
+  mainThread->ProcessUiCaptureTasks();
+  ASSERT_EQ(mainThread->pendingUiCaptureTasks_.empty(), true);
+  ASSERT_EQ(mainThread->uiCaptureTasks_.empty(), true);
 
-    mainThread->context_->nodeMap.UnregisterRenderNode(node1->GetId());
+  mainThread->context_->nodeMap.UnregisterRenderNode(node1->GetId());
 }
 
 /**
  * @tc.name: CheckUIExtensionCallbackDataChanged001
- * @tc.desc: test CheckUIExtensionCallbackDataChanged, no need to callback (2 frames of empty callback data)
+ * @tc.desc: test CheckUIExtensionCallbackDataChanged, no need to callback (2
+ * frames of empty callback data)
  * @tc.type: FUNC
  * @tc.require: issueIABHAX
  */
-HWTEST_F(RSMainThreadTest, UIExtensionNodesTraverseAndCallback001, TestSize.Level2)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->lastFrameUIExtensionDataEmpty_ = true;
-    mainThread->uiExtensionCallbackData_.clear();
-    ASSERT_FALSE(mainThread->CheckUIExtensionCallbackDataChanged());
+HWTEST_F(RSMainThreadTest, UIExtensionNodesTraverseAndCallback001,
+         TestSize.Level2) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->lastFrameUIExtensionDataEmpty_ = true;
+  mainThread->uiExtensionCallbackData_.clear();
+  ASSERT_FALSE(mainThread->CheckUIExtensionCallbackDataChanged());
 }
 
 /**
  * @tc.name: CheckUIExtensionCallbackDataChanged002
- * @tc.desc: test CheckUIExtensionCallbackDataChanged, first frame of empty callbackdata, need to callback
+ * @tc.desc: test CheckUIExtensionCallbackDataChanged, first frame of empty
+ * callbackdata, need to callback
  * @tc.type: FUNC
  * @tc.require: issueIABHAX
  */
-HWTEST_F(RSMainThreadTest, CheckUIExtensionCallbackDataChanged002, TestSize.Level2)
-{
-    auto mainThread = RSMainThread::Instance();
-    ASSERT_NE(mainThread, nullptr);
-    mainThread->lastFrameUIExtensionDataEmpty_ = false;
-    mainThread->uiExtensionCallbackData_.clear();
-    ASSERT_TRUE(mainThread->CheckUIExtensionCallbackDataChanged());
+HWTEST_F(RSMainThreadTest, CheckUIExtensionCallbackDataChanged002,
+         TestSize.Level2) {
+  auto mainThread = RSMainThread::Instance();
+  ASSERT_NE(mainThread, nullptr);
+  mainThread->lastFrameUIExtensionDataEmpty_ = false;
+  mainThread->uiExtensionCallbackData_.clear();
+  ASSERT_TRUE(mainThread->CheckUIExtensionCallbackDataChanged());
 }
 } // namespace OHOS::Rosen

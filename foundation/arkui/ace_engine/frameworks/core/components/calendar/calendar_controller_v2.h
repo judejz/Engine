@@ -21,42 +21,39 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT CalendarControllerV2 : public AceType {
-    DECLARE_ACE_TYPE(CalendarControllerV2, AceType);
+  DECLARE_ACE_TYPE(CalendarControllerV2, AceType);
 
 public:
-    CalendarControllerV2() = default;
-    ~CalendarControllerV2() override = default;
+  CalendarControllerV2() = default;
+  ~CalendarControllerV2() override = default;
 
-    void SetCalendarController(const RefPtr<CalendarController>& controller)
-    {
-        controller_ = controller;
-    }
+  void SetCalendarController(const RefPtr<CalendarController> &controller) {
+    controller_ = controller;
+  }
 
-    void BackToToday()
-    {
-        if (controller_) {
-            auto today = controller_->GetToday();
-            controller_->SetFirstSetToday(true);
-            controller_->SetHasMoved(true);
-            controller_->GoTo(today.month.year, today.month.month, today.day);
-        }
+  void BackToToday() {
+    if (controller_) {
+      auto today = controller_->GetToday();
+      controller_->SetFirstSetToday(true);
+      controller_->SetHasMoved(true);
+      controller_->GoTo(today.month.year, today.month.month, today.day);
     }
+  }
 
-    void GoTo(int32_t year, int32_t month, int32_t day)
-    {
-        if (controller_) {
-            CalendarDay calendarDay;
-            calendarDay.month.month = month;
-            calendarDay.month.year = year;
-            controller_->SetCrossMonth(true);
-            controller_->SetCrossMonthDay(calendarDay);
-            controller_->SetHasMoved(true);
-            controller_->GoTo(year, month, day);
-        }
+  void GoTo(int32_t year, int32_t month, int32_t day) {
+    if (controller_) {
+      CalendarDay calendarDay;
+      calendarDay.month.month = month;
+      calendarDay.month.year = year;
+      controller_->SetCrossMonth(true);
+      controller_->SetCrossMonthDay(calendarDay);
+      controller_->SetHasMoved(true);
+      controller_->GoTo(year, month, day);
     }
+  }
 
 private:
-    RefPtr<CalendarController> controller_;
+  RefPtr<CalendarController> controller_;
 };
 
 } // namespace OHOS::Ace

@@ -19,13 +19,12 @@
 
 namespace OHOS::Ace {
 
-void TipElement::PerformBuild()
-{
-    RefPtr<TipComponent> tip = AceType::DynamicCast<TipComponent>(component_);
-    if (tip) {
-        const auto& child = children_.empty() ? nullptr : children_.front();
-        UpdateChild(child, tip->GetChild());
-    }
+void TipElement::PerformBuild() {
+  RefPtr<TipComponent> tip = AceType::DynamicCast<TipComponent>(component_);
+  if (tip) {
+    const auto &child = children_.empty() ? nullptr : children_.front();
+    UpdateChild(child, tip->GetChild());
+  }
 }
 
 } // namespace OHOS::Ace

@@ -18,8 +18,7 @@
 #include "core/components_v2/water_flow/render_water_flow_item.h"
 
 namespace OHOS::Ace::V2 {
-RefPtr<RenderNode> WaterFlowItemElement::CreateRenderNode()
-{
-    return SoleChildElement::CreateRenderNode();
+RefPtr<RenderNode> WaterFlowItemElement::CreateRenderNode() {
+  return SoleChildElement::CreateRenderNode();
 }
 } // namespace OHOS::Ace::V2

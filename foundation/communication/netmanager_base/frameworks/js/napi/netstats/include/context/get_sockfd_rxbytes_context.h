@@ -16,24 +16,24 @@
 #ifndef NETMANAGER_BASE_TSTATSGETSOCKFDRXBYTES_CONTEXT_H
 #define NETMANAGER_BASE_TSTATSGETSOCKFDRXBYTES_CONTEXT_H
 
+#include "base_context.h"
 #include <cstddef>
 #include <cstdint>
 #include <napi/native_api.h>
-#include "base_context.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
 class GetSockfdRxBytesContext final : public BaseContext {
 public:
-    GetSockfdRxBytesContext() = delete;
-    explicit GetSockfdRxBytesContext(napi_env env, EventManager *manager);
-    void ParseParams(napi_value *params, size_t paramsCount);
+  GetSockfdRxBytesContext() = delete;
+  explicit GetSockfdRxBytesContext(napi_env env, EventManager *manager);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
-    int32_t sockfd_ = 0;
-    uint64_t bytes64_ = 0;
+  int32_t sockfd_ = 0;
+  uint64_t bytes64_ = 0;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 
 using GetSockfdTxBytesContext = GetSockfdRxBytesContext;

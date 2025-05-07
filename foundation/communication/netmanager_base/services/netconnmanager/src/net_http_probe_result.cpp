@@ -22,60 +22,51 @@ constexpr int32_t SUCCESS_CODE = 204;
 constexpr int32_t PORTAL_CODE_MIN = 200;
 constexpr int32_t PORTAL_CODE_MAX = 399;
 } // namespace
-NetHttpProbeResult::NetHttpProbeResult(int32_t code, const std::string &redirectUrl)
-    : responseCode_(code), redirectUrl_(redirectUrl)
-{
+NetHttpProbeResult::NetHttpProbeResult(int32_t code,
+                                       const std::string &redirectUrl)
+    : responseCode_(code), redirectUrl_(redirectUrl) {}
+
+int32_t NetHttpProbeResult::GetCode() const { return responseCode_; }
+
+std::string NetHttpProbeResult::GetRedirectUrl() const { return redirectUrl_; }
+
+bool NetHttpProbeResult::IsSuccessful() const {
+  return (responseCode_ == SUCCESS_CODE);
 }
 
-int32_t NetHttpProbeResult::GetCode() const
-{
-    return responseCode_;
+bool NetHttpProbeResult::IsNeedPortal() const {
+  return (responseCode_ >= PORTAL_CODE_MIN &&
+          responseCode_ <= PORTAL_CODE_MAX) &&
+         (responseCode_ != SUCCESS_CODE);
 }
 
-std::string NetHttpProbeResult::GetRedirectUrl() const
-{
-    return redirectUrl_;
+bool NetHttpProbeResult::IsFailed() const {
+  return !IsSuccessful() && !IsNeedPortal();
 }
 
-bool NetHttpProbeResult::IsSuccessful() const
-{
-    return (responseCode_ == SUCCESS_CODE);
+bool NetHttpProbeResult::operator==(const NetHttpProbeResult &result) const {
+  if (IsSuccessful() && result.IsSuccessful()) {
+    return true;
+  }
+  if (IsNeedPortal() && result.IsNeedPortal() &&
+      (redirectUrl_ == result.redirectUrl_)) {
+    return true;
+  }
+  if (IsFailed() && result.IsFailed()) {
+    return true;
+  }
+  return false;
 }
 
-bool NetHttpProbeResult::IsNeedPortal() const
-{
-    return (responseCode_ >= PORTAL_CODE_MIN && responseCode_ <= PORTAL_CODE_MAX) && (responseCode_ != SUCCESS_CODE);
+bool NetHttpProbeResult::operator!=(const NetHttpProbeResult &result) const {
+  return !(*this == result);
 }
 
-bool NetHttpProbeResult::IsFailed() const
-{
-    return !IsSuccessful() && !IsNeedPortal();
-}
-
-bool NetHttpProbeResult::operator==(const NetHttpProbeResult &result) const
-{
-    if (IsSuccessful() && result.IsSuccessful()) {
-        return true;
-    }
-    if (IsNeedPortal() && result.IsNeedPortal() && (redirectUrl_ == result.redirectUrl_)) {
-        return true;
-    }
-    if (IsFailed() && result.IsFailed()) {
-        return true;
-    }
-    return false;
-}
-
-bool NetHttpProbeResult::operator!=(const NetHttpProbeResult &result) const
-{
-    return !(*this == result);
-}
-
-NetHttpProbeResult &NetHttpProbeResult::operator=(const NetHttpProbeResult &result)
-{
-    responseCode_ = result.responseCode_;
-    redirectUrl_ = result.redirectUrl_;
-    return *this;
+NetHttpProbeResult &
+NetHttpProbeResult::operator=(const NetHttpProbeResult &result) {
+  responseCode_ = result.responseCode_;
+  redirectUrl_ = result.redirectUrl_;
+  return *this;
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -15,8 +15,8 @@
 
 #include <gtest/gtest.h>
 
-#include <memory>
 #include "egl_blob_cache.h"
+#include <memory>
 
 #include "egl_defs.h"
 
@@ -26,10 +26,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class EglBlobFileTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
-    void SetUp() {}
-    void TearDown() {}
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
+  void SetUp() {}
+  void TearDown() {}
 };
 
 /**
@@ -37,47 +37,44 @@ public:
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglBlobFileTest, EglBlobFileInit001, Level1)
-{
-    BlobCache* ret = BlobCache::Get();
-    ASSERT_NE(ret, nullptr);
+HWTEST_F(EglBlobFileTest, EglBlobFileInit001, Level1) {
+  BlobCache *ret = BlobCache::Get();
+  ASSERT_NE(ret, nullptr);
 }
-
 
 /**
  * @tc.name: EglBlobFileInit002
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglBlobFileTest, EglBlobFileInit002, Level1)
-{
-    BlobCache* ret = BlobCache::Get();
-    ret->SetCacheDir("/data/log");
-    ASSERT_NE(ret, nullptr);
+HWTEST_F(EglBlobFileTest, EglBlobFileInit002, Level1) {
+  BlobCache *ret = BlobCache::Get();
+  ret->SetCacheDir("/data/log");
+  ASSERT_NE(ret, nullptr);
 
-    void *a = malloc(4);
-    void *b = malloc(4);
-    int* intPtr = static_cast<int*>(a);
-    int* intPtr2 = static_cast<int*>(b);
-    *intPtr = 1;
-    *intPtr2 = 2;
-    const void* key = static_cast<const void*>(a);
-    void *value = static_cast<void*>(b);
-    int d = *static_cast<int *>(value);
-    ASSERT_EQ(d, 2);
-    EGLsizeiANDROID keysize = 4;
-    EGLsizeiANDROID valuesize = 4;
-    void *value2 = malloc(4);
-    BlobCache::SetBlobFunc(key, keysize, value, valuesize);
-    BlobCache::GetBlobFunc(key, keysize, value2, valuesize);
-    int c = *static_cast<int *>(value2);
-    ASSERT_EQ(c, 2);
-    BlobCache::Get()->Terminate();
-    sleep(5);
-    ret = BlobCache::Get();
-    ret->SetCacheDir("/data/log");
-    int h = ret->GetMapSize();
-    ASSERT_EQ(h, 1);
+  void *a = malloc(4);
+  void *b = malloc(4);
+  int *intPtr = static_cast<int *>(a);
+  int *intPtr2 = static_cast<int *>(b);
+  *intPtr = 1;
+  *intPtr2 = 2;
+  const void *key = static_cast<const void *>(a);
+  void *value = static_cast<void *>(b);
+  int d = *static_cast<int *>(value);
+  ASSERT_EQ(d, 2);
+  EGLsizeiANDROID keysize = 4;
+  EGLsizeiANDROID valuesize = 4;
+  void *value2 = malloc(4);
+  BlobCache::SetBlobFunc(key, keysize, value, valuesize);
+  BlobCache::GetBlobFunc(key, keysize, value2, valuesize);
+  int c = *static_cast<int *>(value2);
+  ASSERT_EQ(c, 2);
+  BlobCache::Get()->Terminate();
+  sleep(5);
+  ret = BlobCache::Get();
+  ret->SetCacheDir("/data/log");
+  int h = ret->GetMapSize();
+  ASSERT_EQ(h, 1);
 }
 
 /**
@@ -85,38 +82,37 @@ HWTEST_F(EglBlobFileTest, EglBlobFileInit002, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglBlobFileTest, EglBlobFileInit003, Level1)
-{
-    BlobCache* ret = BlobCache::Get();
-    ret->SetCacheDir("/data/log");
-    ASSERT_NE(ret, nullptr);
+HWTEST_F(EglBlobFileTest, EglBlobFileInit003, Level1) {
+  BlobCache *ret = BlobCache::Get();
+  ret->SetCacheDir("/data/log");
+  ASSERT_NE(ret, nullptr);
 
-    void *a = malloc(4);
-    void *b = malloc(4);
-    int* intPtr = static_cast<int*>(a);
-    int* intPtr2 = static_cast<int*>(b);
-    *intPtr = 1;
-    *intPtr2 = 2;
-    const void* key = static_cast<const void*>(a);
-    void *value = static_cast<void*>(b);
-    int d = *static_cast<int *>(value);
-    ASSERT_EQ(d, 2);
-    EGLsizeiANDROID keysize = 4;
-    EGLsizeiANDROID valuesize = 4;
-    void *value2 = malloc(4);
-    BlobCache::SetBlobFunc(key, keysize, value, valuesize);
-    BlobCache::GetBlobFunc(key, keysize, value2, valuesize);
-    int c = *static_cast<int *>(value2);
-    ASSERT_EQ(c, 2);
-    BlobCache::Get()->Terminate();
-    sleep(5);
-    ret = BlobCache::Get();
-    ret->SetCacheDir("/data/log");
-    int h = ret->GetMapSize();
-    ASSERT_EQ(h, 1);
-    BlobCache::GetBlobFunc(key, keysize, value2, valuesize);
-    c = *static_cast<int *>(value2);
-    ASSERT_EQ(c, 2);
+  void *a = malloc(4);
+  void *b = malloc(4);
+  int *intPtr = static_cast<int *>(a);
+  int *intPtr2 = static_cast<int *>(b);
+  *intPtr = 1;
+  *intPtr2 = 2;
+  const void *key = static_cast<const void *>(a);
+  void *value = static_cast<void *>(b);
+  int d = *static_cast<int *>(value);
+  ASSERT_EQ(d, 2);
+  EGLsizeiANDROID keysize = 4;
+  EGLsizeiANDROID valuesize = 4;
+  void *value2 = malloc(4);
+  BlobCache::SetBlobFunc(key, keysize, value, valuesize);
+  BlobCache::GetBlobFunc(key, keysize, value2, valuesize);
+  int c = *static_cast<int *>(value2);
+  ASSERT_EQ(c, 2);
+  BlobCache::Get()->Terminate();
+  sleep(5);
+  ret = BlobCache::Get();
+  ret->SetCacheDir("/data/log");
+  int h = ret->GetMapSize();
+  ASSERT_EQ(h, 1);
+  BlobCache::GetBlobFunc(key, keysize, value2, valuesize);
+  c = *static_cast<int *>(value2);
+  ASSERT_EQ(c, 2);
 }
 
-} // OHOS::Rosen
+} // namespace OHOS::Rosen

@@ -16,28 +16,19 @@
 #include "adapter/preview/osal/image_packer_preview.h"
 
 namespace OHOS::Ace {
-RefPtr<ImagePacker> ImagePacker::Create()
-{
-    return nullptr;
+RefPtr<ImagePacker> ImagePacker::Create() { return nullptr; }
+
+uint32_t ImagePackerPreview::AddImage(PixelMap &pixelMap) { return 1; }
+
+uint32_t ImagePackerPreview::StartPacking(uint8_t *data, uint32_t maxSize,
+                                          const PackOption &option) {
+  return 1;
 }
 
-uint32_t ImagePackerPreview::AddImage(PixelMap& pixelMap)
-{
-    return 1;
+uint32_t ImagePackerPreview::StartPacking(const std::string &filePath,
+                                          const PackOption &option) {
+  return 1;
 }
 
-uint32_t ImagePackerPreview::StartPacking(uint8_t* data, uint32_t maxSize, const PackOption& option)
-{
-    return 1;
-}
-
-uint32_t ImagePackerPreview::StartPacking(const std::string& filePath, const PackOption& option)
-{
-    return 1;
-}
-
-uint32_t ImagePackerPreview::FinalizePacking(int64_t& packedSize)
-{
-    return 1;
-}
+uint32_t ImagePackerPreview::FinalizePacking(int64_t &packedSize) { return 1; }
 } // namespace OHOS::Ace

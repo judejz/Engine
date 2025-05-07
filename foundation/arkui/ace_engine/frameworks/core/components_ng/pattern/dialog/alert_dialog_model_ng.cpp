@@ -27,97 +27,100 @@
 namespace OHOS::Ace {
 std::unique_ptr<AlertDialogModel> AlertDialogModel::instance_ = nullptr;
 std::mutex AlertDialogModel::mutex_;
-AlertDialogModel* AlertDialogModel::GetInstance()
-{
+AlertDialogModel *AlertDialogModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::AlertDialogModelNG());
+      instance_.reset(new NG::AlertDialogModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::AlertDialogModelNG());
-            } else {
-                instance_.reset(new Framework::AlertDialogModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::AlertDialogModelNG());
+      } else {
+        instance_.reset(new Framework::AlertDialogModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::NG {
-void AlertDialogModelNG::SetParseButtonObj(
-    std::function<void()>&& eventFunc, ButtonInfo& buttonInfo, DialogProperties& arg, const std::string& property)
-{
-    auto func = eventFunc;
-    auto eventFuncNg = [func](GestureEvent& /* info */) { func(); };
-    buttonInfo.action = AceType::MakeRefPtr<NG::ClickEvent>(std::move(eventFuncNg));
+void AlertDialogModelNG::SetParseButtonObj(std::function<void()> &&eventFunc,
+                                           ButtonInfo &buttonInfo,
+                                           DialogProperties &arg,
+                                           const std::string &property) {
+  auto func = eventFunc;
+  auto eventFuncNg = [func](GestureEvent & /* info */) { func(); };
+  buttonInfo.action =
+      AceType::MakeRefPtr<NG::ClickEvent>(std::move(eventFuncNg));
 }
 
-void AlertDialogModelNG::SetOnCancel(std::function<void()>&& eventFunc, DialogProperties& arg)
-{
-    arg.onCancel = eventFunc;
+void AlertDialogModelNG::SetOnCancel(std::function<void()> &&eventFunc,
+                                     DialogProperties &arg) {
+  arg.onCancel = eventFunc;
 }
 
-void AlertDialogModelNG::SetOnWillDismiss(std::function<void(const int32_t& info)>&& onWillDismissFunc,
-    DialogProperties& arg)
-{
-    arg.onWillDismiss = std::move(onWillDismissFunc);
+void AlertDialogModelNG::SetOnWillDismiss(
+    std::function<void(const int32_t &info)> &&onWillDismissFunc,
+    DialogProperties &arg) {
+  arg.onWillDismiss = std::move(onWillDismissFunc);
 }
 
-void AlertDialogModelNG::SetShowDialog(const DialogProperties& arg)
-{
-    auto container = Container::Current();
-    CHECK_NULL_VOID(container);
+void AlertDialogModelNG::SetShowDialog(const DialogProperties &arg) {
+  auto container = Container::Current();
+  CHECK_NULL_VOID(container);
 
-    auto executor = container->GetTaskExecutor();
-    CHECK_NULL_VOID(executor);
-    executor->PostTask(
-        [currentId = Container::CurrentId(), arg]() mutable {
-            auto container = AceEngine::Get().GetContainer(currentId);
-            CHECK_NULL_VOID(container);
-            if (container->IsSubContainer()) {
-                currentId = SubwindowManager::GetInstance()->GetParentContainerId(currentId);
-                container = AceEngine::Get().GetContainer(currentId);
-                CHECK_NULL_VOID(container);
-            }
-            ContainerScope scope(currentId);
-            RefPtr<NG::FrameNode> dialog;
-            auto pipelineContext = container->GetPipelineContext();
-            CHECK_NULL_VOID(pipelineContext);
-            auto context = AceType::DynamicCast<NG::PipelineContext>(pipelineContext);
-            CHECK_NULL_VOID(context);
-            auto overlayManager = context->GetOverlayManager();
-            CHECK_NULL_VOID(overlayManager);
-            if (arg.isShowInSubWindow) {
-                dialog = SubwindowManager::GetInstance()->ShowDialogNG(arg, nullptr);
-                CHECK_NULL_VOID(dialog);
-                if (arg.isModal && !container->IsUIExtensionWindow()) {
-                    DialogProperties Maskarg;
-                    Maskarg.isMask = true;
-                    Maskarg.autoCancel = arg.autoCancel;
-                    Maskarg.onWillDismiss = arg.onWillDismiss;
-                    Maskarg.shadow = arg.shadow;
-                    auto mask = overlayManager->ShowDialog(Maskarg, nullptr, false);
-                    overlayManager->SetMaskNodeId(dialog->GetId(), mask->GetId());
-                    CHECK_NULL_VOID(mask);
-                }
-            } else {
-                dialog = overlayManager->ShowDialog(arg, nullptr, false);
-                CHECK_NULL_VOID(dialog);
-            }
+  auto executor = container->GetTaskExecutor();
+  CHECK_NULL_VOID(executor);
+  executor->PostTask(
+      [currentId = Container::CurrentId(), arg]() mutable {
+        auto container = AceEngine::Get().GetContainer(currentId);
+        CHECK_NULL_VOID(container);
+        if (container->IsSubContainer()) {
+          currentId =
+              SubwindowManager::GetInstance()->GetParentContainerId(currentId);
+          container = AceEngine::Get().GetContainer(currentId);
+          CHECK_NULL_VOID(container);
+        }
+        ContainerScope scope(currentId);
+        RefPtr<NG::FrameNode> dialog;
+        auto pipelineContext = container->GetPipelineContext();
+        CHECK_NULL_VOID(pipelineContext);
+        auto context =
+            AceType::DynamicCast<NG::PipelineContext>(pipelineContext);
+        CHECK_NULL_VOID(context);
+        auto overlayManager = context->GetOverlayManager();
+        CHECK_NULL_VOID(overlayManager);
+        if (arg.isShowInSubWindow) {
+          dialog = SubwindowManager::GetInstance()->ShowDialogNG(arg, nullptr);
+          CHECK_NULL_VOID(dialog);
+          if (arg.isModal && !container->IsUIExtensionWindow()) {
+            DialogProperties Maskarg;
+            Maskarg.isMask = true;
+            Maskarg.autoCancel = arg.autoCancel;
+            Maskarg.onWillDismiss = arg.onWillDismiss;
+            Maskarg.shadow = arg.shadow;
+            auto mask = overlayManager->ShowDialog(Maskarg, nullptr, false);
+            overlayManager->SetMaskNodeId(dialog->GetId(), mask->GetId());
+            CHECK_NULL_VOID(mask);
+          }
+        } else {
+          dialog = overlayManager->ShowDialog(arg, nullptr, false);
+          CHECK_NULL_VOID(dialog);
+        }
 #if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
-            UiSessionManager::GetInstance().ReportComponentChangeEvent("onVisibleChange", "show");
+        UiSessionManager::GetInstance().ReportComponentChangeEvent(
+            "onVisibleChange", "show");
 #endif
-            auto hub = dialog->GetEventHub<NG::DialogEventHub>();
-            hub->SetOnCancel(arg.onCancel);
-            auto pattern = dialog->GetPattern<DialogPattern>();
-            CHECK_NULL_VOID(pattern);
-            pattern->SetOnWillDismiss(arg.onWillDismiss);
-        },
-        TaskExecutor::TaskType::UI, "ArkUIDialogShowAlertDialog");
+        auto hub = dialog->GetEventHub<NG::DialogEventHub>();
+        hub->SetOnCancel(arg.onCancel);
+        auto pattern = dialog->GetPattern<DialogPattern>();
+        CHECK_NULL_VOID(pattern);
+        pattern->SetOnWillDismiss(arg.onWillDismiss);
+      },
+      TaskExecutor::TaskType::UI, "ArkUIDialogShowAlertDialog");
 }
 } // namespace OHOS::Ace::NG

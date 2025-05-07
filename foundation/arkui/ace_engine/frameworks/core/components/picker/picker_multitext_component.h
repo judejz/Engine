@@ -21,81 +21,73 @@
 namespace OHOS::Ace {
 
 class PickerMultiTextComponent : public PickerBaseComponent {
-    DECLARE_ACE_TYPE(PickerMultiTextComponent, PickerBaseComponent);
+  DECLARE_ACE_TYPE(PickerMultiTextComponent, PickerBaseComponent);
 
 public:
-    PickerMultiTextComponent() = default;
-    ~PickerMultiTextComponent() override = default;
+  PickerMultiTextComponent() = default;
+  ~PickerMultiTextComponent() override = default;
 
-    const std::vector<uint32_t>& GetSelected() const
-    {
-        return selectedIndexes_;
+  const std::vector<uint32_t> &GetSelected() const { return selectedIndexes_; }
+  void SetSelected(const std::vector<uint32_t> &value) {
+    if (IsEqualSelected(value)) {
+      return;
     }
-    void SetSelected(const std::vector<uint32_t>& value)
-    {
-        if (IsEqualSelected(value)) {
-            return;
-        }
-        selectedIndexes_ = value;
-        HandleSelectedChange();
+    selectedIndexes_ = value;
+    HandleSelectedChange();
+  }
+
+  const std::vector<std::vector<std::string>> &GetRange() const {
+    return range_;
+  }
+  void SetRange(const std::vector<std::vector<std::string>> &value) {
+    if (IsEqualRange(value)) {
+      return;
     }
+    range_ = value;
+    HandleRangeChange();
+  }
 
-    const std::vector<std::vector<std::string>>& GetRange() const
-    {
-        return range_;
+  uint32_t GetColumnCount() const override { return columnCount_; }
+  void SetColumnCount(uint32_t value) {
+    if (hasCreateColumn_) {
+      return;
     }
-    void SetRange(const std::vector<std::vector<std::string>>& value)
-    {
-        if (IsEqualRange(value)) {
-            return;
-        }
-        range_ = value;
-        HandleRangeChange();
-    }
+    columnCount_ = value;
+  }
 
-    uint32_t GetColumnCount() const override
-    {
-        return columnCount_;
-    }
-    void SetColumnCount(uint32_t value)
-    {
-        if (hasCreateColumn_) {
-            return;
-        }
-        columnCount_ = value;
-    }
+  void OnTitleBuilding() override;
 
-    void OnTitleBuilding() override;
+  void OnColumnsBuilding() override;
 
-    void OnColumnsBuilding() override;
+  std::string GetSelectedObject(bool isColumnChange,
+                                const std::string &changeColumnTag,
+                                int32_t status = -1) const override;
 
-    std::string GetSelectedObject(bool isColumnChange,
-        const std::string& changeColumnTag, int32_t status = -1) const override;
+  void OnSelectedSaving() override;
 
-    void OnSelectedSaving() override;
+  void OnDataLinking(const std::string &tag, bool isAdd, uint32_t index,
+                     std::vector<std::string> &resultTags) override;
 
-    void OnDataLinking(const std::string& tag, bool isAdd, uint32_t index,
-        std::vector<std::string>& resultTags) override;
-
-    void OnColumnsCreating() override;
+  void OnColumnsCreating() override;
 
 private:
-    void HandleRangeChange();
+  void HandleRangeChange();
 
-    void HandleSelectedChange();
+  void HandleSelectedChange();
 
-    bool IsEqualSelected(const std::vector<uint32_t>& value) const;
+  bool IsEqualSelected(const std::vector<uint32_t> &value) const;
 
-    bool IsEqualRange(const std::vector<std::vector<std::string>>& value) const;
+  bool IsEqualRange(const std::vector<std::vector<std::string>> &value) const;
 
-    bool IsEqualStrings(const std::vector<std::string>& first, const std::vector<std::string>& second) const;
+  bool IsEqualStrings(const std::vector<std::string> &first,
+                      const std::vector<std::string> &second) const;
 
-    std::vector<uint32_t> selectedIndexes_;
-    std::vector<std::string> selectedValues_;
-    std::vector<std::vector<std::string>> range_;
+  std::vector<uint32_t> selectedIndexes_;
+  std::vector<std::string> selectedValues_;
+  std::vector<std::vector<std::string>> range_;
 
-    uint32_t columnCount_ = 0;
-    bool hasCreateColumn_ = false;
+  uint32_t columnCount_ = 0;
+  bool hasCreateColumn_ = false;
 };
 
 } // namespace OHOS::Ace

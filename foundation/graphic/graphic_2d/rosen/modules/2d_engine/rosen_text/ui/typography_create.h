@@ -16,31 +16,33 @@
 #ifndef ROSEN_TEXT_UI_TYPOGRAPHY_CREATE_H_
 #define ROSEN_TEXT_UI_TYPOGRAPHY_CREATE_H_
 
-#include <memory>
-#include <string>
-#include "rosen_text/properties/typography_create_base.h"
-#include "rosen_text/ui/font_collection.h"
-#include "rosen_text/ui/typography.h"
 #include "rosen_text/properties/placeholder_run.h"
 #include "rosen_text/properties/text_style.h"
+#include "rosen_text/properties/typography_create_base.h"
 #include "rosen_text/properties/typography_style.h"
+#include "rosen_text/ui/font_collection.h"
+#include "rosen_text/ui/typography.h"
+#include <memory>
+#include <string>
 
 namespace rosen {
 class DRAWING_API TypographyCreate {
 public:
-    static std::unique_ptr<TypographyCreate> CreateRosenBuilder(
-        const TypographyStyle& style,
-        std::shared_ptr<FontCollection> font_collection);
-    TypographyCreate(const TypographyStyle& style, std::shared_ptr<FontCollection> font_collection);
-    virtual ~TypographyCreate() = default;
-    void PushStyle(const TextStyle& style);
-    void Pop();
-    void AddText(const std::u16string& text);
-    void AddPlaceholder(PlaceholderRun& span);
-    std::unique_ptr<Typography> Build();
+  static std::unique_ptr<TypographyCreate>
+  CreateRosenBuilder(const TypographyStyle &style,
+                     std::shared_ptr<FontCollection> font_collection);
+  TypographyCreate(const TypographyStyle &style,
+                   std::shared_ptr<FontCollection> font_collection);
+  virtual ~TypographyCreate() = default;
+  void PushStyle(const TextStyle &style);
+  void Pop();
+  void AddText(const std::u16string &text);
+  void AddPlaceholder(PlaceholderRun &span);
+  std::unique_ptr<Typography> Build();
+
 private:
-    TypographyCreate& operator=(const TypographyCreate&) = delete;
-    std::shared_ptr<TypographyCreateBase> TypographyCreateBase_;
+  TypographyCreate &operator=(const TypographyCreate &) = delete;
+  std::shared_ptr<TypographyCreateBase> TypographyCreateBase_;
 };
 } // namespace rosen
 #endif // ROSEN_TEXT_UI_TYPOGRAPHY_CREATE_H_

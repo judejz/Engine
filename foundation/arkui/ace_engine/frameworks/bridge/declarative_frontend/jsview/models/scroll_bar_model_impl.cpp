@@ -22,43 +22,46 @@
 
 namespace OHOS::Ace::Framework {
 namespace {
-const std::vector<DisplayMode> DISPLAY_MODE = { DisplayMode::OFF, DisplayMode::AUTO, DisplayMode::ON };
-const std::vector<Axis> AXIS = { Axis::VERTICAL, Axis::HORIZONTAL, Axis::NONE };
+const std::vector<DisplayMode> DISPLAY_MODE = {
+    DisplayMode::OFF, DisplayMode::AUTO, DisplayMode::ON};
+const std::vector<Axis> AXIS = {Axis::VERTICAL, Axis::HORIZONTAL, Axis::NONE};
+} // namespace
+
+RefPtr<ScrollProxy>
+ScrollBarModelImpl::GetScrollBarProxy(const RefPtr<ScrollProxy> &scrollProxy) {
+  auto proxy = AceType::DynamicCast<ScrollBarProxy>(scrollProxy);
+  if (!proxy) {
+    proxy = AceType::MakeRefPtr<ScrollBarProxy>();
+  }
+
+  return proxy;
 }
 
-RefPtr<ScrollProxy> ScrollBarModelImpl::GetScrollBarProxy(const RefPtr<ScrollProxy>& scrollProxy)
-{
-    auto proxy = AceType::DynamicCast<ScrollBarProxy>(scrollProxy);
-    if (!proxy) {
-        proxy = AceType::MakeRefPtr<ScrollBarProxy>();
+void ScrollBarModelImpl::Create(const RefPtr<ScrollProxy> &proxy, bool infoflag,
+                                bool proxyFlag, int directionValue,
+                                int stateValue) {
+  RefPtr<Component> child;
+  auto scrollBarComponent =
+      AceType::MakeRefPtr<OHOS::Ace::ScrollBarComponent>(child);
+
+  if (infoflag) {
+    if (proxyFlag) {
+      auto scrollBarProxy = AceType::DynamicCast<ScrollBarProxy>(proxy);
+      scrollBarComponent->SetScrollBarProxy(scrollBarProxy);
     }
 
-    return proxy;
-}
-
-void ScrollBarModelImpl::Create(const RefPtr<ScrollProxy>& proxy, bool infoflag, bool proxyFlag,
-    int directionValue, int stateValue)
-{
-    RefPtr<Component> child;
-    auto scrollBarComponent = AceType::MakeRefPtr<OHOS::Ace::ScrollBarComponent>(child);
-
-    if (infoflag) {
-        if (proxyFlag) {
-            auto scrollBarProxy = AceType::DynamicCast<ScrollBarProxy>(proxy);
-            scrollBarComponent->SetScrollBarProxy(scrollBarProxy);
-        }
-
-        if (directionValue != -1 && directionValue < static_cast<int>(AXIS.size())) {
-            scrollBarComponent->SetAxis(AXIS[directionValue]);
-        }
-
-        if (stateValue != -1) {
-            scrollBarComponent->SetDisplayMode(DISPLAY_MODE[stateValue]);
-        }
+    if (directionValue != -1 &&
+        directionValue < static_cast<int>(AXIS.size())) {
+      scrollBarComponent->SetAxis(AXIS[directionValue]);
     }
 
-    ViewStackProcessor::GetInstance()->ClaimElementId(scrollBarComponent);
-    ViewStackProcessor::GetInstance()->Push(scrollBarComponent);
-    ViewStackProcessor::GetInstance()->GetDisplayComponent();
+    if (stateValue != -1) {
+      scrollBarComponent->SetDisplayMode(DISPLAY_MODE[stateValue]);
+    }
+  }
+
+  ViewStackProcessor::GetInstance()->ClaimElementId(scrollBarComponent);
+  ViewStackProcessor::GetInstance()->Push(scrollBarComponent);
+  ViewStackProcessor::GetInstance()->GetDisplayComponent();
 }
 } // namespace OHOS::Ace::Framework

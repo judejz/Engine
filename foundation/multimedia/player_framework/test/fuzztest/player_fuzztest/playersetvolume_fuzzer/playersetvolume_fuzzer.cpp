@@ -14,69 +14,63 @@
  */
 
 #include "playersetvolume_fuzzer.h"
-#include <iostream>
-#include "string_ex.h"
-#include "media_errors.h"
 #include "directory_ex.h"
+#include "media_errors.h"
+#include "string_ex.h"
 #include "ui/rs_surface_node.h"
 #include "window_option.h"
+#include <iostream>
 
 using namespace std;
 using namespace OHOS;
 using namespace OHOS::Media;
 
-PlayerSetVolumeFuzzer::PlayerSetVolumeFuzzer()
-{
-}
+PlayerSetVolumeFuzzer::PlayerSetVolumeFuzzer() {}
 
-PlayerSetVolumeFuzzer::~PlayerSetVolumeFuzzer()
-{
-}
+PlayerSetVolumeFuzzer::~PlayerSetVolumeFuzzer() {}
 
 namespace OHOS {
 namespace Media {
-bool PlayerSetVolumeFuzzer::FuzzSetVolume(uint8_t* data, size_t size)
-{
-    player_ = OHOS::Media::PlayerFactory::CreatePlayer();
-    if (player_ == nullptr) {
-        cout << "player_ is null" << endl;
-        return false;
-    }
-    std::shared_ptr<TestPlayerCallback> cb = std::make_shared<TestPlayerCallback>();
-    player_->SetPlayerCallback(cb);
-    const string path = "/data/test/media/H264_AAC.mp4";
-    SetFdSource(path);
-    sptr<Surface> producerSurface = nullptr;
-    producerSurface = GetVideoSurface();
-    player_->SetVideoSurface(producerSurface);
-    player_->PrepareAsync();
+bool PlayerSetVolumeFuzzer::FuzzSetVolume(uint8_t *data, size_t size) {
+  player_ = OHOS::Media::PlayerFactory::CreatePlayer();
+  if (player_ == nullptr) {
+    cout << "player_ is null" << endl;
+    return false;
+  }
+  std::shared_ptr<TestPlayerCallback> cb =
+      std::make_shared<TestPlayerCallback>();
+  player_->SetPlayerCallback(cb);
+  const string path = "/data/test/media/H264_AAC.mp4";
+  SetFdSource(path);
+  sptr<Surface> producerSurface = nullptr;
+  producerSurface = GetVideoSurface();
+  player_->SetVideoSurface(producerSurface);
+  player_->PrepareAsync();
+  sleep(1);
+  player_->Play();
+  if (size >= sizeof(float)) {
+    player_->SetVolume(*reinterpret_cast<float *>(data),
+                       *reinterpret_cast<float *>(data));
     sleep(1);
-    player_->Play();
-    if (size >= sizeof(float)) {
-        player_->SetVolume(*reinterpret_cast<float *>(data), *reinterpret_cast<float *>(data));
-        sleep(1);
-    }
-    player_->Release();
-    return true;
+  }
+  player_->Release();
+  return true;
 }
-}
+} // namespace Media
 
-bool FuzzPlayerSetVolume(uint8_t* data, size_t size)
-{
-    auto player = std::make_unique<PlayerSetVolumeFuzzer>();
-    if (player == nullptr) {
-        cout << "player is null" << endl;
-        return true;
-    }
-    return player->FuzzSetVolume(data, size);
+bool FuzzPlayerSetVolume(uint8_t *data, size_t size) {
+  auto player = std::make_unique<PlayerSetVolumeFuzzer>();
+  if (player == nullptr) {
+    cout << "player is null" << endl;
+    return true;
+  }
+  return player->FuzzSetVolume(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    FuzzPlayerSetVolume(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size) {
+  /* Run your code on data */
+  FuzzPlayerSetVolume(data, size);
+  return 0;
 }
-

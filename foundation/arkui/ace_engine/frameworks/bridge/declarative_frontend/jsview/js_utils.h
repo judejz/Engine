@@ -38,49 +38,55 @@ class WantWrap;
 namespace OHOS::Rosen {
 class VisualEffect;
 class Filter;
-}
+} // namespace OHOS::Rosen
 
 namespace OHOS::Ace::Framework {
 class ScopeRAII {
 public:
-    explicit ScopeRAII(napi_env env) : env_(env)
-    {
-        napi_open_handle_scope(env_, &scope_);
-    }
-    ~ScopeRAII()
-    {
-        napi_close_handle_scope(env_, scope_);
-    };
+  explicit ScopeRAII(napi_env env) : env_(env) {
+    napi_open_handle_scope(env_, &scope_);
+  }
+  ~ScopeRAII() { napi_close_handle_scope(env_, scope_); };
+
 private:
-    napi_env env_;
-    napi_handle_scope scope_;
+  napi_env env_;
+  napi_handle_scope scope_;
 };
 #if !defined(PREVIEW)
-const std::shared_ptr<Rosen::RSNode> CreateRSNodeFromNapiValue(JSRef<JSVal> obj);
+const std::shared_ptr<Rosen::RSNode>
+CreateRSNodeFromNapiValue(JSRef<JSVal> obj);
 RefPtr<OHOS::Ace::WantWrap> CreateWantWrapFromNapiValue(JSRef<JSVal> obj);
 #endif
 
 #ifdef PIXEL_MAP_SUPPORTED
-JSRef<JSVal> ConvertPixmap(const RefPtr<PixelMap>& pixelMap);
-napi_value ConvertPixmapNapi(const RefPtr<PixelMap>& pixelMap);
-bool GetPixelMapListFromAnimatedDrawable(JSRef<JSVal> obj, std::vector<RefPtr<PixelMap>>& pixelMaps,
-    int32_t& duration, int32_t& iterations);
+JSRef<JSVal> ConvertPixmap(const RefPtr<PixelMap> &pixelMap);
+napi_value ConvertPixmapNapi(const RefPtr<PixelMap> &pixelMap);
+bool GetPixelMapListFromAnimatedDrawable(
+    JSRef<JSVal> obj, std::vector<RefPtr<PixelMap>> &pixelMaps,
+    int32_t &duration, int32_t &iterations);
 #endif
 
-const Rosen::VisualEffect* CreateRSEffectFromNapiValue(JSRef<JSVal> obj);
-const Rosen::Filter* CreateRSFilterFromNapiValue(JSRef<JSVal> obj);
-std::optional<NG::BorderRadiusProperty> HandleDifferentRadius(JsiRef<JSVal> args);
-std::optional<NG::BorderRadiusProperty> ParseBorderRadiusAttr(JsiRef<JSVal> args);
+const Rosen::VisualEffect *CreateRSEffectFromNapiValue(JSRef<JSVal> obj);
+const Rosen::Filter *CreateRSFilterFromNapiValue(JSRef<JSVal> obj);
+std::optional<NG::BorderRadiusProperty>
+HandleDifferentRadius(JsiRef<JSVal> args);
+std::optional<NG::BorderRadiusProperty>
+ParseBorderRadiusAttr(JsiRef<JSVal> args);
 bool IsDisableEventVersion();
-void ParseTextShadowFromShadowObject(const JSRef<JSVal>& shadowObject, std::vector<Shadow>& shadows);
-bool IsDrawable(const JSRef<JSVal>& jsValue);
+void ParseTextShadowFromShadowObject(const JSRef<JSVal> &shadowObject,
+                                     std::vector<Shadow> &shadows);
+bool IsDrawable(const JSRef<JSVal> &jsValue);
 RefPtr<PixelMap> GetDrawablePixmap(JSRef<JSVal> obj);
-RefPtr<PixelMap> CreatePixelMapFromNapiValue(const JSRef<JSVal>& obj, NativeEngine* localNativeEngine = nullptr);
+RefPtr<PixelMap>
+CreatePixelMapFromNapiValue(const JSRef<JSVal> &obj,
+                            NativeEngine *localNativeEngine = nullptr);
 RefPtr<DrawingColorFilter> CreateDrawingColorFilter(JSRef<JSVal> obj);
 RefPtr<DrawingLattice> CreateDrawingLattice(JSRef<JSVal> obj);
-bool CheckRegexValid(const std::string& pattern);
-void ParseBackgroundOptions(const JSRef<JSVal>& obj, NG::NavigationBackgroundOptions& options);
-void ParseBarOptions(const JSRef<JSVal>& obj, NG::NavigationBarOptions& options);
+bool CheckRegexValid(const std::string &pattern);
+void ParseBackgroundOptions(const JSRef<JSVal> &obj,
+                            NG::NavigationBackgroundOptions &options);
+void ParseBarOptions(const JSRef<JSVal> &obj,
+                     NG::NavigationBarOptions &options);
 napi_env GetCurrentEnv();
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_UTILS_H

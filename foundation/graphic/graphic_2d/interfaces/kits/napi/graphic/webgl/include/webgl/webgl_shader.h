@@ -23,62 +23,44 @@ namespace OHOS {
 namespace Rosen {
 class WebGLShader final : public NExporter, public WebGLObject {
 public:
-    inline static const std::string className = "WebGLShader";
-    inline static const int objectType = WEBGL_OBJECT_SHADER;
-    inline static const int DEFAULT_SHADER_ID = 0;
+  inline static const std::string className = "WebGLShader";
+  inline static const int objectType = WEBGL_OBJECT_SHADER;
+  inline static const int DEFAULT_SHADER_ID = 0;
 
-    bool Export(napi_env env, napi_value exports) override;
-    std::string GetClassName() override;
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static NVal CreateObjectInstance(napi_env env, WebGLShader** instance)
-    {
-        return WebGLObject::CreateObjectInstance<WebGLShader>(env, instance);
-    }
+  bool Export(napi_env env, napi_value exports) override;
+  std::string GetClassName() override;
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static NVal CreateObjectInstance(napi_env env, WebGLShader **instance) {
+    return WebGLObject::CreateObjectInstance<WebGLShader>(env, instance);
+  }
 
-    void SetShaderId(uint32_t shaderId)
-    {
-        shaderId_ = shaderId;
-    }
+  void SetShaderId(uint32_t shaderId) { shaderId_ = shaderId; }
 
-    uint32_t GetShaderId() const
-    {
-        return shaderId_;
-    }
+  uint32_t GetShaderId() const { return shaderId_; }
 
-    void SetShaderRes(const std::string& res)
-    {
-        res_ = std::move(res);
-    }
+  void SetShaderRes(const std::string &res) { res_ = std::move(res); }
 
-    const std::string& GetShaderRes() const
-    {
-        return res_;
-    }
+  const std::string &GetShaderRes() const { return res_; }
 
-    explicit WebGLShader() : shaderId_(0), type_(0) {};
+  explicit WebGLShader() : shaderId_(0), type_(0){};
 
-    WebGLShader(napi_env env, napi_value exports) : NExporter(env, exports), shaderId_(0), type_(0) {};
+  WebGLShader(napi_env env, napi_value exports)
+      : NExporter(env, exports), shaderId_(0), type_(0){};
 
-    ~WebGLShader() {};
+  ~WebGLShader(){};
 
-    static WebGLShader* GetObjectInstance(napi_env env, napi_value obj)
-    {
-        return WebGLObject::GetObjectInstance<WebGLShader>(env, obj);
-    }
+  static WebGLShader *GetObjectInstance(napi_env env, napi_value obj) {
+    return WebGLObject::GetObjectInstance<WebGLShader>(env, obj);
+  }
 
-    void SetShaderType(GLenum type)
-    {
-        type_ = type;
-    }
+  void SetShaderType(GLenum type) { type_ = type; }
 
-    GLenum GetShaderType() const
-    {
-        return type_;
-    }
+  GLenum GetShaderType() const { return type_; }
+
 private:
-    std::string res_ = {};
-    uint32_t shaderId_ { 0 };
-    GLenum type_ { 0 };
+  std::string res_ = {};
+  uint32_t shaderId_{0};
+  GLenum type_{0};
 };
 } // namespace Rosen
 } // namespace OHOS

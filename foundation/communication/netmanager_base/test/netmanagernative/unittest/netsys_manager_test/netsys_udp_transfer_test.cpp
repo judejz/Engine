@@ -27,10 +27,10 @@ constexpr const uint32_t MAX_REQUESTDATA_LEN = 512;
 
 class PollUdpDataTransferTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void PollUdpDataTransferTest::SetUpTestCase() {}
@@ -41,68 +41,66 @@ void PollUdpDataTransferTest::SetUp() {}
 
 void PollUdpDataTransferTest::TearDown() {}
 
-HWTEST_F(PollUdpDataTransferTest, PollUdpSendData001, TestSize.Level1)
-{
-    int32_t sock = 34343;
-    char data[] = "testdnsproxydata";
-    size_t size = 17;
-    AlignedSockAddr addr = {};
-    addr.sin.sin_family = AF_INET;
-    addr.sin.sin_port = htons(1212);
-    socklen_t addrLen = sizeof(sockaddr_in);
-    int32_t ret = PollUdpDataTransfer::PollUdpSendData(sock, data, size, addr, addrLen);
-    EXPECT_EQ(ret, -1);
+HWTEST_F(PollUdpDataTransferTest, PollUdpSendData001, TestSize.Level1) {
+  int32_t sock = 34343;
+  char data[] = "testdnsproxydata";
+  size_t size = 17;
+  AlignedSockAddr addr = {};
+  addr.sin.sin_family = AF_INET;
+  addr.sin.sin_port = htons(1212);
+  socklen_t addrLen = sizeof(sockaddr_in);
+  int32_t ret =
+      PollUdpDataTransfer::PollUdpSendData(sock, data, size, addr, addrLen);
+  EXPECT_EQ(ret, -1);
 }
 
-HWTEST_F(PollUdpDataTransferTest, PollUdpSendData002, TestSize.Level1)
-{
-    int32_t sock = 34343;
-    char data[] = "testdnsproxydata";
-    size_t size = 17;
-    AlignedSockAddr addr = {};
-    addr.sin6.sin6_family = AF_INET6;
-    addr.sin6.sin6_port = htons(1212);
-    socklen_t addrLen = sizeof(sockaddr_in6);
-    int32_t ret = PollUdpDataTransfer::PollUdpSendData(sock, data, size, addr, addrLen);
-    EXPECT_EQ(ret, -1);
+HWTEST_F(PollUdpDataTransferTest, PollUdpSendData002, TestSize.Level1) {
+  int32_t sock = 34343;
+  char data[] = "testdnsproxydata";
+  size_t size = 17;
+  AlignedSockAddr addr = {};
+  addr.sin6.sin6_family = AF_INET6;
+  addr.sin6.sin6_port = htons(1212);
+  socklen_t addrLen = sizeof(sockaddr_in6);
+  int32_t ret =
+      PollUdpDataTransfer::PollUdpSendData(sock, data, size, addr, addrLen);
+  EXPECT_EQ(ret, -1);
 }
 
-HWTEST_F(PollUdpDataTransferTest, PollUdpRecvData001, TestSize.Level1)
-{
-    int32_t sock = 34343;
-    char requesData[MAX_REQUESTDATA_LEN] = {0};
-    AlignedSockAddr addr = {};
-    addr.sin.sin_family = AF_INET;
-    addr.sin.sin_port = htons(1212);
-    socklen_t addrLen = sizeof(sockaddr_in);
-    int32_t ret = PollUdpDataTransfer::PollUdpRecvData(sock, requesData, MAX_REQUESTDATA_LEN, addr, addrLen);
-    EXPECT_EQ(ret, -1);
+HWTEST_F(PollUdpDataTransferTest, PollUdpRecvData001, TestSize.Level1) {
+  int32_t sock = 34343;
+  char requesData[MAX_REQUESTDATA_LEN] = {0};
+  AlignedSockAddr addr = {};
+  addr.sin.sin_family = AF_INET;
+  addr.sin.sin_port = htons(1212);
+  socklen_t addrLen = sizeof(sockaddr_in);
+  int32_t ret = PollUdpDataTransfer::PollUdpRecvData(
+      sock, requesData, MAX_REQUESTDATA_LEN, addr, addrLen);
+  EXPECT_EQ(ret, -1);
 }
 
-HWTEST_F(PollUdpDataTransferTest, PollUdpRecvData002, TestSize.Level1)
-{
-    int32_t sock = 34343;
-    char requesData[MAX_REQUESTDATA_LEN] = {0};
-    AlignedSockAddr addr = {};
-    addr.sin6.sin6_family = AF_INET6;
-    addr.sin6.sin6_port = htons(1212);
-    socklen_t addrLen = sizeof(sockaddr_in6);
-    int32_t ret = PollUdpDataTransfer::PollUdpRecvData(sock, requesData, MAX_REQUESTDATA_LEN, addr, addrLen);
-    EXPECT_EQ(ret, -1);
+HWTEST_F(PollUdpDataTransferTest, PollUdpRecvData002, TestSize.Level1) {
+  int32_t sock = 34343;
+  char requesData[MAX_REQUESTDATA_LEN] = {0};
+  AlignedSockAddr addr = {};
+  addr.sin6.sin6_family = AF_INET6;
+  addr.sin6.sin6_port = htons(1212);
+  socklen_t addrLen = sizeof(sockaddr_in6);
+  int32_t ret = PollUdpDataTransfer::PollUdpRecvData(
+      sock, requesData, MAX_REQUESTDATA_LEN, addr, addrLen);
+  EXPECT_EQ(ret, -1);
 }
 
-HWTEST_F(PollUdpDataTransferTest, MakeUdpNonBlock001, TestSize.Level1)
-{
-    int32_t sock = -1;
-    bool ret = PollUdpDataTransfer::MakeUdpNonBlock(sock);
-    EXPECT_EQ(ret, false);
+HWTEST_F(PollUdpDataTransferTest, MakeUdpNonBlock001, TestSize.Level1) {
+  int32_t sock = -1;
+  bool ret = PollUdpDataTransfer::MakeUdpNonBlock(sock);
+  EXPECT_EQ(ret, false);
 }
 
-HWTEST_F(PollUdpDataTransferTest, MakeUdpNonBlock002, TestSize.Level1)
-{
-    int32_t sock = 34343;
-    bool ret = PollUdpDataTransfer::MakeUdpNonBlock(sock);
-    EXPECT_EQ(ret, false);
+HWTEST_F(PollUdpDataTransferTest, MakeUdpNonBlock002, TestSize.Level1) {
+  int32_t sock = 34343;
+  bool ret = PollUdpDataTransfer::MakeUdpNonBlock(sock);
+  EXPECT_EQ(ret, false);
 }
 } // namespace PollUdpDataTransfer
 } // namespace nmd

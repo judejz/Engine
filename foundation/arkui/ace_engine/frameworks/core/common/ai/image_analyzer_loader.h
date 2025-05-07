@@ -18,31 +18,34 @@
 
 #define NAPI_VERSION 8
 
-#include <memory>
 #include "interfaces/inner_api/ace/ai/image_analyzer_interface.h"
+#include <memory>
 
 namespace OHOS::Ace {
-using ImageAnalyzerInstance = std::unique_ptr<ImageAnalyzerInterface, std::function<void (ImageAnalyzerInterface*)>>;
+using ImageAnalyzerInstance =
+    std::unique_ptr<ImageAnalyzerInterface,
+                    std::function<void(ImageAnalyzerInterface *)>>;
 
-class ImageAnalyzerLoader : public std::enable_shared_from_this<ImageAnalyzerLoader> {
+class ImageAnalyzerLoader
+    : public std::enable_shared_from_this<ImageAnalyzerLoader> {
 public:
-    static std::shared_ptr<ImageAnalyzerLoader> Load();
-    ~ImageAnalyzerLoader();
-    ImageAnalyzerLoader() = default;
+  static std::shared_ptr<ImageAnalyzerLoader> Load();
+  ~ImageAnalyzerLoader();
+  ImageAnalyzerLoader() = default;
 
-    ImageAnalyzerLoader(const ImageAnalyzerLoader&) = delete;
-    ImageAnalyzerLoader(ImageAnalyzerLoader&&) = delete;
-    ImageAnalyzerLoader& operator=(const ImageAnalyzerLoader&) = delete;
-    ImageAnalyzerLoader& operator=(ImageAnalyzerLoader&&) = delete;
-    ImageAnalyzerInstance CreateImageAnalyzer();
+  ImageAnalyzerLoader(const ImageAnalyzerLoader &) = delete;
+  ImageAnalyzerLoader(ImageAnalyzerLoader &&) = delete;
+  ImageAnalyzerLoader &operator=(const ImageAnalyzerLoader &) = delete;
+  ImageAnalyzerLoader &operator=(ImageAnalyzerLoader &&) = delete;
+  ImageAnalyzerInstance CreateImageAnalyzer();
 
 private:
-    bool Init();
-    void Close();
-    
-    void *libraryHandle_ = nullptr;
-    ImageAnalyzerInterface* (*createImageAnalyzerInstance_)(napi_env) = nullptr;
-    void (*destroyImageAnalyzerInstance_)(ImageAnalyzerInterface*) = nullptr;
+  bool Init();
+  void Close();
+
+  void *libraryHandle_ = nullptr;
+  ImageAnalyzerInterface *(*createImageAnalyzerInstance_)(napi_env) = nullptr;
+  void (*destroyImageAnalyzerInstance_)(ImageAnalyzerInterface *) = nullptr;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_IMAGE_ANALYZER_LOADER_H

@@ -15,8 +15,8 @@
 
 #include "gtest/gtest.h"
 
-#include "src/drawing/engine_adapter/skia_adapter/rs_skia_memory_tracer.h"
 #include "foundation/graphic/graphic_2d/rosen/modules/render_service_base/include/memory/rs_dfx_string.h"
+#include "src/drawing/engine_adapter/skia_adapter/rs_skia_memory_tracer.h"
 #include "third_party/skia/include/gpu/GrDirectContext.h"
 
 using namespace testing;
@@ -24,13 +24,12 @@ using namespace testing::ext;
 
 namespace OHOS::Rosen {
 
-
 class RSSkiaMemoryTracerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSSkiaMemoryTracerTest::SetUpTestCase() {}
@@ -44,12 +43,12 @@ void RSSkiaMemoryTracerTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSSkiaMemoryTracerTest, dumpNumericValueTest, testing::ext::TestSize.Level1)
-{
-    bool itemizeType = true;
-    SkiaMemoryTracer skiaMemoryTracer("category", itemizeType);
-    uint64_t value = 1;
-    skiaMemoryTracer.dumpNumericValue("dumpName", "valueName", "units", value);
+HWTEST_F(RSSkiaMemoryTracerTest, dumpNumericValueTest,
+         testing::ext::TestSize.Level1) {
+  bool itemizeType = true;
+  SkiaMemoryTracer skiaMemoryTracer("category", itemizeType);
+  uint64_t value = 1;
+  skiaMemoryTracer.dumpNumericValue("dumpName", "valueName", "units", value);
 }
 
 /*
@@ -58,11 +57,10 @@ HWTEST_F(RSSkiaMemoryTracerTest, dumpNumericValueTest, testing::ext::TestSize.Le
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSSkiaMemoryTracerTest, LogOutputTest, testing::ext::TestSize.Level1)
-{
-    bool itemizeType = false;
-    SkiaMemoryTracer skiaMemoryTracer("category", itemizeType);
-    DfxString log;
-    skiaMemoryTracer.LogOutput(log);
+HWTEST_F(RSSkiaMemoryTracerTest, LogOutputTest, testing::ext::TestSize.Level1) {
+  bool itemizeType = false;
+  SkiaMemoryTracer skiaMemoryTracer("category", itemizeType);
+  DfxString log;
+  skiaMemoryTracer.LogOutput(log);
 }
 } // namespace OHOS::Rosen

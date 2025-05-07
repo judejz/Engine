@@ -24,120 +24,106 @@
 
 namespace OHOS::Ace::NG {
 struct DividerInfo {
-    float constrainStrokeWidth = 0.0f;
-    float crossSize = 0.0f;
-    float startMargin = 0.0f;
-    float endMargin = 0.0f;
-    float space = 0.0f;
-    float mainPadding = 0.0f;
-    float crossPadding = 0.0f;
-    bool isVertical = true;
-    int32_t lanes = 1;
-    int32_t totalItemCount = 0;
-    Color color = Color::TRANSPARENT;
-    float laneGutter = 0.0f;
-    float mainSize = 0.0f;
+  float constrainStrokeWidth = 0.0f;
+  float crossSize = 0.0f;
+  float startMargin = 0.0f;
+  float endMargin = 0.0f;
+  float space = 0.0f;
+  float mainPadding = 0.0f;
+  float crossPadding = 0.0f;
+  bool isVertical = true;
+  int32_t lanes = 1;
+  int32_t totalItemCount = 0;
+  Color color = Color::TRANSPARENT;
+  float laneGutter = 0.0f;
+  float mainSize = 0.0f;
 };
 
 class ACE_EXPORT ListPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(ListPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(ListPaintMethod, NodePaintMethod)
 public:
-    using PositionMap = ListLayoutAlgorithm::PositionMap;
-    ListPaintMethod(
-        const V2::ItemDivider& divider, bool vertical, int32_t lanes, float space)
-        : divider_(divider), vertical_(vertical), lanes_(lanes), space_(space)
-    {}
-    ~ListPaintMethod() override = default;
+  using PositionMap = ListLayoutAlgorithm::PositionMap;
+  ListPaintMethod(const V2::ItemDivider &divider, bool vertical, int32_t lanes,
+                  float space)
+      : divider_(divider), vertical_(vertical), lanes_(lanes), space_(space) {}
+  ~ListPaintMethod() override = default;
 
-    CanvasDrawFunction GetForegroundDrawFunction(PaintWrapper* paintWrapper) override;
+  CanvasDrawFunction
+  GetForegroundDrawFunction(PaintWrapper *paintWrapper) override;
 
-    RefPtr<Modifier> GetContentModifier(PaintWrapper* paintWrapper) override
-    {
-        return listContentModifier_;
-    }
+  RefPtr<Modifier> GetContentModifier(PaintWrapper *paintWrapper) override {
+    return listContentModifier_;
+  }
 
-    void UpdateContentModifier(PaintWrapper* paintWrapper) override;
+  void UpdateContentModifier(PaintWrapper *paintWrapper) override;
 
-    void UpdateDividerList(const DividerInfo& dividerInfo);
+  void UpdateDividerList(const DividerInfo &dividerInfo);
 
-    ListDivider HandleDividerList(int32_t index, bool lastIsGroup, int32_t laneIdx, const DividerInfo& dividerInfo);
-    ListDivider HandleLastLineIndex(int32_t index, int32_t laneIdx, const DividerInfo& dividerInfo);
+  ListDivider HandleDividerList(int32_t index, bool lastIsGroup,
+                                int32_t laneIdx,
+                                const DividerInfo &dividerInfo);
+  ListDivider HandleLastLineIndex(int32_t index, int32_t laneIdx,
+                                  const DividerInfo &dividerInfo);
 
-    void PaintEdgeEffect(PaintWrapper* paintWrapper, RSCanvas& canvas);
+  void PaintEdgeEffect(PaintWrapper *paintWrapper, RSCanvas &canvas);
 
-    void SetScrollBar(WeakPtr<ScrollBar>&& scrollBar)
-    {
-        scrollBar_ = scrollBar;
-    }
+  void SetScrollBar(WeakPtr<ScrollBar> &&scrollBar) { scrollBar_ = scrollBar; }
 
-    void SetEdgeEffect(WeakPtr<ScrollEdgeEffect>&& edgeEffect)
-    {
-        edgeEffect_ = edgeEffect;
-    }
+  void SetEdgeEffect(WeakPtr<ScrollEdgeEffect> &&edgeEffect) {
+    edgeEffect_ = edgeEffect;
+  }
 
-    void SetTotalItemCount(int32_t totalItemCount)
-    {
-        totalItemCount_ = totalItemCount;
-    }
+  void SetTotalItemCount(int32_t totalItemCount) {
+    totalItemCount_ = totalItemCount;
+  }
 
-    void SetDirection(bool isReverse)
-    {
-        isReverse_ = isReverse;
-    }
+  void SetDirection(bool isReverse) { isReverse_ = isReverse; }
 
-    void SetContentModifier(const RefPtr<ListContentModifier>& modify)
-    {
-        listContentModifier_ = modify;
-    }
+  void SetContentModifier(const RefPtr<ListContentModifier> &modify) {
+    listContentModifier_ = modify;
+  }
 
-    void SetItemsPosition(const PositionMap& positionMap, const std::set<int32_t>& pressedItem)
-    {
-        itemPosition_ = positionMap;
-        if (!pressedItem.empty()) {
-            for (auto& child : itemPosition_) {
-                if (pressedItem.find(child.second.id) != pressedItem.end()) {
-                    child.second.isPressed = true;
-                }
-            }
+  void SetItemsPosition(const PositionMap &positionMap,
+                        const std::set<int32_t> &pressedItem) {
+    itemPosition_ = positionMap;
+    if (!pressedItem.empty()) {
+      for (auto &child : itemPosition_) {
+        if (pressedItem.find(child.second.id) != pressedItem.end()) {
+          child.second.isPressed = true;
         }
+      }
     }
+  }
 
-    void SetLaneGutter(float laneGutter)
-    {
-        laneGutter_ = laneGutter;
-    }
+  void SetLaneGutter(float laneGutter) { laneGutter_ = laneGutter; }
 
-    float GetLaneGutter()
-    {
-        return laneGutter_;
-    }
+  float GetLaneGutter() { return laneGutter_; }
 
-    void SetScrollBarOverlayModifier(WeakPtr<ScrollBarOverlayModifier>&& scrollBarOverlayModifier)
-    {
-        scrollBarOverlayModifier_ = scrollBarOverlayModifier;
-    }
+  void SetScrollBarOverlayModifier(
+      WeakPtr<ScrollBarOverlayModifier> &&scrollBarOverlayModifier) {
+    scrollBarOverlayModifier_ = scrollBarOverlayModifier;
+  }
 
-    RefPtr<Modifier> GetOverlayModifier(PaintWrapper* paintWrapper) override
-    {
-        return scrollBarOverlayModifier_.Upgrade();
-    }
+  RefPtr<Modifier> GetOverlayModifier(PaintWrapper *paintWrapper) override {
+    return scrollBarOverlayModifier_.Upgrade();
+  }
 
-    void UpdateOverlayModifier(PaintWrapper* paintWrapper) override;
+  void UpdateOverlayModifier(PaintWrapper *paintWrapper) override;
 
 private:
-    V2::ItemDivider divider_;
-    bool vertical_ = false;
-    int32_t lanes_ = 1;
-    int32_t totalItemCount_ = 0;
-    float space_;
-    float laneGutter_ = 0.0f;
-    PositionMap itemPosition_;
-    RefPtr<ListContentModifier> listContentModifier_;
+  V2::ItemDivider divider_;
+  bool vertical_ = false;
+  int32_t lanes_ = 1;
+  int32_t totalItemCount_ = 0;
+  float space_;
+  float laneGutter_ = 0.0f;
+  PositionMap itemPosition_;
+  RefPtr<ListContentModifier> listContentModifier_;
 
-    WeakPtr<ScrollBar> scrollBar_;
-    WeakPtr<ScrollEdgeEffect> edgeEffect_;
-    WeakPtr<ScrollBarOverlayModifier> scrollBarOverlayModifier_;
-    bool isReverse_ = false;
+  WeakPtr<ScrollBar> scrollBar_;
+  WeakPtr<ScrollEdgeEffect> edgeEffect_;
+  WeakPtr<ScrollBarOverlayModifier> scrollBarOverlayModifier_;
+  bool isReverse_ = false;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_LIST_LIST_PAINT_METHOD_H

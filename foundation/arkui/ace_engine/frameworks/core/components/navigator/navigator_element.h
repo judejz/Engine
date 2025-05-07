@@ -22,12 +22,13 @@
 namespace OHOS::Ace {
 
 class NavigatorElement : public SoleChildElement, public FocusNode {
-    DECLARE_ACE_TYPE(NavigatorElement, SoleChildElement, FocusNode);
+  DECLARE_ACE_TYPE(NavigatorElement, SoleChildElement, FocusNode);
 
 public:
-    void PerformBuild() override;
-    void OnClick() override;
-    void SetTargetContainer(const WeakPtr<StageElement>& targetContainer, bool useSubStage = false);
+  void PerformBuild() override;
+  void OnClick() override;
+  void SetTargetContainer(const WeakPtr<StageElement> &targetContainer,
+                          bool useSubStage = false);
 };
 
 } // namespace OHOS::Ace

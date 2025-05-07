@@ -24,25 +24,28 @@
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT NGNativeTextAreaController : public OHOS::FFI::FFIData {
-    DECL_TYPE(NGNativeTextAreaController, OHOS::FFI::FFIData)
+  DECL_TYPE(NGNativeTextAreaController, OHOS::FFI::FFIData)
 public:
-    NGNativeTextAreaController();
+  NGNativeTextAreaController();
 
-    void CaretPosition(int32_t caretPosition);
-    void SetController(const RefPtr<TextFieldControllerBase>& controller)
-    {
-        controller_ = controller;
-    }
+  void CaretPosition(int32_t caretPosition);
+  void SetController(const RefPtr<TextFieldControllerBase> &controller) {
+    controller_ = controller;
+  }
 
 private:
-    RefPtr<TextFieldControllerBase> controller_;
+  RefPtr<TextFieldControllerBase> controller_;
 };
 } // namespace OHOS::Ace::Framework
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkTextAreaCreate(const char* placeholder, const char* text, int64_t controllerID);
+CJ_EXPORT void FfiOHOSAceFrameworkTextAreaCreate(const char *placeholder,
+                                                 const char *text,
+                                                 int64_t controllerID);
 CJ_EXPORT int64_t FfiOHOSAceFrameworkTextAreaControllerCtor();
-CJ_EXPORT void FfiOHOSAceFrameworkTextAreaControllerCaretPosition(int64_t selfID, int32_t value);
+CJ_EXPORT void
+FfiOHOSAceFrameworkTextAreaControllerCaretPosition(int64_t selfID,
+                                                   int32_t value);
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_TEXTAREA_FFI_H

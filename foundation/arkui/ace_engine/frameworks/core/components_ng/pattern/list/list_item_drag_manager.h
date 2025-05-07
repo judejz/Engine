@@ -22,67 +22,67 @@
 
 namespace OHOS::Ace::NG {
 class ListItemDragManager : public AceType {
-    DECLARE_ACE_TYPE(ListItemDragManager, AceType)
+  DECLARE_ACE_TYPE(ListItemDragManager, AceType)
 
 public:
-    struct ScaleResult {
-        bool needMove;
-        float scale;
-    };
-    ListItemDragManager(RefPtr<FrameNode> host, RefPtr<ForEachBaseNode> forEach)
-    {
-        frameNode_ = host;
-        forEachNode_ = forEach;
-        listNode_ = GetListFrameNode();
-    }
-    ~ListItemDragManager() override = default;
+  struct ScaleResult {
+    bool needMove;
+    float scale;
+  };
+  ListItemDragManager(RefPtr<FrameNode> host, RefPtr<ForEachBaseNode> forEach) {
+    frameNode_ = host;
+    forEachNode_ = forEach;
+    listNode_ = GetListFrameNode();
+  }
+  ~ListItemDragManager() override = default;
 
-    RefPtr<FrameNode> GetHost() const
-    {
-        return frameNode_.Upgrade();
-    }
+  RefPtr<FrameNode> GetHost() const { return frameNode_.Upgrade(); }
 
-    void InitDragDropEvent();
-    void DeInitDragDropEvent();
+  void InitDragDropEvent();
+  void DeInitDragDropEvent();
+
 private:
-    void HandleOnItemLongPress(const GestureEvent& info);
-    void HandleOnItemDragStart(const GestureEvent& info);
-    void HandleOnItemDragUpdate(const GestureEvent& info);
-    void HandleOnItemDragEnd(const GestureEvent& info);
-    void HandleOnItemDragCancel();
-    void HandleDragEndAnimation();
-    void HandleScrollCallback();
-    void HandleSwapAnimation(int32_t from, int32_t to);
-    void SetNearbyNodeScale(RefPtr<FrameNode> node, float scale);
-    ScaleResult ScaleAxisNearItem(int32_t index, const RectF& rect, const OffsetF& delta, Axis axis);
-    void ScaleDiagonalItem(int32_t index, const RectF& rect, const OffsetF& delta);
-    void HandleAutoScroll(int32_t index, const PointF& point, const RectF& frameRect);
-    void SetPosition(const OffsetF& offset);
-    void ResetPrevScaleNode();
-    int32_t ScaleNearItem(int32_t index, const RectF& rect, const OffsetF& delta);
-    int32_t GetIndex() const;
-    int32_t GetLanes() const;
-    bool IsInHotZone(int32_t index, const RectF& frameRect) const;
-    RefPtr<FrameNode> GetListFrameNode() const;
+  void HandleOnItemLongPress(const GestureEvent &info);
+  void HandleOnItemDragStart(const GestureEvent &info);
+  void HandleOnItemDragUpdate(const GestureEvent &info);
+  void HandleOnItemDragEnd(const GestureEvent &info);
+  void HandleOnItemDragCancel();
+  void HandleDragEndAnimation();
+  void HandleScrollCallback();
+  void HandleSwapAnimation(int32_t from, int32_t to);
+  void SetNearbyNodeScale(RefPtr<FrameNode> node, float scale);
+  ScaleResult ScaleAxisNearItem(int32_t index, const RectF &rect,
+                                const OffsetF &delta, Axis axis);
+  void ScaleDiagonalItem(int32_t index, const RectF &rect,
+                         const OffsetF &delta);
+  void HandleAutoScroll(int32_t index, const PointF &point,
+                        const RectF &frameRect);
+  void SetPosition(const OffsetF &offset);
+  void ResetPrevScaleNode();
+  int32_t ScaleNearItem(int32_t index, const RectF &rect, const OffsetF &delta);
+  int32_t GetIndex() const;
+  int32_t GetLanes() const;
+  bool IsInHotZone(int32_t index, const RectF &frameRect) const;
+  RefPtr<FrameNode> GetListFrameNode() const;
 
-    OffsetF dragOffset_;
-    WeakPtr<FrameNode> frameNode_;
-    WeakPtr<ForEachBaseNode> forEachNode_;
-    WeakPtr<FrameNode> listNode_;
+  OffsetF dragOffset_;
+  WeakPtr<FrameNode> frameNode_;
+  WeakPtr<ForEachBaseNode> forEachNode_;
+  WeakPtr<FrameNode> listNode_;
 
-    std::map<WeakPtr<RenderContext>, VectorF> scaleNode_;
-    std::map<WeakPtr<RenderContext>, VectorF> prevScaleNode_;
-    Axis axis_ = Axis::VERTICAL;
-    int32_t totalCount_ = -1;
-    int32_t lanes_ = 1;
-    bool scrolling_ = false;
-    OffsetF realOffset_;
+  std::map<WeakPtr<RenderContext>, VectorF> scaleNode_;
+  std::map<WeakPtr<RenderContext>, VectorF> prevScaleNode_;
+  Axis axis_ = Axis::VERTICAL;
+  int32_t totalCount_ = -1;
+  int32_t lanes_ = 1;
+  bool scrolling_ = false;
+  OffsetF realOffset_;
 
-    int32_t fromIndex_ = -1;
+  int32_t fromIndex_ = -1;
 
-    VectorF prevScale_{ 1.f, 1.f };
-    Shadow prevShadow_;
-    int32_t prevZIndex_ = 0;
+  VectorF prevScale_{1.f, 1.f};
+  Shadow prevShadow_;
+  int32_t prevZIndex_ = 0;
 };
 } // namespace OHOS::Ace::NG
 

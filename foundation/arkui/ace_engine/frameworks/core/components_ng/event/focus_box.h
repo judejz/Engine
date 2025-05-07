@@ -25,23 +25,23 @@
 namespace OHOS::Ace::NG {
 
 struct FocusBoxStyle {
-    std::optional<Color> strokeColor;
-    std::optional<CalcDimension> strokeWidth;
-    std::optional<CalcDimension> margin;
+  std::optional<Color> strokeColor;
+  std::optional<CalcDimension> strokeWidth;
+  std::optional<CalcDimension> margin;
 };
 
 class ACE_EXPORT FocusBox : public virtual AceType {
-    DECLARE_ACE_TYPE(FocusBox, AceType)
+  DECLARE_ACE_TYPE(FocusBox, AceType)
 
 public:
-    friend class FocusHub;
+  friend class FocusHub;
 
-    void SetStyle(const FocusBoxStyle& style);
-    bool HasCustomStyle() const;
-    static std::unique_ptr<JsonValue> ToJsonValue(const FocusBox& box);
+  void SetStyle(const FocusBoxStyle &style);
+  bool HasCustomStyle() const;
+  static std::unique_ptr<JsonValue> ToJsonValue(const FocusBox &box);
 
 private:
-    std::optional<FocusBoxStyle> paintStyle_;
+  std::optional<FocusBoxStyle> paintStyle_;
 };
 } // namespace OHOS::Ace::NG
 

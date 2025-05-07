@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include "memory_handler.h"
+#include <gtest/gtest.h>
 
 using namespace testing;
 using namespace testing::ext;
@@ -23,10 +23,10 @@ namespace OHOS {
 namespace Rosen {
 class MemoryHandlerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void MemoryHandlerTest::SetUpTestCase() {}
@@ -39,13 +39,12 @@ void MemoryHandlerTest::TearDown() {}
  * @tc.desc: Verify the ClearRedundantResourcesTest001 of MemoryHandlerTest
  * @tc.type: FUNC
  */
-HWTEST_F(MemoryHandlerTest, ClearRedundantResourcesTest001, TestSize.Level1)
-{
-    MemoryHandler::ClearRedundantResources(nullptr);
-    auto gpuContext = new Drawing::GPUContext();
-    MemoryHandler::ClearRedundantResources(gpuContext);
-    delete gpuContext;
-    gpuContext = nullptr;
+HWTEST_F(MemoryHandlerTest, ClearRedundantResourcesTest001, TestSize.Level1) {
+  MemoryHandler::ClearRedundantResources(nullptr);
+  auto gpuContext = new Drawing::GPUContext();
+  MemoryHandler::ClearRedundantResources(gpuContext);
+  delete gpuContext;
+  gpuContext = nullptr;
 }
 
 /**
@@ -53,9 +52,8 @@ HWTEST_F(MemoryHandlerTest, ClearRedundantResourcesTest001, TestSize.Level1)
  * @tc.desc: Verify the QuerryShaderTest001 of MemoryHandlerTest
  * @tc.type: FUNC
  */
-HWTEST_F(MemoryHandlerTest, QuerryShaderTest001, TestSize.Level1)
-{
-    MemoryHandler::QuerryShader();
+HWTEST_F(MemoryHandlerTest, QuerryShaderTest001, TestSize.Level1) {
+  MemoryHandler::QuerryShader();
 }
 
 /**
@@ -63,10 +61,9 @@ HWTEST_F(MemoryHandlerTest, QuerryShaderTest001, TestSize.Level1)
  * @tc.desc: Verify the QuerryShaderTest002 of MemoryHandlerTest
  * @tc.type: FUNC
  */
-HWTEST_F(MemoryHandlerTest, QuerryShaderTest002, TestSize.Level1)
-{
-    ShaderCache::Instance().InitShaderCache();
-    MemoryHandler::QuerryShader();
+HWTEST_F(MemoryHandlerTest, QuerryShaderTest002, TestSize.Level1) {
+  ShaderCache::Instance().InitShaderCache();
+  MemoryHandler::QuerryShader();
 }
 } // namespace Rosen
 } // namespace OHOS

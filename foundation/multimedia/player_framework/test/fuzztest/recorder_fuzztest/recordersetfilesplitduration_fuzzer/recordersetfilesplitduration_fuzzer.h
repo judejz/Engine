@@ -16,13 +16,13 @@
 #ifndef RECORDERSETFILESPLITDURATION_FUZZER
 #define RECORDERSETFILESPLITDURATION_FUZZER
 
-#include <cstdint>
-#include <unistd.h>
+#include "test_recorder.h"
 #include <climits>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <fcntl.h>
-#include "test_recorder.h"
+#include <unistd.h>
 
 #define FUZZ_PROJECT_NAME "recordersetfilesplitduration_fuzzer"
 
@@ -30,11 +30,11 @@ namespace OHOS {
 namespace Media {
 class RecorderSetFileSplitDurationFuzzer : public TestRecorder {
 public:
-    RecorderSetFileSplitDurationFuzzer();
-    ~RecorderSetFileSplitDurationFuzzer();
-    bool FuzzRecorderSetFileSplitDuration(uint8_t *data, size_t size);
+  RecorderSetFileSplitDurationFuzzer();
+  ~RecorderSetFileSplitDurationFuzzer();
+  bool FuzzRecorderSetFileSplitDuration(uint8_t *data, size_t size);
 };
-}
+} // namespace Media
 bool FuzzTestRecorderSetFileSplitDuration(uint8_t *data, size_t size);
-}
+} // namespace OHOS
 #endif

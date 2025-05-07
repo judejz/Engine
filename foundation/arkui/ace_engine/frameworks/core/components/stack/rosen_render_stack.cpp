@@ -19,19 +19,18 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderStack::PerformLayout()
-{
-    RenderStack::PerformLayout();
-    auto rsNode = GetRSNode();
-    if (rsNode == nullptr) {
-        return;
-    }
+void RosenRenderStack::PerformLayout() {
+  RenderStack::PerformLayout();
+  auto rsNode = GetRSNode();
+  if (rsNode == nullptr) {
+    return;
+  }
 
-    if ((GetOverflowFlag() == Overflow::CLIP) && IsChildOverflow()) {
-        rsNode->SetClipToFrame(true);
-    } else {
-        rsNode->SetClipToFrame(false);
-    }
+  if ((GetOverflowFlag() == Overflow::CLIP) && IsChildOverflow()) {
+    rsNode->SetClipToFrame(true);
+  } else {
+    rsNode->SetClipToFrame(false);
+  }
 }
 
 } // namespace OHOS::Ace

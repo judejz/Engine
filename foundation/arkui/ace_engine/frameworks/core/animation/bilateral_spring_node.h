@@ -23,30 +23,31 @@
 namespace OHOS::Ace {
 
 class BilateralSpringNode : public SimpleSpringNode {
-    DECLARE_ACE_TYPE(BilateralSpringNode, SimpleSpringNode);
+  DECLARE_ACE_TYPE(BilateralSpringNode, SimpleSpringNode);
 
 public:
-    BilateralSpringNode(const WeakPtr<PipelineBase>& context, int32_t index, double value)
-        : SimpleSpringNode(context, index, value) {}
-    ~BilateralSpringNode() override = default;
+  BilateralSpringNode(const WeakPtr<PipelineBase> &context, int32_t index,
+                      double value)
+      : SimpleSpringNode(context, index, value) {}
+  ~BilateralSpringNode() override = default;
 
-    void NotifyNext(double endValue, double initVelocity) override;
+  void NotifyNext(double endValue, double initVelocity) override;
 
-    void SetDeltaValue(double delta) override;
+  void SetDeltaValue(double delta) override;
 
 protected:
-    void OnAnimation() override;
+  void OnAnimation() override;
 
 private:
-    void DoCollision();
+  void DoCollision();
 
-    void FixValue(double springValue);
+  void FixValue(double springValue);
 
-    void SimpleFixedValue(double springValue);
+  void SimpleFixedValue(double springValue);
 
-    bool switchCollision_ = true;
-    bool fixMode_ = false;
-    double lastTheoryValue_ = 0.0;
+  bool switchCollision_ = true;
+  bool fixMode_ = false;
+  double lastTheoryValue_ = 0.0;
 };
 
 } // namespace OHOS::Ace

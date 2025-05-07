@@ -19,13 +19,11 @@
 #include "core/components_v2/water_flow/water_flow_item_element.h"
 
 namespace OHOS::Ace::V2 {
-RefPtr<Element> WaterFlowItemComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<WaterFlowItemElement>();
+RefPtr<Element> WaterFlowItemComponent::CreateElement() {
+  return AceType::MakeRefPtr<WaterFlowItemElement>();
 }
 
-RefPtr<RenderNode> WaterFlowItemComponent::CreateRenderNode()
-{
-    return RenderWaterFlowItem::Create();
+RefPtr<RenderNode> WaterFlowItemComponent::CreateRenderNode() {
+  return RenderWaterFlowItem::Create();
 }
 } // namespace OHOS::Ace::V2

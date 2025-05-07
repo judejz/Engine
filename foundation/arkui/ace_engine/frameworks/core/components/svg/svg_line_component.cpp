@@ -20,80 +20,58 @@
 
 namespace OHOS::Ace {
 
-SvgLineComponent::SvgLineComponent()
-{
-    InitDeclaration();
+SvgLineComponent::SvgLineComponent() { InitDeclaration(); }
+
+SvgLineComponent::SvgLineComponent(const std::list<RefPtr<Component>> &children)
+    : ComponentGroup(children) {
+  InitDeclaration();
 }
 
-SvgLineComponent::SvgLineComponent(const std::list<RefPtr<Component>>& children) : ComponentGroup(children)
-{
-    InitDeclaration();
+void SvgLineComponent::InitDeclaration() {
+  if (!declaration_) {
+    declaration_ = AceType::MakeRefPtr<SvgLineDeclaration>();
+    declaration_->Init();
+    declaration_->InitializeStyle();
+  }
 }
 
-void SvgLineComponent::InitDeclaration()
-{
-    if (!declaration_) {
-        declaration_ = AceType::MakeRefPtr<SvgLineDeclaration>();
-        declaration_->Init();
-        declaration_->InitializeStyle();
-    }
+RefPtr<Element> SvgLineComponent::CreateElement() {
+  return AceType::MakeRefPtr<SvgLineElement>();
 }
 
-RefPtr<Element> SvgLineComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<SvgLineElement>();
+void SvgLineComponent::SetX1(const Dimension &x1) { declaration_->SetX1(x1); }
+
+void SvgLineComponent::SetX2(const Dimension &x2) { declaration_->SetX2(x2); }
+
+void SvgLineComponent::SetY1(const Dimension &y1) { declaration_->SetY1(y1); }
+
+void SvgLineComponent::SetY2(const Dimension &y2) { declaration_->SetY2(y2); }
+
+const Dimension &SvgLineComponent::GetX1() const {
+  return declaration_->GetX1();
 }
 
-void SvgLineComponent::SetX1(const Dimension& x1)
-{
-    declaration_->SetX1(x1);
+const Dimension &SvgLineComponent::GetX2() const {
+  return declaration_->GetX2();
 }
 
-void SvgLineComponent::SetX2(const Dimension& x2)
-{
-    declaration_->SetX2(x2);
+const Dimension &SvgLineComponent::GetY1() const {
+  return declaration_->GetY1();
 }
 
-void SvgLineComponent::SetY1(const Dimension& y1)
-{
-    declaration_->SetY1(y1);
+const Dimension &SvgLineComponent::GetY2() const {
+  return declaration_->GetY2();
 }
 
-void SvgLineComponent::SetY2(const Dimension& y2)
-{
-    declaration_->SetY2(y2);
+RefPtr<RenderNode> SvgLineComponent::CreateRenderNode() {
+  return RenderSvgLine::Create();
 }
 
-const Dimension& SvgLineComponent::GetX1() const
-{
-    return declaration_->GetX1();
-}
-
-const Dimension& SvgLineComponent::GetX2() const
-{
-    return declaration_->GetX2();
-}
-
-const Dimension& SvgLineComponent::GetY1() const
-{
-    return declaration_->GetY1();
-}
-
-const Dimension& SvgLineComponent::GetY2() const
-{
-    return declaration_->GetY2();
-}
-
-RefPtr<RenderNode> SvgLineComponent::CreateRenderNode()
-{
-    return RenderSvgLine::Create();
-}
-
-void SvgLineComponent::SetDeclaration(const RefPtr<SvgLineDeclaration>& declaration)
-{
-    if (declaration) {
-        declaration_ = declaration;
-    }
+void SvgLineComponent::SetDeclaration(
+    const RefPtr<SvgLineDeclaration> &declaration) {
+  if (declaration) {
+    declaration_ = declaration;
+  }
 }
 
 } // namespace OHOS::Ace

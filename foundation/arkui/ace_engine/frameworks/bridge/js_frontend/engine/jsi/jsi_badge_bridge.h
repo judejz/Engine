@@ -22,17 +22,15 @@
 namespace OHOS::Ace::Framework {
 
 class JsiBadgeBridge : public virtual AceType {
-    DECLARE_ACE_TYPE(JsiBadgeBridge, AceType)
+  DECLARE_ACE_TYPE(JsiBadgeBridge, AceType)
 public:
-    void ParseBadgeConfig(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& valObject);
+  void ParseBadgeConfig(const shared_ptr<JsRuntime> &runtime,
+                        const shared_ptr<JsValue> &valObject);
 
-    const BadgeConfig& GetBadgeConfig() const
-    {
-        return badgeConfig_;
-    }
+  const BadgeConfig &GetBadgeConfig() const { return badgeConfig_; }
 
 private:
-    BadgeConfig badgeConfig_;
+  BadgeConfig badgeConfig_;
 };
 
 } // namespace OHOS::Ace::Framework

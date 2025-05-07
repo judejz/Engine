@@ -19,9 +19,9 @@
 #include <gtest/gtest.h>
 
 #include "net_manager_constants.h"
-#include "net_stats_database_helper.h"
 #include "net_stats_data_handler.h"
 #include "net_stats_database_defines.h"
+#include "net_stats_database_helper.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -32,35 +32,26 @@ namespace {
 const std::string CCH = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 constexpr uint32_t UID_MAX_TEST = 200;
 constexpr uint32_t MOCK_DATA_SIZE = 1000;
-const std::vector<std::string> MOCK_IFACE = {"wlan0", "eth0", "eth1", "usb0", "wlan1", "usb1"};
+const std::vector<std::string> MOCK_IFACE = {"wlan0", "eth0",  "eth1",
+                                             "usb0",  "wlan1", "usb1"};
 std::random_device g_rd;
 std::mt19937 g_regn(g_rd());
-uint32_t GetUint32()
-{
-    return static_cast<uint32_t>(g_regn()) % UID_MAX_TEST;
-}
+uint32_t GetUint32() { return static_cast<uint32_t>(g_regn()) % UID_MAX_TEST; }
 
-uint64_t GetUint64()
-{
-    return static_cast<uint64_t>(g_regn());
-}
+uint64_t GetUint64() { return static_cast<uint64_t>(g_regn()); }
 
-uint64_t GetMockDate()
-{
-    return static_cast<uint64_t>(g_regn() % LONG_MAX);
-}
+uint64_t GetMockDate() { return static_cast<uint64_t>(g_regn() % LONG_MAX); }
 
-std::string GetMockIface()
-{
-    return MOCK_IFACE.at(g_regn() % MOCK_IFACE.size());
+std::string GetMockIface() {
+  return MOCK_IFACE.at(g_regn() % MOCK_IFACE.size());
 }
 } // namespace
 class NetStatsMockData : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void NetStatsMockData::SetUpTestCase() {}
@@ -71,25 +62,24 @@ void NetStatsMockData::SetUp() {}
 
 void NetStatsMockData::TearDown() {}
 
-HWTEST_F(NetStatsMockData, CreateTableTest001, TestSize.Level1)
-{
-    auto handler = std::make_unique<NetStatsDataHandler>();
-    std::vector<NetStatsInfo> statsData;
-    for (uint32_t i = 0; i < MOCK_DATA_SIZE; i++) {
-        NetStatsInfo info;
-        info.uid_ = GetUint32();
-        info.date_ = GetMockDate();
-        info.iface_ = GetMockIface();
-        info.rxBytes_ = GetUint64();
-        info.rxPackets_ = GetUint64();
-        info.txBytes_ = GetUint64();
-        info.txPackets_ = GetUint64();
-        statsData.push_back(info);
-    }
-    int32_t ret = handler->WriteStatsData(statsData, UID_TABLE);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
-    ret = handler->WriteStatsData(statsData, IFACE_TABLE);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(NetStatsMockData, CreateTableTest001, TestSize.Level1) {
+  auto handler = std::make_unique<NetStatsDataHandler>();
+  std::vector<NetStatsInfo> statsData;
+  for (uint32_t i = 0; i < MOCK_DATA_SIZE; i++) {
+    NetStatsInfo info;
+    info.uid_ = GetUint32();
+    info.date_ = GetMockDate();
+    info.iface_ = GetMockIface();
+    info.rxBytes_ = GetUint64();
+    info.rxPackets_ = GetUint64();
+    info.txBytes_ = GetUint64();
+    info.txPackets_ = GetUint64();
+    statsData.push_back(info);
+  }
+  int32_t ret = handler->WriteStatsData(statsData, UID_TABLE);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  ret = handler->WriteStatsData(statsData, IFACE_TABLE);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

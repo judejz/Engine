@@ -24,59 +24,47 @@
 namespace OHOS::Ace {
 
 class SimpleSpringNode : public SpringNode {
-    DECLARE_ACE_TYPE(SimpleSpringNode, SpringNode);
+  DECLARE_ACE_TYPE(SimpleSpringNode, SpringNode);
 
 public:
-    SimpleSpringNode(const WeakPtr<PipelineBase>& context, int32_t index, double value);
-    ~SimpleSpringNode() override = default;
+  SimpleSpringNode(const WeakPtr<PipelineBase> &context, int32_t index,
+                   double value);
+  ~SimpleSpringNode() override = default;
 
-    void EndToValue(double endValue, double velocity) override;
+  void EndToValue(double endValue, double velocity) override;
 
-    void TransferParams(double stiffness, double damping) override;
+  void TransferParams(double stiffness, double damping) override;
 
-    double GetValue() const override
-    {
-        return value_;
-    }
+  double GetValue() const override { return value_; }
 
-    void SetValue(double value) override;
+  void SetValue(double value) override;
 
-    void SetDeltaValue(double delta) override
-    {
-        value_ += delta;
-    }
+  void SetDeltaValue(double delta) override { value_ += delta; }
 
-    void ResetNode(double value, double velocity) override;
+  void ResetNode(double value, double velocity) override;
 
-    double GetVelocity() const override
-    {
-        return velocity_;
-    }
+  double GetVelocity() const override { return velocity_; }
 
-    void SetVelocity(double velocity)
-    {
-        velocity_ = velocity;
-    }
+  void SetVelocity(double velocity) { velocity_ = velocity; }
 
-    const RefPtr<SpringProperty> GetTransferParams() const
-    {
-        return springProperty_;
-    }
+  const RefPtr<SpringProperty> GetTransferParams() const {
+    return springProperty_;
+  }
 
-    void OnAnimation() override;
+  void OnAnimation() override;
 
 protected:
-    static constexpr double DEFAULT_CHAIN_VALUE_ACCURACY = 1.0;
-    virtual void NotifyNext(double endValue, double initVelocity);
-    RefPtr<SpringMotion> spring_;
-    RefPtr<SpringProperty> springProperty_;
-    RefPtr<Scheduler> scheduler_;
-    const WeakPtr<PipelineBase> context_;
-    double value_ = 0.0;
-    double velocity_ = 0.0;
-    double valueAccuracy_ = DEFAULT_CHAIN_VALUE_ACCURACY;
+  static constexpr double DEFAULT_CHAIN_VALUE_ACCURACY = 1.0;
+  virtual void NotifyNext(double endValue, double initVelocity);
+  RefPtr<SpringMotion> spring_;
+  RefPtr<SpringProperty> springProperty_;
+  RefPtr<Scheduler> scheduler_;
+  const WeakPtr<PipelineBase> context_;
+  double value_ = 0.0;
+  double velocity_ = 0.0;
+  double valueAccuracy_ = DEFAULT_CHAIN_VALUE_ACCURACY;
 
-    void Cancel() override;
+  void Cancel() override;
 };
 
 } // namespace OHOS::Ace

@@ -22,14 +22,14 @@
 namespace OHOS::Ace::Framework {
 
 class JSPathShape : public JSShapeAbstract {
-    DECLARE_ACE_TYPE(JSPathShape, JSShapeAbstract);
+  DECLARE_ACE_TYPE(JSPathShape, JSShapeAbstract);
 
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void ConstructorCallback(const JSCallbackInfo& info);
-    static void DestructorCallback(JSPathShape* obj);
+  static void JSBind(BindingTarget globalObj);
+  static void ConstructorCallback(const JSCallbackInfo &info);
+  static void DestructorCallback(JSPathShape *obj);
 
-    void ObjectCommands(const JSCallbackInfo& info);
+  void ObjectCommands(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

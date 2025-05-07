@@ -16,39 +16,36 @@
 #include "bridge/cj_frontend/frontend/cj_frontend_loader.h"
 
 #include "bridge/cj_frontend/cppview/native_view.h"
+#include "bridge/cj_frontend/frontend/cj_frontend.h"
 #include "bridge/cj_frontend/frontend/cj_frontend_abstract.h"
 #include "bridge/cj_frontend/frontend/cj_frontend_ng.h"
-#include "bridge/cj_frontend/frontend/cj_frontend.h"
 #include "bridge/cj_frontend/frontend/cj_page_loader.h"
 #include "bridge/cj_frontend/frontend/cj_page_router.h"
 #include "core/components_ng/pattern/stage/page_pattern.h"
 
 namespace OHOS::Ace {
 namespace Framework {
-bool LoadNativeView(const sptr<NativeView>& view)
-{
-    return LoadNativeViewNG(view.GetRefPtr());
+bool LoadNativeView(const sptr<NativeView> &view) {
+  return LoadNativeViewNG(view.GetRefPtr());
 }
 
-RefPtr<Frontend> LoadAndCreateCJFrontend(bool useNewPipeline)
-{
-    if (!useNewPipeline) {
-        LOGE("only support new pipeline.");
-        return nullptr;
-    }
-    return AceType::MakeRefPtr<CJFrontendNG>();
+RefPtr<Frontend> LoadAndCreateCJFrontend(bool useNewPipeline) {
+  if (!useNewPipeline) {
+    LOGE("only support new pipeline.");
+    return nullptr;
+  }
+  return AceType::MakeRefPtr<CJFrontendNG>();
 }
 
-void* OHOS_ACE_CreateCJFrontend(bool useNewPipeline, bool isStageModel)
-{
-    if (!useNewPipeline) {
-        LOGE("only support new pipeline.");
-        return nullptr;
-    }
-    CJFrontendAbstract* frontend_ = nullptr;
-    frontend_ = new CJFrontendNG();
-    frontend_->SetStageModel(isStageModel);
-    return frontend_;
+void *OHOS_ACE_CreateCJFrontend(bool useNewPipeline, bool isStageModel) {
+  if (!useNewPipeline) {
+    LOGE("only support new pipeline.");
+    return nullptr;
+  }
+  CJFrontendAbstract *frontend_ = nullptr;
+  frontend_ = new CJFrontendNG();
+  frontend_->SetStageModel(isStageModel);
+  return frontend_;
 }
-}
-}
+} // namespace Framework
+} // namespace OHOS::Ace

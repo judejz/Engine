@@ -16,58 +16,57 @@
 #include "rosen_asset_manager.h"
 
 namespace OHOS::Ace {
-RefPtr<Asset> RSAssetManager::GetAsset(const std::string& assetName)
-{
-    if (assetName.empty()) {
-        LOGE("GetAsset assetName is empty");
-        return nullptr;
-    }
-
-    for (const auto& provider : providers_) {
-        auto fileProvider = AceType::DynamicCast<RSAssetProvider>(provider);
-        if (fileProvider == nullptr) {
-            continue;
-        }
-
-        auto asset = fileProvider->GetAsset(assetName);
-        if (asset == nullptr) {
-            continue;
-        }
-
-        return asset;
-    }
-
-    LOGW("find asset failed, assetName = %{public}s", assetName.c_str());
+RefPtr<Asset> RSAssetManager::GetAsset(const std::string &assetName) {
+  if (assetName.empty()) {
+    LOGE("GetAsset assetName is empty");
     return nullptr;
-}
+  }
 
-std::string RSAssetManager::GetAssetPath(const std::string& assetName, bool isAddHapPath)
-{
-    for (const auto& provider : providers_) {
-        std::string path = provider->GetAssetPath(assetName, isAddHapPath);
-        if (!path.empty()) {
-            return path;
-        }
+  for (const auto &provider : providers_) {
+    auto fileProvider = AceType::DynamicCast<RSAssetProvider>(provider);
+    if (fileProvider == nullptr) {
+      continue;
     }
 
-    return "";
+    auto asset = fileProvider->GetAsset(assetName);
+    if (asset == nullptr) {
+      continue;
+    }
+
+    return asset;
+  }
+
+  LOGW("find asset failed, assetName = %{public}s", assetName.c_str());
+  return nullptr;
 }
 
-void RSAssetManager::GetAssetList(const std::string& path, std::vector<std::string>& assetList) const
-{
-    for (const auto& provider : providers_) {
-        provider->GetAssetList(path, assetList);
+std::string RSAssetManager::GetAssetPath(const std::string &assetName,
+                                         bool isAddHapPath) {
+  for (const auto &provider : providers_) {
+    std::string path = provider->GetAssetPath(assetName, isAddHapPath);
+    if (!path.empty()) {
+      return path;
     }
+  }
+
+  return "";
 }
 
-bool RSAssetManager::GetFileInfo(const std::string& fileName, MediaFileInfo& fileInfo) const
-{
-    for (const auto& provider : providers_) {
-        if (provider->GetFileInfo(fileName, fileInfo)) {
-            return true;
-        }
+void RSAssetManager::GetAssetList(const std::string &path,
+                                  std::vector<std::string> &assetList) const {
+  for (const auto &provider : providers_) {
+    provider->GetAssetList(path, assetList);
+  }
+}
+
+bool RSAssetManager::GetFileInfo(const std::string &fileName,
+                                 MediaFileInfo &fileInfo) const {
+  for (const auto &provider : providers_) {
+    if (provider->GetFileInfo(fileName, fileInfo)) {
+      return true;
     }
-    return false;
+  }
+  return false;
 }
 
 } // namespace OHOS::Ace

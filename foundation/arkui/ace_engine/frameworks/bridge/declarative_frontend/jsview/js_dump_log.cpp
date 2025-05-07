@@ -19,54 +19,54 @@
 #include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::Framework {
-void JSDumpLog::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSDumpLog>::Declare("DumpLog");
-    JSClass<JSDumpLog>::StaticMethod("print", &JSDumpLog::Print);
-    JSClass<JSDumpLog>::Bind(globalObj);
+void JSDumpLog::JSBind(BindingTarget globalObj) {
+  JSClass<JSDumpLog>::Declare("DumpLog");
+  JSClass<JSDumpLog>::StaticMethod("print", &JSDumpLog::Print);
+  JSClass<JSDumpLog>::Bind(globalObj);
 }
 
-void JSDumpLog::Print(const JSCallbackInfo& info)
-{
-    if (!info[0]->IsNumber() || !info[1]->IsString()) {
-        LOGE("JSDumpLog::Print invalid arguments, expected a number and a string");
-        return;
-    }
+void JSDumpLog::Print(const JSCallbackInfo &info) {
+  if (!info[0]->IsNumber() || !info[1]->IsString()) {
+    LOGE("JSDumpLog::Print invalid arguments, expected a number and a string");
+    return;
+  }
 
-    DumpLog::GetInstance().Print(info[0]->ToNumber<int32_t>(), info[1]->ToString());
+  DumpLog::GetInstance().Print(info[0]->ToNumber<int32_t>(),
+                               info[1]->ToString());
 }
 
-void JSDumpRegister::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSDumpRegister>::Declare("DumpRegister");
-    JSClass<JSDumpRegister>::StaticMethod("addListener", &JSDumpRegister::AddListener);
-    JSClass<JSDumpRegister>::Bind(globalObj);
+void JSDumpRegister::JSBind(BindingTarget globalObj) {
+  JSClass<JSDumpRegister>::Declare("DumpRegister");
+  JSClass<JSDumpRegister>::StaticMethod("addListener",
+                                        &JSDumpRegister::AddListener);
+  JSClass<JSDumpRegister>::Bind(globalObj);
 }
 
-void JSDumpRegister::AddListener(const JSCallbackInfo& info)
-{
-    if (!info[0]->IsFunction()) {
-        LOGE("JSDumpRegister::AddListener not a function!");
-        return;
-    }
+void JSDumpRegister::AddListener(const JSCallbackInfo &info) {
+  if (!info[0]->IsFunction()) {
+    LOGE("JSDumpRegister::AddListener not a function!");
+    return;
+  }
 
-    auto container = Container::Current();
-    auto pipelineBase = container->GetPipelineContext();
-    auto pipelineContext = AceType::DynamicCast<NG::PipelineContext>(pipelineBase);
-    if (!pipelineContext) {
-        LOGE("JSDumpRegister::AddListener pipeline context is null!");
-        return;
+  auto container = Container::Current();
+  auto pipelineBase = container->GetPipelineContext();
+  auto pipelineContext =
+      AceType::DynamicCast<NG::PipelineContext>(pipelineBase);
+  if (!pipelineContext) {
+    LOGE("JSDumpRegister::AddListener pipeline context is null!");
+    return;
+  }
+  JSRef<JSFunc> cb = JSRef<JSFunc>::Cast(info[0]);
+  auto listenerWrapper = [ctx = info.GetExecutionContext(),
+                          cb](const std::vector<std::string> &params) {
+    JAVASCRIPT_EXECUTION_SCOPE(ctx);
+    JSRef<JSArray> arr = JSRef<JSArray>::New();
+    for (size_t i = 0; i < params.size(); ++i) {
+      arr->SetValueAt(i, JSRef<JSVal>::Make(ToJSValue(params.at(i))));
     }
-    JSRef<JSFunc> cb = JSRef<JSFunc>::Cast(info[0]);
-    auto listenerWrapper = [ctx = info.GetExecutionContext(), cb](const std::vector<std::string>& params) {
-        JAVASCRIPT_EXECUTION_SCOPE(ctx);
-        JSRef<JSArray> arr = JSRef<JSArray>::New();
-        for (size_t i = 0; i < params.size(); ++i) {
-            arr->SetValueAt(i, JSRef<JSVal>::Make(ToJSValue(params.at(i))));
-        }
-        JSRef<JSVal> argv = arr;
-        cb->Call(JSRef<JSVal>(), 1, &argv);
-    };
-    pipelineContext->RegisterDumpInfoListener(listenerWrapper);
+    JSRef<JSVal> argv = arr;
+    cb->Call(JSRef<JSVal>(), 1, &argv);
+  };
+  pipelineContext->RegisterDumpInfoListener(listenerWrapper);
 }
 } // namespace OHOS::Ace::Framework

@@ -33,53 +33,57 @@ namespace Rosen {
 namespace Drawing {
 class DrawingSample {
 public:
-    using TestFunc = std::function<void(Canvas&, uint32_t, uint32_t)>;
-    DrawingSample() = default;
-    virtual ~DrawingSample() = default;
+  using TestFunc = std::function<void(Canvas &, uint32_t, uint32_t)>;
+  DrawingSample() = default;
+  virtual ~DrawingSample() = default;
 
-    void Init();
-    void Run();
+  void Init();
+  void Run();
 
-    inline DrawingSample& SetDraw(std::map<std::string, std::vector<TestFunc>> testFuncMap)
-    {
-        drawFuncMap_.swap(testFuncMap);
-        return *this;
-    }
+  inline DrawingSample &
+  SetDraw(std::map<std::string, std::vector<TestFunc>> testFuncMap) {
+    drawFuncMap_.swap(testFuncMap);
+    return *this;
+  }
+
 private:
-    uint32_t freq_ = 30;
-    uint32_t currScreenId_ = 0;
-    // key is screenId
-    std::unordered_map<uint32_t, uint32_t> displayWidthsMap_;
-    std::unordered_map<uint32_t, uint32_t> displayHeightsMap_;
-    uint32_t currentModeIndex_ = 0;
-    std::vector<GraphicDisplayModeInfo> displayModeInfos_;
-    // key is screenId
-    std::unordered_map<uint32_t, std::shared_ptr<HdiOutput>> outputMap_;
-    bool ready_ = false;
-    bool initDeviceFinished_ = false;
-    bool deviceConnected_ = false;
-    bool postHotPlugEvent_ = false;
-    HdiBackend* backend_ = nullptr;
-    std::vector<std::unique_ptr<HdiScreen>> screens_;
-    std::shared_ptr<HdiOutput> curOutput_;
-    // key is screenId
-    std::unordered_map<uint32_t, std::unique_ptr<LayerContext>> drawLayersMap_;
-    std::map<std::string, std::vector<TestFunc>> drawFuncMap_;
-    std::shared_ptr<OHOS::AppExecFwk::EventHandler> mainThreadHandler_;
+  uint32_t freq_ = 30;
+  uint32_t currScreenId_ = 0;
+  // key is screenId
+  std::unordered_map<uint32_t, uint32_t> displayWidthsMap_;
+  std::unordered_map<uint32_t, uint32_t> displayHeightsMap_;
+  uint32_t currentModeIndex_ = 0;
+  std::vector<GraphicDisplayModeInfo> displayModeInfos_;
+  // key is screenId
+  std::unordered_map<uint32_t, std::shared_ptr<HdiOutput>> outputMap_;
+  bool ready_ = false;
+  bool initDeviceFinished_ = false;
+  bool deviceConnected_ = false;
+  bool postHotPlugEvent_ = false;
+  HdiBackend *backend_ = nullptr;
+  std::vector<std::unique_ptr<HdiScreen>> screens_;
+  std::shared_ptr<HdiOutput> curOutput_;
+  // key is screenId
+  std::unordered_map<uint32_t, std::unique_ptr<LayerContext>> drawLayersMap_;
+  std::map<std::string, std::vector<TestFunc>> drawFuncMap_;
+  std::shared_ptr<OHOS::AppExecFwk::EventHandler> mainThreadHandler_;
 
-    void InitLayers(uint32_t screenId);
-    void RequestSync();
-    void CreateShowLayers();
-    void Draw();
-    void Sync(int64_t, void* data);
-    void DoPrepareCompleted(sptr<Surface> surface, const struct PrepareCompleteParam& param);
-    void OnHotPlug(std::shared_ptr<HdiOutput>& output, bool connected);
-    void OnHotPlugEvent(std::shared_ptr<HdiOutput>& output, bool connected);
-    uint32_t CreatePhysicalScreen();
+  void InitLayers(uint32_t screenId);
+  void RequestSync();
+  void CreateShowLayers();
+  void Draw();
+  void Sync(int64_t, void *data);
+  void DoPrepareCompleted(sptr<Surface> surface,
+                          const struct PrepareCompleteParam &param);
+  void OnHotPlug(std::shared_ptr<HdiOutput> &output, bool connected);
+  void OnHotPlugEvent(std::shared_ptr<HdiOutput> &output, bool connected);
+  uint32_t CreatePhysicalScreen();
 
-    static void OnScreenPlug(std::shared_ptr<HdiOutput>& output, bool connected, void* data);
-    static void OnPrepareCompleted(
-        sptr<Surface> &surface, const struct PrepareCompleteParam& param, void* data);
+  static void OnScreenPlug(std::shared_ptr<HdiOutput> &output, bool connected,
+                           void *data);
+  static void OnPrepareCompleted(sptr<Surface> &surface,
+                                 const struct PrepareCompleteParam &param,
+                                 void *data);
 };
 } // namespace Drawing
 } // namespace Rosen

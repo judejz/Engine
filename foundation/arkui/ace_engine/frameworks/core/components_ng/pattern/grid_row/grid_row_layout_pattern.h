@@ -27,37 +27,31 @@
 
 namespace OHOS::Ace::NG {
 class GridRowLayoutPattern : public Pattern {
-    DECLARE_ACE_TYPE(GridRowLayoutPattern, Pattern);
+  DECLARE_ACE_TYPE(GridRowLayoutPattern, Pattern);
 
 public:
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<GridRowLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<GridRowLayoutProperty>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<GridRowLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<GridRowLayoutAlgorithm>();
+  }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<GridRowEventHub>();
-    }
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<GridRowEventHub>();
+  }
 
-    void OnAttachToFrameNode() override;
+  void OnAttachToFrameNode() override;
 
-    void OnDetachFromFrameNode(FrameNode* node) override;
+  void OnDetachFromFrameNode(FrameNode *node) override;
 
 private:
-    std::optional<int32_t> callbackId_;
+  std::optional<int32_t> callbackId_;
 
-    void MarkDirty();
+  void MarkDirty();
 };
 } // namespace OHOS::Ace::NG
 

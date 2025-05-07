@@ -22,25 +22,28 @@
 namespace OHOS::Ace {
 
 class RosenRenderPickerBase : public RenderPickerBase {
-    DECLARE_ACE_TYPE(RosenRenderPickerBase, RenderPickerBase);
+  DECLARE_ACE_TYPE(RosenRenderPickerBase, RenderPickerBase);
 
 public:
-    RosenRenderPickerBase() = default;
-    ~RosenRenderPickerBase() override = default;
+  RosenRenderPickerBase() = default;
+  ~RosenRenderPickerBase() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
 #ifndef USE_ROSEN_DRAWING
-    void PaintGradient(SkCanvas* canvas, const Offset& offset, const Rect& rect, const RefPtr<PickerTheme>& theme);
+  void PaintGradient(SkCanvas *canvas, const Offset &offset, const Rect &rect,
+                     const RefPtr<PickerTheme> &theme);
 #else
-    void PaintGradient(RSCanvas* canvas, const Offset& offset, const Rect& rect, const RefPtr<PickerTheme>& theme);
+  void PaintGradient(RSCanvas *canvas, const Offset &offset, const Rect &rect,
+                     const RefPtr<PickerTheme> &theme);
 #endif
-    Rect GetOptionsRect(const Offset& offset, const RefPtr<RenderPickerColumn>& pickerColumn);
+  Rect GetOptionsRect(const Offset &offset,
+                      const RefPtr<RenderPickerColumn> &pickerColumn);
 #ifndef USE_ROSEN_DRAWING
-    void PaintFocusOptionBorder(SkCanvas* canvas);
+  void PaintFocusOptionBorder(SkCanvas *canvas);
 #else
-    void PaintFocusOptionBorder(RSCanvas* canvas);
+  void PaintFocusOptionBorder(RSCanvas *canvas);
 #endif
 };
 

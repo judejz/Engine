@@ -21,57 +21,53 @@
 namespace OHOS::Ace {
 // A component can show Video.
 class ACE_EXPORT VideoComponentV2 : public VideoComponent {
-    DECLARE_ACE_TYPE(VideoComponentV2, VideoComponent);
+  DECLARE_ACE_TYPE(VideoComponentV2, VideoComponent);
 
 public:
-    using SaveComponentEvent = std::function<void(std::unordered_map<std::string, RefPtr<Component>>)>;
+  using SaveComponentEvent =
+      std::function<void(std::unordered_map<std::string, RefPtr<Component>>)>;
 
-    VideoComponentV2() = default;
-    ~VideoComponentV2() override = default;
+  VideoComponentV2() = default;
+  ~VideoComponentV2() override = default;
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 
-    std::unordered_map<std::string, RefPtr<Component>>& GetGestureComponentMap()
-    {
-        return map_;
+  std::unordered_map<std::string, RefPtr<Component>> &GetGestureComponentMap() {
+    return map_;
+  }
+
+  void SetGestureComponentMap(
+      std::unordered_map<std::string, RefPtr<Component>> map) {
+    map_ = map;
+  }
+
+  void
+  SetVideoControllerV2(const RefPtr<VideoControllerV2> &videoControllerV2) {
+    videoControllerV2_ = videoControllerV2;
+  }
+
+  void
+  SetVideoController(const RefPtr<VideoController> &videoController) override {
+    if (videoControllerV2_) {
+      videoControllerV2_->RemoveVideoController(GetVideoController());
     }
 
-    void SetGestureComponentMap(std::unordered_map<std::string, RefPtr<Component>> map)
-    {
-        map_ = map;
+    VideoComponent::SetVideoController(videoController);
+    if (videoControllerV2_) {
+      videoControllerV2_->AddVideoController(GetVideoController());
     }
+  }
 
-    void SetVideoControllerV2(const RefPtr<VideoControllerV2>& videoControllerV2)
-    {
-        videoControllerV2_ = videoControllerV2;
-    }
+  void SetSaveComponentEvent(SaveComponentEvent &&saveComponentEvent) {
+    saveComponentEvent_ = std::move(saveComponentEvent);
+  }
 
-    void SetVideoController(const RefPtr<VideoController>& videoController) override
-    {
-        if (videoControllerV2_) {
-            videoControllerV2_->RemoveVideoController(GetVideoController());
-        }
-
-        VideoComponent::SetVideoController(videoController);
-        if (videoControllerV2_) {
-            videoControllerV2_->AddVideoController(GetVideoController());
-        }
-    }
-
-    void SetSaveComponentEvent(SaveComponentEvent&& saveComponentEvent)
-    {
-        saveComponentEvent_ = std::move(saveComponentEvent);
-    }
-
-    SaveComponentEvent GetSaveComponentEvent()
-    {
-        return saveComponentEvent_;
-    }
+  SaveComponentEvent GetSaveComponentEvent() { return saveComponentEvent_; }
 
 private:
-    std::unordered_map<std::string, RefPtr<Component>> map_;
-    RefPtr<VideoControllerV2> videoControllerV2_;
-    SaveComponentEvent saveComponentEvent_;
+  std::unordered_map<std::string, RefPtr<Component>> map_;
+  RefPtr<VideoControllerV2> videoControllerV2_;
+  SaveComponentEvent saveComponentEvent_;
 };
 
 } // namespace OHOS::Ace

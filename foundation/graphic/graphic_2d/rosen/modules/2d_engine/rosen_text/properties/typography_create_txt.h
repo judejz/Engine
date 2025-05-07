@@ -28,20 +28,20 @@
 namespace rosen {
 class TypographyCreateTxt : public TypographyCreateBase {
 public:
-    TypographyCreateTxt(const TypographyStyle& style, std::shared_ptr<FontCollection> font_collection);
-    virtual ~TypographyCreateTxt() override;
-    void PushStyle(const TextStyle& style) override;
-    void Pop() override;
-    void AddText(const std::u16string& text) override;
-    void AddPlaceholder(PlaceholderRun& span) override;
-    std::unique_ptr<Typography> Build() override;
-    std::shared_ptr<txt::ParagraphBuilderTxt> GetParagraphBuilderTxt() const
-    {
-        return paragraphBuilderTxt_;
-    }
-    TypographyCreateTxt(const TypographyCreateTxt&) = delete;
-    TypographyCreateTxt& operator = (const TypographyCreateTxt&) = delete;
-    std::shared_ptr<txt::ParagraphBuilderTxt> paragraphBuilderTxt_;
+  TypographyCreateTxt(const TypographyStyle &style,
+                      std::shared_ptr<FontCollection> font_collection);
+  virtual ~TypographyCreateTxt() override;
+  void PushStyle(const TextStyle &style) override;
+  void Pop() override;
+  void AddText(const std::u16string &text) override;
+  void AddPlaceholder(PlaceholderRun &span) override;
+  std::unique_ptr<Typography> Build() override;
+  std::shared_ptr<txt::ParagraphBuilderTxt> GetParagraphBuilderTxt() const {
+    return paragraphBuilderTxt_;
+  }
+  TypographyCreateTxt(const TypographyCreateTxt &) = delete;
+  TypographyCreateTxt &operator=(const TypographyCreateTxt &) = delete;
+  std::shared_ptr<txt::ParagraphBuilderTxt> paragraphBuilderTxt_;
 };
 } // namespace rosen
 #endif // ROSEN_TEXT_PROPERTIES_TYPOGRAPHY_CREATE_TXT_H_

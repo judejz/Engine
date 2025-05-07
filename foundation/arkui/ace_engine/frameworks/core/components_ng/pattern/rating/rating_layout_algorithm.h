@@ -24,36 +24,37 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT RatingLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(RatingLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(RatingLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    RatingLayoutAlgorithm();
-    RatingLayoutAlgorithm(const RefPtr<ImageLoadingContext>& foregroundLoadingCtx,
-        const RefPtr<ImageLoadingContext>& secondaryLoadingCtx, const RefPtr<ImageLoadingContext>& backgroundLoadingCtx)
-        : foregroundLoadingCtx_(foregroundLoadingCtx), secondaryLoadingCtx_(secondaryLoadingCtx),
-          backgroundLoadingCtx_(backgroundLoadingCtx)
-    {}
+  RatingLayoutAlgorithm();
+  RatingLayoutAlgorithm(const RefPtr<ImageLoadingContext> &foregroundLoadingCtx,
+                        const RefPtr<ImageLoadingContext> &secondaryLoadingCtx,
+                        const RefPtr<ImageLoadingContext> &backgroundLoadingCtx)
+      : foregroundLoadingCtx_(foregroundLoadingCtx),
+        secondaryLoadingCtx_(secondaryLoadingCtx),
+        backgroundLoadingCtx_(backgroundLoadingCtx) {}
 
-    ~RatingLayoutAlgorithm() override = default;
+  ~RatingLayoutAlgorithm() override = default;
 
-    void OnReset() override
-    {
-        foregroundLoadingCtx_ = nullptr;
-        secondaryLoadingCtx_ = nullptr;
-        backgroundLoadingCtx_ = nullptr;
-    }
+  void OnReset() override {
+    foregroundLoadingCtx_ = nullptr;
+    secondaryLoadingCtx_ = nullptr;
+    backgroundLoadingCtx_ = nullptr;
+  }
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    RefPtr<ImageLoadingContext> foregroundLoadingCtx_;
-    RefPtr<ImageLoadingContext> secondaryLoadingCtx_;
-    RefPtr<ImageLoadingContext> backgroundLoadingCtx_;
+  RefPtr<ImageLoadingContext> foregroundLoadingCtx_;
+  RefPtr<ImageLoadingContext> secondaryLoadingCtx_;
+  RefPtr<ImageLoadingContext> backgroundLoadingCtx_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(RatingLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(RatingLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

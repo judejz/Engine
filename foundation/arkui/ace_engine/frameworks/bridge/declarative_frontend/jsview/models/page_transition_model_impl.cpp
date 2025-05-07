@@ -19,91 +19,90 @@
 #include "frameworks/core/components/page_transition/page_transition_info.h"
 
 namespace OHOS::Ace::Framework {
-void PageTransitionModelImpl::SetSlideEffect(SlideEffect effect)
-{
-    const auto& pageTransition = GetPageTransition();
-    if (pageTransition) {
-        pageTransition->SetEffect(effect);
-    }
+void PageTransitionModelImpl::SetSlideEffect(SlideEffect effect) {
+  const auto &pageTransition = GetPageTransition();
+  if (pageTransition) {
+    pageTransition->SetEffect(effect);
+  }
 }
 
-void PageTransitionModelImpl::SetTranslateEffect(const NG::TranslateOptions &option)
-{
-    const auto& pageTransition = GetPageTransition();
-    if (pageTransition) {
-        pageTransition->AddTranslateAnimation(option.x, option.y, option.z);
-    }
+void PageTransitionModelImpl::SetTranslateEffect(
+    const NG::TranslateOptions &option) {
+  const auto &pageTransition = GetPageTransition();
+  if (pageTransition) {
+    pageTransition->AddTranslateAnimation(option.x, option.y, option.z);
+  }
 }
 
-void PageTransitionModelImpl::SetScaleEffect(const NG::ScaleOptions &option)
-{
-    const auto& pageTransition = GetPageTransition();
-    if (pageTransition) {
-        pageTransition->AddScaleAnimation(option.xScale, option.yScale, option.zScale, option.centerX, option.centerY);
-    }
+void PageTransitionModelImpl::SetScaleEffect(const NG::ScaleOptions &option) {
+  const auto &pageTransition = GetPageTransition();
+  if (pageTransition) {
+    pageTransition->AddScaleAnimation(option.xScale, option.yScale,
+                                      option.zScale, option.centerX,
+                                      option.centerY);
+  }
 }
 
-void PageTransitionModelImpl::SetOpacityEffect(float opacity)
-{
-    const auto& pageTransition = GetPageTransition();
-    if (pageTransition) {
-        pageTransition->AddOpacityAnimation(opacity);
-    }
+void PageTransitionModelImpl::SetOpacityEffect(float opacity) {
+  const auto &pageTransition = GetPageTransition();
+  if (pageTransition) {
+    pageTransition->AddOpacityAnimation(opacity);
+  }
 }
 
-void PageTransitionModelImpl::SetOnEnter(PageTransitionEventFunc&& handler)
-{
-    const auto& pageTransition = GetPageTransition();
-    if (pageTransition) {
-        pageTransition->SetOnEnterHandler(std::move(handler));
-    }
+void PageTransitionModelImpl::SetOnEnter(PageTransitionEventFunc &&handler) {
+  const auto &pageTransition = GetPageTransition();
+  if (pageTransition) {
+    pageTransition->SetOnEnterHandler(std::move(handler));
+  }
 }
 
-void PageTransitionModelImpl::SetOnExit(PageTransitionEventFunc&& handler)
-{
-    const auto& pageTransition = GetPageTransition();
-    if (pageTransition) {
-        pageTransition->SetOnExitHandler(std::move(handler));
-    }
+void PageTransitionModelImpl::SetOnExit(PageTransitionEventFunc &&handler) {
+  const auto &pageTransition = GetPageTransition();
+  if (pageTransition) {
+    pageTransition->SetOnExitHandler(std::move(handler));
+  }
 }
 
-void PageTransitionModelImpl::Create()
-{
-    // create PageTransitionComponent
-    auto pageTransitionComponent = ViewStackProcessor::GetInstance()->GetPageTransitionComponent();
-    if (pageTransitionComponent) {
-        pageTransitionComponent->ClearPageTransition();
-    }
+void PageTransitionModelImpl::Create() {
+  // create PageTransitionComponent
+  auto pageTransitionComponent =
+      ViewStackProcessor::GetInstance()->GetPageTransitionComponent();
+  if (pageTransitionComponent) {
+    pageTransitionComponent->ClearPageTransition();
+  }
 }
 
-void PageTransitionModelImpl::Pop()
-{
-    auto pageTransitionComponent = ViewStackProcessor::GetInstance()->GetPageTransitionComponent();
-    if (pageTransitionComponent) {
-        pageTransitionComponent->ClearPageTransitionStack();
-    }
+void PageTransitionModelImpl::Pop() {
+  auto pageTransitionComponent =
+      ViewStackProcessor::GetInstance()->GetPageTransitionComponent();
+  if (pageTransitionComponent) {
+    pageTransitionComponent->ClearPageTransitionStack();
+  }
 }
 
-RefPtr<PageTransition> PageTransitionModelImpl::GetPageTransition()
-{
-    auto pageTransitionComponent = ViewStackProcessor::GetInstance()->GetPageTransitionComponent();
-    if (pageTransitionComponent) {
-        return pageTransitionComponent->GetTopPageTransition();
-    }
-    return nullptr;
+RefPtr<PageTransition> PageTransitionModelImpl::GetPageTransition() {
+  auto pageTransitionComponent =
+      ViewStackProcessor::GetInstance()->GetPageTransitionComponent();
+  if (pageTransitionComponent) {
+    return pageTransitionComponent->GetTopPageTransition();
+  }
+  return nullptr;
 }
 
-void PageTransitionModelImpl::CreateTransition(PageTransitionType type, const PageTransitionOption& option)
-{
-    RefPtr<PageTransition> pageTransitionInfo = AceType::MakeRefPtr<PageTransition>(type);
-    pageTransitionInfo->SetDuration(option.duration);
-    pageTransitionInfo->SetDelay(option.delay);
-    pageTransitionInfo->SetCurve(option.curve);
-    pageTransitionInfo->SetRouteType(option.routeType);
+void PageTransitionModelImpl::CreateTransition(
+    PageTransitionType type, const PageTransitionOption &option) {
+  RefPtr<PageTransition> pageTransitionInfo =
+      AceType::MakeRefPtr<PageTransition>(type);
+  pageTransitionInfo->SetDuration(option.duration);
+  pageTransitionInfo->SetDelay(option.delay);
+  pageTransitionInfo->SetCurve(option.curve);
+  pageTransitionInfo->SetRouteType(option.routeType);
 
-    auto pageTransitionComponent = ViewStackProcessor::GetInstance()->GetPageTransitionComponent();
-    if (pageTransitionComponent) {
-        pageTransitionComponent->PushPageTransition(pageTransitionInfo);
-    }
+  auto pageTransitionComponent =
+      ViewStackProcessor::GetInstance()->GetPageTransitionComponent();
+  if (pageTransitionComponent) {
+    pageTransitionComponent->PushPageTransition(pageTransitionInfo);
+  }
 }
 } // namespace OHOS::Ace::Framework

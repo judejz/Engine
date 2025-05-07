@@ -16,17 +16,17 @@
 #ifndef PLUGINS_HITRACEMETER_IOS_TRACE_IMPL_H
 #define PLUGINS_HITRACEMETER_IOS_TRACE_IMPL_H
 
-#include <memory>
 #include "plugins/hitrace_meter/trace.h"
+#include <memory>
 
 namespace OHOS::Plugin {
 class TraceImpl final : public Trace {
 public:
-    TraceImpl() = default;
-    ~TraceImpl() override = default;
+  TraceImpl() = default;
+  ~TraceImpl() override = default;
 
-    void AsyncTraceBegin(int32_t taskId, const char* name) override;
-    void AsyncTraceEnd(int32_t taskId, const char* name) override;
+  void AsyncTraceBegin(int32_t taskId, const char *name) override;
+  void AsyncTraceEnd(int32_t taskId, const char *name) override;
 };
 } // namespace OHOS::Plugin
 #endif // PLUGINS_HITRACEMETER_IOS_TRACE_IMPL_H

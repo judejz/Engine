@@ -26,48 +26,53 @@ namespace OHOS::Ace::Framework {
 
 class ImageModelImpl : public OHOS::Ace::ImageModel {
 public:
-    void SetAlt(const ImageSourceInfo& src) override;
-    void SetBorder(const Border& border) override;
-    void SetBackBorder() override;
-    void SetBlur(double blur) override;
-    void SetImageFit(ImageFit value) override;
-    void SetMatchTextDirection(bool value) override;
-    void SetFitOriginSize(bool value) override;
-    void SetOnComplete(std::function<void(const LoadImageSuccessEvent& info)>&& callback) override;
-    void SetOnError(std::function<void(const LoadImageFailEvent& info)>&& callback) override;
-    void SetSvgAnimatorFinishEvent(std::function<void()>&& callback) override;
-    void Create(const ImageInfoConfig& imageInfoConfig, RefPtr<PixelMap>& pixMap) override;
-    void SetImageSourceSize(const std::pair<Dimension, Dimension>& size) override;
-    void SetImageFill(const Color& color) override;
-    void SetImageInterpolation(ImageInterpolation iterpolation) override;
-    void SetImageRepeat(ImageRepeat imageRepeat) override;
-    void SetImageRenderMode(ImageRenderMode imageRenderMode) override;
-    bool IsSrcSvgImage() override;
-    void SetAutoResize(bool autoResize) override;
-    void SetResizableSlice(const ImageResizableSlice& slice) override {};
-    void SetResizableLattice(const RefPtr<DrawingLattice>& lattice) override {};
-    void ResetResizableLattice() override {};
-    void SetSyncMode(bool syncMode) override;
-    void SetColorFilterMatrix(const std::vector<float>& matrix) override;
-    void SetDrawingColorFilter(RefPtr<DrawingColorFilter>& colorFilter) override {};
-    void SetDraggable(bool draggable) override {}
-    void SetOnDragStart(NG::OnDragStartFunc&& onDragStart) override;
-    void SetOnDragEnter(NG::OnDragDropFunc&& onDragEnter) override;
-    void SetOnDragLeave(NG::OnDragDropFunc&& onDragLeave) override;
-    void SetOnDragMove(NG::OnDragDropFunc&& onDragMove) override;
-    void SetOnDrop(NG::OnDragDropFunc&& onDrop) override;
-    void SetCopyOption(const CopyOptions& copyOption) override;
-    bool UpdateDragItemInfo(DragItemInfo& itemInfo) override;
-    void SetSmoothEdge(float value)  override {}
-    void EnableAnalyzer(bool isEnableAnalyzer) override {}
-    void SetImageAnalyzerConfig(const ImageAnalyzerConfig& config) override {}
-    void SetImageAnalyzerConfig(void* config) override {}
-    void SetImageAIOptions(void* config) override {}
-    void ResetImage() override {}
-    void SetDynamicRangeMode(DynamicRangeMode dynamicRangeMode) override {}
-    void SetEnhancedImageQuality(AIImageQuality imageQuality) override {}
-    void CreateAnimation(const std::vector<ImageProperties>& imageList, int32_t duration, int32_t iteration) override {}
-    bool GetIsAnimation() override;
+  void SetAlt(const ImageSourceInfo &src) override;
+  void SetBorder(const Border &border) override;
+  void SetBackBorder() override;
+  void SetBlur(double blur) override;
+  void SetImageFit(ImageFit value) override;
+  void SetMatchTextDirection(bool value) override;
+  void SetFitOriginSize(bool value) override;
+  void SetOnComplete(std::function<void(const LoadImageSuccessEvent &info)>
+                         &&callback) override;
+  void SetOnError(
+      std::function<void(const LoadImageFailEvent &info)> &&callback) override;
+  void SetSvgAnimatorFinishEvent(std::function<void()> &&callback) override;
+  void Create(const ImageInfoConfig &imageInfoConfig,
+              RefPtr<PixelMap> &pixMap) override;
+  void SetImageSourceSize(const std::pair<Dimension, Dimension> &size) override;
+  void SetImageFill(const Color &color) override;
+  void SetImageInterpolation(ImageInterpolation iterpolation) override;
+  void SetImageRepeat(ImageRepeat imageRepeat) override;
+  void SetImageRenderMode(ImageRenderMode imageRenderMode) override;
+  bool IsSrcSvgImage() override;
+  void SetAutoResize(bool autoResize) override;
+  void SetResizableSlice(const ImageResizableSlice &slice) override{};
+  void SetResizableLattice(const RefPtr<DrawingLattice> &lattice) override{};
+  void ResetResizableLattice() override{};
+  void SetSyncMode(bool syncMode) override;
+  void SetColorFilterMatrix(const std::vector<float> &matrix) override;
+  void
+  SetDrawingColorFilter(RefPtr<DrawingColorFilter> &colorFilter) override{};
+  void SetDraggable(bool draggable) override {}
+  void SetOnDragStart(NG::OnDragStartFunc &&onDragStart) override;
+  void SetOnDragEnter(NG::OnDragDropFunc &&onDragEnter) override;
+  void SetOnDragLeave(NG::OnDragDropFunc &&onDragLeave) override;
+  void SetOnDragMove(NG::OnDragDropFunc &&onDragMove) override;
+  void SetOnDrop(NG::OnDragDropFunc &&onDrop) override;
+  void SetCopyOption(const CopyOptions &copyOption) override;
+  bool UpdateDragItemInfo(DragItemInfo &itemInfo) override;
+  void SetSmoothEdge(float value) override {}
+  void EnableAnalyzer(bool isEnableAnalyzer) override {}
+  void SetImageAnalyzerConfig(const ImageAnalyzerConfig &config) override {}
+  void SetImageAnalyzerConfig(void *config) override {}
+  void SetImageAIOptions(void *config) override {}
+  void ResetImage() override {}
+  void SetDynamicRangeMode(DynamicRangeMode dynamicRangeMode) override {}
+  void SetEnhancedImageQuality(AIImageQuality imageQuality) override {}
+  void CreateAnimation(const std::vector<ImageProperties> &imageList,
+                       int32_t duration, int32_t iteration) override {}
+  bool GetIsAnimation() override;
 };
 
 } // namespace OHOS::Ace::Framework

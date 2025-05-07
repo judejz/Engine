@@ -21,32 +21,29 @@
 namespace OHOS::Ace {
 
 enum class RefreshStatus {
-    // The default status.
-    INACTIVE = 0,
-    // While being dragged but not enough to trig refresh.
-    DRAG,
-    // Dragging enough to refresh, and less than the max distance.
-    OVER_DRAG,
-    // While it is refreshing.
-    REFRESH,
-    // While it will scroll back to the top after refreshing.
-    DONE,
+  // The default status.
+  INACTIVE = 0,
+  // While being dragged but not enough to trig refresh.
+  DRAG,
+  // Dragging enough to refresh, and less than the max distance.
+  OVER_DRAG,
+  // While it is refreshing.
+  REFRESH,
+  // While it will scroll back to the top after refreshing.
+  DONE,
 };
 
 class RefreshController : public AceType {
-    DECLARE_ACE_TYPE(RefreshController, AceType);
+  DECLARE_ACE_TYPE(RefreshController, AceType);
 
 public:
-    RefreshController() = default;
-    ~RefreshController() override = default;
+  RefreshController() = default;
+  ~RefreshController() override = default;
 
-    void SetRefresh(const WeakPtr<RenderNode>& refresh)
-    {
-        refresh_ = refresh;
-    }
+  void SetRefresh(const WeakPtr<RenderNode> &refresh) { refresh_ = refresh; }
 
 private:
-    WeakPtr<RenderNode> refresh_;
+  WeakPtr<RenderNode> refresh_;
 };
 
 } // namespace OHOS::Ace

@@ -17,9 +17,6 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_SCALAR_H
 
 namespace OHOS::Ace::Testing {
-inline float ConvertRadiusToSigma(float radius)
-{
-    return radius;
-}
+inline float ConvertRadiusToSigma(float radius) { return radius; }
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_SCALAR_H

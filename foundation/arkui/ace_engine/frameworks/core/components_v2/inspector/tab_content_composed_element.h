@@ -24,30 +24,31 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT TabContentComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(TabContentComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(TabContentComposedElement, InspectorComposedElement)
 
 public:
-    explicit TabContentComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~TabContentComposedElement() override = default;
+  explicit TabContentComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~TabContentComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetIcon() const;
-    std::string GetText() const;
-    std::string GetTabBar() const;
+  std::string GetIcon() const;
+  std::string GetText() const;
+  std::string GetTabBar() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return TabContentItemElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return TabContentItemElement::TypeId();
+  }
 
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<TabContentItemElement>(TabContentItemElement::TypeId());
-    }
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<TabContentItemElement>(
+        TabContentItemElement::TypeId());
+  }
+
 private:
-    RefPtr<TabContentItemElement> GetTabContentItemElement() const;
+  RefPtr<TabContentItemElement> GetTabContentItemElement() const;
 };
 
 } // namespace OHOS::Ace::V2

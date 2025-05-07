@@ -24,15 +24,16 @@ namespace OHOS::Ace::Framework {
 
 class JsEngineLoader {
 public:
-    virtual ~JsEngineLoader() = default;
+  virtual ~JsEngineLoader() = default;
 
-    static JsEngineLoader& Get(const char* sharedLibrary = nullptr);
-    static JsEngineLoader& GetDeclarative(const char* sharedLibrary = nullptr);
+  static JsEngineLoader &Get(const char *sharedLibrary = nullptr);
+  static JsEngineLoader &GetDeclarative(const char *sharedLibrary = nullptr);
 
-    virtual RefPtr<JsEngine> CreateJsEngine(int32_t instanceId) const = 0;
-    virtual RefPtr<JsEngine> CreateJsEngineUsingSharedRuntime(int32_t instanceId, void* runtime) const = 0;
-    virtual RefPtr<BaseCanvasBridge> CreateCanvasBridge() const = 0;
-    virtual RefPtr<BaseXComponentBridge> CreateXComponentBridge() const = 0;
+  virtual RefPtr<JsEngine> CreateJsEngine(int32_t instanceId) const = 0;
+  virtual RefPtr<JsEngine>
+  CreateJsEngineUsingSharedRuntime(int32_t instanceId, void *runtime) const = 0;
+  virtual RefPtr<BaseCanvasBridge> CreateCanvasBridge() const = 0;
+  virtual RefPtr<BaseXComponentBridge> CreateXComponentBridge() const = 0;
 };
 
 } // namespace OHOS::Ace::Framework

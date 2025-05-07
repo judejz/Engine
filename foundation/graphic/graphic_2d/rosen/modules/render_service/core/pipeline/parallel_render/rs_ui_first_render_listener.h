@@ -16,20 +16,21 @@
 #ifndef RENDER_SERVICE_PIPELINE_RS_UNI_RENDER_LISTENER_H
 #define RENDER_SERVICE_PIPELINE_RS_UNI_RENDER_LISTENER_H
 
-#include <ibuffer_consumer_listener.h>
 #include "common/rs_common_def.h"
 #include "pipeline/rs_surface_handler.h"
+#include <ibuffer_consumer_listener.h>
 
 namespace OHOS {
 namespace Rosen {
 class RSUIFirstRenderListener : public IBufferConsumerListener {
 public:
-    explicit RSUIFirstRenderListener(std::weak_ptr<RSSurfaceHandler> surfaceHandler);
-    ~RSUIFirstRenderListener() override;
-    void OnBufferAvailable() override;
+  explicit RSUIFirstRenderListener(
+      std::weak_ptr<RSSurfaceHandler> surfaceHandler);
+  ~RSUIFirstRenderListener() override;
+  void OnBufferAvailable() override;
 
 private:
-    std::weak_ptr<RSSurfaceHandler> surfaceHandler_;
+  std::weak_ptr<RSSurfaceHandler> surfaceHandler_;
 };
 } // namespace Rosen
 } // namespace OHOS

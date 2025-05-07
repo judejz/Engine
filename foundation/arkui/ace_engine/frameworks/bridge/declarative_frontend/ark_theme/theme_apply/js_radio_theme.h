@@ -17,51 +17,52 @@
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_RADIO_THEME_H
 
 #include "bridge/declarative_frontend/ark_theme/theme_apply/js_theme_utils.h"
-#include "core/components_ng/pattern/radio/radio_model.h"
 #include "core/components_ng/base/view_abstract_model.h"
+#include "core/components_ng/pattern/radio/radio_model.h"
 
 namespace OHOS::Ace::Framework {
 class JSRadioTheme {
 public:
-    static void ApplyTheme()
-    {
-        // check whether we have Theme for id or not
-        auto themeColors = JSThemeUtils::GetThemeColors();
-        if (!themeColors) {
-            // no need to apply custom theme colors
-            return;
-        }
-        RadioModel::GetInstance()->SetCheckedBackgroundColor(themeColors->CompBackgroundEmphasize());
-        RadioModel::GetInstance()->SetUncheckedBorderColor(themeColors->IconFourth());
-        RadioModel::GetInstance()->SetIndicatorColor(themeColors->IconOnPrimary());
+  static void ApplyTheme() {
+    // check whether we have Theme for id or not
+    auto themeColors = JSThemeUtils::GetThemeColors();
+    if (!themeColors) {
+      // no need to apply custom theme colors
+      return;
     }
+    RadioModel::GetInstance()->SetCheckedBackgroundColor(
+        themeColors->CompBackgroundEmphasize());
+    RadioModel::GetInstance()->SetUncheckedBorderColor(
+        themeColors->IconFourth());
+    RadioModel::GetInstance()->SetIndicatorColor(themeColors->IconOnPrimary());
+  }
 
-    static bool ObtainCheckedBackgroundColor(Color &color)
-    {
-        if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
-            color = themeColors->CompBackgroundEmphasize();
-            return true;
-        }
-        return false;
+  static bool ObtainCheckedBackgroundColor(Color &color) {
+    if (auto themeColors = JSThemeUtils::GetThemeColors();
+        themeColors.has_value()) {
+      color = themeColors->CompBackgroundEmphasize();
+      return true;
     }
+    return false;
+  }
 
-    static bool ObtainUncheckedBorderColor(Color &color)
-    {
-        if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
-            color = themeColors->IconFourth();
-            return true;
-        }
-        return false;
+  static bool ObtainUncheckedBorderColor(Color &color) {
+    if (auto themeColors = JSThemeUtils::GetThemeColors();
+        themeColors.has_value()) {
+      color = themeColors->IconFourth();
+      return true;
     }
+    return false;
+  }
 
-    static bool ObtainIndicatorColor(Color &color)
-    {
-        if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
-            color = themeColors->IconOnPrimary();
-            return true;
-        }
-        return false;
+  static bool ObtainIndicatorColor(Color &color) {
+    if (auto themeColors = JSThemeUtils::GetThemeColors();
+        themeColors.has_value()) {
+      color = themeColors->IconOnPrimary();
+      return true;
     }
+    return false;
+  }
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_RADIO_THEME_H

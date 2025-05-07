@@ -22,16 +22,16 @@ namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT CounterModelImpl : public CounterModel {
 public:
-    void Create() override;
-    void SetOnInc(CounterEventFunc&& onInc) override;
-    void SetOnDec(CounterEventFunc&& onDec) override;
-    void SetHeight(const Dimension& value) override;
-    void SetWidth(const Dimension& value) override;
-    void SetControlWidth(const Dimension& value) override;
-    void SetStateChange(bool value) override;
-    void SetBackgroundColor(const Color& value) override;
-    void SetEnableDec(bool enableDec) override;
-    void SetEnableInc(bool enableInc) override;
+  void Create() override;
+  void SetOnInc(CounterEventFunc &&onInc) override;
+  void SetOnDec(CounterEventFunc &&onDec) override;
+  void SetHeight(const Dimension &value) override;
+  void SetWidth(const Dimension &value) override;
+  void SetControlWidth(const Dimension &value) override;
+  void SetStateChange(bool value) override;
+  void SetBackgroundColor(const Color &value) override;
+  void SetEnableDec(bool enableDec) override;
+  void SetEnableInc(bool enableInc) override;
 };
 
 } // namespace OHOS::Ace::Framework

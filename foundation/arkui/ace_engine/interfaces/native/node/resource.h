@@ -19,9 +19,9 @@
 #include <string>
 
 struct ArkUI_Resource {
-    int32_t resId;
-    std::string src;
-    std::string bundleName;
-    std::string moduleName;
+  int32_t resId;
+  std::string src;
+  std::string bundleName;
+  std::string moduleName;
 };
 #endif

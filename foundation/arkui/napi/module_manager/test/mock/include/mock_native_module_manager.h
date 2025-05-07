@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef FOUNDATION_ACE_NAPI_MOCK_NATIVE_MODULE_MANAGER_H
 #define FOUNDATION_ACE_NAPI_MOCK_NATIVE_MODULE_MANAGER_H
 

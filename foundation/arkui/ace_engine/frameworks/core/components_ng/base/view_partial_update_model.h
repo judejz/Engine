@@ -30,51 +30,52 @@
 namespace OHOS::Ace {
 
 struct NodeInfoPU {
-    std::function<void()> appearFunc;
-    std::function<void()> didBuildFunc;
-    std::function<RefPtr<AceType>()> renderFunc;
-    std::function<void()> updateFunc;
-    std::function<void()> removeFunc;
-    std::function<void(const RefPtr<AceType>&)> updateNodeFunc;
-    std::function<void(const std::string&)> updateViewIdFunc;
-    std::function<void()> pageTransitionFunc;
-    std::function<void(NG::LayoutWrapper*)> measureFunc;
-    std::function<void(NG::LayoutWrapper*)> measureSizeFunc;
-    std::function<void(NG::LayoutWrapper*)> layoutFunc;
-    std::function<void(NG::LayoutWrapper*)> placeChildrenFunc;
-    std::function<void(bool)> reloadFunc;
-    std::function<RefPtr<AceType>()> completeReloadFunc;
-    std::function<void(int32_t)> nodeUpdateFunc;
-    std::function<bool(int32_t)> hasNodeUpdateFunc;
-    std::function<void(RefPtr<NG::CustomNodeBase>)> recycleCustomNodeFunc;
-    std::function<void(bool)> setActiveFunc;
-    std::function<void(const std::vector<std::string>&)> onDumpInfoFunc;
-    std::function<std::string()> onDumpInspectorFunc;
-    std::function<void*()> getThisFunc;
+  std::function<void()> appearFunc;
+  std::function<void()> didBuildFunc;
+  std::function<RefPtr<AceType>()> renderFunc;
+  std::function<void()> updateFunc;
+  std::function<void()> removeFunc;
+  std::function<void(const RefPtr<AceType> &)> updateNodeFunc;
+  std::function<void(const std::string &)> updateViewIdFunc;
+  std::function<void()> pageTransitionFunc;
+  std::function<void(NG::LayoutWrapper *)> measureFunc;
+  std::function<void(NG::LayoutWrapper *)> measureSizeFunc;
+  std::function<void(NG::LayoutWrapper *)> layoutFunc;
+  std::function<void(NG::LayoutWrapper *)> placeChildrenFunc;
+  std::function<void(bool)> reloadFunc;
+  std::function<RefPtr<AceType>()> completeReloadFunc;
+  std::function<void(int32_t)> nodeUpdateFunc;
+  std::function<bool(int32_t)> hasNodeUpdateFunc;
+  std::function<void(RefPtr<NG::CustomNodeBase>)> recycleCustomNodeFunc;
+  std::function<void(bool)> setActiveFunc;
+  std::function<void(const std::vector<std::string> &)> onDumpInfoFunc;
+  std::function<std::string()> onDumpInspectorFunc;
+  std::function<void *()> getThisFunc;
 
-    bool hasMeasureOrLayout = false;
-    bool isStatic = false;
-    bool isCustomTitle = false;
-    int32_t codeRow = -1;
-    int32_t codeCol = -1;
+  bool hasMeasureOrLayout = false;
+  bool isStatic = false;
+  bool isCustomTitle = false;
+  int32_t codeRow = -1;
+  int32_t codeCol = -1;
 
-    std::string jsViewName;
-    bool isV2 = false;
-    NG::ExtraInfo extraInfo;
+  std::string jsViewName;
+  bool isV2 = false;
+  NG::ExtraInfo extraInfo;
 };
 
 using UpdateTask = std::tuple<int32_t, RefPtr<AceType>, RefPtr<AceType>>;
 
 class ACE_FORCE_EXPORT ViewPartialUpdateModel {
 public:
-    static ViewPartialUpdateModel* GetInstance();
-    virtual ~ViewPartialUpdateModel() = default;
+  static ViewPartialUpdateModel *GetInstance();
+  virtual ~ViewPartialUpdateModel() = default;
 
-    virtual RefPtr<AceType> CreateNode(NodeInfoPU&& info) = 0;
-    virtual bool MarkNeedUpdate(const WeakPtr<AceType>& node) = 0;
-    virtual void FlushUpdateTask(const UpdateTask& task) = 0;
-    virtual void FinishUpdate(
-        const WeakPtr<AceType>& viewNode, int32_t id, std::function<void(const UpdateTask&)>&& emplaceTaskFunc) = 0;
+  virtual RefPtr<AceType> CreateNode(NodeInfoPU &&info) = 0;
+  virtual bool MarkNeedUpdate(const WeakPtr<AceType> &node) = 0;
+  virtual void FlushUpdateTask(const UpdateTask &task) = 0;
+  virtual void
+  FinishUpdate(const WeakPtr<AceType> &viewNode, int32_t id,
+               std::function<void(const UpdateTask &)> &&emplaceTaskFunc) = 0;
 };
 
 } // namespace OHOS::Ace

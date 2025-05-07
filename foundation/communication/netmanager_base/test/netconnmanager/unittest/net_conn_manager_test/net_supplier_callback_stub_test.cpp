@@ -15,9 +15,9 @@
 
 #include <gtest/gtest.h>
 
+#include "common_net_conn_callback_test.h"
 #include "net_manager_constants.h"
 #include "net_supplier_callback_stub.h"
-#include "common_net_conn_callback_test.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -27,19 +27,20 @@ using namespace testing::ext;
 
 class NetSupplierCallbackStubTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 
-    static inline std::shared_ptr<NetSupplierCallbackStubTestCb> supplierCbStub_ = nullptr;
+  static inline std::shared_ptr<NetSupplierCallbackStubTestCb> supplierCbStub_ =
+      nullptr;
 };
 
-void NetSupplierCallbackStubTest::SetUpTestCase()
-{
-    supplierCbStub_ = std::make_shared<NetSupplierCallbackStubTestCb>();
-    sptr<NetSupplierCallbackBase> callback = new (std::nothrow) NetSupplierCallbackBaseTestCb();
-    supplierCbStub_->RegisterSupplierCallbackImpl(callback);
+void NetSupplierCallbackStubTest::SetUpTestCase() {
+  supplierCbStub_ = std::make_shared<NetSupplierCallbackStubTestCb>();
+  sptr<NetSupplierCallbackBase> callback =
+      new (std::nothrow) NetSupplierCallbackBaseTestCb();
+  supplierCbStub_->RegisterSupplierCallbackImpl(callback);
 }
 
 void NetSupplierCallbackStubTest::TearDownTestCase() {}
@@ -48,79 +49,83 @@ void NetSupplierCallbackStubTest::SetUp() {}
 
 void NetSupplierCallbackStubTest::TearDown() {}
 
-HWTEST_F(NetSupplierCallbackStubTest, RequestNetwork001, TestSize.Level1)
-{
-    std::string ident = "testsupid";
-    std::set<NetCap> netCaps;
-    netCaps.insert(NetCap::NET_CAPABILITY_NOT_METERED);
-    MessageParcel data;
-    if (!data.WriteInterfaceToken(NetSupplierCallbackStub::GetDescriptor())) {
-        return;
-    }
-    if (!data.WriteString(ident)) {
-        return;
-    }
-    uint32_t size = static_cast<uint32_t>(netCaps.size());
-    if (!data.WriteUint32(size)) {
-        return;
-    }
-    for (auto netCap : netCaps) {
-        data.WriteInt32(static_cast<uint32_t>(netCap));
-    }
+HWTEST_F(NetSupplierCallbackStubTest, RequestNetwork001, TestSize.Level1) {
+  std::string ident = "testsupid";
+  std::set<NetCap> netCaps;
+  netCaps.insert(NetCap::NET_CAPABILITY_NOT_METERED);
+  MessageParcel data;
+  if (!data.WriteInterfaceToken(NetSupplierCallbackStub::GetDescriptor())) {
+    return;
+  }
+  if (!data.WriteString(ident)) {
+    return;
+  }
+  uint32_t size = static_cast<uint32_t>(netCaps.size());
+  if (!data.WriteUint32(size)) {
+    return;
+  }
+  for (auto netCap : netCaps) {
+    data.WriteInt32(static_cast<uint32_t>(netCap));
+  }
 
-    MessageParcel reply;
-    MessageOption option;
-    int32_t ret = supplierCbStub_->OnRemoteRequest(100, data, reply, option);
-    EXPECT_NE(ret, NETMANAGER_SUCCESS);
+  MessageParcel reply;
+  MessageOption option;
+  int32_t ret = supplierCbStub_->OnRemoteRequest(100, data, reply, option);
+  EXPECT_NE(ret, NETMANAGER_SUCCESS);
 
-    ret = supplierCbStub_->OnRemoteRequest(
-        static_cast<uint32_t>(SupplierInterfaceCode::NET_SUPPLIER_REQUEST_NETWORK), data, reply, option);
-    EXPECT_NE(ret, NETMANAGER_SUCCESS);
+  ret = supplierCbStub_->OnRemoteRequest(
+      static_cast<uint32_t>(
+          SupplierInterfaceCode::NET_SUPPLIER_REQUEST_NETWORK),
+      data, reply, option);
+  EXPECT_NE(ret, NETMANAGER_SUCCESS);
 
-    MessageParcel dataOk;
-    if (!dataOk.WriteInterfaceToken(NetSupplierCallbackStub::GetDescriptor())) {
-        return;
-    }
-    if (!dataOk.WriteString(ident)) {
-        return;
-    }
-    size = static_cast<uint32_t>(netCaps.size());
-    if (!dataOk.WriteUint32(size)) {
-        return;
-    }
-    for (auto netCap : netCaps) {
-        dataOk.WriteInt32(static_cast<uint32_t>(netCap));
-    }
-    ret = supplierCbStub_->OnRemoteRequest(
-        static_cast<uint32_t>(SupplierInterfaceCode::NET_SUPPLIER_REQUEST_NETWORK), dataOk, reply, option);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  MessageParcel dataOk;
+  if (!dataOk.WriteInterfaceToken(NetSupplierCallbackStub::GetDescriptor())) {
+    return;
+  }
+  if (!dataOk.WriteString(ident)) {
+    return;
+  }
+  size = static_cast<uint32_t>(netCaps.size());
+  if (!dataOk.WriteUint32(size)) {
+    return;
+  }
+  for (auto netCap : netCaps) {
+    dataOk.WriteInt32(static_cast<uint32_t>(netCap));
+  }
+  ret = supplierCbStub_->OnRemoteRequest(
+      static_cast<uint32_t>(
+          SupplierInterfaceCode::NET_SUPPLIER_REQUEST_NETWORK),
+      dataOk, reply, option);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
-HWTEST_F(NetSupplierCallbackStubTest, ReleaseNetwork001, TestSize.Level1)
-{
-    std::string ident = "testsupid";
-    std::set<NetCap> netCaps;
-    netCaps.insert(NetCap::NET_CAPABILITY_NOT_METERED);
-    MessageParcel data;
-    if (!data.WriteInterfaceToken(NetSupplierCallbackStub::GetDescriptor())) {
-        return;
-    }
-    if (!data.WriteString(ident)) {
-        return;
-    }
-    uint32_t size = static_cast<uint32_t>(netCaps.size());
-    if (!data.WriteUint32(size)) {
-        return;
-    }
-    for (auto netCap : netCaps) {
-        data.WriteInt32(static_cast<uint32_t>(netCap));
-    }
+HWTEST_F(NetSupplierCallbackStubTest, ReleaseNetwork001, TestSize.Level1) {
+  std::string ident = "testsupid";
+  std::set<NetCap> netCaps;
+  netCaps.insert(NetCap::NET_CAPABILITY_NOT_METERED);
+  MessageParcel data;
+  if (!data.WriteInterfaceToken(NetSupplierCallbackStub::GetDescriptor())) {
+    return;
+  }
+  if (!data.WriteString(ident)) {
+    return;
+  }
+  uint32_t size = static_cast<uint32_t>(netCaps.size());
+  if (!data.WriteUint32(size)) {
+    return;
+  }
+  for (auto netCap : netCaps) {
+    data.WriteInt32(static_cast<uint32_t>(netCap));
+  }
 
-    MessageParcel reply;
-    MessageOption option;
-    int32_t ret = supplierCbStub_->OnRemoteRequest(
-        static_cast<uint32_t>(SupplierInterfaceCode::NET_SUPPLIER_RELEASE_NETWORK), data, reply, option);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  MessageParcel reply;
+  MessageOption option;
+  int32_t ret = supplierCbStub_->OnRemoteRequest(
+      static_cast<uint32_t>(
+          SupplierInterfaceCode::NET_SUPPLIER_RELEASE_NETWORK),
+      data, reply, option);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

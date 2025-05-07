@@ -34,80 +34,75 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 using namespace std;
 
-static FileEntity *GetFileEntity(napi_env env, napi_value raf_entity)
-{
-    auto rafEntity = NClass::GetEntityOf<FileEntity>(env, raf_entity);
-    if (!rafEntity) {
-        UniError(EINVAL, true).ThrowErr(env);
-        return nullptr;
-    }
-    if (!rafEntity->fd_) {
-        UniError(EINVAL, true).ThrowErr(env);
-        return nullptr;
-    }
-    return rafEntity;
+static FileEntity *GetFileEntity(napi_env env, napi_value raf_entity) {
+  auto rafEntity = NClass::GetEntityOf<FileEntity>(env, raf_entity);
+  if (!rafEntity) {
+    UniError(EINVAL, true).ThrowErr(env);
+    return nullptr;
+  }
+  if (!rafEntity->fd_) {
+    UniError(EINVAL, true).ThrowErr(env);
+    return nullptr;
+  }
+  return rafEntity;
 }
 
-napi_value FileNExporter::GetFD(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
-        UniError(EINVAL, true).ThrowErr(env);
-        return nullptr;
-    }
-    auto rafEntity = GetFileEntity(env, funcArg.GetThisVar());
-    if (!rafEntity) {
-        return nullptr;
-    }
-    return NVal::CreateInt32(env, rafEntity->fd_.get()->GetFD()).val_;
+napi_value FileNExporter::GetFD(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
+    UniError(EINVAL, true).ThrowErr(env);
+    return nullptr;
+  }
+  auto rafEntity = GetFileEntity(env, funcArg.GetThisVar());
+  if (!rafEntity) {
+    return nullptr;
+  }
+  return NVal::CreateInt32(env, rafEntity->fd_.get()->GetFD()).val_;
 }
 
-napi_value FileNExporter::Constructor(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
-        UniError(EINVAL, true).ThrowErr(env);
-        return nullptr;
-    }
+napi_value FileNExporter::Constructor(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
+    UniError(EINVAL, true).ThrowErr(env);
+    return nullptr;
+  }
 
-    auto rafEntity = make_unique<FileEntity>();
-    if (!NClass::SetEntityFor<FileEntity>(env, funcArg.GetThisVar(), move(rafEntity))) {
-        UniError(EIO, true).ThrowErr(env);
-        return nullptr;
-    }
-    return funcArg.GetThisVar();
+  auto rafEntity = make_unique<FileEntity>();
+  if (!NClass::SetEntityFor<FileEntity>(env, funcArg.GetThisVar(),
+                                        move(rafEntity))) {
+    UniError(EIO, true).ThrowErr(env);
+    return nullptr;
+  }
+  return funcArg.GetThisVar();
 }
 
-bool FileNExporter::Export()
-{
-    vector<napi_property_descriptor> props = {
-        NVal::DeclareNapiGetter("fd", GetFD),
-    };
+bool FileNExporter::Export() {
+  vector<napi_property_descriptor> props = {
+      NVal::DeclareNapiGetter("fd", GetFD),
+  };
 
-    string className = GetClassName();
-    bool succ = false;
-    napi_value classValue = nullptr;
-    tie(succ, classValue) = NClass::DefineClass(exports_.env_, className,
-        FileNExporter::Constructor, move(props));
-    if (!succ) {
-        UniError(EIO, true).ThrowErr(exports_.env_);
-        return false;
-    }
-    succ = NClass::SaveClass(exports_.env_, className, classValue);
-    if (!succ) {
-        UniError(EIO, true).ThrowErr(exports_.env_);
-        return false;
-    }
+  string className = GetClassName();
+  bool succ = false;
+  napi_value classValue = nullptr;
+  tie(succ, classValue) = NClass::DefineClass(
+      exports_.env_, className, FileNExporter::Constructor, move(props));
+  if (!succ) {
+    UniError(EIO, true).ThrowErr(exports_.env_);
+    return false;
+  }
+  succ = NClass::SaveClass(exports_.env_, className, classValue);
+  if (!succ) {
+    UniError(EIO, true).ThrowErr(exports_.env_);
+    return false;
+  }
 
-    return exports_.AddProp(className, classValue);
+  return exports_.AddProp(className, classValue);
 }
 
-string FileNExporter::GetClassName()
-{
-    return FileNExporter::className_;
-}
+string FileNExporter::GetClassName() { return FileNExporter::className_; }
 
-FileNExporter::FileNExporter(napi_env env, napi_value exports) : NExporter(env, exports) {}
+FileNExporter::FileNExporter(napi_env env, napi_value exports)
+    : NExporter(env, exports) {}
 FileNExporter::~FileNExporter() {}
 } // namespace ModuleFileIO
 } // namespace DistributedFS

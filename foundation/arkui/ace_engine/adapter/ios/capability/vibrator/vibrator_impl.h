@@ -22,11 +22,11 @@ namespace OHOS::Ace::Platform {
 
 class VibratorImpl : public Vibrator {
 public:
-    explicit VibratorImpl(const RefPtr<TaskExecutor>& taskExecutor);
-    ~VibratorImpl() override = default;
+  explicit VibratorImpl(const RefPtr<TaskExecutor> &taskExecutor);
+  ~VibratorImpl() override = default;
 
-    void Vibrate(int32_t duration) override;
-    void Vibrate(const std::string& effectId) override;
+  void Vibrate(int32_t duration) override;
+  void Vibrate(const std::string &effectId) override;
 };
 
 } // namespace OHOS::Ace::Platform

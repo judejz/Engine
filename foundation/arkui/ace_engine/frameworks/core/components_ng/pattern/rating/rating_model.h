@@ -24,26 +24,26 @@
 #include "base/utils/macros.h"
 
 namespace OHOS::Ace {
-using ChangeEvent = std::function<void(const std::string&)>;
+using ChangeEvent = std::function<void(const std::string &)>;
 class ACE_FORCE_EXPORT RatingModel {
 public:
-    static RatingModel* GetInstance();
-    virtual ~RatingModel() = default;
+  static RatingModel *GetInstance();
+  virtual ~RatingModel() = default;
 
-    virtual void Create(double rating, bool indicator) = 0;
-    virtual void SetRatingScore(double value) = 0;
-    virtual void SetIndicator(bool value) = 0;
-    virtual void SetStars(int32_t value) = 0;
-    virtual void SetStepSize(double value) = 0;
-    virtual void SetForegroundSrc(const std::string& value, bool flag) = 0;
-    virtual void SetSecondarySrc(const std::string& value, bool flag) = 0;
-    virtual void SetBackgroundSrc(const std::string& value, bool flag) = 0;
-    virtual void SetOnChange(ChangeEvent&& onChange) = 0;
-    virtual void SetOnChangeEvent(ChangeEvent&& onChangeEvent) = 0;
+  virtual void Create(double rating, bool indicator) = 0;
+  virtual void SetRatingScore(double value) = 0;
+  virtual void SetIndicator(bool value) = 0;
+  virtual void SetStars(int32_t value) = 0;
+  virtual void SetStepSize(double value) = 0;
+  virtual void SetForegroundSrc(const std::string &value, bool flag) = 0;
+  virtual void SetSecondarySrc(const std::string &value, bool flag) = 0;
+  virtual void SetBackgroundSrc(const std::string &value, bool flag) = 0;
+  virtual void SetOnChange(ChangeEvent &&onChange) = 0;
+  virtual void SetOnChangeEvent(ChangeEvent &&onChangeEvent) = 0;
 
 private:
-    static std::unique_ptr<RatingModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<RatingModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RATING_RATING_MODEL_H

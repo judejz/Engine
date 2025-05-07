@@ -13,21 +13,20 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "limit_number.h"
 #include "pipeline/rs_render_service.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
 
-
 namespace OHOS::Rosen {
 class RSRenderServiceUnitTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSRenderServiceUnitTest::SetUpTestCase() {}
@@ -41,10 +40,9 @@ void RSRenderServiceUnitTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issueI7G75T
  */
-HWTEST_F(RSRenderServiceUnitTest, TestRemoveConnection001, TestSize.Level1)
-{
-    sptr<RSRenderService> renderService(new RSRenderService());
-    ASSERT_NE(renderService, nullptr);
-    renderService->RemoveConnection(nullptr);
+HWTEST_F(RSRenderServiceUnitTest, TestRemoveConnection001, TestSize.Level1) {
+  sptr<RSRenderService> renderService(new RSRenderService());
+  ASSERT_NE(renderService, nullptr);
+  renderService->RemoveConnection(nullptr);
 }
 } // namespace OHOS::Rosen

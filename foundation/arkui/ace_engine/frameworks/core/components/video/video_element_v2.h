@@ -22,28 +22,31 @@
 namespace OHOS::Ace {
 
 class VideoElementV2 : public VideoElement {
-    DECLARE_ACE_TYPE(VideoElementV2, VideoElement);
+  DECLARE_ACE_TYPE(VideoElementV2, VideoElement);
 
 public:
-    VideoElementV2() = default;
-    ~VideoElementV2() override = default;
+  VideoElementV2() = default;
+  ~VideoElementV2() override = default;
 
-    void SetNewComponent(const RefPtr<Component>& newComponent) override;
+  void SetNewComponent(const RefPtr<Component> &newComponent) override;
 
 protected:
-    void InitStatus(const RefPtr<VideoComponent>& videoComponent) override;
-    void OnPreFullScreen(bool isPortrait) override;
-    RefPtr<Component> GetRootComponent();
-    void UpdateVideoComponent(const RefPtr<VideoComponentV2>& videoComponent);
-    RefPtr<Component> FireFullscreen(bool isFullScreen, const WeakPtr<Player>& player, const WeakPtr<Texture>& texture);
-    RefPtr<Component> FireFullscreen(bool isFullScreen, bool isPlaying, const WeakPtr<Texture>& texture);
-    RefPtr<Component> GetEventComponents(const RefPtr<Component>& videoChild);
+  void InitStatus(const RefPtr<VideoComponent> &videoComponent) override;
+  void OnPreFullScreen(bool isPortrait) override;
+  RefPtr<Component> GetRootComponent();
+  void UpdateVideoComponent(const RefPtr<VideoComponentV2> &videoComponent);
+  RefPtr<Component> FireFullscreen(bool isFullScreen,
+                                   const WeakPtr<Player> &player,
+                                   const WeakPtr<Texture> &texture);
+  RefPtr<Component> FireFullscreen(bool isFullScreen, bool isPlaying,
+                                   const WeakPtr<Texture> &texture);
+  RefPtr<Component> GetEventComponents(const RefPtr<Component> &videoChild);
 
 private:
-    bool isFullscreen_ = false;
-    RefPtr<VideoComponentV2> videoComponent_;
-    RefPtr<Component> originComponent_;
-    std::unordered_map<std::string, RefPtr<Component>> map_;
+  bool isFullscreen_ = false;
+  RefPtr<VideoComponentV2> videoComponent_;
+  RefPtr<Component> originComponent_;
+  std::unordered_map<std::string, RefPtr<Component>> map_;
 };
 
 } // namespace OHOS::Ace

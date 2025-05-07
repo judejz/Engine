@@ -25,22 +25,22 @@ namespace Rosen {
 namespace TextEngine {
 class TexgineTextBlob {
 public:
-    /*
-     * @brief Return the pointer of SkTextBlob to prepare the paint info
-     */
-    std::shared_ptr<RSTextBlob> GetTextBlob() const;
+  /*
+   * @brief Return the pointer of SkTextBlob to prepare the paint info
+   */
+  std::shared_ptr<RSTextBlob> GetTextBlob() const;
 
-    /*
-     * @brief Sets SkTextBlob to TexgineTextBlob
-     */
-    void SetTextBlob(const std::shared_ptr<RSTextBlob> textBlob);
+  /*
+   * @brief Sets SkTextBlob to TexgineTextBlob
+   */
+  void SetTextBlob(const std::shared_ptr<RSTextBlob> textBlob);
 
-    void GetGlyphIDs(std::vector<uint16_t>& glyphIds);
+  void GetGlyphIDs(std::vector<uint16_t> &glyphIds);
 
-    RSPath GetPathbyGlyphID(const uint16_t& glyphId);
+  RSPath GetPathbyGlyphID(const uint16_t &glyphId);
 
 private:
-    std::shared_ptr<RSTextBlob> textBlob_ = nullptr;
+  std::shared_ptr<RSTextBlob> textBlob_ = nullptr;
 };
 } // namespace TextEngine
 } // namespace Rosen

@@ -20,34 +20,39 @@
 
 #include <gtest/gtest.h>
 
-#include <surface.h>
 #include "fence.h"
 #include "iconsumer_surface.h"
+#include <surface.h>
 
 namespace OHOS {
 class FenceFdTest : public testing::Test, public IBufferConsumerListenerClazz {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
 
-    virtual void OnBufferAvailable() override;
+  virtual void OnBufferAvailable() override;
 
-    static inline BufferRequestConfig requestConfig = {
-        .width = 0x100,
-        .height = 0x100,
-        .strideAlignment = 0x8,
-        .format = GRAPHIC_PIXEL_FMT_RGBA_8888,
-        .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
-        .timeout = 0,
-    };
-    static inline BufferFlushConfig flushConfig = {
-        .damage = { .w = 0x100, .h = 0x100, },
-    };
-    static inline int64_t timestamp = 0;
-    static inline Rect damage = {};
-    static inline sptr<IConsumerSurface> csurf = nullptr;
-    static inline sptr<IBufferProducer> producer = nullptr;
-    static inline sptr<Surface> psurf = nullptr;
+  static inline BufferRequestConfig requestConfig = {
+      .width = 0x100,
+      .height = 0x100,
+      .strideAlignment = 0x8,
+      .format = GRAPHIC_PIXEL_FMT_RGBA_8888,
+      .usage =
+          BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
+      .timeout = 0,
+  };
+  static inline BufferFlushConfig flushConfig = {
+      .damage =
+          {
+              .w = 0x100,
+              .h = 0x100,
+          },
+  };
+  static inline int64_t timestamp = 0;
+  static inline Rect damage = {};
+  static inline sptr<IConsumerSurface> csurf = nullptr;
+  static inline sptr<IBufferProducer> producer = nullptr;
+  static inline sptr<Surface> psurf = nullptr;
 };
 } // namespace OHOS
 

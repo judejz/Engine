@@ -22,52 +22,42 @@
 namespace OHOS::Ace {
 
 class SvgComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(SvgComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(SvgComponent, ComponentGroup);
 
 public:
-    SvgComponent();
-    explicit SvgComponent(const std::list<RefPtr<Component>>& children);
-    ~SvgComponent() override = default;
-    void InitDeclaration();
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
-    void SetX(const Dimension& x);
-    const Dimension& GetX() const;
-    void SetY(const Dimension& y);
-    const Dimension& GetY() const;
-    void SetWidth(const Dimension& width);
-    const Dimension& GetWidth() const;
-    void SetHeight(const Dimension& height);
-    const Dimension& GetHeight() const;
-    void SetViewBox(const Rect& viewBox);
-    const Rect& GetViewBox() const;
-    void SetAutoMirror(bool autoMirror);
-    bool GetAutoMirror() const;
-    void SetDeclaration(const RefPtr<SvgDeclaration>& declaration);
+  SvgComponent();
+  explicit SvgComponent(const std::list<RefPtr<Component>> &children);
+  ~SvgComponent() override = default;
+  void InitDeclaration();
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  void SetX(const Dimension &x);
+  const Dimension &GetX() const;
+  void SetY(const Dimension &y);
+  const Dimension &GetY() const;
+  void SetWidth(const Dimension &width);
+  const Dimension &GetWidth() const;
+  void SetHeight(const Dimension &height);
+  const Dimension &GetHeight() const;
+  void SetViewBox(const Rect &viewBox);
+  const Rect &GetViewBox() const;
+  void SetAutoMirror(bool autoMirror);
+  bool GetAutoMirror() const;
+  void SetDeclaration(const RefPtr<SvgDeclaration> &declaration);
 
-    void MarkIsRoot(bool isRoot)
-    {
-        isRoot_ = isRoot;
-    }
+  void MarkIsRoot(bool isRoot) { isRoot_ = isRoot; }
 
-    bool IsRoot() const
-    {
-        return isRoot_;
-    }
+  bool IsRoot() const { return isRoot_; }
 
-    const RefPtr<SvgDeclaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
+  const RefPtr<SvgDeclaration> &GetDeclaration() const { return declaration_; }
 
-    void Inherit(const RefPtr<SvgBaseDeclaration>& parent)
-    {
-        declaration_->Inherit(parent);
-    }
+  void Inherit(const RefPtr<SvgBaseDeclaration> &parent) {
+    declaration_->Inherit(parent);
+  }
 
 private:
-    RefPtr<SvgDeclaration> declaration_;
-    bool isRoot_ = false;
+  RefPtr<SvgDeclaration> declaration_;
+  bool isRoot_ = false;
 };
 
 } // namespace OHOS::Ace

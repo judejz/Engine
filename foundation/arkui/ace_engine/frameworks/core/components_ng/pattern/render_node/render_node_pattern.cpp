@@ -17,8 +17,5 @@
 #include "core/components_ng/pattern/pattern.h"
 
 namespace OHOS::Ace::NG {
-void RenderNodePattern::OnModifyDone()
-{
-    Pattern::OnModifyDone();
-}
-}
+void RenderNodePattern::OnModifyDone() { Pattern::OnModifyDone(); }
+} // namespace OHOS::Ace::NG

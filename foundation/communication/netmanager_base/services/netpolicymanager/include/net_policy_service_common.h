@@ -22,21 +22,22 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetPolicyServiceCommon : public NetPolicyBaseService {
 public:
-    /**
-     * Reset net policies.
-     *
-     * @return Returns 0 success.
-     */
-    int32_t ResetPolicies() override;
+  /**
+   * Reset net policies.
+   *
+   * @return Returns 0 success.
+   */
+  int32_t ResetPolicies() override;
 
-    /**
-     * Get the status whether the specified uid app can access the metered network or non-metered network.
-     *
-     * @param uid The specified UID of application.
-     * @param metered Indicates metered network or non-metered network.
-     * @return Returns it's allowed or not to access the network.
-     */
-    bool IsUidNetAllowed(uint32_t uid, bool metered) override;
+  /**
+   * Get the status whether the specified uid app can access the metered network
+   * or non-metered network.
+   *
+   * @param uid The specified UID of application.
+   * @param metered Indicates metered network or non-metered network.
+   * @return Returns it's allowed or not to access the network.
+   */
+  bool IsUidNetAllowed(uint32_t uid, bool metered) override;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

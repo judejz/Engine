@@ -26,130 +26,106 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT InspectorFunctionImpl : public AceType {
-    DECLARE_ACE_TYPE(InspectorFunctionImpl, AceType);
+  DECLARE_ACE_TYPE(InspectorFunctionImpl, AceType);
 
 public:
-    InspectorFunctionImpl() = default;
-    ~InspectorFunctionImpl() override = default;
+  InspectorFunctionImpl() = default;
+  ~InspectorFunctionImpl() override = default;
 
-    void UpdateEventInfo(BaseEventInfo& info)
-    {
-        if (updateEventInfoimpl_) {
-            updateEventInfoimpl_(info);
-        }
+  void UpdateEventInfo(BaseEventInfo &info) {
+    if (updateEventInfoimpl_) {
+      updateEventInfoimpl_(info);
     }
+  }
 
-    void SetUpdateEventInfoImpl(const std::function<void(BaseEventInfo&)>& impl)
-    {
-        updateEventInfoimpl_ = impl;
-    }
+  void
+  SetUpdateEventInfoImpl(const std::function<void(BaseEventInfo &)> &impl) {
+    updateEventInfoimpl_ = impl;
+  }
 
 private:
-    std::function<void(BaseEventInfo&)> updateEventInfoimpl_;
+  std::function<void(BaseEventInfo &)> updateEventInfoimpl_;
 };
 
 class ACE_EXPORT InspectorComposedComponent : public ComposedComponent {
-    DECLARE_ACE_TYPE(InspectorComposedComponent, ComposedComponent);
+  DECLARE_ACE_TYPE(InspectorComposedComponent, ComposedComponent);
 
 public:
-    using ComposedComponent::ComposedComponent;
-    ~InspectorComposedComponent() override = default;
+  using ComposedComponent::ComposedComponent;
+  ~InspectorComposedComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
-    bool IsInspector() override
-    {
-        return true;
-    }
-    void AddElementToAccessibilityManager(const RefPtr<ComposedElement>& composedElement);
+  RefPtr<Element> CreateElement() override;
+  bool IsInspector() override { return true; }
+  void AddElementToAccessibilityManager(
+      const RefPtr<ComposedElement> &composedElement);
 
-    void SetAccessibilityGroup(bool accessibilitygroup)
-    {
-        accessibilitygroup_ = accessibilitygroup;
-    }
+  void SetAccessibilityGroup(bool accessibilitygroup) {
+    accessibilitygroup_ = accessibilitygroup;
+  }
 
-    void SetAccessibilitytext(const std::string& accessibilitytext)
-    {
-        accessibilitytext_ = accessibilitytext;
-    }
+  void SetAccessibilitytext(const std::string &accessibilitytext) {
+    accessibilitytext_ = accessibilitytext;
+  }
 
-    void SetAccessibilityDescription(const std::string& accessibilitydescription)
-    {
-        accessibilitydescription_ = accessibilitydescription;
-    }
+  void
+  SetAccessibilityDescription(const std::string &accessibilitydescription) {
+    accessibilitydescription_ = accessibilitydescription;
+  }
 
-    void SetAccessibilityImportance(const std::string& accessibilityimportance)
-    {
-        accessibilityimportance_ = accessibilityimportance;
-    }
+  void SetAccessibilityImportance(const std::string &accessibilityimportance) {
+    accessibilityimportance_ = accessibilityimportance;
+  }
 
-    void SetAccessibilityEvent(const EventMarker& accessibilityEvent)
-    {
-        accessibilityEvent_ = accessibilityEvent;
-    }
+  void SetAccessibilityEvent(const EventMarker &accessibilityEvent) {
+    accessibilityEvent_ = accessibilityEvent;
+  }
 
-    bool IsAccessibilityGroup() const
-    {
-        return accessibilitygroup_;
-    }
+  bool IsAccessibilityGroup() const { return accessibilitygroup_; }
 
-    const std::string& GetAccessibilityText() const
-    {
-        return accessibilitytext_;
-    }
+  const std::string &GetAccessibilityText() const { return accessibilitytext_; }
 
-    const std::string& GetAccessibilityDescription() const
-    {
-        return accessibilitydescription_;
-    }
+  const std::string &GetAccessibilityDescription() const {
+    return accessibilitydescription_;
+  }
 
-    const std::string& GetAccessibilityImportance() const
-    {
-        return accessibilityimportance_;
-    }
+  const std::string &GetAccessibilityImportance() const {
+    return accessibilityimportance_;
+  }
 
-    const EventMarker& GetAccessibilityEvent() const
-    {
-        return accessibilityEvent_;
-    }
+  const EventMarker &GetAccessibilityEvent() const {
+    return accessibilityEvent_;
+  }
 
-    const RefPtr<InspectorFunctionImpl>& GetInspectorFunctionImpl() const
-    {
-        return inspectorFunctionImpl_;
-    }
+  const RefPtr<InspectorFunctionImpl> &GetInspectorFunctionImpl() const {
+    return inspectorFunctionImpl_;
+  }
 
-    void SetDebugLine(std::string debugLine)
-    {
-        debugLine_ = debugLine;
-    }
+  void SetDebugLine(std::string debugLine) { debugLine_ = debugLine; }
 
-    std::string GetDebugLine()
-    {
-        return debugLine_;
-    }
+  std::string GetDebugLine() { return debugLine_; }
 
-    void SetViewId(std::string viewId)
-    {
-        viewId_ = viewId;
-    }
+  void SetViewId(std::string viewId) { viewId_ = viewId; }
 
-    static bool HasInspectorFinished(std::string tag);
-    static std::string GetEtsTag(const std::string& tag);
-    static RefPtr<AccessibilityManager> GetAccessibilityManager();
-    static RefPtr<AccessibilityNode> CreateAccessibilityNode(
-        const std::string& tag, int32_t nodeId, int32_t parentNodeId, int32_t itemIndex);
-    static std::string GenerateId();
+  static bool HasInspectorFinished(std::string tag);
+  static std::string GetEtsTag(const std::string &tag);
+  static RefPtr<AccessibilityManager> GetAccessibilityManager();
+  static RefPtr<AccessibilityNode>
+  CreateAccessibilityNode(const std::string &tag, int32_t nodeId,
+                          int32_t parentNodeId, int32_t itemIndex);
+  static std::string GenerateId();
 
 private:
-    bool accessibilitygroup_ = false;
-    std::string accessibilitytext_ = "";
-    std::string accessibilitydescription_ = "";
-    std::string accessibilityimportance_ = "";
-    EventMarker accessibilityEvent_;
-    RefPtr<InspectorFunctionImpl> inspectorFunctionImpl_ = MakeRefPtr<InspectorFunctionImpl>();
-    static thread_local int32_t composedElementId_;
+  bool accessibilitygroup_ = false;
+  std::string accessibilitytext_ = "";
+  std::string accessibilitydescription_ = "";
+  std::string accessibilityimportance_ = "";
+  EventMarker accessibilityEvent_;
+  RefPtr<InspectorFunctionImpl> inspectorFunctionImpl_ =
+      MakeRefPtr<InspectorFunctionImpl>();
+  static thread_local int32_t composedElementId_;
 
-    std::string debugLine_;
-    std::string viewId_;
+  std::string debugLine_;
+  std::string viewId_;
 };
 
 } // namespace OHOS::Ace::V2

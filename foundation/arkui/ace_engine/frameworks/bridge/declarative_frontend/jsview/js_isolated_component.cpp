@@ -45,122 +45,129 @@ using namespace Commonlibrary::Concurrent::WorkerModule;
 
 namespace OHOS::Ace::Framework {
 
-static Worker* ParseWorker(const JSRef<JSVal>& jsWorker)
-{
-    auto hostEngine = EngineHelper::GetCurrentEngine();
-    CHECK_NULL_RETURN(hostEngine, nullptr);
-    NativeEngine* hostNativeEngine = hostEngine->GetNativeEngine();
-    CHECK_NULL_RETURN(hostNativeEngine, nullptr);
-    panda::Local<JsiValue> value = jsWorker.Get().GetLocalHandle();
-    JSValueWrapper valueWrapper = value;
-    napi_value nativeValue = hostNativeEngine->ValueToNapiValue(valueWrapper);
-    Worker* worker = nullptr;
-    napi_unwrap(reinterpret_cast<napi_env>(hostNativeEngine),
-        nativeValue, reinterpret_cast<void**>(&worker));
-    return worker;
+static Worker *ParseWorker(const JSRef<JSVal> &jsWorker) {
+  auto hostEngine = EngineHelper::GetCurrentEngine();
+  CHECK_NULL_RETURN(hostEngine, nullptr);
+  NativeEngine *hostNativeEngine = hostEngine->GetNativeEngine();
+  CHECK_NULL_RETURN(hostNativeEngine, nullptr);
+  panda::Local<JsiValue> value = jsWorker.Get().GetLocalHandle();
+  JSValueWrapper valueWrapper = value;
+  napi_value nativeValue = hostNativeEngine->ValueToNapiValue(valueWrapper);
+  Worker *worker = nullptr;
+  napi_unwrap(reinterpret_cast<napi_env>(hostNativeEngine), nativeValue,
+              reinterpret_cast<void **>(&worker));
+  return worker;
 }
 
-void JSIsolatedComponent::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSIsolatedComponent>::Declare("IsolatedComponent");
-    MethodOptions opt = MethodOptions::NONE;
-    JSClass<JSIsolatedComponent>::StaticMethod("create", &JSIsolatedComponent::Create, opt);
-    JSClass<JSIsolatedComponent>::StaticMethod("onError", &JSIsolatedComponent::JsOnError, opt);
-    JSClass<JSIsolatedComponent>::StaticMethod("onAppear", &JSInteractableView::JsOnAppear);
-    JSClass<JSIsolatedComponent>::StaticMethod("onDisAppear", &JSInteractableView::JsOnDisAppear);
-    JSClass<JSIsolatedComponent>::StaticMethod("width", &JSIsolatedComponent::Width, opt);
-    JSClass<JSIsolatedComponent>::StaticMethod("height", &JSIsolatedComponent::Height, opt);
-    JSClass<JSIsolatedComponent>::InheritAndBind<JSViewAbstract>(globalObj);
+void JSIsolatedComponent::JSBind(BindingTarget globalObj) {
+  JSClass<JSIsolatedComponent>::Declare("IsolatedComponent");
+  MethodOptions opt = MethodOptions::NONE;
+  JSClass<JSIsolatedComponent>::StaticMethod("create",
+                                             &JSIsolatedComponent::Create, opt);
+  JSClass<JSIsolatedComponent>::StaticMethod(
+      "onError", &JSIsolatedComponent::JsOnError, opt);
+  JSClass<JSIsolatedComponent>::StaticMethod("onAppear",
+                                             &JSInteractableView::JsOnAppear);
+  JSClass<JSIsolatedComponent>::StaticMethod(
+      "onDisAppear", &JSInteractableView::JsOnDisAppear);
+  JSClass<JSIsolatedComponent>::StaticMethod("width",
+                                             &JSIsolatedComponent::Width, opt);
+  JSClass<JSIsolatedComponent>::StaticMethod("height",
+                                             &JSIsolatedComponent::Height, opt);
+  JSClass<JSIsolatedComponent>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 
-void JSIsolatedComponent::Create(const JSCallbackInfo& info)
-{
-    if (info.Length() < 1 || !info[0]->IsObject()) {
-        TAG_LOGW(AceLogTag::ACE_ISOLATED_COMPONENT, "IsolatedComponent argument is invalid");
-        return;
-    }
+void JSIsolatedComponent::Create(const JSCallbackInfo &info) {
+  if (info.Length() < 1 || !info[0]->IsObject()) {
+    TAG_LOGW(AceLogTag::ACE_ISOLATED_COMPONENT,
+             "IsolatedComponent argument is invalid");
+    return;
+  }
 
-    auto obj = JSRef<JSObject>::Cast(info[0]);
-    JSRef<JSVal> wantObj = obj->GetProperty("want");
-    if (!wantObj->IsObject()) {
-        TAG_LOGW(AceLogTag::ACE_ISOLATED_COMPONENT, "IsolatedComponent want is invalid");
-        return;
-    }
+  auto obj = JSRef<JSObject>::Cast(info[0]);
+  JSRef<JSVal> wantObj = obj->GetProperty("want");
+  if (!wantObj->IsObject()) {
+    TAG_LOGW(AceLogTag::ACE_ISOLATED_COMPONENT,
+             "IsolatedComponent want is invalid");
+    return;
+  }
 
-    RefPtr<OHOS::Ace::WantWrap> want = CreateWantWrapFromNapiValue(wantObj);
-    CHECK_NULL_VOID(want);
-    Worker* worker = ParseWorker(obj->GetProperty("worker"));
-    if (worker == nullptr) {
-        TAG_LOGW(AceLogTag::ACE_ISOLATED_COMPONENT, "worker is null");
-        return;
-    }
+  RefPtr<OHOS::Ace::WantWrap> want = CreateWantWrapFromNapiValue(wantObj);
+  CHECK_NULL_VOID(want);
+  Worker *worker = ParseWorker(obj->GetProperty("worker"));
+  if (worker == nullptr) {
+    TAG_LOGW(AceLogTag::ACE_ISOLATED_COMPONENT, "worker is null");
+    return;
+  }
 
-    TAG_LOGI(AceLogTag::ACE_ISOLATED_COMPONENT, "worker running=%{public}d,  worker name=%{public}s",
-        worker->IsRunning(), worker->GetName().c_str());
-    UIExtensionModel::GetInstance()->Create();
-    auto frameNode = NG::ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto instanceId = Container::CurrentId();
-    auto weak = AceType::WeakClaim(frameNode);
-    worker->RegisterCallbackForWorkerEnv([instanceId, weak, want](napi_env env) {
-        ContainerScope scope(instanceId);
-        auto container = Container::Current();
-        container->GetTaskExecutor()->PostTask(
-            [weak, want, env]() {
-                auto frameNode = weak.Upgrade();
-                CHECK_NULL_VOID(frameNode);
-                UIExtensionModel::GetInstance()->InitializeIsolatedComponent(
-                    frameNode, want, env);
-            },
-            TaskExecutor::TaskType::UI, "ArkUIIsolatedComponentInitialize");
-    });
+  TAG_LOGI(AceLogTag::ACE_ISOLATED_COMPONENT,
+           "worker running=%{public}d,  worker name=%{public}s",
+           worker->IsRunning(), worker->GetName().c_str());
+  UIExtensionModel::GetInstance()->Create();
+  auto frameNode = NG::ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto instanceId = Container::CurrentId();
+  auto weak = AceType::WeakClaim(frameNode);
+  worker->RegisterCallbackForWorkerEnv([instanceId, weak, want](napi_env env) {
+    ContainerScope scope(instanceId);
+    auto container = Container::Current();
+    container->GetTaskExecutor()->PostTask(
+        [weak, want, env]() {
+          auto frameNode = weak.Upgrade();
+          CHECK_NULL_VOID(frameNode);
+          UIExtensionModel::GetInstance()->InitializeIsolatedComponent(
+              frameNode, want, env);
+        },
+        TaskExecutor::TaskType::UI, "ArkUIIsolatedComponentInitialize");
+  });
 }
 
-void JSIsolatedComponent::JsOnError(const JSCallbackInfo& info)
-{
-    if (info.Length() < 1 || !info[0]->IsFunction()) {
-        TAG_LOGW(AceLogTag::ACE_ISOLATED_COMPONENT, "onError argument is invalid");
-        return;
-    }
+void JSIsolatedComponent::JsOnError(const JSCallbackInfo &info) {
+  if (info.Length() < 1 || !info[0]->IsFunction()) {
+    TAG_LOGW(AceLogTag::ACE_ISOLATED_COMPONENT, "onError argument is invalid");
+    return;
+  }
 
-    WeakPtr<NG::FrameNode> frameNode =
-        AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto execCtx = info.GetExecutionContext();
-    auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(info[0]));
-    auto instanceId = Container::CurrentId();
-    auto onError = [execCtx, func = std::move(jsFunc), instanceId, node = frameNode]
-        (int32_t code, const std::string& name, const std::string& message) {
-            ContainerScope scope(instanceId);
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-            ACE_SCORING_EVENT("IsolatedComponent.onError");
-            auto pipelineContext = PipelineContext::GetCurrentContext();
-            CHECK_NULL_VOID(pipelineContext);
-            pipelineContext->UpdateCurrentActiveNode(node);
-            JSRef<JSObject> obj = JSRef<JSObject>::New();
-            obj->SetProperty<int32_t>("code", code);
-            obj->SetProperty<std::string>("name", name);
-            obj->SetProperty<std::string>("message", message);
-            auto returnValue = JSRef<JSVal>::Cast(obj);
-            func->ExecuteJS(1, &returnValue);
-        };
-    UIExtensionModel::GetInstance()->SetPlatformOnError(std::move(onError));
+  WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(
+      NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+  auto execCtx = info.GetExecutionContext();
+  auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(),
+                                                JSRef<JSFunc>::Cast(info[0]));
+  auto instanceId = Container::CurrentId();
+  auto onError = [execCtx, func = std::move(jsFunc), instanceId,
+                  node = frameNode](int32_t code, const std::string &name,
+                                    const std::string &message) {
+    ContainerScope scope(instanceId);
+    JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+    ACE_SCORING_EVENT("IsolatedComponent.onError");
+    auto pipelineContext = PipelineContext::GetCurrentContext();
+    CHECK_NULL_VOID(pipelineContext);
+    pipelineContext->UpdateCurrentActiveNode(node);
+    JSRef<JSObject> obj = JSRef<JSObject>::New();
+    obj->SetProperty<int32_t>("code", code);
+    obj->SetProperty<std::string>("name", name);
+    obj->SetProperty<std::string>("message", message);
+    auto returnValue = JSRef<JSVal>::Cast(obj);
+    func->ExecuteJS(1, &returnValue);
+  };
+  UIExtensionModel::GetInstance()->SetPlatformOnError(std::move(onError));
 }
 
-void JSIsolatedComponent::Width(const JSCallbackInfo& info)
-{
-    JSViewAbstract::JsWidth(info);
+void JSIsolatedComponent::Width(const JSCallbackInfo &info) {
+  JSViewAbstract::JsWidth(info);
 
-    CalcDimension value;
-    bool parseResult = ParseJsDimensionVpNG(info[0], value);
-    UIExtensionModel::GetInstance()->SetAdaptiveWidth(!parseResult || value.Unit() == DimensionUnit::AUTO);
+  CalcDimension value;
+  bool parseResult = ParseJsDimensionVpNG(info[0], value);
+  UIExtensionModel::GetInstance()->SetAdaptiveWidth(
+      !parseResult || value.Unit() == DimensionUnit::AUTO);
 }
 
-void JSIsolatedComponent::Height(const JSCallbackInfo& info)
-{
-    JSViewAbstract::JsHeight(info);
+void JSIsolatedComponent::Height(const JSCallbackInfo &info) {
+  JSViewAbstract::JsHeight(info);
 
-    CalcDimension value;
-    bool parseResult = ParseJsDimensionVpNG(info[0], value);
-    UIExtensionModel::GetInstance()->SetAdaptiveHeight(!parseResult || value.Unit() == DimensionUnit::AUTO);
+  CalcDimension value;
+  bool parseResult = ParseJsDimensionVpNG(info[0], value);
+  UIExtensionModel::GetInstance()->SetAdaptiveHeight(
+      !parseResult || value.Unit() == DimensionUnit::AUTO);
 }
 } // namespace OHOS::Ace::Framework

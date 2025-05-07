@@ -21,13 +21,13 @@
 namespace OHOS::Ace {
 
 class RosenRenderTriangle final : public RenderTriangle {
-    DECLARE_ACE_TYPE(RosenRenderTriangle, RenderTriangle);
+  DECLARE_ACE_TYPE(RosenRenderTriangle, RenderTriangle);
 
 public:
-    RosenRenderTriangle() = default;
-    ~RosenRenderTriangle() override = default;
+  RosenRenderTriangle() = default;
+  ~RosenRenderTriangle() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 };
 
 } // namespace OHOS::Ace

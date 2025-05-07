@@ -25,71 +25,60 @@ namespace Rosen {
 namespace TextEngine {
 class TraceContent {
 public:
-    static TraceContent &GetInstance()
-    {
-        static TraceContent tc;
-        return tc;
+  static TraceContent &GetInstance() {
+    static TraceContent tc;
+    return tc;
+  }
+
+  ~TraceContent() {
+    auto fp = fopen("texgine.trace", "w");
+    if (fp == nullptr) {
+      return;
     }
 
-    ~TraceContent()
-    {
-        auto fp = fopen("texgine.trace", "w");
-        if (fp == nullptr) {
-            return;
-        }
-
-        fprintf(fp, "# tracer: nop\n");
-        for (const auto &[timeUs, content] : contents_) {
-            fprintf(fp, "texgine-1 (1) [000] .... %.6lf: tracing_mark_write: %c|1|%s\n",
-                    timeUs / 1e6, content[0], content.substr(1).c_str());
-        }
-
-        fclose(fp);
+    fprintf(fp, "# tracer: nop\n");
+    for (const auto &[timeUs, content] : contents_) {
+      fprintf(fp,
+              "texgine-1 (1) [000] .... %.6lf: tracing_mark_write: %c|1|%s\n",
+              timeUs / 1e6, content[0], content.substr(1).c_str());
     }
 
-    void Disable()
-    {
-        enable_ = false;
+    fclose(fp);
+  }
+
+  void Disable() { enable_ = false; }
+
+  void AppendContent(char action, const std::string &content) {
+    if (enable_ == false) {
+      return;
     }
 
-    void AppendContent(char action, const std::string &content)
-    {
-        if (enable_ == false) {
-            return;
-        }
-
-        auto nowUs = std::chrono::duration_cast<std::chrono::microseconds>(
-            std::chrono::steady_clock::now().time_since_epoch()).count();
-        std::string c;
-        c.push_back(action);
-        c.insert(c.end(), content.begin(), content.end());
-        contents_.push_back(std::make_pair(nowUs, std::move(c)));
-    }
+    auto nowUs = std::chrono::duration_cast<std::chrono::microseconds>(
+                     std::chrono::steady_clock::now().time_since_epoch())
+                     .count();
+    std::string c;
+    c.push_back(action);
+    c.insert(c.end(), content.begin(), content.end());
+    contents_.push_back(std::make_pair(nowUs, std::move(c)));
+  }
 
 private:
-    std::list<std::pair<uint64_t, std::string>> contents_;
-    bool enable_ = true;
+  std::list<std::pair<uint64_t, std::string>> contents_;
+  bool enable_ = true;
 };
 
-void Trace::Start(const std::string &proc)
-{
-    TraceContent::GetInstance().AppendContent('B', proc);
+void Trace::Start(const std::string &proc) {
+  TraceContent::GetInstance().AppendContent('B', proc);
 }
 
-void Trace::Finish()
-{
-    TraceContent::GetInstance().AppendContent('E', "");
+void Trace::Finish() { TraceContent::GetInstance().AppendContent('E', ""); }
+
+void Trace::Count(const std::string &key, int val) {
+  TraceContent::GetInstance().AppendContent('C',
+                                            key + "|" + std::to_string(val));
 }
 
-void Trace::Count(const std::string &key, int val)
-{
-    TraceContent::GetInstance().AppendContent('C', key + "|" + std::to_string(val));
-}
-
-void Trace::Disable()
-{
-    TraceContent::GetInstance().Disable();
-}
+void Trace::Disable() { TraceContent::GetInstance().Disable(); }
 } // namespace TextEngine
 } // namespace Rosen
 } // namespace OHOS

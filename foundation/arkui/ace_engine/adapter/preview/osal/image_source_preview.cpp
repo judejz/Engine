@@ -17,65 +17,44 @@
 
 #include "frameworks/base/image/image_source.h"
 namespace OHOS::Ace {
-RefPtr<ImageSource> ImageSource::Create(int32_t /* fd */)
-{
-    return nullptr;
+RefPtr<ImageSource> ImageSource::Create(int32_t /* fd */) { return nullptr; }
+
+RefPtr<ImageSource> ImageSource::Create(const uint8_t *data, uint32_t size) {
+  return nullptr;
 }
 
-RefPtr<ImageSource> ImageSource::Create(const uint8_t* data, uint32_t size)
-{
-    return nullptr;
+RefPtr<ImageSource> ImageSource::Create(const std::string &filePath) {
+  return nullptr;
 }
 
-RefPtr<ImageSource> ImageSource::Create(const std::string& filePath)
-{
-    return nullptr;
+bool ImageSource::IsAstc(const uint8_t *data, size_t size) { return false; }
+
+ImageSource::Size ImageSource::GetASTCInfo(const uint8_t *data, size_t size) {
+  return {0, 0};
 }
 
-bool ImageSource::IsAstc(const uint8_t* data, size_t size)
-{
-    return false;
+std::string ImageSourcePreview::GetProperty(const std::string & /* key */) {
+  return "";
 }
 
-ImageSource::Size ImageSource::GetASTCInfo(const uint8_t* data, size_t size)
-{
-    return { 0, 0 };
+RefPtr<PixelMap> ImageSourcePreview::CreatePixelMap(const Size &size,
+                                                    AIImageQuality imageQuality,
+                                                    bool isHdrDecoderNeed) {
+  return nullptr;
 }
 
-std::string ImageSourcePreview::GetProperty(const std::string& /* key */)
-{
-    return "";
+RefPtr<PixelMap> ImageSourcePreview::CreatePixelMap(uint32_t index,
+                                                    const Size &size,
+                                                    AIImageQuality imageQuality,
+                                                    bool isHdrDecoderNeed) {
+  return nullptr;
 }
 
-RefPtr<PixelMap> ImageSourcePreview::CreatePixelMap(
-    const Size& size, AIImageQuality imageQuality, bool isHdrDecoderNeed)
-{
-    return nullptr;
-}
+RefPtr<PixelMap> ImageSourcePreview::CreatePixelMap() { return nullptr; }
 
-RefPtr<PixelMap> ImageSourcePreview::CreatePixelMap(
-    uint32_t index, const Size& size, AIImageQuality imageQuality, bool isHdrDecoderNeed)
-{
-    return nullptr;
-}
+ImageSource::Size ImageSourcePreview::GetImageSize() { return {}; }
 
-RefPtr<PixelMap> ImageSourcePreview::CreatePixelMap()
-{
-    return nullptr;
-}
+uint32_t ImageSourcePreview::GetFrameCount() { return 0; }
 
-ImageSource::Size ImageSourcePreview::GetImageSize()
-{
-    return {};
-}
-
-uint32_t ImageSourcePreview::GetFrameCount()
-{
-    return 0;
-}
-
-std::string ImageSourcePreview::GetEncodedFormat()
-{
-    return "";
-}
+std::string ImageSourcePreview::GetEncodedFormat() { return ""; }
 } // namespace OHOS::Ace

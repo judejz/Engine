@@ -23,27 +23,24 @@
 
 namespace OHOS {
 namespace MMI {
-void GetDeviceFuzzTest(const uint8_t* data, size_t /* size */)
-{
-    int32_t deviceId = *(reinterpret_cast<const int32_t*>(data));
-    auto callback = [](std::shared_ptr<InputDevice> inputDevice) {
-        MMI_HILOGD("Get device success");
-    };
-    InputManager::GetInstance()->GetDevice(deviceId, callback);
+void GetDeviceFuzzTest(const uint8_t *data, size_t /* size */) {
+  int32_t deviceId = *(reinterpret_cast<const int32_t *>(data));
+  auto callback = [](std::shared_ptr<InputDevice> inputDevice) {
+    MMI_HILOGD("Get device success");
+  };
+  InputManager::GetInstance()->GetDevice(deviceId, callback);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return 0;
-    }
-    if (size < sizeof(int32_t)) {
-        return 0;
-    }
-    OHOS::MMI::GetDeviceFuzzTest(data, size);
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
     return 0;
+  }
+  if (size < sizeof(int32_t)) {
+    return 0;
+  }
+  OHOS::MMI::GetDeviceFuzzTest(data, size);
+  return 0;
 }
-

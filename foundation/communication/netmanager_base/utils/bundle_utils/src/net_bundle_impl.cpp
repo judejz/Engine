@@ -15,117 +15,121 @@
 
 #include "net_bundle_impl.h"
 
-#include "iservice_registry.h"
-#include "system_ability_definition.h"
 #include "bundle_mgr_proxy.h"
+#include "iservice_registry.h"
 #include "net_manager_constants.h"
 #include "net_mgr_log_wrapper.h"
+#include "system_ability_definition.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
-sptr<AppExecFwk::BundleMgrProxy> GetBundleMgrProxy()
-{
-    auto systemAbilityManager = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
-    if (!systemAbilityManager) {
-        NETMGR_LOG_E("fail to get system ability mgr.");
-        return nullptr;
-    }
+sptr<AppExecFwk::BundleMgrProxy> GetBundleMgrProxy() {
+  auto systemAbilityManager =
+      SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
+  if (!systemAbilityManager) {
+    NETMGR_LOG_E("fail to get system ability mgr.");
+    return nullptr;
+  }
 
-    auto remoteObject = systemAbilityManager->GetSystemAbility(BUNDLE_MGR_SERVICE_SYS_ABILITY_ID);
-    if (!remoteObject) {
-        NETMGR_LOG_E("fail to get bundle manager proxy.");
-        return nullptr;
-    }
-    return iface_cast<AppExecFwk::BundleMgrProxy>(remoteObject);
+  auto remoteObject =
+      systemAbilityManager->GetSystemAbility(BUNDLE_MGR_SERVICE_SYS_ABILITY_ID);
+  if (!remoteObject) {
+    NETMGR_LOG_E("fail to get bundle manager proxy.");
+    return nullptr;
+  }
+  return iface_cast<AppExecFwk::BundleMgrProxy>(remoteObject);
 }
 
-int32_t NetBundleImpl::GetJsonFromBundle(std::string &jsonProfile)
-{
-    sptr<AppExecFwk::BundleMgrProxy> bundleMgrProxy = GetBundleMgrProxy();
-    if (bundleMgrProxy == nullptr) {
-        NETMGR_LOG_E("Failed to get bundle manager proxy.");
-        return NETMANAGER_ERR_INTERNAL;
-    }
-    AppExecFwk::BundleInfo bundleInfo;
-    auto ret = bundleMgrProxy->GetBundleInfoForSelf(0, bundleInfo);
-    if (ret != ERR_OK) {
-        NETMGR_LOG_E("GetSelfBundleName: bundleName get fail.");
-        return NETMANAGER_ERR_INTERNAL;
-    }
-    ret = bundleMgrProxy->GetJsonProfile(AppExecFwk::ProfileType::NETWORK_PROFILE,
-        bundleInfo.name, bundleInfo.entryModuleName, jsonProfile);
-    if (ret != ERR_OK) {
-        NETMGR_LOG_D("No network_config profile configured in bundle manager.[%{public}d]", ret);
-        return NETMANAGER_SUCCESS;
-    }
+int32_t NetBundleImpl::GetJsonFromBundle(std::string &jsonProfile) {
+  sptr<AppExecFwk::BundleMgrProxy> bundleMgrProxy = GetBundleMgrProxy();
+  if (bundleMgrProxy == nullptr) {
+    NETMGR_LOG_E("Failed to get bundle manager proxy.");
+    return NETMANAGER_ERR_INTERNAL;
+  }
+  AppExecFwk::BundleInfo bundleInfo;
+  auto ret = bundleMgrProxy->GetBundleInfoForSelf(0, bundleInfo);
+  if (ret != ERR_OK) {
+    NETMGR_LOG_E("GetSelfBundleName: bundleName get fail.");
+    return NETMANAGER_ERR_INTERNAL;
+  }
+  ret = bundleMgrProxy->GetJsonProfile(AppExecFwk::ProfileType::NETWORK_PROFILE,
+                                       bundleInfo.name,
+                                       bundleInfo.entryModuleName, jsonProfile);
+  if (ret != ERR_OK) {
+    NETMGR_LOG_D(
+        "No network_config profile configured in bundle manager.[%{public}d]",
+        ret);
     return NETMANAGER_SUCCESS;
+  }
+  return NETMANAGER_SUCCESS;
 }
 
-bool NetBundleImpl::IsAtomicService(std::string &bundleName)
-{
-    sptr<AppExecFwk::BundleMgrProxy> bundleMgrProxy = GetBundleMgrProxy();
-    if (bundleMgrProxy == nullptr) {
-        NETMGR_LOG_E("Failed to get bundle manager proxy.");
-        return false;
-    }
-    AppExecFwk::BundleInfo bundleInfo;
-    auto flags = AppExecFwk::GetBundleInfoFlag::GET_BUNDLE_INFO_WITH_APPLICATION;
-    auto ret = bundleMgrProxy->GetBundleInfoForSelf(static_cast<int32_t>(flags), bundleInfo);
-    if (ret != ERR_OK) {
-        NETMGR_LOG_E("GetSelfBundleName: bundleName get fail.");
-        return false;
-    }
-    bundleName = bundleInfo.applicationInfo.bundleName;
-    return bundleInfo.applicationInfo.bundleType == AppExecFwk::BundleType::ATOMIC_SERVICE;
+bool NetBundleImpl::IsAtomicService(std::string &bundleName) {
+  sptr<AppExecFwk::BundleMgrProxy> bundleMgrProxy = GetBundleMgrProxy();
+  if (bundleMgrProxy == nullptr) {
+    NETMGR_LOG_E("Failed to get bundle manager proxy.");
+    return false;
+  }
+  AppExecFwk::BundleInfo bundleInfo;
+  auto flags = AppExecFwk::GetBundleInfoFlag::GET_BUNDLE_INFO_WITH_APPLICATION;
+  auto ret = bundleMgrProxy->GetBundleInfoForSelf(static_cast<int32_t>(flags),
+                                                  bundleInfo);
+  if (ret != ERR_OK) {
+    NETMGR_LOG_E("GetSelfBundleName: bundleName get fail.");
+    return false;
+  }
+  bundleName = bundleInfo.applicationInfo.bundleName;
+  return bundleInfo.applicationInfo.bundleType ==
+         AppExecFwk::BundleType::ATOMIC_SERVICE;
 }
 
-std::optional<std::string> NetBundleImpl::ObtainBundleNameForSelf()
-{
-    sptr<AppExecFwk::BundleMgrProxy> bundleMgrProxy = GetBundleMgrProxy();
-    if (bundleMgrProxy == nullptr) {
-        NETMGR_LOG_E("Failed to get bundle manager proxy.");
-        return std::nullopt;
-    }
-    AppExecFwk::BundleInfo bundleInfo;
-    auto flags = AppExecFwk::GetBundleInfoFlag::GET_BUNDLE_INFO_WITH_APPLICATION;
-    auto ret = bundleMgrProxy->GetBundleInfoForSelf(static_cast<int32_t>(flags), bundleInfo);
-    if (ret != ERR_OK) {
-        NETMGR_LOG_E("bundleName get failed %{public}d.", ret);
-        return std::nullopt;
-    }
-    return bundleInfo.applicationInfo.bundleName;
+std::optional<std::string> NetBundleImpl::ObtainBundleNameForSelf() {
+  sptr<AppExecFwk::BundleMgrProxy> bundleMgrProxy = GetBundleMgrProxy();
+  if (bundleMgrProxy == nullptr) {
+    NETMGR_LOG_E("Failed to get bundle manager proxy.");
+    return std::nullopt;
+  }
+  AppExecFwk::BundleInfo bundleInfo;
+  auto flags = AppExecFwk::GetBundleInfoFlag::GET_BUNDLE_INFO_WITH_APPLICATION;
+  auto ret = bundleMgrProxy->GetBundleInfoForSelf(static_cast<int32_t>(flags),
+                                                  bundleInfo);
+  if (ret != ERR_OK) {
+    NETMGR_LOG_E("bundleName get failed %{public}d.", ret);
+    return std::nullopt;
+  }
+  return bundleInfo.applicationInfo.bundleName;
 }
 
-std::optional<int32_t> NetBundleImpl::ObtainTargetApiVersionForSelf()
-{
-    static constexpr int32_t API_VERSION_MOD = 1000;
-    sptr<AppExecFwk::BundleMgrProxy> bundleMgrProxy = GetBundleMgrProxy();
-    if (bundleMgrProxy == nullptr) {
-        NETMGR_LOG_E("Failed to get bundle manager proxy.");
-        return std::nullopt;
-    }
-    AppExecFwk::BundleInfo bundleInfo;
-    auto flags = AppExecFwk::GetBundleInfoFlag::GET_BUNDLE_INFO_WITH_APPLICATION;
-    auto ret = bundleMgrProxy->GetBundleInfoForSelf(static_cast<int32_t>(flags), bundleInfo);
-    if (ret != ERR_OK) {
-        NETMGR_LOG_E("GetBundleInfoForSelf: bundleName get failed %{public}d.", ret);
-        return std::nullopt;
-    }
-    auto targetApiVersion = bundleInfo.applicationInfo.apiTargetVersion % API_VERSION_MOD;
-    NETMGR_LOG_I("Got target API version %{public}d.", targetApiVersion);
-    return targetApiVersion;
+std::optional<int32_t> NetBundleImpl::ObtainTargetApiVersionForSelf() {
+  static constexpr int32_t API_VERSION_MOD = 1000;
+  sptr<AppExecFwk::BundleMgrProxy> bundleMgrProxy = GetBundleMgrProxy();
+  if (bundleMgrProxy == nullptr) {
+    NETMGR_LOG_E("Failed to get bundle manager proxy.");
+    return std::nullopt;
+  }
+  AppExecFwk::BundleInfo bundleInfo;
+  auto flags = AppExecFwk::GetBundleInfoFlag::GET_BUNDLE_INFO_WITH_APPLICATION;
+  auto ret = bundleMgrProxy->GetBundleInfoForSelf(static_cast<int32_t>(flags),
+                                                  bundleInfo);
+  if (ret != ERR_OK) {
+    NETMGR_LOG_E("GetBundleInfoForSelf: bundleName get failed %{public}d.",
+                 ret);
+    return std::nullopt;
+  }
+  auto targetApiVersion =
+      bundleInfo.applicationInfo.apiTargetVersion % API_VERSION_MOD;
+  NETMGR_LOG_I("Got target API version %{public}d.", targetApiVersion);
+  return targetApiVersion;
 }
 
-INetBundle *GetNetBundle()
-{
-    static NetBundleImpl impl;
-    return &impl;
+INetBundle *GetNetBundle() {
+  static NetBundleImpl impl;
+  return &impl;
 }
 
-bool IsAtomicService(std::string &bundleName)
-{
-    NetBundleImpl impl;
-    return impl.IsAtomicService(bundleName);
+bool IsAtomicService(std::string &bundleName) {
+  NetBundleImpl impl;
+  return impl.IsAtomicService(bundleName);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

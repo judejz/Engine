@@ -25,20 +25,21 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT DataPanelPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(DataPanelPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(DataPanelPaintMethod, NodePaintMethod)
 public:
-    explicit DataPanelPaintMethod(const RefPtr<DataPanelModifier>& dataPanelModifier)
-        : dataPanelModifier_(dataPanelModifier)
-    {}
-    ~DataPanelPaintMethod() override = default;
+  explicit DataPanelPaintMethod(
+      const RefPtr<DataPanelModifier> &dataPanelModifier)
+      : dataPanelModifier_(dataPanelModifier) {}
+  ~DataPanelPaintMethod() override = default;
 
-    RefPtr<Modifier> GetContentModifier(PaintWrapper* paintWrapper) override;
-    void UpdateContentModifier(PaintWrapper* paintWrapper) override;
+  RefPtr<Modifier> GetContentModifier(PaintWrapper *paintWrapper) override;
+  void UpdateContentModifier(PaintWrapper *paintWrapper) override;
 
 private:
-    void CreateGradient(const std::pair<Color, Color>& itemParam, Gradient& gradient) const;
-    RefPtr<DataPanelModifier> dataPanelModifier_;
-    ACE_DISALLOW_COPY_AND_MOVE(DataPanelPaintMethod);
+  void CreateGradient(const std::pair<Color, Color> &itemParam,
+                      Gradient &gradient) const;
+  RefPtr<DataPanelModifier> dataPanelModifier_;
+  ACE_DISALLOW_COPY_AND_MOVE(DataPanelPaintMethod);
 };
 
 } // namespace OHOS::Ace::NG

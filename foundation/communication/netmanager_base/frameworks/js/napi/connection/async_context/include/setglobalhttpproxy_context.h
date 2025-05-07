@@ -28,13 +28,13 @@ namespace OHOS {
 namespace NetManagerStandard {
 class SetGlobalHttpProxyContext : public BaseContext {
 public:
-    SetGlobalHttpProxyContext() = delete;
-    SetGlobalHttpProxyContext(napi_env env, EventManager *manager);
+  SetGlobalHttpProxyContext() = delete;
+  SetGlobalHttpProxyContext(napi_env env, EventManager *manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
 public:
-    HttpProxy httpProxy_;
+  HttpProxy httpProxy_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

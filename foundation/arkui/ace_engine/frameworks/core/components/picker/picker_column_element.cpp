@@ -20,89 +20,87 @@
 
 namespace OHOS::Ace {
 
-void PickerColumnElement::PerformBuild()
-{
-    auto context = context_.Upgrade();
-    auto column = AceType::DynamicCast<PickerColumnComponent>(component_);
-    if (column && context && context->GetAccessibilityManager()) {
-        column->Initialize();
-        column->SetRequestFocusCallback([weak = AceType::WeakClaim(this)]() {
-            auto element = weak.Upgrade();
-            if (element) {
-                element->RequestFocus();
-            }
-        });
-    } else {
-        LOGE("column is null or can not get accessibility manager.");
-    }
-    SetFocusable(true);
-    ComponentGroupElement::PerformBuild();
-    auto render = AceType::DynamicCast<RenderPickerColumn>(renderNode_);
-    if (render) {
-        render->UpdateRenders();
-        render->FlushCurrentOptions();
-    } else {
-        LOGE("render picker column is null.");
-    }
+void PickerColumnElement::PerformBuild() {
+  auto context = context_.Upgrade();
+  auto column = AceType::DynamicCast<PickerColumnComponent>(component_);
+  if (column && context && context->GetAccessibilityManager()) {
+    column->Initialize();
+    column->SetRequestFocusCallback([weak = AceType::WeakClaim(this)]() {
+      auto element = weak.Upgrade();
+      if (element) {
+        element->RequestFocus();
+      }
+    });
+  } else {
+    LOGE("column is null or can not get accessibility manager.");
+  }
+  SetFocusable(true);
+  ComponentGroupElement::PerformBuild();
+  auto render = AceType::DynamicCast<RenderPickerColumn>(renderNode_);
+  if (render) {
+    render->UpdateRenders();
+    render->FlushCurrentOptions();
+  } else {
+    LOGE("render picker column is null.");
+  }
 }
 
-void PickerColumnElement::OnClick()
-{
-    auto render = AceType::DynamicCast<RenderPickerColumn>(renderNode_);
-    if (!render) {
-        LOGE("render node is null.");
-        return;
-    }
-    render->HandleFinished(true);
+void PickerColumnElement::OnClick() {
+  auto render = AceType::DynamicCast<RenderPickerColumn>(renderNode_);
+  if (!render) {
+    LOGE("render node is null.");
+    return;
+  }
+  render->HandleFinished(true);
 }
 
-void PickerColumnElement::OnFocus()
-{
-    auto render = AceType::DynamicCast<RenderPickerColumn>(renderNode_);
-    if (!render) {
-        LOGE("render node is null.");
-        return;
-    }
+void PickerColumnElement::OnFocus() {
+  auto render = AceType::DynamicCast<RenderPickerColumn>(renderNode_);
+  if (!render) {
+    LOGE("render node is null.");
+    return;
+  }
 
-    render->HandleFocus(true);
+  render->HandleFocus(true);
 }
 
-void PickerColumnElement::OnBlur()
-{
-    auto render = AceType::DynamicCast<RenderPickerColumn>(renderNode_);
-    if (!render) {
-        LOGE("render node is null.");
-        return;
-    }
+void PickerColumnElement::OnBlur() {
+  auto render = AceType::DynamicCast<RenderPickerColumn>(renderNode_);
+  if (!render) {
+    LOGE("render node is null.");
+    return;
+  }
 
-    render->HandleFocus(false);
+  render->HandleFocus(false);
 }
 
-bool PickerColumnElement::OnKeyEvent(const KeyEvent& keyEvent)
-{
-    auto render = AceType::DynamicCast<RenderPickerColumn>(renderNode_);
-    if (!render) {
-        LOGE("render node is null.");
-        return false;
-    }
-
-    if (keyEvent.action == KeyAction::CLICK) {
-        if (keyEvent.code == KeyCode::KEY_DPAD_UP || keyEvent.code == KeyCode::TV_CONTROL_UP) {
-            return render->HandleScroll(false);
-        }
-        if (keyEvent.code == KeyCode::KEY_DPAD_DOWN || keyEvent.code == KeyCode::TV_CONTROL_DOWN) {
-            return render->HandleScroll(true);
-        }
-    }
-
-    if (keyEvent.action == KeyAction::UP) {
-        if (keyEvent.code == KeyCode::KEY_ESCAPE || keyEvent.code == KeyCode::KEY_BACK ||
-            keyEvent.code == KeyCode::TV_CONTROL_BACK) {
-            return render->HandleFinished(false);
-        }
-    }
-
+bool PickerColumnElement::OnKeyEvent(const KeyEvent &keyEvent) {
+  auto render = AceType::DynamicCast<RenderPickerColumn>(renderNode_);
+  if (!render) {
+    LOGE("render node is null.");
     return false;
+  }
+
+  if (keyEvent.action == KeyAction::CLICK) {
+    if (keyEvent.code == KeyCode::KEY_DPAD_UP ||
+        keyEvent.code == KeyCode::TV_CONTROL_UP) {
+      return render->HandleScroll(false);
+    }
+    if (keyEvent.code == KeyCode::KEY_DPAD_DOWN ||
+        keyEvent.code == KeyCode::TV_CONTROL_DOWN) {
+      return render->HandleScroll(true);
+    }
+  }
+
+  if (keyEvent.action == KeyAction::UP) {
+    if (keyEvent.code == KeyCode::KEY_ESCAPE ||
+        keyEvent.code == KeyCode::KEY_BACK ||
+        keyEvent.code == KeyCode::TV_CONTROL_BACK) {
+      return render->HandleFinished(false);
+    }
+  }
+
+  return false;
 }
 
 } // namespace OHOS::Ace

@@ -17,38 +17,40 @@
 #include "core/common/container_scope.h"
 
 namespace OHOS::Ace::NG {
-void ImageUtils::PostTask(
-    std::function<void()>&& task, TaskExecutor::TaskType taskType, const char* taskTypeName, PriorityType priorityType)
-{
-    auto taskExecutor = Container::CurrentTaskExecutorSafelyWithCheck();
-    if (!taskExecutor) {
-        LOGE("taskExecutor is null when try post task to %{public}s", taskTypeName);
-        return;
-    }
-    taskExecutor->PostTask(
-        [task, id = Container::CurrentId()] {
-            ContainerScope scope(id);
-            CHECK_NULL_VOID(task);
-            task();
-        },
-        taskType, std::string(taskTypeName), priorityType);
+void ImageUtils::PostTask(std::function<void()> &&task,
+                          TaskExecutor::TaskType taskType,
+                          const char *taskTypeName, PriorityType priorityType) {
+  auto taskExecutor = Container::CurrentTaskExecutorSafelyWithCheck();
+  if (!taskExecutor) {
+    LOGE("taskExecutor is null when try post task to %{public}s", taskTypeName);
+    return;
+  }
+  taskExecutor->PostTask(
+      [task, id = Container::CurrentId()] {
+        ContainerScope scope(id);
+        CHECK_NULL_VOID(task);
+        task();
+      },
+      taskType, std::string(taskTypeName), priorityType);
 }
 
-void ImageUtils::PostToUI(
-    std::function<void()>&& task, const std::string& name, const int32_t containerId, PriorityType priorityType)
-{
-    ContainerScope scope(containerId);
+void ImageUtils::PostToUI(std::function<void()> &&task, const std::string &name,
+                          const int32_t containerId,
+                          PriorityType priorityType) {
+  ContainerScope scope(containerId);
 
-    CHECK_NULL_VOID(task);
-    ImageUtils::PostTask(std::move(task), TaskExecutor::TaskType::UI, name.c_str(), priorityType);
+  CHECK_NULL_VOID(task);
+  ImageUtils::PostTask(std::move(task), TaskExecutor::TaskType::UI,
+                       name.c_str(), priorityType);
 }
 
-void ImageUtils::PostToBg(
-    std::function<void()>&& task, const std::string& name, const int32_t containerId, PriorityType priorityType)
-{
-    ContainerScope scope(containerId);
+void ImageUtils::PostToBg(std::function<void()> &&task, const std::string &name,
+                          const int32_t containerId,
+                          PriorityType priorityType) {
+  ContainerScope scope(containerId);
 
-    CHECK_NULL_VOID(task);
-    ImageUtils::PostTask(std::move(task), TaskExecutor::TaskType::BACKGROUND, name.c_str(), priorityType);
+  CHECK_NULL_VOID(task);
+  ImageUtils::PostTask(std::move(task), TaskExecutor::TaskType::BACKGROUND,
+                       name.c_str(), priorityType);
 }
 } // namespace OHOS::Ace::NG

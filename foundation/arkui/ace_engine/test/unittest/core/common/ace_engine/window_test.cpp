@@ -24,12 +24,12 @@
 
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
-#include "test/mock/base/mock_task_executor.h"
 #include "core/common/platform_window.h"
 #include "core/common/watch_dog.h"
 #include "core/common/window.h"
 #include "core/components/test/unittest/mock/window_mock.h"
 #include "core/pipeline/pipeline_context.h"
+#include "test/mock/base/mock_task_executor.h"
 
 #undef private
 #undef protected
@@ -49,18 +49,18 @@ class WindowTest : public testing::Test {};
  * @tc.desc: Verify the RequestFrame.
  * @tc.type: FUNC
  */
-HWTEST_F(WindowTest, Window001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create a window object.
-     */
-    std::unique_ptr<PlatformWindow> platformWindow = std::make_unique<MockPlatformWindow>();
-    Window window(std::move(platformWindow));
-    EXPECT_TRUE(window.onShow_);
-    EXPECT_FALSE(window.isRequestVsync_);
+HWTEST_F(WindowTest, Window001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create a window object.
+   */
+  std::unique_ptr<PlatformWindow> platformWindow =
+      std::make_unique<MockPlatformWindow>();
+  Window window(std::move(platformWindow));
+  EXPECT_TRUE(window.onShow_);
+  EXPECT_FALSE(window.isRequestVsync_);
 
-    window.RequestFrame();
-    EXPECT_TRUE(window.isRequestVsync_);
+  window.RequestFrame();
+  EXPECT_TRUE(window.isRequestVsync_);
 }
 
 /**
@@ -68,22 +68,22 @@ HWTEST_F(WindowTest, Window001, TestSize.Level1)
  * @tc.desc: Verify the OnVsync.
  * @tc.type: FUNC
  */
-HWTEST_F(WindowTest, Window002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create a window object.
-     */
-    std::unique_ptr<PlatformWindow> platformWindow = std::make_unique<MockPlatformWindow>();
-    Window window(std::move(platformWindow));
-    window.isRequestVsync_ = true;
+HWTEST_F(WindowTest, Window002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create a window object.
+   */
+  std::unique_ptr<PlatformWindow> platformWindow =
+      std::make_unique<MockPlatformWindow>();
+  Window window(std::move(platformWindow));
+  window.isRequestVsync_ = true;
 
-    uint64_t nanoTimestamp = 10;
-    uint32_t frameCount = 10;
+  uint64_t nanoTimestamp = 10;
+  uint32_t frameCount = 10;
 
-    auto callback = [](uint64_t, uint32_t) -> void {};
+  auto callback = [](uint64_t, uint32_t) -> void {};
 
-    window.SetVsyncCallback(callback);
-    window.OnVsync(nanoTimestamp, frameCount);
-    EXPECT_FALSE(window.isRequestVsync_);
+  window.SetVsyncCallback(callback);
+  window.OnVsync(nanoTimestamp, frameCount);
+  EXPECT_FALSE(window.isRequestVsync_);
 }
 } // namespace OHOS::Ace

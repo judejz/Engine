@@ -40,78 +40,91 @@ class ImageData;
 } // namespace NG
 
 class ACE_EXPORT ImageCache : public AceType {
-    DECLARE_ACE_TYPE(ImageCache, AceType);
+  DECLARE_ACE_TYPE(ImageCache, AceType);
 
 public:
-    static RefPtr<ImageCache> Create();
-    ImageCache() = default;
-    ~ImageCache() override = default;
+  static RefPtr<ImageCache> Create();
+  ImageCache() = default;
+  ~ImageCache() override = default;
 
-    void CacheImage(const std::string& key, const std::shared_ptr<CachedImage>& image);
-    std::shared_ptr<CachedImage> GetCacheImage(const std::string& key);
+  void CacheImage(const std::string &key,
+                  const std::shared_ptr<CachedImage> &image);
+  std::shared_ptr<CachedImage> GetCacheImage(const std::string &key);
 
-    void CacheImageData(const std::string& key, const RefPtr<NG::ImageData>& imageData);
-    RefPtr<NG::ImageData> GetCacheImageData(const std::string& key);
+  void CacheImageData(const std::string &key,
+                      const RefPtr<NG::ImageData> &imageData);
+  RefPtr<NG::ImageData> GetCacheImageData(const std::string &key);
 
-    RefPtr<NG::ImageObject> GetCacheImgObjNG(const std::string& key);
-    void CacheImgObjNG(const std::string& key, const RefPtr<NG::ImageObject>& imgObj);
+  RefPtr<NG::ImageObject> GetCacheImgObjNG(const std::string &key);
+  void CacheImgObjNG(const std::string &key,
+                     const RefPtr<NG::ImageObject> &imgObj);
 
-    void CacheImgObj(const std::string& key, const RefPtr<ImageObject>& imgObj);
-    RefPtr<ImageObject> GetCacheImgObj(const std::string& key);
+  void CacheImgObj(const std::string &key, const RefPtr<ImageObject> &imgObj);
+  RefPtr<ImageObject> GetCacheImgObj(const std::string &key);
 
-    void SetCapacity(size_t capacity)
-    {
-        TAG_LOGI(AceLogTag::ACE_IMAGE, "User Set Capacity : %{public}d", static_cast<int32_t>(capacity));
-        capacity_ = capacity;
-    }
+  void SetCapacity(size_t capacity) {
+    TAG_LOGI(AceLogTag::ACE_IMAGE, "User Set Capacity : %{public}d",
+             static_cast<int32_t>(capacity));
+    capacity_ = capacity;
+  }
 
-    void SetDataCacheLimit(size_t sizeLimit)
-    {
-        TAG_LOGI(AceLogTag::ACE_IMAGE, "User Set data size cache limit : %{public}d", static_cast<int32_t>(sizeLimit));
-        dataSizeLimit_ = sizeLimit;
-    }
+  void SetDataCacheLimit(size_t sizeLimit) {
+    TAG_LOGI(AceLogTag::ACE_IMAGE,
+             "User Set data size cache limit : %{public}d",
+             static_cast<int32_t>(sizeLimit));
+    dataSizeLimit_ = sizeLimit;
+  }
 
-    size_t GetCapacity() const
-    {
-        return capacity_;
-    }
+  size_t GetCapacity() const { return capacity_; }
 
-    size_t GetCachedImageCount() const
-    {
-        std::lock_guard<std::mutex> lock(imageCacheMutex_);
-        return cacheList_.size();
-    }
+  size_t GetCachedImageCount() const {
+    std::lock_guard<std::mutex> lock(imageCacheMutex_);
+    return cacheList_.size();
+  }
 
-    void Clear();
-    static void Purge();
+  void Clear();
+  static void Purge();
 
-    void ClearCacheImage(const std::string& key);
-    void DumpCacheInfo();
+  void ClearCacheImage(const std::string &key);
+  void DumpCacheInfo();
 
 private:
-    bool ProcessImageDataCacheInner(size_t dataSize, std::vector<CacheNode<RefPtr<NG::ImageData>>>& needErase);
+  bool ProcessImageDataCacheInner(
+      size_t dataSize,
+      std::vector<CacheNode<RefPtr<NG::ImageData>>> &needErase);
 
-    std::atomic<size_t> capacity_ = 0; // by default memory cache can store 0 images.
-    mutable std::mutex imageCacheMutex_;
-    std::list<CacheNode<std::shared_ptr<CachedImage>>> cacheList_;
-    std::unordered_map<std::string, std::list<CacheNode<std::shared_ptr<CachedImage>>>::iterator> imageCache_;
+  std::atomic<size_t> capacity_ =
+      0; // by default memory cache can store 0 images.
+  mutable std::mutex imageCacheMutex_;
+  std::list<CacheNode<std::shared_ptr<CachedImage>>> cacheList_;
+  std::unordered_map<
+      std::string, std::list<CacheNode<std::shared_ptr<CachedImage>>>::iterator>
+      imageCache_;
 
-    std::mutex dataCacheMutex_;
-    std::list<CacheNode<RefPtr<NG::ImageData>>> dataCacheList_;
-    std::unordered_map<std::string, std::list<CacheNode<RefPtr<NG::ImageData>>>::iterator> imageDataCache_;
+  std::mutex dataCacheMutex_;
+  std::list<CacheNode<RefPtr<NG::ImageData>>> dataCacheList_;
+  std::unordered_map<std::string,
+                     std::list<CacheNode<RefPtr<NG::ImageData>>>::iterator>
+      imageDataCache_;
 
-    std::atomic<size_t> dataSizeLimit_ = 0; // by default, image data before decoded cache is 0 MB.;
-    std::atomic<size_t> curDataSize_ = 0;
+  std::atomic<size_t> dataSizeLimit_ =
+      0; // by default, image data before decoded cache is 0 MB.;
+  std::atomic<size_t> curDataSize_ = 0;
 
-    std::mutex imgObjMutex_;
-    std::atomic<size_t> imgObjCapacity_ = 2000; // imgObj is cached after clear image data.
+  std::mutex imgObjMutex_;
+  std::atomic<size_t> imgObjCapacity_ =
+      2000; // imgObj is cached after clear image data.
 
-    std::list<CacheNode<RefPtr<NG::ImageObject>>> cacheImgObjListNG_;
-    std::unordered_map<std::string, std::list<CacheNode<RefPtr<NG::ImageObject>>>::iterator> imgObjCacheNG_;
-    std::list<CacheNode<RefPtr<ImageObject>>> cacheImgObjList_;
-    std::unordered_map<std::string, std::list<CacheNode<RefPtr<ImageObject>>>::iterator> imgObjCache_;
+  std::list<CacheNode<RefPtr<NG::ImageObject>>> cacheImgObjListNG_;
+  std::unordered_map<std::string,
+                     std::list<CacheNode<RefPtr<NG::ImageObject>>>::iterator>
+      imgObjCacheNG_;
+  std::list<CacheNode<RefPtr<ImageObject>>> cacheImgObjList_;
+  std::unordered_map<std::string,
+                     std::list<CacheNode<RefPtr<ImageObject>>>::iterator>
+      imgObjCache_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ImageCache);
+  ACE_DISALLOW_COPY_AND_MOVE(ImageCache);
 };
 
 } // namespace OHOS::Ace

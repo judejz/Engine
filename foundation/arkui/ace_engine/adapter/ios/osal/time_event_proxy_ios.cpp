@@ -18,8 +18,5 @@ namespace OHOS::Ace {
 std::unique_ptr<TimeEventProxy> TimeEventProxy::instance_;
 std::mutex TimeEventProxy::mutex_;
 
-TimeEventProxy* TimeEventProxy::GetInstance()
-{
-    return nullptr;
-}
+TimeEventProxy *TimeEventProxy::GetInstance() { return nullptr; }
 } // namespace OHOS::Ace

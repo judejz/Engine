@@ -32,37 +32,36 @@ constexpr size_t ARRAY_MAX_SIZE = 5000;
 } // namespace
 
 namespace Drawing {
-void MemoryStreamFuzzTest000(const uint8_t* data, size_t size)
-{
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void MemoryStreamFuzzTest000(const uint8_t *data, size_t size) {
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    uint32_t copyData = GetObject<uint32_t>() % MATH_TWO;
-    uint32_t str_size = GetObject<uint32_t>() % ARRAY_MAX_SIZE + MATH_ONE;
+  uint32_t copyData = GetObject<uint32_t>() % MATH_TWO;
+  uint32_t str_size = GetObject<uint32_t>() % ARRAY_MAX_SIZE + MATH_ONE;
 
-    char* dataStr = new char[str_size];
-    for (size_t i = 0; i < str_size; i++) {
-        dataStr[i] = GetObject<char>();
-    }
-    dataStr[str_size - MATH_ONE] = '\0';
-    MemoryStream mem1 = MemoryStream(dataStr, str_size);
-    MemoryStream mem2 = MemoryStream(dataStr, str_size, static_cast<bool>(copyData));
-    if (dataStr != nullptr) {
-        delete [] dataStr;
-        dataStr = nullptr;
-    }
+  char *dataStr = new char[str_size];
+  for (size_t i = 0; i < str_size; i++) {
+    dataStr[i] = GetObject<char>();
+  }
+  dataStr[str_size - MATH_ONE] = '\0';
+  MemoryStream mem1 = MemoryStream(dataStr, str_size);
+  MemoryStream mem2 =
+      MemoryStream(dataStr, str_size, static_cast<bool>(copyData));
+  if (dataStr != nullptr) {
+    delete[] dataStr;
+    dataStr = nullptr;
+  }
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::MemoryStreamFuzzTest000(data, size);
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::MemoryStreamFuzzTest000(data, size);
 
-    return 0;
+  return 0;
 }

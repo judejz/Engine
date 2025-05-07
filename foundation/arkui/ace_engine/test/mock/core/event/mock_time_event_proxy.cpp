@@ -15,8 +15,5 @@
 #include "core/event/time/time_event_proxy.h"
 
 namespace OHOS::Ace {
-TimeEventProxy* TimeEventProxy::GetInstance()
-{
-    return nullptr;
-}
+TimeEventProxy *TimeEventProxy::GetInstance() { return nullptr; }
 } // namespace OHOS::Ace

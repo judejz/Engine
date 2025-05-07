@@ -21,28 +21,27 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderRefresh::Paint(RenderContext& context, const Offset& offset)
-{
-    const auto renderContext = static_cast<RosenRenderContext*>(&context);
-    auto rsNode = renderContext->GetRSNode();
-    if (rsNode == nullptr) {
-        return;
-    }
-    rsNode->SetClipToFrame(true);
+void RosenRenderRefresh::Paint(RenderContext &context, const Offset &offset) {
+  const auto renderContext = static_cast<RosenRenderContext *>(&context);
+  auto rsNode = renderContext->GetRSNode();
+  if (rsNode == nullptr) {
+    return;
+  }
+  rsNode->SetClipToFrame(true);
 
-    auto children = GetChildren();
-    if (children.empty()) {
-        LOGW("Refresh has no child!");
-        return;
-    }
-    auto indicator = GetChildren().front();
-    auto content = GetChildren().back();
+  auto children = GetChildren();
+  if (children.empty()) {
+    LOGW("Refresh has no child!");
+    return;
+  }
+  auto indicator = GetChildren().front();
+  auto content = GetChildren().back();
 
-    context.PaintChild(content, offset);
-    context.PaintChild(indicator, offset);
-    if (IsShowLastTime()) {
-        context.PaintChild(GetDisplay(), offset);
-    }
+  context.PaintChild(content, offset);
+  context.PaintChild(indicator, offset);
+  if (IsShowLastTime()) {
+    context.PaintChild(GetDisplay(), offset);
+  }
 }
 
 } // namespace OHOS::Ace

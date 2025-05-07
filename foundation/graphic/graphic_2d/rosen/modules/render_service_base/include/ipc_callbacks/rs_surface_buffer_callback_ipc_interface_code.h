@@ -21,7 +21,7 @@
 namespace OHOS {
 namespace Rosen {
 enum class RSISurfaceBufferCallbackInterfaceCode : CodeUnderlyingType {
-    ON_FINISH,
+  ON_FINISH,
 };
 } // namespace Rosen
 } // namespace OHOS

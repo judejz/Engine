@@ -18,8 +18,8 @@
 
 namespace OHOS::Ace::NG {
 enum class PatternLockChallengeResult {
-    CORRECT = 1,
-    WRONG = 2,
+  CORRECT = 1,
+  WRONG = 2,
 };
 } // namespace OHOS::Ace::NG
 

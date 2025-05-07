@@ -26,80 +26,80 @@
 
 namespace OHOS::Ace::Platform {
 
-bool DumpHelperJni::Register(const std::shared_ptr<JNIEnv>& env)
-{
-    static const JNINativeMethod methods[] = {
-        {
-            .name = "nativeDump",
-            .signature = "(ILjava/lang/String;Ljava/io/FileDescriptor;[Ljava/lang/String;)V",
-            .fnPtr = reinterpret_cast<void*>(&Dump),
-        },
-    };
-    if (!env) {
-        LOGE("JNIEnv is null when registering dumpHelper jni!");
-        return false;
-    }
+bool DumpHelperJni::Register(const std::shared_ptr<JNIEnv> &env) {
+  static const JNINativeMethod methods[] = {
+      {
+          .name = "nativeDump",
+          .signature = "(ILjava/lang/String;Ljava/io/FileDescriptor;[Ljava/"
+                       "lang/String;)V",
+          .fnPtr = reinterpret_cast<void *>(&Dump),
+      },
+  };
+  if (!env) {
+    LOGE("JNIEnv is null when registering dumpHelper jni!");
+    return false;
+  }
 
-    const jclass myClass = env->FindClass("ohos/ace/adapter/DumpHelper");
-    if (myClass == nullptr) {
-        LOGE("Failed to find dumphelper class");
-        return false;
-    }
+  const jclass myClass = env->FindClass("ohos/ace/adapter/DumpHelper");
+  if (myClass == nullptr) {
+    LOGE("Failed to find dumphelper class");
+    return false;
+  }
 
-    bool ret = env->RegisterNatives(myClass, methods, ArraySize(methods)) == 0;
-    env->DeleteLocalRef(myClass);
-    return ret;
+  bool ret = env->RegisterNatives(myClass, methods, ArraySize(methods)) == 0;
+  env->DeleteLocalRef(myClass);
+  return ret;
 }
 
-void DumpHelperJni::Dump(
-    JNIEnv* env, jclass myClass, jint instanceId, jstring prefix, jobject fileDescriptor, jobjectArray args)
-{
-    if (!env) {
-        LOGE("JNIEnv is null when call dump!");
-        return;
+void DumpHelperJni::Dump(JNIEnv *env, jclass myClass, jint instanceId,
+                         jstring prefix, jobject fileDescriptor,
+                         jobjectArray args) {
+  if (!env) {
+    LOGE("JNIEnv is null when call dump!");
+    return;
+  }
+
+  jclass classFileDesc = env->FindClass("java/io/FileDescriptor");
+  if (classFileDesc == nullptr) {
+    LOGE("Failed to find class FileDescriptor");
+    return;
+  }
+
+  auto descriptorField = env->GetFieldID(classFileDesc, "descriptor", "I");
+  auto fd = env->GetIntField(fileDescriptor, descriptorField);
+  jsize size = env->GetArrayLength(args);
+  std::vector<std::string> params;
+  for (jsize i = 0; i < size; i++) {
+    jstring arg = (jstring)env->GetObjectArrayElement(args, i);
+    const char *param = env->GetStringUTFChars(arg, nullptr);
+    if (param != nullptr) {
+      params.push_back(param);
+      env->ReleaseStringUTFChars(arg, param);
+    }
+  }
+
+  if (!params.empty()) {
+    DumpLog::DumpFile *file = nullptr;
+    int32_t newFd = dup(fd);
+    if (newFd >= 0) {
+      file = new DumpLog::DumpFile(fdopen(newFd, "w"));
     }
 
-    jclass classFileDesc = env->FindClass("java/io/FileDescriptor");
-    if (classFileDesc == nullptr) {
-        LOGE("Failed to find class FileDescriptor");
-        return;
-    }
-
-    auto descriptorField = env->GetFieldID(classFileDesc, "descriptor", "I");
-    auto fd = env->GetIntField(fileDescriptor, descriptorField);
-    jsize size = env->GetArrayLength(args);
-    std::vector<std::string> params;
-    for (jsize i = 0; i < size; i++) {
-        jstring arg = (jstring)env->GetObjectArrayElement(args, i);
-        const char* param = env->GetStringUTFChars(arg, nullptr);
-        if (param != nullptr) {
-            params.push_back(param);
-            env->ReleaseStringUTFChars(arg, param);
-        }
-    }
-
-    if (!params.empty()) {
-        DumpLog::DumpFile* file = nullptr;
-        int32_t newFd = dup(fd);
-        if (newFd >= 0) {
-            file = new DumpLog::DumpFile(fdopen(newFd, "w"));
-        }
-
-        if (file) {
-            DumpLog::GetInstance().SetDumpFile(file);
-            auto container = AceEngine::Get().GetContainer(instanceId);
-            CHECK_NULL_VOID(container);
-            std::vector<std::string> info;
-            container->Dump(params, info);
-            DumpLog::GetInstance().Reset();
-        } else {
-            LOGE("Failed to open fd as file");
-        }
-
-        env->DeleteLocalRef(classFileDesc);
+    if (file) {
+      DumpLog::GetInstance().SetDumpFile(file);
+      auto container = AceEngine::Get().GetContainer(instanceId);
+      CHECK_NULL_VOID(container);
+      std::vector<std::string> info;
+      container->Dump(params, info);
+      DumpLog::GetInstance().Reset();
     } else {
-        LOGE("Failed to get string");
+      LOGE("Failed to open fd as file");
     }
+
+    env->DeleteLocalRef(classFileDesc);
+  } else {
+    LOGE("Failed to get string");
+  }
 }
 
 } // namespace OHOS::Ace::Platform

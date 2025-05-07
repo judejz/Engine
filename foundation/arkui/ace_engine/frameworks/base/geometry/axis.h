@@ -19,16 +19,16 @@
 namespace OHOS::Ace {
 
 enum class Axis {
-    VERTICAL = 0,
-    HORIZONTAL,
-    FREE,
-    NONE,
+  VERTICAL = 0,
+  HORIZONTAL,
+  FREE,
+  NONE,
 };
 
 enum class RotateAxis {
-    AXIS_X,
-    AXIS_Y,
-    AXIS_Z,
+  AXIS_X,
+  AXIS_Y,
+  AXIS_Z,
 };
 
 } // namespace OHOS::Ace

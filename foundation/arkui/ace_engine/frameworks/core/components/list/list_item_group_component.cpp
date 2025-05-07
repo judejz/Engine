@@ -20,17 +20,15 @@
 
 namespace OHOS::Ace {
 
-ListItemGroupComponent::ListItemGroupComponent(const std::string& type)
+ListItemGroupComponent::ListItemGroupComponent(const std::string &type)
     : ListItemComponent(type, RefPtr<Component>()) {}
 
-RefPtr<Element> ListItemGroupComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<ListItemGroupElement>();
+RefPtr<Element> ListItemGroupComponent::CreateElement() {
+  return AceType::MakeRefPtr<ListItemGroupElement>();
 }
 
-RefPtr<RenderNode> ListItemGroupComponent::CreateRenderNode()
-{
-    return RenderListItemGroup::Create();
+RefPtr<RenderNode> ListItemGroupComponent::CreateRenderNode() {
+  return RenderListItemGroup::Create();
 }
 
 } // namespace OHOS::Ace

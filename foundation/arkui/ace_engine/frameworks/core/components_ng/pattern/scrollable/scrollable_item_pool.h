@@ -28,27 +28,26 @@ class Pattern;
 using PatternCreator = std::function<RefPtr<Pattern>(void)>;
 class ScrollableItemPool {
 public:
-    static ScrollableItemPool& GetInstance();
-    RefPtr<ScrollableItem> Allocate(const std::string& tag, int32_t nodeId, const PatternCreator& patternCreator);
+  static ScrollableItemPool &GetInstance();
+  RefPtr<ScrollableItem> Allocate(const std::string &tag, int32_t nodeId,
+                                  const PatternCreator &patternCreator);
 
-    void Deallocate(ScrollableItem* obj);
+  void Deallocate(ScrollableItem *obj);
 
 private:
-    explicit ScrollableItemPool(size_t size) : size_(size) {}
-    std::unordered_map<std::string, std::vector<ScrollableItem*>> pool_;
-    size_t size_;
+  explicit ScrollableItemPool(size_t size) : size_(size) {}
+  std::unordered_map<std::string, std::vector<ScrollableItem *>> pool_;
+  size_t size_;
 };
 
-template<class T>
-struct ObjectPoolDeleter {
-    ScrollableItemPool* allocator = nullptr;
+template <class T> struct ObjectPoolDeleter {
+  ScrollableItemPool *allocator = nullptr;
 
-    void operator()(T* obj) const
-    {
-        if (allocator) {
-            allocator->Deallocate(obj);
-        }
+  void operator()(T *obj) const {
+    if (allocator) {
+      allocator->Deallocate(obj);
     }
+  }
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SCROLLABLE_SCROLLABLE_ITEM_POOL_H

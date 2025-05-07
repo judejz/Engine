@@ -23,15 +23,16 @@
 namespace OHOS::Ace {
 
 class ShapeContainerElement : public ComponentGroupElement {
-    DECLARE_ACE_TYPE(ShapeContainerElement, ComponentGroupElement);
+  DECLARE_ACE_TYPE(ShapeContainerElement, ComponentGroupElement);
 
 public:
-    void PerformBuild() override;
+  void PerformBuild() override;
 
 private:
-    void UpdateChildStyle();
-    void UpdateChildStyle(const RefPtr<ShapeContainerComponent>& shapeContainerComponent,
-        const RefPtr<Component>& component);
+  void UpdateChildStyle();
+  void UpdateChildStyle(
+      const RefPtr<ShapeContainerComponent> &shapeContainerComponent,
+      const RefPtr<Component> &component);
 };
 
 } // namespace OHOS::Ace

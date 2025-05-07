@@ -27,79 +27,54 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT PageInfo : public AceType {
-    DECLARE_ACE_TYPE(PageInfo, AceType);
+  DECLARE_ACE_TYPE(PageInfo, AceType);
 
 public:
-    PageInfo() = default;
-    ~PageInfo() override = default;
-    PageInfo(int32_t pageId, std::string url, std::string path)
-        : pageId_(pageId), url_(std::move(url)), path_(std::move(path))
-    {}
-    int32_t GetPageId() const
-    {
-        return pageId_;
-    }
+  PageInfo() = default;
+  ~PageInfo() override = default;
+  PageInfo(int32_t pageId, std::string url, std::string path)
+      : pageId_(pageId), url_(std::move(url)), path_(std::move(path)) {}
+  int32_t GetPageId() const { return pageId_; }
 
-    const std::string& GetPageUrl() const
-    {
-        return url_;
-    }
+  const std::string &GetPageUrl() const { return url_; }
 
-    const std::string& GetPagePath() const
-    {
-        return path_;
-    }
+  const std::string &GetPagePath() const { return path_; }
 
-    const std::function<void(int32_t)>& GetAlertCallback() const
-    {
-        return alertCallback_;
-    }
+  const std::function<void(int32_t)> &GetAlertCallback() const {
+    return alertCallback_;
+  }
 
-    const DialogProperties& GetDialogProperties() const
-    {
-        return dialogProperties_;
-    }
+  const DialogProperties &GetDialogProperties() const {
+    return dialogProperties_;
+  }
 
-    void SetAlertCallback(std::function<void(int32_t)>&& callback)
-    {
-        alertCallback_ = callback;
-    }
+  void SetAlertCallback(std::function<void(int32_t)> &&callback) {
+    alertCallback_ = callback;
+  }
 
-    void SetDialogProperties(const DialogProperties& dialogProperties)
-    {
-        dialogProperties_ = dialogProperties;
-    }
+  void SetDialogProperties(const DialogProperties &dialogProperties) {
+    dialogProperties_ = dialogProperties;
+  }
 
-    void SetPageIndex(int32_t pageIndex)
-    {
-        pageIndex_ = pageIndex;
-    }
+  void SetPageIndex(int32_t pageIndex) { pageIndex_ = pageIndex; }
 
-    int32_t GetPageIndex() const
-    {
-        return pageIndex_;
-    }
+  int32_t GetPageIndex() const { return pageIndex_; }
 
-    void SetFullPath(const std::string& fullPath)
-    {
-        fullPath_ = fullPath;
-    }
+  void SetFullPath(const std::string &fullPath) { fullPath_ = fullPath; }
 
-    const std::string& GetFullPath() const
-    {
-        return fullPath_;
-    }
+  const std::string &GetFullPath() const { return fullPath_; }
+
 private:
-    int32_t pageId_ = 0;
-    int32_t pageIndex_ = -1;
-    std::string url_;
-    std::string path_;
-    std::string fullPath_;
+  int32_t pageId_ = 0;
+  int32_t pageIndex_ = -1;
+  std::string url_;
+  std::string path_;
+  std::string fullPath_;
 
-    std::function<void(int32_t)> alertCallback_;
-    DialogProperties dialogProperties_;
+  std::function<void(int32_t)> alertCallback_;
+  DialogProperties dialogProperties_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(PageInfo);
+  ACE_DISALLOW_COPY_AND_MOVE(PageInfo);
 };
 } // namespace OHOS::Ace::NG
 

@@ -22,45 +22,42 @@
 namespace OHOS {
 namespace Rosen {
 using namespace std;
-napi_value WebGLQuery::Constructor(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
-        return nullptr;
-    }
+napi_value WebGLQuery::Constructor(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
+    return nullptr;
+  }
 
-    unique_ptr<WebGLQuery> webGlQuery = make_unique<WebGLQuery>();
-    if (!NClass::SetEntityFor<WebGLQuery>(env, funcArg.GetThisVar(), move(webGlQuery))) {
-        LOGE("SetEntityFor webGlQuery failed.");
-        return nullptr;
-    }
-    return funcArg.GetThisVar();
+  unique_ptr<WebGLQuery> webGlQuery = make_unique<WebGLQuery>();
+  if (!NClass::SetEntityFor<WebGLQuery>(env, funcArg.GetThisVar(),
+                                        move(webGlQuery))) {
+    LOGE("SetEntityFor webGlQuery failed.");
+    return nullptr;
+  }
+  return funcArg.GetThisVar();
 }
 
-bool WebGLQuery::Export(napi_env env, napi_value exports)
-{
-    vector<napi_property_descriptor> props = {};
+bool WebGLQuery::Export(napi_env env, napi_value exports) {
+  vector<napi_property_descriptor> props = {};
 
-    string className = GetClassName();
-    bool succ = false;
-    napi_value clas = nullptr;
-    tie(succ, clas) = NClass::DefineClass(exports_.env_, className, WebGLQuery::Constructor, std::move(props));
-    if (!succ) {
-        LOGE("DefineClass webGlQuery failed.");
-        return false;
-    }
-    succ = NClass::SaveClass(exports_.env_, className, clas);
-    if (!succ) {
-        LOGE("SaveClass webGlQuery failed.");
-        return false;
-    }
+  string className = GetClassName();
+  bool succ = false;
+  napi_value clas = nullptr;
+  tie(succ, clas) = NClass::DefineClass(
+      exports_.env_, className, WebGLQuery::Constructor, std::move(props));
+  if (!succ) {
+    LOGE("DefineClass webGlQuery failed.");
+    return false;
+  }
+  succ = NClass::SaveClass(exports_.env_, className, clas);
+  if (!succ) {
+    LOGE("SaveClass webGlQuery failed.");
+    return false;
+  }
 
-    return exports_.AddProp(className, clas);
+  return exports_.AddProp(className, clas);
 }
 
-string WebGLQuery::GetClassName()
-{
-    return WebGLQuery::className;
-}
+string WebGLQuery::GetClassName() { return WebGLQuery::className; }
 } // namespace Rosen
 } // namespace OHOS

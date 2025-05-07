@@ -20,41 +20,25 @@
 
 namespace OHOS::Ace {
 class MockResourceAdapterV2 : public ResourceAdapter {
-    DECLARE_ACE_TYPE(MockResourceAdapterV2, ResourceAdapter);
+  DECLARE_ACE_TYPE(MockResourceAdapterV2, ResourceAdapter);
 
 public:
-    MockResourceAdapterV2() = default;
-    ~MockResourceAdapterV2() = default;
+  MockResourceAdapterV2() = default;
+  ~MockResourceAdapterV2() = default;
 
-    Color GetColor(uint32_t resId) override
-    {
-        return Color();
-    }
+  Color GetColor(uint32_t resId) override { return Color(); }
 
-    Dimension GetDimension(uint32_t resId) override
-    {
-        return Dimension();
-    }
+  Dimension GetDimension(uint32_t resId) override { return Dimension(); }
 
-    std::string GetString(uint32_t resId) override
-    {
-        return "";
-    }
+  std::string GetString(uint32_t resId) override { return ""; }
 
-    std::vector<std::string> GetStringArray(uint32_t resId) const override
-    {
-        return std::vector<std::string>();
-    }
+  std::vector<std::string> GetStringArray(uint32_t resId) const override {
+    return std::vector<std::string>();
+  }
 
-    double GetDouble(uint32_t resId) override
-    {
-        return 0;
-    }
+  double GetDouble(uint32_t resId) override { return 0; }
 
-    int32_t GetInt(uint32_t resId) override
-    {
-        return 0;
-    }
+  int32_t GetInt(uint32_t resId) override { return 0; }
 };
 } // namespace OHOS::Ace
 

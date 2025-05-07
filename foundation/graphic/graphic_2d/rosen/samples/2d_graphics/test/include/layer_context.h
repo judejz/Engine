@@ -30,35 +30,30 @@ enum LayerType : uint32_t { LAYER_STATUS, LAYER_LAUNCHER, LAYER_NAVIGATION };
 
 class LayerContext : public IBufferConsumerListenerClazz {
 public:
-    using TestFunc = std::function<void(Canvas&, uint32_t, uint32_t)>;
-    LayerContext(GraphicIRect dst, GraphicIRect src, uint32_t zorder, LayerType layerType);
-    virtual ~LayerContext();
+  using TestFunc = std::function<void(Canvas &, uint32_t, uint32_t)>;
+  LayerContext(GraphicIRect dst, GraphicIRect src, uint32_t zorder,
+               LayerType layerType);
+  virtual ~LayerContext();
 
-    virtual void OnBufferAvailable() override;
-    SurfaceError DrawBuffer(TestFunc testFunc);
-    SurfaceError FillHDILayer();
-    const std::shared_ptr<HdiLayerInfo> GetHdiLayer();
-    sptr<SurfaceBuffer> GetPreBuffer() const
-    {
-        return prevBuffer_;
-    }
-    sptr<SyncFence> GetPreFence() const
-    {
-        return prevFence_;
-    }
+  virtual void OnBufferAvailable() override;
+  SurfaceError DrawBuffer(TestFunc testFunc);
+  SurfaceError FillHDILayer();
+  const std::shared_ptr<HdiLayerInfo> GetHdiLayer();
+  sptr<SurfaceBuffer> GetPreBuffer() const { return prevBuffer_; }
+  sptr<SyncFence> GetPreFence() const { return prevFence_; }
 
 private:
-    GraphicIRect dst_;
-    GraphicIRect src_;
-    uint32_t zorder_ = 0;
-    sptr<SyncFence> prevFence_;
-    OHOS::sptr<Surface> pSurface_;
-    OHOS::sptr<IConsumerSurface> cSurface_;
-    OHOS::sptr<SurfaceBuffer> prevBuffer_;
-    std::shared_ptr<HdiLayerInfo> hdiLayer_;
-    LayerType layerType_ = LayerType::LAYER_STATUS;
+  GraphicIRect dst_;
+  GraphicIRect src_;
+  uint32_t zorder_ = 0;
+  sptr<SyncFence> prevFence_;
+  OHOS::sptr<Surface> pSurface_;
+  OHOS::sptr<IConsumerSurface> cSurface_;
+  OHOS::sptr<SurfaceBuffer> prevBuffer_;
+  std::shared_ptr<HdiLayerInfo> hdiLayer_;
+  LayerType layerType_ = LayerType::LAYER_STATUS;
 
-    void DrawBaseLayer(void* image, int width, int height, TestFunc testFuc);
+  void DrawBaseLayer(void *image, int width, int height, TestFunc testFuc);
 };
 } // namespace Drawing
 } // namespace Rosen

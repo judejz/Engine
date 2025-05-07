@@ -16,16 +16,15 @@
 #include "rosen_render_rating.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderRating::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderRating::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderRating>();
+    return AceType::MakeRefPtr<RosenRenderRating>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

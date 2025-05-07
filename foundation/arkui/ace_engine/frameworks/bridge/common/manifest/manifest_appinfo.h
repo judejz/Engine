@@ -26,37 +26,34 @@ namespace OHOS::Ace::Framework {
 
 class ManifestAppInfo : public Referenced {
 public:
-    ManifestAppInfo() = default;
-    ~ManifestAppInfo() override = default;
+  ManifestAppInfo() = default;
+  ~ManifestAppInfo() override = default;
 
-    // JS application description.
-    const std::string& GetAppID() const;
-    const std::string& GetAppName() const;
-    const std::string& GetIcon() const;
-    const std::string& GetVersionName() const;
-    uint32_t GetVersionCode() const;
-    int32_t GetMinPlatformVersion() const
-    {
-        return minPlatformVersion_;
-    }
+  // JS application description.
+  const std::string &GetAppID() const;
+  const std::string &GetAppName() const;
+  const std::string &GetIcon() const;
+  const std::string &GetVersionName() const;
+  uint32_t GetVersionCode() const;
+  int32_t GetMinPlatformVersion() const { return minPlatformVersion_; }
 
-    // Global config information.
-    const std::string& GetLogLevel() const;
+  // Global config information.
+  const std::string &GetLogLevel() const;
 
-    void AppInfoParse(const std::unique_ptr<JsonValue>& root);
+  void AppInfoParse(const std::unique_ptr<JsonValue> &root);
 
-    void ParseI18nJsonInfo();
+  void ParseI18nJsonInfo();
 
 private:
-    std::string appName_;
-    std::string versionName_;
-    uint32_t versionCode_ = 0;
-    std::string logLevel_;
-    std::string icon_;
-    std::string appID_;
-    int32_t minPlatformVersion_ = 0;
+  std::string appName_;
+  std::string versionName_;
+  uint32_t versionCode_ = 0;
+  std::string logLevel_;
+  std::string icon_;
+  std::string appID_;
+  int32_t minPlatformVersion_ = 0;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ManifestAppInfo);
+  ACE_DISALLOW_COPY_AND_MOVE(ManifestAppInfo);
 };
 
 } // namespace OHOS::Ace::Framework

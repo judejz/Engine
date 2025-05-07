@@ -33,38 +33,35 @@ namespace OHOS {
 namespace Rosen {
 class VulkanRenderBackend : public IRenderBackend {
 public:
-    VulkanRenderBackend() noexcept = default;
-    ~VulkanRenderBackend() override = default;
-    void InitDrawContext() override {}
-    void MakeCurrent() override {}
-    void SwapBuffers() override {}
-    void* CreateSurface(void* window) override {return nullptr;}
-    void SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height) override {}
+  VulkanRenderBackend() noexcept = default;
+  ~VulkanRenderBackend() override = default;
+  void InitDrawContext() override {}
+  void MakeCurrent() override {}
+  void SwapBuffers() override {}
+  void *CreateSurface(void *window) override { return nullptr; }
+  void SetDamageRegion(int32_t left, int32_t top, int32_t width,
+                       int32_t height) override {}
 #if defined(USE_CANVASKIT0310_SKIA) || defined(NEW_SKIA)
-    GrDirectContext* GetGrContext() const
-    {
-        return grContext_.get();
-    }
+  GrDirectContext *GetGrContext() const { return grContext_.get(); }
 #else
-    GrContext* GetGrContext() const
-    {
-        return grContext_.get();
-    }
+  GrContext *GetGrContext() const { return grContext_.get(); }
 #endif
-    bool SetUpGrContext() {return true;}
-    void Destroy() override;
-    void RenderFrame() override;
-    SkCanvas* AcquireSkCanvas(std::unique_ptr<SurfaceFrame>& frame) override;
-    Drawing::Canvas* AcquireDrCanvas(std::unique_ptr<SurfaceFrame>& frame) override;
+  bool SetUpGrContext() { return true; }
+  void Destroy() override;
+  void RenderFrame() override;
+  SkCanvas *AcquireSkCanvas(std::unique_ptr<SurfaceFrame> &frame) override;
+  Drawing::Canvas *
+  AcquireDrCanvas(std::unique_ptr<SurfaceFrame> &frame) override;
+
 private:
 #if defined(USE_CANVASKIT0310_SKIA) || defined(NEW_SKIA)
-    sk_sp<GrDirectContext> grContext_ = nullptr;
+  sk_sp<GrDirectContext> grContext_ = nullptr;
 #else
-    sk_sp<GrContext> grContext_ = nullptr;
+  sk_sp<GrContext> grContext_ = nullptr;
 #endif
-    SkSurface* skSurface_ = nullptr;
-    Drawing::Surface* drSurface_ = nullptr;
+  SkSurface *skSurface_ = nullptr;
+  Drawing::Surface *drSurface_ = nullptr;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

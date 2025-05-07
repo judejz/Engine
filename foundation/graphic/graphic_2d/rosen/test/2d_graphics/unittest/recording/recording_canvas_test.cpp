@@ -15,8 +15,8 @@
 
 #include "gtest/gtest.h"
 
-#include "recording/recording_canvas.h"
 #include "draw/path.h"
+#include "recording/recording_canvas.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -30,10 +30,10 @@ const float RADIUS = 1.0f;
 const float ANGLE = 90.f;
 class RecordingCanvasTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RecordingCanvasTest::SetUpTestCase() {}
@@ -47,39 +47,40 @@ void RecordingCanvasTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, DrawPoint001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+HWTEST_F(RecordingCanvasTest, DrawPoint001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
 
-    Point point(CANAS_WIDTH, CANAS_HEIGHT);
-    recordingCanvas1->DrawPoint(point);
-    recordingCanvas2->DrawPoint(point);
+  Point point(CANAS_WIDTH, CANAS_HEIGHT);
+  recordingCanvas1->DrawPoint(point);
+  recordingCanvas2->DrawPoint(point);
 
-    Brush brush(Color::COLOR_GREEN);
-    recordingCanvas1->AttachBrush(brush);
-    recordingCanvas2->AttachBrush(brush);
-    recordingCanvas1->DrawPoint(point);
-    recordingCanvas2->DrawPoint(point);
+  Brush brush(Color::COLOR_GREEN);
+  recordingCanvas1->AttachBrush(brush);
+  recordingCanvas2->AttachBrush(brush);
+  recordingCanvas1->DrawPoint(point);
+  recordingCanvas2->DrawPoint(point);
 
-    Pen pen(Color::COLOR_GREEN);
-    recordingCanvas1->AttachPen(pen);
-    recordingCanvas2->AttachPen(pen);
-    recordingCanvas1->DrawPoint(point);
-    recordingCanvas2->DrawPoint(point);
+  Pen pen(Color::COLOR_GREEN);
+  recordingCanvas1->AttachPen(pen);
+  recordingCanvas2->AttachPen(pen);
+  recordingCanvas1->DrawPoint(point);
+  recordingCanvas2->DrawPoint(point);
 
-    recordingCanvas1->DetachBrush();
-    recordingCanvas2->DetachBrush();
-    recordingCanvas1->DrawPoint(point);
-    recordingCanvas2->DrawPoint(point);
+  recordingCanvas1->DetachBrush();
+  recordingCanvas2->DetachBrush();
+  recordingCanvas1->DrawPoint(point);
+  recordingCanvas2->DrawPoint(point);
 
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -88,39 +89,49 @@ HWTEST_F(RecordingCanvasTest, DrawPoint001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, DrawPoints001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+HWTEST_F(RecordingCanvasTest, DrawPoints001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
 
-    std::vector<Point> points = {{CANAS_WIDTH, CANAS_WIDTH}, {CANAS_HEIGHT, CANAS_HEIGHT}};
-    recordingCanvas1->DrawPoints(PointMode::LINES_POINTMODE, points.size(), points.data());
-    recordingCanvas2->DrawPoints(PointMode::LINES_POINTMODE, points.size(), points.data());
+  std::vector<Point> points = {{CANAS_WIDTH, CANAS_WIDTH},
+                               {CANAS_HEIGHT, CANAS_HEIGHT}};
+  recordingCanvas1->DrawPoints(PointMode::LINES_POINTMODE, points.size(),
+                               points.data());
+  recordingCanvas2->DrawPoints(PointMode::LINES_POINTMODE, points.size(),
+                               points.data());
 
-    Brush brush(Color::COLOR_GREEN);
-    recordingCanvas1->AttachBrush(brush);
-    recordingCanvas2->AttachBrush(brush);
-    recordingCanvas1->DrawPoints(PointMode::LINES_POINTMODE, points.size(), points.data());
-    recordingCanvas2->DrawPoints(PointMode::LINES_POINTMODE, points.size(), points.data());
+  Brush brush(Color::COLOR_GREEN);
+  recordingCanvas1->AttachBrush(brush);
+  recordingCanvas2->AttachBrush(brush);
+  recordingCanvas1->DrawPoints(PointMode::LINES_POINTMODE, points.size(),
+                               points.data());
+  recordingCanvas2->DrawPoints(PointMode::LINES_POINTMODE, points.size(),
+                               points.data());
 
-    Pen pen(Color::COLOR_GREEN);
-    recordingCanvas1->AttachPen(pen);
-    recordingCanvas2->AttachPen(pen);
-    recordingCanvas1->DrawPoints(PointMode::LINES_POINTMODE, points.size(), points.data());
-    recordingCanvas2->DrawPoints(PointMode::LINES_POINTMODE, points.size(), points.data());
+  Pen pen(Color::COLOR_GREEN);
+  recordingCanvas1->AttachPen(pen);
+  recordingCanvas2->AttachPen(pen);
+  recordingCanvas1->DrawPoints(PointMode::LINES_POINTMODE, points.size(),
+                               points.data());
+  recordingCanvas2->DrawPoints(PointMode::LINES_POINTMODE, points.size(),
+                               points.data());
 
-    recordingCanvas1->DetachBrush();
-    recordingCanvas2->DetachBrush();
-    recordingCanvas1->DrawPoints(PointMode::LINES_POINTMODE, points.size(), points.data());
-    recordingCanvas2->DrawPoints(PointMode::LINES_POINTMODE, points.size(), points.data());
-    
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+  recordingCanvas1->DetachBrush();
+  recordingCanvas2->DetachBrush();
+  recordingCanvas1->DrawPoints(PointMode::LINES_POINTMODE, points.size(),
+                               points.data());
+  recordingCanvas2->DrawPoints(PointMode::LINES_POINTMODE, points.size(),
+                               points.data());
+
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -129,40 +140,41 @@ HWTEST_F(RecordingCanvasTest, DrawPoints001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, DrawLine001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+HWTEST_F(RecordingCanvasTest, DrawLine001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
 
-    Point startPoint(CANAS_WIDTH, CANAS_WIDTH);
-    Point endPoint(CANAS_HEIGHT, CANAS_HEIGHT);
-    recordingCanvas1->DrawLine(startPoint, endPoint);
-    recordingCanvas2->DrawLine(startPoint, endPoint);
+  Point startPoint(CANAS_WIDTH, CANAS_WIDTH);
+  Point endPoint(CANAS_HEIGHT, CANAS_HEIGHT);
+  recordingCanvas1->DrawLine(startPoint, endPoint);
+  recordingCanvas2->DrawLine(startPoint, endPoint);
 
-    Brush brush(Color::COLOR_GREEN);
-    recordingCanvas1->AttachBrush(brush);
-    recordingCanvas2->AttachBrush(brush);
-    recordingCanvas1->DrawLine(startPoint, endPoint);
-    recordingCanvas2->DrawLine(startPoint, endPoint);
+  Brush brush(Color::COLOR_GREEN);
+  recordingCanvas1->AttachBrush(brush);
+  recordingCanvas2->AttachBrush(brush);
+  recordingCanvas1->DrawLine(startPoint, endPoint);
+  recordingCanvas2->DrawLine(startPoint, endPoint);
 
-    Pen pen(Color::COLOR_GREEN);
-    recordingCanvas1->AttachPen(pen);
-    recordingCanvas2->AttachPen(pen);
-    recordingCanvas1->DrawLine(startPoint, endPoint);
-    recordingCanvas2->DrawLine(startPoint, endPoint);
+  Pen pen(Color::COLOR_GREEN);
+  recordingCanvas1->AttachPen(pen);
+  recordingCanvas2->AttachPen(pen);
+  recordingCanvas1->DrawLine(startPoint, endPoint);
+  recordingCanvas2->DrawLine(startPoint, endPoint);
 
-    recordingCanvas1->DetachBrush();
-    recordingCanvas2->DetachBrush();
-    recordingCanvas1->DrawLine(startPoint, endPoint);
-    recordingCanvas2->DrawLine(startPoint, endPoint);
+  recordingCanvas1->DetachBrush();
+  recordingCanvas2->DetachBrush();
+  recordingCanvas1->DrawLine(startPoint, endPoint);
+  recordingCanvas2->DrawLine(startPoint, endPoint);
 
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -171,39 +183,40 @@ HWTEST_F(RecordingCanvasTest, DrawLine001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, DrawRect001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+HWTEST_F(RecordingCanvasTest, DrawRect001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
 
-    Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
-    recordingCanvas1->DrawRect(rect);
-    recordingCanvas2->DrawRect(rect);
+  Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
+  recordingCanvas1->DrawRect(rect);
+  recordingCanvas2->DrawRect(rect);
 
-    Brush brush(Color::COLOR_GREEN);
-    recordingCanvas1->AttachBrush(brush);
-    recordingCanvas2->AttachBrush(brush);
-    recordingCanvas1->DrawRect(rect);
-    recordingCanvas2->DrawRect(rect);
+  Brush brush(Color::COLOR_GREEN);
+  recordingCanvas1->AttachBrush(brush);
+  recordingCanvas2->AttachBrush(brush);
+  recordingCanvas1->DrawRect(rect);
+  recordingCanvas2->DrawRect(rect);
 
-    Pen pen(Color::COLOR_GREEN);
-    recordingCanvas1->AttachPen(pen);
-    recordingCanvas2->AttachPen(pen);
-    recordingCanvas1->DrawRect(rect);
-    recordingCanvas2->DrawRect(rect);
+  Pen pen(Color::COLOR_GREEN);
+  recordingCanvas1->AttachPen(pen);
+  recordingCanvas2->AttachPen(pen);
+  recordingCanvas1->DrawRect(rect);
+  recordingCanvas2->DrawRect(rect);
 
-    recordingCanvas1->DetachBrush();
-    recordingCanvas2->DetachBrush();
-    recordingCanvas1->DrawRect(rect);
-    recordingCanvas2->DrawRect(rect);
+  recordingCanvas1->DetachBrush();
+  recordingCanvas2->DetachBrush();
+  recordingCanvas1->DrawRect(rect);
+  recordingCanvas2->DrawRect(rect);
 
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -212,39 +225,40 @@ HWTEST_F(RecordingCanvasTest, DrawRect001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, DrawRoundRect001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
-    RoundRect roundRect(rect, RADIUS, RADIUS);
-    recordingCanvas1->DrawRoundRect(roundRect);
-    recordingCanvas2->DrawRoundRect(roundRect);
+HWTEST_F(RecordingCanvasTest, DrawRoundRect001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
+  RoundRect roundRect(rect, RADIUS, RADIUS);
+  recordingCanvas1->DrawRoundRect(roundRect);
+  recordingCanvas2->DrawRoundRect(roundRect);
 
-    Brush brush(Color::COLOR_GREEN);
-    recordingCanvas1->AttachBrush(brush);
-    recordingCanvas2->AttachBrush(brush);
-    recordingCanvas1->DrawRoundRect(roundRect);
-    recordingCanvas2->DrawRoundRect(roundRect);
+  Brush brush(Color::COLOR_GREEN);
+  recordingCanvas1->AttachBrush(brush);
+  recordingCanvas2->AttachBrush(brush);
+  recordingCanvas1->DrawRoundRect(roundRect);
+  recordingCanvas2->DrawRoundRect(roundRect);
 
-    Pen pen(Color::COLOR_GREEN);
-    recordingCanvas1->AttachPen(pen);
-    recordingCanvas2->AttachPen(pen);
-    recordingCanvas1->DrawRoundRect(roundRect);
-    recordingCanvas2->DrawRoundRect(roundRect);
+  Pen pen(Color::COLOR_GREEN);
+  recordingCanvas1->AttachPen(pen);
+  recordingCanvas2->AttachPen(pen);
+  recordingCanvas1->DrawRoundRect(roundRect);
+  recordingCanvas2->DrawRoundRect(roundRect);
 
-    recordingCanvas1->DetachBrush();
-    recordingCanvas2->DetachBrush();
-    recordingCanvas1->DrawRoundRect(roundRect);
-    recordingCanvas2->DrawRoundRect(roundRect);
+  recordingCanvas1->DetachBrush();
+  recordingCanvas2->DetachBrush();
+  recordingCanvas1->DrawRoundRect(roundRect);
+  recordingCanvas2->DrawRoundRect(roundRect);
 
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -253,41 +267,42 @@ HWTEST_F(RecordingCanvasTest, DrawRoundRect001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, DrawNestedRoundRect001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Rect rect1(0.0f, 0.0f, CANAS_HEIGHT, CANAS_HEIGHT);
-    RoundRect roundRect1(rect1, RADIUS, RADIUS);
-    Rect rect2(0.0f, 0.0f, CANAS_WIDTH, CANAS_WIDTH);
-    RoundRect roundRect2(rect2, RADIUS, RADIUS);
-    recordingCanvas1->DrawNestedRoundRect(roundRect1, roundRect2);
-    recordingCanvas2->DrawNestedRoundRect(roundRect1, roundRect2);
+HWTEST_F(RecordingCanvasTest, DrawNestedRoundRect001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Rect rect1(0.0f, 0.0f, CANAS_HEIGHT, CANAS_HEIGHT);
+  RoundRect roundRect1(rect1, RADIUS, RADIUS);
+  Rect rect2(0.0f, 0.0f, CANAS_WIDTH, CANAS_WIDTH);
+  RoundRect roundRect2(rect2, RADIUS, RADIUS);
+  recordingCanvas1->DrawNestedRoundRect(roundRect1, roundRect2);
+  recordingCanvas2->DrawNestedRoundRect(roundRect1, roundRect2);
 
-    Brush brush(Color::COLOR_GREEN);
-    recordingCanvas1->AttachBrush(brush);
-    recordingCanvas2->AttachBrush(brush);
-    recordingCanvas1->DrawNestedRoundRect(roundRect1, roundRect2);
-    recordingCanvas2->DrawNestedRoundRect(roundRect1, roundRect2);
+  Brush brush(Color::COLOR_GREEN);
+  recordingCanvas1->AttachBrush(brush);
+  recordingCanvas2->AttachBrush(brush);
+  recordingCanvas1->DrawNestedRoundRect(roundRect1, roundRect2);
+  recordingCanvas2->DrawNestedRoundRect(roundRect1, roundRect2);
 
-    Pen pen(Color::COLOR_GREEN);
-    recordingCanvas1->AttachPen(pen);
-    recordingCanvas2->AttachPen(pen);
-    recordingCanvas1->DrawNestedRoundRect(roundRect1, roundRect2);
-    recordingCanvas2->DrawNestedRoundRect(roundRect1, roundRect2);
+  Pen pen(Color::COLOR_GREEN);
+  recordingCanvas1->AttachPen(pen);
+  recordingCanvas2->AttachPen(pen);
+  recordingCanvas1->DrawNestedRoundRect(roundRect1, roundRect2);
+  recordingCanvas2->DrawNestedRoundRect(roundRect1, roundRect2);
 
-    recordingCanvas1->DetachBrush();
-    recordingCanvas2->DetachBrush();
-    recordingCanvas1->DrawNestedRoundRect(roundRect1, roundRect2);
-    recordingCanvas2->DrawNestedRoundRect(roundRect1, roundRect2);
+  recordingCanvas1->DetachBrush();
+  recordingCanvas2->DetachBrush();
+  recordingCanvas1->DrawNestedRoundRect(roundRect1, roundRect2);
+  recordingCanvas2->DrawNestedRoundRect(roundRect1, roundRect2);
 
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -296,38 +311,39 @@ HWTEST_F(RecordingCanvasTest, DrawNestedRoundRect001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, DrawArc001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
-    recordingCanvas1->DrawArc(rect, 0.0f, ANGLE);
-    recordingCanvas2->DrawArc(rect, 0.0f, ANGLE);
+HWTEST_F(RecordingCanvasTest, DrawArc001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
+  recordingCanvas1->DrawArc(rect, 0.0f, ANGLE);
+  recordingCanvas2->DrawArc(rect, 0.0f, ANGLE);
 
-    Brush brush(Color::COLOR_GREEN);
-    recordingCanvas1->AttachBrush(brush);
-    recordingCanvas2->AttachBrush(brush);
-    recordingCanvas1->DrawArc(rect, 0.0f, ANGLE);
-    recordingCanvas2->DrawArc(rect, 0.0f, ANGLE);
+  Brush brush(Color::COLOR_GREEN);
+  recordingCanvas1->AttachBrush(brush);
+  recordingCanvas2->AttachBrush(brush);
+  recordingCanvas1->DrawArc(rect, 0.0f, ANGLE);
+  recordingCanvas2->DrawArc(rect, 0.0f, ANGLE);
 
-    Pen pen(Color::COLOR_GREEN);
-    recordingCanvas1->AttachPen(pen);
-    recordingCanvas2->AttachPen(pen);
-    recordingCanvas1->DrawArc(rect, 0.0f, ANGLE);
-    recordingCanvas2->DrawArc(rect, 0.0f, ANGLE);
+  Pen pen(Color::COLOR_GREEN);
+  recordingCanvas1->AttachPen(pen);
+  recordingCanvas2->AttachPen(pen);
+  recordingCanvas1->DrawArc(rect, 0.0f, ANGLE);
+  recordingCanvas2->DrawArc(rect, 0.0f, ANGLE);
 
-    recordingCanvas1->DetachBrush();
-    recordingCanvas2->DetachBrush();
-    recordingCanvas1->DrawArc(rect, 0.0f, ANGLE);
-    recordingCanvas2->DrawArc(rect, 0.0f, ANGLE);
+  recordingCanvas1->DetachBrush();
+  recordingCanvas2->DetachBrush();
+  recordingCanvas1->DrawArc(rect, 0.0f, ANGLE);
+  recordingCanvas2->DrawArc(rect, 0.0f, ANGLE);
 
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -336,38 +352,39 @@ HWTEST_F(RecordingCanvasTest, DrawArc001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, DrawPie001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
-    recordingCanvas1->DrawPie(rect, 0.0f, ANGLE);
-    recordingCanvas2->DrawPie(rect, 0.0f, ANGLE);
+HWTEST_F(RecordingCanvasTest, DrawPie001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
+  recordingCanvas1->DrawPie(rect, 0.0f, ANGLE);
+  recordingCanvas2->DrawPie(rect, 0.0f, ANGLE);
 
-    Brush brush(Color::COLOR_GREEN);
-    recordingCanvas1->AttachBrush(brush);
-    recordingCanvas2->AttachBrush(brush);
-    recordingCanvas1->DrawPie(rect, 0.0f, ANGLE);
-    recordingCanvas2->DrawPie(rect, 0.0f, ANGLE);
+  Brush brush(Color::COLOR_GREEN);
+  recordingCanvas1->AttachBrush(brush);
+  recordingCanvas2->AttachBrush(brush);
+  recordingCanvas1->DrawPie(rect, 0.0f, ANGLE);
+  recordingCanvas2->DrawPie(rect, 0.0f, ANGLE);
 
-    Pen pen(Color::COLOR_GREEN);
-    recordingCanvas1->AttachPen(pen);
-    recordingCanvas2->AttachPen(pen);
-    recordingCanvas1->DrawPie(rect, 0.0f, ANGLE);
-    recordingCanvas2->DrawPie(rect, 0.0f, ANGLE);
+  Pen pen(Color::COLOR_GREEN);
+  recordingCanvas1->AttachPen(pen);
+  recordingCanvas2->AttachPen(pen);
+  recordingCanvas1->DrawPie(rect, 0.0f, ANGLE);
+  recordingCanvas2->DrawPie(rect, 0.0f, ANGLE);
 
-    recordingCanvas1->DetachBrush();
-    recordingCanvas2->DetachBrush();
-    recordingCanvas1->DrawPie(rect, 0.0f, ANGLE);
-    recordingCanvas2->DrawPie(rect, 0.0f, ANGLE);
+  recordingCanvas1->DetachBrush();
+  recordingCanvas2->DetachBrush();
+  recordingCanvas1->DrawPie(rect, 0.0f, ANGLE);
+  recordingCanvas2->DrawPie(rect, 0.0f, ANGLE);
 
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -376,38 +393,39 @@ HWTEST_F(RecordingCanvasTest, DrawPie001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, DrawOval001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
-    recordingCanvas1->DrawOval(rect);
-    recordingCanvas2->DrawOval(rect);
+HWTEST_F(RecordingCanvasTest, DrawOval001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
+  recordingCanvas1->DrawOval(rect);
+  recordingCanvas2->DrawOval(rect);
 
-    Brush brush(Color::COLOR_GREEN);
-    recordingCanvas1->AttachBrush(brush);
-    recordingCanvas2->AttachBrush(brush);
-    recordingCanvas1->DrawOval(rect);
-    recordingCanvas2->DrawOval(rect);
+  Brush brush(Color::COLOR_GREEN);
+  recordingCanvas1->AttachBrush(brush);
+  recordingCanvas2->AttachBrush(brush);
+  recordingCanvas1->DrawOval(rect);
+  recordingCanvas2->DrawOval(rect);
 
-    Pen pen(Color::COLOR_GREEN);
-    recordingCanvas1->AttachPen(pen);
-    recordingCanvas2->AttachPen(pen);
-    recordingCanvas1->DrawOval(rect);
-    recordingCanvas2->DrawOval(rect);
+  Pen pen(Color::COLOR_GREEN);
+  recordingCanvas1->AttachPen(pen);
+  recordingCanvas2->AttachPen(pen);
+  recordingCanvas1->DrawOval(rect);
+  recordingCanvas2->DrawOval(rect);
 
-    recordingCanvas1->DetachBrush();
-    recordingCanvas2->DetachBrush();
-    recordingCanvas1->DrawOval(rect);
-    recordingCanvas2->DrawOval(rect);
+  recordingCanvas1->DetachBrush();
+  recordingCanvas2->DetachBrush();
+  recordingCanvas1->DrawOval(rect);
+  recordingCanvas2->DrawOval(rect);
 
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -416,38 +434,39 @@ HWTEST_F(RecordingCanvasTest, DrawOval001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, DrawCircle001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Point centerpoint(CANAS_WIDTH, CANAS_HEIGHT);
-    recordingCanvas1->DrawCircle(centerpoint, CANAS_WIDTH);
-    recordingCanvas2->DrawCircle(centerpoint, CANAS_WIDTH);
+HWTEST_F(RecordingCanvasTest, DrawCircle001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Point centerpoint(CANAS_WIDTH, CANAS_HEIGHT);
+  recordingCanvas1->DrawCircle(centerpoint, CANAS_WIDTH);
+  recordingCanvas2->DrawCircle(centerpoint, CANAS_WIDTH);
 
-    Brush brush(Color::COLOR_GREEN);
-    recordingCanvas1->AttachBrush(brush);
-    recordingCanvas2->AttachBrush(brush);
-    recordingCanvas1->DrawCircle(centerpoint, CANAS_WIDTH);
-    recordingCanvas2->DrawCircle(centerpoint, CANAS_WIDTH);
+  Brush brush(Color::COLOR_GREEN);
+  recordingCanvas1->AttachBrush(brush);
+  recordingCanvas2->AttachBrush(brush);
+  recordingCanvas1->DrawCircle(centerpoint, CANAS_WIDTH);
+  recordingCanvas2->DrawCircle(centerpoint, CANAS_WIDTH);
 
-    Pen pen(Color::COLOR_GREEN);
-    recordingCanvas1->AttachPen(pen);
-    recordingCanvas2->AttachPen(pen);
-    recordingCanvas1->DrawCircle(centerpoint, CANAS_WIDTH);
-    recordingCanvas2->DrawCircle(centerpoint, CANAS_WIDTH);
+  Pen pen(Color::COLOR_GREEN);
+  recordingCanvas1->AttachPen(pen);
+  recordingCanvas2->AttachPen(pen);
+  recordingCanvas1->DrawCircle(centerpoint, CANAS_WIDTH);
+  recordingCanvas2->DrawCircle(centerpoint, CANAS_WIDTH);
 
-    recordingCanvas1->DetachBrush();
-    recordingCanvas2->DetachBrush();
-    recordingCanvas1->DrawCircle(centerpoint, CANAS_WIDTH);
-    recordingCanvas2->DrawCircle(centerpoint, CANAS_WIDTH);
+  recordingCanvas1->DetachBrush();
+  recordingCanvas2->DetachBrush();
+  recordingCanvas1->DrawCircle(centerpoint, CANAS_WIDTH);
+  recordingCanvas2->DrawCircle(centerpoint, CANAS_WIDTH);
 
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -456,39 +475,40 @@ HWTEST_F(RecordingCanvasTest, DrawCircle001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, DrawPath001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Path path;
-    path.AddRect(Rect(0, 0, CANAS_WIDTH, CANAS_HEIGHT));
-    recordingCanvas1->DrawPath(path);
-    recordingCanvas2->DrawPath(path);
+HWTEST_F(RecordingCanvasTest, DrawPath001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Path path;
+  path.AddRect(Rect(0, 0, CANAS_WIDTH, CANAS_HEIGHT));
+  recordingCanvas1->DrawPath(path);
+  recordingCanvas2->DrawPath(path);
 
-    Brush brush(Color::COLOR_GREEN);
-    recordingCanvas1->AttachBrush(brush);
-    recordingCanvas2->AttachBrush(brush);
-    recordingCanvas1->DrawPath(path);
-    recordingCanvas2->DrawPath(path);
+  Brush brush(Color::COLOR_GREEN);
+  recordingCanvas1->AttachBrush(brush);
+  recordingCanvas2->AttachBrush(brush);
+  recordingCanvas1->DrawPath(path);
+  recordingCanvas2->DrawPath(path);
 
-    Pen pen(Color::COLOR_GREEN);
-    recordingCanvas1->AttachPen(pen);
-    recordingCanvas2->AttachPen(pen);
-    recordingCanvas1->DrawPath(path);
-    recordingCanvas2->DrawPath(path);
+  Pen pen(Color::COLOR_GREEN);
+  recordingCanvas1->AttachPen(pen);
+  recordingCanvas2->AttachPen(pen);
+  recordingCanvas1->DrawPath(path);
+  recordingCanvas2->DrawPath(path);
 
-    recordingCanvas1->DetachBrush();
-    recordingCanvas2->DetachBrush();
-    recordingCanvas1->DrawPath(path);
-    recordingCanvas2->DrawPath(path);
+  recordingCanvas1->DetachBrush();
+  recordingCanvas2->DetachBrush();
+  recordingCanvas1->DrawPath(path);
+  recordingCanvas2->DrawPath(path);
 
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -497,20 +517,21 @@ HWTEST_F(RecordingCanvasTest, DrawPath001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, DrawBackground001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Brush brush(Color::COLOR_RED);
-    recordingCanvas1->DrawBackground(brush);
-    recordingCanvas2->DrawBackground(brush);
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, DrawBackground001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Brush brush(Color::COLOR_RED);
+  recordingCanvas1->DrawBackground(brush);
+  recordingCanvas2->DrawBackground(brush);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -519,24 +540,27 @@ HWTEST_F(RecordingCanvasTest, DrawBackground001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, DrawShadow001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Path path;
-    Point3 planeParams(1.0f, 0.0f, 0.0f);
-    Point3 devLightPos(1.0f, 1.0f, 1.0f);
-    recordingCanvas1->DrawShadow(
-        path, planeParams, devLightPos, 1.0f, Color::COLOR_BLACK, Color::COLOR_BLUE, ShadowFlags::NONE);
-    recordingCanvas2->DrawShadow(
-        path, planeParams, devLightPos, 1.0f, Color::COLOR_BLACK, Color::COLOR_BLUE, ShadowFlags::NONE);
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, DrawShadow001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Path path;
+  Point3 planeParams(1.0f, 0.0f, 0.0f);
+  Point3 devLightPos(1.0f, 1.0f, 1.0f);
+  recordingCanvas1->DrawShadow(path, planeParams, devLightPos, 1.0f,
+                               Color::COLOR_BLACK, Color::COLOR_BLUE,
+                               ShadowFlags::NONE);
+  recordingCanvas2->DrawShadow(path, planeParams, devLightPos, 1.0f,
+                               Color::COLOR_BLACK, Color::COLOR_BLUE,
+                               ShadowFlags::NONE);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -545,24 +569,27 @@ HWTEST_F(RecordingCanvasTest, DrawShadow001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, DrawShadowStyle001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Path path;
-    Point3 planeParams(1.0f, 0.0f, 0.0f);
-    Point3 devLightPos(1.0f, 1.0f, 1.0f);
-    recordingCanvas1->DrawShadowStyle(
-        path, planeParams, devLightPos, 1.0f, Color::COLOR_BLACK, Color::COLOR_BLUE, ShadowFlags::NONE, true);
-    recordingCanvas2->DrawShadowStyle(
-        path, planeParams, devLightPos, 1.0f, Color::COLOR_BLACK, Color::COLOR_BLUE, ShadowFlags::NONE, true);
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, DrawShadowStyle001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Path path;
+  Point3 planeParams(1.0f, 0.0f, 0.0f);
+  Point3 devLightPos(1.0f, 1.0f, 1.0f);
+  recordingCanvas1->DrawShadowStyle(path, planeParams, devLightPos, 1.0f,
+                                    Color::COLOR_BLACK, Color::COLOR_BLUE,
+                                    ShadowFlags::NONE, true);
+  recordingCanvas2->DrawShadowStyle(path, planeParams, devLightPos, 1.0f,
+                                    Color::COLOR_BLACK, Color::COLOR_BLUE,
+                                    ShadowFlags::NONE, true);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -571,39 +598,40 @@ HWTEST_F(RecordingCanvasTest, DrawShadowStyle001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, DrawRegion001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Region region;
-    region.SetRect(RectI(0, 0, CANAS_WIDTH, CANAS_HEIGHT));
-    recordingCanvas1->DrawRegion(region);
-    recordingCanvas2->DrawRegion(region);
+HWTEST_F(RecordingCanvasTest, DrawRegion001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Region region;
+  region.SetRect(RectI(0, 0, CANAS_WIDTH, CANAS_HEIGHT));
+  recordingCanvas1->DrawRegion(region);
+  recordingCanvas2->DrawRegion(region);
 
-    Brush brush(Color::COLOR_GREEN);
-    recordingCanvas1->AttachBrush(brush);
-    recordingCanvas2->AttachBrush(brush);
-    recordingCanvas1->DrawRegion(region);
-    recordingCanvas2->DrawRegion(region);
+  Brush brush(Color::COLOR_GREEN);
+  recordingCanvas1->AttachBrush(brush);
+  recordingCanvas2->AttachBrush(brush);
+  recordingCanvas1->DrawRegion(region);
+  recordingCanvas2->DrawRegion(region);
 
-    Pen pen(Color::COLOR_GREEN);
-    recordingCanvas1->AttachPen(pen);
-    recordingCanvas2->AttachPen(pen);
-    recordingCanvas1->DrawRegion(region);
-    recordingCanvas2->DrawRegion(region);
+  Pen pen(Color::COLOR_GREEN);
+  recordingCanvas1->AttachPen(pen);
+  recordingCanvas2->AttachPen(pen);
+  recordingCanvas1->DrawRegion(region);
+  recordingCanvas2->DrawRegion(region);
 
-    recordingCanvas1->DetachBrush();
-    recordingCanvas2->DetachBrush();
-    recordingCanvas1->DrawRegion(region);
-    recordingCanvas2->DrawRegion(region);
+  recordingCanvas1->DetachBrush();
+  recordingCanvas2->DetachBrush();
+  recordingCanvas1->DrawRegion(region);
+  recordingCanvas2->DrawRegion(region);
 
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -612,19 +640,20 @@ HWTEST_F(RecordingCanvasTest, DrawRegion001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, DrawColor001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    recordingCanvas1->DrawColor(Color::COLOR_RED);
-    recordingCanvas2->DrawColor(Color::COLOR_RED);
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, DrawColor001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  recordingCanvas1->DrawColor(Color::COLOR_RED);
+  recordingCanvas2->DrawColor(Color::COLOR_RED);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -633,40 +662,41 @@ HWTEST_F(RecordingCanvasTest, DrawColor001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, DrawBitmap001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Bitmap bitmap;
-    BitmapFormat bitmapFormat { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
-    bitmap.Build(CANAS_WIDTH, CANAS_WIDTH, bitmapFormat);
-    recordingCanvas1->DrawBitmap(bitmap, CANAS_WIDTH, CANAS_WIDTH);
-    recordingCanvas2->DrawBitmap(bitmap, CANAS_WIDTH, CANAS_WIDTH);
+HWTEST_F(RecordingCanvasTest, DrawBitmap001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Bitmap bitmap;
+  BitmapFormat bitmapFormat{COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+  bitmap.Build(CANAS_WIDTH, CANAS_WIDTH, bitmapFormat);
+  recordingCanvas1->DrawBitmap(bitmap, CANAS_WIDTH, CANAS_WIDTH);
+  recordingCanvas2->DrawBitmap(bitmap, CANAS_WIDTH, CANAS_WIDTH);
 
-    Brush brush(Color::COLOR_GREEN);
-    recordingCanvas1->AttachBrush(brush);
-    recordingCanvas2->AttachBrush(brush);
-    recordingCanvas1->DrawBitmap(bitmap, CANAS_WIDTH, CANAS_WIDTH);
-    recordingCanvas2->DrawBitmap(bitmap, CANAS_WIDTH, CANAS_WIDTH);
+  Brush brush(Color::COLOR_GREEN);
+  recordingCanvas1->AttachBrush(brush);
+  recordingCanvas2->AttachBrush(brush);
+  recordingCanvas1->DrawBitmap(bitmap, CANAS_WIDTH, CANAS_WIDTH);
+  recordingCanvas2->DrawBitmap(bitmap, CANAS_WIDTH, CANAS_WIDTH);
 
-    Pen pen(Color::COLOR_GREEN);
-    recordingCanvas1->AttachPen(pen);
-    recordingCanvas2->AttachPen(pen);
-    recordingCanvas1->DrawBitmap(bitmap, CANAS_WIDTH, CANAS_WIDTH);
-    recordingCanvas2->DrawBitmap(bitmap, CANAS_WIDTH, CANAS_WIDTH);
+  Pen pen(Color::COLOR_GREEN);
+  recordingCanvas1->AttachPen(pen);
+  recordingCanvas2->AttachPen(pen);
+  recordingCanvas1->DrawBitmap(bitmap, CANAS_WIDTH, CANAS_WIDTH);
+  recordingCanvas2->DrawBitmap(bitmap, CANAS_WIDTH, CANAS_WIDTH);
 
-    recordingCanvas1->DetachBrush();
-    recordingCanvas2->DetachBrush();
-    recordingCanvas1->DrawBitmap(bitmap, CANAS_WIDTH, CANAS_WIDTH);
-    recordingCanvas2->DrawBitmap(bitmap, CANAS_WIDTH, CANAS_WIDTH);
+  recordingCanvas1->DetachBrush();
+  recordingCanvas2->DetachBrush();
+  recordingCanvas1->DrawBitmap(bitmap, CANAS_WIDTH, CANAS_WIDTH);
+  recordingCanvas2->DrawBitmap(bitmap, CANAS_WIDTH, CANAS_WIDTH);
 
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -675,43 +705,44 @@ HWTEST_F(RecordingCanvasTest, DrawBitmap001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, DrawImage001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Bitmap bitmap;
-    BitmapFormat bitmapFormat { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
-    bitmap.Build(CANAS_HEIGHT, CANAS_HEIGHT, bitmapFormat);
-    Image image;
-    image.BuildFromBitmap(bitmap);
-    SamplingOptions samplingOptions;
-    recordingCanvas1->DrawImage(image, CANAS_WIDTH, CANAS_WIDTH, samplingOptions);
-    recordingCanvas2->DrawImage(image, CANAS_WIDTH, CANAS_WIDTH, samplingOptions);
+HWTEST_F(RecordingCanvasTest, DrawImage001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Bitmap bitmap;
+  BitmapFormat bitmapFormat{COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+  bitmap.Build(CANAS_HEIGHT, CANAS_HEIGHT, bitmapFormat);
+  Image image;
+  image.BuildFromBitmap(bitmap);
+  SamplingOptions samplingOptions;
+  recordingCanvas1->DrawImage(image, CANAS_WIDTH, CANAS_WIDTH, samplingOptions);
+  recordingCanvas2->DrawImage(image, CANAS_WIDTH, CANAS_WIDTH, samplingOptions);
 
-    Brush brush(Color::COLOR_GREEN);
-    recordingCanvas1->AttachBrush(brush);
-    recordingCanvas2->AttachBrush(brush);
-    recordingCanvas1->DrawImage(image, CANAS_WIDTH, CANAS_WIDTH, samplingOptions);
-    recordingCanvas2->DrawImage(image, CANAS_WIDTH, CANAS_WIDTH, samplingOptions);
+  Brush brush(Color::COLOR_GREEN);
+  recordingCanvas1->AttachBrush(brush);
+  recordingCanvas2->AttachBrush(brush);
+  recordingCanvas1->DrawImage(image, CANAS_WIDTH, CANAS_WIDTH, samplingOptions);
+  recordingCanvas2->DrawImage(image, CANAS_WIDTH, CANAS_WIDTH, samplingOptions);
 
-    Pen pen(Color::COLOR_GREEN);
-    recordingCanvas1->AttachPen(pen);
-    recordingCanvas2->AttachPen(pen);
-    recordingCanvas1->DrawImage(image, CANAS_WIDTH, CANAS_WIDTH, samplingOptions);
-    recordingCanvas2->DrawImage(image, CANAS_WIDTH, CANAS_WIDTH, samplingOptions);
+  Pen pen(Color::COLOR_GREEN);
+  recordingCanvas1->AttachPen(pen);
+  recordingCanvas2->AttachPen(pen);
+  recordingCanvas1->DrawImage(image, CANAS_WIDTH, CANAS_WIDTH, samplingOptions);
+  recordingCanvas2->DrawImage(image, CANAS_WIDTH, CANAS_WIDTH, samplingOptions);
 
-    recordingCanvas1->DetachBrush();
-    recordingCanvas2->DetachBrush();
-    recordingCanvas1->DrawImage(image, CANAS_WIDTH, CANAS_WIDTH, samplingOptions);
-    recordingCanvas2->DrawImage(image, CANAS_WIDTH, CANAS_WIDTH, samplingOptions);
+  recordingCanvas1->DetachBrush();
+  recordingCanvas2->DetachBrush();
+  recordingCanvas1->DrawImage(image, CANAS_WIDTH, CANAS_WIDTH, samplingOptions);
+  recordingCanvas2->DrawImage(image, CANAS_WIDTH, CANAS_WIDTH, samplingOptions);
 
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -720,44 +751,45 @@ HWTEST_F(RecordingCanvasTest, DrawImage001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, DrawImageRect001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Bitmap bitmap;
-    BitmapFormat bitmapFormat { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
-    bitmap.Build(CANAS_HEIGHT, CANAS_HEIGHT, bitmapFormat);
-    Image image;
-    image.BuildFromBitmap(bitmap);
-    Rect dstRect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
-    SamplingOptions samplingOptions;
-    recordingCanvas1->DrawImageRect(image, dstRect, samplingOptions);
-    recordingCanvas2->DrawImageRect(image, dstRect, samplingOptions);
+HWTEST_F(RecordingCanvasTest, DrawImageRect001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Bitmap bitmap;
+  BitmapFormat bitmapFormat{COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+  bitmap.Build(CANAS_HEIGHT, CANAS_HEIGHT, bitmapFormat);
+  Image image;
+  image.BuildFromBitmap(bitmap);
+  Rect dstRect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
+  SamplingOptions samplingOptions;
+  recordingCanvas1->DrawImageRect(image, dstRect, samplingOptions);
+  recordingCanvas2->DrawImageRect(image, dstRect, samplingOptions);
 
-    Brush brush(Color::COLOR_GREEN);
-    recordingCanvas1->AttachBrush(brush);
-    recordingCanvas2->AttachBrush(brush);
-    recordingCanvas1->DrawImageRect(image, dstRect, samplingOptions);
-    recordingCanvas2->DrawImageRect(image, dstRect, samplingOptions);
+  Brush brush(Color::COLOR_GREEN);
+  recordingCanvas1->AttachBrush(brush);
+  recordingCanvas2->AttachBrush(brush);
+  recordingCanvas1->DrawImageRect(image, dstRect, samplingOptions);
+  recordingCanvas2->DrawImageRect(image, dstRect, samplingOptions);
 
-    Pen pen(Color::COLOR_GREEN);
-    recordingCanvas1->AttachPen(pen);
-    recordingCanvas2->AttachPen(pen);
-    recordingCanvas1->DrawImageRect(image, dstRect, samplingOptions);
-    recordingCanvas2->DrawImageRect(image, dstRect, samplingOptions);
+  Pen pen(Color::COLOR_GREEN);
+  recordingCanvas1->AttachPen(pen);
+  recordingCanvas2->AttachPen(pen);
+  recordingCanvas1->DrawImageRect(image, dstRect, samplingOptions);
+  recordingCanvas2->DrawImageRect(image, dstRect, samplingOptions);
 
-    recordingCanvas1->DetachBrush();
-    recordingCanvas2->DetachBrush();
-    recordingCanvas1->DrawImageRect(image, dstRect, samplingOptions);
-    recordingCanvas2->DrawImageRect(image, dstRect, samplingOptions);
+  recordingCanvas1->DetachBrush();
+  recordingCanvas2->DetachBrush();
+  recordingCanvas1->DrawImageRect(image, dstRect, samplingOptions);
+  recordingCanvas2->DrawImageRect(image, dstRect, samplingOptions);
 
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -766,45 +798,46 @@ HWTEST_F(RecordingCanvasTest, DrawImageRect001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, DrawImageRect002, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Bitmap bitmap;
-    BitmapFormat bitmapFormat { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
-    bitmap.Build(CANAS_WIDTH, CANAS_WIDTH, bitmapFormat);
-    Image image;
-    image.BuildFromBitmap(bitmap);
-    Rect srcRect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
-    Rect dstRect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
-    SamplingOptions samplingOptions;
-    recordingCanvas1->DrawImageRect(image, srcRect, dstRect, samplingOptions);
-    recordingCanvas2->DrawImageRect(image, srcRect, dstRect, samplingOptions);
+HWTEST_F(RecordingCanvasTest, DrawImageRect002, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Bitmap bitmap;
+  BitmapFormat bitmapFormat{COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+  bitmap.Build(CANAS_WIDTH, CANAS_WIDTH, bitmapFormat);
+  Image image;
+  image.BuildFromBitmap(bitmap);
+  Rect srcRect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
+  Rect dstRect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
+  SamplingOptions samplingOptions;
+  recordingCanvas1->DrawImageRect(image, srcRect, dstRect, samplingOptions);
+  recordingCanvas2->DrawImageRect(image, srcRect, dstRect, samplingOptions);
 
-    Brush brush(Color::COLOR_GREEN);
-    recordingCanvas1->AttachBrush(brush);
-    recordingCanvas2->AttachBrush(brush);
-    recordingCanvas1->DrawImageRect(image, srcRect, dstRect, samplingOptions);
-    recordingCanvas2->DrawImageRect(image, srcRect, dstRect, samplingOptions);
+  Brush brush(Color::COLOR_GREEN);
+  recordingCanvas1->AttachBrush(brush);
+  recordingCanvas2->AttachBrush(brush);
+  recordingCanvas1->DrawImageRect(image, srcRect, dstRect, samplingOptions);
+  recordingCanvas2->DrawImageRect(image, srcRect, dstRect, samplingOptions);
 
-    Pen pen(Color::COLOR_GREEN);
-    recordingCanvas1->AttachPen(pen);
-    recordingCanvas2->AttachPen(pen);
-    recordingCanvas1->DrawImageRect(image, srcRect, dstRect, samplingOptions);
-    recordingCanvas2->DrawImageRect(image, srcRect, dstRect, samplingOptions);
+  Pen pen(Color::COLOR_GREEN);
+  recordingCanvas1->AttachPen(pen);
+  recordingCanvas2->AttachPen(pen);
+  recordingCanvas1->DrawImageRect(image, srcRect, dstRect, samplingOptions);
+  recordingCanvas2->DrawImageRect(image, srcRect, dstRect, samplingOptions);
 
-    recordingCanvas1->DetachBrush();
-    recordingCanvas2->DetachBrush();
-    recordingCanvas1->DrawImageRect(image, srcRect, dstRect, samplingOptions);
-    recordingCanvas2->DrawImageRect(image, srcRect, dstRect, samplingOptions);
+  recordingCanvas1->DetachBrush();
+  recordingCanvas2->DetachBrush();
+  recordingCanvas1->DrawImageRect(image, srcRect, dstRect, samplingOptions);
+  recordingCanvas2->DrawImageRect(image, srcRect, dstRect, samplingOptions);
 
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -813,20 +846,21 @@ HWTEST_F(RecordingCanvasTest, DrawImageRect002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, DrawPicture001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Picture pic;
-    recordingCanvas1->DrawPicture(pic);
-    recordingCanvas2->DrawPicture(pic);
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, DrawPicture001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Picture pic;
+  recordingCanvas1->DrawPicture(pic);
+  recordingCanvas2->DrawPicture(pic);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -835,20 +869,21 @@ HWTEST_F(RecordingCanvasTest, DrawPicture001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, ClipRect001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
-    recordingCanvas1->ClipRect(rect, ClipOp::DIFFERENCE, true);
-    recordingCanvas2->ClipRect(rect, ClipOp::DIFFERENCE, true);
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, ClipRect001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
+  recordingCanvas1->ClipRect(rect, ClipOp::DIFFERENCE, true);
+  recordingCanvas2->ClipRect(rect, ClipOp::DIFFERENCE, true);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -857,20 +892,21 @@ HWTEST_F(RecordingCanvasTest, ClipRect001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, ClipIRect001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    RectI rect(0, 0, 10, 20);
-    recordingCanvas1->ClipIRect(rect);
-    recordingCanvas2->ClipIRect(rect);
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, ClipIRect001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  RectI rect(0, 0, 10, 20);
+  recordingCanvas1->ClipIRect(rect);
+  recordingCanvas2->ClipIRect(rect);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -879,21 +915,22 @@ HWTEST_F(RecordingCanvasTest, ClipIRect001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, ClipRoundRect001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
-    RoundRect roundRect(rect, RADIUS, RADIUS);
-    recordingCanvas1->ClipRoundRect(roundRect, ClipOp::DIFFERENCE, true);
-    recordingCanvas2->ClipRoundRect(roundRect, ClipOp::DIFFERENCE, true);
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, ClipRoundRect001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
+  RoundRect roundRect(rect, RADIUS, RADIUS);
+  recordingCanvas1->ClipRoundRect(roundRect, ClipOp::DIFFERENCE, true);
+  recordingCanvas2->ClipRoundRect(roundRect, ClipOp::DIFFERENCE, true);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -902,21 +939,23 @@ HWTEST_F(RecordingCanvasTest, ClipRoundRect001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, ClipRoundRect002, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
-    std::vector<Point> radii = { {RADIUS, RADIUS}, {RADIUS, RADIUS}, {RADIUS, RADIUS}, {RADIUS, RADIUS} };
-    recordingCanvas1->ClipRoundRect(rect, radii, true);
-    recordingCanvas2->ClipRoundRect(rect, radii, true);
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, ClipRoundRect002, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
+  std::vector<Point> radii = {
+      {RADIUS, RADIUS}, {RADIUS, RADIUS}, {RADIUS, RADIUS}, {RADIUS, RADIUS}};
+  recordingCanvas1->ClipRoundRect(rect, radii, true);
+  recordingCanvas2->ClipRoundRect(rect, radii, true);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -925,21 +964,22 @@ HWTEST_F(RecordingCanvasTest, ClipRoundRect002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, ClipPath001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Path path;
-    path.AddRect(Rect(0, 0, CANAS_WIDTH, CANAS_HEIGHT));
-    recordingCanvas1->ClipPath(path, ClipOp::DIFFERENCE, true);
-    recordingCanvas2->ClipPath(path, ClipOp::DIFFERENCE, true);
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, ClipPath001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Path path;
+  path.AddRect(Rect(0, 0, CANAS_WIDTH, CANAS_HEIGHT));
+  recordingCanvas1->ClipPath(path, ClipOp::DIFFERENCE, true);
+  recordingCanvas2->ClipPath(path, ClipOp::DIFFERENCE, true);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -948,21 +988,22 @@ HWTEST_F(RecordingCanvasTest, ClipPath001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, ClipRegion001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Region region;
-    region.SetRect(RectI(0, 0, CANAS_WIDTH, CANAS_HEIGHT));
-    recordingCanvas1->ClipRegion(region);
-    recordingCanvas2->ClipRegion(region);
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, ClipRegion001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Region region;
+  region.SetRect(RectI(0, 0, CANAS_WIDTH, CANAS_HEIGHT));
+  recordingCanvas1->ClipRegion(region);
+  recordingCanvas2->ClipRegion(region);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -971,20 +1012,21 @@ HWTEST_F(RecordingCanvasTest, ClipRegion001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, SetMatrix001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Matrix matrix;
-    recordingCanvas1->SetMatrix(matrix);
-    recordingCanvas2->SetMatrix(matrix);
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, SetMatrix001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Matrix matrix;
+  recordingCanvas1->SetMatrix(matrix);
+  recordingCanvas2->SetMatrix(matrix);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -993,19 +1035,20 @@ HWTEST_F(RecordingCanvasTest, SetMatrix001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, ResetMatrix001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    recordingCanvas1->ResetMatrix();
-    recordingCanvas2->ResetMatrix();
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, ResetMatrix001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  recordingCanvas1->ResetMatrix();
+  recordingCanvas2->ResetMatrix();
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -1014,21 +1057,22 @@ HWTEST_F(RecordingCanvasTest, ResetMatrix001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, ConcatMatrix001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Matrix matrix;
-    matrix.Translate(CANAS_WIDTH, CANAS_WIDTH);
-    recordingCanvas1->ConcatMatrix(matrix);
-    recordingCanvas2->ConcatMatrix(matrix);
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, ConcatMatrix001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Matrix matrix;
+  matrix.Translate(CANAS_WIDTH, CANAS_WIDTH);
+  recordingCanvas1->ConcatMatrix(matrix);
+  recordingCanvas2->ConcatMatrix(matrix);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -1037,19 +1081,20 @@ HWTEST_F(RecordingCanvasTest, ConcatMatrix001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, Translate001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    recordingCanvas1->Translate(CANAS_WIDTH, CANAS_WIDTH);
-    recordingCanvas2->Translate(CANAS_WIDTH, CANAS_WIDTH);
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, Translate001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  recordingCanvas1->Translate(CANAS_WIDTH, CANAS_WIDTH);
+  recordingCanvas2->Translate(CANAS_WIDTH, CANAS_WIDTH);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -1058,19 +1103,20 @@ HWTEST_F(RecordingCanvasTest, Translate001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, Scale001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    recordingCanvas1->Scale(2.0f, 1.0f);
-    recordingCanvas2->Scale(2.0f, 1.0f);
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, Scale001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  recordingCanvas1->Scale(2.0f, 1.0f);
+  recordingCanvas2->Scale(2.0f, 1.0f);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -1079,19 +1125,20 @@ HWTEST_F(RecordingCanvasTest, Scale001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, Rotate001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    recordingCanvas1->Rotate(ANGLE, CANAS_WIDTH, CANAS_WIDTH);
-    recordingCanvas2->Rotate(ANGLE, CANAS_WIDTH, CANAS_WIDTH);
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, Rotate001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  recordingCanvas1->Rotate(ANGLE, CANAS_WIDTH, CANAS_WIDTH);
+  recordingCanvas2->Rotate(ANGLE, CANAS_WIDTH, CANAS_WIDTH);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -1100,19 +1147,20 @@ HWTEST_F(RecordingCanvasTest, Rotate001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, Shear001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    recordingCanvas1->Shear(CANAS_WIDTH, CANAS_WIDTH);
-    recordingCanvas2->Shear(CANAS_WIDTH, CANAS_WIDTH);
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, Shear001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  recordingCanvas1->Shear(CANAS_WIDTH, CANAS_WIDTH);
+  recordingCanvas2->Shear(CANAS_WIDTH, CANAS_WIDTH);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -1121,19 +1169,20 @@ HWTEST_F(RecordingCanvasTest, Shear001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, Flush001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    recordingCanvas1->Flush();
-    recordingCanvas2->Flush();
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, Flush001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  recordingCanvas1->Flush();
+  recordingCanvas2->Flush();
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -1142,19 +1191,20 @@ HWTEST_F(RecordingCanvasTest, Flush001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, Clear001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    recordingCanvas1->Clear(Color::COLOR_BLUE);
-    recordingCanvas2->Clear(Color::COLOR_BLUE);
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, Clear001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  recordingCanvas1->Clear(Color::COLOR_BLUE);
+  recordingCanvas2->Clear(Color::COLOR_BLUE);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -1163,24 +1213,25 @@ HWTEST_F(RecordingCanvasTest, Clear001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, SaveRestore001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    recordingCanvas1->Save();
-    recordingCanvas2->Save();
-    Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
-    recordingCanvas1->ClipRect(rect, ClipOp::DIFFERENCE, true);
-    recordingCanvas2->ClipRect(rect, ClipOp::DIFFERENCE, true);
-    recordingCanvas1->Restore();
-    recordingCanvas2->Restore();
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, SaveRestore001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  recordingCanvas1->Save();
+  recordingCanvas2->Save();
+  Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
+  recordingCanvas1->ClipRect(rect, ClipOp::DIFFERENCE, true);
+  recordingCanvas2->ClipRect(rect, ClipOp::DIFFERENCE, true);
+  recordingCanvas1->Restore();
+  recordingCanvas2->Restore();
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -1189,22 +1240,24 @@ HWTEST_F(RecordingCanvasTest, SaveRestore001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, SaveRestore002, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    recordingCanvas1->Save();
-    recordingCanvas2->Save();
-    EXPECT_TRUE(recordingCanvas1->GetSaveCount() == 2 && recordingCanvas2->GetSaveCount() == 2);
-    recordingCanvas1->Restore();
-    recordingCanvas2->Restore();
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, SaveRestore002, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  recordingCanvas1->Save();
+  recordingCanvas2->Save();
+  EXPECT_TRUE(recordingCanvas1->GetSaveCount() == 2 &&
+              recordingCanvas2->GetSaveCount() == 2);
+  recordingCanvas1->Restore();
+  recordingCanvas2->Restore();
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -1213,23 +1266,24 @@ HWTEST_F(RecordingCanvasTest, SaveRestore002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, SaveLayer001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
-    Brush brush;
-    uint32_t saveLayerFlags = 0;
-    SaveLayerOps saveLayerRec(&rect, &brush, saveLayerFlags);
-    recordingCanvas1->SaveLayer(saveLayerRec);
-    recordingCanvas2->SaveLayer(saveLayerRec);
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, SaveLayer001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
+  Brush brush;
+  uint32_t saveLayerFlags = 0;
+  SaveLayerOps saveLayerRec(&rect, &brush, saveLayerFlags);
+  recordingCanvas1->SaveLayer(saveLayerRec);
+  recordingCanvas2->SaveLayer(saveLayerRec);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -1238,15 +1292,15 @@ HWTEST_F(RecordingCanvasTest, SaveLayer001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, Restore001, TestSize.Level1)
-{
-    auto recordingCanvas = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    EXPECT_TRUE(recordingCanvas != nullptr);
-    recordingCanvas->Restore();
-    auto drawCmdList = recordingCanvas->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList != nullptr);
-    Canvas canvas;
-    drawCmdList->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, Restore001, TestSize.Level1) {
+  auto recordingCanvas =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  EXPECT_TRUE(recordingCanvas != nullptr);
+  recordingCanvas->Restore();
+  auto drawCmdList = recordingCanvas->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList != nullptr);
+  Canvas canvas;
+  drawCmdList->Playback(canvas);
 }
 
 /**
@@ -1255,19 +1309,20 @@ HWTEST_F(RecordingCanvasTest, Restore001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7K0BS
  */
-HWTEST_F(RecordingCanvasTest, Discard001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    recordingCanvas1->Discard();
-    recordingCanvas2->Discard();
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    drawCmdList1->Playback(canvas);
-    drawCmdList2->Playback(canvas);
+HWTEST_F(RecordingCanvasTest, Discard001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  recordingCanvas1->Discard();
+  recordingCanvas2->Discard();
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  drawCmdList1->Playback(canvas);
+  drawCmdList2->Playback(canvas);
 }
 
 /**
@@ -1276,21 +1331,22 @@ HWTEST_F(RecordingCanvasTest, Discard001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I7OAIR
  */
-HWTEST_F(RecordingCanvasTest, ClipAdaptiveRoundRect001, TestSize.Level1)
-{
-    auto recordingCanvas1 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
-    auto recordingCanvas2 = std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
-    EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
-    std::vector<Point> radiusXY = { { 1, 3 } };
-    recordingCanvas1->ClipAdaptiveRoundRect(radiusXY);
-    recordingCanvas2->ClipAdaptiveRoundRect(radiusXY);
-    auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
-    auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
-    EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
-    Canvas canvas;
-    Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
-    drawCmdList1->Playback(canvas, &rect);
-    drawCmdList2->Playback(canvas, &rect);
+HWTEST_F(RecordingCanvasTest, ClipAdaptiveRoundRect001, TestSize.Level1) {
+  auto recordingCanvas1 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT);
+  auto recordingCanvas2 =
+      std::make_shared<RecordingCanvas>(CANAS_WIDTH, CANAS_HEIGHT, false);
+  EXPECT_TRUE(recordingCanvas1 != nullptr && recordingCanvas2 != nullptr);
+  std::vector<Point> radiusXY = {{1, 3}};
+  recordingCanvas1->ClipAdaptiveRoundRect(radiusXY);
+  recordingCanvas2->ClipAdaptiveRoundRect(radiusXY);
+  auto drawCmdList1 = recordingCanvas1->GetDrawCmdList();
+  auto drawCmdList2 = recordingCanvas2->GetDrawCmdList();
+  EXPECT_TRUE(drawCmdList1 != nullptr && drawCmdList2 != nullptr);
+  Canvas canvas;
+  Rect rect(0.0f, 0.0f, CANAS_WIDTH, CANAS_HEIGHT);
+  drawCmdList1->Playback(canvas, &rect);
+  drawCmdList2->Playback(canvas, &rect);
 }
 } // namespace Drawing
 } // namespace Rosen

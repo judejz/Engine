@@ -19,9 +19,10 @@
 #include "core/components_ng/pattern/effect_component/effect_component_model.h"
 
 namespace OHOS::Ace::NG {
-class ACE_EXPORT EffectComponentModelNG : public OHOS::Ace::EffectComponentModel {
+class ACE_EXPORT EffectComponentModelNG
+    : public OHOS::Ace::EffectComponentModel {
 public:
-    void Create() override;
+  void Create() override;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_EFFECT_COMPONENT_MODEL_NG_H

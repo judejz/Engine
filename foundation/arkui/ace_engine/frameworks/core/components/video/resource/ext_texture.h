@@ -22,43 +22,42 @@
 
 namespace OHOS::Ace {
 class ACE_EXPORT ExtTexture : public Resource {
-    DECLARE_ACE_TYPE(ExtTexture, Resource);
+  DECLARE_ACE_TYPE(ExtTexture, Resource);
+
 public:
-    ExtTexture(const WeakPtr<PipelineBase>& context, ErrorCallback&& onError)
-        : Resource("texture", context, std::move(onError)) {}
-    ~ExtTexture() override;
+  ExtTexture(const WeakPtr<PipelineBase> &context, ErrorCallback &&onError)
+      : Resource("texture", context, std::move(onError)) {}
+  ~ExtTexture() override;
 
-    void Create(const std::function<void(int64_t)>& onCreate);
-    void CreateTexture(const std::function<void(int64_t)>& onCreate);
-    void SetSize(int64_t textureId, int32_t textureWidth, int32_t textureHeight);
-    void SetTextureFreshCallback(std::function<void(int32_t, int64_t)>&& callback)
-    {
-        onTextureRefresh_ = std::move(callback);
-    }
-    void SetCreateCallback(std::function<void()>&& callback)
-    {
-        onSurfaceCreated_ = std::move(callback);
-    }
-    void SetSurfaceChanged(std::function<void(int32_t, int32_t)>&& callback)
-    {
-        onSurfaceChanged_ = std::move(callback);
-    }
+  void Create(const std::function<void(int64_t)> &onCreate);
+  void CreateTexture(const std::function<void(int64_t)> &onCreate);
+  void SetSize(int64_t textureId, int32_t textureWidth, int32_t textureHeight);
+  void
+  SetTextureFreshCallback(std::function<void(int32_t, int64_t)> &&callback) {
+    onTextureRefresh_ = std::move(callback);
+  }
+  void SetCreateCallback(std::function<void()> &&callback) {
+    onSurfaceCreated_ = std::move(callback);
+  }
+  void SetSurfaceChanged(std::function<void(int32_t, int32_t)> &&callback) {
+    onSurfaceChanged_ = std::move(callback);
+  }
 
-    void AttachToGLContext(int64_t textureId, bool isAttach);
+  void AttachToGLContext(int64_t textureId, bool isAttach);
 
-    void UpdateTextureImage(std::vector<float>& matrix);
+  void UpdateTextureImage(std::vector<float> &matrix);
 
 private:
-    void OnRefresh(const std::string& param);
-    void OnSurfaceCreated();
-    void OnSurfaceChanged(int32_t width, int32_t height);
+  void OnRefresh(const std::string &param);
+  void OnSurfaceCreated();
+  void OnSurfaceChanged(int32_t width, int32_t height);
 
-    int64_t textureId_ = INVALID_ID;
-    int64_t instanceId_ = INVALID_ID;
-    
-    std::function<void(int32_t, int64_t)> onTextureRefresh_;
-    std::function<void()> onSurfaceCreated_;
-    std::function<void(int32_t, int32_t)> onSurfaceChanged_;
+  int64_t textureId_ = INVALID_ID;
+  int64_t instanceId_ = INVALID_ID;
+
+  std::function<void(int32_t, int64_t)> onTextureRefresh_;
+  std::function<void()> onSurfaceCreated_;
+  std::function<void(int32_t, int32_t)> onSurfaceChanged_;
 };
 } // namespace OHOS::Ace
 

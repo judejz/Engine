@@ -22,35 +22,30 @@ namespace OHOS::Ace {
 
 std::unique_ptr<JsonValue> AceTracker::trackInfo_ = nullptr;
 
-void AceTracker::Start()
-{
-    trackInfo_ = JsonUtil::Create(true);
+void AceTracker::Start() { trackInfo_ = JsonUtil::Create(true); }
+
+std::string AceTracker::Stop() {
+  if (trackInfo_) {
+    auto info = trackInfo_->ToString();
+    trackInfo_.reset(nullptr);
+    return info;
+  }
+  return "{}";
 }
 
-std::string AceTracker::Stop()
-{
-    if (trackInfo_) {
-        auto info = trackInfo_->ToString();
-        trackInfo_.reset(nullptr);
-        return info;
-    }
-    return "{}";
+AceScopedTracker::AceScopedTracker(const std::string &tag) : tag_(tag) {
+  if (AceTracker::trackInfo_) {
+    // micro sec.
+    markTime_ = GetMicroTickCount();
+  }
 }
 
-AceScopedTracker::AceScopedTracker(const std::string& tag) : tag_(tag)
-{
-    if (AceTracker::trackInfo_) {
-        // micro sec.
-        markTime_ = GetMicroTickCount();
-    }
-}
-
-AceScopedTracker::~AceScopedTracker()
-{
-    if (AceTracker::trackInfo_) {
-        // convert micro sec to ms with 1000.
-        AceTracker::trackInfo_->Put(tag_.c_str(), (GetMicroTickCount() - markTime_) / 1000.0);
-    }
+AceScopedTracker::~AceScopedTracker() {
+  if (AceTracker::trackInfo_) {
+    // convert micro sec to ms with 1000.
+    AceTracker::trackInfo_->Put(tag_.c_str(),
+                                (GetMicroTickCount() - markTime_) / 1000.0);
+  }
 }
 
 } // namespace OHOS::Ace

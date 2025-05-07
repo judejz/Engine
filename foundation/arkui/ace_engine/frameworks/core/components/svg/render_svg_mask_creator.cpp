@@ -16,16 +16,15 @@
 #include "rosen_render_svg_mask.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderSvgMask::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderSvgMask::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderSvgMask>();
+    return AceType::MakeRefPtr<RosenRenderSvgMask>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

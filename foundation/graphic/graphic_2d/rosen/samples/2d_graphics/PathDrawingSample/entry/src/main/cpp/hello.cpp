@@ -13,17 +13,16 @@
  * limitations under the License.
  */
 
-#include <hilog/log.h>
-#include "napi/native_api.h"
 #include "common/log_common.h"
+#include "napi/native_api.h"
 #include "plugin/plugin_manager.h"
+#include <hilog/log.h>
 
 EXTERN_C_START
-static napi_value Init(napi_env env, napi_value exports)
-{
-    DRAWING_LOGI("napi init");
-    PluginManager::GetInstance()->Export(env, exports);
-    return exports;
+static napi_value Init(napi_env env, napi_value exports) {
+  DRAWING_LOGI("napi init");
+  PluginManager::GetInstance()->Export(env, exports);
+  return exports;
 }
 EXTERN_C_END
 
@@ -37,7 +36,6 @@ static napi_module demoModule = {
     .reserved = {0},
 };
 
-extern "C" __attribute__((constructor)) void RegisterEntryModule(void)
-{
-    napi_module_register(&demoModule);
+extern "C" __attribute__((constructor)) void RegisterEntryModule(void) {
+  napi_module_register(&demoModule);
 }

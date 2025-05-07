@@ -21,51 +21,58 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-SetCustomDNSRuleContext::SetCustomDNSRuleContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+SetCustomDNSRuleContext::SetCustomDNSRuleContext(napi_env env,
+                                                 EventManager *manager)
+    : BaseContext(env, manager) {}
 
-bool SetCustomDNSRuleContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_DOUBLE_OPTIONS) {
-        return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_string &&
-               NapiUtils::GetArrayLength(GetEnv(), params[ARG_INDEX_1]) != 0;
-    }
+bool SetCustomDNSRuleContext::CheckParamsType(napi_value *params,
+                                              size_t paramsCount) {
+  if (paramsCount == PARAM_DOUBLE_OPTIONS) {
+    return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) ==
+               napi_string &&
+           NapiUtils::GetArrayLength(GetEnv(), params[ARG_INDEX_1]) != 0;
+  }
 
-    if (paramsCount == PARAM_DOUBLE_OPTIONS_AND_CALLBACK) {
-        if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_string &&
-            NapiUtils::GetArrayLength(GetEnv(), params[ARG_INDEX_1]) != 0 &&
-            NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_2]) == napi_function) {
-            return true;
-        }
-        if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_2]) == napi_function) {
-            SetCallback(params[paramsCount - 1]);
-        }
+  if (paramsCount == PARAM_DOUBLE_OPTIONS_AND_CALLBACK) {
+    if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_string &&
+        NapiUtils::GetArrayLength(GetEnv(), params[ARG_INDEX_1]) != 0 &&
+        NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_2]) ==
+            napi_function) {
+      return true;
     }
-    return false;
+    if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_2]) ==
+        napi_function) {
+      SetCallback(params[paramsCount - 1]);
+    }
+  }
+  return false;
 }
 
-void SetCustomDNSRuleContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(params, paramsCount)) {
-        NETMANAGER_BASE_LOGE("check params type failed");
-        SetNeedThrowException(true);
-        SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
-        return;
-    }
+void SetCustomDNSRuleContext::ParseParams(napi_value *params,
+                                          size_t paramsCount) {
+  if (!CheckParamsType(params, paramsCount)) {
+    NETMANAGER_BASE_LOGE("check params type failed");
+    SetNeedThrowException(true);
+    SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
+    return;
+  }
 
-    host_ = NapiUtils::GetStringFromValueUtf8(GetEnv(), params[ARG_INDEX_0]);
+  host_ = NapiUtils::GetStringFromValueUtf8(GetEnv(), params[ARG_INDEX_0]);
 
-    uint32_t listLength = NapiUtils::GetArrayLength(GetEnv(), params[ARG_INDEX_1]);
-    for (uint32_t i = 0; i < listLength; ++i) {
-        napi_value element = NapiUtils::GetArrayElement(GetEnv(), params[ARG_INDEX_1], i);
-        ip_.push_back(NapiUtils::GetStringFromValueUtf8(GetEnv(), element));
-    }
+  uint32_t listLength =
+      NapiUtils::GetArrayLength(GetEnv(), params[ARG_INDEX_1]);
+  for (uint32_t i = 0; i < listLength; ++i) {
+    napi_value element =
+        NapiUtils::GetArrayElement(GetEnv(), params[ARG_INDEX_1], i);
+    ip_.push_back(NapiUtils::GetStringFromValueUtf8(GetEnv(), element));
+  }
 
-    if (paramsCount == PARAM_DOUBLE_OPTIONS_AND_CALLBACK) {
-        SetParseOK(SetCallback(params[ARG_INDEX_2]) == napi_ok);
-        return;
-    }
+  if (paramsCount == PARAM_DOUBLE_OPTIONS_AND_CALLBACK) {
+    SetParseOK(SetCallback(params[ARG_INDEX_2]) == napi_ok);
+    return;
+  }
 
-    SetParseOK(true);
+  SetParseOK(true);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -16,9 +16,8 @@
 #include "xcollieInterface_impl.h"
 
 namespace OHOS::Ace {
-XcollieInterface& XcollieInterface::GetInstance()
-{
-    static XcollieInterfaceImpl instance;
-    return instance;
+XcollieInterface &XcollieInterface::GetInstance() {
+  static XcollieInterfaceImpl instance;
+  return instance;
 }
-} //namespace OHOS::Ace
+} // namespace OHOS::Ace

@@ -22,63 +22,74 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT BubbleLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(BubbleLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(BubbleLayoutProperty, LayoutProperty);
 
 public:
-    BubbleLayoutProperty() = default;
-    ~BubbleLayoutProperty() override = default;
+  BubbleLayoutProperty() = default;
+  ~BubbleLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<BubbleLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propEnableArrow_ = CloneEnableArrow();
-        value->propUseCustom_ = CloneUseCustom();
-        value->propPlacement_ = ClonePlacement();
-        value->propShowInSubWindow_ = CloneShowInSubWindow();
-        value->propDisplayWindowOffset_ = CloneDisplayWindowOffset();
-        value->propTargetSpace_ = CloneTargetSpace();
-        value->propBlockEvent_ = CloneBlockEvent();
-        value->propPositionOffset_ = ClonePositionOffset();
-        value->propArrowHeight_ = CloneArrowHeight();
-        value->propArrowWidth_ = CloneArrowWidth();
-        value->propRadius_ = CloneRadius();
-        value->propIsCaretMode_ = CloneIsCaretMode();
-        return value;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<BubbleLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propEnableArrow_ = CloneEnableArrow();
+    value->propUseCustom_ = CloneUseCustom();
+    value->propPlacement_ = ClonePlacement();
+    value->propShowInSubWindow_ = CloneShowInSubWindow();
+    value->propDisplayWindowOffset_ = CloneDisplayWindowOffset();
+    value->propTargetSpace_ = CloneTargetSpace();
+    value->propBlockEvent_ = CloneBlockEvent();
+    value->propPositionOffset_ = ClonePositionOffset();
+    value->propArrowHeight_ = CloneArrowHeight();
+    value->propArrowWidth_ = CloneArrowWidth();
+    value->propRadius_ = CloneRadius();
+    value->propIsCaretMode_ = CloneIsCaretMode();
+    return value;
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetEnableArrow();
-        ResetPlacement();
-        ResetUseCustom();
-        ResetShowInSubWindow();
-        ResetDisplayWindowOffset();
-        ResetTargetSpace();
-        ResetBlockEvent();
-        ResetPositionOffset();
-        ResetArrowHeight();
-        ResetArrowWidth();
-        ResetRadius();
-        ResetIsCaretMode();
-    }
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetEnableArrow();
+    ResetPlacement();
+    ResetUseCustom();
+    ResetShowInSubWindow();
+    ResetDisplayWindowOffset();
+    ResetTargetSpace();
+    ResetBlockEvent();
+    ResetPositionOffset();
+    ResetArrowHeight();
+    ResetArrowWidth();
+    ResetRadius();
+    ResetIsCaretMode();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(EnableArrow, bool, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(UseCustom, bool, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Placement, Placement, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ShowInSubWindow, bool, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(DisplayWindowOffset, OffsetF, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TargetSpace, Dimension, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BlockEvent, bool, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PositionOffset, OffsetF, PROPERTY_UPDATE_LAYOUT);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ArrowHeight, Dimension, PROPERTY_UPDATE_LAYOUT);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ArrowWidth, Dimension, PROPERTY_UPDATE_LAYOUT);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Radius, Dimension, PROPERTY_UPDATE_LAYOUT);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IsCaretMode, bool, PROPERTY_UPDATE_LAYOUT);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(EnableArrow, bool,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(UseCustom, bool,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Placement, Placement,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ShowInSubWindow, bool,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(DisplayWindowOffset, OffsetF,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TargetSpace, Dimension,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BlockEvent, bool,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PositionOffset, OffsetF,
+                                         PROPERTY_UPDATE_LAYOUT);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ArrowHeight, Dimension,
+                                         PROPERTY_UPDATE_LAYOUT);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ArrowWidth, Dimension,
+                                         PROPERTY_UPDATE_LAYOUT);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Radius, Dimension,
+                                         PROPERTY_UPDATE_LAYOUT);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IsCaretMode, bool,
+                                         PROPERTY_UPDATE_LAYOUT);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(BubbleLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(BubbleLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_BUBBLE_BUBBLE_LAYOUT_PROPERTY_H

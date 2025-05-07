@@ -17,24 +17,24 @@
 
 namespace OHOS {
 namespace Rosen {
-RSIScreenChangeCallbackInterfaceCodeAccessVerifier::RSIScreenChangeCallbackInterfaceCodeAccessVerifier()
-{
-    CheckCodeUnderlyingTypeStandardized<CodeEnumType>(codeEnumTypeName_);
+RSIScreenChangeCallbackInterfaceCodeAccessVerifier::
+    RSIScreenChangeCallbackInterfaceCodeAccessVerifier() {
+  CheckCodeUnderlyingTypeStandardized<CodeEnumType>(codeEnumTypeName_);
 }
 
-bool RSIScreenChangeCallbackInterfaceCodeAccessVerifier::IsExclusiveVerificationPassed(CodeUnderlyingType code)
-{
-    bool hasPermission = true;
-    switch (code) {
-        case static_cast<CodeUnderlyingType>(CodeEnumType::ON_SCREEN_CHANGED): {
-            hasPermission = IsSystemCalling(codeEnumTypeName_ + "::ON_SCREEN_CHANGED");
-            break;
-        }
-        default: {
-            break;
-        }
-    }
-    return hasPermission;
+bool RSIScreenChangeCallbackInterfaceCodeAccessVerifier::
+    IsExclusiveVerificationPassed(CodeUnderlyingType code) {
+  bool hasPermission = true;
+  switch (code) {
+  case static_cast<CodeUnderlyingType>(CodeEnumType::ON_SCREEN_CHANGED): {
+    hasPermission = IsSystemCalling(codeEnumTypeName_ + "::ON_SCREEN_CHANGED");
+    break;
+  }
+  default: {
+    break;
+  }
+  }
+  return hasPermission;
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -21,158 +21,144 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-std::shared_ptr<FirewallRule> FirewallRule::CreateFirewallRule(uint32_t chain)
-{
-    switch (chain) {
-        case FIREWALL_CHAIN_DEVICE_IDLE:
-            return DelayedSingleton<DeviceIdleFirewallRule>::GetInstance();
-        case FIREWALL_CHAIN_POWER_SAVE:
-            return DelayedSingleton<PowerSaveFirewallRule>::GetInstance();
-        default:
-            break;
-    }
-    return nullptr;
+std::shared_ptr<FirewallRule> FirewallRule::CreateFirewallRule(uint32_t chain) {
+  switch (chain) {
+  case FIREWALL_CHAIN_DEVICE_IDLE:
+    return DelayedSingleton<DeviceIdleFirewallRule>::GetInstance();
+  case FIREWALL_CHAIN_POWER_SAVE:
+    return DelayedSingleton<PowerSaveFirewallRule>::GetInstance();
+  default:
+    break;
+  }
+  return nullptr;
 }
 
-FirewallRule::FirewallRule(uint32_t chainType)
-{
-    chainType_ = chainType;
-    netsys_ = DelayedSingleton<NetsysPolicyWrapper>::GetInstance();
+FirewallRule::FirewallRule(uint32_t chainType) {
+  chainType_ = chainType;
+  netsys_ = DelayedSingleton<NetsysPolicyWrapper>::GetInstance();
 }
 
 FirewallRule::~FirewallRule() = default;
 
-const std::vector<uint32_t> &FirewallRule::GetAllowedList() const
-{
-    return allowedList_;
+const std::vector<uint32_t> &FirewallRule::GetAllowedList() const {
+  return allowedList_;
 }
 
-void FirewallRule::SetAllowedList(const std::vector<uint32_t> &uids, uint32_t rule)
-{
-    for (auto &uid : uids) {
-        SetAllowedList(uid, rule);
+void FirewallRule::SetAllowedList(const std::vector<uint32_t> &uids,
+                                  uint32_t rule) {
+  for (auto &uid : uids) {
+    SetAllowedList(uid, rule);
+  }
+  netsys_->FirewallSetUidRule(chainType_, uids, rule);
+}
+
+void FirewallRule::SetAllowedList(uint32_t uid, uint32_t rule) {
+  if (rule == FIREWALL_RULE_ALLOW) {
+    allowedList_.emplace_back(uid);
+  } else {
+    for (auto iter = allowedList_.begin(); iter != allowedList_.end();) {
+      if (uid == *iter) {
+        allowedList_.erase(iter);
+        break;
+      } else {
+        iter++;
+      }
     }
-    netsys_->FirewallSetUidRule(chainType_, uids, rule);
+  }
 }
 
-void FirewallRule::SetAllowedList(uint32_t uid, uint32_t rule)
-{
-    if (rule == FIREWALL_RULE_ALLOW) {
-        allowedList_.emplace_back(uid);
-    } else {
-        for (auto iter = allowedList_.begin(); iter != allowedList_.end();) {
-            if (uid == *iter) {
-                allowedList_.erase(iter);
-                break;
-            } else {
-                iter++;
-            }
-        }
+void FirewallRule::SetAllowedList(const std::set<uint32_t> &uids) {
+  for (const auto &it : uids) {
+    if (std::find(allowedList_.begin(), allowedList_.end(), it) ==
+        allowedList_.end()) {
+      allowedList_.push_back(it);
     }
+  }
+
+  SetAllowedList();
 }
 
-void FirewallRule::SetAllowedList(const std::set<uint32_t> &uids)
-{
-    for (const auto &it : uids) {
-        if (std::find(allowedList_.begin(), allowedList_.end(), it) == allowedList_.end()) {
-            allowedList_.push_back(it);
-        }
+void FirewallRule::SetAllowedList() {
+  NetmanagerHiTrace::NetmanagerStartSyncTrace("Set allowed list start");
+  netsys_->FirewallSetUidsAllowedListChain(chainType_, allowedList_);
+  NetmanagerHiTrace::NetmanagerFinishSyncTrace("Set allowed list end");
+}
+
+void FirewallRule::ClearAllowedList() {
+  allowedList_.clear();
+  netsys_->FirewallSetUidsAllowedListChain(chainType_, allowedList_);
+}
+
+const std::vector<uint32_t> &FirewallRule::GetDeniedList() const {
+  return deniedList_;
+}
+
+void FirewallRule::SetDeniedList(uint32_t uid, uint32_t rule) {
+  if (rule == FIREWALL_RULE_DENY) {
+    deniedList_.emplace_back(uid);
+  } else {
+    for (auto iter = deniedList_.begin(); iter != deniedList_.end();) {
+      if (uid == *iter) {
+        iter = deniedList_.erase(iter);
+      } else {
+        iter++;
+      }
     }
-
-    SetAllowedList();
+  }
+  netsys_->FirewallSetUidRule(chainType_, {uid}, rule);
 }
 
-void FirewallRule::SetAllowedList()
-{
-    NetmanagerHiTrace::NetmanagerStartSyncTrace("Set allowed list start");
-    netsys_->FirewallSetUidsAllowedListChain(chainType_, allowedList_);
-    NetmanagerHiTrace::NetmanagerFinishSyncTrace("Set allowed list end");
-}
-
-void FirewallRule::ClearAllowedList()
-{
-    allowedList_.clear();
-    netsys_->FirewallSetUidsAllowedListChain(chainType_, allowedList_);
-}
-
-const std::vector<uint32_t> &FirewallRule::GetDeniedList() const
-{
-    return deniedList_;
-}
-
-void FirewallRule::SetDeniedList(uint32_t uid, uint32_t rule)
-{
-    if (rule == FIREWALL_RULE_DENY) {
-        deniedList_.emplace_back(uid);
-    } else {
-        for (auto iter = deniedList_.begin(); iter != deniedList_.end();) {
-            if (uid == *iter) {
-                iter = deniedList_.erase(iter);
-            } else {
-                iter++;
-            }
-        }
+void FirewallRule::SetDeniedList(const std::vector<uint32_t> &uids) {
+  for (const auto &it : uids) {
+    if (std::find(deniedList_.begin(), deniedList_.end(), it) ==
+        deniedList_.end()) {
+      deniedList_.push_back(it);
     }
-    netsys_->FirewallSetUidRule(chainType_, {uid}, rule);
+  }
+
+  SetDeniedList();
 }
 
-void FirewallRule::SetDeniedList(const std::vector<uint32_t> &uids)
-{
-    for (const auto &it : uids) {
-        if (std::find(deniedList_.begin(), deniedList_.end(), it) == deniedList_.end()) {
-            deniedList_.push_back(it);
-        }
+void FirewallRule::SetDeniedList() {
+  netsys_->FirewallSetUidsDeniedListChain(chainType_, deniedList_);
+}
+
+void FirewallRule::ClearDeniedList() {
+  deniedList_.clear();
+  netsys_->FirewallSetUidsAllowedListChain(chainType_, deniedList_);
+}
+
+void FirewallRule::SetUidFirewallRule(uint uid, bool isAllowed) {
+  netsys_->FirewallSetUidRule(
+      chainType_, {uid}, isAllowed ? FIREWALL_RULE_ALLOW : FIREWALL_RULE_DENY);
+}
+
+void FirewallRule::EnableFirewall(bool enable) {
+  netsys_->FirewallEnableChain(chainType_, enable);
+}
+
+void FirewallRule::RemoveFromAllowedList(uint32_t uid) {
+  for (auto iter = allowedList_.begin(); iter != allowedList_.end(); ++iter) {
+    if (*iter == uid) {
+      allowedList_.erase(iter);
+      break;
     }
-
-    SetDeniedList();
+  }
+  netsys_->FirewallSetUidsAllowedListChain(chainType_, allowedList_);
 }
 
-void FirewallRule::SetDeniedList()
-{
-    netsys_->FirewallSetUidsDeniedListChain(chainType_, deniedList_);
+int32_t FirewallRule::ClearFirewallAllRules() {
+  return netsys_->ClearFirewallAllRules();
 }
 
-void FirewallRule::ClearDeniedList()
-{
-    deniedList_.clear();
-    netsys_->FirewallSetUidsAllowedListChain(chainType_, deniedList_);
-}
-
-void FirewallRule::SetUidFirewallRule(uint uid, bool isAllowed)
-{
-    netsys_->FirewallSetUidRule(chainType_, {uid}, isAllowed ? FIREWALL_RULE_ALLOW : FIREWALL_RULE_DENY);
-}
-
-void FirewallRule::EnableFirewall(bool enable)
-{
-    netsys_->FirewallEnableChain(chainType_, enable);
-}
-
-void FirewallRule::RemoveFromAllowedList(uint32_t uid)
-{
-    for (auto iter = allowedList_.begin(); iter != allowedList_.end(); ++iter) {
-        if (*iter == uid) {
-            allowedList_.erase(iter);
-            break;
-        }
+void FirewallRule::RemoveFromDeniedList(uint32_t uid) {
+  for (auto iter = deniedList_.begin(); iter != deniedList_.end(); ++iter) {
+    if (*iter == uid) {
+      deniedList_.erase(iter);
+      break;
     }
-    netsys_->FirewallSetUidsAllowedListChain(chainType_, allowedList_);
-}
-
-int32_t FirewallRule::ClearFirewallAllRules()
-{
-    return netsys_->ClearFirewallAllRules();
-}
-
-void FirewallRule::RemoveFromDeniedList(uint32_t uid)
-{
-    for (auto iter = deniedList_.begin(); iter != deniedList_.end(); ++iter) {
-        if (*iter == uid) {
-            deniedList_.erase(iter);
-            break;
-        }
-    }
-    netsys_->FirewallSetUidsDeniedListChain(chainType_, deniedList_);
+  }
+  netsys_->FirewallSetUidsDeniedListChain(chainType_, deniedList_);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

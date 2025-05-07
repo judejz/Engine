@@ -24,36 +24,38 @@
 namespace OHOS::Ace {
 
 class PixelMapOhos : public PixelMap {
-    DECLARE_ACE_TYPE(PixelMapOhos, PixelMap)
+  DECLARE_ACE_TYPE(PixelMapOhos, PixelMap)
 
 public:
-    explicit PixelMapOhos(std::shared_ptr<Media::PixelMap> pixmap) : pixmap_(std::move(pixmap)) {}
-    ~PixelMapOhos() override = default;
-    static PixelFormat PixelFormatConverter(Media::PixelFormat pixelFormat);
-    static AlphaType AlphaTypeConverter(Media::AlphaType alphaType);
-    int32_t GetWidth() const override;
-    int32_t GetHeight() const override;
-    bool GetPixelsVec(std::vector<uint8_t>& data) const override;
-    const uint8_t* GetPixels() const override;
-    PixelFormat GetPixelFormat() const override;
-    AlphaType GetAlphaType() const override;
-    int32_t GetRowStride() const override;
-    int32_t GetRowBytes() const override;
-    int32_t GetByteCount() const override;
-    void* GetPixelManager() const override;
-    void* GetRawPixelMapPtr() const override;
-    std::string GetId() override;
-    std::string GetModifyId() override;
-    std::shared_ptr<Media::PixelMap> GetPixelMapSharedPtr() override;
-    void* GetWritablePixels() const override;
-    void Scale(float xAxis, float yAxis) override;
-    void Scale(float xAxis, float yAxis, const AceAntiAliasingOption &option) override;
-    void SavePixelMapToFile(const std::string& dst) const override;
-    RefPtr<PixelMap> GetCropPixelMap(const Rect& srcRect) override;
-    bool EncodeTlv(std::vector<uint8_t>& buff) override;
+  explicit PixelMapOhos(std::shared_ptr<Media::PixelMap> pixmap)
+      : pixmap_(std::move(pixmap)) {}
+  ~PixelMapOhos() override = default;
+  static PixelFormat PixelFormatConverter(Media::PixelFormat pixelFormat);
+  static AlphaType AlphaTypeConverter(Media::AlphaType alphaType);
+  int32_t GetWidth() const override;
+  int32_t GetHeight() const override;
+  bool GetPixelsVec(std::vector<uint8_t> &data) const override;
+  const uint8_t *GetPixels() const override;
+  PixelFormat GetPixelFormat() const override;
+  AlphaType GetAlphaType() const override;
+  int32_t GetRowStride() const override;
+  int32_t GetRowBytes() const override;
+  int32_t GetByteCount() const override;
+  void *GetPixelManager() const override;
+  void *GetRawPixelMapPtr() const override;
+  std::string GetId() override;
+  std::string GetModifyId() override;
+  std::shared_ptr<Media::PixelMap> GetPixelMapSharedPtr() override;
+  void *GetWritablePixels() const override;
+  void Scale(float xAxis, float yAxis) override;
+  void Scale(float xAxis, float yAxis,
+             const AceAntiAliasingOption &option) override;
+  void SavePixelMapToFile(const std::string &dst) const override;
+  RefPtr<PixelMap> GetCropPixelMap(const Rect &srcRect) override;
+  bool EncodeTlv(std::vector<uint8_t> &buff) override;
 
 private:
-    std::shared_ptr<Media::PixelMap> pixmap_;
+  std::shared_ptr<Media::PixelMap> pixmap_;
 };
 
 } // namespace OHOS::Ace

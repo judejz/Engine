@@ -26,55 +26,63 @@
 namespace OHOS::Ace::NG {
 
 class QRCodePaintProperty : public PaintProperty {
-    DECLARE_ACE_TYPE(QRCodePaintProperty, PaintProperty)
+  DECLARE_ACE_TYPE(QRCodePaintProperty, PaintProperty)
 
 public:
-    QRCodePaintProperty() = default;
-    ~QRCodePaintProperty() override = default;
+  QRCodePaintProperty() = default;
+  ~QRCodePaintProperty() override = default;
 
-    RefPtr<PaintProperty> Clone() const override
-    {
-        auto paintProperty = MakeRefPtr<QRCodePaintProperty>();
-        paintProperty->UpdatePaintProperty(this);
-        paintProperty->propValue_ = CloneValue();
-        paintProperty->propColor_ = CloneColor();
-        paintProperty->propBackgroundColor_ = CloneBackgroundColor();
-        paintProperty->propOpacity_ = CloneOpacity();
-        return paintProperty;
+  RefPtr<PaintProperty> Clone() const override {
+    auto paintProperty = MakeRefPtr<QRCodePaintProperty>();
+    paintProperty->UpdatePaintProperty(this);
+    paintProperty->propValue_ = CloneValue();
+    paintProperty->propColor_ = CloneColor();
+    paintProperty->propBackgroundColor_ = CloneBackgroundColor();
+    paintProperty->propOpacity_ = CloneOpacity();
+    return paintProperty;
+  }
+
+  void Reset() override {
+    PaintProperty::Reset();
+    ResetValue();
+    ResetColor();
+    ResetBackgroundColor();
+    ResetOpacity();
+  }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    PaintProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    auto pipeline = PipelineBase::GetCurrentContext();
+    CHECK_NULL_VOID(pipeline);
+    RefPtr<QrcodeTheme> qrCodeTheme = pipeline->GetTheme<QrcodeTheme>();
+    CHECK_NULL_VOID(qrCodeTheme);
+    json->PutExtAttr("value", propValue_.value_or("").c_str(), filter);
+    json->PutExtAttr("color",
+                     propColor_.value_or(qrCodeTheme->GetQrcodeColor())
+                         .ColorToString()
+                         .c_str(),
+                     filter);
+    json->PutExtAttr(
+        "backgroundColor",
+        propBackgroundColor_.value_or(qrCodeTheme->GetBackgroundColor())
+            .ColorToString()
+            .c_str(),
+        filter);
+    json->PutExtAttr("opacity", propOpacity_.value_or(1.0f), filter);
+  }
 
-    void Reset() override
-    {
-        PaintProperty::Reset();
-        ResetValue();
-        ResetColor();
-        ResetBackgroundColor();
-        ResetOpacity();
-    }
-
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        PaintProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        auto pipeline = PipelineBase::GetCurrentContext();
-        CHECK_NULL_VOID(pipeline);
-        RefPtr<QrcodeTheme> qrCodeTheme = pipeline->GetTheme<QrcodeTheme>();
-        CHECK_NULL_VOID(qrCodeTheme);
-        json->PutExtAttr("value", propValue_.value_or("").c_str(), filter);
-        json->PutExtAttr("color",
-            propColor_.value_or(qrCodeTheme->GetQrcodeColor()).ColorToString().c_str(), filter);
-        json->PutExtAttr("backgroundColor",
-            propBackgroundColor_.value_or(qrCodeTheme->GetBackgroundColor()).ColorToString().c_str(), filter);
-        json->PutExtAttr("opacity", propOpacity_.value_or(1.0f), filter);
-    }
-
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Value, std::string, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Color, Color, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BackgroundColor, Color, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Opacity, double, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Value, std::string,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Color, Color, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BackgroundColor, Color,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Opacity, double,
+                                         PROPERTY_UPDATE_RENDER);
 };
 
 } // namespace OHOS::Ace::NG

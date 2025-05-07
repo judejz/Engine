@@ -28,18 +28,19 @@ namespace Rosen {
 namespace Drawing {
 class FontStyleSetImpl : public BaseImpl {
 public:
-    ~FontStyleSetImpl() override = default;
+  ~FontStyleSetImpl() override = default;
 
-    virtual Typeface* CreateTypeface(int index) = 0;
+  virtual Typeface *CreateTypeface(int index) = 0;
 
-    virtual void GetStyle(int32_t index, FontStyle* fontStyle, std::string* styleName) = 0;
+  virtual void GetStyle(int32_t index, FontStyle *fontStyle,
+                        std::string *styleName) = 0;
 
-    virtual Typeface* MatchStyle(const FontStyle& pattern) = 0;
+  virtual Typeface *MatchStyle(const FontStyle &pattern) = 0;
 
-    virtual int Count() = 0;
+  virtual int Count() = 0;
 
 protected:
-    FontStyleSetImpl() noexcept = default;
+  FontStyleSetImpl() noexcept = default;
 };
 } // namespace Drawing
 } // namespace Rosen

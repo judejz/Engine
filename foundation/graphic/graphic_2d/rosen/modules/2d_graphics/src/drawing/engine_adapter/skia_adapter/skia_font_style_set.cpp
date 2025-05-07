@@ -15,9 +15,9 @@
 
 #include "skia_font_style_set.h"
 
+#include "include/core/SkFontMgr.h"
 #include "include/core/SkString.h"
 #include "include/core/SkTypeface.h"
-#include "include/core/SkFontMgr.h"
 
 #include "impl_interface/typeface_impl.h"
 #include "skia_adapter/skia_convert_utils.h"
@@ -27,68 +27,71 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-SkiaFontStyleSet::SkiaFontStyleSet(sk_sp<SkFontStyleSet> skFontStyleSet) : skFontStyleSet_(skFontStyleSet) {}
+SkiaFontStyleSet::SkiaFontStyleSet(sk_sp<SkFontStyleSet> skFontStyleSet)
+    : skFontStyleSet_(skFontStyleSet) {}
 
-Typeface* SkiaFontStyleSet::CreateTypeface(int index)
-{
-    if (!skFontStyleSet_) {
-        LOGD("SkiaFontStyleSet::CreateTypeface, skFontStyleSet_ nullptr");
-        return nullptr;
-    }
-    SkTypeface* skTypeface = skFontStyleSet_->createTypeface(index);
-    if (!skTypeface) {
-        return nullptr;
-    }
-    std::shared_ptr<TypefaceImpl> typefaceImpl = std::make_shared<SkiaTypeface>(sk_sp(skTypeface));
-    return new Typeface(typefaceImpl);
+Typeface *SkiaFontStyleSet::CreateTypeface(int index) {
+  if (!skFontStyleSet_) {
+    LOGD("SkiaFontStyleSet::CreateTypeface, skFontStyleSet_ nullptr");
+    return nullptr;
+  }
+  SkTypeface *skTypeface = skFontStyleSet_->createTypeface(index);
+  if (!skTypeface) {
+    return nullptr;
+  }
+  std::shared_ptr<TypefaceImpl> typefaceImpl =
+      std::make_shared<SkiaTypeface>(sk_sp(skTypeface));
+  return new Typeface(typefaceImpl);
 }
 
-void SkiaFontStyleSet::GetStyle(int32_t index, FontStyle* fontStyle, std::string* styleName)
-{
-    if (!skFontStyleSet_) {
-        LOGD("SkiaFontStyleSet::GetStyle, skFontStyleSet_ nullptr");
-        return;
-    }
-    SkFontStyle skFontStyle;
-    if (fontStyle) {
-        SkiaConvertUtils::DrawingFontStyleCastToSkFontStyle(*fontStyle, skFontStyle);
-    }
-    SkString skStyleName;
-    if (styleName) {
-        SkiaConvertUtils::StdStringCastToSkString(*styleName, skStyleName);
-    }
-    skFontStyleSet_->getStyle(index, fontStyle ? &skFontStyle : nullptr, styleName ? &skStyleName : nullptr);
-    if (fontStyle) {
-        SkiaConvertUtils::SkFontStyleCastToDrawingFontStyle(skFontStyle, *fontStyle);
-    }
-    if (styleName) {
-        SkiaConvertUtils::SkStringCastToStdString(skStyleName, *styleName);
-    }
+void SkiaFontStyleSet::GetStyle(int32_t index, FontStyle *fontStyle,
+                                std::string *styleName) {
+  if (!skFontStyleSet_) {
+    LOGD("SkiaFontStyleSet::GetStyle, skFontStyleSet_ nullptr");
+    return;
+  }
+  SkFontStyle skFontStyle;
+  if (fontStyle) {
+    SkiaConvertUtils::DrawingFontStyleCastToSkFontStyle(*fontStyle,
+                                                        skFontStyle);
+  }
+  SkString skStyleName;
+  if (styleName) {
+    SkiaConvertUtils::StdStringCastToSkString(*styleName, skStyleName);
+  }
+  skFontStyleSet_->getStyle(index, fontStyle ? &skFontStyle : nullptr,
+                            styleName ? &skStyleName : nullptr);
+  if (fontStyle) {
+    SkiaConvertUtils::SkFontStyleCastToDrawingFontStyle(skFontStyle,
+                                                        *fontStyle);
+  }
+  if (styleName) {
+    SkiaConvertUtils::SkStringCastToStdString(skStyleName, *styleName);
+  }
 }
 
-Typeface* SkiaFontStyleSet::MatchStyle(const FontStyle& pattern)
-{
-    if (!skFontStyleSet_) {
-        LOGD("SkiaFontStyleSet::MatchStyle, skFontStyleSet_ nullptr");
-        return nullptr;
-    }
-    SkFontStyle skFontStyle;
-    SkiaConvertUtils::DrawingFontStyleCastToSkFontStyle(pattern, skFontStyle);
-    SkTypeface* skTypeface = skFontStyleSet_->matchStyle(skFontStyle);
-    if (!skTypeface) {
-        return nullptr;
-    }
-    std::shared_ptr<TypefaceImpl> typefaceImpl = std::make_shared<SkiaTypeface>(sk_sp(skTypeface));
-    return new Typeface(typefaceImpl);
+Typeface *SkiaFontStyleSet::MatchStyle(const FontStyle &pattern) {
+  if (!skFontStyleSet_) {
+    LOGD("SkiaFontStyleSet::MatchStyle, skFontStyleSet_ nullptr");
+    return nullptr;
+  }
+  SkFontStyle skFontStyle;
+  SkiaConvertUtils::DrawingFontStyleCastToSkFontStyle(pattern, skFontStyle);
+  SkTypeface *skTypeface = skFontStyleSet_->matchStyle(skFontStyle);
+  if (!skTypeface) {
+    return nullptr;
+  }
+  std::shared_ptr<TypefaceImpl> typefaceImpl =
+      std::make_shared<SkiaTypeface>(sk_sp(skTypeface));
+  return new Typeface(typefaceImpl);
 }
 
-int SkiaFontStyleSet::Count()
-{
-    if (!skFontStyleSet_) {
-        LOGD("SkiaFontStyleSet::Count, skFontStyleSet_ nullptr");
-        return 0;
-    }
-    return skFontStyleSet_->count();
+int SkiaFontStyleSet::Count() {
+  if (!skFontStyleSet_) {
+    LOGD("SkiaFontStyleSet::Count, skFontStyleSet_ nullptr");
+    return 0;
+  }
+  return skFontStyleSet_->count();
 }
 } // namespace Drawing
 } // namespace Rosen

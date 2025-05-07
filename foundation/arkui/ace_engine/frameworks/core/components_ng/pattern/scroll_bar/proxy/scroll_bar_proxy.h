@@ -26,96 +26,104 @@ namespace OHOS::Ace::NG {
 
 class ScrollablePattern;
 struct ScrollableNodeInfo {
-    WeakPtr<ScrollablePattern> scrollableNode;
-    std::function<bool(double, int32_t source)> onPositionChanged;
-    std::function<bool(double, int32_t source)> scrollStartCallback;
-    std::function<void()> scrollEndCallback;
-    CalePredictSnapOffsetCallback calePredictSnapOffsetCallback;
-    StartScrollSnapMotionCallback startScrollSnapMotionCallback;
-    ScrollBarFRCallback scrollbarFRcallback;
+  WeakPtr<ScrollablePattern> scrollableNode;
+  std::function<bool(double, int32_t source)> onPositionChanged;
+  std::function<bool(double, int32_t source)> scrollStartCallback;
+  std::function<void()> scrollEndCallback;
+  CalePredictSnapOffsetCallback calePredictSnapOffsetCallback;
+  StartScrollSnapMotionCallback startScrollSnapMotionCallback;
+  ScrollBarFRCallback scrollbarFRcallback;
 
-    bool operator==(const ScrollableNodeInfo& info) const
-    {
-        return scrollableNode == info.scrollableNode;
-    }
+  bool operator==(const ScrollableNodeInfo &info) const {
+    return scrollableNode == info.scrollableNode;
+  }
 };
 
 class ScrollBarPattern;
 class ACE_EXPORT ScrollBarProxy : public ScrollProxy {
-    DECLARE_ACE_TYPE(ScrollBarProxy, ScrollProxy);
+  DECLARE_ACE_TYPE(ScrollBarProxy, ScrollProxy);
 
 public:
-    ScrollBarProxy() = default;
-    ~ScrollBarProxy() override = default;
+  ScrollBarProxy() = default;
+  ~ScrollBarProxy() override = default;
 
-    // Register scrollable node and scroll bar, scrollable node and scroll bar communicate through proxy.
-    void RegisterScrollableNode(const ScrollableNodeInfo& scrollableNode);
-    void RegisterScrollBar(const WeakPtr<ScrollBarPattern>& scrollBar);
+  // Register scrollable node and scroll bar, scrollable node and scroll bar
+  // communicate through proxy.
+  void RegisterScrollableNode(const ScrollableNodeInfo &scrollableNode);
+  void RegisterScrollBar(const WeakPtr<ScrollBarPattern> &scrollBar);
 
-    // UnRegister scrollable node and scroll bar.
-    void UnRegisterScrollableNode(const WeakPtr<ScrollablePattern>& scrollableNode);
-    void UnRegisterScrollBar(const WeakPtr<ScrollBarPattern>& scrollBar);
+  // UnRegister scrollable node and scroll bar.
+  void
+  UnRegisterScrollableNode(const WeakPtr<ScrollablePattern> &scrollableNode);
+  void UnRegisterScrollBar(const WeakPtr<ScrollBarPattern> &scrollBar);
 
-    /*
-     * Notify scrollable node to update state, called by scroll bar.
-     * @param distance absolute distance that scroll bar has scrolled.
-     */
-    void NotifyScrollableNode(float distance, int32_t source, const WeakPtr<ScrollBarPattern>& weakScrollBar) const;
+  /*
+   * Notify scrollable node to update state, called by scroll bar.
+   * @param distance absolute distance that scroll bar has scrolled.
+   */
+  void
+  NotifyScrollableNode(float distance, int32_t source,
+                       const WeakPtr<ScrollBarPattern> &weakScrollBar) const;
 
-    /*
-     * Notify scrollable node to callback scrollStart, called by scroll bar.
-     */
-    void NotifyScrollStart() const;
+  /*
+   * Notify scrollable node to callback scrollStart, called by scroll bar.
+   */
+  void NotifyScrollStart() const;
 
-    /*
-     * Notify scrollable node to callback scrollStop, called by scroll bar.
-     */
-    void NotifyScrollStop() const;
-    /*
-     * Notify scroll bar to update state, called by scrollable node.
-     * @param distance absolute distance that scrollable node has scrolled.
-     */
-    void NotifyScrollBar(const WeakPtr<ScrollablePattern>& weakScrollableNode) const;
+  /*
+   * Notify scrollable node to callback scrollStop, called by scroll bar.
+   */
+  void NotifyScrollStop() const;
+  /*
+   * Notify scroll bar to update state, called by scrollable node.
+   * @param distance absolute distance that scrollable node has scrolled.
+   */
+  void
+  NotifyScrollBar(const WeakPtr<ScrollablePattern> &weakScrollableNode) const;
 
-    /*
-     * Start animation of ScrollBar.
-     */
-    void StartScrollBarAnimator() const;
+  /*
+   * Start animation of ScrollBar.
+   */
+  void StartScrollBarAnimator() const;
 
-    /*
-     * Stop animation of ScrollBar, and show ScrollBar if needed, when scrollable node is scrolling.
-     */
-    void StopScrollBarAnimator() const;
+  /*
+   * Stop animation of ScrollBar, and show ScrollBar if needed, when scrollable
+   * node is scrolling.
+   */
+  void StopScrollBarAnimator() const;
 
-    /*
-     * Notify scrollable node to snap scroll, called by scroll bar.
-     */
-    bool NotifySnapScroll(float delta, float velocity, float barScrollableDistance, float dragDistance) const;
+  /*
+   * Notify scrollable node to snap scroll, called by scroll bar.
+   */
+  bool NotifySnapScroll(float delta, float velocity,
+                        float barScrollableDistance, float dragDistance) const;
 
-    float CalcPatternOffset(float controlDistance, float barScrollableDistance, float delta) const;
-    
-    void NotifyScrollBarNode(float distance, int32_t source) const;
+  float CalcPatternOffset(float controlDistance, float barScrollableDistance,
+                          float delta) const;
 
-    void SetScrollSnapTrigger_(bool scrollSnapTrigger)
-    {
-        scrollSnapTrigger_ = scrollSnapTrigger;
-    }
+  void NotifyScrollBarNode(float distance, int32_t source) const;
 
-    bool IsScrollSnapTrigger() const
-    {
-        return scrollSnapTrigger_;
-    }
+  void SetScrollSnapTrigger_(bool scrollSnapTrigger) {
+    scrollSnapTrigger_ = scrollSnapTrigger;
+  }
 
-    void SetScrollEnabled(bool scrollEnabled, const WeakPtr<ScrollablePattern>& weakScrollableNode) const;
+  bool IsScrollSnapTrigger() const { return scrollSnapTrigger_; }
+
+  void
+  SetScrollEnabled(bool scrollEnabled,
+                   const WeakPtr<ScrollablePattern> &weakScrollableNode) const;
 
 private:
-    /*
-     * Drag the built-in or external scroll bar to slide the Scroll.
-     * When the sliding stops and the fingers are not raised, prevent scrolling to the limit point
-     */
-    bool scrollSnapTrigger_ = false;
-    std::list<ScrollableNodeInfo> scrollableNodes_;  // Scrollable nodes, like list, grid, scroll, etc.
-    std::list<WeakPtr<ScrollBarPattern>> scrollBars_; // ScrollBar should effect with scrollable node.
+  /*
+   * Drag the built-in or external scroll bar to slide the Scroll.
+   * When the sliding stops and the fingers are not raised, prevent scrolling to
+   * the limit point
+   */
+  bool scrollSnapTrigger_ = false;
+  std::list<ScrollableNodeInfo>
+      scrollableNodes_; // Scrollable nodes, like list, grid, scroll, etc.
+  std::list<WeakPtr<ScrollBarPattern>>
+      scrollBars_; // ScrollBar should effect with scrollable node.
 };
 
 } // namespace OHOS::Ace::NG

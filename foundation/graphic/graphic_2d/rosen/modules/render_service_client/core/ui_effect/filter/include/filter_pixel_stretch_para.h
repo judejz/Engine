@@ -23,35 +23,24 @@ namespace OHOS {
 namespace Rosen {
 class PixelStretchPara : public FilterPara {
 public:
-    PixelStretchPara()
-    {
-        this->type_ = FilterPara::ParaType::PIXEL_STRETCH;
-    }
-    ~PixelStretchPara() override = default;
+  PixelStretchPara() { this->type_ = FilterPara::ParaType::PIXEL_STRETCH; }
+  ~PixelStretchPara() override = default;
 
-    void SetStretchPercent(Vector4f stretchPercent)
-    {
-        stretchPercent_ = stretchPercent;
-    }
+  void SetStretchPercent(Vector4f stretchPercent) {
+    stretchPercent_ = stretchPercent;
+  }
 
-    const Vector4f& GetStretchPercent() const
-    {
-        return stretchPercent_;
-    }
+  const Vector4f &GetStretchPercent() const { return stretchPercent_; }
 
-    void SetTileMode(Drawing::TileMode stretchTileMode)
-    {
-        stretchTileMode_ = stretchTileMode;
-    }
+  void SetTileMode(Drawing::TileMode stretchTileMode) {
+    stretchTileMode_ = stretchTileMode;
+  }
 
-    Drawing::TileMode GetTileMode() const
-    {
-        return stretchTileMode_;
-    }
+  Drawing::TileMode GetTileMode() const { return stretchTileMode_; }
 
 private:
-    Vector4f stretchPercent_;
-    Drawing::TileMode stretchTileMode_ = Drawing::TileMode::CLAMP;
+  Vector4f stretchPercent_;
+  Drawing::TileMode stretchTileMode_ = Drawing::TileMode::CLAMP;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -24,31 +24,30 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT ScrollFadeEffect final : public ScrollEdgeEffect {
-    DECLARE_ACE_TYPE(ScrollFadeEffect, ScrollEdgeEffect);
+  DECLARE_ACE_TYPE(ScrollFadeEffect, ScrollEdgeEffect);
 
 public:
-    explicit ScrollFadeEffect(const Color& color = Color::GRAY)
-        : ScrollEdgeEffect(EdgeEffect::FADE), fadeColor_(color) {}
-    ~ScrollFadeEffect() override = default;
+  explicit ScrollFadeEffect(const Color &color = Color::GRAY)
+      : ScrollEdgeEffect(EdgeEffect::FADE), fadeColor_(color) {}
+  ~ScrollFadeEffect() override = default;
 
-    const Color& GetFadeColor() const
-    {
-        return fadeColor_;
-    }
+  const Color &GetFadeColor() const { return fadeColor_; }
 
-    void InitialEdgeEffect() override;
-    double CalculateOverScroll(double oldPosition, bool isReachMax) override;
-    void Paint(RenderContext& context, const Size& viewPort, const Offset& offset) override;
-    void HandleOverScroll(Axis axis, double overScroll, const Size& viewPort) override;
+  void InitialEdgeEffect() override;
+  double CalculateOverScroll(double oldPosition, bool isReachMax) override;
+  void Paint(RenderContext &context, const Size &viewPort,
+             const Offset &offset) override;
+  void HandleOverScroll(Axis axis, double overScroll,
+                        const Size &viewPort) override;
 
 private:
-    void ResetFadeEffect(const Color& color);
-    void SetOpacityAndScale(double opacity, double scale);
-    void SetPaintDirection(Axis axis, double overScroll);
+  void ResetFadeEffect(const Color &color);
+  void SetOpacityAndScale(double opacity, double scale);
+  void SetPaintDirection(Axis axis, double overScroll);
 
-    Color fadeColor_ = Color::GRAY;
-    RefPtr<ScrollFadePainter> fadePainter_;
-    RefPtr<ScrollFadeController> fadeController_;
+  Color fadeColor_ = Color::GRAY;
+  RefPtr<ScrollFadePainter> fadePainter_;
+  RefPtr<ScrollFadeController> fadeController_;
 };
 
 } // namespace OHOS::Ace

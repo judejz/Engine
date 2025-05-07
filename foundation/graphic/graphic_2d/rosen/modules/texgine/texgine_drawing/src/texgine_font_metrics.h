@@ -25,29 +25,30 @@ namespace Rosen {
 namespace TextEngine {
 class TexgineFontMetrics {
 public:
-    TexgineFontMetrics();
-    std::shared_ptr<RSFontMetrics> GetFontMetrics() const;
+  TexgineFontMetrics();
+  std::shared_ptr<RSFontMetrics> GetFontMetrics() const;
 
-    void SetFontMetrics(const std::shared_ptr<RSFontMetrics> metrics);
-    uint32_t *fFlags_ = nullptr;
-    float *fTop_ = nullptr;
-    float *fAscent_ = nullptr;
-    float *fDescent_ = nullptr;
-    float *fBottom_ = nullptr;
-    float *fLeading_ = nullptr;
-    float *fAvgCharWidth_ = nullptr;
-    float *fMaxCharWidth_ = nullptr;
-    float *fXMin_ = nullptr;
-    float *fXMax_ = nullptr;
-    float *fXHeight_ = nullptr;
-    float *fCapHeight_ = nullptr;
-    float *fUnderlineThickness_ = nullptr;
-    float *fUnderlinePosition_ = nullptr;
-    float *fStrikeoutThickness_ = nullptr;
-    float *fStrikeoutPosition_ = nullptr;
+  void SetFontMetrics(const std::shared_ptr<RSFontMetrics> metrics);
+  uint32_t *fFlags_ = nullptr;
+  float *fTop_ = nullptr;
+  float *fAscent_ = nullptr;
+  float *fDescent_ = nullptr;
+  float *fBottom_ = nullptr;
+  float *fLeading_ = nullptr;
+  float *fAvgCharWidth_ = nullptr;
+  float *fMaxCharWidth_ = nullptr;
+  float *fXMin_ = nullptr;
+  float *fXMax_ = nullptr;
+  float *fXHeight_ = nullptr;
+  float *fCapHeight_ = nullptr;
+  float *fUnderlineThickness_ = nullptr;
+  float *fUnderlinePosition_ = nullptr;
+  float *fStrikeoutThickness_ = nullptr;
+  float *fStrikeoutPosition_ = nullptr;
 
 private:
-    std::shared_ptr<RSFontMetrics> fontMetrics_ = std::make_shared<RSFontMetrics>();
+  std::shared_ptr<RSFontMetrics> fontMetrics_ =
+      std::make_shared<RSFontMetrics>();
 };
 } // namespace TextEngine
 } // namespace Rosen

@@ -14,8 +14,8 @@
  */
 
 #include <cstddef>
-#include <optional>
 #include <memory>
+#include <optional>
 
 #include "gtest/gtest.h"
 
@@ -40,47 +40,45 @@
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 
-
 using namespace testing;
 using namespace testing::ext;
 namespace OHOS::Ace::NG {
 namespace {
 constexpr int32_t MAX_CLICK_DURATION = 500000000; // ns
 constexpr int32_t FORM_SHAPE_CIRCLE = 2;
-const Dimension ZERO { 0.0, DimensionUnit::PX };
+const Dimension ZERO{0.0, DimensionUnit::PX};
 DirtySwapConfig config;
 const std::string INIT_VALUE_1 = "hello1";
 constexpr double ARC_RADIUS_TO_DIAMETER = 2.0;
 constexpr double TRANSPARENT_VAL = 0;
-}
+} // namespace
 class FormPatternTest : public testing::Test {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+
 protected:
-    static RefPtr<FormNode> CreateFromNode();
+  static RefPtr<FormNode> CreateFromNode();
 };
 
-void FormPatternTest::SetUpTestSuite()
-{
-    MockPipelineContext::SetUp();
-    MockContainer::SetUp();
+void FormPatternTest::SetUpTestSuite() {
+  MockPipelineContext::SetUp();
+  MockContainer::SetUp();
 }
 
-void FormPatternTest::TearDownTestSuite()
-{
-    MockPipelineContext::TearDown();
-    MockContainer::TearDown();
+void FormPatternTest::TearDownTestSuite() {
+  MockPipelineContext::TearDown();
+  MockContainer::TearDown();
 }
 
-RefPtr<FormNode> FormPatternTest::CreateFromNode()
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto formNode = FormNode::GetOrCreateFormNode(
-        "FormComponent", stack->ClaimNodeId(), []() { return AceType::MakeRefPtr<FormPattern>(); });
-    auto pattern = formNode->GetPattern<FormPattern>();
-    pattern->AttachToFrameNode(formNode);
-    return formNode;
+RefPtr<FormNode> FormPatternTest::CreateFromNode() {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto formNode = FormNode::GetOrCreateFormNode(
+      "FormComponent", stack->ClaimNodeId(),
+      []() { return AceType::MakeRefPtr<FormPattern>(); });
+  auto pattern = formNode->GetPattern<FormPattern>();
+  pattern->AttachToFrameNode(formNode);
+  return formNode;
 }
 
 /**
@@ -88,72 +86,68 @@ RefPtr<FormNode> FormPatternTest::CreateFromNode()
  * @tc.desc: OnAttachToFrameNode
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_001, TestSize.Level1)
-{
-    RefPtr<FormNode> frameNode = CreateFromNode();
-    auto pattern = frameNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
-    
-    EXPECT_EQ(pattern->scopeId_, 0);
-    auto  host = pattern->GetHost();
-    EXPECT_NE(host, nullptr);
-    pattern->frameNode_ = nullptr;
-    pattern->OnAttachToFrameNode();
-    EXPECT_EQ(pattern->scopeId_, 0);
-    pattern->frameNode_ = host;
+HWTEST_F(FormPatternTest, FormPatternTest_001, TestSize.Level1) {
+  RefPtr<FormNode> frameNode = CreateFromNode();
+  auto pattern = frameNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
 
-    auto eventHub = host->GetEventHub<FormEventHub>();
-    host->eventHub_ = nullptr;
-    pattern->OnAttachToFrameNode();
-    EXPECT_EQ(pattern->scopeId_, 0);
-    host->eventHub_ = eventHub;
+  EXPECT_EQ(pattern->scopeId_, 0);
+  auto host = pattern->GetHost();
+  EXPECT_NE(host, nullptr);
+  pattern->frameNode_ = nullptr;
+  pattern->OnAttachToFrameNode();
+  EXPECT_EQ(pattern->scopeId_, 0);
+  pattern->frameNode_ = host;
 
-    host = pattern->GetHost();
-    pattern->frameNode_ = nullptr;
-    pattern->OnAttachToFrameNode();
-    EXPECT_EQ(pattern->scopeId_, 0);
-    pattern->frameNode_ = host;
+  auto eventHub = host->GetEventHub<FormEventHub>();
+  host->eventHub_ = nullptr;
+  pattern->OnAttachToFrameNode();
+  EXPECT_EQ(pattern->scopeId_, 0);
+  host->eventHub_ = eventHub;
 
+  host = pattern->GetHost();
+  pattern->frameNode_ = nullptr;
+  pattern->OnAttachToFrameNode();
+  EXPECT_EQ(pattern->scopeId_, 0);
+  pattern->frameNode_ = host;
 
-    RefPtr<SubContainer> subContainer = pattern->subContainer_;
-    pattern->subContainer_ = nullptr;
-    pattern->OnAttachToFrameNode();
-    EXPECT_EQ(pattern->scopeId_, 0);
-    pattern->subContainer_ = subContainer;
+  RefPtr<SubContainer> subContainer = pattern->subContainer_;
+  pattern->subContainer_ = nullptr;
+  pattern->OnAttachToFrameNode();
+  EXPECT_EQ(pattern->scopeId_, 0);
+  pattern->subContainer_ = subContainer;
 }
-
 
 /**
  * @tc.name: FormPatternTest_003
  * @tc.desc: HandleTouchDownEvent
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_003, TestSize.Level1)
-{
-    RefPtr<FormNode> frameNode = CreateFromNode();
-    auto pattern = frameNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
-    
-    auto host = pattern->GetHost();
-    EXPECT_NE(host, nullptr);
-    pattern->OnAttachToFrameNode();
-    pattern->InitClickEvent();
+HWTEST_F(FormPatternTest, FormPatternTest_003, TestSize.Level1) {
+  RefPtr<FormNode> frameNode = CreateFromNode();
+  auto pattern = frameNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
 
-    TouchEventInfo event("onTouchDown");
-    std::list<TouchLocationInfo> touchesBak = event.GetTouches();
-    EXPECT_EQ(touchesBak.empty(), true);
-    std::list<TouchLocationInfo> touches;
-    event.touches_ = std::move(touches);
-    pattern->HandleTouchDownEvent(event);
-    EXPECT_EQ(pattern->lastTouchLocation_, Offset());
+  auto host = pattern->GetHost();
+  EXPECT_NE(host, nullptr);
+  pattern->OnAttachToFrameNode();
+  pattern->InitClickEvent();
 
-    TouchLocationInfo touchLocationInfo(1);
-    touchLocationInfo.SetTouchType(TouchType::DOWN);
-    event.AddTouchLocationInfo(std::move(touchLocationInfo));
-    pattern->HandleUnTrustForm();
-    pattern->UpdateBackgroundColorWhenUnTrustForm();
-    pattern->HandleTouchDownEvent(event);
-    EXPECT_EQ(event.GetTouches().empty(), false);
+  TouchEventInfo event("onTouchDown");
+  std::list<TouchLocationInfo> touchesBak = event.GetTouches();
+  EXPECT_EQ(touchesBak.empty(), true);
+  std::list<TouchLocationInfo> touches;
+  event.touches_ = std::move(touches);
+  pattern->HandleTouchDownEvent(event);
+  EXPECT_EQ(pattern->lastTouchLocation_, Offset());
+
+  TouchLocationInfo touchLocationInfo(1);
+  touchLocationInfo.SetTouchType(TouchType::DOWN);
+  event.AddTouchLocationInfo(std::move(touchLocationInfo));
+  pattern->HandleUnTrustForm();
+  pattern->UpdateBackgroundColorWhenUnTrustForm();
+  pattern->HandleTouchDownEvent(event);
+  EXPECT_EQ(event.GetTouches().empty(), false);
 }
 
 /**
@@ -161,49 +155,49 @@ HWTEST_F(FormPatternTest, FormPatternTest_003, TestSize.Level1)
  * @tc.desc: HandleTouchUpEvent
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_004, TestSize.Level1)
-{
-    RefPtr<FormNode> frameNode = CreateFromNode();
-    auto pattern = frameNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
-    
-    EXPECT_FALSE(pattern->shouldResponseClick_);
-    auto host = pattern->GetHost();
-    EXPECT_NE(host, nullptr);
-    pattern->OnAttachToFrameNode();
-    pattern->InitClickEvent();
+HWTEST_F(FormPatternTest, FormPatternTest_004, TestSize.Level1) {
+  RefPtr<FormNode> frameNode = CreateFromNode();
+  auto pattern = frameNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
 
-    pattern->shouldResponseClick_ = true;
-    TouchEventInfo event("onTouchUp");
-    TimeStamp timeStamp = event.timeStamp_;
-    std::chrono::duration<long, std::ratio<1, 1000>> millisecondDuration(MAX_CLICK_DURATION/1000000 + 10);
-    event.timeStamp_ = pattern->touchDownTime_ +  millisecondDuration;
-    TouchLocationInfo touchLocationInfo(1);
-    touchLocationInfo.SetTouchType(TouchType::UP);
-    event.AddTouchLocationInfo(std::move(touchLocationInfo));
-    pattern->HandleTouchUpEvent(event);
-    EXPECT_EQ(pattern->shouldResponseClick_, false);
-    event.timeStamp_ = timeStamp;
-    pattern->shouldResponseClick_ = true;
+  EXPECT_FALSE(pattern->shouldResponseClick_);
+  auto host = pattern->GetHost();
+  EXPECT_NE(host, nullptr);
+  pattern->OnAttachToFrameNode();
+  pattern->InitClickEvent();
 
-    std::list<TouchLocationInfo> newTouches;
-    std::list<TouchLocationInfo> touches = event.GetTouches();
-    EXPECT_EQ(touches.empty(), false);
-    event.touches_ = std::move(newTouches);
-    pattern->HandleTouchUpEvent(event);
-    EXPECT_EQ(pattern->shouldResponseClick_, true);
-    event.touches_ = touches;
-    pattern->shouldResponseClick_ = true;
+  pattern->shouldResponseClick_ = true;
+  TouchEventInfo event("onTouchUp");
+  TimeStamp timeStamp = event.timeStamp_;
+  std::chrono::duration<long, std::ratio<1, 1000>> millisecondDuration(
+      MAX_CLICK_DURATION / 1000000 + 10);
+  event.timeStamp_ = pattern->touchDownTime_ + millisecondDuration;
+  TouchLocationInfo touchLocationInfo(1);
+  touchLocationInfo.SetTouchType(TouchType::UP);
+  event.AddTouchLocationInfo(std::move(touchLocationInfo));
+  pattern->HandleTouchUpEvent(event);
+  EXPECT_EQ(pattern->shouldResponseClick_, false);
+  event.timeStamp_ = timeStamp;
+  pattern->shouldResponseClick_ = true;
 
-    event.touches_.begin()->screenLocation_ += Offset(30, 30);
-    pattern->HandleTouchUpEvent(event);
-    EXPECT_EQ(pattern->shouldResponseClick_, false);
-    pattern->shouldResponseClick_ = true;
+  std::list<TouchLocationInfo> newTouches;
+  std::list<TouchLocationInfo> touches = event.GetTouches();
+  EXPECT_EQ(touches.empty(), false);
+  event.touches_ = std::move(newTouches);
+  pattern->HandleTouchUpEvent(event);
+  EXPECT_EQ(pattern->shouldResponseClick_, true);
+  event.touches_ = touches;
+  pattern->shouldResponseClick_ = true;
 
-    event.touches_.begin()->screenLocation_ -= Offset(30, 30);
-    pattern->HandleTouchUpEvent(event);
-    EXPECT_EQ(pattern->shouldResponseClick_, true);
-    pattern->shouldResponseClick_ = false;
+  event.touches_.begin()->screenLocation_ += Offset(30, 30);
+  pattern->HandleTouchUpEvent(event);
+  EXPECT_EQ(pattern->shouldResponseClick_, false);
+  pattern->shouldResponseClick_ = true;
+
+  event.touches_.begin()->screenLocation_ -= Offset(30, 30);
+  pattern->HandleTouchUpEvent(event);
+  EXPECT_EQ(pattern->shouldResponseClick_, true);
+  pattern->shouldResponseClick_ = false;
 }
 
 /**
@@ -211,20 +205,19 @@ HWTEST_F(FormPatternTest, FormPatternTest_004, TestSize.Level1)
  * @tc.desc: HandleUnTrustForm
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_005, TestSize.Level1)
-{
-    RefPtr<FormNode> frameNode = CreateFromNode();
-    auto pattern = frameNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
-    
-    TouchEventInfo event("onTouchDown");
-    TouchLocationInfo touchLocationInfo(1);
-    touchLocationInfo.SetTouchType(TouchType::DOWN);
-    event.AddTouchLocationInfo(std::move(touchLocationInfo));
-    pattern->HandleUnTrustForm();
-    pattern->UpdateBackgroundColorWhenUnTrustForm();
-    pattern->HandleTouchDownEvent(event);
-    EXPECT_EQ(event.GetTouches().empty(), false);
+HWTEST_F(FormPatternTest, FormPatternTest_005, TestSize.Level1) {
+  RefPtr<FormNode> frameNode = CreateFromNode();
+  auto pattern = frameNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
+
+  TouchEventInfo event("onTouchDown");
+  TouchLocationInfo touchLocationInfo(1);
+  touchLocationInfo.SetTouchType(TouchType::DOWN);
+  event.AddTouchLocationInfo(std::move(touchLocationInfo));
+  pattern->HandleUnTrustForm();
+  pattern->UpdateBackgroundColorWhenUnTrustForm();
+  pattern->HandleTouchDownEvent(event);
+  EXPECT_EQ(event.GetTouches().empty(), false);
 }
 
 /**
@@ -232,40 +225,40 @@ HWTEST_F(FormPatternTest, FormPatternTest_005, TestSize.Level1)
  * @tc.desc: HandleSnapshot
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_007, TestSize.Level1)
-{
-    RefPtr<FormNode> frameNode = CreateFromNode();
-    auto pattern = frameNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_007, TestSize.Level1) {
+  RefPtr<FormNode> frameNode = CreateFromNode();
+  auto pattern = frameNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
 
-    auto pipeline = PipelineContext::GetCurrentContext();
-    EXPECT_NE(pipeline, nullptr);
-    int32_t delayTime = 0;
-    auto taskExecutor = pipeline->GetTaskExecutor();
-    EXPECT_EQ(taskExecutor, nullptr);
-    pattern->HandleSnapshot(delayTime);
-    pipeline->taskExecutor_ = AceType::MakeRefPtr<MockTaskExecutor>();
-    EXPECT_NE(pipeline->taskExecutor_, nullptr);
-    taskExecutor = pipeline->GetTaskExecutor();
-    uint32_t taskNum = taskExecutor->GetTotalTaskNum(TaskExecutor::TaskType::UI);
-    EXPECT_EQ(taskNum, 0);
+  auto pipeline = PipelineContext::GetCurrentContext();
+  EXPECT_NE(pipeline, nullptr);
+  int32_t delayTime = 0;
+  auto taskExecutor = pipeline->GetTaskExecutor();
+  EXPECT_EQ(taskExecutor, nullptr);
+  pattern->HandleSnapshot(delayTime);
+  pipeline->taskExecutor_ = AceType::MakeRefPtr<MockTaskExecutor>();
+  EXPECT_NE(pipeline->taskExecutor_, nullptr);
+  taskExecutor = pipeline->GetTaskExecutor();
+  uint32_t taskNum = taskExecutor->GetTotalTaskNum(TaskExecutor::TaskType::UI);
+  EXPECT_EQ(taskNum, 0);
 
-    WeakPtr<FormPattern> weak = Referenced::WeakClaim(Referenced::RawPtr(pattern));
-    RefCounter* refBak = pattern->refCounter_;
-    weak.refCounter_ = nullptr;
-    pattern->HandleSnapshot(delayTime);
-    uint32_t taskNum1 = taskExecutor->GetTotalTaskNum(TaskExecutor::TaskType::UI);
-    EXPECT_EQ(taskNum, taskNum1);
+  WeakPtr<FormPattern> weak =
+      Referenced::WeakClaim(Referenced::RawPtr(pattern));
+  RefCounter *refBak = pattern->refCounter_;
+  weak.refCounter_ = nullptr;
+  pattern->HandleSnapshot(delayTime);
+  uint32_t taskNum1 = taskExecutor->GetTotalTaskNum(TaskExecutor::TaskType::UI);
+  EXPECT_EQ(taskNum, taskNum1);
 
-    weak.refCounter_ = refBak;
-    pattern->refCounter_ = refBak;
-    int64_t currentTime = GetCurrentTimestamp();
-    auto form = weak.Upgrade();
-    int64_t diff = currentTime - form->snapshotTimestamp_;
-    delayTime = 1;
-    EXPECT_LT(diff, delayTime);
-    taskNum1 = taskExecutor->GetTotalTaskNum(TaskExecutor::TaskType::UI);
-    EXPECT_EQ(taskNum, taskNum1);
+  weak.refCounter_ = refBak;
+  pattern->refCounter_ = refBak;
+  int64_t currentTime = GetCurrentTimestamp();
+  auto form = weak.Upgrade();
+  int64_t diff = currentTime - form->snapshotTimestamp_;
+  delayTime = 1;
+  EXPECT_LT(diff, delayTime);
+  taskNum1 = taskExecutor->GetTotalTaskNum(TaskExecutor::TaskType::UI);
+  EXPECT_EQ(taskNum, taskNum1);
 }
 
 /**
@@ -273,36 +266,35 @@ HWTEST_F(FormPatternTest, FormPatternTest_007, TestSize.Level1)
  * @tc.desc: HandleStaticFormEvent
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_008, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_008, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
 
-    PointF touchPoint;
-    touchPoint.SetX(-5.0f);
-    touchPoint.SetY(5.0f);
-    std::vector<std::string> infos;
-    pattern->SetFormLinkInfos(infos);
-    pattern->HandleStaticFormEvent(touchPoint);
-    EXPECT_EQ(pattern->formLinkInfos_.empty(), true);
-    EXPECT_TRUE(pattern->isDynamic_);
-    EXPECT_FALSE(pattern->shouldResponseClick_);
+  PointF touchPoint;
+  touchPoint.SetX(-5.0f);
+  touchPoint.SetY(5.0f);
+  std::vector<std::string> infos;
+  pattern->SetFormLinkInfos(infos);
+  pattern->HandleStaticFormEvent(touchPoint);
+  EXPECT_EQ(pattern->formLinkInfos_.empty(), true);
+  EXPECT_TRUE(pattern->isDynamic_);
+  EXPECT_FALSE(pattern->shouldResponseClick_);
 
-    pattern->isDynamic_ = false;
-    pattern->SetFormLinkInfos(infos);
-    EXPECT_TRUE(pattern->formLinkInfos_.empty());
+  pattern->isDynamic_ = false;
+  pattern->SetFormLinkInfos(infos);
+  EXPECT_TRUE(pattern->formLinkInfos_.empty());
 
-    pattern->shouldResponseClick_ = false;
-    pattern->HandleStaticFormEvent(touchPoint);
-    EXPECT_EQ(pattern->formLinkInfos_.empty(), true);
+  pattern->shouldResponseClick_ = false;
+  pattern->HandleStaticFormEvent(touchPoint);
+  EXPECT_EQ(pattern->formLinkInfos_.empty(), true);
 
-    std::string tmpStr = "action";
-    infos.emplace_back(tmpStr);
-    pattern->SetFormLinkInfos(infos);
-    pattern->shouldResponseClick_ = true;
-    pattern->HandleStaticFormEvent(touchPoint);
-    EXPECT_EQ(pattern->formLinkInfos_.empty(), false);
+  std::string tmpStr = "action";
+  infos.emplace_back(tmpStr);
+  pattern->SetFormLinkInfos(infos);
+  pattern->shouldResponseClick_ = true;
+  pattern->HandleStaticFormEvent(touchPoint);
+  EXPECT_EQ(pattern->formLinkInfos_.empty(), false);
 }
 
 /**
@@ -310,47 +302,55 @@ HWTEST_F(FormPatternTest, FormPatternTest_008, TestSize.Level1)
  * @tc.desc: HandleEnableForm
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_009, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_009, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
 
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto formNode1 = FormNode::GetOrCreateFormNode(
-        "FormComponent", stack->ClaimNodeId(), []() { return AceType::MakeRefPtr<FormPattern>(); });
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto formNode1 = FormNode::GetOrCreateFormNode(
+      "FormComponent", stack->ClaimNodeId(),
+      []() { return AceType::MakeRefPtr<FormPattern>(); });
 
-    std::vector<std::string> infos;
-    std::string tmpStr = "action";
-    infos.emplace_back(tmpStr);
-    RequestFormInfo info;
-    info.shape = FORM_SHAPE_CIRCLE;
-    EXPECT_NE(pattern->formManagerBridge_, nullptr);
-    pattern->SetFormLinkInfos(infos);
-    pattern->HandleEnableForm(true);
+  std::vector<std::string> infos;
+  std::string tmpStr = "action";
+  infos.emplace_back(tmpStr);
+  RequestFormInfo info;
+  info.shape = FORM_SHAPE_CIRCLE;
+  EXPECT_NE(pattern->formManagerBridge_, nullptr);
+  pattern->SetFormLinkInfos(infos);
+  pattern->HandleEnableForm(true);
 
-    RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(V2::TEXT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
-    EXPECT_NE(textNode, nullptr);
-    RefPtr<FrameNode> columnNode = FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<OHOS::Ace::NG::LinearLayoutPattern>(true));
-    EXPECT_NE(columnNode, nullptr);
-    pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE, columnNode);
-    pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE, textNode);
-    EXPECT_EQ(pattern->formChildrenNodeMap_.size(), 2);
-    pattern->HandleEnableForm(true);
-    EXPECT_EQ(pattern->formChildrenNodeMap_.size(), 0);
+  RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(
+      V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<TextPattern>());
+  EXPECT_NE(textNode, nullptr);
+  RefPtr<FrameNode> columnNode = FrameNode::CreateFrameNode(
+      V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<OHOS::Ace::NG::LinearLayoutPattern>(true));
+  EXPECT_NE(columnNode, nullptr);
+  pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE,
+                            columnNode);
+  pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE,
+                            textNode);
+  EXPECT_EQ(pattern->formChildrenNodeMap_.size(), 2);
+  pattern->HandleEnableForm(true);
+  EXPECT_EQ(pattern->formChildrenNodeMap_.size(), 0);
 
-    RefPtr<FrameNode> textNode2 = FrameNode::CreateFrameNode(V2::TEXT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
-    EXPECT_NE(textNode2, nullptr);
-    RefPtr<FrameNode> columnNode2 = FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<OHOS::Ace::NG::LinearLayoutPattern>(true));
-    EXPECT_NE(columnNode2, nullptr);
-    pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE, columnNode2);
-    pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE, textNode2);
-    pattern->HandleEnableForm(false);
-    EXPECT_EQ(pattern->formChildrenNodeMap_.size(), 2);
+  RefPtr<FrameNode> textNode2 = FrameNode::CreateFrameNode(
+      V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<TextPattern>());
+  EXPECT_NE(textNode2, nullptr);
+  RefPtr<FrameNode> columnNode2 = FrameNode::CreateFrameNode(
+      V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<OHOS::Ace::NG::LinearLayoutPattern>(true));
+  EXPECT_NE(columnNode2, nullptr);
+  pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE,
+                            columnNode2);
+  pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE,
+                            textNode2);
+  pattern->HandleEnableForm(false);
+  EXPECT_EQ(pattern->formChildrenNodeMap_.size(), 2);
 }
 
 /**
@@ -358,30 +358,29 @@ HWTEST_F(FormPatternTest, FormPatternTest_009, TestSize.Level1)
  * @tc.desc: TakeSurfaceCaptureForUI
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_010, TestSize.Level1)
-{
-    RefPtr<FrameNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_010, TestSize.Level1) {
+  RefPtr<FrameNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
 
-    auto host = pattern->GetHost();
-    EXPECT_NE(host, nullptr);
+  auto host = pattern->GetHost();
+  EXPECT_NE(host, nullptr);
 
-    std::vector<std::string> infos;
-    std::string tmpStr = "action";
-    infos.emplace_back(tmpStr);
-    pattern->SetFormLinkInfos(infos);
-    pattern->HandleEnableForm(true);
+  std::vector<std::string> infos;
+  std::string tmpStr = "action";
+  infos.emplace_back(tmpStr);
+  pattern->SetFormLinkInfos(infos);
+  pattern->HandleEnableForm(true);
 
-    pattern->isFrsNodeDetached_ = true;
-    pattern->isDynamic_ = true;
-    pattern->TakeSurfaceCaptureForUI();
-    EXPECT_EQ(pattern->formLinkInfos_.empty(), false);
+  pattern->isFrsNodeDetached_ = true;
+  pattern->isDynamic_ = true;
+  pattern->TakeSurfaceCaptureForUI();
+  EXPECT_EQ(pattern->formLinkInfos_.empty(), false);
 
-    pattern->isFrsNodeDetached_ = false;
-    pattern->isDynamic_ = true;
-    pattern->TakeSurfaceCaptureForUI();
-    EXPECT_EQ(pattern->formLinkInfos_.empty(), true);
+  pattern->isFrsNodeDetached_ = false;
+  pattern->isDynamic_ = true;
+  pattern->TakeSurfaceCaptureForUI();
+  EXPECT_EQ(pattern->formLinkInfos_.empty(), true);
 }
 
 /**
@@ -389,15 +388,14 @@ HWTEST_F(FormPatternTest, FormPatternTest_010, TestSize.Level1)
  * @tc.desc: SnapshotSurfaceNode
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_011, TestSize.Level1)
-{
-    RefPtr<FrameNode> frameNode = CreateFromNode();
-    auto pattern = frameNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
-    
-    auto host = pattern->GetHost();
-    pattern->SnapshotSurfaceNode();
-    EXPECT_NE(host, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_011, TestSize.Level1) {
+  RefPtr<FrameNode> frameNode = CreateFromNode();
+  auto pattern = frameNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
+
+  auto host = pattern->GetHost();
+  pattern->SnapshotSurfaceNode();
+  EXPECT_NE(host, nullptr);
 }
 
 /**
@@ -405,55 +403,53 @@ HWTEST_F(FormPatternTest, FormPatternTest_011, TestSize.Level1)
  * @tc.desc: OnSnapshot
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_012, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_012, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
 
-    auto host = pattern->GetHost();
+  auto host = pattern->GetHost();
 
-    pattern->frameNode_ = nullptr;
-    pattern->OnSnapshot(nullptr);
-    EXPECT_FALSE(pattern->isSnapshot_);
+  pattern->frameNode_ = nullptr;
+  pattern->OnSnapshot(nullptr);
+  EXPECT_FALSE(pattern->isSnapshot_);
 
-    pattern->frameNode_ = formNode;
-    std::shared_ptr<Media::PixelMap> pixelMap = nullptr;
-    pattern->OnSnapshot(pixelMap);
-    EXPECT_FALSE(pattern->isSnapshot_);
+  pattern->frameNode_ = formNode;
+  std::shared_ptr<Media::PixelMap> pixelMap = nullptr;
+  pattern->OnSnapshot(pixelMap);
+  EXPECT_FALSE(pattern->isSnapshot_);
 
-    WeakPtr<FormPattern> weak = Referenced::WeakClaim(Referenced::RawPtr(pattern));
-    RefCounter* refBak = pattern->refCounter_;
-    weak.refCounter_ = nullptr;
-    pattern->OnSnapshot(pixelMap);
-    EXPECT_EQ(pattern->isSnapshot_, false);
-    weak.refCounter_ = refBak;
+  WeakPtr<FormPattern> weak =
+      Referenced::WeakClaim(Referenced::RawPtr(pattern));
+  RefCounter *refBak = pattern->refCounter_;
+  weak.refCounter_ = nullptr;
+  pattern->OnSnapshot(pixelMap);
+  EXPECT_EQ(pattern->isSnapshot_, false);
+  weak.refCounter_ = refBak;
 }
-
 
 /**
  * @tc.name: FormPatternTest_014
  * @tc.desc: OnAccessibilityChildTreeRegister OnAccessibilityChildTreeDeregister
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_014, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_014, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
 
-    std::vector<std::string> infos;
-    std::string tmpStr = "action";
-    infos.emplace_back(tmpStr);
-    pattern->SetFormLinkInfos(infos);
-    uint32_t windowId = 0;
-    int32_t treeId = 0;
-    int64_t accessibilityId = 0;
-    pattern->OnAccessibilityChildTreeRegister(windowId, treeId, accessibilityId);
-    EXPECT_NE(pattern->formManagerBridge_, nullptr);
+  std::vector<std::string> infos;
+  std::string tmpStr = "action";
+  infos.emplace_back(tmpStr);
+  pattern->SetFormLinkInfos(infos);
+  uint32_t windowId = 0;
+  int32_t treeId = 0;
+  int64_t accessibilityId = 0;
+  pattern->OnAccessibilityChildTreeRegister(windowId, treeId, accessibilityId);
+  EXPECT_NE(pattern->formManagerBridge_, nullptr);
 
-    pattern->OnAccessibilityChildTreeDeregister();
-    EXPECT_NE(pattern->formManagerBridge_, nullptr);
+  pattern->OnAccessibilityChildTreeDeregister();
+  EXPECT_NE(pattern->formManagerBridge_, nullptr);
 }
 
 /**
@@ -461,21 +457,20 @@ HWTEST_F(FormPatternTest, FormPatternTest_014, TestSize.Level1)
  * @tc.desc: OnAccessibilityDumpChildInfo
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_015, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_015, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
 
-    std::vector<std::string> infos;
-    std::string tmpStr = "action";
-    infos.emplace_back(tmpStr);
-    std::vector<std::string> params;
-    pattern->OnAccessibilityDumpChildInfo(params, infos);
-    EXPECT_NE(pattern->formManagerBridge_, nullptr);
-    pattern->UpdateStaticCard();
-    auto retRef = pattern->GetAccessibilitySessionAdapter();
-    EXPECT_NE(retRef, nullptr);
+  std::vector<std::string> infos;
+  std::string tmpStr = "action";
+  infos.emplace_back(tmpStr);
+  std::vector<std::string> params;
+  pattern->OnAccessibilityDumpChildInfo(params, infos);
+  EXPECT_NE(pattern->formManagerBridge_, nullptr);
+  pattern->UpdateStaticCard();
+  auto retRef = pattern->GetAccessibilitySessionAdapter();
+  EXPECT_NE(retRef, nullptr);
 }
 
 /**
@@ -483,48 +478,52 @@ HWTEST_F(FormPatternTest, FormPatternTest_015, TestSize.Level1)
  * @tc.desc: DeleteImageNodeAfterRecover
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_016, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
-    pattern->InitFormManagerDelegate();
+HWTEST_F(FormPatternTest, FormPatternTest_016, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
+  pattern->InitFormManagerDelegate();
 
-    pattern->frameNode_ = nullptr;
-    bool isPropertyDiffMarked = formNode->isPropertyDiffMarked_;
-    pattern->DeleteImageNodeAfterRecover(false);
-    EXPECT_EQ(formNode->isPropertyDiffMarked_, isPropertyDiffMarked);
-    pattern->frameNode_ = formNode;
+  pattern->frameNode_ = nullptr;
+  bool isPropertyDiffMarked = formNode->isPropertyDiffMarked_;
+  pattern->DeleteImageNodeAfterRecover(false);
+  EXPECT_EQ(formNode->isPropertyDiffMarked_, isPropertyDiffMarked);
+  pattern->frameNode_ = formNode;
 
-    RefPtr<RenderContext> renderContext = formNode->GetRenderContext();
-    formNode->renderContext_ = nullptr;
-    pattern->DeleteImageNodeAfterRecover(false);
-    EXPECT_EQ(formNode->isPropertyDiffMarked_, isPropertyDiffMarked);
-    formNode->renderContext_ = renderContext;
+  RefPtr<RenderContext> renderContext = formNode->GetRenderContext();
+  formNode->renderContext_ = nullptr;
+  pattern->DeleteImageNodeAfterRecover(false);
+  EXPECT_EQ(formNode->isPropertyDiffMarked_, isPropertyDiffMarked);
+  formNode->renderContext_ = renderContext;
 
-    EXPECT_FALSE(formNode->isPropertyDiffMarked_);
-    RefPtr<FormManagerDelegate> formManagerBridge = pattern->formManagerBridge_;
-    RefPtr<FrameNode> childNode = FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<LinearLayoutPattern>(true));
-    pattern->AddFormChildNode(FormChildNodeType::FORM_STATIC_IMAGE_NODE, childNode);
-    pattern->formManagerBridge_ = nullptr;
-    pattern->DeleteImageNodeAfterRecover(true);;
-    EXPECT_EQ(formNode->GetTotalChildCount(), 0);
-    EXPECT_FALSE(childNode->isPropertyDiffMarked_);
+  EXPECT_FALSE(formNode->isPropertyDiffMarked_);
+  RefPtr<FormManagerDelegate> formManagerBridge = pattern->formManagerBridge_;
+  RefPtr<FrameNode> childNode = FrameNode::CreateFrameNode(
+      V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<LinearLayoutPattern>(true));
+  pattern->AddFormChildNode(FormChildNodeType::FORM_STATIC_IMAGE_NODE,
+                            childNode);
+  pattern->formManagerBridge_ = nullptr;
+  pattern->DeleteImageNodeAfterRecover(true);
+  ;
+  EXPECT_EQ(formNode->GetTotalChildCount(), 0);
+  EXPECT_FALSE(childNode->isPropertyDiffMarked_);
 
-    pattern->formManagerBridge_ = formManagerBridge;
-    pattern->DeleteImageNodeAfterRecover(true);
-    EXPECT_FALSE(formNode->isPropertyDiffMarked_);
-    pattern->formManagerBridge_ = formManagerBridge;
-    EXPECT_EQ(pattern->formManagerBridge_->pointerEventCache_.size(), 0);
+  pattern->formManagerBridge_ = formManagerBridge;
+  pattern->DeleteImageNodeAfterRecover(true);
+  EXPECT_FALSE(formNode->isPropertyDiffMarked_);
+  pattern->formManagerBridge_ = formManagerBridge;
+  EXPECT_EQ(pattern->formManagerBridge_->pointerEventCache_.size(), 0);
 
-    RefPtr<FrameNode> columnNode = FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<LinearLayoutPattern>(true));
-    EXPECT_NE(columnNode, nullptr);
-    pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE, columnNode);
-    pattern->DeleteImageNodeAfterRecover(false);
-    EXPECT_FALSE(columnNode->isPropertyDiffMarked_);
-    EXPECT_EQ(formNode->GetTotalChildCount(), 0);
+  RefPtr<FrameNode> columnNode = FrameNode::CreateFrameNode(
+      V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<LinearLayoutPattern>(true));
+  EXPECT_NE(columnNode, nullptr);
+  pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE,
+                            columnNode);
+  pattern->DeleteImageNodeAfterRecover(false);
+  EXPECT_FALSE(columnNode->isPropertyDiffMarked_);
+  EXPECT_EQ(formNode->GetTotalChildCount(), 0);
 }
 
 /**
@@ -532,27 +531,27 @@ HWTEST_F(FormPatternTest, FormPatternTest_016, TestSize.Level1)
  * @tc.desc: CreateImageNode
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_017, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_017, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
 
-    pattern->frameNode_ = nullptr;
-    RefPtr<FrameNode> result = pattern->CreateImageNode();
-    EXPECT_EQ(result, nullptr);result = pattern->CreateImageNode();
-    EXPECT_EQ(result, nullptr);
-    pattern->AttachToFrameNode(formNode);
+  pattern->frameNode_ = nullptr;
+  RefPtr<FrameNode> result = pattern->CreateImageNode();
+  EXPECT_EQ(result, nullptr);
+  result = pattern->CreateImageNode();
+  EXPECT_EQ(result, nullptr);
+  pattern->AttachToFrameNode(formNode);
 
-    result = pattern->CreateImageNode();
-    EXPECT_NE(result, nullptr);
-    int32_t num = formNode->GetTotalChildCount();
-    EXPECT_EQ(num, 1);
-    
-    result = pattern->CreateImageNode();
-    num = formNode->GetTotalChildCount();
-    EXPECT_EQ(num, 2);
-    EXPECT_NE(result, nullptr);
+  result = pattern->CreateImageNode();
+  EXPECT_NE(result, nullptr);
+  int32_t num = formNode->GetTotalChildCount();
+  EXPECT_EQ(num, 1);
+
+  result = pattern->CreateImageNode();
+  num = formNode->GetTotalChildCount();
+  EXPECT_EQ(num, 2);
+  EXPECT_NE(result, nullptr);
 }
 
 /**
@@ -560,23 +559,24 @@ HWTEST_F(FormPatternTest, FormPatternTest_017, TestSize.Level1)
  * @tc.desc: RemoveFrsNode
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_018, TestSize.Level1)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto frameNode = FormNode::GetOrCreateFormNode(
-        "FormComponent", stack->ClaimNodeId(), []() { return AceType::MakeRefPtr<FormPattern>(); });
-    auto pattern = frameNode->GetPattern<FormPattern>();
-    stack->Push(frameNode);
+HWTEST_F(FormPatternTest, FormPatternTest_018, TestSize.Level1) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto frameNode = FormNode::GetOrCreateFormNode(
+      "FormComponent", stack->ClaimNodeId(),
+      []() { return AceType::MakeRefPtr<FormPattern>(); });
+  auto pattern = frameNode->GetPattern<FormPattern>();
+  stack->Push(frameNode);
 
-    RefPtr<RenderContext> externalRenderContext = pattern->GetExternalRenderContext();
-    EXPECT_NE(externalRenderContext, nullptr);
-    pattern->externalRenderContext_ = nullptr;
-    pattern->RemoveFrsNode();
-    EXPECT_FALSE(ContainerScope::CurrentId() == pattern->scopeId_);
-    pattern->externalRenderContext_ = externalRenderContext;
+  RefPtr<RenderContext> externalRenderContext =
+      pattern->GetExternalRenderContext();
+  EXPECT_NE(externalRenderContext, nullptr);
+  pattern->externalRenderContext_ = nullptr;
+  pattern->RemoveFrsNode();
+  EXPECT_FALSE(ContainerScope::CurrentId() == pattern->scopeId_);
+  pattern->externalRenderContext_ = externalRenderContext;
 
-    pattern->RemoveFrsNode();
-    EXPECT_FALSE(ContainerScope::CurrentId() == pattern->scopeId_);
+  pattern->RemoveFrsNode();
+  EXPECT_FALSE(ContainerScope::CurrentId() == pattern->scopeId_);
 }
 
 /**
@@ -584,24 +584,23 @@ HWTEST_F(FormPatternTest, FormPatternTest_018, TestSize.Level1)
  * @tc.desc: ReleaseRenderer
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_019, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
-    EXPECT_NE(pattern->formManagerBridge_, nullptr);
-    EXPECT_NE(ContainerScope::CurrentId, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_019, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
+  EXPECT_NE(pattern->formManagerBridge_, nullptr);
+  EXPECT_NE(ContainerScope::CurrentId, nullptr);
 
-    RefPtr<FormManagerDelegate> formManagerBridge = pattern->formManagerBridge_;
-    EXPECT_NE(formManagerBridge, nullptr);
+  RefPtr<FormManagerDelegate> formManagerBridge = pattern->formManagerBridge_;
+  EXPECT_NE(formManagerBridge, nullptr);
 
-    pattern->formManagerBridge_ = nullptr;
-    pattern->ReleaseRenderer();
-    EXPECT_NE(formManagerBridge, nullptr);
-    pattern->formManagerBridge_ = formManagerBridge;
+  pattern->formManagerBridge_ = nullptr;
+  pattern->ReleaseRenderer();
+  EXPECT_NE(formManagerBridge, nullptr);
+  pattern->formManagerBridge_ = formManagerBridge;
 
-    pattern->ReleaseRenderer();
-    EXPECT_EQ(formManagerBridge->formRendererDispatcher_, nullptr);
+  pattern->ReleaseRenderer();
+  EXPECT_EQ(formManagerBridge->formRendererDispatcher_, nullptr);
 }
 
 /**
@@ -609,36 +608,36 @@ HWTEST_F(FormPatternTest, FormPatternTest_019, TestSize.Level1)
  * @tc.desc: OnRebuildFrame
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_020, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_020, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
 
-    auto renderContext = formNode->GetRenderContext();
-    EXPECT_NE(renderContext, nullptr);
-    int32_t num = renderContext->GetHost()->GetChildren().size();
-    pattern->OnRebuildFrame();
-    EXPECT_EQ(num, 0);
-    
-    pattern->isSnapshot_ = true;
-    pattern->frameNode_ = nullptr;
-    pattern->OnRebuildFrame();
-    EXPECT_EQ(num, 0);
-    pattern->frameNode_ = formNode;
+  auto renderContext = formNode->GetRenderContext();
+  EXPECT_NE(renderContext, nullptr);
+  int32_t num = renderContext->GetHost()->GetChildren().size();
+  pattern->OnRebuildFrame();
+  EXPECT_EQ(num, 0);
 
-    EXPECT_NE(renderContext, nullptr);
-    formNode->renderContext_ = nullptr;
-    pattern->OnRebuildFrame();
-    EXPECT_EQ(num, 0);
-    formNode->renderContext_ = renderContext;
+  pattern->isSnapshot_ = true;
+  pattern->frameNode_ = nullptr;
+  pattern->OnRebuildFrame();
+  EXPECT_EQ(num, 0);
+  pattern->frameNode_ = formNode;
 
-    std::shared_ptr<Media::PixelMap> pixelMap = std::make_shared<Media::PixelMap>();
-    pattern->OnSnapshot(pixelMap);
-    pattern->HandleOnSnapshot(pixelMap);
-    pattern->OnRebuildFrame();
-    EXPECT_EQ(pattern->isSnapshot_, true);
-    EXPECT_EQ(renderContext->GetHost()->GetChildren().size(), 1);
+  EXPECT_NE(renderContext, nullptr);
+  formNode->renderContext_ = nullptr;
+  pattern->OnRebuildFrame();
+  EXPECT_EQ(num, 0);
+  formNode->renderContext_ = renderContext;
+
+  std::shared_ptr<Media::PixelMap> pixelMap =
+      std::make_shared<Media::PixelMap>();
+  pattern->OnSnapshot(pixelMap);
+  pattern->HandleOnSnapshot(pixelMap);
+  pattern->OnRebuildFrame();
+  EXPECT_EQ(pattern->isSnapshot_, true);
+  EXPECT_EQ(renderContext->GetHost()->GetChildren().size(), 1);
 }
 
 /**
@@ -646,17 +645,16 @@ HWTEST_F(FormPatternTest, FormPatternTest_020, TestSize.Level1)
  * @tc.desc: OnVisibleChange
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_021, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_021, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
 
-    pattern->OnVisibleChange(true);
-    EXPECT_EQ(pattern->isVisible_, true);
+  pattern->OnVisibleChange(true);
+  EXPECT_EQ(pattern->isVisible_, true);
 
-    pattern->OnVisibleChange(false);
-    EXPECT_EQ(pattern->isVisible_, false);
+  pattern->OnVisibleChange(false);
+  EXPECT_EQ(pattern->isVisible_, false);
 }
 
 /**
@@ -664,56 +662,67 @@ HWTEST_F(FormPatternTest, FormPatternTest_021, TestSize.Level1)
  * @tc.desc: OnModifyDone
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_002, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_002, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
 
-    pattern->OnModifyDone();
-    EXPECT_FALSE(pattern->isSnapshot_);
+  pattern->OnModifyDone();
+  EXPECT_FALSE(pattern->isSnapshot_);
 
-    auto host = pattern->GetHost();
+  auto host = pattern->GetHost();
 
-    auto gestureEventHub = formNode->GetOrCreateGestureEventHub();
-    formNode->eventHub_->gestureEventHub_ = nullptr;
-    pattern->OnModifyDone();
-    EXPECT_FALSE(pattern->isSnapshot_);
-    formNode->eventHub_->gestureEventHub_ = gestureEventHub;
+  auto gestureEventHub = formNode->GetOrCreateGestureEventHub();
+  formNode->eventHub_->gestureEventHub_ = nullptr;
+  pattern->OnModifyDone();
+  EXPECT_FALSE(pattern->isSnapshot_);
+  formNode->eventHub_->gestureEventHub_ = gestureEventHub;
 
-    pattern->OnModifyDone();
-    EXPECT_EQ(formNode->eventHub_->gestureEventHub_->clickEventActuator_->userCallback_, nullptr);
+  pattern->OnModifyDone();
+  EXPECT_EQ(
+      formNode->eventHub_->gestureEventHub_->clickEventActuator_->userCallback_,
+      nullptr);
 
-    host = pattern->GetHost();
-    auto layoutProperty = host->layoutProperty_;
-    EXPECT_NE(layoutProperty, nullptr);
-    host->layoutProperty_ = nullptr;
-    pattern->OnModifyDone();
-    EXPECT_EQ(formNode->eventHub_->gestureEventHub_->clickEventActuator_->userCallback_, nullptr);
-    host->layoutProperty_ = layoutProperty;
+  host = pattern->GetHost();
+  auto layoutProperty = host->layoutProperty_;
+  EXPECT_NE(layoutProperty, nullptr);
+  host->layoutProperty_ = nullptr;
+  pattern->OnModifyDone();
+  EXPECT_EQ(
+      formNode->eventHub_->gestureEventHub_->clickEventActuator_->userCallback_,
+      nullptr);
+  host->layoutProperty_ = layoutProperty;
 
-    auto &&layoutConstraint = layoutProperty->calcLayoutConstraint_;
-    std::unique_ptr<MeasureProperty> calcLayoutConstraint = std::make_unique<MeasureProperty>();
-    CalcSize idealSize = { CalcLength(ZERO), CalcLength(ZERO) };
-    calcLayoutConstraint->minSize = idealSize;
-    calcLayoutConstraint->maxSize = idealSize;
+  auto &&layoutConstraint = layoutProperty->calcLayoutConstraint_;
+  std::unique_ptr<MeasureProperty> calcLayoutConstraint =
+      std::make_unique<MeasureProperty>();
+  CalcSize idealSize = {CalcLength(ZERO), CalcLength(ZERO)};
+  calcLayoutConstraint->minSize = idealSize;
+  calcLayoutConstraint->maxSize = idealSize;
 
-    pattern->OnModifyDone();
-    EXPECT_EQ(formNode->eventHub_->gestureEventHub_->clickEventActuator_->userCallback_, nullptr);
-    layoutConstraint = std::move(calcLayoutConstraint);
-    EXPECT_NE(layoutProperty->calcLayoutConstraint_, nullptr);
+  pattern->OnModifyDone();
+  EXPECT_EQ(
+      formNode->eventHub_->gestureEventHub_->clickEventActuator_->userCallback_,
+      nullptr);
+  layoutConstraint = std::move(calcLayoutConstraint);
+  EXPECT_NE(layoutProperty->calcLayoutConstraint_, nullptr);
 
-    auto size = layoutConstraint->selfIdealSize;
-    host->layoutProperty_->calcLayoutConstraint_->selfIdealSize = CalcSize();
-    pattern->OnModifyDone();
-    EXPECT_EQ(formNode->eventHub_->gestureEventHub_->clickEventActuator_->userCallback_, nullptr);
-    host->layoutProperty_->calcLayoutConstraint_->selfIdealSize = size;
+  auto size = layoutConstraint->selfIdealSize;
+  host->layoutProperty_->calcLayoutConstraint_->selfIdealSize = CalcSize();
+  pattern->OnModifyDone();
+  EXPECT_EQ(
+      formNode->eventHub_->gestureEventHub_->clickEventActuator_->userCallback_,
+      nullptr);
+  host->layoutProperty_->calcLayoutConstraint_->selfIdealSize = size;
 
-    auto sizeWidth = size->Width();
-    host->layoutProperty_->calcLayoutConstraint_->selfIdealSize->width_.reset();
-    pattern->OnModifyDone();
-    EXPECT_EQ(formNode->eventHub_->gestureEventHub_->clickEventActuator_->userCallback_, nullptr);
-    host->layoutProperty_->calcLayoutConstraint_->selfIdealSize->width_ = sizeWidth;
+  auto sizeWidth = size->Width();
+  host->layoutProperty_->calcLayoutConstraint_->selfIdealSize->width_.reset();
+  pattern->OnModifyDone();
+  EXPECT_EQ(
+      formNode->eventHub_->gestureEventHub_->clickEventActuator_->userCallback_,
+      nullptr);
+  host->layoutProperty_->calcLayoutConstraint_->selfIdealSize->width_ =
+      sizeWidth;
 }
 
 /**
@@ -721,40 +730,46 @@ HWTEST_F(FormPatternTest, FormPatternTest_002, TestSize.Level1)
  * @tc.desc: OnModifyDone
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_006, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_006, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
 
-    auto host = pattern->GetHost();
-    auto layoutProperty = host->layoutProperty_;
-    auto &&layoutConstraint = layoutProperty->calcLayoutConstraint_;
-    layoutConstraint = std::make_unique<MeasureProperty>();
-    auto size = layoutConstraint->selfIdealSize;
-    auto sizeHeight = size->Height();
-    host->layoutProperty_->calcLayoutConstraint_->selfIdealSize->height_.reset();
-    pattern->OnModifyDone();
-    EXPECT_NE(formNode->eventHub_->gestureEventHub_->clickEventActuator_, nullptr);
-    host->layoutProperty_->calcLayoutConstraint_->selfIdealSize->height_ = sizeHeight;
+  auto host = pattern->GetHost();
+  auto layoutProperty = host->layoutProperty_;
+  auto &&layoutConstraint = layoutProperty->calcLayoutConstraint_;
+  layoutConstraint = std::make_unique<MeasureProperty>();
+  auto size = layoutConstraint->selfIdealSize;
+  auto sizeHeight = size->Height();
+  host->layoutProperty_->calcLayoutConstraint_->selfIdealSize->height_.reset();
+  pattern->OnModifyDone();
+  EXPECT_NE(formNode->eventHub_->gestureEventHub_->clickEventActuator_,
+            nullptr);
+  host->layoutProperty_->calcLayoutConstraint_->selfIdealSize->height_ =
+      sizeHeight;
 
-    host->layoutProperty_->calcLayoutConstraint_->selfIdealSize->width_->dimension_.unit_ = DimensionUnit::PERCENT;
-    pattern->OnModifyDone();
-    EXPECT_NE(formNode->eventHub_->gestureEventHub_->clickEventActuator_, nullptr);
-    host->layoutProperty_->calcLayoutConstraint_->selfIdealSize->width_->dimension_.unit_ = DimensionUnit::PX;
+  host->layoutProperty_->calcLayoutConstraint_->selfIdealSize->width_
+      ->dimension_.unit_ = DimensionUnit::PERCENT;
+  pattern->OnModifyDone();
+  EXPECT_NE(formNode->eventHub_->gestureEventHub_->clickEventActuator_,
+            nullptr);
+  host->layoutProperty_->calcLayoutConstraint_->selfIdealSize->width_
+      ->dimension_.unit_ = DimensionUnit::PX;
 
-    host->layoutProperty_->borderWidth_ = std::make_unique<BorderWidthProperty>();
-    std::unique_ptr<BorderWidthProperty>  &&borderWidthProperty = std::move(host->layoutProperty_->borderWidth_);
-    EXPECT_NE(borderWidthProperty, nullptr);
-    std::optional<Dimension> topDimen = borderWidthProperty->topDimen;
-    borderWidthProperty->topDimen->Reset();
-    pattern->OnModifyDone();
-    EXPECT_NE(formNode->eventHub_->gestureEventHub_->clickEventActuator_, nullptr);
-    borderWidthProperty->topDimen = topDimen;
+  host->layoutProperty_->borderWidth_ = std::make_unique<BorderWidthProperty>();
+  std::unique_ptr<BorderWidthProperty> &&borderWidthProperty =
+      std::move(host->layoutProperty_->borderWidth_);
+  EXPECT_NE(borderWidthProperty, nullptr);
+  std::optional<Dimension> topDimen = borderWidthProperty->topDimen;
+  borderWidthProperty->topDimen->Reset();
+  pattern->OnModifyDone();
+  EXPECT_NE(formNode->eventHub_->gestureEventHub_->clickEventActuator_,
+            nullptr);
+  borderWidthProperty->topDimen = topDimen;
 
-    float borderWidth = 0.0f;
-    pattern->OnModifyDone();
-    EXPECT_DOUBLE_EQ(borderWidthProperty->topDimen->ConvertToPx(), borderWidth);
+  float borderWidth = 0.0f;
+  pattern->OnModifyDone();
+  EXPECT_DOUBLE_EQ(borderWidthProperty->topDimen->ConvertToPx(), borderWidth);
 }
 
 /**
@@ -762,49 +777,53 @@ HWTEST_F(FormPatternTest, FormPatternTest_006, TestSize.Level1)
  * @tc.desc: OnDirtyLayoutWrapperSwap
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_013, TestSize.Level1)
-{
-    RefPtr<FrameNode> frameNode = CreateFromNode();
-    auto pattern = frameNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    geometryNode->SetFrameSize(SizeF(100.0f, 100.0f));
-    geometryNode->SetFrameOffset(OffsetF(0, 0));
-    RefPtr<LayoutAlgorithm> layoutAlgorithm = AceType::MakeRefPtr<LayoutAlgorithm>();
-    auto layoutWrapper = AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, geometryNode, nullptr);
-    EXPECT_NE(layoutWrapper, nullptr);
-    auto host = pattern->GetHost();
-    EXPECT_NE(host, nullptr);
-    pattern->OnAttachToFrameNode();
+HWTEST_F(FormPatternTest, FormPatternTest_013, TestSize.Level1) {
+  RefPtr<FrameNode> frameNode = CreateFromNode();
+  auto pattern = frameNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  geometryNode->SetFrameSize(SizeF(100.0f, 100.0f));
+  geometryNode->SetFrameOffset(OffsetF(0, 0));
+  RefPtr<LayoutAlgorithm> layoutAlgorithm =
+      AceType::MakeRefPtr<LayoutAlgorithm>();
+  auto layoutWrapper =
+      AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, geometryNode, nullptr);
+  EXPECT_NE(layoutWrapper, nullptr);
+  auto host = pattern->GetHost();
+  EXPECT_NE(host, nullptr);
+  pattern->OnAttachToFrameNode();
 
-    config.skipMeasure = true;
-    config.skipLayout = true;
-    auto layoutAlgorithmWrapper = AceType::MakeRefPtr<LayoutAlgorithmWrapper>(layoutAlgorithm, config.skipMeasure);
-    layoutWrapper->SetLayoutAlgorithm(layoutAlgorithmWrapper);
-    bool isSwap = pattern->OnDirtyLayoutWrapperSwap(layoutWrapper, config);
-    EXPECT_EQ(isSwap, false);
+  config.skipMeasure = true;
+  config.skipLayout = true;
+  auto layoutAlgorithmWrapper = AceType::MakeRefPtr<LayoutAlgorithmWrapper>(
+      layoutAlgorithm, config.skipMeasure);
+  layoutWrapper->SetLayoutAlgorithm(layoutAlgorithmWrapper);
+  bool isSwap = pattern->OnDirtyLayoutWrapperSwap(layoutWrapper, config);
+  EXPECT_EQ(isSwap, false);
 
-    pattern->frameNode_ = nullptr;
-    isSwap = pattern->OnDirtyLayoutWrapperSwap(layoutWrapper, config);
-    EXPECT_EQ(isSwap, false);
-    pattern->frameNode_ = frameNode;
+  pattern->frameNode_ = nullptr;
+  isSwap = pattern->OnDirtyLayoutWrapperSwap(layoutWrapper, config);
+  EXPECT_EQ(isSwap, false);
+  pattern->frameNode_ = frameNode;
 
-    RefPtr<FormLayoutProperty> layoutProperty = host->GetLayoutProperty<FormLayoutProperty>();
-    host->layoutProperty_ = nullptr;
-    isSwap = pattern->OnDirtyLayoutWrapperSwap(layoutWrapper, config);
-    EXPECT_EQ(isSwap, false);
-    host->layoutProperty_ = layoutProperty;
+  RefPtr<FormLayoutProperty> layoutProperty =
+      host->GetLayoutProperty<FormLayoutProperty>();
+  host->layoutProperty_ = nullptr;
+  isSwap = pattern->OnDirtyLayoutWrapperSwap(layoutWrapper, config);
+  EXPECT_EQ(isSwap, false);
+  host->layoutProperty_ = layoutProperty;
 
-    auto borderWidthProperty = std::make_unique<BorderWidthProperty>();;
-    EXPECT_NE(borderWidthProperty, nullptr);
-    borderWidthProperty->topDimen->SetValue(1.0);
-    isSwap = pattern->OnDirtyLayoutWrapperSwap(layoutWrapper, config);
-    EXPECT_EQ(isSwap, false);
-    EXPECT_EQ(pattern->isBeenLayout_, false);
+  auto borderWidthProperty = std::make_unique<BorderWidthProperty>();
+  ;
+  EXPECT_NE(borderWidthProperty, nullptr);
+  borderWidthProperty->topDimen->SetValue(1.0);
+  isSwap = pattern->OnDirtyLayoutWrapperSwap(layoutWrapper, config);
+  EXPECT_EQ(isSwap, false);
+  EXPECT_EQ(pattern->isBeenLayout_, false);
 
-    borderWidthProperty->topDimen->Reset();
-    isSwap = pattern->OnDirtyLayoutWrapperSwap(layoutWrapper, config);
-    EXPECT_EQ(isSwap, false);
+  borderWidthProperty->topDimen->Reset();
+  isSwap = pattern->OnDirtyLayoutWrapperSwap(layoutWrapper, config);
+  EXPECT_EQ(isSwap, false);
 }
 
 /**
@@ -812,96 +831,95 @@ HWTEST_F(FormPatternTest, FormPatternTest_013, TestSize.Level1)
  * @tc.desc: HandleFormComponent
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_022, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_022, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
 
-    auto host = pattern->GetHost();
-    auto layoutProperty = host->GetLayoutProperty<FormLayoutProperty>();
-    auto info = layoutProperty->GetRequestFormInfo().value_or(RequestFormInfo());
-    // info.bundleName != cardInfo_.bundleName
-    RequestFormInfo info1;
-    info1.bundleName = "cardName";
-    pattern->AddFormComponent(info1);
-    EXPECT_TRUE(pattern->isJsCard_);
+  auto host = pattern->GetHost();
+  auto layoutProperty = host->GetLayoutProperty<FormLayoutProperty>();
+  auto info = layoutProperty->GetRequestFormInfo().value_or(RequestFormInfo());
+  // info.bundleName != cardInfo_.bundleName
+  RequestFormInfo info1;
+  info1.bundleName = "cardName";
+  pattern->AddFormComponent(info1);
+  EXPECT_TRUE(pattern->isJsCard_);
 
-    RequestFormInfo info2;
-    info2.bundleName = "cardName2";
-    info.allowUpdate = false;
-    pattern->HandleFormComponent(info2);
-    EXPECT_TRUE(pattern->isJsCard_);
+  RequestFormInfo info2;
+  info2.bundleName = "cardName2";
+  info.allowUpdate = false;
+  pattern->HandleFormComponent(info2);
+  EXPECT_TRUE(pattern->isJsCard_);
 
-    pattern->HandleFormComponent(info);
-    EXPECT_TRUE(pattern->isJsCard_);
-    EXPECT_EQ(pattern->cardInfo_.allowUpdate, info.allowUpdate);
+  pattern->HandleFormComponent(info);
+  EXPECT_TRUE(pattern->isJsCard_);
+  EXPECT_EQ(pattern->cardInfo_.allowUpdate, info.allowUpdate);
 }
-
 
 /**
  * @tc.name: FormPatternTest_023
  * @tc.desc: AddFormComponent
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_023, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    pattern->frameNode_ = formNode;
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_023, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  pattern->frameNode_ = formNode;
+  EXPECT_NE(pattern, nullptr);
 
-    pattern->isJsCard_ = false;
+  pattern->isJsCard_ = false;
 
-    RequestFormInfo info;
-    pattern->frameNode_ = nullptr;
-    pattern->AddFormComponent(info);
-    EXPECT_FALSE(pattern->isJsCard_);
-    pattern->frameNode_ = formNode;
+  RequestFormInfo info;
+  pattern->frameNode_ = nullptr;
+  pattern->AddFormComponent(info);
+  EXPECT_FALSE(pattern->isJsCard_);
+  pattern->frameNode_ = formNode;
 
-    pattern->AddFormComponent(info);
-    EXPECT_FALSE(pattern->isJsCard_);
+  pattern->AddFormComponent(info);
+  EXPECT_FALSE(pattern->isJsCard_);
 
-    info.width.SetValue(-1.0);
-    pattern->AddFormComponent(info);
-    EXPECT_FALSE(pattern->isJsCard_);
+  info.width.SetValue(-1.0);
+  pattern->AddFormComponent(info);
+  EXPECT_FALSE(pattern->isJsCard_);
 
-    info.width.SetValue(1.0);
-    info.height.SetValue(1.0);
-    pattern->AddFormComponent(info);
-    EXPECT_TRUE(pattern->isJsCard_);
+  info.width.SetValue(1.0);
+  info.height.SetValue(1.0);
+  pattern->AddFormComponent(info);
+  EXPECT_TRUE(pattern->isJsCard_);
 
-    info.shape = FORM_SHAPE_CIRCLE;
-    pattern->AddFormComponent(info);
-    EXPECT_TRUE(pattern->isJsCard_);
+  info.shape = FORM_SHAPE_CIRCLE;
+  pattern->AddFormComponent(info);
+  EXPECT_TRUE(pattern->isJsCard_);
 
-    auto host = pattern->GetHost();
-    auto eventHub = host->GetEventHub<EventHub>();
-    auto dragStart = [](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) -> NG::DragDropInfo {
-        NG::DragDropInfo info;
-        info.extraInfo = INIT_VALUE_1;
-        return info;
-    };
-    eventHub->SetOnDragStart(std::move(dragStart));
-    pattern->AddFormComponent(info);
-    EXPECT_TRUE(eventHub->HasOnDragStart());
+  auto host = pattern->GetHost();
+  auto eventHub = host->GetEventHub<EventHub>();
+  auto dragStart = [](const RefPtr<OHOS::Ace::DragEvent> &event,
+                      const std::string &extraParams) -> NG::DragDropInfo {
+    NG::DragDropInfo info;
+    info.extraInfo = INIT_VALUE_1;
+    return info;
+  };
+  eventHub->SetOnDragStart(std::move(dragStart));
+  pattern->AddFormComponent(info);
+  EXPECT_TRUE(eventHub->HasOnDragStart());
 
-    auto context = host->GetContextRefPtr();
-    EXPECT_NE(context, nullptr);
+  auto context = host->GetContextRefPtr();
+  EXPECT_NE(context, nullptr);
 
-    RefPtr<FormManagerDelegate> formManagerBridge = pattern->formManagerBridge_;
-    EXPECT_NE(formManagerBridge, nullptr);
-    pattern->formManagerBridge_ = nullptr;
-    pattern->AddFormComponent(info);
-    EXPECT_TRUE(pattern->isJsCard_);
+  RefPtr<FormManagerDelegate> formManagerBridge = pattern->formManagerBridge_;
+  EXPECT_NE(formManagerBridge, nullptr);
+  pattern->formManagerBridge_ = nullptr;
+  pattern->AddFormComponent(info);
+  EXPECT_TRUE(pattern->isJsCard_);
 
-    host->SetLayoutProperty(pattern->CreateLayoutProperty());
-    auto layoutProperty = host->GetLayoutProperty<FormLayoutProperty>();
-    EXPECT_NE(layoutProperty, nullptr);
-    auto visible = layoutProperty->GetVisibleType().value_or(VisibleType::VISIBLE);
-    EXPECT_NE(visible, VisibleType::GONE);
-    pattern->AddFormComponent(info);
-    EXPECT_TRUE(pattern->isJsCard_);
+  host->SetLayoutProperty(pattern->CreateLayoutProperty());
+  auto layoutProperty = host->GetLayoutProperty<FormLayoutProperty>();
+  EXPECT_NE(layoutProperty, nullptr);
+  auto visible =
+      layoutProperty->GetVisibleType().value_or(VisibleType::VISIBLE);
+  EXPECT_NE(visible, VisibleType::GONE);
+  pattern->AddFormComponent(info);
+  EXPECT_TRUE(pattern->isJsCard_);
 }
 
 /**
@@ -909,122 +927,126 @@ HWTEST_F(FormPatternTest, FormPatternTest_023, TestSize.Level1)
  * @tc.desc: UpdateFormComponent
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_024, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    pattern->frameNode_ = formNode;
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_024, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  pattern->frameNode_ = formNode;
+  EXPECT_NE(pattern, nullptr);
 
-    auto host = pattern->GetHost();
+  auto host = pattern->GetHost();
 
-    RequestFormInfo info;
-    pattern->frameNode_ = nullptr;
-    pattern->UpdateFormComponent(info);
-    EXPECT_EQ(pattern->cardInfo_.allowUpdate, info.allowUpdate);
-    pattern->frameNode_ = formNode;
+  RequestFormInfo info;
+  pattern->frameNode_ = nullptr;
+  pattern->UpdateFormComponent(info);
+  EXPECT_EQ(pattern->cardInfo_.allowUpdate, info.allowUpdate);
+  pattern->frameNode_ = formNode;
 
-    RefPtr<LayoutProperty> layoutProperty = pattern->CreateLayoutProperty();
-    host->layoutProperty_ = nullptr;
-    EXPECT_NE(layoutProperty, nullptr);
-    pattern->UpdateFormComponent(info);
-    EXPECT_EQ(pattern->cardInfo_.allowUpdate, info.allowUpdate);
-    host->layoutProperty_ = layoutProperty;
+  RefPtr<LayoutProperty> layoutProperty = pattern->CreateLayoutProperty();
+  host->layoutProperty_ = nullptr;
+  EXPECT_NE(layoutProperty, nullptr);
+  pattern->UpdateFormComponent(info);
+  EXPECT_EQ(pattern->cardInfo_.allowUpdate, info.allowUpdate);
+  host->layoutProperty_ = layoutProperty;
 
-    info.allowUpdate = !pattern->cardInfo_.allowUpdate;
-    pattern->UpdateFormComponent(info);
-    EXPECT_EQ(pattern->cardInfo_.allowUpdate, info.allowUpdate);
+  info.allowUpdate = !pattern->cardInfo_.allowUpdate;
+  pattern->UpdateFormComponent(info);
+  EXPECT_EQ(pattern->cardInfo_.allowUpdate, info.allowUpdate);
 
-    EXPECT_EQ(pattern->GetSubContainer(), nullptr);
+  EXPECT_EQ(pattern->GetSubContainer(), nullptr);
 
-    WeakPtr<PipelineContext> context = WeakPtr<PipelineContext>();
-    auto subContainer = AceType::MakeRefPtr<MockSubContainer>(context);
-    pattern->subContainer_ = subContainer;
-    pattern->UpdateFormComponent(info);
-    EXPECT_NE(pattern->GetSubContainer()->allowUpdate_, pattern->cardInfo_.allowUpdate);
+  WeakPtr<PipelineContext> context = WeakPtr<PipelineContext>();
+  auto subContainer = AceType::MakeRefPtr<MockSubContainer>(context);
+  pattern->subContainer_ = subContainer;
+  pattern->UpdateFormComponent(info);
+  EXPECT_NE(pattern->GetSubContainer()->allowUpdate_,
+            pattern->cardInfo_.allowUpdate);
 
+  EXPECT_NE(pattern->formManagerBridge_, nullptr);
+  pattern->InitFormManagerDelegate();
+  pattern->UpdateFormComponent(info);
+  EXPECT_NE(pattern->subContainer_->allowUpdate_,
+            pattern->cardInfo_.allowUpdate);
 
-    EXPECT_NE(pattern-> formManagerBridge_, nullptr);
-    pattern->InitFormManagerDelegate();
-    pattern->UpdateFormComponent(info);
-    EXPECT_NE(pattern->subContainer_->allowUpdate_, pattern->cardInfo_.allowUpdate);
+  info.width = pattern->cardInfo_.width;
+  pattern->UpdateFormComponent(info);
+  EXPECT_EQ(pattern->cardInfo_.width, info.width);
 
-    info.width = pattern->cardInfo_.width;
-    pattern->UpdateFormComponent(info);
-    EXPECT_EQ(pattern->cardInfo_.width, info.width);
+  info.obscuredMode = !pattern->cardInfo_.obscuredMode;
+  pattern->UpdateFormComponent(info);
+  EXPECT_EQ(pattern->cardInfo_.obscuredMode, info.obscuredMode);
 
-    info.obscuredMode  = !pattern->cardInfo_.obscuredMode;
-    pattern->UpdateFormComponent(info);
-    EXPECT_EQ(pattern->cardInfo_.obscuredMode, info.obscuredMode);
-
-    pattern->formManagerBridge_ = nullptr;
-    pattern->UpdateFormComponent(info);
-    EXPECT_EQ(pattern->cardInfo_.obscuredMode, info.obscuredMode);
+  pattern->formManagerBridge_ = nullptr;
+  pattern->UpdateFormComponent(info);
+  EXPECT_EQ(pattern->cardInfo_.obscuredMode, info.obscuredMode);
 }
-
 
 /**
  * @tc.name: FormPatternTest_025
  * @tc.desc: UpdateFormComponentSize
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_025, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    pattern->frameNode_ = formNode;
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_025, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  pattern->frameNode_ = formNode;
+  EXPECT_NE(pattern, nullptr);
 
-    auto host = pattern->GetHost();
-    RequestFormInfo info;
-    info.width.SetValue(100);
-    EXPECT_NE(pattern->formManagerBridge_, nullptr);
-    RefPtr<FormManagerDelegate> formManagerBridge = pattern->formManagerBridge_;
-    pattern->formManagerBridge_ = nullptr;
-    pattern->UpdateFormComponentSize(info);
-    EXPECT_EQ(pattern->cardInfo_.width, info.width);
+  auto host = pattern->GetHost();
+  RequestFormInfo info;
+  info.width.SetValue(100);
+  EXPECT_NE(pattern->formManagerBridge_, nullptr);
+  RefPtr<FormManagerDelegate> formManagerBridge = pattern->formManagerBridge_;
+  pattern->formManagerBridge_ = nullptr;
+  pattern->UpdateFormComponentSize(info);
+  EXPECT_EQ(pattern->cardInfo_.width, info.width);
 
-    pattern->formManagerBridge_ = formManagerBridge;
-    pattern->UpdateFormComponentSize(info);
-    EXPECT_EQ(pattern->cardInfo_.width, info.width);
-    EXPECT_NE(host, nullptr);
+  pattern->formManagerBridge_ = formManagerBridge;
+  pattern->UpdateFormComponentSize(info);
+  EXPECT_EQ(pattern->cardInfo_.width, info.width);
+  EXPECT_NE(host, nullptr);
 
-    RefPtr<FrameNode> columnNode = FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<LinearLayoutPattern>(true));
-    EXPECT_NE(columnNode, nullptr);
-    pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE, columnNode);
-    pattern->UpdateFormComponentSize(info);
-    int32_t num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 0);
+  RefPtr<FrameNode> columnNode = FrameNode::CreateFrameNode(
+      V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<LinearLayoutPattern>(true));
+  EXPECT_NE(columnNode, nullptr);
+  pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE,
+                            columnNode);
+  pattern->UpdateFormComponentSize(info);
+  int32_t num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 0);
 
-    RefPtr<FrameNode> childNode = FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<LinearLayoutPattern>(true));
-    pattern->AddFormChildNode(FormChildNodeType::FORM_STATIC_IMAGE_NODE, childNode);
-    pattern->UpdateFormComponentSize(info);
-    num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 0);
+  RefPtr<FrameNode> childNode = FrameNode::CreateFrameNode(
+      V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<LinearLayoutPattern>(true));
+  pattern->AddFormChildNode(FormChildNodeType::FORM_STATIC_IMAGE_NODE,
+                            childNode);
+  pattern->UpdateFormComponentSize(info);
+  num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 0);
 
-    auto columnNode2 = pattern->CreateColumnNode(FormChildNodeType::FORM_SKELETON_NODE);
-    EXPECT_EQ(host->GetLastChild(), columnNode2);
-    pattern->UpdateFormComponentSize(info);
-    num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 1);
+  auto columnNode2 =
+      pattern->CreateColumnNode(FormChildNodeType::FORM_SKELETON_NODE);
+  EXPECT_EQ(host->GetLastChild(), columnNode2);
+  pattern->UpdateFormComponentSize(info);
+  num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 1);
 
-    host->RemoveChild(columnNode2);
-    info.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_1);
-    BorderRadiusProperty borderRadius;
-    Dimension diameter = std::min(info.width, info.height);
-    borderRadius.SetRadius(diameter / ARC_RADIUS_TO_DIAMETER);
-    pattern->UpdateFormComponentSize(info);
-    num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 0);
+  host->RemoveChild(columnNode2);
+  info.dimension = static_cast<int32_t>(
+      OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_1);
+  BorderRadiusProperty borderRadius;
+  Dimension diameter = std::min(info.width, info.height);
+  borderRadius.SetRadius(diameter / ARC_RADIUS_TO_DIAMETER);
+  pattern->UpdateFormComponentSize(info);
+  num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 0);
 
-    WeakPtr<PipelineContext> context = WeakPtr<PipelineContext>();
-    auto subContainer = AceType::MakeRefPtr<MockSubContainer>(context);
-    pattern->subContainer_ = subContainer;
-    pattern->UpdateFormComponentSize(info);
-    num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 0);
+  WeakPtr<PipelineContext> context = WeakPtr<PipelineContext>();
+  auto subContainer = AceType::MakeRefPtr<MockSubContainer>(context);
+  pattern->subContainer_ = subContainer;
+  pattern->UpdateFormComponentSize(info);
+  num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 0);
 }
 
 /**
@@ -1032,52 +1054,55 @@ HWTEST_F(FormPatternTest, FormPatternTest_025, TestSize.Level1)
  * @tc.desc: UpdateTimeLimitFontCfg
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_026, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    pattern->frameNode_ = formNode;
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_026, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  pattern->frameNode_ = formNode;
+  EXPECT_NE(pattern, nullptr);
 
-    auto host = pattern->GetHost();
-    RequestFormInfo info;
-    info.width.SetValue(100);
-    pattern->UpdateTimeLimitFontCfg();
-    int32_t num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 0);
+  auto host = pattern->GetHost();
+  RequestFormInfo info;
+  info.width.SetValue(100);
+  pattern->UpdateTimeLimitFontCfg();
+  int32_t num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 0);
 
-    RefPtr<FrameNode> columnNode = FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<LinearLayoutPattern>(true));
-    EXPECT_NE(columnNode, nullptr);
-    pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE, columnNode);
-    RefPtr<RenderContext> renderContext = columnNode->GetRenderContext();
-    columnNode->renderContext_ = nullptr;
-    pattern->UpdateTimeLimitFontCfg();
-    num = host->GetChildren().size();
-    EXPECT_EQ(num, 0);
-    columnNode->renderContext_ = renderContext;
+  RefPtr<FrameNode> columnNode = FrameNode::CreateFrameNode(
+      V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<LinearLayoutPattern>(true));
+  EXPECT_NE(columnNode, nullptr);
+  pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE,
+                            columnNode);
+  RefPtr<RenderContext> renderContext = columnNode->GetRenderContext();
+  columnNode->renderContext_ = nullptr;
+  pattern->UpdateTimeLimitFontCfg();
+  num = host->GetChildren().size();
+  EXPECT_EQ(num, 0);
+  columnNode->renderContext_ = renderContext;
 
-    pattern->UpdateTimeLimitFontCfg();
-    num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 0);
+  pattern->UpdateTimeLimitFontCfg();
+  num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 0);
 
-    RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(V2::TEXT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
-    pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE, textNode);
-    auto textLayoutProperty = textNode->GetLayoutProperty<TextLayoutProperty>();
-    textNode->layoutProperty_ = nullptr;
-    pattern->UpdateTimeLimitFontCfg();
-    num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 0);
+  RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(
+      V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<TextPattern>());
+  pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE,
+                            textNode);
+  auto textLayoutProperty = textNode->GetLayoutProperty<TextLayoutProperty>();
+  textNode->layoutProperty_ = nullptr;
+  pattern->UpdateTimeLimitFontCfg();
+  num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 0);
 
-    textNode->layoutProperty_ = textLayoutProperty;
-    pattern->UpdateTimeLimitFontCfg();
-    num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 0);
+  textNode->layoutProperty_ = textLayoutProperty;
+  pattern->UpdateTimeLimitFontCfg();
+  num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 0);
 
-    pattern->UpdateTimeLimitFontCfg();
-    num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 0);
+  pattern->UpdateTimeLimitFontCfg();
+  num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 0);
 }
 
 /**
@@ -1085,61 +1110,64 @@ HWTEST_F(FormPatternTest, FormPatternTest_026, TestSize.Level1)
  * @tc.desc: LoadDisableFormStyle
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_027, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    pattern->frameNode_ = formNode;
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_027, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  pattern->frameNode_ = formNode;
+  EXPECT_NE(pattern, nullptr);
 
-    RequestFormInfo info;
-    auto host = pattern->GetHost();
-    info.shape = FORM_SHAPE_CIRCLE;
-    RefPtr<FormManagerDelegate> formManagerBridge = pattern->formManagerBridge_;
-    EXPECT_NE(formManagerBridge, nullptr);
-    pattern->formManagerBridge_ = nullptr;
-    pattern->LoadDisableFormStyle(info, false);
-    int32_t num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 0);
+  RequestFormInfo info;
+  auto host = pattern->GetHost();
+  info.shape = FORM_SHAPE_CIRCLE;
+  RefPtr<FormManagerDelegate> formManagerBridge = pattern->formManagerBridge_;
+  EXPECT_NE(formManagerBridge, nullptr);
+  pattern->formManagerBridge_ = nullptr;
+  pattern->LoadDisableFormStyle(info, false);
+  int32_t num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 0);
 
-    pattern->formManagerBridge_ = formManagerBridge;
-    pattern->LoadDisableFormStyle(info, false);
-    num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 0);
+  pattern->formManagerBridge_ = formManagerBridge;
+  pattern->LoadDisableFormStyle(info, false);
+  num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 0);
 
-    info.shape = -1;
-    RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(V2::TEXT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
-    RefPtr<FrameNode> columnNode = FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<LinearLayoutPattern>(true));
-    EXPECT_NE(columnNode, nullptr);
-    pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE, columnNode);
-    pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE, textNode);
-    pattern->LoadDisableFormStyle(info, false);
-    num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 0);
+  info.shape = -1;
+  RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(
+      V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<TextPattern>());
+  RefPtr<FrameNode> columnNode = FrameNode::CreateFrameNode(
+      V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<LinearLayoutPattern>(true));
+  EXPECT_NE(columnNode, nullptr);
+  pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE,
+                            columnNode);
+  pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE,
+                            textNode);
+  pattern->LoadDisableFormStyle(info, false);
+  num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 0);
 
-    int32_t dimension = pattern->cardInfo_.dimension;
-    pattern->cardInfo_.dimension = 0;
-    pattern->LoadDisableFormStyle(info, true);
-    num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 0);
+  int32_t dimension = pattern->cardInfo_.dimension;
+  pattern->cardInfo_.dimension = 0;
+  pattern->LoadDisableFormStyle(info, true);
+  num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 0);
 
-    pattern->cardInfo_.dimension = dimension + 1;
-    pattern->LoadDisableFormStyle(info, true);
-    num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 0);
+  pattern->cardInfo_.dimension = dimension + 1;
+  pattern->LoadDisableFormStyle(info, true);
+  num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 0);
 
-    pattern->frameNode_ = nullptr;
-    pattern->LoadDisableFormStyle(info, true);
-    num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 0);
-    pattern->frameNode_ = formNode;
-    pattern->OnAttachToFrameNode();
+  pattern->frameNode_ = nullptr;
+  pattern->LoadDisableFormStyle(info, true);
+  num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 0);
+  pattern->frameNode_ = formNode;
+  pattern->OnAttachToFrameNode();
 
-    pattern->LoadDisableFormStyle(info, true);
-    num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 0);
+  pattern->LoadDisableFormStyle(info, true);
+  num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 0);
 }
 
 /**
@@ -1147,66 +1175,67 @@ HWTEST_F(FormPatternTest, FormPatternTest_027, TestSize.Level1)
  * @tc.desc: RemoveDisableFormStyle
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_028, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    pattern->frameNode_ = formNode;
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_028, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  pattern->frameNode_ = formNode;
+  EXPECT_NE(pattern, nullptr);
 
-    RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(V2::TEXT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
-    pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE, textNode);
-    RequestFormInfo info;
-    auto host = pattern->GetHost();
-    pattern->RemoveDisableFormStyle(info);
-    int32_t num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 0);
+  RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(
+      V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<TextPattern>());
+  pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE,
+                            textNode);
+  RequestFormInfo info;
+  auto host = pattern->GetHost();
+  pattern->RemoveDisableFormStyle(info);
+  int32_t num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 0);
 
-    info.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_1);
-    RefPtr<FormManagerDelegate> formManagerBridge = pattern->formManagerBridge_;
-    EXPECT_NE(formManagerBridge, nullptr);
-    pattern->formManagerBridge_ = nullptr;
-    pattern->RemoveDisableFormStyle(info);
-    num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 0);
+  info.dimension = static_cast<int32_t>(
+      OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_1);
+  RefPtr<FormManagerDelegate> formManagerBridge = pattern->formManagerBridge_;
+  EXPECT_NE(formManagerBridge, nullptr);
+  pattern->formManagerBridge_ = nullptr;
+  pattern->RemoveDisableFormStyle(info);
+  num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 0);
 
-    pattern->formManagerBridge_ = formManagerBridge;
-    pattern->RemoveDisableFormStyle(info);
-    num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 0);
+  pattern->formManagerBridge_ = formManagerBridge;
+  pattern->RemoveDisableFormStyle(info);
+  num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 0);
 }
-
 
 /**
  * @tc.name: FormPatternTest_029
  * @tc.desc: LoadFormSkeleton
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_029, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    pattern->frameNode_ = formNode;
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_029, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  pattern->frameNode_ = formNode;
+  EXPECT_NE(pattern, nullptr);
 
-    auto columnNode = pattern->CreateColumnNode(FormChildNodeType::FORM_SKELETON_NODE);
-    auto host = pattern->GetHost();
-    EXPECT_EQ(host->GetLastChild(), columnNode);
-    pattern->LoadFormSkeleton(false);
-    int32_t num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 1);
+  auto columnNode =
+      pattern->CreateColumnNode(FormChildNodeType::FORM_SKELETON_NODE);
+  auto host = pattern->GetHost();
+  EXPECT_EQ(host->GetLastChild(), columnNode);
+  pattern->LoadFormSkeleton(false);
+  int32_t num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 1);
 
-    int32_t dimension = pattern->cardInfo_.dimension;
-    pattern->cardInfo_.dimension = 0;
-    pattern->LoadFormSkeleton(true);
-    num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 1);
-    pattern->cardInfo_.dimension = dimension + 1;
+  int32_t dimension = pattern->cardInfo_.dimension;
+  pattern->cardInfo_.dimension = 0;
+  pattern->LoadFormSkeleton(true);
+  num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 1);
+  pattern->cardInfo_.dimension = dimension + 1;
 
-    pattern->LoadFormSkeleton(true);
-    num = host->GetTotalChildCount();
-    EXPECT_EQ(num, 1);
+  pattern->LoadFormSkeleton(true);
+  num = host->GetTotalChildCount();
+  EXPECT_EQ(num, 1);
 }
 
 /**
@@ -1214,39 +1243,39 @@ HWTEST_F(FormPatternTest, FormPatternTest_029, TestSize.Level1)
  * @tc.desc: ShouldLoadFormSkeleton
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_030, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    pattern->frameNode_ = formNode;
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_030, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  pattern->frameNode_ = formNode;
+  EXPECT_NE(pattern, nullptr);
 
-    bool isTransparencyEnabled = false;
-    RequestFormInfo info;
-    pattern->isUnTrust_ = true;
-    bool ret = pattern->ShouldLoadFormSkeleton(isTransparencyEnabled, info);
-    EXPECT_EQ(ret, true);
+  bool isTransparencyEnabled = false;
+  RequestFormInfo info;
+  pattern->isUnTrust_ = true;
+  bool ret = pattern->ShouldLoadFormSkeleton(isTransparencyEnabled, info);
+  EXPECT_EQ(ret, true);
 
-    pattern->isUnTrust_ = false;
-    ret = pattern->ShouldLoadFormSkeleton(isTransparencyEnabled, info);
-    EXPECT_EQ(ret, false);
+  pattern->isUnTrust_ = false;
+  ret = pattern->ShouldLoadFormSkeleton(isTransparencyEnabled, info);
+  EXPECT_EQ(ret, false);
 
-    ret = pattern->ShouldLoadFormSkeleton(isTransparencyEnabled, info);
-    EXPECT_EQ(ret, false);
+  ret = pattern->ShouldLoadFormSkeleton(isTransparencyEnabled, info);
+  EXPECT_EQ(ret, false);
 
-    std::string bundleName = "bundleName";
-    std::string abilityName = "abilityName";
-    auto wantWrap = info.wantWrap;
-    info.wantWrap = nullptr;
-    isTransparencyEnabled = true;
-    ret = pattern->ShouldLoadFormSkeleton(isTransparencyEnabled, info);
-    EXPECT_EQ(ret, false);
-    info.wantWrap = wantWrap;
+  std::string bundleName = "bundleName";
+  std::string abilityName = "abilityName";
+  auto wantWrap = info.wantWrap;
+  info.wantWrap = nullptr;
+  isTransparencyEnabled = true;
+  ret = pattern->ShouldLoadFormSkeleton(isTransparencyEnabled, info);
+  EXPECT_EQ(ret, false);
+  info.wantWrap = wantWrap;
 
-    isTransparencyEnabled = false;
-    info.renderingMode = static_cast<int32_t>(OHOS::AppExecFwk::Constants::RenderingMode::FULL_COLOR);
-    ret = pattern->ShouldLoadFormSkeleton(isTransparencyEnabled, info);
-    EXPECT_EQ(ret, false);
+  isTransparencyEnabled = false;
+  info.renderingMode = static_cast<int32_t>(
+      OHOS::AppExecFwk::Constants::RenderingMode::FULL_COLOR);
+  ret = pattern->ShouldLoadFormSkeleton(isTransparencyEnabled, info);
+  EXPECT_EQ(ret, false);
 }
 
 /**
@@ -1254,42 +1283,53 @@ HWTEST_F(FormPatternTest, FormPatternTest_030, TestSize.Level1)
  * @tc.desc: GetFormDimensionHeight
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_031, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    pattern->frameNode_ = formNode;
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_031, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  pattern->frameNode_ = formNode;
+  EXPECT_NE(pattern, nullptr);
 
-    int32_t dimensionHeight = pattern->GetFormDimensionHeight(0);
-    EXPECT_EQ(dimensionHeight, 0);
+  int32_t dimensionHeight = pattern->GetFormDimensionHeight(0);
+  EXPECT_EQ(dimensionHeight, 0);
 
-        dimensionHeight = pattern->GetFormDimensionHeight(0xFFFFFFFF);
-    EXPECT_EQ(dimensionHeight, 0);
+  dimensionHeight = pattern->GetFormDimensionHeight(0xFFFFFFFF);
+  EXPECT_EQ(dimensionHeight, 0);
 
-    pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_1);
-    dimensionHeight = pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
-    EXPECT_EQ(dimensionHeight, 1);
+  pattern->cardInfo_.dimension = static_cast<int32_t>(
+      OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_1);
+  dimensionHeight =
+      pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
+  EXPECT_EQ(dimensionHeight, 1);
 
-    pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_2);
-    dimensionHeight = pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
-    EXPECT_EQ(dimensionHeight, 1);
+  pattern->cardInfo_.dimension = static_cast<int32_t>(
+      OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_2);
+  dimensionHeight =
+      pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
+  EXPECT_EQ(dimensionHeight, 1);
 
-    pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_2_2);
-    dimensionHeight = pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
-    EXPECT_EQ(dimensionHeight, 2);
+  pattern->cardInfo_.dimension = static_cast<int32_t>(
+      OHOS::AppExecFwk::Constants::Dimension::DIMENSION_2_2);
+  dimensionHeight =
+      pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
+  EXPECT_EQ(dimensionHeight, 2);
 
-    pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_2_4);
-    dimensionHeight = pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
-    EXPECT_EQ(dimensionHeight, 2);
+  pattern->cardInfo_.dimension = static_cast<int32_t>(
+      OHOS::AppExecFwk::Constants::Dimension::DIMENSION_2_4);
+  dimensionHeight =
+      pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
+  EXPECT_EQ(dimensionHeight, 2);
 
-    pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_4_4);
-    dimensionHeight = pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
-    EXPECT_EQ(dimensionHeight, 4);
+  pattern->cardInfo_.dimension = static_cast<int32_t>(
+      OHOS::AppExecFwk::Constants::Dimension::DIMENSION_4_4);
+  dimensionHeight =
+      pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
+  EXPECT_EQ(dimensionHeight, 4);
 
-    pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_6_4);
-    dimensionHeight = pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
-    EXPECT_EQ(dimensionHeight, 6);
+  pattern->cardInfo_.dimension = static_cast<int32_t>(
+      OHOS::AppExecFwk::Constants::Dimension::DIMENSION_6_4);
+  dimensionHeight =
+      pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
+  EXPECT_EQ(dimensionHeight, 6);
 }
 
 /**
@@ -1297,22 +1337,21 @@ HWTEST_F(FormPatternTest, FormPatternTest_031, TestSize.Level1)
  * @tc.desc: CreateTimeLimitNode
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_032, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    pattern->frameNode_ = formNode;
-    EXPECT_NE(pattern, nullptr);
+HWTEST_F(FormPatternTest, FormPatternTest_032, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  pattern->frameNode_ = formNode;
+  EXPECT_NE(pattern, nullptr);
 
-    int32_t num = formNode->GetTotalChildCount();
-    pattern->frameNode_ = nullptr;
-    RefPtr<FrameNode> node = pattern->CreateTimeLimitNode();
-    EXPECT_EQ(node, nullptr);
-    pattern->frameNode_ = formNode;
+  int32_t num = formNode->GetTotalChildCount();
+  pattern->frameNode_ = nullptr;
+  RefPtr<FrameNode> node = pattern->CreateTimeLimitNode();
+  EXPECT_EQ(node, nullptr);
+  pattern->frameNode_ = formNode;
 
-    node = pattern->CreateTimeLimitNode();
-    EXPECT_EQ(node, nullptr);
-    EXPECT_EQ(num, 0);
+  node = pattern->CreateTimeLimitNode();
+  EXPECT_EQ(node, nullptr);
+  EXPECT_EQ(num, 0);
 }
 
 /**
@@ -1320,15 +1359,15 @@ HWTEST_F(FormPatternTest, FormPatternTest_032, TestSize.Level1)
  * @tc.desc: SetNonTransparentAfterRecover
  * @tc.type: FUNC
  */
-HWTEST_F(FormPatternTest, FormPatternTest_052, TestSize.Level1)
-{
-    RefPtr<FormNode> formNode = CreateFromNode();
-    auto pattern = formNode->GetPattern<FormPattern>();
-    EXPECT_NE(pattern, nullptr);
-    pattern->frameNode_ = formNode;
-    RefPtr<RenderContext> externalRenderContext = pattern->GetExternalRenderContext();
-    externalRenderContext->SetOpacity(TRANSPARENT_VAL);
-    pattern->SetNonTransparentAfterRecover();
-    EXPECT_EQ(formNode->GetTotalChildCount(), 0);
+HWTEST_F(FormPatternTest, FormPatternTest_052, TestSize.Level1) {
+  RefPtr<FormNode> formNode = CreateFromNode();
+  auto pattern = formNode->GetPattern<FormPattern>();
+  EXPECT_NE(pattern, nullptr);
+  pattern->frameNode_ = formNode;
+  RefPtr<RenderContext> externalRenderContext =
+      pattern->GetExternalRenderContext();
+  externalRenderContext->SetOpacity(TRANSPARENT_VAL);
+  pattern->SetNonTransparentAfterRecover();
+  EXPECT_EQ(formNode->GetTotalChildCount(), 0);
 }
 } // namespace OHOS::Ace::NG

@@ -35,54 +35,55 @@ extern const char EVENT[];
 extern const char RESULT_FAIL[];
 
 class Resource : public virtual AceType {
-    DECLARE_ACE_TYPE(Resource, AceType);
+  DECLARE_ACE_TYPE(Resource, AceType);
 
 public:
-    using ErrorCallback = std::function<void(const std::string&, const std::string&)>;
-    using Method = std::string;
+  using ErrorCallback =
+      std::function<void(const std::string &, const std::string &)>;
+  using Method = std::string;
 
-    Resource(const std::string& type, const WeakPtr<PipelineBase>& context, ErrorCallback&& onError)
-        : type_(type), context_(context), onError_(std::move(onError))
-    {}
-    virtual ~Resource() = default;
+  Resource(const std::string &type, const WeakPtr<PipelineBase> &context,
+           ErrorCallback &&onError)
+      : type_(type), context_(context), onError_(std::move(onError)) {}
+  virtual ~Resource() = default;
 
-    virtual void Release(const std::function<void(bool)>& onRelease = nullptr);
+  virtual void Release(const std::function<void(bool)> &onRelease = nullptr);
 
-    void CallResRegisterMethod(
-        const Method& method, const std::string& param, const std::function<void(std::string&)>& callback = nullptr);
-    
-    void CallSyncResRegisterMethod(
-        const Method& method, const std::string& param, const std::function<void(std::string&)>& callback = nullptr);
+  void CallResRegisterMethod(
+      const Method &method, const std::string &param,
+      const std::function<void(std::string &)> &callback = nullptr);
 
-    static std::map<std::string, std::string> ParseMapFromString(const std::string& param);
+  void CallSyncResRegisterMethod(
+      const Method &method, const std::string &param,
+      const std::function<void(std::string &)> &callback = nullptr);
 
-    int64_t GetId() const
-    {
-        return id_;
-    }
+  static std::map<std::string, std::string>
+  ParseMapFromString(const std::string &param);
 
-    const std::string& GetHashCode() const
-    {
-        return hash_;
-    }
+  int64_t GetId() const { return id_; }
+
+  const std::string &GetHashCode() const { return hash_; }
 
 protected:
-    void GetFloatArrayParam(const std::string& param, const std::string& name, std::vector<float>& matrix) const;
-    double GetDoubleParam(const std::string& param, const std::string& name) const;
-    int32_t GetIntParam(const std::string& param, const std::string& name) const;
-    int64_t GetInt64Param(const std::string& param, const std::string& name) const;
-    std::string MakeResourceHash() const;
-    std::string MakeEventHash(const std::string& event) const;
-    std::string MakeMethodHash(const std::string& method) const;
-    bool IsResultSuccess(const std::string& result) const;
+  void GetFloatArrayParam(const std::string &param, const std::string &name,
+                          std::vector<float> &matrix) const;
+  double GetDoubleParam(const std::string &param,
+                        const std::string &name) const;
+  int32_t GetIntParam(const std::string &param, const std::string &name) const;
+  int64_t GetInt64Param(const std::string &param,
+                        const std::string &name) const;
+  std::string MakeResourceHash() const;
+  std::string MakeEventHash(const std::string &event) const;
+  std::string MakeMethodHash(const std::string &method) const;
+  bool IsResultSuccess(const std::string &result) const;
 
-    void OnError(const std::string& errorCode, const std::string& errorMsg);
+  void OnError(const std::string &errorCode, const std::string &errorMsg);
 
-    int64_t id_ = INVALID_ID;
-    std::string hash_;
-    std::string type_;
-    WeakPtr<PipelineBase> context_;
-    ErrorCallback onError_;
+  int64_t id_ = INVALID_ID;
+  std::string hash_;
+  std::string type_;
+  WeakPtr<PipelineBase> context_;
+  ErrorCallback onError_;
 };
 
 } // namespace OHOS::Ace

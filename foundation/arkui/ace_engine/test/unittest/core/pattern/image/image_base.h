@@ -51,9 +51,9 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/layout/layout_wrapper_node.h"
 #include "core/components_ng/pattern/image/image_model_ng.h"
+#include "core/components_ng/pattern/image/image_modifier.h"
 #include "core/components_ng/pattern/image/image_paint_method.h"
 #include "core/components_ng/pattern/image/image_pattern.h"
-#include "core/components_ng/pattern/image/image_modifier.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/event/mouse_event.h"
 #include "core/image/image_source_info.h"
@@ -80,16 +80,18 @@ constexpr double IMAGE_SOURCESIZE_HEIGHT = 200.0;
 constexpr double ALT_SOURCESIZE_WIDTH = 100.0;
 constexpr double ALT_SOURCESIZE_HEIGHT = 200.0;
 constexpr Dimension IMAGE_SOURCEINFO_WIDTH = Dimension(IMAGE_SOURCESIZE_WIDTH);
-constexpr Dimension IMAGE_SOURCEINFO_HEIGHT = Dimension(IMAGE_SOURCESIZE_HEIGHT);
+constexpr Dimension IMAGE_SOURCEINFO_HEIGHT =
+    Dimension(IMAGE_SOURCESIZE_HEIGHT);
 constexpr Dimension ALT_SOURCEINFO_WIDTH = Dimension(ALT_SOURCESIZE_WIDTH);
 constexpr Dimension ALT_SOURCEINFO_HEIGHT = Dimension(ALT_SOURCESIZE_HEIGHT);
 constexpr ImageFit IMAGE_FIT_DEFAULT = ImageFit::COVER;
 constexpr ImageRepeat IMAGE_REPEAT_DEFAULT = ImageRepeat::REPEAT;
-constexpr ImageInterpolation IMAGE_INTERPOLATION_DEFAULT = ImageInterpolation::HIGH;
+constexpr ImageInterpolation IMAGE_INTERPOLATION_DEFAULT =
+    ImageInterpolation::HIGH;
 constexpr ImageRenderMode IMAGE_RENDERMODE_DEFAULT = ImageRenderMode::ORIGINAL;
 constexpr bool MATCHTEXTDIRECTION_DEFAULT = true;
 const Color SVG_FILL_COLOR_DEFAULT = Color::BLUE;
-const std::vector<float> COLOR_FILTER_DEFAULT = { 1.0, 2.0, 3.0 };
+const std::vector<float> COLOR_FILTER_DEFAULT = {1.0, 2.0, 3.0};
 const SizeF CONTENT_SIZE = SizeF(400.0f, 500.0f);
 const OffsetF CONTENT_OFFSET = OffsetF(50.0f, 60.0f);
 constexpr bool SYNCMODE_DEFAULT = false;
@@ -99,14 +101,17 @@ constexpr bool FIT_ORIGINAL_SIZE_DEFAULT = true;
 constexpr ImageRepeat IMAGE_NO_REPEAT = ImageRepeat::NO_REPEAT;
 constexpr ImageInterpolation IMAGE_NO_INTERPOLATION = ImageInterpolation::NONE;
 constexpr ImageRenderMode IMAGE_NO_RENDERMODE = ImageRenderMode::ORIGINAL;
-const std::string IMAGE_SRC_URL = "file://data/data/com.example.test/res/example.svg";
-const std::string ALT_SRC_URL = "file://data/data/com.example.test/res/exampleAlt.jpg";
+const std::string IMAGE_SRC_URL =
+    "file://data/data/com.example.test/res/example.svg";
+const std::string ALT_SRC_URL =
+    "file://data/data/com.example.test/res/exampleAlt.jpg";
 const std::string RESOURCE_URL = "resource:///ohos_test_image.svg";
 const std::string PNG_IMAGE = "/common/media/aaa.png";
 const std::string BUNDLE_NAME;
 const std::string MODULE_NAME;
 const std::string WEB_IMAGE =
-    "https://img2.baidu.com/it/u=3999091694,1705560228&fm=253&fmt=auto&app=120&f=JPEG?w=1280&h=800";
+    "https://img2.baidu.com/it/"
+    "u=3999091694,1705560228&fm=253&fmt=auto&app=120&f=JPEG?w=1280&h=800";
 constexpr int32_t DURATION_DEFAULT = 1000;
 constexpr int32_t ITERATION_DEFAULT = 1;
 constexpr int32_t STATE_START = 1;
@@ -118,32 +123,33 @@ const std::vector<float> COLOR_FILTER_NULL;
 
 class ImageBases : public testing::Test {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
-    static RefPtr<FrameNode> CreateImageNode(
-        const std::string& src, const std::string& alt, RefPtr<PixelMap> pixMap = nullptr);
-    static RefPtr<FrameNode> CreateImageNodeWithDefaultProp(
-        const std::string& src, const std::string& alt, RefPtr<PixelMap> pixMap = nullptr);
-    static RefPtr<FrameNode> CreateSyncImageNode();
-    static RefPtr<FrameNode> CreateSyncWebImageNode();
-    static RefPtr<PixelMap> CreatePixelMap(const std::string& src);
-    static RefPtr<FrameNode> CreatePixelMapAnimator(int32_t number = 1);
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+  static RefPtr<FrameNode> CreateImageNode(const std::string &src,
+                                           const std::string &alt,
+                                           RefPtr<PixelMap> pixMap = nullptr);
+  static RefPtr<FrameNode>
+  CreateImageNodeWithDefaultProp(const std::string &src, const std::string &alt,
+                                 RefPtr<PixelMap> pixMap = nullptr);
+  static RefPtr<FrameNode> CreateSyncImageNode();
+  static RefPtr<FrameNode> CreateSyncWebImageNode();
+  static RefPtr<PixelMap> CreatePixelMap(const std::string &src);
+  static RefPtr<FrameNode> CreatePixelMapAnimator(int32_t number = 1);
 };
 
 template <class LayoutPropertyCls = ImageLayoutProperty,
           class PatternCls = ImagePattern,
           class RenderPropertyCls = ImageRenderProperty>
-auto GetCompoment()
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    EXPECT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<LayoutPropertyCls>();
-    EXPECT_NE(layoutProperty, nullptr);
-    auto pattern = frameNode->GetPattern<PatternCls>();
-    EXPECT_NE(pattern, nullptr);
-    auto renderProperty = frameNode->GetPaintProperty<RenderPropertyCls>();
-    EXPECT_NE(renderProperty, nullptr);
-    return std::make_tuple(frameNode, layoutProperty, pattern, renderProperty);
+auto GetCompoment() {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  EXPECT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<LayoutPropertyCls>();
+  EXPECT_NE(layoutProperty, nullptr);
+  auto pattern = frameNode->GetPattern<PatternCls>();
+  EXPECT_NE(pattern, nullptr);
+  auto renderProperty = frameNode->GetPaintProperty<RenderPropertyCls>();
+  EXPECT_NE(renderProperty, nullptr);
+  return std::make_tuple(frameNode, layoutProperty, pattern, renderProperty);
 }
 
 std::vector<RefPtr<UINode>> PopUINodes();

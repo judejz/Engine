@@ -16,16 +16,15 @@
 #include "rosen_render_svg_ellipse.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderSvgEllipse::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderSvgEllipse::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderSvgEllipse>();
+    return AceType::MakeRefPtr<RosenRenderSvgEllipse>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

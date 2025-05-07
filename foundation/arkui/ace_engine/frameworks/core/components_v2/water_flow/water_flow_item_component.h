@@ -22,18 +22,19 @@ namespace OHOS::Ace::V2 {
 using OnSelectFunc = std::function<void(bool)>;
 
 class ACE_EXPORT WaterFlowItemComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(WaterFlowItemComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(WaterFlowItemComponent, SoleChildComponent);
 
 public:
-    WaterFlowItemComponent() = default;
-    explicit WaterFlowItemComponent(const RefPtr<Component>& child) : SoleChildComponent(child) {}
-    ~WaterFlowItemComponent() override = default;
+  WaterFlowItemComponent() = default;
+  explicit WaterFlowItemComponent(const RefPtr<Component> &child)
+      : SoleChildComponent(child) {}
+  ~WaterFlowItemComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(WaterFlowItemComponent);
+  ACE_DISALLOW_COPY_AND_MOVE(WaterFlowItemComponent);
 };
 } // namespace OHOS::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_WATER_FLOW_WATER_FLOW_ITEM_COMPONENT_H

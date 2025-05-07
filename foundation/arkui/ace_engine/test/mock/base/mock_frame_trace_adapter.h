@@ -22,14 +22,14 @@
 namespace OHOS::Ace {
 class MockFrameTraceAdapter : public FrameTraceAdapter {
 public:
-    MockFrameTraceAdapter() = default;
-    ~MockFrameTraceAdapter() override = default;
+  MockFrameTraceAdapter() = default;
+  ~MockFrameTraceAdapter() override = default;
 
-    MOCK_METHOD1(QuickExecute, void(std::function<void()>&& func));
-    MOCK_METHOD1(SlowExecute, void(std::function<void()>&& func));
-    MOCK_METHOD1(EnableFrameTrace, bool(const std::string& traceTag));
-    MOCK_METHOD0(IsEnabled, bool());
-    MOCK_METHOD0(SetFrameTraceLimit, void());
+  MOCK_METHOD1(QuickExecute, void(std::function<void()> &&func));
+  MOCK_METHOD1(SlowExecute, void(std::function<void()> &&func));
+  MOCK_METHOD1(EnableFrameTrace, bool(const std::string &traceTag));
+  MOCK_METHOD0(IsEnabled, bool());
+  MOCK_METHOD0(SetFrameTraceLimit, void());
 };
-}
+} // namespace OHOS::Ace
 #endif

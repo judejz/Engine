@@ -21,99 +21,90 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 
 namespace OHOS::Ace::Framework {
-RefPtr<TextTimerController> TextTimerModelImpl::Create()
-{
-    auto timerComponent = AceType::MakeRefPtr<TextTimerComponent>();
-    CHECK_NULL_RETURN(timerComponent, nullptr);
-    ViewStackProcessor::GetInstance()->Push(timerComponent);
-    return timerComponent->GetTextTimerController();
+RefPtr<TextTimerController> TextTimerModelImpl::Create() {
+  auto timerComponent = AceType::MakeRefPtr<TextTimerComponent>();
+  CHECK_NULL_RETURN(timerComponent, nullptr);
+  ViewStackProcessor::GetInstance()->Push(timerComponent);
+  return timerComponent->GetTextTimerController();
 }
 
-void TextTimerModelImpl::SetIsCountDown(bool isCountDown)
-{
-    auto component = GetComponent();
-    CHECK_NULL_VOID(component);
-    component->SetIsCountDown(isCountDown);
+void TextTimerModelImpl::SetIsCountDown(bool isCountDown) {
+  auto component = GetComponent();
+  CHECK_NULL_VOID(component);
+  component->SetIsCountDown(isCountDown);
 }
 
-void TextTimerModelImpl::SetInputCount(double count)
-{
-    auto component = GetComponent();
-    CHECK_NULL_VOID(component);
-    component->SetInputCount(count);
+void TextTimerModelImpl::SetInputCount(double count) {
+  auto component = GetComponent();
+  CHECK_NULL_VOID(component);
+  component->SetInputCount(count);
 }
 
-void TextTimerModelImpl::SetFormat(const std::string& format)
-{
-    auto component = GetComponent();
-    CHECK_NULL_VOID(component);
-    component->SetFormat(format);
+void TextTimerModelImpl::SetFormat(const std::string &format) {
+  auto component = GetComponent();
+  CHECK_NULL_VOID(component);
+  component->SetFormat(format);
 }
 
-void TextTimerModelImpl::SetOnTimer(std::function<void(int64_t, int64_t)> && onChange)
-{
-    auto component = GetComponent();
-    CHECK_NULL_VOID(component);
-    component->SetOnTimer(std::move(onChange));
+void TextTimerModelImpl::SetOnTimer(
+    std::function<void(int64_t, int64_t)> &&onChange) {
+  auto component = GetComponent();
+  CHECK_NULL_VOID(component);
+  component->SetOnTimer(std::move(onChange));
 }
 
-void TextTimerModelImpl::SetFontSize(const Dimension& value)
-{
-    auto component = GetComponent();
-    CHECK_NULL_VOID(component);
+void TextTimerModelImpl::SetFontSize(const Dimension &value) {
+  auto component = GetComponent();
+  CHECK_NULL_VOID(component);
 
-    auto textStyle = component->GetTextStyle();
-    textStyle.SetFontSize(value);
-    component->SetTextStyle(textStyle);
+  auto textStyle = component->GetTextStyle();
+  textStyle.SetFontSize(value);
+  component->SetTextStyle(textStyle);
 }
 
-void TextTimerModelImpl::SetTextColor(const Color& value)
-{
-    auto component = GetComponent();
-    CHECK_NULL_VOID(component);
+void TextTimerModelImpl::SetTextColor(const Color &value) {
+  auto component = GetComponent();
+  CHECK_NULL_VOID(component);
 
-    auto textStyle = component->GetTextStyle();
-    textStyle.SetTextColor(value);
-    component->SetTextStyle(textStyle);
+  auto textStyle = component->GetTextStyle();
+  textStyle.SetTextColor(value);
+  component->SetTextStyle(textStyle);
 }
 
-void TextTimerModelImpl::SetItalicFontStyle(Ace::FontStyle value)
-{
-    auto component = GetComponent();
-    CHECK_NULL_VOID(component);
+void TextTimerModelImpl::SetItalicFontStyle(Ace::FontStyle value) {
+  auto component = GetComponent();
+  CHECK_NULL_VOID(component);
 
-    auto textStyle = component->GetTextStyle();
-    textStyle.SetFontStyle(value);
-    component->SetTextStyle(textStyle);
+  auto textStyle = component->GetTextStyle();
+  textStyle.SetFontStyle(value);
+  component->SetTextStyle(textStyle);
 }
 
-void TextTimerModelImpl::SetFontWeight(FontWeight value)
-{
-    auto component = GetComponent();
-    CHECK_NULL_VOID(component);
+void TextTimerModelImpl::SetFontWeight(FontWeight value) {
+  auto component = GetComponent();
+  CHECK_NULL_VOID(component);
 
-    auto textStyle = component->GetTextStyle();
-    textStyle.SetFontWeight(value);
-    component->SetTextStyle(textStyle);
+  auto textStyle = component->GetTextStyle();
+  textStyle.SetFontWeight(value);
+  component->SetTextStyle(textStyle);
 }
 
-void TextTimerModelImpl::SetFontFamily(const std::vector<std::string>& value)
-{
-    auto component = GetComponent();
-    CHECK_NULL_VOID(component);
+void TextTimerModelImpl::SetFontFamily(const std::vector<std::string> &value) {
+  auto component = GetComponent();
+  CHECK_NULL_VOID(component);
 
-    auto textStyle = component->GetTextStyle();
-    textStyle.SetFontFamilies(value);
-    component->SetTextStyle(textStyle);
+  auto textStyle = component->GetTextStyle();
+  textStyle.SetFontFamilies(value);
+  component->SetTextStyle(textStyle);
 }
 
-RefPtr<TextTimerComponent> TextTimerModelImpl::GetComponent()
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    if (!stack) {
-        return nullptr;
-    }
-    auto component = AceType::DynamicCast<TextTimerComponent>(stack->GetMainComponent());
-    return component;
+RefPtr<TextTimerComponent> TextTimerModelImpl::GetComponent() {
+  auto *stack = ViewStackProcessor::GetInstance();
+  if (!stack) {
+    return nullptr;
+  }
+  auto component =
+      AceType::DynamicCast<TextTimerComponent>(stack->GetMainComponent());
+  return component;
 }
 } // namespace OHOS::Ace::Framework

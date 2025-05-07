@@ -24,17 +24,19 @@ namespace OHOS::Ace::Framework {
 
 class JSSymbol : public JSViewAbstract, public JSInteractableView {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& args);
-    static void SetFontWeight(const std::string& info);
-    static void SetFontSize(const JSCallbackInfo& info);
-    static void SetSymbolRenderingStrategy(const JSCallbackInfo& info);
-    static void SetFontColor(const JSCallbackInfo& info);
-    static void SetSymbolEffect(const JSCallbackInfo& info);
-    static void JsClip(const JSCallbackInfo& info);
-    static void SetSymbolEffectOptions(const JSCallbackInfo& info);
-    static void parseSymbolEffect(const JSRef<JSObject> symbolEffectObj, NG::SymbolEffectOptions& symbolEffectOptions);
-    static void parseSymbolSwitch(const JSRef<JSVal> jsVal, NG::SymbolEffectOptions& symbolEffectOptions);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &args);
+  static void SetFontWeight(const std::string &info);
+  static void SetFontSize(const JSCallbackInfo &info);
+  static void SetSymbolRenderingStrategy(const JSCallbackInfo &info);
+  static void SetFontColor(const JSCallbackInfo &info);
+  static void SetSymbolEffect(const JSCallbackInfo &info);
+  static void JsClip(const JSCallbackInfo &info);
+  static void SetSymbolEffectOptions(const JSCallbackInfo &info);
+  static void parseSymbolEffect(const JSRef<JSObject> symbolEffectObj,
+                                NG::SymbolEffectOptions &symbolEffectOptions);
+  static void parseSymbolSwitch(const JSRef<JSVal> jsVal,
+                                NG::SymbolEffectOptions &symbolEffectOptions);
 };
 
 } // namespace OHOS::Ace::Framework

@@ -29,30 +29,30 @@ constexpr size_t IMAGE_CACHE_SIZE = 100;
 constexpr size_t BOX_CACHE_SIZE = 200;
 
 class FlutterTextFactory final : public virtual RenderNodeFactory {
-    DECLARE_ACE_TYPE(FlutterTextFactory, RenderNodeFactory);
+  DECLARE_ACE_TYPE(FlutterTextFactory, RenderNodeFactory);
 
 public:
-    FlutterTextFactory(): RenderNodeFactory(TEXT_CACHE_SIZE) {}
+  FlutterTextFactory() : RenderNodeFactory(TEXT_CACHE_SIZE) {}
 
-    ACE_DISALLOW_COPY_AND_MOVE(FlutterTextFactory);
+  ACE_DISALLOW_COPY_AND_MOVE(FlutterTextFactory);
 };
 
 class FlutterImageFactory final : public virtual RenderNodeFactory {
-    DECLARE_ACE_TYPE(FlutterImageFactory, RenderNodeFactory);
+  DECLARE_ACE_TYPE(FlutterImageFactory, RenderNodeFactory);
 
 public:
-    FlutterImageFactory(): RenderNodeFactory(IMAGE_CACHE_SIZE) {}
+  FlutterImageFactory() : RenderNodeFactory(IMAGE_CACHE_SIZE) {}
 
-    ACE_DISALLOW_COPY_AND_MOVE(FlutterImageFactory);
+  ACE_DISALLOW_COPY_AND_MOVE(FlutterImageFactory);
 };
 
 class FlutterBoxFactory final : public virtual RenderNodeFactory {
-    DECLARE_ACE_TYPE(FlutterBoxFactory, RenderNodeFactory);
+  DECLARE_ACE_TYPE(FlutterBoxFactory, RenderNodeFactory);
 
 public:
-    FlutterBoxFactory(): RenderNodeFactory(BOX_CACHE_SIZE) {}
+  FlutterBoxFactory() : RenderNodeFactory(BOX_CACHE_SIZE) {}
 
-    ACE_DISALLOW_COPY_AND_MOVE(FlutterBoxFactory);
+  ACE_DISALLOW_COPY_AND_MOVE(FlutterBoxFactory);
 };
 
 } // namespace OHOS::Ace

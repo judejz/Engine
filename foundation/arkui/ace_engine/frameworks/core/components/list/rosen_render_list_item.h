@@ -24,30 +24,34 @@ namespace OHOS::Ace {
 const uint8_t DEFAULT_OPACITY1 = 255;
 
 class RosenRenderListItem : public RenderListItem {
-    DECLARE_ACE_TYPE(RosenRenderListItem, RenderListItem);
+  DECLARE_ACE_TYPE(RosenRenderListItem, RenderListItem);
 
 public:
-    RosenRenderListItem() = default;
-    ~RosenRenderListItem() override = default;
+  RosenRenderListItem() = default;
+  ~RosenRenderListItem() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void OnPaintFinish() override;
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void OnPaintFinish() override;
 
 private:
-    void PaintWithFocusEffect(RenderContext& context, const Offset& offset);
-    void PaintStickyEffect(RenderContext& context, const Offset& offset);
-    void PaintStickyEffectNoTransparent(RenderContext& context, const Offset& offset);
-    void PaintCurrentSticky(const RefPtr<Decoration>& background, const Offset& offset);
-    void PaintNextSticky(const RefPtr<Decoration>& background, const Offset& offset);
-    void PaintFadeOutEffect(const RefPtr<RenderNode>& node, const Offset& offset);
-    void UpdateTransformLayer();
-    void PaintItemDivider(RenderContext& context);
-    void PaintActiveBackground(RenderContext& context, const Offset& offset);
-    void PaintUniversalBackground(RenderContext& context, const Offset& offset, uint32_t colorVal);
+  void PaintWithFocusEffect(RenderContext &context, const Offset &offset);
+  void PaintStickyEffect(RenderContext &context, const Offset &offset);
+  void PaintStickyEffectNoTransparent(RenderContext &context,
+                                      const Offset &offset);
+  void PaintCurrentSticky(const RefPtr<Decoration> &background,
+                          const Offset &offset);
+  void PaintNextSticky(const RefPtr<Decoration> &background,
+                       const Offset &offset);
+  void PaintFadeOutEffect(const RefPtr<RenderNode> &node, const Offset &offset);
+  void UpdateTransformLayer();
+  void PaintItemDivider(RenderContext &context);
+  void PaintActiveBackground(RenderContext &context, const Offset &offset);
+  void PaintUniversalBackground(RenderContext &context, const Offset &offset,
+                                uint32_t colorVal);
 
-    double scale_ = 1.0;
-    uint8_t opacity_ = DEFAULT_OPACITY1;
-    double decorationAlpha_ = 0.0;
+  double scale_ = 1.0;
+  uint8_t opacity_ = DEFAULT_OPACITY1;
+  double decorationAlpha_ = 0.0;
 };
 
 } // namespace OHOS::Ace

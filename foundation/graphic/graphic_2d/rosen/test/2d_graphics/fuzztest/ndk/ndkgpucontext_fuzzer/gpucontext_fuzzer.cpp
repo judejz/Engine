@@ -19,35 +19,34 @@
 #include <cstdint>
 #include <securec.h>
 
-#include "get_object.h"
 #include "EGL/egl.h"
 #include "EGL/eglext.h"
 #include "GLES3/gl32.h"
+#include "get_object.h"
 
 #include "drawing_gpu_context.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-void GpuContextFuzzTest000(const uint8_t* data, size_t size)
-{
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void GpuContextFuzzTest000(const uint8_t *data, size_t size) {
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // Due to conflicts between libfuzzer and dlclose, effective use cases cannot be provided.
-    OH_Drawing_GpuContextDestroy(nullptr);
+  // Due to conflicts between libfuzzer and dlclose, effective use cases cannot
+  // be provided.
+  OH_Drawing_GpuContextDestroy(nullptr);
 
-    return;
+  return;
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::GpuContextFuzzTest000(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::GpuContextFuzzTest000(data, size);
+  return 0;
 }

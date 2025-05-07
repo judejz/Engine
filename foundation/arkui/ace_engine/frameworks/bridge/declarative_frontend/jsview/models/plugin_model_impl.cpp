@@ -20,60 +20,63 @@
 #include "core/event/ace_event_handler.h"
 
 namespace OHOS::Ace::Framework {
-void PluginModelImpl::Create(const RequestPluginInfo& pluginInfo)
-{
-    RefPtr<PluginComponent> plugin = AceType::MakeRefPtr<OHOS::Ace::PluginComponent>();
-    plugin->SetPluginRequestInfo(pluginInfo);
-    ViewStackProcessor::GetInstance()->Push(plugin, false);
+void PluginModelImpl::Create(const RequestPluginInfo &pluginInfo) {
+  RefPtr<PluginComponent> plugin =
+      AceType::MakeRefPtr<OHOS::Ace::PluginComponent>();
+  plugin->SetPluginRequestInfo(pluginInfo);
+  ViewStackProcessor::GetInstance()->Push(plugin, false);
 };
 
-void PluginModelImpl::SetOnComplete(std::function<void(const std::string&)>&& onCompleteId)
-{
-    auto onComplete = EventMarker(std::move(onCompleteId));
-    auto plugin = AceType::DynamicCast<PluginComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (plugin) {
-        plugin->SetOnCompleteEventId(onComplete);
-    }
+void PluginModelImpl::SetOnComplete(
+    std::function<void(const std::string &)> &&onCompleteId) {
+  auto onComplete = EventMarker(std::move(onCompleteId));
+  auto plugin = AceType::DynamicCast<PluginComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (plugin) {
+    plugin->SetOnCompleteEventId(onComplete);
+  }
 };
 
-void PluginModelImpl::SetOnError(std::function<void(const std::string&)>&& onErrorId)
-{
-    auto onError = EventMarker(std::move(onErrorId));
-    auto plugin = AceType::DynamicCast<PluginComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (plugin) {
-        plugin->SetOnErrorEventId(onError);
-    }
+void PluginModelImpl::SetOnError(
+    std::function<void(const std::string &)> &&onErrorId) {
+  auto onError = EventMarker(std::move(onErrorId));
+  auto plugin = AceType::DynamicCast<PluginComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (plugin) {
+    plugin->SetOnErrorEventId(onError);
+  }
 };
 
-void PluginModelImpl::SetPluginSize(const Dimension& width, const Dimension& height)
-{
-    auto plugin = AceType::DynamicCast<PluginComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (plugin) {
-        plugin->SetPluginSize(width, height);
-    }
+void PluginModelImpl::SetPluginSize(const Dimension &width,
+                                    const Dimension &height) {
+  auto plugin = AceType::DynamicCast<PluginComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (plugin) {
+    plugin->SetPluginSize(width, height);
+  }
 };
 
-void PluginModelImpl::SetWidth(const Dimension& width)
-{
-    auto plugin = AceType::DynamicCast<PluginComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (plugin) {
-        plugin->SetWidth(width);
-    }
+void PluginModelImpl::SetWidth(const Dimension &width) {
+  auto plugin = AceType::DynamicCast<PluginComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (plugin) {
+    plugin->SetWidth(width);
+  }
 };
 
-void PluginModelImpl::SetHeight(const Dimension& height)
-{
-    auto plugin = AceType::DynamicCast<PluginComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (plugin) {
-        plugin->SetHeight(height);
-    }
+void PluginModelImpl::SetHeight(const Dimension &height) {
+  auto plugin = AceType::DynamicCast<PluginComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (plugin) {
+    plugin->SetHeight(height);
+  }
 };
 
-void PluginModelImpl::SetData(const std::string& data)
-{
-    auto plugin = AceType::DynamicCast<PluginComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (plugin) {
-        plugin->SetData(data);
-    }
+void PluginModelImpl::SetData(const std::string &data) {
+  auto plugin = AceType::DynamicCast<PluginComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (plugin) {
+    plugin->SetData(data);
+  }
 };
 } // namespace OHOS::Ace::Framework

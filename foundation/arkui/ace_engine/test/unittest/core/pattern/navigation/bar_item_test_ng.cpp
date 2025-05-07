@@ -41,31 +41,31 @@ const int32_t RET_OK = 0;
 
 class BarItemTestNg : public testing::Test {
 public:
-    void InitBarItemTestNg();
-    void DestroyBarItemObject();
+  void InitBarItemTestNg();
+  void DestroyBarItemObject();
 
-    RefPtr<BarItemNode> frameNode_;
-    RefPtr<BarItemPattern> barItemPattern_;
+  RefPtr<BarItemNode> frameNode_;
+  RefPtr<BarItemPattern> barItemPattern_;
 };
 
-void BarItemTestNg::DestroyBarItemObject()
-{
-    frameNode_ = nullptr;
-    barItemPattern_ = nullptr;
+void BarItemTestNg::DestroyBarItemObject() {
+  frameNode_ = nullptr;
+  barItemPattern_ = nullptr;
 }
 
-void BarItemTestNg::InitBarItemTestNg()
-{
-    auto barItemNodeId = ElementRegister::GetInstance()->MakeUniqueId();
-    frameNode_ = BarItemNode::GetOrCreateBarItemNode(
-        V2::BAR_ITEM_ETS_TAG, barItemNodeId, []() { return AceType::MakeRefPtr<BarItemPattern>(); });
-    ASSERT_NE(frameNode_, nullptr);
-    frameNode_->InitializePatternAndContext();
-    barItemPattern_ = frameNode_->GetPattern<BarItemPattern>();
-    ASSERT_NE(barItemPattern_, nullptr);
-    auto textNode = FrameNode::GetOrCreateFrameNode(V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        []() { return AceType::MakeRefPtr<TextPattern>(); });
-    frameNode_->SetTextNode(textNode);
+void BarItemTestNg::InitBarItemTestNg() {
+  auto barItemNodeId = ElementRegister::GetInstance()->MakeUniqueId();
+  frameNode_ = BarItemNode::GetOrCreateBarItemNode(
+      V2::BAR_ITEM_ETS_TAG, barItemNodeId,
+      []() { return AceType::MakeRefPtr<BarItemPattern>(); });
+  ASSERT_NE(frameNode_, nullptr);
+  frameNode_->InitializePatternAndContext();
+  barItemPattern_ = frameNode_->GetPattern<BarItemPattern>();
+  ASSERT_NE(barItemPattern_, nullptr);
+  auto textNode = FrameNode::GetOrCreateFrameNode(
+      V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<TextPattern>(); });
+  frameNode_->SetTextNode(textNode);
 }
 
 /**
@@ -73,11 +73,10 @@ void BarItemTestNg::InitBarItemTestNg()
  * @tc.desc: Test CreateLayoutProperty interface.
  * @tc.type: FUNC
  */
-HWTEST_F(BarItemTestNg, CreateLayoutProperty001, TestSize.Level1)
-{
-    auto barItemPattern = AceType::MakeRefPtr<BarItemPattern>();
-    auto ret = barItemPattern->CreateLayoutProperty();
-    EXPECT_NE(ret, nullptr);
+HWTEST_F(BarItemTestNg, CreateLayoutProperty001, TestSize.Level1) {
+  auto barItemPattern = AceType::MakeRefPtr<BarItemPattern>();
+  auto ret = barItemPattern->CreateLayoutProperty();
+  EXPECT_NE(ret, nullptr);
 }
 
 /**
@@ -85,11 +84,10 @@ HWTEST_F(BarItemTestNg, CreateLayoutProperty001, TestSize.Level1)
  * @tc.desc: Test CreateLayoutAlgorithm interface.
  * @tc.type: FUNC
  */
-HWTEST_F(BarItemTestNg, CreateLayoutAlgorithm001, TestSize.Level1)
-{
-    auto barItemPattern = AceType::MakeRefPtr<BarItemPattern>();
-    auto ret = barItemPattern->CreateLayoutAlgorithm();
-    EXPECT_NE(ret, nullptr);
+HWTEST_F(BarItemTestNg, CreateLayoutAlgorithm001, TestSize.Level1) {
+  auto barItemPattern = AceType::MakeRefPtr<BarItemPattern>();
+  auto ret = barItemPattern->CreateLayoutAlgorithm();
+  EXPECT_NE(ret, nullptr);
 }
 
 /**
@@ -97,11 +95,10 @@ HWTEST_F(BarItemTestNg, CreateLayoutAlgorithm001, TestSize.Level1)
  * @tc.desc: Test CreateEventHub interface.
  * @tc.type: FUNC
  */
-HWTEST_F(BarItemTestNg, CreateEventHub001, TestSize.Level1)
-{
-    auto barItemPattern = AceType::MakeRefPtr<BarItemPattern>();
-    auto ret = barItemPattern->CreateEventHub();
-    EXPECT_NE(ret, nullptr);
+HWTEST_F(BarItemTestNg, CreateEventHub001, TestSize.Level1) {
+  auto barItemPattern = AceType::MakeRefPtr<BarItemPattern>();
+  auto ret = barItemPattern->CreateEventHub();
+  EXPECT_NE(ret, nullptr);
 }
 
 /**
@@ -109,11 +106,10 @@ HWTEST_F(BarItemTestNg, CreateEventHub001, TestSize.Level1)
  * @tc.desc: Test IsAtomicNode interface.
  * @tc.type: FUNC
  */
-HWTEST_F(BarItemTestNg, IsAtomicNode002, TestSize.Level1)
-{
-    auto barItemPattern = AceType::MakeRefPtr<BarItemPattern>();
-    auto ret = barItemPattern->IsAtomicNode();
-    EXPECT_NE(ret, true);
+HWTEST_F(BarItemTestNg, IsAtomicNode002, TestSize.Level1) {
+  auto barItemPattern = AceType::MakeRefPtr<BarItemPattern>();
+  auto ret = barItemPattern->IsAtomicNode();
+  EXPECT_NE(ret, true);
 }
 
 /**
@@ -121,14 +117,14 @@ HWTEST_F(BarItemTestNg, IsAtomicNode002, TestSize.Level1)
  * @tc.desc: Test OnModifyDone interface.
  * @tc.type: FUNC
  */
-HWTEST_F(BarItemTestNg, OnModifyDone001, TestSize.Level1)
-{
-    auto itemNode = FrameNode::CreateFrameNode(TOAST_ETS_TAG, 0, AceType::MakeRefPtr<BarItemPattern>());
-    EXPECT_TRUE(itemNode != nullptr);
-    auto barItemPattern = AceType::MakeRefPtr<BarItemPattern>();
-    barItemPattern->clickListener_ = nullptr;
-    barItemPattern->AttachToFrameNode(itemNode);
-    barItemPattern->OnModifyDone();
+HWTEST_F(BarItemTestNg, OnModifyDone001, TestSize.Level1) {
+  auto itemNode = FrameNode::CreateFrameNode(
+      TOAST_ETS_TAG, 0, AceType::MakeRefPtr<BarItemPattern>());
+  EXPECT_TRUE(itemNode != nullptr);
+  auto barItemPattern = AceType::MakeRefPtr<BarItemPattern>();
+  barItemPattern->clickListener_ = nullptr;
+  barItemPattern->AttachToFrameNode(itemNode);
+  barItemPattern->OnModifyDone();
 }
 
 /**
@@ -136,14 +132,14 @@ HWTEST_F(BarItemTestNg, OnModifyDone001, TestSize.Level1)
  * @tc.desc: Test OnModifyDone interface.
  * @tc.type: FUNC
  */
-HWTEST_F(BarItemTestNg, OnModifyDone002, TestSize.Level1)
-{
-    auto itemNode = FrameNode::CreateFrameNode(TOAST_ETS_TAG, 0, AceType::MakeRefPtr<BarItemPattern>());
-    EXPECT_TRUE(itemNode != nullptr);
-    auto barItemPattern = AceType::MakeRefPtr<BarItemPattern>();
-    barItemPattern->clickListener_ = AceType::MakeRefPtr<ClickEvent>(nullptr);
-    barItemPattern->AttachToFrameNode(itemNode);
-    barItemPattern->OnModifyDone();
+HWTEST_F(BarItemTestNg, OnModifyDone002, TestSize.Level1) {
+  auto itemNode = FrameNode::CreateFrameNode(
+      TOAST_ETS_TAG, 0, AceType::MakeRefPtr<BarItemPattern>());
+  EXPECT_TRUE(itemNode != nullptr);
+  auto barItemPattern = AceType::MakeRefPtr<BarItemPattern>();
+  barItemPattern->clickListener_ = AceType::MakeRefPtr<ClickEvent>(nullptr);
+  barItemPattern->AttachToFrameNode(itemNode);
+  barItemPattern->OnModifyDone();
 }
 
 /**
@@ -151,15 +147,16 @@ HWTEST_F(BarItemTestNg, OnModifyDone002, TestSize.Level1)
  * @tc.desc: Test OnIconSrcUpdate interface.
  * @tc.type: FUNC
  */
-HWTEST_F(BarItemTestNg, OnIconSrcUpdate001, TestSize.Level1)
-{
-    auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto barItemNode = BarItemNode::GetOrCreateBarItemNode(
-        V2::BAR_ITEM_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<Pattern>(); });
-    std::string value = EMPTY_STRING;
-    int32_t ret = RET_OK;
-    barItemNode->OnIconSrcUpdate(value);
-    EXPECT_EQ(ret, RET_OK);
+HWTEST_F(BarItemTestNg, OnIconSrcUpdate001, TestSize.Level1) {
+  auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
+  auto barItemNode =
+      BarItemNode::GetOrCreateBarItemNode(V2::BAR_ITEM_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<Pattern>();
+      });
+  std::string value = EMPTY_STRING;
+  int32_t ret = RET_OK;
+  barItemNode->OnIconSrcUpdate(value);
+  EXPECT_EQ(ret, RET_OK);
 }
 
 /**
@@ -167,16 +164,17 @@ HWTEST_F(BarItemTestNg, OnIconSrcUpdate001, TestSize.Level1)
  * @tc.desc: Test OnTextUpdate interface.
  * @tc.type: FUNC
  */
-HWTEST_F(BarItemTestNg, OnTextUpdate001, TestSize.Level1)
-{
-    std::string barTag = BAR_ITEM_ETS_TAG;
-    auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto barItemNode = BarItemNode::GetOrCreateBarItemNode(
-        V2::BAR_ITEM_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<Pattern>(); });
-    std::string value = EMPTY_STRING;
-    int32_t ret = RET_OK;
-    barItemNode->OnTextUpdate(value);
-    EXPECT_EQ(ret, RET_OK);
+HWTEST_F(BarItemTestNg, OnTextUpdate001, TestSize.Level1) {
+  std::string barTag = BAR_ITEM_ETS_TAG;
+  auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
+  auto barItemNode =
+      BarItemNode::GetOrCreateBarItemNode(V2::BAR_ITEM_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<Pattern>();
+      });
+  std::string value = EMPTY_STRING;
+  int32_t ret = RET_OK;
+  barItemNode->OnTextUpdate(value);
+  EXPECT_EQ(ret, RET_OK);
 }
 
 /**
@@ -184,13 +182,14 @@ HWTEST_F(BarItemTestNg, OnTextUpdate001, TestSize.Level1)
  * @tc.desc: Test IsAtomicNode interface.
  * @tc.type: FUNC
  */
-HWTEST_F(BarItemTestNg, IsAtomicNode001, TestSize.Level1)
-{
-    auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto barItemNode = BarItemNode::GetOrCreateBarItemNode(
-        V2::BAR_ITEM_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<Pattern>(); });
-    auto ret = barItemNode->IsAtomicNode();
-    EXPECT_EQ(ret, false);
+HWTEST_F(BarItemTestNg, IsAtomicNode001, TestSize.Level1) {
+  auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
+  auto barItemNode =
+      BarItemNode::GetOrCreateBarItemNode(V2::BAR_ITEM_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<Pattern>();
+      });
+  auto ret = barItemNode->IsAtomicNode();
+  EXPECT_EQ(ret, false);
 }
 
 /**
@@ -198,13 +197,14 @@ HWTEST_F(BarItemTestNg, IsAtomicNode001, TestSize.Level1)
  * @tc.desc: Test SetTextNode interface.
  * @tc.type: FUNC
  */
-HWTEST_F(BarItemTestNg, SetTextNode001, TestSize.Level1)
-{
-    auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto barItemNode = BarItemNode::GetOrCreateBarItemNode(
-        V2::BAR_ITEM_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<Pattern>(); });
-    barItemNode->SetTextNode(nullptr);
-    EXPECT_EQ(barItemNode->text_, nullptr);
+HWTEST_F(BarItemTestNg, SetTextNode001, TestSize.Level1) {
+  auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
+  auto barItemNode =
+      BarItemNode::GetOrCreateBarItemNode(V2::BAR_ITEM_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<Pattern>();
+      });
+  barItemNode->SetTextNode(nullptr);
+  EXPECT_EQ(barItemNode->text_, nullptr);
 }
 
 /**
@@ -212,13 +212,14 @@ HWTEST_F(BarItemTestNg, SetTextNode001, TestSize.Level1)
  * @tc.desc: Test GetTextNode interface.
  * @tc.type: FUNC
  */
-HWTEST_F(BarItemTestNg, GetTextNode001, TestSize.Level1)
-{
-    auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto barItemNode = BarItemNode::GetOrCreateBarItemNode(
-        V2::BAR_ITEM_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<Pattern>(); });
-    auto ret = barItemNode->GetTextNode();
-    EXPECT_EQ(ret, nullptr);
+HWTEST_F(BarItemTestNg, GetTextNode001, TestSize.Level1) {
+  auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
+  auto barItemNode =
+      BarItemNode::GetOrCreateBarItemNode(V2::BAR_ITEM_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<Pattern>();
+      });
+  auto ret = barItemNode->GetTextNode();
+  EXPECT_EQ(ret, nullptr);
 }
 
 /**
@@ -226,13 +227,14 @@ HWTEST_F(BarItemTestNg, GetTextNode001, TestSize.Level1)
  * @tc.desc: Test SetIconNode interface.
  * @tc.type: FUNC
  */
-HWTEST_F(BarItemTestNg, SetIconNode001, TestSize.Level1)
-{
-    auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto barItemNode = BarItemNode::GetOrCreateBarItemNode(
-        V2::BAR_ITEM_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<Pattern>(); });
-    barItemNode->SetIconNode(nullptr);
-    EXPECT_EQ(barItemNode->icon_, nullptr);
+HWTEST_F(BarItemTestNg, SetIconNode001, TestSize.Level1) {
+  auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
+  auto barItemNode =
+      BarItemNode::GetOrCreateBarItemNode(V2::BAR_ITEM_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<Pattern>();
+      });
+  barItemNode->SetIconNode(nullptr);
+  EXPECT_EQ(barItemNode->icon_, nullptr);
 }
 
 /**
@@ -240,13 +242,14 @@ HWTEST_F(BarItemTestNg, SetIconNode001, TestSize.Level1)
  * @tc.desc: Test GetIconNode interface.
  * @tc.type: FUNC
  */
-HWTEST_F(BarItemTestNg, GetIconNode001, TestSize.Level1)
-{
-    auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto barItemNode = BarItemNode::GetOrCreateBarItemNode(
-        V2::BAR_ITEM_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<Pattern>(); });
-    auto ret = barItemNode->GetIconNode();
-    EXPECT_EQ(ret, nullptr);
+HWTEST_F(BarItemTestNg, GetIconNode001, TestSize.Level1) {
+  auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
+  auto barItemNode =
+      BarItemNode::GetOrCreateBarItemNode(V2::BAR_ITEM_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<Pattern>();
+      });
+  auto ret = barItemNode->GetIconNode();
+  EXPECT_EQ(ret, nullptr);
 }
 
 /**
@@ -254,46 +257,50 @@ HWTEST_F(BarItemTestNg, GetIconNode001, TestSize.Level1)
  * @tc.desc: Test barItem pattern.
  * @tc.type: FUNC
  */
-HWTEST_F(BarItemTestNg, BarItemPattern001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. initialization.
-     */
-    InitBarItemTestNg();
-    auto iconNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        []() { return AceType::MakeRefPtr<ImagePattern>(); });
-    ASSERT_NE(iconNode, nullptr);
-    frameNode_->SetIconNode(iconNode);
+HWTEST_F(BarItemTestNg, BarItemPattern001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. initialization.
+   */
+  InitBarItemTestNg();
+  auto iconNode = FrameNode::GetOrCreateFrameNode(
+      V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<ImagePattern>(); });
+  ASSERT_NE(iconNode, nullptr);
+  frameNode_->SetIconNode(iconNode);
 
-    /**
-     * @tc.steps: step2. test whether active icon can be set successful.
-     * @tc.expected: active icon getting from Get function is equal to icon by setting function.
-     */
-    ImageSourceInfo activeIconInfo("");
-    barItemPattern_->SetActiveIconImageSourceInfo(activeIconInfo);
-    EXPECT_EQ(barItemPattern_->GetActiveIconImageSourceInfo(), activeIconInfo);
+  /**
+   * @tc.steps: step2. test whether active icon can be set successful.
+   * @tc.expected: active icon getting from Get function is equal to icon by
+   * setting function.
+   */
+  ImageSourceInfo activeIconInfo("");
+  barItemPattern_->SetActiveIconImageSourceInfo(activeIconInfo);
+  EXPECT_EQ(barItemPattern_->GetActiveIconImageSourceInfo(), activeIconInfo);
 
-    /**
-     * @tc.steps: step3. test whether initial icon can be set successful.
-     * @tc.expected: initial icon getting from Get function is equal to icon by Set function.
-     */
-    ImageSourceInfo initialIconInfo("");
-    barItemPattern_->SetInitialIconImageSourceInfo(initialIconInfo);
-    EXPECT_EQ(barItemPattern_->GetInitialIconImageSourceInfo(), initialIconInfo);
+  /**
+   * @tc.steps: step3. test whether initial icon can be set successful.
+   * @tc.expected: initial icon getting from Get function is equal to icon by
+   * Set function.
+   */
+  ImageSourceInfo initialIconInfo("");
+  barItemPattern_->SetInitialIconImageSourceInfo(initialIconInfo);
+  EXPECT_EQ(barItemPattern_->GetInitialIconImageSourceInfo(), initialIconInfo);
 
-    /**
-     * @tc.steps: step4. test whether toolbar item status is active.
-     * @tc.expected: toolbar item status is active.
-     */
-    barItemPattern_->SetToolbarItemStatus(NavToolbarItemStatus::ACTIVE);
-    EXPECT_EQ(barItemPattern_->GetToolbarItemStatus(), NavToolbarItemStatus::ACTIVE);
+  /**
+   * @tc.steps: step4. test whether toolbar item status is active.
+   * @tc.expected: toolbar item status is active.
+   */
+  barItemPattern_->SetToolbarItemStatus(NavToolbarItemStatus::ACTIVE);
+  EXPECT_EQ(barItemPattern_->GetToolbarItemStatus(),
+            NavToolbarItemStatus::ACTIVE);
 
-    /**
-     * @tc.steps: step5. test whether toolbar icon status is initial.
-     * @tc.expected: toolbar icon status is initial.
-     */
-    barItemPattern_->SetCurrentIconStatus(ToolbarIconStatus::INITIAL);
-    EXPECT_EQ(barItemPattern_->GetCurrentIconStatus(), ToolbarIconStatus::INITIAL);
-    DestroyBarItemObject();
+  /**
+   * @tc.steps: step5. test whether toolbar icon status is initial.
+   * @tc.expected: toolbar icon status is initial.
+   */
+  barItemPattern_->SetCurrentIconStatus(ToolbarIconStatus::INITIAL);
+  EXPECT_EQ(barItemPattern_->GetCurrentIconStatus(),
+            ToolbarIconStatus::INITIAL);
+  DestroyBarItemObject();
 }
 } // namespace OHOS::Ace::NG

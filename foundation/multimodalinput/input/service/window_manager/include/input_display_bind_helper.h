@@ -28,29 +28,29 @@ namespace MMI {
 class BindInfos;
 class InputDisplayBindHelper {
 public:
-    InputDisplayBindHelper(const std::string bindCfgFile);
-    std::string GetBindDisplayNameByInputDevice(int32_t inputDeviceId) const;
-    void AddInputDevice(int32_t id, const std::string &name);
-    void RemoveInputDevice(int32_t id);
-    bool IsDisplayAdd(int32_t id, const std::string &name);
-    std::set<std::pair<int32_t, std::string>> GetDisplayIdNames() const;
-    void AddDisplay(int32_t id, const std::string &name);
-    void RemoveDisplay(int32_t id);
-    void Load();
-    std::string Dumps() const;
-    void Store();
-    int32_t GetDisplayBindInfo(DisplayBindInfos &infos);
-    int32_t SetDisplayBind(int32_t deviceId, int32_t displayId, std::string &msg);
+  InputDisplayBindHelper(const std::string bindCfgFile);
+  std::string GetBindDisplayNameByInputDevice(int32_t inputDeviceId) const;
+  void AddInputDevice(int32_t id, const std::string &name);
+  void RemoveInputDevice(int32_t id);
+  bool IsDisplayAdd(int32_t id, const std::string &name);
+  std::set<std::pair<int32_t, std::string>> GetDisplayIdNames() const;
+  void AddDisplay(int32_t id, const std::string &name);
+  void RemoveDisplay(int32_t id);
+  void Load();
+  std::string Dumps() const;
+  void Store();
+  int32_t GetDisplayBindInfo(DisplayBindInfos &infos);
+  int32_t SetDisplayBind(int32_t deviceId, int32_t displayId, std::string &msg);
 
-    std::string GetInputDeviceById(int32_t id);
-    std::string GetInputNodeNameByCfg(int32_t id);
-    std::string GetContent(const std::string &fileName);
-    std::string GetInputNode(const std::string &inputNodeName);
+  std::string GetInputDeviceById(int32_t id);
+  std::string GetInputNodeNameByCfg(int32_t id);
+  std::string GetContent(const std::string &fileName);
+  std::string GetInputNode(const std::string &inputNodeName);
 
 private:
-    const std::string fileName_;
-    std::shared_ptr<BindInfos> infos_;
-    std::shared_ptr<BindInfos> configFileInfos_;
+  const std::string fileName_;
+  std::shared_ptr<BindInfos> infos_;
+  std::shared_ptr<BindInfos> configFileInfos_;
 };
 } // namespace MMI
 } // namespace OHOS

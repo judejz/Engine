@@ -28,37 +28,44 @@
 namespace OHOS::Ace::NG {
 
 class SvgMask : public SvgQuote {
-    DECLARE_ACE_TYPE(SvgMask, SvgQuote);
+  DECLARE_ACE_TYPE(SvgMask, SvgQuote);
 
 public:
-    SvgMask();
-    ~SvgMask() override = default;
-    static RefPtr<SvgNode> Create();
+  SvgMask();
+  ~SvgMask() override = default;
+  static RefPtr<SvgNode> Create();
 
 protected:
-    void OnInitStyle() override;
-    void OnDrawTraversedBefore(RSCanvas& canvas, const Size& viewPort, const std::optional<Color>& color) override;
-    void OnDrawTraversedAfter(RSCanvas& canvas, const Size& viewPort, const std::optional<Color>& color) override;
+  void OnInitStyle() override;
+  void OnDrawTraversedBefore(RSCanvas &canvas, const Size &viewPort,
+                             const std::optional<Color> &color) override;
+  void OnDrawTraversedAfter(RSCanvas &canvas, const Size &viewPort,
+                            const std::optional<Color> &color) override;
 
-    double ParseUnitsAttr(const Dimension& attr, double value);
-    bool ParseAndSetSpecializedAttr(const std::string& name, const std::string& value) override;
+  double ParseUnitsAttr(const Dimension &attr, double value);
+  bool ParseAndSetSpecializedAttr(const std::string &name,
+                                  const std::string &value) override;
 
 private:
-    Dimension x_ = Dimension(-0.1, DimensionUnit::PERCENT); // x-axis default value
-    Dimension y_ = Dimension(-0.1, DimensionUnit::PERCENT); // y-axis default value
-    Dimension height_ = Dimension(1.2, DimensionUnit::PERCENT); // masking area width default value
-    Dimension width_ = Dimension(1.2, DimensionUnit::PERCENT); // masking area height default  value
-    bool isDefaultMaskUnits_ = true;
-    bool isDefaultMaskContentUnits_ = true;
+  Dimension x_ =
+      Dimension(-0.1, DimensionUnit::PERCENT); // x-axis default value
+  Dimension y_ =
+      Dimension(-0.1, DimensionUnit::PERCENT); // y-axis default value
+  Dimension height_ = Dimension(
+      1.2, DimensionUnit::PERCENT); // masking area width default value
+  Dimension width_ = Dimension(
+      1.2, DimensionUnit::PERCENT); // masking area height default  value
+  bool isDefaultMaskUnits_ = true;
+  bool isDefaultMaskContentUnits_ = true;
 
-    SvgMaskAttribute maskAttr_;
+  SvgMaskAttribute maskAttr_;
 
 #ifndef USE_ROSEN_DRAWING
-    SkRect maskBounds_;
+  SkRect maskBounds_;
 #else
-    RSRect maskBounds_;
+  RSRect maskBounds_;
 #endif
-    int canvasLayerCount_ = -1;
+  int canvasLayerCount_ = -1;
 };
 
 } // namespace OHOS::Ace::NG

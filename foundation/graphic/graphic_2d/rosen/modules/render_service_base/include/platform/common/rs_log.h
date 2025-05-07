@@ -18,81 +18,87 @@
 
 // NOT redundant, we need PRIu64/PRId64 for logging
 #include <cinttypes>
-#include <string>
 #include <hilog/log.h>
+#include <string>
 
 #include "common/rs_macros.h"
 
 namespace OHOS {
 namespace Rosen {
 // The "0xD001400" is the domain ID for graphic module that alloted by the OS.
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL_RS = { LOG_CORE, 0xD001400, "OHOS::RS" };
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL_ROSEN = { LOG_CORE, 0xD001400, "OHOS::ROSEN" };
-constexpr const char* DEBUG_GRAPHIC_LOG_FLAG = "debug.graphic.logflag";
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL_RS = {LOG_CORE, 0xD001400,
+                                                  "OHOS::RS"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL_ROSEN = {LOG_CORE, 0xD001400,
+                                                     "OHOS::ROSEN"};
+constexpr const char *DEBUG_GRAPHIC_LOG_FLAG = "debug.graphic.logflag";
 
 class RSB_EXPORT RSLog {
 public:
-    enum Tag { RS = 0, RS_CLIENT };
-    enum Level { LEVEL_INFO = 0, LEVEL_DEBUG, LEVEL_WARN, LEVEL_ERROR, LEVEL_FATAL };
-    virtual ~RSLog() = default;
+  enum Tag { RS = 0, RS_CLIENT };
+  enum Level {
+    LEVEL_INFO = 0,
+    LEVEL_DEBUG,
+    LEVEL_WARN,
+    LEVEL_ERROR,
+    LEVEL_FATAL
+  };
+  virtual ~RSLog() = default;
 };
 
-void RSB_EXPORT RSLogOutput(RSLog::Tag tag, RSLog::Level level, const char* format, ...);
+void RSB_EXPORT RSLogOutput(RSLog::Tag tag, RSLog::Level level,
+                            const char *format, ...);
 
 enum RSLogFlag {
-    // screen
-    FLAG_DEBUG_SCREEN = 0x00000001,
+  // screen
+  FLAG_DEBUG_SCREEN = 0x00000001,
 
-    // node
-    FLAG_DEBUG_NODE = 0x00000002,
+  // node
+  FLAG_DEBUG_NODE = 0x00000002,
 
-    // effect
-    FLAG_DEBUG_EFFECT = 0x00000004,
+  // effect
+  FLAG_DEBUG_EFFECT = 0x00000004,
 
-    // pipeline
-    FLAG_DEBUG_PIPELINE = 0x00000008,
+  // pipeline
+  FLAG_DEBUG_PIPELINE = 0x00000008,
 
-    // modifier
-    FLAG_DEBUG_MODIFIER = 0x00000010,
+  // modifier
+  FLAG_DEBUG_MODIFIER = 0x00000010,
 
-    // buffer
-    FLAG_DEBUG_BUFFER = 0x00000020,
+  // buffer
+  FLAG_DEBUG_BUFFER = 0x00000020,
 
-    // layer
-    FLAG_DEBUG_LAYER = 0x00000040,
+  // layer
+  FLAG_DEBUG_LAYER = 0x00000040,
 
-    // composer
-    FLAG_DEBUG_COMPOSER = 0x00000080,
+  // composer
+  FLAG_DEBUG_COMPOSER = 0x00000080,
 
-    // vsync
-    FLAG_DEBUG_VSYNC = 0x00000100,
+  // vsync
+  FLAG_DEBUG_VSYNC = 0x00000100,
 
-    // drawing
-    FLAG_DEBUG_DRAWING = 0x00000200,
+  // drawing
+  FLAG_DEBUG_DRAWING = 0x00000200,
 };
 
 class RSLogManager {
 public:
-    RSLogManager();
-    ~RSLogManager() = default;
+  RSLogManager();
+  ~RSLogManager() = default;
 
-    static RSLogManager& GetInstance();
-    bool SetRSLogFlag(std::string& flag);
-    inline bool IsRSLogFlagEnabled(RSLogFlag flag)
-    {
-        return logFlag_ & flag;
-    }
+  static RSLogManager &GetInstance();
+  bool SetRSLogFlag(std::string &flag);
+  inline bool IsRSLogFlagEnabled(RSLogFlag flag) { return logFlag_ & flag; }
 
 private:
-    uint32_t logFlag_ = 0;
+  uint32_t logFlag_ = 0;
 
-    bool IsFlagValid(std::string& flag);
+  bool IsFlagValid(std::string &flag);
 
-    static constexpr uint32_t INPUT_FLAG_MIN_LENGTH = 2;
+  static constexpr uint32_t INPUT_FLAG_MIN_LENGTH = 2;
 
-    static constexpr uint32_t INPUT_FLAG_MAX_LENGTH = 10;
+  static constexpr uint32_t INPUT_FLAG_MAX_LENGTH = 10;
 
-    static constexpr uint32_t NUMERICAL_BASE = 16;
+  static constexpr uint32_t NUMERICAL_BASE = 16;
 };
 
 } // namespace Rosen
@@ -104,64 +110,49 @@ private:
 #undef LOG_TAG
 #define LOG_TAG "OHOS::RS"
 
-#define ROSEN_LOGI(format, ...) \
-    HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__)
-#define ROSEN_LOGD(format, ...) \
-    HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)
-#define ROSEN_LOGE(format, ...) \
-    HILOG_ERROR(LOG_CORE, format, ##__VA_ARGS__)
-#define ROSEN_LOGW(format, ...) \
-    HILOG_WARN(LOG_CORE, format, ##__VA_ARGS__)
-#define ROSEN_LOGF(format, ...) \
-    HILOG_FATAL(LOG_CORE, format, ##__VA_ARGS__)
+#define ROSEN_LOGI(format, ...) HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__)
+#define ROSEN_LOGD(format, ...) HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)
+#define ROSEN_LOGE(format, ...) HILOG_ERROR(LOG_CORE, format, ##__VA_ARGS__)
+#define ROSEN_LOGW(format, ...) HILOG_WARN(LOG_CORE, format, ##__VA_ARGS__)
+#define ROSEN_LOGF(format, ...) HILOG_FATAL(LOG_CORE, format, ##__VA_ARGS__)
 
-#define RS_LOGI(format, ...) \
-    HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__)
-#define RS_LOGD(format, ...) \
-    HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)
-#define RS_LOGE(format, ...) \
-    HILOG_ERROR(LOG_CORE, format, ##__VA_ARGS__)
-#define RS_LOGW(format, ...) \
-    HILOG_WARN(LOG_CORE, format, ##__VA_ARGS__)
-#define RS_LOGF(format, ...) \
-    HILOG_FATAL(LOG_CORE, format, ##__VA_ARGS__)
+#define RS_LOGI(format, ...) HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__)
+#define RS_LOGD(format, ...) HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)
+#define RS_LOGE(format, ...) HILOG_ERROR(LOG_CORE, format, ##__VA_ARGS__)
+#define RS_LOGW(format, ...) HILOG_WARN(LOG_CORE, format, ##__VA_ARGS__)
+#define RS_LOGF(format, ...) HILOG_FATAL(LOG_CORE, format, ##__VA_ARGS__)
 
 #ifdef NOT_BUILD_FOR_OHOS_SDK
-#define CONDITION(cond)     (__builtin_expect((cond) != 0, 0))
+#define CONDITION(cond) (__builtin_expect((cond) != 0, 0))
 
 #ifndef RS_LOGD_IF
-#define RS_LOGD_IF(cond, format, ...) \
-    ( (CONDITION(cond)) \
-    ? ((void)HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)) \
-    : (void)0)
+#define RS_LOGD_IF(cond, format, ...)                                          \
+  ((CONDITION(cond)) ? ((void)HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__))    \
+                     : (void)0)
 #endif
 
 #ifndef RS_LOGI_IF
-#define RS_LOGI_IF(cond, format, ...) \
-    ( (CONDITION(cond)) \
-    ? ((void)HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__)) \
-    : (void)0)
+#define RS_LOGI_IF(cond, format, ...)                                          \
+  ((CONDITION(cond)) ? ((void)HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__))     \
+                     : (void)0)
 #endif
 
 #ifndef RS_LOGW_IF
-#define RS_LOGW_IF(cond, format, ...) \
-    ( (CONDITION(cond)) \
-    ? ((void)HILOG_WARN(LOG_CORE, format, ##__VA_ARGS__)) \
-    : (void)0)
+#define RS_LOGW_IF(cond, format, ...)                                          \
+  ((CONDITION(cond)) ? ((void)HILOG_WARN(LOG_CORE, format, ##__VA_ARGS__))     \
+                     : (void)0)
 #endif
 
 #ifndef RS_LOGE_IF
-#define RS_LOGE_IF(cond, format, ...) \
-    ( (CONDITION(cond)) \
-    ? ((void)HILOG_ERROR(LOG_CORE, format, ##__VA_ARGS__)) \
-    : (void)0)
+#define RS_LOGE_IF(cond, format, ...)                                          \
+  ((CONDITION(cond)) ? ((void)HILOG_ERROR(LOG_CORE, format, ##__VA_ARGS__))    \
+                     : (void)0)
 #endif
 
 #ifndef RS_LOGF_IF
-#define RS_LOGF_IF(cond, format, ...) \
-    ( (CONDITION(cond)) \
-    ? ((void)HILOG_FATAL(LOG_CORE, format, ##__VA_ARGS__)) \
-    : (void)0)
+#define RS_LOGF_IF(cond, format, ...)                                          \
+  ((CONDITION(cond)) ? ((void)HILOG_FATAL(LOG_CORE, format, ##__VA_ARGS__))    \
+                     : (void)0)
 #endif
 #else
 #define RS_LOGD_IF(cond, format, ...) ((void)0)
@@ -191,7 +182,8 @@ private:
 #define ROSEN_LOGF_IF RS_LOGF_IF
 #endif
 
-#define RS_LOG_ENABLE(flag) (RSLogManager::GetInstance().IsRSLogFlagEnabled(flag))
+#define RS_LOG_ENABLE(flag)                                                    \
+  (RSLogManager::GetInstance().IsRSLogFlagEnabled(flag))
 
 #define DEBUG_SCREEN RS_LOG_ENABLE(FLAG_DEBUG_SCREEN)
 

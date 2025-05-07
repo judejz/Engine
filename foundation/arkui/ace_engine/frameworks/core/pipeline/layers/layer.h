@@ -25,45 +25,30 @@ namespace OHOS::Ace::Flutter {
 class SceneBuilder;
 
 class Layer : public AceType {
-    DECLARE_ACE_TYPE(Layer, AceType)
+  DECLARE_ACE_TYPE(Layer, AceType)
 public:
-    Layer() = default;
-    ~Layer() override = default;
+  Layer() = default;
+  ~Layer() override = default;
 
-    WeakPtr<Layer> GetParent()
-    {
-        return parentLayer_;
-    }
+  WeakPtr<Layer> GetParent() { return parentLayer_; }
 
-    void SetParent(const RefPtr<Layer>& layer)
-    {
-        parentLayer_ = layer;
-    }
+  void SetParent(const RefPtr<Layer> &layer) { parentLayer_ = layer; }
 
-    virtual void AddToScene(SceneBuilder& builder, double x, double y) = 0;
+  virtual void AddToScene(SceneBuilder &builder, double x, double y) = 0;
 
-    void AddChildren(const RefPtr<Layer>& layer);
-    void RemoveChildren()
-    {
-        children_.clear();
-    }
+  void AddChildren(const RefPtr<Layer> &layer);
+  void RemoveChildren() { children_.clear(); }
 
-    const std::list<RefPtr<Layer>>& GetChildren() const
-    {
-        return children_;
-    }
+  const std::list<RefPtr<Layer>> &GetChildren() const { return children_; }
 
-    int32_t Size()
-    {
-        return children_.size();
-    }
+  int32_t Size() { return children_.size(); }
 
-    virtual void DumpTree(int32_t depth);
-    virtual void Dump() = 0;
+  virtual void DumpTree(int32_t depth);
+  virtual void Dump() = 0;
 
 protected:
-    WeakPtr<Layer> parentLayer_;
-    std::list<RefPtr<Layer>> children_;
+  WeakPtr<Layer> parentLayer_;
+  std::list<RefPtr<Layer>> children_;
 };
 
 } // namespace OHOS::Ace::Flutter

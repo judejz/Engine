@@ -27,70 +27,69 @@
 namespace OHOS::Ace::NG {
 
 class SwipeRecognizer : public MultiFingersRecognizer {
-    DECLARE_ACE_TYPE(SwipeRecognizer, MultiFingersRecognizer);
+  DECLARE_ACE_TYPE(SwipeRecognizer, MultiFingersRecognizer);
 
 public:
-    SwipeRecognizer(int32_t fingers, const SwipeDirection& direction, double speed)
-        : MultiFingersRecognizer(fingers), direction_(direction), speed_(speed)
-    {}
-    ~SwipeRecognizer() override = default;
+  SwipeRecognizer(int32_t fingers, const SwipeDirection &direction,
+                  double speed)
+      : MultiFingersRecognizer(fingers), direction_(direction), speed_(speed) {}
+  ~SwipeRecognizer() override = default;
 
-    void OnAccepted() override;
-    void OnRejected() override;
+  void OnAccepted() override;
+  void OnRejected() override;
 
-    Axis GetAxisDirection() override
-    {
-        switch (direction_.type) {
-            case SwipeDirection::HORIZONTAL:
-                return Axis::HORIZONTAL;
-            case SwipeDirection::VERTICAL:
-                return Axis::VERTICAL;
-            case SwipeDirection::ALL:
-                return Axis::FREE;
-            default:
-                return Axis::NONE;
-        }
+  Axis GetAxisDirection() override {
+    switch (direction_.type) {
+    case SwipeDirection::HORIZONTAL:
+      return Axis::HORIZONTAL;
+    case SwipeDirection::VERTICAL:
+      return Axis::VERTICAL;
+    case SwipeDirection::ALL:
+      return Axis::FREE;
+    default:
+      return Axis::NONE;
     }
+  }
 
-    virtual RefPtr<GestureSnapshot> Dump() const override;
+  virtual RefPtr<GestureSnapshot> Dump() const override;
 
 private:
-    void HandleTouchDownEvent(const TouchEvent& event) override;
-    void HandleTouchUpEvent(const TouchEvent& event) override;
-    void HandleTouchMoveEvent(const TouchEvent& event) override;
-    void HandleTouchCancelEvent(const TouchEvent& event) override;
-    void HandleTouchDownEvent(const AxisEvent& event) override;
-    void HandleTouchUpEvent(const AxisEvent& event) override;
-    void HandleTouchMoveEvent(const AxisEvent& event) override;
-    void HandleTouchCancelEvent(const AxisEvent& event) override;
-    bool ReconcileFrom(const RefPtr<NGGestureRecognizer>& recognizer) override;
+  void HandleTouchDownEvent(const TouchEvent &event) override;
+  void HandleTouchUpEvent(const TouchEvent &event) override;
+  void HandleTouchMoveEvent(const TouchEvent &event) override;
+  void HandleTouchCancelEvent(const TouchEvent &event) override;
+  void HandleTouchDownEvent(const AxisEvent &event) override;
+  void HandleTouchUpEvent(const AxisEvent &event) override;
+  void HandleTouchMoveEvent(const AxisEvent &event) override;
+  void HandleTouchCancelEvent(const AxisEvent &event) override;
+  bool ReconcileFrom(const RefPtr<NGGestureRecognizer> &recognizer) override;
 
-    void OnResetStatus() override;
+  void OnResetStatus() override;
 
-    void SendCallbackMsg(const std::unique_ptr<GestureEventFunc>& callback);
-    GestureJudgeResult TriggerGestureJudgeCallback();
+  void SendCallbackMsg(const std::unique_ptr<GestureEventFunc> &callback);
+  GestureJudgeResult TriggerGestureJudgeCallback();
 
-    bool CheckAngle(double angle);
+  bool CheckAngle(double angle);
 
-    SwipeDirection direction_;
-    double speed_ = 0.0;
-    TouchEvent lastTouchEvent_;
-    std::map<int32_t, TouchEvent> downEvents_;
+  SwipeDirection direction_;
+  double speed_ = 0.0;
+  TouchEvent lastTouchEvent_;
+  std::map<int32_t, TouchEvent> downEvents_;
 
-    AxisEvent axisEventStart_;
-    AxisEvent lastAxisEvent_;
-    Offset axisOffset_;
+  AxisEvent axisEventStart_;
+  AxisEvent lastAxisEvent_;
+  Offset axisOffset_;
 
-    TimeStamp time_;
-    TimeStamp touchDownTime_;
+  TimeStamp time_;
+  TimeStamp touchDownTime_;
 
-    Point globalPoint_;
+  Point globalPoint_;
 
-    std::optional<double> prevAngle_;
+  std::optional<double> prevAngle_;
 
-    double resultSpeed_ = 0.0;
+  double resultSpeed_ = 0.0;
 
-    std::set<int32_t> matchedTouch_;
+  std::set<int32_t> matchedTouch_;
 };
 
 } // namespace OHOS::Ace::NG

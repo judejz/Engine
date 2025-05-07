@@ -27,38 +27,43 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT NavDestinationLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(NavDestinationLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(NavDestinationLayoutProperty, LayoutProperty);
 
 public:
-    NavDestinationLayoutProperty() = default;
-    ~NavDestinationLayoutProperty() override = default;
+  NavDestinationLayoutProperty() = default;
+  ~NavDestinationLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto copy = MakeRefPtr<NavDestinationLayoutProperty>();
-        copy->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        copy->propHideTitleBar_ = CloneHideTitleBar();
-        copy->propNoPixMap_ = CloneNoPixMap();
-        copy->propImageSource_ = CloneImageSource();
-        copy->propPixelMap_ = ClonePixelMap();
-        return copy;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto copy = MakeRefPtr<NavDestinationLayoutProperty>();
+    copy->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    copy->propHideTitleBar_ = CloneHideTitleBar();
+    copy->propNoPixMap_ = CloneNoPixMap();
+    copy->propImageSource_ = CloneImageSource();
+    copy->propPixelMap_ = ClonePixelMap();
+    return copy;
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetHideTitleBar();
-        ResetNoPixMap();
-        ResetImageSource();
-        ResetPixelMap();
-    }
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetHideTitleBar();
+    ResetNoPixMap();
+    ResetImageSource();
+    ResetPixelMap();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(HideTitleBar, bool, PROPERTY_UPDATE_MEASURE);
-    // back button icon
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(NoPixMap, bool, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ImageSource, ImageSourceInfo, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PixelMap, RefPtr<PixelMap>, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IgnoreLayoutSafeArea, SafeAreaExpandOpts, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(HideTitleBar, bool,
+                                         PROPERTY_UPDATE_MEASURE);
+  // back button icon
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(NoPixMap, bool,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ImageSource, ImageSourceInfo,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PixelMap, RefPtr<PixelMap>,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IgnoreLayoutSafeArea,
+                                         SafeAreaExpandOpts,
+                                         PROPERTY_UPDATE_MEASURE);
 };
 
 } // namespace OHOS::Ace::NG

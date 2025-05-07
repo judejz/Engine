@@ -24,145 +24,120 @@
 
 namespace OHOS::Ace::NG {
 class ListItemEventHub : public EventHub {
-    DECLARE_ACE_TYPE(ListItemEventHub, EventHub)
+  DECLARE_ACE_TYPE(ListItemEventHub, EventHub)
 
 public:
-    ListItemEventHub() = default;
-    ~ListItemEventHub() override = default;
+  ListItemEventHub() = default;
+  ~ListItemEventHub() override = default;
 
-    void SetOnSelect(OnSelectFunc&& onSelect)
-    {
-        onSelectEvent_ = std::move(onSelect);
+  void SetOnSelect(OnSelectFunc &&onSelect) {
+    onSelectEvent_ = std::move(onSelect);
+  }
+
+  const OnSelectFunc &GetOnSelect() const { return onSelectEvent_; }
+
+  void SetStartOnDelete(OnDeleteEvent &&onDelete) {
+    startOnDeleteEvent_ = std::move(onDelete);
+  }
+
+  const OnDeleteEvent &GetStartOnDelete() const { return startOnDeleteEvent_; }
+
+  void SetEndOnDelete(OnDeleteEvent &&onDelete) {
+    endOnDeleteEvent_ = std::move(onDelete);
+  }
+
+  const OnDeleteEvent &GetEndOnDelete() const { return endOnDeleteEvent_; }
+
+  void SetOnEnterStartDeleteArea(OnEnterDeleteAreaEvent &&onEnterDeleteArea) {
+    onEnterStartDeleteAreaEvent_ = std::move(onEnterDeleteArea);
+  }
+
+  const OnEnterDeleteAreaEvent &GetOnEnterStartDeleteArea() const {
+    return onEnterStartDeleteAreaEvent_;
+  }
+
+  void SetOnEnterEndDeleteArea(OnEnterDeleteAreaEvent &&onEnterDeleteArea) {
+    onEnterEndDeleteAreaEvent_ = std::move(onEnterDeleteArea);
+  }
+
+  const OnEnterDeleteAreaEvent &GetOnEnterEndDeleteArea() const {
+    return onEnterEndDeleteAreaEvent_;
+  }
+
+  void SetOnExitStartDeleteArea(OnExitDeleteAreaEvent &&onExitDeleteArea) {
+    onExitStartDeleteAreaEvent_ = std::move(onExitDeleteArea);
+  }
+
+  const OnExitDeleteAreaEvent &GetOnExitStartDeleteArea() const {
+    return onExitStartDeleteAreaEvent_;
+  }
+
+  void SetOnExitEndDeleteArea(OnExitDeleteAreaEvent &&onExitDeleteArea) {
+    onExitEndDeleteAreaEvent_ = std::move(onExitDeleteArea);
+  }
+
+  const OnExitDeleteAreaEvent &GetOnExitEndDeleteArea() const {
+    return onExitEndDeleteAreaEvent_;
+  }
+
+  void SetSelectChangeEvent(OnSelectFunc &&changeEvent) {
+    selectChangeEvent_ = std::move(changeEvent);
+  }
+
+  void FireSelectChangeEvent(bool select) const {
+    if (selectChangeEvent_) {
+      selectChangeEvent_(select);
     }
-
-    const OnSelectFunc& GetOnSelect() const
-    {
-        return onSelectEvent_;
+    if (onSelectEvent_) {
+      onSelectEvent_(select);
     }
+  }
 
-    void SetStartOnDelete(OnDeleteEvent&& onDelete)
-    {
-        startOnDeleteEvent_ = std::move(onDelete);
+  void SetOnOffsetChangeOffset(OnOffsetChangeFunc &&onOffsetChange) {
+    onOffsetChangeEvent_ = std::move(onOffsetChange);
+  }
+
+  void FireOffsetChangeEvent(int32_t offset) const {
+    if (onOffsetChangeEvent_) {
+      onOffsetChangeEvent_(offset);
     }
+  }
 
-    const OnDeleteEvent& GetStartOnDelete() const
-    {
-        return startOnDeleteEvent_;
+  void SetStartOnStateChange(OnStateChangedEvent &&onStateChangeEvent) {
+    startOnStateChangeEvent_ = std::move(onStateChangeEvent);
+  }
+
+  void SetEndOnStateChange(OnStateChangedEvent &&onStateChangeEvent) {
+    endOnStateChangeEvent_ = std::move(onStateChangeEvent);
+  }
+
+  void FireStateChangeEvent(SwipeActionState newState, bool isStart) const {
+    if (isStart && startOnStateChangeEvent_) {
+      startOnStateChangeEvent_(newState);
     }
-
-    void SetEndOnDelete(OnDeleteEvent&& onDelete)
-    {
-        endOnDeleteEvent_ = std::move(onDelete);
+    if (!isStart && endOnStateChangeEvent_) {
+      endOnStateChangeEvent_(newState);
     }
+  }
 
-    const OnDeleteEvent& GetEndOnDelete() const
-    {
-        return endOnDeleteEvent_;
-    }
+  int32_t GetIndex(const Point &point) const;
 
-    void SetOnEnterStartDeleteArea(OnEnterDeleteAreaEvent&& onEnterDeleteArea)
-    {
-        onEnterStartDeleteAreaEvent_ = std::move(onEnterDeleteArea);
-    }
-
-    const OnEnterDeleteAreaEvent& GetOnEnterStartDeleteArea() const
-    {
-        return onEnterStartDeleteAreaEvent_;
-    }
-
-    void SetOnEnterEndDeleteArea(OnEnterDeleteAreaEvent&& onEnterDeleteArea)
-    {
-        onEnterEndDeleteAreaEvent_ = std::move(onEnterDeleteArea);
-    }
-
-    const OnEnterDeleteAreaEvent& GetOnEnterEndDeleteArea() const
-    {
-        return onEnterEndDeleteAreaEvent_;
-    }
-
-    void SetOnExitStartDeleteArea(OnExitDeleteAreaEvent&& onExitDeleteArea)
-    {
-        onExitStartDeleteAreaEvent_ = std::move(onExitDeleteArea);
-    }
-
-    const OnExitDeleteAreaEvent& GetOnExitStartDeleteArea() const
-    {
-        return onExitStartDeleteAreaEvent_;
-    }
-
-    void SetOnExitEndDeleteArea(OnExitDeleteAreaEvent&& onExitDeleteArea)
-    {
-        onExitEndDeleteAreaEvent_ = std::move(onExitDeleteArea);
-    }
-
-    const OnExitDeleteAreaEvent& GetOnExitEndDeleteArea() const
-    {
-        return onExitEndDeleteAreaEvent_;
-    }
-
-    void SetSelectChangeEvent(OnSelectFunc&& changeEvent)
-    {
-        selectChangeEvent_ = std::move(changeEvent);
-    }
-
-    void FireSelectChangeEvent(bool select) const
-    {
-        if (selectChangeEvent_) {
-            selectChangeEvent_(select);
-        }
-        if (onSelectEvent_) {
-            onSelectEvent_(select);
-        }
-    }
-
-    void SetOnOffsetChangeOffset(OnOffsetChangeFunc&& onOffsetChange)
-    {
-        onOffsetChangeEvent_ = std::move(onOffsetChange);
-    }
-
-    void FireOffsetChangeEvent(int32_t offset) const
-    {
-        if (onOffsetChangeEvent_) {
-            onOffsetChangeEvent_(offset);
-        }
-    }
-
-    void SetStartOnStateChange(OnStateChangedEvent&& onStateChangeEvent)
-    {
-        startOnStateChangeEvent_ = std::move(onStateChangeEvent);
-    }
-
-    void SetEndOnStateChange(OnStateChangedEvent&& onStateChangeEvent)
-    {
-        endOnStateChangeEvent_ = std::move(onStateChangeEvent);
-    }
-
-    void FireStateChangeEvent(SwipeActionState newState, bool isStart) const
-    {
-        if (isStart && startOnStateChangeEvent_) {
-            startOnStateChangeEvent_(newState);
-        }
-        if (!isStart && endOnStateChangeEvent_) {
-            endOnStateChangeEvent_(newState);
-        }
-    }
-
-    int32_t GetIndex(const Point& point) const;
-
-    std::string GetDragExtraParams(const std::string& extraInfo, const Point& point, DragEventType drag) override;
+  std::string GetDragExtraParams(const std::string &extraInfo,
+                                 const Point &point,
+                                 DragEventType drag) override;
 
 private:
-    OnSelectFunc onSelectEvent_;
-    OnSelectFunc selectChangeEvent_;
-    OnDeleteEvent startOnDeleteEvent_;
-    OnDeleteEvent endOnDeleteEvent_;
-    OnEnterDeleteAreaEvent onEnterStartDeleteAreaEvent_;
-    OnEnterDeleteAreaEvent onEnterEndDeleteAreaEvent_;
-    OnExitDeleteAreaEvent onExitStartDeleteAreaEvent_;
-    OnExitDeleteAreaEvent onExitEndDeleteAreaEvent_;
-    OnOffsetChangeFunc onOffsetChangeEvent_;
-    OnStateChangedEvent startOnStateChangeEvent_;
-    OnStateChangedEvent endOnStateChangeEvent_;
+  OnSelectFunc onSelectEvent_;
+  OnSelectFunc selectChangeEvent_;
+  OnDeleteEvent startOnDeleteEvent_;
+  OnDeleteEvent endOnDeleteEvent_;
+  OnEnterDeleteAreaEvent onEnterStartDeleteAreaEvent_;
+  OnEnterDeleteAreaEvent onEnterEndDeleteAreaEvent_;
+  OnExitDeleteAreaEvent onExitStartDeleteAreaEvent_;
+  OnExitDeleteAreaEvent onExitEndDeleteAreaEvent_;
+  OnOffsetChangeFunc onOffsetChangeEvent_;
+  OnStateChangedEvent startOnStateChangeEvent_;
+  OnStateChangedEvent endOnStateChangeEvent_;
 };
 } // namespace OHOS::Ace::NG
 

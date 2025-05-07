@@ -16,20 +16,20 @@
 #ifndef FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_SCOPE_UTIL_H
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_SCOPE_UTIL_H
 
-#include "frameworks/bridge/declarative_frontend/engine/bindings_defines.h"
-#include "bridge/declarative_frontend/engine/js_types.h"
 #include "bridge/declarative_frontend/engine/bindings.h"
+#include "bridge/declarative_frontend/engine/js_types.h"
+#include "frameworks/bridge/declarative_frontend/engine/bindings_defines.h"
 #include "frameworks/bridge/declarative_frontend/engine/functions/js_function.h"
 
 namespace OHOS::Ace::Framework {
 class JSScopeUtil : public Referenced {
 public:
-    JSScopeUtil();
-    ~JSScopeUtil() = default;
+  JSScopeUtil();
+  ~JSScopeUtil() = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void SyncInstanceId(const JSCallbackInfo& info);
-    static void RestoreInstanceId(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void SyncInstanceId(const JSCallbackInfo &info);
+  static void RestoreInstanceId(const JSCallbackInfo &info);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_SCOPE_UTIL_H

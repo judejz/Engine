@@ -24,57 +24,52 @@ namespace Rosen {
 
 std::shared_ptr<FontCollection> g_instance;
 
-std::shared_ptr<FontCollection> FontCollection::Create()
-{
-    if (g_instance == nullptr) {
-        g_instance = std::make_shared<AdapterTxt::FontCollection>();
-    }
-    return g_instance;
+std::shared_ptr<FontCollection> FontCollection::Create() {
+  if (g_instance == nullptr) {
+    g_instance = std::make_shared<AdapterTxt::FontCollection>();
+  }
+  return g_instance;
 }
 
-std::shared_ptr<FontCollection> FontCollection::From(std::shared_ptr<txt::FontCollection> fontCollection)
-{
-    return std::make_shared<AdapterTxt::FontCollection>(fontCollection);
+std::shared_ptr<FontCollection>
+FontCollection::From(std::shared_ptr<txt::FontCollection> fontCollection) {
+  return std::make_shared<AdapterTxt::FontCollection>(fontCollection);
 }
 
 namespace AdapterTxt {
-FontCollection::FontCollection(std::shared_ptr<txt::FontCollection> fontCollection)
-    : fontCollection_(fontCollection), dfmanager_(RSFontMgr::CreateDynamicFontMgr())
-{
-    if (fontCollection_ == nullptr) {
-        fontCollection_ = std::make_shared<txt::FontCollection>();
-    }
+FontCollection::FontCollection(
+    std::shared_ptr<txt::FontCollection> fontCollection)
+    : fontCollection_(fontCollection),
+      dfmanager_(RSFontMgr::CreateDynamicFontMgr()) {
+  if (fontCollection_ == nullptr) {
+    fontCollection_ = std::make_shared<txt::FontCollection>();
+  }
 }
 
-std::shared_ptr<txt::FontCollection> FontCollection::Get()
-{
-    if (!disableSystemFont_) {
-        fontCollection_->SetupDefaultFontManager();
-    }
-    fontCollection_->SetDynamicFontManager(dfmanager_);
-    return fontCollection_;
+std::shared_ptr<txt::FontCollection> FontCollection::Get() {
+  if (!disableSystemFont_) {
+    fontCollection_->SetupDefaultFontManager();
+  }
+  fontCollection_->SetDynamicFontManager(dfmanager_);
+  return fontCollection_;
 }
 
-void FontCollection::DisableFallback()
-{
-    fontCollection_->DisableFontFallback();
+void FontCollection::DisableFallback() {
+  fontCollection_->DisableFontFallback();
 }
 
-void FontCollection::DisableSystemFont()
-{
-    disableSystemFont_ = true;
+void FontCollection::DisableSystemFont() { disableSystemFont_ = true; }
+
+void FontCollection::LoadFont(const std::string &familyName,
+                              const uint8_t *data, size_t datalen) {
+  dfmanager_->LoadDynamicFont(familyName, data, datalen);
+  fontCollection_->ClearFontFamilyCache();
 }
 
-void FontCollection::LoadFont(const std::string &familyName, const uint8_t *data, size_t datalen)
-{
-    dfmanager_->LoadDynamicFont(familyName, data, datalen);
-    fontCollection_->ClearFontFamilyCache();
-}
-
-void FontCollection::LoadThemeFont(const std::string &familyName, const uint8_t *data, size_t datalen)
-{
-    dfmanager_->LoadThemeFont(familyName, OHOS_THEME_FONT, data, datalen);
-    fontCollection_->ClearFontFamilyCache();
+void FontCollection::LoadThemeFont(const std::string &familyName,
+                                   const uint8_t *data, size_t datalen) {
+  dfmanager_->LoadThemeFont(familyName, OHOS_THEME_FONT, data, datalen);
+  fontCollection_->ClearFontFamilyCache();
 }
 } // namespace AdapterTxt
 } // namespace Rosen

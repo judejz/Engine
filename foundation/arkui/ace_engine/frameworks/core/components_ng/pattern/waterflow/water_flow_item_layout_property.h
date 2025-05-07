@@ -22,80 +22,71 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT WaterFlowItemLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(WaterFlowItemLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(WaterFlowItemLayoutProperty, LayoutProperty);
 
 public:
-    WaterFlowItemLayoutProperty() = default;
-    ~WaterFlowItemLayoutProperty() override = default;
+  WaterFlowItemLayoutProperty() = default;
+  ~WaterFlowItemLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<WaterFlowItemLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        if (originalConstraint_) {
-            value->originalConstraint_ = std::make_unique<MeasureProperty>(*originalConstraint_);
-        }
-        return value;
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<WaterFlowItemLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    if (originalConstraint_) {
+      value->originalConstraint_ =
+          std::make_unique<MeasureProperty>(*originalConstraint_);
     }
+    return value;
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        originalConstraint_.reset();
-    }
+  void Reset() override {
+    LayoutProperty::Reset();
+    originalConstraint_.reset();
+  }
 
-    void UpdateCalcMinSize(const CalcSize& value) override
-    {
-        LayoutProperty::UpdateCalcMinSize(value);
-        if (!originalConstraint_) {
-            originalConstraint_ = std::make_unique<MeasureProperty>();
-        }
-        originalConstraint_->UpdateMinSizeWithCheck(value);
+  void UpdateCalcMinSize(const CalcSize &value) override {
+    LayoutProperty::UpdateCalcMinSize(value);
+    if (!originalConstraint_) {
+      originalConstraint_ = std::make_unique<MeasureProperty>();
     }
+    originalConstraint_->UpdateMinSizeWithCheck(value);
+  }
 
-    void UpdateCalcMaxSize(const CalcSize& value) override
-    {
-        LayoutProperty::UpdateCalcMaxSize(value);
-        if (!originalConstraint_) {
-            originalConstraint_ = std::make_unique<MeasureProperty>();
-        }
-        originalConstraint_->UpdateMaxSizeWithCheck(value);
+  void UpdateCalcMaxSize(const CalcSize &value) override {
+    LayoutProperty::UpdateCalcMaxSize(value);
+    if (!originalConstraint_) {
+      originalConstraint_ = std::make_unique<MeasureProperty>();
     }
+    originalConstraint_->UpdateMaxSizeWithCheck(value);
+  }
 
-    void UpdateItemCalcMinSize(const CalcSize& value)
-    {
-        LayoutProperty::UpdateCalcMinSize(value);
-    }
+  void UpdateItemCalcMinSize(const CalcSize &value) {
+    LayoutProperty::UpdateCalcMinSize(value);
+  }
 
-    void UpdateItemCalcMaxSize(const CalcSize& value)
-    {
-        LayoutProperty::UpdateCalcMaxSize(value);
-    }
+  void UpdateItemCalcMaxSize(const CalcSize &value) {
+    LayoutProperty::UpdateCalcMaxSize(value);
+  }
 
-    std::optional<CalcSize> GetMinSize() const
-    {
-        if (originalConstraint_) {
-            return originalConstraint_->minSize;
-        }
-        return std::optional<CalcSize>();
+  std::optional<CalcSize> GetMinSize() const {
+    if (originalConstraint_) {
+      return originalConstraint_->minSize;
     }
+    return std::optional<CalcSize>();
+  }
 
-    std::optional<CalcSize> GetMaxSize() const
-    {
-        if (originalConstraint_) {
-            return originalConstraint_->maxSize;
-        }
-        return std::optional<CalcSize>();
+  std::optional<CalcSize> GetMaxSize() const {
+    if (originalConstraint_) {
+      return originalConstraint_->maxSize;
     }
+    return std::optional<CalcSize>();
+  }
 
-    bool HasLayoutConstraint() const
-    {
-        return originalConstraint_ != nullptr;
-    }
+  bool HasLayoutConstraint() const { return originalConstraint_ != nullptr; }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(WaterFlowItemLayoutProperty);
-    std::unique_ptr<MeasureProperty> originalConstraint_;
+  ACE_DISALLOW_COPY_AND_MOVE(WaterFlowItemLayoutProperty);
+  std::unique_ptr<MeasureProperty> originalConstraint_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WATERFLOW_WATER_FLOW_ITEM_LAYOUT_PROPERTY_H

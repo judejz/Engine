@@ -18,22 +18,21 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectPopup::InspectPopup(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectPopup::InspectPopup(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectPopup::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("placement", "bottom"));
-    attrs_.insert(std::make_pair("keepalive", "false"));
-    attrs_.insert(std::make_pair("clickable", "true"));
-    attrs_.insert(std::make_pair("arrowoffset", "0"));
-    attrs_.insert(std::make_pair("disabled", "false"));
+void InspectPopup::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("placement", "bottom"));
+  attrs_.insert(std::make_pair("keepalive", "false"));
+  attrs_.insert(std::make_pair("clickable", "true"));
+  attrs_.insert(std::make_pair("arrowoffset", "0"));
+  attrs_.insert(std::make_pair("disabled", "false"));
 
-    // add for the styles
-    styles_.insert(std::make_pair("mask-color", "#00000000"));
-    styles_.erase("flex-grow");
-    styles_.erase("flex-shrink");
-    styles_.erase("position");
+  // add for the styles
+  styles_.insert(std::make_pair("mask-color", "#00000000"));
+  styles_.erase("flex-grow");
+  styles_.erase("flex-shrink");
+  styles_.erase("position");
 }
 } // namespace OHOS::Ace::Framework

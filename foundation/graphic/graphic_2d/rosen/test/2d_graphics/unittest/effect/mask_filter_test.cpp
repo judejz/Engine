@@ -25,10 +25,10 @@ namespace Rosen {
 namespace Drawing {
 class MaskFilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void MaskFilterTest::SetUpTestCase() {}
@@ -43,10 +43,9 @@ void MaskFilterTest::TearDown() {}
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(MaskFilterTest, CreateBlurMaskFilter001, TestSize.Level1)
-{
-    auto maskFilter = MaskFilter::CreateBlurMaskFilter(BlurType::NORMAL, 0.5f);
-    EXPECT_TRUE(maskFilter != nullptr);
+HWTEST_F(MaskFilterTest, CreateBlurMaskFilter001, TestSize.Level1) {
+  auto maskFilter = MaskFilter::CreateBlurMaskFilter(BlurType::NORMAL, 0.5f);
+  EXPECT_TRUE(maskFilter != nullptr);
 }
 
 /**
@@ -56,10 +55,9 @@ HWTEST_F(MaskFilterTest, CreateBlurMaskFilter001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(MaskFilterTest, CreateBlurMaskFilter002, TestSize.Level1)
-{
-    auto maskFilter = MaskFilter::CreateBlurMaskFilter(BlurType::OUTER, 0.2f);
-    EXPECT_TRUE(maskFilter != nullptr);
+HWTEST_F(MaskFilterTest, CreateBlurMaskFilter002, TestSize.Level1) {
+  auto maskFilter = MaskFilter::CreateBlurMaskFilter(BlurType::OUTER, 0.2f);
+  EXPECT_TRUE(maskFilter != nullptr);
 }
 
 /**
@@ -69,10 +67,10 @@ HWTEST_F(MaskFilterTest, CreateBlurMaskFilter002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(MaskFilterTest, NoAgrsConstructor001, TestSize.Level1)
-{
-    auto maskFilter = std::make_unique<MaskFilter>(MaskFilter::FilterType::BLUR, BlurType::NORMAL, 0.2f);
-    EXPECT_TRUE(maskFilter != nullptr);
+HWTEST_F(MaskFilterTest, NoAgrsConstructor001, TestSize.Level1) {
+  auto maskFilter = std::make_unique<MaskFilter>(MaskFilter::FilterType::BLUR,
+                                                 BlurType::NORMAL, 0.2f);
+  EXPECT_TRUE(maskFilter != nullptr);
 }
 
 /**
@@ -82,10 +80,10 @@ HWTEST_F(MaskFilterTest, NoAgrsConstructor001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(MaskFilterTest, NoAgrsConstructor002, TestSize.Level1)
-{
-    auto maskFilter = std::make_unique<MaskFilter>(MaskFilter::FilterType::NO_TYPE, BlurType::NORMAL, 0.4f);
-    EXPECT_TRUE(maskFilter != nullptr);
+HWTEST_F(MaskFilterTest, NoAgrsConstructor002, TestSize.Level1) {
+  auto maskFilter = std::make_unique<MaskFilter>(
+      MaskFilter::FilterType::NO_TYPE, BlurType::NORMAL, 0.4f);
+  EXPECT_TRUE(maskFilter != nullptr);
 }
 
 /**
@@ -95,12 +93,12 @@ HWTEST_F(MaskFilterTest, NoAgrsConstructor002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(MaskFilterTest, AgrsConstructor001, TestSize.Level1)
-{
-    MaskFilter::FilterType filterType = MaskFilter::FilterType::NO_TYPE;
-    auto maskFilter = std::make_unique<MaskFilter>(filterType, BlurType::SOLID, 0.5f);
-    ASSERT_TRUE(maskFilter != nullptr);
-    EXPECT_EQ(filterType, maskFilter->GetType());
+HWTEST_F(MaskFilterTest, AgrsConstructor001, TestSize.Level1) {
+  MaskFilter::FilterType filterType = MaskFilter::FilterType::NO_TYPE;
+  auto maskFilter =
+      std::make_unique<MaskFilter>(filterType, BlurType::SOLID, 0.5f);
+  ASSERT_TRUE(maskFilter != nullptr);
+  EXPECT_EQ(filterType, maskFilter->GetType());
 }
 
 /**
@@ -110,12 +108,12 @@ HWTEST_F(MaskFilterTest, AgrsConstructor001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(MaskFilterTest, AgrsConstructor002, TestSize.Level1)
-{
-    MaskFilter::FilterType filterType = MaskFilter::FilterType::BLUR;
-    auto maskFilter = std::make_unique<MaskFilter>(filterType, BlurType::OUTER, 15.5f);
-    ASSERT_TRUE(maskFilter != nullptr);
-    EXPECT_EQ(filterType, maskFilter->GetType());
+HWTEST_F(MaskFilterTest, AgrsConstructor002, TestSize.Level1) {
+  MaskFilter::FilterType filterType = MaskFilter::FilterType::BLUR;
+  auto maskFilter =
+      std::make_unique<MaskFilter>(filterType, BlurType::OUTER, 15.5f);
+  ASSERT_TRUE(maskFilter != nullptr);
+  EXPECT_EQ(filterType, maskFilter->GetType());
 }
 } // namespace Drawing
 } // namespace Rosen

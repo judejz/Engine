@@ -16,8 +16,8 @@
 #ifndef RENDER_SERVICE_CLIENT_CORE_RENDER_RS_RENDER_THREAD_VISITOR_H
 #define RENDER_SERVICE_CLIENT_CORE_RENDER_RS_RENDER_THREAD_VISITOR_H
 
-#include <memory>
 #include <map>
+#include <memory>
 #include <set>
 
 #include "pipeline/rs_dirty_region_manager.h"
@@ -37,85 +37,94 @@ class RSRenderNode;
 
 class RSRenderThreadVisitor : public RSNodeVisitor {
 public:
-    RSRenderThreadVisitor();
-    virtual ~RSRenderThreadVisitor();
+  RSRenderThreadVisitor();
+  virtual ~RSRenderThreadVisitor();
 
-    void PrepareChildren(RSRenderNode& node) override;
-    void PrepareCanvasRenderNode(RSCanvasRenderNode& node) override;
-    void PrepareDisplayRenderNode(RSDisplayRenderNode& node) override {}
-    void PrepareProxyRenderNode(RSProxyRenderNode& node) override {}
-    void PrepareRootRenderNode(RSRootRenderNode& node) override;
-    void PrepareSurfaceRenderNode(RSSurfaceRenderNode& node) override;
-    void PrepareEffectRenderNode(RSEffectRenderNode& node) override;
+  void PrepareChildren(RSRenderNode &node) override;
+  void PrepareCanvasRenderNode(RSCanvasRenderNode &node) override;
+  void PrepareDisplayRenderNode(RSDisplayRenderNode &node) override {}
+  void PrepareProxyRenderNode(RSProxyRenderNode &node) override {}
+  void PrepareRootRenderNode(RSRootRenderNode &node) override;
+  void PrepareSurfaceRenderNode(RSSurfaceRenderNode &node) override;
+  void PrepareEffectRenderNode(RSEffectRenderNode &node) override;
 
-    void ProcessChildren(RSRenderNode& node) override;
-    void ProcessCanvasRenderNode(RSCanvasRenderNode& node) override;
-    void ProcessDisplayRenderNode(RSDisplayRenderNode& node) override {}
-    void ProcessProxyRenderNode(RSProxyRenderNode& node) override;
-    void ProcessRootRenderNode(RSRootRenderNode& node) override;
-    void ProcessSurfaceRenderNode(RSSurfaceRenderNode& node) override;
-    void ProcessEffectRenderNode(RSEffectRenderNode& node) override;
+  void ProcessChildren(RSRenderNode &node) override;
+  void ProcessCanvasRenderNode(RSCanvasRenderNode &node) override;
+  void ProcessDisplayRenderNode(RSDisplayRenderNode &node) override {}
+  void ProcessProxyRenderNode(RSProxyRenderNode &node) override;
+  void ProcessRootRenderNode(RSRootRenderNode &node) override;
+  void ProcessSurfaceRenderNode(RSSurfaceRenderNode &node) override;
+  void ProcessEffectRenderNode(RSEffectRenderNode &node) override;
 
-    void AddSurfaceChangedCallBack(uint64_t id,
-        const std::function<void(float, float, float, float)>& callback) override;
-    void RemoveSurfaceChangedCallBack(uint64_t id) override;
+  void AddSurfaceChangedCallBack(
+      uint64_t id,
+      const std::function<void(float, float, float, float)> &callback) override;
+  void RemoveSurfaceChangedCallBack(uint64_t id) override;
 
-    // Partial render status and renderForce flag should be updated by rt thread
-    void SetPartialRenderStatus(PartialRenderType status, bool isRenderForced);
+  // Partial render status and renderForce flag should be updated by rt thread
+  void SetPartialRenderStatus(PartialRenderType status, bool isRenderForced);
+
 private:
-    enum class RSPaintStyle {
-        FILL,
-        STROKE
-    };
-    void DrawRectOnCanvas(const RectI& dirtyRect, const Drawing::ColorQuad color, RSPaintStyle fillType, float alpha,
-        int strokeWidth = 6);
-    void DrawDirtyRegion();
-    // Update damageRegion based on buffer age, and then set it through egl api
+  enum class RSPaintStyle { FILL, STROKE };
+  void DrawRectOnCanvas(const RectI &dirtyRect, const Drawing::ColorQuad color,
+                        RSPaintStyle fillType, float alpha,
+                        int strokeWidth = 6);
+  void DrawDirtyRegion();
+  // Update damageRegion based on buffer age, and then set it through egl api
 #ifdef NEW_RENDER_CONTEXT
-    void UpdateDirtyAndSetEGLDamageRegion(std::shared_ptr<RSRenderSurface>& surface);
+  void
+  UpdateDirtyAndSetEGLDamageRegion(std::shared_ptr<RSRenderSurface> &surface);
 #else
-    void UpdateDirtyAndSetEGLDamageRegion(std::unique_ptr<RSSurfaceFrame>& surfaceFrame);
+  void UpdateDirtyAndSetEGLDamageRegion(
+      std::unique_ptr<RSSurfaceFrame> &surfaceFrame);
 #endif
-    // Reset and update children node's info like outOfParent and isRemoveChild
-    void ResetAndPrepareChildrenNode(RSRenderNode& node, std::shared_ptr<RSBaseRenderNode> nodeParent);
-    void ProcessSurfaceViewInRT(RSSurfaceRenderNode& node);
-    Drawing::Matrix CacRotationFromTransformType(GraphicTransformType transform, RectF& bounds);
-    GraphicTransformType GetFlipTransform(GraphicTransformType transform);
-    void FlipMatrix(GraphicTransformType transform, Drawing::Matrix& matrix, const RectF& bounds);
+  // Reset and update children node's info like outOfParent and isRemoveChild
+  void
+  ResetAndPrepareChildrenNode(RSRenderNode &node,
+                              std::shared_ptr<RSBaseRenderNode> nodeParent);
+  void ProcessSurfaceViewInRT(RSSurfaceRenderNode &node);
+  Drawing::Matrix CacRotationFromTransformType(GraphicTransformType transform,
+                                               RectF &bounds);
+  GraphicTransformType GetFlipTransform(GraphicTransformType transform);
+  void FlipMatrix(GraphicTransformType transform, Drawing::Matrix &matrix,
+                  const RectF &bounds);
 
-    bool UpdateAnimatePropertyCacheSurface(RSRenderNode& node);
-    void ProcessShadowFirst(RSRenderNode& node);
+  bool UpdateAnimatePropertyCacheSurface(RSRenderNode &node);
+  void ProcessShadowFirst(RSRenderNode &node);
 
-    std::shared_ptr<RSDirtyRegionManager> curDirtyManager_;
-    bool isRenderForced_ = false;
-    bool isEglSetDamageRegion_ = false;
-    bool isOpDropped_ = false;
-    DirtyRegionDebugType dfxDirtyType_ = DirtyRegionDebugType::DISABLED;
-    PartialRenderType partialRenderStatus_ = PartialRenderType::DISABLED;
-    RectI curDirtyRegion_ = RectI();
-    bool dirtyFlag_ = false;
-    bool isIdle_ = true;
-    std::shared_ptr<RSPaintFilterCanvas> canvas_ = nullptr;
-    uint32_t queueSize_ = 0;
-    uint64_t uiTimestamp_ = 0;
+  std::shared_ptr<RSDirtyRegionManager> curDirtyManager_;
+  bool isRenderForced_ = false;
+  bool isEglSetDamageRegion_ = false;
+  bool isOpDropped_ = false;
+  DirtyRegionDebugType dfxDirtyType_ = DirtyRegionDebugType::DISABLED;
+  PartialRenderType partialRenderStatus_ = PartialRenderType::DISABLED;
+  RectI curDirtyRegion_ = RectI();
+  bool dirtyFlag_ = false;
+  bool isIdle_ = true;
+  std::shared_ptr<RSPaintFilterCanvas> canvas_ = nullptr;
+  uint32_t queueSize_ = 0;
+  uint64_t uiTimestamp_ = 0;
 
-    void ClipHoleForSurfaceNode(RSSurfaceRenderNode& node);
+  void ClipHoleForSurfaceNode(RSSurfaceRenderNode &node);
 
-    RectF surfaceNodeParentBoundsRect_;
-    std::vector<NodeId> childSurfaceNodeIds_;
-    Drawing::Matrix parentSurfaceNodeMatrix_;
-    // record parent surfaceNode to update absMatrix
-    std::shared_ptr<RSRenderNode> parentSurfaceNode_ = nullptr;
-    std::optional<Drawing::RectI> effectRegion_ = std::nullopt;
-    std::vector<std::shared_ptr<Drawing::DrawCmdList>> drawCmdListVector_;
+  RectF surfaceNodeParentBoundsRect_;
+  std::vector<NodeId> childSurfaceNodeIds_;
+  Drawing::Matrix parentSurfaceNodeMatrix_;
+  // record parent surfaceNode to update absMatrix
+  std::shared_ptr<RSRenderNode> parentSurfaceNode_ = nullptr;
+  std::optional<Drawing::RectI> effectRegion_ = std::nullopt;
+  std::vector<std::shared_ptr<Drawing::DrawCmdList>> drawCmdListVector_;
 
-    std::map<NodeId, std::function<void(float, float, float, float)>> surfaceCallbacks_;
+  std::map<NodeId, std::function<void(float, float, float, float)>>
+      surfaceCallbacks_;
 
-    static void SendCommandFromRT(std::unique_ptr<RSCommand>& command, NodeId nodeId, FollowType followType);
-    static bool IsValidRootRenderNode(RSRootRenderNode& node);
+  static void SendCommandFromRT(std::unique_ptr<RSCommand> &command,
+                                NodeId nodeId, FollowType followType);
+  static bool IsValidRootRenderNode(RSRootRenderNode &node);
+
 private:
-    void ProcessTextureSurfaceRenderNode(RSSurfaceRenderNode& node);
-    void ProcessOtherSurfaceRenderNode(RSSurfaceRenderNode& node);
+  void ProcessTextureSurfaceRenderNode(RSSurfaceRenderNode &node);
+  void ProcessOtherSurfaceRenderNode(RSSurfaceRenderNode &node);
 };
 } // namespace Rosen
 } // namespace OHOS

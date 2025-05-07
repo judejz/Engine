@@ -17,46 +17,37 @@
 
 namespace OHOS {
 namespace Rosen {
-GaussianBlurFilter::GaussianBlurFilter()
-{
-    downSampleFilter_ = new ScaleFilter();
-    downSampleFilter_->SetScale(DOWNSAMPLE_FACTOR);
-    upSampleFilter_ = new ScaleFilter();
-    upSampleFilter_->SetScale(INVERSE_DOWNSAMPLE_FACTOR);
-    horizontalBlurFilter_ = new HorizontalBlurFilter();
-    verticalBlurFilter_ = new VerticalBlurFilter();
+GaussianBlurFilter::GaussianBlurFilter() {
+  downSampleFilter_ = new ScaleFilter();
+  downSampleFilter_->SetScale(DOWNSAMPLE_FACTOR);
+  upSampleFilter_ = new ScaleFilter();
+  upSampleFilter_->SetScale(INVERSE_DOWNSAMPLE_FACTOR);
+  horizontalBlurFilter_ = new HorizontalBlurFilter();
+  verticalBlurFilter_ = new VerticalBlurFilter();
 }
 
-GaussianBlurFilter::~GaussianBlurFilter()
-{
-    delete downSampleFilter_;
-    delete upSampleFilter_;
-    delete horizontalBlurFilter_;
-    delete verticalBlurFilter_;
+GaussianBlurFilter::~GaussianBlurFilter() {
+  delete downSampleFilter_;
+  delete upSampleFilter_;
+  delete horizontalBlurFilter_;
+  delete verticalBlurFilter_;
 }
 
-void GaussianBlurFilter::DoProcess(ProcessData& data)
-{
-    downSampleFilter_->Process(data);
-    horizontalBlurFilter_->Process(data);
-    verticalBlurFilter_->Process(data);
-    upSampleFilter_->Process(data);
+void GaussianBlurFilter::DoProcess(ProcessData &data) {
+  downSampleFilter_->Process(data);
+  horizontalBlurFilter_->Process(data);
+  verticalBlurFilter_->Process(data);
+  upSampleFilter_->Process(data);
 }
 
-void GaussianBlurFilter::SetValue(const std::string& key, std::shared_ptr<void> value, int size)
-{
-    horizontalBlurFilter_->SetValue(key, value, size);
-    verticalBlurFilter_->SetValue(key, value, size);
+void GaussianBlurFilter::SetValue(const std::string &key,
+                                  std::shared_ptr<void> value, int size) {
+  horizontalBlurFilter_->SetValue(key, value, size);
+  verticalBlurFilter_->SetValue(key, value, size);
 }
 
-std::string GaussianBlurFilter::GetVertexShader()
-{
-    return std::string();
-}
+std::string GaussianBlurFilter::GetVertexShader() { return std::string(); }
 
-std::string GaussianBlurFilter::GetFragmentShader()
-{
-    return std::string();
-}
-} // namespcae Rosen
+std::string GaussianBlurFilter::GetFragmentShader() { return std::string(); }
+} // namespace Rosen
 } // namespace OHOS

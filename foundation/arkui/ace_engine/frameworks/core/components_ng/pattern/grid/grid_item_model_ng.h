@@ -24,25 +24,26 @@ namespace OHOS::Ace::NG {
 
 class ACE_EXPORT GridItemModelNG : public OHOS::Ace::GridItemModel {
 public:
-    void Create(GridItemStyle gridItemStyle) override;
-    void Create(std::function<void(int32_t)>&& deepRenderFunc, bool isLazy, GridItemStyle gridItemStyle) override;
-    void SetRowStart(int32_t value) override;
-    void SetRowEnd(int32_t value) override;
-    void SetColumnStart(int32_t value) override;
-    void SetColumnEnd(int32_t value) override;
-    void SetForceRebuild(bool value) override;
-    void SetSelectable(bool value) override;
-    void SetSelected(bool selected) override;
-    void SetSelectChangeEvent(std::function<void(bool)>&& changeEvent) override;
-    void SetOnSelect(SelectFunc&& onSelect) override;
+  void Create(GridItemStyle gridItemStyle) override;
+  void Create(std::function<void(int32_t)> &&deepRenderFunc, bool isLazy,
+              GridItemStyle gridItemStyle) override;
+  void SetRowStart(int32_t value) override;
+  void SetRowEnd(int32_t value) override;
+  void SetColumnStart(int32_t value) override;
+  void SetColumnEnd(int32_t value) override;
+  void SetForceRebuild(bool value) override;
+  void SetSelectable(bool value) override;
+  void SetSelected(bool selected) override;
+  void SetSelectChangeEvent(std::function<void(bool)> &&changeEvent) override;
+  void SetOnSelect(SelectFunc &&onSelect) override;
 
-    static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
-    static void SetSelectable(FrameNode* frameNode, bool selectable);
-    static void SetSelected(FrameNode* frameNode, bool selected);
-    static void SetRowStart(FrameNode* frameNode, int32_t rowStart);
-    static void SetRowEnd(FrameNode* frameNode, int32_t rowEnd);
-    static void SetColumnStart(FrameNode* frameNode, int32_t columnStart);
-    static void SetColumnEnd(FrameNode* frameNode, int32_t columnEnd);
+  static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
+  static void SetSelectable(FrameNode *frameNode, bool selectable);
+  static void SetSelected(FrameNode *frameNode, bool selected);
+  static void SetRowStart(FrameNode *frameNode, int32_t rowStart);
+  static void SetRowEnd(FrameNode *frameNode, int32_t rowEnd);
+  static void SetColumnStart(FrameNode *frameNode, int32_t columnStart);
+  static void SetColumnEnd(FrameNode *frameNode, int32_t columnEnd);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_GRID_GRID_ITEM_MODEL_NG_H

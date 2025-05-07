@@ -22,35 +22,34 @@
 namespace OHOS::Ace::Framework {
 
 class DOMSwitch final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMSwitch, DOMNode);
+  DECLARE_ACE_TYPE(DOMSwitch, DOMNode);
 
 public:
-    DOMSwitch(NodeId nodeId, const std::string& nodeName);
-    ~DOMSwitch() override = default;
+  DOMSwitch(NodeId nodeId, const std::string &nodeName);
+  ~DOMSwitch() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return switchChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override { return switchChild_; }
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
-    void ResetInitializedStyle() override;
+  void ResetInitializedStyle() override;
 
 protected:
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
-    void PrepareSpecializedComponent() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
+  void PrepareSpecializedComponent() override;
 
 private:
-    std::string textOn_;
-    std::string textOff_;
-    TextStyle textStyle_;
-    EventMarker changeEvent_;
-    RefPtr<SwitchComponent> switchChild_;
+  std::string textOn_;
+  std::string textOff_;
+  TextStyle textStyle_;
+  EventMarker changeEvent_;
+  RefPtr<SwitchComponent> switchChild_;
 
-    void PrepareCheckedListener();
+  void PrepareCheckedListener();
 };
 
 } // namespace OHOS::Ace::Framework

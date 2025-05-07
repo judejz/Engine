@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
 #include "skia_adapter/skia_matrix.h"
 #include "utils/matrix.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -26,10 +26,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaMatrixTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaMatrixTest::SetUpTestCase() {}
@@ -43,13 +43,12 @@ void SkiaMatrixTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(SkiaMatrixTest, Multiply001, TestSize.Level1)
-{
-    Matrix matrix1;
-    Matrix matrix2;
-    SkiaMatrix skiaMatrix;
-    skiaMatrix.Multiply(matrix1, matrix2);
-    EXPECT_EQ(skiaMatrix.Get(0), 1);
+HWTEST_F(SkiaMatrixTest, Multiply001, TestSize.Level1) {
+  Matrix matrix1;
+  Matrix matrix2;
+  SkiaMatrix skiaMatrix;
+  skiaMatrix.Multiply(matrix1, matrix2);
+  EXPECT_EQ(skiaMatrix.Get(0), 1);
 }
 
 /**
@@ -58,16 +57,15 @@ HWTEST_F(SkiaMatrixTest, Multiply001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(SkiaMatrixTest, MapPoints001, TestSize.Level1)
-{
-    PointF point1;
-    PointF point2;
-    std::vector<Point> dst { point1 };
-    std::vector<Point> src { point2 };
-    SkiaMatrix skiaMatrix;
-    skiaMatrix.MapPoints(dst, src, 0);
-    skiaMatrix.MapPoints(dst, src, 1);
-    EXPECT_EQ(skiaMatrix.Get(0), 1);
+HWTEST_F(SkiaMatrixTest, MapPoints001, TestSize.Level1) {
+  PointF point1;
+  PointF point2;
+  std::vector<Point> dst{point1};
+  std::vector<Point> src{point2};
+  SkiaMatrix skiaMatrix;
+  skiaMatrix.MapPoints(dst, src, 0);
+  skiaMatrix.MapPoints(dst, src, 1);
+  EXPECT_EQ(skiaMatrix.Get(0), 1);
 }
 
 /**
@@ -76,12 +74,11 @@ HWTEST_F(SkiaMatrixTest, MapPoints001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(SkiaMatrixTest, Equals001, TestSize.Level1)
-{
-    Matrix matrix1;
-    Matrix matrix2;
-    SkiaMatrix skiaMatrix;
-    EXPECT_EQ(skiaMatrix.Equals(matrix1, matrix2), true);
+HWTEST_F(SkiaMatrixTest, Equals001, TestSize.Level1) {
+  Matrix matrix1;
+  Matrix matrix2;
+  SkiaMatrix skiaMatrix;
+  EXPECT_EQ(skiaMatrix.Equals(matrix1, matrix2), true);
 }
 
 /**
@@ -90,10 +87,9 @@ HWTEST_F(SkiaMatrixTest, Equals001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaMatrixTest, Scale001, TestSize.Level1)
-{
-    SkiaMatrix skiaMatrix;
-    skiaMatrix.Scale(2, 2, 2, 2); // 2: sx, sy, px, py
+HWTEST_F(SkiaMatrixTest, Scale001, TestSize.Level1) {
+  SkiaMatrix skiaMatrix;
+  skiaMatrix.Scale(2, 2, 2, 2); // 2: sx, sy, px, py
 }
 
 /**
@@ -102,10 +98,9 @@ HWTEST_F(SkiaMatrixTest, Scale001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaMatrixTest, PreRotate001, TestSize.Level1)
-{
-    SkiaMatrix skiaMatrix;
-    skiaMatrix.PreRotate(90); // 90: degree
+HWTEST_F(SkiaMatrixTest, PreRotate001, TestSize.Level1) {
+  SkiaMatrix skiaMatrix;
+  skiaMatrix.PreRotate(90); // 90: degree
 }
 
 /**
@@ -114,10 +109,9 @@ HWTEST_F(SkiaMatrixTest, PreRotate001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaMatrixTest, PreRotate002, TestSize.Level1)
-{
-    SkiaMatrix skiaMatrix;
-    skiaMatrix.PreRotate(90, 0, 0); // 90: degree
+HWTEST_F(SkiaMatrixTest, PreRotate002, TestSize.Level1) {
+  SkiaMatrix skiaMatrix;
+  skiaMatrix.PreRotate(90, 0, 0); // 90: degree
 }
 
 /**
@@ -126,10 +120,9 @@ HWTEST_F(SkiaMatrixTest, PreRotate002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaMatrixTest, PostRotate001, TestSize.Level1)
-{
-    SkiaMatrix skiaMatrix;
-    skiaMatrix.PostRotate(90); // 90: degree
+HWTEST_F(SkiaMatrixTest, PostRotate001, TestSize.Level1) {
+  SkiaMatrix skiaMatrix;
+  skiaMatrix.PostRotate(90); // 90: degree
 }
 
 /**
@@ -138,10 +131,9 @@ HWTEST_F(SkiaMatrixTest, PostRotate001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaMatrixTest, PostTranslate001, TestSize.Level1)
-{
-    SkiaMatrix skiaMatrix;
-    skiaMatrix.PostTranslate(100, 100); // 100: dx, dy
+HWTEST_F(SkiaMatrixTest, PostTranslate001, TestSize.Level1) {
+  SkiaMatrix skiaMatrix;
+  skiaMatrix.PostTranslate(100, 100); // 100: dx, dy
 }
 
 /**
@@ -150,10 +142,9 @@ HWTEST_F(SkiaMatrixTest, PostTranslate001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaMatrixTest, PreScale001, TestSize.Level1)
-{
-    SkiaMatrix skiaMatrix;
-    skiaMatrix.PreScale(2, 2); // 2: sx, sy
+HWTEST_F(SkiaMatrixTest, PreScale001, TestSize.Level1) {
+  SkiaMatrix skiaMatrix;
+  skiaMatrix.PreScale(2, 2); // 2: sx, sy
 }
 
 /**
@@ -162,10 +153,9 @@ HWTEST_F(SkiaMatrixTest, PreScale001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaMatrixTest, PostScale001, TestSize.Level1)
-{
-    SkiaMatrix skiaMatrix;
-    skiaMatrix.PostScale(2, 2); // 2: sx, sy
+HWTEST_F(SkiaMatrixTest, PostScale001, TestSize.Level1) {
+  SkiaMatrix skiaMatrix;
+  skiaMatrix.PostScale(2, 2); // 2: sx, sy
 }
 
 /**
@@ -174,11 +164,10 @@ HWTEST_F(SkiaMatrixTest, PostScale001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaMatrixTest, PreConcat001, TestSize.Level1)
-{
-    SkiaMatrix skiaMatrix;
-    Matrix44 matrix44;
-    skiaMatrix.PreConcat(matrix44);
+HWTEST_F(SkiaMatrixTest, PreConcat001, TestSize.Level1) {
+  SkiaMatrix skiaMatrix;
+  Matrix44 matrix44;
+  skiaMatrix.PreConcat(matrix44);
 }
 
 /**
@@ -187,11 +176,10 @@ HWTEST_F(SkiaMatrixTest, PreConcat001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaMatrixTest, PostConcat001, TestSize.Level1)
-{
-    SkiaMatrix skiaMatrix;
-    Matrix matrix;
-    skiaMatrix.PostConcat(matrix);
+HWTEST_F(SkiaMatrixTest, PostConcat001, TestSize.Level1) {
+  SkiaMatrix skiaMatrix;
+  Matrix matrix;
+  skiaMatrix.PostConcat(matrix);
 }
 
 /**
@@ -200,11 +188,10 @@ HWTEST_F(SkiaMatrixTest, PostConcat001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaMatrixTest, PostConcat002, TestSize.Level1)
-{
-    SkiaMatrix skiaMatrix;
-    Matrix44 matrix44;
-    skiaMatrix.PostConcat(matrix44);
+HWTEST_F(SkiaMatrixTest, PostConcat002, TestSize.Level1) {
+  SkiaMatrix skiaMatrix;
+  Matrix44 matrix44;
+  skiaMatrix.PostConcat(matrix44);
 }
 
 /**
@@ -213,16 +200,15 @@ HWTEST_F(SkiaMatrixTest, PostConcat002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaMatrixTest, SetMatrix001, TestSize.Level1)
-{
-    SkiaMatrix skiaMatrix;
-    skiaMatrix.SetMatrix(5, 5, 5, 5, 5, 5, 5, 5, 5);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_X) == 5);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_X) == 5);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::SCALE_X) == 5);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::SCALE_Y) == 5);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_X) == 5);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_Y) == 5);
+HWTEST_F(SkiaMatrixTest, SetMatrix001, TestSize.Level1) {
+  SkiaMatrix skiaMatrix;
+  skiaMatrix.SetMatrix(5, 5, 5, 5, 5, 5, 5, 5, 5);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_X) == 5);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_X) == 5);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::SCALE_X) == 5);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::SCALE_Y) == 5);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_X) == 5);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_Y) == 5);
 }
 
 /**
@@ -231,12 +217,11 @@ HWTEST_F(SkiaMatrixTest, SetMatrix001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaMatrixTest, SetSkew001, TestSize.Level1)
-{
-    SkiaMatrix skiaMatrix;
-    skiaMatrix.SetSkew(10.0, 10.0);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_X) == 10);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_Y) == 10);
+HWTEST_F(SkiaMatrixTest, SetSkew001, TestSize.Level1) {
+  SkiaMatrix skiaMatrix;
+  skiaMatrix.SetSkew(10.0, 10.0);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_X) == 10);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_Y) == 10);
 }
 
 /**
@@ -245,14 +230,13 @@ HWTEST_F(SkiaMatrixTest, SetSkew001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaMatrixTest, SetSkew002, TestSize.Level1)
-{
-    SkiaMatrix skiaMatrix;
-    skiaMatrix.SetSkew(10.0, 10.0, 20.0, 20);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_X) == 10);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_Y) == 10);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_X) == -10*20);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_Y) == -10*20);
+HWTEST_F(SkiaMatrixTest, SetSkew002, TestSize.Level1) {
+  SkiaMatrix skiaMatrix;
+  skiaMatrix.SetSkew(10.0, 10.0, 20.0, 20);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_X) == 10);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_Y) == 10);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_X) == -10 * 20);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_Y) == -10 * 20);
 }
 
 /**
@@ -261,12 +245,11 @@ HWTEST_F(SkiaMatrixTest, SetSkew002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaMatrixTest, PreSkew001, TestSize.Level1)
-{
-    SkiaMatrix skiaMatrix;
-    skiaMatrix.PreSkew(5.0, 5.0);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_X) == 5);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_Y) == 5);
+HWTEST_F(SkiaMatrixTest, PreSkew001, TestSize.Level1) {
+  SkiaMatrix skiaMatrix;
+  skiaMatrix.PreSkew(5.0, 5.0);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_X) == 5);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_Y) == 5);
 }
 
 /**
@@ -275,14 +258,13 @@ HWTEST_F(SkiaMatrixTest, PreSkew001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaMatrixTest, PreSkew002, TestSize.Level1)
-{
-    SkiaMatrix skiaMatrix;
-    skiaMatrix.PreSkew(10.0, 10.0, 20.0, 20);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_X) == 10);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_Y) == 10);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_X) == -10*20);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_Y) == -10*20);
+HWTEST_F(SkiaMatrixTest, PreSkew002, TestSize.Level1) {
+  SkiaMatrix skiaMatrix;
+  skiaMatrix.PreSkew(10.0, 10.0, 20.0, 20);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_X) == 10);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_Y) == 10);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_X) == -10 * 20);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_Y) == -10 * 20);
 }
 
 /**
@@ -291,12 +273,11 @@ HWTEST_F(SkiaMatrixTest, PreSkew002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaMatrixTest, PostSkew001, TestSize.Level1)
-{
-    SkiaMatrix skiaMatrix;
-    skiaMatrix.PostSkew(5.0, 5.0);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_X) == 5);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_Y) == 5);
+HWTEST_F(SkiaMatrixTest, PostSkew001, TestSize.Level1) {
+  SkiaMatrix skiaMatrix;
+  skiaMatrix.PostSkew(5.0, 5.0);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_X) == 5);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_Y) == 5);
 }
 
 /**
@@ -305,14 +286,13 @@ HWTEST_F(SkiaMatrixTest, PostSkew001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaMatrixTest, PostSkew002, TestSize.Level1)
-{
-    SkiaMatrix skiaMatrix;
-    skiaMatrix.PostSkew(10.0, 10.0, 20.0, 20);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_X) == 10);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_Y) == 10);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_X) == -10*20);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_Y) == -10*20);
+HWTEST_F(SkiaMatrixTest, PostSkew002, TestSize.Level1) {
+  SkiaMatrix skiaMatrix;
+  skiaMatrix.PostSkew(10.0, 10.0, 20.0, 20);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_X) == 10);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_Y) == 10);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_X) == -10 * 20);
+  ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_Y) == -10 * 20);
 }
 
 /**
@@ -321,11 +301,10 @@ HWTEST_F(SkiaMatrixTest, PostSkew002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaMatrixTest, Invert001, TestSize.Level1)
-{
-    SkiaMatrix skiaMatrix;
-    Matrix inverse;
-    ASSERT_TRUE(skiaMatrix.Invert(inverse) == true);
+HWTEST_F(SkiaMatrixTest, Invert001, TestSize.Level1) {
+  SkiaMatrix skiaMatrix;
+  Matrix inverse;
+  ASSERT_TRUE(skiaMatrix.Invert(inverse) == true);
 }
 
 } // namespace Drawing

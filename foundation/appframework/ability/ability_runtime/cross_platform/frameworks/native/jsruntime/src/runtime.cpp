@@ -20,16 +20,15 @@
 
 namespace OHOS {
 namespace AbilityRuntime {
-std::unique_ptr<Runtime> Runtime::Create(const Runtime::Options& options)
-{
-    switch (options.lang) {
-        case Runtime::Language::CJ:
-            return CJRuntime::Create(options);
-            break;
-        default:
-            return std::unique_ptr<Runtime>();
-            break;
-    }
+std::unique_ptr<Runtime> Runtime::Create(const Runtime::Options &options) {
+  switch (options.lang) {
+  case Runtime::Language::CJ:
+    return CJRuntime::Create(options);
+    break;
+  default:
+    return std::unique_ptr<Runtime>();
+    break;
+  }
 }
 } // namespace AbilityRuntime
 } // namespace OHOS

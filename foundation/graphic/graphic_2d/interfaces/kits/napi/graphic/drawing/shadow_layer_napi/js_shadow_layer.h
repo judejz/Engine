@@ -25,22 +25,25 @@ namespace OHOS::Rosen {
 namespace Drawing {
 class JsShadowLayer final {
 public:
-    explicit JsShadowLayer(std::shared_ptr<BlurDrawLooper> blurDrawLooper = nullptr)
-        : m_blurDrawLooper(blurDrawLooper) {}
-    ~JsShadowLayer();
+  explicit JsShadowLayer(
+      std::shared_ptr<BlurDrawLooper> blurDrawLooper = nullptr)
+      : m_blurDrawLooper(blurDrawLooper) {}
+  ~JsShadowLayer();
 
-    static napi_value Init(napi_env env, napi_value exportObj);
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void* nativeObject, void* finalize);
-    static void Finalizer(napi_env env, void* data, void* hint);
+  static napi_value Init(napi_env env, napi_value exportObj);
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *nativeObject, void *finalize);
+  static void Finalizer(napi_env env, void *data, void *hint);
 
-    static napi_value Create(napi_env env, napi_callback_info info);
-    std::shared_ptr<BlurDrawLooper> GetBlurDrawLooper();
+  static napi_value Create(napi_env env, napi_callback_info info);
+  std::shared_ptr<BlurDrawLooper> GetBlurDrawLooper();
 
 private:
-    static napi_value CreateLooper(napi_env env, const std::shared_ptr<BlurDrawLooper> blurDrawLooper);
-    static thread_local napi_ref constructor_;
-    std::shared_ptr<BlurDrawLooper> m_blurDrawLooper = nullptr;
+  static napi_value
+  CreateLooper(napi_env env,
+               const std::shared_ptr<BlurDrawLooper> blurDrawLooper);
+  static thread_local napi_ref constructor_;
+  std::shared_ptr<BlurDrawLooper> m_blurDrawLooper = nullptr;
 };
 } // namespace Drawing
 } // namespace OHOS::Rosen

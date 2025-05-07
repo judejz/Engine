@@ -23,53 +23,54 @@ namespace OHOS::Ace {
 
 using namespace Framework;
 
-void SvgImageDeclaration::InitSpecialized()
-{
-    AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_IMAGE_ATTR);
+void SvgImageDeclaration::InitSpecialized() {
+  AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_IMAGE_ATTR);
 }
 
-void SvgImageDeclaration::InitializeStyle()
-{
-    // self attribute must be initialized first. Otherwise, may be initialized as a base attribute.
-    MaybeResetAttribute<SvgImageAttribute>(AttributeTag::SPECIALIZED_ATTR);
+void SvgImageDeclaration::InitializeStyle() {
+  // self attribute must be initialized first. Otherwise, may be initialized as
+  // a base attribute.
+  MaybeResetAttribute<SvgImageAttribute>(AttributeTag::SPECIALIZED_ATTR);
 }
 
-bool SvgImageDeclaration::SetSpecializedAttr(const std::pair<std::string, std::string>& attr)
-{
-    static const LinearMapNode<void (*)(const std::string&, SvgImageDeclaration&)> attrs[] = {
-        { DOM_SVG_HEIGHT,
-            [](const std::string& val, SvgImageDeclaration& declaration) {
-                declaration.SetHeight(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_HREF,
-            [](const std::string& val, SvgImageDeclaration& declaration) {
-                declaration.SetHref(val);
-            } },
-        { DOM_SVG_WIDTH,
-            [](const std::string& val, SvgImageDeclaration& declaration) {
-                declaration.SetWidth(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_X,
-            [](const std::string& val, SvgImageDeclaration& declaration) {
-                declaration.SetX(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_XLINK_HREF,
-            [](const std::string& val, SvgImageDeclaration& declaration) {
-                declaration.SetHref(val);
-            } },
-        { DOM_SVG_Y,
-            [](const std::string& val, SvgImageDeclaration& declaration) {
-                declaration.SetY(declaration.ParseDimension(val));
-            } },
-    };
-    std::string key = attr.first;
-    StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);
-    auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), key.c_str());
-    if (attrIter != -1) {
-        attrs[attrIter].value(attr.second, *this);
-        return true;
-    }
-    return SvgBaseDeclaration::SetPresentationAttr(attr);
+bool SvgImageDeclaration::SetSpecializedAttr(
+    const std::pair<std::string, std::string> &attr) {
+  static const LinearMapNode<void (*)(const std::string &,
+                                      SvgImageDeclaration &)>
+      attrs[] = {
+          {DOM_SVG_HEIGHT,
+           [](const std::string &val, SvgImageDeclaration &declaration) {
+             declaration.SetHeight(declaration.ParseDimension(val));
+           }},
+          {DOM_SVG_HREF,
+           [](const std::string &val, SvgImageDeclaration &declaration) {
+             declaration.SetHref(val);
+           }},
+          {DOM_SVG_WIDTH,
+           [](const std::string &val, SvgImageDeclaration &declaration) {
+             declaration.SetWidth(declaration.ParseDimension(val));
+           }},
+          {DOM_SVG_X,
+           [](const std::string &val, SvgImageDeclaration &declaration) {
+             declaration.SetX(declaration.ParseDimension(val));
+           }},
+          {DOM_SVG_XLINK_HREF,
+           [](const std::string &val, SvgImageDeclaration &declaration) {
+             declaration.SetHref(val);
+           }},
+          {DOM_SVG_Y,
+           [](const std::string &val, SvgImageDeclaration &declaration) {
+             declaration.SetY(declaration.ParseDimension(val));
+           }},
+      };
+  std::string key = attr.first;
+  StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);
+  auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), key.c_str());
+  if (attrIter != -1) {
+    attrs[attrIter].value(attr.second, *this);
+    return true;
+  }
+  return SvgBaseDeclaration::SetPresentationAttr(attr);
 }
 
 } // namespace OHOS::Ace

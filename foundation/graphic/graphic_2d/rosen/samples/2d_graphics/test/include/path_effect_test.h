@@ -30,19 +30,19 @@ namespace Rosen {
 namespace Drawing {
 class PathEffectTest {
 public:
-    using TestFunc = std::function<void(Canvas&, uint32_t, uint32_t)>;
-    inline static PathEffectTest& GetInstance()
-    {
-        static PathEffectTest pathEffectTestCase;
-        return pathEffectTestCase;
-    }
+  using TestFunc = std::function<void(Canvas &, uint32_t, uint32_t)>;
+  inline static PathEffectTest &GetInstance() {
+    static PathEffectTest pathEffectTestCase;
+    return pathEffectTestCase;
+  }
 
-    static void TestDrawDashPathEffect(Canvas& canvas, uint32_t width, uint32_t height);
-    std::vector<TestFunc> PathEffectTestCase();
+  static void TestDrawDashPathEffect(Canvas &canvas, uint32_t width,
+                                     uint32_t height);
+  std::vector<TestFunc> PathEffectTestCase();
 
 private:
-    PathEffectTest() = default;
-    virtual ~PathEffectTest() = default;
+  PathEffectTest() = default;
+  virtual ~PathEffectTest() = default;
 };
 } // namespace Drawing
 } // namespace Rosen

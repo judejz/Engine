@@ -21,91 +21,82 @@
 
 namespace OHOS::Ace {
 class ACE_EXPORT ThemeManagerImpl : public ThemeManager {
-    DECLARE_ACE_TYPE(ThemeManagerImpl, ThemeManager);
+  DECLARE_ACE_TYPE(ThemeManagerImpl, ThemeManager);
 
 public:
-    ThemeManagerImpl();
-    explicit ThemeManagerImpl(RefPtr<ResourceAdapter>& resourceAdapter);
-    ~ThemeManagerImpl() override = default;
+  ThemeManagerImpl();
+  explicit ThemeManagerImpl(RefPtr<ResourceAdapter> &resourceAdapter);
+  ~ThemeManagerImpl() override = default;
 
-    void InitResource(const ResourceInfo& resourceInfo) override
-    {
-        themeConstants_->InitResource(resourceInfo);
-    }
+  void InitResource(const ResourceInfo &resourceInfo) override {
+    themeConstants_->InitResource(resourceInfo);
+  }
 
-    void UpdateConfig(const ResourceConfiguration& config) override
-    {
-        themeConstants_->UpdateConfig(config);
-    }
+  void UpdateConfig(const ResourceConfiguration &config) override {
+    themeConstants_->UpdateConfig(config);
+  }
 
-    void LoadSystemTheme(int32_t themeId) override
-    {
-        currentThemeId_ = themeId;
-        themeConstants_->LoadTheme(themeId);
-    }
+  void LoadSystemTheme(int32_t themeId) override {
+    currentThemeId_ = themeId;
+    themeConstants_->LoadTheme(themeId);
+  }
 
-    void ParseSystemTheme() override
-    {
-        themeConstants_->ParseTheme();
-    }
+  void ParseSystemTheme() override { themeConstants_->ParseTheme(); }
 
-    void LoadCustomTheme(const RefPtr<AssetManager>& assetManager) override
-    {
-        themeConstants_->LoadCustomStyle(assetManager);
-    }
+  void LoadCustomTheme(const RefPtr<AssetManager> &assetManager) override {
+    themeConstants_->LoadCustomStyle(assetManager);
+  }
 
-    /*
-     * Color scheme of the whole window, app bg color will be change in transparent scheme.
-     */
-    void SetColorScheme(ColorScheme colorScheme) override
-    {
-        themeConstants_->SetColorScheme(colorScheme);
-    }
+  /*
+   * Color scheme of the whole window, app bg color will be change in
+   * transparent scheme.
+   */
+  void SetColorScheme(ColorScheme colorScheme) override {
+    themeConstants_->SetColorScheme(colorScheme);
+  }
 
-    /*
-     * Get color value from AppTheme (if exists) or system theme style.
-     * Prebuilt background color will be returned if AppTheme and system theme style both not exists.
-     * @return App background color.
-     */
-    Color GetBackgroundColor() const override;
+  /*
+   * Get color value from AppTheme (if exists) or system theme style.
+   * Prebuilt background color will be returned if AppTheme and system theme
+   * style both not exists.
+   * @return App background color.
+   */
+  Color GetBackgroundColor() const override;
 
-    RefPtr<ThemeConstants> GetThemeConstants(
-        const std::string& bundleName, const std::string& moduleName) const override
-    {
-        themeConstants_->UpdateThemeConstants(bundleName, moduleName);
-        return themeConstants_;
-    }
+  RefPtr<ThemeConstants>
+  GetThemeConstants(const std::string &bundleName,
+                    const std::string &moduleName) const override {
+    themeConstants_->UpdateThemeConstants(bundleName, moduleName);
+    return themeConstants_;
+  }
 
-    RefPtr<ThemeConstants> GetThemeConstants() const override
-    {
-        return GetThemeConstants("", "");
-    }
+  RefPtr<ThemeConstants> GetThemeConstants() const override {
+    return GetThemeConstants("", "");
+  }
 
-    /*
-     * Get target theme, this function will cause construction of the theme if it not exists.
-     * @return Target component theme.
-     */
-    RefPtr<Theme> GetTheme(ThemeType type) override;
+  /*
+   * Get target theme, this function will cause construction of the theme if it
+   * not exists.
+   * @return Target component theme.
+   */
+  RefPtr<Theme> GetTheme(ThemeType type) override;
 
-    template<typename T>
-    RefPtr<T> GetTheme()
-    {
-        return AceType::DynamicCast<T>(GetTheme(T::TypeId()));
-    }
+  template <typename T> RefPtr<T> GetTheme() {
+    return AceType::DynamicCast<T>(GetTheme(T::TypeId()));
+  }
 
-    void LoadResourceThemes() override;
+  void LoadResourceThemes() override;
 
-    uint32_t GetResourceLimitKeys() const override
-    {
-        return themeConstants_->GetResourceLimitKeys();
-    }
+  uint32_t GetResourceLimitKeys() const override {
+    return themeConstants_->GetResourceLimitKeys();
+  }
 
 private:
-    std::unordered_map<ThemeType, RefPtr<Theme>> themes_;
-    RefPtr<ThemeConstants> themeConstants_;
-    int32_t currentThemeId_ = -1;
+  std::unordered_map<ThemeType, RefPtr<Theme>> themes_;
+  RefPtr<ThemeConstants> themeConstants_;
+  int32_t currentThemeId_ = -1;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ThemeManagerImpl);
+  ACE_DISALLOW_COPY_AND_MOVE(ThemeManagerImpl);
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_THEME_THEME_MANAGER_H

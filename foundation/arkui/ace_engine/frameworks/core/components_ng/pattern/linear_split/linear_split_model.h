@@ -25,17 +25,17 @@
 namespace OHOS::Ace::NG {
 
 enum class SplitType {
-    ROW_SPLIT,
-    COLUMN_SPLIT,
+  ROW_SPLIT,
+  COLUMN_SPLIT,
 };
 
 struct ItemDivider final {
-    Dimension startMargin = 0.0_vp;
-    Dimension endMargin = 0.0_vp;
-    bool operator==(const ItemDivider& itemDivider) const
-    {
-        return (startMargin == itemDivider.startMargin) && (endMargin == itemDivider.endMargin);
-    }
+  Dimension startMargin = 0.0_vp;
+  Dimension endMargin = 0.0_vp;
+  bool operator==(const ItemDivider &itemDivider) const {
+    return (startMargin == itemDivider.startMargin) &&
+           (endMargin == itemDivider.endMargin);
+  }
 };
 
 } // namespace OHOS::Ace::NG
@@ -44,16 +44,17 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT LinearSplitModel {
 public:
-    static LinearSplitModel* GetInstance();
-    virtual ~LinearSplitModel() = default;
+  static LinearSplitModel *GetInstance();
+  virtual ~LinearSplitModel() = default;
 
-    virtual void Create(NG::SplitType splitType) = 0;
-    virtual void SetResizable(NG::SplitType splitType, bool resizable) = 0;
-    virtual void SetDivider(NG::SplitType splitType, const NG::ItemDivider& divider) = 0;
+  virtual void Create(NG::SplitType splitType) = 0;
+  virtual void SetResizable(NG::SplitType splitType, bool resizable) = 0;
+  virtual void SetDivider(NG::SplitType splitType,
+                          const NG::ItemDivider &divider) = 0;
 
 private:
-    static std::unique_ptr<LinearSplitModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<LinearSplitModel> instance_;
+  static std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace

@@ -19,9 +19,9 @@ namespace OHOS::Ace::Platform {
 
 ClipboardProxyImpl::ClipboardProxyImpl() {}
 
-RefPtr<Clipboard> ClipboardProxyImpl::GetClipboard(const RefPtr<TaskExecutor>& taskExecutor) const
-{
-    return AceType::MakeRefPtr<ClipboardImpl>(taskExecutor);
+RefPtr<Clipboard> ClipboardProxyImpl::GetClipboard(
+    const RefPtr<TaskExecutor> &taskExecutor) const {
+  return AceType::MakeRefPtr<ClipboardImpl>(taskExecutor);
 }
 
 } // namespace OHOS::Ace::Platform

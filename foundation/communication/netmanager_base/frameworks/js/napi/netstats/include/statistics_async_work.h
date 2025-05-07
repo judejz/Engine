@@ -23,42 +23,59 @@ namespace OHOS {
 namespace NetManagerStandard {
 class StatisticsAsyncWork final {
 public:
-    StatisticsAsyncWork() = delete;
-    ~StatisticsAsyncWork() = delete;
+  StatisticsAsyncWork() = delete;
+  ~StatisticsAsyncWork() = delete;
 
-    static void ExecGetCellularRxBytes(napi_env env, void *data);
-    static void ExecGetCellularTxBytes(napi_env env, void *data);
-    static void ExecGetAllRxBytes(napi_env env, void *data);
-    static void ExecGetAllTxBytes(napi_env env, void *data);
-    static void ExecGetUidRxBytes(napi_env env, void *data);
-    static void ExecGetUidTxBytes(napi_env env, void *data);
-    static void ExecGetIfaceRxBytes(napi_env env, void *data);
-    static void ExecGetIfaceTxBytes(napi_env env, void *data);
-    static void ExecGetIfaceStats(napi_env env, void *data);
-    static void ExecGetIfaceUidStats(napi_env env, void *data);
-    static void ExecUpdateIfacesStats(napi_env env, void *data);
-    static void ExecUpdateStatsData(napi_env env, void *data);
-    static void ExecGetSockfdRxBytes(napi_env env, void *data);
-    static void ExecGetSockfdTxBytes(napi_env env, void *data);
-    static void ExecGetTrafficStatsByNetwork(napi_env env, void *data);
-    static void ExecGetTrafficStatsByUidNetwork(napi_env env, void *data);
+  static void ExecGetCellularRxBytes(napi_env env, void *data);
+  static void ExecGetCellularTxBytes(napi_env env, void *data);
+  static void ExecGetAllRxBytes(napi_env env, void *data);
+  static void ExecGetAllTxBytes(napi_env env, void *data);
+  static void ExecGetUidRxBytes(napi_env env, void *data);
+  static void ExecGetUidTxBytes(napi_env env, void *data);
+  static void ExecGetIfaceRxBytes(napi_env env, void *data);
+  static void ExecGetIfaceTxBytes(napi_env env, void *data);
+  static void ExecGetIfaceStats(napi_env env, void *data);
+  static void ExecGetIfaceUidStats(napi_env env, void *data);
+  static void ExecUpdateIfacesStats(napi_env env, void *data);
+  static void ExecUpdateStatsData(napi_env env, void *data);
+  static void ExecGetSockfdRxBytes(napi_env env, void *data);
+  static void ExecGetSockfdTxBytes(napi_env env, void *data);
+  static void ExecGetTrafficStatsByNetwork(napi_env env, void *data);
+  static void ExecGetTrafficStatsByUidNetwork(napi_env env, void *data);
 
-    static void GetCellularRxBytesCallback(napi_env env, napi_status status, void *data);
-    static void GetCellularTxBytesCallback(napi_env env, napi_status status, void *data);
-    static void GetAllRxBytesCallback(napi_env env, napi_status status, void *data);
-    static void GetAllTxBytesCallback(napi_env env, napi_status status, void *data);
-    static void GetUidRxBytesCallback(napi_env env, napi_status status, void *data);
-    static void GetUidTxBytesCallback(napi_env env, napi_status status, void *data);
-    static void GetIfaceRxBytesCallback(napi_env env, napi_status status, void *data);
-    static void GetIfaceTxBytesCallback(napi_env env, napi_status status, void *data);
-    static void GetIfaceStatsCallback(napi_env env, napi_status status, void *data);
-    static void GetIfaceUidStatsCallback(napi_env env, napi_status status, void *data);
-    static void UpdateIfacesStatsCallback(napi_env env, napi_status status, void *data);
-    static void UpdateStatsDataCallback(napi_env env, napi_status status, void *data);
-    static void GetSockfdRxBytesCallback(napi_env env, napi_status status, void *data);
-    static void GetSockfdTxBytesCallback(napi_env env, napi_status status, void *data);
-    static void GetTrafficStatsByNetworkCallback(napi_env env, napi_status status, void *data);
-    static void GetTrafficStatsByUidNetworkCallback(napi_env env, napi_status status, void *data);
+  static void GetCellularRxBytesCallback(napi_env env, napi_status status,
+                                         void *data);
+  static void GetCellularTxBytesCallback(napi_env env, napi_status status,
+                                         void *data);
+  static void GetAllRxBytesCallback(napi_env env, napi_status status,
+                                    void *data);
+  static void GetAllTxBytesCallback(napi_env env, napi_status status,
+                                    void *data);
+  static void GetUidRxBytesCallback(napi_env env, napi_status status,
+                                    void *data);
+  static void GetUidTxBytesCallback(napi_env env, napi_status status,
+                                    void *data);
+  static void GetIfaceRxBytesCallback(napi_env env, napi_status status,
+                                      void *data);
+  static void GetIfaceTxBytesCallback(napi_env env, napi_status status,
+                                      void *data);
+  static void GetIfaceStatsCallback(napi_env env, napi_status status,
+                                    void *data);
+  static void GetIfaceUidStatsCallback(napi_env env, napi_status status,
+                                       void *data);
+  static void UpdateIfacesStatsCallback(napi_env env, napi_status status,
+                                        void *data);
+  static void UpdateStatsDataCallback(napi_env env, napi_status status,
+                                      void *data);
+  static void GetSockfdRxBytesCallback(napi_env env, napi_status status,
+                                       void *data);
+  static void GetSockfdTxBytesCallback(napi_env env, napi_status status,
+                                       void *data);
+  static void GetTrafficStatsByNetworkCallback(napi_env env, napi_status status,
+                                               void *data);
+  static void GetTrafficStatsByUidNetworkCallback(napi_env env,
+                                                  napi_status status,
+                                                  void *data);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

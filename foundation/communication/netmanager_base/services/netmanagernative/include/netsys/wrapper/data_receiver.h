@@ -22,43 +22,44 @@
 #include "netsys_event_message.h"
 #include "wrapper_listener.h"
 
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 namespace OHOS {
 namespace nmd {
 class WrapperListener;
 class NET_SYMBOL_VISIBLE DataReceiver {
 public:
-    using EventCallback = std::function<void(std::shared_ptr<NetsysEventMessage>)>;
-    DataReceiver(int32_t socketFd, int32_t format);
-    DataReceiver() = delete;
-    ~DataReceiver() = default;
+  using EventCallback =
+      std::function<void(std::shared_ptr<NetsysEventMessage>)>;
+  DataReceiver(int32_t socketFd, int32_t format);
+  DataReceiver() = delete;
+  ~DataReceiver() = default;
 
-    /**
-     * Register callback function to receive event message
-     * @param callback function pointer
-     */
-    void RegisterCallback(EventCallback callback);
+  /**
+   * Register callback function to receive event message
+   * @param callback function pointer
+   */
+  void RegisterCallback(EventCallback callback);
 
-    /**
-     * Start receive event message
-     * @return success or failed
-     */
-    int32_t Start();
+  /**
+   * Start receive event message
+   * @return success or failed
+   */
+  int32_t Start();
 
-    /**
-     * Stop receive event message
-     * @return success or failed
-     */
-    int32_t Stop();
+  /**
+   * Stop receive event message
+   * @return success or failed
+   */
+  int32_t Stop();
 
 private:
-    void StartReceive(int32_t socket);
-    ssize_t ReceiveMessage(bool isRepair, uid_t &uid);
-    int32_t socket_;
-    int32_t format_;
-    std::unique_ptr<WrapperListener> listener_;
-    char buffer_[NetlinkDefine::BUFFER_SIZE] __attribute__((aligned(4))) = {0};
-    EventCallback callback_;
+  void StartReceive(int32_t socket);
+  ssize_t ReceiveMessage(bool isRepair, uid_t &uid);
+  int32_t socket_;
+  int32_t format_;
+  std::unique_ptr<WrapperListener> listener_;
+  char buffer_[NetlinkDefine::BUFFER_SIZE] __attribute__((aligned(4))) = {0};
+  EventCallback callback_;
 };
 } // namespace nmd
 } // namespace OHOS

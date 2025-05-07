@@ -24,25 +24,24 @@
 
 namespace OHOS::Ace::NG {
 class PixelMapImage : public CanvasImage {
-    DECLARE_ACE_TYPE(PixelMapImage, CanvasImage)
+  DECLARE_ACE_TYPE(PixelMapImage, CanvasImage)
 public:
-    explicit PixelMapImage(RefPtr<PixelMap> pixelMap) : pixelMap_(std::move(pixelMap)) {}
+  explicit PixelMapImage(RefPtr<PixelMap> pixelMap)
+      : pixelMap_(std::move(pixelMap)) {}
 
-    ~PixelMapImage() override = default;
+  ~PixelMapImage() override = default;
 
-    int32_t GetWidth() const override;
-    int32_t GetHeight() const override;
+  int32_t GetWidth() const override;
+  int32_t GetHeight() const override;
 
-    RefPtr<PixelMap> GetPixelMap() override
-    {
-        return pixelMap_;
-    }
+  RefPtr<PixelMap> GetPixelMap() override { return pixelMap_; }
 
-    void DrawToRSCanvas(
-        RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect, const BorderRadiusArray& radiusXY) override;
+  void DrawToRSCanvas(RSCanvas &canvas, const RSRect &srcRect,
+                      const RSRect &dstRect,
+                      const BorderRadiusArray &radiusXY) override;
 
 private:
-    const RefPtr<PixelMap> pixelMap_;
+  const RefPtr<PixelMap> pixelMap_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_RENDERING_CONTEXT_H

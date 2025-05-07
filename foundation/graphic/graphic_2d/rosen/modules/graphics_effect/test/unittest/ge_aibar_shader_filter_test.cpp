@@ -28,32 +28,32 @@ namespace Rosen {
 
 class GEAIBarShaderFilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    std::shared_ptr<Drawing::Image> MakeImage(Drawing::Canvas& canvas);
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+  std::shared_ptr<Drawing::Image> MakeImage(Drawing::Canvas &canvas);
 
-    static inline Drawing::Canvas canvas_;
-    std::shared_ptr<Drawing::Image> image_ { nullptr };
+  static inline Drawing::Canvas canvas_;
+  std::shared_ptr<Drawing::Image> image_{nullptr};
 
-    // 1.0f, 1.0f, 2.0f, 2.0f is left top right bottom
-    Drawing::Rect src_ { 1.0f, 1.0f, 2.0f, 2.0f };
-    Drawing::Rect dst_ { 1.0f, 1.0f, 2.0f, 2.0f };
+  // 1.0f, 1.0f, 2.0f, 2.0f is left top right bottom
+  Drawing::Rect src_{1.0f, 1.0f, 2.0f, 2.0f};
+  Drawing::Rect dst_{1.0f, 1.0f, 2.0f, 2.0f};
 };
 
 void GEAIBarShaderFilterTest::SetUpTestCase(void) {}
 void GEAIBarShaderFilterTest::TearDownTestCase(void) {}
 
-void GEAIBarShaderFilterTest::SetUp()
-{
-    canvas_.Restore();
+void GEAIBarShaderFilterTest::SetUp() {
+  canvas_.Restore();
 
-    Drawing::Bitmap bmp;
-    Drawing::BitmapFormat format { Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL };
-    bmp.Build(50, 50, format); // 50, 50  bitmap size
-    bmp.ClearWithColor(Drawing::Color::COLOR_BLUE);
-    image_ = bmp.MakeImage();
+  Drawing::Bitmap bmp;
+  Drawing::BitmapFormat format{Drawing::COLORTYPE_RGBA_8888,
+                               Drawing::ALPHATYPE_PREMUL};
+  bmp.Build(50, 50, format); // 50, 50  bitmap size
+  bmp.ClearWithColor(Drawing::Color::COLOR_BLUE);
+  image_ = bmp.MakeImage();
 }
 
 void GEAIBarShaderFilterTest::TearDown() {}
@@ -63,17 +63,18 @@ void GEAIBarShaderFilterTest::TearDown() {}
  * @tc.desc: Verify the ProcessImage: image is nullptr
  * @tc.type: FUNC
  */
-HWTEST_F(GEAIBarShaderFilterTest, ProcessImage002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GEAIBarShaderFilterTest ProcessImage002 start";
+HWTEST_F(GEAIBarShaderFilterTest, ProcessImage002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GEAIBarShaderFilterTest ProcessImage002 start";
 
-    // 0.0, 0.0, 0.0, 0.0, 0.0 valid AI bar blur params
-    Drawing::GEAIBarShaderFilterParams geAIBarShaderFilterParams { 0.0, 0.0, 0.0, 0.0, 0.0 };
-    std::unique_ptr<GEAIBarShaderFilter> geAIBarShaderFilter =
-        std::make_unique<GEAIBarShaderFilter>(geAIBarShaderFilterParams);
-    EXPECT_EQ(geAIBarShaderFilter->ProcessImage(canvas_, nullptr, src_, dst_), nullptr);
+  // 0.0, 0.0, 0.0, 0.0, 0.0 valid AI bar blur params
+  Drawing::GEAIBarShaderFilterParams geAIBarShaderFilterParams{0.0, 0.0, 0.0,
+                                                               0.0, 0.0};
+  std::unique_ptr<GEAIBarShaderFilter> geAIBarShaderFilter =
+      std::make_unique<GEAIBarShaderFilter>(geAIBarShaderFilterParams);
+  EXPECT_EQ(geAIBarShaderFilter->ProcessImage(canvas_, nullptr, src_, dst_),
+            nullptr);
 
-    GTEST_LOG_(INFO) << "GEAIBarShaderFilterTest ProcessImage002 end";
+  GTEST_LOG_(INFO) << "GEAIBarShaderFilterTest ProcessImage002 end";
 }
 
 /**
@@ -81,17 +82,18 @@ HWTEST_F(GEAIBarShaderFilterTest, ProcessImage002, TestSize.Level1)
  * @tc.desc: Verify the ProcessImage: filter param is invalid
  * @tc.type: FUNC
  */
-HWTEST_F(GEAIBarShaderFilterTest, ProcessImage003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GEAIBarShaderFilterTest ProcessImage003 start";
+HWTEST_F(GEAIBarShaderFilterTest, ProcessImage003, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GEAIBarShaderFilterTest ProcessImage003 start";
 
-    // -0.5, -0.5, -0.5, -0.5, -0.5 invalid AI bar blur params
-    Drawing::GEAIBarShaderFilterParams geAIBarShaderFilterParams { -0.5, -0.5, -0.5, -0.5, -0.5 };
-    std::unique_ptr<GEAIBarShaderFilter> geAIBarShaderFilter =
-        std::make_unique<GEAIBarShaderFilter>(geAIBarShaderFilterParams);
-    EXPECT_EQ(geAIBarShaderFilter->ProcessImage(canvas_, image_, src_, dst_), image_);
+  // -0.5, -0.5, -0.5, -0.5, -0.5 invalid AI bar blur params
+  Drawing::GEAIBarShaderFilterParams geAIBarShaderFilterParams{-0.5, -0.5, -0.5,
+                                                               -0.5, -0.5};
+  std::unique_ptr<GEAIBarShaderFilter> geAIBarShaderFilter =
+      std::make_unique<GEAIBarShaderFilter>(geAIBarShaderFilterParams);
+  EXPECT_EQ(geAIBarShaderFilter->ProcessImage(canvas_, image_, src_, dst_),
+            image_);
 
-    GTEST_LOG_(INFO) << "GEAIBarShaderFilterTest ProcessImage003 end";
+  GTEST_LOG_(INFO) << "GEAIBarShaderFilterTest ProcessImage003 end";
 }
 
 /**
@@ -99,17 +101,18 @@ HWTEST_F(GEAIBarShaderFilterTest, ProcessImage003, TestSize.Level1)
  * @tc.desc: Verify the ProcessImage: filter param is invalid
  * @tc.type: FUNC
  */
-HWTEST_F(GEAIBarShaderFilterTest, ProcessImage004, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GEAIBarShaderFilterTest ProcessImage004 start";
+HWTEST_F(GEAIBarShaderFilterTest, ProcessImage004, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GEAIBarShaderFilterTest ProcessImage004 start";
 
-    // 2.0, 2.0, 2.0, 2.0, 3.0 invalid AI bar blur params
-    Drawing::GEAIBarShaderFilterParams geAIBarShaderFilterParams { 2.0, 2.0, 2.0, 2.0, 3.0 };
-    std::unique_ptr<GEAIBarShaderFilter> geAIBarShaderFilter =
-        std::make_unique<GEAIBarShaderFilter>(geAIBarShaderFilterParams);
-    EXPECT_EQ(geAIBarShaderFilter->ProcessImage(canvas_, image_, src_, dst_), image_);
+  // 2.0, 2.0, 2.0, 2.0, 3.0 invalid AI bar blur params
+  Drawing::GEAIBarShaderFilterParams geAIBarShaderFilterParams{2.0, 2.0, 2.0,
+                                                               2.0, 3.0};
+  std::unique_ptr<GEAIBarShaderFilter> geAIBarShaderFilter =
+      std::make_unique<GEAIBarShaderFilter>(geAIBarShaderFilterParams);
+  EXPECT_EQ(geAIBarShaderFilter->ProcessImage(canvas_, image_, src_, dst_),
+            image_);
 
-    GTEST_LOG_(INFO) << "GEAIBarShaderFilterTest ProcessImage004 end";
+  GTEST_LOG_(INFO) << "GEAIBarShaderFilterTest ProcessImage004 end";
 }
 
 /**
@@ -117,17 +120,17 @@ HWTEST_F(GEAIBarShaderFilterTest, ProcessImage004, TestSize.Level1)
  * @tc.desc: Verify the GetDescription
  * @tc.type: FUNC
  */
-HWTEST_F(GEAIBarShaderFilterTest, GetDescription001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GEAIBarShaderFilterTest GetDescription001 start";
+HWTEST_F(GEAIBarShaderFilterTest, GetDescription001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GEAIBarShaderFilterTest GetDescription001 start";
 
-    // 0.0, 0.0, 0.0, 0.0, 0.0 valid AI bar blur params
-    Drawing::GEAIBarShaderFilterParams geAIBarShaderFilterParams { 0.0, 0.0, 0.0, 0.0, 0.0 };
-    std::unique_ptr<GEAIBarShaderFilter> geAIBarShaderFilter =
-        std::make_unique<GEAIBarShaderFilter>(geAIBarShaderFilterParams);
-    EXPECT_EQ(geAIBarShaderFilter->GetDescription(), "GEAIBarShaderFilter");
+  // 0.0, 0.0, 0.0, 0.0, 0.0 valid AI bar blur params
+  Drawing::GEAIBarShaderFilterParams geAIBarShaderFilterParams{0.0, 0.0, 0.0,
+                                                               0.0, 0.0};
+  std::unique_ptr<GEAIBarShaderFilter> geAIBarShaderFilter =
+      std::make_unique<GEAIBarShaderFilter>(geAIBarShaderFilterParams);
+  EXPECT_EQ(geAIBarShaderFilter->GetDescription(), "GEAIBarShaderFilter");
 
-    GTEST_LOG_(INFO) << "GEAIBarShaderFilterTest GetDescription001 end";
+  GTEST_LOG_(INFO) << "GEAIBarShaderFilterTest GetDescription001 end";
 }
 
 } // namespace Rosen

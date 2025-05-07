@@ -17,58 +17,53 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TAB_BAR_TAB_BAR_ITEM_ELEMENT_H
 
 #include "core/components/box/box_element.h"
-#include "core/focus/focus_node.h"
 #include "core/components/tab_bar/render_tab_bar_item.h"
+#include "core/focus/focus_node.h"
 
 namespace OHOS::Ace {
 
 class TabBarItemElement : public BoxElement, public FocusGroup {
-    DECLARE_ACE_TYPE(TabBarItemElement, BoxElement, FocusGroup);
+  DECLARE_ACE_TYPE(TabBarItemElement, BoxElement, FocusGroup);
 
 public:
-    void OnFocus() override
-    {
-        if (renderNode_) {
-            renderNode_->ChangeStatus(RenderStatus::FOCUS);
-        }
-        FocusGroup::OnFocus();
+  void OnFocus() override {
+    if (renderNode_) {
+      renderNode_->ChangeStatus(RenderStatus::FOCUS);
     }
+    FocusGroup::OnFocus();
+  }
 
-    void OnBlur() override
-    {
-        if (renderNode_) {
-            renderNode_->ChangeStatus(RenderStatus::BLUR);
-        }
-        FocusGroup::OnBlur();
+  void OnBlur() override {
+    if (renderNode_) {
+      renderNode_->ChangeStatus(RenderStatus::BLUR);
     }
+    FocusGroup::OnBlur();
+  }
 
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override
-    {
-        return false;
-    }
+  bool RequestNextFocus(bool vertical, bool reverse,
+                        const Rect &rect) override {
+    return false;
+  }
 
-    bool IsFocusable() const override
-    {
-        return FocusNode::IsFocusable();
-    }
+  bool IsFocusable() const override { return FocusNode::IsFocusable(); }
 
-    bool AcceptFocusByRectOfLastFocus(const Rect& rect) override
-    {
-        return FocusNode::AcceptFocusByRectOfLastFocus(rect);
-    }
+  bool AcceptFocusByRectOfLastFocus(const Rect &rect) override {
+    return FocusNode::AcceptFocusByRectOfLastFocus(rect);
+  }
 
-    RefPtr<RenderNode> CreateRenderNode() override
-    {
-        auto tabBarItemComponent = AceType::DynamicCast<TabBarItemComponent>(component_);
-        if (!tabBarItemComponent) {
-            return nullptr;
-        }
-        auto renderTabBarItem = AceType::DynamicCast<RenderTabBarItem>(tabBarItemComponent->CreateRenderNode());
-        if (renderTabBarItem && tabBarItemComponent->GetEnableDebugBoundary()) {
-            renderTabBarItem->SetEnableDebugBoundary(true);
-        }
-        return renderTabBarItem;
+  RefPtr<RenderNode> CreateRenderNode() override {
+    auto tabBarItemComponent =
+        AceType::DynamicCast<TabBarItemComponent>(component_);
+    if (!tabBarItemComponent) {
+      return nullptr;
     }
+    auto renderTabBarItem = AceType::DynamicCast<RenderTabBarItem>(
+        tabBarItemComponent->CreateRenderNode());
+    if (renderTabBarItem && tabBarItemComponent->GetEnableDebugBoundary()) {
+      renderTabBarItem->SetEnableDebugBoundary(true);
+    }
+    return renderTabBarItem;
+  }
 };
 
 } // namespace OHOS::Ace

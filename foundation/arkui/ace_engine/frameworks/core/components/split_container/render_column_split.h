@@ -23,20 +23,20 @@
 namespace OHOS::Ace {
 
 class RenderColumnSplit : public RenderSplitContainer {
-    DECLARE_ACE_TYPE(RenderColumnSplit, RenderSplitContainer);
+  DECLARE_ACE_TYPE(RenderColumnSplit, RenderSplitContainer);
 
 public:
-    RenderColumnSplit() = default;
-    ~RenderColumnSplit() override = default;
+  RenderColumnSplit() = default;
+  ~RenderColumnSplit() override = default;
 
-    static RefPtr<RenderNode> Create();
-    void HandleDragStart(const Offset& startPoint) override;
-    void HandleDragUpdate(const Offset& currentPoint) override;
-    void HandleDragEnd(const Offset& endPoint, double velocity) override;
+  static RefPtr<RenderNode> Create();
+  void HandleDragStart(const Offset &startPoint) override;
+  void HandleDragUpdate(const Offset &currentPoint) override;
+  void HandleDragEnd(const Offset &endPoint, double velocity) override;
 
 private:
-    double startY_ = 0.0;
-    std::size_t dragedSplitIndex_ = -1;
+  double startY_ = 0.0;
+  std::size_t dragedSplitIndex_ = -1;
 };
 
 } // namespace OHOS::Ace

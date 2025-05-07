@@ -17,7 +17,4 @@
 
 OH_Drawing_ErrorCode g_drawingErrorCode = OH_DRAWING_SUCCESS;
 
-OH_Drawing_ErrorCode OH_Drawing_ErrorCodeGet()
-{
-    return g_drawingErrorCode;
-}
+OH_Drawing_ErrorCode OH_Drawing_ErrorCodeGet() { return g_drawingErrorCode; }

@@ -21,11 +21,14 @@
 namespace OHOS::Ace::Framework {
 class ActionSheetModelImpl : public OHOS::Ace::ActionSheetModel {
 public:
-    void ShowActionSheet(const DialogProperties& arg) override;
-    void SetAction(GestureEventFunc&& eventFunc, ActionSheetInfo& sheetInfo) override;
-    void SetCancel(std::function<void()>&& eventFunc, DialogProperties& arg) override;
-    void SetConfirm(GestureEventFunc&& gestureEvent, std::function<void()>&& eventFunc,
-        ButtonInfo& buttonInfo, DialogProperties& arg) override;
+  void ShowActionSheet(const DialogProperties &arg) override;
+  void SetAction(GestureEventFunc &&eventFunc,
+                 ActionSheetInfo &sheetInfo) override;
+  void SetCancel(std::function<void()> &&eventFunc,
+                 DialogProperties &arg) override;
+  void SetConfirm(GestureEventFunc &&gestureEvent,
+                  std::function<void()> &&eventFunc, ButtonInfo &buttonInfo,
+                  DialogProperties &arg) override;
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_ACTION_SHEET_MODEL_IMPL_H

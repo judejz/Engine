@@ -25,47 +25,50 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT HyperlinkLayoutProperty : public TextLayoutProperty {
-    DECLARE_ACE_TYPE(HyperlinkLayoutProperty, TextLayoutProperty);
+  DECLARE_ACE_TYPE(HyperlinkLayoutProperty, TextLayoutProperty);
 
 public:
-    HyperlinkLayoutProperty() = default;
+  HyperlinkLayoutProperty() = default;
 
-    ~HyperlinkLayoutProperty() override = default;
+  ~HyperlinkLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<HyperlinkLayoutProperty>();
-        TextLayoutProperty::Clone(value);
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propColor_ = CloneColor();
-        value->propContent_ = CloneContent();
-        return value;
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<HyperlinkLayoutProperty>();
+    TextLayoutProperty::Clone(value);
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propColor_ = CloneColor();
+    value->propContent_ = CloneContent();
+    return value;
+  }
+
+  void Reset() override {
+    TextLayoutProperty::Reset();
+    ResetColor();
+    ResetContent();
+  }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    LayoutProperty::ToJsonValue(json, filter);
+    json->PutFixedAttr("content", propContent_.value_or("").c_str(), filter,
+                       FIXED_ATTR_CONTENT);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    json->PutExtAttr("color",
+                     propColor_.value_or(Color::BLUE).ColorToString().c_str(),
+                     filter);
+    json->PutExtAttr("address", propAddress_.value_or("").c_str(), filter);
+  }
 
-    void Reset() override
-    {
-        TextLayoutProperty::Reset();
-        ResetColor();
-        ResetContent();
-    }
-
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        LayoutProperty::ToJsonValue(json, filter);
-        json->PutFixedAttr("content", propContent_.value_or("").c_str(), filter, FIXED_ATTR_CONTENT);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        json->PutExtAttr("color", propColor_.value_or(Color::BLUE).ColorToString().c_str(), filter);
-        json->PutExtAttr("address", propAddress_.value_or("").c_str(), filter);
-    }
-
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Color, Color, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Address, std::string, PROPERTY_UPDATE_NORMAL);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Color, Color, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Address, std::string,
+                                         PROPERTY_UPDATE_NORMAL);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(HyperlinkLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(HyperlinkLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 

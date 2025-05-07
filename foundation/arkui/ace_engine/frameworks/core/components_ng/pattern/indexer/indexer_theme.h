@@ -24,7 +24,8 @@
 namespace OHOS::Ace::NG {
 // common data
 inline constexpr int32_t INDEXER_INVALID_INDEX = -1;
-inline constexpr int32_t INDEXER_ITEM_MAX_COUNT = 29; // [indexer], default max count
+inline constexpr int32_t INDEXER_ITEM_MAX_COUNT =
+    29; // [indexer], default max count
 inline constexpr uint8_t DEFAULT_OPACITY = 255;
 inline constexpr uint8_t ZERO_OPACITY = 0;
 inline const std::u16string INDEXER_STR_DOT = StringUtils::Str8ToStr16("•");
@@ -47,14 +48,16 @@ inline constexpr int32_t INDEXER_SELECT_DURATION = 100;
 inline constexpr int32_t INDEXER_BUBBLE_WAIT_DURATION = 2000;
 inline constexpr int32_t INDEXER_BUBBLE_APPEAR_DURATION = 2600;
 inline constexpr uint32_t INDEXER_BUBBLE_MAXSIZE = 5;
-inline constexpr uint32_t INDEXER_BUBBLE_MAXSIZE_COLLAPSED = 4; // 3 items + 1 letter
+inline constexpr uint32_t INDEXER_BUBBLE_MAXSIZE_COLLAPSED =
+    4; // 3 items + 1 letter
 inline constexpr uint32_t INDEXER_POPUP_SHADOW_BG_COLOR = 0x4d182431;
 inline constexpr float INDEXER_POPUP_SHADOW_RADIUS = 50.0f;
 inline constexpr float INDEXER_POPUP_SHADOW_OFFSET_Y = 10.0f;
 inline constexpr int32_t INDEXER_NINE_CHARACTERS_CHECK = 9;
 inline constexpr int32_t INDEXER_THIRTEEN_CHARACTERS_CHECK = 13;
 // data for list mode
-inline constexpr double INDEXER_LIST_ITEM_TEXT_SIZE = 12.0; // list mode, font size (FP)
+inline constexpr double INDEXER_LIST_ITEM_TEXT_SIZE =
+    12.0; // list mode, font size (FP)
 inline constexpr uint32_t INDEXER_LIST_COLOR = 0x99000000;
 inline constexpr uint32_t INDEXER_LIST_ACTIVE_COLOR = 0xFF254FF7;
 inline constexpr double INDEXER_DEFAULT_PADDING_X = 10.0;
@@ -69,15 +72,19 @@ inline constexpr double BUBBLE_POSITION_X = 60.0;
 inline constexpr double BUBBLE_POSITION_Y = 48.0;
 inline constexpr uint32_t BUBBLE_FONT_COLOR = 0xFF254FF7;
 inline constexpr uint32_t BUBBLE_BG_COLOR = 0xFFF1F3F5;
-inline constexpr double INDEXER_ITEM_SIZE = 16.0;      // circle mode, item size (VP)
-inline constexpr double INDEXER_ITEM_TEXT_SIZE = 12.0; // circle, mode font size (VP)
+inline constexpr double INDEXER_ITEM_SIZE = 16.0; // circle mode, item size (VP)
+inline constexpr double INDEXER_ITEM_TEXT_SIZE =
+    12.0; // circle, mode font size (VP)
 inline constexpr float INDEXER_LIST_DIVIDER = 1.0;
 inline constexpr float INDEXER_BUBBLE_INVALID_SPACE = -1.0f;
 // data for circle mode
 inline constexpr int32_t INDEXER_COLLAPSE_ITEM_COUNT = 4;
-inline constexpr double INDEXER_CIRCLE_ITEM_SIZE = 24.0;          // circle mode, item size (VP)
-inline constexpr double INDEXER_CIRCLE_ITEM_TEXT_SIZE = 13.0;     // circle, mode font size (VP)
-inline constexpr double INDEXER_CIRCLE_ITEM_SHADOW_RADIUS = 27.0; // circle mode, shadow radius (VP)
+inline constexpr double INDEXER_CIRCLE_ITEM_SIZE =
+    24.0; // circle mode, item size (VP)
+inline constexpr double INDEXER_CIRCLE_ITEM_TEXT_SIZE =
+    13.0; // circle, mode font size (VP)
+inline constexpr double INDEXER_CIRCLE_ITEM_SHADOW_RADIUS =
+    27.0; // circle mode, shadow radius (VP)
 inline constexpr double BUBBLE_BOX_SIZE_CIRCLE = 46.0;
 inline constexpr double BUBBLE_FONT_SIZE_CIRCLE = 19.0;
 inline constexpr uint32_t INDEXER_ACTIVE_BG_COLOR = 0x1F0A59F7;
@@ -95,17 +102,18 @@ inline constexpr float BUBBLE_COLLAPSE_COLUMN_MAX_SIZE = 186.0f;
 inline constexpr float BUBBLE_LIST_MAX_SIZE = 282.0f;
 inline constexpr float BUBBLE_COLLAPSE_LIST_MAX_SIZE = 178.0f;
 inline constexpr double GRADIENT_COVER_HEIGHT = 16.0;
-inline constexpr uint32_t INDEXER_BUBBLE_MAXSIZE_COLLAPSED_API_TWELVE = 3; // 2 items + 1 letter
+inline constexpr uint32_t INDEXER_BUBBLE_MAXSIZE_COLLAPSED_API_TWELVE =
+    3; // 2 items + 1 letter
 inline constexpr float INDEXER_PADDING_TOP_API_TWELVE = 4.0f;
 inline constexpr uint32_t POPUP_TITLE_BG_COLOR_SINGLE = 0x00ffffff;
 inline constexpr float INDEXER_ZERO_WIDTH = 0.0f;
 inline constexpr int32_t INDEXER_COLLAPSE_WAIT_DURATION = 1;
 
 enum class AlignStyle {
-    LEFT = 0,
-    RIGHT,
-    START,
-    END,
+  LEFT = 0,
+  RIGHT,
+  START,
+  END,
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_INDEXER_INDEXER_THEME_H

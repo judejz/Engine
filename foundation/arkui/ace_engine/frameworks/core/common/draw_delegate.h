@@ -31,67 +31,63 @@ class RenderContext;
 
 class DrawDelegate {
 public:
-    using DoDrawFrame = std::function<void(RefPtr<Flutter::Layer>&, const Rect&)>;
-    using DoDrawRSFrame = std::function<void(std::shared_ptr<Rosen::RSNode>&, const Rect&)>;
-    using DoDrawRSFrameByRenderContext = std::function<void(RefPtr<NG::RenderContext>&)>;
-    using DoDrawLastFrame = std::function<void(const Rect&)>;
+  using DoDrawFrame =
+      std::function<void(RefPtr<Flutter::Layer> &, const Rect &)>;
+  using DoDrawRSFrame =
+      std::function<void(std::shared_ptr<Rosen::RSNode> &, const Rect &)>;
+  using DoDrawRSFrameByRenderContext =
+      std::function<void(RefPtr<NG::RenderContext> &)>;
+  using DoDrawLastFrame = std::function<void(const Rect &)>;
 
-    DrawDelegate() = default;
-    ~DrawDelegate() = default;
+  DrawDelegate() = default;
+  ~DrawDelegate() = default;
 
-    void DrawFrame(RefPtr<Flutter::Layer>& rootLayer, const Rect& dirty)
-    {
-        if (doDrawFrameCallback_) {
-            doDrawFrameCallback_(rootLayer, dirty);
-        }
+  void DrawFrame(RefPtr<Flutter::Layer> &rootLayer, const Rect &dirty) {
+    if (doDrawFrameCallback_) {
+      doDrawFrameCallback_(rootLayer, dirty);
     }
+  }
 
-    void DrawRSFrame(std::shared_ptr<Rosen::RSNode>& node, const Rect& dirty)
-    {
-        if (doDrawRSFrameCallback_) {
-            doDrawRSFrameCallback_(node, dirty);
-        }
+  void DrawRSFrame(std::shared_ptr<Rosen::RSNode> &node, const Rect &dirty) {
+    if (doDrawRSFrameCallback_) {
+      doDrawRSFrameCallback_(node, dirty);
     }
+  }
 
-    void DrawRSFrame(RefPtr<NG::RenderContext>& renderContext)
-    {
-        if (doDrawRSFrameByRenderContextCallback_) {
-            doDrawRSFrameByRenderContextCallback_(renderContext);
-        }
+  void DrawRSFrame(RefPtr<NG::RenderContext> &renderContext) {
+    if (doDrawRSFrameByRenderContextCallback_) {
+      doDrawRSFrameByRenderContextCallback_(renderContext);
     }
+  }
 
-    void DrawLastFrame(const Rect& dirty)
-    {
-        if (doDrawLastFrameCallback_) {
-            doDrawLastFrameCallback_(dirty);
-        }
+  void DrawLastFrame(const Rect &dirty) {
+    if (doDrawLastFrameCallback_) {
+      doDrawLastFrameCallback_(dirty);
     }
+  }
 
-    void SetDrawFrameCallback(DoDrawFrame&& doFrameCallback)
-    {
-        doDrawFrameCallback_ = doFrameCallback;
-    }
+  void SetDrawFrameCallback(DoDrawFrame &&doFrameCallback) {
+    doDrawFrameCallback_ = doFrameCallback;
+  }
 
-    void SetDrawRSFrameCallback(DoDrawRSFrame&& doRSFrameCallback)
-    {
-        doDrawRSFrameCallback_ = doRSFrameCallback;
-    }
+  void SetDrawRSFrameCallback(DoDrawRSFrame &&doRSFrameCallback) {
+    doDrawRSFrameCallback_ = doRSFrameCallback;
+  }
 
-    void SetDrawRSFrameByRenderContextCallback(DoDrawRSFrameByRenderContext&& doRSFrameByRenderContextCallback)
-    {
-        doDrawRSFrameByRenderContextCallback_ = doRSFrameByRenderContextCallback;
-    }
+  void SetDrawRSFrameByRenderContextCallback(
+      DoDrawRSFrameByRenderContext &&doRSFrameByRenderContextCallback) {
+    doDrawRSFrameByRenderContextCallback_ = doRSFrameByRenderContextCallback;
+  }
 
-    void SetDrawFrameRepeatCallback(DoDrawLastFrame&& doFrameCallback)
-    {
-        doDrawLastFrameCallback_ = doFrameCallback;
-    }
+  void SetDrawFrameRepeatCallback(DoDrawLastFrame &&doFrameCallback) {
+    doDrawLastFrameCallback_ = doFrameCallback;
+  }
 
 private:
-    DoDrawFrame doDrawFrameCallback_;
-    DoDrawRSFrame doDrawRSFrameCallback_;
-    DoDrawRSFrameByRenderContext doDrawRSFrameByRenderContextCallback_;
-    DoDrawLastFrame doDrawLastFrameCallback_;
+  DoDrawFrame doDrawFrameCallback_;
+  DoDrawRSFrame doDrawRSFrameCallback_;
+  DoDrawRSFrameByRenderContext doDrawRSFrameByRenderContextCallback_;
+  DoDrawLastFrame doDrawLastFrameCallback_;
 };
 
 } // namespace OHOS::Ace

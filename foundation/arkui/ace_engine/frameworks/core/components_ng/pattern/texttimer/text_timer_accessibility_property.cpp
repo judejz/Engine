@@ -20,12 +20,11 @@
 #include "core/components_ng/pattern/texttimer/text_timer_pattern.h"
 
 namespace OHOS::Ace::NG {
-std::string TextTimerAccessibilityProperty::GetText() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, "");
-    auto textLayoutProperty = frameNode->GetLayoutProperty<TextLayoutProperty>();
-    CHECK_NULL_RETURN(textLayoutProperty, "");
-    return textLayoutProperty->GetContentValue("");
+std::string TextTimerAccessibilityProperty::GetText() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, "");
+  auto textLayoutProperty = frameNode->GetLayoutProperty<TextLayoutProperty>();
+  CHECK_NULL_RETURN(textLayoutProperty, "");
+  return textLayoutProperty->GetContentValue("");
 }
 } // namespace OHOS::Ace::NG

@@ -15,8 +15,8 @@
 #ifndef FOUNDATION_ADAPTER_CAPABILITY_PLATFORMVIEWFACTORY_H
 #define FOUNDATION_ADAPTER_CAPABILITY_PLATFORMVIEWFACTORY_H
 
-#import <UIKit/UIKit.h>
 #import "IPlatformView.h"
+#import <UIKit/UIKit.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -27,7 +27,7 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  * return a reference to `IPlatformView` .
  */
-- (NSObject<IPlatformView>*) getPlatformView:(NSString*) xComponentId;
+- (NSObject<IPlatformView> *)getPlatformView:(NSString *)xComponentId;
 
 @end
 

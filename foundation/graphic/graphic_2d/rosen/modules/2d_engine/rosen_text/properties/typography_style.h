@@ -16,82 +16,78 @@
 #ifndef ROSEN_TEXT_PROPERTIES_PARAGRAPHY_STYLE_H_
 #define ROSEN_TEXT_PROPERTIES_PARAGRAPHY_STYLE_H_
 
-#include <climits>
-#include <vector>
-#include <string>
 #include "rosen_text/properties/text_style.h"
+#include <climits>
+#include <string>
+#include <vector>
 
 namespace rosen {
 enum class TextAlign {
-    LEFT,
-    RIGHT,
-    CENTER,
-    JUSTIFY,
-    START,
-    END,
+  LEFT,
+  RIGHT,
+  CENTER,
+  JUSTIFY,
+  START,
+  END,
 };
 
 enum class TextDirection {
-    RTL,
-    LTR,
+  RTL,
+  LTR,
 };
 
 enum class BreakStrategy {
-    BreakStrategyGreedy = 0,
-    BreakStrategyHighQuality = 1,
-    BreakStrategyBalanced = 2
+  BreakStrategyGreedy = 0,
+  BreakStrategyHighQuality = 1,
+  BreakStrategyBalanced = 2
 };
 
 enum class WordBreakType {
-    WordBreakTypeNormal = 0,
-    WordBreakTypeBreakAll = 1,
-    WordBreakTypeBreakWord = 2
+  WordBreakTypeNormal = 0,
+  WordBreakTypeBreakAll = 1,
+  WordBreakTypeBreakWord = 2
 };
 
 class DRAWING_API TypographyStyle {
 public:
-    static const std::u16string ELLIPSIS;
+  static const std::u16string ELLIPSIS;
 
-    FontWeight fontWeight_ = FontWeight::W400;
-    FontStyle fontStyle_ = FontStyle::NORMAL;
-    std::string fontFamily_ = "";
-    double fontSize_ = 14;
-    double height_ = 1;
-    bool hasHeightOverride_ = false;
-    bool strutEnabled_ = false;
+  FontWeight fontWeight_ = FontWeight::W400;
+  FontStyle fontStyle_ = FontStyle::NORMAL;
+  std::string fontFamily_ = "";
+  double fontSize_ = 14;
+  double height_ = 1;
+  bool hasHeightOverride_ = false;
+  bool strutEnabled_ = false;
 
-    FontWeight strutFontWeight_ = FontWeight::W400;
-    FontStyle strutFontStyle_ = FontStyle::NORMAL;
-    std::vector<std::string> strutFontFamilies_;
-    double strutFontSize_ = 14;
-    double strutHeight_ = 1;
-    bool strutHasHeightOverride_ = false;
-    double strutLeading_ = -1;
-    bool forceStrutHeight_ = false;
+  FontWeight strutFontWeight_ = FontWeight::W400;
+  FontStyle strutFontStyle_ = FontStyle::NORMAL;
+  std::vector<std::string> strutFontFamilies_;
+  double strutFontSize_ = 14;
+  double strutHeight_ = 1;
+  bool strutHasHeightOverride_ = false;
+  double strutLeading_ = -1;
+  bool forceStrutHeight_ = false;
 
-    bool hintingIsOn_ = false;
+  bool hintingIsOn_ = false;
 
-    TextAlign textAlign_ = TextAlign::START;
-    TextDirection textDirection_ = TextDirection::LTR;
-    size_t maxLines_ = std::numeric_limits<size_t>::max();
-    std::u16string ellipsis_;
-    EllipsisModal ellipsisModal_ = EllipsisModal::TAIL;
-    std::string locale_;
+  TextAlign textAlign_ = TextAlign::START;
+  TextDirection textDirection_ = TextDirection::LTR;
+  size_t maxLines_ = std::numeric_limits<size_t>::max();
+  std::u16string ellipsis_;
+  EllipsisModal ellipsisModal_ = EllipsisModal::TAIL;
+  std::string locale_;
 
-    BreakStrategy breakStrategy_ = BreakStrategy::BreakStrategyGreedy;
-    WordBreakType wordBreakType_ = WordBreakType::WordBreakTypeBreakWord;
+  BreakStrategy breakStrategy_ = BreakStrategy::BreakStrategyGreedy;
+  WordBreakType wordBreakType_ = WordBreakType::WordBreakTypeBreakWord;
 
-    TextStyle GetTextStyle() const;
+  TextStyle GetTextStyle() const;
 
-    bool UnlimitedLines() const
-    {
-        return maxLines_ == std::numeric_limits<size_t>::max();
-    }
-    bool Ellipsized() const
-    {
-        return !ellipsis_.empty();
-    }
-    TextAlign EffectiveAlign() const;
+  bool UnlimitedLines() const {
+    return maxLines_ == std::numeric_limits<size_t>::max();
+  }
+  bool Ellipsized() const { return !ellipsis_.empty(); }
+  TextAlign EffectiveAlign() const;
 };
 } // namespace rosen
 #endif // ROSEN_TEXT_PROPERTIES_PARAGRAPHY_STYLE_H_

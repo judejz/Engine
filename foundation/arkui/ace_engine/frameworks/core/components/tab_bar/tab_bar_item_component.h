@@ -23,20 +23,22 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT TabBarItemComponent : public BoxComponent {
-    DECLARE_ACE_TYPE(TabBarItemComponent, BoxComponent);
+  DECLARE_ACE_TYPE(TabBarItemComponent, BoxComponent);
 
 public:
-    explicit TabBarItemComponent(const RefPtr<Component>& child);
-    TabBarItemComponent(const std::string& text, const RefPtr<Component>& imageComponent);
-    ~TabBarItemComponent() override = default;
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
-    void UpdateStyle(const TextStyle& textStyle, const Color& color);
-    static RefPtr<Component> BuildWithTextIcon(const std::string& textStr, const std::string& iconUri);
+  explicit TabBarItemComponent(const RefPtr<Component> &child);
+  TabBarItemComponent(const std::string &text,
+                      const RefPtr<Component> &imageComponent);
+  ~TabBarItemComponent() override = default;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  void UpdateStyle(const TextStyle &textStyle, const Color &color);
+  static RefPtr<Component> BuildWithTextIcon(const std::string &textStr,
+                                             const std::string &iconUri);
 
 private:
-    RefPtr<TextComponent> text_;
-    RefPtr<ImageComponent> icon_;
+  RefPtr<TextComponent> text_;
+  RefPtr<ImageComponent> icon_;
 };
 
 } // namespace OHOS::Ace

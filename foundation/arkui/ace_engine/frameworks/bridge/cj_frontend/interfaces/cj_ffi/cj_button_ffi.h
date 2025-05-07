@@ -22,19 +22,24 @@
 
 extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkButtonCreateWithChild();
-CJ_EXPORT void FfiOHOSAceFrameworkButtonCreateWithLabel(const char* label);
+CJ_EXPORT void FfiOHOSAceFrameworkButtonCreateWithLabel(const char *label);
 CJ_EXPORT void FfiOHOSAceFrameworkButtonSetFontColor(uint32_t color);
-CJ_EXPORT void FfiOHOSAceFrameworkButtonSetFontSize(double fontSize, int32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkButtonSetFontSize(double fontSize,
+                                                    int32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkButtonSetFontStyle(int32_t fontStyle);
-CJ_EXPORT void FfiOHOSAceFrameworkButtonSetFontWeight(const char* fontWeight);
-CJ_EXPORT void FfiOHOSAceFrameworkButtonSetFontFamily(const char* fontFamily);
+CJ_EXPORT void FfiOHOSAceFrameworkButtonSetFontWeight(const char *fontWeight);
+CJ_EXPORT void FfiOHOSAceFrameworkButtonSetFontFamily(const char *fontFamily);
 CJ_EXPORT void FfiOHOSAceFrameworkButtonSetWidth(double width, int32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkButtonSetHeight(double height, int32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkButtonSetSize(double width, int32_t widthUnit, double height, int32_t heightUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkButtonSetPadding(double top, int32_t topUnit, double right, int32_t rightUnit,
-    double bottom, int32_t bottomUnit, double left, int32_t leftUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkButtonSetSize(double width, int32_t widthUnit,
+                                                double height,
+                                                int32_t heightUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkButtonSetPadding(
+    double top, int32_t topUnit, double right, int32_t rightUnit, double bottom,
+    int32_t bottomUnit, double left, int32_t leftUnit);
 CJ_EXPORT void FfiOHOSAceFrameworkButtonSetRadius(double radius, int32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkButtonSetAllBorderRadius(CJBorderRadius value);
+CJ_EXPORT void
+FfiOHOSAceFrameworkButtonSetAllBorderRadius(CJBorderRadius value);
 CJ_EXPORT void FfiOHOSAceFrameworkButtonSetBorder(CJBorder params);
 CJ_EXPORT void FfiOHOSAceFrameworkButtonSetBackgroundColor(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkButtonSetType(int32_t shape);

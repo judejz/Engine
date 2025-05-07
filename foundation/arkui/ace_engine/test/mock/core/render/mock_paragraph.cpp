@@ -21,30 +21,28 @@ namespace OHOS::Ace::NG {
 RefPtr<MockParagraph> MockParagraph::paragraph_;
 bool MockParagraph::enabled_ = true;
 
-RefPtr<Paragraph> Paragraph::Create(const ParagraphStyle& paraStyle, const RefPtr<FontCollection>& fontCollection)
-{
-    return MockParagraph::enabled_ ? MockParagraph::paragraph_ : nullptr;
+RefPtr<Paragraph>
+Paragraph::Create(const ParagraphStyle &paraStyle,
+                  const RefPtr<FontCollection> &fontCollection) {
+  return MockParagraph::enabled_ ? MockParagraph::paragraph_ : nullptr;
 }
 
-RefPtr<Paragraph> Paragraph::Create(void* paragraph)
-{
-    return MockParagraph::enabled_ ? MockParagraph::paragraph_ : nullptr;
+RefPtr<Paragraph> Paragraph::Create(void *paragraph) {
+  return MockParagraph::enabled_ ? MockParagraph::paragraph_ : nullptr;
 }
 
-RefPtr<MockParagraph> MockParagraph::GetOrCreateMockParagraph()
-{
-    if (!paragraph_) {
-        paragraph_ = AceType::MakeRefPtr<MockParagraph>();
-    }
-    return paragraph_;
+RefPtr<MockParagraph> MockParagraph::GetOrCreateMockParagraph() {
+  if (!paragraph_) {
+    paragraph_ = AceType::MakeRefPtr<MockParagraph>();
+  }
+  return paragraph_;
 }
 
-void MockParagraph::TearDown()
-{
-    if (paragraph_) {
-        paragraph_ = nullptr;
-    }
+void MockParagraph::TearDown() {
+  if (paragraph_) {
+    paragraph_ = nullptr;
+  }
 }
 
-void MockParagraph::UpdateColor(size_t from, size_t to, const Color& color) {}
+void MockParagraph::UpdateColor(size_t from, size_t to, const Color &color) {}
 } // namespace OHOS::Ace::NG

@@ -17,38 +17,32 @@
 
 namespace OHOS::Ace::Framework {
 
-const std::string& ManifestWidget::GetWidgetName() const
-{
-    return widgetName_;
-}
+const std::string &ManifestWidget::GetWidgetName() const { return widgetName_; }
 
-const std::string& ManifestWidget::GetWidgetPath() const
-{
-    return widgetPath_;
-}
+const std::string &ManifestWidget::GetWidgetPath() const { return widgetPath_; }
 
-void ManifestWidgetGroup::WidgetParse(const std::unique_ptr<JsonValue>& root)
-{
-    if (!root) {
-        return;
+void ManifestWidgetGroup::WidgetParse(const std::unique_ptr<JsonValue> &root) {
+  if (!root) {
+    return;
+  }
+
+  auto widgetInfo = root->GetValue("widgets");
+  if (widgetInfo->IsArray()) {
+    for (int32_t index = 0; index < widgetInfo->GetArraySize(); ++index) {
+      const auto &widget = widgetInfo->GetArrayItem(index);
+      const auto &widgetName = widget->GetString("name");
+      const auto &widgetPath = widget->GetString("path");
+
+      if (widgetName.empty()) {
+        continue;
+      } else if (widgetPath.empty()) {
+        continue;
+      }
+
+      widgets_.try_emplace(widgetName,
+                           MakeRefPtr<ManifestWidget>(widgetName, widgetPath));
     }
-
-    auto widgetInfo = root->GetValue("widgets");
-    if (widgetInfo->IsArray()) {
-        for (int32_t index = 0; index < widgetInfo->GetArraySize(); ++index) {
-            const auto& widget = widgetInfo->GetArrayItem(index);
-            const auto& widgetName = widget->GetString("name");
-            const auto& widgetPath = widget->GetString("path");
-
-            if (widgetName.empty()) {
-                continue;
-            } else if (widgetPath.empty()) {
-                continue;
-            }
-
-            widgets_.try_emplace(widgetName, MakeRefPtr<ManifestWidget>(widgetName, widgetPath));
-        }
-    }
+  }
 }
 
 } // namespace OHOS::Ace::Framework

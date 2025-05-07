@@ -41,29 +41,27 @@
 #include "core/gestures/long_press_gesture.h"
 
 namespace OHOS::Ace::Framework {
-RefPtr<ThemeConstants> ViewAbstract::GetThemeConstants()
-{
-    auto currentObj = Container::Current();
-    if (!currentObj) {
-        LOGW("container is null");
-        return nullptr;
-    }
-    auto pipelineContext = currentObj->GetPipelineContext();
-    if (!pipelineContext) {
-        LOGE("pipeline context is null!");
-        return nullptr;
-    }
-    auto themeManager = pipelineContext->GetThemeManager();
-    if (!themeManager) {
-        LOGE("theme manager is null!");
-        return nullptr;
-    }
-    return themeManager->GetThemeConstants();
+RefPtr<ThemeConstants> ViewAbstract::GetThemeConstants() {
+  auto currentObj = Container::Current();
+  if (!currentObj) {
+    LOGW("container is null");
+    return nullptr;
+  }
+  auto pipelineContext = currentObj->GetPipelineContext();
+  if (!pipelineContext) {
+    LOGE("pipeline context is null!");
+    return nullptr;
+  }
+  auto themeManager = pipelineContext->GetThemeManager();
+  if (!themeManager) {
+    LOGE("theme manager is null!");
+    return nullptr;
+  }
+  return themeManager->GetThemeConstants();
 }
 
-void ViewAbstract::CjEnabled(bool enabled)
-{
-    ViewAbstractModel::GetInstance()->SetEnabled(enabled);
+void ViewAbstract::CjEnabled(bool enabled) {
+  ViewAbstractModel::GetInstance()->SetEnabled(enabled);
 }
 
 } // namespace OHOS::Ace::Framework

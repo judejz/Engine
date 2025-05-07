@@ -24,23 +24,21 @@ namespace OHOS::Ace::NG {
 using ChangeEvent = std::function<void(const std::string)>;
 
 class GridRowEventHub : public EventHub {
-    DECLARE_ACE_TYPE(GridRowEventHub, EventHub)
+  DECLARE_ACE_TYPE(GridRowEventHub, EventHub)
 
 public:
-    void SetOnBreakpointChange(ChangeEvent&& changeEvent)
-    {
-        changeEvent_ = std::move(changeEvent);
-    }
+  void SetOnBreakpointChange(ChangeEvent &&changeEvent) {
+    changeEvent_ = std::move(changeEvent);
+  }
 
-    void FireChangeEvent(std::string value) const
-    {
-        if (changeEvent_) {
-            changeEvent_(std::move(value));
-        }
+  void FireChangeEvent(std::string value) const {
+    if (changeEvent_) {
+      changeEvent_(std::move(value));
     }
+  }
 
 private:
-    ChangeEvent changeEvent_;
+  ChangeEvent changeEvent_;
 };
 
 } // namespace OHOS::Ace::NG

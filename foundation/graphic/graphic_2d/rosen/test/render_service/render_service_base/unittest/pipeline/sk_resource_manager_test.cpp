@@ -25,26 +25,25 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class SKResourceManagerTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
-    void SetUp() override {}
-    void TearDown() override;
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
+  void SetUp() override {}
+  void TearDown() override;
 
 private:
-    SKResourceManager skResManager_;
+  SKResourceManager skResManager_;
 };
-void SKResourceManagerTest::TearDown()
-{
-    RSTaskDispatcher::GetInstance().taskDispatchFuncMap_.clear();
+void SKResourceManagerTest::TearDown() {
+  RSTaskDispatcher::GetInstance().taskDispatchFuncMap_.clear();
 }
 
-static inline void TaskDispatchFunc(const RSTaskDispatcher::RSTask& task, bool isSyncTask = false)
-{
-    ROSEN_LOGI("%{public}s:%{public}d TaskDispatchFunc!", __func__, __LINE__);
-    if (task) {
-        ROSEN_LOGI("%{public}s:%{public}d call task!", __func__, __LINE__);
-        task();
-    }
+static inline void TaskDispatchFunc(const RSTaskDispatcher::RSTask &task,
+                                    bool isSyncTask = false) {
+  ROSEN_LOGI("%{public}s:%{public}d TaskDispatchFunc!", __func__, __LINE__);
+  if (task) {
+    ROSEN_LOGI("%{public}s:%{public}d call task!", __func__, __LINE__);
+    task();
+  }
 }
 
 /**
@@ -53,22 +52,22 @@ static inline void TaskDispatchFunc(const RSTaskDispatcher::RSTask& task, bool i
  * @tc.type: FUNC
  * @tc.require: issueI9IUKU
  */
-HWTEST_F(SKResourceManagerTest, HoldResourceImg001, TestSize.Level1)
-{
+HWTEST_F(SKResourceManagerTest, HoldResourceImg001, TestSize.Level1) {
 #ifdef ROSEN_OHOS
-    auto img = std::make_shared<Drawing::Image>();
-    // case 1: Task is not registered, should return immediately
-    skResManager_.HoldResource(img);
-    EXPECT_TRUE(skResManager_.images_.empty());
+  auto img = std::make_shared<Drawing::Image>();
+  // case 1: Task is not registered, should return immediately
+  skResManager_.HoldResource(img);
+  EXPECT_TRUE(skResManager_.images_.empty());
 
-    // case 2: Task is registered, the img push back to the images_
-    RSTaskDispatcher::GetInstance().RegisterTaskDispatchFunc(gettid(), TaskDispatchFunc);
-    skResManager_.HoldResource(img);
-    EXPECT_EQ(skResManager_.images_.size(), 1);
+  // case 2: Task is registered, the img push back to the images_
+  RSTaskDispatcher::GetInstance().RegisterTaskDispatchFunc(gettid(),
+                                                           TaskDispatchFunc);
+  skResManager_.HoldResource(img);
+  EXPECT_EQ(skResManager_.images_.size(), 1);
 
-    // case 3: the img already exists
-    skResManager_.HoldResource(img);
-    EXPECT_EQ(skResManager_.images_.size(), 1);
+  // case 3: the img already exists
+  skResManager_.HoldResource(img);
+  EXPECT_EQ(skResManager_.images_.size(), 1);
 #endif
 }
 
@@ -78,22 +77,22 @@ HWTEST_F(SKResourceManagerTest, HoldResourceImg001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9IUKU
  */
-HWTEST_F(SKResourceManagerTest, HoldResourceSurface001, TestSize.Level1)
-{
+HWTEST_F(SKResourceManagerTest, HoldResourceSurface001, TestSize.Level1) {
 #ifdef ROSEN_OHOS
-    auto surfacePtr = std::make_shared<Drawing::Surface>();
-    // case 1: Task is not registered, should return immediately
-    skResManager_.HoldResource(surfacePtr);
-    EXPECT_TRUE(skResManager_.skSurfaces_.empty());
+  auto surfacePtr = std::make_shared<Drawing::Surface>();
+  // case 1: Task is not registered, should return immediately
+  skResManager_.HoldResource(surfacePtr);
+  EXPECT_TRUE(skResManager_.skSurfaces_.empty());
 
-    // case 2: Task is registered, the surfacePtr push back to the skSurfaces_
-    RSTaskDispatcher::GetInstance().RegisterTaskDispatchFunc(gettid(), TaskDispatchFunc);
-    skResManager_.HoldResource(surfacePtr);
-    EXPECT_EQ(skResManager_.skSurfaces_.size(), 1);
+  // case 2: Task is registered, the surfacePtr push back to the skSurfaces_
+  RSTaskDispatcher::GetInstance().RegisterTaskDispatchFunc(gettid(),
+                                                           TaskDispatchFunc);
+  skResManager_.HoldResource(surfacePtr);
+  EXPECT_EQ(skResManager_.skSurfaces_.size(), 1);
 
-    // case 3: the surfacePtr already exists
-    skResManager_.HoldResource(surfacePtr);
-    EXPECT_EQ(skResManager_.skSurfaces_.size(), 1);
+  // case 3: the surfacePtr already exists
+  skResManager_.HoldResource(surfacePtr);
+  EXPECT_EQ(skResManager_.skSurfaces_.size(), 1);
 #endif
 }
 
@@ -103,35 +102,35 @@ HWTEST_F(SKResourceManagerTest, HoldResourceSurface001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9IUKU
  */
-HWTEST_F(SKResourceManagerTest, ReleaseResource001, TestSize.Level1)
-{
+HWTEST_F(SKResourceManagerTest, ReleaseResource001, TestSize.Level1) {
 #ifdef ROSEN_OHOS
-    RSTaskDispatcher::GetInstance().RegisterTaskDispatchFunc(gettid(), TaskDispatchFunc);
-    // case 1: images_ isn't empty
-    {
-        auto img = std::make_shared<Drawing::Image>();
-        skResManager_.HoldResource(img);
-        EXPECT_EQ(skResManager_.images_.size(), 1);
-    }
-    skResManager_.ReleaseResource();
-    for (auto& images : skResManager_.images_) {
-        EXPECT_TRUE(images.second->IsEmpty());
-    }
+  RSTaskDispatcher::GetInstance().RegisterTaskDispatchFunc(gettid(),
+                                                           TaskDispatchFunc);
+  // case 1: images_ isn't empty
+  {
+    auto img = std::make_shared<Drawing::Image>();
+    skResManager_.HoldResource(img);
+    EXPECT_EQ(skResManager_.images_.size(), 1);
+  }
+  skResManager_.ReleaseResource();
+  for (auto &images : skResManager_.images_) {
+    EXPECT_TRUE(images.second->IsEmpty());
+  }
 
-    // case 2: skSurfaces_ isn't empty
-    {
-        auto validDrawingSurface = std::make_shared<Drawing::Surface>();
-        skResManager_.HoldResource(validDrawingSurface);
-        std::shared_ptr<Drawing::Surface> nullDrawingSurface;
-        skResManager_.HoldResource(nullDrawingSurface);
-        auto newValidDrawingSurface = std::make_shared<Drawing::Surface>();
-        skResManager_.HoldResource(newValidDrawingSurface);
-        EXPECT_EQ(skResManager_.skSurfaces_.size(), 1);
-    }
-    skResManager_.ReleaseResource();
-    for (auto& skSurface : skResManager_.skSurfaces_) {
-        EXPECT_TRUE(skSurface.second.empty());
-    }
+  // case 2: skSurfaces_ isn't empty
+  {
+    auto validDrawingSurface = std::make_shared<Drawing::Surface>();
+    skResManager_.HoldResource(validDrawingSurface);
+    std::shared_ptr<Drawing::Surface> nullDrawingSurface;
+    skResManager_.HoldResource(nullDrawingSurface);
+    auto newValidDrawingSurface = std::make_shared<Drawing::Surface>();
+    skResManager_.HoldResource(newValidDrawingSurface);
+    EXPECT_EQ(skResManager_.skSurfaces_.size(), 1);
+  }
+  skResManager_.ReleaseResource();
+  for (auto &skSurface : skResManager_.skSurfaces_) {
+    EXPECT_TRUE(skSurface.second.empty());
+  }
 #endif
 }
 

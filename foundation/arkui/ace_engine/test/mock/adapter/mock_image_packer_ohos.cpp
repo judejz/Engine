@@ -16,9 +16,6 @@
 #include "base/image/image_packer.h"
 
 namespace OHOS::Ace {
-RefPtr<ImagePacker> ImagePacker::Create()
-{
-    return nullptr;
-}
+RefPtr<ImagePacker> ImagePacker::Create() { return nullptr; }
 
 } // namespace OHOS::Ace

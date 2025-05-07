@@ -18,18 +18,17 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectSearch::InspectSearch(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectSearch::InspectSearch(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectSearch::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("focusable", "true"));
+void InspectSearch::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("focusable", "true"));
 
-    // add for the styles
-    styles_.insert(std::make_pair("allow-scale", "true"));
-    styles_.insert(std::make_pair("font-weight", "normal"));
-    styles_.insert(std::make_pair("font-family", "sans-serif"));
+  // add for the styles
+  styles_.insert(std::make_pair("allow-scale", "true"));
+  styles_.insert(std::make_pair("font-weight", "normal"));
+  styles_.insert(std::make_pair("font-family", "sans-serif"));
 }
 } // namespace OHOS::Ace::Framework

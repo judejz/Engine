@@ -14,9 +14,9 @@
  */
 #include "gtest/gtest.h"
 
-#include "render/rs_spherize_effect_filter.h"
 #include "draw/color.h"
 #include "image/image_info.h"
+#include "render/rs_spherize_effect_filter.h"
 #include "skia_image.h"
 #include "skia_image_info.h"
 
@@ -28,10 +28,10 @@ namespace Rosen {
 
 class RSSpherizeEffectFilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSSpherizeEffectFilterTest::SetUpTestCase() {}
@@ -45,34 +45,35 @@ void RSSpherizeEffectFilterTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issueI9UX8W
  */
-HWTEST_F(RSSpherizeEffectFilterTest, DrawImageRect001, TestSize.Level1)
-{
-    RSSpherizeEffectFilter effectFilter(0.f);
-    Drawing::Canvas canvas;
-    std::shared_ptr<Drawing::Image> image;
-    Drawing::Rect src;
-    Drawing::Rect dst;
-    effectFilter.DrawImageRect(canvas, image, src, dst);
-    EXPECT_FALSE(image);
+HWTEST_F(RSSpherizeEffectFilterTest, DrawImageRect001, TestSize.Level1) {
+  RSSpherizeEffectFilter effectFilter(0.f);
+  Drawing::Canvas canvas;
+  std::shared_ptr<Drawing::Image> image;
+  Drawing::Rect src;
+  Drawing::Rect dst;
+  effectFilter.DrawImageRect(canvas, image, src, dst);
+  EXPECT_FALSE(image);
 
-    effectFilter.spherizeDegree_ = 1.0f;
-    image = std::make_shared<Drawing::Image>();
-    effectFilter.DrawImageRect(canvas, image, src, dst);
-    EXPECT_TRUE(image);
+  effectFilter.spherizeDegree_ = 1.0f;
+  image = std::make_shared<Drawing::Image>();
+  effectFilter.DrawImageRect(canvas, image, src, dst);
+  EXPECT_TRUE(image);
 
-    Drawing::ImageInfo imageInfo(1, 1, Drawing::ColorType::COLORTYPE_ALPHA_8, Drawing::AlphaType::ALPHATYPE_OPAQUE);
-    auto skImageInfo = Drawing::SkiaImageInfo::ConvertToSkImageInfo(imageInfo);
-    int addr1 = 1;
-    int* addr = &addr1;
-    auto skiaPixmap = SkPixmap(skImageInfo, addr, 1);
-    Drawing::ReleaseContext releaseContext = nullptr;
-    Drawing::RasterReleaseProc rasterReleaseProc = nullptr;
-    sk_sp<SkImage> skImage = SkImage::MakeFromRaster(skiaPixmap, rasterReleaseProc, releaseContext);
-    auto skiaImage = std::make_shared<Drawing::SkiaImage>(skImage);
-    image->imageImplPtr = skiaImage;
-    effectFilter.DrawImageRect(canvas, image, src, dst);
-    EXPECT_TRUE(image->GetWidth());
-    EXPECT_TRUE(image->GetHeight());
+  Drawing::ImageInfo imageInfo(1, 1, Drawing::ColorType::COLORTYPE_ALPHA_8,
+                               Drawing::AlphaType::ALPHATYPE_OPAQUE);
+  auto skImageInfo = Drawing::SkiaImageInfo::ConvertToSkImageInfo(imageInfo);
+  int addr1 = 1;
+  int *addr = &addr1;
+  auto skiaPixmap = SkPixmap(skImageInfo, addr, 1);
+  Drawing::ReleaseContext releaseContext = nullptr;
+  Drawing::RasterReleaseProc rasterReleaseProc = nullptr;
+  sk_sp<SkImage> skImage =
+      SkImage::MakeFromRaster(skiaPixmap, rasterReleaseProc, releaseContext);
+  auto skiaImage = std::make_shared<Drawing::SkiaImage>(skImage);
+  image->imageImplPtr = skiaImage;
+  effectFilter.DrawImageRect(canvas, image, src, dst);
+  EXPECT_TRUE(image->GetWidth());
+  EXPECT_TRUE(image->GetHeight());
 }
 
 /**
@@ -80,11 +81,10 @@ HWTEST_F(RSSpherizeEffectFilterTest, DrawImageRect001, TestSize.Level1)
  * @tc.desc: test results of GetDescription
  * @tc.type: FUNC
  */
-HWTEST_F(RSSpherizeEffectFilterTest, GetDescriptionTest, TestSize.Level1)
-{
-    RSSpherizeEffectFilter effectFilter(0.f);
-    std::string expectRes = "RSSpherizeEffectFilter " + std::to_string(0.f);
-    EXPECT_EQ(effectFilter.GetDescription(), expectRes);
+HWTEST_F(RSSpherizeEffectFilterTest, GetDescriptionTest, TestSize.Level1) {
+  RSSpherizeEffectFilter effectFilter(0.f);
+  std::string expectRes = "RSSpherizeEffectFilter " + std::to_string(0.f);
+  EXPECT_EQ(effectFilter.GetDescription(), expectRes);
 }
 
 /**
@@ -92,10 +92,9 @@ HWTEST_F(RSSpherizeEffectFilterTest, GetDescriptionTest, TestSize.Level1)
  * @tc.desc: test results of GetSpherizeDegree
  * @tc.type: FUNC
  */
-HWTEST_F(RSSpherizeEffectFilterTest, GetSpherizeDegreeTest, TestSize.Level1)
-{
-    RSSpherizeEffectFilter effectFilter(0.f);
-    EXPECT_EQ(effectFilter.GetSpherizeDegree(), 0.f);
+HWTEST_F(RSSpherizeEffectFilterTest, GetSpherizeDegreeTest, TestSize.Level1) {
+  RSSpherizeEffectFilter effectFilter(0.f);
+  EXPECT_EQ(effectFilter.GetSpherizeDegree(), 0.f);
 }
 
 /**
@@ -103,10 +102,9 @@ HWTEST_F(RSSpherizeEffectFilterTest, GetSpherizeDegreeTest, TestSize.Level1)
  * @tc.desc: test results of IsValid
  * @tc.type: FUNC
  */
-HWTEST_F(RSSpherizeEffectFilterTest, IsValidTest, TestSize.Level1)
-{
-    RSSpherizeEffectFilter effectFilter(0.f);
-    EXPECT_FALSE(effectFilter.IsValid());
+HWTEST_F(RSSpherizeEffectFilterTest, IsValidTest, TestSize.Level1) {
+  RSSpherizeEffectFilter effectFilter(0.f);
+  EXPECT_FALSE(effectFilter.IsValid());
 }
 } // namespace Rosen
 } // namespace OHOS

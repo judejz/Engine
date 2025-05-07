@@ -21,7 +21,7 @@
 namespace OHOS::Ace::NG {
 class PageRouterManagerFactory {
 public:
-    static RefPtr<PageRouterManager> CreateManager();
+  static RefPtr<PageRouterManager> CreateManager();
 };
 } // namespace OHOS::Ace::NG
 

@@ -22,65 +22,58 @@ constexpr char TYPE_ABILITY_COMPONENT[] = "abilitycomponent";
 
 } // namespace
 
-RefPtr<RenderNode> RenderAbilityComponent::Create()
-{
-    return AceType::MakeRefPtr<RenderAbilityComponent>();
+RefPtr<RenderNode> RenderAbilityComponent::Create() {
+  return AceType::MakeRefPtr<RenderAbilityComponent>();
 }
 
-void RenderAbilityComponent::Update(const RefPtr<Component>& component)
-{
-    auto abilityComponent = AceType::DynamicCast<AbilityComponent>(component);
-    if (!abilityComponent) {
-        LOGE("component is not valid");
-        return;
-    }
+void RenderAbilityComponent::Update(const RefPtr<Component> &component) {
+  auto abilityComponent = AceType::DynamicCast<AbilityComponent>(component);
+  if (!abilityComponent) {
+    LOGE("component is not valid");
+    return;
+  }
 
-    if (!delegate_) {
-        delegate_ = AceType::MakeRefPtr<AbilityComponentDelegate>(abilityComponent, context_, TYPE_ABILITY_COMPONENT);
-    }
+  if (!delegate_) {
+    delegate_ = AceType::MakeRefPtr<AbilityComponentDelegate>(
+        abilityComponent, context_, TYPE_ABILITY_COMPONENT);
+  }
 }
 
-void RenderAbilityComponent::PerformLayout()
-{
-    SetLayoutSize(GetLayoutParam().GetMaxSize());
+void RenderAbilityComponent::PerformLayout() {
+  SetLayoutSize(GetLayoutParam().GetMaxSize());
 }
 
-void RenderAbilityComponent::OnGlobalPositionChanged()
-{
-    UpdateRenderRect(true);
+void RenderAbilityComponent::OnGlobalPositionChanged() {
+  UpdateRenderRect(true);
 }
 
-void RenderAbilityComponent::OnSizeChanged()
-{
-    UpdateRenderRect(false);
+void RenderAbilityComponent::OnSizeChanged() { UpdateRenderRect(false); }
+
+void RenderAbilityComponent::UpdateRenderRect(bool isPositionChanged) {
+  if (!hasPositionInited_ && !isPositionChanged) {
+    return;
+  }
+
+  auto pipelineContext = context_.Upgrade();
+  if (!pipelineContext || !delegate_) {
+    LOGE("context or delegate is null");
+    return;
+  }
+
+  Rect renderRect = Rect(GetGlobalOffset(), GetLayoutSize()) *
+                    pipelineContext->GetViewScale();
+  if (!hasPositionInited_) {
+    hasPositionInited_ = true;
+    delegate_->ReleasePlatformResource();
+    delegate_->CreatePlatformResource(context_, renderRect);
+  } else {
+    delegate_->UpdateRenderRect(renderRect);
+  }
 }
 
-void RenderAbilityComponent::UpdateRenderRect(bool isPositionChanged)
-{
-    if (!hasPositionInited_ && !isPositionChanged) {
-        return;
-    }
-
-    auto pipelineContext = context_.Upgrade();
-    if (!pipelineContext || !delegate_) {
-        LOGE("context or delegate is null");
-        return;
-    }
-
-    Rect renderRect = Rect(GetGlobalOffset(), GetLayoutSize()) * pipelineContext->GetViewScale();
-    if (!hasPositionInited_) {
-        hasPositionInited_ = true;
-        delegate_->ReleasePlatformResource();
-        delegate_->CreatePlatformResource(context_, renderRect);
-    } else {
-        delegate_->UpdateRenderRect(renderRect);
-    }
-}
-
-void RenderAbilityComponent::ClearRenderObject()
-{
-    delegate_.Reset();
-    hasPositionInited_ = false;
+void RenderAbilityComponent::ClearRenderObject() {
+  delegate_.Reset();
+  hasPositionInited_ = false;
 }
 
 } // namespace OHOS::Ace

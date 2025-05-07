@@ -24,45 +24,34 @@ namespace TextEngine {
 #define TEXGINE_EXCEPTION(name) te##name
 
 enum class ExceptionType {
-    CUSTOM = -1,
-    SUCCESS,
-    INVALID_ARGUMENT,
-    API_FAILED,
-    ERROR_STATUS,
-    OUT_OF_RANGE,
-    INVALID_CHAR_GROUPS,
-    NULLPTR,
+  CUSTOM = -1,
+  SUCCESS,
+  INVALID_ARGUMENT,
+  API_FAILED,
+  ERROR_STATUS,
+  OUT_OF_RANGE,
+  INVALID_CHAR_GROUPS,
+  NULLPTR,
 };
 
 struct TexgineException {
-    ExceptionType code = ExceptionType::CUSTOM;
-    std::string message = "";
+  ExceptionType code = ExceptionType::CUSTOM;
+  std::string message = "";
 };
 
 static inline const TexgineException TEXGINE_EXCEPTION(INVALID_ARGUMENT) = {
-    .code = ExceptionType::INVALID_ARGUMENT,
-    .message = "Invalid Argument"
-};
+    .code = ExceptionType::INVALID_ARGUMENT, .message = "Invalid Argument"};
 static inline const TexgineException TEXGINE_EXCEPTION(API_FAILED) = {
-    .code = ExceptionType::API_FAILED,
-    .message = "API Failed"
-};
+    .code = ExceptionType::API_FAILED, .message = "API Failed"};
 static inline const TexgineException TEXGINE_EXCEPTION(ERROR_STATUS) = {
-    .code = ExceptionType::ERROR_STATUS,
-    .message = "Error Status"
-};
+    .code = ExceptionType::ERROR_STATUS, .message = "Error Status"};
 static inline const TexgineException TEXGINE_EXCEPTION(OUT_OF_RANGE) = {
-    .code = ExceptionType::OUT_OF_RANGE,
-    .message = "Out Of Range"
-};
+    .code = ExceptionType::OUT_OF_RANGE, .message = "Out Of Range"};
 static inline const TexgineException TEXGINE_EXCEPTION(INVALID_CHAR_GROUPS) = {
     .code = ExceptionType::INVALID_CHAR_GROUPS,
-    .message = "Invalid CharGroups"
-};
+    .message = "Invalid CharGroups"};
 static inline const TexgineException TEXGINE_EXCEPTION(NULLPTR) = {
-    .code = ExceptionType::NULLPTR,
-    .message = "Null Pointer"
-};
+    .code = ExceptionType::NULLPTR, .message = "Null Pointer"};
 
 TexgineException CustomException(const char *msg);
 TexgineException APIFailedException(const char *msg);

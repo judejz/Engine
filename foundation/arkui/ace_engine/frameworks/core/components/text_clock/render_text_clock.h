@@ -16,7 +16,6 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXT_CLOCK_RENDER_TEXT_CLOCK_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXT_CLOCK_RENDER_TEXT_CLOCK_H
 
-#include <string>
 #include "base/i18n/localization.h"
 #include "base/utils/time_util.h"
 #include "core/components/image/render_image.h"
@@ -24,61 +23,51 @@
 #include "core/components/text/text_component.h"
 #include "core/components/text_clock/text_clock_component.h"
 #include "core/pipeline/base/render_node.h"
+#include <string>
 
 namespace OHOS::Ace {
 using TimeCallback = std::function<void()>;
 
 class RenderTextClock : public RenderNode {
-    DECLARE_ACE_TYPE(RenderTextClock, RenderNode);
+  DECLARE_ACE_TYPE(RenderTextClock, RenderNode);
 
 public:
-    ~RenderTextClock() override = default;
+  ~RenderTextClock() override = default;
 
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    std::string GetFormatDateTime(const std::string& format) const;
-    DateTime GetDateTime() const;
-    void UpdateTimeText();
-    std::function<void(const std::string)> onDateChange;
-    void SetOnDateChange(const std::function<void(const std::string)>& value)
-    {
-        onDateChange = value;
-    }
-    RefPtr<TextClockComponent> GetTextClockComponent()
-    {
-        return textClockComponent_;
-    }
-    void UpdateTimeTextCallBack();
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  std::string GetFormatDateTime(const std::string &format) const;
+  DateTime GetDateTime() const;
+  void UpdateTimeText();
+  std::function<void(const std::string)> onDateChange;
+  void SetOnDateChange(const std::function<void(const std::string)> &value) {
+    onDateChange = value;
+  }
+  RefPtr<TextClockComponent> GetTextClockComponent() {
+    return textClockComponent_;
+  }
+  void UpdateTimeTextCallBack();
 
-    int32_t GetHoursWest() const
-    {
-        return hoursWest_;
-    }
+  int32_t GetHoursWest() const { return hoursWest_; }
 
-    const std::string& GeFormat() const
-    {
-        return format_;
-    }
+  const std::string &GeFormat() const { return format_; }
 
-    const RefPtr<RenderText>& GetRenderText() const
-    {
-        return renderTimeText_;
-    }
+  const RefPtr<RenderText> &GetRenderText() const { return renderTimeText_; }
 
 protected:
-    RenderTextClock();
+  RenderTextClock();
 
-    std::string format_ = DEFAULT_FORMAT;
-    int32_t hoursWest_ = INT_MAX;
-    TextStyle textStyle_;
-    std::string currentTimeText_;
-    bool isStart_ = true;
-    RefPtr<TextClockComponent> textClockComponent_;
-    RefPtr<TextComponent> timeTextComponent_;
-    RefPtr<RenderText> renderTimeText_;
-    TimeCallback timeCallback_;
-    uint64_t currentMillisecond_ = 0;
+  std::string format_ = DEFAULT_FORMAT;
+  int32_t hoursWest_ = INT_MAX;
+  TextStyle textStyle_;
+  std::string currentTimeText_;
+  bool isStart_ = true;
+  RefPtr<TextClockComponent> textClockComponent_;
+  RefPtr<TextComponent> timeTextComponent_;
+  RefPtr<RenderText> renderTimeText_;
+  TimeCallback timeCallback_;
+  uint64_t currentMillisecond_ = 0;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXT_CLOCK_RENDER_TEXT_CLOCK_H

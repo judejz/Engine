@@ -25,155 +25,140 @@
 namespace OHOS::Ace::NG {
 class SecurityComponentLayoutElement {
 public:
-    SecurityComponentLayoutElement() = default;
-    virtual ~SecurityComponentLayoutElement() = default;
-    virtual double EnlargeWidth(double addSize)
-    {
-        return addSize;
-    };
+  SecurityComponentLayoutElement() = default;
+  virtual ~SecurityComponentLayoutElement() = default;
+  virtual double EnlargeWidth(double addSize) { return addSize; };
 
-    virtual double EnlargeHeight(double addSize)
-    {
-        return addSize;
-    };
+  virtual double EnlargeHeight(double addSize) { return addSize; };
 
-    virtual double ShrinkWidth(double reduceSize)
-    {
-        return reduceSize;
-    };
+  virtual double ShrinkWidth(double reduceSize) { return reduceSize; };
 
-    virtual double ShrinkHeight(double reduceSize)
-    {
-        return reduceSize;
-    };
+  virtual double ShrinkHeight(double reduceSize) { return reduceSize; };
 
-    double width_ = 0.0;
-    double height_ = 0.0;
-    bool isSetSize_ = false;
+  double width_ = 0.0;
+  double height_ = 0.0;
+  bool isSetSize_ = false;
 };
 
 class IconLayoutElement : public SecurityComponentLayoutElement {
 public:
-    IconLayoutElement() {};
-    void Init(RefPtr<SecurityComponentLayoutProperty>& property, RefPtr<LayoutWrapper>& textWrap);
-    ~IconLayoutElement() = default;
+  IconLayoutElement(){};
+  void Init(RefPtr<SecurityComponentLayoutProperty> &property,
+            RefPtr<LayoutWrapper> &textWrap);
+  ~IconLayoutElement() = default;
 
-    double ShrinkWidth(double reduceSize) override;
-    double ShrinkHeight(double reduceSize) override;
-    void DoMeasure();
+  double ShrinkWidth(double reduceSize) override;
+  double ShrinkHeight(double reduceSize) override;
+  void DoMeasure();
 
 private:
-    bool isExist_ = false;
-    double minIconSize_;
-    RefPtr<SecurityComponentLayoutProperty> secCompProperty_;
-    RefPtr<LayoutWrapper> iconWrap_;
+  bool isExist_ = false;
+  double minIconSize_;
+  RefPtr<SecurityComponentLayoutProperty> secCompProperty_;
+  RefPtr<LayoutWrapper> iconWrap_;
 };
 
 class PaddingLayoutElement : public SecurityComponentLayoutElement {
 public:
-    PaddingLayoutElement() {};
-    void Init(bool isVertical, bool isSetSize, double size, double minSize)
-    {
-        isVertical_ = isVertical;
-        isSetSize_ = isSetSize;
-        minPadddingSize_ = minSize;
-        if (isVertical) {
-            height_ = size;
-        } else {
-            width_ = size;
-        }
-    };
+  PaddingLayoutElement(){};
+  void Init(bool isVertical, bool isSetSize, double size, double minSize) {
+    isVertical_ = isVertical;
+    isSetSize_ = isSetSize;
+    minPadddingSize_ = minSize;
+    if (isVertical) {
+      height_ = size;
+    } else {
+      width_ = size;
+    }
+  };
 
-    ~PaddingLayoutElement() = default;
-    double EnlargeWidth(double addSize) override
-    {
-        if (isVertical_ || isSetSize_) {
-            return addSize;
-        }
-        width_ += addSize;
-        return 0.0;
-    };
+  ~PaddingLayoutElement() = default;
+  double EnlargeWidth(double addSize) override {
+    if (isVertical_ || isSetSize_) {
+      return addSize;
+    }
+    width_ += addSize;
+    return 0.0;
+  };
 
-    double EnlargeHeight(double addSize) override
-    {
-        if (!isVertical_ || isSetSize_) {
-            return addSize;
-        }
-        height_ += addSize;
-        return 0.0;
-    };
+  double EnlargeHeight(double addSize) override {
+    if (!isVertical_ || isSetSize_) {
+      return addSize;
+    }
+    height_ += addSize;
+    return 0.0;
+  };
 
-    double ShrinkWidth(double reduceSize) override
-    {
-        if (isVertical_ || isSetSize_) {
-            return reduceSize;
-        }
-        if (GreatNotEqual(minPadddingSize_, width_ - reduceSize)) {
-            double remain = reduceSize - (width_ - minPadddingSize_);
-            width_ = minPadddingSize_;
-            return remain;
-        }
-        width_ -= reduceSize;
-        return 0.0;
-    };
+  double ShrinkWidth(double reduceSize) override {
+    if (isVertical_ || isSetSize_) {
+      return reduceSize;
+    }
+    if (GreatNotEqual(minPadddingSize_, width_ - reduceSize)) {
+      double remain = reduceSize - (width_ - minPadddingSize_);
+      width_ = minPadddingSize_;
+      return remain;
+    }
+    width_ -= reduceSize;
+    return 0.0;
+  };
 
-    double ShrinkHeight(double reduceSize) override
-    {
-        if (!isVertical_ || isSetSize_) {
-            return reduceSize;
-        }
-        if (GreatNotEqual(minPadddingSize_, height_ - reduceSize)) {
-            double remain = reduceSize - (height_ - minPadddingSize_);
-            height_ = minPadddingSize_;
-            return remain;
-        }
-        height_ -= reduceSize;
-        return 0.0;
-    };
+  double ShrinkHeight(double reduceSize) override {
+    if (!isVertical_ || isSetSize_) {
+      return reduceSize;
+    }
+    if (GreatNotEqual(minPadddingSize_, height_ - reduceSize)) {
+      double remain = reduceSize - (height_ - minPadddingSize_);
+      height_ = minPadddingSize_;
+      return remain;
+    }
+    height_ -= reduceSize;
+    return 0.0;
+  };
 
 private:
-    bool isVertical_ = false;
-    bool isSetSize_ = false;
-    double minPadddingSize_;
+  bool isVertical_ = false;
+  bool isSetSize_ = false;
+  double minPadddingSize_;
 };
 
 class TextLayoutElement : public SecurityComponentLayoutElement {
 public:
-    TextLayoutElement() {};
-    void Init(RefPtr<SecurityComponentLayoutProperty>& property,
-        RefPtr<LayoutWrapper>& textWrap);
-    ~TextLayoutElement() = default;
+  TextLayoutElement(){};
+  void Init(RefPtr<SecurityComponentLayoutProperty> &property,
+            RefPtr<LayoutWrapper> &textWrap);
+  ~TextLayoutElement() = default;
 
-    double ShrinkWidth(double reduceSize) override;
+  double ShrinkWidth(double reduceSize) override;
 
-    double ShrinkHeight(double reduceSize) override;
+  double ShrinkHeight(double reduceSize) override;
 
-    bool GetCurrentTextSize(std::optional<SizeF>& currentTextSize, Dimension& currentFontSize);
+  bool GetCurrentTextSize(std::optional<SizeF> &currentTextSize,
+                          Dimension &currentFontSize);
 
-    void DoMeasure(bool isVertical, float minWidth, float leftSpace);
+  void DoMeasure(bool isVertical, float minWidth, float leftSpace);
 
-    bool TryShrinkTextWidth(SizeF& point, SizeF& circlePoint, bool maxSpaceToShrink, float maxDistance,
-        float threshold);
+  bool TryShrinkTextWidth(SizeF &point, SizeF &circlePoint,
+                          bool maxSpaceToShrink, float maxDistance,
+                          float threshold);
 
-    float pow(float value)
-    {
-        return value * value;
-    }
+  float pow(float value) { return value * value; }
 
 private:
-    void UpdateSize(bool isWidth);
-    void MeasureMinTextSize();
-    void ChooseExactFontSize(RefPtr<TextLayoutProperty>& property, bool isWidth);
-    std::optional<SizeF> GetMeasureTextSize(const std::string& data,
-        const Dimension& fontSize, FontWeight fontWeight, float constraintWidth);
-    void MeasureForWidth(float width);
+  void UpdateSize(bool isWidth);
+  void MeasureMinTextSize();
+  void ChooseExactFontSize(RefPtr<TextLayoutProperty> &property, bool isWidth);
+  std::optional<SizeF> GetMeasureTextSize(const std::string &data,
+                                          const Dimension &fontSize,
+                                          FontWeight fontWeight,
+                                          float constraintWidth);
+  void MeasureForWidth(float width);
 
-    bool isExist_ = false;
-    Dimension minFontSize_;
-    Dimension defaultFontSize_;
-    RefPtr<SecurityComponentLayoutProperty> secCompProperty_;
-    RefPtr<LayoutWrapper> textWrap_;
-    std::optional<SizeF> minTextSize_;
+  bool isExist_ = false;
+  Dimension minFontSize_;
+  Dimension defaultFontSize_;
+  RefPtr<SecurityComponentLayoutProperty> secCompProperty_;
+  RefPtr<LayoutWrapper> textWrap_;
+  std::optional<SizeF> minTextSize_;
 };
 } // namespace OHOS::Ace::NG
 #endif

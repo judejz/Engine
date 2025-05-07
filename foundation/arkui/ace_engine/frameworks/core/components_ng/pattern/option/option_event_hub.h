@@ -26,39 +26,29 @@ using MenuJSCallback = std::function<void()>;
 using OnSelectEvent = std::function<void(int32_t)>;
 
 class OptionEventHub : public EventHub {
-    DECLARE_ACE_TYPE(OptionEventHub, EventHub)
+  DECLARE_ACE_TYPE(OptionEventHub, EventHub)
 
 public:
-    OptionEventHub() = default;
-    ~OptionEventHub() override = default;
+  OptionEventHub() = default;
+  ~OptionEventHub() override = default;
 
-    void SetMenuOnClick(const std::function<void()>& onClickFunc)
-    {
-        menuOnClick_ = onClickFunc;
-    }
+  void SetMenuOnClick(const std::function<void()> &onClickFunc) {
+    menuOnClick_ = onClickFunc;
+  }
 
-    MenuJSCallback GetJsCallback()
-    {
-        return menuOnClick_;
-    }
+  MenuJSCallback GetJsCallback() { return menuOnClick_; }
 
-    void SetOnSelect(const OnSelectEvent& onSelect)
-    {
-        onSelect_ = onSelect;
-    }
+  void SetOnSelect(const OnSelectEvent &onSelect) { onSelect_ = onSelect; }
 
-    OnSelectEvent GetOnSelect()
-    {
-        return onSelect_;
-    }
+  OnSelectEvent GetOnSelect() { return onSelect_; }
 
 private:
-    MenuJSCallback menuOnClick_;
+  MenuJSCallback menuOnClick_;
 
-    // callback of select component
-    OnSelectEvent onSelect_;
+  // callback of select component
+  OnSelectEvent onSelect_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(OptionEventHub);
+  ACE_DISALLOW_COPY_AND_MOVE(OptionEventHub);
 };
 } // namespace OHOS::Ace::NG
 

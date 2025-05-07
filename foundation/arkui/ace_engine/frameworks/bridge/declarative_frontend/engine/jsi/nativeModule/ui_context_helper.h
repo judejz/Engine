@@ -24,15 +24,18 @@
 namespace OHOS::Ace::NG {
 class UIContextHelper final {
 public:
-    static void AddUIContext(panda::EcmaVM* vm, int32_t instanceId, panda::Local<panda::JSValueRef> uiContext);
-    static void RemoveUIContext(int32_t instanceId);
-    static panda::Local<panda::JSValueRef> GetUIContext(panda::EcmaVM* vm, int32_t instanceId);
-    static bool HasUIContext(int32_t instanceId);
-    static void RegisterRemoveUIContextFunc();
+  static void AddUIContext(panda::EcmaVM *vm, int32_t instanceId,
+                           panda::Local<panda::JSValueRef> uiContext);
+  static void RemoveUIContext(int32_t instanceId);
+  static panda::Local<panda::JSValueRef> GetUIContext(panda::EcmaVM *vm,
+                                                      int32_t instanceId);
+  static bool HasUIContext(int32_t instanceId);
+  static void RegisterRemoveUIContextFunc();
 
 private:
-    static std::unordered_map<int32_t, panda::Global<panda::JSValueRef>> uiContextMap_;
-    static std::shared_mutex uiContextMapMutex_;
+  static std::unordered_map<int32_t, panda::Global<panda::JSValueRef>>
+      uiContextMap_;
+  static std::shared_mutex uiContextMapMutex_;
 };
 } // namespace OHOS::Ace::NG
 

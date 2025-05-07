@@ -26,19 +26,22 @@
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT GridRowModel {
 public:
-    static GridRowModel* GetInstance();
-    virtual ~GridRowModel() = default;
+  static GridRowModel *GetInstance();
+  virtual ~GridRowModel() = default;
 
-    virtual void Create() = 0;
-    virtual void Create(const RefPtr<V2::GridContainerSize>& col, const RefPtr<V2::Gutter>& gutter,
-        const RefPtr<V2::BreakPoints>& breakpoints, V2::GridRowDirection direction) = 0;
-    virtual void SetOnBreakPointChange(std::function<void(const std::string)>&& onChange) = 0;
-    virtual void SetHeight() {}
-    virtual void SetAlignItems(FlexAlign alignItem) = 0;
+  virtual void Create() = 0;
+  virtual void Create(const RefPtr<V2::GridContainerSize> &col,
+                      const RefPtr<V2::Gutter> &gutter,
+                      const RefPtr<V2::BreakPoints> &breakpoints,
+                      V2::GridRowDirection direction) = 0;
+  virtual void
+  SetOnBreakPointChange(std::function<void(const std::string)> &&onChange) = 0;
+  virtual void SetHeight() {}
+  virtual void SetAlignItems(FlexAlign alignItem) = 0;
 
 private:
-    static std::unique_ptr<GridRowModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<GridRowModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

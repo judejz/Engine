@@ -19,49 +19,46 @@
 
 namespace OHOS::Ace {
 
-TransformElement::~TransformElement()
-{
-    auto page = pageElement_.Upgrade();
+TransformElement::~TransformElement() {
+  auto page = pageElement_.Upgrade();
+  if (page) {
+    page->RemoveCardTransition(GetRetakeId());
+  }
+}
+
+void TransformElement::PerformBuild() {
+  RefPtr<TransformComponent> transform =
+      AceType::DynamicCast<TransformComponent>(component_);
+  const auto &child = children_.empty() ? nullptr : children_.front();
+  const auto &newComponent = transform ? transform->GetChild() : nullptr;
+  UpdateChild(child, newComponent);
+  if (transform) {
+    AddCardTransform(transform->GetTransitionEffect());
+  }
+}
+
+void TransformElement::AddCardTransform(TransitionEffect option) {
+  if (option == TransitionEffect::UNFOLD) {
+    auto page = SearchParentPage();
+    if (!page) {
+      return;
+    }
+    pageElement_ = page;
+    page->AddCardTransition(AceType::Claim(this));
+  }
+}
+
+RefPtr<PageElement> TransformElement::SearchParentPage() const {
+  auto parent = GetElementParent().Upgrade();
+  while (parent) {
+    auto page = AceType::DynamicCast<PageElement>(parent);
     if (page) {
-        page->RemoveCardTransition(GetRetakeId());
+      return page;
     }
-}
-
-void TransformElement::PerformBuild()
-{
-    RefPtr<TransformComponent> transform = AceType::DynamicCast<TransformComponent>(component_);
-    const auto& child = children_.empty() ? nullptr : children_.front();
-    const auto& newComponent = transform ? transform->GetChild() : nullptr;
-    UpdateChild(child, newComponent);
-    if (transform) {
-        AddCardTransform(transform->GetTransitionEffect());
-    }
-}
-
-void TransformElement::AddCardTransform(TransitionEffect option)
-{
-    if (option == TransitionEffect::UNFOLD) {
-        auto page = SearchParentPage();
-        if (!page) {
-            return;
-        }
-        pageElement_ = page;
-        page->AddCardTransition(AceType::Claim(this));
-    }
-}
-
-RefPtr<PageElement> TransformElement::SearchParentPage() const
-{
-    auto parent = GetElementParent().Upgrade();
-    while (parent) {
-        auto page = AceType::DynamicCast<PageElement>(parent);
-        if (page) {
-            return page;
-        }
-        parent = parent->GetElementParent().Upgrade();
-    }
-    LOGW("No parent page found.");
-    return nullptr;
+    parent = parent->GetElementParent().Upgrade();
+  }
+  LOGW("No parent page found.");
+  return nullptr;
 }
 
 } // namespace OHOS::Ace

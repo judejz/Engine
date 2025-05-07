@@ -40,74 +40,76 @@
 namespace OHOS::Ace::NG {
 
 struct CameraProperty {
-    Render3D::Position position_;
-    Render3D::Vec3 lookAt_ { 0.0f, 0.0f, 0.0f };
-    Render3D::Vec3 up_ { 0.0f, 1.0f, 0.0f };
-    Render3D::Quaternion rotation_ { std::numeric_limits<float>::max(), std::numeric_limits<float>::max(),
-        std::numeric_limits<float>::max(), std::numeric_limits<float>::max() };
-    float near_ = 0.5f;
-    float far_ = 50.0f;
-    float fov_ = 60.0f;
+  Render3D::Position position_;
+  Render3D::Vec3 lookAt_{0.0f, 0.0f, 0.0f};
+  Render3D::Vec3 up_{0.0f, 1.0f, 0.0f};
+  Render3D::Quaternion rotation_{
+      std::numeric_limits<float>::max(), std::numeric_limits<float>::max(),
+      std::numeric_limits<float>::max(), std::numeric_limits<float>::max()};
+  float near_ = 0.5f;
+  float far_ = 50.0f;
+  float fov_ = 60.0f;
 };
 
 class ModelAdapterWrapper : public virtual AceType {
-    DECLARE_ACE_TYPE(ModelAdapterWrapper, AceType)
+  DECLARE_ACE_TYPE(ModelAdapterWrapper, AceType)
 public:
-    using PaintFinishCallback = std::function<void()>;
+  using PaintFinishCallback = std::function<void()>;
 
-    ModelAdapterWrapper(uint32_t key, const ModelViewContext& context);
-    ~ModelAdapterWrapper() override;
+  ModelAdapterWrapper(uint32_t key, const ModelViewContext &context);
+  ~ModelAdapterWrapper() override;
 
-    void SetPaintFinishCallback(PaintFinishCallback callback);
-    bool NeedsRepaint();
-    bool HandleTouchEvent(const TouchEventInfo& info, const RefPtr<ModelPaintProperty>& modelPaintProperty);
+  void SetPaintFinishCallback(PaintFinishCallback callback);
+  bool NeedsRepaint();
+  bool HandleTouchEvent(const TouchEventInfo &info,
+                        const RefPtr<ModelPaintProperty> &modelPaintProperty);
 
-    void OnPaint3D(const RefPtr<ModelPaintProperty>& modelPaintProperty);
-    void OnPaintFinish();
-    void OnRebuildFrame(RefPtr<RenderContext>& context);
-    void OnAttachToFrameNode(const RefPtr<RenderContext>& context);
-    void OnDirtyLayoutWrapperSwap(const Render3D::WindowChangeInfo& windowChangeInfo);
-    std::shared_future<void> Deinit();
+  void OnPaint3D(const RefPtr<ModelPaintProperty> &modelPaintProperty);
+  void OnPaintFinish();
+  void OnRebuildFrame(RefPtr<RenderContext> &context);
+  void OnAttachToFrameNode(const RefPtr<RenderContext> &context);
+  void
+  OnDirtyLayoutWrapperSwap(const Render3D::WindowChangeInfo &windowChangeInfo);
+  std::shared_future<void> Deinit();
 
-    OHOS::Render3D::SurfaceType GetSurfaceType()
-    {
-        return surfaceType_;
-    }
+  OHOS::Render3D::SurfaceType GetSurfaceType() { return surfaceType_; }
 
 private:
-    void CreateTextureLayer();
-    void CreateWidgetAdapter();
+  void CreateTextureLayer();
+  void CreateWidgetAdapter();
 
-    uint32_t GetKey();
-    void Initialize();
-    void UnloadSceneAndBackground();
-    void DrawFrame();
-    void UpdateScene(const RefPtr<ModelPaintProperty>& modelPaintProperty);
-    void UpdateEnviroment(const RefPtr<ModelPaintProperty>& modelPaintProperty);
-    void UpdateCustomRender(const RefPtr<ModelPaintProperty>& modelPaintProperty);
-    void UpdateShaderPath(const RefPtr<ModelPaintProperty>& modelPaintProperty);
-    void UpdateImageTexturePaths(const RefPtr<ModelPaintProperty>& modelPaintProperty);
-    void UpdateShaderInputBuffers(const RefPtr<ModelPaintProperty>& modelPaintProperty);
-    void HandleCameraMove(const Render3D::PointerEvent& event);
-    Render3D::HapInfo SetHapInfo();
+  uint32_t GetKey();
+  void Initialize();
+  void UnloadSceneAndBackground();
+  void DrawFrame();
+  void UpdateScene(const RefPtr<ModelPaintProperty> &modelPaintProperty);
+  void UpdateEnviroment(const RefPtr<ModelPaintProperty> &modelPaintProperty);
+  void UpdateCustomRender(const RefPtr<ModelPaintProperty> &modelPaintProperty);
+  void UpdateShaderPath(const RefPtr<ModelPaintProperty> &modelPaintProperty);
+  void
+  UpdateImageTexturePaths(const RefPtr<ModelPaintProperty> &modelPaintProperty);
+  void UpdateShaderInputBuffers(
+      const RefPtr<ModelPaintProperty> &modelPaintProperty);
+  void HandleCameraMove(const Render3D::PointerEvent &event);
+  Render3D::HapInfo SetHapInfo();
 
-    uint32_t key_ = UINT32_MAX;
-    PaintFinishCallback callback_ = nullptr;
-    bool needsSyncPaint_ = true;
-    bool needsRepaint_ = true;
+  uint32_t key_ = UINT32_MAX;
+  PaintFinishCallback callback_ = nullptr;
+  bool needsSyncPaint_ = true;
+  bool needsRepaint_ = true;
 
-    std::shared_ptr<Render3D::WidgetAdapter> widgetAdapter_;
-    std::shared_ptr<Render3D::TextureLayer> textureLayer_;
-    RefPtr<ModelTouchHandler> touchHandler_;
-    Render3D::SurfaceType surfaceType_;
+  std::shared_ptr<Render3D::WidgetAdapter> widgetAdapter_;
+  std::shared_ptr<Render3D::TextureLayer> textureLayer_;
+  RefPtr<ModelTouchHandler> touchHandler_;
+  Render3D::SurfaceType surfaceType_;
 
-    std::string bundleName_;
-    std::string moduleName_;
+  std::string bundleName_;
+  std::string moduleName_;
 
 #if defined(KIT_3D_ENABLE)
-    std::shared_ptr<Render3D::ISceneAdapter> sceneAdapter_;
+  std::shared_ptr<Render3D::ISceneAdapter> sceneAdapter_;
 #endif
-    ACE_DISALLOW_COPY_AND_MOVE(ModelAdapterWrapper);
+  ACE_DISALLOW_COPY_AND_MOVE(ModelAdapterWrapper);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_ADAPTER_WRAPPER_H

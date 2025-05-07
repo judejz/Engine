@@ -14,44 +14,43 @@
  */
 
 #include "canvas_fuzzer.h"
+#include "draw/canvas.h"
+#include "get_object.h"
 #include <cstddef>
 #include <cstdint>
-#include "get_object.h"
-#include "draw/canvas.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 
-bool CanvasFuzzTest(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool CanvasFuzzTest(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    Canvas canvas;
-    uint32_t count = GetObject<uint32_t>();
-    bool flag = GetObject<bool>();
-    canvas.AddCanvas(&canvas);
-    canvas.RemoveAll();
-    canvas.RestoreToCount(count);
-    canvas.GetRecordingState();
-    canvas.SetRecordingState(flag);
-    std::shared_ptr<Drawing::Canvas> cCanvas;
-    OverDrawCanvas overDrawCanvas = OverDrawCanvas(cCanvas);
-    overDrawCanvas.GetDrawingType();
-    int32_t width = GetObject<int32_t>();
-    int32_t height = GetObject<int32_t>();
-    NoDrawCanvas noDrawCanvas = NoDrawCanvas(width, height);
-    noDrawCanvas.GetDrawingType();
-    bool doSave = GetObject<bool>();
-    AutoCanvasRestore(canvas, doSave);
-    return true;
+  Canvas canvas;
+  uint32_t count = GetObject<uint32_t>();
+  bool flag = GetObject<bool>();
+  canvas.AddCanvas(&canvas);
+  canvas.RemoveAll();
+  canvas.RestoreToCount(count);
+  canvas.GetRecordingState();
+  canvas.SetRecordingState(flag);
+  std::shared_ptr<Drawing::Canvas> cCanvas;
+  OverDrawCanvas overDrawCanvas = OverDrawCanvas(cCanvas);
+  overDrawCanvas.GetDrawingType();
+  int32_t width = GetObject<int32_t>();
+  int32_t height = GetObject<int32_t>();
+  NoDrawCanvas noDrawCanvas = NoDrawCanvas(width, height);
+  noDrawCanvas.GetDrawingType();
+  bool doSave = GetObject<bool>();
+  AutoCanvasRestore(canvas, doSave);
+  return true;
 }
 
 } // namespace Drawing
@@ -59,9 +58,8 @@ bool CanvasFuzzTest(const uint8_t* data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::CanvasFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::CanvasFuzzTest(data, size);
+  return 0;
 }

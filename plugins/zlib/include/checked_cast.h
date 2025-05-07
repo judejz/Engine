@@ -26,20 +26,18 @@ namespace hidden {
 // workaroud for T& equally matching f(T&) and f(T const&)
 // so we do the following: T const& never matches f(T&), therefore:
 // f(T&, LookUpHelper2 const&) and f(T const&, LookUpHelper const&)
-// f(T&, LookUpHelper2 const&) does match both but f(T&, LookUpHelper2 const&) is a
-// perfect match (no upcast for LookUpHelper needed)
+// f(T&, LookUpHelper2 const&) does match both but f(T&, LookUpHelper2 const&)
+// is a perfect match (no upcast for LookUpHelper needed)
 
 struct LookUpHelper {};
 struct LookUpHelper2 : public hidden::LookUpHelper {};
 
 // IsPtr - partial specialization only
-template<typename T>
-struct IsPtr {
-    enum { value = false };
+template <typename T> struct IsPtr {
+  enum { value = false };
 };
-template<typename T>
-struct IsPtr<T*> {
-    enum { value = true };
+template <typename T> struct IsPtr<T *> {
+  enum { value = true };
 };
 } // namespace hidden
 
@@ -47,28 +45,22 @@ struct IsPtr<T*> {
 // see boost::lexical_cast
 class bad_checked_cast : std::bad_cast {
 public:
-    bad_checked_cast() : from(0), to(0) {}
+  bad_checked_cast() : from(0), to(0) {}
 
-    bad_checked_cast(std::type_info const& from, std::type_info const& to) : from(&from), to(&to) {}
-    virtual ~bad_checked_cast() {}
-    std::type_info const& source_type() const
-    {
-        return *from;
-    }
+  bad_checked_cast(std::type_info const &from, std::type_info const &to)
+      : from(&from), to(&to) {}
+  virtual ~bad_checked_cast() {}
+  std::type_info const &source_type() const { return *from; }
 
-    std::type_info const& target_type() const
-    {
-        return *to;
-    }
+  std::type_info const &target_type() const { return *to; }
 
-    char const * what() const throw()
-    {
-        return "bad checked cast: source is not a target type";
-    }
+  char const *what() const throw() {
+    return "bad checked cast: source is not a target type";
+  }
 
 private:
-    std::type_info const * from;
-    std::type_info const * to;
+  std::type_info const *from;
+  std::type_info const *to;
 };
 #ifdef CHECKED_CAST_DO_ASSERT
 #define BAD_CHECKED_CAST(from, to) assert(false)
@@ -78,84 +70,75 @@ private:
 
 // implementation
 namespace hidden {
-template<typename T, typename X, bool isPtr>
-struct checked_cast_impl;
+template <typename T, typename X, bool isPtr> struct checked_cast_impl;
 
 // pointer variant
-template<typename T, typename X>
-struct checked_cast_impl<T, X, true> {
-    static T cast(X& x, hidden::LookUpHelper2 const&)
-    {
+template <typename T, typename X> struct checked_cast_impl<T, X, true> {
+  static T cast(X &x, hidden::LookUpHelper2 const &) {
 #ifdef CHECKED_CAST_SAFE_CONVERSATION
-        T t = dynamic_cast<T>(x);
-        // check cross cast
-        if (t != static_cast<T>(x)) {
-            BAD_CHECKED_CAST(x, T);
-        }
-        return t;
-#else
-        return static_cast<T>(x);
-#endif
+    T t = dynamic_cast<T>(x);
+    // check cross cast
+    if (t != static_cast<T>(x)) {
+      BAD_CHECKED_CAST(x, T);
     }
+    return t;
+#else
+    return static_cast<T>(x);
+#endif
+  }
 
-    static T cast(X const& x, hidden::LookUpHelper const&)
-    {
+  static T cast(X const &x, hidden::LookUpHelper const &) {
 #ifdef CHECKED_CAST_SAFE_CONVERSATION
-        T t = dynamic_cast<T>(x);
+    T t = dynamic_cast<T>(x);
 
-        // check cross cast
-        if (t != static_cast<T>(x)) {
-            BAD_CHECKED_CAST(x, T);
-        }
-        return t;
-#else
-        return static_cast<T>(x);
-#endif
+    // check cross cast
+    if (t != static_cast<T>(x)) {
+      BAD_CHECKED_CAST(x, T);
     }
+    return t;
+#else
+    return static_cast<T>(x);
+#endif
+  }
 };
 
-template<typename T, typename X>
-struct checked_cast_impl<T, X, false> {
-    static T cast(X& x, hidden::LookUpHelper2 const&)
-    {
+template <typename T, typename X> struct checked_cast_impl<T, X, false> {
+  static T cast(X &x, hidden::LookUpHelper2 const &) {
 #ifdef CHECKED_CAST_SAFE_CONVERSATION
-        T t = dynamic_cast<T>(x);
-        // check cross cast
-        if (&t != &static_cast<T>(x)) {
-            LOGE("!!!bad cast!!!");
-        }
-        return t;
-#else
-        return static_cast<T>(x);
-#endif
+    T t = dynamic_cast<T>(x);
+    // check cross cast
+    if (&t != &static_cast<T>(x)) {
+      LOGE("!!!bad cast!!!");
     }
+    return t;
+#else
+    return static_cast<T>(x);
+#endif
+  }
 
-    static T cast(X const& x, hidden::LookUpHelper const&)
-    {
+  static T cast(X const &x, hidden::LookUpHelper const &) {
 #ifdef CHECKED_CAST_SAFE_CONVERSATION
-        T t = dynamic_cast<T>(x);
-        // check cross cast
-        if (&t != &static_cast<T>(x)) {
-            std::bad_cast();
-        }
-        return t;
-#else
-        return static_cast<T>(x);
-#endif
+    T t = dynamic_cast<T>(x);
+    // check cross cast
+    if (&t != &static_cast<T>(x)) {
+      std::bad_cast();
     }
+    return t;
+#else
+    return static_cast<T>(x);
+#endif
+  }
 };
 
 } // namespace hidden
 
-template<typename T, typename X>
-inline T checked_cast(X& x)
-{
-    return hidden::checked_cast_impl<T, X, hidden::IsPtr<X>::value>::cast(x, hidden::LookUpHelper2());
+template <typename T, typename X> inline T checked_cast(X &x) {
+  return hidden::checked_cast_impl<T, X, hidden::IsPtr<X>::value>::cast(
+      x, hidden::LookUpHelper2());
 }
-template<typename T, typename X>
-inline T checked_cast(X const& x)
-{
-    return hidden::checked_cast_impl<T, X, hidden::IsPtr<X>::value>::cast(x, hidden::LookUpHelper2());
+template <typename T, typename X> inline T checked_cast(X const &x) {
+  return hidden::checked_cast_impl<T, X, hidden::IsPtr<X>::value>::cast(
+      x, hidden::LookUpHelper2());
 }
 
 #endif // FOUNDATION_APPEXECFWK_STANDARD_TOOLS_CHECKED_CAST_H

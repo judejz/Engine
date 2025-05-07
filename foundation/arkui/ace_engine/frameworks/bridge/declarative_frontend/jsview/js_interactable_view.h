@@ -25,39 +25,43 @@
 
 namespace OHOS::Ace::Framework {
 
-using RemoteCallback = std::function<void(const BaseEventInfo* info)>;
+using RemoteCallback = std::function<void(const BaseEventInfo *info)>;
 
 class JSInteractableView {
 public:
-    static void JsOnTouch(const JSCallbackInfo& args);
-    static void JsOnPan(const JSCallbackInfo& args);
-    static void JsOnClick(const JSCallbackInfo& info);
-    static void JsTouchable(const JSCallbackInfo& info);
-    static void JsOnHover(const JSCallbackInfo& info);
-    static void JsOnKey(const JSCallbackInfo& args);
-    static void JsOnKeyPreIme(const JSCallbackInfo& args);
-    static void SetFocusable(bool focusable);
-    static void SetFocusNode(bool isFocusNode);
-    static void JsMonopolizeEvents(const JSCallbackInfo& info);
+  static void JsOnTouch(const JSCallbackInfo &args);
+  static void JsOnPan(const JSCallbackInfo &args);
+  static void JsOnClick(const JSCallbackInfo &info);
+  static void JsTouchable(const JSCallbackInfo &info);
+  static void JsOnHover(const JSCallbackInfo &info);
+  static void JsOnKey(const JSCallbackInfo &args);
+  static void JsOnKeyPreIme(const JSCallbackInfo &args);
+  static void SetFocusable(bool focusable);
+  static void SetFocusNode(bool isFocusNode);
+  static void JsMonopolizeEvents(const JSCallbackInfo &info);
 
-    static void JsOnAppear(const JSCallbackInfo& info);
-    static void JsOnDisAppear(const JSCallbackInfo& info);
-    static void JsOnAttach(const JSCallbackInfo& info);
-    static void JsOnDetach(const JSCallbackInfo& info);
-    static void JsOnDelete(const JSCallbackInfo& info);
-    static void JsOnAccessibility(const JSCallbackInfo& info);
-    static void JsCommonRemoteMessage(const JSCallbackInfo& info);
+  static void JsOnAppear(const JSCallbackInfo &info);
+  static void JsOnDisAppear(const JSCallbackInfo &info);
+  static void JsOnAttach(const JSCallbackInfo &info);
+  static void JsOnDetach(const JSCallbackInfo &info);
+  static void JsOnDelete(const JSCallbackInfo &info);
+  static void JsOnAccessibility(const JSCallbackInfo &info);
+  static void JsCommonRemoteMessage(const JSCallbackInfo &info);
 
-    static std::function<void()> GetRemoteMessageEventCallback(const JSCallbackInfo& info);
+  static std::function<void()>
+  GetRemoteMessageEventCallback(const JSCallbackInfo &info);
 #if !defined(PREVIEW) && defined(OHOS_PLATFORM)
-    static void ReportClickEvent(const WeakPtr<NG::FrameNode>& node, const std::string text = "");
+  static void ReportClickEvent(const WeakPtr<NG::FrameNode> &node,
+                               const std::string text = "");
 #endif
 
 protected:
-    static void JsRemoteMessage(const JSCallbackInfo& info, RemoteCallback& remoteCallback);
+  static void JsRemoteMessage(const JSCallbackInfo &info,
+                              RemoteCallback &remoteCallback);
 
 private:
-    static void SplitString(const std::string& str, char tag, std::vector<std::string>& strList);
+  static void SplitString(const std::string &str, char tag,
+                          std::vector<std::string> &strList);
 }; // class JSInteractableView
 
 } // namespace OHOS::Ace::Framework

@@ -16,21 +16,17 @@
 #include "core/components_ng/pattern/web/touch_event_listener.h"
 
 namespace OHOS::Ace::NG {
-TouchEventListener::TouchEventListener()
-{}
+TouchEventListener::TouchEventListener() {}
 
-TouchEventListener::~TouchEventListener()
-{}
+TouchEventListener::~TouchEventListener() {}
 
-void TouchEventListener::OnTouchEvent()
-{
-    auto pattern = pattern_.Upgrade();
-    CHECK_NULL_VOID(pattern);
-    pattern->NotifyForNextTouchEvent();
+void TouchEventListener::OnTouchEvent() {
+  auto pattern = pattern_.Upgrade();
+  CHECK_NULL_VOID(pattern);
+  pattern->NotifyForNextTouchEvent();
 }
 
-WeakPtr<NG::Pattern> TouchEventListener::GetPatternFromListener()
-{
-    return pattern_;
+WeakPtr<NG::Pattern> TouchEventListener::GetPatternFromListener() {
+  return pattern_;
 }
 } // namespace OHOS::Ace::NG

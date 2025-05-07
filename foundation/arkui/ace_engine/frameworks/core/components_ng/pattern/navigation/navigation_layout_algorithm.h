@@ -28,75 +28,84 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT NavigationLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(NavigationLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(NavigationLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    NavigationLayoutAlgorithm() = default;
-    ~NavigationLayoutAlgorithm() override = default;
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  NavigationLayoutAlgorithm() = default;
+  ~NavigationLayoutAlgorithm() override = default;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    void SetRealNavBarWidth(float realNavBarWidth)
-    {
-        realNavBarWidth_ = realNavBarWidth;
-    }
+  void SetRealNavBarWidth(float realNavBarWidth) {
+    realNavBarWidth_ = realNavBarWidth;
+  }
 
-    void SetIfNeedInit(bool ifNeedInit)
-    {
-        ifNeedInit_ = ifNeedInit;
-    }
+  void SetIfNeedInit(bool ifNeedInit) { ifNeedInit_ = ifNeedInit; }
 
-    static bool IsAutoHeight(const RefPtr<LayoutProperty>& layoutProperty);
+  static bool IsAutoHeight(const RefPtr<LayoutProperty> &layoutProperty);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(NavigationLayoutAlgorithm);
-    void MeasureNavBar(LayoutWrapper* layoutWrapper, const RefPtr<NavigationGroupNode>& hostNode,
-        const RefPtr<NavigationLayoutProperty>& navigationLayoutProperty, const SizeF& navBarSize);
+  ACE_DISALLOW_COPY_AND_MOVE(NavigationLayoutAlgorithm);
+  void MeasureNavBar(
+      LayoutWrapper *layoutWrapper, const RefPtr<NavigationGroupNode> &hostNode,
+      const RefPtr<NavigationLayoutProperty> &navigationLayoutProperty,
+      const SizeF &navBarSize);
 
-    void MeasureContentChild(LayoutWrapper* layoutWrapper, const RefPtr<NavigationGroupNode>& hostNode,
-        const RefPtr<NavigationLayoutProperty>& navigationLayoutProperty, const SizeF& contentSize_);
+  void MeasureContentChild(
+      LayoutWrapper *layoutWrapper, const RefPtr<NavigationGroupNode> &hostNode,
+      const RefPtr<NavigationLayoutProperty> &navigationLayoutProperty,
+      const SizeF &contentSize_);
 
-    void RangeCalculation(
-        const RefPtr<NavigationGroupNode>& hostNode, const RefPtr<NavigationLayoutProperty>& navigationLayoutProperty);
+  void RangeCalculation(
+      const RefPtr<NavigationGroupNode> &hostNode,
+      const RefPtr<NavigationLayoutProperty> &navigationLayoutProperty);
 
-    void GetRange(const RefPtr<NavigationGroupNode>& hostNode);
+  void GetRange(const RefPtr<NavigationGroupNode> &hostNode);
 
-    void UpdateNavigationMode(const RefPtr<NavigationLayoutProperty>& navigationLayoutProperty, const SizeF& frameSize,
-        const RefPtr<NavigationGroupNode>& hostNode);
+  void UpdateNavigationMode(
+      const RefPtr<NavigationLayoutProperty> &navigationLayoutProperty,
+      const SizeF &frameSize, const RefPtr<NavigationGroupNode> &hostNode);
 
-    void SizeCalculation(LayoutWrapper* layoutWrapper, const RefPtr<NavigationGroupNode>& hostNode,
-        const RefPtr<NavigationLayoutProperty>& navigationLayoutProperty, const SizeF& frameSize);
+  void SizeCalculation(
+      LayoutWrapper *layoutWrapper, const RefPtr<NavigationGroupNode> &hostNode,
+      const RefPtr<NavigationLayoutProperty> &navigationLayoutProperty,
+      const SizeF &frameSize);
 
-    void SizeCalculationSplit(const RefPtr<NavigationGroupNode>& hostNode,
-        const RefPtr<NavigationLayoutProperty>& navigationLayoutProperty, const SizeF& frameSize);
-    void CheckSizeInSplit(const float frameWidth, const float userSetNavBarWidth, const float minNavBarWidth,
-        const float minContentWidth);
+  void SizeCalculationSplit(
+      const RefPtr<NavigationGroupNode> &hostNode,
+      const RefPtr<NavigationLayoutProperty> &navigationLayoutProperty,
+      const SizeF &frameSize);
+  void CheckSizeInSplit(const float frameWidth, const float userSetNavBarWidth,
+                        const float minNavBarWidth,
+                        const float minContentWidth);
 
-    void SizeCalculationStack(const RefPtr<NavigationGroupNode>& hostNode,
-        const RefPtr<NavigationLayoutProperty>& navigationLayoutProperty, const SizeF& frameSize);
+  void SizeCalculationStack(
+      const RefPtr<NavigationGroupNode> &hostNode,
+      const RefPtr<NavigationLayoutProperty> &navigationLayoutProperty,
+      const SizeF &frameSize);
 
-    float CalculateNavigationWidth(const RefPtr<NavigationGroupNode>& hostNode);
+  float CalculateNavigationWidth(const RefPtr<NavigationGroupNode> &hostNode);
 
-    void SetNavigationHeight(LayoutWrapper* layoutWrapper, SizeF& size);
+  void SetNavigationHeight(LayoutWrapper *layoutWrapper, SizeF &size);
 
-    bool ifNeedInit_ = true;
+  bool ifNeedInit_ = true;
 
-    bool userSetNavBarRangeFlag_ = false;
-    bool userSetMinContentFlag_ = false;
-    bool userSetNavBarWidthFlag_ = false;
-    Dimension minNavBarWidthValue_ = 0.0_vp;
-    Dimension maxNavBarWidthValue_ = 0.0_vp;
-    Dimension minContentWidthValue_ = 0.0_vp;
+  bool userSetNavBarRangeFlag_ = false;
+  bool userSetMinContentFlag_ = false;
+  bool userSetNavBarWidthFlag_ = false;
+  Dimension minNavBarWidthValue_ = 0.0_vp;
+  Dimension maxNavBarWidthValue_ = 0.0_vp;
+  Dimension minContentWidthValue_ = 0.0_vp;
 
-    float realNavBarWidth_ = 0.0f;
-    float realDividerWidth_ = 0.0f;
-    float realNavBarHeight_ = 0.0f;
-    float realContentWidth_ = 0.0f;
-    float realContentHeight_ = 0.0f;
+  float realNavBarWidth_ = 0.0f;
+  float realDividerWidth_ = 0.0f;
+  float realNavBarHeight_ = 0.0f;
+  float realContentWidth_ = 0.0f;
+  float realContentHeight_ = 0.0f;
 
-    SizeF navBarSize_ = SizeF(0.0f, 0.0f);
-    SizeF contentSize_ = SizeF(0.0f, 0.0f);
-    SizeF dividerSize_ = SizeF(0.0f, 0.0f);
+  SizeF navBarSize_ = SizeF(0.0f, 0.0f);
+  SizeF contentSize_ = SizeF(0.0f, 0.0f);
+  SizeF dividerSize_ = SizeF(0.0f, 0.0f);
 };
 
 } // namespace OHOS::Ace::NG

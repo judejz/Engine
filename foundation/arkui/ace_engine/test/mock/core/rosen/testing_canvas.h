@@ -33,104 +33,98 @@
 
 namespace OHOS::Ace::Testing {
 enum class ClipOp {
-    DIFFERENCE,
-    INTERSECT,
-    UNION,
-    XOR,
-    REVERSE_DIFFERENCE,
-    REPLACE,
+  DIFFERENCE,
+  INTERSECT,
+  UNION,
+  XOR,
+  REVERSE_DIFFERENCE,
+  REPLACE,
 };
 
 enum class SrcRectConstraint {
-    STRICT_SRC_RECT_CONSTRAINT,
-    FAST_SRC_RECT_CONSTRAINT,
+  STRICT_SRC_RECT_CONSTRAINT,
+  FAST_SRC_RECT_CONSTRAINT,
 };
 
 class TestingCanvas {
 public:
-    TestingCanvas() = default;
-    explicit TestingCanvas(void* rawCanvas) {}
-    virtual ~TestingCanvas() = default;
+  TestingCanvas() = default;
+  explicit TestingCanvas(void *rawCanvas) {}
+  virtual ~TestingCanvas() = default;
 
-    virtual void DrawLine(const TestingPoint& startPt, const TestingPoint& endPt) {}
-    virtual void DrawPath(const TestingPath& path) {}
-    virtual void DrawArc(const TestingRect& oval, float startAngle, float sweepAngle) {}
-    virtual void DrawRect(const TestingRect& rect) {}
-    virtual void ClipRoundRect(const TestingRoundRect& roundRect, ClipOp op, bool antiAlias = false) {}
-    virtual void ClipRoundRect(const TestingRect& rect, std::vector<TestingPoint>& pts, bool antiAlias = false) {}
-    virtual void Rotate(float deg, float sx, float sy) {}
-    virtual void Rotate(float deg) {}
-    virtual void Translate(float tx, float ty) {}
-    virtual void DrawBitmap(const TestingBitmap& bitmap, const float px, const float py) {}
-    virtual void DrawImage(
-        const TestingImage& image, const float px, const float py, const TestingSamplingOptions& sampling)
-    {}
-    virtual void DrawShadow(const TestingPath& path, const TestingPoint3& planeParams, const TestingPoint3& devLightPos,
-        float lightRadius, TestingColor /* ambientColor */, TestingColor /* spotColor */, TestingShadowFlags flag)
-    {}
-    virtual void DrawShadowStyle(const TestingPath& path, const TestingPoint3& planeParams,
-        const TestingPoint3& devLightPos, float lightRadius, TestingColor /* ambientColor */,
-        TestingColor /* spotColor */, TestingShadowFlags flag, bool isLimitElevation)
-    {}
-    virtual TestingCanvas& AttachPen(const TestingPen& pen)
-    {
-        return *this;
-    }
+  virtual void DrawLine(const TestingPoint &startPt,
+                        const TestingPoint &endPt) {}
+  virtual void DrawPath(const TestingPath &path) {}
+  virtual void DrawArc(const TestingRect &oval, float startAngle,
+                       float sweepAngle) {}
+  virtual void DrawRect(const TestingRect &rect) {}
+  virtual void ClipRoundRect(const TestingRoundRect &roundRect, ClipOp op,
+                             bool antiAlias = false) {}
+  virtual void ClipRoundRect(const TestingRect &rect,
+                             std::vector<TestingPoint> &pts,
+                             bool antiAlias = false) {}
+  virtual void Rotate(float deg, float sx, float sy) {}
+  virtual void Rotate(float deg) {}
+  virtual void Translate(float tx, float ty) {}
+  virtual void DrawBitmap(const TestingBitmap &bitmap, const float px,
+                          const float py) {}
+  virtual void DrawImage(const TestingImage &image, const float px,
+                         const float py,
+                         const TestingSamplingOptions &sampling) {}
+  virtual void DrawShadow(const TestingPath &path,
+                          const TestingPoint3 &planeParams,
+                          const TestingPoint3 &devLightPos, float lightRadius,
+                          TestingColor /* ambientColor */,
+                          TestingColor /* spotColor */,
+                          TestingShadowFlags flag) {}
+  virtual void
+  DrawShadowStyle(const TestingPath &path, const TestingPoint3 &planeParams,
+                  const TestingPoint3 &devLightPos, float lightRadius,
+                  TestingColor /* ambientColor */, TestingColor /* spotColor */,
+                  TestingShadowFlags flag, bool isLimitElevation) {}
+  virtual TestingCanvas &AttachPen(const TestingPen &pen) { return *this; }
 
-    virtual TestingCanvas& AttachBrush(const TestingBrush& brush)
-    {
-        return *this;
-    }
+  virtual TestingCanvas &AttachBrush(const TestingBrush &brush) {
+    return *this;
+  }
 
-    virtual TestingCanvas& DetachPen()
-    {
-        return *this;
-    }
+  virtual TestingCanvas &DetachPen() { return *this; }
 
-    virtual TestingCanvas& DetachBrush()
-    {
-        return *this;
-    }
+  virtual TestingCanvas &DetachBrush() { return *this; }
 
-    template<typename T>
-    const std::shared_ptr<T> GetImpl() const
-    {
-        return std::shared_ptr<T>();
-    }
+  template <typename T> const std::shared_ptr<T> GetImpl() const {
+    return std::shared_ptr<T>();
+  }
 
-    virtual void Save() {}
-    virtual void Restore() {}
-    virtual void DrawCircle(const TestingPoint& center, float radius) {}
-    virtual void DrawRoundRect(const TestingRoundRect& roundRect) {}
-    virtual void DrawBackground(const TestingBrush& brush) {}
-    virtual void ClipRect(const TestingRect& rect, ClipOp op = ClipOp::INTERSECT, bool doAntiAlias = false) {}
-    virtual void Scale(float sx, float sy) {}
-    virtual void ClipPath(const TestingPath& path, ClipOp op, bool doAntiAlias = false) {}
-    virtual void DrawOval(const TestingRect& oval) {}
-    virtual void DrawImageRect(
-        const TestingImage& image, const TestingRect& dst, const TestingSamplingOptions& sampling)
-    {}
-    virtual void DrawImageRect(const TestingImage& image, const TestingRect& src, const TestingRect& dst,
-        const TestingSamplingOptions& sampling,
-        SrcRectConstraint constraint = SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT)
-    {}
-    virtual void SaveLayer(const TestingSaveLayerOps& saveLayerOps) {}
-    virtual uint32_t GetSaveCount() const
-    {
-        return 0;
-    }
+  virtual void Save() {}
+  virtual void Restore() {}
+  virtual void DrawCircle(const TestingPoint &center, float radius) {}
+  virtual void DrawRoundRect(const TestingRoundRect &roundRect) {}
+  virtual void DrawBackground(const TestingBrush &brush) {}
+  virtual void ClipRect(const TestingRect &rect, ClipOp op = ClipOp::INTERSECT,
+                        bool doAntiAlias = false) {}
+  virtual void Scale(float sx, float sy) {}
+  virtual void ClipPath(const TestingPath &path, ClipOp op,
+                        bool doAntiAlias = false) {}
+  virtual void DrawOval(const TestingRect &oval) {}
+  virtual void DrawImageRect(const TestingImage &image, const TestingRect &dst,
+                             const TestingSamplingOptions &sampling) {}
+  virtual void
+  DrawImageRect(const TestingImage &image, const TestingRect &src,
+                const TestingRect &dst, const TestingSamplingOptions &sampling,
+                SrcRectConstraint constraint =
+                    SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT) {}
+  virtual void SaveLayer(const TestingSaveLayerOps &saveLayerOps) {}
+  virtual uint32_t GetSaveCount() const { return 0; }
 
-    virtual void RestoreToCount(uint32_t count) {}
-    virtual void ConcatMatrix(const TestingMatrix& matrix) {}
-    void SetMatrix(const TestingMatrix& matrix) {}
-    void ResetMatrix() {}
-    void SetScale(float sx, float sy) {}
-    void Bind(const TestingBitmap& bitmap) {}
-    void Clear(ColorQuad color) {}
-    TestingMatrix GetTotalMatrix() const
-    {
-        return TestingMatrix();
-    }
+  virtual void RestoreToCount(uint32_t count) {}
+  virtual void ConcatMatrix(const TestingMatrix &matrix) {}
+  void SetMatrix(const TestingMatrix &matrix) {}
+  void ResetMatrix() {}
+  void SetScale(float sx, float sy) {}
+  void Bind(const TestingBitmap &bitmap) {}
+  void Clear(ColorQuad color) {}
+  TestingMatrix GetTotalMatrix() const { return TestingMatrix(); }
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_CANVAS_H

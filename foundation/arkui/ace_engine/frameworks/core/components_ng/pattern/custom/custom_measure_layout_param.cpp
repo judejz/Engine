@@ -16,64 +16,55 @@
 #include "core/components_ng/pattern/custom/custom_measure_layout_param.h"
 
 namespace OHOS::Ace::NG {
-RefPtr<LayoutWrapper> MeasureLayoutChild::GetChild() const
-{
-    return parent_->GetChildByIndex(index_);
+RefPtr<LayoutWrapper> MeasureLayoutChild::GetChild() const {
+  return parent_->GetChildByIndex(index_);
 }
-RefPtr<LayoutWrapper> MeasureLayoutChild::GetOrCreateChild() const
-{
-    return parent_->GetOrCreateChildByIndex(index_);
+RefPtr<LayoutWrapper> MeasureLayoutChild::GetOrCreateChild() const {
+  return parent_->GetOrCreateChildByIndex(index_);
 }
-LayoutConstraintF MeasureLayoutChild::CreateChildConstraint() const
-{
-    return parent_->CreateChildConstraint();
+LayoutConstraintF MeasureLayoutChild::CreateChildConstraint() const {
+  return parent_->CreateChildConstraint();
 }
-void MeasureLayoutChild::UpdateSize(const SizeF& size)
-{
-    parent_->UpdateSize(index_, size);
+void MeasureLayoutChild::UpdateSize(const SizeF &size) {
+  parent_->UpdateSize(index_, size);
 }
 
-MeasureLayoutParam::MeasureLayoutParam(LayoutWrapper* layoutWrapper) : layoutWrapper_(layoutWrapper)
-{
-    count_ = layoutWrapper->GetTotalChildCount();
-    children_.resize(count_);
-    for (int32_t i = 0; i < count_; i++) {
-        children_[i].Init(this, i);
+MeasureLayoutParam::MeasureLayoutParam(LayoutWrapper *layoutWrapper)
+    : layoutWrapper_(layoutWrapper) {
+  count_ = layoutWrapper->GetTotalChildCount();
+  children_.resize(count_);
+  for (int32_t i = 0; i < count_; i++) {
+    children_[i].Init(this, i);
+  }
+}
+
+MeasureLayoutParam::~MeasureLayoutParam() {}
+
+RefPtr<LayoutWrapper> MeasureLayoutParam::GetChildByIndex(int32_t index) {
+  return layoutWrapper_->GetChildByIndex(index);
+}
+
+RefPtr<LayoutWrapper>
+MeasureLayoutParam::GetOrCreateChildByIndex(int32_t index) {
+  return layoutWrapper_->GetOrCreateChildByIndex(index);
+}
+
+LayoutConstraintF MeasureLayoutParam::CreateChildConstraint() const {
+  return layoutWrapper_->GetLayoutProperty()->CreateChildConstraint();
+}
+
+void MeasureLayoutParam::Update(LayoutWrapper *layoutWrapper) {
+  layoutWrapper_ = layoutWrapper;
+  int32_t newCount = layoutWrapper->GetTotalChildCount();
+  if (count_ == newCount) {
+    return;
+  }
+  children_.resize(newCount);
+  if (count_ < newCount) {
+    for (int32_t i = count_; i < newCount; i++) {
+      children_[i].Init(this, i);
     }
-}
-
-MeasureLayoutParam::~MeasureLayoutParam()
-{
-}
-
-RefPtr<LayoutWrapper> MeasureLayoutParam::GetChildByIndex(int32_t index)
-{
-    return layoutWrapper_->GetChildByIndex(index);
-}
-
-RefPtr<LayoutWrapper> MeasureLayoutParam::GetOrCreateChildByIndex(int32_t index)
-{
-    return layoutWrapper_->GetOrCreateChildByIndex(index);
-}
-
-LayoutConstraintF MeasureLayoutParam::CreateChildConstraint() const
-{
-    return layoutWrapper_->GetLayoutProperty()->CreateChildConstraint();
-}
-
-void MeasureLayoutParam::Update(LayoutWrapper* layoutWrapper)
-{
-    layoutWrapper_ = layoutWrapper;
-    int32_t newCount = layoutWrapper->GetTotalChildCount();
-    if (count_ == newCount) {
-        return;
-    }
-    children_.resize(newCount);
-    if (count_ < newCount) {
-        for (int32_t i = count_; i < newCount; i++) {
-            children_[i].Init(this, i);
-        }
-    }
-    count_ = newCount;
+  }
+  count_ = newCount;
 }
 } // namespace OHOS::Ace::NG

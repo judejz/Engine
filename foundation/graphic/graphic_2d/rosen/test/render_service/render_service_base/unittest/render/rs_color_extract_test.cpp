@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "include/render/rs_color_extract.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -22,44 +22,40 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSColorExtractTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    std::shared_ptr<Drawing::Pixmap> pixmap = nullptr;
-    std::shared_ptr<RSColorExtract> extract;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+  std::shared_ptr<Drawing::Pixmap> pixmap = nullptr;
+  std::shared_ptr<RSColorExtract> extract;
 };
 
 void RSColorExtractTest::SetUpTestCase() {}
 void RSColorExtractTest::TearDownTestCase() {}
-void RSColorExtractTest::SetUp()
-{
-    extract = std::make_shared<RSColorExtract>(pixmap);
+void RSColorExtractTest::SetUp() {
+  extract = std::make_shared<RSColorExtract>(pixmap);
 }
-void RSColorExtractTest::TearDown()
-{
-    extract.reset();
-}
+void RSColorExtractTest::TearDown() { extract.reset(); }
 
 /**
  * @tc.name: testInterface
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSColorExtractTest, testInterface, TestSize.Level1)
-{
-    Drawing::ImageInfo imageInfo(1, 1, Drawing::ColorType::COLORTYPE_UNKNOWN,
-        Drawing::AlphaType::ALPHATYPE_UNKNOWN, nullptr);
-    int addr = 1;
-    size_t rowBytes = 1;
-    auto pixelmap = std::make_shared<Drawing::Pixmap>(imageInfo, &addr, rowBytes);
-    auto colorExtract = std::make_shared<RSColorExtract>(pixelmap);
+HWTEST_F(RSColorExtractTest, testInterface, TestSize.Level1) {
+  Drawing::ImageInfo imageInfo(1, 1, Drawing::ColorType::COLORTYPE_UNKNOWN,
+                               Drawing::AlphaType::ALPHATYPE_UNKNOWN, nullptr);
+  int addr = 1;
+  size_t rowBytes = 1;
+  auto pixelmap = std::make_shared<Drawing::Pixmap>(imageInfo, &addr, rowBytes);
+  auto colorExtract = std::make_shared<RSColorExtract>(pixelmap);
 
-    double coordinates[4] = {1.f, 1.f, 1.f, 1.f};
-    auto ohterColorExtract = std::make_shared<RSColorExtract>(pixelmap, coordinates);
+  double coordinates[4] = {1.f, 1.f, 1.f, 1.f};
+  auto ohterColorExtract =
+      std::make_shared<RSColorExtract>(pixelmap, coordinates);
 
-    auto nullColorExtract1 = std::make_shared<RSColorExtract>(nullptr);
-    auto nullColorExtract2 = std::make_shared<RSColorExtract>(nullptr, nullptr);
+  auto nullColorExtract1 = std::make_shared<RSColorExtract>(nullptr);
+  auto nullColorExtract2 = std::make_shared<RSColorExtract>(nullptr, nullptr);
 }
 
 /**
@@ -68,11 +64,10 @@ HWTEST_F(RSColorExtractTest, testInterface, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorExtractTest, QuantizedRedTest, TestSize.Level1)
-{
-    auto pixmapTest = std::make_shared<Drawing::Pixmap>();
-    auto extractTest = std::make_shared<RSColorExtract>(pixmapTest);
-    EXPECT_EQ(extractTest->QuantizedRed(0), 0);
+HWTEST_F(RSColorExtractTest, QuantizedRedTest, TestSize.Level1) {
+  auto pixmapTest = std::make_shared<Drawing::Pixmap>();
+  auto extractTest = std::make_shared<RSColorExtract>(pixmapTest);
+  EXPECT_EQ(extractTest->QuantizedRed(0), 0);
 }
 
 /**
@@ -81,9 +76,8 @@ HWTEST_F(RSColorExtractTest, QuantizedRedTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorExtractTest, QuantizedGreenTest, TestSize.Level1)
-{
-    EXPECT_EQ(extract->QuantizedGreen(0), 0);
+HWTEST_F(RSColorExtractTest, QuantizedGreenTest, TestSize.Level1) {
+  EXPECT_EQ(extract->QuantizedGreen(0), 0);
 }
 
 /**
@@ -92,9 +86,8 @@ HWTEST_F(RSColorExtractTest, QuantizedGreenTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorExtractTest, QuantizedBlueTest, TestSize.Level1)
-{
-    EXPECT_EQ(extract->QuantizedBlue(0), 0);
+HWTEST_F(RSColorExtractTest, QuantizedBlueTest, TestSize.Level1) {
+  EXPECT_EQ(extract->QuantizedBlue(0), 0);
 }
 
 /**
@@ -103,10 +96,9 @@ HWTEST_F(RSColorExtractTest, QuantizedBlueTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorExtractTest, ModifyWordWidthTest, TestSize.Level1)
-{
-    EXPECT_EQ(extract->ModifyWordWidth(0, 0, 1), 0);
-    EXPECT_EQ(extract->ModifyWordWidth(0, 1, 0), 0);
+HWTEST_F(RSColorExtractTest, ModifyWordWidthTest, TestSize.Level1) {
+  EXPECT_EQ(extract->ModifyWordWidth(0, 0, 1), 0);
+  EXPECT_EQ(extract->ModifyWordWidth(0, 1, 0), 0);
 }
 
 /**
@@ -115,9 +107,8 @@ HWTEST_F(RSColorExtractTest, ModifyWordWidthTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorExtractTest, GetARGB32ColorRTest, TestSize.Level1)
-{
-    EXPECT_EQ(extract->GetARGB32ColorR(0), 0);
+HWTEST_F(RSColorExtractTest, GetARGB32ColorRTest, TestSize.Level1) {
+  EXPECT_EQ(extract->GetARGB32ColorR(0), 0);
 }
 
 /**
@@ -126,9 +117,8 @@ HWTEST_F(RSColorExtractTest, GetARGB32ColorRTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorExtractTest, GetARGB32ColorGTest, TestSize.Level1)
-{
-    EXPECT_EQ(extract->GetARGB32ColorG(0), 0);
+HWTEST_F(RSColorExtractTest, GetARGB32ColorGTest, TestSize.Level1) {
+  EXPECT_EQ(extract->GetARGB32ColorG(0), 0);
 }
 
 /**
@@ -137,9 +127,8 @@ HWTEST_F(RSColorExtractTest, GetARGB32ColorGTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorExtractTest, GetARGB32ColorBTest, TestSize.Level1)
-{
-    EXPECT_EQ(extract->GetARGB32ColorB(0), 0);
+HWTEST_F(RSColorExtractTest, GetARGB32ColorBTest, TestSize.Level1) {
+  EXPECT_EQ(extract->GetARGB32ColorB(0), 0);
 }
 
 /**
@@ -148,9 +137,8 @@ HWTEST_F(RSColorExtractTest, GetARGB32ColorBTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorExtractTest, QuantizeFromRGB888Test, TestSize.Level1)
-{
-    EXPECT_EQ(extract->QuantizeFromRGB888(0), 0);
+HWTEST_F(RSColorExtractTest, QuantizeFromRGB888Test, TestSize.Level1) {
+  EXPECT_EQ(extract->QuantizeFromRGB888(0), 0);
 }
 
 /**
@@ -159,9 +147,8 @@ HWTEST_F(RSColorExtractTest, QuantizeFromRGB888Test, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorExtractTest, ApproximateToRGB888Test, TestSize.Level1)
-{
-    EXPECT_EQ(extract->ApproximateToRGB888(0, 0, 0), 0);
+HWTEST_F(RSColorExtractTest, ApproximateToRGB888Test, TestSize.Level1) {
+  EXPECT_EQ(extract->ApproximateToRGB888(0, 0, 0), 0);
 }
 
 /**
@@ -170,9 +157,8 @@ HWTEST_F(RSColorExtractTest, ApproximateToRGB888Test, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorExtractTest, ApproximateToRGB888Test002, TestSize.Level1)
-{
-    EXPECT_EQ(extract->ApproximateToRGB888(0), 0);
+HWTEST_F(RSColorExtractTest, ApproximateToRGB888Test002, TestSize.Level1) {
+  EXPECT_EQ(extract->ApproximateToRGB888(0), 0);
 }
 
 /**
@@ -181,9 +167,8 @@ HWTEST_F(RSColorExtractTest, ApproximateToRGB888Test002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorExtractTest, QuantizePixelsTest, TestSize.Level1)
-{
-    EXPECT_FALSE(extract->QuantizePixels(0).empty());
+HWTEST_F(RSColorExtractTest, QuantizePixelsTest, TestSize.Level1) {
+  EXPECT_FALSE(extract->QuantizePixels(0).empty());
 }
 
 /**
@@ -192,17 +177,17 @@ HWTEST_F(RSColorExtractTest, QuantizePixelsTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorExtractTest, SplitBoxesTest, TestSize.Level1)
-{
-    std::priority_queue<RSColorExtract::VBox, std::vector<RSColorExtract::VBox>, std::less<RSColorExtract::VBox>>
-        colorVBoxPriorityQueue;
-    RSColorExtract colorExtract(pixmap);
-    RSColorExtract::VBox colorExtractionBox(1, 0, &colorExtract);
-    colorVBoxPriorityQueue.push(colorExtractionBox);
-    colorExtract.SplitBoxes(colorVBoxPriorityQueue, 0);
-    EXPECT_FALSE(colorVBoxPriorityQueue.empty());
-    extract->SplitBoxes(colorVBoxPriorityQueue, 2);
-    EXPECT_TRUE(colorVBoxPriorityQueue.empty());
+HWTEST_F(RSColorExtractTest, SplitBoxesTest, TestSize.Level1) {
+  std::priority_queue<RSColorExtract::VBox, std::vector<RSColorExtract::VBox>,
+                      std::less<RSColorExtract::VBox>>
+      colorVBoxPriorityQueue;
+  RSColorExtract colorExtract(pixmap);
+  RSColorExtract::VBox colorExtractionBox(1, 0, &colorExtract);
+  colorVBoxPriorityQueue.push(colorExtractionBox);
+  colorExtract.SplitBoxes(colorVBoxPriorityQueue, 0);
+  EXPECT_FALSE(colorVBoxPriorityQueue.empty());
+  extract->SplitBoxes(colorVBoxPriorityQueue, 2);
+  EXPECT_TRUE(colorVBoxPriorityQueue.empty());
 }
 
 /**
@@ -211,12 +196,11 @@ HWTEST_F(RSColorExtractTest, SplitBoxesTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorExtractTest, cmpTest, TestSize.Level1)
-{
-    // for test
-    std::pair<uint32_t, uint32_t> firstPair(1, 2);
-    std::pair<uint32_t, uint32_t> secondPair(2, 1);
-    EXPECT_TRUE(extract->cmp(firstPair, secondPair));
+HWTEST_F(RSColorExtractTest, cmpTest, TestSize.Level1) {
+  // for test
+  std::pair<uint32_t, uint32_t> firstPair(1, 2);
+  std::pair<uint32_t, uint32_t> secondPair(2, 1);
+  EXPECT_TRUE(extract->cmp(firstPair, secondPair));
 }
 
 /**
@@ -225,15 +209,15 @@ HWTEST_F(RSColorExtractTest, cmpTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorExtractTest, GenerateAverageColorsTest, TestSize.Level1)
-{
-    std::priority_queue<RSColorExtract::VBox, std::vector<RSColorExtract::VBox>, std::less<RSColorExtract::VBox>>
-        colorVBoxPriorityQueue;
-    EXPECT_TRUE(extract->GenerateAverageColors(colorVBoxPriorityQueue).empty());
-    RSColorExtract colorExtract(pixmap);
-    RSColorExtract::VBox colorExtractionBox(1, 0, &colorExtract);
-    colorVBoxPriorityQueue.push(colorExtractionBox);
-    EXPECT_FALSE(extract->GenerateAverageColors(colorVBoxPriorityQueue).empty());
+HWTEST_F(RSColorExtractTest, GenerateAverageColorsTest, TestSize.Level1) {
+  std::priority_queue<RSColorExtract::VBox, std::vector<RSColorExtract::VBox>,
+                      std::less<RSColorExtract::VBox>>
+      colorVBoxPriorityQueue;
+  EXPECT_TRUE(extract->GenerateAverageColors(colorVBoxPriorityQueue).empty());
+  RSColorExtract colorExtract(pixmap);
+  RSColorExtract::VBox colorExtractionBox(1, 0, &colorExtract);
+  colorVBoxPriorityQueue.push(colorExtractionBox);
+  EXPECT_FALSE(extract->GenerateAverageColors(colorVBoxPriorityQueue).empty());
 }
 
 /**
@@ -242,10 +226,9 @@ HWTEST_F(RSColorExtractTest, GenerateAverageColorsTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorExtractTest, SetFeatureColorNumTest, TestSize.Level1)
-{
-    extract->SetFeatureColorNum(0);
-    EXPECT_EQ(extract->specifiedFeatureColorNum_, 0);
+HWTEST_F(RSColorExtractTest, SetFeatureColorNumTest, TestSize.Level1) {
+  extract->SetFeatureColorNum(0);
+  EXPECT_EQ(extract->specifiedFeatureColorNum_, 0);
 }
 
 /**
@@ -254,9 +237,8 @@ HWTEST_F(RSColorExtractTest, SetFeatureColorNumTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorExtractTest, Rgb2GrayTest, TestSize.Level1)
-{
-    EXPECT_EQ(extract->Rgb2Gray(0), 0);
+HWTEST_F(RSColorExtractTest, Rgb2GrayTest, TestSize.Level1) {
+  EXPECT_EQ(extract->Rgb2Gray(0), 0);
 }
 
 /**
@@ -265,16 +247,15 @@ HWTEST_F(RSColorExtractTest, Rgb2GrayTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorExtractTest, CalcGrayMsdTest, TestSize.Level1)
-{
-    EXPECT_EQ(extract->CalcGrayMsd(), 0);
-    Drawing::ImageInfo imageInfo(
-        1, 1, Drawing::ColorType::COLORTYPE_UNKNOWN, Drawing::AlphaType::ALPHATYPE_UNKNOWN, nullptr);
-    int addr = 1;
-    size_t rowBytes = 1;
-    pixmap = std::make_shared<Drawing::Pixmap>(imageInfo, &addr, rowBytes);
-    auto extract2 = std::make_shared<RSColorExtract>(pixmap);
-    EXPECT_EQ(extract2->CalcGrayMsd(), 0);
+HWTEST_F(RSColorExtractTest, CalcGrayMsdTest, TestSize.Level1) {
+  EXPECT_EQ(extract->CalcGrayMsd(), 0);
+  Drawing::ImageInfo imageInfo(1, 1, Drawing::ColorType::COLORTYPE_UNKNOWN,
+                               Drawing::AlphaType::ALPHATYPE_UNKNOWN, nullptr);
+  int addr = 1;
+  size_t rowBytes = 1;
+  pixmap = std::make_shared<Drawing::Pixmap>(imageInfo, &addr, rowBytes);
+  auto extract2 = std::make_shared<RSColorExtract>(pixmap);
+  EXPECT_EQ(extract2->CalcGrayMsd(), 0);
 }
 
 /**
@@ -283,12 +264,11 @@ HWTEST_F(RSColorExtractTest, CalcGrayMsdTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorExtractTest, NormalizeRgbTest, TestSize.Level1)
-{
-    // for test
-    float expectedNormalizedRgbFor255 = pow((1.0 + 0.055) / 1.055, 2.4);
-    EXPECT_EQ(extract->NormalizeRgb(0), 0.f);
-    EXPECT_EQ(extract->NormalizeRgb(255), expectedNormalizedRgbFor255);
+HWTEST_F(RSColorExtractTest, NormalizeRgbTest, TestSize.Level1) {
+  // for test
+  float expectedNormalizedRgbFor255 = pow((1.0 + 0.055) / 1.055, 2.4);
+  EXPECT_EQ(extract->NormalizeRgb(0), 0.f);
+  EXPECT_EQ(extract->NormalizeRgb(255), expectedNormalizedRgbFor255);
 }
 
 /**
@@ -297,9 +277,8 @@ HWTEST_F(RSColorExtractTest, NormalizeRgbTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorExtractTest, CalcRelativeLumTest, TestSize.Level1)
-{
-    EXPECT_EQ(extract->CalcRelativeLum(0), 0.f);
+HWTEST_F(RSColorExtractTest, CalcRelativeLumTest, TestSize.Level1) {
+  EXPECT_EQ(extract->CalcRelativeLum(0), 0.f);
 }
 
 /**
@@ -308,16 +287,15 @@ HWTEST_F(RSColorExtractTest, CalcRelativeLumTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorExtractTest, CalcContrastToWhiteTest, TestSize.Level1)
-{
-    EXPECT_EQ(extract->CalcContrastToWhite(), 0.f);
-    Drawing::ImageInfo imageInfo(
-        1, 1, Drawing::ColorType::COLORTYPE_UNKNOWN, Drawing::AlphaType::ALPHATYPE_UNKNOWN, nullptr);
-    int addr = 1;
-    size_t rowBytes = 1;
-    pixmap = std::make_shared<Drawing::Pixmap>(imageInfo, &addr, rowBytes);
-    auto extract2 = std::make_shared<RSColorExtract>(pixmap);
-    EXPECT_NE(extract2->CalcContrastToWhite(), 0.f);
+HWTEST_F(RSColorExtractTest, CalcContrastToWhiteTest, TestSize.Level1) {
+  EXPECT_EQ(extract->CalcContrastToWhite(), 0.f);
+  Drawing::ImageInfo imageInfo(1, 1, Drawing::ColorType::COLORTYPE_UNKNOWN,
+                               Drawing::AlphaType::ALPHATYPE_UNKNOWN, nullptr);
+  int addr = 1;
+  size_t rowBytes = 1;
+  pixmap = std::make_shared<Drawing::Pixmap>(imageInfo, &addr, rowBytes);
+  auto extract2 = std::make_shared<RSColorExtract>(pixmap);
+  EXPECT_NE(extract2->CalcContrastToWhite(), 0.f);
 }
 
 /**
@@ -326,19 +304,18 @@ HWTEST_F(RSColorExtractTest, CalcContrastToWhiteTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSColorExtractTest, GetNFeatureColorsTest, TestSize.Level1)
-{
-    extract->GetNFeatureColors(0);
-    EXPECT_EQ(extract->colorValLen_, 0);
-    Drawing::ImageInfo imageInfo(
-        1, 1, Drawing::ColorType::COLORTYPE_UNKNOWN, Drawing::AlphaType::ALPHATYPE_UNKNOWN, nullptr);
-    int addr = 1;
-    size_t rowBytes = 1;
-    pixmap = std::make_shared<Drawing::Pixmap>(imageInfo, &addr, rowBytes);
-    auto extract2 = std::make_shared<RSColorExtract>(pixmap);
-    extract2->GetNFeatureColors(0);
-    extract2->GetNFeatureColors(1);
-    EXPECT_NE(extract2->colorValLen_, 0);
+HWTEST_F(RSColorExtractTest, GetNFeatureColorsTest, TestSize.Level1) {
+  extract->GetNFeatureColors(0);
+  EXPECT_EQ(extract->colorValLen_, 0);
+  Drawing::ImageInfo imageInfo(1, 1, Drawing::ColorType::COLORTYPE_UNKNOWN,
+                               Drawing::AlphaType::ALPHATYPE_UNKNOWN, nullptr);
+  int addr = 1;
+  size_t rowBytes = 1;
+  pixmap = std::make_shared<Drawing::Pixmap>(imageInfo, &addr, rowBytes);
+  auto extract2 = std::make_shared<RSColorExtract>(pixmap);
+  extract2->GetNFeatureColors(0);
+  extract2->GetNFeatureColors(1);
+  EXPECT_NE(extract2->colorValLen_, 0);
 }
 
 } // namespace OHOS::Rosen

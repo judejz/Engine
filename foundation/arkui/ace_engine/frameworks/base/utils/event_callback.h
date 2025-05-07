@@ -23,58 +23,43 @@
 
 namespace OHOS::Ace {
 
-template<class>
-class EventCallback;
+template <class> class EventCallback;
 
-template<class R, class... Args>
+template <class R, class... Args>
 class ACE_FORCE_EXPORT EventCallback<R(Args...)> : public BaseId {
 public:
-    using FunctionType = std::function<R(Args...)>;
+  using FunctionType = std::function<R(Args...)>;
 
-    EventCallback() : callback_(nullptr) {}
-    explicit EventCallback(FunctionType&& callback) : callback_(std::move(callback)) {}
-    explicit EventCallback(const FunctionType& callback) : callback_(callback) {}
+  EventCallback() : callback_(nullptr) {}
+  explicit EventCallback(FunctionType &&callback)
+      : callback_(std::move(callback)) {}
+  explicit EventCallback(const FunctionType &callback) : callback_(callback) {}
 
-    ~EventCallback() override = default;
+  ~EventCallback() override = default;
 
-    // Notice: uses operator bool to judge its legitimacy.
-    R operator()(Args&&... args) const
-    {
-        return callback_(std::forward<Args>(args)...);
-    }
+  // Notice: uses operator bool to judge its legitimacy.
+  R operator()(Args &&...args) const {
+    return callback_(std::forward<Args>(args)...);
+  }
 
-    explicit operator bool() const
-    {
-        return callback_ != nullptr;
-    }
+  explicit operator bool() const { return callback_ != nullptr; }
 
-    bool operator==(std::nullptr_t) const
-    {
-        return callback_ == nullptr;
-    }
+  bool operator==(std::nullptr_t) const { return callback_ == nullptr; }
 
-    bool operator!=(std::nullptr_t) const
-    {
-        return callback_ != nullptr;
-    }
+  bool operator!=(std::nullptr_t) const { return callback_ != nullptr; }
 
-    bool operator==(const EventCallback& callback) const
-    {
-        return GetId() == callback.GetId();
-    }
+  bool operator==(const EventCallback &callback) const {
+    return GetId() == callback.GetId();
+  }
 
-    bool operator<(const EventCallback& callback) const
-    {
-        return GetId() < callback.GetId();
-    }
+  bool operator<(const EventCallback &callback) const {
+    return GetId() < callback.GetId();
+  }
 
-    const FunctionType& GetCallback() const
-    {
-        return callback_;
-    }
+  const FunctionType &GetCallback() const { return callback_; }
 
 private:
-    FunctionType callback_;
+  FunctionType callback_;
 };
 
 } // namespace OHOS::Ace

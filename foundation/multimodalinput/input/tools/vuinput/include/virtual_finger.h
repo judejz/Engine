@@ -22,9 +22,9 @@ namespace OHOS {
 namespace MMI {
 class VirtualFinger : public VirtualDevice {
 public:
-    VirtualFinger();
-    DISALLOW_COPY_AND_MOVE(VirtualFinger);
-    ~VirtualFinger() = default;
+  VirtualFinger();
+  DISALLOW_COPY_AND_MOVE(VirtualFinger);
+  ~VirtualFinger() = default;
 };
 } // namespace MMI
 } // namespace OHOS

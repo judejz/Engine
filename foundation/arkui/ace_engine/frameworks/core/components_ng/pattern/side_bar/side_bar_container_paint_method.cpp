@@ -19,30 +19,32 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 
 namespace OHOS::Ace::NG {
-CanvasDrawFunction SideBarContainerPaintMethod::GetContentDrawFunction(PaintWrapper* paintWrapper)
-{
-    auto paintFunc = [weak = WeakClaim(this), paintWrapper](RSCanvas& canvas) {
-        auto painter = weak.Upgrade();
-        CHECK_NULL_VOID(painter);
-        painter->ClipPadding(paintWrapper, canvas);
-    };
-    return paintFunc;
+CanvasDrawFunction SideBarContainerPaintMethod::GetContentDrawFunction(
+    PaintWrapper *paintWrapper) {
+  auto paintFunc = [weak = WeakClaim(this), paintWrapper](RSCanvas &canvas) {
+    auto painter = weak.Upgrade();
+    CHECK_NULL_VOID(painter);
+    painter->ClipPadding(paintWrapper, canvas);
+  };
+  return paintFunc;
 }
 
-void SideBarContainerPaintMethod::ClipPadding(PaintWrapper* paintWrapper, RSCanvas& canvas) const
-{
-    if (!needClipPadding_) {
-        return;
-    }
-    const auto& geometryNode = paintWrapper->GetGeometryNode();
-    CHECK_NULL_VOID(geometryNode);
-    auto frameSize = geometryNode->GetPaddingSize();
-    OffsetF paddingOffset = geometryNode->GetPaddingOffset() - geometryNode->GetFrameOffset();
-    auto renderContext = paintWrapper->GetRenderContext();
-    if (!renderContext || renderContext->GetClipEdge().value_or(true)) {
-        auto clipRect = RSRect(paddingOffset.GetX(), paddingOffset.GetY(), frameSize.Width() + paddingOffset.GetX(),
-                    paddingOffset.GetY() + frameSize.Height());
-        canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
-    }
+void SideBarContainerPaintMethod::ClipPadding(PaintWrapper *paintWrapper,
+                                              RSCanvas &canvas) const {
+  if (!needClipPadding_) {
+    return;
+  }
+  const auto &geometryNode = paintWrapper->GetGeometryNode();
+  CHECK_NULL_VOID(geometryNode);
+  auto frameSize = geometryNode->GetPaddingSize();
+  OffsetF paddingOffset =
+      geometryNode->GetPaddingOffset() - geometryNode->GetFrameOffset();
+  auto renderContext = paintWrapper->GetRenderContext();
+  if (!renderContext || renderContext->GetClipEdge().value_or(true)) {
+    auto clipRect = RSRect(paddingOffset.GetX(), paddingOffset.GetY(),
+                           frameSize.Width() + paddingOffset.GetX(),
+                           paddingOffset.GetY() + frameSize.Height());
+    canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
+  }
 }
 } // namespace OHOS::Ace::NG

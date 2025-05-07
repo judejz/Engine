@@ -25,111 +25,121 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string, std::function<std::string(const ScrollComposedElement&)>> CREATE_JSON_MAP {
-    { "scrollable", [](const ScrollComposedElement& inspector) { return inspector.GetAxisDirection(); } },
-    { "scrollBar", [](const ScrollComposedElement& inspector) { return inspector.GetDisplayMode(); } },
-    { "scrollBarColor", [](const ScrollComposedElement& inspector) { return inspector.GetForegroundColor(); } },
-    { "scrollBarWidth", [](const ScrollComposedElement& inspector) { return inspector.GetBarWidth(); } }
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const ScrollComposedElement &)>>
+    CREATE_JSON_MAP{
+        {"scrollable",
+         [](const ScrollComposedElement &inspector) {
+           return inspector.GetAxisDirection();
+         }},
+        {"scrollBar",
+         [](const ScrollComposedElement &inspector) {
+           return inspector.GetDisplayMode();
+         }},
+        {"scrollBarColor",
+         [](const ScrollComposedElement &inspector) {
+           return inspector.GetForegroundColor();
+         }},
+        {"scrollBarWidth", [](const ScrollComposedElement &inspector) {
+           return inspector.GetBarWidth();
+         }}};
 
 } // namespace
 
-void ScrollComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(std::string("scrollable: ").append(GetAxisDirection()));
-    DumpLog::GetInstance().AddDesc(std::string("scrollBar: ").append(GetDisplayMode()));
-    DumpLog::GetInstance().AddDesc(std::string("scrollBarColor: ").append(GetForegroundColor()));
-    DumpLog::GetInstance().AddDesc(std::string("scrollBarWidth: ").append(GetBarWidth()));
+void ScrollComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(
+      std::string("scrollable: ").append(GetAxisDirection()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("scrollBar: ").append(GetDisplayMode()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("scrollBarColor: ").append(GetForegroundColor()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("scrollBarWidth: ").append(GetBarWidth()));
 }
 
-std::unique_ptr<JsonValue> ScrollComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    return resultJson;
+std::unique_ptr<JsonValue> ScrollComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
 }
 
-std::string ScrollComposedElement::GetAxisDirection() const
-{
-    auto renderSingleChildScroll = GetRenderSingleChildScroll();
-    if (!renderSingleChildScroll) {
-        return "";
-    }
-    Axis axisDirection = renderSingleChildScroll->GetAxis();
-    switch (axisDirection) {
-        case Axis::VERTICAL:
-            return std::string("ScrollDirection.Vertical");
-        case Axis::HORIZONTAL:
-            return std::string("ScrollDirection.Horizontal");
-        case Axis::FREE:
-            return std::string("ScrollDirection.Free");
-        case Axis::NONE:
-            return std::string("ScrollDirection.None");
-        default:
-            return std::string("ScrollDirection.Vertical");
-    }
+std::string ScrollComposedElement::GetAxisDirection() const {
+  auto renderSingleChildScroll = GetRenderSingleChildScroll();
+  if (!renderSingleChildScroll) {
+    return "";
+  }
+  Axis axisDirection = renderSingleChildScroll->GetAxis();
+  switch (axisDirection) {
+  case Axis::VERTICAL:
+    return std::string("ScrollDirection.Vertical");
+  case Axis::HORIZONTAL:
+    return std::string("ScrollDirection.Horizontal");
+  case Axis::FREE:
+    return std::string("ScrollDirection.Free");
+  case Axis::NONE:
+    return std::string("ScrollDirection.None");
+  default:
+    return std::string("ScrollDirection.Vertical");
+  }
 }
 
-std::string ScrollComposedElement::GetDisplayMode() const
-{
-    auto renderSingleChildScroll = GetRenderSingleChildScroll();
-    if (!renderSingleChildScroll) {
-        return "";
-    }
-    auto scrollBar = renderSingleChildScroll->GetScrollBar();
-    if (!scrollBar) {
-        return "";
-    }
-    DisplayMode displayMode = scrollBar->GetDisplayMode();
-    switch (displayMode) {
-        case DisplayMode::OFF:
-            return std::string("BarState.Off");
-        case DisplayMode::AUTO:
-            return std::string("BarState.Auto");
-        case DisplayMode::ON:
-            return std::string("BarState.On");
-        default:
-            return std::string("");
-    }
+std::string ScrollComposedElement::GetDisplayMode() const {
+  auto renderSingleChildScroll = GetRenderSingleChildScroll();
+  if (!renderSingleChildScroll) {
+    return "";
+  }
+  auto scrollBar = renderSingleChildScroll->GetScrollBar();
+  if (!scrollBar) {
+    return "";
+  }
+  DisplayMode displayMode = scrollBar->GetDisplayMode();
+  switch (displayMode) {
+  case DisplayMode::OFF:
+    return std::string("BarState.Off");
+  case DisplayMode::AUTO:
+    return std::string("BarState.Auto");
+  case DisplayMode::ON:
+    return std::string("BarState.On");
+  default:
+    return std::string("");
+  }
 }
 
-std::string ScrollComposedElement::GetForegroundColor() const
-{
-    auto renderSingleChildScroll = GetRenderSingleChildScroll();
-    if (!renderSingleChildScroll) {
-        return "";
-    }
-    auto scrollBar = renderSingleChildScroll->GetScrollBar();
-    if (!scrollBar) {
-        return "";
-    }
-    return scrollBar->GetForegroundColor().ColorToString();
+std::string ScrollComposedElement::GetForegroundColor() const {
+  auto renderSingleChildScroll = GetRenderSingleChildScroll();
+  if (!renderSingleChildScroll) {
+    return "";
+  }
+  auto scrollBar = renderSingleChildScroll->GetScrollBar();
+  if (!scrollBar) {
+    return "";
+  }
+  return scrollBar->GetForegroundColor().ColorToString();
 }
 
-std::string ScrollComposedElement::GetBarWidth() const
-{
-    auto renderSingleChildScroll = GetRenderSingleChildScroll();
-    if (!renderSingleChildScroll) {
-        return "";
-    }
-    auto scrollBar = renderSingleChildScroll->GetScrollBar();
-    if (!scrollBar) {
-        return "";
-    }
-    Dimension BarWidth = scrollBar->GetActiveWidth();
-    return BarWidth.ToString();
+std::string ScrollComposedElement::GetBarWidth() const {
+  auto renderSingleChildScroll = GetRenderSingleChildScroll();
+  if (!renderSingleChildScroll) {
+    return "";
+  }
+  auto scrollBar = renderSingleChildScroll->GetScrollBar();
+  if (!scrollBar) {
+    return "";
+  }
+  Dimension BarWidth = scrollBar->GetActiveWidth();
+  return BarWidth.ToString();
 }
 
-RefPtr<RenderSingleChildScroll> ScrollComposedElement::GetRenderSingleChildScroll() const
-{
-    auto node = GetInspectorNode(ScrollElement::TypeId());
-    if (node) {
-        return AceType::DynamicCast<RenderSingleChildScroll>(node);
-    }
-    return nullptr;
+RefPtr<RenderSingleChildScroll>
+ScrollComposedElement::GetRenderSingleChildScroll() const {
+  auto node = GetInspectorNode(ScrollElement::TypeId());
+  if (node) {
+    return AceType::DynamicCast<RenderSingleChildScroll>(node);
+  }
+  return nullptr;
 }
 
 } // namespace OHOS::Ace::V2

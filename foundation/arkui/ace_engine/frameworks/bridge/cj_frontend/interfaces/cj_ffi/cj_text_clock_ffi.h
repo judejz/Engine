@@ -26,49 +26,53 @@
 
 namespace OHOS::Ace::Framework {
 class ACE_EXPORT NativeTextClockController : public OHOS::FFI::FFIData {
-    DECL_TYPE(NativeTextClockController, OHOS::FFI::FFIData)
+  DECL_TYPE(NativeTextClockController, OHOS::FFI::FFIData)
 public:
-    NativeTextClockController();
+  NativeTextClockController();
 
-    void Start();
-    void Stop();
-    void SetController(const RefPtr<TextClockController>& controller)
-    {
-        controller_ = controller;
-    }
+  void Start();
+  void Stop();
+  void SetController(const RefPtr<TextClockController> &controller) {
+    controller_ = controller;
+  }
 
 private:
-    RefPtr<TextClockController> controller_;
+  RefPtr<TextClockController> controller_;
 };
 } // namespace OHOS::Ace::Framework
 
-using VectorDoubleHandle = void*;
-using VectorStringPtr = void*;
-using VectorNativeTextShadow = void*;
+using VectorDoubleHandle = void *;
+using VectorStringPtr = void *;
+using VectorNativeTextShadow = void *;
 
 extern "C" {
 struct NativeTextShadow {
-    double radius;
-    double offsetX;
-    double offsetY;
-    uint32_t color;
+  double radius;
+  double offsetX;
+  double offsetY;
+  uint32_t color;
 };
-CJ_EXPORT VectorNativeTextShadow FFICJCreateVectorNativeTextShadow(int64_t size);
-CJ_EXPORT void FFICJVectorNativeTextShadowSetElement(
-    VectorNativeTextShadow vec, int64_t index, NativeTextShadow textShadow);
+CJ_EXPORT VectorNativeTextShadow
+FFICJCreateVectorNativeTextShadow(int64_t size);
+CJ_EXPORT void
+FFICJVectorNativeTextShadowSetElement(VectorNativeTextShadow vec, int64_t index,
+                                      NativeTextShadow textShadow);
 CJ_EXPORT void FFICJVectorNativeTextShadowDelete(VectorNativeTextShadow vec);
 
 CJ_EXPORT void FfiOHOSAceFrameworkTextClockCreateDefault(int64_t controllerId);
-CJ_EXPORT void FfiOHOSAceFrameworkTextClockCreate(int32_t timeZoneOffset, int64_t controllerId);
-CJ_EXPORT void FfiOHOSAceFrameworkTextClockFormat(const char* value);
-CJ_EXPORT void FfiOHOSAceFrameworkTextClockOnChange(void (*callback)(int64_t timeStamp));
+CJ_EXPORT void FfiOHOSAceFrameworkTextClockCreate(int32_t timeZoneOffset,
+                                                  int64_t controllerId);
+CJ_EXPORT void FfiOHOSAceFrameworkTextClockFormat(const char *value);
+CJ_EXPORT void
+FfiOHOSAceFrameworkTextClockOnChange(void (*callback)(int64_t timeStamp));
 CJ_EXPORT void FfiOHOSAceFrameworkTextClockTextColor(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkTextClockFontSize(double size, int32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkTextClockFontWeight(const char* fontWeight);
+CJ_EXPORT void FfiOHOSAceFrameworkTextClockFontWeight(const char *fontWeight);
 CJ_EXPORT void FfiOHOSAceFrameworkTextClockFontStyle(int32_t value);
-CJ_EXPORT void FfiOHOSAceFrameworkTextClockFontFamily(const char* fontFamily);
-CJ_EXPORT void FfiOHOSAceFrameworkTextClockTextShadow(VectorStringPtr vecContent);
-CJ_EXPORT void FfiOHOSAceFrameworkTextClockFontFeature(const char* fontFeature);
+CJ_EXPORT void FfiOHOSAceFrameworkTextClockFontFamily(const char *fontFamily);
+CJ_EXPORT void
+FfiOHOSAceFrameworkTextClockTextShadow(VectorStringPtr vecContent);
+CJ_EXPORT void FfiOHOSAceFrameworkTextClockFontFeature(const char *fontFeature);
 CJ_EXPORT int64_t FfiOHOSAceFrameworkTextClockControllerCtor();
 CJ_EXPORT void FfiOHOSAceFrameworkTextClockControllerStart(int64_t selfID);
 CJ_EXPORT void FfiOHOSAceFrameworkTextClockControllerStop(int64_t selfID);

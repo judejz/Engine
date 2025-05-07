@@ -31,89 +31,54 @@ inline constexpr double IMAGE_POSITION_DEFAULT_SIZE = 50.0;
 
 // A component can show Texture.
 class TextureComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(TextureComponent, RenderComponent);
+  DECLARE_ACE_TYPE(TextureComponent, RenderComponent);
 
 public:
-    TextureComponent()
-    {
-        imagePosition_.SetSizeValueX(IMAGE_POSITION_DEFAULT_SIZE);
-        imagePosition_.SetSizeValueY(IMAGE_POSITION_DEFAULT_SIZE);
-        imagePosition_.SetSizeTypeX(BackgroundImagePositionType::PERCENT);
-        imagePosition_.SetSizeTypeY(BackgroundImagePositionType::PERCENT);
-    }
-    ~TextureComponent() override = default;
+  TextureComponent() {
+    imagePosition_.SetSizeValueX(IMAGE_POSITION_DEFAULT_SIZE);
+    imagePosition_.SetSizeValueY(IMAGE_POSITION_DEFAULT_SIZE);
+    imagePosition_.SetSizeTypeX(BackgroundImagePositionType::PERCENT);
+    imagePosition_.SetSizeTypeY(BackgroundImagePositionType::PERCENT);
+  }
+  ~TextureComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    int64_t GetTextureId() const
-    {
-        return textureId_;
-    }
+  int64_t GetTextureId() const { return textureId_; }
 
-    void SetTextureId(int64_t textureId)
-    {
-        textureId_ = textureId;
-    }
+  void SetTextureId(int64_t textureId) { textureId_ = textureId; }
 
-    uint32_t GetSrcWidth() const
-    {
-        return srcWidth_;
-    }
+  uint32_t GetSrcWidth() const { return srcWidth_; }
 
-    uint32_t GetSrcHeight() const
-    {
-        return srcHeight_;
-    }
+  uint32_t GetSrcHeight() const { return srcHeight_; }
 
-    void SetSrcWidth(uint32_t width)
-    {
-        srcWidth_ = width;
-    }
+  void SetSrcWidth(uint32_t width) { srcWidth_ = width; }
 
-    void SetSrcHeight(uint32_t height)
-    {
-        srcHeight_ = height;
-    }
+  void SetSrcHeight(uint32_t height) { srcHeight_ = height; }
 
-    void SetFit(ImageFit fit)
-    {
-        imageFit_ = fit;
-    }
+  void SetFit(ImageFit fit) { imageFit_ = fit; }
 
-    ImageFit GetFit() const
-    {
-        return imageFit_;
-    }
+  ImageFit GetFit() const { return imageFit_; }
 
-    RefPtr<Component> GetChild() const
-    {
-        return child_;
-    }
+  RefPtr<Component> GetChild() const { return child_; }
 
-    void SetChild(const RefPtr<Component>& child)
-    {
-        child_ = child;
-    }
+  void SetChild(const RefPtr<Component> &child) { child_ = child; }
 
-    void SetImagePosition(ImageObjectPosition imagePosition)
-    {
-        imagePosition_ = imagePosition;
-    }
+  void SetImagePosition(ImageObjectPosition imagePosition) {
+    imagePosition_ = imagePosition;
+  }
 
-    ImageObjectPosition GetImagePosition() const
-    {
-        return imagePosition_;
-    }
+  ImageObjectPosition GetImagePosition() const { return imagePosition_; }
 
 private:
-    int64_t textureId_ = INVALID_TEXTURE;
-    uint32_t srcWidth_ = 0;
-    uint32_t srcHeight_ = 0;
-    ImageFit imageFit_ { ImageFit::CONTAIN };
-    ImageObjectPosition imagePosition_;
+  int64_t textureId_ = INVALID_TEXTURE;
+  uint32_t srcWidth_ = 0;
+  uint32_t srcHeight_ = 0;
+  ImageFit imageFit_{ImageFit::CONTAIN};
+  ImageObjectPosition imagePosition_;
 
-    RefPtr<Component> child_;
+  RefPtr<Component> child_;
 };
 
 } // namespace OHOS::Ace

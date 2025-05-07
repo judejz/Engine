@@ -20,15 +20,16 @@ class EglWrapperDisplay;
 
 class EglWrapperObject {
 public:
-    explicit EglWrapperObject(EglWrapperDisplay *disp);
-    EglWrapperDisplay *GetDisplay();
-    void Destroy();
-    void Release();
+  explicit EglWrapperObject(EglWrapperDisplay *disp);
+  EglWrapperDisplay *GetDisplay();
+  void Destroy();
+  void Release();
+
 protected:
-    virtual ~EglWrapperObject();
+  virtual ~EglWrapperObject();
 
 private:
-    EglWrapperDisplay *display_;
+  EglWrapperDisplay *display_;
 };
 } // namespace OHOS
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_OBJECT_H

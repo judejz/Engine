@@ -24,47 +24,51 @@
 namespace OHOS {
 namespace Rosen {
 
-GEAIBarShaderFilter::GEAIBarShaderFilter(const Drawing::GEAIBarShaderFilterParams& params)
-    : aiBarLow_(params.aiBarLow), aiBarHigh_(params.aiBarHigh), aiBarThreshold_(params.aiBarThreshold),
-    aiBarOpacity_(params.aiBarOpacity), aiBarSaturation_(params.aiBarSaturation)
-{}
+GEAIBarShaderFilter::GEAIBarShaderFilter(
+    const Drawing::GEAIBarShaderFilterParams &params)
+    : aiBarLow_(params.aiBarLow), aiBarHigh_(params.aiBarHigh),
+      aiBarThreshold_(params.aiBarThreshold),
+      aiBarOpacity_(params.aiBarOpacity),
+      aiBarSaturation_(params.aiBarSaturation) {}
 
-const std::string GEAIBarShaderFilter::GetDescription() const
-{
-    return "GEAIBarShaderFilter";
+const std::string GEAIBarShaderFilter::GetDescription() const {
+  return "GEAIBarShaderFilter";
 }
 
-std::shared_ptr<Drawing::Image> GEAIBarShaderFilter::ProcessImage(Drawing::Canvas& canvas,
-    const std::shared_ptr<Drawing::Image> image, const Drawing::Rect& src, const Drawing::Rect& dst)
-{
-    if (image == nullptr) {
-        LOGE("GEAIBarShaderFilter::ProcessImage image is null");
-        return image;
-    }
+std::shared_ptr<Drawing::Image> GEAIBarShaderFilter::ProcessImage(
+    Drawing::Canvas &canvas, const std::shared_ptr<Drawing::Image> image,
+    const Drawing::Rect &src, const Drawing::Rect &dst) {
+  if (image == nullptr) {
+    LOGE("GEAIBarShaderFilter::ProcessImage image is null");
+    return image;
+  }
 
-    Drawing::Matrix matrix;
-    auto imageShader = Drawing::ShaderEffect::CreateImageShader(*image, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, Drawing::SamplingOptions(Drawing::FilterMode::LINEAR), matrix);
-    float imageWidth = image->GetWidth();
-    float imageHeight = image->GetHeight();
-    auto builder = MakeBinarizationShader(imageWidth, imageHeight, imageShader);
-    auto invertedImage = builder->MakeImage(canvas.GetGPUContext().get(), nullptr, image->GetImageInfo(), false);
-    if (invertedImage == nullptr) {
-        LOGE("GEAIBarShaderFilter::ProcessImage invertedImage is null");
-        return image;
-    }
+  Drawing::Matrix matrix;
+  auto imageShader = Drawing::ShaderEffect::CreateImageShader(
+      *image, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP,
+      Drawing::SamplingOptions(Drawing::FilterMode::LINEAR), matrix);
+  float imageWidth = image->GetWidth();
+  float imageHeight = image->GetHeight();
+  auto builder = MakeBinarizationShader(imageWidth, imageHeight, imageShader);
+  auto invertedImage = builder->MakeImage(canvas.GetGPUContext().get(), nullptr,
+                                          image->GetImageInfo(), false);
+  if (invertedImage == nullptr) {
+    LOGE("GEAIBarShaderFilter::ProcessImage invertedImage is null");
+    return image;
+  }
 
-    return invertedImage;
+  return invertedImage;
 }
 
-std::shared_ptr<Drawing::RuntimeShaderBuilder> GEAIBarShaderFilter::MakeBinarizationShader(
-    float imageWidth, float imageHeight, std::shared_ptr<Drawing::ShaderEffect> imageShader)
-{
-    static std::shared_ptr<Drawing::RuntimeEffect> binarizationShaderEffect_;
+std::shared_ptr<Drawing::RuntimeShaderBuilder>
+GEAIBarShaderFilter::MakeBinarizationShader(
+    float imageWidth, float imageHeight,
+    std::shared_ptr<Drawing::ShaderEffect> imageShader) {
+  static std::shared_ptr<Drawing::RuntimeEffect> binarizationShaderEffect_;
 
-    // coefficient of saturation borrowed from
-    // the saturate filter in RSProperties::GenerateColorFilter()
-    static constexpr char prog[] = R"(
+  // coefficient of saturation borrowed from
+  // the saturate filter in RSProperties::GenerateColorFilter()
+  static constexpr char prog[] = R"(
         uniform half low;
         uniform half high;
         uniform half threshold;
@@ -85,23 +89,26 @@ std::shared_ptr<Drawing::RuntimeShaderBuilder> GEAIBarShaderFilter::MakeBinariza
         }
     )";
 
+  if (binarizationShaderEffect_ == nullptr) {
+    binarizationShaderEffect_ = Drawing::RuntimeEffect::CreateForShader(prog);
     if (binarizationShaderEffect_ == nullptr) {
-        binarizationShaderEffect_ = Drawing::RuntimeEffect::CreateForShader(prog);
-        if (binarizationShaderEffect_ == nullptr) {
-            LOGE("MakeBinarizationShader::RuntimeShader effect error\n");
-            return nullptr;
-        }
+      LOGE("MakeBinarizationShader::RuntimeShader effect error\n");
+      return nullptr;
     }
-    std::shared_ptr<Drawing::RuntimeShaderBuilder> builder =
-        std::make_shared<Drawing::RuntimeShaderBuilder>(binarizationShaderEffect_);
-    builder->SetChild("imageShader", imageShader);
-    builder->SetUniform("low", aiBarLow_);               // aiInvertCoef[0] is low
-    builder->SetUniform("high", aiBarHigh_);             // aiInvertCoef[1] is high
-    builder->SetUniform("threshold", aiBarThreshold_);   // aiInvertCoef[2] is threshold
-    builder->SetUniform("opacity", aiBarOpacity_);       // aiInvertCoef[3] is opacity
-    builder->SetUniform("saturation", aiBarSaturation_); // aiInvertCoef[4] is saturation
+  }
+  std::shared_ptr<Drawing::RuntimeShaderBuilder> builder =
+      std::make_shared<Drawing::RuntimeShaderBuilder>(
+          binarizationShaderEffect_);
+  builder->SetChild("imageShader", imageShader);
+  builder->SetUniform("low", aiBarLow_);   // aiInvertCoef[0] is low
+  builder->SetUniform("high", aiBarHigh_); // aiInvertCoef[1] is high
+  builder->SetUniform("threshold",
+                      aiBarThreshold_);          // aiInvertCoef[2] is threshold
+  builder->SetUniform("opacity", aiBarOpacity_); // aiInvertCoef[3] is opacity
+  builder->SetUniform("saturation",
+                      aiBarSaturation_); // aiInvertCoef[4] is saturation
 
-    return builder;
+  return builder;
 }
 
 } // namespace Rosen

@@ -23,47 +23,44 @@ namespace OHOS::Ace {
 std::unique_ptr<FormLinkModel> FormLinkModel::instance_ = nullptr;
 std::mutex FormLinkModel::mutex_;
 
-FormLinkModel* FormLinkModel::GetInstance()
-{
+FormLinkModel *FormLinkModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::FormLinkModelNG());
+      instance_.reset(new NG::FormLinkModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::FormLinkModelNG());
-            } else {
-                instance_.reset(nullptr);
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::FormLinkModelNG());
+      } else {
+        instance_.reset(nullptr);
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
 
-void JSFormLink::Create(const JSCallbackInfo& info)
-{
-    if (!Container::IsInFormContainer()) {
-        APP_LOGW("[Engine Log] FormLink only support in form widget.");
-    }
-    if (info.Length() == 0 || !info[0]->IsObject()) {
-        return;
-    }
-    auto action = info[0]->ToString();
-    FormLinkModel::GetInstance()->Create(action);
+void JSFormLink::Create(const JSCallbackInfo &info) {
+  if (!Container::IsInFormContainer()) {
+    APP_LOGW("[Engine Log] FormLink only support in form widget.");
+  }
+  if (info.Length() == 0 || !info[0]->IsObject()) {
+    return;
+  }
+  auto action = info[0]->ToString();
+  FormLinkModel::GetInstance()->Create(action);
 }
 
-void JSFormLink::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSFormLink>::Declare("FormLink");
-    MethodOptions opt = MethodOptions::NONE;
-    JSClass<JSFormLink>::StaticMethod("create", &JSFormLink::Create, opt);
+void JSFormLink::JSBind(BindingTarget globalObj) {
+  JSClass<JSFormLink>::Declare("FormLink");
+  MethodOptions opt = MethodOptions::NONE;
+  JSClass<JSFormLink>::StaticMethod("create", &JSFormLink::Create, opt);
 
-    JSClass<JSFormLink>::InheritAndBind<JSViewAbstract>(globalObj);
+  JSClass<JSFormLink>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 
 } // namespace OHOS::Ace::Framework

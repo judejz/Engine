@@ -22,9 +22,9 @@ namespace OHOS {
 namespace MMI {
 class VirtualPcSwitch : public VirtualDevice {
 public:
-    VirtualPcSwitch();
-    DISALLOW_COPY_AND_MOVE(VirtualPcSwitch);
-    ~VirtualPcSwitch() = default;
+  VirtualPcSwitch();
+  DISALLOW_COPY_AND_MOVE(VirtualPcSwitch);
+  ~VirtualPcSwitch() = default;
 };
 } // namespace MMI
 } // namespace OHOS

@@ -17,30 +17,38 @@
 
 namespace OHOS::Ace::NG {
 
-void SvgUtils::CalculateSvgConentSize(Size& svgContentSize, const Size& svgContainerSize,
-    const Size& svgSize, const Rect& viewBox)
-{
-    if (LessOrEqual(viewBox.Width(), 0.0) || LessOrEqual(viewBox.Height(), 0.0)) {
-        svgContentSize.SetWidth(LessNotEqual(svgSize.Width(), 0.0) ? svgContainerSize.Width() : svgSize.Width());
-        svgContentSize.SetHeight(LessNotEqual(svgSize.Height(), 0.0) ? svgContainerSize.Height() : svgSize.Height());
-        return;
-    }
-    if (LessNotEqual(svgSize.Width(), 0.0) && LessNotEqual(svgSize.Height(), 0.0)) {
-        svgContentSize.SetWidth(svgContainerSize.Width());
-        svgContentSize.SetHeight(svgContainerSize.Height());
-        return;
-    }
-    if (LessNotEqual(svgSize.Width(), 0.0)) {
-        svgContentSize.SetWidth(viewBox.Width() / viewBox.Height() * svgSize.Height());
-        svgContentSize.SetHeight(svgSize.Height());
-        return;
-    }
-    if (LessNotEqual(svgSize.Height(), 0.0)) {
-        svgContentSize.SetWidth(svgSize.Width());
-        svgContentSize.SetHeight(viewBox.Height() / viewBox.Width() * svgSize.Width());
-        return;
-    }
-    svgContentSize.SetWidth(svgSize.Width());
+void SvgUtils::CalculateSvgConentSize(Size &svgContentSize,
+                                      const Size &svgContainerSize,
+                                      const Size &svgSize,
+                                      const Rect &viewBox) {
+  if (LessOrEqual(viewBox.Width(), 0.0) || LessOrEqual(viewBox.Height(), 0.0)) {
+    svgContentSize.SetWidth(LessNotEqual(svgSize.Width(), 0.0)
+                                ? svgContainerSize.Width()
+                                : svgSize.Width());
+    svgContentSize.SetHeight(LessNotEqual(svgSize.Height(), 0.0)
+                                 ? svgContainerSize.Height()
+                                 : svgSize.Height());
+    return;
+  }
+  if (LessNotEqual(svgSize.Width(), 0.0) &&
+      LessNotEqual(svgSize.Height(), 0.0)) {
+    svgContentSize.SetWidth(svgContainerSize.Width());
+    svgContentSize.SetHeight(svgContainerSize.Height());
+    return;
+  }
+  if (LessNotEqual(svgSize.Width(), 0.0)) {
+    svgContentSize.SetWidth(viewBox.Width() / viewBox.Height() *
+                            svgSize.Height());
     svgContentSize.SetHeight(svgSize.Height());
+    return;
+  }
+  if (LessNotEqual(svgSize.Height(), 0.0)) {
+    svgContentSize.SetWidth(svgSize.Width());
+    svgContentSize.SetHeight(viewBox.Height() / viewBox.Width() *
+                             svgSize.Width());
+    return;
+  }
+  svgContentSize.SetWidth(svgSize.Width());
+  svgContentSize.SetHeight(svgSize.Height());
 }
-}
+} // namespace OHOS::Ace::NG

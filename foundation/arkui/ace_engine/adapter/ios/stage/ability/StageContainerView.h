@@ -19,7 +19,7 @@
 #import <UIKit/UIKit.h>
 
 #import "WindowView.h"
-//typedef WindowFocusChanged ;
+// typedef WindowFocusChanged ;
 
 @protocol WindowViewDelegate <NSObject>
 @optional
@@ -31,11 +31,11 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface StageContainerView : UIView
-@property(nonatomic, strong)WindowView* activeWindow;
-@property(nonatomic, strong)WindowView* mainWindow;
-@property (nonatomic, weak) id<WindowViewDelegate> notifyDelegate;
-- (void)showWindow:(WindowView*)window;
-- (BOOL)requestFocus:(WindowView*)window;
+@property(nonatomic, strong) WindowView *activeWindow;
+@property(nonatomic, strong) WindowView *mainWindow;
+@property(nonatomic, weak) id<WindowViewDelegate> notifyDelegate;
+- (void)showWindow:(WindowView *)window;
+- (BOOL)requestFocus:(WindowView *)window;
 - (void)hiddenWindow:(WindowView *)window;
 // only invoked by StageViewController
 - (void)notifyActiveChanged:(BOOL)actived;

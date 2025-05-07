@@ -22,90 +22,74 @@
 namespace OHOS {
 namespace Rosen {
 namespace SPText {
-void FontFeatures::SetFeature(std::string tag, int value)
-{
-    features_.emplace_back(std::make_pair(tag, value));
+void FontFeatures::SetFeature(std::string tag, int value) {
+  features_.emplace_back(std::make_pair(tag, value));
 }
 
-std::string FontFeatures::GetFeatureSettings() const
-{
-    if (features_.empty()) {
-        return "";
+std::string FontFeatures::GetFeatureSettings() const {
+  if (features_.empty()) {
+    return "";
+  }
+
+  std::ostringstream stream;
+
+  for (const auto &kv : features_) {
+    if (stream.tellp()) {
+      stream << ',';
     }
+    stream << kv.first << '=' << kv.second;
+  }
 
-    std::ostringstream stream;
-
-    for (const auto& kv : features_) {
-        if (stream.tellp()) {
-            stream << ',';
-        }
-        stream << kv.first << '=' << kv.second;
-    }
-
-    return stream.str();
+  return stream.str();
 }
 
-const std::vector<std::pair<std::string, int>>& FontFeatures::GetFontFeatures() const
-{
-    return features_;
+const std::vector<std::pair<std::string, int>> &
+FontFeatures::GetFontFeatures() const {
+  return features_;
 }
 
-void FontVariations::SetAxisValue(std::string tag, float value)
-{
-    axis_[tag] = value;
+void FontVariations::SetAxisValue(std::string tag, float value) {
+  axis_[tag] = value;
 }
 
-const std::map<std::string, float>& FontVariations::GetAxisValues() const
-{
-    return axis_;
+const std::map<std::string, float> &FontVariations::GetAxisValues() const {
+  return axis_;
 }
 
 TextShadow::TextShadow() {}
 
 TextShadow::TextShadow(SkColor color, SkPoint offset, double blurSigma)
-    : color(color), offset(offset), blurSigma(blurSigma)
-{}
+    : color(color), offset(offset), blurSigma(blurSigma) {}
 
-bool TextShadow::operator==(const TextShadow& other) const
-{
-    return color == other.color &&
-        offset == other.offset &&
-        blurSigma == other.blurSigma;
+bool TextShadow::operator==(const TextShadow &other) const {
+  return color == other.color && offset == other.offset &&
+         blurSigma == other.blurSigma;
 }
 
-bool TextShadow::operator!=(const TextShadow& other) const
-{
-    return !(*this == other);
+bool TextShadow::operator!=(const TextShadow &other) const {
+  return !(*this == other);
 }
 
-bool TextShadow::HasShadow() const
-{
-    constexpr double blurThreshold = 0.5;
-    return !offset.isZero() || blurSigma > blurThreshold;
+bool TextShadow::HasShadow() const {
+  constexpr double blurThreshold = 0.5;
+  return !offset.isZero() || blurSigma > blurThreshold;
 }
 
 TextStyle::TextStyle() : fontFamilies(GetDefaultFontFamilies()) {}
 
-bool TextStyle::operator==(TextStyle const& other) const
-{
-    return color == other.color &&
-        decoration == other.decoration &&
-        decorationColor == other.decorationColor &&
-        decorationStyle == other.decorationStyle &&
-        decorationThicknessMultiplier == other.decorationThicknessMultiplier &&
-        fontWeight == other.fontWeight &&
-        fontStyle == other.fontStyle &&
-        letterSpacing == other.letterSpacing &&
-        wordSpacing == other.wordSpacing &&
-        height == other.height &&
-        heightOverride == other.heightOverride &&
-        halfLeading == other.halfLeading &&
-        locale == other.locale &&
-        styleId == other.styleId &&
-        backgroundRect == other.backgroundRect &&
-        foreground == other.foreground &&
-        fontFamilies == other.fontFamilies &&
-        textShadows == other.textShadows;
+bool TextStyle::operator==(TextStyle const &other) const {
+  return color == other.color && decoration == other.decoration &&
+         decorationColor == other.decorationColor &&
+         decorationStyle == other.decorationStyle &&
+         decorationThicknessMultiplier == other.decorationThicknessMultiplier &&
+         fontWeight == other.fontWeight && fontStyle == other.fontStyle &&
+         letterSpacing == other.letterSpacing &&
+         wordSpacing == other.wordSpacing && height == other.height &&
+         heightOverride == other.heightOverride &&
+         halfLeading == other.halfLeading && locale == other.locale &&
+         styleId == other.styleId && backgroundRect == other.backgroundRect &&
+         foreground == other.foreground && fontFamilies == other.fontFamilies &&
+         textShadows == other.textShadows;
 }
 } // namespace SPText
 } // namespace Rosen

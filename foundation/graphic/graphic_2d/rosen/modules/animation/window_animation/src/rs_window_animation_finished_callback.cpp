@@ -19,19 +19,17 @@
 
 namespace OHOS {
 namespace Rosen {
-RSWindowAnimationFinishedCallback::RSWindowAnimationFinishedCallback(const std::function<void(void)>& callback)
-    : callback_(callback)
-{
-}
+RSWindowAnimationFinishedCallback::RSWindowAnimationFinishedCallback(
+    const std::function<void(void)> &callback)
+    : callback_(callback) {}
 
-void RSWindowAnimationFinishedCallback::OnAnimationFinished()
-{
-    WALOGD("On animation finished!");
-    if (callback_ == nullptr) {
-        WALOGE("Callback is null!");
-        return;
-    }
-    callback_();
+void RSWindowAnimationFinishedCallback::OnAnimationFinished() {
+  WALOGD("On animation finished!");
+  if (callback_ == nullptr) {
+    WALOGE("Callback is null!");
+    return;
+  }
+  callback_();
 }
 } // namespace Rosen
 } // namespace OHOS

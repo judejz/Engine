@@ -29,23 +29,24 @@ namespace AbilityRuntime {
 namespace Platform {
 class ApplicationContextAdapter {
 public:
-    ApplicationContextAdapter();
-    ~ApplicationContextAdapter();
+  ApplicationContextAdapter();
+  ~ApplicationContextAdapter();
 
-    static std::shared_ptr<ApplicationContextAdapter> GetInstance();
-    void SetStageApplicationDelegate(jobject stageApplicationDelegate);
-    std::vector<RunningProcessInfo> GetRunningProcessInformation();
-    std::string GetTopAbility();
-    int32_t StartAbility(const AAFwk::Want& want);
-    void Print(std::string msg);
-    int32_t FinishUserTest();
+  static std::shared_ptr<ApplicationContextAdapter> GetInstance();
+  void SetStageApplicationDelegate(jobject stageApplicationDelegate);
+  std::vector<RunningProcessInfo> GetRunningProcessInformation();
+  std::string GetTopAbility();
+  int32_t StartAbility(const AAFwk::Want &want);
+  void Print(std::string msg);
+  int32_t FinishUserTest();
 
 private:
-    std::string ConvertJstringToString(std::shared_ptr<JNIEnv> env, jclass cls, jstring jstr);
-    static std::shared_ptr<ApplicationContextAdapter> instance_;
-    static std::mutex mutex_;
-    Ace::Platform::JniEnvironment::JavaGlobalRef object_;
-    jmethodID getRunningProcessInfoMethod_ = nullptr;
+  std::string ConvertJstringToString(std::shared_ptr<JNIEnv> env, jclass cls,
+                                     jstring jstr);
+  static std::shared_ptr<ApplicationContextAdapter> instance_;
+  static std::mutex mutex_;
+  Ace::Platform::JniEnvironment::JavaGlobalRef object_;
+  jmethodID getRunningProcessInfoMethod_ = nullptr;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

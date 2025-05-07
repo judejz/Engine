@@ -20,84 +20,84 @@
 #include "core/common/container.h"
 
 namespace OHOS::Ace::Framework {
-void PluginBridge::ProcessSystemParam(std::unique_ptr<JsonValue>& infoList)
-{
-    std::string tmp = SystemProperties::GetBrand();
-    if (tmp != SystemProperties::INVALID_PARAM) {
-        infoList->Put("brand", tmp.c_str());
-    }
-    tmp = SystemProperties::GetManufacturer();
-    if (tmp != SystemProperties::INVALID_PARAM) {
-        infoList->Put("manufacturer", tmp.c_str());
-    }
-    tmp = SystemProperties::GetModel();
-    if (tmp != SystemProperties::INVALID_PARAM) {
-        infoList->Put("model", tmp.c_str());
-    }
-    tmp = SystemProperties::GetProduct();
-    if (tmp != SystemProperties::INVALID_PARAM) {
-        infoList->Put("product", tmp.c_str());
-    }
-    tmp = SystemProperties::GetApiVersion();
-    if (tmp != SystemProperties::INVALID_PARAM) {
-        char* tmpEnd = nullptr;
-        infoList->Put(
-            "apiVersion", static_cast<int32_t>(std::strtol(SystemProperties::GetApiVersion().c_str(), &tmpEnd, 10)));
-    }
-    tmp = SystemProperties::GetReleaseType();
-    if (tmp != SystemProperties::INVALID_PARAM) {
-        infoList->Put("releaseType", tmp.c_str());
-    }
-    tmp = SystemProperties::GetParamDeviceType();
-    if (tmp != SystemProperties::INVALID_PARAM) {
-        infoList->Put("deviceType", tmp.c_str());
-    }
+void PluginBridge::ProcessSystemParam(std::unique_ptr<JsonValue> &infoList) {
+  std::string tmp = SystemProperties::GetBrand();
+  if (tmp != SystemProperties::INVALID_PARAM) {
+    infoList->Put("brand", tmp.c_str());
+  }
+  tmp = SystemProperties::GetManufacturer();
+  if (tmp != SystemProperties::INVALID_PARAM) {
+    infoList->Put("manufacturer", tmp.c_str());
+  }
+  tmp = SystemProperties::GetModel();
+  if (tmp != SystemProperties::INVALID_PARAM) {
+    infoList->Put("model", tmp.c_str());
+  }
+  tmp = SystemProperties::GetProduct();
+  if (tmp != SystemProperties::INVALID_PARAM) {
+    infoList->Put("product", tmp.c_str());
+  }
+  tmp = SystemProperties::GetApiVersion();
+  if (tmp != SystemProperties::INVALID_PARAM) {
+    char *tmpEnd = nullptr;
+    infoList->Put("apiVersion",
+                  static_cast<int32_t>(std::strtol(
+                      SystemProperties::GetApiVersion().c_str(), &tmpEnd, 10)));
+  }
+  tmp = SystemProperties::GetReleaseType();
+  if (tmp != SystemProperties::INVALID_PARAM) {
+    infoList->Put("releaseType", tmp.c_str());
+  }
+  tmp = SystemProperties::GetParamDeviceType();
+  if (tmp != SystemProperties::INVALID_PARAM) {
+    infoList->Put("deviceType", tmp.c_str());
+  }
 
-    tmp = SystemProperties::GetLanguage();
-    if (tmp != SystemProperties::INVALID_PARAM) {
-        infoList->Put("language", tmp.c_str());
-    }
+  tmp = SystemProperties::GetLanguage();
+  if (tmp != SystemProperties::INVALID_PARAM) {
+    infoList->Put("language", tmp.c_str());
+  }
 
-    tmp = SystemProperties::GetRegion();
-    if (tmp != SystemProperties::INVALID_PARAM) {
-        infoList->Put("region", tmp.c_str());
-    }
+  tmp = SystemProperties::GetRegion();
+  if (tmp != SystemProperties::INVALID_PARAM) {
+    infoList->Put("region", tmp.c_str());
+  }
 }
 
-std::pair<std::string, bool> PluginBridge::GetDeviceInfo()
-{
-    static constexpr uint8_t paramNumber = 13;
-    auto infoList = JsonUtil::Create(true);
-    ProcessSystemParam(infoList);
+std::pair<std::string, bool> PluginBridge::GetDeviceInfo() {
+  static constexpr uint8_t paramNumber = 13;
+  auto infoList = JsonUtil::Create(true);
+  ProcessSystemParam(infoList);
 
-    auto container = Container::Current();
-    int32_t width = container ? container->GetViewWidth() : 0;
-    if (width != 0) {
-        infoList->Put("windowWidth", width);
-    }
-    int32_t height = container ? container->GetViewHeight() : 0;
-    if (height != 0) {
-        infoList->Put("windowHeight", height);
-    }
-    infoList->Put("screenDensity", PipelineBase::GetCurrentDensity());
+  auto container = Container::Current();
+  int32_t width = container ? container->GetViewWidth() : 0;
+  if (width != 0) {
+    infoList->Put("windowWidth", width);
+  }
+  int32_t height = container ? container->GetViewHeight() : 0;
+  if (height != 0) {
+    infoList->Put("windowHeight", height);
+  }
+  infoList->Put("screenDensity", PipelineBase::GetCurrentDensity());
 
-    bool isRound = SystemProperties::GetIsScreenRound();
-    if (isRound) {
-        infoList->Put("screenShape", "circle");
-    } else {
-        infoList->Put("screenShape", "rect");
-    }
+  bool isRound = SystemProperties::GetIsScreenRound();
+  if (isRound) {
+    infoList->Put("screenShape", "circle");
+  } else {
+    infoList->Put("screenShape", "rect");
+  }
 
-    bool isParamValid = false;
-    uint8_t count = 0;
-    auto child = infoList->GetChild();
-    while (child->IsValid()) {
-        child = child->GetNext();
-        ++count;
-    }
-    if (count == paramNumber) {
-        isParamValid = true;
-    }
-    return std::make_pair<std::string, bool>(infoList->ToString(), std::move(isParamValid));
+  bool isParamValid = false;
+  uint8_t count = 0;
+  auto child = infoList->GetChild();
+  while (child->IsValid()) {
+    child = child->GetNext();
+    ++count;
+  }
+  if (count == paramNumber) {
+    isParamValid = true;
+  }
+  return std::make_pair<std::string, bool>(infoList->ToString(),
+                                           std::move(isParamValid));
 }
 } // namespace OHOS::Ace::Framework

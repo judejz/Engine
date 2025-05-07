@@ -22,25 +22,28 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT SelectLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(SelectLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(SelectLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    SelectLayoutAlgorithm() = default;
+  SelectLayoutAlgorithm() = default;
 
-    ~SelectLayoutAlgorithm() override = default;
+  ~SelectLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
 private:
-    SizeF MeasureAndGetSize(const RefPtr<LayoutWrapper>& childLayoutWrapper, const LayoutConstraintF& constraint);
-    void MeasureAndGetTextSize(double fontSize, SizeF& textSize, bool& isTextMin);
-    float MeasureAndGetDefaultHeight(RefPtr<LayoutProperty> layoutProps, RefPtr<SelectTheme> theme);
-    void NeedAgingUpdateParams(LayoutWrapper* layoutWrapper);
-    void UpdateOptionsMaxLines(const std::vector<RefPtr<FrameNode>>& options, int32_t maxLines);
-    void UpdateMargin(LayoutWrapper* layoutWrapper, RefPtr<SelectTheme> theme);
-    float fontScale_ = 0.0f;
+  SizeF MeasureAndGetSize(const RefPtr<LayoutWrapper> &childLayoutWrapper,
+                          const LayoutConstraintF &constraint);
+  void MeasureAndGetTextSize(double fontSize, SizeF &textSize, bool &isTextMin);
+  float MeasureAndGetDefaultHeight(RefPtr<LayoutProperty> layoutProps,
+                                   RefPtr<SelectTheme> theme);
+  void NeedAgingUpdateParams(LayoutWrapper *layoutWrapper);
+  void UpdateOptionsMaxLines(const std::vector<RefPtr<FrameNode>> &options,
+                             int32_t maxLines);
+  void UpdateMargin(LayoutWrapper *layoutWrapper, RefPtr<SelectTheme> theme);
+  float fontScale_ = 0.0f;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SelectLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(SelectLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

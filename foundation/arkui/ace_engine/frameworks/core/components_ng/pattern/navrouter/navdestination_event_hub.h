@@ -27,173 +27,147 @@ namespace OHOS::Ace::NG {
 using OnStateChangeEvent = std::function<void(bool)>;
 using namespace Framework;
 class NavDestinationEventHub : public EventHub {
-    DECLARE_ACE_TYPE(NavDestinationEventHub, EventHub)
+  DECLARE_ACE_TYPE(NavDestinationEventHub, EventHub)
 public:
-    void SetOnStateChange(const OnStateChangeEvent& changeEvent)
-    {
-        onStateChangeEvent_ = changeEvent;
+  void SetOnStateChange(const OnStateChangeEvent &changeEvent) {
+    onStateChangeEvent_ = changeEvent;
+  }
+
+  const OnStateChangeEvent &GetOnStateChange() { return onStateChangeEvent_; }
+
+  void FireChangeEvent(bool isActivated) {
+    if (isActivated_ != isActivated) {
+      if (onStateChangeEvent_) {
+        TAG_LOGI(AceLogTag::ACE_NAVIGATION,
+                 "navDestination state set to %{public}s.",
+                 isActivated ? "Activated" : "Deactivated");
+        onStateChangeEvent_(isActivated);
+      }
     }
+    isActivated_ = isActivated;
+  }
 
-    const OnStateChangeEvent& GetOnStateChange()
-    {
-        return onStateChangeEvent_;
+  void SetOnShown(const std::function<void()> &onShown) {
+    onShownEvent_ = onShown;
+  }
+
+  void FireOnShownEvent(const std::string &name, const std::string &param);
+
+  void SetOnHidden(const std::function<void()> &onHidden) {
+    onHiddenEvent_ = onHidden;
+  }
+
+  void FireOnHiddenEvent(const std::string &name);
+
+  void SetOnBackPressed(const std::function<bool()> &onBackPressed) {
+    onBackPressedEvent_ = onBackPressed;
+  }
+
+  std::function<bool()> GetOnBackPressedEvent() const {
+    return onBackPressedEvent_;
+  }
+
+  bool FireOnBackPressedEvent();
+
+  void FireOnAppear() override;
+
+  void FireDisappearCallback() {
+    TAG_LOGI(AceLogTag::ACE_NAVIGATION,
+             "%{public}s lifecycle change to onDisappear state.",
+             name_.c_str());
+    EventHub::FireOnDisappear();
+  }
+
+  void FireOnDisappear() override;
+
+  void SetOnReady(
+      const std::function<void(RefPtr<NavDestinationContext>)> &onReady) {
+    onReadyEvent_ = onReady;
+  }
+
+  std::function<void(RefPtr<NavDestinationContext>)> GetOnReady() const {
+    return onReadyEvent_;
+  }
+
+  void FireOnReady(RefPtr<NavDestinationContext> context) {
+    if (onReadyEvent_) {
+      TAG_LOGI(AceLogTag::ACE_NAVIGATION, "navDestination context is ready.");
+      onReadyEvent_(context);
     }
+  }
 
-    void FireChangeEvent(bool isActivated)
-    {
-        if (isActivated_ != isActivated) {
-            if (onStateChangeEvent_) {
-                TAG_LOGI(AceLogTag::ACE_NAVIGATION, "navDestination state set to %{public}s.",
-                    isActivated ? "Activated" : "Deactivated");
-                onStateChangeEvent_(isActivated);
-            }
-        }
-        isActivated_ = isActivated;
+  void AddOnHiddenChange(int32_t id, OnStateChangeEvent &&onHiddenChange) {
+    onHiddenChange_[id] = std::move(onHiddenChange);
+  }
+
+  void FireOnHiddenChange(bool flag) {
+    for (auto &onHiddenChangeInfo : onHiddenChange_) {
+      if (onHiddenChangeInfo.second) {
+        auto onHiddenChange = onHiddenChangeInfo.second;
+        onHiddenChange(flag);
+      }
     }
+  }
 
-    void SetOnShown(const std::function<void()>& onShown)
-    {
-        onShownEvent_ = onShown;
+  void RemoveOnHiddenChange(int32_t id) {
+    auto iter = onHiddenChange_.find(id);
+    if (iter != onHiddenChange_.end()) {
+      onHiddenChange_.erase(iter);
     }
+  }
 
-    void FireOnShownEvent(const std::string& name, const std::string& param);
+  void SetName(const std::string &name) { name_ = name; }
 
-    void SetOnHidden(const std::function<void()>& onHidden)
-    {
-        onHiddenEvent_ = onHidden;
-    }
+  void SetOnWillAppear(std::function<void()> &willAppear) {
+    onWillAppear_ = std::move(willAppear);
+  }
 
-    void FireOnHiddenEvent(const std::string& name);
+  void FireOnWillAppear();
 
-    void SetOnBackPressed(const std::function<bool()>& onBackPressed)
-    {
-        onBackPressedEvent_ = onBackPressed;
-    }
+  void SetOnWillShow(std::function<void()> &willShow) {
+    onWillShow_ = std::move(willShow);
+  }
 
-    std::function<bool()> GetOnBackPressedEvent() const
-    {
-        return onBackPressedEvent_;
-    }
+  void FireOnWillShow();
 
-    bool FireOnBackPressedEvent();
+  void SetOnWillHide(std::function<void()> &willHide) {
+    onWillHide_ = std::move(willHide);
+  }
 
-    void FireOnAppear() override;
+  void FireOnWillHide();
 
-    void FireDisappearCallback()
-    {
-        TAG_LOGI(AceLogTag::ACE_NAVIGATION, "%{public}s lifecycle change to onDisappear state.", name_.c_str());
-        EventHub::FireOnDisappear();
-    }
+  void SetOnWillDisAppear(std::function<void()> &willDisAppear) {
+    onWillDisAppear_ = std::move(willDisAppear);
+  }
 
-    void FireOnDisappear() override;
+  void FireOnWillDisAppear();
 
-    void SetOnReady(const std::function<void(RefPtr<NavDestinationContext>)>& onReady)
-    {
-        onReadyEvent_ = onReady;
-    }
+  NavDestinationState GetState() { return state_; }
 
-    std::function<void(RefPtr<NavDestinationContext>)> GetOnReady() const
-    {
-        return onReadyEvent_;
-    }
-
-    void FireOnReady(RefPtr<NavDestinationContext> context)
-    {
-        if (onReadyEvent_) {
-            TAG_LOGI(AceLogTag::ACE_NAVIGATION, "navDestination context is ready.");
-            onReadyEvent_(context);
-        }
-    }
-
-    void AddOnHiddenChange(int32_t id, OnStateChangeEvent&& onHiddenChange)
-    {
-        onHiddenChange_[id] = std::move(onHiddenChange);
-    }
-
-    void FireOnHiddenChange(bool flag)
-    {
-        for (auto& onHiddenChangeInfo : onHiddenChange_) {
-            if (onHiddenChangeInfo.second) {
-                auto onHiddenChange = onHiddenChangeInfo.second;
-                onHiddenChange(flag);
-            }
-        }
-    }
-
-    void RemoveOnHiddenChange(int32_t id)
-    {
-        auto iter = onHiddenChange_.find(id);
-        if (iter != onHiddenChange_.end()) {
-            onHiddenChange_.erase(iter);
-        }
-    }
-
-    void SetName(const std::string& name)
-    {
-        name_ = name;
-    }
-
-    void SetOnWillAppear(std::function<void()>& willAppear)
-    {
-        onWillAppear_ = std::move(willAppear);
-    }
-
-    void FireOnWillAppear();
-
-    void SetOnWillShow(std::function<void()>& willShow)
-    {
-        onWillShow_ = std::move(willShow);
-    }
-
-    void FireOnWillShow();
-    
-    void SetOnWillHide(std::function<void()>& willHide)
-    {
-        onWillHide_ = std::move(willHide);
-    }
-
-    void FireOnWillHide();
-
-    void SetOnWillDisAppear(std::function<void()>& willDisAppear)
-    {
-        onWillDisAppear_ = std::move(willDisAppear);
-    }
-
-    void FireOnWillDisAppear();
-
-    NavDestinationState GetState()
-    {
-        return state_;
-    }
-    
-    void SetState(NavDestinationState state)
-    {
-        state_ = state;
-    }
+  void SetState(NavDestinationState state) { state_ = state; }
 
 private:
-    WeakPtr<AceType> GetNavDestinationPattern() const
-    {
-        auto node = GetFrameNode();
-        CHECK_NULL_RETURN(node, nullptr);
-        return node->GetPattern();
-    }
+  WeakPtr<AceType> GetNavDestinationPattern() const {
+    auto node = GetFrameNode();
+    CHECK_NULL_RETURN(node, nullptr);
+    return node->GetPattern();
+  }
 
-    void FireAutoSave();
+  void FireAutoSave();
 
-    OnStateChangeEvent onStateChangeEvent_;
-    std::function<void()> onShownEvent_;
-    std::function<void()> onHiddenEvent_;
-    std::function<void()> onWillAppear_;
-    std::function<void()> onWillShow_;
-    std::function<void()> onWillHide_;
-    std::function<void()> onWillDisAppear_;
-    std::function<bool()> onBackPressedEvent_;
-    std::function<void(RefPtr<NavDestinationContext>)> onReadyEvent_;
-    std::unordered_map<int32_t, OnStateChangeEvent> onHiddenChange_;
-    std::string name_;
-    bool isActivated_ = false;
-    NavDestinationState state_;
+  OnStateChangeEvent onStateChangeEvent_;
+  std::function<void()> onShownEvent_;
+  std::function<void()> onHiddenEvent_;
+  std::function<void()> onWillAppear_;
+  std::function<void()> onWillShow_;
+  std::function<void()> onWillHide_;
+  std::function<void()> onWillDisAppear_;
+  std::function<bool()> onBackPressedEvent_;
+  std::function<void(RefPtr<NavDestinationContext>)> onReadyEvent_;
+  std::unordered_map<int32_t, OnStateChangeEvent> onHiddenChange_;
+  std::string name_;
+  bool isActivated_ = false;
+  NavDestinationState state_;
 };
 } // namespace OHOS::Ace::NG
 

@@ -20,11 +20,11 @@
 
 namespace OHOS::Ace::NG {
 class RosenRenderContext : public RenderContext {
-    DECLARE_ACE_TYPE(RosenRenderContext, RenderContext);
+  DECLARE_ACE_TYPE(RosenRenderContext, RenderContext);
 
 public:
-    const std::shared_ptr<Rosen::RSNode>& GetRSNode();
-    void SetRSNode(const std::shared_ptr<Rosen::RSNode>& rsNode);
+  const std::shared_ptr<Rosen::RSNode> &GetRSNode();
+  void SetRSNode(const std::shared_ptr<Rosen::RSNode> &rsNode);
 };
 } // namespace OHOS::Ace::NG
 

@@ -16,21 +16,22 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_TRANSACTION_RS_IHGM_CONFIG_CHANGE_CALLBACK_H
 #define ROSEN_RENDER_SERVICE_BASE_TRANSACTION_RS_IHGM_CONFIG_CHANGE_CALLBACK_H
 
-#include <iremote_broker.h>
 #include "transaction/rs_hgm_config_data.h"
+#include <iremote_broker.h>
 
 namespace OHOS {
 namespace Rosen {
 class RSIHgmConfigChangeCallback : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.HgmConfigChangeCallback");
-    RSIHgmConfigChangeCallback() = default;
-    virtual ~RSIHgmConfigChangeCallback() noexcept = default;
-    virtual void OnHgmConfigChanged(std::shared_ptr<RSHgmConfigData> configData) = 0;
-    virtual void OnHgmRefreshRateModeChanged(int32_t refreshRateModeName) = 0;
-    virtual void OnHgmRefreshRateUpdate(int32_t refreshRateUpdate) = 0;
+  DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.HgmConfigChangeCallback");
+  RSIHgmConfigChangeCallback() = default;
+  virtual ~RSIHgmConfigChangeCallback() noexcept = default;
+  virtual void
+  OnHgmConfigChanged(std::shared_ptr<RSHgmConfigData> configData) = 0;
+  virtual void OnHgmRefreshRateModeChanged(int32_t refreshRateModeName) = 0;
+  virtual void OnHgmRefreshRateUpdate(int32_t refreshRateUpdate) = 0;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

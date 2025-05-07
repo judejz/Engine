@@ -16,19 +16,21 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_UTILS_CLASS_UTILS_H
 #define FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_UTILS_CLASS_UTILS_H
 
-#define DEFINE_HAS_METHOD(method)                                                             \
-    template<typename ToCheck>                                                                \
-    class internal_has_##method {                                                             \
-        template<typename ClassTest>                                                          \
-        static std::true_type checkHas(decltype(&ClassTest::method));                         \
-        template<typename ClassTest>                                                          \
-        static std::false_type checkHas(...);                                                 \
-                                                                                              \
-    public:                                                                                   \
-        enum { value = std::is_same<decltype(checkHas<ToCheck>(0)), std::true_type>::value }; \
-    };                                                                                        \
-                                                                                              \
-    template<typename ToCheck>                                                                \
-    static inline constexpr const bool has_##method = internal_has_##method<ToCheck>::value
+#define DEFINE_HAS_METHOD(method)                                              \
+  template <typename ToCheck> class internal_has_##method {                    \
+    template <typename ClassTest>                                              \
+    static std::true_type checkHas(decltype(&ClassTest::method));              \
+    template <typename ClassTest> static std::false_type checkHas(...);        \
+                                                                               \
+  public:                                                                      \
+    enum {                                                                     \
+      value =                                                                  \
+          std::is_same<decltype(checkHas<ToCheck>(0)), std::true_type>::value  \
+    };                                                                         \
+  };                                                                           \
+                                                                               \
+  template <typename ToCheck>                                                  \
+  static inline constexpr const bool has_##method =                            \
+      internal_has_##method<ToCheck>::value
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_UTILS_CLASS_UTILS_H

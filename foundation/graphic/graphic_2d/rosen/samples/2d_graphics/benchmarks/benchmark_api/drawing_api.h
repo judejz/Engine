@@ -20,14 +20,14 @@ namespace OHOS {
 namespace Rosen {
 class DrawingApi : public BenchMark {
 public:
-    DrawingApi() {}
-    ~DrawingApi() {}
+  DrawingApi() {}
+  ~DrawingApi() {}
 
-    virtual void Start() override {}
-    virtual void Stop() override {}
-    virtual void Test(Drawing::Canvas* canvas, int width, int height) override {}
-    virtual void Output() override {}
+  virtual void Start() override {}
+  virtual void Stop() override {}
+  virtual void Test(Drawing::Canvas *canvas, int width, int height) override {}
+  virtual void Output() override {}
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

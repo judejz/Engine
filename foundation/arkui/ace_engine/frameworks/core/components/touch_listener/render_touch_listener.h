@@ -26,72 +26,70 @@
 
 namespace OHOS::Ace {
 
-class ACE_EXPORT RenderTouchListener final : public RenderProxy, public TouchEventTarget {
-    DECLARE_ACE_TYPE(RenderTouchListener, RenderProxy, TouchEventTarget);
+class ACE_EXPORT RenderTouchListener final : public RenderProxy,
+                                             public TouchEventTarget {
+  DECLARE_ACE_TYPE(RenderTouchListener, RenderProxy, TouchEventTarget);
 
 public:
-    RenderTouchListener();
-    ~RenderTouchListener() override = default;
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
+  RenderTouchListener();
+  ~RenderTouchListener() override = default;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
 
-    void SetOnTouchDown(const OnTouchEventCallback& onTouchDown) const
-    {
-        if (onTouchDown) {
-            rawRecognizer_->SetOnTouchDown(onTouchDown);
-        }
+  void SetOnTouchDown(const OnTouchEventCallback &onTouchDown) const {
+    if (onTouchDown) {
+      rawRecognizer_->SetOnTouchDown(onTouchDown);
     }
-    void SetOnTouchMove(const OnTouchEventCallback& onTouchMove) const
-    {
-        if (onTouchMove) {
-            rawRecognizer_->SetOnTouchMove(onTouchMove);
-        }
+  }
+  void SetOnTouchMove(const OnTouchEventCallback &onTouchMove) const {
+    if (onTouchMove) {
+      rawRecognizer_->SetOnTouchMove(onTouchMove);
     }
-    void SetOnTouchUp(const OnTouchEventCallback& onTouchUp) const
-    {
-        if (onTouchUp) {
-            rawRecognizer_->SetOnTouchUp(onTouchUp);
-        }
+  }
+  void SetOnTouchUp(const OnTouchEventCallback &onTouchUp) const {
+    if (onTouchUp) {
+      rawRecognizer_->SetOnTouchUp(onTouchUp);
     }
-    void SetOnTouchCancel(const OnTouchEventCallback& onTouchCancel) const
-    {
-        if (onTouchCancel) {
-            rawRecognizer_->SetOnTouchCancel(onTouchCancel);
-        }
+  }
+  void SetOnTouchCancel(const OnTouchEventCallback &onTouchCancel) const {
+    if (onTouchCancel) {
+      rawRecognizer_->SetOnTouchCancel(onTouchCancel);
     }
-    void SetOnSwipe(const SwipeCallback& onSwipeCallback)
-    {
-        if (onSwipeCallback) {
-            if (!swipeRecognizer_) {
-                swipeRecognizer_ = AceType::MakeRefPtr<SwipeRecognizer>();
-            }
-        }
+  }
+  void SetOnSwipe(const SwipeCallback &onSwipeCallback) {
+    if (onSwipeCallback) {
+      if (!swipeRecognizer_) {
+        swipeRecognizer_ = AceType::MakeRefPtr<SwipeRecognizer>();
+      }
     }
+  }
 
-    bool GetVisible() const override;
+  bool GetVisible() const override;
 
-    bool DispatchEvent(const TouchEvent& point) override;
-    bool HandleEvent(const TouchEvent& point) override;
-    bool TriggerTouchCallBack(const TouchEvent& changedPoint);
+  bool DispatchEvent(const TouchEvent &point) override;
+  bool HandleEvent(const TouchEvent &point) override;
+  bool TriggerTouchCallBack(const TouchEvent &changedPoint);
 
-    void SetOnTouchFocusEventCallback(const std::function<void(void)>& onTouchFocusEventCallback)
-    {
-        onTouchFocusEventCallback_ = onTouchFocusEventCallback;
-    }
+  void SetOnTouchFocusEventCallback(
+      const std::function<void(void)> &onTouchFocusEventCallback) {
+    onTouchFocusEventCallback_ = onTouchFocusEventCallback;
+  }
 
 protected:
-    void OnTouchTestHit(
-        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
+  void OnTouchTestHit(const Offset &coordinateOffset,
+                      const TouchRestrict &touchRestrict,
+                      TouchTestResult &result) override;
 
 private:
-    RefPtr<RawRecognizer> rawRecognizer_;
-    RefPtr<SwipeRecognizer> swipeRecognizer_;
+  RefPtr<RawRecognizer> rawRecognizer_;
+  RefPtr<SwipeRecognizer> swipeRecognizer_;
 
-    bool isVisible_ = true;
-    Offset coordinateOffset_;
-    std::function<void(const std::shared_ptr<TouchEventInfo>&)> onTouchEventCallback_;
-    std::function<void(void)> onTouchFocusEventCallback_;
-    std::map<int, TouchEvent> touchPointMap_;
+  bool isVisible_ = true;
+  Offset coordinateOffset_;
+  std::function<void(const std::shared_ptr<TouchEventInfo> &)>
+      onTouchEventCallback_;
+  std::function<void(void)> onTouchFocusEventCallback_;
+  std::map<int, TouchEvent> touchPointMap_;
 };
 
 } // namespace OHOS::Ace

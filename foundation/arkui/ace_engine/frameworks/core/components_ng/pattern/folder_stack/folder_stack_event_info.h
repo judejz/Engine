@@ -21,41 +21,31 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT FolderEventInfo : public BaseEventInfo {
-    DECLARE_RELATIONSHIP_OF_CLASSES(FolderEventInfo, BaseEventInfo);
+  DECLARE_RELATIONSHIP_OF_CLASSES(FolderEventInfo, BaseEventInfo);
 
 public:
-    FolderEventInfo(FoldStatus foldStatus) : BaseEventInfo("FolderStackInfo"), folderState_(foldStatus) {}
-    FolderEventInfo(FoldStatus foldStatus, bool intoHover, Rotation rotation, WindowMode windowMode)
-        : BaseEventInfo("FolderStackInfo"), folderState_(foldStatus), isHoverMode_(intoHover), appRotation_(rotation),
-          windowMode_(windowMode)
-    {}
+  FolderEventInfo(FoldStatus foldStatus)
+      : BaseEventInfo("FolderStackInfo"), folderState_(foldStatus) {}
+  FolderEventInfo(FoldStatus foldStatus, bool intoHover, Rotation rotation,
+                  WindowMode windowMode)
+      : BaseEventInfo("FolderStackInfo"), folderState_(foldStatus),
+        isHoverMode_(intoHover), appRotation_(rotation),
+        windowMode_(windowMode) {}
 
-    ~FolderEventInfo() = default;
+  ~FolderEventInfo() = default;
 
-    FoldStatus GetFolderState() const
-    {
-        return folderState_;
-    }
-    bool IsHoverMode() const
-    {
-        return isHoverMode_;
-    }
+  FoldStatus GetFolderState() const { return folderState_; }
+  bool IsHoverMode() const { return isHoverMode_; }
 
-    Rotation GetRotation() const
-    {
-        return appRotation_;
-    }
+  Rotation GetRotation() const { return appRotation_; }
 
-    WindowMode GetWindowMode() const
-    {
-        return windowMode_;
-    }
+  WindowMode GetWindowMode() const { return windowMode_; }
 
 private:
-    FoldStatus folderState_ = FoldStatus::UNKNOWN;
-    bool isHoverMode_ = false;
-    Rotation appRotation_ = Rotation::ROTATION_0;
-    WindowMode windowMode_ = WindowMode::WINDOW_MODE_UNDEFINED;
+  FoldStatus folderState_ = FoldStatus::UNKNOWN;
+  bool isHoverMode_ = false;
+  Rotation appRotation_ = Rotation::ROTATION_0;
+  WindowMode windowMode_ = WindowMode::WINDOW_MODE_UNDEFINED;
 };
 } // namespace OHOS::Ace::NG
 

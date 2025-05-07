@@ -23,10 +23,10 @@ namespace OHOS {
 namespace Rosen {
 class RSGreyShaderFilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSGreyShaderFilterTest::SetUpTestCase() {}
@@ -40,14 +40,15 @@ void RSGreyShaderFilterTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require: issuesI9UWCD
  */
-HWTEST_F(RSGreyShaderFilterTest, GenerateGEVisualEffectTest, TestSize.Level1)
-{
-    float greyCoefLow = 0.f;
-    float greyCoefHigh = 0.f;
-    auto greyShaderFilter = std::make_shared<RSGreyShaderFilter>(greyCoefLow, greyCoefHigh);
-    auto visualEffectContainer = std::make_shared<Drawing::GEVisualEffectContainer>();
-    greyShaderFilter->GenerateGEVisualEffect(visualEffectContainer);
-    EXPECT_FALSE(visualEffectContainer->filterVec_.empty());
+HWTEST_F(RSGreyShaderFilterTest, GenerateGEVisualEffectTest, TestSize.Level1) {
+  float greyCoefLow = 0.f;
+  float greyCoefHigh = 0.f;
+  auto greyShaderFilter =
+      std::make_shared<RSGreyShaderFilter>(greyCoefLow, greyCoefHigh);
+  auto visualEffectContainer =
+      std::make_shared<Drawing::GEVisualEffectContainer>();
+  greyShaderFilter->GenerateGEVisualEffect(visualEffectContainer);
+  EXPECT_FALSE(visualEffectContainer->filterVec_.empty());
 }
 } // namespace Rosen
 } // namespace OHOS

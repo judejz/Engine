@@ -15,15 +15,15 @@
 #ifndef AUDIO_DIALOG_ABILITY_CONNECTION_H
 #define AUDIO_DIALOG_ABILITY_CONNECTION_H
 
-#include <queue>
-#include <string>
-#include <atomic>
-#include <mutex>
-#include <element_name.h>
-#include <ability_connect_callback_interface.h>
 #include "ability_connect_callback_stub.h"
 #include "audio_errors.h"
 #include "audio_policy_log.h"
+#include <ability_connect_callback_interface.h>
+#include <atomic>
+#include <element_name.h>
+#include <mutex>
+#include <queue>
+#include <string>
 
 namespace OHOS {
 namespace AudioStandard {
@@ -32,18 +32,21 @@ constexpr int32_t MESSAGE_PARCEL_KEY_SIZE = 3;
 constexpr int32_t SYS_DIALOG_TYPE_UPPER = 2;
 class AudioDialogAbilityConnection : public OHOS::AAFwk::AbilityConnectionStub {
 public:
-    AudioDialogAbilityConnection() = default;
-    virtual ~AudioDialogAbilityConnection() = default;
+  AudioDialogAbilityConnection() = default;
+  virtual ~AudioDialogAbilityConnection() = default;
 
-    void OnAbilityConnectDone(const AppExecFwk::ElementName &element, const sptr<IRemoteObject> &remoteObject,
-        int resultCode) override;
+  void OnAbilityConnectDone(const AppExecFwk::ElementName &element,
+                            const sptr<IRemoteObject> &remoteObject,
+                            int resultCode) override;
 
-    void OnAbilityDisconnectDone(const AppExecFwk::ElementName &element, int resultCode) override;
+  void OnAbilityDisconnectDone(const AppExecFwk::ElementName &element,
+                               int resultCode) override;
 
-    static std::atomic<bool> isDialogDestroy_;
-    static std::condition_variable dialogCondition_;
+  static std::atomic<bool> isDialogDestroy_;
+  static std::condition_variable dialogCondition_;
+
 private:
-    std::mutex mutex_;
+  std::mutex mutex_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

@@ -25,23 +25,21 @@ namespace OHOS::Ace {
 using ProgressCallback = std::function<void(uint32_t)>;
 
 class ButtonProgressController : public virtual AceType {
-    DECLARE_ACE_TYPE(ButtonProgressController, AceType);
+  DECLARE_ACE_TYPE(ButtonProgressController, AceType);
 
 public:
-    void SetProgress(uint32_t progress)
-    {
-        if (progressCallback_) {
-            progressCallback_(progress);
-        }
+  void SetProgress(uint32_t progress) {
+    if (progressCallback_) {
+      progressCallback_(progress);
     }
+  }
 
-    void SetProgressCallback(const ProgressCallback& progressCallback)
-    {
-        progressCallback_ = progressCallback;
-    }
+  void SetProgressCallback(const ProgressCallback &progressCallback) {
+    progressCallback_ = progressCallback;
+  }
 
 private:
-    ProgressCallback progressCallback_;
+  ProgressCallback progressCallback_;
 };
 
 } // namespace OHOS::Ace

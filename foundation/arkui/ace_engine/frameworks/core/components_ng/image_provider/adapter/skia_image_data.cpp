@@ -26,93 +26,87 @@
 namespace OHOS::Ace::NG {
 constexpr int32_t ASTC_FRAME_COUNT = 1;
 
-SkiaImageData::SkiaImageData(const void* data, size_t length)
-{
-    // [SkData::MakeWithCopy] will not return nullptr
-    skData_ = SkData::MakeWithCopy(data, length);
+SkiaImageData::SkiaImageData(const void *data, size_t length) {
+  // [SkData::MakeWithCopy] will not return nullptr
+  skData_ = SkData::MakeWithCopy(data, length);
 }
 
-RefPtr<ImageData> ImageData::MakeFromDataWithCopy(const void* data, size_t length)
-{
-    return MakeRefPtr<SkiaImageData>(data, length);
+RefPtr<ImageData> ImageData::MakeFromDataWithCopy(const void *data,
+                                                  size_t length) {
+  return MakeRefPtr<SkiaImageData>(data, length);
 }
 
-RefPtr<ImageData> ImageData::MakeFromDataWrapper(void* dataWrapper)
-{
-    auto* skDataPtr = reinterpret_cast<sk_sp<SkData>*>(dataWrapper);
-    CHECK_NULL_RETURN(skDataPtr && *skDataPtr, nullptr);
-    return MakeRefPtr<SkiaImageData>(*skDataPtr);
+RefPtr<ImageData> ImageData::MakeFromDataWrapper(void *dataWrapper) {
+  auto *skDataPtr = reinterpret_cast<sk_sp<SkData> *>(dataWrapper);
+  CHECK_NULL_RETURN(skDataPtr && *skDataPtr, nullptr);
+  return MakeRefPtr<SkiaImageData>(*skDataPtr);
 }
 
-size_t SkiaImageData::GetSize() const
-{
-    CHECK_NULL_RETURN(skData_, 0);
-    return skData_->size();
+size_t SkiaImageData::GetSize() const {
+  CHECK_NULL_RETURN(skData_, 0);
+  return skData_->size();
 }
 
-const void* SkiaImageData::GetData() const
-{
-    CHECK_NULL_RETURN(skData_, nullptr);
-    return skData_->data();
+const void *SkiaImageData::GetData() const {
+  CHECK_NULL_RETURN(skData_, nullptr);
+  return skData_->data();
 }
 
-sk_sp<SkData> SkiaImageData::GetSkData() const
-{
-    CHECK_NULL_RETURN(skData_, nullptr);
-    return skData_;
+sk_sp<SkData> SkiaImageData::GetSkData() const {
+  CHECK_NULL_RETURN(skData_, nullptr);
+  return skData_;
 }
 
-RefPtr<SvgDomBase> SkiaImageData::MakeSvgDom(const std::optional<Color>& svgFillColor)
-{
-    const auto svgStream = std::make_unique<SkMemoryStream>(skData_);
-    CHECK_NULL_RETURN(svgStream, nullptr);
-    if (SystemProperties::GetSvgMode() <= 0) {
-        return SkiaSvgDom::CreateSkiaSvgDom(*svgStream, svgFillColor);
-    }
-    auto svgDom_ = SvgDom::CreateSvgDom(*svgStream, svgFillColor);
-    if (!svgDom_) {
-        return nullptr;
-    }
-    svgDom_->SetFuncNormalizeToPx(
-        [pipeline = WeakPtr(PipelineContext::GetCurrentContext())](const Dimension& value) -> double {
-            auto context = pipeline.Upgrade();
-            CHECK_NULL_RETURN(context, 0.0);
-            return context->NormalizeToPx(value);
-        });
-    return svgDom_;
+RefPtr<SvgDomBase>
+SkiaImageData::MakeSvgDom(const std::optional<Color> &svgFillColor) {
+  const auto svgStream = std::make_unique<SkMemoryStream>(skData_);
+  CHECK_NULL_RETURN(svgStream, nullptr);
+  if (SystemProperties::GetSvgMode() <= 0) {
+    return SkiaSvgDom::CreateSkiaSvgDom(*svgStream, svgFillColor);
+  }
+  auto svgDom_ = SvgDom::CreateSvgDom(*svgStream, svgFillColor);
+  if (!svgDom_) {
+    return nullptr;
+  }
+  svgDom_->SetFuncNormalizeToPx(
+      [pipeline = WeakPtr(PipelineContext::GetCurrentContext())](
+          const Dimension &value) -> double {
+        auto context = pipeline.Upgrade();
+        CHECK_NULL_RETURN(context, 0.0);
+        return context->NormalizeToPx(value);
+      });
+  return svgDom_;
 }
 
-std::pair<SizeF, int32_t> SkiaImageData::Parse() const
-{
-    SizeF imageSize;
-    if (ImageSource::IsAstc(GetSkData()->bytes(), GetSkData()->size())) {
-        ImageSource::Size astcSize = ImageSource::GetASTCInfo(GetSkData()->bytes(), GetSkData()->size());
-        imageSize.SetSizeT(SizeF(astcSize.first, astcSize.second));
-        return { imageSize, ASTC_FRAME_COUNT };
-    }
+std::pair<SizeF, int32_t> SkiaImageData::Parse() const {
+  SizeF imageSize;
+  if (ImageSource::IsAstc(GetSkData()->bytes(), GetSkData()->size())) {
+    ImageSource::Size astcSize =
+        ImageSource::GetASTCInfo(GetSkData()->bytes(), GetSkData()->size());
+    imageSize.SetSizeT(SizeF(astcSize.first, astcSize.second));
+    return {imageSize, ASTC_FRAME_COUNT};
+  }
 
-    auto codec = SkCodec::MakeFromData(GetSkData());
-    CHECK_NULL_RETURN(codec, {});
-    switch (codec->getOrigin()) {
-        case SkEncodedOrigin::kLeftTop_SkEncodedOrigin:
-        case SkEncodedOrigin::kRightTop_SkEncodedOrigin:
-        case SkEncodedOrigin::kRightBottom_SkEncodedOrigin:
-        case SkEncodedOrigin::kLeftBottom_SkEncodedOrigin:
-            imageSize.SetSizeT(SizeF(codec->dimensions().fHeight, codec->dimensions().fWidth));
-            break;
-        default:
-            imageSize.SetSizeT(SizeF(codec->dimensions().fWidth, codec->dimensions().fHeight));
-    }
-    return { imageSize, codec->getFrameCount() };
+  auto codec = SkCodec::MakeFromData(GetSkData());
+  CHECK_NULL_RETURN(codec, {});
+  switch (codec->getOrigin()) {
+  case SkEncodedOrigin::kLeftTop_SkEncodedOrigin:
+  case SkEncodedOrigin::kRightTop_SkEncodedOrigin:
+  case SkEncodedOrigin::kRightBottom_SkEncodedOrigin:
+  case SkEncodedOrigin::kLeftBottom_SkEncodedOrigin:
+    imageSize.SetSizeT(
+        SizeF(codec->dimensions().fHeight, codec->dimensions().fWidth));
+    break;
+  default:
+    imageSize.SetSizeT(
+        SizeF(codec->dimensions().fWidth, codec->dimensions().fHeight));
+  }
+  return {imageSize, codec->getFrameCount()};
 }
 
-const void* SkiaImageData::GetDataWrapper() const
-{
-    return &skData_;
-}
+const void *SkiaImageData::GetDataWrapper() const { return &skData_; }
 
-std::string SkiaImageData::ToString() const
-{
-    return "SkiaImageData Size" + std::to_string(skData_->size()) + "(B)";
+std::string SkiaImageData::ToString() const {
+  return "SkiaImageData Size" + std::to_string(skData_->size()) + "(B)";
 }
 } // namespace OHOS::Ace::NG

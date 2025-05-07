@@ -21,10 +21,11 @@
 namespace OHOS::Ace::NG {
 class RosenRenderParticle : public AceType {
 public:
-    static void UpdateDisturbance(
-        const RefPtr<FrameNode>& frameNode, const std::vector<ParticleDisturbance>& disturbanceArray);
-    static void updateEmitterPosition(const RefPtr<FrameNode>& frameNode,
-        std::vector<EmitterProperty>& props);
+  static void
+  UpdateDisturbance(const RefPtr<FrameNode> &frameNode,
+                    const std::vector<ParticleDisturbance> &disturbanceArray);
+  static void updateEmitterPosition(const RefPtr<FrameNode> &frameNode,
+                                    std::vector<EmitterProperty> &props);
 };
 
 } // namespace OHOS::Ace::NG

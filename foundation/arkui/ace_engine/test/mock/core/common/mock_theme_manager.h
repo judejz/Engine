@@ -22,16 +22,17 @@
 
 namespace OHOS::Ace {
 class MockThemeManager : public ThemeManager {
-    DECLARE_ACE_TYPE(MockThemeManager, ThemeManager);
+  DECLARE_ACE_TYPE(MockThemeManager, ThemeManager);
 
 public:
-    MockThemeManager() = default;
-    ~MockThemeManager() override = default;
-    MOCK_METHOD(RefPtr<Theme>, GetTheme, (ThemeType type));
-    MOCK_METHOD(Color, GetBackgroundColor, (), (const));
-    MOCK_METHOD(RefPtr<ThemeConstants>, GetThemeConstants, (), (const));
-    MOCK_METHOD(RefPtr<ThemeConstants>, GetThemeConstants,
-        (const std::string& bundleName, const std::string& moduleName), (const));
+  MockThemeManager() = default;
+  ~MockThemeManager() override = default;
+  MOCK_METHOD(RefPtr<Theme>, GetTheme, (ThemeType type));
+  MOCK_METHOD(Color, GetBackgroundColor, (), (const));
+  MOCK_METHOD(RefPtr<ThemeConstants>, GetThemeConstants, (), (const));
+  MOCK_METHOD(RefPtr<ThemeConstants>, GetThemeConstants,
+              (const std::string &bundleName, const std::string &moduleName),
+              (const));
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_MOCK_THEME_MOCK_THEME_MANAGER_H

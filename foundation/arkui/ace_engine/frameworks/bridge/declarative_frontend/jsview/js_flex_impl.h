@@ -23,18 +23,18 @@ namespace OHOS::Ace::Framework {
 
 class JSFlexImpl : public JSFlex {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
-    static void JsFlexWidth(const JSCallbackInfo& info);
-    static void JsFlexHeight(const JSCallbackInfo& info);
-    static void JsFlexSize(const JSCallbackInfo& info);
+  static void Create(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
+  static void JsFlexWidth(const JSCallbackInfo &info);
+  static void JsFlexHeight(const JSCallbackInfo &info);
+  static void JsFlexSize(const JSCallbackInfo &info);
 
 protected:
-    static void CreateFlexComponent(const JSCallbackInfo& info);
-    static void CreateWrapComponent(const JSCallbackInfo& info, int32_t wrapVal);
-    static void WrapComponent(const JSRef<JSObject>& obj, int32_t wrapVal);
-    static void JsFlexWidth(const JSRef<JSVal>& jsValue);
-    static void JsFlexHeight(const JSRef<JSVal>& jsValue);
+  static void CreateFlexComponent(const JSCallbackInfo &info);
+  static void CreateWrapComponent(const JSCallbackInfo &info, int32_t wrapVal);
+  static void WrapComponent(const JSRef<JSObject> &obj, int32_t wrapVal);
+  static void JsFlexWidth(const JSRef<JSVal> &jsValue);
+  static void JsFlexHeight(const JSRef<JSVal> &jsValue);
 };
 
 } // namespace OHOS::Ace::Framework

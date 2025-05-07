@@ -22,42 +22,42 @@
 
 namespace OHOS::Ace::NG {
 
-void ShapePaintProperty::UpdateShapeProperty(const RefPtr<ShapePaintProperty>& target)
-{
-    CHECK_NULL_VOID(target);
-    if (!HasAntiAlias() && target->HasAntiAlias()) {
-        UpdateAntiAlias(target->GetAntiAliasValue());
-    }
-    if (!HasFill() && target->HasFill()) {
-        UpdateFill(target->GetFillValue());
-    }
-    if (!HasFillOpacity() && target->HasFillOpacity()) {
-        UpdateFillOpacity(target->GetFillOpacityValue());
-    }
-    if (!HasStroke() && target->HasStroke()) {
-        UpdateStroke(target->GetStrokeValue());
-    }
-    if (!HasStrokeDashArray() && target->HasStrokeDashArray()) {
-        UpdateStrokeDashArray(target->GetStrokeDashArrayValue());
-    }
-    if (!HasStrokeDashOffset() && target->HasStrokeDashOffset()) {
-        UpdateStrokeDashOffset(target->GetStrokeDashOffsetValue());
-    }
-    if (!HasStrokeLineCap() && target->HasStrokeLineCap()) {
-        UpdateStrokeLineCap(target->GetStrokeLineCapValue());
-    }
-    if (!HasStrokeLineJoin() && target->HasStrokeLineJoin()) {
-        UpdateStrokeLineJoin(target->GetStrokeLineJoinValue());
-    }
-    if (!HasStrokeMiterLimit() && target->HasStrokeMiterLimit()) {
-        UpdateStrokeMiterLimit(target->GetStrokeMiterLimitValue());
-    }
-    if (!HasStrokeOpacity() && target->HasStrokeOpacity()) {
-        UpdateStrokeOpacity(target->GetStrokeOpacityValue());
-    }
-    if (!HasStrokeWidth() && target->HasStrokeWidth()) {
-        UpdateStrokeWidth(target->GetStrokeWidthValue());
-    }
+void ShapePaintProperty::UpdateShapeProperty(
+    const RefPtr<ShapePaintProperty> &target) {
+  CHECK_NULL_VOID(target);
+  if (!HasAntiAlias() && target->HasAntiAlias()) {
+    UpdateAntiAlias(target->GetAntiAliasValue());
+  }
+  if (!HasFill() && target->HasFill()) {
+    UpdateFill(target->GetFillValue());
+  }
+  if (!HasFillOpacity() && target->HasFillOpacity()) {
+    UpdateFillOpacity(target->GetFillOpacityValue());
+  }
+  if (!HasStroke() && target->HasStroke()) {
+    UpdateStroke(target->GetStrokeValue());
+  }
+  if (!HasStrokeDashArray() && target->HasStrokeDashArray()) {
+    UpdateStrokeDashArray(target->GetStrokeDashArrayValue());
+  }
+  if (!HasStrokeDashOffset() && target->HasStrokeDashOffset()) {
+    UpdateStrokeDashOffset(target->GetStrokeDashOffsetValue());
+  }
+  if (!HasStrokeLineCap() && target->HasStrokeLineCap()) {
+    UpdateStrokeLineCap(target->GetStrokeLineCapValue());
+  }
+  if (!HasStrokeLineJoin() && target->HasStrokeLineJoin()) {
+    UpdateStrokeLineJoin(target->GetStrokeLineJoinValue());
+  }
+  if (!HasStrokeMiterLimit() && target->HasStrokeMiterLimit()) {
+    UpdateStrokeMiterLimit(target->GetStrokeMiterLimitValue());
+  }
+  if (!HasStrokeOpacity() && target->HasStrokeOpacity()) {
+    UpdateStrokeOpacity(target->GetStrokeOpacityValue());
+  }
+  if (!HasStrokeWidth() && target->HasStrokeWidth()) {
+    UpdateStrokeWidth(target->GetStrokeWidthValue());
+  }
 }
 
 } // namespace OHOS::Ace::NG

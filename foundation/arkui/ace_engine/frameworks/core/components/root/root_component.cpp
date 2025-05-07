@@ -22,30 +22,28 @@
 
 namespace OHOS::Ace {
 
-RootComponent::RootComponent(const RefPtr<Component>& child) : child_(child) {}
+RootComponent::RootComponent(const RefPtr<Component> &child) : child_(child) {}
 
-RefPtr<RenderNode> RootComponent::CreateRenderNode()
-{
-    return RenderRoot::Create();
+RefPtr<RenderNode> RootComponent::CreateRenderNode() {
+  return RenderRoot::Create();
 }
 
-RefPtr<Element> RootComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<RootElement>();
+RefPtr<Element> RootComponent::CreateElement() {
+  return AceType::MakeRefPtr<RootElement>();
 }
 
-RefPtr<RootComponent> RootComponent::Create(const RefPtr<Component>& child)
-{
-    return AceType::MakeRefPtr<RootComponent>(child);
+RefPtr<RootComponent> RootComponent::Create(const RefPtr<Component> &child) {
+  return AceType::MakeRefPtr<RootComponent>(child);
 }
 
-RefPtr<RootElement> RootComponent::SetupElementTree(const RefPtr<PipelineContext>& context)
-{
-    RefPtr<RootElement> rootElement = AceType::DynamicCast<RootElement>(CreateElement());
-    rootElement->SetPipelineContext(context);
-    rootElement->SetNewComponent(AceType::Claim(this));
-    rootElement->Mount(nullptr);
-    return rootElement;
+RefPtr<RootElement>
+RootComponent::SetupElementTree(const RefPtr<PipelineContext> &context) {
+  RefPtr<RootElement> rootElement =
+      AceType::DynamicCast<RootElement>(CreateElement());
+  rootElement->SetPipelineContext(context);
+  rootElement->SetNewComponent(AceType::Claim(this));
+  rootElement->Mount(nullptr);
+  return rootElement;
 }
 
 } // namespace OHOS::Ace

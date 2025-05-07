@@ -13,37 +13,34 @@
  * limitations under the License.
  */
 
-#include <hilog/log.h>
-#include "manager/plugin_manager.h"
 #include "common/common.h"
+#include "manager/plugin_manager.h"
+#include <hilog/log.h>
 
 namespace OHOS {
 EXTERN_C_START
-static napi_value Init(napi_env env, napi_value exports)
-{
-    OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "Init", "Init begins");
-    if ((env == nullptr) || (exports == nullptr)) {
-        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Init", "env or exports is null");
-        return nullptr;
-    }
+static napi_value Init(napi_env env, napi_value exports) {
+  OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "Init", "Init begins");
+  if ((env == nullptr) || (exports == nullptr)) {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Init",
+                 "env or exports is null");
+    return nullptr;
+  }
 
-    PluginManager::GetInstance()->Export(env, exports);
-    return exports;
+  PluginManager::GetInstance()->Export(env, exports);
+  return exports;
 }
 EXTERN_C_END
 
-static napi_module nativerenderModule = {
-    .nm_version = 1,
-    .nm_flags = 0,
-    .nm_filename = nullptr,
-    .nm_register_func = Init,
-    .nm_modname = "nativerender",
-    .nm_priv = ((void *)0),
-    .reserved = { 0 }
-};
+static napi_module nativerenderModule = {.nm_version = 1,
+                                         .nm_flags = 0,
+                                         .nm_filename = nullptr,
+                                         .nm_register_func = Init,
+                                         .nm_modname = "nativerender",
+                                         .nm_priv = ((void *)0),
+                                         .reserved = {0}};
 
-extern "C" __attribute__((constructor)) void RegisterModule(void)
-{
-    napi_module_register(&nativerenderModule);
+extern "C" __attribute__((constructor)) void RegisterModule(void) {
+  napi_module_register(&nativerenderModule);
 }
 } // namespace OHOS

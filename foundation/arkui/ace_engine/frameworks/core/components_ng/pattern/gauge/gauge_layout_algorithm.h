@@ -20,38 +20,44 @@
 #include "core/components_ng/layout/box_layout_algorithm.h"
 namespace OHOS::Ace::NG {
 class ACE_EXPORT GaugeLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(GaugeLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(GaugeLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    GaugeLayoutAlgorithm();
-    explicit GaugeLayoutAlgorithm(const RefPtr<ImageLoadingContext>& indicatorIconLoadingCtx)
-        : indicatorIconLoadingCtx_(indicatorIconLoadingCtx)
-    {}
+  GaugeLayoutAlgorithm();
+  explicit GaugeLayoutAlgorithm(
+      const RefPtr<ImageLoadingContext> &indicatorIconLoadingCtx)
+      : indicatorIconLoadingCtx_(indicatorIconLoadingCtx) {}
 
-    ~GaugeLayoutAlgorithm() override = default;
+  ~GaugeLayoutAlgorithm() override = default;
 
-    void OnReset() override;
+  void OnReset() override;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
 private:
-    void MeasureLimitValueText(LayoutWrapper* layoutWrapper, const SizeF& parentSize, bool isMin);
-    void MeasureDescription(LayoutWrapper* layoutWrapper, const SizeF& parentSize);
-    void MeasureTitleChild(LayoutWrapper* layoutWrapper, const SizeF& parentSize);
-    bool CheckDescriptionIsImageNode(const RefPtr<LayoutWrapper>& layoutWrapper) const;
-    void MeasureLimitValueTextWidth(LayoutWrapper* layoutWrapper);
-    bool GetLimitFontSize(LayoutWrapper* layoutWrapper, bool isMin, Dimension& fontSize);
-    void SetLimitFontSize(LayoutWrapper* layoutWrapper, bool isMin, const Dimension& fontSize);
-    void MeasureFontSize(LayoutWrapper* layoutWrapper);
-    RefPtr<ImageLoadingContext> indicatorIconLoadingCtx_;
-    double limitValueTextWidth_ = 0.0;
-    double startAngleOffsetX_ = 0.0;
-    double endAngleOffsetX_ = 0.0;
-    ACE_DISALLOW_COPY_AND_MOVE(GaugeLayoutAlgorithm);
+  void MeasureLimitValueText(LayoutWrapper *layoutWrapper,
+                             const SizeF &parentSize, bool isMin);
+  void MeasureDescription(LayoutWrapper *layoutWrapper,
+                          const SizeF &parentSize);
+  void MeasureTitleChild(LayoutWrapper *layoutWrapper, const SizeF &parentSize);
+  bool
+  CheckDescriptionIsImageNode(const RefPtr<LayoutWrapper> &layoutWrapper) const;
+  void MeasureLimitValueTextWidth(LayoutWrapper *layoutWrapper);
+  bool GetLimitFontSize(LayoutWrapper *layoutWrapper, bool isMin,
+                        Dimension &fontSize);
+  void SetLimitFontSize(LayoutWrapper *layoutWrapper, bool isMin,
+                        const Dimension &fontSize);
+  void MeasureFontSize(LayoutWrapper *layoutWrapper);
+  RefPtr<ImageLoadingContext> indicatorIconLoadingCtx_;
+  double limitValueTextWidth_ = 0.0;
+  double startAngleOffsetX_ = 0.0;
+  double endAngleOffsetX_ = 0.0;
+  ACE_DISALLOW_COPY_AND_MOVE(GaugeLayoutAlgorithm);
 };
 
 } // namespace OHOS::Ace::NG

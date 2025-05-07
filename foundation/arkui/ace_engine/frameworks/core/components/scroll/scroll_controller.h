@@ -22,19 +22,17 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT ScrollController : public ScrollControllerBase {
-    DECLARE_ACE_TYPE(ScrollController, ScrollControllerBase);
+  DECLARE_ACE_TYPE(ScrollController, ScrollControllerBase);
+
 public:
-    ScrollController() = default;
+  ScrollController() = default;
 
-    ~ScrollController() override = default;
+  ~ScrollController() override = default;
 
-    void SetScrollNode(const WeakPtr<RenderNode>& scroll)
-    {
-        scroll_ = scroll;
-    }
+  void SetScrollNode(const WeakPtr<RenderNode> &scroll) { scroll_ = scroll; }
 
 protected:
-    WeakPtr<RenderNode> scroll_;
+  WeakPtr<RenderNode> scroll_;
 };
 
 } // namespace OHOS::Ace

@@ -22,33 +22,37 @@ namespace OHOS::Ace {
 
 class PositionLayoutUtils final {
 public:
-    static Offset GetAbsoluteOffset(const RefPtr<RenderNode>& parentNode, const RefPtr<RenderNode>& selfNode)
-    {
-        if (!parentNode || !selfNode) {
-            return Offset::Zero();
-        }
-        double deltaX = 0.0;
-        if (selfNode->HasLeft()) {
-            deltaX = selfNode->NormalizePercentToPx(selfNode->GetLeft(), false);
-        } else if (selfNode->HasRight()) {
-            deltaX = parentNode->GetLayoutSize().Width() - selfNode->NormalizePercentToPx(selfNode->GetRight(), false) -
-                     selfNode->GetLayoutSize().Width();
-        } else {
-            deltaX = 0.0;
-        }
-        deltaX = deltaX - selfNode->NormalizePercentToPx(selfNode->GetAnchorX(), false, true);
-        double deltaY = 0.0;
-        if (selfNode->HasTop()) {
-            deltaY = selfNode->NormalizePercentToPx(selfNode->GetTop(), true);
-        } else if (selfNode->HasBottom()) {
-            deltaY = parentNode->GetLayoutSize().Height() - selfNode->NormalizePercentToPx(selfNode->GetBottom(), true)
-                - selfNode->GetLayoutSize().Height();
-        } else {
-            deltaY = 0.0;
-        }
-        deltaY = deltaY - selfNode->NormalizePercentToPx(selfNode->GetAnchorY(), true, true);
-        return Offset(deltaX, deltaY);
+  static Offset GetAbsoluteOffset(const RefPtr<RenderNode> &parentNode,
+                                  const RefPtr<RenderNode> &selfNode) {
+    if (!parentNode || !selfNode) {
+      return Offset::Zero();
     }
+    double deltaX = 0.0;
+    if (selfNode->HasLeft()) {
+      deltaX = selfNode->NormalizePercentToPx(selfNode->GetLeft(), false);
+    } else if (selfNode->HasRight()) {
+      deltaX = parentNode->GetLayoutSize().Width() -
+               selfNode->NormalizePercentToPx(selfNode->GetRight(), false) -
+               selfNode->GetLayoutSize().Width();
+    } else {
+      deltaX = 0.0;
+    }
+    deltaX = deltaX - selfNode->NormalizePercentToPx(selfNode->GetAnchorX(),
+                                                     false, true);
+    double deltaY = 0.0;
+    if (selfNode->HasTop()) {
+      deltaY = selfNode->NormalizePercentToPx(selfNode->GetTop(), true);
+    } else if (selfNode->HasBottom()) {
+      deltaY = parentNode->GetLayoutSize().Height() -
+               selfNode->NormalizePercentToPx(selfNode->GetBottom(), true) -
+               selfNode->GetLayoutSize().Height();
+    } else {
+      deltaY = 0.0;
+    }
+    deltaY = deltaY -
+             selfNode->NormalizePercentToPx(selfNode->GetAnchorY(), true, true);
+    return Offset(deltaX, deltaY);
+  }
 };
 
 } // namespace OHOS::Ace

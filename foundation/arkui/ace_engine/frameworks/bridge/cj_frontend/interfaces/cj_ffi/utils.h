@@ -25,43 +25,39 @@
 #include "core/common/frontend.h"
 
 extern "C" struct ExternalString {
-    const char* value;
-    void (*free)(const void*);
+  const char *value;
+  void (*free)(const void *);
 };
 
 namespace OHOS::Ace::Framework {
 
 class CJ_EXPORT Utils {
 public:
-    static bool CheckParamsValid(int32_t index, size_t length)
-    {
-        return size_t(index) < length;
+  static bool CheckParamsValid(int32_t index, size_t length) {
+    return size_t(index) < length;
+  }
+
+  static ExternalString MallocCString(const std::string &origin);
+
+  static RefPtr<Frontend> GetCurrentFrontend();
+
+  static std::string GetFunctionKey(int32_t functionKey);
+
+  template <typename T>
+  static T CheckRange(T min, T max, T defaultValue, T value) {
+    if (value < min || value > max) {
+      return defaultValue;
     }
+    return value;
+  }
 
-    static ExternalString MallocCString(const std::string& origin);
-
-    static RefPtr<Frontend> GetCurrentFrontend();
-
-    static std::string GetFunctionKey(int32_t functionKey);
-
-    template<typename T>
-    static T CheckRange(T min, T max, T defaultValue, T value)
-    {
-        if (value < min || value > max) {
-            return defaultValue;
-        }
-        return value;
+  template <typename T> static T CheckMin(T min, T defaultValue, T value) {
+    if (value < min) {
+      return defaultValue;
     }
-
-    template<typename T>
-    static T CheckMin(T min, T defaultValue, T value)
-    {
-        if (value < min) {
-            return defaultValue;
-        }
-        return value;
-    }
+    return value;
+  }
 };
 
-}
+} // namespace OHOS::Ace::Framework
 #endif // OHOS_ACE_FRAMEWORK_UTILS_H

@@ -23,17 +23,16 @@
 namespace OHOS::Ace::V2 {
 
 class RosenRenderPopupList : public RenderPopupList {
-    DECLARE_ACE_TYPE(V2::RosenRenderPopupList, RenderPopupList);
+  DECLARE_ACE_TYPE(V2::RosenRenderPopupList, RenderPopupList);
 
 public:
-    RosenRenderPopupList() = default;
-    ~RosenRenderPopupList() override = default;
+  RosenRenderPopupList() = default;
+  ~RosenRenderPopupList() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
-
-    ACE_DISALLOW_COPY_AND_MOVE(RosenRenderPopupList);
+  ACE_DISALLOW_COPY_AND_MOVE(RosenRenderPopupList);
 };
 
 } // namespace OHOS::Ace::V2

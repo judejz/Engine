@@ -23,31 +23,31 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-const struct NameTable* NameTableParser::Parse(const char* data, int32_t size)
-{
-    return reinterpret_cast<const struct NameTable*>(data);
+const struct NameTable *NameTableParser::Parse(const char *data, int32_t size) {
+  return reinterpret_cast<const struct NameTable *>(data);
 }
 
-void NameTableParser::Dump() const
-{
-    if (data_ == nullptr) {
-        return;
+void NameTableParser::Dump() const {
+  if (data_ == nullptr) {
+    return;
+  }
+  const auto &nameTable = *reinterpret_cast<const struct NameTable *>(data_);
+  LOGSO_FUNC_LINE(INFO) << "nameTable size:" << size_
+                        << ", version:" << nameTable.version.Get();
+  auto count = nameTable.count.Get();
+  auto strOffset = data_ + nameTable.storageOffset.Get();
+  for (auto i = 0; i < count; ++i) {
+    auto len = nameTable.nameRecord[i].length.Get();
+    if (len == 0) {
+      continue;
     }
-    const auto& nameTable = *reinterpret_cast<const struct NameTable*>(data_);
-    LOGSO_FUNC_LINE(INFO) << "nameTable size:" << size_ << ", version:" << nameTable.version.Get();
-    auto count = nameTable.count.Get();
-    auto strOffset = data_ + nameTable.storageOffset.Get();
-    for (auto i = 0; i < count; ++i) {
-        auto len = nameTable.nameRecord[i].length.Get();
-        if (len == 0) {
-            continue;
-        }
-        auto offset = nameTable.nameRecord[i].stringOffset.Get();
-        std::string recordinfo(strOffset + offset, len);
-        auto nameId = nameTable.nameRecord[i].nameId.Get();
-        LOGSO_FUNC_LINE(INFO) << "nameId:" << nameId << ", recordinfo:" << std::uppercase << std::hex << std::setw(len)
-            << recordinfo;
-    }
+    auto offset = nameTable.nameRecord[i].stringOffset.Get();
+    std::string recordinfo(strOffset + offset, len);
+    auto nameId = nameTable.nameRecord[i].nameId.Get();
+    LOGSO_FUNC_LINE(INFO) << "nameId:" << nameId
+                          << ", recordinfo:" << std::uppercase << std::hex
+                          << std::setw(len) << recordinfo;
+  }
 }
 } // namespace TextEngine
 } // namespace Rosen

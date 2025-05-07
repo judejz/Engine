@@ -23,11 +23,13 @@ namespace OHOS::Ace::NG {
 
 class PathPainter {
 public:
-    PathPainter() = default;
-    ~PathPainter() = default;
-    static void DrawPath(RSCanvas& canvas, const PathPaintProperty& shapePaintProperty);
-    static void DrawPath(RSCanvas& canvas, const std::string& commands, const OffsetF& offset);
-    static SizeF GetPathSize(const std::string& commands);
+  PathPainter() = default;
+  ~PathPainter() = default;
+  static void DrawPath(RSCanvas &canvas,
+                       const PathPaintProperty &shapePaintProperty);
+  static void DrawPath(RSCanvas &canvas, const std::string &commands,
+                       const OffsetF &offset);
+  static SizeF GetPathSize(const std::string &commands);
 };
 
 } // namespace OHOS::Ace::NG

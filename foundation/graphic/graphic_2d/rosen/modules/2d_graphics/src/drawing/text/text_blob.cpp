@@ -24,83 +24,88 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-TextBlob::TextBlob(std::shared_ptr<TextBlobImpl> textBlobImpl) noexcept : textBlobImpl_(textBlobImpl) {}
+TextBlob::TextBlob(std::shared_ptr<TextBlobImpl> textBlobImpl) noexcept
+    : textBlobImpl_(textBlobImpl) {}
 
-std::shared_ptr<TextBlob> TextBlob::MakeFromText(const void* text, size_t byteLength,
-    const Font& font, TextEncoding encoding)
-{
-    return StaticFactory::MakeFromText(text, byteLength, font, encoding);
+std::shared_ptr<TextBlob> TextBlob::MakeFromText(const void *text,
+                                                 size_t byteLength,
+                                                 const Font &font,
+                                                 TextEncoding encoding) {
+  return StaticFactory::MakeFromText(text, byteLength, font, encoding);
 }
 
-std::shared_ptr<TextBlob> TextBlob::MakeFromPosText(const void* text, size_t byteLength,
-    const Point pos[], const Font& font, TextEncoding encoding)
-{
-    return StaticFactory::MakeFromPosText(text, byteLength, pos, font, encoding);
+std::shared_ptr<TextBlob> TextBlob::MakeFromPosText(const void *text,
+                                                    size_t byteLength,
+                                                    const Point pos[],
+                                                    const Font &font,
+                                                    TextEncoding encoding) {
+  return StaticFactory::MakeFromPosText(text, byteLength, pos, font, encoding);
 }
 
-std::shared_ptr<TextBlob> TextBlob::MakeFromString(const char* str, const Font& font, TextEncoding encoding)
-{
-    if (!str) {
-        return nullptr;
-    }
-    return MakeFromText(str, strlen(str), font, encoding);
-}
-
-std::shared_ptr<TextBlob> TextBlob::MakeFromRSXform(const void* text, size_t byteLength,
-    const RSXform xform[], const Font& font, TextEncoding encoding)
-{
-    return StaticFactory::MakeFromRSXform(text, byteLength, xform, font, encoding);
-}
-
-int TextBlob::GetIntercepts(const SkScalar bounds[], SkScalar intervals[], const Paint *paint)
-{
-    if (textBlobImpl_) {
-        return textBlobImpl_->GetIntercepts(bounds, intervals, paint);
-    }
-    return 0;
-}
-std::shared_ptr<Data> TextBlob::Serialize(void* ctx) const
-{
-    if (!textBlobImpl_) {
-        return nullptr;
-    }
-    return textBlobImpl_->Serialize(ctx);
-}
-
-std::shared_ptr<TextBlob> TextBlob::Deserialize(const void* data, size_t size, void* ctx)
-{
-    return StaticFactory::DeserializeTextBlob(data, size, ctx);
-}
-
-void TextBlob::GetDrawingGlyphIDforTextBlob(const TextBlob* blob, std::vector<uint16_t>& glyphIds)
-{
-    StaticFactory::GetDrawingGlyphIDforTextBlob(blob, glyphIds);
-}
-
-Path TextBlob::GetDrawingPathforTextBlob(uint16_t glyphId, const TextBlob* blob)
-{
-    return StaticFactory::GetDrawingPathforTextBlob(glyphId, blob);
-}
-
-void TextBlob::GetDrawingPointsForTextBlob(const TextBlob* blob, std::vector<Point>& points)
-{
-    return StaticFactory::GetDrawingPointsForTextBlob(blob, points);
-}
-
-std::shared_ptr<Rect> TextBlob::Bounds() const
-{
-    if (textBlobImpl_) {
-        return textBlobImpl_->Bounds();
-    }
+std::shared_ptr<TextBlob> TextBlob::MakeFromString(const char *str,
+                                                   const Font &font,
+                                                   TextEncoding encoding) {
+  if (!str) {
     return nullptr;
+  }
+  return MakeFromText(str, strlen(str), font, encoding);
 }
 
-uint32_t TextBlob::UniqueID() const
-{
-    if (textBlobImpl_) {
-        return textBlobImpl_->UniqueID();
-    }
-    return 0;
+std::shared_ptr<TextBlob> TextBlob::MakeFromRSXform(const void *text,
+                                                    size_t byteLength,
+                                                    const RSXform xform[],
+                                                    const Font &font,
+                                                    TextEncoding encoding) {
+  return StaticFactory::MakeFromRSXform(text, byteLength, xform, font,
+                                        encoding);
+}
+
+int TextBlob::GetIntercepts(const SkScalar bounds[], SkScalar intervals[],
+                            const Paint *paint) {
+  if (textBlobImpl_) {
+    return textBlobImpl_->GetIntercepts(bounds, intervals, paint);
+  }
+  return 0;
+}
+std::shared_ptr<Data> TextBlob::Serialize(void *ctx) const {
+  if (!textBlobImpl_) {
+    return nullptr;
+  }
+  return textBlobImpl_->Serialize(ctx);
+}
+
+std::shared_ptr<TextBlob> TextBlob::Deserialize(const void *data, size_t size,
+                                                void *ctx) {
+  return StaticFactory::DeserializeTextBlob(data, size, ctx);
+}
+
+void TextBlob::GetDrawingGlyphIDforTextBlob(const TextBlob *blob,
+                                            std::vector<uint16_t> &glyphIds) {
+  StaticFactory::GetDrawingGlyphIDforTextBlob(blob, glyphIds);
+}
+
+Path TextBlob::GetDrawingPathforTextBlob(uint16_t glyphId,
+                                         const TextBlob *blob) {
+  return StaticFactory::GetDrawingPathforTextBlob(glyphId, blob);
+}
+
+void TextBlob::GetDrawingPointsForTextBlob(const TextBlob *blob,
+                                           std::vector<Point> &points) {
+  return StaticFactory::GetDrawingPointsForTextBlob(blob, points);
+}
+
+std::shared_ptr<Rect> TextBlob::Bounds() const {
+  if (textBlobImpl_) {
+    return textBlobImpl_->Bounds();
+  }
+  return nullptr;
+}
+
+uint32_t TextBlob::UniqueID() const {
+  if (textBlobImpl_) {
+    return textBlobImpl_->UniqueID();
+  }
+  return 0;
 }
 } // namespace Drawing
 } // namespace Rosen

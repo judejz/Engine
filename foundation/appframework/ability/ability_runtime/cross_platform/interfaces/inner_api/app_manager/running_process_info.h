@@ -23,9 +23,9 @@ namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {
 struct RunningProcessInfo {
-    std::string processName;
-    std::int32_t pid;
-    std::vector<std::string> bundleNames;
+  std::string processName;
+  std::int32_t pid;
+  std::vector<std::string> bundleNames;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

@@ -35,56 +35,60 @@ const float OPACITY = 1.0f;
 const Dimension BAR_WIDTH = 4.0_vp;
 } // namespace
 
-CanvasDrawFunction SheetDragBarPaintMethod::GetContentDrawFunction(PaintWrapper* paintWrapper)
-{
-    CHECK_NULL_RETURN(paintWrapper, nullptr);
-    auto paintFunc = [weak = WeakClaim(this), paintWrapper](RSCanvas& canvas) {
-        auto dragBar = weak.Upgrade();
-        if (dragBar) {
-            dragBar->Paint(canvas, paintWrapper);
-        }
-    };
-    return paintFunc;
+CanvasDrawFunction
+SheetDragBarPaintMethod::GetContentDrawFunction(PaintWrapper *paintWrapper) {
+  CHECK_NULL_RETURN(paintWrapper, nullptr);
+  auto paintFunc = [weak = WeakClaim(this), paintWrapper](RSCanvas &canvas) {
+    auto dragBar = weak.Upgrade();
+    if (dragBar) {
+      dragBar->Paint(canvas, paintWrapper);
+    }
+  };
+  return paintFunc;
 }
 
-void SheetDragBarPaintMethod::Paint(RSCanvas& canvas, PaintWrapper* paintWrapper) const
-{
-    CHECK_NULL_VOID(paintWrapper);
-    auto paintProperty = DynamicCast<SheetDragBarPaintProperty>(paintWrapper->GetPaintProperty());
-    CHECK_NULL_VOID(paintProperty);
-    auto barLeftPoint = paintProperty->GetBarLeftPoint().value_or(POINT_L_INITIAL);
-    auto barCenterPoint = paintProperty->GetBarCenterPoint().value_or(POINT_C_INITIAL);
-    auto barRightPoint = paintProperty->GetBarRightPoint().value_or(POINT_R_INITIAL);
-    auto dragOffset = paintProperty->GetDragOffset().value_or(OffsetF());
-    auto opacity = paintProperty->GetOpacity().value_or(OPACITY);
+void SheetDragBarPaintMethod::Paint(RSCanvas &canvas,
+                                    PaintWrapper *paintWrapper) const {
+  CHECK_NULL_VOID(paintWrapper);
+  auto paintProperty =
+      DynamicCast<SheetDragBarPaintProperty>(paintWrapper->GetPaintProperty());
+  CHECK_NULL_VOID(paintProperty);
+  auto barLeftPoint =
+      paintProperty->GetBarLeftPoint().value_or(POINT_L_INITIAL);
+  auto barCenterPoint =
+      paintProperty->GetBarCenterPoint().value_or(POINT_C_INITIAL);
+  auto barRightPoint =
+      paintProperty->GetBarRightPoint().value_or(POINT_R_INITIAL);
+  auto dragOffset = paintProperty->GetDragOffset().value_or(OffsetF());
+  auto opacity = paintProperty->GetOpacity().value_or(OPACITY);
 
-    // paint offset
-    auto paintOffset = paintWrapper->GetContentOffset();
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto dragBarTheme = pipeline->GetTheme<DragBarTheme>();
-    CHECK_NULL_VOID(dragBarTheme);
-    RSPen pen;
-    pen.SetAntiAlias(true);
-    const float defaultOpacity = 0.2f;
-    auto alpha = std::floor(UINT8_MAX * defaultOpacity);
-    pen.SetAlpha(alpha * opacity);
-    pen.SetColor(ToRSColor(dragBarTheme->GetDragBarColor()));
-    pen.SetWidth(paintProperty->GetBarWidth().value_or(BAR_WIDTH).ConvertToPx());
-    pen.SetCapStyle(RSPen::CapStyle::ROUND_CAP);
-    canvas.AttachPen(pen);
+  // paint offset
+  auto paintOffset = paintWrapper->GetContentOffset();
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto dragBarTheme = pipeline->GetTheme<DragBarTheme>();
+  CHECK_NULL_VOID(dragBarTheme);
+  RSPen pen;
+  pen.SetAntiAlias(true);
+  const float defaultOpacity = 0.2f;
+  auto alpha = std::floor(UINT8_MAX * defaultOpacity);
+  pen.SetAlpha(alpha * opacity);
+  pen.SetColor(ToRSColor(dragBarTheme->GetDragBarColor()));
+  pen.SetWidth(paintProperty->GetBarWidth().value_or(BAR_WIDTH).ConvertToPx());
+  pen.SetCapStyle(RSPen::CapStyle::ROUND_CAP);
+  canvas.AttachPen(pen);
 
-    OffsetF totalOffset = paintOffset + dragOffset;
-    RSPath path;
-    path.MoveTo(barLeftPoint.GetX().ConvertToPx() + totalOffset.GetX(),
-        barLeftPoint.GetY().ConvertToPx() + totalOffset.GetY());
+  OffsetF totalOffset = paintOffset + dragOffset;
+  RSPath path;
+  path.MoveTo(barLeftPoint.GetX().ConvertToPx() + totalOffset.GetX(),
+              barLeftPoint.GetY().ConvertToPx() + totalOffset.GetY());
 
-    path.LineTo(barCenterPoint.GetX().ConvertToPx() + totalOffset.GetX(),
-        barCenterPoint.GetY().ConvertToPx() + totalOffset.GetY());
+  path.LineTo(barCenterPoint.GetX().ConvertToPx() + totalOffset.GetX(),
+              barCenterPoint.GetY().ConvertToPx() + totalOffset.GetY());
 
-    path.LineTo(barRightPoint.GetX().ConvertToPx() + totalOffset.GetX(),
-        barRightPoint.GetY().ConvertToPx() + totalOffset.GetY());
-    canvas.DrawPath(path);
-    canvas.DetachPen();
+  path.LineTo(barRightPoint.GetX().ConvertToPx() + totalOffset.GetX(),
+              barRightPoint.GetY().ConvertToPx() + totalOffset.GetY());
+  canvas.DrawPath(path);
+  canvas.DetachPen();
 }
 } // namespace OHOS::Ace::NG

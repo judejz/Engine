@@ -16,24 +16,25 @@
 #ifndef I_NET_DNS_RESULT_CALLBACK_H
 #define I_NET_DNS_RESULT_CALLBACK_H
 
-#include <string>
 #include "iremote_stub.h"
 #include "netsys_net_dns_result_data.h"
+#include <string>
 
 namespace OHOS {
 namespace NetsysNative {
 class INetDnsResultCallback : public IRemoteBroker {
 public:
-    virtual ~INetDnsResultCallback() = default;
+  virtual ~INetDnsResultCallback() = default;
 
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetsysNative.INetDnsResultCallback");
-    enum {
-        ON_DNS_RESULT_REPORT = 0,
-    };
+  DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetsysNative.INetDnsResultCallback");
+  enum {
+    ON_DNS_RESULT_REPORT = 0,
+  };
 
 public:
-    virtual int32_t OnDnsResultReport(uint32_t size, const std::list<NetDnsResultReport>) = 0;
+  virtual int32_t OnDnsResultReport(uint32_t size,
+                                    const std::list<NetDnsResultReport>) = 0;
 };
 } // namespace NetsysNative
 } // namespace OHOS

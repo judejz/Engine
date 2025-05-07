@@ -23,108 +23,88 @@
 
 namespace OHOS::Ace::NG {
 enum class GridItemStyle {
-    NONE = 0,
-    PLAIN,
+  NONE = 0,
+  PLAIN,
 };
 
 /**
- * GridItemTheme defines styles of grid item. GridItemTheme should be built using GridItemTheme::Builder.
+ * GridItemTheme defines styles of grid item. GridItemTheme should be built
+ * using GridItemTheme::Builder.
  */
 class GridItemTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(GridItemTheme, Theme);
+  DECLARE_ACE_TYPE(GridItemTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<GridItemTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<GridItemTheme> theme = AceType::Claim(new GridItemTheme());
-            if (!themeConstants) {
-                return theme;
-            }
-            ParsePattern(themeConstants, theme);
-            return theme;
-        }
+    RefPtr<GridItemTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<GridItemTheme> theme = AceType::Claim(new GridItemTheme());
+      if (!themeConstants) {
+        return theme;
+      }
+      ParsePattern(themeConstants, theme);
+      return theme;
+    }
 
-    private:
-        void ParsePattern(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<GridItemTheme>& theme) const
-        {
-            if (!theme) {
-                return;
-            }
-            RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_GRID);
-            if (!pattern) {
-                return;
-            }
-            theme->pressColor_ = pattern->GetAttr<Color>("grid_item_press_color", Color::WHITE);
-            theme->hoverColor_ = pattern->GetAttr<Color>("grid_item_hover_color", Color::WHITE);
-            theme->focusRadius_ = pattern->GetAttr<Dimension>("grid_item_focus_border_radius", 0.0_vp);
-            theme->focusColor_ = pattern->GetAttr<Color>("grid_item_focus_color", Color::WHITE);
-            theme->borderRadius_.SetRadius(theme->focusRadius_);
-        }
-    };
+  private:
+    void ParsePattern(const RefPtr<ThemeConstants> &themeConstants,
+                      const RefPtr<GridItemTheme> &theme) const {
+      if (!theme) {
+        return;
+      }
+      RefPtr<ThemeStyle> pattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_GRID);
+      if (!pattern) {
+        return;
+      }
+      theme->pressColor_ =
+          pattern->GetAttr<Color>("grid_item_press_color", Color::WHITE);
+      theme->hoverColor_ =
+          pattern->GetAttr<Color>("grid_item_hover_color", Color::WHITE);
+      theme->focusRadius_ =
+          pattern->GetAttr<Dimension>("grid_item_focus_border_radius", 0.0_vp);
+      theme->focusColor_ =
+          pattern->GetAttr<Color>("grid_item_focus_color", Color::WHITE);
+      theme->borderRadius_.SetRadius(theme->focusRadius_);
+    }
+  };
 
-    ~GridItemTheme() override = default;
+  ~GridItemTheme() override = default;
 
-    const Color& GetGridItemPressColor() const
-    {
-        return pressColor_;
-    }
-    const Color& GetGridItemHoverColor() const
-    {
-        return hoverColor_;
-    }
-    int32_t GetHoverAnimationDuration() const
-    {
-        return hoverAnimationDuration_;
-    }
-    int32_t GetHoverToPressAnimationDuration() const
-    {
-        return hoverToPressAnimationDuration_;
-    }
-    double GetGridItemDisabledAlpha() const
-    {
-        return disabledAlpha_;
-    }
-    double GetGridItemEnabledAlpha() const
-    {
-        return enabledAlpha_;
-    }
-    const Dimension& GetGridItemFocusRadius() const
-    {
-        return focusRadius_;
-    }
-    const Dimension& GetFocusPaintPadding() const
-    {
-        return focusPaintPadding_;
-    }
-    const Color& GetGridItemFocusColor() const
-    {
-        return focusColor_;
-    }
-    const NG::BorderRadiusProperty& GetGridItemBorderRadius() const
-    {
-        return borderRadius_;
-    }
+  const Color &GetGridItemPressColor() const { return pressColor_; }
+  const Color &GetGridItemHoverColor() const { return hoverColor_; }
+  int32_t GetHoverAnimationDuration() const { return hoverAnimationDuration_; }
+  int32_t GetHoverToPressAnimationDuration() const {
+    return hoverToPressAnimationDuration_;
+  }
+  double GetGridItemDisabledAlpha() const { return disabledAlpha_; }
+  double GetGridItemEnabledAlpha() const { return enabledAlpha_; }
+  const Dimension &GetGridItemFocusRadius() const { return focusRadius_; }
+  const Dimension &GetFocusPaintPadding() const { return focusPaintPadding_; }
+  const Color &GetGridItemFocusColor() const { return focusColor_; }
+  const NG::BorderRadiusProperty &GetGridItemBorderRadius() const {
+    return borderRadius_;
+  }
 
 protected:
-    GridItemTheme() = default;
+  GridItemTheme() = default;
 
 private:
-    Color pressColor_;
-    Color hoverColor_;
-    int32_t hoverAnimationDuration_ = 250;
-    int32_t hoverToPressAnimationDuration_ = 100;
-    double disabledAlpha_ = 0.4;
-    double enabledAlpha_ = 1.0;
-    Dimension focusRadius_;
-    Dimension focusPaintPadding_ = 3.0_vp;
-    Color focusColor_;
-    Dimension borderRadiusValue_;
-    NG::BorderRadiusProperty borderRadius_;
+  Color pressColor_;
+  Color hoverColor_;
+  int32_t hoverAnimationDuration_ = 250;
+  int32_t hoverToPressAnimationDuration_ = 100;
+  double disabledAlpha_ = 0.4;
+  double enabledAlpha_ = 1.0;
+  Dimension focusRadius_;
+  Dimension focusPaintPadding_ = 3.0_vp;
+  Color focusColor_;
+  Dimension borderRadiusValue_;
+  NG::BorderRadiusProperty borderRadius_;
 };
 } // namespace OHOS::Ace::NG
 

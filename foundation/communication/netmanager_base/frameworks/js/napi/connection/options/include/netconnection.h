@@ -18,36 +18,36 @@
 
 #include <map>
 
+#include "event_manager.h"
 #include "net_conn_callback_observer.h"
 #include "net_specifier.h"
-#include "event_manager.h"
 
 namespace OHOS::NetManagerStandard {
 class NetConnection final {
 public:
-    bool hasNetSpecifier_ = false;
-    bool hasTimeout_ = false;
-    NetManagerStandard::NetSpecifier netSpecifier_;
-    uint32_t timeout_ = 0;
+  bool hasNetSpecifier_ = false;
+  bool hasTimeout_ = false;
+  NetManagerStandard::NetSpecifier netSpecifier_;
+  uint32_t timeout_ = 0;
 
 public:
-    NetConnection();
-    ~NetConnection() = default;
+  NetConnection();
+  ~NetConnection() = default;
 
-    [[nodiscard]] sptr<NetConnCallbackObserver> GetObserver() const;
+  [[nodiscard]] sptr<NetConnCallbackObserver> GetObserver() const;
 
-    [[nodiscard]] EventManager *GetEventManager() const;
+  [[nodiscard]] EventManager *GetEventManager() const;
 
-    static NetConnection *MakeNetConnection(EventManager *eventManager);
+  static NetConnection *MakeNetConnection(EventManager *eventManager);
 
-    static void DeleteNetConnection(NetConnection *netConnection);
+  static void DeleteNetConnection(NetConnection *netConnection);
 
 private:
-    sptr<NetConnCallbackObserver> observer_;
+  sptr<NetConnCallbackObserver> observer_;
 
-    EventManager *manager_;
+  EventManager *manager_;
 
-    explicit NetConnection(EventManager *eventManager);
+  explicit NetConnection(EventManager *eventManager);
 };
 
 extern std::map<NetConnCallbackObserver *, NetConnection *> NET_CONNECTIONS;

@@ -26,31 +26,30 @@ namespace OHOS {
 namespace Rosen {
 class RSContext;
 
-class RSB_EXPORT RSRenderInteractiveImplictAnimator :
-    public std::enable_shared_from_this<RSRenderInteractiveImplictAnimator> {
+class RSB_EXPORT RSRenderInteractiveImplictAnimator
+    : public std::enable_shared_from_this<RSRenderInteractiveImplictAnimator> {
 public:
-    explicit RSRenderInteractiveImplictAnimator
-        (InteractiveImplictAnimatorId id, const std::weak_ptr<RSContext>& context = {});
-    ~RSRenderInteractiveImplictAnimator() = default;
+  explicit RSRenderInteractiveImplictAnimator(
+      InteractiveImplictAnimatorId id,
+      const std::weak_ptr<RSContext> &context = {});
+  ~RSRenderInteractiveImplictAnimator() = default;
 
-    void AddAnimations(std::vector<std::pair<NodeId, AnimationId>> animations);
-    void PauseAnimator();
-    void ContinueAnimator();
-    void FinishAnimator(RSInteractiveAnimationPosition finishPos);
-    void ReverseAnimator();
-    void SetFractionAnimator(float fraction);
+  void AddAnimations(std::vector<std::pair<NodeId, AnimationId>> animations);
+  void PauseAnimator();
+  void ContinueAnimator();
+  void FinishAnimator(RSInteractiveAnimationPosition finishPos);
+  void ReverseAnimator();
+  void SetFractionAnimator(float fraction);
 
-    inline InteractiveImplictAnimatorId GetId() const
-    {
-        return id_;
-    }
+  inline InteractiveImplictAnimatorId GetId() const { return id_; }
+
 private:
-    RSRenderInteractiveImplictAnimator() = default;
-    InteractiveImplictAnimatorId id_ = 0;
-    std::weak_ptr<RSContext> context_ = {};
-    std::vector<std::pair<NodeId, AnimationId>> animations_ = {};
+  RSRenderInteractiveImplictAnimator() = default;
+  InteractiveImplictAnimatorId id_ = 0;
+  std::weak_ptr<RSContext> context_ = {};
+  std::vector<std::pair<NodeId, AnimationId>> animations_ = {};
 
-    friend class RSContext;
+  friend class RSContext;
 };
 } // namespace Rosen
 } // namespace OHOS

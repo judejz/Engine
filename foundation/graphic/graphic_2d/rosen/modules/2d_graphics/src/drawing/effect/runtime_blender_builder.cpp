@@ -21,17 +21,16 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-RuntimeBlenderBuilder::RuntimeBlenderBuilder(std::shared_ptr<RuntimeEffect> runtimeEffect) noexcept
+RuntimeBlenderBuilder::RuntimeBlenderBuilder(
+    std::shared_ptr<RuntimeEffect> runtimeEffect) noexcept
     : impl_(ImplFactory::CreateRuntimeBlenderBuilderImpl(runtimeEffect)) {}
 
-std::shared_ptr<Blender> RuntimeBlenderBuilder::MakeBlender()
-{
-    return impl_->MakeBlender();
+std::shared_ptr<Blender> RuntimeBlenderBuilder::MakeBlender() {
+  return impl_->MakeBlender();
 }
 
-void RuntimeBlenderBuilder::SetUniform(const std::string& name, float val)
-{
-    impl_->SetUniform(name, val);
+void RuntimeBlenderBuilder::SetUniform(const std::string &name, float val) {
+  impl_->SetUniform(name, val);
 }
 } // namespace Drawing
 } // namespace Rosen

@@ -28,47 +28,45 @@ namespace OHOS::Ace::NG {
 using ScrollOverFunc = std::function<void(double, double)>;
 
 enum class OverScrollState {
-    IDLE = 0,
-    ABSORB,
-    PULL,
-    RECEDE,
+  IDLE = 0,
+  ABSORB,
+  PULL,
+  RECEDE,
 };
 
 class ScrollFadeController : public AceType {
-    DECLARE_ACE_TYPE(ScrollFadeController, AceType);
+  DECLARE_ACE_TYPE(ScrollFadeController, AceType);
 
 public:
-    ScrollFadeController();
-    ~ScrollFadeController();
-    void ProcessAbsorb(double velocity);
-    void ProcessPull(double overDistance, double mainAxisExtent, double crossAxisExtent);
+  ScrollFadeController();
+  ~ScrollFadeController();
+  void ProcessAbsorb(double velocity);
+  void ProcessPull(double overDistance, double mainAxisExtent,
+                   double crossAxisExtent);
 
-    void SetCallback(const ScrollOverFunc& callback)
-    {
-        callback_ = callback;
-    }
+  void SetCallback(const ScrollOverFunc &callback) { callback_ = callback; }
 
 protected:
-    void ChangeState();
-    void SchedulePullHoldTask();
+  void ChangeState();
+  void SchedulePullHoldTask();
 
 private:
-    void Initialize();
-    void ProcessRecede(int32_t duration);
-    void DecelerateListener(double value);
+  void Initialize();
+  void ProcessRecede(int32_t duration);
+  void DecelerateListener(double value);
 
-    double opacity_ = 0.0;
-    double opacityFloor_ = 0.0;
-    double opacityCeil_ = 0.0;
-    double scaleSize_ = 0.0;
-    double scaleSizeFloor_ = 0.0;
-    double scaleSizeCeil_ = 0.0;
-    double pullDistance_ = 0.0;
-    OverScrollState state_ = OverScrollState::IDLE;
-    RefPtr<Animator> controller_;
-    RefPtr<Animation<double>> decele_;
-    ScrollOverFunc callback_;
-    CancelableCallback<void()> pullTask_;
+  double opacity_ = 0.0;
+  double opacityFloor_ = 0.0;
+  double opacityCeil_ = 0.0;
+  double scaleSize_ = 0.0;
+  double scaleSizeFloor_ = 0.0;
+  double scaleSizeCeil_ = 0.0;
+  double pullDistance_ = 0.0;
+  OverScrollState state_ = OverScrollState::IDLE;
+  RefPtr<Animator> controller_;
+  RefPtr<Animation<double>> decele_;
+  ScrollOverFunc callback_;
+  CancelableCallback<void()> pullTask_;
 };
 } // namespace OHOS::Ace::NG
 

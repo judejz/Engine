@@ -24,19 +24,19 @@ namespace OHOS::Ace::NG {
 // not in use
 // Stage using default BoxLayoutAlgorithm
 class [[deprecated]] StageLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(StageLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(StageLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    StageLayoutAlgorithm() = default;
-    ~StageLayoutAlgorithm() override = default;
+  StageLayoutAlgorithm() = default;
+  ~StageLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    SafeAreaInsets childInsets_;
+  SafeAreaInsets childInsets_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(StageLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(StageLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

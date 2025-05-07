@@ -20,17 +20,17 @@
 
 namespace OHOS::Ace::NG {
 class ScrollableAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(ScrollableAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(ScrollableAccessibilityProperty, AccessibilityProperty);
 
 public:
-    ScrollableAccessibilityProperty() = default;
+  ScrollableAccessibilityProperty() = default;
 
-    ~ScrollableAccessibilityProperty() override = default;
+  ~ScrollableAccessibilityProperty() override = default;
 
-    float GetScrollOffSet() const override;
+  float GetScrollOffSet() const override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(ScrollableAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(ScrollableAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

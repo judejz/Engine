@@ -23,37 +23,37 @@
 namespace OHOS::NetManagerStandard {
 class NetAddress final {
 public:
-    enum class Family : uint32_t {
-        IPv4 = 1,
-        IPv6 = 2,
-    };
+  enum class Family : uint32_t {
+    IPv4 = 1,
+    IPv6 = 2,
+  };
 
-    NetAddress();
+  NetAddress();
 
-    ~NetAddress() = default;
+  ~NetAddress() = default;
 
-    void SetAddress(const std::string &address);
+  void SetAddress(const std::string &address);
 
-    void SetFamilyByJsValue(uint32_t family);
+  void SetFamilyByJsValue(uint32_t family);
 
-    void SetFamilyBySaFamily(sa_family_t family);
+  void SetFamilyBySaFamily(sa_family_t family);
 
-    void SetPort(uint16_t port);
+  void SetPort(uint16_t port);
 
-    [[nodiscard]] const std::string &GetAddress() const;
+  [[nodiscard]] const std::string &GetAddress() const;
 
-    [[nodiscard]] uint32_t GetJsValueFamily() const;
+  [[nodiscard]] uint32_t GetJsValueFamily() const;
 
-    [[nodiscard]] sa_family_t GetSaFamily() const;
+  [[nodiscard]] sa_family_t GetSaFamily() const;
 
-    [[nodiscard]] uint16_t GetPort() const;
+  [[nodiscard]] uint16_t GetPort() const;
 
 private:
-    std::string address_;
+  std::string address_;
 
-    Family family_;
+  Family family_;
 
-    uint16_t port_;
+  uint16_t port_;
 };
 } // namespace OHOS::NetManagerStandard
 

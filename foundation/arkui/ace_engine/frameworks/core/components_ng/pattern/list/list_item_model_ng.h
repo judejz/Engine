@@ -25,42 +25,55 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ListItemModelNG : public ListItemModel {
 public:
-    void Create(std::function<void(int32_t)>&& deepRenderFunc, V2::ListItemStyle listItemStyle) override;
-    void Create() override;
-    void OnDidPop() override;
-    void SetBorderRadius(const Dimension& borderRadius) override {}
-    void SetType(const std::string& type) override {}
-    void SetIsLazyCreating(bool isLazy) override {}
-    void SetSticky(V2::StickyMode stickyMode) override;
-    void SetEditMode(uint32_t editMode) override;
-    void SetSelectable(bool selectable) override;
-    void SetSelected(bool selected) override;
-    void SetSelectChangeEvent(std::function<void(bool)>&& changeEvent) override;
-    void SetSwiperAction(std::function<void()>&& startAction, std::function<void()>&& endAction,
-        OnOffsetChangeFunc&& onOffsetChangeFunc, V2::SwipeEdgeEffect edgeEffect) override;
-    void SetSelectCallback(OnSelectFunc&& selectCallback) override;
-    void SetOnDragStart(NG::OnDragStartFunc&& onDragStart) override {}
-    void SetDeleteArea(std::function<void()>&& builderAction, OnDeleteEvent&& onDelete,
-        OnEnterDeleteAreaEvent&& onEnterDeleteArea, OnExitDeleteAreaEvent&& onExitDeleteArea,
-        OnStateChangedEvent&& onStateChangeEvent, const Dimension& length, bool isStartArea) override;
-        
-    static void SetDeleteArea(FrameNode* frameNode, FrameNode* footerNode, OnDeleteEvent&& onDelete,
-        OnEnterDeleteAreaEvent&& onEnterDeleteArea, OnExitDeleteAreaEvent&& onExitDeleteArea,
-        OnStateChangedEvent&& onStateChangeEvent, const Dimension& length, bool isStartArea);
-    static void SetSwiperAction(FrameNode* frameNode, std::function<void()>&& startAction,
-        std::function<void()>&& endAction, OnOffsetChangeFunc&& onOffsetChangeFunc,
-        V2::SwipeEdgeEffect edgeEffect);
-    static void SetSelected(FrameNode* frameNode, bool selected);
-    static void SetSelectable(FrameNode* frameNode, bool selectable);
-    static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
-    static void SetSelectCallback(FrameNode* frameNode, OnSelectFunc&& selectCallback);
+  void Create(std::function<void(int32_t)> &&deepRenderFunc,
+              V2::ListItemStyle listItemStyle) override;
+  void Create() override;
+  void OnDidPop() override;
+  void SetBorderRadius(const Dimension &borderRadius) override {}
+  void SetType(const std::string &type) override {}
+  void SetIsLazyCreating(bool isLazy) override {}
+  void SetSticky(V2::StickyMode stickyMode) override;
+  void SetEditMode(uint32_t editMode) override;
+  void SetSelectable(bool selectable) override;
+  void SetSelected(bool selected) override;
+  void SetSelectChangeEvent(std::function<void(bool)> &&changeEvent) override;
+  void SetSwiperAction(std::function<void()> &&startAction,
+                       std::function<void()> &&endAction,
+                       OnOffsetChangeFunc &&onOffsetChangeFunc,
+                       V2::SwipeEdgeEffect edgeEffect) override;
+  void SetSelectCallback(OnSelectFunc &&selectCallback) override;
+  void SetOnDragStart(NG::OnDragStartFunc &&onDragStart) override {}
+  void SetDeleteArea(std::function<void()> &&builderAction,
+                     OnDeleteEvent &&onDelete,
+                     OnEnterDeleteAreaEvent &&onEnterDeleteArea,
+                     OnExitDeleteAreaEvent &&onExitDeleteArea,
+                     OnStateChangedEvent &&onStateChangeEvent,
+                     const Dimension &length, bool isStartArea) override;
+
+  static void SetDeleteArea(FrameNode *frameNode, FrameNode *footerNode,
+                            OnDeleteEvent &&onDelete,
+                            OnEnterDeleteAreaEvent &&onEnterDeleteArea,
+                            OnExitDeleteAreaEvent &&onExitDeleteArea,
+                            OnStateChangedEvent &&onStateChangeEvent,
+                            const Dimension &length, bool isStartArea);
+  static void SetSwiperAction(FrameNode *frameNode,
+                              std::function<void()> &&startAction,
+                              std::function<void()> &&endAction,
+                              OnOffsetChangeFunc &&onOffsetChangeFunc,
+                              V2::SwipeEdgeEffect edgeEffect);
+  static void SetSelected(FrameNode *frameNode, bool selected);
+  static void SetSelectable(FrameNode *frameNode, bool selectable);
+  static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
+  static void SetSelectCallback(FrameNode *frameNode,
+                                OnSelectFunc &&selectCallback);
+
 private:
-    void InstallSwiperCallBack(RefPtr<ListItemEventHub> eventHub,
-                               OnDeleteEvent&& onDelete,
-                               OnEnterDeleteAreaEvent&& onEnterDeleteArea,
-                               OnExitDeleteAreaEvent&& onExitDeleteArea,
-                               OnStateChangedEvent&& onStateChangeEvent,
-                               bool isStartArea);
+  void InstallSwiperCallBack(RefPtr<ListItemEventHub> eventHub,
+                             OnDeleteEvent &&onDelete,
+                             OnEnterDeleteAreaEvent &&onEnterDeleteArea,
+                             OnExitDeleteAreaEvent &&onExitDeleteArea,
+                             OnStateChangedEvent &&onStateChangeEvent,
+                             bool isStartArea);
 };
 } // namespace OHOS::Ace::NG
 

@@ -19,97 +19,99 @@
 #include "core/components/picker/picker_text_component.h"
 
 namespace OHOS::Ace::Framework {
-void TextPickerModelImpl::Create(RefPtr<PickerTheme> pickerTheme, uint32_t columnKind)
-{
-    (void)columnKind;
-    auto textPicker = AceType::MakeRefPtr<PickerTextComponent>();
-    ViewStackProcessor::GetInstance()->ClaimElementId(textPicker);
+void TextPickerModelImpl::Create(RefPtr<PickerTheme> pickerTheme,
+                                 uint32_t columnKind) {
+  (void)columnKind;
+  auto textPicker = AceType::MakeRefPtr<PickerTextComponent>();
+  ViewStackProcessor::GetInstance()->ClaimElementId(textPicker);
 
-    textPicker->SetIsDialog(false);
-    textPicker->SetHasButtons(false);
-    textPicker->SetTheme(pickerTheme);
-    ViewStackProcessor::GetInstance()->Push(textPicker);
+  textPicker->SetIsDialog(false);
+  textPicker->SetHasButtons(false);
+  textPicker->SetTheme(pickerTheme);
+  ViewStackProcessor::GetInstance()->Push(textPicker);
 }
 
-void TextPickerModelImpl::SetDefaultPickerItemHeight(const Dimension& value)
-{
-    auto textPicker = AceType::DynamicCast<PickerTextComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    textPicker->SetDefaultHeight(true);
-    JSViewSetProperty(&PickerTextComponent::SetColumnHeight, value);
+void TextPickerModelImpl::SetDefaultPickerItemHeight(const Dimension &value) {
+  auto textPicker = AceType::DynamicCast<PickerTextComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  textPicker->SetDefaultHeight(true);
+  JSViewSetProperty(&PickerTextComponent::SetColumnHeight, value);
 }
 
-void TextPickerModelImpl::SetSelected(uint32_t value)
-{
-    JSViewSetProperty(&PickerTextComponent::SetSelected, value);
+void TextPickerModelImpl::SetSelected(uint32_t value) {
+  JSViewSetProperty(&PickerTextComponent::SetSelected, value);
 }
 
-void TextPickerModelImpl::SetRange(const std::vector<NG::RangeContent>& value)
-{
-    if (!value.size()) {
-        return;
-    }
-    std::vector<std::string> textRange;
-    for (auto& range : value) {
-        textRange.emplace_back(range.text_);
-    }
-    JSViewSetProperty(&PickerTextComponent::SetRange, textRange);
+void TextPickerModelImpl::SetRange(const std::vector<NG::RangeContent> &value) {
+  if (!value.size()) {
+    return;
+  }
+  std::vector<std::string> textRange;
+  for (auto &range : value) {
+    textRange.emplace_back(range.text_);
+  }
+  JSViewSetProperty(&PickerTextComponent::SetRange, textRange);
 }
 
-void TextPickerModelImpl::SetOnCascadeChange(TextCascadeChangeEvent&& onChange)
-{
-    auto func = onChange;
-    auto onChangeEvent = [func](const std::string& value, const double& index) {
-        std::vector<std::string> changeValue { value };
-        std::vector<double> changeIndex { index };
-        func(changeValue, changeIndex);
-    };
-    JSViewSetProperty(&PickerBaseComponent::SetOnTextChange, std::move(onChangeEvent));
+void TextPickerModelImpl::SetOnCascadeChange(
+    TextCascadeChangeEvent &&onChange) {
+  auto func = onChange;
+  auto onChangeEvent = [func](const std::string &value, const double &index) {
+    std::vector<std::string> changeValue{value};
+    std::vector<double> changeIndex{index};
+    func(changeValue, changeIndex);
+  };
+  JSViewSetProperty(&PickerBaseComponent::SetOnTextChange,
+                    std::move(onChangeEvent));
 }
 
-void TextPickerModelImpl::SetBackgroundColor(const Color& color)
-{
-    auto pickerBase = AceType::DynamicCast<PickerBaseComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (!pickerBase) {
-        LOGE("PickerBaseComponent is null");
-        return;
-    }
+void TextPickerModelImpl::SetBackgroundColor(const Color &color) {
+  auto pickerBase = AceType::DynamicCast<PickerBaseComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (!pickerBase) {
+    LOGE("PickerBaseComponent is null");
+    return;
+  }
 
-    pickerBase->SetHasBackgroundColor(true);
+  pickerBase->SetHasBackgroundColor(true);
 }
 
-RefPtr<AceType> TextPickerDialogModelImpl::CreateObject()
-{
-    return AceType::MakeRefPtr<PickerTextComponent>();
+RefPtr<AceType> TextPickerDialogModelImpl::CreateObject() {
+  return AceType::MakeRefPtr<PickerTextComponent>();
 }
 
-void TextPickerDialogModelImpl::SetTextPickerDialogShow(RefPtr<AceType>& PickerText,
-    NG::TextPickerSettingData& settingData, std::function<void()>&& onCancel,
-    std::function<void(const std::string&)>&& onAccept, std::function<void(const std::string&)>&& onChange,
-    TextPickerDialog& textPickerDialog, TextPickerDialogEvent& textPickerDialogEvent,
-    const std::vector<ButtonInfo>& buttonInfos)
-{
-    auto pickerText = AceType::DynamicCast<PickerTextComponent>(PickerText);
-    pickerText->SetIsDialog(true);
-    pickerText->SetIsCreateDialogComponent(true);
-    if (textPickerDialog.isDefaultHeight == true) {
-        pickerText->SetColumnHeight(textPickerDialog.height);
-        pickerText->SetDefaultHeight(true);
-    }
-    pickerText->SetSelected(textPickerDialog.selectedValue);
-    pickerText->SetRange(textPickerDialog.getRangeVector);
+void TextPickerDialogModelImpl::SetTextPickerDialogShow(
+    RefPtr<AceType> &PickerText, NG::TextPickerSettingData &settingData,
+    std::function<void()> &&onCancel,
+    std::function<void(const std::string &)> &&onAccept,
+    std::function<void(const std::string &)> &&onChange,
+    TextPickerDialog &textPickerDialog,
+    TextPickerDialogEvent &textPickerDialogEvent,
+    const std::vector<ButtonInfo> &buttonInfos) {
+  auto pickerText = AceType::DynamicCast<PickerTextComponent>(PickerText);
+  pickerText->SetIsDialog(true);
+  pickerText->SetIsCreateDialogComponent(true);
+  if (textPickerDialog.isDefaultHeight == true) {
+    pickerText->SetColumnHeight(textPickerDialog.height);
+    pickerText->SetDefaultHeight(true);
+  }
+  pickerText->SetSelected(textPickerDialog.selectedValue);
+  pickerText->SetRange(textPickerDialog.getRangeVector);
 
-    DialogProperties properties {};
-    properties.alignment = Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN) ? DialogAlignment::CENTER
-                                                                                          : DialogAlignment::DEFAULT;
-    properties.customComponent = pickerText;
-    properties.customStyle = true;
-    auto acceptId = EventMarker(std::move(onAccept));
-    pickerText->SetDialogAcceptEvent(acceptId);
-    auto cancelId = EventMarker(std::move(onCancel));
-    pickerText->SetDialogCancelEvent(cancelId);
-    auto changeId = EventMarker(std::move(onChange));
-    pickerText->SetDialogChangeEvent(changeId);
-    pickerText->SetDialogName("pickerTextDialog");
-    pickerText->OpenDialog(properties);
+  DialogProperties properties{};
+  properties.alignment =
+      Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN)
+          ? DialogAlignment::CENTER
+          : DialogAlignment::DEFAULT;
+  properties.customComponent = pickerText;
+  properties.customStyle = true;
+  auto acceptId = EventMarker(std::move(onAccept));
+  pickerText->SetDialogAcceptEvent(acceptId);
+  auto cancelId = EventMarker(std::move(onCancel));
+  pickerText->SetDialogCancelEvent(cancelId);
+  auto changeId = EventMarker(std::move(onChange));
+  pickerText->SetDialogChangeEvent(changeId);
+  pickerText->SetDialogName("pickerTextDialog");
+  pickerText->OpenDialog(properties);
 }
 } // namespace OHOS::Ace::Framework

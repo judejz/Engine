@@ -21,59 +21,62 @@
 
 namespace OHOS::Ace::Framework {
 
-void RectModelImpl::Create()
-{
-    RefPtr<ShapeComponent> rectComponent = AceType::MakeRefPtr<OHOS::Ace::ShapeComponent>(ShapeType::RECT);
-    ViewStackProcessor::GetInstance()->ClaimElementId(rectComponent);
-    ViewStackProcessor::GetInstance()->Push(rectComponent);
+void RectModelImpl::Create() {
+  RefPtr<ShapeComponent> rectComponent =
+      AceType::MakeRefPtr<OHOS::Ace::ShapeComponent>(ShapeType::RECT);
+  ViewStackProcessor::GetInstance()->ClaimElementId(rectComponent);
+  ViewStackProcessor::GetInstance()->Push(rectComponent);
 }
 
-void RectModelImpl::SetRadiusWidth(const Dimension& value)
-{
-    auto stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(stack->GetMainComponent());
-    if (!component) {
-        LOGE("shapeComponent is null");
-        return;
-    }
-    AnimationOption option = stack->GetImplicitAnimationOption();
-    component->SetRadiusWidth(value, option);
+void RectModelImpl::SetRadiusWidth(const Dimension &value) {
+  auto stack = ViewStackProcessor::GetInstance();
+  auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(
+      stack->GetMainComponent());
+  if (!component) {
+    LOGE("shapeComponent is null");
+    return;
+  }
+  AnimationOption option = stack->GetImplicitAnimationOption();
+  component->SetRadiusWidth(value, option);
 }
 
-void RectModelImpl::SetRadiusHeight(const Dimension& value)
-{
-    auto stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(stack->GetMainComponent());
-    if (!component) {
-        LOGE("shapeComponent is null");
-        return;
-    }
-    AnimationOption option = stack->GetImplicitAnimationOption();
-    component->SetRadiusHeight(value, option);
+void RectModelImpl::SetRadiusHeight(const Dimension &value) {
+  auto stack = ViewStackProcessor::GetInstance();
+  auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(
+      stack->GetMainComponent());
+  if (!component) {
+    LOGE("shapeComponent is null");
+    return;
+  }
+  AnimationOption option = stack->GetImplicitAnimationOption();
+  component->SetRadiusHeight(value, option);
 }
 
-void RectModelImpl::SetRadiusValue(const Dimension& radiusX, const Dimension& radiusY, int32_t index)
-{
-    auto stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(stack->GetMainComponent());
-    AnimationOption option = ViewStackProcessor::GetInstance()->GetImplicitAnimationOption();
-    Radius newRadius = Radius(AnimatableDimension(radiusX, option), AnimatableDimension(radiusY, option));
-    switch (index) {
-        case TOP_LEFT_RADIUS:
-            component->SetTopLeftRadius(newRadius);
-            break;
-        case TOP_RIGHT_RADIUS:
-            component->SetTopRightRadius(newRadius);
-            break;
-        case BOTTOM_RIGHT_RADIUS:
-            component->SetBottomRightRadius(newRadius);
-            break;
-        case BOTTOM_LEFT_RADIUS:
-            component->SetBottomLeftRadius(newRadius);
-            break;
-        default:
-            break;
-    }
+void RectModelImpl::SetRadiusValue(const Dimension &radiusX,
+                                   const Dimension &radiusY, int32_t index) {
+  auto stack = ViewStackProcessor::GetInstance();
+  auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(
+      stack->GetMainComponent());
+  AnimationOption option =
+      ViewStackProcessor::GetInstance()->GetImplicitAnimationOption();
+  Radius newRadius = Radius(AnimatableDimension(radiusX, option),
+                            AnimatableDimension(radiusY, option));
+  switch (index) {
+  case TOP_LEFT_RADIUS:
+    component->SetTopLeftRadius(newRadius);
+    break;
+  case TOP_RIGHT_RADIUS:
+    component->SetTopRightRadius(newRadius);
+    break;
+  case BOTTOM_RIGHT_RADIUS:
+    component->SetBottomRightRadius(newRadius);
+    break;
+  case BOTTOM_LEFT_RADIUS:
+    component->SetBottomLeftRadius(newRadius);
+    break;
+  default:
+    break;
+  }
 }
 
 } // namespace OHOS::Ace::Framework

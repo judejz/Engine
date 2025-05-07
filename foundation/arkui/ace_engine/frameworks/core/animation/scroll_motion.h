@@ -24,59 +24,57 @@ namespace OHOS::Ace {
 
 class ACE_EXPORT ExtentPair {
 public:
-    ExtentPair(double leading, double trailing) : leading_(leading), trailing_(trailing) {}
-    ExtentPair() = delete;
-    ~ExtentPair() = default;
+  ExtentPair(double leading, double trailing)
+      : leading_(leading), trailing_(trailing) {}
+  ExtentPair() = delete;
+  ~ExtentPair() = default;
 
-    double Leading() const
-    {
-        return leading_;
-    }
+  double Leading() const { return leading_; }
 
-    double Trailing() const
-    {
-        return trailing_;
-    }
+  double Trailing() const { return trailing_; }
 
 private:
-    double leading_ = 0.0;
-    double trailing_ = 0.0;
+  double leading_ = 0.0;
+  double trailing_ = 0.0;
 };
 
 class ACE_EXPORT ScrollMotion : public Motion {
 public:
-    ScrollMotion(double position, double velocity, const ExtentPair& extent, const ExtentPair& initExtent,
-        const RefPtr<SpringProperty>& spring);
-    ~ScrollMotion() override = default;
+  ScrollMotion(double position, double velocity, const ExtentPair &extent,
+               const ExtentPair &initExtent,
+               const RefPtr<SpringProperty> &spring);
+  ~ScrollMotion() override = default;
 
-    double GetCurrentPosition() override;
-    double GetCurrentVelocity() override;
-    bool IsCompleted() override;
+  double GetCurrentPosition() override;
+  double GetCurrentVelocity() override;
+  bool IsCompleted() override;
 
-    // Perform motion in each timestamp
-    void Move(float offsetTime) override;
+  // Perform motion in each timestamp
+  void Move(float offsetTime) override;
 
-    bool IsValid() const;
+  bool IsValid() const;
 
 private:
-    RefPtr<ScrollSpringMotion> MakeUnderScrollMotion(double position, double velocity)
-    {
-        return AceType::MakeRefPtr<ScrollSpringMotion>(position, leadingExtent_, velocity, spring_);
-    }
+  RefPtr<ScrollSpringMotion> MakeUnderScrollMotion(double position,
+                                                   double velocity) {
+    return AceType::MakeRefPtr<ScrollSpringMotion>(position, leadingExtent_,
+                                                   velocity, spring_);
+  }
 
-    RefPtr<ScrollSpringMotion> MakeOverScrollMotion(double position, double velocity)
-    {
-        return AceType::MakeRefPtr<ScrollSpringMotion>(position, trailingExtent_, velocity, spring_);
-    }
+  RefPtr<ScrollSpringMotion> MakeOverScrollMotion(double position,
+                                                  double velocity) {
+    return AceType::MakeRefPtr<ScrollSpringMotion>(position, trailingExtent_,
+                                                   velocity, spring_);
+  }
 
-    // init position
-    const double position_ { 0.0 };
-    // init velocity
-    const double velocity_ { 0.0 };
-    double leadingExtent_ { 0.0 };
-    double trailingExtent_ { 0.0 };
-    RefPtr<SpringProperty> spring_;
-    RefPtr<ScrollSpringMotion> springMotion_;
+  // init position
+  const double position_{0.0};
+  // init velocity
+  const double velocity_{0.0};
+  double leadingExtent_{0.0};
+  double trailingExtent_{0.0};
+  RefPtr<SpringProperty> spring_;
+  RefPtr<ScrollSpringMotion> springMotion_;
 };
 
 } // namespace OHOS::Ace

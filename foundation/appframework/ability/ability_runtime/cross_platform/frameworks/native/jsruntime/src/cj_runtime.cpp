@@ -16,15 +16,15 @@
 #include "cj_runtime.h"
 
 #include <dlfcn.h>
-#include <unistd.h>
 #include <filesystem>
 #include <regex>
+#include <unistd.h>
 
 #include <dirent.h>
 #include <sys/stat.h>
 
-#include "cj_envsetup.h"
 #include "cj_environment.h"
+#include "cj_envsetup.h"
 #include "hilog.h"
 // #include "hilog_tag_wrapper.h"
 // #include "hdc_register.h"
@@ -47,7 +47,8 @@ const std::string DEBUGGER = "@Debugger";
 const std::string SANDBOX_LIB_PATH = "/data/storage/el1/bundle/libs/arm64";
 const std::string CJ_RT_PATH = SANDBOX_LIB_PATH + "/runtime";
 const std::string CJ_LIB_PATH = SANDBOX_LIB_PATH + "/ohos";
-const std::string CJ_SYSLIB_PATH = "/system/lib64:/system/lib64/platformsdk:/system/lib64/module:/system/lib64/ndk";
+const std::string CJ_SYSLIB_PATH = "/system/lib64:/system/lib64/platformsdk:/"
+                                   "system/lib64/module:/system/lib64/ndk";
 const std::string CJ_CHIPSDK_PATH = "/system/lib64/chipset-pub-sdk";
 } // namespace
 
@@ -55,135 +56,134 @@ const std::string CJ_CHIPSDK_PATH = "/system/lib64/chipset-pub-sdk";
 // #define GET_ENV_INS_NAME "OHOS_GetCJEnvInstance"
 
 namespace OHOS {
-CJEnvMethods* CJEnv::LoadInstance()
-{
-    return OHOS_GetCJEnvInstance();
-    // auto handle = dlopen(LIB_NAME, RTLD_NOW);
-    // if (!handle) {
-    //     HILOG_ERROR("dlopen failed %{public}s, %{public}s", LIB_NAME, dlerror());
-    //     return nullptr;
-    // }
-    // auto symbol = dlsym(handle, GET_ENV_INS_NAME);
-    // if (!symbol) {
-    //     HILOG_ERROR("dlsym failed %{public}s, %{public}s", GET_ENV_INS_NAME, dlerror());
-    //     dlclose(handle);
-    //     return nullptr;
-    // }
-    // auto func = reinterpret_cast<CJEnvMethods* (*)()>(symbol);
-    // return func();
+CJEnvMethods *CJEnv::LoadInstance() {
+  return OHOS_GetCJEnvInstance();
+  // auto handle = dlopen(LIB_NAME, RTLD_NOW);
+  // if (!handle) {
+  //     HILOG_ERROR("dlopen failed %{public}s, %{public}s", LIB_NAME,
+  //     dlerror()); return nullptr;
+  // }
+  // auto symbol = dlsym(handle, GET_ENV_INS_NAME);
+  // if (!symbol) {
+  //     HILOG_ERROR("dlsym failed %{public}s, %{public}s", GET_ENV_INS_NAME,
+  //     dlerror()); dlclose(handle); return nullptr;
+  // }
+  // auto func = reinterpret_cast<CJEnvMethods* (*)()>(symbol);
+  // return func();
 }
-}
+} // namespace OHOS
 AppLibPathVec CJRuntime::appLibPaths_;
 
-std::unique_ptr<CJRuntime> CJRuntime::Create(const Options& options)
-{
-    auto instance = std::make_unique<CJRuntime>();
-    if (!instance || !instance->Initialize(options)) {
-        return nullptr;
-    }
-    return instance;
+std::unique_ptr<CJRuntime> CJRuntime::Create(const Options &options) {
+  auto instance = std::make_unique<CJRuntime>();
+  if (!instance || !instance->Initialize(options)) {
+    return nullptr;
+  }
+  return instance;
 }
 
-void CJRuntime::SetAppLibPath(const AppLibPathMap& appLibPaths)
-{
-    std::string appPath = "";
-    for (const auto& kv : appLibPaths) {
-        for (const auto& libPath : kv.second) {
-            HILOG_DEBUG("SetCJAppLibPath: %{public}s.", libPath.c_str());
-            CJRuntime::appLibPaths_.emplace_back(libPath);
-            appPath += appPath.empty() ? libPath : ":" + libPath;
-        }
+void CJRuntime::SetAppLibPath(const AppLibPathMap &appLibPaths) {
+  std::string appPath = "";
+  for (const auto &kv : appLibPaths) {
+    for (const auto &libPath : kv.second) {
+      HILOG_DEBUG("SetCJAppLibPath: %{public}s.", libPath.c_str());
+      CJRuntime::appLibPaths_.emplace_back(libPath);
+      appPath += appPath.empty() ? libPath : ":" + libPath;
     }
-    auto cjEnv = OHOS::CJEnv::LoadInstance();
-    if (cjEnv == nullptr) {
-        HILOG_ERROR("CJEnv LoadInstance failed.");
-        return;
-    }
-    cjEnv->initCJChipSDKNS(CJ_CHIPSDK_PATH);
-    cjEnv->initCJAppNS(appPath);
-    cjEnv->initCJSDKNS(CJ_RT_PATH + ":" + CJ_LIB_PATH);
-    cjEnv->initCJSysNS(CJ_SYSLIB_PATH);
+  }
+  auto cjEnv = OHOS::CJEnv::LoadInstance();
+  if (cjEnv == nullptr) {
+    HILOG_ERROR("CJEnv LoadInstance failed.");
+    return;
+  }
+  cjEnv->initCJChipSDKNS(CJ_CHIPSDK_PATH);
+  cjEnv->initCJAppNS(appPath);
+  cjEnv->initCJSDKNS(CJ_RT_PATH + ":" + CJ_LIB_PATH);
+  cjEnv->initCJSysNS(CJ_SYSLIB_PATH);
 }
 
-bool CJRuntime::Initialize(const Options& options)
-{
-    if (options.lang != GetLanguage()) {
-        HILOG_ERROR("CJRuntime Initialize fail, language mismatch");
-        return false;
-    }
-    auto cjEnv = OHOS::CJEnv::LoadInstance();
-    if (cjEnv == nullptr) {
-        HILOG_ERROR("CJEnv LoadInstance failed.");
-        return false;
-    }
-    if (!cjEnv->startRuntime()) {
-        HILOG_ERROR("start cj runtime failed");
-        return false;
-    }
-    if (!cjEnv->startUIScheduler()) {
-        HILOG_ERROR("start cj ui context failed");
-        return false;
-    }
-    if (!LoadCJAppLibrary(CJRuntime::appLibPaths_)) {
-        HILOG_ERROR("CJRuntime::Initialize fail, load app library fail.");
-        return false;
-    }
-    bundleName_ = options.bundleName;
-    // instanceId_ = static_cast<uint32_t>(getproctid());
-    return true;
+bool CJRuntime::Initialize(const Options &options) {
+  if (options.lang != GetLanguage()) {
+    HILOG_ERROR("CJRuntime Initialize fail, language mismatch");
+    return false;
+  }
+  auto cjEnv = OHOS::CJEnv::LoadInstance();
+  if (cjEnv == nullptr) {
+    HILOG_ERROR("CJEnv LoadInstance failed.");
+    return false;
+  }
+  if (!cjEnv->startRuntime()) {
+    HILOG_ERROR("start cj runtime failed");
+    return false;
+  }
+  if (!cjEnv->startUIScheduler()) {
+    HILOG_ERROR("start cj ui context failed");
+    return false;
+  }
+  if (!LoadCJAppLibrary(CJRuntime::appLibPaths_)) {
+    HILOG_ERROR("CJRuntime::Initialize fail, load app library fail.");
+    return false;
+  }
+  bundleName_ = options.bundleName;
+  // instanceId_ = static_cast<uint32_t>(getproctid());
+  return true;
 }
 
-void CJRuntime::RegisterUncaughtExceptionHandler(const CJUncaughtExceptionInfo& uncaughtExceptionInfo)
-{
-    auto cjEnv = OHOS::CJEnv::LoadInstance();
-    if (cjEnv == nullptr) {
-        HILOG_ERROR("CJEnv LoadInstance failed.");
-        return;
-    }
-    cjEnv->registerCJUncaughtExceptionHandler(uncaughtExceptionInfo);
+void CJRuntime::RegisterUncaughtExceptionHandler(
+    const CJUncaughtExceptionInfo &uncaughtExceptionInfo) {
+  auto cjEnv = OHOS::CJEnv::LoadInstance();
+  if (cjEnv == nullptr) {
+    HILOG_ERROR("CJEnv LoadInstance failed.");
+    return;
+  }
+  cjEnv->registerCJUncaughtExceptionHandler(uncaughtExceptionInfo);
 }
 
-bool CJRuntime::IsCJAbility(const std::string& info)
-{
-    // in cj application, the srcEntry format should be packageName.AbilityClassName.
-    std::string pattern = "^([a-zA-Z0-9_]+\\.)+[a-zA-Z0-9_]+$";
-    return std::regex_match(info, std::regex(pattern));
+bool CJRuntime::IsCJAbility(const std::string &info) {
+  // in cj application, the srcEntry format should be
+  // packageName.AbilityClassName.
+  std::string pattern = "^([a-zA-Z0-9_]+\\.)+[a-zA-Z0-9_]+$";
+  return std::regex_match(info, std::regex(pattern));
 }
 
-bool CJRuntime::LoadCJAppLibrary(const AppLibPathVec& appLibPaths)
-{
-    auto cjEnv = OHOS::CJEnv::LoadInstance();
-    if (cjEnv == nullptr) {
-        HILOG_ERROR("CJEnv LoadInstance failed.");
-        return false;
-    }
-    // [TEMP] According to the convention, the names of cj generated products must contain the following keywords
-    const char* libName = "libohos_app_cangjie_entry.so";
-    void* handle = cjEnv->loadCJLibrary(libName);
-    if (handle == nullptr) {
-        char* errMsg = dlerror();
-        HILOG_ERROR("Failed to load %{public}s : reason: %{public}s.", libName, errMsg ? errMsg : "null");
-        return false;
-    }
+bool CJRuntime::LoadCJAppLibrary(const AppLibPathVec &appLibPaths) {
+  auto cjEnv = OHOS::CJEnv::LoadInstance();
+  if (cjEnv == nullptr) {
+    HILOG_ERROR("CJEnv LoadInstance failed.");
+    return false;
+  }
+  // [TEMP] According to the convention, the names of cj generated products must
+  // contain the following keywords
+  const char *libName = "libohos_app_cangjie_entry.so";
+  void *handle = cjEnv->loadCJLibrary(libName);
+  if (handle == nullptr) {
+    char *errMsg = dlerror();
+    HILOG_ERROR("Failed to load %{public}s : reason: %{public}s.", libName,
+                errMsg ? errMsg : "null");
+    return false;
+  }
 
-    // void* handle = nullptr;
-    // for (const auto& libPath : appLibPaths) {
-    //     for (auto& itor : std::filesystem::directory_iterator(libPath)) {
-    //         // According to the convention, the names of cj generated products must contain the following keywords
-    //         if (itor.path().string().find("ohos_app_cangjie") == std::string::npos) {
-    //             continue;
-    //         }
-    //         handle = cjEnv->loadCJLibrary(itor.path().c_str());
-    //         if (handle == nullptr) {
-    //             char* errMsg = dlerror();
-    //             TAG_LOGE(AAFwkTag::CJRUNTIME,
-    //                 "Failed to load %{public}s : reason: %{public}s.", itor.path().c_str(), errMsg ? errMsg : "null");
-    //             return false;
-    //         }
-    //     }
-    // }
-    appLibLoaded_ = true;
-    return true;
+  // void* handle = nullptr;
+  // for (const auto& libPath : appLibPaths) {
+  //     for (auto& itor : std::filesystem::directory_iterator(libPath)) {
+  //         // According to the convention, the names of cj generated products
+  //         must contain the following keywords if
+  //         (itor.path().string().find("ohos_app_cangjie") ==
+  //         std::string::npos) {
+  //             continue;
+  //         }
+  //         handle = cjEnv->loadCJLibrary(itor.path().c_str());
+  //         if (handle == nullptr) {
+  //             char* errMsg = dlerror();
+  //             TAG_LOGE(AAFwkTag::CJRUNTIME,
+  //                 "Failed to load %{public}s : reason: %{public}s.",
+  //                 itor.path().c_str(), errMsg ? errMsg : "null");
+  //             return false;
+  //         }
+  //     }
+  // }
+  appLibLoaded_ = true;
+  return true;
 }
 
 // void CJRuntime::SetAsanVersion()
@@ -226,27 +226,35 @@ bool CJRuntime::LoadCJAppLibrary(const AppLibPathVec& appLibPaths)
 //     bool isStartWithDebug = dOption.isStartWithDebug;
 //     bool isDebugApp = dOption.isDebugApp;
 //     const std::string bundleName = bundleName_;
-//     std::string inputProcessName = bundleName_ != dOption.processName ? dOption.processName : "";
+//     std::string inputProcessName = bundleName_ != dOption.processName ?
+//     dOption.processName : "";
 
-//     TAG_LOGI(AAFwkTag::CJRUNTIME, "StartDebugMode %{public}s", bundleName_.c_str());
+//     TAG_LOGI(AAFwkTag::CJRUNTIME, "StartDebugMode %{public}s",
+//     bundleName_.c_str());
 
-//     HdcRegister::Get().StartHdcRegister(bundleName_, inputProcessName, isDebugApp,
-//         [bundleName, isStartWithDebug, isDebugApp](int socketFd, std::string option) {
+//     HdcRegister::Get().StartHdcRegister(bundleName_, inputProcessName,
+//     isDebugApp,
+//         [bundleName, isStartWithDebug, isDebugApp](int socketFd, std::string
+//         option) {
 //             TAG_LOGI(AAFwkTag::CJRUNTIME,
-//                 "HdcRegister callback is call, socket fd is %{public}d, option is %{public}s.",
-//                 socketFd, option.c_str());
+//                 "HdcRegister callback is call, socket fd is %{public}d,
+//                 option is %{public}s.", socketFd, option.c_str());
 //             if (option.find(DEBUGGER) == std::string::npos) {
 //                 if (!isDebugApp) {
 //                     ConnectServerManager::Get().StopConnectServer(false);
 //                 }
-//                 ConnectServerManager::Get().SendDebuggerInfo(isStartWithDebug, isDebugApp);
-//                 ConnectServerManager::Get().StartConnectServer(bundleName, socketFd, false);
+//                 ConnectServerManager::Get().SendDebuggerInfo(isStartWithDebug,
+//                 isDebugApp);
+//                 ConnectServerManager::Get().StartConnectServer(bundleName,
+//                 socketFd, false);
 //             } else {
-//                 HILOG_ERROR("debugger service unexpected option: %{public}s", option.c_str());
+//                 HILOG_ERROR("debugger service unexpected option: %{public}s",
+//                 option.c_str());
 //             }
 //         });
 //     if (isDebugApp) {
-//         ConnectServerManager::Get().StartConnectServer(bundleName_, -1, true);
+//         ConnectServerManager::Get().StartConnectServer(bundleName_, -1,
+//         true);
 //     }
 //     ConnectServerManager::Get().AddInstance(instanceId_, instanceId_);
 
@@ -263,7 +271,6 @@ bool CJRuntime::LoadCJAppLibrary(const AppLibPathVec& appLibPaths)
 //     return cjEnv->startDebugger();
 // }
 
-void CJRuntime::UnLoadCJAppLibrary()
-{
-    HILOG_INFO("UnLoadCJAppLibrary not support yet");
+void CJRuntime::UnLoadCJAppLibrary() {
+  HILOG_INFO("UnLoadCJAppLibrary not support yet");
 }

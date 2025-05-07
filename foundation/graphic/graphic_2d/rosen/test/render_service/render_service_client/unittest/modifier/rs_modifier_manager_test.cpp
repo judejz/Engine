@@ -15,10 +15,10 @@
 
 #include "gtest/gtest.h"
 
-#include "modifier/rs_modifier_manager.h"
 #include "animation/rs_render_animation.h"
 #include "command/rs_animation_command.h"
 #include "command/rs_message_processor.h"
+#include "modifier/rs_modifier_manager.h"
 #include "modifier/rs_property_modifier.h"
 
 using namespace testing;
@@ -27,10 +27,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSModifierManagerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSModifierManagerTest::SetUpTestCase() {}
@@ -43,10 +43,9 @@ void RSModifierManagerTest::TearDown() {}
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSModifierManagerTest, CreateDrawingContextTest, TestSize.Level1)
-{
-    RSModifierManager rsModifierManager;
-    rsModifierManager.Draw();
+HWTEST_F(RSModifierManagerTest, CreateDrawingContextTest, TestSize.Level1) {
+  RSModifierManager rsModifierManager;
+  rsModifierManager.Draw();
 }
 
 /**
@@ -55,14 +54,13 @@ HWTEST_F(RSModifierManagerTest, CreateDrawingContextTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9VXLH
  */
-HWTEST_F(RSModifierManagerTest, GetFrameRateRangeTest, TestSize.Level1)
-{
-    auto manager = std::make_shared<RSModifierManager>();
-    manager->GetFrameRateRange();
-    EXPECT_FALSE(manager->rateDecider_.frameRateRange_.min_);
+HWTEST_F(RSModifierManagerTest, GetFrameRateRangeTest, TestSize.Level1) {
+  auto manager = std::make_shared<RSModifierManager>();
+  manager->GetFrameRateRange();
+  EXPECT_FALSE(manager->rateDecider_.frameRateRange_.min_);
 
-    manager->GetFrameRateRange();
-    EXPECT_TRUE(manager);
+  manager->GetFrameRateRange();
+  EXPECT_TRUE(manager);
 }
 
 /**
@@ -70,26 +68,27 @@ HWTEST_F(RSModifierManagerTest, GetFrameRateRangeTest, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSModifierManagerTest, RemoveAnimationTest, TestSize.Level1)
-{
-    uint64_t ANIMATION_ID = 100;
-    uint64_t PROPERTY_ID = 101;
-    uint64_t PREFERRED = 120;
-    auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
-    auto renderCurveAnimation =
-        std::make_shared<RSRenderCurveAnimation>(ANIMATION_ID, PROPERTY_ID, property, property1, property2);
-    AnimationId key = renderCurveAnimation->GetAnimationId();
+HWTEST_F(RSModifierManagerTest, RemoveAnimationTest, TestSize.Level1) {
+  uint64_t ANIMATION_ID = 100;
+  uint64_t PROPERTY_ID = 101;
+  uint64_t PREFERRED = 120;
+  auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
+  auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
+      ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+  AnimationId key = renderCurveAnimation->GetAnimationId();
 
-    RSModifierManager rsModifierManager;
-    rsModifierManager.SetFrameRateGetFunc(
-        [PREFERRED](const RSPropertyUnit unit, float velocity) -> int32_t {return PREFERRED;});
-    rsModifierManager.AddAnimation(renderCurveAnimation);
-    renderCurveAnimation->Start();
-    ASSERT_EQ(rsModifierManager.HasUIRunningAnimation(), true);
-    rsModifierManager.RemoveAnimation(key);
-    ASSERT_EQ(rsModifierManager.HasUIRunningAnimation(), false);
+  RSModifierManager rsModifierManager;
+  rsModifierManager.SetFrameRateGetFunc(
+      [PREFERRED](const RSPropertyUnit unit, float velocity) -> int32_t {
+        return PREFERRED;
+      });
+  rsModifierManager.AddAnimation(renderCurveAnimation);
+  renderCurveAnimation->Start();
+  ASSERT_EQ(rsModifierManager.HasUIRunningAnimation(), true);
+  rsModifierManager.RemoveAnimation(key);
+  ASSERT_EQ(rsModifierManager.HasUIRunningAnimation(), false);
 }
 
 /**
@@ -97,12 +96,11 @@ HWTEST_F(RSModifierManagerTest, RemoveAnimationTest, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSModifierManagerTest, IsDisplaySyncEnabled, TestSize.Level1)
-{
-    RSModifierManager rsModifierManager;
-    ASSERT_EQ(rsModifierManager.IsDisplaySyncEnabled(), false);
-    rsModifierManager.SetDisplaySyncEnable(true);
-    ASSERT_EQ(rsModifierManager.IsDisplaySyncEnabled(), true);
+HWTEST_F(RSModifierManagerTest, IsDisplaySyncEnabled, TestSize.Level1) {
+  RSModifierManager rsModifierManager;
+  ASSERT_EQ(rsModifierManager.IsDisplaySyncEnabled(), false);
+  rsModifierManager.SetDisplaySyncEnable(true);
+  ASSERT_EQ(rsModifierManager.IsDisplaySyncEnabled(), true);
 }
 
 /**
@@ -110,14 +108,14 @@ HWTEST_F(RSModifierManagerTest, IsDisplaySyncEnabled, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSModifierManagerTest, JudgeAnimateWhetherSkip, TestSize.Level1)
-{
-    RSModifierManager rsModifierManager;
-    AnimationId animId = 0;
-    int64_t time = 1111111111111;
-    int64_t vsyncPeriod = 11718750;
-    auto isSkip = rsModifierManager.JudgeAnimateWhetherSkip(animId, time, vsyncPeriod);
-    ASSERT_EQ(isSkip, false);
+HWTEST_F(RSModifierManagerTest, JudgeAnimateWhetherSkip, TestSize.Level1) {
+  RSModifierManager rsModifierManager;
+  AnimationId animId = 0;
+  int64_t time = 1111111111111;
+  int64_t vsyncPeriod = 11718750;
+  auto isSkip =
+      rsModifierManager.JudgeAnimateWhetherSkip(animId, time, vsyncPeriod);
+  ASSERT_EQ(isSkip, false);
 }
 
 /**
@@ -125,12 +123,12 @@ HWTEST_F(RSModifierManagerTest, JudgeAnimateWhetherSkip, TestSize.Level1)
  * @tc.desc: test results of UnregisterSpringAnimation
  * @tc.type: FUNC
  */
-HWTEST_F(RSModifierManagerTest, UnregisterSpringAnimationTest001, TestSize.Level1)
-{
-    RSModifierManager rsModifierManager;
-    PropertyId propertyId = 0;
-    AnimationId animId = 0;
-    rsModifierManager.UnregisterSpringAnimation(propertyId, animId);
-    ASSERT_NE(propertyId, 10);
+HWTEST_F(RSModifierManagerTest, UnregisterSpringAnimationTest001,
+         TestSize.Level1) {
+  RSModifierManager rsModifierManager;
+  PropertyId propertyId = 0;
+  AnimationId animId = 0;
+  rsModifierManager.UnregisterSpringAnimation(propertyId, animId);
+  ASSERT_NE(propertyId, 10);
 }
 } // namespace OHOS::Rosen

@@ -14,8 +14,8 @@
  */
 #include <memory>
 
-#include "gtest/gtest.h"
 #include "gmock/gmock.h"
+#include "gtest/gtest.h"
 
 #include "mock_ui_service_mgr_stub.h"
 
@@ -32,22 +32,18 @@ using ::testing::_;
 
 class UIServiceMgrProxyTest : public testing::Test {
 public:
-    UIServiceMgrProxyTest() = default;
-    virtual ~UIServiceMgrProxyTest() = default;
+  UIServiceMgrProxyTest() = default;
+  virtual ~UIServiceMgrProxyTest() = default;
 
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
-void UIServiceMgrProxyTest::SetUpTestCase(void)
-{}
-void UIServiceMgrProxyTest::TearDownTestCase(void)
-{}
-void UIServiceMgrProxyTest::SetUp()
-{}
-void UIServiceMgrProxyTest::TearDown()
-{}
+void UIServiceMgrProxyTest::SetUpTestCase(void) {}
+void UIServiceMgrProxyTest::TearDownTestCase(void) {}
+void UIServiceMgrProxyTest::SetUp() {}
+void UIServiceMgrProxyTest::TearDown() {}
 
 /*
  * Feature: UIServiceStub
@@ -57,20 +53,21 @@ void UIServiceMgrProxyTest::TearDown()
  * EnvConditions: NA
  * CaseDescription: Verify that the UIServiceStub RegisterCallBack is normal.
  */
-HWTEST_F(UIServiceMgrProxyTest, UIServiceMgrProxyTest_RegisterCallBack_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_RegisterCallBack_0100 start";
-    const int testVal = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
-    sptr<MockUIServiceMgrStub> mockUIServiceMgrStub(new (std::nothrow) MockUIServiceMgrStub());
-    std::shared_ptr<UIServiceMgrProxy> uiServiceManagerProxy =
-        std::make_shared<UIServiceMgrProxy>(mockUIServiceMgrStub);
-    sptr<Ace::IUIService> uiService(new (std::nothrow) MockUIServiceStub());
-    AAFwk::Want want;
-    const int retVal = uiServiceManagerProxy->RegisterCallBack(want, uiService);
+HWTEST_F(UIServiceMgrProxyTest, UIServiceMgrProxyTest_RegisterCallBack_0100,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_RegisterCallBack_0100 start";
+  const int testVal = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
+  sptr<MockUIServiceMgrStub> mockUIServiceMgrStub(new (std::nothrow)
+                                                      MockUIServiceMgrStub());
+  std::shared_ptr<UIServiceMgrProxy> uiServiceManagerProxy =
+      std::make_shared<UIServiceMgrProxy>(mockUIServiceMgrStub);
+  sptr<Ace::IUIService> uiService(new (std::nothrow) MockUIServiceStub());
+  AAFwk::Want want;
+  const int retVal = uiServiceManagerProxy->RegisterCallBack(want, uiService);
 
-    EXPECT_EQ(testVal, retVal);
+  EXPECT_EQ(testVal, retVal);
 
-    GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_RegisterCallBack_0100 end";
+  GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_RegisterCallBack_0100 end";
 }
 
 /*
@@ -81,19 +78,20 @@ HWTEST_F(UIServiceMgrProxyTest, UIServiceMgrProxyTest_RegisterCallBack_0100, Tes
  * EnvConditions: NA
  * CaseDescription: Verify that the UIServiceStub UnregisterCallBack is normal.
  */
-HWTEST_F(UIServiceMgrProxyTest, UIServiceMgrProxyTest_UnregisterCallBack_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_UnregisterCallBack_0100 start";
-    const int testVal = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
-    sptr<MockUIServiceMgrStub> mockUIServiceMgrStub(new (std::nothrow) MockUIServiceMgrStub());
-    std::shared_ptr<UIServiceMgrProxy> uiServiceManagerProxy =
-        std::make_shared<UIServiceMgrProxy>(mockUIServiceMgrStub);
-    AAFwk::Want want;
-    const int retVal = uiServiceManagerProxy->UnregisterCallBack(want);
+HWTEST_F(UIServiceMgrProxyTest, UIServiceMgrProxyTest_UnregisterCallBack_0100,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_UnregisterCallBack_0100 start";
+  const int testVal = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
+  sptr<MockUIServiceMgrStub> mockUIServiceMgrStub(new (std::nothrow)
+                                                      MockUIServiceMgrStub());
+  std::shared_ptr<UIServiceMgrProxy> uiServiceManagerProxy =
+      std::make_shared<UIServiceMgrProxy>(mockUIServiceMgrStub);
+  AAFwk::Want want;
+  const int retVal = uiServiceManagerProxy->UnregisterCallBack(want);
 
-    EXPECT_EQ(testVal, retVal);
+  EXPECT_EQ(testVal, retVal);
 
-    GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_UnregisterCallBack_0100 end";
+  GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_UnregisterCallBack_0100 end";
 }
 
 /*
@@ -104,23 +102,25 @@ HWTEST_F(UIServiceMgrProxyTest, UIServiceMgrProxyTest_UnregisterCallBack_0100, T
  * EnvConditions: NA
  * CaseDescription: Verify that the UIServiceStub Push is normal.
  */
-HWTEST_F(UIServiceMgrProxyTest, UIServiceMgrProxyTest_Push_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_Push_0100 start";
-    const int testVal = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
-    sptr<MockUIServiceMgrStub> mockUIServiceMgrStub(new (std::nothrow) MockUIServiceMgrStub());
-    std::shared_ptr<UIServiceMgrProxy> uiServiceManagerProxy =
-        std::make_shared<UIServiceMgrProxy>(mockUIServiceMgrStub);
-    sptr<Ace::IUIService> uiService(new (std::nothrow) MockUIServiceStub());
-    AAFwk::Want want;
-    const std::string name = "name";
-    const std::string jsonPath = "jsonPath";
-    const std::string data = "data";
-    const std::string extraData = "extraData";
-    const int retVal = uiServiceManagerProxy->Push(want, name, jsonPath, data, extraData);
-    EXPECT_EQ(testVal, retVal);
+HWTEST_F(UIServiceMgrProxyTest, UIServiceMgrProxyTest_Push_0100,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_Push_0100 start";
+  const int testVal = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
+  sptr<MockUIServiceMgrStub> mockUIServiceMgrStub(new (std::nothrow)
+                                                      MockUIServiceMgrStub());
+  std::shared_ptr<UIServiceMgrProxy> uiServiceManagerProxy =
+      std::make_shared<UIServiceMgrProxy>(mockUIServiceMgrStub);
+  sptr<Ace::IUIService> uiService(new (std::nothrow) MockUIServiceStub());
+  AAFwk::Want want;
+  const std::string name = "name";
+  const std::string jsonPath = "jsonPath";
+  const std::string data = "data";
+  const std::string extraData = "extraData";
+  const int retVal =
+      uiServiceManagerProxy->Push(want, name, jsonPath, data, extraData);
+  EXPECT_EQ(testVal, retVal);
 
-    GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_Push_0100 end";
+  GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_Push_0100 end";
 }
 
 /*
@@ -131,22 +131,23 @@ HWTEST_F(UIServiceMgrProxyTest, UIServiceMgrProxyTest_Push_0100, TestSize.Level1
  * EnvConditions: NA
  * CaseDescription: Verify that the UIServiceStub Request is normal.
  */
-HWTEST_F(UIServiceMgrProxyTest, UIServiceMgrProxyTest_Request_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_Request_0100 start";
-    const int testVal = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
-    sptr<MockUIServiceMgrStub> mockUIServiceMgrStub(new (std::nothrow) MockUIServiceMgrStub());
-    std::shared_ptr<UIServiceMgrProxy> uiServiceManagerProxy =
-        std::make_shared<UIServiceMgrProxy>(mockUIServiceMgrStub);
-    sptr<Ace::IUIService> uiService(new (std::nothrow) MockUIServiceStub());
-    AAFwk::Want want;
-    const std::string name = "name";
-    const std::string data = "data";
-    const int retVal = uiServiceManagerProxy->Request(want, name, data);
+HWTEST_F(UIServiceMgrProxyTest, UIServiceMgrProxyTest_Request_0100,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_Request_0100 start";
+  const int testVal = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
+  sptr<MockUIServiceMgrStub> mockUIServiceMgrStub(new (std::nothrow)
+                                                      MockUIServiceMgrStub());
+  std::shared_ptr<UIServiceMgrProxy> uiServiceManagerProxy =
+      std::make_shared<UIServiceMgrProxy>(mockUIServiceMgrStub);
+  sptr<Ace::IUIService> uiService(new (std::nothrow) MockUIServiceStub());
+  AAFwk::Want want;
+  const std::string name = "name";
+  const std::string data = "data";
+  const int retVal = uiServiceManagerProxy->Request(want, name, data);
 
-    EXPECT_EQ(testVal, retVal);
+  EXPECT_EQ(testVal, retVal);
 
-    GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_Request_0100 end";
+  GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_Request_0100 end";
 }
 /*
  * Feature: UIServiceStub
@@ -156,23 +157,25 @@ HWTEST_F(UIServiceMgrProxyTest, UIServiceMgrProxyTest_Request_0100, TestSize.Lev
  * EnvConditions: NA
  * CaseDescription: Verify that the UIServiceStub Request is normal.
  */
-HWTEST_F(UIServiceMgrProxyTest, UIServiceMgrProxyTest_ReturnRequest_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_ReturnRequest_0100 start";
-    const int testVal = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
-    sptr<MockUIServiceMgrStub> mockUIServiceMgrStub(new (std::nothrow) MockUIServiceMgrStub());
-    std::shared_ptr<UIServiceMgrProxy> uiServiceManagerProxy =
-        std::make_shared<UIServiceMgrProxy>(mockUIServiceMgrStub);
-    sptr<Ace::IUIService> uiService(new (std::nothrow) MockUIServiceStub());
-    AAFwk::Want want;
-    const std::string source = "source";
-    const std::string data = "data";
-    const std::string extraData = "extraData";
-    const int retVal = uiServiceManagerProxy->ReturnRequest(want, source, data, extraData);
+HWTEST_F(UIServiceMgrProxyTest, UIServiceMgrProxyTest_ReturnRequest_0100,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_ReturnRequest_0100 start";
+  const int testVal = static_cast<int>(TEST_RETVAL_ONREMOTEREQUEST);
+  sptr<MockUIServiceMgrStub> mockUIServiceMgrStub(new (std::nothrow)
+                                                      MockUIServiceMgrStub());
+  std::shared_ptr<UIServiceMgrProxy> uiServiceManagerProxy =
+      std::make_shared<UIServiceMgrProxy>(mockUIServiceMgrStub);
+  sptr<Ace::IUIService> uiService(new (std::nothrow) MockUIServiceStub());
+  AAFwk::Want want;
+  const std::string source = "source";
+  const std::string data = "data";
+  const std::string extraData = "extraData";
+  const int retVal =
+      uiServiceManagerProxy->ReturnRequest(want, source, data, extraData);
 
-    EXPECT_EQ(testVal, retVal);
+  EXPECT_EQ(testVal, retVal);
 
-    GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_ReturnRequest_0100 end";
+  GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_ReturnRequest_0100 end";
 }
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS

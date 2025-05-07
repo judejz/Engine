@@ -26,22 +26,16 @@ namespace Rosen {
 namespace Drawing {
 class BaseImpl {
 public:
-    BaseImpl() noexcept {}
-    virtual ~BaseImpl() {}
+  BaseImpl() noexcept {}
+  virtual ~BaseImpl() {}
 
-    virtual AdapterType GetType() const = 0;
+  virtual AdapterType GetType() const = 0;
 
-    template<typename T>
-    bool IsInstanceOf()
-    {
-        return (GetType() == T::TYPE);
-    }
+  template <typename T> bool IsInstanceOf() { return (GetType() == T::TYPE); }
 
-    template<typename T>
-    T* DowncastingTo()
-    {
-        return (IsInstanceOf<T>()) ? reinterpret_cast<T*>(this) : nullptr;
-    }
+  template <typename T> T *DowncastingTo() {
+    return (IsInstanceOf<T>()) ? reinterpret_cast<T *>(this) : nullptr;
+  }
 };
 } // namespace Drawing
 } // namespace Rosen

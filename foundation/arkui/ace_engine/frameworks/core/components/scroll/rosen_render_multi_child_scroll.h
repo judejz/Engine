@@ -21,11 +21,11 @@
 namespace OHOS::Ace {
 
 class RosenRenderMultiChildScroll : public RenderMultiChildScroll {
-    DECLARE_ACE_TYPE(RosenRenderMultiChildScroll, RenderMultiChildScroll);
+  DECLARE_ACE_TYPE(RosenRenderMultiChildScroll, RenderMultiChildScroll);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void Update(const RefPtr<Component>& component) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void Update(const RefPtr<Component> &component) override;
 };
 
 } // namespace OHOS::Ace

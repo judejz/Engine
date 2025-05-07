@@ -26,52 +26,46 @@
 namespace OHOS::Ace::NG {
 // PrivacySensitiveManager stores sensitive node to apply style correctly.
 class PrivacySensitiveManager : public virtual AceType {
-    DECLARE_ACE_TYPE(PrivacySensitiveManager, AceType);
+  DECLARE_ACE_TYPE(PrivacySensitiveManager, AceType);
 
 public:
-    PrivacySensitiveManager() = default;
-    ~PrivacySensitiveManager() override = default;
-    void StoreNode(WeakPtr<FrameNode> node)
-    {
-        sensitiveNodes_.insert(node);
-    }
+  PrivacySensitiveManager() = default;
+  ~PrivacySensitiveManager() override = default;
+  void StoreNode(WeakPtr<FrameNode> node) { sensitiveNodes_.insert(node); }
 
-    void RemoveNode(WeakPtr<FrameNode> node)
-    {
-        if (sensitiveNodes_.empty()) {
-            return;
-        }
-        sensitiveNodes_.erase(node);
+  void RemoveNode(WeakPtr<FrameNode> node) {
+    if (sensitiveNodes_.empty()) {
+      return;
     }
+    sensitiveNodes_.erase(node);
+  }
 
-    const std::set<WeakPtr<FrameNode>>& GetSensitiveNodes() const
-    {
-        return sensitiveNodes_;
-    }
+  const std::set<WeakPtr<FrameNode>> &GetSensitiveNodes() const {
+    return sensitiveNodes_;
+  }
 
-    void TriggerFrameNodesSensitive(bool sensitive)
-    {
-        if (sensitiveNodes_.empty()) {
-            LOGI("Current no sensitive nodes.");
-            return;
-        }
-        LOGI("Begin to ChangeSensitiveStyle");
-        for (auto iter = sensitiveNodes_.begin(); iter != sensitiveNodes_.end();) {
-            auto weakNode = *iter;
-            auto sensitiveNode = weakNode.Upgrade();
-            if (!sensitiveNode) {
-                iter = sensitiveNodes_.erase(iter);
-                continue;
-            }
-            sensitiveNode->ChangeSensitiveStyle(sensitive);
-            iter++;
-        }
+  void TriggerFrameNodesSensitive(bool sensitive) {
+    if (sensitiveNodes_.empty()) {
+      LOGI("Current no sensitive nodes.");
+      return;
     }
+    LOGI("Begin to ChangeSensitiveStyle");
+    for (auto iter = sensitiveNodes_.begin(); iter != sensitiveNodes_.end();) {
+      auto weakNode = *iter;
+      auto sensitiveNode = weakNode.Upgrade();
+      if (!sensitiveNode) {
+        iter = sensitiveNodes_.erase(iter);
+        continue;
+      }
+      sensitiveNode->ChangeSensitiveStyle(sensitive);
+      iter++;
+    }
+  }
 
 private:
-    std::set<WeakPtr<FrameNode>> sensitiveNodes_;
+  std::set<WeakPtr<FrameNode>> sensitiveNodes_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(PrivacySensitiveManager);
+  ACE_DISALLOW_COPY_AND_MOVE(PrivacySensitiveManager);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_PRIVACY_SENSITIVE_PRIVACY_SENSITIVE_MANAGER_H

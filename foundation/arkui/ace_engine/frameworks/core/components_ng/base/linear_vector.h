@@ -22,56 +22,55 @@
 #include "frameworks/base/utils/macros.h"
 
 namespace OHOS::Ace::NG {
-template<typename T>
-class ACE_EXPORT LinearVector : public std::vector<T> {
+template <typename T> class ACE_EXPORT LinearVector : public std::vector<T> {
 public:
-    LinearVector() = default;
-    explicit LinearVector(const size_t n) : std::vector<T>(n) {};
-    LinearVector(const size_t n, T value) : std::vector<T>(n, value) {};
-    LinearVector(std::initializer_list<T> li) : std::vector<T>(li) {};
-    ~LinearVector() = default;
+  LinearVector() = default;
+  explicit LinearVector(const size_t n) : std::vector<T>(n){};
+  LinearVector(const size_t n, T value) : std::vector<T>(n, value){};
+  LinearVector(std::initializer_list<T> li) : std::vector<T>(li){};
+  ~LinearVector() = default;
 
-    LinearVector operator+(const LinearVector& linearVector) const
-    {
-        LinearVector longLinearVector = linearVector.size() > this->size() ? linearVector : *this;
-        const LinearVector* shortLinearVector = linearVector.size() <= this->size() ? &linearVector : this;
-        for (size_t i = 0; i < shortLinearVector->size(); ++i) {
-            longLinearVector[i] += shortLinearVector->at(i);
-        }
-        return longLinearVector;
+  LinearVector operator+(const LinearVector &linearVector) const {
+    LinearVector longLinearVector =
+        linearVector.size() > this->size() ? linearVector : *this;
+    const LinearVector *shortLinearVector =
+        linearVector.size() <= this->size() ? &linearVector : this;
+    for (size_t i = 0; i < shortLinearVector->size(); ++i) {
+      longLinearVector[i] += shortLinearVector->at(i);
     }
+    return longLinearVector;
+  }
 
-    LinearVector operator-(const LinearVector& linearVector) const
-    {
-        LinearVector longLinearVector = linearVector.size() > this->size() ? linearVector : *this;
-        const LinearVector* shortLinearVector = linearVector.size() <= this->size() ? &linearVector : this;
-        for (size_t i = 0; i < shortLinearVector->size(); ++i) {
-            longLinearVector[i] -= shortLinearVector->at(i);
-        }
-        return longLinearVector;
+  LinearVector operator-(const LinearVector &linearVector) const {
+    LinearVector longLinearVector =
+        linearVector.size() > this->size() ? linearVector : *this;
+    const LinearVector *shortLinearVector =
+        linearVector.size() <= this->size() ? &linearVector : this;
+    for (size_t i = 0; i < shortLinearVector->size(); ++i) {
+      longLinearVector[i] -= shortLinearVector->at(i);
     }
+    return longLinearVector;
+  }
 
-    LinearVector operator*(const float scale) const
-    {
-        LinearVector linearVector = *this;
-        for (size_t i = 0; i < linearVector.size(); ++i) {
-            linearVector[i] *= scale;
-        }
-        return linearVector;
+  LinearVector operator*(const float scale) const {
+    LinearVector linearVector = *this;
+    for (size_t i = 0; i < linearVector.size(); ++i) {
+      linearVector[i] *= scale;
     }
+    return linearVector;
+  }
 
-    bool operator==(const LinearVector& linearVector) const
-    {
-        if (this->size() != linearVector.size()) {
-            return false;
-        }
-        for (size_t i = 0; i < linearVector.size(); ++i) {
-            if (!NearEqual(this->at(i), linearVector[i])) {
-                return false;
-            }
-        }
-        return true;
+  bool operator==(const LinearVector &linearVector) const {
+    if (this->size() != linearVector.size()) {
+      return false;
     }
+    for (size_t i = 0; i < linearVector.size(); ++i) {
+      if (!NearEqual(this->at(i), linearVector[i])) {
+        return false;
+      }
+    }
+    return true;
+  }
 };
 } // namespace OHOS::Ace::NG
 

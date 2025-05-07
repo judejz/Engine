@@ -21,26 +21,26 @@
 #include <napi/native_api.h>
 
 #include "base_context.h"
-#include "netconnection.h"
 #include "i_net_conn_callback.h"
+#include "netconnection.h"
 
 namespace OHOS::NetManagerStandard {
 class RegisterContext final : public BaseContext {
 public:
-    RegisterContext() = delete;
+  RegisterContext() = delete;
 
-    explicit RegisterContext(napi_env env, EventManager *manager);
+  explicit RegisterContext(napi_env env, EventManager *manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
-    wptr<NetConnCallbackObserver> GetNetConnCallback();
+  wptr<NetConnCallbackObserver> GetNetConnCallback();
 
-    NetConnection GetConn();
+  NetConnection GetConn();
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
-    wptr<NetConnCallbackObserver> callback_;
-    NetConnection conn_;
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
+  wptr<NetConnCallbackObserver> callback_;
+  NetConnection conn_;
 };
 
 typedef RegisterContext UnregisterContext;

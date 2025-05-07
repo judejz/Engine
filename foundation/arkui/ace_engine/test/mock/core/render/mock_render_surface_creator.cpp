@@ -16,8 +16,7 @@
 #include "test/mock/core/render/mock_render_surface.h"
 
 namespace OHOS::Ace::NG {
-RefPtr<RenderSurface> RenderSurface::Create()
-{
-    return MakeRefPtr<MockRenderSurface>();
+RefPtr<RenderSurface> RenderSurface::Create() {
+  return MakeRefPtr<MockRenderSurface>();
 }
 } // namespace OHOS::Ace::NG

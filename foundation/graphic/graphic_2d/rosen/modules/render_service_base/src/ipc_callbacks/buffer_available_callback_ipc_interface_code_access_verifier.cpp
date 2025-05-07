@@ -17,23 +17,23 @@
 
 namespace OHOS {
 namespace Rosen {
-RSIBufferAvailableCallbackInterfaceCodeAccessVerifier::RSIBufferAvailableCallbackInterfaceCodeAccessVerifier()
-{
-    CheckCodeUnderlyingTypeStandardized<CodeEnumType>(codeEnumTypeName_);
+RSIBufferAvailableCallbackInterfaceCodeAccessVerifier::
+    RSIBufferAvailableCallbackInterfaceCodeAccessVerifier() {
+  CheckCodeUnderlyingTypeStandardized<CodeEnumType>(codeEnumTypeName_);
 }
 
-bool RSIBufferAvailableCallbackInterfaceCodeAccessVerifier::IsExclusiveVerificationPassed(CodeUnderlyingType code)
-{
-    bool hasPermission = true;
-    switch (code) {
-        case static_cast<CodeUnderlyingType>(CodeEnumType::ON_BUFFER_AVAILABLE): {
-            break;
-        }
-        default: {
-            break;
-        }
-    }
-    return hasPermission;
+bool RSIBufferAvailableCallbackInterfaceCodeAccessVerifier::
+    IsExclusiveVerificationPassed(CodeUnderlyingType code) {
+  bool hasPermission = true;
+  switch (code) {
+  case static_cast<CodeUnderlyingType>(CodeEnumType::ON_BUFFER_AVAILABLE): {
+    break;
+  }
+  default: {
+    break;
+  }
+  }
+  return hasPermission;
 }
 } // namespace Rosen
 } // namespace OHOS

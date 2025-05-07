@@ -22,12 +22,12 @@
 namespace OHOS::Ace::Framework {
 
 class JSCircleShape : public JSShapeAbstract {
-    DECLARE_ACE_TYPE(JSCircleShape, JSShapeAbstract);
+  DECLARE_ACE_TYPE(JSCircleShape, JSShapeAbstract);
 
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void ConstructorCallback(const JSCallbackInfo& info);
-    static void DestructorCallback(JSCircleShape* obj);
+  static void JSBind(BindingTarget globalObj);
+  static void ConstructorCallback(const JSCallbackInfo &info);
+  static void DestructorCallback(JSCircleShape *obj);
 };
 
 } // namespace OHOS::Ace::Framework

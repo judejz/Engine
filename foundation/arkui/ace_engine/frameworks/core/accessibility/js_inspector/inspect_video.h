@@ -20,12 +20,12 @@
 
 namespace OHOS::Ace::Framework {
 class InspectVideo : public InspectNode {
-    DECLARE_ACE_TYPE(InspectVideo, InspectNode);
+  DECLARE_ACE_TYPE(InspectVideo, InspectNode);
 
 public:
-    InspectVideo(NodeId nodeId, const std::string& nodeName);
-    ~InspectVideo() override = default;
-    void PackAttrAndStyle() override;
+  InspectVideo(NodeId nodeId, const std::string &nodeName);
+  ~InspectVideo() override = default;
+  void PackAttrAndStyle() override;
 };
 } // namespace OHOS::Ace::Framework
 

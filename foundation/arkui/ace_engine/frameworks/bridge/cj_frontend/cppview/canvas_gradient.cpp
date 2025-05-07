@@ -18,21 +18,20 @@
 #include <cinttypes>
 
 namespace OHOS::Ace::Framework {
-NativeCanvasGradient::NativeCanvasGradient(const Gradient& gradient) : FFIData()
-{
-    gradient_ = gradient;
+NativeCanvasGradient::NativeCanvasGradient(const Gradient &gradient)
+    : FFIData() {
+  gradient_ = gradient;
 }
 
-NativeCanvasGradient::~NativeCanvasGradient()
-{
-    LOGI("Native CanvasGradient Destroyed: %{public}" PRId64, GetID());
+NativeCanvasGradient::~NativeCanvasGradient() {
+  LOGI("Native CanvasGradient Destroyed: %{public}" PRId64, GetID());
 }
 
-void NativeCanvasGradient::AddColorStop(double offsetValue, const Color& colorValue)
-{
-    GradientColor color;
-    color.SetColor(colorValue);
-    color.SetDimension(offsetValue);
-    gradient_.AddColor(color);
+void NativeCanvasGradient::AddColorStop(double offsetValue,
+                                        const Color &colorValue) {
+  GradientColor color;
+  color.SetColor(colorValue);
+  color.SetDimension(offsetValue);
+  gradient_.AddColor(color);
 }
 } // namespace OHOS::Ace::Framework

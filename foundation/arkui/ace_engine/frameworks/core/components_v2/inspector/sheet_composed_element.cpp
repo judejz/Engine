@@ -24,22 +24,20 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string, std::function<std::string(const SheetComposedElement&)>> CREATE_JSON_MAP;
+const std::unordered_map<
+    std::string, std::function<std::string(const SheetComposedElement &)>>
+    CREATE_JSON_MAP;
 
 } // namespace
 
-void SheetComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-}
+void SheetComposedElement::Dump() { InspectorComposedElement::Dump(); }
 
-std::unique_ptr<JsonValue> SheetComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    return resultJson;
+std::unique_ptr<JsonValue> SheetComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
 }
 
 } // namespace OHOS::Ace::V2

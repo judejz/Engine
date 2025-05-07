@@ -27,24 +27,24 @@ namespace Rosen {
 using HDRFunc = std::function<void(bool, NodeId)>;
 class RSHDRManager {
 public:
-    ~RSHDRManager();
+  ~RSHDRManager();
 
-    static RSHDRManager& Instance();
-    int IncreaseHDRNum();
-    int ReduceHDRNum();
-    void ResetHDRNum();
-    int getHDRNum();
-    void RegisterSetHDRPresent(HDRFunc func, NodeId id);
-    void UnRegisterSetHDRPresent(NodeId id);
-    
+  static RSHDRManager &Instance();
+  int IncreaseHDRNum();
+  int ReduceHDRNum();
+  void ResetHDRNum();
+  int getHDRNum();
+  void RegisterSetHDRPresent(HDRFunc func, NodeId id);
+  void UnRegisterSetHDRPresent(NodeId id);
+
 private:
-    RSHDRManager();
-    HDRFunc setHDRPresent_ = nullptr;
-    int hdrNum_ = 0;
-    std::mutex mutex_;
-    NodeId nodeId_ = INVALID_NODEID;
+  RSHDRManager();
+  HDRFunc setHDRPresent_ = nullptr;
+  int hdrNum_ = 0;
+  std::mutex mutex_;
+  NodeId nodeId_ = INVALID_NODEID;
 };
 } // namespace Rosen
 } // namespace OHOS
 
-#endif //RENDER_SERVICE_CLIENT_CORE_UI_RS_HDR_MANAGER_H
+#endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_HDR_MANAGER_H

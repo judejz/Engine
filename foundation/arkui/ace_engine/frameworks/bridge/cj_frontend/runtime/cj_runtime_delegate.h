@@ -22,40 +22,36 @@ namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT CJRuntimeDelegate {
 public:
-    static CJRuntimeDelegate* GetInstance()
-    {
-        if (instance_ == nullptr) {
-            instance_ = new CJRuntimeDelegate();
-        }
-        return instance_;
+  static CJRuntimeDelegate *GetInstance() {
+    if (instance_ == nullptr) {
+      instance_ = new CJRuntimeDelegate();
     }
+    return instance_;
+  }
 
 private:
-    static CJRuntimeDelegate* instance_;
+  static CJRuntimeDelegate *instance_;
 
 public:
-    ACE_DISALLOW_COPY_AND_MOVE(CJRuntimeDelegate);
+  ACE_DISALLOW_COPY_AND_MOVE(CJRuntimeDelegate);
 
 private:
-    CJRuntimeDelegate() = default;
+  CJRuntimeDelegate() = default;
 
 public:
-    void RegisterCJFuncs(AtCPackage funcs);
-    const AtCPackage& GetCJFuncs() const
-    {
-        return atCPackage_;
-    }
+  void RegisterCJFuncs(AtCPackage funcs);
+  const AtCPackage &GetCJFuncs() const { return atCPackage_; }
 
-    bool LoadAppEntry(const std::string& name);
+  bool LoadAppEntry(const std::string &name);
 
-    void* LoadCJLibrary(const char* dlName);
-    void* GetUIScheduler();
+  void *LoadCJLibrary(const char *dlName);
+  void *GetUIScheduler();
 
 private:
-    bool LoadAtCPackage();
+  bool LoadAtCPackage();
 
-    AtCPackage atCPackage_;
-    bool atCPackageLoaded_ = false;
+  AtCPackage atCPackage_;
+  bool atCPackageLoaded_ = false;
 };
 
 } // namespace OHOS::Ace::Framework

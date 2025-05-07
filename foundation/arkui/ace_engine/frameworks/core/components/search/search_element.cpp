@@ -20,49 +20,49 @@
 
 namespace OHOS::Ace {
 
-void SearchElement::PerformBuild()
-{
-    RefPtr<SearchComponent> search = AceType::DynamicCast<SearchComponent>(component_);
-    if (!search) {
-        return;
-    }
-    const auto& child = children_.empty() ? nullptr : children_.front();
-    UpdateChild(child, search->GetChild());
+void SearchElement::PerformBuild() {
+  RefPtr<SearchComponent> search =
+      AceType::DynamicCast<SearchComponent>(component_);
+  if (!search) {
+    return;
+  }
+  const auto &child = children_.empty() ? nullptr : children_.front();
+  UpdateChild(child, search->GetChild());
 }
 
-void SearchElement::LocalizedUpdate()
-{
-    Update();
-    PerformBuild();
+void SearchElement::LocalizedUpdate() {
+  Update();
+  PerformBuild();
 }
 
-bool SearchElement::OnKeyEvent(const KeyEvent& keyEvent)
-{
-    if ((keyEvent.code == KeyCode::KEY_ENTER || keyEvent.code == KeyCode::KEY_NUMPAD_ENTER) &&
-        keyEvent.action == KeyAction::UP) {
-        const auto& search = AceType::DynamicCast<RenderSearch>(renderNode_);
-        if (search) {
-            if (!search->HandleEnterEvent()) {
-                const auto& textField = AceType::DynamicCast<TextFieldElement>(GetChildren().front());
-                if (textField) {
-                    return textField->OnKeyEvent(keyEvent);
-                }
-            } else {
-                return true;
-            }
+bool SearchElement::OnKeyEvent(const KeyEvent &keyEvent) {
+  if ((keyEvent.code == KeyCode::KEY_ENTER ||
+       keyEvent.code == KeyCode::KEY_NUMPAD_ENTER) &&
+      keyEvent.action == KeyAction::UP) {
+    const auto &search = AceType::DynamicCast<RenderSearch>(renderNode_);
+    if (search) {
+      if (!search->HandleEnterEvent()) {
+        const auto &textField =
+            AceType::DynamicCast<TextFieldElement>(GetChildren().front());
+        if (textField) {
+          return textField->OnKeyEvent(keyEvent);
         }
-        return false;
+      } else {
+        return true;
+      }
     }
-    return FocusGroup::OnKeyEvent(keyEvent);
+    return false;
+  }
+  return FocusGroup::OnKeyEvent(keyEvent);
 }
 
-bool SearchElement::RequestNextFocus(bool vertical, bool reverse, const Rect& rect)
-{
-    const auto& renderSearch = AceType::DynamicCast<RenderSearch>(renderNode_);
-    if (!renderSearch) {
-        return false;
-    }
-    return renderSearch->HandleFocusEvent(vertical, reverse);
+bool SearchElement::RequestNextFocus(bool vertical, bool reverse,
+                                     const Rect &rect) {
+  const auto &renderSearch = AceType::DynamicCast<RenderSearch>(renderNode_);
+  if (!renderSearch) {
+    return false;
+  }
+  return renderSearch->HandleFocusEvent(vertical, reverse);
 }
 
 } // namespace OHOS::Ace

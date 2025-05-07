@@ -15,8 +15,8 @@
 
 #include "rs_animation_test_utils.h"
 
-#include "gtest/gtest.h"
 #include "rs_motion_path_option.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -26,10 +26,10 @@ namespace Rosen {
 using namespace ANIMATIONTEST;
 class RSMotionPathOptionTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSMotionPathOptionTest::SetUpTestCase() {}
@@ -42,18 +42,17 @@ void RSMotionPathOptionTest::TearDown() {}
  * @tc.desc: Verify the GetPath of MotionPathOptionTest
  * @tc.type: FUNC
  */
-HWTEST_F(RSMotionPathOptionTest, GetPathTest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSMotionPathOptionTest GetPathTest001 start";
-    /**
-     * @tc.steps: step1. init GetPath
-     */
-    auto motionPathOption = std::make_unique<RSMotionPathOption>(ANIMATION_PATH);
-    /**
-     * @tc.steps: step2. start GetPath test
-     */
-    EXPECT_EQ(ANIMATION_PATH, motionPathOption->GetPath());
-    GTEST_LOG_(INFO) << "RSMotionPathOptionTest GetPathTest001 end";
+HWTEST_F(RSMotionPathOptionTest, GetPathTest001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSMotionPathOptionTest GetPathTest001 start";
+  /**
+   * @tc.steps: step1. init GetPath
+   */
+  auto motionPathOption = std::make_unique<RSMotionPathOption>(ANIMATION_PATH);
+  /**
+   * @tc.steps: step2. start GetPath test
+   */
+  EXPECT_EQ(ANIMATION_PATH, motionPathOption->GetPath());
+  GTEST_LOG_(INFO) << "RSMotionPathOptionTest GetPathTest001 end";
 }
 
 /**
@@ -61,22 +60,21 @@ HWTEST_F(RSMotionPathOptionTest, GetPathTest001, TestSize.Level1)
  * @tc.desc: Verify the GetBeginFraction of MotionPathOptionTest
  * @tc.type: FUNC
  */
-HWTEST_F(RSMotionPathOptionTest, GetBeginFractionTest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSMotionPathOptionTest GetBeginFractionTest001 start";
-    /**
-     * @tc.steps: step1. init GetBeginFraction
-     */
-    auto motionPathOption = std::make_unique<RSMotionPathOption>(ANIMATION_PATH);
-    for (const auto& data : BEGIN_FRACTION_DATA) {
-        motionPathOption->SetBeginFraction(data);
-        EXPECT_EQ(data, motionPathOption->GetBeginFraction());
-    }
-    /**
-     * @tc.steps: step2. start GetBeginFraction test
-     */
-    EXPECT_EQ(ANIMATION_PATH, motionPathOption->GetPath());
-    GTEST_LOG_(INFO) << "RSMotionPathOptionTest GetBeginFractionTest001 end";
+HWTEST_F(RSMotionPathOptionTest, GetBeginFractionTest001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSMotionPathOptionTest GetBeginFractionTest001 start";
+  /**
+   * @tc.steps: step1. init GetBeginFraction
+   */
+  auto motionPathOption = std::make_unique<RSMotionPathOption>(ANIMATION_PATH);
+  for (const auto &data : BEGIN_FRACTION_DATA) {
+    motionPathOption->SetBeginFraction(data);
+    EXPECT_EQ(data, motionPathOption->GetBeginFraction());
+  }
+  /**
+   * @tc.steps: step2. start GetBeginFraction test
+   */
+  EXPECT_EQ(ANIMATION_PATH, motionPathOption->GetPath());
+  GTEST_LOG_(INFO) << "RSMotionPathOptionTest GetBeginFractionTest001 end";
 }
 
 /**
@@ -84,22 +82,21 @@ HWTEST_F(RSMotionPathOptionTest, GetBeginFractionTest001, TestSize.Level1)
  * @tc.desc: Verify the GetEndFraction of MotionPathOptionTest
  * @tc.type: FUNC
  */
-HWTEST_F(RSMotionPathOptionTest, GetEndFractionTest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSMotionPathOptionTest GetEndFractionTest001 start";
-    /**
-     * @tc.steps: step1. init GetEndFraction
-     */
-    auto motionPathOption = std::make_unique<RSMotionPathOption>(ANIMATION_PATH);
+HWTEST_F(RSMotionPathOptionTest, GetEndFractionTest001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSMotionPathOptionTest GetEndFractionTest001 start";
+  /**
+   * @tc.steps: step1. init GetEndFraction
+   */
+  auto motionPathOption = std::make_unique<RSMotionPathOption>(ANIMATION_PATH);
 
-    for (const auto& data : END_FRACTION_DATA) {
-        motionPathOption->SetEndFraction(data);
-        EXPECT_EQ(data, motionPathOption->GetEndFraction());
-    }
-    /**
-     * @tc.steps: step2. start GetEndFraction test
-     */
-    GTEST_LOG_(INFO) << "RSMotionPathOptionTest GetEndFractionTest001 end";
+  for (const auto &data : END_FRACTION_DATA) {
+    motionPathOption->SetEndFraction(data);
+    EXPECT_EQ(data, motionPathOption->GetEndFraction());
+  }
+  /**
+   * @tc.steps: step2. start GetEndFraction test
+   */
+  GTEST_LOG_(INFO) << "RSMotionPathOptionTest GetEndFractionTest001 end";
 }
 
 /**
@@ -107,19 +104,18 @@ HWTEST_F(RSMotionPathOptionTest, GetEndFractionTest001, TestSize.Level1)
  * @tc.desc: Verify the GetRotationMode of MotionPathOptionTest
  * @tc.type: FUNC
  */
-HWTEST_F(RSMotionPathOptionTest, GetRotationModeTest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSMotionPathOptionTest GetRotationModeTest001 start";
-    /**
-     * @tc.steps: step1. init GetRotationMode
-     */
-    auto motionPathOption = std::make_unique<RSMotionPathOption>(ANIMATION_PATH);
-    motionPathOption->SetRotationMode(RotationMode::ROTATE_NONE);
-    EXPECT_EQ(RotationMode::ROTATE_NONE, motionPathOption->GetRotationMode());
-    /**
-     * @tc.steps: step2. start GetRotationMode test
-     */
-    GTEST_LOG_(INFO) << "RSMotionPathOptionTest GetRotationModeTest001 end";
+HWTEST_F(RSMotionPathOptionTest, GetRotationModeTest001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSMotionPathOptionTest GetRotationModeTest001 start";
+  /**
+   * @tc.steps: step1. init GetRotationMode
+   */
+  auto motionPathOption = std::make_unique<RSMotionPathOption>(ANIMATION_PATH);
+  motionPathOption->SetRotationMode(RotationMode::ROTATE_NONE);
+  EXPECT_EQ(RotationMode::ROTATE_NONE, motionPathOption->GetRotationMode());
+  /**
+   * @tc.steps: step2. start GetRotationMode test
+   */
+  GTEST_LOG_(INFO) << "RSMotionPathOptionTest GetRotationModeTest001 end";
 }
 
 /**
@@ -127,19 +123,18 @@ HWTEST_F(RSMotionPathOptionTest, GetRotationModeTest001, TestSize.Level1)
  * @tc.desc: Verify the GetPathNeedAddOrigin of MotionPathOptionTest
  * @tc.type: FUNC
  */
-HWTEST_F(RSMotionPathOptionTest, GetPathNeedAddOrigin001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSMotionPathOptionTest GetPathNeedAddOrigin001 start";
-    /**
-     * @tc.steps: step1. init GetPathNeedAddOrigin
-     */
-    auto motionPathOption = std::make_unique<RSMotionPathOption>(ANIMATION_PATH);
-    motionPathOption->SetPathNeedAddOrigin(true);
-    ASSERT_TRUE(motionPathOption->GetPathNeedAddOrigin());
-    /**
-     * @tc.steps: step2. start GetPathNeedAddOrigin test
-     */
-    GTEST_LOG_(INFO) << "RSMotionPathOptionTest GetPathNeedAddOrigin001 end";
+HWTEST_F(RSMotionPathOptionTest, GetPathNeedAddOrigin001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSMotionPathOptionTest GetPathNeedAddOrigin001 start";
+  /**
+   * @tc.steps: step1. init GetPathNeedAddOrigin
+   */
+  auto motionPathOption = std::make_unique<RSMotionPathOption>(ANIMATION_PATH);
+  motionPathOption->SetPathNeedAddOrigin(true);
+  ASSERT_TRUE(motionPathOption->GetPathNeedAddOrigin());
+  /**
+   * @tc.steps: step2. start GetPathNeedAddOrigin test
+   */
+  GTEST_LOG_(INFO) << "RSMotionPathOptionTest GetPathNeedAddOrigin001 end";
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -16,19 +16,11 @@
 
 namespace OHOS {
 namespace Rosen {
-void DrawingMultithread::Start()
-{
-}
+void DrawingMultithread::Start() {}
 
-void DrawingMultithread::Stop()
-{
-}
-void DrawingMultithread::Test(Drawing::Canvas* canvas, int width, int height)
-{
-}
+void DrawingMultithread::Stop() {}
+void DrawingMultithread::Test(Drawing::Canvas *canvas, int width, int height) {}
 
-void DrawingMultithread::Output()
-{
-}
-}
-}
+void DrawingMultithread::Output() {}
+} // namespace Rosen
+} // namespace OHOS

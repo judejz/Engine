@@ -22,36 +22,35 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-MaskFilter::MaskFilter(FilterType t, BlurType blurType, scalar sigma, bool respectCTM) noexcept : MaskFilter()
-{
-    type_ = t;
-    impl_->InitWithBlur(blurType, sigma, respectCTM);
+MaskFilter::MaskFilter(FilterType t, BlurType blurType, scalar sigma,
+                       bool respectCTM) noexcept
+    : MaskFilter() {
+  type_ = t;
+  impl_->InitWithBlur(blurType, sigma, respectCTM);
 }
 
-MaskFilter::MaskFilter() noexcept : type_(MaskFilter::FilterType::NO_TYPE), impl_(ImplFactory::CreateMaskFilterImpl())
-{}
+MaskFilter::MaskFilter() noexcept
+    : type_(MaskFilter::FilterType::NO_TYPE),
+      impl_(ImplFactory::CreateMaskFilterImpl()) {}
 
-MaskFilter::MaskFilter(FilterType t) noexcept : type_(t), impl_(ImplFactory::CreateMaskFilterImpl())
-{}
+MaskFilter::MaskFilter(FilterType t) noexcept
+    : type_(t), impl_(ImplFactory::CreateMaskFilterImpl()) {}
 
-MaskFilter::FilterType MaskFilter::GetType() const
-{
-    return type_;
+MaskFilter::FilterType MaskFilter::GetType() const { return type_; }
+
+std::shared_ptr<MaskFilter> MaskFilter::CreateBlurMaskFilter(BlurType blurType,
+                                                             scalar sigma,
+                                                             bool respectCTM) {
+  return std::make_shared<MaskFilter>(MaskFilter::FilterType::BLUR, blurType,
+                                      sigma, respectCTM);
 }
 
-std::shared_ptr<MaskFilter> MaskFilter::CreateBlurMaskFilter(BlurType blurType, scalar sigma, bool respectCTM)
-{
-    return std::make_shared<MaskFilter>(MaskFilter::FilterType::BLUR, blurType, sigma, respectCTM);
+std::shared_ptr<Data> MaskFilter::Serialize() const {
+  return impl_->Serialize();
 }
 
-std::shared_ptr<Data> MaskFilter::Serialize() const
-{
-    return impl_->Serialize();
-}
-
-bool MaskFilter::Deserialize(std::shared_ptr<Data> data)
-{
-    return impl_->Deserialize(data);
+bool MaskFilter::Deserialize(std::shared_ptr<Data> data) {
+  return impl_->Deserialize(data);
 }
 
 } // namespace Drawing

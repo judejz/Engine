@@ -15,31 +15,38 @@
 
 #ifndef MOCK_FROM_RENDERER_DISPATCHER_STUB_H
 #define MOCK_FROM_RENDERER_DISPATCHER_STUB_H
-#include <gmock/gmock.h>
 #include "form_renderer_dispatcher_stub.h"
+#include <gmock/gmock.h>
 
 namespace OHOS {
 namespace AppExecFwk {
 class MockFormRendererDispatherStub : public Ace::FormRendererDispatcherStub {
 public:
-    MOCK_METHOD2(DispatchPointerEvent,
-        void(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, Ace::SerializedGesture& serializedGesture));
-    MOCK_METHOD1(SetAllowUpdate, void(bool allowUpdate));
-    MOCK_METHOD3(DispatchSurfaceChangeEvent, void(float width, float height, float borderWidth));
-    MOCK_METHOD1(SetObscured, void(bool isObscured));
-    MOCK_METHOD3(OnAccessibilityChildTreeRegister, void(uint32_t windowId, int32_t treeId, int64_t accessibilityId));
-    MOCK_METHOD0(OnAccessibilityChildTreeDeregister, void());
-    MOCK_METHOD2(
-        OnAccessibilityDumpChildInfo, void(const std::vector<std::string>& params, std::vector<std::string>& info));
-    MOCK_METHOD5(OnAccessibilityTransferHoverEvent,
-        void(float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs));
-    int SendRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
-    {
-        SendRequest_called = true;
-        return 0;
-    }
-    bool SendRequest_called = false;
+  MOCK_METHOD2(
+      DispatchPointerEvent,
+      void(const std::shared_ptr<OHOS::MMI::PointerEvent> &pointerEvent,
+           Ace::SerializedGesture &serializedGesture));
+  MOCK_METHOD1(SetAllowUpdate, void(bool allowUpdate));
+  MOCK_METHOD3(DispatchSurfaceChangeEvent,
+               void(float width, float height, float borderWidth));
+  MOCK_METHOD1(SetObscured, void(bool isObscured));
+  MOCK_METHOD3(OnAccessibilityChildTreeRegister,
+               void(uint32_t windowId, int32_t treeId,
+                    int64_t accessibilityId));
+  MOCK_METHOD0(OnAccessibilityChildTreeDeregister, void());
+  MOCK_METHOD2(OnAccessibilityDumpChildInfo,
+               void(const std::vector<std::string> &params,
+                    std::vector<std::string> &info));
+  MOCK_METHOD5(OnAccessibilityTransferHoverEvent,
+               void(float pointX, float pointY, int32_t sourceType,
+                    int32_t eventType, int64_t timeMs));
+  int SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                  MessageOption &option) {
+    SendRequest_called = true;
+    return 0;
+  }
+  bool SendRequest_called = false;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 #endif // MOCK_FROM_RENDERER_DISPATCHER_STUB_H

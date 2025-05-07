@@ -24,9 +24,9 @@ namespace HdrCapability {
 napi_value JsHdrCapabilityInit(napi_env env, napi_value exportObj);
 class JsHdrCapability {
 public:
-    JsHdrCapability() {};
-    ~JsHdrCapability() {};
-    static void Finalizer(napi_env env, void* data, void* hint);
+  JsHdrCapability(){};
+  ~JsHdrCapability(){};
+  static void Finalizer(napi_env env, void *data, void *hint);
 };
 } // namespace HdrCapability
 } // namespace OHOS

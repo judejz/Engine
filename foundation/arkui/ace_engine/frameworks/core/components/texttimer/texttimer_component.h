@@ -16,43 +16,43 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXTTIMER_TEXTTIMER_COMPONENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXTTIMER_TEXTTIMER_COMPONENT_H
 
-#include <string>
-#include "core/components_v2/common/common_def.h"
 #include "core/components/declaration/texttimer/texttimer_declaration.h"
 #include "core/components/texttimer/texttimer_controller.h"
+#include "core/components_v2/common/common_def.h"
 #include "core/pipeline/base/render_component.h"
 #include "core/pipeline/base/sole_child_component.h"
+#include <string>
 
 namespace OHOS::Ace {
 class ACE_EXPORT TextTimerComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(TextTimerComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(TextTimerComponent, SoleChildComponent);
 
 public:
-    TextTimerComponent();
-    ~TextTimerComponent() override = default;
+  TextTimerComponent();
+  ~TextTimerComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    double GetInputCount() const;
-    void SetInputCount(double value);
+  double GetInputCount() const;
+  void SetInputCount(double value);
 
-    bool GetIsCountDown() const;
-    void SetIsCountDown(bool isCountDown);
+  bool GetIsCountDown() const;
+  void SetIsCountDown(bool isCountDown);
 
-    const std::string& GetFormat() const;
-    void SetFormat(const std::string& value);
+  const std::string &GetFormat() const;
+  void SetFormat(const std::string &value);
 
-    const TextStyle& GetTextStyle() const;
-    void SetTextStyle(const TextStyle& style);
+  const TextStyle &GetTextStyle() const;
+  void SetTextStyle(const TextStyle &style);
 
-    RefPtr<TextTimerController> GetTextTimerController() const;
+  RefPtr<TextTimerController> GetTextTimerController() const;
 
-    ACE_DEFINE_COMPONENT_EVENT(OnTimer, void(int64_t, int64_t));
+  ACE_DEFINE_COMPONENT_EVENT(OnTimer, void(int64_t, int64_t));
 
 private:
-    RefPtr<TextTimerController> textTimerController_;
-    RefPtr<TextTimerDeclaration> declaration_;
+  RefPtr<TextTimerController> textTimerController_;
+  RefPtr<TextTimerDeclaration> declaration_;
 };
 } // namespace OHOS::Ace
 

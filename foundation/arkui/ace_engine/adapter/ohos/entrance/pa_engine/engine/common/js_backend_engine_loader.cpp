@@ -28,52 +28,56 @@ namespace {
 
 constexpr char BACKEND_ENGINE_ENTRY[] = "OHOS_ACE_GetJsBackendEngineLoader";
 
-using DynamicEntry = void* (*)();
-class DummyJsBackendEngineLoader final : public JsBackendEngineLoader, public Singleton<DummyJsBackendEngineLoader> {
-    DECLARE_SINGLETON(DummyJsBackendEngineLoader);
+using DynamicEntry = void *(*)();
+class DummyJsBackendEngineLoader final
+    : public JsBackendEngineLoader,
+      public Singleton<DummyJsBackendEngineLoader> {
+  DECLARE_SINGLETON(DummyJsBackendEngineLoader);
 
 public:
-    RefPtr<JsBackendEngine> CreateJsBackendEngine(int32_t instanceId) const override
-    {
-        return nullptr;
-    }
+  RefPtr<JsBackendEngine>
+  CreateJsBackendEngine(int32_t instanceId) const override {
+    return nullptr;
+  }
 };
 
 DummyJsBackendEngineLoader::DummyJsBackendEngineLoader() = default;
 DummyJsBackendEngineLoader::~DummyJsBackendEngineLoader() = default;
 
-JsBackendEngineLoader& GetJsBackendEngineLoader(const char* sharedLibrary)
-{
-    CHECK_NULL_RETURN(sharedLibrary, DummyJsBackendEngineLoader::GetInstance());
-    void* handle = dlopen(sharedLibrary, RTLD_LAZY);
-    if (handle == nullptr) {
-        LOGE("Failed to open shared library %{public}s, reason: %{public}sn", sharedLibrary, dlerror());
-        return DummyJsBackendEngineLoader::GetInstance();
-    }
+JsBackendEngineLoader &GetJsBackendEngineLoader(const char *sharedLibrary) {
+  CHECK_NULL_RETURN(sharedLibrary, DummyJsBackendEngineLoader::GetInstance());
+  void *handle = dlopen(sharedLibrary, RTLD_LAZY);
+  if (handle == nullptr) {
+    LOGE("Failed to open shared library %{public}s, reason: %{public}sn",
+         sharedLibrary, dlerror());
+    return DummyJsBackendEngineLoader::GetInstance();
+  }
 
-    auto entry = reinterpret_cast<DynamicEntry>(dlsym(handle, BACKEND_ENGINE_ENTRY));
-    if (entry == nullptr) {
-        dlclose(handle);
-        LOGE("Failed to get symbol %{public}s in %{public}s", BACKEND_ENGINE_ENTRY, sharedLibrary);
-        return DummyJsBackendEngineLoader::GetInstance();
-    }
+  auto entry =
+      reinterpret_cast<DynamicEntry>(dlsym(handle, BACKEND_ENGINE_ENTRY));
+  if (entry == nullptr) {
+    dlclose(handle);
+    LOGE("Failed to get symbol %{public}s in %{public}s", BACKEND_ENGINE_ENTRY,
+         sharedLibrary);
+    return DummyJsBackendEngineLoader::GetInstance();
+  }
 
-    auto loader = reinterpret_cast<JsBackendEngineLoader*>(entry());
-    if (loader == nullptr) {
-        dlclose(handle);
-        LOGE("Failed to get js engine loader in %{public}s", sharedLibrary);
-        return DummyJsBackendEngineLoader::GetInstance();
-    }
+  auto loader = reinterpret_cast<JsBackendEngineLoader *>(entry());
+  if (loader == nullptr) {
+    dlclose(handle);
+    LOGE("Failed to get js engine loader in %{public}s", sharedLibrary);
+    return DummyJsBackendEngineLoader::GetInstance();
+  }
 
-    return *loader;
+  return *loader;
 }
 
 } // namespace
 
-JsBackendEngineLoader& JsBackendEngineLoader::Get(const char* sharedLibrary)
-{
-    static JsBackendEngineLoader& instance = GetJsBackendEngineLoader(sharedLibrary);
-    return instance;
+JsBackendEngineLoader &JsBackendEngineLoader::Get(const char *sharedLibrary) {
+  static JsBackendEngineLoader &instance =
+      GetJsBackendEngineLoader(sharedLibrary);
+  return instance;
 }
 
 } // namespace OHOS::Ace

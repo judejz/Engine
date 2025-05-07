@@ -27,15 +27,18 @@ namespace OHOS::Ace::Framework {
 
 class FunctionCodec {
 public:
-    FunctionCodec() = default;
-    virtual ~FunctionCodec() = default;
+  FunctionCodec() = default;
+  virtual ~FunctionCodec() = default;
 
-    virtual bool EncodeFunctionCall(const FunctionCall& functionCall, std::vector<uint8_t>& resultBuffer) = 0;
-    virtual bool DecodeFunctionCall(const std::vector<uint8_t>& buffer, FunctionCall& functionCall) = 0;
-    virtual bool DecodePlatformMessage(const std::vector<uint8_t>& buffer, CodecData& platformMessage) = 0;
+  virtual bool EncodeFunctionCall(const FunctionCall &functionCall,
+                                  std::vector<uint8_t> &resultBuffer) = 0;
+  virtual bool DecodeFunctionCall(const std::vector<uint8_t> &buffer,
+                                  FunctionCall &functionCall) = 0;
+  virtual bool DecodePlatformMessage(const std::vector<uint8_t> &buffer,
+                                     CodecData &platformMessage) = 0;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(FunctionCodec);
+  ACE_DISALLOW_COPY_AND_MOVE(FunctionCodec);
 };
 
 } // namespace OHOS::Ace::Framework

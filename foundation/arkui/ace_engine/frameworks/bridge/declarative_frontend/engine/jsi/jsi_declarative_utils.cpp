@@ -18,18 +18,15 @@
 #include "frameworks/bridge/declarative_frontend/engine/jsi/jsi_declarative_engine.h"
 
 namespace OHOS::Ace::Framework {
-int32_t GetLineOffset(const AceType *data)
-{
-    return 0;
-}
+int32_t GetLineOffset(const AceType *data) { return 0; }
 
-RefPtr<JsAcePage> GetRunningPage(const AceType *data)
-{
-    if (data == nullptr || !AceType::InstanceOf<JsiDeclarativeEngineInstance>(data)) {
-        return nullptr;
-    }
-    auto instance = static_cast<const JsiDeclarativeEngineInstance *>(data);
+RefPtr<JsAcePage> GetRunningPage(const AceType *data) {
+  if (data == nullptr ||
+      !AceType::InstanceOf<JsiDeclarativeEngineInstance>(data)) {
+    return nullptr;
+  }
+  auto instance = static_cast<const JsiDeclarativeEngineInstance *>(data);
 
-    return instance->GetRunningPage();
+  return instance->GetRunningPage();
 }
 } // namespace OHOS::Ace::Framework

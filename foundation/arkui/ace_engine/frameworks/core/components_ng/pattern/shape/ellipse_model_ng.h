@@ -23,7 +23,7 @@ namespace OHOS::Ace::NG {
 
 class ACE_EXPORT EllipseModelNG : public OHOS::Ace::EllipseModel {
 public:
-    void Create() override;
+  void Create() override;
 };
 
 } // namespace OHOS::Ace::NG

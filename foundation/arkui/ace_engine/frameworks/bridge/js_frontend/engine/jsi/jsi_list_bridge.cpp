@@ -19,50 +19,52 @@
 
 namespace OHOS::Ace::Framework {
 
-shared_ptr<JsValue> JsiListBridge::JsGetCurrentOffset(const shared_ptr<JsRuntime>& runtime, NodeId nodeId)
-{
-    if (!runtime) {
-        LOGE("JsGetCurrentOffset failed. runtime is null.");
-        return nullptr;
-    }
-    auto engine = static_cast<JsiEngineInstance*>(runtime->GetEmbedderData());
-    if (!engine) {
-        LOGE("JsGetCurrentOffset failed. engine is null.");
-        return runtime->NewUndefined();
-    }
-    auto page = engine->GetRunningPage();
-    if (!page) {
-        LOGE("JsGetCurrentOffset failed. page is null.");
-        return runtime->NewUndefined();
+shared_ptr<JsValue>
+JsiListBridge::JsGetCurrentOffset(const shared_ptr<JsRuntime> &runtime,
+                                  NodeId nodeId) {
+  if (!runtime) {
+    LOGE("JsGetCurrentOffset failed. runtime is null.");
+    return nullptr;
+  }
+  auto engine = static_cast<JsiEngineInstance *>(runtime->GetEmbedderData());
+  if (!engine) {
+    LOGE("JsGetCurrentOffset failed. engine is null.");
+    return runtime->NewUndefined();
+  }
+  auto page = engine->GetRunningPage();
+  if (!page) {
+    LOGE("JsGetCurrentOffset failed. page is null.");
+    return runtime->NewUndefined();
+  }
+
+  double offsetX = 0.0;
+  double offsetY = 0.0;
+  auto task = [nodeId, page, &offsetX, &offsetY]() {
+    auto domDoc = page->GetDomDocument();
+    if (!domDoc) {
+      return;
     }
 
-    double offsetX = 0.0;
-    double offsetY = 0.0;
-    auto task = [nodeId, page, &offsetX, &offsetY]() {
-        auto domDoc = page->GetDomDocument();
-        if (!domDoc) {
-            return;
-        }
-
-        auto domList = AceType::DynamicCast<DOMList>(domDoc->GetDOMNodeById(nodeId));
-        if (!domList) {
-            return;
-        }
-        auto offset = domList->GetCurrentOffset();
-        offsetX = offset.GetX();
-        offsetY = offset.GetY();
-    };
-
-    auto delegate = engine->GetFrontendDelegate();
-    if (!delegate) {
-        LOGE("JsGetCurrentOffset failed. delegate is null.");
-        return runtime->NewUndefined();
+    auto domList =
+        AceType::DynamicCast<DOMList>(domDoc->GetDOMNodeById(nodeId));
+    if (!domList) {
+      return;
     }
-    delegate->PostSyncTaskToPage(task, "ArkUIListGetCurrentOffset");
-    shared_ptr<JsValue> offsetContext = runtime->NewObject();
-    offsetContext->SetProperty(runtime, "x", runtime->NewNumber(offsetX));
-    offsetContext->SetProperty(runtime, "y", runtime->NewNumber(offsetY));
-    return offsetContext;
+    auto offset = domList->GetCurrentOffset();
+    offsetX = offset.GetX();
+    offsetY = offset.GetY();
+  };
+
+  auto delegate = engine->GetFrontendDelegate();
+  if (!delegate) {
+    LOGE("JsGetCurrentOffset failed. delegate is null.");
+    return runtime->NewUndefined();
+  }
+  delegate->PostSyncTaskToPage(task, "ArkUIListGetCurrentOffset");
+  shared_ptr<JsValue> offsetContext = runtime->NewObject();
+  offsetContext->SetProperty(runtime, "x", runtime->NewNumber(offsetX));
+  offsetContext->SetProperty(runtime, "y", runtime->NewNumber(offsetY));
+  return offsetContext;
 }
 
 } // namespace OHOS::Ace::Framework

@@ -24,66 +24,64 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string, std::function<std::string(const TabContentComposedElement&)>> CREATE_JSON_MAP {
-    { "tabBar", [](const TabContentComposedElement& inspector) { return inspector.GetTabBar(); } }
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const TabContentComposedElement &)>>
+    CREATE_JSON_MAP{{"tabBar", [](const TabContentComposedElement &inspector) {
+                       return inspector.GetTabBar();
+                     }}};
 
 } // namespace
 
-void TabContentComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(std::string("icon: ").append(GetIcon()));
-    DumpLog::GetInstance().AddDesc(std::string("text: ").append(GetText()));
+void TabContentComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(std::string("icon: ").append(GetIcon()));
+  DumpLog::GetInstance().AddDesc(std::string("text: ").append(GetText()));
 }
 
-std::unique_ptr<JsonValue> TabContentComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+std::unique_ptr<JsonValue> TabContentComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
+}
+
+std::string TabContentComposedElement::GetIcon() const {
+  auto element = GetTabContentItemElement();
+  return element ? element->GetIcon() : "";
+}
+
+std::string TabContentComposedElement::GetText() const {
+  auto element = GetTabContentItemElement();
+  return element ? element->GetText() : "";
+}
+
+std::string TabContentComposedElement::GetTabBar() const {
+  auto element = GetTabContentItemElement();
+  if (!element) {
+    return "";
+  }
+  if (!element->GetIcon().empty()) {
+    auto jsonValue = JsonUtil::Create(true);
+    jsonValue->Put("icon", element->GetIcon().c_str());
+    jsonValue->Put("text", element->GetText().c_str());
+    return jsonValue->ToString();
+  } else {
+    return element->GetText();
+  }
+}
+
+RefPtr<TabContentItemElement>
+TabContentComposedElement::GetTabContentItemElement() const {
+  auto child = children_.empty() ? nullptr : children_.front();
+  while (child) {
+    if (AceType::TypeId(child) == TabContentItemElement::TypeId()) {
+      return AceType::DynamicCast<TabContentItemElement>(child);
     }
-    return resultJson;
-}
-
-std::string TabContentComposedElement::GetIcon() const
-{
-    auto element = GetTabContentItemElement();
-    return element ? element->GetIcon() : "";
-}
-
-std::string TabContentComposedElement::GetText() const
-{
-    auto element = GetTabContentItemElement();
-    return element ? element->GetText() : "";
-}
-
-std::string TabContentComposedElement::GetTabBar() const
-{
-    auto element = GetTabContentItemElement();
-    if (!element) {
-        return "";
-    }
-    if (!element->GetIcon().empty()) {
-        auto jsonValue = JsonUtil::Create(true);
-        jsonValue->Put("icon", element->GetIcon().c_str());
-        jsonValue->Put("text", element->GetText().c_str());
-        return jsonValue->ToString();
-    } else {
-        return element->GetText();
-    }
-}
-
-RefPtr<TabContentItemElement> TabContentComposedElement::GetTabContentItemElement() const
-{
-    auto child = children_.empty() ? nullptr : children_.front();
-    while (child) {
-        if (AceType::TypeId(child) == TabContentItemElement::TypeId()) {
-            return AceType::DynamicCast<TabContentItemElement>(child);
-        }
-        child = child->GetChildren().empty() ? nullptr : child->GetChildren().front();
-    }
-    return nullptr;
+    child =
+        child->GetChildren().empty() ? nullptr : child->GetChildren().front();
+  }
+  return nullptr;
 }
 
 } // namespace OHOS::Ace::V2

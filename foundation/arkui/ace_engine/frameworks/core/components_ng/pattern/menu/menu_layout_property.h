@@ -35,106 +35,128 @@ class InspectorFilter;
 enum class SubMenuExpandingMode { SIDE, EMBEDDED, STACK };
 
 struct MenuItemFontStyle {
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(FontSize, Dimension);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(FontColor, Color);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(FontWeight, FontWeight);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(FontFamily, std::vector<std::string>);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(ItalicFontStyle, Ace::FontStyle);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(FontSize, Dimension);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(FontColor, Color);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(FontWeight, FontWeight);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(FontFamily, std::vector<std::string>);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(ItalicFontStyle, Ace::FontStyle);
 };
 
 struct SelectMenuAlignOption {
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(AlignType, MenuAlignType);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(Offset, DimensionOffset);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(AlignType, MenuAlignType);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(Offset, DimensionOffset);
 };
 
 class ACE_EXPORT MenuLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(MenuLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(MenuLayoutProperty, LayoutProperty);
 
 public:
-    MenuLayoutProperty() = default;
+  MenuLayoutProperty() = default;
 
-    ~MenuLayoutProperty() override = default;
+  ~MenuLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<MenuLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propIsRectInTarget_ = CloneIsRectInTarget();
-        value->propMenuOffset_ = CloneMenuOffset();
-        value->propTargetSize_ = CloneTargetSize();
-        value->propPositionOffset_ = ClonePositionOffset();
-        value->propMenuItemFontStyle_ = CloneMenuItemFontStyle();
-        value->propTitle_ = CloneTitle();
-        value->propMenuPlacement_ = CloneMenuPlacement();
-        value->propSelectMenuAlignOption_ = CloneSelectMenuAlignOption();
-        value->propBorderRadius_ = CloneBorderRadius();
-        value->propMenuWidth_ = CloneMenuWidth();
-        value->propShowInSubWindow_ = CloneShowInSubWindow();
-        value->propExpandingMode_ = CloneExpandingMode();
-        value->propItemDivider_ = CloneItemDivider();
-        value->propItemGroupDivider_ = CloneItemGroupDivider();
-        return value;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<MenuLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propIsRectInTarget_ = CloneIsRectInTarget();
+    value->propMenuOffset_ = CloneMenuOffset();
+    value->propTargetSize_ = CloneTargetSize();
+    value->propPositionOffset_ = ClonePositionOffset();
+    value->propMenuItemFontStyle_ = CloneMenuItemFontStyle();
+    value->propTitle_ = CloneTitle();
+    value->propMenuPlacement_ = CloneMenuPlacement();
+    value->propSelectMenuAlignOption_ = CloneSelectMenuAlignOption();
+    value->propBorderRadius_ = CloneBorderRadius();
+    value->propMenuWidth_ = CloneMenuWidth();
+    value->propShowInSubWindow_ = CloneShowInSubWindow();
+    value->propExpandingMode_ = CloneExpandingMode();
+    value->propItemDivider_ = CloneItemDivider();
+    value->propItemGroupDivider_ = CloneItemGroupDivider();
+    return value;
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetIsRectInTarget();
-        ResetMenuOffset();
-        ResetTargetSize();
-        ResetPositionOffset();
-        ResetMenuItemFontStyle();
-        ResetTitle();
-        ResetMenuPlacement();
-        ResetSelectMenuAlignOption();
-        ResetBorderRadius();
-        ResetMenuWidth();
-        ResetShowInSubWindow();
-        ResetExpandingMode();
-        ResetItemDivider();
-        ResetItemGroupDivider();
-    }
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetIsRectInTarget();
+    ResetMenuOffset();
+    ResetTargetSize();
+    ResetPositionOffset();
+    ResetMenuItemFontStyle();
+    ResetTitle();
+    ResetMenuPlacement();
+    ResetSelectMenuAlignOption();
+    ResetBorderRadius();
+    ResetMenuWidth();
+    ResetShowInSubWindow();
+    ResetExpandingMode();
+    ResetItemDivider();
+    ResetItemGroupDivider();
+  }
 
-    // if is a rect in target frameNode
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IsRectInTarget, bool, PROPERTY_UPDATE_MEASURE);
-    // target frameNode that this menu belongs to
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(MenuOffset, NG::OffsetF, PROPERTY_UPDATE_MEASURE);
-    // target frameNode size, null for click show menu
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TargetSize, NG::SizeF, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BorderRadius, NG::BorderRadiusProperty, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(MenuWidth, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ItemDivider, V2::ItemDivider, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ItemGroupDivider, V2::ItemDivider, PROPERTY_UPDATE_MEASURE);
+  // if is a rect in target frameNode
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IsRectInTarget, bool,
+                                         PROPERTY_UPDATE_MEASURE);
+  // target frameNode that this menu belongs to
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(MenuOffset, NG::OffsetF,
+                                         PROPERTY_UPDATE_MEASURE);
+  // target frameNode size, null for click show menu
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TargetSize, NG::SizeF,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BorderRadius, NG::BorderRadiusProperty,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(MenuWidth, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ItemDivider, V2::ItemDivider,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ItemGroupDivider, V2::ItemDivider,
+                                         PROPERTY_UPDATE_MEASURE);
 
-    // offset to cursor
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PositionOffset, NG::OffsetF, PROPERTY_UPDATE_LAYOUT);
+  // offset to cursor
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PositionOffset, NG::OffsetF,
+                                         PROPERTY_UPDATE_LAYOUT);
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Title, std::string, PROPERTY_UPDATE_LAYOUT);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Title, std::string,
+                                         PROPERTY_UPDATE_LAYOUT);
 
-    // placement to menu
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(MenuPlacement, Placement, PROPERTY_UPDATE_LAYOUT);
-    
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SelectMenuModifiedWidth, float, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SelectModifiedHeight, float, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_GROUP(MenuItemFontStyle, MenuItemFontStyle);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(MenuItemFontStyle, FontSize, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(MenuItemFontStyle, FontColor, Color, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(MenuItemFontStyle, FontWeight, FontWeight, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(MenuItemFontStyle, FontFamily,
-        std::vector<std::string>, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(MenuItemFontStyle, ItalicFontStyle, Ace::FontStyle, PROPERTY_UPDATE_MEASURE);
+  // placement to menu
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(MenuPlacement, Placement,
+                                         PROPERTY_UPDATE_LAYOUT);
 
-    ACE_DEFINE_PROPERTY_GROUP(SelectMenuAlignOption, SelectMenuAlignOption);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SelectMenuAlignOption, AlignType, MenuAlignType, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SelectMenuAlignOption, Offset, DimensionOffset, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SelectMenuModifiedWidth, float,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SelectModifiedHeight, float,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_GROUP(MenuItemFontStyle, MenuItemFontStyle);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(MenuItemFontStyle, FontSize, Dimension,
+                                      PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(MenuItemFontStyle, FontColor, Color,
+                                      PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(MenuItemFontStyle, FontWeight, FontWeight,
+                                      PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(MenuItemFontStyle, FontFamily,
+                                      std::vector<std::string>,
+                                      PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(MenuItemFontStyle, ItalicFontStyle,
+                                      Ace::FontStyle, PROPERTY_UPDATE_MEASURE);
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ShowInSubWindow, bool, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ExpandingMode, SubMenuExpandingMode, PROPERTY_UPDATE_MEASURE)
+  ACE_DEFINE_PROPERTY_GROUP(SelectMenuAlignOption, SelectMenuAlignOption);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SelectMenuAlignOption, AlignType,
+                                      MenuAlignType, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SelectMenuAlignOption, Offset,
+                                      DimensionOffset, PROPERTY_UPDATE_MEASURE);
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
-    void BindToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const;
-    void DividerToJsonValue(std::unique_ptr<JsonValue>& json) const;
-    ACE_DISALLOW_COPY_AND_MOVE(MenuLayoutProperty);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ShowInSubWindow, bool,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ExpandingMode, SubMenuExpandingMode,
+                                         PROPERTY_UPDATE_MEASURE)
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
+  void BindToJsonValue(std::unique_ptr<JsonValue> &json,
+                       const InspectorFilter &filter) const;
+  void DividerToJsonValue(std::unique_ptr<JsonValue> &json) const;
+  ACE_DISALLOW_COPY_AND_MOVE(MenuLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 

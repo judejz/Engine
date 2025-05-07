@@ -29,37 +29,37 @@ using JsonObject = cJSON;
 
 class ACE_FORCE_EXPORT InspectorJsonValue {
 public:
-    InspectorJsonValue() = default;
-    explicit InspectorJsonValue(JsonObject* object);
-    InspectorJsonValue(JsonObject* object, bool isRoot);
-    ~InspectorJsonValue();
-    // put functions
-    bool Put(const char* key, const char* value);
-    bool Put(const char* key, size_t value);
-    bool Put(const char* key, int32_t value);
-    bool Put(const char* key, int64_t value);
-    bool Put(const char* key, double value);
-    bool Put(const char* key, bool value);
-    bool Put(const char* key, const std::unique_ptr<InspectorJsonValue>& value);
-    bool Put(const std::unique_ptr<InspectorJsonValue>& value);
-    bool Replace(const char* key, const char* value);
-    // serialize
-    std::string ToString();
-    bool IsObject() const;
-    bool Contains(const std::string& key) const;
-    const JsonObject* GetJsonObject() const;
+  InspectorJsonValue() = default;
+  explicit InspectorJsonValue(JsonObject *object);
+  InspectorJsonValue(JsonObject *object, bool isRoot);
+  ~InspectorJsonValue();
+  // put functions
+  bool Put(const char *key, const char *value);
+  bool Put(const char *key, size_t value);
+  bool Put(const char *key, int32_t value);
+  bool Put(const char *key, int64_t value);
+  bool Put(const char *key, double value);
+  bool Put(const char *key, bool value);
+  bool Put(const char *key, const std::unique_ptr<InspectorJsonValue> &value);
+  bool Put(const std::unique_ptr<InspectorJsonValue> &value);
+  bool Replace(const char *key, const char *value);
+  // serialize
+  std::string ToString();
+  bool IsObject() const;
+  bool Contains(const std::string &key) const;
+  const JsonObject *GetJsonObject() const;
 
 private:
-    JsonObject* object_ = nullptr;
-    bool isRoot_ = false;
+  JsonObject *object_ = nullptr;
+  bool isRoot_ = false;
 };
 
 class ACE_FORCE_EXPORT InspectorJsonUtil final {
 public:
-    InspectorJsonUtil() = delete;
-    ~InspectorJsonUtil() = delete;
-    static std::shared_ptr<InspectorJsonValue> Create(bool isRoot = true);
-    static std::shared_ptr<InspectorJsonValue> CreateArray(bool isRoot = true);
+  InspectorJsonUtil() = delete;
+  ~InspectorJsonUtil() = delete;
+  static std::shared_ptr<InspectorJsonValue> Create(bool isRoot = true);
+  static std::shared_ptr<InspectorJsonValue> CreateArray(bool isRoot = true);
 };
 
 } // namespace OHOS::Ace

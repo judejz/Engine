@@ -25,45 +25,35 @@ namespace OHOS::Ace {
 
 class TextEditController : public ValueChangeNotifier<TextEditingValue> {
 public:
-    void SetText(const std::string& newText, bool needFireChangeEvent = true)
-    {
-        auto value = GetValue();
-        if (value.text != newText) {
-            value.text = newText;
-            // Default set selection to the end of text is more consistent with the intuition of user.
-            value.selection.Update(static_cast<int32_t>(value.GetWideText().length()));
-            SetValue(std::move(value), needFireChangeEvent);
-        }
+  void SetText(const std::string &newText, bool needFireChangeEvent = true) {
+    auto value = GetValue();
+    if (value.text != newText) {
+      value.text = newText;
+      // Default set selection to the end of text is more consistent with the
+      // intuition of user.
+      value.selection.Update(
+          static_cast<int32_t>(value.GetWideText().length()));
+      SetValue(std::move(value), needFireChangeEvent);
     }
+  }
 
-    void SetHint(const std::string& hint)
-    {
-        auto value = GetValue();
-        value.hint = hint;
-        SetValue(std::move(value));
-    }
+  void SetHint(const std::string &hint) {
+    auto value = GetValue();
+    value.hint = hint;
+    SetValue(std::move(value));
+  }
 
-    void SetSelection(const TextSelection& selection)
-    {
-        auto value = GetValue();
-        value.selection = selection;
-        SetValue(std::move(value));
-    }
+  void SetSelection(const TextSelection &selection) {
+    auto value = GetValue();
+    value.selection = selection;
+    SetValue(std::move(value));
+  }
 
-    void Clear()
-    {
-        SetValue(TextEditingValue());
-    }
+  void Clear() { SetValue(TextEditingValue()); }
 
-    const std::string& GetText() const
-    {
-        return GetValue().text;
-    }
+  const std::string &GetText() const { return GetValue().text; }
 
-    const TextSelection& GetSelection() const
-    {
-        return GetValue().selection;
-    }
+  const TextSelection &GetSelection() const { return GetValue().selection; }
 };
 
 } // namespace OHOS::Ace

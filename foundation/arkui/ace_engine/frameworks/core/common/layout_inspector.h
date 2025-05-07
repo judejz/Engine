@@ -22,27 +22,29 @@ namespace OHOS::Ace {
 
 class LayoutInspector {
 
-using ProfilerStatusCallback = std::function<void(bool)>&&;
+  using ProfilerStatusCallback = std::function<void(bool)> &&;
 
 public:
-    static void SupportInspector();
-    static void SetlayoutInspectorStatus(int32_t containerId);
-    static void GetInspectorTreeJsonStr(std::string& treeJsonStr, int32_t containerId);
-    static void CreateLayoutInfo(int32_t containerId);
-    static void SetCallback(int32_t instanceId);
-    static void SetStatus(bool layoutInspectorStatus);
-    static void GetSnapshotJson(int32_t containerId, std::unique_ptr<JsonValue>& message);
-    // for profiler
-    static void SetStateProfilerStatus(bool status);
-    static void TriggerJsStateProfilerStatusCallback(bool status);
-    static void SetJsStateProfilerStatusCallback(ProfilerStatusCallback callback);
-    static void SendStateProfilerMessage(const std::string& message);
-    static bool GetStateProfilerStatus();
+  static void SupportInspector();
+  static void SetlayoutInspectorStatus(int32_t containerId);
+  static void GetInspectorTreeJsonStr(std::string &treeJsonStr,
+                                      int32_t containerId);
+  static void CreateLayoutInfo(int32_t containerId);
+  static void SetCallback(int32_t instanceId);
+  static void SetStatus(bool layoutInspectorStatus);
+  static void GetSnapshotJson(int32_t containerId,
+                              std::unique_ptr<JsonValue> &message);
+  // for profiler
+  static void SetStateProfilerStatus(bool status);
+  static void TriggerJsStateProfilerStatusCallback(bool status);
+  static void SetJsStateProfilerStatusCallback(ProfilerStatusCallback callback);
+  static void SendStateProfilerMessage(const std::string &message);
+  static bool GetStateProfilerStatus();
 
 private:
-    static bool stateProfilerStatus_;
-    static bool layoutInspectorStatus_;
-    static std::function<void(bool)> jsStateProfilerStatusCallback_;
+  static bool stateProfilerStatus_;
+  static bool layoutInspectorStatus_;
+  static std::function<void(bool)> jsStateProfilerStatusCallback_;
 };
 
 } // namespace OHOS::Ace

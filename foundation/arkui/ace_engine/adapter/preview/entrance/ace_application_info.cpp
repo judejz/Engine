@@ -33,86 +33,88 @@
 
 namespace OHOS::Ace::Platform {
 
-void AceApplicationInfoImpl::ChangeLocale(const std::string& language, const std::string& countryOrRegion)
-{
-    std::string languageLower = language;
-    std::transform(language.begin(), language.end(), languageLower.begin(), ::tolower);
+void AceApplicationInfoImpl::ChangeLocale(const std::string &language,
+                                          const std::string &countryOrRegion) {
+  std::string languageLower = language;
+  std::transform(language.begin(), language.end(), languageLower.begin(),
+                 ::tolower);
 
-    std::string countryOrRegionUpper = countryOrRegion;
-    std::transform(countryOrRegion.begin(), countryOrRegion.end(), countryOrRegionUpper.begin(), ::tolower);
+  std::string countryOrRegionUpper = countryOrRegion;
+  std::transform(countryOrRegion.begin(), countryOrRegion.end(),
+                 countryOrRegionUpper.begin(), ::tolower);
 
-    std::unique_ptr<Global::Resource::ResConfig> resConfig(Global::Resource::CreateResConfig());
-    resourceManager_->GetResConfig(*resConfig);
+  std::unique_ptr<Global::Resource::ResConfig> resConfig(
+      Global::Resource::CreateResConfig());
+  resourceManager_->GetResConfig(*resConfig);
 
-    auto localeInfo = resConfig->GetLocaleInfo();
-    if (localeInfo == nullptr) {
-        LOGW("get local info failed");
-        return;
-    }
+  auto localeInfo = resConfig->GetLocaleInfo();
+  if (localeInfo == nullptr) {
+    LOGW("get local info failed");
+    return;
+  }
 
-    auto script = Localization::ComputeScript(language, countryOrRegion);
-    resConfig->SetLocaleInfo(languageLower.c_str(), script.c_str(), countryOrRegionUpper.c_str());
-    resourceManager_->UpdateResConfig(*resConfig);
+  auto script = Localization::ComputeScript(language, countryOrRegion);
+  resConfig->SetLocaleInfo(languageLower.c_str(), script.c_str(),
+                           countryOrRegionUpper.c_str());
+  resourceManager_->UpdateResConfig(*resConfig);
 
-    SetLocale(languageLower, countryOrRegionUpper, (script.empty()) ? "" : script, "");
+  SetLocale(languageLower, countryOrRegionUpper, (script.empty()) ? "" : script,
+            "");
 }
 
-void AceApplicationInfoImpl::SetLocale(const std::string& language, const std::string& countryOrRegion,
-    const std::string& script, const std::string& keywordsAndValues)
-{
-    language_ = language;
-    countryOrRegion_ = countryOrRegion;
-    script_ = (!script.empty()) ? script : Localization::ComputeScript(language, countryOrRegion);
-    keywordsAndValues_ = keywordsAndValues;
+void AceApplicationInfoImpl::SetLocale(const std::string &language,
+                                       const std::string &countryOrRegion,
+                                       const std::string &script,
+                                       const std::string &keywordsAndValues) {
+  language_ = language;
+  countryOrRegion_ = countryOrRegion;
+  script_ = (!script.empty())
+                ? script
+                : Localization::ComputeScript(language, countryOrRegion);
+  keywordsAndValues_ = keywordsAndValues;
 
-    localeTag_ = language;
-    if (!script_.empty()) {
-        localeTag_.append("-" + script_);
-    }
-    if (!countryOrRegion_.empty()) {
-        localeTag_.append("-" + countryOrRegion_);
-    }
+  localeTag_ = language;
+  if (!script_.empty()) {
+    localeTag_.append("-" + script_);
+  }
+  if (!countryOrRegion_.empty()) {
+    localeTag_.append("-" + countryOrRegion_);
+  }
 
-    icu::Locale locale(language_.c_str(), countryOrRegion.c_str());
-    isRightToLeft_ = locale.isRightToLeft();
+  icu::Locale locale(language_.c_str(), countryOrRegion.c_str());
+  isRightToLeft_ = locale.isRightToLeft();
 
-    auto languageList = Localization::GetLanguageList(language_);
-    Localization::SetLocale(
-        language_, countryOrRegion_, script_, languageList.front(), keywordsAndValues_);
+  auto languageList = Localization::GetLanguageList(language_);
+  Localization::SetLocale(language_, countryOrRegion_, script_,
+                          languageList.front(), keywordsAndValues_);
 }
 
-bool AceApplicationInfoImpl::GetBundleInfo(const std::string& packageName, AceBundleInfo& bundleInfo)
-{
-    return false;
+bool AceApplicationInfoImpl::GetBundleInfo(const std::string &packageName,
+                                           AceBundleInfo &bundleInfo) {
+  return false;
 }
 
-double AceApplicationInfoImpl::GetLifeTime() const
-{
-    return 0;
+double AceApplicationInfoImpl::GetLifeTime() const { return 0; }
+
+std::string
+AceApplicationInfoImpl::GetJsEngineParam(const std::string &key) const {
+  return "";
 }
 
-std::string AceApplicationInfoImpl::GetJsEngineParam(const std::string& key) const
-{
-    return "";
+AceApplicationInfoImpl &AceApplicationInfoImpl::GetInstance() {
+  static AceApplicationInfoImpl instance;
+  return instance;
 }
 
-AceApplicationInfoImpl& AceApplicationInfoImpl::GetInstance()
-{
-    static AceApplicationInfoImpl instance;
-    return instance;
-}
-
-void AceApplicationInfoImpl::SetDebug(bool isDebugVersion, bool needDebugBreakpoint)
-{
-}
+void AceApplicationInfoImpl::SetDebug(bool isDebugVersion,
+                                      bool needDebugBreakpoint) {}
 
 } // namespace OHOS::Ace::Platform
 
 namespace OHOS::Ace {
 
-AceApplicationInfo& AceApplicationInfo::GetInstance()
-{
-    return Platform::AceApplicationInfoImpl::GetInstance();
+AceApplicationInfo &AceApplicationInfo::GetInstance() {
+  return Platform::AceApplicationInfoImpl::GetInstance();
 }
 
 } // namespace OHOS::Ace

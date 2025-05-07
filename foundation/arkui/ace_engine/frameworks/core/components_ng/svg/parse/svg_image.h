@@ -22,22 +22,24 @@
 namespace OHOS::Ace::NG {
 
 class SvgImage : public SvgNode {
-    DECLARE_ACE_TYPE(SvgImage, SvgNode);
+  DECLARE_ACE_TYPE(SvgImage, SvgNode);
 
 public:
-    SvgImage();
-    ~SvgImage() override = default;
-    static RefPtr<SvgNode> Create();
+  SvgImage();
+  ~SvgImage() override = default;
+  static RefPtr<SvgNode> Create();
 
-    void OnDraw(RSCanvas& canvas, const Size& layout, const std::optional<Color>& color) override;
-    std::shared_ptr<RSData> LoadLocalImage(const std::string& uri);
-    std::shared_ptr<RSData> LoadBase64Image(const std::string& uri);
-    SrcType ParseHrefAttr(const std::string& uri);
-    RSRect CalcDstRect(const Size& realSize, const Rect& viewBox);
-    bool ParseAndSetSpecializedAttr(const std::string& name, const std::string& value) override;
+  void OnDraw(RSCanvas &canvas, const Size &layout,
+              const std::optional<Color> &color) override;
+  std::shared_ptr<RSData> LoadLocalImage(const std::string &uri);
+  std::shared_ptr<RSData> LoadBase64Image(const std::string &uri);
+  SrcType ParseHrefAttr(const std::string &uri);
+  RSRect CalcDstRect(const Size &realSize, const Rect &viewBox);
+  bool ParseAndSetSpecializedAttr(const std::string &name,
+                                  const std::string &value) override;
 
 private:
-    SvgImageAttribute imageAttr_;
+  SvgImageAttribute imageAttr_;
 };
 
 } // namespace OHOS::Ace::NG

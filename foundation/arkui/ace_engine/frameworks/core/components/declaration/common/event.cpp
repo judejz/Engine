@@ -20,24 +20,23 @@
 
 namespace OHOS::Ace {
 
-void EventParam::FireEvent(const WeakPtr<PipelineContext>& context)
-{
-    auto eventContext = context.Upgrade();
-    if (!eventContext) {
-        return;
-    }
-    auto event = AceAsyncEvent<void()>::Create(eventMarker, context);
-    event();
+void EventParam::FireEvent(const WeakPtr<PipelineContext> &context) {
+  auto eventContext = context.Upgrade();
+  if (!eventContext) {
+    return;
+  }
+  auto event = AceAsyncEvent<void()>::Create(eventMarker, context);
+  event();
 }
 
-void TouchEventParam::FireEvent(const WeakPtr<PipelineContext>& context)
-{
-    auto eventContext = context.Upgrade();
-    if (!eventContext) {
-        return;
-    }
-    auto event = AceAsyncEvent<void(const TouchEventInfo&)>::Create(eventMarker, context);
-    event(touchEvent);
+void TouchEventParam::FireEvent(const WeakPtr<PipelineContext> &context) {
+  auto eventContext = context.Upgrade();
+  if (!eventContext) {
+    return;
+  }
+  auto event =
+      AceAsyncEvent<void(const TouchEventInfo &)>::Create(eventMarker, context);
+  event(touchEvent);
 }
 
 } // namespace OHOS::Ace

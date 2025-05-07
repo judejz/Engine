@@ -29,24 +29,27 @@ namespace Platform {
 class Context;
 class JsAbilityStage : public AbilityStage {
 public:
-    static std::shared_ptr<AbilityStage> Create(
-        const std::unique_ptr<Runtime>& runtime, const AppExecFwk::HapModuleInfo& hapModuleInfo);
+  static std::shared_ptr<AbilityStage>
+  Create(const std::unique_ptr<Runtime> &runtime,
+         const AppExecFwk::HapModuleInfo &hapModuleInfo);
 
-    JsAbilityStage(JsRuntime& jsRuntime, std::unique_ptr<NativeReference>&& jsAbilityStageObj);
-    ~JsAbilityStage() override;
+  JsAbilityStage(JsRuntime &jsRuntime,
+                 std::unique_ptr<NativeReference> &&jsAbilityStageObj);
+  ~JsAbilityStage() override;
 
-    void Init(const std::shared_ptr<Context>& context) override;
-    void OnCreate() const override;
-    void OnConfigurationUpdate(const Configuration& configuration) override;
+  void Init(const std::shared_ptr<Context> &context) override;
+  void OnCreate() const override;
+  void OnConfigurationUpdate(const Configuration &configuration) override;
 
-    std::shared_ptr<OHOS::AppExecFwk::DelegatorAbilityStageProperty> CreateStageProperty() const;
-    std::string GetHapModuleProp(const std::string &propName) const;
-    
-    static bool UseCommonChunk(const AppExecFwk::HapModuleInfo& hapModuleInfo);
+  std::shared_ptr<OHOS::AppExecFwk::DelegatorAbilityStageProperty>
+  CreateStageProperty() const;
+  std::string GetHapModuleProp(const std::string &propName) const;
 
-    JsRuntime& jsRuntime_;
-    std::shared_ptr<NativeReference> jsAbilityStageObj_;
-    std::shared_ptr<NativeReference> shellContextRef_;
+  static bool UseCommonChunk(const AppExecFwk::HapModuleInfo &hapModuleInfo);
+
+  JsRuntime &jsRuntime_;
+  std::shared_ptr<NativeReference> jsAbilityStageObj_;
+  std::shared_ptr<NativeReference> shellContextRef_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

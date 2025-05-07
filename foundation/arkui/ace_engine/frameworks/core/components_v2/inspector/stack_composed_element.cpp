@@ -24,56 +24,58 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string, std::function<std::string(const StackComposedElement&)>> CREATE_JSON_MAP {
-    { "alignContent", [](const StackComposedElement& inspector) { return inspector.GetAlignContent(); } }
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const StackComposedElement &)>>
+    CREATE_JSON_MAP{{"alignContent", [](const StackComposedElement &inspector) {
+                       return inspector.GetAlignContent();
+                     }}};
 
 } // namespace
 
-void StackComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(std::string("alignContent: ").append(GetAlignContent()));
-    DumpLog::GetInstance().AddDesc(std::string("stackFit: ").append(GetStackFit()));
-    DumpLog::GetInstance().AddDesc(std::string("overflow: ").append(GetOverflow()));
+void StackComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(
+      std::string("alignContent: ").append(GetAlignContent()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("stackFit: ").append(GetStackFit()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("overflow: ").append(GetOverflow()));
 }
 
-std::unique_ptr<JsonValue> StackComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    return resultJson;
+std::unique_ptr<JsonValue> StackComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
 }
 
-std::string StackComposedElement::GetAlignContent() const
-{
-    auto renderStack = GetRenderStack();
-    return renderStack ? renderStack->GetAlignment().GetAlignmentStr(GetDirection()) : "";
+std::string StackComposedElement::GetAlignContent() const {
+  auto renderStack = GetRenderStack();
+  return renderStack
+             ? renderStack->GetAlignment().GetAlignmentStr(GetDirection())
+             : "";
 }
 
-std::string StackComposedElement::GetStackFit() const
-{
-    auto renderStack = GetRenderStack();
-    auto stackFit = renderStack ? renderStack->GetStackFit() : StackFit::KEEP;
-    return ConvertStackFitToString(stackFit);
+std::string StackComposedElement::GetStackFit() const {
+  auto renderStack = GetRenderStack();
+  auto stackFit = renderStack ? renderStack->GetStackFit() : StackFit::KEEP;
+  return ConvertStackFitToString(stackFit);
 }
 
-std::string StackComposedElement::GetOverflow() const
-{
-    auto renderStack = GetRenderStack();
-    auto overflow = renderStack ? renderStack->GetOverflow() : Overflow::OBSERVABLE;
-    return ConvertOverflowToString(overflow);
+std::string StackComposedElement::GetOverflow() const {
+  auto renderStack = GetRenderStack();
+  auto overflow =
+      renderStack ? renderStack->GetOverflow() : Overflow::OBSERVABLE;
+  return ConvertOverflowToString(overflow);
 }
 
-RefPtr<RenderStack> StackComposedElement::GetRenderStack() const
-{
-    auto node = GetInspectorNode(StackElement::TypeId());
-    if (node) {
-        return AceType::DynamicCast<RenderStack>(node);
-    }
-    return nullptr;
+RefPtr<RenderStack> StackComposedElement::GetRenderStack() const {
+  auto node = GetInspectorNode(StackElement::TypeId());
+  if (node) {
+    return AceType::DynamicCast<RenderStack>(node);
+  }
+  return nullptr;
 }
 
 } // namespace OHOS::Ace::V2

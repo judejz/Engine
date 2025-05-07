@@ -27,63 +27,60 @@
 #define LOG_TAG "JsText"
 
 #ifdef TEXT_OHOS
-#define TEXT_LOGI(format, ...)              \
-    HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__)
-#define TEXT_LOGD(format, ...)               \
-    HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)
-#define TEXT_LOGE(format, ...)               \
-    HILOG_ERROR(LOG_CORE, format, ##__VA_ARGS__)
+#define TEXT_LOGI(format, ...) HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__)
+#define TEXT_LOGD(format, ...) HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)
+#define TEXT_LOGE(format, ...) HILOG_ERROR(LOG_CORE, format, ##__VA_ARGS__)
 #else
 #define TEXT_LOGI(format, ...)
 #define TEXT_LOGD(format, ...)
 #define TEXT_LOGE(format, ...)
 #endif
 
-#define TEXT_ERROR_CHECK(ret, statement, format, ...) \
-    do { \
-        if (!(ret)) { \
-            TEXT_LOGE(format, ##__VA_ARGS__);          \
-            statement; \
-        } \
-    } while (0)
+#define TEXT_ERROR_CHECK(ret, statement, format, ...)                          \
+  do {                                                                         \
+    if (!(ret)) {                                                              \
+      TEXT_LOGE(format, ##__VA_ARGS__);                                        \
+      statement;                                                               \
+    }                                                                          \
+  } while (0)
 
-#define TEXT_INFO_CHECK(ret, statement, format, ...) \
-    do { \
-        if (!(ret)) { \
-            TEXT_LOGI(format, ##__VA_ARGS__);        \
-            statement; \
-        } \
-    } while (0)
+#define TEXT_INFO_CHECK(ret, statement, format, ...)                           \
+  do {                                                                         \
+    if (!(ret)) {                                                              \
+      TEXT_LOGI(format, ##__VA_ARGS__);                                        \
+      statement;                                                               \
+    }                                                                          \
+  } while (0)
 
-#define TEXT_CHECK(ret, statement)     \
-    do {                               \
-        if (!(ret)) {                  \
-            statement;                 \
-        }                              \
-    } while (0)
+#define TEXT_CHECK(ret, statement)                                             \
+  do {                                                                         \
+    if (!(ret)) {                                                              \
+      statement;                                                               \
+    }                                                                          \
+  } while (0)
 
-#define TEXT_CHECK_RETURN_VALUE(ret, result) \
-    do {                                     \
-        if (!(ret)) {                        \
-            return result;                   \
-        }                                    \
-    } while (0)
+#define TEXT_CHECK_RETURN_VALUE(ret, result)                                   \
+  do {                                                                         \
+    if (!(ret)) {                                                              \
+      return result;                                                           \
+    }                                                                          \
+  } while (0)
 
-#define NAPI_CHECK_AND_THROW_ERROR(ret, errorCode, errorMessage)   \
-    do {                                               \
-        if (!(ret)) {                                  \
-            TEXT_LOGE("%{public}s", #errorMessage);          \
-            return NapiThrowError(env, errorCode, errorMessage); \
-        }                                              \
-    } while (0)
+#define NAPI_CHECK_AND_THROW_ERROR(ret, errorCode, errorMessage)               \
+  do {                                                                         \
+    if (!(ret)) {                                                              \
+      TEXT_LOGE("%{public}s", #errorMessage);                                  \
+      return NapiThrowError(env, errorCode, errorMessage);                     \
+    }                                                                          \
+  } while (0)
 
-#define NAPI_CHECK_AND_CLOSE_SCOPE(env, statement, scope, ret) \
-    do { \
-        if ((statement) != napi_ok) { \
-            TEXT_LOGE("%{public}s failed", #statement); \
-            napi_close_handle_scope(env, scope); \
-            return ret; \
-        } \
-    } while (0)
+#define NAPI_CHECK_AND_CLOSE_SCOPE(env, statement, scope, ret)                 \
+  do {                                                                         \
+    if ((statement) != napi_ok) {                                              \
+      TEXT_LOGE("%{public}s failed", #statement);                              \
+      napi_close_handle_scope(env, scope);                                     \
+      return ret;                                                              \
+    }                                                                          \
+  } while (0)
 
 #endif // TEXT_LOG_WRAPPER_H

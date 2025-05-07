@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
 #include "skia_adapter/skia_picture.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -25,10 +25,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaPictureTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaPictureTest::SetUpTestCase() {}
@@ -42,13 +42,12 @@ void SkiaPictureTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPictureTest, SkiaPicture001, TestSize.Level1)
-{
-    SkiaPicture skiaPicture;
-    skiaPicture.Deserialize(nullptr);
-    std::shared_ptr<Data> data = std::make_shared<Data>();
-    skiaPicture.Deserialize(data);
-    skiaPicture.Serialize();
+HWTEST_F(SkiaPictureTest, SkiaPicture001, TestSize.Level1) {
+  SkiaPicture skiaPicture;
+  skiaPicture.Deserialize(nullptr);
+  std::shared_ptr<Data> data = std::make_shared<Data>();
+  skiaPicture.Deserialize(data);
+  skiaPicture.Serialize();
 }
 } // namespace Drawing
 } // namespace Rosen

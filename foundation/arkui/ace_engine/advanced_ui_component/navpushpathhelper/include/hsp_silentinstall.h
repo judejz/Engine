@@ -22,15 +22,19 @@ namespace OHOS::NavPushPathHelper {
 
 class HspSilentInstall {
 public:
-    HspSilentInstall() = default;
-    ~HspSilentInstall() = default;
+  HspSilentInstall() = default;
+  ~HspSilentInstall() = default;
 
-    static int32_t SilentInstall(const std::string& moduleName, const std::function<void()>& callback,
-        const std::function<void(int32_t, const std::string&)>& silentInstallErrorCallBack);
-    static bool IsHspExist(const std::string& moduleName, const std::string& pathName);
+  static int32_t
+  SilentInstall(const std::string &moduleName,
+                const std::function<void()> &callback,
+                const std::function<void(int32_t, const std::string &)>
+                    &silentInstallErrorCallBack);
+  static bool IsHspExist(const std::string &moduleName,
+                         const std::string &pathName);
 
 private:
-    static OHOS::sptr<OHOS::AppExecFwk::IBundleMgr> GetBundleManager();
+  static OHOS::sptr<OHOS::AppExecFwk::IBundleMgr> GetBundleManager();
 };
 } // namespace OHOS::NavPushPathHelper
 #endif

@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <type_traits>
 #include "gtest/gtest.h"
+#include <type_traits>
 
 #define private public
 #define protected public
@@ -74,7 +74,8 @@ const std::string MENU_TAG = "menu";
 const std::string MENU_ITEM_TEXT = "menuItem";
 const std::string MENU_ITEM_GROUP_TEXT = "menuItemGroup";
 const std::string MENU_TOUCH_EVENT_TYPE = "1";
-const std::string IMAGE_SRC_URL = "file://data/data/com.example.test/res/example.svg";
+const std::string IMAGE_SRC_URL =
+    "file://data/data/com.example.test/res/example.svg";
 constexpr float FULL_SCREEN_WIDTH = 720.0f;
 constexpr float FULL_SCREEN_HEIGHT = 1136.0f;
 constexpr float NEW_FULL_SCREEN_WIDTH = 360.0f;
@@ -89,117 +90,121 @@ const std::vector<std::string> FONT_FAMILY_VALUE = {"cursive"};
 } // namespace
 class MenuPatternTestNg : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    void InitMenuTestNg();
-    void InitMenuItemTestNg();
-    PaintWrapper* GetPaintWrapper(RefPtr<MenuPaintProperty> paintProperty);
-    RefPtr<FrameNode> GetPreviewMenuWrapper(
-        SizeF itemSize = SizeF(0.0f, 0.0f), std::optional<MenuPreviewAnimationOptions> scaleOptions = std::nullopt);
-    RefPtr<FrameNode> menuFrameNode_;
-    RefPtr<MenuAccessibilityProperty> menuAccessibilityProperty_;
-    RefPtr<FrameNode> menuItemFrameNode_;
-    RefPtr<MenuItemPattern> menuItemPattern_;
-    RefPtr<MenuItemAccessibilityProperty> menuItemAccessibilityProperty_;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+  void InitMenuTestNg();
+  void InitMenuItemTestNg();
+  PaintWrapper *GetPaintWrapper(RefPtr<MenuPaintProperty> paintProperty);
+  RefPtr<FrameNode> GetPreviewMenuWrapper(
+      SizeF itemSize = SizeF(0.0f, 0.0f),
+      std::optional<MenuPreviewAnimationOptions> scaleOptions = std::nullopt);
+  RefPtr<FrameNode> menuFrameNode_;
+  RefPtr<MenuAccessibilityProperty> menuAccessibilityProperty_;
+  RefPtr<FrameNode> menuItemFrameNode_;
+  RefPtr<MenuItemPattern> menuItemPattern_;
+  RefPtr<MenuItemAccessibilityProperty> menuItemAccessibilityProperty_;
 };
 
-void MenuPatternTestNg::SetUpTestCase()
-{
-    MockContainer::SetUp();
+void MenuPatternTestNg::SetUpTestCase() { MockContainer::SetUp(); }
+
+void MenuPatternTestNg::TearDownTestCase() { MockContainer::TearDown(); }
+
+void MenuPatternTestNg::SetUp() {
+  MockPipelineContext::SetUp();
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  EXPECT_CALL(*themeManager, GetTheme(_))
+      .WillRepeatedly(Return(AceType::MakeRefPtr<SelectTheme>()));
 }
 
-void MenuPatternTestNg::TearDownTestCase()
-{
-    MockContainer::TearDown();
+void MenuPatternTestNg::TearDown() {
+  MockPipelineContext::TearDown();
+  menuFrameNode_ = nullptr;
+  menuAccessibilityProperty_ = nullptr;
+  menuItemFrameNode_ = nullptr;
+  menuItemPattern_ = nullptr;
+  menuItemAccessibilityProperty_ = nullptr;
+  SystemProperties::SetDeviceType(DeviceType::PHONE);
+  ScreenSystemManager::GetInstance().dipScale_ = 1.0;
+  SystemProperties::orientation_ = DeviceOrientation::PORTRAIT;
 }
 
-void MenuPatternTestNg::SetUp()
-{
-    MockPipelineContext::SetUp();
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<SelectTheme>()));
+void MenuPatternTestNg::InitMenuTestNg() {
+  menuFrameNode_ = FrameNode::GetOrCreateFrameNode(
+      V2::MENU_TAG, ViewStackProcessor::GetInstance()->ClaimNodeId(),
+      []() { return AceType::MakeRefPtr<MenuPattern>(TARGET_ID, "", TYPE); });
+  ASSERT_NE(menuFrameNode_, nullptr);
+
+  menuAccessibilityProperty_ =
+      menuFrameNode_->GetAccessibilityProperty<MenuAccessibilityProperty>();
+  ASSERT_NE(menuAccessibilityProperty_, nullptr);
 }
 
-void MenuPatternTestNg::TearDown()
-{
-    MockPipelineContext::TearDown();
-    menuFrameNode_ = nullptr;
-    menuAccessibilityProperty_ = nullptr;
-    menuItemFrameNode_ = nullptr;
-    menuItemPattern_ = nullptr;
-    menuItemAccessibilityProperty_ = nullptr;
-    SystemProperties::SetDeviceType(DeviceType::PHONE);
-    ScreenSystemManager::GetInstance().dipScale_ = 1.0;
-    SystemProperties::orientation_ = DeviceOrientation::PORTRAIT;
+void MenuPatternTestNg::InitMenuItemTestNg() {
+  menuItemFrameNode_ = FrameNode::GetOrCreateFrameNode(
+      V2::MENU_ITEM_ETS_TAG, ViewStackProcessor::GetInstance()->ClaimNodeId(),
+      []() { return AceType::MakeRefPtr<MenuItemPattern>(); });
+  ASSERT_NE(menuItemFrameNode_, nullptr);
+
+  menuItemPattern_ = menuItemFrameNode_->GetPattern<MenuItemPattern>();
+  ASSERT_NE(menuItemPattern_, nullptr);
+
+  menuItemAccessibilityProperty_ =
+      menuItemFrameNode_
+          ->GetAccessibilityProperty<MenuItemAccessibilityProperty>();
+  ASSERT_NE(menuItemAccessibilityProperty_, nullptr);
 }
 
-void MenuPatternTestNg::InitMenuTestNg()
-{
-    menuFrameNode_ = FrameNode::GetOrCreateFrameNode(V2::MENU_TAG, ViewStackProcessor::GetInstance()->ClaimNodeId(),
-        []() { return AceType::MakeRefPtr<MenuPattern>(TARGET_ID, "", TYPE); });
-    ASSERT_NE(menuFrameNode_, nullptr);
-
-    menuAccessibilityProperty_ = menuFrameNode_->GetAccessibilityProperty<MenuAccessibilityProperty>();
-    ASSERT_NE(menuAccessibilityProperty_, nullptr);
-}
-
-void MenuPatternTestNg::InitMenuItemTestNg()
-{
-    menuItemFrameNode_ = FrameNode::GetOrCreateFrameNode(V2::MENU_ITEM_ETS_TAG,
-        ViewStackProcessor::GetInstance()->ClaimNodeId(), []() { return AceType::MakeRefPtr<MenuItemPattern>(); });
-    ASSERT_NE(menuItemFrameNode_, nullptr);
-
-    menuItemPattern_ = menuItemFrameNode_->GetPattern<MenuItemPattern>();
-    ASSERT_NE(menuItemPattern_, nullptr);
-
-    menuItemAccessibilityProperty_ = menuItemFrameNode_->GetAccessibilityProperty<MenuItemAccessibilityProperty>();
-    ASSERT_NE(menuItemAccessibilityProperty_, nullptr);
-}
-
-PaintWrapper* MenuPatternTestNg::GetPaintWrapper(RefPtr<MenuPaintProperty> paintProperty)
-{
-    WeakPtr<RenderContext> renderContext;
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    PaintWrapper* paintWrapper = new PaintWrapper(renderContext, geometryNode, paintProperty);
-    return paintWrapper;
+PaintWrapper *
+MenuPatternTestNg::GetPaintWrapper(RefPtr<MenuPaintProperty> paintProperty) {
+  WeakPtr<RenderContext> renderContext;
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  PaintWrapper *paintWrapper =
+      new PaintWrapper(renderContext, geometryNode, paintProperty);
+  return paintWrapper;
 }
 
 RefPtr<FrameNode> MenuPatternTestNg::GetPreviewMenuWrapper(
-    SizeF itemSize, std::optional<MenuPreviewAnimationOptions> scaleOptions)
-{
-    auto rootNode = FrameNode::CreateFrameNode(
-        V2::ROOT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<RootPattern>());
-    CHECK_NULL_RETURN(rootNode, nullptr);
-    auto targetNode = FrameNode::CreateFrameNode(
-        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
-    CHECK_NULL_RETURN(targetNode, nullptr);
-    auto textNode = FrameNode::CreateFrameNode(
-        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
-    CHECK_NULL_RETURN(textNode, nullptr);
-    if (!(LessOrEqual(itemSize.Width(), 0.0) || LessOrEqual(itemSize.Height(), 0.0))) {
-        auto itemGeometryNode = textNode->GetGeometryNode();
-        CHECK_NULL_RETURN(itemGeometryNode, nullptr);
-        itemGeometryNode->SetFrameSize(itemSize);
-    }
-    targetNode->MountToParent(rootNode);
-    MenuParam menuParam;
-    menuParam.type = MenuType::CONTEXT_MENU;
-    menuParam.previewMode = MenuPreviewMode::CUSTOM;
-    if (scaleOptions != std::nullopt) {
-        menuParam.previewAnimationOptions = scaleOptions.value();
-    }
-    auto customNode = FrameNode::CreateFrameNode(
-        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
-    CHECK_NULL_RETURN(customNode, nullptr);
-    auto customGeometryNode = customNode->GetGeometryNode();
-    CHECK_NULL_RETURN(customGeometryNode, nullptr);
-    customGeometryNode->SetFrameSize(SizeF(TARGET_SIZE_WIDTH, TARGET_SIZE_HEIGHT));
-    auto menuWrapperNode =
-        MenuView::Create(textNode, targetNode->GetId(), V2::TEXT_ETS_TAG, menuParam, true, customNode);
-    return menuWrapperNode;
+    SizeF itemSize, std::optional<MenuPreviewAnimationOptions> scaleOptions) {
+  auto rootNode = FrameNode::CreateFrameNode(
+      V2::ROOT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<RootPattern>());
+  CHECK_NULL_RETURN(rootNode, nullptr);
+  auto targetNode = FrameNode::CreateFrameNode(
+      V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<TextPattern>());
+  CHECK_NULL_RETURN(targetNode, nullptr);
+  auto textNode = FrameNode::CreateFrameNode(
+      V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<TextPattern>());
+  CHECK_NULL_RETURN(textNode, nullptr);
+  if (!(LessOrEqual(itemSize.Width(), 0.0) ||
+        LessOrEqual(itemSize.Height(), 0.0))) {
+    auto itemGeometryNode = textNode->GetGeometryNode();
+    CHECK_NULL_RETURN(itemGeometryNode, nullptr);
+    itemGeometryNode->SetFrameSize(itemSize);
+  }
+  targetNode->MountToParent(rootNode);
+  MenuParam menuParam;
+  menuParam.type = MenuType::CONTEXT_MENU;
+  menuParam.previewMode = MenuPreviewMode::CUSTOM;
+  if (scaleOptions != std::nullopt) {
+    menuParam.previewAnimationOptions = scaleOptions.value();
+  }
+  auto customNode = FrameNode::CreateFrameNode(
+      V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<TextPattern>());
+  CHECK_NULL_RETURN(customNode, nullptr);
+  auto customGeometryNode = customNode->GetGeometryNode();
+  CHECK_NULL_RETURN(customGeometryNode, nullptr);
+  customGeometryNode->SetFrameSize(
+      SizeF(TARGET_SIZE_WIDTH, TARGET_SIZE_HEIGHT));
+  auto menuWrapperNode =
+      MenuView::Create(textNode, targetNode->GetId(), V2::TEXT_ETS_TAG,
+                       menuParam, true, customNode);
+  return menuWrapperNode;
 }
 
 /**
@@ -207,34 +212,36 @@ RefPtr<FrameNode> MenuPatternTestNg::GetPreviewMenuWrapper(
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg038, TestSize.Level1)
-{
-    MockPipelineContext::GetCurrent()->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    ScreenSystemManager::GetInstance().dipScale_ = DIP_SCALE;
-    auto context = PipelineBase::GetCurrentContext();
-    if (context) {
-        context->dipScale_ = DIP_SCALE;
-    }
-    SystemProperties::orientation_ = DeviceOrientation::LANDSCAPE;
-    auto menuWrapperNode = GetPreviewMenuWrapper();
-    ASSERT_NE(menuWrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
-    ASSERT_NE(menuAlgorithmWrapper, nullptr);
-    auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(menuAlgorithmWrapper->GetLayoutAlgorithm());
-    ASSERT_NE(menuAlgorithm, nullptr);
-    auto menuGeometryNode = menuNode->GetGeometryNode();
-    ASSERT_NE(menuGeometryNode, nullptr);
-    auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
-    ASSERT_NE(menuLayoutProperty, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg038, TestSize.Level1) {
+  MockPipelineContext::GetCurrent()->SetMinPlatformVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
+  ScreenSystemManager::GetInstance().dipScale_ = DIP_SCALE;
+  auto context = PipelineBase::GetCurrentContext();
+  if (context) {
+    context->dipScale_ = DIP_SCALE;
+  }
+  SystemProperties::orientation_ = DeviceOrientation::LANDSCAPE;
+  auto menuWrapperNode = GetPreviewMenuWrapper();
+  ASSERT_NE(menuWrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
+  ASSERT_NE(menuAlgorithmWrapper, nullptr);
+  auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(
+      menuAlgorithmWrapper->GetLayoutAlgorithm());
+  ASSERT_NE(menuAlgorithm, nullptr);
+  auto menuGeometryNode = menuNode->GetGeometryNode();
+  ASSERT_NE(menuGeometryNode, nullptr);
+  auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
+  ASSERT_NE(menuLayoutProperty, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    menuPattern->FireBuilder();
-    auto val = menuPattern->IsSelectMenu();
+  menuPattern->FireBuilder();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, false);
+  EXPECT_EQ(val, false);
 }
 
 /**
@@ -242,34 +249,36 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg038, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg039, TestSize.Level1)
-{
-    MockPipelineContext::GetCurrent()->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    ScreenSystemManager::GetInstance().dipScale_ = DIP_SCALE;
-    auto context = PipelineBase::GetCurrentContext();
-    if (context) {
-        context->dipScale_ = DIP_SCALE;
-    }
-    SystemProperties::orientation_ = DeviceOrientation::PORTRAIT;
-    auto menuWrapperNode = GetPreviewMenuWrapper();
-    ASSERT_NE(menuWrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
-    ASSERT_NE(menuAlgorithmWrapper, nullptr);
-    auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(menuAlgorithmWrapper->GetLayoutAlgorithm());
-    ASSERT_NE(menuAlgorithm, nullptr);
-    auto menuGeometryNode = menuNode->GetGeometryNode();
-    ASSERT_NE(menuGeometryNode, nullptr);
-    auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
-    ASSERT_NE(menuLayoutProperty, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg039, TestSize.Level1) {
+  MockPipelineContext::GetCurrent()->SetMinPlatformVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
+  ScreenSystemManager::GetInstance().dipScale_ = DIP_SCALE;
+  auto context = PipelineBase::GetCurrentContext();
+  if (context) {
+    context->dipScale_ = DIP_SCALE;
+  }
+  SystemProperties::orientation_ = DeviceOrientation::PORTRAIT;
+  auto menuWrapperNode = GetPreviewMenuWrapper();
+  ASSERT_NE(menuWrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
+  ASSERT_NE(menuAlgorithmWrapper, nullptr);
+  auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(
+      menuAlgorithmWrapper->GetLayoutAlgorithm());
+  ASSERT_NE(menuAlgorithm, nullptr);
+  auto menuGeometryNode = menuNode->GetGeometryNode();
+  ASSERT_NE(menuGeometryNode, nullptr);
+  auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
+  ASSERT_NE(menuLayoutProperty, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    menuPattern->FireBuilder();
-    auto val = menuPattern->IsSelectMenu();
+  menuPattern->FireBuilder();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, false);
+  EXPECT_EQ(val, false);
 }
 
 /**
@@ -277,34 +286,36 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg039, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg040, TestSize.Level1)
-{
-    MockPipelineContext::GetCurrent()->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    ScreenSystemManager::GetInstance().dipScale_ = DIP_SCALE;
-    auto context = PipelineBase::GetCurrentContext();
-    if (context) {
-        context->dipScale_ = DIP_SCALE;
-    }
-    SystemProperties::orientation_ = DeviceOrientation::ORIENTATION_UNDEFINED;
-    auto menuWrapperNode = GetPreviewMenuWrapper();
-    ASSERT_NE(menuWrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
-    ASSERT_NE(menuAlgorithmWrapper, nullptr);
-    auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(menuAlgorithmWrapper->GetLayoutAlgorithm());
-    ASSERT_NE(menuAlgorithm, nullptr);
-    auto menuGeometryNode = menuNode->GetGeometryNode();
-    ASSERT_NE(menuGeometryNode, nullptr);
-    auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
-    ASSERT_NE(menuLayoutProperty, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg040, TestSize.Level1) {
+  MockPipelineContext::GetCurrent()->SetMinPlatformVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
+  ScreenSystemManager::GetInstance().dipScale_ = DIP_SCALE;
+  auto context = PipelineBase::GetCurrentContext();
+  if (context) {
+    context->dipScale_ = DIP_SCALE;
+  }
+  SystemProperties::orientation_ = DeviceOrientation::ORIENTATION_UNDEFINED;
+  auto menuWrapperNode = GetPreviewMenuWrapper();
+  ASSERT_NE(menuWrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
+  ASSERT_NE(menuAlgorithmWrapper, nullptr);
+  auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(
+      menuAlgorithmWrapper->GetLayoutAlgorithm());
+  ASSERT_NE(menuAlgorithm, nullptr);
+  auto menuGeometryNode = menuNode->GetGeometryNode();
+  ASSERT_NE(menuGeometryNode, nullptr);
+  auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
+  ASSERT_NE(menuLayoutProperty, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    menuPattern->FireBuilder();
-    auto val = menuPattern->IsSelectMenu();
+  menuPattern->FireBuilder();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, false);
+  EXPECT_EQ(val, false);
 }
 
 /**
@@ -312,30 +323,32 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg040, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg041, TestSize.Level1)
-{
-    MockPipelineContext::GetCurrent()->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    ScreenSystemManager::GetInstance().screenWidth_ = FULL_SCREEN_WIDTH;
-    SystemProperties::orientation_ = DeviceOrientation::LANDSCAPE;
-    auto menuWrapperNode = GetPreviewMenuWrapper();
-    ASSERT_NE(menuWrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
-    ASSERT_NE(menuAlgorithmWrapper, nullptr);
-    auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(menuAlgorithmWrapper->GetLayoutAlgorithm());
-    ASSERT_NE(menuAlgorithm, nullptr);
-    auto menuGeometryNode = menuNode->GetGeometryNode();
-    ASSERT_NE(menuGeometryNode, nullptr);
-    auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
-    ASSERT_NE(menuLayoutProperty, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg041, TestSize.Level1) {
+  MockPipelineContext::GetCurrent()->SetMinPlatformVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
+  ScreenSystemManager::GetInstance().screenWidth_ = FULL_SCREEN_WIDTH;
+  SystemProperties::orientation_ = DeviceOrientation::LANDSCAPE;
+  auto menuWrapperNode = GetPreviewMenuWrapper();
+  ASSERT_NE(menuWrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
+  ASSERT_NE(menuAlgorithmWrapper, nullptr);
+  auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(
+      menuAlgorithmWrapper->GetLayoutAlgorithm());
+  ASSERT_NE(menuAlgorithm, nullptr);
+  auto menuGeometryNode = menuNode->GetGeometryNode();
+  ASSERT_NE(menuGeometryNode, nullptr);
+  auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
+  ASSERT_NE(menuLayoutProperty, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    menuPattern->FireBuilder();
-    auto val = menuPattern->IsSelectMenu();
+  menuPattern->FireBuilder();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, false);
+  EXPECT_EQ(val, false);
 }
 
 /**
@@ -343,30 +356,32 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg041, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg042, TestSize.Level1)
-{
-    MockPipelineContext::GetCurrent()->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    ScreenSystemManager::GetInstance().screenWidth_ = FULL_SCREEN_WIDTH;
-    SystemProperties::orientation_ = DeviceOrientation::PORTRAIT;
-    auto menuWrapperNode = GetPreviewMenuWrapper();
-    ASSERT_NE(menuWrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
-    ASSERT_NE(menuAlgorithmWrapper, nullptr);
-    auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(menuAlgorithmWrapper->GetLayoutAlgorithm());
-    ASSERT_NE(menuAlgorithm, nullptr);
-    auto menuGeometryNode = menuNode->GetGeometryNode();
-    ASSERT_NE(menuGeometryNode, nullptr);
-    auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
-    ASSERT_NE(menuLayoutProperty, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg042, TestSize.Level1) {
+  MockPipelineContext::GetCurrent()->SetMinPlatformVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
+  ScreenSystemManager::GetInstance().screenWidth_ = FULL_SCREEN_WIDTH;
+  SystemProperties::orientation_ = DeviceOrientation::PORTRAIT;
+  auto menuWrapperNode = GetPreviewMenuWrapper();
+  ASSERT_NE(menuWrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
+  ASSERT_NE(menuAlgorithmWrapper, nullptr);
+  auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(
+      menuAlgorithmWrapper->GetLayoutAlgorithm());
+  ASSERT_NE(menuAlgorithm, nullptr);
+  auto menuGeometryNode = menuNode->GetGeometryNode();
+  ASSERT_NE(menuGeometryNode, nullptr);
+  auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
+  ASSERT_NE(menuLayoutProperty, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    menuPattern->FireBuilder();
-    auto val = menuPattern->IsSelectMenu();
+  menuPattern->FireBuilder();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, false);
+  EXPECT_EQ(val, false);
 }
 
 /**
@@ -374,30 +389,32 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg042, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg043, TestSize.Level1)
-{
-    MockPipelineContext::GetCurrent()->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    ScreenSystemManager::GetInstance().screenWidth_ = FULL_SCREEN_WIDTH;
-    SystemProperties::orientation_ = DeviceOrientation::ORIENTATION_UNDEFINED;
-    auto menuWrapperNode = GetPreviewMenuWrapper();
-    ASSERT_NE(menuWrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
-    ASSERT_NE(menuAlgorithmWrapper, nullptr);
-    auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(menuAlgorithmWrapper->GetLayoutAlgorithm());
-    ASSERT_NE(menuAlgorithm, nullptr);
-    auto menuGeometryNode = menuNode->GetGeometryNode();
-    ASSERT_NE(menuGeometryNode, nullptr);
-    auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
-    ASSERT_NE(menuLayoutProperty, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg043, TestSize.Level1) {
+  MockPipelineContext::GetCurrent()->SetMinPlatformVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
+  ScreenSystemManager::GetInstance().screenWidth_ = FULL_SCREEN_WIDTH;
+  SystemProperties::orientation_ = DeviceOrientation::ORIENTATION_UNDEFINED;
+  auto menuWrapperNode = GetPreviewMenuWrapper();
+  ASSERT_NE(menuWrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
+  ASSERT_NE(menuAlgorithmWrapper, nullptr);
+  auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(
+      menuAlgorithmWrapper->GetLayoutAlgorithm());
+  ASSERT_NE(menuAlgorithm, nullptr);
+  auto menuGeometryNode = menuNode->GetGeometryNode();
+  ASSERT_NE(menuGeometryNode, nullptr);
+  auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
+  ASSERT_NE(menuLayoutProperty, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    menuPattern->FireBuilder();
-    auto val = menuPattern->IsSelectMenu();
+  menuPattern->FireBuilder();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, false);
+  EXPECT_EQ(val, false);
 }
 
 /**
@@ -405,30 +422,32 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg043, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg044, TestSize.Level1)
-{
-    MockPipelineContext::GetCurrent()->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    ScreenSystemManager::GetInstance().screenWidth_ = NEW_FULL_SCREEN_WIDTH;
-    SystemProperties::orientation_ = DeviceOrientation::LANDSCAPE;
-    auto menuWrapperNode = GetPreviewMenuWrapper();
-    ASSERT_NE(menuWrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
-    ASSERT_NE(menuAlgorithmWrapper, nullptr);
-    auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(menuAlgorithmWrapper->GetLayoutAlgorithm());
-    ASSERT_NE(menuAlgorithm, nullptr);
-    auto menuGeometryNode = menuNode->GetGeometryNode();
-    ASSERT_NE(menuGeometryNode, nullptr);
-    auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
-    ASSERT_NE(menuLayoutProperty, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg044, TestSize.Level1) {
+  MockPipelineContext::GetCurrent()->SetMinPlatformVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
+  ScreenSystemManager::GetInstance().screenWidth_ = NEW_FULL_SCREEN_WIDTH;
+  SystemProperties::orientation_ = DeviceOrientation::LANDSCAPE;
+  auto menuWrapperNode = GetPreviewMenuWrapper();
+  ASSERT_NE(menuWrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
+  ASSERT_NE(menuAlgorithmWrapper, nullptr);
+  auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(
+      menuAlgorithmWrapper->GetLayoutAlgorithm());
+  ASSERT_NE(menuAlgorithm, nullptr);
+  auto menuGeometryNode = menuNode->GetGeometryNode();
+  ASSERT_NE(menuGeometryNode, nullptr);
+  auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
+  ASSERT_NE(menuLayoutProperty, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    menuPattern->FireBuilder();
-    auto val = menuPattern->IsSelectMenu();
+  menuPattern->FireBuilder();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, false);
+  EXPECT_EQ(val, false);
 }
 
 /**
@@ -436,30 +455,32 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg044, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg045, TestSize.Level1)
-{
-    MockPipelineContext::GetCurrent()->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    ScreenSystemManager::GetInstance().screenWidth_ = NEW_FULL_SCREEN_WIDTH;
-    SystemProperties::orientation_ = DeviceOrientation::PORTRAIT;
-    auto menuWrapperNode = GetPreviewMenuWrapper();
-    ASSERT_NE(menuWrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
-    ASSERT_NE(menuAlgorithmWrapper, nullptr);
-    auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(menuAlgorithmWrapper->GetLayoutAlgorithm());
-    ASSERT_NE(menuAlgorithm, nullptr);
-    auto menuGeometryNode = menuNode->GetGeometryNode();
-    ASSERT_NE(menuGeometryNode, nullptr);
-    auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
-    ASSERT_NE(menuLayoutProperty, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg045, TestSize.Level1) {
+  MockPipelineContext::GetCurrent()->SetMinPlatformVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
+  ScreenSystemManager::GetInstance().screenWidth_ = NEW_FULL_SCREEN_WIDTH;
+  SystemProperties::orientation_ = DeviceOrientation::PORTRAIT;
+  auto menuWrapperNode = GetPreviewMenuWrapper();
+  ASSERT_NE(menuWrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
+  ASSERT_NE(menuAlgorithmWrapper, nullptr);
+  auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(
+      menuAlgorithmWrapper->GetLayoutAlgorithm());
+  ASSERT_NE(menuAlgorithm, nullptr);
+  auto menuGeometryNode = menuNode->GetGeometryNode();
+  ASSERT_NE(menuGeometryNode, nullptr);
+  auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
+  ASSERT_NE(menuLayoutProperty, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    menuPattern->FireBuilder();
-    auto val = menuPattern->IsSelectMenu();
+  menuPattern->FireBuilder();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, false);
+  EXPECT_EQ(val, false);
 }
 
 /**
@@ -467,30 +488,32 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg045, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg046, TestSize.Level1)
-{
-    MockPipelineContext::GetCurrent()->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    ScreenSystemManager::GetInstance().screenWidth_ = NEW_FULL_SCREEN_WIDTH;
-    SystemProperties::orientation_ = DeviceOrientation::ORIENTATION_UNDEFINED;
-    auto menuWrapperNode = GetPreviewMenuWrapper();
-    ASSERT_NE(menuWrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
-    ASSERT_NE(menuAlgorithmWrapper, nullptr);
-    auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(menuAlgorithmWrapper->GetLayoutAlgorithm());
-    ASSERT_NE(menuAlgorithm, nullptr);
-    auto menuGeometryNode = menuNode->GetGeometryNode();
-    ASSERT_NE(menuGeometryNode, nullptr);
-    auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
-    ASSERT_NE(menuLayoutProperty, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg046, TestSize.Level1) {
+  MockPipelineContext::GetCurrent()->SetMinPlatformVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
+  ScreenSystemManager::GetInstance().screenWidth_ = NEW_FULL_SCREEN_WIDTH;
+  SystemProperties::orientation_ = DeviceOrientation::ORIENTATION_UNDEFINED;
+  auto menuWrapperNode = GetPreviewMenuWrapper();
+  ASSERT_NE(menuWrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
+  ASSERT_NE(menuAlgorithmWrapper, nullptr);
+  auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(
+      menuAlgorithmWrapper->GetLayoutAlgorithm());
+  ASSERT_NE(menuAlgorithm, nullptr);
+  auto menuGeometryNode = menuNode->GetGeometryNode();
+  ASSERT_NE(menuGeometryNode, nullptr);
+  auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
+  ASSERT_NE(menuLayoutProperty, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    menuPattern->FireBuilder();
-    auto val = menuPattern->IsSelectMenu();
+  menuPattern->FireBuilder();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, false);
+  EXPECT_EQ(val, false);
 }
 
 /**
@@ -498,20 +521,21 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg046, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg047, TestSize.Level1)
-{
-    auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
-    // create parent menu item
-    auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
-    auto itemGeometryNode = item->GetGeometryNode();
-    ASSERT_TRUE(itemGeometryNode);
-    item->GetGeometryNode()->SetFrameSize(SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
-    auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::SUB_MENU);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg047, TestSize.Level1) {
+  auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
+  // create parent menu item
+  auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
+  auto itemGeometryNode = item->GetGeometryNode();
+  ASSERT_TRUE(itemGeometryNode);
+  item->GetGeometryNode()->SetFrameSize(
+      SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
+  auto menuPattern =
+      AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::SUB_MENU);
 
-    menuPattern->FireBuilder();
-    auto val = menuPattern->IsSelectMenu();
+  menuPattern->FireBuilder();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, false);
+  EXPECT_EQ(val, false);
 }
 
 /**
@@ -519,20 +543,20 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg047, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg048, TestSize.Level1)
-{
-    auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
-    // create parent menu item
-    auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
-    auto itemGeometryNode = item->GetGeometryNode();
-    ASSERT_TRUE(itemGeometryNode);
-    item->GetGeometryNode()->SetFrameSize(SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
-    auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::MENU);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg048, TestSize.Level1) {
+  auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
+  // create parent menu item
+  auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
+  auto itemGeometryNode = item->GetGeometryNode();
+  ASSERT_TRUE(itemGeometryNode);
+  item->GetGeometryNode()->SetFrameSize(
+      SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
+  auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::MENU);
 
-    menuPattern->FireBuilder();
-    auto val = menuPattern->IsSelectMenu();
+  menuPattern->FireBuilder();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, false);
+  EXPECT_EQ(val, false);
 }
 
 /**
@@ -540,20 +564,21 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg048, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg049, TestSize.Level1)
-{
-    auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
-    // create parent menu item
-    auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
-    auto itemGeometryNode = item->GetGeometryNode();
-    ASSERT_TRUE(itemGeometryNode);
-    item->GetGeometryNode()->SetFrameSize(SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
-    auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::CONTEXT_MENU);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg049, TestSize.Level1) {
+  auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
+  // create parent menu item
+  auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
+  auto itemGeometryNode = item->GetGeometryNode();
+  ASSERT_TRUE(itemGeometryNode);
+  item->GetGeometryNode()->SetFrameSize(
+      SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
+  auto menuPattern =
+      AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::CONTEXT_MENU);
 
-    menuPattern->FireBuilder();
-    auto val = menuPattern->IsSelectMenu();
+  menuPattern->FireBuilder();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, false);
+  EXPECT_EQ(val, false);
 }
 
 /**
@@ -561,20 +586,21 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg049, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg050, TestSize.Level1)
-{
-    auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
-    // create parent menu item
-    auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
-    auto itemGeometryNode = item->GetGeometryNode();
-    ASSERT_TRUE(itemGeometryNode);
-    item->GetGeometryNode()->SetFrameSize(SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
-    auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::MULTI_MENU);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg050, TestSize.Level1) {
+  auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
+  // create parent menu item
+  auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
+  auto itemGeometryNode = item->GetGeometryNode();
+  ASSERT_TRUE(itemGeometryNode);
+  item->GetGeometryNode()->SetFrameSize(
+      SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
+  auto menuPattern =
+      AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::MULTI_MENU);
 
-    menuPattern->FireBuilder();
-    auto val = menuPattern->IsSelectMenu();
+  menuPattern->FireBuilder();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, false);
+  EXPECT_EQ(val, false);
 }
 
 /**
@@ -582,20 +608,21 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg050, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg051, TestSize.Level1)
-{
-    auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
-    // create parent menu item
-    auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
-    auto itemGeometryNode = item->GetGeometryNode();
-    ASSERT_TRUE(itemGeometryNode);
-    item->GetGeometryNode()->SetFrameSize(SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
-    auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::DESKTOP_MENU);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg051, TestSize.Level1) {
+  auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
+  // create parent menu item
+  auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
+  auto itemGeometryNode = item->GetGeometryNode();
+  ASSERT_TRUE(itemGeometryNode);
+  item->GetGeometryNode()->SetFrameSize(
+      SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
+  auto menuPattern =
+      AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::DESKTOP_MENU);
 
-    menuPattern->FireBuilder();
-    auto val = menuPattern->IsSelectMenu();
+  menuPattern->FireBuilder();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, false);
+  EXPECT_EQ(val, false);
 }
 
 /**
@@ -603,20 +630,21 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg051, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg052, TestSize.Level1)
-{
-    auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
-    // create parent menu item
-    auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
-    auto itemGeometryNode = item->GetGeometryNode();
-    ASSERT_TRUE(itemGeometryNode);
-    item->GetGeometryNode()->SetFrameSize(SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
-    auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::NAVIGATION_MENU);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg052, TestSize.Level1) {
+  auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
+  // create parent menu item
+  auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
+  auto itemGeometryNode = item->GetGeometryNode();
+  ASSERT_TRUE(itemGeometryNode);
+  item->GetGeometryNode()->SetFrameSize(
+      SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
+  auto menuPattern =
+      AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::NAVIGATION_MENU);
 
-    menuPattern->FireBuilder();
-    auto val = menuPattern->IsSelectMenu();
+  menuPattern->FireBuilder();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, false);
+  EXPECT_EQ(val, false);
 }
 
 /**
@@ -624,20 +652,21 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg052, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg053, TestSize.Level1)
-{
-    auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
-    // create parent menu item
-    auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
-    auto itemGeometryNode = item->GetGeometryNode();
-    ASSERT_TRUE(itemGeometryNode);
-    item->GetGeometryNode()->SetFrameSize(SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
-    auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::SELECT_OVERLAY_EXTENSION_MENU);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg053, TestSize.Level1) {
+  auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
+  // create parent menu item
+  auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
+  auto itemGeometryNode = item->GetGeometryNode();
+  ASSERT_TRUE(itemGeometryNode);
+  item->GetGeometryNode()->SetFrameSize(
+      SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
+  auto menuPattern = AceType::MakeRefPtr<MenuPattern>(
+      -1, "", MenuType::SELECT_OVERLAY_EXTENSION_MENU);
 
-    menuPattern->FireBuilder();
-    auto val = menuPattern->IsSelectMenu();
+  menuPattern->FireBuilder();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, false);
+  EXPECT_EQ(val, false);
 }
 
 /**
@@ -645,20 +674,21 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg053, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg054, TestSize.Level1)
-{
-    auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
-    // create parent menu item
-    auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
-    auto itemGeometryNode = item->GetGeometryNode();
-    ASSERT_TRUE(itemGeometryNode);
-    item->GetGeometryNode()->SetFrameSize(SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
-    auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::SELECT_OVERLAY_CUSTOM_MENU);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg054, TestSize.Level1) {
+  auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
+  // create parent menu item
+  auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
+  auto itemGeometryNode = item->GetGeometryNode();
+  ASSERT_TRUE(itemGeometryNode);
+  item->GetGeometryNode()->SetFrameSize(
+      SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
+  auto menuPattern = AceType::MakeRefPtr<MenuPattern>(
+      -1, "", MenuType::SELECT_OVERLAY_CUSTOM_MENU);
 
-    menuPattern->FireBuilder();
-    auto val = menuPattern->IsSelectMenu();
+  menuPattern->FireBuilder();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, false);
+  EXPECT_EQ(val, false);
 }
 
 /**
@@ -666,20 +696,21 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg054, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg055, TestSize.Level1)
-{
-    auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
-    // create parent menu item
-    auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
-    auto itemGeometryNode = item->GetGeometryNode();
-    ASSERT_TRUE(itemGeometryNode);
-    item->GetGeometryNode()->SetFrameSize(SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
-    auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::SELECT_OVERLAY_SUB_MENU);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg055, TestSize.Level1) {
+  auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
+  // create parent menu item
+  auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
+  auto itemGeometryNode = item->GetGeometryNode();
+  ASSERT_TRUE(itemGeometryNode);
+  item->GetGeometryNode()->SetFrameSize(
+      SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
+  auto menuPattern = AceType::MakeRefPtr<MenuPattern>(
+      -1, "", MenuType::SELECT_OVERLAY_SUB_MENU);
 
-    menuPattern->FireBuilder();
-    auto val = menuPattern->IsSelectMenu();
+  menuPattern->FireBuilder();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, false);
+  EXPECT_EQ(val, false);
 }
 
 /**
@@ -687,20 +718,21 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg055, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg056, TestSize.Level1)
-{
-    auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
-    // create parent menu item
-    auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
-    auto itemGeometryNode = item->GetGeometryNode();
-    ASSERT_TRUE(itemGeometryNode);
-    item->GetGeometryNode()->SetFrameSize(SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
-    auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::SELECT_OVERLAY_RIGHT_CLICK_MENU);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg056, TestSize.Level1) {
+  auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
+  // create parent menu item
+  auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
+  auto itemGeometryNode = item->GetGeometryNode();
+  ASSERT_TRUE(itemGeometryNode);
+  item->GetGeometryNode()->SetFrameSize(
+      SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
+  auto menuPattern = AceType::MakeRefPtr<MenuPattern>(
+      -1, "", MenuType::SELECT_OVERLAY_RIGHT_CLICK_MENU);
 
-    menuPattern->FireBuilder();
-    auto val = menuPattern->IsSelectMenu();
+  menuPattern->FireBuilder();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, false);
+  EXPECT_EQ(val, false);
 }
 
 /**
@@ -708,34 +740,36 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg056, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg057, TestSize.Level1)
-{
-    MockPipelineContext::GetCurrent()->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    ScreenSystemManager::GetInstance().dipScale_ = DIP_SCALE;
-    auto context = PipelineBase::GetCurrentContext();
-    if (context) {
-        context->dipScale_ = DIP_SCALE;
-    }
-    SystemProperties::orientation_ = DeviceOrientation::LANDSCAPE;
-    auto menuWrapperNode = GetPreviewMenuWrapper();
-    ASSERT_NE(menuWrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
-    ASSERT_NE(menuAlgorithmWrapper, nullptr);
-    auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(menuAlgorithmWrapper->GetLayoutAlgorithm());
-    ASSERT_NE(menuAlgorithm, nullptr);
-    auto menuGeometryNode = menuNode->GetGeometryNode();
-    ASSERT_NE(menuGeometryNode, nullptr);
-    auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
-    ASSERT_NE(menuLayoutProperty, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg057, TestSize.Level1) {
+  MockPipelineContext::GetCurrent()->SetMinPlatformVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
+  ScreenSystemManager::GetInstance().dipScale_ = DIP_SCALE;
+  auto context = PipelineBase::GetCurrentContext();
+  if (context) {
+    context->dipScale_ = DIP_SCALE;
+  }
+  SystemProperties::orientation_ = DeviceOrientation::LANDSCAPE;
+  auto menuWrapperNode = GetPreviewMenuWrapper();
+  ASSERT_NE(menuWrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
+  ASSERT_NE(menuAlgorithmWrapper, nullptr);
+  auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(
+      menuAlgorithmWrapper->GetLayoutAlgorithm());
+  ASSERT_NE(menuAlgorithm, nullptr);
+  auto menuGeometryNode = menuNode->GetGeometryNode();
+  ASSERT_NE(menuGeometryNode, nullptr);
+  auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
+  ASSERT_NE(menuLayoutProperty, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    menuPattern->FireBuilder();
-    auto val = menuNode->isRestoreInfoUsed_;
+  menuPattern->FireBuilder();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -743,34 +777,36 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg057, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg058, TestSize.Level1)
-{
-    MockPipelineContext::GetCurrent()->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    ScreenSystemManager::GetInstance().dipScale_ = DIP_SCALE;
-    auto context = PipelineBase::GetCurrentContext();
-    if (context) {
-        context->dipScale_ = DIP_SCALE;
-    }
-    SystemProperties::orientation_ = DeviceOrientation::PORTRAIT;
-    auto menuWrapperNode = GetPreviewMenuWrapper();
-    ASSERT_NE(menuWrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
-    ASSERT_NE(menuAlgorithmWrapper, nullptr);
-    auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(menuAlgorithmWrapper->GetLayoutAlgorithm());
-    ASSERT_NE(menuAlgorithm, nullptr);
-    auto menuGeometryNode = menuNode->GetGeometryNode();
-    ASSERT_NE(menuGeometryNode, nullptr);
-    auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
-    ASSERT_NE(menuLayoutProperty, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg058, TestSize.Level1) {
+  MockPipelineContext::GetCurrent()->SetMinPlatformVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
+  ScreenSystemManager::GetInstance().dipScale_ = DIP_SCALE;
+  auto context = PipelineBase::GetCurrentContext();
+  if (context) {
+    context->dipScale_ = DIP_SCALE;
+  }
+  SystemProperties::orientation_ = DeviceOrientation::PORTRAIT;
+  auto menuWrapperNode = GetPreviewMenuWrapper();
+  ASSERT_NE(menuWrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
+  ASSERT_NE(menuAlgorithmWrapper, nullptr);
+  auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(
+      menuAlgorithmWrapper->GetLayoutAlgorithm());
+  ASSERT_NE(menuAlgorithm, nullptr);
+  auto menuGeometryNode = menuNode->GetGeometryNode();
+  ASSERT_NE(menuGeometryNode, nullptr);
+  auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
+  ASSERT_NE(menuLayoutProperty, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    menuPattern->FireBuilder();
-    auto val = menuNode->isRestoreInfoUsed_;
+  menuPattern->FireBuilder();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -778,34 +814,36 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg058, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg059, TestSize.Level1)
-{
-    MockPipelineContext::GetCurrent()->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    ScreenSystemManager::GetInstance().dipScale_ = DIP_SCALE;
-    auto context = PipelineBase::GetCurrentContext();
-    if (context) {
-        context->dipScale_ = DIP_SCALE;
-    }
-    SystemProperties::orientation_ = DeviceOrientation::ORIENTATION_UNDEFINED;
-    auto menuWrapperNode = GetPreviewMenuWrapper();
-    ASSERT_NE(menuWrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
-    ASSERT_NE(menuAlgorithmWrapper, nullptr);
-    auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(menuAlgorithmWrapper->GetLayoutAlgorithm());
-    ASSERT_NE(menuAlgorithm, nullptr);
-    auto menuGeometryNode = menuNode->GetGeometryNode();
-    ASSERT_NE(menuGeometryNode, nullptr);
-    auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
-    ASSERT_NE(menuLayoutProperty, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg059, TestSize.Level1) {
+  MockPipelineContext::GetCurrent()->SetMinPlatformVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
+  ScreenSystemManager::GetInstance().dipScale_ = DIP_SCALE;
+  auto context = PipelineBase::GetCurrentContext();
+  if (context) {
+    context->dipScale_ = DIP_SCALE;
+  }
+  SystemProperties::orientation_ = DeviceOrientation::ORIENTATION_UNDEFINED;
+  auto menuWrapperNode = GetPreviewMenuWrapper();
+  ASSERT_NE(menuWrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
+  ASSERT_NE(menuAlgorithmWrapper, nullptr);
+  auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(
+      menuAlgorithmWrapper->GetLayoutAlgorithm());
+  ASSERT_NE(menuAlgorithm, nullptr);
+  auto menuGeometryNode = menuNode->GetGeometryNode();
+  ASSERT_NE(menuGeometryNode, nullptr);
+  auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
+  ASSERT_NE(menuLayoutProperty, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    menuPattern->FireBuilder();
-    auto val = menuNode->isRestoreInfoUsed_;
+  menuPattern->FireBuilder();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -813,30 +851,32 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg059, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg060, TestSize.Level1)
-{
-    MockPipelineContext::GetCurrent()->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    ScreenSystemManager::GetInstance().screenWidth_ = FULL_SCREEN_WIDTH;
-    SystemProperties::orientation_ = DeviceOrientation::LANDSCAPE;
-    auto menuWrapperNode = GetPreviewMenuWrapper();
-    ASSERT_NE(menuWrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
-    ASSERT_NE(menuAlgorithmWrapper, nullptr);
-    auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(menuAlgorithmWrapper->GetLayoutAlgorithm());
-    ASSERT_NE(menuAlgorithm, nullptr);
-    auto menuGeometryNode = menuNode->GetGeometryNode();
-    ASSERT_NE(menuGeometryNode, nullptr);
-    auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
-    ASSERT_NE(menuLayoutProperty, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg060, TestSize.Level1) {
+  MockPipelineContext::GetCurrent()->SetMinPlatformVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
+  ScreenSystemManager::GetInstance().screenWidth_ = FULL_SCREEN_WIDTH;
+  SystemProperties::orientation_ = DeviceOrientation::LANDSCAPE;
+  auto menuWrapperNode = GetPreviewMenuWrapper();
+  ASSERT_NE(menuWrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
+  ASSERT_NE(menuAlgorithmWrapper, nullptr);
+  auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(
+      menuAlgorithmWrapper->GetLayoutAlgorithm());
+  ASSERT_NE(menuAlgorithm, nullptr);
+  auto menuGeometryNode = menuNode->GetGeometryNode();
+  ASSERT_NE(menuGeometryNode, nullptr);
+  auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
+  ASSERT_NE(menuLayoutProperty, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    menuPattern->FireBuilder();
-    auto val = menuNode->isRestoreInfoUsed_;
+  menuPattern->FireBuilder();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -844,30 +884,32 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg060, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg061, TestSize.Level1)
-{
-    MockPipelineContext::GetCurrent()->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    ScreenSystemManager::GetInstance().screenWidth_ = FULL_SCREEN_WIDTH;
-    SystemProperties::orientation_ = DeviceOrientation::PORTRAIT;
-    auto menuWrapperNode = GetPreviewMenuWrapper();
-    ASSERT_NE(menuWrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
-    ASSERT_NE(menuAlgorithmWrapper, nullptr);
-    auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(menuAlgorithmWrapper->GetLayoutAlgorithm());
-    ASSERT_NE(menuAlgorithm, nullptr);
-    auto menuGeometryNode = menuNode->GetGeometryNode();
-    ASSERT_NE(menuGeometryNode, nullptr);
-    auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
-    ASSERT_NE(menuLayoutProperty, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg061, TestSize.Level1) {
+  MockPipelineContext::GetCurrent()->SetMinPlatformVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
+  ScreenSystemManager::GetInstance().screenWidth_ = FULL_SCREEN_WIDTH;
+  SystemProperties::orientation_ = DeviceOrientation::PORTRAIT;
+  auto menuWrapperNode = GetPreviewMenuWrapper();
+  ASSERT_NE(menuWrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
+  ASSERT_NE(menuAlgorithmWrapper, nullptr);
+  auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(
+      menuAlgorithmWrapper->GetLayoutAlgorithm());
+  ASSERT_NE(menuAlgorithm, nullptr);
+  auto menuGeometryNode = menuNode->GetGeometryNode();
+  ASSERT_NE(menuGeometryNode, nullptr);
+  auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
+  ASSERT_NE(menuLayoutProperty, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    menuPattern->FireBuilder();
-    auto val = menuNode->isRestoreInfoUsed_;
+  menuPattern->FireBuilder();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -875,30 +917,32 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg061, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg062, TestSize.Level1)
-{
-    MockPipelineContext::GetCurrent()->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    ScreenSystemManager::GetInstance().screenWidth_ = FULL_SCREEN_WIDTH;
-    SystemProperties::orientation_ = DeviceOrientation::ORIENTATION_UNDEFINED;
-    auto menuWrapperNode = GetPreviewMenuWrapper();
-    ASSERT_NE(menuWrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
-    ASSERT_NE(menuAlgorithmWrapper, nullptr);
-    auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(menuAlgorithmWrapper->GetLayoutAlgorithm());
-    ASSERT_NE(menuAlgorithm, nullptr);
-    auto menuGeometryNode = menuNode->GetGeometryNode();
-    ASSERT_NE(menuGeometryNode, nullptr);
-    auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
-    ASSERT_NE(menuLayoutProperty, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg062, TestSize.Level1) {
+  MockPipelineContext::GetCurrent()->SetMinPlatformVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
+  ScreenSystemManager::GetInstance().screenWidth_ = FULL_SCREEN_WIDTH;
+  SystemProperties::orientation_ = DeviceOrientation::ORIENTATION_UNDEFINED;
+  auto menuWrapperNode = GetPreviewMenuWrapper();
+  ASSERT_NE(menuWrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
+  ASSERT_NE(menuAlgorithmWrapper, nullptr);
+  auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(
+      menuAlgorithmWrapper->GetLayoutAlgorithm());
+  ASSERT_NE(menuAlgorithm, nullptr);
+  auto menuGeometryNode = menuNode->GetGeometryNode();
+  ASSERT_NE(menuGeometryNode, nullptr);
+  auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
+  ASSERT_NE(menuLayoutProperty, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    menuPattern->FireBuilder();
-    auto val = menuNode->isRestoreInfoUsed_;
+  menuPattern->FireBuilder();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -906,30 +950,32 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg062, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg063, TestSize.Level1)
-{
-    MockPipelineContext::GetCurrent()->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    ScreenSystemManager::GetInstance().screenWidth_ = NEW_FULL_SCREEN_WIDTH;
-    SystemProperties::orientation_ = DeviceOrientation::LANDSCAPE;
-    auto menuWrapperNode = GetPreviewMenuWrapper();
-    ASSERT_NE(menuWrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
-    ASSERT_NE(menuAlgorithmWrapper, nullptr);
-    auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(menuAlgorithmWrapper->GetLayoutAlgorithm());
-    ASSERT_NE(menuAlgorithm, nullptr);
-    auto menuGeometryNode = menuNode->GetGeometryNode();
-    ASSERT_NE(menuGeometryNode, nullptr);
-    auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
-    ASSERT_NE(menuLayoutProperty, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg063, TestSize.Level1) {
+  MockPipelineContext::GetCurrent()->SetMinPlatformVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
+  ScreenSystemManager::GetInstance().screenWidth_ = NEW_FULL_SCREEN_WIDTH;
+  SystemProperties::orientation_ = DeviceOrientation::LANDSCAPE;
+  auto menuWrapperNode = GetPreviewMenuWrapper();
+  ASSERT_NE(menuWrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
+  ASSERT_NE(menuAlgorithmWrapper, nullptr);
+  auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(
+      menuAlgorithmWrapper->GetLayoutAlgorithm());
+  ASSERT_NE(menuAlgorithm, nullptr);
+  auto menuGeometryNode = menuNode->GetGeometryNode();
+  ASSERT_NE(menuGeometryNode, nullptr);
+  auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
+  ASSERT_NE(menuLayoutProperty, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    menuPattern->FireBuilder();
-    auto val = menuNode->isRestoreInfoUsed_;
+  menuPattern->FireBuilder();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -937,30 +983,32 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg063, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg064, TestSize.Level1)
-{
-    MockPipelineContext::GetCurrent()->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    ScreenSystemManager::GetInstance().screenWidth_ = NEW_FULL_SCREEN_WIDTH;
-    SystemProperties::orientation_ = DeviceOrientation::PORTRAIT;
-    auto menuWrapperNode = GetPreviewMenuWrapper();
-    ASSERT_NE(menuWrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
-    ASSERT_NE(menuAlgorithmWrapper, nullptr);
-    auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(menuAlgorithmWrapper->GetLayoutAlgorithm());
-    ASSERT_NE(menuAlgorithm, nullptr);
-    auto menuGeometryNode = menuNode->GetGeometryNode();
-    ASSERT_NE(menuGeometryNode, nullptr);
-    auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
-    ASSERT_NE(menuLayoutProperty, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg064, TestSize.Level1) {
+  MockPipelineContext::GetCurrent()->SetMinPlatformVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
+  ScreenSystemManager::GetInstance().screenWidth_ = NEW_FULL_SCREEN_WIDTH;
+  SystemProperties::orientation_ = DeviceOrientation::PORTRAIT;
+  auto menuWrapperNode = GetPreviewMenuWrapper();
+  ASSERT_NE(menuWrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
+  ASSERT_NE(menuAlgorithmWrapper, nullptr);
+  auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(
+      menuAlgorithmWrapper->GetLayoutAlgorithm());
+  ASSERT_NE(menuAlgorithm, nullptr);
+  auto menuGeometryNode = menuNode->GetGeometryNode();
+  ASSERT_NE(menuGeometryNode, nullptr);
+  auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
+  ASSERT_NE(menuLayoutProperty, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    menuPattern->FireBuilder();
-    auto val = menuNode->isRestoreInfoUsed_;
+  menuPattern->FireBuilder();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -968,30 +1016,32 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg064, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg065, TestSize.Level1)
-{
-    MockPipelineContext::GetCurrent()->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    ScreenSystemManager::GetInstance().screenWidth_ = NEW_FULL_SCREEN_WIDTH;
-    SystemProperties::orientation_ = DeviceOrientation::ORIENTATION_UNDEFINED;
-    auto menuWrapperNode = GetPreviewMenuWrapper();
-    ASSERT_NE(menuWrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
-    ASSERT_NE(menuAlgorithmWrapper, nullptr);
-    auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(menuAlgorithmWrapper->GetLayoutAlgorithm());
-    ASSERT_NE(menuAlgorithm, nullptr);
-    auto menuGeometryNode = menuNode->GetGeometryNode();
-    ASSERT_NE(menuGeometryNode, nullptr);
-    auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
-    ASSERT_NE(menuLayoutProperty, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg065, TestSize.Level1) {
+  MockPipelineContext::GetCurrent()->SetMinPlatformVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
+  ScreenSystemManager::GetInstance().screenWidth_ = NEW_FULL_SCREEN_WIDTH;
+  SystemProperties::orientation_ = DeviceOrientation::ORIENTATION_UNDEFINED;
+  auto menuWrapperNode = GetPreviewMenuWrapper();
+  ASSERT_NE(menuWrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
+  ASSERT_NE(menuAlgorithmWrapper, nullptr);
+  auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(
+      menuAlgorithmWrapper->GetLayoutAlgorithm());
+  ASSERT_NE(menuAlgorithm, nullptr);
+  auto menuGeometryNode = menuNode->GetGeometryNode();
+  ASSERT_NE(menuGeometryNode, nullptr);
+  auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
+  ASSERT_NE(menuLayoutProperty, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    menuPattern->FireBuilder();
-    auto val = menuNode->isRestoreInfoUsed_;
+  menuPattern->FireBuilder();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -999,22 +1049,24 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg065, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg066, TestSize.Level1)
-{
-    auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
-    // create parent menu item
-    auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
-    auto itemGeometryNode = item->GetGeometryNode();
-    ASSERT_TRUE(itemGeometryNode);
-    auto menuNode = AceType::DynamicCast<FrameNode>(GetPreviewMenuWrapper()->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    item->GetGeometryNode()->SetFrameSize(SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
-    auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::SUB_MENU);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg066, TestSize.Level1) {
+  auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
+  // create parent menu item
+  auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
+  auto itemGeometryNode = item->GetGeometryNode();
+  ASSERT_TRUE(itemGeometryNode);
+  auto menuNode = AceType::DynamicCast<FrameNode>(
+      GetPreviewMenuWrapper()->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  item->GetGeometryNode()->SetFrameSize(
+      SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
+  auto menuPattern =
+      AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::SUB_MENU);
 
-    menuPattern->FireBuilder();
-    auto val = menuNode->isRestoreInfoUsed_;
+  menuPattern->FireBuilder();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -1022,22 +1074,23 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg066, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg067, TestSize.Level1)
-{
-    auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
-    // create parent menu item
-    auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
-    auto itemGeometryNode = item->GetGeometryNode();
-    ASSERT_TRUE(itemGeometryNode);
-    auto menuNode = AceType::DynamicCast<FrameNode>(GetPreviewMenuWrapper()->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    item->GetGeometryNode()->SetFrameSize(SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
-    auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::MENU);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg067, TestSize.Level1) {
+  auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
+  // create parent menu item
+  auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
+  auto itemGeometryNode = item->GetGeometryNode();
+  ASSERT_TRUE(itemGeometryNode);
+  auto menuNode = AceType::DynamicCast<FrameNode>(
+      GetPreviewMenuWrapper()->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  item->GetGeometryNode()->SetFrameSize(
+      SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
+  auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::MENU);
 
-    menuPattern->FireBuilder();
-    auto val = menuNode->isRestoreInfoUsed_;
+  menuPattern->FireBuilder();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -1045,22 +1098,24 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg067, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg068, TestSize.Level1)
-{
-    auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
-    // create parent menu item
-    auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
-    auto itemGeometryNode = item->GetGeometryNode();
-    ASSERT_TRUE(itemGeometryNode);
-    auto menuNode = AceType::DynamicCast<FrameNode>(GetPreviewMenuWrapper()->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    item->GetGeometryNode()->SetFrameSize(SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
-    auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::CONTEXT_MENU);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg068, TestSize.Level1) {
+  auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
+  // create parent menu item
+  auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
+  auto itemGeometryNode = item->GetGeometryNode();
+  ASSERT_TRUE(itemGeometryNode);
+  auto menuNode = AceType::DynamicCast<FrameNode>(
+      GetPreviewMenuWrapper()->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  item->GetGeometryNode()->SetFrameSize(
+      SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
+  auto menuPattern =
+      AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::CONTEXT_MENU);
 
-    menuPattern->FireBuilder();
-    auto val = menuNode->isRestoreInfoUsed_;
+  menuPattern->FireBuilder();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -1068,22 +1123,24 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg068, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg069, TestSize.Level1)
-{
-    auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
-    // create parent menu item
-    auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
-    auto itemGeometryNode = item->GetGeometryNode();
-    ASSERT_TRUE(itemGeometryNode);
-    auto menuNode = AceType::DynamicCast<FrameNode>(GetPreviewMenuWrapper()->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    item->GetGeometryNode()->SetFrameSize(SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
-    auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::MULTI_MENU);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg069, TestSize.Level1) {
+  auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
+  // create parent menu item
+  auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
+  auto itemGeometryNode = item->GetGeometryNode();
+  ASSERT_TRUE(itemGeometryNode);
+  auto menuNode = AceType::DynamicCast<FrameNode>(
+      GetPreviewMenuWrapper()->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  item->GetGeometryNode()->SetFrameSize(
+      SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
+  auto menuPattern =
+      AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::MULTI_MENU);
 
-    menuPattern->FireBuilder();
-    auto val = menuNode->isRestoreInfoUsed_;
+  menuPattern->FireBuilder();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -1091,22 +1148,24 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg069, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg070, TestSize.Level1)
-{
-    auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
-    // create parent menu item
-    auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
-    auto itemGeometryNode = item->GetGeometryNode();
-    ASSERT_TRUE(itemGeometryNode);
-    auto menuNode = AceType::DynamicCast<FrameNode>(GetPreviewMenuWrapper()->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    item->GetGeometryNode()->SetFrameSize(SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
-    auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::DESKTOP_MENU);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg070, TestSize.Level1) {
+  auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
+  // create parent menu item
+  auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
+  auto itemGeometryNode = item->GetGeometryNode();
+  ASSERT_TRUE(itemGeometryNode);
+  auto menuNode = AceType::DynamicCast<FrameNode>(
+      GetPreviewMenuWrapper()->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  item->GetGeometryNode()->SetFrameSize(
+      SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
+  auto menuPattern =
+      AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::DESKTOP_MENU);
 
-    menuPattern->FireBuilder();
-    auto val = menuNode->isRestoreInfoUsed_;
+  menuPattern->FireBuilder();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -1114,22 +1173,24 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg070, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg071, TestSize.Level1)
-{
-    auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
-    // create parent menu item
-    auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
-    auto itemGeometryNode = item->GetGeometryNode();
-    ASSERT_TRUE(itemGeometryNode);
-    auto menuNode = AceType::DynamicCast<FrameNode>(GetPreviewMenuWrapper()->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    item->GetGeometryNode()->SetFrameSize(SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
-    auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::NAVIGATION_MENU);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg071, TestSize.Level1) {
+  auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
+  // create parent menu item
+  auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
+  auto itemGeometryNode = item->GetGeometryNode();
+  ASSERT_TRUE(itemGeometryNode);
+  auto menuNode = AceType::DynamicCast<FrameNode>(
+      GetPreviewMenuWrapper()->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  item->GetGeometryNode()->SetFrameSize(
+      SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
+  auto menuPattern =
+      AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::NAVIGATION_MENU);
 
-    menuPattern->FireBuilder();
-    auto val = menuNode->isRestoreInfoUsed_;
+  menuPattern->FireBuilder();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -1137,22 +1198,24 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg071, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg072, TestSize.Level1)
-{
-    auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
-    // create parent menu item
-    auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
-    auto itemGeometryNode = item->GetGeometryNode();
-    ASSERT_TRUE(itemGeometryNode);
-    auto menuNode = AceType::DynamicCast<FrameNode>(GetPreviewMenuWrapper()->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    item->GetGeometryNode()->SetFrameSize(SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
-    auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::SELECT_OVERLAY_EXTENSION_MENU);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg072, TestSize.Level1) {
+  auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
+  // create parent menu item
+  auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
+  auto itemGeometryNode = item->GetGeometryNode();
+  ASSERT_TRUE(itemGeometryNode);
+  auto menuNode = AceType::DynamicCast<FrameNode>(
+      GetPreviewMenuWrapper()->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  item->GetGeometryNode()->SetFrameSize(
+      SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
+  auto menuPattern = AceType::MakeRefPtr<MenuPattern>(
+      -1, "", MenuType::SELECT_OVERLAY_EXTENSION_MENU);
 
-    menuPattern->FireBuilder();
-    auto val = menuNode->isRestoreInfoUsed_;
+  menuPattern->FireBuilder();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -1160,22 +1223,24 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg072, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg073, TestSize.Level1)
-{
-    auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
-    // create parent menu item
-    auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
-    auto itemGeometryNode = item->GetGeometryNode();
-    ASSERT_TRUE(itemGeometryNode);
-    auto menuNode = AceType::DynamicCast<FrameNode>(GetPreviewMenuWrapper()->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    item->GetGeometryNode()->SetFrameSize(SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
-    auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::SELECT_OVERLAY_CUSTOM_MENU);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg073, TestSize.Level1) {
+  auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
+  // create parent menu item
+  auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
+  auto itemGeometryNode = item->GetGeometryNode();
+  ASSERT_TRUE(itemGeometryNode);
+  auto menuNode = AceType::DynamicCast<FrameNode>(
+      GetPreviewMenuWrapper()->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  item->GetGeometryNode()->SetFrameSize(
+      SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
+  auto menuPattern = AceType::MakeRefPtr<MenuPattern>(
+      -1, "", MenuType::SELECT_OVERLAY_CUSTOM_MENU);
 
-    menuPattern->FireBuilder();
-    auto val = menuNode->isRestoreInfoUsed_;
+  menuPattern->FireBuilder();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -1183,22 +1248,24 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg073, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg074, TestSize.Level1)
-{
-    auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
-    // create parent menu item
-    auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
-    auto itemGeometryNode = item->GetGeometryNode();
-    ASSERT_TRUE(itemGeometryNode);
-    auto menuNode = AceType::DynamicCast<FrameNode>(GetPreviewMenuWrapper()->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    item->GetGeometryNode()->SetFrameSize(SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
-    auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::SELECT_OVERLAY_SUB_MENU);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg074, TestSize.Level1) {
+  auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
+  // create parent menu item
+  auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
+  auto itemGeometryNode = item->GetGeometryNode();
+  ASSERT_TRUE(itemGeometryNode);
+  auto menuNode = AceType::DynamicCast<FrameNode>(
+      GetPreviewMenuWrapper()->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  item->GetGeometryNode()->SetFrameSize(
+      SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
+  auto menuPattern = AceType::MakeRefPtr<MenuPattern>(
+      -1, "", MenuType::SELECT_OVERLAY_SUB_MENU);
 
-    menuPattern->FireBuilder();
-    auto val = menuNode->isRestoreInfoUsed_;
+  menuPattern->FireBuilder();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -1206,22 +1273,24 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg074, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg075, TestSize.Level1)
-{
-    auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
-    // create parent menu item
-    auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
-    auto itemGeometryNode = item->GetGeometryNode();
-    ASSERT_TRUE(itemGeometryNode);
-    auto menuNode = AceType::DynamicCast<FrameNode>(GetPreviewMenuWrapper()->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    item->GetGeometryNode()->SetFrameSize(SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
-    auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "", MenuType::SELECT_OVERLAY_RIGHT_CLICK_MENU);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg075, TestSize.Level1) {
+  auto itemPattern = AceType::MakeRefPtr<MenuItemPattern>();
+  // create parent menu item
+  auto item = AceType::MakeRefPtr<FrameNode>("MenuItem", -1, itemPattern);
+  auto itemGeometryNode = item->GetGeometryNode();
+  ASSERT_TRUE(itemGeometryNode);
+  auto menuNode = AceType::DynamicCast<FrameNode>(
+      GetPreviewMenuWrapper()->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  item->GetGeometryNode()->SetFrameSize(
+      SizeF(MENU_ITEM_SIZE_WIDTH, MENU_ITEM_SIZE_HEIGHT));
+  auto menuPattern = AceType::MakeRefPtr<MenuPattern>(
+      -1, "", MenuType::SELECT_OVERLAY_RIGHT_CLICK_MENU);
 
-    menuPattern->FireBuilder();
-    auto val = menuNode->isRestoreInfoUsed_;
+  menuPattern->FireBuilder();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -1229,43 +1298,46 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg075, TestSize.Level1)
  * @tc.desc: Test OnItemPressed.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg076, TestSize.Level1)
-{
-    auto parent = FrameNode::CreateFrameNode(
-        V2::JS_FOR_EACH_ETS_TAG, 2, AceType::MakeRefPtr<MenuPattern>(1, TEXT_TAG, MenuType::MENU));
-    ASSERT_NE(parent, nullptr);
-    auto firstNode = FrameNode::CreateFrameNode(
-        V2::JS_FOR_EACH_ETS_TAG, 1, AceType::MakeRefPtr<MenuWrapperPattern>(1));
-    ASSERT_NE(firstNode, nullptr);
-    auto nextNode = FrameNode::CreateFrameNode(V2::JS_FOR_EACH_ETS_TAG, 1, AceType::MakeRefPtr<MenuWrapperPattern>(1));
-    ASSERT_NE(nextNode, nullptr);
-    auto menuItemGroup1 = FrameNode::CreateFrameNode(
-        V2::MENU_ITEM_GROUP_ETS_TAG, -1, AceType::MakeRefPtr<MenuItemGroupPattern>());
-    ASSERT_NE(menuItemGroup1, nullptr);
-    auto menuItemGroup2 = FrameNode::CreateFrameNode(
-        V2::MENU_ITEM_ETS_TAG, -1, AceType::MakeRefPtr<MenuItemPattern>());
-    ASSERT_NE(menuItemGroup2, nullptr);
-    auto menuItemGroup3 = FrameNode::CreateFrameNode(
-        V2::MENU_ITEM_GROUP_ETS_TAG, -1, AceType::MakeRefPtr<MenuItemGroupPattern>());
-    ASSERT_NE(menuItemGroup3, nullptr);
-    firstNode->MountToParent(parent);
-    nextNode->MountToParent(parent);
-    menuItemGroup1->MountToParent(parent);
-    menuItemGroup2->MountToParent(parent);
-    menuItemGroup3->MountToParent(parent);
-    auto menuPattern = parent->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    menuPattern->type_ = MenuType::CONTEXT_MENU;
-    menuPattern->OnItemPressed(parent, 5, false);
-    EXPECT_EQ(parent->GetTag(), V2::JS_FOR_EACH_ETS_TAG);
-    menuPattern->OnItemPressed(parent, 0, false);
-    EXPECT_EQ(parent->GetChildAtIndex(1)->GetTag(), V2::JS_FOR_EACH_ETS_TAG);
-    menuPattern->OnItemPressed(parent, 3, false);
-    EXPECT_EQ(parent->GetChildAtIndex(4)->GetTag(), V2::MENU_ITEM_GROUP_ETS_TAG);
-    menuPattern->OnItemPressed(parent, 2, false, true);
-    EXPECT_EQ(parent->GetChildAtIndex(3)->GetTag(), V2::MENU_ITEM_ETS_TAG);
-    menuPattern->OnItemPressed(parent, 2, false);
-    EXPECT_EQ(parent->GetChildAtIndex(3)->GetTag(), V2::MENU_ITEM_ETS_TAG);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg076, TestSize.Level1) {
+  auto parent = FrameNode::CreateFrameNode(
+      V2::JS_FOR_EACH_ETS_TAG, 2,
+      AceType::MakeRefPtr<MenuPattern>(1, TEXT_TAG, MenuType::MENU));
+  ASSERT_NE(parent, nullptr);
+  auto firstNode = FrameNode::CreateFrameNode(
+      V2::JS_FOR_EACH_ETS_TAG, 1, AceType::MakeRefPtr<MenuWrapperPattern>(1));
+  ASSERT_NE(firstNode, nullptr);
+  auto nextNode = FrameNode::CreateFrameNode(
+      V2::JS_FOR_EACH_ETS_TAG, 1, AceType::MakeRefPtr<MenuWrapperPattern>(1));
+  ASSERT_NE(nextNode, nullptr);
+  auto menuItemGroup1 =
+      FrameNode::CreateFrameNode(V2::MENU_ITEM_GROUP_ETS_TAG, -1,
+                                 AceType::MakeRefPtr<MenuItemGroupPattern>());
+  ASSERT_NE(menuItemGroup1, nullptr);
+  auto menuItemGroup2 = FrameNode::CreateFrameNode(
+      V2::MENU_ITEM_ETS_TAG, -1, AceType::MakeRefPtr<MenuItemPattern>());
+  ASSERT_NE(menuItemGroup2, nullptr);
+  auto menuItemGroup3 =
+      FrameNode::CreateFrameNode(V2::MENU_ITEM_GROUP_ETS_TAG, -1,
+                                 AceType::MakeRefPtr<MenuItemGroupPattern>());
+  ASSERT_NE(menuItemGroup3, nullptr);
+  firstNode->MountToParent(parent);
+  nextNode->MountToParent(parent);
+  menuItemGroup1->MountToParent(parent);
+  menuItemGroup2->MountToParent(parent);
+  menuItemGroup3->MountToParent(parent);
+  auto menuPattern = parent->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  menuPattern->type_ = MenuType::CONTEXT_MENU;
+  menuPattern->OnItemPressed(parent, 5, false);
+  EXPECT_EQ(parent->GetTag(), V2::JS_FOR_EACH_ETS_TAG);
+  menuPattern->OnItemPressed(parent, 0, false);
+  EXPECT_EQ(parent->GetChildAtIndex(1)->GetTag(), V2::JS_FOR_EACH_ETS_TAG);
+  menuPattern->OnItemPressed(parent, 3, false);
+  EXPECT_EQ(parent->GetChildAtIndex(4)->GetTag(), V2::MENU_ITEM_GROUP_ETS_TAG);
+  menuPattern->OnItemPressed(parent, 2, false, true);
+  EXPECT_EQ(parent->GetChildAtIndex(3)->GetTag(), V2::MENU_ITEM_ETS_TAG);
+  menuPattern->OnItemPressed(parent, 2, false);
+  EXPECT_EQ(parent->GetChildAtIndex(3)->GetTag(), V2::MENU_ITEM_ETS_TAG);
 }
 
 /**
@@ -1273,22 +1345,22 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg076, TestSize.Level1)
  * @tc.desc: Test GetSelectMenuWidth.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg077, TestSize.Level1)
-{
-    auto menuWrapperNode = GetPreviewMenuWrapper();
-    ASSERT_NE(menuWrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
-    ASSERT_NE(menuLayoutProperty, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    menuPattern->SetIsWidthModifiedBySelect(true);
-    menuLayoutProperty->propSelectMenuModifiedWidth_ = 0.1f;
-    menuPattern->GetSelectMenuWidth();
-    menuLayoutProperty->propSelectMenuModifiedWidth_ = 100.0f;
-    auto with = menuPattern->GetSelectMenuWidth();
-    EXPECT_EQ(with, 100.0f);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg077, TestSize.Level1) {
+  auto menuWrapperNode = GetPreviewMenuWrapper();
+  ASSERT_NE(menuWrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
+  ASSERT_NE(menuLayoutProperty, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  menuPattern->SetIsWidthModifiedBySelect(true);
+  menuLayoutProperty->propSelectMenuModifiedWidth_ = 0.1f;
+  menuPattern->GetSelectMenuWidth();
+  menuLayoutProperty->propSelectMenuModifiedWidth_ = 100.0f;
+  auto with = menuPattern->GetSelectMenuWidth();
+  EXPECT_EQ(with, 100.0f);
 }
 
 /**
@@ -1296,21 +1368,22 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg077, TestSize.Level1)
  * @tc.desc: Test OnColorConfigurationUpdate.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg078, TestSize.Level1)
-{
-    MockPipelineContext::GetCurrent()->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    std::vector<SelectParam> selectParam = { { "content1", "icon1" }, { "content2", "" },
-    { "", "icon3" }, { "", "" } };
-    auto wrapperNode = MenuView::Create(selectParam, TARGET_ID, EMPTY_TEXT);
-    ASSERT_NE(wrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(wrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg078, TestSize.Level1) {
+  MockPipelineContext::GetCurrent()->SetMinPlatformVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
+  std::vector<SelectParam> selectParam = {
+      {"content1", "icon1"}, {"content2", ""}, {"", "icon3"}, {"", ""}};
+  auto wrapperNode = MenuView::Create(selectParam, TARGET_ID, EMPTY_TEXT);
+  ASSERT_NE(wrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(wrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
 
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    ASSERT_EQ(menuPattern->GetOptions().size(), 4);
-    menuPattern->OnColorConfigurationUpdate();
-    EXPECT_EQ(menuNode->needCallChildrenUpdate_, false);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  ASSERT_EQ(menuPattern->GetOptions().size(), 4);
+  menuPattern->OnColorConfigurationUpdate();
+  EXPECT_EQ(menuNode->needCallChildrenUpdate_, false);
 }
 
 /**
@@ -1318,61 +1391,69 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg078, TestSize.Level1)
  * @tc.desc: Test OnDirtyLayoutWrapperSwap.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg079, TestSize.Level1)
-{
-    const DirtySwapConfig configDirtySwap = { false, false, false, false, false, false };
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg079, TestSize.Level1) {
+  const DirtySwapConfig configDirtySwap = {false, false, false,
+                                           false, false, false};
 
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<SelectTheme>()));
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  EXPECT_CALL(*themeManager, GetTheme(_))
+      .WillRepeatedly(Return(AceType::MakeRefPtr<SelectTheme>()));
 
-    int32_t setApiVersion = 11;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  int32_t setApiVersion = 11;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
 
-    auto menuWrapperNode = GetPreviewMenuWrapper();
-    ASSERT_NE(menuWrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
-    ASSERT_NE(menuAlgorithmWrapper, nullptr);
-    auto property = menuNode->GetLayoutProperty<MenuLayoutProperty>();
-    ASSERT_NE(property, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+  auto menuWrapperNode = GetPreviewMenuWrapper();
+  ASSERT_NE(menuWrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
+  ASSERT_NE(menuAlgorithmWrapper, nullptr);
+  auto property = menuNode->GetLayoutProperty<MenuLayoutProperty>();
+  ASSERT_NE(property, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    geometryNode->SetFrameSize(SizeF(30, 30));
-    auto layoutWrapperNode =
-        AceType::MakeRefPtr<LayoutWrapperNode>(menuNode, geometryNode, menuNode->GetLayoutProperty());
-    ASSERT_NE(layoutWrapperNode, nullptr);
-    layoutWrapperNode->layoutProperty_ = property;
-    layoutWrapperNode->SetLayoutAlgorithm(menuAlgorithmWrapper);
-    layoutWrapperNode->skipMeasureContent_.emplace(false);
-    EXPECT_EQ(layoutWrapperNode->SkipMeasureContent(), false);
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  geometryNode->SetFrameSize(SizeF(30, 30));
+  auto layoutWrapperNode = AceType::MakeRefPtr<LayoutWrapperNode>(
+      menuNode, geometryNode, menuNode->GetLayoutProperty());
+  ASSERT_NE(layoutWrapperNode, nullptr);
+  layoutWrapperNode->layoutProperty_ = property;
+  layoutWrapperNode->SetLayoutAlgorithm(menuAlgorithmWrapper);
+  layoutWrapperNode->skipMeasureContent_.emplace(false);
+  EXPECT_EQ(layoutWrapperNode->SkipMeasureContent(), false);
 
-    EXPECT_TRUE(menuPattern->OnDirtyLayoutWrapperSwap(layoutWrapperNode, configDirtySwap));
+  EXPECT_TRUE(menuPattern->OnDirtyLayoutWrapperSwap(layoutWrapperNode,
+                                                    configDirtySwap));
 
-    BorderRadiusProperty radius;
-    radius.SetRadius(Dimension(20));
-    property->propBorderRadius_ = radius;
-    EXPECT_TRUE(menuPattern->OnDirtyLayoutWrapperSwap(layoutWrapperNode, configDirtySwap));
+  BorderRadiusProperty radius;
+  radius.SetRadius(Dimension(20));
+  property->propBorderRadius_ = radius;
+  EXPECT_TRUE(menuPattern->OnDirtyLayoutWrapperSwap(layoutWrapperNode,
+                                                    configDirtySwap));
 
-    radius.SetRadius(Dimension(10));
-    property->propBorderRadius_ = radius;
-    EXPECT_TRUE(menuPattern->OnDirtyLayoutWrapperSwap(layoutWrapperNode, configDirtySwap));
+  radius.SetRadius(Dimension(10));
+  property->propBorderRadius_ = radius;
+  EXPECT_TRUE(menuPattern->OnDirtyLayoutWrapperSwap(layoutWrapperNode,
+                                                    configDirtySwap));
 
-    setApiVersion = 12;
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    EXPECT_TRUE(menuPattern->OnDirtyLayoutWrapperSwap(layoutWrapperNode, configDirtySwap));
+  setApiVersion = 12;
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  EXPECT_TRUE(menuPattern->OnDirtyLayoutWrapperSwap(layoutWrapperNode,
+                                                    configDirtySwap));
 
-    radius.SetRadius(Dimension(20));
-    property->propBorderRadius_ = radius;
-    EXPECT_TRUE(menuPattern->OnDirtyLayoutWrapperSwap(layoutWrapperNode, configDirtySwap));
+  radius.SetRadius(Dimension(20));
+  property->propBorderRadius_ = radius;
+  EXPECT_TRUE(menuPattern->OnDirtyLayoutWrapperSwap(layoutWrapperNode,
+                                                    configDirtySwap));
 
-    layoutWrapperNode->GetGeometryNode()->SetFrameSize(SizeF(50, 30));
-    EXPECT_TRUE(menuPattern->OnDirtyLayoutWrapperSwap(layoutWrapperNode, configDirtySwap));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  layoutWrapperNode->GetGeometryNode()->SetFrameSize(SizeF(50, 30));
+  EXPECT_TRUE(menuPattern->OnDirtyLayoutWrapperSwap(layoutWrapperNode,
+                                                    configDirtySwap));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
@@ -1380,22 +1461,22 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg079, TestSize.Level1)
  * @tc.desc: Test ShowMenuDisappearAnimation.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg080, TestSize.Level1)
-{
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    MenuModelNG MneuModelInstance;
-    MneuModelInstance.Create();
-    auto menuNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg080, TestSize.Level1) {
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  MenuModelNG MneuModelInstance;
+  MneuModelInstance.Create();
+  auto menuNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    menuPattern->ShowMenuDisappearAnimation();
-    auto renderContext = menuNode->GetRenderContext();
-    EXPECT_EQ(renderContext->GetOpacity(), 0);
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  menuPattern->ShowMenuDisappearAnimation();
+  auto renderContext = menuNode->GetRenderContext();
+  EXPECT_EQ(renderContext->GetOpacity(), 0);
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
@@ -1403,34 +1484,38 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg080, TestSize.Level1)
  * @tc.desc: Test UpdateMenuItemChildren with OnModifyDone.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg081, TestSize.Level1)
-{
-    MenuModelNG MneuModelInstance;
-    MneuModelInstance.Create();
-    auto menuNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg081, TestSize.Level1) {
+  MenuModelNG MneuModelInstance;
+  MneuModelInstance.Create();
+  auto menuNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    auto firstNode = FrameNode::CreateFrameNode(
-        V2::JS_FOR_EACH_ETS_TAG, 1, AceType::MakeRefPtr<MenuPattern>(1, TEXT_TAG, MenuType::MENU));
-    ASSERT_NE(firstNode, nullptr);
-    auto secondNode = FrameNode::CreateFrameNode(
-        V2::JS_SYNTAX_ITEM_ETS_TAG, 2, AceType::MakeRefPtr<MenuPattern>(1, TEXT_TAG, MenuType::MENU));
-    ASSERT_NE(secondNode, nullptr);
-    auto menuItem1 = FrameNode::CreateFrameNode(V2::MENU_ITEM_ETS_TAG, 3, AceType::MakeRefPtr<MenuItemPattern>());
-    ASSERT_NE(menuItem1, nullptr);
-    auto menuItemPattern = menuItem1->GetPattern<MenuItemPattern>();
-    menuItemPattern->expandingMode_ = SubMenuExpandingMode::STACK;
-    auto menuItem2 = FrameNode::CreateFrameNode("", 4, AceType::MakeRefPtr<MenuItemPattern>());
-    ASSERT_NE(menuItem2, nullptr);
+  auto firstNode = FrameNode::CreateFrameNode(
+      V2::JS_FOR_EACH_ETS_TAG, 1,
+      AceType::MakeRefPtr<MenuPattern>(1, TEXT_TAG, MenuType::MENU));
+  ASSERT_NE(firstNode, nullptr);
+  auto secondNode = FrameNode::CreateFrameNode(
+      V2::JS_SYNTAX_ITEM_ETS_TAG, 2,
+      AceType::MakeRefPtr<MenuPattern>(1, TEXT_TAG, MenuType::MENU));
+  ASSERT_NE(secondNode, nullptr);
+  auto menuItem1 = FrameNode::CreateFrameNode(
+      V2::MENU_ITEM_ETS_TAG, 3, AceType::MakeRefPtr<MenuItemPattern>());
+  ASSERT_NE(menuItem1, nullptr);
+  auto menuItemPattern = menuItem1->GetPattern<MenuItemPattern>();
+  menuItemPattern->expandingMode_ = SubMenuExpandingMode::STACK;
+  auto menuItem2 =
+      FrameNode::CreateFrameNode("", 4, AceType::MakeRefPtr<MenuItemPattern>());
+  ASSERT_NE(menuItem2, nullptr);
 
-    firstNode->MountToParent(menuNode);
-    secondNode->MountToParent(menuNode);
-    menuItem1->MountToParent(menuNode);
-    menuItem2->MountToParent(menuNode);
-    menuPattern->OnModifyDone();
-    EXPECT_EQ(menuNode->GetChildren().size(), 4);
+  firstNode->MountToParent(menuNode);
+  secondNode->MountToParent(menuNode);
+  menuItem1->MountToParent(menuNode);
+  menuItem2->MountToParent(menuNode);
+  menuPattern->OnModifyDone();
+  EXPECT_EQ(menuNode->GetChildren().size(), 4);
 }
 
 /**
@@ -1438,34 +1523,36 @@ HWTEST_F(MenuPatternTestNg, MenuPatternTestNg081, TestSize.Level1)
  * @tc.desc: Test FireBuilder.
  * @tc.type: FUNC
  */
-HWTEST_F(MenuPatternTestNg, MenuPatternTestNg0410, TestSize.Level1)
-{
-    MockPipelineContext::GetCurrent()->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    ScreenSystemManager::GetInstance().dipScale_ = DIP_SCALE;
-    ScreenSystemManager::GetInstance().screenWidth_ = FULL_SCREEN_WIDTH;
-    auto context = PipelineBase::GetCurrentContext();
-    if (context) {
-        context->dipScale_ = DIP_SCALE;
-    }
-    SystemProperties::orientation_ = DeviceOrientation::ORIENTATION_UNDEFINED;
-    auto menuWrapperNode = GetPreviewMenuWrapper();
-    ASSERT_NE(menuWrapperNode, nullptr);
-    auto menuNode = AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
-    ASSERT_NE(menuNode, nullptr);
-    auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
-    ASSERT_NE(menuAlgorithmWrapper, nullptr);
-    auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(menuAlgorithmWrapper->GetLayoutAlgorithm());
-    ASSERT_NE(menuAlgorithm, nullptr);
-    auto menuGeometryNode = menuNode->GetGeometryNode();
-    ASSERT_NE(menuGeometryNode, nullptr);
-    auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
-    ASSERT_NE(menuLayoutProperty, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
+HWTEST_F(MenuPatternTestNg, MenuPatternTestNg0410, TestSize.Level1) {
+  MockPipelineContext::GetCurrent()->SetMinPlatformVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
+  ScreenSystemManager::GetInstance().dipScale_ = DIP_SCALE;
+  ScreenSystemManager::GetInstance().screenWidth_ = FULL_SCREEN_WIDTH;
+  auto context = PipelineBase::GetCurrentContext();
+  if (context) {
+    context->dipScale_ = DIP_SCALE;
+  }
+  SystemProperties::orientation_ = DeviceOrientation::ORIENTATION_UNDEFINED;
+  auto menuWrapperNode = GetPreviewMenuWrapper();
+  ASSERT_NE(menuWrapperNode, nullptr);
+  auto menuNode =
+      AceType::DynamicCast<FrameNode>(menuWrapperNode->GetChildAtIndex(0));
+  ASSERT_NE(menuNode, nullptr);
+  auto menuAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
+  ASSERT_NE(menuAlgorithmWrapper, nullptr);
+  auto menuAlgorithm = AceType::DynamicCast<MenuLayoutAlgorithm>(
+      menuAlgorithmWrapper->GetLayoutAlgorithm());
+  ASSERT_NE(menuAlgorithm, nullptr);
+  auto menuGeometryNode = menuNode->GetGeometryNode();
+  ASSERT_NE(menuGeometryNode, nullptr);
+  auto menuLayoutProperty = menuNode->GetLayoutProperty<MenuLayoutProperty>();
+  ASSERT_NE(menuLayoutProperty, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
 
-    menuPattern->FireBuilder();
-    auto val = menuNode->isRestoreInfoUsed_;
+  menuPattern->FireBuilder();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 } // namespace OHOS::Ace::NG

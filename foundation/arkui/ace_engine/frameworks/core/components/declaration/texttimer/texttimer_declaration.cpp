@@ -22,16 +22,14 @@
 namespace OHOS::Ace {
 using namespace Framework;
 
-TextTimerDeclaration::TextTimerDeclaration()
-{
-    textTimerController_ = AceType::MakeRefPtr<TextTimerController>();
+TextTimerDeclaration::TextTimerDeclaration() {
+  textTimerController_ = AceType::MakeRefPtr<TextTimerController>();
 }
 
-void TextTimerDeclaration::InitSpecialized()
-{
-    AddSpecializedAttribute(DeclarationConstants::DEFAULT_TEXTTIMER_ATTR);
-    AddSpecializedStyle(DeclarationConstants::DEFAULT_TEXTTIMER_STYLE);
-    AddSpecializedEvent(DeclarationConstants::DEFAULT_TEXTTIMER_EVENT);
-    AddSpecializedMethod(DeclarationConstants::DEFAULT_TEXTTIMER_METHOD);
+void TextTimerDeclaration::InitSpecialized() {
+  AddSpecializedAttribute(DeclarationConstants::DEFAULT_TEXTTIMER_ATTR);
+  AddSpecializedStyle(DeclarationConstants::DEFAULT_TEXTTIMER_STYLE);
+  AddSpecializedEvent(DeclarationConstants::DEFAULT_TEXTTIMER_EVENT);
+  AddSpecializedMethod(DeclarationConstants::DEFAULT_TEXTTIMER_METHOD);
 }
 } // namespace OHOS::Ace

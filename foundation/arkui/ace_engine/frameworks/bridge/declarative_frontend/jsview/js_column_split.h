@@ -24,11 +24,11 @@ namespace OHOS::Ace::Framework {
 
 class JSColumnSplit : public JSContainerBase {
 public:
-    static void Create();
-    static void JSBind(BindingTarget globalObj);
-    static void JsResizable(bool resizable);
-    static void JsDivider(const JSCallbackInfo& args);
-    static void JsClip(const JSCallbackInfo& info);
+  static void Create();
+  static void JSBind(BindingTarget globalObj);
+  static void JsResizable(bool resizable);
+  static void JsDivider(const JSCallbackInfo &args);
+  static void JsClip(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

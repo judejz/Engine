@@ -21,35 +21,36 @@
 namespace OHOS::Ace::Framework {
 class JSWaterFlow : public JSScrollableBase {
 public:
-    static void Create(const JSCallbackInfo& args);
-    static void JSBind(BindingTarget globalObj);
-    static void UpdateWaterFlowSectionsByFrameNode(
-        NG::FrameNode* frameNode, const JSCallbackInfo& args, const JSRef<JSVal>& sections);
+  static void Create(const JSCallbackInfo &args);
+  static void JSBind(BindingTarget globalObj);
+  static void UpdateWaterFlowSectionsByFrameNode(NG::FrameNode *frameNode,
+                                                 const JSCallbackInfo &args,
+                                                 const JSRef<JSVal> &sections);
 
 protected:
-    static void SetColumnsGap(const JSCallbackInfo& info);
-    static void SetRowsGap(const JSCallbackInfo& info);
-    static void SetLayoutDirection(const JSCallbackInfo& info);
-    static void SetColumnsTemplate(const std::string& value);
-    static void SetItemConstraintSize(const JSCallbackInfo& info);
-    static void SetRowsTemplate(const std::string& value);
-    static void SetNestedScroll(const JSCallbackInfo& args);
-    static void SetScrollEnabled(const JSCallbackInfo& args);
-    static void ReachStartCallback(const JSCallbackInfo& args);
-    static void ReachEndCallback(const JSCallbackInfo& args);
-    static void ScrollFrameBeginCallback(const JSCallbackInfo& args);
-    static void SetFriction(const JSCallbackInfo& info);
-    static void SetCachedCount(const JSCallbackInfo& info);
-    static void SetEdgeEffect(const JSCallbackInfo& info);
+  static void SetColumnsGap(const JSCallbackInfo &info);
+  static void SetRowsGap(const JSCallbackInfo &info);
+  static void SetLayoutDirection(const JSCallbackInfo &info);
+  static void SetColumnsTemplate(const std::string &value);
+  static void SetItemConstraintSize(const JSCallbackInfo &info);
+  static void SetRowsTemplate(const std::string &value);
+  static void SetNestedScroll(const JSCallbackInfo &args);
+  static void SetScrollEnabled(const JSCallbackInfo &args);
+  static void ReachStartCallback(const JSCallbackInfo &args);
+  static void ReachEndCallback(const JSCallbackInfo &args);
+  static void ScrollFrameBeginCallback(const JSCallbackInfo &args);
+  static void SetFriction(const JSCallbackInfo &info);
+  static void SetCachedCount(const JSCallbackInfo &info);
+  static void SetEdgeEffect(const JSCallbackInfo &info);
 
-    static void JsOnScroll(const JSCallbackInfo& args);
-    static void JsOnScrollStart(const JSCallbackInfo& args);
-    static void JsOnScrollStop(const JSCallbackInfo& args);
-    static void JsOnScrollIndex(const JSCallbackInfo& args);
+  static void JsOnScroll(const JSCallbackInfo &args);
+  static void JsOnScrollStart(const JSCallbackInfo &args);
+  static void JsOnScrollStop(const JSCallbackInfo &args);
+  static void JsOnScrollIndex(const JSCallbackInfo &args);
 
-    static void SetScrollBar(const JSCallbackInfo& info);
-    static void SetScrollBarColor(const JSCallbackInfo& info);
-    static void SetScrollBarWidth(const JSCallbackInfo& scrollWidth);
+  static void SetScrollBar(const JSCallbackInfo &info);
+  static void SetScrollBarColor(const JSCallbackInfo &info);
+  static void SetScrollBarWidth(const JSCallbackInfo &scrollWidth);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_WATER_FLOW_H

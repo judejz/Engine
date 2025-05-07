@@ -16,22 +16,22 @@
 #ifndef PLUGINS_ABILITY_ACCESS_CONTROL_ANDROID_JAVA_JNI_H
 #define PLUGINS_ABILITY_ACCESS_CONTROL_ANDROID_JAVA_JNI_H
 
+#include "plugin_utils.h"
 #include <jni.h>
 #include <memory>
 #include <vector>
-#include "plugin_utils.h"
 
 namespace OHOS::Plugin {
 class AbilityAccessCtrlJni final {
 public:
-    AbilityAccessCtrlJni() = delete;
-    ~AbilityAccessCtrlJni() = delete;
-    static bool Register(void* env);
-    // Called by Java
-    static void NativeInit(JNIEnv* env, jobject jobj);
-    // Called by C++
-    static bool CheckPermission(const std::string& permission);
-    static void RequestPermissions(const std::vector<std::string>& permissions);
+  AbilityAccessCtrlJni() = delete;
+  ~AbilityAccessCtrlJni() = delete;
+  static bool Register(void *env);
+  // Called by Java
+  static void NativeInit(JNIEnv *env, jobject jobj);
+  // Called by C++
+  static bool CheckPermission(const std::string &permission);
+  static void RequestPermissions(const std::vector<std::string> &permissions);
 };
 } // namespace OHOS::Plugin
 

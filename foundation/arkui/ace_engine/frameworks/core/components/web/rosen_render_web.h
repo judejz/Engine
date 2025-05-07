@@ -21,25 +21,25 @@
 namespace OHOS::Ace {
 
 class RosenRenderWeb final : public RenderWeb {
-    DECLARE_ACE_TYPE(RosenRenderWeb, RenderWeb);
+  DECLARE_ACE_TYPE(RosenRenderWeb, RenderWeb);
 
 public:
-    void DumpTree(int32_t depth) override;
+  void DumpTree(int32_t depth) override;
 
 #ifdef OHOS_STANDARD_SYSTEM
-    void Update(const RefPtr<Component>& component) override;
-    void OnAttachContext() override;
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void SyncGeometryProperties() override;
-    std::shared_ptr<RSNode> CreateRSNode() const override;
+  void Update(const RefPtr<Component> &component) override;
+  void OnAttachContext() override;
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void SyncGeometryProperties() override;
+  std::shared_ptr<RSNode> CreateRSNode() const override;
 #endif
 
 private:
-    void PerformLayout() override;
+  void PerformLayout() override;
 #ifdef OHOS_STANDARD_SYSTEM
-    OHOS::sptr<OHOS::Surface> GetSurface();
+  OHOS::sptr<OHOS::Surface> GetSurface();
 #endif
-    Offset globalOffset_;
+  Offset globalOffset_;
 };
 
 } // namespace OHOS::Ace

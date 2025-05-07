@@ -24,21 +24,26 @@ namespace OHOS::Ace::NG {
 using HandleOverScrollCallback = std::function<void()>;
 
 class ScrollEdgeEffect : public ScrollEdgeEffectBase {
-    DECLARE_ACE_TYPE(ScrollEdgeEffect, ScrollEdgeEffectBase);
+  DECLARE_ACE_TYPE(ScrollEdgeEffect, ScrollEdgeEffectBase);
 
 public:
-    explicit ScrollEdgeEffect(EdgeEffect edgeEffect) : ScrollEdgeEffectBase(edgeEffect) {}
+  explicit ScrollEdgeEffect(EdgeEffect edgeEffect)
+      : ScrollEdgeEffectBase(edgeEffect) {}
 
-    ScrollEdgeEffect() = default;
+  ScrollEdgeEffect() = default;
 
-    ~ScrollEdgeEffect() override = default;
+  ~ScrollEdgeEffect() override = default;
 
-    virtual void HandleOverScroll(Axis axis, float overScroll, const SizeF& viewPort,
-        bool isScrollFromUpdate = false, bool isNotPositiveScrollableDistance = false) {}
+  virtual void HandleOverScroll(Axis axis, float overScroll,
+                                const SizeF &viewPort,
+                                bool isScrollFromUpdate = false,
+                                bool isNotPositiveScrollableDistance = false) {}
 
-    virtual void Paint(RSCanvas& canvas, const SizeF& viewPort, const OffsetF& offset) {}
+  virtual void Paint(RSCanvas &canvas, const SizeF &viewPort,
+                     const OffsetF &offset) {}
 
-    virtual void SetHandleOverScrollCallback(const HandleOverScrollCallback& callback) {}
+  virtual void
+  SetHandleOverScrollCallback(const HandleOverScrollCallback &callback) {}
 };
 
 } // namespace OHOS::Ace::NG

@@ -18,8 +18,7 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 
 namespace OHOS::Ace::Framework {
-void EffectComponentModelImpl::Create()
-{
-    // empty implementation
+void EffectComponentModelImpl::Create() {
+  // empty implementation
 }
 } // namespace OHOS::Ace::Framework

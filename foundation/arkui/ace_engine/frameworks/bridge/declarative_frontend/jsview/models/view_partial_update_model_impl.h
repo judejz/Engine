@@ -26,11 +26,12 @@ namespace OHOS::Ace::Framework {
 
 class ViewPartialUpdateModelImpl : public ViewPartialUpdateModel {
 public:
-    RefPtr<AceType> CreateNode(NodeInfoPU&& info) override;
-    bool MarkNeedUpdate(const WeakPtr<AceType>& node) override;
-    void FlushUpdateTask(const UpdateTask& task) override;
-    void FinishUpdate(const WeakPtr<AceType>& viewNode, int32_t id,
-        std::function<void(const UpdateTask&)>&& emplaceTaskFunc) override;
+  RefPtr<AceType> CreateNode(NodeInfoPU &&info) override;
+  bool MarkNeedUpdate(const WeakPtr<AceType> &node) override;
+  void FlushUpdateTask(const UpdateTask &task) override;
+  void FinishUpdate(
+      const WeakPtr<AceType> &viewNode, int32_t id,
+      std::function<void(const UpdateTask &)> &&emplaceTaskFunc) override;
 };
 
 } // namespace OHOS::Ace::Framework

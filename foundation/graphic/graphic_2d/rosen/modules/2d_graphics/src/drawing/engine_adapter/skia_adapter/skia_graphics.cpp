@@ -18,35 +18,29 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-size_t SkiaGraphics::GetFontCacheUsed()
-{
-    return SkGraphics::GetFontCacheUsed();
+size_t SkiaGraphics::GetFontCacheUsed() {
+  return SkGraphics::GetFontCacheUsed();
 }
 
-int SkiaGraphics::GetFontCacheCountUsed()
-{
-    return SkGraphics::GetFontCacheCountUsed();
+int SkiaGraphics::GetFontCacheCountUsed() {
+  return SkGraphics::GetFontCacheCountUsed();
 }
 
-void SkiaGraphics::DumpMemoryStatistics(SkTraceMemoryDump* dump)
-{
-    return SkGraphics::DumpMemoryStatistics(dump);
+void SkiaGraphics::DumpMemoryStatistics(SkTraceMemoryDump *dump) {
+  return SkGraphics::DumpMemoryStatistics(dump);
 }
 
-size_t SkiaGraphics::GetResourceCacheTotalByteLimit()
-{
-    return SkGraphics::GetResourceCacheTotalByteLimit();
+size_t SkiaGraphics::GetResourceCacheTotalByteLimit() {
+  return SkGraphics::GetResourceCacheTotalByteLimit();
 }
 
-size_t SkiaGraphics::GetFontCacheLimit()
-{
-    return SkGraphics::GetFontCacheLimit();
+size_t SkiaGraphics::GetFontCacheLimit() {
+  return SkGraphics::GetFontCacheLimit();
 }
 
-void SkiaGraphics::PurgeResourceCache()
-{
-    return SkGraphics::PurgeResourceCache();
+void SkiaGraphics::PurgeResourceCache() {
+  return SkGraphics::PurgeResourceCache();
 }
-}
-}
-}
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS

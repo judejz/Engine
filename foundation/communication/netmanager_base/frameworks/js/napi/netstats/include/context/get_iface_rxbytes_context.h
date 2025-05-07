@@ -28,18 +28,18 @@ namespace OHOS {
 namespace NetManagerStandard {
 class GetIfaceRxBytesContext final : public BaseContext {
 public:
-    GetIfaceRxBytesContext() = delete;
-    explicit GetIfaceRxBytesContext(napi_env env, EventManager *manager);
-    void ParseParams(napi_value *params, size_t paramsCount);
-    void SetNic(std::string nic);
-    void SetBytes64(int64_t bytes64);
-    void SetInterfaceName(std::string interfaceName);
-    std::string nic_;
-    uint64_t bytes64_ = 0;
-    std::string interfaceName_;
+  GetIfaceRxBytesContext() = delete;
+  explicit GetIfaceRxBytesContext(napi_env env, EventManager *manager);
+  void ParseParams(napi_value *params, size_t paramsCount);
+  void SetNic(std::string nic);
+  void SetBytes64(int64_t bytes64);
+  void SetInterfaceName(std::string interfaceName);
+  std::string nic_;
+  uint64_t bytes64_ = 0;
+  std::string interfaceName_;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 
 using GetIfaceTxBytesContext = GetIfaceRxBytesContext;

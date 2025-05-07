@@ -25,14 +25,17 @@ namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
 struct NewSpanInfo {
-    CharGroups cgs;
-    bool rtl = false;
+  CharGroups cgs;
+  bool rtl = false;
 };
 
 class BidiProcesser {
 public:
-    std::vector<VariantSpan> ProcessBidiText(const std::vector<VariantSpan> &spans, const TextDirection dir);
-    std::vector<NewSpanInfo> DoBidiProcess(const CharGroups &cgs, const TextDirection dir);
+  std::vector<VariantSpan>
+  ProcessBidiText(const std::vector<VariantSpan> &spans,
+                  const TextDirection dir);
+  std::vector<NewSpanInfo> DoBidiProcess(const CharGroups &cgs,
+                                         const TextDirection dir);
 };
 } // namespace TextEngine
 } // namespace Rosen

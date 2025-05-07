@@ -23,46 +23,39 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT CalendarComponentV2 : public CalendarComponent {
-    DECLARE_ACE_TYPE(CalendarComponentV2, CalendarComponent);
+  DECLARE_ACE_TYPE(CalendarComponentV2, CalendarComponent);
 
 public:
-    CalendarComponentV2(const ComposeId& id, const std::string& name) : CalendarComponent(id, name) {}
-    ~CalendarComponentV2() override = default;
+  CalendarComponentV2(const ComposeId &id, const std::string &name)
+      : CalendarComponent(id, name) {}
+  ~CalendarComponentV2() override = default;
 
-    std::queue<ObtainedMonth>&& GetObtainedMonths()
-    {
-        return std::move(obtainedMonths_);
-    }
+  std::queue<ObtainedMonth> &&GetObtainedMonths() {
+    return std::move(obtainedMonths_);
+  }
 
-    void SetCalendarData(const ObtainedMonth& days)
-    {
-        obtainedMonths_.emplace(days);
-    }
+  void SetCalendarData(const ObtainedMonth &days) {
+    obtainedMonths_.emplace(days);
+  }
 
-    const RefPtr<CalendarTheme>& GetCalendarTheme()
-    {
-        return calendarTheme_;
-    }
+  const RefPtr<CalendarTheme> &GetCalendarTheme() { return calendarTheme_; }
 
-    void SetCalendarTheme(const RefPtr<CalendarTheme>& calendarTheme)
-    {
-        calendarTheme_ = calendarTheme;
-    }
+  void SetCalendarTheme(const RefPtr<CalendarTheme> &calendarTheme) {
+    calendarTheme_ = calendarTheme;
+  }
 
-    void SetControllerV2(const RefPtr<CalendarControllerV2>& controllerV2)
-    {
-        controllerV2_ = controllerV2;
-    }
+  void SetControllerV2(const RefPtr<CalendarControllerV2> &controllerV2) {
+    controllerV2_ = controllerV2;
+  }
 
-    const RefPtr<CalendarControllerV2>& GetControllerV2()
-    {
-        return controllerV2_;
-    }
+  const RefPtr<CalendarControllerV2> &GetControllerV2() {
+    return controllerV2_;
+  }
 
 private:
-    std::queue<ObtainedMonth> obtainedMonths_;
-    RefPtr<CalendarTheme> calendarTheme_;
-    RefPtr<CalendarControllerV2> controllerV2_;
+  std::queue<ObtainedMonth> obtainedMonths_;
+  RefPtr<CalendarTheme> calendarTheme_;
+  RefPtr<CalendarControllerV2> controllerV2_;
 };
 
 } // namespace OHOS::Ace

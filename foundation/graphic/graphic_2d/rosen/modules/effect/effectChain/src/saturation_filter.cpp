@@ -17,30 +17,27 @@
 
 namespace OHOS {
 namespace Rosen {
-SaturationFilter::SaturationFilter()
-{
-    CreateProgram(GetVertexShader(), GetFragmentShader());
+SaturationFilter::SaturationFilter() {
+  CreateProgram(GetVertexShader(), GetFragmentShader());
 }
 
-void SaturationFilter::SetValue(const std::string& key, std::shared_ptr<void> value, int size)
-{
-    if (key == "saturation" && size > 0) {
-        std::shared_ptr<float> saturation = std::static_pointer_cast<float>(value);
-        saturation_ = *(saturation.get());
-    }
-    LOGD("The saturation is %{public}f.", saturation_);
+void SaturationFilter::SetValue(const std::string &key,
+                                std::shared_ptr<void> value, int size) {
+  if (key == "saturation" && size > 0) {
+    std::shared_ptr<float> saturation = std::static_pointer_cast<float>(value);
+    saturation_ = *(saturation.get());
+  }
+  LOGD("The saturation is %{public}f.", saturation_);
 }
 
-void SaturationFilter::LoadFilterParams()
-{
-    Use();
-    saturationID_ = glGetUniformLocation(program_->programID_, "saturation");
-    glUniform1f(saturationID_, saturation_);
+void SaturationFilter::LoadFilterParams() {
+  Use();
+  saturationID_ = glGetUniformLocation(program_->programID_, "saturation");
+  glUniform1f(saturationID_, saturation_);
 }
 
-std::string SaturationFilter::GetVertexShader()
-{
-    return R"SHADER(#version 320 es
+std::string SaturationFilter::GetVertexShader() {
+  return R"SHADER(#version 320 es
         precision mediump float;
 
         layout (location = 0) in vec3 vertexCoord;
@@ -55,9 +52,8 @@ std::string SaturationFilter::GetVertexShader()
     )SHADER";
 }
 
-std::string SaturationFilter::GetFragmentShader()
-{
-    return R"SHADER(#version 320 es
+std::string SaturationFilter::GetFragmentShader() {
+  return R"SHADER(#version 320 es
         precision mediump float;
         in vec2 texCoord;
         out vec4 fragColor;
@@ -74,5 +70,5 @@ std::string SaturationFilter::GetFragmentShader()
         }
     )SHADER";
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

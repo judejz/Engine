@@ -23,8 +23,8 @@ namespace Rosen {
 namespace TextEngine {
 class MemoryUsageScope {
 public:
-    MemoryUsageScope(const std::string &name);
-    ~MemoryUsageScope();
+  MemoryUsageScope(const std::string &name);
+  ~MemoryUsageScope();
 };
 
 void DoReportMemoryUsage(const std::string &name, int usage);

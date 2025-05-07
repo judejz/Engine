@@ -22,92 +22,74 @@
 
 namespace OHOS {
 namespace Rosen {
-std::unique_ptr<TypographyCreate> TypographyCreate::Create(const TypographyStyle& style,
-    std::shared_ptr<OHOS::Rosen::FontCollection> collection)
-{
-    return std::make_unique<AdapterTextEngine::TypographyCreate>(style, collection);
+std::unique_ptr<TypographyCreate> TypographyCreate::Create(
+    const TypographyStyle &style,
+    std::shared_ptr<OHOS::Rosen::FontCollection> collection) {
+  return std::make_unique<AdapterTextEngine::TypographyCreate>(style,
+                                                               collection);
 }
 
 namespace AdapterTextEngine {
-TypographyCreate::TypographyCreate(const TypographyStyle& style,
-    std::shared_ptr<OHOS::Rosen::FontCollection> collection)
-{
-    auto paragraphStyle = Convert(style);
-    auto fontProviders = Convert(collection)->Get();
-    builder_ = TextEngine::TypographyBuilder::Create(paragraphStyle, fontProviders);
+TypographyCreate::TypographyCreate(
+    const TypographyStyle &style,
+    std::shared_ptr<OHOS::Rosen::FontCollection> collection) {
+  auto paragraphStyle = Convert(style);
+  auto fontProviders = Convert(collection)->Get();
+  builder_ =
+      TextEngine::TypographyBuilder::Create(paragraphStyle, fontProviders);
 }
 
-void TypographyCreate::PushStyle(const TextStyle& style)
-{
-    auto txtTextStyle = Convert(style);
-    builder_->PushStyle(txtTextStyle);
+void TypographyCreate::PushStyle(const TextStyle &style) {
+  auto txtTextStyle = Convert(style);
+  builder_->PushStyle(txtTextStyle);
 }
 
-void TypographyCreate::PopStyle()
-{
-    builder_->PopStyle();
+void TypographyCreate::PopStyle() { builder_->PopStyle(); }
+
+void TypographyCreate::AppendText(const std::u16string &text) {
+  builder_->AppendSpan(text);
 }
 
-void TypographyCreate::AppendText(const std::u16string& text)
-{
-    builder_->AppendSpan(text);
-}
-
-void TypographyCreate::AppendSymbol(const uint32_t& symbolId)
-{
-    std::vector<uint32_t> symbol = {symbolId};
-    builder_->AppendSpan(symbol);
+void TypographyCreate::AppendSymbol(const uint32_t &symbolId) {
+  std::vector<uint32_t> symbol = {symbolId};
+  builder_->AppendSpan(symbol);
 }
 
 class TextEnginePlaceholderRun : public TextEngine::AnySpan {
 public:
-    explicit TextEnginePlaceholderRun(const PlaceholderSpan &span): span_(span)
-    {
-    }
+  explicit TextEnginePlaceholderRun(const PlaceholderSpan &span)
+      : span_(span) {}
 
-    double GetWidth() const override
-    {
-        return span_.width;
-    }
+  double GetWidth() const override { return span_.width; }
 
-    double GetHeight() const override
-    {
-        return span_.height;
-    }
+  double GetHeight() const override { return span_.height; }
 
-    TextEngine::AnySpanAlignment GetAlignment() const override
-    {
-        return Convert(span_.alignment);
-    }
+  TextEngine::AnySpanAlignment GetAlignment() const override {
+    return Convert(span_.alignment);
+  }
 
-    TextEngine::TextBaseline GetBaseline() const override
-    {
-        return Convert(span_.baseline);
-    }
+  TextEngine::TextBaseline GetBaseline() const override {
+    return Convert(span_.baseline);
+  }
 
-    double GetLineOffset() const override
-    {
-        return span_.baselineOffset;
-    }
+  double GetLineOffset() const override { return span_.baselineOffset; }
 
-    void Paint(TextEngine::TexgineCanvas &canvas, double offsetX, double offsetY) override
-    {
-        PaintBackgroundRect(canvas, offsetX, offsetY);
-    }
+  void Paint(TextEngine::TexgineCanvas &canvas, double offsetX,
+             double offsetY) override {
+    PaintBackgroundRect(canvas, offsetX, offsetY);
+  }
 
 private:
-    PlaceholderSpan span_;
+  PlaceholderSpan span_;
 };
 
-void TypographyCreate::AppendPlaceholder(const PlaceholderSpan& span)
-{
-    auto anyspan = std::make_shared<TextEnginePlaceholderRun>(span);
-    builder_->AppendSpan(anyspan);
+void TypographyCreate::AppendPlaceholder(const PlaceholderSpan &span) {
+  auto anyspan = std::make_shared<TextEnginePlaceholderRun>(span);
+  builder_->AppendSpan(anyspan);
 }
 
-std::unique_ptr<OHOS::Rosen::Typography> TypographyCreate::CreateTypography()
-{
-    return std::make_unique<Typography>(builder_->Build());
+std::unique_ptr<OHOS::Rosen::Typography> TypographyCreate::CreateTypography() {
+  return std::make_unique<Typography>(builder_->Build());
 }
 } // namespace AdapterTextEngine
 } // namespace Rosen

@@ -22,14 +22,14 @@
 namespace OHOS::Ace {
 class FormLinkModel {
 public:
-    static FormLinkModel* GetInstance();
-    virtual ~FormLinkModel() = default;
+  static FormLinkModel *GetInstance();
+  virtual ~FormLinkModel() = default;
 
-    virtual void Create(const std::string& action) = 0;
+  virtual void Create(const std::string &action) = 0;
 
 private:
-    static std::unique_ptr<FormLinkModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<FormLinkModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_FORM_LINK_MODEL_H

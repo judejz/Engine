@@ -21,19 +21,19 @@
 #include "core/components_ng/render/shape_painter.h"
 
 namespace OHOS::Ace::NG {
-void CirclePainter::DrawCircle(
-    RSCanvas& canvas, float radius, const OffsetF& offset, const ShapePaintProperty& shapePaintProperty)
-{
-    RSPen pen;
-    RSBrush brush;
-    if (ShapePainter::SetPen(pen, shapePaintProperty)) {
-        canvas.AttachPen(pen);
-    }
-    ShapePainter::SetBrush(brush, shapePaintProperty);
-    canvas.AttachBrush(brush);
-    PointF centerPoint = PointF(radius + offset.GetX(), radius + offset.GetY());
-    canvas.DrawCircle(ToRSPoint(centerPoint), radius);
-    canvas.DetachBrush();
-    canvas.DetachPen();
+void CirclePainter::DrawCircle(RSCanvas &canvas, float radius,
+                               const OffsetF &offset,
+                               const ShapePaintProperty &shapePaintProperty) {
+  RSPen pen;
+  RSBrush brush;
+  if (ShapePainter::SetPen(pen, shapePaintProperty)) {
+    canvas.AttachPen(pen);
+  }
+  ShapePainter::SetBrush(brush, shapePaintProperty);
+  canvas.AttachBrush(brush);
+  PointF centerPoint = PointF(radius + offset.GetX(), radius + offset.GetY());
+  canvas.DrawCircle(ToRSPoint(centerPoint), radius);
+  canvas.DetachBrush();
+  canvas.DetachPen();
 }
 } // namespace OHOS::Ace::NG

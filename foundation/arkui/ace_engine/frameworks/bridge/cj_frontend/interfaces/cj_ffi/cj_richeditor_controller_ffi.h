@@ -27,238 +27,252 @@
 
 extern "C" {
 struct NativeTextDecoration {
-    int32_t type;
-    uint32_t color;
+  int32_t type;
+  uint32_t color;
 };
 
 struct NativeRichEditorTextStyle {
-    uint32_t fontColor;
-    double fontSize;
-    int32_t fontSizeUnit;
-    int32_t fontStyle;
-    const char* fontWeight;
-    const char* fontFamily;
-    NativeTextDecoration decoration;
+  uint32_t fontColor;
+  double fontSize;
+  int32_t fontSizeUnit;
+  int32_t fontStyle;
+  const char *fontWeight;
+  const char *fontFamily;
+  NativeTextDecoration decoration;
 };
 
 struct NativeRichEditorTextSpanOptions {
-    int32_t offset;
-    NativeRichEditorTextStyle style;
+  int32_t offset;
+  NativeRichEditorTextStyle style;
 };
 
 struct NativeMargin {
-    double top;
-    int32_t topUnit;
-    double right;
-    int32_t rightUnit;
-    double bottom;
-    int32_t bottomUnit;
-    double left;
-    int32_t leftUnit;
+  double top;
+  int32_t topUnit;
+  double right;
+  int32_t rightUnit;
+  double bottom;
+  int32_t bottomUnit;
+  double left;
+  int32_t leftUnit;
 };
 
 struct NativeBorderRadiuses {
-    double top;
-    int32_t topUnit;
-    double right;
-    int32_t rightUnit;
-    double bottom;
-    int32_t bottomUnit;
-    double left;
-    int32_t leftUnit;
+  double top;
+  int32_t topUnit;
+  double right;
+  int32_t rightUnit;
+  double bottom;
+  int32_t bottomUnit;
+  double left;
+  int32_t leftUnit;
 };
 
 struct NativeLayoutStyle {
-    NativeMargin margin;
-    NativeBorderRadiuses borderRadius;
+  NativeMargin margin;
+  NativeBorderRadiuses borderRadius;
 };
 
 struct LengthOption {
-    double value;
-    int32_t unit;
-    bool hasValue;
+  double value;
+  int32_t unit;
+  bool hasValue;
 };
 
 struct NativeRichEditorImageSpanStyle {
-    LengthOption width;
-    LengthOption height;
-    int32_t verticalAlign;
-    int32_t objectFit;
-    NativeLayoutStyle layoutStyle;
+  LengthOption width;
+  LengthOption height;
+  int32_t verticalAlign;
+  int32_t objectFit;
+  NativeLayoutStyle layoutStyle;
 };
 
 struct NativeRichEditorImageSpanOptions {
-    int32_t offset;
-    NativeRichEditorImageSpanStyle imageStyle;
+  int32_t offset;
+  NativeRichEditorImageSpanStyle imageStyle;
 };
 
 struct NativeRichEditorSpanPosition {
-    int32_t spanIndex;
-    int32_t spanStart;
-    int32_t spanEnd;
+  int32_t spanIndex;
+  int32_t spanStart;
+  int32_t spanEnd;
 };
 
 struct NativeTextDecorationResult {
-    int32_t type;
-    const char* color;
+  int32_t type;
+  const char *color;
 };
 
 struct NativeRichEditorTextStyleResult {
-    const char* fontColor;
-    double fontSize;
-    int32_t fontStyle;
-    int32_t fontWeight;
-    const char* fontFamily;
-    NativeTextDecorationResult decoration;
+  const char *fontColor;
+  double fontSize;
+  int32_t fontStyle;
+  int32_t fontWeight;
+  const char *fontFamily;
+  NativeTextDecorationResult decoration;
 };
 
 struct NativeRichEditorTextSpanResult {
-    NativeRichEditorSpanPosition spanPosition;
-    const char* value;
-    NativeRichEditorTextStyleResult textStyle;
-    int32_t offsetInSpanStart;
-    int32_t offsetInSpanEnd;
+  NativeRichEditorSpanPosition spanPosition;
+  const char *value;
+  NativeRichEditorTextStyleResult textStyle;
+  int32_t offsetInSpanStart;
+  int32_t offsetInSpanEnd;
 };
 
 struct NativeRichEditorImageSpanResult {
-    double width;
-    double height;
-    int32_t verticalAlign;
-    int32_t objectFit;
+  double width;
+  double height;
+  int32_t verticalAlign;
+  int32_t objectFit;
 };
 
 struct NativeRichEditorSpanResult {
-    bool isText;
-    NativeRichEditorTextSpanResult textResult;
-    NativeRichEditorImageSpanResult imageResult;
+  bool isText;
+  NativeRichEditorTextSpanResult textResult;
+  NativeRichEditorImageSpanResult imageResult;
 };
 
 struct NativeRichEditorSpanResultList {
-    NativeRichEditorSpanResult* array;
-    int64_t size;
-    void (*free)(int64_t, NativeRichEditorSpanResult*);
+  NativeRichEditorSpanResult *array;
+  int64_t size;
+  void (*free)(int64_t, NativeRichEditorSpanResult *);
 };
 
 struct NativeRichEditorSelection {
-    int32_t selectionStart;
-    int32_t selectionEnd;
-    NativeRichEditorSpanResult* spans;
-    int64_t spanSize;
+  int32_t selectionStart;
+  int32_t selectionEnd;
+  NativeRichEditorSpanResult *spans;
+  int64_t spanSize;
 };
 
 struct NativeRichEditorDeleteValue {
-    int32_t offset;
-    int32_t direction;
-    int32_t length;
-    NativeRichEditorSpanResult* richEditorDeleteSpans;
-    int64_t spanSize;
+  int32_t offset;
+  int32_t direction;
+  int32_t length;
+  NativeRichEditorSpanResult *richEditorDeleteSpans;
+  int64_t spanSize;
 };
 
 struct NativeLeadingMarginPlaceholder {
-    int64_t pixelMap;
-    double width;
-    int32_t widthUnit;
-    double height;
-    int32_t heightUnit;
+  int64_t pixelMap;
+  double width;
+  int32_t widthUnit;
+  double height;
+  int32_t heightUnit;
 };
 
 struct NativeRichEditorParagraphStyle {
-    int32_t textAlign;
-    int32_t marginType;
-    double margin;
-    int32_t marginUnit;
-    NativeLeadingMarginPlaceholder placeholder;
+  int32_t textAlign;
+  int32_t marginType;
+  double margin;
+  int32_t marginUnit;
+  NativeLeadingMarginPlaceholder placeholder;
 };
 
 CJ_EXPORT int64_t FfiOHOSAceFrameworkRichEditorControllerCtor();
-CJ_EXPORT int64_t FfiOHOSAceFrameworkRichEditorControllerGetCaretOffset(int64_t id);
-CJ_EXPORT bool FfiOHOSAceFrameworkRichEditorControllerSetCaretOffset(int64_t id, int64_t value);
-CJ_EXPORT int32_t FfiOHOSAceFrameworkRichEditorControllerAddTextSpan(int64_t id, const char* value,
-    NativeRichEditorTextSpanOptions params);
-CJ_EXPORT int32_t FfiOHOSAceFrameworkRichEditorControllerAddImageSpan(int64_t id, const char* value,
-    NativeRichEditorImageSpanOptions params);
-CJ_EXPORT void FfiOHOSAceFrameworkRichEditorControllerDeleteSpans(int64_t id, int32_t start,  int32_t end);
-CJ_EXPORT void FfiOHOSAceFrameworkRichEditorControllerDeleteAllSpans(int64_t id);
-CJ_EXPORT void FfiOHOSAceFrameworkRichEditorControllerCloseSelectionMenu(int64_t id);
-CJ_EXPORT void FfiOHOSAceFrameworkRichEditorControllerUpdateSpanStyleText(int64_t id, int32_t start,
-    int32_t end, NativeRichEditorTextStyle params);
-CJ_EXPORT void FfiOHOSAceFrameworkRichEditorControllerUpdateSpanStyleImage(int64_t id, int32_t start,
-    int32_t end, NativeRichEditorImageSpanStyle params);
-CJ_EXPORT NativeRichEditorSpanResultList FfiOHOSAceFrameworkRichEditorControllerGetSpans(int64_t id,
-    int32_t start, int32_t end);
-CJ_EXPORT void FfiOHOSAceFrameworkRichEditorControllerUpdateParagraphStyle(int64_t id, int32_t start,
-    int32_t end, NativeRichEditorParagraphStyle params);
+CJ_EXPORT int64_t
+FfiOHOSAceFrameworkRichEditorControllerGetCaretOffset(int64_t id);
+CJ_EXPORT bool
+FfiOHOSAceFrameworkRichEditorControllerSetCaretOffset(int64_t id,
+                                                      int64_t value);
+CJ_EXPORT int32_t FfiOHOSAceFrameworkRichEditorControllerAddTextSpan(
+    int64_t id, const char *value, NativeRichEditorTextSpanOptions params);
+CJ_EXPORT int32_t FfiOHOSAceFrameworkRichEditorControllerAddImageSpan(
+    int64_t id, const char *value, NativeRichEditorImageSpanOptions params);
+CJ_EXPORT void FfiOHOSAceFrameworkRichEditorControllerDeleteSpans(int64_t id,
+                                                                  int32_t start,
+                                                                  int32_t end);
+CJ_EXPORT void
+FfiOHOSAceFrameworkRichEditorControllerDeleteAllSpans(int64_t id);
+CJ_EXPORT void
+FfiOHOSAceFrameworkRichEditorControllerCloseSelectionMenu(int64_t id);
+CJ_EXPORT void FfiOHOSAceFrameworkRichEditorControllerUpdateSpanStyleText(
+    int64_t id, int32_t start, int32_t end, NativeRichEditorTextStyle params);
+CJ_EXPORT void FfiOHOSAceFrameworkRichEditorControllerUpdateSpanStyleImage(
+    int64_t id, int32_t start, int32_t end,
+    NativeRichEditorImageSpanStyle params);
+CJ_EXPORT NativeRichEditorSpanResultList
+FfiOHOSAceFrameworkRichEditorControllerGetSpans(int64_t id, int32_t start,
+                                                int32_t end);
+CJ_EXPORT void FfiOHOSAceFrameworkRichEditorControllerUpdateParagraphStyle(
+    int64_t id, int32_t start, int32_t end,
+    NativeRichEditorParagraphStyle params);
 }
 
 namespace OHOS::Ace::Framework {
 
-enum MarginType {
-    NONE = 0,
-    MARGIN_LENGTH = 1,
-    MARGIN_PLACEHOLDER = 2
-};
+enum MarginType { NONE = 0, MARGIN_LENGTH = 1, MARGIN_PLACEHOLDER = 2 };
 
 class ACE_EXPORT NativeRichEditorController : public OHOS::FFI::FFIData {
-    DECL_TYPE(NativeRichEditorController, OHOS::FFI::FFIData)
+  DECL_TYPE(NativeRichEditorController, OHOS::FFI::FFIData)
 public:
-    NativeRichEditorController();
+  NativeRichEditorController();
 
-    void SetController(const RefPtr<RichEditorBaseControllerBase>& controller)
-    {
-        controller_ = controller;
-    }
+  void SetController(const RefPtr<RichEditorBaseControllerBase> &controller) {
+    controller_ = controller;
+  }
 
-    int32_t GetCaretOffset();
+  int32_t GetCaretOffset();
 
-    bool SetCaretOffset(int32_t value);
+  bool SetCaretOffset(int32_t value);
 
-    int32_t AddTextSpan(std::string value, NativeRichEditorTextSpanOptions params);
+  int32_t AddTextSpan(std::string value,
+                      NativeRichEditorTextSpanOptions params);
 
-    int32_t AddImageSpan(std::string value, NativeRichEditorImageSpanOptions params);
+  int32_t AddImageSpan(std::string value,
+                       NativeRichEditorImageSpanOptions params);
 
-    void DeleteSpans(int32_t start, int32_t end);
+  void DeleteSpans(int32_t start, int32_t end);
 
-    void DeleteAllSpans();
+  void DeleteAllSpans();
 
-    void CloseSelectionMenu();
+  void CloseSelectionMenu();
 
-    void UpdateSpanStyleText(int32_t start, int32_t end, NativeRichEditorTextStyle style);
+  void UpdateSpanStyleText(int32_t start, int32_t end,
+                           NativeRichEditorTextStyle style);
 
-    void UpdateSpanStyleImage(int32_t start, int32_t end, NativeRichEditorImageSpanStyle style);
+  void UpdateSpanStyleImage(int32_t start, int32_t end,
+                            NativeRichEditorImageSpanStyle style);
 
-    NativeRichEditorSpanResultList GetSpans(int32_t start, int32_t end);
+  NativeRichEditorSpanResultList GetSpans(int32_t start, int32_t end);
 
-    void UpdateParagraphStyle(int32_t start, int32_t end, NativeRichEditorParagraphStyle params);
+  void UpdateParagraphStyle(int32_t start, int32_t end,
+                            NativeRichEditorParagraphStyle params);
 
-    void ParseImageSpanStyle(const NativeRichEditorImageSpanStyle& nativeStyle, ImageSpanAttribute& imageStyle);
+  void ParseImageSpanStyle(const NativeRichEditorImageSpanStyle &nativeStyle,
+                           ImageSpanAttribute &imageStyle);
 
-    void ParseTextStyle(const NativeRichEditorTextStyle& nativeStyle, TextStyle& style);
+  void ParseTextStyle(const NativeRichEditorTextStyle &nativeStyle,
+                      TextStyle &style);
 
-    static void ParseTextStyleResult(const TextStyleResult& textStyle,
-        NativeRichEditorTextStyleResult& nativeTextStyle);
+  static void
+  ParseTextStyleResult(const TextStyleResult &textStyle,
+                       NativeRichEditorTextStyleResult &nativeTextStyle);
 
-    static void ParseRichEditorTextSpanResult(const ResultObject& spanObject,
-        NativeRichEditorTextSpanResult& nativeTextResult);
+  static void ParseRichEditorTextSpanResult(
+      const ResultObject &spanObject,
+      NativeRichEditorTextSpanResult &nativeTextResult);
 
-    static void ParseRichEditorImageSpanResult(const ResultObject& spanObject,
-        NativeRichEditorImageSpanResult& nativeImageResult);
+  static void ParseRichEditorImageSpanResult(
+      const ResultObject &spanObject,
+      NativeRichEditorImageSpanResult &nativeImageResult);
 
-    static void ParseRichEditorAbstractTextSpanResult(const NG::RichEditorAbstractSpanResult& spanObject,
-        NativeRichEditorTextSpanResult& nativeTextResult);
+  static void ParseRichEditorAbstractTextSpanResult(
+      const NG::RichEditorAbstractSpanResult &spanObject,
+      NativeRichEditorTextSpanResult &nativeTextResult);
 
-    static void ParseRichEditorAbstractImageSpanResult(const NG::RichEditorAbstractSpanResult& spanObject,
-        NativeRichEditorImageSpanResult& nativeImageResult);
+  static void ParseRichEditorAbstractImageSpanResult(
+      const NG::RichEditorAbstractSpanResult &spanObject,
+      NativeRichEditorImageSpanResult &nativeImageResult);
 
-    void SetInstanceId(int32_t id)
-    {
-        instanceId_ = id;
-    }
+  void SetInstanceId(int32_t id) { instanceId_ = id; }
 
 private:
-    WeakPtr<RichEditorBaseControllerBase> controller_;
-    struct UpdateSpanStyle updateSpanStyle_;
-    int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
+  WeakPtr<RichEditorBaseControllerBase> controller_;
+  struct UpdateSpanStyle updateSpanStyle_;
+  int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
 };
 } // namespace OHOS::Ace::Framework
 
-#endif //OHOS_ACE_FRAMEWORK_CJ_RICHEDITOR_CONTROLLER_FFI_H
+#endif // OHOS_ACE_FRAMEWORK_CJ_RICHEDITOR_CONTROLLER_FFI_H

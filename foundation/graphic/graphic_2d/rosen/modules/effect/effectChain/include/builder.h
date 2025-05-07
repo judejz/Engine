@@ -16,34 +16,35 @@
 #ifndef BUILDER_H
 #define BUILDER_H
 
-#include <memory>
-#include <unordered_map>
-#include <vector>
+#include "brightness_filter.h"
 #include "cJSON.h"
-#include "image_chain.h"
+#include "contrast_filter.h"
+#include "filter_factory.h"
 #include "gaussian_blur_filter.h"
+#include "image_chain.h"
 #include "input.h"
 #include "output.h"
 #include "saturation_filter.h"
-#include "contrast_filter.h"
-#include "brightness_filter.h"
-#include "filter_factory.h"
+#include <memory>
+#include <unordered_map>
+#include <vector>
 
 namespace OHOS {
 namespace Rosen {
 class Builder {
 public:
-    ImageChain* CreateFromConfig(std::string path);
+  ImageChain *CreateFromConfig(std::string path);
 
 private:
-    void AnalyseFilters(cJSON* filters);
-    void ParseParams(std::shared_ptr<Filter> filter, cJSON* params);
-    void ParseArray(std::shared_ptr<Filter> filter, cJSON* childParam);
-    void ConnectPipeline(cJSON* connections);
-    std::unordered_map<std::string, std::string> nameType_;
-    std::unordered_map<std::string, std::shared_ptr<Filter>> nameFilter_;
-    std::vector<std::shared_ptr<Input>> inputs_;
-    std::shared_ptr<FilterFactory> filterFactory = std::make_shared<FilterFactory>();
+  void AnalyseFilters(cJSON *filters);
+  void ParseParams(std::shared_ptr<Filter> filter, cJSON *params);
+  void ParseArray(std::shared_ptr<Filter> filter, cJSON *childParam);
+  void ConnectPipeline(cJSON *connections);
+  std::unordered_map<std::string, std::string> nameType_;
+  std::unordered_map<std::string, std::shared_ptr<Filter>> nameFilter_;
+  std::vector<std::shared_ptr<Input>> inputs_;
+  std::shared_ptr<FilterFactory> filterFactory =
+      std::make_shared<FilterFactory>();
 };
 } // namespace Rosen
 } // namespace OHOS

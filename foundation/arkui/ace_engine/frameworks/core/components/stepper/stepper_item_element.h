@@ -22,18 +22,18 @@
 namespace OHOS::Ace {
 
 class StepperItemElement : public SoleChildElement, public FocusGroup {
-    DECLARE_ACE_TYPE(StepperItemElement, SoleChildElement, FocusGroup);
+  DECLARE_ACE_TYPE(StepperItemElement, SoleChildElement, FocusGroup);
 
 protected:
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override
-    {
-        return false;
-    }
+  bool RequestNextFocus(bool vertical, bool reverse,
+                        const Rect &rect) override {
+    return false;
+  }
 
 private:
-    RefPtr<RenderNode> CreateRenderNode() override;
-    void Update() override;
-    void PerformBuild() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  void Update() override;
+  void PerformBuild() override;
 };
 
 } // namespace OHOS::Ace

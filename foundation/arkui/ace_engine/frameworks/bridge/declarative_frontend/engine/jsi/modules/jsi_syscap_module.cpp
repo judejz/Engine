@@ -20,64 +20,64 @@
 #include "frameworks/bridge/js_frontend/frontend_delegate.h"
 
 namespace OHOS::Ace::Framework {
-JsiSyscapModule* JsiSyscapModule::GetInstance()
-{
-    static JsiSyscapModule instance;
-    return &instance;
+JsiSyscapModule *JsiSyscapModule::GetInstance() {
+  static JsiSyscapModule instance;
+  return &instance;
 }
 
-uint32_t JsiSyscapModule::AddCallBack(const shared_ptr<JsValue>& func, const std::vector<shared_ptr<JsValue>>& params)
-{
-    ++callBackId_;
-    callBackFuncMap_[callBackId_] = func;
-    callBackParamsMap_[callBackId_] = params;
-    return callBackId_;
+uint32_t
+JsiSyscapModule::AddCallBack(const shared_ptr<JsValue> &func,
+                             const std::vector<shared_ptr<JsValue>> &params) {
+  ++callBackId_;
+  callBackFuncMap_[callBackId_] = func;
+  callBackParamsMap_[callBackId_] = params;
+  return callBackId_;
 }
 
-void JsiSyscapModule::RemoveCallBack(uint32_t callBackId)
-{
-    if (callBackFuncMap_.find(callBackId) != callBackFuncMap_.end()) {
-        callBackFuncMap_.erase(callBackId);
-    }
-    if (callBackParamsMap_.find(callBackId) != callBackParamsMap_.end()) {
-        callBackParamsMap_.erase(callBackId);
-    }
+void JsiSyscapModule::RemoveCallBack(uint32_t callBackId) {
+  if (callBackFuncMap_.find(callBackId) != callBackFuncMap_.end()) {
+    callBackFuncMap_.erase(callBackId);
+  }
+  if (callBackParamsMap_.find(callBackId) != callBackParamsMap_.end()) {
+    callBackParamsMap_.erase(callBackId);
+  }
 }
 
-shared_ptr<JsValue> CanIUse(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& thisObj,
-    const std::vector<shared_ptr<JsValue>>& argv, int32_t argc)
-{
-    if (argc != 1) {
-        return runtime->NewNull();
-    }
-    if (!argv[0]->IsString(runtime)) {
-        return runtime->NewNull();
-    }
+shared_ptr<JsValue> CanIUse(const shared_ptr<JsRuntime> &runtime,
+                            const shared_ptr<JsValue> &thisObj,
+                            const std::vector<shared_ptr<JsValue>> &argv,
+                            int32_t argc) {
+  if (argc != 1) {
+    return runtime->NewNull();
+  }
+  if (!argv[0]->IsString(runtime)) {
+    return runtime->NewNull();
+  }
 
-    std::string syscapString = argv[0]->ToString(runtime);
+  std::string syscapString = argv[0]->ToString(runtime);
 
-    bool ret = Ace::SystemProperties::IsSyscapExist(syscapString.c_str());
-    return runtime->NewBoolean(ret);
+  bool ret = Ace::SystemProperties::IsSyscapExist(syscapString.c_str());
+  return runtime->NewBoolean(ret);
 }
 
-bool JsiSyscapModule::GetCallBack(uint32_t callBackId, shared_ptr<JsValue>& func,
-    std::vector<shared_ptr<JsValue>>& params)
-{
-    auto iterFunc = callBackFuncMap_.find(callBackId);
-    auto iterParams = callBackParamsMap_.find(callBackId);
-    if (iterFunc == callBackFuncMap_.end()) {
-        return false;
-    }
-    if (iterParams == callBackParamsMap_.end()) {
-        return false;
-    }
-    func = iterFunc->second;
-    params = iterParams->second;
-    return true;
+bool JsiSyscapModule::GetCallBack(uint32_t callBackId,
+                                  shared_ptr<JsValue> &func,
+                                  std::vector<shared_ptr<JsValue>> &params) {
+  auto iterFunc = callBackFuncMap_.find(callBackId);
+  auto iterParams = callBackParamsMap_.find(callBackId);
+  if (iterFunc == callBackFuncMap_.end()) {
+    return false;
+  }
+  if (iterParams == callBackParamsMap_.end()) {
+    return false;
+  }
+  func = iterFunc->second;
+  params = iterParams->second;
+  return true;
 }
 
-void JsiSyscapModule::InitSyscapModule(const shared_ptr<JsRuntime>& runtime, shared_ptr<JsValue>& moduleObj)
-{
-    moduleObj->SetProperty(runtime, CAN_IUSE, runtime->NewFunction(CanIUse));
+void JsiSyscapModule::InitSyscapModule(const shared_ptr<JsRuntime> &runtime,
+                                       shared_ptr<JsValue> &moduleObj) {
+  moduleObj->SetProperty(runtime, CAN_IUSE, runtime->NewFunction(CanIUse));
 }
 } // namespace OHOS::Ace::Framework

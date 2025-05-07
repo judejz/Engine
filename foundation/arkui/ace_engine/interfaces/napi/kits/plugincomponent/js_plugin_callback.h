@@ -29,70 +29,80 @@ namespace OHOS::Ace::Napi {
 using namespace OHOS::Ace;
 
 struct OnPluginUvWorkData {
-    AAFwk::Want want;
-    std::string sourceName;
-    std::string abilityName;
-    std::string data;
-    std::string extraData;
-    std::string name;
-    void* that = nullptr;
+  AAFwk::Want want;
+  std::string sourceName;
+  std::string abilityName;
+  std::string data;
+  std::string extraData;
+  std::string name;
+  void *that = nullptr;
 };
 
 class AceJSPluginRequestParam {
 public:
-    AceJSPluginRequestParam(
-        const AAFwk::Want& want, const std::string& name, const std::string& data, const std::string& jsonPath)
-        : want_(want), name_(name), data_(data), jsonPath_(jsonPath)
-    {}
-    ~AceJSPluginRequestParam() = default;
-    bool operator==(const AceJSPluginRequestParam& param) const;
-    bool operator!=(const AceJSPluginRequestParam& param) const;
+  AceJSPluginRequestParam(const AAFwk::Want &want, const std::string &name,
+                          const std::string &data, const std::string &jsonPath)
+      : want_(want), name_(name), data_(data), jsonPath_(jsonPath) {}
+  ~AceJSPluginRequestParam() = default;
+  bool operator==(const AceJSPluginRequestParam &param) const;
+  bool operator!=(const AceJSPluginRequestParam &param) const;
 
 public:
-    AAFwk::Want want_;
-    std::string name_;
-    std::string data_;
-    std::string jsonPath_;
+  AAFwk::Want want_;
+  std::string name_;
+  std::string data_;
+  std::string jsonPath_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(AceJSPluginRequestParam);
+  ACE_DISALLOW_COPY_AND_MOVE(AceJSPluginRequestParam);
 };
 
 class JSPluginCallback : public PluginComponentCallBack {
 public:
-    JSPluginCallback(CallBackType eventType, ACECallbackInfo& cbInfo, ACEAsyncJSCallbackInfo* jsCallbackInfo);
-    virtual ~JSPluginCallback();
-    void SetWant(const AAFwk::Want& want);
-    AAFwk::Want& GetWant();
-    void SetRequestParam(const std::shared_ptr<AceJSPluginRequestParam>& param);
-    bool OnEventStrictEquals(CallBackType eventType, const AAFwk::Want& want, ACECallbackInfo& cbInfo);
-    bool RequestStrictEquals(CallBackType eventType, const AAFwk::Want& want, ACECallbackInfo& cbInfo,
-        const std::shared_ptr<AceJSPluginRequestParam>& param);
+  JSPluginCallback(CallBackType eventType, ACECallbackInfo &cbInfo,
+                   ACEAsyncJSCallbackInfo *jsCallbackInfo);
+  virtual ~JSPluginCallback();
+  void SetWant(const AAFwk::Want &want);
+  AAFwk::Want &GetWant();
+  void SetRequestParam(const std::shared_ptr<AceJSPluginRequestParam> &param);
+  bool OnEventStrictEquals(CallBackType eventType, const AAFwk::Want &want,
+                           ACECallbackInfo &cbInfo);
+  bool
+  RequestStrictEquals(CallBackType eventType, const AAFwk::Want &want,
+                      ACECallbackInfo &cbInfo,
+                      const std::shared_ptr<AceJSPluginRequestParam> &param);
 
-    size_t GetID(void);
-    int32_t GetContainerId() override;
-    void OnPushEvent(const AAFwk::Want& want, const PluginComponentTemplate& pluginTemplate, const std::string& data,
-        const std::string& extraData) override;
-    void OnRequestEvent(const AAFwk::Want& want, const std::string& name, const std::string& data) override;
-    void OnRequestCallBack(
-        const PluginComponentTemplate& pluginTemplate, const std::string& data, const std::string& extraData) override;
+  size_t GetID(void);
+  int32_t GetContainerId() override;
+  void OnPushEvent(const AAFwk::Want &want,
+                   const PluginComponentTemplate &pluginTemplate,
+                   const std::string &data,
+                   const std::string &extraData) override;
+  void OnRequestEvent(const AAFwk::Want &want, const std::string &name,
+                      const std::string &data) override;
+  void OnRequestCallBack(const PluginComponentTemplate &pluginTemplate,
+                         const std::string &data,
+                         const std::string &extraData) override;
 
 private:
-    void DestroyAllResource(void);
-    void SendRequestEventResult(napi_value jsObject);
-    napi_value MakeCallbackParamForRequest(
-        const PluginComponentTemplate& pluginTemplate, const std::string& data, const std::string& extraData);
-    napi_value MakePluginTemplateObject(const PluginComponentTemplate& pluginTemplate);
-    void OnPushEventInner(const OnPluginUvWorkData* workData);
-    void OnRequestEventInner(const OnPluginUvWorkData* workData);
-    void OnRequestCallBackInner(const OnPluginUvWorkData* workData);
+  void DestroyAllResource(void);
+  void SendRequestEventResult(napi_value jsObject);
+  napi_value
+  MakeCallbackParamForRequest(const PluginComponentTemplate &pluginTemplate,
+                              const std::string &data,
+                              const std::string &extraData);
+  napi_value
+  MakePluginTemplateObject(const PluginComponentTemplate &pluginTemplate);
+  void OnPushEventInner(const OnPluginUvWorkData *workData);
+  void OnRequestEventInner(const OnPluginUvWorkData *workData);
+  void OnRequestCallBackInner(const OnPluginUvWorkData *workData);
 
-    AAFwk::Want want_;
-    ACECallbackInfo cbInfo_;
-    CallBackType eventType_;
-    std::shared_ptr<AceJSPluginRequestParam> requestParam_ = nullptr;
-    static std::atomic_size_t uuid_;
-    OnPluginUvWorkData uvWorkData_;
-    ACEAsyncJSCallbackInfo* asyncJSCallbackInfo_ = nullptr;
+  AAFwk::Want want_;
+  ACECallbackInfo cbInfo_;
+  CallBackType eventType_;
+  std::shared_ptr<AceJSPluginRequestParam> requestParam_ = nullptr;
+  static std::atomic_size_t uuid_;
+  OnPluginUvWorkData uvWorkData_;
+  ACEAsyncJSCallbackInfo *asyncJSCallbackInfo_ = nullptr;
 };
 } // namespace OHOS::Ace::Napi
 #endif // OHOS_NAPI_ACE_PLUGIN_CALLBACK_H

@@ -16,162 +16,165 @@
 #include "core/components_ng/pattern/scroll/effect/scroll_fade_effect.h"
 
 namespace OHOS::Ace::NG {
-void ScrollFadeEffect::InitialEdgeEffect()
-{
-    ResetFadeEffect(fadeColor_);
-}
+void ScrollFadeEffect::InitialEdgeEffect() { ResetFadeEffect(fadeColor_); }
 
-void ScrollFadeEffect::ResetFadeEffect(const Color& color)
-{
-    fadeColor_ = color;
-    if (!fadePainter_) {
-        fadePainter_ = AceType::MakeRefPtr<ScrollFadePainter>();
-    }
+void ScrollFadeEffect::ResetFadeEffect(const Color &color) {
+  fadeColor_ = color;
+  if (!fadePainter_) {
+    fadePainter_ = AceType::MakeRefPtr<ScrollFadePainter>();
+  }
 
-    if (!fadeController_) {
-        fadeController_ = AceType::MakeRefPtr<ScrollFadeController>();
-        fadeController_->SetCallback([weakFade = AceType::WeakClaim(this)](double opacity, double scale) {
-            auto fade = weakFade.Upgrade();
-            if (fade) {
-                fade->SetOpacityAndScale(opacity, scale);
-            }
+  if (!fadeController_) {
+    fadeController_ = AceType::MakeRefPtr<ScrollFadeController>();
+    fadeController_->SetCallback(
+        [weakFade = AceType::WeakClaim(this)](double opacity, double scale) {
+          auto fade = weakFade.Upgrade();
+          if (fade) {
+            fade->SetOpacityAndScale(opacity, scale);
+          }
         });
-    }
+  }
 }
 
-double ScrollFadeEffect::CalculateOverScroll(double oldPosition, bool isReachMax)
-{
-    if (!currentPositionCallback_ || !leadingCallback_ || !trailingCallback_) {
-        return 0.0;
-    }
-
-    double newPosition = -currentPositionCallback_();
-    double minExtent = -trailingCallback_();
-    double maxExtent = -leadingCallback_();
-
-    // under scroll
-    if (newPosition < oldPosition && oldPosition <= minExtent) {
-        return newPosition - oldPosition;
-    }
-
-    // over scroll
-    if (newPosition > oldPosition && oldPosition >= maxExtent) {
-        return newPosition - oldPosition;
-    }
-
-    // crash the top
-    if (newPosition < minExtent && oldPosition > minExtent) {
-        return newPosition;
-    }
-
-    // crash the bottom
-    if (newPosition > maxExtent && maxExtent > oldPosition && isReachMax) {
-        return newPosition - maxExtent;
-    }
-
+double ScrollFadeEffect::CalculateOverScroll(double oldPosition,
+                                             bool isReachMax) {
+  if (!currentPositionCallback_ || !leadingCallback_ || !trailingCallback_) {
     return 0.0;
+  }
+
+  double newPosition = -currentPositionCallback_();
+  double minExtent = -trailingCallback_();
+  double maxExtent = -leadingCallback_();
+
+  // under scroll
+  if (newPosition < oldPosition && oldPosition <= minExtent) {
+    return newPosition - oldPosition;
+  }
+
+  // over scroll
+  if (newPosition > oldPosition && oldPosition >= maxExtent) {
+    return newPosition - oldPosition;
+  }
+
+  // crash the top
+  if (newPosition < minExtent && oldPosition > minExtent) {
+    return newPosition;
+  }
+
+  // crash the bottom
+  if (newPosition > maxExtent && maxExtent > oldPosition && isReachMax) {
+    return newPosition - maxExtent;
+  }
+
+  return 0.0;
 }
 
-void ScrollFadeEffect::SetPaintDirection(Axis axis, float overScroll, bool isNotPositiveScrollableDistance)
-{
-    if (NearZero(overScroll) || !fadePainter_) {
+void ScrollFadeEffect::SetPaintDirection(Axis axis, float overScroll,
+                                         bool isNotPositiveScrollableDistance) {
+  if (NearZero(overScroll) || !fadePainter_) {
+    return;
+  }
+  auto const isVertical = axis == Axis::VERTICAL;
+  auto scaleFactor = fadePainter_->GetScaleFactor();
+  if (isNotPositiveScrollableDistance) {
+    if (isVertical && overScroll < 0.0f) {
+      if (fadePainter_->GetDirection() == OverScrollDirection::DOWN &&
+          GreatOrEqual(scaleFactor, SCALE_THRESHOLD) &&
+          LessOrEqual(std::abs(overScroll), OVER_SCROLL_THRESHOLD)) {
         return;
-    }
-    auto const isVertical = axis == Axis::VERTICAL;
-    auto scaleFactor = fadePainter_->GetScaleFactor();
-    if (isNotPositiveScrollableDistance) {
-        if (isVertical && overScroll < 0.0f) {
-            if (fadePainter_->GetDirection() == OverScrollDirection::DOWN &&
-                GreatOrEqual(scaleFactor, SCALE_THRESHOLD) &&
-                             LessOrEqual(std::abs(overScroll), OVER_SCROLL_THRESHOLD)) {
-                return;
-            }
-            fadePainter_->SetDirection(OverScrollDirection::UP);
-        } else if (isVertical && overScroll > 0.0f) {
-            if (fadePainter_->GetDirection() == OverScrollDirection::UP &&
-                GreatOrEqual(scaleFactor, SCALE_THRESHOLD) && LessOrEqual(overScroll, OVER_SCROLL_THRESHOLD)) {
-                return;
-            }
-            fadePainter_->SetDirection(OverScrollDirection::DOWN);
-        } else if (overScroll < 0.0f) {
-            if (fadePainter_->GetDirection() == OverScrollDirection::RIGHT &&
-                GreatOrEqual(scaleFactor, SCALE_THRESHOLD) &&
-                             LessOrEqual(std::abs(overScroll), OVER_SCROLL_THRESHOLD)) {
-                return;
-            }
-            fadePainter_->SetDirection(OverScrollDirection::LEFT);
-        } else {
-            if (fadePainter_->GetDirection() == OverScrollDirection::LEFT &&
-                GreatOrEqual(scaleFactor, SCALE_THRESHOLD) && LessOrEqual(overScroll, OVER_SCROLL_THRESHOLD)) {
-                return;
-            }
-            fadePainter_->SetDirection(OverScrollDirection::RIGHT);
-        }
+      }
+      fadePainter_->SetDirection(OverScrollDirection::UP);
+    } else if (isVertical && overScroll > 0.0f) {
+      if (fadePainter_->GetDirection() == OverScrollDirection::UP &&
+          GreatOrEqual(scaleFactor, SCALE_THRESHOLD) &&
+          LessOrEqual(overScroll, OVER_SCROLL_THRESHOLD)) {
+        return;
+      }
+      fadePainter_->SetDirection(OverScrollDirection::DOWN);
+    } else if (overScroll < 0.0f) {
+      if (fadePainter_->GetDirection() == OverScrollDirection::RIGHT &&
+          GreatOrEqual(scaleFactor, SCALE_THRESHOLD) &&
+          LessOrEqual(std::abs(overScroll), OVER_SCROLL_THRESHOLD)) {
+        return;
+      }
+      fadePainter_->SetDirection(OverScrollDirection::LEFT);
     } else {
-        if (isVertical && overScroll < 0.0f) {
-            fadePainter_->SetDirection(OverScrollDirection::UP);
-        } else if (isVertical && overScroll > 0.0f) {
-            fadePainter_->SetDirection(OverScrollDirection::DOWN);
-        } else if (overScroll < 0.0f) {
-            fadePainter_->SetDirection(OverScrollDirection::LEFT);
-        } else {
-            fadePainter_->SetDirection(OverScrollDirection::RIGHT);
-        }
-    }
-}
-
-void ScrollFadeEffect::Paint(RSCanvas& canvas, const SizeF& viewPort, const OffsetF& offset)
-{
-    if (fadePainter_) {
-        fadePainter_->SetColor(fadeColor_);
-        fadePainter_->PaintSide(canvas, viewPort, offset);
-    }
-}
-
-void ScrollFadeEffect::HandleOverScroll(Axis axis, float overScroll, const SizeF& viewPort,
-    bool isScrollFromUpdate, bool isNotPositiveScrollableDistance)
-{
-    if (NearZero(overScroll)) {
+      if (fadePainter_->GetDirection() == OverScrollDirection::LEFT &&
+          GreatOrEqual(scaleFactor, SCALE_THRESHOLD) &&
+          LessOrEqual(overScroll, OVER_SCROLL_THRESHOLD)) {
         return;
+      }
+      fadePainter_->SetDirection(OverScrollDirection::RIGHT);
     }
+  } else {
+    if (isVertical && overScroll < 0.0f) {
+      fadePainter_->SetDirection(OverScrollDirection::UP);
+    } else if (isVertical && overScroll > 0.0f) {
+      fadePainter_->SetDirection(OverScrollDirection::DOWN);
+    } else if (overScroll < 0.0f) {
+      fadePainter_->SetDirection(OverScrollDirection::LEFT);
+    } else {
+      fadePainter_->SetDirection(OverScrollDirection::RIGHT);
+    }
+  }
+}
 
-    SetPaintDirection(axis, overScroll, isNotPositiveScrollableDistance);
+void ScrollFadeEffect::Paint(RSCanvas &canvas, const SizeF &viewPort,
+                             const OffsetF &offset) {
+  if (fadePainter_) {
+    fadePainter_->SetColor(fadeColor_);
+    fadePainter_->PaintSide(canvas, viewPort, offset);
+  }
+}
 
-    if (!fadeController_) {
-        fadeController_ = AceType::MakeRefPtr<ScrollFadeController>();
-        fadeController_->SetCallback([weakFade = AceType::WeakClaim(this)](double opacity, double scale) {
-            auto fade = weakFade.Upgrade();
-            if (fade) {
-                fade->SetOpacityAndScale(opacity, scale);
-            }
+void ScrollFadeEffect::HandleOverScroll(Axis axis, float overScroll,
+                                        const SizeF &viewPort,
+                                        bool isScrollFromUpdate,
+                                        bool isNotPositiveScrollableDistance) {
+  if (NearZero(overScroll)) {
+    return;
+  }
+
+  SetPaintDirection(axis, overScroll, isNotPositiveScrollableDistance);
+
+  if (!fadeController_) {
+    fadeController_ = AceType::MakeRefPtr<ScrollFadeController>();
+    fadeController_->SetCallback(
+        [weakFade = AceType::WeakClaim(this)](double opacity, double scale) {
+          auto fade = weakFade.Upgrade();
+          if (fade) {
+            fade->SetOpacityAndScale(opacity, scale);
+          }
         });
-    }
+  }
 
-    if (fadeController_ && scrollable_) {
-        if (!isScrollFromUpdate) {
-            fadeController_->ProcessAbsorb(std::abs(scrollable_->GetCurrentVelocity()));
-        } else {
-            axis == Axis::VERTICAL
-                ? fadeController_->ProcessPull(std::abs(overScroll), viewPort.Height(), viewPort.Width())
-                : fadeController_->ProcessPull(std::abs(overScroll), viewPort.Width(), viewPort.Height());
-        }
+  if (fadeController_ && scrollable_) {
+    if (!isScrollFromUpdate) {
+      fadeController_->ProcessAbsorb(
+          std::abs(scrollable_->GetCurrentVelocity()));
+    } else {
+      axis == Axis::VERTICAL
+          ? fadeController_->ProcessPull(std::abs(overScroll),
+                                         viewPort.Height(), viewPort.Width())
+          : fadeController_->ProcessPull(std::abs(overScroll), viewPort.Width(),
+                                         viewPort.Height());
     }
+  }
 }
 
-void ScrollFadeEffect::SetOpacityAndScale(float opacity, float scale)
-{
-    if (fadePainter_) {
-        fadePainter_->SetOpacity(opacity);
-        fadePainter_->SetScaleFactor(scale);
+void ScrollFadeEffect::SetOpacityAndScale(float opacity, float scale) {
+  if (fadePainter_) {
+    fadePainter_->SetOpacity(opacity);
+    fadePainter_->SetScaleFactor(scale);
 
-        if (handleOverScrollCallback_) {
-            handleOverScrollCallback_();
-        }
+    if (handleOverScrollCallback_) {
+      handleOverScrollCallback_();
     }
+  }
 }
 
-void ScrollFadeEffect::SetHandleOverScrollCallback(const HandleOverScrollCallback& callback)
-{
-    handleOverScrollCallback_ = callback;
+void ScrollFadeEffect::SetHandleOverScrollCallback(
+    const HandleOverScrollCallback &callback) {
+  handleOverScrollCallback_ = callback;
 }
 } // namespace OHOS::Ace::NG

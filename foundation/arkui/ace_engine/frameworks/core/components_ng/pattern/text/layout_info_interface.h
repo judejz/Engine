@@ -12,44 +12,36 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_LAYOUT_INFO_INTERFACE_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_LAYOUT_INFO_INTERFACE_H
- 
+
 #include "core/components/common/properties/text_layout_info.h"
 #include "core/components_ng/pattern/text/layout_info_interface.h"
 #include "core/components_ng/render/paragraph.h"
 
-namespace OHOS::Ace::NG  {
+namespace OHOS::Ace::NG {
 class LayoutInfoInterface : public virtual AceType {
 public:
-    LayoutInfoInterface() = default;
-    ~LayoutInfoInterface() = default;
-    virtual WeakPtr<OHOS::Ace::NG::LayoutInfoInterface> GetLayoutInfoInterface()
-    {
-        return WeakClaim(this);
-    }
+  LayoutInfoInterface() = default;
+  ~LayoutInfoInterface() = default;
+  virtual WeakPtr<OHOS::Ace::NG::LayoutInfoInterface> GetLayoutInfoInterface() {
+    return WeakClaim(this);
+  }
 
-    virtual size_t GetLineCount() const
-    {
-        return 0;
-    }
- 
-    virtual bool DidExceedMaxLines() const
-    {
-        return false;
-    }
- 
-    virtual TextLineMetrics GetLineMetrics(int32_t lineNumber)
-    {
-        return TextLineMetrics();
-    }
+  virtual size_t GetLineCount() const { return 0; }
 
-    virtual PositionWithAffinity GetGlyphPositionAtCoordinate(int32_t x, int32_t y)
-    {
-        PositionWithAffinity finalResult(0, TextAffinity::UPSTREAM);
-        return finalResult;
-    }
+  virtual bool DidExceedMaxLines() const { return false; }
+
+  virtual TextLineMetrics GetLineMetrics(int32_t lineNumber) {
+    return TextLineMetrics();
+  }
+
+  virtual PositionWithAffinity GetGlyphPositionAtCoordinate(int32_t x,
+                                                            int32_t y) {
+    PositionWithAffinity finalResult(0, TextAffinity::UPSTREAM);
+    return finalResult;
+  }
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RICH_EDITOR_RICH_EDITOR_MODEL_H

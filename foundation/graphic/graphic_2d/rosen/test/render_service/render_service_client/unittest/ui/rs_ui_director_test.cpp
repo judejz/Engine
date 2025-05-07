@@ -13,17 +13,17 @@
  * limitations under the License.
  */
 
-#include <string>
-#include "gtest/gtest.h"
 #include "animation/rs_render_animation.h"
-#include "pipeline/rs_render_result.h"
 #include "modifier/rs_modifier_manager.h"
+#include "pipeline/rs_render_result.h"
 #include "surface.h"
 #include "ui/rs_canvas_node.h"
 #include "ui/rs_node.h"
-#include "ui/rs_surface_node.h"
 #include "ui/rs_root_node.h"
+#include "ui/rs_surface_node.h"
 #include "ui/rs_ui_director.h"
+#include "gtest/gtest.h"
+#include <string>
 
 using namespace testing;
 using namespace testing::ext;
@@ -31,21 +31,21 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSUIDirectorTest : public testing::Test {
 public:
-    static constexpr int g_normalInt_1 = 123;
-    static constexpr int g_normalInt_2 = 34342;
-    static constexpr int g_normalInt_3 = 3245;
-    static constexpr int g_ExtremeInt_1 = 1;
-    static constexpr int g_ExtremeInt_2 = -1;
-    static constexpr int g_ExtremeInt_3 = 0;
+  static constexpr int g_normalInt_1 = 123;
+  static constexpr int g_normalInt_2 = 34342;
+  static constexpr int g_normalInt_3 = 3245;
+  static constexpr int g_ExtremeInt_1 = 1;
+  static constexpr int g_ExtremeInt_2 = -1;
+  static constexpr int g_ExtremeInt_3 = 0;
 
-    static constexpr uint64_t g_normalUInt64_1 = 123;
-    static constexpr uint64_t g_normalUInt64_2 = 34342;
-    static constexpr uint64_t g_normalUInt64_3 = 3245;
-    static constexpr uint64_t g_vsyncPeriod = 11718750;
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static constexpr uint64_t g_normalUInt64_1 = 123;
+  static constexpr uint64_t g_normalUInt64_2 = 34342;
+  static constexpr uint64_t g_normalUInt64_3 = 3245;
+  static constexpr uint64_t g_vsyncPeriod = 11718750;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSUIDirectorTest::SetUpTestCase() {}
@@ -58,10 +58,9 @@ void RSUIDirectorTest::TearDown() {}
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, SetTimeStamp001, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    director->SetTimeStamp(g_normalUInt64_1, "test");
+HWTEST_F(RSUIDirectorTest, SetTimeStamp001, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  director->SetTimeStamp(g_normalUInt64_1, "test");
 }
 
 /**
@@ -69,10 +68,9 @@ HWTEST_F(RSUIDirectorTest, SetTimeStamp001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, SetTimeStamp002, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    director->SetTimeStamp(-std::numeric_limits<uint64_t>::max(), "test");
+HWTEST_F(RSUIDirectorTest, SetTimeStamp002, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  director->SetTimeStamp(-std::numeric_limits<uint64_t>::max(), "test");
 }
 
 /**
@@ -80,10 +78,9 @@ HWTEST_F(RSUIDirectorTest, SetTimeStamp002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, SetTimeStamp003, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    director->SetTimeStamp(std::numeric_limits<int64_t>::min(), "test");
+HWTEST_F(RSUIDirectorTest, SetTimeStamp003, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  director->SetTimeStamp(std::numeric_limits<int64_t>::min(), "test");
 }
 
 /**
@@ -91,12 +88,11 @@ HWTEST_F(RSUIDirectorTest, SetTimeStamp003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, SetRSSurfaceNode001, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    RSSurfaceNodeConfig c;
-    auto surfaceNode = RSSurfaceNode::Create(c);
-    director->SetRSSurfaceNode(surfaceNode);
+HWTEST_F(RSUIDirectorTest, SetRSSurfaceNode001, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  RSSurfaceNodeConfig c;
+  auto surfaceNode = RSSurfaceNode::Create(c);
+  director->SetRSSurfaceNode(surfaceNode);
 }
 
 /**
@@ -104,10 +100,9 @@ HWTEST_F(RSUIDirectorTest, SetRSSurfaceNode001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, SetRSSurfaceNode002 , TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    director->SetRSSurfaceNode(nullptr);
+HWTEST_F(RSUIDirectorTest, SetRSSurfaceNode002, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  director->SetRSSurfaceNode(nullptr);
 }
 
 /**
@@ -115,9 +110,8 @@ HWTEST_F(RSUIDirectorTest, SetRSSurfaceNode002 , TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, PlatformInit001, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+HWTEST_F(RSUIDirectorTest, PlatformInit001, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
 }
 
 /**
@@ -125,10 +119,10 @@ HWTEST_F(RSUIDirectorTest, PlatformInit001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, SetUITaskRunner001, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    director->SetUITaskRunner([&](const std::function<void()>& task, uint32_t delay) {});
+HWTEST_F(RSUIDirectorTest, SetUITaskRunner001, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  director->SetUITaskRunner(
+      [&](const std::function<void()> &task, uint32_t delay) {});
 }
 
 /**
@@ -136,10 +130,9 @@ HWTEST_F(RSUIDirectorTest, SetUITaskRunner001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, DirectorSendMessages001, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    director->SendMessages();
+HWTEST_F(RSUIDirectorTest, DirectorSendMessages001, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  director->SendMessages();
 }
 
 /**
@@ -147,15 +140,14 @@ HWTEST_F(RSUIDirectorTest, DirectorSendMessages001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, UIDirectorSetRoot001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. set parentSize, childSize and alignment
-     */
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    RSNode::SharedPtr testNode = RSCanvasNode::Create();
-    director->SetRoot(testNode->GetId());
-    director->SetRoot(testNode->GetId());
+HWTEST_F(RSUIDirectorTest, UIDirectorSetRoot001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. set parentSize, childSize and alignment
+   */
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  RSNode::SharedPtr testNode = RSCanvasNode::Create();
+  director->SetRoot(testNode->GetId());
+  director->SetRoot(testNode->GetId());
 }
 
 /**
@@ -163,31 +155,31 @@ HWTEST_F(RSUIDirectorTest, UIDirectorSetRoot001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, UIDirectorTotal001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. set parentSize, childSize and alignment
-     */
-    RSNode::SharedPtr rootNode = RSRootNode::Create();
-    RSNode::SharedPtr child1 = RSCanvasNode::Create();
-    RSNode::SharedPtr child2 = RSCanvasNode::Create();
-    RSNode::SharedPtr child3 = RSCanvasNode::Create();
-    rootNode->AddChild(child1, -1);
-    rootNode->AddChild(child2, 0);
-    child1->AddChild(child3, 1);
+HWTEST_F(RSUIDirectorTest, UIDirectorTotal001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. set parentSize, childSize and alignment
+   */
+  RSNode::SharedPtr rootNode = RSRootNode::Create();
+  RSNode::SharedPtr child1 = RSCanvasNode::Create();
+  RSNode::SharedPtr child2 = RSCanvasNode::Create();
+  RSNode::SharedPtr child3 = RSCanvasNode::Create();
+  rootNode->AddChild(child1, -1);
+  rootNode->AddChild(child2, 0);
+  child1->AddChild(child3, 1);
 
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
 
-    director->SetRoot(rootNode->GetId());
+  director->SetRoot(rootNode->GetId());
 
-    director->SetTimeStamp(345, "test");
-    director->SetRSSurfaceNode(nullptr);
-    RSSurfaceNodeConfig c;
-    auto surfaceNode = RSSurfaceNode::Create(c);
-    director->SetRSSurfaceNode(surfaceNode);
+  director->SetTimeStamp(345, "test");
+  director->SetRSSurfaceNode(nullptr);
+  RSSurfaceNodeConfig c;
+  auto surfaceNode = RSSurfaceNode::Create(c);
+  director->SetRSSurfaceNode(surfaceNode);
 
-    director->SetUITaskRunner([&](const std::function<void()>& task, uint32_t delay) {});
-    director->SendMessages();
+  director->SetUITaskRunner(
+      [&](const std::function<void()> &task, uint32_t delay) {});
+  director->SendMessages();
 }
 
 /**
@@ -195,25 +187,24 @@ HWTEST_F(RSUIDirectorTest, UIDirectorTotal001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, SetProperty001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. set parentSize, childSize and alignment
-     */
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    std::string cacheDir = "/data/log";
-    director->SetAbilityBGAlpha(0);
-    director->SetContainerWindow(true, 1.f);
-    director->SetAppFreeze(true);
-    RSSurfaceNodeConfig c;
-    auto surfaceNode = RSSurfaceNode::Create(c);
-    director->SetRSSurfaceNode(surfaceNode);
-    director->SetAbilityBGAlpha(0);
-    director->SetContainerWindow(true, 1.f);
-    director->SetAppFreeze(true);
-    director->FlushAnimation(10);
-    director->FlushModifier();
-    director->SetCacheDir(cacheDir);
+HWTEST_F(RSUIDirectorTest, SetProperty001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. set parentSize, childSize and alignment
+   */
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  std::string cacheDir = "/data/log";
+  director->SetAbilityBGAlpha(0);
+  director->SetContainerWindow(true, 1.f);
+  director->SetAppFreeze(true);
+  RSSurfaceNodeConfig c;
+  auto surfaceNode = RSSurfaceNode::Create(c);
+  director->SetRSSurfaceNode(surfaceNode);
+  director->SetAbilityBGAlpha(0);
+  director->SetContainerWindow(true, 1.f);
+  director->SetAppFreeze(true);
+  director->FlushAnimation(10);
+  director->FlushModifier();
+  director->SetCacheDir(cacheDir);
 }
 
 /**
@@ -221,12 +212,11 @@ HWTEST_F(RSUIDirectorTest, SetProperty001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, DestroyTest, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    NodeId nodeId = 10;
-    director->SetRoot(nodeId);
-    director->Destroy();
+HWTEST_F(RSUIDirectorTest, DestroyTest, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  NodeId nodeId = 10;
+  director->SetRoot(nodeId);
+  director->Destroy();
 }
 
 /**
@@ -234,12 +224,11 @@ HWTEST_F(RSUIDirectorTest, DestroyTest, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, SetRootTest, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    NodeId nodeId = 10;
-    director->SetRoot(nodeId);
-    director->SetRoot(nodeId);
+HWTEST_F(RSUIDirectorTest, SetRootTest, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  NodeId nodeId = 10;
+  director->SetRoot(nodeId);
+  director->SetRoot(nodeId);
 }
 
 /**
@@ -247,11 +236,10 @@ HWTEST_F(RSUIDirectorTest, SetRootTest, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, setflushEmptyCallbackTest, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    ASSERT_TRUE(director != nullptr);
-    director->SetFlushEmptyCallback(nullptr);
+HWTEST_F(RSUIDirectorTest, setflushEmptyCallbackTest, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  ASSERT_TRUE(director != nullptr);
+  director->SetFlushEmptyCallback(nullptr);
 }
 
 /**
@@ -259,26 +247,24 @@ HWTEST_F(RSUIDirectorTest, setflushEmptyCallbackTest, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, GetAnimateExpectedRate, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    ASSERT_TRUE(director != nullptr);
-    ASSERT_EQ(director->GetAnimateExpectedRate(), 0);
+HWTEST_F(RSUIDirectorTest, GetAnimateExpectedRate, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  ASSERT_TRUE(director != nullptr);
+  ASSERT_EQ(director->GetAnimateExpectedRate(), 0);
 }
-
 
 /**
  * @tc.name: FlushAnimation
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, FlushAnimation, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    ASSERT_TRUE(director != nullptr);
-    bool hasRunningAnimation = director->FlushAnimation(g_normalUInt64_2, g_vsyncPeriod);
-    director->PostFrameRateTask([](){return;});
-    ASSERT_EQ(hasRunningAnimation, false);
+HWTEST_F(RSUIDirectorTest, FlushAnimation, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  ASSERT_TRUE(director != nullptr);
+  bool hasRunningAnimation =
+      director->FlushAnimation(g_normalUInt64_2, g_vsyncPeriod);
+  director->PostFrameRateTask([]() { return; });
+  ASSERT_EQ(hasRunningAnimation, false);
 }
 
 /**
@@ -286,12 +272,11 @@ HWTEST_F(RSUIDirectorTest, FlushAnimation, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, GetCurrentRefreshRateMode, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    ASSERT_TRUE(director != nullptr);
-    int32_t res = director->GetCurrentRefreshRateMode();
-    ASSERT_TRUE(res == -1);
+HWTEST_F(RSUIDirectorTest, GetCurrentRefreshRateMode, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  ASSERT_TRUE(director != nullptr);
+  int32_t res = director->GetCurrentRefreshRateMode();
+  ASSERT_TRUE(res == -1);
 }
 
 /**
@@ -299,14 +284,13 @@ HWTEST_F(RSUIDirectorTest, GetCurrentRefreshRateMode, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, PostFrameRateTask, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    ASSERT_TRUE(director != nullptr);
-    const std::function<void()>& task = []() {
-        std::cout << "for test" << std::endl;
-    };
-    director->PostFrameRateTask(task);
+HWTEST_F(RSUIDirectorTest, PostFrameRateTask, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  ASSERT_TRUE(director != nullptr);
+  const std::function<void()> &task = []() {
+    std::cout << "for test" << std::endl;
+  };
+  director->PostFrameRateTask(task);
 }
 
 /**
@@ -314,14 +298,13 @@ HWTEST_F(RSUIDirectorTest, PostFrameRateTask, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, SetRequestVsyncCallback, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    ASSERT_TRUE(director != nullptr);
-    const std::function<void()>& callback = []() {
-        std::cout << "for test" << std::endl;
-    };
-    director->SetRequestVsyncCallback(callback);
+HWTEST_F(RSUIDirectorTest, SetRequestVsyncCallback, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  ASSERT_TRUE(director != nullptr);
+  const std::function<void()> &callback = []() {
+    std::cout << "for test" << std::endl;
+  };
+  director->SetRequestVsyncCallback(callback);
 }
 
 /**
@@ -329,12 +312,11 @@ HWTEST_F(RSUIDirectorTest, SetRequestVsyncCallback, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, FlushAnimationStartTime, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    ASSERT_TRUE(director != nullptr);
-    uint64_t timeStamp = 0;
-    director->FlushAnimationStartTime(timeStamp);
+HWTEST_F(RSUIDirectorTest, FlushAnimationStartTime, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  ASSERT_TRUE(director != nullptr);
+  uint64_t timeStamp = 0;
+  director->FlushAnimationStartTime(timeStamp);
 }
 
 /**
@@ -342,12 +324,11 @@ HWTEST_F(RSUIDirectorTest, FlushAnimationStartTime, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, HasUIRunningAnimation, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    ASSERT_TRUE(director != nullptr);
-    bool res = director->HasUIRunningAnimation();
-    ASSERT_TRUE(res == false);
+HWTEST_F(RSUIDirectorTest, HasUIRunningAnimation, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  ASSERT_TRUE(director != nullptr);
+  bool res = director->HasUIRunningAnimation();
+  ASSERT_TRUE(res == false);
 }
 
 /**
@@ -355,13 +336,12 @@ HWTEST_F(RSUIDirectorTest, HasUIRunningAnimation, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, SetCacheDir, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    ASSERT_TRUE(director != nullptr);
-    // for test
-    const std::string& cacheFilePath = "1";
-    director->SetCacheDir(cacheFilePath);
+HWTEST_F(RSUIDirectorTest, SetCacheDir, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  ASSERT_TRUE(director != nullptr);
+  // for test
+  const std::string &cacheFilePath = "1";
+  director->SetCacheDir(cacheFilePath);
 }
 
 /**
@@ -369,13 +349,12 @@ HWTEST_F(RSUIDirectorTest, SetCacheDir, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, SetRTRenderForced, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    ASSERT_TRUE(director != nullptr);
-    // for test
-    bool isRenderForced = true;
-    director->SetRTRenderForced(isRenderForced);
+HWTEST_F(RSUIDirectorTest, SetRTRenderForced, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  ASSERT_TRUE(director != nullptr);
+  // for test
+  bool isRenderForced = true;
+  director->SetRTRenderForced(isRenderForced);
 }
 
 /**
@@ -383,13 +362,12 @@ HWTEST_F(RSUIDirectorTest, SetRTRenderForced, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, StartTextureExport, TestSize.Level1)
-{
-    if (RSSystemProperties::GetGpuApiType() != GpuApiType::VULKAN) {
-        std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-        ASSERT_TRUE(director != nullptr);
-        director->StartTextureExport();
-    }
+HWTEST_F(RSUIDirectorTest, StartTextureExport, TestSize.Level1) {
+  if (RSSystemProperties::GetGpuApiType() != GpuApiType::VULKAN) {
+    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+    ASSERT_TRUE(director != nullptr);
+    director->StartTextureExport();
+  }
 }
 
 /**
@@ -397,12 +375,11 @@ HWTEST_F(RSUIDirectorTest, StartTextureExport, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, GoGround, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    ASSERT_TRUE(director != nullptr);
-    director->GoForeground();
-    director->GoBackground();
+HWTEST_F(RSUIDirectorTest, GoGround, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  ASSERT_TRUE(director != nullptr);
+  director->GoForeground();
+  director->GoBackground();
 }
 
 /**
@@ -410,11 +387,10 @@ HWTEST_F(RSUIDirectorTest, GoGround, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, AttachSurface, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    ASSERT_TRUE(director != nullptr);
-    director->AttachSurface();
+HWTEST_F(RSUIDirectorTest, AttachSurface, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  ASSERT_TRUE(director != nullptr);
+  director->AttachSurface();
 }
 
 /**
@@ -422,11 +398,10 @@ HWTEST_F(RSUIDirectorTest, AttachSurface, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, RecvMessages, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    ASSERT_TRUE(director != nullptr);
-    director->RecvMessages();
+HWTEST_F(RSUIDirectorTest, RecvMessages, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  ASSERT_TRUE(director != nullptr);
+  director->RecvMessages();
 }
 
 /**
@@ -434,12 +409,12 @@ HWTEST_F(RSUIDirectorTest, RecvMessages, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, ProcessMessages, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    ASSERT_TRUE(director != nullptr);
-    std::shared_ptr<RSTransactionData> cmds = std::make_shared<RSTransactionData>();
-    director->ProcessMessages(cmds);
+HWTEST_F(RSUIDirectorTest, ProcessMessages, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  ASSERT_TRUE(director != nullptr);
+  std::shared_ptr<RSTransactionData> cmds =
+      std::make_shared<RSTransactionData>();
+  director->ProcessMessages(cmds);
 }
 
 /**
@@ -447,15 +422,14 @@ HWTEST_F(RSUIDirectorTest, ProcessMessages, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, AnimationCallbackProcessor, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    ASSERT_TRUE(director != nullptr);
-    // for test
-    NodeId nodeId = 0;
-    AnimationId animId = 0;
-    AnimationCallbackEvent event = REPEAT_FINISHED;
-    director->AnimationCallbackProcessor(nodeId, animId, event);
+HWTEST_F(RSUIDirectorTest, AnimationCallbackProcessor, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  ASSERT_TRUE(director != nullptr);
+  // for test
+  NodeId nodeId = 0;
+  AnimationId animId = 0;
+  AnimationCallbackEvent event = REPEAT_FINISHED;
+  director->AnimationCallbackProcessor(nodeId, animId, event);
 }
 
 /**
@@ -463,14 +437,13 @@ HWTEST_F(RSUIDirectorTest, AnimationCallbackProcessor, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, PostTask, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    ASSERT_TRUE(director != nullptr);
-    const std::function<void()>& task = []() {
-        std::cout << "for test" << std::endl;
-    };
-    director->PostTask(task);
+HWTEST_F(RSUIDirectorTest, PostTask, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  ASSERT_TRUE(director != nullptr);
+  const std::function<void()> &task = []() {
+    std::cout << "for test" << std::endl;
+  };
+  director->PostTask(task);
 }
 
 /**
@@ -479,17 +452,16 @@ HWTEST_F(RSUIDirectorTest, PostTask, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9N1QF
  */
-HWTEST_F(RSUIDirectorTest, StartTextureExportTest001, TestSize.Level1)
-{
+HWTEST_F(RSUIDirectorTest, StartTextureExportTest001, TestSize.Level1) {
+  if (RSSystemProperties::GetGpuApiType() != GpuApiType::VULKAN) {
+    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+    ASSERT_TRUE(director != nullptr);
     if (RSSystemProperties::GetGpuApiType() != GpuApiType::VULKAN) {
-        std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-        ASSERT_TRUE(director != nullptr);
-        if (RSSystemProperties::GetGpuApiType() != GpuApiType::VULKAN) {
-            director->isUniRenderEnabled_ = true;
-            director->StartTextureExport();
-            EXPECT_NE(RSTransactionProxy::GetInstance(), nullptr);
-        }
+      director->isUniRenderEnabled_ = true;
+      director->StartTextureExport();
+      EXPECT_NE(RSTransactionProxy::GetInstance(), nullptr);
     }
+  }
 }
 
 /**
@@ -498,11 +470,10 @@ HWTEST_F(RSUIDirectorTest, StartTextureExportTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9N1QF
  */
-HWTEST_F(RSUIDirectorTest, SetRTRenderForcedTest002, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    ASSERT_TRUE(director != nullptr);
-    director->SetRTRenderForced(true);
+HWTEST_F(RSUIDirectorTest, SetRTRenderForcedTest002, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  ASSERT_TRUE(director != nullptr);
+  director->SetRTRenderForced(true);
 }
 
 /**
@@ -511,11 +482,10 @@ HWTEST_F(RSUIDirectorTest, SetRTRenderForcedTest002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9N1QF
  */
-HWTEST_F(RSUIDirectorTest, SetRequestVsyncCallbackTest003, TestSize.Level1)
-{
-    std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
-    std::function<void()> callback = nullptr;
-    director->SetRequestVsyncCallback(callback);
-    EXPECT_TRUE(nullptr == director->requestVsyncCallback_);
+HWTEST_F(RSUIDirectorTest, SetRequestVsyncCallbackTest003, TestSize.Level1) {
+  std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
+  std::function<void()> callback = nullptr;
+  director->SetRequestVsyncCallback(callback);
+  EXPECT_TRUE(nullptr == director->requestVsyncCallback_);
 }
 } // namespace OHOS::Rosen

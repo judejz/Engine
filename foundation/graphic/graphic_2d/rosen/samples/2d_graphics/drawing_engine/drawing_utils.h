@@ -15,50 +15,53 @@
 
 #ifndef DRAWING_UTILS_H
 #define DRAWING_UTILS_H
-#include <hilog/log.h>
 #include "platform/common/rs_system_properties.h"
+#include <hilog/log.h>
 
 namespace OHOS {
 namespace Rosen {
 enum class RenderBackendType {
-    GLES,
-    VULKAN,
-    SOFTWARE,
-    RENDER_BACKEND_TYPE_COUNT,
+  GLES,
+  VULKAN,
+  SOFTWARE,
+  RENDER_BACKEND_TYPE_COUNT,
 };
 
-#define LOGD(fmt, ...)               \
-    ::OHOS::HiviewDFX::HiLog::Debug( \
-        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "Drawing" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
-#define LOGI(fmt, ...)              \
-    ::OHOS::HiviewDFX::HiLog::Info( \
-        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "Drawing" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
-#define LOGW(fmt, ...)              \
-    ::OHOS::HiviewDFX::HiLog::Warn( \
-        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "Drawing" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
-#define LOGE(fmt, ...)               \
-    ::OHOS::HiviewDFX::HiLog::Error( \
-        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "Drawing" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+#define LOGD(fmt, ...)                                                         \
+  ::OHOS::HiviewDFX::HiLog::Debug(                                             \
+      ::OHOS::HiviewDFX::HiLogLabel{LOG_CORE, 0, "Drawing"},                   \
+      "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+#define LOGI(fmt, ...)                                                         \
+  ::OHOS::HiviewDFX::HiLog::Info(                                              \
+      ::OHOS::HiviewDFX::HiLogLabel{LOG_CORE, 0, "Drawing"},                   \
+      "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+#define LOGW(fmt, ...)                                                         \
+  ::OHOS::HiviewDFX::HiLog::Warn(                                              \
+      ::OHOS::HiviewDFX::HiLogLabel{LOG_CORE, 0, "Drawing"},                   \
+      "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+#define LOGE(fmt, ...)                                                         \
+  ::OHOS::HiviewDFX::HiLog::Error(                                             \
+      ::OHOS::HiviewDFX::HiLogLabel{LOG_CORE, 0, "Drawing"},                   \
+      "%{public}s: " fmt, __func__, ##__VA_ARGS__)
 
 class Setting {
 public:
-    static RenderBackendType GetRenderBackendType()
-    {
+  static RenderBackendType GetRenderBackendType() {
 #if defined(ACE_ENABLE_VK)
-        if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
-            RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-            return RenderBackendType::VULKAN;
-        }
+    if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
+        RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+      return RenderBackendType::VULKAN;
+    }
 #endif
 
 #if defined(ACE_ENABLE_GL)
-        if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL) {
-            return RenderBackendType::GLES;
-        }
-#endif
-        return RenderBackendType::SOFTWARE;
+    if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL) {
+      return RenderBackendType::GLES;
     }
+#endif
+    return RenderBackendType::SOFTWARE;
+  }
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

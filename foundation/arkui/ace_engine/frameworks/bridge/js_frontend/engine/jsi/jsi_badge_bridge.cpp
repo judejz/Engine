@@ -17,59 +17,64 @@
 
 namespace OHOS::Ace::Framework {
 
-void JsiBadgeBridge::ParseBadgeConfig(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& valObject)
-{
-    if (!runtime) {
-        LOGE("runtime is null");
-        return;
+void JsiBadgeBridge::ParseBadgeConfig(const shared_ptr<JsRuntime> &runtime,
+                                      const shared_ptr<JsValue> &valObject) {
+  if (!runtime) {
+    LOGE("runtime is null");
+    return;
+  }
+  if (!valObject || !valObject->IsObject(runtime)) {
+    LOGE("none found attrs");
+    return;
+  }
+  shared_ptr<JsValue> propertyNames;
+  int32_t len = 0;
+  valObject->GetPropertyNames(runtime, propertyNames, len);
+  for (auto i = 0; i < len; i++) {
+    shared_ptr<JsValue> key = propertyNames->GetElement(runtime, i);
+    if (!key) {
+      LOGW("key is null. Ignoring!");
+      continue;
     }
-    if (!valObject || !valObject->IsObject(runtime)) {
-        LOGE("none found attrs");
-        return;
+    std::string keyStr = key->ToString(runtime);
+    shared_ptr<JsValue> value = valObject->GetProperty(runtime, key);
+    if (!value) {
+      LOGW("value is null. Ignoring!");
+      continue;
     }
-    shared_ptr<JsValue> propertyNames;
-    int32_t len = 0;
-    valObject->GetPropertyNames(runtime, propertyNames, len);
-    for (auto i = 0; i < len; i++) {
-        shared_ptr<JsValue> key = propertyNames->GetElement(runtime, i);
-        if (!key) {
-            LOGW("key is null. Ignoring!");
-            continue;
-        }
-        std::string keyStr = key->ToString(runtime);
-        shared_ptr<JsValue> value = valObject->GetProperty(runtime, key);
-        if (!value) {
-            LOGW("value is null. Ignoring!");
-            continue;
-        }
-        if (value->IsString(runtime) || value->IsNumber(runtime)) {
-            std::string valStr = value->ToString(runtime);
-            // static linear map must be sorted by key.
-            static const LinearMapNode<void (*)(std::string&, JsiBadgeBridge&)> badgeConfigOperators[] = {
-                { DOM_BADGE_COLOR,
-                    [](std::string& valStr, JsiBadgeBridge& jsiBadgeBridge) {
-                        jsiBadgeBridge.badgeConfig_.badgeColor = { Color::FromString(valStr), true };
-                    } },
-                { DOM_BADGE_CIRCLE_SIZE,
-                    [](std::string& valStr, JsiBadgeBridge& jsiBadgeBridge) {
-                        jsiBadgeBridge.badgeConfig_.badgeSize = { StringUtils::StringToDimension(valStr), true };
-                    } },
-                { DOM_BADGE_TEXT_COLOR,
-                    [](std::string& valStr, JsiBadgeBridge& jsiBadgeBridge) {
-                        jsiBadgeBridge.badgeConfig_.textColor = { Color::FromString(valStr), true };
-                    } },
-                { DOM_BADGE_TEXT_FONT_SIZE,
-                    [](std::string& valStr, JsiBadgeBridge& jsiBadgeBridge) {
-                        jsiBadgeBridge.badgeConfig_.textSize = { StringUtils::StringToDimension(valStr), true };
-                    } }
-            };
-            auto operatorIter =
-                BinarySearchFindIndex(badgeConfigOperators, ArraySize(badgeConfigOperators), keyStr.c_str());
-            if (operatorIter != -1) {
-                badgeConfigOperators[operatorIter].value(valStr, *this);
-            }
-        }
+    if (value->IsString(runtime) || value->IsNumber(runtime)) {
+      std::string valStr = value->ToString(runtime);
+      // static linear map must be sorted by key.
+      static const LinearMapNode<void (*)(std::string &, JsiBadgeBridge &)>
+          badgeConfigOperators[] = {
+              {DOM_BADGE_COLOR,
+               [](std::string &valStr, JsiBadgeBridge &jsiBadgeBridge) {
+                 jsiBadgeBridge.badgeConfig_.badgeColor = {
+                     Color::FromString(valStr), true};
+               }},
+              {DOM_BADGE_CIRCLE_SIZE,
+               [](std::string &valStr, JsiBadgeBridge &jsiBadgeBridge) {
+                 jsiBadgeBridge.badgeConfig_.badgeSize = {
+                     StringUtils::StringToDimension(valStr), true};
+               }},
+              {DOM_BADGE_TEXT_COLOR,
+               [](std::string &valStr, JsiBadgeBridge &jsiBadgeBridge) {
+                 jsiBadgeBridge.badgeConfig_.textColor = {
+                     Color::FromString(valStr), true};
+               }},
+              {DOM_BADGE_TEXT_FONT_SIZE,
+               [](std::string &valStr, JsiBadgeBridge &jsiBadgeBridge) {
+                 jsiBadgeBridge.badgeConfig_.textSize = {
+                     StringUtils::StringToDimension(valStr), true};
+               }}};
+      auto operatorIter = BinarySearchFindIndex(badgeConfigOperators,
+                                                ArraySize(badgeConfigOperators),
+                                                keyStr.c_str());
+      if (operatorIter != -1) {
+        badgeConfigOperators[operatorIter].value(valStr, *this);
+      }
     }
+  }
 }
 
 } // namespace OHOS::Ace::Framework

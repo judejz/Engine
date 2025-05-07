@@ -23,50 +23,49 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderRoot::Paint(RenderContext& context, const Offset& offset)
-{
-    auto rsNode = static_cast<RosenRenderContext*>(&context)->GetRSNode();
-    if (!rsNode) {
-        LOGE("Paint canvas is null");
-        return;
-    }
-    if (isContextMenu_) {
-        bgColor_ = Color::TRANSPARENT;
-    }
-    rsNode->SetBackgroundColor(bgColor_.GetValue());
-    RenderNode::Paint(context, offset);
+void RosenRenderRoot::Paint(RenderContext &context, const Offset &offset) {
+  auto rsNode = static_cast<RosenRenderContext *>(&context)->GetRSNode();
+  if (!rsNode) {
+    LOGE("Paint canvas is null");
+    return;
+  }
+  if (isContextMenu_) {
+    bgColor_ = Color::TRANSPARENT;
+  }
+  rsNode->SetBackgroundColor(bgColor_.GetValue());
+  RenderNode::Paint(context, offset);
 }
 
-void RosenRenderRoot::SyncGeometryProperties()
-{
+void RosenRenderRoot::SyncGeometryProperties() {
+  auto rsNode = GetRSNode();
+  if (!rsNode) {
+    return;
+  }
+  Offset paintOffset = GetPaintOffset();
+  Size paintSize = GetLayoutSize();
+
+  rsNode->SetBounds(paintOffset.GetX(), paintOffset.GetY(), paintSize.Width(),
+                    paintSize.Height());
+  rsNode->SetFrame(paintOffset.GetX(), paintOffset.GetY(), paintSize.Width(),
+                   paintSize.Height());
+
+  rsNode->SetPivot(0.0f, 0.0f);
+  rsNode->SetScale(scale_);
+}
+
+void RosenRenderRoot::FinishRender(
+    const std::unique_ptr<DrawDelegate> &delegate, const Rect &dirty) {
+  if (delegate) {
+    if (!GetRSNode()) {
+      SyncRSNodeBoundary(true, true);
+    }
     auto rsNode = GetRSNode();
-    if (!rsNode) {
-        return;
-    }
-    Offset paintOffset = GetPaintOffset();
-    Size paintSize = GetLayoutSize();
-
-    rsNode->SetBounds(paintOffset.GetX(), paintOffset.GetY(), paintSize.Width(), paintSize.Height());
-    rsNode->SetFrame(paintOffset.GetX(), paintOffset.GetY(), paintSize.Width(), paintSize.Height());
-
-    rsNode->SetPivot(0.0f, 0.0f);
-    rsNode->SetScale(scale_);
+    delegate->DrawRSFrame(rsNode, dirty);
+  }
 }
 
-void RosenRenderRoot::FinishRender(const std::unique_ptr<DrawDelegate>& delegate, const Rect& dirty)
-{
-    if (delegate) {
-        if (!GetRSNode()) {
-            SyncRSNodeBoundary(true, true);
-        }
-        auto rsNode = GetRSNode();
-        delegate->DrawRSFrame(rsNode, dirty);
-    }
-}
-
-std::shared_ptr<RSNode> RosenRenderRoot::CreateRSNode() const
-{
-    return OHOS::Rosen::RSRootNode::Create();
+std::shared_ptr<RSNode> RosenRenderRoot::CreateRSNode() const {
+  return OHOS::Rosen::RSRootNode::Create();
 }
 
 } // namespace OHOS::Ace

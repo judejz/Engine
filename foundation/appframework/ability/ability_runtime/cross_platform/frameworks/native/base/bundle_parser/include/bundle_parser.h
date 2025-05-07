@@ -25,7 +25,7 @@ namespace OHOS {
 namespace AppExecFwk {
 class BundleParser {
 public:
-    int32_t Parse(const std::vector<uint8_t>& buf, InnerBundleInfo& bundleInfo);
+  int32_t Parse(const std::vector<uint8_t> &buf, InnerBundleInfo &bundleInfo);
 };
 } // namespace AppExecFwk
 } // namespace OHOS

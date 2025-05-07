@@ -20,59 +20,57 @@
 namespace OHOS::Ace::V2 {
 
 void GridPositionController::ScrollToIndex(
-    int32_t index, bool /* smooth */, ScrollAlign /* align */, std::optional<float> /* extraOffset */)
-{
-    auto grid = AceType::DynamicCast<V2::RenderGridScroll>(scroll_.Upgrade());
-    if (!grid) {
-        return;
-    }
-    grid->ScrollToIndex(index);
+    int32_t index, bool /* smooth */, ScrollAlign /* align */,
+    std::optional<float> /* extraOffset */) {
+  auto grid = AceType::DynamicCast<V2::RenderGridScroll>(scroll_.Upgrade());
+  if (!grid) {
+    return;
+  }
+  grid->ScrollToIndex(index);
 }
 
-bool GridPositionController::AnimateTo(
-    const Dimension& position, float duration, const RefPtr<Curve>& curve, bool smooth, bool canOverScroll)
-{
-    auto grid = AceType::DynamicCast<V2::RenderGridScroll>(scroll_.Upgrade());
-    if (!grid) {
-        return false;
-    }
-    return grid->AnimateTo(position, duration, curve);
+bool GridPositionController::AnimateTo(const Dimension &position,
+                                       float duration,
+                                       const RefPtr<Curve> &curve, bool smooth,
+                                       bool canOverScroll) {
+  auto grid = AceType::DynamicCast<V2::RenderGridScroll>(scroll_.Upgrade());
+  if (!grid) {
+    return false;
+  }
+  return grid->AnimateTo(position, duration, curve);
 }
 
-Offset GridPositionController::GetCurrentOffset() const
-{
-    auto grid = AceType::DynamicCast<V2::RenderGridScroll>(scroll_.Upgrade());
-    if (!grid) {
-        return Offset::Zero();
-    }
-    return grid->CurrentOffset();
+Offset GridPositionController::GetCurrentOffset() const {
+  auto grid = AceType::DynamicCast<V2::RenderGridScroll>(scroll_.Upgrade());
+  if (!grid) {
+    return Offset::Zero();
+  }
+  return grid->CurrentOffset();
 }
 
-Axis GridPositionController::GetScrollDirection() const
-{
-    auto grid = AceType::DynamicCast<V2::RenderGridScroll>(scroll_.Upgrade());
-    if (!grid) {
-        return Axis::VERTICAL;
-    }
-    return grid->GetAxis();
+Axis GridPositionController::GetScrollDirection() const {
+  auto grid = AceType::DynamicCast<V2::RenderGridScroll>(scroll_.Upgrade());
+  if (!grid) {
+    return Axis::VERTICAL;
+  }
+  return grid->GetAxis();
 }
 
-void GridPositionController::ScrollToEdge(ScrollEdgeType scrollEdgeType, bool smooth)
-{
-    auto grid = AceType::DynamicCast<V2::RenderGridScroll>(scroll_.Upgrade());
-    if (!grid) {
-        return;
-    }
-    grid->ScrollToEdge(scrollEdgeType, smooth);
+void GridPositionController::ScrollToEdge(ScrollEdgeType scrollEdgeType,
+                                          bool smooth) {
+  auto grid = AceType::DynamicCast<V2::RenderGridScroll>(scroll_.Upgrade());
+  if (!grid) {
+    return;
+  }
+  grid->ScrollToEdge(scrollEdgeType, smooth);
 }
 
-void GridPositionController::ScrollPage(bool reverse, bool smooth)
-{
-    auto grid = AceType::DynamicCast<V2::RenderGridScroll>(scroll_.Upgrade());
-    if (!grid) {
-        return;
-    }
-    grid->ScrollPage(reverse, smooth);
+void GridPositionController::ScrollPage(bool reverse, bool smooth) {
+  auto grid = AceType::DynamicCast<V2::RenderGridScroll>(scroll_.Upgrade());
+  if (!grid) {
+    return;
+  }
+  grid->ScrollPage(reverse, smooth);
 }
 
 } // namespace OHOS::Ace::V2

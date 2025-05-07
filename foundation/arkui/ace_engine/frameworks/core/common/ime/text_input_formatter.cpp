@@ -22,67 +22,81 @@
 
 namespace OHOS::Ace {
 
-BlackListCharsFormatter::BlackListCharsFormatter(std::wregex&& regex) : regex_(regex) {}
+BlackListCharsFormatter::BlackListCharsFormatter(std::wregex &&regex)
+    : regex_(regex) {}
 
-void BlackListCharsFormatter::Format(const TextEditingValue& oldValue, TextEditingValue& newValue) const
-{
-    newValue.SelectionAwareTextManipulation(
-        [this](std::wstring& manipulateText) { manipulateText = std::regex_replace(manipulateText, regex_, L""); });
+void BlackListCharsFormatter::Format(const TextEditingValue &oldValue,
+                                     TextEditingValue &newValue) const {
+  newValue.SelectionAwareTextManipulation([this](std::wstring &manipulateText) {
+    manipulateText = std::regex_replace(manipulateText, regex_, L"");
+  });
 }
 
 // Only allow \d.-e
-NumberFormatter::NumberFormatter() : BlackListCharsFormatter(std::wregex(L"[^\\d.\\-e]+")) {}
+NumberFormatter::NumberFormatter()
+    : BlackListCharsFormatter(std::wregex(L"[^\\d.\\-e]+")) {}
 
 // Only allow \d-+
-PhoneNumberFormatter::PhoneNumberFormatter() : BlackListCharsFormatter(std::wregex(L"[^\\d\\-\\+\\*\\#]+")) {}
+PhoneNumberFormatter::PhoneNumberFormatter()
+    : BlackListCharsFormatter(std::wregex(L"[^\\d\\-\\+\\*\\#]+")) {}
 
 // Use Common specifications
 EmailFormatter::EmailFormatter()
-    : BlackListCharsFormatter(std::wregex(L"^([0-9a-zA-Z]+[-._+&amp;])*[0-9a-zA-Z]+@([-0-9a-zA-Z]+[.])+[a-zA-Z]{1,}$"))
-{}
+    : BlackListCharsFormatter(
+          std::wregex(L"^([0-9a-zA-Z]+[-._+&amp;])*[0-9a-zA-Z]+@([-0-9a-zA-Z]+["
+                      L".])+[a-zA-Z]{1,}$")) {}
 
 // Allow \d\w-_.~!*'();:@&=+$,/?#[]
-UriFormatter::UriFormatter() : BlackListCharsFormatter(std::wregex(L"[^\\d\\w-_.~!*'();:@&=+$,/?#[\\]]+")) {}
+UriFormatter::UriFormatter()
+    : BlackListCharsFormatter(
+          std::wregex(L"[^\\d\\w-_.~!*'();:@&=+$,/?#[\\]]+")) {}
 
-SingleLineFormatter::SingleLineFormatter() : BlackListCharsFormatter(std::wregex(L"\n")) {}
+SingleLineFormatter::SingleLineFormatter()
+    : BlackListCharsFormatter(std::wregex(L"\n")) {}
 
-void LengthLimitingFormatter::Format(const TextEditingValue& oldValue, TextEditingValue& newValue) const
-{
-    auto text = newValue.GetWideText();
-    if (text.length() > limit_) {
-        int32_t exceedLen = static_cast<int32_t>(text.length()) - static_cast<int32_t>(limit_);
-        int32_t removeBeforeExtent = std::min(exceedLen, newValue.selection.extentOffset);
-        int32_t removeAfterExtent = exceedLen - removeBeforeExtent;
-        if (removeBeforeExtent > 0) {
-            int32_t eraseStart = newValue.selection.extentOffset - removeBeforeExtent;
-            int32_t preCharIndex = eraseStart - 1;
-            if (preCharIndex >= 0 && preCharIndex < static_cast<int32_t>(text.length()) &&
-                StringUtils::NotInBmp(text[preCharIndex])) {
-                --eraseStart;
-                ++exceedLen;
-                ++removeBeforeExtent;
-            }
-            if (static_cast<size_t>(eraseStart + exceedLen) > text.length()) {
-                return;
-            }
-            text.erase(eraseStart, removeBeforeExtent);
-            newValue.selection.Update(eraseStart);
-        }
-        if (removeAfterExtent > 0) {
-            int32_t eraseStart = static_cast<int32_t>(text.length()) - removeAfterExtent;
-            auto preCharIndex = eraseStart - 1;
-            if (preCharIndex >= 0 && preCharIndex < static_cast<int32_t>(text.length()) &&
-                StringUtils::NotInBmp(text[preCharIndex])) {
-                --eraseStart;
-            }
-            if (eraseStart >= 0 && (static_cast<int32_t>(text.length()) - eraseStart > 0)) {
-                text.erase(eraseStart);
-            }
-        }
-        if (exceedLen > 0) {
-            newValue.text = StringUtils::ToString(text);
-        }
+void LengthLimitingFormatter::Format(const TextEditingValue &oldValue,
+                                     TextEditingValue &newValue) const {
+  auto text = newValue.GetWideText();
+  if (text.length() > limit_) {
+    int32_t exceedLen =
+        static_cast<int32_t>(text.length()) - static_cast<int32_t>(limit_);
+    int32_t removeBeforeExtent =
+        std::min(exceedLen, newValue.selection.extentOffset);
+    int32_t removeAfterExtent = exceedLen - removeBeforeExtent;
+    if (removeBeforeExtent > 0) {
+      int32_t eraseStart = newValue.selection.extentOffset - removeBeforeExtent;
+      int32_t preCharIndex = eraseStart - 1;
+      if (preCharIndex >= 0 &&
+          preCharIndex < static_cast<int32_t>(text.length()) &&
+          StringUtils::NotInBmp(text[preCharIndex])) {
+        --eraseStart;
+        ++exceedLen;
+        ++removeBeforeExtent;
+      }
+      if (static_cast<size_t>(eraseStart + exceedLen) > text.length()) {
+        return;
+      }
+      text.erase(eraseStart, removeBeforeExtent);
+      newValue.selection.Update(eraseStart);
     }
+    if (removeAfterExtent > 0) {
+      int32_t eraseStart =
+          static_cast<int32_t>(text.length()) - removeAfterExtent;
+      auto preCharIndex = eraseStart - 1;
+      if (preCharIndex >= 0 &&
+          preCharIndex < static_cast<int32_t>(text.length()) &&
+          StringUtils::NotInBmp(text[preCharIndex])) {
+        --eraseStart;
+      }
+      if (eraseStart >= 0 &&
+          (static_cast<int32_t>(text.length()) - eraseStart > 0)) {
+        text.erase(eraseStart);
+      }
+    }
+    if (exceedLen > 0) {
+      newValue.text = StringUtils::ToString(text);
+    }
+  }
 }
 
 } // namespace OHOS::Ace

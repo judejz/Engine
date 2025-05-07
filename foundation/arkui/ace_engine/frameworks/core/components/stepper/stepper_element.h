@@ -23,29 +23,29 @@
 namespace OHOS::Ace {
 
 class StepperElement : public ComponentGroupElement, public FocusGroup {
-    DECLARE_ACE_TYPE(StepperElement, ComponentGroupElement, FocusGroup);
+  DECLARE_ACE_TYPE(StepperElement, ComponentGroupElement, FocusGroup);
 
 public:
-    void PerformBuild() override;
+  void PerformBuild() override;
 
 protected:
-    void OnFocus() override;
-    void OnBlur() override;
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override;
-    bool OnKeyEvent(const KeyEvent& keyEvent) override;
+  void OnFocus() override;
+  void OnBlur() override;
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect) override;
+  bool OnKeyEvent(const KeyEvent &keyEvent) override;
 
 private:
-    RefPtr<RenderNode> CreateRenderNode() override;
-    void registerCallBack();
-    void RequestChildFocus(int32_t index);
-    void HandleOnButtonClick(bool isLeft);
-    void HandleOnButtonFocus(bool focus, bool isLeft);
-    bool RequestLeftButtonFocus();
-    bool RequestRightButtonFocus();
-    bool RequestCurrentItemFocus();
+  RefPtr<RenderNode> CreateRenderNode() override;
+  void registerCallBack();
+  void RequestChildFocus(int32_t index);
+  void HandleOnButtonClick(bool isLeft);
+  void HandleOnButtonFocus(bool focus, bool isLeft);
+  bool RequestLeftButtonFocus();
+  bool RequestRightButtonFocus();
+  bool RequestCurrentItemFocus();
 
-    RefPtr<FocusNode> leftFocusNode_;
-    RefPtr<FocusNode> rightFocusNode_;
+  RefPtr<FocusNode> leftFocusNode_;
+  RefPtr<FocusNode> rightFocusNode_;
 };
 
 } // namespace OHOS::Ace

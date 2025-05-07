@@ -25,21 +25,21 @@ namespace OHOS::Ace::Framework {
 
 class JSTextInput : public JSViewAbstract {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
 };
 
 class JSTextInputController final : public virtual AceType {
-    DECLARE_ACE_TYPE(JSTextInputController, AceType)
+  DECLARE_ACE_TYPE(JSTextInputController, AceType)
 
 public:
-    JSTextInputController() = default;
-    ~JSTextInputController() override = default;
+  JSTextInputController() = default;
+  ~JSTextInputController() override = default;
 
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(JSTextInputController);
+  ACE_DISALLOW_COPY_AND_MOVE(JSTextInputController);
 };
 
 } // namespace OHOS::Ace::Framework

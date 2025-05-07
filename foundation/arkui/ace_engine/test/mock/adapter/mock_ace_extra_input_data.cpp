@@ -16,9 +16,12 @@
 #include "adapter/ohos/entrance/ace_extra_input_data.h"
 
 namespace OHOS::Ace {
-void AceExtraInputData::WriteToInput(const std::shared_ptr<MMI::InputEvent>& inputEvent, AceExtraInputData& data) {}
+void AceExtraInputData::WriteToInput(
+    const std::shared_ptr<MMI::InputEvent> &inputEvent,
+    AceExtraInputData &data) {}
 
-void AceExtraInputData::ReadToTouchEvent(const std::shared_ptr<MMI::InputEvent>& inputEvent, TouchEvent& event) {}
+void AceExtraInputData::ReadToTouchEvent(
+    const std::shared_ptr<MMI::InputEvent> &inputEvent, TouchEvent &event) {}
 
-void AceExtraInputData::InsertInterpolatePoints(const TouchEventInfo& info) {}
+void AceExtraInputData::InsertInterpolatePoints(const TouchEventInfo &info) {}
 } // namespace OHOS::Ace

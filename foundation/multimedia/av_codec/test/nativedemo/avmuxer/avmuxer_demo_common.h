@@ -20,33 +20,33 @@ extern "C" {
 #endif
 // only for demo
 struct AudioTrackParam {
-    const char *fileName;
-    const char *mimeType;
-    int sampleRate;
-    int channels;
-    int frameSize;
+  const char *fileName;
+  const char *mimeType;
+  int sampleRate;
+  int channels;
+  int frameSize;
 };
 
 struct VideoTrackParam {
-    const char *fileName;
-    const char *mimeType;
-    int width;
-    int height;
-    double frameRate;
-    int videoDelay;
-    int colorPrimaries;
-    int colorTransfer;
-    int colorMatrixCoeff;
-    int colorRange;
-    int isHdrVivid;
+  const char *fileName;
+  const char *mimeType;
+  int width;
+  int height;
+  double frameRate;
+  int videoDelay;
+  int colorPrimaries;
+  int colorTransfer;
+  int colorMatrixCoeff;
+  int colorRange;
+  int isHdrVivid;
 };
 
 struct FdListStr {
-    int start[0];
-    int outputFd;
-    int inAudioFd;
-    int inVideoFd;
-    int inCoverFd;
+  int start[0];
+  int outputFd;
+  int inAudioFd;
+  int inVideoFd;
+  int inCoverFd;
 };
 
 extern struct AudioTrackParam g_audioMpegPar;

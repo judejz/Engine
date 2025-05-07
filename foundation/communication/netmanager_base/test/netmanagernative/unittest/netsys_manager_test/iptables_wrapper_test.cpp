@@ -31,10 +31,10 @@ using namespace testing::ext;
 using namespace OHOS::nmd;
 class IptablesWrapperTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void IptablesWrapperTest::SetUpTestCase() {}
@@ -45,36 +45,36 @@ void IptablesWrapperTest::SetUp() {}
 
 void IptablesWrapperTest::TearDown() {}
 
-HWTEST_F(IptablesWrapperTest, RunCommandTest001, TestSize.Level1)
-{
-    NETNATIVE_LOGI("RunCommandTest001 enter");
-    std::shared_ptr<IptablesWrapper> wrapper = DelayedSingleton<IptablesWrapper>::GetInstance();
-    std::string comdLine = "-L -n";
-    std::string str = wrapper->RunCommandForRes(IpType::IPTYPE_IPV4, comdLine);
-    const uint32_t waiteMS1 = 500;
-    std::this_thread::sleep_for(std::chrono::milliseconds(waiteMS1));
-    int32_t ret = wrapper->RunCommand(IpType::IPTYPE_IPV4, comdLine);
-    EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
-    const uint32_t waiteMS2 = 100;
-    std::this_thread::sleep_for(std::chrono::milliseconds(waiteMS2));
+HWTEST_F(IptablesWrapperTest, RunCommandTest001, TestSize.Level1) {
+  NETNATIVE_LOGI("RunCommandTest001 enter");
+  std::shared_ptr<IptablesWrapper> wrapper =
+      DelayedSingleton<IptablesWrapper>::GetInstance();
+  std::string comdLine = "-L -n";
+  std::string str = wrapper->RunCommandForRes(IpType::IPTYPE_IPV4, comdLine);
+  const uint32_t waiteMS1 = 500;
+  std::this_thread::sleep_for(std::chrono::milliseconds(waiteMS1));
+  int32_t ret = wrapper->RunCommand(IpType::IPTYPE_IPV4, comdLine);
+  EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
+  const uint32_t waiteMS2 = 100;
+  std::this_thread::sleep_for(std::chrono::milliseconds(waiteMS2));
 }
 
-HWTEST_F(IptablesWrapperTest, RunCommandTest002, TestSize.Level1)
-{
-    std::shared_ptr<IptablesWrapper> wrapper = DelayedSingleton<IptablesWrapper>::GetInstance();
-    IpType ipType = IpType::IPTYPE_IPV4;
-    std::string comdLine = "-A INPUT -j LOG";
-    auto ret = wrapper->RunCommand(ipType, comdLine);
-    EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
+HWTEST_F(IptablesWrapperTest, RunCommandTest002, TestSize.Level1) {
+  std::shared_ptr<IptablesWrapper> wrapper =
+      DelayedSingleton<IptablesWrapper>::GetInstance();
+  IpType ipType = IpType::IPTYPE_IPV4;
+  std::string comdLine = "-A INPUT -j LOG";
+  auto ret = wrapper->RunCommand(ipType, comdLine);
+  EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 
-HWTEST_F(IptablesWrapperTest, RunCommandForResTest001, TestSize.Level1)
-{
-    std::shared_ptr<IptablesWrapper> wrapper = DelayedSingleton<IptablesWrapper>::GetInstance();
-    IpType ipType = IpType::IPTYPE_IPV4;
-    std::string comdLine = "-A INPUT -j LOG";
-    auto ret = wrapper->RunCommandForRes(ipType, comdLine);
-    EXPECT_EQ(ret, wrapper->result_);
+HWTEST_F(IptablesWrapperTest, RunCommandForResTest001, TestSize.Level1) {
+  std::shared_ptr<IptablesWrapper> wrapper =
+      DelayedSingleton<IptablesWrapper>::GetInstance();
+  IpType ipType = IpType::IPTYPE_IPV4;
+  std::string comdLine = "-A INPUT -j LOG";
+  auto ret = wrapper->RunCommandForRes(ipType, comdLine);
+  EXPECT_EQ(ret, wrapper->result_);
 }
 } // namespace NetsysNative
 } // namespace OHOS

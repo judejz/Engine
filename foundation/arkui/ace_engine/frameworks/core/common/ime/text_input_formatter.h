@@ -24,71 +24,76 @@ struct TextEditingValue;
 
 class TextInputFormatter {
 public:
-    virtual ~TextInputFormatter() = default;
+  virtual ~TextInputFormatter() = default;
 
-    /**
-     * @brief Format the input text.
-     *
-     * @param[in] oldValue If multiple formatters called, this is the original value of the format chain.
-     * @param[out] newValue The value after formatting.
-     */
-    virtual void Format(const TextEditingValue& oldValue, TextEditingValue& newValue) const = 0;
+  /**
+   * @brief Format the input text.
+   *
+   * @param[in] oldValue If multiple formatters called, this is the original
+   * value of the format chain.
+   * @param[out] newValue The value after formatting.
+   */
+  virtual void Format(const TextEditingValue &oldValue,
+                      TextEditingValue &newValue) const = 0;
 };
 
 class BlackListCharsFormatter : public TextInputFormatter {
 public:
-    explicit BlackListCharsFormatter(std::wregex&& regex);
-    ~BlackListCharsFormatter() override = default;
+  explicit BlackListCharsFormatter(std::wregex &&regex);
+  ~BlackListCharsFormatter() override = default;
 
-    void Format(const TextEditingValue& oldValue, TextEditingValue& newValue) const override;
+  void Format(const TextEditingValue &oldValue,
+              TextEditingValue &newValue) const override;
 
 private:
-    std::wregex regex_;
+  std::wregex regex_;
 };
 
 class WhiteListCharsFormatter : public TextInputFormatter {
 public:
-    void Format(const TextEditingValue& oldValue, TextEditingValue& newValue) const override {}
+  void Format(const TextEditingValue &oldValue,
+              TextEditingValue &newValue) const override {}
 };
 
 class NumberFormatter : public BlackListCharsFormatter {
 public:
-    NumberFormatter();
-    ~NumberFormatter() override = default;
+  NumberFormatter();
+  ~NumberFormatter() override = default;
 };
 
 class PhoneNumberFormatter : public BlackListCharsFormatter {
 public:
-    PhoneNumberFormatter();
-    ~PhoneNumberFormatter() override = default;
+  PhoneNumberFormatter();
+  ~PhoneNumberFormatter() override = default;
 };
 
 class UriFormatter : public BlackListCharsFormatter {
 public:
-    UriFormatter();
-    ~UriFormatter() override = default;
+  UriFormatter();
+  ~UriFormatter() override = default;
 };
 
 class EmailFormatter : public BlackListCharsFormatter {
 public:
-    EmailFormatter();
-    ~EmailFormatter() override = default;
+  EmailFormatter();
+  ~EmailFormatter() override = default;
 };
 
 class SingleLineFormatter : public BlackListCharsFormatter {
 public:
-    SingleLineFormatter();
-    ~SingleLineFormatter() override = default;
+  SingleLineFormatter();
+  ~SingleLineFormatter() override = default;
 };
 
 class LengthLimitingFormatter : public TextInputFormatter {
 public:
-    explicit LengthLimitingFormatter(uint32_t limit) : limit_(limit) {}
-    ~LengthLimitingFormatter() override = default;
-    void Format(const TextEditingValue& oldValue, TextEditingValue& newValue) const override;
+  explicit LengthLimitingFormatter(uint32_t limit) : limit_(limit) {}
+  ~LengthLimitingFormatter() override = default;
+  void Format(const TextEditingValue &oldValue,
+              TextEditingValue &newValue) const override;
 
 private:
-    const uint32_t limit_;
+  const uint32_t limit_;
 };
 
 } // namespace OHOS::Ace

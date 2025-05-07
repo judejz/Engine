@@ -17,35 +17,41 @@
 #define RS_TEST_UTIL_H
 
 #include "iconsumer_surface.h"
-#include "surface.h"
 #include "pipeline/rs_base_render_util.h"
 #include "pipeline/rs_render_service_listener.h"
+#include "surface.h"
 
 namespace OHOS {
 namespace Rosen {
 
 class RSTestUtil {
 public:
-    static std::shared_ptr<RSSurfaceRenderNode> CreateSurfaceNode();
-    static std::shared_ptr<RSSurfaceRenderNode> CreateSurfaceNodeWithBuffer();
-    static void InitRenderNodeGC();
+  static std::shared_ptr<RSSurfaceRenderNode> CreateSurfaceNode();
+  static std::shared_ptr<RSSurfaceRenderNode> CreateSurfaceNodeWithBuffer();
+  static void InitRenderNodeGC();
+
 private:
-    static inline BufferRequestConfig requestConfig = {
-        .width = 0x100,
-        .height = 0x100,
-        .strideAlignment = 0x8,
-        .format = GRAPHIC_PIXEL_FMT_RGBA_8888,
-        .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
-        .timeout = 0,
-    };
-    static inline BufferFlushConfig flushConfig = {
-        .damage = { .w = 0x100, .h = 0x100, },
-    };
-    static inline sptr<IConsumerSurface> csurf = nullptr;
-    static inline sptr<IBufferProducer> producer = nullptr;
-    static inline sptr<Surface> psurf = nullptr;
-    static NodeId id;
+  static inline BufferRequestConfig requestConfig = {
+      .width = 0x100,
+      .height = 0x100,
+      .strideAlignment = 0x8,
+      .format = GRAPHIC_PIXEL_FMT_RGBA_8888,
+      .usage =
+          BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
+      .timeout = 0,
+  };
+  static inline BufferFlushConfig flushConfig = {
+      .damage =
+          {
+              .w = 0x100,
+              .h = 0x100,
+          },
+  };
+  static inline sptr<IConsumerSurface> csurf = nullptr;
+  static inline sptr<IBufferProducer> producer = nullptr;
+  static inline sptr<Surface> psurf = nullptr;
+  static NodeId id;
 };
-} // namespace ROSEN
+} // namespace Rosen
 } // namespace OHOS
 #endif // RS_TEST_UTIL_H

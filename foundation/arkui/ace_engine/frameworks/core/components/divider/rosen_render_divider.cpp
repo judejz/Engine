@@ -27,76 +27,75 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderDivider::Paint(RenderContext& context, const Offset& offset)
-{
-    if (NearZero(constrainStrokeWidth_) || NearZero(dividerLength_)) {
-        return;
-    }
-    auto canvas = static_cast<RosenRenderContext*>(&context)->GetCanvas();
-    if (!canvas) {
-        LOGE("canvas fetch failed");
-        return;
-    }
+void RosenRenderDivider::Paint(RenderContext &context, const Offset &offset) {
+  if (NearZero(constrainStrokeWidth_) || NearZero(dividerLength_)) {
+    return;
+  }
+  auto canvas = static_cast<RosenRenderContext *>(&context)->GetCanvas();
+  if (!canvas) {
+    LOGE("canvas fetch failed");
+    return;
+  }
 
 #ifndef USE_ROSEN_DRAWING
-    SkPaint paint;
-    paint.setAntiAlias(true);
-    paint.setColor(dividerColor_.GetValue());
-    paint.setStyle(SkPaint::Style::kStroke_Style);
-    paint.setStrokeWidth(constrainStrokeWidth_);
+  SkPaint paint;
+  paint.setAntiAlias(true);
+  paint.setColor(dividerColor_.GetValue());
+  paint.setStyle(SkPaint::Style::kStroke_Style);
+  paint.setStrokeWidth(constrainStrokeWidth_);
 
-    switch (lineCap_) {
-        case LineCap::BUTT:
-        case LineCap::SQUARE:
-            paint.setStrokeCap(SkPaint::Cap::kSquare_Cap);
-            break;
-        case LineCap::ROUND:
-            paint.setStrokeCap(SkPaint::Cap::kRound_Cap);
-            break;
-        default:
-            break;
-    }
+  switch (lineCap_) {
+  case LineCap::BUTT:
+  case LineCap::SQUARE:
+    paint.setStrokeCap(SkPaint::Cap::kSquare_Cap);
+    break;
+  case LineCap::ROUND:
+    paint.setStrokeCap(SkPaint::Cap::kRound_Cap);
+    break;
+  default:
+    break;
+  }
 #else
-    RSPen pen;
-    pen.SetAntiAlias(true);
-    pen.SetColor(dividerColor_.GetValue());
-    pen.SetWidth(constrainStrokeWidth_);
+  RSPen pen;
+  pen.SetAntiAlias(true);
+  pen.SetColor(dividerColor_.GetValue());
+  pen.SetWidth(constrainStrokeWidth_);
 
-    switch (lineCap_) {
-        case LineCap::BUTT:
-        case LineCap::SQUARE:
-            pen.SetCapStyle(RSPen::CapStyle::SQUARE_CAP);
-            break;
-        case LineCap::ROUND:
-            pen.SetCapStyle(RSPen::CapStyle::ROUND_CAP);
-            break;
-        default:
-            break;
-    }
+  switch (lineCap_) {
+  case LineCap::BUTT:
+  case LineCap::SQUARE:
+    pen.SetCapStyle(RSPen::CapStyle::SQUARE_CAP);
+    break;
+  case LineCap::ROUND:
+    pen.SetCapStyle(RSPen::CapStyle::ROUND_CAP);
+    break;
+  default:
+    break;
+  }
 #endif
-    dividerLength_ =
-        vertical_ ? GetLayoutSize().Height() - constrainStrokeWidth_ : GetLayoutSize().Width() - constrainStrokeWidth_;
+  dividerLength_ = vertical_ ? GetLayoutSize().Height() - constrainStrokeWidth_
+                             : GetLayoutSize().Width() - constrainStrokeWidth_;
 
-    auto startPointX = offset.GetX() + constrainStrokeWidth_ / 2;
-    auto startPointY = offset.GetY() + constrainStrokeWidth_ / 2;
+  auto startPointX = offset.GetX() + constrainStrokeWidth_ / 2;
+  auto startPointY = offset.GetY() + constrainStrokeWidth_ / 2;
 #ifndef USE_ROSEN_DRAWING
-    if (vertical_) {
-        canvas->drawLine(startPointX, startPointY, startPointX, startPointY + dividerLength_, paint);
-    } else {
-        canvas->drawLine(startPointX, startPointY, startPointX + dividerLength_, startPointY, paint);
-    }
+  if (vertical_) {
+    canvas->drawLine(startPointX, startPointY, startPointX,
+                     startPointY + dividerLength_, paint);
+  } else {
+    canvas->drawLine(startPointX, startPointY, startPointX + dividerLength_,
+                     startPointY, paint);
+  }
 #else
-    canvas->AttachPen(pen);
-    if (vertical_) {
-        canvas->DrawLine(
-            RSPoint(startPointX, startPointY),
-            RSPoint(startPointX, startPointY + dividerLength_));
-    } else {
-        canvas->DrawLine(
-            RSPoint(startPointX, startPointY),
-            RSPoint(startPointX + dividerLength_, startPointY));
-    }
-    canvas->DetachPen();
+  canvas->AttachPen(pen);
+  if (vertical_) {
+    canvas->DrawLine(RSPoint(startPointX, startPointY),
+                     RSPoint(startPointX, startPointY + dividerLength_));
+  } else {
+    canvas->DrawLine(RSPoint(startPointX, startPointY),
+                     RSPoint(startPointX + dividerLength_, startPointY));
+  }
+  canvas->DetachPen();
 #endif
 }
 

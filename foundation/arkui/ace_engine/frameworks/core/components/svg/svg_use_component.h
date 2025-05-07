@@ -22,33 +22,29 @@
 namespace OHOS::Ace {
 
 class SvgUseComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(SvgUseComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(SvgUseComponent, ComponentGroup);
 
 public:
-    SvgUseComponent();
-    explicit SvgUseComponent(const std::list<RefPtr<Component>>& children);
-    ~SvgUseComponent() override = default;
-    void InitDeclaration();
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
-    void SetX(const Dimension& x);
-    const Dimension& GetX() const;
-    void SetY(const Dimension& y);
-    const Dimension& GetY() const;
-    void SetDeclaration(const RefPtr<SvgDeclaration>& declaration);
+  SvgUseComponent();
+  explicit SvgUseComponent(const std::list<RefPtr<Component>> &children);
+  ~SvgUseComponent() override = default;
+  void InitDeclaration();
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  void SetX(const Dimension &x);
+  const Dimension &GetX() const;
+  void SetY(const Dimension &y);
+  const Dimension &GetY() const;
+  void SetDeclaration(const RefPtr<SvgDeclaration> &declaration);
 
-    const RefPtr<SvgDeclaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
+  const RefPtr<SvgDeclaration> &GetDeclaration() const { return declaration_; }
 
-    void Inherit(const RefPtr<SvgBaseDeclaration>& parent)
-    {
-        declaration_->Inherit(parent);
-    }
+  void Inherit(const RefPtr<SvgBaseDeclaration> &parent) {
+    declaration_->Inherit(parent);
+  }
 
 private:
-    RefPtr<SvgDeclaration> declaration_;
+  RefPtr<SvgDeclaration> declaration_;
 };
 
 } // namespace OHOS::Ace

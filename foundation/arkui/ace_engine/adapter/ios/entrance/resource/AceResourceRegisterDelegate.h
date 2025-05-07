@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#import <Foundation/Foundation.h>
 #import "IAceOnCallResourceMethod.h"
+#import <Foundation/Foundation.h>
 
 #ifndef AceResourceRegisterDelegate_h
 #define AceResourceRegisterDelegate_h
@@ -25,7 +25,7 @@
 
 // register sync method
 - (void)registerSyncCallMethod:(NSString *)methodId
-                callMethod:(IAceOnCallSyncResourceMethod)callMethod;
+                    callMethod:(IAceOnCallSyncResourceMethod)callMethod;
 
 // unregister sync method
 - (void)unregisterSyncCallMethod:(NSString *)methodId;

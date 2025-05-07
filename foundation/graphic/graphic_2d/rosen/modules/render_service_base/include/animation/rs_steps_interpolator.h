@@ -22,26 +22,29 @@
 namespace OHOS {
 namespace Rosen {
 enum class StepsCurvePosition {
-    START,
-    END,
+  START,
+  END,
 };
 
 class RSB_EXPORT RSStepsInterpolator : public RSInterpolator {
 public:
-    RSStepsInterpolator(int32_t steps, StepsCurvePosition position = StepsCurvePosition::START);
-    ~RSStepsInterpolator() override = default;
+  RSStepsInterpolator(int32_t steps,
+                      StepsCurvePosition position = StepsCurvePosition::START);
+  ~RSStepsInterpolator() override = default;
 
-    float InterpolateImpl(float fraction) const override;
-    bool Marshalling(Parcel& parcel) const override;
-    [[nodiscard]] static RSStepsInterpolator* Unmarshalling(Parcel& parcel);
+  float InterpolateImpl(float fraction) const override;
+  bool Marshalling(Parcel &parcel) const override;
+  [[nodiscard]] static RSStepsInterpolator *Unmarshalling(Parcel &parcel);
 
-    InterpolatorType GetType() override { return InterpolatorType::STEPS; }
+  InterpolatorType GetType() override { return InterpolatorType::STEPS; }
+
 private:
-    RSStepsInterpolator(uint64_t id, int32_t steps, StepsCurvePosition position = StepsCurvePosition::START);
-    int32_t steps_ { 0 };
-    const StepsCurvePosition position_;
-    float fractionMin = 0.0f;
-    float fractionMax = 1.0f;
+  RSStepsInterpolator(uint64_t id, int32_t steps,
+                      StepsCurvePosition position = StepsCurvePosition::START);
+  int32_t steps_{0};
+  const StepsCurvePosition position_;
+  float fractionMin = 0.0f;
+  float fractionMax = 1.0f;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -26,8 +26,8 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 enum class ClipOp {
-    DIFFERENCE,
-    INTERSECT,
+  DIFFERENCE,
+  INTERSECT,
 };
 } // namespace Drawing
 } // namespace Rosen

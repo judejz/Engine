@@ -16,23 +16,25 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_IBUFFER_AVAILABLE_CALLBACK_STUB_H
 #define ROSEN_RENDER_SERVICE_BASE_IBUFFER_AVAILABLE_CALLBACK_STUB_H
 
-#include <iremote_stub.h>
 #include "common/rs_macros.h"
 #include "ipc_callbacks/buffer_available_callback.h"
 #include "ipc_callbacks/buffer_available_callback_ipc_interface_code_access_verifier.h"
 #include "ipc_security/rs_ipc_interface_code_security_manager.h"
+#include <iremote_stub.h>
 
 namespace OHOS {
 namespace Rosen {
-class RSB_EXPORT RSBufferAvailableCallbackStub : public IRemoteStub<RSIBufferAvailableCallback> {
+class RSB_EXPORT RSBufferAvailableCallbackStub
+    : public IRemoteStub<RSIBufferAvailableCallback> {
 public:
-    RSBufferAvailableCallbackStub() = default;
-    ~RSBufferAvailableCallbackStub() = default;
+  RSBufferAvailableCallbackStub() = default;
+  ~RSBufferAvailableCallbackStub() = default;
 
-    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
+  int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option) override;
 
 private:
-    static const RSInterfaceCodeSecurityManager securityManager_;
+  static const RSInterfaceCodeSecurityManager securityManager_;
 };
 } // namespace Rosen
 } // namespace OHOS

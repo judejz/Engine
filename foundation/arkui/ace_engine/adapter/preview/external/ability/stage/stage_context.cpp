@@ -17,33 +17,29 @@
 
 namespace OHOS::Ace {
 StageContext::StageContext()
-    : appInfo_(Referenced::MakeRefPtr<StageAppInfo>()), hapModuleInfo_(Referenced::MakeRefPtr<StageHapModuleInfo>()),
-    pkgContextInfo_(Referenced::MakeRefPtr<StagePkgContextInfo>())
-{}
+    : appInfo_(Referenced::MakeRefPtr<StageAppInfo>()),
+      hapModuleInfo_(Referenced::MakeRefPtr<StageHapModuleInfo>()),
+      pkgContextInfo_(Referenced::MakeRefPtr<StagePkgContextInfo>()) {}
 
-void StageContext::Parse(const std::string& contents)
-{
-    auto rootJson = JsonUtil::ParseJsonString(contents);
-    if (!rootJson || !rootJson->IsValid()) {
-        LOGW("The format of stage application config is illegal.");
-        return;
-    }
-    appInfo_->Parse(rootJson->GetValue("app"));
-    hapModuleInfo_->Parse(rootJson->GetValue("module"));
+void StageContext::Parse(const std::string &contents) {
+  auto rootJson = JsonUtil::ParseJsonString(contents);
+  if (!rootJson || !rootJson->IsValid()) {
+    LOGW("The format of stage application config is illegal.");
+    return;
+  }
+  appInfo_->Parse(rootJson->GetValue("app"));
+  hapModuleInfo_->Parse(rootJson->GetValue("module"));
 }
 
-const RefPtr<StageAppInfo>& StageContext::GetAppInfo() const
-{
-    return appInfo_;
+const RefPtr<StageAppInfo> &StageContext::GetAppInfo() const {
+  return appInfo_;
 }
 
-const RefPtr<StageHapModuleInfo>& StageContext::GetHapModuleInfo() const
-{
-    return hapModuleInfo_;
+const RefPtr<StageHapModuleInfo> &StageContext::GetHapModuleInfo() const {
+  return hapModuleInfo_;
 }
 
-const RefPtr<StagePkgContextInfo>& StageContext::GetPkgContextInfo() const
-{
-    return pkgContextInfo_;
+const RefPtr<StagePkgContextInfo> &StageContext::GetPkgContextInfo() const {
+  return pkgContextInfo_;
 }
 } // namespace OHOS::Ace

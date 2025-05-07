@@ -26,10 +26,11 @@ namespace OHOS::Ace {
 
 class FetchManager {
 public:
-    static FetchManager& GetInstance();
+  static FetchManager &GetInstance();
 
-    virtual ~FetchManager() = default;
-    virtual bool Fetch(const RequestData requestData, const int32_t callbackId, ResponseData& responseData) = 0;
+  virtual ~FetchManager() = default;
+  virtual bool Fetch(const RequestData requestData, const int32_t callbackId,
+                     ResponseData &responseData) = 0;
 };
 
 } // namespace OHOS::Ace

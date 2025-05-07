@@ -17,85 +17,83 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMForm::DOMForm(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
-{
-    std::list<RefPtr<Component>> components;
-    columnContainer_ = AceType::MakeRefPtr<ColumnComponent>(FlexAlign::FLEX_START, FlexAlign::FLEX_START, components);
+DOMForm::DOMForm(NodeId nodeId, const std::string &nodeName)
+    : DOMNode(nodeId, nodeName) {
+  std::list<RefPtr<Component>> components;
+  columnContainer_ = AceType::MakeRefPtr<ColumnComponent>(
+      FlexAlign::FLEX_START, FlexAlign::FLEX_START, components);
 }
 
-void DOMForm::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
-{
-    if (child) {
-        columnContainer_->InsertChild(slot, child->GetRootComponent());
-    }
+void DOMForm::OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) {
+  if (child) {
+    columnContainer_->InsertChild(slot, child->GetRootComponent());
+  }
 }
 
 void DOMForm::PrepareSpecializedComponent() {}
 
-bool DOMForm::SetSpecializedAttr(const std::pair<std::string, std::string>& attr)
-{
-    if (attr.first == DOM_ID) {
-        formId_ = attr.second;
-    }
-    return false;
+bool DOMForm::SetSpecializedAttr(
+    const std::pair<std::string, std::string> &attr) {
+  if (attr.first == DOM_ID) {
+    formId_ = attr.second;
+  }
+  return false;
 }
 
-bool DOMForm::AddSpecializedEvent(int32_t pageId, const std::string& event)
-{
-    if (event == DOM_FORM_EVENT_SUBMIT) {
-        onSubmit_ = AceAsyncEvent<void(const std::string&)>::Create(
-            EventMarker(GetNodeIdForEvent(), event, pageId), pipelineContext_);
-        return true;
-    } else if (event == DOM_FORM_EVENT_RESET) {
-        onReset_ = AceAsyncEvent<void()>::Create(EventMarker(GetNodeIdForEvent(), event, pageId), pipelineContext_);
-        return true;
-    }
-    return false;
+bool DOMForm::AddSpecializedEvent(int32_t pageId, const std::string &event) {
+  if (event == DOM_FORM_EVENT_SUBMIT) {
+    onSubmit_ = AceAsyncEvent<void(const std::string &)>::Create(
+        EventMarker(GetNodeIdForEvent(), event, pageId), pipelineContext_);
+    return true;
+  } else if (event == DOM_FORM_EVENT_RESET) {
+    onReset_ = AceAsyncEvent<void()>::Create(
+        EventMarker(GetNodeIdForEvent(), event, pageId), pipelineContext_);
+    return true;
+  }
+  return false;
 }
 
-void DOMForm::OnChildNodeRemoved(const RefPtr<DOMNode>& child)
-{
-    if (child) {
-        columnContainer_->RemoveChild(child->GetRootComponent());
-    }
+void DOMForm::OnChildNodeRemoved(const RefPtr<DOMNode> &child) {
+  if (child) {
+    columnContainer_->RemoveChild(child->GetRootComponent());
+  }
 }
 
-void DOMForm::Submit()
-{
-    if (!onSubmit_) {
-        return;
+void DOMForm::Submit() {
+  if (!onSubmit_) {
+    return;
+  }
+  // call on the ui thread.
+  auto json = JsonUtil::Create(true);
+  for (const auto &weak : formValueList_) {
+    auto formValue = weak.Upgrade();
+    if (formValue) {
+      const auto &pair = formValue->GetFormValue();
+      if (pair.first.empty()) {
+        continue;
+      }
+      json->Put(pair.first.c_str(), pair.second.c_str());
     }
-    // call on the ui thread.
-    auto json = JsonUtil::Create(true);
-    for (const auto& weak : formValueList_) {
-        auto formValue = weak.Upgrade();
-        if (formValue) {
-            const auto& pair = formValue->GetFormValue();
-            if (pair.first.empty()) {
-                continue;
-            }
-            json->Put(pair.first.c_str(), pair.second.c_str());
-        }
-    }
-    auto value = JsonUtil::Create(true);
-    value->Put("value", json);
-    value->Put("formId", formId_.c_str());
-    std::string result = std::string(R"("submit",)").append(value->ToString()).append(", null");
-    onSubmit_(result);
+  }
+  auto value = JsonUtil::Create(true);
+  value->Put("value", json);
+  value->Put("formId", formId_.c_str());
+  std::string result =
+      std::string(R"("submit",)").append(value->ToString()).append(", null");
+  onSubmit_(result);
 }
 
-void DOMForm::Reset()
-{
-    // call on the ui thread.
-    for (const auto& weak : formValueList_) {
-        auto formValue = weak.Upgrade();
-        if (formValue) {
-            formValue->Reset();
-        }
+void DOMForm::Reset() {
+  // call on the ui thread.
+  for (const auto &weak : formValueList_) {
+    auto formValue = weak.Upgrade();
+    if (formValue) {
+      formValue->Reset();
     }
-    if (onReset_) {
-        onReset_();
-    }
+  }
+  if (onReset_) {
+    onReset_();
+  }
 }
 
 } // namespace OHOS::Ace::Framework

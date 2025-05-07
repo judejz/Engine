@@ -30,79 +30,100 @@ class RSDisplayRenderNode;
 class RSCanvasDrawingRenderNode;
 class RSB_EXPORT RSRenderNodeMap final {
 public:
-    bool RegisterRenderNode(const std::shared_ptr<RSBaseRenderNode>& nodePtr);
-    bool RegisterDisplayRenderNode(const std::shared_ptr<RSDisplayRenderNode>& nodePtr);
-    void UnregisterRenderNode(NodeId id);
+  bool RegisterRenderNode(const std::shared_ptr<RSBaseRenderNode> &nodePtr);
+  bool RegisterDisplayRenderNode(
+      const std::shared_ptr<RSDisplayRenderNode> &nodePtr);
+  void UnregisterRenderNode(NodeId id);
 
-    // Get RenderNode with type T, return nullptr if not found or type mismatch
-    template<typename T = RSBaseRenderNode>
-    const std::shared_ptr<T> GetRenderNode(NodeId id) const
-    {
-        auto renderNode = GetRenderNode<RSBaseRenderNode>(id);
-        return RSBaseRenderNode::ReinterpretCast<T>(renderNode);
-    }
-    template<>
-    const std::shared_ptr<RSBaseRenderNode> GetRenderNode(NodeId id) const;
+  // Get RenderNode with type T, return nullptr if not found or type mismatch
+  template <typename T = RSBaseRenderNode>
+  const std::shared_ptr<T> GetRenderNode(NodeId id) const {
+    auto renderNode = GetRenderNode<RSBaseRenderNode>(id);
+    return RSBaseRenderNode::ReinterpretCast<T>(renderNode);
+  }
+  template <>
+  const std::shared_ptr<RSBaseRenderNode> GetRenderNode(NodeId id) const;
 
-    const std::shared_ptr<RSRenderNode> GetAnimationFallbackNode() const;
+  const std::shared_ptr<RSRenderNode> GetAnimationFallbackNode() const;
 
-    const std::string GetSelfDrawSurfaceNameByPid(pid_t nodePid) const;
+  const std::string GetSelfDrawSurfaceNameByPid(pid_t nodePid) const;
 
-    bool ContainPid(pid_t pid) const;
-    void FilterNodeByPid(pid_t pid);
-    void MoveRenderNodeMap(
-        std::shared_ptr<std::unordered_map<NodeId, std::shared_ptr<RSBaseRenderNode>>> subRenderNodeMap, pid_t pid);
-    void TraversalNodes(std::function<void (const std::shared_ptr<RSBaseRenderNode>&)> func) const;
-    void TraverseSurfaceNodes(std::function<void (const std::shared_ptr<RSSurfaceRenderNode>&)> func) const;
-    void TraverseDisplayNodes(std::function<void (const std::shared_ptr<RSDisplayRenderNode>&)> func) const;
-    void TraverseCanvasDrawingNodes(std::function<void (const std::shared_ptr<RSCanvasDrawingRenderNode>&)> func) const;
-    const std::unordered_map<NodeId, std::shared_ptr<RSSurfaceRenderNode>>& GetResidentSurfaceNodeMap() const;
-    bool IsResidentProcessNode(NodeId id) const;
-    bool IsUIExtensionSurfaceNode(NodeId id) const;
-    void CalCulateAbilityComponentNumsInProcess(NodeId id);
+  bool ContainPid(pid_t pid) const;
+  void FilterNodeByPid(pid_t pid);
+  void MoveRenderNodeMap(
+      std::shared_ptr<
+          std::unordered_map<NodeId, std::shared_ptr<RSBaseRenderNode>>>
+          subRenderNodeMap,
+      pid_t pid);
+  void TraversalNodes(
+      std::function<void(const std::shared_ptr<RSBaseRenderNode> &)> func)
+      const;
+  void TraverseSurfaceNodes(
+      std::function<void(const std::shared_ptr<RSSurfaceRenderNode> &)> func)
+      const;
+  void TraverseDisplayNodes(
+      std::function<void(const std::shared_ptr<RSDisplayRenderNode> &)> func)
+      const;
+  void TraverseCanvasDrawingNodes(
+      std::function<void(const std::shared_ptr<RSCanvasDrawingRenderNode> &)>
+          func) const;
+  const std::unordered_map<NodeId, std::shared_ptr<RSSurfaceRenderNode>> &
+  GetResidentSurfaceNodeMap() const;
+  bool IsResidentProcessNode(NodeId id) const;
+  bool IsUIExtensionSurfaceNode(NodeId id) const;
+  void CalCulateAbilityComponentNumsInProcess(NodeId id);
 
-    NodeId GetEntryViewNodeId() const;
-    NodeId GetWallPaperViewNodeId() const;
-    NodeId GetScreenLockWindowNodeId() const;
-    NodeId GetNegativeScreenNodeId() const;
-    void ObtainScreenLockWindowNodeId(const std::shared_ptr<RSSurfaceRenderNode> surfaceNode);
-    void ObtainLauncherNodeId(const std::shared_ptr<RSSurfaceRenderNode> surfaceNode);
+  NodeId GetEntryViewNodeId() const;
+  NodeId GetWallPaperViewNodeId() const;
+  NodeId GetScreenLockWindowNodeId() const;
+  NodeId GetNegativeScreenNodeId() const;
+  void ObtainScreenLockWindowNodeId(
+      const std::shared_ptr<RSSurfaceRenderNode> surfaceNode);
+  void
+  ObtainLauncherNodeId(const std::shared_ptr<RSSurfaceRenderNode> surfaceNode);
 
-    uint32_t GetVisibleLeashWindowCount() const;
+  uint32_t GetVisibleLeashWindowCount() const;
+
 private:
-    explicit RSRenderNodeMap();
-    void EraseAbilityComponentNumsInProcess(NodeId id);
-    ~RSRenderNodeMap() = default;
-    RSRenderNodeMap(const RSRenderNodeMap&) = delete;
-    RSRenderNodeMap(const RSRenderNodeMap&&) = delete;
-    RSRenderNodeMap& operator=(const RSRenderNodeMap&) = delete;
-    RSRenderNodeMap& operator=(const RSRenderNodeMap&&) = delete;
+  explicit RSRenderNodeMap();
+  void EraseAbilityComponentNumsInProcess(NodeId id);
+  ~RSRenderNodeMap() = default;
+  RSRenderNodeMap(const RSRenderNodeMap &) = delete;
+  RSRenderNodeMap(const RSRenderNodeMap &&) = delete;
+  RSRenderNodeMap &operator=(const RSRenderNodeMap &) = delete;
+  RSRenderNodeMap &operator=(const RSRenderNodeMap &&) = delete;
 
 private:
-    std::unordered_map<NodeId, std::shared_ptr<RSBaseRenderNode>> renderNodeMap_;
-    std::unordered_map<NodeId, std::shared_ptr<RSSurfaceRenderNode>> surfaceNodeMap_;
-    std::unordered_map<NodeId, std::shared_ptr<RSSurfaceRenderNode>> residentSurfaceNodeMap_;
-    std::unordered_map<NodeId, std::shared_ptr<RSDisplayRenderNode>> displayNodeMap_;
-    std::unordered_map<NodeId, std::shared_ptr<RSCanvasDrawingRenderNode>> canvasDrawingNodeMap_;
-    std::unordered_map<pid_t, int> abilityComponentNumsInProcess_;
+  std::unordered_map<NodeId, std::shared_ptr<RSBaseRenderNode>> renderNodeMap_;
+  std::unordered_map<NodeId, std::shared_ptr<RSSurfaceRenderNode>>
+      surfaceNodeMap_;
+  std::unordered_map<NodeId, std::shared_ptr<RSSurfaceRenderNode>>
+      residentSurfaceNodeMap_;
+  std::unordered_map<NodeId, std::shared_ptr<RSDisplayRenderNode>>
+      displayNodeMap_;
+  std::unordered_map<NodeId, std::shared_ptr<RSCanvasDrawingRenderNode>>
+      canvasDrawingNodeMap_;
+  std::unordered_map<pid_t, int> abilityComponentNumsInProcess_;
 
-    NodeId entryViewNodeId_ = 0;
-    NodeId negativeScreenNodeId_ = 0;
-    NodeId wallpaperViewNodeId_ = 0;
-    NodeId screenLockWindowNodeId_ = 0;
+  NodeId entryViewNodeId_ = 0;
+  NodeId negativeScreenNodeId_ = 0;
+  NodeId wallpaperViewNodeId_ = 0;
+  NodeId screenLockWindowNodeId_ = 0;
 
-    void Initialize(const std::weak_ptr<RSContext>& context);
-    std::weak_ptr<RSContext> context_;
+  void Initialize(const std::weak_ptr<RSContext> &context);
+  std::weak_ptr<RSContext> context_;
 
-    void AddUIExtensionSurfaceNode(const std::shared_ptr<RSSurfaceRenderNode> surfaceNode);
-    void RemoveUIExtensionSurfaceNode(const std::shared_ptr<RSSurfaceRenderNode> surfaceNode);
-    std::unordered_set<NodeId> uiExtensionSurfaceNodes_;
-    mutable std::mutex uiExtensionSurfaceNodesMutex_;
+  void AddUIExtensionSurfaceNode(
+      const std::shared_ptr<RSSurfaceRenderNode> surfaceNode);
+  void RemoveUIExtensionSurfaceNode(
+      const std::shared_ptr<RSSurfaceRenderNode> surfaceNode);
+  std::unordered_set<NodeId> uiExtensionSurfaceNodes_;
+  mutable std::mutex uiExtensionSurfaceNodesMutex_;
 
-    friend class RSContext;
-    friend class RSMainThread;
+  friend class RSContext;
+  friend class RSMainThread;
 #ifdef RS_PROFILER_ENABLED
-    friend class RSProfiler;
+  friend class RSProfiler;
 #endif
 };
 } // namespace Rosen

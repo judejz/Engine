@@ -16,81 +16,84 @@
 #ifndef INCLUDE_NETLINK_SOCK_DIAG_H
 #define INCLUDE_NETLINK_SOCK_DIAG_H
 
+#include <linux/inet_diag.h>
 #include <linux/netlink.h>
 #include <linux/sock_diag.h>
-#include <linux/inet_diag.h>
 #include <netinet/in.h>
-#include <sys/socket.h>
 #include <string>
+#include <sys/socket.h>
 #include <unistd.h>
 
 namespace OHOS {
 namespace nmd {
 namespace {
-    enum class SocketDestroyType {
-        DESTROY_DEFAULT_CELLULAR,
-        DESTROY_SPECIAL_CELLULAR,
-        DESTROY_DEFAULT,
-    };
+enum class SocketDestroyType {
+  DESTROY_DEFAULT_CELLULAR,
+  DESTROY_SPECIAL_CELLULAR,
+  DESTROY_DEFAULT,
+};
 }
 class NetLinkSocketDiag final {
 public:
-    NetLinkSocketDiag() = default;
-    ~NetLinkSocketDiag();
+  NetLinkSocketDiag() = default;
+  ~NetLinkSocketDiag();
 
-    /**
-     * Destroy all 'active' TCP sockets that no longer exist.
-     *
-     * @param ipAddr Network IP address
-     * @param excludeLoopback “true” to exclude loopback.
-     */
-    void DestroyLiveSockets(const char *ipAddr, bool excludeLoopback);
+  /**
+   * Destroy all 'active' TCP sockets that no longer exist.
+   *
+   * @param ipAddr Network IP address
+   * @param excludeLoopback “true” to exclude loopback.
+   */
+  void DestroyLiveSockets(const char *ipAddr, bool excludeLoopback);
 
-    /**
-     * This method set the socketDestroyType_, which used to choose the correct socket.
-     * to destroy.
-     * @param netCapabilities Net capabilities in string format.
-     * @return The result of the method is returned.
-     */
-    int32_t SetSocketDestroyType(const std::string &netCapabilities);
-
-private:
-    static bool InLookBack(uint32_t a);
-
-    bool CreateNetlinkSocket();
-    void CloseNetlinkSocket();
-    int32_t ExecuteDestroySocket(uint8_t proto, const inet_diag_msg *msg);
-    int32_t GetErrorFromKernel(int32_t fd);
-    bool IsLoopbackSocket(const inet_diag_msg *msg);
-    bool IsMatchNetwork(const inet_diag_msg *msg, const std::string &ipAddr);
-    int32_t ProcessSockDiagDumpResponse(uint8_t proto, const std::string &ipAddr, bool excludeLoopback);
-    int32_t SendSockDiagDumpRequest(uint8_t proto, uint8_t family, uint32_t states);
-    void SockDiagDumpCallback(uint8_t proto, const inet_diag_msg *msg, const std::string &ipAddr, bool excludeLoopback);
+  /**
+   * This method set the socketDestroyType_, which used to choose the correct
+   * socket. to destroy.
+   * @param netCapabilities Net capabilities in string format.
+   * @return The result of the method is returned.
+   */
+  int32_t SetSocketDestroyType(const std::string &netCapabilities);
 
 private:
-    struct SockDiagRequest {
-        nlmsghdr nlh_;
-        inet_diag_req_v2 req_;
-    };
-    struct MarkMatch {
-        inet_diag_bc_op op_;
-        uint32_t mark_;
-        uint32_t mask_;
-    };
-    struct ByteCode {
-        MarkMatch netIdMatch_;
-        MarkMatch controlMatch_;
-        inet_diag_bc_op controlJump_;
-    };
-    struct Ack {
-        nlmsghdr hdr_;
-        nlmsgerr err_;
-    };
+  static bool InLookBack(uint32_t a);
 
-    int32_t dumpSock_ = -1;
-    int32_t destroySock_ = -1;
-    int32_t socketsDestroyed_ = 0;
-    SocketDestroyType socketDestroyType_ = SocketDestroyType::DESTROY_DEFAULT;
+  bool CreateNetlinkSocket();
+  void CloseNetlinkSocket();
+  int32_t ExecuteDestroySocket(uint8_t proto, const inet_diag_msg *msg);
+  int32_t GetErrorFromKernel(int32_t fd);
+  bool IsLoopbackSocket(const inet_diag_msg *msg);
+  bool IsMatchNetwork(const inet_diag_msg *msg, const std::string &ipAddr);
+  int32_t ProcessSockDiagDumpResponse(uint8_t proto, const std::string &ipAddr,
+                                      bool excludeLoopback);
+  int32_t SendSockDiagDumpRequest(uint8_t proto, uint8_t family,
+                                  uint32_t states);
+  void SockDiagDumpCallback(uint8_t proto, const inet_diag_msg *msg,
+                            const std::string &ipAddr, bool excludeLoopback);
+
+private:
+  struct SockDiagRequest {
+    nlmsghdr nlh_;
+    inet_diag_req_v2 req_;
+  };
+  struct MarkMatch {
+    inet_diag_bc_op op_;
+    uint32_t mark_;
+    uint32_t mask_;
+  };
+  struct ByteCode {
+    MarkMatch netIdMatch_;
+    MarkMatch controlMatch_;
+    inet_diag_bc_op controlJump_;
+  };
+  struct Ack {
+    nlmsghdr hdr_;
+    nlmsgerr err_;
+  };
+
+  int32_t dumpSock_ = -1;
+  int32_t destroySock_ = -1;
+  int32_t socketsDestroyed_ = 0;
+  SocketDestroyType socketDestroyType_ = SocketDestroyType::DESTROY_DEFAULT;
 };
 } // namespace nmd
 } // namespace OHOS

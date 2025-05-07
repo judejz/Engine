@@ -27,86 +27,85 @@
 
 namespace OHOS::Ace::NG {
 class SwiperArrowPattern : public Pattern {
-    DECLARE_ACE_TYPE(SwiperArrowPattern, Pattern);
+  DECLARE_ACE_TYPE(SwiperArrowPattern, Pattern);
 
 public:
-    SwiperArrowPattern() = default;
-    ~SwiperArrowPattern() override = default;
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<SwiperArrowLayoutProperty>();
-    }
+  SwiperArrowPattern() = default;
+  ~SwiperArrowPattern() override = default;
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<SwiperArrowLayoutProperty>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<SwiperArrowLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<SwiperArrowLayoutAlgorithm>();
+  }
 
-    RefPtr<FrameNode> GetSwiperNode() const
-    {
-        auto host = GetHost();
-        CHECK_NULL_RETURN(host, nullptr);
-        auto swiperNode = host->GetParent();
-        CHECK_NULL_RETURN(swiperNode, nullptr);
-        return DynamicCast<FrameNode>(swiperNode);
-    }
+  RefPtr<FrameNode> GetSwiperNode() const {
+    auto host = GetHost();
+    CHECK_NULL_RETURN(host, nullptr);
+    auto swiperNode = host->GetParent();
+    CHECK_NULL_RETURN(swiperNode, nullptr);
+    return DynamicCast<FrameNode>(swiperNode);
+  }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        auto pipelineContext = PipelineBase::GetCurrentContext();
-        CHECK_NULL_RETURN(pipelineContext, FocusPattern());
-        auto swiperTheme = pipelineContext->GetTheme<SwiperIndicatorTheme>();
-        CHECK_NULL_RETURN(swiperTheme, FocusPattern());
-        FocusPaintParam paintParam;
-        paintParam.SetPaintColor(swiperTheme->GetFocusedColor());
-        paintParam.SetPaintWidth(swiperTheme->GetFocusedBorderWidth());
-        return { FocusType::NODE, true, FocusStyleType::INNER_BORDER, paintParam };
-    }
+  FocusPattern GetFocusPattern() const override {
+    auto pipelineContext = PipelineBase::GetCurrentContext();
+    CHECK_NULL_RETURN(pipelineContext, FocusPattern());
+    auto swiperTheme = pipelineContext->GetTheme<SwiperIndicatorTheme>();
+    CHECK_NULL_RETURN(swiperTheme, FocusPattern());
+    FocusPaintParam paintParam;
+    paintParam.SetPaintColor(swiperTheme->GetFocusedColor());
+    paintParam.SetPaintWidth(swiperTheme->GetFocusedBorderWidth());
+    return {FocusType::NODE, true, FocusStyleType::INNER_BORDER, paintParam};
+  }
 
-    RefPtr<SwiperArrowLayoutProperty> GetSwiperArrowLayoutProperty() const
-    {
-        auto host = GetHost();
-        CHECK_NULL_RETURN(host, nullptr);
-        auto swiperArrowLayoutProperty = host->GetLayoutProperty<SwiperArrowLayoutProperty>();
-        CHECK_NULL_RETURN(swiperArrowLayoutProperty, nullptr);
-        return swiperArrowLayoutProperty;
-    }
+  RefPtr<SwiperArrowLayoutProperty> GetSwiperArrowLayoutProperty() const {
+    auto host = GetHost();
+    CHECK_NULL_RETURN(host, nullptr);
+    auto swiperArrowLayoutProperty =
+        host->GetLayoutProperty<SwiperArrowLayoutProperty>();
+    CHECK_NULL_RETURN(swiperArrowLayoutProperty, nullptr);
+    return swiperArrowLayoutProperty;
+  }
 
-    void ButtonOnHover(RefPtr<FrameNode> buttonNode, bool isHovered);
-    void SetButtonVisible(bool visible);
-    void DumpAdvanceInfo() override;
+  void ButtonOnHover(RefPtr<FrameNode> buttonNode, bool isHovered);
+  void SetButtonVisible(bool visible);
+  void DumpAdvanceInfo() override;
+
 private:
-    void OnModifyDone() override;
-    void InitNavigationArrow();
-    void InitSwiperChangeEvent(const RefPtr<SwiperEventHub>& swiperEventHub);
-    void InitButtonEvent();
-    void UpdateButtonNode(int32_t index);
-    void ButtonTouchEvent(RefPtr<FrameNode> buttonNode, TouchType touchType);
-    void ButtonClickEvent();
-    void UpdateArrowContent();
-    void InitOnKeyEvent();
-    bool OnKeyEvent(const KeyEvent& event);
-    void OnClick() const;
+  void OnModifyDone() override;
+  void InitNavigationArrow();
+  void InitSwiperChangeEvent(const RefPtr<SwiperEventHub> &swiperEventHub);
+  void InitButtonEvent();
+  void UpdateButtonNode(int32_t index);
+  void ButtonTouchEvent(RefPtr<FrameNode> buttonNode, TouchType touchType);
+  void ButtonClickEvent();
+  void UpdateArrowContent();
+  void InitOnKeyEvent();
+  bool OnKeyEvent(const KeyEvent &event);
+  void OnClick() const;
 
-    int32_t TotalCount() const;
-    RefPtr<ClickEvent> buttonClickListenr_;
-    RefPtr<TouchEventImpl> buttonTouchListenr_;
-    RefPtr<InputEvent> buttonOnHoverListenr_;
-    std::shared_ptr<ChangeEvent> swiperChangeEvent_;
+  int32_t TotalCount() const;
+  RefPtr<ClickEvent> buttonClickListenr_;
+  RefPtr<TouchEventImpl> buttonTouchListenr_;
+  RefPtr<InputEvent> buttonOnHoverListenr_;
+  std::shared_ptr<ChangeEvent> swiperChangeEvent_;
 
-    int32_t index_ = 0;
-    bool isFirstCreate_ = true;
-    Color hoverBeginColor_ = Color::TRANSPARENT;
-    Color backgroundColor_ = Color::TRANSPARENT;
-    bool isTouch_ = false;
-    bool isHover_ = false;
-    bool isVisible_ = false;
-    bool hoverOnClickFlag_ = false;
-    ACE_DISALLOW_COPY_AND_MOVE(SwiperArrowPattern);
-    void UpdateArrowContentByImage(RefPtr<FrameNode>& buttonNode,
-        RefPtr<SwiperArrowLayoutProperty>& swiperArrowLayoutProperty);
-    void UpdateArrowContentBySymbol(RefPtr<FrameNode>& buttonNode,
-        RefPtr<SwiperArrowLayoutProperty>& swiperArrowLayoutProperty);
+  int32_t index_ = 0;
+  bool isFirstCreate_ = true;
+  Color hoverBeginColor_ = Color::TRANSPARENT;
+  Color backgroundColor_ = Color::TRANSPARENT;
+  bool isTouch_ = false;
+  bool isHover_ = false;
+  bool isVisible_ = false;
+  bool hoverOnClickFlag_ = false;
+  ACE_DISALLOW_COPY_AND_MOVE(SwiperArrowPattern);
+  void UpdateArrowContentByImage(
+      RefPtr<FrameNode> &buttonNode,
+      RefPtr<SwiperArrowLayoutProperty> &swiperArrowLayoutProperty);
+  void UpdateArrowContentBySymbol(
+      RefPtr<FrameNode> &buttonNode,
+      RefPtr<SwiperArrowLayoutProperty> &swiperArrowLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 

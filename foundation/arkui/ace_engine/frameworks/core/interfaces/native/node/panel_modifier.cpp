@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 #include "core/interfaces/native/node/panel_modifier.h"
-#include "core/pipeline/base/element_register.h"
+#include "core/components/common/layout/constants.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/panel/sliding_panel_model_ng.h"
-#include "core/components/common/layout/constants.h"
+#include "core/pipeline/base/element_register.h"
 
 namespace OHOS::Ace::NG {
 constexpr int32_t DEFAULT_PANEL_MODE = 1;
@@ -25,177 +25,193 @@ constexpr uint32_t DEFAULT_PANEL_BACKGROUND_COLOR = 0x08182431;
 constexpr int32_t DEFAULT_PANEL_TYPE = 1;
 constexpr double DEFAULT_CUSTOM_HEIGHT = 0;
 
-void SetPanelMode(ArkUINodeHandle node, int32_t value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto mode = static_cast<PanelMode>(value);
-    SlidingPanelModelNG::SetPanelMode(frameNode, mode);
+void SetPanelMode(ArkUINodeHandle node, int32_t value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto mode = static_cast<PanelMode>(value);
+  SlidingPanelModelNG::SetPanelMode(frameNode, mode);
 }
 
-void ResetPanelMode(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto mode = static_cast<PanelMode>(DEFAULT_PANEL_MODE);
-    SlidingPanelModelNG::SetPanelMode(frameNode, mode);
+void ResetPanelMode(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto mode = static_cast<PanelMode>(DEFAULT_PANEL_MODE);
+  SlidingPanelModelNG::SetPanelMode(frameNode, mode);
 }
 
-void SetPanelFullHeight(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SlidingPanelModelNG::SetPanelFullHeight(frameNode, Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit)));
+void SetPanelFullHeight(ArkUINodeHandle node, ArkUI_Float32 value, int unit) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SlidingPanelModelNG::SetPanelFullHeight(
+      frameNode, Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit)));
 }
-void ResetPanelFullHeight(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SlidingPanelModelNG::ResetPanelFullHeight(frameNode);
-}
-
-void SetPanelHalfHeight(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SlidingPanelModelNG::SetPanelHalfHeight(frameNode, Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit)));
-}
-void ResetPanelHalfHeight(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SlidingPanelModelNG::ResetPanelHalfHeight(frameNode);
+void ResetPanelFullHeight(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SlidingPanelModelNG::ResetPanelFullHeight(frameNode);
 }
 
-void SetPanelMiniHeight(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SlidingPanelModelNG::SetPanelMiniHeight(frameNode, Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit)));
+void SetPanelHalfHeight(ArkUINodeHandle node, ArkUI_Float32 value, int unit) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SlidingPanelModelNG::SetPanelHalfHeight(
+      frameNode, Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit)));
+}
+void ResetPanelHalfHeight(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SlidingPanelModelNG::ResetPanelHalfHeight(frameNode);
 }
 
-void ResetPanelMiniHeight(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SlidingPanelModelNG::SetPanelMiniHeight(frameNode, Dimension(DEFAULT_HEIGHT, DimensionUnit::VP));
+void SetPanelMiniHeight(ArkUINodeHandle node, ArkUI_Float32 value, int unit) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SlidingPanelModelNG::SetPanelMiniHeight(
+      frameNode, Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit)));
 }
 
-void SetPanelBackgroundMask(ArkUINodeHandle node, uint32_t color)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SlidingPanelModelNG::SetPanelBackgroundMask(frameNode, Color(color));
+void ResetPanelMiniHeight(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SlidingPanelModelNG::SetPanelMiniHeight(
+      frameNode, Dimension(DEFAULT_HEIGHT, DimensionUnit::VP));
 }
 
-void ResetPanelBackgroundMask(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SlidingPanelModelNG::SetPanelBackgroundMask(frameNode, Color(DEFAULT_PANEL_BACKGROUND_COLOR));
+void SetPanelBackgroundMask(ArkUINodeHandle node, uint32_t color) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SlidingPanelModelNG::SetPanelBackgroundMask(frameNode, Color(color));
 }
 
-void SetPanelType(ArkUINodeHandle node, int32_t value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto type = static_cast<PanelType>(value);
-    SlidingPanelModelNG::SetPanelType(frameNode, type);
+void ResetPanelBackgroundMask(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SlidingPanelModelNG::SetPanelBackgroundMask(
+      frameNode, Color(DEFAULT_PANEL_BACKGROUND_COLOR));
 }
 
-void ResetPanelType(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto type = static_cast<PanelType>(DEFAULT_PANEL_TYPE);
-    SlidingPanelModelNG::SetPanelType(frameNode, type);
+void SetPanelType(ArkUINodeHandle node, int32_t value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto type = static_cast<PanelType>(value);
+  SlidingPanelModelNG::SetPanelType(frameNode, type);
 }
 
-void SetPanelCustomHeight(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SlidingPanelModelNG::SetPanelCustomHeight(
-        frameNode, CalcDimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit)));
+void ResetPanelType(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto type = static_cast<PanelType>(DEFAULT_PANEL_TYPE);
+  SlidingPanelModelNG::SetPanelType(frameNode, type);
 }
 
-void SetPanelCustomHeightByString(ArkUINodeHandle node, const char* value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SlidingPanelModelNG::SetPanelCustomHeight(frameNode, CalcDimension(value));
+void SetPanelCustomHeight(ArkUINodeHandle node, ArkUI_Float32 value, int unit) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SlidingPanelModelNG::SetPanelCustomHeight(
+      frameNode,
+      CalcDimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit)));
 }
 
-void ResetPanelCustomHeight(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SlidingPanelModelNG::SetPanelCustomHeight(frameNode, CalcDimension(DEFAULT_CUSTOM_HEIGHT));
+void SetPanelCustomHeightByString(ArkUINodeHandle node, const char *value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SlidingPanelModelNG::SetPanelCustomHeight(frameNode, CalcDimension(value));
 }
 
-void SetShowCloseIcon(ArkUINodeHandle node, ArkUI_Bool value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SlidingPanelModelNG::SetShowCloseIcon(frameNode, value);
+void ResetPanelCustomHeight(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SlidingPanelModelNG::SetPanelCustomHeight(
+      frameNode, CalcDimension(DEFAULT_CUSTOM_HEIGHT));
 }
 
-void ResetShowCloseIcon(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SlidingPanelModelNG::SetShowCloseIcon(frameNode, false);
+void SetShowCloseIcon(ArkUINodeHandle node, ArkUI_Bool value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SlidingPanelModelNG::SetShowCloseIcon(frameNode, value);
 }
 
-void SetDragBar(ArkUINodeHandle node, ArkUI_Bool value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SlidingPanelModelNG::SetHasDragBar(frameNode, value);
+void ResetShowCloseIcon(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SlidingPanelModelNG::SetShowCloseIcon(frameNode, false);
 }
 
-void ResetDragBar(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SlidingPanelModelNG::SetHasDragBar(frameNode, true);
+void SetDragBar(ArkUINodeHandle node, ArkUI_Bool value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SlidingPanelModelNG::SetHasDragBar(frameNode, value);
 }
 
-void SetShow(ArkUINodeHandle node, ArkUI_Bool value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SlidingPanelModelNG::SetIsShow(frameNode, value);
+void ResetDragBar(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SlidingPanelModelNG::SetHasDragBar(frameNode, true);
 }
 
-void ResetShow(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SlidingPanelModelNG::SetIsShow(frameNode, true);
+void SetShow(ArkUINodeHandle node, ArkUI_Bool value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SlidingPanelModelNG::SetIsShow(frameNode, value);
+}
+
+void ResetShow(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SlidingPanelModelNG::SetIsShow(frameNode, true);
 }
 
 namespace NodeModifier {
-const ArkUIPanelModifier* GetPanelModifier()
-{
-    static const ArkUIPanelModifier modifier = { SetPanelMode, ResetPanelMode, SetPanelFullHeight,
-        ResetPanelFullHeight, SetPanelHalfHeight, ResetPanelHalfHeight, SetPanelMiniHeight, ResetPanelMiniHeight,
-        SetPanelBackgroundMask, ResetPanelBackgroundMask, SetPanelType, ResetPanelType, SetPanelCustomHeight,
-        SetPanelCustomHeightByString, ResetPanelCustomHeight, SetShowCloseIcon, ResetShowCloseIcon, SetDragBar,
-        ResetDragBar, SetShow, ResetShow };
+const ArkUIPanelModifier *GetPanelModifier() {
+  static const ArkUIPanelModifier modifier = {SetPanelMode,
+                                              ResetPanelMode,
+                                              SetPanelFullHeight,
+                                              ResetPanelFullHeight,
+                                              SetPanelHalfHeight,
+                                              ResetPanelHalfHeight,
+                                              SetPanelMiniHeight,
+                                              ResetPanelMiniHeight,
+                                              SetPanelBackgroundMask,
+                                              ResetPanelBackgroundMask,
+                                              SetPanelType,
+                                              ResetPanelType,
+                                              SetPanelCustomHeight,
+                                              SetPanelCustomHeightByString,
+                                              ResetPanelCustomHeight,
+                                              SetShowCloseIcon,
+                                              ResetShowCloseIcon,
+                                              SetDragBar,
+                                              ResetDragBar,
+                                              SetShow,
+                                              ResetShow};
 
-    return &modifier;
+  return &modifier;
 }
 
-const CJUIPanelModifier* GetCJUIPanelModifier()
-{
-    static const CJUIPanelModifier modifier = { SetPanelMode, ResetPanelMode, SetPanelFullHeight,
-        ResetPanelFullHeight, SetPanelHalfHeight, ResetPanelHalfHeight, SetPanelMiniHeight, ResetPanelMiniHeight,
-        SetPanelBackgroundMask, ResetPanelBackgroundMask, SetPanelType, ResetPanelType, SetPanelCustomHeight,
-        SetPanelCustomHeightByString, ResetPanelCustomHeight, SetShowCloseIcon, ResetShowCloseIcon, SetDragBar,
-        ResetDragBar, SetShow, ResetShow };
+const CJUIPanelModifier *GetCJUIPanelModifier() {
+  static const CJUIPanelModifier modifier = {SetPanelMode,
+                                             ResetPanelMode,
+                                             SetPanelFullHeight,
+                                             ResetPanelFullHeight,
+                                             SetPanelHalfHeight,
+                                             ResetPanelHalfHeight,
+                                             SetPanelMiniHeight,
+                                             ResetPanelMiniHeight,
+                                             SetPanelBackgroundMask,
+                                             ResetPanelBackgroundMask,
+                                             SetPanelType,
+                                             ResetPanelType,
+                                             SetPanelCustomHeight,
+                                             SetPanelCustomHeightByString,
+                                             ResetPanelCustomHeight,
+                                             SetShowCloseIcon,
+                                             ResetShowCloseIcon,
+                                             SetDragBar,
+                                             ResetDragBar,
+                                             SetShow,
+                                             ResetShow};
 
-    return &modifier;
+  return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

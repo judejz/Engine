@@ -20,34 +20,29 @@
 namespace OHOS {
 namespace Rosen {
 SurfaceFrameOhosRaster::SurfaceFrameOhosRaster(int32_t width, int32_t height)
-    : buffer_(nullptr)
-{
-    requestConfig_.width = width;
-    requestConfig_.height = height;
-    flushConfig_.damage.w = width;
-    flushConfig_.damage.h = height;
+    : buffer_(nullptr) {
+  requestConfig_.width = width;
+  requestConfig_.height = height;
+  flushConfig_.damage.w = width;
+  flushConfig_.damage.h = height;
 }
 
-SurfaceFrameOhosRaster::~SurfaceFrameOhosRaster()
-{
+SurfaceFrameOhosRaster::~SurfaceFrameOhosRaster() {}
+
+void SurfaceFrameOhosRaster::SetDamageRegion(int32_t left, int32_t top,
+                                             int32_t width, int32_t height) {
+  flushConfig_.damage.x = left;
+  flushConfig_.damage.y = top;
+  flushConfig_.damage.w = width;
+  flushConfig_.damage.h = height;
 }
 
-void SurfaceFrameOhosRaster::SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height)
-{
-    flushConfig_.damage.x = left;
-    flushConfig_.damage.y = top;
-    flushConfig_.damage.w = width;
-    flushConfig_.damage.h = height;
+void SurfaceFrameOhosRaster::SetColorSpace(GraphicColorGamut colorSpace) {
+  colorSpace_ = colorSpace;
 }
 
-void SurfaceFrameOhosRaster::SetColorSpace(GraphicColorGamut colorSpace)
-{
-    colorSpace_ = colorSpace;
-}
-
-GraphicColorGamut SurfaceFrameOhosRaster::GetColorSpace() const
-{
-    return colorSpace_;
+GraphicColorGamut SurfaceFrameOhosRaster::GetColorSpace() const {
+  return colorSpace_;
 }
 } // namespace Rosen
 } // namespace OHOS

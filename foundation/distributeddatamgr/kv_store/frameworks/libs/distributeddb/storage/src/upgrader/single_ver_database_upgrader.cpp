@@ -19,55 +19,54 @@
 #include "version.h"
 
 namespace DistributedDB {
-int SingleVerDatabaseUpgrader::Upgrade()
-{
-    int errCode = GetDatabaseVersion(dbVersion_);
-    if (errCode != E_OK) {
-        LOGE("[SingleUp][Upgrade] GetVersion error:%d.", errCode);
-        return errCode;
-    }
-    if (dbVersion_ > SINGLE_VER_STORE_VERSION_CURRENT) {
-        LOGE("[SingleUp][Upgrade] DbVersion=%d is newer.", dbVersion_);
-        return -E_VERSION_NOT_SUPPORT;
-    }
-    if (dbVersion_ != SINGLE_VER_STORE_VERSION_CURRENT) {
-        LOGI("[SingleUp][Upgrade] from %d to %d.", dbVersion_, SINGLE_VER_STORE_VERSION_CURRENT);
-    }
-    errCode = BeginUpgrade();
-    if (errCode != E_OK) {
-        LOGE("[SingleUp][Upgrade] Begin error:%d.", errCode);
-        return errCode;
-    }
-    errCode = ExecuteUpgrade();
-    if (errCode != E_OK) {
-        LOGE("[SingleUp][Upgrade] Execute error:%d.", errCode);
-        EndUpgrade(false);
-        return errCode;
-    }
+int SingleVerDatabaseUpgrader::Upgrade() {
+  int errCode = GetDatabaseVersion(dbVersion_);
+  if (errCode != E_OK) {
+    LOGE("[SingleUp][Upgrade] GetVersion error:%d.", errCode);
+    return errCode;
+  }
+  if (dbVersion_ > SINGLE_VER_STORE_VERSION_CURRENT) {
+    LOGE("[SingleUp][Upgrade] DbVersion=%d is newer.", dbVersion_);
+    return -E_VERSION_NOT_SUPPORT;
+  }
+  if (dbVersion_ != SINGLE_VER_STORE_VERSION_CURRENT) {
+    LOGI("[SingleUp][Upgrade] from %d to %d.", dbVersion_,
+         SINGLE_VER_STORE_VERSION_CURRENT);
+  }
+  errCode = BeginUpgrade();
+  if (errCode != E_OK) {
+    LOGE("[SingleUp][Upgrade] Begin error:%d.", errCode);
+    return errCode;
+  }
+  errCode = ExecuteUpgrade();
+  if (errCode != E_OK) {
+    LOGE("[SingleUp][Upgrade] Execute error:%d.", errCode);
+    EndUpgrade(false);
+    return errCode;
+  }
 
-    if (dbVersion_ < SINGLE_VER_STORE_VERSION_CURRENT) {
-        errCode = SetDatabaseVersion(SINGLE_VER_STORE_VERSION_CURRENT);
-        if (errCode != E_OK) {
-            LOGE("[SingleUp][Upgrade] SetVersion error:%d.", errCode);
-            EndUpgrade(false);
-            return errCode;
-        }
-    }
-
-    errCode = EndUpgrade(true);
+  if (dbVersion_ < SINGLE_VER_STORE_VERSION_CURRENT) {
+    errCode = SetDatabaseVersion(SINGLE_VER_STORE_VERSION_CURRENT);
     if (errCode != E_OK) {
-        LOGE("[SingleUp][Upgrade] End error:%d.", errCode);
-        return errCode;
+      LOGE("[SingleUp][Upgrade] SetVersion error:%d.", errCode);
+      EndUpgrade(false);
+      return errCode;
     }
+  }
 
-    return E_OK;
+  errCode = EndUpgrade(true);
+  if (errCode != E_OK) {
+    LOGE("[SingleUp][Upgrade] End error:%d.", errCode);
+    return errCode;
+  }
+
+  return E_OK;
 }
 
-int SingleVerDatabaseUpgrader::ExecuteUpgrade()
-{
-    if (dbVersion_ <= SINGLE_VER_STORE_VERSION_CURRENT) {
-        return UpgradeFromDatabaseVersion(dbVersion_);
-    }
-    return E_OK;
+int SingleVerDatabaseUpgrader::ExecuteUpgrade() {
+  if (dbVersion_ <= SINGLE_VER_STORE_VERSION_CURRENT) {
+    return UpgradeFromDatabaseVersion(dbVersion_);
+  }
+  return E_OK;
 }
 } // namespace DistributedDB

@@ -31,102 +31,109 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderSvgCircle::Paint(RenderContext& context, const Offset& offset)
-{
-    const auto renderContext = static_cast<RosenRenderContext*>(&context);
-    auto rsNode = renderContext->GetRSNode();
-    auto canvas = renderContext->GetCanvas();
-    if (!canvas) {
-        LOGE("Paint canvas is null");
-        return;
-    }
-    if (rsNode && NeedTransform()) {
-        auto [transform, pivotX, pivotY] = GetRawTransformInfo();
-        rsNode->SetPivot(pivotX, pivotY);
-        RosenRenderTransform::SyncTransformToRsNode(rsNode, transform);
-    }
+void RosenRenderSvgCircle::Paint(RenderContext &context, const Offset &offset) {
+  const auto renderContext = static_cast<RosenRenderContext *>(&context);
+  auto rsNode = renderContext->GetRSNode();
+  auto canvas = renderContext->GetCanvas();
+  if (!canvas) {
+    LOGE("Paint canvas is null");
+    return;
+  }
+  if (rsNode && NeedTransform()) {
+    auto [transform, pivotX, pivotY] = GetRawTransformInfo();
+    rsNode->SetPivot(pivotX, pivotY);
+    RosenRenderTransform::SyncTransformToRsNode(rsNode, transform);
+  }
 
 #ifndef USE_ROSEN_DRAWING
-    SkAutoCanvasRestore save(canvas, false);
-    PaintMaskLayer(context, offset, offset);
+  SkAutoCanvasRestore save(canvas, false);
+  PaintMaskLayer(context, offset, offset);
 
-    SkPath path;
-    path.addCircle(ConvertDimensionToPx(cx_, LengthType::HORIZONTAL), ConvertDimensionToPx(cy_, LengthType::VERTICAL),
-        ConvertDimensionToPx(r_, LengthType::OTHER));
+  SkPath path;
+  path.addCircle(ConvertDimensionToPx(cx_, LengthType::HORIZONTAL),
+                 ConvertDimensionToPx(cy_, LengthType::VERTICAL),
+                 ConvertDimensionToPx(r_, LengthType::OTHER));
 #else
-    RSAutoCanvasRestore save(*canvas, false);
-    PaintMaskLayer(context, offset, offset);
+  RSAutoCanvasRestore save(*canvas, false);
+  PaintMaskLayer(context, offset, offset);
 
-    RSRecordingPath path;
-    path.AddCircle(ConvertDimensionToPx(cx_, LengthType::HORIZONTAL), ConvertDimensionToPx(cy_, LengthType::VERTICAL),
-        ConvertDimensionToPx(r_, LengthType::OTHER));
+  RSRecordingPath path;
+  path.AddCircle(ConvertDimensionToPx(cx_, LengthType::HORIZONTAL),
+                 ConvertDimensionToPx(cy_, LengthType::VERTICAL),
+                 ConvertDimensionToPx(r_, LengthType::OTHER));
 #endif
 
-    UpdateGradient(fillState_);
+  UpdateGradient(fillState_);
 
-    RenderInfo renderInfo = { AceType::Claim(this), offset, opacity_, true };
-    RosenSvgPainter::SetFillStyle(canvas, path, fillState_, renderInfo);
-    RosenSvgPainter::SetStrokeStyle(canvas, path, strokeState_, renderInfo);
+  RenderInfo renderInfo = {AceType::Claim(this), offset, opacity_, true};
+  RosenSvgPainter::SetFillStyle(canvas, path, fillState_, renderInfo);
+  RosenSvgPainter::SetStrokeStyle(canvas, path, strokeState_, renderInfo);
 }
 
-void RosenRenderSvgCircle::PaintDirectly(RenderContext& context, const Offset& offset)
-{
-    auto canvas = static_cast<RosenRenderContext*>(&context)->GetCanvas();
-    if (!canvas) {
-        LOGE("Paint canvas is null");
-        return;
-    }
+void RosenRenderSvgCircle::PaintDirectly(RenderContext &context,
+                                         const Offset &offset) {
+  auto canvas = static_cast<RosenRenderContext *>(&context)->GetCanvas();
+  if (!canvas) {
+    LOGE("Paint canvas is null");
+    return;
+  }
 
 #ifndef USE_ROSEN_DRAWING
-    SkAutoCanvasRestore save(canvas, true);
-    if (NeedTransform()) {
-        canvas->concat(RosenSvgPainter::ToSkMatrix(GetTransformMatrix4Raw()));
-    }
-    PaintMaskLayer(context, offset, offset);
+  SkAutoCanvasRestore save(canvas, true);
+  if (NeedTransform()) {
+    canvas->concat(RosenSvgPainter::ToSkMatrix(GetTransformMatrix4Raw()));
+  }
+  PaintMaskLayer(context, offset, offset);
 
-    SkPath path;
-    path.addCircle(ConvertDimensionToPx(cx_, LengthType::HORIZONTAL), ConvertDimensionToPx(cy_, LengthType::VERTICAL),
-        ConvertDimensionToPx(r_, LengthType::OTHER));
+  SkPath path;
+  path.addCircle(ConvertDimensionToPx(cx_, LengthType::HORIZONTAL),
+                 ConvertDimensionToPx(cy_, LengthType::VERTICAL),
+                 ConvertDimensionToPx(r_, LengthType::OTHER));
 #else
-    RSAutoCanvasRestore save(*canvas, true);
-    if (NeedTransform()) {
-        canvas->ConcatMatrix(RosenSvgPainter::ToDrawingMatrix(GetTransformMatrix4Raw()));
-    }
-    PaintMaskLayer(context, offset, offset);
+  RSAutoCanvasRestore save(*canvas, true);
+  if (NeedTransform()) {
+    canvas->ConcatMatrix(
+        RosenSvgPainter::ToDrawingMatrix(GetTransformMatrix4Raw()));
+  }
+  PaintMaskLayer(context, offset, offset);
 
-    RSRecordingPath path;
-    path.AddCircle(ConvertDimensionToPx(cx_, LengthType::HORIZONTAL), ConvertDimensionToPx(cy_, LengthType::VERTICAL),
-        ConvertDimensionToPx(r_, LengthType::OTHER));
+  RSRecordingPath path;
+  path.AddCircle(ConvertDimensionToPx(cx_, LengthType::HORIZONTAL),
+                 ConvertDimensionToPx(cy_, LengthType::VERTICAL),
+                 ConvertDimensionToPx(r_, LengthType::OTHER));
 #endif
-    UpdateGradient(fillState_);
-    RosenSvgPainter::SetFillStyle(canvas, path, fillState_, opacity_);
-    RosenSvgPainter::SetStrokeStyle(canvas, path, strokeState_, opacity_);
+  UpdateGradient(fillState_);
+  RosenSvgPainter::SetFillStyle(canvas, path, fillState_, opacity_);
+  RosenSvgPainter::SetStrokeStyle(canvas, path, strokeState_, opacity_);
 }
 
-void RosenRenderSvgCircle::UpdateMotion(const std::string& path, const std::string& rotate, double percent)
-{
-    auto rsNode = GetRSNode();
-    if (!rsNode) {
-        LOGE("transformLayer is null");
-        return;
-    }
-    RosenSvgPainter::UpdateMotionMatrix(rsNode, path, rotate, percent);
+void RosenRenderSvgCircle::UpdateMotion(const std::string &path,
+                                        const std::string &rotate,
+                                        double percent) {
+  auto rsNode = GetRSNode();
+  if (!rsNode) {
+    LOGE("transformLayer is null");
+    return;
+  }
+  RosenSvgPainter::UpdateMotionMatrix(rsNode, path, rotate, percent);
 }
 
-Rect RosenRenderSvgCircle::GetPaintBounds(const Offset& offset)
-{
+Rect RosenRenderSvgCircle::GetPaintBounds(const Offset &offset) {
 #ifndef USE_ROSEN_DRAWING
-    SkPath path;
-    path.addCircle(ConvertDimensionToPx(cx_, LengthType::HORIZONTAL), ConvertDimensionToPx(cy_, LengthType::VERTICAL),
-        ConvertDimensionToPx(r_, LengthType::OTHER));
-    auto& bounds = path.getBounds();
-    return Rect(bounds.left(), bounds.top(), bounds.width(), bounds.height());
+  SkPath path;
+  path.addCircle(ConvertDimensionToPx(cx_, LengthType::HORIZONTAL),
+                 ConvertDimensionToPx(cy_, LengthType::VERTICAL),
+                 ConvertDimensionToPx(r_, LengthType::OTHER));
+  auto &bounds = path.getBounds();
+  return Rect(bounds.left(), bounds.top(), bounds.width(), bounds.height());
 #else
-    RSPath path;
-    path.AddCircle(ConvertDimensionToPx(cx_, LengthType::HORIZONTAL), ConvertDimensionToPx(cy_, LengthType::VERTICAL),
-        ConvertDimensionToPx(r_, LengthType::OTHER));
-    auto bounds = path.GetBounds();
-    return Rect(bounds.GetLeft(), bounds.GetTop(), bounds.GetWidth(), bounds.GetHeight());
+  RSPath path;
+  path.AddCircle(ConvertDimensionToPx(cx_, LengthType::HORIZONTAL),
+                 ConvertDimensionToPx(cy_, LengthType::VERTICAL),
+                 ConvertDimensionToPx(r_, LengthType::OTHER));
+  auto bounds = path.GetBounds();
+  return Rect(bounds.GetLeft(), bounds.GetTop(), bounds.GetWidth(),
+              bounds.GetHeight());
 #endif
 }
 

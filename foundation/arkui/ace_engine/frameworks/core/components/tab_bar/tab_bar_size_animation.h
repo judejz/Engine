@@ -23,43 +23,42 @@
 namespace OHOS::Ace {
 
 class TabBarSizeAnimation : public virtual AceType {
-    DECLARE_ACE_TYPE(TabBarSizeAnimation, AceType)
+  DECLARE_ACE_TYPE(TabBarSizeAnimation, AceType)
 public:
-    void Initialize(const WeakPtr<PipelineContext>& context);
-    void Start(const WeakPtr<RenderNode>& tabBar, int32_t from, int32_t to);
+  void Initialize(const WeakPtr<PipelineContext> &context);
+  void Start(const WeakPtr<RenderNode> &tabBar, int32_t from, int32_t to);
 
 private:
-    struct ItemAnimationProp {
-        constexpr ItemAnimationProp() = default;
-        constexpr ItemAnimationProp(Dimension fontSize, double opacity) : fontSize(fontSize), opacity(opacity) {}
-        constexpr ItemAnimationProp operator+(const ItemAnimationProp& prop) const
-        {
-            return { fontSize + prop.fontSize, opacity + prop.opacity };
-        }
-        constexpr ItemAnimationProp operator-(const ItemAnimationProp& prop) const
-        {
-            return { fontSize - prop.fontSize, opacity - prop.opacity };
-        }
-        constexpr ItemAnimationProp operator*(double value) const
-        {
-            return { fontSize * value, opacity * value };
-        }
+  struct ItemAnimationProp {
+    constexpr ItemAnimationProp() = default;
+    constexpr ItemAnimationProp(Dimension fontSize, double opacity)
+        : fontSize(fontSize), opacity(opacity) {}
+    constexpr ItemAnimationProp operator+(const ItemAnimationProp &prop) const {
+      return {fontSize + prop.fontSize, opacity + prop.opacity};
+    }
+    constexpr ItemAnimationProp operator-(const ItemAnimationProp &prop) const {
+      return {fontSize - prop.fontSize, opacity - prop.opacity};
+    }
+    constexpr ItemAnimationProp operator*(double value) const {
+      return {fontSize * value, opacity * value};
+    }
 
-        Dimension fontSize;
-        double opacity = 0;
-    };
+    Dimension fontSize;
+    double opacity = 0;
+  };
 
-    void ChangeItemProp(const RefPtr<RenderText>& layoutCallback, const ItemAnimationProp& animationProp);
+  void ChangeItemProp(const RefPtr<RenderText> &layoutCallback,
+                      const ItemAnimationProp &animationProp);
 
-    // animation control
-    RefPtr<Animator> controller_;
-    RefPtr<CurveAnimation<ItemAnimationProp>> onFocusTranslate_;
-    RefPtr<CurveAnimation<ItemAnimationProp>> onBlurTranslate_;
+  // animation control
+  RefPtr<Animator> controller_;
+  RefPtr<CurveAnimation<ItemAnimationProp>> onFocusTranslate_;
+  RefPtr<CurveAnimation<ItemAnimationProp>> onBlurTranslate_;
 
-    RefPtr<RenderText> onFocusItemText_;
-    RefPtr<RenderText> onBlurItemText_;
+  RefPtr<RenderText> onFocusItemText_;
+  RefPtr<RenderText> onBlurItemText_;
 
-    std::function<void()> layoutCallback_;
+  std::function<void()> layoutCallback_;
 };
 
 } // namespace OHOS::Ace

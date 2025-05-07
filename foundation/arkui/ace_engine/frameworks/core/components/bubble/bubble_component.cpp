@@ -21,14 +21,12 @@
 #include "core/components/bubble/render_bubble.h"
 
 namespace OHOS::Ace {
-RefPtr<Element> BubbleComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<BubbleElement>();
+RefPtr<Element> BubbleComponent::CreateElement() {
+  return AceType::MakeRefPtr<BubbleElement>();
 }
 
-RefPtr<RenderNode> BubbleComponent::CreateRenderNode()
-{
-    return RenderBubble::Create();
+RefPtr<RenderNode> BubbleComponent::CreateRenderNode() {
+  return RenderBubble::Create();
 }
 
 } // namespace OHOS::Ace

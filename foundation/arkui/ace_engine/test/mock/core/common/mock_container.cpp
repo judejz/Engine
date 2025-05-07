@@ -23,91 +23,59 @@ int32_t g_id = 0;
 } // namespace
 
 RefPtr<MockContainer> MockContainer::container_;
-bool Frontend::MaybeRelease()
-{
-    return AceType::MaybeRelease();
-}
+bool Frontend::MaybeRelease() { return AceType::MaybeRelease(); }
 
 Frontend::~Frontend() = default;
 
-int32_t Container::CurrentId()
-{
-    return g_id;
+int32_t Container::CurrentId() { return g_id; }
+
+int32_t Container::SafelyId() { return g_id; }
+
+int32_t Container::CurrentIdSafely() { return g_id; }
+
+RefPtr<Container> Container::GetActive() {
+  RefPtr<Container> activeContainer;
+  return activeContainer;
 }
 
-int32_t Container::SafelyId()
-{
-    return g_id;
+RefPtr<TaskExecutor> Container::CurrentTaskExecutor() {
+  return MockContainer::Current()->GetTaskExecutor();
 }
 
-int32_t Container::CurrentIdSafely()
-{
-    return g_id;
+RefPtr<TaskExecutor> Container::CurrentTaskExecutorSafely() {
+  return MockContainer::Current()->GetTaskExecutor();
 }
 
-RefPtr<Container> Container::GetActive()
-{
-    RefPtr<Container> activeContainer;
-    return activeContainer;
+RefPtr<TaskExecutor> Container::CurrentTaskExecutorSafelyWithCheck() {
+  return MockContainer::Current()->GetTaskExecutor();
 }
 
-RefPtr<TaskExecutor> Container::CurrentTaskExecutor()
-{
-    return MockContainer::Current()->GetTaskExecutor();
+void Container::UpdateCurrent(int32_t id) { g_id = id; }
+
+RefPtr<Container> Container::Current() { return MockContainer::Current(); }
+
+RefPtr<Container> Container::CurrentSafely() {
+  return MockContainer::Current();
 }
 
-RefPtr<TaskExecutor> Container::CurrentTaskExecutorSafely()
-{
-    return MockContainer::Current()->GetTaskExecutor();
+RefPtr<Container> Container::CurrentSafelyWithCheck() {
+  return MockContainer::Current();
 }
 
-RefPtr<TaskExecutor> Container::CurrentTaskExecutorSafelyWithCheck()
-{
-    return MockContainer::Current()->GetTaskExecutor();
+bool Container::Dump(const std::vector<std::string> & /* params */,
+                     std::vector<std::string> & /* info */) {
+  return true;
 }
 
-void Container::UpdateCurrent(int32_t id)
-{
-    g_id = id;
+void MockContainer::SetUp() {
+  container_ = AceType::MakeRefPtr<MockContainer>();
 }
 
-RefPtr<Container> Container::Current()
-{
-    return MockContainer::Current();
-}
+void MockContainer::TearDown() { container_ = nullptr; }
 
-RefPtr<Container> Container::CurrentSafely()
-{
-    return MockContainer::Current();
-}
+RefPtr<MockContainer> MockContainer::Current() { return container_; }
 
-RefPtr<Container> Container::CurrentSafelyWithCheck()
-{
-    return MockContainer::Current();
-}
-
-bool Container::Dump(const std::vector<std::string>& /* params */, std::vector<std::string>& /* info */)
-{
-    return true;
-}
-
-void MockContainer::SetUp()
-{
-    container_ = AceType::MakeRefPtr<MockContainer>();
-}
-
-void MockContainer::TearDown()
-{
-    container_ = nullptr;
-}
-
-RefPtr<MockContainer> MockContainer::Current()
-{
-    return container_;
-}
-
-RefPtr<Container> Container::GetContainer(int32_t containerId)
-{
-    return MockContainer::Current();
+RefPtr<Container> Container::GetContainer(int32_t containerId) {
+  return MockContainer::Current();
 }
 } // namespace OHOS::Ace

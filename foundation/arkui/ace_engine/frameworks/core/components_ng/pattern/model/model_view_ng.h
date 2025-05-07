@@ -25,25 +25,32 @@ namespace OHOS::Ace::NG {
 
 class ACE_EXPORT ModelViewNG : public ModelView {
 public:
-    void Create(const ModelViewContext& context) override;
-    void SetBackground(const std::string& value) override;
-    void SetModelSource(const std::string& value) override;
-    void SetHandleCameraMove(bool value) override;
-    void AddCustomRender(const std::shared_ptr<Render3D::CustomRenderDescriptor>& customRender) override;
-    void SetRenderWidth(Dimension& width) override;
-    void SetRenderHeight(Dimension& height) override;
-    void SetRenderFrameRate(float rate) override;
-    void SetShader(const std::string& path) override;
-    void AddShaderImageTexture(const std::string& path) override;
-    void AddShaderInputBuffer(const std::shared_ptr<Render3D::ShaderInputBuffer>& buffer) override;
-    std::optional<std::shared_ptr<Render3D::ShaderInputBuffer>> GetShaderInputBuffer() override;
+  void Create(const ModelViewContext &context) override;
+  void SetBackground(const std::string &value) override;
+  void SetModelSource(const std::string &value) override;
+  void SetHandleCameraMove(bool value) override;
+  void AddCustomRender(const std::shared_ptr<Render3D::CustomRenderDescriptor>
+                           &customRender) override;
+  void SetRenderWidth(Dimension &width) override;
+  void SetRenderHeight(Dimension &height) override;
+  void SetRenderFrameRate(float rate) override;
+  void SetShader(const std::string &path) override;
+  void AddShaderImageTexture(const std::string &path) override;
+  void AddShaderInputBuffer(
+      const std::shared_ptr<Render3D::ShaderInputBuffer> &buffer) override;
+  std::optional<std::shared_ptr<Render3D::ShaderInputBuffer>>
+  GetShaderInputBuffer() override;
 
-    static void AddShaderInputBuffer(FrameNode* frameNode, const std::shared_ptr<Render3D::ShaderInputBuffer>& buffer);
+  static void AddShaderInputBuffer(
+      FrameNode *frameNode,
+      const std::shared_ptr<Render3D::ShaderInputBuffer> &buffer);
+
 private:
-    // Camera and lights animations are done from the frontend with Animatable types.
-    WeakPtr<FrameNode> frameNode_;
-    ModelPosition cameraPosition_;
-    std::vector<RefPtr<ModelLight>> lights_;
+  // Camera and lights animations are done from the frontend with Animatable
+  // types.
+  WeakPtr<FrameNode> frameNode_;
+  ModelPosition cameraPosition_;
+  std::vector<RefPtr<ModelLight>> lights_;
 };
 
 } // namespace OHOS::Ace::NG

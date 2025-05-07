@@ -28,51 +28,51 @@ public:
  * @tc.desc: test UpdateSubTabBoard
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternUpdateSubTabBoard001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
-    auto pipeline = PipelineContext::GetCurrentContext();
-    auto tabContentFrameNode = AceType::DynamicCast<TabContentNode>(GetChildFrameNode(swiperNode_, 0));
-    auto tabContentPattern = tabContentFrameNode->GetPattern<TabContentPattern>();
-    tabBarPattern_->UpdateSubTabBoard(0);
-    EXPECT_EQ(swiperNode_->GetTag(), V2::SWIPER_ETS_TAG);
-    pipeline->fontScale_ = BIG_FONT_SIZE_SCALE;
-    tabBarPattern_->UpdateSubTabBoard(0);
+HWTEST_F(TabBarTestNg, TabBarPatternUpdateSubTabBoard001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
+  auto pipeline = PipelineContext::GetCurrentContext();
+  auto tabContentFrameNode =
+      AceType::DynamicCast<TabContentNode>(GetChildFrameNode(swiperNode_, 0));
+  auto tabContentPattern = tabContentFrameNode->GetPattern<TabContentPattern>();
+  tabBarPattern_->UpdateSubTabBoard(0);
+  EXPECT_EQ(swiperNode_->GetTag(), V2::SWIPER_ETS_TAG);
+  pipeline->fontScale_ = BIG_FONT_SIZE_SCALE;
+  tabBarPattern_->UpdateSubTabBoard(0);
 
-    EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::INDICATOR);
-    tabBarPattern_->SetSelectedMode(SelectedMode::BOARD, 0);
-    EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::BOARD);
-    pipeline->fontScale_ = LARGE_FONT_SIZE_SCALE;
-    tabBarPattern_->UpdateSubTabBoard(0);
-    EXPECT_EQ(tabBarPattern_->indicator_, 0);
+  EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::INDICATOR);
+  tabBarPattern_->SetSelectedMode(SelectedMode::BOARD, 0);
+  EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::BOARD);
+  pipeline->fontScale_ = LARGE_FONT_SIZE_SCALE;
+  tabBarPattern_->UpdateSubTabBoard(0);
+  EXPECT_EQ(tabBarPattern_->indicator_, 0);
 
-    tabBarPattern_->indicator_ = 1;
-    pipeline->fontScale_ = MAX_FONT_SIZE_SCALE;
-    tabBarPattern_->UpdateSubTabBoard(tabBarPattern_->indicator_);
-    EXPECT_EQ(tabBarPattern_->indicator_, 1);
+  tabBarPattern_->indicator_ = 1;
+  pipeline->fontScale_ = MAX_FONT_SIZE_SCALE;
+  tabBarPattern_->UpdateSubTabBoard(tabBarPattern_->indicator_);
+  EXPECT_EQ(tabBarPattern_->indicator_, 1);
 
-    IndicatorStyle style;
-    tabBarPattern_->SetIndicatorStyle(style, 1);
-    tabBarPattern_->UpdateSubTabBoard(tabBarPattern_->indicator_);
-    EXPECT_EQ(tabBarPattern_->indicator_, 1);
+  IndicatorStyle style;
+  tabBarPattern_->SetIndicatorStyle(style, 1);
+  tabBarPattern_->UpdateSubTabBoard(tabBarPattern_->indicator_);
+  EXPECT_EQ(tabBarPattern_->indicator_, 1);
 
-    tabBarLayoutProperty_->UpdateAxis(Axis::VERTICAL);
-    tabBarPattern_->UpdateSubTabBoard(tabBarPattern_->indicator_);
-    EXPECT_EQ(tabBarPattern_->indicator_, 1);
+  tabBarLayoutProperty_->UpdateAxis(Axis::VERTICAL);
+  tabBarPattern_->UpdateSubTabBoard(tabBarPattern_->indicator_);
+  EXPECT_EQ(tabBarPattern_->indicator_, 1);
 
-    tabBarLayoutProperty_->UpdateAxis(Axis::HORIZONTAL);
-    tabBarPattern_->UpdateSubTabBoard(tabBarPattern_->indicator_);
-    EXPECT_EQ(tabBarPattern_->indicator_, 1);
+  tabBarLayoutProperty_->UpdateAxis(Axis::HORIZONTAL);
+  tabBarPattern_->UpdateSubTabBoard(tabBarPattern_->indicator_);
+  EXPECT_EQ(tabBarPattern_->indicator_, 1);
 
-    tabBarPattern_->indicator_ = 0;
-    tabBarPattern_->tabBarStyles_[0] = TabBarStyle::SUBTABBATSTYLE;
-    tabBarPattern_->selectedModes_[0] = SelectedMode::BOARD;
-    tabBarLayoutProperty_->UpdateAxis(Axis::HORIZONTAL);
-    tabBarPattern_->UpdateSubTabBoard(tabBarPattern_->indicator_);
-    EXPECT_EQ(tabBarPattern_->indicator_, 0);
-    pipeline->fontScale_ = 1.f;
+  tabBarPattern_->indicator_ = 0;
+  tabBarPattern_->tabBarStyles_[0] = TabBarStyle::SUBTABBATSTYLE;
+  tabBarPattern_->selectedModes_[0] = SelectedMode::BOARD;
+  tabBarLayoutProperty_->UpdateAxis(Axis::HORIZONTAL);
+  tabBarPattern_->UpdateSubTabBoard(tabBarPattern_->indicator_);
+  EXPECT_EQ(tabBarPattern_->indicator_, 0);
+  pipeline->fontScale_ = 1.f;
 }
 
 /**
@@ -80,54 +80,54 @@ HWTEST_F(TabBarTestNg, TabBarPatternUpdateSubTabBoard001, TestSize.Level1)
  * @tc.desc: test UpdateGradientRegions
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternUpdateGradientRegions001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    model.SetTabBarMode(TabBarMode::SCROLLABLE);
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
-    SizeF size(5.0f, 5.0f);
-    tabBarNode_->GetGeometryNode()->SetFrameSize(size);
-    auto tabContentFrameNode = AceType::DynamicCast<TabContentNode>(GetChildFrameNode(swiperNode_, 0));
-    auto tabContentPattern = tabContentFrameNode->GetPattern<TabContentPattern>();
-    tabBarLayoutProperty_->UpdateAxis(Axis::VERTICAL);
-    EXPECT_EQ(tabBarLayoutProperty_->GetAxisValue(), Axis::VERTICAL);
+HWTEST_F(TabBarTestNg, TabBarPatternUpdateGradientRegions001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  model.SetTabBarMode(TabBarMode::SCROLLABLE);
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
+  SizeF size(5.0f, 5.0f);
+  tabBarNode_->GetGeometryNode()->SetFrameSize(size);
+  auto tabContentFrameNode =
+      AceType::DynamicCast<TabContentNode>(GetChildFrameNode(swiperNode_, 0));
+  auto tabContentPattern = tabContentFrameNode->GetPattern<TabContentPattern>();
+  tabBarLayoutProperty_->UpdateAxis(Axis::VERTICAL);
+  EXPECT_EQ(tabBarLayoutProperty_->GetAxisValue(), Axis::VERTICAL);
 
-    tabBarPattern_->visibleItemPosition_[0] = { -1.0f, 1.0f };
-    tabBarPattern_->UpdateGradientRegions();
-    EXPECT_TRUE(tabBarPattern_->gradientRegions_[2]);
+  tabBarPattern_->visibleItemPosition_[0] = {-1.0f, 1.0f};
+  tabBarPattern_->UpdateGradientRegions();
+  EXPECT_TRUE(tabBarPattern_->gradientRegions_[2]);
 
-    tabBarPattern_->visibleItemPosition_[0] = { 1.0f, 2.0f };
-    tabBarPattern_->UpdateGradientRegions();
-    EXPECT_FALSE(tabBarPattern_->gradientRegions_[2]);
+  tabBarPattern_->visibleItemPosition_[0] = {1.0f, 2.0f};
+  tabBarPattern_->UpdateGradientRegions();
+  EXPECT_FALSE(tabBarPattern_->gradientRegions_[2]);
 
-    tabBarPattern_->visibleItemPosition_[2] = { 3.0, 4.0f };
-    tabBarPattern_->UpdateGradientRegions();
-    EXPECT_TRUE(tabBarPattern_->gradientRegions_[3]);
+  tabBarPattern_->visibleItemPosition_[2] = {3.0, 4.0f};
+  tabBarPattern_->UpdateGradientRegions();
+  EXPECT_TRUE(tabBarPattern_->gradientRegions_[3]);
 
-    tabBarPattern_->visibleItemPosition_[3] = { 4.0f, 5.0f };
-    tabBarPattern_->UpdateGradientRegions();
-    EXPECT_FALSE(tabBarPattern_->gradientRegions_[3]);
+  tabBarPattern_->visibleItemPosition_[3] = {4.0f, 5.0f};
+  tabBarPattern_->UpdateGradientRegions();
+  EXPECT_FALSE(tabBarPattern_->gradientRegions_[3]);
 
-    tabBarLayoutProperty_->UpdateAxis(Axis::HORIZONTAL);
-    EXPECT_EQ(tabBarLayoutProperty_->GetAxisValue(), Axis::HORIZONTAL);
-    tabBarPattern_->scrollMargin_ = 1.0f;
+  tabBarLayoutProperty_->UpdateAxis(Axis::HORIZONTAL);
+  EXPECT_EQ(tabBarLayoutProperty_->GetAxisValue(), Axis::HORIZONTAL);
+  tabBarPattern_->scrollMargin_ = 1.0f;
 
-    tabBarPattern_->visibleItemPosition_[0] = { 0.0f, 1.0f };
-    tabBarPattern_->UpdateGradientRegions();
-    EXPECT_TRUE(tabBarPattern_->gradientRegions_[0]);
+  tabBarPattern_->visibleItemPosition_[0] = {0.0f, 1.0f};
+  tabBarPattern_->UpdateGradientRegions();
+  EXPECT_TRUE(tabBarPattern_->gradientRegions_[0]);
 
-    tabBarPattern_->visibleItemPosition_[0] = { 1.0f, 2.0f };
-    tabBarPattern_->UpdateGradientRegions();
-    EXPECT_FALSE(tabBarPattern_->gradientRegions_[0]);
+  tabBarPattern_->visibleItemPosition_[0] = {1.0f, 2.0f};
+  tabBarPattern_->UpdateGradientRegions();
+  EXPECT_FALSE(tabBarPattern_->gradientRegions_[0]);
 
-    tabBarPattern_->visibleItemPosition_[3] = { 3.0f, 4.0f };
-    tabBarPattern_->UpdateGradientRegions();
-    EXPECT_FALSE(tabBarPattern_->gradientRegions_[1]);
+  tabBarPattern_->visibleItemPosition_[3] = {3.0f, 4.0f};
+  tabBarPattern_->UpdateGradientRegions();
+  EXPECT_FALSE(tabBarPattern_->gradientRegions_[1]);
 
-    tabBarPattern_->visibleItemPosition_[3] = { 4.0f, 5.0f };
-    tabBarPattern_->UpdateGradientRegions();
-    EXPECT_TRUE(tabBarPattern_->gradientRegions_[1]);
+  tabBarPattern_->visibleItemPosition_[3] = {4.0f, 5.0f};
+  tabBarPattern_->UpdateGradientRegions();
+  EXPECT_TRUE(tabBarPattern_->gradientRegions_[1]);
 }
 
 /**
@@ -135,35 +135,34 @@ HWTEST_F(TabBarTestNg, TabBarPatternUpdateGradientRegions001, TestSize.Level1)
  * @tc.desc: test SetSelectedMode
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternSetSelectedMode001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    model.SetFadingEdge(true);
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
-    EXPECT_EQ(tabBarPattern_->GetSelectedMode(), SelectedMode::INDICATOR);
+HWTEST_F(TabBarTestNg, TabBarPatternSetSelectedMode001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  model.SetFadingEdge(true);
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
+  EXPECT_EQ(tabBarPattern_->GetSelectedMode(), SelectedMode::INDICATOR);
 
-    tabBarPattern_->SetSelectedMode(SelectedMode::INDICATOR, 0);
-    EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::INDICATOR);
-    tabBarPattern_->SetSelectedMode(SelectedMode::INDICATOR, 1);
-    EXPECT_EQ(tabBarPattern_->selectedModes_[1], SelectedMode::INDICATOR);
-    tabBarPattern_->SetSelectedMode(SelectedMode::INDICATOR, 0);
-    EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::INDICATOR);
+  tabBarPattern_->SetSelectedMode(SelectedMode::INDICATOR, 0);
+  EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::INDICATOR);
+  tabBarPattern_->SetSelectedMode(SelectedMode::INDICATOR, 1);
+  EXPECT_EQ(tabBarPattern_->selectedModes_[1], SelectedMode::INDICATOR);
+  tabBarPattern_->SetSelectedMode(SelectedMode::INDICATOR, 0);
+  EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::INDICATOR);
 
-    IndicatorStyle indicator;
-    tabBarPattern_->SetIndicatorStyle(indicator, 0);
-    EXPECT_EQ(tabBarPattern_->indicatorStyles_[0], indicator);
-    tabBarPattern_->SetIndicatorStyle(indicator, 1);
-    EXPECT_EQ(tabBarPattern_->indicatorStyles_[1], indicator);
-    tabBarPattern_->SetIndicatorStyle(indicator, 0);
-    EXPECT_EQ(tabBarPattern_->indicatorStyles_[0], indicator);
+  IndicatorStyle indicator;
+  tabBarPattern_->SetIndicatorStyle(indicator, 0);
+  EXPECT_EQ(tabBarPattern_->indicatorStyles_[0], indicator);
+  tabBarPattern_->SetIndicatorStyle(indicator, 1);
+  EXPECT_EQ(tabBarPattern_->indicatorStyles_[1], indicator);
+  tabBarPattern_->SetIndicatorStyle(indicator, 0);
+  EXPECT_EQ(tabBarPattern_->indicatorStyles_[0], indicator);
 
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 0);
-    EXPECT_EQ(tabBarPattern_->tabBarStyles_[0], TabBarStyle::SUBTABBATSTYLE);
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 1);
-    EXPECT_EQ(tabBarPattern_->tabBarStyles_[1], TabBarStyle::SUBTABBATSTYLE);
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 0);
-    EXPECT_EQ(tabBarPattern_->tabBarStyles_[0], TabBarStyle::SUBTABBATSTYLE);
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 0);
+  EXPECT_EQ(tabBarPattern_->tabBarStyles_[0], TabBarStyle::SUBTABBATSTYLE);
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 1);
+  EXPECT_EQ(tabBarPattern_->tabBarStyles_[1], TabBarStyle::SUBTABBATSTYLE);
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 0);
+  EXPECT_EQ(tabBarPattern_->tabBarStyles_[0], TabBarStyle::SUBTABBATSTYLE);
 }
 
 /**
@@ -171,43 +170,42 @@ HWTEST_F(TabBarTestNg, TabBarPatternSetSelectedMode001, TestSize.Level1)
  * @tc.desc: test UpdateIndicator
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternUpdateIndicator001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    model.SetFadingEdge(true);
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
+HWTEST_F(TabBarTestNg, TabBarPatternUpdateIndicator001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  model.SetFadingEdge(true);
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
 
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE, 0);
-    EXPECT_EQ(tabBarPattern_->tabBarStyles_[0], TabBarStyle::BOTTOMTABBATSTYLE);
-    tabBarPattern_->UpdateIndicator(0);
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 0);
-    EXPECT_EQ(tabBarPattern_->tabBarStyles_[0], TabBarStyle::SUBTABBATSTYLE);
-    tabBarPattern_->UpdateIndicator(0);
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::NOSTYLE, 0);
-    EXPECT_EQ(tabBarPattern_->tabBarStyles_[0], TabBarStyle::NOSTYLE);
-    tabBarPattern_->UpdateIndicator(0);
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE, 0);
+  EXPECT_EQ(tabBarPattern_->tabBarStyles_[0], TabBarStyle::BOTTOMTABBATSTYLE);
+  tabBarPattern_->UpdateIndicator(0);
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 0);
+  EXPECT_EQ(tabBarPattern_->tabBarStyles_[0], TabBarStyle::SUBTABBATSTYLE);
+  tabBarPattern_->UpdateIndicator(0);
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::NOSTYLE, 0);
+  EXPECT_EQ(tabBarPattern_->tabBarStyles_[0], TabBarStyle::NOSTYLE);
+  tabBarPattern_->UpdateIndicator(0);
 
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE, 0);
-    EXPECT_EQ(tabBarPattern_->tabBarStyles_[0], TabBarStyle::BOTTOMTABBATSTYLE);
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE, 0);
+  EXPECT_EQ(tabBarPattern_->tabBarStyles_[0], TabBarStyle::BOTTOMTABBATSTYLE);
 
-    tabBarLayoutProperty_->UpdateAxis(Axis::VERTICAL);
-    EXPECT_EQ(tabBarLayoutProperty_->GetAxisValue(), Axis::VERTICAL);
-    tabBarPattern_->tabBarType_[0] = true;
-    tabBarPattern_->UpdateIndicator(0);
+  tabBarLayoutProperty_->UpdateAxis(Axis::VERTICAL);
+  EXPECT_EQ(tabBarLayoutProperty_->GetAxisValue(), Axis::VERTICAL);
+  tabBarPattern_->tabBarType_[0] = true;
+  tabBarPattern_->UpdateIndicator(0);
 
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 0);
-    EXPECT_EQ(tabBarPattern_->tabBarStyles_[0], TabBarStyle::SUBTABBATSTYLE);
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 0);
+  EXPECT_EQ(tabBarPattern_->tabBarStyles_[0], TabBarStyle::SUBTABBATSTYLE);
 
-    tabBarLayoutProperty_->UpdateAxis(Axis::HORIZONTAL);
-    EXPECT_EQ(tabBarLayoutProperty_->GetAxisValue(), Axis::HORIZONTAL);
-    tabBarPattern_->tabBarType_[0] = false;
-    tabBarPattern_->UpdateIndicator(0);
-    EXPECT_EQ(tabBarPattern_->indicator_, 0);
+  tabBarLayoutProperty_->UpdateAxis(Axis::HORIZONTAL);
+  EXPECT_EQ(tabBarLayoutProperty_->GetAxisValue(), Axis::HORIZONTAL);
+  tabBarPattern_->tabBarType_[0] = false;
+  tabBarPattern_->UpdateIndicator(0);
+  EXPECT_EQ(tabBarPattern_->indicator_, 0);
 
-    tabBarPattern_->indicator_ = 1;
-    tabBarPattern_->UpdateIndicator(0);
-    EXPECT_EQ(tabBarPattern_->indicator_, 1);
+  tabBarPattern_->indicator_ = 1;
+  tabBarPattern_->UpdateIndicator(0);
+  EXPECT_EQ(tabBarPattern_->indicator_, 1);
 }
 
 /**
@@ -215,49 +213,51 @@ HWTEST_F(TabBarTestNg, TabBarPatternUpdateIndicator001, TestSize.Level1)
  * @tc.desc: test PlayPressAnimation
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternPlayPressAnimation001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    model.SetFadingEdge(true);
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
+HWTEST_F(TabBarTestNg, TabBarPatternPlayPressAnimation001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  model.SetFadingEdge(true);
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
 
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 0);
-    IndicatorStyle indicatorStyle;
-    tabBarPattern_->SetIndicatorStyle(indicatorStyle, 0);
-    EXPECT_EQ(tabBarPattern_->tabBarStyles_[0], TabBarStyle::SUBTABBATSTYLE);
-    tabBarPattern_->SetSelectedMode(SelectedMode::BOARD, 0);
-    EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::BOARD);
-    tabBarPattern_->PlayPressAnimation(0, Color::BLACK, AnimationType::PRESS);
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 0);
+  IndicatorStyle indicatorStyle;
+  tabBarPattern_->SetIndicatorStyle(indicatorStyle, 0);
+  EXPECT_EQ(tabBarPattern_->tabBarStyles_[0], TabBarStyle::SUBTABBATSTYLE);
+  tabBarPattern_->SetSelectedMode(SelectedMode::BOARD, 0);
+  EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::BOARD);
+  tabBarPattern_->PlayPressAnimation(0, Color::BLACK, AnimationType::PRESS);
 
-    tabBarPattern_->SetSelectedMode(SelectedMode::INDICATOR, 0);
-    EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::INDICATOR);
-    tabBarPattern_->PlayPressAnimation(0, Color::BLACK, AnimationType::PRESS);
-    EXPECT_EQ(tabBarPattern_->indicator_, 0);
+  tabBarPattern_->SetSelectedMode(SelectedMode::INDICATOR, 0);
+  EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::INDICATOR);
+  tabBarPattern_->PlayPressAnimation(0, Color::BLACK, AnimationType::PRESS);
+  EXPECT_EQ(tabBarPattern_->indicator_, 0);
 
-    tabBarLayoutProperty_->UpdateAxis(Axis::HORIZONTAL);
-    tabBarPattern_->SetSelectedMode(SelectedMode::BOARD, 0);
-    EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::BOARD);
-    tabBarPattern_->PlayPressAnimation(0, Color::TRANSPARENT, AnimationType::PRESS);
-    EXPECT_EQ(tabBarPattern_->indicator_, 0);
+  tabBarLayoutProperty_->UpdateAxis(Axis::HORIZONTAL);
+  tabBarPattern_->SetSelectedMode(SelectedMode::BOARD, 0);
+  EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::BOARD);
+  tabBarPattern_->PlayPressAnimation(0, Color::TRANSPARENT,
+                                     AnimationType::PRESS);
+  EXPECT_EQ(tabBarPattern_->indicator_, 0);
 
-    tabBarLayoutProperty_->UpdateAxis(Axis::HORIZONTAL);
-    tabBarPattern_->SetSelectedMode(SelectedMode::BOARD, 0);
-    EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::BOARD);
-    tabBarPattern_->PlayPressAnimation(0, Color::BLACK, AnimationType::PRESS);
-    EXPECT_EQ(tabBarPattern_->indicator_, 0);
+  tabBarLayoutProperty_->UpdateAxis(Axis::HORIZONTAL);
+  tabBarPattern_->SetSelectedMode(SelectedMode::BOARD, 0);
+  EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::BOARD);
+  tabBarPattern_->PlayPressAnimation(0, Color::BLACK, AnimationType::PRESS);
+  EXPECT_EQ(tabBarPattern_->indicator_, 0);
 
-    tabBarLayoutProperty_->UpdateAxis(Axis::HORIZONTAL);
-    tabBarPattern_->SetSelectedMode(SelectedMode::INDICATOR, 0);
-    EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::INDICATOR);
-    tabBarPattern_->PlayPressAnimation(0, Color::TRANSPARENT, AnimationType::PRESS);
-    EXPECT_EQ(tabBarPattern_->indicator_, 0);
+  tabBarLayoutProperty_->UpdateAxis(Axis::HORIZONTAL);
+  tabBarPattern_->SetSelectedMode(SelectedMode::INDICATOR, 0);
+  EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::INDICATOR);
+  tabBarPattern_->PlayPressAnimation(0, Color::TRANSPARENT,
+                                     AnimationType::PRESS);
+  EXPECT_EQ(tabBarPattern_->indicator_, 0);
 
-    tabBarLayoutProperty_->UpdateAxis(Axis::VERTICAL);
-    tabBarPattern_->SetSelectedMode(SelectedMode::BOARD, 0);
-    EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::BOARD);
-    tabBarPattern_->PlayPressAnimation(0, Color::TRANSPARENT, AnimationType::PRESS);
-    EXPECT_EQ(tabBarPattern_->indicator_, 0);
+  tabBarLayoutProperty_->UpdateAxis(Axis::VERTICAL);
+  tabBarPattern_->SetSelectedMode(SelectedMode::BOARD, 0);
+  EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::BOARD);
+  tabBarPattern_->PlayPressAnimation(0, Color::TRANSPARENT,
+                                     AnimationType::PRESS);
+  EXPECT_EQ(tabBarPattern_->indicator_, 0);
 }
 
 /**
@@ -265,13 +265,12 @@ HWTEST_F(TabBarTestNg, TabBarPatternPlayPressAnimation001, TestSize.Level1)
  * @tc.desc: test GetIndicatorRect
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternGetIndicatorRect001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContentsWithBuilder(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
-    auto rect = tabBarLayoutProperty_->GetIndicatorRect(0);
-    EXPECT_EQ(rect.GetX(), 85.f);
+HWTEST_F(TabBarTestNg, TabBarPatternGetIndicatorRect001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContentsWithBuilder(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
+  auto rect = tabBarLayoutProperty_->GetIndicatorRect(0);
+  EXPECT_EQ(rect.GetX(), 85.f);
 }
 
 /**
@@ -279,14 +278,13 @@ HWTEST_F(TabBarTestNg, TabBarPatternGetIndicatorRect001, TestSize.Level1)
  * @tc.desc: test GetSelectedMode
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternGetSelectedMode001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
-    tabBarPattern_->indicator_ = 1;
-    auto mode = tabBarPattern_->GetSelectedMode();
-    EXPECT_EQ(mode, SelectedMode::INDICATOR);
+HWTEST_F(TabBarTestNg, TabBarPatternGetSelectedMode001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
+  tabBarPattern_->indicator_ = 1;
+  auto mode = tabBarPattern_->GetSelectedMode();
+  EXPECT_EQ(mode, SelectedMode::INDICATOR);
 }
 
 /**
@@ -294,25 +292,24 @@ HWTEST_F(TabBarTestNg, TabBarPatternGetSelectedMode001, TestSize.Level1)
  * @tc.desc: test MaskAnimationFinish
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternMaskAnimationFinish001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. build two bottom style tabbar.
-     */
-    TabsModelNG model = CreateTabs();
-    CreateTabContentTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
-    CreateTabContentTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
-    CreateTabsDone(model);
+HWTEST_F(TabBarTestNg, TabBarPatternMaskAnimationFinish001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. build two bottom style tabbar.
+   */
+  TabsModelNG model = CreateTabs();
+  CreateTabContentTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
+  CreateTabContentTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
+  CreateTabsDone(model);
 
-    /**
-     * @tc.steps: step2. call MaskAnimationFinish function.
-     * @tc.expected: step2. expect The function is run ok.
-     */
-    tabBarPattern_->MaskAnimationFinish(tabBarNode_, 0, true);
-    EXPECT_NE(tabBarNode_->GetChildAtIndex(0), nullptr);
-    tabBarPattern_->MaskAnimationFinish(tabBarNode_, 1, false);
-    EXPECT_NE(tabBarNode_->GetChildAtIndex(1), nullptr);
-    EXPECT_EQ(tabBarPattern_->indicator_, 0);
+  /**
+   * @tc.steps: step2. call MaskAnimationFinish function.
+   * @tc.expected: step2. expect The function is run ok.
+   */
+  tabBarPattern_->MaskAnimationFinish(tabBarNode_, 0, true);
+  EXPECT_NE(tabBarNode_->GetChildAtIndex(0), nullptr);
+  tabBarPattern_->MaskAnimationFinish(tabBarNode_, 1, false);
+  EXPECT_NE(tabBarNode_->GetChildAtIndex(1), nullptr);
+  EXPECT_EQ(tabBarPattern_->indicator_, 0);
 }
 
 /**
@@ -320,29 +317,28 @@ HWTEST_F(TabBarTestNg, TabBarPatternMaskAnimationFinish001, TestSize.Level1)
  * @tc.desc: test MaskAnimationFinish
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternMaskAnimationFinish002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. build two bottom style tabbar.
-     */
-    TabsModelNG model = CreateTabs();
-    CreateTabContentTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
-    CreateTabContentTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
-    CreateTabsDone(model);
+HWTEST_F(TabBarTestNg, TabBarPatternMaskAnimationFinish002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. build two bottom style tabbar.
+   */
+  TabsModelNG model = CreateTabs();
+  CreateTabContentTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
+  CreateTabContentTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
+  CreateTabsDone(model);
 
-    /**
-     * @tc.steps: step2. call MaskAnimationFinish function.
-     * @tc.expected: step2. expect The function is run ok.
-     */
-    IconStyle iconStyle;
-    iconStyle.unselectedColor = Color::WHITE;
-    iconStyle.selectedColor = Color::WHITE;
-    tabBarPattern_->SetIconStyle(iconStyle, 0);
-    tabBarPattern_->MaskAnimationFinish(tabBarNode_, 0, false);
-    EXPECT_NE(tabBarNode_->GetChildAtIndex(0), nullptr);
-    tabBarPattern_->MaskAnimationFinish(tabBarNode_, 1, true);
-    EXPECT_NE(tabBarNode_->GetChildAtIndex(1), nullptr);
-    EXPECT_EQ(tabBarPattern_->indicator_, 0);
+  /**
+   * @tc.steps: step2. call MaskAnimationFinish function.
+   * @tc.expected: step2. expect The function is run ok.
+   */
+  IconStyle iconStyle;
+  iconStyle.unselectedColor = Color::WHITE;
+  iconStyle.selectedColor = Color::WHITE;
+  tabBarPattern_->SetIconStyle(iconStyle, 0);
+  tabBarPattern_->MaskAnimationFinish(tabBarNode_, 0, false);
+  EXPECT_NE(tabBarNode_->GetChildAtIndex(0), nullptr);
+  tabBarPattern_->MaskAnimationFinish(tabBarNode_, 1, true);
+  EXPECT_NE(tabBarNode_->GetChildAtIndex(1), nullptr);
+  EXPECT_EQ(tabBarPattern_->indicator_, 0);
 }
 
 /**
@@ -350,45 +346,54 @@ HWTEST_F(TabBarTestNg, TabBarPatternMaskAnimationFinish002, TestSize.Level1)
  * @tc.desc: test ChangeMask
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternChangeMask001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. build two bottom style tabbar.
-     */
-    TabsModelNG model = CreateTabs();
-    CreateTabContentTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
-    CreateTabContentTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
-    CreateTabsDone(model);
+HWTEST_F(TabBarTestNg, TabBarPatternChangeMask001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. build two bottom style tabbar.
+   */
+  TabsModelNG model = CreateTabs();
+  CreateTabContentTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
+  CreateTabContentTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
+  CreateTabsDone(model);
 
-    /**
-     * @tc.steps: step2. call ChangeMask function.
-     * @tc.expected: step2. expect The function is run ok.
-     */
-    auto tabBarGeometryNode = tabBarNode_->GetGeometryNode();
-    auto tabBarOffset = tabBarGeometryNode->GetMarginFrameOffset();
+  /**
+   * @tc.steps: step2. call ChangeMask function.
+   * @tc.expected: step2. expect The function is run ok.
+   */
+  auto tabBarGeometryNode = tabBarNode_->GetGeometryNode();
+  auto tabBarOffset = tabBarGeometryNode->GetMarginFrameOffset();
 
-    auto maskNode1 = AceType::DynamicCast<FrameNode>(
-        tabBarNode_->GetChildAtIndex(tabBarNode_->GetChildren().size() - TEST_SELECTED_MASK_COUNT));
-    auto imageNode1 = AceType::DynamicCast<FrameNode>(maskNode1->GetChildren().front());
+  auto maskNode1 = AceType::DynamicCast<FrameNode>(tabBarNode_->GetChildAtIndex(
+      tabBarNode_->GetChildren().size() - TEST_SELECTED_MASK_COUNT));
+  auto imageNode1 =
+      AceType::DynamicCast<FrameNode>(maskNode1->GetChildren().front());
 
-    auto maskNode2 = AceType::DynamicCast<FrameNode>(
-        tabBarNode_->GetChildAtIndex(tabBarNode_->GetChildren().size() - TEST_SELECTED_MASK_COUNT + 1));
-    auto imageNode2 = AceType::DynamicCast<FrameNode>(maskNode2->GetChildren().front());
+  auto maskNode2 = AceType::DynamicCast<FrameNode>(tabBarNode_->GetChildAtIndex(
+      tabBarNode_->GetChildren().size() - TEST_SELECTED_MASK_COUNT + 1));
+  auto imageNode2 =
+      AceType::DynamicCast<FrameNode>(maskNode2->GetChildren().front());
 
-    tabBarPattern_->ChangeMask(TEST_TAB_BAR_INDEX, 1.0f, tabBarOffset, 1.0f, TEST_MASK_MIDDLE_RADIUS_RATIO, true);
-    tabBarPattern_->ChangeMask(TEST_TAB_BAR_INDEX, 1.0f, tabBarOffset, 0.99f, TEST_MASK_MIDDLE_RADIUS_RATIO, false);
-    EXPECT_EQ(tabBarPattern_->indicator_, 0);
+  tabBarPattern_->ChangeMask(TEST_TAB_BAR_INDEX, 1.0f, tabBarOffset, 1.0f,
+                             TEST_MASK_MIDDLE_RADIUS_RATIO, true);
+  tabBarPattern_->ChangeMask(TEST_TAB_BAR_INDEX, 1.0f, tabBarOffset, 0.99f,
+                             TEST_MASK_MIDDLE_RADIUS_RATIO, false);
+  EXPECT_EQ(tabBarPattern_->indicator_, 0);
 
-    auto selectedmaskPosition = tabBarNode_->GetChildren().size() - TEST_SELECTED_MASK_COUNT;
-    auto selectedMaskNode = AceType::DynamicCast<FrameNode>(tabBarNode_->GetChildAtIndex(selectedmaskPosition));
-    auto selectedImageNode = AceType::DynamicCast<FrameNode>(selectedMaskNode->GetChildren().front());
-    auto selectedImageRenderContext = selectedImageNode->GetRenderContext();
-    EXPECT_DOUBLE_EQ(selectedImageRenderContext->GetOpacity().value(), 1.0f);
-    auto unselectedmaskPosition = tabBarNode_->GetChildren().size() - TEST_UNSELECTED_MASK_COUNT;
-    auto unselectedMaskNode = AceType::DynamicCast<FrameNode>(tabBarNode_->GetChildAtIndex(unselectedmaskPosition));
-    auto unSelectedImageNode = AceType::DynamicCast<FrameNode>(unselectedMaskNode->GetChildren().front());
-    auto unSelectedImageRenderContext = unSelectedImageNode->GetRenderContext();
-    EXPECT_DOUBLE_EQ(unSelectedImageRenderContext->GetOpacity().value(), 0.99f);
+  auto selectedmaskPosition =
+      tabBarNode_->GetChildren().size() - TEST_SELECTED_MASK_COUNT;
+  auto selectedMaskNode = AceType::DynamicCast<FrameNode>(
+      tabBarNode_->GetChildAtIndex(selectedmaskPosition));
+  auto selectedImageNode =
+      AceType::DynamicCast<FrameNode>(selectedMaskNode->GetChildren().front());
+  auto selectedImageRenderContext = selectedImageNode->GetRenderContext();
+  EXPECT_DOUBLE_EQ(selectedImageRenderContext->GetOpacity().value(), 1.0f);
+  auto unselectedmaskPosition =
+      tabBarNode_->GetChildren().size() - TEST_UNSELECTED_MASK_COUNT;
+  auto unselectedMaskNode = AceType::DynamicCast<FrameNode>(
+      tabBarNode_->GetChildAtIndex(unselectedmaskPosition));
+  auto unSelectedImageNode = AceType::DynamicCast<FrameNode>(
+      unselectedMaskNode->GetChildren().front());
+  auto unSelectedImageRenderContext = unSelectedImageNode->GetRenderContext();
+  EXPECT_DOUBLE_EQ(unSelectedImageRenderContext->GetOpacity().value(), 0.99f);
 }
 
 /**
@@ -396,27 +401,26 @@ HWTEST_F(TabBarTestNg, TabBarPatternChangeMask001, TestSize.Level1)
  * @tc.desc: test UpdateImageColor
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternUpdateImageColor001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. build two bottom style tabbar.
-     */
-    TabsModelNG model = CreateTabs();
-    CreateTabContentTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
-    CreateTabContentTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
-    CreateTabsDone(model);
+HWTEST_F(TabBarTestNg, TabBarPatternUpdateImageColor001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. build two bottom style tabbar.
+   */
+  TabsModelNG model = CreateTabs();
+  CreateTabContentTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
+  CreateTabContentTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
+  CreateTabsDone(model);
 
-    /**
-     * @tc.steps: step2. call UpdateImageColor function.
-     * @tc.expected: step2. expect The function is run ok.
-     */
-    tabBarPattern_->UpdateImageColor(0);
-    EXPECT_NE(tabBarNode_->GetChildAtIndex(0), nullptr);
-    tabBarPattern_->UpdateImageColor(1);
-    EXPECT_NE(tabBarNode_->GetChildAtIndex(1), nullptr);
-    EXPECT_EQ(tabBarPattern_->indicator_, 0);
-    tabBarPattern_->SetMaskAnimationByCreate(false);
-    EXPECT_EQ(tabBarPattern_->IsMaskAnimationByCreate(), false);
+  /**
+   * @tc.steps: step2. call UpdateImageColor function.
+   * @tc.expected: step2. expect The function is run ok.
+   */
+  tabBarPattern_->UpdateImageColor(0);
+  EXPECT_NE(tabBarNode_->GetChildAtIndex(0), nullptr);
+  tabBarPattern_->UpdateImageColor(1);
+  EXPECT_NE(tabBarNode_->GetChildAtIndex(1), nullptr);
+  EXPECT_EQ(tabBarPattern_->indicator_, 0);
+  tabBarPattern_->SetMaskAnimationByCreate(false);
+  EXPECT_EQ(tabBarPattern_->IsMaskAnimationByCreate(), false);
 }
 
 /**
@@ -424,23 +428,23 @@ HWTEST_F(TabBarTestNg, TabBarPatternUpdateImageColor001, TestSize.Level1)
  * @tc.desc: test SetTabBarWidth
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabsModelSetTabBarWidth001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step2. Test function SetTabBarWidth and SetTabBarHeight When tabBarWidth and tabBarHeight change.
-     * @tc.expected: Related functions run ok.
-     */
-    TabsModelNG model = CreateTabs();
-    Dimension tabBarWidth = 10.0_vp;
-    Dimension tabBarHeight = 3.0_vp;
-    for (int i = 0; i <= 1; i++) {
-        model.SetTabBarWidth(tabBarWidth);
-        model.SetTabBarHeight(tabBarHeight);
-        tabBarWidth = -1.0_vp;
-        tabBarHeight = -1.0_vp;
-    }
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
+HWTEST_F(TabBarTestNg, TabsModelSetTabBarWidth001, TestSize.Level1) {
+  /**
+   * @tc.steps: step2. Test function SetTabBarWidth and SetTabBarHeight When
+   * tabBarWidth and tabBarHeight change.
+   * @tc.expected: Related functions run ok.
+   */
+  TabsModelNG model = CreateTabs();
+  Dimension tabBarWidth = 10.0_vp;
+  Dimension tabBarHeight = 3.0_vp;
+  for (int i = 0; i <= 1; i++) {
+    model.SetTabBarWidth(tabBarWidth);
+    model.SetTabBarHeight(tabBarHeight);
+    tabBarWidth = -1.0_vp;
+    tabBarHeight = -1.0_vp;
+  }
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
 }
 
 /**
@@ -448,24 +452,25 @@ HWTEST_F(TabBarTestNg, TabsModelSetTabBarWidth001, TestSize.Level1)
  * @tc.desc: test InitClick
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternInitClick001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
+HWTEST_F(TabBarTestNg, TabBarPatternInitClick001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
 
-    /**
-     * @tc.steps: step2. Test function InitClick.
-     * @tc.expected: Related function runs ok.
-     */
-    for (int i = 0; i <= 1; i++) {
-        auto firstChildNode = AceType::DynamicCast<FrameNode>(tabBarNode_->GetChildAtIndex(0));
-        tabBarPattern_->AddTabBarItemClickEvent(firstChildNode);
-        auto secondChildNode = AceType::DynamicCast<FrameNode>(tabBarNode_->GetChildAtIndex(1));
-        tabBarPattern_->AddTabBarItemClickEvent(secondChildNode);
-    }
-    auto info = GestureEvent();
-    tabBarPattern_->clickEvents_.begin()->second->callback_(info);
+  /**
+   * @tc.steps: step2. Test function InitClick.
+   * @tc.expected: Related function runs ok.
+   */
+  for (int i = 0; i <= 1; i++) {
+    auto firstChildNode =
+        AceType::DynamicCast<FrameNode>(tabBarNode_->GetChildAtIndex(0));
+    tabBarPattern_->AddTabBarItemClickEvent(firstChildNode);
+    auto secondChildNode =
+        AceType::DynamicCast<FrameNode>(tabBarNode_->GetChildAtIndex(1));
+    tabBarPattern_->AddTabBarItemClickEvent(secondChildNode);
+  }
+  auto info = GestureEvent();
+  tabBarPattern_->clickEvents_.begin()->second->callback_(info);
 }
 
 /**
@@ -473,27 +478,27 @@ HWTEST_F(TabBarTestNg, TabBarPatternInitClick001, TestSize.Level1)
  * @tc.desc: test InitScrollable
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternInitScrollable001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
-    tabBarPattern_->axis_ = Axis::HORIZONTAL;
-    tabBarPattern_->scrollableEvent_ = AceType::MakeRefPtr<ScrollableEvent>(Axis::HORIZONTAL);
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
+HWTEST_F(TabBarTestNg, TabBarPatternInitScrollable001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
+  tabBarPattern_->axis_ = Axis::HORIZONTAL;
+  tabBarPattern_->scrollableEvent_ =
+      AceType::MakeRefPtr<ScrollableEvent>(Axis::HORIZONTAL);
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
 
-    /**
-     * @tc.steps: step2. Test function InitScrollable.
-     * @tc.expected: Related function runs ok.
-     */
-    for (int i = 0; i <= 1; i++) {
-        for (int j = 0; j <= 1; j++) {
-            tabBarPattern_->InitScrollable(gestureHub);
-            tabBarPattern_->axis_ = Axis::VERTICAL;
-        }
-        tabBarPattern_->scrollableEvent_ = nullptr;
+  /**
+   * @tc.steps: step2. Test function InitScrollable.
+   * @tc.expected: Related function runs ok.
+   */
+  for (int i = 0; i <= 1; i++) {
+    for (int j = 0; j <= 1; j++) {
+      tabBarPattern_->InitScrollable(gestureHub);
+      tabBarPattern_->axis_ = Axis::VERTICAL;
     }
+    tabBarPattern_->scrollableEvent_ = nullptr;
+  }
 }
 
 /**
@@ -501,24 +506,27 @@ HWTEST_F(TabBarTestNg, TabBarPatternInitScrollable001, TestSize.Level1)
  * @tc.desc: test InitTouch, InitHoverEvent and InitMouseEvent
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternInitTouche001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
-    tabBarPattern_->touchEvent_ = AceType::MakeRefPtr<TouchEventImpl>([](TouchEventInfo&) {});
-    tabBarPattern_->hoverEvent_ = AceType::MakeRefPtr<InputEvent>([](MouseInfo&) {});
-    tabBarPattern_->mouseEvent_ = AceType::MakeRefPtr<InputEvent>([](MouseInfo&) {});
+HWTEST_F(TabBarTestNg, TabBarPatternInitTouche001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
+  tabBarPattern_->touchEvent_ =
+      AceType::MakeRefPtr<TouchEventImpl>([](TouchEventInfo &) {});
+  tabBarPattern_->hoverEvent_ =
+      AceType::MakeRefPtr<InputEvent>([](MouseInfo &) {});
+  tabBarPattern_->mouseEvent_ =
+      AceType::MakeRefPtr<InputEvent>([](MouseInfo &) {});
 
-    /**
-     * @tc.steps: step2. Test function InitTouch, InitHoverEvent and InitMouseEvent.
-     * @tc.expected: Related functions run ok.
-     */
-    tabBarPattern_->InitTouch(gestureHub);
-    tabBarPattern_->InitHoverEvent();
-    tabBarPattern_->InitMouseEvent();
+  /**
+   * @tc.steps: step2. Test function InitTouch, InitHoverEvent and
+   * InitMouseEvent.
+   * @tc.expected: Related functions run ok.
+   */
+  tabBarPattern_->InitTouch(gestureHub);
+  tabBarPattern_->InitHoverEvent();
+  tabBarPattern_->InitMouseEvent();
 }
 
 /**
@@ -526,54 +534,59 @@ HWTEST_F(TabBarTestNg, TabBarPatternInitTouche001, TestSize.Level1)
  * @tc.desc: test GetBottomTabBarImageSizeAndOffset
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternGetBottomTabBarImageSizeAndOffset001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(1);
-    CreateTabsDone(model);
-    std::vector<int32_t> selectedIndexes(1, 1);
-    float selectedImageSize = 1.0f;
-    float unselectedImageSize = 1.1f;
-    OffsetF originalSelectedMaskOffset(1.0f, 1.1f);
-    OffsetF originalUnselectedMaskOffset(0.0f, 1.0f);
+HWTEST_F(TabBarTestNg, TabBarPatternGetBottomTabBarImageSizeAndOffset001,
+         TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(1);
+  CreateTabsDone(model);
+  std::vector<int32_t> selectedIndexes(1, 1);
+  float selectedImageSize = 1.0f;
+  float unselectedImageSize = 1.1f;
+  OffsetF originalSelectedMaskOffset(1.0f, 1.1f);
+  OffsetF originalUnselectedMaskOffset(0.0f, 1.0f);
 
-    /**
-     * @tc.steps: step2. Test function HandleMouseEvent.
-     * @tc.expected: Related function runs ok.
-     */
-    int32_t maskIndex = 0;
-    for (int i = 0; i <= 1; i++) {
-        tabBarPattern_->GetBottomTabBarImageSizeAndOffset(selectedIndexes, maskIndex, selectedImageSize,
-            unselectedImageSize, originalSelectedMaskOffset, originalUnselectedMaskOffset);
-        maskIndex = 1;
-    }
+  /**
+   * @tc.steps: step2. Test function HandleMouseEvent.
+   * @tc.expected: Related function runs ok.
+   */
+  int32_t maskIndex = 0;
+  for (int i = 0; i <= 1; i++) {
+    tabBarPattern_->GetBottomTabBarImageSizeAndOffset(
+        selectedIndexes, maskIndex, selectedImageSize, unselectedImageSize,
+        originalSelectedMaskOffset, originalUnselectedMaskOffset);
+    maskIndex = 1;
+  }
 
-    IconStyle iconStyle;
-    iconStyle.unselectedColor = Color::WHITE;
-    iconStyle.selectedColor = Color::WHITE;
-    tabBarPattern_->SetIconStyle(iconStyle, 0);
-    maskIndex = 0;
-    for (int i = 0; i <= 1; i++) {
-        tabBarPattern_->GetBottomTabBarImageSizeAndOffset(selectedIndexes, maskIndex, selectedImageSize,
-            unselectedImageSize, originalSelectedMaskOffset, originalUnselectedMaskOffset);
-        maskIndex = 1;
-    }
+  IconStyle iconStyle;
+  iconStyle.unselectedColor = Color::WHITE;
+  iconStyle.selectedColor = Color::WHITE;
+  tabBarPattern_->SetIconStyle(iconStyle, 0);
+  maskIndex = 0;
+  for (int i = 0; i <= 1; i++) {
+    tabBarPattern_->GetBottomTabBarImageSizeAndOffset(
+        selectedIndexes, maskIndex, selectedImageSize, unselectedImageSize,
+        originalSelectedMaskOffset, originalUnselectedMaskOffset);
+    maskIndex = 1;
+  }
 
-    int32_t nodeId = 1;
-    for (int i = 0; i <= 2; i++) {
-        auto frameNode_ = TabsModelNG::GetOrCreateTabsNode(
-            V2::TABS_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<TabsPattern>(); });
-        tabBarNode_->AddChild(frameNode_);
+  int32_t nodeId = 1;
+  for (int i = 0; i <= 2; i++) {
+    auto frameNode_ =
+        TabsModelNG::GetOrCreateTabsNode(V2::TABS_ETS_TAG, nodeId, []() {
+          return AceType::MakeRefPtr<TabsPattern>();
+        });
+    tabBarNode_->AddChild(frameNode_);
+  }
+  maskIndex = 0;
+  for (int i = 0; i <= 1; i++) {
+    for (int j = 0; j <= 1; j++) {
+      tabBarPattern_->GetBottomTabBarImageSizeAndOffset(
+          selectedIndexes, maskIndex, selectedImageSize, unselectedImageSize,
+          originalSelectedMaskOffset, originalUnselectedMaskOffset);
+      maskIndex = 1;
     }
-    maskIndex = 0;
-    for (int i = 0; i <= 1; i++) {
-        for (int j = 0; j <= 1; j++) {
-            tabBarPattern_->GetBottomTabBarImageSizeAndOffset(selectedIndexes, maskIndex, selectedImageSize,
-                unselectedImageSize, originalSelectedMaskOffset, originalUnselectedMaskOffset);
-            maskIndex = 1;
-        }
-        tabBarNode_->Clean(false, false);
-    }
+    tabBarNode_->Clean(false, false);
+  }
 }
 
 /**
@@ -581,22 +594,21 @@ HWTEST_F(TabBarTestNg, TabBarPatternGetBottomTabBarImageSizeAndOffset001, TestSi
  * @tc.desc: test FocusIndexChange
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternFocusIndexChange001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
-    int32_t index = 1;
-    std::optional<int32_t> animation_test = 1;
+HWTEST_F(TabBarTestNg, TabBarPatternFocusIndexChange001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
+  int32_t index = 1;
+  std::optional<int32_t> animation_test = 1;
 
-    /**
-     * @tc.steps: step2. Test function FocusIndexChange.
-     * @tc.expected: Related functions run ok.
-     */
-    for (int i = 0; i <= 1; i++) {
-        tabBarPattern_->FocusIndexChange(index);
-        tabBarPattern_->animationDuration_ = animation_test;
-    }
+  /**
+   * @tc.steps: step2. Test function FocusIndexChange.
+   * @tc.expected: Related functions run ok.
+   */
+  for (int i = 0; i <= 1; i++) {
+    tabBarPattern_->FocusIndexChange(index);
+    tabBarPattern_->animationDuration_ = animation_test;
+  }
 }
 
 /**
@@ -604,19 +616,18 @@ HWTEST_F(TabBarTestNg, TabBarPatternFocusIndexChange001, TestSize.Level1)
  * @tc.desc: test MaskAnimationFinish
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternMaskAnimationFinish003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step2. Test function MaskAnimationFinish.
-     * @tc.expected: Related functions run ok.
-     */
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
-    tabBarLayoutProperty_->UpdateTabBarMode(TabBarMode::SCROLLABLE);
-    int32_t selectedIndex = -1;
-    bool isSelected = true;
-    tabBarPattern_->MaskAnimationFinish(tabBarNode_, selectedIndex, isSelected);
+HWTEST_F(TabBarTestNg, TabBarPatternMaskAnimationFinish003, TestSize.Level1) {
+  /**
+   * @tc.steps: step2. Test function MaskAnimationFinish.
+   * @tc.expected: Related functions run ok.
+   */
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
+  tabBarLayoutProperty_->UpdateTabBarMode(TabBarMode::SCROLLABLE);
+  int32_t selectedIndex = -1;
+  bool isSelected = true;
+  tabBarPattern_->MaskAnimationFinish(tabBarNode_, selectedIndex, isSelected);
 }
 
 /**
@@ -624,35 +635,34 @@ HWTEST_F(TabBarTestNg, TabBarPatternMaskAnimationFinish003, TestSize.Level1)
  * @tc.desc: Test the distributed capability of TabBar
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarDistributedTest001, TestSize.Level1)
-{
-    TabsItemDivider divider;
-    TabsModelNG model = CreateTabs();
-    model.SetDivider(divider);
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
+HWTEST_F(TabBarTestNg, TabBarDistributedTest001, TestSize.Level1) {
+  TabsItemDivider divider;
+  TabsModelNG model = CreateTabs();
+  model.SetDivider(divider);
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
 
-    /**
-     * @tc.steps: step2. Set Indicator.
-     * @tc.expected: Function ProvideRestoreInfo is called.
-     */
-    tabBarPattern_->UpdateIndicator(0);
-    std::string ret = tabBarPattern_->ProvideRestoreInfo();
-    EXPECT_TRUE(ret == R"({"Index":0})");
+  /**
+   * @tc.steps: step2. Set Indicator.
+   * @tc.expected: Function ProvideRestoreInfo is called.
+   */
+  tabBarPattern_->UpdateIndicator(0);
+  std::string ret = tabBarPattern_->ProvideRestoreInfo();
+  EXPECT_TRUE(ret == R"({"Index":0})");
 
-    /**
-     * @tc.steps: step3. Function OnRestoreInfo is called.
-     * @tc.expected: Passing invalid & valid JSON format.
-     */
-    std::string restoreInfo_ = R"({"Index":0})";
-    pattern_->OnRestoreInfo(restoreInfo_);
-    EXPECT_EQ(tabBarLayoutProperty_->GetIndicator().value_or(0), 0);
-    restoreInfo_ = R"({"Index":1})";
-    pattern_->OnRestoreInfo(restoreInfo_);
-    EXPECT_EQ(tabBarLayoutProperty_->GetIndicator().value_or(0), 1);
-    restoreInfo_ = "invalid_json_string";
-    pattern_->OnRestoreInfo(restoreInfo_);
-    EXPECT_EQ(tabBarLayoutProperty_->GetIndicator().value_or(0), 1);
+  /**
+   * @tc.steps: step3. Function OnRestoreInfo is called.
+   * @tc.expected: Passing invalid & valid JSON format.
+   */
+  std::string restoreInfo_ = R"({"Index":0})";
+  pattern_->OnRestoreInfo(restoreInfo_);
+  EXPECT_EQ(tabBarLayoutProperty_->GetIndicator().value_or(0), 0);
+  restoreInfo_ = R"({"Index":1})";
+  pattern_->OnRestoreInfo(restoreInfo_);
+  EXPECT_EQ(tabBarLayoutProperty_->GetIndicator().value_or(0), 1);
+  restoreInfo_ = "invalid_json_string";
+  pattern_->OnRestoreInfo(restoreInfo_);
+  EXPECT_EQ(tabBarLayoutProperty_->GetIndicator().value_or(0), 1);
 }
 
 /**
@@ -660,34 +670,35 @@ HWTEST_F(TabBarTestNg, TabBarDistributedTest001, TestSize.Level1)
  * @tc.desc: test PlayPressAnimation
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternPlayPressAnimation002, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    TabsItemDivider divider;
-    model.SetDivider(divider);
-    CreateTabsDone(model);
-    tabBarLayoutProperty_->UpdateTabBarMode(TabBarMode::SCROLLABLE);
-    int32_t index = 1;
-    auto pressColor = Color();
-    pressColor.SetValue(1);
-    auto animationType = AnimationType::HOVERTOPRESS;
-    IndicatorStyle indicatorStyle1;
-    IndicatorStyle indicatorStyle2;
-    indicatorStyle1.color = Color::BLACK;
-    indicatorStyle2.color = Color::RED;
-    tabBarPattern_->tabBarStyles_ = { TabBarStyle::SUBTABBATSTYLE, TabBarStyle::BOTTOMTABBATSTYLE };
-    tabBarPattern_->selectedModes_ = { SelectedMode::BOARD, SelectedMode::INDICATOR };
-    tabBarPattern_->indicatorStyles_ = { indicatorStyle1, indicatorStyle2 };
+HWTEST_F(TabBarTestNg, TabBarPatternPlayPressAnimation002, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  TabsItemDivider divider;
+  model.SetDivider(divider);
+  CreateTabsDone(model);
+  tabBarLayoutProperty_->UpdateTabBarMode(TabBarMode::SCROLLABLE);
+  int32_t index = 1;
+  auto pressColor = Color();
+  pressColor.SetValue(1);
+  auto animationType = AnimationType::HOVERTOPRESS;
+  IndicatorStyle indicatorStyle1;
+  IndicatorStyle indicatorStyle2;
+  indicatorStyle1.color = Color::BLACK;
+  indicatorStyle2.color = Color::RED;
+  tabBarPattern_->tabBarStyles_ = {TabBarStyle::SUBTABBATSTYLE,
+                                   TabBarStyle::BOTTOMTABBATSTYLE};
+  tabBarPattern_->selectedModes_ = {SelectedMode::BOARD,
+                                    SelectedMode::INDICATOR};
+  tabBarPattern_->indicatorStyles_ = {indicatorStyle1, indicatorStyle2};
 
-    /**
-     * @tc.steps: step2. Test function PlayPressAnimation.
-     * @tc.expected: Related functions run ok.
-     */
-    for (int32_t i = 0; i <= 1; i++) {
-        tabBarPattern_->PlayPressAnimation(index, pressColor, animationType);
-        animationType = AnimationType::HOVER;
-    }
+  /**
+   * @tc.steps: step2. Test function PlayPressAnimation.
+   * @tc.expected: Related functions run ok.
+   */
+  for (int32_t i = 0; i <= 1; i++) {
+    tabBarPattern_->PlayPressAnimation(index, pressColor, animationType);
+    animationType = AnimationType::HOVER;
+  }
 }
 
 /**
@@ -695,22 +706,21 @@ HWTEST_F(TabBarTestNg, TabBarPatternPlayPressAnimation002, TestSize.Level1)
  * @tc.desc: test SetEdgeEffect
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternSetEdgeEffect001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    TabsItemDivider divider;
-    model.SetDivider(divider);
-    CreateTabsDone(model);
-    tabBarLayoutProperty_->UpdateTabBarMode(TabBarMode::SCROLLABLE);
+HWTEST_F(TabBarTestNg, TabBarPatternSetEdgeEffect001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  TabsItemDivider divider;
+  model.SetDivider(divider);
+  CreateTabsDone(model);
+  tabBarLayoutProperty_->UpdateTabBarMode(TabBarMode::SCROLLABLE);
 
-    /**
-     * @tc.steps: step2. Test function SetEdgeEffect.
-     * @tc.expected: Related function runs ok.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
-    tabBarPattern_->SetEdgeEffect(gestureHub);
+  /**
+   * @tc.steps: step2. Test function SetEdgeEffect.
+   * @tc.expected: Related function runs ok.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
+  tabBarPattern_->SetEdgeEffect(gestureHub);
 }
 
 /**
@@ -718,31 +728,32 @@ HWTEST_F(TabBarTestNg, TabBarPatternSetEdgeEffect001, TestSize.Level1)
  * @tc.desc: test UpdateTextColorAndFontWeight and UpdateImageColor
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternUpdateTextColorAndFontWeight001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    TabsItemDivider divider;
-    model.SetDivider(divider);
-    CreateTabContents(1);
-    CreateTabsDone(model);
-    tabBarLayoutProperty_->UpdateTabBarMode(TabBarMode::SCROLLABLE);
-    auto pr = tabBarPattern_->tabBarType_.emplace(std::make_pair(1, true));
-    ASSERT_TRUE(pr.second);
-    /**
-     * @tc.steps: step2. Test function UpdateTextColorAndFontWeight and UpdateImageColor.
-     * @tc.expected: Related functions run ok.
-     */
-    int32_t index = 0;
-    tabBarPattern_->UpdateTextColorAndFontWeight(index);
-    tabBarPattern_->UpdateImageColor(index);
+HWTEST_F(TabBarTestNg, TabBarPatternUpdateTextColorAndFontWeight001,
+         TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  TabsItemDivider divider;
+  model.SetDivider(divider);
+  CreateTabContents(1);
+  CreateTabsDone(model);
+  tabBarLayoutProperty_->UpdateTabBarMode(TabBarMode::SCROLLABLE);
+  auto pr = tabBarPattern_->tabBarType_.emplace(std::make_pair(1, true));
+  ASSERT_TRUE(pr.second);
+  /**
+   * @tc.steps: step2. Test function UpdateTextColorAndFontWeight and
+   * UpdateImageColor.
+   * @tc.expected: Related functions run ok.
+   */
+  int32_t index = 0;
+  tabBarPattern_->UpdateTextColorAndFontWeight(index);
+  tabBarPattern_->UpdateImageColor(index);
 
-    IconStyle iconStyle;
-    iconStyle.unselectedColor = Color::WHITE;
-    iconStyle.selectedColor = Color::WHITE;
-    tabBarPattern_->SetIconStyle(iconStyle, 0);
-    index = 0;
-    tabBarPattern_->UpdateTextColorAndFontWeight(index);
-    tabBarPattern_->UpdateImageColor(index);
+  IconStyle iconStyle;
+  iconStyle.unselectedColor = Color::WHITE;
+  iconStyle.selectedColor = Color::WHITE;
+  tabBarPattern_->SetIconStyle(iconStyle, 0);
+  index = 0;
+  tabBarPattern_->UpdateTextColorAndFontWeight(index);
+  tabBarPattern_->UpdateImageColor(index);
 }
 
 /**
@@ -750,30 +761,35 @@ HWTEST_F(TabBarTestNg, TabBarPatternUpdateTextColorAndFontWeight001, TestSize.Le
  * @tc.desc: test UpdateTextColorAndFontWeight
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternUpdateTextColorAndFontWeight002, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    TabsItemDivider divider;
-    model.SetDivider(divider);
-    CreateTabContents(1);
-    CreateTabsDone(model);
-    tabBarLayoutProperty_->UpdateTabBarMode(TabBarMode::SCROLLABLE);
-    for (int i = 0; i <= 1; i++) {
+HWTEST_F(TabBarTestNg, TabBarPatternUpdateTextColorAndFontWeight002,
+         TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  TabsItemDivider divider;
+  model.SetDivider(divider);
+  CreateTabContents(1);
+  CreateTabsDone(model);
+  tabBarLayoutProperty_->UpdateTabBarMode(TabBarMode::SCROLLABLE);
+  for (int i = 0; i <= 1; i++) {
+    AceType::DynamicCast<FrameNode>(
+        AceType::DynamicCast<FrameNode>(tabBarNode_->GetChildAtIndex(i))
+            ->GetChildren()
+            .back())
+        ->layoutProperty_ = AceType::MakeRefPtr<TextLayoutProperty>();
+    ASSERT_NE(
         AceType::DynamicCast<FrameNode>(
-            AceType::DynamicCast<FrameNode>(tabBarNode_->GetChildAtIndex(i))->GetChildren().back())
-            ->layoutProperty_ = AceType::MakeRefPtr<TextLayoutProperty>();
-        ASSERT_NE(AceType::DynamicCast<FrameNode>(
-                      AceType::DynamicCast<FrameNode>(tabBarNode_->GetChildAtIndex(i))->GetChildren().back())
-                      ->layoutProperty_,
-            nullptr);
-    }
+            AceType::DynamicCast<FrameNode>(tabBarNode_->GetChildAtIndex(i))
+                ->GetChildren()
+                .back())
+            ->layoutProperty_,
+        nullptr);
+  }
 
-    /**
-     * @tc.steps: step2. Test function UpdateTextColorAndFontWeight.
-     * @tc.expected: Related function runs ok.
-     */
-    int32_t index = 0;
-    tabBarPattern_->UpdateTextColorAndFontWeight(index);
+  /**
+   * @tc.steps: step2. Test function UpdateTextColorAndFontWeight.
+   * @tc.expected: Related function runs ok.
+   */
+  int32_t index = 0;
+  tabBarPattern_->UpdateTextColorAndFontWeight(index);
 }
 
 /**
@@ -781,32 +797,31 @@ HWTEST_F(TabBarTestNg, TabBarPatternUpdateTextColorAndFontWeight002, TestSize.Le
  * @tc.desc: test InitScrollable
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternInitScrollable002, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
-    tabBarPattern_->axis_ = Axis::HORIZONTAL;
-    tabBarLayoutProperty_->UpdateAxis(Axis::VERTICAL);
-    auto scrollable = AceType::MakeRefPtr<Scrollable>();
-    scrollable->SetAxis(Axis::HORIZONTAL);
-    auto scrollableEvent = AceType::MakeRefPtr<ScrollableEvent>(Axis::HORIZONTAL);
-    scrollableEvent->SetAxis(Axis::VERTICAL);
-    scrollableEvent->SetScrollable(scrollable);
-    tabBarPattern_->scrollableEvent_ = scrollableEvent;
+HWTEST_F(TabBarTestNg, TabBarPatternInitScrollable002, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
+  tabBarPattern_->axis_ = Axis::HORIZONTAL;
+  tabBarLayoutProperty_->UpdateAxis(Axis::VERTICAL);
+  auto scrollable = AceType::MakeRefPtr<Scrollable>();
+  scrollable->SetAxis(Axis::HORIZONTAL);
+  auto scrollableEvent = AceType::MakeRefPtr<ScrollableEvent>(Axis::HORIZONTAL);
+  scrollableEvent->SetAxis(Axis::VERTICAL);
+  scrollableEvent->SetScrollable(scrollable);
+  tabBarPattern_->scrollableEvent_ = scrollableEvent;
 
-    /**
-     * @tc.steps: step2. Test function InitScrollable.
-     * @tc.expected: Related function runs ok.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
-    for (int i = 0; i <= 1; i++) {
-        tabBarPattern_->InitScrollable(gestureHub);
-        tabBarPattern_->swiperController_->tabBarFinishCallback_();
-        scrollableEvent->SetScrollable(nullptr);
-        tabBarPattern_->scrollableEvent_ = scrollableEvent;
-    }
+  /**
+   * @tc.steps: step2. Test function InitScrollable.
+   * @tc.expected: Related function runs ok.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
+  for (int i = 0; i <= 1; i++) {
+    tabBarPattern_->InitScrollable(gestureHub);
+    tabBarPattern_->swiperController_->tabBarFinishCallback_();
+    scrollableEvent->SetScrollable(nullptr);
+    tabBarPattern_->scrollableEvent_ = scrollableEvent;
+  }
 }
 
 /**
@@ -814,51 +829,50 @@ HWTEST_F(TabBarTestNg, TabBarPatternInitScrollable002, TestSize.Level1)
  * @tc.desc: test InitScrollable
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternInitScrollable003, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
-    tabBarPattern_->axis_ = Axis::HORIZONTAL;
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
-    tabBarLayoutProperty_->UpdateAxis(Axis::VERTICAL);
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
+HWTEST_F(TabBarTestNg, TabBarPatternInitScrollable003, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
+  tabBarPattern_->axis_ = Axis::HORIZONTAL;
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
+  tabBarLayoutProperty_->UpdateAxis(Axis::VERTICAL);
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
 
-    /**
-     * @tc.steps: step2. Test function InitScrollable.
-     * @tc.expected: Related function runs ok.
-     */
-    for (int i = 0; i <= 1; i++) {
-        for (int j = 0; j <= 1; j++) {
-            for (int k = 0; k <= 1; k++) {
-                tabBarPattern_->InitScrollable(gestureHub);
-                ASSERT_NE(tabBarPattern_->scrollableEvent_, nullptr);
-                auto scrollable = tabBarPattern_->scrollableEvent_->GetScrollable();
-                scrollable->callback_(0.1, SCROLL_FROM_NONE);
-                tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
-                tabBarPattern_->axis_ = Axis::HORIZONTAL;
-            }
-            tabBarPattern_->axis_ = Axis::VERTICAL;
-            tabBarLayoutProperty_->UpdateAxis(Axis::HORIZONTAL);
-            tabBarPattern_->SetTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
-        }
-        tabBarPattern_->visibleItemPosition_[0] = { -1.0f, -1.0f };
-    }
-    auto scrollable = tabBarPattern_->scrollableEvent_->GetScrollable();
-    scrollable->callback_(0.1, SCROLL_FROM_START);
-    tabBarPattern_->axis_ = Axis::VERTICAL;
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
-    int32_t source = SCROLL_FROM_UPDATE;
-    for (int i = 0; i <= 1; i++) {
+  /**
+   * @tc.steps: step2. Test function InitScrollable.
+   * @tc.expected: Related function runs ok.
+   */
+  for (int i = 0; i <= 1; i++) {
+    for (int j = 0; j <= 1; j++) {
+      for (int k = 0; k <= 1; k++) {
         tabBarPattern_->InitScrollable(gestureHub);
-        scrollable = tabBarPattern_->scrollableEvent_->GetScrollable();
-        scrollable->callback_(0.1, source);
-        tabBarPattern_->axis_ = Axis::VERTICAL;
-        tabBarPattern_->visibleItemPosition_.clear();
-        tabBarPattern_->visibleItemPosition_[0] = { -1.0f, -1.0f };
-        tabBarNode_->GetGeometryNode()->SetFrameSize(SizeF(1.0f, 2.0f));
+        ASSERT_NE(tabBarPattern_->scrollableEvent_, nullptr);
+        auto scrollable = tabBarPattern_->scrollableEvent_->GetScrollable();
+        scrollable->callback_(0.1, SCROLL_FROM_NONE);
+        tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
+        tabBarPattern_->axis_ = Axis::HORIZONTAL;
+      }
+      tabBarPattern_->axis_ = Axis::VERTICAL;
+      tabBarLayoutProperty_->UpdateAxis(Axis::HORIZONTAL);
+      tabBarPattern_->SetTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
     }
+    tabBarPattern_->visibleItemPosition_[0] = {-1.0f, -1.0f};
+  }
+  auto scrollable = tabBarPattern_->scrollableEvent_->GetScrollable();
+  scrollable->callback_(0.1, SCROLL_FROM_START);
+  tabBarPattern_->axis_ = Axis::VERTICAL;
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
+  int32_t source = SCROLL_FROM_UPDATE;
+  for (int i = 0; i <= 1; i++) {
+    tabBarPattern_->InitScrollable(gestureHub);
+    scrollable = tabBarPattern_->scrollableEvent_->GetScrollable();
+    scrollable->callback_(0.1, source);
+    tabBarPattern_->axis_ = Axis::VERTICAL;
+    tabBarPattern_->visibleItemPosition_.clear();
+    tabBarPattern_->visibleItemPosition_[0] = {-1.0f, -1.0f};
+    tabBarNode_->GetGeometryNode()->SetFrameSize(SizeF(1.0f, 2.0f));
+  }
 }
 
 /**
@@ -866,33 +880,35 @@ HWTEST_F(TabBarTestNg, TabBarPatternInitScrollable003, TestSize.Level1)
  * @tc.desc: test PlayMaskAnimation
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternPlayMaskAnimation001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
+HWTEST_F(TabBarTestNg, TabBarPatternPlayMaskAnimation001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
 
-    /**
-     * @tc.steps: step2. Test function PlayMaskAnimation.
-     * @tc.expected: Related function runs ok.
-     */
-    float selectedImageSize = 0.1f;
-    OffsetF originalSelectedMaskOffset(0.1f, 0.2f);
-    int32_t selectedIndex = 1;
-    float unselectedImageSize = 0.2f;
-    OffsetF originalUnselectedMaskOffset(0.1f, 0.2f);
-    int32_t unselectedIndex = 1;
+  /**
+   * @tc.steps: step2. Test function PlayMaskAnimation.
+   * @tc.expected: Related function runs ok.
+   */
+  float selectedImageSize = 0.1f;
+  OffsetF originalSelectedMaskOffset(0.1f, 0.2f);
+  int32_t selectedIndex = 1;
+  float unselectedImageSize = 0.2f;
+  OffsetF originalUnselectedMaskOffset(0.1f, 0.2f);
+  int32_t unselectedIndex = 1;
 
-    auto maskNode1 = AceType::DynamicCast<FrameNode>(
-        tabBarNode_->GetChildAtIndex(tabBarNode_->GetChildren().size() - TEST_SELECTED_MASK_COUNT));
-    auto imageNode1 = AceType::DynamicCast<FrameNode>(maskNode1->GetChildren().front());
+  auto maskNode1 = AceType::DynamicCast<FrameNode>(tabBarNode_->GetChildAtIndex(
+      tabBarNode_->GetChildren().size() - TEST_SELECTED_MASK_COUNT));
+  auto imageNode1 =
+      AceType::DynamicCast<FrameNode>(maskNode1->GetChildren().front());
 
-    auto maskNode2 = AceType::DynamicCast<FrameNode>(
-        tabBarNode_->GetChildAtIndex(tabBarNode_->GetChildren().size() - TEST_SELECTED_MASK_COUNT + 1));
-    auto imageNode2 = AceType::DynamicCast<FrameNode>(maskNode2->GetChildren().front());
+  auto maskNode2 = AceType::DynamicCast<FrameNode>(tabBarNode_->GetChildAtIndex(
+      tabBarNode_->GetChildren().size() - TEST_SELECTED_MASK_COUNT + 1));
+  auto imageNode2 =
+      AceType::DynamicCast<FrameNode>(maskNode2->GetChildren().front());
 
-    tabBarPattern_->PlayMaskAnimation(selectedImageSize, originalSelectedMaskOffset, selectedIndex, unselectedImageSize,
-        originalUnselectedMaskOffset, unselectedIndex);
+  tabBarPattern_->PlayMaskAnimation(
+      selectedImageSize, originalSelectedMaskOffset, selectedIndex,
+      unselectedImageSize, originalUnselectedMaskOffset, unselectedIndex);
 }
 
 /**
@@ -900,19 +916,19 @@ HWTEST_F(TabBarTestNg, TabBarPatternPlayMaskAnimation001, TestSize.Level1)
  * @tc.desc: test PlayTabBarTranslateAnimation
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternPlayTabBarTranslateAnimation001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step2. Test function PlayTabBarTranslateAnimation.
-     * @tc.expected: Related function runs ok.
-     */
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
-    AnimationOption option = AnimationOption();
-    float targetOffset = 0.3f;
-    tabBarPattern_->PlayTabBarTranslateAnimation(option, targetOffset);
-    EXPECT_FALSE(tabBarPattern_->indicatorAnimationIsRunning_);
+HWTEST_F(TabBarTestNg, TabBarPatternPlayTabBarTranslateAnimation001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step2. Test function PlayTabBarTranslateAnimation.
+   * @tc.expected: Related function runs ok.
+   */
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
+  AnimationOption option = AnimationOption();
+  float targetOffset = 0.3f;
+  tabBarPattern_->PlayTabBarTranslateAnimation(option, targetOffset);
+  EXPECT_FALSE(tabBarPattern_->indicatorAnimationIsRunning_);
 }
 
 /**
@@ -920,25 +936,27 @@ HWTEST_F(TabBarTestNg, TabBarPatternPlayTabBarTranslateAnimation001, TestSize.Le
  * @tc.desc: test PlayIndicatorTranslateAnimation
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternPlayIndicatorTranslateAnimation001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step2. Test function PlayIndicatorTranslateAnimation.
-     * @tc.expected: Related function runs ok.
-     */
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
-    AnimationOption option = AnimationOption();
-    RectF originalPaintRect = RectF(0.1f, 0.0f, 0.2f, 0.0f);
-    RectF targetPaintRect = RectF(0.3f, 0.0f, 0.2f, 0.0f);
-    float targetOffset = 0.3f;
-    tabBarPattern_->PlayIndicatorTranslateAnimation(option, originalPaintRect, targetPaintRect, targetOffset);
-    EXPECT_FALSE(tabBarPattern_->indicatorAnimationIsRunning_);
+HWTEST_F(TabBarTestNg, TabBarPatternPlayIndicatorTranslateAnimation001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step2. Test function PlayIndicatorTranslateAnimation.
+   * @tc.expected: Related function runs ok.
+   */
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
+  AnimationOption option = AnimationOption();
+  RectF originalPaintRect = RectF(0.1f, 0.0f, 0.2f, 0.0f);
+  RectF targetPaintRect = RectF(0.3f, 0.0f, 0.2f, 0.0f);
+  float targetOffset = 0.3f;
+  tabBarPattern_->PlayIndicatorTranslateAnimation(
+      option, originalPaintRect, targetPaintRect, targetOffset);
+  EXPECT_FALSE(tabBarPattern_->indicatorAnimationIsRunning_);
 
-    targetOffset = -0.2f;
-    tabBarPattern_->PlayIndicatorTranslateAnimation(option, originalPaintRect, targetPaintRect, targetOffset);
-    EXPECT_FALSE(tabBarPattern_->indicatorAnimationIsRunning_);
+  targetOffset = -0.2f;
+  tabBarPattern_->PlayIndicatorTranslateAnimation(
+      option, originalPaintRect, targetPaintRect, targetOffset);
+  EXPECT_FALSE(tabBarPattern_->indicatorAnimationIsRunning_);
 }
 
 /**
@@ -946,23 +964,22 @@ HWTEST_F(TabBarTestNg, TabBarPatternPlayIndicatorTranslateAnimation001, TestSize
  * @tc.desc: test SetEdgeEffect
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternSetEdgeEffect002, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    TabsItemDivider divider;
-    model.SetDivider(divider);
-    CreateTabsDone(model);
-    tabBarLayoutProperty_->UpdateTabBarMode(TabBarMode::SCROLLABLE);
-    tabBarPattern_->scrollEffect_ = AceType::MakeRefPtr<ScrollEdgeEffect>();
+HWTEST_F(TabBarTestNg, TabBarPatternSetEdgeEffect002, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  TabsItemDivider divider;
+  model.SetDivider(divider);
+  CreateTabsDone(model);
+  tabBarLayoutProperty_->UpdateTabBarMode(TabBarMode::SCROLLABLE);
+  tabBarPattern_->scrollEffect_ = AceType::MakeRefPtr<ScrollEdgeEffect>();
 
-    /**
-     * @tc.steps: step2. Test function SetEdgeEffect.
-     * @tc.expected: Related function runs ok.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
-    tabBarPattern_->SetEdgeEffect(gestureHub);
+  /**
+   * @tc.steps: step2. Test function SetEdgeEffect.
+   * @tc.expected: Related function runs ok.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
+  tabBarPattern_->SetEdgeEffect(gestureHub);
 }
 
 /**
@@ -970,40 +987,42 @@ HWTEST_F(TabBarTestNg, TabBarPatternSetEdgeEffect002, TestSize.Level1)
  * @tc.desc: test TriggerTranslateAnimation
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternTriggerTranslateAnimation001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    TabsItemDivider divider;
-    model.SetDivider(divider);
-    CreateTabsDone(model);
-    int32_t currentIndex = 0;
-    int32_t targetIndex = 1;
-    tabBarPattern_->scrollEffect_ = AceType::MakeRefPtr<ScrollEdgeEffect>();
-    tabBarNode_->GetGeometryNode()->SetFrameSize(SizeF(1.0f, 1.0f));
-    AceType::DynamicCast<FrameNode>(tabBarNode_->GetChildAtIndex(targetIndex))
-        ->GetGeometryNode()
-        ->SetFrameSize(SizeF(0.0f, 0.0f));
-    AceType::DynamicCast<FrameNode>(tabBarNode_->GetChildAtIndex(targetIndex - 1))
-        ->GetGeometryNode()
-        ->SetFrameSize(SizeF(0.0f, 0.0f));
-    int32_t nodeId = 1;
-    for (int i = 0; i <= 2; i++) {
-        auto frameNode_ = TabsModelNG::GetOrCreateTabsNode(
-            V2::TABS_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<TabsPattern>(); });
-        tabBarNode_->AddChild(frameNode_);
-    }
-    AceType::DynamicCast<FrameNode>(tabBarNode_->GetChildAtIndex(targetIndex + 1))
-        ->GetGeometryNode()
-        ->SetFrameSize(SizeF(0.0f, 0.0f));
+HWTEST_F(TabBarTestNg, TabBarPatternTriggerTranslateAnimation001,
+         TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  TabsItemDivider divider;
+  model.SetDivider(divider);
+  CreateTabsDone(model);
+  int32_t currentIndex = 0;
+  int32_t targetIndex = 1;
+  tabBarPattern_->scrollEffect_ = AceType::MakeRefPtr<ScrollEdgeEffect>();
+  tabBarNode_->GetGeometryNode()->SetFrameSize(SizeF(1.0f, 1.0f));
+  AceType::DynamicCast<FrameNode>(tabBarNode_->GetChildAtIndex(targetIndex))
+      ->GetGeometryNode()
+      ->SetFrameSize(SizeF(0.0f, 0.0f));
+  AceType::DynamicCast<FrameNode>(tabBarNode_->GetChildAtIndex(targetIndex - 1))
+      ->GetGeometryNode()
+      ->SetFrameSize(SizeF(0.0f, 0.0f));
+  int32_t nodeId = 1;
+  for (int i = 0; i <= 2; i++) {
+    auto frameNode_ =
+        TabsModelNG::GetOrCreateTabsNode(V2::TABS_ETS_TAG, nodeId, []() {
+          return AceType::MakeRefPtr<TabsPattern>();
+        });
+    tabBarNode_->AddChild(frameNode_);
+  }
+  AceType::DynamicCast<FrameNode>(tabBarNode_->GetChildAtIndex(targetIndex + 1))
+      ->GetGeometryNode()
+      ->SetFrameSize(SizeF(0.0f, 0.0f));
 
-    /**
-     * @tc.steps: step2. Test function TriggerTranslateAnimation.
-     * @tc.expected: Related function runs ok.
-     */
-    tabBarPattern_->changeByClick_ = true;
-    tabBarPattern_->TriggerTranslateAnimation(currentIndex, targetIndex);
-    EXPECT_FALSE(tabBarPattern_->translateAnimationIsRunning_);
+  /**
+   * @tc.steps: step2. Test function TriggerTranslateAnimation.
+   * @tc.expected: Related function runs ok.
+   */
+  tabBarPattern_->changeByClick_ = true;
+  tabBarPattern_->TriggerTranslateAnimation(currentIndex, targetIndex);
+  EXPECT_FALSE(tabBarPattern_->translateAnimationIsRunning_);
 }
 
 /**
@@ -1011,19 +1030,18 @@ HWTEST_F(TabBarTestNg, TabBarPatternTriggerTranslateAnimation001, TestSize.Level
  * @tc.desc: Tabs SetOnTabBarClick
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabsModelSetOnTabBarClick001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: steps2. SetOnTabBarClick
-     * @tc.expected: steps2. Check the result of SetOnTabBarClick
-     */
-    TabsModelNG model = CreateTabs();
-    model.SetOnTabBarClick([](const BaseEventInfo* info) {});
-    model.SetOnTabBarClick([](const BaseEventInfo* info) {});
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
-    EXPECT_NE(pattern_->onTabBarClickEvent_, nullptr);
-    EXPECT_NE(pattern_->onTabBarClickEvent_, nullptr);
+HWTEST_F(TabBarTestNg, TabsModelSetOnTabBarClick001, TestSize.Level1) {
+  /**
+   * @tc.steps: steps2. SetOnTabBarClick
+   * @tc.expected: steps2. Check the result of SetOnTabBarClick
+   */
+  TabsModelNG model = CreateTabs();
+  model.SetOnTabBarClick([](const BaseEventInfo *info) {});
+  model.SetOnTabBarClick([](const BaseEventInfo *info) {});
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
+  EXPECT_NE(pattern_->onTabBarClickEvent_, nullptr);
+  EXPECT_NE(pattern_->onTabBarClickEvent_, nullptr);
 }
 
 /**
@@ -1031,43 +1049,42 @@ HWTEST_F(TabBarTestNg, TabsModelSetOnTabBarClick001, TestSize.Level1)
  * @tc.desc: test InitScrollable
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternInitScrollable004, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContentTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
-    CreateTabContentTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
-    CreateTabsDone(model);
-    tabBarPattern_->axis_ = Axis::HORIZONTAL;
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
-    tabBarLayoutProperty_->UpdateAxis(Axis::VERTICAL);
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
+HWTEST_F(TabBarTestNg, TabBarPatternInitScrollable004, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContentTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
+  CreateTabContentTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
+  CreateTabsDone(model);
+  tabBarPattern_->axis_ = Axis::HORIZONTAL;
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
+  tabBarLayoutProperty_->UpdateAxis(Axis::VERTICAL);
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
 
-    /**
-     * @tc.steps: step2. Test function InitScrollable.
-     * @tc.expected: Related function runs ok.
-     */
-    for (int i = 0; i <= 1; i++) {
-        for (int j = 0; j <= 1; j++) {
-            for (int k = 0; k <= 1; k++) {
-                tabBarPattern_->InitScrollable(gestureHub);
-                ASSERT_NE(tabBarPattern_->scrollableEvent_, nullptr);
-                auto scrollable = tabBarPattern_->scrollableEvent_->GetScrollable();
-                scrollable->callback_(0.1, SCROLL_FROM_NONE);
-                tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
-                tabBarPattern_->axis_ = Axis::HORIZONTAL;
-            }
-            tabBarPattern_->axis_ = Axis::VERTICAL;
-            tabBarLayoutProperty_->UpdateAxis(Axis::HORIZONTAL);
-            tabBarPattern_->SetTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
-        }
-        tabBarPattern_->visibleItemPosition_[0] = { -1.0f, -1.0f };
+  /**
+   * @tc.steps: step2. Test function InitScrollable.
+   * @tc.expected: Related function runs ok.
+   */
+  for (int i = 0; i <= 1; i++) {
+    for (int j = 0; j <= 1; j++) {
+      for (int k = 0; k <= 1; k++) {
+        tabBarPattern_->InitScrollable(gestureHub);
+        ASSERT_NE(tabBarPattern_->scrollableEvent_, nullptr);
+        auto scrollable = tabBarPattern_->scrollableEvent_->GetScrollable();
+        scrollable->callback_(0.1, SCROLL_FROM_NONE);
+        tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
+        tabBarPattern_->axis_ = Axis::HORIZONTAL;
+      }
+      tabBarPattern_->axis_ = Axis::VERTICAL;
+      tabBarLayoutProperty_->UpdateAxis(Axis::HORIZONTAL);
+      tabBarPattern_->SetTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
     }
-    tabBarPattern_->axis_ = Axis::VERTICAL;
-    auto scrollable = tabBarPattern_->scrollableEvent_->GetScrollable();
-    scrollable->callback_(0.1, SCROLL_FROM_AXIS);
-    scrollable->callback_(1.1, SCROLL_FROM_AXIS);
-    EXPECT_EQ(tabBarPattern_->GetTabBarStyle(), TabBarStyle::BOTTOMTABBATSTYLE);
+    tabBarPattern_->visibleItemPosition_[0] = {-1.0f, -1.0f};
+  }
+  tabBarPattern_->axis_ = Axis::VERTICAL;
+  auto scrollable = tabBarPattern_->scrollableEvent_->GetScrollable();
+  scrollable->callback_(0.1, SCROLL_FROM_AXIS);
+  scrollable->callback_(1.1, SCROLL_FROM_AXIS);
+  EXPECT_EQ(tabBarPattern_->GetTabBarStyle(), TabBarStyle::BOTTOMTABBATSTYLE);
 }
 
 /**
@@ -1075,53 +1092,52 @@ HWTEST_F(TabBarTestNg, TabBarPatternInitScrollable004, TestSize.Level1)
  * @tc.desc: test GetIndicatorStyle
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternGetIndicatorStyle001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs(BarPosition::END);
-    CreateTabContentTabBarStyleWithBuilder(TabBarStyle::SUBTABBATSTYLE);
-    CreateTabContentTabBarStyleWithBuilder(TabBarStyle::SUBTABBATSTYLE);
-    CreateTabsDone(model);
+HWTEST_F(TabBarTestNg, TabBarPatternGetIndicatorStyle001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs(BarPosition::END);
+  CreateTabContentTabBarStyleWithBuilder(TabBarStyle::SUBTABBATSTYLE);
+  CreateTabContentTabBarStyleWithBuilder(TabBarStyle::SUBTABBATSTYLE);
+  CreateTabsDone(model);
 
-    /**
-     * @tc.steps: steps2. GetIndicatorStyle
-     * @tc.expected: steps2. Check the result of GetIndicatorStyle
-     */
-    tabBarPattern_->axis_ = Axis::HORIZONTAL;
-    tabBarPattern_->isTouchingSwiper_ = true;
-    tabBarPattern_->SetSelectedMode(SelectedMode::INDICATOR, 0);
-    EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::INDICATOR);
-    tabBarPattern_->SetSelectedMode(SelectedMode::INDICATOR, 1);
-    EXPECT_EQ(tabBarPattern_->selectedModes_[1], SelectedMode::INDICATOR);
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 0);
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 1);
-    tabBarPattern_->swiperStartIndex_ = 0;
-    IndicatorStyle indicator;
-    tabBarPattern_->SetIndicatorStyle(indicator, 0);
-    EXPECT_EQ(tabBarPattern_->indicatorStyles_[0], indicator);
-    IndicatorStyle indicator1;
-    indicator1.width = -1.0_vp;
-    tabBarPattern_->SetIndicatorStyle(indicator1, 1);
-    EXPECT_EQ(tabBarPattern_->indicatorStyles_[1], indicator1);
-    auto firstRect = tabBarLayoutProperty_->GetIndicatorRect(0);
-    EXPECT_EQ(firstRect.GetY(), 33.f);
-    auto secondRect = tabBarLayoutProperty_->GetIndicatorRect(1);
-    EXPECT_EQ(secondRect.GetY(), 33.f);
+  /**
+   * @tc.steps: steps2. GetIndicatorStyle
+   * @tc.expected: steps2. Check the result of GetIndicatorStyle
+   */
+  tabBarPattern_->axis_ = Axis::HORIZONTAL;
+  tabBarPattern_->isTouchingSwiper_ = true;
+  tabBarPattern_->SetSelectedMode(SelectedMode::INDICATOR, 0);
+  EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::INDICATOR);
+  tabBarPattern_->SetSelectedMode(SelectedMode::INDICATOR, 1);
+  EXPECT_EQ(tabBarPattern_->selectedModes_[1], SelectedMode::INDICATOR);
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 0);
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 1);
+  tabBarPattern_->swiperStartIndex_ = 0;
+  IndicatorStyle indicator;
+  tabBarPattern_->SetIndicatorStyle(indicator, 0);
+  EXPECT_EQ(tabBarPattern_->indicatorStyles_[0], indicator);
+  IndicatorStyle indicator1;
+  indicator1.width = -1.0_vp;
+  tabBarPattern_->SetIndicatorStyle(indicator1, 1);
+  EXPECT_EQ(tabBarPattern_->indicatorStyles_[1], indicator1);
+  auto firstRect = tabBarLayoutProperty_->GetIndicatorRect(0);
+  EXPECT_EQ(firstRect.GetY(), 33.f);
+  auto secondRect = tabBarLayoutProperty_->GetIndicatorRect(1);
+  EXPECT_EQ(secondRect.GetY(), 33.f);
 
-    tabBarPattern_->indicator_ = 0;
-    tabBarPattern_->turnPageRate_ = -0.9f;
-    IndicatorStyle indicator2;
-    OffsetF indicatorOffset;
-    tabBarPattern_->GetIndicatorStyle(indicator2, indicatorOffset);
-    EXPECT_EQ(indicatorOffset.GetY(), 33.f);
-    indicator1.width = 1.0_vp;
-    tabBarPattern_->SetIndicatorStyle(indicator1, 1);
-    EXPECT_EQ(tabBarPattern_->indicatorStyles_[1], indicator1);
-    tabBarPattern_->GetIndicatorStyle(indicator2, indicatorOffset);
-    tabBarPattern_->turnPageRate_ = 0.9f;
-    IndicatorStyle indicator3;
-    tabBarPattern_->GetIndicatorStyle(indicator3, indicatorOffset);
-    tabBarPattern_->SetIndicatorStyle(indicator3, 0);
-    EXPECT_EQ(tabBarPattern_->indicatorStyles_[0], indicator3);
+  tabBarPattern_->indicator_ = 0;
+  tabBarPattern_->turnPageRate_ = -0.9f;
+  IndicatorStyle indicator2;
+  OffsetF indicatorOffset;
+  tabBarPattern_->GetIndicatorStyle(indicator2, indicatorOffset);
+  EXPECT_EQ(indicatorOffset.GetY(), 33.f);
+  indicator1.width = 1.0_vp;
+  tabBarPattern_->SetIndicatorStyle(indicator1, 1);
+  EXPECT_EQ(tabBarPattern_->indicatorStyles_[1], indicator1);
+  tabBarPattern_->GetIndicatorStyle(indicator2, indicatorOffset);
+  tabBarPattern_->turnPageRate_ = 0.9f;
+  IndicatorStyle indicator3;
+  tabBarPattern_->GetIndicatorStyle(indicator3, indicatorOffset);
+  tabBarPattern_->SetIndicatorStyle(indicator3, 0);
+  EXPECT_EQ(tabBarPattern_->indicatorStyles_[0], indicator3);
 }
 
 /**
@@ -1129,18 +1145,17 @@ HWTEST_F(TabBarTestNg, TabBarPatternGetIndicatorStyle001, TestSize.Level1)
  * @tc.desc: test CheckSwiperDisable
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternCheckSwiperDisable001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs(BarPosition::END);
-    CreateTabContentTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
-    CreateTabContentTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
-    CreateTabsDone(model);
+HWTEST_F(TabBarTestNg, TabBarPatternCheckSwiperDisable001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs(BarPosition::END);
+  CreateTabContentTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
+  CreateTabContentTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
+  CreateTabsDone(model);
 
-    /**
-     * @tc.steps: steps2. CheckSwiperDisable
-     * @tc.expected: steps2. Check the result of CheckSwiperDisable
-     */
-    EXPECT_EQ(tabBarPattern_->CheckSwiperDisable(), false);
+  /**
+   * @tc.steps: steps2. CheckSwiperDisable
+   * @tc.expected: steps2. Check the result of CheckSwiperDisable
+   */
+  EXPECT_EQ(tabBarPattern_->CheckSwiperDisable(), false);
 }
 
 /**
@@ -1148,36 +1163,36 @@ HWTEST_F(TabBarTestNg, TabBarPatternCheckSwiperDisable001, TestSize.Level1)
  * @tc.desc: test ApplyTurnPageRateToIndicator
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternApplyTurnPageRateToIndicator001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs(BarPosition::END);
-    CreateTabContentTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
-    CreateTabContentTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
-    CreateTabsDone(model);
+HWTEST_F(TabBarTestNg, TabBarPatternApplyTurnPageRateToIndicator001,
+         TestSize.Level1) {
+  TabsModelNG model = CreateTabs(BarPosition::END);
+  CreateTabContentTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
+  CreateTabContentTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
+  CreateTabsDone(model);
 
-    /**
-     * @tc.steps: steps2. ApplyTurnPageRateToIndicator
-     * @tc.expected: steps2. Check the result of ApplyTurnPageRateToIndicator
-     */
-    tabBarPattern_->SetSelectedMode(SelectedMode::INDICATOR, 0);
-    EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::INDICATOR);
-    tabBarPattern_->SetSelectedMode(SelectedMode::INDICATOR, 1);
-    EXPECT_EQ(tabBarPattern_->selectedModes_[1], SelectedMode::INDICATOR);
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 0);
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 1);
-    tabBarPattern_->ApplyTurnPageRateToIndicator(0.0f);
-    tabBarPattern_->ApplyTurnPageRateToIndicator(2.0f);
-    tabBarPattern_->ApplyTurnPageRateToIndicator(-2.0f);
-    EXPECT_EQ(tabBarPattern_->turnPageRate_, 0.0f);
-    tabBarPattern_->swiperStartIndex_ = 0;
-    tabBarPattern_->ApplyTurnPageRateToIndicator(0.9f);
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE, 0);
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE, 1);
-    tabBarPattern_->ApplyTurnPageRateToIndicator(-0.9f);
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 0);
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 1);
-    tabBarPattern_->ApplyTurnPageRateToIndicator(-0.9f);
-    EXPECT_EQ(tabBarPattern_->tabBarStyles_[0], TabBarStyle::SUBTABBATSTYLE);
+  /**
+   * @tc.steps: steps2. ApplyTurnPageRateToIndicator
+   * @tc.expected: steps2. Check the result of ApplyTurnPageRateToIndicator
+   */
+  tabBarPattern_->SetSelectedMode(SelectedMode::INDICATOR, 0);
+  EXPECT_EQ(tabBarPattern_->selectedModes_[0], SelectedMode::INDICATOR);
+  tabBarPattern_->SetSelectedMode(SelectedMode::INDICATOR, 1);
+  EXPECT_EQ(tabBarPattern_->selectedModes_[1], SelectedMode::INDICATOR);
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 0);
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 1);
+  tabBarPattern_->ApplyTurnPageRateToIndicator(0.0f);
+  tabBarPattern_->ApplyTurnPageRateToIndicator(2.0f);
+  tabBarPattern_->ApplyTurnPageRateToIndicator(-2.0f);
+  EXPECT_EQ(tabBarPattern_->turnPageRate_, 0.0f);
+  tabBarPattern_->swiperStartIndex_ = 0;
+  tabBarPattern_->ApplyTurnPageRateToIndicator(0.9f);
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE, 0);
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE, 1);
+  tabBarPattern_->ApplyTurnPageRateToIndicator(-0.9f);
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 0);
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 1);
+  tabBarPattern_->ApplyTurnPageRateToIndicator(-0.9f);
+  EXPECT_EQ(tabBarPattern_->tabBarStyles_[0], TabBarStyle::SUBTABBATSTYLE);
 }
 
 /**
@@ -1185,22 +1200,22 @@ HWTEST_F(TabBarTestNg, TabBarPatternApplyTurnPageRateToIndicator001, TestSize.Le
  * @tc.desc: Test the OnAttachToMainTree function in the TabContentNode class.
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarOnAttachToMainTree001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    TabContentModelNG tabContentModel = CreateTabContent();
-    LabelStyle labelStyle;
-    tabContentModel.SetLabelStyle(labelStyle);
-    tabContentModel.Pop();
-    CreateTabsDone(model);
-    auto tabContentFrameNode = AceType::DynamicCast<TabContentNode>(GetChildFrameNode(swiperNode_, 0));
-    auto tabContentPattern = tabContentFrameNode->GetPattern<TabContentPattern>();
+HWTEST_F(TabBarTestNg, TabBarOnAttachToMainTree001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  TabContentModelNG tabContentModel = CreateTabContent();
+  LabelStyle labelStyle;
+  tabContentModel.SetLabelStyle(labelStyle);
+  tabContentModel.Pop();
+  CreateTabsDone(model);
+  auto tabContentFrameNode =
+      AceType::DynamicCast<TabContentNode>(GetChildFrameNode(swiperNode_, 0));
+  auto tabContentPattern = tabContentFrameNode->GetPattern<TabContentPattern>();
 
-    /**
-     * @tc.steps: step2. Invoke OnAttachToMainTree.
-     */
-    tabContentFrameNode->OnAttachToMainTree(true);
-    EXPECT_FALSE(tabContentFrameNode->useOffscreenProcess_);
+  /**
+   * @tc.steps: step2. Invoke OnAttachToMainTree.
+   */
+  tabContentFrameNode->OnAttachToMainTree(true);
+  EXPECT_FALSE(tabContentFrameNode->useOffscreenProcess_);
 }
 
 /**
@@ -1208,32 +1223,31 @@ HWTEST_F(TabBarTestNg, TabBarOnAttachToMainTree001, TestSize.Level1)
  * @tc.desc: test InitScrollable
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternInitScrollable005, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
-    tabBarPattern_->axis_ = Axis::HORIZONTAL;
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
-    tabBarLayoutProperty_->UpdateAxis(Axis::VERTICAL);
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
+HWTEST_F(TabBarTestNg, TabBarPatternInitScrollable005, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
+  tabBarPattern_->axis_ = Axis::HORIZONTAL;
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
+  tabBarLayoutProperty_->UpdateAxis(Axis::VERTICAL);
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
 
-    /**
-     * @tc.steps: step2. Test function InitScrollable in different conditons.
-     * @tc.expected: Related function is called.
-     */
+  /**
+   * @tc.steps: step2. Test function InitScrollable in different conditons.
+   * @tc.expected: Related function is called.
+   */
 
-    tabBarPattern_->InitScrollable(gestureHub);
-    ASSERT_NE(tabBarPattern_->scrollableEvent_, nullptr);
-    auto scrollable = tabBarPattern_->scrollableEvent_->GetScrollable();
-    scrollable->callback_(0.1, SCROLL_FROM_NONE);
-    scrollable->callback_(0.1, SCROLL_FROM_NONE);
-    ASSERT_NE(tabBarPattern_->scrollableEvent_, nullptr);
-    scrollable->callback_(0.1, SCROLL_FROM_NONE);
-    tabBarPattern_->scrollableEvent_->scrollable_ = nullptr;
-    scrollable->callback_(0.1, SCROLL_FROM_NONE);
-    EXPECT_EQ(tabBarPattern_->scrollableEvent_->scrollable_, nullptr);
+  tabBarPattern_->InitScrollable(gestureHub);
+  ASSERT_NE(tabBarPattern_->scrollableEvent_, nullptr);
+  auto scrollable = tabBarPattern_->scrollableEvent_->GetScrollable();
+  scrollable->callback_(0.1, SCROLL_FROM_NONE);
+  scrollable->callback_(0.1, SCROLL_FROM_NONE);
+  ASSERT_NE(tabBarPattern_->scrollableEvent_, nullptr);
+  scrollable->callback_(0.1, SCROLL_FROM_NONE);
+  tabBarPattern_->scrollableEvent_->scrollable_ = nullptr;
+  scrollable->callback_(0.1, SCROLL_FROM_NONE);
+  EXPECT_EQ(tabBarPattern_->scrollableEvent_->scrollable_, nullptr);
 }
 
 /*
@@ -1241,33 +1255,34 @@ HWTEST_F(TabBarTestNg, TabBarPatternInitScrollable005, TestSize.Level1)
  * @tc.desc: test HandleMouseEvent
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternCalculateSelectedIndex001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(1);
-    CreateTabsDone(model);
-    SizeF size(4.0f, 4.0f);
-    tabBarNode_->GetGeometryNode()->SetFrameSize(size);
-    auto info = MouseInfo();
-    Offset s1(0.1, 1.1);
-    info.SetLocalLocation(s1);
+HWTEST_F(TabBarTestNg, TabBarPatternCalculateSelectedIndex001,
+         TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(1);
+  CreateTabsDone(model);
+  SizeF size(4.0f, 4.0f);
+  tabBarNode_->GetGeometryNode()->SetFrameSize(size);
+  auto info = MouseInfo();
+  Offset s1(0.1, 1.1);
+  info.SetLocalLocation(s1);
 
-    /**
-     * @tc.steps: step2. Test function HandleMouseEvent.
-     * @tc.expected: Related function runs ok.
-     */
-    tabBarPattern_->visibleItemPosition_.clear();
-    EXPECT_EQ(tabBarPattern_->CalculateSelectedIndex(info.GetLocalLocation()), -1);
+  /**
+   * @tc.steps: step2. Test function HandleMouseEvent.
+   * @tc.expected: Related function runs ok.
+   */
+  tabBarPattern_->visibleItemPosition_.clear();
+  EXPECT_EQ(tabBarPattern_->CalculateSelectedIndex(info.GetLocalLocation()),
+            -1);
 
-    tabBarPattern_->visibleItemPosition_[0] = { 0.0f, 1.0f };
-    tabBarPattern_->visibleItemPosition_[1] = { 1.0f, 2.0f };
-    tabBarPattern_->visibleItemPosition_[2] = { 2.0f, 3.0f };
-    tabBarPattern_->visibleItemPosition_[3] = { 3.0f, 4.0f };
-    EXPECT_EQ(tabBarPattern_->CalculateSelectedIndex(info.GetLocalLocation()), 0);
-    tabBarPattern_->isRTL_ = true;
-    EXPECT_EQ(tabBarPattern_->CalculateSelectedIndex(info.GetLocalLocation()), 3);
-    tabBarLayoutProperty_->UpdateAxis(Axis::VERTICAL);
-    EXPECT_EQ(tabBarPattern_->CalculateSelectedIndex(info.GetLocalLocation()), 1);
+  tabBarPattern_->visibleItemPosition_[0] = {0.0f, 1.0f};
+  tabBarPattern_->visibleItemPosition_[1] = {1.0f, 2.0f};
+  tabBarPattern_->visibleItemPosition_[2] = {2.0f, 3.0f};
+  tabBarPattern_->visibleItemPosition_[3] = {3.0f, 4.0f};
+  EXPECT_EQ(tabBarPattern_->CalculateSelectedIndex(info.GetLocalLocation()), 0);
+  tabBarPattern_->isRTL_ = true;
+  EXPECT_EQ(tabBarPattern_->CalculateSelectedIndex(info.GetLocalLocation()), 3);
+  tabBarLayoutProperty_->UpdateAxis(Axis::VERTICAL);
+  EXPECT_EQ(tabBarPattern_->CalculateSelectedIndex(info.GetLocalLocation()), 1);
 }
 
 /**
@@ -1275,60 +1290,59 @@ HWTEST_F(TabBarTestNg, TabBarPatternCalculateSelectedIndex001, TestSize.Level1)
  * @tc.desc: test GetIndicatorStyle
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternGetIndicatorStyle002, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs(BarPosition::END);
-    CreateTabContentTabBarStyleWithBuilder(TabBarStyle::SUBTABBATSTYLE);
-    CreateTabContentTabBarStyleWithBuilder(TabBarStyle::SUBTABBATSTYLE);
-    CreateTabsDone(model);
+HWTEST_F(TabBarTestNg, TabBarPatternGetIndicatorStyle002, TestSize.Level1) {
+  TabsModelNG model = CreateTabs(BarPosition::END);
+  CreateTabContentTabBarStyleWithBuilder(TabBarStyle::SUBTABBATSTYLE);
+  CreateTabContentTabBarStyleWithBuilder(TabBarStyle::SUBTABBATSTYLE);
+  CreateTabsDone(model);
 
-    /**
-     * @tc.steps: steps2. GetIndicatorStyle
-     * @tc.expected: steps2. Check the result of GetIndicatorStyle
-     */
-    tabBarPattern_->indicatorStyles_.clear();
-    IndicatorStyle indicator;
-    IndicatorStyle indicator2;
-    tabBarPattern_->indicator_ = -1;
-    OffsetF indicatorOffset;
-    tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
-    EXPECT_EQ(tabBarPattern_->indicator_, -1);
-    tabBarPattern_->indicator_ = 0;
-    tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
-    tabBarPattern_->indicatorStyles_.push_back(indicator2);
-    tabBarPattern_->indicatorStyles_.push_back(indicator);
-    tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
-    EXPECT_EQ(tabBarPattern_->indicator_, 0);
-    indicator.width.SetValue(1.0);
-    tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
-    EXPECT_EQ(indicator.width.Value(), 10);
-    tabBarPattern_->isTouchingSwiper_ = false;
-    tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
-    tabBarPattern_->axis_ = Axis::FREE;
-    tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
-    EXPECT_EQ(tabBarPattern_->axis_, Axis::FREE);
-    tabBarPattern_->isTouchingSwiper_ = true;
-    tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
-    EXPECT_TRUE(tabBarPattern_->isTouchingSwiper_);
-    tabBarPattern_->axis_ = Axis::HORIZONTAL;
-    tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
-    EXPECT_EQ(tabBarPattern_->axis_, Axis::HORIZONTAL);
-    tabBarPattern_->turnPageRate_ = 2.0f;
-    tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
-    EXPECT_EQ(tabBarPattern_->turnPageRate_, 1.0f);
-    tabBarPattern_->swiperStartIndex_ = 1;
-    tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
-    EXPECT_EQ(tabBarPattern_->swiperStartIndex_, 1);
-    tabBarPattern_->swiperStartIndex_ = 1;
-    auto tabBarStyles1 = TabBarStyle::NOSTYLE;
-    auto tabBarStyles2 = TabBarStyle::SUBTABBATSTYLE;
-    tabBarPattern_->tabBarStyles_ = { tabBarStyles1, tabBarStyles2 };
-    tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
-    EXPECT_EQ(tabBarPattern_->swiperStartIndex_, 1);
-    tabBarPattern_->swiperStartIndex_ = -1;
-    tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
-    EXPECT_EQ(tabBarPattern_->swiperStartIndex_, -1);
-    EXPECT_EQ(indicatorOffset.GetY(), 33.f);
+  /**
+   * @tc.steps: steps2. GetIndicatorStyle
+   * @tc.expected: steps2. Check the result of GetIndicatorStyle
+   */
+  tabBarPattern_->indicatorStyles_.clear();
+  IndicatorStyle indicator;
+  IndicatorStyle indicator2;
+  tabBarPattern_->indicator_ = -1;
+  OffsetF indicatorOffset;
+  tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
+  EXPECT_EQ(tabBarPattern_->indicator_, -1);
+  tabBarPattern_->indicator_ = 0;
+  tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
+  tabBarPattern_->indicatorStyles_.push_back(indicator2);
+  tabBarPattern_->indicatorStyles_.push_back(indicator);
+  tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
+  EXPECT_EQ(tabBarPattern_->indicator_, 0);
+  indicator.width.SetValue(1.0);
+  tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
+  EXPECT_EQ(indicator.width.Value(), 10);
+  tabBarPattern_->isTouchingSwiper_ = false;
+  tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
+  tabBarPattern_->axis_ = Axis::FREE;
+  tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
+  EXPECT_EQ(tabBarPattern_->axis_, Axis::FREE);
+  tabBarPattern_->isTouchingSwiper_ = true;
+  tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
+  EXPECT_TRUE(tabBarPattern_->isTouchingSwiper_);
+  tabBarPattern_->axis_ = Axis::HORIZONTAL;
+  tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
+  EXPECT_EQ(tabBarPattern_->axis_, Axis::HORIZONTAL);
+  tabBarPattern_->turnPageRate_ = 2.0f;
+  tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
+  EXPECT_EQ(tabBarPattern_->turnPageRate_, 1.0f);
+  tabBarPattern_->swiperStartIndex_ = 1;
+  tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
+  EXPECT_EQ(tabBarPattern_->swiperStartIndex_, 1);
+  tabBarPattern_->swiperStartIndex_ = 1;
+  auto tabBarStyles1 = TabBarStyle::NOSTYLE;
+  auto tabBarStyles2 = TabBarStyle::SUBTABBATSTYLE;
+  tabBarPattern_->tabBarStyles_ = {tabBarStyles1, tabBarStyles2};
+  tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
+  EXPECT_EQ(tabBarPattern_->swiperStartIndex_, 1);
+  tabBarPattern_->swiperStartIndex_ = -1;
+  tabBarPattern_->GetIndicatorStyle(indicator, indicatorOffset);
+  EXPECT_EQ(tabBarPattern_->swiperStartIndex_, -1);
+  EXPECT_EQ(indicatorOffset.GetY(), 33.f);
 }
 
 /**
@@ -1336,20 +1350,19 @@ HWTEST_F(TabBarTestNg, TabBarPatternGetIndicatorStyle002, TestSize.Level1)
  * @tc.desc: test OnModifyDone
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternIsAtBottom001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
-    tabBarLayoutProperty_->UpdateTabBarMode(TabBarMode::SCROLLABLE);
+HWTEST_F(TabBarTestNg, TabBarPatternIsAtBottom001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
+  tabBarLayoutProperty_->UpdateTabBarMode(TabBarMode::SCROLLABLE);
 
-    /**
-     * @tc.steps: step2. Test function IsAtBottom001.
-     * @tc.expected: Related functions run ok.
-     */
-    tabBarPattern_->visibleItemPosition_.clear();
-    tabBarPattern_->IsAtBottom();
-    EXPECT_FALSE(tabBarPattern_->IsAtBottom());
+  /**
+   * @tc.steps: step2. Test function IsAtBottom001.
+   * @tc.expected: Related functions run ok.
+   */
+  tabBarPattern_->visibleItemPosition_.clear();
+  tabBarPattern_->IsAtBottom();
+  EXPECT_FALSE(tabBarPattern_->IsAtBottom());
 }
 
 /**
@@ -1357,40 +1370,40 @@ HWTEST_F(TabBarTestNg, TabBarPatternIsAtBottom001, TestSize.Level1)
  * @tc.desc: test ApplyTurnPageRateToIndicator
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternApplyTurnPageRateToIndicator002, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs(BarPosition::END);
-    CreateTabContentTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
-    CreateTabContentTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
-    CreateTabsDone(model);
+HWTEST_F(TabBarTestNg, TabBarPatternApplyTurnPageRateToIndicator002,
+         TestSize.Level1) {
+  TabsModelNG model = CreateTabs(BarPosition::END);
+  CreateTabContentTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
+  CreateTabContentTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
+  CreateTabsDone(model);
 
-    /**
-     * @tc.steps: steps2. ApplyTurnPageRateToIndicator
-     * @tc.expected: steps2. Check the result of ApplyTurnPageRateToIndicator
-     */
-    tabBarPattern_->swiperStartIndex_ = 0;
-    auto tabBarStyles1 = TabBarStyle::NOSTYLE;
-    auto tabBarStyles2 = TabBarStyle::SUBTABBATSTYLE;
-    auto selectedMode1 = SelectedMode::INDICATOR;
-    auto selectedMode2 = SelectedMode::BOARD;
-    tabBarPattern_->tabBarStyles_.clear();
-    tabBarPattern_->tabBarStyles_.push_back(tabBarStyles2);
-    tabBarPattern_->selectedModes_.clear();
-    tabBarPattern_->selectedModes_.push_back(selectedMode1);
-    tabBarPattern_->ApplyTurnPageRateToIndicator(0.0f);
-    EXPECT_EQ(tabBarPattern_->swiperStartIndex_, -1);
-    tabBarPattern_->selectedModes_.clear();
-    tabBarPattern_->selectedModes_.push_back(selectedMode2);
-    tabBarPattern_->ApplyTurnPageRateToIndicator(0.0f);
-    tabBarPattern_->swiperStartIndex_ = 1;
-    tabBarPattern_->ApplyTurnPageRateToIndicator(0.0f);
-    tabBarPattern_->tabBarStyles_.push_back(tabBarStyles1);
-    tabBarPattern_->ApplyTurnPageRateToIndicator(0.0f);
-    tabBarPattern_->swiperStartIndex_ = 2;
-    tabBarPattern_->ApplyTurnPageRateToIndicator(0.0f);
-    tabBarPattern_->swiperStartIndex_ = -1;
-    tabBarPattern_->ApplyTurnPageRateToIndicator(0.0f);
-    EXPECT_EQ(tabBarPattern_->swiperStartIndex_, -1);
+  /**
+   * @tc.steps: steps2. ApplyTurnPageRateToIndicator
+   * @tc.expected: steps2. Check the result of ApplyTurnPageRateToIndicator
+   */
+  tabBarPattern_->swiperStartIndex_ = 0;
+  auto tabBarStyles1 = TabBarStyle::NOSTYLE;
+  auto tabBarStyles2 = TabBarStyle::SUBTABBATSTYLE;
+  auto selectedMode1 = SelectedMode::INDICATOR;
+  auto selectedMode2 = SelectedMode::BOARD;
+  tabBarPattern_->tabBarStyles_.clear();
+  tabBarPattern_->tabBarStyles_.push_back(tabBarStyles2);
+  tabBarPattern_->selectedModes_.clear();
+  tabBarPattern_->selectedModes_.push_back(selectedMode1);
+  tabBarPattern_->ApplyTurnPageRateToIndicator(0.0f);
+  EXPECT_EQ(tabBarPattern_->swiperStartIndex_, -1);
+  tabBarPattern_->selectedModes_.clear();
+  tabBarPattern_->selectedModes_.push_back(selectedMode2);
+  tabBarPattern_->ApplyTurnPageRateToIndicator(0.0f);
+  tabBarPattern_->swiperStartIndex_ = 1;
+  tabBarPattern_->ApplyTurnPageRateToIndicator(0.0f);
+  tabBarPattern_->tabBarStyles_.push_back(tabBarStyles1);
+  tabBarPattern_->ApplyTurnPageRateToIndicator(0.0f);
+  tabBarPattern_->swiperStartIndex_ = 2;
+  tabBarPattern_->ApplyTurnPageRateToIndicator(0.0f);
+  tabBarPattern_->swiperStartIndex_ = -1;
+  tabBarPattern_->ApplyTurnPageRateToIndicator(0.0f);
+  EXPECT_EQ(tabBarPattern_->swiperStartIndex_, -1);
 }
 
 /**
@@ -1398,62 +1411,62 @@ HWTEST_F(TabBarTestNg, TabBarPatternApplyTurnPageRateToIndicator002, TestSize.Le
  * @tc.desc: test ApplyTurnPageRateToIndicator
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternApplyTurnPageRateToIndicator003, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs(BarPosition::END);
-    CreateTabContentTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
-    CreateTabContentTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
-    CreateTabsDone(model);
+HWTEST_F(TabBarTestNg, TabBarPatternApplyTurnPageRateToIndicator003,
+         TestSize.Level1) {
+  TabsModelNG model = CreateTabs(BarPosition::END);
+  CreateTabContentTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
+  CreateTabContentTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
+  CreateTabsDone(model);
 
-    /**
-     * @tc.steps: steps2. ApplyTurnPageRateToIndicator
-     * @tc.expected: steps2. Check the result of ApplyTurnPageRateToIndicator
-     */
-    tabBarPattern_->swiperStartIndex_ = 0;
-    auto tabBarStyles1 = TabBarStyle::SUBTABBATSTYLE;
-    auto tabBarStyles2 = TabBarStyle::NOSTYLE;
-    auto selectedMode1 = SelectedMode::INDICATOR;
-    auto selectedMode2 = SelectedMode::BOARD;
-    tabBarPattern_->tabBarStyles_.clear();
-    tabBarPattern_->tabBarStyles_.push_back(tabBarStyles1);
-    tabBarPattern_->selectedModes_.clear();
-    tabBarPattern_->selectedModes_.push_back(selectedMode1);
-    tabBarPattern_->ApplyTurnPageRateToIndicator(0.0f);
-    EXPECT_EQ(tabBarPattern_->swiperStartIndex_, -1);
-    tabBarPattern_->swiperStartIndex_ = 0;
-    tabBarPattern_->tabBarStyles_.push_back(tabBarStyles2);
-    tabBarPattern_->ApplyTurnPageRateToIndicator(0.0f);
-    tabBarPattern_->swiperStartIndex_ = 0;
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 1);
-    tabBarPattern_->selectedModes_.push_back(selectedMode2);
-    tabBarPattern_->ApplyTurnPageRateToIndicator(0.0f);
-    EXPECT_EQ(tabBarPattern_->swiperStartIndex_, 0);
+  /**
+   * @tc.steps: steps2. ApplyTurnPageRateToIndicator
+   * @tc.expected: steps2. Check the result of ApplyTurnPageRateToIndicator
+   */
+  tabBarPattern_->swiperStartIndex_ = 0;
+  auto tabBarStyles1 = TabBarStyle::SUBTABBATSTYLE;
+  auto tabBarStyles2 = TabBarStyle::NOSTYLE;
+  auto selectedMode1 = SelectedMode::INDICATOR;
+  auto selectedMode2 = SelectedMode::BOARD;
+  tabBarPattern_->tabBarStyles_.clear();
+  tabBarPattern_->tabBarStyles_.push_back(tabBarStyles1);
+  tabBarPattern_->selectedModes_.clear();
+  tabBarPattern_->selectedModes_.push_back(selectedMode1);
+  tabBarPattern_->ApplyTurnPageRateToIndicator(0.0f);
+  EXPECT_EQ(tabBarPattern_->swiperStartIndex_, -1);
+  tabBarPattern_->swiperStartIndex_ = 0;
+  tabBarPattern_->tabBarStyles_.push_back(tabBarStyles2);
+  tabBarPattern_->ApplyTurnPageRateToIndicator(0.0f);
+  tabBarPattern_->swiperStartIndex_ = 0;
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 1);
+  tabBarPattern_->selectedModes_.push_back(selectedMode2);
+  tabBarPattern_->ApplyTurnPageRateToIndicator(0.0f);
+  EXPECT_EQ(tabBarPattern_->swiperStartIndex_, 0);
 
-    /**
-     * @tc.steps: steps3. ApplyTurnPageRateToIndicator
-     * @tc.expected: steps3. Check the result of ApplyTurnPageRateToIndicator
-     */
+  /**
+   * @tc.steps: steps3. ApplyTurnPageRateToIndicator
+   * @tc.expected: steps3. Check the result of ApplyTurnPageRateToIndicator
+   */
 
-    tabBarPattern_->swiperStartIndex_ = 0;
-    auto tabBarStyles3 = TabBarStyle::SUBTABBATSTYLE;
-    auto selectedMode3 = SelectedMode::INDICATOR;
-    tabBarPattern_->tabBarStyles_.clear();
-    tabBarPattern_->tabBarStyles_.push_back(tabBarStyles3);
-    tabBarPattern_->selectedModes_.clear();
-    tabBarPattern_->selectedModes_.push_back(selectedMode3);
-    tabBarPattern_->ApplyTurnPageRateToIndicator(-0.5f);
-    EXPECT_EQ(tabBarPattern_->swiperStartIndex_, -1);
-    tabBarPattern_->swiperStartIndex_ = 0;
-    tabBarPattern_->ApplyTurnPageRateToIndicator(-0.7f);
-    EXPECT_EQ(tabBarPattern_->swiperStartIndex_, -1);
-    tabBarPattern_->swiperStartIndex_ = 0;
-    tabBarPattern_->turnPageRate_ = 0.5f;
-    tabBarPattern_->ApplyTurnPageRateToIndicator(-0.7f);
-    EXPECT_EQ(tabBarPattern_->swiperStartIndex_, -1);
-    tabBarPattern_->swiperStartIndex_ = 0;
-    tabBarPattern_->turnPageRate_ = 0.5f;
-    tabBarPattern_->ApplyTurnPageRateToIndicator(-0.5f);
-    EXPECT_EQ(tabBarPattern_->swiperStartIndex_, -1);
+  tabBarPattern_->swiperStartIndex_ = 0;
+  auto tabBarStyles3 = TabBarStyle::SUBTABBATSTYLE;
+  auto selectedMode3 = SelectedMode::INDICATOR;
+  tabBarPattern_->tabBarStyles_.clear();
+  tabBarPattern_->tabBarStyles_.push_back(tabBarStyles3);
+  tabBarPattern_->selectedModes_.clear();
+  tabBarPattern_->selectedModes_.push_back(selectedMode3);
+  tabBarPattern_->ApplyTurnPageRateToIndicator(-0.5f);
+  EXPECT_EQ(tabBarPattern_->swiperStartIndex_, -1);
+  tabBarPattern_->swiperStartIndex_ = 0;
+  tabBarPattern_->ApplyTurnPageRateToIndicator(-0.7f);
+  EXPECT_EQ(tabBarPattern_->swiperStartIndex_, -1);
+  tabBarPattern_->swiperStartIndex_ = 0;
+  tabBarPattern_->turnPageRate_ = 0.5f;
+  tabBarPattern_->ApplyTurnPageRateToIndicator(-0.7f);
+  EXPECT_EQ(tabBarPattern_->swiperStartIndex_, -1);
+  tabBarPattern_->swiperStartIndex_ = 0;
+  tabBarPattern_->turnPageRate_ = 0.5f;
+  tabBarPattern_->ApplyTurnPageRateToIndicator(-0.5f);
+  EXPECT_EQ(tabBarPattern_->swiperStartIndex_, -1);
 }
 
 /**
@@ -1461,29 +1474,28 @@ HWTEST_F(TabBarTestNg, TabBarPatternApplyTurnPageRateToIndicator003, TestSize.Le
  * @tc.desc: test UpdateIndicator
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternUpdateIndicator002, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    model.SetFadingEdge(true);
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
-    EXPECT_TRUE(tabBarPaintProperty_->GetFadingEdgeValue());
+HWTEST_F(TabBarTestNg, TabBarPatternUpdateIndicator002, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  model.SetFadingEdge(true);
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
+  EXPECT_TRUE(tabBarPaintProperty_->GetFadingEdgeValue());
 
-    /**
-     * @tc.steps: steps2. UpdateIndicator
-     * @tc.expected: steps2. Check the result of UpdateIndicator
-     */
-    tabBarPattern_->indicator_ = 0;
-    auto tabBarStyle1 = TabBarStyle::NOSTYLE;
-    tabBarPattern_->tabBarStyles_.clear();
-    tabBarPattern_->tabBarStyles_.push_back(tabBarStyle1);
-    tabBarLayoutProperty_->UpdateAxis(Axis::HORIZONTAL);
-    tabBarPattern_->isTouchingSwiper_ = true;
-    tabBarPattern_->UpdateIndicator(0);
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 0);
-    tabBarPattern_->UpdateIndicator(0);
-    tabBarPattern_->isTouchingSwiper_ = false;
-    tabBarPattern_->UpdateIndicator(0);
+  /**
+   * @tc.steps: steps2. UpdateIndicator
+   * @tc.expected: steps2. Check the result of UpdateIndicator
+   */
+  tabBarPattern_->indicator_ = 0;
+  auto tabBarStyle1 = TabBarStyle::NOSTYLE;
+  tabBarPattern_->tabBarStyles_.clear();
+  tabBarPattern_->tabBarStyles_.push_back(tabBarStyle1);
+  tabBarLayoutProperty_->UpdateAxis(Axis::HORIZONTAL);
+  tabBarPattern_->isTouchingSwiper_ = true;
+  tabBarPattern_->UpdateIndicator(0);
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE, 0);
+  tabBarPattern_->UpdateIndicator(0);
+  tabBarPattern_->isTouchingSwiper_ = false;
+  tabBarPattern_->UpdateIndicator(0);
 }
 
 /**
@@ -1491,46 +1503,45 @@ HWTEST_F(TabBarTestNg, TabBarPatternUpdateIndicator002, TestSize.Level1)
  * @tc.desc: Test the TabBarPatternOnRestoreInfo
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternOnRestoreInfo001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
+HWTEST_F(TabBarTestNg, TabBarPatternOnRestoreInfo001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
 
-    /**
-     * @tc.steps: step2. Set Indicator.
-     * @tc.expected: Function ProvideRestoreInfo is called.
-     */
-    tabBarPattern_->UpdateIndicator(0);
-    std::string ret = tabBarPattern_->ProvideRestoreInfo();
-    EXPECT_TRUE(ret == R"({"Index":0})");
+  /**
+   * @tc.steps: step2. Set Indicator.
+   * @tc.expected: Function ProvideRestoreInfo is called.
+   */
+  tabBarPattern_->UpdateIndicator(0);
+  std::string ret = tabBarPattern_->ProvideRestoreInfo();
+  EXPECT_TRUE(ret == R"({"Index":0})");
 
-    /**
-     * @tc.steps: step3. Function OnRestoreInfo is called.
-     * @tc.expected: Passing invalid & valid JSON format.
-     */
-    std::string restoreInfo_ = R"({"Index":0})";
-    auto info = JsonUtil::ParseJsonString(restoreInfo_);
-    auto jsonIsOn = info->GetValue("Index");
-    tabBarPattern_->SetTabBarStyle(TabBarStyle::NOSTYLE, 0);
-    pattern_->OnRestoreInfo(restoreInfo_);
-    EXPECT_EQ(tabBarLayoutProperty_->GetIndicator().value_or(0), 0);
-    tabBarPattern_->SetAnimationDuration(1);
-    pattern_->OnRestoreInfo(restoreInfo_);
-    EXPECT_EQ(tabBarLayoutProperty_->GetIndicator().value_or(0), 0);
-    tabBarPattern_->swiperController_ = nullptr;
-    pattern_->OnRestoreInfo(restoreInfo_);
-    EXPECT_EQ(tabBarLayoutProperty_->GetIndicator().value_or(0), 0);
-    auto columnNode1 =
-        FrameNode::GetOrCreateFrameNode(V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-            []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
-    columnNode1->MountToParent(tabBarNode_);
-    auto columnNode2 =
-        FrameNode::GetOrCreateFrameNode(V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-            []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
-    columnNode2->MountToParent(tabBarNode_);
-    pattern_->OnRestoreInfo(restoreInfo_);
-    EXPECT_EQ(tabBarLayoutProperty_->GetIndicator().value_or(0), 0);
+  /**
+   * @tc.steps: step3. Function OnRestoreInfo is called.
+   * @tc.expected: Passing invalid & valid JSON format.
+   */
+  std::string restoreInfo_ = R"({"Index":0})";
+  auto info = JsonUtil::ParseJsonString(restoreInfo_);
+  auto jsonIsOn = info->GetValue("Index");
+  tabBarPattern_->SetTabBarStyle(TabBarStyle::NOSTYLE, 0);
+  pattern_->OnRestoreInfo(restoreInfo_);
+  EXPECT_EQ(tabBarLayoutProperty_->GetIndicator().value_or(0), 0);
+  tabBarPattern_->SetAnimationDuration(1);
+  pattern_->OnRestoreInfo(restoreInfo_);
+  EXPECT_EQ(tabBarLayoutProperty_->GetIndicator().value_or(0), 0);
+  tabBarPattern_->swiperController_ = nullptr;
+  pattern_->OnRestoreInfo(restoreInfo_);
+  EXPECT_EQ(tabBarLayoutProperty_->GetIndicator().value_or(0), 0);
+  auto columnNode1 = FrameNode::GetOrCreateFrameNode(
+      V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
+  columnNode1->MountToParent(tabBarNode_);
+  auto columnNode2 = FrameNode::GetOrCreateFrameNode(
+      V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
+  columnNode2->MountToParent(tabBarNode_);
+  pattern_->OnRestoreInfo(restoreInfo_);
+  EXPECT_EQ(tabBarLayoutProperty_->GetIndicator().value_or(0), 0);
 }
 
 /**
@@ -1538,22 +1549,21 @@ HWTEST_F(TabBarTestNg, TabBarPatternOnRestoreInfo001, TestSize.Level1)
  * @tc.desc: test SetEdgeEffect
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternSetEdgeEffect003, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    TabsItemDivider divider;
-    model.SetDivider(divider);
-    CreateTabsDone(model);
-    tabBarLayoutProperty_->UpdateTabBarMode(TabBarMode::SCROLLABLE);
+HWTEST_F(TabBarTestNg, TabBarPatternSetEdgeEffect003, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  TabsItemDivider divider;
+  model.SetDivider(divider);
+  CreateTabsDone(model);
+  tabBarLayoutProperty_->UpdateTabBarMode(TabBarMode::SCROLLABLE);
 
-    /**
-     * @tc.steps: step2. Test function SetEdgeEffect.
-     * @tc.expected: Related function runs ok.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
-    tabBarPattern_->SetEdgeEffect(gestureHub);
+  /**
+   * @tc.steps: step2. Test function SetEdgeEffect.
+   * @tc.expected: Related function runs ok.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
+  tabBarPattern_->SetEdgeEffect(gestureHub);
 }
 
 /**
@@ -1561,76 +1571,76 @@ HWTEST_F(TabBarTestNg, TabBarPatternSetEdgeEffect003, TestSize.Level1)
  * @tc.desc: test TabBarBlurStyle
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarBlurStyle001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
-    auto pipeline = PipelineContext::GetCurrentContext();
-    pipeline->SetMinPlatformVersion(PLATFORM_VERSION_11);
+HWTEST_F(TabBarTestNg, TabBarBlurStyle001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
+  auto pipeline = PipelineContext::GetCurrentContext();
+  pipeline->SetMinPlatformVersion(PLATFORM_VERSION_11);
 
-    /**
-     * @tc.steps: step2. update blurstyle
-     * @tc.expected: step2. expect The blurstyle is COMPONENT_THICK.
-     */
-    BlurStyleOption styleOption;
-    styleOption.blurStyle = BlurStyle::COMPONENT_THICK;
-    auto tabBarRenderContext = tabBarNode_->GetRenderContext();
-    if (!Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN)) {
-        tabBarRenderContext->UpdateBackBlurStyle(styleOption);
-    }
-    EXPECT_EQ(tabBarRenderContext->GetBackBlurStyle()->blurStyle, BlurStyle::COMPONENT_THICK);
+  /**
+   * @tc.steps: step2. update blurstyle
+   * @tc.expected: step2. expect The blurstyle is COMPONENT_THICK.
+   */
+  BlurStyleOption styleOption;
+  styleOption.blurStyle = BlurStyle::COMPONENT_THICK;
+  auto tabBarRenderContext = tabBarNode_->GetRenderContext();
+  if (!Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN)) {
+    tabBarRenderContext->UpdateBackBlurStyle(styleOption);
+  }
+  EXPECT_EQ(tabBarRenderContext->GetBackBlurStyle()->blurStyle,
+            BlurStyle::COMPONENT_THICK);
 }
 
 /**
-* @tc.name: SetTabBarStyle001
-* @tc.desc: test AddTabBarItem
-* @tc.type: FUNC
-*/
-HWTEST_F(TabBarTestNg, SetTabBarStyle001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
-    auto tabContentFrameNode = AceType::DynamicCast<TabContentNode>(GetChildFrameNode(swiperNode_, 0));
-    auto tabContentPattern = tabContentFrameNode->GetPattern<TabContentPattern>();
+ * @tc.name: SetTabBarStyle001
+ * @tc.desc: test AddTabBarItem
+ * @tc.type: FUNC
+ */
+HWTEST_F(TabBarTestNg, SetTabBarStyle001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
+  auto tabContentFrameNode =
+      AceType::DynamicCast<TabContentNode>(GetChildFrameNode(swiperNode_, 0));
+  auto tabContentPattern = tabContentFrameNode->GetPattern<TabContentPattern>();
 
-    /**
-    * @tc.steps: step1. step1.SetTabBarStyle Set TabBarStyle to TabBarStyle: SUBTABBATSTYLE
-    * @tc.steps: sCall the GetTabBarStyle interface under the TabContentModelNG
-    * @tc.expected: Equal to TabBarStyle: SUBTABBATSTYLE.
-    */
-    const std::string text_test = "text_test";
-    tabContentPattern->SetTabBar(text_test, "", std::nullopt, nullptr);
-    EXPECT_EQ(tabContentPattern->GetTabBarParam().GetText(), text_test);
+  /**
+   * @tc.steps: step1. step1.SetTabBarStyle Set TabBarStyle to TabBarStyle:
+   * SUBTABBATSTYLE
+   * @tc.steps: sCall the GetTabBarStyle interface under the TabContentModelNG
+   * @tc.expected: Equal to TabBarStyle: SUBTABBATSTYLE.
+   */
+  const std::string text_test = "text_test";
+  tabContentPattern->SetTabBar(text_test, "", std::nullopt, nullptr);
+  EXPECT_EQ(tabContentPattern->GetTabBarParam().GetText(), text_test);
 
-    tabContentPattern->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
-    EXPECT_EQ(tabContentPattern->GetTabBarStyle(), TabBarStyle::SUBTABBATSTYLE);
-    tabContentPattern->SetTabBar(text_test, "", std::nullopt, nullptr);
-    EXPECT_EQ(tabContentPattern->GetTabBarParam().GetText(), text_test);
+  tabContentPattern->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
+  EXPECT_EQ(tabContentPattern->GetTabBarStyle(), TabBarStyle::SUBTABBATSTYLE);
+  tabContentPattern->SetTabBar(text_test, "", std::nullopt, nullptr);
+  EXPECT_EQ(tabContentPattern->GetTabBarParam().GetText(), text_test);
 
-    tabContentPattern->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
-    EXPECT_EQ(tabContentPattern->GetTabBarStyle(), TabBarStyle::SUBTABBATSTYLE);
+  tabContentPattern->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
+  EXPECT_EQ(tabContentPattern->GetTabBarStyle(), TabBarStyle::SUBTABBATSTYLE);
 }
 
 /**
-* @tc.name: TabBarPatternProvideRestoreInfo003
-* @tc.desc: test Measure
-* @tc.type: FUNC
-*/
-HWTEST_F(TabBarTestNg, TabBarPatternProvideRestoreInfo003, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    TabsItemDivider divider;
-    model.SetDivider(divider);
-    CreateTabsDone(model);
+ * @tc.name: TabBarPatternProvideRestoreInfo003
+ * @tc.desc: test Measure
+ * @tc.type: FUNC
+ */
+HWTEST_F(TabBarTestNg, TabBarPatternProvideRestoreInfo003, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  TabsItemDivider divider;
+  model.SetDivider(divider);
+  CreateTabsDone(model);
 
-    /**
-     * @tc.steps: step1.1. Constructing TabBarPattern class pointers
-     * @tc.expected:tabBarPattern_->ProvideRestoreInfo() not null.
-     */
-    EXPECT_TRUE(tabBarPattern_->ProvideRestoreInfo() != "");
+  /**
+   * @tc.steps: step1.1. Constructing TabBarPattern class pointers
+   * @tc.expected:tabBarPattern_->ProvideRestoreInfo() not null.
+   */
+  EXPECT_TRUE(tabBarPattern_->ProvideRestoreInfo() != "");
 }
 
 /**
@@ -1638,29 +1648,31 @@ HWTEST_F(TabBarTestNg, TabBarPatternProvideRestoreInfo003, TestSize.Level1)
  * @tc.desc: test AddTabBarItem
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabContentModelAddTabBarItem001, TestSize.Level1)
-{
-    const std::string text_test = "text_test";
-    TabContentModelNG tabContentModel;
-    tabContentModel.Create();
-    auto tabContentFrameNode = AceType::DynamicCast<TabContentNode>(ViewStackProcessor::GetInstance()->Finish());
-    auto tabContentPattern = tabContentFrameNode->GetPattern<TabContentPattern>();
-    TabsModelNG tabsModel;
-    tabsModel.Create(BarPosition::START, 1, nullptr, nullptr);
-    tabContentFrameNode->GetTabBarItemId();
-    tabContentFrameNode->MountToParent(swiperNode_);
-    tabContentPattern->SetTabBar(text_test, "", std::nullopt, nullptr);
-    EXPECT_EQ(tabContentPattern->GetTabBarParam().GetText(), text_test);
-    tabContentModel.AddTabBarItem(tabContentFrameNode, DEFAULT_NODE_SLOT, true);
+HWTEST_F(TabBarTestNg, TabContentModelAddTabBarItem001, TestSize.Level1) {
+  const std::string text_test = "text_test";
+  TabContentModelNG tabContentModel;
+  tabContentModel.Create();
+  auto tabContentFrameNode = AceType::DynamicCast<TabContentNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  auto tabContentPattern = tabContentFrameNode->GetPattern<TabContentPattern>();
+  TabsModelNG tabsModel;
+  tabsModel.Create(BarPosition::START, 1, nullptr, nullptr);
+  tabContentFrameNode->GetTabBarItemId();
+  tabContentFrameNode->MountToParent(swiperNode_);
+  tabContentPattern->SetTabBar(text_test, "", std::nullopt, nullptr);
+  EXPECT_EQ(tabContentPattern->GetTabBarParam().GetText(), text_test);
+  tabContentModel.AddTabBarItem(tabContentFrameNode, DEFAULT_NODE_SLOT, true);
 
-    TabContentModelNG tabContentModel2;
-    tabContentModel2.Create();
-    auto tabContentFrameNode2 = AceType::DynamicCast<TabContentNode>(ViewStackProcessor::GetInstance()->Finish());
-    auto tabContentPattern2 = tabContentFrameNode2->GetPattern<TabContentPattern>();
-    tabContentFrameNode2->MountToParent(swiperNode_);
-    tabContentPattern2->SetTabBar(text_test, "", std::nullopt, nullptr);
-    EXPECT_EQ(tabContentPattern2->GetTabBarParam().GetText(), text_test);
-    tabContentModel.AddTabBarItem(tabContentFrameNode2, DEFAULT_NODE_SLOT, true);
+  TabContentModelNG tabContentModel2;
+  tabContentModel2.Create();
+  auto tabContentFrameNode2 = AceType::DynamicCast<TabContentNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  auto tabContentPattern2 =
+      tabContentFrameNode2->GetPattern<TabContentPattern>();
+  tabContentFrameNode2->MountToParent(swiperNode_);
+  tabContentPattern2->SetTabBar(text_test, "", std::nullopt, nullptr);
+  EXPECT_EQ(tabContentPattern2->GetTabBarParam().GetText(), text_test);
+  tabContentModel.AddTabBarItem(tabContentFrameNode2, DEFAULT_NODE_SLOT, true);
 }
 
 /**
@@ -1668,23 +1680,23 @@ HWTEST_F(TabBarTestNg, TabContentModelAddTabBarItem001, TestSize.Level1)
  * @tc.desc: test InitLongPressEvent
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternInitLongPressEvent001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
-    tabBarPattern_->longPressEvent_ = nullptr;
+HWTEST_F(TabBarTestNg, TabBarPatternInitLongPressEvent001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
+  tabBarPattern_->longPressEvent_ = nullptr;
 
-    /**
-     * @tc.steps: step2. Test function InitLongPressEvent.
-     * @tc.expected: Related function runs ok.
-     */
-    for (int i = 0; i <= 1; i++) {
-        tabBarPattern_->InitLongPressEvent(gestureHub);
-        tabBarPattern_->longPressEvent_ = AceType::MakeRefPtr<LongPressEvent>([](GestureEvent&) {});
-    }
+  /**
+   * @tc.steps: step2. Test function InitLongPressEvent.
+   * @tc.expected: Related function runs ok.
+   */
+  for (int i = 0; i <= 1; i++) {
+    tabBarPattern_->InitLongPressEvent(gestureHub);
+    tabBarPattern_->longPressEvent_ =
+        AceType::MakeRefPtr<LongPressEvent>([](GestureEvent &) {});
+  }
 }
 
 /**
@@ -1692,22 +1704,22 @@ HWTEST_F(TabBarTestNg, TabBarPatternInitLongPressEvent001, TestSize.Level1)
  * @tc.desc: test InitDragEvent
  * @tc.type: FUNC
  */
-HWTEST_F(TabBarTestNg, TabBarPatternInitDragEvent001, TestSize.Level1)
-{
-    TabsModelNG model = CreateTabs();
-    CreateTabContents(TABCONTENT_NUMBER);
-    CreateTabsDone(model);
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
-    tabBarPattern_->dragEvent_ = nullptr;
+HWTEST_F(TabBarTestNg, TabBarPatternInitDragEvent001, TestSize.Level1) {
+  TabsModelNG model = CreateTabs();
+  CreateTabContents(TABCONTENT_NUMBER);
+  CreateTabsDone(model);
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto gestureHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
+  tabBarPattern_->dragEvent_ = nullptr;
 
-    /**
-     * @tc.steps: step2. Test function InitDragEvent.
-     * @tc.expected: Related function runs ok.
-     */
-    for (int i = 0; i <= 1; i++) {
-        tabBarPattern_->InitDragEvent(gestureHub);
-        tabBarPattern_->dragEvent_ = AceType::MakeRefPtr<DragEvent>(nullptr, [](GestureEvent&) {}, nullptr, nullptr);
-    }
+  /**
+   * @tc.steps: step2. Test function InitDragEvent.
+   * @tc.expected: Related function runs ok.
+   */
+  for (int i = 0; i <= 1; i++) {
+    tabBarPattern_->InitDragEvent(gestureHub);
+    tabBarPattern_->dragEvent_ = AceType::MakeRefPtr<DragEvent>(
+        nullptr, [](GestureEvent &) {}, nullptr, nullptr);
+  }
 }
 } // namespace OHOS::Ace::NG

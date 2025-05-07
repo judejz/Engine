@@ -28,60 +28,62 @@ namespace OHOS {
 namespace NetManagerStandard {
 class INetPolicyCallback : public IRemoteBroker {
 public:
-    virtual ~INetPolicyCallback() = default;
+  virtual ~INetPolicyCallback() = default;
 
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetManagerStandard.INetPolicyCallback");
+  DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetManagerStandard.INetPolicyCallback");
 
 public:
-    /**
-     * Notify the net uid policy change
-     *
-     * @param uid The specified UID of app.
-     * @param policy The network policy for application.
-     *      For details, see {@link NetUidPolicy}.
-     * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
-     */
-    virtual int32_t NetUidPolicyChange(uint32_t uid, uint32_t policy) = 0;
+  /**
+   * Notify the net uid policy change
+   *
+   * @param uid The specified UID of app.
+   * @param policy The network policy for application.
+   *      For details, see {@link NetUidPolicy}.
+   * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
+   */
+  virtual int32_t NetUidPolicyChange(uint32_t uid, uint32_t policy) = 0;
 
-    /**
-     * Notify the net uid rule change
-     *
-     * @param uid The specified UID of app.
-     * @param rule The network rule for application.
-     *      For details, see {@link NetUidRule}.
-     * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
-     */
-    virtual int32_t NetUidRuleChange(uint32_t uid, uint32_t rule) = 0;
+  /**
+   * Notify the net uid rule change
+   *
+   * @param uid The specified UID of app.
+   * @param rule The network rule for application.
+   *      For details, see {@link NetUidRule}.
+   * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
+   */
+  virtual int32_t NetUidRuleChange(uint32_t uid, uint32_t rule) = 0;
 
-    /**
-     * Notify the quota policy change
-     *
-     * @param quotaPolicies The list of network quota policy, {@link NetQuotaPolicy}.
-     * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
-     */
-    virtual int32_t NetQuotaPolicyChange(const std::vector<NetQuotaPolicy> &quotaPolicies) = 0;
+  /**
+   * Notify the quota policy change
+   *
+   * @param quotaPolicies The list of network quota policy, {@link
+   * NetQuotaPolicy}.
+   * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
+   */
+  virtual int32_t
+  NetQuotaPolicyChange(const std::vector<NetQuotaPolicy> &quotaPolicies) = 0;
 
-    /**
-     * Notify the metered ifaces change
-     *
-     * @param ifaces The vector of metered ifaces
-     * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
-     */
-    virtual int32_t NetMeteredIfacesChange(std::vector<std::string> &ifaces) = 0;
+  /**
+   * Notify the metered ifaces change
+   *
+   * @param ifaces The vector of metered ifaces
+   * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
+   */
+  virtual int32_t NetMeteredIfacesChange(std::vector<std::string> &ifaces) = 0;
 
-    /**
-     * Notify the background policy change
-     *
-     * @param isBackgroundPolicyAllow The background is allow or not
-     * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
-     */
-    virtual int32_t NetBackgroundPolicyChange(bool isBackgroundPolicyAllow) = 0;
+  /**
+   * Notify the background policy change
+   *
+   * @param isBackgroundPolicyAllow The background is allow or not
+   * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
+   */
+  virtual int32_t NetBackgroundPolicyChange(bool isBackgroundPolicyAllow) = 0;
 
-    /**
-     * @deprecated
-     */
-    virtual int32_t NetStrategySwitch(const std::string &simId, bool enable) = 0;
+  /**
+   * @deprecated
+   */
+  virtual int32_t NetStrategySwitch(const std::string &simId, bool enable) = 0;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

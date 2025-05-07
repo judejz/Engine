@@ -16,16 +16,15 @@
 #include "rosen_render_text_span.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderTextSpan::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderTextSpan::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderTextSpan>();
+    return AceType::MakeRefPtr<RosenRenderTextSpan>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

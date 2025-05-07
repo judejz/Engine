@@ -26,18 +26,19 @@ namespace OHOS::Ace::Platform {
 
 class StorageJni final {
 public:
-    static bool Register(std::shared_ptr<JNIEnv> env);
-    // Called by Java
-    static void NativeInit(JNIEnv* env, jobject jobj);
-    // Called by C++
-    static void Set(const std::string& key, const std::string& value);
-    static std::string Get(const std::string& key);
-    static void Clear();
-    static void Delete(const std::string& key);
-private:
-    ACE_DISALLOW_COPY_AND_MOVE(StorageJni);
+  static bool Register(std::shared_ptr<JNIEnv> env);
+  // Called by Java
+  static void NativeInit(JNIEnv *env, jobject jobj);
+  // Called by C++
+  static void Set(const std::string &key, const std::string &value);
+  static std::string Get(const std::string &key);
+  static void Clear();
+  static void Delete(const std::string &key);
 
-    static void OnJniRegistered();
+private:
+  ACE_DISALLOW_COPY_AND_MOVE(StorageJni);
+
+  static void OnJniRegistered();
 };
 
 } // namespace OHOS::Ace::Platform

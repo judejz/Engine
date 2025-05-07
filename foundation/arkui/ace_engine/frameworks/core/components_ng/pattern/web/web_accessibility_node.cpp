@@ -13,28 +13,27 @@
  * limitations under the License.
  */
 
-
 #include "core/components_ng/pattern/web/web_accessibility_node.h"
 #include "core/components_ng/pattern/web/web_pattern.h"
 
 namespace OHOS::Ace::NG {
-WebAccessibilityNode::WebAccessibilityNode(const RefPtr<WebPattern>& webPattern)
-    : FrameNode(V2::WEB_CORE_TAG, ElementRegister::GetInstance()->MakeUniqueId(), MakeRefPtr<Pattern>())
-{
-    webPattern_ = webPattern;
-    if (webPattern != nullptr) {
-        auto webNode = webPattern->GetHost();
-        if (webNode != nullptr) {
-            pageId_ = webNode->GetPageId();
-        }
+WebAccessibilityNode::WebAccessibilityNode(const RefPtr<WebPattern> &webPattern)
+    : FrameNode(V2::WEB_CORE_TAG,
+                ElementRegister::GetInstance()->MakeUniqueId(),
+                MakeRefPtr<Pattern>()) {
+  webPattern_ = webPattern;
+  if (webPattern != nullptr) {
+    auto webNode = webPattern->GetHost();
+    if (webNode != nullptr) {
+      pageId_ = webNode->GetPageId();
     }
-    AddFlag(NodeFlag::WEB_CORE_TAG);
+  }
+  AddFlag(NodeFlag::WEB_CORE_TAG);
 }
 
-RefPtr<FrameNode> WebAccessibilityNode::GetWebNode() const
-{
-    auto webPattern = webPattern_.Upgrade();
-    CHECK_NULL_RETURN(webPattern, nullptr);
-    return webPattern->GetHost();
+RefPtr<FrameNode> WebAccessibilityNode::GetWebNode() const {
+  auto webPattern = webPattern_.Upgrade();
+  CHECK_NULL_RETURN(webPattern, nullptr);
+  return webPattern->GetHost();
 }
 } // namespace OHOS::Ace::NG

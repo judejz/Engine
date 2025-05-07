@@ -23,15 +23,16 @@
 
 namespace OHOS {
 namespace Rosen {
-class RSBufferAvailableCallbackProxy : public IRemoteProxy<RSIBufferAvailableCallback> {
+class RSBufferAvailableCallbackProxy
+    : public IRemoteProxy<RSIBufferAvailableCallback> {
 public:
-    explicit RSBufferAvailableCallbackProxy(const sptr<IRemoteObject>& impl);
-    virtual ~RSBufferAvailableCallbackProxy() noexcept = default;
+  explicit RSBufferAvailableCallbackProxy(const sptr<IRemoteObject> &impl);
+  virtual ~RSBufferAvailableCallbackProxy() noexcept = default;
 
-    void OnBufferAvailable() override;
+  void OnBufferAvailable() override;
 
 private:
-    static inline BrokerDelegator<RSBufferAvailableCallbackProxy> delegator_;
+  static inline BrokerDelegator<RSBufferAvailableCallbackProxy> delegator_;
 };
 } // namespace Rosen
 } // namespace OHOS

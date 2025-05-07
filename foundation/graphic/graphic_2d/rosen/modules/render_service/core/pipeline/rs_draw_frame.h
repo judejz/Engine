@@ -31,38 +31,39 @@ namespace OHOS {
 namespace Rosen {
 class RSDrawFrame {
 public:
-    RSDrawFrame();
-    ~RSDrawFrame() noexcept;
+  RSDrawFrame();
+  ~RSDrawFrame() noexcept;
 
-    RSDrawFrame(const RSDrawFrame&) = delete;
-    RSDrawFrame(const RSDrawFrame&&) = delete;
-    RSDrawFrame& operator=(const RSDrawFrame&) = delete;
-    RSDrawFrame& operator=(const RSDrawFrame&&) = delete;
+  RSDrawFrame(const RSDrawFrame &) = delete;
+  RSDrawFrame(const RSDrawFrame &&) = delete;
+  RSDrawFrame &operator=(const RSDrawFrame &) = delete;
+  RSDrawFrame &operator=(const RSDrawFrame &&) = delete;
 
-    void SetRenderThreadParams(std::unique_ptr<RSRenderThreadParams>& stagingRenderThreadParams);
-    void PostAndWait();
-    void PostDirectCompositionJankStats(const JankDurationParams& rsParams);
+  void SetRenderThreadParams(
+      std::unique_ptr<RSRenderThreadParams> &stagingRenderThreadParams);
+  void PostAndWait();
+  void PostDirectCompositionJankStats(const JankDurationParams &rsParams);
 
 private:
-    void RenderFrame();
-    void UnblockMainThread();
-    void Sync();
-    void Render();
-    void ReleaseSelfDrawingNodeBuffer();
-    void JankStatsRenderFrameStart();
-    bool IsUniRenderAndOnVsync() const;
-    void NotifyClearGpuCache();
-    void JankStatsRenderFrameAfterSync(bool doJankStats);
-    void JankStatsRenderFrameEnd(bool doJankStats);
+  void RenderFrame();
+  void UnblockMainThread();
+  void Sync();
+  void Render();
+  void ReleaseSelfDrawingNodeBuffer();
+  void JankStatsRenderFrameStart();
+  bool IsUniRenderAndOnVsync() const;
+  void NotifyClearGpuCache();
+  void JankStatsRenderFrameAfterSync(bool doJankStats);
+  void JankStatsRenderFrameEnd(bool doJankStats);
 
-    RSUniRenderThread& unirenderInstance_;
+  RSUniRenderThread &unirenderInstance_;
 
-    std::mutex frameMutex_;
-    std::condition_variable frameCV_;
-    bool canUnblockMainThread = false;
-    std::unique_ptr<RSRenderThreadParams> stagingRenderThreadParams_ = nullptr;
-    RsParallelType rsParallelType_;
-    static bool debugTraceEnabled_;
+  std::mutex frameMutex_;
+  std::condition_variable frameCV_;
+  bool canUnblockMainThread = false;
+  std::unique_ptr<RSRenderThreadParams> stagingRenderThreadParams_ = nullptr;
+  RsParallelType rsParallelType_;
+  static bool debugTraceEnabled_;
 };
 } // namespace Rosen
 } // namespace OHOS

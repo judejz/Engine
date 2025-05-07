@@ -23,15 +23,18 @@
 
 namespace OHOS {
 namespace Rosen {
-class RSSurfaceOcclusionChangeCallbackProxy : public IRemoteProxy<RSISurfaceOcclusionChangeCallback> {
+class RSSurfaceOcclusionChangeCallbackProxy
+    : public IRemoteProxy<RSISurfaceOcclusionChangeCallback> {
 public:
-    explicit RSSurfaceOcclusionChangeCallbackProxy(const sptr<IRemoteObject>& impl);
-    virtual ~RSSurfaceOcclusionChangeCallbackProxy() noexcept = default;
+  explicit RSSurfaceOcclusionChangeCallbackProxy(
+      const sptr<IRemoteObject> &impl);
+  virtual ~RSSurfaceOcclusionChangeCallbackProxy() noexcept = default;
 
-    void OnSurfaceOcclusionVisibleChanged(float visibleAreaRatio) override;
+  void OnSurfaceOcclusionVisibleChanged(float visibleAreaRatio) override;
 
 private:
-    static inline BrokerDelegator<RSSurfaceOcclusionChangeCallbackProxy> delegator_;
+  static inline BrokerDelegator<RSSurfaceOcclusionChangeCallbackProxy>
+      delegator_;
 };
 } // namespace Rosen
 } // namespace OHOS

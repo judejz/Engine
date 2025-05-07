@@ -23,33 +23,30 @@ namespace OHOS {
 namespace Rosen {
 class WebGLVertexArrayObject final : public NExporter, public WebGLObject {
 public:
-    inline static const std::string className = "WebGLVertexArrayObject";
-    inline static const int objectType = WEBGL_OBJECT_VERTEX_ARRAY;
-    inline static const int DEFAULT_VERTEX_ARRAY_OBJECT = 0;
+  inline static const std::string className = "WebGLVertexArrayObject";
+  inline static const int objectType = WEBGL_OBJECT_VERTEX_ARRAY;
+  inline static const int DEFAULT_VERTEX_ARRAY_OBJECT = 0;
 
-    bool Export(napi_env env, napi_value exports) override;
-    std::string GetClassName() override;
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static NVal CreateObjectInstance(napi_env env, WebGLVertexArrayObject** instance)
-    {
-        return WebGLObject::CreateObjectInstance<WebGLVertexArrayObject>(env, instance);
-    }
+  bool Export(napi_env env, napi_value exports) override;
+  std::string GetClassName() override;
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static NVal CreateObjectInstance(napi_env env,
+                                   WebGLVertexArrayObject **instance) {
+    return WebGLObject::CreateObjectInstance<WebGLVertexArrayObject>(env,
+                                                                     instance);
+  }
 
-    void SetVertexArrays(uint32_t vertexArrays)
-    {
-        vertexArrays_ = vertexArrays;
-    }
+  void SetVertexArrays(uint32_t vertexArrays) { vertexArrays_ = vertexArrays; }
 
-    uint32_t GetVertexArrays() const
-    {
-        return vertexArrays_;
-    }
+  uint32_t GetVertexArrays() const { return vertexArrays_; }
 
-    explicit WebGLVertexArrayObject() : vertexArrays_(0) {};
-    WebGLVertexArrayObject(napi_env env, napi_value exports) : NExporter(env, exports), vertexArrays_(0) {};
-    ~WebGLVertexArrayObject() {};
+  explicit WebGLVertexArrayObject() : vertexArrays_(0){};
+  WebGLVertexArrayObject(napi_env env, napi_value exports)
+      : NExporter(env, exports), vertexArrays_(0){};
+  ~WebGLVertexArrayObject(){};
+
 private:
-    uint32_t vertexArrays_;
+  uint32_t vertexArrays_;
 };
 } // namespace Rosen
 } // namespace OHOS

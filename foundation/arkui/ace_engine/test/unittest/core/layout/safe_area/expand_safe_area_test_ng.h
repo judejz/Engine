@@ -31,47 +31,47 @@ namespace OHOS::Ace::NG {
 using namespace testing;
 using namespace testing::ext;
 struct AvoidConfig {
-    bool isAtomicService = false;
-    bool isFullScreen = false;
-    bool isNeedAvoidWindow = false;
-    bool ignoreSafeArea = false;
-    bool keyboardSafeAreaEnabled = false;
-    std::string ToString()
-    {
-        std::string result;
-        result.append("isAtomicService: ");
-        result.append(isAtomicService ? "True" : "False");
-        result.append(", isFullScreen: ");
-        result.append(isFullScreen ? "True" : "False");
-        result.append(", isNeedAvoidWindow: ");
-        result.append(isNeedAvoidWindow ? "True" : "False");
-        result.append(", ignoreSafeArea: ");
-        result.append(ignoreSafeArea ? "True" : "False");
-        result.append(", keyboardSafeAreaEnabled: ");
-        result.append(keyboardSafeAreaEnabled ? "True" : "False");
-        return result;
-    }
+  bool isAtomicService = false;
+  bool isFullScreen = false;
+  bool isNeedAvoidWindow = false;
+  bool ignoreSafeArea = false;
+  bool keyboardSafeAreaEnabled = false;
+  std::string ToString() {
+    std::string result;
+    result.append("isAtomicService: ");
+    result.append(isAtomicService ? "True" : "False");
+    result.append(", isFullScreen: ");
+    result.append(isFullScreen ? "True" : "False");
+    result.append(", isNeedAvoidWindow: ");
+    result.append(isNeedAvoidWindow ? "True" : "False");
+    result.append(", ignoreSafeArea: ");
+    result.append(ignoreSafeArea ? "True" : "False");
+    result.append(", keyboardSafeAreaEnabled: ");
+    result.append(keyboardSafeAreaEnabled ? "True" : "False");
+    return result;
+  }
 };
 class ExpandSafeAreaTestNg : public TestNG {
 protected:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
-    void SetUp() override;
-    void TearDown() override;
-    virtual void GetInstance();
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+  void SetUp() override;
+  void TearDown() override;
+  virtual void GetInstance();
 
-    void Create(const std::function<void()>& callback = nullptr, bool flushLayout = true);
-    void CreateWithItem(const std::function<void()>& callback = nullptr);
-    void AddItems(int32_t number);
-    static void CreateItem(int32_t number = 10, bool defineSize = false);
-    static void CreateItemWithHeight(float height);
-    static void InitSafeArea(SafeAreaExpandOpts opts);
-    static SafeAreaInsets GetSafeAreaInsets();
-    static void InitSafeAreaManager(AvoidConfig config);
+  void Create(const std::function<void()> &callback = nullptr,
+              bool flushLayout = true);
+  void CreateWithItem(const std::function<void()> &callback = nullptr);
+  void AddItems(int32_t number);
+  static void CreateItem(int32_t number = 10, bool defineSize = false);
+  static void CreateItemWithHeight(float height);
+  static void InitSafeArea(SafeAreaExpandOpts opts);
+  static SafeAreaInsets GetSafeAreaInsets();
+  static void InitSafeAreaManager(AvoidConfig config);
 
-    // page
-    RefPtr<FrameNode> frameNode_;
-    RefPtr<Pattern> pagePattern_;
+  // page
+  RefPtr<FrameNode> frameNode_;
+  RefPtr<Pattern> pagePattern_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_LAYOUT_SAFE_AREA_TEST_NG_H

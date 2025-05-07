@@ -21,9 +21,9 @@
 namespace OHOS::Ace {
 class SocPerfClientImpl : public SocPerfClient {
 public:
-    SocPerfClientImpl() = default;
-    ~SocPerfClientImpl() override = default;
-    void PerfRequest(int32_t cmdId, const std::string& msg) override;
+  SocPerfClientImpl() = default;
+  ~SocPerfClientImpl() override = default;
+  void PerfRequest(int32_t cmdId, const std::string &msg) override;
 };
 } // namespace OHOS::Ace
 

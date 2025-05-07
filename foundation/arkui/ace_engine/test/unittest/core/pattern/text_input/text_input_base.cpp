@@ -16,93 +16,97 @@
 #include "text_input_base.h"
 
 namespace OHOS::Ace::NG {
-void TextInputBases::SetUpTestSuite()
-{
-    TestNG::SetUpTestSuite();
-    ExpectCallParagraphMethods(ExpectParagraphParams());
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto textFieldTheme = AceType::MakeRefPtr<TextFieldTheme>();
-    textFieldTheme->iconSize_ = Dimension(ICON_SIZE, DimensionUnit::VP);
-    textFieldTheme->iconHotZoneSize_ = Dimension(ICON_HOT_ZONE_SIZE, DimensionUnit::VP);
-    textFieldTheme->fontSize_ = Dimension(FONT_SIZE, DimensionUnit::FP);
-    textFieldTheme->fontWeight_ = FontWeight::W400;
-    textFieldTheme->textColor_ = Color::FromString("#ff182431");
-    EXPECT_CALL(*themeManager, GetTheme(_))
-        .WillRepeatedly([textFieldTheme = textFieldTheme](ThemeType type) -> RefPtr<Theme> {
+void TextInputBases::SetUpTestSuite() {
+  TestNG::SetUpTestSuite();
+  ExpectCallParagraphMethods(ExpectParagraphParams());
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto textFieldTheme = AceType::MakeRefPtr<TextFieldTheme>();
+  textFieldTheme->iconSize_ = Dimension(ICON_SIZE, DimensionUnit::VP);
+  textFieldTheme->iconHotZoneSize_ =
+      Dimension(ICON_HOT_ZONE_SIZE, DimensionUnit::VP);
+  textFieldTheme->fontSize_ = Dimension(FONT_SIZE, DimensionUnit::FP);
+  textFieldTheme->fontWeight_ = FontWeight::W400;
+  textFieldTheme->textColor_ = Color::FromString("#ff182431");
+  EXPECT_CALL(*themeManager, GetTheme(_))
+      .WillRepeatedly(
+          [textFieldTheme = textFieldTheme](ThemeType type) -> RefPtr<Theme> {
             if (type == ScrollBarTheme::TypeId()) {
-                return AceType::MakeRefPtr<ScrollBarTheme>();
+              return AceType::MakeRefPtr<ScrollBarTheme>();
             }
             return textFieldTheme;
-        });
-    MockPipelineContext::GetCurrent()->SetMinPlatformVersion(MIN_PLATFORM_VERSION);
-    MockPipelineContext::GetCurrent()->SetTextFieldManager(AceType::MakeRefPtr<TextFieldManagerNG>());
-    MockContainer::Current()->taskExecutor_ = AceType::MakeRefPtr<MockTaskExecutor>();
+          });
+  MockPipelineContext::GetCurrent()->SetMinPlatformVersion(
+      MIN_PLATFORM_VERSION);
+  MockPipelineContext::GetCurrent()->SetTextFieldManager(
+      AceType::MakeRefPtr<TextFieldManagerNG>());
+  MockContainer::Current()->taskExecutor_ =
+      AceType::MakeRefPtr<MockTaskExecutor>();
 }
 
-void TextInputBases::TearDownTestSuite()
-{
-    TestNG::TearDownTestSuite();
-    MockParagraph::TearDown();
+void TextInputBases::TearDownTestSuite() {
+  TestNG::TearDownTestSuite();
+  MockParagraph::TearDown();
 }
 
-void TextInputBases::TearDown()
-{
-    frameNode_ = nullptr;
-    pattern_ = nullptr;
-    eventHub_ = nullptr;
-    layoutProperty_ = nullptr;
-    accessibilityProperty_ = nullptr;
+void TextInputBases::TearDown() {
+  frameNode_ = nullptr;
+  pattern_ = nullptr;
+  eventHub_ = nullptr;
+  layoutProperty_ = nullptr;
+  accessibilityProperty_ = nullptr;
 }
 
-void TextInputBases::ExpectCallParagraphMethods(ExpectParagraphParams params)
-{
-    auto paragraph = MockParagraph::GetOrCreateMockParagraph();
-    EXPECT_CALL(*paragraph, PushStyle(_)).Times(AnyNumber());
-    EXPECT_CALL(*paragraph, AddText(_)).Times(AnyNumber());
-    EXPECT_CALL(*paragraph, PopStyle()).Times(AnyNumber());
-    EXPECT_CALL(*paragraph, Build()).Times(AnyNumber());
-    EXPECT_CALL(*paragraph, Layout(_)).Times(AnyNumber());
-    EXPECT_CALL(*paragraph, GetTextWidth()).WillRepeatedly(Return(params.maxWidth));
-    EXPECT_CALL(*paragraph, GetAlphabeticBaseline()).WillRepeatedly(Return(0.f));
-    EXPECT_CALL(*paragraph, GetHeight()).WillRepeatedly(Return(params.height));
-    EXPECT_CALL(*paragraph, GetLongestLine()).WillRepeatedly(Return(params.longestLine));
-    EXPECT_CALL(*paragraph, GetMaxWidth()).WillRepeatedly(Return(params.maxWidth));
-    EXPECT_CALL(*paragraph, GetLineCount()).WillRepeatedly(Return(params.lineCount));
+void TextInputBases::ExpectCallParagraphMethods(ExpectParagraphParams params) {
+  auto paragraph = MockParagraph::GetOrCreateMockParagraph();
+  EXPECT_CALL(*paragraph, PushStyle(_)).Times(AnyNumber());
+  EXPECT_CALL(*paragraph, AddText(_)).Times(AnyNumber());
+  EXPECT_CALL(*paragraph, PopStyle()).Times(AnyNumber());
+  EXPECT_CALL(*paragraph, Build()).Times(AnyNumber());
+  EXPECT_CALL(*paragraph, Layout(_)).Times(AnyNumber());
+  EXPECT_CALL(*paragraph, GetTextWidth())
+      .WillRepeatedly(Return(params.maxWidth));
+  EXPECT_CALL(*paragraph, GetAlphabeticBaseline()).WillRepeatedly(Return(0.f));
+  EXPECT_CALL(*paragraph, GetHeight()).WillRepeatedly(Return(params.height));
+  EXPECT_CALL(*paragraph, GetLongestLine())
+      .WillRepeatedly(Return(params.longestLine));
+  EXPECT_CALL(*paragraph, GetMaxWidth())
+      .WillRepeatedly(Return(params.maxWidth));
+  EXPECT_CALL(*paragraph, GetLineCount())
+      .WillRepeatedly(Return(params.lineCount));
 }
 
 void TextInputBases::CreateTextField(
-    const std::string& text, const std::string& placeHolder, const std::function<void(TextFieldModelNG&)>& callback)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    stack->StartGetAccessRecordingFor(DEFAULT_NODE_ID);
-    TextFieldModelNG textFieldModelNG;
-    textFieldModelNG.CreateTextInput(placeHolder, text);
-    if (callback) {
-        callback(textFieldModelNG);
-    }
-    stack->StopGetAccessRecording();
-    frameNode_ = AceType::DynamicCast<FrameNode>(stack->Finish());
-    pattern_ = frameNode_->GetPattern<TextFieldPattern>();
-    eventHub_ = frameNode_->GetEventHub<TextFieldEventHub>();
-    layoutProperty_ = frameNode_->GetLayoutProperty<TextFieldLayoutProperty>();
-    accessibilityProperty_ = frameNode_->GetAccessibilityProperty<TextFieldAccessibilityProperty>();
-    FlushLayoutTask(frameNode_);
+    const std::string &text, const std::string &placeHolder,
+    const std::function<void(TextFieldModelNG &)> &callback) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  stack->StartGetAccessRecordingFor(DEFAULT_NODE_ID);
+  TextFieldModelNG textFieldModelNG;
+  textFieldModelNG.CreateTextInput(placeHolder, text);
+  if (callback) {
+    callback(textFieldModelNG);
+  }
+  stack->StopGetAccessRecording();
+  frameNode_ = AceType::DynamicCast<FrameNode>(stack->Finish());
+  pattern_ = frameNode_->GetPattern<TextFieldPattern>();
+  eventHub_ = frameNode_->GetEventHub<TextFieldEventHub>();
+  layoutProperty_ = frameNode_->GetLayoutProperty<TextFieldLayoutProperty>();
+  accessibilityProperty_ =
+      frameNode_->GetAccessibilityProperty<TextFieldAccessibilityProperty>();
+  FlushLayoutTask(frameNode_);
 }
 
-void TextInputBases::GetFocus()
-{
-    auto focushHub = pattern_->GetFocusHub();
-    focushHub->currentFocus_ = true;
-    pattern_->HandleFocusEvent();
-    FlushLayoutTask(frameNode_);
+void TextInputBases::GetFocus() {
+  auto focushHub = pattern_->GetFocusHub();
+  focushHub->currentFocus_ = true;
+  pattern_->HandleFocusEvent();
+  FlushLayoutTask(frameNode_);
 }
 
-RefPtr<TextFieldTheme> TextInputBases::GetTheme()
-{
-    auto context = MockPipelineContext::GetCurrent();
-    CHECK_NULL_RETURN(context, nullptr);
-    auto theme = context->GetTheme<TextFieldTheme>();
-    return theme;
+RefPtr<TextFieldTheme> TextInputBases::GetTheme() {
+  auto context = MockPipelineContext::GetCurrent();
+  CHECK_NULL_RETURN(context, nullptr);
+  auto theme = context->GetTheme<TextFieldTheme>();
+  return theme;
 }
 } // namespace OHOS::Ace::NG

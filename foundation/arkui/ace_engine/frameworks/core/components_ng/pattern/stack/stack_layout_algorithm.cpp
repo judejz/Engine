@@ -23,62 +23,75 @@ namespace OHOS::Ace::NG {
 
 StackLayoutAlgorithm::StackLayoutAlgorithm() = default;
 
-void StackLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
-{
-    PerformLayout(layoutWrapper);
-    for (auto&& child : layoutWrapper->GetAllChildrenWithBuild()) {
-        child->Layout();
-    }
+void StackLayoutAlgorithm::Layout(LayoutWrapper *layoutWrapper) {
+  PerformLayout(layoutWrapper);
+  for (auto &&child : layoutWrapper->GetAllChildrenWithBuild()) {
+    child->Layout();
+  }
 }
 
 // Called to perform layout render node and child.
-void StackLayoutAlgorithm::PerformLayout(LayoutWrapper* layoutWrapper)
-{
-    // update child position.
-    auto frameSize = layoutWrapper->GetGeometryNode()->GetFrameSize();
-    const auto& padding = layoutWrapper->GetLayoutProperty()->CreatePaddingAndBorder();
-    auto layoutDirection = layoutWrapper->GetLayoutProperty()->GetLayoutDirection();
-    if (layoutDirection == TextDirection::AUTO) {
-        layoutDirection = AceApplicationInfo::GetInstance().IsRightToLeft() ? TextDirection::RTL : TextDirection::LTR;
+void StackLayoutAlgorithm::PerformLayout(LayoutWrapper *layoutWrapper) {
+  // update child position.
+  auto frameSize = layoutWrapper->GetGeometryNode()->GetFrameSize();
+  const auto &padding =
+      layoutWrapper->GetLayoutProperty()->CreatePaddingAndBorder();
+  auto layoutDirection =
+      layoutWrapper->GetLayoutProperty()->GetLayoutDirection();
+  if (layoutDirection == TextDirection::AUTO) {
+    layoutDirection = AceApplicationInfo::GetInstance().IsRightToLeft()
+                          ? TextDirection::RTL
+                          : TextDirection::LTR;
+  }
+  auto contentSize = frameSize;
+  MinusPaddingToSize(padding, contentSize);
+  auto left = padding.left.value_or(0);
+  auto top = padding.top.value_or(0);
+  auto paddingOffset = OffsetF(left, top);
+  auto align = Alignment::CENTER;
+  auto layoutProperty =
+      DynamicCast<StackLayoutProperty>(layoutWrapper->GetLayoutProperty());
+  CHECK_NULL_VOID(layoutProperty);
+  if (layoutProperty->GetPositionProperty()) {
+    align = layoutProperty->GetPositionProperty()->GetAlignment().value_or(
+        Alignment::CENTER);
+  }
+  // Update child position.
+  for (const auto &child : layoutWrapper->GetAllChildrenWithBuild()) {
+    auto translate =
+        CalculateStackAlignment(contentSize,
+                                child->GetGeometryNode()->GetMarginFrameSize(),
+                                align) +
+        paddingOffset;
+    if (layoutDirection == TextDirection::RTL) {
+      translate.SetX(frameSize.Width() - translate.GetX() -
+                     child->GetGeometryNode()->GetMarginFrameSize().Width());
     }
-    auto contentSize = frameSize;
-    MinusPaddingToSize(padding, contentSize);
-    auto left = padding.left.value_or(0);
-    auto top = padding.top.value_or(0);
-    auto paddingOffset = OffsetF(left, top);
-    auto align = Alignment::CENTER;
-    auto layoutProperty = DynamicCast<StackLayoutProperty>(layoutWrapper->GetLayoutProperty());
-    CHECK_NULL_VOID(layoutProperty);
-    if (layoutProperty->GetPositionProperty()) {
-        align = layoutProperty->GetPositionProperty()->GetAlignment().value_or(Alignment::CENTER);
+    child->GetGeometryNode()->SetMarginFrameOffset(translate);
+  }
+  // Update content position.
+  const auto &content = layoutWrapper->GetGeometryNode()->GetContent();
+  if (content) {
+    auto translate = CalculateStackAlignment(
+                         contentSize, content->GetRect().GetSize(), align) +
+                     paddingOffset;
+    if (layoutDirection == TextDirection::RTL) {
+      translate.SetX(frameSize.Width() - translate.GetX() -
+                     content->GetRect().GetSize().Width());
     }
-    // Update child position.
-    for (const auto& child : layoutWrapper->GetAllChildrenWithBuild()) {
-        auto translate =
-            CalculateStackAlignment(contentSize, child->GetGeometryNode()->GetMarginFrameSize(), align) + paddingOffset;
-        if (layoutDirection == TextDirection::RTL) {
-            translate.SetX(
-                frameSize.Width() - translate.GetX() - child->GetGeometryNode()->GetMarginFrameSize().Width());
-        }
-        child->GetGeometryNode()->SetMarginFrameOffset(translate);
-    }
-    // Update content position.
-    const auto& content = layoutWrapper->GetGeometryNode()->GetContent();
-    if (content) {
-        auto translate = CalculateStackAlignment(contentSize, content->GetRect().GetSize(), align) + paddingOffset;
-        if (layoutDirection == TextDirection::RTL) {
-            translate.SetX(frameSize.Width() - translate.GetX() - content->GetRect().GetSize().Width());
-        }
-        content->SetOffset(translate);
-    }
+    content->SetOffset(translate);
+  }
 }
 
-NG::OffsetF StackLayoutAlgorithm::CalculateStackAlignment(
-    const NG::SizeF& parentSize, const NG::SizeF& childSize, const Alignment& alignment)
-{
-    NG::OffsetF offset;
-    offset.SetX((1.0 + alignment.GetHorizontal()) * (parentSize.Width() - childSize.Width()) / 2.0);
-    offset.SetY((1.0 + alignment.GetVertical()) * (parentSize.Height() - childSize.Height()) / 2.0);
-    return offset;
+NG::OffsetF
+StackLayoutAlgorithm::CalculateStackAlignment(const NG::SizeF &parentSize,
+                                              const NG::SizeF &childSize,
+                                              const Alignment &alignment) {
+  NG::OffsetF offset;
+  offset.SetX((1.0 + alignment.GetHorizontal()) *
+              (parentSize.Width() - childSize.Width()) / 2.0);
+  offset.SetY((1.0 + alignment.GetVertical()) *
+              (parentSize.Height() - childSize.Height()) / 2.0);
+  return offset;
 }
 } // namespace OHOS::Ace::NG

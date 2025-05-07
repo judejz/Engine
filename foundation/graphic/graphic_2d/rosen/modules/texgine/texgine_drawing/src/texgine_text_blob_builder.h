@@ -28,22 +28,24 @@ namespace Rosen {
 namespace TextEngine {
 class TexgineTextBlobBuilder {
 public:
-    std::shared_ptr<RSTextBlobBuilder> GetTextBlobBuilder() const;
-    /*
-     * @brief Returns run with storage for glyphs and SkPoint positions
-     * @param font SkFont used for this run
-     * @param The count The number of glyphs
-     * @return Writable glyph buffer and SkPoint buffer
-     */
-    const RSTextBlobBuilder::RunBuffer& AllocRunPos(const TexgineFont &font, int count);
+  std::shared_ptr<RSTextBlobBuilder> GetTextBlobBuilder() const;
+  /*
+   * @brief Returns run with storage for glyphs and SkPoint positions
+   * @param font SkFont used for this run
+   * @param The count The number of glyphs
+   * @return Writable glyph buffer and SkPoint buffer
+   */
+  const RSTextBlobBuilder::RunBuffer &AllocRunPos(const TexgineFont &font,
+                                                  int count);
 
-    /*
-     * @brief Create TexgineTextBlob
-     */
-    std::shared_ptr<TexgineTextBlob> Make();
+  /*
+   * @brief Create TexgineTextBlob
+   */
+  std::shared_ptr<TexgineTextBlob> Make();
 
 private:
-    std::shared_ptr<RSTextBlobBuilder> textBlobBuilder_ = std::make_shared<RSTextBlobBuilder>();
+  std::shared_ptr<RSTextBlobBuilder> textBlobBuilder_ =
+      std::make_shared<RSTextBlobBuilder>();
 };
 } // namespace TextEngine
 } // namespace Rosen

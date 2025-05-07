@@ -18,34 +18,32 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-TextStyle TypographyStyle::ConvertToTextStyle() const
-{
-    TextStyle style;
-    style.fontSize = fontSize;
-    style.fontFamilies = fontFamilies;
-    style.heightScale = heightScale;
-    style.halfLeading = halfLeading;
-    style.heightOnly = heightOnly;
-    style.fontWeight = fontWeight;
-    style.fontStyle = fontStyle;
+TextStyle TypographyStyle::ConvertToTextStyle() const {
+  TextStyle style;
+  style.fontSize = fontSize;
+  style.fontFamilies = fontFamilies;
+  style.heightScale = heightScale;
+  style.halfLeading = halfLeading;
+  style.heightOnly = heightOnly;
+  style.fontWeight = fontWeight;
+  style.fontStyle = fontStyle;
 
-    return style;
+  return style;
 }
 
-TextAlign TypographyStyle::GetEquivalentAlign() const
-{
-    TextAlign textAlign = align;
-    bool isLTR = direction == TextDirection::LTR;
-    TextAlign trim = textAlign & TextAlign::TRIM;
-    textAlign &= ~TextAlign::TRIM;
-    if (textAlign == TextAlign::START) {
-        textAlign = isLTR ? TextAlign::LEFT : TextAlign::RIGHT;
-    } else if (textAlign == TextAlign::END) {
-        textAlign = isLTR ? TextAlign::RIGHT : TextAlign::LEFT;
-    } else if (textAlign == TextAlign::JUSTIFY) {
-        textAlign = isLTR ? TextAlign::JUSTIFY : TextAlign::RIGHT;
-    }
-    return textAlign | trim;
+TextAlign TypographyStyle::GetEquivalentAlign() const {
+  TextAlign textAlign = align;
+  bool isLTR = direction == TextDirection::LTR;
+  TextAlign trim = textAlign & TextAlign::TRIM;
+  textAlign &= ~TextAlign::TRIM;
+  if (textAlign == TextAlign::START) {
+    textAlign = isLTR ? TextAlign::LEFT : TextAlign::RIGHT;
+  } else if (textAlign == TextAlign::END) {
+    textAlign = isLTR ? TextAlign::RIGHT : TextAlign::LEFT;
+  } else if (textAlign == TextAlign::JUSTIFY) {
+    textAlign = isLTR ? TextAlign::JUSTIFY : TextAlign::RIGHT;
+  }
+  return textAlign | trim;
 }
 } // namespace TextEngine
 } // namespace Rosen

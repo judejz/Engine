@@ -40,34 +40,38 @@
 namespace OHOS::Ace {
 
 struct ModelViewContext {
-    std::string bundleName_;
-    std::string moduleName_;
-    Render3D::SurfaceType surfaceType_;
+  std::string bundleName_;
+  std::string moduleName_;
+  Render3D::SurfaceType surfaceType_;
 #if defined(KIT_3D_ENABLE)
-    std::shared_ptr<Render3D::ISceneAdapter> sceneAdapter_ = nullptr;
+  std::shared_ptr<Render3D::ISceneAdapter> sceneAdapter_ = nullptr;
 #endif
 };
 
 class ModelView {
 public:
-    static ModelView* GetInstance();
-    virtual ~ModelView() = default;
-    virtual void Create(const ModelViewContext& context) = 0;
-    virtual void SetBackground(const std::string& src) = 0;
-    virtual void SetModelSource(const std::string& src) = 0;
-    virtual void SetHandleCameraMove(bool value) = 0;
-    virtual void AddCustomRender(const std::shared_ptr<Render3D::CustomRenderDescriptor>& customRender) = 0;
-    virtual void SetRenderWidth(Dimension& width) = 0;
-    virtual void SetRenderHeight(Dimension& height) = 0;
-    virtual void SetRenderFrameRate(float rate) = 0;
-    virtual void SetShader(const std::string& path) = 0;
-    virtual void AddShaderImageTexture(const std::string& path) = 0;
-    virtual void AddShaderInputBuffer(const std::shared_ptr<Render3D::ShaderInputBuffer>& buffer) = 0;
-    virtual std::optional<std::shared_ptr<Render3D::ShaderInputBuffer>> GetShaderInputBuffer() = 0;
+  static ModelView *GetInstance();
+  virtual ~ModelView() = default;
+  virtual void Create(const ModelViewContext &context) = 0;
+  virtual void SetBackground(const std::string &src) = 0;
+  virtual void SetModelSource(const std::string &src) = 0;
+  virtual void SetHandleCameraMove(bool value) = 0;
+  virtual void
+  AddCustomRender(const std::shared_ptr<Render3D::CustomRenderDescriptor>
+                      &customRender) = 0;
+  virtual void SetRenderWidth(Dimension &width) = 0;
+  virtual void SetRenderHeight(Dimension &height) = 0;
+  virtual void SetRenderFrameRate(float rate) = 0;
+  virtual void SetShader(const std::string &path) = 0;
+  virtual void AddShaderImageTexture(const std::string &path) = 0;
+  virtual void AddShaderInputBuffer(
+      const std::shared_ptr<Render3D::ShaderInputBuffer> &buffer) = 0;
+  virtual std::optional<std::shared_ptr<Render3D::ShaderInputBuffer>>
+  GetShaderInputBuffer() = 0;
 
 private:
-    static std::unique_ptr<ModelView> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<ModelView> instance_;
+  static std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace

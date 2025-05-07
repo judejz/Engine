@@ -24,26 +24,26 @@
 namespace OHOS::Ace {
 
 class ButtonElement : public ComponentGroupElement, public FocusNode {
-    DECLARE_ACE_TYPE(ButtonElement, ComponentGroupElement, FocusNode);
+  DECLARE_ACE_TYPE(ButtonElement, ComponentGroupElement, FocusNode);
 
 public:
-    ButtonElement() = default;
-    ~ButtonElement() override = default;
+  ButtonElement() = default;
+  ~ButtonElement() override = default;
 
-    void Apply(const RefPtr<Element>& child) override;
-    void Update() override;
-    void LocalizedUpdate() override;
+  void Apply(const RefPtr<Element> &child) override;
+  void Update() override;
+  void LocalizedUpdate() override;
 
 private:
-    void OnFocus() override;
-    void OnClick() override;
-    bool OnClick(const KeyEvent& event) override;
-    void OnBlur() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  void OnFocus() override;
+  void OnClick() override;
+  bool OnClick(const KeyEvent &event) override;
+  void OnBlur() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void OnChange();
+  void OnChange();
 
-    RefPtr<RenderButton> button_;
+  RefPtr<RenderButton> button_;
 };
 
 } // namespace OHOS::Ace

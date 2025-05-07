@@ -16,33 +16,33 @@
 #ifndef NETMANAGER_BASE_SUBSCRIBE_CONTEXT_H
 #define NETMANAGER_BASE_SUBSCRIBE_CONTEXT_H
 
-#include "napi/native_api.h"
 #include "base_context.h"
+#include "napi/native_api.h"
 #include "nocopyable.h"
 
 namespace OHOS::NetManagerStandard {
 class SubscribeContext final : public BaseContext {
 public:
-    DISALLOW_COPY_AND_MOVE(SubscribeContext);
+  DISALLOW_COPY_AND_MOVE(SubscribeContext);
 
-    SubscribeContext() = delete;
+  SubscribeContext() = delete;
 
-    ~SubscribeContext() override;
+  ~SubscribeContext() override;
 
-    explicit SubscribeContext(napi_env env, EventManager *manager);
+  explicit SubscribeContext(napi_env env, EventManager *manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
-    [[nodiscard]] napi_value GetFailCallback() const;
+  [[nodiscard]] napi_value GetFailCallback() const;
 
 private:
-    bool SetSuccessCallback(napi_value options);
+  bool SetSuccessCallback(napi_value options);
 
-    bool SetFailCallback(napi_value options);
+  bool SetFailCallback(napi_value options);
 
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 
-    napi_ref failCallback_;
+  napi_ref failCallback_;
 };
 } // namespace OHOS::NetManagerStandard
 

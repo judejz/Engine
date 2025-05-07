@@ -28,141 +28,113 @@
 namespace OHOS::Ace {
 
 class RenderSlidingPanel : public RenderNode {
-    DECLARE_ACE_TYPE(RenderSlidingPanel, RenderNode);
+  DECLARE_ACE_TYPE(RenderSlidingPanel, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void OnPaintFinish() override;
-    void PerformLayout() override;
-    bool TouchTest(const Point& globalPoint, const Point& parentLocalPoint, const TouchRestrict& touchRestrict,
-        TouchTestResult& result) override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void OnPaintFinish() override;
+  void PerformLayout() override;
+  bool TouchTest(const Point &globalPoint, const Point &parentLocalPoint,
+                 const TouchRestrict &touchRestrict,
+                 TouchTestResult &result) override;
 
-    void ResetContentHeight();
-    void OnAnimationStop();
+  void ResetContentHeight();
+  void OnAnimationStop();
 
-    double GetBlankHeight() const
-    {
-        return blankHeight_;
+  double GetBlankHeight() const { return blankHeight_; }
+
+  const RefPtr<RenderDragBar> &GetDragBar() const { return dragBar_; }
+
+  // used for inspector node in PC preview
+  int32_t GetPanelId() const { return panelId_; }
+
+  void SetPanelId(int32_t panelId) { panelId_ = panelId; }
+
+  PanelType GetPanelType() const { return type_; }
+
+  PanelMode GetPanelMode() const { return mode_; }
+
+  bool HasDragBar() const {
+    if (dragBar_) {
+      return true;
     }
+    return false;
+  }
 
-    const RefPtr<RenderDragBar>& GetDragBar() const
-    {
-        return dragBar_;
-    }
+  const Dimension &GetFullHeight() const { return fullHeight_.first; }
 
-    // used for inspector node in PC preview
-    int32_t GetPanelId() const
-    {
-        return panelId_;
-    }
+  const Dimension &GetHalfHeight() const { return halfHeight_.first; }
 
-    void SetPanelId(int32_t panelId)
-    {
-        panelId_ = panelId;
-    }
+  const Dimension &GetMiniHeight() const { return miniHeight_.first; }
 
-    PanelType GetPanelType() const
-    {
-        return type_;
-    }
+  void UpdateTouchRect() override;
 
-    PanelMode GetPanelMode() const
-    {
-        return mode_;
-    }
+  void Dump() override;
 
-    bool HasDragBar() const
-    {
-        if (dragBar_) {
-            return true;
-        }
-        return false;
-    }
+  void LiftPanelForVirtualKeyboard(double offsetY);
 
-    const Dimension& GetFullHeight() const
-    {
-        return fullHeight_.first;
-    }
+  void UpdatePanelHeightByCurrentMode();
 
-    const Dimension& GetHalfHeight() const
-    {
-        return halfHeight_.first;
-    }
+  const std::function<void(int32_t)> &GetOnHeightChange() const {
+    return onHeightChange_;
+  }
 
-    const Dimension& GetMiniHeight() const
-    {
-        return miniHeight_.first;
-    }
-
-    void UpdateTouchRect() override;
-
-    void Dump() override;
-
-    void LiftPanelForVirtualKeyboard(double offsetY);
-
-    void UpdatePanelHeightByCurrentMode();
-
-    const std::function<void(int32_t)>& GetOnHeightChange() const
-    {
-        return onHeightChange_;
-    }
-
-    void SetOnHeightChange(std::function<void(int32_t)>& onHeightChange)
-    {
-        onHeightChange_ = onHeightChange;
-    }
+  void SetOnHeightChange(std::function<void(int32_t)> &onHeightChange) {
+    onHeightChange_ = onHeightChange;
+  }
 
 protected:
-    void OnTouchTestHit(
-        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
+  void OnTouchTestHit(const Offset &coordinateOffset,
+                      const TouchRestrict &touchRestrict,
+                      TouchTestResult &result) override;
 
-    RefPtr<RenderDragBar> dragBar_;
-    double blankHeight_ = 0.0;
-    PanelMode mode_ = PanelMode::FULL;
-    PanelMode previousMode_ = PanelMode::HALF;
-    PanelType type_ = PanelType::FOLDABLE_BAR;
-    bool hasBoxStyle_ = false;
-    std::function<void(const std::shared_ptr<BaseEventInfo>&)> onSizeChange_;
-    std::function<void(int32_t)> onHeightChange_;
+  RefPtr<RenderDragBar> dragBar_;
+  double blankHeight_ = 0.0;
+  PanelMode mode_ = PanelMode::FULL;
+  PanelMode previousMode_ = PanelMode::HALF;
+  PanelType type_ = PanelType::FOLDABLE_BAR;
+  bool hasBoxStyle_ = false;
+  std::function<void(const std::shared_ptr<BaseEventInfo> &)> onSizeChange_;
+  std::function<void(int32_t)> onHeightChange_;
 
 private:
-    void InitializeRecognizer();
-    bool InitializeLayoutProps();
-    void SetDragBarCallBack();
-    void FireSizeChangeEvent();
-    void FireHeightChangeEvent();
-    void HandleDragStart(const Offset& startPoint);
-    void HandleDragUpdate(const Offset& currentPoint);
-    void HandleDragEnd(const Offset& endPoint, double velocity);
-    void CalculateModeTypeMini(double dragLen, double velocity);
-    void CalculateModeTypeFold(double dragLen, double velocity);
-    void CalculateModeTypeTemp(double dragLen, double velocity);
-    void AnimateTo(double blankHeight, PanelMode mode);
-    void AppendBlankHeightAnimation(double blankHeight, PanelMode mode);
-    void InnerLayout();
-    void CheckHeightValidity();
+  void InitializeRecognizer();
+  bool InitializeLayoutProps();
+  void SetDragBarCallBack();
+  void FireSizeChangeEvent();
+  void FireHeightChangeEvent();
+  void HandleDragStart(const Offset &startPoint);
+  void HandleDragUpdate(const Offset &currentPoint);
+  void HandleDragEnd(const Offset &endPoint, double velocity);
+  void CalculateModeTypeMini(double dragLen, double velocity);
+  void CalculateModeTypeFold(double dragLen, double velocity);
+  void CalculateModeTypeTemp(double dragLen, double velocity);
+  void AnimateTo(double blankHeight, PanelMode mode);
+  void AppendBlankHeightAnimation(double blankHeight, PanelMode mode);
+  void InnerLayout();
+  void CheckHeightValidity();
 
-    RefPtr<RenderNode> boxForBlank_;
-    RefPtr<Animator> animator_;
-    RefPtr<DragRecognizer> dragDetector_;
-    std::unordered_map<PanelMode, double> defaultBlankHeights_;
-    double minBlankHeight_ = 0.0;
-    bool isFirstUpdate_ = true;
-    bool isFirstLayout_ = true;
-    Offset dragStartPoint_;
-    double dragStartBlankHeight_ = 0.0;
-    bool isAnimating_ = false;
-    double fullHalfBoundary_ = 0.0;
-    double halfMiniBoundary_ = 0.0;
-    double fullMiniBoundary_ = 0.0;
-    bool visible = false;
-    // used for inspector node in PC preview
-    int32_t panelId_ = -1;
-    std::pair<Dimension, bool> miniHeight_ = { 0.0_vp, false };
-    std::pair<Dimension, bool> halfHeight_ = { 0.0_vp, false };
-    std::pair<Dimension, bool> fullHeight_ = { 0.0_vp, false };
-    Size previousSize_;
+  RefPtr<RenderNode> boxForBlank_;
+  RefPtr<Animator> animator_;
+  RefPtr<DragRecognizer> dragDetector_;
+  std::unordered_map<PanelMode, double> defaultBlankHeights_;
+  double minBlankHeight_ = 0.0;
+  bool isFirstUpdate_ = true;
+  bool isFirstLayout_ = true;
+  Offset dragStartPoint_;
+  double dragStartBlankHeight_ = 0.0;
+  bool isAnimating_ = false;
+  double fullHalfBoundary_ = 0.0;
+  double halfMiniBoundary_ = 0.0;
+  double fullMiniBoundary_ = 0.0;
+  bool visible = false;
+  // used for inspector node in PC preview
+  int32_t panelId_ = -1;
+  std::pair<Dimension, bool> miniHeight_ = {0.0_vp, false};
+  std::pair<Dimension, bool> halfHeight_ = {0.0_vp, false};
+  std::pair<Dimension, bool> fullHeight_ = {0.0_vp, false};
+  Size previousSize_;
 };
 
 } // namespace OHOS::Ace

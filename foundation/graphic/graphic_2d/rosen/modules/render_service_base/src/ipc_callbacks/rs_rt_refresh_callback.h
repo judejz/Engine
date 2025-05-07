@@ -16,23 +16,24 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_RT_REFRESH_CALLBACK_H
 #define ROSEN_RENDER_SERVICE_BASE_RT_REFRESH_CALLBACK_H
 
-#include <functional>
 #include "platform/common/rs_log.h"
+#include <functional>
 
 namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSRTRefreshCallback {
 public:
-    static RSRTRefreshCallback& Instance();
-    void ExecuteRefresh();
-private:
-    RSRTRefreshCallback() = default;
-    ~RSRTRefreshCallback() = default;
+  static RSRTRefreshCallback &Instance();
+  void ExecuteRefresh();
 
-    void SetRefresh(std::function<void(void)> callback);
-    
-    std::function<void(void)> callback_ = nullptr;
-    friend class RSSurfaceNode;
+private:
+  RSRTRefreshCallback() = default;
+  ~RSRTRefreshCallback() = default;
+
+  void SetRefresh(std::function<void(void)> callback);
+
+  std::function<void(void)> callback_ = nullptr;
+  friend class RSSurfaceNode;
 };
 } // namespace Rosen
 } // namespace OHOS

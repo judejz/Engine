@@ -24,48 +24,34 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT NavRouterPattern : public Pattern {
-    DECLARE_ACE_TYPE(NavRouterPattern, Pattern);
+  DECLARE_ACE_TYPE(NavRouterPattern, Pattern);
 
 public:
-    NavRouterPattern() = default;
-    ~NavRouterPattern() override = default;
+  NavRouterPattern() = default;
+  ~NavRouterPattern() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<NavRouterEventHub>();
-    }
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<NavRouterEventHub>();
+  }
 
-    void OnModifyDone() override;
+  void OnModifyDone() override;
 
-    void SetRouteInfo(const RefPtr<RouteInfo>& routeInfo)
-    {
-        routeInfo_ = routeInfo;
-    }
+  void SetRouteInfo(const RefPtr<RouteInfo> &routeInfo) {
+    routeInfo_ = routeInfo;
+  }
 
-    const RefPtr<RouteInfo>& GetRouteInfo()
-    {
-        return routeInfo_;
-    }
+  const RefPtr<RouteInfo> &GetRouteInfo() { return routeInfo_; }
 
-    void SetNavRouteMode(NavRouteMode mode)
-    {
-        mode_ = mode;
-    }
+  void SetNavRouteMode(NavRouteMode mode) { mode_ = mode; }
 
-    NavRouteMode GetNavRouteMode()
-    {
-        return mode_;
-    }
+  NavRouteMode GetNavRouteMode() { return mode_; }
 
 private:
-    RefPtr<ClickEvent> clickListener_;
-    RefPtr<RouteInfo> routeInfo_;
-    NavRouteMode mode_ = NavRouteMode::PUSH_WITH_RECREATE;
+  RefPtr<ClickEvent> clickListener_;
+  RefPtr<RouteInfo> routeInfo_;
+  NavRouteMode mode_ = NavRouteMode::PUSH_WITH_RECREATE;
 };
 } // namespace OHOS::Ace::NG
 

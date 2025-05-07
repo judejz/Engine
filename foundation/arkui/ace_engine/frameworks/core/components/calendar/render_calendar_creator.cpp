@@ -16,16 +16,15 @@
 #include "rosen_render_calendar.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderCalendar::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderCalendar::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderCalendar>();
+    return AceType::MakeRefPtr<RosenRenderCalendar>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

@@ -19,32 +19,30 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMSvgPolygon::DOMSvgPolygon(NodeId nodeId, const std::string& nodeName) : DOMSvgBase(nodeId, nodeName) {}
+DOMSvgPolygon::DOMSvgPolygon(NodeId nodeId, const std::string &nodeName)
+    : DOMSvgBase(nodeId, nodeName) {}
 
-RefPtr<Component> DOMSvgPolygon::GetSpecializedComponent()
-{
-    return polygonComponent_;
+RefPtr<Component> DOMSvgPolygon::GetSpecializedComponent() {
+  return polygonComponent_;
 }
 
-void DOMSvgPolygon::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
-{
-    polygonComponent_->InsertChild(slot, child->GetSpecializedComponent());
+void DOMSvgPolygon::OnChildNodeAdded(const RefPtr<DOMNode> &child,
+                                     int32_t slot) {
+  polygonComponent_->InsertChild(slot, child->GetSpecializedComponent());
 }
 
-void DOMSvgPolygon::OnMounted(const RefPtr<DOMNode>& parentNode)
-{
-    DOMSvgBase::InheritAttrs(parentNode);
+void DOMSvgPolygon::OnMounted(const RefPtr<DOMNode> &parentNode) {
+  DOMSvgBase::InheritAttrs(parentNode);
 }
 
-void DOMSvgPolygon::PrepareSpecializedComponent()
-{
-    if (!polygonComponent_) {
-        polygonComponent_ = AceType::MakeRefPtr<SvgPolygonComponent>();
-    }
-    auto declaration = AceType::DynamicCast<SvgPolygonDeclaration>(declaration_);
-    if (declaration) {
-        polygonComponent_->SetDeclaration(declaration);
-    }
+void DOMSvgPolygon::PrepareSpecializedComponent() {
+  if (!polygonComponent_) {
+    polygonComponent_ = AceType::MakeRefPtr<SvgPolygonComponent>();
+  }
+  auto declaration = AceType::DynamicCast<SvgPolygonDeclaration>(declaration_);
+  if (declaration) {
+    polygonComponent_->SetDeclaration(declaration);
+  }
 }
 
 } // namespace OHOS::Ace::Framework

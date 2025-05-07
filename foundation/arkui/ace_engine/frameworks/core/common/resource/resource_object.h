@@ -27,53 +27,40 @@ namespace OHOS::Ace {
 enum class ResourceObjectParamType { NONE, INT, STRING, FLOAT };
 
 struct ResourceObjectParams {
-    std::optional<std::string> value;
-    ResourceObjectParamType type = ResourceObjectParamType::NONE;
+  std::optional<std::string> value;
+  ResourceObjectParamType type = ResourceObjectParamType::NONE;
 };
 
 class ResourceObject : public AceType {
-    DECLARE_ACE_TYPE(ResourceObject, AceType);
+  DECLARE_ACE_TYPE(ResourceObject, AceType);
 
 public:
-    ResourceObject(int32_t id, int32_t type, const std::vector<ResourceObjectParams>& params,
-        const std::string& bundleName, const std::string& moduleName)
-        : id_(id), type_(type), params_(params), bundleName_(bundleName), moduleName_(moduleName) {};
-    ResourceObject(const std::string& bundleName, const std::string& moduleName)
-        : id_(-1), type_(-1), params_(std::vector<ResourceObjectParams>()), bundleName_(bundleName),
-          moduleName_(moduleName) {};
-    ~ResourceObject() = default;
+  ResourceObject(int32_t id, int32_t type,
+                 const std::vector<ResourceObjectParams> &params,
+                 const std::string &bundleName, const std::string &moduleName)
+      : id_(id), type_(type), params_(params), bundleName_(bundleName),
+        moduleName_(moduleName){};
+  ResourceObject(const std::string &bundleName, const std::string &moduleName)
+      : id_(-1), type_(-1), params_(std::vector<ResourceObjectParams>()),
+        bundleName_(bundleName), moduleName_(moduleName){};
+  ~ResourceObject() = default;
 
-    int32_t GetId() const
-    {
-        return id_;
-    }
+  int32_t GetId() const { return id_; }
 
-    int32_t GetType() const
-    {
-        return type_;
-    }
+  int32_t GetType() const { return type_; }
 
-    std::vector<ResourceObjectParams> GetParams() const
-    {
-        return params_;
-    }
+  std::vector<ResourceObjectParams> GetParams() const { return params_; }
 
-    std::string GetBundleName() const
-    {
-        return bundleName_;
-    }
+  std::string GetBundleName() const { return bundleName_; }
 
-    std::string GetModuleName() const
-    {
-        return moduleName_;
-    }
+  std::string GetModuleName() const { return moduleName_; }
 
 private:
-    int32_t id_;
-    int32_t type_;
-    std::vector<ResourceObjectParams> params_;
-    std::string bundleName_;
-    std::string moduleName_;
+  int32_t id_;
+  int32_t type_;
+  std::vector<ResourceObjectParams> params_;
+  std::string bundleName_;
+  std::string moduleName_;
 };
 } // namespace OHOS::Ace
 

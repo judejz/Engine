@@ -19,21 +19,21 @@
 namespace OHOS::Ace::Testing {
 
 enum class TestingTextEncoding {
-    UTF8,
-    UTF16,
-    UTF32,
-    GLYPH_ID,
+  UTF8,
+  UTF16,
+  UTF32,
+  GLYPH_ID,
 };
 
 class TestingTextBlob {
 public:
-    TestingTextBlob() = default;
-    ~TestingTextBlob() = default;
-    static std::shared_ptr<TestingTextBlob> MakeFromText(const void* text, size_t byteLength,
-        const TestingFont& font,TestingTextEncoding encoding = TestingTextEncoding::UTF8)
-    {
-        return std::make_shared<TestingTextBlob>();
-    }
+  TestingTextBlob() = default;
+  ~TestingTextBlob() = default;
+  static std::shared_ptr<TestingTextBlob>
+  MakeFromText(const void *text, size_t byteLength, const TestingFont &font,
+               TestingTextEncoding encoding = TestingTextEncoding::UTF8) {
+    return std::make_shared<TestingTextBlob>();
+  }
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_TEXT_BLOB_H

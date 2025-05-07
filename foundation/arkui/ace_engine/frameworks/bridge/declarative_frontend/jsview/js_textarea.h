@@ -27,20 +27,20 @@ namespace OHOS::Ace::Framework {
 
 class JSTextArea : public JSViewAbstract {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void SetMaxLines(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void SetMaxLines(const JSCallbackInfo &info);
 };
 
 class JSTextAreaController final : public Referenced {
 public:
-    JSTextAreaController() = default;
-    ~JSTextAreaController() override = default;
+  JSTextAreaController() = default;
+  ~JSTextAreaController() override = default;
 
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(JSTextAreaController);
+  ACE_DISALLOW_COPY_AND_MOVE(JSTextAreaController);
 };
 
 } // namespace OHOS::Ace::Framework

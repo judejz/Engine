@@ -53,154 +53,130 @@ const Dimension ENDING_MARGIN_BOTTOM_2_N = LINE_OFFSET;
 const Dimension LINE_MARGIN_LEFT_COMMON = LINE_OFFSET;
 const Dimension LINE_MARGIN_LEFT_1_N = 12.0_vp;
 const Dimension RECT_RADIUS = 16.0_vp;
-}
+} // namespace
 
 class FormSkeletonParams {
 public:
-    FormSkeletonParams(double cardWidth, double cardHeight, int32_t dimension, int32_t dimensionHeight,
-        bool isDarkMode) : cardWidth_(cardWidth), cardHeight_(cardHeight), dimension_(dimension),
-        dimensionHeight_(dimensionHeight)
-    {
-        titleMarginTop_ = static_cast<float>(TITLE_MARGIN_TOP.ConvertToPx());
-        contentMargins_ = static_cast<float>(CONTENT_MARGINS_COMMON.ConvertToPx());
-        if (dimensionHeight == FORM_DIMENSION_HEIGHT_1) {
-            SetLineParamsOfHeight1();
-        } else {
-            SetLineParamsCommon();
-        }
-        fillColor_ = isDarkMode ? LINE_COLOR_DARK : LINE_COLOR_LIGHT;
-        titleOpacity_ = isDarkMode ? TITLE_LINE_OPACITY_DARK : TITLE_LINE_OPACITY_LIGHT;
-        contentOpacity_ = isDarkMode ? CONTENT_LINE_OPACITY_DARK : CONTENT_LINE_OPACITY_LIGHT;
+  FormSkeletonParams(double cardWidth, double cardHeight, int32_t dimension,
+                     int32_t dimensionHeight, bool isDarkMode)
+      : cardWidth_(cardWidth), cardHeight_(cardHeight), dimension_(dimension),
+        dimensionHeight_(dimensionHeight) {
+    titleMarginTop_ = static_cast<float>(TITLE_MARGIN_TOP.ConvertToPx());
+    contentMargins_ = static_cast<float>(CONTENT_MARGINS_COMMON.ConvertToPx());
+    if (dimensionHeight == FORM_DIMENSION_HEIGHT_1) {
+      SetLineParamsOfHeight1();
+    } else {
+      SetLineParamsCommon();
     }
+    fillColor_ = isDarkMode ? LINE_COLOR_DARK : LINE_COLOR_LIGHT;
+    titleOpacity_ =
+        isDarkMode ? TITLE_LINE_OPACITY_DARK : TITLE_LINE_OPACITY_LIGHT;
+    contentOpacity_ =
+        isDarkMode ? CONTENT_LINE_OPACITY_DARK : CONTENT_LINE_OPACITY_LIGHT;
+  }
 
-    ~FormSkeletonParams() {};
+  ~FormSkeletonParams(){};
 
-    void SetLineParamsOfHeight1()
-    {
-        lineWidth_ = static_cast<float>(cardWidth_ - LINE_MARGIN_LEFT_1_N.ConvertToPx() * MARGIN_DOUBLE);
-        lineHeight_ = static_cast<float>(LINE_HEIGHT_1_N.ConvertToPx());
-        titleContentMargins_ = static_cast<float>(TITLE_CONTENT_MARGINS_1_N.ConvertToPx());
-        lineMarginLeft_ = static_cast<float>(LINE_MARGIN_LEFT_1_N.ConvertToPx());
-        if (dimension_ == static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_1)) {
-            titleLineWidth_ = static_cast<float>(cardWidth_ * TITLE_LINE_WIDTH_RATIO_1_1);
-        } else {
-            titleLineWidth_ = static_cast<float>(cardWidth_ * TITLE_LINE_WIDTH_RATIO_COMMON);
-        }
-        contentLineNum_ = 1;
+  void SetLineParamsOfHeight1() {
+    lineWidth_ = static_cast<float>(
+        cardWidth_ - LINE_MARGIN_LEFT_1_N.ConvertToPx() * MARGIN_DOUBLE);
+    lineHeight_ = static_cast<float>(LINE_HEIGHT_1_N.ConvertToPx());
+    titleContentMargins_ =
+        static_cast<float>(TITLE_CONTENT_MARGINS_1_N.ConvertToPx());
+    lineMarginLeft_ = static_cast<float>(LINE_MARGIN_LEFT_1_N.ConvertToPx());
+    if (dimension_ ==
+        static_cast<int32_t>(
+            OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_1)) {
+      titleLineWidth_ =
+          static_cast<float>(cardWidth_ * TITLE_LINE_WIDTH_RATIO_1_1);
+    } else {
+      titleLineWidth_ =
+          static_cast<float>(cardWidth_ * TITLE_LINE_WIDTH_RATIO_COMMON);
     }
+    contentLineNum_ = 1;
+  }
 
-    void SetLineParamsCommon()
-    {
-        lineWidth_ = static_cast<float>(cardWidth_ - LINE_MARGIN_LEFT_COMMON.ConvertToPx() * MARGIN_DOUBLE);
-        lineHeight_ = static_cast<float>(LINE_HEIGHT_COMMON.ConvertToPx());
-        titleContentMargins_ = static_cast<float>(TITLE_CONTENT_MARGINS_COMMON.ConvertToPx());
-        lineMarginLeft_ = static_cast<float>(LINE_MARGIN_LEFT_COMMON.ConvertToPx());
-        titleLineWidth_ = static_cast<float>(cardWidth_ * TITLE_LINE_WIDTH_RATIO_COMMON);
-        endingLineWidth_ = static_cast<float>(cardWidth_ * ENDING_LINE_WIDTH_RATIO);
-        float contentHeightRatio;
-        float endingMarginBottom;
-        if (dimensionHeight_ == FORM_DIMENSION_HEIGHT_2) {
-            contentHeightRatio = CONTENT_HEIGHT_TWO_THIRDS;
-            endingMarginBottom = static_cast<float>(ENDING_MARGIN_BOTTOM_2_N.ConvertToPx());
-        } else {
-            contentHeightRatio = CONTENT_HEIGHT_ONE_THIRD;
-            endingMarginBottom = static_cast<float>(ENDING_MARGIN_BOTTOM_COMMON.ConvertToPx());
-        }
-        float titleContentAreaHeight = static_cast<float>(cardHeight_) * contentHeightRatio;
-        float titleAreaHeight = titleMarginTop_ + lineHeight_ + titleContentMargins_;
-        float contentAreaHeight = titleContentAreaHeight - titleAreaHeight;
-        if (lineHeight_ + contentMargins_ > 0) {
-            contentLineNum_ = static_cast<int32_t>(contentAreaHeight / (lineHeight_ + contentMargins_));
-        }
-        endingLineMarginTop_ = static_cast<float>(cardHeight_ - (titleAreaHeight +
-            (lineHeight_ + contentMargins_) * contentLineNum_ - contentMargins_ +
-            lineHeight_ + endingMarginBottom));
+  void SetLineParamsCommon() {
+    lineWidth_ = static_cast<float>(
+        cardWidth_ - LINE_MARGIN_LEFT_COMMON.ConvertToPx() * MARGIN_DOUBLE);
+    lineHeight_ = static_cast<float>(LINE_HEIGHT_COMMON.ConvertToPx());
+    titleContentMargins_ =
+        static_cast<float>(TITLE_CONTENT_MARGINS_COMMON.ConvertToPx());
+    lineMarginLeft_ = static_cast<float>(LINE_MARGIN_LEFT_COMMON.ConvertToPx());
+    titleLineWidth_ =
+        static_cast<float>(cardWidth_ * TITLE_LINE_WIDTH_RATIO_COMMON);
+    endingLineWidth_ = static_cast<float>(cardWidth_ * ENDING_LINE_WIDTH_RATIO);
+    float contentHeightRatio;
+    float endingMarginBottom;
+    if (dimensionHeight_ == FORM_DIMENSION_HEIGHT_2) {
+      contentHeightRatio = CONTENT_HEIGHT_TWO_THIRDS;
+      endingMarginBottom =
+          static_cast<float>(ENDING_MARGIN_BOTTOM_2_N.ConvertToPx());
+    } else {
+      contentHeightRatio = CONTENT_HEIGHT_ONE_THIRD;
+      endingMarginBottom =
+          static_cast<float>(ENDING_MARGIN_BOTTOM_COMMON.ConvertToPx());
     }
+    float titleContentAreaHeight =
+        static_cast<float>(cardHeight_) * contentHeightRatio;
+    float titleAreaHeight =
+        titleMarginTop_ + lineHeight_ + titleContentMargins_;
+    float contentAreaHeight = titleContentAreaHeight - titleAreaHeight;
+    if (lineHeight_ + contentMargins_ > 0) {
+      contentLineNum_ = static_cast<int32_t>(contentAreaHeight /
+                                             (lineHeight_ + contentMargins_));
+    }
+    endingLineMarginTop_ = static_cast<float>(
+        cardHeight_ -
+        (titleAreaHeight + (lineHeight_ + contentMargins_) * contentLineNum_ -
+         contentMargins_ + lineHeight_ + endingMarginBottom));
+  }
 
-    float GetLineWidth() const
-    {
-        return lineWidth_;
-    }
+  float GetLineWidth() const { return lineWidth_; }
 
-    float GetLineHeight() const
-    {
-        return lineHeight_;
-    }
+  float GetLineHeight() const { return lineHeight_; }
 
-    float GetTitleContentMargins() const
-    {
-        return titleContentMargins_;
-    }
+  float GetTitleContentMargins() const { return titleContentMargins_; }
 
-    float GetLineMarginLeft() const
-    {
-        return lineMarginLeft_;
-    }
+  float GetLineMarginLeft() const { return lineMarginLeft_; }
 
-    float GetTitleLineWidth() const
-    {
-        return titleLineWidth_;
-    }
+  float GetTitleLineWidth() const { return titleLineWidth_; }
 
-    float GetTitleMarginTop() const
-    {
-        return titleMarginTop_;
-    }
+  float GetTitleMarginTop() const { return titleMarginTop_; }
 
-    float GetContentMargins() const
-    {
-        return contentMargins_;
-    }
+  float GetContentMargins() const { return contentMargins_; }
 
-    float GetEndingLineWidth() const
-    {
-        return endingLineWidth_;
-    }
+  float GetEndingLineWidth() const { return endingLineWidth_; }
 
-    float GetEndingLineMarginTop() const
-    {
-        return endingLineMarginTop_;
-    }
+  float GetEndingLineMarginTop() const { return endingLineMarginTop_; }
 
-    int32_t GetContentLineNum() const
-    {
-        return contentLineNum_;
-    }
+  int32_t GetContentLineNum() const { return contentLineNum_; }
 
-    uint32_t GetFillColor() const
-    {
-        return fillColor_;
-    }
+  uint32_t GetFillColor() const { return fillColor_; }
 
-    double GetTitleOpacity() const
-    {
-        return titleOpacity_;
-    }
+  double GetTitleOpacity() const { return titleOpacity_; }
 
-    double GetContentOpacity() const
-    {
-        return contentOpacity_;
-    }
+  double GetContentOpacity() const { return contentOpacity_; }
 
 private:
-    double cardWidth_ = 0.0;
-    double cardHeight_ = 0.0;
-    int32_t dimension_ = 0;
-    int32_t dimensionHeight_ = 0;
+  double cardWidth_ = 0.0;
+  double cardHeight_ = 0.0;
+  int32_t dimension_ = 0;
+  int32_t dimensionHeight_ = 0;
 
-    float lineWidth_ = 0.0f;
-    float lineHeight_ = 0.0f;
-    float titleContentMargins_ = 0.0f;
-    float lineMarginLeft_ = 0.0f;
-    float titleLineWidth_ = 0.0f;
-    float titleMarginTop_ = 0.0f;
-    float contentMargins_ = 0.0f;
-    float endingLineWidth_ = 0.0f;
-    float endingLineMarginTop_ = 0.0f;
-    int32_t contentLineNum_ = 0;
-    uint32_t fillColor_;
-    double titleOpacity_;
-    double contentOpacity_;
+  float lineWidth_ = 0.0f;
+  float lineHeight_ = 0.0f;
+  float titleContentMargins_ = 0.0f;
+  float lineMarginLeft_ = 0.0f;
+  float titleLineWidth_ = 0.0f;
+  float titleMarginTop_ = 0.0f;
+  float contentMargins_ = 0.0f;
+  float endingLineWidth_ = 0.0f;
+  float endingLineMarginTop_ = 0.0f;
+  int32_t contentLineNum_ = 0;
+  uint32_t fillColor_;
+  double titleOpacity_;
+  double contentOpacity_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_FORM_FORM_SKELETON_PARAMS_H

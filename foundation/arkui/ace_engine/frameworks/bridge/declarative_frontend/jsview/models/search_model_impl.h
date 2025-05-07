@@ -26,72 +26,93 @@ namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT SearchModelImpl : public OHOS::Ace::SearchModel {
 public:
-    RefPtr<TextFieldControllerBase> Create(const std::optional<std::string>& value,
-        const std::optional<std::string>& placeholder, const std::optional<std::string>& icon) override;
-    void RequestKeyboardOnFocus(bool needToRequest) override {};
-    void SetSearchButton(const std::string& text) override;
-    void SetCaretWidth(const Dimension& value) override {}
-    void SetCaretColor(const Color& color) override {}
-    void SetSearchIconSize(const Dimension& value) override {}
-    void SetSearchIconColor(const Color& color) override {}
-    void SetSearchSrcPath(
-        const std::string& src, const std::string& bundleName, const std::string& moduleName) override {}
-    void SetRightIconSrcPath(const std::string& src) override {}
-    void SetSearchSymbolIcon(std::function<void(WeakPtr<NG::FrameNode>)> iconSymbol) override{}
-    void SetSearchDefaultIcon() override{}
-    void SetSearchImageIcon(NG::IconOptions& iconOptions) override{}
-    void SetCancelSymbolIcon(std::function<void(WeakPtr<NG::FrameNode>)> iconSymbol) override{}
-    void SetCancelDefaultIcon() override{}
-    void SetCancelImageIcon(NG::IconOptions& iconOptions) override{}
-    void SetCancelButtonStyle(OHOS::Ace::CancelButtonStyle cancelButtonStyle) override {}
-    void SetCancelIconSize(const Dimension& value) override {}
-    void SetCancelIconColor(const Color& color) override {}
-    void SetSearchButtonFontSize(const Dimension& value) override {}
-    void SetSearchButtonFontColor(const Color& color) override {}
-    void SetPlaceholderColor(const Color& color) override;
-    void SetPlaceholderFont(const Font& font) override;
-    void SetTextFont(const Font& font) override;
-    void SetTextColor(const Color& color) override {}
-    void SetTextAlign(const TextAlign& textAlign) override;
-    void SetCopyOption(const CopyOptions& copyOptions) override;
-    void SetFocusable(bool focusable) override;
-    void SetFocusNode(bool isFocusNode) override;
-    void SetHeight(const Dimension& value) override;
-    void SetBackBorder() override;
-    void SetOnSubmit(std::function<void(const std::string&)>&& onSubmit) override;
-    void SetOnChange(std::function<void(const std::string&, PreviewText&)>&& onChange) override;
-    void SetOnTextSelectionChange(std::function<void(int32_t, int32_t)>&& func) override {};
-    void SetOnScroll(std::function<void(float, float)>&& func) override {};
-    void SetOnCopy(std::function<void(const std::string&)>&& func) override;
-    void SetOnCut(std::function<void(const std::string&)>&& func) override;
-    void SetOnPaste(std::function<void(const std::string&)>&& func) override;
-    void SetOnPasteWithEvent(std::function<void(const std::string&, NG::TextCommonEvent&)>&& func) override {};
-    void SetOnWillInsertValueEvent(std::function<bool(const InsertValueInfo&)>&& func) override {};
-    void SetOnDidInsertValueEvent(std::function<void(const InsertValueInfo&)>&& func) override {};
-    void SetOnWillDeleteEvent(std::function<bool(const DeleteValueInfo&)>&& func) override {};
-    void SetOnDidDeleteEvent(std::function<void(const DeleteValueInfo&)>&& func) override {};
-    void SetOnChangeEvent(std::function<void(const std::string&)>&& onChangeEvent) override {};
-    void SetSelectionMenuHidden(bool selectionMenuHidden) override {};
+  RefPtr<TextFieldControllerBase>
+  Create(const std::optional<std::string> &value,
+         const std::optional<std::string> &placeholder,
+         const std::optional<std::string> &icon) override;
+  void RequestKeyboardOnFocus(bool needToRequest) override{};
+  void SetSearchButton(const std::string &text) override;
+  void SetCaretWidth(const Dimension &value) override {}
+  void SetCaretColor(const Color &color) override {}
+  void SetSearchIconSize(const Dimension &value) override {}
+  void SetSearchIconColor(const Color &color) override {}
+  void SetSearchSrcPath(const std::string &src, const std::string &bundleName,
+                        const std::string &moduleName) override {}
+  void SetRightIconSrcPath(const std::string &src) override {}
+  void SetSearchSymbolIcon(
+      std::function<void(WeakPtr<NG::FrameNode>)> iconSymbol) override {}
+  void SetSearchDefaultIcon() override {}
+  void SetSearchImageIcon(NG::IconOptions &iconOptions) override {}
+  void SetCancelSymbolIcon(
+      std::function<void(WeakPtr<NG::FrameNode>)> iconSymbol) override {}
+  void SetCancelDefaultIcon() override {}
+  void SetCancelImageIcon(NG::IconOptions &iconOptions) override {}
+  void SetCancelButtonStyle(
+      OHOS::Ace::CancelButtonStyle cancelButtonStyle) override {}
+  void SetCancelIconSize(const Dimension &value) override {}
+  void SetCancelIconColor(const Color &color) override {}
+  void SetSearchButtonFontSize(const Dimension &value) override {}
+  void SetSearchButtonFontColor(const Color &color) override {}
+  void SetPlaceholderColor(const Color &color) override;
+  void SetPlaceholderFont(const Font &font) override;
+  void SetTextFont(const Font &font) override;
+  void SetTextColor(const Color &color) override {}
+  void SetTextAlign(const TextAlign &textAlign) override;
+  void SetCopyOption(const CopyOptions &copyOptions) override;
+  void SetFocusable(bool focusable) override;
+  void SetFocusNode(bool isFocusNode) override;
+  void SetHeight(const Dimension &value) override;
+  void SetBackBorder() override;
+  void
+  SetOnSubmit(std::function<void(const std::string &)> &&onSubmit) override;
+  void SetOnChange(std::function<void(const std::string &, PreviewText &)>
+                       &&onChange) override;
+  void SetOnTextSelectionChange(
+      std::function<void(int32_t, int32_t)> &&func) override{};
+  void SetOnScroll(std::function<void(float, float)> &&func) override{};
+  void SetOnCopy(std::function<void(const std::string &)> &&func) override;
+  void SetOnCut(std::function<void(const std::string &)> &&func) override;
+  void SetOnPaste(std::function<void(const std::string &)> &&func) override;
+  void SetOnPasteWithEvent(
+      std::function<void(const std::string &, NG::TextCommonEvent &)> &&func)
+      override{};
+  void SetOnWillInsertValueEvent(
+      std::function<bool(const InsertValueInfo &)> &&func) override{};
+  void SetOnDidInsertValueEvent(
+      std::function<void(const InsertValueInfo &)> &&func) override{};
+  void SetOnWillDeleteEvent(
+      std::function<bool(const DeleteValueInfo &)> &&func) override{};
+  void SetOnDidDeleteEvent(
+      std::function<void(const DeleteValueInfo &)> &&func) override{};
+  void SetOnChangeEvent(
+      std::function<void(const std::string &)> &&onChangeEvent) override{};
+  void SetSelectionMenuHidden(bool selectionMenuHidden) override{};
 
-    void SetCustomKeyboard(const std::function<void ()> &&buildFunc, bool supportAvoidance = false) override {};
-    void SetFontFeature(const std::list<std::pair<std::string, int32_t>>& value) override {};
-    void SetSearchEnterKeyType(TextInputAction value) override {};
-    void SetMaxLength(uint32_t value) override {};
-    void ResetMaxLength() override {};
-    void SetType(TextInputType type) override {};
-    void SetEnablePreviewText(bool enablePreviewText) override {};
+  void SetCustomKeyboard(const std::function<void()> &&buildFunc,
+                         bool supportAvoidance = false) override{};
+  void SetFontFeature(
+      const std::list<std::pair<std::string, int32_t>> &value) override{};
+  void SetSearchEnterKeyType(TextInputAction value) override{};
+  void SetMaxLength(uint32_t value) override{};
+  void ResetMaxLength() override{};
+  void SetType(TextInputType type) override{};
+  void SetEnablePreviewText(bool enablePreviewText) override{};
 
 private:
-    void InitializeDefaultValue(const RefPtr<BoxComponent>& boxComponent, const RefPtr<TextFieldComponent>& component,
-        const RefPtr<TextFieldTheme>& theme);
-    void UpdateDecorationStyle(const RefPtr<BoxComponent>& boxComponent, const RefPtr<TextFieldComponent>& component,
-        const Border& boxBorder, bool hasBoxRadius);
-    void InitializeComponent(OHOS::Ace::RefPtr<OHOS::Ace::SearchComponent>& searchComponent,
-        OHOS::Ace::RefPtr<OHOS::Ace::TextFieldComponent>& textFieldComponent,
-        const OHOS::Ace::RefPtr<OHOS::Ace::SearchTheme>& searchTheme,
-        const OHOS::Ace::RefPtr<OHOS::Ace::TextFieldTheme>& textFieldTheme);
-    void PrepareSpecializedComponent(OHOS::Ace::RefPtr<OHOS::Ace::SearchComponent>& searchComponent,
-        OHOS::Ace::RefPtr<OHOS::Ace::TextFieldComponent>& textFieldComponent);
+  void InitializeDefaultValue(const RefPtr<BoxComponent> &boxComponent,
+                              const RefPtr<TextFieldComponent> &component,
+                              const RefPtr<TextFieldTheme> &theme);
+  void UpdateDecorationStyle(const RefPtr<BoxComponent> &boxComponent,
+                             const RefPtr<TextFieldComponent> &component,
+                             const Border &boxBorder, bool hasBoxRadius);
+  void InitializeComponent(
+      OHOS::Ace::RefPtr<OHOS::Ace::SearchComponent> &searchComponent,
+      OHOS::Ace::RefPtr<OHOS::Ace::TextFieldComponent> &textFieldComponent,
+      const OHOS::Ace::RefPtr<OHOS::Ace::SearchTheme> &searchTheme,
+      const OHOS::Ace::RefPtr<OHOS::Ace::TextFieldTheme> &textFieldTheme);
+  void PrepareSpecializedComponent(
+      OHOS::Ace::RefPtr<OHOS::Ace::SearchComponent> &searchComponent,
+      OHOS::Ace::RefPtr<OHOS::Ace::TextFieldComponent> &textFieldComponent);
 };
 
 } // namespace OHOS::Ace::Framework

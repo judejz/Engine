@@ -25,21 +25,26 @@ namespace AbilityRuntime {
 namespace Platform {
 class StageActivityDelegateJni {
 public:
-    StageActivityDelegateJni() = delete;
-    ~StageActivityDelegateJni() = delete;
+  StageActivityDelegateJni() = delete;
+  ~StageActivityDelegateJni() = delete;
 
-    static bool Register(const std::shared_ptr<JNIEnv>& env);
-    static void AttachStageActivity(JNIEnv* env, jclass myclass, jstring jinstanceName, jobject object);
-    static void DispatchOnCreate(JNIEnv* env, jclass myclass, jstring str, jstring params);
-    static void DispatchOnDestroy(JNIEnv* env, jclass myclass, jstring str);
-    static void DispatchOnForeground(JNIEnv* env, jclass myclass, jstring str);
-    static void DispatchOnBackground(JNIEnv* env, jclass myclass, jstring str);
-    static void DispatchOnNewWant(JNIEnv* env, jclass myclass, jstring str);
-    static void SetWindowView(JNIEnv* env, jclass myclass, jstring str, jobject jwindowView);
-    static void CreateAbilityDelegator(JNIEnv* env, jclass myclass, jstring jbundleName,
-        jstring jmoduleName, jstring jtestName, jstring timeout);
-    static void DispatchOnAbilityResult(
-        JNIEnv* env, jclass myclass, jstring str, jint requestCode, jint resultCode, jstring resultWantParams);
+  static bool Register(const std::shared_ptr<JNIEnv> &env);
+  static void AttachStageActivity(JNIEnv *env, jclass myclass,
+                                  jstring jinstanceName, jobject object);
+  static void DispatchOnCreate(JNIEnv *env, jclass myclass, jstring str,
+                               jstring params);
+  static void DispatchOnDestroy(JNIEnv *env, jclass myclass, jstring str);
+  static void DispatchOnForeground(JNIEnv *env, jclass myclass, jstring str);
+  static void DispatchOnBackground(JNIEnv *env, jclass myclass, jstring str);
+  static void DispatchOnNewWant(JNIEnv *env, jclass myclass, jstring str);
+  static void SetWindowView(JNIEnv *env, jclass myclass, jstring str,
+                            jobject jwindowView);
+  static void CreateAbilityDelegator(JNIEnv *env, jclass myclass,
+                                     jstring jbundleName, jstring jmoduleName,
+                                     jstring jtestName, jstring timeout);
+  static void DispatchOnAbilityResult(JNIEnv *env, jclass myclass, jstring str,
+                                      jint requestCode, jint resultCode,
+                                      jstring resultWantParams);
 };
 } // namespace Platform
 } // namespace AbilityRuntime

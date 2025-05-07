@@ -22,27 +22,29 @@
 namespace OHOS::Ace::NG {
 
 class SvgSvg : public SvgGroup {
-    DECLARE_ACE_TYPE(SvgSvg, SvgGroup);
+  DECLARE_ACE_TYPE(SvgSvg, SvgGroup);
 
 public:
-    SvgSvg();
-    ~SvgSvg() override = default;
-    static RefPtr<SvgNode> Create();
+  SvgSvg();
+  ~SvgSvg() override = default;
+  static RefPtr<SvgNode> Create();
 
 #ifndef USE_ROSEN_DRAWING
-    SkPath AsPath(const Size& viewPort) const override;
+  SkPath AsPath(const Size &viewPort) const override;
 #else
-    RSRecordingPath AsPath(const Size& viewPort) const override;
+  RSRecordingPath AsPath(const Size &viewPort) const override;
 #endif
 
-    Size GetSize() const;
+  Size GetSize() const;
 
-    Rect GetViewBox() const;
-    bool ParseAndSetSpecializedAttr(const std::string& name, const std::string& value) override;
-    void AdjustContentAreaByViewBox(RSCanvas& canvas, const Size& viewPort) override;
+  Rect GetViewBox() const;
+  bool ParseAndSetSpecializedAttr(const std::string &name,
+                                  const std::string &value) override;
+  void AdjustContentAreaByViewBox(RSCanvas &canvas,
+                                  const Size &viewPort) override;
 
 private:
-    SvgAttributes svgAttr_;
+  SvgAttributes svgAttr_;
 };
 
 } // namespace OHOS::Ace::NG

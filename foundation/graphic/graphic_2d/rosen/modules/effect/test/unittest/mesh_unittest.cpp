@@ -28,20 +28,19 @@ namespace Rosen {
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(MeshUnittest, Use001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "MeshUnittest Use001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto mesh = std::make_shared<Mesh>();
-    bool testResult = mesh != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call Use to use the mesh
-     */
-    EXPECT_TRUE(mesh->VAO_ >= 0);
-    mesh->Use();
+HWTEST_F(MeshUnittest, Use001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "MeshUnittest Use001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto mesh = std::make_shared<Mesh>();
+  bool testResult = mesh != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call Use to use the mesh
+   */
+  EXPECT_TRUE(mesh->VAO_ >= 0);
+  mesh->Use();
 }
 
 /**
@@ -51,21 +50,20 @@ HWTEST_F(MeshUnittest, Use001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(MeshUnittest, Delete001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "MeshUnittestDelete001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto mesh = std::make_shared<Mesh>();
-    bool testResult = mesh != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call Delete to delete data
-     */
-    EXPECT_TRUE(mesh->VAO_ >= 0);
-    mesh->Use();
-    mesh->Delete();
+HWTEST_F(MeshUnittest, Delete001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "MeshUnittestDelete001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto mesh = std::make_shared<Mesh>();
+  bool testResult = mesh != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call Delete to delete data
+   */
+  EXPECT_TRUE(mesh->VAO_ >= 0);
+  mesh->Use();
+  mesh->Delete();
 }
 } // namespace Rosen
 } // namespace OHOS

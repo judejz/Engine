@@ -28,101 +28,94 @@
 
 namespace OHOS::Ace::NG {
 class LoadingProgressModifier : public ContentModifier {
-    DECLARE_ACE_TYPE(LoadingProgressModifier, ContentModifier);
+  DECLARE_ACE_TYPE(LoadingProgressModifier, ContentModifier);
 
 public:
-    explicit LoadingProgressModifier(LoadingProgressOwner loadingProgressOwner = LoadingProgressOwner::SELF);
-    ~LoadingProgressModifier() override = default;
-    void onDraw(DrawingContext& context) override;
-    void DrawOrbit(DrawingContext& canvas, const CometParam& cometParam, float orbitRadius, float date);
-    void DrawRing(DrawingContext& canvas, const RingParam& ringParam);
-    void DrawRingBackground(DrawingContext& canvas, const RingParam& ringParam, LinearColor& ringColor);
-    void StartRecycle();
-    void StartRecycleRingAnimation();
-    void StartRecycleCometAnimation();
-    void StartCometTailAnimation();
-    void StartTransToRecycleAnimation();
-    void SetColor(LinearColor color)
-    {
-        if (color_) {
-            color_->Set(color);
-        }
+  explicit LoadingProgressModifier(
+      LoadingProgressOwner loadingProgressOwner = LoadingProgressOwner::SELF);
+  ~LoadingProgressModifier() override = default;
+  void onDraw(DrawingContext &context) override;
+  void DrawOrbit(DrawingContext &canvas, const CometParam &cometParam,
+                 float orbitRadius, float date);
+  void DrawRing(DrawingContext &canvas, const RingParam &ringParam);
+  void DrawRingBackground(DrawingContext &canvas, const RingParam &ringParam,
+                          LinearColor &ringColor);
+  void StartRecycle();
+  void StartRecycleRingAnimation();
+  void StartRecycleCometAnimation();
+  void StartCometTailAnimation();
+  void StartTransToRecycleAnimation();
+  void SetColor(LinearColor color) {
+    if (color_) {
+      color_->Set(color);
     }
+  }
 
-    void DrawCustomStyle(DrawingContext& context);
-    void RefreshRecycle(DrawingContext& context, Color& color, float scale);
-    void ChangeRefreshFollowData(float refreshFollowRatio);
-    void ChangeSizeScaleData(float fadeAwayRatio);
-    float CorrectNormalize(float originData);
+  void DrawCustomStyle(DrawingContext &context);
+  void RefreshRecycle(DrawingContext &context, Color &color, float scale);
+  void ChangeRefreshFollowData(float refreshFollowRatio);
+  void ChangeSizeScaleData(float fadeAwayRatio);
+  float CorrectNormalize(float originData);
 
-    LoadingProgressOwner GetOwner()
-    {
-        return loadingProgressOwner_;
-    }
+  LoadingProgressOwner GetOwner() { return loadingProgressOwner_; }
 
-    void SetVisible(bool isVisible)
-    {
-        CHECK_NULL_VOID(isVisible_ != isVisible);
-        isVisible_ = isVisible;
-        isLoading_ = false;
-    }
+  void SetVisible(bool isVisible) {
+    CHECK_NULL_VOID(isVisible_ != isVisible);
+    isVisible_ = isVisible;
+    isLoading_ = false;
+  }
 
-    bool GetVisible() const
-    {
-        return isVisible_;
-    }
+  bool GetVisible() const { return isVisible_; }
 
-    void SetEnableLoading(bool enable)
-    {
-        CHECK_NULL_VOID(enableLoading_);
-        enableLoading_->Set(enable);
-    }
+  void SetEnableLoading(bool enable) {
+    CHECK_NULL_VOID(enableLoading_);
+    enableLoading_->Set(enable);
+  }
 
-    void SetContentOffset(const OffsetF& offset)
-    {
-        CHECK_NULL_VOID(offset_);
-        offset_->Set(offset);
-    }
+  void SetContentOffset(const OffsetF &offset) {
+    CHECK_NULL_VOID(offset_);
+    offset_->Set(offset);
+  }
 
-    void SetContentSize(const SizeF& contentSize)
-    {
-        CHECK_NULL_VOID(contentSize_);
-        contentSize_->Set(contentSize);
-    }
-    void CloseAnimation(float date, float cometLen, float cometOpacity, float cometScale);
+  void SetContentSize(const SizeF &contentSize) {
+    CHECK_NULL_VOID(contentSize_);
+    contentSize_->Set(contentSize);
+  }
+  void CloseAnimation(float date, float cometLen, float cometOpacity,
+                      float cometScale);
 
-    void SetUseContentModifier(bool useContentModifier)
-    {
-        CHECK_NULL_VOID(useContentModifier_);
-        useContentModifier_->Set(useContentModifier);
-    }
+  void SetUseContentModifier(bool useContentModifier) {
+    CHECK_NULL_VOID(useContentModifier_);
+    useContentModifier_->Set(useContentModifier);
+  }
 
 private:
-    void AdjustMatrix(RSCamera3D& camera, RSMatrix& matrix);
-    float GetCurentCometOpacity(float baseOpacity, uint32_t index, uint32_t totalNumber);
-    float GetCurentCometAngle(float baseAngle, uint32_t index, uint32_t totalNumber);
-    uint32_t GetCometNumber();
-    // no Animatable
-    RefPtr<PropertyBool> enableLoading_;
-    RefPtr<PropertyOffsetF> offset_;
-    RefPtr<PropertySizeF> contentSize_;
-    // Animatable
-    RefPtr<AnimatablePropertyFloat> date_;
-    RefPtr<AnimatablePropertyColor> color_;
-    RefPtr<AnimatablePropertyFloat> centerDeviation_;
-    RefPtr<AnimatablePropertyFloat> cometOpacity_;
-    RefPtr<AnimatablePropertyFloat> cometSizeScale_;
-    RefPtr<AnimatablePropertyFloat> cometTailLen_;
-    RefPtr<AnimatablePropertyFloat> sizeScale_;
-    RefPtr<PropertyBool> useContentModifier_;
+  void AdjustMatrix(RSCamera3D &camera, RSMatrix &matrix);
+  float GetCurentCometOpacity(float baseOpacity, uint32_t index,
+                              uint32_t totalNumber);
+  float GetCurentCometAngle(float baseAngle, uint32_t index,
+                            uint32_t totalNumber);
+  uint32_t GetCometNumber();
+  // no Animatable
+  RefPtr<PropertyBool> enableLoading_;
+  RefPtr<PropertyOffsetF> offset_;
+  RefPtr<PropertySizeF> contentSize_;
+  // Animatable
+  RefPtr<AnimatablePropertyFloat> date_;
+  RefPtr<AnimatablePropertyColor> color_;
+  RefPtr<AnimatablePropertyFloat> centerDeviation_;
+  RefPtr<AnimatablePropertyFloat> cometOpacity_;
+  RefPtr<AnimatablePropertyFloat> cometSizeScale_;
+  RefPtr<AnimatablePropertyFloat> cometTailLen_;
+  RefPtr<AnimatablePropertyFloat> sizeScale_;
+  RefPtr<PropertyBool> useContentModifier_;
 
-    LoadingProgressOwner loadingProgressOwner_;
-    bool isLoading_ = false;
-    bool isVisible_ = false;
-    float recycleSizeScale_ = 1.0f;
-    ACE_DISALLOW_COPY_AND_MOVE(LoadingProgressModifier);
+  LoadingProgressOwner loadingProgressOwner_;
+  bool isLoading_ = false;
+  bool isVisible_ = false;
+  float recycleSizeScale_ = 1.0f;
+  ACE_DISALLOW_COPY_AND_MOVE(LoadingProgressModifier);
 };
 } // namespace OHOS::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_LOADING_PROGRESS_LOADING_PROGRESS_MODIFIER_H
-

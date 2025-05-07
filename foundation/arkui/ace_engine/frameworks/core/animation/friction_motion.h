@@ -24,41 +24,44 @@ constexpr float DEFAULT_MULTIPLIER = 60.0f;
 
 class ACE_EXPORT FrictionMotion : public Motion {
 public:
-    FrictionMotion(double friction, double initPosition, double initVelocity);
-    ~FrictionMotion() override = default;
+  FrictionMotion(double friction, double initPosition, double initVelocity);
+  ~FrictionMotion() override = default;
 
-    // Called when do a new friction motion
-    void Reset(double friction, double initPosition, double initVelocity, double threshold = DEFAULT_MULTIPLIER);
+  // Called when do a new friction motion
+  void Reset(double friction, double initPosition, double initVelocity,
+             double threshold = DEFAULT_MULTIPLIER);
 
-    double GetCurrentPosition() override;
-    double GetCurrentVelocity() override;
-    bool IsCompleted() override;
+  double GetCurrentPosition() override;
+  double GetCurrentVelocity() override;
+  bool IsCompleted() override;
 
-    double GetVelocityByFinalPosition(double final, double threshold = DEFAULT_MULTIPLIER) const;
-    // Get the Position and Velocity by offsetTime(Unit:second).
-    double GetPosition(float offsetTime) const;
-    double GetVelocity(float offsetTime) const;
+  double
+  GetVelocityByFinalPosition(double final,
+                             double threshold = DEFAULT_MULTIPLIER) const;
+  // Get the Position and Velocity by offsetTime(Unit:second).
+  double GetPosition(float offsetTime) const;
+  double GetVelocity(float offsetTime) const;
 
-    // Trigger motion in each vsync timestamp(Unit:millisecond).
-    void Move(float offsetTime) override;
+  // Trigger motion in each vsync timestamp(Unit:millisecond).
+  void Move(float offsetTime) override;
 
-    double GetFinalPosition() const;
-    bool GetTimeByPosition(double position, double& time) const;
+  double GetFinalPosition() const;
+  bool GetTimeByPosition(double position, double &time) const;
 
-    std::string GetMotionType() const override;
+  std::string GetMotionType() const override;
 
 private:
-    bool IsValid(double friction) const;
+  bool IsValid(double friction) const;
 
-    double friction_ { 1.0 };
-    double initVelocity_ { 0.0 };
-    double signum_ { 0.0 }; // Rules: V < 0 [-1], V = 0 [0], V > 0 [1].
-    double currentTime_ { 0.0 };
-    double valueThreshold_ { 0.0 };
-    double velocityThreshold_ { 0.0 };
-    double finalTime_ { 0.0 };
-    double finalPosition_ { 0.0 };
-    double initPosition_ { 0.0 };
+  double friction_{1.0};
+  double initVelocity_{0.0};
+  double signum_{0.0}; // Rules: V < 0 [-1], V = 0 [0], V > 0 [1].
+  double currentTime_{0.0};
+  double valueThreshold_{0.0};
+  double velocityThreshold_{0.0};
+  double finalTime_{0.0};
+  double finalPosition_{0.0};
+  double initPosition_{0.0};
 };
 
 } // namespace OHOS::Ace

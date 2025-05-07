@@ -17,58 +17,52 @@
 
 namespace OHOS {
 namespace Rosen {
-RSVirtualScreenResolution::RSVirtualScreenResolution(uint32_t width, uint32_t height)
-    : width_(width), height_(height)
-{
+RSVirtualScreenResolution::RSVirtualScreenResolution(uint32_t width,
+                                                     uint32_t height)
+    : width_(width), height_(height) {}
+
+RSVirtualScreenResolution::RSVirtualScreenResolution(
+    const RSVirtualScreenResolution &other)
+    : width_(other.width_), height_(other.height_) {}
+
+RSVirtualScreenResolution &
+RSVirtualScreenResolution::operator=(const RSVirtualScreenResolution &other) {
+  width_ = other.width_;
+  height_ = other.height_;
+  return *this;
 }
 
-RSVirtualScreenResolution::RSVirtualScreenResolution(const RSVirtualScreenResolution& other)
-    : width_(other.width_), height_(other.height_)
-{
+bool RSVirtualScreenResolution::Marshalling(Parcel &parcel) const {
+  return parcel.WriteUint32(width_) && parcel.WriteUint32(height_);
 }
 
-RSVirtualScreenResolution& RSVirtualScreenResolution::operator=(const RSVirtualScreenResolution& other)
-{
-    width_ = other.width_;
-    height_ = other.height_;
-    return *this;
+RSVirtualScreenResolution *
+RSVirtualScreenResolution::Unmarshalling(Parcel &parcel) {
+  uint32_t width;
+  uint32_t height;
+  if (!(parcel.ReadUint32(width) && parcel.ReadUint32(height))) {
+    return nullptr;
+  }
+
+  RSVirtualScreenResolution *virtualScreenResolution =
+      new RSVirtualScreenResolution(width, height);
+  return virtualScreenResolution;
 }
 
-bool RSVirtualScreenResolution::Marshalling(Parcel& parcel) const
-{
-    return parcel.WriteUint32(width_) && parcel.WriteUint32(height_);
+uint32_t RSVirtualScreenResolution::GetVirtualScreenWidth() const {
+  return width_;
 }
 
-RSVirtualScreenResolution* RSVirtualScreenResolution::Unmarshalling(Parcel& parcel)
-{
-    uint32_t width;
-    uint32_t height;
-    if (!(parcel.ReadUint32(width) && parcel.ReadUint32(height))) {
-        return nullptr;
-    }
-
-    RSVirtualScreenResolution* virtualScreenResolution = new RSVirtualScreenResolution(width, height);
-    return virtualScreenResolution;
+uint32_t RSVirtualScreenResolution::GetVirtualScreenHeight() const {
+  return height_;
 }
 
-uint32_t RSVirtualScreenResolution::GetVirtualScreenWidth() const
-{
-    return width_;
+void RSVirtualScreenResolution::SetVirtualScreenWidth(uint32_t width) {
+  width_ = width;
 }
 
-uint32_t RSVirtualScreenResolution::GetVirtualScreenHeight() const
-{
-    return height_;
-}
-
-void RSVirtualScreenResolution::SetVirtualScreenWidth(uint32_t width)
-{
-    width_ = width;
-}
-
-void RSVirtualScreenResolution::SetVirtualScreenHeight(uint32_t height)
-{
-    height_ = height;
+void RSVirtualScreenResolution::SetVirtualScreenHeight(uint32_t height) {
+  height_ = height;
 }
 } // namespace Rosen
 } // namespace OHOS

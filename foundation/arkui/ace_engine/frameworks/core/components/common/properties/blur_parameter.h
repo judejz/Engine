@@ -20,10 +20,10 @@
 
 namespace OHOS::Ace {
 struct BlurParameter {
-    float radius { 0.0f };
-    float saturation { 0.0f };
-    float brightness { 0.0f };
-    Color maskColor;
+  float radius{0.0f};
+  float saturation{0.0f};
+  float brightness{0.0f};
+  Color maskColor;
 };
 } // namespace OHOS::Ace
 

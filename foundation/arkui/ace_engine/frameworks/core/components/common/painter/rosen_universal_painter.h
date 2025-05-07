@@ -26,24 +26,26 @@ namespace OHOS::Ace {
 
 class RosenUniversalPainter {
 public:
-    RosenUniversalPainter() = default;
-    ~RosenUniversalPainter() = default;
+  RosenUniversalPainter() = default;
+  ~RosenUniversalPainter() = default;
 
 #ifndef USE_ROSEN_DRAWING
-    static void DrawHoverBackground(
-        SkCanvas* canvas, const Rect& paintRect, uint32_t hoverBackgroundColor, double borderRadius);
+  static void DrawHoverBackground(SkCanvas *canvas, const Rect &paintRect,
+                                  uint32_t hoverBackgroundColor,
+                                  double borderRadius);
 
-    static void DrawRRectBackground(
-        SkCanvas* canvas, const RRect& paintRRect, uint32_t backgroundColor, double dipScale);
+  static void DrawRRectBackground(SkCanvas *canvas, const RRect &paintRRect,
+                                  uint32_t backgroundColor, double dipScale);
 #else
-    static void DrawHoverBackground(
-        RSCanvas* canvas, const Rect& paintRect, uint32_t hoverBackgroundColor, double borderRadius);
+  static void DrawHoverBackground(RSCanvas *canvas, const Rect &paintRect,
+                                  uint32_t hoverBackgroundColor,
+                                  double borderRadius);
 
-    static void DrawRRectBackground(
-        RSCanvas* canvas, const RRect& paintRRect, uint32_t backgroundColor, double dipScale);
+  static void DrawRRectBackground(RSCanvas *canvas, const RRect &paintRRect,
+                                  uint32_t backgroundColor, double dipScale);
 #endif
 
-    static double NormalizeToPx(const Dimension& dimension, double scale);
+  static double NormalizeToPx(const Dimension &dimension, double scale);
 };
 
 } // namespace OHOS::Ace

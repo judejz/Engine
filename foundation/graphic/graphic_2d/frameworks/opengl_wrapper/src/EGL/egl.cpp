@@ -14,46 +14,45 @@
  */
 #include "egl_core.h"
 #include "egl_defs.h"
-#include "wrapper_log.h"
 #include "thread_private_data_ctl.h"
+#include "wrapper_log.h"
 
 #undef CALL_HOOK_API
-#define CALL_HOOK_API(api, ...)                                         \
-    do {                                                                \
-        if (OHOS::EglCoreInit() && OHOS::CheckEglWrapperApi(#api)) {    \
-            OHOS::gWrapperHook.wrapper.api(__VA_ARGS__);                \
-        } else {                                                        \
-            WLOGE("%{public}s is invalid.", #api);                      \
-        }                                                               \
-    } while (0);                                                        \
-}
+#define CALL_HOOK_API(api, ...)                                                \
+  do {                                                                         \
+    if (OHOS::EglCoreInit() && OHOS::CheckEglWrapperApi(#api)) {               \
+      OHOS::gWrapperHook.wrapper.api(__VA_ARGS__);                             \
+    } else {                                                                   \
+      WLOGE("%{public}s is invalid.", #api);                                   \
+    }                                                                          \
+  } while (0);                                                                 \
+  }
 
 #undef CALL_HOOK_API_RET
-#define CALL_HOOK_API_RET(api, ...)                                     \
-    do {                                                                \
-        if (OHOS::EglCoreInit() && OHOS::CheckEglWrapperApi(#api)) {    \
-            return OHOS::gWrapperHook.wrapper.api(__VA_ARGS__);         \
-        } else {                                                        \
-            WLOGE("%{public}s is invalid.", #api);                      \
-            return 0;                                                   \
-        }                                                               \
-    } while (0);                                                        \
-}
+#define CALL_HOOK_API_RET(api, ...)                                            \
+  do {                                                                         \
+    if (OHOS::EglCoreInit() && OHOS::CheckEglWrapperApi(#api)) {               \
+      return OHOS::gWrapperHook.wrapper.api(__VA_ARGS__);                      \
+    } else {                                                                   \
+      WLOGE("%{public}s is invalid.", #api);                                   \
+      return 0;                                                                \
+    }                                                                          \
+  } while (0);                                                                 \
+  }
 
 #undef HOOK_API_ENTRY
-#define HOOK_API_ENTRY(r, api, ...) r api(__VA_ARGS__) {                \
+#define HOOK_API_ENTRY(r, api, ...) r api(__VA_ARGS__) {
 
 extern "C" {
 #pragma GCC diagnostic ignored "-Wunused-parameter"
 #include "egl_hook_entries.in"
 
-OHOS::GlHookTable *GetHookTable()
-{
-    auto hookTable = OHOS::ThreadPrivateDataCtl::GetGlHookTable();
-    if (hookTable == nullptr) {
-        return &OHOS::gWrapperHook.gl;
-    }
-    return hookTable;
+OHOS::GlHookTable *GetHookTable() {
+  auto hookTable = OHOS::ThreadPrivateDataCtl::GetGlHookTable();
+  if (hookTable == nullptr) {
+    return &OHOS::gWrapperHook.gl;
+  }
+  return hookTable;
 }
 
 #pragma GCC diagnostic warning "-Wunused-parameter"
@@ -61,40 +60,47 @@ OHOS::GlHookTable *GetHookTable()
 
 namespace OHOS {
 const std::map<std::string, EglWrapperFuncPointer> gExtensionMap = {
-    { "eglLockSurfaceKHR", (EglWrapperFuncPointer)&eglLockSurfaceKHR },
-    { "eglUnlockSurfaceKHR", (EglWrapperFuncPointer)&eglUnlockSurfaceKHR },
+    {"eglLockSurfaceKHR", (EglWrapperFuncPointer)&eglLockSurfaceKHR},
+    {"eglUnlockSurfaceKHR", (EglWrapperFuncPointer)&eglUnlockSurfaceKHR},
 
     // EGL_KHR_image, EGL_KHR_image_base
-    { "eglCreateImageKHR", (EglWrapperFuncPointer)&eglCreateImageKHR },
-    { "eglDestroyImageKHR", (EglWrapperFuncPointer)&eglDestroyImageKHR },
+    {"eglCreateImageKHR", (EglWrapperFuncPointer)&eglCreateImageKHR},
+    {"eglDestroyImageKHR", (EglWrapperFuncPointer)&eglDestroyImageKHR},
 
     // EGL_KHR_reusable_sync, EGL_KHR_fence_sync
-    { "eglCreateSyncKHR", (EglWrapperFuncPointer)&eglCreateSyncKHR },
-    { "eglDestroySyncKHR", (EglWrapperFuncPointer)&eglDestroySyncKHR },
-    { "eglClientWaitSyncKHR", (EglWrapperFuncPointer)&eglClientWaitSyncKHR },
-    { "eglSignalSyncKHR", (EglWrapperFuncPointer)&eglSignalSyncKHR },
-    { "eglGetSyncAttribKHR", (EglWrapperFuncPointer)&eglGetSyncAttribKHR },
+    {"eglCreateSyncKHR", (EglWrapperFuncPointer)&eglCreateSyncKHR},
+    {"eglDestroySyncKHR", (EglWrapperFuncPointer)&eglDestroySyncKHR},
+    {"eglClientWaitSyncKHR", (EglWrapperFuncPointer)&eglClientWaitSyncKHR},
+    {"eglSignalSyncKHR", (EglWrapperFuncPointer)&eglSignalSyncKHR},
+    {"eglGetSyncAttribKHR", (EglWrapperFuncPointer)&eglGetSyncAttribKHR},
 
     // EGL_KHR_wait_sync
-    { "eglWaitSyncKHR", (EglWrapperFuncPointer)&eglWaitSyncKHR },
+    {"eglWaitSyncKHR", (EglWrapperFuncPointer)&eglWaitSyncKHR},
 
     // EGL_KHR_swap_buffers_with_damage
-    { "eglSwapBuffersWithDamageKHR", (EglWrapperFuncPointer)&eglSwapBuffersWithDamageKHR },
+    {"eglSwapBuffersWithDamageKHR",
+     (EglWrapperFuncPointer)&eglSwapBuffersWithDamageKHR},
 
     // EGL_KHR_partial_update
-    { "eglSetDamageRegionKHR", (EglWrapperFuncPointer)&eglSetDamageRegionKHR },
+    {"eglSetDamageRegionKHR", (EglWrapperFuncPointer)&eglSetDamageRegionKHR},
 
-    { "eglCreateStreamKHR", (EglWrapperFuncPointer)&eglCreateStreamKHR },
-    { "eglDestroyStreamKHR", (EglWrapperFuncPointer)&eglDestroyStreamKHR },
-    { "eglStreamAttribKHR", (EglWrapperFuncPointer)&eglStreamAttribKHR },
-    { "eglQueryStreamKHR", (EglWrapperFuncPointer)&eglQueryStreamKHR },
-    { "eglQueryStreamu64KHR", (EglWrapperFuncPointer)&eglQueryStreamu64KHR },
-    { "eglQueryStreamTimeKHR", (EglWrapperFuncPointer)&eglQueryStreamTimeKHR },
-    { "eglCreateStreamProducerSurfaceKHR", (EglWrapperFuncPointer)&eglCreateStreamProducerSurfaceKHR },
-    { "eglStreamConsumerGLTextureExternalKHR", (EglWrapperFuncPointer)&eglStreamConsumerGLTextureExternalKHR },
-    { "eglStreamConsumerAcquireKHR", (EglWrapperFuncPointer)&eglStreamConsumerAcquireKHR },
-    { "eglStreamConsumerReleaseKHR", (EglWrapperFuncPointer)&eglStreamConsumerReleaseKHR },
-    { "eglGetStreamFileDescriptorKHR", (EglWrapperFuncPointer)&eglGetStreamFileDescriptorKHR },
-    { "eglCreateStreamFromFileDescriptorKHR", (EglWrapperFuncPointer)&eglCreateStreamFromFileDescriptorKHR },
+    {"eglCreateStreamKHR", (EglWrapperFuncPointer)&eglCreateStreamKHR},
+    {"eglDestroyStreamKHR", (EglWrapperFuncPointer)&eglDestroyStreamKHR},
+    {"eglStreamAttribKHR", (EglWrapperFuncPointer)&eglStreamAttribKHR},
+    {"eglQueryStreamKHR", (EglWrapperFuncPointer)&eglQueryStreamKHR},
+    {"eglQueryStreamu64KHR", (EglWrapperFuncPointer)&eglQueryStreamu64KHR},
+    {"eglQueryStreamTimeKHR", (EglWrapperFuncPointer)&eglQueryStreamTimeKHR},
+    {"eglCreateStreamProducerSurfaceKHR",
+     (EglWrapperFuncPointer)&eglCreateStreamProducerSurfaceKHR},
+    {"eglStreamConsumerGLTextureExternalKHR",
+     (EglWrapperFuncPointer)&eglStreamConsumerGLTextureExternalKHR},
+    {"eglStreamConsumerAcquireKHR",
+     (EglWrapperFuncPointer)&eglStreamConsumerAcquireKHR},
+    {"eglStreamConsumerReleaseKHR",
+     (EglWrapperFuncPointer)&eglStreamConsumerReleaseKHR},
+    {"eglGetStreamFileDescriptorKHR",
+     (EglWrapperFuncPointer)&eglGetStreamFileDescriptorKHR},
+    {"eglCreateStreamFromFileDescriptorKHR",
+     (EglWrapperFuncPointer)&eglCreateStreamFromFileDescriptorKHR},
 };
 }

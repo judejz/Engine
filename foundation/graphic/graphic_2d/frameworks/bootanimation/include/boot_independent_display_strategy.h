@@ -16,21 +16,22 @@
 #ifndef FRAMEWORKS_BOOTANIMATION_INCLUDE_BOOT_INDEPENDENT_DISPLAY_STRATEGY_H
 #define FRAMEWORKS_BOOTANIMATION_INCLUDE_BOOT_INDEPENDENT_DISPLAY_STRATEGY_H
 
-#include "boot_animation_strategy.h"
 #include "boot_animation_operation.h"
+#include "boot_animation_strategy.h"
 
 namespace OHOS {
 class BootIndependentDisplayStrategy : public BootAnimationStrategy {
 
 public:
-    BootIndependentDisplayStrategy() = default;
+  BootIndependentDisplayStrategy() = default;
 
-    virtual ~BootIndependentDisplayStrategy() = default;
+  virtual ~BootIndependentDisplayStrategy() = default;
 
-    void Display(int32_t duration, std::vector<BootAnimationConfig>& configs) override;
+  void Display(int32_t duration,
+               std::vector<BootAnimationConfig> &configs) override;
 
 private:
-    std::vector<std::shared_ptr<BootAnimationOperation>> operators_;
+  std::vector<std::shared_ptr<BootAnimationOperation>> operators_;
 };
 } // namespace OHOS
 

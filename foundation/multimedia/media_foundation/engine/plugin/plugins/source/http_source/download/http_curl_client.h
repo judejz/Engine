@@ -16,10 +16,10 @@
 #ifndef HISTREAMER_HTTP_CURL_CLIENT_H
 #define HISTREAMER_HTTP_CURL_CLIENT_H
 
-#include <string>
-#include "network_client.h"
 #include "curl/curl.h"
 #include "foundation/osal/thread/mutex.h"
+#include "network_client.h"
+#include <string>
 
 namespace OHOS {
 namespace Media {
@@ -27,32 +27,34 @@ namespace Plugin {
 namespace HttpPlugin {
 class HttpCurlClient : public NetworkClient {
 public:
-    HttpCurlClient(RxHeader headCallback, RxBody bodyCallback, void* userParam);
+  HttpCurlClient(RxHeader headCallback, RxBody bodyCallback, void *userParam);
 
-    ~HttpCurlClient() override;
+  ~HttpCurlClient() override;
 
-    Status Init() override;
+  Status Init() override;
 
-    Status Open(const std::string& url) override;
+  Status Open(const std::string &url) override;
 
-    Status RequestData(long startPos, int len, NetworkServerErrorCode& serverCode,
-                       NetworkClientErrorCode& clientCode) override;
+  Status RequestData(long startPos, int len, NetworkServerErrorCode &serverCode,
+                     NetworkClientErrorCode &clientCode) override;
 
-    Status Close() override;
+  Status Close() override;
 
-    Status Deinit() override;
+  Status Deinit() override;
+
 private:
-    void InitCurlEnvironment(const std::string& url);
-    static std::string UrlParse(const std::string& url);
+  void InitCurlEnvironment(const std::string &url);
+  static std::string UrlParse(const std::string &url);
+
 private:
-    RxHeader rxHeader_;
-    RxBody rxBody_;
-    void *userParam_;
-    CURL* easyHandle_ {nullptr};
-    mutable OSAL::Mutex mutex_;
+  RxHeader rxHeader_;
+  RxBody rxBody_;
+  void *userParam_;
+  CURL *easyHandle_{nullptr};
+  mutable OSAL::Mutex mutex_;
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif

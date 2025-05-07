@@ -22,87 +22,72 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT PickerTimeComponent : public PickerBaseComponent {
-    DECLARE_ACE_TYPE(PickerTimeComponent, PickerBaseComponent);
+  DECLARE_ACE_TYPE(PickerTimeComponent, PickerBaseComponent);
 
 public:
-    PickerTimeComponent();
+  PickerTimeComponent();
 
-    ~PickerTimeComponent() override = default;
+  ~PickerTimeComponent() override = default;
 
-    const PickerTime& GetSelectedTime() const
-    {
-        return selectedTime_;
-    }
-    void SetSelectedTime(const PickerTime& value)
-    {
-        selectedTime_ = value;
-    }
+  const PickerTime &GetSelectedTime() const { return selectedTime_; }
+  void SetSelectedTime(const PickerTime &value) { selectedTime_ = value; }
 
-    bool GetHasSecond() const
-    {
-        return hasSecond_;
-    }
-    void SetHasSecond(bool value)
-    {
-        hasSecond_ = value;
-    }
+  bool GetHasSecond() const { return hasSecond_; }
+  void SetHasSecond(bool value) { hasSecond_ = value; }
 
-    bool GetHour24() const
-    {
-        return hour24_;
-    }
-    void SetHour24(bool value)
-    {
-        hour24_ = value;
-    }
+  bool GetHour24() const { return hour24_; }
+  void SetHour24(bool value) { hour24_ = value; }
 
-    void OnTitleBuilding() override;
+  void OnTitleBuilding() override;
 
-    void OnColumnsBuilding() override;
+  void OnColumnsBuilding() override;
 
-    std::string GetSelectedObject(bool isColumnChange,
-        const std::string& changeColumnTag, int32_t status = -1) const override;
+  std::string GetSelectedObject(bool isColumnChange,
+                                const std::string &changeColumnTag,
+                                int32_t status = -1) const override;
 
-    void OnDataLinking(const std::string& tag, bool isAdd, uint32_t index,
-        std::vector<std::string>& resultTags) override;
+  void OnDataLinking(const std::string &tag, bool isAdd, uint32_t index,
+                     std::vector<std::string> &resultTags) override;
 
-    void OnSelectedSaving() override;
+  void OnSelectedSaving() override;
 
-    void OnColumnsCreating() override;
+  void OnColumnsCreating() override;
 
 protected:
-    PickerTime GetCurrentTime() const;
+  PickerTime GetCurrentTime() const;
 
-    void HandleHour24Change(bool isAdd, uint32_t index, std::vector<std::string>& resultTags);
+  void HandleHour24Change(bool isAdd, uint32_t index,
+                          std::vector<std::string> &resultTags);
 
-    void HandleHour12Change(bool isAdd, uint32_t index, std::vector<std::string>& resultTags);
+  void HandleHour12Change(bool isAdd, uint32_t index,
+                          std::vector<std::string> &resultTags);
 
-    bool IsAmHour(uint32_t hourOf24) const;
+  bool IsAmHour(uint32_t hourOf24) const;
 
-    uint32_t GetAmPmHour(uint32_t hourOf24) const;
+  uint32_t GetAmPmHour(uint32_t hourOf24) const;
 
-    uint32_t GetHourFromAmPm(bool isAm, uint32_t amPmhour) const;
+  uint32_t GetHourFromAmPm(bool isAm, uint32_t amPmhour) const;
 
-    std::string GetAmFormatString() const;
+  std::string GetAmFormatString() const;
 
-    std::string GetPmFormatString() const;
+  std::string GetPmFormatString() const;
 
-    void HandleHourColumnBuilding();
+  void HandleHourColumnBuilding();
 
-    std::string AddZeroPrefix(const std::string& value) const;
+  std::string AddZeroPrefix(const std::string &value) const;
 
-    std::string GetHourFormatString(uint32_t hour) const;
+  std::string GetHourFormatString(uint32_t hour) const;
 
-    std::string GetMinuteFormatString(uint32_t minute) const;
+  std::string GetMinuteFormatString(uint32_t minute) const;
 
-    std::string GetSecondFormatString(uint32_t second) const;
+  std::string GetSecondFormatString(uint32_t second) const;
 
 private:
-    PickerTime selectedTime_ = PickerTime::Current();
-    bool hasSecond_ = false;
-    // true, use 24 hours style; false, use 12 hours style.
-    bool hour24_ = !Localization::GetInstance()->IsAmPmHour();
-    std::vector<std::string> vecAmPm_;
+  PickerTime selectedTime_ = PickerTime::Current();
+  bool hasSecond_ = false;
+  // true, use 24 hours style; false, use 12 hours style.
+  bool hour24_ = !Localization::GetInstance()->IsAmPmHour();
+  std::vector<std::string> vecAmPm_;
 };
 
 } // namespace OHOS::Ace

@@ -24,12 +24,12 @@ namespace OHOS {
 namespace Rosen {
 class RSIBufferAvailableCallback : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.BufferAvailableListener");
+  DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.BufferAvailableListener");
 
-    RSIBufferAvailableCallback() = default;
-    virtual ~RSIBufferAvailableCallback() noexcept = default;
+  RSIBufferAvailableCallback() = default;
+  virtual ~RSIBufferAvailableCallback() noexcept = default;
 
-    virtual void OnBufferAvailable() = 0;
+  virtual void OnBufferAvailable() = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

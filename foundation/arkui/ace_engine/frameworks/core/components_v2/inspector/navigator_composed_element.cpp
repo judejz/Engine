@@ -23,93 +23,95 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string, std::function<std::string(const NavigatorComposedElement&)>> CREATE_JSON_MAP {
-    { "active", [](const NavigatorComposedElement& inspector) { return inspector.GetActive(); } },
-    { "target", [](const NavigatorComposedElement& inspector) { return inspector.GetTarget(); } },
-    { "type", [](const NavigatorComposedElement& inspector) { return inspector.GetNavigatorType(); } },
-    { "params", [](const NavigatorComposedElement& inspector) { return inspector.GetParams(); } }
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const NavigatorComposedElement &)>>
+    CREATE_JSON_MAP{{"active",
+                     [](const NavigatorComposedElement &inspector) {
+                       return inspector.GetActive();
+                     }},
+                    {"target",
+                     [](const NavigatorComposedElement &inspector) {
+                       return inspector.GetTarget();
+                     }},
+                    {"type",
+                     [](const NavigatorComposedElement &inspector) {
+                       return inspector.GetNavigatorType();
+                     }},
+                    {"params", [](const NavigatorComposedElement &inspector) {
+                       return inspector.GetParams();
+                     }}};
 
 }
 
-void NavigatorComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("active: ").append(GetActive()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("target: ").append(GetTarget()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("type: ").append(GetNavigatorType()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("params: ").append(GetParams()));
+void NavigatorComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(std::string("active: ").append(GetActive()));
+  DumpLog::GetInstance().AddDesc(std::string("target: ").append(GetTarget()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("type: ").append(GetNavigatorType()));
+  DumpLog::GetInstance().AddDesc(std::string("params: ").append(GetParams()));
 }
 
-std::unique_ptr<JsonValue> NavigatorComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    return resultJson;
+std::unique_ptr<JsonValue> NavigatorComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
 }
 
-std::string NavigatorComposedElement::GetActive() const
-{
-    auto node = GetInspectorNode(NavigatorElement::TypeId());
-    if (!node) {
-        return "-";
-    }
-    auto renderNavigator = AceType::DynamicCast<RenderNavigator>(node);
-    if (renderNavigator) {
-        return renderNavigator->GetActive() ? "true" : "false";
-    }
+std::string NavigatorComposedElement::GetActive() const {
+  auto node = GetInspectorNode(NavigatorElement::TypeId());
+  if (!node) {
     return "-";
+  }
+  auto renderNavigator = AceType::DynamicCast<RenderNavigator>(node);
+  if (renderNavigator) {
+    return renderNavigator->GetActive() ? "true" : "false";
+  }
+  return "-";
 }
 
-std::string NavigatorComposedElement::GetTarget() const
-{
-    auto node = GetInspectorNode(NavigatorElement::TypeId());
-    if (!node) {
-        return "-";
-    }
-    auto renderNavigator = AceType::DynamicCast<RenderNavigator>(node);
-    if (renderNavigator) {
-        return renderNavigator->GetTarget();
-    }
+std::string NavigatorComposedElement::GetTarget() const {
+  auto node = GetInspectorNode(NavigatorElement::TypeId());
+  if (!node) {
     return "-";
+  }
+  auto renderNavigator = AceType::DynamicCast<RenderNavigator>(node);
+  if (renderNavigator) {
+    return renderNavigator->GetTarget();
+  }
+  return "-";
 }
 
-std::string NavigatorComposedElement::GetNavigatorType() const
-{
-    auto node = GetInspectorNode(NavigatorElement::TypeId());
-    if (!node) {
-        return "NavigationType.Push";
-    }
-    auto renderNavigator = AceType::DynamicCast<RenderNavigator>(node);
-    if (renderNavigator) {
-        if (renderNavigator->GetType() == NavigatorType::PUSH) {
-            return "NavigationType.Push";
-        } else if (renderNavigator->GetType() == NavigatorType::REPLACE) {
-            return "NavigationType.Replace";
-        } else {
-            return "NavigationType.Back";
-        }
-    }
+std::string NavigatorComposedElement::GetNavigatorType() const {
+  auto node = GetInspectorNode(NavigatorElement::TypeId());
+  if (!node) {
     return "NavigationType.Push";
+  }
+  auto renderNavigator = AceType::DynamicCast<RenderNavigator>(node);
+  if (renderNavigator) {
+    if (renderNavigator->GetType() == NavigatorType::PUSH) {
+      return "NavigationType.Push";
+    } else if (renderNavigator->GetType() == NavigatorType::REPLACE) {
+      return "NavigationType.Replace";
+    } else {
+      return "NavigationType.Back";
+    }
+  }
+  return "NavigationType.Push";
 }
 
-std::string NavigatorComposedElement::GetParams() const
-{
-    auto node = GetInspectorNode(NavigatorElement::TypeId());
-    if (!node) {
-        return "{}";
-    }
-    auto renderNavigator = AceType::DynamicCast<RenderNavigator>(node);
-    if (renderNavigator) {
-        return renderNavigator->GetParam();
-    }
+std::string NavigatorComposedElement::GetParams() const {
+  auto node = GetInspectorNode(NavigatorElement::TypeId());
+  if (!node) {
     return "{}";
+  }
+  auto renderNavigator = AceType::DynamicCast<RenderNavigator>(node);
+  if (renderNavigator) {
+    return renderNavigator->GetParam();
+  }
+  return "{}";
 }
 
 } // namespace OHOS::Ace::V2

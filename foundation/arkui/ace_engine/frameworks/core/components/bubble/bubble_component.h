@@ -25,62 +25,47 @@
 namespace OHOS::Ace {
 
 class BubbleComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(BubbleComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(BubbleComponent, SoleChildComponent);
 
 public:
-    using StateChangeEvent = std::function<void(bool)>;
+  using StateChangeEvent = std::function<void(bool)>;
 
-    explicit BubbleComponent(const RefPtr<Component>& child) : SoleChildComponent(child) {}
-    ~BubbleComponent() override = default;
+  explicit BubbleComponent(const RefPtr<Component> &child)
+      : SoleChildComponent(child) {}
+  ~BubbleComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void SetPopupParam(const RefPtr<PopupParam>& popupParam)
-    {
-        popupParam_ = popupParam;
-    }
+  void SetPopupParam(const RefPtr<PopupParam> &popupParam) {
+    popupParam_ = popupParam;
+  }
 
-    const RefPtr<PopupParam>& GetPopupParam() const
-    {
-        return popupParam_;
-    }
+  const RefPtr<PopupParam> &GetPopupParam() const { return popupParam_; }
 
-    void SetId(const ComposeId& id)
-    {
-        id_ = id;
-    }
+  void SetId(const ComposeId &id) { id_ = id; }
 
-    const ComposeId& GetId() const
-    {
-        return id_;
-    }
+  const ComposeId &GetId() const { return id_; }
 
-    void SetWeakStack(const WeakPtr<StackElement>& weakStack)
-    {
-        weakStack_ = weakStack;
-    }
+  void SetWeakStack(const WeakPtr<StackElement> &weakStack) {
+    weakStack_ = weakStack;
+  }
 
-    const WeakPtr<StackElement>& GetWeakStack() const
-    {
-        return weakStack_;
-    }
+  const WeakPtr<StackElement> &GetWeakStack() const { return weakStack_; }
 
-    const StateChangeEvent& GetStateChangeEvent() const
-    {
-        return stateChangeEvent_;
-    }
+  const StateChangeEvent &GetStateChangeEvent() const {
+    return stateChangeEvent_;
+  }
 
-    void SetStateChangeEvent(StateChangeEvent&& stateChangeEvent)
-    {
-        stateChangeEvent_ = std::move(stateChangeEvent);
-    }
+  void SetStateChangeEvent(StateChangeEvent &&stateChangeEvent) {
+    stateChangeEvent_ = std::move(stateChangeEvent);
+  }
 
 private:
-    ComposeId id_;
-    RefPtr<PopupParam> popupParam_;
-    WeakPtr<StackElement> weakStack_;
-    StateChangeEvent stateChangeEvent_;
+  ComposeId id_;
+  RefPtr<PopupParam> popupParam_;
+  WeakPtr<StackElement> weakStack_;
+  StateChangeEvent stateChangeEvent_;
 };
 
 } // namespace OHOS::Ace

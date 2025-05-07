@@ -23,7 +23,6 @@ static napi_module g_drawingModule = {
     .nm_modname = "graphics.drawing",
 };
 
-extern "C" __attribute__((constructor)) void NAPI_drawing_AutoRegister()
-{
-    napi_module_register(&g_drawingModule);
+extern "C" __attribute__((constructor)) void NAPI_drawing_AutoRegister() {
+  napi_module_register(&g_drawingModule);
 }

@@ -21,10 +21,10 @@
 namespace OHOS::Ace {
 class SocPerfClient {
 public:
-    SocPerfClient() = default;
-    virtual ~SocPerfClient() = default;
-    static SocPerfClient& GetInstance();
-    virtual void PerfRequest(int32_t cmdId, const std::string& msg) {};
+  SocPerfClient() = default;
+  virtual ~SocPerfClient() = default;
+  static SocPerfClient &GetInstance();
+  virtual void PerfRequest(int32_t cmdId, const std::string &msg){};
 };
 } // namespace OHOS::Ace
 

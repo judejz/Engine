@@ -17,53 +17,58 @@
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_SEARCH_THEME_H
 
 #include "bridge/declarative_frontend/ark_theme/theme_apply/js_theme_utils.h"
-#include "core/components_ng/pattern/search/search_model.h"
 #include "core/components_ng/base/view_abstract_model.h"
+#include "core/components_ng/pattern/search/search_model.h"
 
 namespace OHOS::Ace::Framework {
 class JSSeacrhTheme {
 public:
-    static void ApplyTheme()
-    {
-        // check whether we have Theme for id or not
-        auto themeColors = JSThemeUtils::GetThemeColors();
-        if (!themeColors) {
-            // no need to apply custom theme colors
-            return;
-        }
-        SearchModel::GetInstance()->SetTextColor(themeColors.value().FontPrimary());
-        SearchModel::GetInstance()->SetPlaceholderColor(themeColors.value().FontSecondary());
-        SearchModel::GetInstance()->SetSearchIconColor(themeColors.value().IconSecondary());
-        SearchModel::GetInstance()->SetCaretColor(themeColors.value().Brand());
-        SearchModel::GetInstance()->SetCancelIconColor(themeColors.value().IconSecondary());
-        SearchModel::GetInstance()->SetSearchButtonFontColor(themeColors.value().FontEmphasize());
-        Color selectedColor = themeColors.value().Brand();
-        // Alpha = 255 means opaque
-        if (selectedColor.GetAlpha() == JSThemeUtils::DEFAULT_ALPHA) {
-            // Default setting of 20% opacity
-            selectedColor = selectedColor.ChangeOpacity(JSThemeUtils::DEFAULT_OPACITY);
-        }
-        SearchModel::GetInstance()->SetSelectedBackgroundColor(selectedColor);
-        ViewAbstractModel::GetInstance()->SetBackgroundColor(themeColors.value().CompBackgroundTertiary());
+  static void ApplyTheme() {
+    // check whether we have Theme for id or not
+    auto themeColors = JSThemeUtils::GetThemeColors();
+    if (!themeColors) {
+      // no need to apply custom theme colors
+      return;
     }
+    SearchModel::GetInstance()->SetTextColor(themeColors.value().FontPrimary());
+    SearchModel::GetInstance()->SetPlaceholderColor(
+        themeColors.value().FontSecondary());
+    SearchModel::GetInstance()->SetSearchIconColor(
+        themeColors.value().IconSecondary());
+    SearchModel::GetInstance()->SetCaretColor(themeColors.value().Brand());
+    SearchModel::GetInstance()->SetCancelIconColor(
+        themeColors.value().IconSecondary());
+    SearchModel::GetInstance()->SetSearchButtonFontColor(
+        themeColors.value().FontEmphasize());
+    Color selectedColor = themeColors.value().Brand();
+    // Alpha = 255 means opaque
+    if (selectedColor.GetAlpha() == JSThemeUtils::DEFAULT_ALPHA) {
+      // Default setting of 20% opacity
+      selectedColor =
+          selectedColor.ChangeOpacity(JSThemeUtils::DEFAULT_OPACITY);
+    }
+    SearchModel::GetInstance()->SetSelectedBackgroundColor(selectedColor);
+    ViewAbstractModel::GetInstance()->SetBackgroundColor(
+        themeColors.value().CompBackgroundTertiary());
+  }
 
-    static bool ObtainCancelIconColor(Color &color)
-    {
-        if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
-            color = themeColors->IconSecondary();
-            return true;
-        }
-        return false;
+  static bool ObtainCancelIconColor(Color &color) {
+    if (auto themeColors = JSThemeUtils::GetThemeColors();
+        themeColors.has_value()) {
+      color = themeColors->IconSecondary();
+      return true;
     }
+    return false;
+  }
 
-    static bool ObtainSearchButtonFontColor(Color &color)
-    {
-        if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
-            color = themeColors->FontEmphasize();
-            return true;
-        }
-        return false;
+  static bool ObtainSearchButtonFontColor(Color &color) {
+    if (auto themeColors = JSThemeUtils::GetThemeColors();
+        themeColors.has_value()) {
+      color = themeColors->FontEmphasize();
+      return true;
     }
+    return false;
+  }
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_SEARCH_THEME_H

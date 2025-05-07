@@ -18,24 +18,24 @@
 
 #include <string>
 
+#include "base/geometry/rect.h"
 #include "base/memory/referenced.h"
 #include "base/thread/task_executor.h"
-#include "base/geometry/rect.h"
-#include  "core/components_ng/base/frame_node.h"
+#include "core/components_ng/base/frame_node.h"
 #include "core/pipeline/base/render_node.h"
 
 namespace OHOS::Ace {
 class ACE_EXPORT WindowExtensionConnectionAdapter : public AceType {
-    DECLARE_ACE_TYPE(WindowExtensionConnectionAdapter, AceType);
+  DECLARE_ACE_TYPE(WindowExtensionConnectionAdapter, AceType);
 
 public:
-    virtual void Show() {}
-    virtual void Hide() {}
-    virtual void RequestFocus() {}
-    virtual void ConnectExtension(
-        const std::string& want, const Rect& rect, WeakPtr<RenderNode> node, int32_t windowId) = 0;
-    virtual void UpdateRect(const Rect& rect) = 0;
-    virtual void RemoveExtension() = 0;
+  virtual void Show() {}
+  virtual void Hide() {}
+  virtual void RequestFocus() {}
+  virtual void ConnectExtension(const std::string &want, const Rect &rect,
+                                WeakPtr<RenderNode> node, int32_t windowId) = 0;
+  virtual void UpdateRect(const Rect &rect) = 0;
+  virtual void RemoveExtension() = 0;
 };
 } // namespace OHOS::Ace
 

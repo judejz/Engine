@@ -22,42 +22,42 @@
 
 namespace OHOS::Ace::NG {
 class TextTimerConfiguration : public CommonConfiguration {
-    public:
-        TextTimerConfiguration(double count, bool isCountDown, bool started, int64_t elapsedTime, bool enabled)
-            : CommonConfiguration(enabled),
-            count_(count),
-            isCountDown_(isCountDown),
-            started_(started),
-            elapsedTime_(elapsedTime)
-        {}
-        double count_ = 60000.0;
-        bool isCountDown_ = false;
-        bool started_ = false;
-        uint64_t elapsedTime_ = 0;
+public:
+  TextTimerConfiguration(double count, bool isCountDown, bool started,
+                         int64_t elapsedTime, bool enabled)
+      : CommonConfiguration(enabled), count_(count), isCountDown_(isCountDown),
+        started_(started), elapsedTime_(elapsedTime) {}
+  double count_ = 60000.0;
+  bool isCountDown_ = false;
+  bool started_ = false;
+  uint64_t elapsedTime_ = 0;
 };
-using TextTimerMakeCallback =
-    std::function<RefPtr<FrameNode>(const TextTimerConfiguration& textTimerConfiguration)>;
+using TextTimerMakeCallback = std::function<RefPtr<FrameNode>(
+    const TextTimerConfiguration &textTimerConfiguration)>;
 class ACE_EXPORT TextTimerModelNG : public OHOS::Ace::TextTimerModel {
 public:
-    RefPtr<TextTimerController> Create() override;
-    void SetFormat(const std::string& format) override;
-    void SetIsCountDown(bool isCountDown) override;
-    void SetInputCount(double count) override;
-    void SetOnTimer(std::function<void(int64_t, int64_t)> && onChange) override;
-    void SetFontSize(const Dimension& value) override;
-    void SetTextColor(const Color& value) override;
-    void SetTextShadow(const std::vector<Shadow>& value) override;
-    void SetItalicFontStyle(Ace::FontStyle value) override;
-    void SetFontWeight(FontWeight value) override;
-    void SetFontFamily(const std::vector<std::string>& value) override;
-    static void SetFontColor(FrameNode* frameNode, const Color& value);
-    static void SetFontSize(FrameNode* frameNode, const Dimension& value);
-    static void SetFontStyle(FrameNode* frameNode, Ace::FontStyle value);
-    static void SetFontWeight(FrameNode* frameNode, FontWeight value);
-    static void SetFontFamily(FrameNode* frameNode, const std::vector<std::string>& value);
-    static void SetFormat(FrameNode* frameNode, const std::string& format);
-    static void SetTextShadow(FrameNode* frameNode, const std::vector<Shadow>& value);
-    static void SetBuilderFunc(FrameNode* frameNode, TextTimerMakeCallback&& jsMake);
+  RefPtr<TextTimerController> Create() override;
+  void SetFormat(const std::string &format) override;
+  void SetIsCountDown(bool isCountDown) override;
+  void SetInputCount(double count) override;
+  void SetOnTimer(std::function<void(int64_t, int64_t)> &&onChange) override;
+  void SetFontSize(const Dimension &value) override;
+  void SetTextColor(const Color &value) override;
+  void SetTextShadow(const std::vector<Shadow> &value) override;
+  void SetItalicFontStyle(Ace::FontStyle value) override;
+  void SetFontWeight(FontWeight value) override;
+  void SetFontFamily(const std::vector<std::string> &value) override;
+  static void SetFontColor(FrameNode *frameNode, const Color &value);
+  static void SetFontSize(FrameNode *frameNode, const Dimension &value);
+  static void SetFontStyle(FrameNode *frameNode, Ace::FontStyle value);
+  static void SetFontWeight(FrameNode *frameNode, FontWeight value);
+  static void SetFontFamily(FrameNode *frameNode,
+                            const std::vector<std::string> &value);
+  static void SetFormat(FrameNode *frameNode, const std::string &format);
+  static void SetTextShadow(FrameNode *frameNode,
+                            const std::vector<Shadow> &value);
+  static void SetBuilderFunc(FrameNode *frameNode,
+                             TextTimerMakeCallback &&jsMake);
 };
 } // namespace OHOS::Ace::NG
 

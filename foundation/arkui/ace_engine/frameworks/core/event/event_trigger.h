@@ -25,43 +25,42 @@ namespace OHOS::Ace {
 
 class EventTrigger final {
 public:
-    void RegisterEventHandler(const RefPtr<AceEventHandler>& handler)
-    {
-        handler_ = handler;
-    }
+  void RegisterEventHandler(const RefPtr<AceEventHandler> &handler) {
+    handler_ = handler;
+  }
 
-    template<class... Args>
-    void TriggerAsyncEvent(const EventMarker& marker, Args&&... args)
-    {
-        if (!marker.GetData().isFront) {
-            BackEndEventManager<void(Args...)>::GetInstance().FireBackEndEvent(marker, std::forward<Args>(args)...);
-            return;
-        }
-        auto handler = handler_.Upgrade();
-        if (!handler) {
-            LOGE("fail to trigger async event due to event handler is nullptr");
-            return;
-        }
-        handler->HandleAsyncEvent(marker, std::forward<Args>(args)...);
+  template <class... Args>
+  void TriggerAsyncEvent(const EventMarker &marker, Args &&...args) {
+    if (!marker.GetData().isFront) {
+      BackEndEventManager<void(Args...)>::GetInstance().FireBackEndEvent(
+          marker, std::forward<Args>(args)...);
+      return;
     }
+    auto handler = handler_.Upgrade();
+    if (!handler) {
+      LOGE("fail to trigger async event due to event handler is nullptr");
+      return;
+    }
+    handler->HandleAsyncEvent(marker, std::forward<Args>(args)...);
+  }
 
-    template<class... Args>
-    void TriggerSyncEvent(const EventMarker& marker, Args&&... args)
-    {
-        if (!marker.GetData().isFront) {
-            BackEndEventManager<void(Args...)>::GetInstance().FireBackEndEvent(marker, std::forward<Args>(args)...);
-            return;
-        }
-        auto handler = handler_.Upgrade();
-        if (!handler) {
-            LOGE("fail to trigger sync event due to event handler is nullptr");
-            return;
-        }
-        handler->HandleSyncEvent(marker, std::forward<Args>(args)...);
+  template <class... Args>
+  void TriggerSyncEvent(const EventMarker &marker, Args &&...args) {
+    if (!marker.GetData().isFront) {
+      BackEndEventManager<void(Args...)>::GetInstance().FireBackEndEvent(
+          marker, std::forward<Args>(args)...);
+      return;
     }
+    auto handler = handler_.Upgrade();
+    if (!handler) {
+      LOGE("fail to trigger sync event due to event handler is nullptr");
+      return;
+    }
+    handler->HandleSyncEvent(marker, std::forward<Args>(args)...);
+  }
 
 private:
-    WeakPtr<AceEventHandler> handler_;
+  WeakPtr<AceEventHandler> handler_;
 };
 
 } // namespace OHOS::Ace

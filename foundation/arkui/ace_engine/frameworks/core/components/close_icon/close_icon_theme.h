@@ -30,71 +30,62 @@ constexpr Dimension PANEL_CLOSE_ICON_MARGIN_RIGHT = 24.0_vp;
 constexpr Dimension PANEL_CLOSE_ICON_RADIUS = 12.0_vp;
 } // namespace
 class CloseIconTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(CloseIconTheme, Theme);
+  DECLARE_ACE_TYPE(CloseIconTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<CloseIconTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<CloseIconTheme> theme = AceType::Claim(new CloseIconTheme());
-            if (!themeConstants) {
-                return theme;
-            }
-            RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_CLOSE_ICON);
-            if (pattern) {
-                theme->closeIconWidth_ = pattern->GetAttr<Dimension>(CLOSE_ICON_WIDTH, PANEL_CLOSE_ICON_WIDTH);
-                theme->closeIconHeight_ = pattern->GetAttr<Dimension>(CLOSE_ICON_Height, PANEL_CLOSE_ICON_Height);
-                theme->closeIconMarginTop_ =
-                    pattern->GetAttr<Dimension>(CLOSE_ICON_MARGIN_TOP, PANEL_CLOSE_ICON_MARGIN_TOP);
-                theme->closeIconMarginRight_ =
-                    pattern->GetAttr<Dimension>(CLOSE_ICON_MARGIN_RIGHT, PANEL_CLOSE_ICON_MARGIN_RIGHT);
-                theme->closeIconRadius_ = pattern->GetAttr<Dimension>(CLOSE_ICON_RADIUS, PANEL_CLOSE_ICON_RADIUS);
-            } else {
-                LOGW("find pattern of closeIcon fail");
-            }
-            return theme;
-        }
-    };
-    ~CloseIconTheme() override = default;
-
-    const Dimension& GetCloseIconWidth() const
-    {
-        return closeIconWidth_;
+    RefPtr<CloseIconTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<CloseIconTheme> theme = AceType::Claim(new CloseIconTheme());
+      if (!themeConstants) {
+        return theme;
+      }
+      RefPtr<ThemeStyle> pattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_CLOSE_ICON);
+      if (pattern) {
+        theme->closeIconWidth_ = pattern->GetAttr<Dimension>(
+            CLOSE_ICON_WIDTH, PANEL_CLOSE_ICON_WIDTH);
+        theme->closeIconHeight_ = pattern->GetAttr<Dimension>(
+            CLOSE_ICON_Height, PANEL_CLOSE_ICON_Height);
+        theme->closeIconMarginTop_ = pattern->GetAttr<Dimension>(
+            CLOSE_ICON_MARGIN_TOP, PANEL_CLOSE_ICON_MARGIN_TOP);
+        theme->closeIconMarginRight_ = pattern->GetAttr<Dimension>(
+            CLOSE_ICON_MARGIN_RIGHT, PANEL_CLOSE_ICON_MARGIN_RIGHT);
+        theme->closeIconRadius_ = pattern->GetAttr<Dimension>(
+            CLOSE_ICON_RADIUS, PANEL_CLOSE_ICON_RADIUS);
+      } else {
+        LOGW("find pattern of closeIcon fail");
+      }
+      return theme;
     }
+  };
+  ~CloseIconTheme() override = default;
 
-    const Dimension& GetCloseIconHeight() const
-    {
-        return closeIconHeight_;
-    }
+  const Dimension &GetCloseIconWidth() const { return closeIconWidth_; }
 
-    const Dimension& GetCloseIconMarginRight() const
-    {
-        return closeIconMarginRight_;
-    }
+  const Dimension &GetCloseIconHeight() const { return closeIconHeight_; }
 
-    const Dimension& GetCloseIconMarginTop() const
-    {
-        return closeIconMarginTop_;
-    }
+  const Dimension &GetCloseIconMarginRight() const {
+    return closeIconMarginRight_;
+  }
 
-    const Dimension& GetCloseIconRadius() const
-    {
-        return closeIconRadius_;
-    }
+  const Dimension &GetCloseIconMarginTop() const { return closeIconMarginTop_; }
+
+  const Dimension &GetCloseIconRadius() const { return closeIconRadius_; }
 
 protected:
-    CloseIconTheme() = default;
+  CloseIconTheme() = default;
 
 private:
-    Dimension closeIconMarginRight_;
-    Dimension closeIconMarginTop_;
-    Dimension closeIconWidth_;
-    Dimension closeIconHeight_;
-    Dimension closeIconRadius_;
+  Dimension closeIconMarginRight_;
+  Dimension closeIconMarginTop_;
+  Dimension closeIconWidth_;
+  Dimension closeIconHeight_;
+  Dimension closeIconRadius_;
 };
 } // namespace OHOS::Ace
 

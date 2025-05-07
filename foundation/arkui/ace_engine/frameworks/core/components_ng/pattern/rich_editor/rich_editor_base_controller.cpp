@@ -17,82 +17,78 @@
 
 #include "core/components_ng/pattern/rich_editor/rich_editor_pattern.h"
 namespace OHOS::Ace::NG {
-void RichEditorBaseController::SetPattern(const WeakPtr<RichEditorPattern>& pattern)
-{
-    pattern_ = pattern;
+void RichEditorBaseController::SetPattern(
+    const WeakPtr<RichEditorPattern> &pattern) {
+  pattern_ = pattern;
 }
 
-WeakPtr<LayoutInfoInterface> RichEditorBaseController::GetLayoutInfoInterface()
-{
-    auto richEditorPattern = pattern_.Upgrade();
-    CHECK_NULL_RETURN(richEditorPattern, nullptr);
-    return richEditorPattern->GetLayoutInfoInterface();
+WeakPtr<LayoutInfoInterface>
+RichEditorBaseController::GetLayoutInfoInterface() {
+  auto richEditorPattern = pattern_.Upgrade();
+  CHECK_NULL_RETURN(richEditorPattern, nullptr);
+  return richEditorPattern->GetLayoutInfoInterface();
 }
 
-int32_t RichEditorBaseController::GetCaretOffset()
-{
-    int32_t position = -1;
-    auto richEditorPattern = pattern_.Upgrade();
-    CHECK_NULL_RETURN(richEditorPattern, -1);
-    position = richEditorPattern->GetCaretPosition();
-    return position;
+int32_t RichEditorBaseController::GetCaretOffset() {
+  int32_t position = -1;
+  auto richEditorPattern = pattern_.Upgrade();
+  CHECK_NULL_RETURN(richEditorPattern, -1);
+  position = richEditorPattern->GetCaretPosition();
+  return position;
 }
 
-bool RichEditorBaseController::SetCaretOffset(int32_t caretPosition)
-{
-    auto richEditorPattern = pattern_.Upgrade();
-    CHECK_NULL_RETURN(richEditorPattern, false);
-    return richEditorPattern->SetCaretOffset(caretPosition);
+bool RichEditorBaseController::SetCaretOffset(int32_t caretPosition) {
+  auto richEditorPattern = pattern_.Upgrade();
+  CHECK_NULL_RETURN(richEditorPattern, false);
+  return richEditorPattern->SetCaretOffset(caretPosition);
 }
 
-void RichEditorBaseController::SetTypingStyle(std::optional<struct UpdateSpanStyle> typingStyle,
-    std::optional<TextStyle> textStyle)
-{
-    auto richEditorPattern = AceType::DynamicCast<RichEditorPattern>(pattern_.Upgrade());
-    CHECK_NULL_VOID(richEditorPattern);
-    richEditorPattern->SetTypingStyle(typingStyle, textStyle);
+void RichEditorBaseController::SetTypingStyle(
+    std::optional<struct UpdateSpanStyle> typingStyle,
+    std::optional<TextStyle> textStyle) {
+  auto richEditorPattern =
+      AceType::DynamicCast<RichEditorPattern>(pattern_.Upgrade());
+  CHECK_NULL_VOID(richEditorPattern);
+  richEditorPattern->SetTypingStyle(typingStyle, textStyle);
 }
 
-std::optional<struct UpdateSpanStyle> RichEditorBaseController::GetTypingStyle()
-{
-    auto richEditorPattern = AceType::DynamicCast<RichEditorPattern>(pattern_.Upgrade());
-    CHECK_NULL_RETURN(richEditorPattern, {});
-    return richEditorPattern->GetTypingStyle();
+std::optional<struct UpdateSpanStyle>
+RichEditorBaseController::GetTypingStyle() {
+  auto richEditorPattern =
+      AceType::DynamicCast<RichEditorPattern>(pattern_.Upgrade());
+  CHECK_NULL_RETURN(richEditorPattern, {});
+  return richEditorPattern->GetTypingStyle();
 }
 
-void RichEditorBaseController::CloseSelectionMenu()
-{
-    auto richEditorPattern = pattern_.Upgrade();
-    CHECK_NULL_VOID(richEditorPattern);
-    richEditorPattern->CloseSelectionMenu();
+void RichEditorBaseController::CloseSelectionMenu() {
+  auto richEditorPattern = pattern_.Upgrade();
+  CHECK_NULL_VOID(richEditorPattern);
+  richEditorPattern->CloseSelectionMenu();
 }
 
-bool RichEditorBaseController::IsEditing()
-{
-    auto richEditorPattern = pattern_.Upgrade();
-    CHECK_NULL_RETURN(richEditorPattern, false);
-    return richEditorPattern->IsEditing();
+bool RichEditorBaseController::IsEditing() {
+  auto richEditorPattern = pattern_.Upgrade();
+  CHECK_NULL_RETURN(richEditorPattern, false);
+  return richEditorPattern->IsEditing();
 }
 
-void RichEditorBaseController::StopEditing()
-{
-    auto richEditorPattern = pattern_.Upgrade();
-    CHECK_NULL_VOID(richEditorPattern);
-    richEditorPattern->StopEditing();
+void RichEditorBaseController::StopEditing() {
+  auto richEditorPattern = pattern_.Upgrade();
+  CHECK_NULL_VOID(richEditorPattern);
+  richEditorPattern->StopEditing();
 }
 
 void RichEditorBaseController::SetSelection(
-    int32_t selectionStart, int32_t selectionEnd, const std::optional<SelectionOptions>& options)
-{
-    auto richEditorPattern = pattern_.Upgrade();
-    CHECK_NULL_VOID(richEditorPattern);
-    richEditorPattern->SetSelection(selectionStart, selectionEnd, options);
+    int32_t selectionStart, int32_t selectionEnd,
+    const std::optional<SelectionOptions> &options) {
+  auto richEditorPattern = pattern_.Upgrade();
+  CHECK_NULL_VOID(richEditorPattern);
+  richEditorPattern->SetSelection(selectionStart, selectionEnd, options);
 }
 
-const PreviewTextInfo RichEditorBaseController::GetPreviewTextInfo() const
-{
-    auto richEditorPattern = pattern_.Upgrade();
-    CHECK_NULL_RETURN(richEditorPattern, PreviewTextInfo());
-    return richEditorPattern->GetPreviewTextInfo();
+const PreviewTextInfo RichEditorBaseController::GetPreviewTextInfo() const {
+  auto richEditorPattern = pattern_.Upgrade();
+  CHECK_NULL_RETURN(richEditorPattern, PreviewTextInfo());
+  return richEditorPattern->GetPreviewTextInfo();
 }
 } // namespace OHOS::Ace::NG

@@ -20,28 +20,26 @@ namespace NetManagerStandard {
 // initial static member object
 NetMgrLogLevel NetMgrLogWrapper::level_ = NetMgrLogLevel::DEBUG;
 
-bool NetMgrLogWrapper::JudgeLevel(const NetMgrLogLevel &level)
-{
-    const NetMgrLogLevel &curLevel = NetMgrLogWrapper::GetLogLevel();
-    if (level < curLevel) {
-        return false;
-    }
-    return true;
+bool NetMgrLogWrapper::JudgeLevel(const NetMgrLogLevel &level) {
+  const NetMgrLogLevel &curLevel = NetMgrLogWrapper::GetLogLevel();
+  if (level < curLevel) {
+    return false;
+  }
+  return true;
 }
 
-std::string NetMgrLogWrapper::GetBriefFileName(const std::string &file)
-{
-    auto pos = file.find_last_of("/");
-    if (pos != std::string::npos) {
-        return file.substr(pos + 1);
-    }
+std::string NetMgrLogWrapper::GetBriefFileName(const std::string &file) {
+  auto pos = file.find_last_of("/");
+  if (pos != std::string::npos) {
+    return file.substr(pos + 1);
+  }
 
-    pos = file.find_last_of("\\");
-    if (pos != std::string::npos) {
-        return file.substr(pos + 1);
-    }
+  pos = file.find_last_of("\\");
+  if (pos != std::string::npos) {
+    return file.substr(pos + 1);
+  }
 
-    return file;
+  return file;
 }
-} // namespace Telephony
+} // namespace NetManagerStandard
 } // namespace OHOS

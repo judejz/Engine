@@ -25,26 +25,31 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT TabsLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(TabsLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(TabsLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    TabsLayoutAlgorithm() = default;
-    ~TabsLayoutAlgorithm() override = default;
+  TabsLayoutAlgorithm() = default;
+  ~TabsLayoutAlgorithm() override = default;
 
-    void OnReset() override {}
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void OnReset() override {}
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    BarPosition GetBarPosition(LayoutWrapper* layoutWrapper) const;
-    Axis GetAxis(LayoutWrapper* layoutWrapper) const;
-    TabsItemDivider GetDivider(LayoutWrapper* layoutWrapper) const;
-    float MeasureDivider(const RefPtr<TabsLayoutProperty>& layoutProperty,
-        const RefPtr<LayoutWrapper>& dividerWrapper, const SizeF& idealSize);
-    SizeF MeasureSwiper(const RefPtr<TabsLayoutProperty>& layoutProperty, RefPtr<LayoutWrapper>& swiperWrapper,
-        const SizeF& idealSize, const SizeF& tabBarSize, const float dividerWidth);
-    std::vector<OffsetF> LayoutOffsetList(
-        LayoutWrapper* layoutWrapper, const RefPtr<LayoutWrapper>& tabBarWrapper, const SizeF& frameSize) const;
+  BarPosition GetBarPosition(LayoutWrapper *layoutWrapper) const;
+  Axis GetAxis(LayoutWrapper *layoutWrapper) const;
+  TabsItemDivider GetDivider(LayoutWrapper *layoutWrapper) const;
+  float MeasureDivider(const RefPtr<TabsLayoutProperty> &layoutProperty,
+                       const RefPtr<LayoutWrapper> &dividerWrapper,
+                       const SizeF &idealSize);
+  SizeF MeasureSwiper(const RefPtr<TabsLayoutProperty> &layoutProperty,
+                      RefPtr<LayoutWrapper> &swiperWrapper,
+                      const SizeF &idealSize, const SizeF &tabBarSize,
+                      const float dividerWidth);
+  std::vector<OffsetF>
+  LayoutOffsetList(LayoutWrapper *layoutWrapper,
+                   const RefPtr<LayoutWrapper> &tabBarWrapper,
+                   const SizeF &frameSize) const;
 };
 
 } // namespace OHOS::Ace::NG

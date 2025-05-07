@@ -26,444 +26,480 @@
 #include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
-void SwiperArrowPattern::OnModifyDone()
-{
-    Pattern::OnModifyDone();
-    if (isFirstCreate_) {
-        InitNavigationArrow();
-        auto swiperNode = GetSwiperNode();
-        CHECK_NULL_VOID(swiperNode);
-        auto swiperEventHub = swiperNode->GetEventHub<SwiperEventHub>();
-        CHECK_NULL_VOID(swiperEventHub);
-        InitSwiperChangeEvent(swiperEventHub);
-        index_ = GetSwiperArrowLayoutProperty()->GetIndex().value_or(0);
-        isFirstCreate_ = false;
-        InitButtonEvent();
-        InitOnKeyEvent();
-    } else {
-        UpdateArrowContent();
-    }
-    UpdateButtonNode(index_);
+void SwiperArrowPattern::OnModifyDone() {
+  Pattern::OnModifyDone();
+  if (isFirstCreate_) {
+    InitNavigationArrow();
+    auto swiperNode = GetSwiperNode();
+    CHECK_NULL_VOID(swiperNode);
+    auto swiperEventHub = swiperNode->GetEventHub<SwiperEventHub>();
+    CHECK_NULL_VOID(swiperEventHub);
+    InitSwiperChangeEvent(swiperEventHub);
+    index_ = GetSwiperArrowLayoutProperty()->GetIndex().value_or(0);
+    isFirstCreate_ = false;
+    InitButtonEvent();
+    InitOnKeyEvent();
+  } else {
+    UpdateArrowContent();
+  }
+  UpdateButtonNode(index_);
 }
 
-void SwiperArrowPattern::InitOnKeyEvent()
-{
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    auto focusHub = host->GetFocusHub();
-    auto onKeyEvent = [wp = WeakClaim(this)](const KeyEvent& event) -> bool {
-        auto pattern = wp.Upgrade();
-        if (pattern) {
-            return pattern->OnKeyEvent(event);
-        }
-        return false;
-    };
-    focusHub->SetOnKeyEventInternal(std::move(onKeyEvent));
-}
-
-bool SwiperArrowPattern::OnKeyEvent(const KeyEvent& event)
-{
-    if (event.action != KeyAction::DOWN) {
-        return false;
-    }
-
-    if (event.code == KeyCode::KEY_ENTER || event.code == KeyCode::KEY_SPACE) {
-        OnClick();
-        return true;
+void SwiperArrowPattern::InitOnKeyEvent() {
+  auto host = GetHost();
+  CHECK_NULL_VOID(host);
+  auto focusHub = host->GetFocusHub();
+  auto onKeyEvent = [wp = WeakClaim(this)](const KeyEvent &event) -> bool {
+    auto pattern = wp.Upgrade();
+    if (pattern) {
+      return pattern->OnKeyEvent(event);
     }
     return false;
+  };
+  focusHub->SetOnKeyEventInternal(std::move(onKeyEvent));
 }
 
-void SwiperArrowPattern::OnClick() const
-{
-    auto swiperNode = GetSwiperNode();
-    CHECK_NULL_VOID(swiperNode);
-    auto swiperPattern = swiperNode->GetPattern<SwiperPattern>();
-    CHECK_NULL_VOID(swiperPattern);
-    auto swiperController = swiperPattern->GetSwiperController();
-    CHECK_NULL_VOID(swiperController);
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    if (host->GetTag() == V2::SWIPER_LEFT_ARROW_ETS_TAG) {
-        if (swiperPattern->IsHorizontalAndRightToLeft()) {
-            swiperController->ShowNext();
-        } else {
-            swiperController->ShowPrevious();
-        }
-        return;
-    }
-    if (host->GetTag() == V2::SWIPER_RIGHT_ARROW_ETS_TAG) {
-        if (swiperPattern->IsHorizontalAndRightToLeft()) {
-            swiperController->ShowPrevious();
-        } else {
-            swiperController->ShowNext();
-        }
-    }
-}
+bool SwiperArrowPattern::OnKeyEvent(const KeyEvent &event) {
+  if (event.action != KeyAction::DOWN) {
+    return false;
+  }
 
-void SwiperArrowPattern::InitSwiperChangeEvent(const RefPtr<SwiperEventHub>& swiperEventHub)
-{
-    ChangeEvent changeEvent = [weak = WeakClaim(this)](int32_t index) {
-        auto pattern = weak.Upgrade();
-        CHECK_NULL_VOID(pattern);
-        pattern->UpdateButtonNode(index);
-    };
-    if (swiperChangeEvent_) {
-        (*swiperChangeEvent_).swap(changeEvent);
-    } else {
-        swiperChangeEvent_ = std::make_shared<ChangeEvent>(std::move(changeEvent));
-        swiperEventHub->AddOnChangeEvent(swiperChangeEvent_);
-    }
-}
-
-void SwiperArrowPattern::UpdateButtonNode(int32_t index)
-{
-    index_ = index;
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    auto buttonNode = DynamicCast<FrameNode>(host->GetFirstChild());
-    CHECK_NULL_VOID(buttonNode);
-    auto symbolNode = DynamicCast<FrameNode>(buttonNode->GetFirstChild());
-    CHECK_NULL_VOID(symbolNode);
-    SetButtonVisible(isVisible_);
-    symbolNode->MarkModifyDone();
-}
-
-void SwiperArrowPattern::InitButtonEvent()
-{
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    auto buttonNode = DynamicCast<FrameNode>(host->GetFirstChild());
-    CHECK_NULL_VOID(buttonNode);
-
-    auto arrowGestureHub = buttonNode->GetOrCreateGestureEventHub();
-
-    auto touchCallback = [weak = WeakClaim(this), buttonNode](const TouchEventInfo& info) {
-        auto pattern = weak.Upgrade();
-        CHECK_NULL_VOID(pattern);
-        pattern->ButtonTouchEvent(buttonNode, info.GetTouches().front().GetTouchType());
-    };
-    buttonTouchListenr_ = MakeRefPtr<TouchEventImpl>(std::move(touchCallback));
-    arrowGestureHub->AddTouchEvent(buttonTouchListenr_);
-    arrowGestureHub->SetHitTestMode(HitTestMode::HTMBLOCK);
-
-    auto hoverCallback = [weak = WeakClaim(this), buttonNode](bool isHovered) {
-        auto pattern = weak.Upgrade();
-        CHECK_NULL_VOID(pattern);
-        pattern->ButtonOnHover(buttonNode, isHovered);
-    };
-    buttonOnHoverListenr_ = MakeRefPtr<InputEvent>(std::move(hoverCallback));
-    auto buttonInputHub = buttonNode->GetOrCreateInputEventHub();
-    buttonInputHub->AddOnHoverEvent(buttonOnHoverListenr_);
-
-    auto clickCallback = [weak = WeakClaim(this)](const GestureEvent& info) {
-        auto pattern = weak.Upgrade();
-        CHECK_NULL_VOID(pattern);
-        pattern->ButtonClickEvent();
-    };
-    if (buttonClickListenr_) {
-        arrowGestureHub->RemoveClickEvent(buttonClickListenr_);
-    }
-    buttonClickListenr_ = MakeRefPtr<ClickEvent>(std::move(clickCallback));
-    arrowGestureHub->AddClickEvent(buttonClickListenr_);
-}
-
-void SwiperArrowPattern::ButtonClickEvent()
-{
-    auto swiperArrowLayoutProperty = GetSwiperArrowLayoutProperty();
-    CHECK_NULL_VOID(swiperArrowLayoutProperty);
-    if (!hoverOnClickFlag_ && swiperArrowLayoutProperty->GetHoverShowValue(false)) {
-        return;
-    }
-
+  if (event.code == KeyCode::KEY_ENTER || event.code == KeyCode::KEY_SPACE) {
     OnClick();
+    return true;
+  }
+  return false;
 }
 
-void SwiperArrowPattern::InitNavigationArrow()
-{
-    auto buttonNode = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-    auto buttonNodeFocusHub = buttonNode->GetFocusHub();
-    CHECK_NULL_VOID(buttonNodeFocusHub);
-    buttonNodeFocusHub->SetParentFocusable(false);
-    auto swiperArrowLayoutProperty = GetSwiperArrowLayoutProperty();
-    CHECK_NULL_VOID(swiperArrowLayoutProperty);
-    auto imageNode = FrameNode::CreateFrameNode(
-        V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<ImagePattern>());
+void SwiperArrowPattern::OnClick() const {
+  auto swiperNode = GetSwiperNode();
+  CHECK_NULL_VOID(swiperNode);
+  auto swiperPattern = swiperNode->GetPattern<SwiperPattern>();
+  CHECK_NULL_VOID(swiperPattern);
+  auto swiperController = swiperPattern->GetSwiperController();
+  CHECK_NULL_VOID(swiperController);
+  auto host = GetHost();
+  CHECK_NULL_VOID(host);
+  if (host->GetTag() == V2::SWIPER_LEFT_ARROW_ETS_TAG) {
+    if (swiperPattern->IsHorizontalAndRightToLeft()) {
+      swiperController->ShowNext();
+    } else {
+      swiperController->ShowPrevious();
+    }
+    return;
+  }
+  if (host->GetTag() == V2::SWIPER_RIGHT_ARROW_ETS_TAG) {
+    if (swiperPattern->IsHorizontalAndRightToLeft()) {
+      swiperController->ShowPrevious();
+    } else {
+      swiperController->ShowNext();
+    }
+  }
+}
+
+void SwiperArrowPattern::InitSwiperChangeEvent(
+    const RefPtr<SwiperEventHub> &swiperEventHub) {
+  ChangeEvent changeEvent = [weak = WeakClaim(this)](int32_t index) {
+    auto pattern = weak.Upgrade();
+    CHECK_NULL_VOID(pattern);
+    pattern->UpdateButtonNode(index);
+  };
+  if (swiperChangeEvent_) {
+    (*swiperChangeEvent_).swap(changeEvent);
+  } else {
+    swiperChangeEvent_ = std::make_shared<ChangeEvent>(std::move(changeEvent));
+    swiperEventHub->AddOnChangeEvent(swiperChangeEvent_);
+  }
+}
+
+void SwiperArrowPattern::UpdateButtonNode(int32_t index) {
+  index_ = index;
+  auto host = GetHost();
+  CHECK_NULL_VOID(host);
+  auto buttonNode = DynamicCast<FrameNode>(host->GetFirstChild());
+  CHECK_NULL_VOID(buttonNode);
+  auto symbolNode = DynamicCast<FrameNode>(buttonNode->GetFirstChild());
+  CHECK_NULL_VOID(symbolNode);
+  SetButtonVisible(isVisible_);
+  symbolNode->MarkModifyDone();
+}
+
+void SwiperArrowPattern::InitButtonEvent() {
+  auto host = GetHost();
+  CHECK_NULL_VOID(host);
+  auto buttonNode = DynamicCast<FrameNode>(host->GetFirstChild());
+  CHECK_NULL_VOID(buttonNode);
+
+  auto arrowGestureHub = buttonNode->GetOrCreateGestureEventHub();
+
+  auto touchCallback = [weak = WeakClaim(this),
+                        buttonNode](const TouchEventInfo &info) {
+    auto pattern = weak.Upgrade();
+    CHECK_NULL_VOID(pattern);
+    pattern->ButtonTouchEvent(buttonNode,
+                              info.GetTouches().front().GetTouchType());
+  };
+  buttonTouchListenr_ = MakeRefPtr<TouchEventImpl>(std::move(touchCallback));
+  arrowGestureHub->AddTouchEvent(buttonTouchListenr_);
+  arrowGestureHub->SetHitTestMode(HitTestMode::HTMBLOCK);
+
+  auto hoverCallback = [weak = WeakClaim(this), buttonNode](bool isHovered) {
+    auto pattern = weak.Upgrade();
+    CHECK_NULL_VOID(pattern);
+    pattern->ButtonOnHover(buttonNode, isHovered);
+  };
+  buttonOnHoverListenr_ = MakeRefPtr<InputEvent>(std::move(hoverCallback));
+  auto buttonInputHub = buttonNode->GetOrCreateInputEventHub();
+  buttonInputHub->AddOnHoverEvent(buttonOnHoverListenr_);
+
+  auto clickCallback = [weak = WeakClaim(this)](const GestureEvent &info) {
+    auto pattern = weak.Upgrade();
+    CHECK_NULL_VOID(pattern);
+    pattern->ButtonClickEvent();
+  };
+  if (buttonClickListenr_) {
+    arrowGestureHub->RemoveClickEvent(buttonClickListenr_);
+  }
+  buttonClickListenr_ = MakeRefPtr<ClickEvent>(std::move(clickCallback));
+  arrowGestureHub->AddClickEvent(buttonClickListenr_);
+}
+
+void SwiperArrowPattern::ButtonClickEvent() {
+  auto swiperArrowLayoutProperty = GetSwiperArrowLayoutProperty();
+  CHECK_NULL_VOID(swiperArrowLayoutProperty);
+  if (!hoverOnClickFlag_ &&
+      swiperArrowLayoutProperty->GetHoverShowValue(false)) {
+    return;
+  }
+
+  OnClick();
+}
+
+void SwiperArrowPattern::InitNavigationArrow() {
+  auto buttonNode = FrameNode::GetOrCreateFrameNode(
+      V2::BUTTON_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      []() { return AceType::MakeRefPtr<ButtonPattern>(); });
+  auto buttonNodeFocusHub = buttonNode->GetFocusHub();
+  CHECK_NULL_VOID(buttonNodeFocusHub);
+  buttonNodeFocusHub->SetParentFocusable(false);
+  auto swiperArrowLayoutProperty = GetSwiperArrowLayoutProperty();
+  CHECK_NULL_VOID(swiperArrowLayoutProperty);
+  auto imageNode = FrameNode::CreateFrameNode(
+      V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<ImagePattern>());
+  if (SystemProperties::IsNeedSymbol()) {
+    imageNode = FrameNode::GetOrCreateFrameNode(
+        V2::SYMBOL_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+        []() { return AceType::MakeRefPtr<TextPattern>(); });
+  }
+  auto host = GetHost();
+  CHECK_NULL_VOID(host);
+  auto renderContext = host->GetRenderContext();
+  CHECK_NULL_VOID(renderContext);
+  BorderRadiusProperty radius;
+  radius.SetRadius(swiperArrowLayoutProperty->GetBackgroundSizeValue());
+  renderContext->UpdateBorderRadius(radius);
+  host->AddChild(buttonNode);
+  buttonNode->AddChild(imageNode);
+  UpdateArrowContent();
+}
+
+int32_t SwiperArrowPattern::TotalCount() const {
+  auto swiperNode = GetSwiperNode();
+  CHECK_NULL_RETURN(swiperNode, 0);
+  auto swiperPattern = swiperNode->GetPattern<SwiperPattern>();
+  CHECK_NULL_RETURN(swiperPattern, 0);
+  return swiperPattern->RealTotalCount() - 1;
+}
+
+void SwiperArrowPattern::ButtonTouchEvent(RefPtr<FrameNode> buttonNode,
+                                          TouchType touchType) {
+  auto swiperArrowLayoutProperty = GetSwiperArrowLayoutProperty();
+  CHECK_NULL_VOID(swiperArrowLayoutProperty);
+  const auto &renderContext = buttonNode->GetRenderContext();
+  CHECK_NULL_VOID(renderContext);
+  auto pipelineContext = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipelineContext);
+  auto swiperIndicatorTheme = pipelineContext->GetTheme<SwiperIndicatorTheme>();
+  CHECK_NULL_VOID(swiperIndicatorTheme);
+  Color backgroundColor;
+  if (touchType == TouchType::UP || touchType == TouchType::CANCEL) {
+    isTouch_ = false;
+    if (isHover_) {
+      backgroundColor = swiperIndicatorTheme->GetHoverArrowBackgroundColor();
+      renderContext->ResetBlendBgColor();
+      renderContext->BlendBgColor(backgroundColor);
+    } else {
+      renderContext->ResetBlendBgColor();
+    }
+  }
+  if (!hoverOnClickFlag_ &&
+      swiperArrowLayoutProperty->GetHoverShowValue(false)) {
+    return;
+  }
+  if (touchType == TouchType::DOWN) {
+    isTouch_ = true;
+    if (isHover_) {
+      backgroundColor =
+          swiperIndicatorTheme->GetHoverArrowBackgroundColor().BlendColor(
+              swiperIndicatorTheme->GetClickArrowBackgroundColor());
+    } else {
+      backgroundColor = swiperIndicatorTheme->GetClickArrowBackgroundColor();
+    }
+    renderContext->ResetBlendBgColor();
+    renderContext->BlendBgColor(backgroundColor);
     if (SystemProperties::IsNeedSymbol()) {
-        imageNode = FrameNode::GetOrCreateFrameNode(V2::SYMBOL_ETS_TAG,
-            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextPattern>(); });
+      RefPtr<FrameNode> symbolNode =
+          DynamicCast<FrameNode>(buttonNode->GetFirstChild());
+      CHECK_NULL_VOID(symbolNode);
+      auto symbolLayoutProperty =
+          symbolNode->GetLayoutProperty<TextLayoutProperty>();
+      CHECK_NULL_VOID(symbolLayoutProperty);
+      auto symbolEffectOptions =
+          symbolLayoutProperty->GetSymbolEffectOptionsValue(
+              SymbolEffectOptions());
+      symbolEffectOptions.SetEffectType(SymbolEffectType::BOUNCE);
+      symbolEffectOptions.SetIsTxtActive(true);
+      symbolEffectOptions.SetIsTxtActiveSource(1);
+      symbolLayoutProperty->UpdateSymbolEffectOptions(symbolEffectOptions);
+      symbolNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
     }
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    auto renderContext = host->GetRenderContext();
-    CHECK_NULL_VOID(renderContext);
-    BorderRadiusProperty radius;
-    radius.SetRadius(swiperArrowLayoutProperty->GetBackgroundSizeValue());
-    renderContext->UpdateBorderRadius(radius);
-    host->AddChild(buttonNode);
-    buttonNode->AddChild(imageNode);
-    UpdateArrowContent();
+  }
 }
 
-int32_t SwiperArrowPattern::TotalCount() const
-{
-    auto swiperNode = GetSwiperNode();
-    CHECK_NULL_RETURN(swiperNode, 0);
-    auto swiperPattern = swiperNode->GetPattern<SwiperPattern>();
-    CHECK_NULL_RETURN(swiperPattern, 0);
-    return swiperPattern->RealTotalCount() - 1;
-}
+void SwiperArrowPattern::ButtonOnHover(RefPtr<FrameNode> buttonNode,
+                                       bool isHovered) {
+  hoverOnClickFlag_ = isHovered;
+  isHover_ = isHovered;
+  const auto &renderContext = buttonNode->GetRenderContext();
+  CHECK_NULL_VOID(renderContext);
+  auto pipelineContext = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipelineContext);
+  auto swiperIndicatorTheme = pipelineContext->GetTheme<SwiperIndicatorTheme>();
+  CHECK_NULL_VOID(swiperIndicatorTheme);
+  Color backgroundColor;
 
-void SwiperArrowPattern::ButtonTouchEvent(RefPtr<FrameNode> buttonNode, TouchType touchType)
-{
-    auto swiperArrowLayoutProperty = GetSwiperArrowLayoutProperty();
-    CHECK_NULL_VOID(swiperArrowLayoutProperty);
-    const auto& renderContext = buttonNode->GetRenderContext();
-    CHECK_NULL_VOID(renderContext);
-    auto pipelineContext = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipelineContext);
-    auto swiperIndicatorTheme = pipelineContext->GetTheme<SwiperIndicatorTheme>();
-    CHECK_NULL_VOID(swiperIndicatorTheme);
-    Color backgroundColor;
-    if (touchType == TouchType::UP || touchType == TouchType::CANCEL) {
-        isTouch_ = false;
-        if (isHover_) {
-            backgroundColor = swiperIndicatorTheme->GetHoverArrowBackgroundColor();
-            renderContext->ResetBlendBgColor();
-            renderContext->BlendBgColor(backgroundColor);
-        } else {
-            renderContext->ResetBlendBgColor();
-        }
-    }
-    if (!hoverOnClickFlag_ && swiperArrowLayoutProperty->GetHoverShowValue(false)) {
-        return;
-    }
-    if (touchType == TouchType::DOWN) {
-        isTouch_ = true;
-        if (isHover_) {
-            backgroundColor = swiperIndicatorTheme->GetHoverArrowBackgroundColor().BlendColor(
-                swiperIndicatorTheme->GetClickArrowBackgroundColor());
-        } else {
-            backgroundColor = swiperIndicatorTheme->GetClickArrowBackgroundColor();
-        }
-        renderContext->ResetBlendBgColor();
-        renderContext->BlendBgColor(backgroundColor);
-        if (SystemProperties::IsNeedSymbol()) {
-            RefPtr<FrameNode> symbolNode = DynamicCast<FrameNode>(buttonNode->GetFirstChild());
-            CHECK_NULL_VOID(symbolNode);
-            auto symbolLayoutProperty = symbolNode->GetLayoutProperty<TextLayoutProperty>();
-            CHECK_NULL_VOID(symbolLayoutProperty);
-            auto symbolEffectOptions = symbolLayoutProperty->GetSymbolEffectOptionsValue(SymbolEffectOptions());
-            symbolEffectOptions.SetEffectType(SymbolEffectType::BOUNCE);
-            symbolEffectOptions.SetIsTxtActive(true);
-            symbolEffectOptions.SetIsTxtActiveSource(1);
-            symbolLayoutProperty->UpdateSymbolEffectOptions(symbolEffectOptions);
-            symbolNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
-        }
-    }
-}
-
-void SwiperArrowPattern::ButtonOnHover(RefPtr<FrameNode> buttonNode, bool isHovered)
-{
-    hoverOnClickFlag_ = isHovered;
-    isHover_ = isHovered;
-    const auto& renderContext = buttonNode->GetRenderContext();
-    CHECK_NULL_VOID(renderContext);
-    auto pipelineContext = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipelineContext);
-    auto swiperIndicatorTheme = pipelineContext->GetTheme<SwiperIndicatorTheme>();
-    CHECK_NULL_VOID(swiperIndicatorTheme);
-    Color backgroundColor;
-
-    auto swiperNode = GetSwiperNode();
-    CHECK_NULL_VOID(swiperNode);
-    auto swiperPattern = swiperNode->GetPattern<SwiperPattern>();
-    CHECK_NULL_VOID(swiperPattern);
-    auto swiperLayoutProperty = swiperPattern->GetLayoutProperty<SwiperLayoutProperty>();
-    CHECK_NULL_VOID(swiperLayoutProperty);
-    if (swiperLayoutProperty->GetHoverShowValue(false)) {
-        swiperPattern->ArrowHover(isHover_);
-    }
-    if (isHovered) {
-        if (isTouch_) {
-            backgroundColor = swiperIndicatorTheme->GetHoverArrowBackgroundColor().BlendColor(
-                swiperIndicatorTheme->GetClickArrowBackgroundColor());
-        } else {
-            backgroundColor = swiperIndicatorTheme->GetHoverArrowBackgroundColor();
-        }
-        renderContext->ResetBlendBgColor();
-        renderContext->BlendBgColor(backgroundColor);
+  auto swiperNode = GetSwiperNode();
+  CHECK_NULL_VOID(swiperNode);
+  auto swiperPattern = swiperNode->GetPattern<SwiperPattern>();
+  CHECK_NULL_VOID(swiperPattern);
+  auto swiperLayoutProperty =
+      swiperPattern->GetLayoutProperty<SwiperLayoutProperty>();
+  CHECK_NULL_VOID(swiperLayoutProperty);
+  if (swiperLayoutProperty->GetHoverShowValue(false)) {
+    swiperPattern->ArrowHover(isHover_);
+  }
+  if (isHovered) {
+    if (isTouch_) {
+      backgroundColor =
+          swiperIndicatorTheme->GetHoverArrowBackgroundColor().BlendColor(
+              swiperIndicatorTheme->GetClickArrowBackgroundColor());
     } else {
-        if (isTouch_) {
-            backgroundColor = swiperIndicatorTheme->GetClickArrowBackgroundColor();
-            renderContext->ResetBlendBgColor();
-            renderContext->BlendBgColor(backgroundColor);
-        } else {
-            renderContext->ResetBlendBgColor();
-        }
+      backgroundColor = swiperIndicatorTheme->GetHoverArrowBackgroundColor();
     }
-}
-
-void SwiperArrowPattern::SetButtonVisible(bool visible)
-{
-    isVisible_ = visible;
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    auto buttonNode = DynamicCast<FrameNode>(host->GetFirstChild());
-    CHECK_NULL_VOID(buttonNode);
-    const auto& renderContext = buttonNode->GetRenderContext();
-    CHECK_NULL_VOID(renderContext);
-    auto swiperArrowLayoutProperty = GetSwiperArrowLayoutProperty();
-    CHECK_NULL_VOID(swiperArrowLayoutProperty);
-    auto isHoverShow = swiperArrowLayoutProperty->GetHoverShowValue(false);
-    auto hostFocusHub = host->GetFocusHub();
-    CHECK_NULL_VOID(hostFocusHub);
-    auto swiperNode = GetSwiperNode();
-    CHECK_NULL_VOID(swiperNode);
-    auto swiperPattern = swiperNode->GetPattern<SwiperPattern>();
-    CHECK_NULL_VOID(swiperPattern);
-    auto leftIndex = 0;
-    auto rightIndex = swiperPattern->TotalCount() - swiperPattern->GetDisplayCount();
-    if (swiperArrowLayoutProperty->GetDirection().value_or(Axis::HORIZONTAL) == Axis::HORIZONTAL &&
-        swiperArrowLayoutProperty->GetNonAutoLayoutDirection() == TextDirection::RTL) {
-        leftIndex = swiperPattern->TotalCount() - swiperPattern->GetDisplayCount();
-        rightIndex = 0;
-    }
-    if ((host->GetTag() == V2::SWIPER_LEFT_ARROW_ETS_TAG && index_ == leftIndex) ||
-        (host->GetTag() == V2::SWIPER_RIGHT_ARROW_ETS_TAG && index_ == rightIndex)) {
-        if (!swiperArrowLayoutProperty->GetLoopValue(true)) {
-            renderContext->SetVisible(false);
-            hostFocusHub->SetParentFocusable(false);
-            hostFocusHub->LostSelfFocus();
-            return;
-        }
-    }
-    if (isHoverShow) {
-        hostFocusHub->SetParentFocusable(false);
-        hostFocusHub->LostSelfFocus();
+    renderContext->ResetBlendBgColor();
+    renderContext->BlendBgColor(backgroundColor);
+  } else {
+    if (isTouch_) {
+      backgroundColor = swiperIndicatorTheme->GetClickArrowBackgroundColor();
+      renderContext->ResetBlendBgColor();
+      renderContext->BlendBgColor(backgroundColor);
     } else {
-        hostFocusHub->SetParentFocusable(true);
-        visible = true;
+      renderContext->ResetBlendBgColor();
     }
-    renderContext->SetVisible(visible);
+  }
 }
 
-void SwiperArrowPattern::UpdateArrowContentBySymbol(RefPtr<FrameNode>& buttonNode,
-    RefPtr<SwiperArrowLayoutProperty>& swiperArrowLayoutProperty)
-{
-    RefPtr<FrameNode> symbolNode = DynamicCast<FrameNode>(buttonNode->GetFirstChild());
-    CHECK_NULL_VOID(symbolNode);
-    auto symbolLayoutProperty = symbolNode->GetLayoutProperty<TextLayoutProperty>();
-    CHECK_NULL_VOID(symbolLayoutProperty);
-    auto swiperLayoutProperty = GetSwiperArrowLayoutProperty();
-    CHECK_NULL_VOID(swiperLayoutProperty);
-    auto pipelineContext = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipelineContext);
-    auto swiperIndicatorTheme = pipelineContext->GetTheme<SwiperIndicatorTheme>();
-    CHECK_NULL_VOID(swiperIndicatorTheme);
-    bool isRtl = swiperLayoutProperty->GetNonAutoLayoutDirection() == TextDirection::RTL;
-    if (V2::SWIPER_LEFT_ARROW_ETS_TAG == GetHost()->GetTag()) {
-        if (swiperLayoutProperty->GetDirection().value_or(Axis::HORIZONTAL) == Axis::HORIZONTAL) {
-            symbolLayoutProperty->UpdateSymbolSourceInfo(SymbolSourceInfo(
-                isRtl ? swiperIndicatorTheme->GetRightSymbolId() : swiperIndicatorTheme->GetLeftSymbolId()));
-        } else {
-            symbolLayoutProperty->UpdateSymbolSourceInfo(SymbolSourceInfo(swiperIndicatorTheme->GetUpSymbolId()));
-        }
-    } else if (V2::SWIPER_RIGHT_ARROW_ETS_TAG == GetHost()->GetTag()) {
-        if (swiperLayoutProperty->GetDirection().value_or(Axis::HORIZONTAL) == Axis::HORIZONTAL) {
-            symbolLayoutProperty->UpdateSymbolSourceInfo(SymbolSourceInfo(
-                isRtl ? swiperIndicatorTheme->GetLeftSymbolId() : swiperIndicatorTheme->GetRightSymbolId()));
-        } else {
-            symbolLayoutProperty->UpdateSymbolSourceInfo(SymbolSourceInfo(swiperIndicatorTheme->GetDownSymbolId()));
-        }
+void SwiperArrowPattern::SetButtonVisible(bool visible) {
+  isVisible_ = visible;
+  auto host = GetHost();
+  CHECK_NULL_VOID(host);
+  auto buttonNode = DynamicCast<FrameNode>(host->GetFirstChild());
+  CHECK_NULL_VOID(buttonNode);
+  const auto &renderContext = buttonNode->GetRenderContext();
+  CHECK_NULL_VOID(renderContext);
+  auto swiperArrowLayoutProperty = GetSwiperArrowLayoutProperty();
+  CHECK_NULL_VOID(swiperArrowLayoutProperty);
+  auto isHoverShow = swiperArrowLayoutProperty->GetHoverShowValue(false);
+  auto hostFocusHub = host->GetFocusHub();
+  CHECK_NULL_VOID(hostFocusHub);
+  auto swiperNode = GetSwiperNode();
+  CHECK_NULL_VOID(swiperNode);
+  auto swiperPattern = swiperNode->GetPattern<SwiperPattern>();
+  CHECK_NULL_VOID(swiperPattern);
+  auto leftIndex = 0;
+  auto rightIndex =
+      swiperPattern->TotalCount() - swiperPattern->GetDisplayCount();
+  if (swiperArrowLayoutProperty->GetDirection().value_or(Axis::HORIZONTAL) ==
+          Axis::HORIZONTAL &&
+      swiperArrowLayoutProperty->GetNonAutoLayoutDirection() ==
+          TextDirection::RTL) {
+    leftIndex = swiperPattern->TotalCount() - swiperPattern->GetDisplayCount();
+    rightIndex = 0;
+  }
+  if ((host->GetTag() == V2::SWIPER_LEFT_ARROW_ETS_TAG &&
+       index_ == leftIndex) ||
+      (host->GetTag() == V2::SWIPER_RIGHT_ARROW_ETS_TAG &&
+       index_ == rightIndex)) {
+    if (!swiperArrowLayoutProperty->GetLoopValue(true)) {
+      renderContext->SetVisible(false);
+      hostFocusHub->SetParentFocusable(false);
+      hostFocusHub->LostSelfFocus();
+      return;
     }
-    symbolLayoutProperty->UpdateFontSize(swiperArrowLayoutProperty->GetArrowSizeValue());
-    symbolLayoutProperty->UpdateSymbolColorList({ swiperArrowLayoutProperty->GetArrowColorValue() });
-    if (!swiperArrowLayoutProperty->GetEnabledValue(true)) {
-        buttonNode->GetRenderContext()->UpdateBackgroundColor(
-            backgroundColor_.BlendOpacity(swiperIndicatorTheme->GetArrowDisabledAlpha()));
-        symbolLayoutProperty->UpdateSymbolColorList({ swiperArrowLayoutProperty->GetArrowColorValue().BlendOpacity(
-            swiperIndicatorTheme->GetArrowDisabledAlpha()) });
-    }
-    symbolNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF_AND_PARENT);
-    symbolNode->MarkModifyDone();
+  }
+  if (isHoverShow) {
+    hostFocusHub->SetParentFocusable(false);
+    hostFocusHub->LostSelfFocus();
+  } else {
+    hostFocusHub->SetParentFocusable(true);
+    visible = true;
+  }
+  renderContext->SetVisible(visible);
 }
 
-void SwiperArrowPattern::UpdateArrowContentByImage(RefPtr<FrameNode>& buttonNode,
-    RefPtr<SwiperArrowLayoutProperty>& swiperArrowLayoutProperty)
-{
-    RefPtr<FrameNode> imageNode = DynamicCast<FrameNode>(buttonNode->GetFirstChild());
-    CHECK_NULL_VOID(imageNode);
-    auto imageLayoutProperty = imageNode->GetLayoutProperty<ImageLayoutProperty>();
-    CHECK_NULL_VOID(imageLayoutProperty);
-    imageLayoutProperty->UpdateUserDefinedIdealSize(CalcSize(CalcLength(swiperArrowLayoutProperty->GetArrowSizeValue()),
-        CalcLength(swiperArrowLayoutProperty->GetArrowSizeValue())));
-    imageLayoutProperty->UpdateImageFit(ImageFit::FILL);
-    ImageSourceInfo imageSourceInfo;
-    auto swiperLayoutProperty = GetSwiperArrowLayoutProperty();
-    CHECK_NULL_VOID(swiperLayoutProperty);
-    if (V2::SWIPER_LEFT_ARROW_ETS_TAG == GetHost()->GetTag()) {
-        if (swiperLayoutProperty->GetDirection().value_or(Axis::HORIZONTAL) == Axis::HORIZONTAL) {
-            imageSourceInfo.SetResourceId(InternalResource::ResourceId::IC_PUBLIC_ARROW_LEFT_SVG);
-        } else {
-            imageSourceInfo.SetResourceId(InternalResource::ResourceId::IC_PUBLIC_ARROW_UP_SVG);
-        }
-    } else if (V2::SWIPER_RIGHT_ARROW_ETS_TAG == GetHost()->GetTag()) {
-        if (swiperLayoutProperty->GetDirection().value_or(Axis::HORIZONTAL) == Axis::HORIZONTAL) {
-            imageSourceInfo.SetResourceId(InternalResource::ResourceId::IC_PUBLIC_ARROW_RIGHT_SVG);
-        } else {
-            imageSourceInfo.SetResourceId(InternalResource::ResourceId::IC_PUBLIC_ARROW_DOWN_SVG);
-        }
+void SwiperArrowPattern::UpdateArrowContentBySymbol(
+    RefPtr<FrameNode> &buttonNode,
+    RefPtr<SwiperArrowLayoutProperty> &swiperArrowLayoutProperty) {
+  RefPtr<FrameNode> symbolNode =
+      DynamicCast<FrameNode>(buttonNode->GetFirstChild());
+  CHECK_NULL_VOID(symbolNode);
+  auto symbolLayoutProperty =
+      symbolNode->GetLayoutProperty<TextLayoutProperty>();
+  CHECK_NULL_VOID(symbolLayoutProperty);
+  auto swiperLayoutProperty = GetSwiperArrowLayoutProperty();
+  CHECK_NULL_VOID(swiperLayoutProperty);
+  auto pipelineContext = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipelineContext);
+  auto swiperIndicatorTheme = pipelineContext->GetTheme<SwiperIndicatorTheme>();
+  CHECK_NULL_VOID(swiperIndicatorTheme);
+  bool isRtl =
+      swiperLayoutProperty->GetNonAutoLayoutDirection() == TextDirection::RTL;
+  if (V2::SWIPER_LEFT_ARROW_ETS_TAG == GetHost()->GetTag()) {
+    if (swiperLayoutProperty->GetDirection().value_or(Axis::HORIZONTAL) ==
+        Axis::HORIZONTAL) {
+      symbolLayoutProperty->UpdateSymbolSourceInfo(
+          SymbolSourceInfo(isRtl ? swiperIndicatorTheme->GetRightSymbolId()
+                                 : swiperIndicatorTheme->GetLeftSymbolId()));
+    } else {
+      symbolLayoutProperty->UpdateSymbolSourceInfo(
+          SymbolSourceInfo(swiperIndicatorTheme->GetUpSymbolId()));
     }
-    imageSourceInfo.SetFillColor(swiperArrowLayoutProperty->GetArrowColorValue());
-    if (!swiperArrowLayoutProperty->GetEnabledValue(true)) {
-        auto pipelineContext = PipelineBase::GetCurrentContext();
-        CHECK_NULL_VOID(pipelineContext);
-        auto swiperIndicatorTheme = pipelineContext->GetTheme<SwiperIndicatorTheme>();
-        CHECK_NULL_VOID(swiperIndicatorTheme);
-        buttonNode->GetRenderContext()->UpdateBackgroundColor(
-            backgroundColor_.BlendOpacity(swiperIndicatorTheme->GetArrowDisabledAlpha()));
-        imageSourceInfo.SetFillColor(swiperArrowLayoutProperty->GetArrowColorValue().BlendOpacity(
+  } else if (V2::SWIPER_RIGHT_ARROW_ETS_TAG == GetHost()->GetTag()) {
+    if (swiperLayoutProperty->GetDirection().value_or(Axis::HORIZONTAL) ==
+        Axis::HORIZONTAL) {
+      symbolLayoutProperty->UpdateSymbolSourceInfo(
+          SymbolSourceInfo(isRtl ? swiperIndicatorTheme->GetLeftSymbolId()
+                                 : swiperIndicatorTheme->GetRightSymbolId()));
+    } else {
+      symbolLayoutProperty->UpdateSymbolSourceInfo(
+          SymbolSourceInfo(swiperIndicatorTheme->GetDownSymbolId()));
+    }
+  }
+  symbolLayoutProperty->UpdateFontSize(
+      swiperArrowLayoutProperty->GetArrowSizeValue());
+  symbolLayoutProperty->UpdateSymbolColorList(
+      {swiperArrowLayoutProperty->GetArrowColorValue()});
+  if (!swiperArrowLayoutProperty->GetEnabledValue(true)) {
+    buttonNode->GetRenderContext()->UpdateBackgroundColor(
+        backgroundColor_.BlendOpacity(
             swiperIndicatorTheme->GetArrowDisabledAlpha()));
-    }
-    imageLayoutProperty->UpdateImageSourceInfo(imageSourceInfo);
-    imageNode->MarkModifyDone();
+    symbolLayoutProperty->UpdateSymbolColorList(
+        {swiperArrowLayoutProperty->GetArrowColorValue().BlendOpacity(
+            swiperIndicatorTheme->GetArrowDisabledAlpha())});
+  }
+  symbolNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF_AND_PARENT);
+  symbolNode->MarkModifyDone();
 }
 
-void SwiperArrowPattern::UpdateArrowContent()
-{
-    auto swiperArrowLayoutProperty = GetSwiperArrowLayoutProperty();
-    CHECK_NULL_VOID(swiperArrowLayoutProperty);
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    auto buttonNode = DynamicCast<FrameNode>(host->GetFirstChild());
-    CHECK_NULL_VOID(buttonNode);
-    auto buttonRenderContext = buttonNode->GetRenderContext();
-    CHECK_NULL_VOID(buttonRenderContext);
-    buttonRenderContext->UpdateBackgroundColor(
-        swiperArrowLayoutProperty->GetIsShowBackgroundValue(false)
-            ? swiperArrowLayoutProperty->GetBackgroundColorValue(backgroundColor_)
-            : Color::TRANSPARENT);
-    auto buttonLayoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    CHECK_NULL_VOID(buttonLayoutProperty);
-    buttonLayoutProperty->UpdateUserDefinedIdealSize(
-        CalcSize(CalcLength(swiperArrowLayoutProperty->GetBackgroundSizeValue()),
-            CalcLength(swiperArrowLayoutProperty->GetBackgroundSizeValue())));
-    backgroundColor_ = buttonRenderContext->GetBackgroundColorValue(Color::TRANSPARENT);
-    if (SystemProperties::IsNeedSymbol()) {
-        UpdateArrowContentBySymbol(buttonNode, swiperArrowLayoutProperty);
+void SwiperArrowPattern::UpdateArrowContentByImage(
+    RefPtr<FrameNode> &buttonNode,
+    RefPtr<SwiperArrowLayoutProperty> &swiperArrowLayoutProperty) {
+  RefPtr<FrameNode> imageNode =
+      DynamicCast<FrameNode>(buttonNode->GetFirstChild());
+  CHECK_NULL_VOID(imageNode);
+  auto imageLayoutProperty =
+      imageNode->GetLayoutProperty<ImageLayoutProperty>();
+  CHECK_NULL_VOID(imageLayoutProperty);
+  imageLayoutProperty->UpdateUserDefinedIdealSize(
+      CalcSize(CalcLength(swiperArrowLayoutProperty->GetArrowSizeValue()),
+               CalcLength(swiperArrowLayoutProperty->GetArrowSizeValue())));
+  imageLayoutProperty->UpdateImageFit(ImageFit::FILL);
+  ImageSourceInfo imageSourceInfo;
+  auto swiperLayoutProperty = GetSwiperArrowLayoutProperty();
+  CHECK_NULL_VOID(swiperLayoutProperty);
+  if (V2::SWIPER_LEFT_ARROW_ETS_TAG == GetHost()->GetTag()) {
+    if (swiperLayoutProperty->GetDirection().value_or(Axis::HORIZONTAL) ==
+        Axis::HORIZONTAL) {
+      imageSourceInfo.SetResourceId(
+          InternalResource::ResourceId::IC_PUBLIC_ARROW_LEFT_SVG);
     } else {
-        UpdateArrowContentByImage(buttonNode, swiperArrowLayoutProperty);
+      imageSourceInfo.SetResourceId(
+          InternalResource::ResourceId::IC_PUBLIC_ARROW_UP_SVG);
     }
+  } else if (V2::SWIPER_RIGHT_ARROW_ETS_TAG == GetHost()->GetTag()) {
+    if (swiperLayoutProperty->GetDirection().value_or(Axis::HORIZONTAL) ==
+        Axis::HORIZONTAL) {
+      imageSourceInfo.SetResourceId(
+          InternalResource::ResourceId::IC_PUBLIC_ARROW_RIGHT_SVG);
+    } else {
+      imageSourceInfo.SetResourceId(
+          InternalResource::ResourceId::IC_PUBLIC_ARROW_DOWN_SVG);
+    }
+  }
+  imageSourceInfo.SetFillColor(swiperArrowLayoutProperty->GetArrowColorValue());
+  if (!swiperArrowLayoutProperty->GetEnabledValue(true)) {
+    auto pipelineContext = PipelineBase::GetCurrentContext();
+    CHECK_NULL_VOID(pipelineContext);
+    auto swiperIndicatorTheme =
+        pipelineContext->GetTheme<SwiperIndicatorTheme>();
+    CHECK_NULL_VOID(swiperIndicatorTheme);
+    buttonNode->GetRenderContext()->UpdateBackgroundColor(
+        backgroundColor_.BlendOpacity(
+            swiperIndicatorTheme->GetArrowDisabledAlpha()));
+    imageSourceInfo.SetFillColor(
+        swiperArrowLayoutProperty->GetArrowColorValue().BlendOpacity(
+            swiperIndicatorTheme->GetArrowDisabledAlpha()));
+  }
+  imageLayoutProperty->UpdateImageSourceInfo(imageSourceInfo);
+  imageNode->MarkModifyDone();
 }
 
-void SwiperArrowPattern::DumpAdvanceInfo()
-{
-    DumpLog::GetInstance().AddDesc("index:" + std::to_string(index_));
-    isTouch_ ? DumpLog::GetInstance().AddDesc("isTouch:true") : DumpLog::GetInstance().AddDesc("isTouch:false");
-    isHover_ ? DumpLog::GetInstance().AddDesc("isHover:true") : DumpLog::GetInstance().AddDesc("isHover:false");
-    hoverOnClickFlag_ ? DumpLog::GetInstance().AddDesc("hoverOnClickFlag:true")
-                      : DumpLog::GetInstance().AddDesc("hoverOnClickFlag:false");
+void SwiperArrowPattern::UpdateArrowContent() {
+  auto swiperArrowLayoutProperty = GetSwiperArrowLayoutProperty();
+  CHECK_NULL_VOID(swiperArrowLayoutProperty);
+  auto host = GetHost();
+  CHECK_NULL_VOID(host);
+  auto buttonNode = DynamicCast<FrameNode>(host->GetFirstChild());
+  CHECK_NULL_VOID(buttonNode);
+  auto buttonRenderContext = buttonNode->GetRenderContext();
+  CHECK_NULL_VOID(buttonRenderContext);
+  buttonRenderContext->UpdateBackgroundColor(
+      swiperArrowLayoutProperty->GetIsShowBackgroundValue(false)
+          ? swiperArrowLayoutProperty->GetBackgroundColorValue(backgroundColor_)
+          : Color::TRANSPARENT);
+  auto buttonLayoutProperty =
+      buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
+  CHECK_NULL_VOID(buttonLayoutProperty);
+  buttonLayoutProperty->UpdateUserDefinedIdealSize(CalcSize(
+      CalcLength(swiperArrowLayoutProperty->GetBackgroundSizeValue()),
+      CalcLength(swiperArrowLayoutProperty->GetBackgroundSizeValue())));
+  backgroundColor_ =
+      buttonRenderContext->GetBackgroundColorValue(Color::TRANSPARENT);
+  if (SystemProperties::IsNeedSymbol()) {
+    UpdateArrowContentBySymbol(buttonNode, swiperArrowLayoutProperty);
+  } else {
+    UpdateArrowContentByImage(buttonNode, swiperArrowLayoutProperty);
+  }
+}
+
+void SwiperArrowPattern::DumpAdvanceInfo() {
+  DumpLog::GetInstance().AddDesc("index:" + std::to_string(index_));
+  isTouch_ ? DumpLog::GetInstance().AddDesc("isTouch:true")
+           : DumpLog::GetInstance().AddDesc("isTouch:false");
+  isHover_ ? DumpLog::GetInstance().AddDesc("isHover:true")
+           : DumpLog::GetInstance().AddDesc("isHover:false");
+  hoverOnClickFlag_ ? DumpLog::GetInstance().AddDesc("hoverOnClickFlag:true")
+                    : DumpLog::GetInstance().AddDesc("hoverOnClickFlag:false");
 }
 } // namespace OHOS::Ace::NG

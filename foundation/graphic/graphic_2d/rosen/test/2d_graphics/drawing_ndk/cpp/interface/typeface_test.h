@@ -24,44 +24,41 @@
 
 class TypefaceCreateDefault : public TestBase {
 public:
-    explicit TypefaceCreateDefault(int type) : TestBase(type)
-    {
-        fileName_ = "TypefaceCreateDefault";
-    }
-    ~TypefaceCreateDefault() override {};
+  explicit TypefaceCreateDefault(int type) : TestBase(type) {
+    fileName_ = "TypefaceCreateDefault";
+  }
+  ~TypefaceCreateDefault() override{};
 
 protected:
-    int rectWidth_ = 0;
-    int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  int rectWidth_ = 0;
+  int rectHeight_ = 0;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 
 class TypefaceCreateFromFile : public TestBase {
 public:
-    explicit TypefaceCreateFromFile(int type) : TestBase(type)
-    {
-        fileName_ = "TypefaceCreateFromFile";
-    }
-    ~TypefaceCreateFromFile() override {};
+  explicit TypefaceCreateFromFile(int type) : TestBase(type) {
+    fileName_ = "TypefaceCreateFromFile";
+  }
+  ~TypefaceCreateFromFile() override{};
 
 protected:
-    int rectWidth_ = 0;
-    int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  int rectWidth_ = 0;
+  int rectHeight_ = 0;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 
 class TypefaceCreateFromStream : public TestBase {
 public:
-    explicit TypefaceCreateFromStream(int type) : TestBase(type)
-    {
-        fileName_ = "TypefaceCreateFromStream";
-    }
-    ~TypefaceCreateFromStream() override {};
+  explicit TypefaceCreateFromStream(int type) : TestBase(type) {
+    fileName_ = "TypefaceCreateFromStream";
+  }
+  ~TypefaceCreateFromStream() override{};
 
 protected:
-    int rectWidth_ = 0;
-    int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  int rectWidth_ = 0;
+  int rectHeight_ = 0;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 
 #endif // INTERFACE_TYPEFACE_TEST_H

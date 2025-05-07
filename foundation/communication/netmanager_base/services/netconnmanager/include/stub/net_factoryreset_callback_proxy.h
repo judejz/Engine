@@ -22,19 +22,20 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-class NetFactoryResetCallbackProxy : public IRemoteProxy<INetFactoryResetCallback> {
+class NetFactoryResetCallbackProxy
+    : public IRemoteProxy<INetFactoryResetCallback> {
 public:
-    explicit NetFactoryResetCallbackProxy(const sptr<IRemoteObject> &impl);
-    virtual ~NetFactoryResetCallbackProxy();
+  explicit NetFactoryResetCallbackProxy(const sptr<IRemoteObject> &impl);
+  virtual ~NetFactoryResetCallbackProxy();
 
 public:
-    int32_t OnNetFactoryReset() override;
+  int32_t OnNetFactoryReset() override;
 
 private:
-    bool WriteInterfaceToken(MessageParcel &data);
+  bool WriteInterfaceToken(MessageParcel &data);
 
 private:
-    static inline BrokerDelegator<NetFactoryResetCallbackProxy> delegator_;
+  static inline BrokerDelegator<NetFactoryResetCallbackProxy> delegator_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

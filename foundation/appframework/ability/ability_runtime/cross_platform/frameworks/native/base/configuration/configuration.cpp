@@ -23,71 +23,72 @@ namespace AbilityRuntime {
 namespace Platform {
 Configuration::Configuration() {}
 
-void Configuration::UpdateConfigurationInfo(const Configuration& config)
-{
-    configParameter_ = config.configParameter_;
+void Configuration::UpdateConfigurationInfo(const Configuration &config) {
+  configParameter_ = config.configParameter_;
 }
 
-std::string Configuration::GetItem(const std::string& key) const
-{
-    if (key.empty()) {
-        return ConfigurationInner::EMPTY_STRING;
-    }
-
-    auto iter = configParameter_.find(key);
-    if (iter != configParameter_.end()) {
-        return iter->second;
-    }
-
+std::string Configuration::GetItem(const std::string &key) const {
+  if (key.empty()) {
     return ConfigurationInner::EMPTY_STRING;
+  }
+
+  auto iter = configParameter_.find(key);
+  if (iter != configParameter_.end()) {
+    return iter->second;
+  }
+
+  return ConfigurationInner::EMPTY_STRING;
 }
 
-void Configuration::ReadFromJsonConfiguration(const std::string& jsonConfiguration)
-{
-    configParameter_ = ConvertJsonStrToUnorderedMap(jsonConfiguration);
+void Configuration::ReadFromJsonConfiguration(
+    const std::string &jsonConfiguration) {
+  configParameter_ = ConvertJsonStrToUnorderedMap(jsonConfiguration);
 }
 
-std::unordered_map<std::string, std::string> Configuration::ConvertJsonStrToUnorderedMap(const std::string& json)
-{
-    return nlohmann::json::parse(json.c_str()).get<std::unordered_map<std::string, std::string>>();
+std::unordered_map<std::string, std::string>
+Configuration::ConvertJsonStrToUnorderedMap(const std::string &json) {
+  return nlohmann::json::parse(json.c_str())
+      .get<std::unordered_map<std::string, std::string>>();
 }
 
-Global::Resource::ColorMode Configuration::ConvertColorMode(std::string colormode) const
-{
-    auto resolution = Global::Resource::ColorMode::COLOR_MODE_NOT_SET;
+Global::Resource::ColorMode
+Configuration::ConvertColorMode(std::string colormode) const {
+  auto resolution = Global::Resource::ColorMode::COLOR_MODE_NOT_SET;
 
-    static const std::vector<std::pair<std::string, Global::Resource::ColorMode>> resolutions = {
-        { "dark", Global::Resource::ColorMode::DARK },
-        { "light", Global::Resource::ColorMode::LIGHT },
-    };
+  static const std::vector<std::pair<std::string, Global::Resource::ColorMode>>
+      resolutions = {
+          {"dark", Global::Resource::ColorMode::DARK},
+          {"light", Global::Resource::ColorMode::LIGHT},
+      };
 
-    for (const auto& [tempColorMode, value] : resolutions) {
-        if (tempColorMode == colormode) {
-            resolution = value;
-            break;
-        }
+  for (const auto &[tempColorMode, value] : resolutions) {
+    if (tempColorMode == colormode) {
+      resolution = value;
+      break;
     }
+  }
 
-    return resolution;
+  return resolution;
 }
 
-Global::Resource::Direction Configuration::ConvertDirection(std::string direction) const
-{
-    auto resolution = Global::Resource::Direction::DIRECTION_NOT_SET;
+Global::Resource::Direction
+Configuration::ConvertDirection(std::string direction) const {
+  auto resolution = Global::Resource::Direction::DIRECTION_NOT_SET;
 
-    static const std::vector<std::pair<std::string, Global::Resource::Direction>> resolutions = {
-        { "vertical", Global::Resource::Direction::DIRECTION_VERTICAL },
-        { "horizontal", Global::Resource::Direction::DIRECTION_HORIZONTAL },
-    };
+  static const std::vector<std::pair<std::string, Global::Resource::Direction>>
+      resolutions = {
+          {"vertical", Global::Resource::Direction::DIRECTION_VERTICAL},
+          {"horizontal", Global::Resource::Direction::DIRECTION_HORIZONTAL},
+      };
 
-    for (const auto& [tempDirection, value] : resolutions) {
-        if (tempDirection == direction) {
-            resolution = value;
-            break;
-        }
+  for (const auto &[tempDirection, value] : resolutions) {
+    if (tempDirection == direction) {
+      resolution = value;
+      break;
     }
+  }
 
-    return resolution;
+  return resolution;
 }
 } // namespace Platform
 } // namespace AbilityRuntime

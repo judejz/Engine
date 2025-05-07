@@ -21,12 +21,11 @@
 
 namespace OHOS::Ace::NG {
 
-void GridColLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
-{
-    auto children = layoutWrapper->GetAllChildrenWithBuild();
-    for (auto&& child : children) {
-        child->Layout();
-    }
+void GridColLayoutAlgorithm::Layout(LayoutWrapper *layoutWrapper) {
+  auto children = layoutWrapper->GetAllChildrenWithBuild();
+  for (auto &&child : children) {
+    child->Layout();
+  }
 }
 
 } // namespace OHOS::Ace::NG

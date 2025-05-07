@@ -15,37 +15,39 @@
 #ifndef NAPI_AUDIO_CAPTURER_DEVICE_CHANGE_CALLBACK_H
 #define NAPI_AUDIO_CAPTURER_DEVICE_CHANGE_CALLBACK_H
 
-#include <uv.h>
-#include <list>
+#include "audio_capturer.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 #include "napi_async_work.h"
-#include "audio_capturer.h"
+#include <list>
+#include <uv.h>
 
 namespace OHOS {
 namespace AudioStandard {
-class NapiAudioCapturerDeviceChangeCallback : public AudioCapturerDeviceChangeCallback {
+class NapiAudioCapturerDeviceChangeCallback
+    : public AudioCapturerDeviceChangeCallback {
 public:
-    explicit NapiAudioCapturerDeviceChangeCallback(napi_env env);
-    virtual ~NapiAudioCapturerDeviceChangeCallback();
-    void SaveCallbackReference(napi_value args);
-    void OnStateChange(const DeviceInfo &deviceInfo) override;
-    bool ContainSameJsCallback(napi_value args);
+  explicit NapiAudioCapturerDeviceChangeCallback(napi_env env);
+  virtual ~NapiAudioCapturerDeviceChangeCallback();
+  void SaveCallbackReference(napi_value args);
+  void OnStateChange(const DeviceInfo &deviceInfo) override;
+  bool ContainSameJsCallback(napi_value args);
 
 private:
-    struct AudioCapturerDeviceChangeJsCallback {
-        napi_ref callback_;
-        napi_env env_;
-        DeviceInfo deviceInfo_;
-    };
+  struct AudioCapturerDeviceChangeJsCallback {
+    napi_ref callback_;
+    napi_env env_;
+    DeviceInfo deviceInfo_;
+  };
 
-    static void WorkCallbackCompleted(uv_work_t* work, int status);
-    void OnJsCallbackCapturerDeviceInfo(napi_ref method, const DeviceInfo &deviceInfo);
+  static void WorkCallbackCompleted(uv_work_t *work, int status);
+  void OnJsCallbackCapturerDeviceInfo(napi_ref method,
+                                      const DeviceInfo &deviceInfo);
 
-    std::mutex mutex_;
-    napi_env env_ = nullptr;
-    napi_ref callback_ = nullptr;
+  std::mutex mutex_;
+  napi_env env_ = nullptr;
+  napi_ref callback_ = nullptr;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif /* NAPI_AUDIO_CAPTURER_DEVICE_CHANGE_CALLBACK_H */

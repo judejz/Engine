@@ -21,25 +21,25 @@ namespace NetManagerStandard {
 constexpr int32_t MAX_IPV4_ADDRESS_LEN = 32;
 
 enum NetMonitorResponseCode {
-    OK = 200,
-    CREATED = 201,
-    NO_CONTENT = 204,
-    URL_REDIRECT_MAX = 399,
-    BAD_REQUEST = 400,
-    CLIENT_ERROR_MAX = 499
+  OK = 200,
+  CREATED = 201,
+  NO_CONTENT = 204,
+  URL_REDIRECT_MAX = 399,
+  BAD_REQUEST = 400,
+  CLIENT_ERROR_MAX = 499
 };
 
 enum NetDetectionStatus {
-    UNKNOWN_STATE,
-    INVALID_DETECTION_STATE,
-    VERIFICATION_STATE,
-    CAPTIVE_PORTAL_STATE,
-    QUALITY_POOR_STATE,
-    QUALITY_NORMAL_STATE,
-    QUALITY_GOOD_STATE
+  UNKNOWN_STATE,
+  INVALID_DETECTION_STATE,
+  VERIFICATION_STATE,
+  CAPTIVE_PORTAL_STATE,
+  QUALITY_POOR_STATE,
+  QUALITY_NORMAL_STATE,
+  QUALITY_GOOD_STATE
 };
-using NetDetectionStateHandler = std::function<void(NetDetectionStatus netDetectionState,
-    const std::string &urlRedirect)>;
+using NetDetectionStateHandler = std::function<void(
+    NetDetectionStatus netDetectionState, const std::string &urlRedirect)>;
 } // namespace NetManagerStandard
 } // namespace OHOS
 #endif // NET_CONN_TYPES_H

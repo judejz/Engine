@@ -26,20 +26,22 @@ namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT InteractableView {
 public:
-    static void SetFocusable(bool focusable);
-    static void SetFocusNode(bool isFocusNode);
-    static void OnClick(std::function<void(const ClickInfo& clickInfo)> callback);
-    static void OnTouch(std::function<void(TouchEventInfo& touchInfo)> callback);
-    static void OnAppear(std::function<void()> callback);
-    static void OnDisAppear(std::function<void()> callback);
-    static void OnHover(std::function<void(bool)> callback);
-    static void OnKey(std::function<void(KeyEventInfo& keyInfo)> callback);
-    static void OnDelete(std::function<void()> callback);
-    static EventMarker GetClickEventMarker(std::function<void(const ClickInfo& clickInfo)> callback);
+  static void SetFocusable(bool focusable);
+  static void SetFocusNode(bool isFocusNode);
+  static void OnClick(std::function<void(const ClickInfo &clickInfo)> callback);
+  static void OnTouch(std::function<void(TouchEventInfo &touchInfo)> callback);
+  static void OnAppear(std::function<void()> callback);
+  static void OnDisAppear(std::function<void()> callback);
+  static void OnHover(std::function<void(bool)> callback);
+  static void OnKey(std::function<void(KeyEventInfo &keyInfo)> callback);
+  static void OnDelete(std::function<void()> callback);
+  static EventMarker
+  GetClickEventMarker(std::function<void(const ClickInfo &clickInfo)> callback);
 
 private:
-    static RefPtr<Gesture> GetTapGesture(std::function<void(const ClickInfo& clickInfo)> callback,
-        int32_t countNum = 1, int32_t fingerNum = 1);
+  static RefPtr<Gesture>
+  GetTapGesture(std::function<void(const ClickInfo &clickInfo)> callback,
+                int32_t countNum = 1, int32_t fingerNum = 1);
 };
 
 } // namespace OHOS::Ace::Framework

@@ -24,27 +24,27 @@
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT ImageAnimatorModel {
 public:
-    static ImageAnimatorModel* GetInstance();
-    virtual ~ImageAnimatorModel() = default;
+  static ImageAnimatorModel *GetInstance();
+  virtual ~ImageAnimatorModel() = default;
 
-    virtual void Create() = 0;
-    virtual void SetImages(const std::vector<ImageProperties>& images) = 0;
-    virtual void SetState(int32_t state) = 0;
-    virtual void SetDuration(int32_t duration) = 0;
-    virtual void SetIteration(int32_t iteration) = 0;
-    virtual void SetFillMode(int32_t fillMode) = 0;
-    virtual void SetPreDecode(int32_t preDecode) = 0;
-    virtual void SetIsReverse(bool isReverse) = 0;
-    virtual void SetFixedSize(bool fixedSize) = 0;
-    virtual void SetOnStart(std::function<void()>&& OnStart) = 0;
-    virtual void SetOnPause(std::function<void()>&& OnPause) = 0;
-    virtual void SetOnRepeat(std::function<void()>&& OnRepeat) = 0;
-    virtual void SetOnCancel(std::function<void()>&& OnCancel) = 0;
-    virtual void SetOnFinish(std::function<void()>&& OnFinish) = 0;
+  virtual void Create() = 0;
+  virtual void SetImages(const std::vector<ImageProperties> &images) = 0;
+  virtual void SetState(int32_t state) = 0;
+  virtual void SetDuration(int32_t duration) = 0;
+  virtual void SetIteration(int32_t iteration) = 0;
+  virtual void SetFillMode(int32_t fillMode) = 0;
+  virtual void SetPreDecode(int32_t preDecode) = 0;
+  virtual void SetIsReverse(bool isReverse) = 0;
+  virtual void SetFixedSize(bool fixedSize) = 0;
+  virtual void SetOnStart(std::function<void()> &&OnStart) = 0;
+  virtual void SetOnPause(std::function<void()> &&OnPause) = 0;
+  virtual void SetOnRepeat(std::function<void()> &&OnRepeat) = 0;
+  virtual void SetOnCancel(std::function<void()> &&OnCancel) = 0;
+  virtual void SetOnFinish(std::function<void()> &&OnFinish) = 0;
 
 private:
-    static std::unique_ptr<ImageAnimatorModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<ImageAnimatorModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

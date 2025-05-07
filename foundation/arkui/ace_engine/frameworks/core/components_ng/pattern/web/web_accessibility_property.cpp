@@ -24,14 +24,14 @@
 #endif
 
 namespace OHOS::Ace::NG {
-std::string WebAccessibilityProperty::GetText() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, "");
-    auto webPattern = frameNode->GetPattern<WebPattern>();
-    CHECK_NULL_RETURN(webPattern, "");
-    auto webPaintProperty = AceType::DynamicCast<WebPaintProperty>(webPattern->CreatePaintProperty());
-    CHECK_NULL_RETURN(webPaintProperty, "");
-    return webPaintProperty->GetWebPaintData();
+std::string WebAccessibilityProperty::GetText() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, "");
+  auto webPattern = frameNode->GetPattern<WebPattern>();
+  CHECK_NULL_RETURN(webPattern, "");
+  auto webPaintProperty =
+      AceType::DynamicCast<WebPaintProperty>(webPattern->CreatePaintProperty());
+  CHECK_NULL_RETURN(webPaintProperty, "");
+  return webPaintProperty->GetWebPaintData();
 }
 } // namespace OHOS::Ace::NG

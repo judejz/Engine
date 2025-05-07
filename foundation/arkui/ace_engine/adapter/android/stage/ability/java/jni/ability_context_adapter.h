@@ -29,34 +29,37 @@ namespace AbilityRuntime {
 namespace Platform {
 class AbilityContextAdapter {
 public:
-    AbilityContextAdapter();
-    ~AbilityContextAdapter();
+  AbilityContextAdapter();
+  ~AbilityContextAdapter();
 
-    static std::shared_ptr<AbilityContextAdapter> GetInstance();
-    void AddStageActivity(const std::string& instanceName, jobject stageActivity);
-    void RemoveStageActivity(const std::string& instanceName);
-    int32_t StartAbility(const std::string& instanceName, const AAFwk::Want& want);
-    int32_t DoAbilityForeground(const std::string &fullName);
-    int32_t DoAbilityBackground(const std::string &fullName);
-    void TerminateSelf(const std::string& instanceName);
-    void GetThreeElement(const std::string &fullName, std::string &bundleName,
-        std::string &moduleName, std::string &abilityName);
-    void GetNewFullName(const std::string &fullName, std::string &newFullName);
-    int32_t StartAbilityForResult(
-        const std::string& instanceName, const AAFwk::Want& want, int32_t requestCode);
-    int32_t TerminateAbilityWithResult(
-        const std::string& instanceName, const AAFwk::Want& resultWant, int32_t resultCode);
-    void SetPlatformBundleName(const std::string& platformBundleName);
-    std::string GetPlatformBundleName();
-    int32_t ReportDrawnCompleted(const std::string& instanceName);
+  static std::shared_ptr<AbilityContextAdapter> GetInstance();
+  void AddStageActivity(const std::string &instanceName, jobject stageActivity);
+  void RemoveStageActivity(const std::string &instanceName);
+  int32_t StartAbility(const std::string &instanceName,
+                       const AAFwk::Want &want);
+  int32_t DoAbilityForeground(const std::string &fullName);
+  int32_t DoAbilityBackground(const std::string &fullName);
+  void TerminateSelf(const std::string &instanceName);
+  void GetThreeElement(const std::string &fullName, std::string &bundleName,
+                       std::string &moduleName, std::string &abilityName);
+  void GetNewFullName(const std::string &fullName, std::string &newFullName);
+  int32_t StartAbilityForResult(const std::string &instanceName,
+                                const AAFwk::Want &want, int32_t requestCode);
+  int32_t TerminateAbilityWithResult(const std::string &instanceName,
+                                     const AAFwk::Want &resultWant,
+                                     int32_t resultCode);
+  void SetPlatformBundleName(const std::string &platformBundleName);
+  std::string GetPlatformBundleName();
+  int32_t ReportDrawnCompleted(const std::string &instanceName);
 
 private:
-    void ParseWant(
-        const AAFwk::Want& want, std::string& bundleName, std::string& activityName, std::string& wantParams);
-    static std::shared_ptr<AbilityContextAdapter> instance_;
-    static std::mutex mutex_;
-    std::unordered_map<std::string, Ace::Platform::JniEnvironment::JavaGlobalRef> jobjects_;
-    std::string platformBundleName_;
+  void ParseWant(const AAFwk::Want &want, std::string &bundleName,
+                 std::string &activityName, std::string &wantParams);
+  static std::shared_ptr<AbilityContextAdapter> instance_;
+  static std::mutex mutex_;
+  std::unordered_map<std::string, Ace::Platform::JniEnvironment::JavaGlobalRef>
+      jobjects_;
+  std::string platformBundleName_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

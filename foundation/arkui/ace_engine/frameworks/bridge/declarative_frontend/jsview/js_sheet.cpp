@@ -22,20 +22,19 @@
 
 namespace OHOS::Ace::Framework {
 
-void JSSheet::Create(const JSCallbackInfo& info)
-{
-    std::list<RefPtr<Component>> children;
-    RefPtr<SheetComponent> sheetComponent =
-        AceType::MakeRefPtr<OHOS::Ace::SheetComponent>(FlexAlign::FLEX_START, FlexAlign::CENTER, children);
-    ViewStackProcessor::GetInstance()->Push(sheetComponent);
+void JSSheet::Create(const JSCallbackInfo &info) {
+  std::list<RefPtr<Component>> children;
+  RefPtr<SheetComponent> sheetComponent =
+      AceType::MakeRefPtr<OHOS::Ace::SheetComponent>(
+          FlexAlign::FLEX_START, FlexAlign::CENTER, children);
+  ViewStackProcessor::GetInstance()->Push(sheetComponent);
 }
 
-void JSSheet::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSSheet>::Declare("Sheet");
-    MethodOptions opt = MethodOptions::NONE;
-    JSClass<JSSheet>::StaticMethod("create", &JSSheet::Create, opt);
-    JSClass<JSSheet>::InheritAndBind<JSViewAbstract>(globalObj);
+void JSSheet::JSBind(BindingTarget globalObj) {
+  JSClass<JSSheet>::Declare("Sheet");
+  MethodOptions opt = MethodOptions::NONE;
+  JSClass<JSSheet>::StaticMethod("create", &JSSheet::Create, opt);
+  JSClass<JSSheet>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 
 } // namespace OHOS::Ace::Framework

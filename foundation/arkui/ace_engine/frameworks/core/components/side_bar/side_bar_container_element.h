@@ -20,11 +20,11 @@
 
 namespace OHOS::Ace {
 class SideBarContainerElement : public StackElement {
-    DECLARE_ACE_TYPE(SideBarContainerElement, StackElement);
+  DECLARE_ACE_TYPE(SideBarContainerElement, StackElement);
 
 public:
-    void PerformBuild() override;
+  void PerformBuild() override;
 };
-}
+} // namespace OHOS::Ace
 
 #endif

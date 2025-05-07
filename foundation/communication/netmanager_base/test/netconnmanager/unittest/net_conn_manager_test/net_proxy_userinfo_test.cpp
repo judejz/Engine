@@ -28,15 +28,15 @@ namespace {
 constexpr const char *TEST_IPV4_ADDR = "127.0.0.1";
 constexpr const char *PROXY_NAME = "123456789";
 constexpr const int32_t PROXY_NAME_SIZE = 9;
-}
+} // namespace
 using namespace testing::ext;
 
 class NetProxyUserinfoTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void NetProxyUserinfoTest::SetUpTestCase() {}
@@ -47,19 +47,19 @@ void NetProxyUserinfoTest::SetUp() {}
 
 void NetProxyUserinfoTest::TearDown() {}
 
-HWTEST_F(NetProxyUserinfoTest, SaveHttpProxyUserAndPassTest001, TestSize.Level1)
-{
-    HttpProxy httpProxy = {TEST_IPV4_ADDR, 8080, {}};
-    HttpProxy httpProxyForGet = {TEST_IPV4_ADDR, 8080, {}};
-    SecureData name;
-    name.append(PROXY_NAME, PROXY_NAME_SIZE);
-    SecureData pwd;
-    pwd.append(PROXY_NAME, PROXY_NAME_SIZE);
-    httpProxy.SetUserName(name);
-    httpProxy.SetPassword(pwd);
-    NetProxyUserinfo::GetInstance().SaveHttpProxyHostPass(httpProxy);
-    NetProxyUserinfo::GetInstance().GetHttpProxyHostPass(httpProxyForGet);
-    EXPECT_EQ(httpProxyForGet.GetUsername().empty(), false);
+HWTEST_F(NetProxyUserinfoTest, SaveHttpProxyUserAndPassTest001,
+         TestSize.Level1) {
+  HttpProxy httpProxy = {TEST_IPV4_ADDR, 8080, {}};
+  HttpProxy httpProxyForGet = {TEST_IPV4_ADDR, 8080, {}};
+  SecureData name;
+  name.append(PROXY_NAME, PROXY_NAME_SIZE);
+  SecureData pwd;
+  pwd.append(PROXY_NAME, PROXY_NAME_SIZE);
+  httpProxy.SetUserName(name);
+  httpProxy.SetPassword(pwd);
+  NetProxyUserinfo::GetInstance().SaveHttpProxyHostPass(httpProxy);
+  NetProxyUserinfo::GetInstance().GetHttpProxyHostPass(httpProxyForGet);
+  EXPECT_EQ(httpProxyForGet.GetUsername().empty(), false);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

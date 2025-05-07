@@ -20,11 +20,11 @@
 namespace OHOS::Rosen {
 class RSAppStateListener : public Memory::AppStateSubscriber {
 public:
-    RSAppStateListener();
-    ~RSAppStateListener();
+  RSAppStateListener();
+  ~RSAppStateListener();
 
-    void OnTrim(Memory::SystemMemoryLevel level) override;
-    void ForceReclaim(int32_t pid, int32_t uid) override;
+  void OnTrim(Memory::SystemMemoryLevel level) override;
+  void ForceReclaim(int32_t pid, int32_t uid) override;
 };
 
 } // namespace OHOS::Rosen

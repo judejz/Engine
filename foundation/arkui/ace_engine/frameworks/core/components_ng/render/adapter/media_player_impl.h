@@ -24,52 +24,56 @@
 
 namespace OHOS::Ace::NG {
 class MediaPlayerImpl : public MediaPlayer, public ExtSurfaceCallbackInterface {
-    DECLARE_ACE_TYPE(MediaPlayerImpl, NG::MediaPlayer)
+  DECLARE_ACE_TYPE(MediaPlayerImpl, NG::MediaPlayer)
 public:
-    MediaPlayerImpl() = default;
-    ~MediaPlayerImpl() override;
+  MediaPlayerImpl() = default;
+  ~MediaPlayerImpl() override;
 
-    void CreateMediaPlayer() override;
-    void ResetMediaPlayer() override;
-    bool IsMediaPlayerValid() override;
-    void SetVolume(float leftVolume, float rightVolume) override;
-    bool SetSource(const std::string& src) override;
-    void SetRenderSurface(const RefPtr<RenderSurface>& renderSurface) override;
-    void RegisterMediaPlayerEvent(PositionUpdatedEvent&& positionUpdatedEvent, StateChangedEvent&& stateChangedEvent,
-        CommonEvent&& errorEvent, CommonEvent&& resolutionChangeEvent, CommonEvent&& startRenderFrameEvent) override;
-    void RegisterTextureEvent(TextureRefreshEnVent&& textureRefreshEvent) override;
-    int32_t GetDuration(int32_t& duration) override;
-    int32_t GetVideoWidth() override;
-    int32_t GetVideoHeight() override;
-    int32_t SetLooping(bool loop) override;
-    int32_t SetPlaybackSpeed(float speed) override;
-    int32_t SetSurface() override;
-    int32_t PrepareAsync() override;
-    bool IsPlaying() override;
-    int32_t Play() override;
-    int32_t Pause() override;
-    int32_t Stop() override;
-    int32_t Seek(int32_t mSeconds, OHOS::Ace::SeekMode mode) override;
-    int32_t FullScreenChange(bool isFullScreen) override;
+  void CreateMediaPlayer() override;
+  void ResetMediaPlayer() override;
+  bool IsMediaPlayerValid() override;
+  void SetVolume(float leftVolume, float rightVolume) override;
+  bool SetSource(const std::string &src) override;
+  void SetRenderSurface(const RefPtr<RenderSurface> &renderSurface) override;
+  void RegisterMediaPlayerEvent(PositionUpdatedEvent &&positionUpdatedEvent,
+                                StateChangedEvent &&stateChangedEvent,
+                                CommonEvent &&errorEvent,
+                                CommonEvent &&resolutionChangeEvent,
+                                CommonEvent &&startRenderFrameEvent) override;
+  void
+  RegisterTextureEvent(TextureRefreshEnVent &&textureRefreshEvent) override;
+  int32_t GetDuration(int32_t &duration) override;
+  int32_t GetVideoWidth() override;
+  int32_t GetVideoHeight() override;
+  int32_t SetLooping(bool loop) override;
+  int32_t SetPlaybackSpeed(float speed) override;
+  int32_t SetSurface() override;
+  int32_t PrepareAsync() override;
+  bool IsPlaying() override;
+  int32_t Play() override;
+  int32_t Pause() override;
+  int32_t Stop() override;
+  int32_t Seek(int32_t mSeconds, OHOS::Ace::SeekMode mode) override;
+  int32_t FullScreenChange(bool isFullScreen) override;
 
-    void ProcessSurfaceCreate() override;
-    void ProcessSurfaceChange(int32_t width, int32_t height) override;
-    void ProcessSurfaceDestroy() override {}
-    void ProcessTextureRefresh(int32_t instanceId, int64_t textureId) override;
+  void ProcessSurfaceCreate() override;
+  void ProcessSurfaceChange(int32_t width, int32_t height) override;
+  void ProcessSurfaceDestroy() override {}
+  void ProcessTextureRefresh(int32_t instanceId, int64_t textureId) override;
 
 private:
-    void InitListener();
+  void InitListener();
 
-    RefPtr<Player> player_;
-    WeakPtr<RenderSurface> renderSurface_;
-    PositionUpdatedEvent positionUpdateCallback_;
-    StateChangedEvent stateChangeCallback_;
-    CommonEvent errorCallback_;
-    CommonEvent resolutionChangeCallback_;
-    CommonEvent startRenderFrameCallback_;
-    TextureRefreshEnVent textureRefreshCallback_;
+  RefPtr<Player> player_;
+  WeakPtr<RenderSurface> renderSurface_;
+  PositionUpdatedEvent positionUpdateCallback_;
+  StateChangedEvent stateChangeCallback_;
+  CommonEvent errorCallback_;
+  CommonEvent resolutionChangeCallback_;
+  CommonEvent startRenderFrameCallback_;
+  TextureRefreshEnVent textureRefreshCallback_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(MediaPlayerImpl);
+  ACE_DISALLOW_COPY_AND_MOVE(MediaPlayerImpl);
 };
 
 } // namespace OHOS::Ace::NG

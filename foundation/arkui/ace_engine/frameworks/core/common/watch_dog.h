@@ -24,24 +24,25 @@ namespace OHOS::Ace {
 class ThreadWatcher;
 
 struct Watchers {
-    RefPtr<ThreadWatcher> jsWatcher;
-    RefPtr<ThreadWatcher> uiWatcher;
+  RefPtr<ThreadWatcher> jsWatcher;
+  RefPtr<ThreadWatcher> uiWatcher;
 };
 
 class WatchDog final : public Referenced {
 public:
-    WatchDog();
-    ~WatchDog() override;
+  WatchDog();
+  ~WatchDog() override;
 
-    void Register(int32_t instanceId, const RefPtr<TaskExecutor>& taskExecutor, bool useUIAsJSThread);
-    void Unregister(int32_t instanceId);
-    void BuriedBomb(int32_t instanceId, uint64_t bombId);
-    void DefusingBomb(int32_t instanceId);
+  void Register(int32_t instanceId, const RefPtr<TaskExecutor> &taskExecutor,
+                bool useUIAsJSThread);
+  void Unregister(int32_t instanceId);
+  void BuriedBomb(int32_t instanceId, uint64_t bombId);
+  void DefusingBomb(int32_t instanceId);
 
 private:
-    std::unordered_map<int32_t, Watchers> watchMap_;
+  std::unordered_map<int32_t, Watchers> watchMap_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(WatchDog);
+  ACE_DISALLOW_COPY_AND_MOVE(WatchDog);
 };
 
 } // namespace OHOS::Ace

@@ -13,64 +13,67 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "pipeline/rs_divided_render_util.h"
 #include "pipeline/rs_render_engine.h"
-#include "rs_test_util.h"
 #include "pipeline/rs_surface_capture_task.h"
+#include "pipeline/rs_uni_render_engine.h"
 #include "pipeline/rs_uni_render_judgement.h"
 #include "recording/recording_canvas.h"
-#include "pipeline/rs_uni_render_engine.h"
+#include "rs_test_util.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
 
 namespace {
-    constexpr float DEFAULT_BOUNDS_WIDTH = 100.f;
-    constexpr uint32_t DEFAULT_CANVAS_WIDTH = 800;
-    constexpr uint32_t DEFAULT_CANVAS_HEIGHT = 600;
-    constexpr uint32_t DEFAULT_DRAWING_CANVAS_WIDTH = 10;
-    constexpr uint32_t DEFAULT_DRAWING_CANVAS_HEIGHT = 10;
-}
+constexpr float DEFAULT_BOUNDS_WIDTH = 100.f;
+constexpr uint32_t DEFAULT_CANVAS_WIDTH = 800;
+constexpr uint32_t DEFAULT_CANVAS_HEIGHT = 600;
+constexpr uint32_t DEFAULT_DRAWING_CANVAS_WIDTH = 10;
+constexpr uint32_t DEFAULT_DRAWING_CANVAS_HEIGHT = 10;
+} // namespace
 
 namespace OHOS::Rosen {
 class RSRenderEngineTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 std::shared_ptr<RSSurfaceCaptureVisitor> visitor_;
 std::shared_ptr<Drawing::Canvas> drawingCanvas_;
 std::shared_ptr<Drawing::RecordingCanvas> drawingRecordingCanvas_ = nullptr;
 
-void RSRenderEngineTest::SetUpTestCase()
-{
-    drawingCanvas_ = std::make_shared<Drawing::Canvas>(DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT);
-    bool isUnirender = RSUniRenderJudgement::IsUniRender();
-    RSSurfaceCaptureConfig captureConfig;
-    visitor_ = std::make_shared<RSSurfaceCaptureVisitor>(captureConfig, isUnirender);
-    if (visitor_ == nullptr) {
-        return;
-    }
-    visitor_->renderEngine_ = std::make_shared<RSUniRenderEngine>();
-    visitor_->renderEngine_->Init();
-    if (RSSystemProperties::GetGpuApiType() != GpuApiType::VULKAN &&
-        RSSystemProperties::GetGpuApiType() != GpuApiType::DDGR) {
-        visitor_->canvas_ = std::make_unique<RSPaintFilterCanvas>(drawingCanvas_.get());
-    } else {
-        const int canvasWidth = 10;
-        const int canvasHeight = 10;
-        drawingRecordingCanvas_ = std::make_shared<Drawing::RecordingCanvas>(canvasWidth, canvasHeight);
-        visitor_->canvas_ = std::make_unique<RSPaintFilterCanvas>(drawingRecordingCanvas_.get());
-    }
+void RSRenderEngineTest::SetUpTestCase() {
+  drawingCanvas_ = std::make_shared<Drawing::Canvas>(DEFAULT_CANVAS_WIDTH,
+                                                     DEFAULT_CANVAS_HEIGHT);
+  bool isUnirender = RSUniRenderJudgement::IsUniRender();
+  RSSurfaceCaptureConfig captureConfig;
+  visitor_ =
+      std::make_shared<RSSurfaceCaptureVisitor>(captureConfig, isUnirender);
+  if (visitor_ == nullptr) {
+    return;
+  }
+  visitor_->renderEngine_ = std::make_shared<RSUniRenderEngine>();
+  visitor_->renderEngine_->Init();
+  if (RSSystemProperties::GetGpuApiType() != GpuApiType::VULKAN &&
+      RSSystemProperties::GetGpuApiType() != GpuApiType::DDGR) {
+    visitor_->canvas_ =
+        std::make_unique<RSPaintFilterCanvas>(drawingCanvas_.get());
+  } else {
+    const int canvasWidth = 10;
+    const int canvasHeight = 10;
+    drawingRecordingCanvas_ =
+        std::make_shared<Drawing::RecordingCanvas>(canvasWidth, canvasHeight);
+    visitor_->canvas_ =
+        std::make_unique<RSPaintFilterCanvas>(drawingRecordingCanvas_.get());
+  }
 }
-void RSRenderEngineTest::TearDownTestCase()
-{
-    visitor_ = nullptr;
-    drawingCanvas_ = nullptr;
+void RSRenderEngineTest::TearDownTestCase() {
+  visitor_ = nullptr;
+  drawingCanvas_ = nullptr;
 }
 void RSRenderEngineTest::SetUp() {}
 
@@ -82,28 +85,31 @@ void RSRenderEngineTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issueI6R34I
  */
-HWTEST_F(RSRenderEngineTest, DrawSurfaceNodeWithParams001, TestSize.Level1)
-{
-    auto renderEngine = std::make_shared<RSRenderEngine>();
-    renderEngine->Init();
-    auto drawingCanvas = std::make_unique<Drawing::Canvas>(DEFAULT_DRAWING_CANVAS_WIDTH, DEFAULT_DRAWING_CANVAS_HEIGHT);
-    std::shared_ptr<RSPaintFilterCanvas> canvas = nullptr;
-    if (Drawing::SystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
-        Drawing::SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        auto drawingRecordingCanvas =
-            std::make_unique<Drawing::RecordingCanvas>(DEFAULT_DRAWING_CANVAS_WIDTH, DEFAULT_DRAWING_CANVAS_HEIGHT);
-        drawingRecordingCanvas->SetGrRecordingContext(renderEngine->GetRenderContext()->GetSharedDrGPUContext());
-        canvas = std::make_shared<RSPaintFilterCanvas>(drawingRecordingCanvas.release());
-    } else {
-        canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
-    }
-    if (!RSUniRenderJudgement::IsUniRender()) {
-        auto node = RSTestUtil::CreateSurfaceNodeWithBuffer();
-        auto param = RSDividedRenderUtil::CreateBufferDrawParam(*node);
-        param.useCPU = true;
-        renderEngine->DrawSurfaceNodeWithParams(*canvas, *node, param, nullptr, nullptr);
-    }
-    ASSERT_NE(canvas, nullptr);
+HWTEST_F(RSRenderEngineTest, DrawSurfaceNodeWithParams001, TestSize.Level1) {
+  auto renderEngine = std::make_shared<RSRenderEngine>();
+  renderEngine->Init();
+  auto drawingCanvas = std::make_unique<Drawing::Canvas>(
+      DEFAULT_DRAWING_CANVAS_WIDTH, DEFAULT_DRAWING_CANVAS_HEIGHT);
+  std::shared_ptr<RSPaintFilterCanvas> canvas = nullptr;
+  if (Drawing::SystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
+      Drawing::SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    auto drawingRecordingCanvas = std::make_unique<Drawing::RecordingCanvas>(
+        DEFAULT_DRAWING_CANVAS_WIDTH, DEFAULT_DRAWING_CANVAS_HEIGHT);
+    drawingRecordingCanvas->SetGrRecordingContext(
+        renderEngine->GetRenderContext()->GetSharedDrGPUContext());
+    canvas =
+        std::make_shared<RSPaintFilterCanvas>(drawingRecordingCanvas.release());
+  } else {
+    canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
+  }
+  if (!RSUniRenderJudgement::IsUniRender()) {
+    auto node = RSTestUtil::CreateSurfaceNodeWithBuffer();
+    auto param = RSDividedRenderUtil::CreateBufferDrawParam(*node);
+    param.useCPU = true;
+    renderEngine->DrawSurfaceNodeWithParams(*canvas, *node, param, nullptr,
+                                            nullptr);
+  }
+  ASSERT_NE(canvas, nullptr);
 }
 
 /**
@@ -112,28 +118,31 @@ HWTEST_F(RSRenderEngineTest, DrawSurfaceNodeWithParams001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6R34I
  */
-HWTEST_F(RSRenderEngineTest, DrawSurfaceNodeWithParams002, TestSize.Level1)
-{
-    auto renderEngine = std::make_shared<RSRenderEngine>();
-    renderEngine->Init();
-    auto drawingCanvas = std::make_unique<Drawing::Canvas>(DEFAULT_DRAWING_CANVAS_WIDTH, DEFAULT_DRAWING_CANVAS_HEIGHT);
-    std::shared_ptr<RSPaintFilterCanvas> canvas = nullptr;
-    if (Drawing::SystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
-        Drawing::SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        auto drawingRecordingCanvas =
-            std::make_unique<Drawing::RecordingCanvas>(DEFAULT_DRAWING_CANVAS_WIDTH, DEFAULT_DRAWING_CANVAS_HEIGHT);
-        drawingRecordingCanvas->SetGrRecordingContext(renderEngine->GetRenderContext()->GetSharedDrGPUContext());
-        canvas = std::make_shared<RSPaintFilterCanvas>(drawingRecordingCanvas.release());
-    } else {
-        canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
-    }
-    if (!RSUniRenderJudgement::IsUniRender()) {
-        auto node = RSTestUtil::CreateSurfaceNodeWithBuffer();
-        auto param = RSDividedRenderUtil::CreateBufferDrawParam(*node);
-        param.useCPU = true;
-        renderEngine->DrawSurfaceNodeWithParams(*canvas, *node, param, nullptr, nullptr);
-    }
-    ASSERT_NE(canvas, nullptr);
+HWTEST_F(RSRenderEngineTest, DrawSurfaceNodeWithParams002, TestSize.Level1) {
+  auto renderEngine = std::make_shared<RSRenderEngine>();
+  renderEngine->Init();
+  auto drawingCanvas = std::make_unique<Drawing::Canvas>(
+      DEFAULT_DRAWING_CANVAS_WIDTH, DEFAULT_DRAWING_CANVAS_HEIGHT);
+  std::shared_ptr<RSPaintFilterCanvas> canvas = nullptr;
+  if (Drawing::SystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
+      Drawing::SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    auto drawingRecordingCanvas = std::make_unique<Drawing::RecordingCanvas>(
+        DEFAULT_DRAWING_CANVAS_WIDTH, DEFAULT_DRAWING_CANVAS_HEIGHT);
+    drawingRecordingCanvas->SetGrRecordingContext(
+        renderEngine->GetRenderContext()->GetSharedDrGPUContext());
+    canvas =
+        std::make_shared<RSPaintFilterCanvas>(drawingRecordingCanvas.release());
+  } else {
+    canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
+  }
+  if (!RSUniRenderJudgement::IsUniRender()) {
+    auto node = RSTestUtil::CreateSurfaceNodeWithBuffer();
+    auto param = RSDividedRenderUtil::CreateBufferDrawParam(*node);
+    param.useCPU = true;
+    renderEngine->DrawSurfaceNodeWithParams(*canvas, *node, param, nullptr,
+                                            nullptr);
+  }
+  ASSERT_NE(canvas, nullptr);
 }
 
 /**
@@ -142,134 +151,147 @@ HWTEST_F(RSRenderEngineTest, DrawSurfaceNodeWithParams002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6R34I
  */
-HWTEST_F(RSRenderEngineTest, DrawLayers001, TestSize.Level1)
-{
-    auto renderEngine = std::make_shared<RSRenderEngine>();
-    renderEngine->Init();
-    auto drawingCanvas = std::make_unique<Drawing::Canvas>(DEFAULT_DRAWING_CANVAS_WIDTH, DEFAULT_DRAWING_CANVAS_HEIGHT);
-    std::shared_ptr<RSPaintFilterCanvas> canvas = nullptr;
-    if (Drawing::SystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
-        Drawing::SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        auto drawingRecordingCanvas =
-            std::make_unique<Drawing::RecordingCanvas>(DEFAULT_DRAWING_CANVAS_WIDTH, DEFAULT_DRAWING_CANVAS_HEIGHT);
-        drawingRecordingCanvas->SetGrRecordingContext(renderEngine->GetRenderContext()->GetSharedDrGPUContext());
-        canvas = std::make_shared<RSPaintFilterCanvas>(drawingRecordingCanvas.release());
-    } else {
-        canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
-    }
-    std::vector<LayerInfoPtr> layers;
-    layers.emplace_back(nullptr);
-    LayerInfoPtr layer1 = HdiLayerInfo::CreateHdiLayerInfo();
-    layer1->SetCompositionType(GraphicCompositionType::GRAPHIC_COMPOSITION_DEVICE);
-    layers.emplace_back(layer1);
-    LayerInfoPtr layer2 = HdiLayerInfo::CreateHdiLayerInfo();
-    layer2->SetCompositionType(GraphicCompositionType::GRAPHIC_COMPOSITION_DEVICE_CLEAR);
-    layers.emplace_back(layer2);
-    LayerInfoPtr layer3 = HdiLayerInfo::CreateHdiLayerInfo();
-    layer3->SetCompositionType(GraphicCompositionType::GRAPHIC_COMPOSITION_CLIENT);
-    layers.emplace_back(layer3);
-    renderEngine->DrawLayers(*canvas, layers, false);
-    ASSERT_NE(canvas, nullptr);
+HWTEST_F(RSRenderEngineTest, DrawLayers001, TestSize.Level1) {
+  auto renderEngine = std::make_shared<RSRenderEngine>();
+  renderEngine->Init();
+  auto drawingCanvas = std::make_unique<Drawing::Canvas>(
+      DEFAULT_DRAWING_CANVAS_WIDTH, DEFAULT_DRAWING_CANVAS_HEIGHT);
+  std::shared_ptr<RSPaintFilterCanvas> canvas = nullptr;
+  if (Drawing::SystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
+      Drawing::SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    auto drawingRecordingCanvas = std::make_unique<Drawing::RecordingCanvas>(
+        DEFAULT_DRAWING_CANVAS_WIDTH, DEFAULT_DRAWING_CANVAS_HEIGHT);
+    drawingRecordingCanvas->SetGrRecordingContext(
+        renderEngine->GetRenderContext()->GetSharedDrGPUContext());
+    canvas =
+        std::make_shared<RSPaintFilterCanvas>(drawingRecordingCanvas.release());
+  } else {
+    canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
+  }
+  std::vector<LayerInfoPtr> layers;
+  layers.emplace_back(nullptr);
+  LayerInfoPtr layer1 = HdiLayerInfo::CreateHdiLayerInfo();
+  layer1->SetCompositionType(
+      GraphicCompositionType::GRAPHIC_COMPOSITION_DEVICE);
+  layers.emplace_back(layer1);
+  LayerInfoPtr layer2 = HdiLayerInfo::CreateHdiLayerInfo();
+  layer2->SetCompositionType(
+      GraphicCompositionType::GRAPHIC_COMPOSITION_DEVICE_CLEAR);
+  layers.emplace_back(layer2);
+  LayerInfoPtr layer3 = HdiLayerInfo::CreateHdiLayerInfo();
+  layer3->SetCompositionType(
+      GraphicCompositionType::GRAPHIC_COMPOSITION_CLIENT);
+  layers.emplace_back(layer3);
+  renderEngine->DrawLayers(*canvas, layers, false);
+  ASSERT_NE(canvas, nullptr);
 }
 
 /**
  * @tc.name: DrawWithParams001
- * @tc.desc: test DrawWithParams when preProcessFunc and postProcessFunc are null
+ * @tc.desc: test DrawWithParams when preProcessFunc and postProcessFunc are
+ * null
  * @tc.type: FUNC
  * @tc.require: issueI6R34I
  */
-HWTEST_F(RSRenderEngineTest, DrawWithParams001, TestSize.Level1)
-{
-    if (!RSUniRenderJudgement::IsUniRender()) {
-        auto renderEngine = std::make_shared<RSRenderEngine>();
-        std::shared_ptr<Drawing::RecordingCanvas> drawingRecordingCanvas = nullptr;
-        std::unique_ptr<Drawing::Canvas> drawingCanvas =
-            std::make_unique<Drawing::Canvas>(DEFAULT_DRAWING_CANVAS_WIDTH, DEFAULT_DRAWING_CANVAS_HEIGHT);
-        std::shared_ptr<RSPaintFilterCanvas> canvas = nullptr;
-        if (RSSystemProperties::GetGpuApiType() != GpuApiType::VULKAN &&
-            RSSystemProperties::GetGpuApiType() != GpuApiType::DDGR) {
-            canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
-        } else {
-            renderEngine->Init();
-            const int canvasWidth = 10;
-            const int canvasHeight = 10;
-            drawingRecordingCanvas = std::make_shared<Drawing::RecordingCanvas>(canvasWidth, canvasHeight);
-            drawingRecordingCanvas->SetGrRecordingContext(renderEngine->GetRenderContext()->GetSharedDrGPUContext());
-            visitor_->canvas_ = std::make_unique<RSPaintFilterCanvas>(std::move(drawingRecordingCanvas).get());
-        }
-        auto node = RSTestUtil::CreateSurfaceNodeWithBuffer();
-        auto param = RSDividedRenderUtil::CreateBufferDrawParam(*node);
-        param.useCPU = true;
-        renderEngine->DrawWithParams(*canvas, param, nullptr, nullptr);
+HWTEST_F(RSRenderEngineTest, DrawWithParams001, TestSize.Level1) {
+  if (!RSUniRenderJudgement::IsUniRender()) {
+    auto renderEngine = std::make_shared<RSRenderEngine>();
+    std::shared_ptr<Drawing::RecordingCanvas> drawingRecordingCanvas = nullptr;
+    std::unique_ptr<Drawing::Canvas> drawingCanvas =
+        std::make_unique<Drawing::Canvas>(DEFAULT_DRAWING_CANVAS_WIDTH,
+                                          DEFAULT_DRAWING_CANVAS_HEIGHT);
+    std::shared_ptr<RSPaintFilterCanvas> canvas = nullptr;
+    if (RSSystemProperties::GetGpuApiType() != GpuApiType::VULKAN &&
+        RSSystemProperties::GetGpuApiType() != GpuApiType::DDGR) {
+      canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
+    } else {
+      renderEngine->Init();
+      const int canvasWidth = 10;
+      const int canvasHeight = 10;
+      drawingRecordingCanvas =
+          std::make_shared<Drawing::RecordingCanvas>(canvasWidth, canvasHeight);
+      drawingRecordingCanvas->SetGrRecordingContext(
+          renderEngine->GetRenderContext()->GetSharedDrGPUContext());
+      visitor_->canvas_ = std::make_unique<RSPaintFilterCanvas>(
+          std::move(drawingRecordingCanvas).get());
     }
+    auto node = RSTestUtil::CreateSurfaceNodeWithBuffer();
+    auto param = RSDividedRenderUtil::CreateBufferDrawParam(*node);
+    param.useCPU = true;
+    renderEngine->DrawWithParams(*canvas, param, nullptr, nullptr);
+  }
 }
 
 /**
  * @tc.name: DrawWithParams002
  * @tc.desc: test DrawWithParams when param.setColorDilter are false
  * @tc.type: FUNC
- * @tc.require: 
+ * @tc.require:
  */
-HWTEST_F(RSRenderEngineTest, DrawWithParams002, TestSize.Level1)
-{
-    auto renderEngine = std::make_shared<RSRenderEngine>();
-    std::unique_ptr<Drawing::Canvas> drawingCanvas = std::make_unique<Drawing::Canvas>(10, 10);
-    std::shared_ptr<RSPaintFilterCanvas> canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
-    auto node = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    auto param = RSDividedRenderUtil::CreateBufferDrawParam(*node);
-    param.setColorFilter = false;
-    renderEngine->DrawWithParams(*canvas, param, nullptr, nullptr);
+HWTEST_F(RSRenderEngineTest, DrawWithParams002, TestSize.Level1) {
+  auto renderEngine = std::make_shared<RSRenderEngine>();
+  std::unique_ptr<Drawing::Canvas> drawingCanvas =
+      std::make_unique<Drawing::Canvas>(10, 10);
+  std::shared_ptr<RSPaintFilterCanvas> canvas =
+      std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
+  auto node = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  auto param = RSDividedRenderUtil::CreateBufferDrawParam(*node);
+  param.setColorFilter = false;
+  renderEngine->DrawWithParams(*canvas, param, nullptr, nullptr);
 }
 
 /**
  * @tc.name: DrawWithParams003
  * @tc.desc: test DrawWithParams when param.setColorDilter are true
  * @tc.type: FUNC
- * @tc.require: 
+ * @tc.require:
  */
-HWTEST_F(RSRenderEngineTest, DrawWithParams003, TestSize.Level1)
-{
-    auto renderEngine = std::make_shared<RSRenderEngine>();
-    std::unique_ptr<Drawing::Canvas> drawingCanvas = std::make_unique<Drawing::Canvas>(10, 10);
-    std::shared_ptr<RSPaintFilterCanvas> canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
-    auto node = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    auto param = RSDividedRenderUtil::CreateBufferDrawParam(*node);
-    param.setColorFilter = true;
-    renderEngine->DrawWithParams(*canvas, param, nullptr, nullptr);
+HWTEST_F(RSRenderEngineTest, DrawWithParams003, TestSize.Level1) {
+  auto renderEngine = std::make_shared<RSRenderEngine>();
+  std::unique_ptr<Drawing::Canvas> drawingCanvas =
+      std::make_unique<Drawing::Canvas>(10, 10);
+  std::shared_ptr<RSPaintFilterCanvas> canvas =
+      std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
+  auto node = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  auto param = RSDividedRenderUtil::CreateBufferDrawParam(*node);
+  param.setColorFilter = true;
+  renderEngine->DrawWithParams(*canvas, param, nullptr, nullptr);
 }
 
 /**
  * @tc.name: DrawWithParams004
  * @tc.desc: test DrawWithParams when param.useCPU are true
  * @tc.type: FUNC
- * @tc.require: 
+ * @tc.require:
  */
-HWTEST_F(RSRenderEngineTest, DrawWithParams004, TestSize.Level1)
-{
-    auto renderEngine = std::make_shared<RSRenderEngine>();
-    std::unique_ptr<Drawing::Canvas> drawingCanvas = std::make_unique<Drawing::Canvas>(10, 10);
-    std::shared_ptr<RSPaintFilterCanvas> canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
-    auto node = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    auto param = RSDividedRenderUtil::CreateBufferDrawParam(*node);
-    param.useCPU = true;
-    renderEngine->DrawWithParams(*canvas, param, nullptr, nullptr);
+HWTEST_F(RSRenderEngineTest, DrawWithParams004, TestSize.Level1) {
+  auto renderEngine = std::make_shared<RSRenderEngine>();
+  std::unique_ptr<Drawing::Canvas> drawingCanvas =
+      std::make_unique<Drawing::Canvas>(10, 10);
+  std::shared_ptr<RSPaintFilterCanvas> canvas =
+      std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
+  auto node = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  auto param = RSDividedRenderUtil::CreateBufferDrawParam(*node);
+  param.useCPU = true;
+  renderEngine->DrawWithParams(*canvas, param, nullptr, nullptr);
 }
 
 /**
  * @tc.name: DrawWithParams005
  * @tc.desc: test DrawWithParams when param.useCPU are true
  * @tc.type: FUNC
- * @tc.require: 
+ * @tc.require:
  */
-HWTEST_F(RSRenderEngineTest, DrawWithParams005, TestSize.Level1)
-{
-    auto renderEngine = std::make_shared<RSRenderEngine>();
-    std::unique_ptr<Drawing::Canvas> drawingCanvas = std::make_unique<Drawing::Canvas>(10, 10);
-    std::shared_ptr<RSPaintFilterCanvas> canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
-    auto node = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    auto param = RSDividedRenderUtil::CreateBufferDrawParam(*node);
-    param.useCPU = false;
-    renderEngine->DrawWithParams(*canvas, param, nullptr, nullptr);
+HWTEST_F(RSRenderEngineTest, DrawWithParams005, TestSize.Level1) {
+  auto renderEngine = std::make_shared<RSRenderEngine>();
+  std::unique_ptr<Drawing::Canvas> drawingCanvas =
+      std::make_unique<Drawing::Canvas>(10, 10);
+  std::shared_ptr<RSPaintFilterCanvas> canvas =
+      std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
+  auto node = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  auto param = RSDividedRenderUtil::CreateBufferDrawParam(*node);
+  param.useCPU = false;
+  renderEngine->DrawWithParams(*canvas, param, nullptr, nullptr);
 }
 
 /**
@@ -278,17 +300,18 @@ HWTEST_F(RSRenderEngineTest, DrawWithParams005, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6R34I
  */
-HWTEST_F(RSRenderEngineTest, RSSurfaceNodeCommonPreProcess, TestSize.Level1)
-{
-    if (!RSUniRenderJudgement::IsUniRender()) {
-        auto renderEngine = std::make_shared<RSRenderEngine>();
-        std::unique_ptr<Drawing::Canvas> drawingCanvas = std::make_unique<Drawing::Canvas>(10, 10);
-        std::shared_ptr<RSPaintFilterCanvas> canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
-        auto node = RSTestUtil::CreateSurfaceNodeWithBuffer();
-        auto param = RSDividedRenderUtil::CreateBufferDrawParam(*node);
-        renderEngine->RSSurfaceNodeCommonPreProcess(*node, *canvas, param);
-        ASSERT_NE(canvas, nullptr);
-    }
+HWTEST_F(RSRenderEngineTest, RSSurfaceNodeCommonPreProcess, TestSize.Level1) {
+  if (!RSUniRenderJudgement::IsUniRender()) {
+    auto renderEngine = std::make_shared<RSRenderEngine>();
+    std::unique_ptr<Drawing::Canvas> drawingCanvas =
+        std::make_unique<Drawing::Canvas>(10, 10);
+    std::shared_ptr<RSPaintFilterCanvas> canvas =
+        std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
+    auto node = RSTestUtil::CreateSurfaceNodeWithBuffer();
+    auto param = RSDividedRenderUtil::CreateBufferDrawParam(*node);
+    renderEngine->RSSurfaceNodeCommonPreProcess(*node, *canvas, param);
+    ASSERT_NE(canvas, nullptr);
+  }
 }
 
 /**
@@ -297,17 +320,18 @@ HWTEST_F(RSRenderEngineTest, RSSurfaceNodeCommonPreProcess, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6R34I
  */
-HWTEST_F(RSRenderEngineTest, RSSurfaceNodeCommonPostProcess, TestSize.Level1)
-{
-    if (!RSUniRenderJudgement::IsUniRender()) {
-        auto renderEngine = std::make_shared<RSRenderEngine>();
-        std::unique_ptr<Drawing::Canvas> drawingCanvas = std::make_unique<Drawing::Canvas>(10, 10);
-        std::shared_ptr<RSPaintFilterCanvas> canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
-        auto node = RSTestUtil::CreateSurfaceNodeWithBuffer();
-        auto param = RSDividedRenderUtil::CreateBufferDrawParam(*node);
-        renderEngine->RSSurfaceNodeCommonPostProcess(*node, *canvas, param);
-        ASSERT_NE(canvas, nullptr);
-    }
+HWTEST_F(RSRenderEngineTest, RSSurfaceNodeCommonPostProcess, TestSize.Level1) {
+  if (!RSUniRenderJudgement::IsUniRender()) {
+    auto renderEngine = std::make_shared<RSRenderEngine>();
+    std::unique_ptr<Drawing::Canvas> drawingCanvas =
+        std::make_unique<Drawing::Canvas>(10, 10);
+    std::shared_ptr<RSPaintFilterCanvas> canvas =
+        std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
+    auto node = RSTestUtil::CreateSurfaceNodeWithBuffer();
+    auto param = RSDividedRenderUtil::CreateBufferDrawParam(*node);
+    renderEngine->RSSurfaceNodeCommonPostProcess(*node, *canvas, param);
+    ASSERT_NE(canvas, nullptr);
+  }
 }
 
 /**
@@ -316,16 +340,16 @@ HWTEST_F(RSRenderEngineTest, RSSurfaceNodeCommonPostProcess, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6R34I
  */
-HWTEST_F(RSRenderEngineTest, ClipHoleForLayer, TestSize.Level1)
-{
-    auto renderEngine = std::make_shared<RSRenderEngine>();
-    renderEngine->Init();
-    auto drawingCanvas = std::make_unique<Drawing::Canvas>(DEFAULT_DRAWING_CANVAS_WIDTH, DEFAULT_DRAWING_CANVAS_HEIGHT);
-    std::shared_ptr<RSPaintFilterCanvas> canvas = nullptr;
-    canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
-    auto node = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    renderEngine->ClipHoleForLayer(*canvas, *node);
-    ASSERT_NE(canvas, nullptr);
+HWTEST_F(RSRenderEngineTest, ClipHoleForLayer, TestSize.Level1) {
+  auto renderEngine = std::make_shared<RSRenderEngine>();
+  renderEngine->Init();
+  auto drawingCanvas = std::make_unique<Drawing::Canvas>(
+      DEFAULT_DRAWING_CANVAS_WIDTH, DEFAULT_DRAWING_CANVAS_HEIGHT);
+  std::shared_ptr<RSPaintFilterCanvas> canvas = nullptr;
+  canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
+  auto node = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  renderEngine->ClipHoleForLayer(*canvas, *node);
+  ASSERT_NE(canvas, nullptr);
 }
 
 /**
@@ -334,13 +358,12 @@ HWTEST_F(RSRenderEngineTest, ClipHoleForLayer, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6R34I
  */
-HWTEST_F(RSRenderEngineTest, SetColorFilterModeToPaint, TestSize.Level1)
-{
-    auto renderEngine = std::make_shared<RSRenderEngine>();
-    renderEngine->Init();
-    std::unique_ptr<Drawing::Brush> brush = std::make_unique<Drawing::Brush>();
-    renderEngine->SetColorFilterModeToPaint(*brush);
-    ASSERT_NE(brush, nullptr);
+HWTEST_F(RSRenderEngineTest, SetColorFilterModeToPaint, TestSize.Level1) {
+  auto renderEngine = std::make_shared<RSRenderEngine>();
+  renderEngine->Init();
+  std::unique_ptr<Drawing::Brush> brush = std::make_unique<Drawing::Brush>();
+  renderEngine->SetColorFilterModeToPaint(*brush);
+  ASSERT_NE(brush, nullptr);
 }
 
 /*
@@ -348,17 +371,17 @@ HWTEST_F(RSRenderEngineTest, SetColorFilterModeToPaint, TestSize.Level1)
  * @tc.desc: Test RSRenderEngineTest.CaptureSurfaceInDisplayWithUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
-HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithUni006, Function | SmallTest | Level2)
-{
-    bool isUnirender = RSUniRenderJudgement::IsUniRender();
-    ASSERT_NE(nullptr, visitor_);
-    auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    surfaceNode->SetSurfaceNodeType(RSSurfaceNodeType::SELF_DRAWING_NODE);
-    surfaceNode->SetSecurityLayer(true);
-    if (isUnirender) {
-        visitor_->CaptureSurfaceInDisplayWithUni(*surfaceNode);
-    }
+ */
+HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithUni006,
+         Function | SmallTest | Level2) {
+  bool isUnirender = RSUniRenderJudgement::IsUniRender();
+  ASSERT_NE(nullptr, visitor_);
+  auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  surfaceNode->SetSurfaceNodeType(RSSurfaceNodeType::SELF_DRAWING_NODE);
+  surfaceNode->SetSecurityLayer(true);
+  if (isUnirender) {
+    visitor_->CaptureSurfaceInDisplayWithUni(*surfaceNode);
+  }
 }
 
 /*
@@ -366,17 +389,17 @@ HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithUni006, Function | Small
  * @tc.desc: Test RSRenderEngineTest.CaptureSurfaceInDisplayWithUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
-HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithUni004, Function | SmallTest | Level2)
-{
-    bool isUnirender = RSUniRenderJudgement::IsUniRender();
-    ASSERT_NE(nullptr, visitor_);
-    auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    surfaceNode->SetSurfaceNodeType(RSSurfaceNodeType::APP_WINDOW_NODE);
-    surfaceNode->SetSecurityLayer(false);
-    if (isUnirender) {
-        visitor_->CaptureSurfaceInDisplayWithUni(*surfaceNode);
-    }
+ */
+HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithUni004,
+         Function | SmallTest | Level2) {
+  bool isUnirender = RSUniRenderJudgement::IsUniRender();
+  ASSERT_NE(nullptr, visitor_);
+  auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  surfaceNode->SetSurfaceNodeType(RSSurfaceNodeType::APP_WINDOW_NODE);
+  surfaceNode->SetSecurityLayer(false);
+  if (isUnirender) {
+    visitor_->CaptureSurfaceInDisplayWithUni(*surfaceNode);
+  }
 }
 
 /*
@@ -384,17 +407,17 @@ HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithUni004, Function | Small
  * @tc.desc: Test RSRenderEngineTest.CaptureSurfaceInDisplayWithUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
-HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithUni001, Function | SmallTest | Level2)
-{
-    bool isUnirender = RSUniRenderJudgement::IsUniRender();
-    ASSERT_NE(nullptr, visitor_);
-    auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    surfaceNode->SetSurfaceNodeType(RSSurfaceNodeType::APP_WINDOW_NODE);
-    surfaceNode->SetSecurityLayer(true);
-    if (isUnirender) {
-        visitor_->CaptureSurfaceInDisplayWithUni(*surfaceNode);
-    }
+ */
+HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithUni001,
+         Function | SmallTest | Level2) {
+  bool isUnirender = RSUniRenderJudgement::IsUniRender();
+  ASSERT_NE(nullptr, visitor_);
+  auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  surfaceNode->SetSurfaceNodeType(RSSurfaceNodeType::APP_WINDOW_NODE);
+  surfaceNode->SetSecurityLayer(true);
+  if (isUnirender) {
+    visitor_->CaptureSurfaceInDisplayWithUni(*surfaceNode);
+  }
 }
 
 /*
@@ -402,20 +425,20 @@ HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithUni001, Function | Small
  * @tc.desc: Test RSRenderEngineTest.CaptureSurfaceInDisplayWithUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
-HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithUni002, Function | SmallTest | Level2)
-{
-    bool isUnirender = RSUniRenderJudgement::IsUniRender();
-    ASSERT_NE(nullptr, visitor_);
-    auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    surfaceNode->SetSurfaceNodeType(RSSurfaceNodeType::SELF_DRAWING_NODE);
-    surfaceNode->SetSecurityLayer(false);
-    if (isUnirender) {
-        if (RSSystemParameters::GetRsSurfaceCaptureType() ==
-            RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD) {
-            visitor_->CaptureSurfaceInDisplayWithUni(*surfaceNode);
-        }
+ */
+HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithUni002,
+         Function | SmallTest | Level2) {
+  bool isUnirender = RSUniRenderJudgement::IsUniRender();
+  ASSERT_NE(nullptr, visitor_);
+  auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  surfaceNode->SetSurfaceNodeType(RSSurfaceNodeType::SELF_DRAWING_NODE);
+  surfaceNode->SetSecurityLayer(false);
+  if (isUnirender) {
+    if (RSSystemParameters::GetRsSurfaceCaptureType() ==
+        RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD) {
+      visitor_->CaptureSurfaceInDisplayWithUni(*surfaceNode);
     }
+  }
 }
 
 /*
@@ -423,19 +446,19 @@ HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithUni002, Function | Small
  * @tc.desc: Test RSRenderEngineTest.ProcessSurfaceRenderNodeWithUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
-HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNodeWithUni001, Function | SmallTest | Level2)
-{
-    bool isUnirender = RSUniRenderJudgement::IsUniRender();
-    ASSERT_NE(nullptr, visitor_);
-    auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    surfaceNode->GetMutableRenderProperties().SetBackgroundFilter(nullptr);
-    if (isUnirender) {
-        if (RSSystemParameters::GetRsSurfaceCaptureType() ==
-            RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD) {
-            visitor_->CaptureSurfaceInDisplayWithUni(*surfaceNode);
-        }
+ */
+HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNodeWithUni001,
+         Function | SmallTest | Level2) {
+  bool isUnirender = RSUniRenderJudgement::IsUniRender();
+  ASSERT_NE(nullptr, visitor_);
+  auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  surfaceNode->GetMutableRenderProperties().SetBackgroundFilter(nullptr);
+  if (isUnirender) {
+    if (RSSystemParameters::GetRsSurfaceCaptureType() ==
+        RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD) {
+      visitor_->CaptureSurfaceInDisplayWithUni(*surfaceNode);
     }
+  }
 }
 
 /*
@@ -443,19 +466,19 @@ HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNodeWithUni001, Function | Smal
  * @tc.desc: Test RSRenderEngineTest.ProcessSurfaceRenderNodeWithUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
-HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNodeWithUni002, Function | SmallTest | Level2)
-{
-    bool isUnirender = RSUniRenderJudgement::IsUniRender();
-    ASSERT_NE(nullptr, visitor_);
-    auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    visitor_->isDisplayNode_ = true;
-    if (isUnirender) {
-        if (RSSystemParameters::GetRsSurfaceCaptureType() ==
-            RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD) {
-            visitor_->CaptureSurfaceInDisplayWithUni(*surfaceNode);
-        }
+ */
+HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNodeWithUni002,
+         Function | SmallTest | Level2) {
+  bool isUnirender = RSUniRenderJudgement::IsUniRender();
+  ASSERT_NE(nullptr, visitor_);
+  auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  visitor_->isDisplayNode_ = true;
+  if (isUnirender) {
+    if (RSSystemParameters::GetRsSurfaceCaptureType() ==
+        RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD) {
+      visitor_->CaptureSurfaceInDisplayWithUni(*surfaceNode);
     }
+  }
 }
 
 /*
@@ -463,19 +486,19 @@ HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNodeWithUni002, Function | Smal
  * @tc.desc: Test RSRenderEngineTest.ProcessSurfaceRenderNodeWithUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
-HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNodeWithUni003, Function | SmallTest | Level2)
-{
-    bool isUnirender = RSUniRenderJudgement::IsUniRender();
-    ASSERT_NE(nullptr, visitor_);
-    auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    visitor_->isDisplayNode_ = false;
-    if (isUnirender) {
-        if (RSSystemParameters::GetRsSurfaceCaptureType() ==
-            RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD) {
-            visitor_->CaptureSurfaceInDisplayWithUni(*surfaceNode);
-        }
+ */
+HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNodeWithUni003,
+         Function | SmallTest | Level2) {
+  bool isUnirender = RSUniRenderJudgement::IsUniRender();
+  ASSERT_NE(nullptr, visitor_);
+  auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  visitor_->isDisplayNode_ = false;
+  if (isUnirender) {
+    if (RSSystemParameters::GetRsSurfaceCaptureType() ==
+        RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD) {
+      visitor_->CaptureSurfaceInDisplayWithUni(*surfaceNode);
     }
+  }
 }
 
 /*
@@ -483,19 +506,19 @@ HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNodeWithUni003, Function | Smal
  * @tc.desc: Test RSRenderEngineTest.CaptureSingleSurfaceNodeWithoutUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
-HWTEST_F(RSRenderEngineTest, CaptureSingleSurfaceNodeWithoutUni001, Function | SmallTest | Level2)
-{
-    bool isUnirender = RSUniRenderJudgement::IsUniRender();
-    ASSERT_NE(nullptr, visitor_);
-    auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    surfaceNode->SetSecurityLayer(true);
-    if (isUnirender) {
-        if (RSSystemParameters::GetRsSurfaceCaptureType() ==
-            RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD) {
-            visitor_->CaptureSingleSurfaceNodeWithoutUni(*surfaceNode);
-        }
+ */
+HWTEST_F(RSRenderEngineTest, CaptureSingleSurfaceNodeWithoutUni001,
+         Function | SmallTest | Level2) {
+  bool isUnirender = RSUniRenderJudgement::IsUniRender();
+  ASSERT_NE(nullptr, visitor_);
+  auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  surfaceNode->SetSecurityLayer(true);
+  if (isUnirender) {
+    if (RSSystemParameters::GetRsSurfaceCaptureType() ==
+        RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD) {
+      visitor_->CaptureSingleSurfaceNodeWithoutUni(*surfaceNode);
     }
+  }
 }
 
 /*
@@ -503,19 +526,19 @@ HWTEST_F(RSRenderEngineTest, CaptureSingleSurfaceNodeWithoutUni001, Function | S
  * @tc.desc: Test RSRenderEngineTest.CaptureSingleSurfaceNodeWithoutUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
-HWTEST_F(RSRenderEngineTest, CaptureSingleSurfaceNodeWithoutUni002, Function | SmallTest | Level2)
-{
-    bool isUnirender = RSUniRenderJudgement::IsUniRender();
-    ASSERT_NE(nullptr, visitor_);
-    auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    surfaceNode->SetSecurityLayer(false);
-    if (isUnirender) {
-        if (RSSystemParameters::GetRsSurfaceCaptureType() ==
-            RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD) {
-            visitor_->CaptureSingleSurfaceNodeWithoutUni(*surfaceNode);
-        }
+ */
+HWTEST_F(RSRenderEngineTest, CaptureSingleSurfaceNodeWithoutUni002,
+         Function | SmallTest | Level2) {
+  bool isUnirender = RSUniRenderJudgement::IsUniRender();
+  ASSERT_NE(nullptr, visitor_);
+  auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  surfaceNode->SetSecurityLayer(false);
+  if (isUnirender) {
+    if (RSSystemParameters::GetRsSurfaceCaptureType() ==
+        RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD) {
+      visitor_->CaptureSingleSurfaceNodeWithoutUni(*surfaceNode);
     }
+  }
 }
 
 /*
@@ -523,16 +546,16 @@ HWTEST_F(RSRenderEngineTest, CaptureSingleSurfaceNodeWithoutUni002, Function | S
  * @tc.desc: Test RSRenderEngineTest.CaptureSurfaceInDisplayWithoutUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
-HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithoutUni001, Function | SmallTest | Level2)
-{
-    bool isUnirender = RSUniRenderJudgement::IsUniRender();
-    ASSERT_NE(nullptr, visitor_);
-    auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    surfaceNode->SetSecurityLayer(false);
-    if (!isUnirender) {
-        visitor_->CaptureSingleSurfaceNodeWithoutUni(*surfaceNode);
-    }
+ */
+HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithoutUni001,
+         Function | SmallTest | Level2) {
+  bool isUnirender = RSUniRenderJudgement::IsUniRender();
+  ASSERT_NE(nullptr, visitor_);
+  auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  surfaceNode->SetSecurityLayer(false);
+  if (!isUnirender) {
+    visitor_->CaptureSingleSurfaceNodeWithoutUni(*surfaceNode);
+  }
 }
 
 /*
@@ -540,17 +563,17 @@ HWTEST_F(RSRenderEngineTest, CaptureSurfaceInDisplayWithoutUni001, Function | Sm
  * @tc.desc: Test RSRenderEngineTest.ProcessSurfaceRenderNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
-HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNode006, Function | SmallTest | Level2)
-{
-    bool isUnirender = RSUniRenderJudgement::IsUniRender();
-    ASSERT_NE(nullptr, visitor_);
-    auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    surfaceNode->GetMutableRenderProperties().SetVisible(true);
-    surfaceNode->GetMutableRenderProperties().SetAlpha(DEFAULT_BOUNDS_WIDTH);
-    if (!isUnirender) {
-        visitor_->ProcessSurfaceRenderNodeWithoutUni(*surfaceNode);
-    }
+ */
+HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNode006,
+         Function | SmallTest | Level2) {
+  bool isUnirender = RSUniRenderJudgement::IsUniRender();
+  ASSERT_NE(nullptr, visitor_);
+  auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  surfaceNode->GetMutableRenderProperties().SetVisible(true);
+  surfaceNode->GetMutableRenderProperties().SetAlpha(DEFAULT_BOUNDS_WIDTH);
+  if (!isUnirender) {
+    visitor_->ProcessSurfaceRenderNodeWithoutUni(*surfaceNode);
+  }
 }
 
 /*
@@ -558,20 +581,20 @@ HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNode006, Function | SmallTest |
  * @tc.desc: Test RSRenderEngineTest.ProcessSurfaceRenderNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
-HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNode007, Function | SmallTest | Level2)
-{
-    bool isUnirender = RSUniRenderJudgement::IsUniRender();
-    ASSERT_NE(nullptr, visitor_);
-    auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    surfaceNode->GetMutableRenderProperties().SetVisible(true);
-    surfaceNode->GetMutableRenderProperties().SetAlpha(.0f);
-    if (isUnirender) {
-        if (RSSystemParameters::GetRsSurfaceCaptureType() ==
-            RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD) {
-            visitor_->ProcessSurfaceRenderNode(*surfaceNode);
-        }
+ */
+HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNode007,
+         Function | SmallTest | Level2) {
+  bool isUnirender = RSUniRenderJudgement::IsUniRender();
+  ASSERT_NE(nullptr, visitor_);
+  auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  surfaceNode->GetMutableRenderProperties().SetVisible(true);
+  surfaceNode->GetMutableRenderProperties().SetAlpha(.0f);
+  if (isUnirender) {
+    if (RSSystemParameters::GetRsSurfaceCaptureType() ==
+        RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD) {
+      visitor_->ProcessSurfaceRenderNode(*surfaceNode);
     }
+  }
 }
 
 /*
@@ -579,64 +602,67 @@ HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNode007, Function | SmallTest |
  * @tc.desc: Test RSRenderEngineTest.ProcessSurfaceRenderNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
-HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNode008, Function | SmallTest | Level2)
-{
-    bool isUnirender = RSUniRenderJudgement::IsUniRender();
-    ASSERT_NE(nullptr, visitor_);
-    auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    visitor_->canvas_ = nullptr;
-    if (isUnirender) {
-        if (RSSystemParameters::GetRsSurfaceCaptureType() ==
-            RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD) {
-            visitor_->ProcessSurfaceRenderNode(*surfaceNode);
-        }
+ */
+HWTEST_F(RSRenderEngineTest, ProcessSurfaceRenderNode008,
+         Function | SmallTest | Level2) {
+  bool isUnirender = RSUniRenderJudgement::IsUniRender();
+  ASSERT_NE(nullptr, visitor_);
+  auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  visitor_->canvas_ = nullptr;
+  if (isUnirender) {
+    if (RSSystemParameters::GetRsSurfaceCaptureType() ==
+        RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD) {
+      visitor_->ProcessSurfaceRenderNode(*surfaceNode);
     }
+  }
 }
 
 /*
  * @tc.name: CaptureSingleSurfaceNodeWithUni001
- * @tc.desc: Test RSRenderEngineTest.CaptureSingleSurfaceNodeWithUni when SecurityLayer is true
+ * @tc.desc: Test RSRenderEngineTest.CaptureSingleSurfaceNodeWithUni when
+ * SecurityLayer is true
  * @tc.type: FUNC
  * @tc.require: issueI7G9F0
  */
-HWTEST_F(RSRenderEngineTest, CaptureSingleSurfaceNodeWithUni001, Function | SmallTest | Level2)
-{
-    bool isUnirender = RSUniRenderJudgement::IsUniRender();
-    ASSERT_NE(nullptr, visitor_);
-    auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    ASSERT_NE(nullptr, surfaceNode);
-    surfaceNode->SetSurfaceNodeType(RSSurfaceNodeType::SELF_DRAWING_NODE);
-    surfaceNode->SetSecurityLayer(true);
-    if (isUnirender) {
-        if (RSSystemParameters::GetRsSurfaceCaptureType() ==
-            RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD) {
-            visitor_->CaptureSingleSurfaceNodeWithUni(*surfaceNode);
-        }
+HWTEST_F(RSRenderEngineTest, CaptureSingleSurfaceNodeWithUni001,
+         Function | SmallTest | Level2) {
+  bool isUnirender = RSUniRenderJudgement::IsUniRender();
+  ASSERT_NE(nullptr, visitor_);
+  auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  ASSERT_NE(nullptr, surfaceNode);
+  surfaceNode->SetSurfaceNodeType(RSSurfaceNodeType::SELF_DRAWING_NODE);
+  surfaceNode->SetSecurityLayer(true);
+  if (isUnirender) {
+    if (RSSystemParameters::GetRsSurfaceCaptureType() ==
+        RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD) {
+      visitor_->CaptureSingleSurfaceNodeWithUni(*surfaceNode);
     }
+  }
 }
 
 /*
  * @tc.name: CaptureSingleSurfaceNodeWithUni002
- * @tc.desc: Test RSRenderEngineTest.CaptureSingleSurfaceNodeWithUni when SecurityLayer is false
+ * @tc.desc: Test RSRenderEngineTest.CaptureSingleSurfaceNodeWithUni when
+ * SecurityLayer is false
  * @tc.type: FUNC
  * @tc.require: issueI7G9F0
  */
-HWTEST_F(RSRenderEngineTest, CaptureSingleSurfaceNodeWithUni002, Function | SmallTest | Level2)
-{
-    bool isUnirender = RSUniRenderJudgement::IsUniRender();
-    ASSERT_NE(nullptr, visitor_);
-    auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    ASSERT_NE(nullptr, surfaceNode);
-    surfaceNode->SetSurfaceNodeType(RSSurfaceNodeType::SELF_DRAWING_NODE);
-    surfaceNode->SetSecurityLayer(false);
-    Vector4f cornerRadius(1.f, 2.f, 0.f, 0.f);
-    surfaceNode->GetMutableRenderProperties().SetCornerRadius(cornerRadius);
-    std::shared_ptr<RSFilter> filter = RSFilter::CreateBlurFilter(5.0f, 5.0f);
-    surfaceNode->GetMutableRenderProperties().SetFilter(filter);
-    if (isUnirender &&
-        RSSystemParameters::GetRsSurfaceCaptureType() == RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD) {
-        visitor_->CaptureSingleSurfaceNodeWithUni(*surfaceNode);
-    }
+HWTEST_F(RSRenderEngineTest, CaptureSingleSurfaceNodeWithUni002,
+         Function | SmallTest | Level2) {
+  bool isUnirender = RSUniRenderJudgement::IsUniRender();
+  ASSERT_NE(nullptr, visitor_);
+  auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  ASSERT_NE(nullptr, surfaceNode);
+  surfaceNode->SetSurfaceNodeType(RSSurfaceNodeType::SELF_DRAWING_NODE);
+  surfaceNode->SetSecurityLayer(false);
+  Vector4f cornerRadius(1.f, 2.f, 0.f, 0.f);
+  surfaceNode->GetMutableRenderProperties().SetCornerRadius(cornerRadius);
+  std::shared_ptr<RSFilter> filter = RSFilter::CreateBlurFilter(5.0f, 5.0f);
+  surfaceNode->GetMutableRenderProperties().SetFilter(filter);
+  if (isUnirender &&
+      RSSystemParameters::GetRsSurfaceCaptureType() ==
+          RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD) {
+    visitor_->CaptureSingleSurfaceNodeWithUni(*surfaceNode);
+  }
 }
-}
+} // namespace OHOS::Rosen

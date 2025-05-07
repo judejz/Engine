@@ -21,17 +21,17 @@
 
 namespace OHOS::Ace::NG {
 class BadgeAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(BadgeAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(BadgeAccessibilityProperty, AccessibilityProperty);
 
 public:
-    BadgeAccessibilityProperty() = default;
+  BadgeAccessibilityProperty() = default;
 
-    ~BadgeAccessibilityProperty() override = default;
+  ~BadgeAccessibilityProperty() override = default;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(BadgeAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(BadgeAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

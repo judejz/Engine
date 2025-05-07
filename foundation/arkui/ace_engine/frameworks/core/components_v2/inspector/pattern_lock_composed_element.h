@@ -22,28 +22,28 @@
 
 namespace OHOS::Ace::V2 {
 class ACE_EXPORT PatternLockComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(PatternLockComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(PatternLockComposedElement, InspectorComposedElement)
 
 public:
-    explicit PatternLockComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~PatternLockComposedElement() override = default;
+  explicit PatternLockComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~PatternLockComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetSideLength() const;
-    std::string GetCircleRadius() const;
-    std::string GetRegularColor() const;
-    std::string GetSelectedColor() const;
-    std::string GetActiveColor() const;
-    std::string GetPathColor() const;
-    std::string GetStrokeWidth() const;
-    std::string GetAutoReset() const;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetSideLength() const;
+  std::string GetCircleRadius() const;
+  std::string GetRegularColor() const;
+  std::string GetSelectedColor() const;
+  std::string GetActiveColor() const;
+  std::string GetPathColor() const;
+  std::string GetStrokeWidth() const;
+  std::string GetAutoReset() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return PatternLockElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return PatternLockElement::TypeId();
+  }
 };
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_PATTERN_LOCK_COMPOSED_ELEMENT_H

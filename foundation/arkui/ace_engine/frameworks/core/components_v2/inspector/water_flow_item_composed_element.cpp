@@ -24,24 +24,21 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string,
-std::function<std::string(const WaterFlowItemComposedElement&)>> CREATE_JSON_MAP {
-};
+const std::unordered_map<
+    std::string,
+    std::function<std::string(const WaterFlowItemComposedElement &)>>
+    CREATE_JSON_MAP{};
 
 } // namespace
 
-void WaterFlowItemComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-}
+void WaterFlowItemComposedElement::Dump() { InspectorComposedElement::Dump(); }
 
-std::unique_ptr<JsonValue> WaterFlowItemComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    return resultJson;
+std::unique_ptr<JsonValue> WaterFlowItemComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
 }
 
 } // namespace OHOS::Ace::V2

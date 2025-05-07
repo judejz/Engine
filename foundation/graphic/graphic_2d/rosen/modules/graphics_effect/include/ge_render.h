@@ -37,19 +37,23 @@ using namespace Rosen;
 
 class GERender {
 public:
-    GERender();
-    ~GERender();
+  GERender();
+  ~GERender();
 
-    void DrawImageEffect(Drawing::Canvas& canvas, Drawing::GEVisualEffectContainer& veContainer,
-        const std::shared_ptr<Drawing::Image>& image, const Drawing::Rect& src, const Drawing::Rect& dst,
-        const Drawing::SamplingOptions& sampling);
+  void DrawImageEffect(Drawing::Canvas &canvas,
+                       Drawing::GEVisualEffectContainer &veContainer,
+                       const std::shared_ptr<Drawing::Image> &image,
+                       const Drawing::Rect &src, const Drawing::Rect &dst,
+                       const Drawing::SamplingOptions &sampling);
 
-    std::shared_ptr<Drawing::Image> ApplyImageEffect(Drawing::Canvas& canvas,
-        Drawing::GEVisualEffectContainer& veContainer, const std::shared_ptr<Drawing::Image>& image,
-        const Drawing::Rect& src, const Drawing::Rect& dst, const Drawing::SamplingOptions& sampling);
+  std::shared_ptr<Drawing::Image> ApplyImageEffect(
+      Drawing::Canvas &canvas, Drawing::GEVisualEffectContainer &veContainer,
+      const std::shared_ptr<Drawing::Image> &image, const Drawing::Rect &src,
+      const Drawing::Rect &dst, const Drawing::SamplingOptions &sampling);
 
 private:
-    std::vector<std::shared_ptr<GEShaderFilter>> GenerateShaderFilter(Drawing::GEVisualEffectContainer& veContainer);
+  std::vector<std::shared_ptr<GEShaderFilter>>
+  GenerateShaderFilter(Drawing::GEVisualEffectContainer &veContainer);
 };
 
 } // namespace GraphicsEffectEngine

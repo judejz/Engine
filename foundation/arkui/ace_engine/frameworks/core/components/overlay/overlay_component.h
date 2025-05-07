@@ -21,17 +21,17 @@
 namespace OHOS::Ace {
 
 class OverlayComponent : public StackComponent {
-    DECLARE_ACE_TYPE(OverlayComponent, StackComponent);
+  DECLARE_ACE_TYPE(OverlayComponent, StackComponent);
 
 public:
-    explicit OverlayComponent(const std::list<RefPtr<Component>>& children)
-        : StackComponent(Alignment::TOP_LEFT, StackFit::INHERIT, Overflow::OBSERVABLE, children)
-    {}
-    ~OverlayComponent() override = default;
+  explicit OverlayComponent(const std::list<RefPtr<Component>> &children)
+      : StackComponent(Alignment::TOP_LEFT, StackFit::INHERIT,
+                       Overflow::OBSERVABLE, children) {}
+  ~OverlayComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 };
 
 } // namespace OHOS::Ace

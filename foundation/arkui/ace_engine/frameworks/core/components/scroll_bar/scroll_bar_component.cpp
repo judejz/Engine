@@ -20,14 +20,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> ScrollBarComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<ScrollBarElement>();
+RefPtr<Element> ScrollBarComponent::CreateElement() {
+  return AceType::MakeRefPtr<ScrollBarElement>();
 }
 
-RefPtr<RenderNode> ScrollBarComponent::CreateRenderNode()
-{
-    return RenderScrollBar::Create();
+RefPtr<RenderNode> ScrollBarComponent::CreateRenderNode() {
+  return RenderScrollBar::Create();
 }
 
 } // namespace OHOS::Ace

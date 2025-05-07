@@ -19,19 +19,14 @@
 namespace OHOS::ImagePlugin {
 using namespace std;
 
-Format::Format(const Format& src)
-{
-    m_items = src.m_items;
+Format::Format(const Format &src) { m_items = src.m_items; }
+
+Format &Format::operator=(const Format &src) {
+  m_items = src.m_items;
+  return *this;
 }
 
-Format& Format::operator=(const Format& src)
-{
-    m_items = src.m_items;
-    return *this;
-}
-
-bool Format::ContainKey(const std::string &key) const
-{
-    return (m_items.find(key) != m_items.end());
+bool Format::ContainKey(const std::string &key) const {
+  return (m_items.find(key) != m_items.end());
 }
 } // namespace OHOS::ImagePlugin

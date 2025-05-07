@@ -20,12 +20,12 @@
 
 namespace OHOS::Ace::Framework {
 class InspectCamera : public InspectNode {
-    DECLARE_ACE_TYPE(InspectCamera, InspectNode);
+  DECLARE_ACE_TYPE(InspectCamera, InspectNode);
 
 public:
-    InspectCamera(NodeId nodeId, const std::string& nodeName);
-    ~InspectCamera() override = default;
-    void PackAttrAndStyle() override;
+  InspectCamera(NodeId nodeId, const std::string &nodeName);
+  ~InspectCamera() override = default;
+  void PackAttrAndStyle() override;
 };
 } // namespace OHOS::Ace::Framework
 

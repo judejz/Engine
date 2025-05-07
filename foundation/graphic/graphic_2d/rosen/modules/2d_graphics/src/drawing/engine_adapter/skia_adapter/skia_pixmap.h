@@ -25,29 +25,28 @@ namespace Rosen {
 namespace Drawing {
 class DRAWING_API SkiaPixmap : public PixmapImpl {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
 
-    SkiaPixmap();
-    SkiaPixmap(const ImageInfo& imageInfo, const void* addr, size_t rowBytes);
-    ~SkiaPixmap() override;
+  SkiaPixmap();
+  SkiaPixmap(const ImageInfo &imageInfo, const void *addr, size_t rowBytes);
+  ~SkiaPixmap() override;
 
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
-    }
-    void ImportSkiaPixmap(const SkPixmap& skPixmap);
-    const SkPixmap& ExportSkiaPixmap() const;
-    std::shared_ptr<ColorSpace> GetColorSpace() const override;
-    ColorType GetColorType() const override;
-    AlphaType GetAlphaType() const override;
-    ColorQuad GetColor(int x, int y) const override;
-    size_t GetRowBytes() const override;
-    const void* GetAddr() const override;
-    int32_t GetWidth() const override;
-    int32_t GetHeight() const override;
-    bool ScalePixels(const Pixmap& dst, const SamplingOptions& options) const override;
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
+  void ImportSkiaPixmap(const SkPixmap &skPixmap);
+  const SkPixmap &ExportSkiaPixmap() const;
+  std::shared_ptr<ColorSpace> GetColorSpace() const override;
+  ColorType GetColorType() const override;
+  AlphaType GetAlphaType() const override;
+  ColorQuad GetColor(int x, int y) const override;
+  size_t GetRowBytes() const override;
+  const void *GetAddr() const override;
+  int32_t GetWidth() const override;
+  int32_t GetHeight() const override;
+  bool ScalePixels(const Pixmap &dst,
+                   const SamplingOptions &options) const override;
+
 private:
-    SkPixmap skiaPixmap_;
+  SkPixmap skiaPixmap_;
 };
 } // namespace Drawing
 } // namespace Rosen

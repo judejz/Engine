@@ -26,124 +26,98 @@
 namespace OHOS::Ace {
 
 enum class MaskImageType {
-    NONE = 0,
-    SVG,
-    COLOR,
-    PATH,
+  NONE = 0,
+  SVG,
+  COLOR,
+  PATH,
 };
 
 class ACE_EXPORT Mask : public AceType {
-    DECLARE_ACE_TYPE(Mask, AceType);
+  DECLARE_ACE_TYPE(Mask, AceType);
 
 public:
-    Mask() = default;
-    ~Mask() = default;
+  Mask() = default;
+  ~Mask() = default;
 
-    static RefPtr<Mask> Create();
+  static RefPtr<Mask> Create();
 
-    virtual void LoadMask(const WeakPtr<PipelineContext>& context, const RefPtr<RenderNode>& parent) = 0;
+  virtual void LoadMask(const WeakPtr<PipelineContext> &context,
+                        const RefPtr<RenderNode> &parent) = 0;
 
-    void SetMaskImage(const std::string& maskImage)
-    {
-        maskImageType_ = MaskImageType::NONE;
-        maskImage_ = maskImage;
+  void SetMaskImage(const std::string &maskImage) {
+    maskImageType_ = MaskImageType::NONE;
+    maskImage_ = maskImage;
 
-        if (maskImage.size() > 4) {
-            std::string::size_type start = maskImage.find("url(");
-            if (start != std::string::npos) {
-                start += std::strlen("url(");
-                std::string::size_type end = maskImage.find_first_of(')', start);
-                if (end == std::string::npos) {
-                    return;
-                }
-
-                file_ = maskImage.substr(start, end - start);
-                if (file_.size() > 4 && file_.substr(file_.size() - 4) == ".svg") {
-                    maskImageType_ = MaskImageType::SVG;
-                }
-                return;
-            } else if (maskImage.substr(maskImage.size() - 4) == ".svg") {
-                maskImageType_ = MaskImageType::SVG;
-                file_ = maskImage;
-                return;
-            }
-
-            if (maskImage.find("Gradient") != std::string::npos) {
-                maskImageType_ = MaskImageType::COLOR;
-            }
+    if (maskImage.size() > 4) {
+      std::string::size_type start = maskImage.find("url(");
+      if (start != std::string::npos) {
+        start += std::strlen("url(");
+        std::string::size_type end = maskImage.find_first_of(')', start);
+        if (end == std::string::npos) {
+          return;
         }
-    }
 
-    void SetMask(const RefPtr<MaskPath>& maskPath)
-    {
-        maskImageType_ = MaskImageType::PATH;
-        maskPath_ = maskPath;
-    }
+        file_ = maskImage.substr(start, end - start);
+        if (file_.size() > 4 && file_.substr(file_.size() - 4) == ".svg") {
+          maskImageType_ = MaskImageType::SVG;
+        }
+        return;
+      } else if (maskImage.substr(maskImage.size() - 4) == ".svg") {
+        maskImageType_ = MaskImageType::SVG;
+        file_ = maskImage;
+        return;
+      }
 
-    RefPtr<MaskPath> GetMaskPath() const
-    {
-        return maskPath_;
+      if (maskImage.find("Gradient") != std::string::npos) {
+        maskImageType_ = MaskImageType::COLOR;
+      }
     }
+  }
 
-    void SetMaskPosition(const BackgroundImagePosition& position)
-    {
-        position_ = position;
-    }
+  void SetMask(const RefPtr<MaskPath> &maskPath) {
+    maskImageType_ = MaskImageType::PATH;
+    maskPath_ = maskPath;
+  }
 
-    void SetMaskSize(const BackgroundImageSize& size)
-    {
-        size_ = size;
-    }
+  RefPtr<MaskPath> GetMaskPath() const { return maskPath_; }
 
-    const BackgroundImagePosition& GetMaskPosition() const
-    {
-        return position_;
-    }
+  void SetMaskPosition(const BackgroundImagePosition &position) {
+    position_ = position;
+  }
 
-    const BackgroundImageSize& GetMaskSize() const
-    {
-        return size_;
-    }
+  void SetMaskSize(const BackgroundImageSize &size) { size_ = size; }
 
-    bool IsSvgImage() const
-    {
-        return maskImageType_ == MaskImageType::SVG;
-    }
+  const BackgroundImagePosition &GetMaskPosition() const { return position_; }
 
-    bool IsLastSvgImage() const
-    {
-        return lastMaskImageType_ == MaskImageType::SVG;
-    }
+  const BackgroundImageSize &GetMaskSize() const { return size_; }
 
-    bool IsColorGradient() const
-    {
-        return maskImageType_ == MaskImageType::COLOR;
-    }
+  bool IsSvgImage() const { return maskImageType_ == MaskImageType::SVG; }
 
-    bool IsLastColorGradient() const
-    {
-        return lastMaskImageType_ == MaskImageType::COLOR;
-    }
+  bool IsLastSvgImage() const {
+    return lastMaskImageType_ == MaskImageType::SVG;
+  }
 
-    bool IsPath() const
-    {
-        return maskImageType_ == MaskImageType::PATH;
-    }
+  bool IsColorGradient() const {
+    return maskImageType_ == MaskImageType::COLOR;
+  }
 
-    bool IsValid() const
-    {
-        return IsSvgImage() || IsColorGradient() || IsPath();
-    }
+  bool IsLastColorGradient() const {
+    return lastMaskImageType_ == MaskImageType::COLOR;
+  }
+
+  bool IsPath() const { return maskImageType_ == MaskImageType::PATH; }
+
+  bool IsValid() const { return IsSvgImage() || IsColorGradient() || IsPath(); }
 
 protected:
-    std::string maskImage_;
-    std::string file_;
-    std::string lastFile_;
-    MaskImageType maskImageType_ = MaskImageType::NONE;
-    MaskImageType lastMaskImageType_ = MaskImageType::NONE;
-    BackgroundImagePosition position_;
-    BackgroundImageSize size_;
-    RefPtr<MaskPath> maskPath_;
+  std::string maskImage_;
+  std::string file_;
+  std::string lastFile_;
+  MaskImageType maskImageType_ = MaskImageType::NONE;
+  MaskImageType lastMaskImageType_ = MaskImageType::NONE;
+  BackgroundImagePosition position_;
+  BackgroundImageSize size_;
+  RefPtr<MaskPath> maskPath_;
 };
 
 } // namespace OHOS::Ace

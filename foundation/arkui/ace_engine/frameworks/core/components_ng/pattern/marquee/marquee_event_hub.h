@@ -23,52 +23,46 @@ namespace OHOS::Ace::NG {
 using ChangeEvent = std::function<void()>;
 
 class MarqueeEventHub : public EventHub {
-    DECLARE_ACE_TYPE(MarqueeEventHub, EventHub)
+  DECLARE_ACE_TYPE(MarqueeEventHub, EventHub)
 
 public:
-    MarqueeEventHub() = default;
-    ~MarqueeEventHub() override = default;
+  MarqueeEventHub() = default;
+  ~MarqueeEventHub() override = default;
 
-    void SetOnStart(ChangeEvent&& changeEvent)
-    {
-        startEvent_ = std::move(changeEvent);
-    }
+  void SetOnStart(ChangeEvent &&changeEvent) {
+    startEvent_ = std::move(changeEvent);
+  }
 
-    void SetOnBounce(ChangeEvent&& changeEvent)
-    {
-        bounceEvent_ = std::move(changeEvent);
-    }
+  void SetOnBounce(ChangeEvent &&changeEvent) {
+    bounceEvent_ = std::move(changeEvent);
+  }
 
-    void SetOnFinish(ChangeEvent&& changeEvent)
-    {
-        finishEvent_ = std::move(changeEvent);
-    }
+  void SetOnFinish(ChangeEvent &&changeEvent) {
+    finishEvent_ = std::move(changeEvent);
+  }
 
-    void FireStartEvent() const
-    {
-        if (startEvent_) {
-            startEvent_();
-        }
+  void FireStartEvent() const {
+    if (startEvent_) {
+      startEvent_();
     }
+  }
 
-    void FireBounceEvent()
-    {
-        if (bounceEvent_) {
-            bounceEvent_();
-        }
+  void FireBounceEvent() {
+    if (bounceEvent_) {
+      bounceEvent_();
     }
+  }
 
-    void FireFinishEvent()
-    {
-        if (finishEvent_) {
-            finishEvent_();
-        }
+  void FireFinishEvent() {
+    if (finishEvent_) {
+      finishEvent_();
     }
+  }
 
 private:
-    ChangeEvent startEvent_;
-    ChangeEvent bounceEvent_;
-    ChangeEvent finishEvent_;
+  ChangeEvent startEvent_;
+  ChangeEvent bounceEvent_;
+  ChangeEvent finishEvent_;
 };
 
 } // namespace OHOS::Ace::NG

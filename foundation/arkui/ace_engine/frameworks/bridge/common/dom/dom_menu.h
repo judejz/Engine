@@ -23,38 +23,42 @@
 namespace OHOS::Ace::Framework {
 
 class DOMMenu final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMMenu, DOMNode);
+  DECLARE_ACE_TYPE(DOMMenu, DOMNode);
 
 public:
-    DOMMenu(NodeId nodeId, const std::string& nodeName);
-    ~DOMMenu() override;
+  DOMMenu(NodeId nodeId, const std::string &nodeName);
+  ~DOMMenu() override;
 
-    void BindIdNode(const RefPtr<DOMNode>& idNode);
+  void BindIdNode(const RefPtr<DOMNode> &idNode);
 
-    RefPtr<Component> GetSpecializedComponent() override;
+  RefPtr<Component> GetSpecializedComponent() override;
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
-    void ResetInitializedStyle() override;
+  void ResetInitializedStyle() override;
 
 protected:
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
-    void PrepareSpecializedComponent() override;
-    void CallSpecializedMethod(const std::string& method, const std::string& args) override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
+  void PrepareSpecializedComponent() override;
+  void CallSpecializedMethod(const std::string &method,
+                             const std::string &args) override;
 
 private:
-    double GetJsonDouble(const std::unique_ptr<JsonValue>& json, const std::string& name, double defaultValue) const;
+  double GetJsonDouble(const std::unique_ptr<JsonValue> &json,
+                       const std::string &name, double defaultValue) const;
 
-    RefPtr<MenuComponent> menuChild_;
-    TextStyle titleStyle_;
-    EventMarker clickMarkerId_;
-    EventMarker focusMarkerId_;
-    EventMarker longPressMarkerId_;
-    bool isClickType_ = true;
+  RefPtr<MenuComponent> menuChild_;
+  TextStyle titleStyle_;
+  EventMarker clickMarkerId_;
+  EventMarker focusMarkerId_;
+  EventMarker longPressMarkerId_;
+  bool isClickType_ = true;
 };
 
 } // namespace OHOS::Ace::Framework

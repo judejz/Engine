@@ -34,157 +34,154 @@
 
 namespace OHOS::Ace::NG {
 class PatternLockPattern : public Pattern {
-    DECLARE_ACE_TYPE(PatternLockPattern, Pattern);
+  DECLARE_ACE_TYPE(PatternLockPattern, Pattern);
 
 public:
-    PatternLockPattern() = default;
-    ~PatternLockPattern() override = default;
+  PatternLockPattern() = default;
+  ~PatternLockPattern() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return true;
-    }
+  bool IsAtomicNode() const override { return true; }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<PatternLockLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<PatternLockLayoutProperty>();
+  }
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<PatternLockPaintProperty>();
-    }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<PatternLockPaintProperty>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        auto layoutAlgorithm = MakeRefPtr<PatternLockLayoutAlgorithm>();
-        return layoutAlgorithm;
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    auto layoutAlgorithm = MakeRefPtr<PatternLockLayoutAlgorithm>();
+    return layoutAlgorithm;
+  }
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        if (!patternLockModifier_) {
-            patternLockModifier_ = AceType::MakeRefPtr<PatternLockModifier>();
-        }
-        if (!isInitVirtualNode_ && AceApplicationInfo::GetInstance().IsAccessibilityEnabled()) {
-            isInitVirtualNode_ = InitVirtualNode();
-        }
-        CalculateCellCenter();
-        auto paintMethod =
-            MakeRefPtr<PatternLockPaintMethod>(cellCenter_, isMoveEventValid_, choosePoint_, patternLockModifier_);
-        return paintMethod;
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    if (!patternLockModifier_) {
+      patternLockModifier_ = AceType::MakeRefPtr<PatternLockModifier>();
     }
+    if (!isInitVirtualNode_ &&
+        AceApplicationInfo::GetInstance().IsAccessibilityEnabled()) {
+      isInitVirtualNode_ = InitVirtualNode();
+    }
+    CalculateCellCenter();
+    auto paintMethod = MakeRefPtr<PatternLockPaintMethod>(
+        cellCenter_, isMoveEventValid_, choosePoint_, patternLockModifier_);
+    return paintMethod;
+  }
 
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override
-    {
-        return true;
-    }
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override {
+    return true;
+  }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<PatternLockEventHub>();
-    }
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<PatternLockEventHub>();
+  }
 
-    const RefPtr<V2::PatternLockController>& GetPatternLockController()
-    {
-        return patternLockController_;
-    }
+  const RefPtr<V2::PatternLockController> &GetPatternLockController() {
+    return patternLockController_;
+  }
 
-    void SetPatternLockController(const RefPtr<V2::PatternLockController>& patternLockController)
-    {
-        patternLockController_ = patternLockController;
-    }
+  void SetPatternLockController(
+      const RefPtr<V2::PatternLockController> &patternLockController) {
+    patternLockController_ = patternLockController;
+  }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        FocusPaintParam focusPaintParams;
-        auto pipelineContext = PipelineBase::GetCurrentContext();
-        CHECK_NULL_RETURN(pipelineContext, FocusPattern());
-        auto patternLockTheme = pipelineContext->GetTheme<V2::PatternLockTheme>();
-        CHECK_NULL_RETURN(patternLockTheme, FocusPattern());
-        auto focusColor = patternLockTheme->GetFocusColor();
-        auto focusPaintWidth = patternLockTheme->GetFocusPaintWidth();
-        focusPaintParams.SetPaintWidth(Dimension(focusPaintWidth));
-        focusPaintParams.SetPaintColor(focusColor);
-        return { FocusType::NODE, true, FocusStyleType::CUSTOM_REGION, focusPaintParams };
-    }
+  FocusPattern GetFocusPattern() const override {
+    FocusPaintParam focusPaintParams;
+    auto pipelineContext = PipelineBase::GetCurrentContext();
+    CHECK_NULL_RETURN(pipelineContext, FocusPattern());
+    auto patternLockTheme = pipelineContext->GetTheme<V2::PatternLockTheme>();
+    CHECK_NULL_RETURN(patternLockTheme, FocusPattern());
+    auto focusColor = patternLockTheme->GetFocusColor();
+    auto focusPaintWidth = patternLockTheme->GetFocusPaintWidth();
+    focusPaintParams.SetPaintWidth(Dimension(focusPaintWidth));
+    focusPaintParams.SetPaintColor(focusColor);
+    return {FocusType::NODE, true, FocusStyleType::CUSTOM_REGION,
+            focusPaintParams};
+  }
 
 private:
-    void OnAttachToFrameNode() override;
-    void OnModifyDone() override;
+  void OnAttachToFrameNode() override;
+  void OnModifyDone() override;
 
-    void InitTouchEvent(RefPtr<GestureEventHub>& gestureHub, RefPtr<TouchEventImpl>& touchDownListener);
-    void InitPatternLockController();
-    void InitAccessibilityHoverEvent();
-    void HandleAccessibilityHoverEvent(bool state, AccessibilityHoverInfo& info);
-    bool InitVirtualNode();
-    RefPtr<FrameNode> AddTextNodeIntoVirtual(int32_t x, int32_t y, float handleCircleRadius);
-    void HandleTextOnAccessibilityFocusCallback(int32_t x, int32_t y);
-    void ModifyAccessibilityVirtualNode();
-    bool GetHandleCircleRadius(float& handleCircleRadius);
-    void UpdateAccessibilityTextNode(RefPtr<FrameNode> frameNode, float handleCircleRadius, int32_t x, int32_t y);
-    void HandleTouchEvent(const TouchEventInfo& info);
-    void OnTouchDown(const TouchLocationInfo& info);
-    void OnTouchMove(const TouchLocationInfo& info);
-    void AddPointEnd();
-    void OnTouchUp();
-    void HandleGestureUpdate(const GestureEvent& info);
+  void InitTouchEvent(RefPtr<GestureEventHub> &gestureHub,
+                      RefPtr<TouchEventImpl> &touchDownListener);
+  void InitPatternLockController();
+  void InitAccessibilityHoverEvent();
+  void HandleAccessibilityHoverEvent(bool state, AccessibilityHoverInfo &info);
+  bool InitVirtualNode();
+  RefPtr<FrameNode> AddTextNodeIntoVirtual(int32_t x, int32_t y,
+                                           float handleCircleRadius);
+  void HandleTextOnAccessibilityFocusCallback(int32_t x, int32_t y);
+  void ModifyAccessibilityVirtualNode();
+  bool GetHandleCircleRadius(float &handleCircleRadius);
+  void UpdateAccessibilityTextNode(RefPtr<FrameNode> frameNode,
+                                   float handleCircleRadius, int32_t x,
+                                   int32_t y);
+  void HandleTouchEvent(const TouchEventInfo &info);
+  void OnTouchDown(const TouchLocationInfo &info);
+  void OnTouchMove(const TouchLocationInfo &info);
+  void AddPointEnd();
+  void OnTouchUp();
+  void HandleGestureUpdate(const GestureEvent &info);
 
-    bool CheckChoosePoint(int32_t x, int32_t y) const;
-    bool CheckInHotSpot(const OffsetF& offset, int32_t x, int32_t y);
-    void UpdateDotConnectEvent();
-    void AddPassPointToChoosePoint(int32_t lastCode, int32_t nowCode, std::vector<PatternLockCell> passPointVec);
-    bool AddChoosePoint(const OffsetF& offset, int32_t x, int32_t y);
-    void AddPassPoint(int32_t x, int32_t y);
-    void HandleReset();
-    void SetChallengeResult(V2::PatternLockChallengeResult challengeResult);
-    bool CheckAutoReset() const;
+  bool CheckChoosePoint(int32_t x, int32_t y) const;
+  bool CheckInHotSpot(const OffsetF &offset, int32_t x, int32_t y);
+  void UpdateDotConnectEvent();
+  void AddPassPointToChoosePoint(int32_t lastCode, int32_t nowCode,
+                                 std::vector<PatternLockCell> passPointVec);
+  bool AddChoosePoint(const OffsetF &offset, int32_t x, int32_t y);
+  void AddPassPoint(int32_t x, int32_t y);
+  void HandleReset();
+  void SetChallengeResult(V2::PatternLockChallengeResult challengeResult);
+  bool CheckAutoReset() const;
 
-    void InitFocusEvent();
-    void HandleFocusEvent();
-    void HandleBlurEvent();
-    void GetInnerFocusPaintRect(RoundRect& paintRect);
-    void OnFocusClick();
-    void PaintFocusState();
-    void OnKeyDrapUp();
-    void OnKeyDrapDown();
-    void OnKeyDrapLeft();
-    void OnKeyDrapRight();
-    bool OnKeyEvent(const KeyEvent& event);
-    void InitMouseEvent();
-    void HandleHoverEvent(bool isHover);
-    void HandleMouseEvent(const MouseInfo& info);
-    void StartModifierConnectedAnimate(int32_t x, int32_t y);
-    void StartModifierAddPassPointAnimate(int32_t x, int32_t y);
-    void StartModifierCanceledAnimate();
-    OffsetF GetLastChoosePointOffset();
-    void CalculateCellCenter();
-    OffsetF GetTouchOffsetToNode();
+  void InitFocusEvent();
+  void HandleFocusEvent();
+  void HandleBlurEvent();
+  void GetInnerFocusPaintRect(RoundRect &paintRect);
+  void OnFocusClick();
+  void PaintFocusState();
+  void OnKeyDrapUp();
+  void OnKeyDrapDown();
+  void OnKeyDrapLeft();
+  void OnKeyDrapRight();
+  bool OnKeyEvent(const KeyEvent &event);
+  void InitMouseEvent();
+  void HandleHoverEvent(bool isHover);
+  void HandleMouseEvent(const MouseInfo &info);
+  void StartModifierConnectedAnimate(int32_t x, int32_t y);
+  void StartModifierAddPassPointAnimate(int32_t x, int32_t y);
+  void StartModifierCanceledAnimate();
+  OffsetF GetLastChoosePointOffset();
+  void CalculateCellCenter();
+  OffsetF GetTouchOffsetToNode();
 
-    RefPtr<V2::PatternLockController> patternLockController_;
-    RefPtr<TouchEventImpl> touchDownListener_;
-    RefPtr<TouchEventImpl> touchUpListener_;
-    RefPtr<TouchEventImpl> touchMoveListener_;
-    RefPtr<PanEvent> panEvent_;
-    OffsetF screenTouchPoint_;
-    std::vector<RefPtr<AccessibilityProperty>> accessibilityPropertyVec_;
-    std::vector<RefPtr<FrameNode>> textAccessibilityNodeVec_;
-    bool isInitVirtualNode_ = false;
+  RefPtr<V2::PatternLockController> patternLockController_;
+  RefPtr<TouchEventImpl> touchDownListener_;
+  RefPtr<TouchEventImpl> touchUpListener_;
+  RefPtr<TouchEventImpl> touchMoveListener_;
+  RefPtr<PanEvent> panEvent_;
+  OffsetF screenTouchPoint_;
+  std::vector<RefPtr<AccessibilityProperty>> accessibilityPropertyVec_;
+  std::vector<RefPtr<FrameNode>> textAccessibilityNodeVec_;
+  bool isInitVirtualNode_ = false;
 
-    bool isMoveEventValid_ = false;
-    bool isOnKeyEventState_ = false;
-    std::vector<PatternLockCell> choosePoint_;
-    int32_t passPointCount_ = 0;
-    OffsetF cellCenter_;
-    int32_t fingerId_ = -1;
+  bool isMoveEventValid_ = false;
+  bool isOnKeyEventState_ = false;
+  std::vector<PatternLockCell> choosePoint_;
+  int32_t passPointCount_ = 0;
+  OffsetF cellCenter_;
+  int32_t fingerId_ = -1;
 
-    mutable bool autoReset_ = true;
-    Dimension circleRadius_;
+  mutable bool autoReset_ = true;
+  Dimension circleRadius_;
 
-    RefPtr<PatternLockModifier> patternLockModifier_;
-    std::pair<int32_t, int32_t> currentPoint_;
+  RefPtr<PatternLockModifier> patternLockModifier_;
+  std::pair<int32_t, int32_t> currentPoint_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(PatternLockPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(PatternLockPattern);
 };
 } // namespace OHOS::Ace::NG
 

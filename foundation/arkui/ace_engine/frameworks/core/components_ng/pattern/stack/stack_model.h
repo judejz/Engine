@@ -31,20 +31,20 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT StackModel {
 public:
-    static StackModel* GetInstance();
-    virtual ~StackModel() = default;
+  static StackModel *GetInstance();
+  virtual ~StackModel() = default;
 
-    virtual void Create() = 0;
-    virtual void Create(Alignment align) = 0;
-    virtual void SetStackFit(StackFit fit) = 0;
-    virtual void SetOverflow(Overflow overflow) = 0;
-    virtual void SetAlignment(Alignment align) = 0;
-    virtual void SetHasHeight() = 0;
-    virtual void SetHasWidth() = 0;
+  virtual void Create() = 0;
+  virtual void Create(Alignment align) = 0;
+  virtual void SetStackFit(StackFit fit) = 0;
+  virtual void SetOverflow(Overflow overflow) = 0;
+  virtual void SetAlignment(Alignment align) = 0;
+  virtual void SetHasHeight() = 0;
+  virtual void SetHasWidth() = 0;
 
 private:
-    static std::unique_ptr<StackModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<StackModel> instance_;
+  static std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace

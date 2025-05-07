@@ -24,35 +24,34 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT NavigationRouteOhos : public NG::NavigationRoute {
-    DECLARE_ACE_TYPE(NavigationRouteOhos, NG::NavigationRoute);
+  DECLARE_ACE_TYPE(NavigationRouteOhos, NG::NavigationRoute);
 
 public:
-    explicit NavigationRouteOhos(const std::string& bundleName)
-    {
-        InitRouteMap();
-    }
-    ~NavigationRouteOhos() = default;
+  explicit NavigationRouteOhos(const std::string &bundleName) {
+    InitRouteMap();
+  }
+  ~NavigationRouteOhos() = default;
 
-    bool GetRouteItem(const std::string& name, NG::RouteItem& info) override;
+  bool GetRouteItem(const std::string &name, NG::RouteItem &info) override;
 
-    bool HasLoaded(const std::string& name) override
-    {
-        return std::find(names_.begin(), names_.end(), name) != names_.end();
-    }
+  bool HasLoaded(const std::string &name) override {
+    return std::find(names_.begin(), names_.end(), name) != names_.end();
+  }
 
-    int32_t LoadPage(const std::string& name) override;
+  int32_t LoadPage(const std::string &name) override;
 
-    bool IsNavigationItemExits(const std::string& name) override;
- 
-    void OnPackageChange() override;
+  bool IsNavigationItemExits(const std::string &name) override;
+
+  void OnPackageChange() override;
 
 private:
-    bool GetRouteItemFromBundle(const std::string& name, AppExecFwk::RouterItem& routeItem);
-    void InitRouteMap();
-    sptr<AppExecFwk::IBundleMgr> GetBundleManager();
-    AppExecFwk::RouterItem GetRouteItem(const std::string name);
-    std::vector<AppExecFwk::RouterItem> allRouteItems_;
-    std::vector<std::string> names_;
+  bool GetRouteItemFromBundle(const std::string &name,
+                              AppExecFwk::RouterItem &routeItem);
+  void InitRouteMap();
+  sptr<AppExecFwk::IBundleMgr> GetBundleManager();
+  AppExecFwk::RouterItem GetRouteItem(const std::string name);
+  std::vector<AppExecFwk::RouterItem> allRouteItems_;
+  std::vector<std::string> names_;
 };
 } // namespace OHOS::Ace
 #endif

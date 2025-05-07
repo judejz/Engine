@@ -17,31 +17,29 @@
 
 namespace OHOS {
 namespace Rosen {
-RSUIShareContext& RSUIShareContext::GetInstance()
-{
-    static RSUIShareContext singleton;
-    return singleton;
+RSUIShareContext &RSUIShareContext::GetInstance() {
+  static RSUIShareContext singleton;
+  return singleton;
 }
 
-EGLContext RSUIShareContext::GetRsRenderContext() const
-{
+EGLContext RSUIShareContext::GetRsRenderContext() const {
 #ifdef NEW_RENDER_CONTEXT
-    auto context = RSRenderThread::Instance().GetRenderContext();
-    if (!context) {
-        return EGL_NO_CONTEXT;
-    }
-    auto frame = context->GetRSRenderSurfaceFrame();
-    if (frame == nullptr || frame->eglState == nullptr) {
-        return EGL_NO_CONTEXT;
-    }
-    return frame->eglState->eglContext;
+  auto context = RSRenderThread::Instance().GetRenderContext();
+  if (!context) {
+    return EGL_NO_CONTEXT;
+  }
+  auto frame = context->GetRSRenderSurfaceFrame();
+  if (frame == nullptr || frame->eglState == nullptr) {
+    return EGL_NO_CONTEXT;
+  }
+  return frame->eglState->eglContext;
 #else
-    auto context = RSRenderThread::Instance().GetRenderContext();
-    if (!context) {
-        return EGL_NO_CONTEXT;
-    }
-    return context->GetEGLContext();
+  auto context = RSRenderThread::Instance().GetRenderContext();
+  if (!context) {
+    return EGL_NO_CONTEXT;
+  }
+  return context->GetEGLContext();
 #endif
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

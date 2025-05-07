@@ -18,53 +18,48 @@
 #include "constant.h"
 #include "napi_constant.h"
 #include "napi_utils.h"
-#include "netmanager_base_log.h"
 #include "net_conn_callback_observer.h"
+#include "netmanager_base_log.h"
 
 namespace OHOS::NetManagerStandard {
-RegisterContext::RegisterContext(napi_env env, EventManager *manager) : BaseContext(env, manager)
-{
-    if (manager) {
-        auto conn = static_cast<NetConnection *>(manager->GetData());
-        if (conn) {
-            callback_ = conn->GetObserver();
-            conn_ = *conn;
-        }
+RegisterContext::RegisterContext(napi_env env, EventManager *manager)
+    : BaseContext(env, manager) {
+  if (manager) {
+    auto conn = static_cast<NetConnection *>(manager->GetData());
+    if (conn) {
+      callback_ = conn->GetObserver();
+      conn_ = *conn;
     }
+  }
 }
 
-wptr<NetConnCallbackObserver> RegisterContext::GetNetConnCallback()
-{
-    return callback_;
+wptr<NetConnCallbackObserver> RegisterContext::GetNetConnCallback() {
+  return callback_;
 }
 
-NetConnection RegisterContext::GetConn()
-{
-    return conn_;
+NetConnection RegisterContext::GetConn() { return conn_; }
+
+void RegisterContext::ParseParams(napi_value *params, size_t paramsCount) {
+  if (!CheckParamsType(params, paramsCount)) {
+    return;
+  }
+
+  if (paramsCount == PARAM_JUST_CALLBACK) {
+    SetParseOK(SetCallback(params[ARG_INDEX_0]) == napi_ok);
+    return;
+  }
+  SetParseOK(true);
 }
 
-void RegisterContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(params, paramsCount)) {
-        return;
-    }
+bool RegisterContext::CheckParamsType(napi_value *params, size_t paramsCount) {
+  if (paramsCount == PARAM_NONE) {
+    return true;
+  }
 
-    if (paramsCount == PARAM_JUST_CALLBACK) {
-        SetParseOK(SetCallback(params[ARG_INDEX_0]) == napi_ok);
-        return;
-    }
-    SetParseOK(true);
-}
-
-bool RegisterContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_NONE) {
-        return true;
-    }
-
-    if (paramsCount == PARAM_JUST_CALLBACK) {
-        return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_function;
-    }
-    return false;
+  if (paramsCount == PARAM_JUST_CALLBACK) {
+    return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) ==
+           napi_function;
+  }
+  return false;
 }
 } // namespace OHOS::NetManagerStandard

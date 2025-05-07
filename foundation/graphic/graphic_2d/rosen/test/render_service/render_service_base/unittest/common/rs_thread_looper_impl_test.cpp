@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "rs_thread_looper_impl.h"
+#include "gtest/gtest.h"
 #include <thread>
 
 using namespace testing;
@@ -23,28 +23,27 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSThreadLooperImplTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    static inline std::shared_ptr<ThreadLooperImpl> threadlooperimpl_;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+  static inline std::shared_ptr<ThreadLooperImpl> threadlooperimpl_;
 };
 
 void RSThreadLooperImplTest::SetUpTestCase() {}
 void RSThreadLooperImplTest::TearDownTestCase() {}
-void RSThreadLooperImplTest::SetUp()
-{
-    threadlooperimpl_ = std::make_shared<ThreadLooperImpl> ();
+void RSThreadLooperImplTest::SetUp() {
+  threadlooperimpl_ = std::make_shared<ThreadLooperImpl>();
 }
 void RSThreadLooperImplTest::TearDown() {}
 
 class ThreadLooperMessageTest final : public ThreadLooperMessage {
 public:
-    explicit ThreadLooperMessageTest() {};
+  explicit ThreadLooperMessageTest(){};
 
-    ~ThreadLooperMessageTest() override = default;
+  ~ThreadLooperMessageTest() override = default;
 
-    void Process(int param) const override {}
+  void Process(int param) const override {}
 };
 
 /**
@@ -53,13 +52,12 @@ public:
  * @tc.type:FUNC
  * @tc.require:issueI5NMHT
  */
-HWTEST_F(RSThreadLooperImplTest, CreateThreadInstance001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create CreateThreadInstance
-     */
-    auto threadlooperimpl = threadlooperimpl_->CreateThreadInstance();
-    ASSERT_TRUE(threadlooperimpl != nullptr);
+HWTEST_F(RSThreadLooperImplTest, CreateThreadInstance001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create CreateThreadInstance
+   */
+  auto threadlooperimpl = threadlooperimpl_->CreateThreadInstance();
+  ASSERT_TRUE(threadlooperimpl != nullptr);
 }
 
 /**
@@ -68,15 +66,14 @@ HWTEST_F(RSThreadLooperImplTest, CreateThreadInstance001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSThreadLooperImplTest, CreateThreadInstance002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create CreateThreadInstance
-     */
-    auto threadlooperimpl = threadlooperimpl_->CreateThreadInstance();
-    ASSERT_TRUE(threadlooperimpl != nullptr);
-    threadlooperimpl = threadlooperimpl_->CreateThreadInstance();
-    ASSERT_TRUE(threadlooperimpl != nullptr);
+HWTEST_F(RSThreadLooperImplTest, CreateThreadInstance002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create CreateThreadInstance
+   */
+  auto threadlooperimpl = threadlooperimpl_->CreateThreadInstance();
+  ASSERT_TRUE(threadlooperimpl != nullptr);
+  threadlooperimpl = threadlooperimpl_->CreateThreadInstance();
+  ASSERT_TRUE(threadlooperimpl != nullptr);
 }
 
 /**
@@ -85,15 +82,14 @@ HWTEST_F(RSThreadLooperImplTest, CreateThreadInstance002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSThreadLooperImplTest, GetThreadInstance001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create GetThreadInstance
-     */
-    auto threadlooperimpl = threadlooperimpl_->CreateThreadInstance();
-    ASSERT_TRUE(threadlooperimpl != nullptr);
-    threadlooperimpl = threadlooperimpl_->GetThreadInstance();
-    ASSERT_TRUE(threadlooperimpl != nullptr);
+HWTEST_F(RSThreadLooperImplTest, GetThreadInstance001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create GetThreadInstance
+   */
+  auto threadlooperimpl = threadlooperimpl_->CreateThreadInstance();
+  ASSERT_TRUE(threadlooperimpl != nullptr);
+  threadlooperimpl = threadlooperimpl_->GetThreadInstance();
+  ASSERT_TRUE(threadlooperimpl != nullptr);
 }
 
 /**
@@ -102,10 +98,9 @@ HWTEST_F(RSThreadLooperImplTest, GetThreadInstance001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSThreadLooperImplTest, ProcessOneMessageTest, TestSize.Level1)
-{
-    int timeoutMillis = 1;
-    threadlooperimpl_->ProcessOneMessage(timeoutMillis);
+HWTEST_F(RSThreadLooperImplTest, ProcessOneMessageTest, TestSize.Level1) {
+  int timeoutMillis = 1;
+  threadlooperimpl_->ProcessOneMessage(timeoutMillis);
 }
 
 /**
@@ -114,10 +109,9 @@ HWTEST_F(RSThreadLooperImplTest, ProcessOneMessageTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSThreadLooperImplTest, ProcessAllMessagesTest, TestSize.Level1)
-{
-    int timeoutMillis = 0;
-    threadlooperimpl_->ProcessAllMessages(timeoutMillis);
+HWTEST_F(RSThreadLooperImplTest, ProcessAllMessagesTest, TestSize.Level1) {
+  int timeoutMillis = 0;
+  threadlooperimpl_->ProcessAllMessages(timeoutMillis);
 }
 
 /**
@@ -126,15 +120,14 @@ HWTEST_F(RSThreadLooperImplTest, ProcessAllMessagesTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9OX7J
  */
-HWTEST_F(RSThreadLooperImplTest, RemoveMessagesTest, TestSize.Level1)
-{
-    auto message = std::make_shared<ThreadLooperMessageTest>();
-    auto message2 = std::make_shared<ThreadLooperMessageTest>();
-    threadlooperimpl_->PostMessage(message, 0);
-    threadlooperimpl_->PostMessage(0, message, 0);
-    threadlooperimpl_->RemoveMessages(message2);
-    threadlooperimpl_->RemoveMessages(message);
-    EXPECT_TRUE(threadlooperimpl_->queue_.empty());
+HWTEST_F(RSThreadLooperImplTest, RemoveMessagesTest, TestSize.Level1) {
+  auto message = std::make_shared<ThreadLooperMessageTest>();
+  auto message2 = std::make_shared<ThreadLooperMessageTest>();
+  threadlooperimpl_->PostMessage(message, 0);
+  threadlooperimpl_->PostMessage(0, message, 0);
+  threadlooperimpl_->RemoveMessages(message2);
+  threadlooperimpl_->RemoveMessages(message);
+  EXPECT_TRUE(threadlooperimpl_->queue_.empty());
 }
 
 /**
@@ -143,12 +136,12 @@ HWTEST_F(RSThreadLooperImplTest, RemoveMessagesTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9OX7J
  */
-HWTEST_F(RSThreadLooperImplTest, HaveDelayedMessageToProcessTest, TestSize.Level1)
-{
-    auto message = std::make_shared<ThreadLooperMessageTest>();
-    EXPECT_FALSE(threadlooperimpl_->HaveDelayedMessageToProcess());
-    threadlooperimpl_->PostMessage(0, message, 0);
-    EXPECT_TRUE(threadlooperimpl_->HaveDelayedMessageToProcess());
+HWTEST_F(RSThreadLooperImplTest, HaveDelayedMessageToProcessTest,
+         TestSize.Level1) {
+  auto message = std::make_shared<ThreadLooperMessageTest>();
+  EXPECT_FALSE(threadlooperimpl_->HaveDelayedMessageToProcess());
+  threadlooperimpl_->PostMessage(0, message, 0);
+  EXPECT_TRUE(threadlooperimpl_->HaveDelayedMessageToProcess());
 }
 
 /**
@@ -157,23 +150,22 @@ HWTEST_F(RSThreadLooperImplTest, HaveDelayedMessageToProcessTest, TestSize.Level
  * @tc.type: FUNC
  * @tc.require: issuesI9OX7J
  */
-HWTEST_F(RSThreadLooperImplTest, WaitForMessageTest, TestSize.Level1)
-{
-    auto message = std::make_shared<ThreadLooperMessageTest>();
-    std::thread wakeUpThread([this]() {
-        std::this_thread::sleep_for(std::chrono::milliseconds(1));
-        threadlooperimpl_->wakeup_ = true;
-        threadlooperimpl_->cv_.notify_one();
-    });
-    threadlooperimpl_->WaitForMessage(-1);
-    wakeUpThread.join();
-    threadlooperimpl_->WaitForMessage(1);
-    threadlooperimpl_->PostMessage(message, 0);
-    threadlooperimpl_->WaitForMessage(1);
-    threadlooperimpl_->queue_.clear();
-    threadlooperimpl_->PostMessage(0, message, 0);
-    threadlooperimpl_->WaitForMessage(1);
-    EXPECT_TRUE(threadlooperimpl_->queue_.empty());
+HWTEST_F(RSThreadLooperImplTest, WaitForMessageTest, TestSize.Level1) {
+  auto message = std::make_shared<ThreadLooperMessageTest>();
+  std::thread wakeUpThread([this]() {
+    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    threadlooperimpl_->wakeup_ = true;
+    threadlooperimpl_->cv_.notify_one();
+  });
+  threadlooperimpl_->WaitForMessage(-1);
+  wakeUpThread.join();
+  threadlooperimpl_->WaitForMessage(1);
+  threadlooperimpl_->PostMessage(message, 0);
+  threadlooperimpl_->WaitForMessage(1);
+  threadlooperimpl_->queue_.clear();
+  threadlooperimpl_->PostMessage(0, message, 0);
+  threadlooperimpl_->WaitForMessage(1);
+  EXPECT_TRUE(threadlooperimpl_->queue_.empty());
 }
 
 /**
@@ -182,17 +174,16 @@ HWTEST_F(RSThreadLooperImplTest, WaitForMessageTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9OX7J
  */
-HWTEST_F(RSThreadLooperImplTest, ProcessAllMessagesTest002, TestSize.Level1)
-{
-    threadlooperimpl_->ProcessAllMessages(1);
-    std::thread wakeUpThread([this]() {
-        std::this_thread::sleep_for(std::chrono::milliseconds(1));
-        threadlooperimpl_->wakeup_ = true;
-        threadlooperimpl_->cv_.notify_one();
-    });
-    threadlooperimpl_->ProcessAllMessages(-1);
-    wakeUpThread.join();
-    EXPECT_TRUE(threadlooperimpl_->wakeup_);
+HWTEST_F(RSThreadLooperImplTest, ProcessAllMessagesTest002, TestSize.Level1) {
+  threadlooperimpl_->ProcessAllMessages(1);
+  std::thread wakeUpThread([this]() {
+    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    threadlooperimpl_->wakeup_ = true;
+    threadlooperimpl_->cv_.notify_one();
+  });
+  threadlooperimpl_->ProcessAllMessages(-1);
+  wakeUpThread.join();
+  EXPECT_TRUE(threadlooperimpl_->wakeup_);
 }
 
 /**
@@ -201,9 +192,8 @@ HWTEST_F(RSThreadLooperImplTest, ProcessAllMessagesTest002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9OX7J
  */
-HWTEST_F(RSThreadLooperImplTest, WakeUpTest, TestSize.Level1)
-{
-    threadlooperimpl_->WakeUp();
-    EXPECT_TRUE(threadlooperimpl_->wakeup_);
+HWTEST_F(RSThreadLooperImplTest, WakeUpTest, TestSize.Level1) {
+  threadlooperimpl_->WakeUp();
+  EXPECT_TRUE(threadlooperimpl_->wakeup_);
 }
 } // namespace OHOS::Rosen

@@ -21,23 +21,25 @@
 #include "core/pipeline/base/composed_element.h"
 
 namespace OHOS::Ace::V2 {
-class ACE_EXPORT PickerTextDialogComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(PickerTextDialogComposedElement, InspectorComposedElement)
+class ACE_EXPORT PickerTextDialogComposedElement
+    : public InspectorComposedElement {
+  DECLARE_ACE_TYPE(PickerTextDialogComposedElement, InspectorComposedElement)
 
 public:
-    explicit PickerTextDialogComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~PickerTextDialogComposedElement() override = default;
+  explicit PickerTextDialogComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~PickerTextDialogComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetShow() const;
-    std::string GetDefaultPickerItemHeight() const;
-    std::string GetSelected() const;
-    std::unique_ptr<JsonValue> GetRange() const;
+  std::string GetShow() const;
+  std::string GetDefaultPickerItemHeight() const;
+  std::string GetSelected() const;
+  std::unique_ptr<JsonValue> GetRange() const;
 
 private:
-    RefPtr<RenderPickerBase> GetRenderPickerBase() const;
+  RefPtr<RenderPickerBase> GetRenderPickerBase() const;
 };
 } // namespace OHOS::Ace::V2
 

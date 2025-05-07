@@ -23,105 +23,69 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT TitleBarNode : public FrameNode {
-    DECLARE_ACE_TYPE(TitleBarNode, FrameNode)
+  DECLARE_ACE_TYPE(TitleBarNode, FrameNode)
 public:
-    TitleBarNode(const std::string& tag, int32_t nodeId);
-    TitleBarNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern)
-        : FrameNode(tag, nodeId, pattern) {}
-    ~TitleBarNode() override = default;
-    static RefPtr<TitleBarNode> GetOrCreateTitleBarNode(
-        const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
+  TitleBarNode(const std::string &tag, int32_t nodeId);
+  TitleBarNode(const std::string &tag, int32_t nodeId,
+               const RefPtr<Pattern> &pattern)
+      : FrameNode(tag, nodeId, pattern) {}
+  ~TitleBarNode() override = default;
+  static RefPtr<TitleBarNode> GetOrCreateTitleBarNode(
+      const std::string &tag, int32_t nodeId,
+      const std::function<RefPtr<Pattern>(void)> &patternCreator);
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    void SetBackButton(const RefPtr<UINode>& button)
-    {
-        backButton_ = button;
-    }
+  void SetBackButton(const RefPtr<UINode> &button) { backButton_ = button; }
 
-    const RefPtr<UINode>& GetBackButton() const
-    {
-        return backButton_;
-    }
+  const RefPtr<UINode> &GetBackButton() const { return backButton_; }
 
-    void SetTitle(const RefPtr<UINode>& title)
-    {
-        title_ = title;
-    }
+  void SetTitle(const RefPtr<UINode> &title) { title_ = title; }
 
-    const RefPtr<UINode>& GetTitle() const
-    {
-        return title_;
-    }
+  const RefPtr<UINode> &GetTitle() const { return title_; }
 
-    void SetSubtitle(const RefPtr<UINode>& subtitle)
-    {
-        subtitle_ = subtitle;
-    }
+  void SetSubtitle(const RefPtr<UINode> &subtitle) { subtitle_ = subtitle; }
 
-    const RefPtr<UINode>& GetSubtitle() const
-    {
-        return subtitle_;
-    }
+  const RefPtr<UINode> &GetSubtitle() const { return subtitle_; }
 
-    void SetMenu(const RefPtr<UINode>& menu)
-    {
-        menu_ = menu;
-    }
+  void SetMenu(const RefPtr<UINode> &menu) { menu_ = menu; }
 
-    const RefPtr<UINode>& GetMenu() const
-    {
-        return menu_;
-    }
+  const RefPtr<UINode> &GetMenu() const { return menu_; }
 
-    void SetPrevMenu(const RefPtr<UINode>& prevMenu)
-    {
-        prevMenu_ = prevMenu;
-    }
+  void SetPrevMenu(const RefPtr<UINode> &prevMenu) { prevMenu_ = prevMenu; }
 
-    const RefPtr<UINode>& GetPrevMenu() const
-    {
-        return prevMenu_;
-    }
+  const RefPtr<UINode> &GetPrevMenu() const { return prevMenu_; }
 
-    void SetMoreMenuNode(const RefPtr<UINode>& moreMenuNode)
-    {
-        moreMenuNode_ = moreMenuNode;
-    }
+  void SetMoreMenuNode(const RefPtr<UINode> &moreMenuNode) {
+    moreMenuNode_ = moreMenuNode;
+  }
 
-    void SetInnerParentId(const std::string& id)
-    {
-        innerChildId_ = id;
-    }
+  void SetInnerParentId(const std::string &id) { innerChildId_ = id; }
 
-    std::string GetInnerParentId() const
-    {
-        return innerChildId_;
-    }
+  std::string GetInnerParentId() const { return innerChildId_; }
 
-    // The function is only used for fast preview.
-    void FastPreviewUpdateChild(int32_t slot, const RefPtr<UINode>& newChild) override;
+  // The function is only used for fast preview.
+  void FastPreviewUpdateChild(int32_t slot,
+                              const RefPtr<UINode> &newChild) override;
 
-    void MarkIsInitialTitle(bool isInitialTitle);
+  void MarkIsInitialTitle(bool isInitialTitle);
 
-    ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(PrevMenuIsCustom, bool);
-    void OnPrevMenuIsCustomUpdate(bool value) {}
+  ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(PrevMenuIsCustom, bool);
+  void OnPrevMenuIsCustomUpdate(bool value) {}
 
-    // node operation related
-    ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(MenuNodeOperation, ChildNodeOperation);
-    void OnMenuNodeOperationUpdate(ChildNodeOperation value) {}
+  // node operation related
+  ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(MenuNodeOperation,
+                                              ChildNodeOperation);
+  void OnMenuNodeOperationUpdate(ChildNodeOperation value) {}
 
 private:
-    RefPtr<UINode> backButton_;
-    RefPtr<UINode> title_;
-    RefPtr<UINode> subtitle_;
-    RefPtr<UINode> menu_;
-    RefPtr<UINode> prevMenu_;
-    RefPtr<UINode> moreMenuNode_;
-    std::string innerChildId_;
+  RefPtr<UINode> backButton_;
+  RefPtr<UINode> title_;
+  RefPtr<UINode> subtitle_;
+  RefPtr<UINode> menu_;
+  RefPtr<UINode> prevMenu_;
+  RefPtr<UINode> moreMenuNode_;
+  std::string innerChildId_;
 };
 
 } // namespace OHOS::Ace::NG

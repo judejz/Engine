@@ -25,30 +25,31 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT FormLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(FormLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(FormLayoutProperty, LayoutProperty);
 
 public:
-    FormLayoutProperty() = default;
-    ~FormLayoutProperty() override = default;
+  FormLayoutProperty() = default;
+  ~FormLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<FormLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<FormLayoutProperty>(this));
-        value->propRequestFormInfo_ = CloneRequestFormInfo();
-        value->propVisibleType_ = CloneVisibleType();
-        return value;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<FormLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<FormLayoutProperty>(this));
+    value->propRequestFormInfo_ = CloneRequestFormInfo();
+    value->propVisibleType_ = CloneVisibleType();
+    return value;
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetRequestFormInfo();
-        ResetVisibleType();
-    }
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetRequestFormInfo();
+    ResetVisibleType();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(VisibleType, VisibleType, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(RequestFormInfo, RequestFormInfo, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(VisibleType, VisibleType,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(RequestFormInfo, RequestFormInfo,
+                                         PROPERTY_UPDATE_MEASURE);
 };
 
 } // namespace OHOS::Ace::NG

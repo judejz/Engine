@@ -28,311 +28,293 @@ constexpr int32_t NAVIGATION_MODE_RANGE_MODIFIER = 2;
 constexpr int32_t DEFAULT_NAV_BAR_WIDTH_FOR_MODIFIER = 240;
 constexpr int32_t DEFAULT_SAFE_AREA_TYPE = 0b1;
 constexpr int32_t DEFAULT_SAFE_AREA_EDGE = 0b1111;
-void SetHideToolBar(ArkUINodeHandle node, ArkUI_Bool hide)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    NavigationModelNG::SetHideToolBar(frameNode, hide);
+void SetHideToolBar(ArkUINodeHandle node, ArkUI_Bool hide) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  NavigationModelNG::SetHideToolBar(frameNode, hide);
 }
 
-void ResetHideToolBar(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    NavigationModelNG::SetHideToolBar(frameNode, false);
+void ResetHideToolBar(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  NavigationModelNG::SetHideToolBar(frameNode, false);
 }
 
-void SetMinContentWidth(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    CalcDimension width = Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
-    NavigationModelNG::SetMinContentWidth(frameNode, width);
+void SetMinContentWidth(ArkUINodeHandle node, ArkUI_Float32 value, int unit) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  CalcDimension width =
+      Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
+  NavigationModelNG::SetMinContentWidth(frameNode, width);
 }
 
-void ResetMinContentWidth(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    NavigationModelNG::SetMinContentWidth(frameNode, DEFAULT_MIN_CONTENT_WIDTH);
+void ResetMinContentWidth(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  NavigationModelNG::SetMinContentWidth(frameNode, DEFAULT_MIN_CONTENT_WIDTH);
 }
 
-void SetMinNavBarWidth(ArkUINodeHandle node, ArkUI_Float32 minValue, int minUnit)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    CalcDimension minNavBarWidth = Dimension(minValue, static_cast<OHOS::Ace::DimensionUnit>(minUnit));
-    if (LessNotEqual(minNavBarWidth.Value(), 0.0)) {
-        minNavBarWidth = DEFAULT_MIN_NAV_BAR_WIDTH;
-    }
+void SetMinNavBarWidth(ArkUINodeHandle node, ArkUI_Float32 minValue,
+                       int minUnit) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  CalcDimension minNavBarWidth =
+      Dimension(minValue, static_cast<OHOS::Ace::DimensionUnit>(minUnit));
+  if (LessNotEqual(minNavBarWidth.Value(), 0.0)) {
+    minNavBarWidth = DEFAULT_MIN_NAV_BAR_WIDTH;
+  }
 
-    NavigationModelNG::SetMinNavBarWidth(frameNode, minNavBarWidth);
+  NavigationModelNG::SetMinNavBarWidth(frameNode, minNavBarWidth);
 }
 
-void ResetMinNavBarWidth(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    CalcDimension minNavBarWidth = DEFAULT_MIN_NAV_BAR_WIDTH;
-    NavigationModelNG::SetMinNavBarWidth(frameNode, minNavBarWidth);
+void ResetMinNavBarWidth(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  CalcDimension minNavBarWidth = DEFAULT_MIN_NAV_BAR_WIDTH;
+  NavigationModelNG::SetMinNavBarWidth(frameNode, minNavBarWidth);
 }
 
-void SetMaxNavBarWidth(ArkUINodeHandle node, ArkUI_Float32 maxValue, int maxUnit)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    CalcDimension maxNavBarWidth = Dimension(maxValue, static_cast<OHOS::Ace::DimensionUnit>(maxUnit));
-    if (LessNotEqual(maxNavBarWidth.Value(), 0.0)) {
-        maxNavBarWidth = DEFAULT_MAX_NAV_BAR_WIDTH;
-    }
-    
-    NavigationModelNG::SetMaxNavBarWidth(frameNode, maxNavBarWidth);
+void SetMaxNavBarWidth(ArkUINodeHandle node, ArkUI_Float32 maxValue,
+                       int maxUnit) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  CalcDimension maxNavBarWidth =
+      Dimension(maxValue, static_cast<OHOS::Ace::DimensionUnit>(maxUnit));
+  if (LessNotEqual(maxNavBarWidth.Value(), 0.0)) {
+    maxNavBarWidth = DEFAULT_MAX_NAV_BAR_WIDTH;
+  }
+
+  NavigationModelNG::SetMaxNavBarWidth(frameNode, maxNavBarWidth);
 }
 
-void ResetMaxNavBarWidth(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    CalcDimension maxNavBarWidth = DEFAULT_MAX_NAV_BAR_WIDTH;
-    NavigationModelNG::SetMaxNavBarWidth(frameNode, maxNavBarWidth);
+void ResetMaxNavBarWidth(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  CalcDimension maxNavBarWidth = DEFAULT_MAX_NAV_BAR_WIDTH;
+  NavigationModelNG::SetMaxNavBarWidth(frameNode, maxNavBarWidth);
 }
 
-void SetNavBarWidth(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    CalcDimension width = Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
-    NavigationModelNG::SetNavBarWidth(frameNode, width);
+void SetNavBarWidth(ArkUINodeHandle node, ArkUI_Float32 value, int unit) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  CalcDimension width =
+      Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
+  NavigationModelNG::SetNavBarWidth(frameNode, width);
 }
 
-void ResetNavBarWidth(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    CalcDimension navBarWidth;
-    navBarWidth.SetValue(DEFAULT_NAV_BAR_WIDTH_FOR_MODIFIER);
-    NavigationModelNG::SetNavBarWidth(frameNode, navBarWidth);
+void ResetNavBarWidth(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  CalcDimension navBarWidth;
+  navBarWidth.SetValue(DEFAULT_NAV_BAR_WIDTH_FOR_MODIFIER);
+  NavigationModelNG::SetNavBarWidth(frameNode, navBarWidth);
 }
 
-void SetNavBarPosition(ArkUINodeHandle node, int32_t value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    if (value >= 0 && value <= NAV_BAR_POSITION_RANGE_MODIFIER) {
-        NavigationModelNG::SetNavBarPosition(frameNode, static_cast<NG::NavBarPosition>(value));
-    } else {
-        NavigationModelNG::SetNavBarPosition(frameNode, NG::NavBarPosition::START);
-    }
-}
-
-void ResetNavBarPosition(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
+void SetNavBarPosition(ArkUINodeHandle node, int32_t value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  if (value >= 0 && value <= NAV_BAR_POSITION_RANGE_MODIFIER) {
+    NavigationModelNG::SetNavBarPosition(
+        frameNode, static_cast<NG::NavBarPosition>(value));
+  } else {
     NavigationModelNG::SetNavBarPosition(frameNode, NG::NavBarPosition::START);
+  }
 }
 
-void SetHideNavBar(ArkUINodeHandle node, ArkUI_Bool hideNavBar)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    NavigationModelNG::SetHideNavBar(frameNode, hideNavBar);
+void ResetNavBarPosition(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  NavigationModelNG::SetNavBarPosition(frameNode, NG::NavBarPosition::START);
 }
 
-void ResetHideNavBar(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    NavigationModelNG::SetHideNavBar(frameNode, false);
+void SetHideNavBar(ArkUINodeHandle node, ArkUI_Bool hideNavBar) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  NavigationModelNG::SetHideNavBar(frameNode, hideNavBar);
 }
 
-void SetSubtitle(ArkUINodeHandle node, const char* subtitle)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    std::string value = subtitle;
-    NavigationModelNG::SetSubtitle(frameNode, value);
+void ResetHideNavBar(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  NavigationModelNG::SetHideNavBar(frameNode, false);
 }
 
-void ResetSubtitle(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    NavigationModelNG::SetSubtitle(frameNode, "");
+void SetSubtitle(ArkUINodeHandle node, const char *subtitle) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  std::string value = subtitle;
+  NavigationModelNG::SetSubtitle(frameNode, value);
 }
 
-void SetHideBackButton(ArkUINodeHandle node, ArkUI_Bool hideBackButton)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    NavigationModelNG::SetHideBackButton(frameNode, hideBackButton);
+void ResetSubtitle(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  NavigationModelNG::SetSubtitle(frameNode, "");
 }
 
-void ResetHideBackButton(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    NavigationModelNG::SetHideBackButton(frameNode, false);
+void SetHideBackButton(ArkUINodeHandle node, ArkUI_Bool hideBackButton) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  NavigationModelNG::SetHideBackButton(frameNode, hideBackButton);
 }
 
-void SetTitleMode(ArkUINodeHandle node, int32_t value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    NavigationModelNG::SetTitleMode(frameNode, static_cast<NG::NavigationTitleMode>(value));
+void ResetHideBackButton(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  NavigationModelNG::SetHideBackButton(frameNode, false);
 }
 
-void ResetTitleMode(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    NavigationModelNG::SetTitleMode(frameNode, NG::NavigationTitleMode::FREE);
+void SetTitleMode(ArkUINodeHandle node, int32_t value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  NavigationModelNG::SetTitleMode(frameNode,
+                                  static_cast<NG::NavigationTitleMode>(value));
 }
 
-void SetUsrNavigationMode(ArkUINodeHandle node, int32_t value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    if (value >= 0 && value <= NAVIGATION_MODE_RANGE_MODIFIER) {
-        NavigationModelNG::SetUsrNavigationMode(frameNode, static_cast<NG::NavigationMode>(value));
-    } else {
-        NavigationModelNG::SetUsrNavigationMode(frameNode, NG::NavigationMode::AUTO);
-    }
-}
-void ResetUsrNavigationMode(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    NavigationModelNG::SetUsrNavigationMode(frameNode, NG::NavigationMode::AUTO);
+void ResetTitleMode(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  NavigationModelNG::SetTitleMode(frameNode, NG::NavigationTitleMode::FREE);
 }
 
-void SetNavHideTitleBar(ArkUINodeHandle node, ArkUI_Bool hideBackButton)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    NavigationModelNG::SetHideTitleBar(frameNode, hideBackButton);
+void SetUsrNavigationMode(ArkUINodeHandle node, int32_t value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  if (value >= 0 && value <= NAVIGATION_MODE_RANGE_MODIFIER) {
+    NavigationModelNG::SetUsrNavigationMode(
+        frameNode, static_cast<NG::NavigationMode>(value));
+  } else {
+    NavigationModelNG::SetUsrNavigationMode(frameNode,
+                                            NG::NavigationMode::AUTO);
+  }
+}
+void ResetUsrNavigationMode(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  NavigationModelNG::SetUsrNavigationMode(frameNode, NG::NavigationMode::AUTO);
 }
 
-void ResetNavHideTitleBar(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    NavigationModelNG::SetHideTitleBar(frameNode, false);
+void SetNavHideTitleBar(ArkUINodeHandle node, ArkUI_Bool hideBackButton) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  NavigationModelNG::SetHideTitleBar(frameNode, hideBackButton);
 }
 
-void SetNavIgnoreLayoutSafeArea(ArkUINodeHandle node, const char* typeStr, const char* edgesStr)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    NG::SafeAreaExpandOpts opts { .type = NG::SAFE_AREA_TYPE_SYSTEM, .edges = NG::SAFE_AREA_EDGE_ALL };
-    uint32_t safeAreaType = NG::SAFE_AREA_TYPE_NONE;
-    uint32_t safeAreaEdge = NG::SAFE_AREA_EDGE_NONE;
-    std::string safeAreaTypeStr = std::string(typeStr);
-    std::string safeAreaEdgeStr = std::string(edgesStr);
-    if (safeAreaTypeStr == "" || safeAreaEdgeStr == "") {
-        NG::SafeAreaExpandOpts opts { .type = NG::SAFE_AREA_TYPE_NONE, .edges = NG::SAFE_AREA_EDGE_NONE};
-        NavigationModelNG::SetIgnoreLayoutSafeArea(frameNode, opts);
-        return;
-    }
-    std::string delimiter = "|";
-    size_t pos = 0;
-    std::string type;
-    std::string edges;
-    while ((pos = safeAreaTypeStr.find(delimiter)) != std::string::npos) {
-        type = safeAreaTypeStr.substr(0, pos);
-        safeAreaType |= (1 << StringUtils::StringToUint(type));
-        safeAreaTypeStr.erase(0, pos + delimiter.length());
-    }
-    safeAreaType |= (1 << StringUtils::StringToUint(safeAreaTypeStr));
-    pos = 0;
-    while ((pos = safeAreaEdgeStr.find(delimiter)) != std::string::npos) {
-        edges = safeAreaEdgeStr.substr(0, pos);
-        safeAreaEdge |= (1 << StringUtils::StringToUint(edges));
-        safeAreaEdgeStr.erase(0, pos + delimiter.length());
-    }
-    safeAreaEdge |= (1 << StringUtils::StringToUint(safeAreaEdgeStr));
-    opts.type = safeAreaType;
-    opts.edges = safeAreaEdge;
+void ResetNavHideTitleBar(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  NavigationModelNG::SetHideTitleBar(frameNode, false);
+}
+
+void SetNavIgnoreLayoutSafeArea(ArkUINodeHandle node, const char *typeStr,
+                                const char *edgesStr) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  NG::SafeAreaExpandOpts opts{.type = NG::SAFE_AREA_TYPE_SYSTEM,
+                              .edges = NG::SAFE_AREA_EDGE_ALL};
+  uint32_t safeAreaType = NG::SAFE_AREA_TYPE_NONE;
+  uint32_t safeAreaEdge = NG::SAFE_AREA_EDGE_NONE;
+  std::string safeAreaTypeStr = std::string(typeStr);
+  std::string safeAreaEdgeStr = std::string(edgesStr);
+  if (safeAreaTypeStr == "" || safeAreaEdgeStr == "") {
+    NG::SafeAreaExpandOpts opts{.type = NG::SAFE_AREA_TYPE_NONE,
+                                .edges = NG::SAFE_AREA_EDGE_NONE};
     NavigationModelNG::SetIgnoreLayoutSafeArea(frameNode, opts);
+    return;
+  }
+  std::string delimiter = "|";
+  size_t pos = 0;
+  std::string type;
+  std::string edges;
+  while ((pos = safeAreaTypeStr.find(delimiter)) != std::string::npos) {
+    type = safeAreaTypeStr.substr(0, pos);
+    safeAreaType |= (1 << StringUtils::StringToUint(type));
+    safeAreaTypeStr.erase(0, pos + delimiter.length());
+  }
+  safeAreaType |= (1 << StringUtils::StringToUint(safeAreaTypeStr));
+  pos = 0;
+  while ((pos = safeAreaEdgeStr.find(delimiter)) != std::string::npos) {
+    edges = safeAreaEdgeStr.substr(0, pos);
+    safeAreaEdge |= (1 << StringUtils::StringToUint(edges));
+    safeAreaEdgeStr.erase(0, pos + delimiter.length());
+  }
+  safeAreaEdge |= (1 << StringUtils::StringToUint(safeAreaEdgeStr));
+  opts.type = safeAreaType;
+  opts.edges = safeAreaEdge;
+  NavigationModelNG::SetIgnoreLayoutSafeArea(frameNode, opts);
 }
 
-void ResetNavIgnoreLayoutSafeArea(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    NG::SafeAreaExpandOpts opts;
-    opts.type = DEFAULT_SAFE_AREA_TYPE;
-    opts.edges = DEFAULT_SAFE_AREA_EDGE;
-    NavigationModelNG::SetIgnoreLayoutSafeArea(frameNode, opts);
+void ResetNavIgnoreLayoutSafeArea(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  NG::SafeAreaExpandOpts opts;
+  opts.type = DEFAULT_SAFE_AREA_TYPE;
+  opts.edges = DEFAULT_SAFE_AREA_EDGE;
+  NavigationModelNG::SetIgnoreLayoutSafeArea(frameNode, opts);
 }
 
 namespace NodeModifier {
-const ArkUINavigationModifier* GetNavigationModifier()
-{
-    static const ArkUINavigationModifier modifier = {
-        SetHideToolBar,
-        ResetHideToolBar,
-        SetHideNavBar,
-        ResetHideNavBar,
-        SetTitleMode,
-        ResetTitleMode,
-        SetHideBackButton,
-        ResetHideBackButton,
-        SetSubtitle,
-        ResetSubtitle,
-        ResetUsrNavigationMode,
-        SetUsrNavigationMode,
-        SetNavHideTitleBar,
-        ResetNavHideTitleBar,
-        SetNavBarPosition,
-        ResetNavBarPosition,
-        SetMinContentWidth,
-        ResetMinContentWidth,
-        SetMaxNavBarWidth,
-        ResetMaxNavBarWidth,
-        SetMinNavBarWidth,
-        ResetMinNavBarWidth,
-        SetNavBarWidth,
-        ResetNavBarWidth,
-        SetNavIgnoreLayoutSafeArea,
-        ResetNavIgnoreLayoutSafeArea
-    };
+const ArkUINavigationModifier *GetNavigationModifier() {
+  static const ArkUINavigationModifier modifier = {
+      SetHideToolBar,
+      ResetHideToolBar,
+      SetHideNavBar,
+      ResetHideNavBar,
+      SetTitleMode,
+      ResetTitleMode,
+      SetHideBackButton,
+      ResetHideBackButton,
+      SetSubtitle,
+      ResetSubtitle,
+      ResetUsrNavigationMode,
+      SetUsrNavigationMode,
+      SetNavHideTitleBar,
+      ResetNavHideTitleBar,
+      SetNavBarPosition,
+      ResetNavBarPosition,
+      SetMinContentWidth,
+      ResetMinContentWidth,
+      SetMaxNavBarWidth,
+      ResetMaxNavBarWidth,
+      SetMinNavBarWidth,
+      ResetMinNavBarWidth,
+      SetNavBarWidth,
+      ResetNavBarWidth,
+      SetNavIgnoreLayoutSafeArea,
+      ResetNavIgnoreLayoutSafeArea};
 
-    return &modifier;
+  return &modifier;
 }
 
-const CJUINavigationModifier* GetCJUINavigationModifier()
-{
-    static const CJUINavigationModifier modifier = {
-        SetHideToolBar,
-        ResetHideToolBar,
-        SetHideNavBar,
-        ResetHideNavBar,
-        SetTitleMode,
-        ResetTitleMode,
-        SetHideBackButton,
-        ResetHideBackButton,
-        SetSubtitle,
-        ResetSubtitle,
-        ResetUsrNavigationMode,
-        SetUsrNavigationMode,
-        SetNavHideTitleBar,
-        ResetNavHideTitleBar,
-        SetNavBarPosition,
-        ResetNavBarPosition,
-        SetMinContentWidth,
-        ResetMinContentWidth,
-        SetMaxNavBarWidth,
-        ResetMaxNavBarWidth,
-        SetMinNavBarWidth,
-        ResetMinNavBarWidth,
-        SetNavBarWidth,
-        ResetNavBarWidth,
-        SetNavIgnoreLayoutSafeArea,
-        ResetNavIgnoreLayoutSafeArea
-    };
+const CJUINavigationModifier *GetCJUINavigationModifier() {
+  static const CJUINavigationModifier modifier = {SetHideToolBar,
+                                                  ResetHideToolBar,
+                                                  SetHideNavBar,
+                                                  ResetHideNavBar,
+                                                  SetTitleMode,
+                                                  ResetTitleMode,
+                                                  SetHideBackButton,
+                                                  ResetHideBackButton,
+                                                  SetSubtitle,
+                                                  ResetSubtitle,
+                                                  ResetUsrNavigationMode,
+                                                  SetUsrNavigationMode,
+                                                  SetNavHideTitleBar,
+                                                  ResetNavHideTitleBar,
+                                                  SetNavBarPosition,
+                                                  ResetNavBarPosition,
+                                                  SetMinContentWidth,
+                                                  ResetMinContentWidth,
+                                                  SetMaxNavBarWidth,
+                                                  ResetMaxNavBarWidth,
+                                                  SetMinNavBarWidth,
+                                                  ResetMinNavBarWidth,
+                                                  SetNavBarWidth,
+                                                  ResetNavBarWidth,
+                                                  SetNavIgnoreLayoutSafeArea,
+                                                  ResetNavIgnoreLayoutSafeArea};
 
-    return &modifier;
+  return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

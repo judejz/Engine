@@ -20,62 +20,62 @@ constexpr int NUM_0 = 0;
 constexpr int NUM_1 = 1;
 constexpr int NUM_2 = 2;
 
-ArkUINativeModuleValue PolylineBridge::SetPoints(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(NUM_0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    Local<JSValueRef> xPoint = runtimeCallInfo->GetCallArgRef(NUM_1);
-    Local<JSValueRef> yPoint = runtimeCallInfo->GetCallArgRef(NUM_2);
-    if (!xPoint->IsArray(vm) || !yPoint->IsArray(vm)) {
-        return panda::JSValueRef::Undefined(vm);
-    }
-
-    auto xPointArray = panda::Local<panda::ArrayRef>(xPoint);
-    auto yPointArray = panda::Local<panda::ArrayRef>(yPoint);
-    auto xlength = xPointArray->Length(vm);
-    auto ylength = yPointArray->Length(vm);
-    if (xlength <= 0 || xlength != ylength) {
-        GetArkUINodeModifiers()->getPolylineModifier()->resetPoints(nativeNode);
-        return panda::JSValueRef::Undefined(vm);
-    }
-
-    bool flag = true;
-    CalcDimension x;
-    CalcDimension y;
-    std::vector<ArkUI_Float32> xPointValues;
-    std::vector<ArkUI_Float32> yPointValues;
-    for (size_t i = 0; i < xlength; i++) {
-        Local<JSValueRef> xValue = panda::ArrayRef::GetValueAt(vm, xPointArray, i);
-        Local<JSValueRef> yValue = panda::ArrayRef::GetValueAt(vm, yPointArray, i);
-        if (!ArkTSUtils::ParseJsDimensionVpNG(vm, xValue, x, false) ||
-            !ArkTSUtils::ParseJsDimensionVpNG(vm, yValue, y, false)) {
-            flag = false;
-            break;
-        }
-
-        xPointValues.push_back(x.Value());
-        yPointValues.push_back(y.Value());
-    }
-
-    if (flag) {
-        GetArkUINodeModifiers()->getPolylineModifier()->
-            setPoints(nativeNode, xPointValues.data(), yPointValues.data(), xlength);
-    } else {
-        GetArkUINodeModifiers()->getPolylineModifier()->resetPoints(nativeNode);
-    }
-
+ArkUINativeModuleValue
+PolylineBridge::SetPoints(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(NUM_0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  Local<JSValueRef> xPoint = runtimeCallInfo->GetCallArgRef(NUM_1);
+  Local<JSValueRef> yPoint = runtimeCallInfo->GetCallArgRef(NUM_2);
+  if (!xPoint->IsArray(vm) || !yPoint->IsArray(vm)) {
     return panda::JSValueRef::Undefined(vm);
-}
+  }
 
-ArkUINativeModuleValue PolylineBridge::ResetPoints(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  auto xPointArray = panda::Local<panda::ArrayRef>(xPoint);
+  auto yPointArray = panda::Local<panda::ArrayRef>(yPoint);
+  auto xlength = xPointArray->Length(vm);
+  auto ylength = yPointArray->Length(vm);
+  if (xlength <= 0 || xlength != ylength) {
     GetArkUINodeModifiers()->getPolylineModifier()->resetPoints(nativeNode);
     return panda::JSValueRef::Undefined(vm);
+  }
+
+  bool flag = true;
+  CalcDimension x;
+  CalcDimension y;
+  std::vector<ArkUI_Float32> xPointValues;
+  std::vector<ArkUI_Float32> yPointValues;
+  for (size_t i = 0; i < xlength; i++) {
+    Local<JSValueRef> xValue = panda::ArrayRef::GetValueAt(vm, xPointArray, i);
+    Local<JSValueRef> yValue = panda::ArrayRef::GetValueAt(vm, yPointArray, i);
+    if (!ArkTSUtils::ParseJsDimensionVpNG(vm, xValue, x, false) ||
+        !ArkTSUtils::ParseJsDimensionVpNG(vm, yValue, y, false)) {
+      flag = false;
+      break;
+    }
+
+    xPointValues.push_back(x.Value());
+    yPointValues.push_back(y.Value());
+  }
+
+  if (flag) {
+    GetArkUINodeModifiers()->getPolylineModifier()->setPoints(
+        nativeNode, xPointValues.data(), yPointValues.data(), xlength);
+  } else {
+    GetArkUINodeModifiers()->getPolylineModifier()->resetPoints(nativeNode);
+  }
+
+  return panda::JSValueRef::Undefined(vm);
 }
+
+ArkUINativeModuleValue
+PolylineBridge::ResetPoints(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getPolylineModifier()->resetPoints(nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
+} // namespace OHOS::Ace::NG

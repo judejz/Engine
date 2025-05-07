@@ -21,15 +21,16 @@ extern const char _binary_foldsplitcontainer_abc_start[];
 extern const char _binary_foldsplitcontainer_abc_end[];
 
 // Napi get abc code function
-extern "C" __attribute__((visibility("default"))) void NAPI_arkui_advanced_FoldSplitContainer_GetABCCode(
-    const char** buf, int* buflen)
-{
-    if (buf != nullptr) {
-        *buf = _binary_foldsplitcontainer_abc_start;
-    }
-    if (buflen != nullptr) {
-        *buflen = _binary_foldsplitcontainer_abc_end - _binary_foldsplitcontainer_abc_start;
-    }
+extern "C" __attribute__((visibility("default"))) void
+NAPI_arkui_advanced_FoldSplitContainer_GetABCCode(const char **buf,
+                                                  int *buflen) {
+  if (buf != nullptr) {
+    *buf = _binary_foldsplitcontainer_abc_start;
+  }
+  if (buflen != nullptr) {
+    *buflen = _binary_foldsplitcontainer_abc_end -
+              _binary_foldsplitcontainer_abc_start;
+  }
 }
 
 // Module define
@@ -38,12 +39,12 @@ static napi_module FoldSplitContainerModule = {
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_modname = "arkui.advanced.FoldSplitContainer",
-    .nm_priv = ((void*)0),
-    .reserved = { 0 },
+    .nm_priv = ((void *)0),
+    .reserved = {0},
 };
 
 // Module register function
-extern "C" __attribute__((constructor)) void FoldSplitContainerRegisterModule(void)
-{
-    napi_module_register(&FoldSplitContainerModule);
+extern "C" __attribute__((constructor)) void
+FoldSplitContainerRegisterModule(void) {
+  napi_module_register(&FoldSplitContainerModule);
 }

@@ -21,58 +21,54 @@
 namespace rosen {
 class TypographyProperties {
 public:
-    enum class RectWidthStyle {
-        TIGHT,
-        MAX,
-    };
+  enum class RectWidthStyle {
+    TIGHT,
+    MAX,
+  };
 
-    enum class Affinity {
-        UPSTREAM,
-        DOWNSTREAM,
-    };
+  enum class Affinity {
+    UPSTREAM,
+    DOWNSTREAM,
+  };
 
-    enum class RectHeightStyle {
-        TIGHT,
-        MAX,
-        INCLUDELINESPACEMIDDLE,
-        INCLUDELINESPACETOP,
-        INCLUDELINESPACEBOTTOM,
-        STRUCT,
-    };
+  enum class RectHeightStyle {
+    TIGHT,
+    MAX,
+    INCLUDELINESPACEMIDDLE,
+    INCLUDELINESPACETOP,
+    INCLUDELINESPACEBOTTOM,
+    STRUCT,
+  };
 
-    struct TextBox {
-        OHOS::Rosen::Drawing::Rect rect_;
-        TextDirection direction_;
-        TextBox(OHOS::Rosen::Drawing::Rect rect, TextDirection direction) : rect_(rect), direction_(direction) {}
-    };
+  struct TextBox {
+    OHOS::Rosen::Drawing::Rect rect_;
+    TextDirection direction_;
+    TextBox(OHOS::Rosen::Drawing::Rect rect, TextDirection direction)
+        : rect_(rect), direction_(direction) {}
+  };
 
-    struct PositionAndAffinity {
-        const size_t pos_;
-        const Affinity affinity_;
-        PositionAndAffinity(size_t pos, Affinity affinity) : pos_(pos), affinity_(affinity) {}
-    };
+  struct PositionAndAffinity {
+    const size_t pos_;
+    const Affinity affinity_;
+    PositionAndAffinity(size_t pos, Affinity affinity)
+        : pos_(pos), affinity_(affinity) {}
+  };
 
-    template<typename T>
-    struct Range {
-        T start_, end_;
-        Range() : start_(), end_() {}
-        Range(T a, T b) : start_(a), end_(b) {}
-        bool operator == (const Range<T>& rhs) const
-        {
-            return start_ == rhs.start_ && end_ == rhs.end_;
-        }
+  template <typename T> struct Range {
+    T start_, end_;
+    Range() : start_(), end_() {}
+    Range(T a, T b) : start_(a), end_(b) {}
+    bool operator==(const Range<T> &rhs) const {
+      return start_ == rhs.start_ && end_ == rhs.end_;
+    }
 
-        T Width() const
-        {
-            return end_ - start_;
-        }
+    T Width() const { return end_ - start_; }
 
-        void Shift(T offset)
-        {
-            start_ += offset;
-            end_ += offset;
-        }
-    };
+    void Shift(T offset) {
+      start_ += offset;
+      end_ += offset;
+    }
+  };
 };
 } // namespace rosen
 #endif // ROSEN_TEXT_TYPOGRAPHY_PROPERTIES_H_

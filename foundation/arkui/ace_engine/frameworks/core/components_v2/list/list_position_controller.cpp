@@ -20,69 +20,67 @@
 namespace OHOS::Ace::V2 {
 
 void ListPositionController::ScrollToIndex(
-    int32_t index, bool /* smooth */, ScrollAlign /* align */, std::optional<float> /* extraOffset */)
-{
-    auto list = AceType::DynamicCast<V2::RenderList>(scroll_.Upgrade());
-    if (!list) {
-        return;
-    }
-    list->JumpToIndex(index);
+    int32_t index, bool /* smooth */, ScrollAlign /* align */,
+    std::optional<float> /* extraOffset */) {
+  auto list = AceType::DynamicCast<V2::RenderList>(scroll_.Upgrade());
+  if (!list) {
+    return;
+  }
+  list->JumpToIndex(index);
 }
 
-bool ListPositionController::AnimateTo(
-    const Dimension& position, float duration, const RefPtr<Curve>& curve, bool smooth, bool canOverScroll)
-{
-    auto list = AceType::DynamicCast<V2::RenderList>(scroll_.Upgrade());
-    if (!list) {
-        return false;
-    }
-    list->AnimateTo(position, duration, curve);
-    return true;
+bool ListPositionController::AnimateTo(const Dimension &position,
+                                       float duration,
+                                       const RefPtr<Curve> &curve, bool smooth,
+                                       bool canOverScroll) {
+  auto list = AceType::DynamicCast<V2::RenderList>(scroll_.Upgrade());
+  if (!list) {
+    return false;
+  }
+  list->AnimateTo(position, duration, curve);
+  return true;
 }
 
-Axis ListPositionController::GetScrollDirection() const
-{
-    auto list = AceType::DynamicCast<V2::RenderList>(scroll_.Upgrade());
-    if (!list) {
-        return Axis::NONE;
-    }
-    return list->IsVertical() ? Axis::VERTICAL : Axis::HORIZONTAL;
+Axis ListPositionController::GetScrollDirection() const {
+  auto list = AceType::DynamicCast<V2::RenderList>(scroll_.Upgrade());
+  if (!list) {
+    return Axis::NONE;
+  }
+  return list->IsVertical() ? Axis::VERTICAL : Axis::HORIZONTAL;
 }
 
-Offset ListPositionController::GetCurrentOffset() const
-{
-    auto list = AceType::DynamicCast<V2::RenderList>(scroll_.Upgrade());
-    if (!list) {
-        return Offset::Zero();
-    }
-    return list->CurrentOffset();
+Offset ListPositionController::GetCurrentOffset() const {
+  auto list = AceType::DynamicCast<V2::RenderList>(scroll_.Upgrade());
+  if (!list) {
+    return Offset::Zero();
+  }
+  return list->CurrentOffset();
 }
 
-void ListPositionController::ScrollToEdge(ScrollEdgeType scrollEdgeType, bool smooth)
-{
-    auto list = AceType::DynamicCast<V2::RenderList>(scroll_.Upgrade());
-    if (!list) {
-        return;
-    }
-    return list->ScrollToEdge(scrollEdgeType, smooth);
+void ListPositionController::ScrollToEdge(ScrollEdgeType scrollEdgeType,
+                                          bool smooth) {
+  auto list = AceType::DynamicCast<V2::RenderList>(scroll_.Upgrade());
+  if (!list) {
+    return;
+  }
+  return list->ScrollToEdge(scrollEdgeType, smooth);
 }
 
-void ListPositionController::ScrollPage(bool reverse, bool smooth)
-{
-    auto list = AceType::DynamicCast<V2::RenderList>(scroll_.Upgrade());
-    if (!list) {
-        return;
-    }
-    return list->ScrollPage(reverse, smooth);
+void ListPositionController::ScrollPage(bool reverse, bool smooth) {
+  auto list = AceType::DynamicCast<V2::RenderList>(scroll_.Upgrade());
+  if (!list) {
+    return;
+  }
+  return list->ScrollPage(reverse, smooth);
 }
 
-void ListPositionController::ScrollBy(double pixelX, double pixelY, bool smooth)
-{
-    auto list = AceType::DynamicCast<V2::RenderList>(scroll_.Upgrade());
-    if (!list) {
-        return;
-    }
-    list->ScrollBy(pixelX, pixelY);
+void ListPositionController::ScrollBy(double pixelX, double pixelY,
+                                      bool smooth) {
+  auto list = AceType::DynamicCast<V2::RenderList>(scroll_.Upgrade());
+  if (!list) {
+    return;
+  }
+  list->ScrollBy(pixelX, pixelY);
 }
 
 } // namespace OHOS::Ace::V2

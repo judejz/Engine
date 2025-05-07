@@ -21,142 +21,136 @@
 #include <surface.h>
 
 #include "common/rs_rect.h"
+#include "pipeline/round_corner_display/rs_round_corner_config.h"
 #include "pipeline/rs_render_node.h"
 #include "pipeline/rs_surface_handler.h"
-#include "pipeline/round_corner_display/rs_round_corner_config.h"
 #ifdef NEW_RENDER_CONTEXT
-#include "rs_render_surface.h"
 #include "render_context_base.h"
+#include "rs_render_surface.h"
 #else
 #include "platform/drawing/rs_surface.h"
 #include "render_context/render_context.h"
 #endif
+#include "include/core/SkBitmap.h"
 #include "sync_fence.h"
 #include <filesystem>
-#include "include/core/SkBitmap.h"
 
 namespace OHOS {
 namespace Rosen {
 
-
-enum class RCDSurfaceType : uint32_t {
-    BOTTOM,
-    TOP,
-    INVALID
-};
+enum class RCDSurfaceType : uint32_t { BOTTOM, TOP, INVALID };
 
 struct RcdExtInfo {
-    bool surfaceCreated = false;
-    RectI srcRect_;
-    RectI dstRect_;
+  bool surfaceCreated = false;
+  RectI srcRect_;
+  RectI dstRect_;
 
-    RectF surfaceBounds;
-    RectF frameBounds;
-    RectF frameViewPort;
+  RectF surfaceBounds;
+  RectF frameBounds;
+  RectF frameViewPort;
 
-    RCDSurfaceType surfaceType = RCDSurfaceType::INVALID;
+  RCDSurfaceType surfaceType = RCDSurfaceType::INVALID;
 
-    void Clear()
-    {
-        surfaceBounds.Clear();
-        frameBounds.Clear();
-        frameViewPort.Clear();
-    }
+  void Clear() {
+    surfaceBounds.Clear();
+    frameBounds.Clear();
+    frameViewPort.Clear();
+  }
 
-    float GetFrameOffsetX() const
-    {
-        return frameViewPort.GetLeft() - surfaceBounds.GetLeft();
-    }
+  float GetFrameOffsetX() const {
+    return frameViewPort.GetLeft() - surfaceBounds.GetLeft();
+  }
 
-    float GetFrameOffsetY() const
-    {
-        return frameViewPort.GetTop() - surfaceBounds.GetTop();
-    }
+  float GetFrameOffsetY() const {
+    return frameViewPort.GetTop() - surfaceBounds.GetTop();
+  }
 };
 
 struct RcdSourceInfo {
-    uint32_t bufferWidth = 0;
-    uint32_t bufferHeight = 0;
-    uint32_t bufferSize = 0;
+  uint32_t bufferWidth = 0;
+  uint32_t bufferHeight = 0;
+  uint32_t bufferSize = 0;
 };
 
 struct HardwareLayerInfo {
-    std::filesystem::path pathBin;
-    int bufferSize = 0;
-    int cldWidth = 0;
-    int cldHeight = 0;
+  std::filesystem::path pathBin;
+  int bufferSize = 0;
+  int cldWidth = 0;
+  int cldHeight = 0;
 };
 
 struct CldInfo {
-    uint32_t cldDataOffset = 0;
-    uint32_t cldSize = 0;
-    uint32_t cldWidth = 0;
-    uint32_t cldHeight = 0;
-    uint32_t cldStride = 0;
-    uint32_t exWidth = 0;
-    uint32_t exHeight = 0;
-    uint32_t baseColor = 0;
+  uint32_t cldDataOffset = 0;
+  uint32_t cldSize = 0;
+  uint32_t cldWidth = 0;
+  uint32_t cldHeight = 0;
+  uint32_t cldStride = 0;
+  uint32_t exWidth = 0;
+  uint32_t exHeight = 0;
+  uint32_t baseColor = 0;
 };
 
 class RSRcdSurfaceRenderNode : public RSRenderNode, public RSSurfaceHandler {
 public:
-    using WeakPtr = std::weak_ptr<RSRcdSurfaceRenderNode>;
-    using SharedPtr = std::shared_ptr<RSRcdSurfaceRenderNode>;
+  using WeakPtr = std::weak_ptr<RSRcdSurfaceRenderNode>;
+  using SharedPtr = std::shared_ptr<RSRcdSurfaceRenderNode>;
 
-    RSRcdSurfaceRenderNode(NodeId id, RCDSurfaceType type, const std::weak_ptr<RSContext>& context = {});
-    ~RSRcdSurfaceRenderNode() override;
+  RSRcdSurfaceRenderNode(NodeId id, RCDSurfaceType type,
+                         const std::weak_ptr<RSContext> &context = {});
+  ~RSRcdSurfaceRenderNode() override;
 
-    const RectI& GetSrcRect() const;
-    const RectI& GetDstRect() const;
+  const RectI &GetSrcRect() const;
+  const RectI &GetDstRect() const;
 
-    bool CreateSurface(sptr<IBufferConsumerListener> listener);
-    bool IsSurfaceCreated() const;
+  bool CreateSurface(sptr<IBufferConsumerListener> listener);
+  bool IsSurfaceCreated() const;
 #ifdef NEW_RENDER_CONTEXT
-    std::shared_ptr<RSRenderSurface> GetRSSurface() const;
+  std::shared_ptr<RSRenderSurface> GetRSSurface() const;
 #else
-    std::shared_ptr<RSSurface> GetRSSurface() const;
+  std::shared_ptr<RSSurface> GetRSSurface() const;
 #endif
-    sptr<IBufferConsumerListener> GetConsumerListener() const;
-    RcdSourceInfo rcdSourceInfo;
-    void SetRcdBufferWidth(uint32_t width);
-    void SetRcdBufferHeight(uint32_t height);
-    void SetRcdBufferSize(uint32_t bufferSize);
-    void ClearBufferCache();
-    void ResetCurrFrameState();
-    void Reset();
-    bool SetHardwareResourceToBuffer();
-    BufferRequestConfig GetHardenBufferRequestConfig() const;
-    bool PrepareHardwareResourceBuffer(rs_rcd::RoundCornerLayer* layerInfo);
-    bool IsBottomSurface() const;
-    bool IsTopSurface() const;
-    bool IsInvalidSurface() const;
+  sptr<IBufferConsumerListener> GetConsumerListener() const;
+  RcdSourceInfo rcdSourceInfo;
+  void SetRcdBufferWidth(uint32_t width);
+  void SetRcdBufferHeight(uint32_t height);
+  void SetRcdBufferSize(uint32_t bufferSize);
+  void ClearBufferCache();
+  void ResetCurrFrameState();
+  void Reset();
+  bool SetHardwareResourceToBuffer();
+  BufferRequestConfig GetHardenBufferRequestConfig() const;
+  bool PrepareHardwareResourceBuffer(rs_rcd::RoundCornerLayer *layerInfo);
+  bool IsBottomSurface() const;
+  bool IsTopSurface() const;
+  bool IsInvalidSurface() const;
 
-    float GetFrameOffsetX() const;
-    float GetFrameOffsetY() const;
+  float GetFrameOffsetX() const;
+  float GetFrameOffsetY() const;
 
-    const CldInfo& GetCldInfo() const;
+  const CldInfo &GetCldInfo() const;
 
 private:
-    float GetSurfaceWidth() const;
-    float GetSurfaceHeight() const;
-    bool FillHardwareResource(HardwareLayerInfo &cldLayerInfo, int height, int width, int stride, uint8_t *img);
-    HardwareLayerInfo cldLayerInfo;
-    Drawing::Bitmap layerBitmap;
+  float GetSurfaceWidth() const;
+  float GetSurfaceHeight() const;
+  bool FillHardwareResource(HardwareLayerInfo &cldLayerInfo, int height,
+                            int width, int stride, uint8_t *img);
+  HardwareLayerInfo cldLayerInfo;
+  Drawing::Bitmap layerBitmap;
 
-    uint32_t GetRcdBufferWidth() const;
-    uint32_t GetRcdBufferHeight() const;
-    uint32_t GetRcdBufferSize() const;
+  uint32_t GetRcdBufferWidth() const;
+  uint32_t GetRcdBufferHeight() const;
+  uint32_t GetRcdBufferSize() const;
 
 #ifdef NEW_RENDER_CONTEXT
-    std::shared_ptr<RSRenderSurface> surface_ = nullptr;
+  std::shared_ptr<RSRenderSurface> surface_ = nullptr;
 #else
-    std::shared_ptr<RSSurface> surface_ = nullptr;
+  std::shared_ptr<RSSurface> surface_ = nullptr;
 #endif
-    sptr<IBufferConsumerListener> consumerListener_;
+  sptr<IBufferConsumerListener> consumerListener_;
 
-    RcdExtInfo rcdExtInfo_;
+  RcdExtInfo rcdExtInfo_;
 
-    CldInfo cldInfo_;
+  CldInfo cldInfo_;
 };
 } // namespace Rosen
 } // namespace OHOS

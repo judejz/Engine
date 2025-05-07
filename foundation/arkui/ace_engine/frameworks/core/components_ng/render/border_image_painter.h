@@ -27,68 +27,70 @@
 
 namespace OHOS::Ace::NG {
 struct DisplayScaleInfo {
-    double vpScale = 0.0;
-    double lpxScale = 0.0;
+  double vpScale = 0.0;
+  double lpxScale = 0.0;
 };
 class BorderImagePainter : public virtual AceType {
-    DECLARE_ACE_TYPE(BorderImagePainter, AceType);
+  DECLARE_ACE_TYPE(BorderImagePainter, AceType);
 
 public:
-    BorderImagePainter(BorderImageProperty bdImageProps, const std::unique_ptr<BorderWidthProperty>& widthProp,
-        const SizeF& paintSize, const RSImage& image, const DisplayScaleInfo& dipscaleInfoe);
-    ~BorderImagePainter() override = default;
-    void PaintBorderImage(const OffsetF& offset, RSCanvas& canvas) const;
+  BorderImagePainter(BorderImageProperty bdImageProps,
+                     const std::unique_ptr<BorderWidthProperty> &widthProp,
+                     const SizeF &paintSize, const RSImage &image,
+                     const DisplayScaleInfo &dipscaleInfoe);
+  ~BorderImagePainter() override = default;
+  void PaintBorderImage(const OffsetF &offset, RSCanvas &canvas) const;
 
 private:
-    void InitPainter();
-    void PaintBorderImageCorners(const OffsetF& offset, RSCanvas& canvas) const;
-    void PaintBorderImageStretch(const OffsetF& offset, RSCanvas& canvas) const;
-    void PaintBorderImageRound(const OffsetF& offset, RSCanvas& canvas) const;
-    void PaintBorderImageSpace(const OffsetF& offset, RSCanvas& canvas) const;
-    void PaintBorderImageRepeat(const OffsetF& offset, RSCanvas& canvas) const;
-    void FillBorderImageCenter(const OffsetF& offset, RSCanvas& canvas) const;
+  void InitPainter();
+  void PaintBorderImageCorners(const OffsetF &offset, RSCanvas &canvas) const;
+  void PaintBorderImageStretch(const OffsetF &offset, RSCanvas &canvas) const;
+  void PaintBorderImageRound(const OffsetF &offset, RSCanvas &canvas) const;
+  void PaintBorderImageSpace(const OffsetF &offset, RSCanvas &canvas) const;
+  void PaintBorderImageRepeat(const OffsetF &offset, RSCanvas &canvas) const;
+  void FillBorderImageCenter(const OffsetF &offset, RSCanvas &canvas) const;
 
-    void InitBorderImageSlice();
-    void InitBorderImageWidth();
-    void InitBorderImageOutset();
-    void ParseNegativeNumberToZeroOrCeil(double& value);
+  void InitBorderImageSlice();
+  void InitBorderImageWidth();
+  void InitBorderImageOutset();
+  void ParseNegativeNumberToZeroOrCeil(double &value);
 
-    bool hasWidthProp_  = false;
-    BorderImageProperty borderImageProperty_;
-    BorderWidthProperty widthProp_;
-    SizeF paintSize_;
-    RSImage image_;
+  bool hasWidthProp_ = false;
+  BorderImageProperty borderImageProperty_;
+  BorderWidthProperty widthProp_;
+  SizeF paintSize_;
+  RSImage image_;
 
-    double imageWidth_ = 0.0;
-    double imageHeight_ = 0.0;
-    double imageCenterWidth_ = 0.0;
-    double imageCenterHeight_ = 0.0;
-    double borderCenterWidth_ = 0.0;
-    double borderCenterHeight_ = 0.0;
+  double imageWidth_ = 0.0;
+  double imageHeight_ = 0.0;
+  double imageCenterWidth_ = 0.0;
+  double imageCenterHeight_ = 0.0;
+  double borderCenterWidth_ = 0.0;
+  double borderCenterHeight_ = 0.0;
 
-    double dipScale_ = 0.0;
-    double lpxScale_ = 0.0;
-    double leftWidth_ = 0.0;
-    double topWidth_ = 0.0;
-    double rightWidth_ = 0.0;
-    double bottomWidth_ = 0.0;
+  double dipScale_ = 0.0;
+  double lpxScale_ = 0.0;
+  double leftWidth_ = 0.0;
+  double topWidth_ = 0.0;
+  double rightWidth_ = 0.0;
+  double bottomWidth_ = 0.0;
 
-    double leftSlice_ = 0.0;
-    double topSlice_ = 0.0;
-    double rightSlice_ = 0.0;
-    double bottomSlice_ = 0.0;
+  double leftSlice_ = 0.0;
+  double topSlice_ = 0.0;
+  double rightSlice_ = 0.0;
+  double bottomSlice_ = 0.0;
 
-    double leftOutset_ = 0.0;
-    double topOutset_ = 0.0;
-    double rightOutset_ = 0.0;
-    double bottomOutset_ = 0.0;
+  double leftOutset_ = 0.0;
+  double topOutset_ = 0.0;
+  double rightOutset_ = 0.0;
+  double bottomOutset_ = 0.0;
 
-    RSRect srcRectLeft_;
-    RSRect srcRectRight_;
-    RSRect srcRectTop_;
-    RSRect srcRectBottom_;
+  RSRect srcRectLeft_;
+  RSRect srcRectRight_;
+  RSRect srcRectTop_;
+  RSRect srcRectBottom_;
 
-    bool paintCornersOnly_ = false;
+  bool paintCornersOnly_ = false;
 };
 } // namespace OHOS::Ace::NG
 

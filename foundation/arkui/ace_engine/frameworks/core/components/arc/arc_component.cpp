@@ -20,14 +20,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> ArcComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<ArcElement>();
+RefPtr<Element> ArcComponent::CreateElement() {
+  return AceType::MakeRefPtr<ArcElement>();
 }
 
-RefPtr<RenderNode> ArcComponent::CreateRenderNode()
-{
-    return RenderArc::Create();
+RefPtr<RenderNode> ArcComponent::CreateRenderNode() {
+  return RenderArc::Create();
 }
 
 } // namespace OHOS::Ace

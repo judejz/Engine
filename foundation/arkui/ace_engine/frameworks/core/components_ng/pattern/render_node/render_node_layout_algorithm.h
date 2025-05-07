@@ -20,21 +20,22 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT RenderNodeLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(RenderNodeLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(RenderNodeLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    RenderNodeLayoutAlgorithm() = default;
-    ~RenderNodeLayoutAlgorithm() override = default;
+  RenderNodeLayoutAlgorithm() = default;
+  ~RenderNodeLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(RenderNodeLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(RenderNodeLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

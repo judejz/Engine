@@ -25,19 +25,21 @@
 namespace rosen {
 class DRAWING_API FontCollection : public FontCollectionBase {
 public:
-    DRAWING_API static std::shared_ptr<FontCollection> GetInstance(bool createWithICU = true);
-    explicit FontCollection(bool createWithICU = true);
-    ~FontCollection() override;
-    std::shared_ptr<FontCollectionTxtBase> GetFontCollection() override;
-    void RegisterTestFonts() override;
-    void LoadFontFromList(const uint8_t* font_data, int length, std::string family_name) override;
-    void LoadSystemFont();
+  DRAWING_API static std::shared_ptr<FontCollection>
+  GetInstance(bool createWithICU = true);
+  explicit FontCollection(bool createWithICU = true);
+  ~FontCollection() override;
+  std::shared_ptr<FontCollectionTxtBase> GetFontCollection() override;
+  void RegisterTestFonts() override;
+  void LoadFontFromList(const uint8_t *font_data, int length,
+                        std::string family_name) override;
+  void LoadSystemFont();
 
 private:
-    std::shared_ptr<FontCollectionTxtBase> collection_;
-    FontCollection(const FontCollection&) = delete;
-    FontCollection& operator=(const FontCollection&) = delete;
-    static std::shared_ptr<FontCollection> instance;
+  std::shared_ptr<FontCollectionTxtBase> collection_;
+  FontCollection(const FontCollection &) = delete;
+  FontCollection &operator=(const FontCollection &) = delete;
+  static std::shared_ptr<FontCollection> instance;
 };
 } // namespace rosen
 #endif // ROSEN_TEXT_UI_FONT_COLLECTION_H_

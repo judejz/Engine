@@ -20,14 +20,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> SvgTspanComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<SvgTspanElement>();
+RefPtr<Element> SvgTspanComponent::CreateElement() {
+  return AceType::MakeRefPtr<SvgTspanElement>();
 }
 
-RefPtr<RenderNode> SvgTspanComponent::CreateRenderNode()
-{
-    return RenderSvgTspanCreator::Create();
+RefPtr<RenderNode> SvgTspanComponent::CreateRenderNode() {
+  return RenderSvgTspanCreator::Create();
 }
 
 } // namespace OHOS::Ace

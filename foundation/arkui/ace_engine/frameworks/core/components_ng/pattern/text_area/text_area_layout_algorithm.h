@@ -19,21 +19,24 @@
 #include "core/components_ng/pattern/text_field/text_field_layout_algorithm.h"
 namespace OHOS::Ace::NG {
 class TextAreaLayoutAlgorithm : public TextFieldLayoutAlgorithm {
-    DECLARE_ACE_TYPE(TextAreaLayoutAlgorithm, TextFieldLayoutAlgorithm);
+  DECLARE_ACE_TYPE(TextAreaLayoutAlgorithm, TextFieldLayoutAlgorithm);
 
 public:
-    TextAreaLayoutAlgorithm() = default;
-    ~TextAreaLayoutAlgorithm() override = default;
+  TextAreaLayoutAlgorithm() = default;
+  ~TextAreaLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void ConstraintHeight(LayoutWrapper* layoutWrapper, OptionalSizeF& frameSize,
-        float contentHeight);
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void ConstraintHeight(LayoutWrapper *layoutWrapper, OptionalSizeF &frameSize,
+                        float contentHeight);
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
+
 protected:
-    bool CreateParagraphEx(const TextStyle& textStyle, const std::string& content,
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  bool CreateParagraphEx(const TextStyle &textStyle, const std::string &content,
+                         const LayoutConstraintF &contentConstraint,
+                         LayoutWrapper *layoutWrapper) override;
 };
 } // namespace OHOS::Ace::NG
 

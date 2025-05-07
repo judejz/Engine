@@ -36,50 +36,47 @@ extern const char PLUGIN_MANAGER_EVENT[6];
 extern const char PLUGIN_MANAGER_RESULT_FAIL[5];
 
 class PluginManagerResource : public virtual AceType {
-    DECLARE_ACE_TYPE(PluginManagerResource, AceType);
+  DECLARE_ACE_TYPE(PluginManagerResource, AceType);
 
 public:
-    using ErrorCallback = std::function<void(const std::string&, const std::string&)>;
-    using Method = std::string;
+  using ErrorCallback =
+      std::function<void(const std::string &, const std::string &)>;
+  using Method = std::string;
 
-    PluginManagerResource(const std::string& type, const WeakPtr<PipelineBase>& context)
-        : type_(type), context_(context)
-    {}
-    virtual ~PluginManagerResource() = default;
+  PluginManagerResource(const std::string &type,
+                        const WeakPtr<PipelineBase> &context)
+      : type_(type), context_(context) {}
+  virtual ~PluginManagerResource() = default;
 
-    void Release(const std::function<void(bool)>& onRelease = nullptr);
+  void Release(const std::function<void(bool)> &onRelease = nullptr);
 
-    void CallResRegisterMethod(
-        const Method& method, const std::string& param, const std::function<void(std::string&)>& callback = nullptr);
+  void CallResRegisterMethod(
+      const Method &method, const std::string &param,
+      const std::function<void(std::string &)> &callback = nullptr);
 
-    int64_t GetId() const
-    {
-        return id_;
-    }
+  int64_t GetId() const { return id_; }
 
-    const std::string& GetHashCode() const
-    {
-        return hash_;
-    }
+  const std::string &GetHashCode() const { return hash_; }
 
 protected:
-    int32_t GetIntParam(const std::string& param, const std::string& name) const;
-    std::string GetStringParam(const std::string& param, const std::string& name) const;
-    std::map<std::string, std::string> ParseMapFromString(const std::string& param);
-    std::string MakeResourceHash() const;
-    std::string MakeEventHash(const std::string& event) const;
-    std::string MakeMethodHash(const std::string& method) const;
+  int32_t GetIntParam(const std::string &param, const std::string &name) const;
+  std::string GetStringParam(const std::string &param,
+                             const std::string &name) const;
+  std::map<std::string, std::string>
+  ParseMapFromString(const std::string &param);
+  std::string MakeResourceHash() const;
+  std::string MakeEventHash(const std::string &event) const;
+  std::string MakeMethodHash(const std::string &method) const;
 
-    void Reset()
-    {
-        id_ = INVALID_ID;
-        hash_.clear();
-    }
+  void Reset() {
+    id_ = INVALID_ID;
+    hash_.clear();
+  }
 
-    int64_t id_ = INVALID_ID;
-    std::string hash_;
-    std::string type_;
-    WeakPtr<PipelineBase> context_;
+  int64_t id_ = INVALID_ID;
+  std::string hash_;
+  std::string type_;
+  WeakPtr<PipelineBase> context_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PLUGIN_RESOURCE_PLUGIN_MANAGER_RESOURCE_H

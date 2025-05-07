@@ -13,28 +13,26 @@
  * limitations under the License.
  */
 
+#include "core/components_ng/pattern/calendar/calendar_controller_ng.h"
 #include "base/utils/utils.h"
 #include "core/components_ng/pattern/calendar/calendar_pattern.h"
-#include "core/components_ng/pattern/calendar/calendar_controller_ng.h"
 
 namespace OHOS::Ace::NG {
 
-void CalendarControllerNg::BackToToday()
-{
-    auto pattern = pattern_.Upgrade();
-    CHECK_NULL_VOID(pattern);
-    auto calendarPattern = AceType::DynamicCast<CalendarPattern>(pattern);
-    calendarPattern->FireFirstRequestData();
-    calendarPattern->SetBackToToday(true);
+void CalendarControllerNg::BackToToday() {
+  auto pattern = pattern_.Upgrade();
+  CHECK_NULL_VOID(pattern);
+  auto calendarPattern = AceType::DynamicCast<CalendarPattern>(pattern);
+  calendarPattern->FireFirstRequestData();
+  calendarPattern->SetBackToToday(true);
 }
 
-void CalendarControllerNg::GoTo(int32_t year, int32_t month, int32_t day)
-{
-    auto pattern = pattern_.Upgrade();
-    CHECK_NULL_VOID(pattern);
-    auto calendarPattern = AceType::DynamicCast<CalendarPattern>(pattern);
-    calendarPattern->FireGoToRequestData(year, month, day);
-    calendarPattern->SetGoTo(true);
+void CalendarControllerNg::GoTo(int32_t year, int32_t month, int32_t day) {
+  auto pattern = pattern_.Upgrade();
+  CHECK_NULL_VOID(pattern);
+  auto calendarPattern = AceType::DynamicCast<CalendarPattern>(pattern);
+  calendarPattern->FireGoToRequestData(year, month, day);
+  calendarPattern->SetGoTo(true);
 }
 
 } // namespace OHOS::Ace::NG

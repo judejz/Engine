@@ -22,14 +22,14 @@
 namespace OHOS::Ace {
 
 class RenderSvgG : public RenderSvgBase {
-    DECLARE_ACE_TYPE(RenderSvgG, RenderSvgBase);
+  DECLARE_ACE_TYPE(RenderSvgG, RenderSvgBase);
 
 public:
-    static RefPtr<RenderNode> Create();
-    ~RenderSvgG() override = default;
+  static RefPtr<RenderNode> Create();
+  ~RenderSvgG() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 };
 
 } // namespace OHOS::Ace

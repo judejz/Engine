@@ -27,43 +27,37 @@
 namespace OHOS::Ace::Framework {
 
 class DOMLabel : public DOMText {
-    DECLARE_ACE_TYPE(DOMLabel, DOMText);
+  DECLARE_ACE_TYPE(DOMLabel, DOMText);
 
 public:
-    DOMLabel(NodeId nodeId, const std::string& nodeName);
-    ~DOMLabel();
+  DOMLabel(NodeId nodeId, const std::string &nodeName);
+  ~DOMLabel();
 
-    void SetTargetNode(const RefPtr<DOMNode>& node)
-    {
-        auto labelTarget = AceType::DynamicCast<LabelTarget>(node->GetBoxComponent()->GetChild());
-        if (!labelTarget) {
-            return;
-        }
-        trigger_ = labelTarget->GetTrigger();
+  void SetTargetNode(const RefPtr<DOMNode> &node) {
+    auto labelTarget =
+        AceType::DynamicCast<LabelTarget>(node->GetBoxComponent()->GetChild());
+    if (!labelTarget) {
+      return;
     }
+    trigger_ = labelTarget->GetTrigger();
+  }
 
-    RefPtr<LabelTrigger> GetLabelTrigger() const
-    {
-        return trigger_;
-    }
+  RefPtr<LabelTrigger> GetLabelTrigger() const { return trigger_; }
 
-    std::function<void(const std::string&)> GetEvent()
-    {
-        return event_;
-    }
+  std::function<void(const std::string &)> GetEvent() { return event_; }
 
-    RefPtr<Component> GetSpecializedComponent() override;
+  RefPtr<Component> GetSpecializedComponent() override;
 
 protected:
-    void PrepareSpecializedComponent() override;
+  void PrepareSpecializedComponent() override;
 
 private:
-    // click event
-    std::list<RefPtr<DOMNode>> children_;
-    RefPtr<TouchListenerComponent> labelComponent_;
-    RefPtr<LabelTrigger> trigger_;
-    std::function<void(const std::string&)> event_;
-    EventMarker clickMarker_;
+  // click event
+  std::list<RefPtr<DOMNode>> children_;
+  RefPtr<TouchListenerComponent> labelComponent_;
+  RefPtr<LabelTrigger> trigger_;
+  std::function<void(const std::string &)> event_;
+  EventMarker clickMarker_;
 };
 
 } // namespace OHOS::Ace::Framework

@@ -20,26 +20,24 @@
 #include "core/components_ng/pattern/ui_extension/session_wrapper.h"
 
 namespace OHOS::Ace::NG {
-UIExtensionProxy::UIExtensionProxy(
-    const RefPtr<SessionWrapper>& sessionWrapper, const RefPtr<UIExtensionPattern>& pattern)
-    : sessionWrapper_(sessionWrapper), pattern_(pattern)
-{}
+UIExtensionProxy::UIExtensionProxy(const RefPtr<SessionWrapper> &sessionWrapper,
+                                   const RefPtr<UIExtensionPattern> &pattern)
+    : sessionWrapper_(sessionWrapper), pattern_(pattern) {}
 
-void UIExtensionProxy::SendData(const RefPtr<WantParamsWrap>& wantParams)
-{
-    CHECK_NULL_VOID(sessionWrapper_);
-    auto params = DynamicCast<WantParamsWrapOhos>(wantParams)->GetWantParams();
-    sessionWrapper_->SendDataAsync(params);
+void UIExtensionProxy::SendData(const RefPtr<WantParamsWrap> &wantParams) {
+  CHECK_NULL_VOID(sessionWrapper_);
+  auto params = DynamicCast<WantParamsWrapOhos>(wantParams)->GetWantParams();
+  sessionWrapper_->SendDataAsync(params);
 }
 
-int32_t UIExtensionProxy::SendDataSync(const RefPtr<WantParamsWrap>& wantParams, AAFwk::WantParams& reWantParams)
-{
-    auto params = DynamicCast<WantParamsWrapOhos>(wantParams)->GetWantParams();
-    return sessionWrapper_ ? sessionWrapper_->SendDataSync(params, reWantParams) : 0;
+int32_t UIExtensionProxy::SendDataSync(const RefPtr<WantParamsWrap> &wantParams,
+                                       AAFwk::WantParams &reWantParams) {
+  auto params = DynamicCast<WantParamsWrapOhos>(wantParams)->GetWantParams();
+  return sessionWrapper_ ? sessionWrapper_->SendDataSync(params, reWantParams)
+                         : 0;
 }
 
-RefPtr<UIExtensionPattern> UIExtensionProxy::GetPattern() const
-{
-    return pattern_.Upgrade();
+RefPtr<UIExtensionPattern> UIExtensionProxy::GetPattern() const {
+  return pattern_.Upgrade();
 }
 } // namespace OHOS::Ace::NG

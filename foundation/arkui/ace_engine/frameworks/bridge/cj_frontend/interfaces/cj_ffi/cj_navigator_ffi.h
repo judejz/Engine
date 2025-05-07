@@ -21,12 +21,17 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkNavigatorCreate(const char* target, int32_t type);
-CJ_EXPORT void FfiOHOSAceFrameworkNavigatorSetParams(const char* args);
+CJ_EXPORT void FfiOHOSAceFrameworkNavigatorCreate(const char *target,
+                                                  int32_t type);
+CJ_EXPORT void FfiOHOSAceFrameworkNavigatorSetParams(const char *args);
 CJ_EXPORT void FfiOHOSAceFrameworkNavigatorSetActive(bool active);
 CJ_EXPORT void FfiOHOSAceFrameworkNavigatorSetWidth(double width, int32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkNavigatorSetHeight(double height, int32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkNavigatorSetSize(double width, int32_t widthUnit, double height, int32_t heightUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkNavigatorSetHeight(double height,
+                                                     int32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkNavigatorSetSize(double width,
+                                                   int32_t widthUnit,
+                                                   double height,
+                                                   int32_t heightUnit);
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_NAVIGATOR_FFI_H

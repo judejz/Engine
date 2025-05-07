@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
 
 #include "texgine_path_1d_path_effect.h"
 
@@ -22,39 +22,35 @@ using namespace testing;
 using namespace testing::ext;
 
 struct MockVars {
-    std::shared_ptr<RSPathEffect> skPathEffect_ = nullptr;
+  std::shared_ptr<RSPathEffect> skPathEffect_ = nullptr;
 };
 
 namespace {
 struct MockVars g_tp1peMockvars;
 
-void InitTp1peMockVars(struct MockVars &&vars)
-{
-    g_tp1peMockvars = std::move(vars);
+void InitTp1peMockVars(struct MockVars &&vars) {
+  g_tp1peMockvars = std::move(vars);
 }
 } // namespace
-
 
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TexginePath1DPathEffectTest : public testing::Test {
-};
+class TexginePath1DPathEffectTest : public testing::Test {};
 
 /**
  * @tc.name:Make
  * @tc.desc: Verify the Make
  * @tc.type:FUNC
  */
-HWTEST_F(TexginePath1DPathEffectTest, Make, TestSize.Level1)
-{
-    std::shared_ptr<TexginePath> tp = std::make_shared<TexginePath>();
-    EXPECT_NO_THROW({
-        InitTp1peMockVars({});
-        std::shared_ptr<TexginePathEffect> tpe =
-            TexginePath1DPathEffect::Make(*tp, 0.0, 0.0, TexginePath1DPathEffect::Style::K_TRANSLATE_STYLE);
-        EXPECT_NE(tpe->GetPathEffect(), g_tp1peMockvars.skPathEffect_);
-    });
+HWTEST_F(TexginePath1DPathEffectTest, Make, TestSize.Level1) {
+  std::shared_ptr<TexginePath> tp = std::make_shared<TexginePath>();
+  EXPECT_NO_THROW({
+    InitTp1peMockVars({});
+    std::shared_ptr<TexginePathEffect> tpe = TexginePath1DPathEffect::Make(
+        *tp, 0.0, 0.0, TexginePath1DPathEffect::Style::K_TRANSLATE_STYLE);
+    EXPECT_NE(tpe->GetPathEffect(), g_tp1peMockvars.skPathEffect_);
+  });
 }
 } // namespace TextEngine
 } // namespace Rosen

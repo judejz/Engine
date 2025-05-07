@@ -24,157 +24,110 @@
 namespace OHOS::Ace {
 
 enum class ArcFlex {
-    FLEX_X,
-    FLEX_Y,
-    FLEX_XY,
+  FLEX_X,
+  FLEX_Y,
+  FLEX_XY,
 };
 
 class ArcComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(ArcComponent, RenderComponent);
+  DECLARE_ACE_TYPE(ArcComponent, RenderComponent);
 
 public:
-    ArcComponent() = default;
-    ~ArcComponent() override = default;
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  ArcComponent() = default;
+  ~ArcComponent() override = default;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    ArcComponent(double outerRadius, double width)
-    {
-        SetOuterRadius(outerRadius);
-        SetWidth(width);
-    }
+  ArcComponent(double outerRadius, double width) {
+    SetOuterRadius(outerRadius);
+    SetWidth(width);
+  }
 
-    ArcComponent(double outerRadius, double width, double startAngle, double sweepAngle)
-    {
-        SetOuterRadius(outerRadius);
-        SetWidth(width);
-        startAngle_ = startAngle;
-        sweepAngle_ = sweepAngle;
-    }
+  ArcComponent(double outerRadius, double width, double startAngle,
+               double sweepAngle) {
+    SetOuterRadius(outerRadius);
+    SetWidth(width);
+    startAngle_ = startAngle;
+    sweepAngle_ = sweepAngle;
+  }
 
-    ArcComponent(double outerRadius, double width, double startAngle, double sweepAngle, const Color& color)
-    {
-        SetOuterRadius(outerRadius);
-        SetWidth(width);
-        startAngle_ = startAngle;
-        sweepAngle_ = sweepAngle;
-        color_ = color;
-    }
+  ArcComponent(double outerRadius, double width, double startAngle,
+               double sweepAngle, const Color &color) {
+    SetOuterRadius(outerRadius);
+    SetWidth(width);
+    startAngle_ = startAngle;
+    sweepAngle_ = sweepAngle;
+    color_ = color;
+  }
 
-    const Dimension& GetOuterRadius() const
-    {
-        return outerRadius_;
-    }
+  const Dimension &GetOuterRadius() const { return outerRadius_; }
 
-    void SetOuterRadius(const Dimension& outerRadius)
-    {
-        if (!outerRadius.IsValid()) {
-            LOGE("Invalid outerRadius:%{public}lf", outerRadius.Value());
-            return;
-        }
-        outerRadius_ = outerRadius;
+  void SetOuterRadius(const Dimension &outerRadius) {
+    if (!outerRadius.IsValid()) {
+      LOGE("Invalid outerRadius:%{public}lf", outerRadius.Value());
+      return;
     }
+    outerRadius_ = outerRadius;
+  }
 
-    void SetOuterRadius(double outerRadius)
-    {
-        if (outerRadius < 0.0) {
-            LOGE("Invalid outerRadius:%{public}lf", outerRadius);
-            return;
-        }
-        outerRadius_ = Dimension(outerRadius);
+  void SetOuterRadius(double outerRadius) {
+    if (outerRadius < 0.0) {
+      LOGE("Invalid outerRadius:%{public}lf", outerRadius);
+      return;
     }
+    outerRadius_ = Dimension(outerRadius);
+  }
 
-    const Dimension& GetWidth() const
-    {
-        return width_;
-    }
+  const Dimension &GetWidth() const { return width_; }
 
-    void SetWidth(const Dimension& width)
-    {
-        if (!width.IsValid()) {
-            LOGE("Invalid width:%{public}lf", width.Value());
-            return;
-        }
-        width_ = width;
+  void SetWidth(const Dimension &width) {
+    if (!width.IsValid()) {
+      LOGE("Invalid width:%{public}lf", width.Value());
+      return;
     }
+    width_ = width;
+  }
 
-    void SetWidth(double width)
-    {
-        if (width < 0.0) {
-            LOGE("Invalid width:%{public}lf", width);
-            return;
-        }
-        width_ = Dimension(width);
+  void SetWidth(double width) {
+    if (width < 0.0) {
+      LOGE("Invalid width:%{public}lf", width);
+      return;
     }
+    width_ = Dimension(width);
+  }
 
-    double GetStartAngle() const
-    {
-        return startAngle_;
-    }
+  double GetStartAngle() const { return startAngle_; }
 
-    void SetStartAngle(double startAngle)
-    {
-        startAngle_ = startAngle;
-    }
+  void SetStartAngle(double startAngle) { startAngle_ = startAngle; }
 
-    double GetSweepAngle() const
-    {
-        return sweepAngle_;
-    }
+  double GetSweepAngle() const { return sweepAngle_; }
 
-    void SetSweepAngle(double sweepAngle)
-    {
-        sweepAngle_ = sweepAngle;
-    }
+  void SetSweepAngle(double sweepAngle) { sweepAngle_ = sweepAngle; }
 
-    const Color& GetColor() const
-    {
-        return color_;
-    }
+  const Color &GetColor() const { return color_; }
 
-    void SetColor(const Color& color)
-    {
-        color_ = color;
-    }
+  void SetColor(const Color &color) { color_ = color; }
 
-    ArcFlex GetArcFlex() const
-    {
-        return flex_;
-    }
+  ArcFlex GetArcFlex() const { return flex_; }
 
-    void SetArcFlex(ArcFlex flex)
-    {
-        flex_ = flex;
-    }
+  void SetArcFlex(ArcFlex flex) { flex_ = flex; }
 
-    const Dimension& GetShadowWidth() const
-    {
-        return arcShadowWidth_;
-    }
+  const Dimension &GetShadowWidth() const { return arcShadowWidth_; }
 
-    void SetShadowWidth(const Dimension& width)
-    {
-        arcShadowWidth_ = width;
-    }
+  void SetShadowWidth(const Dimension &width) { arcShadowWidth_ = width; }
 
-    bool IsAcrValid() const
-    {
-        return !NearZero(sweepAngle_);
-    }
+  bool IsAcrValid() const { return !NearZero(sweepAngle_); }
 
-    bool IsArcShow() const
-    {
-        return color_.GetAlpha() != 0;
-    }
+  bool IsArcShow() const { return color_.GetAlpha() != 0; }
 
 private:
-    Dimension outerRadius_;
-    Dimension width_;
-    Dimension arcShadowWidth_;
-    ArcFlex flex_ = ArcFlex::FLEX_X;
-    Color color_ = Color::BLACK;
-    double startAngle_ = 0.0;
-    double sweepAngle_ = 0.0;
+  Dimension outerRadius_;
+  Dimension width_;
+  Dimension arcShadowWidth_;
+  ArcFlex flex_ = ArcFlex::FLEX_X;
+  Color color_ = Color::BLACK;
+  double startAngle_ = 0.0;
+  double sweepAngle_ = 0.0;
 };
 
 } // namespace OHOS::Ace

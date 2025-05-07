@@ -28,28 +28,25 @@ namespace Rosen {
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(GaussianBlurFilterUnittest, SetValue001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GaussianBlurFilterUnittest SetValue001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto gaussianBlur = std::make_shared<GaussianBlurFilter>();
-    bool testResult = gaussianBlur != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call SetValue to set the necessary values
-     */
-    auto weight = new float[3];
-    std::shared_ptr<float> sWeight(weight, [] (float *ptr) {
-        delete[] ptr;
-    });
-    auto push = sWeight.get();
-    push[0] = 10;
-    push[1] = 100;
-    push[2] = 1000;
-    std::weak_ptr<void> vWeight = sWeight;
-    gaussianBlur->SetValue("weight", vWeight.lock(), 3);
+HWTEST_F(GaussianBlurFilterUnittest, SetValue001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GaussianBlurFilterUnittest SetValue001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto gaussianBlur = std::make_shared<GaussianBlurFilter>();
+  bool testResult = gaussianBlur != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call SetValue to set the necessary values
+   */
+  auto weight = new float[3];
+  std::shared_ptr<float> sWeight(weight, [](float *ptr) { delete[] ptr; });
+  auto push = sWeight.get();
+  push[0] = 10;
+  push[1] = 100;
+  push[2] = 1000;
+  std::weak_ptr<void> vWeight = sWeight;
+  gaussianBlur->SetValue("weight", vWeight.lock(), 3);
 }
 
 /**
@@ -59,28 +56,25 @@ HWTEST_F(GaussianBlurFilterUnittest, SetValue001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(GaussianBlurFilterUnittest, SetValue002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GaussianBlurFilterUnittest SetValue002 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto gaussianBlur = std::make_shared<GaussianBlurFilter>();
-    bool testResult = gaussianBlur != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call SetValue to set the necessary values
-     */
-    auto offset = new float[3];
-    std::shared_ptr<float> sOffset(offset, [] (float *ptr) {
-        delete[] ptr;
-    });
-    auto push = sOffset.get();
-    push[0] = 10;
-    push[1] = 100;
-    push[2] = 1000;
-    std::weak_ptr<void> vOffset = sOffset;
-    gaussianBlur->SetValue("offset", vOffset.lock(), 3);
+HWTEST_F(GaussianBlurFilterUnittest, SetValue002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GaussianBlurFilterUnittest SetValue002 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto gaussianBlur = std::make_shared<GaussianBlurFilter>();
+  bool testResult = gaussianBlur != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call SetValue to set the necessary values
+   */
+  auto offset = new float[3];
+  std::shared_ptr<float> sOffset(offset, [](float *ptr) { delete[] ptr; });
+  auto push = sOffset.get();
+  push[0] = 10;
+  push[1] = 100;
+  push[2] = 1000;
+  std::weak_ptr<void> vOffset = sOffset;
+  gaussianBlur->SetValue("offset", vOffset.lock(), 3);
 }
 
 /**
@@ -90,28 +84,25 @@ HWTEST_F(GaussianBlurFilterUnittest, SetValue002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(GaussianBlurFilterUnittest, SetValue003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GaussianBlurFilterUnittest SetValue003 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto gaussianBlur = std::make_shared<GaussianBlurFilter>();
-    bool testResult = gaussianBlur != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call SetValue to set the necessary values
-     */
-    auto others = new float[3];
-    std::shared_ptr<float> sOthers(others, [] (float *ptr) {
-        delete[] ptr;
-    });
-    auto push = sOthers.get();
-    push[0] = 10;
-    push[1] = 100;
-    push[2] = 1000;
-    std::weak_ptr<void> vOthers = sOthers;
-    gaussianBlur->SetValue("others", vOthers.lock(), 3);
+HWTEST_F(GaussianBlurFilterUnittest, SetValue003, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GaussianBlurFilterUnittest SetValue003 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto gaussianBlur = std::make_shared<GaussianBlurFilter>();
+  bool testResult = gaussianBlur != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call SetValue to set the necessary values
+   */
+  auto others = new float[3];
+  std::shared_ptr<float> sOthers(others, [](float *ptr) { delete[] ptr; });
+  auto push = sOthers.get();
+  push[0] = 10;
+  push[1] = 100;
+  push[2] = 1000;
+  std::weak_ptr<void> vOthers = sOthers;
+  gaussianBlur->SetValue("others", vOthers.lock(), 3);
 }
 
 /**
@@ -121,19 +112,18 @@ HWTEST_F(GaussianBlurFilterUnittest, SetValue003, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(GaussianBlurFilterUnittest, GetVertexShader001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GaussianBlurFilterUnittest GetVertexShader001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto gaussianBlur = std::make_shared<GaussianBlurFilter>();
-    bool testResult = gaussianBlur != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetVertexShader to get the strings
-     */
-    EXPECT_TRUE(gaussianBlur->GetVertexShader() == std::string());
+HWTEST_F(GaussianBlurFilterUnittest, GetVertexShader001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GaussianBlurFilterUnittest GetVertexShader001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto gaussianBlur = std::make_shared<GaussianBlurFilter>();
+  bool testResult = gaussianBlur != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetVertexShader to get the strings
+   */
+  EXPECT_TRUE(gaussianBlur->GetVertexShader() == std::string());
 }
 
 /**
@@ -143,19 +133,18 @@ HWTEST_F(GaussianBlurFilterUnittest, GetVertexShader001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(GaussianBlurFilterUnittest, GetFragmentShader001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "GaussianBlurFilterUnittest GetFragmentShader001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto gaussianBlur = std::make_shared<GaussianBlurFilter>();
-    bool testResult = gaussianBlur != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetFragmentShader to get the strings
-     */
-    EXPECT_TRUE(gaussianBlur->GetFragmentShader() == std::string());
+HWTEST_F(GaussianBlurFilterUnittest, GetFragmentShader001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "GaussianBlurFilterUnittest GetFragmentShader001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto gaussianBlur = std::make_shared<GaussianBlurFilter>();
+  bool testResult = gaussianBlur != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetFragmentShader to get the strings
+   */
+  EXPECT_TRUE(gaussianBlur->GetFragmentShader() == std::string());
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -20,7 +20,8 @@
  * @addtogroup Drawing
  * @{
  *
- * @brief Provides functions such as 2D graphics rendering, text drawing, and image display.
+ * @brief Provides functions such as 2D graphics rendering, text drawing, and
+ * image display.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  *
@@ -31,7 +32,8 @@
 /**
  * @file drawing_point.h
  *
- * @brief Declares functions related to the <b>point</b> object in the drawing module.
+ * @brief Declares functions related to the <b>point</b> object in the drawing
+ * module.
  *
  * @since 11
  * @version 1.0
@@ -54,7 +56,7 @@ extern "C" {
  * @since 11
  * @version 1.0
  */
-OH_Drawing_Point* OH_Drawing_PointCreate(float x, float y);
+OH_Drawing_Point *OH_Drawing_PointCreate(float x, float y);
 
 /**
  * @brief Gets the x-axis coordinate of the point.
@@ -64,11 +66,13 @@ OH_Drawing_Point* OH_Drawing_PointCreate(float x, float y);
  * @param x Indicates the x-axis coordinate of the point.
  * @return Returns the error code.
  *         Returns {@link OH_DRAWING_SUCCESS} if the operation is successful.
- *         Returns {@link OH_DRAWING_ERROR_INVALID_PARAMETER} if point or x is nullptr.
+ *         Returns {@link OH_DRAWING_ERROR_INVALID_PARAMETER} if point or x is
+ * nullptr.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_ErrorCode OH_Drawing_PointGetX(const OH_Drawing_Point* point, float* x);
+OH_Drawing_ErrorCode OH_Drawing_PointGetX(const OH_Drawing_Point *point,
+                                          float *x);
 
 /**
  * @brief Gets the y-axis coordinate of the point.
@@ -78,11 +82,13 @@ OH_Drawing_ErrorCode OH_Drawing_PointGetX(const OH_Drawing_Point* point, float* 
  * @param y Indicates the y-axis coordinate of the point.
  * @return Returns the error code.
  *         Returns {@link OH_DRAWING_SUCCESS} if the operation is successful.
- *         Returns {@link OH_DRAWING_ERROR_INVALID_PARAMETER} if point or y is nullptr.
+ *         Returns {@link OH_DRAWING_ERROR_INVALID_PARAMETER} if point or y is
+ * nullptr.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_ErrorCode OH_Drawing_PointGetY(const OH_Drawing_Point* point, float* y);
+OH_Drawing_ErrorCode OH_Drawing_PointGetY(const OH_Drawing_Point *point,
+                                          float *y);
 
 /**
  * @brief Sets the x-axis and y-axis coordinates of the point.
@@ -93,21 +99,25 @@ OH_Drawing_ErrorCode OH_Drawing_PointGetY(const OH_Drawing_Point* point, float* 
  * @param y Indicates the y-axis coordinate of the point.
  * @return Returns the error code.
  *         Returns {@link OH_DRAWING_SUCCESS} if the operation is successful.
- *         Returns {@link OH_DRAWING_ERROR_INVALID_PARAMETER} if point is nullptr.
+ *         Returns {@link OH_DRAWING_ERROR_INVALID_PARAMETER} if point is
+ * nullptr.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_ErrorCode OH_Drawing_PointSet(OH_Drawing_Point* point, float x, float y);
+OH_Drawing_ErrorCode OH_Drawing_PointSet(OH_Drawing_Point *point, float x,
+                                         float y);
 
 /**
- * @brief Destroys an <b>OH_Drawing_Point</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>OH_Drawing_Point</b> object and reclaims the memory
+ * occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Point Indicates the pointer to an <b>OH_Drawing_Point</b> object.
+ * @param OH_Drawing_Point Indicates the pointer to an <b>OH_Drawing_Point</b>
+ * object.
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_PointDestroy(OH_Drawing_Point*);
+void OH_Drawing_PointDestroy(OH_Drawing_Point *);
 
 #ifdef __cplusplus
 }

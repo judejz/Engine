@@ -24,27 +24,25 @@ namespace Rosen {
 namespace Drawing {
 class DRAWING_API Pixmap {
 public:
-    Pixmap();
-    Pixmap(const ImageInfo& imageInfo, const void* addr, size_t rowBytes);
-    virtual ~Pixmap();
-    std::shared_ptr<ColorSpace> GetColorSpace() const;
-    ColorType GetColorType() const;
-    AlphaType GetAlphaType() const;
-    ColorQuad GetColor(int x, int y) const;
-    size_t GetRowBytes() const;
-    const void* GetAddr() const;
-    int32_t GetWidth() const;
-    int32_t GetHeight() const;
-    bool ScalePixels(const Pixmap& dst, const SamplingOptions& options) const;
+  Pixmap();
+  Pixmap(const ImageInfo &imageInfo, const void *addr, size_t rowBytes);
+  virtual ~Pixmap();
+  std::shared_ptr<ColorSpace> GetColorSpace() const;
+  ColorType GetColorType() const;
+  AlphaType GetAlphaType() const;
+  ColorQuad GetColor(int x, int y) const;
+  size_t GetRowBytes() const;
+  const void *GetAddr() const;
+  int32_t GetWidth() const;
+  int32_t GetHeight() const;
+  bool ScalePixels(const Pixmap &dst, const SamplingOptions &options) const;
 
-    template<typename T>
-    T* GetImpl() const
-    {
-        return pixmapImplPtr_->DowncastingTo<T>();
-    }
+  template <typename T> T *GetImpl() const {
+    return pixmapImplPtr_->DowncastingTo<T>();
+  }
 
 private:
-    std::shared_ptr<PixmapImpl> pixmapImplPtr_;
+  std::shared_ptr<PixmapImpl> pixmapImplPtr_;
 };
 } // namespace Drawing
 } // namespace Rosen

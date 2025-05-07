@@ -26,115 +26,120 @@
 
 namespace OHOS::Ace::NG {
 namespace {
-void UpdateRowPadding(const RefPtr<FrameNode>& row)
-{
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto theme = pipeline->GetTheme<SelectTheme>();
-    CHECK_NULL_VOID(theme);
-    auto padding = CalcLength((theme->GetMenuIconPadding() - theme->GetOutPadding()));
+void UpdateRowPadding(const RefPtr<FrameNode> &row) {
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto theme = pipeline->GetTheme<SelectTheme>();
+  CHECK_NULL_VOID(theme);
+  auto padding =
+      CalcLength((theme->GetMenuIconPadding() - theme->GetOutPadding()));
 
-    auto layoutProps = row->GetLayoutProperty();
-    CHECK_NULL_VOID(layoutProps);
-    layoutProps->UpdatePadding(PaddingProperty { padding, padding, std::nullopt, std::nullopt });
+  auto layoutProps = row->GetLayoutProperty();
+  CHECK_NULL_VOID(layoutProps);
+  layoutProps->UpdatePadding(
+      PaddingProperty{padding, padding, std::nullopt, std::nullopt});
 }
 } // namespace
 
-void MenuItemGroupView::Create()
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    int32_t nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::MENU_ITEM_GROUP_ETS_TAG, nodeId);
-    auto menuItemGroup = FrameNode::GetOrCreateFrameNode(
-        V2::MENU_ITEM_GROUP_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<MenuItemGroupPattern>(); });
-    CHECK_NULL_VOID(menuItemGroup);
+void MenuItemGroupView::Create() {
+  auto *stack = ViewStackProcessor::GetInstance();
+  int32_t nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::MENU_ITEM_GROUP_ETS_TAG,
+                          nodeId);
+  auto menuItemGroup = FrameNode::GetOrCreateFrameNode(
+      V2::MENU_ITEM_GROUP_ETS_TAG, nodeId,
+      []() { return AceType::MakeRefPtr<MenuItemGroupPattern>(); });
+  CHECK_NULL_VOID(menuItemGroup);
 
-    stack->Push(menuItemGroup);
+  stack->Push(menuItemGroup);
 }
 
-void MenuItemGroupView::SetHeader(const RefPtr<UINode>& header)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<MenuItemGroupPattern>();
-    CHECK_NULL_VOID(pattern);
-    auto row = FrameNode::CreateFrameNode(V2::ROW_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<LinearLayoutPattern>(false));
-    UpdateRowPadding(row);
-    header->MountToParent(row);
-    pattern->AddHeader(row);
+void MenuItemGroupView::SetHeader(const RefPtr<UINode> &header) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<MenuItemGroupPattern>();
+  CHECK_NULL_VOID(pattern);
+  auto row = FrameNode::CreateFrameNode(
+      V2::ROW_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<LinearLayoutPattern>(false));
+  UpdateRowPadding(row);
+  header->MountToParent(row);
+  pattern->AddHeader(row);
 }
 
-void MenuItemGroupView::SetHeader(const std::string& headerStr)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<MenuItemGroupPattern>();
-    CHECK_NULL_VOID(pattern);
-    auto row = FrameNode::CreateFrameNode(V2::ROW_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<LinearLayoutPattern>(false));
-    auto content = FrameNode::CreateFrameNode(
-        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
-    CHECK_NULL_VOID(row && content);
-    UpdateRowPadding(row);
-    content->MountToParent(row);
-    auto layoutProps = content->GetLayoutProperty<TextLayoutProperty>();
-    layoutProps->UpdateContent(headerStr);
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto theme = pipeline->GetTheme<SelectTheme>();
-    CHECK_NULL_VOID(theme);
-    if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
-        layoutProps->UpdateFontSize(theme->GetMenuItemGroupTitleTextFontSize());
-        layoutProps->UpdateFontWeight(FontWeight::BOLD);
-        layoutProps->UpdateTextColor(theme->GetMenuTextColor());
-    } else {
-        layoutProps->UpdateFontSize(theme->GetMenuFontSize());
-        layoutProps->UpdateTextColor(theme->GetSecondaryFontColor());
-    }
-    layoutProps->UpdateMaxLines(1);
-    layoutProps->UpdateTextOverflow(TextOverflow::ELLIPSIS);
-    pattern->AddHeaderContent(content);
-    pattern->AddHeader(row);
-}
-
-void MenuItemGroupView::SetFooter(const RefPtr<UINode>& footer)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<MenuItemGroupPattern>();
-    CHECK_NULL_VOID(pattern);
-    auto row = FrameNode::CreateFrameNode(V2::ROW_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<LinearLayoutPattern>(false));
-    UpdateRowPadding(row);
-    footer->MountToParent(row);
-    pattern->AddFooter(row);
-}
-
-void MenuItemGroupView::SetFooter(const std::string& footerStr)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<MenuItemGroupPattern>();
-    CHECK_NULL_VOID(pattern);
-    auto row = FrameNode::CreateFrameNode(V2::ROW_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<LinearLayoutPattern>(false));
-    auto content = FrameNode::CreateFrameNode(
-        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
-    CHECK_NULL_VOID(row && content);
-    UpdateRowPadding(row);
-    content->MountToParent(row);
-    auto layoutProps = content->GetLayoutProperty<TextLayoutProperty>();
-    layoutProps->UpdateContent(footerStr);
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto theme = pipeline->GetTheme<SelectTheme>();
-    CHECK_NULL_VOID(theme);
-    layoutProps->UpdateTextColor(theme->GetSecondaryFontColor());
+void MenuItemGroupView::SetHeader(const std::string &headerStr) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<MenuItemGroupPattern>();
+  CHECK_NULL_VOID(pattern);
+  auto row = FrameNode::CreateFrameNode(
+      V2::ROW_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<LinearLayoutPattern>(false));
+  auto content = FrameNode::CreateFrameNode(
+      V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<TextPattern>());
+  CHECK_NULL_VOID(row && content);
+  UpdateRowPadding(row);
+  content->MountToParent(row);
+  auto layoutProps = content->GetLayoutProperty<TextLayoutProperty>();
+  layoutProps->UpdateContent(headerStr);
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto theme = pipeline->GetTheme<SelectTheme>();
+  CHECK_NULL_VOID(theme);
+  if (Container::GreatOrEqualAPITargetVersion(
+          PlatformVersion::VERSION_TWELVE)) {
+    layoutProps->UpdateFontSize(theme->GetMenuItemGroupTitleTextFontSize());
+    layoutProps->UpdateFontWeight(FontWeight::BOLD);
+    layoutProps->UpdateTextColor(theme->GetMenuTextColor());
+  } else {
     layoutProps->UpdateFontSize(theme->GetMenuFontSize());
-    layoutProps->UpdateMaxLines(1);
-    layoutProps->UpdateTextOverflow(TextOverflow::ELLIPSIS);
-    pattern->AddFooterContent(content);
-    pattern->AddFooter(row);
+    layoutProps->UpdateTextColor(theme->GetSecondaryFontColor());
+  }
+  layoutProps->UpdateMaxLines(1);
+  layoutProps->UpdateTextOverflow(TextOverflow::ELLIPSIS);
+  pattern->AddHeaderContent(content);
+  pattern->AddHeader(row);
+}
+
+void MenuItemGroupView::SetFooter(const RefPtr<UINode> &footer) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<MenuItemGroupPattern>();
+  CHECK_NULL_VOID(pattern);
+  auto row = FrameNode::CreateFrameNode(
+      V2::ROW_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<LinearLayoutPattern>(false));
+  UpdateRowPadding(row);
+  footer->MountToParent(row);
+  pattern->AddFooter(row);
+}
+
+void MenuItemGroupView::SetFooter(const std::string &footerStr) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<MenuItemGroupPattern>();
+  CHECK_NULL_VOID(pattern);
+  auto row = FrameNode::CreateFrameNode(
+      V2::ROW_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<LinearLayoutPattern>(false));
+  auto content = FrameNode::CreateFrameNode(
+      V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<TextPattern>());
+  CHECK_NULL_VOID(row && content);
+  UpdateRowPadding(row);
+  content->MountToParent(row);
+  auto layoutProps = content->GetLayoutProperty<TextLayoutProperty>();
+  layoutProps->UpdateContent(footerStr);
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto theme = pipeline->GetTheme<SelectTheme>();
+  CHECK_NULL_VOID(theme);
+  layoutProps->UpdateTextColor(theme->GetSecondaryFontColor());
+  layoutProps->UpdateFontSize(theme->GetMenuFontSize());
+  layoutProps->UpdateMaxLines(1);
+  layoutProps->UpdateTextOverflow(TextOverflow::ELLIPSIS);
+  pattern->AddFooterContent(content);
+  pattern->AddFooter(row);
 }
 } // namespace OHOS::Ace::NG

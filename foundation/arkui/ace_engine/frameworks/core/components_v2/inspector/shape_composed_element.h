@@ -24,39 +24,39 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT ShapeComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(ShapeComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(ShapeComposedElement, InspectorComposedElement)
 public:
-    explicit ShapeComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~ShapeComposedElement() override = default;
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetWidth() const override;
-    std::string GetHeight() const override;
+  explicit ShapeComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~ShapeComposedElement() override = default;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetWidth() const override;
+  std::string GetHeight() const override;
 
-    std::string GetShapeType() const;
-    std::string GetCommands() const;
-    std::string GetAntiAlias() const;
-    std::string GetFill() const;
-    std::string GetFillOpacity() const;
-    std::string GetStroke() const;
-    std::string GetStrokeDashOffset() const;
-    std::string GetStrokeLineCap() const;
-    std::string GetStrokeLineJoin() const;
-    std::string GetStrokeMiterLimit() const;
-    std::string GetStrokeOpacity() const;
-    std::string GetStrokeWidth() const;
-    std::unique_ptr<JsonValue> GetRadiusArray() const;
-    std::unique_ptr<JsonValue> GetRadiusHeightArray() const;
-    std::unique_ptr<JsonValue> GetRadiusWidthArray() const;
-    std::unique_ptr<JsonValue> GetStrokeDashArray() const;
-    std::unique_ptr<JsonValue> GetStartPointArray() const;
-    std::unique_ptr<JsonValue> GetEndPointArray() const;
-    std::unique_ptr<JsonValue> GetPointsArray() const;
+  std::string GetShapeType() const;
+  std::string GetCommands() const;
+  std::string GetAntiAlias() const;
+  std::string GetFill() const;
+  std::string GetFillOpacity() const;
+  std::string GetStroke() const;
+  std::string GetStrokeDashOffset() const;
+  std::string GetStrokeLineCap() const;
+  std::string GetStrokeLineJoin() const;
+  std::string GetStrokeMiterLimit() const;
+  std::string GetStrokeOpacity() const;
+  std::string GetStrokeWidth() const;
+  std::unique_ptr<JsonValue> GetRadiusArray() const;
+  std::unique_ptr<JsonValue> GetRadiusHeightArray() const;
+  std::unique_ptr<JsonValue> GetRadiusWidthArray() const;
+  std::unique_ptr<JsonValue> GetStrokeDashArray() const;
+  std::unique_ptr<JsonValue> GetStartPointArray() const;
+  std::unique_ptr<JsonValue> GetEndPointArray() const;
+  std::unique_ptr<JsonValue> GetPointsArray() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return ShapeElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return ShapeElement::TypeId();
+  }
 };
 
 } // namespace OHOS::Ace::V2

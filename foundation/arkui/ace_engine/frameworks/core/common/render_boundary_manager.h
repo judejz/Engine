@@ -24,23 +24,24 @@
 
 namespace OHOS::Ace {
 class RenderBoundaryManager : public AceType {
-    DECLARE_ACE_TYPE(RenderBoundaryManager, AceType);
+  DECLARE_ACE_TYPE(RenderBoundaryManager, AceType);
 
 public:
-    RenderBoundaryManager() = default;
-    ~RenderBoundaryManager() override = default;
+  RenderBoundaryManager() = default;
+  ~RenderBoundaryManager() override = default;
 
-    void PostTaskRenderBoundary(bool isDebugBoundary, const RefPtr<Container>& container);
+  void PostTaskRenderBoundary(bool isDebugBoundary,
+                              const RefPtr<Container> &container);
+
 private:
-    std::mutex renderLayoutBoundaryTaskMutex_;
-    struct RenderLayoutBoundaryTask {
-        bool target = false;
-        CancelableCallback<void()> updateTask;
-    };
-    std::deque<RenderLayoutBoundaryTask> renderLayoutBoundaryTaskQueue_;
-    void RemoveCurrentRenderBoundaryTask();
-    bool ResetTaskQueue(bool isDebugBoundary);
+  std::mutex renderLayoutBoundaryTaskMutex_;
+  struct RenderLayoutBoundaryTask {
+    bool target = false;
+    CancelableCallback<void()> updateTask;
+  };
+  std::deque<RenderLayoutBoundaryTask> renderLayoutBoundaryTaskQueue_;
+  void RemoveCurrentRenderBoundaryTask();
+  bool ResetTaskQueue(bool isDebugBoundary);
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_RENDER_BOUNDARY_MANAGER_H
-

@@ -14,23 +14,25 @@
  */
 
 #include "xcollieInterface_impl.h"
-#include <cstdint>
 #include "xcollie/xcollie.h"
+#include <cstdint>
 
 namespace OHOS::Ace {
-XcollieInterface& XcollieInterface::GetInstance()
-{
-    static XcollieInterfaceImpl instance;
-    return instance;
+XcollieInterface &XcollieInterface::GetInstance() {
+  static XcollieInterfaceImpl instance;
+  return instance;
 }
 
-int32_t XcollieInterfaceImpl::SetTimerCount(const std::string& name, uint32_t timeLimit, int32_t countLimit)
-{
-    return HiviewDFX::XCollie::GetInstance().SetTimerCount(name, timeLimit, countLimit);
+int32_t XcollieInterfaceImpl::SetTimerCount(const std::string &name,
+                                            uint32_t timeLimit,
+                                            int32_t countLimit) {
+  return HiviewDFX::XCollie::GetInstance().SetTimerCount(name, timeLimit,
+                                                         countLimit);
 }
 
-void XcollieInterfaceImpl::TriggerTimerCount(const std::string& name, bool bTrigger, const std::string& message)
-{
-    HiviewDFX::XCollie::GetInstance().TriggerTimerCount(name, bTrigger, message);
+void XcollieInterfaceImpl::TriggerTimerCount(const std::string &name,
+                                             bool bTrigger,
+                                             const std::string &message) {
+  HiviewDFX::XCollie::GetInstance().TriggerTimerCount(name, bTrigger, message);
 }
-} //namespace OHOS::Ace
+} // namespace OHOS::Ace

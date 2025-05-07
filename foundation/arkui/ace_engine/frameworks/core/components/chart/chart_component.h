@@ -28,609 +28,346 @@
 namespace OHOS::Ace {
 
 enum class PointShape {
-    CIRCLE,
-    SQUARE,
-    TRIANGLE,
+  CIRCLE,
+  SQUARE,
+  TRIANGLE,
 };
 
 enum class ChartType {
-    LINE,
-    BAR,
-    GAUGE,
-    PROGRESS,
-    RAINBOW,
-    LOADING,
+  LINE,
+  BAR,
+  GAUGE,
+  PROGRESS,
+  RAINBOW,
+  LOADING,
 };
 
 struct AxisOption {
-    double min = 0.0;
-    double max = 100.0;
-    int32_t tickNumber = 10;
-    bool display = false;
-    Color color = Color::GRAY;
-    std::string colorString;
+  double min = 0.0;
+  double max = 100.0;
+  int32_t tickNumber = 10;
+  bool display = false;
+  Color color = Color::GRAY;
+  std::string colorString;
 };
 
 class TextInfo final {
 public:
-    void SetTextValue(const std::string& value)
-    {
-        value_ = value;
-    }
+  void SetTextValue(const std::string &value) { value_ = value; }
 
-    const std::string& GetTextValue() const
-    {
-        return value_;
-    }
+  const std::string &GetTextValue() const { return value_; }
 
-    void SetPlacement(Placement placement)
-    {
-        placement_ = placement;
-    }
+  void SetPlacement(Placement placement) { placement_ = placement; }
 
-    Placement GetPlacement() const
-    {
-        return placement_;
-    }
+  Placement GetPlacement() const { return placement_; }
 
-    void SetColor(const Color& color)
-    {
-        color_ = color;
-    }
+  void SetColor(const Color &color) { color_ = color; }
 
-    const Color& GetColor() const
-    {
-        return color_;
-    }
+  const Color &GetColor() const { return color_; }
 
-    void SetColorString(std::string color)
-    {
-        colorString_ = color;
-    }
+  void SetColorString(std::string color) { colorString_ = color; }
 
-    std::string GetColorString() const
-    {
-        return colorString_;
-    }
+  std::string GetColorString() const { return colorString_; }
 
 private:
-    std::string value_ = "";
-    Placement placement_ = Placement::BOTTOM;
-    Color color_ = Color::WHITE;
-    std::string colorString_;
+  std::string value_ = "";
+  Placement placement_ = Placement::BOTTOM;
+  Color color_ = Color::WHITE;
+  std::string colorString_;
 };
 
 enum class LineType {
-    SOLID,
-    DASHED,
+  SOLID,
+  DASHED,
 };
 
 class SegmentInfo final {
 public:
-    void SetSegmentColor(const Color& color)
-    {
-        color_ = color;
-    }
+  void SetSegmentColor(const Color &color) { color_ = color; }
 
-    const Color& GetSegmentColor() const
-    {
-        return color_;
-    }
+  const Color &GetSegmentColor() const { return color_; }
 
-    double GetSolidWidth() const
-    {
-        return solidWidth_;
-    }
+  double GetSolidWidth() const { return solidWidth_; }
 
-    void SetSolidWidth(double width)
-    {
-        solidWidth_ = width;
-    }
+  void SetSolidWidth(double width) { solidWidth_ = width; }
 
-    double GetSpaceWidth() const
-    {
-        return spaceWidth_;
-    }
+  double GetSpaceWidth() const { return spaceWidth_; }
 
-    void SetSpaceWidth(double width)
-    {
-        spaceWidth_ = width;
-    }
+  void SetSpaceWidth(double width) { spaceWidth_ = width; }
 
-    LineType GetLineType() const
-    {
-        return type_;
-    }
+  LineType GetLineType() const { return type_; }
 
-    void SetLineType(LineType type)
-    {
-        type_ = type;
-    }
+  void SetLineType(LineType type) { type_ = type; }
 
-    bool operator==(const SegmentInfo& segmentInfo) const
-    {
-        return color_ == segmentInfo.color_ && NearEqual(solidWidth_, segmentInfo.solidWidth_) &&
-               NearEqual(spaceWidth_, segmentInfo.spaceWidth_);
-    }
+  bool operator==(const SegmentInfo &segmentInfo) const {
+    return color_ == segmentInfo.color_ &&
+           NearEqual(solidWidth_, segmentInfo.solidWidth_) &&
+           NearEqual(spaceWidth_, segmentInfo.spaceWidth_);
+  }
 
-    bool operator!=(const SegmentInfo& segmentInfo) const
-    {
-        return !operator==(segmentInfo);
-    }
+  bool operator!=(const SegmentInfo &segmentInfo) const {
+    return !operator==(segmentInfo);
+  }
 
-    std::string GetColorString() const
-    {
-        return colorString_;
-    }
+  std::string GetColorString() const { return colorString_; }
 
-    void SetColorString(const std::string color)
-    {
-        colorString_ = color;
-    }
+  void SetColorString(const std::string color) { colorString_ = color; }
 
 private:
-    Color color_ = Color::TRANSPARENT;
-    std::string colorString_;
-    double solidWidth_ = 5.0;
-    double spaceWidth_ = 5.0;
-    LineType type_ = LineType::SOLID;
+  Color color_ = Color::TRANSPARENT;
+  std::string colorString_;
+  double solidWidth_ = 5.0;
+  double spaceWidth_ = 5.0;
+  LineType type_ = LineType::SOLID;
 };
 
 class PointInfo final {
 public:
-    PointInfo() = default;
-    explicit PointInfo(const Point& point)
-    {
-        coordinate_ = point;
-    }
-    ~PointInfo() = default;
+  PointInfo() = default;
+  explicit PointInfo(const Point &point) { coordinate_ = point; }
+  ~PointInfo() = default;
 
-    PointShape GetPointShape() const
-    {
-        return pointShape_;
-    }
+  PointShape GetPointShape() const { return pointShape_; }
 
-    void SetPointShape(PointShape shape)
-    {
-        pointShape_ = shape;
-    }
+  void SetPointShape(PointShape shape) { pointShape_ = shape; }
 
-    const Dimension& GetPointSize() const
-    {
-        return pointSize_;
-    }
+  const Dimension &GetPointSize() const { return pointSize_; }
 
-    void SetPointSize(const Dimension& size)
-    {
-        pointSize_ = size;
-    }
+  void SetPointSize(const Dimension &size) { pointSize_ = size; }
 
-    const Color& GetStrokeColor() const
-    {
-        return strokeColor_;
-    }
+  const Color &GetStrokeColor() const { return strokeColor_; }
 
-    void SetStrokeColor(const Color& color)
-    {
-        strokeColor_ = color;
-    }
+  void SetStrokeColor(const Color &color) { strokeColor_ = color; }
 
-    const Color& GetFillColor() const
-    {
-        return fillColor_;
-    }
+  const Color &GetFillColor() const { return fillColor_; }
 
-    void SetFillColor(const Color& color)
-    {
-        fillColor_ = color;
-    }
+  void SetFillColor(const Color &color) { fillColor_ = color; }
 
-    bool GetDisplay() const
-    {
-        return display_;
-    }
+  bool GetDisplay() const { return display_; }
 
-    void SetDisplay(bool display)
-    {
-        display_ = display;
-    }
+  void SetDisplay(bool display) { display_ = display; }
 
-    double GetX() const
-    {
-        return coordinate_.GetX();
-    }
+  double GetX() const { return coordinate_.GetX(); }
 
-    double GetY() const
-    {
-        return coordinate_.GetY();
-    }
+  double GetY() const { return coordinate_.GetY(); }
 
-    void SetX(double x)
-    {
-        coordinate_.SetX(x);
-    }
+  void SetX(double x) { coordinate_.SetX(x); }
 
-    void SetY(double y)
-    {
-        coordinate_.SetY(y);
-    }
+  void SetY(double y) { coordinate_.SetY(y); }
 
-    void SetPointStrokeWidth(const Dimension& dimension)
-    {
-        pointStrokeWidth_ = dimension;
-    }
+  void SetPointStrokeWidth(const Dimension &dimension) {
+    pointStrokeWidth_ = dimension;
+  }
 
-    const Dimension& GetPointStrokeWidth() const
-    {
-        return pointStrokeWidth_;
-    }
+  const Dimension &GetPointStrokeWidth() const { return pointStrokeWidth_; }
 
-    void SetStrokeColorString(const std::string colorString)
-    {
-        strokeColorString_ = colorString;
-    }
+  void SetStrokeColorString(const std::string colorString) {
+    strokeColorString_ = colorString;
+  }
 
-    std::string GetStrokeColorString() const
-    {
-        return strokeColorString_;
-    }
+  std::string GetStrokeColorString() const { return strokeColorString_; }
 
-    void SetFillColorString(const std::string colorString)
-    {
-        fillColorString_ = colorString;
-    }
+  void SetFillColorString(const std::string colorString) {
+    fillColorString_ = colorString;
+  }
 
-    std::string GetFillColorString() const
-    {
-        return fillColorString_;
-    }
+  std::string GetFillColorString() const { return fillColorString_; }
 
 private:
-    PointShape pointShape_ = PointShape::CIRCLE;
-    Dimension pointStrokeWidth_ = Dimension(1.0, DimensionUnit::PX);
-    Dimension pointSize_ = Dimension(5.0, DimensionUnit::PX);
-    Color strokeColor_ = Color::FromString("#ff0000");
-    std::string strokeColorString_;
-    Color fillColor_ = Color::FromString("#ff0000");
-    std::string fillColorString_;
-    Point coordinate_;
-    bool display_ = false;
+  PointShape pointShape_ = PointShape::CIRCLE;
+  Dimension pointStrokeWidth_ = Dimension(1.0, DimensionUnit::PX);
+  Dimension pointSize_ = Dimension(5.0, DimensionUnit::PX);
+  Color strokeColor_ = Color::FromString("#ff0000");
+  std::string strokeColorString_;
+  Color fillColor_ = Color::FromString("#ff0000");
+  std::string fillColorString_;
+  Point coordinate_;
+  bool display_ = false;
 };
 
 class LineInfo final {
 public:
-    LineInfo() = default;
+  LineInfo() = default;
 
-    explicit LineInfo(const TextInfo& textInfo)
-    {
-        textInfo_ = textInfo;
-    }
+  explicit LineInfo(const TextInfo &textInfo) { textInfo_ = textInfo; }
 
-    explicit LineInfo(const PointInfo& pointInfo)
-    {
-        pointInfo_ = pointInfo;
-    }
+  explicit LineInfo(const PointInfo &pointInfo) { pointInfo_ = pointInfo; }
 
-    explicit LineInfo(const SegmentInfo& segmentInfo)
-    {
-        segmentInfo_ = segmentInfo;
-    }
+  explicit LineInfo(const SegmentInfo &segmentInfo) {
+    segmentInfo_ = segmentInfo;
+  }
 
-    ~LineInfo() = default;
+  ~LineInfo() = default;
 
-    void SetTextInfo(const TextInfo& textInfo)
-    {
-        textInfo_ = textInfo;
-    }
+  void SetTextInfo(const TextInfo &textInfo) { textInfo_ = textInfo; }
 
-    TextInfo GetTextInfo() const
-    {
-        return textInfo_;
-    }
+  TextInfo GetTextInfo() const { return textInfo_; }
 
-    void SetPointInfo(const PointInfo& pointInfo)
-    {
-        pointInfo_ = pointInfo;
-    }
+  void SetPointInfo(const PointInfo &pointInfo) { pointInfo_ = pointInfo; }
 
-    PointInfo GetPointInfo() const
-    {
-        return pointInfo_;
-    }
+  PointInfo GetPointInfo() const { return pointInfo_; }
 
-    void SetSegmentInfo(const SegmentInfo& segmentInfo)
-    {
-        segmentInfo_ = segmentInfo;
-    }
+  void SetSegmentInfo(const SegmentInfo &segmentInfo) {
+    segmentInfo_ = segmentInfo;
+  }
 
-    SegmentInfo GetSegmentInfo() const
-    {
-        return segmentInfo_;
-    }
+  SegmentInfo GetSegmentInfo() const { return segmentInfo_; }
 
 private:
-    TextInfo textInfo_;
-    PointInfo pointInfo_;
-    SegmentInfo segmentInfo_;
+  TextInfo textInfo_;
+  PointInfo pointInfo_;
+  SegmentInfo segmentInfo_;
 };
 
 class MainChart final {
 public:
-    MainChart() = default;
-    ~MainChart() = default;
+  MainChart() = default;
+  ~MainChart() = default;
 
-    // add data into an exist dataset
-    void AppendData(const LineInfo& lineInfo)
-    {
-        dataSets_.emplace_back(lineInfo);
-    }
+  // add data into an exist dataset
+  void AppendData(const LineInfo &lineInfo) {
+    dataSets_.emplace_back(lineInfo);
+  }
 
-    // clear data in data set
-    void ClearData()
-    {
-        dataSets_.clear();
-    }
+  // clear data in data set
+  void ClearData() { dataSets_.clear(); }
 
-    // create and add a new data set
-    void SetData(const std::vector<LineInfo>& lineInfo)
-    {
-        dataSets_ = lineInfo;
-    }
+  // create and add a new data set
+  void SetData(const std::vector<LineInfo> &lineInfo) { dataSets_ = lineInfo; }
 
-    bool ReplaceData(uint32_t index, const LineInfo& lineInfo)
-    {
-        if (index >= dataSets_.size()) {
-            return false;
-        }
-        dataSets_[index] = lineInfo;
-        return true;
+  bool ReplaceData(uint32_t index, const LineInfo &lineInfo) {
+    if (index >= dataSets_.size()) {
+      return false;
     }
+    dataSets_[index] = lineInfo;
+    return true;
+  }
 
-    std::vector<LineInfo> GetData() const
-    {
-        return dataSets_;
-    }
+  std::vector<LineInfo> GetData() const { return dataSets_; }
 
-    const Color& GetFillColor() const
-    {
-        return fillColor_;
-    }
+  const Color &GetFillColor() const { return fillColor_; }
 
-    void SetFillColor(const Color& color)
-    {
-        fillColor_ = color;
-    }
+  void SetFillColor(const Color &color) { fillColor_ = color; }
 
-    const Color& GetStrokeColor() const
-    {
-        return strokeColor_;
-    }
+  const Color &GetStrokeColor() const { return strokeColor_; }
 
-    void SetStrokeColor(const Color& color)
-    {
-        strokeColor_ = color;
-    }
+  void SetStrokeColor(const Color &color) { strokeColor_ = color; }
 
-    bool GetGradient() const
-    {
-        return gradient_;
-    }
+  bool GetGradient() const { return gradient_; }
 
-    void SetGradient(bool gradient)
-    {
-        gradient_ = gradient;
-    }
+  void SetGradient(bool gradient) { gradient_ = gradient; }
 
-    void SetHeadPoint(const PointInfo& point)
-    {
-        headPoint_ = point;
-    }
+  void SetHeadPoint(const PointInfo &point) { headPoint_ = point; }
 
-    const PointInfo& GetHeadPoint() const
-    {
-        return headPoint_;
-    }
+  const PointInfo &GetHeadPoint() const { return headPoint_; }
 
-    void SetTopPoint(const PointInfo& point)
-    {
-        topPoint_ = point;
-    }
+  void SetTopPoint(const PointInfo &point) { topPoint_ = point; }
 
-    const PointInfo& GetTopPoint() const
-    {
-        return topPoint_;
-    }
+  const PointInfo &GetTopPoint() const { return topPoint_; }
 
-    void SetBottomPoint(const PointInfo& point)
-    {
-        bottomPoint_ = point;
-    }
+  void SetBottomPoint(const PointInfo &point) { bottomPoint_ = point; }
 
-    const PointInfo& GetBottomPoint() const
-    {
-        return bottomPoint_;
-    }
+  const PointInfo &GetBottomPoint() const { return bottomPoint_; }
 
-    bool GetSmoothFlag() const
-    {
-        return smoothFlag_;
-    }
+  bool GetSmoothFlag() const { return smoothFlag_; }
 
-    void SetSmoothFlag(bool flag)
-    {
-        smoothFlag_ = flag;
-    }
+  void SetSmoothFlag(bool flag) { smoothFlag_ = flag; }
 
-    double GetLineWidth() const
-    {
-        return lineWidth_;
-    }
+  double GetLineWidth() const { return lineWidth_; }
 
-    void SetLineWidth(double lineWidth)
-    {
-        lineWidth_ = lineWidth;
-    }
+  void SetLineWidth(double lineWidth) { lineWidth_ = lineWidth; }
 
-    void SetErasePointNumber(int32_t number)
-    {
-        erasePointNumber_ = number;
-    }
+  void SetErasePointNumber(int32_t number) { erasePointNumber_ = number; }
 
-    int32_t GetErasePointNumber() const
-    {
-        return erasePointNumber_;
-    }
+  int32_t GetErasePointNumber() const { return erasePointNumber_; }
 
-    void SetLineGradient(bool flag)
-    {
-        lineGradient_ = flag;
-    }
+  void SetLineGradient(bool flag) { lineGradient_ = flag; }
 
-    bool GetLineGradient() const
-    {
-        return lineGradient_;
-    }
+  bool GetLineGradient() const { return lineGradient_; }
 
-    void SetWholeLineGradient(bool flag)
-    {
-        wholeLineGradient_ = flag;
-    }
+  void SetWholeLineGradient(bool flag) { wholeLineGradient_ = flag; }
 
-    bool GetWholeLineGradient() const
-    {
-        return wholeLineGradient_;
-    }
+  bool GetWholeLineGradient() const { return wholeLineGradient_; }
 
-    const Color& GetTargetColor() const
-    {
-        return targetColor_;
-    }
+  const Color &GetTargetColor() const { return targetColor_; }
 
-    void SetTargetColor(const Color& targetColor)
-    {
-        targetColor_ = targetColor;
-    }
+  void SetTargetColor(const Color &targetColor) { targetColor_ = targetColor; }
 
-    void SetHeadPointIndex(int32_t index)
-    {
-        headPointIndex_ = index;
-    }
+  void SetHeadPointIndex(int32_t index) { headPointIndex_ = index; }
 
-    int32_t GetHeadPointIndex() const
-    {
-        return headPointIndex_;
-    }
+  int32_t GetHeadPointIndex() const { return headPointIndex_; }
 
-    const Color& GetTextColor() const
-    {
-        return textColor_;
-    }
+  const Color &GetTextColor() const { return textColor_; }
 
-    void SetTextColor(const Color& textColor)
-    {
-        textColor_ = textColor;
-    }
+  void SetTextColor(const Color &textColor) { textColor_ = textColor; }
 
-    double GetTextSize() const
-    {
-        return textSize_;
-    }
+  double GetTextSize() const { return textSize_; }
 
-    void SetTextSize(double textSize)
-    {
-        textSize_ = textSize;
-    }
+  void SetTextSize(double textSize) { textSize_ = textSize; }
 
-    std::vector<std::string> GetFontFamily() const
-    {
-        return fontFamily_;
-    }
+  std::vector<std::string> GetFontFamily() const { return fontFamily_; }
 
-    void SetFontFamily(const std::vector<std::string>& fonts)
-    {
-        fontFamily_ = fonts;
-    }
+  void SetFontFamily(const std::vector<std::string> &fonts) {
+    fontFamily_ = fonts;
+  }
 
 private:
-    // data set name, vector of data
-    std::vector<LineInfo> dataSets_;
-    double lineWidth_ = 1.0;
-    bool smoothFlag_ = false;
-    bool gradient_ = false;
-    PointInfo headPoint_;
-    PointInfo topPoint_;
-    PointInfo bottomPoint_;
-    Color fillColor_ = Color::FromString("#ff6384");
-    Color strokeColor_ = Color::FromString("#ff6384");
-    int32_t erasePointNumber_ = 0;
-    int32_t headPointIndex_ = -1;
-    bool lineGradient_ = false;
-    bool wholeLineGradient_ = false;
+  // data set name, vector of data
+  std::vector<LineInfo> dataSets_;
+  double lineWidth_ = 1.0;
+  bool smoothFlag_ = false;
+  bool gradient_ = false;
+  PointInfo headPoint_;
+  PointInfo topPoint_;
+  PointInfo bottomPoint_;
+  Color fillColor_ = Color::FromString("#ff6384");
+  Color strokeColor_ = Color::FromString("#ff6384");
+  int32_t erasePointNumber_ = 0;
+  int32_t headPointIndex_ = -1;
+  bool lineGradient_ = false;
+  bool wholeLineGradient_ = false;
 
-    Color textColor_;
-    double textSize_ = 18.0;
-    std::vector<std::string> fontFamily_;
-    Color targetColor_ = Color::TRANSPARENT;
+  Color textColor_;
+  double textSize_ = 18.0;
+  std::vector<std::string> fontFamily_;
+  Color targetColor_ = Color::TRANSPARENT;
 };
 
 class ChartComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(ChartComponent, RenderComponent);
+  DECLARE_ACE_TYPE(ChartComponent, RenderComponent);
 
 public:
-    ChartComponent() = default;
-    explicit ChartComponent(ChartType type)
-    {
-        type_ = type;
-    }
-    ~ChartComponent() override = default;
+  ChartComponent() = default;
+  explicit ChartComponent(ChartType type) { type_ = type; }
+  ~ChartComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    const AxisOption& GetHorizontalOption() const
-    {
-        return horizontal_;
-    }
+  const AxisOption &GetHorizontalOption() const { return horizontal_; }
 
-    void SetHorizontalOption(const AxisOption& xOption)
-    {
-        horizontal_ = xOption;
-    }
+  void SetHorizontalOption(const AxisOption &xOption) { horizontal_ = xOption; }
 
-    const AxisOption& GetVerticalOption()
-    {
-        return vertical_;
-    }
+  const AxisOption &GetVerticalOption() { return vertical_; }
 
-    void SetVerticalOption(const AxisOption& yOption)
-    {
-        vertical_ = yOption;
-    }
+  void SetVerticalOption(const AxisOption &yOption) { vertical_ = yOption; }
 
-    std::vector<MainChart> GetMainCharts() const
-    {
-        return mainCharts_;
-    }
+  std::vector<MainChart> GetMainCharts() const { return mainCharts_; }
 
-    void SetMainCharts(const std::vector<MainChart>& mainCharts)
-    {
-        mainCharts_ = mainCharts;
-    }
+  void SetMainCharts(const std::vector<MainChart> &mainCharts) {
+    mainCharts_ = mainCharts;
+  }
 
-    ChartType GetChartType() const
-    {
-        return type_;
-    }
+  ChartType GetChartType() const { return type_; }
 
-    RefPtr<Element> CreateElement() override
-    {
-        return AceType::MakeRefPtr<ChartElement>();
-    }
+  RefPtr<Element> CreateElement() override {
+    return AceType::MakeRefPtr<ChartElement>();
+  }
 
 private:
-    ChartType type_ = ChartType::LINE;
-    AxisOption horizontal_;
-    AxisOption vertical_;
-    std::vector<MainChart> mainCharts_;
+  ChartType type_ = ChartType::LINE;
+  AxisOption horizontal_;
+  AxisOption vertical_;
+  std::vector<MainChart> mainCharts_;
 };
 
 } // namespace OHOS::Ace

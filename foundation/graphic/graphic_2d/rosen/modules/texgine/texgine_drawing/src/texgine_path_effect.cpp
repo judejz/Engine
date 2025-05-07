@@ -18,14 +18,13 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-std::shared_ptr<RSPathEffect> TexginePathEffect::GetPathEffect() const
-{
-    return pathEffect_;
+std::shared_ptr<RSPathEffect> TexginePathEffect::GetPathEffect() const {
+  return pathEffect_;
 }
 
-void TexginePathEffect::SetPathEffect(const std::shared_ptr<RSPathEffect> effect)
-{
-    pathEffect_ = effect;
+void TexginePathEffect::SetPathEffect(
+    const std::shared_ptr<RSPathEffect> effect) {
+  pathEffect_ = effect;
 }
 } // namespace TextEngine
 } // namespace Rosen

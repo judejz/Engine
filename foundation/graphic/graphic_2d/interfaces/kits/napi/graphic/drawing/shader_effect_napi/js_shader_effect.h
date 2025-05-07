@@ -25,25 +25,28 @@ namespace OHOS::Rosen {
 namespace Drawing {
 class JsShaderEffect final {
 public:
-    explicit JsShaderEffect(std::shared_ptr<ShaderEffect> shaderEffect = nullptr) : m_shaderEffect(shaderEffect) {}
-    ~JsShaderEffect();
+  explicit JsShaderEffect(std::shared_ptr<ShaderEffect> shaderEffect = nullptr)
+      : m_shaderEffect(shaderEffect) {}
+  ~JsShaderEffect();
 
-    static napi_value Init(napi_env env, napi_value exportObj);
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void* nativeObject, void* finalize);
-    static void Finalizer(napi_env env, void* data, void* hint);
+  static napi_value Init(napi_env env, napi_value exportObj);
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *nativeObject, void *finalize);
+  static void Finalizer(napi_env env, void *data, void *hint);
 
-    static napi_value CreateColorShader(napi_env env, napi_callback_info info);
-    static napi_value CreateLinearGradient(napi_env env, napi_callback_info info);
-    static napi_value CreateRadialGradient(napi_env env, napi_callback_info info);
-    static napi_value CreateSweepGradient(napi_env env, napi_callback_info info);
-    static napi_value CreateConicalGradient(napi_env env, napi_callback_info info);
-    std::shared_ptr<ShaderEffect> GetShaderEffect();
+  static napi_value CreateColorShader(napi_env env, napi_callback_info info);
+  static napi_value CreateLinearGradient(napi_env env, napi_callback_info info);
+  static napi_value CreateRadialGradient(napi_env env, napi_callback_info info);
+  static napi_value CreateSweepGradient(napi_env env, napi_callback_info info);
+  static napi_value CreateConicalGradient(napi_env env,
+                                          napi_callback_info info);
+  std::shared_ptr<ShaderEffect> GetShaderEffect();
 
 private:
-    static napi_value Create(napi_env env, const std::shared_ptr<ShaderEffect> gradient);
-    static thread_local napi_ref constructor_;
-    std::shared_ptr<ShaderEffect> m_shaderEffect = nullptr;
+  static napi_value Create(napi_env env,
+                           const std::shared_ptr<ShaderEffect> gradient);
+  static thread_local napi_ref constructor_;
+  std::shared_ptr<ShaderEffect> m_shaderEffect = nullptr;
 };
 } // namespace Drawing
 } // namespace OHOS::Rosen

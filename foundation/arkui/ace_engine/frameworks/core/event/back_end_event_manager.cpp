@@ -30,10 +30,9 @@ std::atomic<uint64_t> g_currentId = 0;
 BackEndEventIdManager::BackEndEventIdManager() = default;
 BackEndEventIdManager::~BackEndEventIdManager() = default;
 
-std::string BackEndEventIdManager::GetAvailableId()
-{
-    ACE_DCHECK(g_currentId.load() != UINT64_MAX);
-    return std::to_string(++g_currentId);
+std::string BackEndEventIdManager::GetAvailableId() {
+  ACE_DCHECK(g_currentId.load() != UINT64_MAX);
+  return std::to_string(++g_currentId);
 }
 
 } // namespace OHOS::Ace

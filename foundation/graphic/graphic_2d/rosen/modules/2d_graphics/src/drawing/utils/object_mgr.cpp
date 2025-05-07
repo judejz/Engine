@@ -18,124 +18,111 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-std::shared_ptr<ObjectMgr> ObjectMgr::GetInstance() noexcept(true)
-{
+std::shared_ptr<ObjectMgr> ObjectMgr::GetInstance() noexcept(true) {
+  if (objectMgr == nullptr) {
+    static std::mutex mutex;
+    std::lock_guard<std::mutex> lock(mutex);
     if (objectMgr == nullptr) {
-        static std::mutex mutex;
-        std::lock_guard<std::mutex> lock(mutex);
-        if (objectMgr == nullptr) {
-            objectMgr.reset(new ObjectMgr());
-        }
+      objectMgr.reset(new ObjectMgr());
     }
-    return objectMgr;
+  }
+  return objectMgr;
 }
 
-void ObjectMgr::AddObject(void* obj)
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    vector_.push_back(obj);
+void ObjectMgr::AddObject(void *obj) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  vector_.push_back(obj);
 }
 
-bool ObjectMgr::HasObject(void* obj)
-{
-    bool has = false;
-    std::lock_guard<std::mutex> lock(mutex_);
-    for (auto it = vector_.begin(); it != vector_.end(); it++) {
-        if (*it == obj) {
-            has = true;
-            break;
-        }
+bool ObjectMgr::HasObject(void *obj) {
+  bool has = false;
+  std::lock_guard<std::mutex> lock(mutex_);
+  for (auto it = vector_.begin(); it != vector_.end(); it++) {
+    if (*it == obj) {
+      has = true;
+      break;
     }
-    return has;
+  }
+  return has;
 }
 
-bool ObjectMgr::RemoveObject(void* obj)
-{
-    bool removed = false;
-    std::lock_guard<std::mutex> lock(mutex_);
-    for (auto it = vector_.begin(); it != vector_.end(); it++) {
-        if (*it == obj) {
-            vector_.erase(it);
-            removed = true;
-            break;
-        }
+bool ObjectMgr::RemoveObject(void *obj) {
+  bool removed = false;
+  std::lock_guard<std::mutex> lock(mutex_);
+  for (auto it = vector_.begin(); it != vector_.end(); it++) {
+    if (*it == obj) {
+      vector_.erase(it);
+      removed = true;
+      break;
     }
-    return removed;
+  }
+  return removed;
 }
 
-size_t ObjectMgr::ObjectCount()
-{
-    return vector_.size();
+size_t ObjectMgr::ObjectCount() { return vector_.size(); }
+
+FontCollectionMgr &FontCollectionMgr::GetInstance() {
+  static FontCollectionMgr instance;
+  return instance;
 }
 
-FontCollectionMgr& FontCollectionMgr::GetInstance()
-{
-    static FontCollectionMgr instance;
-    return instance;
+void FontCollectionMgr::Insert(
+    void *key, std::shared_ptr<FontCollectionType> fontCollection) {
+  std::unique_lock lock(mutex_);
+  collections_.insert({key, std::move(fontCollection)});
 }
 
-void FontCollectionMgr::Insert(void* key, std::shared_ptr<FontCollectionType> fontCollection)
-{
-    std::unique_lock lock(mutex_);
-    collections_.insert({key, std::move(fontCollection)});
+std::shared_ptr<FontCollectionMgr::FontCollectionType>
+FontCollectionMgr::Find(void *key) {
+  std::unique_lock lock(mutex_);
+  auto iter = collections_.find(key);
+  if (iter != collections_.end()) {
+    return iter->second;
+  } else {
+    return {nullptr};
+  }
 }
 
-std::shared_ptr<FontCollectionMgr::FontCollectionType> FontCollectionMgr::Find(void* key)
-{
-    std::unique_lock lock(mutex_);
-    auto iter = collections_.find(key);
-    if (iter != collections_.end()) {
-        return iter->second;
-    } else {
-        return {nullptr};
-    }
+bool FontCollectionMgr::Remove(void *key) {
+  std::unique_lock lock(mutex_);
+  auto iter = collections_.find(key);
+  if (iter != collections_.end()) {
+    collections_.erase(iter);
+    return true;
+  } else {
+    return false;
+  }
 }
 
-bool FontCollectionMgr::Remove(void* key)
-{
-    std::unique_lock lock(mutex_);
-    auto iter = collections_.find(key);
-    if (iter != collections_.end()) {
-        collections_.erase(iter);
-        return true;
-    } else {
-        return false;
-    }
+TypefaceMgr &TypefaceMgr::GetInstance() {
+  static TypefaceMgr instance;
+  return instance;
 }
 
-TypefaceMgr& TypefaceMgr::GetInstance()
-{
-    static TypefaceMgr instance;
-    return instance;
+void TypefaceMgr::Insert(void *key, std::shared_ptr<Typeface> typeface) {
+  std::unique_lock lock(mutex_);
+  typeface_.insert({key, std::move(typeface)});
 }
 
-void TypefaceMgr::Insert(void* key, std::shared_ptr<Typeface> typeface)
-{
-    std::unique_lock lock(mutex_);
-    typeface_.insert({key, std::move(typeface)});
+std::shared_ptr<Typeface> TypefaceMgr::Find(void *key) {
+  std::unique_lock lock(mutex_);
+  auto iter = typeface_.find(key);
+  if (iter != typeface_.end()) {
+    return iter->second;
+  } else {
+    return {nullptr};
+  }
 }
 
-std::shared_ptr<Typeface> TypefaceMgr::Find(void* key)
-{
-    std::unique_lock lock(mutex_);
-    auto iter = typeface_.find(key);
-    if (iter != typeface_.end()) {
-        return iter->second;
-    } else {
-        return {nullptr};
-    }
-}
-
-bool TypefaceMgr::Remove(void* key)
-{
-    std::unique_lock lock(mutex_);
-    auto iter = typeface_.find(key);
-    if (iter != typeface_.end()) {
-        typeface_.erase(iter);
-        return true;
-    } else {
-        return false;
-    }
+bool TypefaceMgr::Remove(void *key) {
+  std::unique_lock lock(mutex_);
+  auto iter = typeface_.find(key);
+  if (iter != typeface_.end()) {
+    typeface_.erase(iter);
+    return true;
+  } else {
+    return false;
+  }
 }
 } // namespace Drawing
 } // namespace Rosen

@@ -21,14 +21,14 @@
 namespace OHOS {
 class PeerHolder {
 protected:
-    PeerHolder(const sptr<IRemoteObject> &object);
+  PeerHolder(const sptr<IRemoteObject> &object);
 
-    ~PeerHolder() = default;
+  ~PeerHolder() = default;
 
-    sptr<IRemoteObject> Remote();
+  sptr<IRemoteObject> Remote();
 
 private:
-    const sptr<IRemoteObject> remoteObject_;
+  const sptr<IRemoteObject> remoteObject_;
 };
 } // namespace OHOS
 #endif // OHOS_IPC_PEER_HOLDER_H

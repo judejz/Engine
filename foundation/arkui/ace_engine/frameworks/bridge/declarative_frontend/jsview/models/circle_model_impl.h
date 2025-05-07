@@ -22,7 +22,7 @@ namespace OHOS::Ace::Framework {
 
 class CircleModelImpl : public OHOS::Ace::CircleModel {
 public:
-    void Create() override;
+  void Create() override;
 };
 
 } // namespace OHOS::Ace::Framework

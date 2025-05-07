@@ -17,88 +17,82 @@
 
 namespace OHOS::Ace::NG {
 
-void NodeContent::AttachToNode(UINode* node)
-{
-    auto slot = nodeSlot_.Upgrade();
-    if (slot && (slot != node)) {
-        DetachFromNode();
-    }
-    nodeSlot_ = WeakClaim(node);
-    for (const auto& child : children_) {
-        node->AddChild(child);
-    }
-    node->MarkNeedFrameFlushDirty(PROPERTY_UPDATE_BY_CHILD_REQUEST);
-    if (node->IsOnMainTree()) {
-        OnAttachToMainTree();
-    }
+void NodeContent::AttachToNode(UINode *node) {
+  auto slot = nodeSlot_.Upgrade();
+  if (slot && (slot != node)) {
+    DetachFromNode();
+  }
+  nodeSlot_ = WeakClaim(node);
+  for (const auto &child : children_) {
+    node->AddChild(child);
+  }
+  node->MarkNeedFrameFlushDirty(PROPERTY_UPDATE_BY_CHILD_REQUEST);
+  if (node->IsOnMainTree()) {
+    OnAttachToMainTree();
+  }
 }
 
-void NodeContent::DetachFromNode()
-{
-    auto slot = nodeSlot_.Upgrade();
-    nodeSlot_.Reset();
-    if (slot) {
-        children_ = slot->GetChildren();
-        slot->Clean();
-        if (slot->IsOnMainTree()) {
-            OnDetachFromMainTree();
-        }
+void NodeContent::DetachFromNode() {
+  auto slot = nodeSlot_.Upgrade();
+  nodeSlot_.Reset();
+  if (slot) {
+    children_ = slot->GetChildren();
+    slot->Clean();
+    if (slot->IsOnMainTree()) {
+      OnDetachFromMainTree();
     }
+  }
 }
 
-void NodeContent::AddNode(UINode* node, int32_t position)
-{
-    auto slot = nodeSlot_.Upgrade();
-    auto child = Claim(node);
-    if (slot) {
-        slot->AddChild(child, position);
-        slot->MarkNeedFrameFlushDirty(PROPERTY_UPDATE_BY_CHILD_REQUEST);
-    }
-    auto it = std::find(children_.begin(), children_.end(), child);
-    if (it != children_.end()) {
-        return;
-    }
+void NodeContent::AddNode(UINode *node, int32_t position) {
+  auto slot = nodeSlot_.Upgrade();
+  auto child = Claim(node);
+  if (slot) {
+    slot->AddChild(child, position);
+    slot->MarkNeedFrameFlushDirty(PROPERTY_UPDATE_BY_CHILD_REQUEST);
+  }
+  auto it = std::find(children_.begin(), children_.end(), child);
+  if (it != children_.end()) {
+    return;
+  }
 
-    it = children_.begin();
-    std::advance(it, position);
-    children_.insert(it, child);
+  it = children_.begin();
+  std::advance(it, position);
+  children_.insert(it, child);
 }
 
-void NodeContent::RemoveNode(UINode* node)
-{
-    auto nodeRef = Claim(node);
-    auto slot = nodeSlot_.Upgrade();
-    if (slot) {
-        slot->RemoveChild(nodeRef);
-        slot->MarkNeedFrameFlushDirty(PROPERTY_UPDATE_BY_CHILD_REQUEST);
-    }
-    auto it = std::find(children_.begin(), children_.end(), nodeRef);
-    if (it == children_.end()) {
-        return;
-    }
-    children_.erase(it);
+void NodeContent::RemoveNode(UINode *node) {
+  auto nodeRef = Claim(node);
+  auto slot = nodeSlot_.Upgrade();
+  if (slot) {
+    slot->RemoveChild(nodeRef);
+    slot->MarkNeedFrameFlushDirty(PROPERTY_UPDATE_BY_CHILD_REQUEST);
+  }
+  auto it = std::find(children_.begin(), children_.end(), nodeRef);
+  if (it == children_.end()) {
+    return;
+  }
+  children_.erase(it);
 }
 
-void NodeContent::OnAttachToMainTree()
-{
-    if (onMainTree_) {
-        return;
-    }
-    onMainTree_ = true;
-    if (onAttachCallback_) {
-        onAttachCallback_();
-    }
+void NodeContent::OnAttachToMainTree() {
+  if (onMainTree_) {
+    return;
+  }
+  onMainTree_ = true;
+  if (onAttachCallback_) {
+    onAttachCallback_();
+  }
 }
 
-void NodeContent::OnDetachFromMainTree()
-{
-    if (!onMainTree_) {
-        return;
-    }
-    onMainTree_ = false;
-    if (onDetachCallback_) {
-        onDetachCallback_();
-    }
+void NodeContent::OnDetachFromMainTree() {
+  if (!onMainTree_) {
+    return;
+  }
+  onMainTree_ = false;
+  if (onDetachCallback_) {
+    onDetachCallback_();
+  }
 }
 
 } // namespace OHOS::Ace::NG

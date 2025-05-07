@@ -29,31 +29,30 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT SheetPresentationProperty : public LinearLayoutProperty {
-    DECLARE_ACE_TYPE(SheetPresentationProperty, LinearLayoutProperty);
+  DECLARE_ACE_TYPE(SheetPresentationProperty, LinearLayoutProperty);
 
 public:
-    SheetPresentationProperty() : LinearLayoutProperty(true) {}
+  SheetPresentationProperty() : LinearLayoutProperty(true) {}
 
-    ~SheetPresentationProperty() override = default;
+  ~SheetPresentationProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<SheetPresentationProperty>();
-        LinearLayoutProperty::Clone(value);
-        value->propSheetStyle_ = CloneSheetStyle();
-        return value;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<SheetPresentationProperty>();
+    LinearLayoutProperty::Clone(value);
+    value->propSheetStyle_ = CloneSheetStyle();
+    return value;
+  }
 
-    void Reset() override
-    {
-        ResetSheetStyle();
-        LinearLayoutProperty::Reset();
-    }
+  void Reset() override {
+    ResetSheetStyle();
+    LinearLayoutProperty::Reset();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SheetStyle, SheetStyle, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SheetStyle, SheetStyle,
+                                         PROPERTY_UPDATE_MEASURE);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(SheetPresentationProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(SheetPresentationProperty);
 };
 } // namespace OHOS::Ace::NG
 

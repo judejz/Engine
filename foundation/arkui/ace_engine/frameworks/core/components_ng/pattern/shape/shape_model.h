@@ -27,31 +27,33 @@
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT ShapeModel {
 public:
-    static ShapeModel* GetInstance();
-    virtual ~ShapeModel() = default;
+  static ShapeModel *GetInstance();
+  virtual ~ShapeModel() = default;
 
-    virtual void Create();
-    virtual void SetBitmapMesh(std::vector<double>& mesh, int32_t column, int32_t row);
-    virtual void SetViewPort(
-        const Dimension& dimLeft, const Dimension& dimTop, const Dimension& dimWidth, const Dimension& dimHeight);
-    virtual void InitBox(RefPtr<PixelMap>& pixMap);
-    virtual void SetStroke(const Color& color);
-    virtual void SetFill(const Color& color);
-    virtual void SetStrokeDashOffset(const Ace::Dimension& dashOffset);
-    virtual void SetStrokeLineCap(int lineCapStyle);
-    virtual void SetStrokeLineJoin(int lineJoinStyle);
-    virtual void SetStrokeMiterLimit(double miterLimit);
-    virtual void SetStrokeOpacity(double opacity);
-    virtual void SetFillOpacity(double opacity);
-    virtual void SetStrokeWidth(const Ace::Dimension& lineWidth);
-    virtual void SetStrokeDashArray(const std::vector<Ace::Dimension>& dashArray);
-    virtual void SetAntiAlias(bool antiAlias);
-    virtual void SetWidth();
-    virtual void SetHeight();
+  virtual void Create();
+  virtual void SetBitmapMesh(std::vector<double> &mesh, int32_t column,
+                             int32_t row);
+  virtual void SetViewPort(const Dimension &dimLeft, const Dimension &dimTop,
+                           const Dimension &dimWidth,
+                           const Dimension &dimHeight);
+  virtual void InitBox(RefPtr<PixelMap> &pixMap);
+  virtual void SetStroke(const Color &color);
+  virtual void SetFill(const Color &color);
+  virtual void SetStrokeDashOffset(const Ace::Dimension &dashOffset);
+  virtual void SetStrokeLineCap(int lineCapStyle);
+  virtual void SetStrokeLineJoin(int lineJoinStyle);
+  virtual void SetStrokeMiterLimit(double miterLimit);
+  virtual void SetStrokeOpacity(double opacity);
+  virtual void SetFillOpacity(double opacity);
+  virtual void SetStrokeWidth(const Ace::Dimension &lineWidth);
+  virtual void SetStrokeDashArray(const std::vector<Ace::Dimension> &dashArray);
+  virtual void SetAntiAlias(bool antiAlias);
+  virtual void SetWidth();
+  virtual void SetHeight();
 
 private:
-    static std::unique_ptr<ShapeModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<ShapeModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SHAPE_SHAPE_MODEL_H

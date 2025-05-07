@@ -15,8 +15,8 @@
 
 #include <cstddef>
 
-#include "gtest/gtest.h"
 #include "skia_adapter/skia_static_factory.h"
+#include "gtest/gtest.h"
 
 #include "text/rs_xform.h"
 #include "text/text_blob.h"
@@ -29,10 +29,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaStaticFactoryTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaStaticFactoryTest::SetUpTestCase() {}
@@ -46,14 +46,14 @@ void SkiaStaticFactoryTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaStaticFactoryTest, MakeFromRSXform001, TestSize.Level1)
-{
-    const char* str = "asdf";
-    Font font;
-    font.SetSize(100);
-    RSXform xform[] = { RSXform::Make(10, 10, 10, 10) }; // 10: cos, sin, tx, ty
-    auto skiaStatic = SkiaStaticFactory::MakeFromRSXform(str, strlen(str), xform, font, TextEncoding::UTF8);
-    ASSERT_TRUE(skiaStatic != nullptr);
+HWTEST_F(SkiaStaticFactoryTest, MakeFromRSXform001, TestSize.Level1) {
+  const char *str = "asdf";
+  Font font;
+  font.SetSize(100);
+  RSXform xform[] = {RSXform::Make(10, 10, 10, 10)}; // 10: cos, sin, tx, ty
+  auto skiaStatic = SkiaStaticFactory::MakeFromRSXform(
+      str, strlen(str), xform, font, TextEncoding::UTF8);
+  ASSERT_TRUE(skiaStatic != nullptr);
 }
 
 /**
@@ -63,13 +63,13 @@ HWTEST_F(SkiaStaticFactoryTest, MakeFromRSXform001, TestSize.Level1)
  * @tc.require:I91EDT
  */
 
-HWTEST_F(SkiaStaticFactoryTest, MakeFromStream001, TestSize.Level1)
-{
-    MemoryStream memoryStream;
-    int index = 0;
-    auto skiaStatic = SkiaStaticFactory::MakeFromStream(std::make_unique<MemoryStream>(memoryStream), index);
+HWTEST_F(SkiaStaticFactoryTest, MakeFromStream001, TestSize.Level1) {
+  MemoryStream memoryStream;
+  int index = 0;
+  auto skiaStatic = SkiaStaticFactory::MakeFromStream(
+      std::make_unique<MemoryStream>(memoryStream), index);
 
-    ASSERT_TRUE(skiaStatic == nullptr);
+  ASSERT_TRUE(skiaStatic == nullptr);
 }
 
 /**
@@ -79,14 +79,13 @@ HWTEST_F(SkiaStaticFactoryTest, MakeFromStream001, TestSize.Level1)
  * @tc.require:I91EDT
  */
 
-HWTEST_F(SkiaStaticFactoryTest, MakeFromName001, TestSize.Level1)
-{
-    char familyName[] = "qewe";
+HWTEST_F(SkiaStaticFactoryTest, MakeFromName001, TestSize.Level1) {
+  char familyName[] = "qewe";
 
-    FontStyle foustyle;
+  FontStyle foustyle;
 
-    auto skiaStatic = SkiaStaticFactory::MakeFromName(familyName, foustyle);
-    ASSERT_TRUE(skiaStatic != nullptr);
+  auto skiaStatic = SkiaStaticFactory::MakeFromName(familyName, foustyle);
+  ASSERT_TRUE(skiaStatic != nullptr);
 }
 
 /**
@@ -97,18 +96,20 @@ HWTEST_F(SkiaStaticFactoryTest, MakeFromName001, TestSize.Level1)
  */
 
 #ifdef RS_ENABLE_VK
-HWTEST_F(SkiaStaticFactoryTest, MakeFromBackendRenderTarget001, TestSize.Level1)
-{
-    OHOS::Rosen::Drawing::GPUContext gpuContext;
-    TextureInfo texttureinfo;
-    auto colorSpace = std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::NO_TYPE);
-    void (*deleteVkImage)(void*) = nullptr;
+HWTEST_F(SkiaStaticFactoryTest, MakeFromBackendRenderTarget001,
+         TestSize.Level1) {
+  OHOS::Rosen::Drawing::GPUContext gpuContext;
+  TextureInfo texttureinfo;
+  auto colorSpace =
+      std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::NO_TYPE);
+  void (*deleteVkImage)(void *) = nullptr;
 
-    void* cleanHelper = nullptr;
-    auto skiaStatic = SkiaStaticFactory::MakeFromBackendRenderTarget(gpuContext, texttureinfo, TextureOrigin::TOP_LEFT,
-        ColorType::COLORTYPE_ALPHA_8, colorSpace, deleteVkImage, cleanHelper);
-    ASSERT_TRUE(skiaStatic, nullptr);
-    delete (skiaStatic);
+  void *cleanHelper = nullptr;
+  auto skiaStatic = SkiaStaticFactory::MakeFromBackendRenderTarget(
+      gpuContext, texttureinfo, TextureOrigin::TOP_LEFT,
+      ColorType::COLORTYPE_ALPHA_8, colorSpace, deleteVkImage, cleanHelper);
+  ASSERT_TRUE(skiaStatic, nullptr);
+  delete (skiaStatic);
 }
 #endif
 
@@ -119,15 +120,15 @@ HWTEST_F(SkiaStaticFactoryTest, MakeFromBackendRenderTarget001, TestSize.Level1)
  * @tc.require:I91EDT
  */
 
-HWTEST_F(SkiaStaticFactoryTest, MakeFromYUVAPixmaps001, TestSize.Level1)
-{
-    OHOS::Rosen::Drawing::GPUContext gpuContext;
-    YUVInfo info(100, 100, YUVInfo::PlaneConfig::Y_UV, YUVInfo::SubSampling::K420,
-        YUVInfo::YUVColorSpace::JPEG_FULL_YUVCOLORSPACE);
+HWTEST_F(SkiaStaticFactoryTest, MakeFromYUVAPixmaps001, TestSize.Level1) {
+  OHOS::Rosen::Drawing::GPUContext gpuContext;
+  YUVInfo info(100, 100, YUVInfo::PlaneConfig::Y_UV, YUVInfo::SubSampling::K420,
+               YUVInfo::YUVColorSpace::JPEG_FULL_YUVCOLORSPACE);
 
-    auto skiaStatic = SkiaStaticFactory::MakeFromYUVAPixmaps(gpuContext, info, nullptr);
+  auto skiaStatic =
+      SkiaStaticFactory::MakeFromYUVAPixmaps(gpuContext, info, nullptr);
 
-    ASSERT_TRUE(skiaStatic == nullptr);
+  ASSERT_TRUE(skiaStatic == nullptr);
 }
 
 /**
@@ -137,12 +138,11 @@ HWTEST_F(SkiaStaticFactoryTest, MakeFromYUVAPixmaps001, TestSize.Level1)
  * @tc.require:I91EDT
  */
 
-HWTEST_F(SkiaStaticFactoryTest, DeserializeTypeface001, TestSize.Level1)
-{
-    const char* data = "fcdsafsa";
+HWTEST_F(SkiaStaticFactoryTest, DeserializeTypeface001, TestSize.Level1) {
+  const char *data = "fcdsafsa";
 
-    auto skiaStatic = SkiaStaticFactory::DeserializeTypeface(data, strlen(data));
-    ASSERT_TRUE(skiaStatic == nullptr);
+  auto skiaStatic = SkiaStaticFactory::DeserializeTypeface(data, strlen(data));
+  ASSERT_TRUE(skiaStatic == nullptr);
 }
 /**
  * @tc.name: AsBlendMode001
@@ -151,13 +151,12 @@ HWTEST_F(SkiaStaticFactoryTest, DeserializeTypeface001, TestSize.Level1)
  * @tc.require:I91EDT
  */
 
-HWTEST_F(SkiaStaticFactoryTest, AsBlendMode001, TestSize.Level1)
-{
-    Brush brush;
-    brush.SetAntiAlias(true);
+HWTEST_F(SkiaStaticFactoryTest, AsBlendMode001, TestSize.Level1) {
+  Brush brush;
+  brush.SetAntiAlias(true);
 
-    bool skiaStatic = SkiaStaticFactory::AsBlendMode(brush);
-    ASSERT_TRUE(skiaStatic);
+  bool skiaStatic = SkiaStaticFactory::AsBlendMode(brush);
+  ASSERT_TRUE(skiaStatic);
 }
 
 /**
@@ -167,11 +166,10 @@ HWTEST_F(SkiaStaticFactoryTest, AsBlendMode001, TestSize.Level1)
  * @tc.require:I91EDT
  */
 
-HWTEST_F(SkiaStaticFactoryTest, MakeDataFromFileName001, TestSize.Level1)
-{
-    const char data[] = "";
-    auto skiaStatic = SkiaStaticFactory::MakeDataFromFileName(data);
-    ASSERT_TRUE(skiaStatic == nullptr);
+HWTEST_F(SkiaStaticFactoryTest, MakeDataFromFileName001, TestSize.Level1) {
+  const char data[] = "";
+  auto skiaStatic = SkiaStaticFactory::MakeDataFromFileName(data);
+  ASSERT_TRUE(skiaStatic == nullptr);
 }
 
 /**
@@ -180,17 +178,17 @@ HWTEST_F(SkiaStaticFactoryTest, MakeDataFromFileName001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaStaticFactoryTest, GetDrawingPathforTextBlob001, TestSize.Level1)
-{
-    uint16_t glyphId = 65;
+HWTEST_F(SkiaStaticFactoryTest, GetDrawingPathforTextBlob001, TestSize.Level1) {
+  uint16_t glyphId = 65;
 
-    Rosen::Drawing::Font font;
-    font.SetSize(100);
+  Rosen::Drawing::Font font;
+  font.SetSize(100);
 
-    auto textBlob = TextBlob::MakeFromString("11", font, TextEncoding::UTF8);
-    ASSERT_TRUE(textBlob.get() != nullptr);
-    auto skiaStatic = SkiaStaticFactory::GetDrawingPathforTextBlob(glyphId, textBlob.get());
-    ASSERT_TRUE(skiaStatic.IsValid());
+  auto textBlob = TextBlob::MakeFromString("11", font, TextEncoding::UTF8);
+  ASSERT_TRUE(textBlob.get() != nullptr);
+  auto skiaStatic =
+      SkiaStaticFactory::GetDrawingPathforTextBlob(glyphId, textBlob.get());
+  ASSERT_TRUE(skiaStatic.IsValid());
 }
 
 /**
@@ -200,18 +198,18 @@ HWTEST_F(SkiaStaticFactoryTest, GetDrawingPathforTextBlob001, TestSize.Level1)
  * @tc.require:I91EDT
  */
 
-HWTEST_F(SkiaStaticFactoryTest, GetDrawingPointsForTextBlob001, TestSize.Level1)
-{
-    Rosen::Drawing::Font font;
-    font.SetSize(100);
-    auto textBlob = TextBlob::MakeFromString("11", font, TextEncoding::UTF8);
-    Point p1 { 0, 0 };
-    Point p2 { 1, 1 };
-    vector<Point> point;
-    point.push_back(p1);
-    point.push_back(p2);
-    ASSERT_TRUE(textBlob.get() != nullptr);
-    SkiaStaticFactory::GetDrawingPointsForTextBlob(textBlob.get(), point);
+HWTEST_F(SkiaStaticFactoryTest, GetDrawingPointsForTextBlob001,
+         TestSize.Level1) {
+  Rosen::Drawing::Font font;
+  font.SetSize(100);
+  auto textBlob = TextBlob::MakeFromString("11", font, TextEncoding::UTF8);
+  Point p1{0, 0};
+  Point p2{1, 1};
+  vector<Point> point;
+  point.push_back(p1);
+  point.push_back(p2);
+  ASSERT_TRUE(textBlob.get() != nullptr);
+  SkiaStaticFactory::GetDrawingPointsForTextBlob(textBlob.get(), point);
 }
 
 /**
@@ -221,15 +219,15 @@ HWTEST_F(SkiaStaticFactoryTest, GetDrawingPointsForTextBlob001, TestSize.Level1)
  * @tc.require:I91EDT
  */
 
-HWTEST_F(SkiaStaticFactoryTest, GetGroupParameters001, TestSize.Level1)
-{
-    uint16_t groupSum = 1;
-    uint16_t animationMode = 1;
-    auto skiaStatic = SkiaStaticFactory::GetGroupParameters(
-        DrawingAnimationType::SCALE_TYPE, groupSum, animationMode, DrawingCommonSubType::UP);
-    if (!skiaStatic.empty()) {
-        EXPECT_EQ(skiaStatic.size(), groupSum);
-    }
+HWTEST_F(SkiaStaticFactoryTest, GetGroupParameters001, TestSize.Level1) {
+  uint16_t groupSum = 1;
+  uint16_t animationMode = 1;
+  auto skiaStatic = SkiaStaticFactory::GetGroupParameters(
+      DrawingAnimationType::SCALE_TYPE, groupSum, animationMode,
+      DrawingCommonSubType::UP);
+  if (!skiaStatic.empty()) {
+    EXPECT_EQ(skiaStatic.size(), groupSum);
+  }
 }
 
 } // namespace Drawing

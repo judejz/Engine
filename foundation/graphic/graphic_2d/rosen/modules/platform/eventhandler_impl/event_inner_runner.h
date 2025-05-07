@@ -26,44 +26,33 @@ namespace OHOS {
 namespace AppExecFwk {
 class EventInnerRunner {
 public:
-    explicit EventInnerRunner(const std::shared_ptr<EventRunner> &runner);
-    virtual ~EventInnerRunner() = default;
-    DISALLOW_COPY_AND_MOVE(EventInnerRunner);
+  explicit EventInnerRunner(const std::shared_ptr<EventRunner> &runner);
+  virtual ~EventInnerRunner() = default;
+  DISALLOW_COPY_AND_MOVE(EventInnerRunner);
 
-    static std::shared_ptr<EventRunner> GetCurrentEventRunner();
+  static std::shared_ptr<EventRunner> GetCurrentEventRunner();
 
-    virtual void Run() = 0;
-    virtual void Stop() = 0;
+  virtual void Run() = 0;
+  virtual void Stop() = 0;
 
-    const std::shared_ptr<EventQueue> &GetEventQueue() const
-    {
-        return queue_;
-    }
+  const std::shared_ptr<EventQueue> &GetEventQueue() const { return queue_; }
 
-    void SetLogger(const std::shared_ptr<Logger> &logger)
-    {
-        logger_ = logger;
-    }
+  void SetLogger(const std::shared_ptr<Logger> &logger) { logger_ = logger; }
 
-    const std::string &GetThreadName()
-    {
-        return threadName_;
-    }
+  const std::string &GetThreadName() { return threadName_; }
 
-    const std::thread::id &GetThreadId()
-    {
-        return threadId_;
-    }
+  const std::thread::id &GetThreadId() { return threadId_; }
 
 protected:
-    std::shared_ptr<EventQueue> queue_;
-    std::weak_ptr<EventRunner> owner_;
-    std::shared_ptr<Logger> logger_;
-    static ThreadLocalData<std::weak_ptr<EventRunner>> currentEventRunner;
-    std::string threadName_;
-    std::thread::id threadId_;
+  std::shared_ptr<EventQueue> queue_;
+  std::weak_ptr<EventRunner> owner_;
+  std::shared_ptr<Logger> logger_;
+  static ThreadLocalData<std::weak_ptr<EventRunner>> currentEventRunner;
+  std::string threadName_;
+  std::thread::id threadId_;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 
-#endif  // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_EVENT_INNER_RUNNER_H
+#endif // #ifndef
+       // BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_EVENT_INNER_RUNNER_H

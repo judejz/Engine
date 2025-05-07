@@ -29,29 +29,23 @@ constexpr int32_t DEFAULT_HEIGHT = 100;
 } // namespace
 
 class MockMediaPlayer : public MediaPlayer {
-    DECLARE_ACE_TYPE(MockMediaPlayer, MediaPlayer)
+  DECLARE_ACE_TYPE(MockMediaPlayer, MediaPlayer)
 public:
-    ~MockMediaPlayer() override = default;
-    
-    int32_t GetVideoWidth() override
-    {
-        return DEFAULT_WIDTH;
-    }
+  ~MockMediaPlayer() override = default;
 
-    int32_t GetVideoHeight() override
-    {
-        return DEFAULT_HEIGHT;
-    }
+  int32_t GetVideoWidth() override { return DEFAULT_WIDTH; }
 
-    MOCK_METHOD0(IsMediaPlayerValid, bool());
-    MOCK_METHOD1(SetSource, bool(const std::string&));
-    MOCK_METHOD0(SetSurface, int32_t());
-    MOCK_METHOD0(PrepareAsync, int32_t());
-    MOCK_METHOD0(Pause, int32_t());
-    MOCK_METHOD1(GetDuration, int32_t(int32_t&));
-    MOCK_METHOD0(Prepare, int32_t());
-    MOCK_METHOD0(Stop, int32_t());
-    MOCK_METHOD2(Seek, int32_t(int32_t, SeekMode));
+  int32_t GetVideoHeight() override { return DEFAULT_HEIGHT; }
+
+  MOCK_METHOD0(IsMediaPlayerValid, bool());
+  MOCK_METHOD1(SetSource, bool(const std::string &));
+  MOCK_METHOD0(SetSurface, int32_t());
+  MOCK_METHOD0(PrepareAsync, int32_t());
+  MOCK_METHOD0(Pause, int32_t());
+  MOCK_METHOD1(GetDuration, int32_t(int32_t &));
+  MOCK_METHOD0(Prepare, int32_t());
+  MOCK_METHOD0(Stop, int32_t());
+  MOCK_METHOD2(Seek, int32_t(int32_t, SeekMode));
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_MEDIA_PLAYER_H

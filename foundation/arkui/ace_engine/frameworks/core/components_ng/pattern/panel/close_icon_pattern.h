@@ -26,51 +26,46 @@ namespace OHOS::Ace::NG {
 using ClickButtonCallback = std::function<void()>;
 
 class CloseIconPattern : public Pattern {
-    DECLARE_ACE_TYPE(CloseIconPattern, Pattern);
+  DECLARE_ACE_TYPE(CloseIconPattern, Pattern);
 
 public:
-    CloseIconPattern() = default;
-    ~CloseIconPattern() override = default;
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<CloseIconLayoutProperty>();
-    }
+  CloseIconPattern() = default;
+  ~CloseIconPattern() override = default;
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<CloseIconLayoutProperty>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<CloseIconLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<CloseIconLayoutAlgorithm>();
+  }
 
-    RefPtr<CloseIconLayoutProperty> GetCloseIconLayoutProperty() const
-    {
-        auto host = GetHost();
-        CHECK_NULL_RETURN(host, nullptr);
-        auto layoutProperty = host->GetLayoutProperty<CloseIconLayoutProperty>();
-        CHECK_NULL_RETURN(layoutProperty, nullptr);
-        return layoutProperty;
-    }
+  RefPtr<CloseIconLayoutProperty> GetCloseIconLayoutProperty() const {
+    auto host = GetHost();
+    CHECK_NULL_RETURN(host, nullptr);
+    auto layoutProperty = host->GetLayoutProperty<CloseIconLayoutProperty>();
+    CHECK_NULL_RETURN(layoutProperty, nullptr);
+    return layoutProperty;
+  }
 
-    bool HasClickButtonCallback() const
-    {
-        return (clickButtonCallback_ != nullptr);
-    }
+  bool HasClickButtonCallback() const {
+    return (clickButtonCallback_ != nullptr);
+  }
 
-    void SetClickButtonCallback(const ClickButtonCallback& callback)
-    {
-        clickButtonCallback_ = callback;
-    }
+  void SetClickButtonCallback(const ClickButtonCallback &callback) {
+    clickButtonCallback_ = callback;
+  }
 
 private:
-    void OnModifyDone() override;
-    void InitCloseIcon();
-    void InitButtonEvent();
-    void ButtonClickEvent();
+  void OnModifyDone() override;
+  void InitCloseIcon();
+  void InitButtonEvent();
+  void ButtonClickEvent();
 
-    RefPtr<ClickEvent> buttonClickListenr_;
-    ClickButtonCallback clickButtonCallback_;
-    bool isFirstLayout_ {true};
+  RefPtr<ClickEvent> buttonClickListenr_;
+  ClickButtonCallback clickButtonCallback_;
+  bool isFirstLayout_{true};
 
-    ACE_DISALLOW_COPY_AND_MOVE(CloseIconPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(CloseIconPattern);
 };
 } // namespace OHOS::Ace::NG
 

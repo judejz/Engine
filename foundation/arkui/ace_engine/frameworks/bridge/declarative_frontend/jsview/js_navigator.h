@@ -22,18 +22,18 @@ namespace OHOS::Ace::Framework {
 
 class JSNavigator : public JSContainerBase {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
 
-    static void SetTarget(const std::string& value);
-    static void SetType(int32_t value);
-    static void SetActive(bool active);
-    static void SetParams(const JSCallbackInfo& args);
-    static void JsWidth(const JSCallbackInfo& info);
-    static void JsHeight(const JSCallbackInfo& info);
-    static void JsWidth(const JSRef<JSVal>& jsValue);
-    static void JsHeight(const JSRef<JSVal>& jsValue);
-    static void JsSize(const JSCallbackInfo& info);
+  static void SetTarget(const std::string &value);
+  static void SetType(int32_t value);
+  static void SetActive(bool active);
+  static void SetParams(const JSCallbackInfo &args);
+  static void JsWidth(const JSCallbackInfo &info);
+  static void JsHeight(const JSCallbackInfo &info);
+  static void JsWidth(const JSRef<JSVal> &jsValue);
+  static void JsHeight(const JSRef<JSVal> &jsValue);
+  static void JsSize(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

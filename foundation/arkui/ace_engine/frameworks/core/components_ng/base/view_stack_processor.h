@@ -32,492 +32,450 @@
 #include "core/gestures/gesture_processor.h"
 #include "core/pipeline/base/render_context.h"
 
-#define ACE_UPDATE_LAYOUT_PROPERTY(target, name, value)                         \
-    do {                                                                        \
-        auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode(); \
-        ACE_UPDATE_NODE_LAYOUT_PROPERTY(target, name, value, frameNode);        \
-    } while (false)
-#define ACE_UPDATE_NODE_LAYOUT_PROPERTY(target, name, value, frameNode)         \
-    do {                                                                        \
-        CHECK_NULL_VOID(frameNode);                                             \
-        auto cast##target = (frameNode)->GetLayoutPropertyPtr<target>();        \
-        if (cast##target) {                                                     \
-            cast##target->Update##name(value);                                  \
-        }                                                                       \
-    } while (false)
+#define ACE_UPDATE_LAYOUT_PROPERTY(target, name, value)                        \
+  do {                                                                         \
+    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();    \
+    ACE_UPDATE_NODE_LAYOUT_PROPERTY(target, name, value, frameNode);           \
+  } while (false)
+#define ACE_UPDATE_NODE_LAYOUT_PROPERTY(target, name, value, frameNode)        \
+  do {                                                                         \
+    CHECK_NULL_VOID(frameNode);                                                \
+    auto cast##target = (frameNode)->GetLayoutPropertyPtr<target>();           \
+    if (cast##target) {                                                        \
+      cast##target->Update##name(value);                                       \
+    }                                                                          \
+  } while (false)
 
-#define ACE_GET_NODE_LAYOUT_PROPERTY(target, name, value, frameNode)            \
-    do {                                                                        \
-        auto cast##target = frameNode->GetLayoutPropertyPtr<target>();          \
-        if (cast##target) {                                                     \
-            value = cast##target->Get##name##Value();                           \
-        }                                                                       \
-    } while (false)
+#define ACE_GET_NODE_LAYOUT_PROPERTY(target, name, value, frameNode)           \
+  do {                                                                         \
+    auto cast##target = frameNode->GetLayoutPropertyPtr<target>();             \
+    if (cast##target) {                                                        \
+      value = cast##target->Get##name##Value();                                \
+    }                                                                          \
+  } while (false)
 
-#define ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(target, name, value, frameNode, defaultValue)   \
-    do {                                                                                                \
-        auto cast##target = frameNode->GetLayoutPropertyPtr<target>();                                  \
-        if (cast##target) {                                                                             \
-            value = cast##target->Get##name##Value(defaultValue);                                       \
-        }                                                                                               \
-    } while (false)
+#define ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(                       \
+    target, name, value, frameNode, defaultValue)                              \
+  do {                                                                         \
+    auto cast##target = frameNode->GetLayoutPropertyPtr<target>();             \
+    if (cast##target) {                                                        \
+      value = cast##target->Get##name##Value(defaultValue);                    \
+    }                                                                          \
+  } while (false)
 
-#define ACE_UPDATE_PAINT_PROPERTY(target, name, value)                          \
-    do {                                                                        \
-        auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode(); \
-        ACE_UPDATE_NODE_PAINT_PROPERTY(target, name, value, frameNode);         \
-    } while (false)
-#define ACE_UPDATE_NODE_PAINT_PROPERTY(target, name, value, frameNode)          \
-    do {                                                                        \
-        CHECK_NULL_VOID(frameNode);                                             \
-        auto cast##target = (frameNode)->GetPaintPropertyPtr<target>();         \
-        if (cast##target) {                                                     \
-            cast##target->Update##name(value);                                  \
-        }                                                                       \
-    } while (false)
+#define ACE_UPDATE_PAINT_PROPERTY(target, name, value)                         \
+  do {                                                                         \
+    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();    \
+    ACE_UPDATE_NODE_PAINT_PROPERTY(target, name, value, frameNode);            \
+  } while (false)
+#define ACE_UPDATE_NODE_PAINT_PROPERTY(target, name, value, frameNode)         \
+  do {                                                                         \
+    CHECK_NULL_VOID(frameNode);                                                \
+    auto cast##target = (frameNode)->GetPaintPropertyPtr<target>();            \
+    if (cast##target) {                                                        \
+      cast##target->Update##name(value);                                       \
+    }                                                                          \
+  } while (false)
 
-#define ACE_GET_NODE_PAINT_PROPERTY(target, name, value, frameNode)             \
-    do {                                                                        \
-        auto cast##target = frameNode->GetPaintPropertyPtr<target>();           \
-        if (cast##target) {                                                     \
-            value = cast##target->Get##name##Value();                           \
-        }                                                                       \
-    } while (false)
+#define ACE_GET_NODE_PAINT_PROPERTY(target, name, value, frameNode)            \
+  do {                                                                         \
+    auto cast##target = frameNode->GetPaintPropertyPtr<target>();              \
+    if (cast##target) {                                                        \
+      value = cast##target->Get##name##Value();                                \
+    }                                                                          \
+  } while (false)
 
-#define ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(target, name, value, frameNode, defaultValue) \
-    do {                                                                                             \
-        auto cast##target = frameNode->GetPaintPropertyPtr<target>();                                \
-        if (cast##target) {                                                                          \
-            value = cast##target->Get##name##Value(defaultValue);                                    \
-        }                                                                                            \
-    } while (false)
+#define ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(                        \
+    target, name, value, frameNode, defaultValue)                              \
+  do {                                                                         \
+    auto cast##target = frameNode->GetPaintPropertyPtr<target>();              \
+    if (cast##target) {                                                        \
+      value = cast##target->Get##name##Value(defaultValue);                    \
+    }                                                                          \
+  } while (false)
 
-#define ACE_UPDATE_RENDER_CONTEXT(name, value)                                  \
-    do {                                                                        \
-        auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode(); \
-        ACE_UPDATE_NODE_RENDER_CONTEXT(name, value, frameNode);                 \
-    } while (false)
-#define ACE_UPDATE_NODE_RENDER_CONTEXT(name, value, frameNode)                  \
-    do {                                                                        \
-        CHECK_NULL_VOID(frameNode);                                             \
-        const auto& target = (frameNode)->GetRenderContext();                   \
-        if (target) {                                                           \
-            target->Update##name(value);                                        \
-        }                                                                       \
-    } while (false)
+#define ACE_UPDATE_RENDER_CONTEXT(name, value)                                 \
+  do {                                                                         \
+    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();    \
+    ACE_UPDATE_NODE_RENDER_CONTEXT(name, value, frameNode);                    \
+  } while (false)
+#define ACE_UPDATE_NODE_RENDER_CONTEXT(name, value, frameNode)                 \
+  do {                                                                         \
+    CHECK_NULL_VOID(frameNode);                                                \
+    const auto &target = (frameNode)->GetRenderContext();                      \
+    if (target) {                                                              \
+      target->Update##name(value);                                             \
+    }                                                                          \
+  } while (false)
 
-#define ACE_RESET_LAYOUT_PROPERTY(target, name)                                 \
-    do {                                                                        \
-        auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode(); \
-        ACE_RESET_NODE_LAYOUT_PROPERTY(target, name, frameNode);                \
-    } while (false)
-#define ACE_RESET_NODE_LAYOUT_PROPERTY(target, name, frameNode)                 \
-    do {                                                                        \
-        CHECK_NULL_VOID(frameNode);                                             \
-        auto cast##target = frameNode->GetLayoutPropertyPtr<target>();          \
-        CHECK_NULL_VOID(cast##target);                                          \
-        cast##target->Reset##name();                                            \
-    } while (false)
+#define ACE_RESET_LAYOUT_PROPERTY(target, name)                                \
+  do {                                                                         \
+    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();    \
+    ACE_RESET_NODE_LAYOUT_PROPERTY(target, name, frameNode);                   \
+  } while (false)
+#define ACE_RESET_NODE_LAYOUT_PROPERTY(target, name, frameNode)                \
+  do {                                                                         \
+    CHECK_NULL_VOID(frameNode);                                                \
+    auto cast##target = frameNode->GetLayoutPropertyPtr<target>();             \
+    CHECK_NULL_VOID(cast##target);                                             \
+    cast##target->Reset##name();                                               \
+  } while (false)
 
-#define ACE_RESET_LAYOUT_PROPERTY_WITH_FLAG(target, name, changeFlag)                      \
-    do {                                                                                   \
-        auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();            \
-        ACE_RESET_NODE_LAYOUT_PROPERTY_WITH_FLAG(target, name, changeFlag, frameNode);     \
-    } while (false)
-#define ACE_RESET_NODE_LAYOUT_PROPERTY_WITH_FLAG(target, name, changeFlag, frameNode)      \
-    do {                                                                                   \
-        CHECK_NULL_VOID(frameNode);                                                        \
-        auto cast##target = frameNode->GetLayoutPropertyPtr<target>();                     \
-        CHECK_NULL_VOID(cast##target);                                                     \
-        if (cast##target->Has##name()) {                                                   \
-            cast##target->Reset##name();                                                   \
-            cast##target->UpdatePropertyChangeFlag(changeFlag);                            \
-        }                                                                                  \
-    } while (false)
+#define ACE_RESET_LAYOUT_PROPERTY_WITH_FLAG(target, name, changeFlag)          \
+  do {                                                                         \
+    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();    \
+    ACE_RESET_NODE_LAYOUT_PROPERTY_WITH_FLAG(target, name, changeFlag,         \
+                                             frameNode);                       \
+  } while (false)
+#define ACE_RESET_NODE_LAYOUT_PROPERTY_WITH_FLAG(target, name, changeFlag,     \
+                                                 frameNode)                    \
+  do {                                                                         \
+    CHECK_NULL_VOID(frameNode);                                                \
+    auto cast##target = frameNode->GetLayoutPropertyPtr<target>();             \
+    CHECK_NULL_VOID(cast##target);                                             \
+    if (cast##target->Has##name()) {                                           \
+      cast##target->Reset##name();                                             \
+      cast##target->UpdatePropertyChangeFlag(changeFlag);                      \
+    }                                                                          \
+  } while (false)
 
-#define ACE_RESET_PAINT_PROPERTY(target, name)                                  \
-    do {                                                                        \
-        auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode(); \
-        ACE_RESET_NODE_PAINT_PROPERTY(target, name, frameNode);                 \
-    } while (false)
-#define ACE_RESET_NODE_PAINT_PROPERTY(target, name, frameNode)                  \
-    do {                                                                        \
-        CHECK_NULL_VOID(frameNode);                                             \
-        auto cast##target = frameNode->GetPaintPropertyPtr<target>();           \
-        CHECK_NULL_VOID(cast##target);                                          \
-        cast##target->Reset##name();                                            \
-    } while (false)
+#define ACE_RESET_PAINT_PROPERTY(target, name)                                 \
+  do {                                                                         \
+    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();    \
+    ACE_RESET_NODE_PAINT_PROPERTY(target, name, frameNode);                    \
+  } while (false)
+#define ACE_RESET_NODE_PAINT_PROPERTY(target, name, frameNode)                 \
+  do {                                                                         \
+    CHECK_NULL_VOID(frameNode);                                                \
+    auto cast##target = frameNode->GetPaintPropertyPtr<target>();              \
+    CHECK_NULL_VOID(cast##target);                                             \
+    cast##target->Reset##name();                                               \
+  } while (false)
 
-#define ACE_RESET_PAINT_PROPERTY_WITH_FLAG(target, name, changeFlag)                      \
-    do {                                                                                  \
-        auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();           \
-        ACE_RESET_NODE_PAINT_PROPERTY_WITH_FLAG(target, name, changeFlag, frameNode);     \
-    } while (false)
-#define ACE_RESET_NODE_PAINT_PROPERTY_WITH_FLAG(target, name, changeFlag, frameNode)      \
-    do {                                                                                  \
-        CHECK_NULL_VOID(frameNode);                                                       \
-        auto cast##target = frameNode->GetPaintPropertyPtr<target>();                     \
-        CHECK_NULL_VOID(cast##target);                                                    \
-        cast##target->Reset##name();                                                      \
-        cast##target->UpdatePropertyChangeFlag(changeFlag);                               \
-    } while (false)
+#define ACE_RESET_PAINT_PROPERTY_WITH_FLAG(target, name, changeFlag)           \
+  do {                                                                         \
+    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();    \
+    ACE_RESET_NODE_PAINT_PROPERTY_WITH_FLAG(target, name, changeFlag,          \
+                                            frameNode);                        \
+  } while (false)
+#define ACE_RESET_NODE_PAINT_PROPERTY_WITH_FLAG(target, name, changeFlag,      \
+                                                frameNode)                     \
+  do {                                                                         \
+    CHECK_NULL_VOID(frameNode);                                                \
+    auto cast##target = frameNode->GetPaintPropertyPtr<target>();              \
+    CHECK_NULL_VOID(cast##target);                                             \
+    cast##target->Reset##name();                                               \
+    cast##target->UpdatePropertyChangeFlag(changeFlag);                        \
+  } while (false)
 
-#define ACE_RESET_RENDER_CONTEXT(target, name)                                  \
-    do {                                                                        \
-        auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode(); \
-        ACE_RESET_NODE_RENDER_CONTEXT(target, name, frameNode);                 \
-    } while (false)
-#define ACE_RESET_NODE_RENDER_CONTEXT(target, name, frameNode)                  \
-    do {                                                                        \
-        CHECK_NULL_VOID(frameNode);                                             \
-        const auto& cast##target = (frameNode)->GetRenderContext();             \
-        CHECK_NULL_VOID(cast##target);                                          \
-        cast##target->Reset##name();                                            \
-    } while (false)
+#define ACE_RESET_RENDER_CONTEXT(target, name)                                 \
+  do {                                                                         \
+    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();    \
+    ACE_RESET_NODE_RENDER_CONTEXT(target, name, frameNode);                    \
+  } while (false)
+#define ACE_RESET_NODE_RENDER_CONTEXT(target, name, frameNode)                 \
+  do {                                                                         \
+    CHECK_NULL_VOID(frameNode);                                                \
+    const auto &cast##target = (frameNode)->GetRenderContext();                \
+    CHECK_NULL_VOID(cast##target);                                             \
+    cast##target->Reset##name();                                               \
+  } while (false)
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ViewStackProcessor final {
 public:
-    friend class ScopedViewStackProcessor;
+  friend class ScopedViewStackProcessor;
 
-    ACE_FORCE_EXPORT static ViewStackProcessor* GetInstance();
-    ~ViewStackProcessor() = default;
+  ACE_FORCE_EXPORT static ViewStackProcessor *GetInstance();
+  ~ViewStackProcessor() = default;
 
-    template<typename Pattern>
-    RefPtr<Pattern> GetMainFrameNodePattern() const
-    {
-        auto frameNode = GetMainFrameNode();
-        if (!frameNode) {
-            return nullptr;
-        }
-        return AceType::DynamicCast<Pattern>(frameNode->GetPattern());
+  template <typename Pattern> RefPtr<Pattern> GetMainFrameNodePattern() const {
+    auto frameNode = GetMainFrameNode();
+    if (!frameNode) {
+      return nullptr;
     }
+    return AceType::DynamicCast<Pattern>(frameNode->GetPattern());
+  }
 
-    template<typename Pattern>
-    RefPtr<Pattern> GetMainFrameNodePattern(FrameNode* frameNode) const
-    {
-        if (!frameNode) {
-            return nullptr;
-        }
-        return AceType::DynamicCast<Pattern>(frameNode->GetPattern());
+  template <typename Pattern>
+  RefPtr<Pattern> GetMainFrameNodePattern(FrameNode *frameNode) const {
+    if (!frameNode) {
+      return nullptr;
     }
+    return AceType::DynamicCast<Pattern>(frameNode->GetPattern());
+  }
 
-    template<typename EventHubType>
-    RefPtr<EventHubType> GetMainFrameNodeEventHub() const
-    {
-        auto frameNode = GetMainFrameNode();
-        if (!frameNode) {
-            return nullptr;
-        }
-        return frameNode->GetEventHub<EventHubType>();
+  template <typename EventHubType>
+  RefPtr<EventHubType> GetMainFrameNodeEventHub() const {
+    auto frameNode = GetMainFrameNode();
+    if (!frameNode) {
+      return nullptr;
     }
+    return frameNode->GetEventHub<EventHubType>();
+  }
 
-    RefPtr<GestureEventHub> GetMainFrameNodeGestureEventHub() const
-    {
-        auto frameNode = GetMainFrameNode();
-        if (!frameNode) {
-            return nullptr;
-        }
-        return frameNode->GetOrCreateGestureEventHub();
+  RefPtr<GestureEventHub> GetMainFrameNodeGestureEventHub() const {
+    auto frameNode = GetMainFrameNode();
+    if (!frameNode) {
+      return nullptr;
     }
+    return frameNode->GetOrCreateGestureEventHub();
+  }
 
-    RefPtr<InputEventHub> GetMainFrameNodeInputEventHub() const
-    {
-        auto frameNode = GetMainFrameNode();
-        if (!frameNode) {
-            return nullptr;
-        }
-        return frameNode->GetOrCreateInputEventHub();
+  RefPtr<InputEventHub> GetMainFrameNodeInputEventHub() const {
+    auto frameNode = GetMainFrameNode();
+    if (!frameNode) {
+      return nullptr;
     }
+    return frameNode->GetOrCreateInputEventHub();
+  }
 
-    RefPtr<FocusHub> GetOrCreateMainFrameNodeFocusHub() const
-    {
-        auto frameNode = GetMainFrameNode();
-        if (!frameNode) {
-            return nullptr;
-        }
-        return frameNode->GetOrCreateFocusHub();
+  RefPtr<FocusHub> GetOrCreateMainFrameNodeFocusHub() const {
+    auto frameNode = GetMainFrameNode();
+    if (!frameNode) {
+      return nullptr;
     }
+    return frameNode->GetOrCreateFocusHub();
+  }
 
-    RefPtr<FocusHub> GetMainFrameNodeFocusHub() const
-    {
-        auto frameNode = GetMainFrameNode();
-        if (!frameNode) {
-            return nullptr;
-        }
-        return frameNode->GetFocusHub();
+  RefPtr<FocusHub> GetMainFrameNodeFocusHub() const {
+    auto frameNode = GetMainFrameNode();
+    if (!frameNode) {
+      return nullptr;
     }
-    
-    ACE_FORCE_EXPORT FrameNode* GetMainFrameNode() const;
+    return frameNode->GetFocusHub();
+  }
 
-   // Get main component include composed component created by js view.
-    const RefPtr<UINode>& GetMainElementNode() const;
-    
-    // create wrappingComponentsMap and the component to map and then Push
-    // the map to the render component stack.
-    ACE_FORCE_EXPORT void Push(const RefPtr<UINode>& element, bool isCustomView = false);
+  ACE_FORCE_EXPORT FrameNode *GetMainFrameNode() const;
 
-    // Wrap the components map for the stack top and then pop the stack.
-    // Add the wrapped component has child of the new stack top's main component.
-    void Pop();
+  // Get main component include composed component created by js view.
+  const RefPtr<UINode> &GetMainElementNode() const;
 
-    // pop the last container
-    ACE_FORCE_EXPORT void PopContainer();
+  // create wrappingComponentsMap and the component to map and then Push
+  // the map to the render component stack.
+  ACE_FORCE_EXPORT void Push(const RefPtr<UINode> &element,
+                             bool isCustomView = false);
 
-    // End of Render function, create component tree and flush modify task.
-    ACE_FORCE_EXPORT RefPtr<UINode> Finish();
+  // Wrap the components map for the stack top and then pop the stack.
+  // Add the wrapped component has child of the new stack top's main component.
+  void Pop();
 
-    // Set key to be used for next node on the stack
-    void PushKey(const std::string& key);
+  // pop the last container
+  ACE_FORCE_EXPORT void PopContainer();
 
-    // Returns a key for the node if it has been pushed to the stack. Default is ""
-    std::string GetKey();
+  // End of Render function, create component tree and flush modify task.
+  ACE_FORCE_EXPORT RefPtr<UINode> Finish();
 
-    // Takes care of the viewId wrt to foreach
-    std::string ProcessViewId(const std::string& viewId);
+  // Set key to be used for next node on the stack
+  void PushKey(const std::string &key);
 
-    // Clear the key pushed to the stack
-    void PopKey();
+  // Returns a key for the node if it has been pushed to the stack. Default is
+  // ""
+  std::string GetKey();
 
-    // Check whether the current node is in the corresponding polymorphic style state.
-    // When the polymorphic style is not set on the front end, it returns true regardless of the current node state;
-    // When the polymorphic style is set on the front end, true is returned only if the current node state is the same
-    // as the polymorphic style.
-    bool IsCurrentVisualStateProcess();
+  // Takes care of the viewId wrt to foreach
+  std::string ProcessViewId(const std::string &viewId);
 
-    void SetVisualState(VisualState state);
+  // Clear the key pushed to the stack
+  void PopKey();
 
-    std::optional<UIState> GetVisualState() const
-    {
-        return visualState_;
+  // Check whether the current node is in the corresponding polymorphic style
+  // state. When the polymorphic style is not set on the front end, it returns
+  // true regardless of the current node state; When the polymorphic style is
+  // set on the front end, true is returned only if the current node state is
+  // the same as the polymorphic style.
+  bool IsCurrentVisualStateProcess();
+
+  void SetVisualState(VisualState state);
+
+  std::optional<UIState> GetVisualState() const { return visualState_; }
+
+  bool IsVisualStateSet() { return visualState_.has_value(); }
+
+  void ClearVisualState() { visualState_.reset(); }
+
+  void ClearStack() {
+    auto emptyStack = std::stack<RefPtr<UINode>>();
+    elementsStack_.swap(emptyStack);
+  }
+
+  RefPtr<GestureProcessor> GetOrCreateGestureProcessor() {
+    if (!gestureStack_) {
+      gestureStack_ = AceType::MakeRefPtr<GestureProcessor>();
     }
+    return gestureStack_;
+  }
 
-    bool IsVisualStateSet()
-    {
-        return visualState_.has_value();
+  void ResetGestureProcessor() { return gestureStack_.Reset(); }
+
+  /**
+   * when nesting observeComponentCreation functions, such as in the case of
+   * If, and the if branch creates a Text etc that requires an implicit pop
+   * this function is needed after executing the inner observeComponentCreation
+   * and before read ViewStackProcessor.GetTopMostElementId(); on the outer one
+   */
+  void ImplicitPopBeforeContinue();
+
+  // End of Rerender function, flush modifier task.
+  ACE_FORCE_EXPORT void FlushRerenderTask();
+
+  /**
+   * start 'get' access recording
+   * account all get access to given node id
+   * next node creation will claim the given node id
+   * see ClaimNodeId()
+   */
+  void StartGetAccessRecordingFor(int32_t elmtId) {
+    accountGetAccessToNodeId_ = elmtId;
+    reservedNodeId_ = elmtId;
+    if (containerId_ != OHOS::Ace::INSTANCE_ID_UNDEFINED) {
+      restoreInstanceId_ = Container::CurrentId();
+      ContainerScope::UpdateCurrent(containerId_);
     }
+  }
 
-    void ClearVisualState()
-    {
-        visualState_.reset();
+  int32_t ClaimNodeId() {
+    const auto result = reservedNodeId_;
+    reservedNodeId_ = ElementRegister::UndefinedElementId;
+    return result;
+  }
+
+  void SetRecycleNodeId(int32_t recycleNodeId) {
+    recycleNodeId_ = recycleNodeId;
+  }
+
+  int32_t GetRecycleNodeId() {
+    const auto result = recycleNodeId_;
+    recycleNodeId_ = ElementRegister::UndefinedElementId;
+    return result;
+  }
+
+  /**
+   * get the elmtId to which all get access should be accounted
+   * ElementRegister::UndefinedElementId; means no get access recording enabled
+   */
+  ElementIdType GetNodeIdToAccountFor() const {
+    return accountGetAccessToNodeId_;
+  }
+  void SetNodeIdToAccountFor(ElementIdType elmtId) {
+    accountGetAccessToNodeId_ = elmtId;
+  }
+
+  /**
+   * inverse of StartGetAccessRecordingFor
+   */
+  void StopGetAccessRecording() {
+    if (restoreInstanceId_ != OHOS::Ace::INSTANCE_ID_UNDEFINED) {
+      ContainerScope::UpdateCurrent(restoreInstanceId_);
+      restoreInstanceId_ = OHOS::Ace::INSTANCE_ID_UNDEFINED;
     }
+    accountGetAccessToNodeId_ = ElementRegister::UndefinedElementId;
+    reservedNodeId_ = ElementRegister::UndefinedElementId;
+  }
 
-    void ClearStack()
-    {
-        auto emptyStack = std::stack<RefPtr<UINode>>();
-        elementsStack_.swap(emptyStack);
+  void FlushImplicitAnimation();
+
+  // used for knowing which page node to execute the pageTransitionFunc
+  void SetPageNode(const RefPtr<FrameNode> &pageNode) {
+    currentPage_ = pageNode;
+  }
+
+  const RefPtr<FrameNode> &GetPageNode() const { return currentPage_; }
+
+  // Sets the implicit animation option. This is needed for 3D Model View.
+  void SetImplicitAnimationOption(const AnimationOption &option);
+
+  // Returns implicit animation option.
+  const AnimationOption &GetImplicitAnimationOption() const;
+
+  RefPtr<UINode> GetNewUINode();
+
+  void GetAndPushFrameNode(const std::string &tag, int32_t elmtId) {
+    auto frameNode = FrameNode::GetFrameNode(tag, elmtId);
+    if (!frameNode) {
+      return;
     }
+    Push(frameNode);
+  }
 
-    RefPtr<GestureProcessor> GetOrCreateGestureProcessor()
-    {
-        if (!gestureStack_) {
-            gestureStack_ = AceType::MakeRefPtr<GestureProcessor>();
-        }
-        return gestureStack_;
-    }
+  bool CheckTopNodeFirstBuilding() const {
+    auto node = GetMainFrameNode();
+    CHECK_NULL_RETURN(node, false);
+    return node->IsFirstBuilding();
+  }
 
-    void ResetGestureProcessor()
-    {
-        return gestureStack_.Reset();
-    }
+  void SetCustomTitleNode(const RefPtr<UINode> &customTitleNode) {
+    customTitleNode_ = customTitleNode;
+  }
 
-    /**
-     * when nesting observeComponentCreation functions, such as in the case of
-     * If, and the if branch creates a Text etc that requires an implicit pop
-     * this function is needed after executing the inner observeComponentCreation
-     * and before read ViewStackProcessor.GetTopMostElementId(); on the outer one
-     */
-    void ImplicitPopBeforeContinue();
+  const RefPtr<UINode> GetCustomTitleNode() const { return customTitleNode_; }
 
-    // End of Rerender function, flush modifier task.
-    ACE_FORCE_EXPORT void FlushRerenderTask();
+  void SetIsBuilderNode(bool isBuilderNode) { isBuilderNode_ = isBuilderNode; }
 
-    /**
-     * start 'get' access recording
-     * account all get access to given node id
-     * next node creation will claim the given node id
-     * see ClaimNodeId()
-     */
-    void StartGetAccessRecordingFor(int32_t elmtId)
-    {
-        accountGetAccessToNodeId_ = elmtId;
-        reservedNodeId_ = elmtId;
-        if (containerId_ != OHOS::Ace::INSTANCE_ID_UNDEFINED) {
-            restoreInstanceId_ = Container::CurrentId();
-            ContainerScope::UpdateCurrent(containerId_);
-        }
-    }
+  bool IsBuilderNode() const { return isBuilderNode_; }
 
-    int32_t ClaimNodeId()
-    {
-        const auto result = reservedNodeId_;
-        reservedNodeId_ = ElementRegister::UndefinedElementId;
-        return result;
-    }
+  void SetIsExportTexture(bool isExportTexture) {
+    isExportTexture_ = isExportTexture;
+  }
 
-    void SetRecycleNodeId(int32_t recycleNodeId)
-    {
-        recycleNodeId_ = recycleNodeId;
-    }
+  bool IsExportTexture() const { return isExportTexture_; }
 
-    int32_t GetRecycleNodeId()
-    {
-        const auto result = recycleNodeId_;
-        recycleNodeId_ = ElementRegister::UndefinedElementId;
-        return result;
-    }
+  void SetRebuildContainerId(int32_t containerId) {
+    containerId_ = containerId;
+  }
 
-    /**
-     * get the elmtId to which all get access should be accounted
-     * ElementRegister::UndefinedElementId; means no get access recording enabled
-     */
-    ElementIdType GetNodeIdToAccountFor() const
-    {
-        return accountGetAccessToNodeId_;
-    }
-    void SetNodeIdToAccountFor(ElementIdType elmtId)
-    {
-        accountGetAccessToNodeId_ = elmtId;
-    }
+  bool IsEmpty() const { return elementsStack_.empty(); }
 
-    /**
-     * inverse of StartGetAccessRecordingFor
-     */
-    void StopGetAccessRecording()
-    {
-        if (restoreInstanceId_ != OHOS::Ace::INSTANCE_ID_UNDEFINED) {
-            ContainerScope::UpdateCurrent(restoreInstanceId_);
-            restoreInstanceId_ = OHOS::Ace::INSTANCE_ID_UNDEFINED;
-        }
-        accountGetAccessToNodeId_ = ElementRegister::UndefinedElementId;
-        reservedNodeId_ = ElementRegister::UndefinedElementId;
-    }
-
-    void FlushImplicitAnimation();
-
-    // used for knowing which page node to execute the pageTransitionFunc
-    void SetPageNode(const RefPtr<FrameNode>& pageNode)
-    {
-        currentPage_ = pageNode;
-    }
-
-    const RefPtr<FrameNode>& GetPageNode() const
-    {
-        return currentPage_;
-    }
-
-    // Sets the implicit animation option. This is needed for 3D Model View.
-    void SetImplicitAnimationOption(const AnimationOption& option);
-
-    // Returns implicit animation option.
-    const AnimationOption& GetImplicitAnimationOption() const;
-
-    RefPtr<UINode> GetNewUINode();
-
-    void GetAndPushFrameNode(const std::string& tag, int32_t elmtId)
-    {
-        auto frameNode = FrameNode::GetFrameNode(tag, elmtId);
-        if (!frameNode) {
-            return;
-        }
-        Push(frameNode);
-    }
-
-    bool CheckTopNodeFirstBuilding() const
-    {
-        auto node = GetMainFrameNode();
-        CHECK_NULL_RETURN(node, false);
-        return node->IsFirstBuilding();
-    }
-
-    void SetCustomTitleNode(const RefPtr<UINode>& customTitleNode)
-    {
-        customTitleNode_ = customTitleNode;
-    }
-
-    const RefPtr<UINode> GetCustomTitleNode() const
-    {
-        return customTitleNode_;
-    }
-
-    void SetIsBuilderNode(bool isBuilderNode)
-    {
-        isBuilderNode_ = isBuilderNode;
-    }
-
-    bool IsBuilderNode() const
-    {
-        return isBuilderNode_;
-    }
-
-    void SetIsExportTexture(bool isExportTexture)
-    {
-        isExportTexture_ = isExportTexture;
-    }
-
-    bool IsExportTexture() const
-    {
-        return isExportTexture_;
-    }
-
-    void SetRebuildContainerId(int32_t containerId)
-    {
-        containerId_ = containerId;
-    }
-
-    bool IsEmpty() const
-    {
-        return elementsStack_.empty();
-    }
 private:
-    ViewStackProcessor();
+  ViewStackProcessor();
 
-    bool ShouldPopImmediately();
+  bool ShouldPopImmediately();
 
-    // Singleton instance
-    static thread_local std::unique_ptr<ViewStackProcessor> instance;
+  // Singleton instance
+  static thread_local std::unique_ptr<ViewStackProcessor> instance;
 
-    // render component stack
-    std::stack<RefPtr<UINode>> elementsStack_;
+  // render component stack
+  std::stack<RefPtr<UINode>> elementsStack_;
 
-    RefPtr<FrameNode> currentPage_;
+  RefPtr<FrameNode> currentPage_;
 
-    RefPtr<UINode> customTitleNode_;
+  RefPtr<UINode> customTitleNode_;
 
-    RefPtr<GestureProcessor> gestureStack_;
+  RefPtr<GestureProcessor> gestureStack_;
 
-    std::string viewKey_;
-    std::stack<size_t> keyStack_;
+  std::string viewKey_;
+  std::stack<size_t> keyStack_;
 
-    std::stack<int32_t> parentIdStack_;
+  std::stack<int32_t> parentIdStack_;
 
-    std::optional<UIState> visualState_ = std::nullopt;
-    bool isBuilderNode_ = false;
-    bool isExportTexture_ = false;
-    int32_t containerId_ = OHOS::Ace::INSTANCE_ID_UNDEFINED;
-    int32_t restoreInstanceId_ = OHOS::Ace::INSTANCE_ID_UNDEFINED;
+  std::optional<UIState> visualState_ = std::nullopt;
+  bool isBuilderNode_ = false;
+  bool isExportTexture_ = false;
+  int32_t containerId_ = OHOS::Ace::INSTANCE_ID_UNDEFINED;
+  int32_t restoreInstanceId_ = OHOS::Ace::INSTANCE_ID_UNDEFINED;
 
-    ElementIdType recycleNodeId_ = ElementRegister::UndefinedElementId;
-    // elmtId reserved for next component creation
-    ElementIdType reservedNodeId_ = ElementRegister::UndefinedElementId;
+  ElementIdType recycleNodeId_ = ElementRegister::UndefinedElementId;
+  // elmtId reserved for next component creation
+  ElementIdType reservedNodeId_ = ElementRegister::UndefinedElementId;
 
-    // elmtId to account get access to
-    ElementIdType accountGetAccessToNodeId_ = ElementRegister::UndefinedElementId;
+  // elmtId to account get access to
+  ElementIdType accountGetAccessToNodeId_ = ElementRegister::UndefinedElementId;
 
-    AnimationOption implicitAnimationOption_;
+  AnimationOption implicitAnimationOption_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ViewStackProcessor);
+  ACE_DISALLOW_COPY_AND_MOVE(ViewStackProcessor);
 };
 
 class ACE_FORCE_EXPORT ScopedViewStackProcessor final {
 public:
-    ScopedViewStackProcessor(int32_t containerId = OHOS::Ace::INSTANCE_ID_UNDEFINED);
-    ~ScopedViewStackProcessor();
+  ScopedViewStackProcessor(
+      int32_t containerId = OHOS::Ace::INSTANCE_ID_UNDEFINED);
+  ~ScopedViewStackProcessor();
 
 private:
-    std::unique_ptr<ViewStackProcessor> instance_;
+  std::unique_ptr<ViewStackProcessor> instance_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ScopedViewStackProcessor);
+  ACE_DISALLOW_COPY_AND_MOVE(ScopedViewStackProcessor);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_VIEW_STACK_PROCESSOR_H

@@ -27,55 +27,56 @@ namespace OHOS::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT GridColLayoutProperty : public LinearLayoutProperty {
-    DECLARE_ACE_TYPE(GridColLayoutProperty, LinearLayoutProperty);
+  DECLARE_ACE_TYPE(GridColLayoutProperty, LinearLayoutProperty);
 
 public:
-    GridColLayoutProperty() : LinearLayoutProperty(true) {}
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<GridColLayoutProperty>();
-        LinearLayoutProperty::Clone(value);
-        value->propSpan_ = CloneSpan();
-        value->propOffset_ = CloneOffset();
-        value->propOrder_ = CloneOrder();
-        return value;
-    }
+  GridColLayoutProperty() : LinearLayoutProperty(true) {}
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<GridColLayoutProperty>();
+    LinearLayoutProperty::Clone(value);
+    value->propSpan_ = CloneSpan();
+    value->propOffset_ = CloneOffset();
+    value->propOrder_ = CloneOrder();
+    return value;
+  }
 
-    void Reset() override
-    {
-        ResetSpan();
-        ResetOffset();
-        ResetOrder();
-        LinearLayoutProperty::Reset();
-    }
+  void Reset() override {
+    ResetSpan();
+    ResetOffset();
+    ResetOrder();
+    LinearLayoutProperty::Reset();
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Span, V2::GridContainerSize, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Offset, V2::GridContainerSize, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Order, V2::GridContainerSize, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SizeType, V2::GridSizeType, PROPERTY_UPDATE_NORMAL);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Span, V2::GridContainerSize,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Offset, V2::GridContainerSize,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Order, V2::GridContainerSize,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SizeType, V2::GridSizeType,
+                                         PROPERTY_UPDATE_NORMAL);
 
-    int32_t GetSpan(V2::GridSizeType sizeType) const
-    {
-        auto span = GetSpanValue();
-        return GetPropValue(span, sizeType);
-    }
+  int32_t GetSpan(V2::GridSizeType sizeType) const {
+    auto span = GetSpanValue();
+    return GetPropValue(span, sizeType);
+  }
 
-    int32_t GetOrder(V2::GridSizeType sizeType) const
-    {
-        auto order = GetOrderValue();
-        return GetPropValue(order, sizeType);
-    }
+  int32_t GetOrder(V2::GridSizeType sizeType) const {
+    auto order = GetOrderValue();
+    return GetPropValue(order, sizeType);
+  }
 
-    int32_t GetOffset(V2::GridSizeType sizeType) const
-    {
-        auto offset = GetOffsetValue();
-        return GetPropValue(offset, sizeType);
-    }
+  int32_t GetOffset(V2::GridSizeType sizeType) const {
+    auto offset = GetOffsetValue();
+    return GetPropValue(offset, sizeType);
+  }
 
 private:
-    static int32_t GetPropValue(const V2::GridContainerSize& prop, V2::GridSizeType sizeType);
+  static int32_t GetPropValue(const V2::GridContainerSize &prop,
+                              V2::GridSizeType sizeType);
 };
 } // namespace OHOS::Ace::NG
 #endif

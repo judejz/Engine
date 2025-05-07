@@ -23,92 +23,97 @@
 
 namespace OHOS {
 namespace Rosen {
-RSProxyNode::SharedPtr RSProxyNode::Create(NodeId targetNodeId, std::string name)
-{
-    if (auto prevNode = RSNodeMap::Instance().GetNode(targetNodeId)) {
-        // if the node id is already in the map, we should not create a new node.
-        return prevNode->ReinterpretCastTo<RSProxyNode>();
-    }
+RSProxyNode::SharedPtr RSProxyNode::Create(NodeId targetNodeId,
+                                           std::string name) {
+  if (auto prevNode = RSNodeMap::Instance().GetNode(targetNodeId)) {
+    // if the node id is already in the map, we should not create a new node.
+    return prevNode->ReinterpretCastTo<RSProxyNode>();
+  }
 
-    SharedPtr node(new RSProxyNode(targetNodeId, std::move(name)));
-    RSNodeMap::MutableInstance().RegisterNode(node);
+  SharedPtr node(new RSProxyNode(targetNodeId, std::move(name)));
+  RSNodeMap::MutableInstance().RegisterNode(node);
 
-    auto transactionProxy = RSTransactionProxy::GetInstance();
-    if (transactionProxy == nullptr) {
-        return node;
-    }
-    NodeId proxyNodeId = node->GetHierarchyCommandNodeId();
-    std::unique_ptr<RSCommand> command = std::make_unique<RSProxyNodeCreate>(proxyNodeId, targetNodeId);
-    transactionProxy->AddCommand(command, node->IsUniRenderEnabled());
-
-    // create proxy node in RS even if uni render not enabled.
-    if (!node->IsUniRenderEnabled()) {
-        std::unique_ptr<RSCommand> command = std::make_unique<RSProxyNodeCreate>(proxyNodeId, targetNodeId);
-        transactionProxy->AddCommand(command, true);
-    }
-
-    ROSEN_LOGD("RSProxyNode::Create, target node id:%{public}" PRIu64 ", name %s proxy node id %{public}" PRIu64,
-        node->GetId(), node->GetName().c_str(), proxyNodeId);
-
+  auto transactionProxy = RSTransactionProxy::GetInstance();
+  if (transactionProxy == nullptr) {
     return node;
+  }
+  NodeId proxyNodeId = node->GetHierarchyCommandNodeId();
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSProxyNodeCreate>(proxyNodeId, targetNodeId);
+  transactionProxy->AddCommand(command, node->IsUniRenderEnabled());
+
+  // create proxy node in RS even if uni render not enabled.
+  if (!node->IsUniRenderEnabled()) {
+    std::unique_ptr<RSCommand> command =
+        std::make_unique<RSProxyNodeCreate>(proxyNodeId, targetNodeId);
+    transactionProxy->AddCommand(command, true);
+  }
+
+  ROSEN_LOGD("RSProxyNode::Create, target node id:%{public}" PRIu64
+             ", name %s proxy node id %{public}" PRIu64,
+             node->GetId(), node->GetName().c_str(), proxyNodeId);
+
+  return node;
 }
 
-RSProxyNode::~RSProxyNode()
-{
-    ROSEN_LOGD("RSProxyNode::~RSProxyNode, proxy id:%{public}" PRIu64 " target:%{public}" PRIu64,
-        proxyNodeId_, GetId());
+RSProxyNode::~RSProxyNode() {
+  ROSEN_LOGD("RSProxyNode::~RSProxyNode, proxy id:%{public}" PRIu64
+             " target:%{public}" PRIu64,
+             proxyNodeId_, GetId());
 
-    auto transactionProxy = RSTransactionProxy::GetInstance();
-    if (transactionProxy == nullptr) {
-        return;
-    }
+  auto transactionProxy = RSTransactionProxy::GetInstance();
+  if (transactionProxy == nullptr) {
+    return;
+  }
 
-    // destroy remote RSProxyRenderNode, NOT the target node.
-    std::unique_ptr<RSCommand> command = std::make_unique<RSBaseNodeDestroy>(proxyNodeId_);
-    transactionProxy->AddCommand(command, IsUniRenderEnabled());
+  // destroy remote RSProxyRenderNode, NOT the target node.
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSBaseNodeDestroy>(proxyNodeId_);
+  transactionProxy->AddCommand(command, IsUniRenderEnabled());
 
-    // destroy corresponding RSProxyRenderNode in RS even if uni render not enabled.
-    if (!IsUniRenderEnabled()) {
-        command = std::make_unique<RSBaseNodeDestroy>(proxyNodeId_);
-        transactionProxy->AddCommand(command, true);
-    }
+  // destroy corresponding RSProxyRenderNode in RS even if uni render not
+  // enabled.
+  if (!IsUniRenderEnabled()) {
+    command = std::make_unique<RSBaseNodeDestroy>(proxyNodeId_);
+    transactionProxy->AddCommand(command, true);
+  }
 
-    ROSEN_LOGD("RSProxyNode::~RSProxyNode, id:%{public}" PRIu64, GetId());
+  ROSEN_LOGD("RSProxyNode::~RSProxyNode, id:%{public}" PRIu64, GetId());
 }
 
-RSProxyNode::RSProxyNode(NodeId targetNodeId, std::string name) : RSNode(true), name_(std::move(name))
-{
-    // hacky trick: replace self node id with provided targetNodeId, use self generated id as proxyNodeId
-    proxyNodeId_ = GetId();
-    SetId(targetNodeId);
-    // disable base node destructor, we will destroy the proxy node in the destructor of this class.
-    skipDestroyCommandInDestructor_ = true;
+RSProxyNode::RSProxyNode(NodeId targetNodeId, std::string name)
+    : RSNode(true), name_(std::move(name)) {
+  // hacky trick: replace self node id with provided targetNodeId, use self
+  // generated id as proxyNodeId
+  proxyNodeId_ = GetId();
+  SetId(targetNodeId);
+  // disable base node destructor, we will destroy the proxy node in the
+  // destructor of this class.
+  skipDestroyCommandInDestructor_ = true;
 }
 
-void RSProxyNode::ResetContextVariableCache() const
-{
-    // reset context variable cache in RSProxyRenderNode, make sure next visit will flush correct context variables.
-    auto transactionProxy = RSTransactionProxy::GetInstance();
-    if (transactionProxy == nullptr) {
-        return;
-    }
-    // send command to proxy node, not the target node
-    std::unique_ptr<RSCommand> command = std::make_unique<RSProxyNodeResetContextVariableCache>(proxyNodeId_);
-    transactionProxy->AddCommand(command, IsUniRenderEnabled());
+void RSProxyNode::ResetContextVariableCache() const {
+  // reset context variable cache in RSProxyRenderNode, make sure next visit
+  // will flush correct context variables.
+  auto transactionProxy = RSTransactionProxy::GetInstance();
+  if (transactionProxy == nullptr) {
+    return;
+  }
+  // send command to proxy node, not the target node
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSProxyNodeResetContextVariableCache>(proxyNodeId_);
+  transactionProxy->AddCommand(command, IsUniRenderEnabled());
 }
-void RSProxyNode::AddChild(std::shared_ptr<RSBaseNode> child, int index)
-{
-    // RSProxyNode::AddChild for proxyNode is not allowed
-}
-
-void RSProxyNode::RemoveChild(std::shared_ptr<RSBaseNode> child)
-{
-    // RSProxyNode::RemoveChild for proxyNode is not allowed
+void RSProxyNode::AddChild(std::shared_ptr<RSBaseNode> child, int index) {
+  // RSProxyNode::AddChild for proxyNode is not allowed
 }
 
-void RSProxyNode::ClearChildren()
-{
-    // RSProxyNode::ClearChildren for proxyNode is not allowed
+void RSProxyNode::RemoveChild(std::shared_ptr<RSBaseNode> child) {
+  // RSProxyNode::RemoveChild for proxyNode is not allowed
+}
+
+void RSProxyNode::ClearChildren() {
+  // RSProxyNode::ClearChildren for proxyNode is not allowed
 }
 } // namespace Rosen
 } // namespace OHOS

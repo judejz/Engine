@@ -35,26 +35,22 @@ namespace {
 const std::string NODE_TAG("node");
 const std::string LIST_TAG("List");
 constexpr bool IS_ATOMIC_NODE = false;
-const std::list<std::string> ID_ARRAY = { "0" };
-const std::list<std::string> FOR_EACH_ARRAY = { "0", "1", "2", "3" };
-const std::list<std::string> FOR_EACH_IDS = { "0", "1", "2", "3", "4", "5" };
+const std::list<std::string> ID_ARRAY = {"0"};
+const std::list<std::string> FOR_EACH_ARRAY = {"0", "1", "2", "3"};
+const std::list<std::string> FOR_EACH_IDS = {"0", "1", "2", "3", "4", "5"};
 constexpr int32_t FOR_EACH_NODE_ID = 1;
 } // namespace
 
 class ForEachSyntaxTestNg : public testing::Test {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
 };
 
-void ForEachSyntaxTestNg::SetUpTestSuite()
-{
-    MockPipelineContext::SetUp();
-}
+void ForEachSyntaxTestNg::SetUpTestSuite() { MockPipelineContext::SetUp(); }
 
-void ForEachSyntaxTestNg::TearDownTestSuite()
-{
-    MockPipelineContext::TearDown();
+void ForEachSyntaxTestNg::TearDownTestSuite() {
+  MockPipelineContext::TearDown();
 }
 
 void SetOnMoveTestNg(int32_t a, int32_t b) {}
@@ -64,13 +60,14 @@ void SetOnMoveTestNg(int32_t a, int32_t b) {}
  * @tc.desc: Create ForEach.
  * @tc.type: FUNC
  */
-HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxTest001, TestSize.Level1)
-{
-    ForEachModelNG forEach;
-    forEach.Create();
-    auto forEachNode = AceType::DynamicCast<ForEachNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(forEachNode != nullptr && forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
-    EXPECT_EQ(forEachNode->IsAtomicNode(), IS_ATOMIC_NODE);
+HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxTest001, TestSize.Level1) {
+  ForEachModelNG forEach;
+  forEach.Create();
+  auto forEachNode = AceType::DynamicCast<ForEachNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(forEachNode != nullptr &&
+              forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
+  EXPECT_EQ(forEachNode->IsAtomicNode(), IS_ATOMIC_NODE);
 }
 
 /**
@@ -78,16 +75,16 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxTest001, TestSize.Level1)
  * @tc.desc: Create ForEach.
  * @tc.type: FUNC
  */
-HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxTest002, TestSize.Level1)
-{
-    ForEachModelNG forEach;
-    forEach.Create();
-    forEach.Pop();
-    auto node = ViewStackProcessor::GetInstance()->GetMainElementNode();
-    // ViewStackProcessor will not pop when it's size equals 1.
-    EXPECT_FALSE(ViewStackProcessor::GetInstance()->GetMainElementNode() == nullptr);
-    // ViewStackProcessor will not pop when it's size equals 1.
-    EXPECT_TRUE(ViewStackProcessor::GetInstance()->GetMainFrameNode() == nullptr);
+HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxTest002, TestSize.Level1) {
+  ForEachModelNG forEach;
+  forEach.Create();
+  forEach.Pop();
+  auto node = ViewStackProcessor::GetInstance()->GetMainElementNode();
+  // ViewStackProcessor will not pop when it's size equals 1.
+  EXPECT_FALSE(ViewStackProcessor::GetInstance()->GetMainElementNode() ==
+               nullptr);
+  // ViewStackProcessor will not pop when it's size equals 1.
+  EXPECT_TRUE(ViewStackProcessor::GetInstance()->GetMainFrameNode() == nullptr);
 }
 
 /**
@@ -95,22 +92,23 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxTest002, TestSize.Level1)
  * @tc.desc: Create ForEach and set its ids.
  * @tc.type: FUNC
  */
-HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxIdTest003, TestSize.Level1)
-{
-    ForEachModelNG forEach;
-    forEach.Create();
-    std::list<std::string> ids = FOR_EACH_IDS;
-    forEach.SetNewIds(std::move(ids));
+HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxIdTest003, TestSize.Level1) {
+  ForEachModelNG forEach;
+  forEach.Create();
+  std::list<std::string> ids = FOR_EACH_IDS;
+  forEach.SetNewIds(std::move(ids));
 
-    auto forEachNode = AceType::DynamicCast<ForEachNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(forEachNode != nullptr && forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
+  auto forEachNode = AceType::DynamicCast<ForEachNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(forEachNode != nullptr &&
+              forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
 
-    // tempIds_ is empty.
-    auto tempIds = forEachNode->GetTempIds();
-    EXPECT_TRUE(tempIds.empty());
-    // CreateTempItems, swap ids_ and tempIds_.
-    forEachNode->CreateTempItems();
-    EXPECT_EQ(forEachNode->GetTempIds(), FOR_EACH_IDS);
+  // tempIds_ is empty.
+  auto tempIds = forEachNode->GetTempIds();
+  EXPECT_TRUE(tempIds.empty());
+  // CreateTempItems, swap ids_ and tempIds_.
+  forEachNode->CreateTempItems();
+  EXPECT_EQ(forEachNode->GetTempIds(), FOR_EACH_IDS);
 }
 
 /**
@@ -118,35 +116,38 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxIdTest003, TestSize.Level1)
  * @tc.desc: Create ForEach and update children.
  * @tc.type: FUNC
  */
-HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxUpdateTest004, TestSize.Level1)
-{
-    ForEachModelNG forEach;
-    forEach.Create();
-    std::list<std::string> ids = FOR_EACH_IDS;
-    forEach.SetNewIds(std::move(ids));
+HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxUpdateTest004, TestSize.Level1) {
+  ForEachModelNG forEach;
+  forEach.Create();
+  std::list<std::string> ids = FOR_EACH_IDS;
+  forEach.SetNewIds(std::move(ids));
 
-    auto forEachNode = AceType::DynamicCast<ForEachNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(forEachNode != nullptr && forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
+  auto forEachNode = AceType::DynamicCast<ForEachNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(forEachNode != nullptr &&
+              forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
 
-    /**
-    // corresponding ets code:
-    //     ForEach(this.arr,
-    //         (item: number) => {
-    //             Blank()
-    //         })
-    */
-    for (auto iter = FOR_EACH_ARRAY.begin(); iter != FOR_EACH_ARRAY.end(); iter++) {
-        auto childFrameNode = FrameNode::CreateFrameNode(V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
-        forEachNode->AddChild(childFrameNode);
-    }
-    EXPECT_EQ(forEachNode->GetChildren().size(), FOR_EACH_ARRAY.size());
+  /**
+  // corresponding ets code:
+  //     ForEach(this.arr,
+  //         (item: number) => {
+  //             Blank()
+  //         })
+  */
+  for (auto iter = FOR_EACH_ARRAY.begin(); iter != FOR_EACH_ARRAY.end();
+       iter++) {
+    auto childFrameNode = FrameNode::CreateFrameNode(
+        V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
+    forEachNode->AddChild(childFrameNode);
+  }
+  EXPECT_EQ(forEachNode->GetChildren().size(), FOR_EACH_ARRAY.size());
 
-    // tempIds_ is empty.
-    auto tempIds = forEachNode->GetTempIds();
-    EXPECT_TRUE(tempIds.empty());
-    // CreateTempItems, swap ids_ and tempIds_, children_ and tempChildren_.
-    forEachNode->CreateTempItems();
-    EXPECT_EQ(forEachNode->GetTempIds(), FOR_EACH_IDS);
+  // tempIds_ is empty.
+  auto tempIds = forEachNode->GetTempIds();
+  EXPECT_TRUE(tempIds.empty());
+  // CreateTempItems, swap ids_ and tempIds_, children_ and tempChildren_.
+  forEachNode->CreateTempItems();
+  EXPECT_EQ(forEachNode->GetTempIds(), FOR_EACH_IDS);
 }
 
 /**
@@ -154,32 +155,34 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxUpdateTest004, TestSize.Level1)
  * @tc.desc: Create ForEach and update children.
  * @tc.type: FUNC
  */
-HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxUpdateTest005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Set branch id which is same as before.
-     */
-    ForEachModelNG forEach;
-    forEach.Create();
-    std::list<std::string> ids = FOR_EACH_ARRAY;
-    forEach.SetNewIds(std::move(ids));
-    auto forEachNode = AceType::DynamicCast<ForEachNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(forEachNode != nullptr && forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
+HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxUpdateTest005, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Set branch id which is same as before.
+   */
+  ForEachModelNG forEach;
+  forEach.Create();
+  std::list<std::string> ids = FOR_EACH_ARRAY;
+  forEach.SetNewIds(std::move(ids));
+  auto forEachNode = AceType::DynamicCast<ForEachNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(forEachNode != nullptr &&
+              forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
 
-    /**
-     * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
-     */
-    forEachNode->CreateTempItems();
-    std::list<std::string> ids2 = ID_ARRAY;
-    forEachNode->SetIds(std::move(ids2));
-    forEachNode->onMainTree_ = true;
-    auto node = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    forEachNode->SetParent(node);
-    forEachNode->children_ = { node };
-    forEachNode->CompareAndUpdateChildren();
-    forEachNode->FlushUpdateAndMarkDirty();
-    auto tempIds = forEachNode->GetTempIds();
-    EXPECT_TRUE(tempIds.empty());
+  /**
+   * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
+   */
+  forEachNode->CreateTempItems();
+  std::list<std::string> ids2 = ID_ARRAY;
+  forEachNode->SetIds(std::move(ids2));
+  forEachNode->onMainTree_ = true;
+  auto node = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  forEachNode->SetParent(node);
+  forEachNode->children_ = {node};
+  forEachNode->CompareAndUpdateChildren();
+  forEachNode->FlushUpdateAndMarkDirty();
+  auto tempIds = forEachNode->GetTempIds();
+  EXPECT_TRUE(tempIds.empty());
 }
 
 /**
@@ -187,33 +190,35 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxUpdateTest005, TestSize.Level1)
  * @tc.desc: FlushUpdateAndMarkDirty
  * @tc.type: FUNC
  */
-HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxUpdateTest006, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Set branch id which is same as before.
-     */
-    ForEachModelNG forEach;
-    forEach.Create();
-    std::list<std::string> ids = FOR_EACH_ARRAY;
-    forEach.SetNewIds(std::move(ids));
-    auto forEachNode = AceType::DynamicCast<ForEachNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(forEachNode != nullptr && forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
+HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxUpdateTest006, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Set branch id which is same as before.
+   */
+  ForEachModelNG forEach;
+  forEach.Create();
+  std::list<std::string> ids = FOR_EACH_ARRAY;
+  forEach.SetNewIds(std::move(ids));
+  auto forEachNode = AceType::DynamicCast<ForEachNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(forEachNode != nullptr &&
+              forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
 
-    /**
-     * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
-     */
-    forEachNode->CreateTempItems();
-    std::list<std::string> ids2 = ID_ARRAY;
-    forEachNode->SetIds(std::move(ids2));
-    forEachNode->onMainTree_ = true;
-    auto node = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    forEachNode->SetParent(node);
-    forEachNode->children_ = { node };
-    forEachNode->CompareAndUpdateChildren();
-    forEachNode->ids_ = forEachNode->tempIds_;
-    forEachNode->FlushUpdateAndMarkDirty();
-    auto tempIds = forEachNode->GetTempIds();
-    EXPECT_TRUE(tempIds.empty());
+  /**
+   * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
+   */
+  forEachNode->CreateTempItems();
+  std::list<std::string> ids2 = ID_ARRAY;
+  forEachNode->SetIds(std::move(ids2));
+  forEachNode->onMainTree_ = true;
+  auto node = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  forEachNode->SetParent(node);
+  forEachNode->children_ = {node};
+  forEachNode->CompareAndUpdateChildren();
+  forEachNode->ids_ = forEachNode->tempIds_;
+  forEachNode->FlushUpdateAndMarkDirty();
+  auto tempIds = forEachNode->GetTempIds();
+  EXPECT_TRUE(tempIds.empty());
 }
 
 /**
@@ -221,11 +226,11 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxUpdateTest006, TestSize.Level1)
  * @tc.desc: Create ForEach with same node id.
  * @tc.type: FUNC
  */
-HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxTest006, TestSize.Level1)
-{
-    auto forEachNode = ForEachNode::GetOrCreateForEachNode(FOR_EACH_NODE_ID);
-    auto anotherForEachNode = ForEachNode::GetOrCreateForEachNode(FOR_EACH_NODE_ID);
-    EXPECT_EQ(forEachNode, anotherForEachNode);
+HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxTest006, TestSize.Level1) {
+  auto forEachNode = ForEachNode::GetOrCreateForEachNode(FOR_EACH_NODE_ID);
+  auto anotherForEachNode =
+      ForEachNode::GetOrCreateForEachNode(FOR_EACH_NODE_ID);
+  EXPECT_EQ(forEachNode, anotherForEachNode);
 }
 
 /**
@@ -233,36 +238,39 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxTest006, TestSize.Level1)
  * @tc.desc: Create ForEach and update children.
  * @tc.type: FUNC
  */
-HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxUpdateTest007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Set branch id which is same as before.
-     */
-    auto context = MockPipelineContext::GetCurrent();
-    ASSERT_NE(context, nullptr);
-    ForEachModelNG forEach;
-    forEach.Create();
-    std::list<std::string> ids = FOR_EACH_ARRAY;
-    forEach.SetNewIds(std::move(ids));
-    auto forEachNode = AceType::DynamicCast<ForEachNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(forEachNode != nullptr && forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
+HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxUpdateTest007, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Set branch id which is same as before.
+   */
+  auto context = MockPipelineContext::GetCurrent();
+  ASSERT_NE(context, nullptr);
+  ForEachModelNG forEach;
+  forEach.Create();
+  std::list<std::string> ids = FOR_EACH_ARRAY;
+  forEach.SetNewIds(std::move(ids));
+  auto forEachNode = AceType::DynamicCast<ForEachNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(forEachNode != nullptr &&
+              forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
 
-    /**
-     * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
-     */
-    forEachNode->CreateTempItems();
-    std::list<std::string> ids2 = FOR_EACH_IDS;
-    forEachNode->SetIds(std::move(ids2));
-    forEachNode->context_ = AceType::RawPtr(context);
-    forEachNode->onMainTree_ = true;
-    auto node = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    forEachNode->SetParent(node);
-    auto childNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    forEachNode->children_ = { childNode };
-    forEachNode->CompareAndUpdateChildren();
-    forEachNode->FlushUpdateAndMarkDirty();
-    auto tempIds = forEachNode->GetTempIds();
-    EXPECT_TRUE(tempIds.empty());
+  /**
+   * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
+   */
+  forEachNode->CreateTempItems();
+  std::list<std::string> ids2 = FOR_EACH_IDS;
+  forEachNode->SetIds(std::move(ids2));
+  forEachNode->context_ = AceType::RawPtr(context);
+  forEachNode->onMainTree_ = true;
+  auto node = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  forEachNode->SetParent(node);
+  auto childNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  forEachNode->children_ = {childNode};
+  forEachNode->CompareAndUpdateChildren();
+  forEachNode->FlushUpdateAndMarkDirty();
+  auto tempIds = forEachNode->GetTempIds();
+  EXPECT_TRUE(tempIds.empty());
 }
 
 /**
@@ -270,35 +278,39 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachSyntaxUpdateTest007, TestSize.Level1)
  * @tc.desc: Create ForEach and update children.
  * @tc.type: FUNC
  */
-HWTEST_F(ForEachSyntaxTestNg, ForEachGetOrCreateRepeatNodeTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Set branch id which is same as before.
-     */
-    auto context = MockPipelineContext::GetCurrent();
-    ASSERT_NE(context, nullptr);
-    ForEachModelNG forEach;
-    forEach.Create();
-    std::list<std::string> ids = FOR_EACH_ARRAY;
-    forEach.SetNewIds(std::move(ids));
-    auto forEachNode = AceType::DynamicCast<ForEachNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(forEachNode != nullptr && forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
+HWTEST_F(ForEachSyntaxTestNg, ForEachGetOrCreateRepeatNodeTest001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Set branch id which is same as before.
+   */
+  auto context = MockPipelineContext::GetCurrent();
+  ASSERT_NE(context, nullptr);
+  ForEachModelNG forEach;
+  forEach.Create();
+  std::list<std::string> ids = FOR_EACH_ARRAY;
+  forEach.SetNewIds(std::move(ids));
+  auto forEachNode = AceType::DynamicCast<ForEachNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(forEachNode != nullptr &&
+              forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
 
-    /**
-     * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
-     */
-    forEachNode->CreateTempItems();
-    std::list<std::string> ids2 = FOR_EACH_IDS;
-    forEachNode->SetIds(std::move(ids2));
-    forEachNode->context_ = AceType::RawPtr(context);
-    forEachNode->onMainTree_ = true;
-    auto node = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    forEachNode->SetParent(node);
-    auto childNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    forEachNode->children_ = { childNode };
-    forEachNode->CompareAndUpdateChildren();
-    forEachNode->FlushUpdateAndMarkDirty();
-    forEachNode->GetOrCreateRepeatNode(0);
+  /**
+   * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
+   */
+  forEachNode->CreateTempItems();
+  std::list<std::string> ids2 = FOR_EACH_IDS;
+  forEachNode->SetIds(std::move(ids2));
+  forEachNode->context_ = AceType::RawPtr(context);
+  forEachNode->onMainTree_ = true;
+  auto node = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  forEachNode->SetParent(node);
+  auto childNode = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  forEachNode->children_ = {childNode};
+  forEachNode->CompareAndUpdateChildren();
+  forEachNode->FlushUpdateAndMarkDirty();
+  forEachNode->GetOrCreateRepeatNode(0);
 }
 
 /**
@@ -306,25 +318,26 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachGetOrCreateRepeatNodeTest001, TestSize.Leve
  * @tc.desc: Create ForEach and update children.
  * @tc.type: FUNC
  */
-HWTEST_F(ForEachSyntaxTestNg, ForEachCreateTempItemsTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Set branch id which is same as before.
-     */
-    auto context = MockPipelineContext::GetCurrent();
-    ASSERT_NE(context, nullptr);
-    ForEachModelNG forEach;
-    forEach.Create();
-    std::list<std::string> ids = FOR_EACH_ARRAY;
-    forEach.SetNewIds(std::move(ids));
-    auto forEachNode = AceType::DynamicCast<ForEachNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(forEachNode != nullptr && forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
+HWTEST_F(ForEachSyntaxTestNg, ForEachCreateTempItemsTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Set branch id which is same as before.
+   */
+  auto context = MockPipelineContext::GetCurrent();
+  ASSERT_NE(context, nullptr);
+  ForEachModelNG forEach;
+  forEach.Create();
+  std::list<std::string> ids = FOR_EACH_ARRAY;
+  forEach.SetNewIds(std::move(ids));
+  auto forEachNode = AceType::DynamicCast<ForEachNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(forEachNode != nullptr &&
+              forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
 
-    /**
-     * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
-     */
-    forEachNode->isThisRepeatNode_= true;
-    forEachNode->CreateTempItems();
+  /**
+   * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
+   */
+  forEachNode->isThisRepeatNode_ = true;
+  forEachNode->CreateTempItems();
 }
 
 /**
@@ -332,35 +345,38 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachCreateTempItemsTest001, TestSize.Level1)
  * @tc.desc: Create ForEach and update children.
  * @tc.type: FUNC
  */
-HWTEST_F(ForEachSyntaxTestNg, ForEachCompareAndUpdateChildrenTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Set branch id which is same as before.
-     */
-    auto context = MockPipelineContext::GetCurrent();
-    ASSERT_NE(context, nullptr);
-    ForEachModelNG forEach;
-    forEach.Create();
-    std::list<std::string> ids = FOR_EACH_ARRAY;
-    forEach.SetNewIds(std::move(ids));
-    auto forEachNode = AceType::DynamicCast<ForEachNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(forEachNode != nullptr && forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
+HWTEST_F(ForEachSyntaxTestNg, ForEachCompareAndUpdateChildrenTest001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Set branch id which is same as before.
+   */
+  auto context = MockPipelineContext::GetCurrent();
+  ASSERT_NE(context, nullptr);
+  ForEachModelNG forEach;
+  forEach.Create();
+  std::list<std::string> ids = FOR_EACH_ARRAY;
+  forEach.SetNewIds(std::move(ids));
+  auto forEachNode = AceType::DynamicCast<ForEachNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(forEachNode != nullptr &&
+              forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
 
-    /**
-     * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
-     */
-    forEachNode->isThisRepeatNode_= true;
-    forEachNode->CompareAndUpdateChildren();
+  /**
+   * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
+   */
+  forEachNode->isThisRepeatNode_ = true;
+  forEachNode->CompareAndUpdateChildren();
 
-    forEachNode->isThisRepeatNode_= false;
-    forEachNode->CreateTempItems();
-    std::list<std::string> ids2 = ID_ARRAY;
-    forEachNode->SetIds(std::move(ids2));
-    forEachNode->onMainTree_ = true;
-    auto node = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    forEachNode->SetParent(node);
-    forEachNode->children_ = { node };
-    forEachNode->CompareAndUpdateChildren();
+  forEachNode->isThisRepeatNode_ = false;
+  forEachNode->CreateTempItems();
+  std::list<std::string> ids2 = ID_ARRAY;
+  forEachNode->SetIds(std::move(ids2));
+  forEachNode->onMainTree_ = true;
+  auto node = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  forEachNode->SetParent(node);
+  forEachNode->children_ = {node};
+  forEachNode->CompareAndUpdateChildren();
 }
 
 /**
@@ -368,45 +384,50 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachCompareAndUpdateChildrenTest001, TestSize.L
  * @tc.desc: Create ForEach and update children.
  * @tc.type: FUNC
  */
-HWTEST_F(ForEachSyntaxTestNg, ForEachFinishRepeatRenderTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Set branch id which is same as before.
-     */
-    auto context = MockPipelineContext::GetCurrent();
-    ASSERT_NE(context, nullptr);
-    ForEachModelNG forEach;
-    forEach.Create();
-    std::list<std::string> ids = FOR_EACH_ARRAY;
-    forEach.SetNewIds(std::move(ids));
-    auto forEachNode = AceType::DynamicCast<ForEachNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(forEachNode != nullptr && forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
+HWTEST_F(ForEachSyntaxTestNg, ForEachFinishRepeatRenderTest001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Set branch id which is same as before.
+   */
+  auto context = MockPipelineContext::GetCurrent();
+  ASSERT_NE(context, nullptr);
+  ForEachModelNG forEach;
+  forEach.Create();
+  std::list<std::string> ids = FOR_EACH_ARRAY;
+  forEach.SetNewIds(std::move(ids));
+  auto forEachNode = AceType::DynamicCast<ForEachNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(forEachNode != nullptr &&
+              forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
 
-    /**
-     * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
-     */
-    
-    for (auto iter = FOR_EACH_ARRAY.begin(); iter != FOR_EACH_ARRAY.end(); iter++) {
-        auto childFrameNode = FrameNode::CreateFrameNode(V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
-        forEachNode->AddChild(childFrameNode);
-    }
-    forEachNode->isThisRepeatNode_= true;
-    forEachNode->CreateTempItems();
-    std::list<std::string> ids2 = ID_ARRAY;
-    forEachNode->SetIds(std::move(ids2));
-    forEachNode->onMainTree_ = true;
-    auto node = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    forEachNode->SetParent(node);
-    forEachNode->children_ = { node };
-    forEachNode->CompareAndUpdateChildren();
-    forEachNode->FlushUpdateAndMarkDirty();
-    std::list<int32_t> arr;
-    arr.push_back(0);
-    arr.push_back(1);
-    arr.push_back(2);
-    arr.push_back(3);
-    arr.push_back(4);
-    forEachNode->FinishRepeatRender(arr);
+  /**
+   * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
+   */
+
+  for (auto iter = FOR_EACH_ARRAY.begin(); iter != FOR_EACH_ARRAY.end();
+       iter++) {
+    auto childFrameNode = FrameNode::CreateFrameNode(
+        V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
+    forEachNode->AddChild(childFrameNode);
+  }
+  forEachNode->isThisRepeatNode_ = true;
+  forEachNode->CreateTempItems();
+  std::list<std::string> ids2 = ID_ARRAY;
+  forEachNode->SetIds(std::move(ids2));
+  forEachNode->onMainTree_ = true;
+  auto node = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  forEachNode->SetParent(node);
+  forEachNode->children_ = {node};
+  forEachNode->CompareAndUpdateChildren();
+  forEachNode->FlushUpdateAndMarkDirty();
+  std::list<int32_t> arr;
+  arr.push_back(0);
+  arr.push_back(1);
+  arr.push_back(2);
+  arr.push_back(3);
+  arr.push_back(4);
+  forEachNode->FinishRepeatRender(arr);
 }
 
 /**
@@ -414,40 +435,44 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachFinishRepeatRenderTest001, TestSize.Level1)
  * @tc.desc: Create ForEach and update children.
  * @tc.type: FUNC
  */
-HWTEST_F(ForEachSyntaxTestNg, ForEachMoveChildTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Set branch id which is same as before.
-     */
-    auto context = MockPipelineContext::GetCurrent();
-    ASSERT_NE(context, nullptr);
-    ForEachModelNG forEach;
-    forEach.Create();
-    std::list<std::string> ids = FOR_EACH_ARRAY;
-    forEach.SetNewIds(std::move(ids));
-    auto forEachNode = AceType::DynamicCast<ForEachNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(forEachNode != nullptr && forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
+HWTEST_F(ForEachSyntaxTestNg, ForEachMoveChildTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Set branch id which is same as before.
+   */
+  auto context = MockPipelineContext::GetCurrent();
+  ASSERT_NE(context, nullptr);
+  ForEachModelNG forEach;
+  forEach.Create();
+  std::list<std::string> ids = FOR_EACH_ARRAY;
+  forEach.SetNewIds(std::move(ids));
+  auto forEachNode = AceType::DynamicCast<ForEachNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(forEachNode != nullptr &&
+              forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
 
-    /**
-     * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
-     */
-    
-    for (auto iter = FOR_EACH_ARRAY.begin(); iter != FOR_EACH_ARRAY.end(); iter++) {
-        auto childFrameNode = FrameNode::CreateFrameNode(V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
-        forEachNode->AddChild(childFrameNode);
-    }
-    forEachNode->isThisRepeatNode_= true;
-    forEachNode->CreateTempItems();
-    std::list<std::string> ids2 = ID_ARRAY;
-    forEachNode->SetIds(std::move(ids2));
-    forEachNode->onMainTree_ = true;
-    auto node = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    forEachNode->SetParent(node);
-    forEachNode->children_ = { node };
-    forEachNode->CompareAndUpdateChildren();
-    forEachNode->FlushUpdateAndMarkDirty();
-    forEachNode->MoveChild(1);
-    forEachNode->MoveChild(4);
+  /**
+   * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
+   */
+
+  for (auto iter = FOR_EACH_ARRAY.begin(); iter != FOR_EACH_ARRAY.end();
+       iter++) {
+    auto childFrameNode = FrameNode::CreateFrameNode(
+        V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
+    forEachNode->AddChild(childFrameNode);
+  }
+  forEachNode->isThisRepeatNode_ = true;
+  forEachNode->CreateTempItems();
+  std::list<std::string> ids2 = ID_ARRAY;
+  forEachNode->SetIds(std::move(ids2));
+  forEachNode->onMainTree_ = true;
+  auto node = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  forEachNode->SetParent(node);
+  forEachNode->children_ = {node};
+  forEachNode->CompareAndUpdateChildren();
+  forEachNode->FlushUpdateAndMarkDirty();
+  forEachNode->MoveChild(1);
+  forEachNode->MoveChild(4);
 }
 
 /**
@@ -455,42 +480,46 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachMoveChildTest001, TestSize.Level1)
  * @tc.desc: Create ForEach and update children.
  * @tc.type: FUNC
  */
-HWTEST_F(ForEachSyntaxTestNg, ForEachSetOnMoveTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Set branch id which is same as before.
-     */
-    auto context = MockPipelineContext::GetCurrent();
-    ASSERT_NE(context, nullptr);
-    ForEachModelNG forEach;
-    forEach.Create();
-    std::list<std::string> ids = FOR_EACH_ARRAY;
-    forEach.SetNewIds(std::move(ids));
-    auto forEachNode = AceType::DynamicCast<ForEachNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(forEachNode != nullptr && forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
+HWTEST_F(ForEachSyntaxTestNg, ForEachSetOnMoveTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Set branch id which is same as before.
+   */
+  auto context = MockPipelineContext::GetCurrent();
+  ASSERT_NE(context, nullptr);
+  ForEachModelNG forEach;
+  forEach.Create();
+  std::list<std::string> ids = FOR_EACH_ARRAY;
+  forEach.SetNewIds(std::move(ids));
+  auto forEachNode = AceType::DynamicCast<ForEachNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(forEachNode != nullptr &&
+              forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
 
-    /**
-     * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
-     */
-    
-    forEachNode->SetOnMove(SetOnMoveTestNg);
-    
-    for (auto iter = FOR_EACH_ARRAY.begin(); iter != FOR_EACH_ARRAY.end(); iter++) {
-        auto childFrameNode = FrameNode::CreateFrameNode(V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
-        forEachNode->AddChild(childFrameNode);
-    }
-    forEachNode->isThisRepeatNode_= true;
-    forEachNode->CreateTempItems();
-    std::list<std::string> ids2 = ID_ARRAY;
-    forEachNode->SetIds(std::move(ids2));
-    forEachNode->onMainTree_ = true;
-    auto node = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    forEachNode->SetParent(node);
-    forEachNode->children_ = { node };
-    forEachNode->CompareAndUpdateChildren();
-    forEachNode->FlushUpdateAndMarkDirty();
-    forEachNode->SetOnMove(SetOnMoveTestNg);
-    forEachNode->SetOnMove(nullptr);
+  /**
+   * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
+   */
+
+  forEachNode->SetOnMove(SetOnMoveTestNg);
+
+  for (auto iter = FOR_EACH_ARRAY.begin(); iter != FOR_EACH_ARRAY.end();
+       iter++) {
+    auto childFrameNode = FrameNode::CreateFrameNode(
+        V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
+    forEachNode->AddChild(childFrameNode);
+  }
+  forEachNode->isThisRepeatNode_ = true;
+  forEachNode->CreateTempItems();
+  std::list<std::string> ids2 = ID_ARRAY;
+  forEachNode->SetIds(std::move(ids2));
+  forEachNode->onMainTree_ = true;
+  auto node = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  forEachNode->SetParent(node);
+  forEachNode->children_ = {node};
+  forEachNode->CompareAndUpdateChildren();
+  forEachNode->FlushUpdateAndMarkDirty();
+  forEachNode->SetOnMove(SetOnMoveTestNg);
+  forEachNode->SetOnMove(nullptr);
 }
 
 /**
@@ -498,40 +527,44 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachSetOnMoveTest001, TestSize.Level1)
  * @tc.desc: Create ForEach and update children.
  * @tc.type: FUNC
  */
-HWTEST_F(ForEachSyntaxTestNg, ForEachMoveDataTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Set branch id which is same as before.
-     */
-    auto context = MockPipelineContext::GetCurrent();
-    ASSERT_NE(context, nullptr);
-    ForEachModelNG forEach;
-    forEach.Create();
-    std::list<std::string> ids = FOR_EACH_ARRAY;
-    forEach.SetNewIds(std::move(ids));
-    auto forEachNode = AceType::DynamicCast<ForEachNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(forEachNode != nullptr && forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
+HWTEST_F(ForEachSyntaxTestNg, ForEachMoveDataTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Set branch id which is same as before.
+   */
+  auto context = MockPipelineContext::GetCurrent();
+  ASSERT_NE(context, nullptr);
+  ForEachModelNG forEach;
+  forEach.Create();
+  std::list<std::string> ids = FOR_EACH_ARRAY;
+  forEach.SetNewIds(std::move(ids));
+  auto forEachNode = AceType::DynamicCast<ForEachNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(forEachNode != nullptr &&
+              forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
 
-    /**
-     * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
-     */
-    
-    for (auto iter = FOR_EACH_ARRAY.begin(); iter != FOR_EACH_ARRAY.end(); iter++) {
-        auto childFrameNode = FrameNode::CreateFrameNode(V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
-        forEachNode->AddChild(childFrameNode);
-    }
-    forEachNode->isThisRepeatNode_= true;
-    forEachNode->CreateTempItems();
-    std::list<std::string> ids2 = ID_ARRAY;
-    forEachNode->SetIds(std::move(ids2));
-    forEachNode->onMainTree_ = true;
-    auto node = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    forEachNode->SetParent(node);
-    forEachNode->children_ = { node };
-    forEachNode->CompareAndUpdateChildren();
-    forEachNode->FlushUpdateAndMarkDirty();
-    forEachNode->MoveData(0, 5);
-    forEachNode->MoveData(1, 1);
+  /**
+   * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
+   */
+
+  for (auto iter = FOR_EACH_ARRAY.begin(); iter != FOR_EACH_ARRAY.end();
+       iter++) {
+    auto childFrameNode = FrameNode::CreateFrameNode(
+        V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
+    forEachNode->AddChild(childFrameNode);
+  }
+  forEachNode->isThisRepeatNode_ = true;
+  forEachNode->CreateTempItems();
+  std::list<std::string> ids2 = ID_ARRAY;
+  forEachNode->SetIds(std::move(ids2));
+  forEachNode->onMainTree_ = true;
+  auto node = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1,
+                                             AceType::MakeRefPtr<Pattern>());
+  forEachNode->SetParent(node);
+  forEachNode->children_ = {node};
+  forEachNode->CompareAndUpdateChildren();
+  forEachNode->FlushUpdateAndMarkDirty();
+  forEachNode->MoveData(0, 5);
+  forEachNode->MoveData(1, 1);
 }
 
 /**
@@ -539,25 +572,26 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachMoveDataTest001, TestSize.Level1)
  * @tc.desc: Create ForEach and update children.
  * @tc.type: FUNC
  */
-HWTEST_F(ForEachSyntaxTestNg, ForEachGetFrameNodeTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Set branch id which is same as before.
-     */
-    auto context = MockPipelineContext::GetCurrent();
-    ASSERT_NE(context, nullptr);
-    ForEachModelNG forEach;
-    forEach.Create();
-    std::list<std::string> ids = FOR_EACH_ARRAY;
-    forEach.SetNewIds(std::move(ids));
-    auto forEachNode = AceType::DynamicCast<ForEachNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(forEachNode != nullptr && forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
+HWTEST_F(ForEachSyntaxTestNg, ForEachGetFrameNodeTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Set branch id which is same as before.
+   */
+  auto context = MockPipelineContext::GetCurrent();
+  ASSERT_NE(context, nullptr);
+  ForEachModelNG forEach;
+  forEach.Create();
+  std::list<std::string> ids = FOR_EACH_ARRAY;
+  forEach.SetNewIds(std::move(ids));
+  auto forEachNode = AceType::DynamicCast<ForEachNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(forEachNode != nullptr &&
+              forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
 
-    /**
-     * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
-     */
-   
-    forEachNode->GetFrameNode(1);
+  /**
+   * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
+   */
+
+  forEachNode->GetFrameNode(1);
 }
 
 /**
@@ -565,48 +599,53 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachGetFrameNodeTest001, TestSize.Level1)
  * @tc.desc: Create ForEach and update children.
  * @tc.type: FUNC
  */
-HWTEST_F(ForEachSyntaxTestNg, ForEachInitDragManagerTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Set branch id which is same as before.
-     */
-    auto context = MockPipelineContext::GetCurrent();
-    ASSERT_NE(context, nullptr);
-    ForEachModelNG forEach;
-    forEach.Create();
-    std::list<std::string> ids = FOR_EACH_ARRAY;
-    forEach.SetNewIds(std::move(ids));
-    auto forEachNode = AceType::DynamicCast<ForEachNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(forEachNode != nullptr && forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
+HWTEST_F(ForEachSyntaxTestNg, ForEachInitDragManagerTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Set branch id which is same as before.
+   */
+  auto context = MockPipelineContext::GetCurrent();
+  ASSERT_NE(context, nullptr);
+  ForEachModelNG forEach;
+  forEach.Create();
+  std::list<std::string> ids = FOR_EACH_ARRAY;
+  forEach.SetNewIds(std::move(ids));
+  auto forEachNode = AceType::DynamicCast<ForEachNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(forEachNode != nullptr &&
+              forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
 
-    /**
-     * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
-     */
-   
-    for (auto iter = FOR_EACH_ARRAY.begin(); iter != FOR_EACH_ARRAY.end(); iter++) {
-        auto childFrameNode = FrameNode::CreateFrameNode(V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
-        forEachNode->AddChild(childFrameNode);
-    }
-    forEachNode->isThisRepeatNode_= true;
-    forEachNode->CreateTempItems();
-    std::list<std::string> ids2 = ID_ARRAY;
-    forEachNode->SetIds(std::move(ids2));
-    forEachNode->onMainTree_ = true;
-    auto list_tag = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    forEachNode->SetParent(list_tag);
-    forEachNode->children_ = { list_tag };
-    forEachNode->CompareAndUpdateChildren();
-    forEachNode->FlushUpdateAndMarkDirty();
-    forEachNode->SetOnMove(SetOnMoveTestNg);
-    forEachNode->InitDragManager(list_tag);
-    
-    auto node_tag = AceType::MakeRefPtr<FrameNode>(LIST_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    forEachNode->SetParent(node_tag);
-    forEachNode->children_ = { node_tag };
-    forEachNode->CompareAndUpdateChildren();
-    forEachNode->FlushUpdateAndMarkDirty();
-    forEachNode->SetOnMove(SetOnMoveTestNg);
-    forEachNode->InitDragManager(node_tag);
+  /**
+   * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
+   */
+
+  for (auto iter = FOR_EACH_ARRAY.begin(); iter != FOR_EACH_ARRAY.end();
+       iter++) {
+    auto childFrameNode = FrameNode::CreateFrameNode(
+        V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
+    forEachNode->AddChild(childFrameNode);
+  }
+  forEachNode->isThisRepeatNode_ = true;
+  forEachNode->CreateTempItems();
+  std::list<std::string> ids2 = ID_ARRAY;
+  forEachNode->SetIds(std::move(ids2));
+  forEachNode->onMainTree_ = true;
+  auto list_tag = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  forEachNode->SetParent(list_tag);
+  forEachNode->children_ = {list_tag};
+  forEachNode->CompareAndUpdateChildren();
+  forEachNode->FlushUpdateAndMarkDirty();
+  forEachNode->SetOnMove(SetOnMoveTestNg);
+  forEachNode->InitDragManager(list_tag);
+
+  auto node_tag = AceType::MakeRefPtr<FrameNode>(
+      LIST_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  forEachNode->SetParent(node_tag);
+  forEachNode->children_ = {node_tag};
+  forEachNode->CompareAndUpdateChildren();
+  forEachNode->FlushUpdateAndMarkDirty();
+  forEachNode->SetOnMove(SetOnMoveTestNg);
+  forEachNode->InitDragManager(node_tag);
 }
 
 /**
@@ -614,54 +653,62 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachInitDragManagerTest001, TestSize.Level1)
  * @tc.desc: Create ForEach and update children.
  * @tc.type: FUNC
  */
-HWTEST_F(ForEachSyntaxTestNg, ForEachInitAllChildrenDragManagerTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Set branch id which is same as before.
-     */
-    auto context = MockPipelineContext::GetCurrent();
-    ASSERT_NE(context, nullptr);
-    ForEachModelNG forEach;
-    forEach.Create();
-    std::list<std::string> ids = FOR_EACH_ARRAY;
-    forEach.SetNewIds(std::move(ids));
-    auto forEachNode = AceType::DynamicCast<ForEachNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(forEachNode != nullptr && forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
+HWTEST_F(ForEachSyntaxTestNg, ForEachInitAllChildrenDragManagerTest001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Set branch id which is same as before.
+   */
+  auto context = MockPipelineContext::GetCurrent();
+  ASSERT_NE(context, nullptr);
+  ForEachModelNG forEach;
+  forEach.Create();
+  std::list<std::string> ids = FOR_EACH_ARRAY;
+  forEach.SetNewIds(std::move(ids));
+  auto forEachNode = AceType::DynamicCast<ForEachNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(forEachNode != nullptr &&
+              forEachNode->GetTag() == V2::JS_FOR_EACH_ETS_TAG);
 
-    /**
-     * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
-     */
-   
-    for (auto iter = FOR_EACH_ARRAY.begin(); iter != FOR_EACH_ARRAY.end(); iter++) {
-        auto childFrameNode = FrameNode::CreateFrameNode(V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
-        forEachNode->AddChild(childFrameNode);
-    }
-    forEachNode->isThisRepeatNode_= true;
-    forEachNode->CreateTempItems();
-    std::list<std::string> ids2 = ID_ARRAY;
-    forEachNode->SetIds(std::move(ids2));
-    forEachNode->onMainTree_ = true;
-    auto childFrameNode = FrameNode::CreateFrameNode(V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
-    auto list_tag = AceType::MakeRefPtr<FrameNode>(LIST_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    list_tag->AddChild(childFrameNode, DEFAULT_NODE_SLOT, true);
-    forEachNode->SetParent(list_tag);
-    forEachNode->children_ = { list_tag };
-    forEachNode->CompareAndUpdateChildren();
-    forEachNode->FlushUpdateAndMarkDirty();
-    forEachNode->SetOnMove(SetOnMoveTestNg);
-    forEachNode->InitAllChildrenDragManager(true);
-    
-    auto node_tag = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    forEachNode->SetParent(node_tag);
-    forEachNode->InitAllChildrenDragManager(true);
+  /**
+   * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
+   */
 
-    forEachNode->children_.clear();
-    auto list_tag1 = AceType::MakeRefPtr<FrameNode>(LIST_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    forEachNode->SetParent(list_tag1);
-    forEachNode->children_ = { list_tag1 };
-    forEachNode->CompareAndUpdateChildren();
-    forEachNode->FlushUpdateAndMarkDirty();
-    forEachNode->SetOnMove(SetOnMoveTestNg);
-    forEachNode->InitAllChildrenDragManager(true);
+  for (auto iter = FOR_EACH_ARRAY.begin(); iter != FOR_EACH_ARRAY.end();
+       iter++) {
+    auto childFrameNode = FrameNode::CreateFrameNode(
+        V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
+    forEachNode->AddChild(childFrameNode);
+  }
+  forEachNode->isThisRepeatNode_ = true;
+  forEachNode->CreateTempItems();
+  std::list<std::string> ids2 = ID_ARRAY;
+  forEachNode->SetIds(std::move(ids2));
+  forEachNode->onMainTree_ = true;
+  auto childFrameNode = FrameNode::CreateFrameNode(
+      V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
+  auto list_tag = AceType::MakeRefPtr<FrameNode>(
+      LIST_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  list_tag->AddChild(childFrameNode, DEFAULT_NODE_SLOT, true);
+  forEachNode->SetParent(list_tag);
+  forEachNode->children_ = {list_tag};
+  forEachNode->CompareAndUpdateChildren();
+  forEachNode->FlushUpdateAndMarkDirty();
+  forEachNode->SetOnMove(SetOnMoveTestNg);
+  forEachNode->InitAllChildrenDragManager(true);
+
+  auto node_tag = AceType::MakeRefPtr<FrameNode>(
+      NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  forEachNode->SetParent(node_tag);
+  forEachNode->InitAllChildrenDragManager(true);
+
+  forEachNode->children_.clear();
+  auto list_tag1 = AceType::MakeRefPtr<FrameNode>(
+      LIST_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  forEachNode->SetParent(list_tag1);
+  forEachNode->children_ = {list_tag1};
+  forEachNode->CompareAndUpdateChildren();
+  forEachNode->FlushUpdateAndMarkDirty();
+  forEachNode->SetOnMove(SetOnMoveTestNg);
+  forEachNode->InitAllChildrenDragManager(true);
 }
 } // namespace OHOS::Ace::NG

@@ -21,7 +21,7 @@
 namespace OHOS::Ace {
 
 class BubbleProgressElement : public RenderElement {
-    DECLARE_ACE_TYPE(BubbleProgressElement, RenderElement);
+  DECLARE_ACE_TYPE(BubbleProgressElement, RenderElement);
 };
 
 } // namespace OHOS::Ace

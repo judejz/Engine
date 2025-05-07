@@ -22,32 +22,30 @@ namespace OHOS {
 namespace AAFwk {
 class Boolean final : public Object, public IBoolean {
 public:
-    inline Boolean(bool value) : value_(value)
-    {}
+  inline Boolean(bool value) : value_(value) {}
 
-    inline ~Boolean()
-    {}
+  inline ~Boolean() {}
 
-    IINTERFACE_DECL();
+  IINTERFACE_DECL();
 
-    ErrCode GetValue(bool &value) override; /* [out] */
+  ErrCode GetValue(bool &value) override; /* [out] */
 
-    bool Equals(IObject &other) override; /* [in] */
+  bool Equals(IObject &other) override; /* [in] */
 
-    std::string ToString() override;
+  std::string ToString() override;
 
-    static sptr<IBoolean> Box(bool value); /* [in] */
+  static sptr<IBoolean> Box(bool value); /* [in] */
 
-    static bool Unbox(IBoolean *object); /* [in] */
+  static bool Unbox(IBoolean *object); /* [in] */
 
-    static sptr<IBoolean> Parse(const std::string &str); /* [in] */
+  static sptr<IBoolean> Parse(const std::string &str); /* [in] */
 
 public:
-    static constexpr char SIGNATURE = 'Z';
+  static constexpr char SIGNATURE = 'Z';
 
 private:
-    bool value_;
+  bool value_;
 };
-}  // namespace AAFwk
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_BASE_BOOLEAN_WRAPPER_H
+} // namespace AAFwk
+} // namespace OHOS
+#endif // OHOS_ABILITY_BASE_BOOLEAN_WRAPPER_H

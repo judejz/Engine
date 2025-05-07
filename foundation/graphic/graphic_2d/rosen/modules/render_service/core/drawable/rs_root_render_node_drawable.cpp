@@ -21,25 +21,24 @@
 
 namespace OHOS::Rosen::DrawableV2 {
 RSRootRenderNodeDrawable::Registrar RSRootRenderNodeDrawable::instance_;
-RSRootRenderNodeDrawable::RSRootRenderNodeDrawable(std::shared_ptr<const RSRenderNode>&& node)
-    : RSCanvasRenderNodeDrawable(std::move(node))
-{}
+RSRootRenderNodeDrawable::RSRootRenderNodeDrawable(
+    std::shared_ptr<const RSRenderNode> &&node)
+    : RSCanvasRenderNodeDrawable(std::move(node)) {}
 
-RSRenderNodeDrawable::Ptr RSRootRenderNodeDrawable::OnGenerate(std::shared_ptr<const RSRenderNode> node)
-{
-    return new RSRootRenderNodeDrawable(std::move(node));
+RSRenderNodeDrawable::Ptr
+RSRootRenderNodeDrawable::OnGenerate(std::shared_ptr<const RSRenderNode> node) {
+  return new RSRootRenderNodeDrawable(std::move(node));
 }
 
-void RSRootRenderNodeDrawable::OnDraw(Drawing::Canvas& canvas)
-{
-    RS_LOGD("RSRootRenderNodeDrawable::OnDraw node: %{public}" PRIu64, nodeId_);
-    RSCanvasRenderNodeDrawable::OnDraw(canvas);
+void RSRootRenderNodeDrawable::OnDraw(Drawing::Canvas &canvas) {
+  RS_LOGD("RSRootRenderNodeDrawable::OnDraw node: %{public}" PRIu64, nodeId_);
+  RSCanvasRenderNodeDrawable::OnDraw(canvas);
 }
 
-void RSRootRenderNodeDrawable::OnCapture(Drawing::Canvas& canvas)
-{
-    RS_LOGD("RSRootRenderNodeDrawable::OnCapture node: %{public}" PRIu64, nodeId_);
+void RSRootRenderNodeDrawable::OnCapture(Drawing::Canvas &canvas) {
+  RS_LOGD("RSRootRenderNodeDrawable::OnCapture node: %{public}" PRIu64,
+          nodeId_);
 
-    RSCanvasRenderNodeDrawable::OnCapture(canvas);
+  RSCanvasRenderNodeDrawable::OnCapture(canvas);
 }
 } // namespace OHOS::Rosen::DrawableV2

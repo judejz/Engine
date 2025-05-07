@@ -19,16 +19,16 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 
 namespace OHOS::Ace::NG {
-void NodeContainerLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
-{
-    auto layoutConstraint = layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
-    for (auto&& child : layoutWrapper->GetAllChildrenWithBuild()) {
-        if (child->GetHostTag() == "RenderNode") {
-            child->Measure(std::nullopt);
-        } else {
-            child->Measure(layoutConstraint);
-        }
+void NodeContainerLayoutAlgorithm::Measure(LayoutWrapper *layoutWrapper) {
+  auto layoutConstraint =
+      layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
+  for (auto &&child : layoutWrapper->GetAllChildrenWithBuild()) {
+    if (child->GetHostTag() == "RenderNode") {
+      child->Measure(std::nullopt);
+    } else {
+      child->Measure(layoutConstraint);
     }
-    PerformMeasureSelf(layoutWrapper);
+  }
+  PerformMeasureSelf(layoutWrapper);
 }
 } // namespace OHOS::Ace::NG

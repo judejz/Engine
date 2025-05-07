@@ -22,48 +22,49 @@
 namespace OHOS::Ace {
 
 class RosenRenderText final : public RenderText {
-    DECLARE_ACE_TYPE(RosenRenderText, RenderText);
+  DECLARE_ACE_TYPE(RosenRenderText, RenderText);
 
 public:
-    RosenRenderText() = default;
-    ~RosenRenderText() override = default;
+  RosenRenderText() = default;
+  ~RosenRenderText() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
-    void Paint(RenderContext& context, const Offset& offset) override;
-    double GetBaselineDistance(TextBaseline textBaseline) override;
-    double GetTextWidth() override;
+  void Update(const RefPtr<Component> &component) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
+  double GetBaselineDistance(TextBaseline textBaseline) override;
+  double GetTextWidth() override;
 
 protected:
-    bool MaybeRelease() override;
-    void ClearRenderObject() override;
-    Offset GetHandleOffset(int32_t extend) override;
+  bool MaybeRelease() override;
+  void ClearRenderObject() override;
+  Offset GetHandleOffset(int32_t extend) override;
 
 private:
-    Size Measure() override;
-    uint32_t GetTextLines() override;
-    int32_t GetTouchPosition(const Offset& offset) override;
-    bool UpdateParagraph();
-    bool UpdateParagraphAndLayout(double paragraphMaxWidth);
-    Size GetSize();
-    bool NeedPaint();
-    bool AdaptTextSize(double paragraphMaxWidth);
-    bool AdaptMinTextSize(double paragraphMaxWidth);
-    bool AdaptPreferTextSize(double paragraphMaxWidth);
-    bool AdaptPreferTextSizeGroup(double paragraphMaxWidth);
-    bool CheckMeasureFlag();
-    bool DidExceedMaxLines(double paragraphMaxWidth);
-    bool IsCompatibleVersion();
-    void EffectAutoMaxLines();
-    // Change text direction accroding to first strong direction letter when developer set direction auto.
-    bool ChangeDirectionIfNeeded(const std::string& data);
-    std::string ApplyWhiteSpace();
-    void ApplyIndents(double width);
+  Size Measure() override;
+  uint32_t GetTextLines() override;
+  int32_t GetTouchPosition(const Offset &offset) override;
+  bool UpdateParagraph();
+  bool UpdateParagraphAndLayout(double paragraphMaxWidth);
+  Size GetSize();
+  bool NeedPaint();
+  bool AdaptTextSize(double paragraphMaxWidth);
+  bool AdaptMinTextSize(double paragraphMaxWidth);
+  bool AdaptPreferTextSize(double paragraphMaxWidth);
+  bool AdaptPreferTextSizeGroup(double paragraphMaxWidth);
+  bool CheckMeasureFlag();
+  bool DidExceedMaxLines(double paragraphMaxWidth);
+  bool IsCompatibleVersion();
+  void EffectAutoMaxLines();
+  // Change text direction accroding to first strong direction letter when
+  // developer set direction auto.
+  bool ChangeDirectionIfNeeded(const std::string &data);
+  std::string ApplyWhiteSpace();
+  void ApplyIndents(double width);
 
-    double paragraphNewWidth_ = 0.0;
-    double lastLayoutMaxWidth_ = 0.0;
-    double lastLayoutMinWidth_ = 0.0;
-    double lastLayoutMaxHeight_ = 0.0;
-    double lastLayoutMinHeight_ = 0.0;
+  double paragraphNewWidth_ = 0.0;
+  double lastLayoutMaxWidth_ = 0.0;
+  double lastLayoutMinWidth_ = 0.0;
+  double lastLayoutMaxHeight_ = 0.0;
+  double lastLayoutMinHeight_ = 0.0;
 };
 
 } // namespace OHOS::Ace

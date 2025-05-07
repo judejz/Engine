@@ -22,44 +22,38 @@
 #include "core/components_ng/event/event_hub.h"
 
 namespace OHOS::Ace::NG {
-using PluginCallback = std::function<void(const std::string&)>;
+using PluginCallback = std::function<void(const std::string &)>;
 
 class PluginEventHub : public EventHub {
-    DECLARE_ACE_TYPE(PluginEventHub, EventHub)
+  DECLARE_ACE_TYPE(PluginEventHub, EventHub)
 
 public:
-    PluginEventHub() = default;
-    ~PluginEventHub() override = default;
+  PluginEventHub() = default;
+  ~PluginEventHub() override = default;
 
-    void SetOnError(PluginCallback&& onError)
-    {
-        onError_ = std::move(onError);
-    }
+  void SetOnError(PluginCallback &&onError) { onError_ = std::move(onError); }
 
-    void SetOnComplete(PluginCallback&& OnComplete)
-    {
-        OnComplete_ = std::move(OnComplete);
-    }
+  void SetOnComplete(PluginCallback &&OnComplete) {
+    OnComplete_ = std::move(OnComplete);
+  }
 
-    void FireOnComplete(const std::string& param) const
-    {
-        if (OnComplete_) {
-            OnComplete_(param);
-        }
+  void FireOnComplete(const std::string &param) const {
+    if (OnComplete_) {
+      OnComplete_(param);
     }
+  }
 
-    void FireOnError(const std::string& param) const
-    {
-        if (onError_) {
-            onError_(param);
-        }
+  void FireOnError(const std::string &param) const {
+    if (onError_) {
+      onError_(param);
     }
+  }
 
 private:
-    PluginCallback onError_;
-    PluginCallback OnComplete_;
+  PluginCallback onError_;
+  PluginCallback OnComplete_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(PluginEventHub);
+  ACE_DISALLOW_COPY_AND_MOVE(PluginEventHub);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PLUGIN_PLUGIN_EVENT_HUB_H

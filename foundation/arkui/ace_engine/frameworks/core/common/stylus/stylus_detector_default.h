@@ -22,26 +22,30 @@
 #include "base/utils/noncopyable.h"
 
 namespace OHOS::Ace {
-class ACE_FORCE_EXPORT StylusDetectorDefault final : public StylusDetectorInterface, public NonCopyable {
+class ACE_FORCE_EXPORT StylusDetectorDefault final
+    : public StylusDetectorInterface,
+      public NonCopyable {
 public:
-    static StylusDetectorDefault* GetInstance();
+  static StylusDetectorDefault *GetInstance();
 
-    bool IsEnable() override;
+  bool IsEnable() override;
 
-    bool RegisterStylusInteractionListener(
-        const std::string& bundleName, const std::shared_ptr<IStylusDetectorCallback>& callback) override;
+  bool RegisterStylusInteractionListener(
+      const std::string &bundleName,
+      const std::shared_ptr<IStylusDetectorCallback> &callback) override;
 
-    void UnRegisterStylusInteractionListener(const std::string& bundleName) override;
+  void
+  UnRegisterStylusInteractionListener(const std::string &bundleName) override;
 
-    bool Notify(const NotifyInfo& notifyInfo) override;
+  bool Notify(const NotifyInfo &notifyInfo) override;
 
-    void ExecuteCommand(const std::vector<std::string>& params);
+  void ExecuteCommand(const std::vector<std::string> &params);
 
 private:
-    std::shared_ptr<IStylusDetectorCallback> defaultCallback_ = nullptr;
-    bool isEnable_ = false;
-    std::string defaultText_ = "Now use default stylus for input text.";
-    int32_t defaultNodeId_ = 0;
+  std::shared_ptr<IStylusDetectorCallback> defaultCallback_ = nullptr;
+  bool isEnable_ = false;
+  std::string defaultText_ = "Now use default stylus for input text.";
+  int32_t defaultNodeId_ = 0;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_STYLUS_STYLUS_DETECTOR_DEFAULT_H

@@ -24,119 +24,108 @@
 namespace OHOS::Ace {
 
 class RenderCheckbox : public RenderCheckable {
-    DECLARE_ACE_TYPE(RenderCheckbox, RenderCheckable);
+  DECLARE_ACE_TYPE(RenderCheckbox, RenderCheckable);
 
 public:
-    RenderCheckbox() = default;
-    ~RenderCheckbox() override = default;
+  RenderCheckbox() = default;
+  ~RenderCheckbox() override = default;
 
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void HandleClick() override;
-    bool UpdateItemValue(const bool itemValue);
-    bool UpdateGroupValue(const CheckableStatus groupValue);
-    void SetChecked(bool checked)
-    {
-        checked_ = checked;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void HandleClick() override;
+  bool UpdateItemValue(const bool itemValue);
+  bool UpdateGroupValue(const CheckableStatus groupValue);
+  void SetChecked(bool checked) { checked_ = checked; }
+
+  bool GetCheckBoxValue() {
+    if (component_) {
+      return component_->GetValue();
     }
+    return false;
+  }
 
-    bool GetCheckBoxValue()
-    {
-        if (component_) {
-            return component_->GetValue();
-        }
-        return false;
+  std::string GetBelongGroup() const {
+    if (component_) {
+      return component_->GetBelongGroup();
     }
+    return "";
+  }
 
-    std::string GetBelongGroup() const
-    {
-        if (component_) {
-            return component_->GetBelongGroup();
-        }
-        return "";
+  std::string GetCheckboxName() const {
+    if (component_) {
+      return component_->GetCheckboxName();
     }
+    return "";
+  }
 
-    std::string GetCheckboxName() const
-    {
-        if (component_) {
-            return component_->GetCheckboxName();
-        }
-        return "";
+  std::string GetGroupName() const {
+    if (component_) {
+      return component_->GetGroupName();
     }
+    return "";
+  }
 
-    std::string GetGroupName() const
-    {
-        if (component_) {
-            return component_->GetGroupName();
-        }
-        return "";
+  const Color &GetSelectedColor() const {
+    if (component_) {
+      return component_->GetActiveColor();
     }
+    return Color::TRANSPARENT;
+  }
 
-    const Color& GetSelectedColor() const
-    {
-        if (component_) {
-            return component_->GetActiveColor();
-        }
-        return Color::TRANSPARENT;
+  void UpdateUIStatus() override {
+    if (!(component_->GetGroupName().empty())) {
+      auto value = component_->GetGroupValue();
+      if (value == CheckableStatus::ALL) {
+        uiStatus_ = UIStatus::SELECTED;
+      } else if (value == CheckableStatus::PART) {
+        uiStatus_ = UIStatus::PART;
+      } else if (value == CheckableStatus::NONE) {
+        uiStatus_ = UIStatus::UNSELECTED;
+      }
+    } else if (!(component_->GetCheckboxName().empty())) {
+      bool isCheck = component_->GetValue();
+      uiStatus_ = isCheck ? UIStatus::SELECTED
+                          : ((onFocus_ && needFocus_) ? UIStatus::FOCUS
+                                                      : UIStatus::UNSELECTED);
+    } else {
+      uiStatus_ = checked_ ? UIStatus::SELECTED : UIStatus::UNSELECTED;
     }
+  }
 
-    void UpdateUIStatus() override
-    {
-        if (!(component_->GetGroupName().empty())) {
-            auto value = component_->GetGroupValue();
-            if (value == CheckableStatus::ALL) {
-                uiStatus_ = UIStatus::SELECTED;
-            } else if (value == CheckableStatus::PART) {
-                uiStatus_ = UIStatus::PART;
-            } else if (value == CheckableStatus::NONE) {
-                uiStatus_ = UIStatus::UNSELECTED;
-            }
-        } else if (!(component_->GetCheckboxName().empty())) {
-            bool isCheck = component_->GetValue();
-            uiStatus_ = isCheck ? UIStatus::SELECTED :
-                ((onFocus_ && needFocus_) ? UIStatus::FOCUS : UIStatus::UNSELECTED);
-        } else {
-            uiStatus_ = checked_ ? UIStatus::SELECTED : UIStatus::UNSELECTED;
-        }
-    }
+  RefPtr<CheckboxComponent> GetCheckboxComponent() const { return component_; }
 
-    RefPtr<CheckboxComponent> GetCheckboxComponent() const
-    {
-        return component_;
-    }
-
-    std::string ProvideRestoreInfo() override;
+  std::string ProvideRestoreInfo() override;
 
 protected:
-    void UpdateAnimation();
-    void OnAnimationStop();
-    void UpdateCheckBoxShape(double value);
-    void UpdateAccessibilityAttr();
-    void UpdateGroupStatus();
+  void UpdateAnimation();
+  void OnAnimationStop();
+  void UpdateCheckBoxShape(double value);
+  void UpdateAccessibilityAttr();
+  void UpdateGroupStatus();
 
-    enum class SelectStatus {
-        ALL = 0,
-        PART,
-        NONE,
-    };
+  enum class SelectStatus {
+    ALL = 0,
+    PART,
+    NONE,
+  };
 
-    // animation control
-    RefPtr<Animator> controller_;
-    RefPtr<CurveAnimation<double>> translate_;
+  // animation control
+  RefPtr<Animator> controller_;
+  RefPtr<CurveAnimation<double>> translate_;
 
-    SelectStatus status_ = SelectStatus::ALL;
-    SelectStatus lastStatus_ = SelectStatus::ALL;
-    double shapeScale_ = 1.0;
-    RefPtr<CheckboxComponent> component_;
-    bool isGroup_ = false;
-    bool selectAll_ = false;
-    bool firstUpdate_ = true;
-    std::function<void(bool)> groupValueChangedListener_;
-    std::function<void(const std::shared_ptr<BaseEventInfo>&)> onGroupChange_;
+  SelectStatus status_ = SelectStatus::ALL;
+  SelectStatus lastStatus_ = SelectStatus::ALL;
+  double shapeScale_ = 1.0;
+  RefPtr<CheckboxComponent> component_;
+  bool isGroup_ = false;
+  bool selectAll_ = false;
+  bool firstUpdate_ = true;
+  std::function<void(bool)> groupValueChangedListener_;
+  std::function<void(const std::shared_ptr<BaseEventInfo> &)> onGroupChange_;
 
 private:
-    void SetAccessibilityClickImpl();
-    void ApplyRestoreInfo();
+  void SetAccessibilityClickImpl();
+  void ApplyRestoreInfo();
 };
 
 } // namespace OHOS::Ace

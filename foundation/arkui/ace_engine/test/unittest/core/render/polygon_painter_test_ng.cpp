@@ -34,9 +34,9 @@ using namespace testing::ext;
 
 namespace OHOS::Ace {
 namespace {
-const Dimension TEST { 0.0, DimensionUnit::PX };
-const std::pair<Dimension, Dimension> START_POINT = { 10.0_vp, 10.0_vp };
-const std::pair<Dimension, Dimension> END_POINT = { 30.0_vp, 30.0_vp };
+const Dimension TEST{0.0, DimensionUnit::PX};
+const std::pair<Dimension, Dimension> START_POINT = {10.0_vp, 10.0_vp};
+const std::pair<Dimension, Dimension> END_POINT = {30.0_vp, 30.0_vp};
 
 std::vector<ShapePoint> shape_Point;
 
@@ -45,15 +45,14 @@ Testing::MockCanvas canvas;
 
 class PolygonPainterTestNg : public testing::Test {
 public:
-    void CallBack(Testing::MockCanvas& rSCanvas);
+  void CallBack(Testing::MockCanvas &rSCanvas);
 };
 
-void PolygonPainterTestNg::CallBack(Testing::MockCanvas& rSCanvas)
-{
-    EXPECT_CALL(rSCanvas, AttachBrush(_)).WillOnce(ReturnRef(rSCanvas));
-    EXPECT_CALL(rSCanvas, DetachBrush()).WillOnce(ReturnRef(rSCanvas));
-    EXPECT_CALL(rSCanvas, AttachPen(_)).WillOnce(ReturnRef(rSCanvas));
-    EXPECT_CALL(rSCanvas, DetachPen()).WillOnce(ReturnRef(rSCanvas));
+void PolygonPainterTestNg::CallBack(Testing::MockCanvas &rSCanvas) {
+  EXPECT_CALL(rSCanvas, AttachBrush(_)).WillOnce(ReturnRef(rSCanvas));
+  EXPECT_CALL(rSCanvas, DetachBrush()).WillOnce(ReturnRef(rSCanvas));
+  EXPECT_CALL(rSCanvas, AttachPen(_)).WillOnce(ReturnRef(rSCanvas));
+  EXPECT_CALL(rSCanvas, DetachPen()).WillOnce(ReturnRef(rSCanvas));
 }
 
 /**
@@ -61,30 +60,29 @@ void PolygonPainterTestNg::CallBack(Testing::MockCanvas& rSCanvas)
  * @tc.desc: Test cast to PolygonPainterTestNg
  * @tc.type: FUNC
  */
-HWTEST_F(PolygonPainterTestNg, PolygonPainterTestNg001, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: create canvas and polygonPaintProperty object.
-     */
-    CallBack(canvas);
-    NG::PolygonPaintProperty polygonPaintProperty;
+HWTEST_F(PolygonPainterTestNg, PolygonPainterTestNg001, TestSize.Level1) {
+  /**
+   * @tc.steps1: create canvas and polygonPaintProperty object.
+   */
+  CallBack(canvas);
+  NG::PolygonPaintProperty polygonPaintProperty;
 
-    /**
-     * @tc.steps2: call DrawPolygon.
-     * @tc.expected: expect HasPoints return false.
-     */
-    NG::PolygonPainter::DrawPolygon(canvas, polygonPaintProperty, true);
-    EXPECT_FALSE(polygonPaintProperty.HasPoints());
+  /**
+   * @tc.steps2: call DrawPolygon.
+   * @tc.expected: expect HasPoints return false.
+   */
+  NG::PolygonPainter::DrawPolygon(canvas, polygonPaintProperty, true);
+  EXPECT_FALSE(polygonPaintProperty.HasPoints());
 
-    /**
-     * @tc.steps3: call DrawPolygon and UpdatePoints with shape_Point.
-     * @tc.expected: expect HasPoints return true.
-     */
-    polygonPaintProperty.UpdatePoints(shape_Point);
-    CallBack(canvas);
-    NG::PolygonPainter::DrawPolygon(canvas, polygonPaintProperty, true);
-    EXPECT_TRUE(polygonPaintProperty.HasPoints());
-    EXPECT_TRUE(polygonPaintProperty.GetPointsValue().empty());
+  /**
+   * @tc.steps3: call DrawPolygon and UpdatePoints with shape_Point.
+   * @tc.expected: expect HasPoints return true.
+   */
+  polygonPaintProperty.UpdatePoints(shape_Point);
+  CallBack(canvas);
+  NG::PolygonPainter::DrawPolygon(canvas, polygonPaintProperty, true);
+  EXPECT_TRUE(polygonPaintProperty.HasPoints());
+  EXPECT_TRUE(polygonPaintProperty.GetPointsValue().empty());
 }
 
 /**
@@ -92,29 +90,28 @@ HWTEST_F(PolygonPainterTestNg, PolygonPainterTestNg001, TestSize.Level1)
  * @tc.desc: Test cast to PolygonPainterTestNg
  * @tc.type: FUNC
  */
-HWTEST_F(PolygonPainterTestNg, PolygonPainterTestNg002, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: create canvas and polygonPaintProperty object.
-     */
-    CallBack(canvas);
-    NG::PolygonPaintProperty polygonPaintProperty;
+HWTEST_F(PolygonPainterTestNg, PolygonPainterTestNg002, TestSize.Level1) {
+  /**
+   * @tc.steps1: create canvas and polygonPaintProperty object.
+   */
+  CallBack(canvas);
+  NG::PolygonPaintProperty polygonPaintProperty;
 
-    /**
-     * @tc.steps2: Add START_POINT and END_POINT element to the shape_Point.
-     * @tc.steps2: UpdatePoints with shape_Point and UpdateStrokeWidth with TEST.
-     */
-    shape_Point.push_back(START_POINT);
-    shape_Point.push_back(END_POINT);
-    polygonPaintProperty.UpdatePoints(shape_Point);
-    polygonPaintProperty.UpdateStrokeWidth(TEST);
+  /**
+   * @tc.steps2: Add START_POINT and END_POINT element to the shape_Point.
+   * @tc.steps2: UpdatePoints with shape_Point and UpdateStrokeWidth with TEST.
+   */
+  shape_Point.push_back(START_POINT);
+  shape_Point.push_back(END_POINT);
+  polygonPaintProperty.UpdatePoints(shape_Point);
+  polygonPaintProperty.UpdateStrokeWidth(TEST);
 
-    /**
-     * @tc.steps3: call DrawPolygon.
-     * @tc.expected: expect HasStrokeWidth return true.
-     */
-    NG::PolygonPainter::DrawPolygon(canvas, polygonPaintProperty, true);
-    EXPECT_TRUE(polygonPaintProperty.HasStrokeWidth());
-    EXPECT_FALSE(polygonPaintProperty.GetPointsValue().empty());
+  /**
+   * @tc.steps3: call DrawPolygon.
+   * @tc.expected: expect HasStrokeWidth return true.
+   */
+  NG::PolygonPainter::DrawPolygon(canvas, polygonPaintProperty, true);
+  EXPECT_TRUE(polygonPaintProperty.HasStrokeWidth());
+  EXPECT_FALSE(polygonPaintProperty.GetPointsValue().empty());
 }
 } // namespace OHOS::Ace

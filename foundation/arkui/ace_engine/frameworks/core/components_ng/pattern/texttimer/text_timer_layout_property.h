@@ -26,72 +26,72 @@ namespace OHOS::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT TextTimerLayoutProperty : public TextLayoutProperty {
-    DECLARE_ACE_TYPE(TextTimerLayoutProperty, TextLayoutProperty);
+  DECLARE_ACE_TYPE(TextTimerLayoutProperty, TextLayoutProperty);
 
 public:
-    TextTimerLayoutProperty() = default;
+  TextTimerLayoutProperty() = default;
 
-    ~TextTimerLayoutProperty() override = default;
+  ~TextTimerLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<TextTimerLayoutProperty>();
-        TextLayoutProperty::Clone(value);
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propFormat_ = CloneFormat();
-        value->propIsCountDown_ = CloneIsCountDown();
-        value->propInputCount_ = CloneInputCount();
-        value->propFontSize_ = CloneFontSize();
-        value->propTextColor_ = CloneTextColor();
-        value->propItalicFontStyle_ = CloneItalicFontStyle();
-        value->propFontWeight_ = CloneFontWeight();
-        value->propFontFamily_ = CloneFontFamily();
-        value->propTextShadow_ = CloneTextShadow();
-        return value;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<TextTimerLayoutProperty>();
+    TextLayoutProperty::Clone(value);
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propFormat_ = CloneFormat();
+    value->propIsCountDown_ = CloneIsCountDown();
+    value->propInputCount_ = CloneInputCount();
+    value->propFontSize_ = CloneFontSize();
+    value->propTextColor_ = CloneTextColor();
+    value->propItalicFontStyle_ = CloneItalicFontStyle();
+    value->propFontWeight_ = CloneFontWeight();
+    value->propFontFamily_ = CloneFontFamily();
+    value->propTextShadow_ = CloneTextShadow();
+    return value;
+  }
 
-    void Reset() override
-    {
-        TextLayoutProperty::Reset();
-        ResetFormat();
-        ResetIsCountDown();
-        ResetInputCount();
-        ResetFontSize();
-        ResetTextColor();
-        ResetItalicFontStyle();
-        ResetFontWeight();
-        ResetFontFamily();
-    }
+  void Reset() override {
+    TextLayoutProperty::Reset();
+    ResetFormat();
+    ResetIsCountDown();
+    ResetInputCount();
+    ResetFontSize();
+    ResetTextColor();
+    ResetItalicFontStyle();
+    ResetFontWeight();
+    ResetFontFamily();
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP_AND_USING_CALLBACK(Format, std::string, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP_AND_USING_CALLBACK(IsCountDown, bool, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP_AND_USING_CALLBACK(InputCount, double, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FontSize, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TextColor, Color, PROPERTY_UPDATE_MEASURE_SELF);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ItalicFontStyle, Ace::FontStyle, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FontWeight, FontWeight, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FontFamily, std::vector<std::string>, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TextShadow, std::vector<Shadow>, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP_AND_USING_CALLBACK(
+      Format, std::string, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP_AND_USING_CALLBACK(
+      IsCountDown, bool, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP_AND_USING_CALLBACK(
+      InputCount, double, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FontSize, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TextColor, Color,
+                                         PROPERTY_UPDATE_MEASURE_SELF);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ItalicFontStyle, Ace::FontStyle,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FontWeight, FontWeight,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FontFamily, std::vector<std::string>,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TextShadow, std::vector<Shadow>,
+                                         PROPERTY_UPDATE_MEASURE);
 
 private:
-    void ResetCount();
-    void OnFormatUpdate(const std::string& formateStr)
-    {
-        ResetCount();
-    }
+  void ResetCount();
+  void OnFormatUpdate(const std::string &formateStr) { ResetCount(); }
 
-    void OnIsCountDownUpdate(bool isCountDown)
-    {
-        ResetCount();
-    }
+  void OnIsCountDownUpdate(bool isCountDown) { ResetCount(); }
 
-    void OnInputCountUpdate(double inputCountUpdate)
-    {
-        ResetCount();
-    }
-    ACE_DISALLOW_COPY_AND_MOVE(TextTimerLayoutProperty);
+  void OnInputCountUpdate(double inputCountUpdate) { ResetCount(); }
+  ACE_DISALLOW_COPY_AND_MOVE(TextTimerLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 

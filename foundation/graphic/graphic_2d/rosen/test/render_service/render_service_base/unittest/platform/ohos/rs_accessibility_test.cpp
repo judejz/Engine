@@ -22,10 +22,10 @@ namespace OHOS {
 namespace Rosen {
 class RRSAccessibilityTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RRSAccessibilityTest::SetUpTestCase() {}
@@ -34,14 +34,14 @@ void RRSAccessibilityTest::SetUp() {}
 void RRSAccessibilityTest::TearDown() {}
 /**
  * @tc.name: ListenHighContrastChangeTest
- * @tc.desc: Verify function GetInstance and ListenHighContrastChange and ListenHighContrast
+ * @tc.desc: Verify function GetInstance and ListenHighContrastChange and
+ * ListenHighContrast
  * @tc.type:FUNC
  * @tc.require: issueI9TOXM
  */
-HWTEST_F(RRSAccessibilityTest, ListenHighContrastChangeTest, TestSize.Level1)
-{
-    RSAccessibility::OnHighContrastChange callback;
-    RSAccessibility::GetInstance().ListenHighContrastChange(callback);
+HWTEST_F(RRSAccessibilityTest, ListenHighContrastChangeTest, TestSize.Level1) {
+  RSAccessibility::OnHighContrastChange callback;
+  RSAccessibility::GetInstance().ListenHighContrastChange(callback);
 }
 } // namespace Rosen
 } // namespace OHOS

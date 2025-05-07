@@ -28,21 +28,25 @@ namespace OHOS::Ace::Framework {
 
 class JsiTimerModule {
 public:
-    JsiTimerModule() = default;
-    ~JsiTimerModule() = default;
-    static JsiTimerModule* GetInstance();
-    void InitTimerModule(const shared_ptr<JsRuntime>& runtime, shared_ptr<JsValue>& moduleObj);
-    uint32_t AddCallBack(const shared_ptr<JsValue>& func, const std::vector<shared_ptr<JsValue>>& params);
-    void RemoveCallBack(uint32_t callBackId);
-    bool GetCallBack(uint32_t callBackId, shared_ptr<JsValue>& func, std::vector<shared_ptr<JsValue>>& params);
+  JsiTimerModule() = default;
+  ~JsiTimerModule() = default;
+  static JsiTimerModule *GetInstance();
+  void InitTimerModule(const shared_ptr<JsRuntime> &runtime,
+                       shared_ptr<JsValue> &moduleObj);
+  uint32_t AddCallBack(const shared_ptr<JsValue> &func,
+                       const std::vector<shared_ptr<JsValue>> &params);
+  void RemoveCallBack(uint32_t callBackId);
+  bool GetCallBack(uint32_t callBackId, shared_ptr<JsValue> &func,
+                   std::vector<shared_ptr<JsValue>> &params);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(JsiTimerModule);
+  ACE_DISALLOW_COPY_AND_MOVE(JsiTimerModule);
 
-    mutable std::mutex moduleMutex_;
-    uint32_t callBackId_ = 0;
-    std::unordered_map<uint32_t, shared_ptr<JsValue>> callBackFuncMap_;
-    std::unordered_map<uint32_t, std::vector<shared_ptr<JsValue>>> callBackParamsMap_;
+  mutable std::mutex moduleMutex_;
+  uint32_t callBackId_ = 0;
+  std::unordered_map<uint32_t, shared_ptr<JsValue>> callBackFuncMap_;
+  std::unordered_map<uint32_t, std::vector<shared_ptr<JsValue>>>
+      callBackParamsMap_;
 };
 
 } // namespace OHOS::Ace::Framework

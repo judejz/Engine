@@ -19,29 +19,26 @@
 #include "core/components_ng/layout/layout_property.h"
 
 namespace OHOS::Ace::NG {
-    
+
 class ACE_EXPORT LoadingProgressLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(LoadingProgressLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(LoadingProgressLayoutProperty, LayoutProperty);
 
 public:
-    LoadingProgressLayoutProperty() = default;
+  LoadingProgressLayoutProperty() = default;
 
-    ~LoadingProgressLayoutProperty() override = default;
+  ~LoadingProgressLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<LoadingProgressLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        return value;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<LoadingProgressLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    return value;
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-    }
+  void Reset() override { LayoutProperty::Reset(); }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(LoadingProgressLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(LoadingProgressLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 

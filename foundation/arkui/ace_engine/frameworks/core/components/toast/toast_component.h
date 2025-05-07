@@ -29,23 +29,26 @@
 namespace OHOS::Ace {
 using ToastAnimationCallback = std::function<void()>;
 class ToastComponent final : public Singleton<ToastComponent> {
-    DECLARE_SINGLETON(ToastComponent);
+  DECLARE_SINGLETON(ToastComponent);
 
 public:
-    void Show(const RefPtr<PipelineContext>& context, const std::string& message, int32_t duration,
-        const std::string& bottom, bool isRightToLeft);
-    void SetToastStopListenerCallback(std::function<void()>&& stopCallback);
+  void Show(const RefPtr<PipelineContext> &context, const std::string &message,
+            int32_t duration, const std::string &bottom, bool isRightToLeft);
+  void SetToastStopListenerCallback(std::function<void()> &&stopCallback);
 
 private:
-    static int32_t GenerateNextToastId();
-    void BuildToastContent(const RefPtr<TextComponent>& text, const RefPtr<ToastTheme>& toastTheme);
-    void BuildPackageBox(const RefPtr<PipelineContext>& context, const RefPtr<BoxComponent>& box,
-        const RefPtr<TextComponent>& text, const RefPtr<ToastTheme>& toastTheme);
-    void InitToastAnimation();
+  static int32_t GenerateNextToastId();
+  void BuildToastContent(const RefPtr<TextComponent> &text,
+                         const RefPtr<ToastTheme> &toastTheme);
+  void BuildPackageBox(const RefPtr<PipelineContext> &context,
+                       const RefPtr<BoxComponent> &box,
+                       const RefPtr<TextComponent> &text,
+                       const RefPtr<ToastTheme> &toastTheme);
+  void InitToastAnimation();
 
-    TweenOption tweenOption_;
-    float toastDurationTime_ = 0.0f;
-    ToastAnimationCallback stopCallback_;
+  TweenOption tweenOption_;
+  float toastDurationTime_ = 0.0f;
+  ToastAnimationCallback stopCallback_;
 };
 
 } // namespace OHOS::Ace

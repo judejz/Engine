@@ -30,49 +30,51 @@ class Animator;
 class TweenElement;
 
 enum class TransitionOptionType {
-    TRANSITION_IN,
-    TRANSITION_OUT,
-    TRANSITION_SHARED_IN,
-    TRANSITION_SHARED_OUT,
+  TRANSITION_IN,
+  TRANSITION_OUT,
+  TRANSITION_SHARED_IN,
+  TRANSITION_SHARED_OUT,
 };
 
 class TransitionElement : public ComposedElement {
-    DECLARE_ACE_TYPE(TransitionElement, ComposedElement);
+  DECLARE_ACE_TYPE(TransitionElement, ComposedElement);
 
 public:
-    explicit TransitionElement(const ComposeId& id) : ComposedElement(id) {}
-    ~TransitionElement() override = default;
+  explicit TransitionElement(const ComposeId &id) : ComposedElement(id) {}
+  ~TransitionElement() override = default;
 
-    void Update() override;
-    void PerformBuild() override;
-    void SetController(const RefPtr<Animator>& controller);
-    RefPtr<Animator> GetController() const;
-    void SetTouchable(bool enable);
-    void SetWrapHidden(bool hidden);
-    void AddPreFlush();
-    void SkipPostFlush();
-    void SwitchTransitionOption(TransitionOptionType direction, bool needApplyOption = false);
-    void SetTransition(const TweenOption& inOption, const TweenOption& outOption);
-    void SetSharedTransition(const TweenOption& inOption, const TweenOption& outOption);
-    RefPtr<Element> GetContentElement() const;
-    void ResetPageTransitionAnimation() const;
+  void Update() override;
+  void PerformBuild() override;
+  void SetController(const RefPtr<Animator> &controller);
+  RefPtr<Animator> GetController() const;
+  void SetTouchable(bool enable);
+  void SetWrapHidden(bool hidden);
+  void AddPreFlush();
+  void SkipPostFlush();
+  void SwitchTransitionOption(TransitionOptionType direction,
+                              bool needApplyOption = false);
+  void SetTransition(const TweenOption &inOption, const TweenOption &outOption);
+  void SetSharedTransition(const TweenOption &inOption,
+                           const TweenOption &outOption);
+  RefPtr<Element> GetContentElement() const;
+  void ResetPageTransitionAnimation() const;
 
 protected:
-    RefPtr<Component> BuildChild() override;
+  RefPtr<Component> BuildChild() override;
 
 private:
-    RefPtr<TweenElement> GetChildTween() const;
-    RefPtr<BoxBaseElement> GetChildBox() const;
-    RefPtr<DisplayElement> GetChildDisplay() const;
-    RefPtr<TransformElement> GetChildTransform() const;
-    void ReplaceAnimation(TweenOption& transitionOption);
-    void ApplyAnimation(TweenOption& transitionOption);
+  RefPtr<TweenElement> GetChildTween() const;
+  RefPtr<BoxBaseElement> GetChildBox() const;
+  RefPtr<DisplayElement> GetChildDisplay() const;
+  RefPtr<TransformElement> GetChildTransform() const;
+  void ReplaceAnimation(TweenOption &transitionOption);
+  void ApplyAnimation(TweenOption &transitionOption);
 
-    RefPtr<Animator> controller_;
-    TweenOption transitionOption_;
-    bool hasBuildChild_ = false;
+  RefPtr<Animator> controller_;
+  TweenOption transitionOption_;
+  bool hasBuildChild_ = false;
 
-    std::map<TransitionOptionType, TweenOption> optionMap_;
+  std::map<TransitionOptionType, TweenOption> optionMap_;
 };
 
 } // namespace OHOS::Ace

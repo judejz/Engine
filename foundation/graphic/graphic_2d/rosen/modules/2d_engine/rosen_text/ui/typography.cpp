@@ -18,112 +18,83 @@
 #include "rosen_text/properties/typography_txt.h"
 
 namespace rosen {
-Typography::Typography()
-{
-    typography_ = std::make_unique<TypographyTxt>();
+Typography::Typography() { typography_ = std::make_unique<TypographyTxt>(); }
+
+void Typography::Init(
+    std::shared_ptr<TypographyCreateBase> TypographyCreateBase_) {
+  typography_->Init(TypographyCreateBase_);
 }
 
-void Typography::Init(std::shared_ptr<TypographyCreateBase> TypographyCreateBase_)
-{
-    typography_->Init(TypographyCreateBase_);
+double Typography::GetMaxWidth() { return typography_->GetMaxWidth(); }
+
+double Typography::GetHeight() { return typography_->GetHeight(); }
+
+double Typography::GetLongestLine() { return typography_->GetLongestLine(); }
+
+double Typography::GetMinIntrinsicWidth() {
+  return typography_->GetMinIntrinsicWidth();
 }
 
-double Typography::GetMaxWidth()
-{
-    return typography_->GetMaxWidth();
+double Typography::GetMaxIntrinsicWidth() {
+  return typography_->GetMaxIntrinsicWidth();
 }
 
-double Typography::GetHeight()
-{
-    return typography_->GetHeight();
+double Typography::GetAlphabeticBaseline() {
+  return typography_->GetAlphabeticBaseline();
 }
 
-double Typography::GetLongestLine()
-{
-    return typography_->GetLongestLine();
+double Typography::GetIdeographicBaseline() {
+  return typography_->GetIdeographicBaseline();
 }
 
-double Typography::GetMinIntrinsicWidth()
-{
-    return typography_->GetMinIntrinsicWidth();
+bool Typography::DidExceedMaxLines() {
+  return typography_->DidExceedMaxLines();
 }
 
-double Typography::GetMaxIntrinsicWidth()
-{
-    return typography_->GetMaxIntrinsicWidth();
+void Typography::Layout(double width) { typography_->Layout(width); }
+
+void Typography::Paint(Canvas *canvas, double x, double y) {
+  typography_->Paint(canvas, x, y);
 }
 
-double Typography::GetAlphabeticBaseline()
-{
-    return typography_->GetAlphabeticBaseline();
+std::vector<TypographyProperties::TextBox>
+Typography::GetRectsForRange(size_t start, size_t end,
+                             TypographyProperties::RectHeightStyle heightStyle,
+                             TypographyProperties::RectWidthStyle widthStyle) {
+  return typography_->GetRectsForRange(start, end, heightStyle, widthStyle);
 }
 
-double Typography::GetIdeographicBaseline()
-{
-    return typography_->GetIdeographicBaseline();
+std::vector<TypographyProperties::TextBox>
+Typography::GetRectsForPlaceholders() {
+  return typography_->GetRectsForPlaceholders();
 }
 
-bool Typography::DidExceedMaxLines()
-{
-    return typography_->DidExceedMaxLines();
+TypographyProperties::PositionAndAffinity
+Typography::GetGlyphPositionAtCoordinate(double dx, double dy) {
+  return typography_->GetGlyphPositionAtCoordinate(dx, dy);
 }
 
-void Typography::Layout(double width)
-{
-    typography_->Layout(width);
+TypographyProperties::PositionAndAffinity
+Typography::GetGlyphPositionAtCoordinateWithCluster(double dx, double dy) {
+  return typography_->GetGlyphPositionAtCoordinateWithCluster(dx, dy);
 }
 
-void Typography::Paint(Canvas* canvas, double x, double y)
-{
-    typography_->Paint(canvas, x, y);
+TypographyProperties::Range<size_t> Typography::GetWordBoundary(size_t offset) {
+  return typography_->GetWordBoundary(offset);
 }
 
-std::vector<TypographyProperties::TextBox> Typography::GetRectsForRange(
-    size_t start,
-    size_t end,
-    TypographyProperties::RectHeightStyle heightStyle,
-    TypographyProperties::RectWidthStyle widthStyle)
-{
-    return typography_->GetRectsForRange(start, end, heightStyle, widthStyle);
+TypographyProperties::Range<size_t>
+Typography::GetActualTextRange(int lineNumber, bool includeSpaces) {
+  return typography_->GetActualTextRange(lineNumber, includeSpaces);
 }
 
-std::vector<TypographyProperties::TextBox> Typography::GetRectsForPlaceholders()
-{
-    return  typography_->GetRectsForPlaceholders();
+size_t Typography::GetLineCount() { return typography_->GetLineCount(); }
+
+double Typography::GetLineHeight(int lineNumber) {
+  return typography_->GetLineHeight();
 }
 
-TypographyProperties::PositionAndAffinity Typography::GetGlyphPositionAtCoordinate(double dx, double dy)
-{
-    return typography_->GetGlyphPositionAtCoordinate(dx, dy);
-}
-
-TypographyProperties::PositionAndAffinity Typography::GetGlyphPositionAtCoordinateWithCluster(double dx, double dy)
-{
-    return typography_->GetGlyphPositionAtCoordinateWithCluster(dx, dy);
-}
-
-TypographyProperties::Range<size_t> Typography::GetWordBoundary(size_t offset)
-{
-    return typography_->GetWordBoundary(offset);
-}
-
-TypographyProperties::Range<size_t> Typography::GetActualTextRange(int lineNumber, bool includeSpaces)
-{
-    return typography_->GetActualTextRange(lineNumber, includeSpaces);
-}
-
-size_t Typography::GetLineCount()
-{
-    return typography_->GetLineCount();
-}
-
-double Typography::GetLineHeight(int lineNumber)
-{
-    return typography_->GetLineHeight();
-}
-
-double Typography::GetLineWidth(int lineNumber)
-{
-    return typography_->GetLineWidth();
+double Typography::GetLineWidth(int lineNumber) {
+  return typography_->GetLineWidth();
 }
 } // namespace rosen

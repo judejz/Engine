@@ -18,19 +18,17 @@
 #include "unicode/uchar.h"
 
 namespace OHOS::Ace::NG {
-bool TextLayoutadapter::IsLeftToRight(int32_t charOfShowingText)
-{
-    UChar32 uCharOfShowingText = charOfShowingText;
-    return u_charDirection(uCharOfShowingText) == UCharDirection::U_LEFT_TO_RIGHT;
+bool TextLayoutadapter::IsLeftToRight(int32_t charOfShowingText) {
+  UChar32 uCharOfShowingText = charOfShowingText;
+  return u_charDirection(uCharOfShowingText) == UCharDirection::U_LEFT_TO_RIGHT;
 }
-bool TextLayoutadapter::IsRightToLeft(int32_t charOfShowingText)
-{
-    UChar32 uCharOfShowingText = charOfShowingText;
-    return u_charDirection(uCharOfShowingText) == UCharDirection::U_RIGHT_TO_LEFT;
+bool TextLayoutadapter::IsRightToLeft(int32_t charOfShowingText) {
+  UChar32 uCharOfShowingText = charOfShowingText;
+  return u_charDirection(uCharOfShowingText) == UCharDirection::U_RIGHT_TO_LEFT;
 }
-bool TextLayoutadapter::IsRightTOLeftArabic(int32_t charOfShowingText)
-{
-    UChar32 uCharOfShowingText = charOfShowingText;
-    return u_charDirection(uCharOfShowingText) == UCharDirection::U_RIGHT_TO_LEFT_ARABIC;
+bool TextLayoutadapter::IsRightTOLeftArabic(int32_t charOfShowingText) {
+  UChar32 uCharOfShowingText = charOfShowingText;
+  return u_charDirection(uCharOfShowingText) ==
+         UCharDirection::U_RIGHT_TO_LEFT_ARABIC;
 }
 } // namespace OHOS::Ace::NG

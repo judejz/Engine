@@ -24,10 +24,10 @@ namespace OHOS::Ace::Framework {
 
 class JSCanvas : public JSViewAbstract, public JSInteractableView {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void OnReady(const JSCallbackInfo& info);
-    static void EnableAnalyzer(bool enable);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void OnReady(const JSCallbackInfo &info);
+  static void EnableAnalyzer(bool enable);
 };
 
 } // namespace OHOS::Ace::Framework

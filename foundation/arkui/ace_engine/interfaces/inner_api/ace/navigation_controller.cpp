@@ -23,26 +23,29 @@
 
 namespace OHOS {
 namespace Ace {
-using GetNavigationControllerFunc = NavigationController* (*)(UIContent*, const char*);
-constexpr char GET_NAVIGATION_CONTROL_FUNC[] = "OHOS_ACE_GetNavigationController";
+using GetNavigationControllerFunc = NavigationController *(*)(UIContent *,
+                                                              const char *);
+constexpr char GET_NAVIGATION_CONTROL_FUNC[] =
+    "OHOS_ACE_GetNavigationController";
 
-NavigationController* NavigationController::GetNavigationController(
-    UIContent* uiContent, const std::string& navigationId)
-{
-    LIBHANDLE handle = LOADLIB(AceForwardCompatibility::GetAceLibName());
-    if (handle == nullptr) {
-        return nullptr;
-    }
+NavigationController *
+NavigationController::GetNavigationController(UIContent *uiContent,
+                                              const std::string &navigationId) {
+  LIBHANDLE handle = LOADLIB(AceForwardCompatibility::GetAceLibName());
+  if (handle == nullptr) {
+    return nullptr;
+  }
 
-    auto entry = reinterpret_cast<GetNavigationControllerFunc>(LOADSYM(handle, GET_NAVIGATION_CONTROL_FUNC));
-    if (entry == nullptr) {
-        FREELIB(handle);
-        return nullptr;
-    }
-
-    auto contain = entry(uiContent, navigationId.c_str());
+  auto entry = reinterpret_cast<GetNavigationControllerFunc>(
+      LOADSYM(handle, GET_NAVIGATION_CONTROL_FUNC));
+  if (entry == nullptr) {
     FREELIB(handle);
-    return contain;
+    return nullptr;
+  }
+
+  auto contain = entry(uiContent, navigationId.c_str());
+  FREELIB(handle);
+  return contain;
 }
 } // namespace Ace
 } // namespace OHOS

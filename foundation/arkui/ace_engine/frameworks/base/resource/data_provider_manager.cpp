@@ -24,96 +24,98 @@
 
 namespace OHOS::Ace {
 
-std::unique_ptr<DataProviderRes> DataProviderManager::GetDataProviderResFromUri(const std::string& uriStr)
-{
-    if (platformImpl_) {
-        return platformImpl_(uriStr);
-    }
+std::unique_ptr<DataProviderRes>
+DataProviderManager::GetDataProviderResFromUri(const std::string &uriStr) {
+  if (platformImpl_) {
+    return platformImpl_(uriStr);
+  }
+  return nullptr;
+}
+
+void *DataProviderManagerStandard::GetDataProviderThumbnailResFromUri(
+    const std::string &uriStr) {
+  InitHelper();
+  std::shared_lock lock(helperMutex_);
+  if (!helper_) {
     return nullptr;
+  }
+  return helper_->QueryThumbnailResFromDataAbility(uriStr);
 }
 
-void* DataProviderManagerStandard::GetDataProviderThumbnailResFromUri(const std::string& uriStr)
-{
-    InitHelper();
-    std::shared_lock lock(helperMutex_);
-    if (!helper_) {
-        return nullptr;
-    }
-    return helper_->QueryThumbnailResFromDataAbility(uriStr);
-}
+std::unique_ptr<DataProviderRes>
+DataProviderManagerStandard::GetDataProviderResFromUri(
+    const std::string &uriStr) {
+  InitHelper();
+  std::shared_lock lock(helperMutex_);
+  if (!helper_) {
+    return nullptr;
+  }
+  auto fd = helper_->OpenFile(uriStr, "r");
+  if (fd == -1) {
+    LOGW("open file %{public}s fail.", uriStr.c_str());
+    return nullptr;
+  }
 
-std::unique_ptr<DataProviderRes> DataProviderManagerStandard::GetDataProviderResFromUri(const std::string& uriStr)
-{
-    InitHelper();
-    std::shared_lock lock(helperMutex_);
-    if (!helper_) {
-        return nullptr;
-    }
-    auto fd = helper_->OpenFile(uriStr, "r");
-    if (fd == -1) {
-        LOGW("open file %{public}s fail.", uriStr.c_str());
-        return nullptr;
-    }
-
-    // get size of file.
-    struct stat statBuf;
-    auto statRes = fstat(fd, &statBuf);
-    if (statRes != 0) {
-        LOGW("get file %{public}s stat fail.", uriStr.c_str());
-        close(fd);
-        return nullptr;
-    }
-    auto size = statBuf.st_size;
-
-    // read file content.
-    auto buffer = std::unique_ptr<void, decltype(&std::free)>(std::malloc(size), std::free);
-    auto readRes = read(fd, buffer.get(), size);
+  // get size of file.
+  struct stat statBuf;
+  auto statRes = fstat(fd, &statBuf);
+  if (statRes != 0) {
+    LOGW("get file %{public}s stat fail.", uriStr.c_str());
     close(fd);
-    if (readRes == -1) {
-        LOGW("read file %{public}s fail.", uriStr.c_str());
-        return nullptr;
-    }
+    return nullptr;
+  }
+  auto size = statBuf.st_size;
 
-    auto result = std::make_unique<DataProviderRes>(std::move(buffer), size);
-    return result;
+  // read file content.
+  auto buffer =
+      std::unique_ptr<void, decltype(&std::free)>(std::malloc(size), std::free);
+  auto readRes = read(fd, buffer.get(), size);
+  close(fd);
+  if (readRes == -1) {
+    LOGW("read file %{public}s fail.", uriStr.c_str());
+    return nullptr;
+  }
+
+  auto result = std::make_unique<DataProviderRes>(std::move(buffer), size);
+  return result;
 }
 
-void DataProviderManagerStandard::InitHelper()
-{
-    {
-        std::shared_lock lock(helperMutex_);
-        if (helper_) {
-            return;
-        }
-    }
-    // creating helper_, need exclusive access
-    std::unique_lock lock(helperMutex_);
-    if (!helper_ && dataAbilityHelperImpl_) {
-        helper_ = dataAbilityHelperImpl_();
-    }
-}
-
-int32_t DataProviderManagerStandard::GetDataProviderFile(const std::string& uriStr, const std::string& mode)
-{
-    InitHelper();
+void DataProviderManagerStandard::InitHelper() {
+  {
     std::shared_lock lock(helperMutex_);
-    CHECK_NULL_RETURN(helper_, -1);
-    return helper_->OpenFile(uriStr, mode);
+    if (helper_) {
+      return;
+    }
+  }
+  // creating helper_, need exclusive access
+  std::unique_lock lock(helperMutex_);
+  if (!helper_ && dataAbilityHelperImpl_) {
+    helper_ = dataAbilityHelperImpl_();
+  }
 }
 
-int32_t DataProviderManagerStandard::ReadMovingPhotoVideo(const std::string &uri)
-{
-    InitHelper();
-    std::shared_lock lock(helperMutex_);
-    CHECK_NULL_RETURN(helper_, -1);
-    return helper_->ReadMovingPhotoVideo(uri);
+int32_t
+DataProviderManagerStandard::GetDataProviderFile(const std::string &uriStr,
+                                                 const std::string &mode) {
+  InitHelper();
+  std::shared_lock lock(helperMutex_);
+  CHECK_NULL_RETURN(helper_, -1);
+  return helper_->OpenFile(uriStr, mode);
 }
 
-std::string DataProviderManagerStandard::GetMovingPhotoImageUri(const std::string& uri)
-{
-    InitHelper();
-    std::shared_lock lock(helperMutex_);
-    CHECK_NULL_RETURN(helper_, "");
-    return helper_->GetMovingPhotoImageUri(uri);
+int32_t
+DataProviderManagerStandard::ReadMovingPhotoVideo(const std::string &uri) {
+  InitHelper();
+  std::shared_lock lock(helperMutex_);
+  CHECK_NULL_RETURN(helper_, -1);
+  return helper_->ReadMovingPhotoVideo(uri);
+}
+
+std::string
+DataProviderManagerStandard::GetMovingPhotoImageUri(const std::string &uri) {
+  InitHelper();
+  std::shared_lock lock(helperMutex_);
+  CHECK_NULL_RETURN(helper_, "");
+  return helper_->GetMovingPhotoImageUri(uri);
 }
 } // namespace OHOS::Ace

@@ -24,26 +24,25 @@ namespace OHOS::Ace::Framework {
 
 class JSPersistent final : public Referenced {
 public:
-    JSPersistent(bool needCrossThread, const std::string& db)
-    {
-        dbFile_ = db;
-        needCrossThread_ = needCrossThread;
-    }
+  JSPersistent(bool needCrossThread, const std::string &db) {
+    dbFile_ = db;
+    needCrossThread_ = needCrossThread;
+  }
 
-    void Set(const JSCallbackInfo& args);
-    void Get(const JSCallbackInfo& args);
-    void Has(const JSCallbackInfo& args);
-    void Delete(const JSCallbackInfo& args);
-    void Clear(const JSCallbackInfo& args);
+  void Set(const JSCallbackInfo &args);
+  void Get(const JSCallbackInfo &args);
+  void Has(const JSCallbackInfo &args);
+  void Delete(const JSCallbackInfo &args);
+  void Clear(const JSCallbackInfo &args);
 
-    static void ConstructorCallback(const JSCallbackInfo& args);
-    static void DestructorCallback(JSPersistent* obj);
+  static void ConstructorCallback(const JSCallbackInfo &args);
+  static void DestructorCallback(JSPersistent *obj);
 
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 
 private:
-    std::string dbFile_;
-    bool needCrossThread_ = false;
+  std::string dbFile_;
+  bool needCrossThread_ = false;
 };
 
 } // namespace OHOS::Ace::Framework

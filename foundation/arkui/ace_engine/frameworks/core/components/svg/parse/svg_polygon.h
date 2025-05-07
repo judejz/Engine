@@ -22,37 +22,34 @@
 namespace OHOS::Ace {
 
 class SvgPolygon : public SvgNode {
-    DECLARE_ACE_TYPE(SvgPolygon, SvgNode);
+  DECLARE_ACE_TYPE(SvgPolygon, SvgNode);
 
 public:
-    explicit SvgPolygon(bool isClose);
-    ~SvgPolygon() override = default;
-    static RefPtr<SvgNode> CreatePolygon();
-    static RefPtr<SvgNode> CreatePolyline();
+  explicit SvgPolygon(bool isClose);
+  ~SvgPolygon() override = default;
+  static RefPtr<SvgNode> CreatePolygon();
+  static RefPtr<SvgNode> CreatePolyline();
 
-    void SetAttr(const std::string& name, const std::string& value) override;
-    RefPtr<RenderNode> CreateRender(
-        const LayoutParam& layoutParam, const RefPtr<SvgBaseDeclaration>& parent, bool useBox = true) override;
-    void AppendChild(const RefPtr<SvgNode>& child) override;
+  void SetAttr(const std::string &name, const std::string &value) override;
+  RefPtr<RenderNode> CreateRender(const LayoutParam &layoutParam,
+                                  const RefPtr<SvgBaseDeclaration> &parent,
+                                  bool useBox = true) override;
+  void AppendChild(const RefPtr<SvgNode> &child) override;
 
-    void Inherit(const RefPtr<SvgBaseDeclaration>& parent) override
-    {
-        component_->Inherit(parent);
-    }
+  void Inherit(const RefPtr<SvgBaseDeclaration> &parent) override {
+    component_->Inherit(parent);
+  }
 
-    RefPtr<Component> GetComponent() const override
-    {
-        return component_;
-    }
+  RefPtr<Component> GetComponent() const override { return component_; }
 
 #ifndef USE_ROSEN_DRAWING
-    SkPath AsPath(const Size& viewPort) const override;
+  SkPath AsPath(const Size &viewPort) const override;
 #else
-    RSPath AsPath(const Size& viewPort) const override;
+  RSPath AsPath(const Size &viewPort) const override;
 #endif
 
 private:
-    RefPtr<SvgPolygonComponent> component_;
+  RefPtr<SvgPolygonComponent> component_;
 };
 
 } // namespace OHOS::Ace

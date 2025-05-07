@@ -18,38 +18,31 @@
 #include "egl_wrapper_display.h"
 #include "wrapper_log.h"
 namespace OHOS {
-EglWrapperObject::EglWrapperObject(EglWrapperDisplay *disp) : display_(disp)
-{
-    WLOGD("");
-    if (display_) {
-        display_->AddObject(this);
-    }
+EglWrapperObject::EglWrapperObject(EglWrapperDisplay *disp) : display_(disp) {
+  WLOGD("");
+  if (display_) {
+    display_->AddObject(this);
+  }
 }
 
-EglWrapperDisplay *EglWrapperObject::GetDisplay()
-{
-    WLOGD("");
-    return display_;
+EglWrapperDisplay *EglWrapperObject::GetDisplay() {
+  WLOGD("");
+  return display_;
 }
 
-EglWrapperObject::~EglWrapperObject()
-{
-    WLOGD("");
+EglWrapperObject::~EglWrapperObject() { WLOGD(""); }
+
+void EglWrapperObject::Destroy() {
+  WLOGD("");
+  if (display_) {
+    display_->RemoveObject(this);
+  }
+
+  delete this;
 }
 
-void EglWrapperObject::Destroy()
-{
-    WLOGD("");
-    if (display_) {
-        display_->RemoveObject(this);
-    }
-
-    delete this;
-}
-
-void EglWrapperObject::Release()
-{
-    WLOGD("");
-    delete this;
+void EglWrapperObject::Release() {
+  WLOGD("");
+  delete this;
 }
 } // namespace OHOS

@@ -23,22 +23,23 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT DataPanelComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(DataPanelComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(DataPanelComposedElement, InspectorComposedElement)
 
 public:
-    explicit DataPanelComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~DataPanelComposedElement() override = default;
+  explicit DataPanelComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~DataPanelComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::unique_ptr<JsonValue> GetValues() const;
-    std::string GetMax() const;
-    std::string GetCloseEffect() const;
-    std::string GetDataPanelType() const;
+  std::unique_ptr<JsonValue> GetValues() const;
+  std::string GetMax() const;
+  std::string GetCloseEffect() const;
+  std::string GetDataPanelType() const;
 
 private:
-    RefPtr<RenderPercentageDataPanel> GetRenderPercentageDataPanel() const;
+  RefPtr<RenderPercentageDataPanel> GetRenderPercentageDataPanel() const;
 };
 
 } // namespace OHOS::Ace::V2

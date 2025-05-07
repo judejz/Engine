@@ -21,120 +21,121 @@
 namespace OHOS {
 namespace AbilityDelegatorJs {
 using namespace OHOS::AbilityRuntime;
-JSAbilityMonitor::JSAbilityMonitor(const std::string &abilityName) : abilityName_(abilityName)
-{}
+JSAbilityMonitor::JSAbilityMonitor(const std::string &abilityName)
+    : abilityName_(abilityName) {}
 
-JSAbilityMonitor::JSAbilityMonitor(const std::string &abilityName, const std::string &moduleName)
-    : abilityName_(abilityName), moduleName_(moduleName)
-{}
+JSAbilityMonitor::JSAbilityMonitor(const std::string &abilityName,
+                                   const std::string &moduleName)
+    : abilityName_(abilityName), moduleName_(moduleName) {}
 
-void JSAbilityMonitor::OnAbilityCreate(const std::weak_ptr<NativeReference> &abilityObj)
-{
-    RESMGR_HILOGI(RESMGR_TAG, "enter");
+void JSAbilityMonitor::OnAbilityCreate(
+    const std::weak_ptr<NativeReference> &abilityObj) {
+  RESMGR_HILOGI(RESMGR_TAG, "enter");
 
-    CallLifecycleCBFunction("onAbilityCreate", abilityObj);
+  CallLifecycleCBFunction("onAbilityCreate", abilityObj);
 
-    RESMGR_HILOGI(RESMGR_TAG, "exit");
+  RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void JSAbilityMonitor::OnAbilityForeground(const std::weak_ptr<NativeReference> &abilityObj)
-{
-    RESMGR_HILOGI(RESMGR_TAG, "enter");
+void JSAbilityMonitor::OnAbilityForeground(
+    const std::weak_ptr<NativeReference> &abilityObj) {
+  RESMGR_HILOGI(RESMGR_TAG, "enter");
 
-    CallLifecycleCBFunction("onAbilityForeground", abilityObj);
+  CallLifecycleCBFunction("onAbilityForeground", abilityObj);
 
-    RESMGR_HILOGI(RESMGR_TAG, "exit");
+  RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void JSAbilityMonitor::OnAbilityBackground(const std::weak_ptr<NativeReference> &abilityObj)
-{
-    RESMGR_HILOGI(RESMGR_TAG, "enter");
+void JSAbilityMonitor::OnAbilityBackground(
+    const std::weak_ptr<NativeReference> &abilityObj) {
+  RESMGR_HILOGI(RESMGR_TAG, "enter");
 
-    CallLifecycleCBFunction("onAbilityBackground", abilityObj);
+  CallLifecycleCBFunction("onAbilityBackground", abilityObj);
 
-    RESMGR_HILOGI(RESMGR_TAG, "exit");
+  RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void JSAbilityMonitor::OnAbilityDestroy(const std::weak_ptr<NativeReference> &abilityObj)
-{
-    RESMGR_HILOGI(RESMGR_TAG, "enter");
+void JSAbilityMonitor::OnAbilityDestroy(
+    const std::weak_ptr<NativeReference> &abilityObj) {
+  RESMGR_HILOGI(RESMGR_TAG, "enter");
 
-    CallLifecycleCBFunction("onAbilityDestroy", abilityObj);
+  CallLifecycleCBFunction("onAbilityDestroy", abilityObj);
 
-    RESMGR_HILOGI(RESMGR_TAG, "exit");
+  RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void JSAbilityMonitor::OnWindowStageCreate(const std::weak_ptr<NativeReference> &abilityObj)
-{
-    RESMGR_HILOGI(RESMGR_TAG, "enter");
+void JSAbilityMonitor::OnWindowStageCreate(
+    const std::weak_ptr<NativeReference> &abilityObj) {
+  RESMGR_HILOGI(RESMGR_TAG, "enter");
 
-    CallLifecycleCBFunction("onWindowStageCreate", abilityObj);
+  CallLifecycleCBFunction("onWindowStageCreate", abilityObj);
 
-    RESMGR_HILOGI(RESMGR_TAG, "exit");
+  RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void JSAbilityMonitor::OnWindowStageRestore(const std::weak_ptr<NativeReference> &abilityObj)
-{
-    RESMGR_HILOGI(RESMGR_TAG, "enter");
+void JSAbilityMonitor::OnWindowStageRestore(
+    const std::weak_ptr<NativeReference> &abilityObj) {
+  RESMGR_HILOGI(RESMGR_TAG, "enter");
 
-    CallLifecycleCBFunction("onWindowStageRestore", abilityObj);
+  CallLifecycleCBFunction("onWindowStageRestore", abilityObj);
 
-    RESMGR_HILOGI(RESMGR_TAG, "exit");
+  RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void JSAbilityMonitor::OnWindowStageDestroy(const std::weak_ptr<NativeReference> &abilityObj)
-{
-    RESMGR_HILOGI(RESMGR_TAG, "enter");
+void JSAbilityMonitor::OnWindowStageDestroy(
+    const std::weak_ptr<NativeReference> &abilityObj) {
+  RESMGR_HILOGI(RESMGR_TAG, "enter");
 
-    CallLifecycleCBFunction("onWindowStageDestroy", abilityObj);
+  CallLifecycleCBFunction("onWindowStageDestroy", abilityObj);
 
-    RESMGR_HILOGI(RESMGR_TAG, "exit");
+  RESMGR_HILOGI(RESMGR_TAG, "exit");
 }
 
-void JSAbilityMonitor::SetJsAbilityMonitor(napi_value jsAbilityMonitor)
-{
-    RESMGR_HILOGI(RESMGR_TAG, "enter");
+void JSAbilityMonitor::SetJsAbilityMonitor(napi_value jsAbilityMonitor) {
+  RESMGR_HILOGI(RESMGR_TAG, "enter");
 
-    napi_ref ref = nullptr;
-    napi_create_reference(env_, jsAbilityMonitor, 1, &ref);
-    jsAbilityMonitor_ = std::unique_ptr<NativeReference>(reinterpret_cast<NativeReference*>(ref));
+  napi_ref ref = nullptr;
+  napi_create_reference(env_, jsAbilityMonitor, 1, &ref);
+  jsAbilityMonitor_ = std::unique_ptr<NativeReference>(
+      reinterpret_cast<NativeReference *>(ref));
 }
 
-napi_value JSAbilityMonitor::CallLifecycleCBFunction(const std::string &functionName,
-    const std::weak_ptr<NativeReference> &abilityObj)
-{
-    if (functionName.empty()) {
-        RESMGR_HILOGE(RESMGR_TAG, "Invalid function name");
-        return nullptr;
-    }
+napi_value JSAbilityMonitor::CallLifecycleCBFunction(
+    const std::string &functionName,
+    const std::weak_ptr<NativeReference> &abilityObj) {
+  if (functionName.empty()) {
+    RESMGR_HILOGE(RESMGR_TAG, "Invalid function name");
+    return nullptr;
+  }
 
-    if (!jsAbilityMonitor_) {
-        RESMGR_HILOGE(RESMGR_TAG, "Invalid jsAbilityMonitor");
-        return nullptr;
-    }
+  if (!jsAbilityMonitor_) {
+    RESMGR_HILOGE(RESMGR_TAG, "Invalid jsAbilityMonitor");
+    return nullptr;
+  }
 
-    napi_value obj = jsAbilityMonitor_->GetNapiValue();
-    if (obj == nullptr) {
-        RESMGR_HILOGE(RESMGR_TAG, "Failed to get object");
-        return nullptr;
-    }
+  napi_value obj = jsAbilityMonitor_->GetNapiValue();
+  if (obj == nullptr) {
+    RESMGR_HILOGE(RESMGR_TAG, "Failed to get object");
+    return nullptr;
+  }
 
-    napi_value method = nullptr;
-    napi_get_named_property(env_, obj, functionName.data(), &method);
-    if (method == nullptr) {
-        RESMGR_HILOGE(RESMGR_TAG, "Failed to get %{public}s from object", functionName.data());
-        return nullptr;
-    }
+  napi_value method = nullptr;
+  napi_get_named_property(env_, obj, functionName.data(), &method);
+  if (method == nullptr) {
+    RESMGR_HILOGE(RESMGR_TAG, "Failed to get %{public}s from object",
+                  functionName.data());
+    return nullptr;
+  }
 
-    auto nativeAbilityObj = CreateJsNull(env_);
-    if (!abilityObj.expired()) {
-        nativeAbilityObj = abilityObj.lock()->GetNapiValue();
-    }
+  auto nativeAbilityObj = CreateJsNull(env_);
+  if (!abilityObj.expired()) {
+    nativeAbilityObj = abilityObj.lock()->GetNapiValue();
+  }
 
-    napi_value argv[] = { nativeAbilityObj };
-    napi_value callResult = nullptr;
-    napi_call_function(env_, obj, method, ArraySize(argv), argv, &callResult);
-    return callResult;
+  napi_value argv[] = {nativeAbilityObj};
+  napi_value callResult = nullptr;
+  napi_call_function(env_, obj, method, ArraySize(argv), argv, &callResult);
+  return callResult;
 }
-}  // namespace AbilityDelegatorJs
-}  // namespace OHOS
+} // namespace AbilityDelegatorJs
+} // namespace OHOS

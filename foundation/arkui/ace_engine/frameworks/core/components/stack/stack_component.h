@@ -28,78 +28,51 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT StackComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(StackComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(StackComponent, ComponentGroup);
 
 public:
-    StackComponent(
-        const Alignment& align, StackFit fit, Overflow overflow, const std::list<RefPtr<Component>>& children)
-        : ComponentGroup(children), align_(align), fit_(fit), overflow_(overflow)
-    {}
-    ~StackComponent() override = default;
+  StackComponent(const Alignment &align, StackFit fit, Overflow overflow,
+                 const std::list<RefPtr<Component>> &children)
+      : ComponentGroup(children), align_(align), fit_(fit),
+        overflow_(overflow) {}
+  ~StackComponent() override = default;
 
-    RefPtr<Element> CreateElement() override
-    {
-        return AceType::MakeRefPtr<StackElement>();
-    }
+  RefPtr<Element> CreateElement() override {
+    return AceType::MakeRefPtr<StackElement>();
+  }
 
-    RefPtr<RenderNode> CreateRenderNode() override
-    {
-        return RenderStack::Create();
-    }
+  RefPtr<RenderNode> CreateRenderNode() override {
+    return RenderStack::Create();
+  }
 
-    const Alignment& GetAlignment() const
-    {
-        return align_;
-    }
+  const Alignment &GetAlignment() const { return align_; }
 
-    void SetAlignment(const Alignment& align)
-    {
-        align_ = align;
-    }
+  void SetAlignment(const Alignment &align) { align_ = align; }
 
-    StackFit GetStackFit() const
-    {
-        return fit_;
-    }
+  StackFit GetStackFit() const { return fit_; }
 
-    void SetStackFit(StackFit fit)
-    {
-        fit_ = fit;
-    }
+  void SetStackFit(StackFit fit) { fit_ = fit; }
 
-    Overflow GetOverflow() const
-    {
-        return overflow_;
-    }
+  Overflow GetOverflow() const { return overflow_; }
 
-    void SetOverflow(Overflow overflow)
-    {
-        overflow_ = overflow;
-    }
+  void SetOverflow(Overflow overflow) { overflow_ = overflow; }
 
-    MainStackSize GetMainStackSize() const
-    {
-        return mainStackSize_;
-    }
+  MainStackSize GetMainStackSize() const { return mainStackSize_; }
 
-    void SetMainStackSize(MainStackSize mainStackSize)
-    {
-        mainStackSize_ = mainStackSize;
-    }
+  void SetMainStackSize(MainStackSize mainStackSize) {
+    mainStackSize_ = mainStackSize;
+  }
 
-    bool HasNavigationBar() const
-    {
-        return navigationBar_ != nullptr;
-    }
+  bool HasNavigationBar() const { return navigationBar_ != nullptr; }
 
-    void SetNavigationBar(const RefPtr<Component>& navigationBar);
+  void SetNavigationBar(const RefPtr<Component> &navigationBar);
 
 private:
-    Alignment align_;
-    StackFit fit_ { StackFit::KEEP };
-    Overflow overflow_ { Overflow::CLIP };
-    MainStackSize mainStackSize_ { MainStackSize::NORMAL };
-    RefPtr<Component> navigationBar_;
+  Alignment align_;
+  StackFit fit_{StackFit::KEEP};
+  Overflow overflow_{Overflow::CLIP};
+  MainStackSize mainStackSize_{MainStackSize::NORMAL};
+  RefPtr<Component> navigationBar_;
 };
 
 } // namespace OHOS::Ace

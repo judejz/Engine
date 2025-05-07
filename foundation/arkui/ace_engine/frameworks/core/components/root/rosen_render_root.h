@@ -21,21 +21,19 @@
 namespace OHOS::Ace {
 
 class RosenRenderRoot : public RenderRoot {
-    DECLARE_ACE_TYPE(RosenRenderRoot, RenderRoot);
+  DECLARE_ACE_TYPE(RosenRenderRoot, RenderRoot);
 
 public:
-    RosenRenderRoot() = default;
-    ~RosenRenderRoot() override = default;
+  RosenRenderRoot() = default;
+  ~RosenRenderRoot() override = default;
 
-    std::shared_ptr<RSNode> CreateRSNode() const override;
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void FinishRender(const std::unique_ptr<DrawDelegate>& delegate, const Rect& dirty) override;
-    void SyncGeometryProperties() override;
+  std::shared_ptr<RSNode> CreateRSNode() const override;
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void FinishRender(const std::unique_ptr<DrawDelegate> &delegate,
+                    const Rect &dirty) override;
+  void SyncGeometryProperties() override;
 
-    BridgeType GetBridgeType() const override
-    {
-        return BridgeType::ROSEN;
-    }
+  BridgeType GetBridgeType() const override { return BridgeType::ROSEN; }
 
 private:
 };

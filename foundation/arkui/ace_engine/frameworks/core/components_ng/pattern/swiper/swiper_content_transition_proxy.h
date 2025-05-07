@@ -26,77 +26,55 @@
 namespace OHOS::Ace {
 
 class SwiperContentTransitionProxy : public AceType {
-    DECLARE_ACE_TYPE(SwiperContentTransitionProxy, AceType);
+  DECLARE_ACE_TYPE(SwiperContentTransitionProxy, AceType);
 
 public:
-    int32_t GetSelectedIndex() const
-    {
-        return selectedIndex_;
-    }
+  int32_t GetSelectedIndex() const { return selectedIndex_; }
 
-    void SetSelectedIndex(int32_t selectedIndex)
-    {
-        selectedIndex_ = selectedIndex;
-    }
+  void SetSelectedIndex(int32_t selectedIndex) {
+    selectedIndex_ = selectedIndex;
+  }
 
-    int32_t GetIndex() const
-    {
-        return index_;
-    }
+  int32_t GetIndex() const { return index_; }
 
-    void SetIndex(int32_t index)
-    {
-        index_ = index;
-    }
+  void SetIndex(int32_t index) { index_ = index; }
 
-    float GetPosition() const
-    {
-        return position_;
-    }
+  float GetPosition() const { return position_; }
 
-    void SetPosition(float position)
-    {
-        position_ = position;
-    }
+  void SetPosition(float position) { position_ = position; }
 
-    float GetMainAxisLength() const
-    {
-        return mainAxisLength_;
-    }
+  float GetMainAxisLength() const { return mainAxisLength_; }
 
-    void SetMainAxisLength(float mainAxisLength)
-    {
-        mainAxisLength_ = mainAxisLength;
-    }
+  void SetMainAxisLength(float mainAxisLength) {
+    mainAxisLength_ = mainAxisLength;
+  }
 
-    void FinishTransition()
-    {
-        if (finishTransitionEvent_) {
-            auto event = *finishTransitionEvent_;
-            event();
-        }
+  void FinishTransition() {
+    if (finishTransitionEvent_) {
+      auto event = *finishTransitionEvent_;
+      event();
     }
+  }
 
-    void SetFinishTransitionEvent(std::function<void()>&& event)
-    {
-        if (!finishTransitionEvent_) {
-            finishTransitionEvent_ = std::make_shared<std::function<void()>>(event);
-        } else {
-            (*finishTransitionEvent_).swap(event);
-        }
+  void SetFinishTransitionEvent(std::function<void()> &&event) {
+    if (!finishTransitionEvent_) {
+      finishTransitionEvent_ = std::make_shared<std::function<void()>>(event);
+    } else {
+      (*finishTransitionEvent_).swap(event);
     }
+  }
 
 private:
-    int32_t selectedIndex_ = 0;
-    int32_t index_ = 0;
-    float position_ = 0.0f;
-    float mainAxisLength_ = 0.0f;
-    std::shared_ptr<std::function<void()>> finishTransitionEvent_;
+  int32_t selectedIndex_ = 0;
+  int32_t index_ = 0;
+  float position_ = 0.0f;
+  float mainAxisLength_ = 0.0f;
+  std::shared_ptr<std::function<void()>> finishTransitionEvent_;
 };
 
 struct SwiperContentAnimatedTransition {
-    int32_t timeout = 0;
-    std::function<void(const RefPtr<SwiperContentTransitionProxy>&)> transition;
+  int32_t timeout = 0;
+  std::function<void(const RefPtr<SwiperContentTransitionProxy> &)> transition;
 };
 
 } // namespace OHOS::Ace

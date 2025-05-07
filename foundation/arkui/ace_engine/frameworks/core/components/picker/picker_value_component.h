@@ -23,54 +23,44 @@
 namespace OHOS::Ace {
 
 class PickerValueComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(PickerValueComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(PickerValueComponent, SoleChildComponent);
 
 public:
-    explicit PickerValueComponent(const PickerValueCallback& clickCallback)
-    {
-        clickCallback_ = clickCallback;
-        option_ = AceType::MakeRefPtr<PickerOptionComponent>();
-        option_->SetSelected(false);
-        option_->SetAutoLayout(true);
-        SetChild(option_);
+  explicit PickerValueComponent(const PickerValueCallback &clickCallback) {
+    clickCallback_ = clickCallback;
+    option_ = AceType::MakeRefPtr<PickerOptionComponent>();
+    option_->SetSelected(false);
+    option_->SetAutoLayout(true);
+    SetChild(option_);
+  }
+
+  ~PickerValueComponent() override = default;
+
+  RefPtr<RenderNode> CreateRenderNode() override {
+    return AceType::MakeRefPtr<RenderPickerValue>(clickCallback_);
+  }
+  RefPtr<Element> CreateElement() override {
+    return AceType::MakeRefPtr<PickerValueElement>();
+  }
+
+  const std::string &GetText() const { return option_->GetText(); }
+  void SetText(const std::string &value) { option_->SetText(value); }
+
+  void SetTheme(const RefPtr<PickerTheme> &value) {
+    if (!value) {
+      LOGE("input value is null.");
+      return;
     }
 
-    ~PickerValueComponent() override = default;
-
-    RefPtr<RenderNode> CreateRenderNode() override
-    {
-        return AceType::MakeRefPtr<RenderPickerValue>(clickCallback_);
-    }
-    RefPtr<Element> CreateElement() override
-    {
-        return AceType::MakeRefPtr<PickerValueElement>();
-    }
-
-    const std::string& GetText() const
-    {
-        return option_->GetText();
-    }
-    void SetText(const std::string& value)
-    {
-        option_->SetText(value);
-    }
-
-    void SetTheme(const RefPtr<PickerTheme>& value)
-    {
-        if (!value) {
-            LOGE("input value is null.");
-            return;
-        }
-
-        value->SetOptionStyle(true, false, value->GetOptionStyle(false, false));
-        value->SetOptionDecoration(false, AceType::MakeRefPtr<Decoration>());
-        option_->SetTheme(value);
-        option_->SetTextDirection(GetTextDirection());
-    }
+    value->SetOptionStyle(true, false, value->GetOptionStyle(false, false));
+    value->SetOptionDecoration(false, AceType::MakeRefPtr<Decoration>());
+    option_->SetTheme(value);
+    option_->SetTextDirection(GetTextDirection());
+  }
 
 private:
-    RefPtr<PickerOptionComponent> option_;
-    PickerValueCallback clickCallback_;
+  RefPtr<PickerOptionComponent> option_;
+  PickerValueCallback clickCallback_;
 };
 
 } // namespace OHOS::Ace

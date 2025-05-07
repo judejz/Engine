@@ -20,40 +20,40 @@
 #include "base/network/download_manager.h"
 
 namespace OHOS::Ace {
-using CreateDownloadManagerFunc = DownloadManager* (*)();
+using CreateDownloadManagerFunc = DownloadManager *(*)();
 std::unique_ptr<DownloadManager> DownloadManager::instance_ = nullptr;
 std::mutex DownloadManager::mutex_;
-constexpr char CREATE_DOWNLOAD_MANAGER_FUNC[] = "OHOS_ACE_CreateDownloadManager";
+constexpr char CREATE_DOWNLOAD_MANAGER_FUNC[] =
+    "OHOS_ACE_CreateDownloadManager";
 constexpr char ACE_NET_WORK_NAME[] = "libace_network.z.so";
 
-DownloadManager* CreateDownloadManager()
-{
-    void* handle = dlopen(ACE_NET_WORK_NAME, RTLD_LAZY | RTLD_LOCAL);
-    if (handle == nullptr) {
-        TAG_LOGW(AceLogTag::ACE_DOWNLOAD_MANAGER, "load libace_network failed");
-        return nullptr;
-    }
+DownloadManager *CreateDownloadManager() {
+  void *handle = dlopen(ACE_NET_WORK_NAME, RTLD_LAZY | RTLD_LOCAL);
+  if (handle == nullptr) {
+    TAG_LOGW(AceLogTag::ACE_DOWNLOAD_MANAGER, "load libace_network failed");
+    return nullptr;
+  }
 
-    auto entry = reinterpret_cast<CreateDownloadManagerFunc>(dlsym(handle, CREATE_DOWNLOAD_MANAGER_FUNC));
-    if (entry == nullptr) {
-        dlclose(handle);
-        return nullptr;
-    }
+  auto entry = reinterpret_cast<CreateDownloadManagerFunc>(
+      dlsym(handle, CREATE_DOWNLOAD_MANAGER_FUNC));
+  if (entry == nullptr) {
+    dlclose(handle);
+    return nullptr;
+  }
 
-    auto* manager = entry();
-    return manager;
+  auto *manager = entry();
+  return manager;
 }
 
-DownloadManager* DownloadManager::GetInstance()
-{
-    TAG_LOGI(AceLogTag::ACE_DOWNLOAD_MANAGER, "DownloadManager GetInstance");
+DownloadManager *DownloadManager::GetInstance() {
+  TAG_LOGI(AceLogTag::ACE_DOWNLOAD_MANAGER, "DownloadManager GetInstance");
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
-            auto* manager = CreateDownloadManager();
-            instance_.reset(manager);
-        }
+      auto *manager = CreateDownloadManager();
+      instance_.reset(manager);
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 } // namespace OHOS::Ace

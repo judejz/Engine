@@ -21,42 +21,44 @@
 
 namespace OHOS::Ace::V2 {
 namespace {
-const std::unordered_map<std::string,
-    std::function<std::string(const LoadingProgressComposedElement&)>> CREATE_JSON_MAP {
-    { "color", [](const LoadingProgressComposedElement& inspector) { return inspector.GetProgressColor(); } }
-};
+const std::unordered_map<
+    std::string,
+    std::function<std::string(const LoadingProgressComposedElement &)>>
+    CREATE_JSON_MAP{
+        {"color", [](const LoadingProgressComposedElement &inspector) {
+           return inspector.GetProgressColor();
+         }}};
 }
 
-void LoadingProgressComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(std::string("color: ").append(GetProgressColor()));
+void LoadingProgressComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(
+      std::string("color: ").append(GetProgressColor()));
 }
 
-std::unique_ptr<JsonValue> LoadingProgressComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    return resultJson;
+std::unique_ptr<JsonValue>
+LoadingProgressComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
 }
 
-std::string LoadingProgressComposedElement::GetProgressColor() const
-{
-    auto render = GetRenderLoadingProgress();
-    if (render) {
-        return ConvertColorToString(render->GetProgressColor());
-    }
-    return "";
+std::string LoadingProgressComposedElement::GetProgressColor() const {
+  auto render = GetRenderLoadingProgress();
+  if (render) {
+    return ConvertColorToString(render->GetProgressColor());
+  }
+  return "";
 }
 
-RefPtr<RenderLoadingProgress> LoadingProgressComposedElement::GetRenderLoadingProgress() const
-{
-    auto node = GetInspectorNode(LoadingProgressElement::TypeId());
-    if (node) {
-        return AceType::DynamicCast<RenderLoadingProgress>(node);
-    }
-    return nullptr;
+RefPtr<RenderLoadingProgress>
+LoadingProgressComposedElement::GetRenderLoadingProgress() const {
+  auto node = GetInspectorNode(LoadingProgressElement::TypeId());
+  if (node) {
+    return AceType::DynamicCast<RenderLoadingProgress>(node);
+  }
+  return nullptr;
 }
 } // namespace OHOS::Ace::V2

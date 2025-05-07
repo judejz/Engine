@@ -23,10 +23,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSCubicBezierInterpolatorTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSCubicBezierInterpolatorTest::SetUpTestCase() {}
@@ -39,20 +39,20 @@ void RSCubicBezierInterpolatorTest::TearDown() {}
  * @tc.desc: test results of InterpolateImpl
  * @tc.type: FUNC
  */
-HWTEST_F(RSCubicBezierInterpolatorTest, InterpolateImplTest, TestSize.Level1)
-{
-    float ctlX1 = 0.f;
-    float ctlY1 = 0.f;
-    float ctlX2 = 0.f;
-    float ctlY2 = 0.f;
-    RSCubicBezierInterpolator rsCubicBezierInterpolator(ctlX1, ctlY1, ctlX2, ctlY2);
-    float input = 1.0f;
-    float res = rsCubicBezierInterpolator.InterpolateImpl(input);
-    EXPECT_EQ(res, 1.0f);
+HWTEST_F(RSCubicBezierInterpolatorTest, InterpolateImplTest, TestSize.Level1) {
+  float ctlX1 = 0.f;
+  float ctlY1 = 0.f;
+  float ctlX2 = 0.f;
+  float ctlY2 = 0.f;
+  RSCubicBezierInterpolator rsCubicBezierInterpolator(ctlX1, ctlY1, ctlX2,
+                                                      ctlY2);
+  float input = 1.0f;
+  float res = rsCubicBezierInterpolator.InterpolateImpl(input);
+  EXPECT_EQ(res, 1.0f);
 
-    input = 0.0f;
-    res = rsCubicBezierInterpolator.InterpolateImpl(input);
-    EXPECT_NE(res, 1.0f);
+  input = 0.0f;
+  res = rsCubicBezierInterpolator.InterpolateImpl(input);
+  EXPECT_NE(res, 1.0f);
 }
 
 /**
@@ -60,16 +60,16 @@ HWTEST_F(RSCubicBezierInterpolatorTest, InterpolateImplTest, TestSize.Level1)
  * @tc.desc: test results of Marshalling
  * @tc.type: FUNC
  */
-HWTEST_F(RSCubicBezierInterpolatorTest, MarshallingTest, TestSize.Level1)
-{
-    float ctlX1 = 0.f;
-    float ctlY1 = 0.f;
-    float ctlX2 = 0.f;
-    float ctlY2 = 0.f;
-    RSCubicBezierInterpolator rsCubicBezierInterpolator(ctlX1, ctlY1, ctlX2, ctlY2);
-    Parcel parcel;
-    bool res = rsCubicBezierInterpolator.Marshalling(parcel);
-    EXPECT_EQ(res, true);
+HWTEST_F(RSCubicBezierInterpolatorTest, MarshallingTest, TestSize.Level1) {
+  float ctlX1 = 0.f;
+  float ctlY1 = 0.f;
+  float ctlX2 = 0.f;
+  float ctlY2 = 0.f;
+  RSCubicBezierInterpolator rsCubicBezierInterpolator(ctlX1, ctlY1, ctlX2,
+                                                      ctlY2);
+  Parcel parcel;
+  bool res = rsCubicBezierInterpolator.Marshalling(parcel);
+  EXPECT_EQ(res, true);
 }
 
 /**
@@ -77,17 +77,17 @@ HWTEST_F(RSCubicBezierInterpolatorTest, MarshallingTest, TestSize.Level1)
  * @tc.desc: test results of Unmarshalling
  * @tc.type: FUNC
  */
-HWTEST_F(RSCubicBezierInterpolatorTest, UnmarshallingTest, TestSize.Level1)
-{
-    float ctlX1 = 0.f;
-    float ctlY1 = 0.f;
-    float ctlX2 = 0.f;
-    float ctlY2 = 0.f;
-    RSCubicBezierInterpolator rsCubicBezierInterpolator(ctlX1, ctlY1, ctlX2, ctlY2);
-    Parcel parcel;
-    RSCubicBezierInterpolator* interpolator;
-    interpolator = rsCubicBezierInterpolator.Unmarshalling(parcel);
-    EXPECT_EQ(interpolator, nullptr);
+HWTEST_F(RSCubicBezierInterpolatorTest, UnmarshallingTest, TestSize.Level1) {
+  float ctlX1 = 0.f;
+  float ctlY1 = 0.f;
+  float ctlX2 = 0.f;
+  float ctlY2 = 0.f;
+  RSCubicBezierInterpolator rsCubicBezierInterpolator(ctlX1, ctlY1, ctlX2,
+                                                      ctlY2);
+  Parcel parcel;
+  RSCubicBezierInterpolator *interpolator;
+  interpolator = rsCubicBezierInterpolator.Unmarshalling(parcel);
+  EXPECT_EQ(interpolator, nullptr);
 }
 
 /**
@@ -95,23 +95,23 @@ HWTEST_F(RSCubicBezierInterpolatorTest, UnmarshallingTest, TestSize.Level1)
  * @tc.desc: test results of BinarySearch
  * @tc.type: FUNC
  */
-HWTEST_F(RSCubicBezierInterpolatorTest, BinarySearchTest, TestSize.Level1)
-{
-    float ctlX1 = 0.f;
-    float ctlY1 = 0.f;
-    float ctlX2 = 0.f;
-    float ctlY2 = 0.f;
-    RSCubicBezierInterpolator rsCubicBezierInterpolator(ctlX1, ctlY1, ctlX2, ctlY2);
-    float key = 0.000000000125f;
-    int res = rsCubicBezierInterpolator.BinarySearch(key);
-    EXPECT_NE(res, 0);
+HWTEST_F(RSCubicBezierInterpolatorTest, BinarySearchTest, TestSize.Level1) {
+  float ctlX1 = 0.f;
+  float ctlY1 = 0.f;
+  float ctlX2 = 0.f;
+  float ctlY2 = 0.f;
+  RSCubicBezierInterpolator rsCubicBezierInterpolator(ctlX1, ctlY1, ctlX2,
+                                                      ctlY2);
+  float key = 0.000000000125f;
+  int res = rsCubicBezierInterpolator.BinarySearch(key);
+  EXPECT_NE(res, 0);
 
-    key = 0.1f;
-    res = rsCubicBezierInterpolator.BinarySearch(key);
-    EXPECT_NE(res, 0);
+  key = 0.1f;
+  res = rsCubicBezierInterpolator.BinarySearch(key);
+  EXPECT_NE(res, 0);
 
-    key = 1e-6f;
-    res = rsCubicBezierInterpolator.BinarySearch(key);
-    EXPECT_NE(res, 0);
+  key = 1e-6f;
+  res = rsCubicBezierInterpolator.BinarySearch(key);
+  EXPECT_NE(res, 0);
 }
 } // namespace OHOS::Rosen

@@ -24,19 +24,19 @@
 namespace OHOS::Ace::NG {
 class SecurityUIExtensionPattern;
 class SecurityUIExtensionProxy : public AceType {
-    DECLARE_ACE_TYPE(SecurityUIExtensionProxy, AceType);
+  DECLARE_ACE_TYPE(SecurityUIExtensionProxy, AceType);
 
 public:
-    SecurityUIExtensionProxy(const RefPtr<SessionWrapper>& sessionWrapper,
-        const RefPtr<SecurityUIExtensionPattern>& pattern);
-    void SendData(const RefPtr<WantParamsWrap>& params);
-    int32_t SendDataSync(
-        const RefPtr<WantParamsWrap>& wantParams, AAFwk::WantParams& reWantParams);
-    RefPtr<SecurityUIExtensionPattern> GetPattern() const;
+  SecurityUIExtensionProxy(const RefPtr<SessionWrapper> &sessionWrapper,
+                           const RefPtr<SecurityUIExtensionPattern> &pattern);
+  void SendData(const RefPtr<WantParamsWrap> &params);
+  int32_t SendDataSync(const RefPtr<WantParamsWrap> &wantParams,
+                       AAFwk::WantParams &reWantParams);
+  RefPtr<SecurityUIExtensionPattern> GetPattern() const;
 
 private:
-    RefPtr<SessionWrapper> sessionWrapper_;
-    WeakPtr<SecurityUIExtensionPattern> pattern_;
+  RefPtr<SessionWrapper> sessionWrapper_;
+  WeakPtr<SecurityUIExtensionPattern> pattern_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_UI_EXTENSION_SECURITY_UI_EXTENSION_PROXY_H

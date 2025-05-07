@@ -36,692 +36,592 @@
 namespace OHOS::Ace::NG {
 
 enum class BindSheetDismissReason {
-    BACK_PRESSED = 0,
-    TOUCH_OUTSIDE,
-    CLOSE_BUTTON,
-    SLIDE_DOWN,
+  BACK_PRESSED = 0,
+  TOUCH_OUTSIDE,
+  CLOSE_BUTTON,
+  SLIDE_DOWN,
 };
-class ACE_EXPORT SheetPresentationPattern :
-    public LinearLayoutPattern, public PopupBasePattern, public FocusView, public NestableScrollContainer{
-    DECLARE_ACE_TYPE(SheetPresentationPattern,
-        LinearLayoutPattern, PopupBasePattern, FocusView, NestableScrollContainer);
+class ACE_EXPORT SheetPresentationPattern : public LinearLayoutPattern,
+                                            public PopupBasePattern,
+                                            public FocusView,
+                                            public NestableScrollContainer {
+  DECLARE_ACE_TYPE(SheetPresentationPattern, LinearLayoutPattern,
+                   PopupBasePattern, FocusView, NestableScrollContainer);
 
 public:
-    SheetPresentationPattern(
-        int32_t targetId, const std::string& targetTag, std::function<void(const std::string&)>&& callback)
-        : LinearLayoutPattern(true)
-    {
-        targetId_ = targetId;
-        targetTag_ = targetTag;
-        callback_ = std::move(callback);
-    }
+  SheetPresentationPattern(int32_t targetId, const std::string &targetTag,
+                           std::function<void(const std::string &)> &&callback)
+      : LinearLayoutPattern(true) {
+    targetId_ = targetId;
+    targetTag_ = targetTag;
+    callback_ = std::move(callback);
+  }
 
-    ~SheetPresentationPattern()
-    {
-        DeleteOverlay();
-    }
+  ~SheetPresentationPattern() { DeleteOverlay(); }
 
-    void DeleteOverlay();
+  void DeleteOverlay();
 
-    bool IsMeasureBoundary() const override
-    {
-        return true;
-    }
+  bool IsMeasureBoundary() const override { return true; }
 
-    void SetOverlay(const WeakPtr<OverlayManager>& overlayManager)
-    {
-        overlayManager_ = overlayManager;
-    }
+  void SetOverlay(const WeakPtr<OverlayManager> &overlayManager) {
+    overlayManager_ = overlayManager;
+  }
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<SheetPresentationLayoutAlgorithm>(targetId_, targetTag_, GetSheetType());
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<SheetPresentationLayoutAlgorithm>(targetId_, targetTag_,
+                                                        GetSheetType());
+  }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<SheetPresentationProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<SheetPresentationProperty>();
+  }
 
-    int32_t GetTargetId() const override
-    {
-        return targetId_;
-    }
+  int32_t GetTargetId() const override { return targetId_; }
 
-    void FireCallback(const std::string& value)
-    {
-        if (callback_) {
-            callback_(value);
-        }
+  void FireCallback(const std::string &value) {
+    if (callback_) {
+      callback_(value);
     }
+  }
 
-    void UpdateShouldDismiss(std::function<void()>&& shouldDismiss)
-    {
-        shouldDismiss_ = std::move(shouldDismiss);
-    }
+  void UpdateShouldDismiss(std::function<void()> &&shouldDismiss) {
+    shouldDismiss_ = std::move(shouldDismiss);
+  }
 
-    bool HasShouldDismiss()
-    {
-        if (shouldDismiss_) {
-            return true;
-        }
-        return false;
+  bool HasShouldDismiss() {
+    if (shouldDismiss_) {
+      return true;
     }
+    return false;
+  }
 
-    void CallShouldDismiss()
-    {
-        if (shouldDismiss_) {
-            shouldDismiss_();
-        }
+  void CallShouldDismiss() {
+    if (shouldDismiss_) {
+      shouldDismiss_();
     }
+  }
 
-    void UpdateOnDisappear(std::function<void()>&& onDisappear)
-    {
-        onDisappear_ = std::move(onDisappear);
-        isExecuteOnDisappear_ = false;
-    }
+  void UpdateOnDisappear(std::function<void()> &&onDisappear) {
+    onDisappear_ = std::move(onDisappear);
+    isExecuteOnDisappear_ = false;
+  }
 
-    void OnDisappear()
-    {
-        if (onDisappear_) {
-            TAG_LOGI(AceLogTag::ACE_SHEET, "bindsheet lifecycle change to onDisappear state.");
-            isExecuteOnDisappear_ = true;
-            onDisappear_();
-        }
-        isDismissProcess_ = false;
+  void OnDisappear() {
+    if (onDisappear_) {
+      TAG_LOGI(AceLogTag::ACE_SHEET,
+               "bindsheet lifecycle change to onDisappear state.");
+      isExecuteOnDisappear_ = true;
+      onDisappear_();
     }
+    isDismissProcess_ = false;
+  }
 
-    void UpdateOnWillDisappear(std::function<void()>&& onWillDisappear)
-    {
-        onWillDisappear_ = std::move(onWillDisappear);
-    }
+  void UpdateOnWillDisappear(std::function<void()> &&onWillDisappear) {
+    onWillDisappear_ = std::move(onWillDisappear);
+  }
 
-    void OnWillDisappear()
-    {
-        if (onWillDisappear_) {
-            TAG_LOGI(AceLogTag::ACE_SHEET, "bindsheet lifecycle change to onWillDisappear state.");
-            onWillDisappear_();
-        }
+  void OnWillDisappear() {
+    if (onWillDisappear_) {
+      TAG_LOGI(AceLogTag::ACE_SHEET,
+               "bindsheet lifecycle change to onWillDisappear state.");
+      onWillDisappear_();
     }
+  }
 
-    void UpdateOnAppear(std::function<void()>&& onAppear)
-    {
-        onAppear_ = std::move(onAppear);
-    }
+  void UpdateOnAppear(std::function<void()> &&onAppear) {
+    onAppear_ = std::move(onAppear);
+  }
 
-    void OnAppear()
-    {
-        if (onAppear_) {
-            TAG_LOGI(AceLogTag::ACE_SHEET, "bindsheet lifecycle change to onAppear state.");
-            onAppear_();
-        }
+  void OnAppear() {
+    if (onAppear_) {
+      TAG_LOGI(AceLogTag::ACE_SHEET,
+               "bindsheet lifecycle change to onAppear state.");
+      onAppear_();
     }
+  }
 
-    void UpdateOnHeightDidChange(std::function<void(const float)>&& onHeightDidChange)
-    {
-        onHeightDidChange_ = std::move(onHeightDidChange);
-    }
+  void UpdateOnHeightDidChange(
+      std::function<void(const float)> &&onHeightDidChange) {
+    onHeightDidChange_ = std::move(onHeightDidChange);
+  }
 
-    void OnHeightDidChange(float currentHeight) const
-    {
-        if (onHeightDidChange_) {
-            onHeightDidChange_(currentHeight);
-        }
+  void OnHeightDidChange(float currentHeight) const {
+    if (onHeightDidChange_) {
+      onHeightDidChange_(currentHeight);
     }
+  }
 
-    void FireOnHeightDidChange(float height);
-
-    bool HasOnHeightDidChange()
-    {
-        if (onHeightDidChange_) {
-            return true;
-        }
-        return false;
-    }
+  void FireOnHeightDidChange(float height);
 
-    void UpdateOnDetentsDidChange(std::function<void(const float)>&& onDetentsDidChange)
-    {
-        onDetentsDidChange_ = std::move(onDetentsDidChange);
+  bool HasOnHeightDidChange() {
+    if (onHeightDidChange_) {
+      return true;
     }
+    return false;
+  }
 
-    void OnDetentsDidChange(float currentHeight) const
-    {
-        if (onDetentsDidChange_) {
-            onDetentsDidChange_(currentHeight);
-        }
+  void UpdateOnDetentsDidChange(
+      std::function<void(const float)> &&onDetentsDidChange) {
+    onDetentsDidChange_ = std::move(onDetentsDidChange);
+  }
+
+  void OnDetentsDidChange(float currentHeight) const {
+    if (onDetentsDidChange_) {
+      onDetentsDidChange_(currentHeight);
     }
+  }
 
-    void FireOnDetentsDidChange(float height);
+  void FireOnDetentsDidChange(float height);
 
-    void UpdateOnWidthDidChange(std::function<void(const float)>&& onWidthDidChange)
-    {
-        onWidthDidChange_ = std::move(onWidthDidChange);
-    }
+  void
+  UpdateOnWidthDidChange(std::function<void(const float)> &&onWidthDidChange) {
+    onWidthDidChange_ = std::move(onWidthDidChange);
+  }
 
-    void onWidthDidChange(float currentWidth) const
-    {
-        if (onWidthDidChange_) {
-            onWidthDidChange_(currentWidth);
-        }
+  void onWidthDidChange(float currentWidth) const {
+    if (onWidthDidChange_) {
+      onWidthDidChange_(currentWidth);
     }
+  }
 
-    void FireOnWidthDidChange(RefPtr<FrameNode> sheetNode);
+  void FireOnWidthDidChange(RefPtr<FrameNode> sheetNode);
 
-    void UpdateOnTypeDidChange(std::function<void(const float)>&& onTypeDidChange)
-    {
-        onTypeDidChange_ = std::move(onTypeDidChange);
-    }
+  void
+  UpdateOnTypeDidChange(std::function<void(const float)> &&onTypeDidChange) {
+    onTypeDidChange_ = std::move(onTypeDidChange);
+  }
 
-    void onTypeDidChange(float currentType) const
-    {
-        if (onTypeDidChange_) {
-            onTypeDidChange_(currentType);
-        }
+  void onTypeDidChange(float currentType) const {
+    if (onTypeDidChange_) {
+      onTypeDidChange_(currentType);
     }
+  }
 
-    void FireOnTypeDidChange();
+  void FireOnTypeDidChange();
 
-    void UpdateOnWillDismiss(std::function<void(const int32_t)>&& onWillDismiss)
-    {
-        onWillDismiss_ = std::move(onWillDismiss);
-    }
+  void UpdateOnWillDismiss(std::function<void(const int32_t)> &&onWillDismiss) {
+    onWillDismiss_ = std::move(onWillDismiss);
+  }
 
-    bool HasOnWillDismiss() const
-    {
-        if (onWillDismiss_) {
-            return true;
-        }
-        return false;
+  bool HasOnWillDismiss() const {
+    if (onWillDismiss_) {
+      return true;
     }
+    return false;
+  }
 
-    void CallOnWillDismiss(const int32_t reason)
-    {
-        if (onWillDismiss_) {
-            onWillDismiss_(reason);
-        }
+  void CallOnWillDismiss(const int32_t reason) {
+    if (onWillDismiss_) {
+      onWillDismiss_(reason);
     }
+  }
 
-    void UpdateSheetSpringBack(std::function<void()>&& sheetSpringBack)
-    {
-        sheetSpringBack_ = std::move(sheetSpringBack);
-    }
+  void UpdateSheetSpringBack(std::function<void()> &&sheetSpringBack) {
+    sheetSpringBack_ = std::move(sheetSpringBack);
+  }
 
-    bool HasSheetSpringBack() const
-    {
-        if (sheetSpringBack_) {
-            return true;
-        }
-        return false;
+  bool HasSheetSpringBack() const {
+    if (sheetSpringBack_) {
+      return true;
     }
+    return false;
+  }
 
-    void CallSheetSpringBack()
-    {
-        if (sheetSpringBack_) {
-            sheetSpringBack_();
-        }
+  void CallSheetSpringBack() {
+    if (sheetSpringBack_) {
+      sheetSpringBack_();
     }
+  }
 
-    void OverlaySheetSpringBack();
-    void OverlayDismissSheet();
-    void DismissSheet()
-    {
-        DismissTransition(false);
-    }
+  void OverlaySheetSpringBack();
+  void OverlayDismissSheet();
+  void DismissSheet() { DismissTransition(false); }
 
-    void SheetSpringBack()
-    {
-        isDismissProcess_ = false;
-        SheetTransition(true);
-    }
+  void SheetSpringBack() {
+    isDismissProcess_ = false;
+    SheetTransition(true);
+  }
 
-    void InitialLayoutProps();
+  void InitialLayoutProps();
 
-    bool IsScrollable() const;
-    void AvoidAiBar();
+  bool IsScrollable() const;
+  void AvoidAiBar();
 
-    void AvoidSafeArea(bool forceChange = false);
-    void CheckBuilderChange();
-    float GetSheetHeightChange();
-    void ScrollTo(float height);
-    bool AdditionalScrollTo(const RefPtr<FrameNode>& scroll, float height);
-    float InitialSingleGearHeight(NG::SheetStyle& sheetStyle);
-    float GetSheetTopSafeArea();
+  void AvoidSafeArea(bool forceChange = false);
+  void CheckBuilderChange();
+  float GetSheetHeightChange();
+  void ScrollTo(float height);
+  bool AdditionalScrollTo(const RefPtr<FrameNode> &scroll, float height);
+  float InitialSingleGearHeight(NG::SheetStyle &sheetStyle);
+  float GetSheetTopSafeArea();
 
-    // initial drag gesture event
-    void InitPanEvent();
+  // initial drag gesture event
+  void InitPanEvent();
 
-    void HandleDragStart();
+  void HandleDragStart();
 
-    void HandleDragUpdate(const GestureEvent& info);
+  void HandleDragUpdate(const GestureEvent &info);
 
-    void HandleDragEnd(float dragVelocity);
+  void HandleDragEnd(float dragVelocity);
 
-    void OnCoordScrollStart();
+  void OnCoordScrollStart();
 
-    bool OnCoordScrollUpdate(float scrollOffset);
+  bool OnCoordScrollUpdate(float scrollOffset);
 
-    void OnCoordScrollEnd(float dragVelocity);
+  void OnCoordScrollEnd(float dragVelocity);
 
-    void SheetTransition(bool isTransitionIn, float dragVelocity = 0.0f);
+  void SheetTransition(bool isTransitionIn, float dragVelocity = 0.0f);
 
-    void ModifyFireSheetTransition(float dragVelocity = 0.0f);
+  void ModifyFireSheetTransition(float dragVelocity = 0.0f);
 
-    void SheetInteractiveDismiss(BindSheetDismissReason dismissReason, float dragVelocity = 0.0f);
+  void SheetInteractiveDismiss(BindSheetDismissReason dismissReason,
+                               float dragVelocity = 0.0f);
 
-    void SetSheetBorderWidth(bool isPartialUpdate = false);
+  void SetSheetBorderWidth(bool isPartialUpdate = false);
 
-    void SetCurrentOffset(float currentOffset)
-    {
-        currentOffset_ = currentOffset;
-    }
+  void SetCurrentOffset(float currentOffset) { currentOffset_ = currentOffset; }
 
-    void SetCurrentHeight(float currentHeight)
-    {
-        if (height_ != currentHeight) {
-            height_ = currentHeight;
-            ChangeScrollHeight(height_);
-        }
-        ProcessColumnRect(height_);
+  void SetCurrentHeight(float currentHeight) {
+    if (height_ != currentHeight) {
+      height_ = currentHeight;
+      ChangeScrollHeight(height_);
     }
+    ProcessColumnRect(height_);
+  }
 
-    void SetCurrentHeightToOverlay(float height)
-    {
-        auto overlayManager = GetOverlayManager();
-        CHECK_NULL_VOID(overlayManager);
-        overlayManager->SetSheetHeight(height);
-    }
+  void SetCurrentHeightToOverlay(float height) {
+    auto overlayManager = GetOverlayManager();
+    CHECK_NULL_VOID(overlayManager);
+    overlayManager->SetSheetHeight(height);
+  }
 
-    void ChangeScrollHeight(float height);
+  void ChangeScrollHeight(float height);
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
 
-    std::list<int32_t> GetRouteOfFirstScope() override
-    {
-        return { 1, 0 };
-    }
+  std::list<int32_t> GetRouteOfFirstScope() override { return {1, 0}; }
 
-    bool IsExecuteOnDisappear() const
-    {
-        return isExecuteOnDisappear_;
-    }
+  bool IsExecuteOnDisappear() const { return isExecuteOnDisappear_; }
 
-    bool AvoidKeyboard() const override
-    {
-        return false;
-    }
+  bool AvoidKeyboard() const override { return false; }
 
-    bool IsWindowSizeChangedWithUndefinedReason(int32_t width, int32_t height, WindowSizeChangeReason type);
+  bool IsWindowSizeChangedWithUndefinedReason(int32_t width, int32_t height,
+                                              WindowSizeChangeReason type);
 
-    void OnWindowSizeChanged(int32_t width, int32_t height, WindowSizeChangeReason type) override;
+  void OnWindowSizeChanged(int32_t width, int32_t height,
+                           WindowSizeChangeReason type) override;
 
-    bool HasTitleNode() const
-    {
-        return titleId_.has_value();
-    }
+  bool HasTitleNode() const { return titleId_.has_value(); }
 
-    bool SetTitleId(const int32_t id)
-    {
-        if (HasTitleNode()) {
-            return false;
-        }
-        titleId_ = id;
-        return true;
+  bool SetTitleId(const int32_t id) {
+    if (HasTitleNode()) {
+      return false;
     }
+    titleId_ = id;
+    return true;
+  }
 
-    int32_t GetTitleId()
-    {
-        if (!titleId_.has_value()) {
-            titleId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return titleId_.value();
+  int32_t GetTitleId() {
+    if (!titleId_.has_value()) {
+      titleId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return titleId_.value();
+  }
 
-    bool HasSubtitleNode() const
-    {
-        return titleId_.has_value();
-    }
+  bool HasSubtitleNode() const { return titleId_.has_value(); }
 
-    bool SetSubtitleId(const int32_t id)
-    {
-        if (HasSubtitleNode()) {
-            return false;
-        }
-        subtitleId_ = id;
-        return true;
+  bool SetSubtitleId(const int32_t id) {
+    if (HasSubtitleNode()) {
+      return false;
     }
+    subtitleId_ = id;
+    return true;
+  }
 
-    int32_t GetSubtitleId()
-    {
-        if (!subtitleId_.has_value()) {
-            subtitleId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return subtitleId_.value();
+  int32_t GetSubtitleId() {
+    if (!subtitleId_.has_value()) {
+      subtitleId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return subtitleId_.value();
+  }
 
-    static float CalculateFriction(float gamma)
-    {
-        constexpr float RATIO = 1.848f;
-        if (GreatOrEqual(gamma, 1.0)) {
-            gamma = 1.0f;
-        }
-        return exp(-RATIO * gamma);
+  static float CalculateFriction(float gamma) {
+    constexpr float RATIO = 1.848f;
+    if (GreatOrEqual(gamma, 1.0)) {
+      gamma = 1.0f;
     }
+    return exp(-RATIO * gamma);
+  }
 
-    SheetType GetSheetType();
-    bool IsPhoneInLandScape();
-    ScrollSizeMode GetScrollSizeMode();
-    void GetSheetTypeWithAuto(SheetType& sheetType);
-    void GetSheetTypeWithPopup(SheetType& sheetType);
+  SheetType GetSheetType();
+  bool IsPhoneInLandScape();
+  ScrollSizeMode GetScrollSizeMode();
+  void GetSheetTypeWithAuto(SheetType &sheetType);
+  void GetSheetTypeWithPopup(SheetType &sheetType);
 
-    void BubbleStyleSheetTransition(bool isTransitionIn);
+  void BubbleStyleSheetTransition(bool isTransitionIn);
 
-    void StartOffsetEnteringAnimation();
+  void StartOffsetEnteringAnimation();
 
-    void StartAlphaEnteringAnimation(std::function<void()> finish);
+  void StartAlphaEnteringAnimation(std::function<void()> finish);
 
-    void StartOffsetExitingAnimation();
+  void StartOffsetExitingAnimation();
 
-    void StartAlphaExitingAnimation(std::function<void()> finish);
+  void StartAlphaExitingAnimation(std::function<void()> finish);
 
-    void ResetToInvisible();
+  void ResetToInvisible();
 
-    bool IsFold();
+  bool IsFold();
 
-    void SetSheetKey(const SheetKey& sheetKey)
-    {
-        sheetKey_ = sheetKey;
-    }
+  void SetSheetKey(const SheetKey &sheetKey) { sheetKey_ = sheetKey; }
 
-    SheetKey GetSheetKey() const
-    {
-        return sheetKey_;
-    }
-    
-    bool GetAnimationBreak() const
-    {
-        return isAnimationBreak_;
-    }
+  SheetKey GetSheetKey() const { return sheetKey_; }
 
-    void SetAnimationProcess(bool isProcess)
-    {
-        isAnimationProcess_ = isProcess;
-    }
+  bool GetAnimationBreak() const { return isAnimationBreak_; }
 
-    bool GetAnimationProcess()
-    {
-        return isAnimationProcess_;
-    }
+  void SetAnimationProcess(bool isProcess) { isAnimationProcess_ = isProcess; }
 
-    void SetDismissProcess(bool isProcess)
-    {
-        isDismissProcess_ = isProcess;
-    }
+  bool GetAnimationProcess() { return isAnimationProcess_; }
 
-    bool GetDismissProcess()
-    {
-        return isDismissProcess_;
-    }
+  void SetDismissProcess(bool isProcess) { isDismissProcess_ = isProcess; }
 
-    float GetPageHeightWithoutOffset() const
-    {
-        return pageHeight_;
-    }
+  bool GetDismissProcess() { return isDismissProcess_; }
 
-    float GetPageHeight()
-    {
-        // OnTransformTranslateUpdate's offset is the relative to the upper left corner of the father
-        // Therefore, if the father is a PageNode, need to obtain the offsetY of the Page relative to the window
-        // On the basis of the normally calculated offset, move parentOffsetY up,
-        // It can be considered as the offset relative to the window
-        auto parentOffsetY = GetRootOffsetYToWindow();
-        return pageHeight_ - parentOffsetY;
-    }
+  float GetPageHeightWithoutOffset() const { return pageHeight_; }
 
-    float GetSheetMaxHeight()
-    {
-        // pageHeight - sheetTopSafeArea
-        return sheetMaxHeight_;
-    }
+  float GetPageHeight() {
+    // OnTransformTranslateUpdate's offset is the relative to the upper left
+    // corner of the father Therefore, if the father is a PageNode, need to
+    // obtain the offsetY of the Page relative to the window On the basis of the
+    // normally calculated offset, move parentOffsetY up, It can be considered
+    // as the offset relative to the window
+    auto parentOffsetY = GetRootOffsetYToWindow();
+    return pageHeight_ - parentOffsetY;
+  }
 
-    float GetSheetMaxWidth()
-    {
-        return sheetMaxWidth_;
-    }
+  float GetSheetMaxHeight() {
+    // pageHeight - sheetTopSafeArea
+    return sheetMaxHeight_;
+  }
 
-    float GetSheetOffset()
-    {
-        return sheetOffsetY_;
-    }
+  float GetSheetMaxWidth() { return sheetMaxWidth_; }
 
-    float GetFitContentHeight();
+  float GetSheetOffset() { return sheetOffsetY_; }
 
-    void ProcessColumnRect(float height = 0.0f);
+  float GetFitContentHeight();
 
-    void SetShowState(bool show)
-    {
-        show_ = show;
-    }
+  void ProcessColumnRect(float height = 0.0f);
 
-    bool GetShowState() const
-    {
-        return show_;
-    }
+  void SetShowState(bool show) { show_ = show; }
 
-    void SetIsDragging(bool isDrag)
-    {
-        isDrag_ = isDrag;
-    }
+  bool GetShowState() const { return show_; }
 
-    bool IsDragging() const
-    {
-        return isDrag_;
-    }
+  void SetIsDragging(bool isDrag) { isDrag_ = isDrag; }
 
-    void SetFoldStatusChanged(bool isFoldStatusChanged)
-    {
-        isFoldStatusChanged_ = isFoldStatusChanged;
-    }
+  bool IsDragging() const { return isDrag_; }
 
-    bool IsFoldStatusChanged() const
-    {
-        return isFoldStatusChanged_;
-    }
+  void SetFoldStatusChanged(bool isFoldStatusChanged) {
+    isFoldStatusChanged_ = isFoldStatusChanged;
+  }
 
-    void UpdateFoldDisplayModeChangedCallbackId(std::optional<int32_t> id)
-    {
-        foldDisplayModeChangedCallbackId_ = id;
-    }
+  bool IsFoldStatusChanged() const { return isFoldStatusChanged_; }
 
-    bool HasFoldDisplayModeChangedCallbackId()
-    {
-        return foldDisplayModeChangedCallbackId_.has_value();
-    }
+  void UpdateFoldDisplayModeChangedCallbackId(std::optional<int32_t> id) {
+    foldDisplayModeChangedCallbackId_ = id;
+  }
 
-    // Get ScrollHeight before avoid keyboard
-    float GetScrollHeight() const
-    {
-        auto titleHeight = GetFirstChildHeight();
-        if (sheetType_ == SheetType::SHEET_CENTER) {
-            return centerHeight_ - titleHeight;
-        }
-        return height_ - titleHeight;
+  bool HasFoldDisplayModeChangedCallbackId() {
+    return foldDisplayModeChangedCallbackId_.has_value();
+  }
+
+  // Get ScrollHeight before avoid keyboard
+  float GetScrollHeight() const {
+    auto titleHeight = GetFirstChildHeight();
+    if (sheetType_ == SheetType::SHEET_CENTER) {
+      return centerHeight_ - titleHeight;
     }
+    return height_ - titleHeight;
+  }
 
-    float GetFirstChildHeight() const;
+  float GetFirstChildHeight() const;
 
-    RefPtr<OverlayManager> GetOverlayManager();
-    RefPtr<FrameNode> GetOverlayRoot();
-    float GetRootOffsetYToWindow();
+  RefPtr<OverlayManager> GetOverlayManager();
+  RefPtr<FrameNode> GetOverlayRoot();
+  float GetRootOffsetYToWindow();
 
-    bool IsAvoidingKeyboard() const
-    {
-        return Positive(keyboardHeight_);
-    }
+  bool IsAvoidingKeyboard() const { return Positive(keyboardHeight_); }
 
-    bool IsTypeNeedAvoidAiBar();
+  bool IsTypeNeedAvoidAiBar();
 
-    void GetBuilderInitHeight();
-    void ChangeSheetPage(float height);
-    void DumpAdvanceInfo() override;
+  void GetBuilderInitHeight();
+  void ChangeSheetPage(float height);
+  void DumpAdvanceInfo() override;
 
-    uint32_t GetDetentsIndex() const
-    {
-        return detentsFinalIndex_;
-    }
+  uint32_t GetDetentsIndex() const { return detentsFinalIndex_; }
+
+  bool IsScrollOutOfBoundary();
+  RefPtr<FrameNode> GetScrollNode();
 
-    bool IsScrollOutOfBoundary();
-    RefPtr<FrameNode> GetScrollNode();
-
-    bool IsSheetBottomStyle()
-    {
-        if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
-            return sheetType_ == SheetType::SHEET_BOTTOM || sheetType_ == SheetType::SHEET_BOTTOM_FREE_WINDOW ||
-            sheetType_ == SheetType::SHEET_BOTTOMLANDSPACE;
-        }
-        return sheetType_ == SheetType::SHEET_BOTTOM || sheetType_ == SheetType::SHEET_BOTTOM_FREE_WINDOW;
+  bool IsSheetBottomStyle() {
+    if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(
+            PlatformVersion::VERSION_TWELVE)) {
+      return sheetType_ == SheetType::SHEET_BOTTOM ||
+             sheetType_ == SheetType::SHEET_BOTTOM_FREE_WINDOW ||
+             sheetType_ == SheetType::SHEET_BOTTOMLANDSPACE;
     }
+    return sheetType_ == SheetType::SHEET_BOTTOM ||
+           sheetType_ == SheetType::SHEET_BOTTOM_FREE_WINDOW;
+  }
 
-    float GetTitleHeight();
+  float GetTitleHeight();
 
-    // Nestable Scroll
-    Axis GetAxis() const override
-    {
-        return Axis::VERTICAL;
-    }
-    ScrollResult HandleScroll(float scrollOffset, int32_t source,
-        NestedState state = NestedState::GESTURE, float velocity = 0.f) override;
-    void OnScrollStartRecursive(float position, float dragVelocity = 0.0f) override;
-    void OnScrollEndRecursive (const std::optional<float>& velocity) override;
-    bool HandleScrollVelocity(float velocity, const RefPtr<NestableScrollContainer>& child = nullptr) override;
-    ScrollResult HandleScrollWithSheet(float scrollOffset);
+  // Nestable Scroll
+  Axis GetAxis() const override { return Axis::VERTICAL; }
+  ScrollResult HandleScroll(float scrollOffset, int32_t source,
+                            NestedState state = NestedState::GESTURE,
+                            float velocity = 0.f) override;
+  void OnScrollStartRecursive(float position,
+                              float dragVelocity = 0.0f) override;
+  void OnScrollEndRecursive(const std::optional<float> &velocity) override;
+  bool HandleScrollVelocity(
+      float velocity,
+      const RefPtr<NestableScrollContainer> &child = nullptr) override;
+  ScrollResult HandleScrollWithSheet(float scrollOffset);
+
 protected:
-    void OnDetachFromFrameNode(FrameNode* frameNode) override;
+  void OnDetachFromFrameNode(FrameNode *frameNode) override;
 
 private:
-    void OnModifyDone() override;
-    void OnAttachToFrameNode() override;
-    void OnColorConfigurationUpdate() override;
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
+  void OnModifyDone() override;
+  void OnAttachToFrameNode() override;
+  void OnColorConfigurationUpdate() override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
 
-    void InitScrollProps();
-    void InitPageHeight();
-    void TranslateTo(float height);
-    void SetColumnMinSize(bool reset = false);
-    void UpdateDragBarStatus();
-    void UpdateCloseIconStatus();
-    float GetCloseIconPosX(const SizeF& sheetSize, const RefPtr<SheetTheme>& sheetTheme);
-    void UpdateSheetTitle();
-    void UpdateFontScaleStatus();
-    RefPtr<RenderContext> GetRenderContext();
-    bool PostTask(const TaskExecutor::Task& task, const std::string& name);
-    void CheckSheetHeightChange();
-    float GetWrapperHeight();
-    bool SheetHeightNeedChanged();
-    void InitSheetDetents();
-    void HandleFitContontChange(float height);
-    void ChangeSheetHeight(float height);
-    void StartSheetTransitionAnimation(const AnimationOption& option, bool isTransitionIn, float offset);
-    void DismissSheetShadow(const RefPtr<RenderContext>& context);
-    void ClipSheetNode();
-    void CreatePropertyCallback();
-    void IsCustomDetentsChanged(SheetStyle sheetStyle);
-    std::string GetPopupStyleSheetClipPath(SizeF sheetSize, Dimension sheetRadius);
-    std::string GetCenterStyleSheetClipPath(SizeF sheetSize, Dimension sheetRadius);
-    std::string GetBottomStyleSheetClipPath(SizeF sheetSize, Dimension sheetRadius);
-    std::string MoveTo(double x, double y);
-    std::string LineTo(double x, double y);
-    std::string ArcTo(double rx, double ry, double rotation, int32_t arc_flag, double x, double y);
-    void DismissTransition(bool isTransitionIn, float dragVelocity = 0.0f);
-    uint32_t keyboardHeight_ = 0;
-    int32_t targetId_ = -1;
-    SheetKey sheetKey_;
-    std::optional<int32_t> titleId_;
-    std::optional<int32_t> subtitleId_;
-    std::string targetTag_;
-    std::function<void(const std::string&)> callback_;
-    std::function<void()> onDisappear_;
-    std::function<void()> onWillDisappear_;
-    std::function<void()> shouldDismiss_;
-    std::function<void(const int32_t info)> onWillDismiss_;
-    std::function<void()> sheetSpringBack_;
-    std::function<void(const float)> onHeightDidChange_;
-    std::function<void(const float)> onDetentsDidChange_;
-    std::function<void(const float)> onWidthDidChange_;
-    std::function<void(const float)> onTypeDidChange_;
-    std::function<void()> onAppear_;
-    RefPtr<PanEvent> panEvent_;
-    OffsetF arrowOffset_;
-    float currentOffset_ = 0.0f;
+  void InitScrollProps();
+  void InitPageHeight();
+  void TranslateTo(float height);
+  void SetColumnMinSize(bool reset = false);
+  void UpdateDragBarStatus();
+  void UpdateCloseIconStatus();
+  float GetCloseIconPosX(const SizeF &sheetSize,
+                         const RefPtr<SheetTheme> &sheetTheme);
+  void UpdateSheetTitle();
+  void UpdateFontScaleStatus();
+  RefPtr<RenderContext> GetRenderContext();
+  bool PostTask(const TaskExecutor::Task &task, const std::string &name);
+  void CheckSheetHeightChange();
+  float GetWrapperHeight();
+  bool SheetHeightNeedChanged();
+  void InitSheetDetents();
+  void HandleFitContontChange(float height);
+  void ChangeSheetHeight(float height);
+  void StartSheetTransitionAnimation(const AnimationOption &option,
+                                     bool isTransitionIn, float offset);
+  void DismissSheetShadow(const RefPtr<RenderContext> &context);
+  void ClipSheetNode();
+  void CreatePropertyCallback();
+  void IsCustomDetentsChanged(SheetStyle sheetStyle);
+  std::string GetPopupStyleSheetClipPath(SizeF sheetSize,
+                                         Dimension sheetRadius);
+  std::string GetCenterStyleSheetClipPath(SizeF sheetSize,
+                                          Dimension sheetRadius);
+  std::string GetBottomStyleSheetClipPath(SizeF sheetSize,
+                                          Dimension sheetRadius);
+  std::string MoveTo(double x, double y);
+  std::string LineTo(double x, double y);
+  std::string ArcTo(double rx, double ry, double rotation, int32_t arc_flag,
+                    double x, double y);
+  void DismissTransition(bool isTransitionIn, float dragVelocity = 0.0f);
+  uint32_t keyboardHeight_ = 0;
+  int32_t targetId_ = -1;
+  SheetKey sheetKey_;
+  std::optional<int32_t> titleId_;
+  std::optional<int32_t> subtitleId_;
+  std::string targetTag_;
+  std::function<void(const std::string &)> callback_;
+  std::function<void()> onDisappear_;
+  std::function<void()> onWillDisappear_;
+  std::function<void()> shouldDismiss_;
+  std::function<void(const int32_t info)> onWillDismiss_;
+  std::function<void()> sheetSpringBack_;
+  std::function<void(const float)> onHeightDidChange_;
+  std::function<void(const float)> onDetentsDidChange_;
+  std::function<void(const float)> onWidthDidChange_;
+  std::function<void(const float)> onTypeDidChange_;
+  std::function<void()> onAppear_;
+  RefPtr<PanEvent> panEvent_;
+  OffsetF arrowOffset_;
+  float currentOffset_ = 0.0f;
 
-    float preDidHeight_ = 0.0f;
-    float sheetHeightUp_ = 0.0f; // sheet offset to move up when avoiding keyboard
-    float height_ = 0.0f; // sheet height, start from the bottom, before avoiding keyboard
-    float sheetHeight_ = 0.0f; // sheet frameSize Height
-    float wrapperHeight_ = 0.0f; // sheetWrapper frameSize Height
-    float pageHeight_ = 0.0f; // root Height, = maxSize.Height()
-    float scrollHeight_ = 0.0f;
-    float preWidth_ = 0.0f;
-    int32_t preType_ = -1;
-    float sheetTopSafeArea_ = .0f;
-    bool isExecuteOnDisappear_ = false;
-    bool windowRotate_ = false;
-    bool isScrolling_ = false;
-    float builderHeight_ = 0.0f;
-    float sheetMaxHeight_ = 0.0f; // start from the bottom, pageHeight - sheetTopSafeArea
-    float sheetMaxWidth_ = 0.0f;
-    float centerHeight_ = 0.0f; // node height, not translate height
-    float sheetFitContentHeight_ = 0.0f;
-    float sheetOffsetX_ = 0.0f;
-    float sheetOffsetY_ = 0.0f;
-    bool isFirstInit_ = true;
-    bool isAnimationBreak_ = false;
-    bool isAnimationProcess_ = false;
-    bool isDismissProcess_ = false;
-    SheetType sheetType_ = SheetType::SHEET_BOTTOM;
-    bool windowChanged_ = false;
-    bool isDirectionUp_ = true;
-    bool topSafeAreaChanged_ = false;
-    ScrollSizeMode scrollSizeMode_ = ScrollSizeMode::FOLLOW_DETENT;
+  float preDidHeight_ = 0.0f;
+  float sheetHeightUp_ = 0.0f; // sheet offset to move up when avoiding keyboard
+  float height_ =
+      0.0f; // sheet height, start from the bottom, before avoiding keyboard
+  float sheetHeight_ = 0.0f;   // sheet frameSize Height
+  float wrapperHeight_ = 0.0f; // sheetWrapper frameSize Height
+  float pageHeight_ = 0.0f;    // root Height, = maxSize.Height()
+  float scrollHeight_ = 0.0f;
+  float preWidth_ = 0.0f;
+  int32_t preType_ = -1;
+  float sheetTopSafeArea_ = .0f;
+  bool isExecuteOnDisappear_ = false;
+  bool windowRotate_ = false;
+  bool isScrolling_ = false;
+  float builderHeight_ = 0.0f;
+  float sheetMaxHeight_ =
+      0.0f; // start from the bottom, pageHeight - sheetTopSafeArea
+  float sheetMaxWidth_ = 0.0f;
+  float centerHeight_ = 0.0f; // node height, not translate height
+  float sheetFitContentHeight_ = 0.0f;
+  float sheetOffsetX_ = 0.0f;
+  float sheetOffsetY_ = 0.0f;
+  bool isFirstInit_ = true;
+  bool isAnimationBreak_ = false;
+  bool isAnimationProcess_ = false;
+  bool isDismissProcess_ = false;
+  SheetType sheetType_ = SheetType::SHEET_BOTTOM;
+  bool windowChanged_ = false;
+  bool isDirectionUp_ = true;
+  bool topSafeAreaChanged_ = false;
+  ScrollSizeMode scrollSizeMode_ = ScrollSizeMode::FOLLOW_DETENT;
 
-    //record sheet sored detent index
-    uint32_t detentsIndex_ = 0;
+  // record sheet sored detent index
+  uint32_t detentsIndex_ = 0;
 
-    //record sheet unsoreddetent index
-    uint32_t detentsFinalIndex_ = 0;
-    std::string sheetThemeType_ = "auto";
+  // record sheet unsoreddetent index
+  uint32_t detentsFinalIndex_ = 0;
+  std::string sheetThemeType_ = "auto";
 
-    WeakPtr<OverlayManager> overlayManager_ = nullptr;
+  WeakPtr<OverlayManager> overlayManager_ = nullptr;
 
-    std::vector<SheetHeight> preDetents_;
-    std::vector<float> sheetDetentHeight_;
-    std::vector<float> unSortedSheetDentents_;
+  std::vector<SheetHeight> preDetents_;
+  std::vector<float> sheetDetentHeight_;
+  std::vector<float> unSortedSheetDentents_;
 
-    std::shared_ptr<AnimationUtils::Animation> animation_;
-    std::optional<int32_t> foldDisplayModeChangedCallbackId_;
+  std::shared_ptr<AnimationUtils::Animation> animation_;
+  std::optional<int32_t> foldDisplayModeChangedCallbackId_;
 
-    bool show_ = true;
-    bool isDrag_ = false;
-    bool isFoldStatusChanged_ = false;
-    bool isNeedProcessHeight_ = false;
-    bool isSheetNeedScroll_ = false; // true if Sheet is ready to receive scroll offset.
-    bool isSheetPosChanged_ = false; // UpdateTransformTranslate end
+  bool show_ = true;
+  bool isDrag_ = false;
+  bool isFoldStatusChanged_ = false;
+  bool isNeedProcessHeight_ = false;
+  bool isSheetNeedScroll_ =
+      false; // true if Sheet is ready to receive scroll offset.
+  bool isSheetPosChanged_ = false; // UpdateTransformTranslate end
 
-    double start_ = 0.0; // start position of detents changed
-    RefPtr<NodeAnimatablePropertyFloat> property_;
+  double start_ = 0.0; // start position of detents changed
+  RefPtr<NodeAnimatablePropertyFloat> property_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SheetPresentationPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(SheetPresentationPattern);
 
-    float preDetentsHeight_ = 0.0f;
-    std::optional<SizeT<int32_t>> windowSize_;
-    float scale_ = 1.0;
+  float preDetentsHeight_ = 0.0f;
+  std::optional<SizeT<int32_t>> windowSize_;
+  float scale_ = 1.0;
 };
 } // namespace OHOS::Ace::NG
 

@@ -28,75 +28,73 @@
 namespace OHOS::Ace::Framework {
 
 class DOMButton final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMButton, DOMNode);
+  DECLARE_ACE_TYPE(DOMButton, DOMNode);
 
 public:
-    DOMButton(NodeId nodeId, const std::string& nodeName);
-    ~DOMButton() override = default;
+  DOMButton(NodeId nodeId, const std::string &nodeName);
+  ~DOMButton() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return buttonChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override { return buttonChild_; }
 
-    Dimension GetHeight() const override;
-    Dimension GetWidth() const override;
+  Dimension GetHeight() const override;
+  Dimension GetWidth() const override;
 
 protected:
-    void PrepareSpecializedComponent() override;
-    void ResetInitializedStyle() override;
+  void PrepareSpecializedComponent() override;
+  void ResetInitializedStyle() override;
 
 private:
-    void PrepareBoxSize();
-    void PreparePseudoStyle();
-    void PrepareUniversalButton();
-    void PrepareDefaultButton();
-    void PrepareIconButton();
-    void PrepareCapsuleButton();
-    void PrepareTextButton();
-    void PrepareCircleButton();
-    void PrepareDownloadButton();
-    void PrepareArcButton();
-    void PrepareButtonState();
-    void PrepareDisabledBackgroundColor();
-    void PrepareDisabledChildStyle();
-    void PrepareClickedColor();
-    void PrepareWaiting();
-    void PrepareWaitingWithText(const RefPtr<LoadingProgressComponent>& progressComponent);
-    void PrepareBorderStyle();
-    void PrepareBackDecorationStyle();
-    void PrepareChildren();
-    void PrepareChildrenLayout();
-    void AddPadding();
-    void ResetBoxHeight(double height, DimensionUnit unit = DimensionUnit::PX);
-    void UpdateCustomizedColorFlag();
-    bool IsPlatformFive() const;
+  void PrepareBoxSize();
+  void PreparePseudoStyle();
+  void PrepareUniversalButton();
+  void PrepareDefaultButton();
+  void PrepareIconButton();
+  void PrepareCapsuleButton();
+  void PrepareTextButton();
+  void PrepareCircleButton();
+  void PrepareDownloadButton();
+  void PrepareArcButton();
+  void PrepareButtonState();
+  void PrepareDisabledBackgroundColor();
+  void PrepareDisabledChildStyle();
+  void PrepareClickedColor();
+  void PrepareWaiting();
+  void PrepareWaitingWithText(
+      const RefPtr<LoadingProgressComponent> &progressComponent);
+  void PrepareBorderStyle();
+  void PrepareBackDecorationStyle();
+  void PrepareChildren();
+  void PrepareChildrenLayout();
+  void AddPadding();
+  void ResetBoxHeight(double height, DimensionUnit unit = DimensionUnit::PX);
+  void UpdateCustomizedColorFlag();
+  bool IsPlatformFive() const;
 
-    RefPtr<ButtonComponent> buttonChild_;
-    RefPtr<TextComponent> textChild_;
-    RefPtr<PaddingComponent> paddingChild_;
-    RefPtr<ImageComponent> imageChild_;
-    RefPtr<ButtonTheme> buttonTheme_;
-    RefPtr<Decoration> backDecoration_;
-    RefPtr<PaddingComponent> innerPaddingChild_;
-    RefPtr<ButtonDeclaration> buttonDeclaration_;
+  RefPtr<ButtonComponent> buttonChild_;
+  RefPtr<TextComponent> textChild_;
+  RefPtr<PaddingComponent> paddingChild_;
+  RefPtr<ImageComponent> imageChild_;
+  RefPtr<ButtonTheme> buttonTheme_;
+  RefPtr<Decoration> backDecoration_;
+  RefPtr<PaddingComponent> innerPaddingChild_;
+  RefPtr<ButtonDeclaration> buttonDeclaration_;
 
-    std::string buttonType_;
-    std::string placement_;
-    BorderEdge edge_;
-    TextStyle textStyle_;
-    Color focusColor_;
-    Color disabledColor_;
-    Color textColor_;
-    Color edgeColor_;
-    Dimension diameter_;
-    double blendOpacity_ = 0.0;
-    bool focusColorChanged_ = false;
-    bool textColorChanged_ = false;
-    bool isWatch_ = false;
-    bool isTv_ = false;
-    bool isCustomizedColor_ = false;
-    bool disabledColorEffected_ = false;
+  std::string buttonType_;
+  std::string placement_;
+  BorderEdge edge_;
+  TextStyle textStyle_;
+  Color focusColor_;
+  Color disabledColor_;
+  Color textColor_;
+  Color edgeColor_;
+  Dimension diameter_;
+  double blendOpacity_ = 0.0;
+  bool focusColorChanged_ = false;
+  bool textColorChanged_ = false;
+  bool isWatch_ = false;
+  bool isTv_ = false;
+  bool isCustomizedColor_ = false;
+  bool disabledColorEffected_ = false;
 };
 
 } // namespace OHOS::Ace::Framework

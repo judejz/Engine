@@ -27,34 +27,41 @@ namespace Ace {
  * @class FormRendererDelegateProxy
  * FormRendererDelegateProxy is used to access form renderer delegate.
  */
-class ACE_EXPORT FormRendererDelegateProxy : public IRemoteProxy<IFormRendererDelegate> {
+class ACE_EXPORT FormRendererDelegateProxy
+    : public IRemoteProxy<IFormRendererDelegate> {
 public:
-    explicit FormRendererDelegateProxy(const sptr<IRemoteObject>& impl);
-    ~FormRendererDelegateProxy() override = default;
+  explicit FormRendererDelegateProxy(const sptr<IRemoteObject> &impl);
+  ~FormRendererDelegateProxy() override = default;
 
-    int32_t OnSurfaceCreate(const std::shared_ptr<Rosen::RSSurfaceNode>& surfaceNode,
-        const OHOS::AppExecFwk::FormJsInfo& formJsInfo, const AAFwk::Want& want) override;
+  int32_t
+  OnSurfaceCreate(const std::shared_ptr<Rosen::RSSurfaceNode> &surfaceNode,
+                  const OHOS::AppExecFwk::FormJsInfo &formJsInfo,
+                  const AAFwk::Want &want) override;
 
-    int32_t OnSurfaceReuse(
-        uint64_t surfaceId, const OHOS::AppExecFwk::FormJsInfo& formJsInfo, const AAFwk::Want& want) override;
+  int32_t OnSurfaceReuse(uint64_t surfaceId,
+                         const OHOS::AppExecFwk::FormJsInfo &formJsInfo,
+                         const AAFwk::Want &want) override;
 
-    int32_t OnSurfaceDetach(uint64_t surfaceId) override;
+  int32_t OnSurfaceDetach(uint64_t surfaceId) override;
 
-    int32_t OnSurfaceRelease(uint64_t surfaceId) override;
+  int32_t OnSurfaceRelease(uint64_t surfaceId) override;
 
-    int32_t OnActionEvent(const std::string& action) override;
+  int32_t OnActionEvent(const std::string &action) override;
 
-    int32_t OnError(const std::string& code, const std::string& msg) override;
+  int32_t OnError(const std::string &code, const std::string &msg) override;
 
-    int32_t OnSurfaceChange(float width, float height, float borderWidth = 0.0) override;
+  int32_t OnSurfaceChange(float width, float height,
+                          float borderWidth = 0.0) override;
 
-    int32_t OnFormLinkInfoUpdate(const std::vector<std::string>& formLinkInfos) override;
+  int32_t
+  OnFormLinkInfoUpdate(const std::vector<std::string> &formLinkInfos) override;
 
-    int32_t OnGetRectRelativeToWindow(int32_t &top, int32_t &left) override;
+  int32_t OnGetRectRelativeToWindow(int32_t &top, int32_t &left) override;
+
 private:
-    static bool WriteInterfaceToken(MessageParcel& data);
+  static bool WriteInterfaceToken(MessageParcel &data);
 
-    static inline BrokerDelegator<FormRendererDelegateProxy> delegator_;
+  static inline BrokerDelegator<FormRendererDelegateProxy> delegator_;
 };
 } // namespace Ace
 } // namespace OHOS

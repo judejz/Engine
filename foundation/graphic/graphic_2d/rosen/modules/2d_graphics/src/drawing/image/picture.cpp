@@ -20,16 +20,15 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-Picture::Picture() noexcept : pictureImplPtr(ImplFactory::CreatePictureImpl()) {}
+Picture::Picture() noexcept
+    : pictureImplPtr(ImplFactory::CreatePictureImpl()) {}
 
-std::shared_ptr<Data> Picture::Serialize() const
-{
-    return pictureImplPtr->Serialize();
+std::shared_ptr<Data> Picture::Serialize() const {
+  return pictureImplPtr->Serialize();
 }
 
-bool Picture::Deserialize(std::shared_ptr<Data> data)
-{
-    return pictureImplPtr->Deserialize(data);
+bool Picture::Deserialize(std::shared_ptr<Data> data) {
+  return pictureImplPtr->Deserialize(data);
 }
 
 } // namespace Drawing

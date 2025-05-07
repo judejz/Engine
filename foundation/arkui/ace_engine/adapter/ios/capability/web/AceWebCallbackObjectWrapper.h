@@ -15,17 +15,17 @@
 
 #ifndef AceWebCallbackObjectWrapper_hpp
 #define AceWebCallbackObjectWrapper_hpp
-#include <string>
 #include <iostream>
 #include <map>
+#include <string>
 
 enum class AceWebHandleResult {
-    CONFIRM,
-    CANCEL,
-    HTTPAUTHINFOSAVED,
-    PROMPTCONFIRM,
-    GRANT,
-    DENY,
+  CONFIRM,
+  CANCEL,
+  HTTPAUTHINFOSAVED,
+  PROMPTCONFIRM,
+  GRANT,
+  DENY,
 };
 
 void InjectAceWebResourceObject();

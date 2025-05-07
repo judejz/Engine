@@ -18,9 +18,8 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-GpuApiType SystemProperties::GetSystemGraphicGpuType()
-{
-    return GpuApiType::OPENGL;
+GpuApiType SystemProperties::GetSystemGraphicGpuType() {
+  return GpuApiType::OPENGL;
 }
 } // namespace Drawing
 } // namespace Rosen

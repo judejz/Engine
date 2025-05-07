@@ -23,7 +23,7 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ScreenModel {
 public:
-    static void Create(uint64_t screenId);
+  static void Create(uint64_t screenId);
 };
 } // namespace OHOS::Ace::NG
 

@@ -26,63 +26,66 @@
 namespace OHOS::Ace::Framework {
 
 class DOMProgress final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMProgress, DOMNode);
+  DECLARE_ACE_TYPE(DOMProgress, DOMNode);
 
 public:
-    DOMProgress(NodeId nodeId, const std::string& nodeName);
-    ~DOMProgress() override = default;
+  DOMProgress(NodeId nodeId, const std::string &nodeName);
+  ~DOMProgress() override = default;
 
-    static RefPtr<ProgressComponent> CreateProgressComponent(
-        double min, double percent, double cachedValue, double max, ProgressType type);
+  static RefPtr<ProgressComponent>
+  CreateProgressComponent(double min, double percent, double cachedValue,
+                          double max, ProgressType type);
 
-    RefPtr<Component> GetSpecializedComponent() override;
+  RefPtr<Component> GetSpecializedComponent() override;
 
 protected:
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    void OnSetStyleFinished() override;
-    void PrepareSpecializedComponent() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  void OnSetStyleFinished() override;
+  void PrepareSpecializedComponent() override;
 
 private:
-    void InitProgressIfNeed();
+  void InitProgressIfNeed();
 
-    double cachedValue_ = 0.0;
-    double min_ = 0.0;
-    double max_ = 100.0;
-    double percent_ = 0.0;
+  double cachedValue_ = 0.0;
+  double min_ = 0.0;
+  double max_ = 100.0;
+  double percent_ = 0.0;
 
-    bool clockwiseDirection_ = true;
-    bool showAnimationEffect_ = true;
+  bool clockwiseDirection_ = true;
+  bool showAnimationEffect_ = true;
 
-    // All the magic numbers below are followed UX requirement.
-    std::pair<Color, bool> color_ { Color(), false };
+  // All the magic numbers below are followed UX requirement.
+  std::pair<Color, bool> color_{Color(), false};
 
-    Gradient gradient_;
-    std::pair<Color, bool> cachedColor_ { Color(), false };
-    std::pair<Color, bool> backgroundColor_ { Color(), false };
-    std::pair<Dimension, bool> strokeWidth_ = { 32.0_px, false };
-    std::pair<Dimension, bool> scaleWidth_ = { 2.0_vp, false };
-    std::pair<int32_t, bool> scaleNumber_ = { 120, false };
+  Gradient gradient_;
+  std::pair<Color, bool> cachedColor_{Color(), false};
+  std::pair<Color, bool> backgroundColor_{Color(), false};
+  std::pair<Dimension, bool> strokeWidth_ = {32.0_px, false};
+  std::pair<Dimension, bool> scaleWidth_ = {2.0_vp, false};
+  std::pair<int32_t, bool> scaleNumber_ = {120, false};
 
-    std::pair<double, bool> radius_ = { -1.0, false };
-    std::pair<double, bool> centerX_ = { -1.0, false };
-    std::pair<double, bool> centerY_ = { -1.0, false };
+  std::pair<double, bool> radius_ = {-1.0, false};
+  std::pair<double, bool> centerX_ = {-1.0, false};
+  std::pair<double, bool> centerY_ = {-1.0, false};
 
-    double startDegree_ = -120.0;
-    double sweepDegree_ = 240.0;
-    bool isStartToEnd_ = true;
+  double startDegree_ = -120.0;
+  double sweepDegree_ = 240.0;
+  bool isStartToEnd_ = true;
 
-    Dimension diameter_;
-    Dimension bubbleRadius_;
+  Dimension diameter_;
+  Dimension bubbleRadius_;
 
-    std::vector<Color> colors_;
-    std::vector<double> weights_;
+  std::vector<Color> colors_;
+  std::vector<double> weights_;
 
-    ProgressType type_ = ProgressType::LINEAR;
+  ProgressType type_ = ProgressType::LINEAR;
 
-    RefPtr<ProgressComponent> progressChild_;
-    RefPtr<BubbleProgressComponent> bubbleProgressChild_;
-    RefPtr<LoadingProgressComponent> loadingProgressChild_;
+  RefPtr<ProgressComponent> progressChild_;
+  RefPtr<BubbleProgressComponent> bubbleProgressChild_;
+  RefPtr<LoadingProgressComponent> loadingProgressChild_;
 };
 
 } // namespace OHOS::Ace::Framework

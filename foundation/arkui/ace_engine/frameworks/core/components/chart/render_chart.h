@@ -22,23 +22,23 @@
 namespace OHOS::Ace {
 
 class RenderChart : public RenderNode {
-    DECLARE_ACE_TYPE(RenderChart, RenderNode);
+  DECLARE_ACE_TYPE(RenderChart, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 
-    void OnPaintFinish() override;
+  void OnPaintFinish() override;
 
-    void UpdateAccessibilityAttr();
+  void UpdateAccessibilityAttr();
 
 protected:
-    ChartType type_ = ChartType::LINE;
-    AxisOption horizontal_;
-    AxisOption vertical_;
-    std::vector<MainChart> mainCharts_;
+  ChartType type_ = ChartType::LINE;
+  AxisOption horizontal_;
+  AxisOption vertical_;
+  std::vector<MainChart> mainCharts_;
 };
 
 } // namespace OHOS::Ace

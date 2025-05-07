@@ -21,10 +21,10 @@
 namespace OHOS::Ace::Framework {
 class QRCodeModelImpl : public OHOS::Ace::QRCodeModel {
 public:
-    void Create(const std::string& value) override;
-    void SetQRCodeColor(const Color& color) override;
-    void SetQRBackgroundColor(const Color& color) override;
-    void SetContentOpacity(const double opacity) override {};
+  void Create(const std::string &value) override;
+  void SetQRCodeColor(const Color &color) override;
+  void SetQRBackgroundColor(const Color &color) override;
+  void SetContentOpacity(const double opacity) override{};
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_QRCODE_MODEL_IMPL_H

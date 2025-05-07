@@ -22,25 +22,23 @@
 namespace OHOS::Ace {
 
 class SvgFeOffset : public SvgNode {
-    DECLARE_ACE_TYPE(SvgFeOffset, SvgNode);
+  DECLARE_ACE_TYPE(SvgFeOffset, SvgNode);
 
 public:
-    SvgFeOffset();
-    ~SvgFeOffset() override = default;
-    static RefPtr<SvgNode> Create();
+  SvgFeOffset();
+  ~SvgFeOffset() override = default;
+  static RefPtr<SvgNode> Create();
 
-    void SetAttr(const std::string& name, const std::string& value) override;
-    RefPtr<RenderNode> CreateRender(
-        const LayoutParam& layoutParam, const RefPtr<SvgBaseDeclaration>& parent, bool useBox = true) override;
-    void AppendChild(const RefPtr<SvgNode>& child) override;
+  void SetAttr(const std::string &name, const std::string &value) override;
+  RefPtr<RenderNode> CreateRender(const LayoutParam &layoutParam,
+                                  const RefPtr<SvgBaseDeclaration> &parent,
+                                  bool useBox = true) override;
+  void AppendChild(const RefPtr<SvgNode> &child) override;
 
-    RefPtr<Component> GetComponent() const override
-    {
-        return component_;
-    }
+  RefPtr<Component> GetComponent() const override { return component_; }
 
 private:
-    RefPtr<SvgFeOffsetComponent> component_;
+  RefPtr<SvgFeOffsetComponent> component_;
 };
 
 } // namespace OHOS::Ace

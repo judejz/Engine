@@ -16,23 +16,23 @@
 #ifndef KV_STORE_CHANGED_DATA_H
 #define KV_STORE_CHANGED_DATA_H
 
-#include <list>
 #include "store_types.h"
+#include <list>
 
 namespace DistributedDB {
 class KvStoreChangedData {
 public:
-    KvStoreChangedData() {}
-    DB_API virtual ~KvStoreChangedData() {}
+  KvStoreChangedData() {}
+  DB_API virtual ~KvStoreChangedData() {}
 
-    // Interface for Getting the inserted, updated, delete entries.
-    DB_API virtual const std::list<Entry> &GetEntriesInserted() const = 0;
+  // Interface for Getting the inserted, updated, delete entries.
+  DB_API virtual const std::list<Entry> &GetEntriesInserted() const = 0;
 
-    DB_API virtual const std::list<Entry> &GetEntriesUpdated() const = 0;
+  DB_API virtual const std::list<Entry> &GetEntriesUpdated() const = 0;
 
-    DB_API virtual const std::list<Entry> &GetEntriesDeleted() const = 0;
+  DB_API virtual const std::list<Entry> &GetEntriesDeleted() const = 0;
 
-    DB_API virtual bool IsCleared() const = 0;
+  DB_API virtual bool IsCleared() const = 0;
 };
 } // namespace DistributedDB
 

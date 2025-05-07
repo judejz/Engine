@@ -19,11 +19,11 @@
 namespace OHOS {
 namespace nmd {
 struct FwmarkCommand {
-    enum CmdId {
-        SELECT_NETWORK,
-        PROTECT_FROM_VPN,
-    } cmdId;
-    uint32_t netId;
+  enum CmdId {
+    SELECT_NETWORK,
+    PROTECT_FROM_VPN,
+  } cmdId;
+  uint32_t netId;
 };
 } // namespace nmd
 } // namespace OHOS

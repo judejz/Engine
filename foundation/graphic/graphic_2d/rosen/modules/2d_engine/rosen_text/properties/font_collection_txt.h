@@ -28,25 +28,25 @@ using RSFontMgr = OHOS::Rosen::Drawing::FontMgr;
 namespace rosen {
 class DRAWING_API FontCollectionTxt : public FontCollectionTxtBase {
 public:
-    explicit FontCollectionTxt(bool createWithICU = true);
+  explicit FontCollectionTxt(bool createWithICU = true);
 
-    ~FontCollectionTxt() override;
+  ~FontCollectionTxt() override;
 
-    std::shared_ptr<txt::FontCollection> GetFontCollection() const;
+  std::shared_ptr<txt::FontCollection> GetFontCollection() const;
 
-    std::shared_ptr<RSFontMgr> GetDynamicFontManager() const;
+  std::shared_ptr<RSFontMgr> GetDynamicFontManager() const;
 
-    void RegisterTestFonts() override;
+  void RegisterTestFonts() override;
 
-    void LoadFontFromList(const uint8_t* font_data,
-                          int length,
-                          std::string family_name) override;
-    void LoadSystemFont() override;
+  void LoadFontFromList(const uint8_t *font_data, int length,
+                        std::string family_name) override;
+  void LoadSystemFont() override;
+
 private:
-    std::shared_ptr<txt::FontCollection> txtCollection;
-    std::shared_ptr<RSFontMgr> dynamicFontManager;
-    FontCollectionTxt(const FontCollectionTxt&) = delete;
-    FontCollectionTxt& operator=(const FontCollectionTxt&) = delete;
+  std::shared_ptr<txt::FontCollection> txtCollection;
+  std::shared_ptr<RSFontMgr> dynamicFontManager;
+  FontCollectionTxt(const FontCollectionTxt &) = delete;
+  FontCollectionTxt &operator=(const FontCollectionTxt &) = delete;
 };
 } // namespace rosen
 #endif // ROSEN_TEXT_PROPERTIES_FONT_COLLECTION_TXT_H_

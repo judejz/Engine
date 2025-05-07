@@ -24,33 +24,29 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMClock::DOMClock(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
-{
-    clockChild_ = AceType::MakeRefPtr<ClockComponent>();
+DOMClock::DOMClock(NodeId nodeId, const std::string &nodeName)
+    : DOMNode(nodeId, nodeName) {
+  clockChild_ = AceType::MakeRefPtr<ClockComponent>();
 }
 
-void DOMClock::PrepareSpecializedComponent()
-{
-    const auto& declaration = AceType::DynamicCast<ClockDeclaration>(declaration_);
-    if (!declaration) {
-        return;
-    }
-    declaration->SetClockConfig(clockConfig_);
-    clockChild_->SetDeclaration(declaration);
+void DOMClock::PrepareSpecializedComponent() {
+  const auto &declaration =
+      AceType::DynamicCast<ClockDeclaration>(declaration_);
+  if (!declaration) {
+    return;
+  }
+  declaration->SetClockConfig(clockConfig_);
+  clockChild_->SetDeclaration(declaration);
 }
 
-void DOMClock::InitializeStyle()
-{
-    auto declaration = AceType::DynamicCast<ClockDeclaration>(declaration_);
-    if (!declaration) {
-        return;
-    }
-    declaration->InitializeStyle();
+void DOMClock::InitializeStyle() {
+  auto declaration = AceType::DynamicCast<ClockDeclaration>(declaration_);
+  if (!declaration) {
+    return;
+  }
+  declaration->InitializeStyle();
 }
 
-void DOMClock::ResetInitializedStyle()
-{
-    InitializeStyle();
-}
+void DOMClock::ResetInitializedStyle() { InitializeStyle(); }
 
 } // namespace OHOS::Ace::Framework

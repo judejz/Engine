@@ -23,96 +23,85 @@ using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 namespace {
-const std::array<Alignment, 9> ALIGNMENT_ARR {Alignment::TOP_LEFT, Alignment::TOP_CENTER, Alignment::TOP_RIGHT,
-    Alignment::CENTER_LEFT, Alignment::CENTER, Alignment::CENTER_RIGHT, Alignment::BOTTOM_LEFT,
-    Alignment::BOTTOM_CENTER, Alignment::BOTTOM_RIGHT };
-const std::vector<StackFit> STACK_FITS = {
-    StackFit::KEEP,
-    StackFit::STRETCH,
-    StackFit::INHERIT,
-    StackFit::FIRST_CHILD
-};
-const std::vector<Overflow> OVERFLOWS = {
-    Overflow::CLIP,
-    Overflow::OBSERVABLE,
-    Overflow::SCROLL,
-    Overflow::FORCE_CLIP
-};
+const std::array<Alignment, 9> ALIGNMENT_ARR{
+    Alignment::TOP_LEFT,    Alignment::TOP_CENTER,    Alignment::TOP_RIGHT,
+    Alignment::CENTER_LEFT, Alignment::CENTER,        Alignment::CENTER_RIGHT,
+    Alignment::BOTTOM_LEFT, Alignment::BOTTOM_CENTER, Alignment::BOTTOM_RIGHT};
+const std::vector<StackFit> STACK_FITS = {StackFit::KEEP, StackFit::STRETCH,
+                                          StackFit::INHERIT,
+                                          StackFit::FIRST_CHILD};
+const std::vector<Overflow> OVERFLOWS = {Overflow::CLIP, Overflow::OBSERVABLE,
+                                         Overflow::SCROLL,
+                                         Overflow::FORCE_CLIP};
 } // namespace
 
 extern "C" {
-void FfiOHOSAceFrameworkStackCreate(int32_t value)
-{
-    if (!Utils::CheckParamsValid(value, ALIGNMENT_ARR.size())) {
-        LOGE("invalid value for overflow");
-        return;
-    }
-    StackModel::GetInstance()->Create(ALIGNMENT_ARR[value]);
+void FfiOHOSAceFrameworkStackCreate(int32_t value) {
+  if (!Utils::CheckParamsValid(value, ALIGNMENT_ARR.size())) {
+    LOGE("invalid value for overflow");
+    return;
+  }
+  StackModel::GetInstance()->Create(ALIGNMENT_ARR[value]);
 }
 
-void FfiOHOSAceFrameworkStackSetOverflow(int32_t value)
-{
-    if (!Utils::CheckParamsValid(value, OVERFLOWS.size())) {
-        LOGE("invalid value for overflow");
-        return;
-    }
-    StackModel::GetInstance()->SetOverflow(OVERFLOWS[value]);
+void FfiOHOSAceFrameworkStackSetOverflow(int32_t value) {
+  if (!Utils::CheckParamsValid(value, OVERFLOWS.size())) {
+    LOGE("invalid value for overflow");
+    return;
+  }
+  StackModel::GetInstance()->SetOverflow(OVERFLOWS[value]);
 }
 
-void FfiOHOSAceFrameworkStackSetStackFit(int32_t value)
-{
-    if (!Utils::CheckParamsValid(value, STACK_FITS.size())) {
-        LOGE("invalid value for stack fit");
-        return;
-    }
-    StackModel::GetInstance()->SetStackFit(STACK_FITS[value]);
+void FfiOHOSAceFrameworkStackSetStackFit(int32_t value) {
+  if (!Utils::CheckParamsValid(value, STACK_FITS.size())) {
+    LOGE("invalid value for stack fit");
+    return;
+  }
+  StackModel::GetInstance()->SetStackFit(STACK_FITS[value]);
 }
 
-void FfiOHOSAceFrameworkStackSetAlignment(int32_t value)
-{
-    if (!Utils::CheckParamsValid(value, ALIGNMENT_ARR.size())) {
-        LOGE("invalid value for stack fit");
-        return;
-    }
-    StackModel::GetInstance()->SetAlignment(ALIGNMENT_ARR[value]);
+void FfiOHOSAceFrameworkStackSetAlignment(int32_t value) {
+  if (!Utils::CheckParamsValid(value, ALIGNMENT_ARR.size())) {
+    LOGE("invalid value for stack fit");
+    return;
+  }
+  StackModel::GetInstance()->SetAlignment(ALIGNMENT_ARR[value]);
 }
 
-void FfiOHOSAceFrameworkStackSetWidth(double value, int32_t unit)
-{
-    Dimension width(value, static_cast<DimensionUnit>(unit));
+void FfiOHOSAceFrameworkStackSetWidth(double value, int32_t unit) {
+  Dimension width(value, static_cast<DimensionUnit>(unit));
 
-    if (LessNotEqual(width.Value(), 0.0)) {
-        width.SetValue(0.0);
-    }
-    NG::ViewAbstract::SetWidth(NG::CalcLength(width));
-    StackModel::GetInstance()->SetHasHeight();
+  if (LessNotEqual(width.Value(), 0.0)) {
+    width.SetValue(0.0);
+  }
+  NG::ViewAbstract::SetWidth(NG::CalcLength(width));
+  StackModel::GetInstance()->SetHasHeight();
 }
 
-void FfiOHOSAceFrameworkStackSetHeight(double value, int32_t unit)
-{
-    Dimension height(value, static_cast<DimensionUnit>(unit));
+void FfiOHOSAceFrameworkStackSetHeight(double value, int32_t unit) {
+  Dimension height(value, static_cast<DimensionUnit>(unit));
 
-    if (LessNotEqual(height.Value(), 0.0)) {
-        height.SetValue(0.0);
-    }
-    NG::ViewAbstract::SetHeight(NG::CalcLength(height));
-    StackModel::GetInstance()->SetHasHeight();
+  if (LessNotEqual(height.Value(), 0.0)) {
+    height.SetValue(0.0);
+  }
+  NG::ViewAbstract::SetHeight(NG::CalcLength(height));
+  StackModel::GetInstance()->SetHasHeight();
 }
 
-void FfiOHOSAceFrameworkStackSetSize(double width, int32_t widthUnit, double height, int32_t heightUnit)
-{
-    Dimension widthDime(width, static_cast<DimensionUnit>(widthUnit));
-    Dimension heightDime(height, static_cast<DimensionUnit>(heightUnit));
+void FfiOHOSAceFrameworkStackSetSize(double width, int32_t widthUnit,
+                                     double height, int32_t heightUnit) {
+  Dimension widthDime(width, static_cast<DimensionUnit>(widthUnit));
+  Dimension heightDime(height, static_cast<DimensionUnit>(heightUnit));
 
-    if (LessNotEqual(widthDime.Value(), 0.0)) {
-        widthDime.SetValue(0.0);
-    }
-    if (LessNotEqual(heightDime.Value(), 0.0)) {
-        heightDime.SetValue(0.0);
-    }
-    NG::ViewAbstract::SetWidth(NG::CalcLength(widthDime));
-    NG::ViewAbstract::SetHeight(NG::CalcLength(heightDime));
-    StackModel::GetInstance()->SetHasHeight();
-    StackModel::GetInstance()->SetHasHeight();
+  if (LessNotEqual(widthDime.Value(), 0.0)) {
+    widthDime.SetValue(0.0);
+  }
+  if (LessNotEqual(heightDime.Value(), 0.0)) {
+    heightDime.SetValue(0.0);
+  }
+  NG::ViewAbstract::SetWidth(NG::CalcLength(widthDime));
+  NG::ViewAbstract::SetHeight(NG::CalcLength(heightDime));
+  StackModel::GetInstance()->SetHasHeight();
+  StackModel::GetInstance()->SetHasHeight();
 }
 }

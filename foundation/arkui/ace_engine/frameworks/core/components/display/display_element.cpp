@@ -20,40 +20,39 @@
 
 namespace OHOS::Ace {
 
-void DisplayElement::Update()
-{
-    if (!component_) {
-        SoleChildElement::Update();
-        return;
-    }
-    auto displayComponent = AceType::DynamicCast<DisplayComponent>(component_);
-    if (!displayComponent) {
-        LOGE("Get DisplayComponent failed.");
-        return;
-    }
-
-    auto renderDisplay = AceType::DynamicCast<RenderDisplay>(GetRenderNode());
-    auto tween = AceType::DynamicCast<TweenComponent>(displayComponent->GetChild());
-    if (renderDisplay && tween) {
-        if (displayComponent->GetVisible() != renderDisplay->GetVisibleType() &&
-            renderDisplay->GetVisibleType() == VisibleType::GONE) {
-            tween->SetIsFirstFrameShow(false);
-        } else {
-            tween->SetIsFirstFrameShow(true);
-        }
-    }
+void DisplayElement::Update() {
+  if (!component_) {
     SoleChildElement::Update();
+    return;
+  }
+  auto displayComponent = AceType::DynamicCast<DisplayComponent>(component_);
+  if (!displayComponent) {
+    LOGE("Get DisplayComponent failed.");
+    return;
+  }
+
+  auto renderDisplay = AceType::DynamicCast<RenderDisplay>(GetRenderNode());
+  auto tween =
+      AceType::DynamicCast<TweenComponent>(displayComponent->GetChild());
+  if (renderDisplay && tween) {
+    if (displayComponent->GetVisible() != renderDisplay->GetVisibleType() &&
+        renderDisplay->GetVisibleType() == VisibleType::GONE) {
+      tween->SetIsFirstFrameShow(false);
+    } else {
+      tween->SetIsFirstFrameShow(true);
+    }
+  }
+  SoleChildElement::Update();
 }
 
-void DisplayElement::PerformBuild()
-{
-    SoleChildElement::PerformBuild();
-    auto displayRender = AceType::DynamicCast<RenderDisplay>(GetRenderNode());
-    if (displayRender) {
-        displayRender->GetOpacityCallbacks();
-        // refresh.
-        displayRender->UpdateOpacity(displayRender->GetOpacity());
-    }
+void DisplayElement::PerformBuild() {
+  SoleChildElement::PerformBuild();
+  auto displayRender = AceType::DynamicCast<RenderDisplay>(GetRenderNode());
+  if (displayRender) {
+    displayRender->GetOpacityCallbacks();
+    // refresh.
+    displayRender->UpdateOpacity(displayRender->GetOpacity());
+  }
 }
 
 } // namespace OHOS::Ace

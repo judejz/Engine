@@ -16,9 +16,9 @@
 #ifndef NETNATIVE_LOG_WRAPPER_H
 #define NETNATIVE_LOG_WRAPPER_H
 
-#include <string>
-#include <memory>
 #include "hilog/log.h"
+#include <memory>
+#include <string>
 
 #undef LOG_TAG
 #ifndef NETMGRNATIVE_LOG_TAG
@@ -27,11 +27,13 @@
 #define LOG_TAG NETMGRNATIVE_LOG_TAG
 #endif
 
-#define FILENAME (__builtin_strrchr(__FILE__, '/') ? __builtin_strrchr(__FILE__, '/') + 1 : __FILE__)
+#define FILENAME                                                               \
+  (__builtin_strrchr(__FILE__, '/') ? __builtin_strrchr(__FILE__, '/') + 1     \
+                                    : __FILE__)
 
-#define PRINT_NATIVE_LOG(op, fmt, ...)                                                                               \
-    (void)HILOG_##op(LOG_CORE, "[%{public}s:%{public}d]" fmt,  \
-                                    FILENAME, __LINE__, ##__VA_ARGS__)
+#define PRINT_NATIVE_LOG(op, fmt, ...)                                         \
+  (void)HILOG_##op(LOG_CORE, "[%{public}s:%{public}d]" fmt, FILENAME,          \
+                   __LINE__, ##__VA_ARGS__)
 
 #define NETNATIVE_LOG_D(fmt, ...) PRINT_NATIVE_LOG(DEBUG, fmt, ##__VA_ARGS__)
 #define NETNATIVE_LOGE(fmt, ...) PRINT_NATIVE_LOG(ERROR, fmt, ##__VA_ARGS__)

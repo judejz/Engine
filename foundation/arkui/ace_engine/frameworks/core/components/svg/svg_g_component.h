@@ -22,30 +22,26 @@
 namespace OHOS::Ace {
 
 class SvgGComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(SvgGComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(SvgGComponent, ComponentGroup);
 
 public:
-    SvgGComponent();
-    explicit SvgGComponent(const std::list<RefPtr<Component>>& children);
-    ~SvgGComponent() override = default;
-    void InitDeclaration();
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  SvgGComponent();
+  explicit SvgGComponent(const std::list<RefPtr<Component>> &children);
+  ~SvgGComponent() override = default;
+  void InitDeclaration();
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    void SetDeclaration(const RefPtr<SvgDeclaration>& declaration);
+  void SetDeclaration(const RefPtr<SvgDeclaration> &declaration);
 
-    const RefPtr<SvgDeclaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
+  const RefPtr<SvgDeclaration> &GetDeclaration() const { return declaration_; }
 
-    void Inherit(const RefPtr<SvgBaseDeclaration>& parent)
-    {
-        declaration_->Inherit(parent);
-    }
+  void Inherit(const RefPtr<SvgBaseDeclaration> &parent) {
+    declaration_->Inherit(parent);
+  }
 
 private:
-    RefPtr<SvgDeclaration> declaration_;
+  RefPtr<SvgDeclaration> declaration_;
 };
 
 } // namespace OHOS::Ace

@@ -39,25 +39,25 @@ constexpr const char *NET_STATS_CHANGE = "netStatsChange";
 constexpr int32_t EVENT_CONTENT_MAX_BYTE = 64;
 
 enum {
-    EVENT_NET_UNKNOW_CHANGE = -1,
-    EVENT_NET_UID_POLICY_CHANGE = 21,
-    EVENT_NET_CELLULAR_POLICY_CHANGE = 22,
-    EVENT_NET_STRATEGY_SWITCH_CHANGE = 23,
-    EVENT_NET_AVAILABLE_CHANGE = 31,
-    EVENT_NET_CAPABILITIES_CHANGE = 32,
-    EVENT_NET_CONNECTION_CHANGE = 33,
-    EVENT_NET_LOST_CHANGE = 34,
-    EVENT_NET_STATS_CHANGE = 35,
-    EVENT_NET_BLOCK_STATUS_CHANGE = 36,
-    EVENT_NET_UNAVAILABLE_CHANGE = 37,
+  EVENT_NET_UNKNOW_CHANGE = -1,
+  EVENT_NET_UID_POLICY_CHANGE = 21,
+  EVENT_NET_CELLULAR_POLICY_CHANGE = 22,
+  EVENT_NET_STRATEGY_SWITCH_CHANGE = 23,
+  EVENT_NET_AVAILABLE_CHANGE = 31,
+  EVENT_NET_CAPABILITIES_CHANGE = 32,
+  EVENT_NET_CONNECTION_CHANGE = 33,
+  EVENT_NET_LOST_CHANGE = 34,
+  EVENT_NET_STATS_CHANGE = 35,
+  EVENT_NET_BLOCK_STATUS_CHANGE = 36,
+  EVENT_NET_UNAVAILABLE_CHANGE = 37,
 };
 
 // event listener context
 struct EventListener {
-    EventListener() {}
-    int32_t eventId = 0;
-    napi_env env = nullptr;
-    napi_ref callbackRef = nullptr;
+  EventListener() {}
+  int32_t eventId = 0;
+  napi_env env = nullptr;
+  napi_ref callbackRef = nullptr;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

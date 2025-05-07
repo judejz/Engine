@@ -23,12 +23,13 @@
 namespace OHOS::Ace::NG {
 class ModalUIExtensionProxyImpl : public ModalUIExtensionProxy {
 public:
-    explicit ModalUIExtensionProxyImpl(const RefPtr<SessionWrapper>& sessionWrapper);
-    ~ModalUIExtensionProxyImpl() override = default;
-    void SendData(const AAFwk::WantParams& params) override;
+  explicit ModalUIExtensionProxyImpl(
+      const RefPtr<SessionWrapper> &sessionWrapper);
+  ~ModalUIExtensionProxyImpl() override = default;
+  void SendData(const AAFwk::WantParams &params) override;
 
 private:
-    RefPtr<SessionWrapper> sessionWrapper_;
+  RefPtr<SessionWrapper> sessionWrapper_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_UI_EXTENSION_MODAL_UI_EXTENSION_PROXY_H

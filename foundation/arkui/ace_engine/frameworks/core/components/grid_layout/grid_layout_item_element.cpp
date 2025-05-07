@@ -19,23 +19,22 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> GridLayoutItemElement::CreateRenderNode()
-{
-    SetOnFocusCallback([weak = WeakClaim(this)](void) {
-        auto element = weak.Upgrade();
-        if (element) {
-            element->HandleOnFocus();
-        }
-    });
-    return SoleChildElement::CreateRenderNode();
+RefPtr<RenderNode> GridLayoutItemElement::CreateRenderNode() {
+  SetOnFocusCallback([weak = WeakClaim(this)](void) {
+    auto element = weak.Upgrade();
+    if (element) {
+      element->HandleOnFocus();
+    }
+  });
+  return SoleChildElement::CreateRenderNode();
 }
 
-void GridLayoutItemElement::HandleOnFocus()
-{
-    auto gridLayoutItem = AceType::DynamicCast<RenderGridLayoutItem>(GetRenderNode());
-    if (gridLayoutItem) {
-        gridLayoutItem->HandleOnFocus();
-    }
+void GridLayoutItemElement::HandleOnFocus() {
+  auto gridLayoutItem =
+      AceType::DynamicCast<RenderGridLayoutItem>(GetRenderNode());
+  if (gridLayoutItem) {
+    gridLayoutItem->HandleOnFocus();
+  }
 }
 
 } // namespace OHOS::Ace

@@ -24,7 +24,6 @@
 #include <gtest/gtest.h>
 #include <memory>
 
-
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
@@ -32,23 +31,23 @@ using namespace testing::ext;
 constexpr int32_t TEST_NETID = 12;
 constexpr uint32_t TEST_SUPPLIERID = 214;
 constexpr const char *TEST_IDENT = "testIdent";
-}
+} // namespace
 
 class NetSupplierTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 
-    static inline sptr<NetSupplier> supplier = nullptr;
+  static inline sptr<NetSupplier> supplier = nullptr;
 };
 
-void NetSupplierTest::SetUpTestCase()
-{
-    std::set<NetCap> netCaps;
-    netCaps.insert(NET_CAPABILITY_INTERNET);
-    supplier = new (std::nothrow) NetSupplier(NetBearType::BEARER_ETHERNET, TEST_IDENT, netCaps);
+void NetSupplierTest::SetUpTestCase() {
+  std::set<NetCap> netCaps;
+  netCaps.insert(NET_CAPABILITY_INTERNET);
+  supplier = new (std::nothrow)
+      NetSupplier(NetBearType::BEARER_ETHERNET, TEST_IDENT, netCaps);
 }
 
 void NetSupplierTest::TearDownTestCase() {}
@@ -57,43 +56,42 @@ void NetSupplierTest::SetUp() {}
 
 void NetSupplierTest::TearDown() {}
 
+HWTEST_F(NetSupplierTest, ResumeNetworkInfoTest001, TestSize.Level1) {
+  bool ret = supplier->ResumeNetworkInfo();
+  EXPECT_FALSE(ret);
 
-HWTEST_F(NetSupplierTest, ResumeNetworkInfoTest001, TestSize.Level1)
-{
-    bool ret = supplier->ResumeNetworkInfo();
-    EXPECT_FALSE(ret);
+  NetDetectionHandler detectionHandler = [](uint32_t supplierId, bool ifValid) {
+    std::cout << "supplierId:" << supplierId;
+    std::cout << " IfValid:" << ifValid << std::endl;
+  };
 
-    NetDetectionHandler detectionHandler = [](uint32_t supplierId, bool ifValid) {
-        std::cout << "supplierId:" << supplierId;
-        std::cout << " IfValid:" << ifValid << std::endl;
-    };
+  std::shared_ptr<Network> network =
+      std::make_shared<Network>(TEST_NETID, TEST_SUPPLIERID, detectionHandler,
+                                NetBearType::BEARER_ETHERNET, nullptr);
+  supplier->SetNetwork(network);
+  ret = supplier->ResumeNetworkInfo();
+  EXPECT_TRUE(ret);
 
-    std::shared_ptr<Network> network = std::make_shared<Network>(TEST_NETID, TEST_SUPPLIERID, detectionHandler,
-        NetBearType::BEARER_ETHERNET, nullptr);
-    supplier->SetNetwork(network);
-    ret = supplier->ResumeNetworkInfo();
-    EXPECT_TRUE(ret);
+  supplier->ClearDefault();
 
-    supplier->ClearDefault();
+  ret = supplier->IsConnecting();
+  EXPECT_FALSE(ret);
 
-    ret = supplier->IsConnecting();
-    EXPECT_FALSE(ret);
+  ret = supplier->IsConnected();
+  EXPECT_FALSE(ret);
 
-    ret = supplier->IsConnected();
-    EXPECT_FALSE(ret);
+  std::string result = supplier->TechToType(NetSlotTech::SLOT_TYPE_GSM);
+  EXPECT_TRUE(result == "2G");
 
-    std::string result = supplier->TechToType(NetSlotTech::SLOT_TYPE_GSM);
-    EXPECT_TRUE(result == "2G");
+  result = supplier->TechToType(NetSlotTech::SLOT_TYPE_LTE);
+  EXPECT_TRUE(result == "4G");
 
-    result = supplier->TechToType(NetSlotTech::SLOT_TYPE_LTE);
-    EXPECT_TRUE(result == "4G");
+  result = supplier->TechToType(NetSlotTech::SLOT_TYPE_LTE_CA);
+  EXPECT_TRUE(result == "4G");
 
-    result = supplier->TechToType(NetSlotTech::SLOT_TYPE_LTE_CA);
-    EXPECT_TRUE(result == "4G");
-
-    uint32_t invalidValue = 100;
-    result = supplier->TechToType(static_cast<NetSlotTech>(invalidValue));
-    EXPECT_TRUE(result == "3G");
+  uint32_t invalidValue = 100;
+  result = supplier->TechToType(static_cast<NetSlotTech>(invalidValue));
+  EXPECT_TRUE(result == "3G");
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

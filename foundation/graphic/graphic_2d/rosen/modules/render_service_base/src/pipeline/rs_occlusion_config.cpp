@@ -16,35 +16,30 @@
 
 namespace OHOS {
 namespace Rosen {
-RSOcclusionConfig& RSOcclusionConfig::GetInstance()
-{
-    static RSOcclusionConfig instance;
-    return instance;
+RSOcclusionConfig &RSOcclusionConfig::GetInstance() {
+  static RSOcclusionConfig instance;
+  return instance;
 }
 
-bool RSOcclusionConfig::IsLeashWindow(std::string win)
-{
-    return win.find(leashWin_) != std::string::npos;
+bool RSOcclusionConfig::IsLeashWindow(std::string win) {
+  return win.find(leashWin_) != std::string::npos;
 }
 
-bool RSOcclusionConfig::IsStartingWindow(std::string win)
-{
-    return win.find(startWin_) != std::string::npos;
+bool RSOcclusionConfig::IsStartingWindow(std::string win) {
+  return win.find(startWin_) != std::string::npos;
 }
 
-bool RSOcclusionConfig::IsAlphaWindow(std::string win)
-{
-    for (auto str : alphaWins_) {
-        if (win.find(str) != std::string::npos) {
-            return true;
-        }
+bool RSOcclusionConfig::IsAlphaWindow(std::string win) {
+  for (auto str : alphaWins_) {
+    if (win.find(str) != std::string::npos) {
+      return true;
     }
-    return false;
+  }
+  return false;
 }
 
-bool RSOcclusionConfig::IsDividerBar(std::string win)
-{
-    return win.find(dividerBar_) != std::string::npos;
+bool RSOcclusionConfig::IsDividerBar(std::string win) {
+  return win.find(dividerBar_) != std::string::npos;
 }
 } // namespace Rosen
 } // namespace OHOS

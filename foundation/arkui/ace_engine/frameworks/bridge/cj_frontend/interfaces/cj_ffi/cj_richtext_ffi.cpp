@@ -25,32 +25,27 @@
 using namespace OHOS::Ace;
 
 extern "C" {
-void FfiOHOSAceFrameworkRichTextCreate(const char* content)
-{
-    auto string = static_cast<std::string>(content);
-    RichTextModel::GetInstance()->Create(string);
+void FfiOHOSAceFrameworkRichTextCreate(const char *content) {
+  auto string = static_cast<std::string>(content);
+  RichTextModel::GetInstance()->Create(string);
 }
 
-void FfiOHOSAceFrameworkRichTextOnStart(void(*callback)())
-{
-    auto lambda = [onStart = CJLambda::Create(callback)](const BaseEventInfo* info) {
-        onStart();
-    };
-    RichTextModel::GetInstance()->SetOnPageStart(lambda);
+void FfiOHOSAceFrameworkRichTextOnStart(void (*callback)()) {
+  auto lambda = [onStart = CJLambda::Create(callback)](
+                    const BaseEventInfo *info) { onStart(); };
+  RichTextModel::GetInstance()->SetOnPageStart(lambda);
 }
 
-void FfiOHOSAceFrameworkRichTextOnComplete(void(*callback)())
-{
-    auto lambda = [onComplete = CJLambda::Create(callback)](const BaseEventInfo* info) {
-        onComplete();
-    };
-    RichTextModel::GetInstance()->SetOnPageFinish(lambda);
+void FfiOHOSAceFrameworkRichTextOnComplete(void (*callback)()) {
+  auto lambda = [onComplete = CJLambda::Create(callback)](
+                    const BaseEventInfo *info) { onComplete(); };
+  RichTextModel::GetInstance()->SetOnPageFinish(lambda);
 }
 }
 #else
 extern "C" {
-void FfiOHOSAceFrameworkRichTextCreate(const char* content) {}
-void FfiOHOSAceFrameworkRichTextOnStart(void(*callback)()) {}
-void FfiOHOSAceFrameworkRichTextOnComplete(void(*callback)()) {}
+void FfiOHOSAceFrameworkRichTextCreate(const char *content) {}
+void FfiOHOSAceFrameworkRichTextOnStart(void (*callback)()) {}
+void FfiOHOSAceFrameworkRichTextOnComplete(void (*callback)()) {}
 }
 #endif

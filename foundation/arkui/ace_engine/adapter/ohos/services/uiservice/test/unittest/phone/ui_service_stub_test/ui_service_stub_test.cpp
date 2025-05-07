@@ -28,20 +28,16 @@ namespace OHOS {
 namespace Ace {
 class UIServiceStubTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
-void UIServiceStubTest::SetUpTestCase(void)
-{}
-void UIServiceStubTest::TearDownTestCase(void)
-{}
-void UIServiceStubTest::SetUp()
-{}
-void UIServiceStubTest::TearDown()
-{}
+void UIServiceStubTest::SetUpTestCase(void) {}
+void UIServiceStubTest::TearDownTestCase(void) {}
+void UIServiceStubTest::SetUp() {}
+void UIServiceStubTest::TearDown() {}
 
 /*
  * Feature: UIServiceStub.
@@ -51,20 +47,21 @@ void UIServiceStubTest::TearDown()
  * EnvConditions: NA.
  * CaseDescription: NA.
  */
-HWTEST_F(UIServiceStubTest, UIServiceStub_remoteDescriptor_001, TestSize.Level1)
-{
-    sptr<MockUIServiceCallBack> mockUIServiceCallBack(new MockUIServiceCallBack());
+HWTEST_F(UIServiceStubTest, UIServiceStub_remoteDescriptor_001,
+         TestSize.Level1) {
+  sptr<MockUIServiceCallBack> mockUIServiceCallBack(
+      new MockUIServiceCallBack());
 
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    data.WriteInterfaceToken(Str8ToStr16(std::string("descrip_test")));
+  data.WriteInterfaceToken(Str8ToStr16(std::string("descrip_test")));
 
-    EXPECT_CALL(*mockUIServiceCallBack, OnRequestCallBack(_, _, _)).Times(0);
-    int res = mockUIServiceCallBack->OnRemoteRequest(
-        IUIService::UI_SERVICE_REQUEST_CALL_BACK, data, reply, option);
-    EXPECT_EQ(res, ERR_INVALID_STATE);
+  EXPECT_CALL(*mockUIServiceCallBack, OnRequestCallBack(_, _, _)).Times(0);
+  int res = mockUIServiceCallBack->OnRemoteRequest(
+      IUIService::UI_SERVICE_REQUEST_CALL_BACK, data, reply, option);
+  EXPECT_EQ(res, ERR_INVALID_STATE);
 }
 /*
  * Feature: UIServiceStub.
@@ -74,41 +71,41 @@ HWTEST_F(UIServiceStubTest, UIServiceStub_remoteDescriptor_001, TestSize.Level1)
  * EnvConditions: NA.
  * CaseDescription: NA.
  */
-HWTEST_F(UIServiceStubTest, UIServiceStub_OnPushCallBack_001, TestSize.Level1)
-{
-    sptr<MockUIServiceCallBack> mockUIServiceCallBack(new MockUIServiceCallBack());
+HWTEST_F(UIServiceStubTest, UIServiceStub_OnPushCallBack_001, TestSize.Level1) {
+  sptr<MockUIServiceCallBack> mockUIServiceCallBack(
+      new MockUIServiceCallBack());
 
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    data.WriteInterfaceToken(UIServiceProxy::GetDescriptor());
+  data.WriteInterfaceToken(UIServiceProxy::GetDescriptor());
 
-    AAFwk::Want want;
-    const std::string name = "name";
-    const std::string jsonPath = "jsonPath";
-    const std::string dataStr = "data";
-    const std::string extraData = "extraData";
-    data.WriteParcelable(&want);
+  AAFwk::Want want;
+  const std::string name = "name";
+  const std::string jsonPath = "jsonPath";
+  const std::string dataStr = "data";
+  const std::string extraData = "extraData";
+  data.WriteParcelable(&want);
 
-    if (!data.WriteString(name)) {
-        return;
-    }
+  if (!data.WriteString(name)) {
+    return;
+  }
 
-    if (!data.WriteString(jsonPath)) {
-        return;
-    }
-    if (!data.WriteString(dataStr)) {
-        return;
-    }
-    if (!data.WriteString(extraData)) {
-        return;
-    }
-    EXPECT_CALL(*mockUIServiceCallBack, OnPushCallBack(_, _, _, _, _)).Times(1);
+  if (!data.WriteString(jsonPath)) {
+    return;
+  }
+  if (!data.WriteString(dataStr)) {
+    return;
+  }
+  if (!data.WriteString(extraData)) {
+    return;
+  }
+  EXPECT_CALL(*mockUIServiceCallBack, OnPushCallBack(_, _, _, _, _)).Times(1);
 
-    int res = mockUIServiceCallBack->OnRemoteRequest(
-        IUIService::UI_SERVICE_PUSH_CALL_BACK, data, reply, option);
-    EXPECT_EQ(res, ERR_OK);
+  int res = mockUIServiceCallBack->OnRemoteRequest(
+      IUIService::UI_SERVICE_PUSH_CALL_BACK, data, reply, option);
+  EXPECT_EQ(res, ERR_OK);
 }
 /*
  * Feature: UIServiceStub.
@@ -118,31 +115,32 @@ HWTEST_F(UIServiceStubTest, UIServiceStub_OnPushCallBack_001, TestSize.Level1)
  * EnvConditions: NA.
  * CaseDescription: NA.
  */
-HWTEST_F(UIServiceStubTest, UIServiceStub_OnRequestCallBack_001, TestSize.Level1)
-{
-    sptr<MockUIServiceCallBack> mockUIServiceCallBack(new MockUIServiceCallBack());
+HWTEST_F(UIServiceStubTest, UIServiceStub_OnRequestCallBack_001,
+         TestSize.Level1) {
+  sptr<MockUIServiceCallBack> mockUIServiceCallBack(
+      new MockUIServiceCallBack());
 
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    data.WriteInterfaceToken(UIServiceProxy::GetDescriptor());
+  data.WriteInterfaceToken(UIServiceProxy::GetDescriptor());
 
-    AAFwk::Want want;
-    const std::string name = "name";
-    const std::string dataStr = "data";
-    data.WriteParcelable(&want);
-    if (!data.WriteString(name)) {
-        return;
-    }
-    if (!data.WriteString(dataStr)) {
-        return;
-    }
-    EXPECT_CALL(*mockUIServiceCallBack, OnRequestCallBack(_,  _, _)).Times(1);
+  AAFwk::Want want;
+  const std::string name = "name";
+  const std::string dataStr = "data";
+  data.WriteParcelable(&want);
+  if (!data.WriteString(name)) {
+    return;
+  }
+  if (!data.WriteString(dataStr)) {
+    return;
+  }
+  EXPECT_CALL(*mockUIServiceCallBack, OnRequestCallBack(_, _, _)).Times(1);
 
-    int res = mockUIServiceCallBack->OnRemoteRequest(
-        IUIService::UI_SERVICE_REQUEST_CALL_BACK, data, reply, option);
-    EXPECT_EQ(res, ERR_OK);
+  int res = mockUIServiceCallBack->OnRemoteRequest(
+      IUIService::UI_SERVICE_REQUEST_CALL_BACK, data, reply, option);
+  EXPECT_EQ(res, ERR_OK);
 }
 
 /*
@@ -153,35 +151,36 @@ HWTEST_F(UIServiceStubTest, UIServiceStub_OnRequestCallBack_001, TestSize.Level1
  * EnvConditions: NA.
  * CaseDescription: NA.
  */
-HWTEST_F(UIServiceStubTest, UIServiceStub_OnReturnRequest_001, TestSize.Level1)
-{
-    sptr<MockUIServiceCallBack> mockUIServiceCallBack(new MockUIServiceCallBack());
+HWTEST_F(UIServiceStubTest, UIServiceStub_OnReturnRequest_001,
+         TestSize.Level1) {
+  sptr<MockUIServiceCallBack> mockUIServiceCallBack(
+      new MockUIServiceCallBack());
 
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    data.WriteInterfaceToken(UIServiceProxy::GetDescriptor());
+  data.WriteInterfaceToken(UIServiceProxy::GetDescriptor());
 
-    AAFwk::Want want;
-    const std::string source = "source";
-    const std::string dataStr = "data";
-    const std::string extraData = "extraData";
-    data.WriteParcelable(&want);
-    if (!data.WriteString(source)) {
-        return;
-    }
-    if (!data.WriteString(dataStr)) {
-        return;
-    }
-    if (!data.WriteString(extraData)) {
-        return;
-    }
-    EXPECT_CALL(*mockUIServiceCallBack, OnReturnRequest(_,  _, _, _)).Times(1);
+  AAFwk::Want want;
+  const std::string source = "source";
+  const std::string dataStr = "data";
+  const std::string extraData = "extraData";
+  data.WriteParcelable(&want);
+  if (!data.WriteString(source)) {
+    return;
+  }
+  if (!data.WriteString(dataStr)) {
+    return;
+  }
+  if (!data.WriteString(extraData)) {
+    return;
+  }
+  EXPECT_CALL(*mockUIServiceCallBack, OnReturnRequest(_, _, _, _)).Times(1);
 
-    int res = mockUIServiceCallBack->OnRemoteRequest(
-        IUIService::UI_SERVICE_RETURN_REQUEST, data, reply, option);
-    EXPECT_EQ(res, ERR_OK);
+  int res = mockUIServiceCallBack->OnRemoteRequest(
+      IUIService::UI_SERVICE_RETURN_REQUEST, data, reply, option);
+  EXPECT_EQ(res, ERR_OK);
 }
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS

@@ -22,13 +22,14 @@ namespace OHOS {
 namespace DistributedFS {
 class NAsyncWorkPromise : public NAsyncWorkFactory {
 public:
-    NAsyncWorkPromise(napi_env env, NVal thisPtr);
-    ~NAsyncWorkPromise() = default;
+  NAsyncWorkPromise(napi_env env, NVal thisPtr);
+  ~NAsyncWorkPromise() = default;
 
-    NVal Schedule(std::string procedureName, NContextCBExec cbExec, NContextCBComplete cbComplete) final;
+  NVal Schedule(std::string procedureName, NContextCBExec cbExec,
+                NContextCBComplete cbComplete) final;
 
 private:
-    NAsyncContextPromise *ctx_;
+  NAsyncContextPromise *ctx_;
 };
 } // namespace DistributedFS
 } // namespace OHOS

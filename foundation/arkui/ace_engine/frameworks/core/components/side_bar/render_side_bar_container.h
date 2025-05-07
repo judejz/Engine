@@ -19,11 +19,11 @@
 #include "base/geometry/dimension.h"
 #include "base/memory/referenced.h"
 #include "core/components/common/layout/constants.h"
-#include "core/components/stack/render_stack.h"
 #include "core/components/side_bar/side_bar_animation_controller.h"
 #include "core/components/side_bar/side_bar_container_component.h"
-#include "core/gestures/drag_recognizer.h"
+#include "core/components/stack/render_stack.h"
 #include "core/gestures/click_recognizer.h"
+#include "core/gestures/drag_recognizer.h"
 
 namespace OHOS::Ace {
 
@@ -31,145 +31,104 @@ constexpr Dimension DEFAUTL_MAX_SIDEBAR_WIDTH = 280.0_vp;
 constexpr Dimension DEFAUTL_MIN_SIDEBAR_WIDTH = 200.0_vp;
 constexpr Dimension DEFAUTL_SIDEBAR_WIDTH = 200.0_vp;
 
-
 class RenderSideBarContainer : public RenderStack {
-    DECLARE_ACE_TYPE(RenderSideBarContainer, RenderStack);
+  DECLARE_ACE_TYPE(RenderSideBarContainer, RenderStack);
+
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void OnStatusChanged(RenderStatus renderStatus) override;
-    void UpdateElementPosition(double offset);
-    double GetSidebarWidth() const;
-    double GetSlidePosition() const;
-    bool TouchTest(const Point& globalPoint, const Point& parentLocalPoint,
-        const TouchRestrict& touchRestrict, TouchTestResult& result) override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void OnStatusChanged(RenderStatus renderStatus) override;
+  void UpdateElementPosition(double offset);
+  double GetSidebarWidth() const;
+  double GetSlidePosition() const;
+  bool TouchTest(const Point &globalPoint, const Point &parentLocalPoint,
+                 const TouchRestrict &touchRestrict,
+                 TouchTestResult &result) override;
 
-    void PerformLayout() override;
-    
-    bool GetShowSideBarContainer() const
-    {
-        return showSideBar_;
-    }
+  void PerformLayout() override;
 
-    bool GetShowControlButton() const
-    {
-        return showControlButton_;
-    }
+  bool GetShowSideBarContainer() const { return showSideBar_; }
 
-    std::string GetStyle() const
-    {
-        return style_;
-    }
+  bool GetShowControlButton() const { return showControlButton_; }
 
-    std::string GetShowIcon() const
-    {
-        return iconShow_;
-    }
+  std::string GetStyle() const { return style_; }
 
-    std::string GetHiddenIcon() const
-    {
-        return iconHidden_;
-    }
+  std::string GetShowIcon() const { return iconShow_; }
 
-    std::string GetSwitchIcon() const
-    {
-        return iconSwitch_;
-    }
+  std::string GetHiddenIcon() const { return iconHidden_; }
 
-    double GetButtonLeft() const
-    {
-        return buttonLeft_;
-    }
+  std::string GetSwitchIcon() const { return iconSwitch_; }
 
-    double GetButtonTop() const
-    {
-        return buttonTop_;
-    }
+  double GetButtonLeft() const { return buttonLeft_; }
 
-    double GetButtonWidth() const
-    {
-        return buttonWidth_;
-    }
+  double GetButtonTop() const { return buttonTop_; }
 
-    double GetButtonHeight() const
-    {
-        return buttonHeight_;
-    }
+  double GetButtonWidth() const { return buttonWidth_; }
 
-    const Dimension& GetSideBarWidth() const
-    {
-        return sidebarWidth_;
-    }
+  double GetButtonHeight() const { return buttonHeight_; }
 
-    const Dimension& GetSideBarMinWidth() const
-    {
-        return minSidebarWidth_;
-    }
+  const Dimension &GetSideBarWidth() const { return sidebarWidth_; }
 
-    const Dimension& GetSideBarMaxWidth() const
-    {
-        return maxSidebarWidth_;
-    }
+  const Dimension &GetSideBarMinWidth() const { return minSidebarWidth_; }
 
-    SideBarPosition GetSideBarPosition() const
-    {
-        return sideBarPosition_;
-    }
+  const Dimension &GetSideBarMaxWidth() const { return maxSidebarWidth_; }
 
-    const std::vector<Rect>& GetTouchRectList() override
-    {
-        touchRectList_.clear();
-        touchRectList_.emplace_back(GetPaintRect());
-        return touchRectList_;
-    }
+  SideBarPosition GetSideBarPosition() const { return sideBarPosition_; }
+
+  const std::vector<Rect> &GetTouchRectList() override {
+    touchRectList_.clear();
+    touchRectList_.emplace_back(GetPaintRect());
+    return touchRectList_;
+  }
 
 private:
-    void DoSideBarAnimation();
-    void SetChildrenStatus() override;
-    void HandleDragStart();
-    void HandleDragUpdate(double xOffset);
-    void HandleDragEnd();
-    void UpdateRenderImage();
-    void InitializeDragAndAnimation();
-    void CorrectWidth(const Dimension& width, const Dimension& minWidth, const Dimension& maxWidth);
-    void Initialize();
-    Dimension ConvertWidthToVp(const Dimension& dimension) const;
-    Dimension ConvertWidthToPercent(const Dimension& dimension) const;
-    void PlaceChildren();
-    void LayoutChildren();
+  void DoSideBarAnimation();
+  void SetChildrenStatus() override;
+  void HandleDragStart();
+  void HandleDragUpdate(double xOffset);
+  void HandleDragEnd();
+  void UpdateRenderImage();
+  void InitializeDragAndAnimation();
+  void CorrectWidth(const Dimension &width, const Dimension &minWidth,
+                    const Dimension &maxWidth);
+  void Initialize();
+  Dimension ConvertWidthToVp(const Dimension &dimension) const;
+  Dimension ConvertWidthToPercent(const Dimension &dimension) const;
+  void PlaceChildren();
+  void LayoutChildren();
 
-    RefPtr<GestureRecognizer> dragRecognizer_;
-    RefPtr<SideBarAnimationController> animationController_;
-    RefPtr<SideBarContainerComponent> sideBar_;
-    WeakPtr<RenderNode> renderImage_;
-    SideStatus status_ = SideStatus::SHOW;
-    SideStatus pendingStatus_ = status_;
+  RefPtr<GestureRecognizer> dragRecognizer_;
+  RefPtr<SideBarAnimationController> animationController_;
+  RefPtr<SideBarContainerComponent> sideBar_;
+  WeakPtr<RenderNode> renderImage_;
+  SideStatus status_ = SideStatus::SHOW;
+  SideStatus pendingStatus_ = status_;
 
-    bool isFocus_ = false;
-    bool isAnimation_ = false;
-    bool isInitialized_ = false;
-    bool showControlButton_ = true;
-    bool showSideBar_ = true;
-    std::string style_;
-    std::string iconShow_;
-    std::string iconHidden_;
-    std::string iconSwitch_;
-    double buttonLeft_ = 16.0;
-    double buttonTop_ = 48.0;
-    double buttonWidth_ = 32.0;
-    double buttonHeight_ = 32.0;
+  bool isFocus_ = false;
+  bool isAnimation_ = false;
+  bool isInitialized_ = false;
+  bool showControlButton_ = true;
+  bool showSideBar_ = true;
+  std::string style_;
+  std::string iconShow_;
+  std::string iconHidden_;
+  std::string iconSwitch_;
+  double buttonLeft_ = 16.0;
+  double buttonTop_ = 48.0;
+  double buttonWidth_ = 32.0;
+  double buttonHeight_ = 32.0;
 
-    Dimension sidebarWidth_ = DEFAUTL_SIDEBAR_WIDTH;
-    Dimension minSidebarWidth_ = DEFAUTL_MIN_SIDEBAR_WIDTH;
-    Dimension maxSidebarWidth_ = DEFAUTL_MAX_SIDEBAR_WIDTH;
-    Dimension curPosition_ = -sidebarWidth_;
-    Dimension preSidebarWidth_;
-    Rect exceptRegion_;
-    Dimension customSidebarWidth_;
-    bool autoHide_ = true;
-    SideBarPosition sideBarPosition_ = SideBarPosition::START;
+  Dimension sidebarWidth_ = DEFAUTL_SIDEBAR_WIDTH;
+  Dimension minSidebarWidth_ = DEFAUTL_MIN_SIDEBAR_WIDTH;
+  Dimension maxSidebarWidth_ = DEFAUTL_MAX_SIDEBAR_WIDTH;
+  Dimension curPosition_ = -sidebarWidth_;
+  Dimension preSidebarWidth_;
+  Rect exceptRegion_;
+  Dimension customSidebarWidth_;
+  bool autoHide_ = true;
+  SideBarPosition sideBarPosition_ = SideBarPosition::START;
 };
 
 } // namespace OHOS::Ace
 
-#endif  // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_RENDER_SIDE_BAR_CONTAINER_H
+#endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_RENDER_SIDE_BAR_CONTAINER_H

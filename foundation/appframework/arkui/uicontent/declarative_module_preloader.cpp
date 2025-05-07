@@ -25,29 +25,28 @@
 
 namespace OHOS::Ace::Platform {
 
-void InitAceModule(void *runtime)
-{
-}
+void InitAceModule(void *runtime) {}
 
-void DeclarativeModulePreloader::Preload(NativeEngine &runtime)
-{
-    BackgroundTaskExecutor::GetInstance().PostTask([]() {
-        ACE_SCOPED_TRACE("PreLayout");
-        std::string language;
-        std::string country;
-        std::string script;
-        AbilityRuntime::Platform::StageApplicationInfoAdapter::GetInstance()->GetLocale(language, country, script);
-        AceApplicationInfo::GetInstance().SetLocale(language, country, script, "");
-        NG::ParagraphStyle paraStyle;
-        auto paragraph = NG::Paragraph::Create(paraStyle, NG::FontCollection::Current());
-        TextStyle textStyle;
-        paragraph->PushStyle(textStyle);
-        paragraph->AddText(u"abc123\u4e2d\u6587");
-        paragraph->Build();
-        paragraph->Layout(100);
-    });
-    ACE_SCOPED_TRACE("PreloadAceModule");
-    InitAceModule(reinterpret_cast<void *>(&runtime));
+void DeclarativeModulePreloader::Preload(NativeEngine &runtime) {
+  BackgroundTaskExecutor::GetInstance().PostTask([]() {
+    ACE_SCOPED_TRACE("PreLayout");
+    std::string language;
+    std::string country;
+    std::string script;
+    AbilityRuntime::Platform::StageApplicationInfoAdapter::GetInstance()
+        ->GetLocale(language, country, script);
+    AceApplicationInfo::GetInstance().SetLocale(language, country, script, "");
+    NG::ParagraphStyle paraStyle;
+    auto paragraph =
+        NG::Paragraph::Create(paraStyle, NG::FontCollection::Current());
+    TextStyle textStyle;
+    paragraph->PushStyle(textStyle);
+    paragraph->AddText(u"abc123\u4e2d\u6587");
+    paragraph->Build();
+    paragraph->Layout(100);
+  });
+  ACE_SCOPED_TRACE("PreloadAceModule");
+  InitAceModule(reinterpret_cast<void *>(&runtime));
 }
 
 } // namespace OHOS::Ace::Platform

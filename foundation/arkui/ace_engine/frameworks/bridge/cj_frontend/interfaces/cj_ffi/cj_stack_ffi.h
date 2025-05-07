@@ -27,7 +27,9 @@ CJ_EXPORT void FfiOHOSAceFrameworkStackSetStackFit(int32_t value);
 CJ_EXPORT void FfiOHOSAceFrameworkStackSetAlignment(int32_t value);
 CJ_EXPORT void FfiOHOSAceFrameworkStackSetWidth(double value, int32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkStackSetHeight(double value, int32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkStackSetSize(double width, int32_t widthUnit, double height, int32_t heightUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkStackSetSize(double width, int32_t widthUnit,
+                                               double height,
+                                               int32_t heightUnit);
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_STACK_FFI_H

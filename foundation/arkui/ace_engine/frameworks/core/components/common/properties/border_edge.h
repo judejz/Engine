@@ -28,98 +28,78 @@ namespace OHOS::Ace {
 // A edge of a Border.
 class ACE_EXPORT BorderEdge final {
 public:
-    BorderEdge() = default;
-    ~BorderEdge() = default;
-    BorderEdge(const Color& color, const Dimension& width, BorderStyle style);
+  BorderEdge() = default;
+  ~BorderEdge() = default;
+  BorderEdge(const Color &color, const Dimension &width, BorderStyle style);
 
-    bool HasValue() const;
+  bool HasValue() const;
 
-    const AnimatableColor& GetColor() const
-    {
-        return color_;
+  const AnimatableColor &GetColor() const { return color_; }
+
+  BorderStyle GetBorderStyle() const { return style_; }
+
+  const AnimatableDimension &GetWidth() const { return width_; }
+
+  double GetWidthInPx(double dipScale) const {
+    return width_.ConvertToPx(dipScale);
+  }
+
+  bool operator==(const BorderEdge &borderEdge) const {
+    return (borderEdge.GetColor() == color_) &&
+           NearEqual(borderEdge.GetWidth().Value(), width_.Value()) &&
+           (borderEdge.GetWidth().Unit() == width_.Unit()) &&
+           (borderEdge.GetBorderStyle() == style_);
+  }
+
+  void SetWidth(const Dimension &width,
+                const AnimationOption &option = AnimationOption()) {
+    if (width.Value() < 0.0) {
+      width_.SetValue(0.0);
+      return;
     }
+    width_ = AnimatableDimension(width, option);
+  }
 
-    BorderStyle GetBorderStyle() const
-    {
-        return style_;
+  void SetWidth(const AnimatableDimension &width) {
+    if (width.Value() < 0.0) {
+      width_.SetValue(0.0);
+      return;
     }
+    width_ = width;
+  }
 
-    const AnimatableDimension& GetWidth() const
-    {
-        return width_;
-    }
+  void SetColor(const Color &color,
+                const AnimationOption &option = AnimationOption()) {
+    color_ = AnimatableColor(color, option);
+  }
 
-    double GetWidthInPx(double dipScale) const
-    {
-        return width_.ConvertToPx(dipScale);
-    }
+  void SetColor(const AnimatableColor &color) { color_ = color; }
 
-    bool operator==(const BorderEdge& borderEdge) const
-    {
-        return (borderEdge.GetColor() == color_) && NearEqual(borderEdge.GetWidth().Value(), width_.Value()) &&
-               (borderEdge.GetWidth().Unit() == width_.Unit()) && (borderEdge.GetBorderStyle() == style_);
-    }
+  void SetStyle(BorderStyle style) { style_ = style; }
 
-    void SetWidth(const Dimension& width, const AnimationOption& option = AnimationOption())
-    {
-        if (width.Value() < 0.0) {
-            width_.SetValue(0.0);
-            return;
-        }
-        width_ = AnimatableDimension(width, option);
-    }
+  bool IsValid() const { return width_.IsValid(); }
 
-    void SetWidth(const AnimatableDimension& width)
-    {
-        if (width.Value() < 0.0) {
-            width_.SetValue(0.0);
-            return;
-        }
-        width_ = width;
-    }
+  std::string ToString() const {
+    return std::string("BorderEdge(")
+        .append("width:")
+        .append(std::to_string(width_.Value()))
+        .append(" color:")
+        .append(std::to_string(color_.GetValue()))
+        .append(" style:")
+        .append(std::to_string((int)style_))
+        .append(")");
+  }
 
-    void SetColor(const Color& color, const AnimationOption& option = AnimationOption())
-    {
-        color_ = AnimatableColor(color, option);
-    }
-
-    void SetColor(const AnimatableColor& color)
-    {
-        color_ = color;
-    }
-
-    void SetStyle(BorderStyle style)
-    {
-        style_ = style;
-    }
-
-    bool IsValid() const
-    {
-        return width_.IsValid();
-    }
-
-    std::string ToString() const
-    {
-        return std::string("BorderEdge(")
-            .append("width:")
-            .append(std::to_string(width_.Value()))
-            .append(" color:")
-            .append(std::to_string(color_.GetValue()))
-            .append(" style:")
-            .append(std::to_string((int)style_))
-            .append(")");
-    }
-
-    void SetContextAndCallback(const WeakPtr<PipelineContext>& context, const RenderNodeAnimationCallback& callback)
-    {
-        width_.SetContextAndCallback(context, callback);
-        color_.SetContextAndCallback(context, callback);
-    }
+  void SetContextAndCallback(const WeakPtr<PipelineContext> &context,
+                             const RenderNodeAnimationCallback &callback) {
+    width_.SetContextAndCallback(context, callback);
+    color_.SetContextAndCallback(context, callback);
+  }
 
 private:
-    AnimatableColor color_;
-    AnimatableDimension width_;
-    BorderStyle style_ { BorderStyle::NONE };
+  AnimatableColor color_;
+  AnimatableDimension width_;
+  BorderStyle style_{BorderStyle::NONE};
 };
 
 } // namespace OHOS::Ace

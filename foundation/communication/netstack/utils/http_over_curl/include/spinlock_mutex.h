@@ -19,19 +19,15 @@
 namespace OHOS::NetStack::HttpOverCurl {
 
 struct spinlock_mutex {
-    std::atomic_flag flag = ATOMIC_FLAG_INIT;
-    spinlock_mutex() = default;
+  std::atomic_flag flag = ATOMIC_FLAG_INIT;
+  spinlock_mutex() = default;
 
-    void lock()
-    {
-        while (flag.test_and_set(std::memory_order_acquire))
-            ;
-    }
+  void lock() {
+    while (flag.test_and_set(std::memory_order_acquire))
+      ;
+  }
 
-    void unlock()
-    {
-        flag.clear(std::memory_order_release);
-    }
+  void unlock() { flag.clear(std::memory_order_release); }
 };
 
 } // namespace OHOS::NetStack::HttpOverCurl

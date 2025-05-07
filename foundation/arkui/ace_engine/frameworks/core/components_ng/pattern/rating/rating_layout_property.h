@@ -27,46 +27,50 @@ namespace OHOS::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT RatingLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(RatingLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(RatingLayoutProperty, LayoutProperty);
 
 public:
-    RatingLayoutProperty() = default;
+  RatingLayoutProperty() = default;
 
-    ~RatingLayoutProperty() override = default;
+  ~RatingLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<RatingLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propRatingPropertyGroup_ = CloneRatingPropertyGroup();
-        return value;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<RatingLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propRatingPropertyGroup_ = CloneRatingPropertyGroup();
+    return value;
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetRatingPropertyGroup();
-    }
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetRatingPropertyGroup();
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        LayoutProperty::ToJsonValue(json, filter);
-        ACE_PROPERTY_TO_JSON_VALUE(propRatingPropertyGroup_, RatingPropertyGroup);
-    }
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    LayoutProperty::ToJsonValue(json, filter);
+    ACE_PROPERTY_TO_JSON_VALUE(propRatingPropertyGroup_, RatingPropertyGroup);
+  }
 
-    ACE_DEFINE_PROPERTY_GROUP(RatingPropertyGroup, RatingPropertyGroup);
+  ACE_DEFINE_PROPERTY_GROUP(RatingPropertyGroup, RatingPropertyGroup);
 
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(RatingPropertyGroup, Indicator, bool, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(RatingPropertyGroup, Stars, int32_t, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(
-        RatingPropertyGroup, ForegroundImageSourceInfo, ImageSourceInfo, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(
-        RatingPropertyGroup, SecondaryImageSourceInfo, ImageSourceInfo, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(
-        RatingPropertyGroup, BackgroundImageSourceInfo, ImageSourceInfo, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(RatingPropertyGroup, Indicator, bool,
+                                      PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(RatingPropertyGroup, Stars, int32_t,
+                                      PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(RatingPropertyGroup,
+                                      ForegroundImageSourceInfo,
+                                      ImageSourceInfo, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(RatingPropertyGroup,
+                                      SecondaryImageSourceInfo, ImageSourceInfo,
+                                      PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(RatingPropertyGroup,
+                                      BackgroundImageSourceInfo,
+                                      ImageSourceInfo, PROPERTY_UPDATE_MEASURE);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(RatingLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(RatingLayoutProperty);
 };
 
 } // namespace OHOS::Ace::NG

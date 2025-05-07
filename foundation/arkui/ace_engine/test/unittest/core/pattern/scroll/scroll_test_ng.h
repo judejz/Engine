@@ -67,45 +67,51 @@ constexpr float DEFAULT_NORMAL_WIDTH = 4.0f;
 constexpr float DEFAULT_TOUCH_WIDTH = 32.0f;
 constexpr float ITEM_WIDTH = 60.f;
 constexpr float ITEM_HEIGHT = 100.f;
-constexpr float VERTICAL_SCROLLABLE_DISTANCE = (TOTAL_ITEM_NUMBER - VIEW_ITEM_NUMBER) * ITEM_HEIGHT;
-constexpr float SNAP_SCROLLABLE_DISTANCE = (SNAP_ITEM_NUMBER - VIEW_ITEM_NUMBER) * ITEM_HEIGHT;
+constexpr float VERTICAL_SCROLLABLE_DISTANCE =
+    (TOTAL_ITEM_NUMBER - VIEW_ITEM_NUMBER) * ITEM_HEIGHT;
+constexpr float SNAP_SCROLLABLE_DISTANCE =
+    (SNAP_ITEM_NUMBER - VIEW_ITEM_NUMBER) * ITEM_HEIGHT;
 constexpr float NORMAL_WIDTH = 4.f;
 constexpr float SCROLL_PAGING_SPEED_THRESHOLD = 1200.0f;
 
 class ScrollTestNg : public TestNG {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
-    void SetUp() override;
-    void TearDown() override;
-    void GetScroll();
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+  void SetUp() override;
+  void TearDown() override;
+  void GetScroll();
 
-    ScrollModelNG CreateScroll();
-    void CreateSnapScroll(ScrollSnapAlign scrollSnapAlign, const Dimension& intervalSize,
-        const std::vector<Dimension>& snapPaginations, const std::pair<bool, bool>& enableSnapToSide);
+  ScrollModelNG CreateScroll();
+  void CreateSnapScroll(ScrollSnapAlign scrollSnapAlign,
+                        const Dimension &intervalSize,
+                        const std::vector<Dimension> &snapPaginations,
+                        const std::pair<bool, bool> &enableSnapToSide);
 
-    void CreateContent(int32_t childNumber = TOTAL_ITEM_NUMBER);
-    RefPtr<FrameNode> GetContentChild(int32_t index);
-    void Touch(TouchType touchType, Offset offset, SourceType sourceType);
-    void Mouse(Offset location, MouseButton mouseButton = MouseButton::NONE_BUTTON,
-        MouseAction mouseAction = MouseAction::NONE);
-    void Hover(bool isHover);
-    bool OnScrollCallback(float offset, int32_t source);
-    void ScrollToEdge(ScrollEdgeType scrollEdgeType);
-    void ScrollTo(float offset);
-    Axis GetAxis();
-    float GetOffset(float childNumber);
-    AssertionResult UpdateAndVerifyPosition(float delta, int32_t source, float expectOffset);
-    AssertionResult ScrollToNode(int32_t childIndex, float expectOffset);
-    AssertionResult IsEqualCurrentPosition(float expectOffset);
+  void CreateContent(int32_t childNumber = TOTAL_ITEM_NUMBER);
+  RefPtr<FrameNode> GetContentChild(int32_t index);
+  void Touch(TouchType touchType, Offset offset, SourceType sourceType);
+  void Mouse(Offset location,
+             MouseButton mouseButton = MouseButton::NONE_BUTTON,
+             MouseAction mouseAction = MouseAction::NONE);
+  void Hover(bool isHover);
+  bool OnScrollCallback(float offset, int32_t source);
+  void ScrollToEdge(ScrollEdgeType scrollEdgeType);
+  void ScrollTo(float offset);
+  Axis GetAxis();
+  float GetOffset(float childNumber);
+  AssertionResult UpdateAndVerifyPosition(float delta, int32_t source,
+                                          float expectOffset);
+  AssertionResult ScrollToNode(int32_t childIndex, float expectOffset);
+  AssertionResult IsEqualCurrentPosition(float expectOffset);
 
-    RefPtr<FrameNode> frameNode_;
-    RefPtr<ScrollPattern> pattern_;
-    RefPtr<ScrollEventHub> eventHub_;
-    RefPtr<ScrollLayoutProperty> layoutProperty_;
-    RefPtr<ScrollablePaintProperty> paintProperty_;
-    RefPtr<ScrollAccessibilityProperty> accessibilityProperty_;
-    RefPtr<ScrollBar> scrollBar_;
+  RefPtr<FrameNode> frameNode_;
+  RefPtr<ScrollPattern> pattern_;
+  RefPtr<ScrollEventHub> eventHub_;
+  RefPtr<ScrollLayoutProperty> layoutProperty_;
+  RefPtr<ScrollablePaintProperty> paintProperty_;
+  RefPtr<ScrollAccessibilityProperty> accessibilityProperty_;
+  RefPtr<ScrollBar> scrollBar_;
 };
 } // namespace OHOS::Ace::NG
 

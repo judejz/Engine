@@ -23,11 +23,11 @@
 namespace OHOS {
 namespace NetManagerStandard {
 class DeviceIdleFirewallRule : public FirewallRule {
-    DECLARE_DELAYED_SINGLETON(DeviceIdleFirewallRule);
+  DECLARE_DELAYED_SINGLETON(DeviceIdleFirewallRule);
 
 protected:
-    uint32_t chainType_ = 0;
-    std::string chainName_;
+  uint32_t chainType_ = 0;
+  std::string chainName_;
 
 private:
 };

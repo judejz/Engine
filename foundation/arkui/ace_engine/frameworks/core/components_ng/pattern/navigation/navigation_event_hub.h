@@ -25,72 +25,70 @@
 
 namespace OHOS::Ace::NG {
 
-using OnTitleModeChangeEvent = std::function<void(const BaseEventInfo* eventInfo)>;
+using OnTitleModeChangeEvent =
+    std::function<void(const BaseEventInfo *eventInfo)>;
 using OnNavBarStateChangeEvent = std::function<void(bool)>;
 using OnNavigationModeChangeEvent = std::function<void(NavigationMode mode)>;
 
 class NavigationEventHub : public EventHub {
-    DECLARE_ACE_TYPE(NavigationEventHub, EventHub)
+  DECLARE_ACE_TYPE(NavigationEventHub, EventHub)
 public:
-    void SetOnTitleModeChange(OnTitleModeChangeEvent&& changeEvent)
-    {
-        onTitleModeChangeEvent_ = changeEvent;
-    }
+  void SetOnTitleModeChange(OnTitleModeChangeEvent &&changeEvent) {
+    onTitleModeChangeEvent_ = changeEvent;
+  }
 
-    void FireChangeEvent(const BaseEventInfo* eventInfo) const
-    {
-        if (onTitleModeChangeEvent_) {
-            TAG_LOGI(AceLogTag::ACE_NAVIGATION, "change titleMode eventInfo");
-            onTitleModeChangeEvent_(eventInfo);
+  void FireChangeEvent(const BaseEventInfo *eventInfo) const {
+    if (onTitleModeChangeEvent_) {
+      TAG_LOGI(AceLogTag::ACE_NAVIGATION, "change titleMode eventInfo");
+      onTitleModeChangeEvent_(eventInfo);
+    }
+  }
+
+  void SetOnNavBarStateChange(OnNavBarStateChangeEvent &&changeEvent) {
+    onNavBarStateChangeEvent_ = changeEvent;
+  }
+
+  void FireNavBarStateChangeEvent(bool isVisible) {
+    if (isVisible_.has_value()) {
+      if (isVisible_.value() != isVisible) {
+        if (onNavBarStateChangeEvent_) {
+          TAG_LOGI(AceLogTag::ACE_NAVIGATION,
+                   "NavBar Visible State Change %{public}s",
+                   isVisible ? "false -> true" : "true -> false");
+          onNavBarStateChangeEvent_(isVisible);
         }
+      }
+    } else {
+      if (onNavBarStateChangeEvent_) {
+        TAG_LOGI(AceLogTag::ACE_NAVIGATION,
+                 "Set NavBar Visible State as %{public}s",
+                 isVisible ? "true" : "false");
+        onNavBarStateChangeEvent_(isVisible);
+      }
     }
+    isVisible_ = isVisible;
+  }
 
-    void SetOnNavBarStateChange(OnNavBarStateChangeEvent&& changeEvent)
-    {
-        onNavBarStateChangeEvent_ = changeEvent;
+  void SetOnNavigationModeChange(OnNavigationModeChangeEvent &&modeChange) {
+    onNavigationModeChangeEvent_ = modeChange;
+  }
+
+  void FireNavigationModeChangeEvent(NavigationMode mode) {
+    if (onNavigationModeChangeEvent_) {
+      TAG_LOGI(AceLogTag::ACE_NAVIGATION,
+               "Chanage NavigationMode as %{public}d", mode);
+      onNavigationModeChangeEvent_(mode);
     }
+  }
 
-    void FireNavBarStateChangeEvent(bool isVisible)
-    {
-        if (isVisible_.has_value()) {
-            if (isVisible_.value() != isVisible) {
-                if (onNavBarStateChangeEvent_) {
-                    TAG_LOGI(AceLogTag::ACE_NAVIGATION, "NavBar Visible State Change %{public}s",
-                        isVisible ? "false -> true" : "true -> false");
-                    onNavBarStateChangeEvent_(isVisible);
-                }
-            }
-        } else {
-            if (onNavBarStateChangeEvent_) {
-                TAG_LOGI(AceLogTag::ACE_NAVIGATION, "Set NavBar Visible State as %{public}s",
-                    isVisible ? "true" : "false");
-                onNavBarStateChangeEvent_(isVisible);
-            }
-        }
-        isVisible_ = isVisible;
-    }
-
-    void SetOnNavigationModeChange(OnNavigationModeChangeEvent&& modeChange)
-    {
-        onNavigationModeChangeEvent_ = modeChange;
-    }
-
-    void FireNavigationModeChangeEvent(NavigationMode mode)
-    {
-        if (onNavigationModeChangeEvent_) {
-            TAG_LOGI(AceLogTag::ACE_NAVIGATION, "Chanage NavigationMode as %{public}d", mode);
-            onNavigationModeChangeEvent_(mode);
-        }
-    }
-
-    void FireOnAppear() override;
+  void FireOnAppear() override;
 
 private:
-    OnTitleModeChangeEvent onTitleModeChangeEvent_;
-    OnNavBarStateChangeEvent onNavBarStateChangeEvent_;
-    OnNavigationModeChangeEvent onNavigationModeChangeEvent_;
+  OnTitleModeChangeEvent onTitleModeChangeEvent_;
+  OnNavBarStateChangeEvent onNavBarStateChangeEvent_;
+  OnNavigationModeChangeEvent onNavigationModeChangeEvent_;
 
-    std::optional<bool> isVisible_;
+  std::optional<bool> isVisible_;
 };
 
 } // namespace OHOS::Ace::NG

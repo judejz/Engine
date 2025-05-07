@@ -24,65 +24,41 @@
 
 namespace OHOS::Ace::NG {
 enum class OverScrollDirection {
-    UP = 0,
-    DOWN,
-    LEFT,
-    RIGHT,
+  UP = 0,
+  DOWN,
+  LEFT,
+  RIGHT,
 };
 
 class ScrollFadePainter : public AceType {
-    DECLARE_ACE_TYPE(ScrollFadePainter, AceType);
+  DECLARE_ACE_TYPE(ScrollFadePainter, AceType);
 
 public:
-    void PaintSide(RSCanvas& context, const SizeF& size, const OffsetF& offset);
+  void PaintSide(RSCanvas &context, const SizeF &size, const OffsetF &offset);
 
-    Color GetColor() const
-    {
-        return color_;
-    }
+  Color GetColor() const { return color_; }
 
-    void SetColor(const Color& color)
-    {
-        color_ = color;
-    }
+  void SetColor(const Color &color) { color_ = color; }
 
-    float GetOpacity() const
-    {
-        return opacity_;
-    }
+  float GetOpacity() const { return opacity_; }
 
-    void SetOpacity(float opacity)
-    {
-        opacity_ = opacity;
-    }
+  void SetOpacity(float opacity) { opacity_ = opacity; }
 
-    float GetScaleFactor() const
-    {
-        return scaleFactor_;
-    }
+  float GetScaleFactor() const { return scaleFactor_; }
 
-    void SetScaleFactor(float scaleFactor)
-    {
-        scaleFactor_ = scaleFactor;
-    }
+  void SetScaleFactor(float scaleFactor) { scaleFactor_ = scaleFactor; }
 
-    void SetDirection(OverScrollDirection direction)
-    {
-        direction_ = direction;
-    }
+  void SetDirection(OverScrollDirection direction) { direction_ = direction; }
 
-    OverScrollDirection GetDirection() const
-    {
-        return direction_;
-    }
+  OverScrollDirection GetDirection() const { return direction_; }
 
 protected:
-    void Paint(RSCanvas& canvas, const SizeF& size, const OffsetF& offset);
+  void Paint(RSCanvas &canvas, const SizeF &size, const OffsetF &offset);
 
-    OverScrollDirection direction_ = OverScrollDirection::UP;
-    Color color_ = Color::GRAY;
-    float opacity_ = 0.0f;
-    float scaleFactor_ = 0.0f;
+  OverScrollDirection direction_ = OverScrollDirection::UP;
+  Color color_ = Color::GRAY;
+  float opacity_ = 0.0f;
+  float scaleFactor_ = 0.0f;
 };
 } // namespace OHOS::Ace::NG
 

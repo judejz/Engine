@@ -21,13 +21,13 @@
 namespace OHOS::Ace {
 
 class RosenRenderMoonTrack : public RenderMoonTrack {
-    DECLARE_ACE_TYPE(RosenRenderMoonTrack, RenderMoonTrack);
+  DECLARE_ACE_TYPE(RosenRenderMoonTrack, RenderMoonTrack);
 
 public:
-    RosenRenderMoonTrack() = default;
-    ~RosenRenderMoonTrack() override = default;
+  RosenRenderMoonTrack() = default;
+  ~RosenRenderMoonTrack() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 };
 
 } // namespace OHOS::Ace

@@ -28,27 +28,25 @@
 namespace OHOS::Ace {
 
 class RosenRenderSvgPath : public RenderSvgPath {
-    DECLARE_ACE_TYPE(RosenRenderSvgPath, RenderSvgPath);
+  DECLARE_ACE_TYPE(RosenRenderSvgPath, RenderSvgPath);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
-    void PaintDirectly(RenderContext& context, const Offset& offset) override;
+  void PaintDirectly(RenderContext &context, const Offset &offset) override;
 
-    bool HasEffectiveTransform() const override
-    {
-        return NeedTransform();
-    }
+  bool HasEffectiveTransform() const override { return NeedTransform(); }
 
-    void UpdateMotion(const std::string& path, const std::string& rotate, double percent) override;
+  void UpdateMotion(const std::string &path, const std::string &rotate,
+                    double percent) override;
 
-    Rect GetPaintBounds(const Offset& offset) override;
+  Rect GetPaintBounds(const Offset &offset) override;
 
 protected:
 #ifndef USE_ROSEN_DRAWING
-    void GetPath(SkPath& out);
+  void GetPath(SkPath &out);
 #else
-    void GetPath(RSRecordingPath& out);
+  void GetPath(RSRecordingPath &out);
 #endif
 
 private:

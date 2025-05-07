@@ -18,61 +18,64 @@
 
 #include <iostream>
 #include <string>
-#include <vector>
 #include <utility>
-
+#include <vector>
 
 #include "hm_symbol_txt.h"
+#include "symbol_animation_config.h"
 #include "texgine/text_style.h"
 #include "texgine/utils/exlog.h"
-#include "texgine_text_blob.h"
 #include "texgine_canvas.h"
-#include "symbol_animation_config.h"
+#include "texgine_text_blob.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
 class HMSymbolRun {
 public:
-    HMSymbolRun() : animationFunc_(nullptr), symbolId_(0) {}
-    ~HMSymbolRun() {}
+  HMSymbolRun() : animationFunc_(nullptr), symbolId_(0) {}
+  ~HMSymbolRun() {}
 
-    static RSSymbolLayers GetSymbolLayers(const uint16_t& glyphId, const HMSymbolTxt& symbolText);
+  static RSSymbolLayers GetSymbolLayers(const uint16_t &glyphId,
+                                        const HMSymbolTxt &symbolText);
 
-    static void SetSymbolRenderColor(const RSSymbolRenderingStrategy& renderMode, const std::vector<RSSColor>& colors,
-        RSSymbolLayers& symbolInfo);
+  static void SetSymbolRenderColor(const RSSymbolRenderingStrategy &renderMode,
+                                   const std::vector<RSSColor> &colors,
+                                   RSSymbolLayers &symbolInfo);
 
-    static bool GetAnimationGroups(const uint32_t glyohId, const RSEffectStrategy effectStrategy,
-        RSAnimationSetting& animationOut);
+  static bool GetAnimationGroups(const uint32_t glyohId,
+                                 const RSEffectStrategy effectStrategy,
+                                 RSAnimationSetting &animationOut);
 
-    bool SymbolAnimation(const RSHMSymbolData symbol, const uint32_t glyohId,
-        const std::pair<double, double> offset, const RSEffectStrategy effectMode);
+  bool SymbolAnimation(const RSHMSymbolData symbol, const uint32_t glyohId,
+                       const std::pair<double, double> offset,
+                       const RSEffectStrategy effectMode);
 
-    void ClearSymbolAnimation(const RSHMSymbolData symbol, const uint32_t glyohId,
-        const std::pair<double, double> offset);
+  void ClearSymbolAnimation(const RSHMSymbolData symbol, const uint32_t glyohId,
+                            const std::pair<double, double> offset);
 
-    void DrawSymbol(TexgineCanvas &canvas, const std::shared_ptr<TexgineTextBlob> &blob,
-        const std::pair<double, double>& offset, const TexginePaint &paint, const TextStyle &style);
+  void DrawSymbol(TexgineCanvas &canvas,
+                  const std::shared_ptr<TexgineTextBlob> &blob,
+                  const std::pair<double, double> &offset,
+                  const TexginePaint &paint, const TextStyle &style);
 
-    void SetAnimation(
-        const std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>&
-        animationFunc)
-    {
-        if (animationFunc != nullptr) {
-            animationFunc_ = animationFunc;
-        }
+  void SetAnimation(
+      const std::function<bool(
+          const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>
+              &)> &animationFunc) {
+    if (animationFunc != nullptr) {
+      animationFunc_ = animationFunc;
     }
+  }
 
-    void SetSymbolId(const uint64_t& symbolId)
-    {
-        symbolId_ = symbolId;
-    }
+  void SetSymbolId(const uint64_t &symbolId) { symbolId_ = symbolId; }
 
 private:
-    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>
-        animationFunc_ = nullptr;
+  std::function<bool(
+      const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig> &)>
+      animationFunc_ = nullptr;
 
-    uint64_t symbolId_ = 0;
+  uint64_t symbolId_ = 0;
 };
 } // namespace TextEngine
 } // namespace Rosen

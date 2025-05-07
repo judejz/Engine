@@ -21,58 +21,60 @@
 #include "core/pipeline/base/element_register.h"
 
 namespace OHOS::Ace::NG {
-void SetShapeViewPort(ArkUINodeHandle node, const ArkUI_Float32* dimValues, const ArkUI_Int32* dimUnits)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    CalcDimension dimLeft = CalcDimension(dimValues[0], (DimensionUnit)dimUnits[0]);
-    CalcDimension dimTop = CalcDimension(dimValues[1], (DimensionUnit)dimUnits[1]);
-    CalcDimension dimWidth = CalcDimension(dimValues[2], (DimensionUnit)dimUnits[2]);
-    CalcDimension dimHeight = CalcDimension(dimValues[3], (DimensionUnit)dimUnits[3]);
-    ShapeModelNG::SetViewPort(frameNode, dimLeft, dimTop, dimWidth, dimHeight);
+void SetShapeViewPort(ArkUINodeHandle node, const ArkUI_Float32 *dimValues,
+                      const ArkUI_Int32 *dimUnits) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  CalcDimension dimLeft =
+      CalcDimension(dimValues[0], (DimensionUnit)dimUnits[0]);
+  CalcDimension dimTop =
+      CalcDimension(dimValues[1], (DimensionUnit)dimUnits[1]);
+  CalcDimension dimWidth =
+      CalcDimension(dimValues[2], (DimensionUnit)dimUnits[2]);
+  CalcDimension dimHeight =
+      CalcDimension(dimValues[3], (DimensionUnit)dimUnits[3]);
+  ShapeModelNG::SetViewPort(frameNode, dimLeft, dimTop, dimWidth, dimHeight);
 }
 
-void ResetShapeViewPort(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    CalcDimension dimLeft = CalcDimension(0.0, DimensionUnit::PX);
-    CalcDimension dimTop = CalcDimension(0.0, DimensionUnit::PX);
-    CalcDimension dimWidth = CalcDimension(0.0, DimensionUnit::PX);
-    CalcDimension dimHeight = CalcDimension(0.0, DimensionUnit::PX);
-    ShapeModelNG::SetViewPort(frameNode, dimLeft, dimTop, dimWidth, dimHeight);
+void ResetShapeViewPort(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  CalcDimension dimLeft = CalcDimension(0.0, DimensionUnit::PX);
+  CalcDimension dimTop = CalcDimension(0.0, DimensionUnit::PX);
+  CalcDimension dimWidth = CalcDimension(0.0, DimensionUnit::PX);
+  CalcDimension dimHeight = CalcDimension(0.0, DimensionUnit::PX);
+  ShapeModelNG::SetViewPort(frameNode, dimLeft, dimTop, dimWidth, dimHeight);
 }
 
-void SetShapeMesh(ArkUINodeHandle node, const ArkUI_Float32* mesh, ArkUI_Uint32 arrayItemCount,
-    ArkUI_Int32 column, ArkUI_Int32 row)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    std::vector<double> meshValues(mesh, mesh + arrayItemCount);
-    ShapeModelNG::SetBitmapMesh(frameNode, meshValues, column, row);
+void SetShapeMesh(ArkUINodeHandle node, const ArkUI_Float32 *mesh,
+                  ArkUI_Uint32 arrayItemCount, ArkUI_Int32 column,
+                  ArkUI_Int32 row) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  std::vector<double> meshValues(mesh, mesh + arrayItemCount);
+  ShapeModelNG::SetBitmapMesh(frameNode, meshValues, column, row);
 }
 
-void ResetShapeMesh(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    std::vector<double> meshValues;
-    int32_t column = 0;
-    int32_t row = 0;
-    ShapeModelNG::SetBitmapMesh(frameNode, meshValues, column, row);
+void ResetShapeMesh(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  std::vector<double> meshValues;
+  int32_t column = 0;
+  int32_t row = 0;
+  ShapeModelNG::SetBitmapMesh(frameNode, meshValues, column, row);
 }
 
 namespace NodeModifier {
-const ArkUIShapeModifier* GetShapeModifier()
-{
-    static const ArkUIShapeModifier modifier = { SetShapeViewPort, ResetShapeViewPort, SetShapeMesh, ResetShapeMesh };
-    return &modifier;
+const ArkUIShapeModifier *GetShapeModifier() {
+  static const ArkUIShapeModifier modifier = {
+      SetShapeViewPort, ResetShapeViewPort, SetShapeMesh, ResetShapeMesh};
+  return &modifier;
 }
 
-const CJUIShapeModifier* GetCJUIShapeModifier()
-{
-    static const CJUIShapeModifier modifier = { SetShapeViewPort, ResetShapeViewPort, SetShapeMesh, ResetShapeMesh };
-    return &modifier;
+const CJUIShapeModifier *GetCJUIShapeModifier() {
+  static const CJUIShapeModifier modifier = {
+      SetShapeViewPort, ResetShapeViewPort, SetShapeMesh, ResetShapeMesh};
+  return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

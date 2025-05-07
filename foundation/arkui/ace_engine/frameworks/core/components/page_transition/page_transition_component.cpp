@@ -19,21 +19,20 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> PageTransitionComponent::CreateRenderNode()
-{
-    auto renderNode = StackComponent::CreateRenderNode();
+RefPtr<RenderNode> PageTransitionComponent::CreateRenderNode() {
+  auto renderNode = StackComponent::CreateRenderNode();
 
-    if (SystemProperties::GetRosenBackendEnabled()) {
-        auto rosenRenderNode = AceType::DynamicCast<RosenRenderStack>(renderNode);
-        if (rosenRenderNode) {
-            rosenRenderNode->SyncRSNodeBoundary(true, true);
-            rosenRenderNode->SetBoundary();
-        }
-    } else {
-        return nullptr;
+  if (SystemProperties::GetRosenBackendEnabled()) {
+    auto rosenRenderNode = AceType::DynamicCast<RosenRenderStack>(renderNode);
+    if (rosenRenderNode) {
+      rosenRenderNode->SyncRSNodeBoundary(true, true);
+      rosenRenderNode->SetBoundary();
     }
+  } else {
+    return nullptr;
+  }
 
-    return renderNode;
+  return renderNode;
 }
 
 } // namespace OHOS::Ace

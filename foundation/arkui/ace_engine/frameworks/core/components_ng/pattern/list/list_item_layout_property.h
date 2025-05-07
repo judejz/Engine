@@ -24,36 +24,41 @@ namespace OHOS::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT ListItemLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(ListItemLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(ListItemLayoutProperty, LayoutProperty);
 
 public:
-    ListItemLayoutProperty() = default;
+  ListItemLayoutProperty() = default;
 
-    ~ListItemLayoutProperty() override = default;
+  ~ListItemLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<ListItemLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propStartDeleteAreaDistance_ = CloneStartDeleteAreaDistance();
-        value->propEndDeleteAreaDistance_ = CloneEndDeleteAreaDistance();
-        return value;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<ListItemLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propStartDeleteAreaDistance_ = CloneStartDeleteAreaDistance();
+    value->propEndDeleteAreaDistance_ = CloneEndDeleteAreaDistance();
+    return value;
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetStartDeleteAreaDistance();
-        ResetEndDeleteAreaDistance();
-    }
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetStartDeleteAreaDistance();
+    ResetEndDeleteAreaDistance();
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(EdgeEffect, V2::SwipeEdgeEffect, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(EditMode, uint32_t, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(StickyMode, V2::StickyMode, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(StartDeleteAreaDistance, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(EndDeleteAreaDistance, Dimension, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(EdgeEffect, V2::SwipeEdgeEffect,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(EditMode, uint32_t,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(StickyMode, V2::StickyMode,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(StartDeleteAreaDistance, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(EndDeleteAreaDistance, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
 };
 } // namespace OHOS::Ace::NG
 

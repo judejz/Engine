@@ -24,13 +24,13 @@ using namespace testing::ext;
 
 namespace OHOS::Ace::NG {
 namespace {
-    std::string TEST;
+std::string TEST;
 }; // namespace
 
 class ViewFullUpdateModelNgTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
 };
 
 /**
@@ -38,17 +38,17 @@ public:
  * @tc.desc: Test the operation of view_full_update_model_ng
  * @tc.type: FUNC
  */
-HWTEST_F(ViewFullUpdateModelNgTest, ViewFullUpdateModelNgTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Build a object viewFullUpdateModelNG.
-     * @tc.steps: step2. callback CreateNode.push NodeInfo is null.
-     * @tc.expected: step2. Return expected results..
-     */
-    ViewFullUpdateModelNG viewFullUpdateModelNG;
-    NodeInfo info;
-    RefPtr<AceType> resault = viewFullUpdateModelNG.CreateNode(std::move(info));
-    EXPECT_NE(resault, nullptr);
+HWTEST_F(ViewFullUpdateModelNgTest, ViewFullUpdateModelNgTest001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Build a object viewFullUpdateModelNG.
+   * @tc.steps: step2. callback CreateNode.push NodeInfo is null.
+   * @tc.expected: step2. Return expected results..
+   */
+  ViewFullUpdateModelNG viewFullUpdateModelNG;
+  NodeInfo info;
+  RefPtr<AceType> resault = viewFullUpdateModelNG.CreateNode(std::move(info));
+  EXPECT_NE(resault, nullptr);
 }
 
 /**
@@ -56,24 +56,21 @@ HWTEST_F(ViewFullUpdateModelNgTest, ViewFullUpdateModelNgTest001, TestSize.Level
  * @tc.desc: Test the operation of view_full_update_model_ng
  * @tc.type: FUNC
  */
-HWTEST_F(ViewFullUpdateModelNgTest, ViewFullUpdateModelNgTest002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Build a object viewFullUpdateModelNG.
-     * @tc.steps: step2. callback CreateNode.push NodeInfo is not null.
-     * @tc.expected: step2. Return expected results..
-     */
-    std::string viewId = "id";
-    ViewFullUpdateModelNG viewFullUpdateModelNG;
+HWTEST_F(ViewFullUpdateModelNgTest, ViewFullUpdateModelNgTest002,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Build a object viewFullUpdateModelNG.
+   * @tc.steps: step2. callback CreateNode.push NodeInfo is not null.
+   * @tc.expected: step2. Return expected results..
+   */
+  std::string viewId = "id";
+  ViewFullUpdateModelNG viewFullUpdateModelNG;
 
-    auto callback = []() {
-        TEST = "test";
-    };
-    NodeInfo info = { .viewId = viewId,
-        .appearFunc = std::move(callback),
-        .isStatic = true };
-    RefPtr<AceType> resault = viewFullUpdateModelNG.CreateNode(std::move(info));
-    EXPECT_TRUE(resault);
+  auto callback = []() { TEST = "test"; };
+  NodeInfo info = {
+      .viewId = viewId, .appearFunc = std::move(callback), .isStatic = true};
+  RefPtr<AceType> resault = viewFullUpdateModelNG.CreateNode(std::move(info));
+  EXPECT_TRUE(resault);
 }
 
 /**
@@ -81,32 +78,29 @@ HWTEST_F(ViewFullUpdateModelNgTest, ViewFullUpdateModelNgTest002, TestSize.Level
  * @tc.desc: Test the operation of view_full_update_model_ng
  * @tc.type: FUNC
  */
-HWTEST_F(ViewFullUpdateModelNgTest, ViewFullUpdateModelNgTest003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Build a object viewFullUpdateModelNG.
-     * @tc.steps: step2. callback CreateNode.push NodeInfo is not null.
-     * @tc.expected: step2. Return expected results..
-     */
-    std::string viewId = "id";
-    WeakPtr<AceType> viewNode;
-    ViewFullUpdateModelNG viewFullUpdateModelNG;
+HWTEST_F(ViewFullUpdateModelNgTest, ViewFullUpdateModelNgTest003,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Build a object viewFullUpdateModelNG.
+   * @tc.steps: step2. callback CreateNode.push NodeInfo is not null.
+   * @tc.expected: step2. Return expected results..
+   */
+  std::string viewId = "id";
+  WeakPtr<AceType> viewNode;
+  ViewFullUpdateModelNG viewFullUpdateModelNG;
 
-    auto callback = []() {
-        TEST = "test";
-    };
+  auto callback = []() { TEST = "test"; };
 
-    auto updateViewNodeFunction = [&viewNode](const RefPtr<AceType>& node = nullptr) {
-        viewNode = node;
-    };
+  auto updateViewNodeFunction = [&viewNode](const RefPtr<AceType> &node =
+                                                nullptr) { viewNode = node; };
 
-    NodeInfo info = { .viewId = viewId,
-        .appearFunc = std::move(callback),
-        .updateNodeFunc = std::move(updateViewNodeFunction),
-        .isStatic = false };
-    RefPtr<AceType> resault = viewFullUpdateModelNG.CreateNode(std::move(info));
-    EXPECT_NE(info.appearFunc, nullptr);
-    EXPECT_TRUE(resault);
+  NodeInfo info = {.viewId = viewId,
+                   .appearFunc = std::move(callback),
+                   .updateNodeFunc = std::move(updateViewNodeFunction),
+                   .isStatic = false};
+  RefPtr<AceType> resault = viewFullUpdateModelNG.CreateNode(std::move(info));
+  EXPECT_NE(info.appearFunc, nullptr);
+  EXPECT_TRUE(resault);
 }
 
 /**
@@ -114,36 +108,31 @@ HWTEST_F(ViewFullUpdateModelNgTest, ViewFullUpdateModelNgTest003, TestSize.Level
  * @tc.desc: Test the operation of view_full_update_model_ng
  * @tc.type: FUNC
  */
-HWTEST_F(ViewFullUpdateModelNgTest, ViewFullUpdateModelNgTest004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Build a object viewFullUpdateModelNG.
-     * @tc.steps: step2. callback CreateNode.push NodeInfo is not null.
-     * @tc.expected: step2. Return expected results..
-     */
-    std::string viewId = "id";
-    WeakPtr<AceType> viewNode;
-    RefPtr<AceType> view;
-    ViewFullUpdateModelNG viewFullUpdateModelNG;
+HWTEST_F(ViewFullUpdateModelNgTest, ViewFullUpdateModelNgTest004,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Build a object viewFullUpdateModelNG.
+   * @tc.steps: step2. callback CreateNode.push NodeInfo is not null.
+   * @tc.expected: step2. Return expected results..
+   */
+  std::string viewId = "id";
+  WeakPtr<AceType> viewNode;
+  RefPtr<AceType> view;
+  ViewFullUpdateModelNG viewFullUpdateModelNG;
 
-    auto callback = []() {
-        TEST = "test";
-    };
+  auto callback = []() { TEST = "test"; };
 
-    auto renderFunction = [&view]() -> RefPtr<AceType> {
-        return nullptr;
-    };
+  auto renderFunction = [&view]() -> RefPtr<AceType> { return nullptr; };
 
-    auto updateViewNodeFunction = [&viewNode](const RefPtr<AceType>& node = nullptr) {
-        viewNode = node;
-    };
-    NodeInfo info = { .viewId = viewId,
-        .appearFunc = std::move(callback),
-        .renderFunc = std::move(renderFunction),
-        .updateNodeFunc = std::move(updateViewNodeFunction),
-        .isStatic = false };
-    RefPtr<AceType> resault = viewFullUpdateModelNG.CreateNode(std::move(info));
-    EXPECT_NE(info.updateNodeFunc, nullptr);
-    EXPECT_TRUE(resault);
+  auto updateViewNodeFunction = [&viewNode](const RefPtr<AceType> &node =
+                                                nullptr) { viewNode = node; };
+  NodeInfo info = {.viewId = viewId,
+                   .appearFunc = std::move(callback),
+                   .renderFunc = std::move(renderFunction),
+                   .updateNodeFunc = std::move(updateViewNodeFunction),
+                   .isStatic = false};
+  RefPtr<AceType> resault = viewFullUpdateModelNG.CreateNode(std::move(info));
+  EXPECT_NE(info.updateNodeFunc, nullptr);
+  EXPECT_TRUE(resault);
 }
 } // namespace OHOS::Ace::NG

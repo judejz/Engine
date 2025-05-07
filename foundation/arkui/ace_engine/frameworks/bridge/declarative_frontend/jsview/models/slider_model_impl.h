@@ -22,45 +22,49 @@ namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT SliderModelImpl : public SliderModel {
 public:
-    void Create(float value, float step, float min, float max) override;
-    void SetSliderMode(const SliderMode& value) override;
-    void SetDirection(Axis value) override;
-    void SetReverse(bool value) override;
-    void SetBlockColor(const Color& value) override;
-    void SetTrackBackgroundColor(const Color& value) override;
-    void SetTrackBackgroundColor(const NG::Gradient& value, bool isResourceColor = false) override {};
-    void SetSelectColor(const Color& value) override;
-    void SetMinLabel(float value) override;
-    void SetMaxLabel(float value) override;
-    void SetShowSteps(bool value) override;
-    void SetShowTips(bool value, const std::optional<std::string>& content) override;
-    void SetThickness(const Dimension& value) override;
-    void SetBlockBorderColor(const Color& value) override;
-    void SetBlockBorderWidth(const Dimension& value) override;
-    void SetStepColor(const Color& value) override;
-    void SetTrackBorderRadius(const Dimension& value) override;
-    void SetSelectedBorderRadius(const Dimension& value) override {};
-    void SetBlockSize(const Dimension& width, const Dimension& height) override;
-    void SetBlockType(BlockStyleType value) override;
-    void SetBlockImage(const std::string& value, const std::string& bundleName, const std::string& moduleName) override;
-    void SetBlockShape(const RefPtr<BasicShape>& value) override;
-    void SetStepSize(const Dimension& value) override;
-    void SetOnChange(std::function<void(float, int32_t)>&& eventOnChange) override;
-    void SetOnChangeEvent(std::function<void(float)>&& onChangeEvent) override {};
+  void Create(float value, float step, float min, float max) override;
+  void SetSliderMode(const SliderMode &value) override;
+  void SetDirection(Axis value) override;
+  void SetReverse(bool value) override;
+  void SetBlockColor(const Color &value) override;
+  void SetTrackBackgroundColor(const Color &value) override;
+  void SetTrackBackgroundColor(const NG::Gradient &value,
+                               bool isResourceColor = false) override{};
+  void SetSelectColor(const Color &value) override;
+  void SetMinLabel(float value) override;
+  void SetMaxLabel(float value) override;
+  void SetShowSteps(bool value) override;
+  void SetShowTips(bool value,
+                   const std::optional<std::string> &content) override;
+  void SetThickness(const Dimension &value) override;
+  void SetBlockBorderColor(const Color &value) override;
+  void SetBlockBorderWidth(const Dimension &value) override;
+  void SetStepColor(const Color &value) override;
+  void SetTrackBorderRadius(const Dimension &value) override;
+  void SetSelectedBorderRadius(const Dimension &value) override{};
+  void SetBlockSize(const Dimension &width, const Dimension &height) override;
+  void SetBlockType(BlockStyleType value) override;
+  void SetBlockImage(const std::string &value, const std::string &bundleName,
+                     const std::string &moduleName) override;
+  void SetBlockShape(const RefPtr<BasicShape> &value) override;
+  void SetStepSize(const Dimension &value) override;
+  void
+  SetOnChange(std::function<void(float, int32_t)> &&eventOnChange) override;
+  void SetOnChangeEvent(std::function<void(float)> &&onChangeEvent) override{};
 
-    void ResetBlockBorderColor() override {};
-    void ResetBlockBorderWidth() override {};
-    void ResetStepColor() override {};
-    void ResetTrackBorderRadius() override {};
-    void ResetSelectedBorderRadius() override {};
-    void ResetBlockSize() override {};
-    void ResetBlockType() override {};
-    void ResetBlockImage() override {};
-    void ResetBlockShape() override {};
-    void ResetStepSize() override {};
-    void ResetSliderInteractionMode() override {};
-    void ResetMinResponsiveDistance() override {};
-    void ResetValidSlideRange() override {};
+  void ResetBlockBorderColor() override{};
+  void ResetBlockBorderWidth() override{};
+  void ResetStepColor() override{};
+  void ResetTrackBorderRadius() override{};
+  void ResetSelectedBorderRadius() override{};
+  void ResetBlockSize() override{};
+  void ResetBlockType() override{};
+  void ResetBlockImage() override{};
+  void ResetBlockShape() override{};
+  void ResetStepSize() override{};
+  void ResetSliderInteractionMode() override{};
+  void ResetMinResponsiveDistance() override{};
+  void ResetValidSlideRange() override{};
 };
 
 } // namespace OHOS::Ace::Framework

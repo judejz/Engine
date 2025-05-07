@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
 #include "skia_adapter/skia_vertices.h"
 #include "utils/vertices.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -26,10 +26,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaVerticesTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaVerticesTest::SetUpTestCase() {}
@@ -43,23 +43,23 @@ void SkiaVerticesTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaVerticesTest, MakeCopy001, TestSize.Level1)
-{
-    SkiaVertices::SkiaBuilder skiaBuilder;
-    int vertCounts = 4;
-    int indexCount = 6;
-    skiaBuilder.Init(VertexMode::TRIANGLES_VERTEXMODE, vertCounts, indexCount, 1);
-    ASSERT_TRUE(skiaBuilder.IsValid());
-    SkiaVertices skiaVertices;
-    bool ret = skiaVertices.MakeCopy(VertexMode::TRIANGLES_VERTEXMODE, vertCounts,
-        skiaBuilder.Positions(), skiaBuilder.TexCoords(), skiaBuilder.Colors(),
-        indexCount, skiaBuilder.Indices());
-    ASSERT_TRUE(ret);
-    ColorQuad colors[] = {0xFF000000, 0xFF000000, 0xFF000000, 0xFF000000};
-    ret = skiaVertices.MakeCopy(VertexMode::TRIANGLES_VERTEXMODE, vertCounts,
-        skiaBuilder.Positions(), skiaBuilder.TexCoords(), colors,
-        indexCount, skiaBuilder.Indices());
-    ASSERT_TRUE(ret);
+HWTEST_F(SkiaVerticesTest, MakeCopy001, TestSize.Level1) {
+  SkiaVertices::SkiaBuilder skiaBuilder;
+  int vertCounts = 4;
+  int indexCount = 6;
+  skiaBuilder.Init(VertexMode::TRIANGLES_VERTEXMODE, vertCounts, indexCount, 1);
+  ASSERT_TRUE(skiaBuilder.IsValid());
+  SkiaVertices skiaVertices;
+  bool ret = skiaVertices.MakeCopy(
+      VertexMode::TRIANGLES_VERTEXMODE, vertCounts, skiaBuilder.Positions(),
+      skiaBuilder.TexCoords(), skiaBuilder.Colors(), indexCount,
+      skiaBuilder.Indices());
+  ASSERT_TRUE(ret);
+  ColorQuad colors[] = {0xFF000000, 0xFF000000, 0xFF000000, 0xFF000000};
+  ret = skiaVertices.MakeCopy(VertexMode::TRIANGLES_VERTEXMODE, vertCounts,
+                              skiaBuilder.Positions(), skiaBuilder.TexCoords(),
+                              colors, indexCount, skiaBuilder.Indices());
+  ASSERT_TRUE(ret);
 }
 
 /**
@@ -68,21 +68,22 @@ HWTEST_F(SkiaVerticesTest, MakeCopy001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaVerticesTest, MakeCopy002, TestSize.Level1)
-{
-    SkiaVertices::SkiaBuilder skiaBuilder;
-    int vertCounts = 4;
-    int indexCount = 6;
-    skiaBuilder.Init(VertexMode::TRIANGLES_VERTEXMODE, vertCounts, indexCount, 1);
-    ASSERT_TRUE(skiaBuilder.IsValid());
-    SkiaVertices skiaVertices;
-    bool ret = skiaVertices.MakeCopy(VertexMode::TRIANGLES_VERTEXMODE, vertCounts,
-        skiaBuilder.Positions(), skiaBuilder.TexCoords(), skiaBuilder.Colors());
-    ASSERT_TRUE(ret);
-    ColorQuad colors[] = {0xFF000000, 0xFF000000, 0xFF000000, 0xFF000000};
-    ret = skiaVertices.MakeCopy(VertexMode::TRIANGLES_VERTEXMODE, vertCounts,
-        skiaBuilder.Positions(), skiaBuilder.TexCoords(), colors);
-    ASSERT_TRUE(ret);
+HWTEST_F(SkiaVerticesTest, MakeCopy002, TestSize.Level1) {
+  SkiaVertices::SkiaBuilder skiaBuilder;
+  int vertCounts = 4;
+  int indexCount = 6;
+  skiaBuilder.Init(VertexMode::TRIANGLES_VERTEXMODE, vertCounts, indexCount, 1);
+  ASSERT_TRUE(skiaBuilder.IsValid());
+  SkiaVertices skiaVertices;
+  bool ret = skiaVertices.MakeCopy(
+      VertexMode::TRIANGLES_VERTEXMODE, vertCounts, skiaBuilder.Positions(),
+      skiaBuilder.TexCoords(), skiaBuilder.Colors());
+  ASSERT_TRUE(ret);
+  ColorQuad colors[] = {0xFF000000, 0xFF000000, 0xFF000000, 0xFF000000};
+  ret = skiaVertices.MakeCopy(VertexMode::TRIANGLES_VERTEXMODE, vertCounts,
+                              skiaBuilder.Positions(), skiaBuilder.TexCoords(),
+                              colors);
+  ASSERT_TRUE(ret);
 }
 
 /**
@@ -91,10 +92,9 @@ HWTEST_F(SkiaVerticesTest, MakeCopy002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaVerticesTest, GetVertices001, TestSize.Level1)
-{
-    SkiaVertices skiaVertices;
-    ASSERT_TRUE(skiaVertices.GetVertices() == nullptr);
+HWTEST_F(SkiaVerticesTest, GetVertices001, TestSize.Level1) {
+  SkiaVertices skiaVertices;
+  ASSERT_TRUE(skiaVertices.GetVertices() == nullptr);
 }
 
 /**
@@ -103,15 +103,14 @@ HWTEST_F(SkiaVerticesTest, GetVertices001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaVerticesTest, SkiaBuilder001, TestSize.Level1)
-{
-    SkiaVertices::SkiaBuilder skiaBuilder;
-    ASSERT_TRUE(!skiaBuilder.IsValid());
-    ASSERT_TRUE(skiaBuilder.Positions() == nullptr);
-    ASSERT_TRUE(skiaBuilder.Indices() == nullptr);
-    ASSERT_TRUE(skiaBuilder.TexCoords() == nullptr);
-    ASSERT_TRUE(skiaBuilder.Colors() == nullptr);
-    ASSERT_TRUE(skiaBuilder.Detach() == nullptr);
+HWTEST_F(SkiaVerticesTest, SkiaBuilder001, TestSize.Level1) {
+  SkiaVertices::SkiaBuilder skiaBuilder;
+  ASSERT_TRUE(!skiaBuilder.IsValid());
+  ASSERT_TRUE(skiaBuilder.Positions() == nullptr);
+  ASSERT_TRUE(skiaBuilder.Indices() == nullptr);
+  ASSERT_TRUE(skiaBuilder.TexCoords() == nullptr);
+  ASSERT_TRUE(skiaBuilder.Colors() == nullptr);
+  ASSERT_TRUE(skiaBuilder.Detach() == nullptr);
 }
 } // namespace Drawing
 } // namespace Rosen

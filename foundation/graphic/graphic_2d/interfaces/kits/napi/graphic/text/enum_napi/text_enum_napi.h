@@ -16,21 +16,21 @@
 #ifndef OHOS_ROSEN_TEXT_ENUM_NAPI_H
 #define OHOS_ROSEN_TEXT_ENUM_NAPI_H
 
+#include "typography_create.h"
+#include "typography_style.h"
 #include <memory>
 #include <native_engine/native_engine.h>
 #include <native_engine/native_value.h>
-#include "typography_create.h"
-#include "typography_style.h"
 
 namespace OHOS::Rosen {
 class JsEnum {
 public:
-    JsEnum() = default;
-    ~JsEnum() = default;
-    static napi_value Init(napi_env env, napi_value exports);
+  JsEnum() = default;
+  ~JsEnum() = default;
+  static napi_value Init(napi_env env, napi_value exports);
 
 private:
-    static napi_value JsEnumIntInit(napi_env env, napi_value exports);
+  static napi_value JsEnumIntInit(napi_env env, napi_value exports);
 };
 } // namespace OHOS::Rosen
 #endif // OHOS_ROSEN_JS_ENUM_NAPI_H

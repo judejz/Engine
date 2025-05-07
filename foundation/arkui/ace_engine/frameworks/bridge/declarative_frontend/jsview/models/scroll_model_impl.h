@@ -22,38 +22,42 @@ namespace OHOS::Ace::Framework {
 
 class ScrollModelImpl : public ScrollModel {
 public:
-    ScrollModelImpl() = default;
-    ~ScrollModelImpl() override = default;
+  ScrollModelImpl() = default;
+  ~ScrollModelImpl() override = default;
 
-    void Create() override;
-    RefPtr<ScrollControllerBase> GetOrCreateController() override;
-    RefPtr<ScrollProxy> CreateScrollBarProxy() override;
-    void SetAxis(Axis axis) override;
-    void SetOnScrollBegin(OnScrollBeginEvent&& event) override;
-    void SetOnScrollFrameBegin(OnScrollFrameBeginEvent&& event) override;
-    void SetOnScroll(NG::ScrollEvent&& event) override;
-    void SetOnScrollEdge(NG::ScrollEdgeEvent&& event) override;
-    void SetOnScrollEnd(NG::ScrollEndEvent&& event) override;
-    void SetOnScrollStart(OnScrollStartEvent&& event) override {}
-    void SetOnScrollStop(OnScrollStopEvent&& event) override {}
-    void SetOnReachStart(OnReachEvent&& onReachStart) override {};
-    void SetOnReachEnd(OnReachEvent&& onReachEnd) override {};
-    void SetScrollBarProxy(const RefPtr<ScrollProxy>& proxy) override;
-    void InitScrollBar(const RefPtr<ScrollBarTheme>& theme, const std::pair<bool, Color>& color,
-        const std::pair<bool, Dimension>& width, EdgeEffect effect) override;
-    void SetDisplayMode(int displayMode) override;
-    void SetScrollBarWidth(const Dimension& dimension) override;
-    void SetScrollBarColor(const Color& color) override;
-    void SetEdgeEffect(EdgeEffect edgeEffect, bool alwaysEnabled) override;
-    void SetHasWidth(bool hasWidth) override;
-    void SetHasHeight(bool hasHeight) override;
-    void SetNestedScroll(const NestedScrollOptions& nestedOpt) override {};
-    void SetScrollEnabled(bool scrollEnabled) override {};
-    void SetFriction(double friction) override {};
-    void SetScrollSnap(ScrollSnapAlign scrollSnapAlign, const Dimension& intervalSize,
-        const std::vector<Dimension>& snapPaginations, const std::pair<bool, bool>& enableSnapToSide) override {};
-    void SetEnablePaging(bool enablePaging) override {};
-    void SetInitialOffset(const NG::OffsetT<CalcDimension>& offset) override {};
+  void Create() override;
+  RefPtr<ScrollControllerBase> GetOrCreateController() override;
+  RefPtr<ScrollProxy> CreateScrollBarProxy() override;
+  void SetAxis(Axis axis) override;
+  void SetOnScrollBegin(OnScrollBeginEvent &&event) override;
+  void SetOnScrollFrameBegin(OnScrollFrameBeginEvent &&event) override;
+  void SetOnScroll(NG::ScrollEvent &&event) override;
+  void SetOnScrollEdge(NG::ScrollEdgeEvent &&event) override;
+  void SetOnScrollEnd(NG::ScrollEndEvent &&event) override;
+  void SetOnScrollStart(OnScrollStartEvent &&event) override {}
+  void SetOnScrollStop(OnScrollStopEvent &&event) override {}
+  void SetOnReachStart(OnReachEvent &&onReachStart) override{};
+  void SetOnReachEnd(OnReachEvent &&onReachEnd) override{};
+  void SetScrollBarProxy(const RefPtr<ScrollProxy> &proxy) override;
+  void InitScrollBar(const RefPtr<ScrollBarTheme> &theme,
+                     const std::pair<bool, Color> &color,
+                     const std::pair<bool, Dimension> &width,
+                     EdgeEffect effect) override;
+  void SetDisplayMode(int displayMode) override;
+  void SetScrollBarWidth(const Dimension &dimension) override;
+  void SetScrollBarColor(const Color &color) override;
+  void SetEdgeEffect(EdgeEffect edgeEffect, bool alwaysEnabled) override;
+  void SetHasWidth(bool hasWidth) override;
+  void SetHasHeight(bool hasHeight) override;
+  void SetNestedScroll(const NestedScrollOptions &nestedOpt) override{};
+  void SetScrollEnabled(bool scrollEnabled) override{};
+  void SetFriction(double friction) override{};
+  void SetScrollSnap(ScrollSnapAlign scrollSnapAlign,
+                     const Dimension &intervalSize,
+                     const std::vector<Dimension> &snapPaginations,
+                     const std::pair<bool, bool> &enableSnapToSide) override{};
+  void SetEnablePaging(bool enablePaging) override{};
+  void SetInitialOffset(const NG::OffsetT<CalcDimension> &offset) override{};
 };
 
 } // namespace OHOS::Ace::Framework

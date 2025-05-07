@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "font_collection.h"
 #include "paragraph_builder.h"
 #include "paragraph_style.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -27,48 +27,54 @@ using namespace OHOS::Rosen::SPText;
 namespace txt {
 class ParagraphTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    static bool AnimationFunc(const std::shared_ptr<TextEngine::SymbolAnimationConfig>& symbolAnimationConfig);
-    static inline std::shared_ptr<Paragraph> paragraph_ = nullptr;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  static bool
+  AnimationFunc(const std::shared_ptr<TextEngine::SymbolAnimationConfig>
+                    &symbolAnimationConfig);
+  static inline std::shared_ptr<Paragraph> paragraph_ = nullptr;
 };
 
-void ParagraphTest::SetUpTestCase()
-{
-    ParagraphStyle paragraphStyle;
-    std::shared_ptr<FontCollection> fontCollection = std::make_shared<FontCollection>();
-    if (!fontCollection) {
-        std::cout << "ParagraphTest::SetUpTestCase error fontCollection is nullptr" << std::endl;
-        return;
-    }
-    fontCollection->SetupDefaultFontManager();
-    std::shared_ptr<ParagraphBuilder> paragraphBuilder = ParagraphBuilder::Create(paragraphStyle, fontCollection);
-    if (!paragraphBuilder) {
-        std::cout << "ParagraphTest::SetUpTestCase error paragraphBuilder is nullptr" << std::endl;
-        return;
-    }
-    std::u16string text(u"text");
-    paragraphBuilder->AddText(text);
-    // 50 just for test
-    PlaceholderRun placeholderRun(50, 50, PlaceholderAlignment::BASELINE,
-        SPText::TextBaseline::ALPHABETIC, 0.0);
-    paragraphBuilder->AddPlaceholder(placeholderRun);
-    paragraph_ = paragraphBuilder->Build();
-    if (!paragraph_) {
-        std::cout << "ParagraphTest::SetUpTestCase error paragraph_ is nullptr" << std::endl;
-        return;
-    }
-    // 50 just for test
-    paragraph_->Layout(50);
+void ParagraphTest::SetUpTestCase() {
+  ParagraphStyle paragraphStyle;
+  std::shared_ptr<FontCollection> fontCollection =
+      std::make_shared<FontCollection>();
+  if (!fontCollection) {
+    std::cout << "ParagraphTest::SetUpTestCase error fontCollection is nullptr"
+              << std::endl;
+    return;
+  }
+  fontCollection->SetupDefaultFontManager();
+  std::shared_ptr<ParagraphBuilder> paragraphBuilder =
+      ParagraphBuilder::Create(paragraphStyle, fontCollection);
+  if (!paragraphBuilder) {
+    std::cout
+        << "ParagraphTest::SetUpTestCase error paragraphBuilder is nullptr"
+        << std::endl;
+    return;
+  }
+  std::u16string text(u"text");
+  paragraphBuilder->AddText(text);
+  // 50 just for test
+  PlaceholderRun placeholderRun(50, 50, PlaceholderAlignment::BASELINE,
+                                SPText::TextBaseline::ALPHABETIC, 0.0);
+  paragraphBuilder->AddPlaceholder(placeholderRun);
+  paragraph_ = paragraphBuilder->Build();
+  if (!paragraph_) {
+    std::cout << "ParagraphTest::SetUpTestCase error paragraph_ is nullptr"
+              << std::endl;
+    return;
+  }
+  // 50 just for test
+  paragraph_->Layout(50);
 }
 
-void ParagraphTest::TearDownTestCase()
-{
-}
+void ParagraphTest::TearDownTestCase() {}
 
-bool ParagraphTest::AnimationFunc(const std::shared_ptr<TextEngine::SymbolAnimationConfig>& symbolAnimationConfig)
-{
-    return true;
+bool ParagraphTest::AnimationFunc(
+    const std::shared_ptr<TextEngine::SymbolAnimationConfig>
+        &symbolAnimationConfig) {
+  return true;
 }
 
 /*
@@ -76,10 +82,9 @@ bool ParagraphTest::AnimationFunc(const std::shared_ptr<TextEngine::SymbolAnimat
  * @tc.desc: test for GetMaxWidth
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest001, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    EXPECT_EQ(paragraph_->GetMaxWidth() > 0, true);
+HWTEST_F(ParagraphTest, ParagraphTest001, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  EXPECT_EQ(paragraph_->GetMaxWidth() > 0, true);
 }
 
 /*
@@ -87,10 +92,9 @@ HWTEST_F(ParagraphTest, ParagraphTest001, TestSize.Level1)
  * @tc.desc: test for GetHeight
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest002, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    EXPECT_EQ(paragraph_->GetHeight() > 0, true);
+HWTEST_F(ParagraphTest, ParagraphTest002, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  EXPECT_EQ(paragraph_->GetHeight() > 0, true);
 }
 
 /*
@@ -98,10 +102,9 @@ HWTEST_F(ParagraphTest, ParagraphTest002, TestSize.Level1)
  * @tc.desc: test for GetLongestLine
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest003, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    EXPECT_EQ(paragraph_->GetLongestLine() > 0, true);
+HWTEST_F(ParagraphTest, ParagraphTest003, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  EXPECT_EQ(paragraph_->GetLongestLine() > 0, true);
 }
 
 /*
@@ -109,10 +112,9 @@ HWTEST_F(ParagraphTest, ParagraphTest003, TestSize.Level1)
  * @tc.desc: test for GetMinIntrinsicWidth
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest004, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    EXPECT_EQ(paragraph_->GetMinIntrinsicWidth() > 0, true);
+HWTEST_F(ParagraphTest, ParagraphTest004, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  EXPECT_EQ(paragraph_->GetMinIntrinsicWidth() > 0, true);
 }
 
 /*
@@ -120,10 +122,9 @@ HWTEST_F(ParagraphTest, ParagraphTest004, TestSize.Level1)
  * @tc.desc: test for GetMaxIntrinsicWidth
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest005, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    EXPECT_EQ(paragraph_->GetMaxIntrinsicWidth() > 0, true);
+HWTEST_F(ParagraphTest, ParagraphTest005, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  EXPECT_EQ(paragraph_->GetMaxIntrinsicWidth() > 0, true);
 }
 
 /*
@@ -131,10 +132,9 @@ HWTEST_F(ParagraphTest, ParagraphTest005, TestSize.Level1)
  * @tc.desc: test for GetAlphabeticBaseline
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest006, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    EXPECT_EQ(paragraph_->GetAlphabeticBaseline() > 0, true);
+HWTEST_F(ParagraphTest, ParagraphTest006, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  EXPECT_EQ(paragraph_->GetAlphabeticBaseline() > 0, true);
 }
 
 /*
@@ -142,10 +142,9 @@ HWTEST_F(ParagraphTest, ParagraphTest006, TestSize.Level1)
  * @tc.desc: test for GetIdeographicBaseline
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest007, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    EXPECT_EQ(paragraph_->GetIdeographicBaseline() > 0, true);
+HWTEST_F(ParagraphTest, ParagraphTest007, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  EXPECT_EQ(paragraph_->GetIdeographicBaseline() > 0, true);
 }
 
 /*
@@ -153,10 +152,9 @@ HWTEST_F(ParagraphTest, ParagraphTest007, TestSize.Level1)
  * @tc.desc: test for GetGlyphsBoundsTop
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest008, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    EXPECT_EQ(paragraph_->GetGlyphsBoundsTop() > 0, true);
+HWTEST_F(ParagraphTest, ParagraphTest008, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  EXPECT_EQ(paragraph_->GetGlyphsBoundsTop() > 0, true);
 }
 
 /*
@@ -164,10 +162,9 @@ HWTEST_F(ParagraphTest, ParagraphTest008, TestSize.Level1)
  * @tc.desc: test for GetGlyphsBoundsBottom
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest009, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    paragraph_->GetGlyphsBoundsBottom();
+HWTEST_F(ParagraphTest, ParagraphTest009, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  paragraph_->GetGlyphsBoundsBottom();
 }
 
 /*
@@ -175,10 +172,9 @@ HWTEST_F(ParagraphTest, ParagraphTest009, TestSize.Level1)
  * @tc.desc: test for GetGlyphsBoundsLeft
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest010, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    paragraph_->GetGlyphsBoundsLeft();
+HWTEST_F(ParagraphTest, ParagraphTest010, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  paragraph_->GetGlyphsBoundsLeft();
 }
 
 /*
@@ -186,10 +182,9 @@ HWTEST_F(ParagraphTest, ParagraphTest010, TestSize.Level1)
  * @tc.desc: test for GetGlyphsBoundsRight
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest011, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    EXPECT_EQ(paragraph_->GetGlyphsBoundsRight() > 0, true);
+HWTEST_F(ParagraphTest, ParagraphTest011, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  EXPECT_EQ(paragraph_->GetGlyphsBoundsRight() > 0, true);
 }
 
 /*
@@ -197,10 +192,9 @@ HWTEST_F(ParagraphTest, ParagraphTest011, TestSize.Level1)
  * @tc.desc: test for DidExceedMaxLines
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest012, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    EXPECT_EQ(paragraph_->DidExceedMaxLines(), true);
+HWTEST_F(ParagraphTest, ParagraphTest012, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  EXPECT_EQ(paragraph_->DidExceedMaxLines(), true);
 }
 
 /*
@@ -208,10 +202,9 @@ HWTEST_F(ParagraphTest, ParagraphTest012, TestSize.Level1)
  * @tc.desc: test for GetLineCount
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest013, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    EXPECT_EQ(paragraph_->GetLineCount() > 0, true);
+HWTEST_F(ParagraphTest, ParagraphTest013, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  EXPECT_EQ(paragraph_->GetLineCount() > 0, true);
 }
 
 /*
@@ -219,13 +212,12 @@ HWTEST_F(ParagraphTest, ParagraphTest013, TestSize.Level1)
  * @tc.desc: test for SetIndents
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest014, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    std::vector<float> indents;
-    // 0.5 just for test
-    indents.emplace_back(0.5);
-    paragraph_->SetIndents(indents);
+HWTEST_F(ParagraphTest, ParagraphTest014, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  std::vector<float> indents;
+  // 0.5 just for test
+  indents.emplace_back(0.5);
+  paragraph_->SetIndents(indents);
 }
 
 /*
@@ -233,10 +225,9 @@ HWTEST_F(ParagraphTest, ParagraphTest014, TestSize.Level1)
  * @tc.desc: test for DetectIndents
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest015, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    EXPECT_EQ(paragraph_->DetectIndents(0) > 0, true);
+HWTEST_F(ParagraphTest, ParagraphTest015, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  EXPECT_EQ(paragraph_->DetectIndents(0) > 0, true);
 }
 
 /*
@@ -244,10 +235,9 @@ HWTEST_F(ParagraphTest, ParagraphTest015, TestSize.Level1)
  * @tc.desc: test for MarkDirty
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest016, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    paragraph_->MarkDirty();
+HWTEST_F(ParagraphTest, ParagraphTest016, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  paragraph_->MarkDirty();
 }
 
 /*
@@ -255,12 +245,11 @@ HWTEST_F(ParagraphTest, ParagraphTest016, TestSize.Level1)
  * @tc.desc: test for GetUnresolvedGlyphsCount
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest017, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    // 50 just for test
-    paragraph_->Layout(50);
-    EXPECT_EQ(paragraph_->GetUnresolvedGlyphsCount(), 0);
+HWTEST_F(ParagraphTest, ParagraphTest017, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  // 50 just for test
+  paragraph_->Layout(50);
+  EXPECT_EQ(paragraph_->GetUnresolvedGlyphsCount(), 0);
 }
 
 /*
@@ -268,11 +257,10 @@ HWTEST_F(ParagraphTest, ParagraphTest017, TestSize.Level1)
  * @tc.desc: test for UpdateFontSize
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest018, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    // 2 24.0 just for test
-    paragraph_->UpdateFontSize(0, 2, 24.0);
+HWTEST_F(ParagraphTest, ParagraphTest018, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  // 2 24.0 just for test
+  paragraph_->UpdateFontSize(0, 2, 24.0);
 }
 
 /*
@@ -280,11 +268,10 @@ HWTEST_F(ParagraphTest, ParagraphTest018, TestSize.Level1)
  * @tc.desc: test for Paint
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest019, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    SkCanvas canvas;
-    paragraph_->Paint(&canvas, 0.0, 0.0);
+HWTEST_F(ParagraphTest, ParagraphTest019, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  SkCanvas canvas;
+  paragraph_->Paint(&canvas, 0.0, 0.0);
 }
 
 /*
@@ -292,11 +279,10 @@ HWTEST_F(ParagraphTest, ParagraphTest019, TestSize.Level1)
  * @tc.desc: test for Paint
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest020, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    Canvas canvas;
-    paragraph_->Paint(&canvas, 0.0, 0.0);
+HWTEST_F(ParagraphTest, ParagraphTest020, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  Canvas canvas;
+  paragraph_->Paint(&canvas, 0.0, 0.0);
 }
 
 /*
@@ -304,11 +290,14 @@ HWTEST_F(ParagraphTest, ParagraphTest020, TestSize.Level1)
  * @tc.desc: test for GetRectsForRange
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest021, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    // 2 just for test
-    EXPECT_EQ(paragraph_->GetRectsForRange(0, 2, RectHeightStyle::MAX, RectWidthStyle::TIGHT).size(), 1);
+HWTEST_F(ParagraphTest, ParagraphTest021, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  // 2 just for test
+  EXPECT_EQ(
+      paragraph_
+          ->GetRectsForRange(0, 2, RectHeightStyle::MAX, RectWidthStyle::TIGHT)
+          .size(),
+      1);
 }
 
 /*
@@ -316,11 +305,10 @@ HWTEST_F(ParagraphTest, ParagraphTest021, TestSize.Level1)
  * @tc.desc: test for GetRectsForPlaceholders
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest022, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    // 2 just for test
-    EXPECT_EQ(paragraph_->GetRectsForPlaceholders().size(), 0);
+HWTEST_F(ParagraphTest, ParagraphTest022, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  // 2 just for test
+  EXPECT_EQ(paragraph_->GetRectsForPlaceholders().size(), 0);
 }
 
 /*
@@ -328,10 +316,9 @@ HWTEST_F(ParagraphTest, ParagraphTest022, TestSize.Level1)
  * @tc.desc: test for GetGlyphPositionAtCoordinate
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest023, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    paragraph_->GetGlyphPositionAtCoordinate(0.0, 0.0);
+HWTEST_F(ParagraphTest, ParagraphTest023, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  paragraph_->GetGlyphPositionAtCoordinate(0.0, 0.0);
 }
 
 /*
@@ -339,10 +326,9 @@ HWTEST_F(ParagraphTest, ParagraphTest023, TestSize.Level1)
  * @tc.desc: test for GetWordBoundary
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest024, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    EXPECT_EQ(paragraph_->GetWordBoundary(0).start, 0);
+HWTEST_F(ParagraphTest, ParagraphTest024, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  EXPECT_EQ(paragraph_->GetWordBoundary(0).start, 0);
 }
 
 /*
@@ -350,10 +336,9 @@ HWTEST_F(ParagraphTest, ParagraphTest024, TestSize.Level1)
  * @tc.desc: test for GetActualTextRange
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest025, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    EXPECT_EQ(paragraph_->GetActualTextRange(0, false).start, 0);
+HWTEST_F(ParagraphTest, ParagraphTest025, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  EXPECT_EQ(paragraph_->GetActualTextRange(0, false).start, 0);
 }
 
 /*
@@ -361,10 +346,9 @@ HWTEST_F(ParagraphTest, ParagraphTest025, TestSize.Level1)
  * @tc.desc: test for GetLineMetrics
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest026, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    EXPECT_EQ(paragraph_->GetLineMetrics().size() > 0, true);
+HWTEST_F(ParagraphTest, ParagraphTest026, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  EXPECT_EQ(paragraph_->GetLineMetrics().size() > 0, true);
 }
 
 /*
@@ -372,11 +356,10 @@ HWTEST_F(ParagraphTest, ParagraphTest026, TestSize.Level1)
  * @tc.desc: test for GetLineMetricsAt
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest027, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    skia::textlayout::LineMetrics lineMetrics;
-    EXPECT_EQ(paragraph_->GetLineMetricsAt(0, &lineMetrics), true);
+HWTEST_F(ParagraphTest, ParagraphTest027, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  skia::textlayout::LineMetrics lineMetrics;
+  EXPECT_EQ(paragraph_->GetLineMetricsAt(0, &lineMetrics), true);
 }
 
 /*
@@ -384,12 +367,12 @@ HWTEST_F(ParagraphTest, ParagraphTest027, TestSize.Level1)
  * @tc.desc: test for SetAnimation
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest028, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    std::function<bool(const std::shared_ptr<TextEngine::SymbolAnimationConfig>&)> animationFunc =
-        ParagraphTest::AnimationFunc;
-    paragraph_->SetAnimation(animationFunc);
+HWTEST_F(ParagraphTest, ParagraphTest028, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  std::function<bool(
+      const std::shared_ptr<TextEngine::SymbolAnimationConfig> &)>
+      animationFunc = ParagraphTest::AnimationFunc;
+  paragraph_->SetAnimation(animationFunc);
 }
 
 /*
@@ -397,10 +380,9 @@ HWTEST_F(ParagraphTest, ParagraphTest028, TestSize.Level1)
  * @tc.desc: test for SetParagraghId
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest029, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    paragraph_->SetParagraghId(0);
+HWTEST_F(ParagraphTest, ParagraphTest029, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  paragraph_->SetParagraghId(0);
 }
 
 /*
@@ -408,10 +390,9 @@ HWTEST_F(ParagraphTest, ParagraphTest029, TestSize.Level1)
  * @tc.desc: test for MeasureText
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest030, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    EXPECT_EQ(paragraph_->MeasureText().fFlags != 0, true);
+HWTEST_F(ParagraphTest, ParagraphTest030, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  EXPECT_EQ(paragraph_->MeasureText().fFlags != 0, true);
 }
 
 /*
@@ -419,11 +400,10 @@ HWTEST_F(ParagraphTest, ParagraphTest030, TestSize.Level1)
  * @tc.desc: test for GetFontMetricsResult
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest031, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    SPText::TextStyle textStyle;
-    EXPECT_EQ(paragraph_->GetFontMetricsResult(textStyle).fFlags != 0, true);
+HWTEST_F(ParagraphTest, ParagraphTest031, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  SPText::TextStyle textStyle;
+  EXPECT_EQ(paragraph_->GetFontMetricsResult(textStyle).fFlags != 0, true);
 }
 
 /*
@@ -431,12 +411,11 @@ HWTEST_F(ParagraphTest, ParagraphTest031, TestSize.Level1)
  * @tc.desc: test for GetLineFontMetrics
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest032, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    size_t charNumber = 1;
-    std::vector<Drawing::FontMetrics> fontMetrics;
-    EXPECT_EQ(paragraph_->GetLineFontMetrics(1, charNumber, fontMetrics), true);
+HWTEST_F(ParagraphTest, ParagraphTest032, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  size_t charNumber = 1;
+  std::vector<Drawing::FontMetrics> fontMetrics;
+  EXPECT_EQ(paragraph_->GetLineFontMetrics(1, charNumber, fontMetrics), true);
 }
 
 /*
@@ -444,10 +423,9 @@ HWTEST_F(ParagraphTest, ParagraphTest032, TestSize.Level1)
  * @tc.desc: test for GetTextLines
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest033, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    EXPECT_EQ(paragraph_->GetTextLines().size() > 0, true);
+HWTEST_F(ParagraphTest, ParagraphTest033, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  EXPECT_EQ(paragraph_->GetTextLines().size() > 0, true);
 }
 
 /*
@@ -455,9 +433,8 @@ HWTEST_F(ParagraphTest, ParagraphTest033, TestSize.Level1)
  * @tc.desc: test for CloneSelf
  * @tc.type: FUNC
  */
-HWTEST_F(ParagraphTest, ParagraphTest034, TestSize.Level1)
-{
-    EXPECT_EQ(paragraph_ != nullptr, true);
-    EXPECT_EQ(paragraph_->CloneSelf() != nullptr, true);
+HWTEST_F(ParagraphTest, ParagraphTest034, TestSize.Level1) {
+  EXPECT_EQ(paragraph_ != nullptr, true);
+  EXPECT_EQ(paragraph_->CloneSelf() != nullptr, true);
 }
 } // namespace txt

@@ -26,215 +26,136 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT FlexComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(FlexComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(FlexComponent, ComponentGroup);
 
 public:
-    FlexComponent(FlexDirection direction, FlexAlign mainAxisAlign, FlexAlign crossAxisAlign,
-        const std::list<RefPtr<Component>>& children)
-        : ComponentGroup(children), direction_(direction), mainAxisAlign_(mainAxisAlign),
-          crossAxisAlign_(crossAxisAlign)
-    {}
-    ~FlexComponent() override = default;
+  FlexComponent(FlexDirection direction, FlexAlign mainAxisAlign,
+                FlexAlign crossAxisAlign,
+                const std::list<RefPtr<Component>> &children)
+      : ComponentGroup(children), direction_(direction),
+        mainAxisAlign_(mainAxisAlign), crossAxisAlign_(crossAxisAlign) {}
+  ~FlexComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override
-    {
-        return RenderFlex::Create();
-    }
+  RefPtr<RenderNode> CreateRenderNode() override {
+    return RenderFlex::Create();
+  }
 
-    RefPtr<Element> CreateElement() override
-    {
-        return AceType::MakeRefPtr<FlexElement>();
-    }
+  RefPtr<Element> CreateElement() override {
+    return AceType::MakeRefPtr<FlexElement>();
+  }
 
-    FlexDirection GetDirection() const
-    {
-        return direction_;
-    }
+  FlexDirection GetDirection() const { return direction_; }
 
-    void SetDirection(FlexDirection direction)
-    {
-        direction_ = direction;
-    }
+  void SetDirection(FlexDirection direction) { direction_ = direction; }
 
-    FlexAlign GetCrossAxisAlign() const
-    {
-        return crossAxisAlign_;
-    }
+  FlexAlign GetCrossAxisAlign() const { return crossAxisAlign_; }
 
-    void SetCrossAxisAlign(FlexAlign align)
-    {
-        crossAxisAlign_ = align;
-    }
+  void SetCrossAxisAlign(FlexAlign align) { crossAxisAlign_ = align; }
 
-    FlexAlign GetMainAxisAlign() const
-    {
-        return mainAxisAlign_;
-    }
+  FlexAlign GetMainAxisAlign() const { return mainAxisAlign_; }
 
-    void SetMainAxisAlign(FlexAlign align)
-    {
-        mainAxisAlign_ = align;
-    }
+  void SetMainAxisAlign(FlexAlign align) { mainAxisAlign_ = align; }
 
-    MainAxisSize GetMainAxisSize() const
-    {
-        return mainAxisSize_;
-    }
+  MainAxisSize GetMainAxisSize() const { return mainAxisSize_; }
 
-    void SetMainAxisSize(MainAxisSize mainAxisSize)
-    {
-        mainAxisSize_ = mainAxisSize;
-    }
+  void SetMainAxisSize(MainAxisSize mainAxisSize) {
+    mainAxisSize_ = mainAxisSize;
+  }
 
-    CrossAxisSize GetCrossAxisSize() const
-    {
-        return crossAxisSize_;
-    }
+  CrossAxisSize GetCrossAxisSize() const { return crossAxisSize_; }
 
-    void SetCrossAxisSize(CrossAxisSize crossAxisSize)
-    {
-        crossAxisSize_ = crossAxisSize;
-    }
+  void SetCrossAxisSize(CrossAxisSize crossAxisSize) {
+    crossAxisSize_ = crossAxisSize;
+  }
 
-    TextBaseline GetBaseline() const
-    {
-        return baseline_;
-    }
+  TextBaseline GetBaseline() const { return baseline_; }
 
-    void SetBaseline(TextBaseline baseline)
-    {
-        baseline_ = baseline;
-    }
+  void SetBaseline(TextBaseline baseline) { baseline_ = baseline; }
 
-    bool IsStretchToParent() const
-    {
-        return stretchToParent_;
-    }
+  bool IsStretchToParent() const { return stretchToParent_; }
 
-    void SetStretchToParent(bool flag)
-    {
-        stretchToParent_ = flag;
-    }
+  void SetStretchToParent(bool flag) { stretchToParent_ = flag; }
 
-    bool GetUseViewPortFlag() const
-    {
-        return useViewPort_;
-    }
+  bool GetUseViewPortFlag() const { return useViewPort_; }
 
-    void SetUseViewPortFlag(bool flag)
-    {
-        useViewPort_ = flag;
-    }
+  void SetUseViewPortFlag(bool flag) { useViewPort_ = flag; }
 
-    bool ContainsNavigation() const
-    {
-        return containsNavigation_;
-    }
+  bool ContainsNavigation() const { return containsNavigation_; }
 
-    void SetContainsNavigation(bool containsNavigation)
-    {
-        containsNavigation_ = containsNavigation;
-    }
+  void SetContainsNavigation(bool containsNavigation) {
+    containsNavigation_ = containsNavigation;
+  }
 
-    Overflow GetOverflow() const
-    {
-        return overflow_;
-    }
+  Overflow GetOverflow() const { return overflow_; }
 
-    void SetOverflow(Overflow overflow)
-    {
-        overflow_ = overflow;
-    }
+  void SetOverflow(Overflow overflow) { overflow_ = overflow; }
 
-    void SetSpace(const Dimension& space)
-    {
-        space_ = space;
-    }
+  void SetSpace(const Dimension &space) { space_ = space; }
 
-    const Dimension& GetSpace() const
-    {
-        return space_;
-    }
+  const Dimension &GetSpace() const { return space_; }
 
-    void SetAlignDeclarationPtr(AlignDeclaration* alignPtr)
-    {
-        alignPtr_ = alignPtr;
-    }
+  void SetAlignDeclarationPtr(AlignDeclaration *alignPtr) {
+    alignPtr_ = alignPtr;
+  }
 
-    AlignDeclarationPtr GetAlignDeclarationPtr() const
-    {
-        return alignPtr_;
-    }
+  AlignDeclarationPtr GetAlignDeclarationPtr() const { return alignPtr_; }
 
-    void SetTabsFlag(bool flag)
-    {
-        isTabs_ = flag;
-    }
+  void SetTabsFlag(bool flag) { isTabs_ = flag; }
 
-    bool GetTabsFlag() const
-    {
-        return isTabs_;
-    }
+  bool GetTabsFlag() const { return isTabs_; }
 
-    void SetTabContentFlag(bool flag)
-    {
-        isTabContent_ = flag;
-    }
+  void SetTabContentFlag(bool flag) { isTabContent_ = flag; }
 
-    bool GetTabContentFlag() const
-    {
-        return isTabContent_;
-    }
-
+  bool GetTabContentFlag() const { return isTabContent_; }
 
 private:
-    FlexDirection direction_ = FlexDirection::ROW;
-    FlexAlign mainAxisAlign_ = FlexAlign::FLEX_START;
-    FlexAlign crossAxisAlign_ = FlexAlign::FLEX_START;
-    MainAxisSize mainAxisSize_ = MainAxisSize::MAX;
-    CrossAxisSize crossAxisSize_ = CrossAxisSize::MIN;
-    TextBaseline baseline_ = TextBaseline::ALPHABETIC;
-    Overflow overflow_ = Overflow::CLIP;
-    Dimension space_;
+  FlexDirection direction_ = FlexDirection::ROW;
+  FlexAlign mainAxisAlign_ = FlexAlign::FLEX_START;
+  FlexAlign crossAxisAlign_ = FlexAlign::FLEX_START;
+  MainAxisSize mainAxisSize_ = MainAxisSize::MAX;
+  CrossAxisSize crossAxisSize_ = CrossAxisSize::MIN;
+  TextBaseline baseline_ = TextBaseline::ALPHABETIC;
+  Overflow overflow_ = Overflow::CLIP;
+  Dimension space_;
 
-    AlignDeclarationPtr alignPtr_ = nullptr;
+  AlignDeclarationPtr alignPtr_ = nullptr;
 
-    bool stretchToParent_ = false;
-    bool useViewPort_ = false;
-    bool containsNavigation_ = false;
+  bool stretchToParent_ = false;
+  bool useViewPort_ = false;
+  bool containsNavigation_ = false;
 
-    bool isTabs_ = false;
-    bool isTabContent_ = false;
+  bool isTabs_ = false;
+  bool isTabContent_ = false;
 };
 
 class RowComponent : public FlexComponent {
-    DECLARE_ACE_TYPE(RowComponent, FlexComponent);
+  DECLARE_ACE_TYPE(RowComponent, FlexComponent);
 
 public:
-    RowComponent(FlexAlign mainAxisAlign, FlexAlign crossAxisAlign, const std::list<RefPtr<Component>>& children)
-        : FlexComponent(FlexDirection::ROW, mainAxisAlign, crossAxisAlign, children)
-    {}
-    ~RowComponent() override = default;
+  RowComponent(FlexAlign mainAxisAlign, FlexAlign crossAxisAlign,
+               const std::list<RefPtr<Component>> &children)
+      : FlexComponent(FlexDirection::ROW, mainAxisAlign, crossAxisAlign,
+                      children) {}
+  ~RowComponent() override = default;
 
-    RefPtr<Element> CreateElement() override
-    {
-        return AceType::MakeRefPtr<RowElement>();
-    }
+  RefPtr<Element> CreateElement() override {
+    return AceType::MakeRefPtr<RowElement>();
+  }
 };
 
 class ColumnComponent : public FlexComponent {
-    DECLARE_ACE_TYPE(ColumnComponent, FlexComponent);
+  DECLARE_ACE_TYPE(ColumnComponent, FlexComponent);
 
 public:
-    ColumnComponent(FlexAlign mainAxisAlign, FlexAlign crossAxisAlign, const std::list<RefPtr<Component>>& children)
-        : FlexComponent(FlexDirection::COLUMN, mainAxisAlign, crossAxisAlign, children)
-    {}
-    ~ColumnComponent() override = default;
+  ColumnComponent(FlexAlign mainAxisAlign, FlexAlign crossAxisAlign,
+                  const std::list<RefPtr<Component>> &children)
+      : FlexComponent(FlexDirection::COLUMN, mainAxisAlign, crossAxisAlign,
+                      children) {}
+  ~ColumnComponent() override = default;
 
-    RefPtr<Element> CreateElement() override
-    {
-        return AceType::MakeRefPtr<ColumnElement>();
-    }
+  RefPtr<Element> CreateElement() override {
+    return AceType::MakeRefPtr<ColumnElement>();
+  }
 };
 
 } // namespace OHOS::Ace

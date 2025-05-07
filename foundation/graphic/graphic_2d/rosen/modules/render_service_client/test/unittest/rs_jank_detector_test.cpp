@@ -23,24 +23,21 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSJankDetectorTest : public testing::Test {
 public:
-    static constexpr HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, 0, "RSJankDetectorTest" };
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static constexpr HiviewDFX::HiLogLabel LOG_LABEL = {LOG_CORE, 0,
+                                                      "RSJankDetectorTest"};
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 
-    static inline std::shared_ptr<RSJankDetector> jankDetector = nullptr;
+  static inline std::shared_ptr<RSJankDetector> jankDetector = nullptr;
 };
 
-void RSJankDetectorTest::SetUpTestCase()
-{
-    jankDetector = std::make_shared<RSJankDetector>();
+void RSJankDetectorTest::SetUpTestCase() {
+  jankDetector = std::make_shared<RSJankDetector>();
 }
 
-void RSJankDetectorTest::TearDownTestCase()
-{
-    jankDetector = nullptr;
-}
+void RSJankDetectorTest::TearDownTestCase() { jankDetector = nullptr; }
 
 void RSJankDetectorTest::SetUp() {}
 void RSJankDetectorTest::TearDown() {}
@@ -50,12 +47,12 @@ void RSJankDetectorTest::TearDown() {}
  * @tc.desc: Verify the SetRefreshPeriod of RSJankDetectorTest
  * @tc.type: FUNC
  */
-HWTEST_F(RSJankDetectorTest, SetRefreshPeriodTest, Function | SmallTest | Level1)
-{
-    // start SetRefreshPeriodTest test
-    uint64_t refreshPeriod = 16666667;
-    jankDetector->SetRefreshPeriod(refreshPeriod);
-    EXPECT_EQ(jankDetector->GetRefreshPeriod(), refreshPeriod);
+HWTEST_F(RSJankDetectorTest, SetRefreshPeriodTest,
+         Function | SmallTest | Level1) {
+  // start SetRefreshPeriodTest test
+  uint64_t refreshPeriod = 16666667;
+  jankDetector->SetRefreshPeriod(refreshPeriod);
+  EXPECT_EQ(jankDetector->GetRefreshPeriod(), refreshPeriod);
 }
 
 /**
@@ -63,11 +60,11 @@ HWTEST_F(RSJankDetectorTest, SetRefreshPeriodTest, Function | SmallTest | Level1
  * @tc.desc: Verify the GetRefreshPeriod of RSJankDetectorTest
  * @tc.type: FUNC
  */
-HWTEST_F(RSJankDetectorTest, GetRefreshPeriodTest, Function | SmallTest | Level1)
-{
-    // start GetRefreshPeriodTest test
-    uint64_t refreshPeriod = jankDetector->GetRefreshPeriod();
-    EXPECT_EQ(16666667, refreshPeriod);
+HWTEST_F(RSJankDetectorTest, GetRefreshPeriodTest,
+         Function | SmallTest | Level1) {
+  // start GetRefreshPeriodTest test
+  uint64_t refreshPeriod = jankDetector->GetRefreshPeriod();
+  EXPECT_EQ(16666667, refreshPeriod);
 }
 
 /**
@@ -75,10 +72,9 @@ HWTEST_F(RSJankDetectorTest, GetRefreshPeriodTest, Function | SmallTest | Level1
  * @tc.desc: Verify the GetSysTimeNs of RSJankDetectorTest
  * @tc.type: FUNC
  */
-HWTEST_F(RSJankDetectorTest, GetSysTimeNsTest, Function | SmallTest | Level1)
-{
-    // start GetSysTimeNsTest test
-    uint64_t endTimeStamp = jankDetector->GetSysTimeNs();
-    EXPECT_FALSE(endTimeStamp == 0);
+HWTEST_F(RSJankDetectorTest, GetSysTimeNsTest, Function | SmallTest | Level1) {
+  // start GetSysTimeNsTest test
+  uint64_t endTimeStamp = jankDetector->GetSysTimeNs();
+  EXPECT_FALSE(endTimeStamp == 0);
 }
 } // namespace OHOS::Rosen

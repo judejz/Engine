@@ -20,23 +20,21 @@
 #include "core/components_ng/pattern/list/list_item_group_pattern.h"
 
 namespace OHOS::Ace::NG {
-int32_t ListItemGroupAccessibilityProperty::GetBeginIndex() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, -1);
-    auto listItemGroupPattern = frameNode->GetPattern<ListItemGroupPattern>();
-    CHECK_NULL_RETURN(listItemGroupPattern, -1);
-    auto itemPosition = listItemGroupPattern->GetItemPosition();
-    return itemPosition.empty() ? -1 : itemPosition.begin()->first;
+int32_t ListItemGroupAccessibilityProperty::GetBeginIndex() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, -1);
+  auto listItemGroupPattern = frameNode->GetPattern<ListItemGroupPattern>();
+  CHECK_NULL_RETURN(listItemGroupPattern, -1);
+  auto itemPosition = listItemGroupPattern->GetItemPosition();
+  return itemPosition.empty() ? -1 : itemPosition.begin()->first;
 }
 
-int32_t ListItemGroupAccessibilityProperty::GetEndIndex() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, -1);
-    auto listItemGroupPattern = frameNode->GetPattern<ListItemGroupPattern>();
-    CHECK_NULL_RETURN(listItemGroupPattern, -1);
-    auto itemPosition = listItemGroupPattern->GetItemPosition();
-    return itemPosition.empty() ? -1 : itemPosition.rbegin()->first;
+int32_t ListItemGroupAccessibilityProperty::GetEndIndex() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, -1);
+  auto listItemGroupPattern = frameNode->GetPattern<ListItemGroupPattern>();
+  CHECK_NULL_RETURN(listItemGroupPattern, -1);
+  auto itemPosition = listItemGroupPattern->GetItemPosition();
+  return itemPosition.empty() ? -1 : itemPosition.rbegin()->first;
 }
 } // namespace OHOS::Ace::NG

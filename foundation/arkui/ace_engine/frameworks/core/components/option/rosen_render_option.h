@@ -22,18 +22,18 @@
 namespace OHOS::Ace {
 
 class RosenRenderOption final : public RenderOption {
-    DECLARE_ACE_TYPE(RosenRenderOption, RenderOption);
+  DECLARE_ACE_TYPE(RosenRenderOption, RenderOption);
 
 public:
-    RosenRenderOption() = default;
-    ~RosenRenderOption() override = default;
+  RosenRenderOption() = default;
+  ~RosenRenderOption() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void AnimateMouseHoverEnter() override;
-    void AnimateMouseHoverExit() override;
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void AnimateMouseHoverEnter() override;
+  void AnimateMouseHoverExit() override;
 
-    void PaintLine(RenderContext& context, const Offset& offset);
-    void PaintBackground(RenderContext& context, const Offset& offset);
+  void PaintLine(RenderContext &context, const Offset &offset);
+  void PaintBackground(RenderContext &context, const Offset &offset);
 };
 
 } // namespace OHOS::Ace

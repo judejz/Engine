@@ -24,21 +24,21 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ViewAdvancedRegister : public AceType {
 public:
-    ACE_FORCE_EXPORT static ViewAdvancedRegister* GetInstance();
+  ACE_FORCE_EXPORT static ViewAdvancedRegister *GetInstance();
 
-    RefPtr<PagePattern> CreatePagePattern(const RefPtr<PageInfo>& pageInfo);
+  RefPtr<PagePattern> CreatePagePattern(const RefPtr<PageInfo> &pageInfo);
 
-    RefPtr<Pattern> GeneratePattern(const std::string& patternName);
+  RefPtr<Pattern> GeneratePattern(const std::string &patternName);
 
-    RefPtr<StageManager> GenerateStageManager(const RefPtr<FrameNode>& stage);
+  RefPtr<StageManager> GenerateStageManager(const RefPtr<FrameNode> &stage);
 
 private:
-    // Singleton instance
-    static thread_local ViewAdvancedRegister* instance_;
+  // Singleton instance
+  static thread_local ViewAdvancedRegister *instance_;
 
-    ViewAdvancedRegister() = default;
+  ViewAdvancedRegister() = default;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ViewAdvancedRegister);
+  ACE_DISALLOW_COPY_AND_MOVE(ViewAdvancedRegister);
 };
 } // namespace OHOS::Ace::NG
 #endif

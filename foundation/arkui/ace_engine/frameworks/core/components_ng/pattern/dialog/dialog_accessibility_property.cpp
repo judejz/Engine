@@ -20,14 +20,13 @@
 #include "core/components_ng/pattern/dialog/dialog_pattern.h"
 
 namespace OHOS::Ace::NG {
-std::string DialogAccessibilityProperty::GetText() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, "");
-    auto dialogPattern = frameNode->GetPattern<DialogPattern>();
-    CHECK_NULL_RETURN(dialogPattern, "");
-    std::string title = dialogPattern->GetTitle();
-    std::string message = dialogPattern->GetMessage();
-    return title.append(message);
+std::string DialogAccessibilityProperty::GetText() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, "");
+  auto dialogPattern = frameNode->GetPattern<DialogPattern>();
+  CHECK_NULL_RETURN(dialogPattern, "");
+  std::string title = dialogPattern->GetTitle();
+  std::string message = dialogPattern->GetMessage();
+  return title.append(message);
 }
 } // namespace OHOS::Ace::NG

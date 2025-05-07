@@ -19,10 +19,11 @@ namespace Rosen {
 namespace SPText {
 PlaceholderRun::PlaceholderRun() {}
 
-PlaceholderRun::PlaceholderRun(
-    double width, double height, PlaceholderAlignment alignment, TextBaseline baseline, double baselineOffset)
-    : width(width), height(height), alignment(alignment), baseline(baseline), baselineOffset(baselineOffset)
-{}
+PlaceholderRun::PlaceholderRun(double width, double height,
+                               PlaceholderAlignment alignment,
+                               TextBaseline baseline, double baselineOffset)
+    : width(width), height(height), alignment(alignment), baseline(baseline),
+      baselineOffset(baselineOffset) {}
 } // namespace SPText
 } // namespace Rosen
 } // namespace OHOS

@@ -94,9 +94,9 @@ constexpr int32_t NODEID_2 = 2;
 constexpr int32_t NODEID_3 = 3;
 
 enum class CtrlKeysBit {
-    CTRL = 1,
-    SHIFT = 2,
-    ALT = 4,
+  CTRL = 1,
+  SHIFT = 2,
+  ALT = 4,
 };
 
 RefPtr<MockTaskExecutor> MOCK_TASK_EXECUTOR;
@@ -105,9 +105,9 @@ const int32_t CONTAINER_INSTANCE_ID = 777;
 
 class EventManagerTestNg : public testing::Test {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
 };
 } // namespace OHOS::Ace::NG
 
-#endif //TEST_UNITTEST_CORE_EVENT_EVENT_MANAGER_TEST_NG_H
+#endif // TEST_UNITTEST_CORE_EVENT_EVENT_MANAGER_TEST_NG_H

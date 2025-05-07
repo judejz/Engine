@@ -25,26 +25,19 @@
 namespace OHOS::Ace::Plugin {
 class HapAssetImplMapping : public AssetMapping {
 public:
-    explicit HapAssetImplMapping(const std::ostringstream& ostream)
-    {
-        const std::string& content = ostream.str();
-        data_.assign(content.data(), content.data() + content.size());
-    }
+  explicit HapAssetImplMapping(const std::ostringstream &ostream) {
+    const std::string &content = ostream.str();
+    data_.assign(content.data(), content.data() + content.size());
+  }
 
-    ~HapAssetImplMapping() override = default;
+  ~HapAssetImplMapping() override = default;
 
-    size_t GetSize() const override
-    {
-        return data_.size();
-    }
+  size_t GetSize() const override { return data_.size(); }
 
-    const uint8_t* GetAsset() const override
-    {
-        return data_.data();
-    }
+  const uint8_t *GetAsset() const override { return data_.data(); }
 
 private:
-    std::vector<uint8_t> data_;
+  std::vector<uint8_t> data_;
 };
 } // namespace OHOS::Ace::Plugin
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PLUGIN_HAP_ASSET_IMPL_MAPPING_H

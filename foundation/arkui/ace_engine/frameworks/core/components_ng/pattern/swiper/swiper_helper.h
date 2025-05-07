@@ -22,11 +22,15 @@ namespace OHOS::Ace::NG {
 /* implements helper functions for SwiperPattern */
 class SwiperHelper {
 public:
-    /* Init controller of swiper, controller support showNext, showPrevious and finishAnimation interface. */
-    static void InitSwiperController(const RefPtr<SwiperController>& controller, const WeakPtr<SwiperPattern>& weak);
+  /* Init controller of swiper, controller support showNext, showPrevious and
+   * finishAnimation interface. */
+  static void InitSwiperController(const RefPtr<SwiperController> &controller,
+                                   const WeakPtr<SwiperPattern> &weak);
 
-    static void SaveDigitIndicatorProperty(const RefPtr<FrameNode>& indicatorNode, SwiperPattern& swiper);
-    static void SaveDotIndicatorProperty(const RefPtr<FrameNode>& indicatorNode, SwiperPattern& swiper);
+  static void SaveDigitIndicatorProperty(const RefPtr<FrameNode> &indicatorNode,
+                                         SwiperPattern &swiper);
+  static void SaveDotIndicatorProperty(const RefPtr<FrameNode> &indicatorNode,
+                                       SwiperPattern &swiper);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SWIPER_SWIPER_HELPER_H

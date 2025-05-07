@@ -29,261 +29,259 @@
 
 namespace OHOS::Ace {
 
-RenderElement::RenderElement()
-{
-    type_ = RENDER_ELEMENT;
-}
+RenderElement::RenderElement() { type_ = RENDER_ELEMENT; }
 
 RenderElement::~RenderElement() {}
 
-void RenderElement::Prepare(const WeakPtr<Element>& parent)
-{
-    if (!renderNode_) {
-        renderNode_ = CreateRenderNode();
-    }
-    if (renderNode_) {
-        renderNode_->SyncRSNodeBoundary(component_->IsHeadComponent(), component_->IsTailComponent(), component_);
-        SetAccessibilityNode(parent);
-        renderNode_->Attach(context_);
-    }
-    // register on focus move callback
-    auto focusItem = AceType::DynamicCast<FocusNode>(this);
-    if (focusItem) {
-        focusItem->SetFocusMoveCallback([weak = AceType::WeakClaim(this)] {
-            auto element = weak.Upgrade();
-            if (element && element->renderNode_) {
-                element->renderNode_->MoveWhenOutOfViewPort(true);
-            }
-        });
-    }
-    nodeMounted_ = true;
+void RenderElement::Prepare(const WeakPtr<Element> &parent) {
+  if (!renderNode_) {
+    renderNode_ = CreateRenderNode();
+  }
+  if (renderNode_) {
+    renderNode_->SyncRSNodeBoundary(component_->IsHeadComponent(),
+                                    component_->IsTailComponent(), component_);
+    SetAccessibilityNode(parent);
+    renderNode_->Attach(context_);
+  }
+  // register on focus move callback
+  auto focusItem = AceType::DynamicCast<FocusNode>(this);
+  if (focusItem) {
+    focusItem->SetFocusMoveCallback([weak = AceType::WeakClaim(this)] {
+      auto element = weak.Upgrade();
+      if (element && element->renderNode_) {
+        element->renderNode_->MoveWhenOutOfViewPort(true);
+      }
+    });
+  }
+  nodeMounted_ = true;
 
-    int32_t restoreId = component_->GetRestoreId();
-    if (restoreId >= 0) {
-        auto context = context_.Upgrade();
-        if (context) {
-            // store distribute node
-            context->StoreNode(restoreId, AceType::WeakClaim(this));
-            // restore distribute node info
-            if (renderNode_) {
-                renderNode_->SetRestoreInfo(context->GetRestoreInfo(restoreId));
-            }
-        }
+  int32_t restoreId = component_->GetRestoreId();
+  if (restoreId >= 0) {
+    auto context = context_.Upgrade();
+    if (context) {
+      // store distribute node
+      context->StoreNode(restoreId, AceType::WeakClaim(this));
+      // restore distribute node info
+      if (renderNode_) {
+        renderNode_->SetRestoreInfo(context->GetRestoreInfo(restoreId));
+      }
     }
+  }
 }
 
-void RenderElement::SetAccessibilityNode(const WeakPtr<Element>& parent)
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("SetAccessibilityNode context is null");
-        return;
-    }
-    bool ignoreAccessibility = false;
-    if (component_) {
-        ignoreAccessibility = component_->IsIgnoreInspector();
-    }
-    auto parentNode = parent.Upgrade();
-    while (parentNode) {
-        if (!parentNode->IsAutoAccessibility()) {
-            break;
-        }
-        if (context->GetIsDeclarative()) {
-            if (ignoreAccessibility || parentNode->IsIgnoreInspector()) {
-                break;
-            }
-            auto composedElement = AceType::DynamicCast<V2::InspectorComposedElement>(parentNode);
-            if (composedElement) {
-                composeId_ = std::to_string(composedElement->GetInspectorId());
-                SetAccessibilityNodeById(composeId_);
-                renderNode_->SetInspectorNode(composedElement);
-                break;
-            } else {
-                parentNode = parentNode->GetElementParent().Upgrade();
-            }
-            continue;
-        }
-        auto composedElement = AceType::DynamicCast<ComposedElement>(parentNode);
-        if (composedElement) {
-            composeId_ = composedElement->GetId();
-            SetAccessibilityNodeById(composeId_);
-            break;
-        } else {
-            parentNode = parentNode->GetElementParent().Upgrade();
-        }
-    }
-}
-
-void RenderElement::SetAccessibilityNodeById(const ComposeId& id)
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("SetAccessibilityNodeById context is null");
-        return;
-    }
-    if (!renderNode_) {
-        LOGE("RenderElement don't have a render node");
-        return;
-    }
-    auto accessibilityManager = context->GetAccessibilityManager();
-    if (!accessibilityManager) {
-        LOGE("SetAccessibilityNode accessibilityManager is null");
-        return;
-    }
-    auto nodeId = StringUtils::StringToInt(id);
-    auto accessibilityNode = accessibilityManager->GetAccessibilityNodeById(nodeId);
-    if (accessibilityNode) {
-        renderNode_->SetAccessibilityNode(accessibilityNode);
-    }
-}
-
-void RenderElement::UpdateAccessibilityNode()
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("UpdateAccessibilityNode context is null");
-        return;
+void RenderElement::SetAccessibilityNode(const WeakPtr<Element> &parent) {
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("SetAccessibilityNode context is null");
+    return;
+  }
+  bool ignoreAccessibility = false;
+  if (component_) {
+    ignoreAccessibility = component_->IsIgnoreInspector();
+  }
+  auto parentNode = parent.Upgrade();
+  while (parentNode) {
+    if (!parentNode->IsAutoAccessibility()) {
+      break;
     }
     if (context->GetIsDeclarative()) {
-        return;
+      if (ignoreAccessibility || parentNode->IsIgnoreInspector()) {
+        break;
+      }
+      auto composedElement =
+          AceType::DynamicCast<V2::InspectorComposedElement>(parentNode);
+      if (composedElement) {
+        composeId_ = std::to_string(composedElement->GetInspectorId());
+        SetAccessibilityNodeById(composeId_);
+        renderNode_->SetInspectorNode(composedElement);
+        break;
+      } else {
+        parentNode = parentNode->GetElementParent().Upgrade();
+      }
+      continue;
     }
-    // fetch new composedId from component.
-    ComposeId updateId;
-    auto component = component_;
-    while (component) {
-        auto composedNode = AceType::DynamicCast<ComposedComponent>(component);
-        if (composedNode) {
-            updateId = composedNode->GetId();
-            break;
-        }
-        component = component->GetParent().Upgrade();
+    auto composedElement = AceType::DynamicCast<ComposedElement>(parentNode);
+    if (composedElement) {
+      composeId_ = composedElement->GetId();
+      SetAccessibilityNodeById(composeId_);
+      break;
+    } else {
+      parentNode = parentNode->GetElementParent().Upgrade();
     }
-
-    // Update new composedId to renderNode.
-    if (!updateId.empty() && updateId != composeId_) {
-        SetAccessibilityNodeById(updateId);
-        composeId_ = updateId;
-    }
+  }
 }
 
-void RenderElement::Apply(const RefPtr<Element>& child)
-{
-    if (!child) {
-        LOGE("Element child is null");
-        return;
-    }
-
-    if (child->GetType() == RENDER_ELEMENT) {
-        // Directly attach the RenderNode if child is RenderElement.
-        ApplyRenderChild(AceType::DynamicCast<RenderElement>(child));
-    } else if (child->GetType() == COMPOSED_ELEMENT) {
-        // If child is ComposedElement, just set apply function.
-        RefPtr<ComposedElement> composeChild = AceType::DynamicCast<ComposedElement>(child);
-        if (composeChild) {
-            composeChild->ApplyComposed([weak = AceType::WeakClaim(this)](const RefPtr<RenderElement>& renderChild) {
-                auto renderElement = weak.Upgrade();
-                if (renderElement) {
-                    renderElement->ApplyRenderChild(renderChild);
-                }
-            });
-        }
-    }
+void RenderElement::SetAccessibilityNodeById(const ComposeId &id) {
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("SetAccessibilityNodeById context is null");
+    return;
+  }
+  if (!renderNode_) {
+    LOGE("RenderElement don't have a render node");
+    return;
+  }
+  auto accessibilityManager = context->GetAccessibilityManager();
+  if (!accessibilityManager) {
+    LOGE("SetAccessibilityNode accessibilityManager is null");
+    return;
+  }
+  auto nodeId = StringUtils::StringToInt(id);
+  auto accessibilityNode =
+      accessibilityManager->GetAccessibilityNodeById(nodeId);
+  if (accessibilityNode) {
+    renderNode_->SetAccessibilityNode(accessibilityNode);
+  }
 }
 
-void RenderElement::ApplyRenderChild(const RefPtr<RenderElement>& renderChild)
-{
-    if (!renderChild) {
-        LOGW("Invalid render child");
-        return;
+void RenderElement::UpdateAccessibilityNode() {
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("UpdateAccessibilityNode context is null");
+    return;
+  }
+  if (context->GetIsDeclarative()) {
+    return;
+  }
+  // fetch new composedId from component.
+  ComposeId updateId;
+  auto component = component_;
+  while (component) {
+    auto composedNode = AceType::DynamicCast<ComposedComponent>(component);
+    if (composedNode) {
+      updateId = composedNode->GetId();
+      break;
     }
+    component = component->GetParent().Upgrade();
+  }
 
-    if (!renderNode_) {
-        LOGE("RenderElement don't have a render node");
-        return;
-    }
-
-    renderNode_->AddChild(renderChild->GetRenderNode(), renderChild->GetRenderSlot());
+  // Update new composedId to renderNode.
+  if (!updateId.empty() && updateId != composeId_) {
+    SetAccessibilityNodeById(updateId);
+    composeId_ = updateId;
+  }
 }
 
-void RenderElement::Update()
-{
-    if (renderNode_ != nullptr) {
-        UpdateAccessibilityNode();
-        renderNode_->ProcessExternalRSNode(component_);
-        renderNode_->UpdateAll(component_);
-        if (component_ && nodeMounted_) {
-            SetElementId(component_->GetElementId());
-            if (!component_->GetAppearEventMarker().IsEmpty()) {
-                auto appearCallback = AceAsyncEvent<void()>::Create(component_->GetAppearEventMarker(), context_);
-                appearCallback();
+void RenderElement::Apply(const RefPtr<Element> &child) {
+  if (!child) {
+    LOGE("Element child is null");
+    return;
+  }
+
+  if (child->GetType() == RENDER_ELEMENT) {
+    // Directly attach the RenderNode if child is RenderElement.
+    ApplyRenderChild(AceType::DynamicCast<RenderElement>(child));
+  } else if (child->GetType() == COMPOSED_ELEMENT) {
+    // If child is ComposedElement, just set apply function.
+    RefPtr<ComposedElement> composeChild =
+        AceType::DynamicCast<ComposedElement>(child);
+    if (composeChild) {
+      composeChild->ApplyComposed(
+          [weak = AceType::WeakClaim(this)](
+              const RefPtr<RenderElement> &renderChild) {
+            auto renderElement = weak.Upgrade();
+            if (renderElement) {
+              renderElement->ApplyRenderChild(renderChild);
             }
-            if (!component_->GetDisappearEventMarker().IsEmpty()) {
-                disappearCallback_ = AceAsyncEvent<void()>::Create(component_->GetDisappearEventMarker(), context_);
-            } else {
-                disappearCallback_ = nullptr;
-            }
-            nodeMounted_ = false;
-        }
+          });
     }
+  }
 }
 
-RefPtr<RenderNode> RenderElement::CreateRenderNode()
-{
-    RefPtr<RenderComponent> renderComponent = AceType::DynamicCast<RenderComponent>(component_);
-    if (renderComponent) {
-        auto renderNode = GetCachedRenderNode();
-        if (renderNode) {
-            return renderNode;
-        } else {
-            return renderComponent->CreateRenderNode();
-        }
-    }
-    return nullptr;
+void RenderElement::ApplyRenderChild(const RefPtr<RenderElement> &renderChild) {
+  if (!renderChild) {
+    LOGW("Invalid render child");
+    return;
+  }
+
+  if (!renderNode_) {
+    LOGE("RenderElement don't have a render node");
+    return;
+  }
+
+  renderNode_->AddChild(renderChild->GetRenderNode(),
+                        renderChild->GetRenderSlot());
 }
 
-void RenderElement::Detached()
-{
-    Deactivate();
-    if (renderNode_) {
-        renderNode_ = nullptr;
+void RenderElement::Update() {
+  if (renderNode_ != nullptr) {
+    UpdateAccessibilityNode();
+    renderNode_->ProcessExternalRSNode(component_);
+    renderNode_->UpdateAll(component_);
+    if (component_ && nodeMounted_) {
+      SetElementId(component_->GetElementId());
+      if (!component_->GetAppearEventMarker().IsEmpty()) {
+        auto appearCallback = AceAsyncEvent<void()>::Create(
+            component_->GetAppearEventMarker(), context_);
+        appearCallback();
+      }
+      if (!component_->GetDisappearEventMarker().IsEmpty()) {
+        disappearCallback_ = AceAsyncEvent<void()>::Create(
+            component_->GetDisappearEventMarker(), context_);
+      } else {
+        disappearCallback_ = nullptr;
+      }
+      nodeMounted_ = false;
     }
-    if (disappearCallback_) {
-        disappearCallback_();
-    }
+  }
 }
 
-void RenderElement::Deactivate()
-{
-    UmountRender();
-}
-
-void RenderElement::UmountRender()
-{
-    if (renderNode_) {
-        auto focusAnimation = AceType::DynamicCast<RenderFocusAnimation>(renderNode_);
-        auto context = context_.Upgrade();
-        if (focusAnimation) {
-            if (context) {
-                focusAnimation->IsRoot() ? context->PopRootFocusAnimation() : context->PopFocusAnimation();
-            }
-        }
-
-        auto shadow = AceType::DynamicCast<RenderShadow>(renderNode_);
-        if (shadow) {
-            if (context) {
-                context->PopShadow();
-            }
-        }
-        if (renderNode_->NeedWindowBlur()) {
-            renderNode_->MarkNeedWindowBlur(false);
-        }
-        renderNode_->Unmount();
+RefPtr<RenderNode> RenderElement::CreateRenderNode() {
+  RefPtr<RenderComponent> renderComponent =
+      AceType::DynamicCast<RenderComponent>(component_);
+  if (renderComponent) {
+    auto renderNode = GetCachedRenderNode();
+    if (renderNode) {
+      return renderNode;
+    } else {
+      return renderComponent->CreateRenderNode();
     }
+  }
+  return nullptr;
 }
 
-RefPtr<Element> RenderElement::UpdateChild(const RefPtr<Element>& child, const RefPtr<Component>& newComponent)
-{
-    return UpdateChildWithSlot(child, newComponent, DEFAULT_ELEMENT_SLOT, DEFAULT_RENDER_SLOT);
+void RenderElement::Detached() {
+  Deactivate();
+  if (renderNode_) {
+    renderNode_ = nullptr;
+  }
+  if (disappearCallback_) {
+    disappearCallback_();
+  }
+}
+
+void RenderElement::Deactivate() { UmountRender(); }
+
+void RenderElement::UmountRender() {
+  if (renderNode_) {
+    auto focusAnimation =
+        AceType::DynamicCast<RenderFocusAnimation>(renderNode_);
+    auto context = context_.Upgrade();
+    if (focusAnimation) {
+      if (context) {
+        focusAnimation->IsRoot() ? context->PopRootFocusAnimation()
+                                 : context->PopFocusAnimation();
+      }
+    }
+
+    auto shadow = AceType::DynamicCast<RenderShadow>(renderNode_);
+    if (shadow) {
+      if (context) {
+        context->PopShadow();
+      }
+    }
+    if (renderNode_->NeedWindowBlur()) {
+      renderNode_->MarkNeedWindowBlur(false);
+    }
+    renderNode_->Unmount();
+  }
+}
+
+RefPtr<Element>
+RenderElement::UpdateChild(const RefPtr<Element> &child,
+                           const RefPtr<Component> &newComponent) {
+  return UpdateChildWithSlot(child, newComponent, DEFAULT_ELEMENT_SLOT,
+                             DEFAULT_RENDER_SLOT);
 }
 
 } // namespace OHOS::Ace

@@ -26,80 +26,80 @@ namespace OHOS::Ace::Framework {
 
 class JSForm : public JSViewAbstract, public JSInteractableView {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void Mock(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void Mock(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
 };
 
 class JSRichText : public JSViewAbstract {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void Mock(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void Mock(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
 };
 
 class JSXComponent : public JSContainerBase {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void Mock(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void Mock(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
 };
 
 class JSXComponentController : public Referenced {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Mock(const JSCallbackInfo& args);
+  static void JSBind(BindingTarget globalObj);
+  static void Mock(const JSCallbackInfo &args);
 };
 
 class JSWeb : public JSContainerBase {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void Mock(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void Mock(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
 };
 
 class JSWebController : public Referenced {
 public:
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 };
 
 class JSVideo : public JSViewAbstract, public JSInteractableView {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void Mock(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void Mock(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
 };
 
 class JSVideoController : public Referenced {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Mock(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Mock(const JSCallbackInfo &info);
 };
 
 class JSPlugin : public JSViewAbstract, public JSInteractableView {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void Mock(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void Mock(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
 };
 
 class JSUIExtension : public JSViewAbstract, public JSInteractableView {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void onRemoteReady(const JSCallbackInfo& info);
-    static void onReceive(const JSCallbackInfo& info);
-    static void onResult(const JSCallbackInfo& info);
-    static void onRelease(const JSCallbackInfo& info);
-    static void onError(const JSCallbackInfo& info);
-    static void Mock(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void onRemoteReady(const JSCallbackInfo &info);
+  static void onReceive(const JSCallbackInfo &info);
+  static void onResult(const JSCallbackInfo &info);
+  static void onRelease(const JSCallbackInfo &info);
+  static void onError(const JSCallbackInfo &info);
+  static void Mock(const JSCallbackInfo &info);
 };
 
 class JSSecurityUIExtension : public JSViewAbstract, public JSInteractableView {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void Mock(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void Mock(const JSCallbackInfo &info);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_PREVIEWER_MOCK_H

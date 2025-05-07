@@ -26,26 +26,30 @@ namespace OHOS::Ace {
 class ThemeConstants;
 
 struct IdParseResult {
-    bool parseSuccess = false;
-    bool isIdRef = false;
-    uint32_t id = 0;
-    std::string refAttr = "";
+  bool parseSuccess = false;
+  bool isIdRef = false;
+  uint32_t id = 0;
+  std::string refAttr = "";
 };
 
 struct ResValueWrapper;
 
 class ACE_EXPORT ThemeUtils {
 public:
-    ThemeUtils() = delete;
-    ~ThemeUtils() = delete;
+  ThemeUtils() = delete;
+  ~ThemeUtils() = delete;
 
-    static IdParseResult ParseThemeIdReference(const std::string& str,
-        const RefPtr<ThemeConstants>& themeConstants = nullptr);
+  static IdParseResult
+  ParseThemeIdReference(const std::string &str,
+                        const RefPtr<ThemeConstants> &themeConstants = nullptr);
 
-    static ResValueWrapper ParseStyleValue(
-        uint32_t styleId, const ResValueWrapper& model, const std::string& value);
+  static ResValueWrapper ParseStyleValue(uint32_t styleId,
+                                         const ResValueWrapper &model,
+                                         const std::string &value);
 
-    static std::string ProcessImageSource(const std::string& imageSrc, const RefPtr<ThemeConstants>& themeConstants);
+  static std::string
+  ProcessImageSource(const std::string &imageSrc,
+                     const RefPtr<ThemeConstants> &themeConstants);
 };
 
 } // namespace OHOS::Ace

@@ -24,28 +24,29 @@
 namespace OHOS::Ace::Platform {
 
 class TextInputClientHandler : public Singleton<TextInputClientHandler> {
-    DECLARE_SINGLETON(TextInputClientHandler);
+  DECLARE_SINGLETON(TextInputClientHandler);
 
 public:
-    void SetCurrentConnection(const RefPtr<TextInputConnection>& currentConnection)
-    {
-        currentConnection_ = currentConnection;
-    }
+  void
+  SetCurrentConnection(const RefPtr<TextInputConnection> &currentConnection) {
+    currentConnection_ = currentConnection;
+  }
 
-    bool ConnectionIsCurrent(const TextInputConnection* connection) const
-    {
-        // RefPtr has already overload operator == with raw pointer.
-        return currentConnection_ == connection;
-    }
+  bool ConnectionIsCurrent(const TextInputConnection *connection) const {
+    // RefPtr has already overload operator == with raw pointer.
+    return currentConnection_ == connection;
+  }
 
-    void UpdateEditingValue(
-        const int32_t clientId, const std::shared_ptr<TextEditingValue>& value, bool needFireChangeEvent = true);
-    void PerformAction(const int32_t clientId, const TextInputAction action);
-    void UpdateInputFilterErrorText(const int32_t clientId, const std::string& errorText);
+  void UpdateEditingValue(const int32_t clientId,
+                          const std::shared_ptr<TextEditingValue> &value,
+                          bool needFireChangeEvent = true);
+  void PerformAction(const int32_t clientId, const TextInputAction action);
+  void UpdateInputFilterErrorText(const int32_t clientId,
+                                  const std::string &errorText);
 
 private:
-    // All operations must be called on Ace UI thread.
-    RefPtr<TextInputConnection> currentConnection_;
+  // All operations must be called on Ace UI thread.
+  RefPtr<TextInputConnection> currentConnection_;
 };
 
 } // namespace OHOS::Ace::Platform

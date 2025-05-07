@@ -23,10 +23,10 @@ namespace OHOS::Ace::Framework {
 
 class JSRowSplit : public JSContainerBase {
 public:
-    static void Create();
-    static void JSBind(BindingTarget globalObj);
-    static void JsResizable(bool resizable);
-    static void JsClip(const JSCallbackInfo& info);
+  static void Create();
+  static void JSBind(BindingTarget globalObj);
+  static void JsResizable(bool resizable);
+  static void JsClip(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

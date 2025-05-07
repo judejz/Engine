@@ -28,91 +28,77 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT MenuItemGroupPattern : public Pattern {
-    DECLARE_ACE_TYPE(MenuItemGroupPattern, Pattern);
+  DECLARE_ACE_TYPE(MenuItemGroupPattern, Pattern);
 
 public:
-    explicit MenuItemGroupPattern() = default;
-    ~MenuItemGroupPattern() override = default;
+  explicit MenuItemGroupPattern() = default;
+  ~MenuItemGroupPattern() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
-    {
-        return MakeRefPtr<MenuItemGroupAccessibilityProperty>();
-    }
+  RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override {
+    return MakeRefPtr<MenuItemGroupAccessibilityProperty>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<MenuItemGroupLayoutAlgorithm>(headerIndex_, footerIndex_, itemStartIndex_);
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<MenuItemGroupLayoutAlgorithm>(headerIndex_, footerIndex_,
+                                                    itemStartIndex_);
+  }
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        return MakeRefPtr<MenuItemGroupPaintMethod>();
-    }
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    return MakeRefPtr<MenuItemGroupPaintMethod>();
+  }
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<MenuItemGroupPaintProperty>();
-    }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<MenuItemGroupPaintProperty>();
+  }
 
-    void AddHeader(const RefPtr<NG::UINode>& header);
-    void AddFooter(const RefPtr<NG::UINode>& footer);
+  void AddHeader(const RefPtr<NG::UINode> &header);
+  void AddFooter(const RefPtr<NG::UINode> &footer);
 
-    void AddHeaderContent(const RefPtr<NG::FrameNode>& headerContent)
-    {
-        headerContent_ = headerContent;
-    }
+  void AddHeaderContent(const RefPtr<NG::FrameNode> &headerContent) {
+    headerContent_ = headerContent;
+  }
 
-    void AddFooterContent(const RefPtr<NG::FrameNode>& footerContent)
-    {
-        footerContent_ = footerContent;
-    }
+  void AddFooterContent(const RefPtr<NG::FrameNode> &footerContent) {
+    footerContent_ = footerContent;
+  }
 
-    RefPtr<FrameNode> GetMenu();
+  RefPtr<FrameNode> GetMenu();
 
-    std::string GetHeaderContent();
+  std::string GetHeaderContent();
 
-    bool HasSelectIcon() const
-    {
-        return hasSelectIcon_;
-    }
+  bool HasSelectIcon() const { return hasSelectIcon_; }
 
-    bool HasStartIcon() const
-    {
-        return hasStartIcon_;
-    }
+  bool HasStartIcon() const { return hasStartIcon_; }
 
-    // Travel children to update items icon info
-    void UpdateMenuItemIconInfo();
-    void OnExtItemPressed(bool press, bool beforeGroup);
-    void OnIntItemPressed(int32_t index, bool press);
-    void ModifyDivider();
+  // Travel children to update items icon info
+  void UpdateMenuItemIconInfo();
+  void OnExtItemPressed(bool press, bool beforeGroup);
+  void OnIntItemPressed(int32_t index, bool press);
+  void ModifyDivider();
 
 protected:
-    void OnMountToParentDone() override;
+  void OnMountToParentDone() override;
 
 private:
-    void ModifyFontSize();
+  void ModifyFontSize();
 
-    int32_t headerIndex_ = -1;
-    int32_t footerIndex_ = -1;
-    int32_t itemStartIndex_ = 0;
+  int32_t headerIndex_ = -1;
+  int32_t footerIndex_ = -1;
+  int32_t itemStartIndex_ = 0;
 
-    // True: one of menu items in group has select icon;
-    // False: none of menu items in group has select icon.
-    bool hasSelectIcon_ = false;
-    // True: one of menu items in group has start icon;
-    // False: none of menu items in group has start icon.
-    bool hasStartIcon_ = false;
+  // True: one of menu items in group has select icon;
+  // False: none of menu items in group has select icon.
+  bool hasSelectIcon_ = false;
+  // True: one of menu items in group has start icon;
+  // False: none of menu items in group has start icon.
+  bool hasStartIcon_ = false;
 
-    RefPtr<FrameNode> headerContent_;
-    RefPtr<FrameNode> footerContent_;
+  RefPtr<FrameNode> headerContent_;
+  RefPtr<FrameNode> footerContent_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(MenuItemGroupPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(MenuItemGroupPattern);
 };
 } // namespace OHOS::Ace::NG
 

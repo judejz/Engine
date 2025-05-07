@@ -15,42 +15,39 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_stepper_ffi.h"
 
-#include "cj_lambda.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
+#include "cj_lambda.h"
 #include "core/components_ng/pattern/stepper/stepper_model_ng.h"
 
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 extern "C" {
-void FfiOHOSAceFrameworkStepperCreate(uint32_t value)
-{
-    StepperModel::GetInstance()->Create(value);
+void FfiOHOSAceFrameworkStepperCreate(uint32_t value) {
+  StepperModel::GetInstance()->Create(value);
 }
 
-void FfiOHOSAceFrameworkStepperOnFinish(void (*callback)())
-{
-    StepperModel::GetInstance()->SetOnFinish(CJLambda::Create(callback));
+void FfiOHOSAceFrameworkStepperOnFinish(void (*callback)()) {
+  StepperModel::GetInstance()->SetOnFinish(CJLambda::Create(callback));
 }
 
-void FfiOHOSAceFrameworkStepperOnSkip(void (*callback)())
-{
-    StepperModel::GetInstance()->SetOnSkip(CJLambda::Create(callback));
+void FfiOHOSAceFrameworkStepperOnSkip(void (*callback)()) {
+  StepperModel::GetInstance()->SetOnSkip(CJLambda::Create(callback));
 }
 
-void FfiOHOSAceFrameworkStepperOnChange(void (*callback)(int32_t prevIndex, int32_t index))
-{
-    StepperModel::GetInstance()->SetOnChange(CJLambda::Create(callback));
+void FfiOHOSAceFrameworkStepperOnChange(void (*callback)(int32_t prevIndex,
+                                                         int32_t index)) {
+  StepperModel::GetInstance()->SetOnChange(CJLambda::Create(callback));
 }
 
-void FfiOHOSAceFrameworkStepperOnNext(void (*callback)(int32_t index, int32_t pendingIndex))
-{
-    StepperModel::GetInstance()->SetOnNext(CJLambda::Create(callback));
+void FfiOHOSAceFrameworkStepperOnNext(void (*callback)(int32_t index,
+                                                       int32_t pendingIndex)) {
+  StepperModel::GetInstance()->SetOnNext(CJLambda::Create(callback));
 }
 
-void FfiOHOSAceFrameworkStepperOnPrevious(void (*callback)(int32_t index, int32_t pendingIndex))
-{
-    StepperModel::GetInstance()->SetOnPrevious(CJLambda::Create(callback));
+void FfiOHOSAceFrameworkStepperOnPrevious(
+    void (*callback)(int32_t index, int32_t pendingIndex)) {
+  StepperModel::GetInstance()->SetOnPrevious(CJLambda::Create(callback));
 }
 }

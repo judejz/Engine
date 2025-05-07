@@ -27,53 +27,55 @@ namespace SPText {
 
 class HMSymbolTxt {
 public:
-    HMSymbolTxt() {}
-    ~HMSymbolTxt() {}
+  HMSymbolTxt() {}
+  ~HMSymbolTxt() {}
 
-    void SetRenderColor(const std::vector<RSSColor>& colorList);
+  void SetRenderColor(const std::vector<RSSColor> &colorList);
 
-    void SetRenderColor(const RSSColor& colorList);
+  void SetRenderColor(const RSSColor &colorList);
 
-    void SetRenderMode(RSSymbolRenderingStrategy renderMode);
+  void SetRenderMode(RSSymbolRenderingStrategy renderMode);
 
-    void SetSymbolEffect(const RSEffectStrategy& effectStrategy);
+  void SetSymbolEffect(const RSEffectStrategy &effectStrategy);
 
-    // set animation mode: the 1 is whole or iteratuve, 0 is hierarchical or cumulative
-    void SetAnimationMode(const uint16_t animationMode);
+  // set animation mode: the 1 is whole or iteratuve, 0 is hierarchical or
+  // cumulative
+  void SetAnimationMode(const uint16_t animationMode);
 
-    void SetRepeatCount(const int repeatCount);
+  void SetRepeatCount(const int repeatCount);
 
-    void SetAnimationStart(const bool animationStart);
+  void SetAnimationStart(const bool animationStart);
 
-    // set common subtype of symbol animation attribute
-    void SetCommonSubType(Drawing::DrawingCommonSubType commonSubType);
+  // set common subtype of symbol animation attribute
+  void SetCommonSubType(Drawing::DrawingCommonSubType commonSubType);
 
-    bool operator ==(HMSymbolTxt const &symbol) const;
+  bool operator==(HMSymbolTxt const &symbol) const;
 
-    std::vector<RSSColor> GetRenderColor() const;
+  std::vector<RSSColor> GetRenderColor() const;
 
-    RSSymbolRenderingStrategy GetRenderMode() const;
+  RSSymbolRenderingStrategy GetRenderMode() const;
 
-    RSEffectStrategy GetEffectStrategy() const;
+  RSEffectStrategy GetEffectStrategy() const;
 
-    uint16_t GetAnimationMode() const;
+  uint16_t GetAnimationMode() const;
 
-    int GetRepeatCount() const;
+  int GetRepeatCount() const;
 
-    bool GetAnimationStart() const;
+  bool GetAnimationStart() const;
 
-    Drawing::DrawingCommonSubType GetCommonSubType() const;
+  Drawing::DrawingCommonSubType GetCommonSubType() const;
 
 private:
-    std::vector<RSSColor> colorList_;
-    RSSymbolRenderingStrategy renderMode_ = RSSymbolRenderingStrategy::SINGLE;
-    RSEffectStrategy effectStrategy_ = RSEffectStrategy::NONE;
-    uint16_t animationMode_ = 0;
-    int repeatCount_ = 1;
-    bool animationStart_ = false;
-    Drawing::DrawingCommonSubType commonSubType_ = Drawing::DrawingCommonSubType::DOWN;
+  std::vector<RSSColor> colorList_;
+  RSSymbolRenderingStrategy renderMode_ = RSSymbolRenderingStrategy::SINGLE;
+  RSEffectStrategy effectStrategy_ = RSEffectStrategy::NONE;
+  uint16_t animationMode_ = 0;
+  int repeatCount_ = 1;
+  bool animationStart_ = false;
+  Drawing::DrawingCommonSubType commonSubType_ =
+      Drawing::DrawingCommonSubType::DOWN;
 };
-}
-}
-}
+} // namespace SPText
+} // namespace Rosen
+} // namespace OHOS
 #endif

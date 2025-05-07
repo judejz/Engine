@@ -25,27 +25,40 @@
 
 namespace OHOS::Ace::NG {
 struct RatingPropertyGroup {
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(Indicator, bool);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(Stars, int32_t);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(Indicator, bool);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(Stars, int32_t);
 
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(ForegroundImageSourceInfo, ImageSourceInfo);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(SecondaryImageSourceInfo, ImageSourceInfo);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(BackgroundImageSourceInfo, ImageSourceInfo);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(ForegroundImageSourceInfo, ImageSourceInfo);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(SecondaryImageSourceInfo, ImageSourceInfo);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(BackgroundImageSourceInfo, ImageSourceInfo);
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
-    {
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        json->PutExtAttr("indicator", GetIndicator().value_or(false) ? "true" : "false", filter);
-        json->PutExtAttr("stars", std::to_string(GetStars().value_or(DEFAULT_RATING_STAR_NUM)).c_str(), filter);
-        auto jsonStarStyle = JsonUtil::Create(true);
-        jsonStarStyle->Put("backgroundUri", propBackgroundImageSourceInfo.value_or(ImageSourceInfo()).GetSrc().c_str());
-        jsonStarStyle->Put("foregroundUri", propForegroundImageSourceInfo.value_or(ImageSourceInfo()).GetSrc().c_str());
-        jsonStarStyle->Put("secondaryUri", propSecondaryImageSourceInfo.value_or(ImageSourceInfo()).GetSrc().c_str());
-        json->PutExtAttr("starStyle", jsonStarStyle->ToString().c_str(), filter);
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const {
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    json->PutExtAttr("indicator",
+                     GetIndicator().value_or(false) ? "true" : "false", filter);
+    json->PutExtAttr(
+        "stars",
+        std::to_string(GetStars().value_or(DEFAULT_RATING_STAR_NUM)).c_str(),
+        filter);
+    auto jsonStarStyle = JsonUtil::Create(true);
+    jsonStarStyle->Put("backgroundUri",
+                       propBackgroundImageSourceInfo.value_or(ImageSourceInfo())
+                           .GetSrc()
+                           .c_str());
+    jsonStarStyle->Put("foregroundUri",
+                       propForegroundImageSourceInfo.value_or(ImageSourceInfo())
+                           .GetSrc()
+                           .c_str());
+    jsonStarStyle->Put("secondaryUri",
+                       propSecondaryImageSourceInfo.value_or(ImageSourceInfo())
+                           .GetSrc()
+                           .c_str());
+    json->PutExtAttr("starStyle", jsonStarStyle->ToString().c_str(), filter);
+  }
 };
 
 } // namespace OHOS::Ace::NG

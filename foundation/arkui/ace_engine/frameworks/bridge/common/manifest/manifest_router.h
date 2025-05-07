@@ -32,21 +32,22 @@ namespace OHOS::Ace::Framework {
 
 class ManifestRouter : public Referenced {
 public:
-    ManifestRouter() = default;
-    ~ManifestRouter() override = default;
+  ManifestRouter() = default;
+  ~ManifestRouter() override = default;
 
-    std::string GetPagePath(std::string& uri) const;
-    std::string GetPagePath(const std::string& uri, const std::string& suffix = ".js") const;
-    std::string GetEntry(const std::string& suffix = ".js") const;
-    const std::list<std::string>& GetPageList();
-    void RouterParse(const std::unique_ptr<JsonValue>& router);
-    void InsertPageList(const std::string& uri);
+  std::string GetPagePath(std::string &uri) const;
+  std::string GetPagePath(const std::string &uri,
+                          const std::string &suffix = ".js") const;
+  std::string GetEntry(const std::string &suffix = ".js") const;
+  const std::list<std::string> &GetPageList();
+  void RouterParse(const std::unique_ptr<JsonValue> &router);
+  void InsertPageList(const std::string &uri);
 
 private:
-    std::string pagePath_;
-    std::list<std::string> pages_;
+  std::string pagePath_;
+  std::list<std::string> pages_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ManifestRouter);
+  ACE_DISALLOW_COPY_AND_MOVE(ManifestRouter);
 };
 
 } // namespace OHOS::Ace::Framework

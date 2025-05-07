@@ -24,18 +24,18 @@ namespace OHOS::Ace {
 class PageElement;
 
 class TransformElement : public RenderElement {
-    DECLARE_ACE_TYPE(TransformElement, RenderElement);
+  DECLARE_ACE_TYPE(TransformElement, RenderElement);
 
 public:
-    ~TransformElement() override;
+  ~TransformElement() override;
 
-    void PerformBuild() override;
+  void PerformBuild() override;
 
 private:
-    void AddCardTransform(TransitionEffect option);
-    RefPtr<PageElement> SearchParentPage() const;
+  void AddCardTransform(TransitionEffect option);
+  RefPtr<PageElement> SearchParentPage() const;
 
-    WeakPtr<PageElement> pageElement_;
+  WeakPtr<PageElement> pageElement_;
 };
 
 } // namespace OHOS::Ace

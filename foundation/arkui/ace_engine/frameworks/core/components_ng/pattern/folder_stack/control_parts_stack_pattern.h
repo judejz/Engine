@@ -23,36 +23,29 @@
 #include "core/components_ng/pattern/stack/stack_layout_algorithm.h"
 #include "core/components_ng/pattern/stack/stack_pattern.h"
 namespace OHOS::Ace::NG {
-class  ControlPartsStackPattern : public StackPattern {
-    DECLARE_ACE_TYPE(ControlPartsStackPattern, StackPattern)
+class ControlPartsStackPattern : public StackPattern {
+  DECLARE_ACE_TYPE(ControlPartsStackPattern, StackPattern)
 public:
-    ControlPartsStackPattern() = default;
-    ~ControlPartsStackPattern() override = default;
+  ControlPartsStackPattern() = default;
+  ~ControlPartsStackPattern() override = default;
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<FolderStackLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<FolderStackLayoutProperty>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<StackLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<StackLayoutAlgorithm>();
+  }
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<PaintProperty>();
-    }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<PaintProperty>();
+  }
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
 };
-}
+} // namespace OHOS::Ace::NG
 #endif

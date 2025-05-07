@@ -24,12 +24,12 @@ namespace Rosen {
 namespace Drawing {
 class PictureImpl : public BaseImpl {
 public:
-    PictureImpl() noexcept {}
-    ~PictureImpl() override {}
+  PictureImpl() noexcept {}
+  ~PictureImpl() override {}
 
-    // using for recording, should to remove after using shared memory
-    virtual std::shared_ptr<Data> Serialize() const = 0;
-    virtual bool Deserialize(std::shared_ptr<Data> data) = 0;
+  // using for recording, should to remove after using shared memory
+  virtual std::shared_ptr<Data> Serialize() const = 0;
+  virtual bool Deserialize(std::shared_ptr<Data> data) = 0;
 };
 } // namespace Drawing
 } // namespace Rosen

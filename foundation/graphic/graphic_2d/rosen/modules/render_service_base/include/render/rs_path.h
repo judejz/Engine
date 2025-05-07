@@ -29,36 +29,39 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSPath {
 public:
-    RSPath();
-    virtual ~RSPath();
-    static RSB_EXPORT std::shared_ptr<RSPath> CreateRSPath();
-    static RSB_EXPORT std::shared_ptr<RSPath> CreateRSPath(const Drawing::Path& path);
-    static RSB_EXPORT std::shared_ptr<RSPath> CreateRSPath(const std::string& path);
-    float GetDistance() const;
-    template<typename T>
-    bool GetPosTan(float distance, T& pos, float& degrees) const
-    {
-        return true;
-    }
+  RSPath();
+  virtual ~RSPath();
+  static RSB_EXPORT std::shared_ptr<RSPath> CreateRSPath();
+  static RSB_EXPORT std::shared_ptr<RSPath>
+  CreateRSPath(const Drawing::Path &path);
+  static RSB_EXPORT std::shared_ptr<RSPath>
+  CreateRSPath(const std::string &path);
+  float GetDistance() const;
+  template <typename T>
+  bool GetPosTan(float distance, T &pos, float &degrees) const {
+    return true;
+  }
 
-    std::shared_ptr<RSPath> Reverse();
+  std::shared_ptr<RSPath> Reverse();
 
-    void SetDrawingPath(const Drawing::Path& path);
-    const Drawing::Path& GetDrawingPath() const;
+  void SetDrawingPath(const Drawing::Path &path);
+  const Drawing::Path &GetDrawingPath() const;
 
 private:
-    RSPath(const RSPath&) = delete;
-    RSPath(const RSPath&&) = delete;
-    RSPath& operator=(const RSPath&) = delete;
-    RSPath& operator=(const RSPath&&) = delete;
+  RSPath(const RSPath &) = delete;
+  RSPath(const RSPath &&) = delete;
+  RSPath &operator=(const RSPath &) = delete;
+  RSPath &operator=(const RSPath &&) = delete;
 
-    Drawing::Path* drPath_ = nullptr;
+  Drawing::Path *drPath_ = nullptr;
 };
 
-template<>
-RSB_EXPORT bool RSPath::GetPosTan(float distance, Vector2f& pos, float& degrees) const;
-template<>
-RSB_EXPORT bool RSPath::GetPosTan(float distance, Vector4f& pos, float& degrees) const;
+template <>
+RSB_EXPORT bool RSPath::GetPosTan(float distance, Vector2f &pos,
+                                  float &degrees) const;
+template <>
+RSB_EXPORT bool RSPath::GetPosTan(float distance, Vector4f &pos,
+                                  float &degrees) const;
 } // namespace Rosen
 } // namespace OHOS
 

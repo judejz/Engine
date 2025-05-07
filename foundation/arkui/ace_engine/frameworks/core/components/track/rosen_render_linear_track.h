@@ -32,26 +32,31 @@
 namespace OHOS::Ace {
 
 class RosenRenderLinearTrack : public RenderTrack {
-    DECLARE_ACE_TYPE(RosenRenderLinearTrack, RenderTrack);
+  DECLARE_ACE_TYPE(RosenRenderLinearTrack, RenderTrack);
 
 public:
-    RosenRenderLinearTrack() = default;
-    ~RosenRenderLinearTrack() override = default;
+  RosenRenderLinearTrack() = default;
+  ~RosenRenderLinearTrack() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void PaintSliderTrack(RenderContext& context, const Offset& offset);
-    void PaintSliderSteps(RenderContext& context, const Offset& offset);
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void PaintSliderTrack(RenderContext &context, const Offset &offset);
+  void PaintSliderSteps(RenderContext &context, const Offset &offset);
 #ifndef USE_ROSEN_DRAWING
-    void PaintBackgroundTrack(SkCanvas* canvas, const Offset& offset, double trackHeight) const;
+  void PaintBackgroundTrack(SkCanvas *canvas, const Offset &offset,
+                            double trackHeight) const;
 #else
-    void PaintBackgroundTrack(RSCanvas* canvas, const Offset& offset, double trackHeight) const;
+  void PaintBackgroundTrack(RSCanvas *canvas, const Offset &offset,
+                            double trackHeight) const;
 #endif
 
 private:
 #ifndef USE_ROSEN_DRAWING
-    sk_sp<SkShader> BlendSkShader(const SkPoint pts, const SkColor color, bool useAnimator = false);
+  sk_sp<SkShader> BlendSkShader(const SkPoint pts, const SkColor color,
+                                bool useAnimator = false);
 #else
-    std::shared_ptr<RSShaderEffect> BlendSkShader(const RSPoint pts, const RSColorQuad color, bool useAnimator = false);
+  std::shared_ptr<RSShaderEffect> BlendSkShader(const RSPoint pts,
+                                                const RSColorQuad color,
+                                                bool useAnimator = false);
 #endif
 };
 

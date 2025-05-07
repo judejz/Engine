@@ -29,56 +29,66 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ScrollLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(ScrollLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(ScrollLayoutProperty, LayoutProperty);
 
 public:
-    ScrollLayoutProperty() = default;
+  ScrollLayoutProperty() = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<ScrollLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propAxis_ = CloneAxis();
-        value->propScrollEnabled_ = CloneScrollEnabled();
-        value->propScrollSnapAlign_ = CloneScrollSnapAlign();
-        value->propScrollContentEndOffset_ = CloneScrollContentEndOffset();
-        return value;
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<ScrollLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propAxis_ = CloneAxis();
+    value->propScrollEnabled_ = CloneScrollEnabled();
+    value->propScrollSnapAlign_ = CloneScrollSnapAlign();
+    value->propScrollContentEndOffset_ = CloneScrollContentEndOffset();
+    return value;
+  }
+
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetAxis();
+    ResetScrollEnabled();
+    ResetScrollContentEndOffset();
+  }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    LayoutProperty::ToJsonValue(json, filter);
+    std::unordered_map<Axis, std::string> scrollableMap{
+        {Axis::VERTICAL, "ScrollDirection.Vertical"},
+        {Axis::HORIZONTAL, "ScrollDirection.Horizontal"},
+        {Axis::FREE, "ScrollDirection.Free"},
+        {Axis::NONE, "ScrollDirection.None"}};
+    Axis axis = GetAxisValue(Axis::VERTICAL);
+    json->PutFixedAttr("scrollable", scrollableMap[axis].c_str(), filter,
+                       FIXED_ATTR_SCROLLABLE);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    json->PutExtAttr("enableScrollInteraction",
+                     propScrollEnabled_.value_or(true), filter);
+    std::unordered_map<ScrollSnapAlign, std::string> scrollSnapAlignMap{
+        {ScrollSnapAlign::NONE, "ScrollSnapAlign.NONE"},
+        {ScrollSnapAlign::START, "ScrollSnapAlign.START"},
+        {ScrollSnapAlign::CENTER, "ScrollSnapAlign::CENTER"},
+        {ScrollSnapAlign::END, "ScrollSnapAlign::END"}};
+    ScrollSnapAlign scrollSnapAlign =
+        propScrollSnapAlign_.value_or(ScrollSnapAlign::NONE);
+    json->PutExtAttr("scrollSnapAlign",
+                     scrollSnapAlignMap[scrollSnapAlign].c_str(), filter);
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetAxis();
-        ResetScrollEnabled();
-        ResetScrollContentEndOffset();
-    }
-
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        LayoutProperty::ToJsonValue(json, filter);
-        std::unordered_map<Axis, std::string> scrollableMap { { Axis::VERTICAL, "ScrollDirection.Vertical" },
-            { Axis::HORIZONTAL, "ScrollDirection.Horizontal" }, { Axis::FREE, "ScrollDirection.Free" },
-            { Axis::NONE, "ScrollDirection.None" } };
-        Axis axis = GetAxisValue(Axis::VERTICAL);
-        json->PutFixedAttr("scrollable", scrollableMap[axis].c_str(), filter, FIXED_ATTR_SCROLLABLE);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        json->PutExtAttr("enableScrollInteraction", propScrollEnabled_.value_or(true), filter);
-        std::unordered_map<ScrollSnapAlign, std::string> scrollSnapAlignMap {
-            { ScrollSnapAlign::NONE, "ScrollSnapAlign.NONE" }, { ScrollSnapAlign::START, "ScrollSnapAlign.START" },
-            { ScrollSnapAlign::CENTER, "ScrollSnapAlign::CENTER" }, { ScrollSnapAlign::END, "ScrollSnapAlign::END" }
-        };
-        ScrollSnapAlign scrollSnapAlign = propScrollSnapAlign_.value_or(ScrollSnapAlign::NONE);
-        json->PutExtAttr("scrollSnapAlign", scrollSnapAlignMap[scrollSnapAlign].c_str(), filter);
-    }
-
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Axis, Axis, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ScrollEnabled, bool, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ScrollSnapAlign, ScrollSnapAlign, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ScrollWidth, float, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ScrollContentEndOffset, float, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Axis, Axis, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ScrollEnabled, bool,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ScrollSnapAlign, ScrollSnapAlign,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ScrollWidth, float,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ScrollContentEndOffset, float,
+                                         PROPERTY_UPDATE_MEASURE);
 };
 
 } // namespace OHOS::Ace::NG

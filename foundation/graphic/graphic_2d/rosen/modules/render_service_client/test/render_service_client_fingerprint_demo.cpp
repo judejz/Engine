@@ -31,59 +31,59 @@ constexpr float MAX_ZORDER = 100000.0f;
 constexpr int SLEEP_TIME = 5;
 static volatile sig_atomic_t g_flag = 0;
 
-static void Handler(int sig)
-{
-    g_flag = 1;
-}
+static void Handler(int sig) { g_flag = 1; }
 
-int main()
-{
-    signal(SIGINT, Handler);
+int main() {
+  signal(SIGINT, Handler);
 
-    RSSurfaceNodeConfig config = {
-        .SurfaceNodeName = "FingerprintSurfaceNodeTest"
-    };
+  RSSurfaceNodeConfig config = {.SurfaceNodeName =
+                                    "FingerprintSurfaceNodeTest"};
 
-    auto renderContext = std::make_shared<RenderContext>();
-    renderContext->InitializeEglContext();
+  auto renderContext = std::make_shared<RenderContext>();
+  renderContext->InitializeEglContext();
 
-    auto surfaceNode = RSSurfaceNode::Create(config, RSSurfaceNodeType::SELF_DRAWING_WINDOW_NODE);
-    auto defaultDisplay = DisplayManager::GetInstance().GetDefaultDisplay();
-    surfaceNode->SetBounds(0, 0, defaultDisplay->GetWidth(), defaultDisplay->GetHeight());
+  auto surfaceNode = RSSurfaceNode::Create(
+      config, RSSurfaceNodeType::SELF_DRAWING_WINDOW_NODE);
+  auto defaultDisplay = DisplayManager::GetInstance().GetDefaultDisplay();
+  surfaceNode->SetBounds(0, 0, defaultDisplay->GetWidth(),
+                         defaultDisplay->GetHeight());
 
-    std::shared_ptr<RSSurface> rsSurface = RSSurfaceExtractor::ExtractRSSurface(surfaceNode);
-    rsSurface->SetRenderContext(renderContext.get());
+  std::shared_ptr<RSSurface> rsSurface =
+      RSSurfaceExtractor::ExtractRSSurface(surfaceNode);
+  rsSurface->SetRenderContext(renderContext.get());
 
-    auto surfaceFrame = rsSurface->RequestFrame(defaultDisplay->GetWidth(), defaultDisplay->GetHeight());
-    auto skSurface = surfaceFrame->GetSurface();
-    auto canvas = std::make_shared<RSPaintFilterCanvas>(skSurface.get());
+  auto surfaceFrame = rsSurface->RequestFrame(defaultDisplay->GetWidth(),
+                                              defaultDisplay->GetHeight());
+  auto skSurface = surfaceFrame->GetSurface();
+  auto canvas = std::make_shared<RSPaintFilterCanvas>(skSurface.get());
 
-    SkPaint paint;
-    paint.setStyle(SkPaint::kFill_Style);
-    paint.setAntiAlias(true);
-    paint.setColor(SK_ColorWHITE);
-    canvas->drawCircle(SkPoint::Make(defaultDisplay->GetWidth() * X_RATIO,
-        defaultDisplay->GetHeight() * Y_RATIO), RADIUS, paint);
+  SkPaint paint;
+  paint.setStyle(SkPaint::kFill_Style);
+  paint.setAntiAlias(true);
+  paint.setColor(SK_ColorWHITE);
+  canvas->drawCircle(SkPoint::Make(defaultDisplay->GetWidth() * X_RATIO,
+                                   defaultDisplay->GetHeight() * Y_RATIO),
+                     RADIUS, paint);
 
-    rsSurface->FlushFrame(surfaceFrame);
-    surfaceNode->SetFingerprint(true);
+  rsSurface->FlushFrame(surfaceFrame);
+  surfaceNode->SetFingerprint(true);
 
-    DisplayId id = DisplayManager::GetInstance().GetDefaultDisplayId();
-    surfaceNode->SetPositionZ(MAX_ZORDER);
-    surfaceNode->AttachToDisplay(id);
+  DisplayId id = DisplayManager::GetInstance().GetDefaultDisplayId();
+  surfaceNode->SetPositionZ(MAX_ZORDER);
+  surfaceNode->AttachToDisplay(id);
 
-    auto transactionProxy = RSTransactionProxy::GetInstance();
-    transactionProxy->FlushImplicitTransaction();
+  auto transactionProxy = RSTransactionProxy::GetInstance();
+  transactionProxy->FlushImplicitTransaction();
 
-    while (1) {
-        if (g_flag) {
-            cout << "Terminated by Ctrl+C." << endl;
-            break;
-        }
+  while (1) {
+    if (g_flag) {
+      cout << "Terminated by Ctrl+C." << endl;
+      break;
     }
+  }
 
-    surfaceNode->DetachToDisplay(id);
-    transactionProxy->FlushImplicitTransaction();
-    sleep(SLEEP_TIME);
-    return 0;
+  surfaceNode->DetachToDisplay(id);
+  transactionProxy->FlushImplicitTransaction();
+  sleep(SLEEP_TIME);
+  return 0;
 }

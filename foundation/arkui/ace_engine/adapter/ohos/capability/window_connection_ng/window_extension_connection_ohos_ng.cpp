@@ -37,184 +37,193 @@
 namespace OHOS::Ace {
 class NGConnectionCallback : public Rosen::IWindowExtensionCallback {
 public:
-    ACE_DISALLOW_COPY_AND_MOVE(NGConnectionCallback);
-    NGConnectionCallback(const WeakPtr<NG::FrameNode>& originNode, int32_t instanceId)
-        : originNode_(originNode), instanceId_(instanceId)
-    {}
+  ACE_DISALLOW_COPY_AND_MOVE(NGConnectionCallback);
+  NGConnectionCallback(const WeakPtr<NG::FrameNode> &originNode,
+                       int32_t instanceId)
+      : originNode_(originNode), instanceId_(instanceId) {}
 
-    ~NGConnectionCallback() override = default;
-    void OnWindowReady(const std::shared_ptr<Rosen::RSSurfaceNode>& rsSurfaceNode) override
-    {
-        LOGI("OnWindowReady called");
-        auto task = [weak = wptr<NGConnectionCallback>(this), weakOriginNode = originNode_, rsNode = rsSurfaceNode,
-                        instanceId = instanceId_]() {
-            ContainerScope scope(instanceId);
-            CHECK_NULL_VOID(rsNode);
-            auto nodeStrong = weakOriginNode.Upgrade();
-            CHECK_NULL_VOID(nodeStrong);
-            auto context = nodeStrong->GetRenderContext();
-            CHECK_NULL_VOID(context);
-            auto extensionCallback = weak.promote();
-            CHECK_NULL_VOID(extensionCallback);
-            extensionCallback->rsOriginNode_ = std::static_pointer_cast<Rosen::RSSurfaceNode>(
-                AceType::DynamicCast<NG::RosenRenderContext>(context)->GetRSNode());
-            UpdateFrameNodeTree(nodeStrong, rsNode);
-            auto pattern = AceType::DynamicCast<NG::AbilityComponentPattern>(nodeStrong->GetPattern());
-            if (pattern) {
-                pattern->FireConnect();
-            }
-        };
-        PostTaskToUI(std::move(task), "ArkUIWindowExtensionConnect");
-    }
+  ~NGConnectionCallback() override = default;
+  void OnWindowReady(
+      const std::shared_ptr<Rosen::RSSurfaceNode> &rsSurfaceNode) override {
+    LOGI("OnWindowReady called");
+    auto task = [weak = wptr<NGConnectionCallback>(this),
+                 weakOriginNode = originNode_, rsNode = rsSurfaceNode,
+                 instanceId = instanceId_]() {
+      ContainerScope scope(instanceId);
+      CHECK_NULL_VOID(rsNode);
+      auto nodeStrong = weakOriginNode.Upgrade();
+      CHECK_NULL_VOID(nodeStrong);
+      auto context = nodeStrong->GetRenderContext();
+      CHECK_NULL_VOID(context);
+      auto extensionCallback = weak.promote();
+      CHECK_NULL_VOID(extensionCallback);
+      extensionCallback
+          ->rsOriginNode_ = std::static_pointer_cast<Rosen::RSSurfaceNode>(
+          AceType::DynamicCast<NG::RosenRenderContext>(context)->GetRSNode());
+      UpdateFrameNodeTree(nodeStrong, rsNode);
+      auto pattern = AceType::DynamicCast<NG::AbilityComponentPattern>(
+          nodeStrong->GetPattern());
+      if (pattern) {
+        pattern->FireConnect();
+      }
+    };
+    PostTaskToUI(std::move(task), "ArkUIWindowExtensionConnect");
+  }
 
-    void OnExtensionDisconnected() override
-    {
-        LOGI("window extension disconnect");
-        auto task = [weak = originNode_, rsNode = rsOriginNode_, instanceId = instanceId_]() {
-            ContainerScope scope(instanceId);
-            auto node = weak.Upgrade();
-            CHECK_NULL_VOID(node);
-            UpdateFrameNodeTree(node, rsNode);
-            auto pattern = AceType::DynamicCast<NG::AbilityComponentPattern>(node->GetPattern());
-            if (pattern) {
-                pattern->FireDisConnect();
-            }
-        };
-        PostTaskToUI(std::move(task), "ArkUIWindowExtensionDisconnect");
-    }
+  void OnExtensionDisconnected() override {
+    LOGI("window extension disconnect");
+    auto task = [weak = originNode_, rsNode = rsOriginNode_,
+                 instanceId = instanceId_]() {
+      ContainerScope scope(instanceId);
+      auto node = weak.Upgrade();
+      CHECK_NULL_VOID(node);
+      UpdateFrameNodeTree(node, rsNode);
+      auto pattern =
+          AceType::DynamicCast<NG::AbilityComponentPattern>(node->GetPattern());
+      if (pattern) {
+        pattern->FireDisConnect();
+      }
+    };
+    PostTaskToUI(std::move(task), "ArkUIWindowExtensionDisconnect");
+  }
 
-    void OnKeyEvent(const std::shared_ptr<MMI::KeyEvent>& event) override {}
-    void OnPointerEvent(const std::shared_ptr<MMI::PointerEvent>& event) override {}
-    void OnBackPress() override {}
+  void OnKeyEvent(const std::shared_ptr<MMI::KeyEvent> &event) override {}
+  void
+  OnPointerEvent(const std::shared_ptr<MMI::PointerEvent> &event) override {}
+  void OnBackPress() override {}
 
 private:
-    void PostTaskToUI(const std::function<void()>&& task, const std::string& name) const
-    {
-        CHECK_NULL_VOID(task);
-        auto container = AceEngine::Get().GetContainer(instanceId_);
-        CHECK_NULL_VOID(container);
-        auto context = container->GetPipelineContext();
-        CHECK_NULL_VOID(context);
-        auto taskExecutor = context->GetTaskExecutor();
-        CHECK_NULL_VOID(taskExecutor);
-        taskExecutor->PostTask(task, TaskExecutor::TaskType::UI, name);
-    }
+  void PostTaskToUI(const std::function<void()> &&task,
+                    const std::string &name) const {
+    CHECK_NULL_VOID(task);
+    auto container = AceEngine::Get().GetContainer(instanceId_);
+    CHECK_NULL_VOID(container);
+    auto context = container->GetPipelineContext();
+    CHECK_NULL_VOID(context);
+    auto taskExecutor = context->GetTaskExecutor();
+    CHECK_NULL_VOID(taskExecutor);
+    taskExecutor->PostTask(task, TaskExecutor::TaskType::UI, name);
+  }
 
-    static void UpdateFrameNodeTree(
-        const RefPtr<NG::FrameNode>& node, const std::shared_ptr<Rosen::RSSurfaceNode>& rsSurfaceNode)
-    {
-        CHECK_NULL_VOID(rsSurfaceNode);
-        rsSurfaceNode->CreateNodeInRenderThread();
-        auto context = node->GetRenderContext();
-        CHECK_NULL_VOID(context);
-        auto geometryNode = node->GetGeometryNode();
-        auto size = geometryNode->GetFrameSize();
-        geometryNode->SetFrameOffset(context->GetPaintRectWithTransform().GetOffset());
-        node->SetGeometryNode(geometryNode);
-        auto offset = node->GetGeometryNode()->GetFrameOffset();
-        LOGI("OnWindowReady surface size:%{public}f %{public}f %{public}f %{public}f", offset.GetX(), offset.GetY(),
-            size.Width(), size.Height());
-        rsSurfaceNode->SetBounds(offset.GetX(), offset.GetY(), size.Width(), size.Height());
-        AceType::DynamicCast<NG::RosenRenderContext>(context)->SetRSNode(rsSurfaceNode);
-        auto parent = node->GetParent();
-        CHECK_NULL_VOID(parent);
-        parent->MarkNeedSyncRenderTree();
-        parent->RebuildRenderContextTree();
-        context->RequestNextFrame();
-    }
+  static void UpdateFrameNodeTree(
+      const RefPtr<NG::FrameNode> &node,
+      const std::shared_ptr<Rosen::RSSurfaceNode> &rsSurfaceNode) {
+    CHECK_NULL_VOID(rsSurfaceNode);
+    rsSurfaceNode->CreateNodeInRenderThread();
+    auto context = node->GetRenderContext();
+    CHECK_NULL_VOID(context);
+    auto geometryNode = node->GetGeometryNode();
+    auto size = geometryNode->GetFrameSize();
+    geometryNode->SetFrameOffset(
+        context->GetPaintRectWithTransform().GetOffset());
+    node->SetGeometryNode(geometryNode);
+    auto offset = node->GetGeometryNode()->GetFrameOffset();
+    LOGI("OnWindowReady surface size:%{public}f %{public}f %{public}f "
+         "%{public}f",
+         offset.GetX(), offset.GetY(), size.Width(), size.Height());
+    rsSurfaceNode->SetBounds(offset.GetX(), offset.GetY(), size.Width(),
+                             size.Height());
+    AceType::DynamicCast<NG::RosenRenderContext>(context)->SetRSNode(
+        rsSurfaceNode);
+    auto parent = node->GetParent();
+    CHECK_NULL_VOID(parent);
+    parent->MarkNeedSyncRenderTree();
+    parent->RebuildRenderContextTree();
+    context->RequestNextFrame();
+  }
 
-    WeakPtr<NG::FrameNode> originNode_;
-    std::shared_ptr<Rosen::RSSurfaceNode> rsOriginNode_;
-    int32_t instanceId_ = -1;
+  WeakPtr<NG::FrameNode> originNode_;
+  std::shared_ptr<Rosen::RSSurfaceNode> rsOriginNode_;
+  int32_t instanceId_ = -1;
 };
 
-void RectConverterNG(const Rect& rect, Rosen::Rect& rosenRect)
-{
-    rosenRect.posX_ = static_cast<int>(rect.GetOffset().GetX());
-    rosenRect.posY_ = static_cast<int>(rect.GetOffset().GetY());
-    rosenRect.width_ = static_cast<uint32_t>(rect.GetSize().Width());
-    rosenRect.height_ = static_cast<uint32_t>(rect.GetSize().Height());
+void RectConverterNG(const Rect &rect, Rosen::Rect &rosenRect) {
+  rosenRect.posX_ = static_cast<int>(rect.GetOffset().GetX());
+  rosenRect.posY_ = static_cast<int>(rect.GetOffset().GetY());
+  rosenRect.width_ = static_cast<uint32_t>(rect.GetSize().Width());
+  rosenRect.height_ = static_cast<uint32_t>(rect.GetSize().Height());
 }
 
-void WantConverterNG(const std::string& want, AppExecFwk::ElementName& element)
-{
-    auto json = JsonUtil::ParseJsonString(want);
-    element.SetAbilityName(json->GetValue("abilityName")->GetString());
-    element.SetBundleName(json->GetValue("bundleName")->GetString());
+void WantConverterNG(const std::string &want,
+                     AppExecFwk::ElementName &element) {
+  auto json = JsonUtil::ParseJsonString(want);
+  element.SetAbilityName(json->GetValue("abilityName")->GetString());
+  element.SetBundleName(json->GetValue("bundleName")->GetString());
 }
 
-void WindowExtensionConnectionAdapterOhosNG::ConnectExtension(const RefPtr<NG::FrameNode>& node, int32_t windowId)
-{
+void WindowExtensionConnectionAdapterOhosNG::ConnectExtension(
+    const RefPtr<NG::FrameNode> &node, int32_t windowId) {
 #if defined(ENABLE_ROSEN_BACKEND) && defined(OS_ACCOUNT_EXISTS)
-    LOGI("connect to windows extension begin");
-    if (!windowExtension_) {
-        windowExtension_ = std::make_unique<Rosen::WindowExtensionConnection>();
-    }
-    std::vector<int32_t> userIds;
-    ErrCode code = AccountSA::OsAccountManager::QueryActiveOsAccountIds(userIds);
-    if (code != ERR_OK) {
-        LOGE("fail to queryAccountId, so cannot connect extension");
-        return;
-    }
-    auto size = node->GetGeometryNode()->GetFrameSize();
-    auto offset = node->GetGeometryNode()->GetFrameOffset() + node->GetGeometryNode()->GetParentGlobalOffset();
+  LOGI("connect to windows extension begin");
+  if (!windowExtension_) {
+    windowExtension_ = std::make_unique<Rosen::WindowExtensionConnection>();
+  }
+  std::vector<int32_t> userIds;
+  ErrCode code = AccountSA::OsAccountManager::QueryActiveOsAccountIds(userIds);
+  if (code != ERR_OK) {
+    LOGE("fail to queryAccountId, so cannot connect extension");
+    return;
+  }
+  auto size = node->GetGeometryNode()->GetFrameSize();
+  auto offset = node->GetGeometryNode()->GetFrameOffset() +
+                node->GetGeometryNode()->GetParentGlobalOffset();
 
-    Rosen::Rect rosenRect = {
-        static_cast<int32_t>(offset.GetX()),
-        static_cast<int32_t>(offset.GetY()),
-        static_cast<uint32_t>(size.Width()),
-        static_cast<uint32_t>(size.Height()),
-    };
-    auto renderProperty = node->GetPaintProperty<NG::AbilityComponentRenderProperty>();
-    std::string want = renderProperty->GetWantValue();
-    AppExecFwk::ElementName element;
-    WantConverterNG(want, element);
+  Rosen::Rect rosenRect = {
+      static_cast<int32_t>(offset.GetX()),
+      static_cast<int32_t>(offset.GetY()),
+      static_cast<uint32_t>(size.Width()),
+      static_cast<uint32_t>(size.Height()),
+  };
+  auto renderProperty =
+      node->GetPaintProperty<NG::AbilityComponentRenderProperty>();
+  std::string want = renderProperty->GetWantValue();
+  AppExecFwk::ElementName element;
+  WantConverterNG(want, element);
 
-    int32_t instanceId = -1;
-    auto container = Container::Current();
-    if (container) {
-        instanceId = container->GetInstanceId();
-    }
-    sptr<Rosen::IWindowExtensionCallback> callback = new NGConnectionCallback(node, instanceId);
-    if (extensionSession_ != nullptr) {
-        windowExtension_->ConnectExtension(element, rosenRect, userIds.front(), windowId, callback, extensionSession_);
-    } else {
-        windowExtension_->ConnectExtension(element, rosenRect, userIds.front(), windowId, callback);
-    }
+  int32_t instanceId = -1;
+  auto container = Container::Current();
+  if (container) {
+    instanceId = container->GetInstanceId();
+  }
+  sptr<Rosen::IWindowExtensionCallback> callback =
+      new NGConnectionCallback(node, instanceId);
+  if (extensionSession_ != nullptr) {
+    windowExtension_->ConnectExtension(element, rosenRect, userIds.front(),
+                                       windowId, callback, extensionSession_);
+  } else {
+    windowExtension_->ConnectExtension(element, rosenRect, userIds.front(),
+                                       windowId, callback);
+  }
 #endif
 }
 
-void WindowExtensionConnectionAdapterOhosNG::RemoveExtension()
-{
-    if (windowExtension_) {
-        LOGI("remove extension");
-        windowExtension_->DisconnectExtension();
-    }
+void WindowExtensionConnectionAdapterOhosNG::RemoveExtension() {
+  if (windowExtension_) {
+    LOGI("remove extension");
+    windowExtension_->DisconnectExtension();
+  }
 }
 
-void WindowExtensionConnectionAdapterOhosNG::Show()
-{
-    LOGI("show WindowExtensionConnectionAdapterOhos");
-    if (windowExtension_) {
-        windowExtension_->Show();
-    }
+void WindowExtensionConnectionAdapterOhosNG::Show() {
+  LOGI("show WindowExtensionConnectionAdapterOhos");
+  if (windowExtension_) {
+    windowExtension_->Show();
+  }
 }
 
-void WindowExtensionConnectionAdapterOhosNG::Hide()
-{
-    LOGI("hide WindowExtensionConnectionAdapterOhos");
-    if (windowExtension_) {
-        windowExtension_->Hide();
-    }
+void WindowExtensionConnectionAdapterOhosNG::Hide() {
+  LOGI("hide WindowExtensionConnectionAdapterOhos");
+  if (windowExtension_) {
+    windowExtension_->Hide();
+  }
 }
 
-void WindowExtensionConnectionAdapterOhosNG::UpdateRect(const Rect& rect)
-{
-    if (windowExtension_) {
-        Rosen::Rect rosenRect;
-        RectConverterNG(rect, rosenRect);
-        LOGI("UpdateRect rect: %{public}s", rect.ToString().c_str());
-        windowExtension_->SetBounds(rosenRect);
-    }
+void WindowExtensionConnectionAdapterOhosNG::UpdateRect(const Rect &rect) {
+  if (windowExtension_) {
+    Rosen::Rect rosenRect;
+    RectConverterNG(rect, rosenRect);
+    LOGI("UpdateRect rect: %{public}s", rect.ToString().c_str());
+    windowExtension_->SetBounds(rosenRect);
+  }
 }
 } // namespace OHOS::Ace

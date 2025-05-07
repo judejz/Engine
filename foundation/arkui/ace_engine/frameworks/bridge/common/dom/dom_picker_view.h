@@ -21,11 +21,11 @@
 namespace OHOS::Ace::Framework {
 
 class DOMPickerView final : public DOMPickerBase {
-    DECLARE_ACE_TYPE(DOMPickerView, DOMPickerBase);
+  DECLARE_ACE_TYPE(DOMPickerView, DOMPickerBase);
 
 public:
-    DOMPickerView(NodeId nodeId, const std::string& nodeName);
-    ~DOMPickerView() override = default;
+  DOMPickerView(NodeId nodeId, const std::string &nodeName);
+  ~DOMPickerView() override = default;
 };
 
 } // namespace OHOS::Ace::Framework

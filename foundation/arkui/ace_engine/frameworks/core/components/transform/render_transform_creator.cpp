@@ -16,16 +16,15 @@
 #include "rosen_render_transform.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderTransform::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderTransform::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderTransform>();
+    return AceType::MakeRefPtr<RosenRenderTransform>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

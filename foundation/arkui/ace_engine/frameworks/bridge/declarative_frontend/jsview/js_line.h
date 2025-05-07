@@ -16,20 +16,21 @@
 #ifndef FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_LINE_H
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_LINE_H
 
-#include "frameworks/bridge/declarative_frontend/jsview/js_view_abstract.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_shape_abstract.h"
+#include "frameworks/bridge/declarative_frontend/jsview/js_view_abstract.h"
 
 namespace OHOS::Ace::Framework {
 
 class JSLine : public JSShapeAbstract {
-    DECLARE_ACE_TYPE(JSLine, JSShapeAbstract);
-public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
+  DECLARE_ACE_TYPE(JSLine, JSShapeAbstract);
 
-    static void SetStart(const JSCallbackInfo& info);
-    static void SetEnd(const JSCallbackInfo& info);
-    static void SetPoint(const JSRef<JSArray>& array, ShapePoint& point);
+public:
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+
+  static void SetStart(const JSCallbackInfo &info);
+  static void SetEnd(const JSCallbackInfo &info);
+  static void SetPoint(const JSRef<JSArray> &array, ShapePoint &point);
 };
 
 } // namespace OHOS::Ace::Framework

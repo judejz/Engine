@@ -25,14 +25,17 @@
 namespace OHOS::Ace::NG {
 class DrawingPainter {
 public:
-    DrawingPainter() = default;
-    ~DrawingPainter() = default;
-    static void DrawPath(RSCanvas& canvas, const std::string& commands, const ShapePaintProperty& shapePaintProperty);
-    static bool SetPen(RSPen& pen, const ShapePaintProperty& shapePaintProperty);
-    static void SetBrush(RSBrush& brush, const ShapePaintProperty& shapePaintProperty);
+  DrawingPainter() = default;
+  ~DrawingPainter() = default;
+  static void DrawPath(RSCanvas &canvas, const std::string &commands,
+                       const ShapePaintProperty &shapePaintProperty);
+  static bool SetPen(RSPen &pen, const ShapePaintProperty &shapePaintProperty);
+  static void SetBrush(RSBrush &brush,
+                       const ShapePaintProperty &shapePaintProperty);
 
-    static void DrawPath(RSCanvas& canvas, const std::string& commands, const OffsetF& offset);
-    static SizeF GetPathSize(const std::string& commands);
+  static void DrawPath(RSCanvas &canvas, const std::string &commands,
+                       const OffsetF &offset);
+  static SizeF GetPathSize(const std::string &commands);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_ROSEN_DRAWING_PAINTER_H

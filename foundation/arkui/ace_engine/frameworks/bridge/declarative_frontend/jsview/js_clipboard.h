@@ -22,10 +22,10 @@ namespace OHOS::Ace::Framework {
 
 class JSClipboard {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Get(const JSCallbackInfo& info);
-    static void Clear();
-    static void Set(const std::string& data);
+  static void JSBind(BindingTarget globalObj);
+  static void Get(const JSCallbackInfo &info);
+  static void Clear();
+  static void Set(const std::string &data);
 };
 
 } // namespace OHOS::Ace::Framework

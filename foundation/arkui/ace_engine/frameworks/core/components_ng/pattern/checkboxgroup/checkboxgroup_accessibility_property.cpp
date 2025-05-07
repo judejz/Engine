@@ -25,60 +25,59 @@
 #include "core/components_ng/pattern/stage/page_event_hub.h"
 
 namespace OHOS::Ace::NG {
-bool CheckBoxGroupAccessibilityProperty::IsCheckable() const
-{
+bool CheckBoxGroupAccessibilityProperty::IsCheckable() const { return true; }
+
+bool CheckBoxGroupAccessibilityProperty::IsChecked() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, false);
+  auto paintProperty =
+      frameNode->GetPaintProperty<CheckBoxGroupPaintProperty>();
+  CHECK_NULL_RETURN(paintProperty, false);
+  auto selectStatus = paintProperty->GetSelectStatus();
+  if (selectStatus == CheckBoxGroupPaintProperty::SelectStatus::ALL) {
     return true;
+  }
+  return false;
 }
 
-bool CheckBoxGroupAccessibilityProperty::IsChecked() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, false);
-    auto paintProperty = frameNode->GetPaintProperty<CheckBoxGroupPaintProperty>();
-    CHECK_NULL_RETURN(paintProperty, false);
-    auto selectStatus = paintProperty->GetSelectStatus();
-    if (selectStatus == CheckBoxGroupPaintProperty::SelectStatus::ALL) {
-        return true;
-    }
-    return false;
+std::string CheckBoxGroupAccessibilityProperty::GetText() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, "");
+  auto checkBoxEventHub = frameNode->GetEventHub<NG::CheckBoxGroupEventHub>();
+  auto groupName = checkBoxEventHub ? checkBoxEventHub->GetGroupName() : "";
+  return groupName;
 }
 
-std::string CheckBoxGroupAccessibilityProperty::GetText() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, "");
-    auto checkBoxEventHub = frameNode->GetEventHub<NG::CheckBoxGroupEventHub>();
-    auto groupName = checkBoxEventHub ? checkBoxEventHub->GetGroupName() : "";
-    return groupName;
+int32_t CheckBoxGroupAccessibilityProperty::GetCollectionItemCounts() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, 0);
+  auto checkBoxGroupPattern = frameNode->GetPattern<CheckBoxGroupPattern>();
+  CHECK_NULL_RETURN(checkBoxGroupPattern, 0);
+  auto groupManager = checkBoxGroupPattern->GetGroupManager();
+  CHECK_NULL_RETURN(groupManager, 0);
+  auto checkBoxGroupEventHub =
+      checkBoxGroupPattern->GetEventHub<CheckBoxGroupEventHub>();
+  CHECK_NULL_RETURN(checkBoxGroupEventHub, 0);
+  auto group = checkBoxGroupEventHub->GetGroupName();
+  auto list = groupManager->GetCheckboxList(group);
+  return list.size();
 }
 
-int32_t CheckBoxGroupAccessibilityProperty::GetCollectionItemCounts() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, 0);
-    auto checkBoxGroupPattern = frameNode->GetPattern<CheckBoxGroupPattern>();
-    CHECK_NULL_RETURN(checkBoxGroupPattern, 0);
-    auto groupManager = checkBoxGroupPattern->GetGroupManager();
-    CHECK_NULL_RETURN(groupManager, 0);
-    auto checkBoxGroupEventHub = checkBoxGroupPattern->GetEventHub<CheckBoxGroupEventHub>();
-    CHECK_NULL_RETURN(checkBoxGroupEventHub, 0);
-    auto group = checkBoxGroupEventHub->GetGroupName();
-    auto list = groupManager->GetCheckboxList(group);
-    return list.size();
-}
-
-void CheckBoxGroupAccessibilityProperty::GetExtraElementInfo(Accessibility::ExtraElementInfo& extraElementInfo)
-{
+void CheckBoxGroupAccessibilityProperty::GetExtraElementInfo(
+    Accessibility::ExtraElementInfo &extraElementInfo) {
 #if defined(OHOS_STANDARD_SYSTEM) and !defined(ACE_UNITTEST)
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_VOID(frameNode);
-    auto checkBoxGroupPaintProperty = frameNode->GetPaintProperty<CheckBoxGroupPaintProperty>();
-    CHECK_NULL_VOID(checkBoxGroupPaintProperty);
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_VOID(frameNode);
+  auto checkBoxGroupPaintProperty =
+      frameNode->GetPaintProperty<CheckBoxGroupPaintProperty>();
+  CHECK_NULL_VOID(checkBoxGroupPaintProperty);
 
-    auto checkBoxGroupSelectStatus = checkBoxGroupPaintProperty->GetSelectStatus();
+  auto checkBoxGroupSelectStatus =
+      checkBoxGroupPaintProperty->GetSelectStatus();
 
-    extraElementInfo.SetExtraElementInfo(
-        "CheckboxGroupSelectedStatus", static_cast<int32_t>(checkBoxGroupSelectStatus));
+  extraElementInfo.SetExtraElementInfo(
+      "CheckboxGroupSelectedStatus",
+      static_cast<int32_t>(checkBoxGroupSelectStatus));
 #endif
 }
 } // namespace OHOS::Ace::NG

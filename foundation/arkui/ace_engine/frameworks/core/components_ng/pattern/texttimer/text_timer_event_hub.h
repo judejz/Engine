@@ -24,26 +24,24 @@ namespace OHOS::Ace::NG {
 using ChangeEvent = std::function<void(int64_t, int64_t)>;
 
 class TextTimerEventHub : public EventHub {
-    DECLARE_ACE_TYPE(TextTimerEventHub, EventHub)
+  DECLARE_ACE_TYPE(TextTimerEventHub, EventHub)
 
 public:
-    TextTimerEventHub() = default;
-    ~TextTimerEventHub() override = default;
+  TextTimerEventHub() = default;
+  ~TextTimerEventHub() override = default;
 
-    void SetOnTimer(ChangeEvent&& changeEvent)
-    {
-        changeEvent_ = std::move(changeEvent);
-    }
+  void SetOnTimer(ChangeEvent &&changeEvent) {
+    changeEvent_ = std::move(changeEvent);
+  }
 
-    void FireChangeEvent(int64_t utc, int64_t elapsedTime) const
-    {
-        if (changeEvent_) {
-            changeEvent_(std::move(utc), std::move(elapsedTime));
-        }
+  void FireChangeEvent(int64_t utc, int64_t elapsedTime) const {
+    if (changeEvent_) {
+      changeEvent_(std::move(utc), std::move(elapsedTime));
     }
+  }
 
 private:
-    ChangeEvent changeEvent_;
+  ChangeEvent changeEvent_;
 };
 
 } // namespace OHOS::Ace::NG

@@ -23,110 +23,117 @@ namespace {
 constexpr static uint8_t COLOR_CHANNEL = 4; // 4 len of rgba
 } // namespace
 
-std::shared_ptr<Drawing::RuntimeEffect> GEMagnifierShaderFilter::g_magnifierShaderEffect = nullptr;
+std::shared_ptr<Drawing::RuntimeEffect>
+    GEMagnifierShaderFilter::g_magnifierShaderEffect = nullptr;
 
-GEMagnifierShaderFilter::GEMagnifierShaderFilter(const Drawing::GEMagnifierShaderFilterParams& params)
-{
-    magnifierPara_ = std::make_shared<GEMagnifierParams>();
-    if (!magnifierPara_) {
-        return;
-    }
-    magnifierPara_->factor_ = params.factor;
-    magnifierPara_->width_ = params.width;
-    magnifierPara_->height_ = params.height;
-    magnifierPara_->cornerRadius_ = params.cornerRadius;
-    magnifierPara_->borderWidth_ = params.borderWidth;
-    magnifierPara_->shadowOffsetX_ = params.shadowOffsetX;
-    magnifierPara_->shadowOffsetY_ = params.shadowOffsetY;
-    magnifierPara_->shadowSize_ = params.shadowSize;
-    magnifierPara_->shadowStrength_ = params.shadowStrength;
-    magnifierPara_->gradientMaskColor1_ = params.gradientMaskColor1;
-    magnifierPara_->gradientMaskColor2_ = params.gradientMaskColor2;
-    magnifierPara_->outerContourColor1_ = params.outerContourColor1;
-    magnifierPara_->outerContourColor2_ = params.outerContourColor2;
-    magnifierPara_->rotateDegree_ = params.rotateDegree;
+GEMagnifierShaderFilter::GEMagnifierShaderFilter(
+    const Drawing::GEMagnifierShaderFilterParams &params) {
+  magnifierPara_ = std::make_shared<GEMagnifierParams>();
+  if (!magnifierPara_) {
+    return;
+  }
+  magnifierPara_->factor_ = params.factor;
+  magnifierPara_->width_ = params.width;
+  magnifierPara_->height_ = params.height;
+  magnifierPara_->cornerRadius_ = params.cornerRadius;
+  magnifierPara_->borderWidth_ = params.borderWidth;
+  magnifierPara_->shadowOffsetX_ = params.shadowOffsetX;
+  magnifierPara_->shadowOffsetY_ = params.shadowOffsetY;
+  magnifierPara_->shadowSize_ = params.shadowSize;
+  magnifierPara_->shadowStrength_ = params.shadowStrength;
+  magnifierPara_->gradientMaskColor1_ = params.gradientMaskColor1;
+  magnifierPara_->gradientMaskColor2_ = params.gradientMaskColor2;
+  magnifierPara_->outerContourColor1_ = params.outerContourColor1;
+  magnifierPara_->outerContourColor2_ = params.outerContourColor2;
+  magnifierPara_->rotateDegree_ = params.rotateDegree;
 }
 
-std::shared_ptr<Drawing::Image> GEMagnifierShaderFilter::ProcessImage(Drawing::Canvas& canvas,
-    const std::shared_ptr<Drawing::Image> image, const Drawing::Rect& src, const Drawing::Rect& dst)
-{
-    if (image == nullptr || magnifierPara_ == nullptr) {
-        LOGE("GEMagnifierShaderFilter::ProcessImage image or para is null");
-        return image;
-    }
+std::shared_ptr<Drawing::Image> GEMagnifierShaderFilter::ProcessImage(
+    Drawing::Canvas &canvas, const std::shared_ptr<Drawing::Image> image,
+    const Drawing::Rect &src, const Drawing::Rect &dst) {
+  if (image == nullptr || magnifierPara_ == nullptr) {
+    LOGE("GEMagnifierShaderFilter::ProcessImage image or para is null");
+    return image;
+  }
 
-    Drawing::Matrix matrix;
-    matrix.Rotate(magnifierPara_->rotateDegree_, src.GetLeft() + src.GetWidth() / 2.0f,
-        src.GetTop() + src.GetHeight() / 2.0f); // 2.0 center of rect
-    auto imageShader = Drawing::ShaderEffect::CreateImageShader(*image, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, Drawing::SamplingOptions(Drawing::FilterMode::LINEAR), matrix);
-    float imageWidth = image->GetWidth();
-    float imageHeight = image->GetHeight();
-    auto builder = MakeMagnifierShader(imageShader, imageWidth, imageHeight);
-    if (builder == nullptr) {
-        LOGE("GEMagnifierShaderFilter::ProcessImage builder is null");
-        return image;
-    }
+  Drawing::Matrix matrix;
+  matrix.Rotate(magnifierPara_->rotateDegree_,
+                src.GetLeft() + src.GetWidth() / 2.0f,
+                src.GetTop() + src.GetHeight() / 2.0f); // 2.0 center of rect
+  auto imageShader = Drawing::ShaderEffect::CreateImageShader(
+      *image, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP,
+      Drawing::SamplingOptions(Drawing::FilterMode::LINEAR), matrix);
+  float imageWidth = image->GetWidth();
+  float imageHeight = image->GetHeight();
+  auto builder = MakeMagnifierShader(imageShader, imageWidth, imageHeight);
+  if (builder == nullptr) {
+    LOGE("GEMagnifierShaderFilter::ProcessImage builder is null");
+    return image;
+  }
 
-    Drawing::Matrix invMatrix;
-    invMatrix.Rotate(-magnifierPara_->rotateDegree_, src.GetLeft() + src.GetWidth() / 2.0f,
-        src.GetTop() + src.GetHeight() / 2.0f); // 2.0 center of rect
-    auto resultImage = builder->MakeImage(canvas.GetGPUContext().get(), &invMatrix, image->GetImageInfo(), false);
-    if (resultImage == nullptr) {
-        LOGE("GEMagnifierShaderFilter::ProcessImage resultImage is null");
-        return image;
-    }
+  Drawing::Matrix invMatrix;
+  invMatrix.Rotate(-magnifierPara_->rotateDegree_,
+                   src.GetLeft() + src.GetWidth() / 2.0f,
+                   src.GetTop() + src.GetHeight() / 2.0f); // 2.0 center of rect
+  auto resultImage = builder->MakeImage(
+      canvas.GetGPUContext().get(), &invMatrix, image->GetImageInfo(), false);
+  if (resultImage == nullptr) {
+    LOGE("GEMagnifierShaderFilter::ProcessImage resultImage is null");
+    return image;
+  }
 
-    return resultImage;
+  return resultImage;
 }
 
-std::shared_ptr<Drawing::RuntimeShaderBuilder> GEMagnifierShaderFilter::MakeMagnifierShader(
-    std::shared_ptr<Drawing::ShaderEffect> imageShader, float imageWidth, float imageHeight)
-{
-    if (g_magnifierShaderEffect == nullptr) {
-        if (!InitMagnifierEffect()) {
-            LOGE("GEMagnifierShaderFilter::failed when initializing MagnifierEffect.");
-            return nullptr;
-        }
+std::shared_ptr<Drawing::RuntimeShaderBuilder>
+GEMagnifierShaderFilter::MakeMagnifierShader(
+    std::shared_ptr<Drawing::ShaderEffect> imageShader, float imageWidth,
+    float imageHeight) {
+  if (g_magnifierShaderEffect == nullptr) {
+    if (!InitMagnifierEffect()) {
+      LOGE(
+          "GEMagnifierShaderFilter::failed when initializing MagnifierEffect.");
+      return nullptr;
     }
+  }
 
-    if (magnifierPara_ == nullptr) {
-        return nullptr;
-    }
-    std::shared_ptr<Drawing::RuntimeShaderBuilder> builder =
-        std::make_shared<Drawing::RuntimeShaderBuilder>(g_magnifierShaderEffect);
-    builder->SetChild("imageShader", imageShader);
-    builder->SetUniform("iResolution", imageWidth, imageHeight);
+  if (magnifierPara_ == nullptr) {
+    return nullptr;
+  }
+  std::shared_ptr<Drawing::RuntimeShaderBuilder> builder =
+      std::make_shared<Drawing::RuntimeShaderBuilder>(g_magnifierShaderEffect);
+  builder->SetChild("imageShader", imageShader);
+  builder->SetUniform("iResolution", imageWidth, imageHeight);
 
-    builder->SetUniform("factor", magnifierPara_->factor_);
-    builder->SetUniform("size", magnifierPara_->width_, magnifierPara_->height_);
-    builder->SetUniform("cornerRadius", magnifierPara_->cornerRadius_);
-    builder->SetUniform("borderWidth", magnifierPara_->borderWidth_);
+  builder->SetUniform("factor", magnifierPara_->factor_);
+  builder->SetUniform("size", magnifierPara_->width_, magnifierPara_->height_);
+  builder->SetUniform("cornerRadius", magnifierPara_->cornerRadius_);
+  builder->SetUniform("borderWidth", magnifierPara_->borderWidth_);
 
-    builder->SetUniform("shadowOffset", magnifierPara_->shadowOffsetX_, magnifierPara_->shadowOffsetY_);
-    builder->SetUniform("shadowSize", magnifierPara_->shadowSize_);
-    builder->SetUniform("shadowStrength", magnifierPara_->shadowStrength_);
+  builder->SetUniform("shadowOffset", magnifierPara_->shadowOffsetX_,
+                      magnifierPara_->shadowOffsetY_);
+  builder->SetUniform("shadowSize", magnifierPara_->shadowSize_);
+  builder->SetUniform("shadowStrength", magnifierPara_->shadowStrength_);
 
-    float maskColor1[COLOR_CHANNEL] = { 0.0f };
-    float maskColor2[COLOR_CHANNEL] = { 0.0f };
-    float outColor1[COLOR_CHANNEL] = { 0.0f };
-    float outColor2[COLOR_CHANNEL] = { 0.0f };
-    ConvertToRgba(magnifierPara_->gradientMaskColor1_, maskColor1, COLOR_CHANNEL);
-    ConvertToRgba(magnifierPara_->gradientMaskColor2_, maskColor2, COLOR_CHANNEL);
-    ConvertToRgba(magnifierPara_->outerContourColor1_, outColor1, COLOR_CHANNEL);
-    ConvertToRgba(magnifierPara_->outerContourColor2_, outColor2, COLOR_CHANNEL);
-    builder->SetUniform("gradientMaskColor1", maskColor1, COLOR_CHANNEL);
-    builder->SetUniform("gradientMaskColor2", maskColor2, COLOR_CHANNEL);
-    builder->SetUniform("outerContourColor1", outColor1, COLOR_CHANNEL);
-    builder->SetUniform("outerContourColor2", outColor2, COLOR_CHANNEL);
+  float maskColor1[COLOR_CHANNEL] = {0.0f};
+  float maskColor2[COLOR_CHANNEL] = {0.0f};
+  float outColor1[COLOR_CHANNEL] = {0.0f};
+  float outColor2[COLOR_CHANNEL] = {0.0f};
+  ConvertToRgba(magnifierPara_->gradientMaskColor1_, maskColor1, COLOR_CHANNEL);
+  ConvertToRgba(magnifierPara_->gradientMaskColor2_, maskColor2, COLOR_CHANNEL);
+  ConvertToRgba(magnifierPara_->outerContourColor1_, outColor1, COLOR_CHANNEL);
+  ConvertToRgba(magnifierPara_->outerContourColor2_, outColor2, COLOR_CHANNEL);
+  builder->SetUniform("gradientMaskColor1", maskColor1, COLOR_CHANNEL);
+  builder->SetUniform("gradientMaskColor2", maskColor2, COLOR_CHANNEL);
+  builder->SetUniform("outerContourColor1", outColor1, COLOR_CHANNEL);
+  builder->SetUniform("outerContourColor2", outColor2, COLOR_CHANNEL);
 
-    return builder;
+  return builder;
 }
 
-bool GEMagnifierShaderFilter::InitMagnifierEffect()
-{
-    if (g_magnifierShaderEffect == nullptr) {
-        static constexpr char prog[] = R"(
+bool GEMagnifierShaderFilter::InitMagnifierEffect() {
+  if (g_magnifierShaderEffect == nullptr) {
+    static constexpr char prog[] = R"(
             uniform shader imageShader;
             uniform float2 iResolution;
 
@@ -215,34 +222,36 @@ bool GEMagnifierShaderFilter::InitMagnifierEffect()
             }
         )";
 
-        g_magnifierShaderEffect = Drawing::RuntimeEffect::CreateForShader(prog);
-        if (g_magnifierShaderEffect == nullptr) {
-            LOGE("MakeMagnifierShader::RuntimeShader effect error\n");
-            return false;
-        }
+    g_magnifierShaderEffect = Drawing::RuntimeEffect::CreateForShader(prog);
+    if (g_magnifierShaderEffect == nullptr) {
+      LOGE("MakeMagnifierShader::RuntimeShader effect error\n");
+      return false;
     }
-    return true;
+  }
+  return true;
 }
 
-void GEMagnifierShaderFilter::ConvertToRgba(uint32_t rgba, float* color, int tupleSize)
-{
-    if (!color || tupleSize < 4) { // 4 len of rgba
-        return;
-    }
-    int16_t alpha = static_cast<int16_t>(rgba & 0xFF);               // 0xff byte mask
-    int16_t red = static_cast<int16_t>((rgba & 0xFF000000) >> 24);   // 0xff000000 red mask, 24 red shift
-    int16_t green = static_cast<int16_t>((rgba & 0x00FF0000) >> 16); // 0x00ff0000 green mask, 16 green shift
-    int16_t blue = static_cast<int16_t>((rgba & 0x0000FF00) >> 8);   // 0x0000ff00 blue mask, 8 blue shift
+void GEMagnifierShaderFilter::ConvertToRgba(uint32_t rgba, float *color,
+                                            int tupleSize) {
+  if (!color || tupleSize < 4) { // 4 len of rgba
+    return;
+  }
+  int16_t alpha = static_cast<int16_t>(rgba & 0xFF); // 0xff byte mask
+  int16_t red = static_cast<int16_t>((rgba & 0xFF000000) >>
+                                     24); // 0xff000000 red mask, 24 red shift
+  int16_t green = static_cast<int16_t>(
+      (rgba & 0x00FF0000) >> 16); // 0x00ff0000 green mask, 16 green shift
+  int16_t blue = static_cast<int16_t>((rgba & 0x0000FF00) >>
+                                      8); // 0x0000ff00 blue mask, 8 blue shift
 
-    color[0] = red * 1.0f / 255.0f;     // 255.0f is the max value, 0 red
-    color[1] = green * 1.0f / 255.0f;   // 255.0f is the max value, 1 green
-    color[2] = blue * 1.0f / 255.0f;    // 255.0f is the max value, 2 blue
-    color[3] = alpha * 1.0f / 255.0f;   // 255.0f is the max value, 3 alpha
+  color[0] = red * 1.0f / 255.0f;   // 255.0f is the max value, 0 red
+  color[1] = green * 1.0f / 255.0f; // 255.0f is the max value, 1 green
+  color[2] = blue * 1.0f / 255.0f;  // 255.0f is the max value, 2 blue
+  color[3] = alpha * 1.0f / 255.0f; // 255.0f is the max value, 3 alpha
 }
 
-const std::string GEMagnifierShaderFilter::GetDescription() const
-{
-    return "GEMagnifierShaderFilter";
+const std::string GEMagnifierShaderFilter::GetDescription() const {
+  return "GEMagnifierShaderFilter";
 }
 
 } // namespace Rosen

@@ -14,109 +14,102 @@
  */
 
 #include "vsync_controller.h"
-#include <scoped_bytrace.h>
 #include "vsync_log.h"
+#include <scoped_bytrace.h>
 
 namespace OHOS {
 namespace Rosen {
-VSyncController::VSyncController(const sptr<VSyncGenerator> &geng, int64_t offset)
-    : generator_(geng), callbackMutex_(), callback_(nullptr),
-    offsetMutex_(), phaseOffset_(offset), enabled_(false)
-{
-}
+VSyncController::VSyncController(const sptr<VSyncGenerator> &geng,
+                                 int64_t offset)
+    : generator_(geng), callbackMutex_(), callback_(nullptr), offsetMutex_(),
+      phaseOffset_(offset), enabled_(false) {}
 
-VSyncController::~VSyncController()
-{
-}
+VSyncController::~VSyncController() {}
 
-VsyncError VSyncController::SetEnable(bool enable, bool& isGeneratorEnable)
-{
-    if (generator_ == nullptr) {
-        return VSYNC_ERROR_NULLPTR;
-    }
-    const sptr<VSyncGenerator> generator = generator_.promote();
-    if (generator == nullptr) {
-        return VSYNC_ERROR_NULLPTR;
-    }
-    int64_t phaseOffset;
-    {
-        std::lock_guard<std::mutex> locker(offsetMutex_);
-        phaseOffset = phaseOffset_;
-    }
-    VsyncError ret = VSYNC_ERROR_OK;
-    if (enable) {
-        // If the sampler does not complete the sampling work, the generator does not work
-        // We need to tell the distributor to use the software vsync
-        isGeneratorEnable = generator->IsEnable();
-        if (isGeneratorEnable) {
-            ret = generator->AddListener(phaseOffset, this);
-        } else {
-            ret = VSYNC_ERROR_API_FAILED;
-        }
-    } else {
-        ret = generator->RemoveListener(this);
-        isGeneratorEnable = enable;
-    }
-
-    enabled_ = isGeneratorEnable;
-    return ret;
-}
-
-VsyncError VSyncController::SetCallback(Callback *cb)
-{
-    if (cb == nullptr) {
-        return VSYNC_ERROR_NULLPTR;
-    }
-    std::lock_guard<std::mutex> locker(callbackMutex_);
-    callback_ = cb;
-    return VSYNC_ERROR_OK;
-}
-
-VsyncError VSyncController::SetPhaseOffset(int64_t offset)
-{
-    if (generator_ == nullptr) {
-        return VSYNC_ERROR_NULLPTR;
-    }
-    const sptr<VSyncGenerator> generator = generator_.promote();
-    if (generator == nullptr) {
-        return VSYNC_ERROR_NULLPTR;
-    }
-    {
-        std::lock_guard<std::mutex> locker(offsetMutex_);
-        phaseOffset_ = offset;
-    }
-    return generator->ChangePhaseOffset(this, offset);
-}
-
-void VSyncController::OnVSyncEvent(int64_t now, int64_t period, uint32_t refreshRate, VSyncMode vsyncMode)
-{
-    Callback *cb = nullptr;
-    {
-        std::lock_guard<std::mutex> locker(callbackMutex_);
-        cb = callback_;
-    }
-    if (cb != nullptr) {
-        cb->OnVSyncEvent(now, period, refreshRate, vsyncMode);
-    }
-}
-
-void VSyncController::OnPhaseOffsetChanged(int64_t phaseOffset)
-{
+VsyncError VSyncController::SetEnable(bool enable, bool &isGeneratorEnable) {
+  if (generator_ == nullptr) {
+    return VSYNC_ERROR_NULLPTR;
+  }
+  const sptr<VSyncGenerator> generator = generator_.promote();
+  if (generator == nullptr) {
+    return VSYNC_ERROR_NULLPTR;
+  }
+  int64_t phaseOffset;
+  {
     std::lock_guard<std::mutex> locker(offsetMutex_);
-    phaseOffset_ = phaseOffset;
+    phaseOffset = phaseOffset_;
+  }
+  VsyncError ret = VSYNC_ERROR_OK;
+  if (enable) {
+    // If the sampler does not complete the sampling work, the generator does
+    // not work We need to tell the distributor to use the software vsync
+    isGeneratorEnable = generator->IsEnable();
+    if (isGeneratorEnable) {
+      ret = generator->AddListener(phaseOffset, this);
+    } else {
+      ret = VSYNC_ERROR_API_FAILED;
+    }
+  } else {
+    ret = generator->RemoveListener(this);
+    isGeneratorEnable = enable;
+  }
+
+  enabled_ = isGeneratorEnable;
+  return ret;
+}
+
+VsyncError VSyncController::SetCallback(Callback *cb) {
+  if (cb == nullptr) {
+    return VSYNC_ERROR_NULLPTR;
+  }
+  std::lock_guard<std::mutex> locker(callbackMutex_);
+  callback_ = cb;
+  return VSYNC_ERROR_OK;
+}
+
+VsyncError VSyncController::SetPhaseOffset(int64_t offset) {
+  if (generator_ == nullptr) {
+    return VSYNC_ERROR_NULLPTR;
+  }
+  const sptr<VSyncGenerator> generator = generator_.promote();
+  if (generator == nullptr) {
+    return VSYNC_ERROR_NULLPTR;
+  }
+  {
+    std::lock_guard<std::mutex> locker(offsetMutex_);
+    phaseOffset_ = offset;
+  }
+  return generator->ChangePhaseOffset(this, offset);
+}
+
+void VSyncController::OnVSyncEvent(int64_t now, int64_t period,
+                                   uint32_t refreshRate, VSyncMode vsyncMode) {
+  Callback *cb = nullptr;
+  {
+    std::lock_guard<std::mutex> locker(callbackMutex_);
+    cb = callback_;
+  }
+  if (cb != nullptr) {
+    cb->OnVSyncEvent(now, period, refreshRate, vsyncMode);
+  }
+}
+
+void VSyncController::OnPhaseOffsetChanged(int64_t phaseOffset) {
+  std::lock_guard<std::mutex> locker(offsetMutex_);
+  phaseOffset_ = phaseOffset;
 }
 
 /* std::pair<id, refresh rate> */
-void VSyncController::OnConnsRefreshRateChanged(const std::vector<std::pair<uint64_t, uint32_t>> &refreshRates)
-{
-    Callback *cb = nullptr;
-    {
-        std::lock_guard<std::mutex> locker(callbackMutex_);
-        cb = callback_;
-    }
-    if (cb != nullptr) {
-        cb->OnConnsRefreshRateChanged(refreshRates);
-    }
+void VSyncController::OnConnsRefreshRateChanged(
+    const std::vector<std::pair<uint64_t, uint32_t>> &refreshRates) {
+  Callback *cb = nullptr;
+  {
+    std::lock_guard<std::mutex> locker(callbackMutex_);
+    cb = callback_;
+  }
+  if (cb != nullptr) {
+    cb->OnConnsRefreshRateChanged(refreshRates);
+  }
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

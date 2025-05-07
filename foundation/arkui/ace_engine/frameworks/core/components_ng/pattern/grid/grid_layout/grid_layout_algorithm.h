@@ -28,46 +28,56 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT GridLayoutAlgorithm : public GridLayoutBaseAlgorithm {
-    DECLARE_ACE_TYPE(GridLayoutAlgorithm, GridLayoutBaseAlgorithm);
+  DECLARE_ACE_TYPE(GridLayoutAlgorithm, GridLayoutBaseAlgorithm);
 
 public:
-    GridLayoutAlgorithm(GridLayoutInfo gridLayoutInfo, int32_t crossCount, int32_t mainCount)
-        : GridLayoutBaseAlgorithm(std::move(gridLayoutInfo)), crossCount_(crossCount), mainCount_(mainCount) {};
-    ~GridLayoutAlgorithm() override = default;
+  GridLayoutAlgorithm(GridLayoutInfo gridLayoutInfo, int32_t crossCount,
+                      int32_t mainCount)
+      : GridLayoutBaseAlgorithm(std::move(gridLayoutInfo)),
+        crossCount_(crossCount), mainCount_(mainCount){};
+  ~GridLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    void InitGridCeils(LayoutWrapper* layoutWrapper, const SizeF& idealSize);
-    bool CheckGridPlaced(int32_t index, int32_t row, int32_t col, int32_t& rowSpan, int32_t& colSpan);
-    void GetNextGrid(int32_t& curRow, int32_t& curCol) const;
-    OffsetF ComputeItemPosition(LayoutWrapper* layoutWrapper, int32_t row, int32_t col, int32_t& rowSpan,
-        int32_t& colSpan, const RefPtr<LayoutWrapper>& childLayoutWrapper) const;
-    LayoutConstraintF CreateChildConstraint(const SizeF& idealSize, const RefPtr<GridLayoutProperty>& layoutProperty,
-        int32_t row, int32_t col, int32_t& rowSpan, int32_t& colSpan,
-        const RefPtr<LayoutProperty>& childLayoutProperty) const;
-    float GetItemSize(int32_t row, int32_t col, bool height) const;
-    GridItemRect GetItemRect(const RefPtr<GridLayoutProperty>& gridLayoutProperty,
-        const RefPtr<GridItemLayoutProperty>& childLayoutProperty, int32_t index) const;
-    void PrintConflictingPositionLog(
-        int32_t itemIndex, GridItemRect rect, int32_t rowIndex, int32_t colIndex, int32_t rowSpan, int32_t colSpan);
+  void InitGridCeils(LayoutWrapper *layoutWrapper, const SizeF &idealSize);
+  bool CheckGridPlaced(int32_t index, int32_t row, int32_t col,
+                       int32_t &rowSpan, int32_t &colSpan);
+  void GetNextGrid(int32_t &curRow, int32_t &curCol) const;
+  OffsetF
+  ComputeItemPosition(LayoutWrapper *layoutWrapper, int32_t row, int32_t col,
+                      int32_t &rowSpan, int32_t &colSpan,
+                      const RefPtr<LayoutWrapper> &childLayoutWrapper) const;
+  LayoutConstraintF CreateChildConstraint(
+      const SizeF &idealSize, const RefPtr<GridLayoutProperty> &layoutProperty,
+      int32_t row, int32_t col, int32_t &rowSpan, int32_t &colSpan,
+      const RefPtr<LayoutProperty> &childLayoutProperty) const;
+  float GetItemSize(int32_t row, int32_t col, bool height) const;
+  GridItemRect
+  GetItemRect(const RefPtr<GridLayoutProperty> &gridLayoutProperty,
+              const RefPtr<GridItemLayoutProperty> &childLayoutProperty,
+              int32_t index) const;
+  void PrintConflictingPositionLog(int32_t itemIndex, GridItemRect rect,
+                                   int32_t rowIndex, int32_t colIndex,
+                                   int32_t rowSpan, int32_t colSpan);
 
-    int32_t crossCount_ = 0;
-    int32_t mainCount_ = 0;
-    bool isVertical_ = true;
-    bool rightToLeft_ = false;
+  int32_t crossCount_ = 0;
+  int32_t mainCount_ = 0;
+  bool isVertical_ = true;
+  bool rightToLeft_ = false;
 
-    float rowsGap_ = 0;
-    float columnsGap_ = 0;
+  float rowsGap_ = 0;
+  float columnsGap_ = 0;
 
-    // Map structure: [rowIndex, [columnIndex - (width, height)]].
-    std::map<int32_t, std::map<int32_t, SizeF>> gridCells_;
+  // Map structure: [rowIndex, [columnIndex - (width, height)]].
+  std::map<int32_t, std::map<int32_t, SizeF>> gridCells_;
 
-    // Map structure: [index, [positionX, positionY]], store position of each item.
-    std::map<int32_t, OffsetF> itemsPosition_;
+  // Map structure: [index, [positionX, positionY]], store position of each
+  // item.
+  std::map<int32_t, OffsetF> itemsPosition_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(GridLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(GridLayoutAlgorithm);
 };
 
 } // namespace OHOS::Ace::NG

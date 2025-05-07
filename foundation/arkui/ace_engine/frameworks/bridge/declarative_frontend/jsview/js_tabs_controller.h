@@ -26,44 +26,36 @@ namespace OHOS::Ace::Framework {
 
 class JSTabsController : public Referenced {
 public:
-    JSTabsController();
-    ~JSTabsController() override = default;
+  JSTabsController();
+  ~JSTabsController() override = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void Constructor(const JSCallbackInfo& args);
-    static void Destructor(JSTabsController* controller);
-    static RefPtr<TabController> CreateController();
+  static void JSBind(BindingTarget globalObj);
+  static void Constructor(const JSCallbackInfo &args);
+  static void Destructor(JSTabsController *controller);
+  static RefPtr<TabController> CreateController();
 
-    void ChangeIndex(int32_t index);
+  void ChangeIndex(int32_t index);
 
-    void PreloadItems(const JSCallbackInfo& args);
+  void PreloadItems(const JSCallbackInfo &args);
 
-    const RefPtr<TabController>& GetController() const
-    {
-        return controller_;
-    }
+  const RefPtr<TabController> &GetController() const { return controller_; }
 
-    void SetSwiperController(const RefPtr<SwiperController>& swiperController)
-    {
-        swiperController_ = swiperController;
-    }
+  void SetSwiperController(const RefPtr<SwiperController> &swiperController) {
+    swiperController_ = swiperController;
+  }
 
-    const RefPtr<SwiperController>& GetSwiperController() const
-    {
-        return swiperController_;
-    }
+  const RefPtr<SwiperController> &GetSwiperController() const {
+    return swiperController_;
+  }
 
-    void SetInstanceId(int32_t id)
-    {
-        instanceId_ = id;
-    }
+  void SetInstanceId(int32_t id) { instanceId_ = id; }
 
 private:
-    int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
-    RefPtr<TabController> controller_;
-    RefPtr<SwiperController> swiperController_; // used by ng structure
+  int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
+  RefPtr<TabController> controller_;
+  RefPtr<SwiperController> swiperController_; // used by ng structure
 
-    ACE_DISALLOW_COPY_AND_MOVE(JSTabsController);
+  ACE_DISALLOW_COPY_AND_MOVE(JSTabsController);
 };
 
 } // namespace OHOS::Ace::Framework

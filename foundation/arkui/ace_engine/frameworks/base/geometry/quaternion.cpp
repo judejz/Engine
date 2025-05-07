@@ -24,44 +24,44 @@ constexpr double KEPSILON = 1e-5;
 
 } // namespace
 
-Quaternion Quaternion::Slerp(const Quaternion& to, double t) const
-{
-    if (t < 0.0 || t > 1.0) {
-        // https://www.euclideanspace.com/maths/algebra/realNormedAlgebra/quaternions/slerp/index.htm
-        // a scalar between 0.0 (at from) and 1.0 (at to)
-        return *this;
-    }
+Quaternion Quaternion::Slerp(const Quaternion &to, double t) const {
+  if (t < 0.0 || t > 1.0) {
+    // https://www.euclideanspace.com/maths/algebra/realNormedAlgebra/quaternions/slerp/index.htm
+    // a scalar between 0.0 (at from) and 1.0 (at to)
+    return *this;
+  }
 
-    Quaternion from = *this;
+  Quaternion from = *this;
 
-    double cosHalfAngle = from.x_ * to.x_ + from.y_ * to.y_ + from.z_ * to.z_ + from.w_ * to.w_;
-    if (cosHalfAngle < 0.0) {
-        // Since the half angle is > 90 degrees, the full rotation angle would
-        // exceed 180 degrees. The quaternions (x, y, z, w) and (-x, -y, -z, -w)
-        // represent the same rotation. Flipping the orientation of either
-        // quaternion ensures that the half angle is less than 90 and that we are
-        // taking the shortest path.
-        from = from.flip();
-        cosHalfAngle = -cosHalfAngle;
-    }
+  double cosHalfAngle =
+      from.x_ * to.x_ + from.y_ * to.y_ + from.z_ * to.z_ + from.w_ * to.w_;
+  if (cosHalfAngle < 0.0) {
+    // Since the half angle is > 90 degrees, the full rotation angle would
+    // exceed 180 degrees. The quaternions (x, y, z, w) and (-x, -y, -z, -w)
+    // represent the same rotation. Flipping the orientation of either
+    // quaternion ensures that the half angle is less than 90 and that we are
+    // taking the shortest path.
+    from = from.flip();
+    cosHalfAngle = -cosHalfAngle;
+  }
 
-    // Ensure that acos is well behaved at the boundary.
-    if (cosHalfAngle > 1.0) {
-        cosHalfAngle = 1.0;
-    }
+  // Ensure that acos is well behaved at the boundary.
+  if (cosHalfAngle > 1.0) {
+    cosHalfAngle = 1.0;
+  }
 
-    double sinHalfAngle = std::sqrt(1.0 - cosHalfAngle * cosHalfAngle);
-    if (sinHalfAngle < KEPSILON) {
-        // Quaternions share common axis and angle.
-        return *this;
-    }
+  double sinHalfAngle = std::sqrt(1.0 - cosHalfAngle * cosHalfAngle);
+  if (sinHalfAngle < KEPSILON) {
+    // Quaternions share common axis and angle.
+    return *this;
+  }
 
-    double half_angle = std::acos(cosHalfAngle);
+  double half_angle = std::acos(cosHalfAngle);
 
-    double scaleA = std::sin((1.0 - t) * half_angle) / sinHalfAngle;
-    double scaleB = std::sin(t * half_angle) / sinHalfAngle;
+  double scaleA = std::sin((1.0 - t) * half_angle) / sinHalfAngle;
+  double scaleB = std::sin(t * half_angle) / sinHalfAngle;
 
-    return (scaleA * from) + (scaleB * to);
+  return (scaleA * from) + (scaleB * to);
 }
 
 } // namespace OHOS::Ace

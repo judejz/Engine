@@ -25,67 +25,63 @@
 
 namespace OHOS::Ace::V2 {
 class RenderAbilityComponent : public RenderNode {
-    DECLARE_ACE_TYPE(V2::RenderAbilityComponent, RenderNode);
+  DECLARE_ACE_TYPE(V2::RenderAbilityComponent, RenderNode);
 
 public:
-    ~RenderAbilityComponent() override;
+  ~RenderAbilityComponent() override;
 
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    void Paint(RenderContext &context, const Offset &offset) override;
-    void OnAppShow() override
-    {
-        if (adapter_) {
-            adapter_->Show();
-        }
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void OnAppShow() override {
+    if (adapter_) {
+      adapter_->Show();
     }
+  }
 
-    void OnAppHide() override
-    {
-        if (adapter_) {
-            adapter_->Hide();
-        }
+  void OnAppHide() override {
+    if (adapter_) {
+      adapter_->Hide();
     }
+  }
 
-    void FireConnect()
-    {
-        if (adapter_) {
-            adapter_->UpdateRect(currentRect_);
-        }
-        hasConnectionToAbility_ = true;
-        if (component_) {
-            component_->FireOnConnected();
-        } else {
-            LOGI("ability component fire event fail");
-        }
+  void FireConnect() {
+    if (adapter_) {
+      adapter_->UpdateRect(currentRect_);
     }
-
-    void FireDisconnect()
-    {
-        hasConnectionToAbility_ = false;
-        if (component_) {
-            component_->FireOnDisconnected();
-        } else {
-            LOGI("ability component fire event fail");
-        }
+    hasConnectionToAbility_ = true;
+    if (component_) {
+      component_->FireOnConnected();
+    } else {
+      LOGI("ability component fire event fail");
     }
+  }
 
-    void ConnectOrUpdateExtension();
+  void FireDisconnect() {
+    hasConnectionToAbility_ = false;
+    if (component_) {
+      component_->FireOnDisconnected();
+    } else {
+      LOGI("ability component fire event fail");
+    }
+  }
 
-    void OnPaintFinish() override;
+  void ConnectOrUpdateExtension();
+
+  void OnPaintFinish() override;
 
 private:
-    Rect currentRect_;
-    bool needLayout_ = false;
-    bool hasConnectionToAbility_ = false;
-    int32_t callbackId_ = 0;
-    Dimension width_;
-    Dimension height_;
-    Offset globalOffsetExternal_;
+  Rect currentRect_;
+  bool needLayout_ = false;
+  bool hasConnectionToAbility_ = false;
+  int32_t callbackId_ = 0;
+  Dimension width_;
+  Dimension height_;
+  Offset globalOffsetExternal_;
 
-    RefPtr<WindowExtensionConnectionAdapter> adapter_;
-    RefPtr<V2::AbilityComponent> component_;
+  RefPtr<WindowExtensionConnectionAdapter> adapter_;
+  RefPtr<V2::AbilityComponent> component_;
 };
 } // namespace OHOS::Ace::V2
 

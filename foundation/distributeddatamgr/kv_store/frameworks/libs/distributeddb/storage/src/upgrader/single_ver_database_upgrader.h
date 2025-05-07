@@ -21,22 +21,23 @@
 namespace DistributedDB {
 class SingleVerDatabaseUpgrader : virtual public DatabaseUpgrader {
 public:
-    ~SingleVerDatabaseUpgrader() override {};
-    int Upgrade() override;
-    virtual bool IsValueNeedUpgrade() const = 0;
+  ~SingleVerDatabaseUpgrader() override{};
+  int Upgrade() override;
+  virtual bool IsValueNeedUpgrade() const = 0;
+
 protected:
-    virtual int BeginUpgrade() = 0;
-    virtual int ExecuteUpgrade();
-    virtual int EndUpgrade(bool isSuccess) = 0;
+  virtual int BeginUpgrade() = 0;
+  virtual int ExecuteUpgrade();
+  virtual int EndUpgrade(bool isSuccess) = 0;
 
-    // Database structure related upgrade
-    virtual int GetDatabaseVersion(int &version) const = 0;
-    virtual int SetDatabaseVersion(int version) = 0;
-    virtual int UpgradeFromDatabaseVersion(int version) = 0;
+  // Database structure related upgrade
+  virtual int GetDatabaseVersion(int &version) const = 0;
+  virtual int SetDatabaseVersion(int version) = 0;
+  virtual int UpgradeFromDatabaseVersion(int version) = 0;
 
-    // Database version only increased when the structure of database changed
-    int dbVersion_ = 0;
-    bool valueNeedUpgrade_ = false;
+  // Database version only increased when the structure of database changed
+  int dbVersion_ = 0;
+  bool valueNeedUpgrade_ = false;
 };
 } // namespace DistributedDB
 #endif // SINGLE_VER_DATABASE_UPGRADER_H

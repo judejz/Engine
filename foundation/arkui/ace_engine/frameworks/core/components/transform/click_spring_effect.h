@@ -27,50 +27,37 @@
 
 namespace OHOS::Ace {
 
-enum class ClickSpringEffectType {
-    NONE,
-    SMALL,
-    MEDIUM,
-    LARGE
-};
+enum class ClickSpringEffectType { NONE, SMALL, MEDIUM, LARGE };
 
 class ClickSpringEffect : public AceType {
-    DECLARE_ACE_TYPE(ClickSpringEffect, AceType)
+  DECLARE_ACE_TYPE(ClickSpringEffect, AceType)
 
 public:
-    explicit ClickSpringEffect(const WeakPtr<PipelineContext>& context);
-    virtual ~ClickSpringEffect() = default;
+  explicit ClickSpringEffect(const WeakPtr<PipelineContext> &context);
+  virtual ~ClickSpringEffect() = default;
 
-    void ShowAnimation(TouchType touchType, ClickSpringEffectType type);
+  void ShowAnimation(TouchType touchType, ClickSpringEffectType type);
 
-    void MarkRender();
+  void MarkRender();
 
-    void SetRenderNode(const WeakPtr<RenderNode>& renderNode)
-    {
-        renderNode_ = renderNode;
-    }
+  void SetRenderNode(const WeakPtr<RenderNode> &renderNode) {
+    renderNode_ = renderNode;
+  }
 
-    double GetScale() const
-    {
-        return scale_;
-    }
+  double GetScale() const { return scale_; }
 
-    void SetScale(double scale)
-    {
-        scale_ = scale;
-    }
+  void SetScale(double scale) { scale_ = scale; }
 
-    void SetController(const RefPtr<Animator>& controller)
-    {
-        controller_ = controller;
-    }
+  void SetController(const RefPtr<Animator> &controller) {
+    controller_ = controller;
+  }
 
 private:
-    void FinishPreviousAnimation();
+  void FinishPreviousAnimation();
 
-    double scale_ { 1.0 };
-    RefPtr<Animator> controller_ = nullptr;
-    WeakPtr<RenderNode> renderNode_ = nullptr;
+  double scale_{1.0};
+  RefPtr<Animator> controller_ = nullptr;
+  WeakPtr<RenderNode> renderNode_ = nullptr;
 };
 
 } // namespace OHOS::Ace

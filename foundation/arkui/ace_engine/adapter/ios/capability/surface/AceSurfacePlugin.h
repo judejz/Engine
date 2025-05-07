@@ -16,14 +16,15 @@
 #ifndef FOUNDATION_ADAPTER_CAPABILITY_SURFACE_ACESURFACEPLUGIN_H
 #define FOUNDATION_ADAPTER_CAPABILITY_SURFACE_ACESURFACEPLUGIN_H
 
-#import <UIKit/UIKit.h>
 #import "AceResourcePlugin.h"
 #import "IAceSurface.h"
+#import <UIKit/UIKit.h>
 NS_ASSUME_NONNULL_BEGIN
 
 @interface AceSurfacePlugin : AceResourcePlugin
-+ (AceSurfacePlugin *)createRegister:(UIViewController *)target abilityInstanceId:(int32_t)abilityInstanceId
-    delegate:(id<IAceSurface>)delegate;
++ (AceSurfacePlugin *)createRegister:(UIViewController *)target
+                   abilityInstanceId:(int32_t)abilityInstanceId
+                            delegate:(id<IAceSurface>)delegate;
 - (int64_t)create:(NSDictionary<NSString *, NSString *> *)param;
 - (id)getObject:(int64_t)incId;
 - (BOOL)release:(NSString *)incId;

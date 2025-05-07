@@ -23,17 +23,23 @@
 namespace OHOS::Ace::Platform {
 
 // C++ --> Java
-RefPtr<TextInputConnection> TextInputPlugin::Attach(const WeakPtr<TextInputClient>& client,
-    const TextInputConfiguration& config, const RefPtr<TaskExecutor>& taskExecutor, int32_t instanceId)
-{
-    auto connection = AceType::MakeRefPtr<TextInputConnectionImpl>(client, taskExecutor);
-    TextInputClientHandler::GetInstance().SetCurrentConnection(instanceId, connection);
+RefPtr<TextInputConnection>
+TextInputPlugin::Attach(const WeakPtr<TextInputClient> &client,
+                        const TextInputConfiguration &config,
+                        const RefPtr<TaskExecutor> &taskExecutor,
+                        int32_t instanceId) {
+  auto connection =
+      AceType::MakeRefPtr<TextInputConnectionImpl>(client, taskExecutor);
+  TextInputClientHandler::GetInstance().SetCurrentConnection(instanceId,
+                                                             connection);
 
-    taskExecutor->PostTask([clientId = connection->GetClientId(), config,
-                               instanceId] { TextInputJni::SetClient(clientId, config, instanceId); },
-        TaskExecutor::TaskType::PLATFORM, "ArkUI-XTextInputPluginAttach");
+  taskExecutor->PostTask(
+      [clientId = connection->GetClientId(), config, instanceId] {
+        TextInputJni::SetClient(clientId, config, instanceId);
+      },
+      TaskExecutor::TaskType::PLATFORM, "ArkUI-XTextInputPluginAttach");
 
-    return connection;
+  return connection;
 }
 
 } // namespace OHOS::Ace::Platform

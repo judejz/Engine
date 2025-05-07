@@ -18,31 +18,40 @@
 
 #include <thread>
 
-#include "audio_system_manager.h"
 #include "audio_interrupt_callback.h"
+#include "audio_system_manager.h"
 #include "i_standard_audio_policy_manager_listener.h"
 
 namespace OHOS {
 namespace AudioStandard {
-class AudioPolicyManagerListenerStub : public IRemoteStub<IStandardAudioPolicyManagerListener> {
+class AudioPolicyManagerListenerStub
+    : public IRemoteStub<IStandardAudioPolicyManagerListener> {
 public:
-    AudioPolicyManagerListenerStub();
-    virtual ~AudioPolicyManagerListenerStub();
+  AudioPolicyManagerListenerStub();
+  virtual ~AudioPolicyManagerListenerStub();
 
-    // IStandardAudioManagerListener override
-    int OnRemoteRequest(uint32_t code, MessageParcel &data,
-        MessageParcel &reply, MessageOption &option) override;
-    void OnInterrupt(const InterruptEventInternal &interruptEvent) override;
-    void OnAvailableDeviceChange(const AudioDeviceUsage usage, const DeviceChangeAction &deviceChangeAction) override;
-    // AudioManagerListenerStub
-    void SetInterruptCallback(const std::weak_ptr<AudioInterruptCallback> &callback);
-    void SetAvailableDeviceChangeCallback(const std::weak_ptr<AudioManagerAvailableDeviceChangeCallback> &cb);
+  // IStandardAudioManagerListener override
+  int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option) override;
+  void OnInterrupt(const InterruptEventInternal &interruptEvent) override;
+  void OnAvailableDeviceChange(
+      const AudioDeviceUsage usage,
+      const DeviceChangeAction &deviceChangeAction) override;
+  // AudioManagerListenerStub
+  void
+  SetInterruptCallback(const std::weak_ptr<AudioInterruptCallback> &callback);
+  void SetAvailableDeviceChangeCallback(
+      const std::weak_ptr<AudioManagerAvailableDeviceChangeCallback> &cb);
+
 private:
-    void ReadInterruptEventParams(MessageParcel &data, InterruptEventInternal &interruptEvent);
-    void ReadAudioDeviceChangeData(MessageParcel &data, DeviceChangeAction &devChange);
+  void ReadInterruptEventParams(MessageParcel &data,
+                                InterruptEventInternal &interruptEvent);
+  void ReadAudioDeviceChangeData(MessageParcel &data,
+                                 DeviceChangeAction &devChange);
 
-    std::weak_ptr<AudioInterruptCallback> callback_;
-    std::weak_ptr<AudioManagerAvailableDeviceChangeCallback> audioAvailableDeviceChangeCallback_;
+  std::weak_ptr<AudioInterruptCallback> callback_;
+  std::weak_ptr<AudioManagerAvailableDeviceChangeCallback>
+      audioAvailableDeviceChangeCallback_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

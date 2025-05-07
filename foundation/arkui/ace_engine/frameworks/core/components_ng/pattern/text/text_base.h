@@ -28,199 +28,151 @@ namespace OHOS::Ace::NG {
 enum class MouseStatus { PRESSED, RELEASED, MOVE, NONE };
 
 struct HandleMoveStatus {
-    bool isFirsthandle = false;
-    int32_t position = -1;
-    OffsetF handleOffset;
+  bool isFirsthandle = false;
+  int32_t position = -1;
+  OffsetF handleOffset;
 
-    void Reset()
-    {
-        isFirsthandle = false;
-        position = -1;
-    }
+  void Reset() {
+    isFirsthandle = false;
+    position = -1;
+  }
 
-    bool IsValid()
-    {
-        return position >= 0;
-    }
+  bool IsValid() { return position >= 0; }
 };
 
-template<typename T>
-void GetTextCaretMetrics(RefPtr<FrameNode>& targetNode, CaretMetricsF& caretMetrics)
-{
-    CHECK_NULL_VOID(targetNode);
-    if (targetNode->GetTag() == V2::SEARCH_ETS_TAG) {
-        auto textFieldFrameNode = AceType::DynamicCast<FrameNode>(targetNode->GetChildren().front());
-        CHECK_NULL_VOID(textFieldFrameNode);
-        auto textPattern = textFieldFrameNode->GetPattern<T>();
-        CHECK_NULL_VOID(textPattern);
-        textPattern->GetCaretMetrics(caretMetrics);
-    } else {
-        auto textPattern = targetNode->GetPattern<T>();
-        CHECK_NULL_VOID(textPattern);
-        textPattern->GetCaretMetrics(caretMetrics);
-    }
+template <typename T>
+void GetTextCaretMetrics(RefPtr<FrameNode> &targetNode,
+                         CaretMetricsF &caretMetrics) {
+  CHECK_NULL_VOID(targetNode);
+  if (targetNode->GetTag() == V2::SEARCH_ETS_TAG) {
+    auto textFieldFrameNode =
+        AceType::DynamicCast<FrameNode>(targetNode->GetChildren().front());
+    CHECK_NULL_VOID(textFieldFrameNode);
+    auto textPattern = textFieldFrameNode->GetPattern<T>();
+    CHECK_NULL_VOID(textPattern);
+    textPattern->GetCaretMetrics(caretMetrics);
+  } else {
+    auto textPattern = targetNode->GetPattern<T>();
+    CHECK_NULL_VOID(textPattern);
+    textPattern->GetCaretMetrics(caretMetrics);
+  }
 }
 
 class TextGestureSelector : public virtual AceType {
-    DECLARE_ACE_TYPE(TextGestureSelector, AceType);
+  DECLARE_ACE_TYPE(TextGestureSelector, AceType);
 
 public:
-    void StartGestureSelection(int32_t start, int32_t end, const Offset& startOffset)
-    {
-        start_ = start;
-        end_ = end;
-        isStarted_ = start_ <= end_;
-        startOffset_ = startOffset;
-    }
+  void StartGestureSelection(int32_t start, int32_t end,
+                             const Offset &startOffset) {
+    start_ = start;
+    end_ = end;
+    isStarted_ = start_ <= end_;
+    startOffset_ = startOffset;
+  }
 
-    void EndGestureSelection()
-    {
-        if (!isStarted_) {
-            return;
-        }
-        OnTextGenstureSelectionEnd();
-        start_ = -1;
-        end_ = -1;
-        isStarted_ = false;
-        startOffset_.Reset();
-        isSelecting_ = false;
+  void EndGestureSelection() {
+    if (!isStarted_) {
+      return;
     }
+    OnTextGenstureSelectionEnd();
+    start_ = -1;
+    end_ = -1;
+    isStarted_ = false;
+    startOffset_.Reset();
+    isSelecting_ = false;
+  }
 
-    void DoGestureSelection(const TouchEventInfo& info);
+  void DoGestureSelection(const TouchEventInfo &info);
 
 protected:
-    virtual int32_t GetTouchIndex(const OffsetF& offset)
-    {
-        return -1;
-    }
-    virtual void OnTextGestureSelectionUpdate(int32_t start, int32_t end, const TouchEventInfo& info) {}
-    virtual void OnTextGenstureSelectionEnd() {}
+  virtual int32_t GetTouchIndex(const OffsetF &offset) { return -1; }
+  virtual void OnTextGestureSelectionUpdate(int32_t start, int32_t end,
+                                            const TouchEventInfo &info) {}
+  virtual void OnTextGenstureSelectionEnd() {}
 
 private:
-    void DoTextSelectionTouchMove(const TouchEventInfo& info);
-    int32_t start_ = -1;
-    int32_t end_ = -1;
-    bool isStarted_ = false;
-    bool isSelecting_ = false;
-    Dimension minMoveDistance_ = 5.0_vp;
-    Offset startOffset_;
+  void DoTextSelectionTouchMove(const TouchEventInfo &info);
+  int32_t start_ = -1;
+  int32_t end_ = -1;
+  bool isStarted_ = false;
+  bool isSelecting_ = false;
+  Dimension minMoveDistance_ = 5.0_vp;
+  Offset startOffset_;
 };
 
 class TextBase : public SelectOverlayClient {
-    DECLARE_ACE_TYPE(TextBase, SelectOverlayClient);
+  DECLARE_ACE_TYPE(TextBase, SelectOverlayClient);
 
 public:
-    TextBase() = default;
-    ~TextBase() override = default;
+  TextBase() = default;
+  ~TextBase() override = default;
 
-    virtual OffsetF GetContentOffset()
-    {
-        return OffsetF(0, 0);
-    }
+  virtual OffsetF GetContentOffset() { return OffsetF(0, 0); }
 
-    virtual bool OnBackPressed()
-    {
-        return false;
-    }
+  virtual bool OnBackPressed() { return false; }
 
-    virtual bool IsSelected() const
-    {
-        return textSelector_.IsValid() && !textSelector_.StartEqualToDest();
-    }
+  virtual bool IsSelected() const {
+    return textSelector_.IsValid() && !textSelector_.StartEqualToDest();
+  }
 
-    MouseStatus GetMouseStatus() const
-    {
-        return mouseStatus_;
-    }
+  MouseStatus GetMouseStatus() const { return mouseStatus_; }
 
-    // The methods that need to be implemented for input class components
-    virtual RectF GetCaretRect() const
-    {
-        return { 0, 0, 0, 0 };
-    }
+  // The methods that need to be implemented for input class components
+  virtual RectF GetCaretRect() const { return {0, 0, 0, 0}; }
 
-    virtual void ScrollToSafeArea() const {}
+  virtual void ScrollToSafeArea() const {}
 
-    virtual void GetCaretMetrics(CaretMetricsF& caretCaretMetric) {}
+  virtual void GetCaretMetrics(CaretMetricsF &caretCaretMetric) {}
 
-    virtual void OnVirtualKeyboardAreaChanged() {}
+  virtual void OnVirtualKeyboardAreaChanged() {}
 
-    virtual RefPtr<Clipboard> GetClipboard()
-    {
-        return nullptr;
-    }
+  virtual RefPtr<Clipboard> GetClipboard() { return nullptr; }
 
-    const RectF& GetContentRect() const
-    {
-        return contentRect_;
-    }
+  const RectF &GetContentRect() const { return contentRect_; }
 
-    virtual RectF GetPaintContentRect()
-    {
-        return contentRect_;
-    }
+  virtual RectF GetPaintContentRect() { return contentRect_; }
 
-    virtual int32_t GetContentWideTextLength()
-    {
-        return 0;
-    }
+  virtual int32_t GetContentWideTextLength() { return 0; }
 
-    virtual int32_t GetCaretIndex() const
-    {
-        return 0;
-    }
+  virtual int32_t GetCaretIndex() const { return 0; }
 
-    virtual OffsetF GetCaretOffset() const
-    {
-        return OffsetF();
-    }
+  virtual OffsetF GetCaretOffset() const { return OffsetF(); }
 
-    virtual OffsetF GetTextPaintOffset() const
-    {
-        return OffsetF();
-    }
+  virtual OffsetF GetTextPaintOffset() const { return OffsetF(); }
 
-    virtual OffsetF GetFirstHandleOffset() const
-    {
-        return OffsetF();
-    }
+  virtual OffsetF GetFirstHandleOffset() const { return OffsetF(); }
 
-    virtual OffsetF GetSecondHandleOffset() const
-    {
-        return OffsetF();
-    }
+  virtual OffsetF GetSecondHandleOffset() const { return OffsetF(); }
 
-    virtual void GetSelectIndex(int32_t& start, int32_t& end) const
-    {
-        start = textSelector_.GetTextStart();
-        end = textSelector_.GetTextEnd();
-    }
+  virtual void GetSelectIndex(int32_t &start, int32_t &end) const {
+    start = textSelector_.GetTextStart();
+    end = textSelector_.GetTextEnd();
+  }
 
-    virtual const Dimension& GetAvoidSoftKeyboardOffset() const
-    {
-        return avoidKeyboardOffset_;
-    }
+  virtual const Dimension &GetAvoidSoftKeyboardOffset() const {
+    return avoidKeyboardOffset_;
+  }
 
-    virtual void OnHandleAreaChanged() {}
-    virtual void SetIsTextDraggable(bool isTextDraggable = true) {}
+  virtual void OnHandleAreaChanged() {}
+  virtual void SetIsTextDraggable(bool isTextDraggable = true) {}
 
-    static void SetSelectionNode(const SelectedByMouseInfo& info);
-    static int32_t GetGraphemeClusterLength(const std::wstring& text, int32_t extend, bool checkPrev = false);
-    static void CalculateSelectedRect(std::vector<RectF>& selectedRect, float longestLine);
+  static void SetSelectionNode(const SelectedByMouseInfo &info);
+  static int32_t GetGraphemeClusterLength(const std::wstring &text,
+                                          int32_t extend,
+                                          bool checkPrev = false);
+  static void CalculateSelectedRect(std::vector<RectF> &selectedRect,
+                                    float longestLine);
 
-    virtual bool IsTextEditableForStylus() const
-    {
-        return false;
-    }
+  virtual bool IsTextEditableForStylus() const { return false; }
 
 protected:
-    TextSelector textSelector_;
-    bool showSelect_ = true;
-    std::vector<std::string> dragContents_;
-    MouseStatus mouseStatus_ = MouseStatus::NONE;
-    RectF contentRect_;
-    Dimension avoidKeyboardOffset_ = 24.0_vp;
-    ACE_DISALLOW_COPY_AND_MOVE(TextBase);
+  TextSelector textSelector_;
+  bool showSelect_ = true;
+  std::vector<std::string> dragContents_;
+  MouseStatus mouseStatus_ = MouseStatus::NONE;
+  RectF contentRect_;
+  Dimension avoidKeyboardOffset_ = 24.0_vp;
+  ACE_DISALLOW_COPY_AND_MOVE(TextBase);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_TEXT_BASE_H

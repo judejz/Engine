@@ -21,38 +21,33 @@
 
 namespace OHOS::Rosen {
 
-enum class SocketState {
-    INITIAL,
-    CREATE,
-    ACCEPT,
-    SHUTDOWN
-};
+enum class SocketState { INITIAL, CREATE, ACCEPT, SHUTDOWN };
 
 class Socket final {
 public:
-    Socket() = default;
-    Socket(const Socket& other) = delete;
-    Socket(Socket&& other) = delete;
-    Socket& operator=(const Socket& other) = delete;
-    Socket& operator=(Socket&& other) = delete;
-    ~Socket();
+  Socket() = default;
+  Socket(const Socket &other) = delete;
+  Socket(Socket &&other) = delete;
+  Socket &operator=(const Socket &other) = delete;
+  Socket &operator=(Socket &&other) = delete;
+  ~Socket();
 
-    SocketState GetState() const;
-    void SetState(SocketState state);
-    void Shutdown();
-    void Open(uint16_t port);
-    void AcceptClient();
+  SocketState GetState() const;
+  void SetState(SocketState state);
+  void Shutdown();
+  void Open(uint16_t port);
+  void AcceptClient();
 
-    void GetStatus(bool& readyToReceive, bool& readyToSend) const;
+  void GetStatus(bool &readyToReceive, bool &readyToSend) const;
 
-    void SendWhenReady(const void* data, size_t size);
-    bool Receive(void* data, size_t& size);
-    bool ReceiveWhenReady(void* data, size_t size);
+  void SendWhenReady(const void *data, size_t size);
+  bool Receive(void *data, size_t &size);
+  bool ReceiveWhenReady(void *data, size_t size);
 
 private:
-    int32_t socket_ = -1;
-    int32_t client_ = -1;
-    SocketState state_ = SocketState::INITIAL;
+  int32_t socket_ = -1;
+  int32_t client_ = -1;
+  SocketState state_ = SocketState::INITIAL;
 };
 
 } // namespace OHOS::Rosen

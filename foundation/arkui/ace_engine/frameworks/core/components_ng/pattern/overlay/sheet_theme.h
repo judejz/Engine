@@ -54,175 +54,144 @@ constexpr Dimension SHEET_TITLE_AERA_MARGIN = -8.0_vp;
 constexpr int32_t SHEET_TITLE_MAX_LINES = 1;
 } // namespace
 class SheetTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(SheetTheme, Theme);
+  DECLARE_ACE_TYPE(SheetTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<SheetTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<SheetTheme> theme = AceType::Claim(new SheetTheme());
-            if (!themeConstants) {
-                return theme;
-            }
+    RefPtr<SheetTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<SheetTheme> theme = AceType::Claim(new SheetTheme());
+      if (!themeConstants) {
+        return theme;
+      }
 
-            ParsePattern(themeConstants, theme);
-            return theme;
-        }
-
-    private:
-        void ParsePattern(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<SheetTheme>& theme) const
-        {
-            RefPtr<ThemeStyle> sheetPattern = themeConstants->GetPatternByName(THEME_PATTERN_SHEET);
-            if (!sheetPattern) {
-                TAG_LOGE(AceLogTag::ACE_SHEET, "sheetPattern is null");
-                return;
-            }
-
-            theme->sheetRadius_ = sheetPattern->GetAttr<Dimension>("sheet_radius", 32.0_vp);
-            theme->titleTextFontSize_ = sheetPattern->GetAttr<Dimension>("title_text_font_size", 20.0_vp);
-            theme->titleTextMargin_ = sheetPattern->GetAttr<Dimension>("title_text_margin", 16.0_vp);
-            theme->subtitleTextFontSize_ = sheetPattern->GetAttr<Dimension>("subtitle_text_font_size", 14.0_fp);
-            theme->subtitleTextMargin_ = sheetPattern->GetAttr<Dimension>("subtitle_text_margin", 2.0_fp);
-            theme->titleTextFontColor_ = sheetPattern->GetAttr<Color>("title_text_font_color", Color(0xff182431));
-            theme->subtitleTextFontColor_ = sheetPattern->GetAttr<Color>("subtitle_text_font_color", Color(0x99182431));
-            theme->sheetBackgoundColor_ = sheetPattern->GetAttr<Color>("sheet_background_color", Color(0xfff1f3f5));
-            theme->dragBarColor_ = sheetPattern->GetAttr<Color>("drag_bar_color", Color(0x33182431));
-            theme->sheetType_ = sheetPattern->GetAttr<std::string>("sheet_type", "auto");
-            theme->sheetBottom_ = sheetPattern->GetAttr<std::string>("sheet_bottom", "auto");
-            theme->maskColor_ = sheetPattern->GetAttr<Color>("mask_color", Color(0x33182431));
-            theme->closeIconColor_ = sheetPattern->GetAttr<Color>("close_icon_color", Color(0x0c182431));
-            theme->closeIconImageColor_ = sheetPattern->GetAttr<Color>("close_icon_image_color", Color(0xff182431));
-            theme->sheetBackgroundBlurStyle_ = sheetPattern->GetAttr<int>("sheet_background_blur_style", 0);
-            theme->sheetNormalScale_ = sheetPattern->GetAttr<double>("sheet_normal_aging_scale", 1.0f);
-            theme->sheetMaxAgingScale_ = sheetPattern->GetAttr<double>("sheet_max_aging_scale", 1.75f);
-            theme->closeIconSource_ = themeConstants->GetSymbolByName("sys.symbol.xmark");
-            theme->closeIconSymbolColor_ = sheetPattern->GetAttr<Color>("close_icon_symbol_color", Color(0xff182431));
-        }
-    };
-    ~SheetTheme() override = default;
-
-    const Dimension& GetSheetRadius() const
-    {
-        return sheetRadius_;
+      ParsePattern(themeConstants, theme);
+      return theme;
     }
 
-    const Dimension& GetTitleTextFontSize() const
-    {
-        return titleTextFontSize_;
-    }
+  private:
+    void ParsePattern(const RefPtr<ThemeConstants> &themeConstants,
+                      const RefPtr<SheetTheme> &theme) const {
+      RefPtr<ThemeStyle> sheetPattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_SHEET);
+      if (!sheetPattern) {
+        TAG_LOGE(AceLogTag::ACE_SHEET, "sheetPattern is null");
+        return;
+      }
 
-    const Dimension& GetTitleTextMargin() const
-    {
-        return titleTextMargin_;
+      theme->sheetRadius_ =
+          sheetPattern->GetAttr<Dimension>("sheet_radius", 32.0_vp);
+      theme->titleTextFontSize_ =
+          sheetPattern->GetAttr<Dimension>("title_text_font_size", 20.0_vp);
+      theme->titleTextMargin_ =
+          sheetPattern->GetAttr<Dimension>("title_text_margin", 16.0_vp);
+      theme->subtitleTextFontSize_ =
+          sheetPattern->GetAttr<Dimension>("subtitle_text_font_size", 14.0_fp);
+      theme->subtitleTextMargin_ =
+          sheetPattern->GetAttr<Dimension>("subtitle_text_margin", 2.0_fp);
+      theme->titleTextFontColor_ = sheetPattern->GetAttr<Color>(
+          "title_text_font_color", Color(0xff182431));
+      theme->subtitleTextFontColor_ = sheetPattern->GetAttr<Color>(
+          "subtitle_text_font_color", Color(0x99182431));
+      theme->sheetBackgoundColor_ = sheetPattern->GetAttr<Color>(
+          "sheet_background_color", Color(0xfff1f3f5));
+      theme->dragBarColor_ =
+          sheetPattern->GetAttr<Color>("drag_bar_color", Color(0x33182431));
+      theme->sheetType_ =
+          sheetPattern->GetAttr<std::string>("sheet_type", "auto");
+      theme->sheetBottom_ =
+          sheetPattern->GetAttr<std::string>("sheet_bottom", "auto");
+      theme->maskColor_ =
+          sheetPattern->GetAttr<Color>("mask_color", Color(0x33182431));
+      theme->closeIconColor_ =
+          sheetPattern->GetAttr<Color>("close_icon_color", Color(0x0c182431));
+      theme->closeIconImageColor_ = sheetPattern->GetAttr<Color>(
+          "close_icon_image_color", Color(0xff182431));
+      theme->sheetBackgroundBlurStyle_ =
+          sheetPattern->GetAttr<int>("sheet_background_blur_style", 0);
+      theme->sheetNormalScale_ =
+          sheetPattern->GetAttr<double>("sheet_normal_aging_scale", 1.0f);
+      theme->sheetMaxAgingScale_ =
+          sheetPattern->GetAttr<double>("sheet_max_aging_scale", 1.75f);
+      theme->closeIconSource_ =
+          themeConstants->GetSymbolByName("sys.symbol.xmark");
+      theme->closeIconSymbolColor_ = sheetPattern->GetAttr<Color>(
+          "close_icon_symbol_color", Color(0xff182431));
     }
+  };
+  ~SheetTheme() override = default;
 
-    const Dimension& GetSubtitleTextFontSize() const
-    {
-        return subtitleTextFontSize_;
-    }
+  const Dimension &GetSheetRadius() const { return sheetRadius_; }
 
-    const Dimension& GetSubtitleTextMargin() const
-    {
-        return subtitleTextMargin_;
-    }
+  const Dimension &GetTitleTextFontSize() const { return titleTextFontSize_; }
 
-    const Color& GetTitleTextFontColor() const
-    {
-        return titleTextFontColor_;
-    }
+  const Dimension &GetTitleTextMargin() const { return titleTextMargin_; }
 
-    const Color& GetSubtitleTextFontColor() const
-    {
-        return subtitleTextFontColor_;
-    }
+  const Dimension &GetSubtitleTextFontSize() const {
+    return subtitleTextFontSize_;
+  }
 
-    const Color& GetSheetBackgoundColor() const
-    {
-        return sheetBackgoundColor_;
-    }
+  const Dimension &GetSubtitleTextMargin() const { return subtitleTextMargin_; }
 
-    const Color& GetDragBarColor() const
-    {
-        return dragBarColor_;
-    }
+  const Color &GetTitleTextFontColor() const { return titleTextFontColor_; }
 
-    const Color& GetMaskColor() const
-    {
-        return maskColor_;
-    }
+  const Color &GetSubtitleTextFontColor() const {
+    return subtitleTextFontColor_;
+  }
 
-    const Color& GetCloseIconColor() const
-    {
-        return closeIconColor_;
-    }
+  const Color &GetSheetBackgoundColor() const { return sheetBackgoundColor_; }
 
-    const Color& GetCloseIconImageColor() const
-    {
-        return closeIconImageColor_;
-    }
+  const Color &GetDragBarColor() const { return dragBarColor_; }
 
-    bool IsOnlyBottom() const
-    {
-        return sheetBottom_ == "bottom";
-    }
+  const Color &GetMaskColor() const { return maskColor_; }
 
-    const std::string& GetSheetType() const
-    {
-        return sheetType_;
-    }
+  const Color &GetCloseIconColor() const { return closeIconColor_; }
 
-    const int& GetSheetBackgroundBlurStyle() const
-    {
-        return sheetBackgroundBlurStyle_;
-    }
+  const Color &GetCloseIconImageColor() const { return closeIconImageColor_; }
 
-    const double& GetSheetNormalScale() const
-    {
-        return sheetNormalScale_;
-    }
+  bool IsOnlyBottom() const { return sheetBottom_ == "bottom"; }
 
-    const double& GetSheetMaxAgingScale() const
-    {
-        return sheetMaxAgingScale_;
-    }
+  const std::string &GetSheetType() const { return sheetType_; }
 
-    const Color& GetCloseIconSymbolColor() const
-    {
-        return closeIconSymbolColor_;
-    }
+  const int &GetSheetBackgroundBlurStyle() const {
+    return sheetBackgroundBlurStyle_;
+  }
 
-    const uint32_t& GetCloseIconSource() const
-    {
-        return closeIconSource_;
-    }
+  const double &GetSheetNormalScale() const { return sheetNormalScale_; }
+
+  const double &GetSheetMaxAgingScale() const { return sheetMaxAgingScale_; }
+
+  const Color &GetCloseIconSymbolColor() const { return closeIconSymbolColor_; }
+
+  const uint32_t &GetCloseIconSource() const { return closeIconSource_; }
 
 protected:
-    SheetTheme() = default;
+  SheetTheme() = default;
 
 private:
-    Dimension sheetRadius_;
-    Dimension titleTextFontSize_;
-    Dimension titleTextMargin_;
-    Dimension subtitleTextFontSize_;
-    Dimension subtitleTextMargin_;
-    Color titleTextFontColor_;
-    Color subtitleTextFontColor_;
-    Color sheetBackgoundColor_;
-    Color dragBarColor_;
-    Color maskColor_;
-    Color closeIconColor_;
-    Color closeIconImageColor_;
-    Color closeIconSymbolColor_;
-    std::string sheetBottom_;
-    std::string sheetType_;
-    int sheetBackgroundBlurStyle_;
-    double sheetNormalScale_;
-    double sheetMaxAgingScale_;
-    uint32_t closeIconSource_ = 0;
+  Dimension sheetRadius_;
+  Dimension titleTextFontSize_;
+  Dimension titleTextMargin_;
+  Dimension subtitleTextFontSize_;
+  Dimension subtitleTextMargin_;
+  Color titleTextFontColor_;
+  Color subtitleTextFontColor_;
+  Color sheetBackgoundColor_;
+  Color dragBarColor_;
+  Color maskColor_;
+  Color closeIconColor_;
+  Color closeIconImageColor_;
+  Color closeIconSymbolColor_;
+  std::string sheetBottom_;
+  std::string sheetType_;
+  int sheetBackgroundBlurStyle_;
+  double sheetNormalScale_;
+  double sheetMaxAgingScale_;
+  uint32_t closeIconSource_ = 0;
 };
 } // namespace OHOS::Ace::NG
 

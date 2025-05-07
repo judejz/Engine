@@ -21,15 +21,15 @@
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT DOMSvgAnimateTransform final : public DOMSvgAnimate {
-    DECLARE_ACE_TYPE(DOMSvgAnimateTransform, DOMSvgAnimate);
+  DECLARE_ACE_TYPE(DOMSvgAnimateTransform, DOMSvgAnimate);
 
 public:
-    DOMSvgAnimateTransform(NodeId nodeId, const std::string& nodeName) : DOMSvgAnimate(nodeId, nodeName) {}
-    ~DOMSvgAnimateTransform() override = default;
+  DOMSvgAnimateTransform(NodeId nodeId, const std::string &nodeName)
+      : DOMSvgAnimate(nodeId, nodeName) {}
+  ~DOMSvgAnimateTransform() override = default;
 
 protected:
-    void PrepareSpecializedComponent() override;
-
+  void PrepareSpecializedComponent() override;
 };
 
 } // namespace OHOS::Ace::Framework

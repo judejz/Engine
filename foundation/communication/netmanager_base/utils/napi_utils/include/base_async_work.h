@@ -32,88 +32,91 @@ namespace OHOS {
 namespace NetManagerStandard {
 class BaseAsyncWork final {
 public:
-    DISALLOW_COPY_AND_MOVE(BaseAsyncWork);
+  DISALLOW_COPY_AND_MOVE(BaseAsyncWork);
 
-    BaseAsyncWork() = delete;
+  BaseAsyncWork() = delete;
 
-    template <class Context, bool (*Executor)(Context *)> static void ExecAsyncWork(napi_env env, void *data)
-    {
-        static_assert(std::is_base_of<BaseContext, Context>::value);
+  template <class Context, bool (*Executor)(Context *)>
+  static void ExecAsyncWork(napi_env env, void *data) {
+    static_assert(std::is_base_of<BaseContext, Context>::value);
 
-        (void)env;
+    (void)env;
 
-        auto context = reinterpret_cast<Context *>(data);
-        if (context == nullptr || Executor == nullptr) {
-            NETMANAGER_BASE_LOGE("context or Executor is nullptr");
-            return;
-        }
-        context->SetExecOK(Executor(context));
-        /* do not have async executor, execOK should be set in sync work */
+    auto context = reinterpret_cast<Context *>(data);
+    if (context == nullptr || Executor == nullptr) {
+      NETMANAGER_BASE_LOGE("context or Executor is nullptr");
+      return;
+    }
+    context->SetExecOK(Executor(context));
+    /* do not have async executor, execOK should be set in sync work */
+  }
+
+  template <class Context, napi_value (*Callback)(Context *)>
+  static void AsyncWorkCallback(napi_env env, napi_status status, void *data) {
+    static_assert(std::is_base_of<BaseContext, Context>::value);
+
+    if ((status != napi_ok) || (data == nullptr)) {
+      return;
+    }
+    auto deleter = [](Context *context) { delete context; };
+    std::unique_ptr<Context, decltype(deleter)> context(
+        static_cast<Context *>(data), deleter);
+    size_t argc = 2;
+    napi_value argv[2] = {nullptr};
+    if (context->IsExecOK()) {
+      argv[0] = NapiUtils::GetUndefined(env);
+
+      if (Callback != nullptr) {
+        argv[1] = Callback(context.get());
+      } else {
+        argv[1] = NapiUtils::GetUndefined(env);
+      }
+      if (argv[1] == nullptr) {
+        NETMANAGER_BASE_LOGE("AsyncWorkName %{public}s createData fail",
+                             context->GetAsyncWorkName().c_str());
+        return;
+      }
+    } else {
+      argv[0] = NapiUtils::CreateErrorMessage(env, context->GetErrorCode(),
+                                              context->GetErrorMessage());
+      if (argv[0] == nullptr) {
+        NETMANAGER_BASE_LOGE("AsyncWorkName %{public}s createErrorMessage fail",
+                             context->GetAsyncWorkName().c_str());
+        return;
+      }
+
+      argv[1] = NapiUtils::GetUndefined(env);
     }
 
-    template <class Context, napi_value (*Callback)(Context *)>
-    static void AsyncWorkCallback(napi_env env, napi_status status, void *data)
-    {
-        static_assert(std::is_base_of<BaseContext, Context>::value);
-
-        if ((status != napi_ok) || (data == nullptr)) {
-            return;
-        }
-        auto deleter = [](Context *context) { delete context; };
-        std::unique_ptr<Context, decltype(deleter)> context(static_cast<Context *>(data), deleter);
-        size_t argc = 2;
-        napi_value argv[2] = {nullptr};
-        if (context->IsExecOK()) {
-            argv[0] = NapiUtils::GetUndefined(env);
-
-            if (Callback != nullptr) {
-                argv[1] = Callback(context.get());
-            } else {
-                argv[1] = NapiUtils::GetUndefined(env);
-            }
-            if (argv[1] == nullptr) {
-                NETMANAGER_BASE_LOGE("AsyncWorkName %{public}s createData fail", context->GetAsyncWorkName().c_str());
-                return;
-            }
-        } else {
-            argv[0] = NapiUtils::CreateErrorMessage(env, context->GetErrorCode(), context->GetErrorMessage());
-            if (argv[0] == nullptr) {
-                NETMANAGER_BASE_LOGE("AsyncWorkName %{public}s createErrorMessage fail",
-                                     context->GetAsyncWorkName().c_str());
-                return;
-            }
-
-            argv[1] = NapiUtils::GetUndefined(env);
-        }
-
-        if (context->GetDeferred() != nullptr) {
-            if (context->IsExecOK()) {
-                napi_resolve_deferred(env, context->GetDeferred(), argv[1]);
-            } else {
-                napi_reject_deferred(env, context->GetDeferred(), argv[0]);
-            }
-            return;
-        }
-
-        napi_value func = context->GetCallback();
-        napi_value undefined = NapiUtils::GetUndefined(env);
-        (void)NapiUtils::CallFunction(env, undefined, func, argc, argv);
+    if (context->GetDeferred() != nullptr) {
+      if (context->IsExecOK()) {
+        napi_resolve_deferred(env, context->GetDeferred(), argv[1]);
+      } else {
+        napi_reject_deferred(env, context->GetDeferred(), argv[0]);
+      }
+      return;
     }
 
-    template <class Context, napi_value (*Callback)(Context *)>
-    static void AsyncWorkCallbackForSystem(napi_env env, napi_status status, void *data)
-    {
-        static_assert(std::is_base_of<BaseContext, Context>::value);
+    napi_value func = context->GetCallback();
+    napi_value undefined = NapiUtils::GetUndefined(env);
+    (void)NapiUtils::CallFunction(env, undefined, func, argc, argv);
+  }
 
-        if ((status != napi_ok) || (data == nullptr)) {
-            return;
-        }
-        auto deleter = [](Context *context) { delete context; };
-        std::unique_ptr<Context, decltype(deleter)> context(static_cast<Context *>(data), deleter);
-        if (Callback != nullptr) {
-            (void)Callback(context.get());
-        }
+  template <class Context, napi_value (*Callback)(Context *)>
+  static void AsyncWorkCallbackForSystem(napi_env env, napi_status status,
+                                         void *data) {
+    static_assert(std::is_base_of<BaseContext, Context>::value);
+
+    if ((status != napi_ok) || (data == nullptr)) {
+      return;
     }
+    auto deleter = [](Context *context) { delete context; };
+    std::unique_ptr<Context, decltype(deleter)> context(
+        static_cast<Context *>(data), deleter);
+    if (Callback != nullptr) {
+      (void)Callback(context.get());
+    }
+  }
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

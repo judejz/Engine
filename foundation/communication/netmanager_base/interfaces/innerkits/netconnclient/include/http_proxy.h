@@ -16,63 +16,52 @@
 #ifndef NETMANAGER_BASE_HTTP_PROXY_H
 #define NETMANAGER_BASE_HTTP_PROXY_H
 
-#include <string>
 #include <list>
 #include <optional>
+#include <string>
 
+#include "netmanager_secure_data.h"
 #include "parcel.h"
 #include "securec.h"
-#include "netmanager_secure_data.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
 class NetConnService;
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 class NET_SYMBOL_VISIBLE HttpProxy final : public Parcelable {
 public:
-    friend class NetConnService;
-    HttpProxy();
-    HttpProxy(std::string host, uint16_t port, const std::list<std::string> &exclusionList);
+  friend class NetConnService;
+  HttpProxy();
+  HttpProxy(std::string host, uint16_t port,
+            const std::list<std::string> &exclusionList);
 
-    [[nodiscard]] std::string GetHost() const;
-    [[nodiscard]] uint16_t GetPort() const;
-    [[nodiscard]] std::list<std::string> GetExclusionList() const;
-    [[nodiscard]] std::string ToString() const;
-    [[nodiscard]] SecureData GetUsername() const;
-    [[nodiscard]] SecureData GetPassword() const;
-    [[nodiscard]] static std::optional<HttpProxy> FromString(const std::string &str);
-    void inline SetHost(std::string &&host)
-    {
-        host_ = host;
-    }
-    void inline SetPort(uint16_t port)
-    {
-        port_ = port;
-    }
-    void inline SetExclusionList(const std::list<std::string> &list)
-    {
-        exclusionList_ = list;
-    }
-    void inline SetUserName(const SecureData &username)
-    {
-        username_ = username;
-    }
-    void inline SetPassword(const SecureData &password)
-    {
-        password_ = password;
-    }
+  [[nodiscard]] std::string GetHost() const;
+  [[nodiscard]] uint16_t GetPort() const;
+  [[nodiscard]] std::list<std::string> GetExclusionList() const;
+  [[nodiscard]] std::string ToString() const;
+  [[nodiscard]] SecureData GetUsername() const;
+  [[nodiscard]] SecureData GetPassword() const;
+  [[nodiscard]] static std::optional<HttpProxy>
+  FromString(const std::string &str);
+  void inline SetHost(std::string &&host) { host_ = host; }
+  void inline SetPort(uint16_t port) { port_ = port; }
+  void inline SetExclusionList(const std::list<std::string> &list) {
+    exclusionList_ = list;
+  }
+  void inline SetUserName(const SecureData &username) { username_ = username; }
+  void inline SetPassword(const SecureData &password) { password_ = password; }
 
-    bool operator==(const HttpProxy &httpProxy) const;
-    bool operator!=(const HttpProxy &httpProxy) const;
-    bool Marshalling(Parcel &parcel) const override;
-    static bool Unmarshalling(Parcel &parcel, HttpProxy &httpProxy);
+  bool operator==(const HttpProxy &httpProxy) const;
+  bool operator!=(const HttpProxy &httpProxy) const;
+  bool Marshalling(Parcel &parcel) const override;
+  static bool Unmarshalling(Parcel &parcel, HttpProxy &httpProxy);
 
 private:
-    std::string host_;
-    uint16_t port_;
-    SecureData username_;
-    SecureData password_;
-    std::list<std::string> exclusionList_;
+  std::string host_;
+  uint16_t port_;
+  SecureData username_;
+  SecureData password_;
+  std::list<std::string> exclusionList_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

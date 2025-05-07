@@ -38,30 +38,30 @@ namespace OHOS::Ace::NG {
 
 class ACE_FORCE_EXPORT AppBarView : public Referenced {
 public:
-    AppBarView() = default;
-    RefPtr<FrameNode> Create(const RefPtr<FrameNode>& stage);
-    void SetVisible(bool visible) {}
-    void SetRowColor(const std::optional<Color>& color) {}
-    void SetContent(const std::string& content) {}
-    void SetFontStyle(Ace::FontStyle fontStyle) {}
-    void SetIconColor(const std::optional<Color>& color) {}
-    void SetStatusBarItemColor(bool isLight);
-    std::optional<RectF> GetAppBarRect();
+  AppBarView() = default;
+  RefPtr<FrameNode> Create(const RefPtr<FrameNode> &stage);
+  void SetVisible(bool visible) {}
+  void SetRowColor(const std::optional<Color> &color) {}
+  void SetContent(const std::string &content) {}
+  void SetFontStyle(Ace::FontStyle fontStyle) {}
+  void SetIconColor(const std::optional<Color> &color) {}
+  void SetStatusBarItemColor(bool isLight);
+  std::optional<RectF> GetAppBarRect();
 
 private:
-    RefPtr<FrameNode> BuildMenuBarRow();
-    RefPtr<FrameNode> BuildMenuBar();
-    RefPtr<FrameNode> BuildButton(bool isMenuButton);
-    RefPtr<FrameNode> BuildIcon(bool isMenuIcon);
-    RefPtr<FrameNode> BuildDivider();
-    void BindMenuCallback(const RefPtr<FrameNode>& menuButton);
-    void BindCloseCallback(const RefPtr<FrameNode>& closeButton);
-    void CreateServicePanel(bool firstTry);
-    void DestroyServicePanel();
-    static void InitUIExtensionNode(const RefPtr<FrameNode>& uiExtNode);
-    int32_t sessionId_ = 0;
+  RefPtr<FrameNode> BuildMenuBarRow();
+  RefPtr<FrameNode> BuildMenuBar();
+  RefPtr<FrameNode> BuildButton(bool isMenuButton);
+  RefPtr<FrameNode> BuildIcon(bool isMenuIcon);
+  RefPtr<FrameNode> BuildDivider();
+  void BindMenuCallback(const RefPtr<FrameNode> &menuButton);
+  void BindCloseCallback(const RefPtr<FrameNode> &closeButton);
+  void CreateServicePanel(bool firstTry);
+  void DestroyServicePanel();
+  static void InitUIExtensionNode(const RefPtr<FrameNode> &uiExtNode);
+  int32_t sessionId_ = 0;
 
-    WeakPtr<FrameNode> atomicService_;
+  WeakPtr<FrameNode> atomicService_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_APP_BAR_VIEW_H

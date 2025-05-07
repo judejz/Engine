@@ -23,57 +23,51 @@
 namespace OHOS::Ace::Framework {
 class JSXComponentController : public Referenced {
 public:
-    JSXComponentController() = default;
-    ~JSXComponentController() override = default;
+  JSXComponentController() = default;
+  ~JSXComponentController() override = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void Constructor(const JSCallbackInfo& args);
-    static void Destructor(JSXComponentController* xcomponentController);
+  static void JSBind(BindingTarget globalObj);
+  static void Constructor(const JSCallbackInfo &args);
+  static void Destructor(JSXComponentController *xcomponentController);
 
-    void GetSurfaceId(const JSCallbackInfo& args);
-    void SetSurfaceConfig(const JSCallbackInfo& args);
+  void GetSurfaceId(const JSCallbackInfo &args);
+  void SetSurfaceConfig(const JSCallbackInfo &args);
 
-    void GetXComponentContext(const JSCallbackInfo& args)
-    {
-        args.SetReturnValue(renderContext_.Lock());
-    }
+  void GetXComponentContext(const JSCallbackInfo &args) {
+    args.SetReturnValue(renderContext_.Lock());
+  }
 
-    void SetXComponentContext(const JSRef<JSVal>& renderContext)
-    {
-        renderContext_ = renderContext;
-    }
+  void SetXComponentContext(const JSRef<JSVal> &renderContext) {
+    renderContext_ = renderContext;
+  }
 
-    void GetXComponentSurfaceRect(const JSCallbackInfo& args);
+  void GetXComponentSurfaceRect(const JSCallbackInfo &args);
 
-    void SetXComponentSurfaceRect(const JSCallbackInfo& args);
+  void SetXComponentSurfaceRect(const JSCallbackInfo &args);
 
-    std::shared_ptr<InnerXComponentController> GetController() const
-    {
-        return xcomponentController_;
-    }
+  std::shared_ptr<InnerXComponentController> GetController() const {
+    return xcomponentController_;
+  }
 
-    void SetController(const std::shared_ptr<InnerXComponentController>& xcomponentController)
-    {
-        xcomponentController_ = xcomponentController;
-    }
+  void SetController(
+      const std::shared_ptr<InnerXComponentController> &xcomponentController) {
+    xcomponentController_ = xcomponentController;
+  }
 
-    void SetInstanceId(int32_t id)
-    {
-        instanceId_ = id;
-    }
+  void SetInstanceId(int32_t id) { instanceId_ = id; }
 
-    void StartImageAnalyzer(const JSCallbackInfo& args);
-    void StopImageAnalyzer(const JSCallbackInfo& args);
+  void StartImageAnalyzer(const JSCallbackInfo &args);
+  void StopImageAnalyzer(const JSCallbackInfo &args);
 
-    void SetXComponentSurfaceRotation(const JSCallbackInfo& args);
-    void GetXComponentSurfaceRotation(const JSCallbackInfo& args);
+  void SetXComponentSurfaceRotation(const JSCallbackInfo &args);
+  void GetXComponentSurfaceRotation(const JSCallbackInfo &args);
 
 private:
-    int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
-    std::shared_ptr<InnerXComponentController> xcomponentController_;
-    JSWeak<JSVal> renderContext_;
-    bool isImageAnalyzing_ = false;
-    ACE_DISALLOW_COPY_AND_MOVE(JSXComponentController);
+  int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
+  std::shared_ptr<InnerXComponentController> xcomponentController_;
+  JSWeak<JSVal> renderContext_;
+  bool isImageAnalyzing_ = false;
+  ACE_DISALLOW_COPY_AND_MOVE(JSXComponentController);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_XCOMPONENT_CONTROLLER_H

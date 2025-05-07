@@ -58,158 +58,171 @@ constexpr Dimension NEGATIVE_BLANK_MIN(-10.0f);
 
 class BlankTestNg : public testing::Test {
 public:
-    static void SetUpTestSuite()
-    {
-        MockPipelineContext::SetUp();
-    }
+  static void SetUpTestSuite() { MockPipelineContext::SetUp(); }
 
-    static void TearDownTestSuite()
-    {
-        MockPipelineContext::TearDown();
-    }
+  static void TearDownTestSuite() { MockPipelineContext::TearDown(); }
 
 protected:
-    std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>> CreateRow();
-    std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>> CreateColumn();
-    std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>> CreateFlexRow();
-    std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>> CreateFlexColumn();
-    PaddingProperty CreatePadding(float left, float top, float right, float bottom);
+  std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>> CreateRow();
+  std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>> CreateColumn();
+  std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>> CreateFlexRow();
+  std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>> CreateFlexColumn();
+  PaddingProperty CreatePadding(float left, float top, float right,
+                                float bottom);
 };
 
-std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>> BlankTestNg::CreateRow()
-{
-    auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto rowFrameNode =
-        FrameNode::CreateFrameNode(V2::ROW_ETS_TAG, nodeId, AceType::MakeRefPtr<LinearLayoutPattern>(false));
-    EXPECT_NE(rowFrameNode, nullptr);
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    EXPECT_NE(geometryNode, nullptr);
-    RefPtr<LayoutWrapperNode> layoutWrapper =
-        AceType::MakeRefPtr<LayoutWrapperNode>(rowFrameNode, geometryNode, rowFrameNode->GetLayoutProperty());
+std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>>
+BlankTestNg::CreateRow() {
+  auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
+  auto rowFrameNode = FrameNode::CreateFrameNode(
+      V2::ROW_ETS_TAG, nodeId, AceType::MakeRefPtr<LinearLayoutPattern>(false));
+  EXPECT_NE(rowFrameNode, nullptr);
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  EXPECT_NE(geometryNode, nullptr);
+  RefPtr<LayoutWrapperNode> layoutWrapper =
+      AceType::MakeRefPtr<LayoutWrapperNode>(rowFrameNode, geometryNode,
+                                             rowFrameNode->GetLayoutProperty());
 
-    auto rowLayoutPattern = rowFrameNode->GetPattern<LinearLayoutPattern>();
-    EXPECT_NE(rowLayoutPattern, nullptr);
-    auto rowLayoutProperty = rowLayoutPattern->GetLayoutProperty<LinearLayoutProperty>();
-    EXPECT_NE(rowLayoutProperty, nullptr);
+  auto rowLayoutPattern = rowFrameNode->GetPattern<LinearLayoutPattern>();
+  EXPECT_NE(rowLayoutPattern, nullptr);
+  auto rowLayoutProperty =
+      rowLayoutPattern->GetLayoutProperty<LinearLayoutProperty>();
+  EXPECT_NE(rowLayoutProperty, nullptr);
 
-    layoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
-        CalcSize(CalcLength(FULL_SCREEN_WIDTH), CalcLength(ROW_HEIGHT)));
-    LayoutConstraintF parentLayoutConstraint;
-    parentLayoutConstraint.maxSize = CONTAINER_SIZE;
-    parentLayoutConstraint.percentReference = CONTAINER_SIZE;
+  layoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
+      CalcSize(CalcLength(FULL_SCREEN_WIDTH), CalcLength(ROW_HEIGHT)));
+  LayoutConstraintF parentLayoutConstraint;
+  parentLayoutConstraint.maxSize = CONTAINER_SIZE;
+  parentLayoutConstraint.percentReference = CONTAINER_SIZE;
 
-    PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
-    layoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
-    layoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(parentLayoutConstraint);
-    layoutWrapper->GetLayoutProperty()->UpdateContentConstraint();
+  PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
+  layoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
+  layoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(
+      parentLayoutConstraint);
+  layoutWrapper->GetLayoutProperty()->UpdateContentConstraint();
 
-    return { rowFrameNode, layoutWrapper };
+  return {rowFrameNode, layoutWrapper};
 }
 
-std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>> BlankTestNg::CreateColumn()
-{
-    auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto columnFrameNode =
-        FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG, nodeId, AceType::MakeRefPtr<LinearLayoutPattern>(true));
-    EXPECT_NE(columnFrameNode, nullptr);
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    EXPECT_NE(geometryNode, nullptr);
-    RefPtr<LayoutWrapperNode> layoutWrapper =
-        AceType::MakeRefPtr<LayoutWrapperNode>(columnFrameNode, geometryNode, columnFrameNode->GetLayoutProperty());
+std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>>
+BlankTestNg::CreateColumn() {
+  auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
+  auto columnFrameNode = FrameNode::CreateFrameNode(
+      V2::COLUMN_ETS_TAG, nodeId,
+      AceType::MakeRefPtr<LinearLayoutPattern>(true));
+  EXPECT_NE(columnFrameNode, nullptr);
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  EXPECT_NE(geometryNode, nullptr);
+  RefPtr<LayoutWrapperNode> layoutWrapper =
+      AceType::MakeRefPtr<LayoutWrapperNode>(
+          columnFrameNode, geometryNode, columnFrameNode->GetLayoutProperty());
 
-    auto columnLayoutPattern = columnFrameNode->GetPattern<LinearLayoutPattern>();
-    EXPECT_NE(columnLayoutPattern, nullptr);
-    auto rowLayoutProperty = columnLayoutPattern->GetLayoutProperty<LinearLayoutProperty>();
-    EXPECT_NE(rowLayoutProperty, nullptr);
+  auto columnLayoutPattern = columnFrameNode->GetPattern<LinearLayoutPattern>();
+  EXPECT_NE(columnLayoutPattern, nullptr);
+  auto rowLayoutProperty =
+      columnLayoutPattern->GetLayoutProperty<LinearLayoutProperty>();
+  EXPECT_NE(rowLayoutProperty, nullptr);
 
-    layoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
-        CalcSize(CalcLength(FULL_SCREEN_WIDTH), CalcLength(COLUMN_HEIGHT)));
-    LayoutConstraintF parentLayoutConstraint;
-    parentLayoutConstraint.maxSize = CONTAINER_SIZE;
-    parentLayoutConstraint.percentReference = CONTAINER_SIZE;
+  layoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
+      CalcSize(CalcLength(FULL_SCREEN_WIDTH), CalcLength(COLUMN_HEIGHT)));
+  LayoutConstraintF parentLayoutConstraint;
+  parentLayoutConstraint.maxSize = CONTAINER_SIZE;
+  parentLayoutConstraint.percentReference = CONTAINER_SIZE;
 
-    PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
-    layoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
-    layoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(parentLayoutConstraint);
-    layoutWrapper->GetLayoutProperty()->UpdateContentConstraint();
+  PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
+  layoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
+  layoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(
+      parentLayoutConstraint);
+  layoutWrapper->GetLayoutProperty()->UpdateContentConstraint();
 
-    return { columnFrameNode, layoutWrapper };
+  return {columnFrameNode, layoutWrapper};
 }
 
-std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>> BlankTestNg::CreateFlexRow()
-{
-    auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto rowFrameNode =
-        FrameNode::CreateFrameNode(V2::FLEX_ETS_TAG, nodeId, AceType::MakeRefPtr<LinearLayoutPattern>(false));
-    EXPECT_NE(rowFrameNode, nullptr);
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    EXPECT_NE(geometryNode, nullptr);
-    RefPtr<LayoutWrapperNode> layoutWrapper =
-        AceType::MakeRefPtr<LayoutWrapperNode>(rowFrameNode, geometryNode, rowFrameNode->GetLayoutProperty());
-    auto rowLayoutPattern = rowFrameNode->GetPattern<LinearLayoutPattern>();
-    EXPECT_NE(rowLayoutPattern, nullptr);
-    auto rowLayoutProperty = rowLayoutPattern->GetLayoutProperty<LinearLayoutProperty>();
-    EXPECT_NE(rowLayoutProperty, nullptr);
-    rowLayoutProperty->UpdateFlexDirection(FlexDirection::ROW);
-    rowLayoutProperty->UpdateCrossAxisAlign(FlexAlign::CENTER);
-    auto rowLayoutAlgorithm = rowLayoutPattern->CreateLayoutAlgorithm();
-    EXPECT_NE(rowLayoutAlgorithm, nullptr);
-    layoutWrapper->SetLayoutAlgorithm(AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(rowLayoutAlgorithm));
-    layoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
-        CalcSize(CalcLength(FULL_SCREEN_WIDTH), CalcLength(ROW_HEIGHT)));
-    LayoutConstraintF parentLayoutConstraint;
-    parentLayoutConstraint.maxSize = CONTAINER_SIZE;
-    parentLayoutConstraint.percentReference = CONTAINER_SIZE;
+std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>>
+BlankTestNg::CreateFlexRow() {
+  auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
+  auto rowFrameNode = FrameNode::CreateFrameNode(
+      V2::FLEX_ETS_TAG, nodeId,
+      AceType::MakeRefPtr<LinearLayoutPattern>(false));
+  EXPECT_NE(rowFrameNode, nullptr);
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  EXPECT_NE(geometryNode, nullptr);
+  RefPtr<LayoutWrapperNode> layoutWrapper =
+      AceType::MakeRefPtr<LayoutWrapperNode>(rowFrameNode, geometryNode,
+                                             rowFrameNode->GetLayoutProperty());
+  auto rowLayoutPattern = rowFrameNode->GetPattern<LinearLayoutPattern>();
+  EXPECT_NE(rowLayoutPattern, nullptr);
+  auto rowLayoutProperty =
+      rowLayoutPattern->GetLayoutProperty<LinearLayoutProperty>();
+  EXPECT_NE(rowLayoutProperty, nullptr);
+  rowLayoutProperty->UpdateFlexDirection(FlexDirection::ROW);
+  rowLayoutProperty->UpdateCrossAxisAlign(FlexAlign::CENTER);
+  auto rowLayoutAlgorithm = rowLayoutPattern->CreateLayoutAlgorithm();
+  EXPECT_NE(rowLayoutAlgorithm, nullptr);
+  layoutWrapper->SetLayoutAlgorithm(
+      AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(
+          rowLayoutAlgorithm));
+  layoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
+      CalcSize(CalcLength(FULL_SCREEN_WIDTH), CalcLength(ROW_HEIGHT)));
+  LayoutConstraintF parentLayoutConstraint;
+  parentLayoutConstraint.maxSize = CONTAINER_SIZE;
+  parentLayoutConstraint.percentReference = CONTAINER_SIZE;
 
-    PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
-    layoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
-    layoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(parentLayoutConstraint);
-    layoutWrapper->GetLayoutProperty()->UpdateContentConstraint();
+  PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
+  layoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
+  layoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(
+      parentLayoutConstraint);
+  layoutWrapper->GetLayoutProperty()->UpdateContentConstraint();
 
-    return { rowFrameNode, layoutWrapper };
+  return {rowFrameNode, layoutWrapper};
 }
 
-std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>> BlankTestNg::CreateFlexColumn()
-{
-    auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto columnFrameNode =
-        FrameNode::CreateFrameNode(V2::FLEX_ETS_TAG, nodeId, AceType::MakeRefPtr<LinearLayoutPattern>(true));
-    EXPECT_NE(columnFrameNode, nullptr);
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    EXPECT_NE(geometryNode, nullptr);
-    RefPtr<LayoutWrapperNode> layoutWrapper =
-        AceType::MakeRefPtr<LayoutWrapperNode>(columnFrameNode, geometryNode, columnFrameNode->GetLayoutProperty());
-    auto columnLayoutPattern = columnFrameNode->GetPattern<LinearLayoutPattern>();
-    EXPECT_NE(columnLayoutPattern, nullptr);
-    auto columnLayoutProperty = columnLayoutPattern->GetLayoutProperty<LinearLayoutProperty>();
-    EXPECT_NE(columnLayoutProperty, nullptr);
-    columnLayoutProperty->UpdateFlexDirection(FlexDirection::COLUMN);
-    columnLayoutProperty->UpdateCrossAxisAlign(FlexAlign::CENTER);
-    auto columnLayoutAlgorithm = columnLayoutPattern->CreateLayoutAlgorithm();
-    EXPECT_NE(columnLayoutAlgorithm, nullptr);
-    layoutWrapper->SetLayoutAlgorithm(AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(columnLayoutAlgorithm));
-    layoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
-        CalcSize(CalcLength(FULL_SCREEN_WIDTH), CalcLength(COLUMN_HEIGHT)));
-    LayoutConstraintF parentLayoutConstraint;
-    parentLayoutConstraint.maxSize = CONTAINER_SIZE;
-    parentLayoutConstraint.percentReference = CONTAINER_SIZE;
+std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>>
+BlankTestNg::CreateFlexColumn() {
+  auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
+  auto columnFrameNode = FrameNode::CreateFrameNode(
+      V2::FLEX_ETS_TAG, nodeId, AceType::MakeRefPtr<LinearLayoutPattern>(true));
+  EXPECT_NE(columnFrameNode, nullptr);
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  EXPECT_NE(geometryNode, nullptr);
+  RefPtr<LayoutWrapperNode> layoutWrapper =
+      AceType::MakeRefPtr<LayoutWrapperNode>(
+          columnFrameNode, geometryNode, columnFrameNode->GetLayoutProperty());
+  auto columnLayoutPattern = columnFrameNode->GetPattern<LinearLayoutPattern>();
+  EXPECT_NE(columnLayoutPattern, nullptr);
+  auto columnLayoutProperty =
+      columnLayoutPattern->GetLayoutProperty<LinearLayoutProperty>();
+  EXPECT_NE(columnLayoutProperty, nullptr);
+  columnLayoutProperty->UpdateFlexDirection(FlexDirection::COLUMN);
+  columnLayoutProperty->UpdateCrossAxisAlign(FlexAlign::CENTER);
+  auto columnLayoutAlgorithm = columnLayoutPattern->CreateLayoutAlgorithm();
+  EXPECT_NE(columnLayoutAlgorithm, nullptr);
+  layoutWrapper->SetLayoutAlgorithm(
+      AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(
+          columnLayoutAlgorithm));
+  layoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
+      CalcSize(CalcLength(FULL_SCREEN_WIDTH), CalcLength(COLUMN_HEIGHT)));
+  LayoutConstraintF parentLayoutConstraint;
+  parentLayoutConstraint.maxSize = CONTAINER_SIZE;
+  parentLayoutConstraint.percentReference = CONTAINER_SIZE;
 
-    PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
-    layoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
-    layoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(parentLayoutConstraint);
-    layoutWrapper->GetLayoutProperty()->UpdateContentConstraint();
+  PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
+  layoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
+  layoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(
+      parentLayoutConstraint);
+  layoutWrapper->GetLayoutProperty()->UpdateContentConstraint();
 
-    return { columnFrameNode, layoutWrapper };
+  return {columnFrameNode, layoutWrapper};
 }
 
-PaddingProperty BlankTestNg::CreatePadding(float left, float top, float right, float bottom)
-{
-    PaddingProperty padding;
-    padding.left = CalcLength(left);
-    padding.right = CalcLength(right);
-    padding.top = CalcLength(top);
-    padding.bottom = CalcLength(bottom);
-    return padding;
+PaddingProperty BlankTestNg::CreatePadding(float left, float top, float right,
+                                           float bottom) {
+  PaddingProperty padding;
+  padding.left = CalcLength(left);
+  padding.right = CalcLength(right);
+  padding.top = CalcLength(top);
+  padding.bottom = CalcLength(bottom);
+  return padding;
 }
 
 /**
@@ -218,21 +231,24 @@ PaddingProperty BlankTestNg::CreatePadding(float left, float top, float right, f
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(BlankTestNg, BlankFrameNodeCreator001, TestSize.Level1)
-{
-    std::vector<int32_t> platformVersions = { PLATFORM_VERSION_9, PLATFORM_VERSION_10 };
-    for (int platformVersion : platformVersions) {
-        PipelineBase::GetCurrentContext()->SetMinPlatformVersion(platformVersion);
-        BlankModelNG blank;
-        blank.Create();
-        blank.SetBlankMin(BLANK_MIN);
+HWTEST_F(BlankTestNg, BlankFrameNodeCreator001, TestSize.Level1) {
+  std::vector<int32_t> platformVersions = {PLATFORM_VERSION_9,
+                                           PLATFORM_VERSION_10};
+  for (int platformVersion : platformVersions) {
+    PipelineBase::GetCurrentContext()->SetMinPlatformVersion(platformVersion);
+    BlankModelNG blank;
+    blank.Create();
+    blank.SetBlankMin(BLANK_MIN);
 
-        auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-        EXPECT_NE(frameNode, nullptr);
-        auto blankLayoutProperty = frameNode->GetLayoutProperty<BlankLayoutProperty>();
-        EXPECT_NE(blankLayoutProperty, nullptr);
-        EXPECT_EQ(blankLayoutProperty->GetMinSize().value_or(Dimension()), BLANK_MIN);
-    }
+    auto frameNode = AceType::DynamicCast<FrameNode>(
+        ViewStackProcessor::GetInstance()->Finish());
+    EXPECT_NE(frameNode, nullptr);
+    auto blankLayoutProperty =
+        frameNode->GetLayoutProperty<BlankLayoutProperty>();
+    EXPECT_NE(blankLayoutProperty, nullptr);
+    EXPECT_EQ(blankLayoutProperty->GetMinSize().value_or(Dimension()),
+              BLANK_MIN);
+  }
 }
 
 /**
@@ -241,21 +257,25 @@ HWTEST_F(BlankTestNg, BlankFrameNodeCreator001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(BlankTestNg, BlankFrameNodeCreator002, TestSize.Level1)
-{
-    std::vector<int32_t> platformVersions = { PLATFORM_VERSION_9, PLATFORM_VERSION_10 };
-    for (int platformVersion : platformVersions) {
-        PipelineBase::GetCurrentContext()->SetMinPlatformVersion(platformVersion);
-        BlankModelNG blank;
-        blank.Create();
-        blank.SetBlankMin(NEGATIVE_BLANK_MIN);
+HWTEST_F(BlankTestNg, BlankFrameNodeCreator002, TestSize.Level1) {
+  std::vector<int32_t> platformVersions = {PLATFORM_VERSION_9,
+                                           PLATFORM_VERSION_10};
+  for (int platformVersion : platformVersions) {
+    PipelineBase::GetCurrentContext()->SetMinPlatformVersion(platformVersion);
+    BlankModelNG blank;
+    blank.Create();
+    blank.SetBlankMin(NEGATIVE_BLANK_MIN);
 
-        auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-        EXPECT_NE(frameNode, nullptr);
-        auto blankLayoutProperty = frameNode->GetLayoutProperty<BlankLayoutProperty>();
-        EXPECT_NE(blankLayoutProperty, nullptr);
-        EXPECT_EQ(blankLayoutProperty->GetMinSize().value_or(Dimension()).ConvertToVp(),Dimension().ConvertToVp());
-    }
+    auto frameNode = AceType::DynamicCast<FrameNode>(
+        ViewStackProcessor::GetInstance()->Finish());
+    EXPECT_NE(frameNode, nullptr);
+    auto blankLayoutProperty =
+        frameNode->GetLayoutProperty<BlankLayoutProperty>();
+    EXPECT_NE(blankLayoutProperty, nullptr);
+    EXPECT_EQ(
+        blankLayoutProperty->GetMinSize().value_or(Dimension()).ConvertToVp(),
+        Dimension().ConvertToVp());
+  }
 }
 
 /**
@@ -264,28 +284,30 @@ HWTEST_F(BlankTestNg, BlankFrameNodeCreator002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(BlankTestNg, BlankFrameNodeCreator003, TestSize.Level1)
-{
-    std::vector<int32_t> platformVersions = { PLATFORM_VERSION_9, PLATFORM_VERSION_10 };
-    for (int platformVersion : platformVersions) {
-        PipelineBase::GetCurrentContext()->SetMinPlatformVersion(platformVersion);
-        BlankModelNG blank;
-        blank.Create();
-        blank.SetHeight(SMALL_BLANK_HEIGHT);
+HWTEST_F(BlankTestNg, BlankFrameNodeCreator003, TestSize.Level1) {
+  std::vector<int32_t> platformVersions = {PLATFORM_VERSION_9,
+                                           PLATFORM_VERSION_10};
+  for (int platformVersion : platformVersions) {
+    PipelineBase::GetCurrentContext()->SetMinPlatformVersion(platformVersion);
+    BlankModelNG blank;
+    blank.Create();
+    blank.SetHeight(SMALL_BLANK_HEIGHT);
 
-        auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-        EXPECT_NE(frameNode, nullptr);
-        auto blankLayoutProperty = frameNode->GetLayoutProperty<BlankLayoutProperty>();
-        EXPECT_NE(blankLayoutProperty, nullptr);
-        EXPECT_EQ(blankLayoutProperty->GetHeight(), SMALL_BLANK_HEIGHT);
+    auto frameNode = AceType::DynamicCast<FrameNode>(
+        ViewStackProcessor::GetInstance()->Finish());
+    EXPECT_NE(frameNode, nullptr);
+    auto blankLayoutProperty =
+        frameNode->GetLayoutProperty<BlankLayoutProperty>();
+    EXPECT_NE(blankLayoutProperty, nullptr);
+    EXPECT_EQ(blankLayoutProperty->GetHeight(), SMALL_BLANK_HEIGHT);
 
-        auto blankPattern = frameNode->GetPattern<BlankPattern>();
-        EXPECT_NE(blankPattern, nullptr);
-        blankPattern->BeforeCreateLayoutWrapper();
-        blankPattern->DumpInfo();
-        auto layoutProperty = blankPattern->CreateLayoutProperty();
-        EXPECT_NE(layoutProperty, nullptr);
-    }
+    auto blankPattern = frameNode->GetPattern<BlankPattern>();
+    EXPECT_NE(blankPattern, nullptr);
+    blankPattern->BeforeCreateLayoutWrapper();
+    blankPattern->DumpInfo();
+    auto layoutProperty = blankPattern->CreateLayoutProperty();
+    EXPECT_NE(layoutProperty, nullptr);
+  }
 }
 
 /**
@@ -294,66 +316,80 @@ HWTEST_F(BlankTestNg, BlankFrameNodeCreator003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(BlankTestNg, BlankPatternTest001, TestSize.Level1)
-{
-    std::vector<int32_t> platformVersions = { PLATFORM_VERSION_9, PLATFORM_VERSION_10 };
-    for (int platformVersion : platformVersions) {
-        PipelineBase::GetCurrentContext()->SetMinPlatformVersion(platformVersion);
-        auto row = CreateRow();
-        auto rowFrameNode = row.first;
-        EXPECT_NE(rowFrameNode, nullptr);
-        auto rowLayoutWrapper = row.second;
+HWTEST_F(BlankTestNg, BlankPatternTest001, TestSize.Level1) {
+  std::vector<int32_t> platformVersions = {PLATFORM_VERSION_9,
+                                           PLATFORM_VERSION_10};
+  for (int platformVersion : platformVersions) {
+    PipelineBase::GetCurrentContext()->SetMinPlatformVersion(platformVersion);
+    auto row = CreateRow();
+    auto rowFrameNode = row.first;
+    EXPECT_NE(rowFrameNode, nullptr);
+    auto rowLayoutWrapper = row.second;
 
-        auto childLayoutConstraint = rowLayoutWrapper->GetLayoutProperty()->CreateChildConstraint();
-        childLayoutConstraint.maxSize = CONTAINER_SIZE;
-        childLayoutConstraint.minSize = SizeF(ZERO, ZERO);
+    auto childLayoutConstraint =
+        rowLayoutWrapper->GetLayoutProperty()->CreateChildConstraint();
+    childLayoutConstraint.maxSize = CONTAINER_SIZE;
+    childLayoutConstraint.minSize = SizeF(ZERO, ZERO);
 
-        // create child
-        BlankModelNG blank;
-        blank.Create();
-        blank.SetBlankMin(BLANK_MIN);
-        blank.SetHeight(SMALL_BLANK_HEIGHT);
-        auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-        EXPECT_EQ(frameNode->GetTag(), V2::BLANK_ETS_TAG);
-        EXPECT_NE(frameNode, nullptr);
-        auto blankLayoutProperty = frameNode->GetLayoutProperty<BlankLayoutProperty>();
-        EXPECT_NE(blankLayoutProperty, nullptr);
-        auto blankPattern = frameNode->GetPattern<BlankPattern>();
-        EXPECT_NE(blankPattern, nullptr);
-        RefPtr<GeometryNode> firstGeometryNode = AceType::MakeRefPtr<GeometryNode>();
-        RefPtr<LayoutWrapperNode> firstLayoutWrapper =
-            AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, firstGeometryNode, frameNode->GetLayoutProperty());
-        firstLayoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(childLayoutConstraint);
-        firstLayoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
-            CalcSize(CalcLength(SMALL_ITEM_WIDTH), CalcLength(SMALL_ITEM_HEIGHT)));
-        PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
-        firstLayoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
-        auto blankLayoutAlgorithm = frameNode->GetPattern<BlankPattern>()->CreateLayoutAlgorithm();
-        EXPECT_NE(blankLayoutAlgorithm, nullptr);
-        firstLayoutWrapper->SetLayoutAlgorithm(
-            AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(blankLayoutAlgorithm));
+    // create child
+    BlankModelNG blank;
+    blank.Create();
+    blank.SetBlankMin(BLANK_MIN);
+    blank.SetHeight(SMALL_BLANK_HEIGHT);
+    auto frameNode = AceType::DynamicCast<FrameNode>(
+        ViewStackProcessor::GetInstance()->Finish());
+    EXPECT_EQ(frameNode->GetTag(), V2::BLANK_ETS_TAG);
+    EXPECT_NE(frameNode, nullptr);
+    auto blankLayoutProperty =
+        frameNode->GetLayoutProperty<BlankLayoutProperty>();
+    EXPECT_NE(blankLayoutProperty, nullptr);
+    auto blankPattern = frameNode->GetPattern<BlankPattern>();
+    EXPECT_NE(blankPattern, nullptr);
+    RefPtr<GeometryNode> firstGeometryNode =
+        AceType::MakeRefPtr<GeometryNode>();
+    RefPtr<LayoutWrapperNode> firstLayoutWrapper =
+        AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, firstGeometryNode,
+                                               frameNode->GetLayoutProperty());
+    firstLayoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(
+        childLayoutConstraint);
+    firstLayoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
+        CalcSize(CalcLength(SMALL_ITEM_WIDTH), CalcLength(SMALL_ITEM_HEIGHT)));
+    PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
+    firstLayoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
+    auto blankLayoutAlgorithm =
+        frameNode->GetPattern<BlankPattern>()->CreateLayoutAlgorithm();
+    EXPECT_NE(blankLayoutAlgorithm, nullptr);
+    firstLayoutWrapper->SetLayoutAlgorithm(
+        AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(
+            blankLayoutAlgorithm));
 
-        rowFrameNode->AddChild(frameNode);
-        rowLayoutWrapper->AppendChild(firstLayoutWrapper);
-        blankPattern->OnMountToParentDone();
-        auto parent = frameNode->GetParent();
-        EXPECT_EQ(parent->GetTag(), V2::ROW_ETS_TAG);
-        blankPattern->BeforeCreateLayoutWrapper();
-        LinearLayoutUtils::Measure(AccessibilityManager::RawPtr(rowLayoutWrapper), false);
-        LinearLayoutUtils::Layout(
-            AccessibilityManager::RawPtr(rowLayoutWrapper), false, FlexAlign::FLEX_START, FlexAlign::FLEX_START);
+    rowFrameNode->AddChild(frameNode);
+    rowLayoutWrapper->AppendChild(firstLayoutWrapper);
+    blankPattern->OnMountToParentDone();
+    auto parent = frameNode->GetParent();
+    EXPECT_EQ(parent->GetTag(), V2::ROW_ETS_TAG);
+    blankPattern->BeforeCreateLayoutWrapper();
+    LinearLayoutUtils::Measure(AccessibilityManager::RawPtr(rowLayoutWrapper),
+                               false);
+    LinearLayoutUtils::Layout(AccessibilityManager::RawPtr(rowLayoutWrapper),
+                              false, FlexAlign::FLEX_START,
+                              FlexAlign::FLEX_START);
 
-        EXPECT_EQ(firstLayoutWrapper->GetGeometryNode()->GetFrameSize(), SMALL_ITEM_SIZE);
-        EXPECT_EQ(firstLayoutWrapper->GetGeometryNode()->GetFrameOffset(), ORIGIN_POINT);
+    EXPECT_EQ(firstLayoutWrapper->GetGeometryNode()->GetFrameSize(),
+              SMALL_ITEM_SIZE);
+    EXPECT_EQ(firstLayoutWrapper->GetGeometryNode()->GetFrameOffset(),
+              ORIGIN_POINT);
 
-        blankLayoutProperty->UpdateHeight(LARGE_BLANK_HEIGHT);
-        blankPattern->OnModifyDone();
-        blankPattern->OnMountToParentDone();
+    blankLayoutProperty->UpdateHeight(LARGE_BLANK_HEIGHT);
+    blankPattern->OnModifyDone();
+    blankPattern->OnMountToParentDone();
 
-        LinearLayoutUtils::Measure(AccessibilityManager::RawPtr(rowLayoutWrapper), false);
-        LinearLayoutUtils::Layout(
-            AccessibilityManager::RawPtr(rowLayoutWrapper), false, FlexAlign::FLEX_START, FlexAlign::FLEX_START);
-    }
+    LinearLayoutUtils::Measure(AccessibilityManager::RawPtr(rowLayoutWrapper),
+                               false);
+    LinearLayoutUtils::Layout(AccessibilityManager::RawPtr(rowLayoutWrapper),
+                              false, FlexAlign::FLEX_START,
+                              FlexAlign::FLEX_START);
+  }
 }
 
 /**
@@ -362,57 +398,69 @@ HWTEST_F(BlankTestNg, BlankPatternTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(BlankTestNg, BlankPatternTest002, TestSize.Level1)
-{
-    auto column = CreateColumn();
-    auto columnFrameNode = column.first;
-    auto columnLayoutWrapper = column.second;
+HWTEST_F(BlankTestNg, BlankPatternTest002, TestSize.Level1) {
+  auto column = CreateColumn();
+  auto columnFrameNode = column.first;
+  auto columnLayoutWrapper = column.second;
 
-    auto childLayoutConstraint = columnLayoutWrapper->GetLayoutProperty()->CreateChildConstraint();
-    childLayoutConstraint.maxSize = CONTAINER_SIZE;
-    childLayoutConstraint.minSize = SizeF(ZERO, ZERO);
+  auto childLayoutConstraint =
+      columnLayoutWrapper->GetLayoutProperty()->CreateChildConstraint();
+  childLayoutConstraint.maxSize = CONTAINER_SIZE;
+  childLayoutConstraint.minSize = SizeF(ZERO, ZERO);
 
-    BlankModelNG blank;
-    blank.Create();
-    blank.SetBlankMin(BLANK_MIN);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(frameNode, nullptr);
-    auto blankLayoutProperty = frameNode->GetLayoutProperty<BlankLayoutProperty>();
-    EXPECT_NE(blankLayoutProperty, nullptr);
-    auto blankPattern = frameNode->GetPattern<BlankPattern>();
-    EXPECT_NE(blankPattern, nullptr);
-    RefPtr<GeometryNode> firstGeometryNode = AceType::MakeRefPtr<GeometryNode>();
-    RefPtr<LayoutWrapperNode> firstLayoutWrapper =
-        AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, firstGeometryNode, frameNode->GetLayoutProperty());
-    firstLayoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(childLayoutConstraint);
-    firstLayoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
-        CalcSize(CalcLength(SMALL_ITEM_WIDTH), CalcLength(SMALL_ITEM_HEIGHT)));
-    PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
-    firstLayoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
-    auto blankLayoutAlgorithm = frameNode->GetPattern<BlankPattern>()->CreateLayoutAlgorithm();
-    EXPECT_NE(blankLayoutAlgorithm, nullptr);
-    firstLayoutWrapper->SetLayoutAlgorithm(
-        AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(blankLayoutAlgorithm));
-    columnFrameNode->AddChild(frameNode);
-    columnLayoutWrapper->AppendChild(firstLayoutWrapper);
+  BlankModelNG blank;
+  blank.Create();
+  blank.SetBlankMin(BLANK_MIN);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(frameNode, nullptr);
+  auto blankLayoutProperty =
+      frameNode->GetLayoutProperty<BlankLayoutProperty>();
+  EXPECT_NE(blankLayoutProperty, nullptr);
+  auto blankPattern = frameNode->GetPattern<BlankPattern>();
+  EXPECT_NE(blankPattern, nullptr);
+  RefPtr<GeometryNode> firstGeometryNode = AceType::MakeRefPtr<GeometryNode>();
+  RefPtr<LayoutWrapperNode> firstLayoutWrapper =
+      AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, firstGeometryNode,
+                                             frameNode->GetLayoutProperty());
+  firstLayoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(
+      childLayoutConstraint);
+  firstLayoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
+      CalcSize(CalcLength(SMALL_ITEM_WIDTH), CalcLength(SMALL_ITEM_HEIGHT)));
+  PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
+  firstLayoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
+  auto blankLayoutAlgorithm =
+      frameNode->GetPattern<BlankPattern>()->CreateLayoutAlgorithm();
+  EXPECT_NE(blankLayoutAlgorithm, nullptr);
+  firstLayoutWrapper->SetLayoutAlgorithm(
+      AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(
+          blankLayoutAlgorithm));
+  columnFrameNode->AddChild(frameNode);
+  columnLayoutWrapper->AppendChild(firstLayoutWrapper);
 
-    blankPattern->OnMountToParentDone();
-    auto parent = frameNode->GetParent();
-    EXPECT_EQ(parent->GetTag(), V2::COLUMN_ETS_TAG);
-    blankPattern->BeforeCreateLayoutWrapper();
-    LinearLayoutUtils::Measure(AccessibilityManager::RawPtr(columnLayoutWrapper), true);
-    LinearLayoutUtils::Layout(
-        AccessibilityManager::RawPtr(columnLayoutWrapper), false, FlexAlign::FLEX_START, FlexAlign::FLEX_START);
-    EXPECT_EQ(firstLayoutWrapper->GetGeometryNode()->GetFrameSize(), SMALL_ITEM_SIZE);
-    EXPECT_EQ(firstLayoutWrapper->GetGeometryNode()->GetFrameOffset(), ORIGIN_POINT);
+  blankPattern->OnMountToParentDone();
+  auto parent = frameNode->GetParent();
+  EXPECT_EQ(parent->GetTag(), V2::COLUMN_ETS_TAG);
+  blankPattern->BeforeCreateLayoutWrapper();
+  LinearLayoutUtils::Measure(AccessibilityManager::RawPtr(columnLayoutWrapper),
+                             true);
+  LinearLayoutUtils::Layout(AccessibilityManager::RawPtr(columnLayoutWrapper),
+                            false, FlexAlign::FLEX_START,
+                            FlexAlign::FLEX_START);
+  EXPECT_EQ(firstLayoutWrapper->GetGeometryNode()->GetFrameSize(),
+            SMALL_ITEM_SIZE);
+  EXPECT_EQ(firstLayoutWrapper->GetGeometryNode()->GetFrameOffset(),
+            ORIGIN_POINT);
 
-    blankLayoutProperty->UpdateHeight(LARGE_BLANK_HEIGHT);
-    blankPattern->OnModifyDone();
-    blankPattern->OnMountToParentDone();
+  blankLayoutProperty->UpdateHeight(LARGE_BLANK_HEIGHT);
+  blankPattern->OnModifyDone();
+  blankPattern->OnMountToParentDone();
 
-    LinearLayoutUtils::Measure(AccessibilityManager::RawPtr(columnLayoutWrapper), false);
-    LinearLayoutUtils::Layout(
-        AccessibilityManager::RawPtr(columnLayoutWrapper), false, FlexAlign::FLEX_START, FlexAlign::FLEX_START);
+  LinearLayoutUtils::Measure(AccessibilityManager::RawPtr(columnLayoutWrapper),
+                             false);
+  LinearLayoutUtils::Layout(AccessibilityManager::RawPtr(columnLayoutWrapper),
+                            false, FlexAlign::FLEX_START,
+                            FlexAlign::FLEX_START);
 }
 
 /**
@@ -421,57 +469,69 @@ HWTEST_F(BlankTestNg, BlankPatternTest002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(BlankTestNg, BlankPatternTest003, TestSize.Level1)
-{
-    auto flexRow = CreateFlexRow();
-    auto flexRowFrameNode = flexRow.first;
-    auto flexRowLayoutWrapper = flexRow.second;
+HWTEST_F(BlankTestNg, BlankPatternTest003, TestSize.Level1) {
+  auto flexRow = CreateFlexRow();
+  auto flexRowFrameNode = flexRow.first;
+  auto flexRowLayoutWrapper = flexRow.second;
 
-    auto childLayoutConstraint = flexRowLayoutWrapper->GetLayoutProperty()->CreateChildConstraint();
-    childLayoutConstraint.maxSize = CONTAINER_SIZE;
-    childLayoutConstraint.minSize = SizeF(ZERO, ZERO);
+  auto childLayoutConstraint =
+      flexRowLayoutWrapper->GetLayoutProperty()->CreateChildConstraint();
+  childLayoutConstraint.maxSize = CONTAINER_SIZE;
+  childLayoutConstraint.minSize = SizeF(ZERO, ZERO);
 
-    BlankModelNG blank;
-    blank.Create();
-    blank.SetBlankMin(BLANK_MIN);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(frameNode, nullptr);
-    auto blankLayoutProperty = frameNode->GetLayoutProperty<BlankLayoutProperty>();
-    EXPECT_NE(blankLayoutProperty, nullptr);
-    auto blankPattern = frameNode->GetPattern<BlankPattern>();
-    EXPECT_NE(blankPattern, nullptr);
-    RefPtr<GeometryNode> firstGeometryNode = AceType::MakeRefPtr<GeometryNode>();
-    RefPtr<LayoutWrapperNode> firstLayoutWrapper =
-        AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, firstGeometryNode, frameNode->GetLayoutProperty());
-    firstLayoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(childLayoutConstraint);
-    firstLayoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
-        CalcSize(CalcLength(SMALL_ITEM_WIDTH), CalcLength(SMALL_ITEM_HEIGHT)));
-    PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
-    firstLayoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
-    auto blankLayoutAlgorithm = frameNode->GetPattern<BlankPattern>()->CreateLayoutAlgorithm();
-    EXPECT_NE(blankLayoutAlgorithm, nullptr);
-    firstLayoutWrapper->SetLayoutAlgorithm(
-        AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(blankLayoutAlgorithm));
-    flexRowFrameNode->AddChild(frameNode);
-    flexRowLayoutWrapper->AppendChild(firstLayoutWrapper);
+  BlankModelNG blank;
+  blank.Create();
+  blank.SetBlankMin(BLANK_MIN);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(frameNode, nullptr);
+  auto blankLayoutProperty =
+      frameNode->GetLayoutProperty<BlankLayoutProperty>();
+  EXPECT_NE(blankLayoutProperty, nullptr);
+  auto blankPattern = frameNode->GetPattern<BlankPattern>();
+  EXPECT_NE(blankPattern, nullptr);
+  RefPtr<GeometryNode> firstGeometryNode = AceType::MakeRefPtr<GeometryNode>();
+  RefPtr<LayoutWrapperNode> firstLayoutWrapper =
+      AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, firstGeometryNode,
+                                             frameNode->GetLayoutProperty());
+  firstLayoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(
+      childLayoutConstraint);
+  firstLayoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
+      CalcSize(CalcLength(SMALL_ITEM_WIDTH), CalcLength(SMALL_ITEM_HEIGHT)));
+  PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
+  firstLayoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
+  auto blankLayoutAlgorithm =
+      frameNode->GetPattern<BlankPattern>()->CreateLayoutAlgorithm();
+  EXPECT_NE(blankLayoutAlgorithm, nullptr);
+  firstLayoutWrapper->SetLayoutAlgorithm(
+      AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(
+          blankLayoutAlgorithm));
+  flexRowFrameNode->AddChild(frameNode);
+  flexRowLayoutWrapper->AppendChild(firstLayoutWrapper);
 
-    blankPattern->OnMountToParentDone();
-    auto parent = frameNode->GetParent();
-    EXPECT_EQ(parent->GetTag(), V2::FLEX_ETS_TAG);
-    blankPattern->BeforeCreateLayoutWrapper();
-    LinearLayoutUtils::Measure(AccessibilityManager::RawPtr(flexRowLayoutWrapper), false);
-    LinearLayoutUtils::Layout(
-        AccessibilityManager::RawPtr(flexRowLayoutWrapper), false, FlexAlign::FLEX_START, FlexAlign::FLEX_START);
-    EXPECT_EQ(firstLayoutWrapper->GetGeometryNode()->GetFrameSize(), SMALL_ITEM_SIZE);
-    EXPECT_EQ(firstLayoutWrapper->GetGeometryNode()->GetFrameOffset(), ORIGIN_POINT);
+  blankPattern->OnMountToParentDone();
+  auto parent = frameNode->GetParent();
+  EXPECT_EQ(parent->GetTag(), V2::FLEX_ETS_TAG);
+  blankPattern->BeforeCreateLayoutWrapper();
+  LinearLayoutUtils::Measure(AccessibilityManager::RawPtr(flexRowLayoutWrapper),
+                             false);
+  LinearLayoutUtils::Layout(AccessibilityManager::RawPtr(flexRowLayoutWrapper),
+                            false, FlexAlign::FLEX_START,
+                            FlexAlign::FLEX_START);
+  EXPECT_EQ(firstLayoutWrapper->GetGeometryNode()->GetFrameSize(),
+            SMALL_ITEM_SIZE);
+  EXPECT_EQ(firstLayoutWrapper->GetGeometryNode()->GetFrameOffset(),
+            ORIGIN_POINT);
 
-    blankLayoutProperty->UpdateHeight(LARGE_BLANK_HEIGHT);
-    blankPattern->OnModifyDone();
-    blankPattern->OnMountToParentDone();
+  blankLayoutProperty->UpdateHeight(LARGE_BLANK_HEIGHT);
+  blankPattern->OnModifyDone();
+  blankPattern->OnMountToParentDone();
 
-    LinearLayoutUtils::Measure(AccessibilityManager::RawPtr(flexRowLayoutWrapper), false);
-    LinearLayoutUtils::Layout(
-        AccessibilityManager::RawPtr(flexRowLayoutWrapper), false, FlexAlign::FLEX_START, FlexAlign::FLEX_START);
+  LinearLayoutUtils::Measure(AccessibilityManager::RawPtr(flexRowLayoutWrapper),
+                             false);
+  LinearLayoutUtils::Layout(AccessibilityManager::RawPtr(flexRowLayoutWrapper),
+                            false, FlexAlign::FLEX_START,
+                            FlexAlign::FLEX_START);
 }
 
 /**
@@ -480,57 +540,69 @@ HWTEST_F(BlankTestNg, BlankPatternTest003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(BlankTestNg, BlankPatternTest004, TestSize.Level1)
-{
-    auto flexColumn = CreateFlexColumn();
-    auto flexColumnFrameNode = flexColumn.first;
-    auto flexColumnLayoutWrapper = flexColumn.second;
+HWTEST_F(BlankTestNg, BlankPatternTest004, TestSize.Level1) {
+  auto flexColumn = CreateFlexColumn();
+  auto flexColumnFrameNode = flexColumn.first;
+  auto flexColumnLayoutWrapper = flexColumn.second;
 
-    auto childLayoutConstraint = flexColumnLayoutWrapper->GetLayoutProperty()->CreateChildConstraint();
-    childLayoutConstraint.maxSize = CONTAINER_SIZE;
-    childLayoutConstraint.minSize = SizeF(ZERO, ZERO);
+  auto childLayoutConstraint =
+      flexColumnLayoutWrapper->GetLayoutProperty()->CreateChildConstraint();
+  childLayoutConstraint.maxSize = CONTAINER_SIZE;
+  childLayoutConstraint.minSize = SizeF(ZERO, ZERO);
 
-    BlankModelNG blank;
-    blank.Create();
-    blank.SetBlankMin(BLANK_MIN);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(frameNode, nullptr);
-    auto blankLayoutProperty = frameNode->GetLayoutProperty<BlankLayoutProperty>();
-    EXPECT_NE(blankLayoutProperty, nullptr);
-    auto blankPattern = frameNode->GetPattern<BlankPattern>();
-    EXPECT_NE(blankPattern, nullptr);
-    RefPtr<GeometryNode> firstGeometryNode = AceType::MakeRefPtr<GeometryNode>();
-    RefPtr<LayoutWrapperNode> firstLayoutWrapper =
-        AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, firstGeometryNode, frameNode->GetLayoutProperty());
-    firstLayoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(childLayoutConstraint);
-    firstLayoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
-        CalcSize(CalcLength(SMALL_ITEM_WIDTH), CalcLength(SMALL_ITEM_HEIGHT)));
-    PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
-    firstLayoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
-    auto blankLayoutAlgorithm = frameNode->GetPattern<BlankPattern>()->CreateLayoutAlgorithm();
-    EXPECT_NE(blankLayoutAlgorithm, nullptr);
-    firstLayoutWrapper->SetLayoutAlgorithm(
-        AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(blankLayoutAlgorithm));
-    flexColumnFrameNode->AddChild(frameNode);
-    flexColumnLayoutWrapper->AppendChild(firstLayoutWrapper);
+  BlankModelNG blank;
+  blank.Create();
+  blank.SetBlankMin(BLANK_MIN);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(frameNode, nullptr);
+  auto blankLayoutProperty =
+      frameNode->GetLayoutProperty<BlankLayoutProperty>();
+  EXPECT_NE(blankLayoutProperty, nullptr);
+  auto blankPattern = frameNode->GetPattern<BlankPattern>();
+  EXPECT_NE(blankPattern, nullptr);
+  RefPtr<GeometryNode> firstGeometryNode = AceType::MakeRefPtr<GeometryNode>();
+  RefPtr<LayoutWrapperNode> firstLayoutWrapper =
+      AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, firstGeometryNode,
+                                             frameNode->GetLayoutProperty());
+  firstLayoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(
+      childLayoutConstraint);
+  firstLayoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
+      CalcSize(CalcLength(SMALL_ITEM_WIDTH), CalcLength(SMALL_ITEM_HEIGHT)));
+  PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
+  firstLayoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
+  auto blankLayoutAlgorithm =
+      frameNode->GetPattern<BlankPattern>()->CreateLayoutAlgorithm();
+  EXPECT_NE(blankLayoutAlgorithm, nullptr);
+  firstLayoutWrapper->SetLayoutAlgorithm(
+      AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(
+          blankLayoutAlgorithm));
+  flexColumnFrameNode->AddChild(frameNode);
+  flexColumnLayoutWrapper->AppendChild(firstLayoutWrapper);
 
-    blankPattern->OnMountToParentDone();
-    auto parent = frameNode->GetParent();
-    EXPECT_EQ(parent->GetTag(), V2::FLEX_ETS_TAG);
+  blankPattern->OnMountToParentDone();
+  auto parent = frameNode->GetParent();
+  EXPECT_EQ(parent->GetTag(), V2::FLEX_ETS_TAG);
 
-    LinearLayoutUtils::Measure(AccessibilityManager::RawPtr(flexColumnLayoutWrapper), true);
-    LinearLayoutUtils::Layout(
-        AccessibilityManager::RawPtr(flexColumnLayoutWrapper), false, FlexAlign::FLEX_START, FlexAlign::FLEX_START);
-    EXPECT_EQ(firstLayoutWrapper->GetGeometryNode()->GetFrameSize(), SMALL_ITEM_SIZE);
-    EXPECT_EQ(firstLayoutWrapper->GetGeometryNode()->GetFrameOffset(), ORIGIN_POINT);
+  LinearLayoutUtils::Measure(
+      AccessibilityManager::RawPtr(flexColumnLayoutWrapper), true);
+  LinearLayoutUtils::Layout(
+      AccessibilityManager::RawPtr(flexColumnLayoutWrapper), false,
+      FlexAlign::FLEX_START, FlexAlign::FLEX_START);
+  EXPECT_EQ(firstLayoutWrapper->GetGeometryNode()->GetFrameSize(),
+            SMALL_ITEM_SIZE);
+  EXPECT_EQ(firstLayoutWrapper->GetGeometryNode()->GetFrameOffset(),
+            ORIGIN_POINT);
 
-    blankLayoutProperty->UpdateHeight(LARGE_BLANK_HEIGHT);
-    blankPattern->OnModifyDone();
-    blankPattern->OnMountToParentDone();
+  blankLayoutProperty->UpdateHeight(LARGE_BLANK_HEIGHT);
+  blankPattern->OnModifyDone();
+  blankPattern->OnMountToParentDone();
 
-    LinearLayoutUtils::Measure(AccessibilityManager::RawPtr(flexColumnLayoutWrapper), true);
-    LinearLayoutUtils::Layout(
-        AccessibilityManager::RawPtr(flexColumnLayoutWrapper), false, FlexAlign::FLEX_START, FlexAlign::FLEX_START);
+  LinearLayoutUtils::Measure(
+      AccessibilityManager::RawPtr(flexColumnLayoutWrapper), true);
+  LinearLayoutUtils::Layout(
+      AccessibilityManager::RawPtr(flexColumnLayoutWrapper), false,
+      FlexAlign::FLEX_START, FlexAlign::FLEX_START);
 }
 
 /**
@@ -539,66 +611,76 @@ HWTEST_F(BlankTestNg, BlankPatternTest004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(BlankTestNg, BlankPatternTest005, TestSize.Level1)
-{
-    BlankModelNG blank;
-    Dimension blankMin;
+HWTEST_F(BlankTestNg, BlankPatternTest005, TestSize.Level1) {
+  BlankModelNG blank;
+  Dimension blankMin;
 
-    auto rowFrameNode =
-        FrameNode::CreateFrameNode(V2::BADGE_ETS_TAG, 0, AceType::MakeRefPtr<LinearLayoutPattern>(false));
-    EXPECT_NE(rowFrameNode, nullptr);
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    EXPECT_NE(geometryNode, nullptr);
-    RefPtr<LayoutWrapperNode> layoutWrapper =
-        AceType::MakeRefPtr<LayoutWrapperNode>(rowFrameNode, geometryNode, rowFrameNode->GetLayoutProperty());
-    auto rowLayoutPattern = rowFrameNode->GetPattern<LinearLayoutPattern>();
-    EXPECT_NE(rowLayoutPattern, nullptr);
-    auto rowLayoutProperty = rowLayoutPattern->GetLayoutProperty<LinearLayoutProperty>();
-    EXPECT_NE(rowLayoutProperty, nullptr);
-    rowLayoutProperty->UpdateFlexDirection(FlexDirection::ROW);
-    rowLayoutProperty->UpdateCrossAxisAlign(FlexAlign::CENTER);
-    auto rowLayoutAlgorithm = rowLayoutPattern->CreateLayoutAlgorithm();
-    EXPECT_NE(rowLayoutAlgorithm, nullptr);
-    layoutWrapper->SetLayoutAlgorithm(AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(rowLayoutAlgorithm));
-    layoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
-        CalcSize(CalcLength(FULL_SCREEN_WIDTH), CalcLength(ROW_HEIGHT)));
-    LayoutConstraintF parentLayoutConstraint;
-    parentLayoutConstraint.maxSize = CONTAINER_SIZE;
-    parentLayoutConstraint.percentReference = CONTAINER_SIZE;
+  auto rowFrameNode = FrameNode::CreateFrameNode(
+      V2::BADGE_ETS_TAG, 0, AceType::MakeRefPtr<LinearLayoutPattern>(false));
+  EXPECT_NE(rowFrameNode, nullptr);
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  EXPECT_NE(geometryNode, nullptr);
+  RefPtr<LayoutWrapperNode> layoutWrapper =
+      AceType::MakeRefPtr<LayoutWrapperNode>(rowFrameNode, geometryNode,
+                                             rowFrameNode->GetLayoutProperty());
+  auto rowLayoutPattern = rowFrameNode->GetPattern<LinearLayoutPattern>();
+  EXPECT_NE(rowLayoutPattern, nullptr);
+  auto rowLayoutProperty =
+      rowLayoutPattern->GetLayoutProperty<LinearLayoutProperty>();
+  EXPECT_NE(rowLayoutProperty, nullptr);
+  rowLayoutProperty->UpdateFlexDirection(FlexDirection::ROW);
+  rowLayoutProperty->UpdateCrossAxisAlign(FlexAlign::CENTER);
+  auto rowLayoutAlgorithm = rowLayoutPattern->CreateLayoutAlgorithm();
+  EXPECT_NE(rowLayoutAlgorithm, nullptr);
+  layoutWrapper->SetLayoutAlgorithm(
+      AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(
+          rowLayoutAlgorithm));
+  layoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
+      CalcSize(CalcLength(FULL_SCREEN_WIDTH), CalcLength(ROW_HEIGHT)));
+  LayoutConstraintF parentLayoutConstraint;
+  parentLayoutConstraint.maxSize = CONTAINER_SIZE;
+  parentLayoutConstraint.percentReference = CONTAINER_SIZE;
 
-    PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
-    layoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
-    layoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(parentLayoutConstraint);
-    layoutWrapper->GetLayoutProperty()->UpdateContentConstraint();
+  PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
+  layoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
+  layoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(
+      parentLayoutConstraint);
+  layoutWrapper->GetLayoutProperty()->UpdateContentConstraint();
 
-    auto childLayoutConstraint = layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
-    childLayoutConstraint.maxSize = CONTAINER_SIZE;
-    childLayoutConstraint.minSize = SizeF(ZERO, ZERO);
+  auto childLayoutConstraint =
+      layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
+  childLayoutConstraint.maxSize = CONTAINER_SIZE;
+  childLayoutConstraint.minSize = SizeF(ZERO, ZERO);
 
-    blank.Create();
-    blankMin.SetValue(10);
-    blank.SetBlankMin(blankMin);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(frameNode, nullptr);
-    RefPtr<GeometryNode> firstGeometryNode = AceType::MakeRefPtr<GeometryNode>();
-    RefPtr<LayoutWrapperNode> firstLayoutWrapper =
-        AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, firstGeometryNode, frameNode->GetLayoutProperty());
-    firstLayoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(childLayoutConstraint);
-    firstLayoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
-        CalcSize(CalcLength(SMALL_ITEM_WIDTH), CalcLength(SMALL_ITEM_HEIGHT)));
-    firstLayoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
-    auto blankLayoutAlgorithm = frameNode->GetPattern<BlankPattern>()->CreateLayoutAlgorithm();
-    EXPECT_NE(blankLayoutAlgorithm, nullptr);
-    firstLayoutWrapper->SetLayoutAlgorithm(
-        AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(blankLayoutAlgorithm));
-    rowFrameNode->AddChild(frameNode);
-    layoutWrapper->AppendChild(firstLayoutWrapper);
+  blank.Create();
+  blankMin.SetValue(10);
+  blank.SetBlankMin(blankMin);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(frameNode, nullptr);
+  RefPtr<GeometryNode> firstGeometryNode = AceType::MakeRefPtr<GeometryNode>();
+  RefPtr<LayoutWrapperNode> firstLayoutWrapper =
+      AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, firstGeometryNode,
+                                             frameNode->GetLayoutProperty());
+  firstLayoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(
+      childLayoutConstraint);
+  firstLayoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
+      CalcSize(CalcLength(SMALL_ITEM_WIDTH), CalcLength(SMALL_ITEM_HEIGHT)));
+  firstLayoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
+  auto blankLayoutAlgorithm =
+      frameNode->GetPattern<BlankPattern>()->CreateLayoutAlgorithm();
+  EXPECT_NE(blankLayoutAlgorithm, nullptr);
+  firstLayoutWrapper->SetLayoutAlgorithm(
+      AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(
+          blankLayoutAlgorithm));
+  rowFrameNode->AddChild(frameNode);
+  layoutWrapper->AppendChild(firstLayoutWrapper);
 
-    auto blankPattern = frameNode->GetPattern<BlankPattern>();
-    blankPattern->OnMountToParentDone();
-    blankPattern->BeforeCreateLayoutWrapper();
-    auto parent = frameNode->GetParent();
-    EXPECT_EQ(parent->GetTag(), V2::BADGE_ETS_TAG);
+  auto blankPattern = frameNode->GetPattern<BlankPattern>();
+  blankPattern->OnMountToParentDone();
+  blankPattern->BeforeCreateLayoutWrapper();
+  auto parent = frameNode->GetParent();
+  EXPECT_EQ(parent->GetTag(), V2::BADGE_ETS_TAG);
 }
 
 /**
@@ -607,64 +689,74 @@ HWTEST_F(BlankTestNg, BlankPatternTest005, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(BlankTestNg, BlankPatternTest006, TestSize.Level1)
-{
-    BlankModelNG blank;
-    Dimension blankMin;
+HWTEST_F(BlankTestNg, BlankPatternTest006, TestSize.Level1) {
+  BlankModelNG blank;
+  Dimension blankMin;
 
-    auto rowFrameNode =
-        FrameNode::CreateFrameNode(V2::FLEX_ETS_TAG, 0, AceType::MakeRefPtr<LinearLayoutPattern>(false));
-    EXPECT_NE(rowFrameNode, nullptr);
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    EXPECT_NE(geometryNode, nullptr);
-    RefPtr<LayoutWrapperNode> layoutWrapper =
-        AceType::MakeRefPtr<LayoutWrapperNode>(rowFrameNode, geometryNode, rowFrameNode->GetLayoutProperty());
-    auto rowLayoutPattern = rowFrameNode->GetPattern<LinearLayoutPattern>();
-    EXPECT_NE(rowLayoutPattern, nullptr);
-    auto rowLayoutProperty = rowLayoutPattern->GetLayoutProperty<LinearLayoutProperty>();
-    EXPECT_NE(rowLayoutProperty, nullptr);
-    rowLayoutProperty->UpdateFlexDirection(FlexDirection::COLUMN);
-    rowLayoutProperty->UpdateCrossAxisAlign(FlexAlign::CENTER);
-    auto rowLayoutAlgorithm = rowLayoutPattern->CreateLayoutAlgorithm();
-    EXPECT_NE(rowLayoutAlgorithm, nullptr);
-    layoutWrapper->SetLayoutAlgorithm(AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(rowLayoutAlgorithm));
-    layoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
-        CalcSize(CalcLength(FULL_SCREEN_WIDTH), CalcLength(ROW_HEIGHT)));
-    LayoutConstraintF parentLayoutConstraint;
-    parentLayoutConstraint.maxSize = CONTAINER_SIZE;
-    parentLayoutConstraint.percentReference = CONTAINER_SIZE;
+  auto rowFrameNode = FrameNode::CreateFrameNode(
+      V2::FLEX_ETS_TAG, 0, AceType::MakeRefPtr<LinearLayoutPattern>(false));
+  EXPECT_NE(rowFrameNode, nullptr);
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  EXPECT_NE(geometryNode, nullptr);
+  RefPtr<LayoutWrapperNode> layoutWrapper =
+      AceType::MakeRefPtr<LayoutWrapperNode>(rowFrameNode, geometryNode,
+                                             rowFrameNode->GetLayoutProperty());
+  auto rowLayoutPattern = rowFrameNode->GetPattern<LinearLayoutPattern>();
+  EXPECT_NE(rowLayoutPattern, nullptr);
+  auto rowLayoutProperty =
+      rowLayoutPattern->GetLayoutProperty<LinearLayoutProperty>();
+  EXPECT_NE(rowLayoutProperty, nullptr);
+  rowLayoutProperty->UpdateFlexDirection(FlexDirection::COLUMN);
+  rowLayoutProperty->UpdateCrossAxisAlign(FlexAlign::CENTER);
+  auto rowLayoutAlgorithm = rowLayoutPattern->CreateLayoutAlgorithm();
+  EXPECT_NE(rowLayoutAlgorithm, nullptr);
+  layoutWrapper->SetLayoutAlgorithm(
+      AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(
+          rowLayoutAlgorithm));
+  layoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
+      CalcSize(CalcLength(FULL_SCREEN_WIDTH), CalcLength(ROW_HEIGHT)));
+  LayoutConstraintF parentLayoutConstraint;
+  parentLayoutConstraint.maxSize = CONTAINER_SIZE;
+  parentLayoutConstraint.percentReference = CONTAINER_SIZE;
 
-    PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
-    layoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
-    layoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(parentLayoutConstraint);
-    layoutWrapper->GetLayoutProperty()->UpdateContentConstraint();
+  PaddingProperty noPadding = CreatePadding(ZERO, ZERO, ZERO, ZERO);
+  layoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
+  layoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(
+      parentLayoutConstraint);
+  layoutWrapper->GetLayoutProperty()->UpdateContentConstraint();
 
-    auto childLayoutConstraint = layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
-    childLayoutConstraint.maxSize = CONTAINER_SIZE;
-    childLayoutConstraint.minSize = SizeF(ZERO, ZERO);
+  auto childLayoutConstraint =
+      layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
+  childLayoutConstraint.maxSize = CONTAINER_SIZE;
+  childLayoutConstraint.minSize = SizeF(ZERO, ZERO);
 
-    blank.Create();
-    blankMin.SetValue(10);
-    blank.SetBlankMin(blankMin);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(frameNode, nullptr);
-    RefPtr<GeometryNode> firstGeometryNode = AceType::MakeRefPtr<GeometryNode>();
-    RefPtr<LayoutWrapperNode> firstLayoutWrapper =
-        AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, firstGeometryNode, frameNode->GetLayoutProperty());
-    firstLayoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(childLayoutConstraint);
-    firstLayoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
-        CalcSize(CalcLength(SMALL_ITEM_WIDTH), CalcLength(SMALL_ITEM_HEIGHT)));
-    firstLayoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
-    auto blankLayoutAlgorithm = frameNode->GetPattern<BlankPattern>()->CreateLayoutAlgorithm();
-    EXPECT_NE(blankLayoutAlgorithm, nullptr);
-    firstLayoutWrapper->SetLayoutAlgorithm(
-        AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(blankLayoutAlgorithm));
-    rowFrameNode->AddChild(frameNode);
-    layoutWrapper->AppendChild(firstLayoutWrapper);
+  blank.Create();
+  blankMin.SetValue(10);
+  blank.SetBlankMin(blankMin);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(frameNode, nullptr);
+  RefPtr<GeometryNode> firstGeometryNode = AceType::MakeRefPtr<GeometryNode>();
+  RefPtr<LayoutWrapperNode> firstLayoutWrapper =
+      AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, firstGeometryNode,
+                                             frameNode->GetLayoutProperty());
+  firstLayoutWrapper->GetLayoutProperty()->UpdateLayoutConstraint(
+      childLayoutConstraint);
+  firstLayoutWrapper->GetLayoutProperty()->UpdateUserDefinedIdealSize(
+      CalcSize(CalcLength(SMALL_ITEM_WIDTH), CalcLength(SMALL_ITEM_HEIGHT)));
+  firstLayoutWrapper->GetLayoutProperty()->UpdatePadding(noPadding);
+  auto blankLayoutAlgorithm =
+      frameNode->GetPattern<BlankPattern>()->CreateLayoutAlgorithm();
+  EXPECT_NE(blankLayoutAlgorithm, nullptr);
+  firstLayoutWrapper->SetLayoutAlgorithm(
+      AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(
+          blankLayoutAlgorithm));
+  rowFrameNode->AddChild(frameNode);
+  layoutWrapper->AppendChild(firstLayoutWrapper);
 
-    frameNode->GetPattern<BlankPattern>()->OnMountToParentDone();
-    auto parent = frameNode->GetParent();
-    EXPECT_EQ(parent->GetTag(), V2::FLEX_ETS_TAG);
+  frameNode->GetPattern<BlankPattern>()->OnMountToParentDone();
+  auto parent = frameNode->GetParent();
+  EXPECT_EQ(parent->GetTag(), V2::FLEX_ETS_TAG);
 }
 
 /**
@@ -673,16 +765,17 @@ HWTEST_F(BlankTestNg, BlankPatternTest006, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(BlankTestNg, BlankPatternTest007, TestSize.Level1)
-{
-    BlankModelNG blank;
-    blank.Create();
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(frameNode, nullptr);
-    auto blankLayoutProperty = frameNode->GetLayoutProperty<BlankLayoutProperty>();
-    EXPECT_NE(blankLayoutProperty, nullptr);
-    frameNode->GetPattern<BlankPattern>()->OnMountToParentDone();
-    EXPECT_NE(blankLayoutProperty->HasMinSize(), true);
+HWTEST_F(BlankTestNg, BlankPatternTest007, TestSize.Level1) {
+  BlankModelNG blank;
+  blank.Create();
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(frameNode, nullptr);
+  auto blankLayoutProperty =
+      frameNode->GetLayoutProperty<BlankLayoutProperty>();
+  EXPECT_NE(blankLayoutProperty, nullptr);
+  frameNode->GetPattern<BlankPattern>()->OnMountToParentDone();
+  EXPECT_NE(blankLayoutProperty->HasMinSize(), true);
 }
 
 /**
@@ -691,22 +784,24 @@ HWTEST_F(BlankTestNg, BlankPatternTest007, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(BlankTestNg, ToJsonValue001, TestSize.Level1)
-{
-    BlankModelNG blank;
-    blank.Create();
-    blank.SetBlankMin(BLANK_MIN);
+HWTEST_F(BlankTestNg, ToJsonValue001, TestSize.Level1) {
+  BlankModelNG blank;
+  blank.Create();
+  blank.SetBlankMin(BLANK_MIN);
 
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(frameNode, nullptr);
-    auto blankLayoutProperty = frameNode->GetLayoutProperty<BlankLayoutProperty>();
-    EXPECT_NE(blankLayoutProperty, nullptr);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(frameNode, nullptr);
+  auto blankLayoutProperty =
+      frameNode->GetLayoutProperty<BlankLayoutProperty>();
+  EXPECT_NE(blankLayoutProperty, nullptr);
 
-    std::string colorString = frameNode->GetPattern<BlankPattern>()->GetColorString();
-    EXPECT_EQ(colorString.c_str(), COLOR_WHITE);
+  std::string colorString =
+      frameNode->GetPattern<BlankPattern>()->GetColorString();
+  EXPECT_EQ(colorString.c_str(), COLOR_WHITE);
 
-    auto jsonValue = JsonUtil::Create(true);
-    frameNode->GetPattern<BlankPattern>()->ToJsonValue(jsonValue, filter);
-    EXPECT_EQ(jsonValue->GetValue("color")->GetString().c_str(), COLOR_WHITE);
+  auto jsonValue = JsonUtil::Create(true);
+  frameNode->GetPattern<BlankPattern>()->ToJsonValue(jsonValue, filter);
+  EXPECT_EQ(jsonValue->GetValue("color")->GetString().c_str(), COLOR_WHITE);
 }
 } // namespace OHOS::Ace::NG

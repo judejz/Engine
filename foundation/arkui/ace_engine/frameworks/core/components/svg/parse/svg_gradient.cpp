@@ -19,34 +19,29 @@
 
 namespace OHOS::Ace {
 
-SvgGradient::SvgGradient(GradientType gradientType) : SvgNode()
-{
-    component_ = AceType::MakeRefPtr<SvgGradientComponent>();
-    component_->GetDeclaration()->SetGradientType(gradientType);
+SvgGradient::SvgGradient(GradientType gradientType) : SvgNode() {
+  component_ = AceType::MakeRefPtr<SvgGradientComponent>();
+  component_->GetDeclaration()->SetGradientType(gradientType);
 }
 
-RefPtr<SvgNode> SvgGradient::CreateLinearGradient()
-{
-    return AceType::MakeRefPtr<SvgGradient>(GradientType::LINEAR);
+RefPtr<SvgNode> SvgGradient::CreateLinearGradient() {
+  return AceType::MakeRefPtr<SvgGradient>(GradientType::LINEAR);
 }
 
-RefPtr<SvgNode> SvgGradient::CreateRadialGradient()
-{
-    return AceType::MakeRefPtr<SvgGradient>(GradientType::RADIAL);
+RefPtr<SvgNode> SvgGradient::CreateRadialGradient() {
+  return AceType::MakeRefPtr<SvgGradient>(GradientType::RADIAL);
 }
 
-void SvgGradient::SetAttr(const std::string& name, const std::string& value)
-{
-    component_->GetDeclaration()->SetSpecializedAttr(std::make_pair(name, value));
+void SvgGradient::SetAttr(const std::string &name, const std::string &value) {
+  component_->GetDeclaration()->SetSpecializedAttr(std::make_pair(name, value));
 }
 
-void SvgGradient::AppendChild(const RefPtr<SvgNode>& child)
-{
-    auto svgStop = AceType::DynamicCast<SvgStop>(child);
-    if (svgStop) {
-        children_.emplace_back(child);
-        component_->AddGradientColor(svgStop->GetGradientColor());
-    }
+void SvgGradient::AppendChild(const RefPtr<SvgNode> &child) {
+  auto svgStop = AceType::DynamicCast<SvgStop>(child);
+  if (svgStop) {
+    children_.emplace_back(child);
+    component_->AddGradientColor(svgStop->GetGradientColor());
+  }
 }
 
 } // namespace OHOS::Ace

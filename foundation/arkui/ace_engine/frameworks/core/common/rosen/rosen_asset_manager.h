@@ -28,89 +28,78 @@ namespace OHOS::Ace {
 
 class RSAsset final : public Asset {
 public:
-    RSAsset(std::unique_ptr<char[]> data, size_t size)
-        : data_(std::move(data)), size_(size)
-    {
-    }
+  RSAsset(std::unique_ptr<char[]> data, size_t size)
+      : data_(std::move(data)), size_(size) {}
 
-    size_t GetSize() const override
-    {
-        return size_;
-    }
+  size_t GetSize() const override { return size_; }
 
-    const uint8_t* GetData() const override
-    {
-        return reinterpret_cast<uint8_t *>(data_.get());
-    }
+  const uint8_t *GetData() const override {
+    return reinterpret_cast<uint8_t *>(data_.get());
+  }
 
 private:
-    std::unique_ptr<char[]> data_ = nullptr;
-    size_t size_ = 0;
+  std::unique_ptr<char[]> data_ = nullptr;
+  size_t size_ = 0;
 };
 
 class RSAssetProvider : public AssetProvider {
-    DECLARE_ACE_TYPE(RSAssetProvider, AssetProvider);
+  DECLARE_ACE_TYPE(RSAssetProvider, AssetProvider);
 
 public:
-    virtual RefPtr<Asset> GetAsset(const std::string &assetName) const = 0;
+  virtual RefPtr<Asset> GetAsset(const std::string &assetName) const = 0;
 };
 
 class ACE_EXPORT RSAssetManager final : public AssetManager {
-    DECLARE_ACE_TYPE(RSAssetManager, AssetManager);
+  DECLARE_ACE_TYPE(RSAssetManager, AssetManager);
 
 public:
-    RSAssetManager() = default;
-    ~RSAssetManager() override = default;
+  RSAssetManager() = default;
+  ~RSAssetManager() override = default;
 
-    void PushFront(RefPtr<AssetProvider> provider) override
-    {
-        if (!provider || !provider->IsValid()) {
-            return;
-        }
-        providers_.push_front(std::move(provider));
+  void PushFront(RefPtr<AssetProvider> provider) override {
+    if (!provider || !provider->IsValid()) {
+      return;
     }
+    providers_.push_front(std::move(provider));
+  }
 
-    void PushBack(RefPtr<AssetProvider> provider) override
-    {
-        if (!provider || !provider->IsValid()) {
-            return;
-        }
-        providers_.push_back(std::move(provider));
+  void PushBack(RefPtr<AssetProvider> provider) override {
+    if (!provider || !provider->IsValid()) {
+      return;
     }
+    providers_.push_back(std::move(provider));
+  }
 
-    RefPtr<Asset> GetAsset(const std::string& assetName) override;
+  RefPtr<Asset> GetAsset(const std::string &assetName) override;
 
-    std::vector<RefPtr<Asset>> GetAssetFromI18n(const std::string& assetName) override
-    {
-        return {};
-    }
+  std::vector<RefPtr<Asset>>
+  GetAssetFromI18n(const std::string &assetName) override {
+    return {};
+  }
 
-    std::string GetAssetPath(const std::string& assetName, bool isAddHapPath) override;
+  std::string GetAssetPath(const std::string &assetName,
+                           bool isAddHapPath) override;
 
-    void SetLibPath(const std::string& appLibPathKey, const std::vector<std::string>& packagePath) override
-    {
-        appLibPathKey_ = appLibPathKey;
-        packagePath_ = packagePath;
-    }
+  void SetLibPath(const std::string &appLibPathKey,
+                  const std::vector<std::string> &packagePath) override {
+    appLibPathKey_ = appLibPathKey;
+    packagePath_ = packagePath;
+  }
 
-    std::vector<std::string> GetLibPath() const override
-    {
-        return packagePath_;
-    }
+  std::vector<std::string> GetLibPath() const override { return packagePath_; }
 
-    std::string GetAppLibPathKey() const override
-    {
-        return appLibPathKey_;
-    }
+  std::string GetAppLibPathKey() const override { return appLibPathKey_; }
 
-    void GetAssetList(const std::string& path, std::vector<std::string>& assetList) const override;
+  void GetAssetList(const std::string &path,
+                    std::vector<std::string> &assetList) const override;
 
-    bool GetFileInfo(const std::string& fileName, MediaFileInfo& fileInfo) const override;
+  bool GetFileInfo(const std::string &fileName,
+                   MediaFileInfo &fileInfo) const override;
 
 private:
-    std::deque<RefPtr<AssetProvider>> providers_;
-    std::vector<std::string> packagePath_;
-    std::string appLibPathKey_;
+  std::deque<RefPtr<AssetProvider>> providers_;
+  std::vector<std::string> packagePath_;
+  std::string appLibPathKey_;
 };
 
 } // namespace OHOS::Ace

@@ -23,30 +23,31 @@
 #include "draw/canvas.h"
 #include "draw/color.h"
 
-
 namespace OHOS {
 namespace Rosen {
 class FramePainter {
 public:
-    FramePainter(FrameCollector &collector);
+  FramePainter(FrameCollector &collector);
 
-    void Draw(Drawing::Canvas &canvas);
+  void Draw(Drawing::Canvas &canvas);
 
 private:
-    struct TimeBar {
-        bool isHeavy = false;
-        uint32_t color = 0;
-        double posX = 0;
-        double posY = 0;
-        double width = 0;
-        double height = 0;
-    };
+  struct TimeBar {
+    bool isHeavy = false;
+    uint32_t color = 0;
+    double posX = 0;
+    double posY = 0;
+    double width = 0;
+    double height = 0;
+  };
 
-    void DrawFPSLine(Drawing::Canvas &canvas, uint32_t fps, double thickness, uint32_t color);
-    std::vector<struct TimeBar> GenerateTimeBars(uint32_t width, uint32_t height, uint32_t fps);
-    double SumTimesInMs(const struct FrameInfo &info);
+  void DrawFPSLine(Drawing::Canvas &canvas, uint32_t fps, double thickness,
+                   uint32_t color);
+  std::vector<struct TimeBar> GenerateTimeBars(uint32_t width, uint32_t height,
+                                               uint32_t fps);
+  double SumTimesInMs(const struct FrameInfo &info);
 
-    FrameCollector &collector_;
+  FrameCollector &collector_;
 };
 } // namespace Rosen
 } // namespace OHOS

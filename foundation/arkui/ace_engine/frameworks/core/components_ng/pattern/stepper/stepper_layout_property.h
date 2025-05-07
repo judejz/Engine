@@ -16,53 +16,54 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_STEPPER_STEPPER_LAYOUT_PROPERTY_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_STEPPER_STEPPER_LAYOUT_PROPERTY_H
 
-#include <string>
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/layout/layout_property.h"
+#include <string>
 
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT StepperLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(StepperLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(StepperLayoutProperty, LayoutProperty);
 
 public:
-    StepperLayoutProperty() = default;
-    ~StepperLayoutProperty() override = default;
+  StepperLayoutProperty() = default;
+  ~StepperLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<StepperLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(AceType::DynamicCast<LayoutProperty>(this));
-        value->propIndex_ = CloneIndex();
-        return value;
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<StepperLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        AceType::DynamicCast<LayoutProperty>(this));
+    value->propIndex_ = CloneIndex();
+    return value;
+  }
+
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetIndex();
+  }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    LayoutProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    json->PutExtAttr("index", std::to_string(GetIndex().value_or(0)).c_str(),
+                     filter);
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetIndex();
+  void UpdateIndexWithoutMeasure(int32_t index) {
+    if (propIndex_ != index) {
+      propIndex_ = index;
     }
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        LayoutProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        json->PutExtAttr("index", std::to_string(GetIndex().value_or(0)).c_str(), filter);
-    }
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Index, uint32_t,
+                                         PROPERTY_UPDATE_LAYOUT);
 
-    void UpdateIndexWithoutMeasure(int32_t index)
-    {
-        if (propIndex_ != index) {
-            propIndex_ = index;
-        }
-    }
-
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Index, uint32_t, PROPERTY_UPDATE_LAYOUT);
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(StepperLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(StepperLayoutProperty);
 };
 
 } // namespace OHOS::Ace::NG

@@ -20,29 +20,24 @@
 #include "platform/common/rs_system_properties.h"
 #include "src/core/SkOpts.h"
 
-
 namespace OHOS {
 namespace Rosen {
 RSKawaseBlurShaderFilter::RSKawaseBlurShaderFilter(int radius)
-    : radius_(radius)
-{
-    type_ = ShaderFilterType::KAWASE;
-    hash_ = SkOpts::hash(&radius_, sizeof(radius_), 0);
+    : radius_(radius) {
+  type_ = ShaderFilterType::KAWASE;
+  hash_ = SkOpts::hash(&radius_, sizeof(radius_), 0);
 }
 
 RSKawaseBlurShaderFilter::~RSKawaseBlurShaderFilter() = default;
 
-int RSKawaseBlurShaderFilter::GetRadius() const
-{
-    return radius_;
-}
+int RSKawaseBlurShaderFilter::GetRadius() const { return radius_; }
 
 void RSKawaseBlurShaderFilter::GenerateGEVisualEffect(
-    std::shared_ptr<Drawing::GEVisualEffectContainer> visualEffectContainer)
-{
-    auto kawaseFilter = std::make_shared<Drawing::GEVisualEffect>("KAWASE_BLUR", Drawing::DrawingPaintType::BRUSH);
-    kawaseFilter->SetParam("KAWASE_BLUR_RADIUS", (int)radius_); // blur radius
-    visualEffectContainer->AddToChainedFilter(kawaseFilter);
+    std::shared_ptr<Drawing::GEVisualEffectContainer> visualEffectContainer) {
+  auto kawaseFilter = std::make_shared<Drawing::GEVisualEffect>(
+      "KAWASE_BLUR", Drawing::DrawingPaintType::BRUSH);
+  kawaseFilter->SetParam("KAWASE_BLUR_RADIUS", (int)radius_); // blur radius
+  visualEffectContainer->AddToChainedFilter(kawaseFilter);
 }
 } // namespace Rosen
 } // namespace OHOS

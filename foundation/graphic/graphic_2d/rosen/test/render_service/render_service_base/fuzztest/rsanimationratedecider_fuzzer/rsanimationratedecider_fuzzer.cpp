@@ -32,69 +32,68 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-const uint8_t* g_data = nullptr;
+const uint8_t *g_data = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 } // namespace
 
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
-bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSomethingInterestingWithMyAPI(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
-    float width = GetData<float>();
-    float height = GetData<float>();
-    uint64_t id = GetData<uint64_t>();
-    int min = GetData<int>();
-    int max = GetData<int>();
-    int preferred = GetData<int>();
-    PropertyValue velocity;
-    FrameRateRange range(min, max, preferred);
-    RSAnimationRateDecider rsAnimationRateDecider;
-    rsAnimationRateDecider.SetEnable(true);
-    rsAnimationRateDecider.SetScaleReferenceSize(width, height);
-    rsAnimationRateDecider.Reset();
-    rsAnimationRateDecider.AddDecisionElement(id, velocity, range);
-    rsAnimationRateDecider.MakeDecision([](const RSPropertyUnit unit, float velocity) -> int32_t { return 0; });
-    rsAnimationRateDecider.GetFrameRateRange();
-    auto frameRateGetFunc = [](const RSPropertyUnit unit, float velocity) -> int32_t { return 0; };
-    PropertyValue property = std::make_shared<RSRenderAnimatableProperty<float>>(
-        0.0, 1, RSRenderPropertyType::PROPERTY_FLOAT, RSPropertyUnit::PIXEL_POSITION);
-    RSRenderPropertyType type = RSRenderPropertyType::PROPERTY_VECTOR4F;
-    property->SetPropertyType(type);
-    rsAnimationRateDecider.CalculatePreferredRate(property, frameRateGetFunc);
-    type = RSRenderPropertyType::PROPERTY_VECTOR2F;
-    property->SetPropertyType(type);
-    rsAnimationRateDecider.CalculatePreferredRate(property, frameRateGetFunc);
-    return true;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
+  float width = GetData<float>();
+  float height = GetData<float>();
+  uint64_t id = GetData<uint64_t>();
+  int min = GetData<int>();
+  int max = GetData<int>();
+  int preferred = GetData<int>();
+  PropertyValue velocity;
+  FrameRateRange range(min, max, preferred);
+  RSAnimationRateDecider rsAnimationRateDecider;
+  rsAnimationRateDecider.SetEnable(true);
+  rsAnimationRateDecider.SetScaleReferenceSize(width, height);
+  rsAnimationRateDecider.Reset();
+  rsAnimationRateDecider.AddDecisionElement(id, velocity, range);
+  rsAnimationRateDecider.MakeDecision(
+      [](const RSPropertyUnit unit, float velocity) -> int32_t { return 0; });
+  rsAnimationRateDecider.GetFrameRateRange();
+  auto frameRateGetFunc = [](const RSPropertyUnit unit,
+                             float velocity) -> int32_t { return 0; };
+  PropertyValue property = std::make_shared<RSRenderAnimatableProperty<float>>(
+      0.0, 1, RSRenderPropertyType::PROPERTY_FLOAT,
+      RSPropertyUnit::PIXEL_POSITION);
+  RSRenderPropertyType type = RSRenderPropertyType::PROPERTY_VECTOR4F;
+  property->SetPropertyType(type);
+  rsAnimationRateDecider.CalculatePreferredRate(property, frameRateGetFunc);
+  type = RSRenderPropertyType::PROPERTY_VECTOR2F;
+  property->SetPropertyType(type);
+  rsAnimationRateDecider.CalculatePreferredRate(property, frameRateGetFunc);
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoSomethingInterestingWithMyAPI(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoSomethingInterestingWithMyAPI(data, size);
+  return 0;
 }

@@ -21,18 +21,22 @@
 namespace OHOS {
 namespace Rosen {
 
-void RSCanvasDrawingNodeCommandHelper::Create(RSContext& context, NodeId id, bool isTextureExportNode)
-{
-    auto node = std::shared_ptr<RSCanvasDrawingRenderNode>(new RSCanvasDrawingRenderNode(id,
-        context.weak_from_this(), isTextureExportNode), RSRenderNodeGC::NodeDestructor);
-    context.GetMutableNodeMap().RegisterRenderNode(node);
+void RSCanvasDrawingNodeCommandHelper::Create(RSContext &context, NodeId id,
+                                              bool isTextureExportNode) {
+  auto node = std::shared_ptr<RSCanvasDrawingRenderNode>(
+      new RSCanvasDrawingRenderNode(id, context.weak_from_this(),
+                                    isTextureExportNode),
+      RSRenderNodeGC::NodeDestructor);
+  context.GetMutableNodeMap().RegisterRenderNode(node);
 }
 
-void RSCanvasDrawingNodeCommandHelper::ResetSurface(RSContext& context, NodeId id, int width, int height)
-{
-    if (auto node = context.GetNodeMap().GetRenderNode<RSCanvasDrawingRenderNode>(id)) {
-        node->ResetSurface(width, height);
-    }
+void RSCanvasDrawingNodeCommandHelper::ResetSurface(RSContext &context,
+                                                    NodeId id, int width,
+                                                    int height) {
+  if (auto node =
+          context.GetNodeMap().GetRenderNode<RSCanvasDrawingRenderNode>(id)) {
+    node->ResetSurface(width, height);
+  }
 }
 
 } // namespace Rosen

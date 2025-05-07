@@ -26,39 +26,41 @@ namespace OHOS {
 namespace Rosen {
 class RSC_EXPORT AnimationCallback {
 public:
-    explicit AnimationCallback(const std::function<void()>&& callback);
-    virtual ~AnimationCallback();
+  explicit AnimationCallback(const std::function<void()> &&callback);
+  virtual ~AnimationCallback();
 
 protected:
-    std::function<void()> callback_;
+  std::function<void()> callback_;
 };
 
 class RSC_EXPORT AnimationFinishCallback : public AnimationCallback {
 public:
-    AnimationFinishCallback(
-        std::function<void()> callback, FinishCallbackType finishCallbackType = FinishCallbackType::TIME_SENSITIVE);
-    ~AnimationFinishCallback() override = default;
-    // Execute the callback function immediately, can only be called once.
-    void Execute();
+  AnimationFinishCallback(std::function<void()> callback,
+                          FinishCallbackType finishCallbackType =
+                              FinishCallbackType::TIME_SENSITIVE);
+  ~AnimationFinishCallback() override = default;
+  // Execute the callback function immediately, can only be called once.
+  void Execute();
 
-    const FinishCallbackType finishCallbackType_;
+  const FinishCallbackType finishCallbackType_;
 };
 
 class RSC_EXPORT AnimationRepeatCallback {
 public:
-    AnimationRepeatCallback(std::function<void()> callback) : callback_(std::move(callback)) {}
-    ~AnimationRepeatCallback() = default;
-    // Execute the callback function, can be called repeatedly.
-    void Execute();
+  AnimationRepeatCallback(std::function<void()> callback)
+      : callback_(std::move(callback)) {}
+  ~AnimationRepeatCallback() = default;
+  // Execute the callback function, can be called repeatedly.
+  void Execute();
 
 protected:
-    std::function<void()> callback_;
+  std::function<void()> callback_;
 };
 
 class RSC_EXPORT InteractiveAnimatorFinishCallback : public AnimationCallback {
 public:
-    InteractiveAnimatorFinishCallback(std::function<void()> callback);
-    ~InteractiveAnimatorFinishCallback() override = default;
+  InteractiveAnimatorFinishCallback(std::function<void()> callback);
+  ~InteractiveAnimatorFinishCallback() override = default;
 };
 } // namespace Rosen
 } // namespace OHOS

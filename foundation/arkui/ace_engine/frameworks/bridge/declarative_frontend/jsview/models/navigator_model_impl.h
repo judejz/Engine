@@ -23,13 +23,13 @@ namespace OHOS::Ace::Framework {
 
 class NavigatorModelImpl : public OHOS::Ace::NavigatorModel {
 public:
-    void Create() override;
-    void SetType(NavigatorType value) override;
-    void SetActive(bool active) override;
-    void SetUri(const std::string& uri) override;
-    void SetParams(const std::string& params) override;
-    void SetIsDefWidth(bool isDefWidth) override;
-    void SetIsDefHeight(bool isDefHeight) override;
+  void Create() override;
+  void SetType(NavigatorType value) override;
+  void SetActive(bool active) override;
+  void SetUri(const std::string &uri) override;
+  void SetParams(const std::string &params) override;
+  void SetIsDefWidth(bool isDefWidth) override;
+  void SetIsDefHeight(bool isDefHeight) override;
 };
 
 } // namespace OHOS::Ace::Framework

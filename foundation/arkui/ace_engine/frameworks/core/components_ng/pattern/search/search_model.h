@@ -26,79 +26,99 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT SearchModel {
 public:
-    static SearchModel* GetInstance();
-    virtual ~SearchModel() = default;
+  static SearchModel *GetInstance();
+  virtual ~SearchModel() = default;
 
-    virtual RefPtr<TextFieldControllerBase> Create(const std::optional<std::string>& value,
-        const std::optional<std::string>& placeholder, const std::optional<std::string>& icon);
-    virtual void RequestKeyboardOnFocus(bool needToRequest) = 0;
-    virtual void SetSearchButton(const std::string& text);
-    virtual void SetCaretWidth(const Dimension& value);
-    virtual void SetCaretColor(const Color& color);
-    virtual void SetSearchIconSize(const Dimension& value);
-    virtual void SetSearchIconColor(const Color& color);
-    virtual void SetSearchSrcPath(const std::string& src, const std::string& bundleName, const std::string& moduleName);
-    virtual void SetSearchSymbolIcon(std::function<void(WeakPtr<NG::FrameNode>)> iconSymbol);
-    virtual void SetSearchDefaultIcon();
-    virtual void SetSearchImageIcon(NG::IconOptions& iconOptions);
-    virtual void SetCancelSymbolIcon(std::function<void(WeakPtr<NG::FrameNode>)> iconSymbol);
-    virtual void SetCancelDefaultIcon();
-    virtual void SetCancelImageIcon(NG::IconOptions &iconOptions);
-    virtual void SetRightIconSrcPath(const std::string& src);
-    virtual void SetCancelButtonStyle(CancelButtonStyle cancelButtonStyle);
-    virtual void SetCancelIconSize(const Dimension& value);
-    virtual void SetCancelIconColor(const Color& color);
-    virtual void SetSearchButtonFontSize(const Dimension& value);
-    virtual void SetSearchButtonFontColor(const Color& color);
-    virtual void SetPlaceholderColor(const Color& color);
-    virtual void SetPlaceholderFont(const Font& font);
-    virtual void SetTextFont(const Font& font);
-    virtual void SetTextColor(const Color& color);
-    virtual void SetTextAlign(const TextAlign& textAlign);
-    virtual void SetCopyOption(const CopyOptions& copyOptions);
-    virtual void SetFocusable(bool focusable) {};
-    virtual void SetFocusNode(bool isFocusNode) {};
-    virtual void SetHeight(const Dimension& height);
-    virtual void SetBackBorder() {};
-    virtual void SetOnSubmit(std::function<void(const std::string&)>&& onSubmit);
-    virtual void SetOnChange(std::function<void(const std::string&, PreviewText&)>&& onChange);
-    virtual void SetOnTextSelectionChange(std::function<void(int32_t, int32_t)>&& func) = 0;
-    virtual void SetOnScroll(std::function<void(float, float)>&& func) = 0;
-    virtual void SetOnCopy(std::function<void(const std::string&)>&& func);
-    virtual void SetOnCut(std::function<void(const std::string&)>&& func);
-    virtual void SetOnPaste(std::function<void(const std::string&)>&& func);
-    virtual void SetOnPasteWithEvent(std::function<void(const std::string&, NG::TextCommonEvent&)>&& func);
-    virtual void SetOnWillInsertValueEvent(std::function<bool(const InsertValueInfo&)>&& func);
-    virtual void SetOnDidInsertValueEvent(std::function<void(const InsertValueInfo&)>&& func);
-    virtual void SetOnWillDeleteEvent(std::function<bool(const DeleteValueInfo&)>&& func);
-    virtual void SetOnDidDeleteEvent(std::function<void(const DeleteValueInfo&)>&& func);
-    virtual void SetOnChangeEvent(std::function<void(const std::string&)>&& onChangeEvent);
-    virtual void SetSelectionMenuHidden(bool selectionMenuHidden) = 0;
-    virtual void SetLetterSpacing(const Dimension& value) {};
-    virtual void SetLineHeight(const Dimension& value) {};
-    virtual void SetAdaptMinFontSize(const Dimension& value) {};
-    virtual void SetAdaptMaxFontSize(const Dimension& value) {};
-    virtual void SetTextDecoration(Ace::TextDecoration value) {};
-    virtual void SetTextDecorationColor(const Color& value) {};
-    virtual void SetTextDecorationStyle(Ace::TextDecorationStyle value) {};
-    virtual void SetCustomKeyboard(const std::function<void ()> &&buildFunc, bool supportAvoidance = false);
-    virtual void SetSearchEnterKeyType(TextInputAction value);
-    virtual void SetMaxLength(uint32_t value);
-    virtual void ResetMaxLength();
-    virtual void SetFontFeature(const std::list<std::pair<std::string, int32_t>>& value) = 0;
-    virtual void SetType(TextInputType value);
-    virtual void SetDragPreviewOptions(const NG::DragPreviewOption option) {};
-    virtual void SetSelectedBackgroundColor(const Color& value) {};
+  virtual RefPtr<TextFieldControllerBase>
+  Create(const std::optional<std::string> &value,
+         const std::optional<std::string> &placeholder,
+         const std::optional<std::string> &icon);
+  virtual void RequestKeyboardOnFocus(bool needToRequest) = 0;
+  virtual void SetSearchButton(const std::string &text);
+  virtual void SetCaretWidth(const Dimension &value);
+  virtual void SetCaretColor(const Color &color);
+  virtual void SetSearchIconSize(const Dimension &value);
+  virtual void SetSearchIconColor(const Color &color);
+  virtual void SetSearchSrcPath(const std::string &src,
+                                const std::string &bundleName,
+                                const std::string &moduleName);
+  virtual void
+  SetSearchSymbolIcon(std::function<void(WeakPtr<NG::FrameNode>)> iconSymbol);
+  virtual void SetSearchDefaultIcon();
+  virtual void SetSearchImageIcon(NG::IconOptions &iconOptions);
+  virtual void
+  SetCancelSymbolIcon(std::function<void(WeakPtr<NG::FrameNode>)> iconSymbol);
+  virtual void SetCancelDefaultIcon();
+  virtual void SetCancelImageIcon(NG::IconOptions &iconOptions);
+  virtual void SetRightIconSrcPath(const std::string &src);
+  virtual void SetCancelButtonStyle(CancelButtonStyle cancelButtonStyle);
+  virtual void SetCancelIconSize(const Dimension &value);
+  virtual void SetCancelIconColor(const Color &color);
+  virtual void SetSearchButtonFontSize(const Dimension &value);
+  virtual void SetSearchButtonFontColor(const Color &color);
+  virtual void SetPlaceholderColor(const Color &color);
+  virtual void SetPlaceholderFont(const Font &font);
+  virtual void SetTextFont(const Font &font);
+  virtual void SetTextColor(const Color &color);
+  virtual void SetTextAlign(const TextAlign &textAlign);
+  virtual void SetCopyOption(const CopyOptions &copyOptions);
+  virtual void SetFocusable(bool focusable){};
+  virtual void SetFocusNode(bool isFocusNode){};
+  virtual void SetHeight(const Dimension &height);
+  virtual void SetBackBorder(){};
+  virtual void SetOnSubmit(std::function<void(const std::string &)> &&onSubmit);
+  virtual void SetOnChange(
+      std::function<void(const std::string &, PreviewText &)> &&onChange);
+  virtual void
+  SetOnTextSelectionChange(std::function<void(int32_t, int32_t)> &&func) = 0;
+  virtual void SetOnScroll(std::function<void(float, float)> &&func) = 0;
+  virtual void SetOnCopy(std::function<void(const std::string &)> &&func);
+  virtual void SetOnCut(std::function<void(const std::string &)> &&func);
+  virtual void SetOnPaste(std::function<void(const std::string &)> &&func);
+  virtual void SetOnPasteWithEvent(
+      std::function<void(const std::string &, NG::TextCommonEvent &)> &&func);
+  virtual void SetOnWillInsertValueEvent(
+      std::function<bool(const InsertValueInfo &)> &&func);
+  virtual void
+  SetOnDidInsertValueEvent(std::function<void(const InsertValueInfo &)> &&func);
+  virtual void
+  SetOnWillDeleteEvent(std::function<bool(const DeleteValueInfo &)> &&func);
+  virtual void
+  SetOnDidDeleteEvent(std::function<void(const DeleteValueInfo &)> &&func);
+  virtual void
+  SetOnChangeEvent(std::function<void(const std::string &)> &&onChangeEvent);
+  virtual void SetSelectionMenuHidden(bool selectionMenuHidden) = 0;
+  virtual void SetLetterSpacing(const Dimension &value){};
+  virtual void SetLineHeight(const Dimension &value){};
+  virtual void SetAdaptMinFontSize(const Dimension &value){};
+  virtual void SetAdaptMaxFontSize(const Dimension &value){};
+  virtual void SetTextDecoration(Ace::TextDecoration value){};
+  virtual void SetTextDecorationColor(const Color &value){};
+  virtual void SetTextDecorationStyle(Ace::TextDecorationStyle value){};
+  virtual void SetCustomKeyboard(const std::function<void()> &&buildFunc,
+                                 bool supportAvoidance = false);
+  virtual void SetSearchEnterKeyType(TextInputAction value);
+  virtual void SetMaxLength(uint32_t value);
+  virtual void ResetMaxLength();
+  virtual void
+  SetFontFeature(const std::list<std::pair<std::string, int32_t>> &value) = 0;
+  virtual void SetType(TextInputType value);
+  virtual void SetDragPreviewOptions(const NG::DragPreviewOption option){};
+  virtual void SetSelectedBackgroundColor(const Color &value){};
 
-    virtual void SetInputFilter(const std::string& value, const std::function<void(const std::string&)>& onError) {};
-    virtual void SetOnEditChanged(std::function<void(bool)>&& func) {};
-    virtual void SetTextIndent(const Dimension& value) {};
-    virtual void SetSelectionMenuOptions(
-        const NG::OnCreateMenuCallback&& onCreateMenuCallback, const NG::OnMenuItemClickCallback&& onMenuItemClick) {};
-    virtual void SetEnablePreviewText(bool enablePreviewText) = 0;
+  virtual void
+  SetInputFilter(const std::string &value,
+                 const std::function<void(const std::string &)> &onError){};
+  virtual void SetOnEditChanged(std::function<void(bool)> &&func){};
+  virtual void SetTextIndent(const Dimension &value){};
+  virtual void SetSelectionMenuOptions(
+      const NG::OnCreateMenuCallback &&onCreateMenuCallback,
+      const NG::OnMenuItemClickCallback &&onMenuItemClick){};
+  virtual void SetEnablePreviewText(bool enablePreviewText) = 0;
+
 private:
-    static std::unique_ptr<SearchModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<SearchModel> instance_;
+  static std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace

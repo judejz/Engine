@@ -46,105 +46,115 @@ using namespace Commonlibrary::Concurrent::WorkerModule;
 
 namespace OHOS::Ace::Framework {
 
-void JSDynamicComponent::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSDynamicComponent>::Declare("DynamicComponent");
-    MethodOptions opt = MethodOptions::NONE;
-    JSClass<JSDynamicComponent>::StaticMethod("create", &JSDynamicComponent::Create, opt);
-    JSClass<JSDynamicComponent>::StaticMethod("onSizeChanged", &JSDynamicComponent::SetOnSizeChanged, opt);
-    JSClass<JSDynamicComponent>::StaticMethod("onAttach", &JSInteractableView::JsOnAttach);
-    JSClass<JSDynamicComponent>::StaticMethod("onAppear", &JSInteractableView::JsOnAppear);
-    JSClass<JSDynamicComponent>::StaticMethod("onDetach", &JSInteractableView::JsOnDetach);
-    JSClass<JSDynamicComponent>::StaticMethod("onDisAppear", &JSInteractableView::JsOnDisAppear);
-    JSClass<JSDynamicComponent>::StaticMethod("width", &JSDynamicComponent::Width, opt);
-    JSClass<JSDynamicComponent>::StaticMethod("height", &JSDynamicComponent::Height, opt);
-    JSClass<JSDynamicComponent>::InheritAndBind<JSViewAbstract>(globalObj);
+void JSDynamicComponent::JSBind(BindingTarget globalObj) {
+  JSClass<JSDynamicComponent>::Declare("DynamicComponent");
+  MethodOptions opt = MethodOptions::NONE;
+  JSClass<JSDynamicComponent>::StaticMethod("create",
+                                            &JSDynamicComponent::Create, opt);
+  JSClass<JSDynamicComponent>::StaticMethod(
+      "onSizeChanged", &JSDynamicComponent::SetOnSizeChanged, opt);
+  JSClass<JSDynamicComponent>::StaticMethod("onAttach",
+                                            &JSInteractableView::JsOnAttach);
+  JSClass<JSDynamicComponent>::StaticMethod("onAppear",
+                                            &JSInteractableView::JsOnAppear);
+  JSClass<JSDynamicComponent>::StaticMethod("onDetach",
+                                            &JSInteractableView::JsOnDetach);
+  JSClass<JSDynamicComponent>::StaticMethod("onDisAppear",
+                                            &JSInteractableView::JsOnDisAppear);
+  JSClass<JSDynamicComponent>::StaticMethod("width", &JSDynamicComponent::Width,
+                                            opt);
+  JSClass<JSDynamicComponent>::StaticMethod("height",
+                                            &JSDynamicComponent::Height, opt);
+  JSClass<JSDynamicComponent>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 
-void JSDynamicComponent::Create(const JSCallbackInfo& info)
-{
-    if (info.Length() < 1 || !info[0]->IsObject()) {
-        TAG_LOGW(AceLogTag::ACE_ISOLATED_COMPONENT, "DynamicComponent argument is invalid");
-        return;
-    }
-    auto dynamicComponentArg = JSRef<JSObject>::Cast(info[0]);
-    auto hapPathValue = dynamicComponentArg->GetProperty("hapPath");
-    auto abcPathValue = dynamicComponentArg->GetProperty("abcPath");
-    auto entryPointValue = dynamicComponentArg->GetProperty("entryPoint");
-    if (!hapPathValue->IsString() || !abcPathValue->IsString() || !entryPointValue->IsString()) {
-        TAG_LOGW(AceLogTag::ACE_ISOLATED_COMPONENT, "DynamicComponent argument type is invalid");
-        return;
-    }
+void JSDynamicComponent::Create(const JSCallbackInfo &info) {
+  if (info.Length() < 1 || !info[0]->IsObject()) {
+    TAG_LOGW(AceLogTag::ACE_ISOLATED_COMPONENT,
+             "DynamicComponent argument is invalid");
+    return;
+  }
+  auto dynamicComponentArg = JSRef<JSObject>::Cast(info[0]);
+  auto hapPathValue = dynamicComponentArg->GetProperty("hapPath");
+  auto abcPathValue = dynamicComponentArg->GetProperty("abcPath");
+  auto entryPointValue = dynamicComponentArg->GetProperty("entryPoint");
+  if (!hapPathValue->IsString() || !abcPathValue->IsString() ||
+      !entryPointValue->IsString()) {
+    TAG_LOGW(AceLogTag::ACE_ISOLATED_COMPONENT,
+             "DynamicComponent argument type is invalid");
+    return;
+  }
 
-    auto hostEngine = EngineHelper::GetCurrentEngine();
-    CHECK_NULL_VOID(hostEngine);
-    NativeEngine* hostNativeEngine = hostEngine->GetNativeEngine();
-    auto jsWorker = dynamicComponentArg->GetProperty("worker");
-    panda::Local<JsiValue> value = jsWorker.Get().GetLocalHandle();
-    JSValueWrapper valueWrapper = value;
-    napi_value nativeValue = hostNativeEngine->ValueToNapiValue(valueWrapper);
-    Worker* worker = nullptr;
-    napi_unwrap(reinterpret_cast<napi_env>(hostNativeEngine), nativeValue, reinterpret_cast<void**>(&worker));
-    if (worker == nullptr) {
-        TAG_LOGE(AceLogTag::ACE_ISOLATED_COMPONENT, "worker is nullptr");
-        return;
-    } else {
-        TAG_LOGD(AceLogTag::ACE_ISOLATED_COMPONENT, "worker running=%{public}d, worker name=%{public}s",
-            worker->IsRunning(), worker->GetName().c_str());
-    }
-    auto hapPath = hapPathValue->ToString();
-    auto abcPath = abcPathValue->ToString();
-    auto entryPoint = entryPointValue->ToString();
+  auto hostEngine = EngineHelper::GetCurrentEngine();
+  CHECK_NULL_VOID(hostEngine);
+  NativeEngine *hostNativeEngine = hostEngine->GetNativeEngine();
+  auto jsWorker = dynamicComponentArg->GetProperty("worker");
+  panda::Local<JsiValue> value = jsWorker.Get().GetLocalHandle();
+  JSValueWrapper valueWrapper = value;
+  napi_value nativeValue = hostNativeEngine->ValueToNapiValue(valueWrapper);
+  Worker *worker = nullptr;
+  napi_unwrap(reinterpret_cast<napi_env>(hostNativeEngine), nativeValue,
+              reinterpret_cast<void **>(&worker));
+  if (worker == nullptr) {
+    TAG_LOGE(AceLogTag::ACE_ISOLATED_COMPONENT, "worker is nullptr");
+    return;
+  } else {
+    TAG_LOGD(AceLogTag::ACE_ISOLATED_COMPONENT,
+             "worker running=%{public}d, worker name=%{public}s",
+             worker->IsRunning(), worker->GetName().c_str());
+  }
+  auto hapPath = hapPathValue->ToString();
+  auto abcPath = abcPathValue->ToString();
+  auto entryPoint = entryPointValue->ToString();
 
-    UIExtensionModel::GetInstance()->Create();
-    auto frameNode = NG::ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto instanceId = Container::CurrentId();
+  UIExtensionModel::GetInstance()->Create();
+  auto frameNode = NG::ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto instanceId = Container::CurrentId();
 
-    worker->RegisterCallbackForWorkerEnv([instanceId, weak = AceType::WeakClaim(frameNode), hapPath,
-                                             abcPath, entryPoint](napi_env env) {
+  worker->RegisterCallbackForWorkerEnv(
+      [instanceId, weak = AceType::WeakClaim(frameNode), hapPath, abcPath,
+       entryPoint](napi_env env) {
         ContainerScope scope(instanceId);
         auto container = Container::Current();
         container->GetTaskExecutor()->PostTask(
             [weak, hapPath, abcPath, entryPoint, env]() {
-                auto frameNode = weak.Upgrade();
-                CHECK_NULL_VOID(frameNode);
-                UIExtensionModel::GetInstance()->InitializeDynamicComponent(
-                    frameNode, hapPath, abcPath, entryPoint, env);
+              auto frameNode = weak.Upgrade();
+              CHECK_NULL_VOID(frameNode);
+              UIExtensionModel::GetInstance()->InitializeDynamicComponent(
+                  frameNode, hapPath, abcPath, entryPoint, env);
             },
             TaskExecutor::TaskType::UI, "ArkUIDynamicComponentInitialize");
-    });
+      });
 }
 
-void JSDynamicComponent::SetOnSizeChanged(const JSCallbackInfo& info)
-{
+void JSDynamicComponent::SetOnSizeChanged(const JSCallbackInfo &info) {}
+
+void JSDynamicComponent::Width(const JSCallbackInfo &info) {
+  JSViewAbstract::JsWidth(info);
+
+  CalcDimension value;
+  bool parseResult = ParseJsDimensionVpNG(info[0], value);
+  if (NearEqual(value.Value(), 0)) {
+    ViewAbstractModel::GetInstance()->ClearWidthOrHeight(true);
+    UIExtensionModel::GetInstance()->SetAdaptiveWidth(true);
+    return;
+  }
+  UIExtensionModel::GetInstance()->SetAdaptiveWidth(
+      !parseResult || value.Unit() == DimensionUnit::AUTO);
 }
 
-void JSDynamicComponent::Width(const JSCallbackInfo& info)
-{
-    JSViewAbstract::JsWidth(info);
+void JSDynamicComponent::Height(const JSCallbackInfo &info) {
+  JSViewAbstract::JsHeight(info);
 
-    CalcDimension value;
-    bool parseResult = ParseJsDimensionVpNG(info[0], value);
-    if (NearEqual(value.Value(), 0)) {
-        ViewAbstractModel::GetInstance()->ClearWidthOrHeight(true);
-        UIExtensionModel::GetInstance()->SetAdaptiveWidth(true);
-        return;
-    }
-    UIExtensionModel::GetInstance()->SetAdaptiveWidth(!parseResult || value.Unit() == DimensionUnit::AUTO);
-}
-
-void JSDynamicComponent::Height(const JSCallbackInfo& info)
-{
-    JSViewAbstract::JsHeight(info);
-
-    CalcDimension value;
-    bool parseResult = ParseJsDimensionVpNG(info[0], value);
-    if (NearEqual(value.Value(), 0)) {
-        ViewAbstractModel::GetInstance()->ClearWidthOrHeight(false);
-        UIExtensionModel::GetInstance()->SetAdaptiveHeight(true);
-        return;
-    }
-    UIExtensionModel::GetInstance()->SetAdaptiveHeight(!parseResult || value.Unit() == DimensionUnit::AUTO);
+  CalcDimension value;
+  bool parseResult = ParseJsDimensionVpNG(info[0], value);
+  if (NearEqual(value.Value(), 0)) {
+    ViewAbstractModel::GetInstance()->ClearWidthOrHeight(false);
+    UIExtensionModel::GetInstance()->SetAdaptiveHeight(true);
+    return;
+  }
+  UIExtensionModel::GetInstance()->SetAdaptiveHeight(
+      !parseResult || value.Unit() == DimensionUnit::AUTO);
 }
 } // namespace OHOS::Ace::Framework

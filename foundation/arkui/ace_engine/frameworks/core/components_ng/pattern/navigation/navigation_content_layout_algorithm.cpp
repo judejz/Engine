@@ -20,54 +20,60 @@
 
 namespace OHOS::Ace::NG {
 
-void NavigationContentLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
-{
-    auto layoutConstraint = layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
-    auto childSize = layoutWrapper->GetTotalChildCount();
-    std::list<RefPtr<LayoutWrapper>> children;
-    if (childSize == 0) {
-        layoutConstraint.selfIdealSize = OptionalSizeF(0.0f, 0.0f);
-    } else {
-        for (auto index = 0; index < childSize; index++) {
-            auto child = layoutWrapper->GetOrCreateChildByIndex(index);
-            if (child->GetHostNode() && child->GetHostNode()->IsVisible()) {
-                child->Measure(layoutConstraint);
-                children.emplace_back(child);
-            }
-        }
+void NavigationContentLayoutAlgorithm::Measure(LayoutWrapper *layoutWrapper) {
+  auto layoutConstraint =
+      layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
+  auto childSize = layoutWrapper->GetTotalChildCount();
+  std::list<RefPtr<LayoutWrapper>> children;
+  if (childSize == 0) {
+    layoutConstraint.selfIdealSize = OptionalSizeF(0.0f, 0.0f);
+  } else {
+    for (auto index = 0; index < childSize; index++) {
+      auto child = layoutWrapper->GetOrCreateChildByIndex(index);
+      if (child->GetHostNode() && child->GetHostNode()->IsVisible()) {
+        child->Measure(layoutConstraint);
+        children.emplace_back(child);
+      }
     }
-    PerformMeasureSelfWithChildList(layoutWrapper, { children });
+  }
+  PerformMeasureSelfWithChildList(layoutWrapper, {children});
 }
 
-void NavigationContentLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
-{
-    // update child position.
-    auto size = layoutWrapper->GetGeometryNode()->GetFrameSize();
-    const auto& padding = layoutWrapper->GetLayoutProperty()->CreatePaddingAndBorder();
-    MinusPaddingToSize(padding, size);
-    auto left = padding.left.value_or(0);
-    auto top = padding.top.value_or(0);
-    auto paddingOffset = OffsetF(left, top);
-    auto align = Alignment::CENTER;
-    if (layoutWrapper->GetLayoutProperty()->GetPositionProperty()) {
-        align = layoutWrapper->GetLayoutProperty()->GetPositionProperty()->GetAlignment().value_or(align);
+void NavigationContentLayoutAlgorithm::Layout(LayoutWrapper *layoutWrapper) {
+  // update child position.
+  auto size = layoutWrapper->GetGeometryNode()->GetFrameSize();
+  const auto &padding =
+      layoutWrapper->GetLayoutProperty()->CreatePaddingAndBorder();
+  MinusPaddingToSize(padding, size);
+  auto left = padding.left.value_or(0);
+  auto top = padding.top.value_or(0);
+  auto paddingOffset = OffsetF(left, top);
+  auto align = Alignment::CENTER;
+  if (layoutWrapper->GetLayoutProperty()->GetPositionProperty()) {
+    align = layoutWrapper->GetLayoutProperty()
+                ->GetPositionProperty()
+                ->GetAlignment()
+                .value_or(align);
+  }
+  // Update child position.
+  for (const auto &child : layoutWrapper->GetAllChildrenWithBuild(false)) {
+    auto childNode = child->GetHostNode();
+    if (childNode && childNode->IsVisible()) {
+      SizeF childSize = child->GetGeometryNode()->GetMarginFrameSize();
+      auto translate =
+          Alignment::GetAlignPosition(size, childSize, align) + paddingOffset;
+      child->GetGeometryNode()->SetMarginFrameOffset(translate);
+      child->Layout();
     }
-    // Update child position.
-    for (const auto& child : layoutWrapper->GetAllChildrenWithBuild(false)) {
-        auto childNode = child->GetHostNode();
-        if (childNode && childNode->IsVisible()) {
-            SizeF childSize = child->GetGeometryNode()->GetMarginFrameSize();
-            auto translate = Alignment::GetAlignPosition(size, childSize, align) + paddingOffset;
-            child->GetGeometryNode()->SetMarginFrameOffset(translate);
-            child->Layout();
-        }
-    }
-    // Update content position.
-    const auto& content = layoutWrapper->GetGeometryNode()->GetContent();
-    if (content) {
-        auto translate = Alignment::GetAlignPosition(size, content->GetRect().GetSize(), align) + paddingOffset;
-        content->SetOffset(translate);
-    }
+  }
+  // Update content position.
+  const auto &content = layoutWrapper->GetGeometryNode()->GetContent();
+  if (content) {
+    auto translate =
+        Alignment::GetAlignPosition(size, content->GetRect().GetSize(), align) +
+        paddingOffset;
+    content->SetOffset(translate);
+  }
 }
 
 } // namespace OHOS::Ace::NG

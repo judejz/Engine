@@ -25,26 +25,26 @@ namespace OHOS::Ace::Framework {
 
 class JSShareData : public Referenced {
 public:
-    explicit JSShareData(int32_t bufferId);
-    ~JSShareData();
+  explicit JSShareData(int32_t bufferId);
+  ~JSShareData();
 
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 
-    static void Constructor(const JSCallbackInfo& args);
-    static void Destructor(JSShareData* instance);
-
-private:
-    void ReadInt32(const JSCallbackInfo& info);
-    void ReadInt64(const JSCallbackInfo& info);
-    void ReadDouble(const JSCallbackInfo& info);
-    void ReadString(const JSCallbackInfo& info);
-    void ReadBoolean(const JSCallbackInfo& info);
-    void ReadObject(const JSCallbackInfo& info);
-    void ReleaseShareBufferById(const JSCallbackInfo& info);
+  static void Constructor(const JSCallbackInfo &args);
+  static void Destructor(JSShareData *instance);
 
 private:
-    int32_t id_;
-    StandardCodecBufferReader* byteBufferPtr_ = nullptr;
+  void ReadInt32(const JSCallbackInfo &info);
+  void ReadInt64(const JSCallbackInfo &info);
+  void ReadDouble(const JSCallbackInfo &info);
+  void ReadString(const JSCallbackInfo &info);
+  void ReadBoolean(const JSCallbackInfo &info);
+  void ReadObject(const JSCallbackInfo &info);
+  void ReleaseShareBufferById(const JSCallbackInfo &info);
+
+private:
+  int32_t id_;
+  StandardCodecBufferReader *byteBufferPtr_ = nullptr;
 };
 
 } // namespace OHOS::Ace::Framework

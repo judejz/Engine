@@ -16,15 +16,16 @@
 #include "base/log/event_report.h"
 
 namespace OHOS::Ace {
-void EventReport::SendEvent(const EventInfo& eventInfo) {}
+void EventReport::SendEvent(const EventInfo &eventInfo) {}
 
-void EventReport::SendJsCardRenderTimeEvent(
-    const std::string& sessionID, const std::string& timeType, uint64_t timeDelay)
-{}
+void EventReport::SendJsCardRenderTimeEvent(const std::string &sessionID,
+                                            const std::string &timeType,
+                                            uint64_t timeDelay) {}
 
 void EventReport::SendAppStartException(AppStartExcepType type) {}
 
-void EventReport::SendPageRouterException(PageRouterExcepType type, const std::string& pageUrl) {}
+void EventReport::SendPageRouterException(PageRouterExcepType type,
+                                          const std::string &pageUrl) {}
 
 void EventReport::SendComponentException(ComponentExcepType type) {}
 
@@ -44,31 +45,41 @@ void EventReport::SendAccessibilityException(AccessibilityExcepType type) {}
 
 void EventReport::SendFormException(FormExcepType type) {}
 
-void EventReport::JsEventReport(int32_t eventType, const std::string& jsonStr) {}
+void EventReport::JsEventReport(int32_t eventType, const std::string &jsonStr) {
+}
 
-void EventReport::JsErrReport(const std::string& packageName, const std::string& reason, const std::string& summary) {}
+void EventReport::JsErrReport(const std::string &packageName,
+                              const std::string &reason,
+                              const std::string &summary) {}
 
-void EventReport::ANRRawReport(RawEventType type, int32_t uid, const std::string& packageName,
-    const std::string& processName, const std::string& msg)
-{}
+void EventReport::ANRRawReport(RawEventType type, int32_t uid,
+                               const std::string &packageName,
+                               const std::string &processName,
+                               const std::string &msg) {}
 
-void EventReport::ANRShowDialog(
-    int32_t uid, const std::string& packageName, const std::string& processName, const std::string& msg)
-{}
+void EventReport::ANRShowDialog(int32_t uid, const std::string &packageName,
+                                const std::string &processName,
+                                const std::string &msg) {}
 
-void EventReport::SendEventInner(const EventInfo& eventInfo) {}
+void EventReport::SendEventInner(const EventInfo &eventInfo) {}
 
 void EventReport::ReportDoubleClickTitle(int32_t stateChange) {}
 
-void EventReport::ReportClickTitleMaximizeMenu(int32_t maxMenuItem, int32_t stateChange) {}
+void EventReport::ReportClickTitleMaximizeMenu(int32_t maxMenuItem,
+                                               int32_t stateChange) {}
 
-void EventReport::ReportPageNodeOverflow(const std::string& pageUrl, int32_t nodeCount, int32_t threshold) {}
+void EventReport::ReportPageNodeOverflow(const std::string &pageUrl,
+                                         int32_t nodeCount, int32_t threshold) {
+}
 
-void EventReport::ReportPageDepthOverflow(const std::string& pageUrl, int32_t depth, int32_t threshold) {}
+void EventReport::ReportPageDepthOverflow(const std::string &pageUrl,
+                                          int32_t depth, int32_t threshold) {}
 
-void EventReport::ReportFunctionTimeout(const std::string& functionName, int64_t time, int32_t threshold) {}
+void EventReport::ReportFunctionTimeout(const std::string &functionName,
+                                        int64_t time, int32_t threshold) {}
 
-void EventReport::ReportHoverStatusChange(
-    int32_t foldStatus, int32_t time, bool isHoverMode, int32_t appRotation, int32_t windowMode) {}
+void EventReport::ReportHoverStatusChange(int32_t foldStatus, int32_t time,
+                                          bool isHoverMode, int32_t appRotation,
+                                          int32_t windowMode) {}
 
 } // namespace OHOS::Ace

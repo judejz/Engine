@@ -22,20 +22,20 @@
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT DOMSvgFeGaussianBlur : public DOMSvgBase {
-    DECLARE_ACE_TYPE(DOMSvgFeGaussianBlur, DOMSvgBase);
+  DECLARE_ACE_TYPE(DOMSvgFeGaussianBlur, DOMSvgBase);
 
 public:
-    DOMSvgFeGaussianBlur(NodeId nodeId, const std::string& nodeName);
-    ~DOMSvgFeGaussianBlur() override = default;
+  DOMSvgFeGaussianBlur(NodeId nodeId, const std::string &nodeName);
+  ~DOMSvgFeGaussianBlur() override = default;
 
 protected:
-    void OnMounted(const RefPtr<DOMNode>& parentNode) override;
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void PrepareSpecializedComponent() override;
-    RefPtr<Component> GetSpecializedComponent() override;
+  void OnMounted(const RefPtr<DOMNode> &parentNode) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void PrepareSpecializedComponent() override;
+  RefPtr<Component> GetSpecializedComponent() override;
 
 private:
-    RefPtr<SvgFeGaussianBlurComponent> feGaussianBlurComponent_;
+  RefPtr<SvgFeGaussianBlurComponent> feGaussianBlurComponent_;
 };
 
 } // namespace OHOS::Ace::Framework

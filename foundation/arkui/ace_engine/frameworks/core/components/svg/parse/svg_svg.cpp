@@ -23,98 +23,92 @@
 
 namespace OHOS::Ace {
 
-SvgSvg::SvgSvg() : SvgNode()
-{
-    component_ = AceType::MakeRefPtr<SvgComponent>();
+SvgSvg::SvgSvg() : SvgNode() {
+  component_ = AceType::MakeRefPtr<SvgComponent>();
 }
 
-RefPtr<SvgNode> SvgSvg::Create()
-{
-    return AceType::MakeRefPtr<SvgSvg>();
+RefPtr<SvgNode> SvgSvg::Create() { return AceType::MakeRefPtr<SvgSvg>(); }
+
+void SvgSvg::SetAttr(const std::string &name, const std::string &value) {
+  component_->GetDeclaration()->SetSpecializedAttr(std::make_pair(name, value));
 }
 
-void SvgSvg::SetAttr(const std::string& name, const std::string& value)
-{
-    component_->GetDeclaration()->SetSpecializedAttr(std::make_pair(name, value));
+void SvgSvg::AppendChild(const RefPtr<SvgNode> &child) {
+  children_.emplace_back(child);
+  component_->AppendChild(child->GetComponent());
 }
 
-void SvgSvg::AppendChild(const RefPtr<SvgNode>& child)
-{
-    children_.emplace_back(child);
-    component_->AppendChild(child->GetComponent());
-}
+RefPtr<RenderNode>
+SvgSvg::CreateRender(const LayoutParam &layoutParam,
+                     const RefPtr<SvgBaseDeclaration> &parent, bool useBox) {
+  component_->Inherit(parent);
+  auto &declaration = component_->GetDeclaration();
+  auto href = declaration->GetFillState().GetHref();
+  if (!href.empty()) {
+    auto gradient = GetGradient(href);
+    if (gradient) {
+      declaration->SetGradient(gradient.value());
+    }
+  }
+  auto renderNode =
+      AceType::DynamicCast<RenderSvg>(component_->CreateRenderNode());
+  if (!renderNode) {
+    LOGE("create renderNode failed");
+    return nullptr;
+  }
+  renderNode->Attach(context_);
+  if (IsRoot()) {
+    auto svgContext = svgContext_.Upgrade();
+    if (svgContext) {
+      svgContext->SetSvgRoot(renderNode);
+    }
+  }
 
-RefPtr<RenderNode> SvgSvg::CreateRender(
-    const LayoutParam& layoutParam, const RefPtr<SvgBaseDeclaration>& parent, bool useBox)
-{
-    component_->Inherit(parent);
-    auto& declaration = component_->GetDeclaration();
-    auto href = declaration->GetFillState().GetHref();
-    if (!href.empty()) {
-        auto gradient = GetGradient(href);
-        if (gradient) {
-            declaration->SetGradient(gradient.value());
-        }
+  renderNode->Update(component_);
+  for (const auto &child : children_) {
+    auto childRender = child->CreateRender(layoutParam, declaration, useBox);
+    if (childRender) {
+      renderNode->AddChild(childRender, renderNode->GetChildren().size());
+      child->Update(childRender);
     }
-    auto renderNode = AceType::DynamicCast<RenderSvg>(component_->CreateRenderNode());
-    if (!renderNode) {
-        LOGE("create renderNode failed");
-        return nullptr;
-    }
-    renderNode->Attach(context_);
-    if (IsRoot()) {
-        auto svgContext = svgContext_.Upgrade();
-        if (svgContext) {
-            svgContext->SetSvgRoot(renderNode);
-        }
-    }
+  }
+  renderNode->MarkIsFixSize(true);
+  renderNode->Layout(layoutParam);
+  if (!useBox || declaration->GetClipPathHref().empty()) {
+    LOGW("svg of svg tag skip box create");
+    return renderNode;
+  }
 
-    renderNode->Update(component_);
-    for (const auto& child : children_) {
-        auto childRender = child->CreateRender(layoutParam, declaration, useBox);
-        if (childRender) {
-            renderNode->AddChild(childRender, renderNode->GetChildren().size());
-            child->Update(childRender);
-        }
-    }
-    renderNode->MarkIsFixSize(true);
-    renderNode->Layout(layoutParam);
-    if (!useBox || declaration->GetClipPathHref().empty()) {
-        LOGW("svg of svg tag skip box create");
-        return renderNode;
-    }
-
-    auto boxComponent = CreateBoxComponent(layoutParam, declaration->GetClipPathHref());
-    boxComponent->SetWidth(layoutParam.GetMaxSize().Width());
-    boxComponent->SetHeight(layoutParam.GetMaxSize().Height());
-    boxComponent->SetOverflow(Overflow::FORCE_CLIP);
-    auto renderBox = boxComponent->CreateRenderNode();
-    renderBox->Attach(context_);
-    renderBox->Update(boxComponent);
-    renderBox->AddChild(renderNode);
-    renderBox->Layout(layoutParam);
-    return renderBox;
+  auto boxComponent =
+      CreateBoxComponent(layoutParam, declaration->GetClipPathHref());
+  boxComponent->SetWidth(layoutParam.GetMaxSize().Width());
+  boxComponent->SetHeight(layoutParam.GetMaxSize().Height());
+  boxComponent->SetOverflow(Overflow::FORCE_CLIP);
+  auto renderBox = boxComponent->CreateRenderNode();
+  renderBox->Attach(context_);
+  renderBox->Update(boxComponent);
+  renderBox->AddChild(renderNode);
+  renderBox->Layout(layoutParam);
+  return renderBox;
 }
 
 #ifndef USE_ROSEN_DRAWING
-SkPath SvgSvg::AsPath(const Size& viewPort) const
-{
-    SkPath path;
-    for (const auto& child : children_) {
-        const SkPath childPath = child->AsPath(viewPort);
-        Op(path, childPath, kUnion_SkPathOp, &path);
-    }
-    return path;
+SkPath SvgSvg::AsPath(const Size &viewPort) const {
+  SkPath path;
+  for (const auto &child : children_) {
+    const SkPath childPath = child->AsPath(viewPort);
+    Op(path, childPath, kUnion_SkPathOp, &path);
+  }
+  return path;
 }
 #else
-RSPath SvgSvg::AsPath(const Size& viewPort) const
-{
-    RSPath path;
-    for (const auto& child : children_) {
-        RSPath childPath = child->AsPath(viewPort);
-        path.Op(path, childPath, RSPathOp::UNION);
-    }
-    return path;
+RSPath SvgSvg::AsPath(const Size &viewPort) const {
+  RSPath path;
+  for (const auto &child : children_) {
+    RSPath childPath = child->AsPath(viewPort);
+    path.Op(path, childPath, RSPathOp::UNION);
+  }
+  return path;
 }
 #endif
 

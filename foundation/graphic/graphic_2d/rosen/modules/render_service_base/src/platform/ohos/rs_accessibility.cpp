@@ -24,56 +24,57 @@ namespace OHOS {
 namespace Rosen {
 class RSAccessibilityOHOS : public RSAccessibility {
 public:
-    static RSAccessibilityOHOS &GetInstance();
-    void ListenHighContrastChange(OnHighContrastChange callback) override;
+  static RSAccessibilityOHOS &GetInstance();
+  void ListenHighContrastChange(OnHighContrastChange callback) override;
 
 private:
-    class Observer : public AccessibilityConfigObserver {
-    public:
-        virtual void OnConfigChanged(const CONFIG_ID id, const ConfigValue &value) override;
-    };
+  class Observer : public AccessibilityConfigObserver {
+  public:
+    virtual void OnConfigChanged(const CONFIG_ID id,
+                                 const ConfigValue &value) override;
+  };
 
-    void ListenHighContrast();
+  void ListenHighContrast();
 
-    std::shared_ptr<Observer> observer_ = std::make_shared<Observer>();
-    bool listeningHighContrast_ = false;
-    OnHighContrastChange onHighContrastChange_ = nullptr;
+  std::shared_ptr<Observer> observer_ = std::make_shared<Observer>();
+  bool listeningHighContrast_ = false;
+  OnHighContrastChange onHighContrastChange_ = nullptr;
 };
 
-RSAccessibilityOHOS &RSAccessibilityOHOS::GetInstance()
-{
-    static RSAccessibilityOHOS instance;
-    return instance;
+RSAccessibilityOHOS &RSAccessibilityOHOS::GetInstance() {
+  static RSAccessibilityOHOS instance;
+  return instance;
 }
 
-RSAccessibility &RSAccessibility::GetInstance()
-{
-    return RSAccessibilityOHOS::GetInstance();
+RSAccessibility &RSAccessibility::GetInstance() {
+  return RSAccessibilityOHOS::GetInstance();
 }
 
-void RSAccessibilityOHOS::ListenHighContrastChange(OnHighContrastChange callback)
-{
-    onHighContrastChange_ = callback;
-    ListenHighContrast();
+void RSAccessibilityOHOS::ListenHighContrastChange(
+    OnHighContrastChange callback) {
+  onHighContrastChange_ = callback;
+  ListenHighContrast();
 }
 
-void RSAccessibilityOHOS::ListenHighContrast()
-{
-    if (!listeningHighContrast_) {
-        auto &config = OHOS::AccessibilityConfig::AccessibilityConfig::GetInstance();
-        config.InitializeContext();
-        config.SubscribeConfigObserver(CONFIG_ID::CONFIG_HIGH_CONTRAST_TEXT, observer_);
-        listeningHighContrast_ = true;
-    }
+void RSAccessibilityOHOS::ListenHighContrast() {
+  if (!listeningHighContrast_) {
+    auto &config =
+        OHOS::AccessibilityConfig::AccessibilityConfig::GetInstance();
+    config.InitializeContext();
+    config.SubscribeConfigObserver(CONFIG_ID::CONFIG_HIGH_CONTRAST_TEXT,
+                                   observer_);
+    listeningHighContrast_ = true;
+  }
 }
 
-void RSAccessibilityOHOS::Observer::OnConfigChanged(const CONFIG_ID id, const ConfigValue &value)
-{
-    ROSEN_LOGD("OnConfigChanged %{public}d", static_cast<int>(id));
-    auto &accessbility = RSAccessibilityOHOS::GetInstance();
-    if (id == CONFIG_ID::CONFIG_HIGH_CONTRAST_TEXT && accessbility.onHighContrastChange_) {
-        accessbility.onHighContrastChange_(value.highContrastText);
-    }
+void RSAccessibilityOHOS::Observer::OnConfigChanged(const CONFIG_ID id,
+                                                    const ConfigValue &value) {
+  ROSEN_LOGD("OnConfigChanged %{public}d", static_cast<int>(id));
+  auto &accessbility = RSAccessibilityOHOS::GetInstance();
+  if (id == CONFIG_ID::CONFIG_HIGH_CONTRAST_TEXT &&
+      accessbility.onHighContrastChange_) {
+    accessbility.onHighContrastChange_(value.highContrastText);
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

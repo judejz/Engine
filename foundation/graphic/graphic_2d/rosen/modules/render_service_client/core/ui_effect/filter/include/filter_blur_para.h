@@ -14,31 +14,22 @@
  */
 #ifndef UIEFFECT_FILTER_BLUR_PARA_H
 #define UIEFFECT_FILTER_BLUR_PARA_H
-#include <iostream>
 #include "filter_para.h"
+#include <iostream>
 
 namespace OHOS {
 namespace Rosen {
 class FilterBlurPara : public FilterPara {
 public:
-    FilterBlurPara()
-    {
-        this->type_ = FilterPara::ParaType::BLUR;
-    }
-    ~FilterBlurPara() override = default;
-    
-    void SetRadius(float radius)
-    {
-        radius_ = radius;
-    }
+  FilterBlurPara() { this->type_ = FilterPara::ParaType::BLUR; }
+  ~FilterBlurPara() override = default;
 
-    float GetRadius() const
-    {
-        return radius_;
-    }
+  void SetRadius(float radius) { radius_ = radius; }
+
+  float GetRadius() const { return radius_; }
 
 private:
-    float radius_ = 0.0f;
+  float radius_ = 0.0f;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "drawable/rs_root_render_node_drawable.h"
 #include "pipeline/rs_root_render_node.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -24,10 +24,10 @@ using namespace OHOS::Rosen::DrawableV2;
 namespace OHOS::Rosen {
 class RSRootRenderNodeDrawableTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSRootRenderNodeDrawableTest::SetUpTestCase() {}
@@ -41,11 +41,11 @@ void RSRootRenderNodeDrawableTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: #I9NVOG
  */
-HWTEST(RSRootRenderNodeDrawableTest, CreateRootRenderNodeDrawable, TestSize.Level1)
-{
-    NodeId id = 1;
-    auto renderNode = std::make_shared<RSRootRenderNode>(id);
-    auto drawable = RSRootRenderNodeDrawable::OnGenerate(renderNode);
-    ASSERT_NE(drawable, nullptr);
+HWTEST(RSRootRenderNodeDrawableTest, CreateRootRenderNodeDrawable,
+       TestSize.Level1) {
+  NodeId id = 1;
+  auto renderNode = std::make_shared<RSRootRenderNode>(id);
+  auto drawable = RSRootRenderNodeDrawable::OnGenerate(renderNode);
+  ASSERT_NE(drawable, nullptr);
 }
-}
+} // namespace OHOS::Rosen

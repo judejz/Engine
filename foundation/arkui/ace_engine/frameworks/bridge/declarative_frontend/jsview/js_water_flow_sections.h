@@ -23,13 +23,14 @@
 namespace OHOS::Ace::Framework {
 class JSWaterFlowSections : public Referenced {
 public:
-    JSWaterFlowSections() = default;
-    ~JSWaterFlowSections() override = default;
-    static bool ParseSectionOptions(
-        const JSCallbackInfo& args, const JSRef<JSVal>& jsValue, NG::WaterFlowSections::Section& section);
+  JSWaterFlowSections() = default;
+  ~JSWaterFlowSections() override = default;
+  static bool ParseSectionOptions(const JSCallbackInfo &args,
+                                  const JSRef<JSVal> &jsValue,
+                                  NG::WaterFlowSections::Section &section);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(JSWaterFlowSections);
+  ACE_DISALLOW_COPY_AND_MOVE(JSWaterFlowSections);
 };
 } // namespace OHOS::Ace::Framework
 

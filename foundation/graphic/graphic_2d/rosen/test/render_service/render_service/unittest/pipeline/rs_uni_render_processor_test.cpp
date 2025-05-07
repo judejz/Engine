@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "limit_number.h"
 #include "rs_test_util.h"
+#include "gtest/gtest.h"
 
 #include "drawable/rs_display_render_node_drawable.h"
 #include "params/rs_display_render_params.h"
@@ -30,10 +30,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSUniRenderProcessorTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSUniRenderProcessorTest::SetUpTestCase() {}
@@ -47,15 +47,15 @@ void RSUniRenderProcessorTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issueI6QM6E
  */
-HWTEST(RSUniRenderProcessorTest, ProcessorInit001, TestSize.Level1)
-{
-    if (!RSUniRenderJudgement::IsUniRender()) {
-        return;
-    }
-    auto processor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::UNI_RENDER_COMPOSITE);
-    RSDisplayNodeConfig config;
-    RSDisplayRenderNode node(1, config);
-    EXPECT_EQ(processor->Init(node, 0, 0, 0, nullptr), false);
+HWTEST(RSUniRenderProcessorTest, ProcessorInit001, TestSize.Level1) {
+  if (!RSUniRenderJudgement::IsUniRender()) {
+    return;
+  }
+  auto processor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::UNI_RENDER_COMPOSITE);
+  RSDisplayNodeConfig config;
+  RSDisplayRenderNode node(1, config);
+  EXPECT_EQ(processor->Init(node, 0, 0, 0, nullptr), false);
 }
 
 /**
@@ -64,18 +64,18 @@ HWTEST(RSUniRenderProcessorTest, ProcessorInit001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6QM6E
  */
-HWTEST(RSUniRenderProcessorTest, ProcessSurface001, TestSize.Level1)
-{
-    if (!RSUniRenderJudgement::IsUniRender()) {
-        return;
-    }
-    auto processor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::UNI_RENDER_COMPOSITE);
-    RSDisplayNodeConfig config;
-    RSDisplayRenderNode node(1, config);
-    auto uniRenderEngine = std::make_shared<RSUniRenderEngine>();
-    processor->Init(node, 0, 0, 0, uniRenderEngine);
-    RSSurfaceRenderNode surfaceNode(2);
-    processor->ProcessSurface(surfaceNode);
+HWTEST(RSUniRenderProcessorTest, ProcessSurface001, TestSize.Level1) {
+  if (!RSUniRenderJudgement::IsUniRender()) {
+    return;
+  }
+  auto processor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::UNI_RENDER_COMPOSITE);
+  RSDisplayNodeConfig config;
+  RSDisplayRenderNode node(1, config);
+  auto uniRenderEngine = std::make_shared<RSUniRenderEngine>();
+  processor->Init(node, 0, 0, 0, uniRenderEngine);
+  RSSurfaceRenderNode surfaceNode(2);
+  processor->ProcessSurface(surfaceNode);
 }
 
 /**
@@ -84,16 +84,15 @@ HWTEST(RSUniRenderProcessorTest, ProcessSurface001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:issuesI9KRF1
  */
-HWTEST(RSUniRenderProcessorTest, InitTest, TestSize.Level1)
-{
-    if (!RSUniRenderJudgement::IsUniRender()) {
-        return;
-    }
-    auto renderProcessor = std::make_shared<RSUniRenderProcessor>();
-    RSDisplayNodeConfig config;
-    RSDisplayRenderNode node(1, config);
-    auto renderEngine = std::make_shared<RSUniRenderEngine>();
-    EXPECT_EQ(renderProcessor->Init(node, 0, 0, 0, renderEngine), false);
+HWTEST(RSUniRenderProcessorTest, InitTest, TestSize.Level1) {
+  if (!RSUniRenderJudgement::IsUniRender()) {
+    return;
+  }
+  auto renderProcessor = std::make_shared<RSUniRenderProcessor>();
+  RSDisplayNodeConfig config;
+  RSDisplayRenderNode node(1, config);
+  auto renderEngine = std::make_shared<RSUniRenderEngine>();
+  EXPECT_EQ(renderProcessor->Init(node, 0, 0, 0, renderEngine), false);
 }
 
 /**
@@ -102,19 +101,18 @@ HWTEST(RSUniRenderProcessorTest, InitTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:issuesI9KRF1
  */
-HWTEST(RSUniRenderProcessorTest, ProcessSurfaceTest, TestSize.Level1)
-{
-    if (!RSUniRenderJudgement::IsUniRender()) {
-        return;
-    }
-    auto renderProcessor = std::make_shared<RSUniRenderProcessor>();
-    RSDisplayNodeConfig config;
-    RSDisplayRenderNode node(1, config);
-    auto uniRenderEngine = std::make_shared<RSUniRenderEngine>();
-    renderProcessor->Init(node, 0, 0, 0, uniRenderEngine);
-    // for test
-    RSSurfaceRenderNode surfaceNode(2);
-    renderProcessor->ProcessSurface(surfaceNode);
+HWTEST(RSUniRenderProcessorTest, ProcessSurfaceTest, TestSize.Level1) {
+  if (!RSUniRenderJudgement::IsUniRender()) {
+    return;
+  }
+  auto renderProcessor = std::make_shared<RSUniRenderProcessor>();
+  RSDisplayNodeConfig config;
+  RSDisplayRenderNode node(1, config);
+  auto uniRenderEngine = std::make_shared<RSUniRenderEngine>();
+  renderProcessor->Init(node, 0, 0, 0, uniRenderEngine);
+  // for test
+  RSSurfaceRenderNode surfaceNode(2);
+  renderProcessor->ProcessSurface(surfaceNode);
 }
 
 /**
@@ -123,14 +121,13 @@ HWTEST(RSUniRenderProcessorTest, ProcessSurfaceTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:issuesI9KRF1
  */
-HWTEST(RSUniRenderProcessorTest, PostProcessTest, TestSize.Level1)
-{
-    if (!RSUniRenderJudgement::IsUniRender()) {
-        return;
-    }
-    auto renderProcessor = std::make_shared<RSUniRenderProcessor>();
-    renderProcessor->PostProcess();
-    EXPECT_FALSE(renderProcessor->isPhone_);
+HWTEST(RSUniRenderProcessorTest, PostProcessTest, TestSize.Level1) {
+  if (!RSUniRenderJudgement::IsUniRender()) {
+    return;
+  }
+  auto renderProcessor = std::make_shared<RSUniRenderProcessor>();
+  renderProcessor->PostProcess();
+  EXPECT_FALSE(renderProcessor->isPhone_);
 }
 
 /**
@@ -139,29 +136,28 @@ HWTEST(RSUniRenderProcessorTest, PostProcessTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:issuesI9KRF1
  */
-HWTEST(RSUniRenderProcessorTest, CreateLayerTest, TestSize.Level1)
-{
-    if (!RSUniRenderJudgement::IsUniRender()) {
-        return;
-    }
-    auto renderProcessor = std::make_shared<RSUniRenderProcessor>();
-    HdiBackend hdiBackend;
-    auto output = std::make_shared<HdiOutput>(1);
-    renderProcessor->uniComposerAdapter_->hdiBackend_ = &hdiBackend;
-    renderProcessor->uniComposerAdapter_->output_ = output;
-    RSSurfaceRenderNode node(0);
-    auto iConsumerSurface = IConsumerSurface::Create();
-    node.GetRSSurfaceHandler()->SetConsumer(iConsumerSurface);
-    RSSurfaceRenderParams params(0);
-    RSLayerInfo layerInfo;
-    sptr<SurfaceBuffer> bufferTest = OHOS::SurfaceBuffer::Create();
-    sptr<SurfaceBuffer> preBufferTest = OHOS::SurfaceBuffer::Create();
-    params.SetBuffer(bufferTest, {});
-    params.SetPreBuffer(preBufferTest);
-    layerInfo.zOrder = 0;
-    params.SetLayerInfo(layerInfo);
-    renderProcessor->CreateLayer(node, params);
-    EXPECT_FALSE(renderProcessor->isPhone_);
+HWTEST(RSUniRenderProcessorTest, CreateLayerTest, TestSize.Level1) {
+  if (!RSUniRenderJudgement::IsUniRender()) {
+    return;
+  }
+  auto renderProcessor = std::make_shared<RSUniRenderProcessor>();
+  HdiBackend hdiBackend;
+  auto output = std::make_shared<HdiOutput>(1);
+  renderProcessor->uniComposerAdapter_->hdiBackend_ = &hdiBackend;
+  renderProcessor->uniComposerAdapter_->output_ = output;
+  RSSurfaceRenderNode node(0);
+  auto iConsumerSurface = IConsumerSurface::Create();
+  node.GetRSSurfaceHandler()->SetConsumer(iConsumerSurface);
+  RSSurfaceRenderParams params(0);
+  RSLayerInfo layerInfo;
+  sptr<SurfaceBuffer> bufferTest = OHOS::SurfaceBuffer::Create();
+  sptr<SurfaceBuffer> preBufferTest = OHOS::SurfaceBuffer::Create();
+  params.SetBuffer(bufferTest, {});
+  params.SetPreBuffer(preBufferTest);
+  layerInfo.zOrder = 0;
+  params.SetLayerInfo(layerInfo);
+  renderProcessor->CreateLayer(node, params);
+  EXPECT_FALSE(renderProcessor->isPhone_);
 }
 
 /**
@@ -170,17 +166,16 @@ HWTEST(RSUniRenderProcessorTest, CreateLayerTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:issuesI9KRF1
  */
-HWTEST(RSUniRenderProcessorTest, ProcessDisplaySurfaceTest, TestSize.Level1)
-{
-    if (!RSUniRenderJudgement::IsUniRender()) {
-        return;
-    }
-    auto renderProcessor = std::make_shared<RSUniRenderProcessor>();
-    constexpr NodeId nodeId = TestSrc::limitNumber::Uint64[0];
-    RSDisplayNodeConfig config;
-    RSDisplayRenderNode node(nodeId, config);
-    renderProcessor->ProcessDisplaySurface(node);
-    EXPECT_FALSE(renderProcessor->uniComposerAdapter_->CreateLayer(node));
+HWTEST(RSUniRenderProcessorTest, ProcessDisplaySurfaceTest, TestSize.Level1) {
+  if (!RSUniRenderJudgement::IsUniRender()) {
+    return;
+  }
+  auto renderProcessor = std::make_shared<RSUniRenderProcessor>();
+  constexpr NodeId nodeId = TestSrc::limitNumber::Uint64[0];
+  RSDisplayNodeConfig config;
+  RSDisplayRenderNode node(nodeId, config);
+  renderProcessor->ProcessDisplaySurface(node);
+  EXPECT_FALSE(renderProcessor->uniComposerAdapter_->CreateLayer(node));
 }
 
 /**
@@ -189,17 +184,16 @@ HWTEST(RSUniRenderProcessorTest, ProcessDisplaySurfaceTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:issuesI9KRF1
  */
-HWTEST(RSUniRenderProcessorTest, ProcessRcdSurfaceTest, TestSize.Level1)
-{
-    if (!RSUniRenderJudgement::IsUniRender()) {
-        return;
-    }
-    auto renderProcessor = std::make_shared<RSUniRenderProcessor>();
-    constexpr NodeId nodeId = TestSrc::limitNumber::Uint64[0];
-    RCDSurfaceType type = RCDSurfaceType::INVALID;
-    RSRcdSurfaceRenderNode node(nodeId, type);
-    renderProcessor->ProcessRcdSurface(node);
-    EXPECT_FALSE(renderProcessor->uniComposerAdapter_->CreateLayer(node));
+HWTEST(RSUniRenderProcessorTest, ProcessRcdSurfaceTest, TestSize.Level1) {
+  if (!RSUniRenderJudgement::IsUniRender()) {
+    return;
+  }
+  auto renderProcessor = std::make_shared<RSUniRenderProcessor>();
+  constexpr NodeId nodeId = TestSrc::limitNumber::Uint64[0];
+  RCDSurfaceType type = RCDSurfaceType::INVALID;
+  RSRcdSurfaceRenderNode node(nodeId, type);
+  renderProcessor->ProcessRcdSurface(node);
+  EXPECT_FALSE(renderProcessor->uniComposerAdapter_->CreateLayer(node));
 }
 
 /**
@@ -208,16 +202,15 @@ HWTEST(RSUniRenderProcessorTest, ProcessRcdSurfaceTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueIAIT5Z
  */
-HWTEST(RSUniRenderProcessorTest, GetForceClientForDRM001, TestSize.Level1)
-{
-    if (!RSUniRenderJudgement::IsUniRender()) {
-        return;
-    }
-    auto renderProcessor = std::make_shared<RSUniRenderProcessor>();
-    ASSERT_NE(renderProcessor, nullptr);
-    RSSurfaceRenderParams params(0);
-    params.isProtectedLayer_ = false;
-    ASSERT_FALSE(renderProcessor->GetForceClientForDRM(params));
+HWTEST(RSUniRenderProcessorTest, GetForceClientForDRM001, TestSize.Level1) {
+  if (!RSUniRenderJudgement::IsUniRender()) {
+    return;
+  }
+  auto renderProcessor = std::make_shared<RSUniRenderProcessor>();
+  ASSERT_NE(renderProcessor, nullptr);
+  RSSurfaceRenderParams params(0);
+  params.isProtectedLayer_ = false;
+  ASSERT_FALSE(renderProcessor->GetForceClientForDRM(params));
 }
 
 /**
@@ -226,17 +219,16 @@ HWTEST(RSUniRenderProcessorTest, GetForceClientForDRM001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueIAIT5Z
  */
-HWTEST(RSUniRenderProcessorTest, GetForceClientForDRM002, TestSize.Level1)
-{
-    if (!RSUniRenderJudgement::IsUniRender()) {
-        return;
-    }
-    auto renderProcessor = std::make_shared<RSUniRenderProcessor>();
-    ASSERT_NE(renderProcessor, nullptr);
-    RSSurfaceRenderParams params(0);
-    params.isProtectedLayer_ = true;
-    params.animateState_ = true;
-    ASSERT_TRUE(renderProcessor->GetForceClientForDRM(params));
+HWTEST(RSUniRenderProcessorTest, GetForceClientForDRM002, TestSize.Level1) {
+  if (!RSUniRenderJudgement::IsUniRender()) {
+    return;
+  }
+  auto renderProcessor = std::make_shared<RSUniRenderProcessor>();
+  ASSERT_NE(renderProcessor, nullptr);
+  RSSurfaceRenderParams params(0);
+  params.isProtectedLayer_ = true;
+  params.animateState_ = true;
+  ASSERT_TRUE(renderProcessor->GetForceClientForDRM(params));
 }
 
 /**
@@ -245,20 +237,19 @@ HWTEST(RSUniRenderProcessorTest, GetForceClientForDRM002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueIAIT5Z
  */
-HWTEST(RSUniRenderProcessorTest, GetForceClientForDRM003, TestSize.Level1)
-{
-    if (!RSUniRenderJudgement::IsUniRender()) {
-        return;
-    }
-    auto renderProcessor = std::make_shared<RSUniRenderProcessor>();
-    ASSERT_NE(renderProcessor, nullptr);
-    RSSurfaceRenderParams params(0);
-    params.isProtectedLayer_ = true;
-    params.animateState_ = false;
-    ASSERT_FALSE(renderProcessor->GetForceClientForDRM(params));
-    // set totalMatrix to 30 degrees
-    params.totalMatrix_.PostRotate(30.0f);
-    ASSERT_TRUE(renderProcessor->GetForceClientForDRM(params));
+HWTEST(RSUniRenderProcessorTest, GetForceClientForDRM003, TestSize.Level1) {
+  if (!RSUniRenderJudgement::IsUniRender()) {
+    return;
+  }
+  auto renderProcessor = std::make_shared<RSUniRenderProcessor>();
+  ASSERT_NE(renderProcessor, nullptr);
+  RSSurfaceRenderParams params(0);
+  params.isProtectedLayer_ = true;
+  params.animateState_ = false;
+  ASSERT_FALSE(renderProcessor->GetForceClientForDRM(params));
+  // set totalMatrix to 30 degrees
+  params.totalMatrix_.PostRotate(30.0f);
+  ASSERT_TRUE(renderProcessor->GetForceClientForDRM(params));
 }
 
 /**
@@ -267,26 +258,25 @@ HWTEST(RSUniRenderProcessorTest, GetForceClientForDRM003, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueIAIT5Z
  */
-HWTEST(RSUniRenderProcessorTest, GetForceClientForDRM004, TestSize.Level1)
-{
-    if (!RSUniRenderJudgement::IsUniRender()) {
-        return;
-    }
-    auto renderProcessor = std::make_shared<RSUniRenderProcessor>();
-    ASSERT_NE(renderProcessor, nullptr);
-    RSSurfaceRenderParams params(0);
-    params.isProtectedLayer_ = true;
-    params.animateState_ = false;
-    RSDisplayNodeConfig config;
-    NodeId id = 1;
-    auto node = std::make_shared<RSDisplayRenderNode>(id, config);
-    std::shared_ptr<DrawableV2::RSDisplayRenderNodeDrawable> displayDrawable(
-        static_cast<DrawableV2::RSDisplayRenderNodeDrawable*>(
-        DrawableV2::RSDisplayRenderNodeDrawable::OnGenerate(node)));
-    ASSERT_NE(displayDrawable, nullptr);
-    params.ancestorDisplayDrawable_ = displayDrawable;
-    displayDrawable->renderParams_ = std::make_unique<RSDisplayRenderParams>(id);
-    ASSERT_NE(displayDrawable->GetRenderParams(), nullptr);
-    ASSERT_FALSE(renderProcessor->GetForceClientForDRM(params));
+HWTEST(RSUniRenderProcessorTest, GetForceClientForDRM004, TestSize.Level1) {
+  if (!RSUniRenderJudgement::IsUniRender()) {
+    return;
+  }
+  auto renderProcessor = std::make_shared<RSUniRenderProcessor>();
+  ASSERT_NE(renderProcessor, nullptr);
+  RSSurfaceRenderParams params(0);
+  params.isProtectedLayer_ = true;
+  params.animateState_ = false;
+  RSDisplayNodeConfig config;
+  NodeId id = 1;
+  auto node = std::make_shared<RSDisplayRenderNode>(id, config);
+  std::shared_ptr<DrawableV2::RSDisplayRenderNodeDrawable> displayDrawable(
+      static_cast<DrawableV2::RSDisplayRenderNodeDrawable *>(
+          DrawableV2::RSDisplayRenderNodeDrawable::OnGenerate(node)));
+  ASSERT_NE(displayDrawable, nullptr);
+  params.ancestorDisplayDrawable_ = displayDrawable;
+  displayDrawable->renderParams_ = std::make_unique<RSDisplayRenderParams>(id);
+  ASSERT_NE(displayDrawable->GetRenderParams(), nullptr);
+  ASSERT_FALSE(renderProcessor->GetForceClientForDRM(params));
 }
-}
+} // namespace OHOS::Rosen

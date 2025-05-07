@@ -16,25 +16,22 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_COUNTER_RENDER_COUNTER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_COUNTER_RENDER_COUNTER_H
 
-#include "core/pipeline/base/render_node.h"
 #include "core/components/counter/counter_component.h"
+#include "core/pipeline/base/render_node.h"
 
 namespace OHOS::Ace {
 
 class RenderCounter : public RenderNode {
-    DECLARE_ACE_TYPE(RenderCounter, RenderNode);
+  DECLARE_ACE_TYPE(RenderCounter, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    RefPtr<Component> GetComponent() override
-    {
-        return component_;
-    }
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  RefPtr<Component> GetComponent() override { return component_; }
 
 private:
-    RefPtr<Component> component_;
+  RefPtr<Component> component_;
 };
 
 } // namespace OHOS::Ace

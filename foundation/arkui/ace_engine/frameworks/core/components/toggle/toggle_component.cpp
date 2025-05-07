@@ -20,14 +20,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> ToggleComponent::CreateRenderNode()
-{
-    return RenderToggle::Create();
+RefPtr<RenderNode> ToggleComponent::CreateRenderNode() {
+  return RenderToggle::Create();
 }
 
-RefPtr<Element> ToggleComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<ToggleElement>();
+RefPtr<Element> ToggleComponent::CreateElement() {
+  return AceType::MakeRefPtr<ToggleElement>();
 }
 
 } // namespace OHOS::Ace

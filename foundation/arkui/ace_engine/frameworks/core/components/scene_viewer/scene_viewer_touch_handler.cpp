@@ -17,60 +17,58 @@
 
 namespace OHOS::Ace {
 
-bool SceneViewerTouchHandler::HandleEvent(const TouchEvent& event)
-{
-    if (eventCallback_) {
-        eventCallback_(CreateSceneTouchEvent(event));
-    }
+bool SceneViewerTouchHandler::HandleEvent(const TouchEvent &event) {
+  if (eventCallback_) {
+    eventCallback_(CreateSceneTouchEvent(event));
+  }
 
-    switch (event.type) {
-        case TouchType::MOVE: {
-            touches_[event.id] = event;
-            break;
-        }
-        case TouchType::DOWN: {
-            touches_.emplace(event.id, event);
-            break;
-        }
-        case TouchType::UP: {
-            touches_.erase(event.id);
-            break;
-        }
-        case TouchType::CANCEL: {
-            touches_.erase(event.id);
-            break;
-        }
-        default:
-            LOGW("unknown touch type");
-            break;
-    }
+  switch (event.type) {
+  case TouchType::MOVE: {
+    touches_[event.id] = event;
+    break;
+  }
+  case TouchType::DOWN: {
+    touches_.emplace(event.id, event);
+    break;
+  }
+  case TouchType::UP: {
+    touches_.erase(event.id);
+    break;
+  }
+  case TouchType::CANCEL: {
+    touches_.erase(event.id);
+    break;
+  }
+  default:
+    LOGW("unknown touch type");
+    break;
+  }
 
-    return false;
+  return false;
 }
 
-bool SceneViewerTouchHandler::DispatchEvent(const TouchEvent& event)
-{
-    // consume event.
-    return true;
+bool SceneViewerTouchHandler::DispatchEvent(const TouchEvent &event) {
+  // consume event.
+  return true;
 }
 
-OHOS::Render3D::SceneViewerTouchEvent SceneViewerTouchHandler::CreateSceneTouchEvent(const TouchEvent& point) const
-{
-    OHOS::Render3D::SceneViewerTouchEvent event(point.id);
+OHOS::Render3D::SceneViewerTouchEvent
+SceneViewerTouchHandler::CreateSceneTouchEvent(const TouchEvent &point) const {
+  OHOS::Render3D::SceneViewerTouchEvent event(point.id);
 
-    event.SetEventType(point.type);
-    event.SetGlobalLocation(point.GetOffset());
-    event.SetLocalLocation(point.GetOffset() - coordinateOffset_);
+  event.SetEventType(point.type);
+  event.SetGlobalLocation(point.GetOffset());
+  event.SetLocalLocation(point.GetOffset() - coordinateOffset_);
 
-    Offset deltaChange(0.0, 0.0);
-    auto touch = touches_.find(point.id);
-    if (touch != touches_.end()) {
-        auto oldPoint = touch->second;
-        deltaChange.SetX(point.x - oldPoint.x);
-        deltaChange.SetY(point.y - oldPoint.y);
-    }
-    event.SetDeltaChange(std::move(deltaChange));
-    return event;
+  Offset deltaChange(0.0, 0.0);
+  auto touch = touches_.find(point.id);
+  if (touch != touches_.end()) {
+    auto oldPoint = touch->second;
+    deltaChange.SetX(point.x - oldPoint.x);
+    deltaChange.SetY(point.y - oldPoint.y);
+  }
+  event.SetDeltaChange(std::move(deltaChange));
+  return event;
 }
 
 } // namespace OHOS::Ace

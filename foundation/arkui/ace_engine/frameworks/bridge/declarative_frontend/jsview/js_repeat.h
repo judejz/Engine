@@ -23,22 +23,22 @@ namespace OHOS::Ace::Framework {
 
 class JSRepeat {
 public:
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 
-    static void StartRender();
-    static void FinishRender(const JSCallbackInfo& info);
-    // signature is
-    // fromIndex: number
-    static void MoveChild(const JSCallbackInfo& info);
-    // signature is
-    // key: string
-    // parentView?: JSView
-    static void CreateNewChildStart(const JSCallbackInfo& info);
-    // signature is
-    // key: string
-    // parentView?: JSView
-    static void CreateNewChildFinish(const JSCallbackInfo& info);
-    static void OnMove(const JSCallbackInfo& info);
+  static void StartRender();
+  static void FinishRender(const JSCallbackInfo &info);
+  // signature is
+  // fromIndex: number
+  static void MoveChild(const JSCallbackInfo &info);
+  // signature is
+  // key: string
+  // parentView?: JSView
+  static void CreateNewChildStart(const JSCallbackInfo &info);
+  // signature is
+  // key: string
+  // parentView?: JSView
+  static void CreateNewChildFinish(const JSCallbackInfo &info);
+  static void OnMove(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

@@ -16,22 +16,24 @@
 #ifndef PLUGINS_IOS_ABILITYACCESSCTRL_ABILITY_ACCESS_CTRL_IMPL_H
 #define PLUGINS_IOS_ABILITYACCESSCTRL_ABILITY_ACCESS_CTRL_IMPL_H
 
-#include <memory>
 #include "ability_access_ctrl_ios.h"
 #include "plugins/ability_access_ctrl/ability_access_ctrl.h"
+#include <memory>
 
 namespace OHOS::Plugin {
-typedef void (*FuncType)(CallbackInfo* info, bool isLast, int granted);
+typedef void (*FuncType)(CallbackInfo *info, bool isLast, int granted);
 
 class AbilityAccessCtrlImpl final : public AbilityAccessCtrl {
 public:
-    AbilityAccessCtrlImpl() = default;
-    ~AbilityAccessCtrlImpl() override = default;
+  AbilityAccessCtrlImpl() = default;
+  ~AbilityAccessCtrlImpl() override = default;
 
-    bool CheckPermission(const std::string& permission) override;
-    void RequestPermissions(
-        const std::vector<std::string>& permissions, RequestPermissionCallback callback, void* data) override;
-    void RequestPermission(const std::string& permission, CallbackInfo *cbInfo, bool isLast);
+  bool CheckPermission(const std::string &permission) override;
+  void RequestPermissions(const std::vector<std::string> &permissions,
+                          RequestPermissionCallback callback,
+                          void *data) override;
+  void RequestPermission(const std::string &permission, CallbackInfo *cbInfo,
+                         bool isLast);
 };
 } // namespace OHOS::Plugin
-#endif  // PLUGINS_IOS_ABILITYACCESSCTRL_ABILITY_ACCESS_CTRL_IMPL_H
+#endif // PLUGINS_IOS_ABILITYACCESSCTRL_ABILITY_ACCESS_CTRL_IMPL_H

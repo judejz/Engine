@@ -22,13 +22,14 @@
 namespace OHOS::Ace {
 
 class FontPlatform : public AceType {
-    DECLARE_ACE_TYPE(FontPlatform, AceType);
+  DECLARE_ACE_TYPE(FontPlatform, AceType);
 
 public:
-    ~FontPlatform() override = default;
+  ~FontPlatform() override = default;
 
-    virtual void GetSystemFontList(std::vector<std::string>& fontList) = 0;
-    virtual bool GetSystemFont(const std::string& fontName, FontInfo& fontInfo) = 0;
+  virtual void GetSystemFontList(std::vector<std::string> &fontList) = 0;
+  virtual bool GetSystemFont(const std::string &fontName,
+                             FontInfo &fontInfo) = 0;
 };
 
 } // namespace OHOS::Ace

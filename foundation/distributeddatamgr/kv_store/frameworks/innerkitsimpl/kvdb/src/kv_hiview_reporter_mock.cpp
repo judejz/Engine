@@ -19,70 +19,66 @@
 
 namespace OHOS::DistributedKv {
 struct KVDBCorruptedEvent {
-    std::string bundleName;
-    std::string moduleName;
-    std::string storeType;
-    std::string storeName;
-    uint32_t securityLevel;
-    uint32_t pathArea;
-    uint32_t encryptStatus;
-    uint32_t integrityCheck = 0;
-    uint32_t errorCode = 0;
-    int32_t systemErrorNo = 0;
-    std::string appendix;
-    std::string errorOccurTime;
+  std::string bundleName;
+  std::string moduleName;
+  std::string storeType;
+  std::string storeName;
+  uint32_t securityLevel;
+  uint32_t pathArea;
+  uint32_t encryptStatus;
+  uint32_t integrityCheck = 0;
+  uint32_t errorCode = 0;
+  int32_t systemErrorNo = 0;
+  std::string appendix;
+  std::string errorOccurTime;
 
-    explicit KVDBCorruptedEvent(const Options &options) : storeType("KVDB")
-    {
-        moduleName = options.hapName;
-        securityLevel = static_cast<uint32_t>(options.securityLevel);
-        pathArea = static_cast<uint32_t>(options.area);
-        encryptStatus = static_cast<uint32_t>(options.encrypt);
-    }
+  explicit KVDBCorruptedEvent(const Options &options) : storeType("KVDB") {
+    moduleName = options.hapName;
+    securityLevel = static_cast<uint32_t>(options.securityLevel);
+    pathArea = static_cast<uint32_t>(options.area);
+    encryptStatus = static_cast<uint32_t>(options.encrypt);
+  }
 };
 
 void KVDBFaultHiViewReporter::ReportKVDBCorruptedFault(
     const Options &options, uint32_t errorCode, int32_t systemErrorNo,
-    const KvStoreTuple &storeTuple, const std::string &path)
-{
-    KVDBCorruptedEvent eventInfo(options);
-    eventInfo.errorCode = errorCode;
-    eventInfo.systemErrorNo = systemErrorNo;
-    eventInfo.appendix = path;
-    eventInfo.storeName = storeTuple.storeId;
-    eventInfo.bundleName = storeTuple.appId;
-    eventInfo.errorOccurTime = GetCurrentMicrosecondTimeFormat();
-    ReportCommonFault(eventInfo);
+    const KvStoreTuple &storeTuple, const std::string &path) {
+  KVDBCorruptedEvent eventInfo(options);
+  eventInfo.errorCode = errorCode;
+  eventInfo.systemErrorNo = systemErrorNo;
+  eventInfo.appendix = path;
+  eventInfo.storeName = storeTuple.storeId;
+  eventInfo.bundleName = storeTuple.appId;
+  eventInfo.errorOccurTime = GetCurrentMicrosecondTimeFormat();
+  ReportCommonFault(eventInfo);
 }
 
-std::string KVDBFaultHiViewReporter::GetCurrentMicrosecondTimeFormat()
-{
-    return "";
+std::string KVDBFaultHiViewReporter::GetCurrentMicrosecondTimeFormat() {
+  return "";
 }
 
-void KVDBFaultHiViewReporter::ReportCommonFault(__attribute__((unused))
-    const KVDBCorruptedEvent &eventInfo)
-{
-    return;
+void KVDBFaultHiViewReporter::ReportCommonFault(
+    __attribute__((unused)) const KVDBCorruptedEvent &eventInfo) {
+  return;
 }
 
-bool KVDBFaultHiViewReporter::IsReportCorruptedFault(const std::string &dbPath, const std::string &storeId)
-{
-    return false;
+bool KVDBFaultHiViewReporter::IsReportCorruptedFault(
+    const std::string &dbPath, const std::string &storeId) {
+  return false;
 }
 
-void KVDBFaultHiViewReporter::CreateCorruptedFlag(const std::string &dbPath, const std::string &storeId)
-{
-    return;
+void KVDBFaultHiViewReporter::CreateCorruptedFlag(const std::string &dbPath,
+                                                  const std::string &storeId) {
+  return;
 }
 
-void KVDBFaultHiViewReporter::DeleteCorruptedFlag(const std::string &dbPath, const std::string &storeId)
-{
-    return;
+void KVDBFaultHiViewReporter::DeleteCorruptedFlag(const std::string &dbPath,
+                                                  const std::string &storeId) {
+  return;
 }
 
-std::string KVDBFaultHiViewReporter::GetDBPath(const std::string &path, const std::string &storeId)
-{
-    return "";
+std::string KVDBFaultHiViewReporter::GetDBPath(const std::string &path,
+                                               const std::string &storeId) {
+  return "";
 }
 } // namespace OHOS::DistributedKv

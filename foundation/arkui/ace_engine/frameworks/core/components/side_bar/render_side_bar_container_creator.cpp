@@ -16,16 +16,15 @@
 #include "rosen_render_side_bar_container.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderSideBarContainer::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderSideBarContainer::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderSideBarContainer>();
+    return AceType::MakeRefPtr<RosenRenderSideBarContainer>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

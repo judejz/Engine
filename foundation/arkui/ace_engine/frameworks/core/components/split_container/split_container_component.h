@@ -23,36 +23,27 @@
 namespace OHOS::Ace {
 
 enum class SplitType {
-    ROW_SPLIT,
-    COLUMN_SPLIT,
+  ROW_SPLIT,
+  COLUMN_SPLIT,
 };
 
 class ACE_EXPORT SplitContainerComponent : virtual public ComponentGroup {
-    DECLARE_ACE_TYPE(SplitContainerComponent, ComponentGroup)
+  DECLARE_ACE_TYPE(SplitContainerComponent, ComponentGroup)
 
 public:
-    SplitContainerComponent(const std::list<RefPtr<Component>>& children, SplitType splitType)
-        : ComponentGroup(children), splitType_(splitType)
-    {}
-    ~SplitContainerComponent() override = default;
+  SplitContainerComponent(const std::list<RefPtr<Component>> &children,
+                          SplitType splitType)
+      : ComponentGroup(children), splitType_(splitType) {}
+  ~SplitContainerComponent() override = default;
 
-    bool GetResizable()
-    {
-        return resizable_;
-    }
-    void SetResizable(bool resizable)
-    {
-        resizable_ = resizable;
-    }
+  bool GetResizable() { return resizable_; }
+  void SetResizable(bool resizable) { resizable_ = resizable; }
 
-    SplitType GetSplitType() const
-    {
-        return splitType_;
-    }
+  SplitType GetSplitType() const { return splitType_; }
 
 private:
-    bool resizable_ = false;
-    SplitType splitType_ = SplitType::ROW_SPLIT;
+  bool resizable_ = false;
+  SplitType splitType_ = SplitType::ROW_SPLIT;
 };
 
 } // namespace OHOS::Ace

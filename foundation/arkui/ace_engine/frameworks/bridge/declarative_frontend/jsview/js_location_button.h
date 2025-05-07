@@ -27,27 +27,25 @@
 
 namespace OHOS::Ace::Framework {
 class JsLocationButtonClickFunction : public JsFunction {
-    DECLARE_ACE_TYPE(JsLocationButtonClickFunction, JsFunction)
+  DECLARE_ACE_TYPE(JsLocationButtonClickFunction, JsFunction)
 public:
-    explicit JsLocationButtonClickFunction(const JSRef<JSFunc>& jsFunction) :
-        JsFunction(JSRef<JSObject>(), jsFunction) {}
+  explicit JsLocationButtonClickFunction(const JSRef<JSFunc> &jsFunction)
+      : JsFunction(JSRef<JSObject>(), jsFunction) {}
 
-    ~JsLocationButtonClickFunction() override {};
-    void Execute() override
-    {
-        JsFunction::ExecuteJS();
-    };
+  ~JsLocationButtonClickFunction() override{};
+  void Execute() override { JsFunction::ExecuteJS(); };
 
-    void Execute(GestureEvent& info);
+  void Execute(GestureEvent &info);
 };
 
 class JSLocationButton : public JSViewAbstract, public JSInteractableView {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static bool ParseComponentStyle(const JSCallbackInfo& info, LocationButtonLocationDescription& text,
-        LocationButtonIconStyle& icon, int32_t& bg);
-    static void Create(const JSCallbackInfo& info);
-    static void JsOnClick(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static bool ParseComponentStyle(const JSCallbackInfo &info,
+                                  LocationButtonLocationDescription &text,
+                                  LocationButtonIconStyle &icon, int32_t &bg);
+  static void Create(const JSCallbackInfo &info);
+  static void JsOnClick(const JSCallbackInfo &info);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_LOCATION_BUTTON_H

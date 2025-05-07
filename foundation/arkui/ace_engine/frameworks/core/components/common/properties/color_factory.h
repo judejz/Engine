@@ -25,15 +25,15 @@ namespace OHOS::Ace {
 
 class ColorFactory final {
 public:
-    ~ColorFactory() = default;
-    static ColorFactory& GetInstance();
+  ~ColorFactory() = default;
+  static ColorFactory &GetInstance();
 
-    std::pair<Color, Color> GetColorTuple(const std::string& colorName);
+  std::pair<Color, Color> GetColorTuple(const std::string &colorName);
 
 private:
-    ColorFactory();
-    std::map<std::string, std::pair<Color, Color>> colorMap_;
-    ACE_DISALLOW_COPY_AND_MOVE(ColorFactory);
+  ColorFactory();
+  std::map<std::string, std::pair<Color, Color>> colorMap_;
+  ACE_DISALLOW_COPY_AND_MOVE(ColorFactory);
 };
 
 } // namespace OHOS::Ace

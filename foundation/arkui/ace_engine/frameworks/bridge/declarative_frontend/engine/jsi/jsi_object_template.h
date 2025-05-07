@@ -24,19 +24,18 @@ namespace OHOS::Ace::Framework {
 
 class JsiObjectTemplate {
 public:
-    JsiObjectTemplate();
-    ~JsiObjectTemplate() = default;
+  JsiObjectTemplate();
+  ~JsiObjectTemplate() = default;
 
 protected:
-    panda::Local<panda::ObjectRef> operator*() const;
+  panda::Local<panda::ObjectRef> operator*() const;
 
-    template<typename T>
-    void Constant(const char* name, T val);
+  template <typename T> void Constant(const char *name, T val);
 
-    panda::Local<panda::ObjectRef> NewInstance() const;
+  panda::Local<panda::ObjectRef> NewInstance() const;
 
 private:
-    panda::CopyableGlobal<panda::ObjectRef> proto_;
+  panda::CopyableGlobal<panda::ObjectRef> proto_;
 };
 
 } // namespace OHOS::Ace::Framework

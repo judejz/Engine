@@ -27,45 +27,42 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT NavRouterGroupNode : public GroupNode {
-    DECLARE_ACE_TYPE(NavRouterGroupNode, GroupNode)
+  DECLARE_ACE_TYPE(NavRouterGroupNode, GroupNode)
 public:
-    NavRouterGroupNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern)
-        : GroupNode(tag, nodeId, pattern)
-    {}
-    ~NavRouterGroupNode() override = default;
-    void AddChildToGroup(const RefPtr<UINode>& child, int32_t slot = DEFAULT_NODE_SLOT) override;
-    void DeleteChildFromGroup(int32_t slot = DEFAULT_NODE_SLOT) override;
-    static RefPtr<NavRouterGroupNode> GetOrCreateGroupNode(
-        const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
+  NavRouterGroupNode(const std::string &tag, int32_t nodeId,
+                     const RefPtr<Pattern> &pattern)
+      : GroupNode(tag, nodeId, pattern) {}
+  ~NavRouterGroupNode() override = default;
+  void AddChildToGroup(const RefPtr<UINode> &child,
+                       int32_t slot = DEFAULT_NODE_SLOT) override;
+  void DeleteChildFromGroup(int32_t slot = DEFAULT_NODE_SLOT) override;
+  static RefPtr<NavRouterGroupNode> GetOrCreateGroupNode(
+      const std::string &tag, int32_t nodeId,
+      const std::function<RefPtr<Pattern>(void)> &patternCreator);
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    void SetNavDestinationNode(const RefPtr<UINode>& navDestinationNode)
-    {
-        navDestinationNode_ = navDestinationNode;
-    }
+  void SetNavDestinationNode(const RefPtr<UINode> &navDestinationNode) {
+    navDestinationNode_ = navDestinationNode;
+  }
 
-    const RefPtr<UINode>& GetNavDestinationNode() const
-    {
-        // get the NavDestinationNode which is the child of the NavRouter
-        return navDestinationNode_;
-    }
+  const RefPtr<UINode> &GetNavDestinationNode() const {
+    // get the NavDestinationNode which is the child of the NavRouter
+    return navDestinationNode_;
+  }
 
-    void OnDetachFromMainTree(bool recursive) override;
-    void OnAttachToMainTree(bool recursive) override;
+  void OnDetachFromMainTree(bool recursive) override;
+  void OnAttachToMainTree(bool recursive) override;
 
-    void OnOffscreenProcess(bool recursive) override;
+  void OnOffscreenProcess(bool recursive) override;
 
 private:
-    void AddNavDestinationToNavigation();
+  void AddNavDestinationToNavigation();
 
-    void ProcessDestinationChangeEvent();
+  void ProcessDestinationChangeEvent();
 
-    RefPtr<UINode> navDestinationNode_;
-    WeakPtr<NavigationGroupNode> weakNavigation_;
+  RefPtr<UINode> navDestinationNode_;
+  WeakPtr<NavigationGroupNode> weakNavigation_;
 };
 
 } // namespace OHOS::Ace::NG

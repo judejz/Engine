@@ -22,342 +22,239 @@
 
 namespace OHOS::Ace {
 
-using ChangeStatusFunc = std::function<void(const std::string&, const std::string&)>;
+using ChangeStatusFunc =
+    std::function<void(const std::string &, const std::string &)>;
 
 class StepperController : public virtual AceType {
-    DECLARE_ACE_TYPE(StepperController, AceType);
+  DECLARE_ACE_TYPE(StepperController, AceType);
 
 public:
-    void SetRightButtonStatus(const std::string& status, const std::string& label)
-    {
-        if (setRightButtonStatusImpl_) {
-            setRightButtonStatusImpl_(status, label);
-        }
+  void SetRightButtonStatus(const std::string &status,
+                            const std::string &label) {
+    if (setRightButtonStatusImpl_) {
+      setRightButtonStatusImpl_(status, label);
     }
+  }
 
-    void SetRightButtonStatusImpl(const ChangeStatusFunc& setRightButtonStatusImpl)
-    {
-        setRightButtonStatusImpl_ = setRightButtonStatusImpl;
-    }
+  void
+  SetRightButtonStatusImpl(const ChangeStatusFunc &setRightButtonStatusImpl) {
+    setRightButtonStatusImpl_ = setRightButtonStatusImpl;
+  }
 
 private:
-    ChangeStatusFunc setRightButtonStatusImpl_;
+  ChangeStatusFunc setRightButtonStatusImpl_;
 };
 
 class ACE_EXPORT StepperComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(StepperComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(StepperComponent, ComponentGroup);
 
 public:
-    StepperComponent() = default;
-    explicit StepperComponent(const std::list<RefPtr<Component>>& children);
-    ~StepperComponent() override = default;
+  StepperComponent() = default;
+  explicit StepperComponent(const std::list<RefPtr<Component>> &children);
+  ~StepperComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
-    void SetStepperLabels(const std::vector<StepperLabels>& stepperLabels);
-    const std::vector<StepperLabels>& GetStepperLabels() const;
-    void InsertChild(int32_t position, const RefPtr<Component>& child) override;
-    void AppendChild(const RefPtr<Component>& child) override;
-    void RemoveChild(const RefPtr<Component>& child) override;
-    std::list<RefPtr<StepperItemComponent>> CollectItems(const RefPtr<Component>& child);
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  void SetStepperLabels(const std::vector<StepperLabels> &stepperLabels);
+  const std::vector<StepperLabels> &GetStepperLabels() const;
+  void InsertChild(int32_t position, const RefPtr<Component> &child) override;
+  void AppendChild(const RefPtr<Component> &child) override;
+  void RemoveChild(const RefPtr<Component> &child) override;
+  std::list<RefPtr<StepperItemComponent>>
+  CollectItems(const RefPtr<Component> &child);
 
-    RefPtr<StepperController> GetStepperController() const
-    {
-        return stepperController_;
-    }
+  RefPtr<StepperController> GetStepperController() const {
+    return stepperController_;
+  }
 
-    int32_t GetIndex() const
-    {
-        return index_;
-    }
+  int32_t GetIndex() const { return index_; }
 
-    void SetIndex(int32_t index)
-    {
-        index_ = index;
-    }
+  void SetIndex(int32_t index) { index_ = index; }
 
-    void SetFinishEventId(const EventMarker& finishEventId)
-    {
-        finishEventId_ = finishEventId;
-    }
+  void SetFinishEventId(const EventMarker &finishEventId) {
+    finishEventId_ = finishEventId;
+  }
 
-    const EventMarker& GetFinishEventId() const
-    {
-        return finishEventId_;
-    }
+  const EventMarker &GetFinishEventId() const { return finishEventId_; }
 
-    void SetSkipEventId(const EventMarker& skipEventId)
-    {
-        skipEventId_ = skipEventId;
-    }
+  void SetSkipEventId(const EventMarker &skipEventId) {
+    skipEventId_ = skipEventId;
+  }
 
-    const EventMarker& GetSkipEventId() const
-    {
-        return skipEventId_;
-    }
+  const EventMarker &GetSkipEventId() const { return skipEventId_; }
 
-    void SetChangeEventId(const EventMarker& changeEventId)
-    {
-        changeEventId_ = changeEventId;
-    }
+  void SetChangeEventId(const EventMarker &changeEventId) {
+    changeEventId_ = changeEventId;
+  }
 
-    const EventMarker& GetChangeEventId() const
-    {
-        return changeEventId_;
-    }
+  const EventMarker &GetChangeEventId() const { return changeEventId_; }
 
-    void SetNextEventId(const EventMarker& nextEventId)
-    {
-        nextEventId_ = nextEventId;
-    }
+  void SetNextEventId(const EventMarker &nextEventId) {
+    nextEventId_ = nextEventId;
+  }
 
-    const EventMarker& GetNextEventId() const
-    {
-        return nextEventId_;
-    }
+  const EventMarker &GetNextEventId() const { return nextEventId_; }
 
-    void SetBackEventId(const EventMarker& backEventId)
-    {
-        backEventId_ = backEventId;
-    }
+  void SetBackEventId(const EventMarker &backEventId) {
+    backEventId_ = backEventId;
+  }
 
-    const EventMarker& GetBackEventId() const
-    {
-        return backEventId_;
-    }
+  const EventMarker &GetBackEventId() const { return backEventId_; }
 
-    void SetDefaultPaddingStart(const Dimension& defaultPaddingStart)
-    {
-        defaultPaddingStart_ = defaultPaddingStart;
-    }
+  void SetDefaultPaddingStart(const Dimension &defaultPaddingStart) {
+    defaultPaddingStart_ = defaultPaddingStart;
+  }
 
-    const Dimension& GetDefaultPaddingStart() const
-    {
-        return defaultPaddingStart_;
-    }
+  const Dimension &GetDefaultPaddingStart() const {
+    return defaultPaddingStart_;
+  }
 
-    void SetDefaultPaddingEnd(const Dimension& defaultPaddingEnd)
-    {
-        defaultPaddingEnd_ = defaultPaddingEnd;
-    }
+  void SetDefaultPaddingEnd(const Dimension &defaultPaddingEnd) {
+    defaultPaddingEnd_ = defaultPaddingEnd;
+  }
 
-    const Dimension& GetDefaultPaddingEnd() const
-    {
-        return defaultPaddingEnd_;
-    }
+  const Dimension &GetDefaultPaddingEnd() const { return defaultPaddingEnd_; }
 
-    void SetProgressColor(const Color& progressColor)
-    {
-        progressColor_ = progressColor;
-    }
+  void SetProgressColor(const Color &progressColor) {
+    progressColor_ = progressColor;
+  }
 
-    const Color& GetProgressColor() const
-    {
-        return progressColor_;
-    }
+  const Color &GetProgressColor() const { return progressColor_; }
 
-    void SetProgressDiameter(const Dimension& progressDiameter)
-    {
-        progressDiameter_ = progressDiameter;
-    }
+  void SetProgressDiameter(const Dimension &progressDiameter) {
+    progressDiameter_ = progressDiameter;
+  }
 
-    const Dimension& GetProgressDiameter() const
-    {
-        return progressDiameter_;
-    }
+  const Dimension &GetProgressDiameter() const { return progressDiameter_; }
 
-    void SetArrowWidth(const Dimension& arrowWidth)
-    {
-        arrowWidth_ = arrowWidth;
-    }
+  void SetArrowWidth(const Dimension &arrowWidth) { arrowWidth_ = arrowWidth; }
 
-    const Dimension& GetArrowWidth() const
-    {
-        return arrowWidth_;
-    }
+  const Dimension &GetArrowWidth() const { return arrowWidth_; }
 
-    void SetArrowHeight(const Dimension& arrowHeight)
-    {
-        arrowHeight_ = arrowHeight;
-    }
+  void SetArrowHeight(const Dimension &arrowHeight) {
+    arrowHeight_ = arrowHeight;
+  }
 
-    const Dimension& GetArrowHeight() const
-    {
-        return arrowHeight_;
-    }
+  const Dimension &GetArrowHeight() const { return arrowHeight_; }
 
-    void SetArrowColor(const Color& arrowColor)
-    {
-        arrowColor_ = arrowColor;
-    }
+  void SetArrowColor(const Color &arrowColor) { arrowColor_ = arrowColor; }
 
-    const Color& GetArrowColor() const
-    {
-        return arrowColor_;
-    }
+  const Color &GetArrowColor() const { return arrowColor_; }
 
-    void SetDisabledColor(const Color& disabledColor)
-    {
-        disabledColor_ = disabledColor;
-    }
+  void SetDisabledColor(const Color &disabledColor) {
+    disabledColor_ = disabledColor;
+  }
 
-    const Color& GetDisabledColor() const
-    {
-        return disabledColor_;
-    }
+  const Color &GetDisabledColor() const { return disabledColor_; }
 
-    void SetRadius(const Dimension& radius)
-    {
-        radius_ = radius;
-    }
+  void SetRadius(const Dimension &radius) { radius_ = radius; }
 
-    const Dimension& GetRadius() const
-    {
-        return radius_;
-    }
+  const Dimension &GetRadius() const { return radius_; }
 
-    void SetButtonPressedColor(const Color& buttonPressedColor)
-    {
-        buttonPressedColor_ = buttonPressedColor;
-    }
+  void SetButtonPressedColor(const Color &buttonPressedColor) {
+    buttonPressedColor_ = buttonPressedColor;
+  }
 
-    const Color& GetButtonPressedColor() const
-    {
-        return buttonPressedColor_;
-    }
+  const Color &GetButtonPressedColor() const { return buttonPressedColor_; }
 
-    void SetButtonPressedHeight(const Dimension& buttonPressedHeight)
-    {
-        buttonPressedHeight_ = buttonPressedHeight;
-    }
+  void SetButtonPressedHeight(const Dimension &buttonPressedHeight) {
+    buttonPressedHeight_ = buttonPressedHeight;
+  }
 
-    const Dimension& GetButtonPressedHeight() const
-    {
-        return buttonPressedHeight_;
-    }
+  const Dimension &GetButtonPressedHeight() const {
+    return buttonPressedHeight_;
+  }
 
-    void SetControlHeight(const Dimension& controlHeight)
-    {
-        controlHeight_ = controlHeight;
-    }
+  void SetControlHeight(const Dimension &controlHeight) {
+    controlHeight_ = controlHeight;
+  }
 
-    const Dimension& GetControlHeight() const
-    {
-        return controlHeight_;
-    }
+  const Dimension &GetControlHeight() const { return controlHeight_; }
 
-    void SetControlMargin(const Dimension& controlMargin)
-    {
-        controlMargin_ = controlMargin;
-    }
+  void SetControlMargin(const Dimension &controlMargin) {
+    controlMargin_ = controlMargin;
+  }
 
-    const Dimension& GetControlMargin() const
-    {
-        return controlMargin_;
-    }
+  const Dimension &GetControlMargin() const { return controlMargin_; }
 
-    void SetControlPadding(const Dimension& controlPadding)
-    {
-        controlPadding_ = controlPadding;
-    }
+  void SetControlPadding(const Dimension &controlPadding) {
+    controlPadding_ = controlPadding;
+  }
 
-    const Dimension& GetControlPadding() const
-    {
-        return controlPadding_;
-    }
+  const Dimension &GetControlPadding() const { return controlPadding_; }
 
-    void SetFocusColor(const Color& focusColor)
-    {
-        focusColor_ = focusColor;
-    }
+  void SetFocusColor(const Color &focusColor) { focusColor_ = focusColor; }
 
-    const Color& GetFocusColor() const
-    {
-        return focusColor_;
-    }
+  const Color &GetFocusColor() const { return focusColor_; }
 
-    void SetFocusBorderWidth(const Dimension& focusBorderWidth)
-    {
-        focusBorderWidth_ = focusBorderWidth;
-    }
+  void SetFocusBorderWidth(const Dimension &focusBorderWidth) {
+    focusBorderWidth_ = focusBorderWidth;
+  }
 
-    const Dimension& GetFocusBorderWidth() const
-    {
-        return focusBorderWidth_;
-    }
+  const Dimension &GetFocusBorderWidth() const { return focusBorderWidth_; }
 
-    void SetMouseHoverColor(const Color& mouseHoverColor)
-    {
-        mouseHoverColor_ = mouseHoverColor;
-    }
+  void SetMouseHoverColor(const Color &mouseHoverColor) {
+    mouseHoverColor_ = mouseHoverColor;
+  }
 
-    const Color& GetMouseHoverColor() const
-    {
-        return mouseHoverColor_;
-    }
+  const Color &GetMouseHoverColor() const { return mouseHoverColor_; }
 
-    void AppendLabel(const StepperLabels& label)
-    {
-        stepperLabels_.emplace_back(label);
-    }
+  void AppendLabel(const StepperLabels &label) {
+    stepperLabels_.emplace_back(label);
+  }
 
-    void AppendTextStyle(const TextStyle& textStyle)
-    {
-        labelsTextStyles_.emplace_back(textStyle);
-    }
+  void AppendTextStyle(const TextStyle &textStyle) {
+    labelsTextStyles_.emplace_back(textStyle);
+  }
 
-    const std::vector<TextStyle>& GetLabelStyles() const
-    {
-        return labelsTextStyles_;
-    }
+  const std::vector<TextStyle> &GetLabelStyles() const {
+    return labelsTextStyles_;
+  }
 
-    void SetDisabledAlpha(double disabledAlpha)
-    {
-        disabledAlpha_ = disabledAlpha;
-    }
+  void SetDisabledAlpha(double disabledAlpha) {
+    disabledAlpha_ = disabledAlpha;
+  }
 
-    double GetDisabledAlpha() const
-    {
-        return disabledAlpha_;
-    }
+  double GetDisabledAlpha() const { return disabledAlpha_; }
 
-    ACE_DEFINE_COMPONENT_EVENT(OnFinish, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnFinish, void());
 
-    ACE_DEFINE_COMPONENT_EVENT(OnSkip, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnSkip, void());
 
-    ACE_DEFINE_COMPONENT_EVENT(OnChange, void(int32_t, int32_t));
+  ACE_DEFINE_COMPONENT_EVENT(OnChange, void(int32_t, int32_t));
 
-    ACE_DEFINE_COMPONENT_EVENT(OnNext, void(int32_t, int32_t));
+  ACE_DEFINE_COMPONENT_EVENT(OnNext, void(int32_t, int32_t));
 
-    ACE_DEFINE_COMPONENT_EVENT(OnPrevious, void(int32_t, int32_t));
+  ACE_DEFINE_COMPONENT_EVENT(OnPrevious, void(int32_t, int32_t));
+
 private:
-    std::vector<StepperLabels> stepperLabels_;
-    std::vector<TextStyle> labelsTextStyles_;
-    RefPtr<StepperController> stepperController_;
-    int32_t index_ = 0;
-    EventMarker finishEventId_;
-    EventMarker skipEventId_;
-    EventMarker changeEventId_;
-    EventMarker nextEventId_;
-    EventMarker backEventId_;
-    Dimension defaultPaddingStart_;
-    Dimension defaultPaddingEnd_;
-    Color progressColor_;
-    Dimension progressDiameter_;
-    Dimension arrowWidth_;
-    Dimension arrowHeight_;
-    Color arrowColor_;
-    Color disabledColor_;
-    Dimension radius_;
-    Color buttonPressedColor_;
-    Dimension buttonPressedHeight_;
-    Dimension controlHeight_;
-    Dimension controlMargin_;
-    Dimension controlPadding_;
-    Color focusColor_;
-    Dimension focusBorderWidth_;
-    Color mouseHoverColor_;
-    double disabledAlpha_ = 0.4;
+  std::vector<StepperLabels> stepperLabels_;
+  std::vector<TextStyle> labelsTextStyles_;
+  RefPtr<StepperController> stepperController_;
+  int32_t index_ = 0;
+  EventMarker finishEventId_;
+  EventMarker skipEventId_;
+  EventMarker changeEventId_;
+  EventMarker nextEventId_;
+  EventMarker backEventId_;
+  Dimension defaultPaddingStart_;
+  Dimension defaultPaddingEnd_;
+  Color progressColor_;
+  Dimension progressDiameter_;
+  Dimension arrowWidth_;
+  Dimension arrowHeight_;
+  Color arrowColor_;
+  Color disabledColor_;
+  Dimension radius_;
+  Color buttonPressedColor_;
+  Dimension buttonPressedHeight_;
+  Dimension controlHeight_;
+  Dimension controlMargin_;
+  Dimension controlPadding_;
+  Color focusColor_;
+  Dimension focusBorderWidth_;
+  Color mouseHoverColor_;
+  double disabledAlpha_ = 0.4;
 };
 
 } // namespace OHOS::Ace

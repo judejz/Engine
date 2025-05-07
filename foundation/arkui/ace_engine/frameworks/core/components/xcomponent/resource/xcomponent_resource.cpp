@@ -30,159 +30,157 @@ const char XCOMPONENT_METHOD[] = "method";
 const char XCOMPONENT_EVENT[] = "event";
 const char XCOMPONENT_RESULT_FAIL[] = "fail";
 
-void XComponentResource::Release(const std::function<void(bool)>& onRelease)
-{
-    if (id_ == X_INVALID_ID) {
-        return;
+void XComponentResource::Release(const std::function<void(bool)> &onRelease) {
+  if (id_ == X_INVALID_ID) {
+    return;
+  }
+
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("fail to release resource due to context is null");
+    return;
+  }
+
+  auto resRegister = context->GetPlatformResRegister();
+  if (!resRegister) {
+    LOGE("fail to release resource due to resRegister is null");
+    return;
+  }
+
+  auto platformTaskExecutor = SingleTaskExecutor::Make(
+      context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
+  auto releaseTask = [this, resRegister, onRelease] {
+    bool ret = resRegister->ReleaseResource(hash_);
+    if (ret) {
+      id_ = X_INVALID_ID;
+      hash_.clear();
     }
 
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("fail to release resource due to context is null");
-        return;
+    if (onRelease) {
+      onRelease(ret);
     }
-
-    auto resRegister = context->GetPlatformResRegister();
-    if (!resRegister) {
-        LOGE("fail to release resource due to resRegister is null");
-        return;
-    }
-
-    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(),
-                                                         TaskExecutor::TaskType::PLATFORM);
-    auto releaseTask = [this, resRegister, onRelease] {
-        bool ret = resRegister->ReleaseResource(hash_);
-        if (ret) {
-            id_ = X_INVALID_ID;
-            hash_.clear();
-        }
-
-        if (onRelease) {
-            onRelease(ret);
-        }
-    };
-    if (platformTaskExecutor.IsRunOnCurrentThread()) {
-        releaseTask();
-    } else {
-        platformTaskExecutor.PostTask(releaseTask, "ArkUIXComponentRelease");
-    }
+  };
+  if (platformTaskExecutor.IsRunOnCurrentThread()) {
+    releaseTask();
+  } else {
+    platformTaskExecutor.PostTask(releaseTask, "ArkUIXComponentRelease");
+  }
 }
 
-double XComponentResource::GetDoubleParam(const std::string& param, const std::string& name) const
-{
-    size_t len = name.length();
-    size_t pos = param.find(name);
-    double result = 0.0;
+double XComponentResource::GetDoubleParam(const std::string &param,
+                                          const std::string &name) const {
+  size_t len = name.length();
+  size_t pos = param.find(name);
+  double result = 0.0;
 
-    if (pos != std::string::npos) {
-        std::stringstream ss;
+  if (pos != std::string::npos) {
+    std::stringstream ss;
 
-        ss << param.substr(pos + 1 + len);
-        ss >> result;
-    }
+    ss << param.substr(pos + 1 + len);
+    ss >> result;
+  }
 
-    return result;
+  return result;
 }
 
-int32_t XComponentResource::GetIntParam(const std::string& param, const std::string& name) const
-{
-    size_t len = name.length();
-    size_t pos = param.find(name);
-    int32_t result = 0;
+int32_t XComponentResource::GetIntParam(const std::string &param,
+                                        const std::string &name) const {
+  size_t len = name.length();
+  size_t pos = param.find(name);
+  int32_t result = 0;
 
-    if (pos != std::string::npos) {
-        std::stringstream ss;
+  if (pos != std::string::npos) {
+    std::stringstream ss;
 
-        ss << param.substr(pos + 1 + len);
-        ss >> result;
-    }
+    ss << param.substr(pos + 1 + len);
+    ss >> result;
+  }
 
-    return result;
+  return result;
 }
 
-std::string XComponentResource::MakeResourceHash() const
-{
-    std::stringstream hashCode;
-    hashCode << type_ << "@" << id_;
+std::string XComponentResource::MakeResourceHash() const {
+  std::stringstream hashCode;
+  hashCode << type_ << "@" << id_;
 
-    return hashCode.str();
+  return hashCode.str();
 }
 
-std::string XComponentResource::MakeEventHash(const std::string& event) const
-{
-    std::string eventHash = hash_;
+std::string XComponentResource::MakeEventHash(const std::string &event) const {
+  std::string eventHash = hash_;
 
-    eventHash += std::string(XCOMPONENT_EVENT);
-    eventHash += std::string(XCOMPONENT_PARAM_EQUALS);
-    eventHash += event;
-    eventHash += std::string(XCOMPONENT_PARAM_BEGIN);
+  eventHash += std::string(XCOMPONENT_EVENT);
+  eventHash += std::string(XCOMPONENT_PARAM_EQUALS);
+  eventHash += event;
+  eventHash += std::string(XCOMPONENT_PARAM_BEGIN);
 
-    return eventHash;
+  return eventHash;
 }
 
-std::string XComponentResource::MakeMethodHash(const std::string& method) const
-{
-    std::string methodHash = hash_;
+std::string
+XComponentResource::MakeMethodHash(const std::string &method) const {
+  std::string methodHash = hash_;
 
-    methodHash += std::string(XCOMPONENT_METHOD);
-    methodHash += std::string(XCOMPONENT_PARAM_EQUALS);
-    methodHash += method;
-    methodHash += std::string(XCOMPONENT_PARAM_BEGIN);
+  methodHash += std::string(XCOMPONENT_METHOD);
+  methodHash += std::string(XCOMPONENT_PARAM_EQUALS);
+  methodHash += method;
+  methodHash += std::string(XCOMPONENT_PARAM_BEGIN);
 
-    return methodHash;
+  return methodHash;
 }
 
-void XComponentResource::OnError(const std::string& errorCode, const std::string& errorMsg)
-{
-    if (onError_) {
-        onError_(errorCode, errorMsg);
-    }
+void XComponentResource::OnError(const std::string &errorCode,
+                                 const std::string &errorMsg) {
+  if (onError_) {
+    onError_(errorCode, errorMsg);
+  }
 }
 
-void XComponentResource::CallResRegisterMethod(const std::string& method,
-                                               const std::string& param,
-                                               const std::function<void(std::string&)>& callback)
-{
-    if (method.empty()) {
-        return;
-    }
+void XComponentResource::CallResRegisterMethod(
+    const std::string &method, const std::string &param,
+    const std::function<void(std::string &)> &callback) {
+  if (method.empty()) {
+    return;
+  }
 
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("fail to get context to call res register method");
-        return;
-    }
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("fail to get context to call res register method");
+    return;
+  }
 
-    auto resRegister = context->GetPlatformResRegister();
-    if (!resRegister) {
-        LOGE("fail to CallResRegisterMethod due to resRegister is null");
-        return;
-    }
+  auto resRegister = context->GetPlatformResRegister();
+  if (!resRegister) {
+    LOGE("fail to CallResRegisterMethod due to resRegister is null");
+    return;
+  }
 
-    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(),
-                                                         TaskExecutor::TaskType::PLATFORM);
+  auto platformTaskExecutor = SingleTaskExecutor::Make(
+      context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
 
-    platformTaskExecutor.PostTask([method, param, resRegister, callback] {
+  platformTaskExecutor.PostTask(
+      [method, param, resRegister, callback] {
         std::string result;
         resRegister->OnMethodCall(method, param, result);
         if (callback) {
-            callback(result);
+          callback(result);
         }
-    }, "ArkUIXComponentCallResRegisterMethod");
+      },
+      "ArkUIXComponentCallResRegisterMethod");
 }
 
-std::string XComponentResource::GetStringParam(const std::string& param, const std::string& name) const
-{
-    size_t len = name.length();
-    size_t pos = param.find(name);
-    std::string result;
+std::string XComponentResource::GetStringParam(const std::string &param,
+                                               const std::string &name) const {
+  size_t len = name.length();
+  size_t pos = param.find(name);
+  std::string result;
 
-    if (pos != std::string::npos) {
-        std::stringstream ss;
+  if (pos != std::string::npos) {
+    std::stringstream ss;
 
-        ss << param.substr(pos + 1 + len);
-        ss >> result;
-    }
-    return result;
+    ss << param.substr(pos + 1 + len);
+    ss >> result;
+  }
+  return result;
 }
 } // namespace OHOS::Ace

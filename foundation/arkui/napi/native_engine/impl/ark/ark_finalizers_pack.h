@@ -20,62 +20,51 @@
 
 class NativeEngine;
 
-using RefFinalizer = std::pair<NapiNativeFinalize, std::tuple<NativeEngine*, void*, void*>>;
-using ArkFinalizersPackFinishNotify = std::function<void(size_t totalNativeBindingSize)>;
+using RefFinalizer =
+    std::pair<NapiNativeFinalize, std::tuple<NativeEngine *, void *, void *>>;
+using ArkFinalizersPackFinishNotify =
+    std::function<void(size_t totalNativeBindingSize)>;
 
 class ArkFinalizersPack {
 public:
-    ArkFinalizersPack() = default;
-    ~ArkFinalizersPack() = default;
-    DEFAULT_MOVE_SEMANTIC(ArkFinalizersPack);
-    DEFAULT_COPY_SEMANTIC(ArkFinalizersPack);
+  ArkFinalizersPack() = default;
+  ~ArkFinalizersPack() = default;
+  DEFAULT_MOVE_SEMANTIC(ArkFinalizersPack);
+  DEFAULT_COPY_SEMANTIC(ArkFinalizersPack);
 
-    void Clear()
-    {
-        finalizers_.clear();
-        totalNativeBindingSize_ = 0;
-        notify_ = nullptr;
+  void Clear() {
+    finalizers_.clear();
+    totalNativeBindingSize_ = 0;
+    notify_ = nullptr;
+  }
+  bool Empty() const { return finalizers_.empty(); }
+  void RegisterFinishNotify(ArkFinalizersPackFinishNotify notify) {
+    notify_ = notify;
+  }
+  size_t GetNumFinalizers() const { return finalizers_.size(); }
+  void ProcessAll() const {
+    for (auto &iter : finalizers_) {
+      NapiNativeFinalize callback = iter.first;
+      auto &[p0, p1, p2] = iter.second;
+      callback(reinterpret_cast<napi_env>(p0), p1, p2);
     }
-    bool Empty() const
-    {
-        return finalizers_.empty();
-    }
-    void RegisterFinishNotify(ArkFinalizersPackFinishNotify notify)
-    {
-        notify_ = notify;
-    }
-    size_t GetNumFinalizers() const
-    {
-        return finalizers_.size();
-    }
-    void ProcessAll() const
-    {
-        for (auto &iter : finalizers_) {
-            NapiNativeFinalize callback = iter.first;
-            auto &[p0, p1, p2] = iter.second;
-            callback(reinterpret_cast<napi_env>(p0), p1, p2);
-        }
-        NotifyFinish();
-    }
-    size_t GetTotalNativeBindingSize() const
-    {
-        return totalNativeBindingSize_;
-    }
-    void AddFinalizer(RefFinalizer &finalizer, size_t nativeBindingSize)
-    {
-        finalizers_.emplace_back(finalizer);
-        totalNativeBindingSize_ += nativeBindingSize;
-    }
+    NotifyFinish();
+  }
+  size_t GetTotalNativeBindingSize() const { return totalNativeBindingSize_; }
+  void AddFinalizer(RefFinalizer &finalizer, size_t nativeBindingSize) {
+    finalizers_.emplace_back(finalizer);
+    totalNativeBindingSize_ += nativeBindingSize;
+  }
+
 private:
-    void NotifyFinish() const
-    {
-        if (notify_ != nullptr) {
-            notify_(totalNativeBindingSize_);
-        }
+  void NotifyFinish() const {
+    if (notify_ != nullptr) {
+      notify_(totalNativeBindingSize_);
     }
-    std::vector<RefFinalizer> finalizers_ {};
-    size_t totalNativeBindingSize_ {0};
-    ArkFinalizersPackFinishNotify notify_ {nullptr};
+  }
+  std::vector<RefFinalizer> finalizers_{};
+  size_t totalNativeBindingSize_{0};
+  ArkFinalizersPackFinishNotify notify_{nullptr};
 };
 
 #endif /* FOUNDATION_ACE_NAPI_NATIVE_ENGINE_ARK_FINALIZERS_PACK_H */

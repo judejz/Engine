@@ -36,168 +36,146 @@ constexpr int32_t INVALID_VALUE = -1;
 const std::string PRIVATE_DATA_KEY = "previewTextStyle";
 
 enum class CaretMoveIntent {
-    Left,
-    Right,
-    Up,
-    Down,
-    LeftWord,
-    RightWord,
-    ParagraghBegin,
-    ParagraghEnd,
-    LineBegin,
-    LineEnd,
-    Home,
-    End,
+  Left,
+  Right,
+  Up,
+  Down,
+  LeftWord,
+  RightWord,
+  ParagraghBegin,
+  ParagraghEnd,
+  LineBegin,
+  LineEnd,
+  Home,
+  End,
 };
 
 struct PreviewRange {
-    int32_t start = INVALID_VALUE;
-    int32_t end = INVALID_VALUE;
-    bool operator==(const PreviewRange &range) const
-    {
-        return start == range.start && end == range.end;
-    }
-    void Set(int32_t startValue, int32_t endValue)
-    {
-        start = startValue;
-        end = endValue;
-    }
+  int32_t start = INVALID_VALUE;
+  int32_t end = INVALID_VALUE;
+  bool operator==(const PreviewRange &range) const {
+    return start == range.start && end == range.end;
+  }
+  void Set(int32_t startValue, int32_t endValue) {
+    start = startValue;
+    end = endValue;
+  }
 };
 
 struct KeyComb final {
-    KeyCode code;
-    int32_t modKeyFlags;
+  KeyCode code;
+  int32_t modKeyFlags;
 
-    KeyComb(KeyCode code, int32_t modKeyFlags = KEY_NULL) : code(code), modKeyFlags(modKeyFlags) {};
+  KeyComb(KeyCode code, int32_t modKeyFlags = KEY_NULL)
+      : code(code), modKeyFlags(modKeyFlags){};
 
-    bool operator<(const KeyComb& other) const
-    {
-        return code == other.code ? modKeyFlags < other.modKeyFlags : code < other.code;
-    }
+  bool operator<(const KeyComb &other) const {
+    return code == other.code ? modKeyFlags < other.modKeyFlags
+                              : code < other.code;
+  }
 };
 
 class TextInputClient : public virtual AceType {
-    DECLARE_ACE_TYPE(TextInputClient, AceType);
+  DECLARE_ACE_TYPE(TextInputClient, AceType);
 
 public:
-    // Requests that this client update its editing state to the given value.
-    virtual void UpdateEditingValue(
-        const std::shared_ptr<TextEditingValue>& value, bool needFireChangeEvent = true) = 0;
+  // Requests that this client update its editing state to the given value.
+  virtual void
+  UpdateEditingValue(const std::shared_ptr<TextEditingValue> &value,
+                     bool needFireChangeEvent = true) = 0;
 
-    // Requests that this client perform the given action.
-    virtual void PerformAction(TextInputAction action, bool forceCloseKeyboard = false) = 0;
+  // Requests that this client perform the given action.
+  virtual void PerformAction(TextInputAction action,
+                             bool forceCloseKeyboard = false) = 0;
 
-    virtual void InsertValue(const std::string& insertValue, bool isIME = false) {};
-    virtual void DeleteBackward(int32_t length) {};
-    virtual void DeleteForward(int32_t length) {};
-    virtual void SetInputMethodStatus(bool keyboardShown) {}
-    virtual void NotifyKeyboardClosedByUser() {}
-    virtual void NotifyKeyboardClosed() {}
-    virtual void NotifyKeyboardHeight(uint32_t height);
-    virtual std::u16string GetLeftTextOfCursor(int32_t number)
-    {
-        return StringUtils::DEFAULT_USTRING;
-    }
+  virtual void InsertValue(const std::string &insertValue,
+                           bool isIME = false){};
+  virtual void DeleteBackward(int32_t length){};
+  virtual void DeleteForward(int32_t length){};
+  virtual void SetInputMethodStatus(bool keyboardShown) {}
+  virtual void NotifyKeyboardClosedByUser() {}
+  virtual void NotifyKeyboardClosed() {}
+  virtual void NotifyKeyboardHeight(uint32_t height);
+  virtual std::u16string GetLeftTextOfCursor(int32_t number) {
+    return StringUtils::DEFAULT_USTRING;
+  }
 
-    virtual std::u16string GetRightTextOfCursor(int32_t number)
-    {
-        return StringUtils::DEFAULT_USTRING;
-    }
-    virtual int32_t GetTextIndexAtCursor()
-    {
-        return -1;
-    }
+  virtual std::u16string GetRightTextOfCursor(int32_t number) {
+    return StringUtils::DEFAULT_USTRING;
+  }
+  virtual int32_t GetTextIndexAtCursor() { return -1; }
 
-    virtual void HandleSetSelection(int32_t start, int32_t end, bool showHandle = true) {}
-    virtual void HandleExtendAction(int32_t action) {}
+  virtual void HandleSetSelection(int32_t start, int32_t end,
+                                  bool showHandle = true) {}
+  virtual void HandleExtendAction(int32_t action) {}
 
 #if defined(IOS_PLATFORM)
-    virtual const TextEditingValue& GetInputEditingValue() const
-    {
-        static TextEditingValue value;
-        return value;
-    };
+  virtual const TextEditingValue &GetInputEditingValue() const {
+    static TextEditingValue value;
+    return value;
+  };
 #endif
-    virtual void UpdateInputFilterErrorText(const std::string& errorText) {};
-    virtual void ResetTouchAtLeftOffsetFlag() {}
+  virtual void UpdateInputFilterErrorText(const std::string &errorText){};
+  virtual void ResetTouchAtLeftOffsetFlag() {}
 
-    // Requests that this client Y point.
-    virtual double GetEditingBoxY() const
-    {
-        return 0.0;
-    };
-    virtual double GetEditingBoxTopY() const
-    {
-        return 0.0;
-    };
-    virtual bool GetEditingBoxModel() const
-    {
-        return false;
-    };
+  // Requests that this client Y point.
+  virtual double GetEditingBoxY() const { return 0.0; };
+  virtual double GetEditingBoxTopY() const { return 0.0; };
+  virtual bool GetEditingBoxModel() const { return false; };
 
-    virtual int32_t GetInstanceId() const
-    {
-        return instanceId_;
-    }
+  virtual int32_t GetInstanceId() const { return instanceId_; }
 
-    void SetInstanceId(int32_t instanceId)
-    {
-        instanceId_ = instanceId;
-    }
+  void SetInstanceId(int32_t instanceId) { instanceId_ = instanceId; }
 
-    bool HandleKeyEvent(const KeyEvent& keyEvent);
+  bool HandleKeyEvent(const KeyEvent &keyEvent);
 
-    virtual bool HandleOnEscape()
-    {
-        return false;
-    }
+  virtual bool HandleOnEscape() { return false; }
 
-    virtual bool HandleOnTab(bool backward)
-    {
-        return false;
-    }
+  virtual bool HandleOnTab(bool backward) { return false; }
 
-    virtual void CursorMove(CaretMoveIntent direction) {}
+  virtual void CursorMove(CaretMoveIntent direction) {}
 
-    virtual void HandleSelect(CaretMoveIntent direction) {}
+  virtual void HandleSelect(CaretMoveIntent direction) {}
 
-    virtual void HandleOnSelectAll() {}
+  virtual void HandleOnSelectAll() {}
 
-    virtual void HandleOnEnter() {}
+  virtual void HandleOnEnter() {}
 
-    virtual void HandleOnShowMenu() {}
+  virtual void HandleOnShowMenu() {}
 
-    virtual void HandleOnCopy(bool isUsingExternalKeyboard = false) {}
+  virtual void HandleOnCopy(bool isUsingExternalKeyboard = false) {}
 
-    virtual void HandleOnCut() {}
+  virtual void HandleOnCut() {}
 
-    virtual void HandleOnPaste() {}
+  virtual void HandleOnPaste() {}
 
-    virtual void HandleOnUndoAction() {}
+  virtual void HandleOnUndoAction() {}
 
-    virtual void HandleOnRedoAction() {}
+  virtual void HandleOnRedoAction() {}
 
-    virtual void HandleOnDelete(bool backward) {}
+  virtual void HandleOnDelete(bool backward) {}
 
-    virtual int32_t SetPreviewText(const std::string& previewValue, const PreviewRange range)
-    {
-        return 0;
-    }
+  virtual int32_t SetPreviewText(const std::string &previewValue,
+                                 const PreviewRange range) {
+    return 0;
+  }
 
-    virtual void FinishTextPreview() {}
-    virtual void ReceivePreviewTextStyle (const std::string& style) {}
+  virtual void FinishTextPreview() {}
+  virtual void ReceivePreviewTextStyle(const std::string &style) {}
 
-    virtual int32_t CheckPreviewTextValidate(const std::string& previewValue, const PreviewRange range)
-    {
-        return 0;
-    }
+  virtual int32_t CheckPreviewTextValidate(const std::string &previewValue,
+                                           const PreviewRange range) {
+    return 0;
+  }
 
-    static std::map<KeyComb, std::function<bool(TextInputClient*)>> functionKeys_;
+  static std::map<KeyComb, std::function<bool(TextInputClient *)>>
+      functionKeys_;
 
-    static std::map<KeyComb, std::function<void(TextInputClient*)>> keyboardShortCuts_;
+  static std::map<KeyComb, std::function<void(TextInputClient *)>>
+      keyboardShortCuts_;
 
 protected:
-    int32_t instanceId_ = -1;
+  int32_t instanceId_ = -1;
 };
 
 } // namespace OHOS::Ace

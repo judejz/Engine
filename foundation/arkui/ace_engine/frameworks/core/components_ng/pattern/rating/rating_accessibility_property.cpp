@@ -22,27 +22,29 @@
 #include "core/components_ng/pattern/rating/rating_render_property.h"
 
 namespace OHOS::Ace::NG {
-AccessibilityValue RatingAccessibilityProperty::GetAccessibilityValue() const
-{
-    AccessibilityValue accessibilityValue;
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, accessibilityValue);
-    auto ratingLayoutProperty = frameNode->GetLayoutProperty<NG::RatingLayoutProperty>();
-    CHECK_NULL_RETURN(ratingLayoutProperty, accessibilityValue);
-    accessibilityValue.max = ratingLayoutProperty->GetStars().value_or(0);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<NG::RatingRenderProperty>();
-    CHECK_NULL_RETURN(ratingRenderProperty, accessibilityValue);
-    accessibilityValue.current = ratingRenderProperty->GetRatingScore().value_or(0);
-    accessibilityValue.min = 0;
-    return accessibilityValue;
+AccessibilityValue RatingAccessibilityProperty::GetAccessibilityValue() const {
+  AccessibilityValue accessibilityValue;
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, accessibilityValue);
+  auto ratingLayoutProperty =
+      frameNode->GetLayoutProperty<NG::RatingLayoutProperty>();
+  CHECK_NULL_RETURN(ratingLayoutProperty, accessibilityValue);
+  accessibilityValue.max = ratingLayoutProperty->GetStars().value_or(0);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<NG::RatingRenderProperty>();
+  CHECK_NULL_RETURN(ratingRenderProperty, accessibilityValue);
+  accessibilityValue.current =
+      ratingRenderProperty->GetRatingScore().value_or(0);
+  accessibilityValue.min = 0;
+  return accessibilityValue;
 }
 
-std::string RatingAccessibilityProperty::GetText() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, "");
-    auto ratingRenderProperty = frameNode->GetPaintProperty<NG::RatingRenderProperty>();
-    CHECK_NULL_RETURN(ratingRenderProperty, "");
-    return std::to_string(ratingRenderProperty->GetRatingScore().value_or(0));
+std::string RatingAccessibilityProperty::GetText() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, "");
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<NG::RatingRenderProperty>();
+  CHECK_NULL_RETURN(ratingRenderProperty, "");
+  return std::to_string(ratingRenderProperty->GetRatingScore().value_or(0));
 }
 } // namespace OHOS::Ace::NG

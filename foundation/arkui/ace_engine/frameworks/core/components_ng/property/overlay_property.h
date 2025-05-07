@@ -27,37 +27,37 @@
 namespace OHOS::Ace::NG {
 
 struct OverlayOptions {
-    OverlayOptions() = default;
-    ~OverlayOptions() = default;
-    std::string content;
-    Alignment align;
-    Dimension x;
-    Dimension y;
+  OverlayOptions() = default;
+  ~OverlayOptions() = default;
+  std::string content;
+  Alignment align;
+  Dimension x;
+  Dimension y;
 
-    bool operator==(const OverlayOptions& value) const
-    {
-        return (content.compare(value.content) == 0) && (align == value.align) &&
-               (x == value.x) && (y == value.y);
-    }
+  bool operator==(const OverlayOptions &value) const {
+    return (content.compare(value.content) == 0) && (align == value.align) &&
+           (x == value.x) && (y == value.y);
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
-    {
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        auto jsonOverlay = JsonUtil::Create(true);
-        jsonOverlay->Put("title", content.c_str());
-        auto jsonOptions = JsonUtil::Create(true);
-        // should get TextDirection
-        jsonOptions->Put("align", align.GetAlignmentStr(TextDirection::LTR).c_str());
-        auto jsonOffset = JsonUtil::Create(true);
-        jsonOffset->Put("x", x.ToString().c_str());
-        jsonOffset->Put("y", y.ToString().c_str());
-        jsonOptions->Put("offset", jsonOffset);
-        jsonOverlay->Put("options", jsonOptions);
-        json->PutExtAttr("overlay", jsonOverlay, filter);
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const {
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    auto jsonOverlay = JsonUtil::Create(true);
+    jsonOverlay->Put("title", content.c_str());
+    auto jsonOptions = JsonUtil::Create(true);
+    // should get TextDirection
+    jsonOptions->Put("align",
+                     align.GetAlignmentStr(TextDirection::LTR).c_str());
+    auto jsonOffset = JsonUtil::Create(true);
+    jsonOffset->Put("x", x.ToString().c_str());
+    jsonOffset->Put("y", y.ToString().c_str());
+    jsonOptions->Put("offset", jsonOffset);
+    jsonOverlay->Put("options", jsonOptions);
+    json->PutExtAttr("overlay", jsonOverlay, filter);
+  }
 };
 
 } // namespace OHOS::Ace::NG

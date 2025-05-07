@@ -20,8 +20,8 @@
 #include <vector>
 
 #include "animation/rs_animation_common.h"
-#include "animation/rs_property_animation.h"
 #include "animation/rs_animation_timing_curve.h"
+#include "animation/rs_property_animation.h"
 #include "common/rs_macros.h"
 #include "common/rs_vector2.h"
 #include "common/rs_vector4.h"
@@ -32,85 +32,94 @@ class RSPath;
 
 class RSC_EXPORT RSPathAnimation : public RSPropertyAnimation {
 public:
-    RSPathAnimation(std::shared_ptr<RSPropertyBase> property, const std::shared_ptr<RSPath>& animationPath);
-    RSPathAnimation(std::shared_ptr<RSPropertyBase> property, const std::string& path,
-        const std::shared_ptr<RSPropertyBase>& startValue,
-        const std::shared_ptr<RSPropertyBase>& endValue);
+  RSPathAnimation(std::shared_ptr<RSPropertyBase> property,
+                  const std::shared_ptr<RSPath> &animationPath);
+  RSPathAnimation(std::shared_ptr<RSPropertyBase> property,
+                  const std::string &path,
+                  const std::shared_ptr<RSPropertyBase> &startValue,
+                  const std::shared_ptr<RSPropertyBase> &endValue);
 
-    virtual ~RSPathAnimation() = default;
+  virtual ~RSPathAnimation() = default;
 
-    void SetTimingCurve(const RSAnimationTimingCurve& timingCurve);
+  void SetTimingCurve(const RSAnimationTimingCurve &timingCurve);
 
-    const RSAnimationTimingCurve& GetTimingCurve() const;
+  const RSAnimationTimingCurve &GetTimingCurve() const;
 
-    void SetRotationMode(const RotationMode& rotationMode);
+  void SetRotationMode(const RotationMode &rotationMode);
 
-    RotationMode GetRotationMode() const;
+  RotationMode GetRotationMode() const;
 
-    void SetBeginFraction(float fraction);
+  void SetBeginFraction(float fraction);
 
-    float GetBeginFraction() const;
+  float GetBeginFraction() const;
 
-    void SetEndFraction(float fraction);
+  void SetEndFraction(float fraction);
 
-    float GetEndFraction() const;
+  float GetEndFraction() const;
 
-    void SetPathNeedAddOrigin(bool needAddOrigin);
+  void SetPathNeedAddOrigin(bool needAddOrigin);
 
-    bool GetPathNeedAddOrigin() const;
+  bool GetPathNeedAddOrigin() const;
 
-    bool IsSupportInteractiveAnimator() override { return false; }
+  bool IsSupportInteractiveAnimator() override { return false; }
 
 protected:
-    void OnStart() override;
+  void OnStart() override;
 
-    void InitInterpolationValue() override;
+  void InitInterpolationValue() override;
 
-    void OnUpdateStagingValue(bool isFirstStart) override;
+  void OnUpdateStagingValue(bool isFirstStart) override;
 
-    void InitRotationId(const std::shared_ptr<RSNode>& node);
+  void InitRotationId(const std::shared_ptr<RSNode> &node);
 
-    PropertyId GetRotationPropertyId(const std::shared_ptr<RSNode>& node);
+  PropertyId GetRotationPropertyId(const std::shared_ptr<RSNode> &node);
 
-    void SetRotation(const std::shared_ptr<RSNode>& node, const float rotation);
+  void SetRotation(const std::shared_ptr<RSNode> &node, const float rotation);
 
-    void OnCallFinishCallback() override;
+  void OnCallFinishCallback() override;
 
-    void SetPropertyOnAllAnimationFinish() override {}
+  void SetPropertyOnAllAnimationFinish() override {}
 
 private:
-    void ReplaceSubString(std::string& sourceStr, const std::string& subStr, const std::string& newStr) const;
+  void ReplaceSubString(std::string &sourceStr, const std::string &subStr,
+                        const std::string &newStr) const;
 
-    const std::shared_ptr<RSPath> ProcessPath(const std::string& path, const float startX, const float startY,
-        const float endX, const float endY) const;
+  const std::shared_ptr<RSPath>
+  ProcessPath(const std::string &path, const float startX, const float startY,
+              const float endX, const float endY) const;
 
-    const std::shared_ptr<RSPath> PreProcessPath(const std::string& path,
-        const std::shared_ptr<RSPropertyBase>& startValue,
-        const std::shared_ptr<RSPropertyBase>& endValue) const;
+  const std::shared_ptr<RSPath>
+  PreProcessPath(const std::string &path,
+                 const std::shared_ptr<RSPropertyBase> &startValue,
+                 const std::shared_ptr<RSPropertyBase> &endValue) const;
 
-    void InitNeedPath(const std::shared_ptr<RSPropertyBase>& startValue,
-        const std::shared_ptr<RSPropertyBase>& endValue);
+  void InitNeedPath(const std::shared_ptr<RSPropertyBase> &startValue,
+                    const std::shared_ptr<RSPropertyBase> &endValue);
 
-    bool InitInterpolationVector2f(const std::shared_ptr<RSPropertyBase>& startValue,
-        const std::shared_ptr<RSPropertyBase>& endValue);
+  bool
+  InitInterpolationVector2f(const std::shared_ptr<RSPropertyBase> &startValue,
+                            const std::shared_ptr<RSPropertyBase> &endValue);
 
-    bool InitInterpolationVector4f(const std::shared_ptr<RSPropertyBase>& startValue,
-        const std::shared_ptr<RSPropertyBase>& endValue);
+  bool
+  InitInterpolationVector4f(const std::shared_ptr<RSPropertyBase> &startValue,
+                            const std::shared_ptr<RSPropertyBase> &endValue);
 
-    void UpdateVector2fValueAddOrigin(Vector2f& startValue, Vector2f& endValue, Vector2f& deltaValue);
+  void UpdateVector2fValueAddOrigin(Vector2f &startValue, Vector2f &endValue,
+                                    Vector2f &deltaValue);
 
-    void UpdateVector4fValueAddOrigin(Vector4f& startValue, Vector4f& endValue, Vector4f& deltaValue);
+  void UpdateVector4fValueAddOrigin(Vector4f &startValue, Vector4f &endValue,
+                                    Vector4f &deltaValue);
 
-    float beginFraction_ { FRACTION_MIN };
-    float endFraction_ { FRACTION_MAX };
-    float startTangent_ { 0.0f };
-    float endTangent_ { 0.0f };
-    bool isNeedPath_ { true };
-    bool needAddOrigin_ { true };
-    PropertyId rotationId_ {};
-    RotationMode rotationMode_ { RotationMode::ROTATE_NONE };
-    RSAnimationTimingCurve timingCurve_ { RSAnimationTimingCurve::DEFAULT };
-    std::shared_ptr<RSPath> animationPath_;
+  float beginFraction_{FRACTION_MIN};
+  float endFraction_{FRACTION_MAX};
+  float startTangent_{0.0f};
+  float endTangent_{0.0f};
+  bool isNeedPath_{true};
+  bool needAddOrigin_{true};
+  PropertyId rotationId_{};
+  RotationMode rotationMode_{RotationMode::ROTATE_NONE};
+  RSAnimationTimingCurve timingCurve_{RSAnimationTimingCurve::DEFAULT};
+  std::shared_ptr<RSPath> animationPath_;
 };
 } // namespace Rosen
 } // namespace OHOS

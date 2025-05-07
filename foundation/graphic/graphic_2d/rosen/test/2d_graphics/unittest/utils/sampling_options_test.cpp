@@ -26,10 +26,10 @@ namespace Rosen {
 namespace Drawing {
 class SamplingOptionsTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SamplingOptionsTest::SetUpTestCase() {}
@@ -44,11 +44,12 @@ void SamplingOptionsTest::TearDown() {}
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(SamplingOptionsTest, SamplingOptionsCreateAndDestroy001, TestSize.Level1)
-{
-    // The best way to create SamplingOptions.
-    std::unique_ptr<SamplingOptions> sampling = std::make_unique<SamplingOptions>();
-    ASSERT_TRUE(sampling != nullptr);
+HWTEST_F(SamplingOptionsTest, SamplingOptionsCreateAndDestroy001,
+         TestSize.Level1) {
+  // The best way to create SamplingOptions.
+  std::unique_ptr<SamplingOptions> sampling =
+      std::make_unique<SamplingOptions>();
+  ASSERT_TRUE(sampling != nullptr);
 }
 
 /**
@@ -58,12 +59,13 @@ HWTEST_F(SamplingOptionsTest, SamplingOptionsCreateAndDestroy001, TestSize.Level
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(SamplingOptionsTest, SamplingOptionsCreateAndDestroy002, TestSize.Level1)
-{
-    // The best way to create SamplingOptions.
-    CubicResampler cubicResampler;
-    std::unique_ptr<SamplingOptions> sampling = std::make_unique<SamplingOptions>(cubicResampler);
-    ASSERT_TRUE(sampling != nullptr);
+HWTEST_F(SamplingOptionsTest, SamplingOptionsCreateAndDestroy002,
+         TestSize.Level1) {
+  // The best way to create SamplingOptions.
+  CubicResampler cubicResampler;
+  std::unique_ptr<SamplingOptions> sampling =
+      std::make_unique<SamplingOptions>(cubicResampler);
+  ASSERT_TRUE(sampling != nullptr);
 }
 
 /**
@@ -73,11 +75,11 @@ HWTEST_F(SamplingOptionsTest, SamplingOptionsCreateAndDestroy002, TestSize.Level
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(SamplingOptionsTest, SamplingOptionsGetUseCubic001, TestSize.Level1)
-{
-    std::unique_ptr<SamplingOptions> sampling = std::make_unique<SamplingOptions>();
-    ASSERT_TRUE(sampling != nullptr);
-    ASSERT_EQ(false, sampling->GetUseCubic());
+HWTEST_F(SamplingOptionsTest, SamplingOptionsGetUseCubic001, TestSize.Level1) {
+  std::unique_ptr<SamplingOptions> sampling =
+      std::make_unique<SamplingOptions>();
+  ASSERT_TRUE(sampling != nullptr);
+  ASSERT_EQ(false, sampling->GetUseCubic());
 }
 
 /**
@@ -87,11 +89,12 @@ HWTEST_F(SamplingOptionsTest, SamplingOptionsGetUseCubic001, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(SamplingOptionsTest, SamplingOptionsGetFilterMode001, TestSize.Level1)
-{
-    std::unique_ptr<SamplingOptions> sampling = std::make_unique<SamplingOptions>();
-    ASSERT_TRUE(sampling != nullptr);
-    ASSERT_EQ(FilterMode::NEAREST, sampling->GetFilterMode());
+HWTEST_F(SamplingOptionsTest, SamplingOptionsGetFilterMode001,
+         TestSize.Level1) {
+  std::unique_ptr<SamplingOptions> sampling =
+      std::make_unique<SamplingOptions>();
+  ASSERT_TRUE(sampling != nullptr);
+  ASSERT_EQ(FilterMode::NEAREST, sampling->GetFilterMode());
 }
 
 /**
@@ -101,11 +104,12 @@ HWTEST_F(SamplingOptionsTest, SamplingOptionsGetFilterMode001, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(SamplingOptionsTest, SamplingOptionsGetMipmapMode001, TestSize.Level1)
-{
-    std::unique_ptr<SamplingOptions> sampling = std::make_unique<SamplingOptions>();
-    ASSERT_TRUE(sampling != nullptr);
-    ASSERT_EQ(MipmapMode::NONE, sampling->GetMipmapMode());
+HWTEST_F(SamplingOptionsTest, SamplingOptionsGetMipmapMode001,
+         TestSize.Level1) {
+  std::unique_ptr<SamplingOptions> sampling =
+      std::make_unique<SamplingOptions>();
+  ASSERT_TRUE(sampling != nullptr);
+  ASSERT_EQ(MipmapMode::NONE, sampling->GetMipmapMode());
 }
 
 /**
@@ -115,11 +119,12 @@ HWTEST_F(SamplingOptionsTest, SamplingOptionsGetMipmapMode001, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(SamplingOptionsTest, SamplingOptionsGetCubicCoffB001, TestSize.Level1)
-{
-    std::unique_ptr<SamplingOptions> sampling = std::make_unique<SamplingOptions>();
-    ASSERT_TRUE(sampling != nullptr);
-    ASSERT_EQ(0, sampling->GetCubicCoffB());
+HWTEST_F(SamplingOptionsTest, SamplingOptionsGetCubicCoffB001,
+         TestSize.Level1) {
+  std::unique_ptr<SamplingOptions> sampling =
+      std::make_unique<SamplingOptions>();
+  ASSERT_TRUE(sampling != nullptr);
+  ASSERT_EQ(0, sampling->GetCubicCoffB());
 }
 
 /**
@@ -129,12 +134,13 @@ HWTEST_F(SamplingOptionsTest, SamplingOptionsGetCubicCoffB001, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(SamplingOptionsTest, SamplingOptionsGetCubicCoffB002, TestSize.Level1)
-{
-    CubicResampler cubicResampler;
-    std::unique_ptr<SamplingOptions> sampling = std::make_unique<SamplingOptions>(cubicResampler);
-    ASSERT_TRUE(sampling != nullptr);
-    ASSERT_EQ(0, sampling->GetCubicCoffB());
+HWTEST_F(SamplingOptionsTest, SamplingOptionsGetCubicCoffB002,
+         TestSize.Level1) {
+  CubicResampler cubicResampler;
+  std::unique_ptr<SamplingOptions> sampling =
+      std::make_unique<SamplingOptions>(cubicResampler);
+  ASSERT_TRUE(sampling != nullptr);
+  ASSERT_EQ(0, sampling->GetCubicCoffB());
 }
 
 /**
@@ -144,11 +150,12 @@ HWTEST_F(SamplingOptionsTest, SamplingOptionsGetCubicCoffB002, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(SamplingOptionsTest, SamplingOptionsGetCubicCoffC001, TestSize.Level1)
-{
-    std::unique_ptr<SamplingOptions> sampling = std::make_unique<SamplingOptions>();
-    ASSERT_TRUE(sampling != nullptr);
-    ASSERT_EQ(0, sampling->GetCubicCoffC());
+HWTEST_F(SamplingOptionsTest, SamplingOptionsGetCubicCoffC001,
+         TestSize.Level1) {
+  std::unique_ptr<SamplingOptions> sampling =
+      std::make_unique<SamplingOptions>();
+  ASSERT_TRUE(sampling != nullptr);
+  ASSERT_EQ(0, sampling->GetCubicCoffC());
 }
 
 /**
@@ -158,12 +165,13 @@ HWTEST_F(SamplingOptionsTest, SamplingOptionsGetCubicCoffC001, TestSize.Level1)
  * @tc.require:AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(SamplingOptionsTest, SamplingOptionsGetCubicCoffC002, TestSize.Level1)
-{
-    CubicResampler cubicResampler;
-    std::unique_ptr<SamplingOptions> sampling = std::make_unique<SamplingOptions>(cubicResampler);
-    ASSERT_TRUE(sampling != nullptr);
-    ASSERT_EQ(0, sampling->GetCubicCoffC());
+HWTEST_F(SamplingOptionsTest, SamplingOptionsGetCubicCoffC002,
+         TestSize.Level1) {
+  CubicResampler cubicResampler;
+  std::unique_ptr<SamplingOptions> sampling =
+      std::make_unique<SamplingOptions>(cubicResampler);
+  ASSERT_TRUE(sampling != nullptr);
+  ASSERT_EQ(0, sampling->GetCubicCoffC());
 }
 
 /**
@@ -173,10 +181,9 @@ HWTEST_F(SamplingOptionsTest, SamplingOptionsGetCubicCoffC002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SamplingOptionsTest, SamplingOptionsEqual001, TestSize.Level1)
-{
-    SamplingOptions sampling1;
-    ASSERT_TRUE(sampling1 == sampling1);
+HWTEST_F(SamplingOptionsTest, SamplingOptionsEqual001, TestSize.Level1) {
+  SamplingOptions sampling1;
+  ASSERT_TRUE(sampling1 == sampling1);
 }
 
 /**
@@ -186,11 +193,10 @@ HWTEST_F(SamplingOptionsTest, SamplingOptionsEqual001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SamplingOptionsTest, SamplingOptionsEqual002, TestSize.Level1)
-{
-    SamplingOptions sampling1;
-    SamplingOptions sampling2 = sampling1;
-    EXPECT_FALSE(sampling2 != sampling1);
+HWTEST_F(SamplingOptionsTest, SamplingOptionsEqual002, TestSize.Level1) {
+  SamplingOptions sampling1;
+  SamplingOptions sampling2 = sampling1;
+  EXPECT_FALSE(sampling2 != sampling1);
 }
 
 /**
@@ -200,11 +206,10 @@ HWTEST_F(SamplingOptionsTest, SamplingOptionsEqual002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SamplingOptionsTest, SamplingOptionsEqual003, TestSize.Level1)
-{
-    SamplingOptions sampling1;
-    SamplingOptions sampling2;
-    EXPECT_FALSE(sampling1 != sampling2);
+HWTEST_F(SamplingOptionsTest, SamplingOptionsEqual003, TestSize.Level1) {
+  SamplingOptions sampling1;
+  SamplingOptions sampling2;
+  EXPECT_FALSE(sampling1 != sampling2);
 }
 } // namespace Drawing
 } // namespace Rosen

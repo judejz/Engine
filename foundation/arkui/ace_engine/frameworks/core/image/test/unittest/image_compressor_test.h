@@ -18,13 +18,14 @@
 
 #define private public
 #define protected public
-#include "core/image/image_compressor.h"
 #include "core/image/image_cache.h"
+#include "core/image/image_compressor.h"
 #include "core/image/image_loader.h"
 #include "include/core/SkImage.h"
 
 namespace OHOS::Ace {
-const std::string FILE_JPG = "file:///data/test/resource/imageprovider/images/unbroken.jpg";
+const std::string FILE_JPG =
+    "file:///data/test/resource/imageprovider/images/unbroken.jpg";
 } // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_TEST_UNITTEST_IMAGE_COMPRESSOR_TEST_H

@@ -15,31 +15,32 @@
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_native_path_bridge.h"
 
 namespace OHOS::Ace::NG {
-ArkUINativeModuleValue PathBridge::SetPathCommands(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    Local<JSValueRef> secondArg = runtimeCallInfo->GetCallArgRef(1);
+ArkUINativeModuleValue
+PathBridge::SetPathCommands(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  Local<JSValueRef> secondArg = runtimeCallInfo->GetCallArgRef(1);
 
-    if (secondArg->IsString(vm)) {
-        std::string commands = secondArg->ToString(vm)->ToString(vm);
-        GetArkUINodeModifiers()->getPathModifier()->setPathCommands(nativeNode, commands.c_str());
-    } else {
-        GetArkUINodeModifiers()->getPathModifier()->resetPathCommands(nativeNode);
-    }
-
-    return panda::JSValueRef::Undefined(vm);
-}
-
-ArkUINativeModuleValue PathBridge::ResetPathCommands(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  if (secondArg->IsString(vm)) {
+    std::string commands = secondArg->ToString(vm)->ToString(vm);
+    GetArkUINodeModifiers()->getPathModifier()->setPathCommands(
+        nativeNode, commands.c_str());
+  } else {
     GetArkUINodeModifiers()->getPathModifier()->resetPathCommands(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+  }
+
+  return panda::JSValueRef::Undefined(vm);
 }
+
+ArkUINativeModuleValue
+PathBridge::ResetPathCommands(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getPathModifier()->resetPathCommands(nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
+} // namespace OHOS::Ace::NG

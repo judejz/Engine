@@ -23,32 +23,34 @@ namespace OHOS {
 namespace Rosen {
 class RSVideoFrameRateVote {
 public:
-    RSVideoFrameRateVote(uint64_t surfaceNodeId, const std::function<void(uint64_t)>& releaseCallback,
-        const std::function<void(uint64_t, uint32_t)>& voteCallback);
-    ~RSVideoFrameRateVote();
+  RSVideoFrameRateVote(
+      uint64_t surfaceNodeId,
+      const std::function<void(uint64_t)> &releaseCallback,
+      const std::function<void(uint64_t, uint32_t)> &voteCallback);
+  ~RSVideoFrameRateVote();
 
-    /**
-     * @brief vote frame rate by video rate
-     *
-     * @param videoRate the rate of video
-     */
-    void StartVideoFrameRateVote(double videoRate);
-
-private:
-    void VoteVideoFrameRate(double videoRate);
-    void SendDelayTask();
-    void CancelDelayTask();
-    void DoVoteCallback(uint32_t rate);
-    void DoReleaseCallback();
+  /**
+   * @brief vote frame rate by video rate
+   *
+   * @param videoRate the rate of video
+   */
+  void StartVideoFrameRateVote(double videoRate);
 
 private:
-    uint64_t surfaceNodeId_ {0};
-    std::function<void(uint64_t)> releaseCallback_ {nullptr};
-    std::function<void(uint64_t, uint32_t)> voteCallback_ {nullptr};
-    uint32_t lastRate_ {0};
-    std::shared_ptr<ffrt::queue> ffrtQueue_ {nullptr};
-    ffrt::mutex ffrtMutex_;
-    ffrt::task_handle taskHandler_ {nullptr};
+  void VoteVideoFrameRate(double videoRate);
+  void SendDelayTask();
+  void CancelDelayTask();
+  void DoVoteCallback(uint32_t rate);
+  void DoReleaseCallback();
+
+private:
+  uint64_t surfaceNodeId_{0};
+  std::function<void(uint64_t)> releaseCallback_{nullptr};
+  std::function<void(uint64_t, uint32_t)> voteCallback_{nullptr};
+  uint32_t lastRate_{0};
+  std::shared_ptr<ffrt::queue> ffrtQueue_{nullptr};
+  ffrt::mutex ffrtMutex_;
+  ffrt::task_handle taskHandler_{nullptr};
 };
 } // namespace Rosen
 } // namespace OHOS

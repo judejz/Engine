@@ -24,54 +24,54 @@
 
 namespace OHOS::Ace {
 
-std::unique_ptr<DrawDelegate> RosenRenderPlugin::GetDrawDelegate()
-{
-    auto drawDelegate = std::make_unique<DrawDelegate>();
-    drawDelegate->SetDrawRSFrameCallback(
-        [this, weak = WeakClaim(this)](std::shared_ptr<RSNode>& node, const Rect& dirty) {
-            auto sp = weak.Upgrade();
-            if (!sp) {
-                return;
-            }
-            if (!GetRSNode()) {
-                SyncRSNodeBoundary(true, true);
-            }
-            auto rsNode = GetRSNode();
-            if (node) {
-                node->SetBackgroundColor(Color::TRANSPARENT.GetValue());
-            }
-            rsNode->AddChild(node, -1);
+std::unique_ptr<DrawDelegate> RosenRenderPlugin::GetDrawDelegate() {
+  auto drawDelegate = std::make_unique<DrawDelegate>();
+  drawDelegate->SetDrawRSFrameCallback(
+      [this, weak = WeakClaim(this)](std::shared_ptr<RSNode> &node,
+                                     const Rect &dirty) {
+        auto sp = weak.Upgrade();
+        if (!sp) {
+          return;
+        }
+        if (!GetRSNode()) {
+          SyncRSNodeBoundary(true, true);
+        }
+        auto rsNode = GetRSNode();
+        if (node) {
+          node->SetBackgroundColor(Color::TRANSPARENT.GetValue());
+        }
+        rsNode->AddChild(node, -1);
 
-            MarkNeedLayout(true, true);
-            MarkNeedRender(true);
-        });
-    return drawDelegate;
+        MarkNeedLayout(true, true);
+        MarkNeedRender(true);
+      });
+  return drawDelegate;
 }
 
-void RosenRenderPlugin::RemoveChildren()
-{
-    if (auto rsNode = GetRSNode()) {
-        rsNode->ClearChildren();
-    }
-    MarkNeedLayout(true, true);
+void RosenRenderPlugin::RemoveChildren() {
+  if (auto rsNode = GetRSNode()) {
+    rsNode->ClearChildren();
+  }
+  MarkNeedLayout(true, true);
 }
 
-void RosenRenderPlugin::NotifyPaintFinish()
-{
-    auto renderPost = GetGlobalOffset();
-    auto context = GetContext().Upgrade();
-    if (context) {
-        auto density = context->GetDensity();
-        auto rosenRenderContext = AceType::DynamicCast<RosenRenderContext>(context);
-        if (!rosenRenderContext) {
-            return;
-        }
-        auto rsNode = rosenRenderContext->GetRSNode();
-        if (density > 0 && rsNode) {
-            rsNode->SetFramePositionX(renderPost.GetX() / density - renderPost.GetX());
-            rsNode->SetFramePositionY(renderPost.GetY() / density - renderPost.GetY());
-        }
+void RosenRenderPlugin::NotifyPaintFinish() {
+  auto renderPost = GetGlobalOffset();
+  auto context = GetContext().Upgrade();
+  if (context) {
+    auto density = context->GetDensity();
+    auto rosenRenderContext = AceType::DynamicCast<RosenRenderContext>(context);
+    if (!rosenRenderContext) {
+      return;
     }
+    auto rsNode = rosenRenderContext->GetRSNode();
+    if (density > 0 && rsNode) {
+      rsNode->SetFramePositionX(renderPost.GetX() / density -
+                                renderPost.GetX());
+      rsNode->SetFramePositionY(renderPost.GetY() / density -
+                                renderPost.GetY());
+    }
+  }
 }
 
 } // namespace OHOS::Ace

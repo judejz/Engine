@@ -24,44 +24,45 @@
 namespace OHOS::Ace::Framework {
 
 class JSPageTransition : public AceType {
-    DECLARE_ACE_TYPE(JSPageTransition, AceType);
+  DECLARE_ACE_TYPE(JSPageTransition, AceType);
 
 public:
-    JSPageTransition() = default;
-    ~JSPageTransition() override = default;
+  JSPageTransition() = default;
+  ~JSPageTransition() override = default;
 
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 
-    static void Create(const JSCallbackInfo& info);
-    static void Pop();
+  static void Create(const JSCallbackInfo &info);
+  static void Pop();
 
-    static void Slide(const JSCallbackInfo& info);
-    static void Translate(const JSCallbackInfo& info);
-    static void Scale(const JSCallbackInfo& info);
-    static void Opacity(const JSCallbackInfo& info);
+  static void Slide(const JSCallbackInfo &info);
+  static void Translate(const JSCallbackInfo &info);
+  static void Scale(const JSCallbackInfo &info);
+  static void Opacity(const JSCallbackInfo &info);
 
-    static void JsHandlerOnEnter(const JSCallbackInfo& info);
-    static void JsHandlerOnExit(const JSCallbackInfo& info);
+  static void JsHandlerOnEnter(const JSCallbackInfo &info);
+  static void JsHandlerOnExit(const JSCallbackInfo &info);
 
 protected:
-    static PageTransitionOption ParseTransitionOption(const JSRef<JSVal>& transitionArgs);
+  static PageTransitionOption
+  ParseTransitionOption(const JSRef<JSVal> &transitionArgs);
 };
 
 class JSPageTransitionEnter final : public JSPageTransition {
-    DECLARE_ACE_TYPE(JSPageTransitionEnter, JSPageTransition);
+  DECLARE_ACE_TYPE(JSPageTransitionEnter, JSPageTransition);
 
 public:
-    static void Create(const JSCallbackInfo& info);
-    // for partial update
-    static void Pop() {};
+  static void Create(const JSCallbackInfo &info);
+  // for partial update
+  static void Pop(){};
 };
 
 class JSPageTransitionExit final : public JSPageTransition {
-    DECLARE_ACE_TYPE(JSPageTransitionExit, JSPageTransition);
+  DECLARE_ACE_TYPE(JSPageTransitionExit, JSPageTransition);
 
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void Pop() {};
+  static void Create(const JSCallbackInfo &info);
+  static void Pop(){};
 };
 
 } // namespace OHOS::Ace::Framework

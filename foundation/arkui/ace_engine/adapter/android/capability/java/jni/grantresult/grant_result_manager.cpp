@@ -17,17 +17,16 @@
 
 namespace OHOS::Ace::Platform {
 GrantResult GrantResultManager::grantResult_ = nullptr;
-void GrantResultManager::JSRegisterGrantResult(GrantResult callback)
-{
-    grantResult_ = callback;
+void GrantResultManager::JSRegisterGrantResult(GrantResult callback) {
+  grantResult_ = callback;
 }
 
 void GrantResultManager::OnRequestPremissionCallback(
-    const std::vector<std::string>& permissions, const std::vector<int>& grantResults)
-{
-    if (grantResult_) {
-        grantResult_(permissions, grantResults);
-        grantResult_ = nullptr;
-    }
+    const std::vector<std::string> &permissions,
+    const std::vector<int> &grantResults) {
+  if (grantResult_) {
+    grantResult_(permissions, grantResults);
+    grantResult_ = nullptr;
+  }
 }
 } // namespace OHOS::Ace::Platform

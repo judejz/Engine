@@ -25,22 +25,22 @@ namespace OHOS::Ace::Framework {
 
 class JSSpan : public JSContainerBase {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void SetFont(const JSCallbackInfo& info);
-    static void SetFontSize(const JSCallbackInfo& info);
-    static void SetFontWeight(const std::string& value);
-    static void SetTextColor(const JSCallbackInfo& info);
-    static void SetTextShadow(const JSCallbackInfo& info);
-    static void SetFontStyle(int32_t value);
-    static void SetFontFamily(const JSCallbackInfo& info);
-    static void SetLetterSpacing(const JSCallbackInfo& info);
-    static void SetTextCase(int32_t value);
-    static void SetDecoration(const JSCallbackInfo& info);
-    static void SetBaselineOffset(const JSCallbackInfo& info);
-    static void JsOnClick(const JSCallbackInfo& info);
-    static void JsRemoteMessage(const JSCallbackInfo& info);
-    static void SetLineHeight(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void SetFont(const JSCallbackInfo &info);
+  static void SetFontSize(const JSCallbackInfo &info);
+  static void SetFontWeight(const std::string &value);
+  static void SetTextColor(const JSCallbackInfo &info);
+  static void SetTextShadow(const JSCallbackInfo &info);
+  static void SetFontStyle(int32_t value);
+  static void SetFontFamily(const JSCallbackInfo &info);
+  static void SetLetterSpacing(const JSCallbackInfo &info);
+  static void SetTextCase(int32_t value);
+  static void SetDecoration(const JSCallbackInfo &info);
+  static void SetBaselineOffset(const JSCallbackInfo &info);
+  static void JsOnClick(const JSCallbackInfo &info);
+  static void JsRemoteMessage(const JSCallbackInfo &info);
+  static void SetLineHeight(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

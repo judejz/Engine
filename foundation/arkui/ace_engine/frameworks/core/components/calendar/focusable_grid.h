@@ -24,26 +24,26 @@
 namespace OHOS::Ace {
 
 class FocusableGrid : public virtual AceType {
-    DECLARE_ACE_TYPE(FocusableGrid, AceType);
+  DECLARE_ACE_TYPE(FocusableGrid, AceType);
 
 public:
-    int32_t RequestNextFocus(bool vertical, bool reverse);
+  int32_t RequestNextFocus(bool vertical, bool reverse);
 
 protected:
-    virtual int32_t GetIndexByGrid(int32_t row, int32_t column) = 0;
-    virtual void FocusChanged(int32_t oldIndex, int32_t newIndex) {}
+  virtual int32_t GetIndexByGrid(int32_t row, int32_t column) = 0;
+  virtual void FocusChanged(int32_t oldIndex, int32_t newIndex) {}
 
-    int32_t focusRow_ = -1;
-    int32_t focusCol_ = -1;
-    int32_t colCount_ = 0;
-    int32_t rowCount_ = 0;
-    int32_t focusIndex_ = 0;
-    int32_t firstDayIndex_ = 0;
-    int32_t selectedDayNumber_ = 1;
+  int32_t focusRow_ = -1;
+  int32_t focusCol_ = -1;
+  int32_t colCount_ = 0;
+  int32_t rowCount_ = 0;
+  int32_t focusIndex_ = 0;
+  int32_t firstDayIndex_ = 0;
+  int32_t selectedDayNumber_ = 1;
 
 private:
-    // Handle direction key move
-    int32_t FocusMove(KeyDirection direction);
+  // Handle direction key move
+  int32_t FocusMove(KeyDirection direction);
 };
 
 } // namespace OHOS::Ace

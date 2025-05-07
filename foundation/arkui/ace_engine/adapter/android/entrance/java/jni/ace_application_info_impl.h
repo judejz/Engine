@@ -34,40 +34,42 @@ namespace OHOS::Ace::Platform {
 class ACE_FORCE_EXPORT AceApplicationInfoImpl : public AceApplicationInfo {
 
 public:
-    AceApplicationInfoImpl();
-    ~AceApplicationInfoImpl() override;
+  AceApplicationInfoImpl();
+  ~AceApplicationInfoImpl() override;
 
-    static AceApplicationInfoImpl& GetInstance();
+  static AceApplicationInfoImpl &GetInstance();
 
-    void Initialize(JNIEnv* env, jobject info);
+  void Initialize(JNIEnv *env, jobject info);
 
-    void SetLocale(const std::string& language, const std::string& countryOrRegion, const std::string& script,
-                   const std::string& keywordsAndValues) override;
+  void SetLocale(const std::string &language,
+                 const std::string &countryOrRegion, const std::string &script,
+                 const std::string &keywordsAndValues) override;
 
-    void ChangeLocale(const std::string& language, const std::string& countryOrRegion) override;
+  void ChangeLocale(const std::string &language,
+                    const std::string &countryOrRegion) override;
 
-    bool GetBundleInfo(const std::string& packageName, AceBundleInfo& bundleInfo) override;
+  bool GetBundleInfo(const std::string &packageName,
+                     AceBundleInfo &bundleInfo) override;
 
-    std::string GetJsEngineParam(const std::string& key) const override;
-    
-    double GetLifeTime() const override;
+  std::string GetJsEngineParam(const std::string &key) const override;
 
-    void SetJsEngineParam(const std::string& key, const std::string& value);
+  double GetLifeTime() const override;
 
-    void SetDebug(bool isDebugVersion, bool needDebugBreakpoint) override
-    {
-        AceApplicationInfoImpl::GetInstance().isDebugVersion_ = isDebugVersion;
-        AceApplicationInfoImpl::GetInstance().needDebugBreakpoint_ = needDebugBreakpoint;
-    }
+  void SetJsEngineParam(const std::string &key, const std::string &value);
+
+  void SetDebug(bool isDebugVersion, bool needDebugBreakpoint) override {
+    AceApplicationInfoImpl::GetInstance().isDebugVersion_ = isDebugVersion;
+    AceApplicationInfoImpl::GetInstance().needDebugBreakpoint_ =
+        needDebugBreakpoint;
+  }
 
 private:
+  JniEnvironment::JavaGlobalRef object_;
+  jmethodID changeLocale_ = nullptr;
+  jmethodID getLocaleFallback_ = nullptr;
 
-    JniEnvironment::JavaGlobalRef object_;
-    jmethodID changeLocale_ = nullptr;
-    jmethodID getLocaleFallback_ = nullptr;
-
-    std::time_t initiateTimeStamp_;
-    std::map<std::string, std::string> jsEngineParams_;
+  std::time_t initiateTimeStamp_;
+  std::map<std::string, std::string> jsEngineParams_;
 };
 
 } // namespace OHOS::Ace::Platform

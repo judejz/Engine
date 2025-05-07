@@ -27,17 +27,20 @@ namespace Rosen {
 class RenderContext;
 class RSSurfaceFrame {
 public:
-    RSSurfaceFrame() = default;
-    virtual ~RSSurfaceFrame() = default;
+  RSSurfaceFrame() = default;
+  virtual ~RSSurfaceFrame() = default;
 
-    virtual void SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height) {};
-    virtual void SetDamageRegion(const std::vector<RectI> &rects) {};
-    virtual int32_t GetBufferAge() const = 0;
-    virtual Drawing::Canvas* GetCanvas() = 0;
-    virtual std::shared_ptr<Drawing::Surface> GetSurface() = 0;
-    virtual void SetRenderContext(RenderContext* context) = 0;
+  virtual void SetDamageRegion(int32_t left, int32_t top, int32_t width,
+                               int32_t height){};
+  virtual void SetDamageRegion(const std::vector<RectI> &rects){};
+  virtual int32_t GetBufferAge() const = 0;
+  virtual Drawing::Canvas *GetCanvas() = 0;
+  virtual std::shared_ptr<Drawing::Surface> GetSurface() = 0;
+  virtual void SetRenderContext(RenderContext *context) = 0;
+
 protected:
-    std::shared_ptr<Drawing::Surface> surface_ = nullptr;
+  std::shared_ptr<Drawing::Surface> surface_ = nullptr;
+
 private:
 };
 

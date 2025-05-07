@@ -19,20 +19,19 @@ namespace OHOS {
 namespace Rosen {
 enum BenchMarkName BenchmarkConfig::benchMarkType_ = BenchMarkName::LASTNAME;
 
-void BenchmarkConfig::SetBenchMarkType(const std::string &type)
-{
-    std::cout << "type is " << type << std::endl;
-    if (type == "singlethread") {
-        benchMarkType_ = BenchMarkName::SINGLETHREAD;
-    } else if (type == "multithread") {
-        benchMarkType_ = BenchMarkName::MULTITHREAD;
-    } else if (type == "api") {
-        benchMarkType_ = BenchMarkName::API;
-    } else if (type == "dcl") {
-        benchMarkType_ = BenchMarkName::DCL;
-    } else {
-        benchMarkType_ = BenchMarkName::LASTNAME;
-    }
+void BenchmarkConfig::SetBenchMarkType(const std::string &type) {
+  std::cout << "type is " << type << std::endl;
+  if (type == "singlethread") {
+    benchMarkType_ = BenchMarkName::SINGLETHREAD;
+  } else if (type == "multithread") {
+    benchMarkType_ = BenchMarkName::MULTITHREAD;
+  } else if (type == "api") {
+    benchMarkType_ = BenchMarkName::API;
+  } else if (type == "dcl") {
+    benchMarkType_ = BenchMarkName::DCL;
+  } else {
+    benchMarkType_ = BenchMarkName::LASTNAME;
+  }
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

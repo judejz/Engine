@@ -15,38 +15,38 @@
 #ifndef ARKUI_NATIVE_NODE_LIST_OPTION_H
 #define ARKUI_NATIVE_NODE_LIST_OPTION_H
 
-#include <vector>
 #include "core/interfaces/arkoala/arkoala_api.h"
+#include <vector>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 struct ArkUI_ListItemSwipeActionItem {
-    void* node;
+  void *node;
 
-    float actionAreaDistance;
-    void* onAction;
-    void* onActionUserData;
-    void* onEnterActionArea;
-    void* onEnterActionAreaUserData;
-    void* onExitActionArea;
-    void* onExitActionAreaUserData;
-    void* onStateChange;
-    void* onStateChangeUserData;
+  float actionAreaDistance;
+  void *onAction;
+  void *onActionUserData;
+  void *onEnterActionArea;
+  void *onEnterActionAreaUserData;
+  void *onExitActionArea;
+  void *onExitActionAreaUserData;
+  void *onStateChange;
+  void *onStateChangeUserData;
 };
 
 struct ArkUI_ListItemSwipeActionOption {
-    ArkUI_ListItemSwipeActionItem* start;
-    ArkUI_ListItemSwipeActionItem* end;
-    ArkUI_Int32 edgeEffect;
-    void* onOffsetChange;
-    void* userData;
+  ArkUI_ListItemSwipeActionItem *start;
+  ArkUI_ListItemSwipeActionItem *end;
+  ArkUI_Int32 edgeEffect;
+  void *onOffsetChange;
+  void *userData;
 };
 
 struct ArkUI_ListChildrenMainSize {
-    float defaultMainSize;
-    std::vector<float> mainSize;
+  float defaultMainSize;
+  std::vector<float> mainSize;
 };
 
 #ifdef __cplusplus

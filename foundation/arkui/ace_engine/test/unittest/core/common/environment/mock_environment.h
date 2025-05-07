@@ -24,32 +24,32 @@ const std::string RET_TEST = "true";
 
 class MockEnvironmentImpl : public Environment {
 public:
-    explicit MockEnvironmentImpl(const RefPtr<TaskExecutor>& taskExecutor);
-    ~MockEnvironmentImpl() override = default;
+  explicit MockEnvironmentImpl(const RefPtr<TaskExecutor> &taskExecutor);
+  ~MockEnvironmentImpl() override = default;
 
-    std::string GetAccessibilityEnabled() override;
+  std::string GetAccessibilityEnabled() override;
 };
 
-MockEnvironmentImpl::MockEnvironmentImpl(const RefPtr<TaskExecutor>& taskExecutor) : Environment(taskExecutor) {}
+MockEnvironmentImpl::MockEnvironmentImpl(
+    const RefPtr<TaskExecutor> &taskExecutor)
+    : Environment(taskExecutor) {}
 
-std::string MockEnvironmentImpl::GetAccessibilityEnabled()
-{
-    return  RET_TEST;
-}
+std::string MockEnvironmentImpl::GetAccessibilityEnabled() { return RET_TEST; }
 
 class MockEnvironmentProxyImpl final : public EnvironmentInterface {
 public:
-    MockEnvironmentProxyImpl() = default;
-    ~MockEnvironmentProxyImpl() override = default;
+  MockEnvironmentProxyImpl() = default;
+  ~MockEnvironmentProxyImpl() override = default;
 
-    RefPtr<Environment> GetEnvironment(const RefPtr<TaskExecutor>& taskExecutor) const override;
+  RefPtr<Environment>
+  GetEnvironment(const RefPtr<TaskExecutor> &taskExecutor) const override;
 
-    ACE_DISALLOW_COPY_AND_MOVE(MockEnvironmentProxyImpl);
+  ACE_DISALLOW_COPY_AND_MOVE(MockEnvironmentProxyImpl);
 };
 
-RefPtr<Environment> MockEnvironmentProxyImpl::GetEnvironment(const RefPtr<TaskExecutor>& taskExecutor) const
-{
-    return AceType::MakeRefPtr<MockEnvironmentImpl>(taskExecutor);
+RefPtr<Environment> MockEnvironmentProxyImpl::GetEnvironment(
+    const RefPtr<TaskExecutor> &taskExecutor) const {
+  return AceType::MakeRefPtr<MockEnvironmentImpl>(taskExecutor);
 }
 } // namespace OHOS::Ace
 #endif

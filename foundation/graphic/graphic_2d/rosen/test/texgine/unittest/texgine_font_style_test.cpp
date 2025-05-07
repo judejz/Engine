@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
 
 #include "texgine_font_style.h"
 
@@ -24,29 +24,29 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TexgineFontStyleTest : public testing::Test {
-};
+class TexgineFontStyleTest : public testing::Test {};
 
 /**
  * @tc.name:SetAndGet
  * @tc.desc: Verify the SetAndGet
  * @tc.type:FUNC
  */
-HWTEST_F(TexgineFontStyleTest, SetAndGet, TestSize.Level1)
-{
-    std::shared_ptr<RSFontStyle> sfs1 = std::make_shared<RSFontStyle>();
-    std::shared_ptr<RSFontStyle> sfs2 = nullptr;
-    EXPECT_NO_THROW({
-        std::shared_ptr<TexgineFontStyle> tfs1 = std::make_shared<TexgineFontStyle>(sfs1);
-        EXPECT_EQ(tfs1->GetFontStyle(), sfs1);
-        tfs1->SetFontStyle(sfs2);
-        tfs1->SetStyle(*sfs1);
-        EXPECT_EQ(tfs1->GetFontStyle(), nullptr);
+HWTEST_F(TexgineFontStyleTest, SetAndGet, TestSize.Level1) {
+  std::shared_ptr<RSFontStyle> sfs1 = std::make_shared<RSFontStyle>();
+  std::shared_ptr<RSFontStyle> sfs2 = nullptr;
+  EXPECT_NO_THROW({
+    std::shared_ptr<TexgineFontStyle> tfs1 =
+        std::make_shared<TexgineFontStyle>(sfs1);
+    EXPECT_EQ(tfs1->GetFontStyle(), sfs1);
+    tfs1->SetFontStyle(sfs2);
+    tfs1->SetStyle(*sfs1);
+    EXPECT_EQ(tfs1->GetFontStyle(), nullptr);
 
-        std::shared_ptr<TexgineFontStyle> tfs2 = std::make_shared<TexgineFontStyle>();
-        tfs2->SetStyle(*sfs1);
-        EXPECT_EQ(*tfs2->GetFontStyle(), *sfs1);
-    });
+    std::shared_ptr<TexgineFontStyle> tfs2 =
+        std::make_shared<TexgineFontStyle>();
+    tfs2->SetStyle(*sfs1);
+    EXPECT_EQ(*tfs2->GetFontStyle(), *sfs1);
+  });
 }
 } // namespace TextEngine
 } // namespace Rosen

@@ -22,16 +22,16 @@
 namespace OHOS::Ace {
 
 class RosenRenderRowSplit : public RenderRowSplit {
-    DECLARE_ACE_TYPE(RosenRenderRowSplit, RenderRowSplit);
+  DECLARE_ACE_TYPE(RosenRenderRowSplit, RenderRowSplit);
 
 public:
-    RosenRenderRowSplit() = default;
-    ~RosenRenderRowSplit() override = default;
+  RosenRenderRowSplit() = default;
+  ~RosenRenderRowSplit() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
-    void PaintDivider(RenderContext& context, const Offset& offset, double width);
+  void PaintDivider(RenderContext &context, const Offset &offset, double width);
 };
 
 } // namespace OHOS::Ace

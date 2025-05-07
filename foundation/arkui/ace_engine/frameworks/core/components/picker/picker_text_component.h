@@ -21,91 +21,80 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT PickerTextComponent : public PickerBaseComponent {
-    DECLARE_ACE_TYPE(PickerTextComponent, PickerBaseComponent);
+  DECLARE_ACE_TYPE(PickerTextComponent, PickerBaseComponent);
 
 public:
-    PickerTextComponent();
-    ~PickerTextComponent() override = default;
+  PickerTextComponent();
+  ~PickerTextComponent() override = default;
 
-    uint32_t GetSelected() const
-    {
-        return selectedIndex_;
-    }
-    void SetSelected(uint32_t value)
-    {
-        selectedIndex_ = value;
-        HandleSelectedChange();
-    }
+  uint32_t GetSelected() const { return selectedIndex_; }
+  void SetSelected(uint32_t value) {
+    selectedIndex_ = value;
+    HandleSelectedChange();
+  }
 
-    const std::vector<std::string>& GetRange() const
-    {
-        return range_;
+  const std::vector<std::string> &GetRange() const { return range_; }
+  void SetRange(const std::vector<std::string> &value) {
+    if (value.empty()) {
+      LOGE("input value of range is empty.");
+      return;
     }
-    void SetRange(const std::vector<std::string>& value)
-    {
-        if (value.empty()) {
-            LOGE("input value of range is empty.");
-            return;
-        }
-        range_ = value;
-        HandleRangeChange();
-    }
+    range_ = value;
+    HandleRangeChange();
+  }
 
-    void SetPrefix(const std::string& value)
-    {
-        auto column = GetColumn(PICKER_TEXT_COLUMN);
-        if (!column) {
-            LOGE("can not get column of text");
-            return;
-        }
-
-        column->SetPrefix(value);
+  void SetPrefix(const std::string &value) {
+    auto column = GetColumn(PICKER_TEXT_COLUMN);
+    if (!column) {
+      LOGE("can not get column of text");
+      return;
     }
 
-    void SetSuffix(const std::string& value)
-    {
-        auto column = GetColumn(PICKER_TEXT_COLUMN);
-        if (!column) {
-            LOGE("can not get column of text");
-            return;
-        }
+    column->SetPrefix(value);
+  }
 
-        column->SetSuffix(value);
+  void SetSuffix(const std::string &value) {
+    auto column = GetColumn(PICKER_TEXT_COLUMN);
+    if (!column) {
+      LOGE("can not get column of text");
+      return;
     }
 
-    void SetDefaultPickerItemHeight(const Dimension& value)
-    {
-        auto column = GetColumn(PICKER_TEXT_COLUMN);
-        if (!column) {
-            LOGE("can not get column of text");
-            return;
-        }
+    column->SetSuffix(value);
+  }
 
-        column->SetFixHeight(value);
+  void SetDefaultPickerItemHeight(const Dimension &value) {
+    auto column = GetColumn(PICKER_TEXT_COLUMN);
+    if (!column) {
+      LOGE("can not get column of text");
+      return;
     }
 
-    void OnTitleBuilding() override;
+    column->SetFixHeight(value);
+  }
 
-    void OnColumnsBuilding() override;
+  void OnTitleBuilding() override;
 
-    std::string GetSelectedObject(bool isColumnChange,
-        const std::string& changeColumnTag, int32_t status = -1) const override;
+  void OnColumnsBuilding() override;
 
-    void OnSelectedSaving() override;
+  std::string GetSelectedObject(bool isColumnChange,
+                                const std::string &changeColumnTag,
+                                int32_t status = -1) const override;
 
-    void OnDataLinking(const std::string& tag, bool isAdd, uint32_t index,
-        std::vector<std::string>& resultTags) override
-    {
-        resultTags.emplace_back(PICKER_TEXT_COLUMN);
-    }
+  void OnSelectedSaving() override;
+
+  void OnDataLinking(const std::string &tag, bool isAdd, uint32_t index,
+                     std::vector<std::string> &resultTags) override {
+    resultTags.emplace_back(PICKER_TEXT_COLUMN);
+  }
 
 private:
-    void HandleSelectedChange();
-    void HandleRangeChange();
+  void HandleSelectedChange();
+  void HandleRangeChange();
 
-    uint32_t selectedIndex_ = 0;
-    std::string selectedValue_;
-    std::vector<std::string> range_ {""};
+  uint32_t selectedIndex_ = 0;
+  std::string selectedValue_;
+  std::vector<std::string> range_{""};
 };
 
 } // namespace OHOS::Ace

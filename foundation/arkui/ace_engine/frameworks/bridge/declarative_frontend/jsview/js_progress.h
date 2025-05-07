@@ -23,35 +23,37 @@
 namespace OHOS::Ace::Framework {
 
 enum class ProgressStyle {
-    Linear,
-    Ring,
-    Eclipse,
-    ScaleRing,
-    Capsule,
+  Linear,
+  Ring,
+  Eclipse,
+  ScaleRing,
+  Capsule,
 };
 
 class JSProgress : public JSViewAbstract {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
 
-    static void SetValue(double value);
-    static void SetColor(const JSCallbackInfo& info);
-    static void SetCircularStyle(const JSCallbackInfo& info);
-    static void JsBackgroundColor(const JSCallbackInfo& info);
-    static void JsBorderColor(const JSCallbackInfo& info);
+  static void SetValue(double value);
+  static void SetColor(const JSCallbackInfo &info);
+  static void SetCircularStyle(const JSCallbackInfo &info);
+  static void JsBackgroundColor(const JSCallbackInfo &info);
+  static void JsBorderColor(const JSCallbackInfo &info);
 
 private:
-    static bool ConvertGradientColor(const JsiRef<JsiValue>& param, NG::Gradient& gradient);
-    static NG::ProgressStatus ConvertStrToProgressStatus(const std::string& value);
-    static void JsSetProgressStyleOptions(const JSCallbackInfo& info);
-    static void JsSetLinearStyleOptions(const JSCallbackInfo& info);
-    static void JsSetRingStyleOptions(const JSCallbackInfo& info);
-    static void JsSetCapsuleStyle(const JSCallbackInfo& info);
-    static void JsSetFontStyle(const JSCallbackInfo& info);
-    static void JsSetFontDefault();
-    static void JsSetFont(const JSRef<JSObject>& info);
-    static void JsSetCommonOptions(const JSCallbackInfo& info);
+  static bool ConvertGradientColor(const JsiRef<JsiValue> &param,
+                                   NG::Gradient &gradient);
+  static NG::ProgressStatus
+  ConvertStrToProgressStatus(const std::string &value);
+  static void JsSetProgressStyleOptions(const JSCallbackInfo &info);
+  static void JsSetLinearStyleOptions(const JSCallbackInfo &info);
+  static void JsSetRingStyleOptions(const JSCallbackInfo &info);
+  static void JsSetCapsuleStyle(const JSCallbackInfo &info);
+  static void JsSetFontStyle(const JSCallbackInfo &info);
+  static void JsSetFontDefault();
+  static void JsSetFont(const JSRef<JSObject> &info);
+  static void JsSetCommonOptions(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

@@ -17,97 +17,68 @@
 #include "core/common/interaction/interaction_data.h"
 
 namespace OHOS::Ace {
-InteractionInterface* InteractionInterface::GetInstance()
-{
-    static InteractionImpl instance;
-    return &instance;
+InteractionInterface *InteractionInterface::GetInstance() {
+  static InteractionImpl instance;
+  return &instance;
 }
 
-int32_t InteractionImpl::UpdateShadowPic(const OHOS::Ace::ShadowInfoCore& shadowInfo)
-{
-    return -1;
+int32_t
+InteractionImpl::UpdateShadowPic(const OHOS::Ace::ShadowInfoCore &shadowInfo) {
+  return -1;
 }
 
-int32_t InteractionImpl::SetDragWindowVisible(bool visible)
-{
-    return -1;
+int32_t InteractionImpl::SetDragWindowVisible(bool visible) { return -1; }
+
+int32_t InteractionImpl::SetMouseDragMonitorState(bool state) { return -1; }
+
+int32_t InteractionImpl::StartDrag(
+    const DragDataCore &dragData,
+    std::function<void(const OHOS::Ace::DragNotifyMsg &)> callback) {
+  return -1;
 }
 
-int32_t InteractionImpl::SetMouseDragMonitorState(bool state)
-{
-    return -1;
+int32_t InteractionImpl::UpdateDragStyle(OHOS::Ace::DragCursorStyleCore style,
+                                         const int32_t eventId) {
+  return -1;
 }
 
-int32_t InteractionImpl::StartDrag(const DragDataCore& dragData,
-    std::function<void(const OHOS::Ace::DragNotifyMsg&)> callback)
-{
-    return -1;
+int32_t InteractionImpl::UpdatePreviewStyle(
+    const OHOS::Ace::PreviewStyle &previewStyle) {
+  return -1;
 }
 
-int32_t InteractionImpl::UpdateDragStyle(OHOS::Ace::DragCursorStyleCore style, const int32_t eventId)
-{
-    return -1;
+int32_t InteractionImpl::UpdatePreviewStyleWithAnimation(
+    const OHOS::Ace::PreviewStyle &previewStyle,
+    const OHOS::Ace::PreviewAnimation &animation) {
+  return -1;
 }
 
-int32_t InteractionImpl::UpdatePreviewStyle(const OHOS::Ace::PreviewStyle& previewStyle)
-{
-    return -1;
+int32_t InteractionImpl::StopDrag(DragDropRet result) { return -1; }
+
+int32_t InteractionImpl::GetUdKey(std::string &udKey) { return -1; }
+
+int32_t InteractionImpl::GetShadowOffset(ShadowOffsetData &shadowOffsetData) {
+  return -1;
 }
 
-int32_t InteractionImpl::UpdatePreviewStyleWithAnimation(const OHOS::Ace::PreviewStyle& previewStyle,
-    const OHOS::Ace::PreviewAnimation& animation)
-{
-    return -1;
+int32_t
+InteractionImpl::GetDragSummary(std::map<std::string, int64_t> &summary) {
+  return -1;
 }
 
-int32_t InteractionImpl::StopDrag(DragDropRet result)
-{
-    return -1;
+int32_t InteractionImpl::GetDragExtraInfo(std::string &extraInfo) { return -1; }
+
+int32_t InteractionImpl::EnterTextEditorArea(bool enable) { return -1; }
+
+int32_t InteractionImpl::GetDragState(DragState &dragState) const { return -1; }
+
+int32_t InteractionImpl::AddPrivilege() { return -1; }
+
+int32_t InteractionImpl::RegisterCoordinationListener(
+    std::function<void()> dragOutCallback) {
+  return -1;
 }
 
-int32_t InteractionImpl::GetUdKey(std::string& udKey)
-{
-    return -1;
-}
-
-int32_t InteractionImpl::GetShadowOffset(ShadowOffsetData& shadowOffsetData)
-{
-    return -1;
-}
-
-int32_t InteractionImpl::GetDragSummary(std::map<std::string, int64_t>& summary)
-{
-    return -1;
-}
-
-int32_t InteractionImpl::GetDragExtraInfo(std::string& extraInfo)
-{
-    return -1;
-}
-
-int32_t InteractionImpl::EnterTextEditorArea(bool enable)
-{
-    return -1;
-}
-
-int32_t InteractionImpl::GetDragState(DragState& dragState) const
-{
-    return -1;
-}
-
-int32_t InteractionImpl::AddPrivilege()
-{
-    return -1;
-}
-
-int32_t InteractionImpl::RegisterCoordinationListener(std::function<void()> dragOutCallback)
-{
-    return -1;
-}
-
-int32_t InteractionImpl::UnRegisterCoordinationListener()
-{
-    return -1;
-}
+int32_t InteractionImpl::UnRegisterCoordinationListener() { return -1; }
 
 } // namespace OHOS::Ace

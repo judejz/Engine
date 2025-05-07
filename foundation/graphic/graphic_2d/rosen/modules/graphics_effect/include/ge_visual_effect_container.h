@@ -23,18 +23,18 @@ namespace Drawing {
 
 class GEVisualEffectContainer {
 public:
-    GEVisualEffectContainer();
-    ~GEVisualEffectContainer() = default;
+  GEVisualEffectContainer();
+  ~GEVisualEffectContainer() = default;
 
-    void AddToChainedFilter(std::shared_ptr<Drawing::GEVisualEffect> visualEffect);
+  void
+  AddToChainedFilter(std::shared_ptr<Drawing::GEVisualEffect> visualEffect);
 
-    const std::vector<std::shared_ptr<GEVisualEffect>> GetFilters() const
-    {
-        return filterVec_;
-    }
+  const std::vector<std::shared_ptr<GEVisualEffect>> GetFilters() const {
+    return filterVec_;
+  }
 
 private:
-    std::vector<std::shared_ptr<GEVisualEffect>> filterVec_;
+  std::vector<std::shared_ptr<GEVisualEffect>> filterVec_;
 };
 
 } // namespace Drawing

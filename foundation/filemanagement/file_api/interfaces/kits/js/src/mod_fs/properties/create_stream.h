@@ -23,12 +23,12 @@ namespace FileManagement {
 namespace ModuleFileIO {
 class CreateStream final {
 public:
-    static napi_value Async(napi_env env, napi_callback_info info);
-    static napi_value Sync(napi_env env, napi_callback_info info);
+  static napi_value Async(napi_env env, napi_callback_info info);
+  static napi_value Sync(napi_env env, napi_callback_info info);
 };
 
 struct AsyncCreateStreamArg {
-    std::shared_ptr<FILE> fp{ nullptr };
+  std::shared_ptr<FILE> fp{nullptr};
 };
 
 const std::string PROCEDURE_CREATESTREAM_NAME = "FileIOCreateStream";

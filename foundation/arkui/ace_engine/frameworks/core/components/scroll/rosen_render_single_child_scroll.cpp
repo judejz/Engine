@@ -22,53 +22,57 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderSingleChildScroll::Paint(RenderContext& context, const Offset& offset)
-{
-    RenderNode::Paint(context, offset);
+void RosenRenderSingleChildScroll::Paint(RenderContext &context,
+                                         const Offset &offset) {
+  RenderNode::Paint(context, offset);
 
-    const auto renderContext = static_cast<RosenRenderContext*>(&context);
-    auto canvas = renderContext->GetCanvas();
-    auto rsNode = renderContext->GetRSNode();
-    if (!canvas || !rsNode) {
-        LOGE("canvas is null");
-        return;
-    }
-    rsNode->SetPaintOrder(true);
-    // Todo: viewPort_ is not adapt for RS.
-    rsNode->SetClipToBounds(true);
-    if (!viewPort_.IsInfinite()) {
-        auto offset = GetPaintOffset();
-        rsNode->SetFrame(offset.GetX(), offset.GetY(), viewPort_.Width(), viewPort_.Height());
-    }
+  const auto renderContext = static_cast<RosenRenderContext *>(&context);
+  auto canvas = renderContext->GetCanvas();
+  auto rsNode = renderContext->GetRSNode();
+  if (!canvas || !rsNode) {
+    LOGE("canvas is null");
+    return;
+  }
+  rsNode->SetPaintOrder(true);
+  // Todo: viewPort_ is not adapt for RS.
+  rsNode->SetClipToBounds(true);
+  if (!viewPort_.IsInfinite()) {
+    auto offset = GetPaintOffset();
+    rsNode->SetFrame(offset.GetX(), offset.GetY(), viewPort_.Width(),
+                     viewPort_.Height());
+  }
 
-    // paint custom effect
-    if (scrollEffect_) {
-        scrollEffect_->Paint(context, viewPort_, offset);
-    }
+  // paint custom effect
+  if (scrollEffect_) {
+    scrollEffect_->Paint(context, viewPort_, offset);
+  }
 
-    // paint scrollBar
-    if (scrollBar_ && scrollBar_->NeedPaint()) {
-        bool needPaint = false;
-        if (scrollBar_->IsActive() || scrollBar_->GetDisplayMode() == DisplayMode::ON) {
-            scrollBarOpacity_ = UINT8_MAX;
-            needPaint = true;
-        } else {
-            if (scrollBarOpacity_ != 0) {
-                needPaint = true;
-            }
-        }
-        if (needPaint) {
-            scrollBar_->UpdateScrollBarRegion(offset, GetLayoutSize(), lastOffset_, GetEstimatedHeight());
-            RefPtr<RosenScrollBarPainter> scrollBarPainter = AceType::MakeRefPtr<RosenScrollBarPainter>();
-            scrollBarPainter->PaintBar(
-                canvas, offset, GetPaintRect(), scrollBar_, GetGlobalOffset(), scrollBarOpacity_);
-        }
+  // paint scrollBar
+  if (scrollBar_ && scrollBar_->NeedPaint()) {
+    bool needPaint = false;
+    if (scrollBar_->IsActive() ||
+        scrollBar_->GetDisplayMode() == DisplayMode::ON) {
+      scrollBarOpacity_ = UINT8_MAX;
+      needPaint = true;
+    } else {
+      if (scrollBarOpacity_ != 0) {
+        needPaint = true;
+      }
     }
+    if (needPaint) {
+      scrollBar_->UpdateScrollBarRegion(offset, GetLayoutSize(), lastOffset_,
+                                        GetEstimatedHeight());
+      RefPtr<RosenScrollBarPainter> scrollBarPainter =
+          AceType::MakeRefPtr<RosenScrollBarPainter>();
+      scrollBarPainter->PaintBar(canvas, offset, GetPaintRect(), scrollBar_,
+                                 GetGlobalOffset(), scrollBarOpacity_);
+    }
+  }
 
-    // Notify scroll bar to update.
-    if (scrollBarProxy_) {
-        scrollBarProxy_->NotifyScrollBar(AceType::WeakClaim(this));
-    }
+  // Notify scroll bar to update.
+  if (scrollBarProxy_) {
+    scrollBarProxy_->NotifyScrollBar(AceType::WeakClaim(this));
+  }
 }
 
 } // namespace OHOS::Ace

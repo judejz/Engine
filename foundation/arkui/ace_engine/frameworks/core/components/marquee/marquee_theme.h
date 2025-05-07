@@ -25,58 +25,55 @@
 
 namespace OHOS::Ace {
 namespace {
-    constexpr Dimension MARQUEE_FONT_SIZE = 37.5_px;
+constexpr Dimension MARQUEE_FONT_SIZE = 37.5_px;
 }
 
 /**
- * MarqueeTheme defines color and styles of MarqueeComponent. MarqueeTheme should be built
- * using MarqueeTheme::Builder.
+ * MarqueeTheme defines color and styles of MarqueeComponent. MarqueeTheme
+ * should be built using MarqueeTheme::Builder.
  */
 class MarqueeTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(MarqueeTheme, Theme);
+  DECLARE_ACE_TYPE(MarqueeTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<MarqueeTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<MarqueeTheme> theme = AceType::Claim(new MarqueeTheme());
-            if (!themeConstants) {
-                return theme;
-            }
+    RefPtr<MarqueeTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<MarqueeTheme> theme = AceType::Claim(new MarqueeTheme());
+      if (!themeConstants) {
+        return theme;
+      }
 
-            RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_MARQUEE);
-            if (pattern) {
-                theme->textColor_ = pattern->GetAttr<Color>(PATTERN_TEXT_COLOR, Color::BLACK);
-                theme->fontSize_ = pattern->GetAttr<Dimension>("marquee_font_size", MARQUEE_FONT_SIZE);
-            } else {
-                LOGW("find pattern of marquee fail");
-            }
-            return theme;
-        }
-    };
-
-    ~MarqueeTheme() override = default;
-
-    const Color& GetTextColor() const
-    {
-        return textColor_;
+      RefPtr<ThemeStyle> pattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_MARQUEE);
+      if (pattern) {
+        theme->textColor_ =
+            pattern->GetAttr<Color>(PATTERN_TEXT_COLOR, Color::BLACK);
+        theme->fontSize_ =
+            pattern->GetAttr<Dimension>("marquee_font_size", MARQUEE_FONT_SIZE);
+      } else {
+        LOGW("find pattern of marquee fail");
+      }
+      return theme;
     }
+  };
 
-    const Dimension& GetFontSize() const
-    {
-        return fontSize_;
-    }
+  ~MarqueeTheme() override = default;
+
+  const Color &GetTextColor() const { return textColor_; }
+
+  const Dimension &GetFontSize() const { return fontSize_; }
 
 protected:
-    MarqueeTheme() = default;
+  MarqueeTheme() = default;
 
 private:
-    Color textColor_;
-    Dimension fontSize_;
+  Color textColor_;
+  Dimension fontSize_;
 };
 
 } // namespace OHOS::Ace

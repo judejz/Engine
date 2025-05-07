@@ -22,46 +22,47 @@ namespace OHOS::Ace::Framework {
 
 std::map<int32_t, JSTheme> JSThemeScope::jsThemes = {};
 
-void JSWithTheme::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSWithTheme>::Declare("WithTheme");
-    JSClass<JSWithTheme>::StaticMethod("sendThemeToNative", &JSWithTheme::SendThemeToNative, MethodOptions::NONE);
-    JSClass<JSWithTheme>::StaticMethod("removeThemeInNative", &JSWithTheme::RemoveThemeInNative, MethodOptions::NONE);
-    JSClass<JSWithTheme>::InheritAndBind<JSViewAbstract>(globalObj);
+void JSWithTheme::JSBind(BindingTarget globalObj) {
+  JSClass<JSWithTheme>::Declare("WithTheme");
+  JSClass<JSWithTheme>::StaticMethod("sendThemeToNative",
+                                     &JSWithTheme::SendThemeToNative,
+                                     MethodOptions::NONE);
+  JSClass<JSWithTheme>::StaticMethod("removeThemeInNative",
+                                     &JSWithTheme::RemoveThemeInNative,
+                                     MethodOptions::NONE);
+  JSClass<JSWithTheme>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 
-void JSWithTheme::RemoveThemeInNative(const JSCallbackInfo& info)
-{
-    auto jsThemeScopeId = info[0];
-    if (!jsThemeScopeId->IsNumber()) {
-        return;
-    }
-    auto themeScopeId = jsThemeScopeId->ToNumber<int32_t>();
-    JSThemeScope::jsThemes.erase(themeScopeId);
+void JSWithTheme::RemoveThemeInNative(const JSCallbackInfo &info) {
+  auto jsThemeScopeId = info[0];
+  if (!jsThemeScopeId->IsNumber()) {
+    return;
+  }
+  auto themeScopeId = jsThemeScopeId->ToNumber<int32_t>();
+  JSThemeScope::jsThemes.erase(themeScopeId);
 }
 
-void JSWithTheme::SendThemeToNative(const JSCallbackInfo& info)
-{
-    auto jsColors = info[0];
-    if (!jsColors->IsArray()) {
-        return;
-    }
-    auto jsThemeScopeId = info[1];
-    if (!jsThemeScopeId->IsNumber()) {
-        return;
-    }
+void JSWithTheme::SendThemeToNative(const JSCallbackInfo &info) {
+  auto jsColors = info[0];
+  if (!jsColors->IsArray()) {
+    return;
+  }
+  auto jsThemeScopeId = info[1];
+  if (!jsThemeScopeId->IsNumber()) {
+    return;
+  }
 
-    auto jsColorsArray = JSRef<JSArray>::Cast(jsColors);
-    auto themeScopeId = jsThemeScopeId->ToNumber<int32_t>();
+  auto jsColorsArray = JSRef<JSArray>::Cast(jsColors);
+  auto themeScopeId = jsThemeScopeId->ToNumber<int32_t>();
 
-    auto colors = JSThemeColors();
-    colors.SetColors(jsColorsArray);
+  auto colors = JSThemeColors();
+  colors.SetColors(jsColorsArray);
 
-    JSThemeScope::jsThemes[themeScopeId].SetColors(colors);
-    // keep info about WithTheme containers usage
-    if (themeScopeId > 0) {
-        JSThemeScope::jsThemeScopeEnabled = true;
-    }
+  JSThemeScope::jsThemes[themeScopeId].SetColors(colors);
+  // keep info about WithTheme containers usage
+  if (themeScopeId > 0) {
+    JSThemeScope::jsThemeScopeEnabled = true;
+  }
 }
 
 } // namespace OHOS::Ace::Framework

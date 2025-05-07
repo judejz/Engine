@@ -21,7 +21,7 @@
 namespace OHOS::Ace {
 
 class TriangleElement : public RenderElement {
-    DECLARE_ACE_TYPE(TriangleElement, RenderElement);
+  DECLARE_ACE_TYPE(TriangleElement, RenderElement);
 };
 
 } // namespace OHOS::Ace

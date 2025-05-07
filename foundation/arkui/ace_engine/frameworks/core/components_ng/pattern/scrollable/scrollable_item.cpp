@@ -13,42 +13,44 @@
  * limitations under the License.
  */
 
+#include "core/components_ng/pattern/scrollable/scrollable_item.h"
 #include "base/utils/system_properties.h"
 #include "core/components_ng/pattern/pattern.h"
-#include "core/components_ng/pattern/scrollable/scrollable_item.h"
 
 namespace OHOS::Ace::NG {
 RefPtr<ScrollableItem> ScrollableItem::GetOrCreateScrollableItem(
-    const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
-{
-    auto node = ElementRegister::GetInstance()->GetSpecificItemById<ScrollableItem>(nodeId);
-    if (node) {
-        if (node->GetTag() == tag) {
-            return node;
-        }
-        ElementRegister::GetInstance()->RemoveItemSilently(nodeId);
-        auto parent = node->GetParent();
-        if (parent) {
-            parent->RemoveChild(node);
-        }
+    const std::string &tag, int32_t nodeId,
+    const std::function<RefPtr<Pattern>(void)> &patternCreator) {
+  auto node =
+      ElementRegister::GetInstance()->GetSpecificItemById<ScrollableItem>(
+          nodeId);
+  if (node) {
+    if (node->GetTag() == tag) {
+      return node;
     }
+    ElementRegister::GetInstance()->RemoveItemSilently(nodeId);
+    auto parent = node->GetParent();
+    if (parent) {
+      parent->RemoveChild(node);
+    }
+  }
 
-    auto pattern = patternCreator ? patternCreator() : AceType::MakeRefPtr<Pattern>();
-    node = AceType::MakeRefPtr<ScrollableItem>(tag, nodeId, pattern, false);
-    node->InitializePatternAndContext();
-    ElementRegister::GetInstance()->AddUINode(node);
-    return node;
+  auto pattern =
+      patternCreator ? patternCreator() : AceType::MakeRefPtr<Pattern>();
+  node = AceType::MakeRefPtr<ScrollableItem>(tag, nodeId, pattern, false);
+  node->InitializePatternAndContext();
+  ElementRegister::GetInstance()->AddUINode(node);
+  return node;
 }
 
 // return true to release the ScrollableItem
 // return false to deallocate the ScrollableItem
-bool ScrollableItem::MaybeRelease()
-{
-    if (!SystemProperties::GetEnableScrollableItemPool()) {
-        return true;
-    }
-    deleter_(this);
-    return maybeRelease_;
+bool ScrollableItem::MaybeRelease() {
+  if (!SystemProperties::GetEnableScrollableItemPool()) {
+    return true;
+  }
+  deleter_(this);
+  return maybeRelease_;
 }
 
 } // namespace OHOS::Ace::NG

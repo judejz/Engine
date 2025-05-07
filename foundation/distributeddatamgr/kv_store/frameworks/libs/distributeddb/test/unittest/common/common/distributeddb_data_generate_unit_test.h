@@ -16,10 +16,10 @@
 #ifndef DISTRIBUTEDDB_DATA_GENERATE_UNIT_H
 #define DISTRIBUTEDDB_DATA_GENERATE_UNIT_H
 
-#include <string>
-#include <vector>
 #include "distributeddb_tools_unit_test.h"
 #include "store_types.h"
+#include <string>
+#include <vector>
 
 namespace DistributedDBUnitTest {
 // define some variables to init a KvStoreDelegateManager object.
@@ -46,17 +46,13 @@ const std::string SUB_USER_2 = "subUser2";
 
 const int NUM_LENGTH = 10;
 const int LETTER_LENGTH = 52;
-const uint8_t KEY_NUM[NUM_LENGTH] = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' };
+const uint8_t KEY_NUM[NUM_LENGTH] = {'0', '1', '2', '3', '4',
+                                     '5', '6', '7', '8', '9'};
 const uint8_t VALUE_LETTER[LETTER_LENGTH] = {
-    'A', 'B', 'C', 'D', 'E', 'F', 'G',
-    'H', 'I', 'J', 'L', 'M', 'L', 'N',
-    'O', 'P', 'Q', 'R', 'S', 'T', 'U',
-    'V', 'W', 'X', 'Y', 'Z', 'a', 'b',
-    'c', 'd', 'e', 'f', 'g', 'h', 'i',
-    'j', 'l', 'm', 'l', 'n', 'o', 'p',
-    'q', 'r', 's', 't', 'u', 'v', 'w',
-    'x', 'y', 'z'
-};
+    'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'L', 'M', 'L',
+    'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
+    'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'l', 'm', 'l',
+    'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'};
 
 const DistributedDB::Key KEY_1 = {'1'};
 const DistributedDB::Value VALUE_1 = {'a'};
@@ -93,26 +89,34 @@ const std::vector<DistributedDB::Entry> ENTRY_VECTOR = {ENTRY_1, ENTRY_2};
 
 const int DEFAULT_NB_KEY_VALUE_SIZE = 10;
 
-// generate a key, has keyCount chars, from KEY_NUM[startPosition], return keyTest
+// generate a key, has keyCount chars, from KEY_NUM[startPosition], return
+// keyTest
 void GenerateKey(int keyCount, int startPosition, DistributedDB::Key &keyTest);
 
-// generate a value, has valueCount chars, from VALUE_LETTER[startPosition], return valueTest
-void GenerateValue(int valueCount, int startPosition, DistributedDB::Value &valueTest);
+// generate a value, has valueCount chars, from VALUE_LETTER[startPosition],
+// return valueTest
+void GenerateValue(int valueCount, int startPosition,
+                   DistributedDB::Value &valueTest);
 
 /*
  * generate an entry, entry.key and entry.value have valueCount chars,
  * from KEY_NUM[startPosition] and VALUE_LETTER[startPosition], return entryTest
  */
-void GenerateEntry(int entryCount, int startPosition, DistributedDB::Entry &entryTest);
+void GenerateEntry(int entryCount, int startPosition,
+                   DistributedDB::Entry &entryTest);
 
 /*
- * generate a vector<entry>, vector.size() is entryVectorCount, entry.key and entry.value have valueCount chars,
- * from KEY_NUM[startPosition] and VALUE_LETTER[startPosition], return entrysTest
+ * generate a vector<entry>, vector.size() is entryVectorCount, entry.key and
+ * entry.value have valueCount chars, from KEY_NUM[startPosition] and
+ * VALUE_LETTER[startPosition], return entrysTest
  */
-void GenerateEntryVector(int entryVectorCount, int entryCount, std::vector<DistributedDB::Entry> &entrysTest);
+void GenerateEntryVector(int entryVectorCount, int entryCount,
+                         std::vector<DistributedDB::Entry> &entrysTest);
 
-void GenerateRecords(int recordNum, std::vector<DistributedDB::Entry> &entries, std::vector<DistributedDB::Key> &keys,
-    int keySize = DEFAULT_NB_KEY_VALUE_SIZE, int valSize = DEFAULT_NB_KEY_VALUE_SIZE);
+void GenerateRecords(int recordNum, std::vector<DistributedDB::Entry> &entries,
+                     std::vector<DistributedDB::Key> &keys,
+                     int keySize = DEFAULT_NB_KEY_VALUE_SIZE,
+                     int valSize = DEFAULT_NB_KEY_VALUE_SIZE);
 } // namespace DistributedDBUnitTest
 
 #endif // DISTRIBUTEDDB_DATA_GENERATE_UNIT_H

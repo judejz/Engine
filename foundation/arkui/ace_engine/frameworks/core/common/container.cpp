@@ -24,191 +24,169 @@
 
 namespace OHOS::Ace {
 
-int32_t Container::CurrentId()
-{
-    return ContainerScope::CurrentId();
+int32_t Container::CurrentId() { return ContainerScope::CurrentId(); }
+
+int32_t Container::SafelyId() {
+  uint32_t containerCount = ContainerScope::ContainerCount();
+  if (containerCount == 0) {
+    return INSTANCE_ID_UNDEFINED;
+  }
+  if (containerCount == 1) {
+    return ContainerScope::SingletonId();
+  }
+  int32_t currentId = ContainerScope::RecentActiveId();
+  if (currentId >= 0) {
+    return currentId;
+  }
+  currentId = ContainerScope::RecentForegroundId();
+  if (currentId >= 0) {
+    return currentId;
+  }
+  return ContainerScope::DefaultId();
 }
 
-int32_t Container::SafelyId()
-{
-    uint32_t containerCount = ContainerScope::ContainerCount();
-    if (containerCount == 0) {
-        return INSTANCE_ID_UNDEFINED;
+int32_t Container::CurrentIdSafely() {
+  int32_t currentId = ContainerScope::CurrentId();
+  if (currentId >= 0) {
+    return currentId;
+  }
+  return SafelyId();
+}
+
+RefPtr<Container> Container::Current() {
+  return AceEngine::Get().GetContainer(ContainerScope::CurrentId());
+}
+
+RefPtr<Container> Container::CurrentSafely() {
+  return AceEngine::Get().GetContainer(Container::CurrentIdSafely());
+}
+
+RefPtr<Container> Container::CurrentSafelyWithCheck() {
+  int32_t currentId = CurrentId();
+  if (currentId >= 0) {
+    auto container = GetContainer(currentId);
+    if (container) {
+      return container;
     }
-    if (containerCount == 1) {
-        return ContainerScope::SingletonId();
+  }
+  currentId = SafelyId();
+  return GetContainer(currentId);
+}
+
+int32_t Container::CurrentIdSafelyWithCheck() {
+  int32_t currentId = CurrentId();
+  if (currentId >= 0) {
+    if (AceEngine::Get().HasContainer(currentId)) {
+      return currentId;
     }
-    int32_t currentId = ContainerScope::RecentActiveId();
-    if (currentId >= 0) {
-        return currentId;
-    }
-    currentId = ContainerScope::RecentForegroundId();
-    if (currentId >= 0) {
-        return currentId;
-    }
-    return ContainerScope::DefaultId();
+  }
+  return SafelyId();
 }
 
-int32_t Container::CurrentIdSafely()
-{
-    int32_t currentId = ContainerScope::CurrentId();
-    if (currentId >= 0) {
-        return currentId;
-    }
-    return SafelyId();
+RefPtr<Container> Container::GetContainer(int32_t containerId) {
+  return AceEngine::Get().GetContainer(containerId);
 }
 
-RefPtr<Container> Container::Current()
-{
-    return AceEngine::Get().GetContainer(ContainerScope::CurrentId());
-}
-
-RefPtr<Container> Container::CurrentSafely()
-{
-    return AceEngine::Get().GetContainer(Container::CurrentIdSafely());
-}
-
-RefPtr<Container> Container::CurrentSafelyWithCheck()
-{
-    int32_t currentId = CurrentId();
-    if (currentId >= 0) {
-        auto container = GetContainer(currentId);
-        if (container) {
-            return container;
-        }
-    }
-    currentId = SafelyId();
-    return GetContainer(currentId);
-}
-
-int32_t Container::CurrentIdSafelyWithCheck()
-{
-    int32_t currentId = CurrentId();
-    if (currentId >= 0) {
-        if (AceEngine::Get().HasContainer(currentId)) {
-            return currentId;
-        }
-    }
-    return SafelyId();
-}
-
-RefPtr<Container> Container::GetContainer(int32_t containerId)
-{
-    return AceEngine::Get().GetContainer(containerId);
-}
-
-RefPtr<Container> Container::GetActive()
-{
-    RefPtr<Container> activeContainer;
-    AceEngine::Get().NotifyContainers([&activeContainer](const RefPtr<Container>& container) {
+RefPtr<Container> Container::GetActive() {
+  RefPtr<Container> activeContainer;
+  AceEngine::Get().NotifyContainers(
+      [&activeContainer](const RefPtr<Container> &container) {
         auto front = container->GetFrontend();
         if (front && front->IsForeground()) {
-            activeContainer = container;
+          activeContainer = container;
         }
-    });
-    return activeContainer;
+      });
+  return activeContainer;
 }
 
-RefPtr<Container> Container::GetDefault()
-{
-    RefPtr<Container> defaultContainer;
-    AceEngine::Get().NotifyContainers([&defaultContainer](const RefPtr<Container>& container) {
+RefPtr<Container> Container::GetDefault() {
+  RefPtr<Container> defaultContainer;
+  AceEngine::Get().NotifyContainers(
+      [&defaultContainer](const RefPtr<Container> &container) {
         auto front = container->GetFrontend();
         if (front) {
-            defaultContainer = container;
+          defaultContainer = container;
         }
-    });
-    return defaultContainer;
+      });
+  return defaultContainer;
 }
 
-RefPtr<Container> Container::GetFoucsed()
-{
-    RefPtr<Container> foucsContainer;
-    AceEngine::Get().NotifyContainers([&foucsContainer](const RefPtr<Container>& container) {
+RefPtr<Container> Container::GetFoucsed() {
+  RefPtr<Container> foucsContainer;
+  AceEngine::Get().NotifyContainers(
+      [&foucsContainer](const RefPtr<Container> &container) {
         auto pipeline = container->GetPipelineContext();
         if (pipeline && pipeline->IsWindowFocused()) {
-            foucsContainer = container;
+          foucsContainer = container;
         }
-    });
-    return foucsContainer;
+      });
+  return foucsContainer;
 }
 
-RefPtr<TaskExecutor> Container::CurrentTaskExecutor()
-{
-    auto curContainer = Current();
-    CHECK_NULL_RETURN(curContainer, nullptr);
-    return curContainer->GetTaskExecutor();
+RefPtr<TaskExecutor> Container::CurrentTaskExecutor() {
+  auto curContainer = Current();
+  CHECK_NULL_RETURN(curContainer, nullptr);
+  return curContainer->GetTaskExecutor();
 }
 
-RefPtr<TaskExecutor> Container::CurrentTaskExecutorSafely()
-{
-    auto curContainer = CurrentSafely();
-    CHECK_NULL_RETURN(curContainer, nullptr);
-    return curContainer->GetTaskExecutor();
+RefPtr<TaskExecutor> Container::CurrentTaskExecutorSafely() {
+  auto curContainer = CurrentSafely();
+  CHECK_NULL_RETURN(curContainer, nullptr);
+  return curContainer->GetTaskExecutor();
 }
 
-RefPtr<TaskExecutor> Container::CurrentTaskExecutorSafelyWithCheck()
-{
-    auto curContainer = CurrentSafelyWithCheck();
-    CHECK_NULL_RETURN(curContainer, nullptr);
-    return curContainer->GetTaskExecutor();
+RefPtr<TaskExecutor> Container::CurrentTaskExecutorSafelyWithCheck() {
+  auto curContainer = CurrentSafelyWithCheck();
+  CHECK_NULL_RETURN(curContainer, nullptr);
+  return curContainer->GetTaskExecutor();
 }
 
-void Container::UpdateCurrent(int32_t id)
-{
-    ContainerScope::UpdateCurrent(id);
+void Container::UpdateCurrent(int32_t id) { ContainerScope::UpdateCurrent(id); }
+
+bool Container::UpdateState(const Frontend::State &state) {
+  std::lock_guard<std::mutex> lock(stateMutex_);
+  if (state_ == state) {
+    return false;
+  }
+  state_ = state;
+  return true;
 }
 
-bool Container::UpdateState(const Frontend::State& state)
-{
-    std::lock_guard<std::mutex> lock(stateMutex_);
-    if (state_ == state) {
-        return false;
-    }
-    state_ = state;
-    return true;
+bool Container::Dump(const std::vector<std::string> &params,
+                     std::vector<std::string> &info) {
+  std::string tip("container not support, type:");
+  tip.append(AceType::TypeName(this));
+  info.emplace_back(tip);
+  return true;
 }
 
-bool Container::Dump(const std::vector<std::string>& params, std::vector<std::string>& info)
-{
-    std::string tip("container not support, type:");
-    tip.append(AceType::TypeName(this));
-    info.emplace_back(tip);
-    return true;
+bool Container::IsIdAvailable(int32_t id) {
+  return !AceEngine::Get().GetContainer(id);
 }
 
-bool Container::IsIdAvailable(int32_t id)
-{
-    return !AceEngine::Get().GetContainer(id);
+void Container::SetFontScale(int32_t instanceId, float fontScale) {
+  auto container = AceEngine::Get().GetContainer(instanceId);
+  CHECK_NULL_VOID(container);
+  ContainerScope scope(instanceId);
+  auto pipelineContext = container->GetPipelineContext();
+  CHECK_NULL_VOID(pipelineContext);
+  pipelineContext->SetFontScale(fontScale);
 }
 
-void Container::SetFontScale(int32_t instanceId, float fontScale)
-{
-    auto container = AceEngine::Get().GetContainer(instanceId);
-    CHECK_NULL_VOID(container);
-    ContainerScope scope(instanceId);
-    auto pipelineContext = container->GetPipelineContext();
-    CHECK_NULL_VOID(pipelineContext);
-    pipelineContext->SetFontScale(fontScale);
+void Container::SetFontWeightScale(int32_t instanceId, float fontWeightScale) {
+  auto container = AceEngine::Get().GetContainer(instanceId);
+  CHECK_NULL_VOID(container);
+  ContainerScope scope(instanceId);
+  auto pipelineContext = container->GetPipelineContext();
+  CHECK_NULL_VOID(pipelineContext);
+  pipelineContext->SetFontWeightScale(fontWeightScale);
 }
 
-void Container::SetFontWeightScale(int32_t instanceId, float fontWeightScale)
-{
-    auto container = AceEngine::Get().GetContainer(instanceId);
-    CHECK_NULL_VOID(container);
-    ContainerScope scope(instanceId);
-    auto pipelineContext = container->GetPipelineContext();
-    CHECK_NULL_VOID(pipelineContext);
-    pipelineContext->SetFontWeightScale(fontWeightScale);
-}
-
-template<>
-int32_t Container::GenerateId<PLUGIN_SUBCONTAINER>()
-{
+template <> int32_t Container::GenerateId<PLUGIN_SUBCONTAINER>() {
 #ifdef PLUGIN_COMPONENT_SUPPORTED
-    return PluginManager::GetInstance().GetPluginSubContainerId();
+  return PluginManager::GetInstance().GetPluginSubContainerId();
 #else
-    return INSTANCE_ID_UNDEFINED;
+  return INSTANCE_ID_UNDEFINED;
 #endif
 }
 

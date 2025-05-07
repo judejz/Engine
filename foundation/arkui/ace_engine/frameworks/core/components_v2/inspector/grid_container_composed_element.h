@@ -24,30 +24,29 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT GridContainerComposedElement : public ColumnComposedElement {
-    DECLARE_ACE_TYPE(GridContainerComposedElement, ColumnComposedElement)
+  DECLARE_ACE_TYPE(GridContainerComposedElement, ColumnComposedElement)
 
 public:
-    explicit GridContainerComposedElement(const ComposeId& id) : ColumnComposedElement(id) {}
-    ~GridContainerComposedElement() override = default;
+  explicit GridContainerComposedElement(const ComposeId &id)
+      : ColumnComposedElement(id) {}
+  ~GridContainerComposedElement() override = default;
 
-    void Dump() override;
+  void Dump() override;
 
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetColumns() const;
-    std::string GetSizeType() const;
-    std::string GetGutter() const;
-    std::string GetMarginLeft() const;
-    std::unique_ptr<JsonValue> GetConstructor() const;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetColumns() const;
+  std::string GetSizeType() const;
+  std::string GetGutter() const;
+  std::string GetMarginLeft() const;
+  std::unique_ptr<JsonValue> GetConstructor() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return GridContainerComposedElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return GridContainerComposedElement::TypeId();
+  }
 
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<BoxElement>(BoxElement::TypeId());
-    }
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<BoxElement>(BoxElement::TypeId());
+  }
 };
 
 } // namespace OHOS::Ace::V2

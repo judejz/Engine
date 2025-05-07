@@ -24,19 +24,21 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetSupplierCallbackProxy : public IRemoteProxy<INetSupplierCallback> {
 public:
-    explicit NetSupplierCallbackProxy(const sptr<IRemoteObject> &impl);
-    virtual ~NetSupplierCallbackProxy();
+  explicit NetSupplierCallbackProxy(const sptr<IRemoteObject> &impl);
+  virtual ~NetSupplierCallbackProxy();
 
 public:
-    int32_t RequestNetwork(const std::string &ident, const std::set<NetCap> &netCaps,
-                           const NetRequest &netrequest = {}) override;
-    int32_t ReleaseNetwork(const std::string &ident, const std::set<NetCap> &netCaps) override;
+  int32_t RequestNetwork(const std::string &ident,
+                         const std::set<NetCap> &netCaps,
+                         const NetRequest &netrequest = {}) override;
+  int32_t ReleaseNetwork(const std::string &ident,
+                         const std::set<NetCap> &netCaps) override;
 
 private:
-    bool WriteInterfaceToken(MessageParcel &data);
+  bool WriteInterfaceToken(MessageParcel &data);
 
 private:
-    static inline BrokerDelegator<NetSupplierCallbackProxy> delegator_;
+  static inline BrokerDelegator<NetSupplierCallbackProxy> delegator_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

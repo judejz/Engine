@@ -16,55 +16,56 @@
 #ifndef OHOS_ABILITY_RUNTIME_DELEGATOR_THREAD_H
 #define OHOS_ABILITY_RUNTIME_DELEGATOR_THREAD_H
 
+#include "event_handler.h"
+#include "event_runner.h"
 #include <functional>
 #include <memory>
 #include <string>
-#include "event_handler.h"
-#include "event_runner.h"
 
 namespace OHOS {
 namespace AppExecFwk {
 class DelegatorThread {
 public:
-    /**
-     * Definition of thread task.
-     */
-    using DTask = std::function<void()>;
+  /**
+   * Definition of thread task.
+   */
+  using DTask = std::function<void()>;
 
 public:
-    /**
-     * A constructor used to create a DelegatorThread instance with the input parameter passed.
-     *
-     * @param isMain Indicates whether to use main thread.
-     */
-    explicit DelegatorThread(bool isMain = false);
+  /**
+   * A constructor used to create a DelegatorThread instance with the input
+   * parameter passed.
+   *
+   * @param isMain Indicates whether to use main thread.
+   */
+  explicit DelegatorThread(bool isMain = false);
 
-    /**
-     * Default deconstructor used to deconstruct.
-     */
-    ~DelegatorThread() = default;
+  /**
+   * Default deconstructor used to deconstruct.
+   */
+  ~DelegatorThread() = default;
 
-    /**
-     * Runs specified task.
-     *
-     * @param task, Indicates the specified task.
-     * @return true if succeed, false otherwise.
-     */
-    bool Run(const DTask &task);
+  /**
+   * Runs specified task.
+   *
+   * @param task, Indicates the specified task.
+   * @return true if succeed, false otherwise.
+   */
+  bool Run(const DTask &task);
 
-    /**
-     * Obtains the name of the thread.
-     *
-     * @return the name of the thread.
-     */
-    std::string GetThreadName() const;
+  /**
+   * Obtains the name of the thread.
+   *
+   * @return the name of the thread.
+   */
+  std::string GetThreadName() const;
 
 private:
-    std::string threadName_;
-    std::shared_ptr<EventRunner> runner_;
-    std::shared_ptr<EventHandler> handler_;
+  std::string threadName_;
+  std::shared_ptr<EventRunner> runner_;
+  std::shared_ptr<EventHandler> handler_;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 
-#endif  // OHOS_ABILITY_RUNTIME_DELEGATOR_THREAD_H
+#endif // OHOS_ABILITY_RUNTIME_DELEGATOR_THREAD_H

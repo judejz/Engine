@@ -30,87 +30,92 @@
 namespace OHOS::Ace::Framework {
 
 struct Metrics {
-    double width;
-    double height;
+  double width;
+  double height;
 };
 
 class ACE_EXPORT NativeCanvasRenderer : public OHOS::FFI::FFIData {
-    DECL_TYPE(NativeCanvasRenderer, OHOS::FFI::FFIData)
+  DECL_TYPE(NativeCanvasRenderer, OHOS::FFI::FFIData)
 public:
-    explicit NativeCanvasRenderer(bool antialias);
-    ~NativeCanvasRenderer() override;
+  explicit NativeCanvasRenderer(bool antialias);
+  ~NativeCanvasRenderer() override;
 
-    void SetCanvasPattern(const RefPtr<AceType>& canvas);
-    void SetAntiAlias();
+  void SetCanvasPattern(const RefPtr<AceType> &canvas);
+  void SetAntiAlias();
 
-    static RefPtr<CanvasPath2D> MakePath2D(const std::string& capStr);
+  static RefPtr<CanvasPath2D> MakePath2D(const std::string &capStr);
 
-    void SetFillStyle(const Color& color);
-    void SetFillStyle(const sptr<NativeCanvasGradient>& nativeCanvasGradient);
-    void SetLineWidth(const double lineWidth);
-    void SetStrokeStyle(const Color& color);
-    void SetStrokeStyle(const sptr<NativeCanvasGradient>& nativeCanvasGradient);
-    void SetLineCap(const LineCapStyle lineCap);
-    void SetLineJoin(const LineJoinStyle lineJoin);
-    void SetMiterLimit(double limit);
-    void SetFont(const FontStyle style, const std::string& weight, const Dimension& size, const std::string& family);
-    void SetTextAlign(const TextAlign align);
-    void SetTextBaseline(const TextBaseline baseline);
-    void SetGlobalAlpha(double alpha);
-    void SetLineDash(std::vector<double>& lineDash);
-    void SetLineDashOffset(double lineDashOffset);
-    void SetGlobalCompositeOperation(const CompositeOperation type);
-    void SetShadowBlur(double blur);
-    void SetShadowColor(const Color& color);
-    void SetShadowOffsetX(double offsetX);
-    void SetShadowOffsetY(double offsetY);
-    void SetImageSmoothingEnabled(bool enabled);
-    void SetImageSmoothingQuality(const std::string& quality);
+  void SetFillStyle(const Color &color);
+  void SetFillStyle(const sptr<NativeCanvasGradient> &nativeCanvasGradient);
+  void SetLineWidth(const double lineWidth);
+  void SetStrokeStyle(const Color &color);
+  void SetStrokeStyle(const sptr<NativeCanvasGradient> &nativeCanvasGradient);
+  void SetLineCap(const LineCapStyle lineCap);
+  void SetLineJoin(const LineJoinStyle lineJoin);
+  void SetMiterLimit(double limit);
+  void SetFont(const FontStyle style, const std::string &weight,
+               const Dimension &size, const std::string &family);
+  void SetTextAlign(const TextAlign align);
+  void SetTextBaseline(const TextBaseline baseline);
+  void SetGlobalAlpha(double alpha);
+  void SetLineDash(std::vector<double> &lineDash);
+  void SetLineDashOffset(double lineDashOffset);
+  void SetGlobalCompositeOperation(const CompositeOperation type);
+  void SetShadowBlur(double blur);
+  void SetShadowColor(const Color &color);
+  void SetShadowOffsetX(double offsetX);
+  void SetShadowOffsetY(double offsetY);
+  void SetImageSmoothingEnabled(bool enabled);
+  void SetImageSmoothingQuality(const std::string &quality);
 
-    void FillRect(const Rect& rect);
-    void StrokeRect(const Rect& rect);
-    void ClearRect(const Rect& rect);
-    void FillText(double x, double y, const std::string& text);
-    void StrokeText(double x, double y, const std::string& text);
-    Metrics MeasureText(const std::string& text);
-    void Stroke();
-    void Stroke(const sptr<NativeCanvasPath>& canvasPath);
-    void BeginPath();
-    void MoveTo(double x, double y);
-    void LineTo(double x, double y);
-    void ClosePath();
-    void BezierCurveTo(const BezierCurveParam& param);
-    void QuadraticCurveTo(const QuadraticCurveParam& param);
-    void Arc(const ArcParam& param);
-    void ArcTo(const ArcToParam& param);
-    void Ellipse(const EllipseParam& param);
-    void NormalRect(const Rect& rect);
-    void Fill();
-    void Clip();
-    void Rotate(double angle);
-    void Scale(double x, double y);
-    void Transform(const TransformParam& param);
-    void SetTransform(TransformParam param);
-    void Translate(double x, double y);
-    void Restore();
-    void Save();
-    int64_t CreateLinearGradient(double x0, double y0, double x1, double y1);
-    int64_t CreateRadialGradient(double x0, double y0, double r0, double x1, double y1, double r1);
-    void DrawImage(const CanvasImage& image);
-    // void DrawImage(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, const CanvasImage& image);   // [TODO] support pixelMap
-    std::unique_ptr<ImageData> GetImageData(double fLeft, double fTop, double fWidth, double fHeight);
-    // int64_t GetPixelMap(double left, double top, double width, double height);   // [TODO] support pixelMap
+  void FillRect(const Rect &rect);
+  void StrokeRect(const Rect &rect);
+  void ClearRect(const Rect &rect);
+  void FillText(double x, double y, const std::string &text);
+  void StrokeText(double x, double y, const std::string &text);
+  Metrics MeasureText(const std::string &text);
+  void Stroke();
+  void Stroke(const sptr<NativeCanvasPath> &canvasPath);
+  void BeginPath();
+  void MoveTo(double x, double y);
+  void LineTo(double x, double y);
+  void ClosePath();
+  void BezierCurveTo(const BezierCurveParam &param);
+  void QuadraticCurveTo(const QuadraticCurveParam &param);
+  void Arc(const ArcParam &param);
+  void ArcTo(const ArcToParam &param);
+  void Ellipse(const EllipseParam &param);
+  void NormalRect(const Rect &rect);
+  void Fill();
+  void Clip();
+  void Rotate(double angle);
+  void Scale(double x, double y);
+  void Transform(const TransformParam &param);
+  void SetTransform(TransformParam param);
+  void Translate(double x, double y);
+  void Restore();
+  void Save();
+  int64_t CreateLinearGradient(double x0, double y0, double x1, double y1);
+  int64_t CreateRadialGradient(double x0, double y0, double r0, double x1,
+                               double y1, double r1);
+  void DrawImage(const CanvasImage &image);
+  // void DrawImage(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, const
+  // CanvasImage& image);   // [TODO] support pixelMap
+  std::unique_ptr<ImageData> GetImageData(double fLeft, double fTop,
+                                          double fWidth, double fHeight);
+  // int64_t GetPixelMap(double left, double top, double width, double height);
+  // // [TODO] support pixelMap
 
 private:
-    bool antialias_ = false;
-    bool isInitializeShadow_ = false;
+  bool antialias_ = false;
+  bool isInitializeShadow_ = false;
 
-    RefPtr<AceType> canvasPattern_;
-    RefPtr<RenderingContext2DModel> renderingContext2DModel_;
+  RefPtr<AceType> canvasPattern_;
+  RefPtr<RenderingContext2DModel> renderingContext2DModel_;
 
-    PaintState paintState_;
-    TextStyle style_;
-    ImageData imageData_;
+  PaintState paintState_;
+  TextStyle style_;
+  ImageData imageData_;
 };
 
 } // namespace OHOS::Ace::Framework

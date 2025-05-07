@@ -21,57 +21,50 @@
 #include "core/components_ng/pattern/waterflow/water_flow_content_modifier.h"
 #include "core/components_ng/render/node_paint_method.h"
 
-
 namespace OHOS::Ace::NG {
 class ACE_EXPORT WaterFlowPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(WaterFlowPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(WaterFlowPaintMethod, NodePaintMethod)
 public:
-    WaterFlowPaintMethod() = default;
-    ~WaterFlowPaintMethod() override = default;
+  WaterFlowPaintMethod() = default;
+  ~WaterFlowPaintMethod() override = default;
 
-    CanvasDrawFunction GetForegroundDrawFunction(PaintWrapper* paintWrapper) override;
+  CanvasDrawFunction
+  GetForegroundDrawFunction(PaintWrapper *paintWrapper) override;
 
-    RefPtr<Modifier> GetContentModifier(PaintWrapper* paintWrapper) override
-    {
-        return contentModifier_;
-    }
+  RefPtr<Modifier> GetContentModifier(PaintWrapper *paintWrapper) override {
+    return contentModifier_;
+  }
 
-    void UpdateContentModifier(PaintWrapper* paintWrapper) override;
+  void UpdateContentModifier(PaintWrapper *paintWrapper) override;
 
-    void PaintEdgeEffect(PaintWrapper* paintWrapper, RSCanvas& canvas);
+  void PaintEdgeEffect(PaintWrapper *paintWrapper, RSCanvas &canvas);
 
-    void SetScrollBar(WeakPtr<ScrollBar>&& scrollBar)
-    {
-        scrollBar_ = scrollBar;
-    }
+  void SetScrollBar(WeakPtr<ScrollBar> &&scrollBar) { scrollBar_ = scrollBar; }
 
-    void SetEdgeEffect(WeakPtr<ScrollEdgeEffect>&& edgeEffect)
-    {
-        edgeEffect_ = edgeEffect;
-    }
+  void SetEdgeEffect(WeakPtr<ScrollEdgeEffect> &&edgeEffect) {
+    edgeEffect_ = edgeEffect;
+  }
 
-    void SetContentModifier(const RefPtr<WaterFlowContentModifier>& modify)
-    {
-        contentModifier_ = modify;
-    }
+  void SetContentModifier(const RefPtr<WaterFlowContentModifier> &modify) {
+    contentModifier_ = modify;
+  }
 
-    void SetScrollBarOverlayModifier(WeakPtr<ScrollBarOverlayModifier>&& scrollBarOverlayModifier)
-    {
-        scrollBarOverlayModifier_ = scrollBarOverlayModifier;
-    }
+  void SetScrollBarOverlayModifier(
+      WeakPtr<ScrollBarOverlayModifier> &&scrollBarOverlayModifier) {
+    scrollBarOverlayModifier_ = scrollBarOverlayModifier;
+  }
 
-    RefPtr<Modifier> GetOverlayModifier(PaintWrapper* paintWrapper) override
-    {
-        return scrollBarOverlayModifier_.Upgrade();
-    }
+  RefPtr<Modifier> GetOverlayModifier(PaintWrapper *paintWrapper) override {
+    return scrollBarOverlayModifier_.Upgrade();
+  }
 
-    void UpdateOverlayModifier(PaintWrapper* paintWrapper) override;
+  void UpdateOverlayModifier(PaintWrapper *paintWrapper) override;
 
 private:
-    RefPtr<WaterFlowContentModifier> contentModifier_;
-    WeakPtr<ScrollBar> scrollBar_;
-    WeakPtr<ScrollEdgeEffect> edgeEffect_;
-    WeakPtr<ScrollBarOverlayModifier> scrollBarOverlayModifier_;
+  RefPtr<WaterFlowContentModifier> contentModifier_;
+  WeakPtr<ScrollBar> scrollBar_;
+  WeakPtr<ScrollEdgeEffect> edgeEffect_;
+  WeakPtr<ScrollBarOverlayModifier> scrollBarOverlayModifier_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WATERFLOW_WATER_FLOW_PAINT_METHOD_H

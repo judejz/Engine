@@ -25,85 +25,71 @@ namespace OHOS::Rosen {
 // SystemParameter
 class RSB_EXPORT SystemParameter {
 public:
-    explicit SystemParameter(std::string name);
-    explicit SystemParameter(const SystemParameter&) = delete;
-    virtual ~SystemParameter();
+  explicit SystemParameter(std::string name);
+  explicit SystemParameter(const SystemParameter &) = delete;
+  virtual ~SystemParameter();
 
-    SystemParameter& operator=(const SystemParameter& parameter);
+  SystemParameter &operator=(const SystemParameter &parameter);
 
-    const std::string& Name() const
-    {
-        return name_;
-    }
+  const std::string &Name() const { return name_; }
 
-    virtual void FromString(const std::string& value) = 0;
-    virtual std::string ToString() const = 0;
+  virtual void FromString(const std::string &value) = 0;
+  virtual std::string ToString() const = 0;
 
-    static SystemParameter* Find(const std::string& name);
-    static bool Exists(const std::string& name);
+  static SystemParameter *Find(const std::string &name);
+  static bool Exists(const std::string &name);
 
-    static bool Set(const std::string& name, const std::string& value);
-    static std::string Get(const std::string& name);
+  static bool Set(const std::string &name, const std::string &value);
+  static std::string Get(const std::string &name);
 
-    static std::string Dump();
+  static std::string Dump();
 
 protected:
-    std::string name_;
+  std::string name_;
 
 private:
-    static std::mutex mutex_;
-    static std::vector<SystemParameter*> registry_;
+  static std::mutex mutex_;
+  static std::vector<SystemParameter *> registry_;
 };
 
 // TemplateParameter
-template<typename Value>
+template <typename Value>
 class RSB_EXPORT TemplateParameter : public SystemParameter {
 public:
-    explicit TemplateParameter(const std::string& name, Value value) : SystemParameter(name), value_(std::move(value))
-    {}
-    ~TemplateParameter() override = default;
+  explicit TemplateParameter(const std::string &name, Value value)
+      : SystemParameter(name), value_(std::move(value)) {}
+  ~TemplateParameter() override = default;
 
-    void Set(const Value& value)
-    {
-        value_ = value;
-    }
+  void Set(const Value &value) { value_ = value; }
 
-    const Value& Get() const
-    {
-        return value_;
-    }
+  const Value &Get() const { return value_; }
 
-    const Value& operator*() const
-    {
-        return Get();
-    }
+  const Value &operator*() const { return Get(); }
 
 protected:
-    Value value_;
+  Value value_;
 };
 
 // NumeralParameter
-template<typename Numeral>
+template <typename Numeral>
 class RSB_EXPORT NumeralParameter final : public TemplateParameter<Numeral> {
 public:
-    explicit NumeralParameter(const std::string& name, Numeral value = 0) : TemplateParameter<Numeral>(name, value) {}
-    ~NumeralParameter() override = default;
+  explicit NumeralParameter(const std::string &name, Numeral value = 0)
+      : TemplateParameter<Numeral>(name, value) {}
+  ~NumeralParameter() override = default;
 
-    void FromString(const std::string& value) override
-    {
-        NumeralParameter::Set(Utils::ToNumber<Numeral>(value));
-    }
+  void FromString(const std::string &value) override {
+    NumeralParameter::Set(Utils::ToNumber<Numeral>(value));
+  }
 
-    std::string ToString() const override
-    {
-        return std::to_string(NumeralParameter::Get());
-    }
+  std::string ToString() const override {
+    return std::to_string(NumeralParameter::Get());
+  }
 
-    NumeralParameter& operator=(Numeral value)
-    {
-        Set(value);
-        return *this;
-    }
+  NumeralParameter &operator=(Numeral value) {
+    Set(value);
+    return *this;
+  }
 };
 
 using Int8Parameter = NumeralParameter<int8_t>;
@@ -120,52 +106,40 @@ using DoubleParameter = NumeralParameter<double>;
 // BoolParameter
 class RSB_EXPORT BoolParameter final : public TemplateParameter<bool> {
 public:
-    explicit BoolParameter(const std::string& name, bool value = false) : TemplateParameter<bool>(name, value) {}
-    ~BoolParameter() override = default;
+  explicit BoolParameter(const std::string &name, bool value = false)
+      : TemplateParameter<bool>(name, value) {}
+  ~BoolParameter() override = default;
 
-    void FromString(const std::string& value) override
-    {
-        value_ = (value == "true") || (value == "on") || (value == "1");
-    }
+  void FromString(const std::string &value) override {
+    value_ = (value == "true") || (value == "on") || (value == "1");
+  }
 
-    std::string ToString() const override
-    {
-        return value_ ? "true" : "false";
-    }
+  std::string ToString() const override { return value_ ? "true" : "false"; }
 
-    BoolParameter& operator=(bool value)
-    {
-        Set(value);
-        return *this;
-    }
+  BoolParameter &operator=(bool value) {
+    Set(value);
+    return *this;
+  }
 };
 
 // StringParameter
 class RSB_EXPORT StringParameter final : public TemplateParameter<std::string> {
 public:
-    explicit StringParameter(const std::string& name, const std::string& value = "") : TemplateParameter(name, value) {}
-    ~StringParameter() override = default;
+  explicit StringParameter(const std::string &name,
+                           const std::string &value = "")
+      : TemplateParameter(name, value) {}
+  ~StringParameter() override = default;
 
-    void FromString(const std::string& value) override
-    {
-        Set(value);
-    }
+  void FromString(const std::string &value) override { Set(value); }
 
-    std::string ToString() const override
-    {
-        return Get();
-    }
+  std::string ToString() const override { return Get(); }
 
-    const char* Data() const
-    {
-        return value_.data();
-    }
+  const char *Data() const { return value_.data(); }
 
-    StringParameter& operator=(const std::string& value)
-    {
-        Set(value);
-        return *this;
-    }
+  StringParameter &operator=(const std::string &value) {
+    Set(value);
+    return *this;
+  }
 };
 
 } // namespace OHOS::Rosen

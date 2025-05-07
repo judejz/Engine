@@ -22,10 +22,10 @@ namespace OHOS {
 namespace Rosen {
 class ProgramUnittest : public testing::Test {
 public:
-    static void SetUpTestCase() {};
-    static void TearDownTestCase() {};
-    void SetUp() override {};
-    void TearDown() override {};
+  static void SetUpTestCase(){};
+  static void TearDownTestCase(){};
+  void SetUp() override{};
+  void TearDown() override{};
 };
 } // namespace Rosen
 } // namespace OHOS

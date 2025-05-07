@@ -17,43 +17,44 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SCROLL_EFFECT_SCROLL_FADE_EFFECT_H
 
 #include "base/utils/macros.h"
-#include "core/components_ng/pattern/scroll/scroll_edge_effect.h"
 #include "core/components_ng/pattern/scroll/effect/scroll_fade_controller.h"
 #include "core/components_ng/pattern/scroll/effect/scroll_fade_painter.h"
+#include "core/components_ng/pattern/scroll/scroll_edge_effect.h"
 
 namespace OHOS::Ace::NG {
 constexpr float SCALE_THRESHOLD = 0.3f;
 constexpr float OVER_SCROLL_THRESHOLD = 2.0f;
 
 class ACE_EXPORT ScrollFadeEffect final : public ScrollEdgeEffect {
-    DECLARE_ACE_TYPE(ScrollFadeEffect, ScrollEdgeEffect);
+  DECLARE_ACE_TYPE(ScrollFadeEffect, ScrollEdgeEffect);
 
 public:
-    explicit ScrollFadeEffect(const Color& color = Color::GRAY)
-        : ScrollEdgeEffect(EdgeEffect::FADE), fadeColor_(color) {}
-    ~ScrollFadeEffect() override = default;
+  explicit ScrollFadeEffect(const Color &color = Color::GRAY)
+      : ScrollEdgeEffect(EdgeEffect::FADE), fadeColor_(color) {}
+  ~ScrollFadeEffect() override = default;
 
-    const Color& GetFadeColor() const
-    {
-        return fadeColor_;
-    }
+  const Color &GetFadeColor() const { return fadeColor_; }
 
-    void InitialEdgeEffect() override;
-    double CalculateOverScroll(double oldPosition, bool isReachMax) override;
-    void Paint(RSCanvas& canvas, const SizeF& viewPort, const OffsetF& offset) override;
-    void HandleOverScroll(Axis axis, float overScroll, const SizeF& viewPort,
-        bool isScrollFromUpdate = false, bool isNotPositiveScrollableDistance = false) override;
-    void SetHandleOverScrollCallback(const HandleOverScrollCallback& callback) override;
+  void InitialEdgeEffect() override;
+  double CalculateOverScroll(double oldPosition, bool isReachMax) override;
+  void Paint(RSCanvas &canvas, const SizeF &viewPort,
+             const OffsetF &offset) override;
+  void HandleOverScroll(Axis axis, float overScroll, const SizeF &viewPort,
+                        bool isScrollFromUpdate = false,
+                        bool isNotPositiveScrollableDistance = false) override;
+  void SetHandleOverScrollCallback(
+      const HandleOverScrollCallback &callback) override;
 
 private:
-    void ResetFadeEffect(const Color& color);
-    void SetOpacityAndScale(float opacity, float scale);
-    void SetPaintDirection(Axis axis, float overScroll, bool isNotPositiveScrollableDistance);
+  void ResetFadeEffect(const Color &color);
+  void SetOpacityAndScale(float opacity, float scale);
+  void SetPaintDirection(Axis axis, float overScroll,
+                         bool isNotPositiveScrollableDistance);
 
-    Color fadeColor_ = Color::GRAY;
-    RefPtr<ScrollFadePainter> fadePainter_;
-    RefPtr<ScrollFadeController> fadeController_;
-    HandleOverScrollCallback handleOverScrollCallback_ = nullptr;
+  Color fadeColor_ = Color::GRAY;
+  RefPtr<ScrollFadePainter> fadePainter_;
+  RefPtr<ScrollFadeController> fadeController_;
+  HandleOverScrollCallback handleOverScrollCallback_ = nullptr;
 };
 } // namespace OHOS::Ace::NG
 

@@ -21,85 +21,84 @@
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
 namespace OHOS::Ace::Framework {
-void BadgeModelImpl::Create(BadgeParameters& badgeParameters)
-{
-    auto badge = AceType::MakeRefPtr<OHOS::Ace::BadgeComponent>();
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto badgeTheme = pipeline->GetTheme<BadgeTheme>();
+void BadgeModelImpl::Create(BadgeParameters &badgeParameters) {
+  auto badge = AceType::MakeRefPtr<OHOS::Ace::BadgeComponent>();
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto badgeTheme = pipeline->GetTheme<BadgeTheme>();
 
-    if (badgeParameters.badgeValue.has_value()) {
-        badge->SetBadgeLabel(badgeParameters.badgeValue.value());
-    }
+  if (badgeParameters.badgeValue.has_value()) {
+    badge->SetBadgeLabel(badgeParameters.badgeValue.value());
+  }
 
-    if (badgeParameters.badgeCount.has_value()) {
-        badge->SetMessageCount(badgeParameters.badgeCount.value());
-    } else {
-        badge->SetMessageCount(badgeTheme->GetMessageCount());
-    }
+  if (badgeParameters.badgeCount.has_value()) {
+    badge->SetMessageCount(badgeParameters.badgeCount.value());
+  } else {
+    badge->SetMessageCount(badgeTheme->GetMessageCount());
+  }
 
-    if (badgeParameters.badgeMaxCount.has_value()) {
-        badge->SetMaxCount(badgeParameters.badgeMaxCount.value());
-    }
+  if (badgeParameters.badgeMaxCount.has_value()) {
+    badge->SetMaxCount(badgeParameters.badgeMaxCount.value());
+  }
 
-    if (badgeParameters.badgeColor.has_value()) {
-        badge->SetBadgeColor(badgeParameters.badgeColor.value());
-    } else {
-        badge->SetBadgeColor(badgeTheme->GetBadgeColor());
-    }
+  if (badgeParameters.badgeColor.has_value()) {
+    badge->SetBadgeColor(badgeParameters.badgeColor.value());
+  } else {
+    badge->SetBadgeColor(badgeTheme->GetBadgeColor());
+  }
 
-    if (badgeParameters.badgeTextColor.has_value()) {
-        badge->SetBadgeTextColor(badgeParameters.badgeTextColor.value());
-    } else {
-        badge->SetBadgeTextColor(badgeTheme->GetBadgeTextColor());
-    }
+  if (badgeParameters.badgeTextColor.has_value()) {
+    badge->SetBadgeTextColor(badgeParameters.badgeTextColor.value());
+  } else {
+    badge->SetBadgeTextColor(badgeTheme->GetBadgeTextColor());
+  }
 
-    if (badgeParameters.badgeFontSize.has_value()) {
-        badge->SetBadgeFontSize(badgeParameters.badgeFontSize.value());
-    } else {
-        badge->SetBadgeFontSize(badgeTheme->GetBadgeFontSize());
-    }
+  if (badgeParameters.badgeFontSize.has_value()) {
+    badge->SetBadgeFontSize(badgeParameters.badgeFontSize.value());
+  } else {
+    badge->SetBadgeFontSize(badgeTheme->GetBadgeFontSize());
+  }
 
-    if (badgeParameters.badgeCircleSize.has_value()) {
-        badge->SetBadgeCircleSize(badgeParameters.badgeCircleSize.value());
-    } else {
-        badge->SetBadgeCircleSize(badgeTheme->GetBadgeCircleSize());
-    }
+  if (badgeParameters.badgeCircleSize.has_value()) {
+    badge->SetBadgeCircleSize(badgeParameters.badgeCircleSize.value());
+  } else {
+    badge->SetBadgeCircleSize(badgeTheme->GetBadgeCircleSize());
+  }
 
-    SetPositionForBadge(badgeParameters);
-    ViewStackProcessor::GetInstance()->ClaimElementId(badge);
-    ViewStackProcessor::GetInstance()->Push(badge);
+  SetPositionForBadge(badgeParameters);
+  ViewStackProcessor::GetInstance()->ClaimElementId(badge);
+  ViewStackProcessor::GetInstance()->Push(badge);
 }
 
-void BadgeModelImpl::SetPositionForBadge(BadgeParameters& badgeParameters)
-{
-    auto badge = AceType::MakeRefPtr<OHOS::Ace::BadgeComponent>();
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto badgeTheme = pipeline->GetTheme<BadgeTheme>();
+void BadgeModelImpl::SetPositionForBadge(BadgeParameters &badgeParameters) {
+  auto badge = AceType::MakeRefPtr<OHOS::Ace::BadgeComponent>();
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto badgeTheme = pipeline->GetTheme<BadgeTheme>();
 
-    if (badgeParameters.badgePosition.has_value()) {
-        badge->SetBadgePosition(static_cast<BadgePosition>(badgeParameters.badgePosition.value()));
-    } else {
-        badge->SetBadgePosition(badgeTheme->GetBadgePosition());
-    }
+  if (badgeParameters.badgePosition.has_value()) {
+    badge->SetBadgePosition(
+        static_cast<BadgePosition>(badgeParameters.badgePosition.value()));
+  } else {
+    badge->SetBadgePosition(badgeTheme->GetBadgePosition());
+  }
 
-    if (badgeParameters.badgePositionX.has_value()) {
-        badge->SetBadgePositionX(badgeParameters.badgePositionX.value());
-    } else {
-        badge->SetBadgePositionX(badgeTheme->GetBadgePositionX());
-    }
+  if (badgeParameters.badgePositionX.has_value()) {
+    badge->SetBadgePositionX(badgeParameters.badgePositionX.value());
+  } else {
+    badge->SetBadgePositionX(badgeTheme->GetBadgePositionX());
+  }
 
-    if (badgeParameters.badgePositionY.has_value()) {
-        badge->SetBadgePositionY(badgeParameters.badgePositionY.value());
-    } else {
-        badge->SetBadgePositionY(badgeTheme->GetBadgePositionY());
-    }
+  if (badgeParameters.badgePositionY.has_value()) {
+    badge->SetBadgePositionY(badgeParameters.badgePositionY.value());
+  } else {
+    badge->SetBadgePositionY(badgeTheme->GetBadgePositionY());
+  }
 
-    if (badgeParameters.isPositionXy.has_value()) {
-        badge->SetIsPositionXy(badgeParameters.isPositionXy.value());
-    } else {
-        badge->SetIsPositionXy(badgeTheme->GetIsPositionXy());
-    }
+  if (badgeParameters.isPositionXy.has_value()) {
+    badge->SetIsPositionXy(badgeParameters.isPositionXy.value());
+  } else {
+    badge->SetIsPositionXy(badgeTheme->GetIsPositionXy());
+  }
 }
 } // namespace OHOS::Ace::Framework

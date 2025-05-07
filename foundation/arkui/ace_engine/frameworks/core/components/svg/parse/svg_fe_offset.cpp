@@ -19,40 +19,39 @@
 
 namespace OHOS::Ace {
 
-RefPtr<SvgNode> SvgFeOffset::Create()
-{
-    return AceType::MakeRefPtr<SvgFeOffset>();
+RefPtr<SvgNode> SvgFeOffset::Create() {
+  return AceType::MakeRefPtr<SvgFeOffset>();
 }
 
-SvgFeOffset::SvgFeOffset() : SvgNode()
-{
-    component_ = AceType::MakeRefPtr<SvgFeOffsetComponent>();
+SvgFeOffset::SvgFeOffset() : SvgNode() {
+  component_ = AceType::MakeRefPtr<SvgFeOffsetComponent>();
 }
 
-void SvgFeOffset::SetAttr(const std::string& name, const std::string& value)
-{
-    if (!component_->GetDeclaration()->SetSpecializedAttr(std::make_pair(name, value))) {
-        component_->GetDeclaration()->SetAttr({ std::make_pair(name, value) });
-    }
+void SvgFeOffset::SetAttr(const std::string &name, const std::string &value) {
+  if (!component_->GetDeclaration()->SetSpecializedAttr(
+          std::make_pair(name, value))) {
+    component_->GetDeclaration()->SetAttr({std::make_pair(name, value)});
+  }
 }
 
-void SvgFeOffset::AppendChild(const RefPtr<SvgNode>& child)
-{
-    component_->AppendChild(child->GetComponent());
+void SvgFeOffset::AppendChild(const RefPtr<SvgNode> &child) {
+  component_->AppendChild(child->GetComponent());
 }
 
-RefPtr<RenderNode> SvgFeOffset::CreateRender(
-    const LayoutParam& layoutParam, const RefPtr<SvgBaseDeclaration>& parent, bool useBox)
-{
-    component_->Inherit(parent);
-    auto renderNode = AceType::DynamicCast<RenderSvgFeOffset>(component_->CreateRenderNode());
-    if (!renderNode) {
-        LOGE("create renderNode failed");
-        return nullptr;
-    }
-    renderNode->Attach(context_);
-    renderNode->Update(component_);
-    return renderNode;
+RefPtr<RenderNode>
+SvgFeOffset::CreateRender(const LayoutParam &layoutParam,
+                          const RefPtr<SvgBaseDeclaration> &parent,
+                          bool useBox) {
+  component_->Inherit(parent);
+  auto renderNode =
+      AceType::DynamicCast<RenderSvgFeOffset>(component_->CreateRenderNode());
+  if (!renderNode) {
+    LOGE("create renderNode failed");
+    return nullptr;
+  }
+  renderNode->Attach(context_);
+  renderNode->Update(component_);
+  return renderNode;
 }
 
 } // namespace OHOS::Ace

@@ -27,39 +27,39 @@ namespace Rosen {
 namespace SPText {
 class RunMetrics {
 public:
-    explicit RunMetrics(const TextStyle* style) : textStyle(style) {}
+  explicit RunMetrics(const TextStyle *style) : textStyle(style) {}
 
-    RunMetrics(const TextStyle* style, const Drawing::FontMetrics& metrics)
-        : textStyle(style), fontMetrics(metrics) {}
+  RunMetrics(const TextStyle *style, const Drawing::FontMetrics &metrics)
+      : textStyle(style), fontMetrics(metrics) {}
 
-    const TextStyle* textStyle;
-    Drawing::FontMetrics fontMetrics;
+  const TextStyle *textStyle;
+  Drawing::FontMetrics fontMetrics;
 };
 
 class LineMetrics {
 public:
-    size_t startIndex = 0;
-    size_t endIndex = 0;
-    size_t endExcludingWhitespace = 0;
-    size_t endIncludingNewline = 0;
-    bool hardBreak = false;
+  size_t startIndex = 0;
+  size_t endIndex = 0;
+  size_t endExcludingWhitespace = 0;
+  size_t endIncludingNewline = 0;
+  bool hardBreak = false;
 
-    double ascent = 0.0;
-    double descent = 0.0;
-    double unscaledAscent = 0.0;
+  double ascent = 0.0;
+  double descent = 0.0;
+  double unscaledAscent = 0.0;
 
-    double height = 0.0;
-    double width = 0.0;
-    double left = 0.0;
-    double baseline = 0.0;
+  double height = 0.0;
+  double width = 0.0;
+  double left = 0.0;
+  double baseline = 0.0;
 
-    size_t lineNumber = 0;
-   // Width include spaces
-    double widthWithSpaces = 0.0;
-    // Height from the top
-    double topHeight = 0.0;
+  size_t lineNumber = 0;
+  // Width include spaces
+  double widthWithSpaces = 0.0;
+  // Height from the top
+  double topHeight = 0.0;
 
-    std::map<size_t, RunMetrics> runMetrics;
+  std::map<size_t, RunMetrics> runMetrics;
 };
 } // namespace SPText
 } // namespace Rosen

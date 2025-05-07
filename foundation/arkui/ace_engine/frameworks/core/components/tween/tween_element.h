@@ -31,80 +31,96 @@
 namespace OHOS::Ace {
 
 class TweenElement : public ComposedElement, public FlushEvent {
-    DECLARE_ACE_TYPE(TweenElement, ComposedElement, FlushEvent);
+  DECLARE_ACE_TYPE(TweenElement, ComposedElement, FlushEvent);
 
 public:
-    explicit TweenElement(const ComposeId& id) : ComposedElement(id) {}
-    ~TweenElement() override;
+  explicit TweenElement(const ComposeId &id) : ComposedElement(id) {}
+  ~TweenElement() override;
 
-    void PerformBuild() override;
-    void Update() override;
-    bool CanUpdate(const RefPtr<Component>& newComponent) override;
-    void OnPostFlush() override;
-    void OnPostAnimationFlush() override;
-    void OnPreFlush() override;
-    bool ApplyKeyframes();
-    void ApplyOptions();
-    const TweenOption& GetOption() const;
-    void SetOption(const TweenOption& option);
-    void SetWrapHidden(bool hidden);
-    void AddPreFlush();
-    void SkipPostFlush();
-    void SetOpacity(uint8_t opacity);
-    void SetController(const RefPtr<Animator>& controller);
-    RefPtr<RenderNode> GetContentRender() const;
-    RefPtr<Element> GetContentElement() const;
-    RefPtr<Element> GetContentParent() const;
-    const RefPtr<Animator>& GetController() const;
-    void SetTouchable(bool enable);
+  void PerformBuild() override;
+  void Update() override;
+  bool CanUpdate(const RefPtr<Component> &newComponent) override;
+  void OnPostFlush() override;
+  void OnPostAnimationFlush() override;
+  void OnPreFlush() override;
+  bool ApplyKeyframes();
+  void ApplyOptions();
+  const TweenOption &GetOption() const;
+  void SetOption(const TweenOption &option);
+  void SetWrapHidden(bool hidden);
+  void AddPreFlush();
+  void SkipPostFlush();
+  void SetOpacity(uint8_t opacity);
+  void SetController(const RefPtr<Animator> &controller);
+  RefPtr<RenderNode> GetContentRender() const;
+  RefPtr<Element> GetContentElement() const;
+  RefPtr<Element> GetContentParent() const;
+  const RefPtr<Animator> &GetController() const;
+  void SetTouchable(bool enable);
 
-    void Dump() override {}
+  void Dump() override {}
 
 protected:
-    RefPtr<Component> BuildChild() override;
+  RefPtr<Component> BuildChild() override;
 
 private:
-    bool ApplyKeyframes(RefPtr<Animator>& controller, TweenOption& option, BaseId::IdType& prepareId);
-    void ApplyOptions(RefPtr<Animator>& controller, TweenOption& option);
-    bool IsNeedAnimation(RefPtr<Animator>& controller, TweenOption& option);
-    void AddPrepareListener(RefPtr<Animator>& controller, const WeakPtr<RenderTransform>& weakTransform,
-        BaseId::IdType& prepareId);
-    void CreateTranslateAnimation(const RefPtr<RenderTransform>& renderTransformNode, TweenOption& option);
-    void CreateScaleAnimation(const RefPtr<RenderTransform>& renderTransformNode, TweenOption& option);
-    void CreateRotateAnimation(const RefPtr<RenderTransform>& renderTransformNode, TweenOption& option);
-    void CreateTransformOriginAnimation(const RefPtr<RenderTransform>& renderTransformNode, TweenOption& option);
-    void CreateColorAnimation(const RefPtr<PropertyAnimatable>& animatable, TweenOption& option);
-    void CreatePropertyAnimationFloat(const RefPtr<PropertyAnimatable>& animatable, TweenOption& option);
-    void ApplyOperation(RefPtr<Animator>& controller, AnimationOperation& operation);
-    template<class U, class V>
-    static bool CreatePropertyAnimation(const RefPtr<PropertyAnimatable>& propertyAnimatable,
-        PropertyAnimatableType propertyType, const TweenOption& option, RefPtr<Animation<V>>& animation);
-    template<class U>
-    static bool AddToAnimator(
-        const std::map<PropertyAnimatableType, U>& animations, RefPtr<Animator>& controller, TweenOption& option);
+  bool ApplyKeyframes(RefPtr<Animator> &controller, TweenOption &option,
+                      BaseId::IdType &prepareId);
+  void ApplyOptions(RefPtr<Animator> &controller, TweenOption &option);
+  bool IsNeedAnimation(RefPtr<Animator> &controller, TweenOption &option);
+  void AddPrepareListener(RefPtr<Animator> &controller,
+                          const WeakPtr<RenderTransform> &weakTransform,
+                          BaseId::IdType &prepareId);
+  void
+  CreateTranslateAnimation(const RefPtr<RenderTransform> &renderTransformNode,
+                           TweenOption &option);
+  void CreateScaleAnimation(const RefPtr<RenderTransform> &renderTransformNode,
+                            TweenOption &option);
+  void CreateRotateAnimation(const RefPtr<RenderTransform> &renderTransformNode,
+                             TweenOption &option);
+  void CreateTransformOriginAnimation(
+      const RefPtr<RenderTransform> &renderTransformNode, TweenOption &option);
+  void CreateColorAnimation(const RefPtr<PropertyAnimatable> &animatable,
+                            TweenOption &option);
+  void
+  CreatePropertyAnimationFloat(const RefPtr<PropertyAnimatable> &animatable,
+                               TweenOption &option);
+  void ApplyOperation(RefPtr<Animator> &controller,
+                      AnimationOperation &operation);
+  template <class U, class V>
+  static bool
+  CreatePropertyAnimation(const RefPtr<PropertyAnimatable> &propertyAnimatable,
+                          PropertyAnimatableType propertyType,
+                          const TweenOption &option,
+                          RefPtr<Animation<V>> &animation);
+  template <class U>
+  static bool
+  AddToAnimator(const std::map<PropertyAnimatableType, U> &animations,
+                RefPtr<Animator> &controller, TweenOption &option);
 
-    bool isDelegatedController_ = false;
-    bool isComponentController_ = false;
-    bool needUpdateTweenOption_ = false;
-    bool needUpdateKeyframes_ = false;
-    bool needUpdateTweenOptionCustom_ = false;
-    RefPtr<Animator> controller_;
-    RefPtr<Animator> controllerCustom_;
-    BaseId::IdType prepareIdCustom_ = -1;
-    BaseId::IdType prepareId_ = -1;
-    AnimationOperation operation_ = AnimationOperation::NONE;
-    AnimationOperation operationCustom_ = AnimationOperation::NONE;
-    TweenOption option_;
-    TweenOption optionCustom_;
-    uint64_t currentTimestamp_ = 0;
-    const static LinearEnumMapNode<AnimationType,
-        void (*)(const RefPtr<Animation<float>>&, WeakPtr<RenderTransform>&, TweenOption&)>
-        transformFloatAnimationAddMap_[];
-    Shadow shadow_;
-    PositionParam positionParam_;
-    bool skipPostFlush_ = false;
-    WeakPtr<TransformComponent> transform_;
-    WeakPtr<DisplayComponent> display_;
+  bool isDelegatedController_ = false;
+  bool isComponentController_ = false;
+  bool needUpdateTweenOption_ = false;
+  bool needUpdateKeyframes_ = false;
+  bool needUpdateTweenOptionCustom_ = false;
+  RefPtr<Animator> controller_;
+  RefPtr<Animator> controllerCustom_;
+  BaseId::IdType prepareIdCustom_ = -1;
+  BaseId::IdType prepareId_ = -1;
+  AnimationOperation operation_ = AnimationOperation::NONE;
+  AnimationOperation operationCustom_ = AnimationOperation::NONE;
+  TweenOption option_;
+  TweenOption optionCustom_;
+  uint64_t currentTimestamp_ = 0;
+  const static LinearEnumMapNode<
+      AnimationType, void (*)(const RefPtr<Animation<float>> &,
+                              WeakPtr<RenderTransform> &, TweenOption &)>
+      transformFloatAnimationAddMap_[];
+  Shadow shadow_;
+  PositionParam positionParam_;
+  bool skipPostFlush_ = false;
+  WeakPtr<TransformComponent> transform_;
+  WeakPtr<DisplayComponent> display_;
 };
 
 } // namespace OHOS::Ace

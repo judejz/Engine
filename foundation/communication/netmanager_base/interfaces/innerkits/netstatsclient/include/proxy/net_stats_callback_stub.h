@@ -26,20 +26,22 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetStatsCallbackStub : public IRemoteStub<INetStatsCallback> {
 public:
-    NetStatsCallbackStub();
-    virtual ~NetStatsCallbackStub();
+  NetStatsCallbackStub();
+  virtual ~NetStatsCallbackStub();
 
-    int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
-
-private:
-    using NetStatsCallbackFunc = int32_t (NetStatsCallbackStub::*)(MessageParcel &, MessageParcel &);
+  int32_t OnRemoteRequest(uint32_t code, MessageParcel &data,
+                          MessageParcel &reply, MessageOption &option) override;
 
 private:
-    int32_t OnNetIfaceStatsChanged(MessageParcel &data, MessageParcel &reply);
-    int32_t OnNetUidStatsChanged(MessageParcel &data, MessageParcel &reply);
+  using NetStatsCallbackFunc =
+      int32_t (NetStatsCallbackStub::*)(MessageParcel &, MessageParcel &);
 
 private:
-    std::map<uint32_t, NetStatsCallbackFunc> memberFuncMap_;
+  int32_t OnNetIfaceStatsChanged(MessageParcel &data, MessageParcel &reply);
+  int32_t OnNetUidStatsChanged(MessageParcel &data, MessageParcel &reply);
+
+private:
+  std::map<uint32_t, NetStatsCallbackFunc> memberFuncMap_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

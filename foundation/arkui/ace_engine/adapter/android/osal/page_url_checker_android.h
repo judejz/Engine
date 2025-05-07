@@ -22,13 +22,15 @@
 
 namespace OHOS::Ace {
 class PageUrlCheckerAndroid : public PageUrlChecker {
-    DECLARE_ACE_TYPE(PageUrlCheckerAndroid, PageUrlChecker)
+  DECLARE_ACE_TYPE(PageUrlCheckerAndroid, PageUrlChecker)
 
 public:
-    explicit PageUrlCheckerAndroid() = default;
-    ~PageUrlCheckerAndroid() = default;
-    void LoadPageUrl(const std::string& url, const std::function<void()>& callback,
-        const std::function<void(int32_t, const std::string&)>& silentInstallErrorCallBack) override;
+  explicit PageUrlCheckerAndroid() = default;
+  ~PageUrlCheckerAndroid() = default;
+  void LoadPageUrl(const std::string &url,
+                   const std::function<void()> &callback,
+                   const std::function<void(int32_t, const std::string &)>
+                       &silentInstallErrorCallBack) override;
 };
 } // namespace OHOS::Ace
 

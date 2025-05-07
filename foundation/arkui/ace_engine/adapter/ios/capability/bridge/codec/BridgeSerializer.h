@@ -19,25 +19,25 @@
 #import <Foundation/Foundation.h>
 NS_ASSUME_NONNULL_BEGIN
 
-@class BridgeStreamWriter,BridgeStreamReader;
+@class BridgeStreamWriter, BridgeStreamReader;
 
 @interface BridgeSerializer : NSObject
 
-- (BridgeStreamWriter*)writerWithData:(NSMutableData*)data;
+- (BridgeStreamWriter *)writerWithData:(NSMutableData *)data;
 
-- (BridgeStreamReader*)readerWithData:(NSData*)data;
+- (BridgeStreamReader *)readerWithData:(NSData *)data;
 @end
 
 @interface BridgeStreamWriter : NSObject
 
-- (instancetype)initWithData:(NSMutableData*)data;
+- (instancetype)initWithData:(NSMutableData *)data;
 
 - (bool)writeValue:(id)value;
 @end
 
 @interface BridgeStreamReader : NSObject
 
-- (instancetype)initWithData:(NSData*)data;
+- (instancetype)initWithData:(NSData *)data;
 
 - (BOOL)isNoMoreData;
 

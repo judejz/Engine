@@ -25,16 +25,18 @@ namespace OHOS {
 namespace NetsysNative {
 class NetDnsHealthCallbackStub : public IRemoteStub<INetDnsHealthCallback> {
 public:
-    NetDnsHealthCallbackStub();
-    virtual ~NetDnsHealthCallbackStub() = default;
+  NetDnsHealthCallbackStub();
+  virtual ~NetDnsHealthCallbackStub() = default;
 
-    int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
-    int32_t OnDnsHealthReport(const NetDnsHealthReport &dnsHealthReport) override;
+  int32_t OnRemoteRequest(uint32_t code, MessageParcel &data,
+                          MessageParcel &reply, MessageOption &option) override;
+  int32_t OnDnsHealthReport(const NetDnsHealthReport &dnsHealthReport) override;
 
 private:
-    using NetDnsHealthCallbackFunc = int32_t (NetDnsHealthCallbackStub::*)(MessageParcel &, MessageParcel &);
-    int32_t CmdDnsHealthReport(MessageParcel &data, MessageParcel &reply);
-    std::map<uint32_t, NetDnsHealthCallbackFunc> memberFuncMap_;
+  using NetDnsHealthCallbackFunc =
+      int32_t (NetDnsHealthCallbackStub::*)(MessageParcel &, MessageParcel &);
+  int32_t CmdDnsHealthReport(MessageParcel &data, MessageParcel &reply);
+  std::map<uint32_t, NetDnsHealthCallbackFunc> memberFuncMap_;
 };
 } // namespace NetsysNative
 } // namespace OHOS

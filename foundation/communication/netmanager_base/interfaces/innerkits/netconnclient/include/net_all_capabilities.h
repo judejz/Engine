@@ -23,51 +23,53 @@
 namespace OHOS {
 namespace NetManagerStandard {
 enum NetCap {
-    NET_CAPABILITY_MMS = 0,
-    NET_CAPABILITY_SUPL = 1,
-    NET_CAPABILITY_DUN = 2,
-    NET_CAPABILITY_IA = 3,
-    NET_CAPABILITY_XCAP = 4,
-    NET_CAPABILITY_NOT_METERED = 11,
-    NET_CAPABILITY_INTERNET = 12,
-    NET_CAPABILITY_NOT_VPN = 15,
-    NET_CAPABILITY_VALIDATED = 16,
-    NET_CAPABILITY_PORTAL = 17,
-    NET_CAPABILITY_INTERNAL_DEFAULT = 18, // for inner virtual interface if needed.
-    NET_CAPABILITY_CHECKING_CONNECTIVITY = 31,
-    NET_CAPABILITY_END = 32 // The maximum value is 32. Do not exceed the limit.
+  NET_CAPABILITY_MMS = 0,
+  NET_CAPABILITY_SUPL = 1,
+  NET_CAPABILITY_DUN = 2,
+  NET_CAPABILITY_IA = 3,
+  NET_CAPABILITY_XCAP = 4,
+  NET_CAPABILITY_NOT_METERED = 11,
+  NET_CAPABILITY_INTERNET = 12,
+  NET_CAPABILITY_NOT_VPN = 15,
+  NET_CAPABILITY_VALIDATED = 16,
+  NET_CAPABILITY_PORTAL = 17,
+  NET_CAPABILITY_INTERNAL_DEFAULT =
+      18, // for inner virtual interface if needed.
+  NET_CAPABILITY_CHECKING_CONNECTIVITY = 31,
+  NET_CAPABILITY_END = 32 // The maximum value is 32. Do not exceed the limit.
 };
 
 enum NetBearType {
-    BEARER_CELLULAR = 0,
-    BEARER_WIFI = 1,
-    BEARER_BLUETOOTH = 2,
-    BEARER_ETHERNET = 3,
-    BEARER_VPN = 4,
-    BEARER_WIFI_AWARE = 5,
-    BEARER_DEFAULT
+  BEARER_CELLULAR = 0,
+  BEARER_WIFI = 1,
+  BEARER_BLUETOOTH = 2,
+  BEARER_ETHERNET = 3,
+  BEARER_VPN = 4,
+  BEARER_WIFI_AWARE = 5,
+  BEARER_DEFAULT
 };
 
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 struct NET_SYMBOL_VISIBLE NetAllCapabilities final : public Parcelable {
-    uint32_t linkUpBandwidthKbps_ = 0;
-    uint32_t linkDownBandwidthKbps_ = 0;
-    std::set<NetCap> netCaps_;
-    std::set<NetBearType> bearerTypes_;
+  uint32_t linkUpBandwidthKbps_ = 0;
+  uint32_t linkDownBandwidthKbps_ = 0;
+  std::set<NetCap> netCaps_;
+  std::set<NetBearType> bearerTypes_;
 
-    NetAllCapabilities() = default;
-    NetAllCapabilities(const NetAllCapabilities &cap);
-    NetAllCapabilities &operator=(const NetAllCapabilities &cap);
+  NetAllCapabilities() = default;
+  NetAllCapabilities(const NetAllCapabilities &cap);
+  NetAllCapabilities &operator=(const NetAllCapabilities &cap);
 
-    bool CapsIsValid() const;
-    bool CapsIsNull() const;
-    bool Marshalling(Parcel &parcel) const override;
-    bool Unmarshalling(Parcel &parcel);
-    std::string ToString(const std::string &tab) const;
+  bool CapsIsValid() const;
+  bool CapsIsNull() const;
+  bool Marshalling(Parcel &parcel) const override;
+  bool Unmarshalling(Parcel &parcel);
+  std::string ToString(const std::string &tab) const;
 
 private:
-    void ToStrNetCaps(const std::set<NetCap> &netCaps, std::string &str) const;
-    void ToStrNetBearTypes(const std::set<NetBearType> &bearerTypes, std::string &str) const;
+  void ToStrNetCaps(const std::set<NetCap> &netCaps, std::string &str) const;
+  void ToStrNetBearTypes(const std::set<NetBearType> &bearerTypes,
+                         std::string &str) const;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

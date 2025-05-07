@@ -14,56 +14,56 @@
  */
 
 #include "hm_symbol_run_fuzzer.h"
-#include <cstddef>
 #include "get_object.h"
 #include "symbol_engine/hm_symbol_run.h"
+#include <cstddef>
 
 namespace OHOS {
 namespace Rosen {
 namespace SPText {
-bool DrawSymbolFuzzTest(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+bool DrawSymbolFuzzTest(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    std::shared_ptr<RSCanvas> rsCanvas = std::make_shared<RSCanvas>();
-    const char* str1 = "A";
-    Drawing::Font font;
-    auto textblob1 = Drawing::TextBlob::MakeFromText(str1, strlen(str1), font, Drawing::TextEncoding::UTF8);
+  std::shared_ptr<RSCanvas> rsCanvas = std::make_shared<RSCanvas>();
+  const char *str1 = "A";
+  Drawing::Font font;
+  auto textblob1 = Drawing::TextBlob::MakeFromText(str1, strlen(str1), font,
+                                                   Drawing::TextEncoding::UTF8);
 
-    float offsetX = SPText::GetObject<float>();
-    float offsety = SPText::GetObject<float>();
-    RSPoint paint = {offsetX, offsety};
-    RSEffectStrategy effectStrategy = SPText::GetObject<RSEffectStrategy>();
-    HMSymbolTxt symbolText;
-    symbolText.SetSymbolEffect(effectStrategy);
+  float offsetX = SPText::GetObject<float>();
+  float offsety = SPText::GetObject<float>();
+  RSPoint paint = {offsetX, offsety};
+  RSEffectStrategy effectStrategy = SPText::GetObject<RSEffectStrategy>();
+  HMSymbolTxt symbolText;
+  symbolText.SetSymbolEffect(effectStrategy);
 
-    HMSymbolRun hmSymbolRun = HMSymbolRun();
-    hmSymbolRun.DrawSymbol(rsCanvas.get(), textblob1.get(), paint, symbolText);
+  HMSymbolRun hmSymbolRun = HMSymbolRun();
+  hmSymbolRun.DrawSymbol(rsCanvas.get(), textblob1.get(), paint, symbolText);
 
-    // test the TextBlob is nullptr
-    textblob1 = nullptr;
-    hmSymbolRun.DrawSymbol(rsCanvas.get(), textblob1.get(), paint, symbolText);
+  // test the TextBlob is nullptr
+  textblob1 = nullptr;
+  hmSymbolRun.DrawSymbol(rsCanvas.get(), textblob1.get(), paint, symbolText);
 
-    // test the multiple glyphs
-    const char* str2 = "Test multiple glyphs";
-    auto textblob2 = Drawing::TextBlob::MakeFromText(str2, strlen(str2), font, Drawing::TextEncoding::UTF8);
-    hmSymbolRun.DrawSymbol(rsCanvas.get(), textblob2.get(), paint, symbolText);
-    return true;
+  // test the multiple glyphs
+  const char *str2 = "Test multiple glyphs";
+  auto textblob2 = Drawing::TextBlob::MakeFromText(str2, strlen(str2), font,
+                                                   Drawing::TextEncoding::UTF8);
+  hmSymbolRun.DrawSymbol(rsCanvas.get(), textblob2.get(), paint, symbolText);
+  return true;
 }
 } // namespace SPText
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::SPText::DrawSymbolFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::SPText::DrawSymbolFuzzTest(data, size);
+  return 0;
 }

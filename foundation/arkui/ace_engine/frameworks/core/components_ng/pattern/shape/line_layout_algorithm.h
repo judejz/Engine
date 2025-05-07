@@ -21,18 +21,18 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT LineLayoutAlgorithm : public ShapeLayoutAlgorithm {
-    DECLARE_ACE_TYPE(LineLayoutAlgorithm, ShapeLayoutAlgorithm);
+  DECLARE_ACE_TYPE(LineLayoutAlgorithm, ShapeLayoutAlgorithm);
 
 public:
-    LineLayoutAlgorithm() = default;
-    ~LineLayoutAlgorithm() override = default;
+  LineLayoutAlgorithm() = default;
+  ~LineLayoutAlgorithm() override = default;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(LineLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(LineLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SHAPE_LINE_LAYOUT_ALGORITHM_H
-

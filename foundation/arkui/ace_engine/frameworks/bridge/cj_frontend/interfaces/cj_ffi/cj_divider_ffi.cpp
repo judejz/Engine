@@ -23,39 +23,35 @@ using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 namespace {
-const std::vector<LineCap> LINECAP = { LineCap::BUTT, LineCap::ROUND, LineCap::SQUARE };
+const std::vector<LineCap> LINECAP = {LineCap::BUTT, LineCap::ROUND,
+                                      LineCap::SQUARE};
 } // namespace
 
 extern "C" {
-void FfiOHOSAceFrameworkDividerCreate()
-{
-    DividerModel::GetInstance()->Create();
+void FfiOHOSAceFrameworkDividerCreate() {
+  DividerModel::GetInstance()->Create();
 }
 
-void FfiOHOSAceFrameworkDividerSetVertical(bool isVertical)
-{
-    DividerModel::GetInstance()->Vertical(isVertical);
+void FfiOHOSAceFrameworkDividerSetVertical(bool isVertical) {
+  DividerModel::GetInstance()->Vertical(isVertical);
 }
 
-void FfiOHOSAceFrameworkDividerSetLineCap(int32_t style)
-{
-    if (!Utils::CheckParamsValid(style, LINECAP.size())) {
-        LOGE("invalid value for image repeat");
-        return;
-    }
+void FfiOHOSAceFrameworkDividerSetLineCap(int32_t style) {
+  if (!Utils::CheckParamsValid(style, LINECAP.size())) {
+    LOGE("invalid value for image repeat");
+    return;
+  }
 
-    DividerModel::GetInstance()->LineCap(LINECAP[style]);
+  DividerModel::GetInstance()->LineCap(LINECAP[style]);
 }
 
-void FfiOHOSAceFrameworkDividerSetStrokeWidth(double width, int32_t unit)
-{
-    Dimension widthDime(width, static_cast<DimensionUnit>(unit));
+void FfiOHOSAceFrameworkDividerSetStrokeWidth(double width, int32_t unit) {
+  Dimension widthDime(width, static_cast<DimensionUnit>(unit));
 
-    DividerModel::GetInstance()->StrokeWidth(widthDime);
+  DividerModel::GetInstance()->StrokeWidth(widthDime);
 }
 
-void FfiOHOSAceFrameworkDividerSetDividerColor(uint32_t color)
-{
-    DividerModel::GetInstance()->DividerColor(Color(color));
+void FfiOHOSAceFrameworkDividerSetDividerColor(uint32_t color) {
+  DividerModel::GetInstance()->DividerColor(Color(color));
 }
 }

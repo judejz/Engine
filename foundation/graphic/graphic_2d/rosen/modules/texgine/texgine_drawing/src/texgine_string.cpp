@@ -18,22 +18,17 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-std::string *TexgineString::GetString()
-{
-    return string_.get();
+std::string *TexgineString::GetString() { return string_.get(); }
+
+void TexgineString::SetString(const std::shared_ptr<std::string> string) {
+  string_ = string;
 }
 
-void TexgineString::SetString(const std::shared_ptr<std::string> string)
-{
-    string_ = string;
-}
-
-std::string TexgineString::ToString() const
-{
-    if (string_ == nullptr) {
-        return "";
-    }
-    return string_->c_str();
+std::string TexgineString::ToString() const {
+  if (string_ == nullptr) {
+    return "";
+  }
+  return string_->c_str();
 }
 } // namespace TextEngine
 } // namespace Rosen

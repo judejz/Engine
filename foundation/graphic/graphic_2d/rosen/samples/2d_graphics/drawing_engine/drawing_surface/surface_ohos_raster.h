@@ -16,29 +16,31 @@
 #ifndef SURFACE_OHOS_RASTER_H
 #define SURFACE_OHOS_RASTER_H
 
-#include <surface.h>
 #include "surface.h"
-#include "surface_ohos.h"
 #include "surface_frame_ohos_raster.h"
+#include "surface_ohos.h"
+#include <surface.h>
 
 namespace OHOS {
 namespace Rosen {
 class SurfaceOhosRaster : public SurfaceOhos {
 public:
-    explicit SurfaceOhosRaster(const sptr<Surface>& producer);
-    ~SurfaceOhosRaster() override;
-    std::unique_ptr<SurfaceFrame> RequestFrame(int32_t width, int32_t height) override;
-    std::unique_ptr<SurfaceFrame> NativeRequestFrame(int32_t width, int32_t height) override;
-    bool FlushFrame(std::unique_ptr<SurfaceFrame>& frame) override;
-    bool NativeFlushFrame(std::unique_ptr<SurfaceFrame>& frame) override;
-    SkCanvas* GetSkCanvas(std::unique_ptr<SurfaceFrame>& frame) override;
+  explicit SurfaceOhosRaster(const sptr<Surface> &producer);
+  ~SurfaceOhosRaster() override;
+  std::unique_ptr<SurfaceFrame> RequestFrame(int32_t width,
+                                             int32_t height) override;
+  std::unique_ptr<SurfaceFrame> NativeRequestFrame(int32_t width,
+                                                   int32_t height) override;
+  bool FlushFrame(std::unique_ptr<SurfaceFrame> &frame) override;
+  bool NativeFlushFrame(std::unique_ptr<SurfaceFrame> &frame) override;
+  SkCanvas *GetSkCanvas(std::unique_ptr<SurfaceFrame> &frame) override;
 
-    Drawing::Canvas* GetCanvas(std::unique_ptr<SurfaceFrame>& frame) override
-    {
-        return nullptr;
-    }
+  Drawing::Canvas *GetCanvas(std::unique_ptr<SurfaceFrame> &frame) override {
+    return nullptr;
+  }
+
 private:
-    std::unique_ptr<SurfaceFrameOhosRaster> frame_;
+  std::unique_ptr<SurfaceFrameOhosRaster> frame_;
 };
 } // namespace Rosen
 } // namespace OHOS

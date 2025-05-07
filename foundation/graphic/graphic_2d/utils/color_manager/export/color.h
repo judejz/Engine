@@ -22,26 +22,26 @@ namespace OHOS {
 namespace ColorManager {
 class Color {
 public:
-    Color() {};
-    Color(float r, float g, float b, float a);
-    Color(float r, float g, float b, float a, const ColorSpaceName name);
-    explicit Color(unsigned int color);
-    explicit Color(uint64_t color);
+  Color(){};
+  Color(float r, float g, float b, float a);
+  Color(float r, float g, float b, float a, const ColorSpaceName name);
+  explicit Color(unsigned int color);
+  explicit Color(uint64_t color);
 
-    // Packs the 3 RGBA into a color int in the specified color space.
-    uint64_t PackValue() const;
+  // Packs the 3 RGBA into a color int in the specified color space.
+  uint64_t PackValue() const;
 
-    Color Convert(ColorSpaceConvertor &convertor) const;
-    Color Convert(const ColorSpace &dst) const;
-    Color Convert(ColorSpaceName colorSpaceName) const;
-    bool ColorEqual(const Color &val) const;
+  Color Convert(ColorSpaceConvertor &convertor) const;
+  Color Convert(const ColorSpace &dst) const;
+  Color Convert(ColorSpaceName colorSpaceName) const;
+  bool ColorEqual(const Color &val) const;
 
-    float r = 0.0f;
-    float g = 0.0f;
-    float b = 0.0f;
-    float a = 0.0f;
-    ColorSpaceName srcName = ColorSpaceName::SRGB;
+  float r = 0.0f;
+  float g = 0.0f;
+  float b = 0.0f;
+  float a = 0.0f;
+  ColorSpaceName srcName = ColorSpaceName::SRGB;
 };
-}  // namespace ColorManager
-}  // namespace OHOS
+} // namespace ColorManager
+} // namespace OHOS
 #endif

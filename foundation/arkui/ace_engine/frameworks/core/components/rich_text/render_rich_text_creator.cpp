@@ -17,17 +17,16 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> RenderRichText::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderRichText::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderRichText>();
+    return AceType::MakeRefPtr<RosenRenderRichText>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 
 } // namespace OHOS::Ace

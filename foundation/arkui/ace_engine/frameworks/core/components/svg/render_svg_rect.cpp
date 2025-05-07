@@ -19,103 +19,103 @@
 
 namespace OHOS::Ace {
 
-void RenderSvgRect::Update(const RefPtr<Component>& component)
-{
-    const RefPtr<SvgRectComponent> rectComponent = AceType::DynamicCast<SvgRectComponent>(component);
-    if (!rectComponent) {
-        LOGW("rect component is null");
-        return;
-    }
-    x_ = rectComponent->GetX();
-    y_ = rectComponent->GetY();
-    rx_ = rectComponent->GetRx();
-    ry_ = rectComponent->GetRy();
-    width_ = rectComponent->GetWidth();
-    height_ = rectComponent->GetHeight();
-    RenderSvgBase::SetPresentationAttrs(component, rectComponent->GetDeclaration());
-    PrepareAnimations(component);
-    MarkNeedLayout();
+void RenderSvgRect::Update(const RefPtr<Component> &component) {
+  const RefPtr<SvgRectComponent> rectComponent =
+      AceType::DynamicCast<SvgRectComponent>(component);
+  if (!rectComponent) {
+    LOGW("rect component is null");
+    return;
+  }
+  x_ = rectComponent->GetX();
+  y_ = rectComponent->GetY();
+  rx_ = rectComponent->GetRx();
+  ry_ = rectComponent->GetRy();
+  width_ = rectComponent->GetWidth();
+  height_ = rectComponent->GetHeight();
+  RenderSvgBase::SetPresentationAttrs(component,
+                                      rectComponent->GetDeclaration());
+  PrepareAnimations(component);
+  MarkNeedLayout();
 }
 
-void RenderSvgRect::PrepareAnimations(const RefPtr<Component>& component)
-{
-    const RefPtr<SvgRectComponent> rectComponent = AceType::DynamicCast<SvgRectComponent>(component);
-    if (!rectComponent) {
-        LOGW("rect component is null");
-        return;
-    }
-    const auto& componentChildren = rectComponent->GetChildren();
-    RenderSvgBase::PrepareAnimation(componentChildren);
+void RenderSvgRect::PrepareAnimations(const RefPtr<Component> &component) {
+  const RefPtr<SvgRectComponent> rectComponent =
+      AceType::DynamicCast<SvgRectComponent>(component);
+  if (!rectComponent) {
+    LOGW("rect component is null");
+    return;
+  }
+  const auto &componentChildren = rectComponent->GetChildren();
+  RenderSvgBase::PrepareAnimation(componentChildren);
 }
 
-bool RenderSvgRect::PrepareSelfAnimation(const RefPtr<SvgAnimate>& svgAnimate)
-{
-    Dimension originalValue;
-    if (!GetProperty(svgAnimate->GetAttributeName(), originalValue)) {
-        return false;
+bool RenderSvgRect::PrepareSelfAnimation(const RefPtr<SvgAnimate> &svgAnimate) {
+  Dimension originalValue;
+  if (!GetProperty(svgAnimate->GetAttributeName(), originalValue)) {
+    return false;
+  }
+  std::function<void(Dimension)> callback;
+  callback = [weakRect = AceType::WeakClaim(this),
+              attributeName = svgAnimate->GetAttributeName()](Dimension value) {
+    auto rect = weakRect.Upgrade();
+    if (!rect) {
+      LOGE("rect is null");
+      return;
     }
-    std::function<void(Dimension)> callback;
-    callback = [weakRect = AceType::WeakClaim(this), attributeName = svgAnimate->GetAttributeName()](Dimension value) {
-        auto rect = weakRect.Upgrade();
-        if (!rect) {
-            LOGE("rect is null");
-            return;
-        }
-        bool ret = rect->SetProperty(attributeName, value);
-        if (ret) {
-            rect->MarkNeedRender(true);
-        }
-    };
-    CreatePropertyAnimation(svgAnimate, originalValue, std::move(callback));
-    return true;
+    bool ret = rect->SetProperty(attributeName, value);
+    if (ret) {
+      rect->MarkNeedRender(true);
+    }
+  };
+  CreatePropertyAnimation(svgAnimate, originalValue, std::move(callback));
+  return true;
 }
 
-bool RenderSvgRect::SetProperty(const std::string& attrName, const Dimension& value)
-{
-    if (attrName == ATTR_NAME_WIDTH) {
-        width_ = value;
-    } else if (attrName == ATTR_NAME_HEIGHT) {
-        height_ = value;
-    } else if (attrName == ATTR_NAME_X) {
-        x_ = value;
-    } else if (attrName == ATTR_NAME_Y) {
-        y_ = value;
-    } else if (attrName == ATTR_NAME_RX) {
-        rx_ = value;
-    } else if (attrName == ATTR_NAME_RY) {
-        ry_ = value;
-    } else {
-        LOGE("invalid attrName");
-        return false;
-    }
-    return true;
+bool RenderSvgRect::SetProperty(const std::string &attrName,
+                                const Dimension &value) {
+  if (attrName == ATTR_NAME_WIDTH) {
+    width_ = value;
+  } else if (attrName == ATTR_NAME_HEIGHT) {
+    height_ = value;
+  } else if (attrName == ATTR_NAME_X) {
+    x_ = value;
+  } else if (attrName == ATTR_NAME_Y) {
+    y_ = value;
+  } else if (attrName == ATTR_NAME_RX) {
+    rx_ = value;
+  } else if (attrName == ATTR_NAME_RY) {
+    ry_ = value;
+  } else {
+    LOGE("invalid attrName");
+    return false;
+  }
+  return true;
 }
 
-bool RenderSvgRect::GetProperty(const std::string& attrName, Dimension& dimension) const
-{
-    if (attrName == ATTR_NAME_WIDTH) {
-        dimension = width_;
-    } else if (attrName == ATTR_NAME_HEIGHT) {
-        dimension = height_;
-    } else if (attrName == ATTR_NAME_X) {
-        dimension = x_;
-    } else if (attrName == ATTR_NAME_Y) {
-        dimension = y_;
-    } else if (attrName == ATTR_NAME_RX) {
-        dimension = rx_;
-    } else if (attrName == ATTR_NAME_RY) {
-        dimension = ry_;
-    } else {
-        LOGE("invalid attrName");
-        return false;
-    }
-    return true;
+bool RenderSvgRect::GetProperty(const std::string &attrName,
+                                Dimension &dimension) const {
+  if (attrName == ATTR_NAME_WIDTH) {
+    dimension = width_;
+  } else if (attrName == ATTR_NAME_HEIGHT) {
+    dimension = height_;
+  } else if (attrName == ATTR_NAME_X) {
+    dimension = x_;
+  } else if (attrName == ATTR_NAME_Y) {
+    dimension = y_;
+  } else if (attrName == ATTR_NAME_RX) {
+    dimension = rx_;
+  } else if (attrName == ATTR_NAME_RY) {
+    dimension = ry_;
+  } else {
+    LOGE("invalid attrName");
+    return false;
+  }
+  return true;
 }
 
-void RenderSvgRect::PerformLayout()
-{
-    LayoutParam layoutParam = GetLayoutParam();
-    SetLayoutSize(layoutParam.GetMaxSize());
+void RenderSvgRect::PerformLayout() {
+  LayoutParam layoutParam = GetLayoutParam();
+  SetLayoutSize(layoutParam.GetMaxSize());
 }
 
 } // namespace OHOS::Ace

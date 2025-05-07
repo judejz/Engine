@@ -35,23 +35,22 @@ using namespace testing::ext;
 
 namespace OHOS::Ace {
 namespace {
-const Dimension STROKE_WIDTH { 0.0, DimensionUnit::PX };
-const NG::RectF TEST_RECT { 10.0f, 20.0f, 15.0f, 15.0f };
+const Dimension STROKE_WIDTH{0.0, DimensionUnit::PX};
+const NG::RectF TEST_RECT{10.0f, 20.0f, 15.0f, 15.0f};
 
 Testing::MockCanvas canvas;
 } // namespace
 
 class EllipsePainterTestNg : public testing::Test {
 public:
-    void CallBack(Testing::MockCanvas& rSCanvas);
+  void CallBack(Testing::MockCanvas &rSCanvas);
 };
 
-void EllipsePainterTestNg::CallBack(Testing::MockCanvas& rSCanvas)
-{
-    EXPECT_CALL(rSCanvas, AttachBrush(_)).WillOnce(ReturnRef(rSCanvas));
-    EXPECT_CALL(rSCanvas, DetachBrush()).WillOnce(ReturnRef(rSCanvas));
-    EXPECT_CALL(rSCanvas, AttachPen(_)).WillOnce(ReturnRef(rSCanvas));
-    EXPECT_CALL(rSCanvas, DetachPen()).WillOnce(ReturnRef(rSCanvas));
+void EllipsePainterTestNg::CallBack(Testing::MockCanvas &rSCanvas) {
+  EXPECT_CALL(rSCanvas, AttachBrush(_)).WillOnce(ReturnRef(rSCanvas));
+  EXPECT_CALL(rSCanvas, DetachBrush()).WillOnce(ReturnRef(rSCanvas));
+  EXPECT_CALL(rSCanvas, AttachPen(_)).WillOnce(ReturnRef(rSCanvas));
+  EXPECT_CALL(rSCanvas, DetachPen()).WillOnce(ReturnRef(rSCanvas));
 }
 
 /**
@@ -59,28 +58,27 @@ void EllipsePainterTestNg::CallBack(Testing::MockCanvas& rSCanvas)
  * @tc.desc: Test cast to EllipsePainterTestNg
  * @tc.type: FUNC
  */
-HWTEST_F(EllipsePainterTestNg, EllipsePainterTestNg001, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: create canvas and shapePaintProperty object.
-     */
-    CallBack(canvas);
-    NG::ShapePaintProperty shapePaintProperty;
+HWTEST_F(EllipsePainterTestNg, EllipsePainterTestNg001, TestSize.Level1) {
+  /**
+   * @tc.steps1: create canvas and shapePaintProperty object.
+   */
+  CallBack(canvas);
+  NG::ShapePaintProperty shapePaintProperty;
 
-    /**
-     * @tc.steps2: call DrawEllipse.
-     * @tc.expected: .
-     */
-    NG::EllipsePainter::DrawEllipse(canvas, TEST_RECT, shapePaintProperty);
-    EXPECT_FALSE(shapePaintProperty.HasStrokeWidth());
+  /**
+   * @tc.steps2: call DrawEllipse.
+   * @tc.expected: .
+   */
+  NG::EllipsePainter::DrawEllipse(canvas, TEST_RECT, shapePaintProperty);
+  EXPECT_FALSE(shapePaintProperty.HasStrokeWidth());
 
-    /**
-     * @tc.steps3: call DrawEllipse and UpdateStrokeWidth with STROKE_WIDTH.
-     * @tc.expected: .
-     */
-    shapePaintProperty.UpdateStrokeWidth(STROKE_WIDTH);
-    CallBack(canvas);
-    NG::EllipsePainter::DrawEllipse(canvas, TEST_RECT, shapePaintProperty);
-    EXPECT_TRUE(shapePaintProperty.HasStrokeWidth());
+  /**
+   * @tc.steps3: call DrawEllipse and UpdateStrokeWidth with STROKE_WIDTH.
+   * @tc.expected: .
+   */
+  shapePaintProperty.UpdateStrokeWidth(STROKE_WIDTH);
+  CallBack(canvas);
+  NG::EllipsePainter::DrawEllipse(canvas, TEST_RECT, shapePaintProperty);
+  EXPECT_TRUE(shapePaintProperty.HasStrokeWidth());
 }
 } // namespace OHOS::Ace

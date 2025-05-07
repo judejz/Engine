@@ -18,86 +18,87 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderList::Paint(RenderContext& context, const Offset& offset)
-{
-    RenderList::PaintItems(context, offset);
-    PaintStickyItem(context, offset);
+void RosenRenderList::Paint(RenderContext &context, const Offset &offset) {
+  RenderList::PaintItems(context, offset);
+  PaintStickyItem(context, offset);
 }
 
-void RosenRenderList::PerformLayout()
-{
-    RenderList::PerformLayout();
-    auto rsNode = GetRSNode();
-    if (!rsNode) {
-        return;
-    }
-    rsNode->SetClipToBounds(true);
+void RosenRenderList::PerformLayout() {
+  RenderList::PerformLayout();
+  auto rsNode = GetRSNode();
+  if (!rsNode) {
+    return;
+  }
+  rsNode->SetClipToBounds(true);
 }
 
-void RosenRenderList::SyncGeometryProperties()
-{
-    auto rsNode = GetRSNode();
-    if (!rsNode) {
-        return;
-    }
-    if (makeCardTransition_) {
-        auto pipelineContext = context_.Upgrade();
-        if (!pipelineContext) {
-            rsNode->SetBounds(0.0, 0.0, viewPort_.Width(), viewPort_.Height());
-        } else {
-            rsNode->SetBounds(-GetGlobalOffset().GetX(), -shiftHeight_, pipelineContext->GetRootWidth(),
-                viewPort_.Height() + shiftHeight_);
-        }
+void RosenRenderList::SyncGeometryProperties() {
+  auto rsNode = GetRSNode();
+  if (!rsNode) {
+    return;
+  }
+  if (makeCardTransition_) {
+    auto pipelineContext = context_.Upgrade();
+    if (!pipelineContext) {
+      rsNode->SetBounds(0.0, 0.0, viewPort_.Width(), viewPort_.Height());
     } else {
-        rsNode->SetBounds(0.0, 0.0, viewPort_.Width(), viewPort_.Height());
+      rsNode->SetBounds(-GetGlobalOffset().GetX(), -shiftHeight_,
+                        pipelineContext->GetRootWidth(),
+                        viewPort_.Height() + shiftHeight_);
     }
-    Offset paintOffset = GetPaintOffset();
-    Size paintSize = GetLayoutSize();
-    rsNode->SetFrame(paintOffset.GetX(), paintOffset.GetY(), paintSize.Width(), paintSize.Height());
+  } else {
+    rsNode->SetBounds(0.0, 0.0, viewPort_.Width(), viewPort_.Height());
+  }
+  Offset paintOffset = GetPaintOffset();
+  Size paintSize = GetLayoutSize();
+  rsNode->SetFrame(paintOffset.GetX(), paintOffset.GetY(), paintSize.Width(),
+                   paintSize.Height());
 }
 
-void RosenRenderList::PaintChild(const RefPtr<RenderNode>& child, RenderContext& context, const Offset& offset)
-{
-    // sticky items paint individually by PaintStickyItem
-    RefPtr<RenderListItem> listItem = RenderListItem::GetRenderListItem(child);
-    if (listItem && !listItem->GetClonedBySticky() && listItem->GetVisible()) {
-        context.PaintChild(child, offset);
-    }
+void RosenRenderList::PaintChild(const RefPtr<RenderNode> &child,
+                                 RenderContext &context, const Offset &offset) {
+  // sticky items paint individually by PaintStickyItem
+  RefPtr<RenderListItem> listItem = RenderListItem::GetRenderListItem(child);
+  if (listItem && !listItem->GetClonedBySticky() && listItem->GetVisible()) {
+    context.PaintChild(child, offset);
+  }
 }
 
-void RosenRenderList::PaintStickyItem(RenderContext& context, const Offset& offset)
-{
-    bool watchMode = SystemProperties::GetDeviceType() == DeviceType::WATCH;
-    RefPtr<RenderNode> stickyItem = GetStickyItem();
-    if (stickyItem) {
-        RefPtr<RenderListItem> listItem = RenderListItem::GetRenderListItem(stickyItem);
-        if (listItem && listItem->GetSticky()) {
-            listItem->SetVisible(true);
-            listItem->SetRedraw(watchMode);
-            listItem->SetPosition(offset + GetStickyItemOffset());
-            listItem->Paint(context, offset + GetStickyItemOffset());
-            listItem->SetRedraw(false);
-        }
-        if (!watchMode) {
-            return;
-        }
-        RefPtr<RenderNode> stickyNext = GetStickyNext();
-        if (stickyNext) {
-            RefPtr<RenderListItem> listItemNext = RenderListItem::GetRenderListItem(stickyNext);
-            if (listItemNext) {
-                if (listItem && listItem->GetStickyMode() == StickyMode::OPACITY) {
-                    listItemNext->SetNearByOpacitySticky(true);
-                } else {
-                    listItemNext->SetNearByOpacitySticky(false);
-                }
-                listItemNext->SetVisible(true);
-                listItemNext->SetRedraw(watchMode);
-                listItemNext->SetPosition(Offset());
-                listItemNext->Paint(context, offset + GetStickyNextOffset());
-                listItemNext->SetRedraw(false);
-            }
-        }
+void RosenRenderList::PaintStickyItem(RenderContext &context,
+                                      const Offset &offset) {
+  bool watchMode = SystemProperties::GetDeviceType() == DeviceType::WATCH;
+  RefPtr<RenderNode> stickyItem = GetStickyItem();
+  if (stickyItem) {
+    RefPtr<RenderListItem> listItem =
+        RenderListItem::GetRenderListItem(stickyItem);
+    if (listItem && listItem->GetSticky()) {
+      listItem->SetVisible(true);
+      listItem->SetRedraw(watchMode);
+      listItem->SetPosition(offset + GetStickyItemOffset());
+      listItem->Paint(context, offset + GetStickyItemOffset());
+      listItem->SetRedraw(false);
     }
+    if (!watchMode) {
+      return;
+    }
+    RefPtr<RenderNode> stickyNext = GetStickyNext();
+    if (stickyNext) {
+      RefPtr<RenderListItem> listItemNext =
+          RenderListItem::GetRenderListItem(stickyNext);
+      if (listItemNext) {
+        if (listItem && listItem->GetStickyMode() == StickyMode::OPACITY) {
+          listItemNext->SetNearByOpacitySticky(true);
+        } else {
+          listItemNext->SetNearByOpacitySticky(false);
+        }
+        listItemNext->SetVisible(true);
+        listItemNext->SetRedraw(watchMode);
+        listItemNext->SetPosition(Offset());
+        listItemNext->Paint(context, offset + GetStickyNextOffset());
+        listItemNext->SetRedraw(false);
+      }
+    }
+  }
 }
 
 } // namespace OHOS::Ace

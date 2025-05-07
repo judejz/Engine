@@ -29,40 +29,38 @@ constexpr size_t DATA_MIN_SIZE = 2;
 } // namespace
 
 namespace Drawing {
-void NativeDrawingPointTest001(const uint8_t* data, size_t size)
-{
-    if (data == nullptr || size < DATA_MIN_SIZE) {
-        return;
-    }
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void NativeDrawingPointTest001(const uint8_t *data, size_t size) {
+  if (data == nullptr || size < DATA_MIN_SIZE) {
+    return;
+  }
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    float x = GetObject<float>();
-    float y = GetObject<float>();
+  float x = GetObject<float>();
+  float y = GetObject<float>();
 
-    OH_Drawing_Point* point = OH_Drawing_PointCreate(x, y);
+  OH_Drawing_Point *point = OH_Drawing_PointCreate(x, y);
 
-    OH_Drawing_PointGetX(point, &x);
-    OH_Drawing_PointGetX(nullptr, &x);
+  OH_Drawing_PointGetX(point, &x);
+  OH_Drawing_PointGetX(nullptr, &x);
 
-    OH_Drawing_PointGetY(point, &y);
-    OH_Drawing_PointGetY(nullptr, &y);
+  OH_Drawing_PointGetY(point, &y);
+  OH_Drawing_PointGetY(nullptr, &y);
 
-    OH_Drawing_PointSet(point, x, y);
-    OH_Drawing_PointSet(nullptr, x, y);
+  OH_Drawing_PointSet(point, x, y);
+  OH_Drawing_PointSet(nullptr, x, y);
 
-    OH_Drawing_PointDestroy(point);
+  OH_Drawing_PointDestroy(point);
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeDrawingPointTest001(data, size);
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::NativeDrawingPointTest001(data, size);
 
-    return 0;
+  return 0;
 }

@@ -15,9 +15,9 @@
 #ifndef RENDER_SERVICE_CLIENT_CORE_MODIFIER_RS_MODIFIER_MANAGER_MAP_H
 #define RENDER_SERVICE_CLIENT_CORE_MODIFIER_RS_MODIFIER_MANAGER_MAP_H
 
+#include <memory>
 #include <mutex>
 #include <unordered_map>
-#include <memory>
 
 #include "common/rs_macros.h"
 
@@ -27,21 +27,22 @@ class RSModifierManager;
 
 class RSC_EXPORT RSModifierManagerMap final {
 public:
-    ~RSModifierManagerMap() = default;
-    static std::shared_ptr<RSModifierManagerMap>& Instance();
+  ~RSModifierManagerMap() = default;
+  static std::shared_ptr<RSModifierManagerMap> &Instance();
 
-    const std::shared_ptr<RSModifierManager>& GetModifierManager(const int32_t id);
+  const std::shared_ptr<RSModifierManager> &
+  GetModifierManager(const int32_t id);
 
 private:
-    RSModifierManagerMap() = default;
-    RSModifierManagerMap(const RSModifierManagerMap&) = delete;
-    RSModifierManagerMap(const RSModifierManagerMap&&) = delete;
-    RSModifierManagerMap& operator=(const RSModifierManagerMap&) = delete;
-    RSModifierManagerMap& operator=(const RSModifierManagerMap&&) = delete;
+  RSModifierManagerMap() = default;
+  RSModifierManagerMap(const RSModifierManagerMap &) = delete;
+  RSModifierManagerMap(const RSModifierManagerMap &&) = delete;
+  RSModifierManagerMap &operator=(const RSModifierManagerMap &) = delete;
+  RSModifierManagerMap &operator=(const RSModifierManagerMap &&) = delete;
 
-    std::mutex mutex_;
-    std::unordered_map<int32_t, std::shared_ptr<RSModifierManager>> managerMap_;
-    static std::shared_ptr<RSModifierManagerMap> instance_;
+  std::mutex mutex_;
+  std::unordered_map<int32_t, std::shared_ptr<RSModifierManager>> managerMap_;
+  static std::shared_ptr<RSModifierManagerMap> instance_;
 };
 } // namespace Rosen
 } // namespace OHOS

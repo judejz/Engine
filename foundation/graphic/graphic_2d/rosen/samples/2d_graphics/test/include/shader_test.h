@@ -29,19 +29,18 @@ namespace Rosen {
 namespace Drawing {
 class ShaderTest {
 public:
-    using TestFunc = std::function<void(Canvas&, uint32_t, uint32_t)>;
-    inline static ShaderTest& GetInstance()
-    {
-        static ShaderTest shaderTestCase;
-        return shaderTestCase;
-    }
+  using TestFunc = std::function<void(Canvas &, uint32_t, uint32_t)>;
+  inline static ShaderTest &GetInstance() {
+    static ShaderTest shaderTestCase;
+    return shaderTestCase;
+  }
 
-    static void TestDrawShader(Canvas& canvas, uint32_t width, uint32_t height);
-    std::vector<TestFunc> ShaderTestCase();
+  static void TestDrawShader(Canvas &canvas, uint32_t width, uint32_t height);
+  std::vector<TestFunc> ShaderTestCase();
 
 private:
-    ShaderTest() = default;
-    virtual ~ShaderTest() = default;
+  ShaderTest() = default;
+  virtual ~ShaderTest() = default;
 };
 } // namespace Drawing
 } // namespace Rosen

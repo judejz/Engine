@@ -38,235 +38,238 @@ constexpr Dimension ICON_SIZE = 24.0_vp;
 constexpr Dimension ICON_PADDING = 2.0_vp;
 
 using CommonCallback = std::function<void()>;
-using StartHandleMoveCallback =
-    std::function<void(int32_t end, const Offset&, const std::function<void(const Offset&)>&, bool isSingleHandle)>;
+using StartHandleMoveCallback = std::function<void(
+    int32_t end, const Offset &, const std::function<void(const Offset &)> &,
+    bool isSingleHandle)>;
 using EndHandleMoveCallback =
-    std::function<void(int32_t start, const Offset&, const std::function<void(const Offset&)>&)>;
-using CopyAllCallback = std::function<void(const std::function<void(const Offset&, const Offset&)>&)>;
+    std::function<void(int32_t start, const Offset &,
+                       const std::function<void(const Offset &)> &)>;
+using CopyAllCallback = std::function<void(
+    const std::function<void(const Offset &, const Offset &)> &)>;
 
 class TextOverlayComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(TextOverlayComponent, SoleChildComponent)
+  DECLARE_ACE_TYPE(TextOverlayComponent, SoleChildComponent)
 
 public:
-    TextOverlayComponent(
-        const RefPtr<ThemeManager>& themeManager, const RefPtr<AccessibilityManager>& accessibilityManager);
-    ~TextOverlayComponent() override = default;
+  TextOverlayComponent(
+      const RefPtr<ThemeManager> &themeManager,
+      const RefPtr<AccessibilityManager> &accessibilityManager);
+  ~TextOverlayComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void InitThemeStyle(const RefPtr<ThemeManager>& themeManager);
-    RefPtr<Component> BuildChild(
-        bool isSingleHandle, bool hasToolBar, bool hasMenu, bool hasIcon, bool hasAnimation = true);
-    RefPtr<Component> BuildToolBar(bool isSingleHandle, bool hasToolBar, bool hasMenu, bool hasIcon, bool hasAnimation);
+  void InitThemeStyle(const RefPtr<ThemeManager> &themeManager);
+  RefPtr<Component> BuildChild(bool isSingleHandle, bool hasToolBar,
+                               bool hasMenu, bool hasIcon,
+                               bool hasAnimation = true);
+  RefPtr<Component> BuildToolBar(bool isSingleHandle, bool hasToolBar,
+                                 bool hasMenu, bool hasIcon, bool hasAnimation);
 
-    void SetWeakTextField(const WeakPtr<RenderTextField>& weakTextField);
-    const WeakPtr<RenderTextField>& GetWeakTextField() const;
+  void SetWeakTextField(const WeakPtr<RenderTextField> &weakTextField);
+  const WeakPtr<RenderTextField> &GetWeakTextField() const;
 
-    void SetWeakText(const WeakPtr<RenderText>& weakText);
-    const WeakPtr<RenderText>& GetWeakText() const;
+  void SetWeakText(const WeakPtr<RenderText> &weakText);
+  const WeakPtr<RenderText> &GetWeakText() const;
 
-    void SetWeakImage(const WeakPtr<RenderImage>& weakImage);
-    const WeakPtr<RenderImage>& GetWeakImage() const;
+  void SetWeakImage(const WeakPtr<RenderImage> &weakImage);
+  const WeakPtr<RenderImage> &GetWeakImage() const;
 
 #ifdef WEB_SUPPORTED
-    void SetWeakWeb(const WeakPtr<RenderWeb>& weakWeb);
-    const WeakPtr<RenderWeb>& GetWeakWeb() const;
+  void SetWeakWeb(const WeakPtr<RenderWeb> &weakWeb);
+  const WeakPtr<RenderWeb> &GetWeakWeb() const;
 #endif
 
-    bool HasMoreButton() const;
+  bool HasMoreButton() const;
 
-    void SetIsPassword(bool isPassword);
-    bool GetIsPassword() const;
+  void SetIsPassword(bool isPassword);
+  bool GetIsPassword() const;
 
-    void SetIsSingleHandle(bool isSingleHandle);
-    bool GetIsSingleHandle() const;
+  void SetIsSingleHandle(bool isSingleHandle);
+  bool GetIsSingleHandle() const;
 
-    void SetLineHeight(double lineHeight);
-    double GetLineHeight() const;
+  void SetLineHeight(double lineHeight);
+  double GetLineHeight() const;
 
-    void SetStartHandleHeight(double startHandleHeight);
-    const std::optional<double>& GetStartHandleHeight() const;
+  void SetStartHandleHeight(double startHandleHeight);
+  const std::optional<double> &GetStartHandleHeight() const;
 
-    void SetEndHandleHeight(double endHandleHeight);
-    const std::optional<double>& GetEndHandleHeight() const;
+  void SetEndHandleHeight(double endHandleHeight);
+  const std::optional<double> &GetEndHandleHeight() const;
 
-    void SetClipRect(const Rect& clipRect);
-    const Rect& GetClipRect() const;
+  void SetClipRect(const Rect &clipRect);
+  const Rect &GetClipRect() const;
 
-    void SetHandleColor(const Color& handleColor);
-    const Color& GetHandleColor() const;
+  void SetHandleColor(const Color &handleColor);
+  const Color &GetHandleColor() const;
 
-    void SetHandleColorInner(const Color& handleColorInner);
-    const Color& GetHandleColorInner() const;
+  void SetHandleColorInner(const Color &handleColorInner);
+  const Color &GetHandleColorInner() const;
 
-    void SetHandleDiameter(const Dimension& handleDiameter);
-    const Dimension& GetHandleDiameter() const;
+  void SetHandleDiameter(const Dimension &handleDiameter);
+  const Dimension &GetHandleDiameter() const;
 
-    void SetHandleDiameterInner(const Dimension& handleDiameterInner);
-    const Dimension& GetHandleDiameterInner() const;
+  void SetHandleDiameterInner(const Dimension &handleDiameterInner);
+  const Dimension &GetHandleDiameterInner() const;
 
-    void SetMenuSpacingWithText(const Dimension& menuSpacingWithText);
-    const Dimension& GetMenuSpacingWithText() const;
+  void SetMenuSpacingWithText(const Dimension &menuSpacingWithText);
+  const Dimension &GetMenuSpacingWithText() const;
 
-    void SetOnFocusChange(const std::function<void(bool, bool)>& onFocusChange);
-    const std::function<void(bool, bool)>& GetOnFocusChange() const;
+  void SetOnFocusChange(const std::function<void(bool, bool)> &onFocusChange);
+  const std::function<void(bool, bool)> &GetOnFocusChange() const;
 
-    void SetOnCut(const CommonCallback& onCut);
-    const CommonCallback& GetOnCut() const;
+  void SetOnCut(const CommonCallback &onCut);
+  const CommonCallback &GetOnCut() const;
 
-    void SetOnCopy(const CommonCallback& onCopy);
-    const CommonCallback& GetOnCopy() const;
+  void SetOnCopy(const CommonCallback &onCopy);
+  const CommonCallback &GetOnCopy() const;
 
-    void SetOnPaste(const CommonCallback& onPaste);
-    const CommonCallback& GetOnPaste() const;
+  void SetOnPaste(const CommonCallback &onPaste);
+  const CommonCallback &GetOnPaste() const;
 
-    void SetOnCopyAll(const CopyAllCallback& onCopyAll);
-    const CopyAllCallback& GetOnCopyAll() const;
+  void SetOnCopyAll(const CopyAllCallback &onCopyAll);
+  const CopyAllCallback &GetOnCopyAll() const;
 
-    void SetCutButtonMarker(const EventMarker& cutButtonMarker);
-    const EventMarker& GetCutButtonMarker() const;
+  void SetCutButtonMarker(const EventMarker &cutButtonMarker);
+  const EventMarker &GetCutButtonMarker() const;
 
-    void SetCopyButtonMarker(const EventMarker& copyButtonMarker);
-    const EventMarker& GetCopyButtonMarker() const;
+  void SetCopyButtonMarker(const EventMarker &copyButtonMarker);
+  const EventMarker &GetCopyButtonMarker() const;
 
-    void SetPasteButtonMarker(const EventMarker& pasteButtonMarker);
-    const EventMarker& GetPasteButtonMarker() const;
+  void SetPasteButtonMarker(const EventMarker &pasteButtonMarker);
+  const EventMarker &GetPasteButtonMarker() const;
 
-    void SetCopyAllButtonMarker(const EventMarker& copyAllButtonMarker);
-    const EventMarker& GetCopyAllButtonMarker() const;
+  void SetCopyAllButtonMarker(const EventMarker &copyAllButtonMarker);
+  const EventMarker &GetCopyAllButtonMarker() const;
 
-    void SetMoreButtonMarker(const EventMarker& moreButtonMarker);
-    const EventMarker& GetMoreButtonMarker() const;
+  void SetMoreButtonMarker(const EventMarker &moreButtonMarker);
+  const EventMarker &GetMoreButtonMarker() const;
 
-    void SetStartHandleOffset(const Offset& offset);
-    const Offset& GetStartHandleOffset() const;
+  void SetStartHandleOffset(const Offset &offset);
+  const Offset &GetStartHandleOffset() const;
 
-    void SetEndHandleOffset(const Offset& offset);
-    const Offset& GetEndHandleOffset() const;
+  void SetEndHandleOffset(const Offset &offset);
+  const Offset &GetEndHandleOffset() const;
 
-    void SetMouseOffset(const Offset& mouseOffset);
-    const Offset& GetMouseOffset() const;
+  void SetMouseOffset(const Offset &mouseOffset);
+  const Offset &GetMouseOffset() const;
 
-    void SetOnStartHandleMove(const StartHandleMoveCallback& onStartHandleMove);
-    const StartHandleMoveCallback& GetOnStartHandleMove() const;
+  void SetOnStartHandleMove(const StartHandleMoveCallback &onStartHandleMove);
+  const StartHandleMoveCallback &GetOnStartHandleMove() const;
 
-    void SetOnEndHandleMove(const EndHandleMoveCallback& onEndHandleMove);
-    const EndHandleMoveCallback& GetOnEndHandleMove() const;
+  void SetOnEndHandleMove(const EndHandleMoveCallback &onEndHandleMove);
+  const EndHandleMoveCallback &GetOnEndHandleMove() const;
 
-    void SetRealTextDirection(TextDirection realTextDirection);
-    TextDirection GetRealTextDirection() const;
+  void SetRealTextDirection(TextDirection realTextDirection);
+  TextDirection GetRealTextDirection() const;
 
-    void SetOptions(const std::vector<InputOption>& options);
-    const std::vector<InputOption>& GetOptions() const;
+  void SetOptions(const std::vector<InputOption> &options);
+  const std::vector<InputOption> &GetOptions() const;
 
-    void SetImageFill(const std::optional<Color>& imageFill);
-    void SetOptionsClickMarker(const EventMarker& onOptionsClick);
-    void SetTranslateButtonMarker(const EventMarker& onTranslate);
-    void SetShareButtonMarker(const EventMarker& onShare);
-    void SetSearchButtonMarker(const EventMarker& onSearch);
-    void SetPopOverlay(const CommonCallback& popOverlay);
-    void SetContext(const WeakPtr<PipelineContext>& context);
-    void SetShowOption(const TweenOption& tweenOption);
-    void SetHideOption(const TweenOption& tweenOption);
+  void SetImageFill(const std::optional<Color> &imageFill);
+  void SetOptionsClickMarker(const EventMarker &onOptionsClick);
+  void SetTranslateButtonMarker(const EventMarker &onTranslate);
+  void SetShareButtonMarker(const EventMarker &onShare);
+  void SetSearchButtonMarker(const EventMarker &onSearch);
+  void SetPopOverlay(const CommonCallback &popOverlay);
+  void SetContext(const WeakPtr<PipelineContext> &context);
+  void SetShowOption(const TweenOption &tweenOption);
+  void SetHideOption(const TweenOption &tweenOption);
 
-    void BuildMenuForDeclative(bool isSingleHandle);
-    void AddOptionForMenu();
+  void BuildMenuForDeclative(bool isSingleHandle);
+  void AddOptionForMenu();
 
-    void FirePopOverlay()
-    {
-        if (popOverlay_) {
-            popOverlay_();
-        }
+  void FirePopOverlay() {
+    if (popOverlay_) {
+      popOverlay_();
     }
+  }
 
-    const RefPtr<SelectPopupComponent>& GetMenu() const;
+  const RefPtr<SelectPopupComponent> &GetMenu() const;
 
-    void SetIsUsingMouse(bool isUsingMouse)
-    {
-        isUsingMouse_ = isUsingMouse;
-    }
+  void SetIsUsingMouse(bool isUsingMouse) { isUsingMouse_ = isUsingMouse; }
 
-    bool GetIsUsingMouse() const
-    {
-        return isUsingMouse_;
-    }
+  bool GetIsUsingMouse() const { return isUsingMouse_; }
 
-    void SetNeedCilpRect(bool needClipRect)
-    {
-        needClipRect_ = needClipRect;
-    }
+  void SetNeedCilpRect(bool needClipRect) { needClipRect_ = needClipRect; }
 
-    bool GetNeedCilpRect() const
-    {
-        return needClipRect_;
-    }
+  bool GetNeedCilpRect() const { return needClipRect_; }
 
 private:
-    RefPtr<ButtonComponent> BuildButton(const std::string& data, const EventMarker& onClick);
-    RefPtr<ButtonComponent> BuildMoreIconButton(bool hasMenu);
-    RefPtr<Component> BuildMenu(bool isSingleHandle = false);
-    RefPtr<OptionComponent> BuildMenuOption(const std::string& imageSrc, InternalResource::ResourceId resourceId,
-        const std::string& text, bool useResource);
-    RefPtr<Component> BuildAnimation(const RefPtr<Component>& child, bool hasAnimation);
-    void OnOptionClick(int32_t index);
-    void OnToolBarButtonClick(const EventMarker& marker, const std::string& eventName);
-    std::string GetSelectedText() const;
+  RefPtr<ButtonComponent> BuildButton(const std::string &data,
+                                      const EventMarker &onClick);
+  RefPtr<ButtonComponent> BuildMoreIconButton(bool hasMenu);
+  RefPtr<Component> BuildMenu(bool isSingleHandle = false);
+  RefPtr<OptionComponent>
+  BuildMenuOption(const std::string &imageSrc,
+                  InternalResource::ResourceId resourceId,
+                  const std::string &text, bool useResource);
+  RefPtr<Component> BuildAnimation(const RefPtr<Component> &child,
+                                   bool hasAnimation);
+  void OnOptionClick(int32_t index);
+  void OnToolBarButtonClick(const EventMarker &marker,
+                            const std::string &eventName);
+  std::string GetSelectedText() const;
 
-    WeakPtr<PipelineContext> context_;
-    WeakPtr<RenderTextField> weakTextField_;
-    WeakPtr<RenderText> weakText_;
-    WeakPtr<RenderImage> weakImage_;
+  WeakPtr<PipelineContext> context_;
+  WeakPtr<RenderTextField> weakTextField_;
+  WeakPtr<RenderText> weakText_;
+  WeakPtr<RenderImage> weakImage_;
 #ifdef WEB_SUPPORTED
-    WeakPtr<RenderWeb> weakWeb_;
+  WeakPtr<RenderWeb> weakWeb_;
 #endif
-    RefPtr<TextOverlayTheme> theme_;
-    RefPtr<SelectPopupComponent> menu_;
-    RefPtr<ThemeManager> themeManager_;
-    WeakPtr<AccessibilityManager> accessibilityManager_;
+  RefPtr<TextOverlayTheme> theme_;
+  RefPtr<SelectPopupComponent> menu_;
+  RefPtr<ThemeManager> themeManager_;
+  WeakPtr<AccessibilityManager> accessibilityManager_;
 
-    bool hasMoreButton_ = false;
-    bool isPassword_ = false;
-    bool isSingleHandle_ = false;
-    double lineHeight_ = 0.0;
-    std::optional<double> startHandleHeight_;
-    std::optional<double> endHandleHeight_;
-    Rect clipRect_;
-    Color handleColor_;
-    Color handleColorInner_;
-    std::optional<Color> imageFill_;
-    Dimension handleDiameter_;
-    Dimension handleDiameterInner_;
-    Dimension menuSpacingWithText_;
-    Offset startHandleOffset_;
-    Offset endHandleOffset_;
-    Offset mouseOffset_;
-    TextDirection realTextDirection_ = TextDirection::LTR;
-    ComposeId innerComposeId_;
-    ComposeId outerComposeId_;
+  bool hasMoreButton_ = false;
+  bool isPassword_ = false;
+  bool isSingleHandle_ = false;
+  double lineHeight_ = 0.0;
+  std::optional<double> startHandleHeight_;
+  std::optional<double> endHandleHeight_;
+  Rect clipRect_;
+  Color handleColor_;
+  Color handleColorInner_;
+  std::optional<Color> imageFill_;
+  Dimension handleDiameter_;
+  Dimension handleDiameterInner_;
+  Dimension menuSpacingWithText_;
+  Offset startHandleOffset_;
+  Offset endHandleOffset_;
+  Offset mouseOffset_;
+  TextDirection realTextDirection_ = TextDirection::LTR;
+  ComposeId innerComposeId_;
+  ComposeId outerComposeId_;
 
-    CommonCallback popOverlay_;
-    CommonCallback onCut_;
-    CommonCallback onCopy_;
-    CommonCallback onPaste_;
-    CopyAllCallback onCopyAll_;
-    StartHandleMoveCallback onStartHandleMove_;
-    EndHandleMoveCallback onEndHandleMove_;
-    std::function<void(bool, bool)> onFocusChange_;
+  CommonCallback popOverlay_;
+  CommonCallback onCut_;
+  CommonCallback onCopy_;
+  CommonCallback onPaste_;
+  CopyAllCallback onCopyAll_;
+  StartHandleMoveCallback onStartHandleMove_;
+  EndHandleMoveCallback onEndHandleMove_;
+  std::function<void(bool, bool)> onFocusChange_;
 
-    EventMarker optionsClickMarker_;
-    EventMarker translateButtonMarker_;
-    EventMarker shareButtonMarker_;
-    EventMarker searchButtonMarker_;
-    EventMarker cutButtonMarker_ = BackEndEventManager<void()>::GetInstance().GetAvailableMarker();
-    EventMarker copyButtonMarker_ = BackEndEventManager<void()>::GetInstance().GetAvailableMarker();
-    EventMarker pasteButtonMarker_ = BackEndEventManager<void()>::GetInstance().GetAvailableMarker();
-    EventMarker copyAllButtonMarker_ = BackEndEventManager<void()>::GetInstance().GetAvailableMarker();
-    EventMarker moreButtonMarker_ = BackEndEventManager<void()>::GetInstance().GetAvailableMarker();
+  EventMarker optionsClickMarker_;
+  EventMarker translateButtonMarker_;
+  EventMarker shareButtonMarker_;
+  EventMarker searchButtonMarker_;
+  EventMarker cutButtonMarker_ =
+      BackEndEventManager<void()>::GetInstance().GetAvailableMarker();
+  EventMarker copyButtonMarker_ =
+      BackEndEventManager<void()>::GetInstance().GetAvailableMarker();
+  EventMarker pasteButtonMarker_ =
+      BackEndEventManager<void()>::GetInstance().GetAvailableMarker();
+  EventMarker copyAllButtonMarker_ =
+      BackEndEventManager<void()>::GetInstance().GetAvailableMarker();
+  EventMarker moreButtonMarker_ =
+      BackEndEventManager<void()>::GetInstance().GetAvailableMarker();
 
-    std::vector<InputOption> options_; // Options for menu.
-    bool isUsingMouse_ = false;
-    bool needClipRect_ = true;
+  std::vector<InputOption> options_; // Options for menu.
+  bool isUsingMouse_ = false;
+  bool needClipRect_ = true;
 };
 
 } // namespace OHOS::Ace

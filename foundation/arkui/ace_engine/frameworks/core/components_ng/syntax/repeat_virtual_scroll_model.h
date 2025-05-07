@@ -29,23 +29,29 @@ namespace OHOS::Ace {
 
 class ACE_EXPORT RepeatVirtualScrollModel {
 public:
-    RepeatVirtualScrollModel() = default;
-    virtual ~RepeatVirtualScrollModel() = default;
+  RepeatVirtualScrollModel() = default;
+  virtual ~RepeatVirtualScrollModel() = default;
 
-    static RepeatVirtualScrollModel* GetInstance();
-    virtual void Create(
-        uint32_t totalCount,
-        const std::map<std::string, std::pair<bool, uint32_t>>& templateCachedCountMap,
-        const std::function<void(uint32_t forIndex)>& onCreateNode,
-        const std::function<void(const std::string& fromKey, uint32_t forIndex)>& onUpdateNode,
-        const std::function<std::list<std::string>(uint32_t from, uint32_t to)>& onGetKeys4Range,
-        const std::function<std::list<std::string>(uint32_t from, uint32_t to)>& onGetTypes4Range,
-        const std::function<void(int32_t from, int32_t to)>& onSetActiveRange) = 0;
-    virtual void UpdateRenderState(uint32_t totalCount, bool visibleItemsChanged) = 0;
-    virtual void OnMove(std::function<void(int32_t, int32_t)>&& onMove) = 0;
+  static RepeatVirtualScrollModel *GetInstance();
+  virtual void Create(
+      uint32_t totalCount,
+      const std::map<std::string, std::pair<bool, uint32_t>>
+          &templateCachedCountMap,
+      const std::function<void(uint32_t forIndex)> &onCreateNode,
+      const std::function<void(const std::string &fromKey, uint32_t forIndex)>
+          &onUpdateNode,
+      const std::function<std::list<std::string>(uint32_t from, uint32_t to)>
+          &onGetKeys4Range,
+      const std::function<std::list<std::string>(uint32_t from, uint32_t to)>
+          &onGetTypes4Range,
+      const std::function<void(int32_t from, int32_t to)>
+          &onSetActiveRange) = 0;
+  virtual void UpdateRenderState(uint32_t totalCount,
+                                 bool visibleItemsChanged) = 0;
+  virtual void OnMove(std::function<void(int32_t, int32_t)> &&onMove) = 0;
 
 private:
-    static std::unique_ptr<RepeatVirtualScrollModel> instance_;
+  static std::unique_ptr<RepeatVirtualScrollModel> instance_;
 };
 } // namespace OHOS::Ace
 

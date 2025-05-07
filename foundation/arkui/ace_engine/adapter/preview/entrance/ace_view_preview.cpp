@@ -28,82 +28,83 @@
 #include "core/image/image_cache.h"
 
 namespace OHOS::Ace::Platform {
-AceViewPreview* AceViewPreview::CreateView(int32_t instanceId, bool useCurrentEventRunner, bool usePlatformThread)
-{
-    auto* aceView =
-        new AceViewPreview(instanceId, ThreadModelImpl::CreateThreadModel(useCurrentEventRunner, !usePlatformThread,
-            !SystemProperties::GetRosenBackendEnabled()));
-    if (aceView != nullptr) {
-        aceView->IncRefCount();
-    }
-    return aceView;
+AceViewPreview *AceViewPreview::CreateView(int32_t instanceId,
+                                           bool useCurrentEventRunner,
+                                           bool usePlatformThread) {
+  auto *aceView = new AceViewPreview(
+      instanceId, ThreadModelImpl::CreateThreadModel(
+                      useCurrentEventRunner, !usePlatformThread,
+                      !SystemProperties::GetRosenBackendEnabled()));
+  if (aceView != nullptr) {
+    aceView->IncRefCount();
+  }
+  return aceView;
 }
 
-AceViewPreview::AceViewPreview(int32_t instanceId, std::unique_ptr<ThreadModelImpl> threadModelImpl)
-    : instanceId_(instanceId), threadModelImpl_(std::move(threadModelImpl))
-{}
+AceViewPreview::AceViewPreview(int32_t instanceId,
+                               std::unique_ptr<ThreadModelImpl> threadModelImpl)
+    : instanceId_(instanceId), threadModelImpl_(std::move(threadModelImpl)) {}
 
-void AceViewPreview::NotifySurfaceChanged(int32_t width, int32_t height,
-    WindowSizeChangeReason type, const std::shared_ptr<Rosen::RSTransaction>& rsTransaction)
-{
-    width_ = width;
-    height_ = height;
-    CHECK_NULL_VOID(viewChangeCallback_);
-    viewChangeCallback_(width, height, type, rsTransaction);
+void AceViewPreview::NotifySurfaceChanged(
+    int32_t width, int32_t height, WindowSizeChangeReason type,
+    const std::shared_ptr<Rosen::RSTransaction> &rsTransaction) {
+  width_ = width;
+  height_ = height;
+  CHECK_NULL_VOID(viewChangeCallback_);
+  viewChangeCallback_(width, height, type, rsTransaction);
 }
 
-bool AceViewPreview::HandleMouseEvent(const MouseEvent& mouseEvent)
-{
-    int32_t eventID = mouseEvent.GetId();
-    auto markProcess = [eventID]() {};
-    mouseEventCallback_(mouseEvent, markProcess, nullptr);
-    return true;
+bool AceViewPreview::HandleMouseEvent(const MouseEvent &mouseEvent) {
+  int32_t eventID = mouseEvent.GetId();
+  auto markProcess = [eventID]() {};
+  mouseEventCallback_(mouseEvent, markProcess, nullptr);
+  return true;
 }
 
-bool AceViewPreview::HandleAxisEvent(const AxisEvent& axisEvent)
-{
-    int32_t eventID = axisEvent.id;
-    auto markProcess = [eventID]() {};
-    axisEventCallback_(axisEvent, markProcess, nullptr);
-    return true;
+bool AceViewPreview::HandleAxisEvent(const AxisEvent &axisEvent) {
+  int32_t eventID = axisEvent.id;
+  auto markProcess = [eventID]() {};
+  axisEventCallback_(axisEvent, markProcess, nullptr);
+  return true;
 }
 
-bool AceViewPreview::HandleTouchEvent(const TouchEvent& touchEvent)
-{
-    if (touchEvent.type == TouchType::UNKNOWN) {
-        LOGW("Unknown event.");
-        return false;
-    }
-    CHECK_NULL_RETURN(touchEventCallback_, true);
-    auto event = touchEvent.UpdatePointers();
-    touchEventCallback_(event, nullptr, nullptr);
-    return true;
+bool AceViewPreview::HandleTouchEvent(const TouchEvent &touchEvent) {
+  if (touchEvent.type == TouchType::UNKNOWN) {
+    LOGW("Unknown event.");
+    return false;
+  }
+  CHECK_NULL_RETURN(touchEventCallback_, true);
+  auto event = touchEvent.UpdatePointers();
+  touchEventCallback_(event, nullptr, nullptr);
+  return true;
 }
 
-std::unique_ptr<DrawDelegate> AceViewPreview::GetDrawDelegate()
-{
-    auto drawDelegate = std::make_unique<DrawDelegate>();
+std::unique_ptr<DrawDelegate> AceViewPreview::GetDrawDelegate() {
+  auto drawDelegate = std::make_unique<DrawDelegate>();
 
 #ifdef ENABLE_ROSEN_BACKEND
-    drawDelegate->SetDrawRSFrameCallback([](std::shared_ptr<Rosen::RSNode>& node, const Rect& rect) {});
+  drawDelegate->SetDrawRSFrameCallback(
+      [](std::shared_ptr<Rosen::RSNode> &node, const Rect &rect) {});
 #else
-    drawDelegate->SetDrawFrameCallback([this](RefPtr<Flutter::Layer>& layer, const Rect& dirty) {
+  drawDelegate->SetDrawFrameCallback(
+      [this](RefPtr<Flutter::Layer> &layer, const Rect &dirty) {
         if (!layer) {
-            return;
+          return;
         }
-        RefPtr<Flutter::FlutterSceneBuilder> flutterSceneBuilder = AceType::MakeRefPtr<Flutter::FlutterSceneBuilder>();
+        RefPtr<Flutter::FlutterSceneBuilder> flutterSceneBuilder =
+            AceType::MakeRefPtr<Flutter::FlutterSceneBuilder>();
         layer->AddToScene(*flutterSceneBuilder, 0.0, 0.0);
         auto scene_ = flutterSceneBuilder->Build();
         if (!flutter::UIDartState::Current()) {
-            return;
+          return;
         }
         auto window = flutter::UIDartState::Current()->window();
         if (window != nullptr && window->client() != nullptr) {
-            window->client()->Render(scene_.get());
+          window->client()->Render(scene_.get());
         }
-    });
+      });
 #endif
 
-    return drawDelegate;
+  return drawDelegate;
 }
 } // namespace OHOS::Ace::Platform

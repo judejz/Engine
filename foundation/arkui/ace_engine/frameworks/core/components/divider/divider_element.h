@@ -21,7 +21,7 @@
 namespace OHOS::Ace {
 
 class DividerElement : public RenderElement {
-    DECLARE_ACE_TYPE(DividerElement, RenderElement);
+  DECLARE_ACE_TYPE(DividerElement, RenderElement);
 };
 
 } // namespace OHOS::Ace

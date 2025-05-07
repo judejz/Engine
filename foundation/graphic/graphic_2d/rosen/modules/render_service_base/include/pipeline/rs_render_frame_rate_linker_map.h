@@ -26,28 +26,36 @@ namespace Rosen {
 class RSRenderFrameRateLinker;
 class RSB_EXPORT RSRenderFrameRateLinkerMap final {
 public:
-    bool RegisterFrameRateLinker(const std::shared_ptr<RSRenderFrameRateLinker>& linkerPtr);
-    void UnregisterFrameRateLinker(FrameRateLinkerId id);
-    void FilterFrameRateLinkerByPid(pid_t pid);
-    std::shared_ptr<RSRenderFrameRateLinker> GetFrameRateLinker(FrameRateLinkerId id);
+  bool RegisterFrameRateLinker(
+      const std::shared_ptr<RSRenderFrameRateLinker> &linkerPtr);
+  void UnregisterFrameRateLinker(FrameRateLinkerId id);
+  void FilterFrameRateLinkerByPid(pid_t pid);
+  std::shared_ptr<RSRenderFrameRateLinker>
+  GetFrameRateLinker(FrameRateLinkerId id);
 
-    const std::unordered_map<FrameRateLinkerId, std::shared_ptr<RSRenderFrameRateLinker>>& Get() const
-    {
-        return frameRateLinkerMap_;
-    }
-private:
-    explicit RSRenderFrameRateLinkerMap();
-    ~RSRenderFrameRateLinkerMap() = default;
-    RSRenderFrameRateLinkerMap(const RSRenderFrameRateLinkerMap&) = delete;
-    RSRenderFrameRateLinkerMap(const RSRenderFrameRateLinkerMap&&) = delete;
-    RSRenderFrameRateLinkerMap& operator=(const RSRenderFrameRateLinkerMap&) = delete;
-    RSRenderFrameRateLinkerMap& operator=(const RSRenderFrameRateLinkerMap&&) = delete;
+  const std::unordered_map<FrameRateLinkerId,
+                           std::shared_ptr<RSRenderFrameRateLinker>> &
+  Get() const {
+    return frameRateLinkerMap_;
+  }
 
 private:
-    std::unordered_map<FrameRateLinkerId, std::shared_ptr<RSRenderFrameRateLinker>> frameRateLinkerMap_;
+  explicit RSRenderFrameRateLinkerMap();
+  ~RSRenderFrameRateLinkerMap() = default;
+  RSRenderFrameRateLinkerMap(const RSRenderFrameRateLinkerMap &) = delete;
+  RSRenderFrameRateLinkerMap(const RSRenderFrameRateLinkerMap &&) = delete;
+  RSRenderFrameRateLinkerMap &
+  operator=(const RSRenderFrameRateLinkerMap &) = delete;
+  RSRenderFrameRateLinkerMap &
+  operator=(const RSRenderFrameRateLinkerMap &&) = delete;
 
-    friend class RSContext;
-    friend class RSMainThread;
+private:
+  std::unordered_map<FrameRateLinkerId,
+                     std::shared_ptr<RSRenderFrameRateLinker>>
+      frameRateLinkerMap_;
+
+  friend class RSContext;
+  friend class RSMainThread;
 };
 } // namespace Rosen
 } // namespace OHOS

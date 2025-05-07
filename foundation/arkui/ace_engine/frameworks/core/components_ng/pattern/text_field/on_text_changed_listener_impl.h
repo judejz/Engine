@@ -24,48 +24,55 @@ namespace OHOS::Ace::NG {
 
 class OnTextChangedListenerImpl : public MiscServices::OnTextChangedListener {
 public:
-    explicit OnTextChangedListenerImpl(const WeakPtr<TextInputClient>& pattern) : pattern_(pattern)
-    {
-        auto client = pattern_.Upgrade();
-        CHECK_NULL_VOID(client);
-        patternInstanceId_ = client->GetInstanceId();
-    }
-    ~OnTextChangedListenerImpl() override = default;
+  explicit OnTextChangedListenerImpl(const WeakPtr<TextInputClient> &pattern)
+      : pattern_(pattern) {
+    auto client = pattern_.Upgrade();
+    CHECK_NULL_VOID(client);
+    patternInstanceId_ = client->GetInstanceId();
+  }
+  ~OnTextChangedListenerImpl() override = default;
 
-    void InsertText(const std::u16string& text) override;
-    void DeleteBackward(int32_t length) override;
-    void DeleteForward(int32_t length) override;
-    void SetKeyboardStatus(bool status) override;
-    void SendKeyEventFromInputMethod(const MiscServices::KeyEvent& event) override;
-    void SendKeyboardStatus(const MiscServices::KeyboardStatus& keyboardStatus) override;
-    void NotifyKeyboardHeight(uint32_t height) override;
-    void SendFunctionKey(const MiscServices::FunctionKey& functionKey) override;
-    void MoveCursor(MiscServices::Direction direction) override;
-    void HandleSetSelection(int32_t start, int32_t end) override;
-    void HandleExtendAction(int32_t action) override;
-    void HandleSelect(int32_t keyCode, int32_t cursorMoveSkip) override;
-    std::u16string GetLeftTextOfCursor(int32_t number) override;
-    std::u16string GetRightTextOfCursor(int32_t number) override;
-    int32_t GetTextIndexAtCursor() override;
-    void NotifyPanelStatusInfo(const MiscServices::PanelStatusInfo& info) override;
-    static void AutoFillReceivePrivateCommand(
-        const std::unordered_map<std::string, MiscServices::PrivateDataValue>& privateCommand,
-        const WeakPtr<TextInputClient>& pattern);
-    int32_t SetPreviewText(const std::u16string &text, const MiscServices::Range &range) override;
-    void FinishTextPreview() override;
-    int32_t ReceivePrivateCommand(
-        const std::unordered_map<std::string, MiscServices::PrivateDataValue> &privateCommand) override;
-
+  void InsertText(const std::u16string &text) override;
+  void DeleteBackward(int32_t length) override;
+  void DeleteForward(int32_t length) override;
+  void SetKeyboardStatus(bool status) override;
+  void
+  SendKeyEventFromInputMethod(const MiscServices::KeyEvent &event) override;
+  void SendKeyboardStatus(
+      const MiscServices::KeyboardStatus &keyboardStatus) override;
+  void NotifyKeyboardHeight(uint32_t height) override;
+  void SendFunctionKey(const MiscServices::FunctionKey &functionKey) override;
+  void MoveCursor(MiscServices::Direction direction) override;
+  void HandleSetSelection(int32_t start, int32_t end) override;
+  void HandleExtendAction(int32_t action) override;
+  void HandleSelect(int32_t keyCode, int32_t cursorMoveSkip) override;
+  std::u16string GetLeftTextOfCursor(int32_t number) override;
+  std::u16string GetRightTextOfCursor(int32_t number) override;
+  int32_t GetTextIndexAtCursor() override;
+  void
+  NotifyPanelStatusInfo(const MiscServices::PanelStatusInfo &info) override;
+  static void AutoFillReceivePrivateCommand(
+      const std::unordered_map<std::string, MiscServices::PrivateDataValue>
+          &privateCommand,
+      const WeakPtr<TextInputClient> &pattern);
+  int32_t SetPreviewText(const std::u16string &text,
+                         const MiscServices::Range &range) override;
+  void FinishTextPreview() override;
+  int32_t ReceivePrivateCommand(
+      const std::unordered_map<std::string, MiscServices::PrivateDataValue>
+          &privateCommand) override;
 
 private:
-    void PostTaskToUI(const std::function<void()>& task, const std::string& name);
-    void PostSyncTaskToUI(const std::function<void()>& task, const std::string& name);
-    void HandleKeyboardStatus(MiscServices::KeyboardStatus status);
-    void HandleFunctionKey(MiscServices::FunctionKey functionKey);
-    int32_t CheckPreviewTextParams(const std::u16string &text, const MiscServices::Range &range);
+  void PostTaskToUI(const std::function<void()> &task, const std::string &name);
+  void PostSyncTaskToUI(const std::function<void()> &task,
+                        const std::string &name);
+  void HandleKeyboardStatus(MiscServices::KeyboardStatus status);
+  void HandleFunctionKey(MiscServices::FunctionKey functionKey);
+  int32_t CheckPreviewTextParams(const std::u16string &text,
+                                 const MiscServices::Range &range);
 
-    WeakPtr<TextInputClient> pattern_;
-    int32_t patternInstanceId_ = -1;
+  WeakPtr<TextInputClient> pattern_;
+  int32_t patternInstanceId_ = -1;
 };
 
 } // namespace OHOS::Ace::NG

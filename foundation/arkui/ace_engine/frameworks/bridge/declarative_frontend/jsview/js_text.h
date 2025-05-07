@@ -28,101 +28,100 @@ namespace OHOS::Ace::Framework {
 
 class JSText : public JSContainerBase {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void SetWidth(const JSCallbackInfo& info);
-    static void SetHeight(const JSCallbackInfo& info);
-    static void SetFont(const JSCallbackInfo& info);
-    static void GetFontInfo(const JSCallbackInfo& info, Font& font);
-    static void SetFontSize(const JSCallbackInfo& info);
-    static void SetFontWeight(const JSCallbackInfo& info);
-    static void SetMinFontScale(const JSCallbackInfo& info);
-    static void SetMaxFontScale(const JSCallbackInfo& info);
-    static void SetTextColor(const JSCallbackInfo& info);
-    static void SetTextShadow(const JSCallbackInfo& info);
-    static void SetTextOverflow(const JSCallbackInfo& info);
-    static void SetMaxLines(const JSCallbackInfo& info);
-    static void SetTextIndent(const JSCallbackInfo& info);
-    static void SetFontStyle(int32_t value);
-    static void SetAlign(const JSCallbackInfo& info);
-    static void SetTextAlign(int32_t value);
-    static void SetLineHeight(const JSCallbackInfo& info);
-    static void SetLineSpacing(const JSCallbackInfo& info);
-    static void SetFontFamily(const JSCallbackInfo& info);
-    static void SetMinFontSize(const JSCallbackInfo& info);
-    static void SetMaxFontSize(const JSCallbackInfo& info);
-    static void SetLetterSpacing(const JSCallbackInfo& info);
-    static void SetWordBreak(const JSCallbackInfo& info);
-    static void SetLineBreakStrategy(const JSCallbackInfo& info);
-    static void SetTextSelection(const JSCallbackInfo& info);
-    static void SetEllipsisMode(const JSCallbackInfo& info);
-    static void SetTextSelectableMode(const JSCallbackInfo& info);
-    static void SetTextCase(int32_t value);
-    static void SetBaselineOffset(const JSCallbackInfo& info);
-    static void SetDecoration(const JSCallbackInfo& info);
-    static void SetCopyOption(const JSCallbackInfo& info);
-    static void SetOnCopy(const JSCallbackInfo& info);
-    static void SetHeightAdaptivePolicy(int32_t value);
-    static void JsOnClick(const JSCallbackInfo& info);
-    static void JsOnClickWithoutNGBUILD(const JSCallbackInfo& info);
-    static void JsRemoteMessage(const JSCallbackInfo& info);
-    static void JsOnDragStart(const JSCallbackInfo& info);
-    static void JsOnDragEnter(const JSCallbackInfo& info);
-    static void JsOnDragMove(const JSCallbackInfo& info);
-    static void JsOnDragLeave(const JSCallbackInfo& info);
-    static void JsOnDrop(const JSCallbackInfo& info);
-    static void JsFocusable(const JSCallbackInfo& info);
-    static void JsDraggable(const JSCallbackInfo& info);
-    static void JsEnableDataDetector(const JSCallbackInfo& info);
-    static void JsDataDetectorConfig(const JSCallbackInfo& info);
-    static void BindSelectionMenu(const JSCallbackInfo& info);
-    static void SetOnTextSelectionChange(const JSCallbackInfo& info);
-    static void ParseMenuParam(
-        const JSCallbackInfo& info, const JSRef<JSObject>& menuOptions, NG::SelectMenuParam& menuParam);
-    static void JsClip(const JSCallbackInfo& info);
-    static void SetForegroundColor(const JSCallbackInfo& info);
-    static void SetFontFeature(const JSCallbackInfo &info);
-    static void EditMenuOptions(const JSCallbackInfo& info);
-    static void JsResponseRegion(const JSCallbackInfo& info);
-    static void SetHalfLeading(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void SetWidth(const JSCallbackInfo &info);
+  static void SetHeight(const JSCallbackInfo &info);
+  static void SetFont(const JSCallbackInfo &info);
+  static void GetFontInfo(const JSCallbackInfo &info, Font &font);
+  static void SetFontSize(const JSCallbackInfo &info);
+  static void SetFontWeight(const JSCallbackInfo &info);
+  static void SetMinFontScale(const JSCallbackInfo &info);
+  static void SetMaxFontScale(const JSCallbackInfo &info);
+  static void SetTextColor(const JSCallbackInfo &info);
+  static void SetTextShadow(const JSCallbackInfo &info);
+  static void SetTextOverflow(const JSCallbackInfo &info);
+  static void SetMaxLines(const JSCallbackInfo &info);
+  static void SetTextIndent(const JSCallbackInfo &info);
+  static void SetFontStyle(int32_t value);
+  static void SetAlign(const JSCallbackInfo &info);
+  static void SetTextAlign(int32_t value);
+  static void SetLineHeight(const JSCallbackInfo &info);
+  static void SetLineSpacing(const JSCallbackInfo &info);
+  static void SetFontFamily(const JSCallbackInfo &info);
+  static void SetMinFontSize(const JSCallbackInfo &info);
+  static void SetMaxFontSize(const JSCallbackInfo &info);
+  static void SetLetterSpacing(const JSCallbackInfo &info);
+  static void SetWordBreak(const JSCallbackInfo &info);
+  static void SetLineBreakStrategy(const JSCallbackInfo &info);
+  static void SetTextSelection(const JSCallbackInfo &info);
+  static void SetEllipsisMode(const JSCallbackInfo &info);
+  static void SetTextSelectableMode(const JSCallbackInfo &info);
+  static void SetTextCase(int32_t value);
+  static void SetBaselineOffset(const JSCallbackInfo &info);
+  static void SetDecoration(const JSCallbackInfo &info);
+  static void SetCopyOption(const JSCallbackInfo &info);
+  static void SetOnCopy(const JSCallbackInfo &info);
+  static void SetHeightAdaptivePolicy(int32_t value);
+  static void JsOnClick(const JSCallbackInfo &info);
+  static void JsOnClickWithoutNGBUILD(const JSCallbackInfo &info);
+  static void JsRemoteMessage(const JSCallbackInfo &info);
+  static void JsOnDragStart(const JSCallbackInfo &info);
+  static void JsOnDragEnter(const JSCallbackInfo &info);
+  static void JsOnDragMove(const JSCallbackInfo &info);
+  static void JsOnDragLeave(const JSCallbackInfo &info);
+  static void JsOnDrop(const JSCallbackInfo &info);
+  static void JsFocusable(const JSCallbackInfo &info);
+  static void JsDraggable(const JSCallbackInfo &info);
+  static void JsEnableDataDetector(const JSCallbackInfo &info);
+  static void JsDataDetectorConfig(const JSCallbackInfo &info);
+  static void BindSelectionMenu(const JSCallbackInfo &info);
+  static void SetOnTextSelectionChange(const JSCallbackInfo &info);
+  static void ParseMenuParam(const JSCallbackInfo &info,
+                             const JSRef<JSObject> &menuOptions,
+                             NG::SelectMenuParam &menuParam);
+  static void JsClip(const JSCallbackInfo &info);
+  static void SetForegroundColor(const JSCallbackInfo &info);
+  static void SetFontFeature(const JSCallbackInfo &info);
+  static void EditMenuOptions(const JSCallbackInfo &info);
+  static void JsResponseRegion(const JSCallbackInfo &info);
+  static void SetHalfLeading(const JSCallbackInfo &info);
 
 private:
-    static RefPtr<TextComponentV2> GetComponent();
+  static RefPtr<TextComponentV2> GetComponent();
 };
 
 class JSTextController final : public Referenced {
 public:
-    JSTextController() = default;
-    ~JSTextController() override = default;
+  JSTextController() = default;
+  ~JSTextController() override = default;
 
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 
-    static void Constructor(const JSCallbackInfo& args)
-    {
-        auto controller = Referenced::MakeRefPtr<JSTextController>();
-        controller->IncRefCount();
-        args.SetReturnValue(Referenced::RawPtr(controller));
+  static void Constructor(const JSCallbackInfo &args) {
+    auto controller = Referenced::MakeRefPtr<JSTextController>();
+    controller->IncRefCount();
+    args.SetReturnValue(Referenced::RawPtr(controller));
+  }
+
+  static void Destructor(JSTextController *controller) {
+    if (controller != nullptr) {
+      controller->DecRefCount();
     }
+  }
 
-    static void Destructor(JSTextController* controller)
-    {
-        if (controller != nullptr) {
-            controller->DecRefCount();
-        }
-    }
+  void SetController(const RefPtr<TextControllerBase> &controller) {
+    controllerWeak_ = controller;
+  }
 
-    void SetController(const RefPtr<TextControllerBase>& controller)
-    {
-        controllerWeak_ = controller;
-    }
+  void CloseSelectionMenu();
 
-    void CloseSelectionMenu();
+  void SetStyledString(const JSCallbackInfo &info);
+  void GetLayoutManager(const JSCallbackInfo &args);
 
-    void SetStyledString(const JSCallbackInfo& info);
-    void GetLayoutManager(const JSCallbackInfo& args);
 private:
-    WeakPtr<TextControllerBase> controllerWeak_;
-    ACE_DISALLOW_COPY_AND_MOVE(JSTextController);
+  WeakPtr<TextControllerBase> controllerWeak_;
+  ACE_DISALLOW_COPY_AND_MOVE(JSTextController);
 };
 
 } // namespace OHOS::Ace::Framework

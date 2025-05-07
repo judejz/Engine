@@ -28,51 +28,51 @@ class SkCanvas;
 namespace OHOS::Ace {
 
 class RenderSvgMask : public RenderSvgBase {
-    DECLARE_ACE_TYPE(RenderSvgMask, RenderSvgBase)
+  DECLARE_ACE_TYPE(RenderSvgMask, RenderSvgBase)
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    bool PrepareSelfAnimation(const RefPtr<SvgAnimate>& svgAnimate) override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  bool PrepareSelfAnimation(const RefPtr<SvgAnimate> &svgAnimate) override;
 #ifndef USE_ROSEN_DRAWING
-    virtual void PaintMaskLayer(SkCanvas* canvas, const Offset& offset, const Rect& paintRect) {}
+  virtual void PaintMaskLayer(SkCanvas *canvas, const Offset &offset,
+                              const Rect &paintRect) {}
 #else
-    virtual void PaintMaskLayer(RSCanvas* canvas, const Offset& offset, const Rect& paintRect) {}
+  virtual void PaintMaskLayer(RSCanvas *canvas, const Offset &offset,
+                              const Rect &paintRect) {}
 #endif
-    virtual void PaintMaskLayer(RenderContext& context, const Offset& offset, const Rect& paintRect) {}
+  virtual void PaintMaskLayer(RenderContext &context, const Offset &offset,
+                              const Rect &paintRect) {}
 
-    bool IsDefaultMaskUnits() const
-    {
-        return maskUnits_ == "objectBoundingBox";
-    }
+  bool IsDefaultMaskUnits() const { return maskUnits_ == "objectBoundingBox"; }
 
-    bool IsDefaultMaskContentUnits() const
-    {
-        // return true if content relative to svg
-        return maskContentUnits_ == "userSpaceOnUse";
-    }
+  bool IsDefaultMaskContentUnits() const {
+    // return true if content relative to svg
+    return maskContentUnits_ == "userSpaceOnUse";
+  }
 
-    void SetElementBounds(const Rect& bounds)
-    {
-        elementBounds_ = bounds;
-    }
+  void SetElementBounds(const Rect &bounds) { elementBounds_ = bounds; }
 
 protected:
-    double ParseUnitsAttr(const Dimension& attr, double value);
+  double ParseUnitsAttr(const Dimension &attr, double value);
 
-    Dimension x_ = Dimension(-0.1, DimensionUnit::PERCENT); // x-axis default value
-    Dimension y_ = Dimension(-0.1, DimensionUnit::PERCENT); // y-axis default value
-    Dimension height_ = Dimension(1.2, DimensionUnit::PERCENT); // masking area width default value
-    Dimension width_ = Dimension(1.2, DimensionUnit::PERCENT); // masking area height default  value
-    std::string maskUnits_ = "objectBoundingBox";
-    std::string maskContentUnits_ = "userSpaceOnUse";
-    Rect elementBounds_;
+  Dimension x_ =
+      Dimension(-0.1, DimensionUnit::PERCENT); // x-axis default value
+  Dimension y_ =
+      Dimension(-0.1, DimensionUnit::PERCENT); // y-axis default value
+  Dimension height_ = Dimension(
+      1.2, DimensionUnit::PERCENT); // masking area width default value
+  Dimension width_ = Dimension(
+      1.2, DimensionUnit::PERCENT); // masking area height default  value
+  std::string maskUnits_ = "objectBoundingBox";
+  std::string maskContentUnits_ = "userSpaceOnUse";
+  Rect elementBounds_;
 
 private:
-    void PrepareAnimations(const RefPtr<Component>& component);
-    bool SetProperty(const std::string& attributeName, double value);
-    bool GetProperty(const std::string& attrName, double& value) const;
+  void PrepareAnimations(const RefPtr<Component> &component);
+  bool SetProperty(const std::string &attributeName, double value);
+  bool GetProperty(const std::string &attrName, double &value) const;
 };
 
 } // namespace OHOS::Ace

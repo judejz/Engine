@@ -22,34 +22,40 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderSvg::Paint(RenderContext& context, const Offset& offset)
-{
-    auto rsNode = static_cast<RosenRenderContext*>(&context)->GetRSNode();
-    if (rsNode == nullptr) {
-        return;
-    }
-    rsNode->SetAlpha(rootOpacity_ / 255.0);
-    UpdateTransformByGlobalOffset(rsNode);
-    RenderNode::Paint(context, offset);
+void RosenRenderSvg::Paint(RenderContext &context, const Offset &offset) {
+  auto rsNode = static_cast<RosenRenderContext *>(&context)->GetRSNode();
+  if (rsNode == nullptr) {
+    return;
+  }
+  rsNode->SetAlpha(rootOpacity_ / 255.0);
+  UpdateTransformByGlobalOffset(rsNode);
+  RenderNode::Paint(context, offset);
 }
 
-void RosenRenderSvg::UpdateTransformByGlobalOffset(const std::shared_ptr<RSNode>& rsNode)
-{
-    if (rsNode == nullptr) {
-        return;
-    }
-    if (GreatNotEqual(viewBox_.Width(), 0.0) && GreatNotEqual(viewBox_.Height(), 0.0)) {
-        double scale =
-            std::min(GetLayoutSize().Width() / viewBox_.Width(), GetLayoutSize().Height() / viewBox_.Height());
-        double tx = GetLayoutSize().Width() * 0.5 - (viewBox_.Width() * 0.5 + viewBox_.Left()) * scale;
-        double ty = GetLayoutSize().Height() * 0.5 - (viewBox_.Height() * 0.5 + viewBox_.Top()) * scale;
-        rsNode->SetScale(scale);
-        rsNode->SetTranslate({ tx, ty });
+void RosenRenderSvg::UpdateTransformByGlobalOffset(
+    const std::shared_ptr<RSNode> &rsNode) {
+  if (rsNode == nullptr) {
+    return;
+  }
+  if (GreatNotEqual(viewBox_.Width(), 0.0) &&
+      GreatNotEqual(viewBox_.Height(), 0.0)) {
+    double scale = std::min(GetLayoutSize().Width() / viewBox_.Width(),
+                            GetLayoutSize().Height() / viewBox_.Height());
+    double tx = GetLayoutSize().Width() * 0.5 -
+                (viewBox_.Width() * 0.5 + viewBox_.Left()) * scale;
+    double ty = GetLayoutSize().Height() * 0.5 -
+                (viewBox_.Height() * 0.5 + viewBox_.Top()) * scale;
+    rsNode->SetScale(scale);
+    rsNode->SetTranslate({tx, ty});
 
-        double pivotX = ConvertDimensionToPx(transformOrigin_.first, LengthType::HORIZONTAL, true) / viewBox_.Width();
-        double pivotY = ConvertDimensionToPx(transformOrigin_.second, LengthType::VERTICAL, true) / viewBox_.Height();
-        rsNode->SetPivot(pivotX, pivotY);
-    }
+    double pivotX = ConvertDimensionToPx(transformOrigin_.first,
+                                         LengthType::HORIZONTAL, true) /
+                    viewBox_.Width();
+    double pivotY = ConvertDimensionToPx(transformOrigin_.second,
+                                         LengthType::VERTICAL, true) /
+                    viewBox_.Height();
+    rsNode->SetPivot(pivotX, pivotY);
+  }
 }
 
 } // namespace OHOS::Ace

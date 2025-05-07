@@ -20,27 +20,26 @@
 
 namespace OHOS::Ace::V2 {
 
-RefPtr<RenderNode> ListItemComponent::CreateRenderNode()
-{
-    return RenderListItem::Create();
+RefPtr<RenderNode> ListItemComponent::CreateRenderNode() {
+  return RenderListItem::Create();
 }
 
-RefPtr<Element> ListItemComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<ListItemElement>();
+RefPtr<Element> ListItemComponent::CreateElement() {
+  return AceType::MakeRefPtr<ListItemElement>();
 }
 
-uint32_t ListItemComponent::Compare(const RefPtr<Component> &component) const
-{
-    auto listItem = AceType::DynamicCast<ListItemComponent>(component);
-    if (!listItem) {
-        return static_cast<uint32_t>(UpdateRenderType::LAYOUT);
-    }
-    uint32_t updateRenderType = static_cast<uint32_t>(UpdateRenderType::NONE);
-    updateRenderType |= static_cast<uint32_t>(listItem->GetEditMode() == propEditMode_ ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    updateRenderType |= static_cast<uint32_t>(listItem->GetSticky() == propSticky_ ?
-        UpdateRenderType::NONE : UpdateRenderType::LAYOUT);
-    return updateRenderType;
+uint32_t ListItemComponent::Compare(const RefPtr<Component> &component) const {
+  auto listItem = AceType::DynamicCast<ListItemComponent>(component);
+  if (!listItem) {
+    return static_cast<uint32_t>(UpdateRenderType::LAYOUT);
+  }
+  uint32_t updateRenderType = static_cast<uint32_t>(UpdateRenderType::NONE);
+  updateRenderType |= static_cast<uint32_t>(
+      listItem->GetEditMode() == propEditMode_ ? UpdateRenderType::NONE
+                                               : UpdateRenderType::LAYOUT);
+  updateRenderType |= static_cast<uint32_t>(listItem->GetSticky() == propSticky_
+                                                ? UpdateRenderType::NONE
+                                                : UpdateRenderType::LAYOUT);
+  return updateRenderType;
 }
 } // namespace OHOS::Ace::V2

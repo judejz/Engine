@@ -26,16 +26,18 @@
 namespace OHOS::Ace {
 
 class RosenRenderPiece : public RenderPiece {
-    DECLARE_ACE_TYPE(RosenRenderPiece, RenderPiece);
+  DECLARE_ACE_TYPE(RosenRenderPiece, RenderPiece);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
 #ifndef USE_ROSEN_DRAWING
-    SkRRect MakeRRect(const Offset& offset, const Size& size, const Border& border) const;
+  SkRRect MakeRRect(const Offset &offset, const Size &size,
+                    const Border &border) const;
 #else
-    RSRoundRect MakeRRect(const Offset& offset, const Size& size, const Border& border) const;
+  RSRoundRect MakeRRect(const Offset &offset, const Size &size,
+                        const Border &border) const;
 #endif
 };
 

@@ -24,28 +24,28 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT GridRowComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(GridRowComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(GridRowComposedElement, InspectorComposedElement)
 
 public:
-    explicit GridRowComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~GridRowComposedElement() override = default;
+  explicit GridRowComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~GridRowComposedElement() override = default;
 
-    void Dump() override;
+  void Dump() override;
 
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetGridRowColumns() const;
-    std::string GetGridRowDirection() const;
-    std::string GetGridRowSizeType() const;
-    std::string GetGridRowGutter() const;
-    std::string GetGridRowBreakpoints() const;
-    std::unique_ptr<JsonValue> GetConstructor() const;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetGridRowColumns() const;
+  std::string GetGridRowDirection() const;
+  std::string GetGridRowSizeType() const;
+  std::string GetGridRowGutter() const;
+  std::string GetGridRowBreakpoints() const;
+  std::unique_ptr<JsonValue> GetConstructor() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return GridRowComposedElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return GridRowComposedElement::TypeId();
+  }
 
-    RefPtr<Element> GetRenderElement() const override;
+  RefPtr<Element> GetRenderElement() const override;
 };
 
 } // namespace OHOS::Ace::V2

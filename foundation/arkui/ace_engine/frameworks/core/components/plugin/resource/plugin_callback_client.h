@@ -17,26 +17,25 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PLUGIN_RESOURCE_PLUGIN_CALLBACK_CLIENT_H
 
 namespace OHOS::Ace {
-class PluginCallbackClient : public std::enable_shared_from_this<PluginCallbackClient> {
+class PluginCallbackClient
+    : public std::enable_shared_from_this<PluginCallbackClient> {
 public:
-    PluginCallbackClient() = default;
-    virtual ~PluginCallbackClient() = default;
+  PluginCallbackClient() = default;
+  virtual ~PluginCallbackClient() = default;
 
-    void OnDeathReceived()
-    {
-        auto delegate = delegate_.Upgrade();
-        if (delegate) {
-            delegate->OnDeathReceived();
-        }
+  void OnDeathReceived() {
+    auto delegate = delegate_.Upgrade();
+    if (delegate) {
+      delegate->OnDeathReceived();
     }
+  }
 
-    void SetPluginManagerDelegate(WeakPtr<PluginManagerDelegate> delegate)
-    {
-        delegate_ = delegate;
-    }
+  void SetPluginManagerDelegate(WeakPtr<PluginManagerDelegate> delegate) {
+    delegate_ = delegate;
+  }
 
 private:
-    WeakPtr<PluginManagerDelegate> delegate_;
+  WeakPtr<PluginManagerDelegate> delegate_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PLUGIN_RESOURCE_PLUGIN_CALLBACK_CLIENT_H

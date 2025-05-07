@@ -26,12 +26,12 @@ void ACE_EXPORT CallDragExtFunc();
 
 class ACE_EXPORT AceEngineExt final {
 public:
-    static AceEngineExt& GetInstance();
-    void DragStartExt();
+  static AceEngineExt &GetInstance();
+  void DragStartExt();
 
 private:
-    AceEngineExt() = default;
-    ~AceEngineExt() = default;
+  AceEngineExt() = default;
+  ~AceEngineExt() = default;
 };
 } // namespace OHOS::Ace
 

@@ -21,70 +21,71 @@ namespace OHOS {
 namespace Rosen {
 RSRenderContent::RSRenderContent() = default;
 
-RSProperties& RSRenderContent::GetMutableRenderProperties()
-{
-    return renderProperties_;
+RSProperties &RSRenderContent::GetMutableRenderProperties() {
+  return renderProperties_;
 }
 
-const RSProperties& RSRenderContent::GetRenderProperties() const
-{
-    return renderProperties_;
+const RSProperties &RSRenderContent::GetRenderProperties() const {
+  return renderProperties_;
 }
 
-void RSRenderContent::DrawPropertyDrawable(RSPropertyDrawableSlot slot, RSPaintFilterCanvas& canvas) const
-{
-    auto& drawablePtr = propertyDrawablesVec_[static_cast<size_t>(slot)];
-    if (!drawablePtr) {
-        return;
-    }
+void RSRenderContent::DrawPropertyDrawable(RSPropertyDrawableSlot slot,
+                                           RSPaintFilterCanvas &canvas) const {
+  auto &drawablePtr = propertyDrawablesVec_[static_cast<size_t>(slot)];
+  if (!drawablePtr) {
+    return;
+  }
 
-    auto recordingCanvas = canvas.GetRecordingCanvas();
-    if (recordingCanvas == nullptr || !canvas.GetRecordDrawable()) {
-        // non-recording canvas, draw directly
-        drawablePtr->Draw(*this, canvas);
-        return;
-    }
+  auto recordingCanvas = canvas.GetRecordingCanvas();
+  if (recordingCanvas == nullptr || !canvas.GetRecordDrawable()) {
+    // non-recording canvas, draw directly
+    drawablePtr->Draw(*this, canvas);
+    return;
+  }
 
-    auto castRecordingCanvas = static_cast<ExtendRecordingCanvas*>(canvas.GetRecordingCanvas());
-    auto drawFunc = [sharedPtr = shared_from_this(), slot](Drawing::Canvas* canvas, const Drawing::Rect* rect) -> void {
-        if (auto canvasPtr = static_cast<RSPaintFilterCanvas*>(canvas)) {
-            sharedPtr->DrawPropertyDrawable(slot, *canvasPtr);
-        }
-    };
-    // recording canvas, record lambda that draws the drawable
-    castRecordingCanvas->DrawDrawFunc(std::move(drawFunc));
+  auto castRecordingCanvas =
+      static_cast<ExtendRecordingCanvas *>(canvas.GetRecordingCanvas());
+  auto drawFunc = [sharedPtr = shared_from_this(),
+                   slot](Drawing::Canvas *canvas,
+                         const Drawing::Rect *rect) -> void {
+    if (auto canvasPtr = static_cast<RSPaintFilterCanvas *>(canvas)) {
+      sharedPtr->DrawPropertyDrawable(slot, *canvasPtr);
+    }
+  };
+  // recording canvas, record lambda that draws the drawable
+  castRecordingCanvas->DrawDrawFunc(std::move(drawFunc));
 }
 
 void RSRenderContent::DrawPropertyDrawableRange(
-    RSPropertyDrawableSlot begin, RSPropertyDrawableSlot end, RSPaintFilterCanvas& canvas) const
-{
-    auto recordingCanvas = canvas.GetRecordingCanvas();
-    if (recordingCanvas == nullptr || !canvas.GetRecordDrawable()) {
-        // non-recording canvas, draw directly
-        std::for_each(propertyDrawablesVec_.begin() + static_cast<size_t>(begin),
-            propertyDrawablesVec_.begin() + static_cast<size_t>(end) + 1, // +1 since we need to include end
-            [&](auto& drawablePtr) {
-                if (drawablePtr) {
-                    drawablePtr->Draw(*this, canvas);
-                }
-            });
-        return;
+    RSPropertyDrawableSlot begin, RSPropertyDrawableSlot end,
+    RSPaintFilterCanvas &canvas) const {
+  auto recordingCanvas = canvas.GetRecordingCanvas();
+  if (recordingCanvas == nullptr || !canvas.GetRecordDrawable()) {
+    // non-recording canvas, draw directly
+    std::for_each(propertyDrawablesVec_.begin() + static_cast<size_t>(begin),
+                  propertyDrawablesVec_.begin() + static_cast<size_t>(end) +
+                      1, // +1 since we need to include end
+                  [&](auto &drawablePtr) {
+                    if (drawablePtr) {
+                      drawablePtr->Draw(*this, canvas);
+                    }
+                  });
+    return;
+  }
+
+  auto castRecordingCanvas =
+      static_cast<ExtendRecordingCanvas *>(canvas.GetRecordingCanvas());
+  auto drawFunc = [sharedPtr = shared_from_this(), begin,
+                   end](Drawing::Canvas *canvas,
+                        const Drawing::Rect *rect) -> void {
+    if (auto canvasPtr = static_cast<RSPaintFilterCanvas *>(canvas)) {
+      sharedPtr->DrawPropertyDrawableRange(begin, end, *canvasPtr);
     }
-
-    auto castRecordingCanvas = static_cast<ExtendRecordingCanvas*>(canvas.GetRecordingCanvas());
-    auto drawFunc =
-        [sharedPtr = shared_from_this(), begin, end](Drawing::Canvas* canvas, const Drawing::Rect* rect) -> void {
-        if (auto canvasPtr = static_cast<RSPaintFilterCanvas*>(canvas)) {
-            sharedPtr->DrawPropertyDrawableRange(begin, end, *canvasPtr);
-        }
-    };
-    // recording canvas, record lambda that draws the drawable
-    castRecordingCanvas->DrawDrawFunc(std::move(drawFunc));
+  };
+  // recording canvas, record lambda that draws the drawable
+  castRecordingCanvas->DrawDrawFunc(std::move(drawFunc));
 }
 
-RSRenderNodeType RSRenderContent::GetType() const
-{
-    return type_;
-}
+RSRenderNodeType RSRenderContent::GetType() const { return type_; }
 } // namespace Rosen
 } // namespace OHOS

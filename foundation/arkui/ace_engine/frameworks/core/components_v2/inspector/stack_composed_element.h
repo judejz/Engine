@@ -24,30 +24,30 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT StackComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(StackComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(StackComposedElement, InspectorComposedElement)
 
 public:
-    explicit StackComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~StackComposedElement() override = default;
+  explicit StackComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~StackComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetAlignContent() const;
-    std::string GetStackFit() const;
-    std::string GetOverflow() const;
+  std::string GetAlignContent() const;
+  std::string GetStackFit() const;
+  std::string GetOverflow() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return StackElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return StackElement::TypeId();
+  }
 
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<StackElement>(StackElement::TypeId());
-    }
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<StackElement>(StackElement::TypeId());
+  }
+
 private:
-    RefPtr<RenderStack> GetRenderStack() const;
+  RefPtr<RenderStack> GetRenderStack() const;
 };
 
 } // namespace OHOS::Ace::V2

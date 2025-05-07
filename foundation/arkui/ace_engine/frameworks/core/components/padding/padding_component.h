@@ -25,48 +25,30 @@ namespace OHOS::Ace {
 
 // A padding component.
 class ACE_EXPORT PaddingComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(PaddingComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(PaddingComponent, SoleChildComponent);
 
 public:
-    PaddingComponent() = default;
-    ~PaddingComponent() override = default;
+  PaddingComponent() = default;
+  ~PaddingComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    const Edge& GetPadding() const
-    {
-        return padding_;
-    }
+  const Edge &GetPadding() const { return padding_; }
 
-    void SetPadding(const Edge& padding)
-    {
-        padding_ = padding;
-    }
+  void SetPadding(const Edge &padding) { padding_ = padding; }
 
-    void SetPaddingLeft(const Dimension& value)
-    {
-        padding_.SetLeft(value);
-    }
+  void SetPaddingLeft(const Dimension &value) { padding_.SetLeft(value); }
 
-    void SetPaddingTop(const Dimension& value)
-    {
-        padding_.SetTop(value);
-    }
+  void SetPaddingTop(const Dimension &value) { padding_.SetTop(value); }
 
-    void SetPaddingRight(const Dimension& value)
-    {
-        padding_.SetRight(value);
-    }
+  void SetPaddingRight(const Dimension &value) { padding_.SetRight(value); }
 
-    void SetPaddingBottom(const Dimension& value)
-    {
-        padding_.SetBottom(value);
-    }
+  void SetPaddingBottom(const Dimension &value) { padding_.SetBottom(value); }
 
 private:
-    Edge padding_;
+  Edge padding_;
 };
 
 } // namespace OHOS::Ace

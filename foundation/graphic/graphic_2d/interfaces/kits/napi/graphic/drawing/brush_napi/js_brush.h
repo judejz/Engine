@@ -25,35 +25,35 @@ namespace OHOS::Rosen {
 namespace Drawing {
 class JsBrush final {
 public:
-    JsBrush();
-    explicit JsBrush(const Brush& brush);
-    ~JsBrush();
+  JsBrush();
+  explicit JsBrush(const Brush &brush);
+  ~JsBrush();
 
-    static napi_value Init(napi_env env, napi_value exportObj);
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void* nativeObject, void* finalize);
+  static napi_value Init(napi_env env, napi_value exportObj);
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *nativeObject, void *finalize);
 
-    static napi_value SetColor(napi_env env, napi_callback_info info);
-    static napi_value GetColor(napi_env env, napi_callback_info info);
-    static napi_value SetAntiAlias(napi_env env, napi_callback_info info);
-    static napi_value IsAntiAlias(napi_env env, napi_callback_info info);
-    static napi_value SetAlpha(napi_env env, napi_callback_info info);
-    static napi_value GetAlpha(napi_env env, napi_callback_info info);
-    static napi_value SetColorFilter(napi_env env, napi_callback_info info);
-    static napi_value GetColorFilter(napi_env env, napi_callback_info info);
-    static napi_value SetImageFilter(napi_env env, napi_callback_info info);
-    static napi_value SetMaskFilter(napi_env env, napi_callback_info info);
-    static napi_value SetBlendMode(napi_env env, napi_callback_info info);
-    static napi_value SetShadowLayer(napi_env env, napi_callback_info info);
-    static napi_value SetShaderEffect(napi_env env, napi_callback_info info);
-    static napi_value Reset(napi_env env, napi_callback_info info);
+  static napi_value SetColor(napi_env env, napi_callback_info info);
+  static napi_value GetColor(napi_env env, napi_callback_info info);
+  static napi_value SetAntiAlias(napi_env env, napi_callback_info info);
+  static napi_value IsAntiAlias(napi_env env, napi_callback_info info);
+  static napi_value SetAlpha(napi_env env, napi_callback_info info);
+  static napi_value GetAlpha(napi_env env, napi_callback_info info);
+  static napi_value SetColorFilter(napi_env env, napi_callback_info info);
+  static napi_value GetColorFilter(napi_env env, napi_callback_info info);
+  static napi_value SetImageFilter(napi_env env, napi_callback_info info);
+  static napi_value SetMaskFilter(napi_env env, napi_callback_info info);
+  static napi_value SetBlendMode(napi_env env, napi_callback_info info);
+  static napi_value SetShadowLayer(napi_env env, napi_callback_info info);
+  static napi_value SetShaderEffect(napi_env env, napi_callback_info info);
+  static napi_value Reset(napi_env env, napi_callback_info info);
 
-    Brush* GetBrush();
+  Brush *GetBrush();
 
 private:
-    static thread_local napi_ref constructor_;
+  static thread_local napi_ref constructor_;
 
-    Brush* brush_;
+  Brush *brush_;
 };
 } // namespace Drawing
 } // namespace OHOS::Rosen

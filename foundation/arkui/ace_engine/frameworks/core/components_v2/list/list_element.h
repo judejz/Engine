@@ -16,12 +16,12 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_LIST_LIST_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_LIST_LIST_ELEMENT_H
 
-#include <map>
 #include "base/utils/noncopyable.h"
 #include "core/components_v2/common/element_proxy.h"
 #include "core/components_v2/list/render_list.h"
 #include "core/focus/focus_node.h"
 #include "core/pipeline/base/render_element.h"
+#include <map>
 
 namespace OHOS::Ace::V2 {
 
@@ -30,45 +30,46 @@ class ListElement : public RenderElement,
                     public FlushEvent,
                     private ListItemGenerator,
                     private ElementProxyHost {
-    DECLARE_ACE_TYPE(V2::ListElement, RenderElement, FocusGroup, FlushEvent);
+  DECLARE_ACE_TYPE(V2::ListElement, RenderElement, FocusGroup, FlushEvent);
 
 public:
-    ListElement();
-    ~ListElement() override;
+  ListElement();
+  ~ListElement() override;
 
-    void PerformBuild() override;
+  void PerformBuild() override;
 
-    size_t FindItemStartIndex(size_t index) override;
-    RefPtr<RenderListItem> RequestListItem(size_t index) override;
-    RefPtr<Element> GetListItemBySlot(size_t index);
-    void RecycleListItem(size_t index) override;
-    size_t TotalCount() override;
-    size_t FindPreviousStickyListItem(size_t index) override;
+  size_t FindItemStartIndex(size_t index) override;
+  RefPtr<RenderListItem> RequestListItem(size_t index) override;
+  RefPtr<Element> GetListItemBySlot(size_t index);
+  void RecycleListItem(size_t index) override;
+  size_t TotalCount() override;
+  size_t FindPreviousStickyListItem(size_t index) override;
 
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override;
-    bool UpdateFocusIndex();
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect) override;
+  bool UpdateFocusIndex();
 
-    void OnPostFlush() override;
+  void OnPostFlush() override;
 
 private:
-    RefPtr<Element> OnUpdateElement(const RefPtr<Element>& element, const RefPtr<Component>& component) override;
-    RefPtr<Component> OnMakeEmptyComponent() override;
-    void OnDataSourceUpdated(size_t startIndex) override;
+  RefPtr<Element> OnUpdateElement(const RefPtr<Element> &element,
+                                  const RefPtr<Component> &component) override;
+  RefPtr<Component> OnMakeEmptyComponent() override;
+  void OnDataSourceUpdated(size_t startIndex) override;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    void Apply(const RefPtr<Element>& element) override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  void Apply(const RefPtr<Element> &element) override;
 
-    bool IsAncestor(const RefPtr<Element>& parent, const RefPtr<Element>& node);
-    int32_t GetRealElementIndex(const RefPtr<FocusNode>& node);
-    size_t FindItemStartIndex(size_t startIndex, size_t index);
+  bool IsAncestor(const RefPtr<Element> &parent, const RefPtr<Element> &node);
+  int32_t GetRealElementIndex(const RefPtr<FocusNode> &node);
+  size_t FindItemStartIndex(size_t startIndex, size_t index);
 
-    RefPtr<RenderList> renderList_;
-    size_t stickyRange_ = 0;
-    std::list<RefPtr<FocusNode>> sortedFocusNodesList_;
+  RefPtr<RenderList> renderList_;
+  size_t stickyRange_ = 0;
+  std::list<RefPtr<FocusNode>> sortedFocusNodesList_;
 
-    std::map<size_t, size_t> listItemRange_;
+  std::map<size_t, size_t> listItemRange_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ListElement);
+  ACE_DISALLOW_COPY_AND_MOVE(ListElement);
 };
 
 } // namespace OHOS::Ace::V2

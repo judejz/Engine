@@ -26,101 +26,109 @@
 namespace OHOS {
 namespace Rosen {
 RSInterpolatingSpringAnimation::RSInterpolatingSpringAnimation(
-    std::shared_ptr<RSPropertyBase> property, const std::shared_ptr<RSPropertyBase>& byValue)
-    : RSPropertyAnimation(property)
-{
-    isDelta_ = true;
-    byValue_ = byValue;
+    std::shared_ptr<RSPropertyBase> property,
+    const std::shared_ptr<RSPropertyBase> &byValue)
+    : RSPropertyAnimation(property) {
+  isDelta_ = true;
+  byValue_ = byValue;
 }
 
-RSInterpolatingSpringAnimation::RSInterpolatingSpringAnimation(std::shared_ptr<RSPropertyBase> property,
-    const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue)
-    : RSPropertyAnimation(property)
-{
-    isDelta_ = false;
-    startValue_ = startValue;
-    endValue_ = endValue;
+RSInterpolatingSpringAnimation::RSInterpolatingSpringAnimation(
+    std::shared_ptr<RSPropertyBase> property,
+    const std::shared_ptr<RSPropertyBase> &startValue,
+    const std::shared_ptr<RSPropertyBase> &endValue)
+    : RSPropertyAnimation(property) {
+  isDelta_ = false;
+  startValue_ = startValue;
+  endValue_ = endValue;
 }
 
-void RSInterpolatingSpringAnimation::SetTimingCurve(const RSAnimationTimingCurve& timingCurve)
-{
-    if (timingCurve.type_ != RSAnimationTimingCurve::CurveType::INTERPOLATING_SPRING) {
-        ROSEN_LOGE("RSInterpolatingSpringAnimation::SetTimingCurve: invalid timing curve type");
-        return;
-    }
-    timingCurve_ = timingCurve;
+void RSInterpolatingSpringAnimation::SetTimingCurve(
+    const RSAnimationTimingCurve &timingCurve) {
+  if (timingCurve.type_ !=
+      RSAnimationTimingCurve::CurveType::INTERPOLATING_SPRING) {
+    ROSEN_LOGE("RSInterpolatingSpringAnimation::SetTimingCurve: invalid timing "
+               "curve type");
+    return;
+  }
+  timingCurve_ = timingCurve;
 }
 
-const RSAnimationTimingCurve& RSInterpolatingSpringAnimation::GetTimingCurve() const
-{
-    return timingCurve_;
+const RSAnimationTimingCurve &
+RSInterpolatingSpringAnimation::GetTimingCurve() const {
+  return timingCurve_;
 }
 
-void RSInterpolatingSpringAnimation::SetZeroThreshold(const float zeroThreshold)
-{
-    constexpr float ZERO = 0.0f;
-    if (zeroThreshold_ < ZERO) {
-        ROSEN_LOGE("RSInterpolatingSpringAnimation::SetZeroThreshold: invalid threshold.");
-        return;
-    }
-    zeroThreshold_ = zeroThreshold;
-    isLogicallyFinishCallback_ = true;
+void RSInterpolatingSpringAnimation::SetZeroThreshold(
+    const float zeroThreshold) {
+  constexpr float ZERO = 0.0f;
+  if (zeroThreshold_ < ZERO) {
+    ROSEN_LOGE(
+        "RSInterpolatingSpringAnimation::SetZeroThreshold: invalid threshold.");
+    return;
+  }
+  zeroThreshold_ = zeroThreshold;
+  isLogicallyFinishCallback_ = true;
 }
 
-void RSInterpolatingSpringAnimation::OnStart()
-{
-    RSPropertyAnimation::OnStart();
-    auto animation = std::make_shared<RSRenderInterpolatingSpringAnimation>(GetId(), GetPropertyId(),
-        originValue_->GetRenderProperty(), startValue_->GetRenderProperty(), endValue_->GetRenderProperty());
-    // 300: placeholder for estimated duration, will be replaced by real duration on animation start.
-    SetDuration(300);
-    UpdateParamToRenderAnimation(animation);
-    animation->SetSpringParameters(timingCurve_.response_, timingCurve_.dampingRatio_, timingCurve_.initialVelocity_,
-        timingCurve_.minimumAmplitudeRatio_);
-    animation->SetAdditive(GetAdditive());
-    if (GetIsLogicallyFinishCallback()) {
-        animation->SetZeroThreshold(zeroThreshold_);
-    }
-    if (isCustom_) {
-        animation->AttachRenderProperty(property_->GetRenderProperty());
-        StartUIAnimation(animation);
-    } else {
-        StartRenderAnimation(animation);
-    }
+void RSInterpolatingSpringAnimation::OnStart() {
+  RSPropertyAnimation::OnStart();
+  auto animation = std::make_shared<RSRenderInterpolatingSpringAnimation>(
+      GetId(), GetPropertyId(), originValue_->GetRenderProperty(),
+      startValue_->GetRenderProperty(), endValue_->GetRenderProperty());
+  // 300: placeholder for estimated duration, will be replaced by real duration
+  // on animation start.
+  SetDuration(300);
+  UpdateParamToRenderAnimation(animation);
+  animation->SetSpringParameters(
+      timingCurve_.response_, timingCurve_.dampingRatio_,
+      timingCurve_.initialVelocity_, timingCurve_.minimumAmplitudeRatio_);
+  animation->SetAdditive(GetAdditive());
+  if (GetIsLogicallyFinishCallback()) {
+    animation->SetZeroThreshold(zeroThreshold_);
+  }
+  if (isCustom_) {
+    animation->AttachRenderProperty(property_->GetRenderProperty());
+    StartUIAnimation(animation);
+  } else {
+    StartRenderAnimation(animation);
+  }
 }
 
 void RSInterpolatingSpringAnimation::StartRenderAnimation(
-    const std::shared_ptr<RSRenderInterpolatingSpringAnimation>& animation)
-{
-    auto target = GetTarget().lock();
-    if (target == nullptr) {
-        ROSEN_LOGE("Failed to start interpolating spring animation, target is null!");
-        return;
-    }
-    auto transactionProxy = RSTransactionProxy::GetInstance();
-    if (transactionProxy == nullptr) {
-        return;
-    }
+    const std::shared_ptr<RSRenderInterpolatingSpringAnimation> &animation) {
+  auto target = GetTarget().lock();
+  if (target == nullptr) {
+    ROSEN_LOGE(
+        "Failed to start interpolating spring animation, target is null!");
+    return;
+  }
+  auto transactionProxy = RSTransactionProxy::GetInstance();
+  if (transactionProxy == nullptr) {
+    return;
+  }
 
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSAnimationCreateInterpolatingSpring>(target->GetId(), animation);
-    transactionProxy->AddCommand(command, target->IsRenderServiceNode(), target->GetFollowType(), target->GetId());
-    if (target->NeedForcedSendToRemote()) {
-        std::unique_ptr<RSCommand> commandForRemote =
-            std::make_unique<RSAnimationCreateInterpolatingSpring>(target->GetId(), animation);
-        transactionProxy->AddCommand(commandForRemote, true, target->GetFollowType(), target->GetId());
-    }
+  std::unique_ptr<RSCommand> command =
+      std::make_unique<RSAnimationCreateInterpolatingSpring>(target->GetId(),
+                                                             animation);
+  transactionProxy->AddCommand(command, target->IsRenderServiceNode(),
+                               target->GetFollowType(), target->GetId());
+  if (target->NeedForcedSendToRemote()) {
+    std::unique_ptr<RSCommand> commandForRemote =
+        std::make_unique<RSAnimationCreateInterpolatingSpring>(target->GetId(),
+                                                               animation);
+    transactionProxy->AddCommand(commandForRemote, true,
+                                 target->GetFollowType(), target->GetId());
+  }
 }
 
 void RSInterpolatingSpringAnimation::StartUIAnimation(
-    const std::shared_ptr<RSRenderInterpolatingSpringAnimation>& animation)
-{
-    StartCustomAnimation(animation);
+    const std::shared_ptr<RSRenderInterpolatingSpringAnimation> &animation) {
+  StartCustomAnimation(animation);
 }
 
-bool RSInterpolatingSpringAnimation::GetIsLogicallyFinishCallback() const
-{
-    return isLogicallyFinishCallback_;
+bool RSInterpolatingSpringAnimation::GetIsLogicallyFinishCallback() const {
+  return isLogicallyFinishCallback_;
 }
 } // namespace Rosen
 } // namespace OHOS

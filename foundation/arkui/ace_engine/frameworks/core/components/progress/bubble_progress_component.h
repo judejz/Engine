@@ -24,39 +24,27 @@
 namespace OHOS::Ace {
 
 class BubbleProgressComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(BubbleProgressComponent, RenderComponent);
+  DECLARE_ACE_TYPE(BubbleProgressComponent, RenderComponent);
 
 public:
-    BubbleProgressComponent() = default;
-    explicit BubbleProgressComponent(double diameter) : diameter_(diameter) {}
-    ~BubbleProgressComponent() override = default;
+  BubbleProgressComponent() = default;
+  explicit BubbleProgressComponent(double diameter) : diameter_(diameter) {}
+  ~BubbleProgressComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    const Dimension& GetDiameter() const
-    {
-        return diameter_;
-    }
+  const Dimension &GetDiameter() const { return diameter_; }
 
-    void SetDiameter(const Dimension& diameter)
-    {
-        diameter_ = diameter;
-    }
+  void SetDiameter(const Dimension &diameter) { diameter_ = diameter; }
 
-    void SetBubbleRadius(const Dimension& radius)
-    {
-        bubbleRadius_ = radius;
-    }
+  void SetBubbleRadius(const Dimension &radius) { bubbleRadius_ = radius; }
 
-    const Dimension& GetBubbleRadius() const
-    {
-        return bubbleRadius_;
-    }
+  const Dimension &GetBubbleRadius() const { return bubbleRadius_; }
 
 private:
-    Dimension diameter_;
-    Dimension bubbleRadius_;
+  Dimension diameter_;
+  Dimension bubbleRadius_;
 };
 
 } // namespace OHOS::Ace

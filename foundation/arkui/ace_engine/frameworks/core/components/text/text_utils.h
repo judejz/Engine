@@ -19,74 +19,70 @@
 #include <cmath>
 #include <string>
 
-#include "base/utils/utils.h"
 #include "base/utils/string_utils.h"
+#include "base/utils/utils.h"
 #include "core/common/ime/text_selection.h"
 
 namespace OHOS::Ace::TextUtils {
 
-enum class CharType {
-    NUMBER = 0,
-    LETTER,
-    OTHERS,
-    NONE
-};
+enum class CharType { NUMBER = 0, LETTER, OTHERS, NONE };
 
-inline CharType GetCharType(const std::wstring& value, int32_t position)
-{
-    if (position < 0 || position >= static_cast<int32_t>(value.size())) {
-        return CharType::NONE;
-    }
+inline CharType GetCharType(const std::wstring &value, int32_t position) {
+  if (position < 0 || position >= static_cast<int32_t>(value.size())) {
+    return CharType::NONE;
+  }
 
-    CharType result = CharType::OTHERS;
-    auto positionChar = value[position];
-    if (positionChar >= '0' && positionChar <= '9') {
-        result = CharType::NUMBER;
-    } else if ((positionChar >= 'a' && positionChar <= 'z') || (positionChar >= 'A' && positionChar <= 'Z')) {
-        result = CharType::LETTER;
-    }
-    return result;
+  CharType result = CharType::OTHERS;
+  auto positionChar = value[position];
+  if (positionChar >= '0' && positionChar <= '9') {
+    result = CharType::NUMBER;
+  } else if ((positionChar >= 'a' && positionChar <= 'z') ||
+             (positionChar >= 'A' && positionChar <= 'Z')) {
+    result = CharType::LETTER;
+  }
+  return result;
 }
 
-inline bool IsSameCharType(const std::wstring& wstring, int32_t position, CharType type)
-{
-    return GetCharType(wstring, position) == type;
-}
-  
-inline int32_t FindSameCharTypeStart(const std::wstring& wstring, int32_t position, CharType type)
-{
-    for (int32_t i = position - 1; i >= 0; --i) {
-        if (!IsSameCharType(wstring, i, type)) {
-            return i + 1;
-        }
-    }
-    return 0;
-}
-  
-inline int32_t FindSameCharTypeEnd(const std::wstring& wstring, int32_t position, int32_t length, CharType type)
-{
-    for (int32_t i = position; i < length; ++i) {
-        if (!IsSameCharType(wstring, i, type)) {
-            return i;
-        }
-    }
-    return length;
+inline bool IsSameCharType(const std::wstring &wstring, int32_t position,
+                           CharType type) {
+  return GetCharType(wstring, position) == type;
 }
 
-inline TextSelection GetRangeOfSameType(const std::string& str, int32_t position)
-{
-    TextSelection selection = TextSelection(position, position);
-    auto wstring = StringUtils::ToWstring(str);
-    int32_t length = static_cast<int32_t>(wstring.size());
-    CharType type = GetCharType(wstring, position);
-    if (type != CharType::NUMBER && type != CharType::LETTER) {
-        selection.extentOffset = position + 1;
-        return selection;
+inline int32_t FindSameCharTypeStart(const std::wstring &wstring,
+                                     int32_t position, CharType type) {
+  for (int32_t i = position - 1; i >= 0; --i) {
+    if (!IsSameCharType(wstring, i, type)) {
+      return i + 1;
     }
+  }
+  return 0;
+}
 
-    selection.baseOffset = FindSameCharTypeStart(wstring, position, type);
-    selection.extentOffset = FindSameCharTypeEnd(wstring, position, length, type);
+inline int32_t FindSameCharTypeEnd(const std::wstring &wstring,
+                                   int32_t position, int32_t length,
+                                   CharType type) {
+  for (int32_t i = position; i < length; ++i) {
+    if (!IsSameCharType(wstring, i, type)) {
+      return i;
+    }
+  }
+  return length;
+}
+
+inline TextSelection GetRangeOfSameType(const std::string &str,
+                                        int32_t position) {
+  TextSelection selection = TextSelection(position, position);
+  auto wstring = StringUtils::ToWstring(str);
+  int32_t length = static_cast<int32_t>(wstring.size());
+  CharType type = GetCharType(wstring, position);
+  if (type != CharType::NUMBER && type != CharType::LETTER) {
+    selection.extentOffset = position + 1;
     return selection;
+  }
+
+  selection.baseOffset = FindSameCharTypeStart(wstring, position, type);
+  selection.extentOffset = FindSameCharTypeEnd(wstring, position, length, type);
+  return selection;
 }
 
 } // namespace OHOS::Ace::TextUtils

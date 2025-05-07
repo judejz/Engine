@@ -21,58 +21,40 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT SlidingPanelComponentV2 : public SlidingPanelComponent {
-    DECLARE_ACE_TYPE(SlidingPanelComponentV2, SlidingPanelComponent);
+  DECLARE_ACE_TYPE(SlidingPanelComponentV2, SlidingPanelComponent);
 
 public:
-    void OnChildAdded(const RefPtr<Component>& child) override;
+  void OnChildAdded(const RefPtr<Component> &child) override;
 
-    const RefPtr<BoxComponent>& GetBoxStyle() const
-    {
-        return boxStyle_;
-    }
+  const RefPtr<BoxComponent> &GetBoxStyle() const { return boxStyle_; }
 
-    void SetBoxStyle(const RefPtr<BoxComponent>& boxStyle)
-    {
-        boxStyle_ = boxStyle;
-    }
+  void SetBoxStyle(const RefPtr<BoxComponent> &boxStyle) {
+    boxStyle_ = boxStyle;
+  }
 
-    bool HasDecorationStyle() const
-    {
-        return hasDecorationStyle_;
-    }
+  bool HasDecorationStyle() const { return hasDecorationStyle_; }
 
-    void SetHasDecorationStyle(bool hasDecorationStyle)
-    {
-        hasDecorationStyle_ = hasDecorationStyle;
-    }
+  void SetHasDecorationStyle(bool hasDecorationStyle) {
+    hasDecorationStyle_ = hasDecorationStyle;
+  }
 
-    bool HasBorderStyle() const
-    {
-        return hasBorderStyle_;
-    }
+  bool HasBorderStyle() const { return hasBorderStyle_; }
 
-    void SetHasBorderStyle(bool hasBorderStyle)
-    {
-        hasBorderStyle_ = hasBorderStyle;
-    }
+  void SetHasBorderStyle(bool hasBorderStyle) {
+    hasBorderStyle_ = hasBorderStyle;
+  }
 
-    bool HasBgStyle() const
-    {
-        return hasBgStyle_;
-    }
+  bool HasBgStyle() const { return hasBgStyle_; }
 
-    void SetHasBgStyle(bool hasBgStyle)
-    {
-        hasBgStyle_ = hasBgStyle;
-    }
+  void SetHasBgStyle(bool hasBgStyle) { hasBgStyle_ = hasBgStyle; }
 
 protected:
-    void BuildInnerChild();
+  void BuildInnerChild();
 
-    RefPtr<BoxComponent> boxStyle_;
-    bool hasDecorationStyle_ = false;
-    bool hasBorderStyle_ = false;
-    bool hasBgStyle_ = false;
+  RefPtr<BoxComponent> boxStyle_;
+  bool hasDecorationStyle_ = false;
+  bool hasBorderStyle_ = false;
+  bool hasBgStyle_ = false;
 };
 
 } // namespace OHOS::Ace

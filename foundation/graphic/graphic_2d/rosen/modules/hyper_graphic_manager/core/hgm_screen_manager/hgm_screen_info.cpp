@@ -18,38 +18,33 @@
 namespace OHOS {
 namespace Rosen {
 
-HgmScreenInfo& HgmScreenInfo::GetInstance()
-{
-    static HgmScreenInfo instance;
-    return instance;
+HgmScreenInfo &HgmScreenInfo::GetInstance() {
+  static HgmScreenInfo instance;
+  return instance;
 }
 
-HgmScreenInfo::~HgmScreenInfo() { }
+HgmScreenInfo::~HgmScreenInfo() {}
 
-HgmScreenType HgmScreenInfo::GetScreenType(ScreenId screenId)
-{
-    // hgm warning: use GetDisplaySupportedModes instead
-    return (screenId == 0) ? HgmScreenType::LTPO : HgmScreenType::LTPS;
+HgmScreenType HgmScreenInfo::GetScreenType(ScreenId screenId) {
+  // hgm warning: use GetDisplaySupportedModes instead
+  return (screenId == 0) ? HgmScreenType::LTPO : HgmScreenType::LTPS;
 }
 
-bool HgmScreenInfo::IsLtpoType(HgmScreenType screenType)
-{
-    if (screenType >= HgmScreenType::LTPO) {
-        return true;
-    }
-    return false;
+bool HgmScreenInfo::IsLtpoType(HgmScreenType screenType) {
+  if (screenType >= HgmScreenType::LTPO) {
+    return true;
+  }
+  return false;
 }
 
-void HgmScreenInfo::Init() { }
+void HgmScreenInfo::Init() {}
 
-int32_t HgmScreenInfo::GetPanelInfo(std::string& panelInfo)
-{
-    return HGM_ERROR;
+int32_t HgmScreenInfo::GetPanelInfo(std::string &panelInfo) {
+  return HGM_ERROR;
 }
 
-int32_t HgmScreenInfo::InitPanelTypeMap(std::string& panelInfo)
-{
-    return HGM_ERROR;
+int32_t HgmScreenInfo::InitPanelTypeMap(std::string &panelInfo) {
+  return HGM_ERROR;
 }
 
 } // namespace Rosen

@@ -32,10 +32,10 @@ using namespace testing::ext;
 
 class VpnManagerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void VpnManagerTest::SetUpTestCase() {}
@@ -46,42 +46,42 @@ void VpnManagerTest::SetUp() {}
 
 void VpnManagerTest::TearDown() {}
 
-HWTEST_F(VpnManagerTest, VpnManagerBranchTest001, TestSize.Level1)
-{
-    VpnManager::GetInstance().StartUnixSocketListen();
-    VpnManager::GetInstance().StartVpnInterfaceFdListen();
+HWTEST_F(VpnManagerTest, VpnManagerBranchTest001, TestSize.Level1) {
+  VpnManager::GetInstance().StartUnixSocketListen();
+  VpnManager::GetInstance().StartVpnInterfaceFdListen();
 
-    auto result = VpnManager::GetInstance().CreateVpnInterface();
-    EXPECT_EQ(result, NETMANAGER_SUCCESS);
+  auto result = VpnManager::GetInstance().CreateVpnInterface();
+  EXPECT_EQ(result, NETMANAGER_SUCCESS);
 
-    VpnManager::GetInstance().DestroyVpnInterface();
+  VpnManager::GetInstance().DestroyVpnInterface();
 
-    std::string ifName = "";
-    int32_t testNumber = 0;
-    result = VpnManager::GetInstance().SetVpnMtu(ifName, testNumber);
-    EXPECT_EQ(result, NETMANAGER_ERROR);
+  std::string ifName = "";
+  int32_t testNumber = 0;
+  result = VpnManager::GetInstance().SetVpnMtu(ifName, testNumber);
+  EXPECT_EQ(result, NETMANAGER_ERROR);
 
-    testNumber = 1;
-    result = VpnManager::GetInstance().SetVpnMtu(ifName, testNumber);
-    EXPECT_EQ(result, NETMANAGER_SUCCESS);
+  testNumber = 1;
+  result = VpnManager::GetInstance().SetVpnMtu(ifName, testNumber);
+  EXPECT_EQ(result, NETMANAGER_SUCCESS);
 
-    std::string tunAddr = "";
-    result = VpnManager::GetInstance().SetVpnAddress(ifName, tunAddr, testNumber);
-    EXPECT_EQ(result, NETMANAGER_ERROR);
+  std::string tunAddr = "";
+  result = VpnManager::GetInstance().SetVpnAddress(ifName, tunAddr, testNumber);
+  EXPECT_EQ(result, NETMANAGER_ERROR);
 
-    result = VpnManager::GetInstance().SetVpnUp();
-    EXPECT_EQ(result, NETMANAGER_SUCCESS);
+  result = VpnManager::GetInstance().SetVpnUp();
+  EXPECT_EQ(result, NETMANAGER_SUCCESS);
 
-    result = VpnManager::GetInstance().SetVpnDown();
-    EXPECT_EQ(result, NETMANAGER_SUCCESS);
+  result = VpnManager::GetInstance().SetVpnDown();
+  EXPECT_EQ(result, NETMANAGER_SUCCESS);
 
-    ifreq ifr;
-    std::string cardName = "";
-    result = VpnManager::GetInstance().InitIfreq(ifr, cardName);
-    EXPECT_EQ(result, NETMANAGER_SUCCESS);
+  ifreq ifr;
+  std::string cardName = "";
+  result = VpnManager::GetInstance().InitIfreq(ifr, cardName);
+  EXPECT_EQ(result, NETMANAGER_SUCCESS);
 
-    result = VpnManager::GetInstance().SendVpnInterfaceFdToClient(testNumber, testNumber);
-    EXPECT_EQ(result, NETMANAGER_ERROR);
+  result = VpnManager::GetInstance().SendVpnInterfaceFdToClient(testNumber,
+                                                                testNumber);
+  EXPECT_EQ(result, NETMANAGER_ERROR);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

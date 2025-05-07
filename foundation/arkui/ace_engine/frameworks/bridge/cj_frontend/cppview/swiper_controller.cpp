@@ -19,48 +19,43 @@
 
 namespace OHOS::Ace::Framework {
 
-NativeSwiperController::NativeSwiperController() : FFIData()
-{
-    LOGI("Native SwiperController constructed: %{public}" PRId64, GetID());
+NativeSwiperController::NativeSwiperController() : FFIData() {
+  LOGI("Native SwiperController constructed: %{public}" PRId64, GetID());
 }
 
-NativeSwiperController::~NativeSwiperController()
-{
-    LOGI("Native SwiperController Destroyed: %{public}" PRId64, GetID());
+NativeSwiperController::~NativeSwiperController() {
+  LOGI("Native SwiperController Destroyed: %{public}" PRId64, GetID());
 }
 
-void NativeSwiperController::ShowNext()
-{
-    if (controller_) {
-        controller_->ShowNext();
-    }
+void NativeSwiperController::ShowNext() {
+  if (controller_) {
+    controller_->ShowNext();
+  }
 }
 
-void NativeSwiperController::ShowPrevious()
-{
-    if (controller_) {
-        controller_->ShowPrevious();
-    }
+void NativeSwiperController::ShowPrevious() {
+  if (controller_) {
+    controller_->ShowPrevious();
+  }
 }
 
-void NativeSwiperController::FinishAnimation()
-{
-    if (controller_) {
-        controller_->FinishAnimation();
-    }
+void NativeSwiperController::FinishAnimation() {
+  if (controller_) {
+    controller_->FinishAnimation();
+  }
 }
 
-void NativeSwiperController::FinishAnimationWithCallback(const std::function<void()>& callback)
-{
-    if (controller_) {
-        controller_->SetFinishCallback(callback);
-        controller_->FinishAnimation();
-    }
+void NativeSwiperController::FinishAnimationWithCallback(
+    const std::function<void()> &callback) {
+  if (controller_) {
+    controller_->SetFinishCallback(callback);
+    controller_->FinishAnimation();
+  }
 }
 
-void NativeSwiperController::SetController(const RefPtr<SwiperController>& controller)
-{
-    controller_ = controller;
+void NativeSwiperController::SetController(
+    const RefPtr<SwiperController> &controller) {
+  controller_ = controller;
 }
 
 } // namespace OHOS::Ace::Framework

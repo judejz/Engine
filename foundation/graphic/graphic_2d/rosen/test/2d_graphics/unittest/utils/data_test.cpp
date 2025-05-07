@@ -25,10 +25,10 @@ namespace Rosen {
 namespace Drawing {
 class DataTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void DataTest::SetUpTestCase() {}
@@ -42,10 +42,9 @@ void DataTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I71KWQ
  */
-HWTEST_F(DataTest, CreateAndDestory001, TestSize.Level1)
-{
-    auto data = std::make_unique<Data>();
-    ASSERT_TRUE(data != nullptr);
+HWTEST_F(DataTest, CreateAndDestory001, TestSize.Level1) {
+  auto data = std::make_unique<Data>();
+  ASSERT_TRUE(data != nullptr);
 }
 
 /*
@@ -54,12 +53,11 @@ HWTEST_F(DataTest, CreateAndDestory001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I71KWQ
  */
-HWTEST_F(DataTest, BuildFromMallocTest001, TestSize.Level1)
-{
-    auto data = std::make_unique<Data>();
-    ASSERT_TRUE(data != nullptr);
-    auto intData = new int();
-    EXPECT_TRUE(data->BuildFromMalloc(intData, sizeof(intData)));
+HWTEST_F(DataTest, BuildFromMallocTest001, TestSize.Level1) {
+  auto data = std::make_unique<Data>();
+  ASSERT_TRUE(data != nullptr);
+  auto intData = new int();
+  EXPECT_TRUE(data->BuildFromMalloc(intData, sizeof(intData)));
 }
 
 /*
@@ -68,12 +66,11 @@ HWTEST_F(DataTest, BuildFromMallocTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I71KWQ
  */
-HWTEST_F(DataTest, BuildWithCopyTest001, TestSize.Level1)
-{
-    auto data = std::make_unique<Data>();
-    ASSERT_TRUE(data != nullptr);
-    auto intData = std::make_unique<int>();
-    EXPECT_TRUE(data->BuildWithCopy(intData.get(), sizeof(*intData.get())));
+HWTEST_F(DataTest, BuildWithCopyTest001, TestSize.Level1) {
+  auto data = std::make_unique<Data>();
+  ASSERT_TRUE(data != nullptr);
+  auto intData = std::make_unique<int>();
+  EXPECT_TRUE(data->BuildWithCopy(intData.get(), sizeof(*intData.get())));
 }
 
 /*
@@ -82,12 +79,11 @@ HWTEST_F(DataTest, BuildWithCopyTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I71KWQ
  */
-HWTEST_F(DataTest, BuildWithoutCopyTest001, TestSize.Level1)
-{
-    auto data = std::make_unique<Data>();
-    ASSERT_TRUE(data != nullptr);
-    auto intData = std::make_unique<int>();
-    EXPECT_TRUE(data->BuildWithoutCopy(intData.get(), sizeof(*intData.get())));
+HWTEST_F(DataTest, BuildWithoutCopyTest001, TestSize.Level1) {
+  auto data = std::make_unique<Data>();
+  ASSERT_TRUE(data != nullptr);
+  auto intData = std::make_unique<int>();
+  EXPECT_TRUE(data->BuildWithoutCopy(intData.get(), sizeof(*intData.get())));
 }
 
 /*
@@ -96,12 +92,11 @@ HWTEST_F(DataTest, BuildWithoutCopyTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I71KWQ
  */
-HWTEST_F(DataTest, BuildUninitializedTest001, TestSize.Level1)
-{
-    auto data = std::make_unique<Data>();
-    ASSERT_TRUE(data != nullptr);
-    auto intData = std::make_unique<int>();
-    EXPECT_TRUE(data->BuildUninitialized(sizeof(*intData.get())));
+HWTEST_F(DataTest, BuildUninitializedTest001, TestSize.Level1) {
+  auto data = std::make_unique<Data>();
+  ASSERT_TRUE(data != nullptr);
+  auto intData = std::make_unique<int>();
+  EXPECT_TRUE(data->BuildUninitialized(sizeof(*intData.get())));
 }
 
 /*
@@ -110,11 +105,10 @@ HWTEST_F(DataTest, BuildUninitializedTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I71KWQ
  */
-HWTEST_F(DataTest, WritableDataTest001, TestSize.Level1)
-{
-    auto data = std::make_unique<Data>();
-    ASSERT_TRUE(data != nullptr);
-    EXPECT_FALSE(data->WritableData());
+HWTEST_F(DataTest, WritableDataTest001, TestSize.Level1) {
+  auto data = std::make_unique<Data>();
+  ASSERT_TRUE(data != nullptr);
+  EXPECT_FALSE(data->WritableData());
 }
 
 /*
@@ -123,13 +117,12 @@ HWTEST_F(DataTest, WritableDataTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I71KWQ
  */
-HWTEST_F(DataTest, DataGetSizeTest001, TestSize.Level1)
-{
-    auto data = std::make_unique<Data>();
-    ASSERT_TRUE(data != nullptr);
-    auto intData = std::make_unique<int>();
-    data->BuildWithCopy(intData.get(), sizeof(*intData.get()));
-    EXPECT_TRUE(sizeof(*intData.get()) == data->GetSize());
+HWTEST_F(DataTest, DataGetSizeTest001, TestSize.Level1) {
+  auto data = std::make_unique<Data>();
+  ASSERT_TRUE(data != nullptr);
+  auto intData = std::make_unique<int>();
+  data->BuildWithCopy(intData.get(), sizeof(*intData.get()));
+  EXPECT_TRUE(sizeof(*intData.get()) == data->GetSize());
 }
 
 /*
@@ -138,13 +131,12 @@ HWTEST_F(DataTest, DataGetSizeTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I71KWQ
  */
-HWTEST_F(DataTest, DataGetDataTest001, TestSize.Level1)
-{
-    auto data = std::make_unique<Data>();
-    ASSERT_TRUE(data != nullptr);
-    auto intData = std::make_unique<int>(10);
-    data->BuildWithCopy(intData.get(), sizeof(*intData.get()));
-    EXPECT_TRUE(*intData == *((int*)data->GetData()));
+HWTEST_F(DataTest, DataGetDataTest001, TestSize.Level1) {
+  auto data = std::make_unique<Data>();
+  ASSERT_TRUE(data != nullptr);
+  auto intData = std::make_unique<int>(10);
+  data->BuildWithCopy(intData.get(), sizeof(*intData.get()));
+  EXPECT_TRUE(*intData == *((int *)data->GetData()));
 }
 } // namespace Drawing
 } // namespace Rosen

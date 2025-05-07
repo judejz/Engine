@@ -25,47 +25,48 @@
 namespace OHOS::Ace::NG {
 
 enum class ImageLoadingState {
-    UNLOADED = 0,
-    DATA_LOADING,
-    DATA_READY,
-    MAKE_CANVAS_IMAGE,
-    LOAD_SUCCESS,
-    LOAD_FAIL,
+  UNLOADED = 0,
+  DATA_LOADING,
+  DATA_READY,
+  MAKE_CANVAS_IMAGE,
+  LOAD_SUCCESS,
+  LOAD_FAIL,
 };
 
 enum class ImageLoadingCommand {
-    LOAD_DATA = 0,
-    LOAD_FAIL,
-    LOAD_DATA_SUCCESS,
-    MAKE_CANVAS_IMAGE,
-    MAKE_CANVAS_IMAGE_SUCCESS,
-    RETRY_LOADING,
-    RESET_STATE,
+  LOAD_DATA = 0,
+  LOAD_FAIL,
+  LOAD_DATA_SUCCESS,
+  MAKE_CANVAS_IMAGE,
+  MAKE_CANVAS_IMAGE_SUCCESS,
+  RETRY_LOADING,
+  RESET_STATE,
 };
 
 class ImageLoadingContext;
 
 class ImageStateManager : public AceType {
-    DECLARE_ACE_TYPE(ImageStateManager, AceType);
+  DECLARE_ACE_TYPE(ImageStateManager, AceType);
 
 public:
-    explicit ImageStateManager(WeakPtr<ImageLoadingContext> ctx) : ctx_(std::move(ctx)) {}
-    ~ImageStateManager() override = default;
+  explicit ImageStateManager(WeakPtr<ImageLoadingContext> ctx)
+      : ctx_(std::move(ctx)) {}
+  ~ImageStateManager() override = default;
 
-    ImageLoadingState GetCurrentState();
-    void HandleCommand(ImageLoadingCommand command);
-    void SetState(ImageLoadingState state);
+  ImageLoadingState GetCurrentState();
+  void HandleCommand(ImageLoadingCommand command);
+  void SetState(ImageLoadingState state);
 
 private:
-    void HandleCommandByUnloadedState(ImageLoadingCommand command);
-    void HandleCommandByDataLoadingState(ImageLoadingCommand command);
-    void HandleCommandByDataReadyState(ImageLoadingCommand command);
-    void HandleCommandByMakeCanvasImageState(ImageLoadingCommand command);
-    void HandleCommandByLoadSuccessState(ImageLoadingCommand command);
-    void HandleCommandByLoadFailState(ImageLoadingCommand command);
+  void HandleCommandByUnloadedState(ImageLoadingCommand command);
+  void HandleCommandByDataLoadingState(ImageLoadingCommand command);
+  void HandleCommandByDataReadyState(ImageLoadingCommand command);
+  void HandleCommandByMakeCanvasImageState(ImageLoadingCommand command);
+  void HandleCommandByLoadSuccessState(ImageLoadingCommand command);
+  void HandleCommandByLoadFailState(ImageLoadingCommand command);
 
-    WeakPtr<ImageLoadingContext> ctx_;
-    ImageLoadingState state_ = ImageLoadingState::UNLOADED;
+  WeakPtr<ImageLoadingContext> ctx_;
+  ImageLoadingState state_ = ImageLoadingState::UNLOADED;
 };
 
 } // namespace OHOS::Ace::NG

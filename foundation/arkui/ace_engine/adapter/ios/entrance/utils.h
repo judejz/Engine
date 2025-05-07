@@ -18,15 +18,15 @@
 
 #include <string>
 
-#include "base/log/log.h"
 #include "base/geometry/rect.h"
+#include "base/log/log.h"
 #include "core/components_ng/property/safe_area_insets.h"
 
 namespace OHOS::Rosen {
-    class AvoidArea;
+class AvoidArea;
 }
 namespace OHOS::Ace {
-NG::SafeAreaInsets ConvertAvoidArea(const OHOS::Rosen::AvoidArea& avoidArea);
+NG::SafeAreaInsets ConvertAvoidArea(const OHOS::Rosen::AvoidArea &avoidArea);
 } // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_ENTRANCE_UTILS_H

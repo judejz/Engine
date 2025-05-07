@@ -22,13 +22,15 @@
 
 namespace OHOS::Ace {
 class PageUrlCheckerIos : public PageUrlChecker {
-    DECLARE_ACE_TYPE(PageUrlCheckerIos, PageUrlChecker)
+  DECLARE_ACE_TYPE(PageUrlCheckerIos, PageUrlChecker)
 
 public:
-    explicit PageUrlCheckerIos() = default;
-    ~PageUrlCheckerIos() = default;
-    void LoadPageUrl(const std::string& url, const std::function<void()>& callback,
-        const std::function<void(int32_t, const std::string&)>& silentInstallErrorCallBack) override;
+  explicit PageUrlCheckerIos() = default;
+  ~PageUrlCheckerIos() = default;
+  void LoadPageUrl(const std::string &url,
+                   const std::function<void()> &callback,
+                   const std::function<void(int32_t, const std::string &)>
+                       &silentInstallErrorCallBack) override;
 };
 } // namespace OHOS::Ace
 

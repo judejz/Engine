@@ -15,8 +15,8 @@
 #ifndef OHOS_AAFWK_UI_SERVICE_INTERFACE_H
 #define OHOS_AAFWK_UI_SERVICE_INTERFACE_H
 
-#include <iremote_broker.h>
 #include "want.h"
+#include <iremote_broker.h>
 
 #include "base/utils/macros.h"
 
@@ -24,33 +24,39 @@ namespace OHOS {
 namespace Ace {
 class ACE_FORCE_EXPORT IUIService : public OHOS::IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"ohos.ace.UIService");
+  DECLARE_INTERFACE_DESCRIPTOR(u"ohos.ace.UIService");
 
-    enum {
-        UI_SERVICE_PUSH_CALL_BACK,
-        UI_SERVICE_REQUEST_CALL_BACK,
-        UI_SERVICE_RETURN_REQUEST,
-    };
+  enum {
+    UI_SERVICE_PUSH_CALL_BACK,
+    UI_SERVICE_REQUEST_CALL_BACK,
+    UI_SERVICE_RETURN_REQUEST,
+  };
 
-    IUIService() = default;
-    ~IUIService() override = default;
+  IUIService() = default;
+  ~IUIService() override = default;
 
-    /**
-     * @brief Called back to OnPush
-     *
-     */
-    virtual void OnPushCallBack(const AAFwk::Want& want, const std::string& name,
-        const std::string& jsonPath, const std::string& data, const std::string& extraData) = 0;
+  /**
+   * @brief Called back to OnPush
+   *
+   */
+  virtual void OnPushCallBack(const AAFwk::Want &want, const std::string &name,
+                              const std::string &jsonPath,
+                              const std::string &data,
+                              const std::string &extraData) = 0;
 
-    /**
-     * @brief Called back to OnRequest
-     *
-     */
-    virtual void OnRequestCallBack(const AAFwk::Want& want, const std::string& name,  const std::string& data) = 0;
+  /**
+   * @brief Called back to OnRequest
+   *
+   */
+  virtual void OnRequestCallBack(const AAFwk::Want &want,
+                                 const std::string &name,
+                                 const std::string &data) = 0;
 
-    virtual void OnReturnRequest(
-        const AAFwk::Want& want, const std::string& source,  const std::string& data, const std::string& extraData) = 0;
+  virtual void OnReturnRequest(const AAFwk::Want &want,
+                               const std::string &source,
+                               const std::string &data,
+                               const std::string &extraData) = 0;
 };
-}  // namespace Ace
-}  // namespace OHOS
-#endif  // OHOS_AAFWK_UI_SERVICE_INTERFACE_H
+} // namespace Ace
+} // namespace OHOS
+#endif // OHOS_AAFWK_UI_SERVICE_INTERFACE_H

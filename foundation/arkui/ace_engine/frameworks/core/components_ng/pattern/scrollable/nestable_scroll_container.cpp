@@ -20,84 +20,84 @@
 #include "core/components_ng/pattern/scrollable/scrollable_pattern.h"
 
 namespace OHOS::Ace::NG {
-RefPtr<NestableScrollContainer> NestableScrollContainer::SearchParent()
-{
-    auto host = GetHost();
-    CHECK_NULL_RETURN(host, nullptr);
-    for (auto parent = host->GetParent(); parent != nullptr; parent = parent->GetParent()) {
-        RefPtr<FrameNode> frameNode = AceType::DynamicCast<FrameNode>(parent);
-        if (!frameNode) {
-            continue;
-        }
-        auto pattern = frameNode->GetPattern<NestableScrollContainer>();
-        if (!pattern) {
-            continue;
-        }
-        if ((!AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE) ||
-                !isSearchRefresh_) &&
-            InstanceOf<RefreshPattern>(pattern)) {
-            continue;
-        }
-        if (pattern->GetAxis() != GetAxis()) {
-            continue;
-        }
-        return pattern;
+RefPtr<NestableScrollContainer> NestableScrollContainer::SearchParent() {
+  auto host = GetHost();
+  CHECK_NULL_RETURN(host, nullptr);
+  for (auto parent = host->GetParent(); parent != nullptr;
+       parent = parent->GetParent()) {
+    RefPtr<FrameNode> frameNode = AceType::DynamicCast<FrameNode>(parent);
+    if (!frameNode) {
+      continue;
     }
-    return nullptr;
+    auto pattern = frameNode->GetPattern<NestableScrollContainer>();
+    if (!pattern) {
+      continue;
+    }
+    if ((!AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(
+             PlatformVersion::VERSION_TWELVE) ||
+         !isSearchRefresh_) &&
+        InstanceOf<RefreshPattern>(pattern)) {
+      continue;
+    }
+    if (pattern->GetAxis() != GetAxis()) {
+      continue;
+    }
+    return pattern;
+  }
+  return nullptr;
 }
 
-void NestableScrollContainer::UpdateNestedModeForChildren(const NestedScrollOptions& childNestedScroll)
-{
-    if (!childNestedScroll_) {
-        childNestedScroll_ = std::make_unique<NestedScrollOptions>();
-    }
-    if (*childNestedScroll_ != childNestedScroll) {
-        *childNestedScroll_ = childNestedScroll;
-    }
+void NestableScrollContainer::UpdateNestedModeForChildren(
+    const NestedScrollOptions &childNestedScroll) {
+  if (!childNestedScroll_) {
+    childNestedScroll_ = std::make_unique<NestedScrollOptions>();
+  }
+  if (*childNestedScroll_ != childNestedScroll) {
+    *childNestedScroll_ = childNestedScroll;
+  }
 }
 
-void NestableScrollContainer::SetNestedScroll(const NestedScrollOptions& nestedScroll, bool isFixedNestedScrollMode)
-{
-    if (isFixedNestedScrollMode_ && !nestedScroll.NeedParent()) {
-        return;
+void NestableScrollContainer::SetNestedScroll(
+    const NestedScrollOptions &nestedScroll, bool isFixedNestedScrollMode) {
+  if (isFixedNestedScrollMode_ && !nestedScroll.NeedParent()) {
+    return;
+  }
+  if (!isFixedNestedScrollMode &&
+      AceType::InstanceOf<ScrollablePattern>(this)) {
+    if (nestedScroll.NeedParent()) {
+      isSearchRefresh_ = false;
+    } else {
+      isSearchRefresh_ = true;
     }
-    if (!isFixedNestedScrollMode && AceType::InstanceOf<ScrollablePattern>(this)) {
-        if (nestedScroll.NeedParent()) {
-            isSearchRefresh_ = false;
-        } else {
-            isSearchRefresh_ = true;
-        }
-    }
-    SetIsFixedNestedScrollMode(isFixedNestedScrollMode);
-    auto parent = parent_.Upgrade();
-    if (parent && !nestedScroll.NeedParent() && nestedScroll_.NeedParent()) {
-        isNestedInterrupt_ = true;
-    }
-    nestedScroll_ = nestedScroll;
+  }
+  SetIsFixedNestedScrollMode(isFixedNestedScrollMode);
+  auto parent = parent_.Upgrade();
+  if (parent && !nestedScroll.NeedParent() && nestedScroll_.NeedParent()) {
+    isNestedInterrupt_ = true;
+  }
+  nestedScroll_ = nestedScroll;
 }
 
-void NestableScrollContainer::SetParentScrollable()
-{
-    parent_ = SearchParent();
-    auto parent = parent_.Upgrade();
-    CHECK_NULL_VOID(parent);
-    if (!isFixedNestedScrollMode_) {
-        auto && childNestedMode = parent->GetNestedModeForChildren();
-        auto selfNestedScrollMode = nestedScroll_;
-        if (childNestedMode) {
-            SetNestedScroll(*childNestedMode, true);
-        }
-        if (AceType::InstanceOf<RefreshPattern>(parent)) {
-            parent->SetNestedScroll(selfNestedScrollMode);
-        }
+void NestableScrollContainer::SetParentScrollable() {
+  parent_ = SearchParent();
+  auto parent = parent_.Upgrade();
+  CHECK_NULL_VOID(parent);
+  if (!isFixedNestedScrollMode_) {
+    auto &&childNestedMode = parent->GetNestedModeForChildren();
+    auto selfNestedScrollMode = nestedScroll_;
+    if (childNestedMode) {
+      SetNestedScroll(*childNestedMode, true);
     }
+    if (AceType::InstanceOf<RefreshPattern>(parent)) {
+      parent->SetNestedScroll(selfNestedScrollMode);
+    }
+  }
 }
 
-void NestableScrollContainer::OnScrollDragEndRecursive()
-{
-    auto parent = parent_.Upgrade();
-    if (parent && nestedScroll_.NeedParent()) {
-        parent->OnScrollDragEndRecursive();
-    }
+void NestableScrollContainer::OnScrollDragEndRecursive() {
+  auto parent = parent_.Upgrade();
+  if (parent && nestedScroll_.NeedParent()) {
+    parent->OnScrollDragEndRecursive();
+  }
 }
 } // namespace OHOS::Ace::NG

@@ -20,21 +20,20 @@
 
 namespace OHOS::Ace::NG {
 
-void ModalPresentationPattern::OnAttachToFrameNode()
-{
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    host->GetLayoutProperty()->UpdateMeasureType(MeasureType::MATCH_PARENT);
-    host->GetLayoutProperty()->UpdateAlignment(Alignment::TOP_LEFT);
+void ModalPresentationPattern::OnAttachToFrameNode() {
+  auto host = GetHost();
+  CHECK_NULL_VOID(host);
+  host->GetLayoutProperty()->UpdateMeasureType(MeasureType::MATCH_PARENT);
+  host->GetLayoutProperty()->UpdateAlignment(Alignment::TOP_LEFT);
 }
 
-void ModalPresentationPattern::ModalInteractiveDismiss()
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto overlayManager = pipeline->GetOverlayManager();
-    CHECK_NULL_VOID(overlayManager);
-    overlayManager->SetDismissTarget(DismissTarget(targetId_));
-    CallOnWillDismiss(static_cast<int32_t>(ContentCoverDismissReason::BACK_PRESSED));
+void ModalPresentationPattern::ModalInteractiveDismiss() {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto overlayManager = pipeline->GetOverlayManager();
+  CHECK_NULL_VOID(overlayManager);
+  overlayManager->SetDismissTarget(DismissTarget(targetId_));
+  CallOnWillDismiss(
+      static_cast<int32_t>(ContentCoverDismissReason::BACK_PRESSED));
 }
 } // namespace OHOS::Ace::NG

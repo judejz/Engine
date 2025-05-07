@@ -28,20 +28,30 @@ namespace OHOS::Ace {
 
 const std::string ASSET_IMAGE = "gifs/unbroken.gif";
 
-const std::string FILE_GIF = "file:///data/test/resource/imageprovider/images/unbroken.gif";
-const std::string FILE_GIF_BROKEN = "file:///data/test/resource/imageprovider/images/broken.gif";
+const std::string FILE_GIF =
+    "file:///data/test/resource/imageprovider/images/unbroken.gif";
+const std::string FILE_GIF_BROKEN =
+    "file:///data/test/resource/imageprovider/images/broken.gif";
 
-const std::string FILE_JPG = "file:///data/test/resource/imageprovider/images/unbroken.jpg";
-const std::string FILE_JPG_BROKEN = "file:///data/test/resource/imageprovider/images/broken.jpg";
+const std::string FILE_JPG =
+    "file:///data/test/resource/imageprovider/images/unbroken.jpg";
+const std::string FILE_JPG_BROKEN =
+    "file:///data/test/resource/imageprovider/images/broken.jpg";
 
-const std::string FILE_PNG = "file:///data/test/resource/imageprovider/images/unbroken.png";
-const std::string FILE_PNG_BROKEN = "file:///data/test/resource/imageprovider/images/broken.png";
+const std::string FILE_PNG =
+    "file:///data/test/resource/imageprovider/images/unbroken.png";
+const std::string FILE_PNG_BROKEN =
+    "file:///data/test/resource/imageprovider/images/broken.png";
 
-const std::string FILE_WEBP = "file:///data/test/resource/imageprovider/images/unbroken.webp";
-const std::string FILE_WEBP_BROKEN = "file:///data/test/resource/imageprovider/images/broken.webp";
+const std::string FILE_WEBP =
+    "file:///data/test/resource/imageprovider/images/unbroken.webp";
+const std::string FILE_WEBP_BROKEN =
+    "file:///data/test/resource/imageprovider/images/broken.webp";
 
-const std::string FILE_BMP = "file:///data/test/resource/imageprovider/images/unbroken.bmp";
-const std::string FILE_BMP_BROKEN = "file:///data/test/resource/imageprovider/images/broken.bmp";
+const std::string FILE_BMP =
+    "file:///data/test/resource/imageprovider/images/unbroken.bmp";
+const std::string FILE_BMP_BROKEN =
+    "file:///data/test/resource/imageprovider/images/broken.bmp";
 
 const std::string NO_FILE = "file:///nofile";
 
@@ -50,34 +60,33 @@ const std::string NETWORK_HTTPS_IMAGE = "https://data/images/webps/image.xxx";
 
 const std::string WRONG_URI = "files:///wrong uri";
 
-size_t GetFileSize(FILE* file)
-{
-    fseek(file, 0, SEEK_END);
-    size_t readLen = ftell(file);
-    fseek(file, 0, SEEK_SET);
-    return readLen;
+size_t GetFileSize(FILE *file) {
+  fseek(file, 0, SEEK_END);
+  size_t readLen = ftell(file);
+  fseek(file, 0, SEEK_SET);
+  return readLen;
 }
 
-std::vector<uint8_t> ReadFromFile(std::unique_ptr<FILE, decltype(&fclose)> file)
-{
-    std::vector<uint8_t> result;
-    if (file == nullptr) {
-        return result;
-    }
-    size_t fileSize = GetFileSize(file.get());
-    if (fileSize != 0) {
-        result.resize(fileSize);
-        size_t num = fread(&result[0], 1, fileSize, file.get());
-        if (num > fileSize) {
-            GTEST_LOG_(INFO) << "file is becoming bigger!";
-            return result;
-        }
-        if (num != fileSize) {
-            GTEST_LOG_(INFO) << "file is becoming smaller!";
-            result.resize(num);
-        }
-    }
+std::vector<uint8_t>
+ReadFromFile(std::unique_ptr<FILE, decltype(&fclose)> file) {
+  std::vector<uint8_t> result;
+  if (file == nullptr) {
     return result;
+  }
+  size_t fileSize = GetFileSize(file.get());
+  if (fileSize != 0) {
+    result.resize(fileSize);
+    size_t num = fread(&result[0], 1, fileSize, file.get());
+    if (num > fileSize) {
+      GTEST_LOG_(INFO) << "file is becoming bigger!";
+      return result;
+    }
+    if (num != fileSize) {
+      GTEST_LOG_(INFO) << "file is becoming smaller!";
+      result.resize(num);
+    }
+  }
+  return result;
 }
 
 } // namespace OHOS::Ace

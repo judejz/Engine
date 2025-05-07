@@ -24,54 +24,45 @@ class MeasureLayoutParam;
 
 class MeasureLayoutChild {
 public:
-    inline void Init(MeasureLayoutParam* parent, int32_t index)
-    {
-        parent_ = parent;
-        index_ = index;
-    }
-    RefPtr<LayoutWrapper> GetChild() const;
-    RefPtr<LayoutWrapper> GetOrCreateChild() const;
-    LayoutConstraintF CreateChildConstraint() const;
-    void UpdateSize(const SizeF& size);
+  inline void Init(MeasureLayoutParam *parent, int32_t index) {
+    parent_ = parent;
+    index_ = index;
+  }
+  RefPtr<LayoutWrapper> GetChild() const;
+  RefPtr<LayoutWrapper> GetOrCreateChild() const;
+  LayoutConstraintF CreateChildConstraint() const;
+  void UpdateSize(const SizeF &size);
+
 private:
-    MeasureLayoutParam* parent_;
-    int32_t index_ = 0;
+  MeasureLayoutParam *parent_;
+  int32_t index_ = 0;
 };
 
 class MeasureLayoutParam : public AceType {
-    DECLARE_ACE_TYPE(MeasureLayoutParam, AceType)
+  DECLARE_ACE_TYPE(MeasureLayoutParam, AceType)
 public:
-    MeasureLayoutParam(LayoutWrapper* layoutWrapper);
-    ~MeasureLayoutParam();
+  MeasureLayoutParam(LayoutWrapper *layoutWrapper);
+  ~MeasureLayoutParam();
 
-    RefPtr<LayoutWrapper> GetChildByIndex(int32_t index);
-    RefPtr<LayoutWrapper> GetOrCreateChildByIndex(int32_t index);
-    LayoutConstraintF CreateChildConstraint() const;
-    int32_t GetTotalChildCount() const
-    {
-        return count_;
-    }
-    MeasureLayoutChild& Get(int32_t index)
-    {
-        return children_[index];
-    }
+  RefPtr<LayoutWrapper> GetChildByIndex(int32_t index);
+  RefPtr<LayoutWrapper> GetOrCreateChildByIndex(int32_t index);
+  LayoutConstraintF CreateChildConstraint() const;
+  int32_t GetTotalChildCount() const { return count_; }
+  MeasureLayoutChild &Get(int32_t index) { return children_[index]; }
 
-    bool ChildIndexInRange(int32_t index)
-    {
-        return index >= 0 && index < static_cast<int32_t>(children_.size());
-    }
+  bool ChildIndexInRange(int32_t index) {
+    return index >= 0 && index < static_cast<int32_t>(children_.size());
+  }
 
-    LayoutWrapper* GetLayoutWrapper()
-    {
-        return layoutWrapper_;
-    }
-    virtual void Init() {}
-    virtual void UpdateSize(int32_t index, const SizeF& size) {}
-    virtual void Update(LayoutWrapper* layoutWrapper);
+  LayoutWrapper *GetLayoutWrapper() { return layoutWrapper_; }
+  virtual void Init() {}
+  virtual void UpdateSize(int32_t index, const SizeF &size) {}
+  virtual void Update(LayoutWrapper *layoutWrapper);
+
 private:
-    LayoutWrapper* layoutWrapper_;
-    std::vector<MeasureLayoutChild> children_;
-    int32_t count_ = 0;
+  LayoutWrapper *layoutWrapper_;
+  std::vector<MeasureLayoutChild> children_;
+  int32_t count_ = 0;
 };
 } // namespace OHOS::Ace::NG
 #endif

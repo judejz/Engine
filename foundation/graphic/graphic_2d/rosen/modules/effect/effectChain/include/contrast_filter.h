@@ -22,18 +22,19 @@ namespace OHOS {
 namespace Rosen {
 class ContrastFilter : public AlgoFilter {
 public:
-    // contrast value ranges from 0.0 to 4.0, with 1.0 as the normal level
-    static constexpr float DEFAULT_CONTRAST = 1.0f;
-    ContrastFilter();
-    virtual ~ContrastFilter() {};
-    void SetValue(const std::string& key, std::shared_ptr<void> value, int size) override;
-    std::string GetVertexShader() override;
-    std::string GetFragmentShader() override;
+  // contrast value ranges from 0.0 to 4.0, with 1.0 as the normal level
+  static constexpr float DEFAULT_CONTRAST = 1.0f;
+  ContrastFilter();
+  virtual ~ContrastFilter(){};
+  void SetValue(const std::string &key, std::shared_ptr<void> value,
+                int size) override;
+  std::string GetVertexShader() override;
+  std::string GetFragmentShader() override;
 
 private:
-    void LoadFilterParams() override;
-    float contrast_ = DEFAULT_CONTRAST;
-    GLint contrastID_ = 0;
+  void LoadFilterParams() override;
+  float contrast_ = DEFAULT_CONTRAST;
+  GLint contrastID_ = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

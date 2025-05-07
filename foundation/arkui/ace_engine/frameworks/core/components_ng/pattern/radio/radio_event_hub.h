@@ -27,70 +27,57 @@ namespace OHOS::Ace::NG {
 using ChangeEvent = std::function<void(const bool)>;
 
 class RadioEventHub : public EventHub {
-    DECLARE_ACE_TYPE(RadioEventHub, EventHub)
+  DECLARE_ACE_TYPE(RadioEventHub, EventHub)
 
 public:
-    RadioEventHub() = default;
-    ~RadioEventHub() override = default;
+  RadioEventHub() = default;
+  ~RadioEventHub() override = default;
 
-    void SetOnChange(ChangeEvent&& changeEvent)
-    {
-        changeEvent_ = std::move(changeEvent);
+  void SetOnChange(ChangeEvent &&changeEvent) {
+    changeEvent_ = std::move(changeEvent);
+  }
+
+  void UpdateChangeEvent(bool check) const {
+    if (checkedChangeEvent_) {
+      checkedChangeEvent_(check);
     }
-
-    void UpdateChangeEvent(bool check) const
-    {
-        if (checkedChangeEvent_) {
-            checkedChangeEvent_(check);
+    if (changeEvent_) {
+      changeEvent_(check);
+    }
+    if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
+      Recorder::EventParamsBuilder builder;
+      auto host = GetFrameNode();
+      if (host) {
+        auto id = host->GetInspectorIdValue("");
+        builder.SetId(id)
+            .SetType(host->GetHostTag())
+            .SetDescription(host->GetAutoEventParamValue(""));
+        if (!id.empty()) {
+          Recorder::NodeDataCache::Get().PutMultiple(host, id, value_, check);
         }
-        if (changeEvent_) {
-            changeEvent_(check);
-        }
-        if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
-            Recorder::EventParamsBuilder builder;
-            auto host = GetFrameNode();
-            if (host) {
-                auto id = host->GetInspectorIdValue("");
-                builder.SetId(id).SetType(host->GetHostTag()).SetDescription(host->GetAutoEventParamValue(""));
-                if (!id.empty()) {
-                    Recorder::NodeDataCache::Get().PutMultiple(host, id, value_, check);
-                }
-            }
-            builder.SetChecked(check).SetText(value_);
-            Recorder::EventRecorder::Get().OnChange(std::move(builder));
-        }
+      }
+      builder.SetChecked(check).SetText(value_);
+      Recorder::EventRecorder::Get().OnChange(std::move(builder));
     }
+  }
 
-    const std::string& GetValue()
-    {
-        return value_;
-    }
+  const std::string &GetValue() { return value_; }
 
-    const std::string& GetGroup()
-    {
-        return group_;
-    }
+  const std::string &GetGroup() { return group_; }
 
-    void SetValue(const std::string& value)
-    {
-        value_ = value;
-    }
+  void SetValue(const std::string &value) { value_ = value; }
 
-    void SetGroup(const std::string& group)
-    {
-        group_ = group;
-    }
+  void SetGroup(const std::string &group) { group_ = group; }
 
-    void SetOnChangeEvent(ChangeEvent&& checkedChangeEvent)
-    {
-        checkedChangeEvent_ = std::move(checkedChangeEvent);
-    }
+  void SetOnChangeEvent(ChangeEvent &&checkedChangeEvent) {
+    checkedChangeEvent_ = std::move(checkedChangeEvent);
+  }
 
 private:
-    ChangeEvent changeEvent_;
-    std::string value_;
-    std::string group_;
-    ChangeEvent checkedChangeEvent_;
+  ChangeEvent changeEvent_;
+  std::string value_;
+  std::string group_;
+  ChangeEvent checkedChangeEvent_;
 };
 
 } // namespace OHOS::Ace::NG

@@ -20,26 +20,28 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-NetPolicyEventHandler::NetPolicyEventHandler(const std::shared_ptr<NetPolicyCore> &core, ffrt::queue& ffrtQueue)
-    : core_(core), ffrtQueue_(ffrtQueue)
-{
+NetPolicyEventHandler::NetPolicyEventHandler(
+    const std::shared_ptr<NetPolicyCore> &core, ffrt::queue &ffrtQueue)
+    : core_(core), ffrtQueue_(ffrtQueue) {}
+
+void NetPolicyEventHandler::ProcessEvent(
+    int32_t eventId, std::shared_ptr<PolicyEvent> eventData) {
+  if (core_ == nullptr) {
+    NETMGR_LOG_E("Net policy core is null.");
+    return;
+  }
+  core_->HandleEvent(eventId, eventData);
 }
 
-void NetPolicyEventHandler::ProcessEvent(int32_t eventId, std::shared_ptr<PolicyEvent> eventData)
-{
-    if (core_ == nullptr) {
-        NETMGR_LOG_E("Net policy core is null.");
-        return;
-    }
-    core_->HandleEvent(eventId, eventData);
-}
-
-void NetPolicyEventHandler::SendEvent(const AppExecFwk::InnerEvent::Pointer &event, int64_t delayTime)
-{
-    auto eventId = static_cast<int32_t>(event->GetInnerEventId());
-    auto eventData = event->GetSharedObject<PolicyEvent>();
-    ffrtQueue_.submit([this, eventId, eventData] { ProcessEvent(eventId, eventData); },
-                      ffrt::task_attr().delay(static_cast<uint64_t>(delayTime)).name("FfrtSendEvent"));
+void NetPolicyEventHandler::SendEvent(
+    const AppExecFwk::InnerEvent::Pointer &event, int64_t delayTime) {
+  auto eventId = static_cast<int32_t>(event->GetInnerEventId());
+  auto eventData = event->GetSharedObject<PolicyEvent>();
+  ffrtQueue_.submit(
+      [this, eventId, eventData] { ProcessEvent(eventId, eventData); },
+      ffrt::task_attr()
+          .delay(static_cast<uint64_t>(delayTime))
+          .name("FfrtSendEvent"));
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

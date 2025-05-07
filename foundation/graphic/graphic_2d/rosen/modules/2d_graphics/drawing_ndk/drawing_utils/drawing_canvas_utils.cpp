@@ -24,27 +24,35 @@
 using namespace OHOS;
 using namespace Rosen;
 
-void DrawingCanvasUtils::DrawPixelMapRect(Drawing::Canvas* canvas, std::shared_ptr<Media::PixelMap> pixelMap,
-    const Drawing::Rect* src, const Drawing::Rect* dst, const Drawing::SamplingOptions* sampling)
-{
+void DrawingCanvasUtils::DrawPixelMapRect(
+    Drawing::Canvas *canvas, std::shared_ptr<Media::PixelMap> pixelMap,
+    const Drawing::Rect *src, const Drawing::Rect *dst,
+    const Drawing::SamplingOptions *sampling) {
 #ifdef OHOS_PLATFORM
-    if (!canvas || !pixelMap || !dst) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
-        return;
-    }
-    if (canvas->GetDrawingType() == Drawing::DrawingType::RECORDING) {
-        ExtendRecordingCanvas* canvas_ = reinterpret_cast<ExtendRecordingCanvas*>(canvas);
-        canvas_->DrawPixelMapRect(pixelMap,
-            src ? *src : Drawing::Rect(0, 0, pixelMap->GetWidth(), pixelMap->GetHeight()),
-            *dst, sampling ? *sampling : Drawing::SamplingOptions());
-        return;
-    }
-    std::shared_ptr<Drawing::Image> image = RSPixelMapUtil::ExtractDrawingImage(pixelMap);
-    if (!image) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
-        return;
-    }
-    canvas->DrawImageRect(*image, src ? *src : Drawing::Rect(0, 0, pixelMap->GetWidth(), pixelMap->GetHeight()),
+  if (!canvas || !pixelMap || !dst) {
+    g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+    return;
+  }
+  if (canvas->GetDrawingType() == Drawing::DrawingType::RECORDING) {
+    ExtendRecordingCanvas *canvas_ =
+        reinterpret_cast<ExtendRecordingCanvas *>(canvas);
+    canvas_->DrawPixelMapRect(
+        pixelMap,
+        src ? *src
+            : Drawing::Rect(0, 0, pixelMap->GetWidth(), pixelMap->GetHeight()),
         *dst, sampling ? *sampling : Drawing::SamplingOptions());
+    return;
+  }
+  std::shared_ptr<Drawing::Image> image =
+      RSPixelMapUtil::ExtractDrawingImage(pixelMap);
+  if (!image) {
+    g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+    return;
+  }
+  canvas->DrawImageRect(
+      *image,
+      src ? *src
+          : Drawing::Rect(0, 0, pixelMap->GetWidth(), pixelMap->GetHeight()),
+      *dst, sampling ? *sampling : Drawing::SamplingOptions());
 #endif
 }

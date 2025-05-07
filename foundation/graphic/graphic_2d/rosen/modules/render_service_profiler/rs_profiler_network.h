@@ -16,11 +16,11 @@
 #ifndef RS_PROFILER_NETWORK_H
 #define RS_PROFILER_NETWORK_H
 
-#include <queue>
 #include <mutex>
+#include <queue>
 #include <string>
-#include <vector>
 #include <unordered_set>
+#include <vector>
 
 namespace OHOS::Rosen {
 
@@ -30,57 +30,58 @@ class RSCaptureData;
 enum class PackageID;
 
 struct NetworkStats {
-    std::string interface;
-    uint64_t receivedBytes = 0u;
-    uint64_t transmittedBytes = 0u;
+  std::string interface;
+  uint64_t receivedBytes = 0u;
+  uint64_t transmittedBytes = 0u;
 };
 
 class Network {
 public:
-    static void Run();
-    static void Stop();
-    static void ForceShutdown();
+  static void Run();
+  static void Stop();
+  static void ForceShutdown();
 
-    static std::vector<NetworkStats> GetStats(const std::string& interface);
+  static std::vector<NetworkStats> GetStats(const std::string &interface);
 
-    static void SendRdcPath(const std::string& path);
-    static void SendDclPath(const std::string& path);
-    static void SendMskpPath(const std::string& path);
-    static void SendBetaRecordPath(const std::string& path);
+  static void SendRdcPath(const std::string &path);
+  static void SendDclPath(const std::string &path);
+  static void SendMskpPath(const std::string &path);
+  static void SendBetaRecordPath(const std::string &path);
 
-    static void SendSkp(const void* data, size_t size);
-    static void SendCaptureData(const RSCaptureData& data);
-    static void SendRSTreeDumpJSON(const std::string& jsonstr);
-    static void SendRSTreePerfNodeList(const std::unordered_set<uint64_t>& perfNodesList);
-    static void SendRSTreeSingleNodePerf(uint64_t id, uint64_t nanosec);
+  static void SendSkp(const void *data, size_t size);
+  static void SendCaptureData(const RSCaptureData &data);
+  static void SendRSTreeDumpJSON(const std::string &jsonstr);
+  static void
+  SendRSTreePerfNodeList(const std::unordered_set<uint64_t> &perfNodesList);
+  static void SendRSTreeSingleNodePerf(uint64_t id, uint64_t nanosec);
 
-    static void SendBinary(const void* data, size_t size);
-    static void SendBinary(const std::vector<char>& data);
-    static void SendBinary(const std::string& data);
-    static void SendMessage(const std::string& message);
+  static void SendBinary(const void *data, size_t size);
+  static void SendBinary(const std::vector<char> &data);
+  static void SendBinary(const std::string &data);
+  static void SendMessage(const std::string &message);
 
-    static bool PopCommand(std::vector<std::string>& args);
-
-private:
-    static void ReportStats();
-    static void PushCommand(const std::vector<std::string>& args);
-    static void ProcessCommand(const char* data, size_t size);
-    static void ProcessBinary(const char* data, size_t size);
-    static void ProcessIncoming(Socket& socket);
-    static void ProcessOutgoing(Socket& socket);
-    static void SendPath(const std::string& path, PackageID id);
-    static void SendPacket(const Packet& packet);
-    static void Shutdown(Socket*& socket);
+  static bool PopCommand(std::vector<std::string> &args);
 
 private:
-    static bool isRunning_;
-    static std::atomic<bool> forceShutdown_;
+  static void ReportStats();
+  static void PushCommand(const std::vector<std::string> &args);
+  static void ProcessCommand(const char *data, size_t size);
+  static void ProcessBinary(const char *data, size_t size);
+  static void ProcessIncoming(Socket &socket);
+  static void ProcessOutgoing(Socket &socket);
+  static void SendPath(const std::string &path, PackageID id);
+  static void SendPacket(const Packet &packet);
+  static void Shutdown(Socket *&socket);
 
-    static std::mutex incomingMutex_;
-    static std::queue<std::vector<std::string>> incoming_;
+private:
+  static bool isRunning_;
+  static std::atomic<bool> forceShutdown_;
 
-    static std::mutex outgoingMutex_;
-    static std::queue<std::vector<char>> outgoing_;
+  static std::mutex incomingMutex_;
+  static std::queue<std::vector<std::string>> incoming_;
+
+  static std::mutex outgoingMutex_;
+  static std::queue<std::vector<char>> outgoing_;
 };
 
 } // namespace OHOS::Rosen

@@ -21,19 +21,20 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT DataPanelLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(DataPanelLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(DataPanelLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    DataPanelLayoutAlgorithm();
-    ~DataPanelLayoutAlgorithm() override = default;
+  DataPanelLayoutAlgorithm();
+  ~DataPanelLayoutAlgorithm() override = default;
 
-    void OnReset() override;
+  void OnReset() override;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(DataPanelLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(DataPanelLayoutAlgorithm);
 };
 
 } // namespace OHOS::Ace::NG

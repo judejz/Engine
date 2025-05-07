@@ -38,120 +38,121 @@
 
 namespace OHOS::Ace {
 struct TextDetectConfig {
-    std::string types;
-    std::function<void(const std::string&)> onResult;
-    Color entityColor;
-    TextDecoration entityDecorationType = TextDecoration::UNDERLINE;
-    Color entityDecorationColor;
-    TextDecorationStyle entityDecorationStyle = TextDecorationStyle::SOLID;
+  std::string types;
+  std::function<void(const std::string &)> onResult;
+  Color entityColor;
+  TextDecoration entityDecorationType = TextDecoration::UNDERLINE;
+  Color entityDecorationColor;
+  TextDecorationStyle entityDecorationStyle = TextDecorationStyle::SOLID;
 
-    TextDetectConfig()
-    {
-        auto pipeline = PipelineContext::GetCurrentContextSafely();
-        CHECK_NULL_VOID(pipeline);
-        auto hyperlinkTheme = pipeline->GetTheme<HyperlinkTheme>();
-        CHECK_NULL_VOID(hyperlinkTheme);
-        entityColor = hyperlinkTheme->GetTextColor();
-        entityDecorationType = TextDecoration::UNDERLINE;
-        entityDecorationColor = entityColor;
-        entityDecorationStyle = TextDecorationStyle::SOLID;
-    }
-    std::string ToString() const
-    {
-        auto jsonValue = JsonUtil::Create(true);
-        JSON_STRING_PUT_STRING(jsonValue, types);
-        JSON_STRING_PUT_STRINGABLE(jsonValue, entityColor);
-        JSON_STRING_PUT_INT(jsonValue, entityDecorationType);
-        JSON_STRING_PUT_STRINGABLE(jsonValue, entityDecorationColor);
-        return jsonValue->ToString();
-    }
+  TextDetectConfig() {
+    auto pipeline = PipelineContext::GetCurrentContextSafely();
+    CHECK_NULL_VOID(pipeline);
+    auto hyperlinkTheme = pipeline->GetTheme<HyperlinkTheme>();
+    CHECK_NULL_VOID(hyperlinkTheme);
+    entityColor = hyperlinkTheme->GetTextColor();
+    entityDecorationType = TextDecoration::UNDERLINE;
+    entityDecorationColor = entityColor;
+    entityDecorationStyle = TextDecorationStyle::SOLID;
+  }
+  std::string ToString() const {
+    auto jsonValue = JsonUtil::Create(true);
+    JSON_STRING_PUT_STRING(jsonValue, types);
+    JSON_STRING_PUT_STRINGABLE(jsonValue, entityColor);
+    JSON_STRING_PUT_INT(jsonValue, entityDecorationType);
+    JSON_STRING_PUT_STRINGABLE(jsonValue, entityDecorationColor);
+    return jsonValue->ToString();
+  }
 };
 
 class ACE_EXPORT SpanStringBase : public AceType {
-    DECLARE_ACE_TYPE(SpanStringBase, AceType);
+  DECLARE_ACE_TYPE(SpanStringBase, AceType);
 };
 class ACE_EXPORT TextControllerBase : public AceType {
-    DECLARE_ACE_TYPE(TextControllerBase, AceType);
+  DECLARE_ACE_TYPE(TextControllerBase, AceType);
 
 public:
-    virtual void CloseSelectionMenu() = 0;
-    virtual void SetStyledString(const RefPtr<SpanStringBase>& value) = 0;
-    virtual WeakPtr<NG::LayoutInfoInterface> GetLayoutInfoInterface() = 0;
+  virtual void CloseSelectionMenu() = 0;
+  virtual void SetStyledString(const RefPtr<SpanStringBase> &value) = 0;
+  virtual WeakPtr<NG::LayoutInfoInterface> GetLayoutInfoInterface() = 0;
 };
 
 class ACE_FORCE_EXPORT TextModel {
 public:
-    static TextModel* GetInstance();
-    virtual ~TextModel() = default;
+  static TextModel *GetInstance();
+  virtual ~TextModel() = default;
 
-    virtual void Create(const std::string& content) = 0;
-    virtual void Create(const RefPtr<SpanStringBase>& spanString) = 0;
-    virtual void SetFont(const Font& value) = 0;
-    virtual void SetFontSize(const Dimension& value) = 0;
-    virtual void SetTextColor(const Color& value) = 0;
-    virtual void SetTextShadow(const std::vector<Shadow>& value) = 0;
-    virtual void SetItalicFontStyle(Ace::FontStyle value) = 0;
-    virtual void SetFontWeight(FontWeight value) = 0;
-    virtual void SetVariableFontWeight(int32_t value) = 0;
-    virtual void SetEnableVariableFontWeight(bool value) = 0;
-    virtual void SetMinFontScale(const float value) = 0;
-    virtual void SetMaxFontScale(const float value) = 0;
-    virtual void SetFontFamily(const std::vector<std::string>& value) = 0;
-    virtual void SetWordBreak(WordBreak wordBreak) = 0;
-    virtual void SetLineBreakStrategy(LineBreakStrategy lineBreakStrategy) = 0;
-    virtual void SetTextAlign(TextAlign value) = 0;
-    virtual void SetTextOverflow(TextOverflow value) = 0;
-    virtual void SetMaxLines(uint32_t value) = 0;
-    virtual void SetTextIndent(const Dimension& value) = 0;
-    virtual void SetLineHeight(const Dimension& value) = 0;
-    virtual void SetLineSpacing(const Dimension& value) = 0;
-    virtual void SetTextDecoration(TextDecoration value) = 0;
-    virtual void SetTextDecorationColor(const Color& value) = 0;
-    virtual void SetTextDecorationStyle(TextDecorationStyle value) = 0;
-    virtual void SetBaselineOffset(const Dimension& value) = 0;
-    virtual void SetTextCase(TextCase value) = 0;
-    virtual void SetLetterSpacing(const Dimension& value) = 0;
-    virtual void SetAdaptMinFontSize(const Dimension& value) = 0;
-    virtual void SetAdaptMaxFontSize(const Dimension& value) = 0;
-    virtual void SetHeightAdaptivePolicy(TextHeightAdaptivePolicy value) = 0;
-    virtual void SetTextDetectEnable(bool value) = 0;
-    virtual void SetTextDetectConfig(const TextDetectConfig& textDetectConfig) = 0;
-    virtual void OnSetWidth() {};
-    virtual void OnSetHeight() {};
-    virtual void OnSetAlign() {};
-    virtual void SetOnClick(std::function<void(BaseEventInfo* info)>&& click) = 0;
-    virtual void ClearOnClick() = 0;
-    virtual void SetRemoteMessage(std::function<void()>&& click) = 0;
-    virtual void SetCopyOption(CopyOptions copyOption) = 0;
-    virtual void SetOnCopy(std::function<void(const std::string&)>&& func) = 0;
-    virtual void SetEllipsisMode(EllipsisMode modal) = 0;
+  virtual void Create(const std::string &content) = 0;
+  virtual void Create(const RefPtr<SpanStringBase> &spanString) = 0;
+  virtual void SetFont(const Font &value) = 0;
+  virtual void SetFontSize(const Dimension &value) = 0;
+  virtual void SetTextColor(const Color &value) = 0;
+  virtual void SetTextShadow(const std::vector<Shadow> &value) = 0;
+  virtual void SetItalicFontStyle(Ace::FontStyle value) = 0;
+  virtual void SetFontWeight(FontWeight value) = 0;
+  virtual void SetVariableFontWeight(int32_t value) = 0;
+  virtual void SetEnableVariableFontWeight(bool value) = 0;
+  virtual void SetMinFontScale(const float value) = 0;
+  virtual void SetMaxFontScale(const float value) = 0;
+  virtual void SetFontFamily(const std::vector<std::string> &value) = 0;
+  virtual void SetWordBreak(WordBreak wordBreak) = 0;
+  virtual void SetLineBreakStrategy(LineBreakStrategy lineBreakStrategy) = 0;
+  virtual void SetTextAlign(TextAlign value) = 0;
+  virtual void SetTextOverflow(TextOverflow value) = 0;
+  virtual void SetMaxLines(uint32_t value) = 0;
+  virtual void SetTextIndent(const Dimension &value) = 0;
+  virtual void SetLineHeight(const Dimension &value) = 0;
+  virtual void SetLineSpacing(const Dimension &value) = 0;
+  virtual void SetTextDecoration(TextDecoration value) = 0;
+  virtual void SetTextDecorationColor(const Color &value) = 0;
+  virtual void SetTextDecorationStyle(TextDecorationStyle value) = 0;
+  virtual void SetBaselineOffset(const Dimension &value) = 0;
+  virtual void SetTextCase(TextCase value) = 0;
+  virtual void SetLetterSpacing(const Dimension &value) = 0;
+  virtual void SetAdaptMinFontSize(const Dimension &value) = 0;
+  virtual void SetAdaptMaxFontSize(const Dimension &value) = 0;
+  virtual void SetHeightAdaptivePolicy(TextHeightAdaptivePolicy value) = 0;
+  virtual void SetTextDetectEnable(bool value) = 0;
+  virtual void
+  SetTextDetectConfig(const TextDetectConfig &textDetectConfig) = 0;
+  virtual void OnSetWidth(){};
+  virtual void OnSetHeight(){};
+  virtual void OnSetAlign(){};
+  virtual void SetOnClick(std::function<void(BaseEventInfo *info)> &&click) = 0;
+  virtual void ClearOnClick() = 0;
+  virtual void SetRemoteMessage(std::function<void()> &&click) = 0;
+  virtual void SetCopyOption(CopyOptions copyOption) = 0;
+  virtual void SetOnCopy(std::function<void(const std::string &)> &&func) = 0;
+  virtual void SetEllipsisMode(EllipsisMode modal) = 0;
 
-    virtual void SetOnDragStart(NG::OnDragStartFunc&& onDragStart) = 0;
-    virtual void SetOnDragEnter(NG::OnDragDropFunc&& onDragEnter) = 0;
-    virtual void SetOnDragMove(NG::OnDragDropFunc&& onDragMove) = 0;
-    virtual void SetOnDragLeave(NG::OnDragDropFunc&& onDragLeave) = 0;
-    virtual void SetOnDrop(NG::OnDragDropFunc&& onDrop) = 0;
-    virtual void SetDraggable(bool draggable) = 0;
+  virtual void SetOnDragStart(NG::OnDragStartFunc &&onDragStart) = 0;
+  virtual void SetOnDragEnter(NG::OnDragDropFunc &&onDragEnter) = 0;
+  virtual void SetOnDragMove(NG::OnDragDropFunc &&onDragMove) = 0;
+  virtual void SetOnDragLeave(NG::OnDragDropFunc &&onDragLeave) = 0;
+  virtual void SetOnDrop(NG::OnDragDropFunc &&onDrop) = 0;
+  virtual void SetDraggable(bool draggable) = 0;
 
-    virtual void SetTextSelection(int32_t startIndex, int32_t endIndex) = 0;
-    virtual void SetTextSelectableMode(TextSelectableMode textSelectable) = 0;
-    virtual void BindSelectionMenu(NG::TextSpanType& spanType, NG::TextResponseType& responseType,
-        std::function<void()>& buildFunc, NG::SelectMenuParam& menuParam) {};
-    virtual void SetOnTextSelectionChange(std::function<void(int32_t, int32_t)>&& func) {};
-    virtual RefPtr<TextControllerBase> GetTextController()
-    {
-        return nullptr;
-    };
-    virtual void SetClipEdge(bool clip) = 0;
-    virtual void SetFontFeature(const std::list<std::pair<std::string, int32_t>>& value) = 0;
-    virtual void SetSelectionMenuOptions(
-        const NG::OnCreateMenuCallback&& onCreateMenuCallback, const NG::OnMenuItemClickCallback&& onMenuItemClick) {};
-    virtual void SetResponseRegion(bool isUserSetResponseRegion) {};
-    virtual void SetHalfLeading(bool halfLeading) = 0;
+  virtual void SetTextSelection(int32_t startIndex, int32_t endIndex) = 0;
+  virtual void SetTextSelectableMode(TextSelectableMode textSelectable) = 0;
+  virtual void BindSelectionMenu(NG::TextSpanType &spanType,
+                                 NG::TextResponseType &responseType,
+                                 std::function<void()> &buildFunc,
+                                 NG::SelectMenuParam &menuParam){};
+  virtual void
+  SetOnTextSelectionChange(std::function<void(int32_t, int32_t)> &&func){};
+  virtual RefPtr<TextControllerBase> GetTextController() { return nullptr; };
+  virtual void SetClipEdge(bool clip) = 0;
+  virtual void
+  SetFontFeature(const std::list<std::pair<std::string, int32_t>> &value) = 0;
+  virtual void SetSelectionMenuOptions(
+      const NG::OnCreateMenuCallback &&onCreateMenuCallback,
+      const NG::OnMenuItemClickCallback &&onMenuItemClick){};
+  virtual void SetResponseRegion(bool isUserSetResponseRegion){};
+  virtual void SetHalfLeading(bool halfLeading) = 0;
 
 private:
-    static std::unique_ptr<TextModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<TextModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

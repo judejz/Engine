@@ -26,23 +26,26 @@ namespace TextEngine {
  */
 class ThemeFontProvider : virtual public IFontProvider {
 public:
-    /*
-     * @brief Returns single instance.
-     */
-    static std::shared_ptr<ThemeFontProvider> GetInstance() noexcept(true);
+  /*
+   * @brief Returns single instance.
+   */
+  static std::shared_ptr<ThemeFontProvider> GetInstance() noexcept(true);
 
-    int LoadFont(const std::string& familyName, const void *data, size_t datalen) noexcept(true);
+  int LoadFont(const std::string &familyName, const void *data,
+               size_t datalen) noexcept(true);
 
-    std::shared_ptr<VariantFontStyleSet> MatchFamily(const std::string& familyName) noexcept(true) override;
+  std::shared_ptr<VariantFontStyleSet>
+  MatchFamily(const std::string &familyName) noexcept(true) override;
 
 private:
-    void ReportMemoryUsage(const std::string& member, const bool needThis) const override;
+  void ReportMemoryUsage(const std::string &member,
+                         const bool needThis) const override;
 
-    static inline std::shared_ptr<ThemeFontProvider> tfp = nullptr;
+  static inline std::shared_ptr<ThemeFontProvider> tfp = nullptr;
 
-    std::shared_ptr<VariantFontStyleSet> themeFontStyleSet_ = nullptr;
+  std::shared_ptr<VariantFontStyleSet> themeFontStyleSet_ = nullptr;
 
-    std::string familyName_ = "";
+  std::string familyName_ = "";
 };
 } // namespace TextEngine
 } // namespace Rosen

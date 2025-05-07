@@ -17,9 +17,8 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Subwindow> Subwindow::CreateSubwindow(int32_t instanceId)
-{
-    return nullptr;
+RefPtr<Subwindow> Subwindow::CreateSubwindow(int32_t instanceId) {
+  return nullptr;
 }
 
 } // namespace OHOS::Ace

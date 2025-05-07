@@ -20,118 +20,113 @@
 
 namespace OHOS {
 namespace MMI {
-int32_t ProcessingMouseDevice::TransformJsonDataToInputData(const DeviceItem& fingerEventArrays,
-    InputEventArray& inputEventArray)
-{
-    CALL_DEBUG_ENTER;
-    std::vector<DeviceEvent> inputData = fingerEventArrays.events;
-    if (inputData.empty()) {
-        MMI_HILOGE("Manage KeyBoard array failed, inputData is empty.");
-        return RET_ERR;
+int32_t ProcessingMouseDevice::TransformJsonDataToInputData(
+    const DeviceItem &fingerEventArrays, InputEventArray &inputEventArray) {
+  CALL_DEBUG_ENTER;
+  std::vector<DeviceEvent> inputData = fingerEventArrays.events;
+  if (inputData.empty()) {
+    MMI_HILOGE("Manage KeyBoard array failed, inputData is empty.");
+    return RET_ERR;
+  }
+  std::vector<MouseEvent> mouseEventArray;
+  if (AnalysisMouseEvent(inputData, mouseEventArray) == RET_ERR) {
+    return RET_ERR;
+  }
+  TransformMouseEventToInputEvent(mouseEventArray, inputEventArray);
+  return RET_OK;
+}
+
+void ProcessingMouseDevice::TransformMouseEventToInputEvent(
+    const std::vector<MouseEvent> &mouseEventArray,
+    InputEventArray &inputEventArray) {
+  for (const auto &item : mouseEventArray) {
+    if (item.eventType == "KEY_EVENT_PRESS") {
+      TransformKeyPressEvent(item, inputEventArray);
+    } else if (item.eventType == "KEY_EVENT_RELEASE") {
+      TransformKeyReleaseEvent(item, inputEventArray);
+    } else if (item.eventType == "KEY_EVENT_CLICK") {
+      TransformKeyClickEvent(item, inputEventArray);
+    } else if (item.eventType == "MOUSE_EVENT_MOVE") {
+      TransformMouseMoveEvent(item, inputEventArray);
+    } else if (item.eventType == "MOUSE_EVENT_WHEEL") {
+      TransformMouseWheelEvent(item, inputEventArray);
+    } else if (item.eventType == "MOUSE_EVENT_HWHEEL") {
+      TransformMouseHwheelEvent(item, inputEventArray);
+    } else {
+      MMI_HILOGW("Json file format error");
     }
-    std::vector<MouseEvent> mouseEventArray;
-    if (AnalysisMouseEvent(inputData, mouseEventArray) == RET_ERR) {
-        return RET_ERR;
-    }
-    TransformMouseEventToInputEvent(mouseEventArray, inputEventArray);
-    return RET_OK;
+  }
 }
 
-void ProcessingMouseDevice::TransformMouseEventToInputEvent(const std::vector<MouseEvent>& mouseEventArray,
-    InputEventArray& inputEventArray)
-{
-    for (const auto &item : mouseEventArray) {
-        if (item.eventType == "KEY_EVENT_PRESS") {
-            TransformKeyPressEvent(item, inputEventArray);
-        } else if (item.eventType == "KEY_EVENT_RELEASE") {
-            TransformKeyReleaseEvent(item, inputEventArray);
-        } else if (item.eventType == "KEY_EVENT_CLICK") {
-            TransformKeyClickEvent(item, inputEventArray);
-        } else if (item.eventType == "MOUSE_EVENT_MOVE") {
-            TransformMouseMoveEvent(item, inputEventArray);
-        } else if (item.eventType == "MOUSE_EVENT_WHEEL") {
-            TransformMouseWheelEvent(item, inputEventArray);
-        } else if (item.eventType == "MOUSE_EVENT_HWHEEL") {
-            TransformMouseHwheelEvent(item, inputEventArray);
-        } else {
-            MMI_HILOGW("Json file format error");
-        }
-    }
+int32_t ProcessingMouseDevice::AnalysisMouseEvent(
+    const std::vector<DeviceEvent> &inputData,
+    std::vector<MouseEvent> &mouseEventArray) {
+  MouseEvent mouseEvent = {};
+  for (const auto &item : inputData) {
+    mouseEvent = {};
+    mouseEvent.eventType = item.eventType;
+    mouseEvent.keyValue = item.keyValue;
+    mouseEvent.blockTime = item.blockTime;
+    mouseEvent.xPos = item.xPos;
+    mouseEvent.yPos = item.yPos;
+    mouseEvent.distance = item.distance;
+    mouseEvent.direction = item.direction;
+    mouseEventArray.push_back(mouseEvent);
+  }
+  return RET_OK;
 }
 
-int32_t ProcessingMouseDevice::AnalysisMouseEvent(const std::vector<DeviceEvent>& inputData,
-    std::vector<MouseEvent>& mouseEventArray)
-{
-    MouseEvent mouseEvent = {};
-    for (const auto &item : inputData) {
-        mouseEvent = {};
-        mouseEvent.eventType = item.eventType;
-        mouseEvent.keyValue = item.keyValue;
-        mouseEvent.blockTime = item.blockTime;
-        mouseEvent.xPos = item.xPos;
-        mouseEvent.yPos = item.yPos;
-        mouseEvent.distance = item.distance;
-        mouseEvent.direction = item.direction;
-        mouseEventArray.push_back(mouseEvent);
-    }
-    return RET_OK;
+void ProcessingMouseDevice::TransformKeyPressEvent(
+    const MouseEvent &mouseEvent, InputEventArray &inputEventArray) {
+  uint16_t keyValue = static_cast<uint16_t>(mouseEvent.keyValue);
+  SetKeyPressEvent(inputEventArray, mouseEvent.blockTime, keyValue);
+  SetSynReport(inputEventArray);
 }
 
-void ProcessingMouseDevice::TransformKeyPressEvent(const MouseEvent& mouseEvent,
-    InputEventArray& inputEventArray)
-{
-    uint16_t keyValue = static_cast<uint16_t>(mouseEvent.keyValue);
-    SetKeyPressEvent(inputEventArray, mouseEvent.blockTime, keyValue);
-    SetSynReport(inputEventArray);
+void ProcessingMouseDevice::TransformKeyReleaseEvent(
+    const MouseEvent &mouseEvent, InputEventArray &inputEventArray) {
+  uint16_t keyValue = static_cast<uint16_t>(mouseEvent.keyValue);
+  SetKeyReleaseEvent(inputEventArray, mouseEvent.blockTime, keyValue);
+  SetSynReport(inputEventArray);
 }
 
-void ProcessingMouseDevice::TransformKeyReleaseEvent(const MouseEvent& mouseEvent,
-    InputEventArray& inputEventArray)
-{
-    uint16_t keyValue = static_cast<uint16_t>(mouseEvent.keyValue);
-    SetKeyReleaseEvent(inputEventArray, mouseEvent.blockTime, keyValue);
-    SetSynReport(inputEventArray);
+void ProcessingMouseDevice::TransformKeyClickEvent(
+    const MouseEvent &mouseEvent, InputEventArray &inputEventArray) {
+  uint16_t keyValue = static_cast<uint16_t>(mouseEvent.keyValue);
+  SetKeyPressEvent(inputEventArray, mouseEvent.blockTime, keyValue);
+  SetSynReport(inputEventArray);
+  SetKeyReleaseEvent(inputEventArray, mouseEvent.blockTime, keyValue);
+  SetSynReport(inputEventArray);
 }
 
-void ProcessingMouseDevice::TransformKeyClickEvent(const MouseEvent& mouseEvent,
-                                                   InputEventArray& inputEventArray)
-{
-    uint16_t keyValue = static_cast<uint16_t>(mouseEvent.keyValue);
-    SetKeyPressEvent(inputEventArray, mouseEvent.blockTime, keyValue);
-    SetSynReport(inputEventArray);
-    SetKeyReleaseEvent(inputEventArray, mouseEvent.blockTime, keyValue);
-    SetSynReport(inputEventArray);
+void ProcessingMouseDevice::TransformMouseMoveEvent(
+    const MouseEvent &mouseEvent, InputEventArray &inputEventArray) {
+  SetRelX(inputEventArray, mouseEvent.blockTime, mouseEvent.xPos);
+  SetSynReport(inputEventArray);
+  SetRelY(inputEventArray, mouseEvent.blockTime, mouseEvent.yPos);
+  SetSynReport(inputEventArray);
 }
 
-void ProcessingMouseDevice::TransformMouseMoveEvent(const MouseEvent& mouseEvent,
-    InputEventArray& inputEventArray)
-{
-    SetRelX(inputEventArray, mouseEvent.blockTime, mouseEvent.xPos);
-    SetSynReport(inputEventArray);
-    SetRelY(inputEventArray, mouseEvent.blockTime, mouseEvent.yPos);
-    SetSynReport(inputEventArray);
+void ProcessingMouseDevice::TransformMouseWheelEvent(
+    const MouseEvent &mouseEvent, InputEventArray &inputEventArray) {
+  uint32_t distance = static_cast<uint32_t>(mouseEvent.distance);
+  if (mouseEvent.direction == "up") {
+    distance = ~distance + 1;
+  }
+  SetRelWheel(inputEventArray, mouseEvent.blockTime,
+              static_cast<int32_t>(distance));
+  SetSynReport(inputEventArray);
 }
 
-void ProcessingMouseDevice::TransformMouseWheelEvent(const MouseEvent& mouseEvent,
-    InputEventArray& inputEventArray)
-{
-    uint32_t distance = static_cast<uint32_t>(mouseEvent.distance);
-    if (mouseEvent.direction == "up") {
-        distance = ~distance + 1;
-    }
-    SetRelWheel(inputEventArray, mouseEvent.blockTime, static_cast<int32_t>(distance));
-    SetSynReport(inputEventArray);
-}
-
-void ProcessingMouseDevice::TransformMouseHwheelEvent(const MouseEvent& mouseEvent,
-    InputEventArray& inputEventArray)
-{
-    uint32_t distance = static_cast<uint32_t>(mouseEvent.distance);
-    if (mouseEvent.direction == "left") {
-        distance = ~distance + 1;
-    }
-    SetRelWheel(inputEventArray, mouseEvent.blockTime, static_cast<int32_t>(distance));
-    SetSynReport(inputEventArray);
+void ProcessingMouseDevice::TransformMouseHwheelEvent(
+    const MouseEvent &mouseEvent, InputEventArray &inputEventArray) {
+  uint32_t distance = static_cast<uint32_t>(mouseEvent.distance);
+  if (mouseEvent.direction == "left") {
+    distance = ~distance + 1;
+  }
+  SetRelWheel(inputEventArray, mouseEvent.blockTime,
+              static_cast<int32_t>(distance));
+  SetSynReport(inputEventArray);
 }
 } // namespace MMI
 } // namespace OHOS

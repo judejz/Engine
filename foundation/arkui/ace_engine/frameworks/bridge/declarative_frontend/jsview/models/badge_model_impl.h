@@ -21,11 +21,11 @@
 namespace OHOS::Ace::Framework {
 class BadgeModelImpl : public OHOS::Ace::BadgeModel {
 public:
-    void Create(BadgeParameters& badgeParameters) override;
-    void SetIsDefault(bool isDefaultFontSize, bool isDefaultBadgeSize) override {};
+  void Create(BadgeParameters &badgeParameters) override;
+  void SetIsDefault(bool isDefaultFontSize, bool isDefaultBadgeSize) override{};
 
 private:
-    void SetPositionForBadge(BadgeParameters& badgeParameters);
+  void SetPositionForBadge(BadgeParameters &badgeParameters);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_BADGE_MODEL_IMPL_H

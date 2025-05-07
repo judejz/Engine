@@ -24,49 +24,51 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT MenuItemGroupLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(MenuItemGroupLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(MenuItemGroupLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    using ItemPositionMap = std::map<int32_t, std::pair<float, float>>;
+  using ItemPositionMap = std::map<int32_t, std::pair<float, float>>;
 
-    MenuItemGroupLayoutAlgorithm(int32_t headerIndex, int32_t footerIndex, int32_t itemStartIndex)
-        : headerIndex_(headerIndex), footerIndex_(footerIndex), itemStartIndex_(itemStartIndex)
-    {}
-    ~MenuItemGroupLayoutAlgorithm() override = default;
+  MenuItemGroupLayoutAlgorithm(int32_t headerIndex, int32_t footerIndex,
+                               int32_t itemStartIndex)
+      : headerIndex_(headerIndex), footerIndex_(footerIndex),
+        itemStartIndex_(itemStartIndex) {}
+  ~MenuItemGroupLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    bool NeedHeaderPadding(const RefPtr<FrameNode>& host);
-    bool NeedFooterPadding(const RefPtr<FrameNode>& host);
+  bool NeedHeaderPadding(const RefPtr<FrameNode> &host);
+  bool NeedFooterPadding(const RefPtr<FrameNode> &host);
 
-    void LayoutHeader(LayoutWrapper* layoutWrapper);
-    void LayoutFooter(LayoutWrapper* layoutWrapper);
-    void LayoutIndex(const RefPtr<LayoutWrapper>& wrapper, const OffsetF& offset);
-    void LayoutMenuItem(LayoutWrapper* layoutWrapper);
+  void LayoutHeader(LayoutWrapper *layoutWrapper);
+  void LayoutFooter(LayoutWrapper *layoutWrapper);
+  void LayoutIndex(const RefPtr<LayoutWrapper> &wrapper, const OffsetF &offset);
+  void LayoutMenuItem(LayoutWrapper *layoutWrapper);
 
-    float GetChildrenMaxWidth(
-        const std::list<RefPtr<LayoutWrapper>>& children, const LayoutConstraintF& layoutConstraint);
-    std::list<WeakPtr<UINode>> GetItemsAndGroups(const RefPtr<FrameNode>& host) const;
-    RefPtr<FrameNode> GetBrotherNode(const RefPtr<FrameNode>& host);
-    bool IsLastNode(const RefPtr<FrameNode>& host) const;
+  float GetChildrenMaxWidth(const std::list<RefPtr<LayoutWrapper>> &children,
+                            const LayoutConstraintF &layoutConstraint);
+  std::list<WeakPtr<UINode>>
+  GetItemsAndGroups(const RefPtr<FrameNode> &host) const;
+  RefPtr<FrameNode> GetBrotherNode(const RefPtr<FrameNode> &host);
+  bool IsLastNode(const RefPtr<FrameNode> &host) const;
 
-    void UpdateHeaderAndFooterMargin(LayoutWrapper* layoutWrapper) const;
+  void UpdateHeaderAndFooterMargin(LayoutWrapper *layoutWrapper) const;
 
-    int32_t headerIndex_ = -1;
-    int32_t footerIndex_ = -1;
-    int32_t itemStartIndex_ = 0;
+  int32_t headerIndex_ = -1;
+  int32_t footerIndex_ = -1;
+  int32_t itemStartIndex_ = 0;
 
-    bool needHeaderPadding_ = false;
-    bool needFooterPadding_ = false;
+  bool needHeaderPadding_ = false;
+  bool needFooterPadding_ = false;
 
-    float groupDividerPadding_ = 0.0f;
+  float groupDividerPadding_ = 0.0f;
 
-    ItemPositionMap itemPosition_;
+  ItemPositionMap itemPosition_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(MenuItemGroupLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(MenuItemGroupLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MENU_MENU_ITEM_GROUP_MENU_ITEM_GROUP_LAYOUT_ALGORITHM_H

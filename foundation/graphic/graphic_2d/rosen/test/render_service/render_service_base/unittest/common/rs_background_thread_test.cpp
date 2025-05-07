@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "common/rs_background_thread.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -22,10 +22,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSBackgroundThreadTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSBackgroundThreadTest::SetUpTestCase() {}
@@ -39,10 +39,9 @@ void RSBackgroundThreadTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSBackgroundThreadTest, PostTaskTest, TestSize.Level1)
-{
-    std::function<void()> func = []() -> void {};
-    RSBackgroundThread::Instance().PostTask(func);
+HWTEST_F(RSBackgroundThreadTest, PostTaskTest, TestSize.Level1) {
+  std::function<void()> func = []() -> void {};
+  RSBackgroundThread::Instance().PostTask(func);
 }
 
 /**
@@ -51,10 +50,9 @@ HWTEST_F(RSBackgroundThreadTest, PostTaskTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9OX7J
  */
-HWTEST_F(RSBackgroundThreadTest, PostSyncTaskTest, TestSize.Level1)
-{
-    std::function<void()> func = []() -> void {};
-    RSBackgroundThread::Instance().PostSyncTask(func);
-    EXPECT_TRUE(RSBackgroundThread::Instance().handler_!=nullptr);
+HWTEST_F(RSBackgroundThreadTest, PostSyncTaskTest, TestSize.Level1) {
+  std::function<void()> func = []() -> void {};
+  RSBackgroundThread::Instance().PostSyncTask(func);
+  EXPECT_TRUE(RSBackgroundThread::Instance().handler_ != nullptr);
 }
 } // namespace OHOS::Rosen

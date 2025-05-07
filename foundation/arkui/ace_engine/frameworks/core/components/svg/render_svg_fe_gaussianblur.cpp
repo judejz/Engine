@@ -19,21 +19,21 @@
 
 namespace OHOS::Ace {
 
-void RenderSvgFeGaussianBlur::Update(const RefPtr<Component> &component)
-{
-    const RefPtr<SvgFeGaussianBlurComponent> feComponent = AceType::DynamicCast<SvgFeGaussianBlurComponent>(component);
-    if (!feComponent) {
-        LOGW("fe offset component is null");
-        return;
-    }
+void RenderSvgFeGaussianBlur::Update(const RefPtr<Component> &component) {
+  const RefPtr<SvgFeGaussianBlurComponent> feComponent =
+      AceType::DynamicCast<SvgFeGaussianBlurComponent>(component);
+  if (!feComponent) {
+    LOGW("fe offset component is null");
+    return;
+  }
 
-    auto& declaration = feComponent->GetDeclaration();
-    if (declaration) {
-        deviationX_ = declaration->GetStdDeviationX();
-        deviationY_ = declaration->GetStdDeviationY();
-        edgeMode_ = declaration->GetEdgeMode();
-        SetFeCommonAttrs(declaration);
-    }
+  auto &declaration = feComponent->GetDeclaration();
+  if (declaration) {
+    deviationX_ = declaration->GetStdDeviationX();
+    deviationY_ = declaration->GetStdDeviationY();
+    edgeMode_ = declaration->GetEdgeMode();
+    SetFeCommonAttrs(declaration);
+  }
 }
 
 } // namespace OHOS::Ace

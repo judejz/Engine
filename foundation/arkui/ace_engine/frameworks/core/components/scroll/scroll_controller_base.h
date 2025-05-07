@@ -32,80 +32,69 @@ constexpr uint32_t POSITION_TOP = 1 << 0;
 constexpr uint32_t POSITION_BOTTOM = 1 << 1;
 
 enum class ScrollEvent : size_t {
-    SCROLL_TOP = 0,
-    SCROLL_BOTTOM,
-    SCROLL_TOUCHUP,
-    SCROLL_END,
-    SCROLL_POSITION,
-    SCROLL_EDGE,
-    SCROLL_LEFT,
-    SCROLL_RIGHT,
-    UNKNOWN,
+  SCROLL_TOP = 0,
+  SCROLL_BOTTOM,
+  SCROLL_TOUCHUP,
+  SCROLL_END,
+  SCROLL_POSITION,
+  SCROLL_EDGE,
+  SCROLL_LEFT,
+  SCROLL_RIGHT,
+  UNKNOWN,
 };
 
 enum class ScrollEdgeType : size_t {
-    SCROLL_TOP = 0,
-    SCROLL_BOTTOM,
-    SCROLL_LEFT,
-    SCROLL_RIGHT,
-    SCROLL_NONE,
+  SCROLL_TOP = 0,
+  SCROLL_BOTTOM,
+  SCROLL_LEFT,
+  SCROLL_RIGHT,
+  SCROLL_NONE,
 };
 
 enum class ScrollAlign {
-    START = 0,
-    CENTER,
-    END,
-    AUTO,
-    NONE,
+  START = 0,
+  CENTER,
+  END,
+  AUTO,
+  NONE,
 };
 
 using OnFinishFunc = std::function<void()>;
 class ACE_EXPORT ScrollControllerBase : public AceType {
-    DECLARE_ACE_TYPE(ScrollControllerBase, AceType);
+  DECLARE_ACE_TYPE(ScrollControllerBase, AceType);
 
 public:
-    ScrollControllerBase() = default;
-    ~ScrollControllerBase() override = default;
+  ScrollControllerBase() = default;
+  ~ScrollControllerBase() override = default;
 
-    virtual void ScrollToIndex(int32_t index, bool smooth = false, ScrollAlign align = ScrollAlign::NONE,
-        std::optional<float> extraOffset = std::nullopt)
-    {}
+  virtual void ScrollToIndex(int32_t index, bool smooth = false,
+                             ScrollAlign align = ScrollAlign::NONE,
+                             std::optional<float> extraOffset = std::nullopt) {}
 
-    virtual void JumpToItemInGroup(int32_t index, int32_t indexInGroup, bool smooth = false,
-        ScrollAlign align = ScrollAlign::NONE, int32_t source = 3) {} // 3 is SCROLL_FROM_JUMP
+  virtual void JumpToItemInGroup(int32_t index, int32_t indexInGroup,
+                                 bool smooth = false,
+                                 ScrollAlign align = ScrollAlign::NONE,
+                                 int32_t source = 3) {} // 3 is SCROLL_FROM_JUMP
 
-    virtual Axis GetScrollDirection() const
-    {
-        return Axis::NONE;
-    }
+  virtual Axis GetScrollDirection() const { return Axis::NONE; }
 
-    virtual bool AnimateTo(
-        const Dimension& position, float duration, const RefPtr<Curve>& curve, bool smooth, bool canOverScroll = false)
-    {
-        return true;
-    }
-    virtual void ScrollBy(double pixelX, double pixelY, bool smooth) {}
-    virtual void ScrollToEdge(ScrollEdgeType scrollEdgeType, float velocity) {}
-    virtual void ScrollToEdge(ScrollEdgeType scrollEdgeType, bool smooth) {}
-    virtual void Fling(double flingVelocity) {}
-    virtual void ScrollPage(bool reverse, bool smooth) {}
-    virtual Offset GetCurrentOffset() const
-    {
-        return Offset();
-    }
-    virtual bool IsAtEnd() const
-    {
-        return true;
-    }
-    virtual Rect GetItemRect(int32_t index) const
-    {
-        return Rect();
-    }
-    virtual Rect GetItemRectInGroup(int32_t index, int32_t indexInGroup) const
-    {
-        return Rect();
-    }
-    virtual void CloseAllSwipeActions(OnFinishFunc&& onFinishCallback) {}
+  virtual bool AnimateTo(const Dimension &position, float duration,
+                         const RefPtr<Curve> &curve, bool smooth,
+                         bool canOverScroll = false) {
+    return true;
+  }
+  virtual void ScrollBy(double pixelX, double pixelY, bool smooth) {}
+  virtual void ScrollToEdge(ScrollEdgeType scrollEdgeType, float velocity) {}
+  virtual void ScrollToEdge(ScrollEdgeType scrollEdgeType, bool smooth) {}
+  virtual void Fling(double flingVelocity) {}
+  virtual void ScrollPage(bool reverse, bool smooth) {}
+  virtual Offset GetCurrentOffset() const { return Offset(); }
+  virtual bool IsAtEnd() const { return true; }
+  virtual Rect GetItemRect(int32_t index) const { return Rect(); }
+  virtual Rect GetItemRectInGroup(int32_t index, int32_t indexInGroup) const {
+    return Rect();
+  }
+  virtual void CloseAllSwipeActions(OnFinishFunc &&onFinishCallback) {}
 };
 } // namespace OHOS::Ace
 

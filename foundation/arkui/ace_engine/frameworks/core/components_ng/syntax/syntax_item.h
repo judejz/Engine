@@ -28,52 +28,42 @@
 
 namespace OHOS::Ace::NG {
 
-// Syntax nodes are used for ForEach, LazyForEach, and IfElse nodes to wrap up the generated sub components and are
-// uniquely identified by keys.
+// Syntax nodes are used for ForEach, LazyForEach, and IfElse nodes to wrap up
+// the generated sub components and are uniquely identified by keys.
 class ACE_EXPORT SyntaxItem : public UINode {
-    DECLARE_ACE_TYPE(SyntaxItem, UINode);
+  DECLARE_ACE_TYPE(SyntaxItem, UINode);
 
 public:
-    explicit SyntaxItem(const std::string& key)
-        : UINode(V2::JS_SYNTAX_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId()), key_(key)
-    {}
-    ~SyntaxItem() override
-    {
-        SetRemoveSilently(true);
-    }
+  explicit SyntaxItem(const std::string &key)
+      : UINode(V2::JS_SYNTAX_ITEM_ETS_TAG,
+               ElementRegister::GetInstance()->MakeUniqueId()),
+        key_(key) {}
+  ~SyntaxItem() override { SetRemoveSilently(true); }
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    const std::string& GetKey() const
-    {
-        return key_;
-    }
+  const std::string &GetKey() const { return key_; }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        UINode::ToJsonValue(json, filter);
-        json->PutExtAttr("key", key_.c_str(), filter);
-    }
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    UINode::ToJsonValue(json, filter);
+    json->PutExtAttr("key", key_.c_str(), filter);
+  }
 
-    void FromJson(const std::unique_ptr<JsonValue>& json) override
-    {
-        UINode::FromJson(json);
-    }
+  void FromJson(const std::unique_ptr<JsonValue> &json) override {
+    UINode::FromJson(json);
+  }
 
-    static RefPtr<SyntaxItem> CreateSyntaxItemNode(const std::string& key)
-    {
-        auto node = AceType::MakeRefPtr<SyntaxItem>(key);
-        ElementRegister::GetInstance()->AddUINode(node);
-        return node;
-    }
+  static RefPtr<SyntaxItem> CreateSyntaxItemNode(const std::string &key) {
+    auto node = AceType::MakeRefPtr<SyntaxItem>(key);
+    ElementRegister::GetInstance()->AddUINode(node);
+    return node;
+  }
 
 private:
-    std::string key_;
+  std::string key_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SyntaxItem);
+  ACE_DISALLOW_COPY_AND_MOVE(SyntaxItem);
 };
 
 } // namespace OHOS::Ace::NG

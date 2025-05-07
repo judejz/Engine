@@ -46,40 +46,43 @@ int32_t AceChecker::foreachItems_ = FOREACH_ITEMS;
 int32_t AceChecker::flexLayouts_ = FLEX_LAYOUTS;
 
 #ifdef HICHECKER_EXISTS
-bool AceChecker::IsPerformanceCheckEnabled()
-{
-    return HiviewDFX::HiChecker::Contains(HiviewDFX::Rule::RULE_CHECK_ARKUI_PERFORMANCE);
+bool AceChecker::IsPerformanceCheckEnabled() {
+  return HiviewDFX::HiChecker::Contains(
+      HiviewDFX::Rule::RULE_CHECK_ARKUI_PERFORMANCE);
 }
 
-void AceChecker::NotifyCaution(const std::string& tag)
-{
-    HiviewDFX::Caution caution;
-    caution.SetTriggerRule(HiviewDFX::Rule::RULE_CHECK_ARKUI_PERFORMANCE);
-    HiviewDFX::HiChecker::NotifyCaution(HiviewDFX::Rule::RULE_CHECK_ARKUI_PERFORMANCE, tag, caution);
+void AceChecker::NotifyCaution(const std::string &tag) {
+  HiviewDFX::Caution caution;
+  caution.SetTriggerRule(HiviewDFX::Rule::RULE_CHECK_ARKUI_PERFORMANCE);
+  HiviewDFX::HiChecker::NotifyCaution(
+      HiviewDFX::Rule::RULE_CHECK_ARKUI_PERFORMANCE, tag, caution);
 }
 
-void AceChecker::InitPerformanceParameters()
-{
-    if (!IsPerformanceCheckEnabled()) {
-        return;
-    }
-    AceChecker::pageNodes_ = system::GetIntParameter<int>("arkui.performancecheck.9901.pagenodes", PAGE_NODES);
-    AceChecker::pageDepth_ = system::GetIntParameter<int>("arkui.performancecheck.9901.pagedepth", PAGE_DEPTH);
-    AceChecker::nodeChildren_ = system::GetIntParameter<int>("arkui.performancecheck.9901.nodechildren", NODE_CHILDREN);
-    AceChecker::functionTimeout_ =
-        system::GetIntParameter<int>("arkui.performancecheck.9902.functiontimeout", FUNCTION_TIMEOUT);
-    AceChecker::vsyncTimeout_ = system::GetIntParameter<int>("arkui.performancecheck.9903.vsynctimeout", VSYNC_TIMEOUT);
-    AceChecker::nodeTimeout_ = system::GetIntParameter<int>("arkui.performancecheck.9903.nodetimeout", NODE_TIMEOUT);
-    AceChecker::foreachItems_ = system::GetIntParameter<int>("arkui.performancecheck.9904.foreachitems", FOREACH_ITEMS);
-    AceChecker::flexLayouts_ = system::GetIntParameter<int>("arkui.performancecheck.9905.flexlayouts", FLEX_LAYOUTS);
+void AceChecker::InitPerformanceParameters() {
+  if (!IsPerformanceCheckEnabled()) {
+    return;
+  }
+  AceChecker::pageNodes_ = system::GetIntParameter<int>(
+      "arkui.performancecheck.9901.pagenodes", PAGE_NODES);
+  AceChecker::pageDepth_ = system::GetIntParameter<int>(
+      "arkui.performancecheck.9901.pagedepth", PAGE_DEPTH);
+  AceChecker::nodeChildren_ = system::GetIntParameter<int>(
+      "arkui.performancecheck.9901.nodechildren", NODE_CHILDREN);
+  AceChecker::functionTimeout_ = system::GetIntParameter<int>(
+      "arkui.performancecheck.9902.functiontimeout", FUNCTION_TIMEOUT);
+  AceChecker::vsyncTimeout_ = system::GetIntParameter<int>(
+      "arkui.performancecheck.9903.vsynctimeout", VSYNC_TIMEOUT);
+  AceChecker::nodeTimeout_ = system::GetIntParameter<int>(
+      "arkui.performancecheck.9903.nodetimeout", NODE_TIMEOUT);
+  AceChecker::foreachItems_ = system::GetIntParameter<int>(
+      "arkui.performancecheck.9904.foreachitems", FOREACH_ITEMS);
+  AceChecker::flexLayouts_ = system::GetIntParameter<int>(
+      "arkui.performancecheck.9905.flexlayouts", FLEX_LAYOUTS);
 }
 #else
-bool AceChecker::IsPerformanceCheckEnabled()
-{
-    return false;
-}
+bool AceChecker::IsPerformanceCheckEnabled() { return false; }
 
-void AceChecker::NotifyCaution(const std::string& tag) {}
+void AceChecker::NotifyCaution(const std::string &tag) {}
 void AceChecker::InitPerformanceParameters() {}
 #endif
 

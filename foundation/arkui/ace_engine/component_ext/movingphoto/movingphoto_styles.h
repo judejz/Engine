@@ -24,14 +24,13 @@
 namespace OHOS::Ace::NG {
 
 struct MovingPhotoStyle {
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(VideoSource, int32_t);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(ImageSourceInfo, ImageSourceInfo);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(VideoSize, SizeF);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(ObjectFit, ImageFit);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(MovingPhotoUri, std::string);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(VideoSource, int32_t);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(ImageSourceInfo, ImageSourceInfo);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(VideoSize, SizeF);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(ObjectFit, ImageFit);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(MovingPhotoUri, std::string);
 };
 
 } // namespace OHOS::Ace::NG
 
 #endif // COMPONENT_EXT_MOVING_PHOTO_MOVING_PHOTO_STYLES_H
-

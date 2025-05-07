@@ -18,44 +18,45 @@
 
 #include <map>
 
-#include "netmanager_base_common_utils.h"
 #include "net_stats_info.h"
+#include "netmanager_base_common_utils.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
 namespace NetStatsDatabaseDefines {
-constexpr const char *NET_STATS_DATABASE_PATH = "/data/service/el1/public/netmanager/net_stats_data.db";
+constexpr const char *NET_STATS_DATABASE_PATH =
+    "/data/service/el1/public/netmanager/net_stats_data.db";
 constexpr const char *VERSION_TABLE_CREATE_PARAM =
     "Name CHAR(20) NOT NULL UNIQUE,"
     "Version INTEGER NOT NULL DEFAULT 0";
-constexpr const char *UID_TABLE_CREATE_PARAM =
-    "UID INTEGER NOT NULL,"
-    "IFace CHAR(50) NOT NULL,"
-    "Date INTEGER NOT NULL,"
-    "RxBytes INTEGER NOT NULL,"
-    "RxPackets INTEGER NOT NULL,"
-    "TxBytes INTEGER NOT NULL,"
-    "TxPackets INTEGER NOT NULL,"
-    "Ident CHAR(100) NOT NULL";
-constexpr const char *UID_SIM_TABLE_CREATE_PARAM =
-    "UID INTEGER NOT NULL,"
-    "IFace CHAR(50) NOT NULL,"
-    "Date INTEGER NOT NULL,"
-    "RxBytes INTEGER NOT NULL,"
-    "RxPackets INTEGER NOT NULL,"
-    "TxBytes INTEGER NOT NULL,"
-    "TxPackets INTEGER NOT NULL,"
-    "Ident CHAR(100) NOT NULL";
-constexpr const char *IFACE_TABLE_CREATE_PARAM =
-    "IFace CHAR(50) NOT NULL,"
-    "Date INTEGER NOT NULL,"
-    "RxBytes INTEGER NOT NULL,"
-    "RxPackets INTEGER NOT NULL,"
-    "TxBytes INTEGER NOT NULL,"
-    "TxPackets INTEGER NOT NULL";
-constexpr const char *UID_TABLE_PARAM_LIST = "UID,IFace,Date,RxBytes,RxPackets,TxBytes,TxPackets,Ident";
-constexpr const char *UID_SIM_TABLE_PARAM_LIST = "UID,IFace,Date,RxBytes,RxPackets,TxBytes,TxPackets,Ident";
-constexpr const char *IFACE_TABLE_PARAM_LIST = "IFace,Date,RxBytes,RxPackets,TxBytes,TxPackets";
+constexpr const char *UID_TABLE_CREATE_PARAM = "UID INTEGER NOT NULL,"
+                                               "IFace CHAR(50) NOT NULL,"
+                                               "Date INTEGER NOT NULL,"
+                                               "RxBytes INTEGER NOT NULL,"
+                                               "RxPackets INTEGER NOT NULL,"
+                                               "TxBytes INTEGER NOT NULL,"
+                                               "TxPackets INTEGER NOT NULL,"
+                                               "Ident CHAR(100) NOT NULL";
+constexpr const char *UID_SIM_TABLE_CREATE_PARAM = "UID INTEGER NOT NULL,"
+                                                   "IFace CHAR(50) NOT NULL,"
+                                                   "Date INTEGER NOT NULL,"
+                                                   "RxBytes INTEGER NOT NULL,"
+                                                   "RxPackets INTEGER NOT NULL,"
+                                                   "TxBytes INTEGER NOT NULL,"
+                                                   "TxPackets INTEGER NOT NULL,"
+                                                   "Ident CHAR(100) NOT NULL";
+constexpr const char *IFACE_TABLE_CREATE_PARAM = "IFace CHAR(50) NOT NULL,"
+                                                 "Date INTEGER NOT NULL,"
+                                                 "RxBytes INTEGER NOT NULL,"
+                                                 "RxPackets INTEGER NOT NULL,"
+                                                 "TxBytes INTEGER NOT NULL,"
+                                                 "TxPackets INTEGER NOT NULL";
+constexpr const char *UID_TABLE_PARAM_LIST =
+    "UID,IFace,Date,RxBytes,RxPackets,TxBytes,TxPackets,Ident";
+constexpr const char *UID_SIM_TABLE_PARAM_LIST =
+    "UID,IFace,Date,RxBytes,RxPackets,TxBytes,TxPackets,Ident";
+constexpr const char *IFACE_TABLE_PARAM_LIST =
+    "IFace,Date,RxBytes,RxPackets,TxBytes,TxPackets";
 constexpr const char *VERSION_TABLE = "T_version";
 constexpr const char *IFACE_TABLE = "T_iface";
 constexpr const char *UID_TABLE = "T_uid";
@@ -64,8 +65,8 @@ constexpr const char *UID_SIM_TABLE = "T_uid_sim";
 constexpr int32_t UID_PARAM_NUM = 8;
 
 enum class DataType {
-    UID,
-    IFACE,
+  UID,
+  IFACE,
 };
 } // namespace NetStatsDatabaseDefines
 } // namespace NetManagerStandard

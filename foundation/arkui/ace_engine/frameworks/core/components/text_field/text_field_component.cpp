@@ -20,752 +20,604 @@
 
 namespace OHOS::Ace {
 
-TextFieldComponent::TextFieldComponent()
-{
-    if (!declaration_) {
-        declaration_ = AceType::MakeRefPtr<TextFieldDeclaration>();
-        declaration_->Init();
-    }
+TextFieldComponent::TextFieldComponent() {
+  if (!declaration_) {
+    declaration_ = AceType::MakeRefPtr<TextFieldDeclaration>();
+    declaration_->Init();
+  }
 }
 
-RefPtr<RenderNode> TextFieldComponent::CreateRenderNode()
-{
-    return RenderTextField::Create();
+RefPtr<RenderNode> TextFieldComponent::CreateRenderNode() {
+  return RenderTextField::Create();
 }
 
-RefPtr<Element> TextFieldComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<TextFieldElement>();
+RefPtr<Element> TextFieldComponent::CreateElement() {
+  return AceType::MakeRefPtr<TextFieldElement>();
 }
 
-const std::string& TextFieldComponent::GetValue() const
-{
-    return declaration_->GetValue();
+const std::string &TextFieldComponent::GetValue() const {
+  return declaration_->GetValue();
 }
 
-void TextFieldComponent::SetValue(const std::string& value)
-{
-    declaration_->SetValue(value);
+void TextFieldComponent::SetValue(const std::string &value) {
+  declaration_->SetValue(value);
 }
 
-bool TextFieldComponent::IsValueUpdated() const
-{
-    return declaration_->IsValueUpdated();
+bool TextFieldComponent::IsValueUpdated() const {
+  return declaration_->IsValueUpdated();
 }
 
-const std::string& TextFieldComponent::GetPlaceholder() const
-{
-    return declaration_->GetPlaceholder();
+const std::string &TextFieldComponent::GetPlaceholder() const {
+  return declaration_->GetPlaceholder();
 }
 
-void TextFieldComponent::SetPlaceholder(const std::string& placeholder)
-{
-    declaration_->SetPlaceholder(placeholder);
+void TextFieldComponent::SetPlaceholder(const std::string &placeholder) {
+  declaration_->SetPlaceholder(placeholder);
 }
 
-const Color& TextFieldComponent::GetPlaceholderColor() const
-{
-    return declaration_->GetPlaceholderColor();
+const Color &TextFieldComponent::GetPlaceholderColor() const {
+  return declaration_->GetPlaceholderColor();
 }
 
-void TextFieldComponent::SetPlaceholderColor(const Color& placeholderColor)
-{
-    declaration_->SetPlaceholderColor(placeholderColor);
+void TextFieldComponent::SetPlaceholderColor(const Color &placeholderColor) {
+  declaration_->SetPlaceholderColor(placeholderColor);
 }
 
-void TextFieldComponent::SetTextMaxLines(uint32_t textMaxLines)
-{
-    declaration_->SetTextMaxLines(textMaxLines);
+void TextFieldComponent::SetTextMaxLines(uint32_t textMaxLines) {
+  declaration_->SetTextMaxLines(textMaxLines);
 }
 
-TextAlign TextFieldComponent::GetTextAlign() const
-{
-    return declaration_->GetTextAlign();
+TextAlign TextFieldComponent::GetTextAlign() const {
+  return declaration_->GetTextAlign();
 }
 
-void TextFieldComponent::SetTextAlign(TextAlign textAlign)
-{
-    declaration_->SetTextAlign(textAlign);
+void TextFieldComponent::SetTextAlign(TextAlign textAlign) {
+  declaration_->SetTextAlign(textAlign);
 }
 
-uint32_t TextFieldComponent::GetTextMaxLines() const
-{
-    return declaration_->GetTextMaxLines();
+uint32_t TextFieldComponent::GetTextMaxLines() const {
+  return declaration_->GetTextMaxLines();
 }
 
-const TextStyle& TextFieldComponent::GetTextStyle() const
-{
-    return declaration_->GetTextStyle();
+const TextStyle &TextFieldComponent::GetTextStyle() const {
+  return declaration_->GetTextStyle();
 }
 
-void TextFieldComponent::SetTextStyle(const TextStyle& textStyle)
-{
-    declaration_->SetTextStyle(textStyle);
+void TextFieldComponent::SetTextStyle(const TextStyle &textStyle) {
+  declaration_->SetTextStyle(textStyle);
 }
 
-const TextStyle& TextFieldComponent::GetErrorTextStyle() const
-{
-    return declaration_->GetErrorTextStyle();
+const TextStyle &TextFieldComponent::GetErrorTextStyle() const {
+  return declaration_->GetErrorTextStyle();
 }
 
-void TextFieldComponent::SetErrorTextStyle(const TextStyle& errorTextStyle)
-{
-    declaration_->SetErrorTextStyle(errorTextStyle);
+void TextFieldComponent::SetErrorTextStyle(const TextStyle &errorTextStyle) {
+  declaration_->SetErrorTextStyle(errorTextStyle);
 }
 
-const Dimension& TextFieldComponent::GetErrorSpacing() const
-{
-    return declaration_->GetErrorSpacing();
+const Dimension &TextFieldComponent::GetErrorSpacing() const {
+  return declaration_->GetErrorSpacing();
 }
 
-void TextFieldComponent::SetErrorSpacing(const Dimension& errorSpacing)
-{
-    declaration_->SetErrorSpacing(errorSpacing);
+void TextFieldComponent::SetErrorSpacing(const Dimension &errorSpacing) {
+  declaration_->SetErrorSpacing(errorSpacing);
 }
 
-bool TextFieldComponent::GetErrorIsInner() const
-{
-    return declaration_->GetErrorIsInner();
+bool TextFieldComponent::GetErrorIsInner() const {
+  return declaration_->GetErrorIsInner();
 }
 
-void TextFieldComponent::SetErrorIsInner(bool errorIsInner)
-{
-    declaration_->SetErrorIsInner(errorIsInner);
+void TextFieldComponent::SetErrorIsInner(bool errorIsInner) {
+  declaration_->SetErrorIsInner(errorIsInner);
 }
 
-const Dimension& TextFieldComponent::GetErrorBorderWidth() const
-{
-    return declaration_->GetErrorBorderWidth();
+const Dimension &TextFieldComponent::GetErrorBorderWidth() const {
+  return declaration_->GetErrorBorderWidth();
 }
 
-void TextFieldComponent::SetErrorBorderWidth(const Dimension& errorBorderWidth)
-{
-    declaration_->SetErrorBorderWidth(errorBorderWidth);
+void TextFieldComponent::SetErrorBorderWidth(
+    const Dimension &errorBorderWidth) {
+  declaration_->SetErrorBorderWidth(errorBorderWidth);
 }
 
-const Color& TextFieldComponent::GetErrorBorderColor() const
-{
-    return declaration_->GetErrorBorderColor();
+const Color &TextFieldComponent::GetErrorBorderColor() const {
+  return declaration_->GetErrorBorderColor();
 }
 
-void TextFieldComponent::SetErrorBorderColor(const Color& errorBorderColor)
-{
-    declaration_->SetErrorBorderColor(errorBorderColor);
+void TextFieldComponent::SetErrorBorderColor(const Color &errorBorderColor) {
+  declaration_->SetErrorBorderColor(errorBorderColor);
 }
 
-bool TextFieldComponent::NeedFade() const
-{
-    return declaration_->NeedFade();
-}
+bool TextFieldComponent::NeedFade() const { return declaration_->NeedFade(); }
 
-void TextFieldComponent::SetNeedFade(bool needFade)
-{
-    declaration_->SetNeedFade(needFade);
+void TextFieldComponent::SetNeedFade(bool needFade) {
+  declaration_->SetNeedFade(needFade);
 }
 
-RefPtr<Decoration> TextFieldComponent::GetDecoration() const
-{
-    return declaration_->GetDecoration();
+RefPtr<Decoration> TextFieldComponent::GetDecoration() const {
+  return declaration_->GetDecoration();
 }
 
-void TextFieldComponent::SetDecoration(const RefPtr<Decoration>& decoration)
-{
-    declaration_->SetDecoration(decoration);
+void TextFieldComponent::SetDecoration(const RefPtr<Decoration> &decoration) {
+  declaration_->SetDecoration(decoration);
 }
 
-void TextFieldComponent::SetOriginBorder(const Border& originBorder)
-{
-    declaration_->SetOriginBorder(originBorder);
+void TextFieldComponent::SetOriginBorder(const Border &originBorder) {
+  declaration_->SetOriginBorder(originBorder);
 }
 
-const Border& TextFieldComponent::GetOriginBorder() const
-{
-    return declaration_->GetOriginBorder();
+const Border &TextFieldComponent::GetOriginBorder() const {
+  return declaration_->GetOriginBorder();
 }
 
-bool TextFieldComponent::ShowCursor() const
-{
-    return declaration_->ShowCursor();
+bool TextFieldComponent::ShowCursor() const {
+  return declaration_->ShowCursor();
 }
 
-void TextFieldComponent::SetShowCursor(bool show)
-{
-    declaration_->SetShowCursor(show);
+void TextFieldComponent::SetShowCursor(bool show) {
+  declaration_->SetShowCursor(show);
 }
 
-bool TextFieldComponent::NeedObscure() const
-{
-    return declaration_->NeedObscure();
+bool TextFieldComponent::NeedObscure() const {
+  return declaration_->NeedObscure();
 }
 
-void TextFieldComponent::SetObscure(bool obscure)
-{
-    declaration_->SetObscure(obscure);
+void TextFieldComponent::SetObscure(bool obscure) {
+  declaration_->SetObscure(obscure);
 }
 
-bool TextFieldComponent::IsEnabled() const
-{
-    return declaration_->IsEnabled();
-}
+bool TextFieldComponent::IsEnabled() const { return declaration_->IsEnabled(); }
 
-void TextFieldComponent::SetEnabled(bool enable)
-{
-    declaration_->SetEnabled(enable);
+void TextFieldComponent::SetEnabled(bool enable) {
+  declaration_->SetEnabled(enable);
 }
 
-TextInputType TextFieldComponent::GetTextInputType() const
-{
-    return declaration_->GetTextInputType();
+TextInputType TextFieldComponent::GetTextInputType() const {
+  return declaration_->GetTextInputType();
 }
 
-void TextFieldComponent::SetTextInputType(TextInputType type)
-{
-    declaration_->SetTextInputType(type);
+void TextFieldComponent::SetTextInputType(TextInputType type) {
+  declaration_->SetTextInputType(type);
 }
 
-TextInputAction TextFieldComponent::GetAction() const
-{
-    return declaration_->GetAction();
+TextInputAction TextFieldComponent::GetAction() const {
+  return declaration_->GetAction();
 }
 
-void TextFieldComponent::SetAction(TextInputAction action)
-{
-    declaration_->SetAction(action);
+void TextFieldComponent::SetAction(TextInputAction action) {
+  declaration_->SetAction(action);
 }
 
-void TextFieldComponent::SetCursorColor(const Color& color)
-{
-    declaration_->SetCursorColor(color);
+void TextFieldComponent::SetCursorColor(const Color &color) {
+  declaration_->SetCursorColor(color);
 }
 
-const Color& TextFieldComponent::GetCursorColor()
-{
-    return declaration_->GetCursorColor();
+const Color &TextFieldComponent::GetCursorColor() {
+  return declaration_->GetCursorColor();
 }
 
-void TextFieldComponent::SetCursorRadius(const Dimension& radius)
-{
-    declaration_->SetCursorRadius(radius);
+void TextFieldComponent::SetCursorRadius(const Dimension &radius) {
+  declaration_->SetCursorRadius(radius);
 }
 
-const Dimension& TextFieldComponent::GetCursorRadius() const
-{
-    return declaration_->GetCursorRadius();
+const Dimension &TextFieldComponent::GetCursorRadius() const {
+  return declaration_->GetCursorRadius();
 }
 
-bool TextFieldComponent::IsCursorColorSet() const
-{
-    return declaration_->IsCursorColorSet();
+bool TextFieldComponent::IsCursorColorSet() const {
+  return declaration_->IsCursorColorSet();
 }
 
-const std::string& TextFieldComponent::GetActionLabel() const
-{
-    return declaration_->GetActionLabel();
+const std::string &TextFieldComponent::GetActionLabel() const {
+  return declaration_->GetActionLabel();
 }
 
-void TextFieldComponent::SetActionLabel(const std::string& actionLabel)
-{
-    declaration_->SetActionLabel(actionLabel);
+void TextFieldComponent::SetActionLabel(const std::string &actionLabel) {
+  declaration_->SetActionLabel(actionLabel);
 }
 
-uint32_t TextFieldComponent::GetMaxLength() const
-{
-    return declaration_->GetMaxLength();
+uint32_t TextFieldComponent::GetMaxLength() const {
+  return declaration_->GetMaxLength();
 }
 
-void TextFieldComponent::SetMaxLength(uint32_t maxLength)
-{
-    declaration_->SetMaxLength(maxLength);
+void TextFieldComponent::SetMaxLength(uint32_t maxLength) {
+  declaration_->SetMaxLength(maxLength);
 }
 
-bool TextFieldComponent::IsTextLengthLimited() const
-{
-    return declaration_->IsTextLengthLimited();
+bool TextFieldComponent::IsTextLengthLimited() const {
+  return declaration_->IsTextLengthLimited();
 }
 
-const Dimension& TextFieldComponent::GetHeight() const
-{
-    return declaration_->GetHeight();
+const Dimension &TextFieldComponent::GetHeight() const {
+  return declaration_->GetHeight();
 }
 
-void TextFieldComponent::SetHeight(const Dimension& height)
-{
-    declaration_->SetHeight(height);
+void TextFieldComponent::SetHeight(const Dimension &height) {
+  declaration_->SetHeight(height);
 }
 
-bool TextFieldComponent::GetAutoFocus() const
-{
-    return declaration_->GetAutoFocus();
+bool TextFieldComponent::GetAutoFocus() const {
+  return declaration_->GetAutoFocus();
 }
 
-void TextFieldComponent::SetAutoFocus(bool autoFocus)
-{
-    declaration_->SetAutoFocus(autoFocus);
+void TextFieldComponent::SetAutoFocus(bool autoFocus) {
+  declaration_->SetAutoFocus(autoFocus);
 }
 
-bool TextFieldComponent::IsExtend() const
-{
-    return declaration_->IsExtend();
-}
+bool TextFieldComponent::IsExtend() const { return declaration_->IsExtend(); }
 
-void TextFieldComponent::SetExtend(bool extend)
-{
-    declaration_->SetExtend(extend);
+void TextFieldComponent::SetExtend(bool extend) {
+  declaration_->SetExtend(extend);
 }
 
-InputStyle TextFieldComponent::GetInputStyle() const
-{
-    return declaration_->GetInputStyle();
+InputStyle TextFieldComponent::GetInputStyle() const {
+  return declaration_->GetInputStyle();
 }
 
-void TextFieldComponent::SetInputStyle(InputStyle style)
-{
-    declaration_->SetInputStyle(style);
+void TextFieldComponent::SetInputStyle(InputStyle style) {
+  declaration_->SetInputStyle(style);
 }
 
-bool TextFieldComponent::ShowEllipsis() const
-{
-    return declaration_->ShowEllipsis();
+bool TextFieldComponent::ShowEllipsis() const {
+  return declaration_->ShowEllipsis();
 }
 
-void TextFieldComponent::SetShowEllipsis(bool showEllipsis)
-{
-    declaration_->SetShowEllipsis(showEllipsis);
+void TextFieldComponent::SetShowEllipsis(bool showEllipsis) {
+  declaration_->SetShowEllipsis(showEllipsis);
 }
 
-bool TextFieldComponent::IsSoftKeyboardEnabled() const
-{
-    return declaration_->IsSoftKeyboardEnabled();
+bool TextFieldComponent::IsSoftKeyboardEnabled() const {
+  return declaration_->IsSoftKeyboardEnabled();
 }
 
-void TextFieldComponent::SetSoftKeyboardEnabled(bool softKeyboardEnabled)
-{
-    declaration_->SetSoftKeyboardEnabled(softKeyboardEnabled);
+void TextFieldComponent::SetSoftKeyboardEnabled(bool softKeyboardEnabled) {
+  declaration_->SetSoftKeyboardEnabled(softKeyboardEnabled);
 }
 
-bool TextFieldComponent::ShowPasswordIcon() const
-{
-    return declaration_->ShowPasswordIcon();
+bool TextFieldComponent::ShowPasswordIcon() const {
+  return declaration_->ShowPasswordIcon();
 }
 
-void TextFieldComponent::SetShowPasswordIcon(bool showPasswordIcon)
-{
-    declaration_->SetShowPasswordIcon(showPasswordIcon);
+void TextFieldComponent::SetShowPasswordIcon(bool showPasswordIcon) {
+  declaration_->SetShowPasswordIcon(showPasswordIcon);
 }
 
-const std::optional<Color>& TextFieldComponent::GetImageFill() const
-{
-    return declaration_->GetImageFill();
+const std::optional<Color> &TextFieldComponent::GetImageFill() const {
+  return declaration_->GetImageFill();
 }
 
-void TextFieldComponent::SetImageFill(const std::optional<Color>& color)
-{
-    declaration_->SetImageFill(color);
+void TextFieldComponent::SetImageFill(const std::optional<Color> &color) {
+  declaration_->SetImageFill(color);
 }
 
-const std::string& TextFieldComponent::GetIconImage() const
-{
-    return declaration_->GetIconImage();
+const std::string &TextFieldComponent::GetIconImage() const {
+  return declaration_->GetIconImage();
 }
 
-void TextFieldComponent::SetIconImage(const std::string& iconImage)
-{
-    declaration_->SetIconImage(iconImage);
+void TextFieldComponent::SetIconImage(const std::string &iconImage) {
+  declaration_->SetIconImage(iconImage);
 }
 
-const std::string& TextFieldComponent::GetShowIconImage() const
-{
-    return declaration_->GetShowIconImage();
+const std::string &TextFieldComponent::GetShowIconImage() const {
+  return declaration_->GetShowIconImage();
 }
 
-void TextFieldComponent::SetShowIconImage(const std::string& showImage)
-{
-    declaration_->SetShowIconImage(showImage);
+void TextFieldComponent::SetShowIconImage(const std::string &showImage) {
+  declaration_->SetShowIconImage(showImage);
 }
 
-const std::string& TextFieldComponent::GetHideIconImage() const
-{
-    return declaration_->GetHideIconImage();
+const std::string &TextFieldComponent::GetHideIconImage() const {
+  return declaration_->GetHideIconImage();
 }
 
-void TextFieldComponent::SetHideIconImage(const std::string& hideImage)
-{
-    declaration_->SetHideIconImage(hideImage);
+void TextFieldComponent::SetHideIconImage(const std::string &hideImage) {
+  declaration_->SetHideIconImage(hideImage);
 }
 
-const Dimension& TextFieldComponent::GetIconSize() const
-{
-    return declaration_->GetIconSize();
+const Dimension &TextFieldComponent::GetIconSize() const {
+  return declaration_->GetIconSize();
 }
 
-void TextFieldComponent::SetIconSize(const Dimension& iconSize)
-{
-    declaration_->SetIconSize(iconSize);
+void TextFieldComponent::SetIconSize(const Dimension &iconSize) {
+  declaration_->SetIconSize(iconSize);
 }
 
-const Dimension& TextFieldComponent::GetIconHotZoneSize() const
-{
-    return declaration_->GetIconHotZoneSize();
+const Dimension &TextFieldComponent::GetIconHotZoneSize() const {
+  return declaration_->GetIconHotZoneSize();
 }
 
-void TextFieldComponent::SetIconHotZoneSize(const Dimension& iconHotZoneSize)
-{
-    declaration_->SetIconHotZoneSize(iconHotZoneSize);
+void TextFieldComponent::SetIconHotZoneSize(const Dimension &iconHotZoneSize) {
+  declaration_->SetIconHotZoneSize(iconHotZoneSize);
 }
 
-const EventMarker& TextFieldComponent::GetOnTextChange() const
-{
-    return declaration_->GetOnTextChange();
+const EventMarker &TextFieldComponent::GetOnTextChange() const {
+  return declaration_->GetOnTextChange();
 }
 
-void TextFieldComponent::SetOnTextChange(const EventMarker& onTextChange)
-{
-    declaration_->SetOnTextChange(onTextChange);
+void TextFieldComponent::SetOnTextChange(const EventMarker &onTextChange) {
+  declaration_->SetOnTextChange(onTextChange);
 }
 
-void TextFieldComponent::SetOnTextChangeFunction(std::function<void(const std::string&)>&& onTextChangeCallback)
-{
-    declaration_->SetOnTextChangeFunction(std::move(onTextChangeCallback));
+void TextFieldComponent::SetOnTextChangeFunction(
+    std::function<void(const std::string &)> &&onTextChangeCallback) {
+  declaration_->SetOnTextChangeFunction(std::move(onTextChangeCallback));
 }
 
-const EventMarker& TextFieldComponent::GetOnSelectChange() const
-{
-    return declaration_->GetOnSelectChange();
+const EventMarker &TextFieldComponent::GetOnSelectChange() const {
+  return declaration_->GetOnSelectChange();
 }
 
-void TextFieldComponent::SetOnSelectChange(const EventMarker& onSelectChange)
-{
-    declaration_->SetOnSelectChange(onSelectChange);
+void TextFieldComponent::SetOnSelectChange(const EventMarker &onSelectChange) {
+  declaration_->SetOnSelectChange(onSelectChange);
 }
 
-const EventMarker& TextFieldComponent::GetOnFinishInput() const
-{
-    return declaration_->GetOnFinishInput();
+const EventMarker &TextFieldComponent::GetOnFinishInput() const {
+  return declaration_->GetOnFinishInput();
 }
 
-void TextFieldComponent::SetOnFinishInput(const EventMarker& onFinishInput)
-{
-    declaration_->SetOnFinishInput(onFinishInput);
+void TextFieldComponent::SetOnFinishInput(const EventMarker &onFinishInput) {
+  declaration_->SetOnFinishInput(onFinishInput);
 }
 
-const EventMarker& TextFieldComponent::GetOnTap() const
-{
-    return declaration_->GetOnTap();
+const EventMarker &TextFieldComponent::GetOnTap() const {
+  return declaration_->GetOnTap();
 }
 
-void TextFieldComponent::SetOnTap(const EventMarker& onTap)
-{
-    declaration_->SetOnTap(onTap);
+void TextFieldComponent::SetOnTap(const EventMarker &onTap) {
+  declaration_->SetOnTap(onTap);
 }
 
-const EventMarker& TextFieldComponent::GetOnLongPress() const
-{
-    return declaration_->GetOnLongPress();
+const EventMarker &TextFieldComponent::GetOnLongPress() const {
+  return declaration_->GetOnLongPress();
 }
 
-void TextFieldComponent::SetOnLongPress(const EventMarker& onLongPress)
-{
-    declaration_->SetOnLongPress(onLongPress);
+void TextFieldComponent::SetOnLongPress(const EventMarker &onLongPress) {
+  declaration_->SetOnLongPress(onLongPress);
 }
 
-RefPtr<TextEditController> TextFieldComponent::GetTextEditController() const
-{
-    return declaration_->GetTextEditController();
+RefPtr<TextEditController> TextFieldComponent::GetTextEditController() const {
+  return declaration_->GetTextEditController();
 }
 
-void TextFieldComponent::SetTextEditController(const RefPtr<TextEditController>& controller)
-{
-    declaration_->SetTextEditController(controller);
+void TextFieldComponent::SetTextEditController(
+    const RefPtr<TextEditController> &controller) {
+  declaration_->SetTextEditController(controller);
 }
 
-RefPtr<TextFieldController> TextFieldComponent::GetTextFieldController() const
-{
-    return declaration_->GetTextFieldController();
+RefPtr<TextFieldController> TextFieldComponent::GetTextFieldController() const {
+  return declaration_->GetTextFieldController();
 }
 
-void TextFieldComponent::SetTextFieldController(const RefPtr<TextFieldController>& controller)
-{
-    declaration_->SetTextFieldController(controller);
+void TextFieldComponent::SetTextFieldController(
+    const RefPtr<TextFieldController> &controller) {
+  declaration_->SetTextFieldController(controller);
 }
 
-void TextFieldComponent::SetFocusBgColor(const Color& focusBgColor)
-{
-    declaration_->SetFocusBgColor(focusBgColor);
+void TextFieldComponent::SetFocusBgColor(const Color &focusBgColor) {
+  declaration_->SetFocusBgColor(focusBgColor);
 }
 
-const Color& TextFieldComponent::GetFocusBgColor()
-{
-    return declaration_->GetFocusBgColor();
+const Color &TextFieldComponent::GetFocusBgColor() {
+  return declaration_->GetFocusBgColor();
 }
 
-void TextFieldComponent::SetFocusPlaceholderColor(const Color& focusPlaceholderColor)
-{
-    declaration_->SetFocusPlaceholderColor(focusPlaceholderColor);
+void TextFieldComponent::SetFocusPlaceholderColor(
+    const Color &focusPlaceholderColor) {
+  declaration_->SetFocusPlaceholderColor(focusPlaceholderColor);
 }
 
-const Color& TextFieldComponent::GetFocusPlaceholderColor()
-{
-    return declaration_->GetFocusPlaceholderColor();
+const Color &TextFieldComponent::GetFocusPlaceholderColor() {
+  return declaration_->GetFocusPlaceholderColor();
 }
 
-void TextFieldComponent::SetFocusTextColor(const Color& focusTextColor)
-{
-    declaration_->SetFocusTextColor(focusTextColor);
+void TextFieldComponent::SetFocusTextColor(const Color &focusTextColor) {
+  declaration_->SetFocusTextColor(focusTextColor);
 }
 
-const Color& TextFieldComponent::GetFocusTextColor()
-{
-    return declaration_->GetFocusTextColor();
+const Color &TextFieldComponent::GetFocusTextColor() {
+  return declaration_->GetFocusTextColor();
 }
 
-void TextFieldComponent::SetBgColor(const Color& bgColor)
-{
-    declaration_->SetBgColor(bgColor);
+void TextFieldComponent::SetBgColor(const Color &bgColor) {
+  declaration_->SetBgColor(bgColor);
 }
 
-const Color& TextFieldComponent::GetBgColor()
-{
-    return declaration_->GetBgColor();
+const Color &TextFieldComponent::GetBgColor() {
+  return declaration_->GetBgColor();
 }
 
-void TextFieldComponent::SetTextColor(const Color& textColor)
-{
-    declaration_->SetTextColor(textColor);
+void TextFieldComponent::SetTextColor(const Color &textColor) {
+  declaration_->SetTextColor(textColor);
 }
 
-const Color& TextFieldComponent::GetTextColor()
-{
-    return declaration_->GetTextColor();
+const Color &TextFieldComponent::GetTextColor() {
+  return declaration_->GetTextColor();
 }
 
-void TextFieldComponent::SetWidthReserved(const Dimension& widthReserved)
-{
-    declaration_->SetWidthReserved(widthReserved);
+void TextFieldComponent::SetWidthReserved(const Dimension &widthReserved) {
+  declaration_->SetWidthReserved(widthReserved);
 }
 
-const Dimension& TextFieldComponent::GetWidthReserved() const
-{
-    return declaration_->GetWidthReserved();
+const Dimension &TextFieldComponent::GetWidthReserved() const {
+  return declaration_->GetWidthReserved();
 }
 
-const Color& TextFieldComponent::GetSelectedColor() const
-{
-    return declaration_->GetSelectedColor();
+const Color &TextFieldComponent::GetSelectedColor() const {
+  return declaration_->GetSelectedColor();
 }
 
-void TextFieldComponent::SetSelectedColor(const Color& selectedColor)
-{
-    declaration_->SetSelectedColor(selectedColor);
+void TextFieldComponent::SetSelectedColor(const Color &selectedColor) {
+  declaration_->SetSelectedColor(selectedColor);
 }
 
-const Color& TextFieldComponent::GetHoverColor() const
-{
-    return declaration_->GetHoverColor();
+const Color &TextFieldComponent::GetHoverColor() const {
+  return declaration_->GetHoverColor();
 }
 
-void TextFieldComponent::SetHoverColor(const Color& hoverColor)
-{
-    declaration_->SetHoverColor(hoverColor);
+void TextFieldComponent::SetHoverColor(const Color &hoverColor) {
+  declaration_->SetHoverColor(hoverColor);
 }
 
-const Color& TextFieldComponent::GetPressColor() const
-{
-    return declaration_->GetPressColor();
+const Color &TextFieldComponent::GetPressColor() const {
+  return declaration_->GetPressColor();
 }
 
-void TextFieldComponent::SetPressColor(const Color& pressColor)
-{
-    declaration_->SetPressColor(pressColor);
+void TextFieldComponent::SetPressColor(const Color &pressColor) {
+  declaration_->SetPressColor(pressColor);
 }
 
-void TextFieldComponent::SetBlockRightShade(bool blockRightShade)
-{
-    declaration_->SetBlockRightShade(blockRightShade);
+void TextFieldComponent::SetBlockRightShade(bool blockRightShade) {
+  declaration_->SetBlockRightShade(blockRightShade);
 }
 
-bool TextFieldComponent::GetBlockRightShade() const
-{
-    return declaration_->GetBlockRightShade();
+bool TextFieldComponent::GetBlockRightShade() const {
+  return declaration_->GetBlockRightShade();
 }
 
-void TextFieldComponent::SetIsVisible(bool isVisible)
-{
-    declaration_->SetIsVisible(isVisible);
+void TextFieldComponent::SetIsVisible(bool isVisible) {
+  declaration_->SetIsVisible(isVisible);
 }
 
-bool TextFieldComponent::IsVisible() const
-{
-    return declaration_->IsVisible();
-}
+bool TextFieldComponent::IsVisible() const { return declaration_->IsVisible(); }
 
-void TextFieldComponent::SetResetToStart(bool resetToStart)
-{
-    declaration_->SetResetToStart(resetToStart);
+void TextFieldComponent::SetResetToStart(bool resetToStart) {
+  declaration_->SetResetToStart(resetToStart);
 }
 
-bool TextFieldComponent::GetResetToStart() const
-{
-    return declaration_->GetResetToStart();
+bool TextFieldComponent::GetResetToStart() const {
+  return declaration_->GetResetToStart();
 }
 
-bool TextFieldComponent::HasSetResetToStart() const
-{
-    return declaration_->HasSetResetToStart();
+bool TextFieldComponent::HasSetResetToStart() const {
+  return declaration_->HasSetResetToStart();
 }
 
-void TextFieldComponent::SetShowCounter(bool showCounter)
-{
-    declaration_->SetShowCounter(showCounter);
+void TextFieldComponent::SetShowCounter(bool showCounter) {
+  declaration_->SetShowCounter(showCounter);
 }
 
-bool TextFieldComponent::ShowCounter() const
-{
-    return declaration_->ShowCounter();
+bool TextFieldComponent::ShowCounter() const {
+  return declaration_->ShowCounter();
 }
 
-void TextFieldComponent::SetCountTextStyle(const TextStyle& countTextStyle)
-{
-    declaration_->SetCountTextStyle(countTextStyle);
+void TextFieldComponent::SetCountTextStyle(const TextStyle &countTextStyle) {
+  declaration_->SetCountTextStyle(countTextStyle);
 }
 
-const TextStyle& TextFieldComponent::GetCountTextStyle() const
-{
-    return declaration_->GetCountTextStyle();
+const TextStyle &TextFieldComponent::GetCountTextStyle() const {
+  return declaration_->GetCountTextStyle();
 }
 
-void TextFieldComponent::SetOverCountStyle(const TextStyle& overCountStyle)
-{
-    declaration_->SetOverCountStyle(overCountStyle);
+void TextFieldComponent::SetOverCountStyle(const TextStyle &overCountStyle) {
+  declaration_->SetOverCountStyle(overCountStyle);
 }
 
-const TextStyle& TextFieldComponent::GetOverCountStyle() const
-{
-    return declaration_->GetOverCountStyle();
+const TextStyle &TextFieldComponent::GetOverCountStyle() const {
+  return declaration_->GetOverCountStyle();
 }
 
-void TextFieldComponent::SetCountTextStyleOuter(const TextStyle& countTextStyleOuter)
-{
-    declaration_->SetCountTextStyleOuter(countTextStyleOuter);
+void TextFieldComponent::SetCountTextStyleOuter(
+    const TextStyle &countTextStyleOuter) {
+  declaration_->SetCountTextStyleOuter(countTextStyleOuter);
 }
 
-const TextStyle& TextFieldComponent::GetCountTextStyleOuter() const
-{
-    return declaration_->GetCountTextStyleOuter();
+const TextStyle &TextFieldComponent::GetCountTextStyleOuter() const {
+  return declaration_->GetCountTextStyleOuter();
 }
 
-void TextFieldComponent::SetOverCountStyleOuter(const TextStyle& overCountStyleOuter)
-{
-    declaration_->SetOverCountStyleOuter(overCountStyleOuter);
+void TextFieldComponent::SetOverCountStyleOuter(
+    const TextStyle &overCountStyleOuter) {
+  declaration_->SetOverCountStyleOuter(overCountStyleOuter);
 }
 
-const TextStyle& TextFieldComponent::GetOverCountStyleOuter() const
-{
-    return declaration_->GetOverCountStyleOuter();
+const TextStyle &TextFieldComponent::GetOverCountStyleOuter() const {
+  return declaration_->GetOverCountStyleOuter();
 }
 
-void TextFieldComponent::SetHoverAnimationType(HoverAnimationType animationType)
-{
-    declaration_->SetHoverAnimationType(animationType);
+void TextFieldComponent::SetHoverAnimationType(
+    HoverAnimationType animationType) {
+  declaration_->SetHoverAnimationType(animationType);
 }
 
-HoverAnimationType TextFieldComponent::GetHoverAnimationType() const
-{
-    return declaration_->GetHoverAnimationType();
+HoverAnimationType TextFieldComponent::GetHoverAnimationType() const {
+  return declaration_->GetHoverAnimationType();
 }
 
-const TextSelection& TextFieldComponent::GetSelection() const
-{
-    return declaration_->GetSelection();
+const TextSelection &TextFieldComponent::GetSelection() const {
+  return declaration_->GetSelection();
 }
 
-void TextFieldComponent::SetSelectedStart(int32_t selectedStart)
-{
-    declaration_->SetSelectedStart(selectedStart);
+void TextFieldComponent::SetSelectedStart(int32_t selectedStart) {
+  declaration_->SetSelectedStart(selectedStart);
 }
 
-void TextFieldComponent::SetSelectedEnd(int32_t selectedEnd)
-{
-    declaration_->SetSelectedEnd(selectedEnd);
+void TextFieldComponent::SetSelectedEnd(int32_t selectedEnd) {
+  declaration_->SetSelectedEnd(selectedEnd);
 }
 
-void TextFieldComponent::SetInputOptions(const std::vector<InputOption>& inputOptions)
-{
-    declaration_->SetInputOptions(inputOptions);
+void TextFieldComponent::SetInputOptions(
+    const std::vector<InputOption> &inputOptions) {
+  declaration_->SetInputOptions(inputOptions);
 }
 
-const std::vector<InputOption>& TextFieldComponent::GetInputOptions() const
-{
-    return declaration_->GetInputOptions();
+const std::vector<InputOption> &TextFieldComponent::GetInputOptions() const {
+  return declaration_->GetInputOptions();
 }
 
-const EventMarker& TextFieldComponent::GetOnOptionsClick() const
-{
-    return declaration_->GetOnOptionsClick();
+const EventMarker &TextFieldComponent::GetOnOptionsClick() const {
+  return declaration_->GetOnOptionsClick();
 }
 
-void TextFieldComponent::SetOnOptionsClick(const EventMarker& onOptionsClick)
-{
-    declaration_->SetOnOptionsClick(onOptionsClick);
+void TextFieldComponent::SetOnOptionsClick(const EventMarker &onOptionsClick) {
+  declaration_->SetOnOptionsClick(onOptionsClick);
 }
 
-const EventMarker& TextFieldComponent::GetOnTranslate() const
-{
-    return declaration_->GetOnTranslate();
+const EventMarker &TextFieldComponent::GetOnTranslate() const {
+  return declaration_->GetOnTranslate();
 }
 
-void TextFieldComponent::SetOnTranslate(const EventMarker& onTranslate)
-{
-    declaration_->SetOnTranslate(onTranslate);
+void TextFieldComponent::SetOnTranslate(const EventMarker &onTranslate) {
+  declaration_->SetOnTranslate(onTranslate);
 }
 
-const EventMarker& TextFieldComponent::GetOnShare() const
-{
-    return declaration_->GetOnShare();
+const EventMarker &TextFieldComponent::GetOnShare() const {
+  return declaration_->GetOnShare();
 }
 
-void TextFieldComponent::SetOnShare(const EventMarker& onShare)
-{
-    declaration_->SetOnShare(onShare);
+void TextFieldComponent::SetOnShare(const EventMarker &onShare) {
+  declaration_->SetOnShare(onShare);
 }
 
-const EventMarker& TextFieldComponent::GetOnSearch() const
-{
-    return declaration_->GetOnSearch();
+const EventMarker &TextFieldComponent::GetOnSearch() const {
+  return declaration_->GetOnSearch();
 }
 
-void TextFieldComponent::SetOnSearch(const EventMarker& onSearch)
-{
-    declaration_->SetOnSearch(onSearch);
+void TextFieldComponent::SetOnSearch(const EventMarker &onSearch) {
+  declaration_->SetOnSearch(onSearch);
 }
 
-void TextFieldComponent::SetPlaceHoldStyle(const TextStyle& style)
-{
-    declaration_->SetPlaceHoldStyle(style);
+void TextFieldComponent::SetPlaceHoldStyle(const TextStyle &style) {
+  declaration_->SetPlaceHoldStyle(style);
 }
 
-const TextStyle& TextFieldComponent::GetPlaceHoldStyle() const
-{
-    return declaration_->GetPlaceHoldStyle();
+const TextStyle &TextFieldComponent::GetPlaceHoldStyle() const {
+  return declaration_->GetPlaceHoldStyle();
 }
 
-void TextFieldComponent::SetEditingStyle(const TextStyle& style)
-{
-    declaration_->SetEditingStyle(style);
+void TextFieldComponent::SetEditingStyle(const TextStyle &style) {
+  declaration_->SetEditingStyle(style);
 }
 
-const TextStyle& TextFieldComponent::GetEditingStyle() const
-{
-    return declaration_->GetEditingStyle();
+const TextStyle &TextFieldComponent::GetEditingStyle() const {
+  return declaration_->GetEditingStyle();
 }
 
-const std::string& TextFieldComponent::GetInputFilter() const
-{
-    return declaration_->GetInputFilter();
+const std::string &TextFieldComponent::GetInputFilter() const {
+  return declaration_->GetInputFilter();
 }
 
-void TextFieldComponent::SetInputFilter(const std::string& inputFilter)
-{
-    declaration_->SetInputFilter(inputFilter);
+void TextFieldComponent::SetInputFilter(const std::string &inputFilter) {
+  declaration_->SetInputFilter(inputFilter);
 }
 
 } // namespace OHOS::Ace

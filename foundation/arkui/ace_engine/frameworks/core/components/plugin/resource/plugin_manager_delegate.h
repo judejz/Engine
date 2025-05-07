@@ -28,52 +28,59 @@
 
 namespace OHOS::Ace {
 class PluginManagerDelegate : public PluginManagerResource {
-    DECLARE_ACE_TYPE(PluginManagerDelegate, PluginManagerResource);
+  DECLARE_ACE_TYPE(PluginManagerDelegate, PluginManagerResource);
 
 public:
-    using OnPluginCompleteCallback = std::function<void()>;
-    using OnPluginUpdateCallback = std::function<void(int64_t, const std::string&)>;
-    using OnPluginErrorCallback = std::function<void(const std::string&, const std::string&)>;
+  using OnPluginCompleteCallback = std::function<void()>;
+  using OnPluginUpdateCallback =
+      std::function<void(int64_t, const std::string &)>;
+  using OnPluginErrorCallback =
+      std::function<void(const std::string &, const std::string &)>;
 
-    enum class State : char {
-        WAITINGFORSIZE,
-        CREATING,
-        CREATED,
-        CREATEFAILED,
-        RELEASED,
-    };
+  enum class State : char {
+    WAITINGFORSIZE,
+    CREATING,
+    CREATED,
+    CREATEFAILED,
+    RELEASED,
+  };
 
-    PluginManagerDelegate() = delete;
-    ~PluginManagerDelegate() override;
-    explicit PluginManagerDelegate(const WeakPtr<PipelineBase>& context)
-        : PluginManagerResource("pluginAdaptor", context), state_(State::WAITINGFORSIZE)
-    {}
+  PluginManagerDelegate() = delete;
+  ~PluginManagerDelegate() override;
+  explicit PluginManagerDelegate(const WeakPtr<PipelineBase> &context)
+      : PluginManagerResource("pluginAdaptor", context),
+        state_(State::WAITINGFORSIZE) {}
 
-    void AddPlugin(const WeakPtr<PipelineBase>& context, const RequestPluginInfo& info);
-    void AddPluginCompleteCallback(const OnPluginCompleteCallback& layoutChangeCallback);
-    void AddPluginUpdateCallback(const OnPluginUpdateCallback& layoutChangeCallback);
-    void AddPluginErrorCallback(const OnPluginErrorCallback& layoutChangeCallback);
+  void AddPlugin(const WeakPtr<PipelineBase> &context,
+                 const RequestPluginInfo &info);
+  void AddPluginCompleteCallback(
+      const OnPluginCompleteCallback &layoutChangeCallback);
+  void
+  AddPluginUpdateCallback(const OnPluginUpdateCallback &layoutChangeCallback);
+  void
+  AddPluginErrorCallback(const OnPluginErrorCallback &layoutChangeCallback);
 
-    void OnActionEvent(const std::string& action);
-    void OnPluginComplete(const std::string& param);
-    void OnPluginUpdate(const std::string& param);
-    void OnPluginError(const std::string& param);
+  void OnActionEvent(const std::string &action);
+  void OnPluginComplete(const std::string &param);
+  void OnPluginUpdate(const std::string &param);
+  void OnPluginError(const std::string &param);
 
 #ifdef OHOS_STANDARD_SYSTEM
-    void ProcessPluginUninstall(const int64_t PluginId);
-    void OnDeathReceived() {}
+  void ProcessPluginUninstall(const int64_t PluginId);
+  void OnDeathReceived() {}
 #endif
 
 private:
-    void CreatePlatformResource(const WeakPtr<PipelineBase>& context, const RequestPluginInfo& info);
-    void RegisterEvent();
-    void UnregisterEvent();
+  void CreatePlatformResource(const WeakPtr<PipelineBase> &context,
+                              const RequestPluginInfo &info);
+  void RegisterEvent();
+  void UnregisterEvent();
 
-    OnPluginCompleteCallback onPluginCompleteCallback_;
-    OnPluginUpdateCallback onPluginUpdateCallback_;
-    OnPluginErrorCallback onPluginErrorCallback_;
+  OnPluginCompleteCallback onPluginCompleteCallback_;
+  OnPluginUpdateCallback onPluginUpdateCallback_;
+  OnPluginErrorCallback onPluginErrorCallback_;
 
-    State state_ { State::WAITINGFORSIZE };
+  State state_{State::WAITINGFORSIZE};
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PLUGIN_RESOURCE_PLUGIN_MANAGER_DELEGATE_H

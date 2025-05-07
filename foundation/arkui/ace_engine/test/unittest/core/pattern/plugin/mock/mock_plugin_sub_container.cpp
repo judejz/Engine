@@ -17,51 +17,54 @@
 
 namespace OHOS::Ace {
 namespace {
-constexpr char DECLARATIVE_ARK_ENGINE_SHARED_LIB[] = "libace_engine_declarative_ark.z.so";
+constexpr char DECLARATIVE_ARK_ENGINE_SHARED_LIB[] =
+    "libace_engine_declarative_ark.z.so";
 } // namespace
 
-const char* GetDeclarativeSharedLibrary()
-{
-    return DECLARATIVE_ARK_ENGINE_SHARED_LIB;
+const char *GetDeclarativeSharedLibrary() {
+  return DECLARATIVE_ARK_ENGINE_SHARED_LIB;
 }
 
 void PluginSubContainer::Initialize() {}
 
 void PluginSubContainer::Destroy() {}
 
-void PluginSubContainer::UpdateRootElementSize()
-{
-    surfaceWidth_ = 0;
-    surfaceHeight_ = 0;
-    density_ = 0;
+void PluginSubContainer::UpdateRootElementSize() {
+  surfaceWidth_ = 0;
+  surfaceHeight_ = 0;
+  density_ = 0;
 }
 
 void PluginSubContainer::UpdateSurfaceSize() {}
 
-void PluginSubContainer::RunDecompressedPlugin(const std::string& hapPath, const std::string& module,
-    const std::string& source, const std::string& moduleResPath, const std::string& data)
-{}
+void PluginSubContainer::RunDecompressedPlugin(const std::string &hapPath,
+                                               const std::string &module,
+                                               const std::string &source,
+                                               const std::string &moduleResPath,
+                                               const std::string &data) {}
 
-void PluginSubContainer::RunPlugin(const std::string& path, const std::string& module, const std::string& source,
-    const std::string& moduleResPath, const std::string& data)
-{}
+void PluginSubContainer::RunPlugin(const std::string &path,
+                                   const std::string &module,
+                                   const std::string &source,
+                                   const std::string &moduleResPath,
+                                   const std::string &data) {}
 
 void PluginSubContainer::SetPluginComponentTheme(
-    const std::string& path, const RefPtr<AssetManager>& flutterAssetManager)
-{}
+    const std::string &path, const RefPtr<AssetManager> &flutterAssetManager) {}
 
 void PluginSubContainer::SetActionEventHandler() {}
 
-RefPtr<AssetManager> PluginSubContainer::GetDecompressedAssetManager(
-    const std::string& hapPath, const std::string& module)
-{
-    return nullptr;
+RefPtr<AssetManager>
+PluginSubContainer::GetDecompressedAssetManager(const std::string &hapPath,
+                                                const std::string &module) {
+  return nullptr;
 }
 
-RefPtr<AssetManager> PluginSubContainer::SetAssetManager(const std::string& path, const std::string& module)
-{
-    return nullptr;
+RefPtr<AssetManager>
+PluginSubContainer::SetAssetManager(const std::string &path,
+                                    const std::string &module) {
+  return nullptr;
 }
 
-void PluginSubContainer::UpdatePlugin(const std::string& content) {}
+void PluginSubContainer::UpdatePlugin(const std::string &content) {}
 } // namespace OHOS::Ace

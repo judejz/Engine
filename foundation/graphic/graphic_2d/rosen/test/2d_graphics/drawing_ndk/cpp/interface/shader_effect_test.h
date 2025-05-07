@@ -24,54 +24,50 @@
 
 class ShaderEffectCreateLinearGradient : public TestBase {
 public:
-    explicit ShaderEffectCreateLinearGradient(int type) : TestBase(type)
-    {
-        fileName_ = "ShaderEffectCreateLinearGradient";
-    }
-    ~ShaderEffectCreateLinearGradient() override {};
+  explicit ShaderEffectCreateLinearGradient(int type) : TestBase(type) {
+    fileName_ = "ShaderEffectCreateLinearGradient";
+  }
+  ~ShaderEffectCreateLinearGradient() override{};
 
 protected:
-    int rectWidth_ = 0;
-    int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  int rectWidth_ = 0;
+  int rectHeight_ = 0;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 class ShaderEffectCreateRadialGradient : public TestBase {
 public:
-    explicit ShaderEffectCreateRadialGradient(int type) : TestBase(type)
-    {
-        fileName_ = "ShaderEffectCreateRadialGradient";
-    }
-    ~ShaderEffectCreateRadialGradient() override {};
+  explicit ShaderEffectCreateRadialGradient(int type) : TestBase(type) {
+    fileName_ = "ShaderEffectCreateRadialGradient";
+  }
+  ~ShaderEffectCreateRadialGradient() override{};
 
 protected:
-    int rectWidth_ = 0;
-    int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  int rectWidth_ = 0;
+  int rectHeight_ = 0;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 class ShaderEffectCreateImageShader : public TestBase {
 public:
-    explicit ShaderEffectCreateImageShader(int type) : TestBase(type)
-    {
-        fileName_ = "ShaderEffectCreateImageShader";
-    }
-    ~ShaderEffectCreateImageShader() override {};
+  explicit ShaderEffectCreateImageShader(int type) : TestBase(type) {
+    fileName_ = "ShaderEffectCreateImageShader";
+  }
+  ~ShaderEffectCreateImageShader() override{};
 
 protected:
-    int rectWidth_ = 0;
-    int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  int rectWidth_ = 0;
+  int rectHeight_ = 0;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 class ShaderEffectCreateSweepGradient : public TestBase {
 public:
-    explicit ShaderEffectCreateSweepGradient(int type) : TestBase(type)
-    {
-        fileName_ = "ShaderEffectCreateSweepGradient";
-    }
-    ~ShaderEffectCreateSweepGradient() override {};
+  explicit ShaderEffectCreateSweepGradient(int type) : TestBase(type) {
+    fileName_ = "ShaderEffectCreateSweepGradient";
+  }
+  ~ShaderEffectCreateSweepGradient() override{};
 
 protected:
-    int rectWidth_ = 0;
-    int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  int rectWidth_ = 0;
+  int rectHeight_ = 0;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 #endif // INTERFACE_SHADER_EFFECT_TEST_H

@@ -20,13 +20,13 @@
 namespace OHOS::Ace {
 
 class RosenRenderBubbleProgress final : public RenderBubbleProgress {
-    DECLARE_ACE_TYPE(RosenRenderBubbleProgress, RenderBubbleProgress);
+  DECLARE_ACE_TYPE(RosenRenderBubbleProgress, RenderBubbleProgress);
 
 public:
-    RosenRenderBubbleProgress() = default;
-    ~RosenRenderBubbleProgress() override = default;
+  RosenRenderBubbleProgress() = default;
+  ~RosenRenderBubbleProgress() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 };
 
 } // namespace OHOS::Ace

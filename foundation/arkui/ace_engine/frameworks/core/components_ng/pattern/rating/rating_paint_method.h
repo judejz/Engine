@@ -24,55 +24,58 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT RatingPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(RatingPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(RatingPaintMethod, NodePaintMethod)
 public:
-    RatingPaintMethod(const RefPtr<RatingModifier>& ratingModifier, int32_t starNum,
-        RatingModifier::RatingAnimationType state, bool reverse)
-        : ratingModifier_(ratingModifier), starNum_(starNum), state_(state), reverse_(reverse)
-    {}
-    ~RatingPaintMethod() override = default;
+  RatingPaintMethod(const RefPtr<RatingModifier> &ratingModifier,
+                    int32_t starNum, RatingModifier::RatingAnimationType state,
+                    bool reverse)
+      : ratingModifier_(ratingModifier), starNum_(starNum), state_(state),
+        reverse_(reverse) {}
+  ~RatingPaintMethod() override = default;
 
-    RefPtr<Modifier> GetContentModifier(PaintWrapper* paintWrapper) override
-    {
-        CHECK_NULL_RETURN(ratingModifier_, nullptr);
-        return ratingModifier_;
-    }
+  RefPtr<Modifier> GetContentModifier(PaintWrapper *paintWrapper) override {
+    CHECK_NULL_RETURN(ratingModifier_, nullptr);
+    return ratingModifier_;
+  }
 
-    void UpdateContentModifier(PaintWrapper* paintWrapper) override
-    {
-        CHECK_NULL_VOID(ratingModifier_);
-        auto pipeline = PipelineBase::GetCurrentContext();
-        CHECK_NULL_VOID(pipeline);
-        auto ratingTheme = pipeline->GetTheme<RatingTheme>();
-        CHECK_NULL_VOID(ratingTheme);
-        auto paintProperty = DynamicCast<RatingRenderProperty>(paintWrapper->GetPaintProperty());
-        ratingModifier_->SetContentOffset(paintWrapper->GetContentOffset());
-        ratingModifier_->SetContentSize(paintWrapper->GetContentSize());
-        ratingModifier_->SetStartNum(starNum_);
-        if (paintProperty) {
-            constexpr double DEFAULT_RATING_TOUCH_STAR_NUMBER = -1;
-            ratingModifier_->SetDrawScore(isfocus_ ? focusRatingScore_ : paintProperty->GetRatingScoreValue(0.f));
-            ratingModifier_->SetStepSize(paintProperty->GetStepSize().value_or(ratingTheme->GetStepSize()));
-            ratingModifier_->SetTouchStar(paintProperty->GetTouchStar().value_or(DEFAULT_RATING_TOUCH_STAR_NUMBER));
-        }
-        ratingModifier_->SetReverse(reverse_);
-        ratingModifier_->SetHoverState(state_);
+  void UpdateContentModifier(PaintWrapper *paintWrapper) override {
+    CHECK_NULL_VOID(ratingModifier_);
+    auto pipeline = PipelineBase::GetCurrentContext();
+    CHECK_NULL_VOID(pipeline);
+    auto ratingTheme = pipeline->GetTheme<RatingTheme>();
+    CHECK_NULL_VOID(ratingTheme);
+    auto paintProperty =
+        DynamicCast<RatingRenderProperty>(paintWrapper->GetPaintProperty());
+    ratingModifier_->SetContentOffset(paintWrapper->GetContentOffset());
+    ratingModifier_->SetContentSize(paintWrapper->GetContentSize());
+    ratingModifier_->SetStartNum(starNum_);
+    if (paintProperty) {
+      constexpr double DEFAULT_RATING_TOUCH_STAR_NUMBER = -1;
+      ratingModifier_->SetDrawScore(
+          isfocus_ ? focusRatingScore_
+                   : paintProperty->GetRatingScoreValue(0.f));
+      ratingModifier_->SetStepSize(
+          paintProperty->GetStepSize().value_or(ratingTheme->GetStepSize()));
+      ratingModifier_->SetTouchStar(paintProperty->GetTouchStar().value_or(
+          DEFAULT_RATING_TOUCH_STAR_NUMBER));
     }
+    ratingModifier_->SetReverse(reverse_);
+    ratingModifier_->SetHoverState(state_);
+  }
 
-    void UpdateFocusState(bool isfocus, double focusRatingScore)
-    {
-        isfocus_ = isfocus;
-        focusRatingScore_ = focusRatingScore;
-    }
+  void UpdateFocusState(bool isfocus, double focusRatingScore) {
+    isfocus_ = isfocus;
+    focusRatingScore_ = focusRatingScore;
+  }
 
 private:
-    RefPtr<RatingModifier> ratingModifier_;
-    bool isfocus_ = false;
-    double focusRatingScore_ = .0f;
-    int32_t starNum_ = 0;
-    RatingModifier::RatingAnimationType state_;
-    bool reverse_ = false;
-    ACE_DISALLOW_COPY_AND_MOVE(RatingPaintMethod);
+  RefPtr<RatingModifier> ratingModifier_;
+  bool isfocus_ = false;
+  double focusRatingScore_ = .0f;
+  int32_t starNum_ = 0;
+  RatingModifier::RatingAnimationType state_;
+  bool reverse_ = false;
+  ACE_DISALLOW_COPY_AND_MOVE(RatingPaintMethod);
 };
 
 } // namespace OHOS::Ace::NG

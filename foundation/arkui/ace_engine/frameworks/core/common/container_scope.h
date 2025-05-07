@@ -15,14 +15,13 @@
 
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_CONTAINER_SCOPE_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_CONTAINER_SCOPE_H
-#include <set>
 #include <array>
 #include <atomic>
 #include <cinttypes>
+#include <set>
 
 #include <mutex>
 #include <shared_mutex>
-
 
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
@@ -30,47 +29,42 @@
 namespace OHOS::Ace {
 
 enum class InstanceIdGenReason : uint32_t {
-    SCOPE = 0,
-    ACTIVE,
-    DEFAULT,
-    SINGLETON,
-    FOREGROUND,
-    UNDEFINED,
+  SCOPE = 0,
+  ACTIVE,
+  DEFAULT,
+  SINGLETON,
+  FOREGROUND,
+  UNDEFINED,
 };
 
 class ACE_EXPORT ContainerScope {
 public:
-    explicit ContainerScope(int32_t id)
-    {
-        UpdateCurrent(id);
-    }
+  explicit ContainerScope(int32_t id) { UpdateCurrent(id); }
 
-    ~ContainerScope()
-    {
-        UpdateCurrent(restoreId_);
-    }
+  ~ContainerScope() { UpdateCurrent(restoreId_); }
 
-    static int32_t CurrentId();
-    static int32_t DefaultId();
-    static int32_t SingletonId();
-    static int32_t RecentActiveId();
-    static int32_t RecentForegroundId();
-    static std::pair<int32_t, InstanceIdGenReason> CurrentIdWithReason();
+  static int32_t CurrentId();
+  static int32_t DefaultId();
+  static int32_t SingletonId();
+  static int32_t RecentActiveId();
+  static int32_t RecentForegroundId();
+  static std::pair<int32_t, InstanceIdGenReason> CurrentIdWithReason();
 
-    static void Add(int32_t id);
-    static void Remove(int32_t id);
-    static void RemoveAndCheck(int32_t id);
+  static void Add(int32_t id);
+  static void Remove(int32_t id);
+  static void RemoveAndCheck(int32_t id);
 
-    static uint32_t ContainerCount();
+  static uint32_t ContainerCount();
 
-    static void UpdateCurrent(int32_t id);
-    static void UpdateSingleton(int32_t id);
-    static void UpdateRecentActive(int32_t id);
-    static void UpdateRecentForeground(int32_t id);
+  static void UpdateCurrent(int32_t id);
+  static void UpdateSingleton(int32_t id);
+  static void UpdateRecentActive(int32_t id);
+  static void UpdateRecentForeground(int32_t id);
+
 private:
-    int32_t restoreId_ = CurrentId();
+  int32_t restoreId_ = CurrentId();
 
-    ACE_DISALLOW_COPY_AND_MOVE(ContainerScope);
+  ACE_DISALLOW_COPY_AND_MOVE(ContainerScope);
 };
 
 } // namespace OHOS::Ace

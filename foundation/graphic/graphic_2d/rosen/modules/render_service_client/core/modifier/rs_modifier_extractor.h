@@ -26,106 +26,107 @@ class RSNode;
 
 class RSC_EXPORT RSModifierExtractor {
 public:
-    RSModifierExtractor(RSNode* node = nullptr);
-    virtual ~RSModifierExtractor() = default;
+  RSModifierExtractor(RSNode *node = nullptr);
+  virtual ~RSModifierExtractor() = default;
 
-    Vector4f GetBounds() const;
-    Vector4f GetFrame() const;
-    float GetPositionZ() const;
+  Vector4f GetBounds() const;
+  Vector4f GetFrame() const;
+  float GetPositionZ() const;
 
-    Vector2f GetPivot() const;
-    float GetPivotZ() const;
-    Quaternion GetQuaternion() const;
-    float GetRotation() const;
-    float GetRotationX() const;
-    float GetRotationY() const;
-    float GetCameraDistance() const;
-    Vector2f GetTranslate() const;
-    float GetTranslateZ() const;
-    Vector2f GetScale() const;
-    Vector2f GetSkew() const;
-    Vector2f GetPersp() const;
+  Vector2f GetPivot() const;
+  float GetPivotZ() const;
+  Quaternion GetQuaternion() const;
+  float GetRotation() const;
+  float GetRotationX() const;
+  float GetRotationY() const;
+  float GetCameraDistance() const;
+  Vector2f GetTranslate() const;
+  float GetTranslateZ() const;
+  Vector2f GetScale() const;
+  Vector2f GetSkew() const;
+  Vector2f GetPersp() const;
 
-    float GetAlpha() const;
-    bool GetAlphaOffscreen() const;
+  float GetAlpha() const;
+  bool GetAlphaOffscreen() const;
 
-    Vector4f GetCornerRadius() const;
+  Vector4f GetCornerRadius() const;
 
-    Color GetForegroundColor() const;
-    Color GetBackgroundColor() const;
-    Color GetSurfaceBgColor() const;
-    std::shared_ptr<RSShader> GetBackgroundShader() const;
-    std::shared_ptr<RSImage> GetBgImage() const;
-    float GetBgImageWidth() const;
-    float GetBgImageHeight() const;
-    float GetBgImagePositionX() const;
-    float GetBgImagePositionY() const;
+  Color GetForegroundColor() const;
+  Color GetBackgroundColor() const;
+  Color GetSurfaceBgColor() const;
+  std::shared_ptr<RSShader> GetBackgroundShader() const;
+  std::shared_ptr<RSImage> GetBgImage() const;
+  float GetBgImageWidth() const;
+  float GetBgImageHeight() const;
+  float GetBgImagePositionX() const;
+  float GetBgImagePositionY() const;
 
-    Vector4<Color> GetBorderColor() const;
-    Vector4f GetBorderWidth() const;
-    Vector4<uint32_t> GetBorderStyle() const;
-    Vector4f GetBorderDashWidth() const;
-    Vector4f GetBorderDashGap() const;
-    Vector4<Color> GetOutlineColor() const;
-    Vector4f GetOutlineWidth() const;
-    Vector4<uint32_t> GetOutlineStyle() const;
-    Vector4f GetOutlineDashWidth() const;
-    Vector4f GetOutlineDashGap() const;
-    Vector4f GetOutlineRadius() const;
+  Vector4<Color> GetBorderColor() const;
+  Vector4f GetBorderWidth() const;
+  Vector4<uint32_t> GetBorderStyle() const;
+  Vector4f GetBorderDashWidth() const;
+  Vector4f GetBorderDashGap() const;
+  Vector4<Color> GetOutlineColor() const;
+  Vector4f GetOutlineWidth() const;
+  Vector4<uint32_t> GetOutlineStyle() const;
+  Vector4f GetOutlineDashWidth() const;
+  Vector4f GetOutlineDashGap() const;
+  Vector4f GetOutlineRadius() const;
 
-    float GetForegroundEffectRadius() const;
-    std::shared_ptr<RSFilter> GetBackgroundFilter() const;
-    std::shared_ptr<RSFilter> GetFilter() const;
+  float GetForegroundEffectRadius() const;
+  std::shared_ptr<RSFilter> GetBackgroundFilter() const;
+  std::shared_ptr<RSFilter> GetFilter() const;
 
-    Color GetShadowColor() const;
-    float GetShadowOffsetX() const;
-    float GetShadowOffsetY() const;
-    float GetShadowAlpha() const;
-    float GetShadowElevation() const;
-    float GetShadowRadius() const;
-    std::shared_ptr<RSPath> GetShadowPath() const;
-    bool GetShadowMask() const;
-    bool GetShadowIsFilled() const;
-    int GetShadowColorStrategy() const;
+  Color GetShadowColor() const;
+  float GetShadowOffsetX() const;
+  float GetShadowOffsetY() const;
+  float GetShadowAlpha() const;
+  float GetShadowElevation() const;
+  float GetShadowRadius() const;
+  std::shared_ptr<RSPath> GetShadowPath() const;
+  bool GetShadowMask() const;
+  bool GetShadowIsFilled() const;
+  int GetShadowColorStrategy() const;
 
-    Gravity GetFrameGravity() const;
+  Gravity GetFrameGravity() const;
 
-    std::shared_ptr<RSPath> GetClipBounds() const;
-    bool GetClipToBounds() const;
-    bool GetClipToFrame() const;
-    bool GetVisible() const;
+  std::shared_ptr<RSPath> GetClipBounds() const;
+  bool GetClipToBounds() const;
+  bool GetClipToFrame() const;
+  bool GetVisible() const;
 
-    std::shared_ptr<RSMask> GetMask() const;
-    float GetSpherizeDegree() const;
-    float GetLightUpEffectDegree() const;
-    float GetDynamicDimDegree() const;
+  std::shared_ptr<RSMask> GetMask() const;
+  float GetSpherizeDegree() const;
+  float GetLightUpEffectDegree() const;
+  float GetDynamicDimDegree() const;
 
-    float GetBackgroundBlurRadius() const;
-    float GetBackgroundBlurSaturation() const;
-    float GetBackgroundBlurBrightness() const;
-    Color GetBackgroundBlurMaskColor() const;
-    int GetBackgroundBlurColorMode() const;
-    float GetBackgroundBlurRadiusX() const;
-    float GetBackgroundBlurRadiusY() const;
+  float GetBackgroundBlurRadius() const;
+  float GetBackgroundBlurSaturation() const;
+  float GetBackgroundBlurBrightness() const;
+  Color GetBackgroundBlurMaskColor() const;
+  int GetBackgroundBlurColorMode() const;
+  float GetBackgroundBlurRadiusX() const;
+  float GetBackgroundBlurRadiusY() const;
 
-    float GetForegroundBlurRadius() const;
-    float GetForegroundBlurSaturation() const;
-    float GetForegroundBlurBrightness() const;
-    Color GetForegroundBlurMaskColor() const;
-    int GetForegroundBlurColorMode() const;
-    float GetForegroundBlurRadiusX() const;
-    float GetForegroundBlurRadiusY() const;
-    
-    float GetLightIntensity() const;
-    Color GetLightColor() const;
-    Vector4f GetLightPosition() const;
-    float GetIlluminatedBorderWidth() const;
-    int GetIlluminatedType() const;
-    float GetBloom() const;
+  float GetForegroundBlurRadius() const;
+  float GetForegroundBlurSaturation() const;
+  float GetForegroundBlurBrightness() const;
+  Color GetForegroundBlurMaskColor() const;
+  int GetForegroundBlurColorMode() const;
+  float GetForegroundBlurRadiusX() const;
+  float GetForegroundBlurRadiusY() const;
 
-    std::string Dump() const;
+  float GetLightIntensity() const;
+  Color GetLightColor() const;
+  Vector4f GetLightPosition() const;
+  float GetIlluminatedBorderWidth() const;
+  int GetIlluminatedType() const;
+  float GetBloom() const;
+
+  std::string Dump() const;
+
 private:
-    const RSNode *node_;
+  const RSNode *node_;
 };
 } // namespace Rosen
 } // namespace OHOS

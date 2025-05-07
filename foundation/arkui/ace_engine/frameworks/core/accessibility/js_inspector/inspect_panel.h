@@ -20,12 +20,12 @@
 
 namespace OHOS::Ace::Framework {
 class InspectPanel : public InspectNode {
-    DECLARE_ACE_TYPE(InspectPanel, InspectNode);
+  DECLARE_ACE_TYPE(InspectPanel, InspectNode);
 
 public:
-    InspectPanel(NodeId nodeId, const std::string& nodeName);
-    ~InspectPanel() override = default;
-    void PackAttrAndStyle() override;
+  InspectPanel(NodeId nodeId, const std::string &nodeName);
+  ~InspectPanel() override = default;
+  void PackAttrAndStyle() override;
 };
 } // namespace OHOS::Ace::Framework
 

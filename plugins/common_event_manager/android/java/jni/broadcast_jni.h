@@ -28,25 +28,27 @@
 namespace OHOS::Plugin {
 class BroadcastJni final {
 public:
-    BroadcastJni() = default;
-    ~BroadcastJni() = default;
+  BroadcastJni() = default;
+  ~BroadcastJni() = default;
 
-    static BroadcastJni& GetInstance();
-    static bool Register(void* env);
-    void RegisterCommonEvent();
-    // Called by Java
-    static void NativeInit(JNIEnv* env, jobject jobj);
-    static void NativeReceiveBroadcast(JNIEnv* env, jobject jobj, jstring key, jstring action, jstring json);
-    // Called by C++
-    void SendBroadcast(std::string action, std::string json, AsyncCallbackInfo* ptr);
-    void RegisterBroadcast(std::string key, std::vector<std::string> actions);
-    void UnRegisterBroadcast(std::string key, AsyncCallbackInfo* ptr);
+  static BroadcastJni &GetInstance();
+  static bool Register(void *env);
+  void RegisterCommonEvent();
+  // Called by Java
+  static void NativeInit(JNIEnv *env, jobject jobj);
+  static void NativeReceiveBroadcast(JNIEnv *env, jobject jobj, jstring key,
+                                     jstring action, jstring json);
+  // Called by C++
+  void SendBroadcast(std::string action, std::string json,
+                     AsyncCallbackInfo *ptr);
+  void RegisterBroadcast(std::string key, std::vector<std::string> actions);
+  void UnRegisterBroadcast(std::string key, AsyncCallbackInfo *ptr);
 
 private:
-    std::string OhEventToJava(const std::string& event);
-    std::string JavaEventToOh(const std::string& event);
+  std::string OhEventToJava(const std::string &event);
+  std::string JavaEventToOh(const std::string &event);
 
-    std::map<std::string, std::string> eventMaps_;
+  std::map<std::string, std::string> eventMaps_;
 };
 } // namespace OHOS::Plugin
 #endif // PLUGINS_BROADCAST_ANDROID_JAVA_JNI_BROADCAST_JNI_H

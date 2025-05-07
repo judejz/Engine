@@ -18,18 +18,18 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectNavigationBar::InspectNavigationBar(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectNavigationBar::InspectNavigationBar(NodeId nodeId,
+                                           const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectNavigationBar::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("type", "normal"));
-    attrs_.insert(std::make_pair("backenabled", "false"));
+void InspectNavigationBar::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("type", "normal"));
+  attrs_.insert(std::make_pair("backenabled", "false"));
 
-    // add for the styles
-    styles_.insert(std::make_pair("background-repeat", "repeat"));
-    styles_.insert(std::make_pair("opacity", "1"));
-    styles_.insert(std::make_pair("visibility", "visible"));
+  // add for the styles
+  styles_.insert(std::make_pair("background-repeat", "repeat"));
+  styles_.insert(std::make_pair("opacity", "1"));
+  styles_.insert(std::make_pair("visibility", "visible"));
 }
 } // namespace OHOS::Ace::Framework

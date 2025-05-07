@@ -22,13 +22,13 @@
 namespace OHOS::Ace {
 
 class RosenRenderDragBar final : public RenderDragBar {
-    DECLARE_ACE_TYPE(RosenRenderDragBar, RenderDragBar);
+  DECLARE_ACE_TYPE(RosenRenderDragBar, RenderDragBar);
 
 public:
-    RosenRenderDragBar() = default;
-    ~RosenRenderDragBar() override = default;
+  RosenRenderDragBar() = default;
+  ~RosenRenderDragBar() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
 };

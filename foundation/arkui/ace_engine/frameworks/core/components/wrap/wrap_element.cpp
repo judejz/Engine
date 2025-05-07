@@ -19,27 +19,29 @@
 
 namespace OHOS::Ace {
 
-void WrapElement::Update()
-{
-    ComponentGroupElement::Update();
-    auto wrapComponent = AceType::DynamicCast<WrapComponent>(component_);
-    if (wrapComponent != nullptr) {
-        direction_ = wrapComponent->GetDirection();
-        dialogStretch_ = wrapComponent->GetDialogStretch();
-    }
+void WrapElement::Update() {
+  ComponentGroupElement::Update();
+  auto wrapComponent = AceType::DynamicCast<WrapComponent>(component_);
+  if (wrapComponent != nullptr) {
+    direction_ = wrapComponent->GetDirection();
+    dialogStretch_ = wrapComponent->GetDialogStretch();
+  }
 }
 
-bool WrapElement::RequestNextFocus(bool vertical, bool reverse, const Rect& rect)
-{
-    // (1) When the wrap direction is vertical and focus moves in horizontal, focus cannot move next.
-    // (2) When the wrap direction is horizontal and focus moves in vertical, focus cannot move next.
-    RefPtr<RenderWrap> renderWrap = AceType::DynamicCast<RenderWrap>(renderNode_);
-    auto direction = (dialogStretch_ && renderWrap) ? renderWrap->GetDialogDirection() : direction_;
-    if ((direction == WrapDirection::VERTICAL) != vertical) {
-        return false;
-    }
-    // For others, move to next focus node.
-    return GoToNextFocus(reverse, rect);
+bool WrapElement::RequestNextFocus(bool vertical, bool reverse,
+                                   const Rect &rect) {
+  // (1) When the wrap direction is vertical and focus moves in horizontal,
+  // focus cannot move next. (2) When the wrap direction is horizontal and focus
+  // moves in vertical, focus cannot move next.
+  RefPtr<RenderWrap> renderWrap = AceType::DynamicCast<RenderWrap>(renderNode_);
+  auto direction = (dialogStretch_ && renderWrap)
+                       ? renderWrap->GetDialogDirection()
+                       : direction_;
+  if ((direction == WrapDirection::VERTICAL) != vertical) {
+    return false;
+  }
+  // For others, move to next focus node.
+  return GoToNextFocus(reverse, rect);
 }
 
 } // namespace OHOS::Ace

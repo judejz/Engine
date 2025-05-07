@@ -22,55 +22,46 @@
 namespace OHOS::Ace {
 
 class TransitionComponent : public ComposedComponent {
-    DECLARE_ACE_TYPE(TransitionComponent, ComposedComponent);
+  DECLARE_ACE_TYPE(TransitionComponent, ComposedComponent);
 
 public:
-    TransitionComponent(const ComposeId& id, const std::string& name, const RefPtr<Component>& child)
-        : ComposedComponent(id, name, child)
-    {}
-    TransitionComponent(const ComposeId& id, const std::string& name) : ComposedComponent(id, name) {}
+  TransitionComponent(const ComposeId &id, const std::string &name,
+                      const RefPtr<Component> &child)
+      : ComposedComponent(id, name, child) {}
+  TransitionComponent(const ComposeId &id, const std::string &name)
+      : ComposedComponent(id, name) {}
 
-    ~TransitionComponent() override = default;
+  ~TransitionComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 
-    void MarkOptionChanged(bool change)
-    {
-        optionChanged_ = change;
-    }
+  void MarkOptionChanged(bool change) { optionChanged_ = change; }
 
-    bool IsOptionChanged() const
-    {
-        return optionChanged_;
-    }
+  bool IsOptionChanged() const { return optionChanged_; }
 
-    void SetTransitionOption(const TweenOption& transition)
-    {
-        MarkOptionChanged(true);
-        transitionOption_ = std::move(transition);
-    }
+  void SetTransitionOption(const TweenOption &transition) {
+    MarkOptionChanged(true);
+    transitionOption_ = std::move(transition);
+  }
 
-    const TweenOption& GetTransitionOption() const
-    {
-        return transitionOption_;
-    }
+  const TweenOption &GetTransitionOption() const { return transitionOption_; }
 
-    void SetTransitionOption(const TweenOption& in, const TweenOption& out);
-    const TweenOption& GetTransitionInOption() const;
+  void SetTransitionOption(const TweenOption &in, const TweenOption &out);
+  const TweenOption &GetTransitionInOption() const;
 
-    const TweenOption& GetTransitionOutOption() const;
+  const TweenOption &GetTransitionOutOption() const;
 
-    static ComposeId AllocTransitionComponentId();
+  static ComposeId AllocTransitionComponentId();
 
-    bool IsFirstFrameShow() const;
-    void SetIsFirstFrameShow(bool isFirstFrameShow);
+  bool IsFirstFrameShow() const;
+  void SetIsFirstFrameShow(bool isFirstFrameShow);
 
 private:
-    TweenOption inOption_;  // In option
-    TweenOption outOption_; // Out option
-    TweenOption transitionOption_; // transition option
-    bool optionChanged_ = false;
-    bool isFirstFrameShow_ = true;
+  TweenOption inOption_;         // In option
+  TweenOption outOption_;        // Out option
+  TweenOption transitionOption_; // transition option
+  bool optionChanged_ = false;
+  bool isFirstFrameShow_ = true;
 };
 
 } // namespace OHOS::Ace

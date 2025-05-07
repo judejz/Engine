@@ -23,8 +23,9 @@ namespace Rosen {
 namespace TextEngine {
 class MemoryObject {
 protected:
-    virtual ~MemoryObject() = default;
-    virtual void ReportMemoryUsage(const std::string &member, bool needThis) const = 0;
+  virtual ~MemoryObject() = default;
+  virtual void ReportMemoryUsage(const std::string &member,
+                                 bool needThis) const = 0;
 };
 } // namespace TextEngine
 } // namespace Rosen

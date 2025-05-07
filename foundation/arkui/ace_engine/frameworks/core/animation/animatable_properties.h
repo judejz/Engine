@@ -27,52 +27,54 @@
 namespace OHOS::Ace {
 
 class AnimatableProperties : public virtual AceType {
-    DECLARE_ACE_TYPE(AnimatableProperties, AceType);
+  DECLARE_ACE_TYPE(AnimatableProperties, AceType);
 
 public:
-    void UpdatePropAnimation(const PropAnimationMap& propAnimations);
+  void UpdatePropAnimation(const PropAnimationMap &propAnimations);
 
 private:
-    void SetPropWidth(const Dimension& width);
-    Dimension GetPropWidth() const;
-    void SetPropHeight(const Dimension& height);
-    Dimension GetPropHeight() const;
-    void SetPropBgColor(const Color& color);
-    Color GetPropBgColor() const;
-    void SetPropOpacity(float opacity);
-    float GetPropOpacity() const;
-    void SetPropShadow(const Shadow& shadow);
-    Shadow GetPropShadow() const;
-    void SetPropBackgroundPosition(const BackgroundImagePosition& position);
-    BackgroundImagePosition GetPropBackgroundImagePosition() const;
-    void SetPropBackgroundSize(const BackgroundImageSize& size);
-    BackgroundImageSize GetPropBackgroundImageSize() const;
-    void SetPadding(const AnimatableDimension& value, const DimensionHelper& helper);
-    AnimatableDimension GetPadding(const DimensionHelper& helper);
-    void SetMargin(const AnimatableDimension& value, const DimensionHelper& helper);
-    AnimatableDimension GetMargin(const DimensionHelper& helper) const;
-    void SetBorderWidth(float value, const BorderEdgeHelper& helper);
-    float GetBorderWidth(const BorderEdgeHelper& helper) const;
-    void SetBorderColor(const Color& color, const BorderEdgeHelper& helper);
-    Color GetBorderColor(const BorderEdgeHelper& helper) const;
-    void SetBorderStyle(BorderStyle style, const BorderEdgeHelper& helper);
-    BorderStyle GetBorderStyle(const BorderEdgeHelper& helper) const;
-    void SetBorderRadius(float value, const BorderRadiusHelper& helper);
-    float GetBorderRadius(const BorderRadiusHelper& helper) const;
-    void SetBlurRadius(const AnimatableDimension& radius);
-    AnimatableDimension GetBlurRadius() const;
-    void SetBackdropRadius(const AnimatableDimension& radius);
-    AnimatableDimension GetBackdropRadius() const;
-    void SetWindowBlurProgress(double progress);
-    double GetWindowBlurProgress() const;
-    void SetPositionLeft(const Dimension& left);
-    Dimension GetPositionLeft() const;
-    void SetPositionTop(const Dimension& top);
-    Dimension GetPositionTop() const;
-    void SetPositionRight(const Dimension& right);
-    Dimension GetPositionRight() const;
-    void SetPositionBottom(const Dimension& bottom);
-    Dimension GetPositionBottom() const;
+  void SetPropWidth(const Dimension &width);
+  Dimension GetPropWidth() const;
+  void SetPropHeight(const Dimension &height);
+  Dimension GetPropHeight() const;
+  void SetPropBgColor(const Color &color);
+  Color GetPropBgColor() const;
+  void SetPropOpacity(float opacity);
+  float GetPropOpacity() const;
+  void SetPropShadow(const Shadow &shadow);
+  Shadow GetPropShadow() const;
+  void SetPropBackgroundPosition(const BackgroundImagePosition &position);
+  BackgroundImagePosition GetPropBackgroundImagePosition() const;
+  void SetPropBackgroundSize(const BackgroundImageSize &size);
+  BackgroundImageSize GetPropBackgroundImageSize() const;
+  void SetPadding(const AnimatableDimension &value,
+                  const DimensionHelper &helper);
+  AnimatableDimension GetPadding(const DimensionHelper &helper);
+  void SetMargin(const AnimatableDimension &value,
+                 const DimensionHelper &helper);
+  AnimatableDimension GetMargin(const DimensionHelper &helper) const;
+  void SetBorderWidth(float value, const BorderEdgeHelper &helper);
+  float GetBorderWidth(const BorderEdgeHelper &helper) const;
+  void SetBorderColor(const Color &color, const BorderEdgeHelper &helper);
+  Color GetBorderColor(const BorderEdgeHelper &helper) const;
+  void SetBorderStyle(BorderStyle style, const BorderEdgeHelper &helper);
+  BorderStyle GetBorderStyle(const BorderEdgeHelper &helper) const;
+  void SetBorderRadius(float value, const BorderRadiusHelper &helper);
+  float GetBorderRadius(const BorderRadiusHelper &helper) const;
+  void SetBlurRadius(const AnimatableDimension &radius);
+  AnimatableDimension GetBlurRadius() const;
+  void SetBackdropRadius(const AnimatableDimension &radius);
+  AnimatableDimension GetBackdropRadius() const;
+  void SetWindowBlurProgress(double progress);
+  double GetWindowBlurProgress() const;
+  void SetPositionLeft(const Dimension &left);
+  Dimension GetPositionLeft() const;
+  void SetPositionTop(const Dimension &top);
+  Dimension GetPositionTop() const;
+  void SetPositionRight(const Dimension &right);
+  Dimension GetPositionRight() const;
+  void SetPositionBottom(const Dimension &bottom);
+  Dimension GetPositionBottom() const;
 };
 
 } // namespace OHOS::Ace

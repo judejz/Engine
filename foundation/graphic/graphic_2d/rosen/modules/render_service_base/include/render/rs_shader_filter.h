@@ -27,45 +27,42 @@ namespace Rosen {
 class RSPaintFilterCanvas;
 class RSB_EXPORT RSShaderFilter {
 public:
-    RSShaderFilter() = default;
-    RSShaderFilter(const RSShaderFilter&) = delete;
-    RSShaderFilter operator=(const RSShaderFilter&) = delete;
-    virtual ~RSShaderFilter() = default;
+  RSShaderFilter() = default;
+  RSShaderFilter(const RSShaderFilter &) = delete;
+  RSShaderFilter operator=(const RSShaderFilter &) = delete;
+  virtual ~RSShaderFilter() = default;
 
-    enum ShaderFilterType {
-        NONE = 0,
-        KAWASE,
-        GREY,
-        AIBAR,
-        LINEAR_GRADIENT_BLUR,
-        MASK_COLOR,
-        WATER_RIPPLE,
-        MAGNIFIER,
-    };
+  enum ShaderFilterType {
+    NONE = 0,
+    KAWASE,
+    GREY,
+    AIBAR,
+    LINEAR_GRADIENT_BLUR,
+    MASK_COLOR,
+    WATER_RIPPLE,
+    MAGNIFIER,
+  };
 
-    ShaderFilterType GetShaderFilterType() const
-    {
-        return type_;
-    }
+  ShaderFilterType GetShaderFilterType() const { return type_; }
 
-    virtual void PreProcess(std::shared_ptr<Drawing::Image>& image) {};
-    virtual std::shared_ptr<Drawing::Image> ProcessImage(Drawing::Canvas& canvas,
-        const std::shared_ptr<Drawing::Image> image, const Drawing::Rect& src, const Drawing::Rect& dst)
-    {
-        return image;
-    }
-    
-    virtual void GenerateGEVisualEffect(std::shared_ptr<Drawing::GEVisualEffectContainer> visualEffectContainer) {};
-    virtual void PostProcess(Drawing::Canvas& canvas) {};
+  virtual void PreProcess(std::shared_ptr<Drawing::Image> &image){};
+  virtual std::shared_ptr<Drawing::Image>
+  ProcessImage(Drawing::Canvas &canvas,
+               const std::shared_ptr<Drawing::Image> image,
+               const Drawing::Rect &src, const Drawing::Rect &dst) {
+    return image;
+  }
 
-    uint32_t Hash() const
-    {
-        return hash_;
-    }
+  virtual void
+  GenerateGEVisualEffect(std::shared_ptr<Drawing::GEVisualEffectContainer>
+                             visualEffectContainer){};
+  virtual void PostProcess(Drawing::Canvas &canvas){};
+
+  uint32_t Hash() const { return hash_; }
 
 protected:
-    ShaderFilterType type_;
-    uint32_t hash_ = 0;
+  ShaderFilterType type_;
+  uint32_t hash_ = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

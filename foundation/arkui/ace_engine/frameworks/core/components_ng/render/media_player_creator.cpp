@@ -22,19 +22,18 @@
 #include "core/components_ng/render/media_player.h"
 
 namespace OHOS::Ace::NG {
-RefPtr<MediaPlayer> MediaPlayer::Create()
-{
+RefPtr<MediaPlayer> MediaPlayer::Create() {
 #if defined(PLAYER_FRAMEWORK_EXISTS)
-    if (SystemProperties::GetRosenBackendEnabled()) {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
 #if defined(OHOS_PLATFORM)
-        return MakeRefPtr<RosenMediaPlayer>();
+    return MakeRefPtr<RosenMediaPlayer>();
 #else
-        return MakeRefPtr<MediaPlayerImpl>();
+    return MakeRefPtr<MediaPlayerImpl>();
 #endif
 #endif
-    }
+  }
 #endif
-    return MakeRefPtr<MediaPlayer>();
+  return MakeRefPtr<MediaPlayer>();
 }
 } // namespace OHOS::Ace::NG

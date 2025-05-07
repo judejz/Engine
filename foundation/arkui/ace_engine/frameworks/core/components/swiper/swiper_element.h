@@ -24,29 +24,30 @@
 
 namespace OHOS::Ace {
 
-class ACE_EXPORT SwiperElement : public ComponentGroupElement, public FocusGroup {
-    DECLARE_ACE_TYPE(SwiperElement, ComponentGroupElement, FocusGroup);
+class ACE_EXPORT SwiperElement : public ComponentGroupElement,
+                                 public FocusGroup {
+  DECLARE_ACE_TYPE(SwiperElement, ComponentGroupElement, FocusGroup);
 
 public:
-    bool IsFocusable() const override;
-    void PerformBuild() override;
+  bool IsFocusable() const override;
+  void PerformBuild() override;
 
 protected:
-    void OnFocus() override;
-    void OnBlur() override;
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override;
-    bool OnKeyEvent(const KeyEvent& keyEvent) override;
+  void OnFocus() override;
+  void OnBlur() override;
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect) override;
+  bool OnKeyEvent(const KeyEvent &keyEvent) override;
 
 private:
-    void registerCallBack();
-    void RequestChildFocus(int32_t index);
-    void HandleIndicatorFocus(bool isFocus);
-    bool RequestIndicatorFocus();
-    bool RequestCurrentItemFocus();
+  void registerCallBack();
+  void RequestChildFocus(int32_t index);
+  void HandleIndicatorFocus(bool isFocus);
+  bool RequestIndicatorFocus();
+  bool RequestCurrentItemFocus();
 
-    RefPtr<FocusNode> indicatorFocusNode_;
-    bool showIndicator_ = true;
-    Axis axis_ = Axis::HORIZONTAL;
+  RefPtr<FocusNode> indicatorFocusNode_;
+  bool showIndicator_ = true;
+  Axis axis_ = Axis::HORIZONTAL;
 };
 
 } // namespace OHOS::Ace

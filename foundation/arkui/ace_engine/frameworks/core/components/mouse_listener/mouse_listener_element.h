@@ -21,7 +21,7 @@
 namespace OHOS::Ace {
 
 class MouseListenerElement final : public SoleChildElement {
-    DECLARE_ACE_TYPE(MouseListenerElement, SoleChildElement);
+  DECLARE_ACE_TYPE(MouseListenerElement, SoleChildElement);
 };
 
 } // namespace OHOS::Ace

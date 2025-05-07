@@ -28,49 +28,49 @@
 namespace OHOS::Ace {
 
 class RosenRenderBubble : public RenderBubble {
-    DECLARE_ACE_TYPE(RosenRenderBubble, RenderBubble);
+  DECLARE_ACE_TYPE(RosenRenderBubble, RenderBubble);
 
 public:
-    RosenRenderBubble() = default;
-    ~RosenRenderBubble() override = default;
+  RosenRenderBubble() = default;
+  ~RosenRenderBubble() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
-    bool hasEventFired_ = false;
+  bool hasEventFired_ = false;
 #ifndef USE_ROSEN_DRAWING
-    SkPath path_;
-    SkRRect rrect_;
+  SkPath path_;
+  SkRRect rrect_;
 
-    SkRRect MakeRRect();
+  SkRRect MakeRRect();
 #else
-    RSRecordingPath path_;
-    RSRoundRect rrect_;
+  RSRecordingPath path_;
+  RSRoundRect rrect_;
 
-    RSRoundRect MakeRRect();
+  RSRoundRect MakeRRect();
 #endif
-    void PaintMask(RenderContext& context);
-    void PaintBubble(RenderContext& context);
+  void PaintMask(RenderContext &context);
+  void PaintBubble(RenderContext &context);
 #ifndef USE_ROSEN_DRAWING
-    void PaintTopBubble(SkCanvas* skCanvas, const SkPaint& paint);
-    void PaintBottomBubble(SkCanvas* skCanvas, const SkPaint& paint);
-    void PaintTopBubbleInJs(SkCanvas* skCanvas, const SkPaint& paint);
-    void PaintBottomBubbleInJs(SkCanvas* skCanvas, const SkPaint& paint);
-    void PaintNonCustomPopup(SkCanvas* skCanvas, const SkPaint& paint);
-    void PaintBubbleWithArrow(SkCanvas* skCanvas, const SkPaint& paint);
-    void PaintDefaultBubble(SkCanvas* skCanvas, const SkPaint& paint);
-    void PaintBorder(RenderContext& context);
-    SkCanvas* GetSkCanvas(RenderContext& context);
+  void PaintTopBubble(SkCanvas *skCanvas, const SkPaint &paint);
+  void PaintBottomBubble(SkCanvas *skCanvas, const SkPaint &paint);
+  void PaintTopBubbleInJs(SkCanvas *skCanvas, const SkPaint &paint);
+  void PaintBottomBubbleInJs(SkCanvas *skCanvas, const SkPaint &paint);
+  void PaintNonCustomPopup(SkCanvas *skCanvas, const SkPaint &paint);
+  void PaintBubbleWithArrow(SkCanvas *skCanvas, const SkPaint &paint);
+  void PaintDefaultBubble(SkCanvas *skCanvas, const SkPaint &paint);
+  void PaintBorder(RenderContext &context);
+  SkCanvas *GetSkCanvas(RenderContext &context);
 #else
-    void PaintTopBubble(RSCanvas* canvas, const RSPen& pen);
-    void PaintBottomBubble(RSCanvas* canvas, const RSPen& pen);
-    void PaintTopBubbleInJs(RSCanvas* canvas, const RSPen& pen);
-    void PaintBottomBubbleInJs(RSCanvas* canvas, const RSPen& pen);
-    void PaintNonCustomPopup(RSCanvas* canvas, const RSPen& pen);
-    void PaintBubbleWithArrow(RSCanvas* canvas, const RSPen& pen);
-    void PaintDefaultBubble(RSCanvas* canvas, const RSPen& pen);
-    void PaintBorder(RenderContext& context);
-    RSCanvas* GetDrawingCanvas(RenderContext& context);
+  void PaintTopBubble(RSCanvas *canvas, const RSPen &pen);
+  void PaintBottomBubble(RSCanvas *canvas, const RSPen &pen);
+  void PaintTopBubbleInJs(RSCanvas *canvas, const RSPen &pen);
+  void PaintBottomBubbleInJs(RSCanvas *canvas, const RSPen &pen);
+  void PaintNonCustomPopup(RSCanvas *canvas, const RSPen &pen);
+  void PaintBubbleWithArrow(RSCanvas *canvas, const RSPen &pen);
+  void PaintDefaultBubble(RSCanvas *canvas, const RSPen &pen);
+  void PaintBorder(RenderContext &context);
+  RSCanvas *GetDrawingCanvas(RenderContext &context);
 #endif
 };
 

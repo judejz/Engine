@@ -25,22 +25,21 @@
 namespace OHOS {
 class BootPlayer {
 public:
-    virtual ~BootPlayer() {};
+  virtual ~BootPlayer(){};
 
-    virtual void Play() {};
+  virtual void Play(){};
 
-    std::string GetResPath(const std::string& type)
-    {
-        if (IsFileExisted(resPath_)) {
-            return FILE_PREFIX + resPath_;
-        }
-        return type == TYPE_VIDEO ? BOOT_VIDEO_PATH : BOOT_SOUND_PATH;
+  std::string GetResPath(const std::string &type) {
+    if (IsFileExisted(resPath_)) {
+      return FILE_PREFIX + resPath_;
     }
+    return type == TYPE_VIDEO ? BOOT_VIDEO_PATH : BOOT_SOUND_PATH;
+  }
 
-    Rosen::ScreenId screenId_;
-    std::string resPath_;
-    bool isSoundEnabled_ = false;
-    std::shared_ptr<Media::Player> mediaPlayer_;
+  Rosen::ScreenId screenId_;
+  std::string resPath_;
+  bool isSoundEnabled_ = false;
+  std::shared_ptr<Media::Player> mediaPlayer_;
 };
 } // namespace OHOS
 

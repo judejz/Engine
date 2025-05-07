@@ -19,54 +19,46 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-int64_t DataFlowStatistics::GetCellularRxBytes()
-{
-    return NetsysController::GetInstance().GetCellularRxBytes();
+int64_t DataFlowStatistics::GetCellularRxBytes() {
+  return NetsysController::GetInstance().GetCellularRxBytes();
 }
 
-int64_t DataFlowStatistics::GetCellularTxBytes()
-{
-    return NetsysController::GetInstance().GetCellularTxBytes();
+int64_t DataFlowStatistics::GetCellularTxBytes() {
+  return NetsysController::GetInstance().GetCellularTxBytes();
 }
 
-int64_t DataFlowStatistics::GetAllRxBytes()
-{
-    return NetsysController::GetInstance().GetAllRxBytes();
+int64_t DataFlowStatistics::GetAllRxBytes() {
+  return NetsysController::GetInstance().GetAllRxBytes();
 }
 
-int64_t DataFlowStatistics::GetAllTxBytes()
-{
-    return NetsysController::GetInstance().GetAllTxBytes();
+int64_t DataFlowStatistics::GetAllTxBytes() {
+  return NetsysController::GetInstance().GetAllTxBytes();
 }
 
-int64_t DataFlowStatistics::GetUidRxBytes(uint32_t uid)
-{
-    return NetsysController::GetInstance().GetUidRxBytes(uid);
+int64_t DataFlowStatistics::GetUidRxBytes(uint32_t uid) {
+  return NetsysController::GetInstance().GetUidRxBytes(uid);
 }
 
-int64_t DataFlowStatistics::GetUidTxBytes(uint32_t uid)
-{
-    return NetsysController::GetInstance().GetUidTxBytes(uid);
+int64_t DataFlowStatistics::GetUidTxBytes(uint32_t uid) {
+  return NetsysController::GetInstance().GetUidTxBytes(uid);
 }
 
-int64_t DataFlowStatistics::GetIfaceRxBytes(const std::string &interfaceName)
-{
-    return NetsysController::GetInstance().GetIfaceRxBytes(interfaceName);
+int64_t DataFlowStatistics::GetIfaceRxBytes(const std::string &interfaceName) {
+  return NetsysController::GetInstance().GetIfaceRxBytes(interfaceName);
 }
 
-int64_t DataFlowStatistics::GetIfaceTxBytes(const std::string &interfaceName)
-{
-    return NetsysController::GetInstance().GetIfaceTxBytes(interfaceName);
+int64_t DataFlowStatistics::GetIfaceTxBytes(const std::string &interfaceName) {
+  return NetsysController::GetInstance().GetIfaceTxBytes(interfaceName);
 }
 
-int64_t DataFlowStatistics::GetIfaceRxPackets(const std::string &interfaceName)
-{
-    return NetsysController::GetInstance().GetIfaceRxPackets(interfaceName);
+int64_t
+DataFlowStatistics::GetIfaceRxPackets(const std::string &interfaceName) {
+  return NetsysController::GetInstance().GetIfaceRxPackets(interfaceName);
 }
 
-int64_t DataFlowStatistics::GetIfaceTxPackets(const std::string &interfaceName)
-{
-    return NetsysController::GetInstance().GetIfaceTxPackets(interfaceName);
+int64_t
+DataFlowStatistics::GetIfaceTxPackets(const std::string &interfaceName) {
+  return NetsysController::GetInstance().GetIfaceTxPackets(interfaceName);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

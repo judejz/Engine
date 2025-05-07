@@ -21,8 +21,8 @@ namespace MMI {
 
 class AxisEvent {
 public:
-    AxisEvent() = default;
-    ~AxisEvent() = default;
+  AxisEvent() = default;
+  ~AxisEvent() = default;
 };
 
 } // namespace MMI

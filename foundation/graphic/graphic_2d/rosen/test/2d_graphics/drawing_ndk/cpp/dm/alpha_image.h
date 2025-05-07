@@ -23,22 +23,22 @@
 
 class AlphaImage : public TestBase {
 public:
-    AlphaImage();
-    ~AlphaImage() override;
+  AlphaImage();
+  ~AlphaImage() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas *canvas) override;
-    float kSize = 96;
-    OH_Drawing_Brush *brush = OH_Drawing_BrushCreate();
-    OH_Drawing_Filter *filter = OH_Drawing_FilterCreate();
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
+  float kSize = 96;
+  OH_Drawing_Brush *brush = OH_Drawing_BrushCreate();
+  OH_Drawing_Filter *filter = OH_Drawing_FilterCreate();
 };
 
 class AlphaImageAlphaTint : public TestBase {
 public:
-    AlphaImageAlphaTint();
-    ~AlphaImageAlphaTint() override;
+  AlphaImageAlphaTint();
+  ~AlphaImageAlphaTint() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas *canvas) override;
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
 };
 #endif // AA_RECT_MODES_H

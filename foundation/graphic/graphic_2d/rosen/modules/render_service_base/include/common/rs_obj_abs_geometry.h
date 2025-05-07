@@ -32,42 +32,41 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSObjAbsGeometry : public RSObjGeometry {
 public:
-    RSObjAbsGeometry();
-    ~RSObjAbsGeometry() override;
-    void ConcatMatrix(const Drawing::Matrix& matrix);
-    void UpdateMatrix(const Drawing::Matrix* parentMatrix, const std::optional<Drawing::Point>& offset);
+  RSObjAbsGeometry();
+  ~RSObjAbsGeometry() override;
+  void ConcatMatrix(const Drawing::Matrix &matrix);
+  void UpdateMatrix(const Drawing::Matrix *parentMatrix,
+                    const std::optional<Drawing::Point> &offset);
 
-    // Using by RenderService
-    void UpdateByMatrixFromSelf();
+  // Using by RenderService
+  void UpdateByMatrixFromSelf();
 
-    const RectI& GetAbsRect() const
-    {
-        return absRect_;
-    }
-    RectI MapAbsRectWithMatrix(const RectF& rect, const Drawing::Matrix& matrix) const;
-    RectI MapAbsRect(const RectF& rect) const;
-    static RectI MapRect(const RectF& rect, const Drawing::Matrix& matrix);
+  const RectI &GetAbsRect() const { return absRect_; }
+  RectI MapAbsRectWithMatrix(const RectF &rect,
+                             const Drawing::Matrix &matrix) const;
+  RectI MapAbsRect(const RectF &rect) const;
+  static RectI MapRect(const RectF &rect, const Drawing::Matrix &matrix);
 
-    // return transform matrix (context + self)
-    const Drawing::Matrix& GetMatrix() const;
-    // return transform matrix (parent + context + self)
-    const Drawing::Matrix& GetAbsMatrix() const;
+  // return transform matrix (context + self)
+  const Drawing::Matrix &GetMatrix() const;
+  // return transform matrix (parent + context + self)
+  const Drawing::Matrix &GetAbsMatrix() const;
 
-    bool IsNeedClientCompose() const;
+  bool IsNeedClientCompose() const;
 
-    void SetContextMatrix(const std::optional<Drawing::Matrix>& matrix);
+  void SetContextMatrix(const std::optional<Drawing::Matrix> &matrix);
 
 private:
-    void UpdateAbsMatrix2D();
-    void UpdateAbsMatrix3D();
-    void SetAbsRect();
+  void UpdateAbsMatrix2D();
+  void UpdateAbsMatrix3D();
+  void SetAbsRect();
 
-    static Vector2f GetDataRange(float d0, float d1, float d2, float d3);
+  static Vector2f GetDataRange(float d0, float d1, float d2, float d3);
 
-    RectI absRect_;
-    Drawing::Matrix matrix_;
-    std::optional<Drawing::Matrix> absMatrix_;
-    std::optional<Drawing::Matrix> contextMatrix_;
+  RectI absRect_;
+  Drawing::Matrix matrix_;
+  std::optional<Drawing::Matrix> absMatrix_;
+  std::optional<Drawing::Matrix> contextMatrix_;
 };
 } // namespace Rosen
 } // namespace OHOS

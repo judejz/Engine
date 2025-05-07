@@ -27,50 +27,51 @@ class RSPropertyBase;
 
 class RSC_EXPORT RSPropertyAnimation : public RSAnimation {
 public:
-    RSPropertyAnimation() = delete;
-    virtual ~RSPropertyAnimation() = default;
+  RSPropertyAnimation() = delete;
+  virtual ~RSPropertyAnimation() = default;
 
-    void SetIsCustom(const bool isCustom);
+  void SetIsCustom(const bool isCustom);
 
 protected:
-    RSPropertyAnimation(std::shared_ptr<RSPropertyBase> property);
+  RSPropertyAnimation(std::shared_ptr<RSPropertyBase> property);
 
-    void SetAdditive(bool isAdditive);
+  void SetAdditive(bool isAdditive);
 
-    bool GetAdditive() const;
+  bool GetAdditive() const;
 
-    const std::shared_ptr<RSPropertyBase> GetOriginValue() const;
+  const std::shared_ptr<RSPropertyBase> GetOriginValue() const;
 
-    void SetPropertyValue(const std::shared_ptr<RSPropertyBase>& value);
+  void SetPropertyValue(const std::shared_ptr<RSPropertyBase> &value);
 
-    const std::shared_ptr<RSPropertyBase> GetPropertyValue() const;
+  const std::shared_ptr<RSPropertyBase> GetPropertyValue() const;
 
-    PropertyId GetPropertyId() const override;
+  PropertyId GetPropertyId() const override;
 
-    void OnStart() override;
+  void OnStart() override;
 
-    void SetOriginValue(const std::shared_ptr<RSPropertyBase>& originValue);
+  void SetOriginValue(const std::shared_ptr<RSPropertyBase> &originValue);
 
-    virtual void InitInterpolationValue();
+  virtual void InitInterpolationValue();
 
-    void OnUpdateStagingValue(bool isFirstStart) override;
+  void OnUpdateStagingValue(bool isFirstStart) override;
 
-    void UpdateStagingValueOnInteractiveFinish(RSInteractiveAnimationPosition pos) override;
+  void UpdateStagingValueOnInteractiveFinish(
+      RSInteractiveAnimationPosition pos) override;
 
-    void SetPropertyOnAllAnimationFinish() override;
+  void SetPropertyOnAllAnimationFinish() override;
 
-    std::shared_ptr<RSPropertyBase> property_;
-    std::shared_ptr<RSPropertyBase> byValue_ {};
-    std::shared_ptr<RSPropertyBase> startValue_ {};
-    std::shared_ptr<RSPropertyBase> endValue_ {};
-    std::shared_ptr<RSPropertyBase> originValue_ {};
-    bool isAdditive_ { true };
-    bool isCustom_ { false };
-    bool isDelta_ { false };
-    bool hasOriginValue_ { false };
+  std::shared_ptr<RSPropertyBase> property_;
+  std::shared_ptr<RSPropertyBase> byValue_{};
+  std::shared_ptr<RSPropertyBase> startValue_{};
+  std::shared_ptr<RSPropertyBase> endValue_{};
+  std::shared_ptr<RSPropertyBase> originValue_{};
+  bool isAdditive_{true};
+  bool isCustom_{false};
+  bool isDelta_{false};
+  bool hasOriginValue_{false};
 
 private:
-    void InitAdditiveMode();
+  void InitAdditiveMode();
 };
 } // namespace Rosen
 } // namespace OHOS

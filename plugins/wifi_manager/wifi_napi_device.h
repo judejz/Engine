@@ -37,15 +37,15 @@ napi_value IsConnected(napi_env env, napi_callback_info info);
 
 class LinkedInfoAsyncContext : public AsyncContext {
 public:
-    WifiLinkedInfo linkedInfo;
+  WifiLinkedInfo linkedInfo;
 
-    LinkedInfoAsyncContext(napi_env env, napi_async_work work = nullptr, napi_deferred deferred = nullptr)
-        : AsyncContext(env, work, deferred)
-    {}
+  LinkedInfoAsyncContext(napi_env env, napi_async_work work = nullptr,
+                         napi_deferred deferred = nullptr)
+      : AsyncContext(env, work, deferred) {}
 
-    LinkedInfoAsyncContext() = delete;
+  LinkedInfoAsyncContext() = delete;
 
-    virtual ~LinkedInfoAsyncContext() {}
+  virtual ~LinkedInfoAsyncContext() {}
 };
 } // namespace OHOS::Plugin
 

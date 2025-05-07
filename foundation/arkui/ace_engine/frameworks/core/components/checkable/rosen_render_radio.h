@@ -21,17 +21,18 @@
 
 namespace OHOS::Ace {
 
-class RosenRenderRadio final : public RenderRadio, public RosenCheckablePainter {
-    DECLARE_ACE_TYPE(RosenRenderRadio, RenderRadio);
+class RosenRenderRadio final : public RenderRadio,
+                               public RosenCheckablePainter {
+  DECLARE_ACE_TYPE(RosenRenderRadio, RenderRadio);
 
 public:
-    RosenRenderRadio() = default;
-    ~RosenRenderRadio() override = default;
+  RosenRenderRadio() = default;
+  ~RosenRenderRadio() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void DrawFocusBorder(RenderContext& context, const Offset& offset);
-    void DrawTouchBoard(const Offset& offset, RenderContext& context);
-    void DrawHoverBoard(const Offset& offset, RenderContext& context);
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void DrawFocusBorder(RenderContext &context, const Offset &offset);
+  void DrawTouchBoard(const Offset &offset, RenderContext &context);
+  void DrawHoverBoard(const Offset &offset, RenderContext &context);
 };
 
 } // namespace OHOS::Ace

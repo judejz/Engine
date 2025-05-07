@@ -26,63 +26,64 @@
 namespace DistributedDB {
 class KvDBProperties final : public DBProperties {
 public:
-    KvDBProperties();
-    ~KvDBProperties() override;
+  KvDBProperties();
+  ~KvDBProperties() override;
 
-    // Get the sub directory for different type database.
-    static std::string GetStoreSubDirectory(int type);
+  // Get the sub directory for different type database.
+  static std::string GetStoreSubDirectory(int type);
 
-    // Get the password
-    void GetPassword(CipherType &type, CipherPassword &password) const;
+  // Get the password
+  void GetPassword(CipherType &type, CipherPassword &password) const;
 
-    // Set the password
-    void SetPassword(CipherType type, const CipherPassword &password);
+  // Set the password
+  void SetPassword(CipherType type, const CipherPassword &password);
 
-    // set schema
-    void SetSchema(const SchemaObject &schema);
+  // set schema
+  void SetSchema(const SchemaObject &schema);
 
-    // get schema
-    SchemaObject GetSchema() const;
+  // get schema
+  SchemaObject GetSchema() const;
 
-    // If it does not exist, use the int map default value 0
-    int GetSecLabel() const;
+  // If it does not exist, use the int map default value 0
+  int GetSecLabel() const;
 
-    int GetSecFlag() const;
+  int GetSecFlag() const;
 
-    // Get schema const reference if you can guarantee the lifecycle of this KvDBProperties
-    // The upper code will not change the schema if it is already set
-    const SchemaObject &GetSchemaConstRef() const;
+  // Get schema const reference if you can guarantee the lifecycle of this
+  // KvDBProperties The upper code will not change the schema if it is already
+  // set
+  const SchemaObject &GetSchemaConstRef() const;
 
-    static const std::string FILE_NAME;
-    static const std::string SYNC_MODE;
-    static const std::string MEMORY_MODE;
-    static const std::string ENCRYPTED_MODE;
-    static const std::string FIRST_OPEN_IS_READ_ONLY;
-    static const std::string CREATE_DIR_BY_STORE_ID_ONLY;
-    static const std::string SECURITY_LABEL;
-    static const std::string SECURITY_FLAG;
-    static const std::string CONFLICT_RESOLVE_POLICY;
-    static const std::string CHECK_INTEGRITY;
-    static const std::string RM_CORRUPTED_DB;
-    static const std::string COMPRESS_ON_SYNC;
-    static const std::string COMPRESSION_RATE;
-    static const std::string LOCAL_ONLY;
+  static const std::string FILE_NAME;
+  static const std::string SYNC_MODE;
+  static const std::string MEMORY_MODE;
+  static const std::string ENCRYPTED_MODE;
+  static const std::string FIRST_OPEN_IS_READ_ONLY;
+  static const std::string CREATE_DIR_BY_STORE_ID_ONLY;
+  static const std::string SECURITY_LABEL;
+  static const std::string SECURITY_FLAG;
+  static const std::string CONFLICT_RESOLVE_POLICY;
+  static const std::string CHECK_INTEGRITY;
+  static const std::string RM_CORRUPTED_DB;
+  static const std::string COMPRESS_ON_SYNC;
+  static const std::string COMPRESSION_RATE;
+  static const std::string LOCAL_ONLY;
 
-    static const std::string SHARED_MODE;
-    static const std::string READ_ONLY_MODE;
-    static const std::string PAGE_SIZE;
-    static const std::string INDEX_TYPE;
-    static const std::string CACHE_SIZE;
+  static const std::string SHARED_MODE;
+  static const std::string READ_ONLY_MODE;
+  static const std::string PAGE_SIZE;
+  static const std::string INDEX_TYPE;
+  static const std::string CACHE_SIZE;
 
-    static const int LOCAL_TYPE_SQLITE = 1;
-    static const int MULTI_VER_TYPE_SQLITE = 2;
-    static const int SINGLE_VER_TYPE_SQLITE = 3;
-    static const int SINGLE_VER_TYPE_RD_KERNAL = 4;
+  static const int LOCAL_TYPE_SQLITE = 1;
+  static const int MULTI_VER_TYPE_SQLITE = 2;
+  static const int SINGLE_VER_TYPE_SQLITE = 3;
+  static const int SINGLE_VER_TYPE_RD_KERNAL = 4;
 
 private:
-    CipherType cipherType_;
-    CipherPassword password_;
-    SchemaObject schema_;
+  CipherType cipherType_;
+  CipherPassword password_;
+  SchemaObject schema_;
 };
 } // namespace DistributedDB
 

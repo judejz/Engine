@@ -28,63 +28,53 @@ using namespace OHOS::NativeRdb;
 
 class OpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override
-    {
-        return E_OK;
-    }
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override
-    {
-        return E_OK;
-    }
+  int OnCreate(RdbStore &store) override { return E_OK; }
+  int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override {
+    return E_OK;
+  }
 };
 
 class RdbHelperTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
-    static const std::string rdbStorePath;
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
+  static const std::string rdbStorePath;
 };
-const std::string RdbHelperTest::rdbStorePath = RDB_TEST_PATH + std::string("rdbhelper.db");
+const std::string RdbHelperTest::rdbStorePath =
+    RDB_TEST_PATH + std::string("rdbhelper.db");
 
-void RdbHelperTest::SetUpTestCase(void)
-{
+void RdbHelperTest::SetUpTestCase(void) {}
+
+void RdbHelperTest::TearDownTestCase(void) {
+  RdbHelper::DeleteRdbStore(rdbStorePath);
 }
 
-void RdbHelperTest::TearDownTestCase(void)
-{
-    RdbHelper::DeleteRdbStore(rdbStorePath);
-}
+void RdbHelperTest::SetUp(void) {}
 
-void RdbHelperTest::SetUp(void)
-{
-}
-
-void RdbHelperTest::TearDown(void)
-{
-}
+void RdbHelperTest::TearDown(void) {}
 
 class RdbHelperTestOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
-    static const std::string CREATE_TABLE_TEST;
+  int OnCreate(RdbStore &store) override;
+  int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+  static const std::string CREATE_TABLE_TEST;
 };
 
-const std::string RdbHelperTestOpenCallback::CREATE_TABLE_TEST = "CREATE TABL IF NOT EXISTS test "
-                                                                 "(id INTEGER PRIMARY KEY AUTOINCREMENT, "
-                                                                 "name TEXT NOT NULL, age INTEGER, salary REAL, "
-                                                                 "blobType BLOB)";
+const std::string RdbHelperTestOpenCallback::CREATE_TABLE_TEST =
+    "CREATE TABL IF NOT EXISTS test "
+    "(id INTEGER PRIMARY KEY AUTOINCREMENT, "
+    "name TEXT NOT NULL, age INTEGER, salary REAL, "
+    "blobType BLOB)";
 
-int RdbHelperTestOpenCallback::OnCreate(RdbStore &store)
-{
-    return store.ExecuteSql(CREATE_TABLE_TEST);
+int RdbHelperTestOpenCallback::OnCreate(RdbStore &store) {
+  return store.ExecuteSql(CREATE_TABLE_TEST);
 }
 
-int RdbHelperTestOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
-{
-    return E_OK;
+int RdbHelperTestOpenCallback::OnUpgrade(RdbStore &store, int oldVersion,
+                                         int newVersion) {
+  return E_OK;
 }
 
 /**
@@ -94,13 +84,13 @@ int RdbHelperTestOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int ne
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(RdbHelperTest, DeleteDatabaseCache_001, TestSize.Level1)
-{
-    int errCode = E_OK;
-    RdbStoreConfig config(RdbHelperTest::rdbStorePath);
-    RdbHelperTestOpenCallback helper;
-    std::shared_ptr<RdbStore> rdbStore = RdbHelper::GetRdbStore(config, 1, helper, errCode);
-    EXPECT_EQ(rdbStore, nullptr);
+HWTEST_F(RdbHelperTest, DeleteDatabaseCache_001, TestSize.Level1) {
+  int errCode = E_OK;
+  RdbStoreConfig config(RdbHelperTest::rdbStorePath);
+  RdbHelperTestOpenCallback helper;
+  std::shared_ptr<RdbStore> rdbStore =
+      RdbHelper::GetRdbStore(config, 1, helper, errCode);
+  EXPECT_EQ(rdbStore, nullptr);
 }
 
 /**
@@ -108,10 +98,9 @@ HWTEST_F(RdbHelperTest, DeleteDatabaseCache_001, TestSize.Level1)
  * @tc.desc: delete db file
  * @tc.type: FUNC
  */
-HWTEST_F(RdbHelperTest, DeleteDatabase_001, TestSize.Level1)
-{
-    int ret = RdbHelper::DeleteRdbStore("test");
-    EXPECT_EQ(ret, E_OK);
+HWTEST_F(RdbHelperTest, DeleteDatabase_001, TestSize.Level1) {
+  int ret = RdbHelper::DeleteRdbStore("test");
+  EXPECT_EQ(ret, E_OK);
 }
 
 /**
@@ -119,12 +108,11 @@ HWTEST_F(RdbHelperTest, DeleteDatabase_001, TestSize.Level1)
  * @tc.desc: get db file with a invalid path
  * @tc.type: FUNC
  */
-HWTEST_F(RdbHelperTest, GetDatabase_001, TestSize.Level0)
-{
-    int errCode = E_OK;
-    RdbStoreConfig config("/invalid/invalid/test.db");
-    OpenCallback helper;
-    auto store = RdbHelper::GetRdbStore(config, 1, helper, errCode);
-    EXPECT_EQ(store, nullptr);
-    EXPECT_EQ(errCode, E_INVALID_FILE_PATH);
+HWTEST_F(RdbHelperTest, GetDatabase_001, TestSize.Level0) {
+  int errCode = E_OK;
+  RdbStoreConfig config("/invalid/invalid/test.db");
+  OpenCallback helper;
+  auto store = RdbHelper::GetRdbStore(config, 1, helper, errCode);
+  EXPECT_EQ(store, nullptr);
+  EXPECT_EQ(errCode, E_INVALID_FILE_PATH);
 }

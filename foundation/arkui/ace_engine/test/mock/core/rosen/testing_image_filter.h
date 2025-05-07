@@ -28,57 +28,59 @@
 namespace OHOS::Ace::Testing {
 static const TestingRect noCropRect(0.0, 0.0, 0.0, 0.0);
 enum class FilterType {
-    NO_TYPE,
-    BLUR,
-    COLOR,
-    OFFSET,
-    ARITHMETIC,
-    COMPOSE,
+  NO_TYPE,
+  BLUR,
+  COLOR,
+  OFFSET,
+  ARITHMETIC,
+  COMPOSE,
 };
 
 class TestingImageFilter {
 public:
-    typedef float scalar;
-    TestingImageFilter() = default;
-    ~TestingImageFilter() = default;
+  typedef float scalar;
+  TestingImageFilter() = default;
+  ~TestingImageFilter() = default;
 
-    static std::shared_ptr<TestingImageFilter> CreateBlurImageFilter(
-        float sigmaX, float sigmaY, TileMode mode, std::shared_ptr<TestingImageFilter> input,
-        ImageBlurType imageBlurType = ImageBlurType::GAUSS, const TestingRect& filterRect = noCropRect)
-    {
-        return std::make_shared<TestingImageFilter>();
-    }
+  static std::shared_ptr<TestingImageFilter>
+  CreateBlurImageFilter(float sigmaX, float sigmaY, TileMode mode,
+                        std::shared_ptr<TestingImageFilter> input,
+                        ImageBlurType imageBlurType = ImageBlurType::GAUSS,
+                        const TestingRect &filterRect = noCropRect) {
+    return std::make_shared<TestingImageFilter>();
+  }
 
-    static std::shared_ptr<TestingImageFilter> CreateColorFilterImageFilter(
-        const TestingColorFilter& cf, std::shared_ptr<TestingImageFilter> input)
-    {
-        return std::make_shared<TestingImageFilter>();
-    }
+  static std::shared_ptr<TestingImageFilter>
+  CreateColorFilterImageFilter(const TestingColorFilter &cf,
+                               std::shared_ptr<TestingImageFilter> input) {
+    return std::make_shared<TestingImageFilter>();
+  }
 
-    static std::shared_ptr<TestingImageFilter> CreateArithmeticImageFilter(const std::vector<scalar>& coefficients,
-        bool enforcePMColor, std::shared_ptr<TestingImageFilter> background,
-        std::shared_ptr<TestingImageFilter> foreground)
-    {
-        return std::make_shared<TestingImageFilter>();
-    }
+  static std::shared_ptr<TestingImageFilter>
+  CreateArithmeticImageFilter(const std::vector<scalar> &coefficients,
+                              bool enforcePMColor,
+                              std::shared_ptr<TestingImageFilter> background,
+                              std::shared_ptr<TestingImageFilter> foreground) {
+    return std::make_shared<TestingImageFilter>();
+  }
 
-    static std::shared_ptr<TestingImageFilter> CreateOffsetImageFilter(
-        scalar dx, scalar dy, std::shared_ptr<TestingImageFilter> input)
-    {
-        return std::make_shared<TestingImageFilter>();
-    }
+  static std::shared_ptr<TestingImageFilter>
+  CreateOffsetImageFilter(scalar dx, scalar dy,
+                          std::shared_ptr<TestingImageFilter> input) {
+    return std::make_shared<TestingImageFilter>();
+  }
 
-    static std::shared_ptr<TestingImageFilter> CreateBlendImageFilter(BlendMode mode,
-        std::shared_ptr<TestingImageFilter> background, std::shared_ptr<TestingImageFilter> foreground = nullptr)
-    {
-        return std::make_shared<TestingImageFilter>();
-    }
+  static std::shared_ptr<TestingImageFilter> CreateBlendImageFilter(
+      BlendMode mode, std::shared_ptr<TestingImageFilter> background,
+      std::shared_ptr<TestingImageFilter> foreground = nullptr) {
+    return std::make_shared<TestingImageFilter>();
+  }
 
-    static std::shared_ptr<TestingImageFilter> CreateShaderImageFilter(
-        std::shared_ptr<TestingShaderEffect> shader, const Rect& rect = {})
-    {
-        return std::make_shared<TestingImageFilter>();
-    }
+  static std::shared_ptr<TestingImageFilter>
+  CreateShaderImageFilter(std::shared_ptr<TestingShaderEffect> shader,
+                          const Rect &rect = {}) {
+    return std::make_shared<TestingImageFilter>();
+  }
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_IMAGE_FILTER_H

@@ -28,29 +28,25 @@ using namespace OHOS::Ace;
 namespace {
 constexpr double OPACITY_MAX = 1.0;
 constexpr double OPACITY_MIN = 0.0;
-}   // namespace
+} // namespace
 
 extern "C" {
-void FfiOHOSAceFrameworkQRCodeCreate(const char* value)
-{
-    QRCodeModel::GetInstance()->Create(value);
+void FfiOHOSAceFrameworkQRCodeCreate(const char *value) {
+  QRCodeModel::GetInstance()->Create(value);
 }
 
-void FfiOHOSAceFrameworkQRCodeSetQRCodeColor(uint32_t color)
-{
-    QRCodeModel::GetInstance()->SetQRCodeColor(Color(color));
+void FfiOHOSAceFrameworkQRCodeSetQRCodeColor(uint32_t color) {
+  QRCodeModel::GetInstance()->SetQRCodeColor(Color(color));
 }
 
-void FfiOHOSAceFrameworkQRCodeSetBackgroundColor(uint32_t color)
-{
-    QRCodeModel::GetInstance()->SetQRBackgroundColor(Color(color));
+void FfiOHOSAceFrameworkQRCodeSetBackgroundColor(uint32_t color) {
+  QRCodeModel::GetInstance()->SetQRBackgroundColor(Color(color));
 }
 
-void FfiOHOSAceFrameworkQRCodeSetContentOpacity(double value)
-{
-    if (value < OPACITY_MIN || value > OPACITY_MAX) {
-        value = OPACITY_MAX;
-    }
-    QRCodeModel::GetInstance()->SetContentOpacity(value);
+void FfiOHOSAceFrameworkQRCodeSetContentOpacity(double value) {
+  if (value < OPACITY_MIN || value > OPACITY_MAX) {
+    value = OPACITY_MAX;
+  }
+  QRCodeModel::GetInstance()->SetContentOpacity(value);
 }
 }

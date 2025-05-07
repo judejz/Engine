@@ -36,22 +36,22 @@ class WaterFlowLayoutInfoTest : public TestNG {};
  * @tc.desc: Test functions in WaterFlowLayoutInfo.
  * @tc.type: FUNC
  */
-HWTEST_F(WaterFlowLayoutInfoTest, GetCrossIndexForNextItem001, TestSize.Level1)
-{
-    WaterFlowLayoutInfo info;
-    info.items_ = ITEM_MAP_1;
+HWTEST_F(WaterFlowLayoutInfoTest, GetCrossIndexForNextItem001,
+         TestSize.Level1) {
+  WaterFlowLayoutInfo info;
+  info.items_ = ITEM_MAP_1;
 
-    auto res = info.GetCrossIndexForNextItem(0);
-    EXPECT_EQ(res.crossIndex, 2);
-    EXPECT_EQ(res.lastItemIndex, 2);
+  auto res = info.GetCrossIndexForNextItem(0);
+  EXPECT_EQ(res.crossIndex, 2);
+  EXPECT_EQ(res.lastItemIndex, 2);
 
-    res = info.GetCrossIndexForNextItem(1);
-    EXPECT_EQ(res.crossIndex, 0);
-    EXPECT_EQ(res.lastItemIndex, -1);
+  res = info.GetCrossIndexForNextItem(1);
+  EXPECT_EQ(res.crossIndex, 0);
+  EXPECT_EQ(res.lastItemIndex, -1);
 
-    res = info.GetCrossIndexForNextItem(2);
-    EXPECT_EQ(res.crossIndex, 2);
-    EXPECT_EQ(res.lastItemIndex, 7);
+  res = info.GetCrossIndexForNextItem(2);
+  EXPECT_EQ(res.crossIndex, 2);
+  EXPECT_EQ(res.lastItemIndex, 7);
 }
 
 /**
@@ -59,29 +59,28 @@ HWTEST_F(WaterFlowLayoutInfoTest, GetCrossIndexForNextItem001, TestSize.Level1)
  * @tc.desc: Test FastSolveStartIndex in WaterFlowLayoutInfo.
  * @tc.type: FUNC
  */
-HWTEST_F(WaterFlowLayoutInfoTest, FastSolveStartIndex001, TestSize.Level1)
-{
-    WaterFlowLayoutInfo info;
-    EXPECT_EQ(info.FastSolveStartIndex(), 0);
+HWTEST_F(WaterFlowLayoutInfoTest, FastSolveStartIndex001, TestSize.Level1) {
+  WaterFlowLayoutInfo info;
+  EXPECT_EQ(info.FastSolveStartIndex(), 0);
 
-    info.items_ = ITEM_MAP_1;
-    info.endPosArray_ = END_POS_ARRAY_1;
-    info.itemInfos_ = ITEM_INFO_1;
+  info.items_ = ITEM_MAP_1;
+  info.endPosArray_ = END_POS_ARRAY_1;
+  info.itemInfos_ = ITEM_INFO_1;
 
-    info.currentOffset_ = -40.0f;
-    EXPECT_EQ(info.FastSolveStartIndex(), 0);
+  info.currentOffset_ = -40.0f;
+  EXPECT_EQ(info.FastSolveStartIndex(), 0);
 
-    info.currentOffset_ = -90.0f;
-    EXPECT_EQ(info.FastSolveStartIndex(), 5);
+  info.currentOffset_ = -90.0f;
+  EXPECT_EQ(info.FastSolveStartIndex(), 5);
 
-    info.currentOffset_ = -55.0f;
-    EXPECT_EQ(info.FastSolveStartIndex(), 3);
+  info.currentOffset_ = -55.0f;
+  EXPECT_EQ(info.FastSolveStartIndex(), 3);
 
-    info.currentOffset_ = -20.0f;
-    EXPECT_EQ(info.FastSolveStartIndex(), 0);
+  info.currentOffset_ = -20.0f;
+  EXPECT_EQ(info.FastSolveStartIndex(), 0);
 
-    info.currentOffset_ = -115.0f;
-    EXPECT_EQ(info.FastSolveStartIndex(), 9);
+  info.currentOffset_ = -115.0f;
+  EXPECT_EQ(info.FastSolveStartIndex(), 9);
 }
 
 /**
@@ -89,19 +88,18 @@ HWTEST_F(WaterFlowLayoutInfoTest, FastSolveStartIndex001, TestSize.Level1)
  * @tc.desc: Test FastSolveStartIndex in WaterFlowLayoutInfo.
  * @tc.type: FUNC
  */
-HWTEST_F(WaterFlowLayoutInfoTest, FastSolveStartIndex002, TestSize.Level1)
-{
-    WaterFlowLayoutInfo info;
+HWTEST_F(WaterFlowLayoutInfoTest, FastSolveStartIndex002, TestSize.Level1) {
+  WaterFlowLayoutInfo info;
 
-    info.items_ = ITEM_MAP_1;
-    info.endPosArray_ = END_POS_ARRAY_1;
-    info.itemInfos_ = ITEM_INFO_1;
+  info.items_ = ITEM_MAP_1;
+  info.endPosArray_ = END_POS_ARRAY_1;
+  info.itemInfos_ = ITEM_INFO_1;
 
-    info.currentOffset_ = -1000.0f;
-    EXPECT_EQ(info.FastSolveStartIndex(), 9);
+  info.currentOffset_ = -1000.0f;
+  EXPECT_EQ(info.FastSolveStartIndex(), 9);
 
-    info.currentOffset_ = 1000.0f;
-    EXPECT_EQ(info.FastSolveStartIndex(), 0);
+  info.currentOffset_ = 1000.0f;
+  EXPECT_EQ(info.FastSolveStartIndex(), 0);
 }
 
 /**
@@ -109,21 +107,20 @@ HWTEST_F(WaterFlowLayoutInfoTest, FastSolveStartIndex002, TestSize.Level1)
  * @tc.desc: Test return value when the height of first item is 0.
  * @tc.type: FUNC
  */
-HWTEST_F(WaterFlowLayoutInfoTest, FastSolveStartIndex003, TestSize.Level1)
-{
-    WaterFlowLayoutInfo info;
+HWTEST_F(WaterFlowLayoutInfoTest, FastSolveStartIndex003, TestSize.Level1) {
+  WaterFlowLayoutInfo info;
 
-    info.items_ = ITEM_MAP_3;
-    info.endPosArray_ = END_POS_ARRAY_3;
+  info.items_ = ITEM_MAP_3;
+  info.endPosArray_ = END_POS_ARRAY_3;
 
-    info.currentOffset_ = 0.0f;
-    EXPECT_EQ(info.FastSolveStartIndex(), 0);
+  info.currentOffset_ = 0.0f;
+  EXPECT_EQ(info.FastSolveStartIndex(), 0);
 
-    info.currentOffset_ = -1.0f;
-    EXPECT_EQ(info.FastSolveStartIndex(), 1);
+  info.currentOffset_ = -1.0f;
+  EXPECT_EQ(info.FastSolveStartIndex(), 1);
 
-    info.currentOffset_ = 1.0f;
-    EXPECT_EQ(info.FastSolveStartIndex(), 0);
+  info.currentOffset_ = 1.0f;
+  EXPECT_EQ(info.FastSolveStartIndex(), 0);
 }
 
 /**
@@ -131,29 +128,28 @@ HWTEST_F(WaterFlowLayoutInfoTest, FastSolveStartIndex003, TestSize.Level1)
  * @tc.desc: Test FastSolveEndIndex in WaterFlowLayoutInfo.
  * @tc.type: FUNC
  */
-HWTEST_F(WaterFlowLayoutInfoTest, FastSolveEndIndex001, TestSize.Level1)
-{
-    WaterFlowLayoutInfo info;
-    EXPECT_EQ(info.FastSolveEndIndex(50.0f), -1);
+HWTEST_F(WaterFlowLayoutInfoTest, FastSolveEndIndex001, TestSize.Level1) {
+  WaterFlowLayoutInfo info;
+  EXPECT_EQ(info.FastSolveEndIndex(50.0f), -1);
 
-    info.items_ = ITEM_MAP_1;
-    info.endPosArray_ = END_POS_ARRAY_1;
-    info.itemInfos_ = ITEM_INFO_1;
-    info.childrenCount_ = 10;
+  info.items_ = ITEM_MAP_1;
+  info.endPosArray_ = END_POS_ARRAY_1;
+  info.itemInfos_ = ITEM_INFO_1;
+  info.childrenCount_ = 10;
 
-    info.currentOffset_ = -40.0f;
-    EXPECT_EQ(info.FastSolveEndIndex(50.0f), 7);
-    EXPECT_EQ(info.FastSolveEndIndex(10.0f), 4);
+  info.currentOffset_ = -40.0f;
+  EXPECT_EQ(info.FastSolveEndIndex(50.0f), 7);
+  EXPECT_EQ(info.FastSolveEndIndex(10.0f), 4);
 
-    info.currentOffset_ = -90.0f;
-    EXPECT_EQ(info.FastSolveEndIndex(50.0f), 9);
+  info.currentOffset_ = -90.0f;
+  EXPECT_EQ(info.FastSolveEndIndex(50.0f), 9);
 
-    info.currentOffset_ = -55.0f;
-    EXPECT_EQ(info.FastSolveEndIndex(10.0f), 4);
-    EXPECT_EQ(info.FastSolveEndIndex(55.0f), 9);
+  info.currentOffset_ = -55.0f;
+  EXPECT_EQ(info.FastSolveEndIndex(10.0f), 4);
+  EXPECT_EQ(info.FastSolveEndIndex(55.0f), 9);
 
-    info.currentOffset_ = 0.0f;
-    EXPECT_EQ(info.FastSolveEndIndex(35.0f), 3);
+  info.currentOffset_ = 0.0f;
+  EXPECT_EQ(info.FastSolveEndIndex(35.0f), 3);
 }
 
 /**
@@ -161,21 +157,20 @@ HWTEST_F(WaterFlowLayoutInfoTest, FastSolveEndIndex001, TestSize.Level1)
  * @tc.desc: Test FastSolveEndIndex in WaterFlowLayoutInfo.
  * @tc.type: FUNC
  */
-HWTEST_F(WaterFlowLayoutInfoTest, FastSolveEndIndex002, TestSize.Level1)
-{
-    WaterFlowLayoutInfo info;
-    EXPECT_EQ(info.FastSolveEndIndex(50.0f), -1);
+HWTEST_F(WaterFlowLayoutInfoTest, FastSolveEndIndex002, TestSize.Level1) {
+  WaterFlowLayoutInfo info;
+  EXPECT_EQ(info.FastSolveEndIndex(50.0f), -1);
 
-    info.items_ = ITEM_MAP_1;
-    info.endPosArray_ = END_POS_ARRAY_1;
-    info.itemInfos_ = ITEM_INFO_1;
-    info.childrenCount_ = 10;
+  info.items_ = ITEM_MAP_1;
+  info.endPosArray_ = END_POS_ARRAY_1;
+  info.itemInfos_ = ITEM_INFO_1;
+  info.childrenCount_ = 10;
 
-    info.currentOffset_ = -1000.0f;
-    EXPECT_EQ(info.FastSolveEndIndex(50.0f), 9);
+  info.currentOffset_ = -1000.0f;
+  EXPECT_EQ(info.FastSolveEndIndex(50.0f), 9);
 
-    info.currentOffset_ = 1000.0f;
-    EXPECT_EQ(info.FastSolveEndIndex(50.0f), 0);
+  info.currentOffset_ = 1000.0f;
+  EXPECT_EQ(info.FastSolveEndIndex(50.0f), 0);
 }
 
 /**
@@ -183,29 +178,28 @@ HWTEST_F(WaterFlowLayoutInfoTest, FastSolveEndIndex002, TestSize.Level1)
  * @tc.desc: Test GetSegment in WaterFlowLayoutInfo.
  * @tc.type: FUNC
  */
-HWTEST_F(WaterFlowLayoutInfoTest, GetSegment001, TestSize.Level1)
-{
-    WaterFlowLayoutInfo info;
-    info.childrenCount_ = 20;
-    EXPECT_EQ(info.GetSegment(5), 0);
-    EXPECT_EQ(info.GetSegment(0), 0);
-    EXPECT_EQ(info.GetSegment(10), 0);
+HWTEST_F(WaterFlowLayoutInfoTest, GetSegment001, TestSize.Level1) {
+  WaterFlowLayoutInfo info;
+  info.childrenCount_ = 20;
+  EXPECT_EQ(info.GetSegment(5), 0);
+  EXPECT_EQ(info.GetSegment(0), 0);
+  EXPECT_EQ(info.GetSegment(10), 0);
 
-    info.segmentTails_ = { 5, 13, 18, 19 };
-    for (int i = 0; i <= 2; ++i) {
-        if (i == 2) {
-            EXPECT_EQ(info.segmentCache_.size(), 6);
-            EXPECT_EQ(info.segmentCache_.at(15), 2);
-            info.segmentCache_.clear();
-        }
-        // test cache on the second iteration
-        EXPECT_EQ(info.GetSegment(2), 0);
-        EXPECT_EQ(info.GetSegment(3), 0);
-        EXPECT_EQ(info.GetSegment(8), 1);
-        EXPECT_EQ(info.GetSegment(15), 2);
-        EXPECT_EQ(info.GetSegment(18), 2);
-        EXPECT_EQ(info.GetSegment(19), 3);
+  info.segmentTails_ = {5, 13, 18, 19};
+  for (int i = 0; i <= 2; ++i) {
+    if (i == 2) {
+      EXPECT_EQ(info.segmentCache_.size(), 6);
+      EXPECT_EQ(info.segmentCache_.at(15), 2);
+      info.segmentCache_.clear();
     }
+    // test cache on the second iteration
+    EXPECT_EQ(info.GetSegment(2), 0);
+    EXPECT_EQ(info.GetSegment(3), 0);
+    EXPECT_EQ(info.GetSegment(8), 1);
+    EXPECT_EQ(info.GetSegment(15), 2);
+    EXPECT_EQ(info.GetSegment(18), 2);
+    EXPECT_EQ(info.GetSegment(19), 3);
+  }
 }
 
 /**
@@ -213,16 +207,15 @@ HWTEST_F(WaterFlowLayoutInfoTest, GetSegment001, TestSize.Level1)
  * @tc.desc: Test GetSegment in WaterFlowLayoutInfo.
  * @tc.type: FUNC
  */
-HWTEST_F(WaterFlowLayoutInfoTest, GetSegment002, TestSize.Level1)
-{
-    WaterFlowLayoutInfo info;
+HWTEST_F(WaterFlowLayoutInfoTest, GetSegment002, TestSize.Level1) {
+  WaterFlowLayoutInfo info;
 
-    info.segmentTails_ = SEGMENT_TAILS_1;
-    EXPECT_EQ(info.GetSegment(0), 0);
-    EXPECT_EQ(info.GetSegment(4), 0);
-    EXPECT_EQ(info.GetSegment(5), 2);
-    EXPECT_EQ(info.GetSegment(9), 2);
-    EXPECT_EQ(info.GetSegment(15), 2);
+  info.segmentTails_ = SEGMENT_TAILS_1;
+  EXPECT_EQ(info.GetSegment(0), 0);
+  EXPECT_EQ(info.GetSegment(4), 0);
+  EXPECT_EQ(info.GetSegment(5), 2);
+  EXPECT_EQ(info.GetSegment(9), 2);
+  EXPECT_EQ(info.GetSegment(15), 2);
 }
 
 /**
@@ -230,41 +223,41 @@ HWTEST_F(WaterFlowLayoutInfoTest, GetSegment002, TestSize.Level1)
  * @tc.desc: Test SetNextSegmentStartPos in WaterFlowLayoutInfo.
  * @tc.type: FUNC
  */
-HWTEST_F(WaterFlowLayoutInfoTest, SetNextSegmentStartPos001, TestSize.Level1)
-{
-    WaterFlowLayoutInfo info;
+HWTEST_F(WaterFlowLayoutInfoTest, SetNextSegmentStartPos001, TestSize.Level1) {
+  WaterFlowLayoutInfo info;
 
-    info.segmentTails_ = { 3, 5, 5, 10 };
-    info.segmentStartPos_ = { 5.0f };
+  info.segmentTails_ = {3, 5, 5, 10};
+  info.segmentStartPos_ = {5.0f};
 
-    info.margins_ = { PaddingPropertyF { .top = 5.0f, .bottom = 1.0f },
-        PaddingPropertyF { .top = 10.0f, .bottom = 5.0f }, PaddingPropertyF { .top = 1.0f, .bottom = 5.0f },
-        PaddingPropertyF { .bottom = 5.0f } };
+  info.margins_ = {PaddingPropertyF{.top = 5.0f, .bottom = 1.0f},
+                   PaddingPropertyF{.top = 10.0f, .bottom = 5.0f},
+                   PaddingPropertyF{.top = 1.0f, .bottom = 5.0f},
+                   PaddingPropertyF{.bottom = 5.0f}};
 
-    info.endPosArray_ = { { 100.0f, 0 } };
-    info.SetNextSegmentStartPos(2);
-    const std::vector<float> CMP_0 = { 5.0f };
-    EXPECT_EQ(info.segmentStartPos_, CMP_0);
+  info.endPosArray_ = {{100.0f, 0}};
+  info.SetNextSegmentStartPos(2);
+  const std::vector<float> CMP_0 = {5.0f};
+  EXPECT_EQ(info.segmentStartPos_, CMP_0);
 
-    info.endPosArray_ = { { 100.0f, 0 }, { 120.0f, 3 } };
-    const std::vector<float> CMP_1 = { 5.0f, 131.0f };
-    for (int i = 0; i <= 1; ++i) {
-        info.SetNextSegmentStartPos(3);
-        EXPECT_EQ(info.segmentStartPos_, CMP_1);
-    }
+  info.endPosArray_ = {{100.0f, 0}, {120.0f, 3}};
+  const std::vector<float> CMP_1 = {5.0f, 131.0f};
+  for (int i = 0; i <= 1; ++i) {
+    info.SetNextSegmentStartPos(3);
+    EXPECT_EQ(info.segmentStartPos_, CMP_1);
+  }
 
-    info.endPosArray_ = { { 100.0f, 0 }, { 120.0f, 3 }, { 150.0f, 4 } };
-    const std::vector<float> CMP_2 = { 5.0f, 131.0f, 156.0f, 161.0f };
-    for (int i = 0; i <= 1; ++i) {
-        info.SetNextSegmentStartPos(5);
-        EXPECT_EQ(info.segmentStartPos_, CMP_2);
-    }
-
-    info.SetNextSegmentStartPos(6);
+  info.endPosArray_ = {{100.0f, 0}, {120.0f, 3}, {150.0f, 4}};
+  const std::vector<float> CMP_2 = {5.0f, 131.0f, 156.0f, 161.0f};
+  for (int i = 0; i <= 1; ++i) {
+    info.SetNextSegmentStartPos(5);
     EXPECT_EQ(info.segmentStartPos_, CMP_2);
+  }
 
-    info.SetNextSegmentStartPos(10);
-    EXPECT_EQ(info.segmentStartPos_, CMP_2);
+  info.SetNextSegmentStartPos(6);
+  EXPECT_EQ(info.segmentStartPos_, CMP_2);
+
+  info.SetNextSegmentStartPos(10);
+  EXPECT_EQ(info.segmentStartPos_, CMP_2);
 }
 
 /**
@@ -272,29 +265,28 @@ HWTEST_F(WaterFlowLayoutInfoTest, SetNextSegmentStartPos001, TestSize.Level1)
  * @tc.desc: Test InitSegments
  * @tc.type: FUNC
  */
-HWTEST_F(WaterFlowLayoutInfoTest, InitSegments001, TestSize.Level1)
-{
-    WaterFlowLayoutInfo info;
-    info.InitSegments(SECTION_7, 0);
-    for (int i = 0; i < 2; ++i) {
-        info.itemInfos_.resize(37);
-        info.segmentStartPos_.resize(3);
+HWTEST_F(WaterFlowLayoutInfoTest, InitSegments001, TestSize.Level1) {
+  WaterFlowLayoutInfo info;
+  info.InitSegments(SECTION_7, 0);
+  for (int i = 0; i < 2; ++i) {
+    info.itemInfos_.resize(37);
+    info.segmentStartPos_.resize(3);
 
-        auto modSec = SECTION_7;
-        modSec[i] = ADD_SECTION_6[0];
-        info.InitSegments(modSec, i);
-        EXPECT_EQ(info.segmentStartPos_.size(), i);
-        if (i == 0) {
-            EXPECT_TRUE(info.itemInfos_.empty());
-        } else {
-            EXPECT_EQ(info.itemInfos_.size(), info.segmentTails_[i - 1] + 1);
-        }
-        EXPECT_EQ(info.items_[i].size(), 2);
+    auto modSec = SECTION_7;
+    modSec[i] = ADD_SECTION_6[0];
+    info.InitSegments(modSec, i);
+    EXPECT_EQ(info.segmentStartPos_.size(), i);
+    if (i == 0) {
+      EXPECT_TRUE(info.itemInfos_.empty());
+    } else {
+      EXPECT_EQ(info.itemInfos_.size(), info.segmentTails_[i - 1] + 1);
     }
-    auto mod = SECTION_7;
-    mod.push_back(ADD_SECTION_6[0]);
-    info.InitSegments(mod, 2);
-    EXPECT_EQ(info.items_.size(), 5);
-    EXPECT_EQ(info.items_[1].size(), 2);
+    EXPECT_EQ(info.items_[i].size(), 2);
+  }
+  auto mod = SECTION_7;
+  mod.push_back(ADD_SECTION_6[0]);
+  info.InitSegments(mod, 2);
+  EXPECT_EQ(info.items_.size(), 5);
+  EXPECT_EQ(info.items_[1].size(), 2);
 }
 } // namespace OHOS::Ace::NG

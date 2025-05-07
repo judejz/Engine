@@ -26,88 +26,88 @@ const char ATTR_NAME_R[] = "r";
 
 } // namespace
 
-void RenderSvgCircle::Update(const RefPtr<Component> &component)
-{
-    const RefPtr<SvgCircleComponent> circleComponent = AceType::DynamicCast<SvgCircleComponent>(component);
-    if (!circleComponent) {
-        LOGW("circle component is null");
-        return;
-    }
-    cx_ = circleComponent->GetCx();
-    cy_ = circleComponent->GetCy();
-    r_ = circleComponent->GetR();
-    RenderSvgBase::SetPresentationAttrs(circleComponent, circleComponent->GetDeclaration());
-    PrepareAnimations(component);
-    MarkNeedLayout();
+void RenderSvgCircle::Update(const RefPtr<Component> &component) {
+  const RefPtr<SvgCircleComponent> circleComponent =
+      AceType::DynamicCast<SvgCircleComponent>(component);
+  if (!circleComponent) {
+    LOGW("circle component is null");
+    return;
+  }
+  cx_ = circleComponent->GetCx();
+  cy_ = circleComponent->GetCy();
+  r_ = circleComponent->GetR();
+  RenderSvgBase::SetPresentationAttrs(circleComponent,
+                                      circleComponent->GetDeclaration());
+  PrepareAnimations(component);
+  MarkNeedLayout();
 }
 
-void RenderSvgCircle::PrepareAnimations(const RefPtr<Component> &component)
-{
-    const RefPtr<SvgCircleComponent> circleComponent = AceType::DynamicCast<SvgCircleComponent>(component);
-    if (!circleComponent) {
-        LOGW("circle component is null");
-        return;
-    }
-    const auto& componentChildren = circleComponent->GetChildren();
-    RenderSvgBase::PrepareAnimation(componentChildren);
+void RenderSvgCircle::PrepareAnimations(const RefPtr<Component> &component) {
+  const RefPtr<SvgCircleComponent> circleComponent =
+      AceType::DynamicCast<SvgCircleComponent>(component);
+  if (!circleComponent) {
+    LOGW("circle component is null");
+    return;
+  }
+  const auto &componentChildren = circleComponent->GetChildren();
+  RenderSvgBase::PrepareAnimation(componentChildren);
 }
 
-bool RenderSvgCircle::PrepareSelfAnimation(const RefPtr<SvgAnimate>& svgAnimate)
-{
-    Dimension originalValue;
-    if (!GetProperty(svgAnimate->GetAttributeName(), originalValue)) {
-        return false;
+bool RenderSvgCircle::PrepareSelfAnimation(
+    const RefPtr<SvgAnimate> &svgAnimate) {
+  Dimension originalValue;
+  if (!GetProperty(svgAnimate->GetAttributeName(), originalValue)) {
+    return false;
+  }
+  std::function<void(Dimension)> callback;
+  callback = [weak = AceType::WeakClaim(this),
+              attributeName = svgAnimate->GetAttributeName()](Dimension value) {
+    auto circle = weak.Upgrade();
+    if (!circle) {
+      LOGE("circle is null");
+      return;
     }
-    std::function<void(Dimension)> callback;
-    callback = [weak = AceType::WeakClaim(this), attributeName = svgAnimate->GetAttributeName()](
-            Dimension value) {
-        auto circle = weak.Upgrade();
-        if (!circle) {
-            LOGE("circle is null");
-            return;
-        }
-        if (circle->SetProperty(attributeName, value)) {
-            circle->MarkNeedRender(true);
-        }
-    };
-    CreatePropertyAnimation(svgAnimate, originalValue, std::move(callback));
-    return true;
+    if (circle->SetProperty(attributeName, value)) {
+      circle->MarkNeedRender(true);
+    }
+  };
+  CreatePropertyAnimation(svgAnimate, originalValue, std::move(callback));
+  return true;
 }
 
-bool RenderSvgCircle::SetProperty(const std::string& attrName, const Dimension& value)
-{
-    if (attrName == ATTR_NAME_CX) {
-        cx_ = value;
-    } else if (attrName == ATTR_NAME_CY) {
-        cy_ = value;
-    } else if (attrName == ATTR_NAME_R) {
-        r_ = value;
-    } else {
-        LOGE("invalid attrName");
-        return false;
-    }
-    return true;
+bool RenderSvgCircle::SetProperty(const std::string &attrName,
+                                  const Dimension &value) {
+  if (attrName == ATTR_NAME_CX) {
+    cx_ = value;
+  } else if (attrName == ATTR_NAME_CY) {
+    cy_ = value;
+  } else if (attrName == ATTR_NAME_R) {
+    r_ = value;
+  } else {
+    LOGE("invalid attrName");
+    return false;
+  }
+  return true;
 }
 
-bool RenderSvgCircle::GetProperty(const std::string& attrName, Dimension& dimension) const
-{
-    if (attrName == ATTR_NAME_CX) {
-        dimension = cx_;
-    } else if (attrName == ATTR_NAME_CY) {
-        dimension = cy_;
-    } else if (attrName == ATTR_NAME_R) {
-        dimension = r_;
-    } else {
-        LOGE("invalid attrName");
-        return false;
-    }
-    return true;
+bool RenderSvgCircle::GetProperty(const std::string &attrName,
+                                  Dimension &dimension) const {
+  if (attrName == ATTR_NAME_CX) {
+    dimension = cx_;
+  } else if (attrName == ATTR_NAME_CY) {
+    dimension = cy_;
+  } else if (attrName == ATTR_NAME_R) {
+    dimension = r_;
+  } else {
+    LOGE("invalid attrName");
+    return false;
+  }
+  return true;
 }
 
-void RenderSvgCircle::PerformLayout()
-{
-    LayoutParam layoutParam = GetLayoutParam();
-    SetLayoutSize(layoutParam.GetMaxSize());
+void RenderSvgCircle::PerformLayout() {
+  LayoutParam layoutParam = GetLayoutParam();
+  SetLayoutSize(layoutParam.GetMaxSize());
 }
 
 } // namespace OHOS::Ace

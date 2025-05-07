@@ -24,64 +24,41 @@ namespace OHOS {
 namespace Rosen {
 class MockIRemoteObject : public IRemoteObject {
 public:
-    MockIRemoteObject() : IRemoteObject {u"MockIRemoteObject"}
-    {
-    }
+  MockIRemoteObject() : IRemoteObject{u"MockIRemoteObject"} {}
 
-    ~MockIRemoteObject()
-    {
-    }
+  ~MockIRemoteObject() {}
 
-    int32_t GetObjectRefCount()
-    {
-        return 0;
-    }
+  int32_t GetObjectRefCount() { return 0; }
 
-    int SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
-    {
-        return sendRequestResult_;
-    }
+  int SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                  MessageOption &option) {
+    return sendRequestResult_;
+  }
 
-    bool IsProxyObject() const
-    {
-        return true;
-    }
+  bool IsProxyObject() const { return true; }
 
-    bool CheckObjectLegality() const
-    {
-        return true;
-    }
+  bool CheckObjectLegality() const { return true; }
 
-    bool AddDeathRecipient(const sptr<DeathRecipient> &recipient)
-    {
-        return true;
-    }
+  bool AddDeathRecipient(const sptr<DeathRecipient> &recipient) { return true; }
 
-    bool RemoveDeathRecipient(const sptr<DeathRecipient> &recipient)
-    {
-        return true;
-    }
+  bool RemoveDeathRecipient(const sptr<DeathRecipient> &recipient) {
+    return true;
+  }
 
-    sptr<IRemoteBroker> AsInterface()
-    {
-        return nullptr;
-    }
+  sptr<IRemoteBroker> AsInterface() { return nullptr; }
 
-    int Dump(int fd, const std::vector<std::u16string> &args)
-    {
-        return 0;
-    }
+  int Dump(int fd, const std::vector<std::u16string> &args) { return 0; }
 
-    int sendRequestResult_ = 0;
-    int count_ = 0;
+  int sendRequestResult_ = 0;
+  int count_ = 0;
 };
 
 class RSWindowAnimationFinishedCallbackProxyTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSWindowAnimationFinishedCallbackProxyTest::SetUpTestCase() {}
@@ -94,13 +71,14 @@ void RSWindowAnimationFinishedCallbackProxyTest::TearDown() {}
  * @tc.desc: Verify the OnAnimationFinished
  * @tc.type:FUNC
  */
-HWTEST_F(RSWindowAnimationFinishedCallbackProxyTest, OnAnimationFinished001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSWindowAnimationStubTest OnAnimationFinished001 start";
-    auto finishCallbackProxy = std::make_shared<RSWindowAnimationFinishedCallbackProxy>(nullptr);
-    ASSERT_TRUE(finishCallbackProxy != nullptr);
-    finishCallbackProxy->OnAnimationFinished();
-    GTEST_LOG_(INFO) << "RSWindowAnimationStubTest OnAnimationFinished001 end";
+HWTEST_F(RSWindowAnimationFinishedCallbackProxyTest, OnAnimationFinished001,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSWindowAnimationStubTest OnAnimationFinished001 start";
+  auto finishCallbackProxy =
+      std::make_shared<RSWindowAnimationFinishedCallbackProxy>(nullptr);
+  ASSERT_TRUE(finishCallbackProxy != nullptr);
+  finishCallbackProxy->OnAnimationFinished();
+  GTEST_LOG_(INFO) << "RSWindowAnimationStubTest OnAnimationFinished001 end";
 }
 
 /**
@@ -108,15 +86,16 @@ HWTEST_F(RSWindowAnimationFinishedCallbackProxyTest, OnAnimationFinished001, Tes
  * @tc.desc: Verify the OnAnimationFinished
  * @tc.type:FUNC
  */
-HWTEST_F(RSWindowAnimationFinishedCallbackProxyTest, OnAnimationFinished002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSWindowAnimationStubTest OnAnimationFinished002 start";
-    sptr<MockIRemoteObject> remoteMocker = new MockIRemoteObject();
-    ASSERT_TRUE(remoteMocker != nullptr);
-    auto finishCallbackProxy = std::make_shared<RSWindowAnimationFinishedCallbackProxy>(remoteMocker);
-    ASSERT_TRUE(finishCallbackProxy != nullptr);
-    finishCallbackProxy->OnAnimationFinished();
-    GTEST_LOG_(INFO) << "RSWindowAnimationStubTest OnAnimationFinished002 end";
+HWTEST_F(RSWindowAnimationFinishedCallbackProxyTest, OnAnimationFinished002,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSWindowAnimationStubTest OnAnimationFinished002 start";
+  sptr<MockIRemoteObject> remoteMocker = new MockIRemoteObject();
+  ASSERT_TRUE(remoteMocker != nullptr);
+  auto finishCallbackProxy =
+      std::make_shared<RSWindowAnimationFinishedCallbackProxy>(remoteMocker);
+  ASSERT_TRUE(finishCallbackProxy != nullptr);
+  finishCallbackProxy->OnAnimationFinished();
+  GTEST_LOG_(INFO) << "RSWindowAnimationStubTest OnAnimationFinished002 end";
 }
 } // namespace Rosen
 } // namespace OHOS

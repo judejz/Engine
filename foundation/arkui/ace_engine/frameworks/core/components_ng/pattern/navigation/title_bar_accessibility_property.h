@@ -25,28 +25,27 @@
 
 namespace OHOS::Ace::NG {
 class TitleBarAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(TitleBarAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(TitleBarAccessibilityProperty, AccessibilityProperty);
 
 public:
-    TitleBarAccessibilityProperty() = default;
+  TitleBarAccessibilityProperty() = default;
 
-    ~TitleBarAccessibilityProperty() override = default;
+  ~TitleBarAccessibilityProperty() override = default;
 
-    std::string GetText() const override
-    {
-        auto frameNode = AceType::DynamicCast<TitleBarNode>(host_.Upgrade());
-        CHECK_NULL_RETURN(frameNode, "");
-        auto titleNode = frameNode->GetTitle();
-        CHECK_NULL_RETURN(titleNode, "");
-        auto title = AceType::DynamicCast<FrameNode>(titleNode);
-        CHECK_NULL_RETURN(title, "");
-        auto textLayoutProperty = title->GetLayoutProperty<TextLayoutProperty>();
-        CHECK_NULL_RETURN(textLayoutProperty, "");
-        return textLayoutProperty->GetContentValue("");
-    }
+  std::string GetText() const override {
+    auto frameNode = AceType::DynamicCast<TitleBarNode>(host_.Upgrade());
+    CHECK_NULL_RETURN(frameNode, "");
+    auto titleNode = frameNode->GetTitle();
+    CHECK_NULL_RETURN(titleNode, "");
+    auto title = AceType::DynamicCast<FrameNode>(titleNode);
+    CHECK_NULL_RETURN(title, "");
+    auto textLayoutProperty = title->GetLayoutProperty<TextLayoutProperty>();
+    CHECK_NULL_RETURN(textLayoutProperty, "");
+    return textLayoutProperty->GetContentValue("");
+  }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(TitleBarAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(TitleBarAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

@@ -23,10 +23,10 @@ namespace OHOS {
 namespace Rosen {
 class RSWaterRippleShaderFilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSWaterRippleShaderFilterTest::SetUpTestCase() {}
@@ -40,19 +40,20 @@ void RSWaterRippleShaderFilterTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require: issuesI9UWCD
  */
-HWTEST_F(RSWaterRippleShaderFilterTest, GenerateGEVisualEffectTest, TestSize.Level1)
-{
-    float progress = 0.1f;
-    uint32_t waveCount = 2;
-    float rippleCenterX = 0.3f;
-    float rippleCenterY = 0.5f;
-    uint32_t rippleMode = 1;
+HWTEST_F(RSWaterRippleShaderFilterTest, GenerateGEVisualEffectTest,
+         TestSize.Level1) {
+  float progress = 0.1f;
+  uint32_t waveCount = 2;
+  float rippleCenterX = 0.3f;
+  float rippleCenterY = 0.5f;
+  uint32_t rippleMode = 1;
 
-    auto rsWaterRippleShaderFilter = std::make_shared<RSWaterRippleShaderFilter>(progress, waveCount, rippleCenterX,
-                                                                                rippleCenterY, rippleMode);
-    auto visualEffectContainer = std::make_shared<Drawing::GEVisualEffectContainer>();
-    rsWaterRippleShaderFilter->GenerateGEVisualEffect(visualEffectContainer);
-    EXPECT_FALSE(visualEffectContainer->filterVec_.empty());
+  auto rsWaterRippleShaderFilter = std::make_shared<RSWaterRippleShaderFilter>(
+      progress, waveCount, rippleCenterX, rippleCenterY, rippleMode);
+  auto visualEffectContainer =
+      std::make_shared<Drawing::GEVisualEffectContainer>();
+  rsWaterRippleShaderFilter->GenerateGEVisualEffect(visualEffectContainer);
+  EXPECT_FALSE(visualEffectContainer->filterVec_.empty());
 }
 } // namespace Rosen
 } // namespace OHOS

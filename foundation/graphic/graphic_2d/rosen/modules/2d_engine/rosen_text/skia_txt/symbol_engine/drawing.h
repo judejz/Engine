@@ -16,12 +16,12 @@
 #ifndef LIB_TXT_SRC_SYMBOL_ENGINE__DRAWING_H
 #define LIB_TXT_SRC_SYMBOL_ENGINE__DRAWING_H
 
+#include "draw/path.h"
 #include "recording/recording_canvas.h"
 #include "skia_adapter/skia_text_blob.h"
-#include "draw/path.h"
-#include "text/text_blob.h"
 #include "text/hm_symbol.h"
 #include "text/hm_symbol_config_ohos.h"
+#include "text/text_blob.h"
 
 namespace RSDrawing = OHOS::Rosen::Drawing;
 using RSBrush = RSDrawing::Brush;

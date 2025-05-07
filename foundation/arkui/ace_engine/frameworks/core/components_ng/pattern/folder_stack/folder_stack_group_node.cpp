@@ -25,32 +25,35 @@
 
 namespace OHOS::Ace::NG {
 RefPtr<FolderStackGroupNode> FolderStackGroupNode::GetOrCreateGroupNode(
-    const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
-{
-    auto frameNode = GetFrameNode(tag, nodeId);
-    CHECK_NULL_RETURN(!frameNode, AceType::DynamicCast<FolderStackGroupNode>(frameNode));
-    auto pattern = patternCreator ? patternCreator() : MakeRefPtr<Pattern>();
-    auto folderStackGroupNode = AceType::MakeRefPtr<FolderStackGroupNode>(tag, nodeId, pattern);
-    folderStackGroupNode->InitializePatternAndContext();
-    ElementRegister::GetInstance()->AddUINode(folderStackGroupNode);
-    return folderStackGroupNode;
+    const std::string &tag, int32_t nodeId,
+    const std::function<RefPtr<Pattern>(void)> &patternCreator) {
+  auto frameNode = GetFrameNode(tag, nodeId);
+  CHECK_NULL_RETURN(!frameNode,
+                    AceType::DynamicCast<FolderStackGroupNode>(frameNode));
+  auto pattern = patternCreator ? patternCreator() : MakeRefPtr<Pattern>();
+  auto folderStackGroupNode =
+      AceType::MakeRefPtr<FolderStackGroupNode>(tag, nodeId, pattern);
+  folderStackGroupNode->InitializePatternAndContext();
+  ElementRegister::GetInstance()->AddUINode(folderStackGroupNode);
+  return folderStackGroupNode;
 }
-void FolderStackGroupNode::AddChildToGroup(const RefPtr<UINode>& child, int32_t slot)
-{
-    childNode_.push_back(child);
-    std::vector<std::string> itemId = GetItemId();
-    auto hoverStackNode = AceType::DynamicCast<HoverStackNode>(GetHoverNode());
-    CHECK_NULL_VOID(hoverStackNode);
-    auto controlPartsStackNode = AceType::DynamicCast<ControlPartsStackNode>(GetControlPartsStackNode());
-    CHECK_NULL_VOID(controlPartsStackNode);
-    if (itemId.empty()) {
-        controlPartsStackNode->AddChild(child);
-        return;
-    }
-    if (std::count(itemId.begin(), itemId.end(), child->GetInspectorId())) {
-        hoverStackNode->AddChild(child);
-    } else {
-        controlPartsStackNode->AddChild(child);
-    };
+void FolderStackGroupNode::AddChildToGroup(const RefPtr<UINode> &child,
+                                           int32_t slot) {
+  childNode_.push_back(child);
+  std::vector<std::string> itemId = GetItemId();
+  auto hoverStackNode = AceType::DynamicCast<HoverStackNode>(GetHoverNode());
+  CHECK_NULL_VOID(hoverStackNode);
+  auto controlPartsStackNode =
+      AceType::DynamicCast<ControlPartsStackNode>(GetControlPartsStackNode());
+  CHECK_NULL_VOID(controlPartsStackNode);
+  if (itemId.empty()) {
+    controlPartsStackNode->AddChild(child);
+    return;
+  }
+  if (std::count(itemId.begin(), itemId.end(), child->GetInspectorId())) {
+    hoverStackNode->AddChild(child);
+  } else {
+    controlPartsStackNode->AddChild(child);
+  };
 }
 } // namespace OHOS::Ace::NG

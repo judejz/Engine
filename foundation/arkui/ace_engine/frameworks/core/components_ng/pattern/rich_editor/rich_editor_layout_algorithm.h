@@ -20,61 +20,64 @@
 #include "core/components_ng/pattern/text/text_layout_algorithm.h"
 
 namespace OHOS::Ace::NG {
-class ACE_EXPORT RichEditorLayoutAlgorithm : public MultipleParagraphLayoutAlgorithm {
-    DECLARE_ACE_TYPE(RichEditorLayoutAlgorithm, MultipleParagraphLayoutAlgorithm);
+class ACE_EXPORT RichEditorLayoutAlgorithm
+    : public MultipleParagraphLayoutAlgorithm {
+  DECLARE_ACE_TYPE(RichEditorLayoutAlgorithm, MultipleParagraphLayoutAlgorithm);
 
 public:
-    RichEditorLayoutAlgorithm() = delete;
-    RichEditorLayoutAlgorithm(std::list<RefPtr<SpanItem>> spans, ParagraphManager* paragraphs);
-    ~RichEditorLayoutAlgorithm() override = default;
+  RichEditorLayoutAlgorithm() = delete;
+  RichEditorLayoutAlgorithm(std::list<RefPtr<SpanItem>> spans,
+                            ParagraphManager *paragraphs);
+  ~RichEditorLayoutAlgorithm() override = default;
 
-    const OffsetF& GetParentGlobalOffset() const
-    {
-        return parentGlobalOffset_;
-    }
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  const OffsetF &GetParentGlobalOffset() const { return parentGlobalOffset_; }
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
-    const RectF& GetTextRect()
-    {
-        return richTextRect_;
-    }
+  const RectF &GetTextRect() { return richTextRect_; }
 
 protected:
-    void GetSpanParagraphStyle(const std::unique_ptr<TextLineStyle>& lineStyle, ParagraphStyle& pStyle) override;
-    void HandleEmptyParagraph(RefPtr<Paragraph> paragraph, const std::list<RefPtr<SpanItem>>& spanGroup) override;
-    RefPtr<SpanItem> GetParagraphStyleSpanItem(const std::list<RefPtr<SpanItem>>& spanGroup) override;
+  void GetSpanParagraphStyle(const std::unique_ptr<TextLineStyle> &lineStyle,
+                             ParagraphStyle &pStyle) override;
+  void
+  HandleEmptyParagraph(RefPtr<Paragraph> paragraph,
+                       const std::list<RefPtr<SpanItem>> &spanGroup) override;
+  RefPtr<SpanItem> GetParagraphStyleSpanItem(
+      const std::list<RefPtr<SpanItem>> &spanGroup) override;
 
 private:
-    OffsetF GetContentOffset(LayoutWrapper* layoutWrapper) override;
-    bool CreateParagraph(
-        const TextStyle& textStyle, std::string content, LayoutWrapper* layoutWrapper, double maxWidth = 0.0) override;
-    bool BuildParagraph(TextStyle& textStyle, const RefPtr<TextLayoutProperty>& layoutProperty,
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper);
-    ParagraphStyle GetParagraphStyle(
-        const TextStyle& textStyle, const std::string& content, LayoutWrapper* layoutWrapper) const override;
-    RefPtr<SpanItem> GetFirstTextSpanItem() const;
-    float GetShadowOffset(const std::list<RefPtr<SpanItem>>& group) override;
-    void UpdateRichTextRect(const SizeF& res, const float& textHeight, LayoutWrapper* layoutWrapper);
+  OffsetF GetContentOffset(LayoutWrapper *layoutWrapper) override;
+  bool CreateParagraph(const TextStyle &textStyle, std::string content,
+                       LayoutWrapper *layoutWrapper,
+                       double maxWidth = 0.0) override;
+  bool BuildParagraph(TextStyle &textStyle,
+                      const RefPtr<TextLayoutProperty> &layoutProperty,
+                      const LayoutConstraintF &contentConstraint,
+                      LayoutWrapper *layoutWrapper);
+  ParagraphStyle GetParagraphStyle(const TextStyle &textStyle,
+                                   const std::string &content,
+                                   LayoutWrapper *layoutWrapper) const override;
+  RefPtr<SpanItem> GetFirstTextSpanItem() const;
+  float GetShadowOffset(const std::list<RefPtr<SpanItem>> &group) override;
+  void UpdateRichTextRect(const SizeF &res, const float &textHeight,
+                          LayoutWrapper *layoutWrapper);
 
-    void SetPlaceholder(LayoutWrapper* layoutWrapper);
+  void SetPlaceholder(LayoutWrapper *layoutWrapper);
 
-    void CopySpanStyle(RefPtr<SpanItem> source, RefPtr<SpanItem> target);
-    void AppendNewLineSpan();
+  void CopySpanStyle(RefPtr<SpanItem> source, RefPtr<SpanItem> target);
+  void AppendNewLineSpan();
 
-    const std::list<RefPtr<SpanItem>>& GetSpans() const
-    {
-        return allSpans_;
-    }
+  const std::list<RefPtr<SpanItem>> &GetSpans() const { return allSpans_; }
 
-    std::list<RefPtr<SpanItem>> allSpans_;
-    ParagraphManager* pManager_;
-    OffsetF parentGlobalOffset_;
-    RectF richTextRect_;
+  std::list<RefPtr<SpanItem>> allSpans_;
+  ParagraphManager *pManager_;
+  OffsetF parentGlobalOffset_;
+  RectF richTextRect_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(RichEditorLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(RichEditorLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RICH_EDITOR_RICH_EDITOR_LAYOUT_ALGORITHM_H

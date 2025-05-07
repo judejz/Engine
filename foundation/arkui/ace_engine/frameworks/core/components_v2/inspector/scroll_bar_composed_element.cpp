@@ -24,72 +24,73 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string, std::function<std::string(const ScrollBarComposedElement&)>> CREATE_JSON_MAP {
-    { "direction", [](const ScrollBarComposedElement& inspector) { return inspector.GetScrollBarDirection(); } },
-    { "state", [](const ScrollBarComposedElement& inspector) { return inspector.GetBarState(); } }
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const ScrollBarComposedElement &)>>
+    CREATE_JSON_MAP{{"direction",
+                     [](const ScrollBarComposedElement &inspector) {
+                       return inspector.GetScrollBarDirection();
+                     }},
+                    {"state", [](const ScrollBarComposedElement &inspector) {
+                       return inspector.GetBarState();
+                     }}};
 
 } // namespace
 
-void ScrollBarComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(std::string("direction: ").append(GetScrollBarDirection()));
-    DumpLog::GetInstance().AddDesc(std::string("state: ").append(GetBarState()));
+void ScrollBarComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(
+      std::string("direction: ").append(GetScrollBarDirection()));
+  DumpLog::GetInstance().AddDesc(std::string("state: ").append(GetBarState()));
 }
 
-std::unique_ptr<JsonValue> ScrollBarComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    return resultJson;
+std::unique_ptr<JsonValue> ScrollBarComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
 }
 
-std::string ScrollBarComposedElement::GetScrollBarDirection() const
-{
-    auto renderScrollBar = GetRenderScrollBar();
-    if (!renderScrollBar) {
-        return std::string("ScrollBarDirection.Vertical");
-    }
-    Axis axisDirection = renderScrollBar->GetAxis();
-    switch (axisDirection) {
-        case Axis::VERTICAL:
-            return std::string("ScrollBarDirection.Vertical");
-        case Axis::HORIZONTAL:
-            return std::string("ScrollBarDirection.Horizontal");
-        default:
-            return std::string("ScrollBarDirection.Vertical");
-    }
+std::string ScrollBarComposedElement::GetScrollBarDirection() const {
+  auto renderScrollBar = GetRenderScrollBar();
+  if (!renderScrollBar) {
+    return std::string("ScrollBarDirection.Vertical");
+  }
+  Axis axisDirection = renderScrollBar->GetAxis();
+  switch (axisDirection) {
+  case Axis::VERTICAL:
+    return std::string("ScrollBarDirection.Vertical");
+  case Axis::HORIZONTAL:
+    return std::string("ScrollBarDirection.Horizontal");
+  default:
+    return std::string("ScrollBarDirection.Vertical");
+  }
 }
 
-std::string ScrollBarComposedElement::GetBarState() const
-{
-    auto renderScrollBar = GetRenderScrollBar();
-    if (!renderScrollBar) {
-        return std::string("BarState.Auto");
-    }
-    DisplayMode displayMode = renderScrollBar->GetDisplayMode();
-    switch (displayMode) {
-        case DisplayMode::OFF:
-            return std::string("BarState.Off");
-        case DisplayMode::AUTO:
-            return std::string("BarState.Auto");
-        case DisplayMode::ON:
-            return std::string("BarState.On");
-        default:
-            return std::string("BarState.Auto");
-    }
+std::string ScrollBarComposedElement::GetBarState() const {
+  auto renderScrollBar = GetRenderScrollBar();
+  if (!renderScrollBar) {
+    return std::string("BarState.Auto");
+  }
+  DisplayMode displayMode = renderScrollBar->GetDisplayMode();
+  switch (displayMode) {
+  case DisplayMode::OFF:
+    return std::string("BarState.Off");
+  case DisplayMode::AUTO:
+    return std::string("BarState.Auto");
+  case DisplayMode::ON:
+    return std::string("BarState.On");
+  default:
+    return std::string("BarState.Auto");
+  }
 }
 
-RefPtr<RenderScrollBar> ScrollBarComposedElement::GetRenderScrollBar() const
-{
-    auto node = GetInspectorNode(ScrollBarElement::TypeId());
-    if (node) {
-        return AceType::DynamicCast<RenderScrollBar>(node);
-    }
-    return nullptr;
+RefPtr<RenderScrollBar> ScrollBarComposedElement::GetRenderScrollBar() const {
+  auto node = GetInspectorNode(ScrollBarElement::TypeId());
+  if (node) {
+    return AceType::DynamicCast<RenderScrollBar>(node);
+  }
+  return nullptr;
 }
 
 } // namespace OHOS::Ace::V2

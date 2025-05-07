@@ -31,51 +31,49 @@ const auto DRAG_BAR_RADIUS = 24.0_vp;
 
 } // namespace
 
-RefPtr<Component> SemiModalComponent::Create(
-    RefPtr<Component> child, bool isFullScreen, int32_t modalHeight, uint32_t color)
-{
-    auto semiModal = AceType::MakeRefPtr<SemiModalComponent>(isFullScreen);
-    semiModal->SetModalHeight(modalHeight);
-    semiModal->SetChild(child);
-    semiModal->BuildInnerChild(color);
-    return semiModal;
+RefPtr<Component> SemiModalComponent::Create(RefPtr<Component> child,
+                                             bool isFullScreen,
+                                             int32_t modalHeight,
+                                             uint32_t color) {
+  auto semiModal = AceType::MakeRefPtr<SemiModalComponent>(isFullScreen);
+  semiModal->SetModalHeight(modalHeight);
+  semiModal->SetChild(child);
+  semiModal->BuildInnerChild(color);
+  return semiModal;
 }
 
-RefPtr<Element> SemiModalComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<SemiModalElement>();
+RefPtr<Element> SemiModalComponent::CreateElement() {
+  return AceType::MakeRefPtr<SemiModalElement>();
 }
 
-RefPtr<RenderNode> SemiModalComponent::CreateRenderNode()
-{
-    return RenderSemiModal::Create();
+RefPtr<RenderNode> SemiModalComponent::CreateRenderNode() {
+  return RenderSemiModal::Create();
 }
 
 // Build SemiModal FA structure
-void SemiModalComponent::BuildInnerChild(uint32_t color)
-{
-    auto boxForContent = AceType::MakeRefPtr<BoxComponent>();
-    auto dragBar = AceType::MakeRefPtr<DragBarComponent>();
-    auto boxForNavigation = AceType::MakeRefPtr<BoxComponent>();
-    auto backDecoration = AceType::MakeRefPtr<Decoration>();
-    backDecoration->SetBackgroundColor(Color(color));
-    Border border;
-    border.SetTopLeftRadius(Radius(DRAG_BAR_RADIUS));
-    border.SetTopRightRadius(Radius(DRAG_BAR_RADIUS));
-    backDecoration->SetBorder(border);
-    auto clip = AceType::MakeRefPtr<ClipComponent>(GetChild());
-    auto column =
-        AceType::MakeRefPtr<ColumnComponent>(FlexAlign::FLEX_START, FlexAlign::CENTER, std::list<RefPtr<Component>>());
-    auto flexItem = AceType::MakeRefPtr<FlexItemComponent>(1, 1, 0);
-    flexItem->SetChild(clip);
-    column->AppendChild(dragBar);
-    column->AppendChild(flexItem);
-    column->AppendChild(boxForNavigation);
-    boxForContent->SetBackDecoration(backDecoration);
-    boxForContent->SetFlex(BoxFlex::FLEX_X);
-    boxForContent->SetAlignment(Alignment::CENTER);
-    boxForContent->SetChild(column);
-    SetChild(boxForContent);
+void SemiModalComponent::BuildInnerChild(uint32_t color) {
+  auto boxForContent = AceType::MakeRefPtr<BoxComponent>();
+  auto dragBar = AceType::MakeRefPtr<DragBarComponent>();
+  auto boxForNavigation = AceType::MakeRefPtr<BoxComponent>();
+  auto backDecoration = AceType::MakeRefPtr<Decoration>();
+  backDecoration->SetBackgroundColor(Color(color));
+  Border border;
+  border.SetTopLeftRadius(Radius(DRAG_BAR_RADIUS));
+  border.SetTopRightRadius(Radius(DRAG_BAR_RADIUS));
+  backDecoration->SetBorder(border);
+  auto clip = AceType::MakeRefPtr<ClipComponent>(GetChild());
+  auto column = AceType::MakeRefPtr<ColumnComponent>(
+      FlexAlign::FLEX_START, FlexAlign::CENTER, std::list<RefPtr<Component>>());
+  auto flexItem = AceType::MakeRefPtr<FlexItemComponent>(1, 1, 0);
+  flexItem->SetChild(clip);
+  column->AppendChild(dragBar);
+  column->AppendChild(flexItem);
+  column->AppendChild(boxForNavigation);
+  boxForContent->SetBackDecoration(backDecoration);
+  boxForContent->SetFlex(BoxFlex::FLEX_X);
+  boxForContent->SetAlignment(Alignment::CENTER);
+  boxForContent->SetChild(column);
+  SetChild(boxForContent);
 }
 
 } // namespace OHOS::Ace

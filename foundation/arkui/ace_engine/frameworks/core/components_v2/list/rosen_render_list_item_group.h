@@ -22,17 +22,17 @@
 namespace OHOS::Ace::V2 {
 
 class RosenRenderListItemGroup : public RenderListItemGroup {
-    DECLARE_ACE_TYPE(V2::RosenRenderListItemGroup, RenderListItemGroup);
+  DECLARE_ACE_TYPE(V2::RosenRenderListItemGroup, RenderListItemGroup);
 
 public:
-    RosenRenderListItemGroup() = default;
-    ~RosenRenderListItemGroup() override = default;
+  RosenRenderListItemGroup() = default;
+  ~RosenRenderListItemGroup() override = default;
 
 protected:
-    void PaintDivider(RenderContext& context) override;
+  void PaintDivider(RenderContext &context) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(RosenRenderListItemGroup);
+  ACE_DISALLOW_COPY_AND_MOVE(RosenRenderListItemGroup);
 };
 
 } // namespace OHOS::Ace::V2

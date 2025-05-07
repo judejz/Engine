@@ -24,112 +24,91 @@ constexpr float UNIT_CONVERT = 1000.0f;
 
 } // namespace
 
-SpringMotion::SpringMotion(double start, double end, double velocity, const RefPtr<SpringProperty>& spring)
-{
-    Reset(start, end, velocity, spring);
+SpringMotion::SpringMotion(double start, double end, double velocity,
+                           const RefPtr<SpringProperty> &spring) {
+  Reset(start, end, velocity, spring);
 }
 
-SpringModelType SpringMotion::GetType()
-{
-    if (model_ == nullptr) {
-        LOGE("SpringModel is nullptr.");
-        return SpringModelType::CRITICAL_DAMPED;
-    }
-    return model_->GetType();
+SpringModelType SpringMotion::GetType() {
+  if (model_ == nullptr) {
+    LOGE("SpringModel is nullptr.");
+    return SpringModelType::CRITICAL_DAMPED;
+  }
+  return model_->GetType();
 }
 
-double SpringMotion::GetCurrentPosition()
-{
-    return currentPosition_;
+double SpringMotion::GetCurrentPosition() { return currentPosition_; }
+
+double SpringMotion::GetCurrentVelocity() { return currentVelocity_; }
+
+double SpringMotion::GetEndValue() const { return endPosition_; }
+
+bool SpringMotion::IsCompleted(double value, double velocity) const {
+  return NearZero(value - endPosition_, accuracy_) &&
+         NearZero(velocity, velocityAccuracy_);
 }
 
-double SpringMotion::GetCurrentVelocity()
-{
-    return currentVelocity_;
+bool SpringMotion::IsCompleted() {
+  return IsCompleted(currentPosition_, currentVelocity_);
 }
 
-double SpringMotion::GetEndValue() const
-{
-    return endPosition_;
+void SpringMotion::SetAccuracy(double accuracy) {
+  accuracy_ = std::abs(accuracy);
 }
 
-bool SpringMotion::IsCompleted(double value, double velocity) const
-{
-    return NearZero(value - endPosition_, accuracy_) && NearZero(velocity, velocityAccuracy_);
+void SpringMotion::SetVelocityAccuracy(double velocityAccuracy) {
+  velocityAccuracy_ = std::abs(velocityAccuracy);
 }
 
-bool SpringMotion::IsCompleted()
-{
-    return IsCompleted(currentPosition_, currentVelocity_);
+void SpringMotion::Reset(double start, double end, double velocity,
+                         const RefPtr<SpringProperty> &spring) {
+  currentPosition_ = start;
+  currentVelocity_ = velocity;
+  endPosition_ = end;
+  model_ = SpringModel::Build(start - end, velocity, spring);
 }
 
-void SpringMotion::SetAccuracy(double accuracy)
-{
-    accuracy_ = std::abs(accuracy);
+void SpringMotion::Move(float offsetTime) {
+  if (model_ == nullptr) {
+    LOGE("SpringModel is nullptr.");
+    return;
+  }
+  // change millisecond to second.
+  float offsetTimeInSecond = offsetTime / UNIT_CONVERT;
+  currentPosition_ = endPosition_ + model_->Position(offsetTimeInSecond);
+  currentVelocity_ = model_->Velocity(offsetTimeInSecond);
+  if (IsCompleted()) {
+    currentPosition_ = endPosition_;
+    currentVelocity_ = 0.0;
+  }
 }
 
-void SpringMotion::SetVelocityAccuracy(double velocityAccuracy)
-{
-    velocityAccuracy_ = std::abs(velocityAccuracy);
+ScrollSpringMotion::ScrollSpringMotion(double start, double end,
+                                       double velocity,
+                                       const RefPtr<SpringProperty> &spring)
+    : SpringMotion(start, end, velocity, spring) {}
+
+bool ScrollSpringMotion::IsCompleted() {
+  return NearZero(currentPosition_ - endPosition_, accuracy_);
 }
 
-void SpringMotion::Reset(double start, double end, double velocity, const RefPtr<SpringProperty>& spring)
-{
-    currentPosition_ = start;
-    currentVelocity_ = velocity;
-    endPosition_ = end;
-    model_ = SpringModel::Build(start - end, velocity, spring);
+double ScrollSpringMotion::GetCurrentPosition() { return currentPosition_; }
+
+void ScrollSpringMotion::Move(float offsetTime) {
+  if (model_ == nullptr) {
+    LOGE("SpringModel is nullptr.");
+    return;
+  }
+  // change millisecond to second.
+  float offsetTimeInSecond = offsetTime / UNIT_CONVERT;
+  currentPosition_ = endPosition_ + model_->Position(offsetTimeInSecond);
+  currentVelocity_ = model_->Velocity(offsetTimeInSecond);
+  if (IsCompleted()) {
+    currentPosition_ = endPosition_;
+    currentVelocity_ = 0.0;
+  }
 }
 
-void SpringMotion::Move(float offsetTime)
-{
-    if (model_ == nullptr) {
-        LOGE("SpringModel is nullptr.");
-        return;
-    }
-    // change millisecond to second.
-    float offsetTimeInSecond = offsetTime / UNIT_CONVERT;
-    currentPosition_ = endPosition_ + model_->Position(offsetTimeInSecond);
-    currentVelocity_ = model_->Velocity(offsetTimeInSecond);
-    if (IsCompleted()) {
-        currentPosition_ = endPosition_;
-        currentVelocity_ = 0.0;
-    }
-}
-
-ScrollSpringMotion::ScrollSpringMotion(double start, double end, double velocity, const RefPtr<SpringProperty>& spring)
-    : SpringMotion(start, end, velocity, spring)
-{}
-
-bool ScrollSpringMotion::IsCompleted()
-{
-    return NearZero(currentPosition_ - endPosition_, accuracy_);
-}
-
-double ScrollSpringMotion::GetCurrentPosition()
-{
-    return currentPosition_;
-}
-
-void ScrollSpringMotion::Move(float offsetTime)
-{
-    if (model_ == nullptr) {
-        LOGE("SpringModel is nullptr.");
-        return;
-    }
-    // change millisecond to second.
-    float offsetTimeInSecond = offsetTime / UNIT_CONVERT;
-    currentPosition_ = endPosition_ + model_->Position(offsetTimeInSecond);
-    currentVelocity_ = model_->Velocity(offsetTimeInSecond);
-    if (IsCompleted()) {
-        currentPosition_ = endPosition_;
-        currentVelocity_ = 0.0;
-    }
-}
-
-std::string SpringMotion::GetMotionType() const
-{
-    return "spring";
-}
+std::string SpringMotion::GetMotionType() const { return "spring"; }
 
 } // namespace OHOS::Ace

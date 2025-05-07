@@ -22,33 +22,31 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-struct __attribute__ ((visibility("default"))) UidRange : public Parcelable {
-    UidRange(int32_t begin, int32_t end);
-    UidRange() = default;
-    virtual ~UidRange(){};
+struct __attribute__((visibility("default"))) UidRange : public Parcelable {
+  UidRange(int32_t begin, int32_t end);
+  UidRange() = default;
+  virtual ~UidRange(){};
 
-    uint32_t Size() const;
+  uint32_t Size() const;
 
-    friend bool operator<(const UidRange &lhs, const UidRange &rhs)
-    {
-        return lhs.begin_ != rhs.begin_ ? (lhs.begin_ < rhs.begin_) : (lhs.end_ < rhs.end_);
-    }
+  friend bool operator<(const UidRange &lhs, const UidRange &rhs) {
+    return lhs.begin_ != rhs.begin_ ? (lhs.begin_ < rhs.begin_)
+                                    : (lhs.end_ < rhs.end_);
+  }
 
-    friend bool operator==(const UidRange &lhs, const UidRange &rhs)
-    {
-        return (lhs.begin_ == rhs.begin_ && lhs.end_ == rhs.end_);
-    }
+  friend bool operator==(const UidRange &lhs, const UidRange &rhs) {
+    return (lhs.begin_ == rhs.begin_ && lhs.end_ == rhs.end_);
+  }
 
-    friend bool operator!=(const UidRange &lhs, const UidRange &rhs)
-    {
-        return !(lhs == rhs);
-    }
+  friend bool operator!=(const UidRange &lhs, const UidRange &rhs) {
+    return !(lhs == rhs);
+  }
 
-    bool Marshalling(Parcel &parcel) const override;
-    static sptr<UidRange> Unmarshalling(Parcel &parcel);
+  bool Marshalling(Parcel &parcel) const override;
+  static sptr<UidRange> Unmarshalling(Parcel &parcel);
 
-    int32_t begin_ = -1;
-    int32_t end_ = -1;
+  int32_t begin_ = -1;
+  int32_t end_ = -1;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

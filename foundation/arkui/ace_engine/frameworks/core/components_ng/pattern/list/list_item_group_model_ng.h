@@ -29,23 +29,23 @@ namespace OHOS::Ace::NG {
 
 class ACE_EXPORT ListItemGroupModelNG : public ListItemGroupModel {
 public:
-    void Create(V2::ListItemGroupStyle listItemGroupStyle) override;
-    void SetSpace(const Dimension& space) override;
-    void SetDivider(const V2::ItemDivider& divider) override;
-    void SetHeader(std::function<void()>&& header) override;
-    void SetFooter(std::function<void()>&& footer) override;
-    RefPtr<ListChildrenMainSize> GetOrCreateListChildrenMainSize() override;
+  void Create(V2::ListItemGroupStyle listItemGroupStyle) override;
+  void SetSpace(const Dimension &space) override;
+  void SetDivider(const V2::ItemDivider &divider) override;
+  void SetHeader(std::function<void()> &&header) override;
+  void SetFooter(std::function<void()> &&footer) override;
+  RefPtr<ListChildrenMainSize> GetOrCreateListChildrenMainSize() override;
 
-    static void SetDivider(FrameNode* frameNode, const V2::ItemDivider& divider);
-    static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
-    static void SetHeader(FrameNode* frameNode, FrameNode* headerNode);
-    static void SetFooter(FrameNode* frameNode, FrameNode* footerNode);
-    static void SetListChildrenMainSize(
-        FrameNode* frameNode, float defaultSize, const std::vector<float>& mainSize);
-    static void ResetListChildrenMainSize(FrameNode* frameNode);
-    static V2::ItemDivider GetDivider(FrameNode* frameNode);
-    static void SetSpace(FrameNode* frameNode, const Dimension& space);
-    static void SetStyle(FrameNode* frameNode, V2::ListItemGroupStyle style);
+  static void SetDivider(FrameNode *frameNode, const V2::ItemDivider &divider);
+  static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
+  static void SetHeader(FrameNode *frameNode, FrameNode *headerNode);
+  static void SetFooter(FrameNode *frameNode, FrameNode *footerNode);
+  static void SetListChildrenMainSize(FrameNode *frameNode, float defaultSize,
+                                      const std::vector<float> &mainSize);
+  static void ResetListChildrenMainSize(FrameNode *frameNode);
+  static V2::ItemDivider GetDivider(FrameNode *frameNode);
+  static void SetSpace(FrameNode *frameNode, const Dimension &space);
+  static void SetStyle(FrameNode *frameNode, V2::ListItemGroupStyle style);
 };
 
 } // namespace OHOS::Ace::NG

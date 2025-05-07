@@ -28,32 +28,32 @@
 namespace OHOS::Ace::NG {
 
 class ACE_FORCE_EXPORT LongPressGesture : public Gesture {
-    DECLARE_ACE_TYPE(LongPressGesture, Gesture);
+  DECLARE_ACE_TYPE(LongPressGesture, Gesture);
 
 public:
-    LongPressGesture(
-        int32_t fingers, bool repeat, int32_t duration, bool isForDrag = false, bool isDisableMouseLeft = false)
-        : Gesture(fingers), repeat_(repeat), duration_(duration), isForDrag_(isForDrag),
-          isDisableMouseLeft_(isDisableMouseLeft)
-    {
-        if (gestureInfo_) {
-            gestureInfo_->SetType(GestureTypeName::LONG_PRESS_GESTURE);
-            gestureInfo_->SetRecognizerType(GestureTypeName::LONG_PRESS_GESTURE);
-        } else {
-            gestureInfo_ = MakeRefPtr<GestureInfo>(
-                GestureTypeName::LONG_PRESS_GESTURE, GestureTypeName::LONG_PRESS_GESTURE, false);
-        }
+  LongPressGesture(int32_t fingers, bool repeat, int32_t duration,
+                   bool isForDrag = false, bool isDisableMouseLeft = false)
+      : Gesture(fingers), repeat_(repeat), duration_(duration),
+        isForDrag_(isForDrag), isDisableMouseLeft_(isDisableMouseLeft) {
+    if (gestureInfo_) {
+      gestureInfo_->SetType(GestureTypeName::LONG_PRESS_GESTURE);
+      gestureInfo_->SetRecognizerType(GestureTypeName::LONG_PRESS_GESTURE);
+    } else {
+      gestureInfo_ =
+          MakeRefPtr<GestureInfo>(GestureTypeName::LONG_PRESS_GESTURE,
+                                  GestureTypeName::LONG_PRESS_GESTURE, false);
     }
-    ~LongPressGesture() override = default;
+  }
+  ~LongPressGesture() override = default;
 
 protected:
-    RefPtr<NGGestureRecognizer> CreateRecognizer() override;
+  RefPtr<NGGestureRecognizer> CreateRecognizer() override;
 
 private:
-    bool repeat_ = false;
-    int32_t duration_ = 500;
-    bool isForDrag_ = false;
-    bool isDisableMouseLeft_ = false;
+  bool repeat_ = false;
+  int32_t duration_ = 500;
+  bool isForDrag_ = false;
+  bool isDisableMouseLeft_ = false;
 };
 
 } // namespace OHOS::Ace::NG

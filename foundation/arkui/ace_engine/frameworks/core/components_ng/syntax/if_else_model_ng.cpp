@@ -23,41 +23,35 @@
 
 namespace OHOS::Ace::NG {
 
-void IfElseModelNG::Create()
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    auto ifElseNode = IfElseNode::GetOrCreateIfElseNode(nodeId);
-    stack->Push(ifElseNode);
+void IfElseModelNG::Create() {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  auto ifElseNode = IfElseNode::GetOrCreateIfElseNode(nodeId);
+  stack->Push(ifElseNode);
 }
 
-void IfElseModelNG::Pop()
-{
-    ViewStackProcessor::GetInstance()->PopContainer();
+void IfElseModelNG::Pop() { ViewStackProcessor::GetInstance()->PopContainer(); }
+
+void IfElseModelNG::SetBranchId(int32_t value,
+                                std::list<int32_t> &removedElmtId) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto node = AceType::DynamicCast<IfElseNode>(stack->GetMainElementNode());
+  CHECK_NULL_VOID(node);
+  node->SetBranchId(value, removedElmtId);
 }
 
-void IfElseModelNG::SetBranchId(int32_t value, std::list<int32_t>& removedElmtId)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto node = AceType::DynamicCast<IfElseNode>(stack->GetMainElementNode());
-    CHECK_NULL_VOID(node);
-    node->SetBranchId(value, removedElmtId);
+int32_t IfElseModelNG::GetBranchId() {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto node = AceType::DynamicCast<IfElseNode>(stack->GetMainElementNode());
+  CHECK_NULL_RETURN(node, -1);
+  return node->GetBranchId();
 }
 
-int32_t IfElseModelNG::GetBranchId()
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto node = AceType::DynamicCast<IfElseNode>(stack->GetMainElementNode());
-    CHECK_NULL_RETURN(node, -1);
-    return node->GetBranchId();
-}
-
-bool IfElseModelNG::CanRetake(const std::string& id)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto node = AceType::DynamicCast<IfElseNode>(stack->GetMainElementNode());
-    CHECK_NULL_RETURN(node, false);
-    return node->TryRetake(id);
+bool IfElseModelNG::CanRetake(const std::string &id) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto node = AceType::DynamicCast<IfElseNode>(stack->GetMainElementNode());
+  CHECK_NULL_RETURN(node, false);
+  return node->TryRetake(id);
 }
 
 } // namespace OHOS::Ace::NG

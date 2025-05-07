@@ -19,18 +19,16 @@ namespace OHOS {
 namespace Rosen {
 class Blender {
 public:
-    enum BlenderType {
-        NONE,
-        BRIGHTNESS_BLENDER,
-    };
-    Blender() = default;
-    virtual ~Blender() = default;
-    BlenderType GetBlenderType()
-    {
-        return blenderType_;
-    }
+  enum BlenderType {
+    NONE,
+    BRIGHTNESS_BLENDER,
+  };
+  Blender() = default;
+  virtual ~Blender() = default;
+  BlenderType GetBlenderType() { return blenderType_; }
+
 protected:
-    BlenderType blenderType_;
+  BlenderType blenderType_;
 };
 } // namespace Rosen
 } // namespace OHOS

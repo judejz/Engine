@@ -22,10 +22,10 @@ namespace OHOS::Ace {
 
 class RosenRenderCircularTrack : public RenderCircleTrack {
 public:
-    RosenRenderCircularTrack() = default;
-    ~RosenRenderCircularTrack() override = default;
+  RosenRenderCircularTrack() = default;
+  ~RosenRenderCircularTrack() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 };
 
 } // namespace OHOS::Ace

@@ -23,17 +23,19 @@
 
 class ApiPolicyAdapter {
 public:
-    ApiPolicyAdapter();
-    ~ApiPolicyAdapter();
+  ApiPolicyAdapter();
+  ~ApiPolicyAdapter();
 
-    int32_t CheckUrl(const std::string& bundleName, const std::string& domainType, const std::string& url);
+  int32_t CheckUrl(const std::string &bundleName, const std::string &domainType,
+                   const std::string &url);
 
-    using CheckUrlFunc = int32_t (*)(const std::string&, const std::string&, const std::string&);
-    void SetCheckUrlFunc(CheckUrlFunc& func);
+  using CheckUrlFunc = int32_t (*)(const std::string &, const std::string &,
+                                   const std::string &);
+  void SetCheckUrlFunc(CheckUrlFunc &func);
 
 private:
-    void *handle = nullptr;
-    CheckUrlFunc func = nullptr;
+  void *handle = nullptr;
+  CheckUrlFunc func = nullptr;
 };
 
 #endif

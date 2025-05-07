@@ -27,41 +27,40 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT GridComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(GridComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(GridComposedElement, InspectorComposedElement)
 
 public:
-    explicit GridComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~GridComposedElement() override = default;
+  explicit GridComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~GridComposedElement() override = default;
 
-    void Dump() override;
+  void Dump() override;
 
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetColumnsTemplate() const;
-    std::string GetRowsTemplate() const;
-    std::string GetColumnsGap() const;
-    std::string GetRowsGap() const;
-    std::string GetScrollBarWidth() const;
-    std::string GetScrollBarColor() const;
-    std::string GetScrollBar() const;
-    std::string GetGridEditMode() const;
-    std::string GetGridMaxCount() const;
-    std::string GetGridMinCount() const;
-    std::string GetGridCellLength() const;
-    std::string GetSupportAnimation() const;
-    std::string GetMultiSelectable() const;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetColumnsTemplate() const;
+  std::string GetRowsTemplate() const;
+  std::string GetColumnsGap() const;
+  std::string GetRowsGap() const;
+  std::string GetScrollBarWidth() const;
+  std::string GetScrollBarColor() const;
+  std::string GetScrollBar() const;
+  std::string GetGridEditMode() const;
+  std::string GetGridMaxCount() const;
+  std::string GetGridMinCount() const;
+  std::string GetGridCellLength() const;
+  std::string GetSupportAnimation() const;
+  std::string GetMultiSelectable() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return GridLayoutElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return GridLayoutElement::TypeId();
+  }
 
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<GridLayoutElement>(GridLayoutElement::TypeId());
-    }
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<GridLayoutElement>(GridLayoutElement::TypeId());
+  }
 
 private:
-    std::string DisplayModeToString(DisplayMode displayMode) const;
+  std::string DisplayModeToString(DisplayMode displayMode) const;
 };
 
 } // namespace OHOS::Ace::V2

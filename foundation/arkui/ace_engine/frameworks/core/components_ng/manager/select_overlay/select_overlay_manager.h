@@ -37,116 +37,122 @@ namespace OHOS::Ace::NG {
 
 using ScrollableParentCallback = std::function<void(Axis, float, int32_t)>;
 
-// SelectOverlayManager is the class to show and control select handle and select menu.
+// SelectOverlayManager is the class to show and control select handle and
+// select menu.
 class ACE_EXPORT SelectOverlayManager : public FontChangeObserver {
-    DECLARE_ACE_TYPE(SelectOverlayManager, FontChangeObserver);
+  DECLARE_ACE_TYPE(SelectOverlayManager, FontChangeObserver);
 
 public:
-    explicit SelectOverlayManager(const RefPtr<FrameNode>& rootNode) : rootNodeWeak_(rootNode) {}
-    ~SelectOverlayManager();
+  explicit SelectOverlayManager(const RefPtr<FrameNode> &rootNode)
+      : rootNodeWeak_(rootNode) {}
+  ~SelectOverlayManager();
 
-    // Create and display selection pop-ups.
-    RefPtr<SelectOverlayProxy> CreateAndShowSelectOverlay(
-        const SelectOverlayInfo& info, const WeakPtr<SelectionHost>& host, bool animation = false);
+  // Create and display selection pop-ups.
+  RefPtr<SelectOverlayProxy>
+  CreateAndShowSelectOverlay(const SelectOverlayInfo &info,
+                             const WeakPtr<SelectionHost> &host,
+                             bool animation = false);
 
-    // Destroy the pop-up interface and delete the pop-up information.
-    void DestroySelectOverlay(const RefPtr<SelectOverlayProxy>& proxy, bool animation = false);
-    void DestroySelectOverlay(int32_t overlayId, bool animation = false);
-    bool DestroySelectOverlay(bool animation = false);
+  // Destroy the pop-up interface and delete the pop-up information.
+  void DestroySelectOverlay(const RefPtr<SelectOverlayProxy> &proxy,
+                            bool animation = false);
+  void DestroySelectOverlay(int32_t overlayId, bool animation = false);
+  bool DestroySelectOverlay(bool animation = false);
 
-    bool ResetSelectionAndDestroySelectOverlay(bool animation = false);
+  bool ResetSelectionAndDestroySelectOverlay(bool animation = false);
 
-    bool HasSelectOverlay(int32_t overlayId);
+  bool HasSelectOverlay(int32_t overlayId);
 
-    bool IsInSelectedOrSelectOverlayArea(const PointF& point);
+  bool IsInSelectedOrSelectOverlayArea(const PointF &point);
 
-    RefPtr<SelectOverlayNode> GetSelectOverlayNode(int32_t overlayId);
+  RefPtr<SelectOverlayNode> GetSelectOverlayNode(int32_t overlayId);
 
-    bool IsSameSelectOverlayInfo(const SelectOverlayInfo& info);
+  bool IsSameSelectOverlayInfo(const SelectOverlayInfo &info);
 
-    void SetOnTouchTestResults(const std::vector<std::string>& touchTestResults)
-    {
-        touchTestResults_ = touchTestResults;
+  void SetOnTouchTestResults(const std::vector<std::string> &touchTestResults) {
+    touchTestResults_ = touchTestResults;
+  }
+
+  void HandleGlobalEvent(const TouchEvent &touchPoint,
+                         const NG::OffsetF &rootOffset,
+                         bool isMousePressAtSelectedNode = false);
+
+  void MarkDirty(PropertyChangeFlag flag);
+
+  RefPtr<UINode> FindWindowScene(RefPtr<FrameNode> targetNode);
+
+  const WeakPtr<FrameNode> &GetSelectOverlayItem() const {
+    return selectOverlayItem_;
+  }
+
+  void NotifyOnScrollCallback(int32_t id, Axis axis, float offset,
+                              int32_t source);
+
+  void RegisterScrollCallback(int32_t scrollableParentId, int32_t callbackId,
+                              ScrollableParentCallback &&callback);
+
+  void RemoveScrollCallback(int32_t callbackId);
+
+  SelectOverlayInfo GetSelectOverlayInfo() { return selectOverlayInfo_; }
+
+  void SetSelectedNodeByMouse(const SelectedByMouseInfo &info) {
+    if (selectedByMouseInfo_ != info) {
+      if (selectedByMouseInfo_.onResetSelection) {
+        selectedByMouseInfo_.onResetSelection();
+      }
+      selectedByMouseInfo_.clear();
+      selectedByMouseInfo_ = info;
     }
+  }
 
-    void HandleGlobalEvent(
-        const TouchEvent& touchPoint, const NG::OffsetF& rootOffset, bool isMousePressAtSelectedNode = false);
+  bool GetSelectedNodeIdByMouse(int32_t &id) const {
+    CHECK_NULL_RETURN(selectedByMouseInfo_.selectedNode.Upgrade(), false);
+    id = selectedByMouseInfo_.selectedNode.Upgrade()->GetId();
+    return true;
+  }
 
-    void MarkDirty(PropertyChangeFlag flag);
+  void ResetSelection(const TouchEvent &touchPoint,
+                      bool isMousePressAtSelectedNode);
 
-    RefPtr<UINode> FindWindowScene(RefPtr<FrameNode> targetNode);
+  const RefPtr<SelectContentOverlayManager> &GetSelectContentOverlayManager();
+  void CloseSelectContentOverlay(int32_t overlayId, CloseReason reason,
+                                 bool animation);
 
-    const WeakPtr<FrameNode>& GetSelectOverlayItem() const
-    {
-        return selectOverlayItem_;
-    }
-
-    void NotifyOnScrollCallback(int32_t id, Axis axis, float offset, int32_t source);
-
-    void RegisterScrollCallback(int32_t scrollableParentId, int32_t callbackId, ScrollableParentCallback&& callback);
-
-    void RemoveScrollCallback(int32_t callbackId);
-
-    SelectOverlayInfo GetSelectOverlayInfo()
-    {
-        return selectOverlayInfo_;
-    }
-
-    void SetSelectedNodeByMouse(const SelectedByMouseInfo& info)
-    {
-        if (selectedByMouseInfo_ != info) {
-            if (selectedByMouseInfo_.onResetSelection) {
-                selectedByMouseInfo_.onResetSelection();
-            }
-            selectedByMouseInfo_.clear();
-            selectedByMouseInfo_ = info;
-        }
-    }
-
-    bool GetSelectedNodeIdByMouse(int32_t& id) const
-    {
-        CHECK_NULL_RETURN(selectedByMouseInfo_.selectedNode.Upgrade(), false);
-        id = selectedByMouseInfo_.selectedNode.Upgrade()->GetId();
-        return true;
-    }
-
-    void ResetSelection(const TouchEvent& touchPoint, bool isMousePressAtSelectedNode);
-
-    const RefPtr<SelectContentOverlayManager>& GetSelectContentOverlayManager();
-    void CloseSelectContentOverlay(int32_t overlayId, CloseReason reason, bool animation);
-
-    void OnFontChanged() override;
+  void OnFontChanged() override;
 
 private:
-    void DestroyHelper(const RefPtr<FrameNode>& overlay, bool animation = false);
+  void DestroyHelper(const RefPtr<FrameNode> &overlay, bool animation = false);
 
-    void Destroy(const RefPtr<FrameNode>& overlay);
+  void Destroy(const RefPtr<FrameNode> &overlay);
 
-    bool IsTouchInCallerArea(const std::optional<NG::PointF>& point = std::nullopt) const;
+  bool IsTouchInCallerArea(
+      const std::optional<NG::PointF> &point = std::nullopt) const;
 
-    void NotifyOverlayClosed(bool closedByGlobalEvent = false);
+  void NotifyOverlayClosed(bool closedByGlobalEvent = false);
 
-    bool PreProcessTouchEvent(const NG::PointF& point, const TouchEvent& touchPoint);
+  bool PreProcessTouchEvent(const NG::PointF &point,
+                            const TouchEvent &touchPoint);
 
-    RefPtr<FrameNode> GetCallerHost() const;
+  RefPtr<FrameNode> GetCallerHost() const;
 
-    WeakPtr<FrameNode> rootNodeWeak_;
+  WeakPtr<FrameNode> rootNodeWeak_;
 
-    WeakPtr<FrameNode> selectOverlayItem_;
-    WeakPtr<SelectionHost> host_;
+  WeakPtr<FrameNode> selectOverlayItem_;
+  WeakPtr<SelectionHost> host_;
 
-    SelectedByMouseInfo selectedByMouseInfo_;
+  SelectedByMouseInfo selectedByMouseInfo_;
 
-    SelectOverlayInfo selectOverlayInfo_;
+  SelectOverlayInfo selectOverlayInfo_;
 
-    std::vector<TouchEvent> touchDownPoints_;
-    std::vector<std::string> touchTestResults_;
+  std::vector<TouchEvent> touchDownPoints_;
+  std::vector<std::string> touchTestResults_;
 
-    std::map<int32_t, std::map<int32_t, ScrollableParentCallback>> parentScrollCallbacks_;
+  std::map<int32_t, std::map<int32_t, ScrollableParentCallback>>
+      parentScrollCallbacks_;
 
-    RefPtr<SelectContentOverlayManager> selectContentManager_;
+  RefPtr<SelectContentOverlayManager> selectContentManager_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayManager);
+  ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayManager);
 };
 } // namespace OHOS::Ace::NG
 

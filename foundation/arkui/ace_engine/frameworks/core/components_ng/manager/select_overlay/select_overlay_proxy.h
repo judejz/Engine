@@ -28,55 +28,55 @@ namespace OHOS::Ace::NG {
 
 // SelectOverlayProxy is the class to control select handle and select menu.
 class ACE_EXPORT SelectOverlayProxy : public virtual AceType {
-    DECLARE_ACE_TYPE(SelectOverlayProxy, AceType);
+  DECLARE_ACE_TYPE(SelectOverlayProxy, AceType);
 
 public:
-    explicit SelectOverlayProxy(int32_t selectOverlayId) : selectOverlayId_(selectOverlayId) {}
-    ~SelectOverlayProxy() override = default;
+  explicit SelectOverlayProxy(int32_t selectOverlayId)
+      : selectOverlayId_(selectOverlayId) {}
+  ~SelectOverlayProxy() override = default;
 
-    void UpdateFirstSelectHandleInfo(const SelectHandleInfo& info) const;
+  void UpdateFirstSelectHandleInfo(const SelectHandleInfo &info) const;
 
-    void UpdateSecondSelectHandleInfo(const SelectHandleInfo& info) const;
+  void UpdateSecondSelectHandleInfo(const SelectHandleInfo &info) const;
 
-    void UpdateFirstAndSecondHandleInfo(const SelectHandleInfo& firstInfo, const SelectHandleInfo& secondInfo) const;
+  void UpdateFirstAndSecondHandleInfo(const SelectHandleInfo &firstInfo,
+                                      const SelectHandleInfo &secondInfo) const;
 
-    void UpdateSelectMenuInfo(const SelectMenuInfo& info) const;
+  void UpdateSelectMenuInfo(const SelectMenuInfo &info) const;
 
-    void UpdateSelectMenuInfo(std::function<void(SelectMenuInfo& menuInfo)> updateAction) const;
+  void UpdateSelectMenuInfo(
+      std::function<void(SelectMenuInfo &menuInfo)> updateAction) const;
 
-    void UpdateShowArea(const RectF& area) const;
+  void UpdateShowArea(const RectF &area) const;
 
-    void SetSelectRegionVisible(bool isSelectRegionVisible);
+  void SetSelectRegionVisible(bool isSelectRegionVisible);
 
-    void SetHandleReverse(bool reverse);
+  void SetHandleReverse(bool reverse);
 
-    bool IsClosed() const;
+  bool IsClosed() const;
 
-    void Close(bool animation = false) const;
+  void Close(bool animation = false) const;
 
-    void UpdateSelectArea(const RectF& selectArea);
+  void UpdateSelectArea(const RectF &selectArea);
 
-    void SetIsNewAvoid(bool isNewAvoid);
+  void SetIsNewAvoid(bool isNewAvoid);
 
-    int32_t GetSelectOverlayId() const
-    {
-        return selectOverlayId_;
-    }
+  int32_t GetSelectOverlayId() const { return selectOverlayId_; }
 
-    void SetSelectInfo(const std::string& selectInfo) const;
-    void ShowOrHiddenMenu(bool isHidden, bool noAnimation = false);
-    void DisableMenu(bool isDisabled);
-    bool IsMenuShow();
-    bool IsSingleHandleMenuShow();
-    bool IsHandleShow();
-    bool IsSingleHandle();
-    bool IsHandleReverse();
-    SelectOverlayInfo GetSelectOverlayMangerInfo();
+  void SetSelectInfo(const std::string &selectInfo) const;
+  void ShowOrHiddenMenu(bool isHidden, bool noAnimation = false);
+  void DisableMenu(bool isDisabled);
+  bool IsMenuShow();
+  bool IsSingleHandleMenuShow();
+  bool IsHandleShow();
+  bool IsSingleHandle();
+  bool IsHandleReverse();
+  SelectOverlayInfo GetSelectOverlayMangerInfo();
 
 private:
-    int32_t selectOverlayId_ = 0;
+  int32_t selectOverlayId_ = 0;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayProxy);
+  ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayProxy);
 };
 } // namespace OHOS::Ace::NG
 

@@ -25,10 +25,10 @@ namespace Rosen {
 namespace Drawing {
 class RegionTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RegionTest::SetUpTestCase() {}
@@ -42,38 +42,37 @@ void RegionTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(RegionTest, CreateRegion001, TestSize.Level1)
-{
-    std::unique_ptr<Region> region = std::make_unique<Region>();
-    ASSERT_TRUE(region != nullptr);
+HWTEST_F(RegionTest, CreateRegion001, TestSize.Level1) {
+  std::unique_ptr<Region> region = std::make_unique<Region>();
+  ASSERT_TRUE(region != nullptr);
 }
 
 /**
  * @tc.name: SetRectTest001
- * @tc.desc: test for constructs a rectangular Region matching the bounds of rect.
+ * @tc.desc: test for constructs a rectangular Region matching the bounds of
+ * rect.
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(RegionTest, SetRectTest001, TestSize.Level1)
-{
-    std::unique_ptr<Region> region = std::make_unique<Region>();
-    ASSERT_TRUE(region != nullptr);
-    RectI rectI;
-    EXPECT_FALSE(region->SetRect(rectI));
+HWTEST_F(RegionTest, SetRectTest001, TestSize.Level1) {
+  std::unique_ptr<Region> region = std::make_unique<Region>();
+  ASSERT_TRUE(region != nullptr);
+  RectI rectI;
+  EXPECT_FALSE(region->SetRect(rectI));
 }
 
 /**
  * @tc.name: SetRectTest002
- * @tc.desc: test for constructs a rectangular Region matching the bounds of rect.
+ * @tc.desc: test for constructs a rectangular Region matching the bounds of
+ * rect.
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(RegionTest, SetRectTest002, TestSize.Level1)
-{
-    std::unique_ptr<Region> region = std::make_unique<Region>();
-    ASSERT_TRUE(region != nullptr);
-    RectI rectI(0, 0, 256, 256);
-    EXPECT_TRUE(region->SetRect(rectI));
+HWTEST_F(RegionTest, SetRectTest002, TestSize.Level1) {
+  std::unique_ptr<Region> region = std::make_unique<Region>();
+  ASSERT_TRUE(region != nullptr);
+  RectI rectI(0, 0, 256, 256);
+  EXPECT_TRUE(region->SetRect(rectI));
 }
 
 /**
@@ -82,13 +81,12 @@ HWTEST_F(RegionTest, SetRectTest002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(RegionTest, SetPathTest001, TestSize.Level1)
-{
-    std::unique_ptr<Region> region = std::make_unique<Region>();
-    ASSERT_TRUE(region != nullptr);
-    Path path;
-    Region clip;
-    EXPECT_FALSE(region->SetPath(path, clip));
+HWTEST_F(RegionTest, SetPathTest001, TestSize.Level1) {
+  std::unique_ptr<Region> region = std::make_unique<Region>();
+  ASSERT_TRUE(region != nullptr);
+  Path path;
+  Region clip;
+  EXPECT_FALSE(region->SetPath(path, clip));
 }
 
 /**
@@ -97,14 +95,13 @@ HWTEST_F(RegionTest, SetPathTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(RegionTest, SetPathTest002, TestSize.Level1)
-{
-    std::unique_ptr<Region> region = std::make_unique<Region>();
-    ASSERT_TRUE(region != nullptr);
-    Path path;
-    path.AddRect(1.0f, 4.0f, 3.0f, 2.0f, PathDirection::CCW_DIRECTION);
-    Region clip;
-    EXPECT_FALSE(region->SetPath(path, clip));
+HWTEST_F(RegionTest, SetPathTest002, TestSize.Level1) {
+  std::unique_ptr<Region> region = std::make_unique<Region>();
+  ASSERT_TRUE(region != nullptr);
+  Path path;
+  path.AddRect(1.0f, 4.0f, 3.0f, 2.0f, PathDirection::CCW_DIRECTION);
+  Region clip;
+  EXPECT_FALSE(region->SetPath(path, clip));
 }
 
 /**
@@ -113,12 +110,11 @@ HWTEST_F(RegionTest, SetPathTest002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(RegionTest, IsIntersectsTest001, TestSize.Level1)
-{
-    std::unique_ptr<Region> region = std::make_unique<Region>();
-    ASSERT_TRUE(region != nullptr);
-    Region other;
-    EXPECT_FALSE(region->IsIntersects(other));
+HWTEST_F(RegionTest, IsIntersectsTest001, TestSize.Level1) {
+  std::unique_ptr<Region> region = std::make_unique<Region>();
+  ASSERT_TRUE(region != nullptr);
+  Region other;
+  EXPECT_FALSE(region->IsIntersects(other));
 }
 
 /**
@@ -127,15 +123,14 @@ HWTEST_F(RegionTest, IsIntersectsTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(RegionTest, IsIntersectsTest002, TestSize.Level1)
-{
-    std::unique_ptr<Region> region = std::make_unique<Region>();
-    ASSERT_TRUE(region != nullptr);
-    RectI rectI(0, 0, 256, 256);
-    region->SetRect(rectI);
-    Region other;
-    other.SetRect(rectI);
-    EXPECT_TRUE(region->IsIntersects(other));
+HWTEST_F(RegionTest, IsIntersectsTest002, TestSize.Level1) {
+  std::unique_ptr<Region> region = std::make_unique<Region>();
+  ASSERT_TRUE(region != nullptr);
+  RectI rectI(0, 0, 256, 256);
+  region->SetRect(rectI);
+  Region other;
+  other.SetRect(rectI);
+  EXPECT_TRUE(region->IsIntersects(other));
 }
 
 /**
@@ -144,12 +139,11 @@ HWTEST_F(RegionTest, IsIntersectsTest002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(RegionTest, OpTest001, TestSize.Level1)
-{
-    std::unique_ptr<Region> region = std::make_unique<Region>();
-    ASSERT_TRUE(region != nullptr);
-    Region other;
-    EXPECT_FALSE(region->Op(other, RegionOp::DIFFERENCE));
+HWTEST_F(RegionTest, OpTest001, TestSize.Level1) {
+  std::unique_ptr<Region> region = std::make_unique<Region>();
+  ASSERT_TRUE(region != nullptr);
+  Region other;
+  EXPECT_FALSE(region->Op(other, RegionOp::DIFFERENCE));
 }
 
 /**
@@ -158,16 +152,15 @@ HWTEST_F(RegionTest, OpTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(RegionTest, OpTest002, TestSize.Level1)
-{
-    std::unique_ptr<Region> region = std::make_unique<Region>();
-    ASSERT_TRUE(region != nullptr);
-    RectI rectI(0, 0, 256, 256);
-    RectI otherRectI(0, 400, 500, 600);
-    region->SetRect(rectI);
-    Region other;
-    other.SetRect(otherRectI);
-    EXPECT_TRUE(region->Op(other, RegionOp::DIFFERENCE));
+HWTEST_F(RegionTest, OpTest002, TestSize.Level1) {
+  std::unique_ptr<Region> region = std::make_unique<Region>();
+  ASSERT_TRUE(region != nullptr);
+  RectI rectI(0, 0, 256, 256);
+  RectI otherRectI(0, 400, 500, 600);
+  region->SetRect(rectI);
+  Region other;
+  other.SetRect(otherRectI);
+  EXPECT_TRUE(region->Op(other, RegionOp::DIFFERENCE));
 }
 
 /**
@@ -176,16 +169,15 @@ HWTEST_F(RegionTest, OpTest002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(RegionTest, OpTest003, TestSize.Level1)
-{
-    std::unique_ptr<Region> region = std::make_unique<Region>();
-    ASSERT_TRUE(region != nullptr);
-    RectI rectI(0, 0, 256, 256);
-    RectI otherRectI(0, 0, 256, 256);
-    region->SetRect(rectI);
-    Region other;
-    other.SetRect(otherRectI);
-    EXPECT_TRUE(region->Op(other, RegionOp::INTERSECT));
+HWTEST_F(RegionTest, OpTest003, TestSize.Level1) {
+  std::unique_ptr<Region> region = std::make_unique<Region>();
+  ASSERT_TRUE(region != nullptr);
+  RectI rectI(0, 0, 256, 256);
+  RectI otherRectI(0, 0, 256, 256);
+  region->SetRect(rectI);
+  Region other;
+  other.SetRect(otherRectI);
+  EXPECT_TRUE(region->Op(other, RegionOp::INTERSECT));
 }
 
 /**
@@ -194,16 +186,15 @@ HWTEST_F(RegionTest, OpTest003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(RegionTest, OpTest004, TestSize.Level1)
-{
-    std::unique_ptr<Region> region = std::make_unique<Region>();
-    ASSERT_TRUE(region != nullptr);
-    RectI rectI(0, 0, 256, 256);
-    RectI otherRectI(0, 400, 500, 600);
-    region->SetRect(rectI);
-    Region other;
-    other.SetRect(otherRectI);
-    EXPECT_TRUE(region->Op(other, RegionOp::UNION));
+HWTEST_F(RegionTest, OpTest004, TestSize.Level1) {
+  std::unique_ptr<Region> region = std::make_unique<Region>();
+  ASSERT_TRUE(region != nullptr);
+  RectI rectI(0, 0, 256, 256);
+  RectI otherRectI(0, 400, 500, 600);
+  region->SetRect(rectI);
+  Region other;
+  other.SetRect(otherRectI);
+  EXPECT_TRUE(region->Op(other, RegionOp::UNION));
 }
 
 /**
@@ -212,16 +203,15 @@ HWTEST_F(RegionTest, OpTest004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(RegionTest, OpTest005, TestSize.Level1)
-{
-    std::unique_ptr<Region> region = std::make_unique<Region>();
-    ASSERT_TRUE(region != nullptr);
-    RectI rectI(0, 0, 256, 256);
-    RectI otherRectI(0, 400, 500, 600);
-    region->SetRect(rectI);
-    Region other;
-    other.SetRect(otherRectI);
-    EXPECT_TRUE(region->Op(other, RegionOp::XOR));
+HWTEST_F(RegionTest, OpTest005, TestSize.Level1) {
+  std::unique_ptr<Region> region = std::make_unique<Region>();
+  ASSERT_TRUE(region != nullptr);
+  RectI rectI(0, 0, 256, 256);
+  RectI otherRectI(0, 400, 500, 600);
+  region->SetRect(rectI);
+  Region other;
+  other.SetRect(otherRectI);
+  EXPECT_TRUE(region->Op(other, RegionOp::XOR));
 }
 
 /**
@@ -230,16 +220,15 @@ HWTEST_F(RegionTest, OpTest005, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(RegionTest, OpTest006, TestSize.Level1)
-{
-    std::unique_ptr<Region> region = std::make_unique<Region>();
-    ASSERT_TRUE(region != nullptr);
-    RectI rectI(0, 0, 256, 256);
-    RectI otherRectI(0, 400, 500, 600);
-    region->SetRect(rectI);
-    Region other;
-    other.SetRect(otherRectI);
-    EXPECT_TRUE(region->Op(other, RegionOp::REVERSE_DIFFERENCE));
+HWTEST_F(RegionTest, OpTest006, TestSize.Level1) {
+  std::unique_ptr<Region> region = std::make_unique<Region>();
+  ASSERT_TRUE(region != nullptr);
+  RectI rectI(0, 0, 256, 256);
+  RectI otherRectI(0, 400, 500, 600);
+  region->SetRect(rectI);
+  Region other;
+  other.SetRect(otherRectI);
+  EXPECT_TRUE(region->Op(other, RegionOp::REVERSE_DIFFERENCE));
 }
 
 /**
@@ -248,16 +237,15 @@ HWTEST_F(RegionTest, OpTest006, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I766AZ
  */
-HWTEST_F(RegionTest, OpTest007, TestSize.Level1)
-{
-    std::unique_ptr<Region> region = std::make_unique<Region>();
-    ASSERT_TRUE(region != nullptr);
-    RectI rectI(0, 0, 256, 256);
-    RectI otherRectI(0, 400, 500, 600);
-    region->SetRect(rectI);
-    Region other;
-    other.SetRect(otherRectI);
-    EXPECT_TRUE(region->Op(other, RegionOp::REPLACE));
+HWTEST_F(RegionTest, OpTest007, TestSize.Level1) {
+  std::unique_ptr<Region> region = std::make_unique<Region>();
+  ASSERT_TRUE(region != nullptr);
+  RectI rectI(0, 0, 256, 256);
+  RectI otherRectI(0, 400, 500, 600);
+  region->SetRect(rectI);
+  Region other;
+  other.SetRect(otherRectI);
+  EXPECT_TRUE(region->Op(other, RegionOp::REPLACE));
 }
 } // namespace Drawing
 } // namespace Rosen

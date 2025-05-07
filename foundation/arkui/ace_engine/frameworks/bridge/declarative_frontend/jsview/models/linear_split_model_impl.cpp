@@ -22,43 +22,42 @@
 
 namespace OHOS::Ace::Framework {
 
-void LinearSplitModelImpl::Create(NG::SplitType splitType)
-{
-    if (splitType == NG::SplitType::ROW_SPLIT) {
-        std::list<RefPtr<OHOS::Ace::Component>> componentChildren;
-        auto rowSplit = AceType::MakeRefPtr<RowSplitComponent>(componentChildren);
-        ViewStackProcessor::GetInstance()->Push(rowSplit);
-        auto box = ViewStackProcessor::GetInstance()->GetBoxComponent();
-        box->SetBoxClipFlag(true);
-    } else if (splitType == NG::SplitType::COLUMN_SPLIT) {
-        std::list<RefPtr<OHOS::Ace::Component>> componentChildren;
-        auto columnSplit = AceType::MakeRefPtr<ColumnSplitComponent>(componentChildren);
-        ViewStackProcessor::GetInstance()->ClaimElementId(columnSplit);
-        ViewStackProcessor::GetInstance()->Push(columnSplit);
-        auto box = ViewStackProcessor::GetInstance()->GetBoxComponent();
-        box->SetBoxClipFlag(true);
+void LinearSplitModelImpl::Create(NG::SplitType splitType) {
+  if (splitType == NG::SplitType::ROW_SPLIT) {
+    std::list<RefPtr<OHOS::Ace::Component>> componentChildren;
+    auto rowSplit = AceType::MakeRefPtr<RowSplitComponent>(componentChildren);
+    ViewStackProcessor::GetInstance()->Push(rowSplit);
+    auto box = ViewStackProcessor::GetInstance()->GetBoxComponent();
+    box->SetBoxClipFlag(true);
+  } else if (splitType == NG::SplitType::COLUMN_SPLIT) {
+    std::list<RefPtr<OHOS::Ace::Component>> componentChildren;
+    auto columnSplit =
+        AceType::MakeRefPtr<ColumnSplitComponent>(componentChildren);
+    ViewStackProcessor::GetInstance()->ClaimElementId(columnSplit);
+    ViewStackProcessor::GetInstance()->Push(columnSplit);
+    auto box = ViewStackProcessor::GetInstance()->GetBoxComponent();
+    box->SetBoxClipFlag(true);
+  }
+}
+
+void LinearSplitModelImpl::SetResizable(NG::SplitType splitType,
+                                        bool resizable) {
+  if (splitType == NG::SplitType::ROW_SPLIT) {
+    auto rowSplit = AceType::DynamicCast<RowSplitComponent>(
+        ViewStackProcessor::GetInstance()->GetMainComponent());
+    if (rowSplit) {
+      rowSplit->SetResizable(resizable);
     }
-}
-
-void LinearSplitModelImpl::SetResizable(NG::SplitType splitType, bool resizable)
-{
-    if (splitType == NG::SplitType::ROW_SPLIT) {
-        auto rowSplit = AceType::DynamicCast<RowSplitComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-        if (rowSplit) {
-            rowSplit->SetResizable(resizable);
-        }
-    } else if (splitType == NG::SplitType::COLUMN_SPLIT) {
-        auto columnSplit =
-            AceType::DynamicCast<ColumnSplitComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-        if (columnSplit) {
-            columnSplit->SetResizable(resizable);
-        }
+  } else if (splitType == NG::SplitType::COLUMN_SPLIT) {
+    auto columnSplit = AceType::DynamicCast<ColumnSplitComponent>(
+        ViewStackProcessor::GetInstance()->GetMainComponent());
+    if (columnSplit) {
+      columnSplit->SetResizable(resizable);
     }
+  }
 }
 
-void LinearSplitModelImpl::SetDivider(NG::SplitType splitType, const NG::ItemDivider& divider)
-{
-}
-
+void LinearSplitModelImpl::SetDivider(NG::SplitType splitType,
+                                      const NG::ItemDivider &divider) {}
 
 } // namespace OHOS::Ace::Framework

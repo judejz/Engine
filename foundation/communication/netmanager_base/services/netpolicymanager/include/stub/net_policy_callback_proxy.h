@@ -26,23 +26,24 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetPolicyCallbackProxy : public IRemoteProxy<INetPolicyCallback> {
 public:
-    explicit NetPolicyCallbackProxy(const sptr<IRemoteObject> &impl);
-    virtual ~NetPolicyCallbackProxy();
+  explicit NetPolicyCallbackProxy(const sptr<IRemoteObject> &impl);
+  virtual ~NetPolicyCallbackProxy();
 
 public:
-    int32_t NetUidPolicyChange(uint32_t uid, uint32_t policy) override;
-    int32_t NetUidRuleChange(uint32_t uid, uint32_t rule) override;
-    int32_t NetQuotaPolicyChange(const std::vector<NetQuotaPolicy> &quotaPolicies) override;
-    int32_t NetStrategySwitch(const std::string &simId, bool enable) override;
-    int32_t NetMeteredIfacesChange(std::vector<std::string> &ifaces) override;
-    int32_t NetBackgroundPolicyChange(bool isBackgroundPolicyAllow) override;
+  int32_t NetUidPolicyChange(uint32_t uid, uint32_t policy) override;
+  int32_t NetUidRuleChange(uint32_t uid, uint32_t rule) override;
+  int32_t NetQuotaPolicyChange(
+      const std::vector<NetQuotaPolicy> &quotaPolicies) override;
+  int32_t NetStrategySwitch(const std::string &simId, bool enable) override;
+  int32_t NetMeteredIfacesChange(std::vector<std::string> &ifaces) override;
+  int32_t NetBackgroundPolicyChange(bool isBackgroundPolicyAllow) override;
 
 private:
-    bool WriteInterfaceToken(MessageParcel &data);
+  bool WriteInterfaceToken(MessageParcel &data);
 
 private:
-    int32_t SendRequest(MessageParcel &data, uint32_t code);
-    static inline BrokerDelegator<NetPolicyCallbackProxy> delegator_;
+  int32_t SendRequest(MessageParcel &data, uint32_t code);
+  static inline BrokerDelegator<NetPolicyCallbackProxy> delegator_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

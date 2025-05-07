@@ -22,228 +22,228 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMTabBar::DOMTabBar(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
-{
-    std::list<RefPtr<Component>> tabBars;
-    RefPtr<TabController> controller;
-    tabBarIndicator_ = AceType::MakeRefPtr<TabBarIndicatorComponent>();
-    tabBarChild_ = AceType::MakeRefPtr<TabBarComponent>(tabBars, controller, tabBarIndicator_);
+DOMTabBar::DOMTabBar(NodeId nodeId, const std::string &nodeName)
+    : DOMNode(nodeId, nodeName) {
+  std::list<RefPtr<Component>> tabBars;
+  RefPtr<TabController> controller;
+  tabBarIndicator_ = AceType::MakeRefPtr<TabBarIndicatorComponent>();
+  tabBarChild_ = AceType::MakeRefPtr<TabBarComponent>(tabBars, controller,
+                                                      tabBarIndicator_);
 }
 
-void DOMTabBar::InitializeStyle()
-{
-    RefPtr<TabTheme> theme = GetTheme<TabTheme>();
-    if (!theme) {
-        return;
-    }
-    if (boxComponent_) {
-        boxComponent_->SetColor(theme->GetBackgroundColor());
-        boxComponent_->SetHasBackgroundColor(true);
-    }
-    auto paddingDimension = theme->GetPadding();
-    padding_ = Edge(paddingDimension.Value(), 0.0, paddingDimension.Value(), 0.0, paddingDimension.Unit());
+void DOMTabBar::InitializeStyle() {
+  RefPtr<TabTheme> theme = GetTheme<TabTheme>();
+  if (!theme) {
+    return;
+  }
+  if (boxComponent_) {
+    boxComponent_->SetColor(theme->GetBackgroundColor());
+    boxComponent_->SetHasBackgroundColor(true);
+  }
+  auto paddingDimension = theme->GetPadding();
+  padding_ = Edge(paddingDimension.Value(), 0.0, paddingDimension.Value(), 0.0,
+                  paddingDimension.Unit());
 }
 
-bool DOMTabBar::SetSpecializedAttr(const std::pair<std::string, std::string>& attr)
-{
-    if (attr.first == DOM_TAB_BAR_MODE) {
-        tabBarMode_ = ConvertStrToTabBarMode(attr.second);
-        return true;
-    }
-    return false;
+bool DOMTabBar::SetSpecializedAttr(
+    const std::pair<std::string, std::string> &attr) {
+  if (attr.first == DOM_TAB_BAR_MODE) {
+    tabBarMode_ = ConvertStrToTabBarMode(attr.second);
+    return true;
+  }
+  return false;
 }
 
-bool DOMTabBar::SetSpecializedStyle(const std::pair<std::string, std::string>& style)
-{
-    static const std::unordered_map<std::string, void (*)(const std::string&, DOMTabBar&)> styleOperators = {
-        { DOM_PADDING,
-            [](const std::string& val, DOMTabBar& node) {
-                node.padding_ = node.ParseEdge(val);
-            } },
-        { DOM_PADDING_END,
-            [](const std::string& val, DOMTabBar& node) {
-                if (node.IsRightToLeft()) {
-                    node.padding_.SetLeft(node.ParseDimension(val));
-                } else {
-                    node.padding_.SetRight(node.ParseDimension(val));
-                }
-            } },
-        { DOM_PADDING_LEFT,
-            [](const std::string& val, DOMTabBar& node) {
-                node.padding_.SetLeft(node.ParseDimension(val));
-            } },
-        { DOM_PADDING_RIGHT,
-            [](const std::string& val, DOMTabBar& node) {
-                node.padding_.SetRight(node.ParseDimension(val));
-            } },
-        { DOM_PADDING_START,
-            [](const std::string& val, DOMTabBar& node) {
-                if (node.IsRightToLeft()) {
-                    node.padding_.SetRight(node.ParseDimension(val));
-                } else {
-                    node.padding_.SetLeft(node.ParseDimension(val));
-                }
-            } },
-        { DOM_INDICATOR_COLOR,
-            [](const std::string& val, DOMTabBar& node) {
-               node.indicatorColor_= node.ParseColor(val);
-            }},    
-    };
-    auto operatorIter = styleOperators.find(style.first);
-    if (operatorIter != styleOperators.end()) {
-        operatorIter->second(style.second, *this);
-        return true;
-    }
-    return false;
+bool DOMTabBar::SetSpecializedStyle(
+    const std::pair<std::string, std::string> &style) {
+  static const std::unordered_map<std::string,
+                                  void (*)(const std::string &, DOMTabBar &)>
+      styleOperators = {
+          {DOM_PADDING,
+           [](const std::string &val, DOMTabBar &node) {
+             node.padding_ = node.ParseEdge(val);
+           }},
+          {DOM_PADDING_END,
+           [](const std::string &val, DOMTabBar &node) {
+             if (node.IsRightToLeft()) {
+               node.padding_.SetLeft(node.ParseDimension(val));
+             } else {
+               node.padding_.SetRight(node.ParseDimension(val));
+             }
+           }},
+          {DOM_PADDING_LEFT,
+           [](const std::string &val, DOMTabBar &node) {
+             node.padding_.SetLeft(node.ParseDimension(val));
+           }},
+          {DOM_PADDING_RIGHT,
+           [](const std::string &val, DOMTabBar &node) {
+             node.padding_.SetRight(node.ParseDimension(val));
+           }},
+          {DOM_PADDING_START,
+           [](const std::string &val, DOMTabBar &node) {
+             if (node.IsRightToLeft()) {
+               node.padding_.SetRight(node.ParseDimension(val));
+             } else {
+               node.padding_.SetLeft(node.ParseDimension(val));
+             }
+           }},
+          {DOM_INDICATOR_COLOR,
+           [](const std::string &val, DOMTabBar &node) {
+             node.indicatorColor_ = node.ParseColor(val);
+           }},
+      };
+  auto operatorIter = styleOperators.find(style.first);
+  if (operatorIter != styleOperators.end()) {
+    operatorIter->second(style.second, *this);
+    return true;
+  }
+  return false;
 }
 
-void DOMTabBar::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
-{
-    if (!child) {
-        return;
-    }
-    if (tabBarChild_) {
-        tabBarChild_->InsertChild(slot, child->GetRootComponent());
-    }
+void DOMTabBar::OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) {
+  if (!child) {
+    return;
+  }
+  if (tabBarChild_) {
+    tabBarChild_->InsertChild(slot, child->GetRootComponent());
+  }
 }
 
-void DOMTabBar::UpdateIndex(uint32_t currentIndex)
-{
-    uint32_t index = 0;
-    for (const auto& childNode : GetChildList()) {
-        if (index == currentIndex) {
-            OnChildActive(childNode, true);
-        } else if (index == lastIndex_) {
-            OnChildActive(childNode, false);
-        }
-        index++;
+void DOMTabBar::UpdateIndex(uint32_t currentIndex) {
+  uint32_t index = 0;
+  for (const auto &childNode : GetChildList()) {
+    if (index == currentIndex) {
+      OnChildActive(childNode, true);
+    } else if (index == lastIndex_) {
+      OnChildActive(childNode, false);
     }
-    lastIndex_ = currentIndex;
+    index++;
+  }
+  lastIndex_ = currentIndex;
 }
 
-void DOMTabBar::OnMounted(const RefPtr<DOMNode>& parentNode)
-{
-    if (!parentNode) {
-        return;
+void DOMTabBar::OnMounted(const RefPtr<DOMNode> &parentNode) {
+  if (!parentNode) {
+    return;
+  }
+  if (parentNode->GetTag() == DOM_NODE_TAG_TABS) {
+    const auto &parentNodeTmp = AceType::DynamicCast<DOMTabs>(parentNode);
+    if (!parentNodeTmp) {
+      return;
     }
-    if (parentNode->GetTag() == DOM_NODE_TAG_TABS) {
-        const auto& parentNodeTmp = AceType::DynamicCast<DOMTabs>(parentNode);
-        if (!parentNodeTmp) {
-            return;
-        }
-        lastIndex_ = parentNodeTmp->GetTabIndex();
-        controllerId_ = parentNodeTmp->GetTabControllerId();
-        const auto& controller = parentNodeTmp->GetTabController();
-        controller->SetIndexWithoutChangeContent(static_cast<int32_t>(lastIndex_));
-        tabBarChild_->SetController(controller);
-        PrepareChangeListener();
-    }
+    lastIndex_ = parentNodeTmp->GetTabIndex();
+    controllerId_ = parentNodeTmp->GetTabControllerId();
+    const auto &controller = parentNodeTmp->GetTabController();
+    controller->SetIndexWithoutChangeContent(static_cast<int32_t>(lastIndex_));
+    tabBarChild_->SetController(controller);
+    PrepareChangeListener();
+  }
 }
 
-void DOMTabBar::OnChildNodeRemoved(const RefPtr<DOMNode>& child)
-{
-    if (!child) {
-        return;
-    }
-    if (tabBarChild_) {
-        tabBarChild_->RemoveChild(child->GetRootComponent());
-    }
+void DOMTabBar::OnChildNodeRemoved(const RefPtr<DOMNode> &child) {
+  if (!child) {
+    return;
+  }
+  if (tabBarChild_) {
+    tabBarChild_->RemoveChild(child->GetRootComponent());
+  }
 }
 
-void DOMTabBar::ResetInitializedStyle()
-{
-    if (!boxComponent_) {
-        return;
+void DOMTabBar::ResetInitializedStyle() {
+  if (!boxComponent_) {
+    return;
+  }
+  RefPtr<TabTheme> theme = GetTheme<TabTheme>();
+  if (theme) {
+    if (indicatorColor_.has_value()) {
+      tabBarChild_->SetIndicatorColor(indicatorColor_.value());
     }
-    RefPtr<TabTheme> theme = GetTheme<TabTheme>();
-    if (theme) {
-        if (indicatorColor_.has_value()) {
-            tabBarChild_->SetIndicatorColor(indicatorColor_.value());
-        }
-        tabBarChild_->InitStyle(theme);
-        if (vertical_) {
-            if (LessOrEqual(GetWidth().Value(), 0.0)) {
-                boxComponent_->SetWidth(theme->GetDefaultWidth().Value(), theme->GetDefaultWidth().Unit());
-            }
-        } else {
-            if (LessOrEqual(GetHeight().Value(), 0.0)) {
-                boxComponent_->SetHeight(theme->GetDefaultHeight().Value(), theme->GetDefaultHeight().Unit());
-            }
-        }
+    tabBarChild_->InitStyle(theme);
+    if (vertical_) {
+      if (LessOrEqual(GetWidth().Value(), 0.0)) {
+        boxComponent_->SetWidth(theme->GetDefaultWidth().Value(),
+                                theme->GetDefaultWidth().Unit());
+      }
+    } else {
+      if (LessOrEqual(GetHeight().Value(), 0.0)) {
+        boxComponent_->SetHeight(theme->GetDefaultHeight().Value(),
+                                 theme->GetDefaultHeight().Unit());
+      }
     }
+  }
 }
 
-void DOMTabBar::PrepareSpecializedComponent()
-{
-    tabBarChild_->SetTextDirection(IsRightToLeft() ? TextDirection::RTL : TextDirection::LTR);
-    tabBarChild_->SetMode(tabBarMode_);
-    const auto& parentNodeTmp = AceType::DynamicCast<DOMTabs>(parentNode_.Upgrade());
-    if (parentNodeTmp) {
-        vertical_ = parentNodeTmp->IsVertical();
-    }
-    tabBarChild_->SetVertical(vertical_);
-    ResetInitializedStyle();
-    tabBarChild_->SetPadding(padding_);
+void DOMTabBar::PrepareSpecializedComponent() {
+  tabBarChild_->SetTextDirection(IsRightToLeft() ? TextDirection::RTL
+                                                 : TextDirection::LTR);
+  tabBarChild_->SetMode(tabBarMode_);
+  const auto &parentNodeTmp =
+      AceType::DynamicCast<DOMTabs>(parentNode_.Upgrade());
+  if (parentNodeTmp) {
+    vertical_ = parentNodeTmp->IsVertical();
+  }
+  tabBarChild_->SetVertical(vertical_);
+  ResetInitializedStyle();
+  tabBarChild_->SetPadding(padding_);
 }
 
-void DOMTabBar::PrepareChangeListener()
-{
-    // used for initalized the active tabBarItem
-    auto weak = AceType::WeakClaim(this);
-    auto changeCallback = [weak](uint32_t currentIndex) {
-        auto tabBarNode = weak.Upgrade();
-        if (!tabBarNode) {
-            return;
-        }
-        tabBarNode->UpdateIndex(currentIndex);
-    };
-    auto changeMarker = BackEndEventManager<void(uint32_t)>::GetInstance().GetAvailableMarker();
-    BackEndEventManager<void(uint32_t)>::GetInstance().BindBackendEvent(changeMarker, changeCallback);
-    tabBarChild_->SetDomChangeEventId(changeMarker);
+void DOMTabBar::PrepareChangeListener() {
+  // used for initalized the active tabBarItem
+  auto weak = AceType::WeakClaim(this);
+  auto changeCallback = [weak](uint32_t currentIndex) {
+    auto tabBarNode = weak.Upgrade();
+    if (!tabBarNode) {
+      return;
+    }
+    tabBarNode->UpdateIndex(currentIndex);
+  };
+  auto changeMarker =
+      BackEndEventManager<void(uint32_t)>::GetInstance().GetAvailableMarker();
+  BackEndEventManager<void(uint32_t)>::GetInstance().BindBackendEvent(
+      changeMarker, changeCallback);
+  tabBarChild_->SetDomChangeEventId(changeMarker);
 }
 
-void DOMTabBar::OnChildActive(const RefPtr<DOMNode>& node, bool active)
-{
-    node->OnActive(active);
-    for (const auto& childNode : node->GetChildList()) {
-        childNode->OnActive(active);
-    }
+void DOMTabBar::OnChildActive(const RefPtr<DOMNode> &node, bool active) {
+  node->OnActive(active);
+  for (const auto &childNode : node->GetChildList()) {
+    childNode->OnActive(active);
+  }
 }
 
-Edge DOMTabBar::ParseEdge(const std::string& value) const
-{
-    Edge edge;
-    std::vector<std::string> offsets;
-    StringUtils::StringSplitter(value, ' ', offsets);
-    switch (offsets.size()) {
-        case 1:
-            edge.SetLeft(ParseDimension(offsets[0]));
-            edge.SetRight(ParseDimension(offsets[0]));
-            edge.SetTop(ParseDimension(offsets[0]));
-            edge.SetBottom(ParseDimension(offsets[0]));
-            break;
-        case 2:
-            edge.SetLeft(ParseDimension(offsets[0]));
-            edge.SetRight(ParseDimension(offsets[1]));
-            edge.SetTop(ParseDimension(offsets[0]));
-            edge.SetBottom(ParseDimension(offsets[0]));
-            break;
-        case 3:
-            edge.SetLeft(ParseDimension(offsets[1]));
-            edge.SetRight(ParseDimension(offsets[1]));
-            edge.SetTop(ParseDimension(offsets[0]));
-            edge.SetBottom(ParseDimension(offsets[2]));
-            break;
-        case 4:
-            edge.SetLeft(ParseDimension(offsets[3]));
-            edge.SetRight(ParseDimension(offsets[1]));
-            edge.SetTop(ParseDimension(offsets[0]));
-            edge.SetBottom(ParseDimension(offsets[2]));
-            break;
-        default:
-            break;
-    }
-    return edge;
+Edge DOMTabBar::ParseEdge(const std::string &value) const {
+  Edge edge;
+  std::vector<std::string> offsets;
+  StringUtils::StringSplitter(value, ' ', offsets);
+  switch (offsets.size()) {
+  case 1:
+    edge.SetLeft(ParseDimension(offsets[0]));
+    edge.SetRight(ParseDimension(offsets[0]));
+    edge.SetTop(ParseDimension(offsets[0]));
+    edge.SetBottom(ParseDimension(offsets[0]));
+    break;
+  case 2:
+    edge.SetLeft(ParseDimension(offsets[0]));
+    edge.SetRight(ParseDimension(offsets[1]));
+    edge.SetTop(ParseDimension(offsets[0]));
+    edge.SetBottom(ParseDimension(offsets[0]));
+    break;
+  case 3:
+    edge.SetLeft(ParseDimension(offsets[1]));
+    edge.SetRight(ParseDimension(offsets[1]));
+    edge.SetTop(ParseDimension(offsets[0]));
+    edge.SetBottom(ParseDimension(offsets[2]));
+    break;
+  case 4:
+    edge.SetLeft(ParseDimension(offsets[3]));
+    edge.SetRight(ParseDimension(offsets[1]));
+    edge.SetTop(ParseDimension(offsets[0]));
+    edge.SetBottom(ParseDimension(offsets[2]));
+    break;
+  default:
+    break;
+  }
+  return edge;
 }
 
 } // namespace OHOS::Ace::Framework

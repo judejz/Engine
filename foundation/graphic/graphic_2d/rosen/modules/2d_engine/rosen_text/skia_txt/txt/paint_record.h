@@ -28,45 +28,36 @@ namespace OHOS {
 namespace Rosen {
 namespace SPText {
 struct PaintRecord {
-    using RSBrush = OHOS::Rosen::Drawing::Brush;
-    using RSPen = OHOS::Rosen::Drawing::Pen;
-    using RSColor = OHOS::Rosen::Drawing::Color;
+  using RSBrush = OHOS::Rosen::Drawing::Brush;
+  using RSPen = OHOS::Rosen::Drawing::Pen;
+  using RSColor = OHOS::Rosen::Drawing::Color;
 
-    RSColor color;
-    std::optional<RSBrush> brush;
-    std::optional<RSPen> pen;
-    // hm symbol feature
-    bool isSymbolGlyph = false;
-    HMSymbolTxt symbol;
+  RSColor color;
+  std::optional<RSBrush> brush;
+  std::optional<RSPen> pen;
+  // hm symbol feature
+  bool isSymbolGlyph = false;
+  HMSymbolTxt symbol;
 
-    PaintRecord() {}
-    PaintRecord(RSBrush brush, RSPen pen) : brush(brush), pen(pen) {}
-    PaintRecord(std::optional<RSBrush> brush, std::optional<RSPen> pen) : brush(brush), pen(pen) {}
+  PaintRecord() {}
+  PaintRecord(RSBrush brush, RSPen pen) : brush(brush), pen(pen) {}
+  PaintRecord(std::optional<RSBrush> brush, std::optional<RSPen> pen)
+      : brush(brush), pen(pen) {}
 
-    void SetColor(const RSColor& c)
-    {
-        color = c;
-    }
+  void SetColor(const RSColor &c) { color = c; }
 
-    void SetColor(SkColor c)
-    {
-        SetColor(ToRSColor(c));
-    }
+  void SetColor(SkColor c) { SetColor(ToRSColor(c)); }
 
-    bool operator==(const PaintRecord& rhs) const
-    {
-        return brush == rhs.brush && pen == rhs.pen;
-    }
+  bool operator==(const PaintRecord &rhs) const {
+    return brush == rhs.brush && pen == rhs.pen;
+  }
 
-    bool operator!=(const PaintRecord& rhs) const
-    {
-        return !(*this == rhs);
-    }
+  bool operator!=(const PaintRecord &rhs) const { return !(*this == rhs); }
 
-    static RSColor ToRSColor(SkColor c)
-    {
-        return RSColor(SkColorGetR(c), SkColorGetG(c), SkColorGetB(c), SkColorGetA(c));
-    }
+  static RSColor ToRSColor(SkColor c) {
+    return RSColor(SkColorGetR(c), SkColorGetG(c), SkColorGetB(c),
+                   SkColorGetA(c));
+  }
 };
 } // namespace SPText
 } // namespace Rosen

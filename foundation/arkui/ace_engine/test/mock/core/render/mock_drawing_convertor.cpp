@@ -16,40 +16,37 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 
 namespace OHOS::Ace {
-RSColor ToRSColor(const Color& color)
-{
-    return RSColor(color.GetRed(), color.GetGreen(), color.GetBlue(), color.GetAlpha());
+RSColor ToRSColor(const Color &color) {
+  return RSColor(color.GetRed(), color.GetGreen(), color.GetBlue(),
+                 color.GetAlpha());
 }
 
-RSColor ToRSColor(const LinearColor& color)
-{
-    return RSColor(color.GetRed(), color.GetGreen(), color.GetBlue(), color.GetAlpha());
+RSColor ToRSColor(const LinearColor &color) {
+  return RSColor(color.GetRed(), color.GetGreen(), color.GetBlue(),
+                 color.GetAlpha());
 }
 
-RSPoint ToRSPoint(const NG::PointF& point)
-{
-    return RSPoint(point.GetX(), point.GetY());
+RSPoint ToRSPoint(const NG::PointF &point) {
+  return RSPoint(point.GetX(), point.GetY());
 }
 
-RSPen::CapStyle ToRSCapStyle(const LineCap& lineCap)
-{
-    RSPen::CapStyle capStyle;
-    switch (lineCap) {
-        case LineCap::SQUARE:
-            capStyle = RSPen::CapStyle::SQUARE_CAP;
-            break;
-        case LineCap::ROUND:
-            capStyle = RSPen::CapStyle::ROUND_CAP;
-            break;
-        default:
-            capStyle = RSPen::CapStyle::FLAT_CAP;
-            break;
-    }
-    return capStyle;
+RSPen::CapStyle ToRSCapStyle(const LineCap &lineCap) {
+  RSPen::CapStyle capStyle;
+  switch (lineCap) {
+  case LineCap::SQUARE:
+    capStyle = RSPen::CapStyle::SQUARE_CAP;
+    break;
+  case LineCap::ROUND:
+    capStyle = RSPen::CapStyle::ROUND_CAP;
+    break;
+  default:
+    capStyle = RSPen::CapStyle::FLAT_CAP;
+    break;
+  }
+  return capStyle;
 }
 
-RSRect ToRSRect(const NG::RectF& rect)
-{
-    return RSRect(rect.Left(), rect.Top(), rect.Right(), rect.Bottom());
+RSRect ToRSRect(const NG::RectF &rect) {
+  return RSRect(rect.Left(), rect.Top(), rect.Right(), rect.Bottom());
 }
 } // namespace OHOS::Ace

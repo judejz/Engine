@@ -27,20 +27,20 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT NavigatorModel {
 public:
-    static NavigatorModel* GetInstance();
-    virtual ~NavigatorModel() = default;
+  static NavigatorModel *GetInstance();
+  virtual ~NavigatorModel() = default;
 
-    virtual void Create() = 0;
-    virtual void SetType(NavigatorType value) = 0;
-    virtual void SetActive(bool active) = 0;
-    virtual void SetUri(const std::string& uri) = 0;
-    virtual void SetParams(const std::string& params) = 0;
-    virtual void SetIsDefWidth(bool isDefWidth) = 0;
-    virtual void SetIsDefHeight(bool isDefWidth) = 0;
+  virtual void Create() = 0;
+  virtual void SetType(NavigatorType value) = 0;
+  virtual void SetActive(bool active) = 0;
+  virtual void SetUri(const std::string &uri) = 0;
+  virtual void SetParams(const std::string &params) = 0;
+  virtual void SetIsDefWidth(bool isDefWidth) = 0;
+  virtual void SetIsDefHeight(bool isDefWidth) = 0;
 
 private:
-    static std::unique_ptr<NavigatorModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<NavigatorModel> instance_;
+  static std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace

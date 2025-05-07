@@ -22,16 +22,15 @@
 namespace OHOS::Ace::Framework {
 class JSDividerTheme {
 public:
-    static void ApplyTheme()
-    {
-        auto themeColors = JSThemeUtils::GetThemeColors();
-        if (!themeColors) {
-            return;
-        }
-
-        DividerModel::GetInstance()->DividerColor(themeColors->CompDivider());
+  static void ApplyTheme() {
+    auto themeColors = JSThemeUtils::GetThemeColors();
+    if (!themeColors) {
+      return;
     }
+
+    DividerModel::GetInstance()->DividerColor(themeColors->CompDivider());
+  }
 };
-}
+} // namespace OHOS::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_DIVIDER_THEME_H

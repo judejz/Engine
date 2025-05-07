@@ -23,8 +23,8 @@ namespace OHOS::Ace::Framework {
 
 class JSContextMenu : public JSViewAbstract, public JSInteractableView {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Close(const JSCallbackInfo& args);
+  static void JSBind(BindingTarget globalObj);
+  static void Close(const JSCallbackInfo &args);
 };
 
 } // namespace OHOS::Ace::Framework

@@ -25,70 +25,65 @@
 namespace OHOS::Ace {
 class DistributedUIManager {
 public:
-    DistributedUIManager(int32_t instanceid, const std::shared_ptr<NG::DistributedUI>& distributedUI)
-        : instanceId_(instanceid), distributedUI_(distributedUI)
-    {}
-    ~DistributedUIManager() = default;
+  DistributedUIManager(int32_t instanceid,
+                       const std::shared_ptr<NG::DistributedUI> &distributedUI)
+      : instanceId_(instanceid), distributedUI_(distributedUI) {}
+  ~DistributedUIManager() = default;
 
-    SerializeableObjectArray DumpUITree()
-    {
-        SerializeableObjectArray ret;
-        auto task = [this, &ret]() { ret = distributedUI_->DumpUITree(); };
-        PostSyncTaskToUI(task, "ArkUIDistributedDumpUITree");
-        return ret;
-    }
+  SerializeableObjectArray DumpUITree() {
+    SerializeableObjectArray ret;
+    auto task = [this, &ret]() { ret = distributedUI_->DumpUITree(); };
+    PostSyncTaskToUI(task, "ArkUIDistributedDumpUITree");
+    return ret;
+  }
 
-    void SubscribeUpdate(const std::function<void(int32_t, SerializeableObjectArray&)>& onUpdate)
-    {
-        distributedUI_->SubscribeUpdate(onUpdate);
-    }
+  void
+  SubscribeUpdate(const std::function<void(int32_t, SerializeableObjectArray &)>
+                      &onUpdate) {
+    distributedUI_->SubscribeUpdate(onUpdate);
+  }
 
-    void UnSubscribeUpdate()
-    {
-        distributedUI_->UnSubscribeUpdate();
-    }
+  void UnSubscribeUpdate() { distributedUI_->UnSubscribeUpdate(); }
 
-    void ProcessSerializeableInputEvent(const SerializeableObjectArray& event)
-    {
-        auto task = [this, &event]() { distributedUI_->ProcessSerializeableInputEvent(event); };
-        PostSyncTaskToUI(task, "ArkUIDistributedProcessSerializeableInput");
-    }
+  void ProcessSerializeableInputEvent(const SerializeableObjectArray &event) {
+    auto task = [this, &event]() {
+      distributedUI_->ProcessSerializeableInputEvent(event);
+    };
+    PostSyncTaskToUI(task, "ArkUIDistributedProcessSerializeableInput");
+  }
 
-    void RestoreUITree(const SerializeableObjectArray& uiTree)
-    {
-        auto task = [this, &uiTree]() { distributedUI_->RestoreUITree(uiTree); };
-        PostSyncTaskToUI(task, "ArkUIDistributedRestoreUITree");
-    }
+  void RestoreUITree(const SerializeableObjectArray &uiTree) {
+    auto task = [this, &uiTree]() { distributedUI_->RestoreUITree(uiTree); };
+    PostSyncTaskToUI(task, "ArkUIDistributedRestoreUITree");
+  }
 
-    void UpdateUITree(const SerializeableObjectArray& update)
-    {
-        auto task = [this, &update]() { distributedUI_->UpdateUITree(update); };
-        PostSyncTaskToUI(task, "ArkUIDistributedUpdateUITree");
-    }
+  void UpdateUITree(const SerializeableObjectArray &update) {
+    auto task = [this, &update]() { distributedUI_->UpdateUITree(update); };
+    PostSyncTaskToUI(task, "ArkUIDistributedUpdateUITree");
+  }
 
-    void SubscribeInputEventProcess(const std::function<void(SerializeableObjectArray&)>& onEvent)
-    {
-        distributedUI_->SubscribeInputEventProcess(onEvent);
-    }
+  void SubscribeInputEventProcess(
+      const std::function<void(SerializeableObjectArray &)> &onEvent) {
+    distributedUI_->SubscribeInputEventProcess(onEvent);
+  }
 
-    void UnSubscribeInputEventProcess()
-    {
-        distributedUI_->UnSubscribeInputEventProcess();
-    }
+  void UnSubscribeInputEventProcess() {
+    distributedUI_->UnSubscribeInputEventProcess();
+  }
 
 private:
-    void PostSyncTaskToUI(const std::function<void()>& task, const std::string& name)
-    {
-        auto container = Platform::AceContainer::GetContainer(instanceId_);
-        CHECK_NULL_VOID(container);
-        auto taskExecutor = container->GetTaskExecutor();
-        CHECK_NULL_VOID(taskExecutor);
-        ContainerScope scope(instanceId_);
-        taskExecutor->PostSyncTask(task, TaskExecutor::TaskType::UI, name);
-    }
+  void PostSyncTaskToUI(const std::function<void()> &task,
+                        const std::string &name) {
+    auto container = Platform::AceContainer::GetContainer(instanceId_);
+    CHECK_NULL_VOID(container);
+    auto taskExecutor = container->GetTaskExecutor();
+    CHECK_NULL_VOID(taskExecutor);
+    ContainerScope scope(instanceId_);
+    taskExecutor->PostSyncTask(task, TaskExecutor::TaskType::UI, name);
+  }
 
-    int32_t instanceId_ = -1;
-    std::shared_ptr<NG::DistributedUI> distributedUI_;
+  int32_t instanceId_ = -1;
+  std::shared_ptr<NG::DistributedUI> distributedUI_;
 };
 } // namespace OHOS::Ace
 

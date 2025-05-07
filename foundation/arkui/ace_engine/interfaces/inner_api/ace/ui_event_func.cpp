@@ -19,84 +19,84 @@
 #include "utils.h"
 
 namespace OHOS::Ace {
-constexpr char REGISTER_UI_EVENT_OBSERVER_FUNC[] = "OHOS_ACE_RegisterUIEventObserver";
-constexpr char UNREGISTER_UI_EVENT_OBSERVER_FUNC[] = "OHOS_ACE_UnregisterUIEventObserver";
+constexpr char REGISTER_UI_EVENT_OBSERVER_FUNC[] =
+    "OHOS_ACE_RegisterUIEventObserver";
+constexpr char UNREGISTER_UI_EVENT_OBSERVER_FUNC[] =
+    "OHOS_ACE_UnregisterUIEventObserver";
 constexpr char GET_NODE_PROPERTY_FUNC[] = "OHOS_ACE_GetNodeProperty";
-constexpr char GET_SIMPLIFIED_INSPECTOR_TREE_FUNC[] = "OHOS_ACE_GetSimplifiedInspectorTree";
+constexpr char GET_SIMPLIFIED_INSPECTOR_TREE_FUNC[] =
+    "OHOS_ACE_GetSimplifiedInspectorTree";
 
-UIEventFunc::UIEventFunc()
-{
-    handle_ = LOADLIB(AceForwardCompatibility::GetAceLibName());
-    if (handle_ == nullptr) {
-        ResetFunc();
-        return;
-    }
-    registerFunc_ = reinterpret_cast<RegisterUIEventObserverFunc>(LOADSYM(handle_, REGISTER_UI_EVENT_OBSERVER_FUNC));
-    unregisterFunc_ =
-        reinterpret_cast<UnregisterUIEventObserverFunc>(LOADSYM(handle_, UNREGISTER_UI_EVENT_OBSERVER_FUNC));
-    getPropFunc_ = reinterpret_cast<GetNodePropertyFunc>(LOADSYM(handle_, GET_NODE_PROPERTY_FUNC));
-    getTreeFunc_ =
-        reinterpret_cast<GetSimplifiedInspectorTreeFunc>(LOADSYM(handle_, GET_SIMPLIFIED_INSPECTOR_TREE_FUNC));
-    if (!IsAvailable()) {
-        FREELIB(handle_);
-        ResetFunc();
-    }
+UIEventFunc::UIEventFunc() {
+  handle_ = LOADLIB(AceForwardCompatibility::GetAceLibName());
+  if (handle_ == nullptr) {
+    ResetFunc();
+    return;
+  }
+  registerFunc_ = reinterpret_cast<RegisterUIEventObserverFunc>(
+      LOADSYM(handle_, REGISTER_UI_EVENT_OBSERVER_FUNC));
+  unregisterFunc_ = reinterpret_cast<UnregisterUIEventObserverFunc>(
+      LOADSYM(handle_, UNREGISTER_UI_EVENT_OBSERVER_FUNC));
+  getPropFunc_ = reinterpret_cast<GetNodePropertyFunc>(
+      LOADSYM(handle_, GET_NODE_PROPERTY_FUNC));
+  getTreeFunc_ = reinterpret_cast<GetSimplifiedInspectorTreeFunc>(
+      LOADSYM(handle_, GET_SIMPLIFIED_INSPECTOR_TREE_FUNC));
+  if (!IsAvailable()) {
+    FREELIB(handle_);
+    ResetFunc();
+  }
 }
 
-UIEventFunc::~UIEventFunc()
-{
-    if (handle_) {
-        FREELIB(handle_);
-        ResetFunc();
-    }
+UIEventFunc::~UIEventFunc() {
+  if (handle_) {
+    FREELIB(handle_);
+    ResetFunc();
+  }
 }
 
-UIEventFunc& UIEventFunc::Get()
-{
-    static UIEventFunc func;
-    return func;
+UIEventFunc &UIEventFunc::Get() {
+  static UIEventFunc func;
+  return func;
 }
 
-bool UIEventFunc::IsAvailable() const
-{
-    return registerFunc_ && unregisterFunc_ && getPropFunc_ && getTreeFunc_;
+bool UIEventFunc::IsAvailable() const {
+  return registerFunc_ && unregisterFunc_ && getPropFunc_ && getTreeFunc_;
 }
 
-void UIEventFunc::ResetFunc()
-{
-    registerFunc_ = nullptr;
-    unregisterFunc_ = nullptr;
-    getPropFunc_ = nullptr;
-    getTreeFunc_ = nullptr;
-    handle_ = nullptr;
+void UIEventFunc::ResetFunc() {
+  registerFunc_ = nullptr;
+  unregisterFunc_ = nullptr;
+  getPropFunc_ = nullptr;
+  getTreeFunc_ = nullptr;
+  handle_ = nullptr;
 }
 
-void UIEventFunc::RegisterUIEventObserver(const std::string& config, const std::shared_ptr<UIEventObserver>& observer)
-{
-    if (UIEventFunc::Get().IsAvailable()) {
-        UIEventFunc::Get().registerFunc_(config, observer);
-    }
+void UIEventFunc::RegisterUIEventObserver(
+    const std::string &config,
+    const std::shared_ptr<UIEventObserver> &observer) {
+  if (UIEventFunc::Get().IsAvailable()) {
+    UIEventFunc::Get().registerFunc_(config, observer);
+  }
 }
 
-void UIEventFunc::UnregisterUIEventObserver(const std::shared_ptr<UIEventObserver>& observer)
-{
-    if (UIEventFunc::Get().IsAvailable()) {
-        UIEventFunc::Get().unregisterFunc_(observer);
-    }
+void UIEventFunc::UnregisterUIEventObserver(
+    const std::shared_ptr<UIEventObserver> &observer) {
+  if (UIEventFunc::Get().IsAvailable()) {
+    UIEventFunc::Get().unregisterFunc_(observer);
+  }
 }
 
 void UIEventFunc::GetNodeProperty(
-    const std::string& pageUrl, std::unordered_map<std::string, std::string>& nodeProperties)
-{
-    if (UIEventFunc::Get().IsAvailable()) {
-        UIEventFunc::Get().getPropFunc_(pageUrl, nodeProperties);
-    }
+    const std::string &pageUrl,
+    std::unordered_map<std::string, std::string> &nodeProperties) {
+  if (UIEventFunc::Get().IsAvailable()) {
+    UIEventFunc::Get().getPropFunc_(pageUrl, nodeProperties);
+  }
 }
 
-void UIEventFunc::GetSimplifiedInspectorTree(std::string& tree)
-{
-    if (UIEventFunc::Get().IsAvailable()) {
-        UIEventFunc::Get().getTreeFunc_(tree);
-    }
+void UIEventFunc::GetSimplifiedInspectorTree(std::string &tree) {
+  if (UIEventFunc::Get().IsAvailable()) {
+    UIEventFunc::Get().getTreeFunc_(tree);
+  }
 }
 } // namespace OHOS::Ace

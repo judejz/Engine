@@ -22,17 +22,15 @@
 
 namespace OHOS::Ace::Framework {
 
-template<typename ImplDetail>
-class JSObjectTemplateImpl : private ImplDetail {
+template <typename ImplDetail> class JSObjectTemplateImpl : private ImplDetail {
 public:
-    JSObjectTemplateImpl();
-    ~JSObjectTemplateImpl();
+  JSObjectTemplateImpl();
+  ~JSObjectTemplateImpl();
 
-    template<typename T>
-    void Constant(const char* name, T value);
+  template <typename T> void Constant(const char *name, T value);
 
-    auto operator*() const;
-    auto NewInstance() const;
+  auto operator*() const;
+  auto NewInstance() const;
 };
 
 #ifdef USE_ARK_ENGINE

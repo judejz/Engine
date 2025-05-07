@@ -24,32 +24,32 @@
 namespace OHOS::Ace {
 
 class DialogModalElement : public SoleChildElement {
-    DECLARE_ACE_TYPE(DialogModalElement, SoleChildElement);
+  DECLARE_ACE_TYPE(DialogModalElement, SoleChildElement);
 
 public:
-    DialogModalElement() = default;
-    ~DialogModalElement() override = default;
+  DialogModalElement() = default;
+  ~DialogModalElement() override = default;
 
-    RefPtr<OverlayElement> GetOverlayElement() const;
+  RefPtr<OverlayElement> GetOverlayElement() const;
 
-    RefPtr<StageElement> GetStageElement() const;
+  RefPtr<StageElement> GetStageElement() const;
 
-    void UpdateSystemBarHeight(double statusBar, double navigationBar);
+  void UpdateSystemBarHeight(double statusBar, double navigationBar);
 
-    void AnimateToEnterApp();
+  void AnimateToEnterApp();
 
-    void AnimateToExitApp();
+  void AnimateToExitApp();
 
-    void RegisterTransitionListener();
+  void RegisterTransitionListener();
 
-    void PerformBuild() override;
+  void PerformBuild() override;
 
 private:
-    void CreateOriginAnimation();
+  void CreateOriginAnimation();
 
-    TweenOption option_;
-    RefPtr<Animator> controller_;
-    BaseId::IdType stopCallbackId_ = -1;
+  TweenOption option_;
+  RefPtr<Animator> controller_;
+  BaseId::IdType stopCallbackId_ = -1;
 };
 
 } // namespace OHOS::Ace

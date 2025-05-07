@@ -25,11 +25,11 @@ namespace Rosen {
 namespace TextEngine {
 class TexginePicture {
 public:
-    std::shared_ptr<RSPicture> GetPicture() const;
-    void SetPicture(const std::shared_ptr<RSPicture> picture);
+  std::shared_ptr<RSPicture> GetPicture() const;
+  void SetPicture(const std::shared_ptr<RSPicture> picture);
 
 private:
-    std::shared_ptr<RSPicture> picture_ = nullptr;
+  std::shared_ptr<RSPicture> picture_ = nullptr;
 };
 } // namespace TextEngine
 } // namespace Rosen

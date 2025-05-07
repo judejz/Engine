@@ -28,17 +28,17 @@ class EcmaVM;
 namespace CJ {
 class ARKTS_ScopeManager final {
 private:
-    static std::vector<ARKTS_ScopeManager> scopeStack_;
+  static std::vector<ARKTS_ScopeManager> scopeStack_;
 
 public:
-    static ARKTS_Scope OpenScope(panda::ecmascript::EcmaVM* vm);
-    static bool CloseScope(ARKTS_Scope target);
+  static ARKTS_Scope OpenScope(panda::ecmascript::EcmaVM *vm);
+  static bool CloseScope(ARKTS_Scope target);
 
-    explicit ARKTS_ScopeManager(panda::ecmascript::EcmaVM* vm);
+  explicit ARKTS_ScopeManager(panda::ecmascript::EcmaVM *vm);
 
 private:
-    panda::LocalScope scope_;
+  panda::LocalScope scope_;
 };
-}
+} // namespace CJ
 
-#endif //NAPI_ARK_INTEROP_SCOPE_H
+#endif // NAPI_ARK_INTEROP_SCOPE_H

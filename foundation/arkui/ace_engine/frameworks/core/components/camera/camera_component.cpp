@@ -21,14 +21,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> CameraComponent::CreateRenderNode()
-{
-    return RenderTexture::Create();
+RefPtr<RenderNode> CameraComponent::CreateRenderNode() {
+  return RenderTexture::Create();
 }
 
-RefPtr<Element> CameraComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<CameraElement>();
+RefPtr<Element> CameraComponent::CreateElement() {
+  return AceType::MakeRefPtr<CameraElement>();
 }
 
 } // namespace OHOS::Ace

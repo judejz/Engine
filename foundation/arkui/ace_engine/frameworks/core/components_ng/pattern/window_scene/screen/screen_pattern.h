@@ -16,45 +16,44 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SCREEN_PATTERN_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SCREEN_PATTERN_H
 
-#include "session/screen/include/screen_session.h"
 #include "core/components_ng/pattern/stack/stack_pattern.h"
 #include "input_manager.h"
+#include "session/screen/include/screen_session.h"
 
 namespace OHOS::Ace::NG {
 class ScreenPattern : public StackPattern {
-    DECLARE_ACE_TYPE(ScreenPattern, StackPattern);
+  DECLARE_ACE_TYPE(ScreenPattern, StackPattern);
 
 public:
-    explicit ScreenPattern(const sptr<Rosen::ScreenSession>& screenSession);
-    ~ScreenPattern() override = default;
+  explicit ScreenPattern(const sptr<Rosen::ScreenSession> &screenSession);
+  ~ScreenPattern() override = default;
 
-    std::optional<RenderContext::ContextParam> GetContextParam() const override
-    {
-        return RenderContext::ContextParam { RenderContext::ContextType::EXTERNAL };
-    }
+  std::optional<RenderContext::ContextParam> GetContextParam() const override {
+    return RenderContext::ContextParam{RenderContext::ContextType::EXTERNAL};
+  }
 
-    sptr<Rosen::ScreenSession> GetScreenSession()
-    {
-        return screenSession_;
-    }
+  sptr<Rosen::ScreenSession> GetScreenSession() { return screenSession_; }
 
 protected:
-    void OnAttachToFrameNode() override;
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& changeConfig) override;
+  void OnAttachToFrameNode() override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &changeConfig) override;
 
 private:
-    void UpdateDisplayInfo();
-    void DeduplicateDisplayInfo();
-    void UpdateToInputManager(float rotation);
-    void InputManagerUpdateDisplayInfo(RectF paintRect, MMI::DisplayInfo displayInfo, MMI::WindowInfo windowInfo);
-    float GetDensityInCurrentResolution();
+  void UpdateDisplayInfo();
+  void DeduplicateDisplayInfo();
+  void UpdateToInputManager(float rotation);
+  void InputManagerUpdateDisplayInfo(RectF paintRect,
+                                     MMI::DisplayInfo displayInfo,
+                                     MMI::WindowInfo windowInfo);
+  float GetDensityInCurrentResolution();
 
-    static float screenMaxWidth_;
-    static float screenMaxHeight_;
+  static float screenMaxWidth_;
+  static float screenMaxHeight_;
 
-    sptr<Rosen::ScreenSession> screenSession_;
+  sptr<Rosen::ScreenSession> screenSession_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ScreenPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(ScreenPattern);
 };
 } // namespace OHOS::Ace::NG
 

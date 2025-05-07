@@ -16,102 +16,74 @@
 #include "dns_resolv_config.h"
 
 namespace OHOS::nmd {
-DnsResolvConfig::DelayedTaskWrapper::DelayedTaskWrapper(std::string hostName,
-                                                        NetManagerStandard::LRUCache<AddrInfo> &cache)
-    : hostName_(std::move(hostName)), cache_(cache)
-{
+DnsResolvConfig::DelayedTaskWrapper::DelayedTaskWrapper(
+    std::string hostName, NetManagerStandard::LRUCache<AddrInfo> &cache)
+    : hostName_(std::move(hostName)), cache_(cache) {}
+
+void DnsResolvConfig::DelayedTaskWrapper::Execute() const {
+  cache_.Delete(hostName_);
 }
 
-void DnsResolvConfig::DelayedTaskWrapper::Execute() const
-{
-    cache_.Delete(hostName_);
-}
-
-bool DnsResolvConfig::DelayedTaskWrapper::operator<(const DelayedTaskWrapper &other) const
-{
-    return hostName_ < other.hostName_;
+bool DnsResolvConfig::DelayedTaskWrapper::operator<(
+    const DelayedTaskWrapper &other) const {
+  return hostName_ < other.hostName_;
 }
 
 DnsResolvConfig::DnsResolvConfig()
-    : netId_(0), netIdIsSet_(false), revisionId_(0), timeoutMsec_(0), retryCount_(0), isIpv6Enable_(false)
-{
+    : netId_(0), netIdIsSet_(false), revisionId_(0), timeoutMsec_(0),
+      retryCount_(0), isIpv6Enable_(false) {}
+
+void DnsResolvConfig::EnableIpv6() { isIpv6Enable_ = true; }
+
+bool DnsResolvConfig::IsIpv6Enable() { return isIpv6Enable_; }
+
+void DnsResolvConfig::SetNetId(uint16_t netId) {
+  if (netIdIsSet_) {
+    return;
+  }
+  netIdIsSet_ = true;
+  netId_ = netId;
 }
 
-void DnsResolvConfig::EnableIpv6()
-{
-    isIpv6Enable_ = true;
+uint16_t DnsResolvConfig::GetNetId() const { return netId_; }
+
+void DnsResolvConfig::SetTimeoutMsec(int32_t baseTimeoutMsec) {
+  timeoutMsec_ = baseTimeoutMsec;
 }
 
-bool DnsResolvConfig::IsIpv6Enable()
-{
-    return isIpv6Enable_;
+uint16_t DnsResolvConfig::GetTimeoutMsec() const { return timeoutMsec_; }
+
+void DnsResolvConfig::SetRetryCount(uint8_t retryCount) {
+  retryCount_ = retryCount;
 }
 
-void DnsResolvConfig::SetNetId(uint16_t netId)
-{
-    if (netIdIsSet_) {
-        return;
-    }
-    netIdIsSet_ = true;
-    netId_ = netId;
+uint8_t DnsResolvConfig::GetRetryCount() const { return retryCount_; }
+
+void DnsResolvConfig::SetServers(const std::vector<std::string> &servers) {
+  nameServers_ = servers;
+  revisionId_++;
 }
 
-uint16_t DnsResolvConfig::GetNetId() const
-{
-    return netId_;
+std::vector<std::string> DnsResolvConfig::GetServers() const {
+  return nameServers_;
 }
 
-void DnsResolvConfig::SetTimeoutMsec(int32_t baseTimeoutMsec)
-{
-    timeoutMsec_ = baseTimeoutMsec;
+void DnsResolvConfig::SetDomains(const std::vector<std::string> &domains) {
+  searchDomains_ = domains;
 }
 
-uint16_t DnsResolvConfig::GetTimeoutMsec() const
-{
-    return timeoutMsec_;
+std::vector<std::string> DnsResolvConfig::GetDomains() const {
+  return searchDomains_;
 }
 
-void DnsResolvConfig::SetRetryCount(uint8_t retryCount)
-{
-    retryCount_ = retryCount;
+NetManagerStandard::LRUCache<AddrInfo> &DnsResolvConfig::GetCache() {
+  return cache_;
 }
 
-uint8_t DnsResolvConfig::GetRetryCount() const
-{
-    return retryCount_;
-}
-
-void DnsResolvConfig::SetServers(const std::vector<std::string> &servers)
-{
-    nameServers_ = servers;
-    revisionId_++;
-}
-
-std::vector<std::string> DnsResolvConfig::GetServers() const
-{
-    return nameServers_;
-}
-
-void DnsResolvConfig::SetDomains(const std::vector<std::string> &domains)
-{
-    searchDomains_ = domains;
-}
-
-std::vector<std::string> DnsResolvConfig::GetDomains() const
-{
-    return searchDomains_;
-}
-
-NetManagerStandard::LRUCache<AddrInfo> &DnsResolvConfig::GetCache()
-{
-    return cache_;
-}
-
-void DnsResolvConfig::SetCacheDelayed(const std::string &hostName)
-{
-    auto wrapper = std::make_shared<DelayedTaskWrapper>(hostName, cache_);
-    delayedTaskWrapperList_.push_back(wrapper);
-    std::weak_ptr<DelayedTaskWrapper> weakWrapper = wrapper;
-    delayedQueue_.Put(weakWrapper);
+void DnsResolvConfig::SetCacheDelayed(const std::string &hostName) {
+  auto wrapper = std::make_shared<DelayedTaskWrapper>(hostName, cache_);
+  delayedTaskWrapperList_.push_back(wrapper);
+  std::weak_ptr<DelayedTaskWrapper> weakWrapper = wrapper;
+  delayedQueue_.Put(weakWrapper);
 }
 } // namespace OHOS::nmd

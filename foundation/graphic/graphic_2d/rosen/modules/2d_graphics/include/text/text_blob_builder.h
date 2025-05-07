@@ -16,8 +16,8 @@
 #ifndef TEXT_BLOB_BUILDER_H
 #define TEXT_BLOB_BUILDER_H
 
-#include <memory>
 #include <cstdint>
+#include <memory>
 
 #include "text/font.h"
 #include "text/text_blob.h"
@@ -32,44 +32,44 @@ class TextBlobBuilderImpl;
 
 class DRAWING_API TextBlobBuilder {
 public:
-    TextBlobBuilder();
-    TextBlobBuilder(const TextBlobBuilder& other) = delete;
-    TextBlobBuilder& operator=(const TextBlobBuilder& other) = delete;
-    virtual ~TextBlobBuilder() = default;
+  TextBlobBuilder();
+  TextBlobBuilder(const TextBlobBuilder &other) = delete;
+  TextBlobBuilder &operator=(const TextBlobBuilder &other) = delete;
+  virtual ~TextBlobBuilder() = default;
 
-    struct RunBuffer {
-        uint16_t*  glyphs;
-        scalar*    pos;
-        char*      utf8text;
-        uint32_t*  clusters;
-    };
+  struct RunBuffer {
+    uint16_t *glyphs;
+    scalar *pos;
+    char *utf8text;
+    uint32_t *clusters;
+  };
 
-    /**
-     * @brief   Make textBlob by textBlobBuilder.
-     * @return  A shared point to textBlob.
-     */
-    std::shared_ptr<TextBlob> Make();
+  /**
+   * @brief   Make textBlob by textBlobBuilder.
+   * @return  A shared point to textBlob.
+   */
+  std::shared_ptr<TextBlob> Make();
 
-    /**
-     * @brief         Alloc run with storage for glyphs and point positions.
-     * @param font    Font used for this run
-     * @param count   Number of glyphs
-     * @param bounds  Optional run bounding box
-     * @return        Run with storage for glyphs and point positions.
-     */
-    const RunBuffer& AllocRunPos(const Font& font, int count,
-                                 const Rect* bounds = nullptr);
+  /**
+   * @brief         Alloc run with storage for glyphs and point positions.
+   * @param font    Font used for this run
+   * @param count   Number of glyphs
+   * @param bounds  Optional run bounding box
+   * @return        Run with storage for glyphs and point positions.
+   */
+  const RunBuffer &AllocRunPos(const Font &font, int count,
+                               const Rect *bounds = nullptr);
 
-    /**
-     * @brief         Alloc run with storage for glyphs and affine matrix.
-     * @param font    Font used for this run
-     * @param count   Number of glyphs
-     * @return        Run with storage for glyphs and affine matrix.
-     */
-    const RunBuffer& AllocRunRSXform(const Font& font, int count);
+  /**
+   * @brief         Alloc run with storage for glyphs and affine matrix.
+   * @param font    Font used for this run
+   * @param count   Number of glyphs
+   * @return        Run with storage for glyphs and affine matrix.
+   */
+  const RunBuffer &AllocRunRSXform(const Font &font, int count);
 
 private:
-    std::shared_ptr<TextBlobBuilderImpl> textBlobBuilderImpl_;
+  std::shared_ptr<TextBlobBuilderImpl> textBlobBuilderImpl_;
 };
 } // namespace Drawing
 } // namespace Rosen

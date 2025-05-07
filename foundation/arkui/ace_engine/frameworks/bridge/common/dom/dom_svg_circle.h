@@ -22,20 +22,20 @@
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT DOMSvgCircle final : public DOMSvgBase {
-    DECLARE_ACE_TYPE(DOMSvgCircle, DOMSvgBase);
+  DECLARE_ACE_TYPE(DOMSvgCircle, DOMSvgBase);
 
 public:
-    DOMSvgCircle(NodeId nodeId, const std::string& nodeName);
-    ~DOMSvgCircle() override = default;
+  DOMSvgCircle(NodeId nodeId, const std::string &nodeName);
+  ~DOMSvgCircle() override = default;
 
 protected:
-    void OnMounted(const RefPtr<DOMNode>& parentNode) override;
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void PrepareSpecializedComponent() override;
-    RefPtr<Component> GetSpecializedComponent() override;
+  void OnMounted(const RefPtr<DOMNode> &parentNode) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void PrepareSpecializedComponent() override;
+  RefPtr<Component> GetSpecializedComponent() override;
 
 private:
-    RefPtr<SvgCircleComponent> circleComponent_;
+  RefPtr<SvgCircleComponent> circleComponent_;
 };
 
 } // namespace OHOS::Ace::Framework

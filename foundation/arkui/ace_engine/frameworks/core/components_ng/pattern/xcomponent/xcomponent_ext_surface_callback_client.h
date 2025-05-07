@@ -23,19 +23,19 @@
 namespace OHOS::Ace::NG {
 class XComponentExtSurfaceCallbackClient : public ExtSurfaceCallbackInterface {
 public:
-    explicit XComponentExtSurfaceCallbackClient(const WeakPtr<XComponentPattern>& pattern)
-        : weakXComponentPattern_(pattern)
-    {}
-    ~XComponentExtSurfaceCallbackClient() override = default;
+  explicit XComponentExtSurfaceCallbackClient(
+      const WeakPtr<XComponentPattern> &pattern)
+      : weakXComponentPattern_(pattern) {}
+  ~XComponentExtSurfaceCallbackClient() override = default;
 
-    void ProcessSurfaceCreate() override;
+  void ProcessSurfaceCreate() override;
 
-    void ProcessSurfaceChange(int32_t width, int32_t height) override;
+  void ProcessSurfaceChange(int32_t width, int32_t height) override;
 
-    void ProcessSurfaceDestroy() override;
+  void ProcessSurfaceDestroy() override;
 
 private:
-    WeakPtr<XComponentPattern> weakXComponentPattern_;
+  WeakPtr<XComponentPattern> weakXComponentPattern_;
 };
 } // namespace OHOS::Ace::NG
 

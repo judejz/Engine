@@ -25,138 +25,160 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string, std::function<std::string(const SideBarComposedElement&)>> CREATE_JSON_MAP {
-    { "type", [](const SideBarComposedElement& inspector) { return inspector.GetStyle(); } },
-    { "showSideBar", [](const SideBarComposedElement& inspector) { return inspector.GetShowSideBar(); } },
-    { "controlButton", [](const SideBarComposedElement& inspector) { return inspector.GetControlButton(); } },
-    { "showControlButton", [](const SideBarComposedElement& inspector) { return inspector.GetShowControlButton(); } },
-    { "sideBarWidth", [](const SideBarComposedElement& inspector) { return inspector.GetSideBarWidth(); } },
-    { "minSideBarWidth", [](const SideBarComposedElement& inspector) { return inspector.GetMinSideBarWidth(); } },
-    { "maxSideBarWidth", [](const SideBarComposedElement& inspector) { return inspector.GetMaxSideBarWidth(); } },
-    { "sideBarPosition", [](const SideBarComposedElement& inspector) { return inspector.GetSideBarPosition(); } }
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const SideBarComposedElement &)>>
+    CREATE_JSON_MAP{
+        {"type",
+         [](const SideBarComposedElement &inspector) {
+           return inspector.GetStyle();
+         }},
+        {"showSideBar",
+         [](const SideBarComposedElement &inspector) {
+           return inspector.GetShowSideBar();
+         }},
+        {"controlButton",
+         [](const SideBarComposedElement &inspector) {
+           return inspector.GetControlButton();
+         }},
+        {"showControlButton",
+         [](const SideBarComposedElement &inspector) {
+           return inspector.GetShowControlButton();
+         }},
+        {"sideBarWidth",
+         [](const SideBarComposedElement &inspector) {
+           return inspector.GetSideBarWidth();
+         }},
+        {"minSideBarWidth",
+         [](const SideBarComposedElement &inspector) {
+           return inspector.GetMinSideBarWidth();
+         }},
+        {"maxSideBarWidth",
+         [](const SideBarComposedElement &inspector) {
+           return inspector.GetMaxSideBarWidth();
+         }},
+        {"sideBarPosition", [](const SideBarComposedElement &inspector) {
+           return inspector.GetSideBarPosition();
+         }}};
 
 } // namespace
 
-void SideBarComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(std::string("type: ").append(GetStyle()));
-    DumpLog::GetInstance().AddDesc(std::string("showSideBar: ").append(GetShowSideBar()));
-    DumpLog::GetInstance().AddDesc(std::string("controlButton: ").append(GetControlButton()));
-    DumpLog::GetInstance().AddDesc(std::string("showControlButton: ").append(GetShowControlButton()));
-    DumpLog::GetInstance().AddDesc(std::string("sideBarWidth: ").append(GetSideBarWidth()));
-    DumpLog::GetInstance().AddDesc(std::string("minSideBarWidth: ").append(GetMinSideBarWidth()));
-    DumpLog::GetInstance().AddDesc(std::string("maxSideBarWidth: ").append(GetMaxSideBarWidth()));
-    DumpLog::GetInstance().AddDesc(std::string("sideBarPosition: ").append(GetSideBarPosition()));
+void SideBarComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(std::string("type: ").append(GetStyle()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("showSideBar: ").append(GetShowSideBar()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("controlButton: ").append(GetControlButton()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("showControlButton: ").append(GetShowControlButton()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("sideBarWidth: ").append(GetSideBarWidth()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("minSideBarWidth: ").append(GetMinSideBarWidth()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("maxSideBarWidth: ").append(GetMaxSideBarWidth()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("sideBarPosition: ").append(GetSideBarPosition()));
 }
 
-std::unique_ptr<JsonValue> SideBarComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    return resultJson;
+std::unique_ptr<JsonValue> SideBarComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
 }
 
-std::string SideBarComposedElement::GetShowSideBar() const
-{
-    auto render = GetRenderSideBar();
-    if (render) {
-        return ConvertBoolToString(render->GetShowSideBarContainer());
-    }
-    return "true";
+std::string SideBarComposedElement::GetShowSideBar() const {
+  auto render = GetRenderSideBar();
+  if (render) {
+    return ConvertBoolToString(render->GetShowSideBarContainer());
+  }
+  return "true";
 }
 
-std::string SideBarComposedElement::GetStyle() const
-{
-    auto render = GetRenderSideBar();
-    if (render) {
-        return render->GetStyle();
-    }
-    return "SideBarContainerType.Embed";
+std::string SideBarComposedElement::GetStyle() const {
+  auto render = GetRenderSideBar();
+  if (render) {
+    return render->GetStyle();
+  }
+  return "SideBarContainerType.Embed";
 }
 
-std::string SideBarComposedElement::GetControlButton() const
-{
-    auto render = GetRenderSideBar();
-    auto jsonValue = JsonUtil::Create(true);
-    if (render) {
-        auto jsonControl = JsonUtil::Create(true);
-        jsonControl->Put("left", std::to_string(render->GetButtonLeft()).c_str());
-        jsonControl->Put("top", std::to_string(render->GetButtonTop()).c_str());
-        jsonControl->Put("width", std::to_string(render->GetButtonWidth()).c_str());
-        jsonControl->Put("height", std::to_string(render->GetButtonHeight()).c_str());
+std::string SideBarComposedElement::GetControlButton() const {
+  auto render = GetRenderSideBar();
+  auto jsonValue = JsonUtil::Create(true);
+  if (render) {
+    auto jsonControl = JsonUtil::Create(true);
+    jsonControl->Put("left", std::to_string(render->GetButtonLeft()).c_str());
+    jsonControl->Put("top", std::to_string(render->GetButtonTop()).c_str());
+    jsonControl->Put("width", std::to_string(render->GetButtonWidth()).c_str());
+    jsonControl->Put("height",
+                     std::to_string(render->GetButtonHeight()).c_str());
 
-        auto jsonIcon = JsonUtil::Create(true);
-        jsonIcon->Put("shown", render->GetShowIcon().c_str());
-        jsonIcon->Put("hidden", render->GetHiddenIcon().c_str());
-        jsonIcon->Put("switching", render->GetSwitchIcon().c_str());
+    auto jsonIcon = JsonUtil::Create(true);
+    jsonIcon->Put("shown", render->GetShowIcon().c_str());
+    jsonIcon->Put("hidden", render->GetHiddenIcon().c_str());
+    jsonIcon->Put("switching", render->GetSwitchIcon().c_str());
 
-        jsonControl->Put("icon", jsonIcon);
-        jsonValue->Put("controlButton", jsonControl);
-        return jsonValue->ToString();
-    }
+    jsonControl->Put("icon", jsonIcon);
+    jsonValue->Put("controlButton", jsonControl);
     return jsonValue->ToString();
+  }
+  return jsonValue->ToString();
 }
 
-std::string SideBarComposedElement::GetShowControlButton() const
-{
-    auto render = GetRenderSideBar();
-    if (render) {
-        return ConvertBoolToString(render->GetShowControlButton());
-    }
-    return "true";
+std::string SideBarComposedElement::GetShowControlButton() const {
+  auto render = GetRenderSideBar();
+  if (render) {
+    return ConvertBoolToString(render->GetShowControlButton());
+  }
+  return "true";
 }
 
-std::string SideBarComposedElement::GetSideBarWidth() const
-{
-    auto render = GetRenderSideBar();
-    if (render) {
-        return std::to_string(render->GetSideBarWidth().Value()).c_str();
-    }
-    return "200";
+std::string SideBarComposedElement::GetSideBarWidth() const {
+  auto render = GetRenderSideBar();
+  if (render) {
+    return std::to_string(render->GetSideBarWidth().Value()).c_str();
+  }
+  return "200";
 }
 
-std::string SideBarComposedElement::GetMinSideBarWidth() const
-{
-    auto render = GetRenderSideBar();
-    if (render) {
-        return std::to_string(render->GetSideBarMinWidth().Value()).c_str();
-    }
-    return "200";
+std::string SideBarComposedElement::GetMinSideBarWidth() const {
+  auto render = GetRenderSideBar();
+  if (render) {
+    return std::to_string(render->GetSideBarMinWidth().Value()).c_str();
+  }
+  return "200";
 }
 
-std::string SideBarComposedElement::GetMaxSideBarWidth() const
-{
-    auto render = GetRenderSideBar();
-    if (render) {
-        return std::to_string(render->GetSideBarMaxWidth().Value()).c_str();
-    }
-    return "280";
+std::string SideBarComposedElement::GetMaxSideBarWidth() const {
+  auto render = GetRenderSideBar();
+  if (render) {
+    return std::to_string(render->GetSideBarMaxWidth().Value()).c_str();
+  }
+  return "280";
 }
 
-std::string SideBarComposedElement::GetSideBarPosition() const
-{
-    auto render = GetRenderSideBar();
-    if (render) {
-        if (render->GetSideBarPosition() == SideBarPosition::START) {
-            return "SideBarPosition.Start";
-        } else {
-            return "SideBarPosition.End";
-        }
+std::string SideBarComposedElement::GetSideBarPosition() const {
+  auto render = GetRenderSideBar();
+  if (render) {
+    if (render->GetSideBarPosition() == SideBarPosition::START) {
+      return "SideBarPosition.Start";
+    } else {
+      return "SideBarPosition.End";
     }
-    return "SideBarPosition.Start";
+  }
+  return "SideBarPosition.Start";
 }
 
-RefPtr<RenderSideBarContainer> SideBarComposedElement::GetRenderSideBar() const
-{
-    auto node = GetInspectorNode(SideBarContainerElement::TypeId());
-    if (node) {
-        return AceType::DynamicCast<RenderSideBarContainer>(node);
-    }
-    return nullptr;
+RefPtr<RenderSideBarContainer>
+SideBarComposedElement::GetRenderSideBar() const {
+  auto node = GetInspectorNode(SideBarContainerElement::TypeId());
+  if (node) {
+    return AceType::DynamicCast<RenderSideBarContainer>(node);
+  }
+  return nullptr;
 }
 
 } // namespace OHOS::Ace::V2

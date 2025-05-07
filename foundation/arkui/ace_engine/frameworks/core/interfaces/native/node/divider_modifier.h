@@ -19,8 +19,8 @@
 #include "core/interfaces/native/node/node_api.h"
 
 namespace OHOS::Ace::NG::NodeModifier {
-const ArkUIDividerModifier* GetDividerModifier();
-const CJUIDividerModifier* GetCJUIDividerModifier();
-}
+const ArkUIDividerModifier *GetDividerModifier();
+const CJUIDividerModifier *GetCJUIDividerModifier();
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_DIVIDER_MODIFIER_H

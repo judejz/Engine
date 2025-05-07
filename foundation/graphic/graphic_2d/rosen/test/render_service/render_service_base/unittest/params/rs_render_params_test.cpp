@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
-#include "params/rs_render_params.h"
 #include "limit_number.h"
+#include "params/rs_render_params.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -23,21 +23,18 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSRenderParamsTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    static void DisplayTestInfo();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+  static void DisplayTestInfo();
 };
 
 void RSRenderParamsTest::SetUpTestCase() {}
 void RSRenderParamsTest::TearDownTestCase() {}
 void RSRenderParamsTest::SetUp() {}
 void RSRenderParamsTest::TearDown() {}
-void RSRenderParamsTest::DisplayTestInfo()
-{
-    return;
-}
+void RSRenderParamsTest::DisplayTestInfo() { return; }
 
 /**
  * @tc.name: OnSync001
@@ -45,15 +42,15 @@ void RSRenderParamsTest::DisplayTestInfo()
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSRenderParamsTest, OnSync001, TestSize.Level1)
-{
-    constexpr NodeId id = TestSrc::limitNumber::Uint64[3];
-    std::unique_ptr<RSRenderParams> target = std::make_unique<RSRenderParams>(id);
-    auto renderParams = static_cast<RSRenderParams*>(target.get());
-    RSRenderParams params(id);
-    params.childHasVisibleEffect_ = true;
-    params.OnSync(target);
-    EXPECT_EQ(params.childHasVisibleEffect_, renderParams->childHasVisibleEffect_);
+HWTEST_F(RSRenderParamsTest, OnSync001, TestSize.Level1) {
+  constexpr NodeId id = TestSrc::limitNumber::Uint64[3];
+  std::unique_ptr<RSRenderParams> target = std::make_unique<RSRenderParams>(id);
+  auto renderParams = static_cast<RSRenderParams *>(target.get());
+  RSRenderParams params(id);
+  params.childHasVisibleEffect_ = true;
+  params.OnSync(target);
+  EXPECT_EQ(params.childHasVisibleEffect_,
+            renderParams->childHasVisibleEffect_);
 }
 
 /**
@@ -62,15 +59,14 @@ HWTEST_F(RSRenderParamsTest, OnSync001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSRenderParamsTest, SetAlpha001, TestSize.Level1)
-{
-    constexpr NodeId id = TestSrc::limitNumber::Uint64[4];
-    std::unique_ptr<RSRenderParams> target = std::make_unique<RSRenderParams>(id);
-    RSRenderParams params(id);
-    auto renderParams = static_cast<RSRenderParams*>(target.get());
-    renderParams->alpha_ = 1.0;
-    float alpha = 1.0;
-    params.SetAlpha(alpha);
+HWTEST_F(RSRenderParamsTest, SetAlpha001, TestSize.Level1) {
+  constexpr NodeId id = TestSrc::limitNumber::Uint64[4];
+  std::unique_ptr<RSRenderParams> target = std::make_unique<RSRenderParams>(id);
+  RSRenderParams params(id);
+  auto renderParams = static_cast<RSRenderParams *>(target.get());
+  renderParams->alpha_ = 1.0;
+  float alpha = 1.0;
+  params.SetAlpha(alpha);
 }
 
 /**
@@ -79,12 +75,11 @@ HWTEST_F(RSRenderParamsTest, SetAlpha001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSRenderParamsTest, SetAlphaOffScreen001, TestSize.Level1)
-{
-    constexpr NodeId id = TestSrc::limitNumber::Uint64[0];
-    RSRenderParams params(id);
-    bool alphaOffScreen = false;
-    params.SetAlphaOffScreen(alphaOffScreen);
+HWTEST_F(RSRenderParamsTest, SetAlphaOffScreen001, TestSize.Level1) {
+  constexpr NodeId id = TestSrc::limitNumber::Uint64[0];
+  RSRenderParams params(id);
+  bool alphaOffScreen = false;
+  params.SetAlphaOffScreen(alphaOffScreen);
 }
 
 /**
@@ -93,12 +88,11 @@ HWTEST_F(RSRenderParamsTest, SetAlphaOffScreen001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSRenderParamsTest, ApplyAlphaAndMatrixToCanvas001, TestSize.Level1)
-{
-    constexpr NodeId id = TestSrc::limitNumber::Uint64[0];
-    RSRenderParams params(id);
-    Drawing::Canvas canvas;
-    RSPaintFilterCanvas paintFilterCanvas(&canvas);
-    params.ApplyAlphaAndMatrixToCanvas(paintFilterCanvas, true);
+HWTEST_F(RSRenderParamsTest, ApplyAlphaAndMatrixToCanvas001, TestSize.Level1) {
+  constexpr NodeId id = TestSrc::limitNumber::Uint64[0];
+  RSRenderParams params(id);
+  Drawing::Canvas canvas;
+  RSPaintFilterCanvas paintFilterCanvas(&canvas);
+  params.ApplyAlphaAndMatrixToCanvas(paintFilterCanvas, true);
 }
 } // namespace OHOS::Rosen

@@ -24,51 +24,52 @@
 namespace OHOS::Ace::NG {
 
 // SequencedRecognizer identifies only single click events.
-// For long press and double click, see: LongPressRecognizer and DoubleClickRecognizer.
+// For long press and double click, see: LongPressRecognizer and
+// DoubleClickRecognizer.
 class ACE_EXPORT SequencedRecognizer : public RecognizerGroup {
-    DECLARE_ACE_TYPE(SequencedRecognizer, RecognizerGroup);
+  DECLARE_ACE_TYPE(SequencedRecognizer, RecognizerGroup);
 
 public:
-    explicit SequencedRecognizer(const std::vector<RefPtr<NGGestureRecognizer>>& recognizers)
-        : RecognizerGroup(recognizers)
-    {}
-    ~SequencedRecognizer() override = default;
+  explicit SequencedRecognizer(
+      const std::vector<RefPtr<NGGestureRecognizer>> &recognizers)
+      : RecognizerGroup(recognizers) {}
+  ~SequencedRecognizer() override = default;
 
-    void OnAccepted() override;
-    void OnRejected() override;
-    void OnPending() override;
-    void OnBlocked() override;
+  void OnAccepted() override;
+  void OnRejected() override;
+  void OnPending() override;
+  void OnBlocked() override;
 
-    bool HandleEvent(const TouchEvent& point) override;
-    bool HandleEvent(const AxisEvent& point) override;
-    GestureMode GetGestureMode() const override
-    {
-        return GestureMode::Sequence;
-    }
+  bool HandleEvent(const TouchEvent &point) override;
+  bool HandleEvent(const AxisEvent &point) override;
+  GestureMode GetGestureMode() const override { return GestureMode::Sequence; }
 
-    void CleanRecognizerState() override;
-    void ForceCleanRecognizer() override;
-    
+  void CleanRecognizerState() override;
+  void ForceCleanRecognizer() override;
+
 private:
-    void HandleTouchDownEvent(const TouchEvent& event) override {};
-    void HandleTouchUpEvent(const TouchEvent& event) override {};
-    void HandleTouchMoveEvent(const TouchEvent& event) override {};
-    void HandleTouchCancelEvent(const TouchEvent& event) override {};
+  void HandleTouchDownEvent(const TouchEvent &event) override{};
+  void HandleTouchUpEvent(const TouchEvent &event) override{};
+  void HandleTouchMoveEvent(const TouchEvent &event) override{};
+  void HandleTouchCancelEvent(const TouchEvent &event) override{};
 
-    void BatchAdjudicate(const RefPtr<NGGestureRecognizer>& recognizer, GestureDisposal disposal) override;
+  void BatchAdjudicate(const RefPtr<NGGestureRecognizer> &recognizer,
+                       GestureDisposal disposal) override;
 
-    bool ReconcileFrom(const RefPtr<NGGestureRecognizer>& recognizer) override;
-    void OnResetStatus() override;
-    void DeadlineTimer();
-    void HandleOverdueDeadline();
-    void UpdateCurrentIndex();
-    void SendTouchEventToNextRecognizer(const RefPtr<NGGestureRecognizer> curRecognizer, int64_t beforeDuration = 0);
-    bool CheckBetweenTwoLongPressRecognizer(int32_t currentIndex = 0);
+  bool ReconcileFrom(const RefPtr<NGGestureRecognizer> &recognizer) override;
+  void OnResetStatus() override;
+  void DeadlineTimer();
+  void HandleOverdueDeadline();
+  void UpdateCurrentIndex();
+  void SendTouchEventToNextRecognizer(
+      const RefPtr<NGGestureRecognizer> curRecognizer,
+      int64_t beforeDuration = 0);
+  bool CheckBetweenTwoLongPressRecognizer(int32_t currentIndex = 0);
 
-    int32_t currentIndex_ = 0;
-    AxisEvent lastAxisEvent_;
-    std::list<std::string> childTouchTestList_;
-    CancelableCallback<void()> deadlineTimer_;
+  int32_t currentIndex_ = 0;
+  AxisEvent lastAxisEvent_;
+  std::list<std::string> childTouchTestList_;
+  CancelableCallback<void()> deadlineTimer_;
 };
 
 } // namespace OHOS::Ace::NG

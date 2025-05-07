@@ -27,65 +27,72 @@ namespace OHOS::Ace::NG {
 
 class PolylinePatternTestNg : public BasePolygonPatternTestNg {
 public:
-    RefPtr<FrameNode> CreadFrameNode() override
-    {
-        PolygonModelNG().Create(false);
-        return AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    }
+  RefPtr<FrameNode> CreadFrameNode() override {
+    PolygonModelNG().Create(false);
+    return AceType::DynamicCast<FrameNode>(
+        ViewStackProcessor::GetInstance()->GetMainElementNode());
+  }
 
-    void Draw(RefPtr<FrameNode> frameNode) override
-    {
-        EXPECT_EQ(frameNode == nullptr, false);
-        auto pattern = frameNode->GetPattern<PolygonPattern>();
-        EXPECT_EQ(pattern == nullptr, false);
-        auto layoutProperty = frameNode->GetLayoutProperty();
-        EXPECT_EQ(layoutProperty == nullptr, false);
-        auto layoutAlgorithm = AceType::DynamicCast<ShapeLayoutAlgorithm>(pattern->CreateLayoutAlgorithm());
-        EXPECT_EQ(layoutAlgorithm == nullptr, false);
-        LayoutConstraintF layoutConstraint;
-        layoutConstraint.percentReference.SetWidth(WIDTH);
-        layoutConstraint.percentReference.SetHeight(HEIGHT);
-        layoutConstraint.selfIdealSize.SetWidth(WIDTH);
-        layoutConstraint.selfIdealSize.SetHeight(HEIGHT);
-        layoutProperty->UpdateLayoutConstraint(layoutConstraint);
-        layoutProperty->UpdateContentConstraint();
-        RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-        ASSERT_NE(geometryNode, nullptr);
-        LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode, geometryNode, frameNode->GetLayoutProperty());
-        auto size = layoutAlgorithm->MeasureContent(layoutProperty->CreateContentConstraint(), &layoutWrapper);
-        EXPECT_EQ(size.has_value(), true);
-        auto paintMethod = pattern->CreateNodePaintMethod();
-        EXPECT_EQ(paintMethod == nullptr, false);
-        frameNode->GetGeometryNode()->SetContentSize(size.value());
-        auto paintWrapper = AceType::MakeRefPtr<PaintWrapper>(frameNode->GetRenderContext(),
-            frameNode->GetGeometryNode()->Clone(), frameNode->GetPaintProperty<ShapePaintProperty>());
-        EXPECT_EQ(paintWrapper == nullptr, false);
-        auto contentDraw = paintMethod->GetContentDrawFunction(AceType::RawPtr(paintWrapper));
-        EXPECT_EQ(contentDraw == nullptr, false);
-        std::shared_ptr<SkCanvas> canvas = std::make_shared<SkCanvas>();
-        Testing::MockCanvas rsCavas(&canvas);
-        auto shapePaintProperty = AceType::DynamicCast<PolygonPaintProperty>(paintWrapper->GetPaintProperty()->Clone());
-        if (shapePaintProperty->HasPoints() && !shapePaintProperty->GetPoints()->empty()) {
-            if (!shapePaintProperty->HasStrokeWidth() || !NearZero(shapePaintProperty->GetStrokeWidth()->Value())) {
-                EXPECT_CALL(rsCavas, AttachPen(_)).WillOnce(ReturnRef(rsCavas));
-            }
-            EXPECT_CALL(rsCavas, AttachBrush(_)).WillOnce(ReturnRef(rsCavas));
-            EXPECT_CALL(rsCavas, DrawPath(_)).WillOnce(Return());
-            EXPECT_CALL(rsCavas, DetachPen()).WillOnce(ReturnRef(rsCavas));
-            EXPECT_CALL(rsCavas, DetachBrush()).WillOnce(ReturnRef(rsCavas));
-        }
-        contentDraw(rsCavas);
+  void Draw(RefPtr<FrameNode> frameNode) override {
+    EXPECT_EQ(frameNode == nullptr, false);
+    auto pattern = frameNode->GetPattern<PolygonPattern>();
+    EXPECT_EQ(pattern == nullptr, false);
+    auto layoutProperty = frameNode->GetLayoutProperty();
+    EXPECT_EQ(layoutProperty == nullptr, false);
+    auto layoutAlgorithm = AceType::DynamicCast<ShapeLayoutAlgorithm>(
+        pattern->CreateLayoutAlgorithm());
+    EXPECT_EQ(layoutAlgorithm == nullptr, false);
+    LayoutConstraintF layoutConstraint;
+    layoutConstraint.percentReference.SetWidth(WIDTH);
+    layoutConstraint.percentReference.SetHeight(HEIGHT);
+    layoutConstraint.selfIdealSize.SetWidth(WIDTH);
+    layoutConstraint.selfIdealSize.SetHeight(HEIGHT);
+    layoutProperty->UpdateLayoutConstraint(layoutConstraint);
+    layoutProperty->UpdateContentConstraint();
+    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+    ASSERT_NE(geometryNode, nullptr);
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+        frameNode, geometryNode, frameNode->GetLayoutProperty());
+    auto size = layoutAlgorithm->MeasureContent(
+        layoutProperty->CreateContentConstraint(), &layoutWrapper);
+    EXPECT_EQ(size.has_value(), true);
+    auto paintMethod = pattern->CreateNodePaintMethod();
+    EXPECT_EQ(paintMethod == nullptr, false);
+    frameNode->GetGeometryNode()->SetContentSize(size.value());
+    auto paintWrapper = AceType::MakeRefPtr<PaintWrapper>(
+        frameNode->GetRenderContext(), frameNode->GetGeometryNode()->Clone(),
+        frameNode->GetPaintProperty<ShapePaintProperty>());
+    EXPECT_EQ(paintWrapper == nullptr, false);
+    auto contentDraw =
+        paintMethod->GetContentDrawFunction(AceType::RawPtr(paintWrapper));
+    EXPECT_EQ(contentDraw == nullptr, false);
+    std::shared_ptr<SkCanvas> canvas = std::make_shared<SkCanvas>();
+    Testing::MockCanvas rsCavas(&canvas);
+    auto shapePaintProperty = AceType::DynamicCast<PolygonPaintProperty>(
+        paintWrapper->GetPaintProperty()->Clone());
+    if (shapePaintProperty->HasPoints() &&
+        !shapePaintProperty->GetPoints()->empty()) {
+      if (!shapePaintProperty->HasStrokeWidth() ||
+          !NearZero(shapePaintProperty->GetStrokeWidth()->Value())) {
+        EXPECT_CALL(rsCavas, AttachPen(_)).WillOnce(ReturnRef(rsCavas));
+      }
+      EXPECT_CALL(rsCavas, AttachBrush(_)).WillOnce(ReturnRef(rsCavas));
+      EXPECT_CALL(rsCavas, DrawPath(_)).WillOnce(Return());
+      EXPECT_CALL(rsCavas, DetachPen()).WillOnce(ReturnRef(rsCavas));
+      EXPECT_CALL(rsCavas, DetachBrush()).WillOnce(ReturnRef(rsCavas));
     }
+    contentDraw(rsCavas);
+  }
 
-    void CheckPolylinePoints(bool hasValue)
-    {
-        PolygonModelNG().Create(false);
-        auto shapeAbstactModel = ShapeAbstractModelNG();
-        SetSize(shapeAbstactModel);
-        auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-        CheckPoints(frameNode, hasValue);
-        Draw(frameNode);
-    }
+  void CheckPolylinePoints(bool hasValue) {
+    PolygonModelNG().Create(false);
+    auto shapeAbstactModel = ShapeAbstractModelNG();
+    SetSize(shapeAbstactModel);
+    auto frameNode = AceType::DynamicCast<FrameNode>(
+        ViewStackProcessor::GetInstance()->GetMainElementNode());
+    CheckPoints(frameNode, hasValue);
+    Draw(frameNode);
+  }
 };
 
 /**
@@ -94,9 +101,8 @@ public:
  * @tc.type: FUNC
  */
 
-HWTEST_F(PolylinePatternTestNg, PolylinePaintProperty001, TestSize.Level1)
-{
-    CheckPolylinePoints(true);
+HWTEST_F(PolylinePatternTestNg, PolylinePaintProperty001, TestSize.Level1) {
+  CheckPolylinePoints(true);
 }
 
 /**
@@ -105,9 +111,8 @@ HWTEST_F(PolylinePatternTestNg, PolylinePaintProperty001, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(PolylinePatternTestNg, PolylinePaintProperty002, TestSize.Level1)
-{
-    CheckPolylinePoints(false);
+HWTEST_F(PolylinePatternTestNg, PolylinePaintProperty002, TestSize.Level1) {
+  CheckPolylinePoints(false);
 }
 
 } // namespace OHOS::Ace::NG

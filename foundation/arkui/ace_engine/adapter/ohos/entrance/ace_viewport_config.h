@@ -16,44 +16,41 @@
 #ifndef FOUNDATION_ARKUI_ACE_ENGINE_ADAPTER_OHOS_ENTRANCE_ACE_VIEWPORT_CONFIG_H
 #define FOUNDATION_ARKUI_ACE_ENGINE_ADAPTER_OHOS_ENTRANCE_ACE_VIEWPORT_CONFIG_H
 
-#include "wm/window.h"
 #include "interfaces/inner_api/ace/viewport_config.h"
+#include "wm/window.h"
 
 namespace OHOS::Ace {
 struct AceViewportConfig {
-    AceViewportConfig() = default;
-    AceViewportConfig(ViewportConfig cfg, OHOS::Rosen::WindowSizeChangeReason reason,
-        std::shared_ptr<OHOS::Rosen::RSTransaction> rsTransaction)
-        : config_(cfg), reason_(reason), rsTransaction_(rsTransaction) {}
+  AceViewportConfig() = default;
+  AceViewportConfig(ViewportConfig cfg,
+                    OHOS::Rosen::WindowSizeChangeReason reason,
+                    std::shared_ptr<OHOS::Rosen::RSTransaction> rsTransaction)
+      : config_(cfg), reason_(reason), rsTransaction_(rsTransaction) {}
 
-    bool operator==(const AceViewportConfig &other) const
-    {
-        return config_.Width() == other.config_.Width() &&
-               config_.Height() == other.config_.Height() &&
-               config_.Left() == other.config_.Left() &&
-               config_.Top() == other.config_.Top() &&
-               config_.Density() == other.config_.Density() &&
-               config_.Orientation() == other.config_.Orientation() &&
-               reason_ == other.reason_ &&
-               rsTransaction_ == other.rsTransaction_;
-    }
+  bool operator==(const AceViewportConfig &other) const {
+    return config_.Width() == other.config_.Width() &&
+           config_.Height() == other.config_.Height() &&
+           config_.Left() == other.config_.Left() &&
+           config_.Top() == other.config_.Top() &&
+           config_.Density() == other.config_.Density() &&
+           config_.Orientation() == other.config_.Orientation() &&
+           reason_ == other.reason_ && rsTransaction_ == other.rsTransaction_;
+  }
 
-    bool operator!=(const AceViewportConfig &other) const
-    {
-        return config_.Width() != other.config_.Width() ||
-               config_.Height() != other.config_.Height() ||
-               config_.Left() != other.config_.Left() ||
-               config_.Top() != other.config_.Top() ||
-               config_.Density() != other.config_.Density() ||
-               config_.Orientation() != other.config_.Orientation() ||
-               reason_ != other.reason_ ||
-               rsTransaction_ != other.rsTransaction_;
-    }
+  bool operator!=(const AceViewportConfig &other) const {
+    return config_.Width() != other.config_.Width() ||
+           config_.Height() != other.config_.Height() ||
+           config_.Left() != other.config_.Left() ||
+           config_.Top() != other.config_.Top() ||
+           config_.Density() != other.config_.Density() ||
+           config_.Orientation() != other.config_.Orientation() ||
+           reason_ != other.reason_ || rsTransaction_ != other.rsTransaction_;
+  }
 
-    ViewportConfig config_;
-    OHOS::Rosen::WindowSizeChangeReason reason_;
-    std::shared_ptr<OHOS::Rosen::RSTransaction> rsTransaction_;
+  ViewportConfig config_;
+  OHOS::Rosen::WindowSizeChangeReason reason_;
+  std::shared_ptr<OHOS::Rosen::RSTransaction> rsTransaction_;
 }; // AceViewportConfig
 
-} // OHOS::Ace
+} // namespace OHOS::Ace
 #endif // FOUNDATION_ARKUI_ACE_ENGINE_ADAPTER_OHOS_ENTRANCE_ACE_VIEWPORT_CONFIG_H

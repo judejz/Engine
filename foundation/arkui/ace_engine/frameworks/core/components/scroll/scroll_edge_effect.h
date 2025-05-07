@@ -21,26 +21,26 @@
 namespace OHOS::Ace {
 
 class ScrollEdgeEffect : public ScrollEdgeEffectBase {
-    DECLARE_ACE_TYPE(ScrollEdgeEffect, ScrollEdgeEffectBase);
+  DECLARE_ACE_TYPE(ScrollEdgeEffect, ScrollEdgeEffectBase);
 
 public:
-    explicit ScrollEdgeEffect(EdgeEffect edgeEffect) : ScrollEdgeEffectBase(edgeEffect) {}
+  explicit ScrollEdgeEffect(EdgeEffect edgeEffect)
+      : ScrollEdgeEffectBase(edgeEffect) {}
 
-    ScrollEdgeEffect() = default;
+  ScrollEdgeEffect() = default;
 
-    ~ScrollEdgeEffect() override = default;
+  ~ScrollEdgeEffect() override = default;
 
-    void SetScrollNode(const WeakPtr<RenderNode>& scroll)
-    {
-        scroll_ = scroll;
-    }
+  void SetScrollNode(const WeakPtr<RenderNode> &scroll) { scroll_ = scroll; }
 
-    virtual void HandleOverScroll(Axis axis, double overScroll, const Size& viewPort) {}
+  virtual void HandleOverScroll(Axis axis, double overScroll,
+                                const Size &viewPort) {}
 
-    virtual void Paint(RenderContext& context, const Size& viewPort, const Offset& offset) {}
+  virtual void Paint(RenderContext &context, const Size &viewPort,
+                     const Offset &offset) {}
 
 protected:
-    WeakPtr<RenderNode> scroll_;
+  WeakPtr<RenderNode> scroll_;
 };
 
 } // namespace OHOS::Ace

@@ -19,42 +19,44 @@
 
 namespace OHOS {
 namespace Rosen {
-RSWindowAnimationFinishedCallbackProxy::RSWindowAnimationFinishedCallbackProxy(const sptr<IRemoteObject>& impl)
-    : IRemoteProxy<RSIWindowAnimationFinishedCallback>(impl)
-{
+RSWindowAnimationFinishedCallbackProxy::RSWindowAnimationFinishedCallbackProxy(
+    const sptr<IRemoteObject> &impl)
+    : IRemoteProxy<RSIWindowAnimationFinishedCallback>(impl) {}
+
+bool RSWindowAnimationFinishedCallbackProxy::WriteInterfaceToken(
+    MessageParcel &data) {
+  if (!data.WriteInterfaceToken(
+          RSWindowAnimationFinishedCallbackProxy::GetDescriptor())) {
+    WALOGE("Failed to write interface token!");
+    return false;
+  }
+
+  return true;
 }
 
-bool RSWindowAnimationFinishedCallbackProxy::WriteInterfaceToken(MessageParcel& data)
-{
-    if (!data.WriteInterfaceToken(RSWindowAnimationFinishedCallbackProxy::GetDescriptor())) {
-        WALOGE("Failed to write interface token!");
-        return false;
-    }
+void RSWindowAnimationFinishedCallbackProxy::OnAnimationFinished() {
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option(MessageOption::TF_ASYNC);
 
-    return true;
-}
+  WALOGD("Window animation finished callback proxy on transition!");
+  if (!WriteInterfaceToken(data)) {
+    return;
+  }
 
-void RSWindowAnimationFinishedCallbackProxy::OnAnimationFinished()
-{
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option(MessageOption::TF_ASYNC);
+  auto remote = Remote();
+  if (remote == nullptr) {
+    WALOGE("remote is null!");
+    return;
+  }
 
-    WALOGD("Window animation finished callback proxy on transition!");
-    if (!WriteInterfaceToken(data)) {
-        return;
-    }
-
-    auto remote = Remote();
-    if (remote == nullptr) {
-        WALOGE("remote is null!");
-        return;
-    }
-
-    auto ret = remote->SendRequest(RSWindowAnimationFinishedCallbackProxy::ON_ANIMATION_FINISHED, data, reply, option);
-    if (ret != NO_ERROR) {
-        WALOGE("Failed to send animation finished callback request, error code:%d", ret);
-    }
+  auto ret = remote->SendRequest(
+      RSWindowAnimationFinishedCallbackProxy::ON_ANIMATION_FINISHED, data,
+      reply, option);
+  if (ret != NO_ERROR) {
+    WALOGE("Failed to send animation finished callback request, error code:%d",
+           ret);
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

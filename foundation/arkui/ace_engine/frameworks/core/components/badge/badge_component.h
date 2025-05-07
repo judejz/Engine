@@ -18,56 +18,56 @@
 
 #include "base/geometry/dimension.h"
 #include "core/components/common/properties/edge.h"
-#include "core/pipeline/base/sole_child_component.h"
 #include "core/components/declaration/badge/badge_declaration.h"
+#include "core/pipeline/base/sole_child_component.h"
 
 namespace OHOS::Ace {
 
 class ACE_EXPORT BadgeComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(BadgeComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(BadgeComponent, SoleChildComponent);
 
 public:
-    BadgeComponent();
-    ~BadgeComponent() override = default;
+  BadgeComponent();
+  ~BadgeComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    const Color& GetBadgeColor() const;
-    const Color& GetBadgeTextColor() const;
-    const Dimension& GetBadgeFontSize() const;
-    const EventMarker& GetClickEvent() const;
-    BadgePosition GetBadgePosition() const;
-    const Dimension& GetBadgePositionX() const;
-    const Dimension& GetBadgePositionY() const;
-    bool IsPositionXy() const;
-    const Edge& GetPadding() const;
-    const Dimension& GetBadgeCircleSize() const;
-    const std::optional<std::string>& GetBadgeLabel() const;
-    void SetPadding(const Edge& padding);
-    int64_t GetMessageCount() const;
-    bool IsShowMessage() const;
-    int64_t GetMaxCount() const;
-    bool IsBadgeCircleSizeDefined() const;
-    void SetBadgeCircleSizeDefined(bool badgeCircleSizeDefined);
-    void SetMaxCount(int64_t maxCount);
-    void SetShowMessage(bool showMessage);
-    void SetMessageCount(int64_t messageCount);
-    void SetBadgePosition(BadgePosition badgePostion);
-    void SetBadgePositionX(const Dimension& badgePostionX);
-    void SetBadgePositionY(const Dimension& badgePostionY);
-    void SetIsPositionXy(bool isPositionXy);
-    void SetBadgeTextColor(const Color& badgeTextColor);
-    void SetBadgeFontSize(const Dimension& badgeFontSize);
-    void SetBadgeColor(const Color& color);
-    void SetClickEvent(const EventMarker& event);
-    void SetBadgeCircleSize(const Dimension& badgeCircleSize);
-    void SetBadgeLabel(const std::string& badgeLabel);
+  const Color &GetBadgeColor() const;
+  const Color &GetBadgeTextColor() const;
+  const Dimension &GetBadgeFontSize() const;
+  const EventMarker &GetClickEvent() const;
+  BadgePosition GetBadgePosition() const;
+  const Dimension &GetBadgePositionX() const;
+  const Dimension &GetBadgePositionY() const;
+  bool IsPositionXy() const;
+  const Edge &GetPadding() const;
+  const Dimension &GetBadgeCircleSize() const;
+  const std::optional<std::string> &GetBadgeLabel() const;
+  void SetPadding(const Edge &padding);
+  int64_t GetMessageCount() const;
+  bool IsShowMessage() const;
+  int64_t GetMaxCount() const;
+  bool IsBadgeCircleSizeDefined() const;
+  void SetBadgeCircleSizeDefined(bool badgeCircleSizeDefined);
+  void SetMaxCount(int64_t maxCount);
+  void SetShowMessage(bool showMessage);
+  void SetMessageCount(int64_t messageCount);
+  void SetBadgePosition(BadgePosition badgePostion);
+  void SetBadgePositionX(const Dimension &badgePostionX);
+  void SetBadgePositionY(const Dimension &badgePostionY);
+  void SetIsPositionXy(bool isPositionXy);
+  void SetBadgeTextColor(const Color &badgeTextColor);
+  void SetBadgeFontSize(const Dimension &badgeFontSize);
+  void SetBadgeColor(const Color &color);
+  void SetClickEvent(const EventMarker &event);
+  void SetBadgeCircleSize(const Dimension &badgeCircleSize);
+  void SetBadgeLabel(const std::string &badgeLabel);
 
-    void SetDeclaration(const RefPtr<BadgeDeclaration>& declaration);
+  void SetDeclaration(const RefPtr<BadgeDeclaration> &declaration);
 
 private:
-    RefPtr<BadgeDeclaration> declaration_;
+  RefPtr<BadgeDeclaration> declaration_;
 };
 
 } // namespace OHOS::Ace

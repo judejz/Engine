@@ -17,23 +17,22 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SPLIT_CONTAINER_ROW_SPLIT_COMPONENT_H
 
 #include "base/memory/ace_type.h"
+#include "core/components/split_container/split_container_component.h"
 #include "core/pipeline/base/component.h"
 #include "core/pipeline/base/component_group.h"
-#include "core/components/split_container/split_container_component.h"
 
 namespace OHOS::Ace {
 
 class ACE_EXPORT RowSplitComponent : public SplitContainerComponent {
-    DECLARE_ACE_TYPE(RowSplitComponent, SplitContainerComponent)
+  DECLARE_ACE_TYPE(RowSplitComponent, SplitContainerComponent)
 
 public:
-    explicit RowSplitComponent(const std::list<RefPtr<Component>>& children)
-        : SplitContainerComponent(children, SplitType::ROW_SPLIT)
-    {}
-    ~RowSplitComponent() override = default;
+  explicit RowSplitComponent(const std::list<RefPtr<Component>> &children)
+      : SplitContainerComponent(children, SplitType::ROW_SPLIT) {}
+  ~RowSplitComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 };
 
 } // namespace OHOS::Ace

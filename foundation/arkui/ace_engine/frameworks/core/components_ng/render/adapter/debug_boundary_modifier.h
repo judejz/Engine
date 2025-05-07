@@ -27,42 +27,40 @@ namespace OHOS::Ace::NG {
 
 class DebugBoundaryModifier : public Rosen::RSForegroundStyleModifier {
 public:
-    DebugBoundaryModifier() = default;
-    ~DebugBoundaryModifier() override = default;
+  DebugBoundaryModifier() = default;
+  ~DebugBoundaryModifier() override = default;
 
-    void Draw(RSDrawingContext& context) const override
-    {
-        CHECK_NULL_VOID(property_);
-        CHECK_NULL_VOID(context.canvas);
+  void Draw(RSDrawingContext &context) const override {
+    CHECK_NULL_VOID(property_);
+    CHECK_NULL_VOID(context.canvas);
 #ifndef USE_ROSEN_DRAWING
-        std::shared_ptr<SkCanvas> skCanvas { context.canvas, [](SkCanvas* /* unused */) {} };
-        RSCanvas rsCanvas(&skCanvas);
-        CHECK_NULL_VOID(&rsCanvas);
-        paintTask_(rsCanvas);
+    std::shared_ptr<SkCanvas> skCanvas{context.canvas,
+                                       [](SkCanvas * /* unused */) {}};
+    RSCanvas rsCanvas(&skCanvas);
+    CHECK_NULL_VOID(&rsCanvas);
+    paintTask_(rsCanvas);
 #else
-        CHECK_NULL_VOID(paintTask_);
-        paintTask_(*context.canvas);
+    CHECK_NULL_VOID(paintTask_);
+    paintTask_(*context.canvas);
 #endif
-    }
+  }
 
-    void SetCustomData(bool paint)
-    {
-        if (property_ == nullptr) {
-            property_ = std::make_shared<Rosen::RSProperty<bool>>(paint);
-            AttachProperty(property_);
-        } else {
-            property_->Set(paint);
-        }
+  void SetCustomData(bool paint) {
+    if (property_ == nullptr) {
+      property_ = std::make_shared<Rosen::RSProperty<bool>>(paint);
+      AttachProperty(property_);
+    } else {
+      property_->Set(paint);
     }
+  }
 
-    void SetPaintTask(const std::function<void(RSCanvas&)>& paintTask)
-    {
-        paintTask_ = paintTask;
-    }
+  void SetPaintTask(const std::function<void(RSCanvas &)> &paintTask) {
+    paintTask_ = paintTask;
+  }
 
 private:
-    std::shared_ptr<Rosen::RSProperty<bool>> property_;
-    std::function<void(RSCanvas&)> paintTask_;
+  std::shared_ptr<Rosen::RSProperty<bool>> property_;
+  std::function<void(RSCanvas &)> paintTask_;
 };
 
 } // namespace OHOS::Ace::NG

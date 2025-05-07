@@ -42,21 +42,31 @@ namespace OHOS::Ace::NG {
 namespace {
 // Defines all error names and messages.
 constexpr char START_FAIL_NAME[] = "start_ability_fail";
-constexpr char START_FAIL_MESSAGE[] = "Start ui extension ability failed, please check the want of UIextensionAbility.";
+constexpr char START_FAIL_MESSAGE[] =
+    "Start ui extension ability failed, please check the want of "
+    "UIextensionAbility.";
 constexpr char BACKGROUND_FAIL_NAME[] = "background_fail";
-constexpr char BACKGROUND_FAIL_MESSAGE[] = "background ui extension ability failed, please check AMS log.";
+constexpr char BACKGROUND_FAIL_MESSAGE[] =
+    "background ui extension ability failed, please check AMS log.";
 constexpr char TERMINATE_FAIL_NAME[] = "terminate_fail";
-constexpr char TERMINATE_FAIL_MESSAGE[] = "terminate ui extension ability failed, please check AMS log.";
+constexpr char TERMINATE_FAIL_MESSAGE[] =
+    "terminate ui extension ability failed, please check AMS log.";
 constexpr char PULL_FAIL_NAME[] = "extension_pulling_up_fail";
-constexpr char PULL_FAIL_MESSAGE[] = "pulling another embedded component failed, not allowed to cascade.";
+constexpr char PULL_FAIL_MESSAGE[] =
+    "pulling another embedded component failed, not allowed to cascade.";
 constexpr char EXIT_ABNORMALLY_NAME[] = "extension_exit_abnormally";
-constexpr char EXIT_ABNORMALLY_MESSAGE[] = "the extension ability exited abnormally, please check AMS log.";
+constexpr char EXIT_ABNORMALLY_MESSAGE[] =
+    "the extension ability exited abnormally, please check AMS log.";
 constexpr char LIFECYCLE_TIMEOUT_NAME[] = "extension_lifecycle_timeout";
-constexpr char LIFECYCLE_TIMEOUT_MESSAGE[] = "the lifecycle of extension ability is timeout, please check AMS log.";
+constexpr char LIFECYCLE_TIMEOUT_MESSAGE[] =
+    "the lifecycle of extension ability is timeout, please check AMS log.";
 constexpr char EVENT_TIMEOUT_NAME[] = "handle_event_timeout";
-constexpr char EVENT_TIMEOUT_MESSAGE[] = "the extension ability has timed out processing the key event.";
-// Defines the want parameter to control the soft-keyboard area change of the provider.
-constexpr char OCCUPIED_AREA_CHANGE_KEY[] = "ability.want.params.IsNotifyOccupiedAreaChange";
+constexpr char EVENT_TIMEOUT_MESSAGE[] =
+    "the extension ability has timed out processing the key event.";
+// Defines the want parameter to control the soft-keyboard area change of the
+// provider.
+constexpr char OCCUPIED_AREA_CHANGE_KEY[] =
+    "ability.want.params.IsNotifyOccupiedAreaChange";
 // Set the UIExtension type of the EmbeddedComponent.
 constexpr char UI_EXTENSION_TYPE_KEY[] = "ability.want.params.uiExtensionType";
 const std::string EMBEDDED_UI("embeddedUI");
@@ -64,643 +74,706 @@ const std::string EMBEDDED_UI("embeddedUI");
 
 class UIExtensionLifecycleListener : public Rosen::ILifecycleListener {
 public:
-    explicit UIExtensionLifecycleListener(const WeakPtr<SessionWrapper>& sessionWrapper)
-        : sessionWrapper_(sessionWrapper)
-    {}
-    virtual ~UIExtensionLifecycleListener() = default;
+  explicit UIExtensionLifecycleListener(
+      const WeakPtr<SessionWrapper> &sessionWrapper)
+      : sessionWrapper_(sessionWrapper) {}
+  virtual ~UIExtensionLifecycleListener() = default;
 
-    void OnActivation() override {}
-    void OnForeground() override {}
-    void OnBackground() override {}
+  void OnActivation() override {}
+  void OnForeground() override {}
+  void OnBackground() override {}
 
-    void OnConnect() override
-    {
-        auto sessionWrapper = sessionWrapper_.Upgrade();
-        CHECK_NULL_VOID(sessionWrapper);
-        sessionWrapper->OnConnect();
-    }
+  void OnConnect() override {
+    auto sessionWrapper = sessionWrapper_.Upgrade();
+    CHECK_NULL_VOID(sessionWrapper);
+    sessionWrapper->OnConnect();
+  }
 
-    void OnDisconnect() override
-    {
-        auto sessionWrapper = sessionWrapper_.Upgrade();
-        CHECK_NULL_VOID(sessionWrapper);
-        sessionWrapper->OnDisconnect(false);
-    }
+  void OnDisconnect() override {
+    auto sessionWrapper = sessionWrapper_.Upgrade();
+    CHECK_NULL_VOID(sessionWrapper);
+    sessionWrapper->OnDisconnect(false);
+  }
 
-    void OnExtensionDied() override
-    {
-        auto sessionWrapper = sessionWrapper_.Upgrade();
-        CHECK_NULL_VOID(sessionWrapper);
-        sessionWrapper->OnDisconnect(true);
-    }
+  void OnExtensionDied() override {
+    auto sessionWrapper = sessionWrapper_.Upgrade();
+    CHECK_NULL_VOID(sessionWrapper);
+    sessionWrapper->OnDisconnect(true);
+  }
 
-    void OnExtensionTimeout(int32_t errorCode) override
-    {
-        auto sessionWrapper = sessionWrapper_.Upgrade();
-        CHECK_NULL_VOID(sessionWrapper);
-        sessionWrapper->OnExtensionTimeout(errorCode);
-    }
+  void OnExtensionTimeout(int32_t errorCode) override {
+    auto sessionWrapper = sessionWrapper_.Upgrade();
+    CHECK_NULL_VOID(sessionWrapper);
+    sessionWrapper->OnExtensionTimeout(errorCode);
+  }
 
-    void OnAccessibilityEvent(const Accessibility::AccessibilityEventInfo& info, int64_t uiExtensionOffset) override
-    {
-        auto sessionWrapper = sessionWrapper_.Upgrade();
-        CHECK_NULL_VOID(sessionWrapper);
-        sessionWrapper->OnAccessibilityEvent(info, uiExtensionOffset);
-    }
+  void OnAccessibilityEvent(const Accessibility::AccessibilityEventInfo &info,
+                            int64_t uiExtensionOffset) override {
+    auto sessionWrapper = sessionWrapper_.Upgrade();
+    CHECK_NULL_VOID(sessionWrapper);
+    sessionWrapper->OnAccessibilityEvent(info, uiExtensionOffset);
+  }
 
 private:
-    WeakPtr<SessionWrapper> sessionWrapper_;
+  WeakPtr<SessionWrapper> sessionWrapper_;
 };
 
-/************************************************ Begin: Initialization ***********************************************/
-SessionWrapperImpl::SessionWrapperImpl(const WeakPtr<UIExtensionPattern>& hostPattern, int32_t instanceId,
+/************************************************ Begin: Initialization
+ * ***********************************************/
+SessionWrapperImpl::SessionWrapperImpl(
+    const WeakPtr<UIExtensionPattern> &hostPattern, int32_t instanceId,
     bool isTransferringCaller, SessionType sessionType)
-    : hostPattern_(hostPattern), instanceId_(instanceId), isTransferringCaller_(isTransferringCaller),
-      sessionType_(sessionType)
-{
-    auto pattern = hostPattern.Upgrade();
-    uiExtensionId_ = pattern ? pattern->GetUiExtensionId() : 0;
-    taskExecutor_ = Container::CurrentTaskExecutor();
+    : hostPattern_(hostPattern), instanceId_(instanceId),
+      isTransferringCaller_(isTransferringCaller), sessionType_(sessionType) {
+  auto pattern = hostPattern.Upgrade();
+  uiExtensionId_ = pattern ? pattern->GetUiExtensionId() : 0;
+  taskExecutor_ = Container::CurrentTaskExecutor();
 }
 
 SessionWrapperImpl::~SessionWrapperImpl() {}
 
-void SessionWrapperImpl::InitAllCallback()
-{
-    CHECK_NULL_VOID(session_);
-    auto sessionCallbacks = session_->GetExtensionSessionEventCallback();
+void SessionWrapperImpl::InitAllCallback() {
+  CHECK_NULL_VOID(session_);
+  auto sessionCallbacks = session_->GetExtensionSessionEventCallback();
 
-    foregroundCallback_ = [weak = hostPattern_, taskExecutor = taskExecutor_](OHOS::Rosen::WSError errcode) {
-        if (errcode != OHOS::Rosen::WSError::WS_OK) {
-            taskExecutor->PostTask(
-                [weak, errcode] {
-                    auto pattern = weak.Upgrade();
-                    CHECK_NULL_VOID(pattern);
-                    int32_t code = pattern->IsCompatibleOldVersion()
-                        ? static_cast<int32_t>(errcode) : ERROR_CODE_UIEXTENSION_FOREGROUND_FAILED;
-                    pattern->FireOnErrorCallback(code, START_FAIL_NAME, START_FAIL_MESSAGE);
-                },
-                TaskExecutor::TaskType::UI, "ArkUIUIExtensionForegroundError");
-        }
-    };
-    backgroundCallback_ = [weak = hostPattern_, taskExecutor = taskExecutor_](OHOS::Rosen::WSError errcode) {
-        if (errcode != OHOS::Rosen::WSError::WS_OK) {
-            taskExecutor->PostTask(
-                [weak, errcode] {
-                    auto pattern = weak.Upgrade();
-                    CHECK_NULL_VOID(pattern);
-                    int32_t code = pattern->IsCompatibleOldVersion()
-                        ? static_cast<int32_t>(errcode) : ERROR_CODE_UIEXTENSION_BACKGROUND_FAILED;
-                    pattern->FireOnErrorCallback(
-                        code, BACKGROUND_FAIL_NAME, BACKGROUND_FAIL_MESSAGE);
-                },
-                TaskExecutor::TaskType::UI, "ArkUIUIExtensionBackgroundError");
-        }
-    };
-    destructionCallback_ = [weak = hostPattern_, taskExecutor = taskExecutor_](OHOS::Rosen::WSError errcode) {
-        if (errcode != OHOS::Rosen::WSError::WS_OK) {
-            taskExecutor->PostTask(
-                [weak, errcode] {
-                    auto pattern = weak.Upgrade();
-                    CHECK_NULL_VOID(pattern);
-                    int32_t code = pattern->IsCompatibleOldVersion()
-                        ? static_cast<int32_t>(errcode) : ERROR_CODE_UIEXTENSION_DESTRUCTION_FAILED;
-                    pattern->FireOnErrorCallback(
-                        code, TERMINATE_FAIL_NAME, TERMINATE_FAIL_MESSAGE);
-                },
-                TaskExecutor::TaskType::UI, "ArkUIUIExtensionDestructionError");
-        }
-    };
-    sessionCallbacks->transferAbilityResultFunc_ = [weak = hostPattern_, taskExecutor = taskExecutor_,
-                                                       sessionType = sessionType_](
-                                                       int32_t code, const AAFwk::Want& want) {
+  foregroundCallback_ = [weak = hostPattern_, taskExecutor = taskExecutor_](
+                            OHOS::Rosen::WSError errcode) {
+    if (errcode != OHOS::Rosen::WSError::WS_OK) {
+      taskExecutor->PostTask(
+          [weak, errcode] {
+            auto pattern = weak.Upgrade();
+            CHECK_NULL_VOID(pattern);
+            int32_t code = pattern->IsCompatibleOldVersion()
+                               ? static_cast<int32_t>(errcode)
+                               : ERROR_CODE_UIEXTENSION_FOREGROUND_FAILED;
+            pattern->FireOnErrorCallback(code, START_FAIL_NAME,
+                                         START_FAIL_MESSAGE);
+          },
+          TaskExecutor::TaskType::UI, "ArkUIUIExtensionForegroundError");
+    }
+  };
+  backgroundCallback_ = [weak = hostPattern_, taskExecutor = taskExecutor_](
+                            OHOS::Rosen::WSError errcode) {
+    if (errcode != OHOS::Rosen::WSError::WS_OK) {
+      taskExecutor->PostTask(
+          [weak, errcode] {
+            auto pattern = weak.Upgrade();
+            CHECK_NULL_VOID(pattern);
+            int32_t code = pattern->IsCompatibleOldVersion()
+                               ? static_cast<int32_t>(errcode)
+                               : ERROR_CODE_UIEXTENSION_BACKGROUND_FAILED;
+            pattern->FireOnErrorCallback(code, BACKGROUND_FAIL_NAME,
+                                         BACKGROUND_FAIL_MESSAGE);
+          },
+          TaskExecutor::TaskType::UI, "ArkUIUIExtensionBackgroundError");
+    }
+  };
+  destructionCallback_ = [weak = hostPattern_, taskExecutor = taskExecutor_](
+                             OHOS::Rosen::WSError errcode) {
+    if (errcode != OHOS::Rosen::WSError::WS_OK) {
+      taskExecutor->PostTask(
+          [weak, errcode] {
+            auto pattern = weak.Upgrade();
+            CHECK_NULL_VOID(pattern);
+            int32_t code = pattern->IsCompatibleOldVersion()
+                               ? static_cast<int32_t>(errcode)
+                               : ERROR_CODE_UIEXTENSION_DESTRUCTION_FAILED;
+            pattern->FireOnErrorCallback(code, TERMINATE_FAIL_NAME,
+                                         TERMINATE_FAIL_MESSAGE);
+          },
+          TaskExecutor::TaskType::UI, "ArkUIUIExtensionDestructionError");
+    }
+  };
+  sessionCallbacks->transferAbilityResultFunc_ =
+      [weak = hostPattern_, taskExecutor = taskExecutor_,
+       sessionType = sessionType_](int32_t code, const AAFwk::Want &want) {
         taskExecutor->PostTask(
             [weak, code, want, sessionType]() {
-                auto pattern = weak.Upgrade();
-                CHECK_NULL_VOID(pattern);
-                if (sessionType == SessionType::UI_EXTENSION_ABILITY && pattern->IsCompatibleOldVersion()) {
-                    pattern->FireOnResultCallback(code, want);
-                } else {
-                    pattern->FireOnTerminatedCallback(code, MakeRefPtr<WantWrapOhos>(want));
-                }
+              auto pattern = weak.Upgrade();
+              CHECK_NULL_VOID(pattern);
+              if (sessionType == SessionType::UI_EXTENSION_ABILITY &&
+                  pattern->IsCompatibleOldVersion()) {
+                pattern->FireOnResultCallback(code, want);
+              } else {
+                pattern->FireOnTerminatedCallback(
+                    code, MakeRefPtr<WantWrapOhos>(want));
+              }
             },
-            TaskExecutor::TaskType::UI, "ArkUIUIExtensionTransferAbilityResult");
-    };
-    sessionCallbacks->transferExtensionDataFunc_ = [weak = hostPattern_, taskExecutor = taskExecutor_](
-                                                       const AAFwk::WantParams& params) {
+            TaskExecutor::TaskType::UI,
+            "ArkUIUIExtensionTransferAbilityResult");
+      };
+  sessionCallbacks->transferExtensionDataFunc_ =
+      [weak = hostPattern_,
+       taskExecutor = taskExecutor_](const AAFwk::WantParams &params) {
         taskExecutor->PostTask(
             [weak, params]() {
-                auto pattern = weak.Upgrade();
-                CHECK_NULL_VOID(pattern);
-                pattern->FireOnReceiveCallback(params);
+              auto pattern = weak.Upgrade();
+              CHECK_NULL_VOID(pattern);
+              pattern->FireOnReceiveCallback(params);
             },
             TaskExecutor::TaskType::UI, "ArkUIUIExtensionReceiveCallback");
-    };
-    sessionCallbacks->notifyRemoteReadyFunc_ = [weak = hostPattern_, taskExecutor = taskExecutor_]() {
-        taskExecutor->PostTask(
-            [weak]() {
-                auto pattern = weak.Upgrade();
-                CHECK_NULL_VOID(pattern);
-                pattern->FireOnRemoteReadyCallback();
-            },
-            TaskExecutor::TaskType::UI, "ArkUIUIExtensionRemoteReadyCallback");
-    };
-    sessionCallbacks->notifySyncOnFunc_ = [weak = hostPattern_, taskExecutor = taskExecutor_]() {
-        taskExecutor->PostTask(
-            [weak]() {
-                auto pattern = weak.Upgrade();
-                CHECK_NULL_VOID(pattern);
-                pattern->FireSyncCallbacks();
-            },
-            TaskExecutor::TaskType::UI, "ArkUIUIExtensionSyncCallbacks");
-    };
-    sessionCallbacks->notifyAsyncOnFunc_ = [weak = hostPattern_, taskExecutor = taskExecutor_]() {
-        taskExecutor->PostTask(
-            [weak]() {
-                auto pattern = weak.Upgrade();
-                CHECK_NULL_VOID(pattern);
-                pattern->FireAsyncCallbacks();
-            },
-            TaskExecutor::TaskType::UI, "ArkUIUIExtensionAsyncCallbacks");
-    };
-    sessionCallbacks->notifyBindModalFunc_ = [weak = hostPattern_, taskExecutor = taskExecutor_]() {
-        taskExecutor->PostSyncTask(
-            [weak]() {
-                auto pattern = weak.Upgrade();
-                CHECK_NULL_VOID(pattern);
-                pattern->FireBindModalCallback();
-            },
-            TaskExecutor::TaskType::UI, "ArkUIUIExtensionBindModalCallback");
-    };
-    sessionCallbacks->notifyGetAvoidAreaByTypeFunc_ = [instanceId = instanceId_](
-                                                          Rosen::AvoidAreaType type) -> Rosen::AvoidArea {
-        Rosen::AvoidArea avoidArea;
-        auto container = Platform::AceContainer::GetContainer(instanceId);
-        CHECK_NULL_RETURN(container, avoidArea);
-        avoidArea = container->GetAvoidAreaByType(type);
-        return avoidArea;
-    };
+      };
+  sessionCallbacks->notifyRemoteReadyFunc_ = [weak = hostPattern_,
+                                              taskExecutor = taskExecutor_]() {
+    taskExecutor->PostTask(
+        [weak]() {
+          auto pattern = weak.Upgrade();
+          CHECK_NULL_VOID(pattern);
+          pattern->FireOnRemoteReadyCallback();
+        },
+        TaskExecutor::TaskType::UI, "ArkUIUIExtensionRemoteReadyCallback");
+  };
+  sessionCallbacks->notifySyncOnFunc_ = [weak = hostPattern_,
+                                         taskExecutor = taskExecutor_]() {
+    taskExecutor->PostTask(
+        [weak]() {
+          auto pattern = weak.Upgrade();
+          CHECK_NULL_VOID(pattern);
+          pattern->FireSyncCallbacks();
+        },
+        TaskExecutor::TaskType::UI, "ArkUIUIExtensionSyncCallbacks");
+  };
+  sessionCallbacks->notifyAsyncOnFunc_ = [weak = hostPattern_,
+                                          taskExecutor = taskExecutor_]() {
+    taskExecutor->PostTask(
+        [weak]() {
+          auto pattern = weak.Upgrade();
+          CHECK_NULL_VOID(pattern);
+          pattern->FireAsyncCallbacks();
+        },
+        TaskExecutor::TaskType::UI, "ArkUIUIExtensionAsyncCallbacks");
+  };
+  sessionCallbacks->notifyBindModalFunc_ = [weak = hostPattern_,
+                                            taskExecutor = taskExecutor_]() {
+    taskExecutor->PostSyncTask(
+        [weak]() {
+          auto pattern = weak.Upgrade();
+          CHECK_NULL_VOID(pattern);
+          pattern->FireBindModalCallback();
+        },
+        TaskExecutor::TaskType::UI, "ArkUIUIExtensionBindModalCallback");
+  };
+  sessionCallbacks->notifyGetAvoidAreaByTypeFunc_ =
+      [instanceId =
+           instanceId_](Rosen::AvoidAreaType type) -> Rosen::AvoidArea {
+    Rosen::AvoidArea avoidArea;
+    auto container = Platform::AceContainer::GetContainer(instanceId);
+    CHECK_NULL_RETURN(container, avoidArea);
+    avoidArea = container->GetAvoidAreaByType(type);
+    return avoidArea;
+  };
 }
-/************************************************ End: Initialization *************************************************/
+/************************************************ End: Initialization
+ * *************************************************/
 
-/************************************************ Begin: About session ************************************************/
-void SessionWrapperImpl::CreateSession(const AAFwk::Want& want, const SessionConfig& config)
-{
-    UIEXT_LOGI("The session is created with want = %{private}s", want.ToString().c_str());
-    auto container = Platform::AceContainer::GetContainer(instanceId_);
-    CHECK_NULL_VOID(container);
-    auto wantPtr = std::make_shared<Want>(want);
-    if (sessionType_ == SessionType::UI_EXTENSION_ABILITY) {
-        if (wantPtr->GetStringParam(UI_EXTENSION_TYPE_KEY) == EMBEDDED_UI) {
-            UIEXT_LOGE("The UIExtensionComponent is not allowed to start the EmbeddedUIExtensionAbility.");
-            return;
-        }
-        if ((container->IsUIExtensionAbilityHost() && container->IsUIExtensionSubWindow())) {
-            UIEXT_LOGE("The UIExtensionComponent does not allow nested pulling of another.");
-            auto pattern = hostPattern_.Upgrade();
-            CHECK_NULL_VOID(pattern);
-            pattern->FireOnErrorCallback(ERROR_CODE_UIEXTENSION_FORBID_CASCADE, PULL_FAIL_NAME, PULL_FAIL_MESSAGE);
-            return;
-        }
+/************************************************ Begin: About session
+ * ************************************************/
+void SessionWrapperImpl::CreateSession(const AAFwk::Want &want,
+                                       const SessionConfig &config) {
+  UIEXT_LOGI("The session is created with want = %{private}s",
+             want.ToString().c_str());
+  auto container = Platform::AceContainer::GetContainer(instanceId_);
+  CHECK_NULL_VOID(container);
+  auto wantPtr = std::make_shared<Want>(want);
+  if (sessionType_ == SessionType::UI_EXTENSION_ABILITY) {
+    if (wantPtr->GetStringParam(UI_EXTENSION_TYPE_KEY) == EMBEDDED_UI) {
+      UIEXT_LOGE("The UIExtensionComponent is not allowed to start the "
+                 "EmbeddedUIExtensionAbility.");
+      return;
     }
-    if (sessionType_ == SessionType::EMBEDDED_UI_EXTENSION) {
-        if ((container->IsUIExtensionWindow()) ||
-            (container->IsUIExtensionAbilityProcess() && container->IsUIExtensionSubWindow())) {
-            UIEXT_LOGE("The EmbeddedComponent does not allow nested pulling of another.");
-            auto pattern = hostPattern_.Upgrade();
-            CHECK_NULL_VOID(pattern);
-            pattern->FireOnErrorCallback(ERROR_CODE_UIEXTENSION_FORBID_CASCADE, PULL_FAIL_NAME, PULL_FAIL_MESSAGE);
-            return;
-        }
-        WantParams wantParams;
-        wantPtr->SetParam(UI_EXTENSION_TYPE_KEY, EMBEDDED_UI);
+    if ((container->IsUIExtensionAbilityHost() &&
+         container->IsUIExtensionSubWindow())) {
+      UIEXT_LOGE(
+          "The UIExtensionComponent does not allow nested pulling of another.");
+      auto pattern = hostPattern_.Upgrade();
+      CHECK_NULL_VOID(pattern);
+      pattern->FireOnErrorCallback(ERROR_CODE_UIEXTENSION_FORBID_CASCADE,
+                                   PULL_FAIL_NAME, PULL_FAIL_MESSAGE);
+      return;
     }
-    isNotifyOccupiedAreaChange_ = want.GetBoolParam(OCCUPIED_AREA_CHANGE_KEY, true);
-    UIEXT_LOGD("Want param isNotifyOccupiedAreaChange is %{public}d.", isNotifyOccupiedAreaChange_);
-    auto callerToken = container->GetToken();
-    auto parentToken = container->GetParentToken();
-    Rosen::SessionInfo extensionSessionInfo;
-    extensionSessionInfo.bundleName_ = want.GetElement().GetBundleName();
-    extensionSessionInfo.abilityName_ = want.GetElement().GetAbilityName();
-    extensionSessionInfo.callerToken_ = callerToken;
-    extensionSessionInfo.rootToken_ = (isTransferringCaller_ && parentToken) ? parentToken : callerToken;
-    extensionSessionInfo.want = wantPtr;
-    extensionSessionInfo.isAsyncModalBinding_ = config.isAsyncModalBinding;
-    extensionSessionInfo.uiExtensionUsage_ = static_cast<uint32_t>(config.uiExtensionUsage);
-    session_ = Rosen::ExtensionSessionManager::GetInstance().RequestExtensionSession(extensionSessionInfo);
-    CHECK_NULL_VOID(session_);
-    UpdateSessionConfig();
-    lifecycleListener_ = std::make_shared<UIExtensionLifecycleListener>(AceType::WeakClaim(this));
-    session_->RegisterLifecycleListener(lifecycleListener_);
-    InitAllCallback();
-}
-
-void SessionWrapperImpl::UpdateSessionConfig()
-{
-    auto extConfig = session_->GetSystemConfig();
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto hostConfig = pipeline->GetKeyboardAnimationConfig();
-    extConfig.animationIn_ = {
-        hostConfig.curveIn_.curveType_, hostConfig.curveIn_.curveParams_, hostConfig.curveIn_.duration_};
-    extConfig.animationOut_ = {
-        hostConfig.curveOut_.curveType_, hostConfig.curveOut_.curveParams_, hostConfig.curveOut_.duration_};
-    session_->SetSystemConfig(extConfig);
-}
-
-void SessionWrapperImpl::DestroySession()
-{
-    CHECK_NULL_VOID(session_);
-    UIEXT_LOGI("DestroySession, persistentid = %{public}d.", session_->GetPersistentId());
-    session_->UnregisterLifecycleListener(lifecycleListener_);
-    session_ = nullptr;
-}
-
-bool SessionWrapperImpl::IsSessionValid()
-{
-    return session_ != nullptr;
-}
-
-int32_t SessionWrapperImpl::GetSessionId() const
-{
-    return session_ ? session_->GetPersistentId() : 0;
-}
-
-const std::shared_ptr<AAFwk::Want> SessionWrapperImpl::GetWant()
-{
-    return session_ ? session_->GetSessionInfo().want : nullptr;
-}
-/************************************************ End: About session **************************************************/
-
-/************************************************ Begin: Synchronous interface for event notify ***********************/
-bool SessionWrapperImpl::NotifyFocusEventSync(bool isFocus)
-{
-    return false;
-}
-bool SessionWrapperImpl::NotifyFocusStateSync(bool focusState)
-{
-    return false;
-}
-
-bool SessionWrapperImpl::NotifyBackPressedSync()
-{
-    CHECK_NULL_RETURN(session_, false);
-    bool isConsumed = false;
-    session_->TransferBackPressedEventForConsumed(isConsumed);
-    UIEXT_LOGI("Back event notified to uiextension, persistentid = %{public}d and %{public}s consumed.",
-        GetSessionId(), isConsumed ? "is" : "is not");
-    return isConsumed;
-}
-
-bool SessionWrapperImpl::NotifyPointerEventSync(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent)
-{
-    return false;
-}
-
-bool SessionWrapperImpl::NotifyKeyEventSync(const std::shared_ptr<OHOS::MMI::KeyEvent>& keyEvent, bool isPreIme)
-{
-    CHECK_NULL_RETURN(session_, false);
-    bool isConsumed = false;
-    bool isTimeout = false;
-    session_->TransferKeyEventForConsumed(keyEvent, isConsumed, isTimeout, isPreIme);
-    auto pattern = hostPattern_.Upgrade();
-    if (isTimeout && pattern) {
-        pattern->FireOnErrorCallback(ERROR_CODE_UIEXTENSION_EVENT_TIMEOUT, EVENT_TIMEOUT_NAME, EVENT_TIMEOUT_MESSAGE);
-        return false;
+  }
+  if (sessionType_ == SessionType::EMBEDDED_UI_EXTENSION) {
+    if ((container->IsUIExtensionWindow()) ||
+        (container->IsUIExtensionAbilityProcess() &&
+         container->IsUIExtensionSubWindow())) {
+      UIEXT_LOGE(
+          "The EmbeddedComponent does not allow nested pulling of another.");
+      auto pattern = hostPattern_.Upgrade();
+      CHECK_NULL_VOID(pattern);
+      pattern->FireOnErrorCallback(ERROR_CODE_UIEXTENSION_FORBID_CASCADE,
+                                   PULL_FAIL_NAME, PULL_FAIL_MESSAGE);
+      return;
     }
-    UIEXT_LOGI("Key event notified to uiextension, persistentid = %{public}d and %{public}s consumed.",
-        GetSessionId(), isConsumed ? "is" : "is not");
-    return isConsumed;
+    WantParams wantParams;
+    wantPtr->SetParam(UI_EXTENSION_TYPE_KEY, EMBEDDED_UI);
+  }
+  isNotifyOccupiedAreaChange_ =
+      want.GetBoolParam(OCCUPIED_AREA_CHANGE_KEY, true);
+  UIEXT_LOGD("Want param isNotifyOccupiedAreaChange is %{public}d.",
+             isNotifyOccupiedAreaChange_);
+  auto callerToken = container->GetToken();
+  auto parentToken = container->GetParentToken();
+  Rosen::SessionInfo extensionSessionInfo;
+  extensionSessionInfo.bundleName_ = want.GetElement().GetBundleName();
+  extensionSessionInfo.abilityName_ = want.GetElement().GetAbilityName();
+  extensionSessionInfo.callerToken_ = callerToken;
+  extensionSessionInfo.rootToken_ =
+      (isTransferringCaller_ && parentToken) ? parentToken : callerToken;
+  extensionSessionInfo.want = wantPtr;
+  extensionSessionInfo.isAsyncModalBinding_ = config.isAsyncModalBinding;
+  extensionSessionInfo.uiExtensionUsage_ =
+      static_cast<uint32_t>(config.uiExtensionUsage);
+  session_ =
+      Rosen::ExtensionSessionManager::GetInstance().RequestExtensionSession(
+          extensionSessionInfo);
+  CHECK_NULL_VOID(session_);
+  UpdateSessionConfig();
+  lifecycleListener_ =
+      std::make_shared<UIExtensionLifecycleListener>(AceType::WeakClaim(this));
+  session_->RegisterLifecycleListener(lifecycleListener_);
+  InitAllCallback();
 }
 
-bool SessionWrapperImpl::NotifyKeyEventAsync(const std::shared_ptr<OHOS::MMI::KeyEvent>& keyEvent, bool isPreIme)
-{
-    CHECK_NULL_RETURN(session_, false);
-    session_->TransferKeyEventAsync(keyEvent, isPreIme);
-    return true;
+void SessionWrapperImpl::UpdateSessionConfig() {
+  auto extConfig = session_->GetSystemConfig();
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto hostConfig = pipeline->GetKeyboardAnimationConfig();
+  extConfig.animationIn_ = {hostConfig.curveIn_.curveType_,
+                            hostConfig.curveIn_.curveParams_,
+                            hostConfig.curveIn_.duration_};
+  extConfig.animationOut_ = {hostConfig.curveOut_.curveType_,
+                             hostConfig.curveOut_.curveParams_,
+                             hostConfig.curveOut_.duration_};
+  session_->SetSystemConfig(extConfig);
 }
 
-bool SessionWrapperImpl::NotifyAxisEventSync(const std::shared_ptr<OHOS::MMI::AxisEvent>& axisEvent)
-{
+void SessionWrapperImpl::DestroySession() {
+  CHECK_NULL_VOID(session_);
+  UIEXT_LOGI("DestroySession, persistentid = %{public}d.",
+             session_->GetPersistentId());
+  session_->UnregisterLifecycleListener(lifecycleListener_);
+  session_ = nullptr;
+}
+
+bool SessionWrapperImpl::IsSessionValid() { return session_ != nullptr; }
+
+int32_t SessionWrapperImpl::GetSessionId() const {
+  return session_ ? session_->GetPersistentId() : 0;
+}
+
+const std::shared_ptr<AAFwk::Want> SessionWrapperImpl::GetWant() {
+  return session_ ? session_->GetSessionInfo().want : nullptr;
+}
+/************************************************ End: About session
+ * **************************************************/
+
+/************************************************ Begin: Synchronous interface
+ * for event notify ***********************/
+bool SessionWrapperImpl::NotifyFocusEventSync(bool isFocus) { return false; }
+bool SessionWrapperImpl::NotifyFocusStateSync(bool focusState) { return false; }
+
+bool SessionWrapperImpl::NotifyBackPressedSync() {
+  CHECK_NULL_RETURN(session_, false);
+  bool isConsumed = false;
+  session_->TransferBackPressedEventForConsumed(isConsumed);
+  UIEXT_LOGI("Back event notified to uiextension, persistentid = %{public}d "
+             "and %{public}s consumed.",
+             GetSessionId(), isConsumed ? "is" : "is not");
+  return isConsumed;
+}
+
+bool SessionWrapperImpl::NotifyPointerEventSync(
+    const std::shared_ptr<OHOS::MMI::PointerEvent> &pointerEvent) {
+  return false;
+}
+
+bool SessionWrapperImpl::NotifyKeyEventSync(
+    const std::shared_ptr<OHOS::MMI::KeyEvent> &keyEvent, bool isPreIme) {
+  CHECK_NULL_RETURN(session_, false);
+  bool isConsumed = false;
+  bool isTimeout = false;
+  session_->TransferKeyEventForConsumed(keyEvent, isConsumed, isTimeout,
+                                        isPreIme);
+  auto pattern = hostPattern_.Upgrade();
+  if (isTimeout && pattern) {
+    pattern->FireOnErrorCallback(ERROR_CODE_UIEXTENSION_EVENT_TIMEOUT,
+                                 EVENT_TIMEOUT_NAME, EVENT_TIMEOUT_MESSAGE);
     return false;
-}
-/************************************************ End: Synchronous interface for event notify *************************/
-
-/************************************************ Begin: Asynchronous interface for event notify **********************/
-bool SessionWrapperImpl::NotifyFocusEventAsync(bool isFocus)
-{
-    CHECK_NULL_RETURN(session_, false);
-    UIEXT_LOGI("Notify uiextension, persistentid = %{public}d to %{public}s the focus state.",
-        GetSessionId(), isFocus ? "paint" : "clear");
-    session_->TransferFocusActiveEvent(isFocus);
-    return true;
+  }
+  UIEXT_LOGI("Key event notified to uiextension, persistentid = %{public}d and "
+             "%{public}s consumed.",
+             GetSessionId(), isConsumed ? "is" : "is not");
+  return isConsumed;
 }
 
-bool SessionWrapperImpl::NotifyFocusStateAsync(bool focusState)
-{
-    CHECK_NULL_RETURN(session_, false);
-    UIEXT_LOGI("%{public}s state notified to uiextension, persistentid = %{public}d.",
-        focusState ? "focused" : "unfocused", GetSessionId());
-    session_->TransferFocusStateEvent(focusState);
-    return true;
+bool SessionWrapperImpl::NotifyKeyEventAsync(
+    const std::shared_ptr<OHOS::MMI::KeyEvent> &keyEvent, bool isPreIme) {
+  CHECK_NULL_RETURN(session_, false);
+  session_->TransferKeyEventAsync(keyEvent, isPreIme);
+  return true;
 }
 
-bool SessionWrapperImpl::NotifyBackPressedAsync()
-{
-    return false;
+bool SessionWrapperImpl::NotifyAxisEventSync(
+    const std::shared_ptr<OHOS::MMI::AxisEvent> &axisEvent) {
+  return false;
 }
-bool SessionWrapperImpl::NotifyPointerEventAsync(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent)
-{
-    if (session_ && pointerEvent) {
-        UIEXT_LOGD("Transfer pointer event with 'id = %{public}d' to uiextension, persistentid = %{public}d.",
-            pointerEvent->GetId(), GetSessionId());
-        session_->TransferPointerEvent(pointerEvent);
-    }
-    return false;
-}
-bool SessionWrapperImpl::NotifyKeyEventAsync(const std::shared_ptr<OHOS::MMI::KeyEvent>& keyEvent)
-{
-    if (session_ && keyEvent) {
-        UIEXT_LOGI("Transfer key event with 'id = %{public}d' to uiextension, persistentid = %{public}d.",
-            keyEvent->GetId(), GetSessionId());
-        session_->TransferKeyEvent(keyEvent);
-    }
-    return false;
-}
-bool SessionWrapperImpl::NotifyAxisEventAsync(const std::shared_ptr<OHOS::MMI::AxisEvent>& axisEvent)
-{
-    return false;
-}
-/************************************************ End: Asynchronous interface for event notify ************************/
+/************************************************ End: Synchronous interface for
+ * event notify *************************/
 
-/************************************************ Begin: The lifecycle interface **************************************/
+/************************************************ Begin: Asynchronous interface
+ * for event notify **********************/
+bool SessionWrapperImpl::NotifyFocusEventAsync(bool isFocus) {
+  CHECK_NULL_RETURN(session_, false);
+  UIEXT_LOGI("Notify uiextension, persistentid = %{public}d to %{public}s the "
+             "focus state.",
+             GetSessionId(), isFocus ? "paint" : "clear");
+  session_->TransferFocusActiveEvent(isFocus);
+  return true;
+}
+
+bool SessionWrapperImpl::NotifyFocusStateAsync(bool focusState) {
+  CHECK_NULL_RETURN(session_, false);
+  UIEXT_LOGI(
+      "%{public}s state notified to uiextension, persistentid = %{public}d.",
+      focusState ? "focused" : "unfocused", GetSessionId());
+  session_->TransferFocusStateEvent(focusState);
+  return true;
+}
+
+bool SessionWrapperImpl::NotifyBackPressedAsync() { return false; }
+bool SessionWrapperImpl::NotifyPointerEventAsync(
+    const std::shared_ptr<OHOS::MMI::PointerEvent> &pointerEvent) {
+  if (session_ && pointerEvent) {
+    UIEXT_LOGD("Transfer pointer event with 'id = %{public}d' to uiextension, "
+               "persistentid = %{public}d.",
+               pointerEvent->GetId(), GetSessionId());
+    session_->TransferPointerEvent(pointerEvent);
+  }
+  return false;
+}
+bool SessionWrapperImpl::NotifyKeyEventAsync(
+    const std::shared_ptr<OHOS::MMI::KeyEvent> &keyEvent) {
+  if (session_ && keyEvent) {
+    UIEXT_LOGI("Transfer key event with 'id = %{public}d' to uiextension, "
+               "persistentid = %{public}d.",
+               keyEvent->GetId(), GetSessionId());
+    session_->TransferKeyEvent(keyEvent);
+  }
+  return false;
+}
+bool SessionWrapperImpl::NotifyAxisEventAsync(
+    const std::shared_ptr<OHOS::MMI::AxisEvent> &axisEvent) {
+  return false;
+}
+/************************************************ End: Asynchronous interface
+ * for event notify ************************/
+
+/************************************************ Begin: The lifecycle interface
+ * **************************************/
 void SessionWrapperImpl::NotifyCreate() {}
 
-void SessionWrapperImpl::NotifyForeground()
-{
-    CHECK_NULL_VOID(session_);
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto hostWindowId = pipeline->GetFocusWindowId();
-    UIEXT_LOGI("NotifyForeground, persistentid = %{public}d.", session_->GetPersistentId());
-    Rosen::ExtensionSessionManager::GetInstance().RequestExtensionSessionActivation(
-        session_, hostWindowId, std::move(foregroundCallback_));
+void SessionWrapperImpl::NotifyForeground() {
+  CHECK_NULL_VOID(session_);
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto hostWindowId = pipeline->GetFocusWindowId();
+  UIEXT_LOGI("NotifyForeground, persistentid = %{public}d.",
+             session_->GetPersistentId());
+  Rosen::ExtensionSessionManager::GetInstance()
+      .RequestExtensionSessionActivation(session_, hostWindowId,
+                                         std::move(foregroundCallback_));
 }
 
-void SessionWrapperImpl::NotifyBackground()
-{
-    CHECK_NULL_VOID(session_);
-    UIEXT_LOGI("NotifyBackground, persistentid = %{public}d.", session_->GetPersistentId());
-    Rosen::ExtensionSessionManager::GetInstance().RequestExtensionSessionBackground(
-        session_, std::move(backgroundCallback_));
+void SessionWrapperImpl::NotifyBackground() {
+  CHECK_NULL_VOID(session_);
+  UIEXT_LOGI("NotifyBackground, persistentid = %{public}d.",
+             session_->GetPersistentId());
+  Rosen::ExtensionSessionManager::GetInstance()
+      .RequestExtensionSessionBackground(session_,
+                                         std::move(backgroundCallback_));
 }
-void SessionWrapperImpl::NotifyDestroy(bool isHandleError)
-{
-    CHECK_NULL_VOID(session_);
-    UIEXT_LOGI("NotifyDestroy, isHandleError = %{public}d, persistentid = %{public}d.",
-        isHandleError, session_->GetPersistentId());
-    if (isHandleError) {
-        Rosen::ExtensionSessionManager::GetInstance().RequestExtensionSessionDestruction(
-            session_, std::move(destructionCallback_));
-    } else {
-        Rosen::ExtensionSessionManager::GetInstance().RequestExtensionSessionDestruction(
-            session_, nullptr);
-    }
+void SessionWrapperImpl::NotifyDestroy(bool isHandleError) {
+  CHECK_NULL_VOID(session_);
+  UIEXT_LOGI(
+      "NotifyDestroy, isHandleError = %{public}d, persistentid = %{public}d.",
+      isHandleError, session_->GetPersistentId());
+  if (isHandleError) {
+    Rosen::ExtensionSessionManager::GetInstance()
+        .RequestExtensionSessionDestruction(session_,
+                                            std::move(destructionCallback_));
+  } else {
+    Rosen::ExtensionSessionManager::GetInstance()
+        .RequestExtensionSessionDestruction(session_, nullptr);
+  }
 }
 
 void SessionWrapperImpl::NotifyConfigurationUpdate() {}
-/************************************************ End: The lifecycle interface ****************************************/
+/************************************************ End: The lifecycle interface
+ * ****************************************/
 
-/************************************************ Begin: The interface for responsing provider ************************/
-void SessionWrapperImpl::OnConnect()
-{
-    int32_t callSessionId = GetSessionId();
-    taskExecutor_->PostTask(
-        [weak = hostPattern_, wrapperWeak = WeakClaim(this), callSessionId]() {
-            auto pattern = weak.Upgrade();
-            CHECK_NULL_VOID(pattern);
-            if (callSessionId != pattern->GetSessionId()) {
-                TAG_LOGW(AceLogTag::ACE_UIEXTENSIONCOMPONENT, "OnConnect: The callSessionId(%{public}d)"
-                        " is inconsistent with the curSession(%{public}d)",
-                    callSessionId, pattern->GetSessionId());
-            }
-            pattern->OnConnect();
-            auto wrapper = wrapperWeak.Upgrade();
-            CHECK_NULL_VOID(wrapper && wrapper->session_);
-            ContainerScope scope(wrapper->instanceId_);
-            if (auto hostWindowNode = WindowSceneHelper::FindWindowScene(pattern->GetHost())) {
-                auto hostNode = AceType::DynamicCast<FrameNode>(hostWindowNode);
-                CHECK_NULL_VOID(hostNode);
-                auto hostPattern = hostNode->GetPattern<SystemWindowScene>();
-                CHECK_NULL_VOID(hostPattern);
-                wrapper->session_->SetParentSession(hostPattern->GetSession());
-            }
-        },
-        TaskExecutor::TaskType::UI, "ArkUIUIExtensionSessionConnect");
+/************************************************ Begin: The interface for
+ * responsing provider ************************/
+void SessionWrapperImpl::OnConnect() {
+  int32_t callSessionId = GetSessionId();
+  taskExecutor_->PostTask(
+      [weak = hostPattern_, wrapperWeak = WeakClaim(this), callSessionId]() {
+        auto pattern = weak.Upgrade();
+        CHECK_NULL_VOID(pattern);
+        if (callSessionId != pattern->GetSessionId()) {
+          TAG_LOGW(AceLogTag::ACE_UIEXTENSIONCOMPONENT,
+                   "OnConnect: The callSessionId(%{public}d)"
+                   " is inconsistent with the curSession(%{public}d)",
+                   callSessionId, pattern->GetSessionId());
+        }
+        pattern->OnConnect();
+        auto wrapper = wrapperWeak.Upgrade();
+        CHECK_NULL_VOID(wrapper && wrapper->session_);
+        ContainerScope scope(wrapper->instanceId_);
+        if (auto hostWindowNode =
+                WindowSceneHelper::FindWindowScene(pattern->GetHost())) {
+          auto hostNode = AceType::DynamicCast<FrameNode>(hostWindowNode);
+          CHECK_NULL_VOID(hostNode);
+          auto hostPattern = hostNode->GetPattern<SystemWindowScene>();
+          CHECK_NULL_VOID(hostPattern);
+          wrapper->session_->SetParentSession(hostPattern->GetSession());
+        }
+      },
+      TaskExecutor::TaskType::UI, "ArkUIUIExtensionSessionConnect");
 }
 
-void SessionWrapperImpl::OnDisconnect(bool isAbnormal)
-{
-    int32_t callSessionId = GetSessionId();
-    taskExecutor_->PostTask(
-        [weak = hostPattern_, sessionType = sessionType_, isAbnormal, callSessionId]() {
-            auto pattern = weak.Upgrade();
-            CHECK_NULL_VOID(pattern);
-            if (callSessionId != pattern->GetSessionId()) {
-                TAG_LOGW(AceLogTag::ACE_UIEXTENSIONCOMPONENT, "OnDisconnect: The callSessionId(%{public}d)"
-                        " is inconsistent with the curSession(%{public}d)",
-                    callSessionId, pattern->GetSessionId());
-                return;
-            }
-            pattern->OnDisconnect(isAbnormal);
-            if (sessionType == SessionType::UI_EXTENSION_ABILITY && pattern->IsCompatibleOldVersion()) {
-                pattern->FireOnReleaseCallback(static_cast<int32_t>(isAbnormal));
-                return;
-            }
-            if (isAbnormal) {
-                pattern->FireOnErrorCallback(
-                    ERROR_CODE_UIEXTENSION_EXITED_ABNORMALLY, EXIT_ABNORMALLY_NAME, EXIT_ABNORMALLY_MESSAGE);
-            } else {
-                pattern->FireOnTerminatedCallback(0, nullptr);
-            }
-        },
-        TaskExecutor::TaskType::UI, "ArkUIUIExtensionSessionDisconnect");
+void SessionWrapperImpl::OnDisconnect(bool isAbnormal) {
+  int32_t callSessionId = GetSessionId();
+  taskExecutor_->PostTask(
+      [weak = hostPattern_, sessionType = sessionType_, isAbnormal,
+       callSessionId]() {
+        auto pattern = weak.Upgrade();
+        CHECK_NULL_VOID(pattern);
+        if (callSessionId != pattern->GetSessionId()) {
+          TAG_LOGW(AceLogTag::ACE_UIEXTENSIONCOMPONENT,
+                   "OnDisconnect: The callSessionId(%{public}d)"
+                   " is inconsistent with the curSession(%{public}d)",
+                   callSessionId, pattern->GetSessionId());
+          return;
+        }
+        pattern->OnDisconnect(isAbnormal);
+        if (sessionType == SessionType::UI_EXTENSION_ABILITY &&
+            pattern->IsCompatibleOldVersion()) {
+          pattern->FireOnReleaseCallback(static_cast<int32_t>(isAbnormal));
+          return;
+        }
+        if (isAbnormal) {
+          pattern->FireOnErrorCallback(ERROR_CODE_UIEXTENSION_EXITED_ABNORMALLY,
+                                       EXIT_ABNORMALLY_NAME,
+                                       EXIT_ABNORMALLY_MESSAGE);
+        } else {
+          pattern->FireOnTerminatedCallback(0, nullptr);
+        }
+      },
+      TaskExecutor::TaskType::UI, "ArkUIUIExtensionSessionDisconnect");
 }
 
-void SessionWrapperImpl::OnExtensionTimeout(int32_t /* errorCode */)
-{
-    int32_t callSessionId = GetSessionId();
-    taskExecutor_->PostTask(
-        [weak = hostPattern_, callSessionId]() {
-            auto pattern = weak.Upgrade();
-            CHECK_NULL_VOID(pattern);
-            if (callSessionId != pattern->GetSessionId()) {
-                TAG_LOGW(AceLogTag::ACE_UIEXTENSIONCOMPONENT, "OnExtensionTimeout: The callSessionId(%{public}d)"
-                        " is inconsistent with the curSession(%{public}d)",
-                    callSessionId, pattern->GetSessionId());
-            }
-            pattern->FireOnErrorCallback(
-                ERROR_CODE_UIEXTENSION_LIFECYCLE_TIMEOUT, LIFECYCLE_TIMEOUT_NAME, LIFECYCLE_TIMEOUT_MESSAGE);
-        },
-        TaskExecutor::TaskType::UI, "ArkUIUIExtensionTimeout");
+void SessionWrapperImpl::OnExtensionTimeout(int32_t /* errorCode */) {
+  int32_t callSessionId = GetSessionId();
+  taskExecutor_->PostTask(
+      [weak = hostPattern_, callSessionId]() {
+        auto pattern = weak.Upgrade();
+        CHECK_NULL_VOID(pattern);
+        if (callSessionId != pattern->GetSessionId()) {
+          TAG_LOGW(AceLogTag::ACE_UIEXTENSIONCOMPONENT,
+                   "OnExtensionTimeout: The callSessionId(%{public}d)"
+                   " is inconsistent with the curSession(%{public}d)",
+                   callSessionId, pattern->GetSessionId());
+        }
+        pattern->FireOnErrorCallback(ERROR_CODE_UIEXTENSION_LIFECYCLE_TIMEOUT,
+                                     LIFECYCLE_TIMEOUT_NAME,
+                                     LIFECYCLE_TIMEOUT_MESSAGE);
+      },
+      TaskExecutor::TaskType::UI, "ArkUIUIExtensionTimeout");
 }
 
-void SessionWrapperImpl::OnAccessibilityEvent(const Accessibility::AccessibilityEventInfo& info, int64_t offset)
-{
-    int32_t callSessionId = GetSessionId();
-    taskExecutor_->PostTask(
-        [weak = hostPattern_, info, offset, callSessionId]() {
-            auto pattern = weak.Upgrade();
-            CHECK_NULL_VOID(pattern);
-            if (callSessionId != pattern->GetSessionId()) {
-                TAG_LOGW(AceLogTag::ACE_UIEXTENSIONCOMPONENT, "OnAccessibilityEvent: The callSessionId(%{public}d)"
-                        " is inconsistent with the curSession(%{public}d)",
-                    callSessionId, pattern->GetSessionId());
-            }
-            pattern->OnAccessibilityEvent(info, offset);
-        },
-        TaskExecutor::TaskType::UI, "ArkUIUIExtensionAccessibilityEvent");
+void SessionWrapperImpl::OnAccessibilityEvent(
+    const Accessibility::AccessibilityEventInfo &info, int64_t offset) {
+  int32_t callSessionId = GetSessionId();
+  taskExecutor_->PostTask(
+      [weak = hostPattern_, info, offset, callSessionId]() {
+        auto pattern = weak.Upgrade();
+        CHECK_NULL_VOID(pattern);
+        if (callSessionId != pattern->GetSessionId()) {
+          TAG_LOGW(AceLogTag::ACE_UIEXTENSIONCOMPONENT,
+                   "OnAccessibilityEvent: The callSessionId(%{public}d)"
+                   " is inconsistent with the curSession(%{public}d)",
+                   callSessionId, pattern->GetSessionId());
+        }
+        pattern->OnAccessibilityEvent(info, offset);
+      },
+      TaskExecutor::TaskType::UI, "ArkUIUIExtensionAccessibilityEvent");
 }
-/************************************************** End: The interface for responsing provider ************************/
+/************************************************** End: The interface for
+ * responsing provider ************************/
 
-/************************************************ Begin: The interface about the accessibility ************************/
-void SessionWrapperImpl::TransferAccessibilityHoverEvent(float pointX, float pointY, int32_t sourceType,
-    int32_t eventType, int64_t timeMs)
-{
-    CHECK_NULL_VOID(session_);
-    session_->TransferAccessibilityHoverEvent(pointX, pointY, sourceType, eventType, timeMs);
+/************************************************ Begin: The interface about the
+ * accessibility ************************/
+void SessionWrapperImpl::TransferAccessibilityHoverEvent(float pointX,
+                                                         float pointY,
+                                                         int32_t sourceType,
+                                                         int32_t eventType,
+                                                         int64_t timeMs) {
+  CHECK_NULL_VOID(session_);
+  session_->TransferAccessibilityHoverEvent(pointX, pointY, sourceType,
+                                            eventType, timeMs);
 }
 
 void SessionWrapperImpl::TransferAccessibilityChildTreeRegister(
-    uint32_t windowId, int32_t treeId, int64_t accessibilityId)
-{
-    CHECK_NULL_VOID(session_);
-    session_->TransferAccessibilityChildTreeRegister(windowId, treeId, accessibilityId);
+    uint32_t windowId, int32_t treeId, int64_t accessibilityId) {
+  CHECK_NULL_VOID(session_);
+  session_->TransferAccessibilityChildTreeRegister(windowId, treeId,
+                                                   accessibilityId);
 }
 
-void SessionWrapperImpl::TransferAccessibilityChildTreeDeregister()
-{
-    CHECK_NULL_VOID(session_);
-    session_->TransferAccessibilityChildTreeUnregister();
+void SessionWrapperImpl::TransferAccessibilityChildTreeDeregister() {
+  CHECK_NULL_VOID(session_);
+  session_->TransferAccessibilityChildTreeUnregister();
 }
 
 void SessionWrapperImpl::TransferAccessibilityDumpChildInfo(
-    const std::vector<std::string>& params, std::vector<std::string>& info)
-{
-    CHECK_NULL_VOID(session_);
-    session_->TransferAccessibilityDumpChildInfo(params, info);
+    const std::vector<std::string> &params, std::vector<std::string> &info) {
+  CHECK_NULL_VOID(session_);
+  session_->TransferAccessibilityDumpChildInfo(params, info);
 }
-/************************************************ End: The interface about the accessibility **************************/
+/************************************************ End: The interface about the
+ * accessibility **************************/
 
-/***************************** Begin: The interface to control the display area and the avoid area ********************/
-std::shared_ptr<Rosen::RSSurfaceNode> SessionWrapperImpl::GetSurfaceNode() const
-{
-    return session_ ? session_->GetSurfaceNode() : nullptr;
+/***************************** Begin: The interface to control the display area
+ * and the avoid area ********************/
+std::shared_ptr<Rosen::RSSurfaceNode>
+SessionWrapperImpl::GetSurfaceNode() const {
+  return session_ ? session_->GetSurfaceNode() : nullptr;
 }
 
-void SessionWrapperImpl::NotifyDisplayArea(const RectF& displayArea)
-{
-    CHECK_NULL_VOID(session_);
-    ContainerScope scope(instanceId_);
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto curWindow = pipeline->GetCurrentWindowRect();
-    displayArea_ = displayArea + OffsetF(curWindow.Left(), curWindow.Top());
-    UIEXT_LOGI("Display area with '%{public}s' notified to uiextension, persistentid = %{public}d.",
-        displayArea_.ToString().c_str(), GetSessionId());
-    std::shared_ptr<Rosen::RSTransaction> transaction;
-    auto parentSession = session_->GetParentSession();
-    auto reason = parentSession ? parentSession->GetSizeChangeReason() : session_->GetSizeChangeReason();
-    auto persistentId = parentSession ? parentSession->GetPersistentId() : session_->GetPersistentId();
-    ACE_SCOPED_TRACE("NotifyDisplayArea id: %d, reason [%d], displayArea [%s]",
-        persistentId, reason, displayArea_.ToString().c_str());
-    UIEXT_LOGD("NotifyDisplayArea id: %{public}d, reason = %{public}d", persistentId, reason);
-    if (reason == Rosen::SizeChangeReason::ROTATION) {
-        if (transaction_.lock()) {
-            transaction = transaction_.lock();
-            transaction_.reset();
-        } else if (auto transactionController = Rosen::RSSyncTransactionController::GetInstance()) {
-            transaction = transactionController->GetRSTransaction();
-        }
-        if (transaction && parentSession) {
-            transaction->SetDuration(pipeline->GetSyncAnimationOption().GetDuration());
-        }
+void SessionWrapperImpl::NotifyDisplayArea(const RectF &displayArea) {
+  CHECK_NULL_VOID(session_);
+  ContainerScope scope(instanceId_);
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto curWindow = pipeline->GetCurrentWindowRect();
+  displayArea_ = displayArea + OffsetF(curWindow.Left(), curWindow.Top());
+  UIEXT_LOGI("Display area with '%{public}s' notified to uiextension, "
+             "persistentid = %{public}d.",
+             displayArea_.ToString().c_str(), GetSessionId());
+  std::shared_ptr<Rosen::RSTransaction> transaction;
+  auto parentSession = session_->GetParentSession();
+  auto reason = parentSession ? parentSession->GetSizeChangeReason()
+                              : session_->GetSizeChangeReason();
+  auto persistentId = parentSession ? parentSession->GetPersistentId()
+                                    : session_->GetPersistentId();
+  ACE_SCOPED_TRACE("NotifyDisplayArea id: %d, reason [%d], displayArea [%s]",
+                   persistentId, reason, displayArea_.ToString().c_str());
+  UIEXT_LOGD("NotifyDisplayArea id: %{public}d, reason = %{public}d",
+             persistentId, reason);
+  if (reason == Rosen::SizeChangeReason::ROTATION) {
+    if (transaction_.lock()) {
+      transaction = transaction_.lock();
+      transaction_.reset();
+    } else if (auto transactionController =
+                   Rosen::RSSyncTransactionController::GetInstance()) {
+      transaction = transactionController->GetRSTransaction();
     }
-    session_->UpdateRect({ std::round(displayArea_.Left()), std::round(displayArea_.Top()),
-        std::round(displayArea_.Width()), std::round(displayArea_.Height()) }, reason, transaction);
+    if (transaction && parentSession) {
+      transaction->SetDuration(
+          pipeline->GetSyncAnimationOption().GetDuration());
+    }
+  }
+  session_->UpdateRect(
+      {std::round(displayArea_.Left()), std::round(displayArea_.Top()),
+       std::round(displayArea_.Width()), std::round(displayArea_.Height())},
+      reason, transaction);
 }
 
 void SessionWrapperImpl::NotifySizeChangeReason(
-    WindowSizeChangeReason type, const std::shared_ptr<Rosen::RSTransaction>& rsTransaction)
-{
-    CHECK_NULL_VOID(session_);
-    auto reason = static_cast<Rosen::SizeChangeReason>(type);
-    session_->UpdateSizeChangeReason(reason);
-    if (rsTransaction && (type == WindowSizeChangeReason::ROTATION)) {
-        transaction_ = rsTransaction;
+    WindowSizeChangeReason type,
+    const std::shared_ptr<Rosen::RSTransaction> &rsTransaction) {
+  CHECK_NULL_VOID(session_);
+  auto reason = static_cast<Rosen::SizeChangeReason>(type);
+  session_->UpdateSizeChangeReason(reason);
+  if (rsTransaction && (type == WindowSizeChangeReason::ROTATION)) {
+    transaction_ = rsTransaction;
+  }
+}
+
+void SessionWrapperImpl::NotifyOriginAvoidArea(
+    const Rosen::AvoidArea &avoidArea, uint32_t type) const {
+  CHECK_NULL_VOID(session_);
+  UIEXT_LOGD("The avoid area is notified to the provider.");
+  session_->UpdateAvoidArea(sptr<Rosen::AvoidArea>::MakeSptr(avoidArea),
+                            static_cast<Rosen::AvoidAreaType>(type));
+}
+
+bool SessionWrapperImpl::NotifyOccupiedAreaChangeInfo(
+    sptr<Rosen::OccupiedAreaChangeInfo> info) const {
+  CHECK_NULL_RETURN(session_, false);
+  CHECK_NULL_RETURN(info, false);
+  CHECK_NULL_RETURN(isNotifyOccupiedAreaChange_, false);
+  int32_t keyboardHeight = static_cast<int32_t>(info->rect_.height_);
+  if (keyboardHeight > 0) {
+    ContainerScope scope(instanceId_);
+    auto pipeline = PipelineBase::GetCurrentContext();
+    CHECK_NULL_RETURN(pipeline, false);
+    auto curWindow = pipeline->GetCurrentWindowRect();
+    UIEXT_LOGD("keyboardHeight = %{public}d, CurWindow = %{public}s, "
+               "displayArea_ = %{public}s.",
+               keyboardHeight, curWindow.ToString().c_str(),
+               displayArea_.ToString().c_str());
+    if (curWindow.Bottom() >= displayArea_.Bottom()) {
+      int32_t spaceWindow =
+          std::max(curWindow.Bottom() - displayArea_.Bottom(), 0.0);
+      keyboardHeight =
+          static_cast<int32_t>(std::max(keyboardHeight - spaceWindow, 0));
+    } else {
+      keyboardHeight =
+          keyboardHeight + (displayArea_.Bottom() - curWindow.Bottom());
     }
+  }
+  info->rect_.height_ = static_cast<uint32_t>(keyboardHeight);
+  UIEXT_LOGI("Occcupied area with 'keyboardHeight = %{public}d' notified to "
+             "uiextension, persistentid = %{public}d.",
+             keyboardHeight, GetSessionId());
+  session_->NotifyOccupiedAreaChangeInfo(info);
+  return true;
 }
 
-void SessionWrapperImpl::NotifyOriginAvoidArea(const Rosen::AvoidArea& avoidArea, uint32_t type) const
-{
-    CHECK_NULL_VOID(session_);
-    UIEXT_LOGD("The avoid area is notified to the provider.");
-    session_->UpdateAvoidArea(sptr<Rosen::AvoidArea>::MakeSptr(avoidArea), static_cast<Rosen::AvoidAreaType>(type));
+void SessionWrapperImpl::SetDensityDpiImpl(bool isDensityDpi) {
+  CHECK_NULL_VOID(session_);
+  if (isDensityDpi) {
+    float density = PipelineBase::GetCurrentDensity();
+    session_->NotifyDensityFollowHost(isDensityDpi, density);
+  }
+}
+/***************************** End: The interface to control the display area
+ * and the avoid area **********************/
+
+/************************************************ Begin: The interface to send
+ * the data for ArkTS *********************/
+void SessionWrapperImpl::SendDataAsync(const AAFwk::WantParams &params) const {
+  UIEXT_LOGD("The data is asynchronously send and the session is %{public}s",
+             session_ ? "valid" : "invalid");
+  CHECK_NULL_VOID(session_);
+  session_->TransferComponentData(params);
 }
 
-bool SessionWrapperImpl::NotifyOccupiedAreaChangeInfo(sptr<Rosen::OccupiedAreaChangeInfo> info) const
-{
-    CHECK_NULL_RETURN(session_, false);
-    CHECK_NULL_RETURN(info, false);
-    CHECK_NULL_RETURN(isNotifyOccupiedAreaChange_, false);
-    int32_t keyboardHeight = static_cast<int32_t>(info->rect_.height_);
-    if (keyboardHeight > 0) {
-        ContainerScope scope(instanceId_);
-        auto pipeline = PipelineBase::GetCurrentContext();
-        CHECK_NULL_RETURN(pipeline, false);
-        auto curWindow = pipeline->GetCurrentWindowRect();
-        UIEXT_LOGD("keyboardHeight = %{public}d, CurWindow = %{public}s, displayArea_ = %{public}s.",
-            keyboardHeight, curWindow.ToString().c_str(), displayArea_.ToString().c_str());
-        if (curWindow.Bottom() >= displayArea_.Bottom()) {
-            int32_t spaceWindow = std::max(curWindow.Bottom() - displayArea_.Bottom(), 0.0);
-            keyboardHeight = static_cast<int32_t>(std::max(keyboardHeight - spaceWindow, 0));
-        } else {
-            keyboardHeight = keyboardHeight + (displayArea_.Bottom() - curWindow.Bottom());
-        }
-    }
-    info->rect_.height_ = static_cast<uint32_t>(keyboardHeight);
-    UIEXT_LOGI("Occcupied area with 'keyboardHeight = %{public}d' notified to uiextension, persistentid = %{public}d.",
-        keyboardHeight, GetSessionId());
-    session_->NotifyOccupiedAreaChangeInfo(info);
-    return true;
+int32_t
+SessionWrapperImpl::SendDataSync(const AAFwk::WantParams &wantParams,
+                                 AAFwk::WantParams &reWantParams) const {
+  UIEXT_LOGD("The data is synchronously send and the session is %{public}s",
+             session_ ? "valid" : "invalid");
+  Rosen::WSErrorCode transferCode =
+      Rosen::WSErrorCode::WS_ERROR_TRANSFER_DATA_FAILED;
+  if (session_) {
+    transferCode =
+        session_->TransferComponentDataSync(wantParams, reWantParams);
+  }
+  return static_cast<int32_t>(transferCode);
 }
-
-void SessionWrapperImpl::SetDensityDpiImpl(bool isDensityDpi)
-{
-    CHECK_NULL_VOID(session_);
-    if (isDensityDpi) {
-        float density = PipelineBase::GetCurrentDensity();
-        session_->NotifyDensityFollowHost(isDensityDpi, density);
-    }
-}
-/***************************** End: The interface to control the display area and the avoid area **********************/
-
-/************************************************ Begin: The interface to send the data for ArkTS *********************/
-void SessionWrapperImpl::SendDataAsync(const AAFwk::WantParams& params) const
-{
-    UIEXT_LOGD("The data is asynchronously send and the session is %{public}s", session_ ? "valid" : "invalid");
-    CHECK_NULL_VOID(session_);
-    session_->TransferComponentData(params);
-}
-
-int32_t SessionWrapperImpl::SendDataSync(const AAFwk::WantParams& wantParams, AAFwk::WantParams& reWantParams) const
-{
-    UIEXT_LOGD("The data is synchronously send and the session is %{public}s", session_ ? "valid" : "invalid");
-    Rosen::WSErrorCode transferCode = Rosen::WSErrorCode::WS_ERROR_TRANSFER_DATA_FAILED;
-    if (session_) {
-        transferCode = session_->TransferComponentDataSync(wantParams, reWantParams);
-    }
-    return static_cast<int32_t>(transferCode);
-}
-/************************************************ End: The interface to send the data for ArkTS ***********************/
+/************************************************ End: The interface to send the
+ * data for ArkTS ***********************/
 } // namespace OHOS::Ace::NG

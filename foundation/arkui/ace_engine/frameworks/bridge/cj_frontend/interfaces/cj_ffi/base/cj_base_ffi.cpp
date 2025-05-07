@@ -20,8 +20,7 @@
 using namespace OHOS::Ace::Framework;
 
 extern "C" {
-void* FfiOHOSBaseGetUISchedulerHandle()
-{
-    return CJRuntimeDelegate::GetInstance()->GetUIScheduler();
+void *FfiOHOSBaseGetUISchedulerHandle() {
+  return CJRuntimeDelegate::GetInstance()->GetUIScheduler();
 }
 }

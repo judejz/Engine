@@ -24,12 +24,12 @@ namespace OHOS::Ace::Platform {
 
 class AceEnvJni {
 public:
-    AceEnvJni() = delete;
-    ~AceEnvJni() = delete;
+  AceEnvJni() = delete;
+  ~AceEnvJni() = delete;
 
-    static bool SetThreadInfo(int32_t threadId);
+  static bool SetThreadInfo(int32_t threadId);
 };
 
-}
+} // namespace OHOS::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_ACE_ENV_JNI_H

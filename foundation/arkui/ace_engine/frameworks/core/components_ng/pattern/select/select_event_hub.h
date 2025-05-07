@@ -22,56 +22,43 @@
 
 namespace OHOS::Ace::NG {
 
-using SelectEvent = std::function<void(int32_t, const std::string&)>;
+using SelectEvent = std::function<void(int32_t, const std::string &)>;
 using SelectChangeEvent = std::function<void(int32_t)>;
-using ValueChangeEvent = std::function<void(const std::string&)>;
+using ValueChangeEvent = std::function<void(const std::string &)>;
 
 class SelectEventHub : public EventHub {
-    DECLARE_ACE_TYPE(SelectEventHub, EventHub)
+  DECLARE_ACE_TYPE(SelectEventHub, EventHub)
 public:
-    SelectEventHub() = default;
+  SelectEventHub() = default;
 
-    ~SelectEventHub() override = default;
+  ~SelectEventHub() override = default;
 
-    void SetSelectEvent(SelectEvent&& onSelect)
-    {
-        onSelect_ = std::move(onSelect);
-    }
+  void SetSelectEvent(SelectEvent &&onSelect) {
+    onSelect_ = std::move(onSelect);
+  }
 
-    const SelectEvent& GetSelectEvent()
-    {
-        return onSelect_;
-    }
+  const SelectEvent &GetSelectEvent() { return onSelect_; }
 
-    void SetSelectChangeEvent(SelectChangeEvent&& selectChangeEvent)
-    {
-        selectChangeEvent_ = std::move(selectChangeEvent);
-    }
+  void SetSelectChangeEvent(SelectChangeEvent &&selectChangeEvent) {
+    selectChangeEvent_ = std::move(selectChangeEvent);
+  }
 
-    const SelectChangeEvent& GetSelectChangeEvent()
-    {
-        return selectChangeEvent_;
-    }
+  const SelectChangeEvent &GetSelectChangeEvent() { return selectChangeEvent_; }
 
-    void SetValueChangeEvent(ValueChangeEvent&& valueChangeEvent)
-    {
-        valueChangeEvent_ = std::move(valueChangeEvent);
-    }
+  void SetValueChangeEvent(ValueChangeEvent &&valueChangeEvent) {
+    valueChangeEvent_ = std::move(valueChangeEvent);
+  }
 
-    const ValueChangeEvent& GetValueChangeEvent()
-    {
-        return valueChangeEvent_;
-    }
+  const ValueChangeEvent &GetValueChangeEvent() { return valueChangeEvent_; }
 
 private:
-    SelectEvent onSelect_;
-    SelectChangeEvent selectChangeEvent_;
-    ValueChangeEvent valueChangeEvent_;
+  SelectEvent onSelect_;
+  SelectChangeEvent selectChangeEvent_;
+  ValueChangeEvent valueChangeEvent_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SelectEventHub);
+  ACE_DISALLOW_COPY_AND_MOVE(SelectEventHub);
 };
 
 } // namespace OHOS::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SELECT_SELECT_EVENT_HUB_H
- 

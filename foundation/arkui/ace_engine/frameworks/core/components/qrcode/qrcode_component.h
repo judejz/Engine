@@ -18,42 +18,42 @@
 
 #include "base/geometry/dimension.h"
 #include "core/components/common/layout/constants.h"
-#include "core/pipeline/base/sole_child_component.h"
 #include "core/components/declaration/qrcode/qrcode_declaration.h"
+#include "core/pipeline/base/sole_child_component.h"
 
 namespace OHOS::Ace {
 
 class ACE_EXPORT QrcodeComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(QrcodeComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(QrcodeComponent, SoleChildComponent);
 
 public:
-    QrcodeComponent();
-    ~QrcodeComponent() override = default;
+  QrcodeComponent();
+  ~QrcodeComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    const std::string& GetValue() const;
-    const Color& GetBackgroundColor() const;
-    const Color& GetQrcodeColor() const;
-    QrcodeType GetType() const;
-    const Dimension& GetQrcodeWidth() const;
-    const Dimension& GetQrcodeHeight() const;
-    bool IsWidthDefined() const;
-    bool IsHeightDefined() const;
-    void SetValue(const std::string& value);
-    void SetBackgroundColor(const Color& backgroundColor);
-    void SetQrcodeColor(const Color& qrcodeColor);
-    void SetQrcodeType(QrcodeType qrcodeType);
-    void SetQrcodeWidth(const Dimension& qrcodeWidth);
-    void SetQrcodeHeight(const Dimension& qrcodeHeight);
-    void SetWidthDefined(bool isWidthDefined);
-    void SetHeightDefined(bool isHeightDefined);
+  const std::string &GetValue() const;
+  const Color &GetBackgroundColor() const;
+  const Color &GetQrcodeColor() const;
+  QrcodeType GetType() const;
+  const Dimension &GetQrcodeWidth() const;
+  const Dimension &GetQrcodeHeight() const;
+  bool IsWidthDefined() const;
+  bool IsHeightDefined() const;
+  void SetValue(const std::string &value);
+  void SetBackgroundColor(const Color &backgroundColor);
+  void SetQrcodeColor(const Color &qrcodeColor);
+  void SetQrcodeType(QrcodeType qrcodeType);
+  void SetQrcodeWidth(const Dimension &qrcodeWidth);
+  void SetQrcodeHeight(const Dimension &qrcodeHeight);
+  void SetWidthDefined(bool isWidthDefined);
+  void SetHeightDefined(bool isHeightDefined);
 
-    void SetDeclaration(const RefPtr<QrcodeDeclaration>& declaration);
+  void SetDeclaration(const RefPtr<QrcodeDeclaration> &declaration);
 
 private:
-    RefPtr<QrcodeDeclaration> declaration_;
+  RefPtr<QrcodeDeclaration> declaration_;
 };
 
 } // namespace OHOS::Ace

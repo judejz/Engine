@@ -20,77 +20,82 @@ using namespace testing::ext;
 namespace OHOS::Ace::NG {
 class SequencedRecognizerTestNg : public GesturesCommonTestNg {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
 };
 
-void SequencedRecognizerTestNg::SetUpTestSuite()
-{
-    MockPipelineContext::SetUp();
+void SequencedRecognizerTestNg::SetUpTestSuite() {
+  MockPipelineContext::SetUp();
 }
 
-void SequencedRecognizerTestNg::TearDownTestSuite()
-{
-    MockPipelineContext::TearDown();
+void SequencedRecognizerTestNg::TearDownTestSuite() {
+  MockPipelineContext::TearDown();
 }
 
 /**
  * @tc.name: SequencedRecognizerBatchAdjudicateTest001
- * @tc.desc: Test SequencedRecognizer function: BatchAdjudicate, and GestureDisposal
+ * @tc.desc: Test SequencedRecognizer function: BatchAdjudicate, and
+ * GestureDisposal
  * @tc.type: FUNC
  */
-HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerBatchAdjudicateTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create SequencedRecognizer.
-     */
-    std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
-    SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
-    RefPtr<ClickRecognizer> clickRecognizerPtr = AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
+HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerBatchAdjudicateTest001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create SequencedRecognizer.
+   */
+  std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
+  SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
+  RefPtr<ClickRecognizer> clickRecognizerPtr =
+      AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
 
-    /**
-     * @tc.steps: step2. call GestureDisposal function and compare result.
-     * @tc.steps: case1: disposal: ACCEPT, refereeState: SUCCEED
-     * @tc.expected: step2. result equals.
-     */
-    clickRecognizerPtr->refereeState_ = RefereeState::PENDING;
-    sequencedRecognizer.refereeState_ = RefereeState::PENDING;
-    sequencedRecognizer.currentIndex_ = -9;
-    sequencedRecognizer.BatchAdjudicate(clickRecognizerPtr, GestureDisposal::ACCEPT);
-    EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::SUCCEED);
+  /**
+   * @tc.steps: step2. call GestureDisposal function and compare result.
+   * @tc.steps: case1: disposal: ACCEPT, refereeState: SUCCEED
+   * @tc.expected: step2. result equals.
+   */
+  clickRecognizerPtr->refereeState_ = RefereeState::PENDING;
+  sequencedRecognizer.refereeState_ = RefereeState::PENDING;
+  sequencedRecognizer.currentIndex_ = -9;
+  sequencedRecognizer.BatchAdjudicate(clickRecognizerPtr,
+                                      GestureDisposal::ACCEPT);
+  EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::SUCCEED);
 
-    /**
-     * @tc.steps: step2. call GestureDisposal function and compare result.
-     * @tc.steps: case2: disposal: ACCEPT, refereeState: PENDING, currentIndex = 0
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.refereeState_ = RefereeState::PENDING;
-    clickRecognizerPtr->refereeState_ = RefereeState::PENDING;
-    sequencedRecognizer.currentIndex_ = -10;
-    sequencedRecognizer.BatchAdjudicate(clickRecognizerPtr, GestureDisposal::ACCEPT);
-    EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::SUCCEED);
+  /**
+   * @tc.steps: step2. call GestureDisposal function and compare result.
+   * @tc.steps: case2: disposal: ACCEPT, refereeState: PENDING, currentIndex = 0
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.refereeState_ = RefereeState::PENDING;
+  clickRecognizerPtr->refereeState_ = RefereeState::PENDING;
+  sequencedRecognizer.currentIndex_ = -10;
+  sequencedRecognizer.BatchAdjudicate(clickRecognizerPtr,
+                                      GestureDisposal::ACCEPT);
+  EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::SUCCEED);
 
-    /**
-     * @tc.steps: step2. call GestureDisposal function and compare result.
-     * @tc.steps: case3: disposal: REJECT, refereeState: FAIL
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.refereeState_ = RefereeState::FAIL;
-    clickRecognizerPtr->refereeState_ = RefereeState::PENDING;
-    sequencedRecognizer.currentIndex_ = -9;
-    sequencedRecognizer.BatchAdjudicate(clickRecognizerPtr, GestureDisposal::REJECT);
-    EXPECT_NE(clickRecognizerPtr->refereeState_, RefereeState::PENDING);
+  /**
+   * @tc.steps: step2. call GestureDisposal function and compare result.
+   * @tc.steps: case3: disposal: REJECT, refereeState: FAIL
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.refereeState_ = RefereeState::FAIL;
+  clickRecognizerPtr->refereeState_ = RefereeState::PENDING;
+  sequencedRecognizer.currentIndex_ = -9;
+  sequencedRecognizer.BatchAdjudicate(clickRecognizerPtr,
+                                      GestureDisposal::REJECT);
+  EXPECT_NE(clickRecognizerPtr->refereeState_, RefereeState::PENDING);
 
-    /**
-     * @tc.steps: step2. call GestureDisposal function and compare result.
-     * @tc.steps: case4: disposal: REJECT, refereeState: SUCCESS, refereeState_ = FAIL
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.refereeState_ = RefereeState::FAIL;
-    clickRecognizerPtr->refereeState_ = RefereeState::PENDING;
-    sequencedRecognizer.currentIndex_ = -10;
-    sequencedRecognizer.BatchAdjudicate(clickRecognizerPtr, GestureDisposal::REJECT);
-    EXPECT_NE(clickRecognizerPtr->refereeState_, RefereeState::PENDING);
+  /**
+   * @tc.steps: step2. call GestureDisposal function and compare result.
+   * @tc.steps: case4: disposal: REJECT, refereeState: SUCCESS, refereeState_ =
+   * FAIL
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.refereeState_ = RefereeState::FAIL;
+  clickRecognizerPtr->refereeState_ = RefereeState::PENDING;
+  sequencedRecognizer.currentIndex_ = -10;
+  sequencedRecognizer.BatchAdjudicate(clickRecognizerPtr,
+                                      GestureDisposal::REJECT);
+  EXPECT_NE(clickRecognizerPtr->refereeState_, RefereeState::PENDING);
 }
 
 /**
@@ -98,42 +103,43 @@ HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerBatchAdjudicateTest001, T
  * @tc.desc: Test SequencedRecognizer function: OnAccepted
  * @tc.type: FUNC
  */
-HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create SequencedRecognizer.
-     */
-    std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
-    SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
+HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create SequencedRecognizer.
+   */
+  std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
+  SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
 
-    /**
-     * @tc.steps: step2. call OnAccepted function and compare result.
-     * @tc.steps: case1: recognizers_ is empty
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.OnAccepted();
-    EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::SUCCEED);
+  /**
+   * @tc.steps: step2. call OnAccepted function and compare result.
+   * @tc.steps: case1: recognizers_ is empty
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.OnAccepted();
+  EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::SUCCEED);
 
-    /**
-     * @tc.steps: step2. call OnAccepted function and compare result.
-     * @tc.steps: case2: recognizers_ is not empty, have nullptr
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.recognizers_.push_back(nullptr);
-    sequencedRecognizer.OnAccepted();
-    EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::SUCCEED);
+  /**
+   * @tc.steps: step2. call OnAccepted function and compare result.
+   * @tc.steps: case2: recognizers_ is not empty, have nullptr
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.recognizers_.push_back(nullptr);
+  sequencedRecognizer.OnAccepted();
+  EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::SUCCEED);
 
-    /**
-     * @tc.steps: step2. call OnAccepted function and compare result.
-     * @tc.steps: case3: recognizers_ is not empty, have click ptr
-     * @tc.expected: step2. result equals.
-     */
-    RefPtr<ClickRecognizer> clickRecognizerPtr = AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
-    sequencedRecognizer.OnAccepted();
-    EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::SUCCEED);
-    EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::SUCCEED);
+  /**
+   * @tc.steps: step2. call OnAccepted function and compare result.
+   * @tc.steps: case3: recognizers_ is not empty, have click ptr
+   * @tc.expected: step2. result equals.
+   */
+  RefPtr<ClickRecognizer> clickRecognizerPtr =
+      AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
+  sequencedRecognizer.OnAccepted();
+  EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::SUCCEED);
+  EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::SUCCEED);
 }
 
 /**
@@ -141,44 +147,45 @@ HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest001, TestSize.Level1)
  * @tc.desc: Test SequencedRecognizer function: OnRejected
  * @tc.type: FUNC
  */
-HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create SequencedRecognizer.
-     */
-    std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
-    SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
+HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest002,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create SequencedRecognizer.
+   */
+  std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
+  SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
 
-    /**
-     * @tc.steps: step2. call OnRejected function and compare result.
-     * @tc.steps: case1: recognizers_ is empty
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.OnRejected();
-    EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::FAIL);
+  /**
+   * @tc.steps: step2. call OnRejected function and compare result.
+   * @tc.steps: case1: recognizers_ is empty
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.OnRejected();
+  EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::FAIL);
 
-    /**
-     * @tc.steps: step2. call OnRejected function and compare result.
-     * @tc.steps: case2: recognizers_ is not empty, have nullptr
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.currentIndex_ = -1;
-    sequencedRecognizer.recognizers_.push_back(nullptr);
-    sequencedRecognizer.OnRejected();
-    EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::FAIL);
+  /**
+   * @tc.steps: step2. call OnRejected function and compare result.
+   * @tc.steps: case2: recognizers_ is not empty, have nullptr
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.currentIndex_ = -1;
+  sequencedRecognizer.recognizers_.push_back(nullptr);
+  sequencedRecognizer.OnRejected();
+  EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::FAIL);
 
-    /**
-     * @tc.steps: step2. call OnAccepted function and compare result.
-     * @tc.steps: case3: recognizers_ is not empty, have click ptr
-     * @tc.expected: step2. result equals.
-     */
-    RefPtr<ClickRecognizer> clickRecognizerPtr = AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
-    sequencedRecognizer.currentIndex_ = 0;
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
-    sequencedRecognizer.OnRejected();
-    EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::FAIL);
-    EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::FAIL);
+  /**
+   * @tc.steps: step2. call OnAccepted function and compare result.
+   * @tc.steps: case3: recognizers_ is not empty, have click ptr
+   * @tc.expected: step2. result equals.
+   */
+  RefPtr<ClickRecognizer> clickRecognizerPtr =
+      AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
+  sequencedRecognizer.currentIndex_ = 0;
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
+  sequencedRecognizer.OnRejected();
+  EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::FAIL);
+  EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::FAIL);
 }
 
 /**
@@ -186,55 +193,56 @@ HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest002, TestSize.Level1)
  * @tc.desc: Test SequencedRecognizer function: OnPending
  * @tc.type: FUNC
  */
-HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create SequencedRecognizer.
-     */
-    std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
-    SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
+HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest003,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create SequencedRecognizer.
+   */
+  std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
+  SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
 
-    /**
-     * @tc.steps: step2. call OnPending function and compare result.
-     * @tc.steps: case1: recognizers_ is empty
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.OnPending();
-    EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::PENDING);
+  /**
+   * @tc.steps: step2. call OnPending function and compare result.
+   * @tc.steps: case1: recognizers_ is empty
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.OnPending();
+  EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::PENDING);
 
-    /**
-     * @tc.steps: step2. call OnPending function and compare result.
-     * @tc.steps: case2: recognizers_ is not empty, have nullptr
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.recognizers_.push_back(nullptr);
-    sequencedRecognizer.OnPending();
-    EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::PENDING);
+  /**
+   * @tc.steps: step2. call OnPending function and compare result.
+   * @tc.steps: case2: recognizers_ is not empty, have nullptr
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.recognizers_.push_back(nullptr);
+  sequencedRecognizer.OnPending();
+  EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::PENDING);
 
-    /**
-     * @tc.steps: step2. call OnPending function and compare result.
-     * @tc.steps: case3: recognizers_ is not empty, have click ptr, ACCEPT
-     * @tc.expected: step2. result equals.
-     */
-    RefPtr<ClickRecognizer> clickRecognizerPtr = AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
-    clickRecognizerPtr->disposal_ = GestureDisposal::ACCEPT;
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
-    sequencedRecognizer.OnPending();
-    EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::PENDING);
-    EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::SUCCEED);
+  /**
+   * @tc.steps: step2. call OnPending function and compare result.
+   * @tc.steps: case3: recognizers_ is not empty, have click ptr, ACCEPT
+   * @tc.expected: step2. result equals.
+   */
+  RefPtr<ClickRecognizer> clickRecognizerPtr =
+      AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
+  clickRecognizerPtr->disposal_ = GestureDisposal::ACCEPT;
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
+  sequencedRecognizer.OnPending();
+  EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::PENDING);
+  EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::SUCCEED);
 
-    /**
-     * @tc.steps: step2. call OnPending function and compare result.
-     * @tc.steps: case4: recognizers_ is not empty, have click ptr, PENDING
-     * @tc.expected: step2. result equals.
-     */
-    clickRecognizerPtr->disposal_ = GestureDisposal::PENDING;
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
-    sequencedRecognizer.OnPending();
-    EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::PENDING);
-    EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::PENDING);
+  /**
+   * @tc.steps: step2. call OnPending function and compare result.
+   * @tc.steps: case4: recognizers_ is not empty, have click ptr, PENDING
+   * @tc.expected: step2. result equals.
+   */
+  clickRecognizerPtr->disposal_ = GestureDisposal::PENDING;
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
+  sequencedRecognizer.OnPending();
+  EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::PENDING);
+  EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::PENDING);
 }
 
 /**
@@ -242,71 +250,72 @@ HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest003, TestSize.Level1)
  * @tc.desc: Test SequencedRecognizer function: OnBlocked
  * @tc.type: FUNC
  */
-HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create SequencedRecognizer.
-     */
-    std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
-    SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
+HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest004,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create SequencedRecognizer.
+   */
+  std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
+  SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
 
-    /**
-     * @tc.steps: step2. call OnBlocked function and compare result.
-     * @tc.steps: case1: recognizers_ is empty
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.OnBlocked();
-    EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::READY);
+  /**
+   * @tc.steps: step2. call OnBlocked function and compare result.
+   * @tc.steps: case1: recognizers_ is empty
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.OnBlocked();
+  EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::READY);
 
-    /**
-     * @tc.steps: step2. call OnBlocked function and compare result.
-     * @tc.steps: case2: recognizers_ is not empty, have nullptr
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.recognizers_.push_back(nullptr);
-    sequencedRecognizer.OnBlocked();
-    EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::READY);
+  /**
+   * @tc.steps: step2. call OnBlocked function and compare result.
+   * @tc.steps: case2: recognizers_ is not empty, have nullptr
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.recognizers_.push_back(nullptr);
+  sequencedRecognizer.OnBlocked();
+  EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::READY);
 
-    /**
-     * @tc.steps: step2. call OnBlocked function and compare result.
-     * @tc.steps: case3: recognizers_ is not empty, disposal is ACCEPT
-     * @tc.expected: step2. result equals.
-     */
-    RefPtr<ClickRecognizer> clickRecognizerPtr = AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
-    sequencedRecognizer.disposal_ = GestureDisposal::ACCEPT;
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
-    sequencedRecognizer.OnBlocked();
-    EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::SUCCEED_BLOCKED);
+  /**
+   * @tc.steps: step2. call OnBlocked function and compare result.
+   * @tc.steps: case3: recognizers_ is not empty, disposal is ACCEPT
+   * @tc.expected: step2. result equals.
+   */
+  RefPtr<ClickRecognizer> clickRecognizerPtr =
+      AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
+  sequencedRecognizer.disposal_ = GestureDisposal::ACCEPT;
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
+  sequencedRecognizer.OnBlocked();
+  EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::SUCCEED_BLOCKED);
 
-    /**
-     * @tc.steps: step2. call OnBlocked function and compare result.
-     * @tc.steps: case4: recognizers_ is not empty, disposal is PENDING
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.disposal_ = GestureDisposal::PENDING;
-    sequencedRecognizer.OnBlocked();
-    EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::PENDING_BLOCKED);
+  /**
+   * @tc.steps: step2. call OnBlocked function and compare result.
+   * @tc.steps: case4: recognizers_ is not empty, disposal is PENDING
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.disposal_ = GestureDisposal::PENDING;
+  sequencedRecognizer.OnBlocked();
+  EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::PENDING_BLOCKED);
 
-    /**
-     * @tc.steps: step2. call OnBlocked function and compare result.
-     * @tc.steps: case5: recognizers_ is not empty nullptr, disposal is ACCEPT
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.disposal_ = GestureDisposal::ACCEPT;
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.recognizers_.push_back(nullptr);
-    sequencedRecognizer.OnBlocked();
-    EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::SUCCEED_BLOCKED);
+  /**
+   * @tc.steps: step2. call OnBlocked function and compare result.
+   * @tc.steps: case5: recognizers_ is not empty nullptr, disposal is ACCEPT
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.disposal_ = GestureDisposal::ACCEPT;
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.recognizers_.push_back(nullptr);
+  sequencedRecognizer.OnBlocked();
+  EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::SUCCEED_BLOCKED);
 
-    /**
-     * @tc.steps: step2. call OnBlocked function and compare result.
-     * @tc.steps: case6: recognizers_ is not empty nullptr, disposal is PENDING
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.disposal_ = GestureDisposal::PENDING;
-    sequencedRecognizer.OnBlocked();
-    EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::PENDING_BLOCKED);
+  /**
+   * @tc.steps: step2. call OnBlocked function and compare result.
+   * @tc.steps: case6: recognizers_ is not empty nullptr, disposal is PENDING
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.disposal_ = GestureDisposal::PENDING;
+  sequencedRecognizer.OnBlocked();
+  EXPECT_EQ(sequencedRecognizer.refereeState_, RefereeState::PENDING_BLOCKED);
 }
 
 /**
@@ -314,47 +323,48 @@ HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest004, TestSize.Level1)
  * @tc.desc: Test SequencedRecognizer function: HandleEvent
  * @tc.type: FUNC
  */
-HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create SequencedRecognizer.
-     */
-    std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
-    SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
-    RefPtr<ClickRecognizer> clickRecognizerPtr = AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
-    sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
-    bool result = false;
-    TouchEvent touchEvent;
+HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest005,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create SequencedRecognizer.
+   */
+  std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
+  SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
+  RefPtr<ClickRecognizer> clickRecognizerPtr =
+      AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
+  sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
+  bool result = false;
+  TouchEvent touchEvent;
 
-    /**
-     * @tc.steps: step2. call HandleEvent function and compare result.
-     * @tc.steps: case1: currentIndex = 0
-     * @tc.expected: step2. result equals.
-     */
-    result = sequencedRecognizer.HandleEvent(touchEvent);
-    EXPECT_EQ(result, true);
+  /**
+   * @tc.steps: step2. call HandleEvent function and compare result.
+   * @tc.steps: case1: currentIndex = 0
+   * @tc.expected: step2. result equals.
+   */
+  result = sequencedRecognizer.HandleEvent(touchEvent);
+  EXPECT_EQ(result, true);
 
-    /**
-    //  * @tc.steps: step2. call HandleEvent function and compare result.
-    //  * @tc.steps: case2: currentIndex = 1, prevState = SUCCESS
-    //  * @tc.expected: step2. result equals.
-    //  */
-    sequencedRecognizer.currentIndex_ = 1;
-    clickRecognizerPtr->refereeState_ = RefereeState::SUCCEED;
-    result = sequencedRecognizer.HandleEvent(touchEvent);
-    EXPECT_EQ(result, true);
+  /**
+  //  * @tc.steps: step2. call HandleEvent function and compare result.
+  //  * @tc.steps: case2: currentIndex = 1, prevState = SUCCESS
+  //  * @tc.expected: step2. result equals.
+  //  */
+  sequencedRecognizer.currentIndex_ = 1;
+  clickRecognizerPtr->refereeState_ = RefereeState::SUCCEED;
+  result = sequencedRecognizer.HandleEvent(touchEvent);
+  EXPECT_EQ(result, true);
 
-    /**
-     * @tc.steps: step2. call HandleEvent function and compare result.
-     * @tc.steps: case3: currentIndex = 1, prevState = READY
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.currentIndex_ = 1;
-    clickRecognizerPtr->refereeState_ = RefereeState::READY;
-    result = sequencedRecognizer.HandleEvent(touchEvent);
-    EXPECT_EQ(result, true);
+  /**
+   * @tc.steps: step2. call HandleEvent function and compare result.
+   * @tc.steps: case3: currentIndex = 1, prevState = READY
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.currentIndex_ = 1;
+  clickRecognizerPtr->refereeState_ = RefereeState::READY;
+  result = sequencedRecognizer.HandleEvent(touchEvent);
+  EXPECT_EQ(result, true);
 }
 
 /**
@@ -362,54 +372,55 @@ HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest005, TestSize.Level1)
  * @tc.desc: Test SequencedRecognizer function: HandleEvent
  * @tc.type: FUNC
  */
-HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest006, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create SequencedRecognizer.
-     */
-    std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
-    SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
-    RefPtr<ClickRecognizer> clickRecognizerPtr = AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
-    bool result = false;
-    TouchEvent touchEvent;
+HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest006,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create SequencedRecognizer.
+   */
+  std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
+  SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
+  RefPtr<ClickRecognizer> clickRecognizerPtr =
+      AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
+  bool result = false;
+  TouchEvent touchEvent;
 
-    /**
-     * @tc.steps: step2. call HandleEvent function and compare result.
-     * @tc.steps: case4: point.type = DOWN, size = 1
-     * @tc.expected: step2. result equals.
-     */
-    touchEvent.type = TouchType::DOWN;
-    result = sequencedRecognizer.HandleEvent(touchEvent);
-    EXPECT_EQ(result, true);
+  /**
+   * @tc.steps: step2. call HandleEvent function and compare result.
+   * @tc.steps: case4: point.type = DOWN, size = 1
+   * @tc.expected: step2. result equals.
+   */
+  touchEvent.type = TouchType::DOWN;
+  result = sequencedRecognizer.HandleEvent(touchEvent);
+  EXPECT_EQ(result, true);
 
-    /**
-     * @tc.steps: step2. call HandleEvent function and compare result.
-     * @tc.steps: case5: point.type = MOVE
-     * @tc.expected: step2. result equals.
-     */
-    touchEvent.type = TouchType::MOVE;
-    result = sequencedRecognizer.HandleEvent(touchEvent);
-    EXPECT_EQ(result, true);
+  /**
+   * @tc.steps: step2. call HandleEvent function and compare result.
+   * @tc.steps: case5: point.type = MOVE
+   * @tc.expected: step2. result equals.
+   */
+  touchEvent.type = TouchType::MOVE;
+  result = sequencedRecognizer.HandleEvent(touchEvent);
+  EXPECT_EQ(result, true);
 
-    /**
-     * @tc.steps: step2. call HandleEvent function and compare result.
-     * @tc.steps: case6: point.type = UP
-     * @tc.expected: step2. result equals.
-     */
-    touchEvent.type = TouchType::UP;
-    result = sequencedRecognizer.HandleEvent(touchEvent);
-    EXPECT_EQ(result, true);
+  /**
+   * @tc.steps: step2. call HandleEvent function and compare result.
+   * @tc.steps: case6: point.type = UP
+   * @tc.expected: step2. result equals.
+   */
+  touchEvent.type = TouchType::UP;
+  result = sequencedRecognizer.HandleEvent(touchEvent);
+  EXPECT_EQ(result, true);
 
-    /**
-     * @tc.steps: step2. call HandleEvent function and compare result.
-     * @tc.steps: case7: point.type = CANCEL
-     * @tc.expected: step2. result equals.
-     */
-    touchEvent.type = TouchType::CANCEL;
-    result = sequencedRecognizer.HandleEvent(touchEvent);
-    EXPECT_EQ(result, true);
+  /**
+   * @tc.steps: step2. call HandleEvent function and compare result.
+   * @tc.steps: case7: point.type = CANCEL
+   * @tc.expected: step2. result equals.
+   */
+  touchEvent.type = TouchType::CANCEL;
+  result = sequencedRecognizer.HandleEvent(touchEvent);
+  EXPECT_EQ(result, true);
 }
 
 /**
@@ -417,130 +428,141 @@ HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest006, TestSize.Level1)
  * @tc.desc: Test SequencedRecognizer function: HandleEvent
  * @tc.type: FUNC
  */
-HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create SequencedRecognizer.
-     */
-    std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
-    SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
-    RefPtr<ClickRecognizer> clickRecognizerPtr = AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
-    bool result = false;
-    TouchEvent touchEvent;
+HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest007,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create SequencedRecognizer.
+   */
+  std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
+  SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
+  RefPtr<ClickRecognizer> clickRecognizerPtr =
+      AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
+  bool result = false;
+  TouchEvent touchEvent;
 
-    /**
-     * @tc.steps: step2. call HandleEvent function and compare result.
-     * @tc.steps: case8: point.type = UNKOWN
-     * @tc.expected: step2. result equals.
-     */
-    touchEvent.type = TouchType::UNKNOWN;
-    result = sequencedRecognizer.HandleEvent(touchEvent);
-    EXPECT_EQ(result, true);
+  /**
+   * @tc.steps: step2. call HandleEvent function and compare result.
+   * @tc.steps: case8: point.type = UNKOWN
+   * @tc.expected: step2. result equals.
+   */
+  touchEvent.type = TouchType::UNKNOWN;
+  result = sequencedRecognizer.HandleEvent(touchEvent);
+  EXPECT_EQ(result, true);
 
-    /**
-     * @tc.steps: step2. call HandleEvent function and compare result.
-     * @tc.steps: case9: point.type = UP and refereeState = PENDING
-     * @tc.expected: step2. result equals.
-     */
-    touchEvent.type = TouchType::UP;
-    sequencedRecognizer.refereeState_ = RefereeState::PENDING;
-    result = sequencedRecognizer.HandleEvent(touchEvent);
-    EXPECT_EQ(result, true);
+  /**
+   * @tc.steps: step2. call HandleEvent function and compare result.
+   * @tc.steps: case9: point.type = UP and refereeState = PENDING
+   * @tc.expected: step2. result equals.
+   */
+  touchEvent.type = TouchType::UP;
+  sequencedRecognizer.refereeState_ = RefereeState::PENDING;
+  result = sequencedRecognizer.HandleEvent(touchEvent);
+  EXPECT_EQ(result, true);
 
-    /**
-     * @tc.steps: step2. call HandleEvent function and compare result.
-     * @tc.steps: case10: point.type != UP and refereeState = PENDING
-     * @tc.expected: step2. result equals.
-     */
-    touchEvent.type = TouchType::DOWN;
-    sequencedRecognizer.refereeState_ = RefereeState::PENDING;
-    result = sequencedRecognizer.HandleEvent(touchEvent);
-    EXPECT_EQ(result, true);
+  /**
+   * @tc.steps: step2. call HandleEvent function and compare result.
+   * @tc.steps: case10: point.type != UP and refereeState = PENDING
+   * @tc.expected: step2. result equals.
+   */
+  touchEvent.type = TouchType::DOWN;
+  sequencedRecognizer.refereeState_ = RefereeState::PENDING;
+  result = sequencedRecognizer.HandleEvent(touchEvent);
+  EXPECT_EQ(result, true);
 
-    /**
-     * @tc.steps: step2. call HandleEvent function and compare result.
-     * @tc.steps: case11: point.type = DOWN, size > 1
-     * @tc.expected: step2. result equals.
-     */
-    touchEvent.type = TouchType::DOWN;
-    sequencedRecognizer.touchPoints_[0] = touchEvent;
-    sequencedRecognizer.touchPoints_[1] = touchEvent;
-    result = sequencedRecognizer.HandleEvent(touchEvent);
-    EXPECT_EQ(result, true);
+  /**
+   * @tc.steps: step2. call HandleEvent function and compare result.
+   * @tc.steps: case11: point.type = DOWN, size > 1
+   * @tc.expected: step2. result equals.
+   */
+  touchEvent.type = TouchType::DOWN;
+  sequencedRecognizer.touchPoints_[0] = touchEvent;
+  sequencedRecognizer.touchPoints_[1] = touchEvent;
+  result = sequencedRecognizer.HandleEvent(touchEvent);
+  EXPECT_EQ(result, true);
 }
 
 /**
  * @tc.name: SequencedRecognizerTest008
- * @tc.desc: Test SequencedRecognizer function: BatchAdjudicate, and GestureDisposal
+ * @tc.desc: Test SequencedRecognizer function: BatchAdjudicate, and
+ * GestureDisposal
  * @tc.type: FUNC
  */
-HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest008, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create SequencedRecognizer.
-     */
-    std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
-    SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
-    RefPtr<ClickRecognizer> clickRecognizerPtr = AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
+HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest008,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create SequencedRecognizer.
+   */
+  std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
+  SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
+  RefPtr<ClickRecognizer> clickRecognizerPtr =
+      AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
 
-    /**
-     * @tc.steps: step2. call GestureDisposal function and compare result.
-     * @tc.steps: case1: disposal: ACCEPT, refereeState: SUCCEED
-     * @tc.expected: step2. result equals.
-     */
-    clickRecognizerPtr->refereeState_ = RefereeState::SUCCEED;
-    sequencedRecognizer.BatchAdjudicate(clickRecognizerPtr, GestureDisposal::ACCEPT);
-    EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::SUCCEED);
+  /**
+   * @tc.steps: step2. call GestureDisposal function and compare result.
+   * @tc.steps: case1: disposal: ACCEPT, refereeState: SUCCEED
+   * @tc.expected: step2. result equals.
+   */
+  clickRecognizerPtr->refereeState_ = RefereeState::SUCCEED;
+  sequencedRecognizer.BatchAdjudicate(clickRecognizerPtr,
+                                      GestureDisposal::ACCEPT);
+  EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::SUCCEED);
 
-    /**
-     * @tc.steps: step2. call GestureDisposal function and compare result.
-     * @tc.steps: case2: disposal: ACCEPT, refereeState: PENDING, currentIndex = 0
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.currentIndex_ = 0;
-    sequencedRecognizer.refereeState_ = RefereeState::PENDING;
-    sequencedRecognizer.BatchAdjudicate(clickRecognizerPtr, GestureDisposal::ACCEPT);
-    EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::SUCCEED);
+  /**
+   * @tc.steps: step2. call GestureDisposal function and compare result.
+   * @tc.steps: case2: disposal: ACCEPT, refereeState: PENDING, currentIndex = 0
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.currentIndex_ = 0;
+  sequencedRecognizer.refereeState_ = RefereeState::PENDING;
+  sequencedRecognizer.BatchAdjudicate(clickRecognizerPtr,
+                                      GestureDisposal::ACCEPT);
+  EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::SUCCEED);
 
-    /**
-     * @tc.steps: step2. call GestureDisposal function and compare result.
-     * @tc.steps: case3: disposal: REJECT, refereeState: FAIL
-     * @tc.expected: step2. result equals.
-     */
-    clickRecognizerPtr->refereeState_ = RefereeState::FAIL;
-    sequencedRecognizer.BatchAdjudicate(clickRecognizerPtr, GestureDisposal::REJECT);
-    EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::FAIL);
+  /**
+   * @tc.steps: step2. call GestureDisposal function and compare result.
+   * @tc.steps: case3: disposal: REJECT, refereeState: FAIL
+   * @tc.expected: step2. result equals.
+   */
+  clickRecognizerPtr->refereeState_ = RefereeState::FAIL;
+  sequencedRecognizer.BatchAdjudicate(clickRecognizerPtr,
+                                      GestureDisposal::REJECT);
+  EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::FAIL);
 
-    /**
-     * @tc.steps: step2. call GestureDisposal function and compare result.
-     * @tc.steps: case4: disposal: REJECT, refereeState: SUCCESS, refereeState_ = FAIL
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.refereeState_ = RefereeState::FAIL;
-    clickRecognizerPtr->refereeState_ = RefereeState::FAIL;
-    sequencedRecognizer.BatchAdjudicate(clickRecognizerPtr, GestureDisposal::REJECT);
-    EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::FAIL);
+  /**
+   * @tc.steps: step2. call GestureDisposal function and compare result.
+   * @tc.steps: case4: disposal: REJECT, refereeState: SUCCESS, refereeState_ =
+   * FAIL
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.refereeState_ = RefereeState::FAIL;
+  clickRecognizerPtr->refereeState_ = RefereeState::FAIL;
+  sequencedRecognizer.BatchAdjudicate(clickRecognizerPtr,
+                                      GestureDisposal::REJECT);
+  EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::FAIL);
 
-    /**
-     * @tc.steps: step2. call GestureDisposal function and compare result.
-     * @tc.steps: case5: disposal: PENDING, refereeState: PENDING
-     * @tc.expected: step2. result equals.
-     */
-    clickRecognizerPtr->refereeState_ = RefereeState::PENDING;
-    sequencedRecognizer.BatchAdjudicate(clickRecognizerPtr, GestureDisposal::PENDING);
-    EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::PENDING);
+  /**
+   * @tc.steps: step2. call GestureDisposal function and compare result.
+   * @tc.steps: case5: disposal: PENDING, refereeState: PENDING
+   * @tc.expected: step2. result equals.
+   */
+  clickRecognizerPtr->refereeState_ = RefereeState::PENDING;
+  sequencedRecognizer.BatchAdjudicate(clickRecognizerPtr,
+                                      GestureDisposal::PENDING);
+  EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::PENDING);
 
-    /**
-     * @tc.steps: step2. call GestureDisposal function and compare result.
-     * @tc.steps: case5: disposal: PENDING, refereeState: SUCCESS, refereeState_: PENDING
-     * @tc.expected: step2. result equals.
-     */
-    clickRecognizerPtr->refereeState_ = RefereeState::SUCCEED;
-    sequencedRecognizer.refereeState_ = RefereeState::PENDING;
-    sequencedRecognizer.BatchAdjudicate(clickRecognizerPtr, GestureDisposal::PENDING);
-    EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::PENDING);
+  /**
+   * @tc.steps: step2. call GestureDisposal function and compare result.
+   * @tc.steps: case5: disposal: PENDING, refereeState: SUCCESS, refereeState_:
+   * PENDING
+   * @tc.expected: step2. result equals.
+   */
+  clickRecognizerPtr->refereeState_ = RefereeState::SUCCEED;
+  sequencedRecognizer.refereeState_ = RefereeState::PENDING;
+  sequencedRecognizer.BatchAdjudicate(clickRecognizerPtr,
+                                      GestureDisposal::PENDING);
+  EXPECT_EQ(clickRecognizerPtr->refereeState_, RefereeState::PENDING);
 }
 
 /**
@@ -548,24 +570,25 @@ HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest008, TestSize.Level1)
  * @tc.desc: Test SequencedRecognizer function: HandleOverdueDeadline
  * @tc.type: FUNC
  */
-HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerHandleOverdueDeadlineTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create SequencedRecognizer.
-     */
-    std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
-    SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
-    RefPtr<ClickRecognizer> clickRecognizerPtr = AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
+HWTEST_F(SequencedRecognizerTestNg,
+         SequencedRecognizerHandleOverdueDeadlineTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create SequencedRecognizer.
+   */
+  std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
+  SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
+  RefPtr<ClickRecognizer> clickRecognizerPtr =
+      AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
 
-    /**
-     * @tc.steps: step2. call UpdateCurrentIndex function and compare result.
-     * @tc.steps: case1: currentIndex != size - 1
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.currentIndex_ = 0;
-    sequencedRecognizer.refereeState_ = RefereeState::SUCCEED;
-    sequencedRecognizer.HandleOverdueDeadline();
-    EXPECT_EQ(sequencedRecognizer.currentIndex_, 0);
+  /**
+   * @tc.steps: step2. call UpdateCurrentIndex function and compare result.
+   * @tc.steps: case1: currentIndex != size - 1
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.currentIndex_ = 0;
+  sequencedRecognizer.refereeState_ = RefereeState::SUCCEED;
+  sequencedRecognizer.HandleOverdueDeadline();
+  EXPECT_EQ(sequencedRecognizer.currentIndex_, 0);
 }
 
 /**
@@ -573,32 +596,33 @@ HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerHandleOverdueDeadlineTest
  * @tc.desc: Test SequencedRecognizer function: UpdateCurrentIndex
  * @tc.type: FUNC
  */
-HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest009, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create SequencedRecognizer.
-     */
-    std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
-    SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
-    RefPtr<ClickRecognizer> clickRecognizerPtr = AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
+HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest009,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create SequencedRecognizer.
+   */
+  std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
+  SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
+  RefPtr<ClickRecognizer> clickRecognizerPtr =
+      AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
 
-    /**
-     * @tc.steps: step2. call UpdateCurrentIndex function and compare result.
-     * @tc.steps: case1: currentIndex == size - 1
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.currentIndex_ = -1;
-    sequencedRecognizer.UpdateCurrentIndex();
-    EXPECT_EQ(sequencedRecognizer.currentIndex_, -1);
+  /**
+   * @tc.steps: step2. call UpdateCurrentIndex function and compare result.
+   * @tc.steps: case1: currentIndex == size - 1
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.currentIndex_ = -1;
+  sequencedRecognizer.UpdateCurrentIndex();
+  EXPECT_EQ(sequencedRecognizer.currentIndex_, -1);
 
-    /**
-     * @tc.steps: step2. call UpdateCurrentIndex function and compare result.
-     * @tc.steps: case1: currentIndex != size - 1
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.currentIndex_ = 0;
-    sequencedRecognizer.UpdateCurrentIndex();
-    EXPECT_EQ(sequencedRecognizer.currentIndex_, 1);
+  /**
+   * @tc.steps: step2. call UpdateCurrentIndex function and compare result.
+   * @tc.steps: case1: currentIndex != size - 1
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.currentIndex_ = 0;
+  sequencedRecognizer.UpdateCurrentIndex();
+  EXPECT_EQ(sequencedRecognizer.currentIndex_, 1);
 }
 
 /**
@@ -606,95 +630,97 @@ HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest009, TestSize.Level1)
  * @tc.desc: Test SequencedRecognizer function: ReconcileFrom
  * @tc.type: FUNC
  */
-HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest010, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create SwipeRecognizer.
-     */
-    std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
-    SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
-    RefPtr<SequencedRecognizer> sequencedRecognizerPtr = AceType::MakeRefPtr<SequencedRecognizer>(recognizers);
-    bool result = false;
+HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest010,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create SwipeRecognizer.
+   */
+  std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
+  SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
+  RefPtr<SequencedRecognizer> sequencedRecognizerPtr =
+      AceType::MakeRefPtr<SequencedRecognizer>(recognizers);
+  bool result = false;
 
-    /**
-     * @tc.steps: step2. call ReconcileFrom function
-     * @tc.steps: case1: recognizer is nullptr
-     * @tc.expected: step2. result equals.
-     */
-    result = sequencedRecognizer.ReconcileFrom(nullptr);
-    EXPECT_EQ(result, false);
+  /**
+   * @tc.steps: step2. call ReconcileFrom function
+   * @tc.steps: case1: recognizer is nullptr
+   * @tc.expected: step2. result equals.
+   */
+  result = sequencedRecognizer.ReconcileFrom(nullptr);
+  EXPECT_EQ(result, false);
 
-    /**
-     * @tc.steps: step2. call ReconcileFrom function
-     * @tc.steps: case2: size not same, priorityMask not same
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.recognizers_.push_back(nullptr);
-    sequencedRecognizer.priorityMask_ = GestureMask::Begin;
-    result = sequencedRecognizer.ReconcileFrom(sequencedRecognizerPtr);
-    EXPECT_EQ(result, false);
+  /**
+   * @tc.steps: step2. call ReconcileFrom function
+   * @tc.steps: case2: size not same, priorityMask not same
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.recognizers_.push_back(nullptr);
+  sequencedRecognizer.priorityMask_ = GestureMask::Begin;
+  result = sequencedRecognizer.ReconcileFrom(sequencedRecognizerPtr);
+  EXPECT_EQ(result, false);
 
-    /**
-     * @tc.steps: step2. call ReconcileFrom function
-     * @tc.steps: case3: size not same, priorityMask same
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.recognizers_.push_back(nullptr);
-    sequencedRecognizer.priorityMask_ = GestureMask::Normal;
-    result = sequencedRecognizer.ReconcileFrom(sequencedRecognizerPtr);
-    EXPECT_EQ(result, false);
+  /**
+   * @tc.steps: step2. call ReconcileFrom function
+   * @tc.steps: case3: size not same, priorityMask same
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.recognizers_.push_back(nullptr);
+  sequencedRecognizer.priorityMask_ = GestureMask::Normal;
+  result = sequencedRecognizer.ReconcileFrom(sequencedRecognizerPtr);
+  EXPECT_EQ(result, false);
 
-    /**
-     * @tc.steps: step2. call ReconcileFrom function
-     * @tc.steps: case4: size same, priorityMask not same
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.priorityMask_ = GestureMask::Begin;
-    result = sequencedRecognizer.ReconcileFrom(sequencedRecognizerPtr);
-    EXPECT_EQ(result, false);
+  /**
+   * @tc.steps: step2. call ReconcileFrom function
+   * @tc.steps: case4: size same, priorityMask not same
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.priorityMask_ = GestureMask::Begin;
+  result = sequencedRecognizer.ReconcileFrom(sequencedRecognizerPtr);
+  EXPECT_EQ(result, false);
 
-    /**
-     * @tc.steps: step2. call ReconcileFrom function
-     * @tc.steps: case4: size same, priorityMask same, child is nullptr
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.recognizers_.push_back(nullptr);
-    sequencedRecognizerPtr->recognizers_.clear();
-    sequencedRecognizerPtr->recognizers_.push_back(nullptr);
-    sequencedRecognizer.priorityMask_ = GestureMask::Normal;
-    result = sequencedRecognizer.ReconcileFrom(sequencedRecognizerPtr);
-    EXPECT_EQ(result, false);
+  /**
+   * @tc.steps: step2. call ReconcileFrom function
+   * @tc.steps: case4: size same, priorityMask same, child is nullptr
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.recognizers_.push_back(nullptr);
+  sequencedRecognizerPtr->recognizers_.clear();
+  sequencedRecognizerPtr->recognizers_.push_back(nullptr);
+  sequencedRecognizer.priorityMask_ = GestureMask::Normal;
+  result = sequencedRecognizer.ReconcileFrom(sequencedRecognizerPtr);
+  EXPECT_EQ(result, false);
 
-    /**
-     * @tc.steps: step2. call ReconcileFrom function
-     * @tc.steps: case4: size same, priorityMask same, child is ptr
-     * @tc.expected: step2. result equals.
-     */
-    RefPtr<ClickRecognizer> clickRecognizerPtr = AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
-    sequencedRecognizerPtr->recognizers_.clear();
-    sequencedRecognizerPtr->recognizers_.push_back(clickRecognizerPtr);
-    sequencedRecognizer.priorityMask_ = GestureMask::Normal;
-    result = sequencedRecognizer.ReconcileFrom(sequencedRecognizerPtr);
-    EXPECT_EQ(result, true);
+  /**
+   * @tc.steps: step2. call ReconcileFrom function
+   * @tc.steps: case4: size same, priorityMask same, child is ptr
+   * @tc.expected: step2. result equals.
+   */
+  RefPtr<ClickRecognizer> clickRecognizerPtr =
+      AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
+  sequencedRecognizerPtr->recognizers_.clear();
+  sequencedRecognizerPtr->recognizers_.push_back(clickRecognizerPtr);
+  sequencedRecognizer.priorityMask_ = GestureMask::Normal;
+  result = sequencedRecognizer.ReconcileFrom(sequencedRecognizerPtr);
+  EXPECT_EQ(result, true);
 
-    /**
-     * @tc.steps: step2. call ReconcileFrom function
-     * @tc.steps: case4: size same, priorityMask same, child is ptr and nullptr
-     * @tc.expected: step2. result equals.
-     */
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
-    sequencedRecognizerPtr->recognizers_.clear();
-    sequencedRecognizerPtr->recognizers_.push_back(nullptr);
-    sequencedRecognizer.priorityMask_ = GestureMask::Normal;
-    result = sequencedRecognizer.ReconcileFrom(sequencedRecognizerPtr);
-    EXPECT_EQ(result, false);
+  /**
+   * @tc.steps: step2. call ReconcileFrom function
+   * @tc.steps: case4: size same, priorityMask same, child is ptr and nullptr
+   * @tc.expected: step2. result equals.
+   */
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
+  sequencedRecognizerPtr->recognizers_.clear();
+  sequencedRecognizerPtr->recognizers_.push_back(nullptr);
+  sequencedRecognizer.priorityMask_ = GestureMask::Normal;
+  result = sequencedRecognizer.ReconcileFrom(sequencedRecognizerPtr);
+  EXPECT_EQ(result, false);
 }
 
 /**
@@ -702,37 +728,39 @@ HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest010, TestSize.Level1)
  * @tc.desc: Test HandleEvent
  * @tc.type: FUNC
  */
-HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest011, TestSize.Level1)
-{
-    std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
-    SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
-    RefPtr<SequencedRecognizer> sequencedRecognizerPtr = AceType::MakeRefPtr<SequencedRecognizer>(recognizers);
-    AxisEvent point;
-    point.action = AxisAction::BEGIN;
-    auto result = sequencedRecognizerPtr->HandleEvent(point);
-    EXPECT_EQ(result, true);
-    point.action = AxisAction::UPDATE;
-    result = sequencedRecognizerPtr->HandleEvent(point);
-    EXPECT_EQ(result, true);
-    RefPtr<ClickRecognizer> clickRecognizerPtr = AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
-    result = sequencedRecognizerPtr->HandleEvent(point);
-    EXPECT_EQ(result, true);
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.recognizers_.push_back(nullptr);
-    result = sequencedRecognizerPtr->HandleEvent(point);
-    EXPECT_EQ(result, true);
-    sequencedRecognizer.currentIndex_ = 0;
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
-    result = sequencedRecognizerPtr->HandleEvent(point);
-    EXPECT_EQ(result, true);
-    sequencedRecognizer.currentIndex_ = 2;
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
-    result = sequencedRecognizerPtr->HandleEvent(point);
-    EXPECT_EQ(result, true);
+HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest011,
+         TestSize.Level1) {
+  std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
+  SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
+  RefPtr<SequencedRecognizer> sequencedRecognizerPtr =
+      AceType::MakeRefPtr<SequencedRecognizer>(recognizers);
+  AxisEvent point;
+  point.action = AxisAction::BEGIN;
+  auto result = sequencedRecognizerPtr->HandleEvent(point);
+  EXPECT_EQ(result, true);
+  point.action = AxisAction::UPDATE;
+  result = sequencedRecognizerPtr->HandleEvent(point);
+  EXPECT_EQ(result, true);
+  RefPtr<ClickRecognizer> clickRecognizerPtr =
+      AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
+  result = sequencedRecognizerPtr->HandleEvent(point);
+  EXPECT_EQ(result, true);
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.recognizers_.push_back(nullptr);
+  result = sequencedRecognizerPtr->HandleEvent(point);
+  EXPECT_EQ(result, true);
+  sequencedRecognizer.currentIndex_ = 0;
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
+  result = sequencedRecognizerPtr->HandleEvent(point);
+  EXPECT_EQ(result, true);
+  sequencedRecognizer.currentIndex_ = 2;
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
+  result = sequencedRecognizerPtr->HandleEvent(point);
+  EXPECT_EQ(result, true);
 }
 
 /**
@@ -740,27 +768,28 @@ HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest011, TestSize.Level1)
  * @tc.desc: Test HandleEvent
  * @tc.type: FUNC
  */
-HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest012, TestSize.Level1)
-{
-    std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
-    SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
-    RefPtr<SequencedRecognizer> sequencedRecognizerPtr = AceType::MakeRefPtr<SequencedRecognizer>(recognizers);
-    AxisEvent point;
-    point.action = AxisAction::NONE;
-    auto result = sequencedRecognizerPtr->HandleEvent(point);
-    EXPECT_EQ(result, true);
-    sequencedRecognizerPtr->refereeState_ = RefereeState::PENDING;
-    point.action = AxisAction::END;
-    result = sequencedRecognizerPtr->HandleEvent(point);
-    EXPECT_EQ(result, true);
-    sequencedRecognizerPtr->refereeState_ = RefereeState::PENDING;
-    point.action = AxisAction::UPDATE;
-    result = sequencedRecognizerPtr->HandleEvent(point);
-    EXPECT_EQ(result, true);
-    sequencedRecognizerPtr->refereeState_ = RefereeState::PENDING_BLOCKED;
-    point.action = AxisAction::END;
-    result = sequencedRecognizerPtr->HandleEvent(point);
-    EXPECT_EQ(result, true);
+HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest012,
+         TestSize.Level1) {
+  std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
+  SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
+  RefPtr<SequencedRecognizer> sequencedRecognizerPtr =
+      AceType::MakeRefPtr<SequencedRecognizer>(recognizers);
+  AxisEvent point;
+  point.action = AxisAction::NONE;
+  auto result = sequencedRecognizerPtr->HandleEvent(point);
+  EXPECT_EQ(result, true);
+  sequencedRecognizerPtr->refereeState_ = RefereeState::PENDING;
+  point.action = AxisAction::END;
+  result = sequencedRecognizerPtr->HandleEvent(point);
+  EXPECT_EQ(result, true);
+  sequencedRecognizerPtr->refereeState_ = RefereeState::PENDING;
+  point.action = AxisAction::UPDATE;
+  result = sequencedRecognizerPtr->HandleEvent(point);
+  EXPECT_EQ(result, true);
+  sequencedRecognizerPtr->refereeState_ = RefereeState::PENDING_BLOCKED;
+  point.action = AxisAction::END;
+  result = sequencedRecognizerPtr->HandleEvent(point);
+  EXPECT_EQ(result, true);
 }
 
 /**
@@ -768,41 +797,43 @@ HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest012, TestSize.Level1)
  * @tc.desc: Test CleanRecognizerState
  * @tc.type: FUNC
  */
-HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest013, TestSize.Level1)
-{
-    std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
-    SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
-    RefPtr<SequencedRecognizer> sequencedRecognizerPtr = AceType::MakeRefPtr<SequencedRecognizer>(recognizers);
-    AxisEvent point;
-    point.action = AxisAction::NONE;
-    RefPtr<ClickRecognizer> clickRecognizerPtr = AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
-    sequencedRecognizer.CleanRecognizerState();
-    SUCCEED();
-    sequencedRecognizer.refereeState_ = RefereeState::SUCCEED;
-    sequencedRecognizer.currentFingers_ = 0;
-    sequencedRecognizer.CleanRecognizerState();
-    SUCCEED();
-    sequencedRecognizer.refereeState_ = RefereeState::FAIL;
-    sequencedRecognizer.currentFingers_ = 0;
-    sequencedRecognizer.CleanRecognizerState();
-    SUCCEED();
-    sequencedRecognizer.refereeState_ = RefereeState::DETECTING;
-    sequencedRecognizer.currentFingers_ = 0;
-    sequencedRecognizer.CleanRecognizerState();
-    SUCCEED();
-    sequencedRecognizer.refereeState_ = RefereeState::SUCCEED_BLOCKED;
-    sequencedRecognizer.currentFingers_ = 0;
-    sequencedRecognizer.CleanRecognizerState();
-    SUCCEED();
-    sequencedRecognizer.refereeState_ = RefereeState::FAIL;
-    sequencedRecognizer.currentFingers_ = 1;
-    sequencedRecognizer.CleanRecognizerState();
-    SUCCEED();
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.CleanRecognizerState();
-    SUCCEED();
+HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest013,
+         TestSize.Level1) {
+  std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
+  SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
+  RefPtr<SequencedRecognizer> sequencedRecognizerPtr =
+      AceType::MakeRefPtr<SequencedRecognizer>(recognizers);
+  AxisEvent point;
+  point.action = AxisAction::NONE;
+  RefPtr<ClickRecognizer> clickRecognizerPtr =
+      AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
+  sequencedRecognizer.CleanRecognizerState();
+  SUCCEED();
+  sequencedRecognizer.refereeState_ = RefereeState::SUCCEED;
+  sequencedRecognizer.currentFingers_ = 0;
+  sequencedRecognizer.CleanRecognizerState();
+  SUCCEED();
+  sequencedRecognizer.refereeState_ = RefereeState::FAIL;
+  sequencedRecognizer.currentFingers_ = 0;
+  sequencedRecognizer.CleanRecognizerState();
+  SUCCEED();
+  sequencedRecognizer.refereeState_ = RefereeState::DETECTING;
+  sequencedRecognizer.currentFingers_ = 0;
+  sequencedRecognizer.CleanRecognizerState();
+  SUCCEED();
+  sequencedRecognizer.refereeState_ = RefereeState::SUCCEED_BLOCKED;
+  sequencedRecognizer.currentFingers_ = 0;
+  sequencedRecognizer.CleanRecognizerState();
+  SUCCEED();
+  sequencedRecognizer.refereeState_ = RefereeState::FAIL;
+  sequencedRecognizer.currentFingers_ = 1;
+  sequencedRecognizer.CleanRecognizerState();
+  SUCCEED();
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.CleanRecognizerState();
+  SUCCEED();
 }
 
 /**
@@ -810,18 +841,20 @@ HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest013, TestSize.Level1)
  * @tc.desc: Test ForceCleanRecognizer
  * @tc.type: FUNC
  */
-HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest014, TestSize.Level1)
-{
-    std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
-    SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
-    RefPtr<SequencedRecognizer> sequencedRecognizerPtr = AceType::MakeRefPtr<SequencedRecognizer>(recognizers);
-    AxisEvent point;
-    point.action = AxisAction::NONE;
-    RefPtr<ClickRecognizer> clickRecognizerPtr = AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
-    sequencedRecognizer.ForceCleanRecognizer();
-    SUCCEED();
+HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest014,
+         TestSize.Level1) {
+  std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
+  SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
+  RefPtr<SequencedRecognizer> sequencedRecognizerPtr =
+      AceType::MakeRefPtr<SequencedRecognizer>(recognizers);
+  AxisEvent point;
+  point.action = AxisAction::NONE;
+  RefPtr<ClickRecognizer> clickRecognizerPtr =
+      AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.recognizers_.push_back(clickRecognizerPtr);
+  sequencedRecognizer.ForceCleanRecognizer();
+  SUCCEED();
 }
 
 /**
@@ -829,16 +862,18 @@ HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest014, TestSize.Level1)
  * @tc.desc: Test ForceCleanRecognizer
  * @tc.type: FUNC
  */
-HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest015, TestSize.Level1)
-{
-    std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
-    SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
-    RefPtr<SequencedRecognizer> sequencedRecognizerPtr = AceType::MakeRefPtr<SequencedRecognizer>(recognizers);
-    AxisEvent point;
-    point.action = AxisAction::NONE;
-    RefPtr<ClickRecognizer> clickRecognizerPtr = AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
-    sequencedRecognizer.recognizers_.clear();
-    sequencedRecognizer.ForceCleanRecognizer();
-    SUCCEED();
+HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest015,
+         TestSize.Level1) {
+  std::vector<RefPtr<NGGestureRecognizer>> recognizers = {};
+  SequencedRecognizer sequencedRecognizer = SequencedRecognizer(recognizers);
+  RefPtr<SequencedRecognizer> sequencedRecognizerPtr =
+      AceType::MakeRefPtr<SequencedRecognizer>(recognizers);
+  AxisEvent point;
+  point.action = AxisAction::NONE;
+  RefPtr<ClickRecognizer> clickRecognizerPtr =
+      AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
+  sequencedRecognizer.recognizers_.clear();
+  sequencedRecognizer.ForceCleanRecognizer();
+  SUCCEED();
 }
 } // namespace OHOS::Ace::NG

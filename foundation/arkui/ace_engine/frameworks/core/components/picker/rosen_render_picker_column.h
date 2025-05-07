@@ -21,11 +21,11 @@
 namespace OHOS::Ace {
 
 class RosenRenderPickerColumn final : public RenderPickerColumn {
-    DECLARE_ACE_TYPE(RosenRenderPickerColumn, RenderPickerColumn);
+  DECLARE_ACE_TYPE(RosenRenderPickerColumn, RenderPickerColumn);
 
 public:
-    RosenRenderPickerColumn() = default;
-    ~RosenRenderPickerColumn() override = default;
+  RosenRenderPickerColumn() = default;
+  ~RosenRenderPickerColumn() override = default;
 
 private:
 };

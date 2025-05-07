@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "command/rs_canvas_drawing_node_command.h"
 #include "pipeline/rs_canvas_drawing_render_node.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -23,10 +23,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSCanvasDrawingNodeCommandTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSCanvasDrawingNodeCommandTest::SetUpTestCase() {}
@@ -38,16 +38,16 @@ void RSCanvasDrawingNodeCommandTest::TearDown() {}
  * @tc.desc: test.
  * @tc.type: FUNC
  */
-HWTEST_F(RSCanvasDrawingNodeCommandTest, CreateTest, TestSize.Level1)
-{
-    RSContext context;
-    int width = 1;
-    int height = 1;
-    NodeId targetId = static_cast<NodeId>(1);
-    RSCanvasDrawingNodeCommandHelper::Create(context, targetId, false);
+HWTEST_F(RSCanvasDrawingNodeCommandTest, CreateTest, TestSize.Level1) {
+  RSContext context;
+  int width = 1;
+  int height = 1;
+  NodeId targetId = static_cast<NodeId>(1);
+  RSCanvasDrawingNodeCommandHelper::Create(context, targetId, false);
 
-    RSCanvasDrawingNodeCommandHelper::ResetSurface(context, targetId, width, height);
-    RSCanvasDrawingNodeCommandHelper::ResetSurface(context, 0, width, height);
+  RSCanvasDrawingNodeCommandHelper::ResetSurface(context, targetId, width,
+                                                 height);
+  RSCanvasDrawingNodeCommandHelper::ResetSurface(context, 0, width, height);
 }
 
 } // namespace OHOS::Rosen

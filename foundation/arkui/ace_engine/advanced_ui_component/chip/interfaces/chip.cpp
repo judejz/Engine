@@ -21,15 +21,14 @@ extern const char _binary_chip_abc_start[];
 extern const char _binary_chip_abc_end[];
 
 // Napi get abc code function
-extern "C" __attribute__((visibility("default"))) void NAPI_arkui_advanced_Chip_GetABCCode(
-    const char** buf, int* buflen)
-{
-    if (buf != nullptr) {
-        *buf = _binary_chip_abc_start;
-    }
-    if (buflen != nullptr) {
-        *buflen = _binary_chip_abc_end - _binary_chip_abc_start;
-    }
+extern "C" __attribute__((visibility("default"))) void
+NAPI_arkui_advanced_Chip_GetABCCode(const char **buf, int *buflen) {
+  if (buf != nullptr) {
+    *buf = _binary_chip_abc_start;
+  }
+  if (buflen != nullptr) {
+    *buflen = _binary_chip_abc_end - _binary_chip_abc_start;
+  }
 }
 
 // Module define
@@ -38,12 +37,11 @@ static napi_module ChipsModule = {
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_modname = "arkui.advanced.Chip",
-    .nm_priv = ((void*)0),
-    .reserved = { 0 },
+    .nm_priv = ((void *)0),
+    .reserved = {0},
 };
 
 // Module register function
-extern "C" __attribute__((constructor)) void ChipsRegisterModule(void)
-{
-    napi_module_register(&ChipsModule);
+extern "C" __attribute__((constructor)) void ChipsRegisterModule(void) {
+  napi_module_register(&ChipsModule);
 }

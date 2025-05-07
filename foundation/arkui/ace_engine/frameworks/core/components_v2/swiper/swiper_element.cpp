@@ -19,117 +19,108 @@
 
 namespace OHOS::Ace::V2 {
 
-RefPtr<RenderNode> SwiperElement::CreateRenderNode()
-{
-    auto render = RenderElement::CreateRenderNode();
-    RefPtr<RenderSwiper> renderSwiper = AceType::DynamicCast<RenderSwiper>(render);
-    if (renderSwiper) {
-        renderSwiper->SetBuildChildByIndex([weak = WeakClaim(this)](int32_t index) {
-            auto element = weak.Upgrade();
-            if (!element) {
-                return false;
-            }
-            return element->BuildChildByIndex(index);
+RefPtr<RenderNode> SwiperElement::CreateRenderNode() {
+  auto render = RenderElement::CreateRenderNode();
+  RefPtr<RenderSwiper> renderSwiper =
+      AceType::DynamicCast<RenderSwiper>(render);
+  if (renderSwiper) {
+    renderSwiper->SetBuildChildByIndex([weak = WeakClaim(this)](int32_t index) {
+      auto element = weak.Upgrade();
+      if (!element) {
+        return false;
+      }
+      return element->BuildChildByIndex(index);
+    });
+
+    renderSwiper->SetDeleteChildByIndex(
+        [weak = WeakClaim(this)](int32_t index) {
+          auto element = weak.Upgrade();
+          if (!element) {
+            return;
+          }
+          element->DeleteChildByIndex(index);
         });
+  }
 
-        renderSwiper->SetDeleteChildByIndex([weak = WeakClaim(this)](int32_t index) {
-            auto element = weak.Upgrade();
-            if (!element) {
-                return;
-            }
-            element->DeleteChildByIndex(index);
-        });
-    }
-
-    return render;
+  return render;
 }
 
-void SwiperElement::PerformBuild()
-{
-    auto component = AceType::DynamicCast<SwiperComponent>(component_);
-    ACE_DCHECK(component); // MUST be SwiperComponent
-    V2::ElementProxyHost::UpdateChildren(component->GetChildren());
+void SwiperElement::PerformBuild() {
+  auto component = AceType::DynamicCast<SwiperComponent>(component_);
+  ACE_DCHECK(component); // MUST be SwiperComponent
+  V2::ElementProxyHost::UpdateChildren(component->GetChildren());
 }
 
-bool SwiperElement::BuildChildByIndex(int32_t index)
-{
-    if (index < 0) {
-        return false;
-    }
-    auto element = GetElementByIndex(index);
-    if (!element) {
-        LOGE("GetElementByIndex failed index=[%d]", index);
-        return false;
-    }
-    auto renderNode = element->GetRenderNode();
-    if (!renderNode) {
-        LOGE("GetRenderNode failed");
-        return false;
-    }
-    RefPtr<RenderSwiper> swiper = AceType::DynamicCast<RenderSwiper>(renderNode_);
-    if (!swiper) {
-        return false;
-    }
-    swiper->AddChildByIndex(index, renderNode);
-    return true;
+bool SwiperElement::BuildChildByIndex(int32_t index) {
+  if (index < 0) {
+    return false;
+  }
+  auto element = GetElementByIndex(index);
+  if (!element) {
+    LOGE("GetElementByIndex failed index=[%d]", index);
+    return false;
+  }
+  auto renderNode = element->GetRenderNode();
+  if (!renderNode) {
+    LOGE("GetRenderNode failed");
+    return false;
+  }
+  RefPtr<RenderSwiper> swiper = AceType::DynamicCast<RenderSwiper>(renderNode_);
+  if (!swiper) {
+    return false;
+  }
+  swiper->AddChildByIndex(index, renderNode);
+  return true;
 }
 
-void SwiperElement::DeleteChildByIndex(int32_t index)
-{
-    ReleaseElementByIndex(index);
-    RefPtr<RenderSwiper> swiper = AceType::DynamicCast<RenderSwiper>(renderNode_);
-    if (!swiper) {
-        return;
-    }
-    swiper->RemoveChildByIndex(index);
+void SwiperElement::DeleteChildByIndex(int32_t index) {
+  ReleaseElementByIndex(index);
+  RefPtr<RenderSwiper> swiper = AceType::DynamicCast<RenderSwiper>(renderNode_);
+  if (!swiper) {
+    return;
+  }
+  swiper->RemoveChildByIndex(index);
 }
 
-bool SwiperElement::RequestNextFocus(bool vertical, bool reverse, const Rect& rect)
-{
-    return true;
+bool SwiperElement::RequestNextFocus(bool vertical, bool reverse,
+                                     const Rect &rect) {
+  return true;
 }
 
-void SwiperElement::ApplyRenderChild(const RefPtr<RenderElement>& renderChild)
-{
-    if (!renderChild) {
-        LOGE("Element child is null");
-        return;
-    }
+void SwiperElement::ApplyRenderChild(const RefPtr<RenderElement> &renderChild) {
+  if (!renderChild) {
+    LOGE("Element child is null");
+    return;
+  }
 
-    if (!renderNode_) {
-        LOGE("RenderElement don't have a render node");
-        return;
-    }
-    renderNode_->AddChild(renderChild->GetRenderNode());
+  if (!renderNode_) {
+    LOGE("RenderElement don't have a render node");
+    return;
+  }
+  renderNode_->AddChild(renderChild->GetRenderNode());
 }
 
-RefPtr<Element> SwiperElement::OnUpdateElement(const RefPtr<Element>& element, const RefPtr<Component>& component)
-{
-    return UpdateChild(element, component);
+RefPtr<Element>
+SwiperElement::OnUpdateElement(const RefPtr<Element> &element,
+                               const RefPtr<Component> &component) {
+  return UpdateChild(element, component);
 }
 
-RefPtr<Component> SwiperElement::OnMakeEmptyComponent()
-{
-    return nullptr;
+RefPtr<Component> SwiperElement::OnMakeEmptyComponent() { return nullptr; }
+
+void SwiperElement::OnDataSourceUpdated(size_t startIndex) {
+  RefPtr<RenderSwiper> render = AceType::DynamicCast<RenderSwiper>(renderNode_);
+  if (!render) {
+    return;
+  }
+  render->OnDataSourceUpdated(ElementProxyHost::TotalCount(), startIndex);
+  auto context = context_.Upgrade();
+  if (context) {
+    context->AddPostFlushListener(AceType::Claim(this));
+  }
+  ElementProxyHost::OnDataSourceUpdated(startIndex);
 }
 
-void SwiperElement::OnDataSourceUpdated(size_t startIndex)
-{
-    RefPtr<RenderSwiper> render = AceType::DynamicCast<RenderSwiper>(renderNode_);
-    if (!render) {
-        return;
-    }
-    render->OnDataSourceUpdated(ElementProxyHost::TotalCount(), startIndex);
-    auto context = context_.Upgrade();
-    if (context) {
-        context->AddPostFlushListener(AceType::Claim(this));
-    }
-    ElementProxyHost::OnDataSourceUpdated(startIndex);
-}
-
-void SwiperElement::OnPostFlush()
-{
-    ReleaseRedundantComposeIds();
-}
+void SwiperElement::OnPostFlush() { ReleaseRedundantComposeIds(); }
 
 } // namespace OHOS::Ace::V2

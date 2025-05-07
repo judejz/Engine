@@ -23,47 +23,47 @@
 
 namespace OHOS::Ace::Framework {
 
-void JSContextMenu::Close(const JSCallbackInfo& args)
-{
-    TAG_LOGI(AceLogTag::ACE_MENU, "contextMenu close enter");
-    auto scopedDelegate = EngineHelper::GetCurrentDelegateSafely();
-    if (!scopedDelegate) {
-        // this case usually means there is no foreground container, need to figure out the reason.
-        LOGE("scopedDelegate is null, please check");
-        return;
-    }
+void JSContextMenu::Close(const JSCallbackInfo &args) {
+  TAG_LOGI(AceLogTag::ACE_MENU, "contextMenu close enter");
+  auto scopedDelegate = EngineHelper::GetCurrentDelegateSafely();
+  if (!scopedDelegate) {
+    // this case usually means there is no foreground container, need to figure
+    // out the reason.
+    LOGE("scopedDelegate is null, please check");
+    return;
+  }
 #if defined(MULTIPLE_WINDOW_SUPPORTED)
-    if (Container::IsCurrentUseNewPipeline()) {
-        SubwindowManager::GetInstance()->HideMenuNG();
-    } else {
-        SubwindowManager::GetInstance()->CloseMenu();
-    }
+  if (Container::IsCurrentUseNewPipeline()) {
+    SubwindowManager::GetInstance()->HideMenuNG();
+  } else {
+    SubwindowManager::GetInstance()->CloseMenu();
+  }
 #elif !defined(NG_BUILD)
-    // Close context menu.
-    auto container = Container::CurrentSafely();
-    if (container) {
-        auto context = AceType::DynamicCast<PipelineContext>(container->GetPipelineContext());
-        auto executor = container->GetTaskExecutor();
-        if (executor) {
-            executor->PostTask(
-                [context]() {
-                    if (context) {
-                        context->CloseContextMenu();
-                    }
-                },
-                TaskExecutor::TaskType::UI, "ArkUIContextMenuClose");
-        }
+  // Close context menu.
+  auto container = Container::CurrentSafely();
+  if (container) {
+    auto context =
+        AceType::DynamicCast<PipelineContext>(container->GetPipelineContext());
+    auto executor = container->GetTaskExecutor();
+    if (executor) {
+      executor->PostTask(
+          [context]() {
+            if (context) {
+              context->CloseContextMenu();
+            }
+          },
+          TaskExecutor::TaskType::UI, "ArkUIContextMenuClose");
     }
+  }
 #endif
-    args.SetReturnValue(args.This());
+  args.SetReturnValue(args.This());
 }
 
-void JSContextMenu::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSContextMenu>::Declare("ContextMenu");
-    JSClass<JSContextMenu>::StaticMethod("close", &JSContextMenu::Close);
+void JSContextMenu::JSBind(BindingTarget globalObj) {
+  JSClass<JSContextMenu>::Declare("ContextMenu");
+  JSClass<JSContextMenu>::StaticMethod("close", &JSContextMenu::Close);
 
-    JSClass<JSContextMenu>::InheritAndBind<JSViewAbstract>(globalObj);
+  JSClass<JSContextMenu>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 
 } // namespace OHOS::Ace::Framework

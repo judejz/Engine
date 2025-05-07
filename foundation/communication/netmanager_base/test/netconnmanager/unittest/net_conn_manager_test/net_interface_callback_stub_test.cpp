@@ -19,8 +19,8 @@
 #include <memory>
 
 #include "i_net_interface_callback.h"
-#include "net_interface_config.h"
 #include "net_interface_callback_stub.h"
+#include "net_interface_config.h"
 #include "net_manager_constants.h"
 
 namespace OHOS {
@@ -33,13 +33,13 @@ constexpr const char *TEST_IFACE = "eth0";
 
 class NetInterfaceCallbackStubTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 
-    static inline std::shared_ptr<NetInterfaceStateCallbackStub> instance_ =
-        std::make_shared<NetInterfaceStateCallbackStub>();
+  static inline std::shared_ptr<NetInterfaceStateCallbackStub> instance_ =
+      std::make_shared<NetInterfaceStateCallbackStub>();
 };
 
 void NetInterfaceCallbackStubTest::SetUpTestCase() {}
@@ -55,13 +55,14 @@ void NetInterfaceCallbackStubTest::TearDown() {}
  * @tc.desc: Test NetInterfaceStateCallbackStub OnRemoteRequest.
  * @tc.type: FUNC
  */
-HWTEST_F(NetInterfaceCallbackStubTest, OnRemoteRequestTest001, TestSize.Level1)
-{
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(OUT_OF_RANGE_CODE, data, reply, option);
-    EXPECT_EQ(ret, NETMANAGER_ERR_DESCRIPTOR_MISMATCH);
+HWTEST_F(NetInterfaceCallbackStubTest, OnRemoteRequestTest001,
+         TestSize.Level1) {
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+  int32_t ret =
+      instance_->OnRemoteRequest(OUT_OF_RANGE_CODE, data, reply, option);
+  EXPECT_EQ(ret, NETMANAGER_ERR_DESCRIPTOR_MISMATCH);
 }
 
 /**
@@ -69,14 +70,15 @@ HWTEST_F(NetInterfaceCallbackStubTest, OnRemoteRequestTest001, TestSize.Level1)
  * @tc.desc: Test NetInterfaceStateCallbackStub OnRemoteRequest.
  * @tc.type: FUNC
  */
-HWTEST_F(NetInterfaceCallbackStubTest, OnRemoteRequestTest002, TestSize.Level1)
-{
-    MessageParcel data;
-    data.WriteInterfaceToken(NetInterfaceStateCallbackStub::GetDescriptor());
-    MessageParcel reply;
-    MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(OUT_OF_RANGE_CODE, data, reply, option);
-    EXPECT_EQ(ret, IPC_STUB_UNKNOW_TRANS_ERR);
+HWTEST_F(NetInterfaceCallbackStubTest, OnRemoteRequestTest002,
+         TestSize.Level1) {
+  MessageParcel data;
+  data.WriteInterfaceToken(NetInterfaceStateCallbackStub::GetDescriptor());
+  MessageParcel reply;
+  MessageOption option;
+  int32_t ret =
+      instance_->OnRemoteRequest(OUT_OF_RANGE_CODE, data, reply, option);
+  EXPECT_EQ(ret, IPC_STUB_UNKNOW_TRANS_ERR);
 }
 
 /**
@@ -84,43 +86,46 @@ HWTEST_F(NetInterfaceCallbackStubTest, OnRemoteRequestTest002, TestSize.Level1)
  * @tc.desc: Test NetInterfaceStateCallbackStub OnInterfaceAddressUpdated.
  * @tc.type: FUNC
  */
-HWTEST_F(NetInterfaceCallbackStubTest, OnInterfaceAddressUpdatedTest001, TestSize.Level1)
-{
-    int32_t ret = NETMANAGER_SUCCESS;
-    MessageParcel data;
-    if (!data.WriteInterfaceToken(NetInterfaceStateCallbackStub::GetDescriptor())) {
-        ret = NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL;
-    }
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(NetInterfaceCallbackStubTest, OnInterfaceAddressUpdatedTest001,
+         TestSize.Level1) {
+  int32_t ret = NETMANAGER_SUCCESS;
+  MessageParcel data;
+  if (!data.WriteInterfaceToken(
+          NetInterfaceStateCallbackStub::GetDescriptor())) {
+    ret = NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL;
+  }
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    ret = NETMANAGER_SUCCESS;
-    if (!data.WriteString(TEST_IPV4_ADDR)) {
-        ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
-    }
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  ret = NETMANAGER_SUCCESS;
+  if (!data.WriteString(TEST_IPV4_ADDR)) {
+    ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
+  }
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    if (!data.WriteString(TEST_IFACE)) {
-        ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
-    }
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  if (!data.WriteString(TEST_IFACE)) {
+    ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
+  }
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    int32_t flag = 0xffff;
-    if (!data.WriteInt32(flag)) {
-        ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
-    }
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  int32_t flag = 0xffff;
+  if (!data.WriteInt32(flag)) {
+    ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
+  }
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    int32_t scope = 1;
-    if (!data.WriteInt32(scope)) {
-        ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
-    }
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  int32_t scope = 1;
+  if (!data.WriteInt32(scope)) {
+    ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
+  }
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    MessageParcel reply;
-    MessageOption option;
-    ret = instance_->OnRemoteRequest(static_cast<uint32_t>(InterfaceCallbackInterfaceCode::CMD_ON_IFACE_ADDR_UPDATED),
-                                     data, reply, option);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  MessageParcel reply;
+  MessageOption option;
+  ret = instance_->OnRemoteRequest(
+      static_cast<uint32_t>(
+          InterfaceCallbackInterfaceCode::CMD_ON_IFACE_ADDR_UPDATED),
+      data, reply, option);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
 /**
@@ -128,43 +133,46 @@ HWTEST_F(NetInterfaceCallbackStubTest, OnInterfaceAddressUpdatedTest001, TestSiz
  * @tc.desc: Test NetInterfaceStateCallbackStub OnInterfaceAddressRemoved.
  * @tc.type: FUNC
  */
-HWTEST_F(NetInterfaceCallbackStubTest, OnInterfaceAddressRemovedTest001, TestSize.Level1)
-{
-    int32_t ret = NETMANAGER_SUCCESS;
-    MessageParcel data;
-    if (!data.WriteInterfaceToken(NetInterfaceStateCallbackStub::GetDescriptor())) {
-        ret = NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL;
-    }
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(NetInterfaceCallbackStubTest, OnInterfaceAddressRemovedTest001,
+         TestSize.Level1) {
+  int32_t ret = NETMANAGER_SUCCESS;
+  MessageParcel data;
+  if (!data.WriteInterfaceToken(
+          NetInterfaceStateCallbackStub::GetDescriptor())) {
+    ret = NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL;
+  }
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    ret = NETMANAGER_SUCCESS;
-    if (!data.WriteString(TEST_IPV4_ADDR)) {
-        ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
-    }
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  ret = NETMANAGER_SUCCESS;
+  if (!data.WriteString(TEST_IPV4_ADDR)) {
+    ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
+  }
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    if (!data.WriteString(TEST_IFACE)) {
-        ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
-    }
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  if (!data.WriteString(TEST_IFACE)) {
+    ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
+  }
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    int32_t flag = 0xffff;
-    if (!data.WriteInt32(flag)) {
-        ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
-    }
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  int32_t flag = 0xffff;
+  if (!data.WriteInt32(flag)) {
+    ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
+  }
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    int32_t scope = 1;
-    if (!data.WriteInt32(scope)) {
-        ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
-    }
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  int32_t scope = 1;
+  if (!data.WriteInt32(scope)) {
+    ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
+  }
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    MessageParcel reply;
-    MessageOption option;
-    ret = instance_->OnRemoteRequest(
-        static_cast<uint32_t>(InterfaceCallbackInterfaceCode::CMD_ON_IFACE_ADDR_REMOVED), data, reply, option);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  MessageParcel reply;
+  MessageOption option;
+  ret = instance_->OnRemoteRequest(
+      static_cast<uint32_t>(
+          InterfaceCallbackInterfaceCode::CMD_ON_IFACE_ADDR_REMOVED),
+      data, reply, option);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
 /**
@@ -172,25 +180,27 @@ HWTEST_F(NetInterfaceCallbackStubTest, OnInterfaceAddressRemovedTest001, TestSiz
  * @tc.desc: Test NetInterfaceStateCallbackStub OnInterfaceAdded.
  * @tc.type: FUNC
  */
-HWTEST_F(NetInterfaceCallbackStubTest, OnInterfaceAddedTest001, TestSize.Level1)
-{
-    int32_t ret = NETMANAGER_SUCCESS;
-    MessageParcel data;
-    if (!data.WriteInterfaceToken(NetInterfaceStateCallbackStub::GetDescriptor())) {
-        ret = NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL;
-    }
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(NetInterfaceCallbackStubTest, OnInterfaceAddedTest001,
+         TestSize.Level1) {
+  int32_t ret = NETMANAGER_SUCCESS;
+  MessageParcel data;
+  if (!data.WriteInterfaceToken(
+          NetInterfaceStateCallbackStub::GetDescriptor())) {
+    ret = NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL;
+  }
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    if (!data.WriteString(TEST_IFACE)) {
-        ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
-    }
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  if (!data.WriteString(TEST_IFACE)) {
+    ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
+  }
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    MessageParcel reply;
-    MessageOption option;
-    ret = instance_->OnRemoteRequest(
-        static_cast<uint32_t>(InterfaceCallbackInterfaceCode::CMD_ON_IFACE_ADDED), data, reply, option);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  MessageParcel reply;
+  MessageOption option;
+  ret = instance_->OnRemoteRequest(
+      static_cast<uint32_t>(InterfaceCallbackInterfaceCode::CMD_ON_IFACE_ADDED),
+      data, reply, option);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
 /**
@@ -198,25 +208,28 @@ HWTEST_F(NetInterfaceCallbackStubTest, OnInterfaceAddedTest001, TestSize.Level1)
  * @tc.desc: Test NetInterfaceStateCallbackStub OnInterfaceRemoved.
  * @tc.type: FUNC
  */
-HWTEST_F(NetInterfaceCallbackStubTest, OnInterfaceRemovedTest001, TestSize.Level1)
-{
-    int32_t ret = NETMANAGER_SUCCESS;
-    MessageParcel data;
-    if (!data.WriteInterfaceToken(NetInterfaceStateCallbackStub::GetDescriptor())) {
-        ret = NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL;
-    }
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(NetInterfaceCallbackStubTest, OnInterfaceRemovedTest001,
+         TestSize.Level1) {
+  int32_t ret = NETMANAGER_SUCCESS;
+  MessageParcel data;
+  if (!data.WriteInterfaceToken(
+          NetInterfaceStateCallbackStub::GetDescriptor())) {
+    ret = NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL;
+  }
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    if (!data.WriteString(TEST_IFACE)) {
-        ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
-    }
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  if (!data.WriteString(TEST_IFACE)) {
+    ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
+  }
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    MessageParcel reply;
-    MessageOption option;
-    ret = instance_->OnRemoteRequest(
-        static_cast<uint32_t>(InterfaceCallbackInterfaceCode::CMD_ON_IFACE_REMOVED), data, reply, option);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  MessageParcel reply;
+  MessageOption option;
+  ret = instance_->OnRemoteRequest(
+      static_cast<uint32_t>(
+          InterfaceCallbackInterfaceCode::CMD_ON_IFACE_REMOVED),
+      data, reply, option);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
 /**
@@ -224,30 +237,33 @@ HWTEST_F(NetInterfaceCallbackStubTest, OnInterfaceRemovedTest001, TestSize.Level
  * @tc.desc: Test NetInterfaceStateCallbackStub OnInterfaceChanged.
  * @tc.type: FUNC
  */
-HWTEST_F(NetInterfaceCallbackStubTest, OnInterfaceChangedTest001, TestSize.Level1)
-{
-    int32_t ret = NETMANAGER_SUCCESS;
-    MessageParcel data;
-    if (!data.WriteInterfaceToken(NetInterfaceStateCallbackStub::GetDescriptor())) {
-        ret = NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL;
-    }
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(NetInterfaceCallbackStubTest, OnInterfaceChangedTest001,
+         TestSize.Level1) {
+  int32_t ret = NETMANAGER_SUCCESS;
+  MessageParcel data;
+  if (!data.WriteInterfaceToken(
+          NetInterfaceStateCallbackStub::GetDescriptor())) {
+    ret = NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL;
+  }
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    if (!data.WriteString(TEST_IFACE)) {
-        ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
-    }
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  if (!data.WriteString(TEST_IFACE)) {
+    ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
+  }
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    if (!data.WriteBool(true)) {
-        ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
-    }
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  if (!data.WriteBool(true)) {
+    ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
+  }
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    MessageParcel reply;
-    MessageOption option;
-    ret = instance_->OnRemoteRequest(
-        static_cast<uint32_t>(InterfaceCallbackInterfaceCode::CMD_ON_IFACE_CHANGED), data, reply, option);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  MessageParcel reply;
+  MessageOption option;
+  ret = instance_->OnRemoteRequest(
+      static_cast<uint32_t>(
+          InterfaceCallbackInterfaceCode::CMD_ON_IFACE_CHANGED),
+      data, reply, option);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
 /**
@@ -255,30 +271,33 @@ HWTEST_F(NetInterfaceCallbackStubTest, OnInterfaceChangedTest001, TestSize.Level
  * @tc.desc: Test NetInterfaceStateCallbackStub OnInterfaceLinkStateChanged.
  * @tc.type: FUNC
  */
-HWTEST_F(NetInterfaceCallbackStubTest, OnInterfaceLinkStateChangedTest001, TestSize.Level1)
-{
-    int32_t ret = NETMANAGER_SUCCESS;
-    MessageParcel data;
-    if (!data.WriteInterfaceToken(NetInterfaceStateCallbackStub::GetDescriptor())) {
-        ret = NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL;
-    }
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(NetInterfaceCallbackStubTest, OnInterfaceLinkStateChangedTest001,
+         TestSize.Level1) {
+  int32_t ret = NETMANAGER_SUCCESS;
+  MessageParcel data;
+  if (!data.WriteInterfaceToken(
+          NetInterfaceStateCallbackStub::GetDescriptor())) {
+    ret = NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL;
+  }
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    if (!data.WriteString(TEST_IFACE)) {
-        ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
-    }
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  if (!data.WriteString(TEST_IFACE)) {
+    ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
+  }
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    if (!data.WriteBool(true)) {
-        ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
-    }
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  if (!data.WriteBool(true)) {
+    ret = NETMANAGER_ERR_WRITE_DATA_FAIL;
+  }
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    MessageParcel reply;
-    MessageOption option;
-    ret = instance_->OnRemoteRequest(
-        static_cast<uint32_t>(InterfaceCallbackInterfaceCode::CMD_ON_IFACE_LINK_STATE_CHANGED), data, reply, option);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  MessageParcel reply;
+  MessageOption option;
+  ret = instance_->OnRemoteRequest(
+      static_cast<uint32_t>(
+          InterfaceCallbackInterfaceCode::CMD_ON_IFACE_LINK_STATE_CHANGED),
+      data, reply, option);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 } // namespace
 } // namespace NetManagerStandard

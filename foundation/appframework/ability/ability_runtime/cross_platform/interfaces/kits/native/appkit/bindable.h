@@ -24,63 +24,48 @@ class Runtime;
 namespace Platform {
 class BindingObject final {
 public:
-    template<class T>
-    BindingObject(Runtime& runtime, T* ptr) : runtime_(runtime), object_(ptr, SimpleRelease<T>)
-    {}
-    ~BindingObject() = default;
+  template <class T>
+  BindingObject(Runtime &runtime, T *ptr)
+      : runtime_(runtime), object_(ptr, SimpleRelease<T>) {}
+  ~BindingObject() = default;
 
-    template<class T>
-    T* Get()
-    {
-        return static_cast<T*>(object_.get());
-    }
+  template <class T> T *Get() { return static_cast<T *>(object_.get()); }
 
-    void Reset()
-    {
-        object_.reset();
-    }
+  void Reset() { object_.reset(); }
 
-    Runtime& GetRuntime()
-    {
-        return runtime_;
-    }
+  Runtime &GetRuntime() { return runtime_; }
 
-    BindingObject(const BindingObject&) = delete;
-    BindingObject& operator=(const BindingObject&) = delete;
-    BindingObject(BindingObject&&) = delete;
-    BindingObject& operator=(BindingObject&&) = delete;
+  BindingObject(const BindingObject &) = delete;
+  BindingObject &operator=(const BindingObject &) = delete;
+  BindingObject(BindingObject &&) = delete;
+  BindingObject &operator=(BindingObject &&) = delete;
 
 private:
-    template<class T>
-    static void SimpleRelease(void* ptr)
-    {
-        // There is no need to delete here
-    }
+  template <class T> static void SimpleRelease(void *ptr) {
+    // There is no need to delete here
+  }
 
-    Runtime& runtime_;
-    std::unique_ptr<void, void (*)(void*)> object_;
+  Runtime &runtime_;
+  std::unique_ptr<void, void (*)(void *)> object_;
 };
 
 class Bindable {
 public:
-    virtual ~Bindable() = default;
+  virtual ~Bindable() = default;
 
-    template<class T>
-    void Bind(Runtime& runtime, T* object)
-    {
-        object_ = std::make_unique<BindingObject>(runtime, object);
-    }
+  template <class T> void Bind(Runtime &runtime, T *object) {
+    object_ = std::make_unique<BindingObject>(runtime, object);
+  }
 
-    const std::unique_ptr<BindingObject>& GetBindingObject() const
-    {
-        return object_;
-    }
+  const std::unique_ptr<BindingObject> &GetBindingObject() const {
+    return object_;
+  }
 
 protected:
-    Bindable() = default;
+  Bindable() = default;
 
 private:
-    std::unique_ptr<BindingObject> object_;
+  std::unique_ptr<BindingObject> object_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

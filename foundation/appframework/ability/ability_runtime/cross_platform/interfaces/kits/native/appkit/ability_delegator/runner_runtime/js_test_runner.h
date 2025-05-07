@@ -30,50 +30,53 @@ using namespace AbilityRuntime;
 
 class JsTestRunner : public TestRunner {
 public:
-    /**
-     * Creates a TestRunner instance with the input parameter passed.
-     *
-     * @param runtime Indicates the ability runtime.
-     * @param args Indicates the AbilityDelegatorArgs object.
-     * @param bundleInfo Indicates the bundle info.
-     * @return the TestRunner object if JsTestRunner object is created successfully; returns null otherwise.
-     */
-    static std::unique_ptr<TestRunner> Create(const std::unique_ptr<Runtime> &runtime,
-        const std::shared_ptr<AbilityDelegatorArgs> &args, const std::shared_ptr<BundleInfo> &bundleInfo,
-        bool isFaJsModel);
+  /**
+   * Creates a TestRunner instance with the input parameter passed.
+   *
+   * @param runtime Indicates the ability runtime.
+   * @param args Indicates the AbilityDelegatorArgs object.
+   * @param bundleInfo Indicates the bundle info.
+   * @return the TestRunner object if JsTestRunner object is created
+   * successfully; returns null otherwise.
+   */
+  static std::unique_ptr<TestRunner>
+  Create(const std::unique_ptr<Runtime> &runtime,
+         const std::shared_ptr<AbilityDelegatorArgs> &args,
+         const std::shared_ptr<BundleInfo> &bundleInfo, bool isFaJsModel);
 
-    /**
-     * Default deconstructor used to deconstruct.
-     */
-    ~JsTestRunner() override;
+  /**
+   * Default deconstructor used to deconstruct.
+   */
+  ~JsTestRunner() override;
 
-    /**
-     * Prepares the testing environment for running test code.
-     */
-    void Prepare() override;
+  /**
+   * Prepares the testing environment for running test code.
+   */
+  void Prepare() override;
 
-    /**
-     * Runs all test code.
-     */
-    void Run() override;
+  /**
+   * Runs all test code.
+   */
+  void Run() override;
 
-    bool Initialize() override;
+  bool Initialize() override;
 
 private:
-    JsTestRunner(JsRuntime &jsRuntime,
-        const std::shared_ptr<AbilityDelegatorArgs> &args, const std::shared_ptr<BundleInfo> &bundleInfo,
-        bool isFaJsModel);
+  JsTestRunner(JsRuntime &jsRuntime,
+               const std::shared_ptr<AbilityDelegatorArgs> &args,
+               const std::shared_ptr<BundleInfo> &bundleInfo, bool isFaJsModel);
 
-    void CallObjectMethod(const char *name, napi_value const *argv = nullptr, size_t argc = 0);
-    void ReportFinished(const std::string &msg);
-    void ReportStatus(const std::string &msg);
+  void CallObjectMethod(const char *name, napi_value const *argv = nullptr,
+                        size_t argc = 0);
+  void ReportFinished(const std::string &msg);
+  void ReportStatus(const std::string &msg);
 
-    JsRuntime &jsRuntime_;
-    std::unique_ptr<NativeReference> jsTestRunnerObj_;
-    std::string srcPath_;
-    std::string hapPath_;
-    bool isFaJsModel_ = false;
+  JsRuntime &jsRuntime_;
+  std::unique_ptr<NativeReference> jsTestRunnerObj_;
+  std::string srcPath_;
+  std::string hapPath_;
+  bool isFaJsModel_ = false;
 };
-}  // namespace RunnerRuntime
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_RUNTIME_JS_TEST_RUNNER_H
+} // namespace RunnerRuntime
+} // namespace OHOS
+#endif // OHOS_ABILITY_RUNTIME_JS_TEST_RUNNER_H

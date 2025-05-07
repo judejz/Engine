@@ -17,21 +17,12 @@
 
 namespace FRAME_TRACE {
 
-RenderFrameTrace* RenderFrameTrace::implInstance_ = nullptr;
+RenderFrameTrace *RenderFrameTrace::implInstance_ = nullptr;
 
-bool RenderFrameTrace::RenderFrameTraceIsOpen()
-{
-    return false;
-}
+bool RenderFrameTrace::RenderFrameTraceIsOpen() { return false; }
 
-bool RenderFrameTrace::RenderFrameTraceOpen()
-{
-    return false;
-}
+bool RenderFrameTrace::RenderFrameTraceOpen() { return false; }
 
-bool RenderFrameTrace::RenderFrameTraceClose()
-{
-    return false;
-}
+bool RenderFrameTrace::RenderFrameTraceClose() { return false; }
 
 } // namespace FRAME_TRACE

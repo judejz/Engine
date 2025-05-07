@@ -23,22 +23,29 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT SymbolModelNG : public SymbolModel {
 public:
-    void Create(const std::uint32_t& unicode) override;
-    void SetFontWeight(const Ace::FontWeight& value) override;
-    void SetFontSize(const CalcDimension& value) override;
-    void SetSymbolRenderingStrategy(const std::uint32_t renderingStrategy) override;
-    void SetFontColor(std::vector<Color>& symbolColor) override;
-    void SetSymbolEffect(const std::uint32_t effectStrategy) override;
-    void SetClipEdge() override;
-    void SetSymbolEffectOptions(NG::SymbolEffectOptions& symbolEffectOptions) override;
+  void Create(const std::uint32_t &unicode) override;
+  void SetFontWeight(const Ace::FontWeight &value) override;
+  void SetFontSize(const CalcDimension &value) override;
+  void
+  SetSymbolRenderingStrategy(const std::uint32_t renderingStrategy) override;
+  void SetFontColor(std::vector<Color> &symbolColor) override;
+  void SetSymbolEffect(const std::uint32_t effectStrategy) override;
+  void SetClipEdge() override;
+  void
+  SetSymbolEffectOptions(NG::SymbolEffectOptions &symbolEffectOptions) override;
 
-    static void SetFontColor(FrameNode* frameNode, const std::vector<Color>& symbolColor);
-    static void SetFontSize(FrameNode* frameNode, const Dimension& value);
-    static void SetFontWeight(FrameNode* frameNode, Ace::FontWeight value);
-    static void SetRenderingStrategy(FrameNode* frameNode, const std::uint32_t renderingStrategy);
-    static void SetSymbolEffect(FrameNode* frameNode, const std::uint32_t effectStrategy);
-    static void InitialSymbol(FrameNode* frameNode, const std::uint32_t& unicode);
-    static void SetSymbolEffectOptions(FrameNode* frameNode, NG::SymbolEffectOptions& symbolEffectOptions);
+  static void SetFontColor(FrameNode *frameNode,
+                           const std::vector<Color> &symbolColor);
+  static void SetFontSize(FrameNode *frameNode, const Dimension &value);
+  static void SetFontWeight(FrameNode *frameNode, Ace::FontWeight value);
+  static void SetRenderingStrategy(FrameNode *frameNode,
+                                   const std::uint32_t renderingStrategy);
+  static void SetSymbolEffect(FrameNode *frameNode,
+                              const std::uint32_t effectStrategy);
+  static void InitialSymbol(FrameNode *frameNode, const std::uint32_t &unicode);
+  static void
+  SetSymbolEffectOptions(FrameNode *frameNode,
+                         NG::SymbolEffectOptions &symbolEffectOptions);
 };
 } // namespace OHOS::Ace::NG
 

@@ -18,8 +18,8 @@
 
 #include "native_engine/native_value.h"
 
-#include "native_engine/native_deferred.h"
 #include "ecmascript/napi/include/jsnapi.h"
+#include "native_engine/native_deferred.h"
 
 class ArkNativeEngine;
 
@@ -28,16 +28,17 @@ using PromiseCapabilityRef = panda::PromiseCapabilityRef;
 
 class ArkNativeDeferred : public NativeDeferred {
 public:
-    ArkNativeDeferred(ArkNativeEngine* engine, panda::Local<PromiseCapabilityRef> deferred);
-    ~ArkNativeDeferred();
-    void Resolve(napi_value data) override;
-    void Reject(napi_value reason) override;
+  ArkNativeDeferred(ArkNativeEngine *engine,
+                    panda::Local<PromiseCapabilityRef> deferred);
+  ~ArkNativeDeferred();
+  void Resolve(napi_value data) override;
+  void Reject(napi_value reason) override;
 
 private:
-    ArkNativeEngine* engine_;
-    panda::Global<PromiseCapabilityRef> deferred_;
+  ArkNativeEngine *engine_;
+  panda::Global<PromiseCapabilityRef> deferred_;
 #ifdef ENABLE_CONTAINER_SCOPE
-    int32_t scopeId_ = -1;
+  int32_t scopeId_ = -1;
 #endif
 };
 

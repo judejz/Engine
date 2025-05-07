@@ -19,26 +19,23 @@
 #include "core/components_ng/pattern/window_scene/root/root_scene_model.h"
 
 namespace OHOS::Ace::Framework {
-void JSRootScene::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSRootScene>::Declare("RootScene");
-    JSClass<JSRootScene>::StaticMethod("create", &JSRootScene::Create, MethodOptions::NONE);
-    JSClass<JSRootScene>::StaticMethod("pop", &JSRootScene::Pop, MethodOptions::NONE);
-    JSClass<JSRootScene>::Bind(globalObj);
+void JSRootScene::JSBind(BindingTarget globalObj) {
+  JSClass<JSRootScene>::Declare("RootScene");
+  JSClass<JSRootScene>::StaticMethod("create", &JSRootScene::Create,
+                                     MethodOptions::NONE);
+  JSClass<JSRootScene>::StaticMethod("pop", &JSRootScene::Pop,
+                                     MethodOptions::NONE);
+  JSClass<JSRootScene>::Bind(globalObj);
 }
 
-void JSRootScene::Create(const JSCallbackInfo& info)
-{
-    if (!Container::IsCurrentUseNewPipeline()) {
-        LOGE("Window scene is only supported on new pipeline!");
-        return;
-    }
+void JSRootScene::Create(const JSCallbackInfo &info) {
+  if (!Container::IsCurrentUseNewPipeline()) {
+    LOGE("Window scene is only supported on new pipeline!");
+    return;
+  }
 
-    NG::RootSceneModel::Create();
+  NG::RootSceneModel::Create();
 }
 
-void JSRootScene::Pop()
-{
-    ViewStackModel::GetInstance()->PopContainer();
-}
+void JSRootScene::Pop() { ViewStackModel::GetInstance()->PopContainer(); }
 } // namespace OHOS::Ace::Framework

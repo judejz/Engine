@@ -25,24 +25,21 @@ namespace OHOS {
 namespace Rosen {
 class RSRenderResult final {
 public:
-    RSRenderResult(const RectI& r, std::shared_ptr<Drawing::DrawCmdList> dcl) : dirty_(r), drawCmdList_(dcl) {}
-    ~RSRenderResult() = default;
+  RSRenderResult(const RectI &r, std::shared_ptr<Drawing::DrawCmdList> dcl)
+      : dirty_(r), drawCmdList_(dcl) {}
+  ~RSRenderResult() = default;
 
-    RectI GetDirtyRegion() const
-    {
-        return dirty_;
-    }
-    std::shared_ptr<Drawing::DrawCmdList> GetDrawCmdList() const
-    {
-        return drawCmdList_;
-    }
+  RectI GetDirtyRegion() const { return dirty_; }
+  std::shared_ptr<Drawing::DrawCmdList> GetDrawCmdList() const {
+    return drawCmdList_;
+  }
 
 private:
-    RectI dirty_;
-    std::shared_ptr<Drawing::DrawCmdList> drawCmdList_;
+  RectI dirty_;
+  std::shared_ptr<Drawing::DrawCmdList> drawCmdList_;
 };
 
-using RenderFinishedCallback = std::function<void(const RSRenderResult&)>;
+using RenderFinishedCallback = std::function<void(const RSRenderResult &)>;
 } // namespace Rosen
 } // namespace OHOS
 

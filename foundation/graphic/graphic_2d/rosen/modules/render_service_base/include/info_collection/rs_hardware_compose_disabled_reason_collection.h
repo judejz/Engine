@@ -26,45 +26,49 @@ namespace Rosen {
 static const size_t HWC_DISABLED_REASON_INFO_OFFSET = 4;
 
 enum HwcDisabledReasons {
-    DISABLED_BY_FLITER_RECT = 0,
-    DISABLED_BY_TRANSPARENT_CLEAN_FLITER = 1,
-    DISABLED_BY_TRANSPARENT_DIRTY_FLITER = 2,
-    DISABLED_BY_ACCUMULATED_ALPHA = 3,
-    DISABLED_BY_ROTATION = 4,
-    DISABLED_BY_HWC_NODE_ABOVE = 5,
-    DISABLED_BY_BACKGROUND_ALPHA = 6,
-    DISABLED_BY_INVALID_PARAM = 7,
-    DISABLED_BY_PREVALIDATE = 8,
-    DISABLED_BY_SRC_PIXEL = 9,
-    DISABLED_BY_BUFFER_NONMATCH = 10,
-    DISABLED_REASON_LENGTH = 11,
+  DISABLED_BY_FLITER_RECT = 0,
+  DISABLED_BY_TRANSPARENT_CLEAN_FLITER = 1,
+  DISABLED_BY_TRANSPARENT_DIRTY_FLITER = 2,
+  DISABLED_BY_ACCUMULATED_ALPHA = 3,
+  DISABLED_BY_ROTATION = 4,
+  DISABLED_BY_HWC_NODE_ABOVE = 5,
+  DISABLED_BY_BACKGROUND_ALPHA = 6,
+  DISABLED_BY_INVALID_PARAM = 7,
+  DISABLED_BY_PREVALIDATE = 8,
+  DISABLED_BY_SRC_PIXEL = 9,
+  DISABLED_BY_BUFFER_NONMATCH = 10,
+  DISABLED_REASON_LENGTH = 11,
 };
 
 struct HwcDisabledReasonInfo {
-    int32_t disabledReasonStatistics[HwcDisabledReasons::DISABLED_REASON_LENGTH] = {0};
-    int32_t pidOfBelongsApp = 0;
-    std::string nodeName = "";
+  int32_t disabledReasonStatistics[HwcDisabledReasons::DISABLED_REASON_LENGTH] =
+      {0};
+  int32_t pidOfBelongsApp = 0;
+  std::string nodeName = "";
 };
 
 using HwcDisabledReasonInfos = std::vector<HwcDisabledReasonInfo>;
 
 class RSB_EXPORT HwcDisabledReasonCollection {
 public:
-    static HwcDisabledReasonCollection& GetInstance();
+  static HwcDisabledReasonCollection &GetInstance();
 
-    void UpdateHwcDisabledReasonForDFX(NodeId id, int32_t disabledReason, const std::string& nodeName);
-    HwcDisabledReasonInfos GetHwcDisabledReasonInfo();
+  void UpdateHwcDisabledReasonForDFX(NodeId id, int32_t disabledReason,
+                                     const std::string &nodeName);
+  HwcDisabledReasonInfos GetHwcDisabledReasonInfo();
 
 private:
-    HwcDisabledReasonCollection();
-    ~HwcDisabledReasonCollection() noexcept;
-    HwcDisabledReasonCollection(const HwcDisabledReasonCollection&) = delete;
-    HwcDisabledReasonCollection(const HwcDisabledReasonCollection&&) = delete;
-    HwcDisabledReasonCollection& operator=(const HwcDisabledReasonCollection&) = delete;
-    HwcDisabledReasonCollection& operator=(const HwcDisabledReasonCollection&&) = delete;
+  HwcDisabledReasonCollection();
+  ~HwcDisabledReasonCollection() noexcept;
+  HwcDisabledReasonCollection(const HwcDisabledReasonCollection &) = delete;
+  HwcDisabledReasonCollection(const HwcDisabledReasonCollection &&) = delete;
+  HwcDisabledReasonCollection &
+  operator=(const HwcDisabledReasonCollection &) = delete;
+  HwcDisabledReasonCollection &
+  operator=(const HwcDisabledReasonCollection &&) = delete;
 
-    std::unordered_map<NodeId, HwcDisabledReasonInfo> hwcDisabledReasonInfoMap_;
-    mutable std::mutex hwcDisabledReasonMtx_;
+  std::unordered_map<NodeId, HwcDisabledReasonInfo> hwcDisabledReasonInfoMap_;
+  mutable std::mutex hwcDisabledReasonMtx_;
 };
 } // namespace Rosen
 } // namespace OHOS

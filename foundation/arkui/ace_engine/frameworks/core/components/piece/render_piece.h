@@ -26,23 +26,24 @@
 namespace OHOS::Ace {
 
 class RenderPiece : public RenderNode {
-    DECLARE_ACE_TYPE(RenderPiece, RenderNode);
+  DECLARE_ACE_TYPE(RenderPiece, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    void OnStatusChanged(RenderStatus renderStatus) override;
-    void OnPaintFinish() override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  void OnStatusChanged(RenderStatus renderStatus) override;
+  void OnPaintFinish() override;
+
 protected:
-    bool MouseHoverTest(const Point& parentLocalPoint) override;
-    void OnMouseHoverEnterTest() override;
-    void OnMouseHoverExitTest() override;
-    RefPtr<PieceComponent> pieceComponent_;
+  bool MouseHoverTest(const Point &parentLocalPoint) override;
+  void OnMouseHoverEnterTest() override;
+  void OnMouseHoverExitTest() override;
+  RefPtr<PieceComponent> pieceComponent_;
 
 private:
-    RenderStatus renderStatus_ = RenderStatus::DEFAULT;
+  RenderStatus renderStatus_ = RenderStatus::DEFAULT;
 };
 
 } // namespace OHOS::Ace

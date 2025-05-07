@@ -23,19 +23,19 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT SheetComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(SheetComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(SheetComposedElement, InspectorComposedElement)
 
 public:
-    explicit SheetComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~SheetComposedElement() override = default;
+  explicit SheetComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~SheetComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return SheetElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return SheetElement::TypeId();
+  }
 };
 
 } // namespace OHOS::Ace::V2

@@ -28,108 +28,95 @@
 namespace OHOS::Ace {
 
 enum class GeometryBoxType {
-    NONE,
-    MARGIN_BOX,
-    BORDER_BOX,
-    PADDING_BOX,
-    CONTENT_BOX,
+  NONE,
+  MARGIN_BOX,
+  BORDER_BOX,
+  PADDING_BOX,
+  CONTENT_BOX,
 };
 
-
 enum class LengthMode {
-    HORIZONTAL,
-    VERTICAL,
-    OTHER,
+  HORIZONTAL,
+  VERTICAL,
+  OTHER,
 };
 
 class ACE_EXPORT ClipPath final : public AceType {
-    DECLARE_ACE_TYPE(ClipPath, AceType);
+  DECLARE_ACE_TYPE(ClipPath, AceType);
 
 public:
-    ClipPath() = default;
-    explicit ClipPath(const RefPtr<BasicShape>& basicShape) : basicShape_(basicShape) {}
-    ClipPath(GeometryBoxType geometryBoxType, const RefPtr<BasicShape>& basicShape)
-        : geometryBoxType_(geometryBoxType), basicShape_(basicShape)
-    {}
-    ~ClipPath() override = default;
+  ClipPath() = default;
+  explicit ClipPath(const RefPtr<BasicShape> &basicShape)
+      : basicShape_(basicShape) {}
+  ClipPath(GeometryBoxType geometryBoxType,
+           const RefPtr<BasicShape> &basicShape)
+      : geometryBoxType_(geometryBoxType), basicShape_(basicShape) {}
+  ~ClipPath() override = default;
 
-    static GeometryBoxType GetGeometryBoxType(const std::string& value);
-    static void GetBasicShapeInfo(const std::string& value, BasicShapeType& basicShapeType, std::string& data);
-    static RefPtr<ClipPath> CreateShape(const std::string& value);
+  static GeometryBoxType GetGeometryBoxType(const std::string &value);
+  static void GetBasicShapeInfo(const std::string &value,
+                                BasicShapeType &basicShapeType,
+                                std::string &data);
+  static RefPtr<ClipPath> CreateShape(const std::string &value);
 
-    void SetGeometryBoxType(GeometryBoxType geometryBoxType)
-    {
-        geometryBoxType_ = geometryBoxType;
-    }
+  void SetGeometryBoxType(GeometryBoxType geometryBoxType) {
+    geometryBoxType_ = geometryBoxType;
+  }
 
-    GeometryBoxType GetGeometryBoxType() const
-    {
-        return geometryBoxType_;
-    }
+  GeometryBoxType GetGeometryBoxType() const { return geometryBoxType_; }
 
-    void SetBasicShape(const RefPtr<BasicShape>& basicShape)
-    {
-        basicShape_ = basicShape;
-    }
+  void SetBasicShape(const RefPtr<BasicShape> &basicShape) {
+    basicShape_ = basicShape;
+  }
 
-    const RefPtr<BasicShape>& GetBasicShape() const
-    {
-        return basicShape_;
-    }
+  const RefPtr<BasicShape> &GetBasicShape() const { return basicShape_; }
 
-    bool NeedClip() const
-    {
-        return (basicShape_ && basicShape_->GetBasicShapeType() != BasicShapeType::NONE) ||
-               geometryBoxType_ != GeometryBoxType::NONE;
-    }
+  bool NeedClip() const {
+    return (basicShape_ &&
+            basicShape_->GetBasicShapeType() != BasicShapeType::NONE) ||
+           geometryBoxType_ != GeometryBoxType::NONE;
+  }
 
 private:
-    static RefPtr<Circle> CreateCircle(const std::string& data);
-    static RefPtr<Ellipse> CreateEllipse(const std::string& data);
-    static RefPtr<Ellipse> CreateEllipseSize(const std::string& data);
-    static RefPtr<Inset> CreateInset(const std::string& data);
-    static RefPtr<Inset> CreateInsetSize(const std::string& data);
-    static RefPtr<Polygon> CreatePolygon(const std::string& value);
-    static RefPtr<Path> CreatePath(const std::string& value);
+  static RefPtr<Circle> CreateCircle(const std::string &data);
+  static RefPtr<Ellipse> CreateEllipse(const std::string &data);
+  static RefPtr<Ellipse> CreateEllipseSize(const std::string &data);
+  static RefPtr<Inset> CreateInset(const std::string &data);
+  static RefPtr<Inset> CreateInsetSize(const std::string &data);
+  static RefPtr<Polygon> CreatePolygon(const std::string &value);
+  static RefPtr<Path> CreatePath(const std::string &value);
 
-    GeometryBoxType geometryBoxType_ = GeometryBoxType::NONE;
-    RefPtr<BasicShape> basicShape_;
+  GeometryBoxType geometryBoxType_ = GeometryBoxType::NONE;
+  RefPtr<BasicShape> basicShape_;
 };
 
 class ACE_EXPORT MaskPath final : public AceType {
-    DECLARE_ACE_TYPE(MaskPath, AceType);
+  DECLARE_ACE_TYPE(MaskPath, AceType);
 
 public:
-    MaskPath() = default;
-    explicit MaskPath(const RefPtr<BasicShape>& basicShape) : basicShape_(basicShape) {}
-    MaskPath(GeometryBoxType geometryBoxType, const RefPtr<BasicShape>& basicShape)
-        : geometryBoxType_(geometryBoxType), basicShape_(basicShape)
-    {}
-    ~MaskPath() override = default;
+  MaskPath() = default;
+  explicit MaskPath(const RefPtr<BasicShape> &basicShape)
+      : basicShape_(basicShape) {}
+  MaskPath(GeometryBoxType geometryBoxType,
+           const RefPtr<BasicShape> &basicShape)
+      : geometryBoxType_(geometryBoxType), basicShape_(basicShape) {}
+  ~MaskPath() override = default;
 
-    void SetGeometryBoxType(GeometryBoxType geometryBoxType)
-    {
-        geometryBoxType_ = geometryBoxType;
-    }
+  void SetGeometryBoxType(GeometryBoxType geometryBoxType) {
+    geometryBoxType_ = geometryBoxType;
+  }
 
-    GeometryBoxType GetGeometryBoxType() const
-    {
-        return geometryBoxType_;
-    }
+  GeometryBoxType GetGeometryBoxType() const { return geometryBoxType_; }
 
-    void SetBasicShape(const RefPtr<BasicShape>& basicShape)
-    {
-        basicShape_ = basicShape;
-    }
+  void SetBasicShape(const RefPtr<BasicShape> &basicShape) {
+    basicShape_ = basicShape;
+  }
 
-    const RefPtr<BasicShape>& GetBasicShape() const
-    {
-        return basicShape_;
-    }
+  const RefPtr<BasicShape> &GetBasicShape() const { return basicShape_; }
 
 private:
-    GeometryBoxType geometryBoxType_ = GeometryBoxType::NONE;
-    RefPtr<BasicShape> basicShape_;
+  GeometryBoxType geometryBoxType_ = GeometryBoxType::NONE;
+  RefPtr<BasicShape> basicShape_;
 };
 
 } // namespace OHOS::Ace

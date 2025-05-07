@@ -22,61 +22,65 @@
 
 namespace OHOS::Ace {
 
-void ShapeContainerElement::PerformBuild()
-{
-    UpdateChildStyle();
-    ComponentGroupElement::PerformBuild();
+void ShapeContainerElement::PerformBuild() {
+  UpdateChildStyle();
+  ComponentGroupElement::PerformBuild();
 }
 
-void ShapeContainerElement::UpdateChildStyle()
-{
-    auto shapeContainerComponent = AceType::DynamicCast<ShapeContainerComponent>(component_);
-    if (!shapeContainerComponent) {
-        LOGE("shapeContainerComponent is null");
-        return;
-    }
-    const auto& children = shapeContainerComponent->GetChildren();
-    for (const auto& child : children) {
-        UpdateChildStyle(shapeContainerComponent, child);
-    }
+void ShapeContainerElement::UpdateChildStyle() {
+  auto shapeContainerComponent =
+      AceType::DynamicCast<ShapeContainerComponent>(component_);
+  if (!shapeContainerComponent) {
+    LOGE("shapeContainerComponent is null");
+    return;
+  }
+  const auto &children = shapeContainerComponent->GetChildren();
+  for (const auto &child : children) {
+    UpdateChildStyle(shapeContainerComponent, child);
+  }
 }
 
-void ShapeContainerElement::UpdateChildStyle(const RefPtr<ShapeContainerComponent>& selfComponent,
-    const RefPtr<Component>& component)
-{
-    auto child = component;
-    auto inspectorComposedComponent = AceType::DynamicCast<V2::InspectorComposedComponent>(child);
-    if (inspectorComposedComponent) {
-        child = inspectorComposedComponent->GetChild();
+void ShapeContainerElement::UpdateChildStyle(
+    const RefPtr<ShapeContainerComponent> &selfComponent,
+    const RefPtr<Component> &component) {
+  auto child = component;
+  auto inspectorComposedComponent =
+      AceType::DynamicCast<V2::InspectorComposedComponent>(child);
+  if (inspectorComposedComponent) {
+    child = inspectorComposedComponent->GetChild();
+  }
+  while (child) {
+    auto shapeComponent = AceType::DynamicCast<ShapeComponent>(child);
+    if (shapeComponent) {
+      shapeComponent->InheritShapeStyle(selfComponent->GetFillState(),
+                                        selfComponent->GetStrokeState(),
+                                        selfComponent->GetAntiAlias().second);
+      break;
     }
-    while (child) {
-        auto shapeComponent = AceType::DynamicCast<ShapeComponent>(child);
-        if (shapeComponent) {
-            shapeComponent->InheritShapeStyle(selfComponent->GetFillState(), selfComponent->GetStrokeState(),
-                selfComponent->GetAntiAlias().second);
-            break;
-        }
-        auto shapeContainerComponent = AceType::DynamicCast<ShapeContainerComponent>(child);
-        if (shapeContainerComponent) {
-            shapeContainerComponent->InheritShapeStyle(selfComponent->GetFillState(), selfComponent->GetStrokeState(),
-                selfComponent->GetAntiAlias().second);
-            break;
-        }
-        auto soleChildComponent = AceType::DynamicCast<SoleChildComponent>(child);
-        if (soleChildComponent) {
-            child = soleChildComponent->GetChild();
-            continue;
-        }
+    auto shapeContainerComponent =
+        AceType::DynamicCast<ShapeContainerComponent>(child);
+    if (shapeContainerComponent) {
+      shapeContainerComponent->InheritShapeStyle(
+          selfComponent->GetFillState(), selfComponent->GetStrokeState(),
+          selfComponent->GetAntiAlias().second);
+      break;
+    }
+    auto soleChildComponent = AceType::DynamicCast<SoleChildComponent>(child);
+    if (soleChildComponent) {
+      child = soleChildComponent->GetChild();
+      continue;
+    }
 
-        auto multiComposedComponent = AceType::DynamicCast<MultiComposedComponent>(child);
-        if (multiComposedComponent) {
-            auto children = multiComposedComponent->GetChildren();
-            for (const auto& childComponent : children) {
-                UpdateChildStyle(selfComponent, childComponent);
-            }
-        }
-        break;
+    auto multiComposedComponent =
+        AceType::DynamicCast<MultiComposedComponent>(child);
+    if (multiComposedComponent) {
+      auto children = multiComposedComponent->GetChildren();
+      for (const auto &childComponent : children) {
+        UpdateChildStyle(selfComponent, childComponent);
+      }
     }
+    break;
+  }
 }
 
 } // namespace OHOS::Ace

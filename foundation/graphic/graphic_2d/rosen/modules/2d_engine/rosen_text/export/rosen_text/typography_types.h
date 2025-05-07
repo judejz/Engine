@@ -21,120 +21,110 @@
 namespace OHOS {
 namespace Rosen {
 enum class TextDirection {
-    RTL,
-    LTR,
+  RTL,
+  LTR,
 };
 
 enum class TextAlign {
-    LEFT,
-    RIGHT,
-    CENTER,
-    JUSTIFY,
-    START,
-    END,
+  LEFT,
+  RIGHT,
+  CENTER,
+  JUSTIFY,
+  START,
+  END,
 };
 
-enum class BreakStrategy {
-    GREEDY = 0,
-    HIGH_QUALITY = 1,
-    BALANCED = 2
-};
+enum class BreakStrategy { GREEDY = 0, HIGH_QUALITY = 1, BALANCED = 2 };
 
-enum class WordBreakType {
-    NORMAL = 0,
-    BREAK_ALL = 1,
-    BREAK_WORD = 2
-};
+enum class WordBreakType { NORMAL = 0, BREAK_ALL = 1, BREAK_WORD = 2 };
 
 enum TextDecoration {
-    NONE = 0x0,
-    UNDERLINE = 0x1,
-    OVERLINE = 0x2,
-    LINE_THROUGH = 0x4,
+  NONE = 0x0,
+  UNDERLINE = 0x1,
+  OVERLINE = 0x2,
+  LINE_THROUGH = 0x4,
 };
 
 enum class TextDecorationStyle {
-    SOLID,
-    DOUBLE,
-    DOTTED,
-    DASHED,
-    WAVY,
+  SOLID,
+  DOUBLE,
+  DOTTED,
+  DASHED,
+  WAVY,
 };
 
 enum class FontWeight {
-    W100, // thin
-    W200,
-    W300,
-    W400, // normal
-    W500,
-    W600,
-    W700, // bold
-    W800,
-    W900,
+  W100, // thin
+  W200,
+  W300,
+  W400, // normal
+  W500,
+  W600,
+  W700, // bold
+  W800,
+  W900,
 };
 
 enum class FontWidth {
-    ULTRA_CONDENSED = 1,
-    EXTRA_CONDENSED = 2,
-    CONDENSED = 3,
-    SEMI_CONDENSED = 4,
-    NORMAL = 5,
-    SEMI_EXPANDED = 6,
-    EXPANDED = 7,
-    EXTRA_EXPANDED = 8,
-    ULTRA_EXPANDED = 9,
+  ULTRA_CONDENSED = 1,
+  EXTRA_CONDENSED = 2,
+  CONDENSED = 3,
+  SEMI_CONDENSED = 4,
+  NORMAL = 5,
+  SEMI_EXPANDED = 6,
+  EXPANDED = 7,
+  EXTRA_EXPANDED = 8,
+  ULTRA_EXPANDED = 9,
 };
 
 enum class FontStyle {
-    NORMAL,
-    ITALIC,
-    OBLIQUE,
+  NORMAL,
+  ITALIC,
+  OBLIQUE,
 };
 
 enum class TextBaseline {
-    ALPHABETIC,
-    IDEOGRAPHIC,
+  ALPHABETIC,
+  IDEOGRAPHIC,
 };
 
 enum class EllipsisModal {
-    HEAD = 0,
-    MIDDLE = 1,
-    TAIL = 2,
+  HEAD = 0,
+  MIDDLE = 1,
+  TAIL = 2,
 };
 
 enum TextHeightBehavior {
-    ALL = 0x0,
-    DISABLE_FIRST_ASCENT = 0x1,
-    DISABLE_LAST_ASCENT = 0x2,
-    DISABLE_ALL = 0x1 | 0x2,
+  ALL = 0x0,
+  DISABLE_FIRST_ASCENT = 0x1,
+  DISABLE_LAST_ASCENT = 0x2,
+  DISABLE_ALL = 0x1 | 0x2,
 };
 
 enum StyleType {
-    NONE_ATTRIBUTES,
-    ALL_ATTRIBUTES,
-    FONT,
-    FOREGROUND,
-    BACKGROUND,
-    SHADOW,
-    DECORATIONS,
-    LETTER_SPACING,
-    WORD_SPACING
+  NONE_ATTRIBUTES,
+  ALL_ATTRIBUTES,
+  FONT,
+  FOREGROUND,
+  BACKGROUND,
+  SHADOW,
+  DECORATIONS,
+  LETTER_SPACING,
+  WORD_SPACING
 };
 
 struct Boundary {
-    size_t leftIndex = 0; // include leftIndex_
-    size_t rightIndex = 0; // not include rightIndex_
+  size_t leftIndex = 0;  // include leftIndex_
+  size_t rightIndex = 0; // not include rightIndex_
 
-    Boundary(size_t left, size_t right)
-    {
-        leftIndex = left;
-        rightIndex = right;
-    }
+  Boundary(size_t left, size_t right) {
+    leftIndex = left;
+    rightIndex = right;
+  }
 
-    bool operator ==(const Boundary& rhs) const
-    {
-        return leftIndex == rhs.leftIndex && rightIndex == rhs.rightIndex;
-    }
+  bool operator==(const Boundary &rhs) const {
+    return leftIndex == rhs.leftIndex && rightIndex == rhs.rightIndex;
+  }
 };
 
 } // namespace Rosen

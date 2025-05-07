@@ -21,13 +21,13 @@
 namespace OHOS::Ace {
 
 class RosenRenderGrid : public RenderGrid {
-    DECLARE_ACE_TYPE(RosenRenderGrid, RenderGrid);
+  DECLARE_ACE_TYPE(RosenRenderGrid, RenderGrid);
 
 public:
-    RosenRenderGrid() = default;
-    ~RosenRenderGrid() override = default;
+  RosenRenderGrid() = default;
+  ~RosenRenderGrid() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
 private:
 };

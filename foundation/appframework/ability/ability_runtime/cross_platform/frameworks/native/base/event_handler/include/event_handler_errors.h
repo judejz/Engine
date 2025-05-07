@@ -22,23 +22,24 @@ namespace OHOS {
 namespace AppExecFwk {
 // Module id of event handler is assigned in "appexecfwk_errors.h"
 const uint32_t APPEXECFWK_MODULE_EVENT_HANDLER = 0x10;
-constexpr ErrCode EVENT_HANDLER_ERR_OFFSET = ErrCodeOffset(SUBSYS_APPEXECFWK, APPEXECFWK_MODULE_EVENT_HANDLER);
+constexpr ErrCode EVENT_HANDLER_ERR_OFFSET =
+    ErrCodeOffset(SUBSYS_APPEXECFWK, APPEXECFWK_MODULE_EVENT_HANDLER);
 
 enum {
-    // Invalid parameters.
-    EVENT_HANDLER_ERR_INVALID_PARAM = EVENT_HANDLER_ERR_OFFSET,
-    // Have not set event runner yet.
-    EVENT_HANDLER_ERR_NO_EVENT_RUNNER,
-    // Not support to listen file descriptors.
-    EVENT_HANDLER_ERR_FD_NOT_SUPPORT,
-    // File descriptor is already in listening.
-    EVENT_HANDLER_ERR_FD_ALREADY,
-    // Failed to listen file descriptor.
-    EVENT_HANDLER_ERR_FD_FAILED,
-    // No permit to start or stop deposited event runner.
-    EVENT_HANDLER_ERR_RUNNER_NO_PERMIT,
-    // Event runner is already running.
-    EVENT_HANDLER_ERR_RUNNER_ALREADY,
+  // Invalid parameters.
+  EVENT_HANDLER_ERR_INVALID_PARAM = EVENT_HANDLER_ERR_OFFSET,
+  // Have not set event runner yet.
+  EVENT_HANDLER_ERR_NO_EVENT_RUNNER,
+  // Not support to listen file descriptors.
+  EVENT_HANDLER_ERR_FD_NOT_SUPPORT,
+  // File descriptor is already in listening.
+  EVENT_HANDLER_ERR_FD_ALREADY,
+  // Failed to listen file descriptor.
+  EVENT_HANDLER_ERR_FD_FAILED,
+  // No permit to start or stop deposited event runner.
+  EVENT_HANDLER_ERR_RUNNER_NO_PERMIT,
+  // Event runner is already running.
+  EVENT_HANDLER_ERR_RUNNER_ALREADY,
 };
 } // namespace AppExecFwk
 } // namespace OHOS

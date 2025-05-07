@@ -13,18 +13,18 @@
  * limitations under the License.
  */
 
-#include "egl_manager.h"
 #include "builder.h"
+#include "egl_manager.h"
 
 using namespace OHOS;
 using namespace OHOS::Rosen;
 
-int main()
-{
-    EglManager::GetInstance().Init();
-    Builder builder;
-    ImageChain* imageChain = builder.CreateFromConfig(
-        "/data/accounts/account_0/appdata/com.example.myapplication/files/config.json");
-    imageChain->Render();
-    return 0;
+int main() {
+  EglManager::GetInstance().Init();
+  Builder builder;
+  ImageChain *imageChain =
+      builder.CreateFromConfig("/data/accounts/account_0/appdata/"
+                               "com.example.myapplication/files/config.json");
+  imageChain->Render();
+  return 0;
 }

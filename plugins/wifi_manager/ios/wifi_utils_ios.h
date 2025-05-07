@@ -38,21 +38,21 @@ using LinkedInfo = OHOS::Plugin::WifiLinkedInfo;
  * @param info Obtained current connection wifi information
  * @return Result and error code
  */
-- (WifiErrCode)getLinkedInfo:(LinkedInfo*)info;
+- (WifiErrCode)getLinkedInfo:(LinkedInfo *)info;
 
 /**
  * Get WiFi switch status
  * @param bActive Obtained switch status
  * @return Result and error code
  */
-- (WifiErrCode)isWifiActive:(bool*)bActive;
+- (WifiErrCode)isWifiActive:(bool *)bActive;
 
 /**
  * Get WiFi connection status
  * @param isConnected Obtained WiFi connection status
  * @return Result and error code
  */
-- (WifiErrCode)isConnected:(bool*)isConnected;
+- (WifiErrCode)isConnected:(bool *)isConnected;
 
 /**
  * lsnrctl start

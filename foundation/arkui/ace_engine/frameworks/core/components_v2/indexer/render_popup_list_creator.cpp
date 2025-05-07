@@ -16,16 +16,15 @@
 #include "core/components_v2/indexer/rosen_render_popup_list.h"
 
 namespace OHOS::Ace::V2 {
-RefPtr<RenderNode> RenderPopupList::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderPopupList::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderPopupList>();
+    return AceType::MakeRefPtr<RosenRenderPopupList>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace::V2

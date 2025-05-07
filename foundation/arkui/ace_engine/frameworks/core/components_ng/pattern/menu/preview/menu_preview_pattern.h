@@ -29,214 +29,152 @@
 
 namespace OHOS::Ace::NG {
 class MenuPreviewPattern : public LinearLayoutPattern {
-    DECLARE_ACE_TYPE(MenuPreviewPattern, Pattern);
+  DECLARE_ACE_TYPE(MenuPreviewPattern, Pattern);
 
 public:
-    MenuPreviewPattern() : LinearLayoutPattern(true) {}
-    ~MenuPreviewPattern() override = default;
+  MenuPreviewPattern() : LinearLayoutPattern(true) {}
+  ~MenuPreviewPattern() override = default;
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<MenuPreviewLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<MenuPreviewLayoutAlgorithm>();
+  }
 
-    void SetFirstShow()
-    {
-        isFirstShow_ = true;
-    }
+  void SetFirstShow() { isFirstShow_ = true; }
 
-    void SetHasPreviewTransitionEffect(bool hasPreviewTransitionEffect)
-    {
-        hasPreviewTransitionEffect_ = hasPreviewTransitionEffect;
-    }
+  void SetHasPreviewTransitionEffect(bool hasPreviewTransitionEffect) {
+    hasPreviewTransitionEffect_ = hasPreviewTransitionEffect;
+  }
 
-    void SetIsShowHoverImage(bool isShow)
-    {
-        isShowHoverImage_ = isShow;
-    }
+  void SetIsShowHoverImage(bool isShow) { isShowHoverImage_ = isShow; }
 
-    bool GetIsShowHoverImage() const
-    {
-        return isShowHoverImage_;
-    }
+  bool GetIsShowHoverImage() const { return isShowHoverImage_; }
 
-    void SetHoverImageAfterScaleWidth(float width)
-    {
-        hoverImageAfterScaleWidth_ = width;
-    }
+  void SetHoverImageAfterScaleWidth(float width) {
+    hoverImageAfterScaleWidth_ = width;
+  }
 
-    float GetHoverImageAfterScaleWidth() const
-    {
-        return hoverImageAfterScaleWidth_;
-    }
+  float GetHoverImageAfterScaleWidth() const {
+    return hoverImageAfterScaleWidth_;
+  }
 
-    void SetHoverImageAfterScaleHeight(float height)
-    {
-        hoverImageAfterScaleHeight_ = height;
-    }
+  void SetHoverImageAfterScaleHeight(float height) {
+    hoverImageAfterScaleHeight_ = height;
+  }
 
-    float GetHoverImageAfterScaleHeight() const
-    {
-        return hoverImageAfterScaleHeight_;
-    }
+  float GetHoverImageAfterScaleHeight() const {
+    return hoverImageAfterScaleHeight_;
+  }
 
-    void SetStackCenterOffset(const OffsetF& offset)
-    {
-        stackCenterOffset_ = offset;
-    }
+  void SetStackCenterOffset(const OffsetF &offset) {
+    stackCenterOffset_ = offset;
+  }
 
-    OffsetF GetStackCenterOffset() const
-    {
-        return stackCenterOffset_;
-    }
+  OffsetF GetStackCenterOffset() const { return stackCenterOffset_; }
 
-    void SetHoverImageAfterScaleOffset(const OffsetF& offset)
-    {
-        hoverImageAfterScaleOffset_ = offset;
-    }
+  void SetHoverImageAfterScaleOffset(const OffsetF &offset) {
+    hoverImageAfterScaleOffset_ = offset;
+  }
 
-    OffsetF GetHoverImageAfterScaleOffset() const
-    {
-        return hoverImageAfterScaleOffset_;
-    }
+  OffsetF GetHoverImageAfterScaleOffset() const {
+    return hoverImageAfterScaleOffset_;
+  }
 
-    void SetCustomPreviewWidth(float width)
-    {
-        customPreviewWidth_ = width;
-    }
+  void SetCustomPreviewWidth(float width) { customPreviewWidth_ = width; }
 
-    float GetCustomPreviewWidth() const
-    {
-        return customPreviewWidth_;
-    }
+  float GetCustomPreviewWidth() const { return customPreviewWidth_; }
 
-    void SetCustomPreviewHeight(float height)
-    {
-        customPreviewHeight_ = height;
-    }
+  void SetCustomPreviewHeight(float height) { customPreviewHeight_ = height; }
 
-    float GetCustomPreviewHeight() const
-    {
-        return customPreviewHeight_;
-    }
+  float GetCustomPreviewHeight() const { return customPreviewHeight_; }
 
-    void SetCustomPreviewAfterScaleWidth(float width)
-    {
-        customPreviewAfterScaleWidth_ = width;
-    }
+  void SetCustomPreviewAfterScaleWidth(float width) {
+    customPreviewAfterScaleWidth_ = width;
+  }
 
-    float GetCustomPreviewAfterScaleWidth() const
-    {
-        return customPreviewAfterScaleWidth_;
-    }
+  float GetCustomPreviewAfterScaleWidth() const {
+    return customPreviewAfterScaleWidth_;
+  }
 
-    void SetCustomPreviewAfterScaleHeight(float height)
-    {
-        customPreviewAfterScaleHeight_ = height;
-    }
+  void SetCustomPreviewAfterScaleHeight(float height) {
+    customPreviewAfterScaleHeight_ = height;
+  }
 
-    float GetCustomPreviewAfterScaleHeight() const
-    {
-        return customPreviewAfterScaleHeight_;
-    }
+  float GetCustomPreviewAfterScaleHeight() const {
+    return customPreviewAfterScaleHeight_;
+  }
 
-    void SetIsWidthDistLarger(bool widthDistLarger)
-    {
-        isWidthDistLarge_ = widthDistLarger;
-    }
+  void SetIsWidthDistLarger(bool widthDistLarger) {
+    isWidthDistLarge_ = widthDistLarger;
+  }
 
-    bool GetIsWidthDistLarger() const
-    {
-        return isWidthDistLarge_;
-    }
+  bool GetIsWidthDistLarger() const { return isWidthDistLarge_; }
 
-    void SetHoverImageScaleFrom(float scaleFrom)
-    {
-        hoverImageScaleFrom_ = scaleFrom;
-    }
+  void SetHoverImageScaleFrom(float scaleFrom) {
+    hoverImageScaleFrom_ = scaleFrom;
+  }
 
-    float GetHoverImageScaleFrom() const
-    {
-        return hoverImageScaleFrom_;
-    }
+  float GetHoverImageScaleFrom() const { return hoverImageScaleFrom_; }
 
-    void SetHoverImageScaleTo(float scaleTo)
-    {
-        hoverImageScaleTo_ = scaleTo;
-    }
+  void SetHoverImageScaleTo(float scaleTo) { hoverImageScaleTo_ = scaleTo; }
 
-    float GetHoverImageScaleTo() const
-    {
-        return hoverImageScaleTo_;
-    }
+  float GetHoverImageScaleTo() const { return hoverImageScaleTo_; }
 
-    void SetCustomPreviewScaleTo(float scaleTo)
-    {
-        customPreviewScaleTo_ = scaleTo;
-    }
+  void SetCustomPreviewScaleTo(float scaleTo) {
+    customPreviewScaleTo_ = scaleTo;
+  }
 
-    float GetCustomPreviewScaleTo() const
-    {
-        return customPreviewScaleTo_;
-    }
+  float GetCustomPreviewScaleTo() const { return customPreviewScaleTo_; }
 
-    void SetIsHoverImageScaleNearEqual(bool isEqual)
-    {
-        isHoverImageScaleNearEqual_ = isEqual;
-    }
+  void SetIsHoverImageScaleNearEqual(bool isEqual) {
+    isHoverImageScaleNearEqual_ = isEqual;
+  }
 
-    bool IsHoverImageScaleNearEqual() const
-    {
-        return isHoverImageScaleNearEqual_;
-    }
+  bool IsHoverImageScaleNearEqual() const {
+    return isHoverImageScaleNearEqual_;
+  }
 
-    void SetIsHoverImageAnimationPlaying(bool isPlay)
-    {
-        isHoverImageAnimationPlaying_ = isPlay;
-    }
+  void SetIsHoverImageAnimationPlaying(bool isPlay) {
+    isHoverImageAnimationPlaying_ = isPlay;
+  }
 
-    bool IsHoverImageAnimationPlaying() const
-    {
-        return isHoverImageAnimationPlaying_;
-    }
+  bool IsHoverImageAnimationPlaying() const {
+    return isHoverImageAnimationPlaying_;
+  }
 
-    RefPtr<FrameNode> GetMenuWrapper() const;
+  RefPtr<FrameNode> GetMenuWrapper() const;
 
-    void SetIsHoverImageScalePlaying(bool isPlay)
-    {
-        isHoverImageScalePlaying_ = isPlay;
-    }
+  void SetIsHoverImageScalePlaying(bool isPlay) {
+    isHoverImageScalePlaying_ = isPlay;
+  }
 
-    bool IsHoverImageScalePlaying()
-    {
-        return isHoverImageScalePlaying_;
-    }
+  bool IsHoverImageScalePlaying() { return isHoverImageScalePlaying_; }
 
 private:
-    void OnModifyDone() override;
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
-    void InitPanEvent(const RefPtr<GestureEventHub>& gestureHub);
-    void HandleDragEnd(float offsetX, float offsetY, float velocity);
-    bool isFirstShow_ = false;
-    bool hasPreviewTransitionEffect_ = false;
+  void OnModifyDone() override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
+  void InitPanEvent(const RefPtr<GestureEventHub> &gestureHub);
+  void HandleDragEnd(float offsetX, float offsetY, float velocity);
+  bool isFirstShow_ = false;
+  bool hasPreviewTransitionEffect_ = false;
 
-    bool isShowHoverImage_ = false;
-    bool isHoverImageScaleNearEqual_ = false;
-    bool isHoverImageAnimationPlaying_ = false;
-    bool isWidthDistLarge_ = false;
-    bool isHoverImageScalePlaying_ = false;
-    OffsetF stackCenterOffset_;
-    OffsetF hoverImageAfterScaleOffset_;
-    float hoverImageAfterScaleWidth_ = 0.0f;
-    float hoverImageAfterScaleHeight_ = 0.0f;
-    float customPreviewWidth_ = 0.0f;
-    float customPreviewHeight_ = 0.0f;
-    float customPreviewAfterScaleWidth_ = 0.0f;
-    float customPreviewAfterScaleHeight_ = 0.0f;
-    float hoverImageScaleFrom_ = 1.0f;
-    float hoverImageScaleTo_ = 1.0f;
-    float customPreviewScaleTo_ = 1.0f;
-    ACE_DISALLOW_COPY_AND_MOVE(MenuPreviewPattern);
+  bool isShowHoverImage_ = false;
+  bool isHoverImageScaleNearEqual_ = false;
+  bool isHoverImageAnimationPlaying_ = false;
+  bool isWidthDistLarge_ = false;
+  bool isHoverImageScalePlaying_ = false;
+  OffsetF stackCenterOffset_;
+  OffsetF hoverImageAfterScaleOffset_;
+  float hoverImageAfterScaleWidth_ = 0.0f;
+  float hoverImageAfterScaleHeight_ = 0.0f;
+  float customPreviewWidth_ = 0.0f;
+  float customPreviewHeight_ = 0.0f;
+  float customPreviewAfterScaleWidth_ = 0.0f;
+  float customPreviewAfterScaleHeight_ = 0.0f;
+  float hoverImageScaleFrom_ = 1.0f;
+  float hoverImageScaleTo_ = 1.0f;
+  float customPreviewScaleTo_ = 1.0f;
+  ACE_DISALLOW_COPY_AND_MOVE(MenuPreviewPattern);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MENU_MENU_PREVIEW_PATTERN_H

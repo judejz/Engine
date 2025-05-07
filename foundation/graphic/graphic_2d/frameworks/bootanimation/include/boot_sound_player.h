@@ -21,10 +21,10 @@
 namespace OHOS {
 class BootSoundPlayer : public BootPlayer {
 public:
-    BootSoundPlayer(const PlayerParams& params);
-    virtual ~BootSoundPlayer() = default;
+  BootSoundPlayer(const PlayerParams &params);
+  virtual ~BootSoundPlayer() = default;
 
-    void Play() override;
+  void Play() override;
 };
 } // namespace OHOS
 

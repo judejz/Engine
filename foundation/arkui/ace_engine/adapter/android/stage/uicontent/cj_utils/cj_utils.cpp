@@ -22,36 +22,35 @@
 #include "base/log/log.h"
 
 namespace OHOS::Ace::Framework {
-void* OHOS_ACE_CreateCJFrontend(bool useNewPipeline, bool isStageModel);
+void *OHOS_ACE_CreateCJFrontend(bool useNewPipeline, bool isStageModel);
 }
 
 namespace OHOS::Ace::Platform::CJUtils {
-void* LoadCjFrontend(bool isNewPipeline, bool isStageModel)
-{
-    return OHOS::Ace::Framework::OHOS_ACE_CreateCJFrontend(isNewPipeline, isStageModel);
+void *LoadCjFrontend(bool isNewPipeline, bool isStageModel) {
+  return OHOS::Ace::Framework::OHOS_ACE_CreateCJFrontend(isNewPipeline,
+                                                         isStageModel);
 }
 
-bool isCjAbility(const std::string& info)
-{
-    // in cj application, the srcEntry format should be packageName.AbilityClassName.
-    std::string pattern = "^([a-zA-Z0-9_]+\\.)+[a-zA-Z0-9_]+$";
-    return std::regex_match(info, std::regex(pattern));
+bool isCjAbility(const std::string &info) {
+  // in cj application, the srcEntry format should be
+  // packageName.AbilityClassName.
+  std::string pattern = "^([a-zA-Z0-9_]+\\.)+[a-zA-Z0-9_]+$";
+  return std::regex_match(info, std::regex(pattern));
 }
 
-bool IsCJFrontendContext(OHOS::AbilityRuntime::Platform::Context* context)
-{
-    LOGD("IsCJFrontendContext start");
-    if (!context) {
-        return false;
-    }
-    auto moduleInfo = context->GetHapModuleInfo();
-    if (!moduleInfo) {
-        return false;
-    }
-    auto abilityInfos = moduleInfo->abilityInfos;
-    if (abilityInfos.empty()) {
-        return false;
-    }
-    return isCjAbility(abilityInfos.front().srcEntrance);
+bool IsCJFrontendContext(OHOS::AbilityRuntime::Platform::Context *context) {
+  LOGD("IsCJFrontendContext start");
+  if (!context) {
+    return false;
+  }
+  auto moduleInfo = context->GetHapModuleInfo();
+  if (!moduleInfo) {
+    return false;
+  }
+  auto abilityInfos = moduleInfo->abilityInfos;
+  if (abilityInfos.empty()) {
+    return false;
+  }
+  return isCjAbility(abilityInfos.front().srcEntrance);
 }
 } // namespace OHOS::Ace::Platform::CJUtils

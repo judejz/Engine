@@ -23,50 +23,50 @@
 
 namespace OHOS::Ace::Framework {
 
-class JSShapeAbstract : public AceType, public JSInteractableView, public JSViewAbstract {
-    DECLARE_ACE_TYPE(JSShapeAbstract, AceType);
+class JSShapeAbstract : public AceType,
+                        public JSInteractableView,
+                        public JSViewAbstract {
+  DECLARE_ACE_TYPE(JSShapeAbstract, AceType);
+
 public:
-    static void SetStroke(const JSCallbackInfo& info);
-    static void SetFill(const JSCallbackInfo& info);
-    static void SetStrokeDashOffset(const JSCallbackInfo& info);
-    static void SetStrokeDashArray(const JSCallbackInfo& info);
-    static void SetStrokeLineCap(int lineCap);
-    static void SetStrokeLineJoin(int lineJoin);
-    static void SetStrokeMiterLimit(const JSCallbackInfo& info);
-    static void SetStrokeOpacity(const JSCallbackInfo& info);
-    static void SetFillOpacity(const JSCallbackInfo& info);
-    static void SetStrokeWidth(const JSCallbackInfo& info);
-    static void SetAntiAlias(bool antiAlias);
-    static void JsWidth(const JSCallbackInfo& info);
-    static void JsHeight(const JSCallbackInfo& info);
-    static void JsSize(const JSCallbackInfo& info);
-    static void SetForegroundColor(const JSCallbackInfo& info);
+  static void SetStroke(const JSCallbackInfo &info);
+  static void SetFill(const JSCallbackInfo &info);
+  static void SetStrokeDashOffset(const JSCallbackInfo &info);
+  static void SetStrokeDashArray(const JSCallbackInfo &info);
+  static void SetStrokeLineCap(int lineCap);
+  static void SetStrokeLineJoin(int lineJoin);
+  static void SetStrokeMiterLimit(const JSCallbackInfo &info);
+  static void SetStrokeOpacity(const JSCallbackInfo &info);
+  static void SetFillOpacity(const JSCallbackInfo &info);
+  static void SetStrokeWidth(const JSCallbackInfo &info);
+  static void SetAntiAlias(bool antiAlias);
+  static void JsWidth(const JSCallbackInfo &info);
+  static void JsHeight(const JSCallbackInfo &info);
+  static void JsSize(const JSCallbackInfo &info);
+  static void SetForegroundColor(const JSCallbackInfo &info);
 
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 
-    const RefPtr<BasicShape>& GetBasicShape() const
-    {
-        return basicShape_;
-    }
+  const RefPtr<BasicShape> &GetBasicShape() const { return basicShape_; }
 
-    void SetBasicShape(const RefPtr<BasicShape>& basicShape)
-    {
-        basicShape_ = basicShape;
-    }
+  void SetBasicShape(const RefPtr<BasicShape> &basicShape) {
+    basicShape_ = basicShape;
+  }
 
-    void ObjectWidth(const JSCallbackInfo& info);
-    void ObjectHeight(const JSCallbackInfo& info);
-    void ObjectSize(const JSCallbackInfo& info);
-    void ObjectOffset(const JSCallbackInfo& info);
-    void ObjectFill(const JSCallbackInfo& info);
-    void ObjectPosition(const JSCallbackInfo& info);
+  void ObjectWidth(const JSCallbackInfo &info);
+  void ObjectHeight(const JSCallbackInfo &info);
+  void ObjectSize(const JSCallbackInfo &info);
+  void ObjectOffset(const JSCallbackInfo &info);
+  void ObjectFill(const JSCallbackInfo &info);
+  void ObjectPosition(const JSCallbackInfo &info);
+
 protected:
-    static void SetSize(const JSCallbackInfo& info);
-    static void SetWidth(const JSRef<JSVal>& jsValue);
-    static void SetHeight(const JSRef<JSVal>& jsValue);
-    void ObjectWidth(const JSRef<JSVal>& jsValue);
-    void ObjectHeight(const JSRef<JSVal>& jsValue);
-    RefPtr<BasicShape> basicShape_;
+  static void SetSize(const JSCallbackInfo &info);
+  static void SetWidth(const JSRef<JSVal> &jsValue);
+  static void SetHeight(const JSRef<JSVal> &jsValue);
+  void ObjectWidth(const JSRef<JSVal> &jsValue);
+  void ObjectHeight(const JSRef<JSVal> &jsValue);
+  RefPtr<BasicShape> basicShape_;
 };
 
 } // namespace OHOS::Ace::Framework

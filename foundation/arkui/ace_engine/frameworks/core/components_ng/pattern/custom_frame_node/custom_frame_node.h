@@ -22,27 +22,27 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT CustomFrameNode : public FrameNode {
-    DECLARE_ACE_TYPE(CustomFrameNode, FrameNode);
+  DECLARE_ACE_TYPE(CustomFrameNode, FrameNode);
 
 public:
-    CustomFrameNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot = false)
-        : FrameNode(tag, nodeId, pattern, isRoot)
-    {}
-    ~CustomFrameNode() override = default;
+  CustomFrameNode(const std::string &tag, int32_t nodeId,
+                  const RefPtr<Pattern> &pattern, bool isRoot = false)
+      : FrameNode(tag, nodeId, pattern, isRoot) {}
+  ~CustomFrameNode() override = default;
 
-    static RefPtr<FrameNode> GetOrCreateCustomFrameNode(int32_t nodeId)
-    {
-        std::string tag = "CustomFrameNode";
-        auto frameNode = GetFrameNode(tag, nodeId);
-        if (frameNode) {
-            return frameNode;
-        }
-        auto pattern = AceType::MakeRefPtr<CustomFrameNodePattern>();
-        frameNode = AceType::MakeRefPtr<CustomFrameNode>(tag, nodeId, pattern, false);
-        ElementRegister::GetInstance()->AddUINode(frameNode);
-        frameNode->InitializePatternAndContext();
-        return frameNode;
+  static RefPtr<FrameNode> GetOrCreateCustomFrameNode(int32_t nodeId) {
+    std::string tag = "CustomFrameNode";
+    auto frameNode = GetFrameNode(tag, nodeId);
+    if (frameNode) {
+      return frameNode;
     }
+    auto pattern = AceType::MakeRefPtr<CustomFrameNodePattern>();
+    frameNode =
+        AceType::MakeRefPtr<CustomFrameNode>(tag, nodeId, pattern, false);
+    ElementRegister::GetInstance()->AddUINode(frameNode);
+    frameNode->InitializePatternAndContext();
+    return frameNode;
+  }
 };
 
 } // namespace OHOS::Ace::NG

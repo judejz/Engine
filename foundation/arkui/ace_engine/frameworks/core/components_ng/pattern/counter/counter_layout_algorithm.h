@@ -20,17 +20,17 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT CounterLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(CounterLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(CounterLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    CounterLayoutAlgorithm() = default;
+  CounterLayoutAlgorithm() = default;
 
-    ~CounterLayoutAlgorithm() override = default;
+  ~CounterLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    ACE_DISALLOW_COPY_AND_MOVE(CounterLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(CounterLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

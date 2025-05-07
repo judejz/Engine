@@ -20,14 +20,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> TriangleComponent::CreateRenderNode()
-{
-    return RenderTriangle::Create();
+RefPtr<RenderNode> TriangleComponent::CreateRenderNode() {
+  return RenderTriangle::Create();
 }
 
-RefPtr<Element> TriangleComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<TriangleElement>();
+RefPtr<Element> TriangleComponent::CreateElement() {
+  return AceType::MakeRefPtr<TriangleElement>();
 }
 
 } // namespace OHOS::Ace

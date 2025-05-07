@@ -26,41 +26,40 @@ namespace OHOS::Ace::NG {
 class InspectorFilter;
 
 class BlankPattern : public Pattern {
-    DECLARE_ACE_TYPE(BlankPattern, Pattern);
+  DECLARE_ACE_TYPE(BlankPattern, Pattern);
 
 public:
-    BlankPattern() = default;
-    ~BlankPattern() override = default;
-    std::string GetColorString() const;
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
-    void DumpInfo() override;
-    void BeforeCreateLayoutWrapper() override;
+  BlankPattern() = default;
+  ~BlankPattern() override = default;
+  std::string GetColorString() const;
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
+  void DumpInfo() override;
+  void BeforeCreateLayoutWrapper() override;
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<BlankLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<BlankLayoutProperty>();
+  }
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<BlankPaintProperty>();
-    }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<BlankPaintProperty>();
+  }
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        return MakeRefPtr<BlankPaintMethod>();
-    }
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    return MakeRefPtr<BlankPaintMethod>();
+  }
 
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, bool skipMeasure, bool /*skipLayout*/) override
-    {
-        if (skipMeasure || dirty->SkipMeasureContent()) {
-            return false;
-        }
-        return true;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                bool skipMeasure,
+                                bool /*skipLayout*/) override {
+    if (skipMeasure || dirty->SkipMeasureContent()) {
+      return false;
     }
+    return true;
+  }
 
 private:
-    RefPtr<FrameNode> GetParentFrameNode(RefPtr<FrameNode> node);
+  RefPtr<FrameNode> GetParentFrameNode(RefPtr<FrameNode> node);
 };
 } // namespace OHOS::Ace::NG
 

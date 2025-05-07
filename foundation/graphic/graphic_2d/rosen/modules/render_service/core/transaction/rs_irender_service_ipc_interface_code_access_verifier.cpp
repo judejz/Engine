@@ -17,52 +17,54 @@
 
 namespace OHOS {
 namespace Rosen {
-RSIRenderServiceInterfaceCodeAccessVerifier::RSIRenderServiceInterfaceCodeAccessVerifier()
-{
-    CheckCodeUnderlyingTypeStandardized<CodeEnumType>(codeEnumTypeName_);
+RSIRenderServiceInterfaceCodeAccessVerifier::
+    RSIRenderServiceInterfaceCodeAccessVerifier() {
+  CheckCodeUnderlyingTypeStandardized<CodeEnumType>(codeEnumTypeName_);
 #ifdef ENABLE_IPC_SECURITY
-    AddRSIRenderServiceInterfaceCodePermission();
+  AddRSIRenderServiceInterfaceCodePermission();
 #endif
 }
 
-bool RSIRenderServiceInterfaceCodeAccessVerifier::IsExclusiveVerificationPassed(CodeUnderlyingType code)
-{
-    bool hasPermission = true;
-    switch (code) {
-        case static_cast<CodeUnderlyingType>(CodeEnumType::CREATE_CONNECTION): {
-            hasPermission = CheckPermission(code);
-            break;
-        }
-        default: {
-            break;
-        }
-    }
-    return hasPermission;
+bool RSIRenderServiceInterfaceCodeAccessVerifier::IsExclusiveVerificationPassed(
+    CodeUnderlyingType code) {
+  bool hasPermission = true;
+  switch (code) {
+  case static_cast<CodeUnderlyingType>(CodeEnumType::CREATE_CONNECTION): {
+    hasPermission = CheckPermission(code);
+    break;
+  }
+  default: {
+    break;
+  }
+  }
+  return hasPermission;
 }
 #ifdef ENABLE_IPC_SECURITY
-void RSIRenderServiceInterfaceCodeAccessVerifier::AddRSIRenderServiceInterfaceCodePermission()
-{
-    for (auto& mapping : permissionRSIRenderServiceInterfaceMappings_) {
-        CodeEnumType interfaceName = mapping.first;
-        PermissionType permission = mapping.second;
-        std::string newPermission = PermissionEnumToString(permission);
-        if (newPermission == "unknown") {
-            continue;
-        }
-        CodeUnderlyingType code = static_cast<CodeUnderlyingType>(interfaceName);
-        AddPermission(code, newPermission);
+void RSIRenderServiceInterfaceCodeAccessVerifier::
+    AddRSIRenderServiceInterfaceCodePermission() {
+  for (auto &mapping : permissionRSIRenderServiceInterfaceMappings_) {
+    CodeEnumType interfaceName = mapping.first;
+    PermissionType permission = mapping.second;
+    std::string newPermission = PermissionEnumToString(permission);
+    if (newPermission == "unknown") {
+      continue;
     }
+    CodeUnderlyingType code = static_cast<CodeUnderlyingType>(interfaceName);
+    AddPermission(code, newPermission);
+  }
 }
 
-bool RSIRenderServiceInterfaceCodeAccessVerifier::IsAccessTimesVerificationPassed(
-    CodeUnderlyingType code, uint32_t times) const
-{
-    auto interfaceName = static_cast<CodeEnumType>(code);
-    if (accessRSIRenderServiceInterfaceTimesRestrictions_.count(interfaceName) == 0) {
-        return true;
-    }
-    uint32_t restrictedTimes = accessRSIRenderServiceInterfaceTimesRestrictions_.at(interfaceName);
-    return times < restrictedTimes;
+bool RSIRenderServiceInterfaceCodeAccessVerifier::
+    IsAccessTimesVerificationPassed(CodeUnderlyingType code,
+                                    uint32_t times) const {
+  auto interfaceName = static_cast<CodeEnumType>(code);
+  if (accessRSIRenderServiceInterfaceTimesRestrictions_.count(interfaceName) ==
+      0) {
+    return true;
+  }
+  uint32_t restrictedTimes =
+      accessRSIRenderServiceInterfaceTimesRestrictions_.at(interfaceName);
+  return times < restrictedTimes;
 }
 #endif
 

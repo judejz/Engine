@@ -24,20 +24,20 @@
 namespace OHOS {
 namespace AAFwk {
 struct WantParamsJson {
-    std::string key;
-    std::string value;
-    int32_t type;
+  std::string key;
+  std::string value;
+  int32_t type;
 };
 
 struct JsonWant {
-    std::vector<WantParamsJson> params;
+  std::vector<WantParamsJson> params;
 };
 
-void to_json(nlohmann::json& jsonObject, const JsonWant& jsonWant);
-void from_json(const nlohmann::json& jsonObject, JsonWant& jsonWant);
+void to_json(nlohmann::json &jsonObject, const JsonWant &jsonWant);
+void from_json(const nlohmann::json &jsonObject, JsonWant &jsonWant);
 
-void to_json(nlohmann::json& jsonObject, const WantParamsJson& wantParams);
-void from_json(const nlohmann::json& jsonObject, WantParamsJson& wantParams);
+void to_json(nlohmann::json &jsonObject, const WantParamsJson &wantParams);
+void from_json(const nlohmann::json &jsonObject, WantParamsJson &wantParams);
 } // namespace AAFwk
 } // namespace OHOS
 #endif // OHOS_ABILITY_BASE_WANT_H

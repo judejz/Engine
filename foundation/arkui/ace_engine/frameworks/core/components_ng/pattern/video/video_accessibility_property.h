@@ -22,24 +22,21 @@
 
 namespace OHOS::Ace::NG {
 class VideoAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(VideoAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(VideoAccessibilityProperty, AccessibilityProperty);
 
 public:
-    VideoAccessibilityProperty() = default;
+  VideoAccessibilityProperty() = default;
 
-    ~VideoAccessibilityProperty() override = default;
+  ~VideoAccessibilityProperty() override = default;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
-    bool HasRange() const override
-    {
-        return true;
-    }
+  bool HasRange() const override { return true; }
 
-    AccessibilityValue GetAccessibilityValue() const override;
+  AccessibilityValue GetAccessibilityValue() const override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(VideoAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(VideoAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 #endif

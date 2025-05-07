@@ -27,93 +27,111 @@ namespace {
 
 const char NULL_STRING[] = "";
 
-const std::unordered_map<std::string, std::function<std::string(const SpanComposedElement&)>> CREATE_JSON_MAP {
-    { "content", [](const SpanComposedElement& inspector) { return inspector.GetSpanData(); } },
-    { "fontSize", [](const SpanComposedElement& inspector) { return inspector.GetSpanTextFontSize(); } },
-    { "decoration", [](const SpanComposedElement& inspector) { return inspector.GetDeclaration(); } },
-    { "textCase", [](const SpanComposedElement& inspector) { return inspector.GetTextCase(); } },
-    { "letterSpacing", [](const SpanComposedElement& inspector) { return inspector.GetLetterSpacing(); } }
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const SpanComposedElement &)>>
+    CREATE_JSON_MAP{{"content",
+                     [](const SpanComposedElement &inspector) {
+                       return inspector.GetSpanData();
+                     }},
+                    {"fontSize",
+                     [](const SpanComposedElement &inspector) {
+                       return inspector.GetSpanTextFontSize();
+                     }},
+                    {"decoration",
+                     [](const SpanComposedElement &inspector) {
+                       return inspector.GetDeclaration();
+                     }},
+                    {"textCase",
+                     [](const SpanComposedElement &inspector) {
+                       return inspector.GetTextCase();
+                     }},
+                    {"letterSpacing", [](const SpanComposedElement &inspector) {
+                       return inspector.GetLetterSpacing();
+                     }}};
 
 } // namespace
 
-void SpanComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(std::string("content: ").append(GetSpanData()));
-    DumpLog::GetInstance().AddDesc(std::string("decoration: ").append(GetDeclaration()));
-    DumpLog::GetInstance().AddDesc(std::string("textCase: ").append(GetTextCase()));
+void SpanComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(
+      std::string("content: ").append(GetSpanData()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("decoration: ").append(GetDeclaration()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("textCase: ").append(GetTextCase()));
 }
 
-std::unique_ptr<JsonValue> SpanComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    return resultJson;
+std::unique_ptr<JsonValue> SpanComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
 }
 
-std::string SpanComposedElement::GetSpanData() const
-{
-    auto renderTextSpan = GetRenderTextSpan();
-    return renderTextSpan ? renderTextSpan->GetSpanData() : NULL_STRING;
+std::string SpanComposedElement::GetSpanData() const {
+  auto renderTextSpan = GetRenderTextSpan();
+  return renderTextSpan ? renderTextSpan->GetSpanData() : NULL_STRING;
 }
 
-std::string SpanComposedElement::GetSpanTextFontSize() const
-{
-    auto renderTextSpan = GetRenderTextSpan();
-    auto fontSize = renderTextSpan ? renderTextSpan->GetSpanStyle().GetFontSize() : Dimension();
-    return fontSize.ToString();
+std::string SpanComposedElement::GetSpanTextFontSize() const {
+  auto renderTextSpan = GetRenderTextSpan();
+  auto fontSize = renderTextSpan ? renderTextSpan->GetSpanStyle().GetFontSize()
+                                 : Dimension();
+  return fontSize.ToString();
 }
 
-std::string SpanComposedElement::GetTextCase() const
-{
-    auto renderTextSpan = GetRenderTextSpan();
-    auto textCase =
-        renderTextSpan ? renderTextSpan->GetSpanStyle().GetTextCase() : TextCase::NORMAL;
-    return ConvertWrapTextCaseToStirng(textCase);
+std::string SpanComposedElement::GetTextCase() const {
+  auto renderTextSpan = GetRenderTextSpan();
+  auto textCase = renderTextSpan ? renderTextSpan->GetSpanStyle().GetTextCase()
+                                 : TextCase::NORMAL;
+  return ConvertWrapTextCaseToStirng(textCase);
 }
 
-std::string SpanComposedElement::GetDeclaration() const
-{
-    auto jsonSpanDeclaration = JsonUtil::Create(true);
-    auto renderTextSpan = GetRenderTextSpan();
-    auto textDecoration = renderTextSpan ? renderTextSpan->GetSpanStyle().GetTextDecoration() : TextDecoration::NONE;
-    auto textDecorationColor = renderTextSpan ? renderTextSpan->GetSpanStyle().GetTextDecorationColor() : Color::BLACK;
-    jsonSpanDeclaration->Put("type", ConvertWrapTextDecorationToStirng(textDecoration).c_str());
-    jsonSpanDeclaration->Put("color", ConvertColorToString(textDecorationColor).c_str());
-    return jsonSpanDeclaration->ToString();
+std::string SpanComposedElement::GetDeclaration() const {
+  auto jsonSpanDeclaration = JsonUtil::Create(true);
+  auto renderTextSpan = GetRenderTextSpan();
+  auto textDecoration = renderTextSpan
+                            ? renderTextSpan->GetSpanStyle().GetTextDecoration()
+                            : TextDecoration::NONE;
+  auto textDecorationColor =
+      renderTextSpan ? renderTextSpan->GetSpanStyle().GetTextDecorationColor()
+                     : Color::BLACK;
+  jsonSpanDeclaration->Put(
+      "type", ConvertWrapTextDecorationToStirng(textDecoration).c_str());
+  jsonSpanDeclaration->Put("color",
+                           ConvertColorToString(textDecorationColor).c_str());
+  return jsonSpanDeclaration->ToString();
 }
 
-RefPtr<RenderTextSpan> SpanComposedElement::GetRenderTextSpan() const
-{
-    auto node = GetInspectorNode(TextSpanElement::TypeId());
-    if (node) {
-        return AceType::DynamicCast<RenderTextSpan>(node);
-    }
-    return nullptr;
+RefPtr<RenderTextSpan> SpanComposedElement::GetRenderTextSpan() const {
+  auto node = GetInspectorNode(TextSpanElement::TypeId());
+  if (node) {
+    return AceType::DynamicCast<RenderTextSpan>(node);
+  }
+  return nullptr;
 }
 
-std::string SpanComposedElement::GetLetterSpacing() const
-{
-    auto renderTextSpan = GetRenderTextSpan();
-    if (!renderTextSpan) {
-        return "";
-    }
-    auto textCase = renderTextSpan->GetSpanStyle().GetLetterSpacing();
-    return textCase.ToString();
+std::string SpanComposedElement::GetLetterSpacing() const {
+  auto renderTextSpan = GetRenderTextSpan();
+  if (!renderTextSpan) {
+    return "";
+  }
+  auto textCase = renderTextSpan->GetSpanStyle().GetLetterSpacing();
+  return textCase.ToString();
 }
 
 // span render with parent(text) together
-std::string SpanComposedElement::GetRect()
-{
-    std::string strRec;
-    Rect rect = GetParentRect();
-    strRec = std::to_string(rect.Left()).append(",").
-        append(std::to_string(rect.Top())).
-        append(",").append(std::to_string(rect.Width())).
-        append(",").append(std::to_string(rect.Height()));
-    return strRec;
+std::string SpanComposedElement::GetRect() {
+  std::string strRec;
+  Rect rect = GetParentRect();
+  strRec = std::to_string(rect.Left())
+               .append(",")
+               .append(std::to_string(rect.Top()))
+               .append(",")
+               .append(std::to_string(rect.Width()))
+               .append(",")
+               .append(std::to_string(rect.Height()));
+  return strRec;
 }
 } // namespace OHOS::Ace::V2

@@ -34,12 +34,13 @@ constexpr const char *TEST_HOST = "www.test.com";
 
 class TestDnsResultCallback : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 
-    static inline std::shared_ptr<NetDnsResultCallback> instance_ = std::make_shared<NetDnsResultCallback>();
+  static inline std::shared_ptr<NetDnsResultCallback> instance_ =
+      std::make_shared<NetDnsResultCallback>();
 };
 
 void TestDnsResultCallback::SetUpTestCase() {}
@@ -50,29 +51,29 @@ void TestDnsResultCallback::SetUp() {}
 
 void TestDnsResultCallback::TearDown() {}
 
-HWTEST_F(TestDnsResultCallback, OnDnsResultReportTest001, TestSize.Level1)
-{
-    NetsysNative::NetDnsResultReport netDnsPassReport;
-    NetsysNative::NetDnsResultReport netDnsFailReport;
-    netDnsPassReport.netid_ = TEST_NETID;
-    netDnsPassReport.uid_ = TEST_UID;
-    netDnsPassReport.pid_ = TEST_PID;
-    netDnsPassReport.timeused_ = TEST_TIME;
-    netDnsPassReport.queryresult_ = TEST_PASS;
-    netDnsPassReport.host_ = TEST_HOST;
+HWTEST_F(TestDnsResultCallback, OnDnsResultReportTest001, TestSize.Level1) {
+  NetsysNative::NetDnsResultReport netDnsPassReport;
+  NetsysNative::NetDnsResultReport netDnsFailReport;
+  netDnsPassReport.netid_ = TEST_NETID;
+  netDnsPassReport.uid_ = TEST_UID;
+  netDnsPassReport.pid_ = TEST_PID;
+  netDnsPassReport.timeused_ = TEST_TIME;
+  netDnsPassReport.queryresult_ = TEST_PASS;
+  netDnsPassReport.host_ = TEST_HOST;
 
-    netDnsFailReport.netid_ = TEST_NETID;
-    netDnsFailReport.uid_ = TEST_UID;
-    netDnsFailReport.pid_ = TEST_PID;
-    netDnsFailReport.timeused_ = TEST_TIME;
-    netDnsFailReport.queryresult_ = TEST_FAIL;
-    netDnsFailReport.host_ = TEST_HOST;
+  netDnsFailReport.netid_ = TEST_NETID;
+  netDnsFailReport.uid_ = TEST_UID;
+  netDnsFailReport.pid_ = TEST_PID;
+  netDnsFailReport.timeused_ = TEST_TIME;
+  netDnsFailReport.queryresult_ = TEST_FAIL;
+  netDnsFailReport.host_ = TEST_HOST;
 
-    std::list<NetsysNative::NetDnsResultReport> netDnsResultReport;
-    netDnsResultReport.push_back(netDnsPassReport);
-    netDnsResultReport.push_back(netDnsFailReport);
-    int32_t ret = instance_->OnDnsResultReport(netDnsResultReport.size(), netDnsResultReport);
-    EXPECT_EQ(ret, 0);
+  std::list<NetsysNative::NetDnsResultReport> netDnsResultReport;
+  netDnsResultReport.push_back(netDnsPassReport);
+  netDnsResultReport.push_back(netDnsFailReport);
+  int32_t ret = instance_->OnDnsResultReport(netDnsResultReport.size(),
+                                             netDnsResultReport);
+  EXPECT_EQ(ret, 0);
 }
 } // namespace
 } // namespace NetManagerStandard

@@ -22,40 +22,39 @@
 namespace OHOS::Ace {
 
 class CustomPaintElement : public RenderElement {
-    DECLARE_ACE_TYPE(CustomPaintElement, RenderElement);
+  DECLARE_ACE_TYPE(CustomPaintElement, RenderElement);
 
 public:
-    CustomPaintElement() = default;
-    ~CustomPaintElement() override = default;
+  CustomPaintElement() = default;
+  ~CustomPaintElement() override = default;
 
-    void Update() override
-    {
-        const auto context = renderNode_->GetContext().Upgrade();
-        std::list<TaskFunc> tasks;
-        auto paint = AceType::DynamicCast<RenderCustomPaint>(renderNode_);
-        if (context && !context->GetIsDeclarative()) {
-            if (paint && paint->HasTask()) {
-                tasks = paint->GetTasks();
-            }
-        }
-        customComponent_ = component_;
-        RenderElement::Update();
-        if (context && !context->GetIsDeclarative() && paint) {
-            paint->SetTasks(tasks);
-        }
+  void Update() override {
+    const auto context = renderNode_->GetContext().Upgrade();
+    std::list<TaskFunc> tasks;
+    auto paint = AceType::DynamicCast<RenderCustomPaint>(renderNode_);
+    if (context && !context->GetIsDeclarative()) {
+      if (paint && paint->HasTask()) {
+        tasks = paint->GetTasks();
+      }
     }
+    customComponent_ = component_;
+    RenderElement::Update();
+    if (context && !context->GetIsDeclarative() && paint) {
+      paint->SetTasks(tasks);
+    }
+  }
 
-    bool CanUpdate(const RefPtr<Component>& newComponent) override
-    {
-        const auto context = renderNode_->GetContext().Upgrade();
-        if (context && context->GetIsDeclarative()) {
-            return Element::CanUpdate(newComponent);
-        }
-        return (newComponent == customComponent_) && Element::CanUpdate(newComponent);
+  bool CanUpdate(const RefPtr<Component> &newComponent) override {
+    const auto context = renderNode_->GetContext().Upgrade();
+    if (context && context->GetIsDeclarative()) {
+      return Element::CanUpdate(newComponent);
     }
+    return (newComponent == customComponent_) &&
+           Element::CanUpdate(newComponent);
+  }
 
 private:
-    WeakPtr<Component> customComponent_;
+  WeakPtr<Component> customComponent_;
 };
 } // namespace OHOS::Ace
 

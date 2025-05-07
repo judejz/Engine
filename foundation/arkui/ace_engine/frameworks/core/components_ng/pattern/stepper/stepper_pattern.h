@@ -28,112 +28,101 @@
 namespace OHOS::Ace::NG {
 
 class StepperPattern : public Pattern {
-    DECLARE_ACE_TYPE(StepperPattern, Pattern);
+  DECLARE_ACE_TYPE(StepperPattern, Pattern);
 
 public:
-    using ChangeEvent = std::function<void(int32_t)>;
+  using ChangeEvent = std::function<void(int32_t)>;
 
-    StepperPattern() = default;
-    ~StepperPattern() override = default;
+  StepperPattern() = default;
+  ~StepperPattern() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return false;
+  bool IsAtomicNode() const override { return false; }
+
+  bool UsResRegion() override { return false; }
+
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<StepperLayoutProperty>();
+  }
+
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<StepperLayoutAlgorithm>(index_ != 0);
+  }
+
+  RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override {
+    return MakeRefPtr<StepperAccessibilityProperty>();
+  }
+
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<StepperEventHub>();
+  }
+
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
+
+  static RefPtr<StepperTheme> GetTheme() {
+    static RefPtr<StepperTheme> stepperTheme;
+    if (!stepperTheme) {
+      auto pipeline = PipelineContext::GetCurrentContext();
+      CHECK_NULL_RETURN(pipeline, nullptr);
+      stepperTheme = pipeline->GetTheme<StepperTheme>();
+      CHECK_NULL_RETURN(stepperTheme, nullptr);
     }
+    return stepperTheme;
+  }
 
-    bool UsResRegion() override
-    {
-        return false;
-    }
+  int32_t GetCurrentIndex() const { return index_; }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<StepperLayoutProperty>();
-    }
+  ScopeFocusAlgorithm GetScopeFocusAlgorithm() override {
+    return ScopeFocusAlgorithm(
+        true, true, ScopeType::OTHERS,
+        [wp = WeakClaim(this)](FocusStep step,
+                               const WeakPtr<FocusHub> &currFocusNode,
+                               WeakPtr<FocusHub> &nextFocusNode) {
+          auto stepper = wp.Upgrade();
+          if (stepper) {
+            nextFocusNode = stepper->GetFocusNode(step, currFocusNode);
+          }
+        });
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<StepperLayoutAlgorithm>(index_ != 0);
-    }
+  void OnModifyDone() override;
 
-    RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
-    {
-        return MakeRefPtr<StepperAccessibilityProperty>();
-    }
+  void OnColorConfigurationUpdate() override;
+  void OnLanguageConfigurationUpdate() override;
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<StepperEventHub>();
-    }
-
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
-
-    static RefPtr<StepperTheme> GetTheme()
-    {
-        static RefPtr<StepperTheme> stepperTheme;
-        if (!stepperTheme) {
-            auto pipeline = PipelineContext::GetCurrentContext();
-            CHECK_NULL_RETURN(pipeline, nullptr);
-            stepperTheme = pipeline->GetTheme<StepperTheme>();
-            CHECK_NULL_RETURN(stepperTheme, nullptr);
-        }
-        return stepperTheme;
-    }
-
-    int32_t GetCurrentIndex() const
-    {
-        return index_;
-    }
-
-    ScopeFocusAlgorithm GetScopeFocusAlgorithm() override
-    {
-        return ScopeFocusAlgorithm(true, true, ScopeType::OTHERS,
-            [wp = WeakClaim(this)](
-                FocusStep step, const WeakPtr<FocusHub>& currFocusNode, WeakPtr<FocusHub>& nextFocusNode) {
-                auto stepper = wp.Upgrade();
-                if (stepper) {
-                    nextFocusNode = stepper->GetFocusNode(step, currFocusNode);
-                }
-            });
-    }
-
-    void OnModifyDone() override;
-
-    void OnColorConfigurationUpdate() override;
-    void OnLanguageConfigurationUpdate() override;
-  
 private:
-    void OnAttachToFrameNode() override;
-    int32_t TotalCount() const;
+  void OnAttachToFrameNode() override;
+  int32_t TotalCount() const;
 
-    void InitSwiperChangeEvent(const RefPtr<SwiperEventHub>& swiperEventHub);
-    void UpdateIndexWithoutMeasure(int32_t index);
-    void UpdateOrCreateLeftButtonNode(int32_t index);
-    void CreateLeftButtonNode();
-    void UpdateLeftButtonNode(int32_t index);
-    void UpdateOrCreateRightButtonNode(int32_t index);
-    void CreateRightButtonNode(int32_t index);
-    void CreateArrowRightButtonNode(int32_t index, bool isDisabled);
-    void CreateArrowlessRightButtonNode(int32_t index, bool isDisabled, const std::string& defaultContent);
-    void CreateWaitingRightButtonNode();
-    void InitButtonClickEvent();
-    void HandlingLeftButtonClickEvent();
-    void HandlingRightButtonClickEvent();
-    void SetAccessibilityAction();
-    static void ButtonSkipColorConfigurationUpdate(const RefPtr<FrameNode>& buttonNode);
-    WeakPtr<FocusHub> GetFocusNode(FocusStep step, const WeakPtr<FocusHub>& currentFocusNode);
-    bool isRightToLeft_ = false;
-    RefPtr<FrameNode> leftImage_;
-    RefPtr<FrameNode> rightImage_;
-    int32_t index_ = 0;
-    int32_t maxIndex_ = 0;
-    std::shared_ptr<ChangeEvent> swiperChangeEvent_;
-    ACE_DISALLOW_COPY_AND_MOVE(StepperPattern);
-    bool isLoadingButton_ = false;
-    RefPtr<FocusHub> leftFocusHub_ = nullptr;
+  void InitSwiperChangeEvent(const RefPtr<SwiperEventHub> &swiperEventHub);
+  void UpdateIndexWithoutMeasure(int32_t index);
+  void UpdateOrCreateLeftButtonNode(int32_t index);
+  void CreateLeftButtonNode();
+  void UpdateLeftButtonNode(int32_t index);
+  void UpdateOrCreateRightButtonNode(int32_t index);
+  void CreateRightButtonNode(int32_t index);
+  void CreateArrowRightButtonNode(int32_t index, bool isDisabled);
+  void CreateArrowlessRightButtonNode(int32_t index, bool isDisabled,
+                                      const std::string &defaultContent);
+  void CreateWaitingRightButtonNode();
+  void InitButtonClickEvent();
+  void HandlingLeftButtonClickEvent();
+  void HandlingRightButtonClickEvent();
+  void SetAccessibilityAction();
+  static void
+  ButtonSkipColorConfigurationUpdate(const RefPtr<FrameNode> &buttonNode);
+  WeakPtr<FocusHub> GetFocusNode(FocusStep step,
+                                 const WeakPtr<FocusHub> &currentFocusNode);
+  bool isRightToLeft_ = false;
+  RefPtr<FrameNode> leftImage_;
+  RefPtr<FrameNode> rightImage_;
+  int32_t index_ = 0;
+  int32_t maxIndex_ = 0;
+  std::shared_ptr<ChangeEvent> swiperChangeEvent_;
+  ACE_DISALLOW_COPY_AND_MOVE(StepperPattern);
+  bool isLoadingButton_ = false;
+  RefPtr<FocusHub> leftFocusHub_ = nullptr;
 };
 
 } // namespace OHOS::Ace::NG

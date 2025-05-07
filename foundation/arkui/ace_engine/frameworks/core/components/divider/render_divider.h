@@ -22,40 +22,28 @@
 namespace OHOS::Ace {
 
 class RenderDivider : public RenderNode {
-    DECLARE_ACE_TYPE(RenderDivider, RenderNode);
+  DECLARE_ACE_TYPE(RenderDivider, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 
-    bool GetIsVertical() const
-    {
-        return vertical_;
-    }
+  bool GetIsVertical() const { return vertical_; }
 
-    Color GetDividerColor() const
-    {
-        return dividerColor_;
-    }
+  Color GetDividerColor() const { return dividerColor_; }
 
-    Dimension GetStrokeWidth() const
-    {
-        return strokeWidth_;
-    }
+  Dimension GetStrokeWidth() const { return strokeWidth_; }
 
-    LineCap GetLineCap() const
-    {
-        return lineCap_;
-    }
+  LineCap GetLineCap() const { return lineCap_; }
 
 protected:
-    bool vertical_ = false;
-    double dividerLength_ = 0.0;
-    double constrainStrokeWidth_ = 0.0;
-    Dimension strokeWidth_;
-    LineCap lineCap_ = LineCap::BUTT;
-    Color dividerColor_;
+  bool vertical_ = false;
+  double dividerLength_ = 0.0;
+  double constrainStrokeWidth_ = 0.0;
+  Dimension strokeWidth_;
+  LineCap lineCap_ = LineCap::BUTT;
+  Color dividerColor_;
 };
 
 } // namespace OHOS::Ace

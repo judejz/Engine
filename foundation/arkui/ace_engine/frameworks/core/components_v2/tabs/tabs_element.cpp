@@ -22,37 +22,37 @@
 
 namespace OHOS::Ace::V2 {
 
-void TabsElement::PerformBuild()
-{
-    tabBarPendingItems_.clear();
-    ComponentGroupElement::PerformBuild();
+void TabsElement::PerformBuild() {
+  tabBarPendingItems_.clear();
+  ComponentGroupElement::PerformBuild();
 
-    if (!tabBarPendingItems_.empty()) {
-        auto tabBarElement = AceType::DynamicCast<TabBarElement>
-            (TabsHelper::FindFirstChildOfType<TabBarElement>(AceType::Claim(this)));
-        if (!tabBarElement) {
-            tabBarPendingItems_.clear();
-            LOGE("TabBar missing");
-            return;
-        }
-        for (const auto& item : tabBarPendingItems_) {
-            tabBarElement->GetTabBarComponent()->UpdateItemStyle(item);
-            tabBarElement->UpdateChild(nullptr, item);
-        }
+  if (!tabBarPendingItems_.empty()) {
+    auto tabBarElement = AceType::DynamicCast<TabBarElement>(
+        TabsHelper::FindFirstChildOfType<TabBarElement>(AceType::Claim(this)));
+    if (!tabBarElement) {
+      tabBarPendingItems_.clear();
+      LOGE("TabBar missing");
+      return;
     }
-    tabBarPendingItems_.clear();
-    auto tabsComponent = AceType::DynamicCast<TabsComponent>(component_);
-    CHECK_NULL_VOID(tabsComponent);
-    isVertical_ = (tabsComponent->GetDirection() == FlexDirection::COLUMN ||
-                       tabsComponent->GetDirection() == FlexDirection::COLUMN_REVERSE);
+    for (const auto &item : tabBarPendingItems_) {
+      tabBarElement->GetTabBarComponent()->UpdateItemStyle(item);
+      tabBarElement->UpdateChild(nullptr, item);
+    }
+  }
+  tabBarPendingItems_.clear();
+  auto tabsComponent = AceType::DynamicCast<TabsComponent>(component_);
+  CHECK_NULL_VOID(tabsComponent);
+  isVertical_ =
+      (tabsComponent->GetDirection() == FlexDirection::COLUMN ||
+       tabsComponent->GetDirection() == FlexDirection::COLUMN_REVERSE);
 }
 
-bool TabsElement::RequestNextFocus(bool vertical, bool reverse, const Rect& rect)
-{
-    if (isVertical_ != vertical) {
-        return false;
-    }
-    return GoToNextFocus(reverse, rect);
+bool TabsElement::RequestNextFocus(bool vertical, bool reverse,
+                                   const Rect &rect) {
+  if (isVertical_ != vertical) {
+    return false;
+  }
+  return GoToNextFocus(reverse, rect);
 }
 
 } // namespace OHOS::Ace::V2

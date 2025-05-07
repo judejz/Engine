@@ -20,48 +20,47 @@
 
 namespace OHOS::Ace {
 
-void RenderStepperItem::Update(const RefPtr<Component>& component)
-{
-    auto stepperItem = AceType::DynamicCast<StepperItemComponent>(component);
-    if (!stepperItem) {
-        LOGW("stepper item component is null");
-        return;
-    }
-    label_ = stepperItem->GetLabel();
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("context is null");
-        return;
-    }
-    appearEvent_ = AceAsyncEvent<void(const std::string&)>::Create(stepperItem->GetAppearEventId(), context_);
-    disappearEvent_ = AceAsyncEvent<void(const std::string&)>::Create(stepperItem->GetDisappearEventId(), context_);
-    MarkNeedLayout();
+void RenderStepperItem::Update(const RefPtr<Component> &component) {
+  auto stepperItem = AceType::DynamicCast<StepperItemComponent>(component);
+  if (!stepperItem) {
+    LOGW("stepper item component is null");
+    return;
+  }
+  label_ = stepperItem->GetLabel();
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("context is null");
+    return;
+  }
+  appearEvent_ = AceAsyncEvent<void(const std::string &)>::Create(
+      stepperItem->GetAppearEventId(), context_);
+  disappearEvent_ = AceAsyncEvent<void(const std::string &)>::Create(
+      stepperItem->GetDisappearEventId(), context_);
+  MarkNeedLayout();
 }
 
-void RenderStepperItem::PerformLayout()
-{
-    if (!GetChildren().empty()) {
-        auto child = GetChildren().front();
-        child->Layout(GetLayoutParam());
-        auto size = GetLayoutParam().Constrain(Size(child->GetLayoutSize().Width(), child->GetLayoutSize().Height()));
-        SetLayoutSize(size);
-    }
+void RenderStepperItem::PerformLayout() {
+  if (!GetChildren().empty()) {
+    auto child = GetChildren().front();
+    child->Layout(GetLayoutParam());
+    auto size = GetLayoutParam().Constrain(
+        Size(child->GetLayoutSize().Width(), child->GetLayoutSize().Height()));
+    SetLayoutSize(size);
+  }
 }
 
-void RenderStepperItem::FireAppearEvent() const
-{
-    if (appearEvent_) {
-        std::string param = std::string("\"appear\",null");
-        appearEvent_(param);
-    }
+void RenderStepperItem::FireAppearEvent() const {
+  if (appearEvent_) {
+    std::string param = std::string("\"appear\",null");
+    appearEvent_(param);
+  }
 }
 
-void RenderStepperItem::FireDisappearEvent() const
-{
-    if (disappearEvent_) {
-        std::string param = std::string("\"disappear\",null");
-        disappearEvent_(param);
-    }
+void RenderStepperItem::FireDisappearEvent() const {
+  if (disappearEvent_) {
+    std::string param = std::string("\"disappear\",null");
+    disappearEvent_(param);
+  }
 }
 
 } // namespace OHOS::Ace

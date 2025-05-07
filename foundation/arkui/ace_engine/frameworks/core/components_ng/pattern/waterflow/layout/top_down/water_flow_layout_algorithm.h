@@ -16,54 +16,57 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WATERFLOW_WATER_FLOW_LAYOUT_ALGORITHM_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WATERFLOW_WATER_FLOW_LAYOUT_ALGORITHM_H
 
-#include "core/components_ng/pattern/waterflow/layout/water_flow_layout_algorithm_base.h"
 #include "core/components_ng/pattern/waterflow/layout/top_down/water_flow_layout_info.h"
+#include "core/components_ng/pattern/waterflow/layout/water_flow_layout_algorithm_base.h"
 #include "core/components_ng/pattern/waterflow/water_flow_layout_property.h"
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT WaterFlowLayoutAlgorithm : public WaterFlowLayoutBase {
-    DECLARE_ACE_TYPE(WaterFlowLayoutAlgorithm, WaterFlowLayoutBase);
+  DECLARE_ACE_TYPE(WaterFlowLayoutAlgorithm, WaterFlowLayoutBase);
 
 public:
-    explicit WaterFlowLayoutAlgorithm(const RefPtr<WaterFlowLayoutInfo>& layoutInfo) : layoutInfo_(layoutInfo) {}
-    ~WaterFlowLayoutAlgorithm() override = default;
+  explicit WaterFlowLayoutAlgorithm(
+      const RefPtr<WaterFlowLayoutInfo> &layoutInfo)
+      : layoutInfo_(layoutInfo) {}
+  ~WaterFlowLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    void SetCanOverScroll(bool canOverScroll) override
-    {
-        canOverScroll_ = canOverScroll;
-    }
+  void SetCanOverScroll(bool canOverScroll) override {
+    canOverScroll_ = canOverScroll;
+  }
 
 private:
-    FlowItemPosition GetItemPosition(int32_t index);
-    void MeasureForAnimation(LayoutWrapper* layoutWrapper);
-    void FillViewport(float mainSize, LayoutWrapper* layoutWrapper);
-    void ModifyCurrentOffsetWhenReachEnd(float mainSize, LayoutWrapper* layoutWrapper);
-    float ComputeCrossPosition(int32_t crossIndex) const;
-    void InitialItemsCrossSize(
-        const RefPtr<WaterFlowLayoutProperty>& layoutProperty, const SizeF& frameSize, int32_t childrenCount);
-    int32_t GetChildIndexWithFooter(int32_t index) const
-    {
-        return index + layoutInfo_->footerIndex_ + 1;
-    }
-    void LayoutFooter(LayoutWrapper* layoutWrapper, const OffsetF& childFrameOffset, bool reverse);
+  FlowItemPosition GetItemPosition(int32_t index);
+  void MeasureForAnimation(LayoutWrapper *layoutWrapper);
+  void FillViewport(float mainSize, LayoutWrapper *layoutWrapper);
+  void ModifyCurrentOffsetWhenReachEnd(float mainSize,
+                                       LayoutWrapper *layoutWrapper);
+  float ComputeCrossPosition(int32_t crossIndex) const;
+  void
+  InitialItemsCrossSize(const RefPtr<WaterFlowLayoutProperty> &layoutProperty,
+                        const SizeF &frameSize, int32_t childrenCount);
+  int32_t GetChildIndexWithFooter(int32_t index) const {
+    return index + layoutInfo_->footerIndex_ + 1;
+  }
+  void LayoutFooter(LayoutWrapper *layoutWrapper,
+                    const OffsetF &childFrameOffset, bool reverse);
 
-    std::map<int32_t, float> itemsCrossSize_;
-    std::map<int32_t, float> itemsCrossPosition_;
-    Axis axis_ = Axis::VERTICAL;
+  std::map<int32_t, float> itemsCrossSize_;
+  std::map<int32_t, float> itemsCrossPosition_;
+  Axis axis_ = Axis::VERTICAL;
 
-    RefPtr<WaterFlowLayoutInfo> layoutInfo_;
+  RefPtr<WaterFlowLayoutInfo> layoutInfo_;
 
-    float mainGap_ = 0.0f;
-    float crossGap_ = 0.0f;
-    float mainSize_ = 0.0f;
-    float footerMainSize_ = 0.0f;
-    float footerMainStartPos_ = 0.0f;
-    bool canOverScroll_ = false;
-    bool skipMeasure_ = false;
+  float mainGap_ = 0.0f;
+  float crossGap_ = 0.0f;
+  float mainSize_ = 0.0f;
+  float footerMainSize_ = 0.0f;
+  float footerMainStartPos_ = 0.0f;
+  bool canOverScroll_ = false;
+  bool skipMeasure_ = false;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WATERFLOW_WATER_FLOW_LAYOUT_ALGORITHM_H

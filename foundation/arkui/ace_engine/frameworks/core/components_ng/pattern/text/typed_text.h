@@ -21,9 +21,9 @@
 namespace OHOS::Ace::NG {
 class TypedText {
 public:
-    static bool IsEmoji(uint32_t codePoint);
-    static uint8_t GetUTF8OneCharacterSize(const char* str);
-    static uint32_t GetUTF8Next(const char* text, uint32_t i, uint32_t& j);
+  static bool IsEmoji(uint32_t codePoint);
+  static uint8_t GetUTF8OneCharacterSize(const char *str);
+  static uint32_t GetUTF8Next(const char *text, uint32_t i, uint32_t &j);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_TYPED_TEXT_H

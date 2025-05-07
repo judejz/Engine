@@ -23,26 +23,26 @@
 namespace OHOS::Ace {
 
 class RenderTextSpan : public RenderNode {
-    DECLARE_ACE_TYPE(RenderTextSpan, RenderNode);
+  DECLARE_ACE_TYPE(RenderTextSpan, RenderNode);
 
 public:
-    ~RenderTextSpan() override;
+  ~RenderTextSpan() override;
 
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
-    // The layout of RenderTextSpan is performed by the RenderText parent node.
-    void PerformLayout() override {};
+  // The layout of RenderTextSpan is performed by the RenderText parent node.
+  void PerformLayout() override{};
 
-    bool IsCallbackCalled() const;
-    const TextStyle& GetSpanStyle() const;
-    const std::string& GetSpanData() const;
+  bool IsCallbackCalled() const;
+  const TextStyle &GetSpanStyle() const;
+  const std::string &GetSpanData() const;
 
 protected:
-    TextStyle spanStyle_;
-    bool isCallbackCalled_ = false;
-    RefPtr<TextSpanComponent> spanComponent_;
+  TextStyle spanStyle_;
+  bool isCallbackCalled_ = false;
+  RefPtr<TextSpanComponent> spanComponent_;
 };
 
 } // namespace OHOS::Ace

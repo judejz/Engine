@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
 #include "skia_adapter/skia_canvas_autocache.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -25,10 +25,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaCanvasAutoCacheTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaCanvasAutoCacheTest::SetUpTestCase() {}
@@ -42,11 +42,11 @@ void SkiaCanvasAutoCacheTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaCanvasAutoCacheTest, SkiaCanvasAutoCache001, TestSize.Level1)
-{
-    SkCanvas canvas;
-    std::shared_ptr<SkiaCanvasAutoCache> skiaCanvasAutoCache = std::make_shared<SkiaCanvasAutoCache>(&canvas);
-    ASSERT_TRUE(skiaCanvasAutoCache != nullptr);
+HWTEST_F(SkiaCanvasAutoCacheTest, SkiaCanvasAutoCache001, TestSize.Level1) {
+  SkCanvas canvas;
+  std::shared_ptr<SkiaCanvasAutoCache> skiaCanvasAutoCache =
+      std::make_shared<SkiaCanvasAutoCache>(&canvas);
+  ASSERT_TRUE(skiaCanvasAutoCache != nullptr);
 }
 
 /**
@@ -55,12 +55,12 @@ HWTEST_F(SkiaCanvasAutoCacheTest, SkiaCanvasAutoCache001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaCanvasAutoCacheTest, Init001, TestSize.Level1)
-{
-    SkCanvas canvas;
-    std::shared_ptr<SkiaCanvasAutoCache> skiaCanvasAutoCache = std::make_shared<SkiaCanvasAutoCache>(&canvas);
-    SkMatrix m;
-    skiaCanvasAutoCache->Init(m);
+HWTEST_F(SkiaCanvasAutoCacheTest, Init001, TestSize.Level1) {
+  SkCanvas canvas;
+  std::shared_ptr<SkiaCanvasAutoCache> skiaCanvasAutoCache =
+      std::make_shared<SkiaCanvasAutoCache>(&canvas);
+  SkMatrix m;
+  skiaCanvasAutoCache->Init(m);
 }
 
 /**
@@ -69,12 +69,12 @@ HWTEST_F(SkiaCanvasAutoCacheTest, Init001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaCanvasAutoCacheTest, OpCanCache001, TestSize.Level1)
-{
-    SkCanvas canvas;
-    std::shared_ptr<SkiaCanvasAutoCache> skiaCanvasAutoCache = std::make_shared<SkiaCanvasAutoCache>(&canvas);
-    auto v = skiaCanvasAutoCache->GetOpListDrawArea();
-    ASSERT_TRUE(v.size() == 0);
+HWTEST_F(SkiaCanvasAutoCacheTest, OpCanCache001, TestSize.Level1) {
+  SkCanvas canvas;
+  std::shared_ptr<SkiaCanvasAutoCache> skiaCanvasAutoCache =
+      std::make_shared<SkiaCanvasAutoCache>(&canvas);
+  auto v = skiaCanvasAutoCache->GetOpListDrawArea();
+  ASSERT_TRUE(v.size() == 0);
 }
 
 /**
@@ -83,11 +83,11 @@ HWTEST_F(SkiaCanvasAutoCacheTest, OpCanCache001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaCanvasAutoCacheTest, GetOpUnionRect001, TestSize.Level1)
-{
-    SkCanvas canvas;
-    std::shared_ptr<SkiaCanvasAutoCache> skiaCanvasAutoCache = std::make_shared<SkiaCanvasAutoCache>(&canvas);
-    ASSERT_TRUE(skiaCanvasAutoCache->GetOpUnionRect().isEmpty());
+HWTEST_F(SkiaCanvasAutoCacheTest, GetOpUnionRect001, TestSize.Level1) {
+  SkCanvas canvas;
+  std::shared_ptr<SkiaCanvasAutoCache> skiaCanvasAutoCache =
+      std::make_shared<SkiaCanvasAutoCache>(&canvas);
+  ASSERT_TRUE(skiaCanvasAutoCache->GetOpUnionRect().isEmpty());
 }
 
 /**
@@ -96,11 +96,11 @@ HWTEST_F(SkiaCanvasAutoCacheTest, GetOpUnionRect001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaCanvasAutoCacheTest, GetOpsNum001, TestSize.Level1)
-{
-    SkCanvas canvas;
-    std::shared_ptr<SkiaCanvasAutoCache> skiaCanvasAutoCache = std::make_shared<SkiaCanvasAutoCache>(&canvas);
-    ASSERT_TRUE(skiaCanvasAutoCache->GetOpsNum() == 0);
+HWTEST_F(SkiaCanvasAutoCacheTest, GetOpsNum001, TestSize.Level1) {
+  SkCanvas canvas;
+  std::shared_ptr<SkiaCanvasAutoCache> skiaCanvasAutoCache =
+      std::make_shared<SkiaCanvasAutoCache>(&canvas);
+  ASSERT_TRUE(skiaCanvasAutoCache->GetOpsNum() == 0);
 }
 
 /**
@@ -109,11 +109,11 @@ HWTEST_F(SkiaCanvasAutoCacheTest, GetOpsNum001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaCanvasAutoCacheTest, GetOpsPercent001, TestSize.Level1)
-{
-    SkCanvas canvas;
-    std::shared_ptr<SkiaCanvasAutoCache> skiaCanvasAutoCache = std::make_shared<SkiaCanvasAutoCache>(&canvas);
-    ASSERT_TRUE(skiaCanvasAutoCache->GetOpsPercent() == 0);
+HWTEST_F(SkiaCanvasAutoCacheTest, GetOpsPercent001, TestSize.Level1) {
+  SkCanvas canvas;
+  std::shared_ptr<SkiaCanvasAutoCache> skiaCanvasAutoCache =
+      std::make_shared<SkiaCanvasAutoCache>(&canvas);
+  ASSERT_TRUE(skiaCanvasAutoCache->GetOpsPercent() == 0);
 }
 
 /**
@@ -122,12 +122,12 @@ HWTEST_F(SkiaCanvasAutoCacheTest, GetOpsPercent001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaCanvasAutoCacheTest, ShowDrawResult001, TestSize.Level1)
-{
-    SkCanvas canvas;
-    std::shared_ptr<SkiaCanvasAutoCache> skiaCanvasAutoCache = std::make_shared<SkiaCanvasAutoCache>(&canvas);
-    SkRect bound;
-    skiaCanvasAutoCache->ShowDrawResult(bound);
+HWTEST_F(SkiaCanvasAutoCacheTest, ShowDrawResult001, TestSize.Level1) {
+  SkCanvas canvas;
+  std::shared_ptr<SkiaCanvasAutoCache> skiaCanvasAutoCache =
+      std::make_shared<SkiaCanvasAutoCache>(&canvas);
+  SkRect bound;
+  skiaCanvasAutoCache->ShowDrawResult(bound);
 }
 
 /**
@@ -136,12 +136,12 @@ HWTEST_F(SkiaCanvasAutoCacheTest, ShowDrawResult001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaCanvasAutoCacheTest, getBaseLayerSize001, TestSize.Level1)
-{
-    SkCanvas canvas;
-    std::shared_ptr<SkiaCanvasAutoCache> skiaCanvasAutoCache = std::make_shared<SkiaCanvasAutoCache>(&canvas);
-    SkISize size = skiaCanvasAutoCache->getBaseLayerSize();
-    ASSERT_TRUE(size.area() == 0);
+HWTEST_F(SkiaCanvasAutoCacheTest, getBaseLayerSize001, TestSize.Level1) {
+  SkCanvas canvas;
+  std::shared_ptr<SkiaCanvasAutoCache> skiaCanvasAutoCache =
+      std::make_shared<SkiaCanvasAutoCache>(&canvas);
+  SkISize size = skiaCanvasAutoCache->getBaseLayerSize();
+  ASSERT_TRUE(size.area() == 0);
 }
 
 /**
@@ -150,11 +150,11 @@ HWTEST_F(SkiaCanvasAutoCacheTest, getBaseLayerSize001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaCanvasAutoCacheTest, recordingContext001, TestSize.Level1)
-{
-    SkCanvas canvas;
-    std::shared_ptr<SkiaCanvasAutoCache> skiaCanvasAutoCache = std::make_shared<SkiaCanvasAutoCache>(&canvas);
-    ASSERT_TRUE(skiaCanvasAutoCache->recordingContext() == nullptr);
+HWTEST_F(SkiaCanvasAutoCacheTest, recordingContext001, TestSize.Level1) {
+  SkCanvas canvas;
+  std::shared_ptr<SkiaCanvasAutoCache> skiaCanvasAutoCache =
+      std::make_shared<SkiaCanvasAutoCache>(&canvas);
+  ASSERT_TRUE(skiaCanvasAutoCache->recordingContext() == nullptr);
 }
 } // namespace Drawing
 } // namespace Rosen

@@ -22,79 +22,78 @@ using namespace DistributedDBTest;
 
 namespace OHOS {
 static auto g_kvManager = KvStoreDelegateManager("APP_ID", "USER_ID");
-std::vector<Entry> CreateEntries(const uint8_t* data, size_t size)
-{
-    std::vector<Entry> entries;
+std::vector<Entry> CreateEntries(const uint8_t *data, size_t size) {
+  std::vector<Entry> entries;
 
-    auto count = static_cast<int>(std::min(size, size_t(1024)));
-    for (int i = 1; i < count; i++) {
-        Entry entry;
-        entry.key = std::vector<uint8_t> (data, data + i);
-        entry.value = std::vector<uint8_t> (data, data + size);
-        entries.push_back(entry);
-    }
-    return entries;
+  auto count = static_cast<int>(std::min(size, size_t(1024)));
+  for (int i = 1; i < count; i++) {
+    Entry entry;
+    entry.key = std::vector<uint8_t>(data, data + i);
+    entry.value = std::vector<uint8_t>(data, data + size);
+    entries.push_back(entry);
+  }
+  return entries;
 }
 
-void SingerVerReKey(const uint8_t* data, size_t size)
-{
-    CipherPassword passwd;
-    // div 2 -> half
-    passwd.SetValue(data, (size / 2));
+void SingerVerReKey(const uint8_t *data, size_t size) {
+  CipherPassword passwd;
+  // div 2 -> half
+  passwd.SetValue(data, (size / 2));
 
-    KvStoreNbDelegate::Option nbOption = {true, false, true, CipherType::DEFAULT, passwd};
-    KvStoreNbDelegate *kvNbDelegatePtr = nullptr;
+  KvStoreNbDelegate::Option nbOption = {true, false, true, CipherType::DEFAULT,
+                                        passwd};
+  KvStoreNbDelegate *kvNbDelegatePtr = nullptr;
 
-    g_kvManager.GetKvStore("distributed_nb_rekey_test", nbOption,
-        [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate * kvNbDelegate) {
-            if (status == DBStatus::OK) {
-                kvNbDelegatePtr = kvNbDelegate;
-            }
-        });
+  g_kvManager.GetKvStore(
+      "distributed_nb_rekey_test", nbOption,
+      [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate *kvNbDelegate) {
+        if (status == DBStatus::OK) {
+          kvNbDelegatePtr = kvNbDelegate;
+        }
+      });
 
-    if (kvNbDelegatePtr != nullptr) {
-        kvNbDelegatePtr->PutBatch(CreateEntries(data, size));
-        passwd.SetValue(data, size);
-        kvNbDelegatePtr->Rekey(passwd);
-        g_kvManager.CloseKvStore(kvNbDelegatePtr);
-    }
+  if (kvNbDelegatePtr != nullptr) {
+    kvNbDelegatePtr->PutBatch(CreateEntries(data, size));
+    passwd.SetValue(data, size);
+    kvNbDelegatePtr->Rekey(passwd);
+    g_kvManager.CloseKvStore(kvNbDelegatePtr);
+  }
 }
 
-void MultiVerVerReKey(const uint8_t* data, size_t size)
-{
-    CipherPassword passwd;
-    // div 2 -> half
-    passwd.SetValue(data, (size / 2));
+void MultiVerVerReKey(const uint8_t *data, size_t size) {
+  CipherPassword passwd;
+  // div 2 -> half
+  passwd.SetValue(data, (size / 2));
 
-    KvStoreNbDelegate::Option nbOption = {true, false, true, CipherType::DEFAULT, passwd};
-    KvStoreNbDelegate *kvNbDelegatePtr = nullptr;
+  KvStoreNbDelegate::Option nbOption = {true, false, true, CipherType::DEFAULT,
+                                        passwd};
+  KvStoreNbDelegate *kvNbDelegatePtr = nullptr;
 
-    g_kvManager.GetKvStore("distributed_rekey_test", nbOption,
-        [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate * kvNbDelegate) {
-            if (status == DBStatus::OK) {
-                kvNbDelegatePtr = kvNbDelegate;
-            }
-        });
+  g_kvManager.GetKvStore(
+      "distributed_rekey_test", nbOption,
+      [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate *kvNbDelegate) {
+        if (status == DBStatus::OK) {
+          kvNbDelegatePtr = kvNbDelegate;
+        }
+      });
 
-    if (kvNbDelegatePtr != nullptr) {
-        kvNbDelegatePtr->PutBatch(CreateEntries(data, size));
-        CipherPassword passwdTwo;
-        passwdTwo.SetValue(data, size);
-        kvNbDelegatePtr->Rekey(passwdTwo);
-        g_kvManager.CloseKvStore(kvNbDelegatePtr);
-    }
+  if (kvNbDelegatePtr != nullptr) {
+    kvNbDelegatePtr->PutBatch(CreateEntries(data, size));
+    CipherPassword passwdTwo;
+    passwdTwo.SetValue(data, size);
+    kvNbDelegatePtr->Rekey(passwdTwo);
+    g_kvManager.CloseKvStore(kvNbDelegatePtr);
+  }
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    KvStoreConfig config;
-    DistributedDBToolsTest::TestDirInit(config.dataDir);
-    OHOS::g_kvManager.SetKvStoreConfig(config);
-    OHOS::SingerVerReKey(data, size);
-    OHOS::MultiVerVerReKey(data, size);
-    DistributedDBToolsTest::RemoveTestDbFiles(config.dataDir);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  KvStoreConfig config;
+  DistributedDBToolsTest::TestDirInit(config.dataDir);
+  OHOS::g_kvManager.SetKvStoreConfig(config);
+  OHOS::SingerVerReKey(data, size);
+  OHOS::MultiVerVerReKey(data, size);
+  DistributedDBToolsTest::RemoveTestDbFiles(config.dataDir);
+  return 0;
 }
-

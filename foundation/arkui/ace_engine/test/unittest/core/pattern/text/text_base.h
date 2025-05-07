@@ -103,11 +103,16 @@ constexpr int32_t TEXT_SIZE_INT = 10;
 constexpr int32_t MAX_LINES = 500;
 constexpr int32_t SELECTED_COLOR = 0;
 constexpr Dimension BASELINE_OFFSET_VALUE = Dimension(20, DimensionUnit::PX);
-constexpr Dimension ADAPT_MIN_FONT_SIZE_VALUE = Dimension(50, DimensionUnit::PX);
-constexpr Dimension ADAPT_OVER_MIN_FONT_SIZE_VALUE = Dimension(100, DimensionUnit::PX);
-constexpr Dimension ADAPT_ZERO_FONT_SIZE_VALUE = Dimension(0, DimensionUnit::PX);
-constexpr Dimension ADAPT_MAX_FONT_SIZE_VALUE_S = Dimension(80, DimensionUnit::PX);
-constexpr Dimension ADAPT_FONT_SIZE_STEP_VALUE = Dimension(10, DimensionUnit::PX);
+constexpr Dimension ADAPT_MIN_FONT_SIZE_VALUE =
+    Dimension(50, DimensionUnit::PX);
+constexpr Dimension ADAPT_OVER_MIN_FONT_SIZE_VALUE =
+    Dimension(100, DimensionUnit::PX);
+constexpr Dimension ADAPT_ZERO_FONT_SIZE_VALUE =
+    Dimension(0, DimensionUnit::PX);
+constexpr Dimension ADAPT_MAX_FONT_SIZE_VALUE_S =
+    Dimension(80, DimensionUnit::PX);
+constexpr Dimension ADAPT_FONT_SIZE_STEP_VALUE =
+    Dimension(10, DimensionUnit::PX);
 const std::string CREATE_VALUE = "Hello World";
 const std::u16string CREATE_VALUE_W = u"Hello World";
 const SizeF CONTAINER_SIZE(RK356_WIDTH, RK356_HEIGHT);
@@ -116,14 +121,15 @@ const SizeF TEXT_SIZE(TEXT_WIDTH, TEXT_HEIGHT);
 const SizeF LARGE_CONTAINER_SIZE(LARGE_WIDTH, TEXT_HEIGHT);
 constexpr Dimension ADAPT_LINE_HEIGHT_VALUE = Dimension(10, DimensionUnit::PX);
 constexpr Dimension ADAPT_FONT_SIZE_VALUE = Dimension(30, DimensionUnit::PX);
-constexpr Dimension ADAPT_BASE_LINE_OFFSET_VALUE = Dimension(10, DimensionUnit::PX);
+constexpr Dimension ADAPT_BASE_LINE_OFFSET_VALUE =
+    Dimension(10, DimensionUnit::PX);
 constexpr Dimension ADAPT_LINE_SPACING_VALUE = Dimension(10, DimensionUnit::PX);
 const Dimension FONT_SIZE_VALUE = Dimension(20.1, DimensionUnit::PX);
 const Color TEXT_COLOR_VALUE = Color::FromRGB(255, 100, 100);
 const SizeT<float> LARGE_SIZE = SizeT<float>(10000.0f, 1000.0f);
 const Ace::FontStyle ITALIC_FONT_STYLE_VALUE = Ace::FontStyle::ITALIC;
 const Ace::FontWeight FONT_WEIGHT_VALUE = Ace::FontWeight::W100;
-const std::vector<std::string> FONT_FAMILY_VALUE = { "cursive" };
+const std::vector<std::string> FONT_FAMILY_VALUE = {"cursive"};
 const Ace::TextAlign TEXT_ALIGN_VALUE = Ace::TextAlign::CENTER;
 const Ace::TextOverflow TEXT_OVERFLOW_VALUE = Ace::TextOverflow::CLIP;
 const uint32_t MAX_LINES_VALUE = 10;
@@ -150,12 +156,14 @@ constexpr float TEXT_RECT_WIDTH = 10.0f;
 constexpr float TEXT_RECT_TOP_ONE = 10.0f;
 constexpr float TEXT_RECT_TOP_TWO = 20.0f;
 constexpr float TEXT_CONTENT_SIZE = 50.0f;
-const std::string TEXT_DEFAULT_VALUE = "{\"style\":\"FontStyle.Normal\",\"size\":\"16.00fp\",\"weight\":"
-                                       "\"FontWeight.Normal\",\"family\":\"HarmonyOS Sans\"}";
+const std::string TEXT_DEFAULT_VALUE =
+    "{\"style\":\"FontStyle.Normal\",\"size\":\"16.00fp\",\"weight\":"
+    "\"FontWeight.Normal\",\"family\":\"HarmonyOS Sans\"}";
 const std::string TEXT_EQUALS_VALUE =
     R"({"style":"FontStyle.Italic","size":"20.10px","weight":"FontWeight.Bold","family":"cursive"})";
 const Ace::WordBreak TEXT_WORD_BREAK = Ace::WordBreak::BREAK_ALL;
-const Ace::LineBreakStrategy TEXT_LINE_BREAK_STRATEGY = Ace::LineBreakStrategy::GREEDY;
+const Ace::LineBreakStrategy TEXT_LINE_BREAK_STRATEGY =
+    Ace::LineBreakStrategy::GREEDY;
 const std::string TEXT_FOR_AI_SINGLE = "phone: 18888888888";
 const std::string TEXT_FOR_AI = "phone: 12345678900,url: www.baidu.com";
 const std::string SPAN_PHONE = "12345678900";
@@ -164,14 +172,17 @@ constexpr int32_t AI_SPAN_START = 7;
 constexpr int32_t AI_SPAN_END = 18;
 constexpr int32_t AI_SPAN_START_II = 24;
 constexpr int32_t AI_SPAN_END_II = 37;
-const std::list<std::pair<std::string, int32_t>> FONT_FEATURE_VALUE_1 = ParseFontFeatureSettings("\"ss01\" 1");
-const std::list<std::pair<std::string, int32_t>> FONT_FEATURE_VALUE_0 = ParseFontFeatureSettings("\"ss01\" 0");
+const std::list<std::pair<std::string, int32_t>> FONT_FEATURE_VALUE_1 =
+    ParseFontFeatureSettings("\"ss01\" 1");
+const std::list<std::pair<std::string, int32_t>> FONT_FEATURE_VALUE_0 =
+    ParseFontFeatureSettings("\"ss01\" 0");
 const std::string MULTIPLE_SPAN1 = "Span1";
 const std::string MULTIPLE_SPAN2 = "Span2\n";
 const std::string MULTIPLE_SPAN3 = "Span3\n";
 const std::string MULTIPLE_SPAN4 = "Span4";
-using OnClickCallback = std::function<void(const BaseEventInfo* info)>;
-using DragDropBaseCallback = std::function<DragDropBaseInfo(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>;
+using OnClickCallback = std::function<void(const BaseEventInfo *info)>;
+using DragDropBaseCallback = std::function<DragDropBaseInfo(
+    const RefPtr<OHOS::Ace::DragEvent> &, const std::string &)>;
 constexpr uint32_t CODE1 = 6;
 constexpr uint32_t CODE2 = 10000;
 constexpr uint32_t CODE3 = 111888;
@@ -179,58 +190,66 @@ const char TEXT_CONTENT1[] = "hi";
 const char TEXT_CONTENT2[] = "hello1";
 
 struct TestProperty {
-    std::optional<Dimension> fontSizeValue = std::nullopt;
-    std::optional<Color> textColorValue = std::nullopt;
-    std::optional<Ace::FontStyle> italicFontStyleValue = std::nullopt;
-    std::optional<Ace::FontWeight> fontWeightValue = std::nullopt;
-    std::optional<std::vector<std::string>> fontFamilyValue = std::nullopt;
-    std::optional<Ace::TextAlign> textAlignValue = std::nullopt;
-    std::optional<Ace::TextOverflow> textOverflowValue = std::nullopt;
-    std::optional<uint32_t> maxLinesValue = std::nullopt;
-    std::optional<Dimension> lineHeightValue = std::nullopt;
-    std::optional<Dimension> lineSpacingValue = std::nullopt;
-    std::optional<Ace::TextDecoration> textDecorationValue = std::nullopt;
-    std::optional<Color> textDecorationColorValue = std::nullopt;
-    std::optional<Dimension> baselineOffsetValue = std::nullopt;
-    std::optional<Ace::TextCase> textCaseValue = std::nullopt;
-    std::optional<Dimension> adaptMinFontSize = std::nullopt;
-    std::optional<Dimension> adaptMaxFontSize = std::nullopt;
-    std::optional<Dimension> letterSpacing = std::nullopt;
-    std::optional<Dimension> textIndent = std::nullopt;
-    std::optional<Ace::WordBreak> wordBreak = std::nullopt;
-    std::optional<Ace::LineBreakStrategy> lineBreakStrategy = std::nullopt;
+  std::optional<Dimension> fontSizeValue = std::nullopt;
+  std::optional<Color> textColorValue = std::nullopt;
+  std::optional<Ace::FontStyle> italicFontStyleValue = std::nullopt;
+  std::optional<Ace::FontWeight> fontWeightValue = std::nullopt;
+  std::optional<std::vector<std::string>> fontFamilyValue = std::nullopt;
+  std::optional<Ace::TextAlign> textAlignValue = std::nullopt;
+  std::optional<Ace::TextOverflow> textOverflowValue = std::nullopt;
+  std::optional<uint32_t> maxLinesValue = std::nullopt;
+  std::optional<Dimension> lineHeightValue = std::nullopt;
+  std::optional<Dimension> lineSpacingValue = std::nullopt;
+  std::optional<Ace::TextDecoration> textDecorationValue = std::nullopt;
+  std::optional<Color> textDecorationColorValue = std::nullopt;
+  std::optional<Dimension> baselineOffsetValue = std::nullopt;
+  std::optional<Ace::TextCase> textCaseValue = std::nullopt;
+  std::optional<Dimension> adaptMinFontSize = std::nullopt;
+  std::optional<Dimension> adaptMaxFontSize = std::nullopt;
+  std::optional<Dimension> letterSpacing = std::nullopt;
+  std::optional<Dimension> textIndent = std::nullopt;
+  std::optional<Ace::WordBreak> wordBreak = std::nullopt;
+  std::optional<Ace::LineBreakStrategy> lineBreakStrategy = std::nullopt;
 };
 
 struct ImageSpanNodeProperty {
-    std::optional<std::string> imageSrc = std::nullopt;
-    std::optional<RefPtr<PixelMap>> pixelMap = std::nullopt;
-    std::optional<MarginPropertyF> margin = std::nullopt;
-    std::optional<ImageFit> imageFit = std::nullopt;
-    std::optional<VerticalAlign> verticalAlign = std::nullopt;
+  std::optional<std::string> imageSrc = std::nullopt;
+  std::optional<RefPtr<PixelMap>> pixelMap = std::nullopt;
+  std::optional<MarginPropertyF> margin = std::nullopt;
+  std::optional<ImageFit> imageFit = std::nullopt;
+  std::optional<VerticalAlign> verticalAlign = std::nullopt;
 };
 
 class TextBases : public testing::Test {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
-    void SetUp() override;
-    void TearDown() override;
-    RefPtr<SpanNode> CreateSpanNodeWithSetDefaultProperty(const std::string& content);
-    RefPtr<ImageSpanNode> CreateImageSpanNode(const ImageSpanNodeProperty& property);
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+  void SetUp() override;
+  void TearDown() override;
+  RefPtr<SpanNode>
+  CreateSpanNodeWithSetDefaultProperty(const std::string &content);
+  RefPtr<ImageSpanNode>
+  CreateImageSpanNode(const ImageSpanNodeProperty &property);
 
 protected:
-    static void onClickFunc(const BaseEventInfo* info);
-    static void onRemoteMessage();
-    static void OnDragDropFunction(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&);
-    static DragDropBaseInfo OnDragStartFunction(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&);
-    static void SuppressMockParagraph();
-    static std::pair<RefPtr<FrameNode>, RefPtr<TextPattern>> Init();
-    static void TestUpdateScenario(const RefPtr<TextPattern>& pattern);
-    static void ConstructSpanItemList1(std::list<RefPtr<SpanItem>>& spans);
-    static RefPtr<FrameNode> CreateTextParagraph(const std::string& createValue, const TestProperty& testProperty);
-    static void SetContentModifier(TextContentModifier& textContentModifier);
-    static void SetPaintMethodModifier(TextPaintMethod& textPaintMethod);
-    static void UpdateTextLayoutProperty(RefPtr<TextLayoutProperty> textLayoutProperty);
+  static void onClickFunc(const BaseEventInfo *info);
+  static void onRemoteMessage();
+  static void OnDragDropFunction(const RefPtr<OHOS::Ace::DragEvent> &,
+                                 const std::string &);
+  static DragDropBaseInfo
+  OnDragStartFunction(const RefPtr<OHOS::Ace::DragEvent> &,
+                      const std::string &);
+  static void SuppressMockParagraph();
+  static std::pair<RefPtr<FrameNode>, RefPtr<TextPattern>> Init();
+  static void TestUpdateScenario(const RefPtr<TextPattern> &pattern);
+  static void ConstructSpanItemList1(std::list<RefPtr<SpanItem>> &spans);
+  static RefPtr<FrameNode>
+  CreateTextParagraph(const std::string &createValue,
+                      const TestProperty &testProperty);
+  static void SetContentModifier(TextContentModifier &textContentModifier);
+  static void SetPaintMethodModifier(TextPaintMethod &textPaintMethod);
+  static void
+  UpdateTextLayoutProperty(RefPtr<TextLayoutProperty> textLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 

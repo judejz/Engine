@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "animation/rs_animation_group.h"
 #include "ui/rs_node.h"
+#include "gtest/gtest.h"
 #include <unistd.h>
 #ifdef ROSEN_OHOS
 #include "base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/include/hisysevent.h"
@@ -27,10 +27,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSAnimationGroupTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSAnimationGroupTest::SetUpTestCase() {}
@@ -43,16 +43,15 @@ void RSAnimationGroupTest::TearDown() {}
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationGroupTest, AddAnimationTest001, Level1)
-{
-    bool res = true;
-    auto animation = std::make_shared<RSAnimation>();
-    RSAnimationGroup rsAnimationGroup;
-    NodeId id_;
-    auto per = std::make_shared<RSNode>(true, id_);
-    rsAnimationGroup.StartInner(per);
-    rsAnimationGroup.AddAnimation(animation);
-    ASSERT_EQ(res, true);
+HWTEST_F(RSAnimationGroupTest, AddAnimationTest001, Level1) {
+  bool res = true;
+  auto animation = std::make_shared<RSAnimation>();
+  RSAnimationGroup rsAnimationGroup;
+  NodeId id_;
+  auto per = std::make_shared<RSNode>(true, id_);
+  rsAnimationGroup.StartInner(per);
+  rsAnimationGroup.AddAnimation(animation);
+  ASSERT_EQ(res, true);
 }
 
 /**
@@ -60,13 +59,12 @@ HWTEST_F(RSAnimationGroupTest, AddAnimationTest001, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationGroupTest, AddAnimationTest002, Level2)
-{
-    bool res = true;
-    auto animation = nullptr;
-    RSAnimationGroup rsAnimationGroup;
-    rsAnimationGroup.AddAnimation(animation);
-    ASSERT_EQ(res, true);
+HWTEST_F(RSAnimationGroupTest, AddAnimationTest002, Level2) {
+  bool res = true;
+  auto animation = nullptr;
+  RSAnimationGroup rsAnimationGroup;
+  rsAnimationGroup.AddAnimation(animation);
+  ASSERT_EQ(res, true);
 }
 
 /**
@@ -74,17 +72,16 @@ HWTEST_F(RSAnimationGroupTest, AddAnimationTest002, Level2)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationGroupTest, AddAnimationTest003, Level3)
-{
-    bool res = true;
-    RSAnimationGroup rsAnimationGroup;
-    NodeId id_;
-    auto animation = std::make_shared<RSAnimation>();
-    auto per = std::make_shared<RSNode>(true, id_);
-    rsAnimationGroup.StartInner(per);
-    animation->RSAnimation::IsStarted();
-    rsAnimationGroup.AddAnimation(animation);
-    ASSERT_EQ(res, true);
+HWTEST_F(RSAnimationGroupTest, AddAnimationTest003, Level3) {
+  bool res = true;
+  RSAnimationGroup rsAnimationGroup;
+  NodeId id_;
+  auto animation = std::make_shared<RSAnimation>();
+  auto per = std::make_shared<RSNode>(true, id_);
+  rsAnimationGroup.StartInner(per);
+  animation->RSAnimation::IsStarted();
+  rsAnimationGroup.AddAnimation(animation);
+  ASSERT_EQ(res, true);
 }
 
 /**
@@ -92,16 +89,15 @@ HWTEST_F(RSAnimationGroupTest, AddAnimationTest003, Level3)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationGroupTest, RemoveAnimationTest001, Level1)
-{
-    bool res = true;
-    auto animation = nullptr;
-    RSAnimationGroup rsAnimationGroup;
-    NodeId id_;
-    auto per = std::make_shared<RSNode>(true, id_);
-    rsAnimationGroup.StartInner(per);
-    rsAnimationGroup.RemoveAnimation(animation);
-    ASSERT_EQ(res, true);
+HWTEST_F(RSAnimationGroupTest, RemoveAnimationTest001, Level1) {
+  bool res = true;
+  auto animation = nullptr;
+  RSAnimationGroup rsAnimationGroup;
+  NodeId id_;
+  auto per = std::make_shared<RSNode>(true, id_);
+  rsAnimationGroup.StartInner(per);
+  rsAnimationGroup.RemoveAnimation(animation);
+  ASSERT_EQ(res, true);
 }
 
 /**
@@ -109,13 +105,12 @@ HWTEST_F(RSAnimationGroupTest, RemoveAnimationTest001, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationGroupTest, RemoveAnimationTest002, Level2)
-{
-    bool res = true;
-    auto animation = nullptr;
-    RSAnimationGroup rsAnimationGroup;
-    rsAnimationGroup.RemoveAnimation(animation);
-    ASSERT_EQ(res, true);
+HWTEST_F(RSAnimationGroupTest, RemoveAnimationTest002, Level2) {
+  bool res = true;
+  auto animation = nullptr;
+  RSAnimationGroup rsAnimationGroup;
+  rsAnimationGroup.RemoveAnimation(animation);
+  ASSERT_EQ(res, true);
 }
 
 /**
@@ -123,16 +118,15 @@ HWTEST_F(RSAnimationGroupTest, RemoveAnimationTest002, Level2)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationGroupTest, RemoveAnimationTest003, Level3)
-{
-    bool res = true;
-    RSAnimationGroup rsAnimationGroup;
-    NodeId id_;
-    auto animation = std::make_shared<RSAnimation>();
-    auto per = std::make_shared<RSNode>(true, id_);
-    rsAnimationGroup.StartInner(per);
-    animation->RSAnimation::IsStarted();
-    rsAnimationGroup.RemoveAnimation(animation);
-    ASSERT_EQ(res, true);
+HWTEST_F(RSAnimationGroupTest, RemoveAnimationTest003, Level3) {
+  bool res = true;
+  RSAnimationGroup rsAnimationGroup;
+  NodeId id_;
+  auto animation = std::make_shared<RSAnimation>();
+  auto per = std::make_shared<RSNode>(true, id_);
+  rsAnimationGroup.StartInner(per);
+  animation->RSAnimation::IsStarted();
+  rsAnimationGroup.RemoveAnimation(animation);
+  ASSERT_EQ(res, true);
 }
-}
+} // namespace OHOS::Rosen

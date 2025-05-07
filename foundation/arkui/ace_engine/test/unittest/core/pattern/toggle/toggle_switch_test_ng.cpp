@@ -54,33 +54,30 @@ const SizeF CONTAINER_SIZE(CONTAINER_WIDTH, CONTAINER_HEIGHT);
 
 class ToggleSwitchTestNg : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
 
 protected:
-    static PaddingPropertyF CreatePadding(Dimension length);
+  static PaddingPropertyF CreatePadding(Dimension length);
 };
 
-void ToggleSwitchTestNg::SetUpTestCase()
-{
-    MockPipelineContext::SetUp();
-    MockContainer::SetUp();
+void ToggleSwitchTestNg::SetUpTestCase() {
+  MockPipelineContext::SetUp();
+  MockContainer::SetUp();
 }
 
-void ToggleSwitchTestNg::TearDownTestCase()
-{
-    MockPipelineContext::TearDown();
-    MockContainer::TearDown();
+void ToggleSwitchTestNg::TearDownTestCase() {
+  MockPipelineContext::TearDown();
+  MockContainer::TearDown();
 }
 
-PaddingPropertyF ToggleSwitchTestNg::CreatePadding(Dimension length)
-{
-    PaddingPropertyF padding;
-    padding.left = length.ConvertToPx();
-    padding.right = length.ConvertToPx();
-    padding.top = length.ConvertToPx();
-    padding.bottom = length.ConvertToPx();
-    return padding;
+PaddingPropertyF ToggleSwitchTestNg::CreatePadding(Dimension length) {
+  PaddingPropertyF padding;
+  padding.left = length.ConvertToPx();
+  padding.right = length.ConvertToPx();
+  padding.top = length.ConvertToPx();
+  padding.bottom = length.ConvertToPx();
+  return padding;
 }
 
 /**
@@ -88,54 +85,60 @@ PaddingPropertyF ToggleSwitchTestNg::CreatePadding(Dimension length)
  * @tc.desc: Test toggle switch layout.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest001, TestSize.Level1)
-{
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(switchFrameNode, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest001, TestSize.Level1) {
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(switchFrameNode, nullptr);
 
-    /**
-     * @tc.steps: step2.  get switchPattern and switchWrapper.
-     * @tc.expected: step2. get switchPattern success.
-     */
-    auto switchPattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(switchPattern, nullptr);
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    EXPECT_NE(switchFrameNode, nullptr);
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(switchFrameNode, geometryNode, switchFrameNode->GetLayoutProperty());
-    auto switchLayoutAlgorithm = AceType::DynamicCast<SwitchLayoutAlgorithm>(switchPattern->CreateLayoutAlgorithm());
-    EXPECT_NE(switchLayoutAlgorithm, nullptr);
-    layoutWrapper.SetLayoutAlgorithm(AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(switchLayoutAlgorithm));
+  /**
+   * @tc.steps: step2.  get switchPattern and switchWrapper.
+   * @tc.expected: step2. get switchPattern success.
+   */
+  auto switchPattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(switchPattern, nullptr);
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  EXPECT_NE(switchFrameNode, nullptr);
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      switchFrameNode, geometryNode, switchFrameNode->GetLayoutProperty());
+  auto switchLayoutAlgorithm = AceType::DynamicCast<SwitchLayoutAlgorithm>(
+      switchPattern->CreateLayoutAlgorithm());
+  EXPECT_NE(switchLayoutAlgorithm, nullptr);
+  layoutWrapper.SetLayoutAlgorithm(
+      AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(
+          switchLayoutAlgorithm));
 
-    /**
-     * @tc.steps: step3. update layoutWrapper.
-     */
-    // set switchTheme to themeManager before using themeManager to get switchTheme
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  /**
+   * @tc.steps: step3. update layoutWrapper.
+   */
+  // set switchTheme to themeManager before using themeManager to get
+  // switchTheme
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
 
-    // update switchTheme values
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = TOGGLE_WIDTH;
-    switchTheme->height_ = TOGGLE_HEIGHT;
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  // update switchTheme values
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = TOGGLE_WIDTH;
+  switchTheme->height_ = TOGGLE_HEIGHT;
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
 
-    LayoutConstraintF layoutConstraintSize;
-    layoutConstraintSize.maxSize = CONTAINER_SIZE;
-    auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize, &layoutWrapper);
-    EXPECT_EQ(switchSize->Width(), TOGGLE_WIDTH.ConvertToPx());
-    EXPECT_EQ(switchSize->Height(), TOGGLE_HEIGHT.ConvertToPx());
+  LayoutConstraintF layoutConstraintSize;
+  layoutConstraintSize.maxSize = CONTAINER_SIZE;
+  auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize,
+                                                          &layoutWrapper);
+  EXPECT_EQ(switchSize->Width(), TOGGLE_WIDTH.ConvertToPx());
+  EXPECT_EQ(switchSize->Height(), TOGGLE_HEIGHT.ConvertToPx());
 
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
@@ -143,53 +146,60 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest001, TestSize.Level1)
  * @tc.desc: Test toggle switch layout.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest002, TestSize.Level1)
-{
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(switchFrameNode, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest002, TestSize.Level1) {
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(switchFrameNode, nullptr);
 
-    /**
-     * @tc.steps: step2.  get switchPattern and switchWrapper.
-     * @tc.expected: step2. get switchPattern success.
-     */
-    auto switchPattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(switchPattern, nullptr);
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    EXPECT_NE(switchFrameNode, nullptr);
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(switchFrameNode, geometryNode, switchFrameNode->GetLayoutProperty());
-    auto switchLayoutAlgorithm = AceType::DynamicCast<SwitchLayoutAlgorithm>(switchPattern->CreateLayoutAlgorithm());
-    EXPECT_NE(switchLayoutAlgorithm, nullptr);
-    layoutWrapper.SetLayoutAlgorithm(AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(switchLayoutAlgorithm));
+  /**
+   * @tc.steps: step2.  get switchPattern and switchWrapper.
+   * @tc.expected: step2. get switchPattern success.
+   */
+  auto switchPattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(switchPattern, nullptr);
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  EXPECT_NE(switchFrameNode, nullptr);
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      switchFrameNode, geometryNode, switchFrameNode->GetLayoutProperty());
+  auto switchLayoutAlgorithm = AceType::DynamicCast<SwitchLayoutAlgorithm>(
+      switchPattern->CreateLayoutAlgorithm());
+  EXPECT_NE(switchLayoutAlgorithm, nullptr);
+  layoutWrapper.SetLayoutAlgorithm(
+      AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(
+          switchLayoutAlgorithm));
 
-    /**
-     * @tc.steps: step3. update layoutWrapper.
-     */
-    // set switchTheme to themeManager before using themeManager to get switchTheme
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  /**
+   * @tc.steps: step3. update layoutWrapper.
+   */
+  // set switchTheme to themeManager before using themeManager to get
+  // switchTheme
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
 
-    // update switchTheme values
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = TOGGLE_WIDTH;
-    switchTheme->height_ = TOGGLE_HEIGHT;
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
-    // different branch: update frameWidth = frameHeight = 0
-    LayoutConstraintF layoutConstraintSize;
-    layoutConstraintSize.maxSize = SizeF(30, 10); //30 is width of toggle, 10 is height of toggle
-    auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize, &layoutWrapper);
-    EXPECT_EQ(switchSize->Width(), 30);  //30 is width of toggle
-    EXPECT_EQ(switchSize->Height(), 10); //10 is height of toggle
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  // update switchTheme values
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = TOGGLE_WIDTH;
+  switchTheme->height_ = TOGGLE_HEIGHT;
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  // different branch: update frameWidth = frameHeight = 0
+  LayoutConstraintF layoutConstraintSize;
+  layoutConstraintSize.maxSize =
+      SizeF(30, 10); // 30 is width of toggle, 10 is height of toggle
+  auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize,
+                                                          &layoutWrapper);
+  EXPECT_EQ(switchSize->Width(), 30);  // 30 is width of toggle
+  EXPECT_EQ(switchSize->Height(), 10); // 10 is height of toggle
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
@@ -197,56 +207,63 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest002, TestSize.Level1)
  * @tc.desc: Test toggle switch layout.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest003, TestSize.Level1)
-{
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(switchFrameNode, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest003, TestSize.Level1) {
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(switchFrameNode, nullptr);
 
-    /**
-     * @tc.steps: step2.  get switchPattern and switchWrapper.
-     * @tc.expected: step2. get switchPattern success.
-     */
-    auto switchPattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(switchPattern, nullptr);
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    EXPECT_NE(switchFrameNode, nullptr);
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(switchFrameNode, geometryNode, switchFrameNode->GetLayoutProperty());
-    auto switchLayoutAlgorithm = AceType::DynamicCast<SwitchLayoutAlgorithm>(switchPattern->CreateLayoutAlgorithm());
-    EXPECT_NE(switchLayoutAlgorithm, nullptr);
-    layoutWrapper.SetLayoutAlgorithm(AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(switchLayoutAlgorithm));
+  /**
+   * @tc.steps: step2.  get switchPattern and switchWrapper.
+   * @tc.expected: step2. get switchPattern success.
+   */
+  auto switchPattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(switchPattern, nullptr);
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  EXPECT_NE(switchFrameNode, nullptr);
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      switchFrameNode, geometryNode, switchFrameNode->GetLayoutProperty());
+  auto switchLayoutAlgorithm = AceType::DynamicCast<SwitchLayoutAlgorithm>(
+      switchPattern->CreateLayoutAlgorithm());
+  EXPECT_NE(switchLayoutAlgorithm, nullptr);
+  layoutWrapper.SetLayoutAlgorithm(
+      AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(
+          switchLayoutAlgorithm));
 
-    /**
-     * @tc.steps: step3. update layoutWrapper.
-     */
-    // set switchTheme to themeManager before using themeManager to get switchTheme
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  /**
+   * @tc.steps: step3. update layoutWrapper.
+   */
+  // set switchTheme to themeManager before using themeManager to get
+  // switchTheme
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
 
-    // update switchTheme values
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = TOGGLE_WIDTH;
-    switchTheme->height_ = TOGGLE_HEIGHT;
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  // update switchTheme values
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = TOGGLE_WIDTH;
+  switchTheme->height_ = TOGGLE_HEIGHT;
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
 
-    // different branch: update (frameWidth / frameHeight) > ratio = 1.8
-    LayoutConstraintF layoutConstraintSize;
-    layoutConstraintSize.maxSize = CONTAINER_SIZE;
-    layoutConstraintSize.selfIdealSize.SetSize(SizeF(SWITCH_WIDTH, SWITCH_HEIGHT));
-    auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize, &layoutWrapper);
-    EXPECT_EQ(switchSize->Width(), SWITCH_WIDTH);
-    EXPECT_EQ(switchSize->Height(), SWITCH_HEIGHT);
+  // different branch: update (frameWidth / frameHeight) > ratio = 1.8
+  LayoutConstraintF layoutConstraintSize;
+  layoutConstraintSize.maxSize = CONTAINER_SIZE;
+  layoutConstraintSize.selfIdealSize.SetSize(
+      SizeF(SWITCH_WIDTH, SWITCH_HEIGHT));
+  auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize,
+                                                          &layoutWrapper);
+  EXPECT_EQ(switchSize->Width(), SWITCH_WIDTH);
+  EXPECT_EQ(switchSize->Height(), SWITCH_HEIGHT);
 
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
@@ -254,56 +271,63 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest003, TestSize.Level1)
  * @tc.desc: Test toggle switch layout.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest004, TestSize.Level1)
-{
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(switchFrameNode, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest004, TestSize.Level1) {
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(switchFrameNode, nullptr);
 
-    /**
-     * @tc.steps: step2.  get switchPattern and switchWrapper.
-     * @tc.expected: step2. get switchPattern success.
-     */
-    auto switchPattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(switchPattern, nullptr);
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    EXPECT_NE(switchFrameNode, nullptr);
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(switchFrameNode, geometryNode, switchFrameNode->GetLayoutProperty());
-    auto switchLayoutAlgorithm = AceType::DynamicCast<SwitchLayoutAlgorithm>(switchPattern->CreateLayoutAlgorithm());
-    EXPECT_NE(switchLayoutAlgorithm, nullptr);
-    layoutWrapper.SetLayoutAlgorithm(AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(switchLayoutAlgorithm));
+  /**
+   * @tc.steps: step2.  get switchPattern and switchWrapper.
+   * @tc.expected: step2. get switchPattern success.
+   */
+  auto switchPattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(switchPattern, nullptr);
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  EXPECT_NE(switchFrameNode, nullptr);
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      switchFrameNode, geometryNode, switchFrameNode->GetLayoutProperty());
+  auto switchLayoutAlgorithm = AceType::DynamicCast<SwitchLayoutAlgorithm>(
+      switchPattern->CreateLayoutAlgorithm());
+  EXPECT_NE(switchLayoutAlgorithm, nullptr);
+  layoutWrapper.SetLayoutAlgorithm(
+      AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(
+          switchLayoutAlgorithm));
 
-    /**
-     * @tc.steps: step3. update layoutWrapper.
-     */
-    // set switchTheme to themeManager before using themeManager to get switchTheme
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  /**
+   * @tc.steps: step3. update layoutWrapper.
+   */
+  // set switchTheme to themeManager before using themeManager to get
+  // switchTheme
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
 
-    // update switchTheme values
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = TOGGLE_WIDTH;
-    switchTheme->height_ = TOGGLE_HEIGHT;
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  // update switchTheme values
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = TOGGLE_WIDTH;
+  switchTheme->height_ = TOGGLE_HEIGHT;
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
 
-    // different branch: update (frameWidth / frameHeight) < ratio = 1.8
-    LayoutConstraintF layoutConstraintSize;
-    layoutConstraintSize.maxSize = CONTAINER_SIZE;
-    layoutConstraintSize.selfIdealSize.SetSize(SizeF(60, 40)); //60 is width of toggle, 40 is height of toggle
-    auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize, &layoutWrapper);
-    EXPECT_EQ(switchSize->Width(), 60);  //60 is width of toggle
-    EXPECT_EQ(switchSize->Height(), 40); //40 is height of toggle
+  // different branch: update (frameWidth / frameHeight) < ratio = 1.8
+  LayoutConstraintF layoutConstraintSize;
+  layoutConstraintSize.maxSize = CONTAINER_SIZE;
+  layoutConstraintSize.selfIdealSize.SetSize(
+      SizeF(60, 40)); // 60 is width of toggle, 40 is height of toggle
+  auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize,
+                                                          &layoutWrapper);
+  EXPECT_EQ(switchSize->Width(), 60);  // 60 is width of toggle
+  EXPECT_EQ(switchSize->Height(), 40); // 40 is height of toggle
 
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
@@ -311,56 +335,63 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest004, TestSize.Level1)
  * @tc.desc: Test toggle switch layout.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest005, TestSize.Level1)
-{
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(switchFrameNode, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest005, TestSize.Level1) {
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(switchFrameNode, nullptr);
 
-    /**
-     * @tc.steps: step2.  get switchPattern and switchWrapper.
-     * @tc.expected: step2. get switchPattern success.
-     */
-    auto switchPattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(switchPattern, nullptr);
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    EXPECT_NE(switchFrameNode, nullptr);
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(switchFrameNode, geometryNode, switchFrameNode->GetLayoutProperty());
-    auto switchLayoutAlgorithm = AceType::DynamicCast<SwitchLayoutAlgorithm>(switchPattern->CreateLayoutAlgorithm());
-    EXPECT_NE(switchLayoutAlgorithm, nullptr);
-    layoutWrapper.SetLayoutAlgorithm(AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(switchLayoutAlgorithm));
+  /**
+   * @tc.steps: step2.  get switchPattern and switchWrapper.
+   * @tc.expected: step2. get switchPattern success.
+   */
+  auto switchPattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(switchPattern, nullptr);
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  EXPECT_NE(switchFrameNode, nullptr);
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      switchFrameNode, geometryNode, switchFrameNode->GetLayoutProperty());
+  auto switchLayoutAlgorithm = AceType::DynamicCast<SwitchLayoutAlgorithm>(
+      switchPattern->CreateLayoutAlgorithm());
+  EXPECT_NE(switchLayoutAlgorithm, nullptr);
+  layoutWrapper.SetLayoutAlgorithm(
+      AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(
+          switchLayoutAlgorithm));
 
-    /**
-     * @tc.steps: step3. update layoutWrapper.
-     */
-    // set switchTheme to themeManager before using themeManager to get switchTheme
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  /**
+   * @tc.steps: step3. update layoutWrapper.
+   */
+  // set switchTheme to themeManager before using themeManager to get
+  // switchTheme
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
 
-    // update switchTheme values
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = TOGGLE_WIDTH;
-    switchTheme->height_ = TOGGLE_HEIGHT;
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  // update switchTheme values
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = TOGGLE_WIDTH;
+  switchTheme->height_ = TOGGLE_HEIGHT;
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
 
-    // different branch: update (frameWidth / frameHeight) = ratio = 1.8
-    LayoutConstraintF layoutConstraintSize;
-    layoutConstraintSize.maxSize = CONTAINER_SIZE;
-    layoutConstraintSize.selfIdealSize.SetSize(SizeF(180, 100)); //180 is width of toggle, 100 is height of toggle
-    auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize, &layoutWrapper);
-    EXPECT_EQ(switchSize->Width(), 180);  //180 is width of toggle
-    EXPECT_EQ(switchSize->Height(), 100); //100 is height of toggle
+  // different branch: update (frameWidth / frameHeight) = ratio = 1.8
+  LayoutConstraintF layoutConstraintSize;
+  layoutConstraintSize.maxSize = CONTAINER_SIZE;
+  layoutConstraintSize.selfIdealSize.SetSize(
+      SizeF(180, 100)); // 180 is width of toggle, 100 is height of toggle
+  auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize,
+                                                          &layoutWrapper);
+  EXPECT_EQ(switchSize->Width(), 180);  // 180 is width of toggle
+  EXPECT_EQ(switchSize->Height(), 100); // 100 is height of toggle
 
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
@@ -368,56 +399,63 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest005, TestSize.Level1)
  * @tc.desc: Test toggle switch layout.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest006, TestSize.Level1)
-{
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(switchFrameNode, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest006, TestSize.Level1) {
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(switchFrameNode, nullptr);
 
-    /**
-     * @tc.steps: step2.  get switchPattern and switchWrapper.
-     * @tc.expected: step2. get switchPattern success.
-     */
-    auto switchPattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(switchPattern, nullptr);
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    EXPECT_NE(switchFrameNode, nullptr);
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(switchFrameNode, geometryNode, switchFrameNode->GetLayoutProperty());
-    auto switchLayoutAlgorithm = AceType::DynamicCast<SwitchLayoutAlgorithm>(switchPattern->CreateLayoutAlgorithm());
-    EXPECT_NE(switchLayoutAlgorithm, nullptr);
-    layoutWrapper.SetLayoutAlgorithm(AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(switchLayoutAlgorithm));
+  /**
+   * @tc.steps: step2.  get switchPattern and switchWrapper.
+   * @tc.expected: step2. get switchPattern success.
+   */
+  auto switchPattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(switchPattern, nullptr);
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  EXPECT_NE(switchFrameNode, nullptr);
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      switchFrameNode, geometryNode, switchFrameNode->GetLayoutProperty());
+  auto switchLayoutAlgorithm = AceType::DynamicCast<SwitchLayoutAlgorithm>(
+      switchPattern->CreateLayoutAlgorithm());
+  EXPECT_NE(switchLayoutAlgorithm, nullptr);
+  layoutWrapper.SetLayoutAlgorithm(
+      AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(
+          switchLayoutAlgorithm));
 
-    /**
-     * @tc.steps: step3. update layoutWrapper.
-     */
-    // set switchTheme to themeManager before using themeManager to get switchTheme
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  /**
+   * @tc.steps: step3. update layoutWrapper.
+   */
+  // set switchTheme to themeManager before using themeManager to get
+  // switchTheme
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
 
-    // update switchTheme values
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = TOGGLE_WIDTH;
-    switchTheme->height_ = TOGGLE_HEIGHT;
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  // update switchTheme values
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = TOGGLE_WIDTH;
+  switchTheme->height_ = TOGGLE_HEIGHT;
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
 
-    // different branch: update width and height over constraint
-    LayoutConstraintF layoutConstraintSize;
-    layoutConstraintSize.maxSize = CONTAINER_SIZE;
-    layoutConstraintSize.selfIdealSize.SetSize(SizeF(280, 180)); //280 is width of toggle, 180 is height of toggle
-    auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize, &layoutWrapper);
-    EXPECT_EQ(switchSize->Width(), 280);  //280 is width of toggle
-    EXPECT_EQ(switchSize->Height(), 180); //180 is height of toggle
+  // different branch: update width and height over constraint
+  LayoutConstraintF layoutConstraintSize;
+  layoutConstraintSize.maxSize = CONTAINER_SIZE;
+  layoutConstraintSize.selfIdealSize.SetSize(
+      SizeF(280, 180)); // 280 is width of toggle, 180 is height of toggle
+  auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize,
+                                                          &layoutWrapper);
+  EXPECT_EQ(switchSize->Width(), 280);  // 280 is width of toggle
+  EXPECT_EQ(switchSize->Height(), 180); // 180 is height of toggle
 
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
@@ -425,55 +463,61 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest006, TestSize.Level1)
  * @tc.desc: Test toggle switch layout.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest007, TestSize.Level1)
-{
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(switchFrameNode, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest007, TestSize.Level1) {
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(switchFrameNode, nullptr);
 
-    /**
-     * @tc.steps: step2.  get switchPattern and switchWrapper.
-     * @tc.expected: step2. get switchPattern success.
-     */
-    auto switchPattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(switchPattern, nullptr);
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    EXPECT_NE(switchFrameNode, nullptr);
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(switchFrameNode, geometryNode, switchFrameNode->GetLayoutProperty());
-    auto switchLayoutAlgorithm = AceType::DynamicCast<SwitchLayoutAlgorithm>(switchPattern->CreateLayoutAlgorithm());
-    EXPECT_NE(switchLayoutAlgorithm, nullptr);
-    layoutWrapper.SetLayoutAlgorithm(AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(switchLayoutAlgorithm));
+  /**
+   * @tc.steps: step2.  get switchPattern and switchWrapper.
+   * @tc.expected: step2. get switchPattern success.
+   */
+  auto switchPattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(switchPattern, nullptr);
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  EXPECT_NE(switchFrameNode, nullptr);
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      switchFrameNode, geometryNode, switchFrameNode->GetLayoutProperty());
+  auto switchLayoutAlgorithm = AceType::DynamicCast<SwitchLayoutAlgorithm>(
+      switchPattern->CreateLayoutAlgorithm());
+  EXPECT_NE(switchLayoutAlgorithm, nullptr);
+  layoutWrapper.SetLayoutAlgorithm(
+      AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(
+          switchLayoutAlgorithm));
 
-    /**
-     * @tc.steps: step3. update layoutWrapper.
-     */
-    // set switchTheme to themeManager before using themeManager to get switchTheme
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  /**
+   * @tc.steps: step3. update layoutWrapper.
+   */
+  // set switchTheme to themeManager before using themeManager to get
+  // switchTheme
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
 
-    // update switchTheme values
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = TOGGLE_WIDTH;
-    switchTheme->height_ = TOGGLE_HEIGHT;
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  // update switchTheme values
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = TOGGLE_WIDTH;
+  switchTheme->height_ = TOGGLE_HEIGHT;
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
 
-    // different branch: undefined selfIdealSize
-    LayoutConstraintF layoutConstraintSize;
-    layoutConstraintSize.maxSize = CONTAINER_SIZE;
-    auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize, &layoutWrapper);
-    EXPECT_EQ(switchSize->Width(), TOGGLE_WIDTH.ConvertToPx());
-    EXPECT_EQ(switchSize->Height(), TOGGLE_HEIGHT.ConvertToPx());
+  // different branch: undefined selfIdealSize
+  LayoutConstraintF layoutConstraintSize;
+  layoutConstraintSize.maxSize = CONTAINER_SIZE;
+  auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize,
+                                                          &layoutWrapper);
+  EXPECT_EQ(switchSize->Width(), TOGGLE_WIDTH.ConvertToPx());
+  EXPECT_EQ(switchSize->Height(), TOGGLE_HEIGHT.ConvertToPx());
 
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
@@ -481,55 +525,61 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest007, TestSize.Level1)
  * @tc.desc: Test toggle switch layout.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest008, TestSize.Level1)
-{
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(switchFrameNode, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest008, TestSize.Level1) {
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(switchFrameNode, nullptr);
 
-    /**
-     * @tc.steps: step2.  get switchPattern and switchWrapper.
-     * @tc.expected: step2. get switchPattern success.
-     */
-    auto switchPattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(switchPattern, nullptr);
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    EXPECT_NE(switchFrameNode, nullptr);
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(switchFrameNode, geometryNode, switchFrameNode->GetLayoutProperty());
-    auto switchLayoutAlgorithm = AceType::DynamicCast<SwitchLayoutAlgorithm>(switchPattern->CreateLayoutAlgorithm());
-    EXPECT_NE(switchLayoutAlgorithm, nullptr);
-    layoutWrapper.SetLayoutAlgorithm(AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(switchLayoutAlgorithm));
+  /**
+   * @tc.steps: step2.  get switchPattern and switchWrapper.
+   * @tc.expected: step2. get switchPattern success.
+   */
+  auto switchPattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(switchPattern, nullptr);
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  EXPECT_NE(switchFrameNode, nullptr);
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      switchFrameNode, geometryNode, switchFrameNode->GetLayoutProperty());
+  auto switchLayoutAlgorithm = AceType::DynamicCast<SwitchLayoutAlgorithm>(
+      switchPattern->CreateLayoutAlgorithm());
+  EXPECT_NE(switchLayoutAlgorithm, nullptr);
+  layoutWrapper.SetLayoutAlgorithm(
+      AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(
+          switchLayoutAlgorithm));
 
-    /**
-     * @tc.steps: step3. update layoutWrapper.
-     */
-    // set switchTheme to themeManager before using themeManager to get switchTheme
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  /**
+   * @tc.steps: step3. update layoutWrapper.
+   */
+  // set switchTheme to themeManager before using themeManager to get
+  // switchTheme
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
 
-    // update switchTheme values
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = 280.0_px;  //280.0_px is width of switchTheme
-    switchTheme->height_ = 180.0_px; //180.0_px is height of switchTheme
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  // update switchTheme values
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = 280.0_px;  // 280.0_px is width of switchTheme
+  switchTheme->height_ = 180.0_px; // 180.0_px is height of switchTheme
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
 
-    // different branch: undefined selfIdealSize
-    LayoutConstraintF layoutConstraintSize;
-    layoutConstraintSize.maxSize = CONTAINER_SIZE;
-    auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize, &layoutWrapper);
-    EXPECT_EQ(switchSize->Width(), CONTAINER_WIDTH);
-    EXPECT_EQ(switchSize->Height(), CONTAINER_HEIGHT);
+  // different branch: undefined selfIdealSize
+  LayoutConstraintF layoutConstraintSize;
+  layoutConstraintSize.maxSize = CONTAINER_SIZE;
+  auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize,
+                                                          &layoutWrapper);
+  EXPECT_EQ(switchSize->Width(), CONTAINER_WIDTH);
+  EXPECT_EQ(switchSize->Height(), CONTAINER_HEIGHT);
 
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
@@ -537,57 +587,63 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest008, TestSize.Level1)
  * @tc.desc: Test toggle switch layout.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest009, TestSize.Level1)
-{
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(switchFrameNode, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest009, TestSize.Level1) {
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(switchFrameNode, nullptr);
 
-    /**
-     * @tc.steps: step2.  get switchPattern and switchWrapper.
-     * @tc.expected: step2. get switchPattern success.
-     */
-    auto switchPattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(switchPattern, nullptr);
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    EXPECT_NE(switchFrameNode, nullptr);
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(switchFrameNode, geometryNode, switchFrameNode->GetLayoutProperty());
-    auto switchLayoutAlgorithm = AceType::DynamicCast<SwitchLayoutAlgorithm>(switchPattern->CreateLayoutAlgorithm());
-    EXPECT_NE(switchLayoutAlgorithm, nullptr);
-    layoutWrapper.SetLayoutAlgorithm(AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(switchLayoutAlgorithm));
+  /**
+   * @tc.steps: step2.  get switchPattern and switchWrapper.
+   * @tc.expected: step2. get switchPattern success.
+   */
+  auto switchPattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(switchPattern, nullptr);
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  EXPECT_NE(switchFrameNode, nullptr);
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      switchFrameNode, geometryNode, switchFrameNode->GetLayoutProperty());
+  auto switchLayoutAlgorithm = AceType::DynamicCast<SwitchLayoutAlgorithm>(
+      switchPattern->CreateLayoutAlgorithm());
+  EXPECT_NE(switchLayoutAlgorithm, nullptr);
+  layoutWrapper.SetLayoutAlgorithm(
+      AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(
+          switchLayoutAlgorithm));
 
-    /**
-     * @tc.steps: step3. update layoutWrapper.
-     */
-    // set switchTheme to themeManager before using themeManager to get switchTheme
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  /**
+   * @tc.steps: step3. update layoutWrapper.
+   */
+  // set switchTheme to themeManager before using themeManager to get
+  // switchTheme
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
 
-    // update switchTheme values
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = TOGGLE_WIDTH;
-    switchTheme->height_ = TOGGLE_HEIGHT;
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  // update switchTheme values
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = TOGGLE_WIDTH;
+  switchTheme->height_ = TOGGLE_HEIGHT;
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
 
-    // different branch: update width and height illegal value
-    LayoutConstraintF layoutConstraintSize;
-    layoutConstraintSize.maxSize = CONTAINER_SIZE;
-    layoutConstraintSize.selfIdealSize.SetSize(
-        SizeF(0, CONTAINER_HEIGHT)); //280 is width of toggle, 180 is height of toggle
-    auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize, &layoutWrapper);
-    EXPECT_EQ(switchSize->Width(), 0);
-    EXPECT_EQ(switchSize->Height(), CONTAINER_HEIGHT);
+  // different branch: update width and height illegal value
+  LayoutConstraintF layoutConstraintSize;
+  layoutConstraintSize.maxSize = CONTAINER_SIZE;
+  layoutConstraintSize.selfIdealSize.SetSize(SizeF(
+      0, CONTAINER_HEIGHT)); // 280 is width of toggle, 180 is height of toggle
+  auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize,
+                                                          &layoutWrapper);
+  EXPECT_EQ(switchSize->Width(), 0);
+  EXPECT_EQ(switchSize->Height(), CONTAINER_HEIGHT);
 
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
@@ -595,57 +651,64 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest009, TestSize.Level1)
  * @tc.desc: Test toggle switch layout.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest010, TestSize.Level1)
-{
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_NE(switchFrameNode, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest010, TestSize.Level1) {
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_NE(switchFrameNode, nullptr);
 
-    /**
-     * @tc.steps: step2.  get switchPattern and switchWrapper.
-     * @tc.expected: step2. get switchPattern success.
-     */
-    auto switchPattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(switchPattern, nullptr);
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    EXPECT_NE(switchFrameNode, nullptr);
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(switchFrameNode, geometryNode, switchFrameNode->GetLayoutProperty());
-    auto switchLayoutAlgorithm = AceType::DynamicCast<SwitchLayoutAlgorithm>(switchPattern->CreateLayoutAlgorithm());
-    EXPECT_NE(switchLayoutAlgorithm, nullptr);
-    layoutWrapper.SetLayoutAlgorithm(AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(switchLayoutAlgorithm));
+  /**
+   * @tc.steps: step2.  get switchPattern and switchWrapper.
+   * @tc.expected: step2. get switchPattern success.
+   */
+  auto switchPattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(switchPattern, nullptr);
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  EXPECT_NE(switchFrameNode, nullptr);
+  LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+      switchFrameNode, geometryNode, switchFrameNode->GetLayoutProperty());
+  auto switchLayoutAlgorithm = AceType::DynamicCast<SwitchLayoutAlgorithm>(
+      switchPattern->CreateLayoutAlgorithm());
+  EXPECT_NE(switchLayoutAlgorithm, nullptr);
+  layoutWrapper.SetLayoutAlgorithm(
+      AccessibilityManager::MakeRefPtr<LayoutAlgorithmWrapper>(
+          switchLayoutAlgorithm));
 
-    /**
-     * @tc.steps: step3. update layoutWrapper.
-     */
-    // set switchTheme to themeManager before using themeManager to get switchTheme
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  /**
+   * @tc.steps: step3. update layoutWrapper.
+   */
+  // set switchTheme to themeManager before using themeManager to get
+  // switchTheme
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
 
-    // update switchTheme values
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = TOGGLE_WIDTH;
-    switchTheme->height_ = TOGGLE_HEIGHT;
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  // update switchTheme values
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = TOGGLE_WIDTH;
+  switchTheme->height_ = TOGGLE_HEIGHT;
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
 
-    // different branch: update width and height illegal value
-    LayoutConstraintF layoutConstraintSize;
-    layoutConstraintSize.maxSize = CONTAINER_SIZE;
-    layoutConstraintSize.selfIdealSize.SetSize(
-        SizeF(-280, CONTAINER_HEIGHT)); //-280 is width of toggle, 180 is height of toggle
-    auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize, &layoutWrapper);
-    EXPECT_EQ(switchSize->Width(), -280); //-280 is width of toggle
-    EXPECT_EQ(switchSize->Height(), CONTAINER_HEIGHT);
+  // different branch: update width and height illegal value
+  LayoutConstraintF layoutConstraintSize;
+  layoutConstraintSize.maxSize = CONTAINER_SIZE;
+  layoutConstraintSize.selfIdealSize.SetSize(SizeF(
+      -280,
+      CONTAINER_HEIGHT)); //-280 is width of toggle, 180 is height of toggle
+  auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize,
+                                                          &layoutWrapper);
+  EXPECT_EQ(switchSize->Width(), -280); //-280 is width of toggle
+  EXPECT_EQ(switchSize->Height(), CONTAINER_HEIGHT);
 
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
@@ -653,46 +716,48 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest010, TestSize.Level1)
  * @tc.desc: Test update switchModifier.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    toggleModelNG.SetWidth(Dimension(SWITCH_WIDTH));
-    toggleModelNG.SetHeight(Dimension(SWITCH_HEIGHT));
-    toggleModelNG.SetPointRadius(Dimension(POINT_RADIUS_LARGE));
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(switchFrameNode, nullptr);
-    switchFrameNode->MarkModifyDone();
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
-    /**
-     * @tc.steps: step2. get paintWrapper
-     * @tc.expected: paintWrapper is not null
-     */
-    auto renderContext = switchFrameNode->GetRenderContext();
-    ASSERT_NE(renderContext, nullptr);
-    auto geometryNode = switchFrameNode->GetGeometryNode();
-    ASSERT_NE(geometryNode, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto* paintWrapper = new PaintWrapper(renderContext, geometryNode, paintProperty);
-    ASSERT_NE(paintWrapper, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  toggleModelNG.SetWidth(Dimension(SWITCH_WIDTH));
+  toggleModelNG.SetHeight(Dimension(SWITCH_HEIGHT));
+  toggleModelNG.SetPointRadius(Dimension(POINT_RADIUS_LARGE));
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(switchFrameNode, nullptr);
+  switchFrameNode->MarkModifyDone();
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
+  /**
+   * @tc.steps: step2. get paintWrapper
+   * @tc.expected: paintWrapper is not null
+   */
+  auto renderContext = switchFrameNode->GetRenderContext();
+  ASSERT_NE(renderContext, nullptr);
+  auto geometryNode = switchFrameNode->GetGeometryNode();
+  ASSERT_NE(geometryNode, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto *paintWrapper =
+      new PaintWrapper(renderContext, geometryNode, paintProperty);
+  ASSERT_NE(paintWrapper, nullptr);
 
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = TOGGLE_WIDTH;
-    switchTheme->height_ = TOGGLE_HEIGHT;
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = TOGGLE_WIDTH;
+  switchTheme->height_ = TOGGLE_HEIGHT;
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
 
-    EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
-    pattern->paintMethod_->UpdateContentModifier(paintWrapper);
-    EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->GetPointRadius(), 0);
+  EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
+  pattern->paintMethod_->UpdateContentModifier(paintWrapper);
+  EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->GetPointRadius(), 0);
 }
 
 /**
@@ -700,44 +765,47 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest001, TestSize.Level1)
  * @tc.desc: Test update switchModifier.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    toggleModelNG.SetUnselectedColor(Color::RED);
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(switchFrameNode, nullptr);
-    switchFrameNode->MarkModifyDone();
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
-    /**
-     * @tc.steps: step2. get paintWrapper
-     * @tc.expected: paintWrapper is not null
-     */
-    auto renderContext = switchFrameNode->GetRenderContext();
-    ASSERT_NE(renderContext, nullptr);
-    auto geometryNode = switchFrameNode->GetGeometryNode();
-    ASSERT_NE(geometryNode, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto* paintWrapper = new PaintWrapper(renderContext, geometryNode, paintProperty);
-    ASSERT_NE(paintWrapper, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  toggleModelNG.SetUnselectedColor(Color::RED);
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(switchFrameNode, nullptr);
+  switchFrameNode->MarkModifyDone();
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
+  /**
+   * @tc.steps: step2. get paintWrapper
+   * @tc.expected: paintWrapper is not null
+   */
+  auto renderContext = switchFrameNode->GetRenderContext();
+  ASSERT_NE(renderContext, nullptr);
+  auto geometryNode = switchFrameNode->GetGeometryNode();
+  ASSERT_NE(geometryNode, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto *paintWrapper =
+      new PaintWrapper(renderContext, geometryNode, paintProperty);
+  ASSERT_NE(paintWrapper, nullptr);
 
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = TOGGLE_WIDTH;
-    switchTheme->height_ = TOGGLE_HEIGHT;
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = TOGGLE_WIDTH;
+  switchTheme->height_ = TOGGLE_HEIGHT;
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
 
-    EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
-    pattern->paintMethod_->UpdateContentModifier(paintWrapper);
-    EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->inactiveColor_, Color::RED);
+  EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
+  pattern->paintMethod_->UpdateContentModifier(paintWrapper);
+  EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->inactiveColor_,
+            Color::RED);
 }
 
 /**
@@ -745,44 +813,48 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest002, TestSize.Level1)
  * @tc.desc: Test update switchModifier.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    toggleModelNG.SetSwitchPointColor(Color::BLACK);
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(switchFrameNode, nullptr);
-    switchFrameNode->MarkModifyDone();
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest003, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  toggleModelNG.SetSwitchPointColor(Color::BLACK);
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(switchFrameNode, nullptr);
+  switchFrameNode->MarkModifyDone();
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
 
-    /**
-     * @tc.steps: step2. get paintWrapper
-     * @tc.expected: paintWrapper is not null
-     */
-    auto renderContext = switchFrameNode->GetRenderContext();
-    ASSERT_NE(renderContext, nullptr);
-    auto geometryNode = switchFrameNode->GetGeometryNode();
-    ASSERT_NE(geometryNode, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto* paintWrapper = new PaintWrapper(renderContext, geometryNode, paintProperty);
-    ASSERT_NE(paintWrapper, nullptr);
+  /**
+   * @tc.steps: step2. get paintWrapper
+   * @tc.expected: paintWrapper is not null
+   */
+  auto renderContext = switchFrameNode->GetRenderContext();
+  ASSERT_NE(renderContext, nullptr);
+  auto geometryNode = switchFrameNode->GetGeometryNode();
+  ASSERT_NE(geometryNode, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto *paintWrapper =
+      new PaintWrapper(renderContext, geometryNode, paintProperty);
+  ASSERT_NE(paintWrapper, nullptr);
 
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = TOGGLE_WIDTH;
-    switchTheme->height_ = TOGGLE_HEIGHT;
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
-    EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
-    pattern->paintMethod_->UpdateContentModifier(paintWrapper);
-    EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->animatePointColor_->Get(), LinearColor(Color::BLACK));
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = TOGGLE_WIDTH;
+  switchTheme->height_ = TOGGLE_HEIGHT;
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
+  pattern->paintMethod_->UpdateContentModifier(paintWrapper);
+  EXPECT_EQ(
+      pattern->paintMethod_->GetSwitchModifier()->animatePointColor_->Get(),
+      LinearColor(Color::BLACK));
 }
 
 /**
@@ -790,44 +862,46 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest003, TestSize.Level1)
  * @tc.desc: Test update switchModifier.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    toggleModelNG.SetTrackBorderRadius(Dimension(TRACK_BORDER_RADIUS));
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(switchFrameNode, nullptr);
-    switchFrameNode->MarkModifyDone();
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
-    /**
-     * @tc.steps: step2. get paintWrapper
-     * @tc.expected: paintWrapper is not null
-     */
-    auto renderContext = switchFrameNode->GetRenderContext();
-    ASSERT_NE(renderContext, nullptr);
-    auto geometryNode = switchFrameNode->GetGeometryNode();
-    ASSERT_NE(geometryNode, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto* paintWrapper = new PaintWrapper(renderContext, geometryNode, paintProperty);
-    ASSERT_NE(paintWrapper, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest004, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  toggleModelNG.SetTrackBorderRadius(Dimension(TRACK_BORDER_RADIUS));
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(switchFrameNode, nullptr);
+  switchFrameNode->MarkModifyDone();
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
+  /**
+   * @tc.steps: step2. get paintWrapper
+   * @tc.expected: paintWrapper is not null
+   */
+  auto renderContext = switchFrameNode->GetRenderContext();
+  ASSERT_NE(renderContext, nullptr);
+  auto geometryNode = switchFrameNode->GetGeometryNode();
+  ASSERT_NE(geometryNode, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto *paintWrapper =
+      new PaintWrapper(renderContext, geometryNode, paintProperty);
+  ASSERT_NE(paintWrapper, nullptr);
 
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = TOGGLE_WIDTH;
-    switchTheme->height_ = TOGGLE_HEIGHT;
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = TOGGLE_WIDTH;
+  switchTheme->height_ = TOGGLE_HEIGHT;
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
 
-    EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
-    pattern->paintMethod_->UpdateContentModifier(paintWrapper);
-    EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->GetTrackRadius(), 0);
+  EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
+  pattern->paintMethod_->UpdateContentModifier(paintWrapper);
+  EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->GetTrackRadius(), 0);
 }
 
 /**
@@ -835,47 +909,49 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest004, TestSize.Level1)
  * @tc.desc: Test update switchModifier.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    toggleModelNG.SetWidth(Dimension(SWITCH_WIDTH));
-    toggleModelNG.SetHeight(Dimension(SWITCH_HEIGHT));
-    toggleModelNG.ResetPointRadius();
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(switchFrameNode, nullptr);
-    switchFrameNode->MarkModifyDone();
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest005, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  toggleModelNG.SetWidth(Dimension(SWITCH_WIDTH));
+  toggleModelNG.SetHeight(Dimension(SWITCH_HEIGHT));
+  toggleModelNG.ResetPointRadius();
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(switchFrameNode, nullptr);
+  switchFrameNode->MarkModifyDone();
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
 
-    /**
-     * @tc.steps: step2. get paintWrapper
-     * @tc.expected: paintWrapper is not null
-     */
-    auto renderContext = switchFrameNode->GetRenderContext();
-    ASSERT_NE(renderContext, nullptr);
-    auto geometryNode = switchFrameNode->GetGeometryNode();
-    ASSERT_NE(geometryNode, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto* paintWrapper = new PaintWrapper(renderContext, geometryNode, paintProperty);
-    ASSERT_NE(paintWrapper, nullptr);
+  /**
+   * @tc.steps: step2. get paintWrapper
+   * @tc.expected: paintWrapper is not null
+   */
+  auto renderContext = switchFrameNode->GetRenderContext();
+  ASSERT_NE(renderContext, nullptr);
+  auto geometryNode = switchFrameNode->GetGeometryNode();
+  ASSERT_NE(geometryNode, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto *paintWrapper =
+      new PaintWrapper(renderContext, geometryNode, paintProperty);
+  ASSERT_NE(paintWrapper, nullptr);
 
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = TOGGLE_WIDTH;
-    switchTheme->height_ = TOGGLE_HEIGHT;
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = TOGGLE_WIDTH;
+  switchTheme->height_ = TOGGLE_HEIGHT;
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
 
-    EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
-    pattern->paintMethod_->UpdateContentModifier(paintWrapper);
-    EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->GetPointRadius(), 0);
+  EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
+  pattern->paintMethod_->UpdateContentModifier(paintWrapper);
+  EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->GetPointRadius(), 0);
 }
 
 /**
@@ -883,47 +959,49 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest005, TestSize.Level1)
  * @tc.desc: Test update switchModifier.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest006, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    toggleModelNG.SetWidth(Dimension(SWITCH_WIDTH));
-    toggleModelNG.SetHeight(Dimension(SWITCH_HEIGHT));
-    toggleModelNG.ResetTrackBorderRadius();
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(switchFrameNode, nullptr);
-    switchFrameNode->MarkModifyDone();
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest006, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  toggleModelNG.SetWidth(Dimension(SWITCH_WIDTH));
+  toggleModelNG.SetHeight(Dimension(SWITCH_HEIGHT));
+  toggleModelNG.ResetTrackBorderRadius();
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(switchFrameNode, nullptr);
+  switchFrameNode->MarkModifyDone();
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
 
-    /**
-     * @tc.steps: step2. get paintWrapper
-     * @tc.expected: paintWrapper is not null
-     */
-    auto renderContext = switchFrameNode->GetRenderContext();
-    ASSERT_NE(renderContext, nullptr);
-    auto geometryNode = switchFrameNode->GetGeometryNode();
-    ASSERT_NE(geometryNode, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto* paintWrapper = new PaintWrapper(renderContext, geometryNode, paintProperty);
-    ASSERT_NE(paintWrapper, nullptr);
+  /**
+   * @tc.steps: step2. get paintWrapper
+   * @tc.expected: paintWrapper is not null
+   */
+  auto renderContext = switchFrameNode->GetRenderContext();
+  ASSERT_NE(renderContext, nullptr);
+  auto geometryNode = switchFrameNode->GetGeometryNode();
+  ASSERT_NE(geometryNode, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto *paintWrapper =
+      new PaintWrapper(renderContext, geometryNode, paintProperty);
+  ASSERT_NE(paintWrapper, nullptr);
 
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = TOGGLE_WIDTH;
-    switchTheme->height_ = TOGGLE_HEIGHT;
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = TOGGLE_WIDTH;
+  switchTheme->height_ = TOGGLE_HEIGHT;
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
 
-    EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
-    pattern->paintMethod_->UpdateContentModifier(paintWrapper);
-    EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->GetTrackRadius(), 0);
+  EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
+  pattern->paintMethod_->UpdateContentModifier(paintWrapper);
+  EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->GetTrackRadius(), 0);
 }
 
 /**
@@ -931,44 +1009,47 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest006, TestSize.Level1)
  * @tc.desc: Test update switchModifier.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    toggleModelNG.SetUnselectedColor(Color(0xFFFF00FF));
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(switchFrameNode, nullptr);
-    switchFrameNode->MarkModifyDone();
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
-    /**
-     * @tc.steps: step2. get paintWrapper
-     * @tc.expected: paintWrapper is not null
-     */
-    auto renderContext = switchFrameNode->GetRenderContext();
-    ASSERT_NE(renderContext, nullptr);
-    auto geometryNode = switchFrameNode->GetGeometryNode();
-    ASSERT_NE(geometryNode, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto* paintWrapper = new PaintWrapper(renderContext, geometryNode, paintProperty);
-    ASSERT_NE(paintWrapper, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest007, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  toggleModelNG.SetUnselectedColor(Color(0xFFFF00FF));
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(switchFrameNode, nullptr);
+  switchFrameNode->MarkModifyDone();
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
+  /**
+   * @tc.steps: step2. get paintWrapper
+   * @tc.expected: paintWrapper is not null
+   */
+  auto renderContext = switchFrameNode->GetRenderContext();
+  ASSERT_NE(renderContext, nullptr);
+  auto geometryNode = switchFrameNode->GetGeometryNode();
+  ASSERT_NE(geometryNode, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto *paintWrapper =
+      new PaintWrapper(renderContext, geometryNode, paintProperty);
+  ASSERT_NE(paintWrapper, nullptr);
 
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = TOGGLE_WIDTH;
-    switchTheme->height_ = TOGGLE_HEIGHT;
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = TOGGLE_WIDTH;
+  switchTheme->height_ = TOGGLE_HEIGHT;
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
 
-    EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
-    pattern->paintMethod_->UpdateContentModifier(paintWrapper);
-    EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->inactiveColor_, Color(0xFFFF00FF));
+  EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
+  pattern->paintMethod_->UpdateContentModifier(paintWrapper);
+  EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->inactiveColor_,
+            Color(0xFFFF00FF));
 }
 
 /**
@@ -976,46 +1057,48 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest007, TestSize.Level1)
  * @tc.desc: Test update switchModifier.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest008, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    toggleModelNG.SetWidth(Dimension(SWITCH_WIDTH));
-    toggleModelNG.SetHeight(Dimension(SWITCH_HEIGHT));
-    toggleModelNG.SetPointRadius(Dimension(POINT_RADIUS_ILLEGAL));
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(switchFrameNode, nullptr);
-    switchFrameNode->MarkModifyDone();
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
-    /**
-     * @tc.steps: step2. get paintWrapper
-     * @tc.expected: paintWrapper is not null
-     */
-    auto renderContext = switchFrameNode->GetRenderContext();
-    ASSERT_NE(renderContext, nullptr);
-    auto geometryNode = switchFrameNode->GetGeometryNode();
-    ASSERT_NE(geometryNode, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto* paintWrapper = new PaintWrapper(renderContext, geometryNode, paintProperty);
-    ASSERT_NE(paintWrapper, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest008, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  toggleModelNG.SetWidth(Dimension(SWITCH_WIDTH));
+  toggleModelNG.SetHeight(Dimension(SWITCH_HEIGHT));
+  toggleModelNG.SetPointRadius(Dimension(POINT_RADIUS_ILLEGAL));
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(switchFrameNode, nullptr);
+  switchFrameNode->MarkModifyDone();
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
+  /**
+   * @tc.steps: step2. get paintWrapper
+   * @tc.expected: paintWrapper is not null
+   */
+  auto renderContext = switchFrameNode->GetRenderContext();
+  ASSERT_NE(renderContext, nullptr);
+  auto geometryNode = switchFrameNode->GetGeometryNode();
+  ASSERT_NE(geometryNode, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto *paintWrapper =
+      new PaintWrapper(renderContext, geometryNode, paintProperty);
+  ASSERT_NE(paintWrapper, nullptr);
 
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = TOGGLE_WIDTH;
-    switchTheme->height_ = TOGGLE_HEIGHT;
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = TOGGLE_WIDTH;
+  switchTheme->height_ = TOGGLE_HEIGHT;
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
 
-    EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
-    pattern->paintMethod_->UpdateContentModifier(paintWrapper);
-    EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->GetPointRadius(), 0);
+  EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
+  pattern->paintMethod_->UpdateContentModifier(paintWrapper);
+  EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->GetPointRadius(), 0);
 }
 
 /**
@@ -1023,46 +1106,48 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest008, TestSize.Level1)
  * @tc.desc: Test update switchModifier.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest009, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    toggleModelNG.SetWidth(Dimension(SWITCH_WIDTH));
-    toggleModelNG.SetHeight(Dimension(SWITCH_HEIGHT));
-    toggleModelNG.SetTrackBorderRadius(Dimension(POINT_RADIUS_ILLEGAL));
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(switchFrameNode, nullptr);
-    switchFrameNode->MarkModifyDone();
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
-    /**
-     * @tc.steps: step2. get paintWrapper
-     * @tc.expected: paintWrapper is not null
-     */
-    auto renderContext = switchFrameNode->GetRenderContext();
-    ASSERT_NE(renderContext, nullptr);
-    auto geometryNode = switchFrameNode->GetGeometryNode();
-    ASSERT_NE(geometryNode, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto* paintWrapper = new PaintWrapper(renderContext, geometryNode, paintProperty);
-    ASSERT_NE(paintWrapper, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest009, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  toggleModelNG.SetWidth(Dimension(SWITCH_WIDTH));
+  toggleModelNG.SetHeight(Dimension(SWITCH_HEIGHT));
+  toggleModelNG.SetTrackBorderRadius(Dimension(POINT_RADIUS_ILLEGAL));
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(switchFrameNode, nullptr);
+  switchFrameNode->MarkModifyDone();
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
+  /**
+   * @tc.steps: step2. get paintWrapper
+   * @tc.expected: paintWrapper is not null
+   */
+  auto renderContext = switchFrameNode->GetRenderContext();
+  ASSERT_NE(renderContext, nullptr);
+  auto geometryNode = switchFrameNode->GetGeometryNode();
+  ASSERT_NE(geometryNode, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto *paintWrapper =
+      new PaintWrapper(renderContext, geometryNode, paintProperty);
+  ASSERT_NE(paintWrapper, nullptr);
 
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = TOGGLE_WIDTH;
-    switchTheme->height_ = TOGGLE_HEIGHT;
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = TOGGLE_WIDTH;
+  switchTheme->height_ = TOGGLE_HEIGHT;
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
 
-    EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
-    pattern->paintMethod_->UpdateContentModifier(paintWrapper);
-    EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->GetTrackRadius(), 0);
+  EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
+  pattern->paintMethod_->UpdateContentModifier(paintWrapper);
+  EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->GetTrackRadius(), 0);
 }
 
 /**
@@ -1070,46 +1155,48 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest009, TestSize.Level1)
  * @tc.desc: Test update switchModifier.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest010, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    toggleModelNG.SetWidth(Dimension(SWITCH_WIDTH));
-    toggleModelNG.SetHeight(Dimension(SWITCH_HEIGHT));
-    toggleModelNG.SetPointRadius(Dimension(0));
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(switchFrameNode, nullptr);
-    switchFrameNode->MarkModifyDone();
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
-    /**
-     * @tc.steps: step2. get paintWrapper
-     * @tc.expected: paintWrapper is not null
-     */
-    auto renderContext = switchFrameNode->GetRenderContext();
-    ASSERT_NE(renderContext, nullptr);
-    auto geometryNode = switchFrameNode->GetGeometryNode();
-    ASSERT_NE(geometryNode, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto* paintWrapper = new PaintWrapper(renderContext, geometryNode, paintProperty);
-    ASSERT_NE(paintWrapper, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest010, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  toggleModelNG.SetWidth(Dimension(SWITCH_WIDTH));
+  toggleModelNG.SetHeight(Dimension(SWITCH_HEIGHT));
+  toggleModelNG.SetPointRadius(Dimension(0));
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(switchFrameNode, nullptr);
+  switchFrameNode->MarkModifyDone();
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
+  /**
+   * @tc.steps: step2. get paintWrapper
+   * @tc.expected: paintWrapper is not null
+   */
+  auto renderContext = switchFrameNode->GetRenderContext();
+  ASSERT_NE(renderContext, nullptr);
+  auto geometryNode = switchFrameNode->GetGeometryNode();
+  ASSERT_NE(geometryNode, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto *paintWrapper =
+      new PaintWrapper(renderContext, geometryNode, paintProperty);
+  ASSERT_NE(paintWrapper, nullptr);
 
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = TOGGLE_WIDTH;
-    switchTheme->height_ = TOGGLE_HEIGHT;
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = TOGGLE_WIDTH;
+  switchTheme->height_ = TOGGLE_HEIGHT;
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
 
-    EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
-    pattern->paintMethod_->UpdateContentModifier(paintWrapper);
-    EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->GetPointRadius(), 0);
+  EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
+  pattern->paintMethod_->UpdateContentModifier(paintWrapper);
+  EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->GetPointRadius(), 0);
 }
 
 /**
@@ -1117,46 +1204,48 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest010, TestSize.Level1)
  * @tc.desc: Test update switchModifier.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest011, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    toggleModelNG.SetWidth(Dimension(SWITCH_WIDTH));
-    toggleModelNG.SetHeight(Dimension(SWITCH_HEIGHT));
-    toggleModelNG.SetTrackBorderRadius(Dimension(0));
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(switchFrameNode, nullptr);
-    switchFrameNode->MarkModifyDone();
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
-    /**
-     * @tc.steps: step2. get paintWrapper
-     * @tc.expected: paintWrapper is not null
-     */
-    auto renderContext = switchFrameNode->GetRenderContext();
-    ASSERT_NE(renderContext, nullptr);
-    auto geometryNode = switchFrameNode->GetGeometryNode();
-    ASSERT_NE(geometryNode, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto* paintWrapper = new PaintWrapper(renderContext, geometryNode, paintProperty);
-    ASSERT_NE(paintWrapper, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest011, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  toggleModelNG.SetWidth(Dimension(SWITCH_WIDTH));
+  toggleModelNG.SetHeight(Dimension(SWITCH_HEIGHT));
+  toggleModelNG.SetTrackBorderRadius(Dimension(0));
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(switchFrameNode, nullptr);
+  switchFrameNode->MarkModifyDone();
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
+  /**
+   * @tc.steps: step2. get paintWrapper
+   * @tc.expected: paintWrapper is not null
+   */
+  auto renderContext = switchFrameNode->GetRenderContext();
+  ASSERT_NE(renderContext, nullptr);
+  auto geometryNode = switchFrameNode->GetGeometryNode();
+  ASSERT_NE(geometryNode, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto *paintWrapper =
+      new PaintWrapper(renderContext, geometryNode, paintProperty);
+  ASSERT_NE(paintWrapper, nullptr);
 
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = TOGGLE_WIDTH;
-    switchTheme->height_ = TOGGLE_HEIGHT;
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = TOGGLE_WIDTH;
+  switchTheme->height_ = TOGGLE_HEIGHT;
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
 
-    EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
-    pattern->paintMethod_->UpdateContentModifier(paintWrapper);
-    EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->GetTrackRadius(), 0);
+  EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
+  pattern->paintMethod_->UpdateContentModifier(paintWrapper);
+  EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->GetTrackRadius(), 0);
 }
 
 /**
@@ -1164,44 +1253,48 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest011, TestSize.Level1)
  * @tc.desc: Test update switchModifier.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest012, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    toggleModelNG.SetSwitchPointColor(Color(0xFF00FF00));
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(switchFrameNode, nullptr);
-    switchFrameNode->MarkModifyDone();
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
-    /**
-     * @tc.steps: step2. get paintWrapper
-     * @tc.expected: paintWrapper is not null
-     */
-    auto renderContext = switchFrameNode->GetRenderContext();
-    ASSERT_NE(renderContext, nullptr);
-    auto geometryNode = switchFrameNode->GetGeometryNode();
-    ASSERT_NE(geometryNode, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto* paintWrapper = new PaintWrapper(renderContext, geometryNode, paintProperty);
-    ASSERT_NE(paintWrapper, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest012, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  toggleModelNG.SetSwitchPointColor(Color(0xFF00FF00));
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(switchFrameNode, nullptr);
+  switchFrameNode->MarkModifyDone();
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
+  /**
+   * @tc.steps: step2. get paintWrapper
+   * @tc.expected: paintWrapper is not null
+   */
+  auto renderContext = switchFrameNode->GetRenderContext();
+  ASSERT_NE(renderContext, nullptr);
+  auto geometryNode = switchFrameNode->GetGeometryNode();
+  ASSERT_NE(geometryNode, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto *paintWrapper =
+      new PaintWrapper(renderContext, geometryNode, paintProperty);
+  ASSERT_NE(paintWrapper, nullptr);
 
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = TOGGLE_WIDTH;
-    switchTheme->height_ = TOGGLE_HEIGHT;
-    switchTheme->hotZoneHorizontalPadding_ = ZERO;
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
+  switchTheme->width_ = TOGGLE_WIDTH;
+  switchTheme->height_ = TOGGLE_HEIGHT;
+  switchTheme->hotZoneHorizontalPadding_ = ZERO;
+  EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
 
-    EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
-    pattern->paintMethod_->UpdateContentModifier(paintWrapper);
-    EXPECT_EQ(pattern->paintMethod_->GetSwitchModifier()->animatePointColor_->Get(), LinearColor(Color(0xFF00FF00)));
+  EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
+  pattern->paintMethod_->UpdateContentModifier(paintWrapper);
+  EXPECT_EQ(
+      pattern->paintMethod_->GetSwitchModifier()->animatePointColor_->Get(),
+      LinearColor(Color(0xFF00FF00)));
 }
 
 /**
@@ -1209,47 +1302,50 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPaintTest012, TestSize.Level1)
  * @tc.desc: Test update switchModifier.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPatternTest001, TestSize.Level1)
-{
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    toggleModelNG.SetPointRadius(Dimension(POINT_RADIUS_LARGE));
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(switchFrameNode, nullptr);
-    switchFrameNode->MarkModifyDone();
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
-    /**
-     * @tc.steps: step2. get paintWrapper
-     * @tc.expected: paintWrapper is not null
-     */
-    auto renderContext = switchFrameNode->GetRenderContext();
-    ASSERT_NE(renderContext, nullptr);
-    auto geometryNode = switchFrameNode->GetGeometryNode();
-    ASSERT_NE(geometryNode, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto* paintWrapper = new PaintWrapper(renderContext, geometryNode, paintProperty);
-    ASSERT_NE(paintWrapper, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPatternTest001, TestSize.Level1) {
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  toggleModelNG.SetPointRadius(Dimension(POINT_RADIUS_LARGE));
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(switchFrameNode, nullptr);
+  switchFrameNode->MarkModifyDone();
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
+  /**
+   * @tc.steps: step2. get paintWrapper
+   * @tc.expected: paintWrapper is not null
+   */
+  auto renderContext = switchFrameNode->GetRenderContext();
+  ASSERT_NE(renderContext, nullptr);
+  auto geometryNode = switchFrameNode->GetGeometryNode();
+  ASSERT_NE(geometryNode, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto *paintWrapper =
+      new PaintWrapper(renderContext, geometryNode, paintProperty);
+  ASSERT_NE(paintWrapper, nullptr);
 
-    pattern->width_ = SWITCH_WIDTH;
-    pattern->height_ = SWITCH_HEIGHT;
-    EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
-    pattern->paintMethod_->UpdateContentModifier(paintWrapper);
-    auto eventHub = switchFrameNode->GetFocusHub();
-    ASSERT_NE(eventHub, nullptr);
-    RoundRect paintRect;
-    eventHub->getInnerFocusRectFunc_(paintRect);
-    EXPECT_EQ(paintRect.GetRect().ToString(), "RectT (0.00, 0.00) - [100.00 x 50.00]");
+  pattern->width_ = SWITCH_WIDTH;
+  pattern->height_ = SWITCH_HEIGHT;
+  EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
+  pattern->paintMethod_->UpdateContentModifier(paintWrapper);
+  auto eventHub = switchFrameNode->GetFocusHub();
+  ASSERT_NE(eventHub, nullptr);
+  RoundRect paintRect;
+  eventHub->getInnerFocusRectFunc_(paintRect);
+  EXPECT_EQ(paintRect.GetRect().ToString(),
+            "RectT (0.00, 0.00) - [100.00 x 50.00]");
 
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
@@ -1257,47 +1353,50 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPatternTest001, TestSize.Level1)
  * @tc.desc: Test update switchModifier.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPatternTest002, TestSize.Level1)
-{
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    toggleModelNG.SetPointRadius(Dimension(POINT_RADIUS_LARGE));
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(switchFrameNode, nullptr);
-    switchFrameNode->MarkModifyDone();
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
-    /**
-     * @tc.steps: step2. get paintWrapper
-     * @tc.expected: paintWrapper is not null
-     */
-    auto renderContext = switchFrameNode->GetRenderContext();
-    ASSERT_NE(renderContext, nullptr);
-    auto geometryNode = switchFrameNode->GetGeometryNode();
-    ASSERT_NE(geometryNode, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto* paintWrapper = new PaintWrapper(renderContext, geometryNode, paintProperty);
-    ASSERT_NE(paintWrapper, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPatternTest002, TestSize.Level1) {
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  toggleModelNG.SetPointRadius(Dimension(POINT_RADIUS_LARGE));
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(switchFrameNode, nullptr);
+  switchFrameNode->MarkModifyDone();
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
+  /**
+   * @tc.steps: step2. get paintWrapper
+   * @tc.expected: paintWrapper is not null
+   */
+  auto renderContext = switchFrameNode->GetRenderContext();
+  ASSERT_NE(renderContext, nullptr);
+  auto geometryNode = switchFrameNode->GetGeometryNode();
+  ASSERT_NE(geometryNode, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto *paintWrapper =
+      new PaintWrapper(renderContext, geometryNode, paintProperty);
+  ASSERT_NE(paintWrapper, nullptr);
 
-    pattern->width_ = CONTAINER_WIDTH;
-    pattern->height_ = CONTAINER_HEIGHT;
-    EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
-    pattern->paintMethod_->UpdateContentModifier(paintWrapper);
-    auto eventHub = switchFrameNode->GetFocusHub();
-    ASSERT_NE(eventHub, nullptr);
-    RoundRect paintRect;
-    eventHub->getInnerFocusRectFunc_(paintRect);
-    EXPECT_EQ(paintRect.GetRect().ToString(), "RectT (0.00, 0.00) - [200.00 x 100.00]");
+  pattern->width_ = CONTAINER_WIDTH;
+  pattern->height_ = CONTAINER_HEIGHT;
+  EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
+  pattern->paintMethod_->UpdateContentModifier(paintWrapper);
+  auto eventHub = switchFrameNode->GetFocusHub();
+  ASSERT_NE(eventHub, nullptr);
+  RoundRect paintRect;
+  eventHub->getInnerFocusRectFunc_(paintRect);
+  EXPECT_EQ(paintRect.GetRect().ToString(),
+            "RectT (0.00, 0.00) - [200.00 x 100.00]");
 
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
@@ -1305,47 +1404,50 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPatternTest002, TestSize.Level1)
  * @tc.desc: Test update switchModifier.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPatternTest003, TestSize.Level1)
-{
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    toggleModelNG.SetPointRadius(Dimension(POINT_RADIUS_LARGE));
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(switchFrameNode, nullptr);
-    switchFrameNode->MarkModifyDone();
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
-    /**
-     * @tc.steps: step2. get paintWrapper
-     * @tc.expected: paintWrapper is not null
-     */
-    auto renderContext = switchFrameNode->GetRenderContext();
-    ASSERT_NE(renderContext, nullptr);
-    auto geometryNode = switchFrameNode->GetGeometryNode();
-    ASSERT_NE(geometryNode, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto* paintWrapper = new PaintWrapper(renderContext, geometryNode, paintProperty);
-    ASSERT_NE(paintWrapper, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPatternTest003, TestSize.Level1) {
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  toggleModelNG.SetPointRadius(Dimension(POINT_RADIUS_LARGE));
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(switchFrameNode, nullptr);
+  switchFrameNode->MarkModifyDone();
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
+  /**
+   * @tc.steps: step2. get paintWrapper
+   * @tc.expected: paintWrapper is not null
+   */
+  auto renderContext = switchFrameNode->GetRenderContext();
+  ASSERT_NE(renderContext, nullptr);
+  auto geometryNode = switchFrameNode->GetGeometryNode();
+  ASSERT_NE(geometryNode, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto *paintWrapper =
+      new PaintWrapper(renderContext, geometryNode, paintProperty);
+  ASSERT_NE(paintWrapper, nullptr);
 
-    pattern->width_ = TOGGLE_WIDTH.ConvertToPx();
-    pattern->height_ = TOGGLE_HEIGHT.ConvertToPx();
-    EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
-    pattern->paintMethod_->UpdateContentModifier(paintWrapper);
-    auto eventHub = switchFrameNode->GetFocusHub();
-    ASSERT_NE(eventHub, nullptr);
-    RoundRect paintRect;
-    eventHub->getInnerFocusRectFunc_(paintRect);
-    EXPECT_EQ(paintRect.GetRect().ToString(), "RectT (0.00, 0.00) - [60.00 x 20.00]");
+  pattern->width_ = TOGGLE_WIDTH.ConvertToPx();
+  pattern->height_ = TOGGLE_HEIGHT.ConvertToPx();
+  EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
+  pattern->paintMethod_->UpdateContentModifier(paintWrapper);
+  auto eventHub = switchFrameNode->GetFocusHub();
+  ASSERT_NE(eventHub, nullptr);
+  RoundRect paintRect;
+  eventHub->getInnerFocusRectFunc_(paintRect);
+  EXPECT_EQ(paintRect.GetRect().ToString(),
+            "RectT (0.00, 0.00) - [60.00 x 20.00]");
 
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
@@ -1353,47 +1455,50 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPatternTest003, TestSize.Level1)
  * @tc.desc: Test update switchModifier.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPatternTest004, TestSize.Level1)
-{
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    toggleModelNG.SetPointRadius(Dimension(POINT_RADIUS_LARGE));
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(switchFrameNode, nullptr);
-    switchFrameNode->MarkModifyDone();
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
-    /**
-     * @tc.steps: step2. get paintWrapper
-     * @tc.expected: paintWrapper is not null
-     */
-    auto renderContext = switchFrameNode->GetRenderContext();
-    ASSERT_NE(renderContext, nullptr);
-    auto geometryNode = switchFrameNode->GetGeometryNode();
-    ASSERT_NE(geometryNode, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto* paintWrapper = new PaintWrapper(renderContext, geometryNode, paintProperty);
-    ASSERT_NE(paintWrapper, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPatternTest004, TestSize.Level1) {
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  toggleModelNG.SetPointRadius(Dimension(POINT_RADIUS_LARGE));
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(switchFrameNode, nullptr);
+  switchFrameNode->MarkModifyDone();
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
+  /**
+   * @tc.steps: step2. get paintWrapper
+   * @tc.expected: paintWrapper is not null
+   */
+  auto renderContext = switchFrameNode->GetRenderContext();
+  ASSERT_NE(renderContext, nullptr);
+  auto geometryNode = switchFrameNode->GetGeometryNode();
+  ASSERT_NE(geometryNode, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto *paintWrapper =
+      new PaintWrapper(renderContext, geometryNode, paintProperty);
+  ASSERT_NE(paintWrapper, nullptr);
 
-    pattern->width_ = 0;
-    pattern->height_ = TOGGLE_HEIGHT.ConvertToPx();
-    EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
-    pattern->paintMethod_->UpdateContentModifier(paintWrapper);
-    auto eventHub = switchFrameNode->GetFocusHub();
-    ASSERT_NE(eventHub, nullptr);
-    RoundRect paintRect;
-    eventHub->getInnerFocusRectFunc_(paintRect);
-    EXPECT_EQ(paintRect.GetRect().ToString(), "RectT (0.00, 0.00) - [0.00 x 100.00]");
+  pattern->width_ = 0;
+  pattern->height_ = TOGGLE_HEIGHT.ConvertToPx();
+  EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
+  pattern->paintMethod_->UpdateContentModifier(paintWrapper);
+  auto eventHub = switchFrameNode->GetFocusHub();
+  ASSERT_NE(eventHub, nullptr);
+  RoundRect paintRect;
+  eventHub->getInnerFocusRectFunc_(paintRect);
+  EXPECT_EQ(paintRect.GetRect().ToString(),
+            "RectT (0.00, 0.00) - [0.00 x 100.00]");
 
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
@@ -1401,46 +1506,49 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPatternTest004, TestSize.Level1)
  * @tc.desc: Test update switchModifier.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPatternTest005, TestSize.Level1)
-{
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    toggleModelNG.SetPointRadius(Dimension(POINT_RADIUS_LARGE));
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(switchFrameNode, nullptr);
-    switchFrameNode->MarkModifyDone();
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
-    /**
-     * @tc.steps: step2. get paintWrapper
-     * @tc.expected: paintWrapper is not null
-     */
-    auto renderContext = switchFrameNode->GetRenderContext();
-    ASSERT_NE(renderContext, nullptr);
-    auto geometryNode = switchFrameNode->GetGeometryNode();
-    ASSERT_NE(geometryNode, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto* paintWrapper = new PaintWrapper(renderContext, geometryNode, paintProperty);
-    ASSERT_NE(paintWrapper, nullptr);
-    pattern->width_ = 0;
-    pattern->height_ = CONTAINER_HEIGHT;
-    EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
-    pattern->paintMethod_->UpdateContentModifier(paintWrapper);
-    auto eventHub = switchFrameNode->GetFocusHub();
-    ASSERT_NE(eventHub, nullptr);
-    RoundRect paintRect;
-    eventHub->getInnerFocusRectFunc_(paintRect);
-    EXPECT_EQ(paintRect.GetRect().ToString(), "RectT (0.00, 0.00) - [0.00 x 100.00]");
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPatternTest005, TestSize.Level1) {
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  toggleModelNG.SetPointRadius(Dimension(POINT_RADIUS_LARGE));
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(switchFrameNode, nullptr);
+  switchFrameNode->MarkModifyDone();
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
+  /**
+   * @tc.steps: step2. get paintWrapper
+   * @tc.expected: paintWrapper is not null
+   */
+  auto renderContext = switchFrameNode->GetRenderContext();
+  ASSERT_NE(renderContext, nullptr);
+  auto geometryNode = switchFrameNode->GetGeometryNode();
+  ASSERT_NE(geometryNode, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto *paintWrapper =
+      new PaintWrapper(renderContext, geometryNode, paintProperty);
+  ASSERT_NE(paintWrapper, nullptr);
+  pattern->width_ = 0;
+  pattern->height_ = CONTAINER_HEIGHT;
+  EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
+  pattern->paintMethod_->UpdateContentModifier(paintWrapper);
+  auto eventHub = switchFrameNode->GetFocusHub();
+  ASSERT_NE(eventHub, nullptr);
+  RoundRect paintRect;
+  eventHub->getInnerFocusRectFunc_(paintRect);
+  EXPECT_EQ(paintRect.GetRect().ToString(),
+            "RectT (0.00, 0.00) - [0.00 x 100.00]");
 
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
@@ -1448,46 +1556,49 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPatternTest005, TestSize.Level1)
  * @tc.desc: Test update switchModifier.
  * @tc.type: FUNC
  */
-HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPatternTest006, TestSize.Level1)
-{
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    /**
-     * @tc.steps: step1. create switch and get frameNode.
-     */
-    ToggleModelNG toggleModelNG;
-    toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
-    toggleModelNG.SetPointRadius(Dimension(POINT_RADIUS_LARGE));
-    auto switchFrameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(switchFrameNode, nullptr);
-    switchFrameNode->MarkModifyDone();
-    auto pattern = AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
-    EXPECT_NE(pattern, nullptr);
-    pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
-    /**
-     * @tc.steps: step2. get paintWrapper
-     * @tc.expected: paintWrapper is not null
-     */
-    auto renderContext = switchFrameNode->GetRenderContext();
-    ASSERT_NE(renderContext, nullptr);
-    auto geometryNode = switchFrameNode->GetGeometryNode();
-    ASSERT_NE(geometryNode, nullptr);
-    auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto* paintWrapper = new PaintWrapper(renderContext, geometryNode, paintProperty);
-    ASSERT_NE(paintWrapper, nullptr);
+HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPatternTest006, TestSize.Level1) {
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  int32_t setApiVersion = static_cast<int32_t>(PlatformVersion::VERSION_TWELVE);
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  /**
+   * @tc.steps: step1. create switch and get frameNode.
+   */
+  ToggleModelNG toggleModelNG;
+  toggleModelNG.Create(ToggleType::SWITCH, IS_ON);
+  toggleModelNG.SetPointRadius(Dimension(POINT_RADIUS_LARGE));
+  auto switchFrameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(switchFrameNode, nullptr);
+  switchFrameNode->MarkModifyDone();
+  auto pattern =
+      AceType::DynamicCast<SwitchPattern>(switchFrameNode->GetPattern());
+  EXPECT_NE(pattern, nullptr);
+  pattern->paintMethod_ = AceType::MakeRefPtr<SwitchPaintMethod>();
+  /**
+   * @tc.steps: step2. get paintWrapper
+   * @tc.expected: paintWrapper is not null
+   */
+  auto renderContext = switchFrameNode->GetRenderContext();
+  ASSERT_NE(renderContext, nullptr);
+  auto geometryNode = switchFrameNode->GetGeometryNode();
+  ASSERT_NE(geometryNode, nullptr);
+  auto paintProperty = pattern->GetPaintProperty<SwitchPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto *paintWrapper =
+      new PaintWrapper(renderContext, geometryNode, paintProperty);
+  ASSERT_NE(paintWrapper, nullptr);
 
-    pattern->width_ = SWITCH_WIDTH;
-    pattern->height_ = 0;
-    EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
-    pattern->paintMethod_->UpdateContentModifier(paintWrapper);
-    auto eventHub = switchFrameNode->GetFocusHub();
-    ASSERT_NE(eventHub, nullptr);
-    RoundRect paintRect;
-    eventHub->getInnerFocusRectFunc_(paintRect);
-    EXPECT_EQ(paintRect.GetRect().ToString(), "RectT (0.00, 0.00) - [100.00 x 0.00]");
+  pattern->width_ = SWITCH_WIDTH;
+  pattern->height_ = 0;
+  EXPECT_NE(pattern->paintMethod_->GetContentModifier(paintWrapper), nullptr);
+  pattern->paintMethod_->UpdateContentModifier(paintWrapper);
+  auto eventHub = switchFrameNode->GetFocusHub();
+  ASSERT_NE(eventHub, nullptr);
+  RoundRect paintRect;
+  eventHub->getInnerFocusRectFunc_(paintRect);
+  EXPECT_EQ(paintRect.GetRect().ToString(),
+            "RectT (0.00, 0.00) - [100.00 x 0.00]");
 
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 } // namespace OHOS::Ace::NG

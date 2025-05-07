@@ -25,327 +25,256 @@ namespace OHOS::Ace {
 constexpr double MAX_OPACITY = 255.0;
 const std::string DISPLAY_COMPOSED_NAME = "SwiperDisplayChild";
 
-SwiperComponent::SwiperComponent(const std::list<RefPtr<Component>>& children) : ComponentGroup(children)
-{
-    if (!declaration_) {
-        declaration_ = AceType::MakeRefPtr<SwiperDeclaration>();
-        declaration_->Init();
-    }
+SwiperComponent::SwiperComponent(const std::list<RefPtr<Component>> &children)
+    : ComponentGroup(children) {
+  if (!declaration_) {
+    declaration_ = AceType::MakeRefPtr<SwiperDeclaration>();
+    declaration_->Init();
+  }
 }
 
-SwiperComponent::SwiperComponent(const std::list<RefPtr<Component>>& children, bool showIndicator)
-    : SwiperComponent(children)
-{
-    SetShowIndicator(showIndicator);
+SwiperComponent::SwiperComponent(const std::list<RefPtr<Component>> &children,
+                                 bool showIndicator)
+    : SwiperComponent(children) {
+  SetShowIndicator(showIndicator);
 }
 
-void SwiperComponent::AppendChild(const RefPtr<Component>& child)
-{
-    if (AceType::InstanceOf<V2::LazyForEachComponent>(child)) {
-        auto lazyForEach = AceType::DynamicCast<V2::LazyForEachComponent>(child);
-        lazyForEachComponent_ = lazyForEach;
-    }
+void SwiperComponent::AppendChild(const RefPtr<Component> &child) {
+  if (AceType::InstanceOf<V2::LazyForEachComponent>(child)) {
+    auto lazyForEach = AceType::DynamicCast<V2::LazyForEachComponent>(child);
+    lazyForEachComponent_ = lazyForEach;
+  }
 
-    if (AceType::InstanceOf<ComposedComponent>(child)) {
-        auto composed = AceType::DynamicCast<ComposedComponent>(child);
-        auto display = AceType::MakeRefPtr<DisplayComponent>(child);
-        display->SetOpacity(MAX_OPACITY);
-        ComponentGroup::AppendChild(AceType::MakeRefPtr<ComposedComponent>("display" + composed->GetName(),
-            DISPLAY_COMPOSED_NAME, display));
-    } else {
-        ComponentGroup::AppendChild(child);
-    }
-}
-
-RefPtr<RenderNode> SwiperComponent::CreateRenderNode()
-{
-    return RenderSwiper::Create();
+  if (AceType::InstanceOf<ComposedComponent>(child)) {
+    auto composed = AceType::DynamicCast<ComposedComponent>(child);
+    auto display = AceType::MakeRefPtr<DisplayComponent>(child);
+    display->SetOpacity(MAX_OPACITY);
+    ComponentGroup::AppendChild(AceType::MakeRefPtr<ComposedComponent>(
+        "display" + composed->GetName(), DISPLAY_COMPOSED_NAME, display));
+  } else {
+    ComponentGroup::AppendChild(child);
+  }
 }
 
-RefPtr<Element> SwiperComponent::CreateElement()
-{
-    if (lazyForEachComponent_.Upgrade()) {
-        return AceType::MakeRefPtr<V2::SwiperElement>();
-    } else {
-        return AceType::MakeRefPtr<SwiperElement>();
-    }
+RefPtr<RenderNode> SwiperComponent::CreateRenderNode() {
+  return RenderSwiper::Create();
 }
 
-uint32_t SwiperComponent::GetIndex() const
-{
-    return declaration_->GetIndex();
+RefPtr<Element> SwiperComponent::CreateElement() {
+  if (lazyForEachComponent_.Upgrade()) {
+    return AceType::MakeRefPtr<V2::SwiperElement>();
+  } else {
+    return AceType::MakeRefPtr<SwiperElement>();
+  }
 }
 
-void SwiperComponent::SetIndex(uint32_t index)
-{
-    declaration_->SetIndex(index);
+uint32_t SwiperComponent::GetIndex() const { return declaration_->GetIndex(); }
+
+void SwiperComponent::SetIndex(uint32_t index) {
+  declaration_->SetIndex(index);
 }
 
-Axis SwiperComponent::GetAxis() const
-{
-    return declaration_->GetAxis();
-}
-void SwiperComponent::SetAxis(Axis axis)
-{
-    declaration_->SetAxis(axis);
+Axis SwiperComponent::GetAxis() const { return declaration_->GetAxis(); }
+void SwiperComponent::SetAxis(Axis axis) { declaration_->SetAxis(axis); }
+
+bool SwiperComponent::IsLoop() const { return declaration_->IsLoop(); }
+
+void SwiperComponent::SetLoop(bool loop) { declaration_->SetLoop(loop); }
+
+bool SwiperComponent::IsAutoPlay() const { return declaration_->IsAutoPlay(); }
+void SwiperComponent::SetAutoPlay(bool autoPlay) {
+  declaration_->SetAutoPlay(autoPlay);
 }
 
-bool SwiperComponent::IsLoop() const
-{
-    return declaration_->IsLoop();
+bool SwiperComponent::IsShow() const { return show_; }
+void SwiperComponent::SetShow(bool show) { show_ = show; }
+
+double SwiperComponent::GetAutoPlayInterval() const {
+  return declaration_->GetAutoPlayInterval();
+}
+void SwiperComponent::SetAutoPlayInterval(double autoPlayInterval) {
+  declaration_->SetAutoPlayInterval(autoPlayInterval);
 }
 
-void SwiperComponent::SetLoop(bool loop)
-{
-    declaration_->SetLoop(loop);
+SwiperDisplayMode SwiperComponent::GetDisplayMode() const {
+  return declaration_->GetDisplayMode();
+}
+void SwiperComponent::SetDisplayMode(SwiperDisplayMode displayMode) {
+  declaration_->SetDisplayMode(displayMode);
 }
 
-bool SwiperComponent::IsAutoPlay() const
-{
-    return declaration_->IsAutoPlay();
+void SwiperComponent::SetChangeEventId(const EventMarker &changeEventId) {
+  declaration_->SetChangeEventId(changeEventId);
 }
-void SwiperComponent::SetAutoPlay(bool autoPlay)
-{
-    declaration_->SetAutoPlay(autoPlay);
+const EventMarker &SwiperComponent::GetChangeEventId() const {
+  return declaration_->GetChangeEventId();
 }
 
-bool SwiperComponent::IsShow() const
-{
-    return show_;
+void SwiperComponent::SetAnimationStartEventId(
+    const EventMarker &animationStartEventId) {
+  declaration_->SetAnimationStartEventId(animationStartEventId);
 }
-void SwiperComponent::SetShow(bool show)
-{
-    show_ = show;
-}
-
-double SwiperComponent::GetAutoPlayInterval() const
-{
-    return declaration_->GetAutoPlayInterval();
-}
-void SwiperComponent::SetAutoPlayInterval(double autoPlayInterval)
-{
-    declaration_->SetAutoPlayInterval(autoPlayInterval);
+const EventMarker &SwiperComponent::GetAnimationStartEventId() const {
+  return declaration_->GetAnimationStartEventId();
 }
 
-SwiperDisplayMode SwiperComponent::GetDisplayMode() const
-{
-    return declaration_->GetDisplayMode();
+void SwiperComponent::SetAnimationEndEventId(
+    const EventMarker &animationEndEventId) {
+  declaration_->SetAnimationEndEventId(animationEndEventId);
 }
-void SwiperComponent::SetDisplayMode(SwiperDisplayMode displayMode)
-{
-    declaration_->SetDisplayMode(displayMode);
-}
-
-void SwiperComponent::SetChangeEventId(const EventMarker& changeEventId)
-{
-    declaration_->SetChangeEventId(changeEventId);
-}
-const EventMarker& SwiperComponent::GetChangeEventId() const
-{
-    return declaration_->GetChangeEventId();
+const EventMarker &SwiperComponent::GetAnimationEndEventId() const {
+  return declaration_->GetAnimationEndEventId();
 }
 
-void SwiperComponent::SetAnimationStartEventId(const EventMarker& animationStartEventId)
-{
-    declaration_->SetAnimationStartEventId(animationStartEventId);
+const EventMarker &SwiperComponent::GetRotationEventId() const {
+  return declaration_->GetRotationEventId();
 }
-const EventMarker& SwiperComponent::GetAnimationStartEventId() const
-{
-    return declaration_->GetAnimationStartEventId();
+void SwiperComponent::SetRotationEventId(const EventMarker &rotationEventId) {
+  declaration_->SetRotationEventId(rotationEventId);
 }
 
-void SwiperComponent::SetAnimationEndEventId(const EventMarker& animationEndEventId)
-{
-    declaration_->SetAnimationEndEventId(animationEndEventId);
-}
-const EventMarker& SwiperComponent::GetAnimationEndEventId() const
-{
-    return declaration_->GetAnimationEndEventId();
+const EventMarker &SwiperComponent::GetClickEventId() const {
+  return declaration_->GetClickEventId();
 }
 
-const EventMarker& SwiperComponent::GetRotationEventId() const
-{
-    return declaration_->GetRotationEventId();
-}
-void SwiperComponent::SetRotationEventId(const EventMarker& rotationEventId)
-{
-    declaration_->SetRotationEventId(rotationEventId);
+void SwiperComponent::SetClickEventId(const EventMarker &clickEventId) {
+  declaration_->SetClickEventId(clickEventId);
 }
 
-const EventMarker& SwiperComponent::GetClickEventId() const
-{
-    return declaration_->GetClickEventId();
+const EventMarker &SwiperComponent::GetRemoteMessageEventId() const {
+  return declaration_->GetRemoteMessageEventId();
 }
 
-void SwiperComponent::SetClickEventId(const EventMarker& clickEventId)
-{
-    declaration_->SetClickEventId(clickEventId);
+void SwiperComponent::SetRemoteMessageEventId(const EventMarker &eventId) {
+  declaration_->SetRemoteMessageEventId(eventId);
 }
 
-const EventMarker& SwiperComponent::GetRemoteMessageEventId() const
-{
-    return declaration_->GetRemoteMessageEventId();
+void SwiperComponent::SetDuration(double duration) {
+  declaration_->SetDuration(duration);
+}
+double SwiperComponent::GetDuration() const {
+  return declaration_->GetDuration();
 }
 
-void SwiperComponent::SetRemoteMessageEventId(const EventMarker& eventId)
-{
-    declaration_->SetRemoteMessageEventId(eventId);
+void SwiperComponent::SetShowIndicator(bool showIndicator) {
+  declaration_->SetShowIndicator(showIndicator);
+}
+bool SwiperComponent::IsShowIndicator() const {
+  return declaration_->IsShowIndicator();
 }
 
-void SwiperComponent::SetDuration(double duration)
-{
-    declaration_->SetDuration(duration);
-}
-double SwiperComponent::GetDuration() const
-{
-    return declaration_->GetDuration();
+RefPtr<SwiperIndicator> SwiperComponent::GetIndicator() const {
+  if (declaration_->IsShowIndicator()) {
+    return declaration_->GetIndicator();
+  }
+  return nullptr;
 }
 
-void SwiperComponent::SetShowIndicator(bool showIndicator)
-{
-    declaration_->SetShowIndicator(showIndicator);
-}
-bool SwiperComponent::IsShowIndicator() const
-{
-    return declaration_->IsShowIndicator();
+void SwiperComponent::SetIndicator(const RefPtr<SwiperIndicator> &indicator) {
+  declaration_->SetIndicator(indicator);
 }
 
-RefPtr<SwiperIndicator> SwiperComponent::GetIndicator() const
-{
-    if (declaration_->IsShowIndicator()) {
-        return declaration_->GetIndicator();
-    }
-    return nullptr;
+RefPtr<SwiperController> SwiperComponent::GetSwiperController() const {
+  return declaration_->GetSwiperController();
 }
 
-void SwiperComponent::SetIndicator(const RefPtr<SwiperIndicator>& indicator)
-{
-    declaration_->SetIndicator(indicator);
+const RefPtr<RotationController> &
+SwiperComponent::GetRotationController() const {
+  return declaration_->GetRotationController();
 }
 
-RefPtr<SwiperController> SwiperComponent::GetSwiperController() const
-{
-    return declaration_->GetSwiperController();
+void SwiperComponent::SetDigitalIndicator(bool digitalIndicator) {
+  return declaration_->SetDigitalIndicator(digitalIndicator);
 }
 
-const RefPtr<RotationController>& SwiperComponent::GetRotationController() const
-{
-    return declaration_->GetRotationController();
+bool SwiperComponent::GetDigitalIndicator() const {
+  return declaration_->GetDigitalIndicator();
 }
 
-void SwiperComponent::SetDigitalIndicator(bool digitalIndicator)
-{
-    return declaration_->SetDigitalIndicator(digitalIndicator);
+AnimationCurve SwiperComponent::GetAnimationCurve() const {
+  return declaration_->GetAnimationCurve();
 }
 
-bool SwiperComponent::GetDigitalIndicator() const
-{
-    return declaration_->GetDigitalIndicator();
+void SwiperComponent::SetAnimationCurve(AnimationCurve animationCurve) {
+  declaration_->SetAnimationCurve(animationCurve);
 }
 
-AnimationCurve SwiperComponent::GetAnimationCurve() const
-{
-    return declaration_->GetAnimationCurve();
+bool SwiperComponent::IsAnimationOpacity() const {
+  return declaration_->IsAnimationOpacity();
 }
 
-void SwiperComponent::SetAnimationCurve(AnimationCurve animationCurve)
-{
-    declaration_->SetAnimationCurve(animationCurve);
+void SwiperComponent::SetAnimationOpacity(bool animationOpacity) {
+  declaration_->SetAnimationOpacity(animationOpacity);
 }
 
-bool SwiperComponent::IsAnimationOpacity() const
-{
-    return declaration_->IsAnimationOpacity();
+const Dimension &SwiperComponent::GetItemSpace() const {
+  return declaration_->GetItemSpace();
 }
 
-void SwiperComponent::SetAnimationOpacity(bool animationOpacity)
-{
-    declaration_->SetAnimationOpacity(animationOpacity);
+void SwiperComponent::SetItemSpace(const Dimension &space) {
+  declaration_->SetItemSpace(space);
 }
 
-const Dimension& SwiperComponent::GetItemSpace() const
-{
-    return declaration_->GetItemSpace();
+Color SwiperComponent::GetFadeColor() const {
+  return declaration_->GetFadeColor();
 }
 
-void SwiperComponent::SetItemSpace(const Dimension& space)
-{
-    declaration_->SetItemSpace(space);
+void SwiperComponent::SetFadeColor(const Color &fadeColor) {
+  declaration_->SetFadeColor(fadeColor);
 }
 
-Color SwiperComponent::GetFadeColor() const
-{
-    return  declaration_->GetFadeColor();
+EdgeEffect SwiperComponent::GetEdgeEffect() const {
+  return declaration_->GetEdgeEffect();
 }
 
-void SwiperComponent::SetFadeColor(const Color& fadeColor)
-{
-    declaration_->SetFadeColor(fadeColor);
+void SwiperComponent::SetEdgeEffect(const EdgeEffect edgeEffect) {
+  declaration_->SetEdgeEffect(edgeEffect);
 }
 
-EdgeEffect SwiperComponent::GetEdgeEffect() const
-{
-    return declaration_->GetEdgeEffect();
+int32_t SwiperComponent::GetDisplayCount() const {
+  return declaration_->GetDisplayCount();
 }
 
-void SwiperComponent::SetEdgeEffect(const EdgeEffect edgeEffect)
-{
-    declaration_->SetEdgeEffect(edgeEffect);
+void SwiperComponent::SetDisplayCount(int32_t displayCount) {
+  declaration_->SetDisplayCount(displayCount);
 }
 
-int32_t SwiperComponent::GetDisplayCount() const
-{
-    return declaration_->GetDisplayCount();
+void SwiperComponent::SetAnimationFinishEventId(
+    const EventMarker &animationFinishEventId) {
+  declaration_->SetAnimationFinishEventId(animationFinishEventId);
 }
 
-void SwiperComponent::SetDisplayCount(int32_t displayCount)
-{
-    declaration_->SetDisplayCount(displayCount);
+const EventMarker &SwiperComponent::GetAnimationFinishEventId() const {
+  return declaration_->GetAnimationFinishEventId();
 }
 
-void SwiperComponent::SetAnimationFinishEventId(const EventMarker& animationFinishEventId)
-{
-    declaration_->SetAnimationFinishEventId(animationFinishEventId);
+int32_t SwiperComponent::GetCachedSize() const {
+  return declaration_->GetCachedSize();
 }
 
-const EventMarker& SwiperComponent::GetAnimationFinishEventId() const
-{
-    return declaration_->GetAnimationFinishEventId();
+void SwiperComponent::SetCachedSize(int32_t cachedSize) {
+  // cachedCount is only useful in lazy loading scenario.
+  if (cachedSize <= 0) {
+    LOGE("cachedCount must be a positive integer");
+    return;
+  }
+  declaration_->SetCachedSize(cachedSize);
 }
 
-int32_t SwiperComponent::GetCachedSize() const
-{
-    return declaration_->GetCachedSize();
+void SwiperComponent::SetPreviousMargin(const Dimension &margin) {
+  declaration_->SetPreviousMargin(margin);
 }
 
-void SwiperComponent::SetCachedSize(int32_t cachedSize)
-{
-    // cachedCount is only useful in lazy loading scenario.
-    if (cachedSize <= 0) {
-        LOGE("cachedCount must be a positive integer");
-        return;
-    }
-    declaration_->SetCachedSize(cachedSize);
+const Dimension &SwiperComponent::GetPreviousMargin() const {
+  return declaration_->GetPreviousMargin();
 }
 
-void SwiperComponent::SetPreviousMargin(const Dimension& margin)
-{
-    declaration_->SetPreviousMargin(margin);
+void SwiperComponent::SetNextMargin(const Dimension &margin) {
+  declaration_->SetNextMargin(margin);
 }
 
-const Dimension& SwiperComponent::GetPreviousMargin() const
-{
-    return declaration_->GetPreviousMargin();
-}
-
-void SwiperComponent::SetNextMargin(const Dimension& margin)
-{
-    declaration_->SetNextMargin(margin);
-}
-
-const Dimension& SwiperComponent::GetNextMargin() const
-{
-    return declaration_->GetNextMargin();
+const Dimension &SwiperComponent::GetNextMargin() const {
+  return declaration_->GetNextMargin();
 }
 
 } // namespace OHOS::Ace

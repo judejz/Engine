@@ -22,7 +22,7 @@
 namespace OHOS::Ace {
 
 class WatchSliderElement : public RenderElement, public FocusNode {
-    DECLARE_ACE_TYPE(WatchSliderElement, RenderElement, FocusNode);
+  DECLARE_ACE_TYPE(WatchSliderElement, RenderElement, FocusNode);
 };
 
 } // namespace OHOS::Ace

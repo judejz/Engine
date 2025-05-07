@@ -16,16 +16,15 @@
 #include "rosen_render_svg_fe_offset.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderSvgFeOffset::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderSvgFeOffset::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderSvgFeOffset>();
+    return AceType::MakeRefPtr<RosenRenderSvgFeOffset>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

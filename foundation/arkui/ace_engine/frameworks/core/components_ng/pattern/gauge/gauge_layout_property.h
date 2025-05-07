@@ -20,42 +20,46 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT GaugeLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(GaugeLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(GaugeLayoutProperty, LayoutProperty);
 
 public:
-    GaugeLayoutProperty() = default;
-    ~GaugeLayoutProperty() override = default;
+  GaugeLayoutProperty() = default;
+  ~GaugeLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<GaugeLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propIsShowLimitValue_ = CloneIsShowLimitValue();
-        value->propIsShowDescription_ = CloneIsShowDescription();
-        value->propStrokeWidth_ = CloneStrokeWidth();
-        value->propStartAngle_ = CloneStartAngle();
-        value->propEndAngle_ = CloneEndAngle();
-        return value;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<GaugeLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propIsShowLimitValue_ = CloneIsShowLimitValue();
+    value->propIsShowDescription_ = CloneIsShowDescription();
+    value->propStrokeWidth_ = CloneStrokeWidth();
+    value->propStartAngle_ = CloneStartAngle();
+    value->propEndAngle_ = CloneEndAngle();
+    return value;
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetIsShowLimitValue();
-        ResetIsShowDescription();
-        ResetStrokeWidth();
-        ResetStartAngle();
-        ResetEndAngle();
-    }
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetIsShowLimitValue();
+    ResetIsShowDescription();
+    ResetStrokeWidth();
+    ResetStartAngle();
+    ResetEndAngle();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IsShowLimitValue, bool, PROPERTY_UPDATE_MEASURE_SELF);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IsShowDescription, bool, PROPERTY_UPDATE_MEASURE_SELF);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(StrokeWidth, Dimension, PROPERTY_UPDATE_MEASURE_SELF);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(StartAngle, float, PROPERTY_UPDATE_MEASURE_SELF);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(EndAngle, float, PROPERTY_UPDATE_MEASURE_SELF);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IsShowLimitValue, bool,
+                                         PROPERTY_UPDATE_MEASURE_SELF);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IsShowDescription, bool,
+                                         PROPERTY_UPDATE_MEASURE_SELF);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(StrokeWidth, Dimension,
+                                         PROPERTY_UPDATE_MEASURE_SELF);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(StartAngle, float,
+                                         PROPERTY_UPDATE_MEASURE_SELF);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(EndAngle, float,
+                                         PROPERTY_UPDATE_MEASURE_SELF);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(GaugeLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(GaugeLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 

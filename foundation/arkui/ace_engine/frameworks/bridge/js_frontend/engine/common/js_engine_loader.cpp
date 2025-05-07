@@ -27,78 +27,76 @@ namespace {
 
 constexpr char JS_ENGINE_ENTRY[] = "OHOS_ACE_GetJsEngineLoader";
 
-using DynamicEntry = void* (*)();
+using DynamicEntry = void *(*)();
 
-class DummyJsEngineLoader final : public JsEngineLoader, public Singleton<DummyJsEngineLoader> {
-    DECLARE_SINGLETON(DummyJsEngineLoader);
+class DummyJsEngineLoader final : public JsEngineLoader,
+                                  public Singleton<DummyJsEngineLoader> {
+  DECLARE_SINGLETON(DummyJsEngineLoader);
 
 public:
-    RefPtr<JsEngine> CreateJsEngine(int32_t instanceId) const override
-    {
-        return nullptr;
-    }
+  RefPtr<JsEngine> CreateJsEngine(int32_t instanceId) const override {
+    return nullptr;
+  }
 
-    RefPtr<JsEngine> CreateJsEngineUsingSharedRuntime(int32_t instanceId, void* runtime) const override
-    {
-        return nullptr;
-    }
+  RefPtr<JsEngine>
+  CreateJsEngineUsingSharedRuntime(int32_t instanceId,
+                                   void *runtime) const override {
+    return nullptr;
+  }
 
-    RefPtr<BaseCanvasBridge> CreateCanvasBridge() const override
-    {
-        return nullptr;
-    }
+  RefPtr<BaseCanvasBridge> CreateCanvasBridge() const override {
+    return nullptr;
+  }
 
-    RefPtr<BaseXComponentBridge> CreateXComponentBridge() const override
-    {
-        return nullptr;
-    }
+  RefPtr<BaseXComponentBridge> CreateXComponentBridge() const override {
+    return nullptr;
+  }
 };
 
 DummyJsEngineLoader::DummyJsEngineLoader() = default;
 DummyJsEngineLoader::~DummyJsEngineLoader() = default;
 
-JsEngineLoader& GetJsEngineLoader(const char* sharedLibrary)
-{
-    if (sharedLibrary == nullptr) {
-        LOGE("Name of shared library MUST NOT be null pointer");
-        return DummyJsEngineLoader::GetInstance();
-    }
+JsEngineLoader &GetJsEngineLoader(const char *sharedLibrary) {
+  if (sharedLibrary == nullptr) {
+    LOGE("Name of shared library MUST NOT be null pointer");
+    return DummyJsEngineLoader::GetInstance();
+  }
 
-    void* handle = dlopen(sharedLibrary, RTLD_LAZY);
-    if (handle == nullptr) {
-        LOGE("Failed to open shared library %{public}s, reason: %{public}sn", sharedLibrary, dlerror());
-        return DummyJsEngineLoader::GetInstance();
-    }
+  void *handle = dlopen(sharedLibrary, RTLD_LAZY);
+  if (handle == nullptr) {
+    LOGE("Failed to open shared library %{public}s, reason: %{public}sn",
+         sharedLibrary, dlerror());
+    return DummyJsEngineLoader::GetInstance();
+  }
 
-    auto entry = reinterpret_cast<DynamicEntry>(dlsym(handle, JS_ENGINE_ENTRY));
-    if (entry == nullptr) {
-        dlclose(handle);
-        LOGE("Failed to get symbol %{public}s in %{public}s", JS_ENGINE_ENTRY, sharedLibrary);
-        return DummyJsEngineLoader::GetInstance();
-    }
+  auto entry = reinterpret_cast<DynamicEntry>(dlsym(handle, JS_ENGINE_ENTRY));
+  if (entry == nullptr) {
+    dlclose(handle);
+    LOGE("Failed to get symbol %{public}s in %{public}s", JS_ENGINE_ENTRY,
+         sharedLibrary);
+    return DummyJsEngineLoader::GetInstance();
+  }
 
-    auto loader = reinterpret_cast<JsEngineLoader*>(entry());
-    if (loader == nullptr) {
-        dlclose(handle);
-        LOGE("Failed to get js engine loader in %{public}s", sharedLibrary);
-        return DummyJsEngineLoader::GetInstance();
-    }
+  auto loader = reinterpret_cast<JsEngineLoader *>(entry());
+  if (loader == nullptr) {
+    dlclose(handle);
+    LOGE("Failed to get js engine loader in %{public}s", sharedLibrary);
+    return DummyJsEngineLoader::GetInstance();
+  }
 
-    return *loader;
+  return *loader;
 }
 
 } // namespace
 
-JsEngineLoader& JsEngineLoader::Get(const char* sharedLibrary)
-{
-    static JsEngineLoader& instance = GetJsEngineLoader(sharedLibrary);
-    return instance;
+JsEngineLoader &JsEngineLoader::Get(const char *sharedLibrary) {
+  static JsEngineLoader &instance = GetJsEngineLoader(sharedLibrary);
+  return instance;
 }
 
-JsEngineLoader& JsEngineLoader::GetDeclarative(const char* sharedLibrary)
-{
-    static JsEngineLoader& instance = GetJsEngineLoader(sharedLibrary);
-    return instance;
+JsEngineLoader &JsEngineLoader::GetDeclarative(const char *sharedLibrary) {
+  static JsEngineLoader &instance = GetJsEngineLoader(sharedLibrary);
+  return instance;
 }
 
 } // namespace OHOS::Ace::Framework

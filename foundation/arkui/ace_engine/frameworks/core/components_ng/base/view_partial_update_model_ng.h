@@ -27,14 +27,15 @@ namespace OHOS::Ace::NG {
 
 class ACE_EXPORT ViewPartialUpdateModelNG : public ViewPartialUpdateModel {
 public:
-    RefPtr<AceType> CreateNode(NodeInfoPU&& info) override;
+  RefPtr<AceType> CreateNode(NodeInfoPU &&info) override;
 
-    bool MarkNeedUpdate(const WeakPtr<AceType>& node) override;
+  bool MarkNeedUpdate(const WeakPtr<AceType> &node) override;
 
-    void FlushUpdateTask(const UpdateTask& task) override {}
+  void FlushUpdateTask(const UpdateTask &task) override {}
 
-    void FinishUpdate(const WeakPtr<AceType>& viewNode, int32_t id,
-        std::function<void(const UpdateTask&)>&& emplaceTaskFunc) override;
+  void FinishUpdate(
+      const WeakPtr<AceType> &viewNode, int32_t id,
+      std::function<void(const UpdateTask &)> &&emplaceTaskFunc) override;
 };
 
 } // namespace OHOS::Ace::NG

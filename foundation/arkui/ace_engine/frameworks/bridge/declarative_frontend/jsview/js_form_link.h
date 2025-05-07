@@ -22,8 +22,8 @@ namespace OHOS::Ace::Framework {
 
 class JSFormLink : public JSViewAbstract {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
 };
 
 } // namespace OHOS::Ace::Framework

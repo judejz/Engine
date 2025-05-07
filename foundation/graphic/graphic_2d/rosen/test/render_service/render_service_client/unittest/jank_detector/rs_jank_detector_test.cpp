@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "jank_detector/rs_jank_detector.h"
+#include "gtest/gtest.h"
 #include <unistd.h>
 #ifdef ROSEN_OHOS
 #include "base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/include/hisysevent.h"
@@ -26,10 +26,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSJankDetectorTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSJankDetectorTest::SetUpTestCase() {}
@@ -42,13 +42,13 @@ void RSJankDetectorTest::TearDown() {}
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSJankDetectorTest, UpdateUiDrawFrameMsgTest, TestSize.Level1)
-{
-    uint64_t startTimeStamp = 1;
-    uint64_t endTimeStamp = 10;
-    std::string abilityName = "ABILITY_NAME";
-    RSJankDetector rsJankDetector;
-    rsJankDetector.UpdateUiDrawFrameMsg(startTimeStamp, endTimeStamp, abilityName);
+HWTEST_F(RSJankDetectorTest, UpdateUiDrawFrameMsgTest, TestSize.Level1) {
+  uint64_t startTimeStamp = 1;
+  uint64_t endTimeStamp = 10;
+  std::string abilityName = "ABILITY_NAME";
+  RSJankDetector rsJankDetector;
+  rsJankDetector.UpdateUiDrawFrameMsg(startTimeStamp, endTimeStamp,
+                                      abilityName);
 }
 
 /**
@@ -56,11 +56,10 @@ HWTEST_F(RSJankDetectorTest, UpdateUiDrawFrameMsgTest, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSJankDetectorTest, GetRefreshPeriodTest, TestSize.Level1)
-{
-    RSJankDetector rsJankDetector;
-    auto refreshPeriod = rsJankDetector.GetRefreshPeriod();
-    ASSERT_EQ(refreshPeriod, 16666667);
+HWTEST_F(RSJankDetectorTest, GetRefreshPeriodTest, TestSize.Level1) {
+  RSJankDetector rsJankDetector;
+  auto refreshPeriod = rsJankDetector.GetRefreshPeriod();
+  ASSERT_EQ(refreshPeriod, 16666667);
 }
 
 /**
@@ -68,27 +67,29 @@ HWTEST_F(RSJankDetectorTest, GetRefreshPeriodTest, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSJankDetectorTest, CalculateSkippedFrameTest, TestSize.Level1)
-{
-    uint64_t startTimeStamp = 1;
-    uint64_t endTimeStamp = 10;
-    uint64_t refreshPeriod = 16666667;
-    int jankSkippedThreshold = 5;
-    uint64_t noDrawThreshold = 5000000000;
-    std::string abilityName = "ABILITY_NAME";
-    RSJankDetector rsJankDetector;
-    rsJankDetector.UpdateUiDrawFrameMsg(startTimeStamp, endTimeStamp, abilityName);
-    uint64_t renderStartTimeStamp = 1;
-    uint64_t renderEndTimeStamp = 83333336;
-    uint64_t renderDrawTime = renderEndTimeStamp - renderStartTimeStamp;
-    int skippedFrame = static_cast<int>(renderDrawTime / refreshPeriod);
-    rsJankDetector.CalculateSkippedFrame(renderStartTimeStamp, renderEndTimeStamp);
-    ASSERT_TRUE(skippedFrame >= jankSkippedThreshold);
-    uint64_t renderStartTimeStamp_ = 1;
-    uint64_t renderEndTimeStamp_ = 5000000001;
-    uint64_t renderDrawTime_ = renderEndTimeStamp_ - renderStartTimeStamp_;
-    rsJankDetector.CalculateSkippedFrame(renderStartTimeStamp_, renderEndTimeStamp_);
-    ASSERT_TRUE(renderDrawTime_ >= noDrawThreshold);
+HWTEST_F(RSJankDetectorTest, CalculateSkippedFrameTest, TestSize.Level1) {
+  uint64_t startTimeStamp = 1;
+  uint64_t endTimeStamp = 10;
+  uint64_t refreshPeriod = 16666667;
+  int jankSkippedThreshold = 5;
+  uint64_t noDrawThreshold = 5000000000;
+  std::string abilityName = "ABILITY_NAME";
+  RSJankDetector rsJankDetector;
+  rsJankDetector.UpdateUiDrawFrameMsg(startTimeStamp, endTimeStamp,
+                                      abilityName);
+  uint64_t renderStartTimeStamp = 1;
+  uint64_t renderEndTimeStamp = 83333336;
+  uint64_t renderDrawTime = renderEndTimeStamp - renderStartTimeStamp;
+  int skippedFrame = static_cast<int>(renderDrawTime / refreshPeriod);
+  rsJankDetector.CalculateSkippedFrame(renderStartTimeStamp,
+                                       renderEndTimeStamp);
+  ASSERT_TRUE(skippedFrame >= jankSkippedThreshold);
+  uint64_t renderStartTimeStamp_ = 1;
+  uint64_t renderEndTimeStamp_ = 5000000001;
+  uint64_t renderDrawTime_ = renderEndTimeStamp_ - renderStartTimeStamp_;
+  rsJankDetector.CalculateSkippedFrame(renderStartTimeStamp_,
+                                       renderEndTimeStamp_);
+  ASSERT_TRUE(renderDrawTime_ >= noDrawThreshold);
 }
 
 /**
@@ -96,11 +97,10 @@ HWTEST_F(RSJankDetectorTest, CalculateSkippedFrameTest, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSJankDetectorTest, SetRefreshPeriodTest, TestSize.Level1)
-{
-    RSJankDetector rsJankDetector;
-    auto refreshPeriod = 1;
-    rsJankDetector.SetRefreshPeriod(refreshPeriod);
-    ASSERT_EQ(rsJankDetector.GetRefreshPeriod(), refreshPeriod);
+HWTEST_F(RSJankDetectorTest, SetRefreshPeriodTest, TestSize.Level1) {
+  RSJankDetector rsJankDetector;
+  auto refreshPeriod = 1;
+  rsJankDetector.SetRefreshPeriod(refreshPeriod);
+  ASSERT_EQ(rsJankDetector.GetRefreshPeriod(), refreshPeriod);
 }
 } // namespace OHOS::Rosen

@@ -24,60 +24,63 @@ using namespace OHOS::Ace::NG;
 using namespace OHOS::Ace::Framework;
 
 namespace {
-const std::vector<ProgressType> PROGRESS_TYPES = { ProgressType::LINEAR, ProgressType::RING, ProgressType::MOON,
-    ProgressType::SCALE, ProgressType::CAPSULE };
+const std::vector<ProgressType> PROGRESS_TYPES = {
+    ProgressType::LINEAR, ProgressType::RING, ProgressType::MOON,
+    ProgressType::SCALE, ProgressType::CAPSULE};
 
-const std::vector<NG::ProgressType> PROGRESS_TYPES_NG = { NG::ProgressType::LINEAR, NG::ProgressType::RING,
-    NG::ProgressType::MOON, NG::ProgressType::SCALE, NG::ProgressType::CAPSULE };
+const std::vector<NG::ProgressType> PROGRESS_TYPES_NG = {
+    NG::ProgressType::LINEAR, NG::ProgressType::RING, NG::ProgressType::MOON,
+    NG::ProgressType::SCALE, NG::ProgressType::CAPSULE};
 
 } // namespace
 
 extern "C" {
-void FfiOHOSAceFrameworkProgressCreate(double value, double total, int32_t type)
-{
-    if (!Utils::CheckParamsValid(type, PROGRESS_TYPES.size())) {
-        LOGE("invalid value for progress type");
-        return;
-    }
+void FfiOHOSAceFrameworkProgressCreate(double value, double total,
+                                       int32_t type) {
+  if (!Utils::CheckParamsValid(type, PROGRESS_TYPES.size())) {
+    LOGE("invalid value for progress type");
+    return;
+  }
 
-    double realValue = value;
-    if (value > total) {
-        realValue = total;
-    } else if (value < 0) {
-        realValue = 0;
-    }
+  double realValue = value;
+  if (value > total) {
+    realValue = total;
+  } else if (value < 0) {
+    realValue = 0;
+  }
 
-    ProgressModel::GetInstance()->Create(0.0, realValue, 0.0, total, PROGRESS_TYPES_NG[type]);
+  ProgressModel::GetInstance()->Create(0.0, realValue, 0.0, total,
+                                       PROGRESS_TYPES_NG[type]);
 }
 
-void FfiOHOSAceFrameworkProgressSetValue(double value)
-{
-    double realValue = value;
-    if (value < 0) {
-        realValue = 0;
-    }
+void FfiOHOSAceFrameworkProgressSetValue(double value) {
+  double realValue = value;
+  if (value < 0) {
+    realValue = 0;
+  }
 
-    ProgressModel::GetInstance()->SetValue(realValue);
+  ProgressModel::GetInstance()->SetValue(realValue);
 }
 
-void FfiOHOSAceFrameworkProgressSetColor(uint32_t color)
-{
-    ProgressModel::GetInstance()->SetColor(Color(color));
+void FfiOHOSAceFrameworkProgressSetColor(uint32_t color) {
+  ProgressModel::GetInstance()->SetColor(Color(color));
 }
 
-void FfiOHOSAceFrameworkProgressSetBackgroundColor(uint32_t color)
-{
-    ProgressModel::GetInstance()->SetBackgroundColor(Color(color));
+void FfiOHOSAceFrameworkProgressSetBackgroundColor(uint32_t color) {
+  ProgressModel::GetInstance()->SetBackgroundColor(Color(color));
 }
 
-void FfiOHOSAceFrameworkProgressSetStyle(
-    double strokeWidth, int32_t strokeWidthUnit, int32_t scaleCount, double scaleWidth, int32_t scaleWidthUnit)
-{
-    Dimension strokeWidthValue(strokeWidth, static_cast<DimensionUnit>(strokeWidthUnit));
-    Dimension scaleWidthValue(scaleWidth, static_cast<DimensionUnit>(scaleWidthUnit));
+void FfiOHOSAceFrameworkProgressSetStyle(double strokeWidth,
+                                         int32_t strokeWidthUnit,
+                                         int32_t scaleCount, double scaleWidth,
+                                         int32_t scaleWidthUnit) {
+  Dimension strokeWidthValue(strokeWidth,
+                             static_cast<DimensionUnit>(strokeWidthUnit));
+  Dimension scaleWidthValue(scaleWidth,
+                            static_cast<DimensionUnit>(scaleWidthUnit));
 
-    ProgressModel::GetInstance()->SetStrokeWidth(strokeWidthValue);
-    ProgressModel::GetInstance()->SetScaleCount(scaleCount);
-    ProgressModel::GetInstance()->SetScaleWidth(scaleWidthValue);
+  ProgressModel::GetInstance()->SetStrokeWidth(strokeWidthValue);
+  ProgressModel::GetInstance()->SetScaleCount(scaleCount);
+  ProgressModel::GetInstance()->SetScaleWidth(scaleWidthValue);
 }
 }

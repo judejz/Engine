@@ -19,29 +19,31 @@
 namespace OHOS::Plugin {
 /* Wifi errcode defines */
 enum ErrCode {
-    WIFI_OPT_SUCCESS = 0,             /* successfully */
-    WIFI_OPT_FAILED,                  /* failed */
-    WIFI_OPT_NOT_SUPPORTED,           /* not supported */
-    WIFI_OPT_INVALID_PARAM,           /* invalid params */
-    WIFI_OPT_FORBID_AIRPLANE,         /* forbid when current airplane opened */
-    WIFI_OPT_FORBID_POWSAVING,        /* forbid when current powersaving opened */
-    WIFI_OPT_PERMISSION_DENIED,       /* permission denied */
-    WIFI_OPT_OPEN_FAIL_WHEN_CLOSING,  /* open failed when current is closing */
-    WIFI_OPT_OPEN_SUCC_WHEN_OPENED,   /* open success when current has been opened */
-    WIFI_OPT_CLOSE_FAIL_WHEN_OPENING, /* close failed when current is opening */
-    WIFI_OPT_CLOSE_SUCC_WHEN_CLOSED,  /* close success when current has been closed */
-    WIFI_OPT_STA_NOT_OPENED,          /* sta service not opened */
-    WIFI_OPT_SCAN_NOT_OPENED,         /* scan service not opened */
-    WIFI_OPT_AP_NOT_OPENED,           /* ap service not opened */
-    WIFI_OPT_INVALID_CONFIG,          /* invalid config */
-    WIFI_OPT_P2P_NOT_OPENED,          /* p2p service not opened */
-    WIFI_OPT_P2P_MAC_NOT_FOUND,
-    WIFI_OPT_P2P_ERR_MAC_FORMAT,
-    WIFI_OPT_P2P_ERR_INTENT,
-    WIFI_OPT_P2P_ERR_SIZE_NW_NAME,
-    WIFI_OPT_MOVING_FREEZE_CTRL,      /* moving freeze scanning control */
-    WIFI_OPT_NON_SYSTEMAPP,           /* not system app denied */
-    WIFI_OPT_ENTERPRISE_DENIED = 203, /* mdm forbidden */
+  WIFI_OPT_SUCCESS = 0,             /* successfully */
+  WIFI_OPT_FAILED,                  /* failed */
+  WIFI_OPT_NOT_SUPPORTED,           /* not supported */
+  WIFI_OPT_INVALID_PARAM,           /* invalid params */
+  WIFI_OPT_FORBID_AIRPLANE,         /* forbid when current airplane opened */
+  WIFI_OPT_FORBID_POWSAVING,        /* forbid when current powersaving opened */
+  WIFI_OPT_PERMISSION_DENIED,       /* permission denied */
+  WIFI_OPT_OPEN_FAIL_WHEN_CLOSING,  /* open failed when current is closing */
+  WIFI_OPT_OPEN_SUCC_WHEN_OPENED,   /* open success when current has been opened
+                                     */
+  WIFI_OPT_CLOSE_FAIL_WHEN_OPENING, /* close failed when current is opening */
+  WIFI_OPT_CLOSE_SUCC_WHEN_CLOSED, /* close success when current has been closed
+                                    */
+  WIFI_OPT_STA_NOT_OPENED,         /* sta service not opened */
+  WIFI_OPT_SCAN_NOT_OPENED,        /* scan service not opened */
+  WIFI_OPT_AP_NOT_OPENED,          /* ap service not opened */
+  WIFI_OPT_INVALID_CONFIG,         /* invalid config */
+  WIFI_OPT_P2P_NOT_OPENED,         /* p2p service not opened */
+  WIFI_OPT_P2P_MAC_NOT_FOUND,
+  WIFI_OPT_P2P_ERR_MAC_FORMAT,
+  WIFI_OPT_P2P_ERR_INTENT,
+  WIFI_OPT_P2P_ERR_SIZE_NW_NAME,
+  WIFI_OPT_MOVING_FREEZE_CTRL,      /* moving freeze scanning control */
+  WIFI_OPT_NON_SYSTEMAPP,           /* not system app denied */
+  WIFI_OPT_ENTERPRISE_DENIED = 203, /* mdm forbidden */
 };
 } // namespace OHOS::Plugin
 

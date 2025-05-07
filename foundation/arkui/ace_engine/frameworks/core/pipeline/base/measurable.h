@@ -22,74 +22,65 @@
 namespace OHOS::Ace {
 
 class Measurable : public virtual AceType {
-    DECLARE_ACE_TYPE(Measurable, AceType);
+  DECLARE_ACE_TYPE(Measurable, AceType);
 
 public:
-    virtual const AnimatableDimension& GetWidth() const
-    {
-        return width_;
-    }
+  virtual const AnimatableDimension &GetWidth() const { return width_; }
 
-    virtual void SetWidth(const Dimension& dimension, const AnimationOption& option = AnimationOption())
-    {
-        width_ = AnimatableDimension(dimension, option);
-    }
+  virtual void SetWidth(const Dimension &dimension,
+                        const AnimationOption &option = AnimationOption()) {
+    width_ = AnimatableDimension(dimension, option);
+  }
 
-    virtual void SetWidth(const CalcDimension& dimension, const AnimationOption& option = AnimationOption())
-    {
-        width_ = AnimatableDimension(dimension, option);
-    }
+  virtual void SetWidth(const CalcDimension &dimension,
+                        const AnimationOption &option = AnimationOption()) {
+    width_ = AnimatableDimension(dimension, option);
+  }
 
-    virtual void SetWidth(double width, DimensionUnit unit = DimensionUnit::PX)
-    {
-        width_ = AnimatableDimension(width, unit);
-    }
+  virtual void SetWidth(double width, DimensionUnit unit = DimensionUnit::PX) {
+    width_ = AnimatableDimension(width, unit);
+  }
 
-    virtual void SetWidth(std::string width, DimensionUnit unit = DimensionUnit::CALC)
-    {
-        width_ = AnimatableDimension(width, unit);
-    }
+  virtual void SetWidth(std::string width,
+                        DimensionUnit unit = DimensionUnit::CALC) {
+    width_ = AnimatableDimension(width, unit);
+  }
 
-    virtual void SetWidth(const AnimatableDimension& dimension)
-    {
-        width_ = dimension;
-    }
+  virtual void SetWidth(const AnimatableDimension &dimension) {
+    width_ = dimension;
+  }
 
-    virtual const AnimatableDimension& GetHeight() const
-    {
-        return height_;
-    }
+  virtual const AnimatableDimension &GetHeight() const { return height_; }
 
-    virtual void SetHeight(const Dimension& dimension, const AnimationOption& option = AnimationOption())
-    {
-        height_ = AnimatableDimension(dimension, option);
-    }
+  virtual void SetHeight(const Dimension &dimension,
+                         const AnimationOption &option = AnimationOption()) {
+    height_ = AnimatableDimension(dimension, option);
+  }
 
-    virtual void SetHeight(const CalcDimension& dimension, const AnimationOption& option = AnimationOption())
-    {
-        height_ = AnimatableDimension(dimension, option);
-    }
+  virtual void SetHeight(const CalcDimension &dimension,
+                         const AnimationOption &option = AnimationOption()) {
+    height_ = AnimatableDimension(dimension, option);
+  }
 
-    virtual void SetHeight(double height, DimensionUnit unit = DimensionUnit::PX)
-    {
-        height_ = AnimatableDimension(height, unit);
-    }
+  virtual void SetHeight(double height,
+                         DimensionUnit unit = DimensionUnit::PX) {
+    height_ = AnimatableDimension(height, unit);
+  }
 
-    virtual void SetHeight(std::string height, DimensionUnit unit = DimensionUnit::CALC)
-    {
-        height_ = AnimatableDimension(height, unit);
-    }
+  virtual void SetHeight(std::string height,
+                         DimensionUnit unit = DimensionUnit::CALC) {
+    height_ = AnimatableDimension(height, unit);
+  }
 
-    virtual void SetHeight(const AnimatableDimension& dimension)
-    {
-        height_ = dimension;
-    }
+  virtual void SetHeight(const AnimatableDimension &dimension) {
+    height_ = dimension;
+  }
 
 protected:
-    AnimatableDimension width_ {-1.0, DimensionUnit::PX};
-    AnimatableDimension height_ {-1.0, DimensionUnit::PX};
+  AnimatableDimension width_{-1.0, DimensionUnit::PX};
+  AnimatableDimension height_{-1.0, DimensionUnit::PX};
 };
 
-}  // namespace OHOS::Ace
+} // namespace OHOS::Ace
 
-#endif  // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_MEASURABLE_H
+#endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_MEASURABLE_H

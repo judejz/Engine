@@ -18,8 +18,5 @@ namespace OHOS::Ace {
 std::unique_ptr<PackageEventProxy> PackageEventProxy::instance_;
 std::mutex PackageEventProxy::mutex_;
 
-PackageEventProxy* PackageEventProxy::GetInstance()
-{
-    return nullptr;
-}
+PackageEventProxy *PackageEventProxy::GetInstance() { return nullptr; }
 } // namespace OHOS::Ace

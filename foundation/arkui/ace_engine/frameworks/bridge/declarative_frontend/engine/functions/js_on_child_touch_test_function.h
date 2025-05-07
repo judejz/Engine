@@ -20,17 +20,18 @@
 #include "frameworks/core/components_ng/event/gesture_event_hub.h"
 namespace OHOS::Ace::Framework {
 class JsOnChildTouchTestFunction : public JsFunction {
-    DECLARE_ACE_TYPE(JsOnChildTouchTestFunction, JsFunction)
+  DECLARE_ACE_TYPE(JsOnChildTouchTestFunction, JsFunction)
 
 public:
-    explicit JsOnChildTouchTestFunction(const JSRef<JSFunc>& jsFunction) : JsFunction(JSRef<JSObject>(), jsFunction) {}
-    ~JsOnChildTouchTestFunction() override = default;
-    void Execute() override;
-    JSRef<JSVal> Execute(const std::vector<NG::TouchTestInfo>& touchInfo);
+  explicit JsOnChildTouchTestFunction(const JSRef<JSFunc> &jsFunction)
+      : JsFunction(JSRef<JSObject>(), jsFunction) {}
+  ~JsOnChildTouchTestFunction() override = default;
+  void Execute() override;
+  JSRef<JSVal> Execute(const std::vector<NG::TouchTestInfo> &touchInfo);
 
 private:
-    JSRef<JSObject> CreateRectangle(const NG::RectF& info);
-    JSRef<JSObject> CreateTouchTestInfo(const NG::TouchTestInfo& info);
+  JSRef<JSObject> CreateRectangle(const NG::RectF &info);
+  JSRef<JSObject> CreateTouchTestInfo(const NG::TouchTestInfo &info);
 };
 } // namespace OHOS::Ace::Framework
 

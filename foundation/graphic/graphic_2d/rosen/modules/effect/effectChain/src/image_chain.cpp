@@ -17,49 +17,43 @@
 
 namespace OHOS {
 namespace Rosen {
-ImageChain::ImageChain(std::vector<std::shared_ptr<Input>> inputs) : inputs_(inputs)
-{
-    CreatTexture(srcTextureID_);
-    CreatTexture(dstTextureID_);
+ImageChain::ImageChain(std::vector<std::shared_ptr<Input>> inputs)
+    : inputs_(inputs) {
+  CreatTexture(srcTextureID_);
+  CreatTexture(dstTextureID_);
 
-    glGenFramebuffers(1, &frameBufferID_);
-    if (inputs_.size() == 1) {
-        flagSeries_ = true;
-    }
+  glGenFramebuffers(1, &frameBufferID_);
+  if (inputs_.size() == 1) {
+    flagSeries_ = true;
+  }
 }
 
-bool ImageChain::Render()
-{
-    ProcessData data {srcTextureID_, dstTextureID_, frameBufferID_, 0, 0};
-    if (flagSeries_) {
-        return SeriesRendering(data);
-    }
+bool ImageChain::Render() {
+  ProcessData data{srcTextureID_, dstTextureID_, frameBufferID_, 0, 0};
+  if (flagSeries_) {
+    return SeriesRendering(data);
+  }
 
-    if (inputs_.size() == 0) {
-        return false;
-    }
-    return ParallelRendering();
-}
-
-bool ImageChain::SeriesRendering(ProcessData& data)
-{
-    return inputs_.at(0)->Process(data);
-}
-
-bool ImageChain::ParallelRendering()
-{
+  if (inputs_.size() == 0) {
     return false;
+  }
+  return ParallelRendering();
 }
 
-void ImageChain::CreatTexture(unsigned int& textureID)
-{
-    glGenTextures(1, &textureID);
-    glBindTexture(GL_TEXTURE_2D, textureID);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    glBindTexture(GL_TEXTURE_2D, 0);
+bool ImageChain::SeriesRendering(ProcessData &data) {
+  return inputs_.at(0)->Process(data);
 }
-} // namespcae Rosen
+
+bool ImageChain::ParallelRendering() { return false; }
+
+void ImageChain::CreatTexture(unsigned int &textureID) {
+  glGenTextures(1, &textureID);
+  glBindTexture(GL_TEXTURE_2D, textureID);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+  glBindTexture(GL_TEXTURE_2D, 0);
+}
+} // namespace Rosen
 } // namespace OHOS

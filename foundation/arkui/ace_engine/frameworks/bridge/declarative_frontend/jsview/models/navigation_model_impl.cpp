@@ -19,264 +19,250 @@
 #include "core/components/navigation_bar/navigation_container_component.h"
 
 namespace OHOS::Ace::Framework {
-void NavigationModelImpl::Create()
-{
-    auto navigationContainer = AceType::MakeRefPtr<NavigationContainerComponent>();
-    ViewStackProcessor::GetInstance()->Push(navigationContainer);
+void NavigationModelImpl::Create() {
+  auto navigationContainer =
+      AceType::MakeRefPtr<NavigationContainerComponent>();
+  ViewStackProcessor::GetInstance()->Push(navigationContainer);
 }
 
-void NavigationModelImpl::SetTitle(const std::string& title, bool hasSubTitle)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto navigationContainer = AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
-    CHECK_NULL_VOID(navigationContainer);
-    navigationContainer->GetDeclaration()->title = title;
+void NavigationModelImpl::SetTitle(const std::string &title, bool hasSubTitle) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto navigationContainer =
+      AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
+  CHECK_NULL_VOID(navigationContainer);
+  navigationContainer->GetDeclaration()->title = title;
 }
 
-void NavigationModelImpl::SetCustomTitle(const RefPtr<AceType>& customTitle)
-{
-    auto customTile = AceType::DynamicCast<Component>(customTitle);
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto navigationContainer = AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
-    if (!navigationContainer) {
+void NavigationModelImpl::SetCustomTitle(const RefPtr<AceType> &customTitle) {
+  auto customTile = AceType::DynamicCast<Component>(customTitle);
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto navigationContainer =
+      AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
+  if (!navigationContainer) {
     LOGI("component is not navigationContainer.");
     return;
-    }
+  }
 #if defined(PREVIEW)
-    auto composedComponent =
-        ViewStackProcessor::GetInstance()->CreateInspectorWrapper("NavigationTitle");
-    composedComponent->SetChild(customTile);
-    navigationContainer->GetDeclaration()->customTitle = composedComponent;
+  auto composedComponent =
+      ViewStackProcessor::GetInstance()->CreateInspectorWrapper(
+          "NavigationTitle");
+  composedComponent->SetChild(customTile);
+  navigationContainer->GetDeclaration()->customTitle = composedComponent;
 #else
-    navigationContainer->GetDeclaration()->customTitle = customTile;
+  navigationContainer->GetDeclaration()->customTitle = customTile;
 #endif
 }
 
-void NavigationModelImpl::SetTitleHeight(const Dimension& height, bool isValid)
-{
+void NavigationModelImpl::SetTitleHeight(const Dimension &height,
+                                         bool isValid) {
+  return;
+}
+
+void NavigationModelImpl::SetTitleMode(NG::NavigationTitleMode mode) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto navigationContainer =
+      AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
+  if (!navigationContainer) {
+    LOGI("component is not navigationContainer.");
     return;
+  }
+  navigationContainer->GetDeclaration()->titleMode =
+      static_cast<NavigationTitleMode>(mode);
 }
 
-void NavigationModelImpl::SetTitleMode(NG::NavigationTitleMode mode)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto navigationContainer = AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
-    if (!navigationContainer) {
-        LOGI("component is not navigationContainer.");
-        return;
-    }
-    navigationContainer->GetDeclaration()->titleMode = static_cast<NavigationTitleMode>(mode);
-}
-
-void NavigationModelImpl::SetSubtitle(const std::string& subtitle)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto navigationContainer = AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
-    if (!navigationContainer) {
-        LOGI("component is not navigationContainer.");
-        return;
-    }
-    navigationContainer->GetDeclaration()->subTitle = subtitle;
-}
-
-void NavigationModelImpl::SetHideTitleBar(bool hideTitleBar)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto navigationContainer = AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
-    if (!navigationContainer) {
-        LOGI("component is not navigationContainer.");
-        return;
-    }
-    auto declaration = navigationContainer->GetDeclaration();
-    declaration->hideBar = hideTitleBar;
-    declaration->animationOption = ViewStackProcessor::GetInstance()->GetImplicitAnimationOption();
-}
-
-void NavigationModelImpl::SetHideNavBar(bool hideNavBar)
-{
+void NavigationModelImpl::SetSubtitle(const std::string &subtitle) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto navigationContainer =
+      AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
+  if (!navigationContainer) {
+    LOGI("component is not navigationContainer.");
     return;
+  }
+  navigationContainer->GetDeclaration()->subTitle = subtitle;
 }
 
-void NavigationModelImpl::SetBackButtonIcon(const std::function<void(WeakPtr<NG::FrameNode>)>& symbolApply,
-    const std::string& src, const NG::ImageOption& imageOption, RefPtr<PixelMap>& pixMap,
-    const std::vector<std::string>& nameList)
-{
+void NavigationModelImpl::SetHideTitleBar(bool hideTitleBar) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto navigationContainer =
+      AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
+  if (!navigationContainer) {
+    LOGI("component is not navigationContainer.");
     return;
+  }
+  auto declaration = navigationContainer->GetDeclaration();
+  declaration->hideBar = hideTitleBar;
+  declaration->animationOption =
+      ViewStackProcessor::GetInstance()->GetImplicitAnimationOption();
 }
 
-void NavigationModelImpl::SetHideBackButton(bool hideBackButton)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto navigationContainer = AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
-    if (!navigationContainer) {
-        LOGI("component is not navigationContainer.");
-        return;
-    }
-    navigationContainer->GetDeclaration()->hideBarBackButton = hideBackButton;
+void NavigationModelImpl::SetHideNavBar(bool hideNavBar) { return; }
+
+void NavigationModelImpl::SetBackButtonIcon(
+    const std::function<void(WeakPtr<NG::FrameNode>)> &symbolApply,
+    const std::string &src, const NG::ImageOption &imageOption,
+    RefPtr<PixelMap> &pixMap, const std::vector<std::string> &nameList) {
+  return;
 }
 
-void NavigationModelImpl::SetHideToolBar(bool hideToolBar)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto navigationContainer = AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
-    if (!navigationContainer) {
-        LOGI("component is not navigationContainer.");
-        return;
-    }
-    auto declaration = navigationContainer->GetDeclaration();
-    declaration->hideToolbar = hideToolBar;
-    declaration->animationOption = ViewStackProcessor::GetInstance()->GetImplicitAnimationOption();
-}
-
-void NavigationModelImpl::SetCustomToolBar(const RefPtr<AceType>& node)
-{
-    auto customToolBar = AceType::DynamicCast<Component>(node);
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto navigationContainer = AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
-    if (!navigationContainer) {
-        LOGI("component is not navigationContainer.");
-        return;
-    }
-    navigationContainer->GetDeclaration()->toolBarBuilder = customToolBar;
-}
-
-bool NavigationModelImpl::NeedSetItems()
-{
-    return false;
-}
-
-void NavigationModelImpl::SetToolBarItems(std::vector<NG::BarItem>&& toolBarItems)
-{
+void NavigationModelImpl::SetHideBackButton(bool hideBackButton) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto navigationContainer =
+      AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
+  if (!navigationContainer) {
+    LOGI("component is not navigationContainer.");
     return;
+  }
+  navigationContainer->GetDeclaration()->hideBarBackButton = hideBackButton;
 }
 
-void NavigationModelImpl::SetToolbarConfiguration(std::vector<NG::BarItem>&& toolBarItems) {}
-
-void NavigationModelImpl::GetToolBarItems(std::list<RefPtr<AceType>>& items)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto navigationContainer = AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
-    CHECK_NULL_VOID(navigationContainer);
-    auto toolbarItems = navigationContainer->GetDeclaration()->toolbarItems;
-    items.clear();
-    for (auto item : toolbarItems) {
-        items.push_back(item);
-    }
-}
-
-void NavigationModelImpl::SetMenuItems(std::vector<NG::BarItem>&& menuItems)
-{
+void NavigationModelImpl::SetHideToolBar(bool hideToolBar) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto navigationContainer =
+      AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
+  if (!navigationContainer) {
+    LOGI("component is not navigationContainer.");
     return;
+  }
+  auto declaration = navigationContainer->GetDeclaration();
+  declaration->hideToolbar = hideToolBar;
+  declaration->animationOption =
+      ViewStackProcessor::GetInstance()->GetImplicitAnimationOption();
 }
 
-void NavigationModelImpl::GetMenuItems(std::list<RefPtr<AceType>>& items)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto navigationContainer = AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
-    CHECK_NULL_VOID(navigationContainer);
-    auto toolbarItems = navigationContainer->GetDeclaration()->menuItems;
-    items.clear();
-    for (auto item : toolbarItems) {
-        items.push_back(item);
-    }
+void NavigationModelImpl::SetCustomToolBar(const RefPtr<AceType> &node) {
+  auto customToolBar = AceType::DynamicCast<Component>(node);
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto navigationContainer =
+      AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
+  if (!navigationContainer) {
+    LOGI("component is not navigationContainer.");
+    return;
+  }
+  navigationContainer->GetDeclaration()->toolBarBuilder = customToolBar;
 }
 
-void NavigationModelImpl::SetCustomMenu(const RefPtr<AceType>& customMenu)
-{
-    auto customMenus = AceType::DynamicCast<Component>(customMenu);
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto navigationContainer = AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
-    if (!navigationContainer) {
-        LOGI("component is not navigationContainer.");
-        return;
-    }
+bool NavigationModelImpl::NeedSetItems() { return false; }
+
+void NavigationModelImpl::SetToolBarItems(
+    std::vector<NG::BarItem> &&toolBarItems) {
+  return;
+}
+
+void NavigationModelImpl::SetToolbarConfiguration(
+    std::vector<NG::BarItem> &&toolBarItems) {}
+
+void NavigationModelImpl::GetToolBarItems(std::list<RefPtr<AceType>> &items) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto navigationContainer =
+      AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
+  CHECK_NULL_VOID(navigationContainer);
+  auto toolbarItems = navigationContainer->GetDeclaration()->toolbarItems;
+  items.clear();
+  for (auto item : toolbarItems) {
+    items.push_back(item);
+  }
+}
+
+void NavigationModelImpl::SetMenuItems(std::vector<NG::BarItem> &&menuItems) {
+  return;
+}
+
+void NavigationModelImpl::GetMenuItems(std::list<RefPtr<AceType>> &items) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto navigationContainer =
+      AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
+  CHECK_NULL_VOID(navigationContainer);
+  auto toolbarItems = navigationContainer->GetDeclaration()->menuItems;
+  items.clear();
+  for (auto item : toolbarItems) {
+    items.push_back(item);
+  }
+}
+
+void NavigationModelImpl::SetCustomMenu(const RefPtr<AceType> &customMenu) {
+  auto customMenus = AceType::DynamicCast<Component>(customMenu);
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto navigationContainer =
+      AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
+  if (!navigationContainer) {
+    LOGI("component is not navigationContainer.");
+    return;
+  }
 #if defined(PREVIEW)
-    auto composedComponent = ViewStackProcessor::GetInstance()->CreateInspectorWrapper("NavigationMenus");
-    composedComponent->SetChild(customMenus);
-    navigationContainer->GetDeclaration()->customMenus = composedComponent;
+  auto composedComponent =
+      ViewStackProcessor::GetInstance()->CreateInspectorWrapper(
+          "NavigationMenus");
+  composedComponent->SetChild(customMenus);
+  navigationContainer->GetDeclaration()->customMenus = composedComponent;
 #else
-    navigationContainer->GetDeclaration()->customMenus = customMenus;
+  navigationContainer->GetDeclaration()->customMenus = customMenus;
 #endif
 }
 
-void NavigationModelImpl::SetOnTitleModeChange(std::function<void(NG::NavigationTitleMode)>&& onTitleModeChange,
-    std::function<void(const BaseEventInfo* baseInfo)>&& eventInfo)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto navigationContainer = AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
-    auto eventMarker = EventMarker(std::move(eventInfo));
-    if (navigationContainer) {
-        navigationContainer->GetDeclaration()->titleModeChangedEvent = eventMarker;
-    }
+void NavigationModelImpl::SetOnTitleModeChange(
+    std::function<void(NG::NavigationTitleMode)> &&onTitleModeChange,
+    std::function<void(const BaseEventInfo *baseInfo)> &&eventInfo) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto navigationContainer =
+      AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
+  auto eventMarker = EventMarker(std::move(eventInfo));
+  if (navigationContainer) {
+    navigationContainer->GetDeclaration()->titleModeChangedEvent = eventMarker;
+  }
 }
 
-void NavigationModelImpl::SetUsrNavigationMode(NG::NavigationMode mode)
-{
-    return;
+void NavigationModelImpl::SetUsrNavigationMode(NG::NavigationMode mode) {
+  return;
 }
 
-void NavigationModelImpl::SetNavBarPosition(NG::NavBarPosition mode)
-{
-    return;
+void NavigationModelImpl::SetNavBarPosition(NG::NavBarPosition mode) { return; }
+
+void NavigationModelImpl::SetNavBarWidth(const Dimension &value) { return; }
+
+void NavigationModelImpl::SetOnNavBarStateChange(
+    std::function<void(bool)> &&onNavBarStateChange) {
+  return;
 }
 
-void NavigationModelImpl::SetNavBarWidth(const Dimension& value)
-{
-    return;
+void NavigationModelImpl::SetOnNavigationModeChange(
+    std::function<void(NG::NavigationMode)> &&onNavigationChange) {
+  return;
 }
 
-void NavigationModelImpl::SetOnNavBarStateChange(std::function<void(bool)>&& onNavBarStateChange)
-{
-    return;
+void NavigationModelImpl::SetNavigationMode(NG::NavigationMode mode) { return; }
+
+void NavigationModelImpl::SetNavigationStack() { return; }
+
+void NavigationModelImpl::SetNavigationStack(
+    const RefPtr<NG::NavigationStack> &navigationStack) {
+  return;
 }
 
-void NavigationModelImpl::SetOnNavigationModeChange(std::function<void(NG::NavigationMode)>&& onNavigationChange)
-{
-    return;
+void NavigationModelImpl::SetNavigationStackProvided(bool provided) { return; }
+
+void NavigationModelImpl::SetNavDestination(
+    std::function<void(std::string)> &&builder) {
+  return;
 }
 
-void NavigationModelImpl::SetNavigationMode(NG::NavigationMode mode)
-{
-    return;
+RefPtr<NG::NavigationStack> NavigationModelImpl::GetNavigationStack() {
+  return nullptr;
 }
 
-void NavigationModelImpl::SetNavigationStack()
-{
-    return;
+void NavigationModelImpl::SetMenuCount(int32_t menuCount) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto navigationContainer =
+      AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
+  if (navigationContainer) {
+    navigationContainer->SetMenuCount(menuCount);
+  }
 }
 
-void NavigationModelImpl::SetNavigationStack(const RefPtr<NG::NavigationStack>& navigationStack)
-{
-    return;
-}
-
-void NavigationModelImpl::SetNavigationStackProvided(bool provided)
-{
-    return;
-}
-
-void NavigationModelImpl::SetNavDestination(std::function<void(std::string)>&& builder)
-{
-    return;
-}
-
-RefPtr<NG::NavigationStack> NavigationModelImpl::GetNavigationStack()
-{
-    return nullptr;
-}
-
-void NavigationModelImpl::SetMenuCount(int32_t menuCount)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto navigationContainer = AceType::DynamicCast<OHOS::Ace::NavigationContainerComponent>(component);
-    if (navigationContainer) {
-        navigationContainer->SetMenuCount(menuCount);
-    }
-}
-
-void NavigationModelImpl::SetCustomTransition(NavigationTransitionEvent&& animationTransition) {}
+void NavigationModelImpl::SetCustomTransition(
+    NavigationTransitionEvent &&animationTransition) {}
 
 void NavigationModelImpl::SetIsCustomAnimation(bool isCustom) {}
 
-void NavigationModelImpl::SetIgnoreLayoutSafeArea(const NG::SafeAreaExpandOpts& opts) {}
+void NavigationModelImpl::SetIgnoreLayoutSafeArea(
+    const NG::SafeAreaExpandOpts &opts) {}
 } // namespace OHOS::Ace::Framework

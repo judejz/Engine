@@ -27,65 +27,69 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT LoadingProgressPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(LoadingProgressPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(LoadingProgressPaintMethod, NodePaintMethod)
 public:
-    explicit LoadingProgressPaintMethod(const RefPtr<LoadingProgressModifier>& loadingProgressModifier)
-        : loadingProgressModifier_(loadingProgressModifier)
-    {}
-    ~LoadingProgressPaintMethod() override = default;
+  explicit LoadingProgressPaintMethod(
+      const RefPtr<LoadingProgressModifier> &loadingProgressModifier)
+      : loadingProgressModifier_(loadingProgressModifier) {}
+  ~LoadingProgressPaintMethod() override = default;
 
-    RefPtr<Modifier> GetContentModifier(PaintWrapper* paintWrapper) override
-    {
-        CHECK_NULL_RETURN(loadingProgressModifier_, nullptr);
-        return loadingProgressModifier_;
-    }
+  RefPtr<Modifier> GetContentModifier(PaintWrapper *paintWrapper) override {
+    CHECK_NULL_RETURN(loadingProgressModifier_, nullptr);
+    return loadingProgressModifier_;
+  }
 
-    void UpdateContentModifier(PaintWrapper* paintWrapper) override
-    {
-        CHECK_NULL_VOID(loadingProgressModifier_);
-        auto pipeline = PipelineBase::GetCurrentContext();
-        CHECK_NULL_VOID(pipeline);
-        auto progressTheme = pipeline->GetTheme<ProgressTheme>();
-        CHECK_NULL_VOID(progressTheme);
-        auto paintProperty = DynamicCast<LoadingProgressPaintProperty>(paintWrapper->GetPaintProperty());
-        CHECK_NULL_VOID(paintProperty);
-        loadingProgressModifier_->SetEnableLoading(paintProperty->GetEnableLoadingValue(true));
-        loadingProgressModifier_->SetContentOffset(paintWrapper->GetContentOffset());
-        loadingProgressModifier_->SetContentSize(paintWrapper->GetContentSize());
-        auto renderContext = paintWrapper->GetRenderContext();
-        CHECK_NULL_VOID(renderContext);
-        if (renderContext->HasForegroundColorStrategy()) {
-            paintProperty->UpdateColor(Color::FOREGROUND);
-        }
-        color_ = paintProperty->GetColor().value_or(progressTheme->GetLoadingColor());
-        loadingProgressModifier_->SetColor(LinearColor(color_));
-        if (loadingProgressModifier_->GetOwner() == LoadingProgressOwner::SELF) {
-            loadingProgressModifier_->ChangeSizeScaleData(1.0f);
-            loadingProgressModifier_->StartRecycle();
-            return;
-        }
-        auto loadingState = paintProperty->GetRefreshAnimationState().value_or(RefreshAnimationState::FOLLOW_HAND);
-        switch (loadingState) {
-            case RefreshAnimationState::FOLLOW_HAND:
-                loadingProgressModifier_->ChangeRefreshFollowData(
-                    paintProperty->GetRefreshSizeScaleRatio().value_or(1.0f));
-                break;
-            case RefreshAnimationState::FOLLOW_TO_RECYCLE:
-                loadingProgressModifier_->StartTransToRecycleAnimation();
-                break;
-            case RefreshAnimationState::RECYCLE:
-                loadingProgressModifier_->ChangeSizeScaleData(paintProperty->GetRefreshSizeScaleRatio().value_or(1.0f));
-                loadingProgressModifier_->StartRecycle();
-                break;
-            default:
-                break;
-        }
+  void UpdateContentModifier(PaintWrapper *paintWrapper) override {
+    CHECK_NULL_VOID(loadingProgressModifier_);
+    auto pipeline = PipelineBase::GetCurrentContext();
+    CHECK_NULL_VOID(pipeline);
+    auto progressTheme = pipeline->GetTheme<ProgressTheme>();
+    CHECK_NULL_VOID(progressTheme);
+    auto paintProperty = DynamicCast<LoadingProgressPaintProperty>(
+        paintWrapper->GetPaintProperty());
+    CHECK_NULL_VOID(paintProperty);
+    loadingProgressModifier_->SetEnableLoading(
+        paintProperty->GetEnableLoadingValue(true));
+    loadingProgressModifier_->SetContentOffset(
+        paintWrapper->GetContentOffset());
+    loadingProgressModifier_->SetContentSize(paintWrapper->GetContentSize());
+    auto renderContext = paintWrapper->GetRenderContext();
+    CHECK_NULL_VOID(renderContext);
+    if (renderContext->HasForegroundColorStrategy()) {
+      paintProperty->UpdateColor(Color::FOREGROUND);
     }
+    color_ =
+        paintProperty->GetColor().value_or(progressTheme->GetLoadingColor());
+    loadingProgressModifier_->SetColor(LinearColor(color_));
+    if (loadingProgressModifier_->GetOwner() == LoadingProgressOwner::SELF) {
+      loadingProgressModifier_->ChangeSizeScaleData(1.0f);
+      loadingProgressModifier_->StartRecycle();
+      return;
+    }
+    auto loadingState = paintProperty->GetRefreshAnimationState().value_or(
+        RefreshAnimationState::FOLLOW_HAND);
+    switch (loadingState) {
+    case RefreshAnimationState::FOLLOW_HAND:
+      loadingProgressModifier_->ChangeRefreshFollowData(
+          paintProperty->GetRefreshSizeScaleRatio().value_or(1.0f));
+      break;
+    case RefreshAnimationState::FOLLOW_TO_RECYCLE:
+      loadingProgressModifier_->StartTransToRecycleAnimation();
+      break;
+    case RefreshAnimationState::RECYCLE:
+      loadingProgressModifier_->ChangeSizeScaleData(
+          paintProperty->GetRefreshSizeScaleRatio().value_or(1.0f));
+      loadingProgressModifier_->StartRecycle();
+      break;
+    default:
+      break;
+    }
+  }
 
 private:
-    Color color_ = Color::BLUE;
-    RefPtr<LoadingProgressModifier> loadingProgressModifier_;
-    ACE_DISALLOW_COPY_AND_MOVE(LoadingProgressPaintMethod);
+  Color color_ = Color::BLUE;
+  RefPtr<LoadingProgressModifier> loadingProgressModifier_;
+  ACE_DISALLOW_COPY_AND_MOVE(LoadingProgressPaintMethod);
 };
 
 } // namespace OHOS::Ace::NG

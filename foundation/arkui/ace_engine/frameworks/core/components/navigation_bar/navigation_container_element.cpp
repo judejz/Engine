@@ -21,92 +21,98 @@
 
 namespace OHOS::Ace {
 
-void NavigationContainerElement::ConnectNavigator(const RefPtr<StageElement>& targetContainer)
-{
-    std::stack<RefPtr<Element>> stack;
-    stack.push(AceType::Claim(this));
-    bool isFirstNavigator = true;
-    while (!stack.empty()) {
-        auto element = stack.top();
-        stack.pop();
-        auto navigator = AceType::DynamicCast<NavigatorElement>(element);
-        if (navigator) {
-            navigator->SetTargetContainer(targetContainer, true);
-            if (isFirstNavigator) {
-                auto context = GetContext().Upgrade();
-                if (!context) {
-                    LOGE("context is null");
-                    return;
-                }
-                navigator->OnClick();
-                isFirstNavigator = false;
-            }
-        } else {
-            auto elementChildren = element->GetChildren();
-            for (auto iter = elementChildren.rbegin(); iter != elementChildren.rend(); ++iter) {
-                stack.push(*iter);
-            }
+void NavigationContainerElement::ConnectNavigator(
+    const RefPtr<StageElement> &targetContainer) {
+  std::stack<RefPtr<Element>> stack;
+  stack.push(AceType::Claim(this));
+  bool isFirstNavigator = true;
+  while (!stack.empty()) {
+    auto element = stack.top();
+    stack.pop();
+    auto navigator = AceType::DynamicCast<NavigatorElement>(element);
+    if (navigator) {
+      navigator->SetTargetContainer(targetContainer, true);
+      if (isFirstNavigator) {
+        auto context = GetContext().Upgrade();
+        if (!context) {
+          LOGE("context is null");
+          return;
         }
+        navigator->OnClick();
+        isFirstNavigator = false;
+      }
+    } else {
+      auto elementChildren = element->GetChildren();
+      for (auto iter = elementChildren.rbegin(); iter != elementChildren.rend();
+           ++iter) {
+        stack.push(*iter);
+      }
     }
+  }
 }
 
-void NavigationContainerElement::PerformBuild()
-{
-    auto navigationContainer = AceType::DynamicCast<NavigationContainerComponent>(component_);
-    if (!navigationContainer) {
-        return;
-    }
+void NavigationContainerElement::PerformBuild() {
+  auto navigationContainer =
+      AceType::DynamicCast<NavigationContainerComponent>(component_);
+  if (!navigationContainer) {
+    return;
+  }
 
-    auto declaration = navigationContainer->GetDeclaration();
-    if (!declaration) {
-        ComponentGroupElement::PerformBuild();
-        return;
-    }
-    auto context = context_.Upgrade();
-    if (!context) {
-        return;
-    }
-
-    auto animationOption = context->GetExplicitAnimationOption();
-    if (animationOption.GetDuration() != 0) {
-        declaration->animationOption = animationOption;
-    }
-    navigationContainer->Build(context_, navigationContainer->GetMenuCount());
+  auto declaration = navigationContainer->GetDeclaration();
+  if (!declaration) {
     ComponentGroupElement::PerformBuild();
+    return;
+  }
+  auto context = context_.Upgrade();
+  if (!context) {
+    return;
+  }
 
-    auto tabController = navigationContainer->GetTabController();
-    if (tabController) {
-        tabBarChangeListener_ = [declaration, weakContent = context_, tabController](int32_t index) {
-            if (!declaration) {
-                return;
-            }
-            if (index < 0 || index >= static_cast<int32_t>(declaration->toolbarItems.size())) {
-                return;
-            }
-            auto pos = declaration->toolbarItems.begin();
-            std::advance(pos, index);
-            if (!(*pos)->action.IsEmpty()) {
-                AceAsyncEvent<void()>::Create((*pos)->action, weakContent)();
-            }
+  auto animationOption = context->GetExplicitAnimationOption();
+  if (animationOption.GetDuration() != 0) {
+    declaration->animationOption = animationOption;
+  }
+  navigationContainer->Build(context_, navigationContainer->GetMenuCount());
+  ComponentGroupElement::PerformBuild();
 
-            auto pipelineContext = weakContent.Upgrade();
-            if (!pipelineContext) {
-                return;
-            }
-            pipelineContext->ScheduleUpdate(NavigationContainerComponent::BuildToolBar(declaration, tabController));
-        };
-        tabController->SetTabBarChangeListener(tabBarChangeListener_);
+  auto tabController = navigationContainer->GetTabController();
+  if (tabController) {
+    tabBarChangeListener_ = [declaration, weakContent = context_,
+                             tabController](int32_t index) {
+      if (!declaration) {
+        return;
+      }
+      if (index < 0 ||
+          index >= static_cast<int32_t>(declaration->toolbarItems.size())) {
+        return;
+      }
+      auto pos = declaration->toolbarItems.begin();
+      std::advance(pos, index);
+      if (!(*pos)->action.IsEmpty()) {
+        AceAsyncEvent<void()>::Create((*pos)->action, weakContent)();
+      }
+
+      auto pipelineContext = weakContent.Upgrade();
+      if (!pipelineContext) {
+        return;
+      }
+      pipelineContext->ScheduleUpdate(
+          NavigationContainerComponent::BuildToolBar(declaration,
+                                                     tabController));
+    };
+    tabController->SetTabBarChangeListener(tabBarChangeListener_);
+  }
+
+  auto lastChild = GetChildren().back();
+  if (lastChild) {
+    auto stageElement =
+        AceType::DynamicCast<StageElement>(lastChild->GetChildren().back());
+    if (!stageElement) {
+      LOGE("stage is null");
+      return;
     }
-
-    auto lastChild = GetChildren().back();
-    if (lastChild) {
-        auto stageElement = AceType::DynamicCast<StageElement>(lastChild->GetChildren().back());
-        if (!stageElement) {
-            LOGE("stage is null");
-            return;
-        }
-        ConnectNavigator(stageElement);
-    }
+    ConnectNavigator(stageElement);
+  }
 }
 
 } // namespace OHOS::Ace

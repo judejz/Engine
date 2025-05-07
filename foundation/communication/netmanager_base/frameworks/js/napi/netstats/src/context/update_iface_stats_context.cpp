@@ -28,96 +28,88 @@ const std::string RX_PACKETS = "rxPackets";
 const std::string TX_PACKETS = "txPackets";
 } // namespace
 
-UpdateIfacesStatsContext::UpdateIfacesStatsContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+UpdateIfacesStatsContext::UpdateIfacesStatsContext(napi_env env,
+                                                   EventManager *manager)
+    : BaseContext(env, manager) {}
 
-void UpdateIfacesStatsContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(params, paramsCount)) {
-        return;
-    }
+void UpdateIfacesStatsContext::ParseParams(napi_value *params,
+                                           size_t paramsCount) {
+  if (!CheckParamsType(params, paramsCount)) {
+    return;
+  }
 
-    interfaceName_ = NapiUtils::GetStringFromValueUtf8(GetEnv(), params[ARG_INDEX_0]);
-    start_ = NapiUtils::GetUint32FromValue(GetEnv(), params[ARG_INDEX_1]);
-    end_ = NapiUtils::GetUint32FromValue(GetEnv(), params[ARG_INDEX_2]);
-    statsInfo_.rxBytes_ = static_cast<uint64_t>(NapiUtils::GetInt64Property(GetEnv(), params[ARG_INDEX_3], RX_BYTES));
-    statsInfo_.txBytes_ = static_cast<uint64_t>(NapiUtils::GetInt64Property(GetEnv(), params[ARG_INDEX_3], TX_BYTES));
-    statsInfo_.rxPackets_ = static_cast<uint64_t>(NapiUtils::GetInt64Property(GetEnv(),
-                                                                              params[ARG_INDEX_3], RX_PACKETS));
-    statsInfo_.txPackets_ = static_cast<uint64_t>(NapiUtils::GetInt64Property(GetEnv(),
-                                                                              params[ARG_INDEX_3], TX_PACKETS));
+  interfaceName_ =
+      NapiUtils::GetStringFromValueUtf8(GetEnv(), params[ARG_INDEX_0]);
+  start_ = NapiUtils::GetUint32FromValue(GetEnv(), params[ARG_INDEX_1]);
+  end_ = NapiUtils::GetUint32FromValue(GetEnv(), params[ARG_INDEX_2]);
+  statsInfo_.rxBytes_ = static_cast<uint64_t>(
+      NapiUtils::GetInt64Property(GetEnv(), params[ARG_INDEX_3], RX_BYTES));
+  statsInfo_.txBytes_ = static_cast<uint64_t>(
+      NapiUtils::GetInt64Property(GetEnv(), params[ARG_INDEX_3], TX_BYTES));
+  statsInfo_.rxPackets_ = static_cast<uint64_t>(
+      NapiUtils::GetInt64Property(GetEnv(), params[ARG_INDEX_3], RX_PACKETS));
+  statsInfo_.txPackets_ = static_cast<uint64_t>(
+      NapiUtils::GetInt64Property(GetEnv(), params[ARG_INDEX_3], TX_PACKETS));
 
-    if (paramsCount == PARAM_FOUR_OPTIONS_AND_CALLBACK) {
-        SetParseOK(SetCallback(params[ARG_INDEX_4]) == napi_ok);
-        return;
-    }
-    SetParseOK(true);
+  if (paramsCount == PARAM_FOUR_OPTIONS_AND_CALLBACK) {
+    SetParseOK(SetCallback(params[ARG_INDEX_4]) == napi_ok);
+    return;
+  }
+  SetParseOK(true);
 }
 
-bool UpdateIfacesStatsContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_FOUR_OPTIONS) {
-        return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_string &&
-               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_number &&
-               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_2]) == napi_number &&
-               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_3]) == napi_object;
-    }
-    if (paramsCount == PARAM_FOUR_OPTIONS_AND_CALLBACK) {
-        return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_string &&
-               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_number &&
-               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_2]) == napi_number &&
-               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_3]) == napi_object &&
-               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_4]) == napi_function;
-    }
-    return false;
+bool UpdateIfacesStatsContext::CheckParamsType(napi_value *params,
+                                               size_t paramsCount) {
+  if (paramsCount == PARAM_FOUR_OPTIONS) {
+    return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) ==
+               napi_string &&
+           NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) ==
+               napi_number &&
+           NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_2]) ==
+               napi_number &&
+           NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_3]) ==
+               napi_object;
+  }
+  if (paramsCount == PARAM_FOUR_OPTIONS_AND_CALLBACK) {
+    return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) ==
+               napi_string &&
+           NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) ==
+               napi_number &&
+           NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_2]) ==
+               napi_number &&
+           NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_3]) ==
+               napi_object &&
+           NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_4]) ==
+               napi_function;
+  }
+  return false;
 }
 
-void UpdateIfacesStatsContext::SetUid(int32_t uid)
-{
-    uid_ = uid;
+void UpdateIfacesStatsContext::SetUid(int32_t uid) { uid_ = uid; }
+
+void UpdateIfacesStatsContext::SetInterfaceName(std::string interfaceName) {
+  interfaceName_ = interfaceName;
 }
 
-void UpdateIfacesStatsContext::SetInterfaceName(std::string interfaceName)
-{
-    interfaceName_ = interfaceName;
+void UpdateIfacesStatsContext::SetStatsInfo(NetStatsInfo statsInfo) {
+  statsInfo_ = statsInfo;
 }
 
-void UpdateIfacesStatsContext::SetStatsInfo(NetStatsInfo statsInfo)
-{
-    statsInfo_ = statsInfo;
+void UpdateIfacesStatsContext::SetStart(uint32_t start) { start_ = start; }
+
+void UpdateIfacesStatsContext::SetEnd(uint32_t end) { end_ = end; }
+
+int32_t UpdateIfacesStatsContext::GetUid() const { return uid_; }
+std::string UpdateIfacesStatsContext::GetInterfaceName() const {
+  return interfaceName_;
 }
 
-void UpdateIfacesStatsContext::SetStart(uint32_t start)
-{
-    start_ = start;
+NetStatsInfo UpdateIfacesStatsContext::GetStatsInfo() const {
+  return statsInfo_;
 }
 
-void UpdateIfacesStatsContext::SetEnd(uint32_t end)
-{
-    end_ = end;
-}
+uint32_t UpdateIfacesStatsContext::GetStart() const { return start_; }
 
-int32_t UpdateIfacesStatsContext::GetUid() const
-{
-    return uid_;
-}
-std::string UpdateIfacesStatsContext::GetInterfaceName() const
-{
-    return interfaceName_;
-}
-
-NetStatsInfo UpdateIfacesStatsContext::GetStatsInfo() const
-{
-    return statsInfo_;
-}
-
-uint32_t UpdateIfacesStatsContext::GetStart() const
-{
-    return start_;
-}
-
-uint32_t UpdateIfacesStatsContext::GetEnd() const
-{
-    return end_;
-}
+uint32_t UpdateIfacesStatsContext::GetEnd() const { return end_; }
 } // namespace NetManagerStandard
 } // namespace OHOS

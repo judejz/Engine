@@ -26,43 +26,44 @@ namespace Rosen {
 
 class RSSurfaceFrameOhosRaster : public RSSurfaceFrameOhos {
 public:
-    RSSurfaceFrameOhosRaster(int32_t width, int32_t height);
-    ~RSSurfaceFrameOhosRaster() = default;
+  RSSurfaceFrameOhosRaster(int32_t width, int32_t height);
+  ~RSSurfaceFrameOhosRaster() = default;
 
-    Drawing::Canvas* GetCanvas() override;
-    std::shared_ptr<Drawing::Surface> GetSurface() override;
+  Drawing::Canvas *GetCanvas() override;
+  std::shared_ptr<Drawing::Surface> GetSurface() override;
 
-    sptr<SurfaceBuffer> GetBuffer() const
-    {
-        return buffer_;
-    }
-    void SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height) override;
-    void SetDamageRegion(const std::vector<RectI> &rects) override;
-    int32_t GetBufferAge() const override;
-    int32_t GetReleaseFence() const;
-    void SetReleaseFence(const int32_t& fence);
-    friend class RSSurfaceOhosRaster;
+  sptr<SurfaceBuffer> GetBuffer() const { return buffer_; }
+  void SetDamageRegion(int32_t left, int32_t top, int32_t width,
+                       int32_t height) override;
+  void SetDamageRegion(const std::vector<RectI> &rects) override;
+  int32_t GetBufferAge() const override;
+  int32_t GetReleaseFence() const;
+  void SetReleaseFence(const int32_t &fence);
+  friend class RSSurfaceOhosRaster;
+
 private:
-    sptr<SurfaceBuffer> buffer_;
-    int32_t releaseFence_ = -1;
-    BufferRequestConfig requestConfig_ = {
-        .width = 0x100,
-        .height = 0x100,
-        .strideAlignment = 0x8,
-        .format = GRAPHIC_PIXEL_FMT_RGBA_8888,
-        .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
-        .timeout = 0,
-    };
-    BufferFlushConfig flushConfig_ = {
-        .damage = {
-            .x = 0,
-            .y = 0,
-            .w = 0x100,
-            .h = 0x100,
-        },
-    };
+  sptr<SurfaceBuffer> buffer_;
+  int32_t releaseFence_ = -1;
+  BufferRequestConfig requestConfig_ = {
+      .width = 0x100,
+      .height = 0x100,
+      .strideAlignment = 0x8,
+      .format = GRAPHIC_PIXEL_FMT_RGBA_8888,
+      .usage =
+          BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
+      .timeout = 0,
+  };
+  BufferFlushConfig flushConfig_ = {
+      .damage =
+          {
+              .x = 0,
+              .y = 0,
+              .w = 0x100,
+              .h = 0x100,
+          },
+  };
 
-    void CreateSurface();
+  void CreateSurface();
 };
 
 } // namespace Rosen

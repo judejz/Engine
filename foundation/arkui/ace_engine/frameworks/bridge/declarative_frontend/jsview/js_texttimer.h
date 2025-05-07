@@ -22,54 +22,47 @@
 namespace OHOS::Ace::Framework {
 class JSTextTimer : public JSViewAbstract {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
 
 protected:
-    static void SetFormat(const JSCallbackInfo& info);
-    static void SetTextColor(const JSCallbackInfo& info);
-    static void SetFontSize(const JSCallbackInfo& info);
-    static void SetFontWeight(const JSCallbackInfo& info);
-    static void SetFontStyle(int32_t value);
-    static void SetFontFamily(const JSCallbackInfo& info);
-    static void SetFontDefault();
-    static void SetTextShadow(const JSCallbackInfo& info);
-    static void OnTimer(const JSCallbackInfo& info);
+  static void SetFormat(const JSCallbackInfo &info);
+  static void SetTextColor(const JSCallbackInfo &info);
+  static void SetFontSize(const JSCallbackInfo &info);
+  static void SetFontWeight(const JSCallbackInfo &info);
+  static void SetFontStyle(int32_t value);
+  static void SetFontFamily(const JSCallbackInfo &info);
+  static void SetFontDefault();
+  static void SetTextShadow(const JSCallbackInfo &info);
+  static void OnTimer(const JSCallbackInfo &info);
 };
 
 class JSTextTimerController final : public Referenced {
 public:
-    JSTextTimerController() = default;
-    ~JSTextTimerController() override = default;
+  JSTextTimerController() = default;
+  ~JSTextTimerController() override = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void Constructor(const JSCallbackInfo& info);
-    static void Destructor(JSTextTimerController* timerController);
+  static void JSBind(BindingTarget globalObj);
+  static void Constructor(const JSCallbackInfo &info);
+  static void Destructor(JSTextTimerController *timerController);
 
-    void Start(const JSCallbackInfo& info);
-    void Pause(const JSCallbackInfo& info);
-    void Reset(const JSCallbackInfo& info);
+  void Start(const JSCallbackInfo &info);
+  void Pause(const JSCallbackInfo &info);
+  void Reset(const JSCallbackInfo &info);
 
-    void SetController(const RefPtr<TextTimerController>& controller)
-    {
-        controller_ = controller;
-    }
+  void SetController(const RefPtr<TextTimerController> &controller) {
+    controller_ = controller;
+  }
 
-    RefPtr<TextTimerController> GetController() const
-    {
-        return controller_;
-    }
+  RefPtr<TextTimerController> GetController() const { return controller_; }
 
-    void SetInstanceId(int32_t id)
-    {
-        instanceId_ = id;
-    }
+  void SetInstanceId(int32_t id) { instanceId_ = id; }
 
 private:
-    int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
-    RefPtr<TextTimerController> controller_;
+  int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
+  RefPtr<TextTimerController> controller_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(JSTextTimerController);
+  ACE_DISALLOW_COPY_AND_MOVE(JSTextTimerController);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_TEXTTIMER_H

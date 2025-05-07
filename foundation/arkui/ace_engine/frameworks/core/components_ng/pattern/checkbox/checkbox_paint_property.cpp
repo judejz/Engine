@@ -23,33 +23,51 @@ const Color DEFAULT_SELECTED_COLOR = Color(0xFF007DFF);
 const Dimension DEFAULT_CHECKMARK_SIZE = Dimension(0, DimensionUnit::VP);
 } // namespace
 
-void CheckBoxPaintProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
-{
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto checkboxTheme = pipeline->GetTheme<CheckboxTheme>();
-    CHECK_NULL_VOID(checkboxTheme);
-    PaintProperty::ToJsonValue(json, filter);
-    /* no fixed attr below, just return */
-    if (filter.IsFastFilter()) {
-        return;
-    }
-    json->PutExtAttr("isOn", GetCheckBoxSelect().value_or(false) ? "true" : "false", filter);
-    json->PutExtAttr("selectedColor",
-        GetCheckBoxSelectedColor().value_or(DEFAULT_SELECTED_COLOR).ColorToString().c_str(), filter);
-    json->PutExtAttr("unselectedColor", GetCheckBoxUnSelectedColor().value_or(
-        checkboxTheme->GetInactiveColor()).ColorToString().c_str(), filter);
-    auto markJsValue = JsonUtil::Create(true);
-    markJsValue->Put("strokeColor", GetCheckBoxCheckMarkColor().value_or(
-        checkboxTheme->GetPointColor()).ColorToString().c_str());
-    markJsValue->Put("size", GetCheckBoxCheckMarkSize().value_or(
-        DEFAULT_CHECKMARK_SIZE).ToString().c_str());
-    markJsValue->Put("strokeWidth", GetCheckBoxCheckMarkWidth().value_or(
-        checkboxTheme->GetCheckStroke()).ToString().c_str());
+void CheckBoxPaintProperty::ToJsonValue(std::unique_ptr<JsonValue> &json,
+                                        const InspectorFilter &filter) const {
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto checkboxTheme = pipeline->GetTheme<CheckboxTheme>();
+  CHECK_NULL_VOID(checkboxTheme);
+  PaintProperty::ToJsonValue(json, filter);
+  /* no fixed attr below, just return */
+  if (filter.IsFastFilter()) {
+    return;
+  }
+  json->PutExtAttr(
+      "isOn", GetCheckBoxSelect().value_or(false) ? "true" : "false", filter);
+  json->PutExtAttr("selectedColor",
+                   GetCheckBoxSelectedColor()
+                       .value_or(DEFAULT_SELECTED_COLOR)
+                       .ColorToString()
+                       .c_str(),
+                   filter);
+  json->PutExtAttr("unselectedColor",
+                   GetCheckBoxUnSelectedColor()
+                       .value_or(checkboxTheme->GetInactiveColor())
+                       .ColorToString()
+                       .c_str(),
+                   filter);
+  auto markJsValue = JsonUtil::Create(true);
+  markJsValue->Put("strokeColor", GetCheckBoxCheckMarkColor()
+                                      .value_or(checkboxTheme->GetPointColor())
+                                      .ColorToString()
+                                      .c_str());
+  markJsValue->Put("size", GetCheckBoxCheckMarkSize()
+                               .value_or(DEFAULT_CHECKMARK_SIZE)
+                               .ToString()
+                               .c_str());
+  markJsValue->Put("strokeWidth", GetCheckBoxCheckMarkWidth()
+                                      .value_or(checkboxTheme->GetCheckStroke())
+                                      .ToString()
+                                      .c_str());
 
-    json->PutExtAttr("mark", markJsValue->ToString().c_str(), filter);
-    json->PutExtAttr("shape",
-        std::to_string((int)(GetCheckBoxSelectedStyleValue(CheckBoxStyle::CIRCULAR_STYLE))).c_str(), filter);
+  json->PutExtAttr("mark", markJsValue->ToString().c_str(), filter);
+  json->PutExtAttr("shape",
+                   std::to_string((int)(GetCheckBoxSelectedStyleValue(
+                                      CheckBoxStyle::CIRCULAR_STYLE)))
+                       .c_str(),
+                   filter);
 }
 
 } // namespace OHOS::Ace::NG

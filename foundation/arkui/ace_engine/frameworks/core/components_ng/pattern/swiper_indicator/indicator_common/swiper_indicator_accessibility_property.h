@@ -21,29 +21,29 @@
 
 namespace OHOS::Ace::NG {
 class SwiperIndicatorAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(SwiperIndicatorAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(SwiperIndicatorAccessibilityProperty, AccessibilityProperty);
 
 public:
-    SwiperIndicatorAccessibilityProperty() = default;
+  SwiperIndicatorAccessibilityProperty() = default;
 
-    ~SwiperIndicatorAccessibilityProperty() override = default;
+  ~SwiperIndicatorAccessibilityProperty() override = default;
 
-    int32_t GetCurrentIndex() const override;
+  int32_t GetCurrentIndex() const override;
 
-    int32_t GetBeginIndex() const override;
+  int32_t GetBeginIndex() const override;
 
-    int32_t GetEndIndex() const override;
+  int32_t GetEndIndex() const override;
 
-    int32_t GetCollectionItemCounts() const override;
+  int32_t GetCollectionItemCounts() const override;
 
-    std::string GetAccessibilityText() const override;
+  std::string GetAccessibilityText() const override;
 
-    AccessibilityValue GetAccessibilityValue() const override;
+  AccessibilityValue GetAccessibilityValue() const override;
 
 private:
-    RefPtr<FrameNode> GetSwiperNode() const;
+  RefPtr<FrameNode> GetSwiperNode() const;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SwiperIndicatorAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(SwiperIndicatorAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

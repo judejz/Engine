@@ -21,14 +21,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> SceneViewerComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<SceneViewerElement>();
+RefPtr<Element> SceneViewerComponent::CreateElement() {
+  return AceType::MakeRefPtr<SceneViewerElement>();
 }
 
-RefPtr<RenderNode> SceneViewerComponent::CreateRenderNode()
-{
-    return RenderSceneViewer::Create(GetRetakeId());
+RefPtr<RenderNode> SceneViewerComponent::CreateRenderNode() {
+  return RenderSceneViewer::Create(GetRetakeId());
 }
 
 } // namespace OHOS::Ace

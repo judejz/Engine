@@ -16,10 +16,10 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_COMMAND_RS_COMMAND_TEMPLATES_H
 #define ROSEN_RENDER_SERVICE_BASE_COMMAND_RS_COMMAND_TEMPLATES_H
 
-#include <cinttypes>
 #include "command/rs_command.h"
 #include "command/rs_command_factory.h"
 #include "transaction/rs_marshalling_helper.h"
+#include <cinttypes>
 
 namespace OHOS {
 namespace Rosen {
@@ -31,91 +31,93 @@ class RSUIDirector;
 #endif
 
 // Add new RSCommand as alias of template class
-// Explicit instantiating templates will register the unmarshalling function into RSCommandFactory.
-// To avoid redundant registry, make sure templates only instantiated once.
+// Explicit instantiating templates will register the unmarshalling function
+// into RSCommandFactory. To avoid redundant registry, make sure templates only
+// instantiated once.
 #ifdef ROSEN_INSTANTIATE_COMMAND_TEMPLATE
-#define ADD_COMMAND(ALIAS, TYPE)           \
-    using ALIAS = RSCommandTemplate<TYPE>; \
-    template class RSCommandTemplate<TYPE>;
+#define ADD_COMMAND(ALIAS, TYPE)                                               \
+  using ALIAS = RSCommandTemplate<TYPE>;                                       \
+  template class RSCommandTemplate<TYPE>;
 #else
 #define ADD_COMMAND(ALIAS, TYPE) using ALIAS = RSCommandTemplate<TYPE>;
 #endif
 
-template<uint16_t commandType, uint16_t commandSubType, auto processFunc, typename... Params>
+template <uint16_t commandType, uint16_t commandSubType, auto processFunc,
+          typename... Params>
 class RSCommandTemplate : public RSCommand {
 public:
-    RSCommandTemplate(const Params&... params) : params_(params...) {}
-    RSCommandTemplate(std::tuple<Params...>&& params) : params_(std::move(params)) {}
-    ~RSCommandTemplate() override = default;
+  RSCommandTemplate(const Params &...params) : params_(params...) {}
+  RSCommandTemplate(std::tuple<Params...> &&params)
+      : params_(std::move(params)) {}
+  ~RSCommandTemplate() override = default;
 
-    uint16_t GetType() const override
-    {
-        return commandType;
+  uint16_t GetType() const override { return commandType; }
+  uint16_t GetSubType() const override { return commandSubType; }
+
+  NodeId GetNodeId() const override {
+    using idType = typename std::tuple_element<0, decltype(params_)>::type;
+    if (std::is_same<NodeId, idType>::value) {
+      return std::get<0>(params_);
     }
-    uint16_t GetSubType() const override
-    {
-        return commandSubType;
+    return 0; // invalidId
+  }
+
+  void Process(RSContext &context) override {
+    // expand the tuple to function parameters
+    std::apply(
+        [&context](auto &...args) { return (*processFunc)(context, args...); },
+        params_);
+  }
+
+  bool Marshalling(Parcel &parcel) const override {
+    return RSMarshallingHelper::Marshalling(parcel, commandType) &&
+           RSMarshallingHelper::Marshalling(parcel, commandSubType) &&
+           std::apply(
+               [&parcel](const auto &...args) {
+                 return RSMarshallingHelper::Marshalling(parcel, args...);
+               },
+               params_);
+  };
+
+  [[nodiscard]] static RSCommand *Unmarshalling(Parcel &parcel) {
+    std::tuple<Params...> params;
+    if (!std::apply(
+            [&parcel](auto &...args) {
+              return RSMarshallingHelper::Unmarshalling(parcel, args...);
+            },
+            params)) {
+      return nullptr;
     }
+    return new RSCommandTemplate(std::move(params));
+  }
 
-    NodeId GetNodeId() const override
-    {
-        using idType = typename std::tuple_element<0, decltype(params_)>::type;
-        if (std::is_same<NodeId, idType>::value) {
-            return std::get<0>(params_);
-        }
-        return 0; // invalidId
-    }
-
-    void Process(RSContext& context) override
-    {
-        // expand the tuple to function parameters
-        std::apply([&context](auto&... args) { return (*processFunc)(context, args...); }, params_);
-    }
-
-    bool Marshalling(Parcel& parcel) const override
-    {
-        return RSMarshallingHelper::Marshalling(parcel, commandType) &&
-               RSMarshallingHelper::Marshalling(parcel, commandSubType) &&
-               std::apply([&parcel](const auto&... args) { return RSMarshallingHelper::Marshalling(parcel, args...); },
-                   params_);
-    };
-
-    [[nodiscard]] static RSCommand* Unmarshalling(Parcel& parcel)
-    {
-        std::tuple<Params...> params;
-        if (!std::apply(
-            [&parcel](auto&... args) { return RSMarshallingHelper::Unmarshalling(parcel, args...); }, params)) {
-            return nullptr;
-        }
-        return new RSCommandTemplate(std::move(params));
-    }
-
-    static inline RSCommandRegister<commandType, commandSubType, Unmarshalling> registry;
+  static inline RSCommandRegister<commandType, commandSubType, Unmarshalling>
+      registry;
 
 private:
-    std::tuple<Params...> params_;
+  std::tuple<Params...> params_;
 
 #ifdef RS_PROFILER_ENABLED
-    void Patch(PatchFunction function) override
-    {
-        PatchParameters(function, params_, std::make_index_sequence<std::tuple_size_v<decltype(params_)>> {});
-    }
+  void Patch(PatchFunction function) override {
+    PatchParameters(
+        function, params_,
+        std::make_index_sequence<std::tuple_size_v<decltype(params_)>>{});
+  }
 
-    template<typename T, std::size_t... Index>
-    static void PatchParameters(PatchFunction function, T& params, std::index_sequence<Index...>)
-    {
-        (PatchParameter(function, std::get<Index>(params)), ...);
-    }
+  template <typename T, std::size_t... Index>
+  static void PatchParameters(PatchFunction function, T &params,
+                              std::index_sequence<Index...>) {
+    (PatchParameter(function, std::get<Index>(params)), ...);
+  }
 
-    template<typename T>
-    static void PatchParameter(PatchFunction function, T& value)
-    {
-        if (std::is_same<NodeId, T>::value || std::is_same<AnimationId, T>::value ||
-            std::is_same<PropertyId, T>::value) {
-            auto& id = reinterpret_cast<NodeId&>(value);
-            id = function(id);
-        }
+  template <typename T>
+  static void PatchParameter(PatchFunction function, T &value) {
+    if (std::is_same<NodeId, T>::value || std::is_same<AnimationId, T>::value ||
+        std::is_same<PropertyId, T>::value) {
+      auto &id = reinterpret_cast<NodeId &>(value);
+      id = function(id);
     }
+  }
 #endif
 };
 } // namespace Rosen

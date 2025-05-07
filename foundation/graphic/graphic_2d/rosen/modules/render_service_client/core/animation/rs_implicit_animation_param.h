@@ -27,14 +27,14 @@
 namespace OHOS {
 namespace Rosen {
 enum class ImplicitAnimationParamType {
-    INVALID,
-    CURVE,
-    KEYFRAME,
-    PATH,
-    SPRING,
-    INTERPOLATING_SPRING,
-    TRANSITION,
-    CANCEL
+  INVALID,
+  CURVE,
+  KEYFRAME,
+  PATH,
+  SPRING,
+  INTERPOLATING_SPRING,
+  TRANSITION,
+  CANCEL
 };
 class RSAnimation;
 class RSPropertyBase;
@@ -44,133 +44,165 @@ class RSTransitionEffect;
 
 class RSImplicitAnimationParam {
 public:
-    virtual ~RSImplicitAnimationParam() = default;
-    ImplicitAnimationParamType GetType() const;
+  virtual ~RSImplicitAnimationParam() = default;
+  ImplicitAnimationParamType GetType() const;
 
 protected:
-    explicit RSImplicitAnimationParam(const RSAnimationTimingProtocol& timingProtocol, ImplicitAnimationParamType type);
-    void ApplyTimingProtocol(const std::shared_ptr<RSAnimation>& animation) const;
-    ImplicitAnimationParamType animationType_ { ImplicitAnimationParamType::INVALID };
+  explicit RSImplicitAnimationParam(
+      const RSAnimationTimingProtocol &timingProtocol,
+      ImplicitAnimationParamType type);
+  void ApplyTimingProtocol(const std::shared_ptr<RSAnimation> &animation) const;
+  ImplicitAnimationParamType animationType_{
+      ImplicitAnimationParamType::INVALID};
 
 private:
-    RSAnimationTimingProtocol timingProtocol_;
+  RSAnimationTimingProtocol timingProtocol_;
 };
 
 class RSImplicitCancelAnimationParam : public RSImplicitAnimationParam {
 public:
-    RSImplicitCancelAnimationParam(const RSAnimationTimingProtocol& timingProtocol);
+  RSImplicitCancelAnimationParam(
+      const RSAnimationTimingProtocol &timingProtocol);
 
-    ~RSImplicitCancelAnimationParam() override = default;
+  ~RSImplicitCancelAnimationParam() override = default;
 
-    void AddPropertyToPendingSyncList(const std::shared_ptr<RSPropertyBase>& property);
-    void SyncProperties();
+  void
+  AddPropertyToPendingSyncList(const std::shared_ptr<RSPropertyBase> &property);
+  void SyncProperties();
 
-    std::shared_ptr<RSAnimation> CreateEmptyAnimation(std::shared_ptr<RSPropertyBase> property,
-        const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue) const;
+  std::shared_ptr<RSAnimation>
+  CreateEmptyAnimation(std::shared_ptr<RSPropertyBase> property,
+                       const std::shared_ptr<RSPropertyBase> &startValue,
+                       const std::shared_ptr<RSPropertyBase> &endValue) const;
 
 private:
-    void ExecuteSyncPropertiesTask(
-        RSNodeGetShowingPropertiesAndCancelAnimation::PropertiesMap&& propertiesMap, bool isRenderService);
-    std::vector<std::shared_ptr<RSPropertyBase>> pendingSyncList_;
+  void ExecuteSyncPropertiesTask(
+      RSNodeGetShowingPropertiesAndCancelAnimation::PropertiesMap
+          &&propertiesMap,
+      bool isRenderService);
+  std::vector<std::shared_ptr<RSPropertyBase>> pendingSyncList_;
 };
 
 class RSImplicitCurveAnimationParam : public RSImplicitAnimationParam {
 public:
-    RSImplicitCurveAnimationParam(
-        const RSAnimationTimingProtocol& timingProtocol, const RSAnimationTimingCurve& timingCurve);
+  RSImplicitCurveAnimationParam(const RSAnimationTimingProtocol &timingProtocol,
+                                const RSAnimationTimingCurve &timingCurve);
 
-    ~RSImplicitCurveAnimationParam() override = default;
+  ~RSImplicitCurveAnimationParam() override = default;
 
-    std::shared_ptr<RSAnimation> CreateAnimation(std::shared_ptr<RSPropertyBase> property,
-        const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue) const;
+  std::shared_ptr<RSAnimation>
+  CreateAnimation(std::shared_ptr<RSPropertyBase> property,
+                  const std::shared_ptr<RSPropertyBase> &startValue,
+                  const std::shared_ptr<RSPropertyBase> &endValue) const;
 
 private:
-    RSAnimationTimingCurve timingCurve_;
+  RSAnimationTimingCurve timingCurve_;
 };
 
 class RSImplicitKeyframeAnimationParam : public RSImplicitAnimationParam {
 public:
-    RSImplicitKeyframeAnimationParam(
-        const RSAnimationTimingProtocol& timingProtocol, const RSAnimationTimingCurve& timingCurve,
-        float fraction, int duration);
+  RSImplicitKeyframeAnimationParam(
+      const RSAnimationTimingProtocol &timingProtocol,
+      const RSAnimationTimingCurve &timingCurve, float fraction, int duration);
 
-    ~RSImplicitKeyframeAnimationParam() override = default;
+  ~RSImplicitKeyframeAnimationParam() override = default;
 
-    std::shared_ptr<RSAnimation> CreateAnimation(
-        std::shared_ptr<RSPropertyBase> property, const bool& isCreateDurationKeyframe, const int& startDuration,
-        const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue) const;
+  std::shared_ptr<RSAnimation>
+  CreateAnimation(std::shared_ptr<RSPropertyBase> property,
+                  const bool &isCreateDurationKeyframe,
+                  const int &startDuration,
+                  const std::shared_ptr<RSPropertyBase> &startValue,
+                  const std::shared_ptr<RSPropertyBase> &endValue) const;
 
-    void AddKeyframe(std::shared_ptr<RSAnimation>& animation, const std::shared_ptr<RSPropertyBase>& startValue,
-        const std::shared_ptr<RSPropertyBase>& endValue) const;
+  void AddKeyframe(std::shared_ptr<RSAnimation> &animation,
+                   const std::shared_ptr<RSPropertyBase> &startValue,
+                   const std::shared_ptr<RSPropertyBase> &endValue) const;
 
-    void AddKeyframe(std::shared_ptr<RSAnimation>& animation, const int startDuration,
-        const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue) const;
+  void AddKeyframe(std::shared_ptr<RSAnimation> &animation,
+                   const int startDuration,
+                   const std::shared_ptr<RSPropertyBase> &startValue,
+                   const std::shared_ptr<RSPropertyBase> &endValue) const;
 
 private:
-    RSAnimationTimingCurve timingCurve_;
-    float fraction_;
-    int duration_;
+  RSAnimationTimingCurve timingCurve_;
+  float fraction_;
+  int duration_;
 };
 
 class RSImplicitPathAnimationParam : public RSImplicitAnimationParam {
 public:
-    RSImplicitPathAnimationParam(const RSAnimationTimingProtocol& timingProtocol,
-        const RSAnimationTimingCurve& timingCurve, const std::shared_ptr<RSMotionPathOption>& motionPathOption);
+  RSImplicitPathAnimationParam(
+      const RSAnimationTimingProtocol &timingProtocol,
+      const RSAnimationTimingCurve &timingCurve,
+      const std::shared_ptr<RSMotionPathOption> &motionPathOption);
 
-    ~RSImplicitPathAnimationParam() override = default;
+  ~RSImplicitPathAnimationParam() override = default;
 
-    std::shared_ptr<RSAnimation> CreateAnimation(std::shared_ptr<RSPropertyBase> property,
-        const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue) const;
+  std::shared_ptr<RSAnimation>
+  CreateAnimation(std::shared_ptr<RSPropertyBase> property,
+                  const std::shared_ptr<RSPropertyBase> &startValue,
+                  const std::shared_ptr<RSPropertyBase> &endValue) const;
 
 private:
-    RSAnimationTimingCurve timingCurve_;
-    std::shared_ptr<RSMotionPathOption> motionPathOption_;
+  RSAnimationTimingCurve timingCurve_;
+  std::shared_ptr<RSMotionPathOption> motionPathOption_;
 };
 
 class RSImplicitSpringAnimationParam : public RSImplicitAnimationParam {
 public:
-    RSImplicitSpringAnimationParam(
-        const RSAnimationTimingProtocol& timingProtocol, const RSAnimationTimingCurve& timingCurve);
-    ~RSImplicitSpringAnimationParam() override = default;
+  RSImplicitSpringAnimationParam(
+      const RSAnimationTimingProtocol &timingProtocol,
+      const RSAnimationTimingCurve &timingCurve);
+  ~RSImplicitSpringAnimationParam() override = default;
 
-    std::shared_ptr<RSAnimation> CreateAnimation(std::shared_ptr<RSPropertyBase> property,
-        const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue) const;
+  std::shared_ptr<RSAnimation>
+  CreateAnimation(std::shared_ptr<RSPropertyBase> property,
+                  const std::shared_ptr<RSPropertyBase> &startValue,
+                  const std::shared_ptr<RSPropertyBase> &endValue) const;
 
 private:
-    RSAnimationTimingCurve timingCurve_;
+  RSAnimationTimingCurve timingCurve_;
 };
 
-class RSImplicitInterpolatingSpringAnimationParam : public RSImplicitAnimationParam {
+class RSImplicitInterpolatingSpringAnimationParam
+    : public RSImplicitAnimationParam {
 public:
-    RSImplicitInterpolatingSpringAnimationParam(
-        const RSAnimationTimingProtocol& timingProtocol, const RSAnimationTimingCurve& timingCurve);
-    ~RSImplicitInterpolatingSpringAnimationParam() override = default;
+  RSImplicitInterpolatingSpringAnimationParam(
+      const RSAnimationTimingProtocol &timingProtocol,
+      const RSAnimationTimingCurve &timingCurve);
+  ~RSImplicitInterpolatingSpringAnimationParam() override = default;
 
-    std::shared_ptr<RSAnimation> CreateAnimation(std::shared_ptr<RSPropertyBase> property,
-        const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue) const;
+  std::shared_ptr<RSAnimation>
+  CreateAnimation(std::shared_ptr<RSPropertyBase> property,
+                  const std::shared_ptr<RSPropertyBase> &startValue,
+                  const std::shared_ptr<RSPropertyBase> &endValue) const;
 
 private:
-    RSAnimationTimingCurve timingCurve_;
+  RSAnimationTimingCurve timingCurve_;
 };
 
 class RSImplicitTransitionParam : public RSImplicitAnimationParam {
 public:
-    RSImplicitTransitionParam(const RSAnimationTimingProtocol& timingProtocol,
-        const RSAnimationTimingCurve& timingCurve, const std::shared_ptr<const RSTransitionEffect>& effect,
-        bool isTransitionIn);
-    ~RSImplicitTransitionParam() override = default;
+  RSImplicitTransitionParam(
+      const RSAnimationTimingProtocol &timingProtocol,
+      const RSAnimationTimingCurve &timingCurve,
+      const std::shared_ptr<const RSTransitionEffect> &effect,
+      bool isTransitionIn);
+  ~RSImplicitTransitionParam() override = default;
 
-    std::shared_ptr<RSAnimation> CreateAnimation();
+  std::shared_ptr<RSAnimation> CreateAnimation();
 
-    std::shared_ptr<RSAnimation> CreateAnimation(const std::shared_ptr<RSPropertyBase>& property,
-        const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue);
+  std::shared_ptr<RSAnimation>
+  CreateAnimation(const std::shared_ptr<RSPropertyBase> &property,
+                  const std::shared_ptr<RSPropertyBase> &startValue,
+                  const std::shared_ptr<RSPropertyBase> &endValue);
 
 private:
-    RSAnimationTimingCurve timingCurve_;
+  RSAnimationTimingCurve timingCurve_;
 
-    bool isTransitionIn_;
-    std::shared_ptr<RSTransition> transition_;
-    const std::shared_ptr<const RSTransitionEffect> effect_;
+  bool isTransitionIn_;
+  std::shared_ptr<RSTransition> transition_;
+  const std::shared_ptr<const RSTransitionEffect> effect_;
 };
 } // namespace Rosen
 } // namespace OHOS

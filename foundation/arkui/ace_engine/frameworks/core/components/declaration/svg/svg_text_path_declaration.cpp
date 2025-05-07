@@ -23,49 +23,51 @@ namespace OHOS::Ace {
 
 using namespace Framework;
 
-void SvgTextPathDeclaration::InitSpecialized()
-{
-    AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_TEXT_PATH_ATTR);
+void SvgTextPathDeclaration::InitSpecialized() {
+  AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_TEXT_PATH_ATTR);
 }
 
-void SvgTextPathDeclaration::InitializeStyle()
-{
-    // self attribute must be initialized first. Otherwise, may be initialized as a base attribute.
-    MaybeResetAttribute<SvgTextPathAttribute>(AttributeTag::SPECIALIZED_ATTR);
+void SvgTextPathDeclaration::InitializeStyle() {
+  // self attribute must be initialized first. Otherwise, may be initialized as
+  // a base attribute.
+  MaybeResetAttribute<SvgTextPathAttribute>(AttributeTag::SPECIALIZED_ATTR);
 }
 
-bool SvgTextPathDeclaration::SetSpecializedAttr(const std::pair<std::string, std::string>& attr)
-{
-    return SetSpecializedValue(attr);
+bool SvgTextPathDeclaration::SetSpecializedAttr(
+    const std::pair<std::string, std::string> &attr) {
+  return SetSpecializedValue(attr);
 }
 
-bool SvgTextPathDeclaration::SetSpecializedStyle(const std::pair<std::string, std::string>& style)
-{
-    return SetSpecializedValue(style);
+bool SvgTextPathDeclaration::SetSpecializedStyle(
+    const std::pair<std::string, std::string> &style) {
+  return SetSpecializedValue(style);
 }
 
-bool SvgTextPathDeclaration::SetSpecializedValue(const std::pair<std::string, std::string>& attr)
-{
-    static const LinearMapNode<void (*)(const std::string&, SvgTextPathDeclaration&)> attrs[] = {
-        { DOM_SVG_ATTR_PATH,
-            [](const std::string& val, SvgTextPathDeclaration& declaration) {
-                declaration.SetPath(val);
-            } },
-        { DOM_SVG_START_OFFSET,
-            [](const std::string& val, SvgTextPathDeclaration& declaration) {
-                declaration.SetStartOffset(declaration.ParseDimension(val));
-            } },
-        { DOM_VALUE,
-            [](const std::string& val, SvgTextPathDeclaration& declaration) {
-                declaration.SetTextData(val);
-            } },
-    };
-    auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
-    if (attrIter != -1) {
-        attrs[attrIter].value(attr.second, *this);
-        return true;
-    }
-    return SetPresentationAttr(attr);
+bool SvgTextPathDeclaration::SetSpecializedValue(
+    const std::pair<std::string, std::string> &attr) {
+  static const LinearMapNode<void (*)(const std::string &,
+                                      SvgTextPathDeclaration &)>
+      attrs[] = {
+          {DOM_SVG_ATTR_PATH,
+           [](const std::string &val, SvgTextPathDeclaration &declaration) {
+             declaration.SetPath(val);
+           }},
+          {DOM_SVG_START_OFFSET,
+           [](const std::string &val, SvgTextPathDeclaration &declaration) {
+             declaration.SetStartOffset(declaration.ParseDimension(val));
+           }},
+          {DOM_VALUE,
+           [](const std::string &val, SvgTextPathDeclaration &declaration) {
+             declaration.SetTextData(val);
+           }},
+      };
+  auto attrIter =
+      BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
+  if (attrIter != -1) {
+    attrs[attrIter].value(attr.second, *this);
+    return true;
+  }
+  return SetPresentationAttr(attr);
 }
 
 } // namespace OHOS::Ace

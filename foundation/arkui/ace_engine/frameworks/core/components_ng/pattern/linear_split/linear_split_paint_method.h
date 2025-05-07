@@ -25,23 +25,25 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT LinearSplitPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(LinearSplitPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(LinearSplitPaintMethod, NodePaintMethod)
 public:
-    LinearSplitPaintMethod(std::vector<OffsetF> childrenOffset, float splitLength, SplitType splitType)
-        : childrenOffset_(std::move(childrenOffset)), splitLength_(splitLength), splitType_(splitType)
-    {}
-    ~LinearSplitPaintMethod() override = default;
+  LinearSplitPaintMethod(std::vector<OffsetF> childrenOffset, float splitLength,
+                         SplitType splitType)
+      : childrenOffset_(std::move(childrenOffset)), splitLength_(splitLength),
+        splitType_(splitType) {}
+  ~LinearSplitPaintMethod() override = default;
 
-    CanvasDrawFunction GetContentDrawFunction(PaintWrapper* paintWrapper) override;
+  CanvasDrawFunction
+  GetContentDrawFunction(PaintWrapper *paintWrapper) override;
 
 private:
-    void PaintContent(RSCanvas& canvas);
+  void PaintContent(RSCanvas &canvas);
 
-    std::vector<OffsetF> childrenOffset_;
-    float splitLength_ = 0.0f;
-    SplitType splitType_;
+  std::vector<OffsetF> childrenOffset_;
+  float splitLength_ = 0.0f;
+  SplitType splitType_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(LinearSplitPaintMethod);
+  ACE_DISALLOW_COPY_AND_MOVE(LinearSplitPaintMethod);
 };
 } // namespace OHOS::Ace::NG
 

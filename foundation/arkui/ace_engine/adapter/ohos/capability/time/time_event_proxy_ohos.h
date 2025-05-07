@@ -37,31 +37,31 @@ using EventFwk::CommonEventSubscriber;
  */
 class TimeEventSubscriber : public CommonEventSubscriber {
 public:
-    explicit TimeEventSubscriber(const CommonEventSubscribeInfo& subscribeInfo) : CommonEventSubscriber(subscribeInfo)
-    {}
-    void OnReceiveEvent(const CommonEventData& data) override;
+  explicit TimeEventSubscriber(const CommonEventSubscribeInfo &subscribeInfo)
+      : CommonEventSubscriber(subscribeInfo) {}
+  void OnReceiveEvent(const CommonEventData &data) override;
 };
 
 class TimeEventProxyOhos : public TimeEventProxy {
 public:
-    TimeEventProxyOhos();
-    ~TimeEventProxyOhos() override;
+  TimeEventProxyOhos();
+  ~TimeEventProxyOhos() override;
 
-    void Register(const WeakPtr<TimeChangeListener>& listener) override;
+  void Register(const WeakPtr<TimeChangeListener> &listener) override;
 
-    void OnTimeChange() override;
+  void OnTimeChange() override;
 
 private:
-    /**
-     * @brief A set of time change listeners paired with their Container IDs.
-     * 
-     * Need to switch to the correct container ID before notifying the listener.
-     */
-    std::set<std::pair<WeakPtr<TimeChangeListener>, int32_t>> listeners_;
+  /**
+   * @brief A set of time change listeners paired with their Container IDs.
+   *
+   * Need to switch to the correct container ID before notifying the listener.
+   */
+  std::set<std::pair<WeakPtr<TimeChangeListener>, int32_t>> listeners_;
 
-    std::shared_ptr<TimeEventSubscriber> eventFwkSubscriber_;
+  std::shared_ptr<TimeEventSubscriber> eventFwkSubscriber_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(TimeEventProxyOhos);
+  ACE_DISALLOW_COPY_AND_MOVE(TimeEventProxyOhos);
 };
 } // namespace OHOS::Ace
 

@@ -24,89 +24,61 @@
 namespace OHOS::Ace {
 
 struct StepperLabels {
-    std::string leftLabel;
-    std::string rightLabel;
-    std::string initialStatus;
+  std::string leftLabel;
+  std::string rightLabel;
+  std::string initialStatus;
 };
 
 class ACE_EXPORT StepperItemComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(StepperItemComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(StepperItemComponent, SoleChildComponent);
 
 public:
-    explicit StepperItemComponent(const RefPtr<Component>& child) : SoleChildComponent(child) {}
-    ~StepperItemComponent() override = default;
-    static RefPtr<StepperItemComponent> GetStepperItem(const RefPtr<Component>& component);
+  explicit StepperItemComponent(const RefPtr<Component> &child)
+      : SoleChildComponent(child) {}
+  ~StepperItemComponent() override = default;
+  static RefPtr<StepperItemComponent>
+  GetStepperItem(const RefPtr<Component> &component);
 
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void SetIndex(int32_t index)
-    {
-        index_ = index;
-    }
+  void SetIndex(int32_t index) { index_ = index; }
 
-    int32_t GetIndex() const
-    {
-        return index_;
-    }
+  int32_t GetIndex() const { return index_; }
 
-    void SetFocusAnimationColor(const Color& color)
-    {
-        focusAnimationColor_ = color;
-    }
+  void SetFocusAnimationColor(const Color &color) {
+    focusAnimationColor_ = color;
+  }
 
-    const Color& GetFocusAnimationColor() const
-    {
-        return focusAnimationColor_;
-    }
+  const Color &GetFocusAnimationColor() const { return focusAnimationColor_; }
 
-    void SetAppearEventId(const EventMarker& appearEventId)
-    {
-        appearEventId_ = appearEventId;
-    }
+  void SetAppearEventId(const EventMarker &appearEventId) {
+    appearEventId_ = appearEventId;
+  }
 
-    const EventMarker& GetAppearEventId() const
-    {
-        return appearEventId_;
-    }
+  const EventMarker &GetAppearEventId() const { return appearEventId_; }
 
-    void SetDisappearEventId(const EventMarker& disappearEventId)
-    {
-        disappearEventId_ = disappearEventId;
-    }
+  void SetDisappearEventId(const EventMarker &disappearEventId) {
+    disappearEventId_ = disappearEventId;
+  }
 
-    const EventMarker& GetDisappearEventId() const
-    {
-        return disappearEventId_;
-    }
+  const EventMarker &GetDisappearEventId() const { return disappearEventId_; }
 
-    void SetTextStyle(const TextStyle& textStyle)
-    {
-        textStyle_ = textStyle;
-    }
+  void SetTextStyle(const TextStyle &textStyle) { textStyle_ = textStyle; }
 
-    const TextStyle& GetTextStyle() const
-    {
-        return textStyle_;
-    }
+  const TextStyle &GetTextStyle() const { return textStyle_; }
 
-    void SetLabel(const StepperLabels& label)
-    {
-        label_ = label;
-    }
+  void SetLabel(const StepperLabels &label) { label_ = label; }
 
-    const StepperLabels& GetLabel() const
-    {
-        return label_;
-    }
+  const StepperLabels &GetLabel() const { return label_; }
 
 private:
-    int32_t index_ = -1;
-    TextStyle textStyle_;
-    StepperLabels label_;
-    Color focusAnimationColor_ = Color::WHITE;
-    EventMarker appearEventId_;
-    EventMarker disappearEventId_;
+  int32_t index_ = -1;
+  TextStyle textStyle_;
+  StepperLabels label_;
+  Color focusAnimationColor_ = Color::WHITE;
+  EventMarker appearEventId_;
+  EventMarker disappearEventId_;
 };
 
 } // namespace OHOS::Ace

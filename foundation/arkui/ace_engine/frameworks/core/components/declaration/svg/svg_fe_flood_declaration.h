@@ -21,45 +21,46 @@
 namespace OHOS::Ace {
 
 struct SvgFeFloodAttribute : SvgFeAttribute {
-    Color floodColor = Color::BLACK;
-    double floodOpacity = 1.0;
+  Color floodColor = Color::BLACK;
+  double floodOpacity = 1.0;
 };
 
 class SvgFeFloodDeclaration : public SvgFeDeclaration {
-    DECLARE_ACE_TYPE(SvgFeFloodDeclaration, SvgFeDeclaration);
+  DECLARE_ACE_TYPE(SvgFeFloodDeclaration, SvgFeDeclaration);
 
 public:
-    SvgFeFloodDeclaration() = default;
-    ~SvgFeFloodDeclaration() override = default;
-    void InitializeStyle() override;
+  SvgFeFloodDeclaration() = default;
+  ~SvgFeFloodDeclaration() override = default;
+  void InitializeStyle() override;
 
-    void SetFloodColor(const Color& floodColor)
-    {
-        auto& attribute = MaybeResetAttribute<SvgFeFloodAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.floodColor = floodColor;
-    }
+  void SetFloodColor(const Color &floodColor) {
+    auto &attribute = MaybeResetAttribute<SvgFeFloodAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.floodColor = floodColor;
+  }
 
-    void SetFloodOpacity(const double& floodOpacity)
-    {
-        auto& attribute = MaybeResetAttribute<SvgFeFloodAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.floodOpacity = floodOpacity;
-    }
+  void SetFloodOpacity(const double &floodOpacity) {
+    auto &attribute = MaybeResetAttribute<SvgFeFloodAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.floodOpacity = floodOpacity;
+  }
 
-    const Color& GetFloodColor() const
-    {
-        auto& attribute = static_cast<SvgFeFloodAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.floodColor;
-    }
+  const Color &GetFloodColor() const {
+    auto &attribute = static_cast<SvgFeFloodAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.floodColor;
+  }
 
-    double GetFloodOpacity() const
-    {
-        auto& attribute = static_cast<SvgFeFloodAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.floodOpacity;
-    }
+  double GetFloodOpacity() const {
+    auto &attribute = static_cast<SvgFeFloodAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.floodOpacity;
+  }
 
 protected:
-    void InitSpecialized() override;
-    bool SetSpecializedValue(const std::pair<std::string, std::string>& attr) override;
+  void InitSpecialized() override;
+  bool
+  SetSpecializedValue(const std::pair<std::string, std::string> &attr) override;
 };
 
 } // namespace OHOS::Ace

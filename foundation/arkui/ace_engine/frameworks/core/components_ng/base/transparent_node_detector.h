@@ -22,16 +22,18 @@
 namespace OHOS::Ace::NG {
 class TransparentNodeDetector {
 public:
-    static constexpr uint8_t MAX_DETECT_COUNT = 2;
+  static constexpr uint8_t MAX_DETECT_COUNT = 2;
 
-    static TransparentNodeDetector& GetInstance();
-    void PostCheckNodeTransparentTask(const RefPtr<FrameNode>& node, uint8_t detectCount = MAX_DETECT_COUNT);
+  static TransparentNodeDetector &GetInstance();
+  void PostCheckNodeTransparentTask(const RefPtr<FrameNode> &node,
+                                    uint8_t detectCount = MAX_DETECT_COUNT);
+
 private:
-    TransparentNodeDetector() = default;
-    ~TransparentNodeDetector() = default;
-    TransparentNodeDetector(const TransparentNodeDetector& instance) = delete;
-    const TransparentNodeDetector& operator = (const TransparentNodeDetector& instance) = delete;
+  TransparentNodeDetector() = default;
+  ~TransparentNodeDetector() = default;
+  TransparentNodeDetector(const TransparentNodeDetector &instance) = delete;
+  const TransparentNodeDetector &
+  operator=(const TransparentNodeDetector &instance) = delete;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_TRANSPARENT_NODE_DETECTOR_H
-

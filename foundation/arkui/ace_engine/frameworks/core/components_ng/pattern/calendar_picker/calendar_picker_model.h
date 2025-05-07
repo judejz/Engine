@@ -27,19 +27,20 @@
 namespace OHOS::Ace {
 class ACE_EXPORT CalendarPickerModel {
 public:
-    static CalendarPickerModel* GetInstance();
-    virtual ~CalendarPickerModel() = default;
+  static CalendarPickerModel *GetInstance();
+  virtual ~CalendarPickerModel() = default;
 
-    virtual void Create(const NG::CalendarSettingData& settingData) = 0;
-    virtual void SetEdgeAlign(const NG::CalendarEdgeAlign& alignType, const DimensionOffset& offset) = 0;
-    virtual void SetTextStyle(const NG::PickerTextStyle& textStyle) = 0;
-    virtual void SetOnChange(NG::SelectedChangeEvent&& onChange) = 0;
-    virtual void SetChangeEvent(NG::SelectedChangeEvent&& onChange) = 0;
-    virtual void SetPadding(const NG::PaddingProperty& padding) = 0;
+  virtual void Create(const NG::CalendarSettingData &settingData) = 0;
+  virtual void SetEdgeAlign(const NG::CalendarEdgeAlign &alignType,
+                            const DimensionOffset &offset) = 0;
+  virtual void SetTextStyle(const NG::PickerTextStyle &textStyle) = 0;
+  virtual void SetOnChange(NG::SelectedChangeEvent &&onChange) = 0;
+  virtual void SetChangeEvent(NG::SelectedChangeEvent &&onChange) = 0;
+  virtual void SetPadding(const NG::PaddingProperty &padding) = 0;
 
 private:
-    static std::unique_ptr<CalendarPickerModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<CalendarPickerModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

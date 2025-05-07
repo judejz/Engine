@@ -13,35 +13,35 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "placeholder_run.h"
 #include "text_style.h"
+#include "gtest/gtest.h"
 
 using namespace rosen;
 using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS {
-class OH_Drawing_PlaceHolderTest : public testing::Test {
-};
+class OH_Drawing_PlaceHolderTest : public testing::Test {};
 
 /*
  * @tc.name: OH_Drawing_PlaceHolderTest001
  * @tc.desc: test for creating PlaceHolder
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_PlaceHolderTest, OH_Drawing_PlaceHolderTest001, TestSize.Level1)
-{
-    double width = 10.0;
-    double height = 5.0;
-    PlaceholderAlignment holderAlignment(PlaceholderAlignment::BASELINE);
-    TextBaseline textBaseLine(TextBaseline::ALPHABETIC);
-    double baseLineOffset = 0.0;
-    PlaceholderRun holder(width, height, holderAlignment, textBaseLine, baseLineOffset);
-    EXPECT_EQ(holder.width_, width);
-    EXPECT_EQ(holder.height_, height);
-    EXPECT_EQ(holder.placeholderalignment_, holderAlignment);
-    EXPECT_EQ(holder.textbaseline_, textBaseLine);
-    EXPECT_EQ(holder.baselineOffset_, baseLineOffset);
+HWTEST_F(OH_Drawing_PlaceHolderTest, OH_Drawing_PlaceHolderTest001,
+         TestSize.Level1) {
+  double width = 10.0;
+  double height = 5.0;
+  PlaceholderAlignment holderAlignment(PlaceholderAlignment::BASELINE);
+  TextBaseline textBaseLine(TextBaseline::ALPHABETIC);
+  double baseLineOffset = 0.0;
+  PlaceholderRun holder(width, height, holderAlignment, textBaseLine,
+                        baseLineOffset);
+  EXPECT_EQ(holder.width_, width);
+  EXPECT_EQ(holder.height_, height);
+  EXPECT_EQ(holder.placeholderalignment_, holderAlignment);
+  EXPECT_EQ(holder.textbaseline_, textBaseLine);
+  EXPECT_EQ(holder.baselineOffset_, baseLineOffset);
 }
-}
+} // namespace OHOS

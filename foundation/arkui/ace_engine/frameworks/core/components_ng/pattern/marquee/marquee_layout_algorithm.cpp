@@ -31,59 +31,68 @@ namespace {
 constexpr double MULTIPLE = 2.0;
 } // namespace
 
-void MarqueeLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
-{
-    const auto& layoutConstraint = layoutWrapper->GetLayoutProperty()->GetLayoutConstraint();
-    const auto& maxSize = layoutConstraint->maxSize;
-    const auto& padding = layoutWrapper->GetLayoutProperty()->CreatePaddingAndBorder();
-    auto child = layoutWrapper->GetAllChildrenWithBuild().front();
-    LayoutConstraintF textLayoutConstraint;
-    textLayoutConstraint.UpdateMaxSizeWithCheck(SizeF(Infinity<float>(), maxSize.Height()));
-    // use marquee constrain size as text child max constrain size
-    if (layoutConstraint->selfIdealSize.Height().has_value()) {
-        textLayoutConstraint.selfIdealSize.SetHeight(layoutConstraint->selfIdealSize.Height().value());
+void MarqueeLayoutAlgorithm::Measure(LayoutWrapper *layoutWrapper) {
+  const auto &layoutConstraint =
+      layoutWrapper->GetLayoutProperty()->GetLayoutConstraint();
+  const auto &maxSize = layoutConstraint->maxSize;
+  const auto &padding =
+      layoutWrapper->GetLayoutProperty()->CreatePaddingAndBorder();
+  auto child = layoutWrapper->GetAllChildrenWithBuild().front();
+  LayoutConstraintF textLayoutConstraint;
+  textLayoutConstraint.UpdateMaxSizeWithCheck(
+      SizeF(Infinity<float>(), maxSize.Height()));
+  // use marquee constrain size as text child max constrain size
+  if (layoutConstraint->selfIdealSize.Height().has_value()) {
+    textLayoutConstraint.selfIdealSize.SetHeight(
+        layoutConstraint->selfIdealSize.Height().value());
+  }
+  // measure text, and add marquee padding to text child
+  PaddingProperty textPadding;
+  textPadding.left = CalcLength(padding.left.value());
+  textPadding.right = CalcLength(padding.right.value());
+  textPadding.top = CalcLength(padding.top.value());
+  textPadding.bottom = CalcLength(padding.bottom.value());
+  child->GetLayoutProperty()->UpdatePadding(textPadding);
+  child->Measure(textLayoutConstraint);
+  // measure marquee self, and update marquee padding to zero
+  layoutWrapper->GetGeometryNode()->UpdatePaddingWithBorder(
+      {0.0, 0.0, 0.0, 0.0});
+  OptionalSizeF frameSize;
+  do {
+    // use idea size first if it is valid.
+    frameSize.UpdateSizeWithCheck(layoutConstraint->selfIdealSize);
+    if (frameSize.IsValid()) {
+      break;
     }
-    // measure text, and add marquee padding to text child
-    PaddingProperty textPadding;
-    textPadding.left = CalcLength(padding.left.value());
-    textPadding.right = CalcLength(padding.right.value());
-    textPadding.top = CalcLength(padding.top.value());
-    textPadding.bottom = CalcLength(padding.bottom.value());
-    child->GetLayoutProperty()->UpdatePadding(textPadding);
-    child->Measure(textLayoutConstraint);
-    // measure marquee self, and update marquee padding to zero
-    layoutWrapper->GetGeometryNode()->UpdatePaddingWithBorder({ 0.0, 0.0, 0.0, 0.0 });
-    OptionalSizeF frameSize;
-    do {
-        // use idea size first if it is valid.
-        frameSize.UpdateSizeWithCheck(layoutConstraint->selfIdealSize);
-        if (frameSize.IsValid()) {
-            break;
-        }
-        // don't set marquee's height, and use text child's height
-        frameSize.UpdateIllegalSizeWithCheck(layoutConstraint->parentIdealSize);
-        frameSize.UpdateIllegalSizeWithCheck(layoutConstraint->percentReference);
-        auto childFrame = child->GetGeometryNode()->GetMarginFrameSize();
-        frameSize.Constrain(SizeF { 0.0f, 0.0f }, SizeF { maxSize.Width(), childFrame.Height() });
-        break;
-    } while (false);
-    layoutWrapper->GetGeometryNode()->SetFrameSize(frameSize.ConvertToSizeT());
+    // don't set marquee's height, and use text child's height
+    frameSize.UpdateIllegalSizeWithCheck(layoutConstraint->parentIdealSize);
+    frameSize.UpdateIllegalSizeWithCheck(layoutConstraint->percentReference);
+    auto childFrame = child->GetGeometryNode()->GetMarginFrameSize();
+    frameSize.Constrain(SizeF{0.0f, 0.0f},
+                        SizeF{maxSize.Width(), childFrame.Height()});
+    break;
+  } while (false);
+  layoutWrapper->GetGeometryNode()->SetFrameSize(frameSize.ConvertToSizeT());
 }
 
-void MarqueeLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
-{
-    auto frameSize = layoutWrapper->GetGeometryNode()->GetFrameSize();
-    auto child = layoutWrapper->GetAllChildrenWithBuild().front();
-    // init align center left, and get user defined alignment
-    auto align = Alignment::CENTER_LEFT;
-    if (layoutWrapper->GetLayoutProperty()->GetPositionProperty()) {
-        align = layoutWrapper->GetLayoutProperty()->GetPositionProperty()->GetAlignment().value_or(align);
-    }
-    OffsetF translate;
-    translate.SetX((1.0 + align.GetHorizontal()) *
-                   (frameSize.Width() - child->GetGeometryNode()->GetMarginFrameSize().Width()) / MULTIPLE);
-    translate.SetY(0.0f);
-    child->GetGeometryNode()->SetMarginFrameOffset(translate);
-    child->Layout();
+void MarqueeLayoutAlgorithm::Layout(LayoutWrapper *layoutWrapper) {
+  auto frameSize = layoutWrapper->GetGeometryNode()->GetFrameSize();
+  auto child = layoutWrapper->GetAllChildrenWithBuild().front();
+  // init align center left, and get user defined alignment
+  auto align = Alignment::CENTER_LEFT;
+  if (layoutWrapper->GetLayoutProperty()->GetPositionProperty()) {
+    align = layoutWrapper->GetLayoutProperty()
+                ->GetPositionProperty()
+                ->GetAlignment()
+                .value_or(align);
+  }
+  OffsetF translate;
+  translate.SetX((1.0 + align.GetHorizontal()) *
+                 (frameSize.Width() -
+                  child->GetGeometryNode()->GetMarginFrameSize().Width()) /
+                 MULTIPLE);
+  translate.SetY(0.0f);
+  child->GetGeometryNode()->SetMarginFrameOffset(translate);
+  child->Layout();
 }
 } // namespace OHOS::Ace::NG

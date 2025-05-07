@@ -18,37 +18,43 @@
 
 namespace OHOS {
 namespace Rosen {
-int RSSurfaceCaptureCallbackStub::OnRemoteRequest(
-    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
-{
-    if (!securityManager_.IsInterfaceCodeAccessible(code)) {
-        RS_LOGE("RSSurfaceCaptureCallbackStub::OnRemoteRequest no permission to access codeID=%{public}u.", code);
-        return ERR_INVALID_STATE;
-    }
+int RSSurfaceCaptureCallbackStub::OnRemoteRequest(uint32_t code,
+                                                  MessageParcel &data,
+                                                  MessageParcel &reply,
+                                                  MessageOption &option) {
+  if (!securityManager_.IsInterfaceCodeAccessible(code)) {
+    RS_LOGE("RSSurfaceCaptureCallbackStub::OnRemoteRequest no permission to "
+            "access codeID=%{public}u.",
+            code);
+    return ERR_INVALID_STATE;
+  }
 
-    auto token = data.ReadInterfaceToken();
-    if (token != RSISurfaceCaptureCallback::GetDescriptor()) {
-        ROSEN_LOGE("RSSurfaceCaptureCallbackStub: token ERR_INVALID_STATE");
-        return ERR_INVALID_STATE;
-    }
-    int ret = ERR_NONE;
-    switch (code) {
-        case static_cast<uint32_t>(RSISurfaceCaptureCallbackInterfaceCode::ON_SURFACE_CAPTURE): {
-            NodeId id = data.ReadUint64();
-            auto pixelmap = data.ReadParcelable<OHOS::Media::PixelMap>();
-            OnSurfaceCapture(id, pixelmap);
-            break;
-        }
-        default: {
-            ret = IPCObjectStub::OnRemoteRequest(code, data, reply, option);
-            break;
-        }
-    }
+  auto token = data.ReadInterfaceToken();
+  if (token != RSISurfaceCaptureCallback::GetDescriptor()) {
+    ROSEN_LOGE("RSSurfaceCaptureCallbackStub: token ERR_INVALID_STATE");
+    return ERR_INVALID_STATE;
+  }
+  int ret = ERR_NONE;
+  switch (code) {
+  case static_cast<uint32_t>(
+      RSISurfaceCaptureCallbackInterfaceCode::ON_SURFACE_CAPTURE): {
+    NodeId id = data.ReadUint64();
+    auto pixelmap = data.ReadParcelable<OHOS::Media::PixelMap>();
+    OnSurfaceCapture(id, pixelmap);
+    break;
+  }
+  default: {
+    ret = IPCObjectStub::OnRemoteRequest(code, data, reply, option);
+    break;
+  }
+  }
 
-    return ret;
+  return ret;
 }
 
-const RSInterfaceCodeSecurityManager RSSurfaceCaptureCallbackStub::securityManager_ = \
-    RSInterfaceCodeSecurityManager::CreateInstance<RSISurfaceCaptureCallbackInterfaceCodeAccessVerifier>();
+const RSInterfaceCodeSecurityManager
+    RSSurfaceCaptureCallbackStub::securityManager_ =
+        RSInterfaceCodeSecurityManager::CreateInstance<
+            RSISurfaceCaptureCallbackInterfaceCodeAccessVerifier>();
 } // namespace Rosen
 } // namespace OHOS

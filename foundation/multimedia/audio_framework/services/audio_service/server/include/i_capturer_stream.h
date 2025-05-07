@@ -16,29 +16,30 @@
 #ifndef I_CAPTURER_STREAM_H
 #define I_CAPTURER_STREAM_H
 
-#include "i_stream.h"
 #include "audio_info.h"
 #include "audio_stream_info.h"
+#include "i_stream.h"
 
 namespace OHOS {
 namespace AudioStandard {
 class IReadCallback {
 public:
-    virtual int32_t OnReadData(size_t length) = 0;
+  virtual int32_t OnReadData(size_t length) = 0;
 };
 
 class ICapturerStream : public IStream {
 public:
-    virtual ~ICapturerStream() = default;
-    virtual int32_t GetStreamFramesRead(uint64_t &framesRead) = 0;
-    virtual int32_t GetCurrentTimeStamp(uint64_t &timestamp) = 0;
-    virtual int32_t GetLatency(uint64_t &latency) = 0;
+  virtual ~ICapturerStream() = default;
+  virtual int32_t GetStreamFramesRead(uint64_t &framesRead) = 0;
+  virtual int32_t GetCurrentTimeStamp(uint64_t &timestamp) = 0;
+  virtual int32_t GetLatency(uint64_t &latency) = 0;
 
-    virtual void RegisterReadCallback(const std::weak_ptr<IReadCallback> &callback) = 0;
-    virtual int32_t GetMinimumBufferSize(size_t &minBufferSize) const = 0;
-    virtual void GetByteSizePerFrame(size_t &byteSizePerFrame) const = 0;
-    virtual void GetSpanSizePerFrame(size_t &spanSizeInFrame) const = 0;
-    virtual int32_t DropBuffer() = 0;
+  virtual void
+  RegisterReadCallback(const std::weak_ptr<IReadCallback> &callback) = 0;
+  virtual int32_t GetMinimumBufferSize(size_t &minBufferSize) const = 0;
+  virtual void GetByteSizePerFrame(size_t &byteSizePerFrame) const = 0;
+  virtual void GetSpanSizePerFrame(size_t &spanSizeInFrame) const = 0;
+  virtual int32_t DropBuffer() = 0;
 };
 } // namespace AudioStandard
 } // namespace OHOS

@@ -23,74 +23,74 @@
 namespace OHOS::NetStack::Socket {
 class TCPExtraOptions final : public ExtraOptionsBase {
 private:
-    class SocketLinger {
-    public:
-        SocketLinger();
+  class SocketLinger {
+  public:
+    SocketLinger();
 
-        ~SocketLinger() = default;
+    ~SocketLinger() = default;
 
-        void SetOn(bool on);
+    void SetOn(bool on);
 
-        void SetLinger(uint32_t linger);
+    void SetLinger(uint32_t linger);
 
-        [[nodiscard]] bool IsOn() const;
+    [[nodiscard]] bool IsOn() const;
 
-        [[nodiscard]] uint32_t GetLinger() const;
+    [[nodiscard]] uint32_t GetLinger() const;
 
-    private:
-        bool on_;
-        uint32_t linger_;
-    };
+  private:
+    bool on_;
+    uint32_t linger_;
+  };
 
 public:
-    TCPExtraOptions();
+  TCPExtraOptions();
 
-    ~TCPExtraOptions() = default;
+  ~TCPExtraOptions() = default;
 
-    void SetKeepAlive(bool keepAlive);
+  void SetKeepAlive(bool keepAlive);
 
-    void SetOOBInline(bool OOBInline);
+  void SetOOBInline(bool OOBInline);
 
-    void SetTCPNoDelay(bool TCPNoDelay);
+  void SetTCPNoDelay(bool TCPNoDelay);
 
-    [[nodiscard]] bool IsKeepAlive() const;
+  [[nodiscard]] bool IsKeepAlive() const;
 
-    [[nodiscard]] bool IsOOBInline() const;
+  [[nodiscard]] bool IsOOBInline() const;
 
-    [[nodiscard]] bool IsTCPNoDelay() const;
+  [[nodiscard]] bool IsTCPNoDelay() const;
 
-    [[nodiscard]] bool AlreadySetKeepAlive() const;
+  [[nodiscard]] bool AlreadySetKeepAlive() const;
 
-    void SetKeepAliveFlag(bool flag);
+  void SetKeepAliveFlag(bool flag);
 
-    [[nodiscard]] bool AlreadySetOobInline() const;
+  [[nodiscard]] bool AlreadySetOobInline() const;
 
-    void SetOobInlineFlag(bool flag);
+  void SetOobInlineFlag(bool flag);
 
-    [[nodiscard]] bool AlreadySetTcpNoDelay() const;
+  [[nodiscard]] bool AlreadySetTcpNoDelay() const;
 
-    void SetTcpNoDelayFlag(bool flag);
+  void SetTcpNoDelayFlag(bool flag);
 
-    [[nodiscard]] bool AlreadySetLinger() const;
+  [[nodiscard]] bool AlreadySetLinger() const;
 
-    void SetLingerFlag(bool flag);
+  void SetLingerFlag(bool flag);
 
-    SocketLinger socketLinger;
+  SocketLinger socketLinger;
 
 private:
-    bool keepAlive_;
+  bool keepAlive_;
 
-    bool OOBInline_;
+  bool OOBInline_;
 
-    bool TCPNoDelay_;
+  bool TCPNoDelay_;
 
-    bool keepAliveFlag_ = false;
+  bool keepAliveFlag_ = false;
 
-    bool oobInlineFlag_ = false;
+  bool oobInlineFlag_ = false;
 
-    bool tcpNoDelayFlag_ = false;
+  bool tcpNoDelayFlag_ = false;
 
-    bool lingerFlag_ = false;
+  bool lingerFlag_ = false;
 };
 } // namespace OHOS::NetStack::Socket
 

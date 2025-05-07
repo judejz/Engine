@@ -29,28 +29,33 @@
 namespace OHOS::Ace::V2 {
 
 class RosenRenderList : public RenderList {
-    DECLARE_ACE_TYPE(V2::RosenRenderList, RenderList);
+  DECLARE_ACE_TYPE(V2::RosenRenderList, RenderList);
 
 public:
-    RosenRenderList() = default;
-    ~RosenRenderList() override = default;
+  RosenRenderList() = default;
+  ~RosenRenderList() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Update(const RefPtr<Component> &component) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
-    void PaintSelectedZone(RenderContext& context);
-    void PaintItemZone(RenderContext& context, const RefPtr<RenderListItem>& item);
-    void PaintDivider(const std::shared_ptr<RSNode>& rsNode);
+  void PaintSelectedZone(RenderContext &context);
+  void PaintItemZone(RenderContext &context,
+                     const RefPtr<RenderListItem> &item);
+  void PaintDivider(const std::shared_ptr<RSNode> &rsNode);
 #ifndef USE_ROSEN_DRAWING
-    void DrawDividerOnNode(const std::shared_ptr<RSNode>& rsNode, const SkPaint& paint, bool isVertical,
-        double startCrossAxis, double mainAxis, double endCrossAxis);
+  void DrawDividerOnNode(const std::shared_ptr<RSNode> &rsNode,
+                         const SkPaint &paint, bool isVertical,
+                         double startCrossAxis, double mainAxis,
+                         double endCrossAxis);
 #else
-    void DrawDividerOnNode(const std::shared_ptr<RSNode>& rsNode, const RSPen& pen, bool isVertical,
-        double startCrossAxis, double mainAxis, double endCrossAxis);
+  void DrawDividerOnNode(const std::shared_ptr<RSNode> &rsNode,
+                         const RSPen &pen, bool isVertical,
+                         double startCrossAxis, double mainAxis,
+                         double endCrossAxis);
 #endif
-    RefPtr<RenderListItem> prevStickyItem_;
-    ACE_DISALLOW_COPY_AND_MOVE(RosenRenderList);
+  RefPtr<RenderListItem> prevStickyItem_;
+  ACE_DISALLOW_COPY_AND_MOVE(RosenRenderList);
 };
 
 } // namespace OHOS::Ace::V2

@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include <memory>
-#include "gtest/gtest.h"
 #include "limit_number.h"
+#include "gtest/gtest.h"
+#include <memory>
 
 #include "pipeline/rs_render_service_listener.h"
 #include "pipeline/rs_surface_render_node.h"
@@ -27,15 +27,14 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSRenderServiceListenerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
-void RSRenderServiceListenerTest::SetUpTestCase()
-{
-    RSTestUtil::InitRenderNodeGC();
+void RSRenderServiceListenerTest::SetUpTestCase() {
+  RSTestUtil::InitRenderNodeGC();
 }
 void RSRenderServiceListenerTest::TearDownTestCase() {}
 void RSRenderServiceListenerTest::SetUp() {}
@@ -47,12 +46,12 @@ void RSRenderServiceListenerTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require:issueI590LM
  */
-HWTEST_F(RSRenderServiceListenerTest, CreateAndDestroy001, TestSize.Level1)
-{
-    // nullptr test
-    std::weak_ptr<RSSurfaceRenderNode> wp;
-    std::shared_ptr<RSRenderServiceListener> rsListener = std::make_shared<RSRenderServiceListener>(wp);
-    ASSERT_NE(rsListener, nullptr);
+HWTEST_F(RSRenderServiceListenerTest, CreateAndDestroy001, TestSize.Level1) {
+  // nullptr test
+  std::weak_ptr<RSSurfaceRenderNode> wp;
+  std::shared_ptr<RSRenderServiceListener> rsListener =
+      std::make_shared<RSRenderServiceListener>(wp);
+  ASSERT_NE(rsListener, nullptr);
 }
 
 /**
@@ -61,17 +60,18 @@ HWTEST_F(RSRenderServiceListenerTest, CreateAndDestroy001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5X0TR
  */
-HWTEST_F(RSRenderServiceListenerTest, OnTunnelHandleChange001, TestSize.Level1)
-{
-    // nullptr test and early return
-    std::weak_ptr<RSSurfaceRenderNode> wp;
-    std::shared_ptr<RSRenderServiceListener> rsListener = std::make_shared<RSRenderServiceListener>(wp);
-    rsListener->OnTunnelHandleChange();
+HWTEST_F(RSRenderServiceListenerTest, OnTunnelHandleChange001,
+         TestSize.Level1) {
+  // nullptr test and early return
+  std::weak_ptr<RSSurfaceRenderNode> wp;
+  std::shared_ptr<RSRenderServiceListener> rsListener =
+      std::make_shared<RSRenderServiceListener>(wp);
+  rsListener->OnTunnelHandleChange();
 
-    std::shared_ptr<RSSurfaceRenderNode> node = RSTestUtil::CreateSurfaceNode();
-    rsListener = std::make_shared<RSRenderServiceListener>(node);
-    rsListener->OnTunnelHandleChange();
-    ASSERT_EQ(node->GetTunnelHandleChange(), true);
+  std::shared_ptr<RSSurfaceRenderNode> node = RSTestUtil::CreateSurfaceNode();
+  rsListener = std::make_shared<RSRenderServiceListener>(node);
+  rsListener->OnTunnelHandleChange();
+  ASSERT_EQ(node->GetTunnelHandleChange(), true);
 }
 
 /**
@@ -80,17 +80,17 @@ HWTEST_F(RSRenderServiceListenerTest, OnTunnelHandleChange001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5X0TR
  */
-HWTEST_F(RSRenderServiceListenerTest, OnCleanCache001, TestSize.Level1)
-{
-    // nullptr test and early return
-    std::weak_ptr<RSSurfaceRenderNode> wp;
-    std::shared_ptr<RSRenderServiceListener> rsListener = std::make_shared<RSRenderServiceListener>(wp);
-    rsListener->OnCleanCache();
-    
-    std::shared_ptr<RSSurfaceRenderNode> node = RSTestUtil::CreateSurfaceNode();
-    rsListener = std::make_shared<RSRenderServiceListener>(node);
-    rsListener->OnCleanCache();
-    ASSERT_EQ(node->GetRSSurfaceHandler()->GetAvailableBufferCount(), 0);
+HWTEST_F(RSRenderServiceListenerTest, OnCleanCache001, TestSize.Level1) {
+  // nullptr test and early return
+  std::weak_ptr<RSSurfaceRenderNode> wp;
+  std::shared_ptr<RSRenderServiceListener> rsListener =
+      std::make_shared<RSRenderServiceListener>(wp);
+  rsListener->OnCleanCache();
+
+  std::shared_ptr<RSSurfaceRenderNode> node = RSTestUtil::CreateSurfaceNode();
+  rsListener = std::make_shared<RSRenderServiceListener>(node);
+  rsListener->OnCleanCache();
+  ASSERT_EQ(node->GetRSSurfaceHandler()->GetAvailableBufferCount(), 0);
 }
 
 /**
@@ -99,21 +99,21 @@ HWTEST_F(RSRenderServiceListenerTest, OnCleanCache001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI590LM
  */
-HWTEST_F(RSRenderServiceListenerTest, OnBufferAvailable001, TestSize.Level1)
-{
-    // nullptr test and early return
-    std::weak_ptr<RSSurfaceRenderNode> wp;
-    std::shared_ptr<RSRenderServiceListener> rsListener = std::make_shared<RSRenderServiceListener>(wp);
-    rsListener->OnBufferAvailable();
+HWTEST_F(RSRenderServiceListenerTest, OnBufferAvailable001, TestSize.Level1) {
+  // nullptr test and early return
+  std::weak_ptr<RSSurfaceRenderNode> wp;
+  std::shared_ptr<RSRenderServiceListener> rsListener =
+      std::make_shared<RSRenderServiceListener>(wp);
+  rsListener->OnBufferAvailable();
 
-    std::shared_ptr<RSSurfaceRenderNode> node = RSTestUtil::CreateSurfaceNode();
-    rsListener = std::make_shared<RSRenderServiceListener>(node);
-    node->SetIsNotifyUIBufferAvailable(false);
-    rsListener->OnBufferAvailable();
-    ASSERT_EQ(node->IsNotifyUIBufferAvailable(), true);
+  std::shared_ptr<RSSurfaceRenderNode> node = RSTestUtil::CreateSurfaceNode();
+  rsListener = std::make_shared<RSRenderServiceListener>(node);
+  node->SetIsNotifyUIBufferAvailable(false);
+  rsListener->OnBufferAvailable();
+  ASSERT_EQ(node->IsNotifyUIBufferAvailable(), true);
 
-    node->SetIsNotifyUIBufferAvailable(true);
-    rsListener->OnBufferAvailable();
-    ASSERT_EQ(node->IsNotifyUIBufferAvailable(), true);
+  node->SetIsNotifyUIBufferAvailable(true);
+  rsListener->OnBufferAvailable();
+  ASSERT_EQ(node->IsNotifyUIBufferAvailable(), true);
 }
 } // namespace OHOS::Rosen

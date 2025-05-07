@@ -19,7 +19,7 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 extern "C" {
-CJ_EXPORT void* FfiOHOSBaseGetUISchedulerHandle();
+CJ_EXPORT void *FfiOHOSBaseGetUISchedulerHandle();
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_BASE_FFI_H

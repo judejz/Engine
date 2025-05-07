@@ -17,27 +17,28 @@
 
 namespace OHOS::Ace {
 
-RefPtr<DragWindow> DragWindow::CreateDragWindow(
-    const std::string& windowName, int32_t x, int32_t y, uint32_t width, uint32_t height)
-{
-    return nullptr;
+RefPtr<DragWindow> DragWindow::CreateDragWindow(const std::string &windowName,
+                                                int32_t x, int32_t y,
+                                                uint32_t width,
+                                                uint32_t height) {
+  return nullptr;
 }
 
-RefPtr<DragWindow> DragWindow::CreateDragWindow(const DragWindowParams& params)
-{
-    return nullptr;
+RefPtr<DragWindow>
+DragWindow::CreateDragWindow(const DragWindowParams &params) {
+  return nullptr;
 }
 
-RefPtr<DragWindow> DragWindow::CreateTextDragWindow(
-    const std::string& windowName, int32_t x, int32_t y, uint32_t width, uint32_t height)
-{
-    return nullptr;
+RefPtr<DragWindow>
+DragWindow::CreateTextDragWindow(const std::string &windowName, int32_t x,
+                                 int32_t y, uint32_t width, uint32_t height) {
+  return nullptr;
 }
 
 void DragWindow::MoveTo(int32_t x, int32_t y) const {}
 
 void DragWindow::Destroy() const {}
 
-void DragWindow::DrawPixelMap(const RefPtr<PixelMap>& pixelmap) {}
+void DragWindow::DrawPixelMap(const RefPtr<PixelMap> &pixelmap) {}
 
 } // namespace OHOS::Ace

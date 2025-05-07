@@ -26,40 +26,42 @@ namespace AppExecFwk {
 // Use epoll to listen file descriptor.
 class EpollIoWaiter final : public IoWaiter {
 public:
-    EpollIoWaiter() = default;
-    ~EpollIoWaiter() final;
+  EpollIoWaiter() = default;
+  ~EpollIoWaiter() final;
 
-    /**
-     * Initialize epoll.
-     *
-     * @return True if succeeded.
-     */
-    bool Init();
+  /**
+   * Initialize epoll.
+   *
+   * @return True if succeeded.
+   */
+  bool Init();
 
-    bool WaitFor(std::unique_lock<std::mutex>& lock, int64_t nanoseconds) final;
+  bool WaitFor(std::unique_lock<std::mutex> &lock, int64_t nanoseconds) final;
 
-    void NotifyOne() final;
-    void NotifyAll() final;
+  void NotifyOne() final;
+  void NotifyAll() final;
 
-    bool SupportListeningFileDescriptor() const final;
+  bool SupportListeningFileDescriptor() const final;
 
-    bool AddFileDescriptor(int32_t fileDescriptor, uint32_t events) final;
-    void RemoveFileDescriptor(int32_t fileDescriptor) final;
+  bool AddFileDescriptor(int32_t fileDescriptor, uint32_t events) final;
+  void RemoveFileDescriptor(int32_t fileDescriptor) final;
 
-    void SetFileDescriptorEventCallback(const FileDescriptorEventCallback& callback) final;
+  void SetFileDescriptorEventCallback(
+      const FileDescriptorEventCallback &callback) final;
 
 private:
-    void DrainAwakenPipe() const;
+  void DrainAwakenPipe() const;
 
-    // File descriptor for epoll.
-    int32_t epollFd_ { -1 };
-    // File descriptor used to wake up epoll.
-    int32_t awakenFd_ { -1 };
+  // File descriptor for epoll.
+  int32_t epollFd_{-1};
+  // File descriptor used to wake up epoll.
+  int32_t awakenFd_{-1};
 
-    FileDescriptorEventCallback callback_;
-    std::atomic<uint32_t> waitingCount_ { 0 };
+  FileDescriptorEventCallback callback_;
+  std::atomic<uint32_t> waitingCount_{0};
 };
 } // namespace AppExecFwk
 } // namespace OHOS
 
-#endif // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_EPOLL_IO_WAITER_H
+#endif // #ifndef
+       // BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_EPOLL_IO_WAITER_H

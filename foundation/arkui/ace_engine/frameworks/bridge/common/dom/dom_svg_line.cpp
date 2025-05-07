@@ -19,32 +19,29 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMSvgLine::DOMSvgLine(NodeId nodeId, const std::string& nodeName) : DOMSvgBase(nodeId, nodeName) {}
+DOMSvgLine::DOMSvgLine(NodeId nodeId, const std::string &nodeName)
+    : DOMSvgBase(nodeId, nodeName) {}
 
-RefPtr<Component> DOMSvgLine::GetSpecializedComponent()
-{
-    return lineComponent_;
+RefPtr<Component> DOMSvgLine::GetSpecializedComponent() {
+  return lineComponent_;
 }
 
-void DOMSvgLine::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
-{
-    lineComponent_->InsertChild(slot, child->GetSpecializedComponent());
+void DOMSvgLine::OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) {
+  lineComponent_->InsertChild(slot, child->GetSpecializedComponent());
 }
 
-void DOMSvgLine::OnMounted(const RefPtr<DOMNode>& parentNode)
-{
-    DOMSvgBase::InheritAttrs(parentNode);
+void DOMSvgLine::OnMounted(const RefPtr<DOMNode> &parentNode) {
+  DOMSvgBase::InheritAttrs(parentNode);
 }
 
-void DOMSvgLine::PrepareSpecializedComponent()
-{
-    if (!lineComponent_) {
-        lineComponent_ = AceType::MakeRefPtr<SvgLineComponent>();
-    }
-    auto declaration = AceType::DynamicCast<SvgLineDeclaration>(declaration_);
-    if (declaration) {
-        lineComponent_->SetDeclaration(declaration);
-    }
+void DOMSvgLine::PrepareSpecializedComponent() {
+  if (!lineComponent_) {
+    lineComponent_ = AceType::MakeRefPtr<SvgLineComponent>();
+  }
+  auto declaration = AceType::DynamicCast<SvgLineDeclaration>(declaration_);
+  if (declaration) {
+    lineComponent_->SetDeclaration(declaration);
+  }
 }
 
 } // namespace OHOS::Ace::Framework

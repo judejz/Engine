@@ -23,26 +23,26 @@
 namespace OHOS::Ace {
 class MockFormUtils final : public FormUtils {
 public:
-    MockFormUtils() = default;
-    ~MockFormUtils() = default;
+  MockFormUtils() = default;
+  ~MockFormUtils() = default;
 
-    int32_t RouterEvent(const int64_t formId, const std::string& action, const int32_t containerId,
-        const std::string& defualtbundleName)
-    {
-        return 1;
-    }
+  int32_t RouterEvent(const int64_t formId, const std::string &action,
+                      const int32_t containerId,
+                      const std::string &defualtbundleName) {
+    return 1;
+  }
 
-    int32_t RequestPublishFormEvent(const AAFwk::Want& want, const std::string& formBindingDataStr,
-        std::function<void(int32_t, int64_t&, std::string&)> numCallBack)
-    {
-        return 1;
-    }
-    
-    int32_t BackgroundEvent(const int64_t formId, const std::string& action, const int32_t containerId,
-        const std::string& defualtbundleName)
-    {
-        return 1;
-    }
+  int32_t RequestPublishFormEvent(
+      const AAFwk::Want &want, const std::string &formBindingDataStr,
+      std::function<void(int32_t, int64_t &, std::string &)> numCallBack) {
+    return 1;
+  }
+
+  int32_t BackgroundEvent(const int64_t formId, const std::string &action,
+                          const int32_t containerId,
+                          const std::string &defualtbundleName) {
+    return 1;
+  }
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_TEST_UNITTEST_CORE_COMMON_FORM_MOCK_FORM_TUILS_H

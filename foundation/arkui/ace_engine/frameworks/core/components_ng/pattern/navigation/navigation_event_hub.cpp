@@ -18,12 +18,12 @@
 #include "core/components_ng/pattern/navigation/navigation_group_node.h"
 
 namespace OHOS::Ace::NG {
-void NavigationEventHub::FireOnAppear()
-{
-    auto navigationNode = AceType::DynamicCast<NavigationGroupNode>(GetFrameNode());
-    CHECK_NULL_VOID(navigationNode);
-    auto pagePath = navigationNode->GetNavigationPathInfo();
-    ACE_SCOPED_TRACE_COMMERCIAL("Navigation Main Page: %s", pagePath.c_str());
-    EventHub::FireOnAppear();
+void NavigationEventHub::FireOnAppear() {
+  auto navigationNode =
+      AceType::DynamicCast<NavigationGroupNode>(GetFrameNode());
+  CHECK_NULL_VOID(navigationNode);
+  auto pagePath = navigationNode->GetNavigationPathInfo();
+  ACE_SCOPED_TRACE_COMMERCIAL("Navigation Main Page: %s", pagePath.c_str());
+  EventHub::FireOnAppear();
 }
 } // namespace OHOS::Ace::NG

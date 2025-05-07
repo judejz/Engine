@@ -26,44 +26,46 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 namespace {
-    constexpr uint32_t MATH_TWO = 2;
-    constexpr uint32_t MATH_THREE = 3;
+constexpr uint32_t MATH_TWO = 2;
+constexpr uint32_t MATH_THREE = 3;
 } // namespace
 
-void SamplingOptionsFuzzTest000(const uint8_t* data, size_t size)
-{
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void SamplingOptionsFuzzTest000(const uint8_t *data, size_t size) {
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    uint32_t mm = GetObject<uint32_t>();
-    uint32_t fm = GetObject<uint32_t>();
+  uint32_t mm = GetObject<uint32_t>();
+  uint32_t fm = GetObject<uint32_t>();
 
-    SamplingOptions sam;
-    SamplingOptions sam1 = SamplingOptions(static_cast<FilterMode>(fm % MATH_TWO));
-    SamplingOptions sam2 = SamplingOptions(static_cast<FilterMode>(fm % MATH_TWO),
-        static_cast<MipmapMode>(mm % MATH_THREE));
-    CubicResampler c = CubicResampler::CatmullRom();
-    SamplingOptions sam3 = SamplingOptions(c);
-    sam.GetUseCubic();
-    sam.GetFilterMode();
-    sam.GetMipmapMode();
-    sam.GetCubicCoffB();
-    sam.GetCubicCoffC();
+  SamplingOptions sam;
+  SamplingOptions sam1 =
+      SamplingOptions(static_cast<FilterMode>(fm % MATH_TWO));
+  SamplingOptions sam2 =
+      SamplingOptions(static_cast<FilterMode>(fm % MATH_TWO),
+                      static_cast<MipmapMode>(mm % MATH_THREE));
+  CubicResampler c = CubicResampler::CatmullRom();
+  SamplingOptions sam3 = SamplingOptions(c);
+  sam.GetUseCubic();
+  sam.GetFilterMode();
+  sam.GetMipmapMode();
+  sam.GetCubicCoffB();
+  sam.GetCubicCoffC();
 
-    if (sam1 == sam2) {}
-    if (sam1 != sam2) {}
+  if (sam1 == sam2) {
+  }
+  if (sam1 != sam2) {
+  }
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::SamplingOptionsFuzzTest000(data, size);
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::SamplingOptionsFuzzTest000(data, size);
 
-    return 0;
+  return 0;
 }

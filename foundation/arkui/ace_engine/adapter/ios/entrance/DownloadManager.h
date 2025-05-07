@@ -24,7 +24,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (DownloadManager *)sharedManage;
 
-- (NSData *)download:(NSString*)urlStr;
+- (NSData *)download:(NSString *)urlStr;
 
 @end
 

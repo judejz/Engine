@@ -21,46 +21,50 @@
 
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT InteractionInterface : public AceType {
-    DECLARE_ACE_TYPE(InteractionInterface, AceType);
+  DECLARE_ACE_TYPE(InteractionInterface, AceType);
 
 public:
-    static InteractionInterface* GetInstance();
+  static InteractionInterface *GetInstance();
 
-    virtual int32_t UpdateShadowPic(const ShadowInfoCore& shadowInfo) = 0;
+  virtual int32_t UpdateShadowPic(const ShadowInfoCore &shadowInfo) = 0;
 
-    virtual int32_t SetDragWindowVisible(bool visible) = 0;
+  virtual int32_t SetDragWindowVisible(bool visible) = 0;
 
-    virtual int32_t SetMouseDragMonitorState(bool state) = 0;
+  virtual int32_t SetMouseDragMonitorState(bool state) = 0;
 
-    virtual int32_t StartDrag(const DragDataCore& dragData,
-        std::function<void(const OHOS::Ace::DragNotifyMsg&)> callback) = 0;
+  virtual int32_t
+  StartDrag(const DragDataCore &dragData,
+            std::function<void(const OHOS::Ace::DragNotifyMsg &)> callback) = 0;
 
-    virtual int32_t UpdateDragStyle(DragCursorStyleCore style, const int32_t eventId = -1) = 0;
+  virtual int32_t UpdateDragStyle(DragCursorStyleCore style,
+                                  const int32_t eventId = -1) = 0;
 
-    virtual int32_t UpdatePreviewStyle(const PreviewStyle& previewStyle) = 0;
+  virtual int32_t UpdatePreviewStyle(const PreviewStyle &previewStyle) = 0;
 
-    virtual int32_t UpdatePreviewStyleWithAnimation(const PreviewStyle& previewStyle,
-                     const PreviewAnimation& animation) = 0;
+  virtual int32_t
+  UpdatePreviewStyleWithAnimation(const PreviewStyle &previewStyle,
+                                  const PreviewAnimation &animation) = 0;
 
-    virtual int32_t StopDrag(DragDropRet result) = 0;
+  virtual int32_t StopDrag(DragDropRet result) = 0;
 
-    virtual int32_t GetUdKey(std::string& udKey) = 0;
+  virtual int32_t GetUdKey(std::string &udKey) = 0;
 
-    virtual int32_t GetShadowOffset(ShadowOffsetData& shadowOffsetData) = 0;
+  virtual int32_t GetShadowOffset(ShadowOffsetData &shadowOffsetData) = 0;
 
-    virtual int32_t GetDragSummary(std::map<std::string, int64_t>& summary) = 0;
+  virtual int32_t GetDragSummary(std::map<std::string, int64_t> &summary) = 0;
 
-    virtual int32_t GetDragExtraInfo(std::string& extraInfo) = 0;
+  virtual int32_t GetDragExtraInfo(std::string &extraInfo) = 0;
 
-    virtual int32_t GetDragState(DragState& dragState) const = 0;
+  virtual int32_t GetDragState(DragState &dragState) const = 0;
 
-    virtual int32_t AddPrivilege() = 0;
+  virtual int32_t AddPrivilege() = 0;
 
-    virtual int32_t EnterTextEditorArea(bool enable) = 0;
+  virtual int32_t EnterTextEditorArea(bool enable) = 0;
 
-    virtual int32_t RegisterCoordinationListener(std::function<void()> dragOutCallback) = 0;
+  virtual int32_t
+  RegisterCoordinationListener(std::function<void()> dragOutCallback) = 0;
 
-    virtual int32_t UnRegisterCoordinationListener() = 0;
+  virtual int32_t UnRegisterCoordinationListener() = 0;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_INTERACTION_INTERFACE_H

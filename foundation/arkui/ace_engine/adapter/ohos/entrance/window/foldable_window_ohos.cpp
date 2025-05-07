@@ -20,23 +20,22 @@
 #include "core/components_ng/render/adapter/rosen_window.h"
 
 namespace OHOS::Ace {
-RefPtr<FoldableWindow> FoldableWindow::CreateFoldableWindow(int32_t instanceId)
-{
-    return AceType::MakeRefPtr<FoldableWindowOhos>(instanceId);
+RefPtr<FoldableWindow>
+FoldableWindow::CreateFoldableWindow(int32_t instanceId) {
+  return AceType::MakeRefPtr<FoldableWindowOhos>(instanceId);
 }
 
-FoldableWindowOhos::FoldableWindowOhos(int32_t instanceId)
-{
-    SetFoldableWindowId(windowId_);
+FoldableWindowOhos::FoldableWindowOhos(int32_t instanceId) {
+  SetFoldableWindowId(windowId_);
 }
 
-bool FoldableWindowOhos::IsFoldExpand()
-{
-    auto foldStatus = Rosen::DisplayManager::GetInstance().GetFoldStatus();
-    if ((foldStatus == Rosen::FoldStatus::EXPAND) || (foldStatus == Rosen::FoldStatus::HALF_FOLD)) {
-        return true;
-    } else {
-        return false;
-    }
+bool FoldableWindowOhos::IsFoldExpand() {
+  auto foldStatus = Rosen::DisplayManager::GetInstance().GetFoldStatus();
+  if ((foldStatus == Rosen::FoldStatus::EXPAND) ||
+      (foldStatus == Rosen::FoldStatus::HALF_FOLD)) {
+    return true;
+  } else {
+    return false;
+  }
 }
 } // namespace OHOS::Ace

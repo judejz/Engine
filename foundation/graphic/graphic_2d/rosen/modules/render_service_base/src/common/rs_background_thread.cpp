@@ -31,131 +31,127 @@
 #endif
 
 namespace OHOS::Rosen {
-RSBackgroundThread& RSBackgroundThread::Instance()
-{
-    static RSBackgroundThread instance;
-    return instance;
+RSBackgroundThread &RSBackgroundThread::Instance() {
+  static RSBackgroundThread instance;
+  return instance;
 }
 
-RSBackgroundThread::RSBackgroundThread()
-{
-    runner_ = AppExecFwk::EventRunner::Create("RSBackgroundThread");
-    handler_ = std::make_shared<AppExecFwk::EventHandler>(runner_);
+RSBackgroundThread::RSBackgroundThread() {
+  runner_ = AppExecFwk::EventRunner::Create("RSBackgroundThread");
+  handler_ = std::make_shared<AppExecFwk::EventHandler>(runner_);
 #ifdef RES_BASE_SCHED_ENABLE
-    PostTask([this]() {
-        auto ret = OHOS::QOS::SetThreadQos(OHOS::QOS::QosLevel::QOS_USER_INTERACTIVE);
-        RS_LOGI("RSBackgroundThread: SetThreadQos retcode = %{public}d", ret);
-    });
+  PostTask([this]() {
+    auto ret =
+        OHOS::QOS::SetThreadQos(OHOS::QOS::QosLevel::QOS_USER_INTERACTIVE);
+    RS_LOGI("RSBackgroundThread: SetThreadQos retcode = %{public}d", ret);
+  });
 #endif
 }
 
-void RSBackgroundThread::PostTask(const std::function<void()>& task)
-{
-    if (handler_) {
-        handler_->PostTask(task, AppExecFwk::EventQueue::Priority::IMMEDIATE);
-    }
+void RSBackgroundThread::PostTask(const std::function<void()> &task) {
+  if (handler_) {
+    handler_->PostTask(task, AppExecFwk::EventQueue::Priority::IMMEDIATE);
+  }
 }
 
-void RSBackgroundThread::PostSyncTask(const std::function<void()>& task)
-{
-    if (handler_) {
-        handler_->PostSyncTask(task, AppExecFwk::EventQueue::Priority::IMMEDIATE);
-    }
+void RSBackgroundThread::PostSyncTask(const std::function<void()> &task) {
+  if (handler_) {
+    handler_->PostSyncTask(task, AppExecFwk::EventQueue::Priority::IMMEDIATE);
+  }
 }
 
-#if defined(RS_ENABLE_UNI_RENDER) && (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
+#if defined(RS_ENABLE_UNI_RENDER) &&                                           \
+    (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
 #ifdef RS_ENABLE_GL
-void RSBackgroundThread::CreateShareEglContext()
-{
-    if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
-        RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return;
-    }
-    if (renderContext_ == nullptr) {
-        RS_LOGE("renderContext_ is nullptr.");
-        return;
-    }
-    eglShareContext_ = renderContext_->CreateShareContext();
-    if (eglShareContext_ == EGL_NO_CONTEXT) {
-        RS_LOGE("eglShareContext_ is EGL_NO_CONTEXT");
-        return;
-    }
-    if (!eglMakeCurrent(renderContext_->GetEGLDisplay(), EGL_NO_SURFACE, EGL_NO_SURFACE, eglShareContext_)) {
-        RS_LOGE("eglMakeCurrent failed.");
-        return;
-    }
+void RSBackgroundThread::CreateShareEglContext() {
+  if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
+      RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    return;
+  }
+  if (renderContext_ == nullptr) {
+    RS_LOGE("renderContext_ is nullptr.");
+    return;
+  }
+  eglShareContext_ = renderContext_->CreateShareContext();
+  if (eglShareContext_ == EGL_NO_CONTEXT) {
+    RS_LOGE("eglShareContext_ is EGL_NO_CONTEXT");
+    return;
+  }
+  if (!eglMakeCurrent(renderContext_->GetEGLDisplay(), EGL_NO_SURFACE,
+                      EGL_NO_SURFACE, eglShareContext_)) {
+    RS_LOGE("eglMakeCurrent failed.");
+    return;
+  }
 }
 #endif
-void RSBackgroundThread::InitRenderContext(RenderContext* context)
-{
-    renderContext_ = context;
-    PostTask([this]() {
-        gpuContext_ = CreateShareGPUContext();
-        if (gpuContext_ == nullptr) {
-            return;
-        }
-        gpuContext_->RegisterPostFunc([](const std::function<void()>& task) {
-            RSBackgroundThread::Instance().PostTask(task);
-        });
-    });
-}
-
-std::shared_ptr<Drawing::GPUContext> RSBackgroundThread::GetShareGPUContext() const
-{
-    return gpuContext_;
-}
-
-std::shared_ptr<Drawing::GPUContext> RSBackgroundThread::CreateShareGPUContext()
-{
-    RS_TRACE_NAME("CreateShareGrContext");
-#ifdef RS_ENABLE_GL
-    if (RSSystemProperties::GetGpuApiType() != GpuApiType::VULKAN &&
-        RSSystemProperties::GetGpuApiType() != GpuApiType::DDGR) {
-        auto gpuContext = std::make_shared<Drawing::GPUContext>();
-        if (gpuContext == nullptr) {
-            RS_LOGE("BuildFromVK fail");
-            return nullptr;
-        }
-        CreateShareEglContext();
-
-        Drawing::GPUContextOptions options = {};
-        auto handler = std::make_shared<MemoryHandler>();
-        auto glesVersion = reinterpret_cast<const char*>(glGetString(GL_VERSION));
-        auto size = glesVersion ? strlen(glesVersion) : 0;
-        handler->ConfigureContext(&options, glesVersion, size);
-        if (!gpuContext->BuildFromGL(options)) {
-            RS_LOGE("BuildFromGL fail");
-            return nullptr;
-        }
-        return gpuContext;
+void RSBackgroundThread::InitRenderContext(RenderContext *context) {
+  renderContext_ = context;
+  PostTask([this]() {
+    gpuContext_ = CreateShareGPUContext();
+    if (gpuContext_ == nullptr) {
+      return;
     }
+    gpuContext_->RegisterPostFunc([](const std::function<void()> &task) {
+      RSBackgroundThread::Instance().PostTask(task);
+    });
+  });
+}
+
+std::shared_ptr<Drawing::GPUContext>
+RSBackgroundThread::GetShareGPUContext() const {
+  return gpuContext_;
+}
+
+std::shared_ptr<Drawing::GPUContext>
+RSBackgroundThread::CreateShareGPUContext() {
+  RS_TRACE_NAME("CreateShareGrContext");
+#ifdef RS_ENABLE_GL
+  if (RSSystemProperties::GetGpuApiType() != GpuApiType::VULKAN &&
+      RSSystemProperties::GetGpuApiType() != GpuApiType::DDGR) {
+    auto gpuContext = std::make_shared<Drawing::GPUContext>();
+    if (gpuContext == nullptr) {
+      RS_LOGE("BuildFromVK fail");
+      return nullptr;
+    }
+    CreateShareEglContext();
+
+    Drawing::GPUContextOptions options = {};
+    auto handler = std::make_shared<MemoryHandler>();
+    auto glesVersion = reinterpret_cast<const char *>(glGetString(GL_VERSION));
+    auto size = glesVersion ? strlen(glesVersion) : 0;
+    handler->ConfigureContext(&options, glesVersion, size);
+    if (!gpuContext->BuildFromGL(options)) {
+      RS_LOGE("BuildFromGL fail");
+      return nullptr;
+    }
+    return gpuContext;
+  }
 #endif
 
 #ifdef RS_ENABLE_VK
-    if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
-        RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        auto gpuContext = RsVulkanContext::GetSingleton().CreateDrawingContext();
-        if (gpuContext == nullptr) {
-            RS_LOGE("BuildFromVK fail");
-            return nullptr;
-        }
-        return gpuContext;
+  if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
+      RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    auto gpuContext = RsVulkanContext::GetSingleton().CreateDrawingContext();
+    if (gpuContext == nullptr) {
+      RS_LOGE("BuildFromVK fail");
+      return nullptr;
     }
+    return gpuContext;
+  }
 #endif
-    return nullptr;
+  return nullptr;
 }
 
-void RSBackgroundThread::CleanGrResource()
-{
-    PostTask([this]() {
-        RS_TRACE_NAME("ResetGPUContext release resource");
-        if (gpuContext_ == nullptr) {
-            RS_LOGE("RSBackgroundThread::gpuContext_ is nullptr");
-            return;
-        }
-        gpuContext_->FreeGpuResources();
-        RS_LOGD("RSBackgroundThread::CleanGrResource() finished");
-    });
+void RSBackgroundThread::CleanGrResource() {
+  PostTask([this]() {
+    RS_TRACE_NAME("ResetGPUContext release resource");
+    if (gpuContext_ == nullptr) {
+      RS_LOGE("RSBackgroundThread::gpuContext_ is nullptr");
+      return;
+    }
+    gpuContext_->FreeGpuResources();
+    RS_LOGD("RSBackgroundThread::CleanGrResource() finished");
+  });
 }
 #endif
-}
+} // namespace OHOS::Rosen

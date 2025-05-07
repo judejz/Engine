@@ -21,82 +21,79 @@
 
 namespace OHOS::Ace {
 
-void WebElement::SetNewComponent(const RefPtr<Component>& newComponent)
-{
-    if (newComponent == nullptr) {
-        Element::SetNewComponent(newComponent);
-        return;
+void WebElement::SetNewComponent(const RefPtr<Component> &newComponent) {
+  if (newComponent == nullptr) {
+    Element::SetNewComponent(newComponent);
+    return;
+  }
+  auto webComponent = AceType::DynamicCast<WebComponent>(newComponent);
+  if (webComponent) {
+    if (!webSrc_.empty() && webSrc_ != webComponent->GetSrc()) {
+      WebClient::GetInstance().UpdateWebviewUrl(webComponent->GetSrc());
     }
-    auto webComponent = AceType::DynamicCast<WebComponent>(newComponent);
-    if (webComponent) {
-        if (!webSrc_.empty() && webSrc_ != webComponent->GetSrc()) {
-            WebClient::GetInstance().UpdateWebviewUrl(webComponent->GetSrc());
-        }
-        webSrc_ = webComponent->GetSrc();
-        Element::SetNewComponent(webComponent);
-    }
+    webSrc_ = webComponent->GetSrc();
+    Element::SetNewComponent(webComponent);
+  }
 }
 
-void WebElement::Update()
-{
-    RenderElement::Update();
-    auto webComponent = AceType::DynamicCast<WebComponent>(component_);
-    if (webComponent) {
-        webComponent->SetFocusElement(AceType::WeakClaim(this));
-    }
+void WebElement::Update() {
+  RenderElement::Update();
+  auto webComponent = AceType::DynamicCast<WebComponent>(component_);
+  if (webComponent) {
+    webComponent->SetFocusElement(AceType::WeakClaim(this));
+  }
 }
 
-void WebElement::OnFocus()
-{
-    auto renderWeb = AceType::DynamicCast<RenderWeb>(renderNode_);
-    if (!renderWeb) {
-        return;
-    }
-    if (!renderWeb->GetDelegate()) {
-        return;
-    }
-    if (renderWeb->GetNeedOnFocus()) {
-        renderWeb->GetDelegate()->OnFocus();
-    } else {
-        renderWeb->SetNeedOnFocus(true);
-    }
-    renderWeb->SetWebIsFocus(true);
-    FocusNode::OnFocus();
+void WebElement::OnFocus() {
+  auto renderWeb = AceType::DynamicCast<RenderWeb>(renderNode_);
+  if (!renderWeb) {
+    return;
+  }
+  if (!renderWeb->GetDelegate()) {
+    return;
+  }
+  if (renderWeb->GetNeedOnFocus()) {
+    renderWeb->GetDelegate()->OnFocus();
+  } else {
+    renderWeb->SetNeedOnFocus(true);
+  }
+  renderWeb->SetWebIsFocus(true);
+  FocusNode::OnFocus();
 }
 
-void WebElement::OnBlur()
-{
-    auto renderWeb = AceType::DynamicCast<RenderWeb>(renderNode_);
-    if (!renderWeb) {
-        return;
-    }
-    if (!renderWeb->GetDelegate()) {
-        return;
-    }
-    renderWeb->GetDelegate()->SetBlurReason(static_cast<OHOS::NWeb::BlurReason>(FocusNode::blurReason_));
-    renderWeb->GetDelegate()->OnBlur();
-    renderWeb->SetWebIsFocus(false);
-    renderWeb->OnQuickMenuDismissed();
-    FocusNode::OnBlur();
+void WebElement::OnBlur() {
+  auto renderWeb = AceType::DynamicCast<RenderWeb>(renderNode_);
+  if (!renderWeb) {
+    return;
+  }
+  if (!renderWeb->GetDelegate()) {
+    return;
+  }
+  renderWeb->GetDelegate()->SetBlurReason(
+      static_cast<OHOS::NWeb::BlurReason>(FocusNode::blurReason_));
+  renderWeb->GetDelegate()->OnBlur();
+  renderWeb->SetWebIsFocus(false);
+  renderWeb->OnQuickMenuDismissed();
+  FocusNode::OnBlur();
 }
 
-bool WebElement::OnKeyEvent(const KeyEvent& keyEvent)
-{
-    bool ret = false;
-    auto renderWeb = AceType::DynamicCast<RenderWeb>(renderNode_);
-    if (!renderWeb) {
-        return ret;
-    }
-    ret = renderWeb->HandleKeyEvent(keyEvent);
-    if (ret) {
-        return ret;
-    }
-
-    if (!renderWeb->GetDelegate()) {
-        return ret;
-    }
-    ret = renderWeb->GetDelegate()->OnKeyEvent(
-        static_cast<int32_t>(keyEvent.code), static_cast<int32_t>(keyEvent.action));
+bool WebElement::OnKeyEvent(const KeyEvent &keyEvent) {
+  bool ret = false;
+  auto renderWeb = AceType::DynamicCast<RenderWeb>(renderNode_);
+  if (!renderWeb) {
     return ret;
+  }
+  ret = renderWeb->HandleKeyEvent(keyEvent);
+  if (ret) {
+    return ret;
+  }
+
+  if (!renderWeb->GetDelegate()) {
+    return ret;
+  }
+  ret = renderWeb->GetDelegate()->OnKeyEvent(
+      static_cast<int32_t>(keyEvent.code),
+      static_cast<int32_t>(keyEvent.action));
+  return ret;
 }
 } // namespace OHOS::Ace

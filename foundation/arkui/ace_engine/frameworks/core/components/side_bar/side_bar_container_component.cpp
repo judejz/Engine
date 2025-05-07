@@ -28,169 +28,156 @@
 
 namespace OHOS::Ace {
 
-SideBarContainerComponent::SideBarContainerComponent(const std::list<RefPtr<Component>>& children)
-    : StackComponent(Alignment::CENTER_LEFT, StackFit::KEEP, Overflow::SCROLL, children)
-{
-    declaration_ = AceType::MakeRefPtr<SideBarDeclaration>();
-    declaration_->Init();
+SideBarContainerComponent::SideBarContainerComponent(
+    const std::list<RefPtr<Component>> &children)
+    : StackComponent(Alignment::CENTER_LEFT, StackFit::KEEP, Overflow::SCROLL,
+                     children) {
+  declaration_ = AceType::MakeRefPtr<SideBarDeclaration>();
+  declaration_->Init();
 }
 
-RefPtr<RenderNode> SideBarContainerComponent::CreateRenderNode()
-{
-    return RenderSideBarContainer::Create();
+RefPtr<RenderNode> SideBarContainerComponent::CreateRenderNode() {
+  return RenderSideBarContainer::Create();
 }
 
-RefPtr<Element> SideBarContainerComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<SideBarContainerElement>();
+RefPtr<Element> SideBarContainerComponent::CreateElement() {
+  return AceType::MakeRefPtr<SideBarContainerElement>();
 }
 
-RefPtr<Component> SideBarContainerComponent::BuildButton()
-{
-    RefPtr<ImageComponent> imageComponent = AceType::MakeRefPtr<OHOS::Ace::ImageComponent>();
-    if (sideStatus_ == SideStatus::SHOW) {
-        if (GetShowIcon().empty()) {
-            imageComponent->SetResourceId(InternalResource::ResourceId::SIDE_BAR);
-        } else {
-            imageComponent->SetSrc(GetShowIcon());
-        }
+RefPtr<Component> SideBarContainerComponent::BuildButton() {
+  RefPtr<ImageComponent> imageComponent =
+      AceType::MakeRefPtr<OHOS::Ace::ImageComponent>();
+  if (sideStatus_ == SideStatus::SHOW) {
+    if (GetShowIcon().empty()) {
+      imageComponent->SetResourceId(InternalResource::ResourceId::SIDE_BAR);
     } else {
-        if (GetHiddenIcon().empty()) {
-            imageComponent->SetResourceId(InternalResource::ResourceId::SIDE_BAR);
-        } else {
-            imageComponent->SetSrc(GetHiddenIcon());
-        }
+      imageComponent->SetSrc(GetShowIcon());
     }
-    imageComponent->SetUseSkiaSvg(false);
-    imageComponent->SetImageFit(ImageFit::FILL);
-    return imageComponent;
+  } else {
+    if (GetHiddenIcon().empty()) {
+      imageComponent->SetResourceId(InternalResource::ResourceId::SIDE_BAR);
+    } else {
+      imageComponent->SetSrc(GetHiddenIcon());
+    }
+  }
+  imageComponent->SetUseSkiaSvg(false);
+  imageComponent->SetImageFit(ImageFit::FILL);
+  return imageComponent;
 }
 
-void SideBarContainerComponent::Build()
-{
-    if (!declaration_) {
-        return;
+void SideBarContainerComponent::Build() {
+  if (!declaration_) {
+    return;
+  }
+
+  auto children = GetChildren();
+  RefPtr<BoxComponent> barbox = AceType::MakeRefPtr<BoxComponent>();
+
+  RefPtr<Component> &sidebar = children.front();
+  barbox->SetChild(sidebar);
+
+  RefPtr<BoxComponent> contentbox = AceType::MakeRefPtr<BoxComponent>();
+  RefPtr<Component> &content = children.back();
+  contentbox->SetChild(content);
+
+  auto tapGesture = AceType::MakeRefPtr<TapGesture>();
+  tapGesture->SetOnActionId([weak = WeakClaim(this)](GestureEvent &info) {
+    auto component = weak.Upgrade();
+    if (component && component->buttonClick_) {
+      component->buttonClick_();
     }
+  });
 
-    auto children = GetChildren();
-    RefPtr<BoxComponent> barbox = AceType::MakeRefPtr<BoxComponent>();
+  RefPtr<BoxComponent> btnbox = AceType::MakeRefPtr<BoxComponent>();
+  btnbox->SetOnClick(tapGesture);
+  btnbox->SetChild(BuildButton());
+  btnbox->SetWidth(Dimension(declaration_->GetImageWidth(), DimensionUnit::VP));
+  btnbox->SetHeight(
+      Dimension(declaration_->GetImageHeight(), DimensionUnit::VP));
+  btnbox->SetFlex(BoxFlex::FLEX_XY);
+  btnbox->SetEnableDebugBoundary(true);
+  RefPtr<DisplayComponent> displayBtn =
+      AceType::MakeRefPtr<DisplayComponent>(btnbox);
+  displayBtn->SetLeft(Dimension(declaration_->GetLeft(), DimensionUnit::VP));
+  displayBtn->SetTop(Dimension(declaration_->GetTop(), DimensionUnit::VP));
+  displayBtn->SetPositionType(PositionType::PTABSOLUTE);
+  if (!GetShowControlButton()) {
+    displayBtn->SetVisible(VisibleType::GONE);
+  } else {
+    displayBtn->SetVisible(VisibleType::VISIBLE);
+  }
 
-    RefPtr<Component>& sidebar = children.front();
-    barbox->SetChild(sidebar);
-
-    RefPtr<BoxComponent> contentbox = AceType::MakeRefPtr<BoxComponent>();
-    RefPtr<Component>& content = children.back();
-    contentbox->SetChild(content);
-
-    auto tapGesture = AceType::MakeRefPtr<TapGesture>();
-    tapGesture->SetOnActionId([weak = WeakClaim(this)](GestureEvent& info) {
-        auto component = weak.Upgrade();
-        if (component && component->buttonClick_) {
-            component->buttonClick_();
-        }
-    });
-
-    RefPtr<BoxComponent> btnbox = AceType::MakeRefPtr<BoxComponent>();
-    btnbox->SetOnClick(tapGesture);
-    btnbox->SetChild(BuildButton());
-    btnbox->SetWidth(Dimension(declaration_->GetImageWidth(), DimensionUnit::VP));
-    btnbox->SetHeight(Dimension(declaration_->GetImageHeight(), DimensionUnit::VP));
-    btnbox->SetFlex(BoxFlex::FLEX_XY);
-    btnbox->SetEnableDebugBoundary(true);
-    RefPtr<DisplayComponent> displayBtn = AceType::MakeRefPtr<DisplayComponent>(btnbox);
-    displayBtn->SetLeft(Dimension(declaration_->GetLeft(), DimensionUnit::VP));
-    displayBtn->SetTop(Dimension(declaration_->GetTop(), DimensionUnit::VP));
-    displayBtn->SetPositionType(PositionType::PTABSOLUTE);
-    if (!GetShowControlButton()) {
-        displayBtn->SetVisible(VisibleType::GONE);
-    } else {
-        displayBtn->SetVisible(VisibleType::VISIBLE);
-    }
-
-    ClearChildren();
-    AppendChild(contentbox);
-    AppendChild(barbox);
+  ClearChildren();
+  AppendChild(contentbox);
+  AppendChild(barbox);
 #if !defined(PREVIEW)
-    auto btnComposed = AceType::MakeRefPtr<V2::InspectorComposedComponent>(
-        V2::InspectorComposedComponent::GenerateId(), V2::IMAGE_COMPONENT_TAG, displayBtn);
-    AppendChild(btnComposed);
+  auto btnComposed = AceType::MakeRefPtr<V2::InspectorComposedComponent>(
+      V2::InspectorComposedComponent::GenerateId(), V2::IMAGE_COMPONENT_TAG,
+      displayBtn);
+  AppendChild(btnComposed);
 #else
-    AppendChild(displayBtn);
+  AppendChild(displayBtn);
 #endif
 }
 
-void SideBarContainerComponent::SetButtonWidth(double width)
-{
-    declaration_->SetImageWidth(width);
+void SideBarContainerComponent::SetButtonWidth(double width) {
+  declaration_->SetImageWidth(width);
 }
 
-void SideBarContainerComponent::SetButtonHeight(double height)
-{
-    declaration_->SetImageHeight(height);
+void SideBarContainerComponent::SetButtonHeight(double height) {
+  declaration_->SetImageHeight(height);
 }
 
-double SideBarContainerComponent::GetButtonWidth() const
-{
-    return declaration_->GetImageWidth();
+double SideBarContainerComponent::GetButtonWidth() const {
+  return declaration_->GetImageWidth();
 }
 
-double SideBarContainerComponent::GetButtonHeight() const
-{
-    return declaration_->GetImageHeight();
+double SideBarContainerComponent::GetButtonHeight() const {
+  return declaration_->GetImageHeight();
 }
 
-double SideBarContainerComponent::GetButtonTop() const
-{
-    return declaration_->GetTop();
+double SideBarContainerComponent::GetButtonTop() const {
+  return declaration_->GetTop();
 }
 
-double SideBarContainerComponent::GetButtonLeft() const
-{
-    return declaration_->GetLeft();
+double SideBarContainerComponent::GetButtonLeft() const {
+  return declaration_->GetLeft();
 }
 
-void SideBarContainerComponent::SetShowIcon(const std::string& path)
-{
-    declaration_->SetShowIcon(path);
+void SideBarContainerComponent::SetShowIcon(const std::string &path) {
+  declaration_->SetShowIcon(path);
 }
 
-std::string& SideBarContainerComponent::GetShowIcon() const
-{
-    return declaration_->GetShowIcon();
+std::string &SideBarContainerComponent::GetShowIcon() const {
+  return declaration_->GetShowIcon();
 }
 
-void SideBarContainerComponent::SetHiddenIcon(const std::string& path)
-{
-    declaration_->SetHiddenIcon(path);
+void SideBarContainerComponent::SetHiddenIcon(const std::string &path) {
+  declaration_->SetHiddenIcon(path);
 }
 
-std::string& SideBarContainerComponent::GetHiddenIcon() const
-{
-    return declaration_->GetHiddenIcon();
+std::string &SideBarContainerComponent::GetHiddenIcon() const {
+  return declaration_->GetHiddenIcon();
 }
 
-void SideBarContainerComponent::SetSwitchIcon(const std::string& path)
-{
-    declaration_->SetSwitchIcon(path);
+void SideBarContainerComponent::SetSwitchIcon(const std::string &path) {
+  declaration_->SetSwitchIcon(path);
 }
 
-std::string& SideBarContainerComponent::GetSwitchIcon() const
-{
-    return declaration_->GetSwitchIcon();
+std::string &SideBarContainerComponent::GetSwitchIcon() const {
+  return declaration_->GetSwitchIcon();
 }
 
-void SideBarContainerComponent::SetButtonLeft(double left)
-{
-    declaration_->SetLeft(left);
+void SideBarContainerComponent::SetButtonLeft(double left) {
+  declaration_->SetLeft(left);
 }
 
-void SideBarContainerComponent::SetButtonTop(double top)
-{
-    declaration_->SetTop(top);
+void SideBarContainerComponent::SetButtonTop(double top) {
+  declaration_->SetTop(top);
 }
 
-void SideBarContainerComponent::SetClickedFunction(std::function<void()>&& clickCallback)
-{
-    buttonClick_ = std::move(clickCallback);
+void SideBarContainerComponent::SetClickedFunction(
+    std::function<void()> &&clickCallback) {
+  buttonClick_ = std::move(clickCallback);
 }
 } // namespace OHOS::Ace

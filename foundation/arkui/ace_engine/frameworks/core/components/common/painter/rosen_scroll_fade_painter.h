@@ -33,13 +33,14 @@ namespace OHOS::Ace {
 
 class RosenScrollFadePainter : public ScrollFadePainter {
 public:
-    void PaintSide(RenderContext& context, const Size& size, const Offset& offset) override;
+  void PaintSide(RenderContext &context, const Size &size,
+                 const Offset &offset) override;
 
 private:
 #ifndef USE_ROSEN_DRAWING
-    void Paint(SkCanvas* canvas, const Size& size, const Offset& offset);
+  void Paint(SkCanvas *canvas, const Size &size, const Offset &offset);
 #else
-    void Paint(RSCanvas* canvas, const Size& size, const Offset& offset);
+  void Paint(RSCanvas *canvas, const Size &size, const Offset &offset);
 #endif
 };
 

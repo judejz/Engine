@@ -20,29 +20,28 @@
 
 namespace OHOS::Ace::NG {
 
-RefPtr<LayoutWrapper> LayoutWrapperBuilder::GetOrCreateWrapperByIndex(int32_t index)
-{
-    auto realIndex = index - startIndex_;
-    auto iter = wrapperMap_.find(realIndex);
-    if (iter != wrapperMap_.end()) {
-        return iter->second;
-    }
-    auto wrapper = OnGetOrCreateWrapperByIndex(realIndex);
-    CHECK_NULL_RETURN(wrapper, nullptr);
-    wrapperMap_.try_emplace(realIndex, wrapper);
-    return wrapper;
+RefPtr<LayoutWrapper>
+LayoutWrapperBuilder::GetOrCreateWrapperByIndex(int32_t index) {
+  auto realIndex = index - startIndex_;
+  auto iter = wrapperMap_.find(realIndex);
+  if (iter != wrapperMap_.end()) {
+    return iter->second;
+  }
+  auto wrapper = OnGetOrCreateWrapperByIndex(realIndex);
+  CHECK_NULL_RETURN(wrapper, nullptr);
+  wrapperMap_.try_emplace(realIndex, wrapper);
+  return wrapper;
 }
 
-const std::list<RefPtr<LayoutWrapper>>& LayoutWrapperBuilder::ExpandAllChildWrappers()
-{
-    return OnExpandChildLayoutWrapper();
+const std::list<RefPtr<LayoutWrapper>> &
+LayoutWrapperBuilder::ExpandAllChildWrappers() {
+  return OnExpandChildLayoutWrapper();
 }
 
-void LayoutWrapperBuilder::RemoveAllChildInRenderTree()
-{
-    for (auto& child : wrapperMap_) {
-        child.second->SetActive(false);
-    }
+void LayoutWrapperBuilder::RemoveAllChildInRenderTree() {
+  for (auto &child : wrapperMap_) {
+    child.second->SetActive(false);
+  }
 }
 
 } // namespace OHOS::Ace::NG

@@ -23,17 +23,17 @@
 
 namespace OHOS::Ace::NG {
 class DialogAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(DialogAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(DialogAccessibilityProperty, AccessibilityProperty);
 
 public:
-    DialogAccessibilityProperty() = default;
+  DialogAccessibilityProperty() = default;
 
-    ~DialogAccessibilityProperty() override = default;
+  ~DialogAccessibilityProperty() override = default;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(DialogAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(DialogAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

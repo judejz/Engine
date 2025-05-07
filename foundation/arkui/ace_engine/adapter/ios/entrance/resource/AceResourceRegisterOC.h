@@ -32,21 +32,19 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface AceResourceRegisterOC : NSObject
 
-@property (nonatomic, weak) id<IAceOnCallEvent> parent;
-@property (nonatomic, copy) IAceOnResourceEvent callbackHandler;
+@property(nonatomic, weak) id<IAceOnCallEvent> parent;
+@property(nonatomic, copy) IAceOnResourceEvent callbackHandler;
 
 - (instancetype)initWithParent:(id<IAceOnCallEvent>)parent;
 
 - (void)registerSyncCallMethod:(NSString *)methodId
-                callMethod:(IAceOnCallSyncResourceMethod)callMethod;
+                    callMethod:(IAceOnCallSyncResourceMethod)callMethod;
 
 - (void)unregisterSyncCallMethod:(NSString *)methodId;
 
-
 - (void)registerPlugin:(AceResourcePlugin *)plugin;
 
-- (int64_t)createResource:(NSString *)resourceType
-                    param:(NSString *)param;
+- (int64_t)createResource:(NSString *)resourceType param:(NSString *)param;
 
 - (id)getObject:(NSString *)resourceHash;
 

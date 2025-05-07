@@ -23,124 +23,124 @@
 
 namespace OHOS::Ace {
 
-AnimatablePath& AnimatablePath::operator=(const AnimatablePath& newValue)
-{
-    SetAnimationOption(newValue.GetAnimationOption());
-    auto context = context_.Upgrade();
-    if (!context || !animationCallback_) {
-        SetValue(newValue.GetValue());
-        return *this;
-    }
-    AnimationOption explicitAnim = context->GetExplicitAnimationOption();
-    if (explicitAnim.IsValid()) {
-        SetAnimationOption(explicitAnim);
-        AnimateTo(newValue.GetValue());
-    } else if (animationOption_.IsValid()) {
-        AnimateTo(newValue.GetValue());
-    } else {
-        SetValue(newValue.GetValue());
-    }
-    isFirstAssign_ = false;
+AnimatablePath &AnimatablePath::operator=(const AnimatablePath &newValue) {
+  SetAnimationOption(newValue.GetAnimationOption());
+  auto context = context_.Upgrade();
+  if (!context || !animationCallback_) {
+    SetValue(newValue.GetValue());
     return *this;
+  }
+  AnimationOption explicitAnim = context->GetExplicitAnimationOption();
+  if (explicitAnim.IsValid()) {
+    SetAnimationOption(explicitAnim);
+    AnimateTo(newValue.GetValue());
+  } else if (animationOption_.IsValid()) {
+    AnimateTo(newValue.GetValue());
+  } else {
+    SetValue(newValue.GetValue());
+  }
+  isFirstAssign_ = false;
+  return *this;
 }
 
-void AnimatablePath::AnimateTo(std::string endValue)
-{
-    if (isFirstAssign_) {
-        isFirstAssign_ = false;
-        SetValue(endValue);
-        return;
-    }
-    if (path_ == endValue) {
-        return;
-    }
-    pathFrom_ = FormatPathString(path_);
-    pathTo_ = FormatPathString(endValue);
-    if (pathFrom_ == pathTo_) {
-        return;
-    }
+void AnimatablePath::AnimateTo(std::string endValue) {
+  if (isFirstAssign_) {
+    isFirstAssign_ = false;
+    SetValue(endValue);
+    return;
+  }
+  if (path_ == endValue) {
+    return;
+  }
+  pathFrom_ = FormatPathString(path_);
+  pathTo_ = FormatPathString(endValue);
+  if (pathFrom_ == pathTo_) {
+    return;
+  }
 
-    ResetController();
+  ResetController();
 
-    SkPath skPathFrom;
-    SkPath skPathTo;
-    SkParsePath::FromSVGString(pathFrom_.c_str(), &skPathFrom);
-    SkParsePath::FromSVGString(pathTo_.c_str(), &skPathTo);
-    if (!skPathTo.isInterpolatable(skPathFrom)) {
-        isFirstAssign_ = false;
-        SetValue(endValue);
-        return;
-    }
+  SkPath skPathFrom;
+  SkPath skPathTo;
+  SkParsePath::FromSVGString(pathFrom_.c_str(), &skPathFrom);
+  SkParsePath::FromSVGString(pathTo_.c_str(), &skPathTo);
+  if (!skPathTo.isInterpolatable(skPathFrom)) {
+    isFirstAssign_ = false;
+    SetValue(endValue);
+    return;
+  }
 
-    if (!animationController_) {
-        animationController_ = CREATE_ANIMATOR(context_);
-    }
-    RefPtr<CurveAnimation<double>> animation =
-        AceType::MakeRefPtr<CurveAnimation<double>>(0.0, 1.0, animationOption_.GetCurve());
-    animation->AddListener(std::bind(&AnimatablePath::OnAnimationCallback, this, std::placeholders::_1));
+  if (!animationController_) {
+    animationController_ = CREATE_ANIMATOR(context_);
+  }
+  RefPtr<CurveAnimation<double>> animation =
+      AceType::MakeRefPtr<CurveAnimation<double>>(0.0, 1.0,
+                                                  animationOption_.GetCurve());
+  animation->AddListener(std::bind(&AnimatablePath::OnAnimationCallback, this,
+                                   std::placeholders::_1));
 
-    animationController_->AddInterpolator(animation);
-    auto onFinishEvent = animationOption_.GetOnFinishEvent();
-    if (onFinishEvent) {
-        animationController_->AddStopListener([onFinishEvent, weakContext = context_] {
-            auto context = weakContext.Upgrade();
-            if (context) {
-                context->PostAsyncEvent(onFinishEvent, "ArkUIAnimatablePathFinishEvent");
-            } else {
-                LOGE("the context is null");
-            }
+  animationController_->AddInterpolator(animation);
+  auto onFinishEvent = animationOption_.GetOnFinishEvent();
+  if (onFinishEvent) {
+    animationController_->AddStopListener(
+        [onFinishEvent, weakContext = context_] {
+          auto context = weakContext.Upgrade();
+          if (context) {
+            context->PostAsyncEvent(onFinishEvent,
+                                    "ArkUIAnimatablePathFinishEvent");
+          } else {
+            LOGE("the context is null");
+          }
         });
-    }
-    animationController_->SetDuration(animationOption_.GetDuration());
-    animationController_->SetStartDelay(animationOption_.GetDelay());
-    animationController_->SetIteration(animationOption_.GetIteration());
-    animationController_->SetTempo(animationOption_.GetTempo());
-    animationController_->SetAnimationDirection(animationOption_.GetAnimationDirection());
-    animationController_->Play();
+  }
+  animationController_->SetDuration(animationOption_.GetDuration());
+  animationController_->SetStartDelay(animationOption_.GetDelay());
+  animationController_->SetIteration(animationOption_.GetIteration());
+  animationController_->SetTempo(animationOption_.GetTempo());
+  animationController_->SetAnimationDirection(
+      animationOption_.GetAnimationDirection());
+  animationController_->Play();
 }
 
-void AnimatablePath::ResetController()
-{
-    if (animationController_) {
-        if (!animationController_->IsStopped()) {
-            animationController_->Stop();
-        }
-        animationController_->ClearInterpolators();
-        animationController_->ClearAllListeners();
-        animationController_.Reset();
+void AnimatablePath::ResetController() {
+  if (animationController_) {
+    if (!animationController_->IsStopped()) {
+      animationController_->Stop();
     }
+    animationController_->ClearInterpolators();
+    animationController_->ClearAllListeners();
+    animationController_.Reset();
+  }
 }
 
-void AnimatablePath::OnAnimationCallback(double value)
-{
-    SkPath skPathFrom;
-    SkPath skPathTo;
-    SkParsePath::FromSVGString(pathFrom_.c_str(), &skPathFrom);
-    SkParsePath::FromSVGString(pathTo_.c_str(), &skPathTo);
+void AnimatablePath::OnAnimationCallback(double value) {
+  SkPath skPathFrom;
+  SkPath skPathTo;
+  SkParsePath::FromSVGString(pathFrom_.c_str(), &skPathFrom);
+  SkParsePath::FromSVGString(pathTo_.c_str(), &skPathTo);
 
-    SkPath out;
-    SkString outString;
-    if (skPathTo.interpolate(skPathFrom, value, &out)) {
-        SkParsePath::ToSVGString(out, &outString);
-        SetValue(outString.c_str());
-    } else {
-        SetValue(pathTo_);
-    }
+  SkPath out;
+  SkString outString;
+  if (skPathTo.interpolate(skPathFrom, value, &out)) {
+    SkParsePath::ToSVGString(out, &outString);
+    SetValue(outString.c_str());
+  } else {
+    SetValue(pathTo_);
+  }
 
-    if (animationCallback_) {
-        animationCallback_();
-    }
+  if (animationCallback_) {
+    animationCallback_();
+  }
 }
 
 // Format path string before judging whether interpolation can be done
 // e.g. 'M0 20 L50 50 L50 100 Z' --> 'M0 20L50 50L50 100L0 20Z'
-std::string AnimatablePath::FormatPathString(const std::string& path)
-{
-    SkPath skPath;
-    SkString outString;
-    SkParsePath::FromSVGString(path.c_str(), &skPath);
-    SkParsePath::ToSVGString(skPath, &outString);
-    return outString.c_str();
+std::string AnimatablePath::FormatPathString(const std::string &path) {
+  SkPath skPath;
+  SkString outString;
+  SkParsePath::FromSVGString(path.c_str(), &skPath);
+  SkParsePath::ToSVGString(skPath, &outString);
+  return outString.c_str();
 }
 
-}
+} // namespace OHOS::Ace

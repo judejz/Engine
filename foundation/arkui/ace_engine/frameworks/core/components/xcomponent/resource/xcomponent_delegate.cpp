@@ -35,123 +35,131 @@ constexpr char NTC_PARAM_TOP[] = "top";
 constexpr char NTC_PARAM_NAME[] = "name";
 constexpr char NTC_PARAM_ID[] = "id";
 constexpr char NTC_ERROR[] = "create error";
-constexpr char XCOMPONENT_ERROR_CODE_CREATEFAIL[] = "error-xcomponent-delegate-000001";
-constexpr char XCOMPONENT_ERROR_MSG_CREATEFAIL[] = "create xcomponent_delegate failed.";
+constexpr char XCOMPONENT_ERROR_CODE_CREATEFAIL[] =
+    "error-xcomponent-delegate-000001";
+constexpr char XCOMPONENT_ERROR_MSG_CREATEFAIL[] =
+    "create xcomponent_delegate failed.";
 } // namespace
 
-XComponentDelegate::~XComponentDelegate()
-{
-    ReleasePlatformResource();
-}
+XComponentDelegate::~XComponentDelegate() { ReleasePlatformResource(); }
 
-void XComponentDelegate::ReleasePlatformResource()
-{
-    auto delegate = WeakClaim(this).Upgrade();
-    if (delegate) {
-        delegate->Release();
-    }
+void XComponentDelegate::ReleasePlatformResource() {
+  auto delegate = WeakClaim(this).Upgrade();
+  if (delegate) {
+    delegate->Release();
+  }
 }
 
 void XComponentDelegate::CreatePlatformResource(
-    const Size& size, const Offset& position, const WeakPtr<PipelineContext>& context)
-{
-    ReleasePlatformResource();
-    CreatePluginResource(size, position, context);
+    const Size &size, const Offset &position,
+    const WeakPtr<PipelineContext> &context) {
+  ReleasePlatformResource();
+  CreatePluginResource(size, position, context);
 }
 
 void XComponentDelegate::CreatePluginResource(
-    const Size& size, const Offset& position, const WeakPtr<PipelineContext>& context)
-{
-    state_ = State::CREATING;
+    const Size &size, const Offset &position,
+    const WeakPtr<PipelineContext> &context) {
+  state_ = State::CREATING;
 
-    auto xcomponentCom = xcomponentComponent_.Upgrade();
-    if (!xcomponentCom) {
-        state_ = State::CREATEFAILED;
-        OnError(NTC_ERROR, "fail to call XComponentDelegate::Create due to xcomponentComponent is null");
-        return;
-    }
+  auto xcomponentCom = xcomponentComponent_.Upgrade();
+  if (!xcomponentCom) {
+    state_ = State::CREATEFAILED;
+    OnError(NTC_ERROR, "fail to call XComponentDelegate::Create due to "
+                       "xcomponentComponent is null");
+    return;
+  }
 
-    auto pipelineContext = context.Upgrade();
-    if (!pipelineContext) {
-        state_ = State::CREATEFAILED;
-        OnError(NTC_ERROR, "fail to call XComponentDelegate::Create due to context is null");
-        return;
-    }
-    context_  = context;
-    auto platformTaskExecutor = SingleTaskExecutor::Make(pipelineContext->GetTaskExecutor(),
-                                                         TaskExecutor::TaskType::PLATFORM);
-    auto resRegister = pipelineContext->GetPlatformResRegister();
+  auto pipelineContext = context.Upgrade();
+  if (!pipelineContext) {
+    state_ = State::CREATEFAILED;
+    OnError(NTC_ERROR,
+            "fail to call XComponentDelegate::Create due to context is null");
+    return;
+  }
+  context_ = context;
+  auto platformTaskExecutor = SingleTaskExecutor::Make(
+      pipelineContext->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
+  auto resRegister = pipelineContext->GetPlatformResRegister();
 
-    platformTaskExecutor.PostTask([this, resRegister, size, position] {
+  platformTaskExecutor.PostTask(
+      [this, resRegister, size, position] {
         auto xcomponentCom = this->xcomponentComponent_.Upgrade();
         if (!xcomponentCom) {
-            OnError(NTC_ERROR, "fail to call XComponentDelegate::SetSrc PostTask");
+          OnError(NTC_ERROR,
+                  "fail to call XComponentDelegate::SetSrc PostTask");
         }
 
         if (!resRegister) {
-            if (onError_) {
-                onError_(XCOMPONENT_ERROR_CODE_CREATEFAIL, XCOMPONENT_ERROR_MSG_CREATEFAIL);
-            }
-            return;
+          if (onError_) {
+            onError_(XCOMPONENT_ERROR_CODE_CREATEFAIL,
+                     XCOMPONENT_ERROR_MSG_CREATEFAIL);
+          }
+          return;
         }
         auto context = this->context_.Upgrade();
         if (!context) {
-            LOGE("context is null");
-            return;
+          LOGE("context is null");
+          return;
         }
 
         std::stringstream paramStream;
-        paramStream << NTC_PARAM_XCOMPONENT << XCOMPONENT_PARAM_EQUALS
-                    << id_ << XCOMPONENT_PARAM_AND
-                    << NTC_PARAM_WIDTH << XCOMPONENT_PARAM_EQUALS
-                    << size.Width() * context->GetViewScale() << XCOMPONENT_PARAM_AND
-                    << NTC_PARAM_HEIGHT << XCOMPONENT_PARAM_EQUALS
-                    << size.Height() * context->GetViewScale() << XCOMPONENT_PARAM_AND
-                    << NTC_PARAM_LEFT << XCOMPONENT_PARAM_EQUALS
-                    << position.GetX() * context->GetViewScale() << XCOMPONENT_PARAM_AND
-                    << NTC_PARAM_TOP << XCOMPONENT_PARAM_EQUALS
-                    << position.GetY() * context->GetViewScale() << XCOMPONENT_PARAM_AND
-                    << NTC_PARAM_NAME << XCOMPONENT_PARAM_EQUALS
-                    << xcomponentCom->GetName() << XCOMPONENT_PARAM_AND
-                    << NTC_PARAM_ID << XCOMPONENT_PARAM_EQUALS
-                    << xcomponentCom->GetId() << XCOMPONENT_PARAM_AND;
+        paramStream << NTC_PARAM_XCOMPONENT << XCOMPONENT_PARAM_EQUALS << id_
+                    << XCOMPONENT_PARAM_AND << NTC_PARAM_WIDTH
+                    << XCOMPONENT_PARAM_EQUALS
+                    << size.Width() * context->GetViewScale()
+                    << XCOMPONENT_PARAM_AND << NTC_PARAM_HEIGHT
+                    << XCOMPONENT_PARAM_EQUALS
+                    << size.Height() * context->GetViewScale()
+                    << XCOMPONENT_PARAM_AND << NTC_PARAM_LEFT
+                    << XCOMPONENT_PARAM_EQUALS
+                    << position.GetX() * context->GetViewScale()
+                    << XCOMPONENT_PARAM_AND << NTC_PARAM_TOP
+                    << XCOMPONENT_PARAM_EQUALS
+                    << position.GetY() * context->GetViewScale()
+                    << XCOMPONENT_PARAM_AND << NTC_PARAM_NAME
+                    << XCOMPONENT_PARAM_EQUALS << xcomponentCom->GetName()
+                    << XCOMPONENT_PARAM_AND << NTC_PARAM_ID
+                    << XCOMPONENT_PARAM_EQUALS << xcomponentCom->GetId()
+                    << XCOMPONENT_PARAM_AND;
         std::string param = paramStream.str();
         id_ = resRegister->CreateResource(XCOMPONENT_CREATE, param);
         if (id_ == X_INVALID_ID) {
-            if (onError_) {
-                onError_(XCOMPONENT_ERROR_CODE_CREATEFAIL, XCOMPONENT_ERROR_MSG_CREATEFAIL);
-            }
-            return;
+          if (onError_) {
+            onError_(XCOMPONENT_ERROR_CODE_CREATEFAIL,
+                     XCOMPONENT_ERROR_MSG_CREATEFAIL);
+          }
+          return;
         }
         state_ = State::CREATED;
         hash_ = MakeResourceHash();
-    }, "ArkUIXComponentCreatePluginResource");
+      },
+      "ArkUIXComponentCreatePluginResource");
 }
 
 // upper ui component which inherited from XComponentComponent
-// could implement some curtain createdCallback to customized controller interface
-void XComponentDelegate::AddCreatedCallback(const CreatedCallback& createdCallback)
-{
-    ACE_DCHECK(createdCallback != nullptr);
-    ACE_DCHECK(state_ != State::RELEASED);
-    createdCallbacks_.emplace_back(createdCallback);
+// could implement some curtain createdCallback to customized controller
+// interface
+void XComponentDelegate::AddCreatedCallback(
+    const CreatedCallback &createdCallback) {
+  ACE_DCHECK(createdCallback != nullptr);
+  ACE_DCHECK(state_ != State::RELEASED);
+  createdCallbacks_.emplace_back(createdCallback);
 }
 
-void XComponentDelegate::RemoveCreatedCallback()
-{
-    ACE_DCHECK(state_ != State::RELEASED);
-    createdCallbacks_.pop_back();
+void XComponentDelegate::RemoveCreatedCallback() {
+  ACE_DCHECK(state_ != State::RELEASED);
+  createdCallbacks_.pop_back();
 }
 
-void XComponentDelegate::AddReleasedCallback(const ReleasedCallback& releasedCallback)
-{
-    ACE_DCHECK(releasedCallback != nullptr && state_ != State::RELEASED);
-    releasedCallbacks_.emplace_back(releasedCallback);
+void XComponentDelegate::AddReleasedCallback(
+    const ReleasedCallback &releasedCallback) {
+  ACE_DCHECK(releasedCallback != nullptr && state_ != State::RELEASED);
+  releasedCallbacks_.emplace_back(releasedCallback);
 }
 
-void XComponentDelegate::RemoveReleasedCallback()
-{
-    ACE_DCHECK(state_ != State::RELEASED);
-    releasedCallbacks_.pop_back();
+void XComponentDelegate::RemoveReleasedCallback() {
+  ACE_DCHECK(state_ != State::RELEASED);
+  releasedCallbacks_.pop_back();
 }
 } // namespace OHOS::Ace

@@ -17,8 +17,8 @@
 #include <memory>
 #include <optional>
 
-#include "gtest/gtest.h"
 #include "test/mock/core/render/mock_paragraph.h"
+#include "gtest/gtest.h"
 
 #include "base/json/json_util.h"
 #include "base/memory/ace_type.h"
@@ -26,15 +26,15 @@
 #include "core/components/common/properties/text_style.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/layout/layout_property.h"
+#include "core/components_ng/pattern/image/image_model_ng.h"
 #include "core/components_ng/pattern/text/image_span_view.h"
 #include "core/components_ng/pattern/text/span_model_ng.h"
 #include "core/components_ng/pattern/text/span_node.h"
 #include "core/components_ng/pattern/text/symbol_span_model_ng.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
-#include "core/components_ng/pattern/image/image_model_ng.h"
-#include "frameworks/core/components_ng/pattern/image/image_layout_property.h"
 #include "frameworks/core/common/ai/data_detector_mgr.h"
+#include "frameworks/core/components_ng/pattern/image/image_layout_property.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -43,7 +43,7 @@ namespace {
 const InspectorFilter filter;
 const std::string CREATE_VALUE = "Hello World";
 const Dimension FONT_SIZE_VALUE = Dimension(20.1, DimensionUnit::PX);
-const std::vector<std::string> FONT_FAMILY_VALUE = { "cursive" };
+const std::vector<std::string> FONT_FAMILY_VALUE = {"cursive"};
 const Dimension LETTER_SPACING = Dimension(10, DimensionUnit::PX);
 const Dimension LINE_HEIGHT_VALUE = Dimension(10, DimensionUnit::PX);
 const Ace::FontStyle ITALIC_FONT_STYLE_VALUE = Ace::FontStyle::ITALIC;
@@ -52,22 +52,18 @@ const Ace::FontStyle ITALIC_FONT_STYLE_VALUE = Ace::FontStyle::ITALIC;
 class SpanTestNg : public testing::Test {};
 
 class TestNode : public UINode {
-    DECLARE_ACE_TYPE(TestNode, UINode);
+  DECLARE_ACE_TYPE(TestNode, UINode);
 
 public:
-    static RefPtr<TestNode> CreateTestNode(int32_t nodeId)
-    {
-        auto spanNode = MakeRefPtr<TestNode>(nodeId);
-        return spanNode;
-    };
+  static RefPtr<TestNode> CreateTestNode(int32_t nodeId) {
+    auto spanNode = MakeRefPtr<TestNode>(nodeId);
+    return spanNode;
+  };
 
-    bool IsAtomicNode() const override
-    {
-        return true;
-    }
+  bool IsAtomicNode() const override { return true; }
 
-    explicit TestNode(int32_t nodeId) : UINode("TestNode", nodeId) {}
-    ~TestNode() override = default;
+  explicit TestNode(int32_t nodeId) : UINode("TestNode", nodeId) {}
+  ~TestNode() override = default;
 };
 
 /**
@@ -75,26 +71,26 @@ public:
  * @tc.desc: Test baseline offset of span.
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(0.0, DimensionUnit::PX);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(0.0, DimensionUnit::PX));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(0.0, DimensionUnit::PX);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(0.0, DimensionUnit::PX));
 }
 
 /**
@@ -102,26 +98,26 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest002, TestSize.Level1)
  * @tc.desc: Test baseline offset of span.
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest003, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(0.0, DimensionUnit::VP);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(0.0, DimensionUnit::VP));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(0.0, DimensionUnit::VP);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(0.0, DimensionUnit::VP));
 }
 
 /**
@@ -129,26 +125,26 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest003, TestSize.Level1)
  * @tc.desc: Test baseline offset of span.
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest004, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(0.0, DimensionUnit::FP);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(0.0, DimensionUnit::FP));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(0.0, DimensionUnit::FP);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(0.0, DimensionUnit::FP));
 }
 
 /**
@@ -156,26 +152,26 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest004, TestSize.Level1)
  * @tc.desc: Test baseline offset of span.
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest005, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(0.0, DimensionUnit::LPX);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(0.0, DimensionUnit::LPX));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(0.0, DimensionUnit::LPX);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(0.0, DimensionUnit::LPX));
 }
 
 /**
@@ -183,26 +179,26 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest005, TestSize.Level1)
  * @tc.desc: Test baseline offset of span.
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest006, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest006, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(0.0, DimensionUnit::AUTO);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(0.0, DimensionUnit::AUTO));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(0.0, DimensionUnit::AUTO);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(0.0, DimensionUnit::AUTO));
 }
 
 /**
@@ -210,26 +206,26 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest006, TestSize.Level1)
  * @tc.desc: Test baseline offset of span.
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest007, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(10.0, DimensionUnit::PX);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::PX));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(10.0, DimensionUnit::PX);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::PX));
 }
 
 /**
@@ -237,26 +233,26 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest007, TestSize.Level1)
  * @tc.desc: Test baseline offset of span.
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest008, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest008, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(10.0, DimensionUnit::VP);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::VP));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(10.0, DimensionUnit::VP);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::VP));
 }
 
 /**
@@ -264,26 +260,26 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest008, TestSize.Level1)
  * @tc.desc: Test baseline offset of span.
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest009, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest009, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(10.0, DimensionUnit::FP);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::FP));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(10.0, DimensionUnit::FP);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::FP));
 }
 
 /**
@@ -291,26 +287,26 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest009, TestSize.Level1)
  * @tc.desc: Test baseline offset of span.
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest010, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest010, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(10.0, DimensionUnit::LPX);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::LPX));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(10.0, DimensionUnit::LPX);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::LPX));
 }
 
 /**
@@ -318,26 +314,27 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest010, TestSize.Level1)
  * @tc.desc: Test baseline offset of span.
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest011, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest011, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(10.0, DimensionUnit::AUTO);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::AUTO));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(10.0, DimensionUnit::AUTO);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(),
+            Dimension(10.0, DimensionUnit::AUTO));
 }
 
 /**
@@ -345,26 +342,26 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest011, TestSize.Level1)
  * @tc.desc: Test baseline offset of span.
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest012, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest012, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(-10.0, DimensionUnit::PX);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::PX));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(-10.0, DimensionUnit::PX);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::PX));
 }
 
 /**
@@ -372,26 +369,26 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest012, TestSize.Level1)
  * @tc.desc: Test baseline offset of span.
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest013, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest013, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(-10.0, DimensionUnit::VP);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::VP));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(-10.0, DimensionUnit::VP);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::VP));
 }
 
 /**
@@ -399,26 +396,26 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest013, TestSize.Level1)
  * @tc.desc: Test baseline offset of span.
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest014, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest014, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(-10.0, DimensionUnit::FP);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::FP));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(-10.0, DimensionUnit::FP);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::FP));
 }
 
 /**
@@ -426,26 +423,27 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest014, TestSize.Level1)
  * @tc.desc: Test baseline offset of span.
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest015, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest015, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(-10.0, DimensionUnit::LPX);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::LPX));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(-10.0, DimensionUnit::LPX);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(),
+            Dimension(-10.0, DimensionUnit::LPX));
 }
 
 /**
@@ -453,26 +451,27 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest015, TestSize.Level1)
  * @tc.desc: Test baseline offset of span.
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest016, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest016, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(-10.0, DimensionUnit::AUTO);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::AUTO));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(-10.0, DimensionUnit::AUTO);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(),
+            Dimension(-10.0, DimensionUnit::AUTO));
 }
 
 /**
@@ -480,26 +479,27 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest016, TestSize.Level1)
  * @tc.desc: Test baseline offset of span.
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest017, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest017, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(10000.0, DimensionUnit::PX);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10000.0, DimensionUnit::PX));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(10000.0, DimensionUnit::PX);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(),
+            Dimension(10000.0, DimensionUnit::PX));
 }
 
 /**
@@ -507,26 +507,27 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest017, TestSize.Level1)
  * @tc.desc: Test baseline offset of span.
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest018, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest018, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(10000.0, DimensionUnit::VP);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10000.0, DimensionUnit::VP));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(10000.0, DimensionUnit::VP);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(),
+            Dimension(10000.0, DimensionUnit::VP));
 }
 
 /**
@@ -534,26 +535,27 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest018, TestSize.Level1)
  * @tc.desc: Test baseline offset of span.
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest019, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest019, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(10000.0, DimensionUnit::FP);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10000.0, DimensionUnit::FP));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(10000.0, DimensionUnit::FP);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(),
+            Dimension(10000.0, DimensionUnit::FP));
 }
 
 /**
@@ -561,26 +563,27 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest019, TestSize.Level1)
  * @tc.desc: Test baseline offset of span.
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest020, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest020, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(10000.0, DimensionUnit::LPX);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10000.0, DimensionUnit::LPX));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(10000.0, DimensionUnit::LPX);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(),
+            Dimension(10000.0, DimensionUnit::LPX));
 }
 
 /**
@@ -588,26 +591,27 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest020, TestSize.Level1)
  * @tc.desc: Test baseline offset of span.
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest021, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest021, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(10000.0, DimensionUnit::AUTO);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10000.0, DimensionUnit::AUTO));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(10000.0, DimensionUnit::AUTO);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(),
+            Dimension(10000.0, DimensionUnit::AUTO));
 }
 
 /**
@@ -615,54 +619,55 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest021, TestSize.Level1)
  * @tc.desc: Test baseline offset of span.
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest022, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest022, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(10.0, DimensionUnit::PX);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::PX));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(10.0, DimensionUnit::PX);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::PX));
 
-    /**
-     * @tc.steps: step4. test baseline offset
-     */
-    offset = Dimension(10.0, DimensionUnit::VP);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::VP));
+  /**
+   * @tc.steps: step4. test baseline offset
+   */
+  offset = Dimension(10.0, DimensionUnit::VP);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::VP));
 
-    /**
-     * @tc.steps: step5. test baseline offset
-     */
-    offset = Dimension(10.0, DimensionUnit::FP);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::FP));
+  /**
+   * @tc.steps: step5. test baseline offset
+   */
+  offset = Dimension(10.0, DimensionUnit::FP);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::FP));
 
-    /**
-     * @tc.steps: step6. test baseline offset
-     */
-    offset = Dimension(10.0, DimensionUnit::LPX);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::LPX));
+  /**
+   * @tc.steps: step6. test baseline offset
+   */
+  offset = Dimension(10.0, DimensionUnit::LPX);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::LPX));
 
-    /**
-     * @tc.steps: step7. test baseline offset
-     */
-    offset = Dimension(10.0, DimensionUnit::AUTO);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::AUTO));
+  /**
+   * @tc.steps: step7. test baseline offset
+   */
+  offset = Dimension(10.0, DimensionUnit::AUTO);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(),
+            Dimension(10.0, DimensionUnit::AUTO));
 }
 
 /**
@@ -670,60 +675,61 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest022, TestSize.Level1)
  * @tc.desc: Test baseline offset of span and more attribute settings
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest023, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest023, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
-    spanModelNG.SetFontSize(FONT_SIZE_VALUE);
-    spanModelNG.SetFontWeight(FontWeight::BOLD);
-    spanModelNG.SetFontFamily(FONT_FAMILY_VALUE);
-    spanModelNG.SetLetterSpacing(LETTER_SPACING);
-    spanModelNG.SetLineHeight(LINE_HEIGHT_VALUE);
-    spanModelNG.SetItalicFontStyle(ITALIC_FONT_STYLE_VALUE);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
+  spanModelNG.SetFontSize(FONT_SIZE_VALUE);
+  spanModelNG.SetFontWeight(FontWeight::BOLD);
+  spanModelNG.SetFontFamily(FONT_FAMILY_VALUE);
+  spanModelNG.SetLetterSpacing(LETTER_SPACING);
+  spanModelNG.SetLineHeight(LINE_HEIGHT_VALUE);
+  spanModelNG.SetItalicFontStyle(ITALIC_FONT_STYLE_VALUE);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(10.0, DimensionUnit::PX);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::PX));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(10.0, DimensionUnit::PX);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::PX));
 
-    /**
-     * @tc.steps: step4. test baseline offset
-     */
-    offset = Dimension(10.0, DimensionUnit::VP);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::VP));
+  /**
+   * @tc.steps: step4. test baseline offset
+   */
+  offset = Dimension(10.0, DimensionUnit::VP);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::VP));
 
-    /**
-     * @tc.steps: step5. test baseline offset
-     */
-    offset = Dimension(10.0, DimensionUnit::FP);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::FP));
+  /**
+   * @tc.steps: step5. test baseline offset
+   */
+  offset = Dimension(10.0, DimensionUnit::FP);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::FP));
 
-    /**
-     * @tc.steps: step6. test baseline offset
-     */
-    offset = Dimension(10.0, DimensionUnit::LPX);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::LPX));
+  /**
+   * @tc.steps: step6. test baseline offset
+   */
+  offset = Dimension(10.0, DimensionUnit::LPX);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::LPX));
 
-    /**
-     * @tc.steps: step7. test baseline offset
-     */
-    offset = Dimension(10.0, DimensionUnit::AUTO);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10.0, DimensionUnit::AUTO));
+  /**
+   * @tc.steps: step7. test baseline offset
+   */
+  offset = Dimension(10.0, DimensionUnit::AUTO);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(),
+            Dimension(10.0, DimensionUnit::AUTO));
 }
 
 /**
@@ -731,60 +737,60 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest023, TestSize.Level1)
  * @tc.desc: Test baseline offset of span and more attribute settings
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest024, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest024, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
-    spanModelNG.SetFontSize(FONT_SIZE_VALUE);
-    spanModelNG.SetFontWeight(FontWeight::BOLD);
-    spanModelNG.SetFontFamily(FONT_FAMILY_VALUE);
-    spanModelNG.SetLetterSpacing(LETTER_SPACING);
-    spanModelNG.SetLineHeight(LINE_HEIGHT_VALUE);
-    spanModelNG.SetItalicFontStyle(ITALIC_FONT_STYLE_VALUE);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
+  spanModelNG.SetFontSize(FONT_SIZE_VALUE);
+  spanModelNG.SetFontWeight(FontWeight::BOLD);
+  spanModelNG.SetFontFamily(FONT_FAMILY_VALUE);
+  spanModelNG.SetLetterSpacing(LETTER_SPACING);
+  spanModelNG.SetLineHeight(LINE_HEIGHT_VALUE);
+  spanModelNG.SetItalicFontStyle(ITALIC_FONT_STYLE_VALUE);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(0.0, DimensionUnit::PX);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(0.0, DimensionUnit::PX));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(0.0, DimensionUnit::PX);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(0.0, DimensionUnit::PX));
 
-    /**
-     * @tc.steps: step4. test baseline offset
-     */
-    offset = Dimension(0.0, DimensionUnit::VP);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(0.0, DimensionUnit::VP));
+  /**
+   * @tc.steps: step4. test baseline offset
+   */
+  offset = Dimension(0.0, DimensionUnit::VP);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(0.0, DimensionUnit::VP));
 
-    /**
-     * @tc.steps: step5. test baseline offset
-     */
-    offset = Dimension(0.0, DimensionUnit::FP);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(0.0, DimensionUnit::FP));
+  /**
+   * @tc.steps: step5. test baseline offset
+   */
+  offset = Dimension(0.0, DimensionUnit::FP);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(0.0, DimensionUnit::FP));
 
-    /**
-     * @tc.steps: step6. test baseline offset
-     */
-    offset = Dimension(0.0, DimensionUnit::LPX);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(0.0, DimensionUnit::LPX));
+  /**
+   * @tc.steps: step6. test baseline offset
+   */
+  offset = Dimension(0.0, DimensionUnit::LPX);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(0.0, DimensionUnit::LPX));
 
-    /**
-     * @tc.steps: step7. test baseline offset
-     */
-    offset = Dimension(0.0, DimensionUnit::AUTO);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(0.0, DimensionUnit::AUTO));
+  /**
+   * @tc.steps: step7. test baseline offset
+   */
+  offset = Dimension(0.0, DimensionUnit::AUTO);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(0.0, DimensionUnit::AUTO));
 }
 
 /**
@@ -792,60 +798,62 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest024, TestSize.Level1)
  * @tc.desc: Test baseline offset of span and more attribute settings
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest025, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest025, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
-    spanModelNG.SetFontSize(FONT_SIZE_VALUE);
-    spanModelNG.SetFontWeight(FontWeight::BOLD);
-    spanModelNG.SetFontFamily(FONT_FAMILY_VALUE);
-    spanModelNG.SetLetterSpacing(LETTER_SPACING);
-    spanModelNG.SetLineHeight(LINE_HEIGHT_VALUE);
-    spanModelNG.SetItalicFontStyle(ITALIC_FONT_STYLE_VALUE);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
+  spanModelNG.SetFontSize(FONT_SIZE_VALUE);
+  spanModelNG.SetFontWeight(FontWeight::BOLD);
+  spanModelNG.SetFontFamily(FONT_FAMILY_VALUE);
+  spanModelNG.SetLetterSpacing(LETTER_SPACING);
+  spanModelNG.SetLineHeight(LINE_HEIGHT_VALUE);
+  spanModelNG.SetItalicFontStyle(ITALIC_FONT_STYLE_VALUE);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(-10.0, DimensionUnit::PX);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::PX));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(-10.0, DimensionUnit::PX);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::PX));
 
-    /**
-     * @tc.steps: step4. test baseline offset
-     */
-    offset = Dimension(-10.0, DimensionUnit::VP);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::VP));
+  /**
+   * @tc.steps: step4. test baseline offset
+   */
+  offset = Dimension(-10.0, DimensionUnit::VP);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::VP));
 
-    /**
-     * @tc.steps: step5. test baseline offset
-     */
-    offset = Dimension(-10.0, DimensionUnit::FP);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::FP));
+  /**
+   * @tc.steps: step5. test baseline offset
+   */
+  offset = Dimension(-10.0, DimensionUnit::FP);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::FP));
 
-    /**
-     * @tc.steps: step6. test baseline offset
-     */
-    offset = Dimension(-10.0, DimensionUnit::LPX);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::LPX));
+  /**
+   * @tc.steps: step6. test baseline offset
+   */
+  offset = Dimension(-10.0, DimensionUnit::LPX);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(),
+            Dimension(-10.0, DimensionUnit::LPX));
 
-    /**
-     * @tc.steps: step7. test baseline offset
-     */
-    offset = Dimension(-10.0, DimensionUnit::AUTO);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::AUTO));
+  /**
+   * @tc.steps: step7. test baseline offset
+   */
+  offset = Dimension(-10.0, DimensionUnit::AUTO);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(),
+            Dimension(-10.0, DimensionUnit::AUTO));
 }
 
 /**
@@ -853,60 +861,65 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest025, TestSize.Level1)
  * @tc.desc: Test baseline offset of span and more attribute settings
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest026, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create span node
-     */
-    SpanModelNG spanModelNG;
-    spanModelNG.Create(CREATE_VALUE);
+HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest026, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create span node
+   */
+  SpanModelNG spanModelNG;
+  spanModelNG.Create(CREATE_VALUE);
 
-    /**
-     * @tc.steps: step2. get span node
-     */
-    auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    ASSERT_NE(spanNode, nullptr);
-    spanModelNG.SetFontSize(FONT_SIZE_VALUE);
-    spanModelNG.SetFontWeight(FontWeight::BOLD);
-    spanModelNG.SetFontFamily(FONT_FAMILY_VALUE);
-    spanModelNG.SetLetterSpacing(LETTER_SPACING);
-    spanModelNG.SetLineHeight(LINE_HEIGHT_VALUE);
-    spanModelNG.SetItalicFontStyle(ITALIC_FONT_STYLE_VALUE);
+  /**
+   * @tc.steps: step2. get span node
+   */
+  auto spanNode = AceType::DynamicCast<SpanNode>(
+      ViewStackProcessor::GetInstance()->GetMainElementNode());
+  ASSERT_NE(spanNode, nullptr);
+  spanModelNG.SetFontSize(FONT_SIZE_VALUE);
+  spanModelNG.SetFontWeight(FontWeight::BOLD);
+  spanModelNG.SetFontFamily(FONT_FAMILY_VALUE);
+  spanModelNG.SetLetterSpacing(LETTER_SPACING);
+  spanModelNG.SetLineHeight(LINE_HEIGHT_VALUE);
+  spanModelNG.SetItalicFontStyle(ITALIC_FONT_STYLE_VALUE);
 
-    /**
-     * @tc.steps: step3. test baseline offset
-     */
-    Dimension offset = Dimension(10000.0, DimensionUnit::PX);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10000.0, DimensionUnit::PX));
+  /**
+   * @tc.steps: step3. test baseline offset
+   */
+  Dimension offset = Dimension(10000.0, DimensionUnit::PX);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(),
+            Dimension(10000.0, DimensionUnit::PX));
 
-    /**
-     * @tc.steps: step4. test baseline offset
-     */
-    offset = Dimension(10000.0, DimensionUnit::VP);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10000.0, DimensionUnit::VP));
+  /**
+   * @tc.steps: step4. test baseline offset
+   */
+  offset = Dimension(10000.0, DimensionUnit::VP);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(),
+            Dimension(10000.0, DimensionUnit::VP));
 
-    /**
-     * @tc.steps: step5. test baseline offset
-     */
-    offset = Dimension(10000.0, DimensionUnit::FP);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10000.0, DimensionUnit::FP));
+  /**
+   * @tc.steps: step5. test baseline offset
+   */
+  offset = Dimension(10000.0, DimensionUnit::FP);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(),
+            Dimension(10000.0, DimensionUnit::FP));
 
-    /**
-     * @tc.steps: step6. test baseline offset
-     */
-    offset = Dimension(10000.0, DimensionUnit::LPX);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10000.0, DimensionUnit::LPX));
+  /**
+   * @tc.steps: step6. test baseline offset
+   */
+  offset = Dimension(10000.0, DimensionUnit::LPX);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(),
+            Dimension(10000.0, DimensionUnit::LPX));
 
-    /**
-     * @tc.steps: step7. test baseline offset
-     */
-    offset = Dimension(10000.0, DimensionUnit::AUTO);
-    spanModelNG.SetBaselineOffset(offset);
-    EXPECT_EQ(spanNode->GetBaselineOffset(), Dimension(10000.0, DimensionUnit::AUTO));
+  /**
+   * @tc.steps: step7. test baseline offset
+   */
+  offset = Dimension(10000.0, DimensionUnit::AUTO);
+  spanModelNG.SetBaselineOffset(offset);
+  EXPECT_EQ(spanNode->GetBaselineOffset(),
+            Dimension(10000.0, DimensionUnit::AUTO));
 }
 
 /**
@@ -914,21 +927,22 @@ HWTEST_F(SpanTestNg, SpanSetBaselineOffsetTest026, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset002, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset002, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(0.0, DimensionUnit::PX);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(0.0, DimensionUnit::PX));
+  Dimension offset = Dimension(0.0, DimensionUnit::PX);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(0.0, DimensionUnit::PX));
 }
 
 /**
@@ -936,21 +950,22 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset002, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset003, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset003, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(0.0, DimensionUnit::VP);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(0.0, DimensionUnit::VP));
+  Dimension offset = Dimension(0.0, DimensionUnit::VP);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(0.0, DimensionUnit::VP));
 }
 
 /**
@@ -958,21 +973,22 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset003, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset004, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset004, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(0.0, DimensionUnit::FP);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(0.0, DimensionUnit::FP));
+  Dimension offset = Dimension(0.0, DimensionUnit::FP);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(0.0, DimensionUnit::FP));
 }
 
 /**
@@ -980,21 +996,22 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset004, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset005, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset005, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(0.0, DimensionUnit::LPX);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(0.0, DimensionUnit::LPX));
+  Dimension offset = Dimension(0.0, DimensionUnit::LPX);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(0.0, DimensionUnit::LPX));
 }
 
 /**
@@ -1002,21 +1019,22 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset005, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset006, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset006, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(0.0, DimensionUnit::AUTO);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(0.0, DimensionUnit::AUTO));
+  Dimension offset = Dimension(0.0, DimensionUnit::AUTO);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(0.0, DimensionUnit::AUTO));
 }
 
 /**
@@ -1024,21 +1042,22 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset006, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset007, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset007, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(10.0, DimensionUnit::PX);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10.0, DimensionUnit::PX));
+  Dimension offset = Dimension(10.0, DimensionUnit::PX);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10.0, DimensionUnit::PX));
 }
 
 /**
@@ -1046,21 +1065,22 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset007, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset008, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset008, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(10.0, DimensionUnit::VP);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10.0, DimensionUnit::VP));
+  Dimension offset = Dimension(10.0, DimensionUnit::VP);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10.0, DimensionUnit::VP));
 }
 
 /**
@@ -1068,21 +1088,22 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset008, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset009, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset009, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(10.0, DimensionUnit::FP);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10.0, DimensionUnit::FP));
+  Dimension offset = Dimension(10.0, DimensionUnit::FP);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10.0, DimensionUnit::FP));
 }
 
 /**
@@ -1090,21 +1111,22 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset009, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset010, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset010, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(10.0, DimensionUnit::LPX);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10.0, DimensionUnit::LPX));
+  Dimension offset = Dimension(10.0, DimensionUnit::LPX);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10.0, DimensionUnit::LPX));
 }
 
 /**
@@ -1112,21 +1134,22 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset010, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset011, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset011, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(10.0, DimensionUnit::AUTO);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10.0, DimensionUnit::AUTO));
+  Dimension offset = Dimension(10.0, DimensionUnit::AUTO);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10.0, DimensionUnit::AUTO));
 }
 
 /**
@@ -1134,21 +1157,22 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset011, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset012, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset012, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(-10.0, DimensionUnit::PX);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::PX));
+  Dimension offset = Dimension(-10.0, DimensionUnit::PX);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(-10.0, DimensionUnit::PX));
 }
 
 /**
@@ -1156,21 +1180,22 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset012, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset013, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset013, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(-10.0, DimensionUnit::VP);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::VP));
+  Dimension offset = Dimension(-10.0, DimensionUnit::VP);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(-10.0, DimensionUnit::VP));
 }
 
 /**
@@ -1178,21 +1203,22 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset013, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset014, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset014, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(-10.0, DimensionUnit::FP);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::FP));
+  Dimension offset = Dimension(-10.0, DimensionUnit::FP);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(-10.0, DimensionUnit::FP));
 }
 
 /**
@@ -1200,24 +1226,25 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset014, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset015, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    RefPtr<PixelMap> pixMap = nullptr;
-    ImageInfoConfig imageInfoConfig;
-    imageInfoConfig.src = std::make_shared<std::string>("");
-    imageInfoConfig.bundleName = "";
-    imageInfoConfig.moduleName = "";
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset015, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  RefPtr<PixelMap> pixMap = nullptr;
+  ImageInfoConfig imageInfoConfig;
+  imageInfoConfig.src = std::make_shared<std::string>("");
+  imageInfoConfig.bundleName = "";
+  imageInfoConfig.moduleName = "";
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(-10.0, DimensionUnit::LPX);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::LPX));
+  Dimension offset = Dimension(-10.0, DimensionUnit::LPX);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(-10.0, DimensionUnit::LPX));
 }
 
 /**
@@ -1225,24 +1252,25 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset015, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset016, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    RefPtr<PixelMap> pixMap = nullptr;
-    ImageInfoConfig imageInfoConfig;
-    imageInfoConfig.src = std::make_shared<std::string>("");
-    imageInfoConfig.bundleName = "";
-    imageInfoConfig.moduleName = "";
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset016, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  RefPtr<PixelMap> pixMap = nullptr;
+  ImageInfoConfig imageInfoConfig;
+  imageInfoConfig.src = std::make_shared<std::string>("");
+  imageInfoConfig.bundleName = "";
+  imageInfoConfig.moduleName = "";
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(-10.0, DimensionUnit::AUTO);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::AUTO));
+  Dimension offset = Dimension(-10.0, DimensionUnit::AUTO);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(-10.0, DimensionUnit::AUTO));
 }
 
 /**
@@ -1250,21 +1278,22 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset016, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset017, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset017, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(10000.0, DimensionUnit::PX);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10000.0, DimensionUnit::PX));
+  Dimension offset = Dimension(10000.0, DimensionUnit::PX);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10000.0, DimensionUnit::PX));
 }
 
 /**
@@ -1272,21 +1301,22 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset017, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset018, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset018, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(10000.0, DimensionUnit::VP);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10000.0, DimensionUnit::VP));
+  Dimension offset = Dimension(10000.0, DimensionUnit::VP);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10000.0, DimensionUnit::VP));
 }
 
 /**
@@ -1294,21 +1324,22 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset018, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset019, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset019, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(10000.0, DimensionUnit::FP);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10000.0, DimensionUnit::FP));
+  Dimension offset = Dimension(10000.0, DimensionUnit::FP);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10000.0, DimensionUnit::FP));
 }
 
 /**
@@ -1316,21 +1347,22 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset019, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset020, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset020, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(10000.0, DimensionUnit::LPX);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10000.0, DimensionUnit::LPX));
+  Dimension offset = Dimension(10000.0, DimensionUnit::LPX);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10000.0, DimensionUnit::LPX));
 }
 
 /**
@@ -1338,21 +1370,22 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset020, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset021, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset021, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(10000.0, DimensionUnit::AUTO);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10000.0, DimensionUnit::AUTO));
+  Dimension offset = Dimension(10000.0, DimensionUnit::AUTO);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10000.0, DimensionUnit::AUTO));
 }
 
 /**
@@ -1360,21 +1393,22 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset021, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset022, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset022, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(10000.0, DimensionUnit::PX);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10000.0, DimensionUnit::PX));
+  Dimension offset = Dimension(10000.0, DimensionUnit::PX);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10000.0, DimensionUnit::PX));
 }
 
 /**
@@ -1382,36 +1416,40 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset022, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset023, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset023, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    Dimension offset = Dimension(10.0, DimensionUnit::PX);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10.0, DimensionUnit::PX));
+  Dimension offset = Dimension(10.0, DimensionUnit::PX);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10.0, DimensionUnit::PX));
 
-    offset = Dimension(10.0, DimensionUnit::VP);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10.0, DimensionUnit::VP));
+  offset = Dimension(10.0, DimensionUnit::VP);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10.0, DimensionUnit::VP));
 
-    offset = Dimension(10.0, DimensionUnit::FP);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10.0, DimensionUnit::FP));
+  offset = Dimension(10.0, DimensionUnit::FP);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10.0, DimensionUnit::FP));
 
-    offset = Dimension(10.0, DimensionUnit::LPX);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10.0, DimensionUnit::LPX));
+  offset = Dimension(10.0, DimensionUnit::LPX);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10.0, DimensionUnit::LPX));
 }
 
 /**
@@ -1419,39 +1457,43 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset023, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset and more attribute settings
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset024, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset024, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    layoutProperty->UpdateImageFit(ImageFit::FILL);
-    layoutProperty->UpdateVerticalAlign(VerticalAlign::CENTER);
+  layoutProperty->UpdateImageFit(ImageFit::FILL);
+  layoutProperty->UpdateVerticalAlign(VerticalAlign::CENTER);
 
-    Dimension offset = Dimension(10.0, DimensionUnit::PX);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10.0, DimensionUnit::PX));
+  Dimension offset = Dimension(10.0, DimensionUnit::PX);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10.0, DimensionUnit::PX));
 
-    offset = Dimension(10.0, DimensionUnit::VP);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10.0, DimensionUnit::VP));
+  offset = Dimension(10.0, DimensionUnit::VP);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10.0, DimensionUnit::VP));
 
-    offset = Dimension(10.0, DimensionUnit::FP);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10.0, DimensionUnit::FP));
+  offset = Dimension(10.0, DimensionUnit::FP);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10.0, DimensionUnit::FP));
 
-    offset = Dimension(10.0, DimensionUnit::LPX);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10.0, DimensionUnit::LPX));
+  offset = Dimension(10.0, DimensionUnit::LPX);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10.0, DimensionUnit::LPX));
 }
 
 /**
@@ -1459,39 +1501,43 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset024, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset and more attribute settings
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset025, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset025, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    layoutProperty->UpdateImageFit(ImageFit::FILL);
-    layoutProperty->UpdateVerticalAlign(VerticalAlign::CENTER);
+  layoutProperty->UpdateImageFit(ImageFit::FILL);
+  layoutProperty->UpdateVerticalAlign(VerticalAlign::CENTER);
 
-    Dimension offset = Dimension(0.0, DimensionUnit::PX);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(0.0, DimensionUnit::PX));
+  Dimension offset = Dimension(0.0, DimensionUnit::PX);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(0.0, DimensionUnit::PX));
 
-    offset = Dimension(0.0, DimensionUnit::VP);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(0.0, DimensionUnit::VP));
+  offset = Dimension(0.0, DimensionUnit::VP);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(0.0, DimensionUnit::VP));
 
-    offset = Dimension(0.0, DimensionUnit::FP);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(0.0, DimensionUnit::FP));
+  offset = Dimension(0.0, DimensionUnit::FP);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(0.0, DimensionUnit::FP));
 
-    offset = Dimension(0.0, DimensionUnit::LPX);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(0.0, DimensionUnit::LPX));
+  offset = Dimension(0.0, DimensionUnit::LPX);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(0.0, DimensionUnit::LPX));
 }
 
 /**
@@ -1499,39 +1545,43 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset025, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset and more attribute settings
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset026, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset026, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    layoutProperty->UpdateImageFit(ImageFit::FILL);
-    layoutProperty->UpdateVerticalAlign(VerticalAlign::CENTER);
+  layoutProperty->UpdateImageFit(ImageFit::FILL);
+  layoutProperty->UpdateVerticalAlign(VerticalAlign::CENTER);
 
-    Dimension offset = Dimension(-10.0, DimensionUnit::PX);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::PX));
+  Dimension offset = Dimension(-10.0, DimensionUnit::PX);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(-10.0, DimensionUnit::PX));
 
-    offset = Dimension(-10.0, DimensionUnit::VP);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::VP));
+  offset = Dimension(-10.0, DimensionUnit::VP);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(-10.0, DimensionUnit::VP));
 
-    offset = Dimension(-10.0, DimensionUnit::FP);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::FP));
+  offset = Dimension(-10.0, DimensionUnit::FP);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(-10.0, DimensionUnit::FP));
 
-    offset = Dimension(-10.0, DimensionUnit::LPX);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(-10.0, DimensionUnit::LPX));
+  offset = Dimension(-10.0, DimensionUnit::LPX);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(-10.0, DimensionUnit::LPX));
 }
 
 /**
@@ -1539,38 +1589,42 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset026, TestSize.Level1)
  * @tc.desc: Test ImageSpanView set baseline offset and more attribute settings
  * @tc.type: FUNC
  */
-HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset027, TestSize.Level1)
-{
-    ImageModelNG imageSpan;
-    ImageInfoConfig imageInfoConfig;
-    RefPtr<PixelMap> pixMap = nullptr;
-    imageSpan.Create(imageInfoConfig, pixMap);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
-    ASSERT_NE(layoutProperty, nullptr);
+HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset027, TestSize.Level1) {
+  ImageModelNG imageSpan;
+  ImageInfoConfig imageInfoConfig;
+  RefPtr<PixelMap> pixMap = nullptr;
+  imageSpan.Create(imageInfoConfig, pixMap);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto layoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+  ASSERT_NE(layoutProperty, nullptr);
 
-    layoutProperty->UpdateImageFit(ImageFit::FILL);
-    layoutProperty->UpdateVerticalAlign(VerticalAlign::CENTER);
+  layoutProperty->UpdateImageFit(ImageFit::FILL);
+  layoutProperty->UpdateVerticalAlign(VerticalAlign::CENTER);
 
-    Dimension offset = Dimension(10000.0, DimensionUnit::PX);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10000.0, DimensionUnit::PX));
+  Dimension offset = Dimension(10000.0, DimensionUnit::PX);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10000.0, DimensionUnit::PX));
 
-    offset = Dimension(10000.0, DimensionUnit::VP);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10000.0, DimensionUnit::VP));
+  offset = Dimension(10000.0, DimensionUnit::VP);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10000.0, DimensionUnit::VP));
 
-    offset = Dimension(10000.0, DimensionUnit::FP);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10000.0, DimensionUnit::FP));
+  offset = Dimension(10000.0, DimensionUnit::FP);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10000.0, DimensionUnit::FP));
 
-    offset = Dimension(10000.0, DimensionUnit::LPX);
-    layoutProperty->UpdateBaselineOffset(offset);
-    EXPECT_TRUE(layoutProperty->HasBaselineOffset());
-    EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10000.0, DimensionUnit::LPX));
+  offset = Dimension(10000.0, DimensionUnit::LPX);
+  layoutProperty->UpdateBaselineOffset(offset);
+  EXPECT_TRUE(layoutProperty->HasBaselineOffset());
+  EXPECT_EQ(layoutProperty->GetBaselineOffset(),
+            Dimension(10000.0, DimensionUnit::LPX));
 }
 } // namespace OHOS::Ace::NG

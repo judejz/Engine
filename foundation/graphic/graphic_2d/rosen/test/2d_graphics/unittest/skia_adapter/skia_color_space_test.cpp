@@ -13,12 +13,12 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
-#include "skia_adapter/skia_color_space.h"
 #include "effect/color_space.h"
 #include "image/bitmap.h"
 #include "image/image.h"
+#include "skia_adapter/skia_color_space.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -28,10 +28,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaColorSpaceTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaColorSpaceTest::SetUpTestCase() {}
@@ -45,10 +45,9 @@ void SkiaColorSpaceTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaColorSpaceTest, InitWithSRGB001, TestSize.Level1)
-{
-    SkiaColorSpace skiaColorSpace;
-    skiaColorSpace.InitWithSRGB();
+HWTEST_F(SkiaColorSpaceTest, InitWithSRGB001, TestSize.Level1) {
+  SkiaColorSpace skiaColorSpace;
+  skiaColorSpace.InitWithSRGB();
 }
 
 /**
@@ -57,10 +56,9 @@ HWTEST_F(SkiaColorSpaceTest, InitWithSRGB001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaColorSpaceTest, InitWithSRGBLinear001, TestSize.Level1)
-{
-    SkiaColorSpace skiaColorSpace;
-    skiaColorSpace.InitWithSRGBLinear();
+HWTEST_F(SkiaColorSpaceTest, InitWithSRGBLinear001, TestSize.Level1) {
+  SkiaColorSpace skiaColorSpace;
+  skiaColorSpace.InitWithSRGBLinear();
 }
 
 /**
@@ -69,15 +67,14 @@ HWTEST_F(SkiaColorSpaceTest, InitWithSRGBLinear001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaColorSpaceTest, InitWithImage001, TestSize.Level1)
-{
-    Bitmap bmp;
-    BitmapFormat format { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
-    bmp.Build(10, 10, format); // 10: width, height
-    Image image;
-    image.BuildFromBitmap(bmp);
-    SkiaColorSpace skiaColorSpace;
-    skiaColorSpace.InitWithImage(image);
+HWTEST_F(SkiaColorSpaceTest, InitWithImage001, TestSize.Level1) {
+  Bitmap bmp;
+  BitmapFormat format{COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+  bmp.Build(10, 10, format); // 10: width, height
+  Image image;
+  image.BuildFromBitmap(bmp);
+  SkiaColorSpace skiaColorSpace;
+  skiaColorSpace.InitWithImage(image);
 }
 
 /**
@@ -86,10 +83,9 @@ HWTEST_F(SkiaColorSpaceTest, InitWithImage001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaColorSpaceTest, GetColorSpace001, TestSize.Level1)
-{
-    SkiaColorSpace skiaColorSpace;
-    skiaColorSpace.GetColorSpace();
+HWTEST_F(SkiaColorSpaceTest, GetColorSpace001, TestSize.Level1) {
+  SkiaColorSpace skiaColorSpace;
+  skiaColorSpace.GetColorSpace();
 }
 
 /**
@@ -98,10 +94,9 @@ HWTEST_F(SkiaColorSpaceTest, GetColorSpace001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaColorSpaceTest, GetSkColorSpace001, TestSize.Level1)
-{
-    SkiaColorSpace skiaColorSpace;
-    skiaColorSpace.GetSkColorSpace();
+HWTEST_F(SkiaColorSpaceTest, GetSkColorSpace001, TestSize.Level1) {
+  SkiaColorSpace skiaColorSpace;
+  skiaColorSpace.GetSkColorSpace();
 }
 
 /**
@@ -110,10 +105,9 @@ HWTEST_F(SkiaColorSpaceTest, GetSkColorSpace001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaColorSpaceTest, Deserialize001, TestSize.Level1)
-{
-    SkiaColorSpace skiaColorSpace;
-    skiaColorSpace.Deserialize(nullptr);
+HWTEST_F(SkiaColorSpaceTest, Deserialize001, TestSize.Level1) {
+  SkiaColorSpace skiaColorSpace;
+  skiaColorSpace.Deserialize(nullptr);
 }
 } // namespace Drawing
 } // namespace Rosen

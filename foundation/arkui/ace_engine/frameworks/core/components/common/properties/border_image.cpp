@@ -17,119 +17,119 @@
 
 namespace OHOS::Ace {
 
-void BorderImage::SetEdgeSlice(BorderImageDirection direction, const Dimension& sliceDimension)
-{
-    switch (direction) {
-        case BorderImageDirection::TOP:
-            borderImageTop_.SetBorderImageSlice(sliceDimension);
-            break;
-        case BorderImageDirection::BOTTOM:
-            borderImageBottom_.SetBorderImageSlice(sliceDimension);
-            break;
-        case BorderImageDirection::LEFT:
-            borderImageLeft_.SetBorderImageSlice(sliceDimension);
-            break;
-        case BorderImageDirection::RIGHT:
-            borderImageRight_.SetBorderImageSlice(sliceDimension);
-            break;
-        case BorderImageDirection::START:
-            if (!borderImageStart_.has_value()) {
-                borderImageStart_ = BorderImageEdge();
-            }
-            borderImageStart_->SetBorderImageSlice(sliceDimension);
-            break;
-        case BorderImageDirection::END:
-            if (!borderImageEnd_.has_value()) {
-                borderImageEnd_ = BorderImageEdge();
-            }
-            borderImageEnd_->SetBorderImageSlice(sliceDimension);
-            break;
-        default:
-            LOGE("Unsupported border image direction");
+void BorderImage::SetEdgeSlice(BorderImageDirection direction,
+                               const Dimension &sliceDimension) {
+  switch (direction) {
+  case BorderImageDirection::TOP:
+    borderImageTop_.SetBorderImageSlice(sliceDimension);
+    break;
+  case BorderImageDirection::BOTTOM:
+    borderImageBottom_.SetBorderImageSlice(sliceDimension);
+    break;
+  case BorderImageDirection::LEFT:
+    borderImageLeft_.SetBorderImageSlice(sliceDimension);
+    break;
+  case BorderImageDirection::RIGHT:
+    borderImageRight_.SetBorderImageSlice(sliceDimension);
+    break;
+  case BorderImageDirection::START:
+    if (!borderImageStart_.has_value()) {
+      borderImageStart_ = BorderImageEdge();
     }
+    borderImageStart_->SetBorderImageSlice(sliceDimension);
+    break;
+  case BorderImageDirection::END:
+    if (!borderImageEnd_.has_value()) {
+      borderImageEnd_ = BorderImageEdge();
+    }
+    borderImageEnd_->SetBorderImageSlice(sliceDimension);
+    break;
+  default:
+    LOGE("Unsupported border image direction");
+  }
 }
 
-void BorderImage::SetEdgeOutset(BorderImageDirection direction, const Dimension& outsetDimension)
-{
-    switch (direction) {
-        case BorderImageDirection::TOP:
-            borderImageTop_.SetBorderImageOutset(outsetDimension);
-            break;
-        case BorderImageDirection::BOTTOM:
-            borderImageBottom_.SetBorderImageOutset(outsetDimension);
-            break;
-        case BorderImageDirection::LEFT:
-            borderImageLeft_.SetBorderImageOutset(outsetDimension);
-            break;
-        case BorderImageDirection::RIGHT:
-            borderImageRight_.SetBorderImageOutset(outsetDimension);
-            break;
-        case BorderImageDirection::START:
-            if (!borderImageStart_.has_value()) {
-                borderImageStart_ = BorderImageEdge();
-            }
-            borderImageStart_->SetBorderImageOutset(outsetDimension);
-            break;
-        case BorderImageDirection::END:
-            if (!borderImageEnd_.has_value()) {
-                borderImageEnd_ = BorderImageEdge();
-            }
-            borderImageEnd_->SetBorderImageOutset(outsetDimension);
-            break;
-        default:
-            LOGE("Unsupported border image direction");
+void BorderImage::SetEdgeOutset(BorderImageDirection direction,
+                                const Dimension &outsetDimension) {
+  switch (direction) {
+  case BorderImageDirection::TOP:
+    borderImageTop_.SetBorderImageOutset(outsetDimension);
+    break;
+  case BorderImageDirection::BOTTOM:
+    borderImageBottom_.SetBorderImageOutset(outsetDimension);
+    break;
+  case BorderImageDirection::LEFT:
+    borderImageLeft_.SetBorderImageOutset(outsetDimension);
+    break;
+  case BorderImageDirection::RIGHT:
+    borderImageRight_.SetBorderImageOutset(outsetDimension);
+    break;
+  case BorderImageDirection::START:
+    if (!borderImageStart_.has_value()) {
+      borderImageStart_ = BorderImageEdge();
     }
+    borderImageStart_->SetBorderImageOutset(outsetDimension);
+    break;
+  case BorderImageDirection::END:
+    if (!borderImageEnd_.has_value()) {
+      borderImageEnd_ = BorderImageEdge();
+    }
+    borderImageEnd_->SetBorderImageOutset(outsetDimension);
+    break;
+  default:
+    LOGE("Unsupported border image direction");
+  }
 }
 
-void BorderImage::SetEdgeWidth(BorderImageDirection direction, const Dimension& widthDimension)
-{
-    switch (direction) {
-        case BorderImageDirection::TOP:
-            borderImageTop_.SetBorderImageWidth(widthDimension);
-            break;
-        case BorderImageDirection::BOTTOM:
-            borderImageBottom_.SetBorderImageWidth(widthDimension);
-            break;
-        case BorderImageDirection::LEFT:
-            borderImageLeft_.SetBorderImageWidth(widthDimension);
-            break;
-        case BorderImageDirection::RIGHT:
-            borderImageRight_.SetBorderImageWidth(widthDimension);
-            break;
-        case BorderImageDirection::START:
-            if (!borderImageStart_.has_value()) {
-                borderImageStart_ = BorderImageEdge();
-            }
-            borderImageStart_->SetBorderImageWidth(widthDimension);
-            break;
-        case BorderImageDirection::END:
-            if (!borderImageEnd_.has_value()) {
-                borderImageEnd_ = BorderImageEdge();
-            }
-            borderImageEnd_->SetBorderImageWidth(widthDimension);
-            break;
-        default:
-            LOGE("Unsupported border image direction");
+void BorderImage::SetEdgeWidth(BorderImageDirection direction,
+                               const Dimension &widthDimension) {
+  switch (direction) {
+  case BorderImageDirection::TOP:
+    borderImageTop_.SetBorderImageWidth(widthDimension);
+    break;
+  case BorderImageDirection::BOTTOM:
+    borderImageBottom_.SetBorderImageWidth(widthDimension);
+    break;
+  case BorderImageDirection::LEFT:
+    borderImageLeft_.SetBorderImageWidth(widthDimension);
+    break;
+  case BorderImageDirection::RIGHT:
+    borderImageRight_.SetBorderImageWidth(widthDimension);
+    break;
+  case BorderImageDirection::START:
+    if (!borderImageStart_.has_value()) {
+      borderImageStart_ = BorderImageEdge();
     }
-    if (!hasBorderImageWidth_ && GreatNotEqual(widthDimension.Value(), 0.0)) {
-        hasBorderImageWidth_ = true;
+    borderImageStart_->SetBorderImageWidth(widthDimension);
+    break;
+  case BorderImageDirection::END:
+    if (!borderImageEnd_.has_value()) {
+      borderImageEnd_ = BorderImageEdge();
     }
+    borderImageEnd_->SetBorderImageWidth(widthDimension);
+    break;
+  default:
+    LOGE("Unsupported border image direction");
+  }
+  if (!hasBorderImageWidth_ && GreatNotEqual(widthDimension.Value(), 0.0)) {
+    hasBorderImageWidth_ = true;
+  }
 }
 
-BorderImageEdge& BorderImage::GetBorderImageEdge(BorderImageDirection direction)
-{
-    switch (direction) {
-        case BorderImageDirection::TOP:
-            return borderImageTop_;
-        case BorderImageDirection::BOTTOM:
-            return borderImageBottom_;
-        case BorderImageDirection::LEFT:
-            return borderImageLeft_;
-        case BorderImageDirection::RIGHT:
-            return borderImageRight_;
-        default:
-            LOGE("Unsupported border image direction");
-            return borderImageLeft_;
-    }
+BorderImageEdge &
+BorderImage::GetBorderImageEdge(BorderImageDirection direction) {
+  switch (direction) {
+  case BorderImageDirection::TOP:
+    return borderImageTop_;
+  case BorderImageDirection::BOTTOM:
+    return borderImageBottom_;
+  case BorderImageDirection::LEFT:
+    return borderImageLeft_;
+  case BorderImageDirection::RIGHT:
+    return borderImageRight_;
+  default:
+    LOGE("Unsupported border image direction");
+    return borderImageLeft_;
+  }
 }
-}
+} // namespace OHOS::Ace

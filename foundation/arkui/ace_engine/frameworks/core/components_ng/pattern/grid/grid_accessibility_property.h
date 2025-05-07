@@ -21,35 +21,32 @@
 
 namespace OHOS::Ace::NG {
 class GridAccessibilityProperty : public ScrollableAccessibilityProperty {
-    DECLARE_ACE_TYPE(GridAccessibilityProperty, ScrollableAccessibilityProperty);
+  DECLARE_ACE_TYPE(GridAccessibilityProperty, ScrollableAccessibilityProperty);
 
 public:
-    GridAccessibilityProperty() = default;
+  GridAccessibilityProperty() = default;
 
-    ~GridAccessibilityProperty() override = default;
+  ~GridAccessibilityProperty() override = default;
 
-    bool IsScrollable() const override;
+  bool IsScrollable() const override;
 
-    bool IsEditable() const override;
+  bool IsEditable() const override;
 
-    int32_t GetBeginIndex() const override;
+  int32_t GetBeginIndex() const override;
 
-    int32_t GetCurrentIndex() const override
-    {
-        return GetBeginIndex();
-    }
+  int32_t GetCurrentIndex() const override { return GetBeginIndex(); }
 
-    int32_t GetEndIndex() const override;
+  int32_t GetEndIndex() const override;
 
-    int32_t GetCollectionItemCounts() const override;
+  int32_t GetCollectionItemCounts() const override;
 
-    AceCollectionInfo GetCollectionInfo() const override;
+  AceCollectionInfo GetCollectionInfo() const override;
 
 protected:
-    void SetSpecificSupportAction() override;
+  void SetSpecificSupportAction() override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(GridAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(GridAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

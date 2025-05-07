@@ -16,14 +16,14 @@
 #ifndef SURFACE_FRAME_OHOS_VULKAN_H
 #define SURFACE_FRAME_OHOS_VULKAN_H
 
+#include "draw/canvas.h"
 #include "include/core/SkCanvas.h"
 #include "include/core/SkSurface.h"
-#include <display_type.h>
-#include <surface.h>
-#include "surface_type.h"
 #include "surface_frame.h"
 #include "surface_frame_ohos.h"
-#include "draw/canvas.h"
+#include "surface_type.h"
+#include <display_type.h>
+#include <surface.h>
 
 #include "engine_adapter/skia_adapter/skia_surface.h"
 
@@ -31,16 +31,19 @@ namespace OHOS {
 namespace Rosen {
 class SurfaceFrameOhosVulkan : public SurfaceFrameOhos {
 public:
-    SurfaceFrameOhosVulkan(std::shared_ptr<Drawing::Surface> surface, int32_t width, int32_t height);
-    ~SurfaceFrameOhosVulkan() override;
-    void SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height) override {};
-    void SetColorSpace(GraphicColorGamut colorSpace) override;
-    GraphicColorGamut GetColorSpace() const override;
-    Drawing::Canvas* GetCanvas();
-    Drawing::Surface* GetSurface();
+  SurfaceFrameOhosVulkan(std::shared_ptr<Drawing::Surface> surface,
+                         int32_t width, int32_t height);
+  ~SurfaceFrameOhosVulkan() override;
+  void SetDamageRegion(int32_t left, int32_t top, int32_t width,
+                       int32_t height) override{};
+  void SetColorSpace(GraphicColorGamut colorSpace) override;
+  GraphicColorGamut GetColorSpace() const override;
+  Drawing::Canvas *GetCanvas();
+  Drawing::Surface *GetSurface();
+
 private:
-    std::shared_ptr<Drawing::Surface> surface_;
-    GraphicColorGamut colorSpace_;
+  std::shared_ptr<Drawing::Surface> surface_;
+  GraphicColorGamut colorSpace_;
 };
 } // namespace Rosen
 } // namespace OHOS

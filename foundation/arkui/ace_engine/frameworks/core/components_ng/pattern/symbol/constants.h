@@ -21,29 +21,29 @@
 namespace OHOS::Ace {
 
 enum class SymbolEffectType {
-    NONE = 0,
-    SCALE,
-    HIERARCHICAL,
-    APPEAR,
-    DISAPPEAR,
-    BOUNCE,
-    PULSE,
-    REPLACE,
+  NONE = 0,
+  SCALE,
+  HIERARCHICAL,
+  APPEAR,
+  DISAPPEAR,
+  BOUNCE,
+  PULSE,
+  REPLACE,
 };
 
 enum class CommonSubType {
-    DOWN = 0,
-    UP,
+  DOWN = 0,
+  UP,
 };
 
 enum class ScopeType {
-    LAYER = 0,
-    WHOLE,
+  LAYER = 0,
+  WHOLE,
 };
 
 enum class FillStyle {
-    CUMULATIVE = 0,
-    ITERATIVE,
+  CUMULATIVE = 0,
+  ITERATIVE,
 };
 
 } // namespace OHOS::Ace

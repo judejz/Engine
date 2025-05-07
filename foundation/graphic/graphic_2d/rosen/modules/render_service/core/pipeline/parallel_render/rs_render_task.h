@@ -16,92 +16,73 @@
 #ifndef RENDER_SERVICE_CORE_PIPELINE_PARALLEL_RENDER_RS_RENDER_TASK_H
 #define RENDER_SERVICE_CORE_PIPELINE_PARALLEL_RENDER_RS_RENDER_TASK_H
 
-#include <cstdint>
-#include <memory>
-#include <queue>
 #include "pipeline/rs_base_render_node.h"
 #include "pipeline/rs_display_render_node.h"
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "pipeline/rs_surface_render_node.h"
+#include <cstdint>
+#include <memory>
+#include <queue>
 
-#include "drawable/rs_render_node_drawable.h"
 #include "drawable/rs_display_render_node_drawable.h"
+#include "drawable/rs_render_node_drawable.h"
 #include "drawable/rs_surface_render_node_drawable.h"
 namespace OHOS {
 namespace Rosen {
 class RSRenderTaskBase {
 public:
-    explicit RSRenderTaskBase(std::shared_ptr<RSBaseRenderNode> node) : node_(node), loadId_(node->GetId()) {}
-    virtual ~RSRenderTaskBase() = default;
-    void SetIdx(uint64_t idx)
-    {
-        loadId_ = idx;
-    }
-    uint64_t GetIdx() const
-    {
-        return loadId_;
-    }
-    std::shared_ptr<RSBaseRenderNode> GetNode() const
-    {
-        return node_;
-    }
+  explicit RSRenderTaskBase(std::shared_ptr<RSBaseRenderNode> node)
+      : node_(node), loadId_(node->GetId()) {}
+  virtual ~RSRenderTaskBase() = default;
+  void SetIdx(uint64_t idx) { loadId_ = idx; }
+  uint64_t GetIdx() const { return loadId_; }
+  std::shared_ptr<RSBaseRenderNode> GetNode() const { return node_; }
 
 private:
-    std::shared_ptr<RSBaseRenderNode> node_;
-    uint64_t loadId_ = 0;
+  std::shared_ptr<RSBaseRenderNode> node_;
+  uint64_t loadId_ = 0;
 };
 
 class RSRenderTask : public RSRenderTaskBase {
 public:
-    enum class RenderNodeStage {
-        PREPARE = 0,
-        PROCESS,
-        CACHE,
-        CALC_COST
-    };
-    explicit RSRenderTask(RSSurfaceRenderNode &node, RenderNodeStage stage)
-        : RSRenderTaskBase(node.shared_from_this()), stage_(stage) {}
-    ~RSRenderTask() override {};
-    RenderNodeStage GetNodeStage() const
-    {
-        return stage_;
-    }
+  enum class RenderNodeStage { PREPARE = 0, PROCESS, CACHE, CALC_COST };
+  explicit RSRenderTask(RSSurfaceRenderNode &node, RenderNodeStage stage)
+      : RSRenderTaskBase(node.shared_from_this()), stage_(stage) {}
+  ~RSRenderTask() override{};
+  RenderNodeStage GetNodeStage() const { return stage_; }
+
 private:
-    RenderNodeStage stage_ = RenderNodeStage::PREPARE;
+  RenderNodeStage stage_ = RenderNodeStage::PREPARE;
 };
 
 class RSSuperRenderTask : public RSRenderTaskBase {
 public:
-    explicit RSSuperRenderTask(RSDisplayRenderNode &node)
-        : RSRenderTaskBase(node.shared_from_this()) {}
-    explicit RSSuperRenderTask(std::shared_ptr<RSBaseRenderNode> node, uint64_t frameCount = 0)
-        : RSRenderTaskBase(node), frameCount_(frameCount) {}
-    ~RSSuperRenderTask() override;
+  explicit RSSuperRenderTask(RSDisplayRenderNode &node)
+      : RSRenderTaskBase(node.shared_from_this()) {}
+  explicit RSSuperRenderTask(std::shared_ptr<RSBaseRenderNode> node,
+                             uint64_t frameCount = 0)
+      : RSRenderTaskBase(node), frameCount_(frameCount) {}
+  ~RSSuperRenderTask() override;
 
-    void AddTask(std::unique_ptr<RSRenderTask> &&task);
+  void AddTask(std::unique_ptr<RSRenderTask> &&task);
 
-    int GetTaskSize() const
-    {
-        return tasks_.size();
-    }
+  int GetTaskSize() const { return tasks_.size(); }
 
-    uint64_t GetFrameCount() const
-    {
-        return frameCount_;
-    }
+  uint64_t GetFrameCount() const { return frameCount_; }
 
-    std::shared_ptr<RSBaseRenderNode> GetSurfaceNode();
-    std::unique_ptr<RSRenderTask> GetNextRenderTask();
+  std::shared_ptr<RSBaseRenderNode> GetSurfaceNode();
+  std::unique_ptr<RSRenderTask> GetNextRenderTask();
 
 private:
-    std::queue<std::unique_ptr<RSRenderTask>> tasks_;
-    uint64_t frameCount_ = 0;
+  std::queue<std::unique_ptr<RSRenderTask>> tasks_;
+  uint64_t frameCount_ = 0;
 };
 
 class RSCompositionTask : public RSRenderTaskBase {
 public:
-    explicit RSCompositionTask(std::shared_ptr<RSDisplayRenderNode> node) : RSRenderTaskBase(node) {}
-    ~RSCompositionTask() override {};
+  explicit RSCompositionTask(std::shared_ptr<RSDisplayRenderNode> node)
+      : RSRenderTaskBase(node) {}
+  ~RSCompositionTask() override{};
 };
 
 } // namespace Rosen

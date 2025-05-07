@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
-#include "test_header.h"
 #include "pipeline/rs_realtime_refresh_rate_manager.h"
+#include "test_header.h"
 #include "transaction/rs_interfaces.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -24,10 +24,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSRealtimeRefreshRateManagerTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
-    void SetUp() override {}
-    void TearDown() override {}
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
+  void SetUp() override {}
+  void TearDown() override {}
 };
 
 /**
@@ -36,25 +36,24 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRealtimeRefreshRateManagerTest, EnableStatus001, TestSize.Level1)
-{
-    auto& instance = RSRealtimeRefreshRateManager::Instance();
+HWTEST_F(RSRealtimeRefreshRateManagerTest, EnableStatus001, TestSize.Level1) {
+  auto &instance = RSRealtimeRefreshRateManager::Instance();
 
-    instance.SetShowRefreshRateEnabled(true);
-    bool ret = instance.GetShowRefreshRateEnabled();
-    ASSERT_EQ(ret, true);
+  instance.SetShowRefreshRateEnabled(true);
+  bool ret = instance.GetShowRefreshRateEnabled();
+  ASSERT_EQ(ret, true);
 
-    instance.SetShowRefreshRateEnabled(true);
-    ret = instance.GetShowRefreshRateEnabled();
-    ASSERT_EQ(ret, true);
+  instance.SetShowRefreshRateEnabled(true);
+  ret = instance.GetShowRefreshRateEnabled();
+  ASSERT_EQ(ret, true);
 
-    instance.SetShowRefreshRateEnabled(false);
-    ret = instance.GetShowRefreshRateEnabled();
-    ASSERT_EQ(ret, false);
+  instance.SetShowRefreshRateEnabled(false);
+  ret = instance.GetShowRefreshRateEnabled();
+  ASSERT_EQ(ret, false);
 
-    instance.SetShowRefreshRateEnabled(false);
-    ret = instance.GetShowRefreshRateEnabled();
-    ASSERT_EQ(ret, false);
+  instance.SetShowRefreshRateEnabled(false);
+  ret = instance.GetShowRefreshRateEnabled();
+  ASSERT_EQ(ret, false);
 }
 
 /**
@@ -63,20 +62,21 @@ HWTEST_F(RSRealtimeRefreshRateManagerTest, EnableStatus001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRealtimeRefreshRateManagerTest, EnableStatus002, TestSize.Level1)
-{
-    auto& instance = RSRealtimeRefreshRateManager::Instance();
-    uint32_t threadNums = 100;
-    std::vector<std::thread> thds;
-    for (int i = 0; i < threadNums; i++) {
-        thds.emplace_back(std::thread([&] () { instance.SetShowRefreshRateEnabled(true); }));
-        thds.emplace_back(std::thread([&] () { instance.SetShowRefreshRateEnabled(false); }));
+HWTEST_F(RSRealtimeRefreshRateManagerTest, EnableStatus002, TestSize.Level1) {
+  auto &instance = RSRealtimeRefreshRateManager::Instance();
+  uint32_t threadNums = 100;
+  std::vector<std::thread> thds;
+  for (int i = 0; i < threadNums; i++) {
+    thds.emplace_back(
+        std::thread([&]() { instance.SetShowRefreshRateEnabled(true); }));
+    thds.emplace_back(
+        std::thread([&]() { instance.SetShowRefreshRateEnabled(false); }));
+  }
+  for (auto &thd : thds) {
+    if (thd.joinable()) {
+      thd.join();
     }
-    for (auto &thd : thds) {
-        if (thd.joinable()) {
-            thd.join();
-        }
-    }
+  }
 }
 
 /**
@@ -85,24 +85,23 @@ HWTEST_F(RSRealtimeRefreshRateManagerTest, EnableStatus002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRealtimeRefreshRateManagerTest, RSInterface001, TestSize.Level1)
-{
-    auto& instance = RSInterfaces::GetInstance();
+HWTEST_F(RSRealtimeRefreshRateManagerTest, RSInterface001, TestSize.Level1) {
+  auto &instance = RSInterfaces::GetInstance();
 
-    instance.SetShowRefreshRateEnabled(true);
-    bool ret = instance.GetShowRefreshRateEnabled();
-    ASSERT_EQ(ret, false);
+  instance.SetShowRefreshRateEnabled(true);
+  bool ret = instance.GetShowRefreshRateEnabled();
+  ASSERT_EQ(ret, false);
 
-    instance.SetShowRefreshRateEnabled(true);
-    ret = instance.GetShowRefreshRateEnabled();
-    ASSERT_EQ(ret, false);
+  instance.SetShowRefreshRateEnabled(true);
+  ret = instance.GetShowRefreshRateEnabled();
+  ASSERT_EQ(ret, false);
 
-    instance.SetShowRefreshRateEnabled(false);
-    ret = instance.GetShowRefreshRateEnabled();
-    ASSERT_EQ(ret, false);
+  instance.SetShowRefreshRateEnabled(false);
+  ret = instance.GetShowRefreshRateEnabled();
+  ASSERT_EQ(ret, false);
 
-    instance.SetShowRefreshRateEnabled(false);
-    ret = instance.GetShowRefreshRateEnabled();
-    ASSERT_EQ(ret, false);
+  instance.SetShowRefreshRateEnabled(false);
+  ret = instance.GetShowRefreshRateEnabled();
+  ASSERT_EQ(ret, false);
 }
-}
+} // namespace OHOS::Rosen

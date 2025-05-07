@@ -23,20 +23,22 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT RichEditorPaintMethod : public TextPaintMethod {
-    DECLARE_ACE_TYPE(RichEditorPaintMethod, TextPaintMethod)
+  DECLARE_ACE_TYPE(RichEditorPaintMethod, TextPaintMethod)
 public:
-    RichEditorPaintMethod(const WeakPtr<Pattern>& pattern, const ParagraphManager* pManager, float baselineOffset,
-        const RefPtr<TextContentModifier>& contentMod, const RefPtr<TextOverlayModifier>& overlayMod);
+  RichEditorPaintMethod(const WeakPtr<Pattern> &pattern,
+                        const ParagraphManager *pManager, float baselineOffset,
+                        const RefPtr<TextContentModifier> &contentMod,
+                        const RefPtr<TextOverlayModifier> &overlayMod);
 
-    ~RichEditorPaintMethod() override = default;
-    void UpdateContentModifier(PaintWrapper* paintWrapper) override;
-    void UpdateOverlayModifier(PaintWrapper* paintWrapper) override;
-    void SetPreviewTextDecoration(PaintWrapper* paintWrapper);
-    void SetCaretOffsetAndHeight(PaintWrapper* paintWrapper);
+  ~RichEditorPaintMethod() override = default;
+  void UpdateContentModifier(PaintWrapper *paintWrapper) override;
+  void UpdateOverlayModifier(PaintWrapper *paintWrapper) override;
+  void SetPreviewTextDecoration(PaintWrapper *paintWrapper);
+  void SetCaretOffsetAndHeight(PaintWrapper *paintWrapper);
 
 private:
-    const ParagraphManager* pManager_;
-    ACE_DISALLOW_COPY_AND_MOVE(RichEditorPaintMethod);
+  const ParagraphManager *pManager_;
+  ACE_DISALLOW_COPY_AND_MOVE(RichEditorPaintMethod);
 };
 } // namespace OHOS::Ace::NG
 

@@ -19,46 +19,45 @@
 namespace OHOS::Ace::NG {
 
 // If type is empty or invalid format, use default: "image/png"
-std::string GetMimeType(const std::string& type)
-{
-    // type example: ["image/png"]
-    std::string str = type;
-    // convert to lowercase string, e.g. "image/png"
-    std::transform(str.begin(), str.end(), str.begin(), [](unsigned char c) { return std::tolower(c); });
-    return str;
+std::string GetMimeType(const std::string &type) {
+  // type example: ["image/png"]
+  std::string str = type;
+  // convert to lowercase string, e.g. "image/png"
+  std::transform(str.begin(), str.end(), str.begin(),
+                 [](unsigned char c) { return std::tolower(c); });
+  return str;
 }
 
-double GetQuality(const std::string& type, const double quality)
-{
-    // type example: "image/jpeg", quality example: 0.8
-    double qua = quality;
-    if (type != IMAGE_JPEG && type != IMAGE_WEBP) {
-        qua =  DEFAULT_QUALITY;
-    }
-    if (quality < 0.0 || quality > 1.0) {
-        qua =  DEFAULT_QUALITY;
-    }
-    return qua * QUALITY_COEFFICIENT;
+double GetQuality(const std::string &type, const double quality) {
+  // type example: "image/jpeg", quality example: 0.8
+  double qua = quality;
+  if (type != IMAGE_JPEG && type != IMAGE_WEBP) {
+    qua = DEFAULT_QUALITY;
+  }
+  if (quality < 0.0 || quality > 1.0) {
+    qua = DEFAULT_QUALITY;
+  }
+  return qua * QUALITY_COEFFICIENT;
 }
 
 #ifndef ACE_UNITTEST
-bool EncodeImage(std::string& type, const double quality, SkPixmap& src, SkDynamicMemoryWStream& dst)
-{
-    bool encodeImageResult = false;
-    if (type == IMAGE_JPEG) {
-        SkJpegEncoder::Options options;
-        options.fQuality = quality;
-        encodeImageResult = SkJpegEncoder::Encode(&dst, src, options);
-    } else if (type == IMAGE_WEBP) {
-        SkWebpEncoder::Options options;
-        options.fQuality = quality;
-        encodeImageResult = SkWebpEncoder::Encode(&dst, src, options);
-    } else {
-        type = IMAGE_PNG;
-        SkPngEncoder::Options options;
-        encodeImageResult = SkPngEncoder::Encode(&dst, src, options);
-    }
-    return encodeImageResult;
+bool EncodeImage(std::string &type, const double quality, SkPixmap &src,
+                 SkDynamicMemoryWStream &dst) {
+  bool encodeImageResult = false;
+  if (type == IMAGE_JPEG) {
+    SkJpegEncoder::Options options;
+    options.fQuality = quality;
+    encodeImageResult = SkJpegEncoder::Encode(&dst, src, options);
+  } else if (type == IMAGE_WEBP) {
+    SkWebpEncoder::Options options;
+    options.fQuality = quality;
+    encodeImageResult = SkWebpEncoder::Encode(&dst, src, options);
+  } else {
+    type = IMAGE_PNG;
+    SkPngEncoder::Options options;
+    encodeImageResult = SkPngEncoder::Encode(&dst, src, options);
+  }
+  return encodeImageResult;
 }
 #endif
 } // namespace OHOS::Ace::NG

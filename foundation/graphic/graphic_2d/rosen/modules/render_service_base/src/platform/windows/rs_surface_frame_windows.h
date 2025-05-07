@@ -25,27 +25,28 @@ namespace OHOS {
 namespace Rosen {
 class RSSurfaceFrameWindows : public RSSurfaceFrame {
 public:
-    RSSurfaceFrameWindows(int32_t width, int32_t height);
-    ~RSSurfaceFrameWindows() override = default;
+  RSSurfaceFrameWindows(int32_t width, int32_t height);
+  ~RSSurfaceFrameWindows() override = default;
 
-    void SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height) override;
-    int32_t GetBufferAge() const override;
-    Drawing::Canvas* GetCanvas() override;
-    std::shared_ptr<Drawing::Surface> GetSurface() override;
-    void SetRenderContext(RenderContext* context) override;
+  void SetDamageRegion(int32_t left, int32_t top, int32_t width,
+                       int32_t height) override;
+  int32_t GetBufferAge() const override;
+  Drawing::Canvas *GetCanvas() override;
+  std::shared_ptr<Drawing::Surface> GetSurface() override;
+  void SetRenderContext(RenderContext *context) override;
 
 private:
-    friend class RSSurfaceWindows;
+  friend class RSSurfaceWindows;
 
-    void CreateSurface();
+  void CreateSurface();
 
-    RenderContext *renderContext_ = nullptr;
-    std::unique_ptr<uint32_t[]> addr_ = nullptr;
-    int32_t width_ = 0;
-    int32_t height_ = 0;
-    int32_t bpp_ = 0;
-    std::shared_ptr<Drawing::Bitmap> bitmap_ = nullptr;
-    std::shared_ptr<Drawing::Surface> surface_ = nullptr;
+  RenderContext *renderContext_ = nullptr;
+  std::unique_ptr<uint32_t[]> addr_ = nullptr;
+  int32_t width_ = 0;
+  int32_t height_ = 0;
+  int32_t bpp_ = 0;
+  std::shared_ptr<Drawing::Bitmap> bitmap_ = nullptr;
+  std::shared_ptr<Drawing::Surface> surface_ = nullptr;
 };
 
 } // namespace Rosen

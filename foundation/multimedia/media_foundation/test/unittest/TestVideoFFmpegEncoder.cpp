@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
+#include "plugin/plugins/ffmpeg_adapter/video_encoder/video_ffmpeg_encoder_plugin.h"
+#include "gtest/gtest.h"
 #include <memory>
 #include <string>
-#include "gtest/gtest.h"
-#include "plugin/plugins/ffmpeg_adapter/video_encoder/video_ffmpeg_encoder_plugin.h"
 
 namespace OHOS {
 namespace Media {
@@ -26,57 +26,49 @@ using namespace testing::ext;
 
 class TestFFmpegVideoEncoder : public ::testing::Test {
 public:
-    std::shared_ptr<Ffmpeg::VideoFfmpegEncoderPlugin> videoFfmpegEncoderPlugin;
-    void SetUp() override
-    {
-        videoFfmpegEncoderPlugin = std::make_shared<Ffmpeg::VideoFfmpegEncoderPlugin>("test");
-    }
+  std::shared_ptr<Ffmpeg::VideoFfmpegEncoderPlugin> videoFfmpegEncoderPlugin;
+  void SetUp() override {
+    videoFfmpegEncoderPlugin =
+        std::make_shared<Ffmpeg::VideoFfmpegEncoderPlugin>("test");
+  }
 
-    void TearDown() override
-    {
-    }
+  void TearDown() override {}
 };
 
-HWTEST_F(TestFFmpegVideoEncoder, test_init, TestSize.Level1)
-{
-    auto status = videoFfmpegEncoderPlugin->Init();
-    EXPECT_EQ(Status::ERROR_UNSUPPORTED_FORMAT, status);
+HWTEST_F(TestFFmpegVideoEncoder, test_init, TestSize.Level1) {
+  auto status = videoFfmpegEncoderPlugin->Init();
+  EXPECT_EQ(Status::ERROR_UNSUPPORTED_FORMAT, status);
 }
 
-HWTEST_F(TestFFmpegVideoEncoder, test_prepare, TestSize.Level1)
-{
-    auto status = videoFfmpegEncoderPlugin->Prepare();
-    EXPECT_EQ(Status::ERROR_WRONG_STATE, status);
+HWTEST_F(TestFFmpegVideoEncoder, test_prepare, TestSize.Level1) {
+  auto status = videoFfmpegEncoderPlugin->Prepare();
+  EXPECT_EQ(Status::ERROR_WRONG_STATE, status);
 }
 
-HWTEST_F(TestFFmpegVideoEncoder, test_reset, TestSize.Level1)
-{
-    auto status = videoFfmpegEncoderPlugin->Reset();
-    EXPECT_EQ(Status::OK, status);
+HWTEST_F(TestFFmpegVideoEncoder, test_reset, TestSize.Level1) {
+  auto status = videoFfmpegEncoderPlugin->Reset();
+  EXPECT_EQ(Status::OK, status);
 }
 
-HWTEST_F(TestFFmpegVideoEncoder, test_start, TestSize.Level1)
-{
-    auto status = videoFfmpegEncoderPlugin->Start();
-    EXPECT_EQ(Status::ERROR_WRONG_STATE, status);
+HWTEST_F(TestFFmpegVideoEncoder, test_start, TestSize.Level1) {
+  auto status = videoFfmpegEncoderPlugin->Start();
+  EXPECT_EQ(Status::ERROR_WRONG_STATE, status);
 }
 
-HWTEST_F(TestFFmpegVideoEncoder, test_set_get_parameter, TestSize.Level1)
-{
-    Tag tag = Tag::SECTION_VIDEO_UNIVERSAL_START;
-    ValueType value = 2;
-    auto status = videoFfmpegEncoderPlugin->GetParameter(tag, value);
-    EXPECT_EQ(Status::ERROR_WRONG_STATE, status);
-    status = videoFfmpegEncoderPlugin->SetParameter(tag, value);
-    EXPECT_EQ(Status::OK, status);
-    status = videoFfmpegEncoderPlugin->GetParameter(tag, value);
-    EXPECT_EQ(Status::OK, status);
+HWTEST_F(TestFFmpegVideoEncoder, test_set_get_parameter, TestSize.Level1) {
+  Tag tag = Tag::SECTION_VIDEO_UNIVERSAL_START;
+  ValueType value = 2;
+  auto status = videoFfmpegEncoderPlugin->GetParameter(tag, value);
+  EXPECT_EQ(Status::ERROR_WRONG_STATE, status);
+  status = videoFfmpegEncoderPlugin->SetParameter(tag, value);
+  EXPECT_EQ(Status::OK, status);
+  status = videoFfmpegEncoderPlugin->GetParameter(tag, value);
+  EXPECT_EQ(Status::OK, status);
 }
 
-HWTEST_F(TestFFmpegVideoEncoder, test_deinit_status, TestSize.Level1)
-{
-    auto status = videoFfmpegEncoderPlugin->Deinit();
-    EXPECT_EQ(Status::OK, status);
+HWTEST_F(TestFFmpegVideoEncoder, test_deinit_status, TestSize.Level1) {
+  auto status = videoFfmpegEncoderPlugin->Deinit();
+  EXPECT_EQ(Status::OK, status);
 }
 } // namespace Test
 } // namespace Media

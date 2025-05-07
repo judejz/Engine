@@ -33,220 +33,206 @@ namespace Rosen {
 auto rsShadow = std::make_shared<RSShadow>();
 
 namespace {
-const uint8_t* g_data = nullptr;
+const uint8_t *g_data = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 } // namespace
 
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
-bool DoSetColor(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetColor(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    uint32_t r = GetData<uint32_t>();
-    uint32_t g = GetData<uint32_t>();
-    uint32_t b = GetData<uint32_t>();
-    uint32_t a = GetData<uint32_t>();
-    RSColor color(r, g, b, a);
-    rsShadow->SetColor(color);
-    return true;
+  uint32_t r = GetData<uint32_t>();
+  uint32_t g = GetData<uint32_t>();
+  uint32_t b = GetData<uint32_t>();
+  uint32_t a = GetData<uint32_t>();
+  RSColor color(r, g, b, a);
+  rsShadow->SetColor(color);
+  return true;
 }
-bool DoSetOffsetX(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetOffsetX(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    float offsetX = GetData<float>();
-    rsShadow->SetOffsetX(offsetX);
-    return true;
+  float offsetX = GetData<float>();
+  rsShadow->SetOffsetX(offsetX);
+  return true;
 }
-bool DoSetOffsetY(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetOffsetY(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    float offsetY = GetData<float>();
-    rsShadow->SetOffsetY(offsetY);
-    return true;
+  float offsetY = GetData<float>();
+  rsShadow->SetOffsetY(offsetY);
+  return true;
 }
-bool DoSetAlpha(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetAlpha(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    float alpha = GetData<float>();
-    rsShadow->SetAlpha(alpha);
-    return true;
+  float alpha = GetData<float>();
+  rsShadow->SetAlpha(alpha);
+  return true;
 }
-bool DoSetElevation(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetElevation(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    float elevation = GetData<float>();
-    rsShadow->SetElevation(elevation);
-    return true;
+  float elevation = GetData<float>();
+  rsShadow->SetElevation(elevation);
+  return true;
 }
-bool DoSetRadius(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetRadius(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    float radius = GetData<float>();
-    rsShadow->SetRadius(radius);
-    return true;
+  float radius = GetData<float>();
+  rsShadow->SetRadius(radius);
+  return true;
 }
-bool DoSetPath(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetPath(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    auto path = std::make_shared<RSPath>();
-    rsShadow->SetPath(path);
-    return true;
+  auto path = std::make_shared<RSPath>();
+  rsShadow->SetPath(path);
+  return true;
 }
-bool DoSetMask(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetMask(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    bool imageMask = GetData<bool>();
-    rsShadow->SetMask(imageMask);
-    return true;
+  bool imageMask = GetData<bool>();
+  rsShadow->SetMask(imageMask);
+  return true;
 }
-bool DoSetIsFilled(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetIsFilled(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    bool isFilled = GetData<bool>();
-    rsShadow->SetIsFilled(isFilled);
-    return true;
+  bool isFilled = GetData<bool>();
+  rsShadow->SetIsFilled(isFilled);
+  return true;
 }
-bool DoSetColorStrategy(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetColorStrategy(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    int colorStrategy = GetData<int>();
-    rsShadow->SetColorStrategy(colorStrategy);
-    return true;
+  int colorStrategy = GetData<int>();
+  rsShadow->SetColorStrategy(colorStrategy);
+  return true;
 }
-bool DoNoParameter(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoNoParameter(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    rsShadow->GetColor();
-    rsShadow->GetOffsetX();
-    rsShadow->GetOffsetY();
-    rsShadow->GetAlpha();
-    rsShadow->GetElevation();
-    rsShadow->GetRadius();
-    rsShadow->GetPath();
-    rsShadow->GetMask();
-    rsShadow->GetIsFilled();
-    rsShadow->GetColorStrategy();
-    rsShadow->IsValid();
-    return true;
+  rsShadow->GetColor();
+  rsShadow->GetOffsetX();
+  rsShadow->GetOffsetY();
+  rsShadow->GetAlpha();
+  rsShadow->GetElevation();
+  rsShadow->GetRadius();
+  rsShadow->GetPath();
+  rsShadow->GetMask();
+  rsShadow->GetIsFilled();
+  rsShadow->GetColorStrategy();
+  rsShadow->IsValid();
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoSetColor(data, size);
-    OHOS::Rosen::DoSetOffsetX(data, size);
-    OHOS::Rosen::DoSetOffsetY(data, size);
-    OHOS::Rosen::DoSetAlpha(data, size);
-    OHOS::Rosen::DoSetElevation(data, size);
-    OHOS::Rosen::DoSetRadius(data, size);
-    OHOS::Rosen::DoSetPath(data, size);
-    OHOS::Rosen::DoSetMask(data, size);
-    OHOS::Rosen::DoSetIsFilled(data, size);
-    OHOS::Rosen::DoSetColorStrategy(data, size);
-    OHOS::Rosen::DoNoParameter(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoSetColor(data, size);
+  OHOS::Rosen::DoSetOffsetX(data, size);
+  OHOS::Rosen::DoSetOffsetY(data, size);
+  OHOS::Rosen::DoSetAlpha(data, size);
+  OHOS::Rosen::DoSetElevation(data, size);
+  OHOS::Rosen::DoSetRadius(data, size);
+  OHOS::Rosen::DoSetPath(data, size);
+  OHOS::Rosen::DoSetMask(data, size);
+  OHOS::Rosen::DoSetIsFilled(data, size);
+  OHOS::Rosen::DoSetColorStrategy(data, size);
+  OHOS::Rosen::DoNoParameter(data, size);
+  return 0;
 }

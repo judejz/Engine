@@ -20,40 +20,34 @@
 
 namespace OHOS::Ace {
 
-SvgMaskComponent::SvgMaskComponent()
-{
-    InitDeclaration();
+SvgMaskComponent::SvgMaskComponent() { InitDeclaration(); }
+
+SvgMaskComponent::SvgMaskComponent(const std::list<RefPtr<Component>> &children)
+    : ComponentGroup(children) {
+  InitDeclaration();
 }
 
-SvgMaskComponent::SvgMaskComponent(const std::list<RefPtr<Component>>& children) : ComponentGroup(children)
-{
-    InitDeclaration();
+void SvgMaskComponent::InitDeclaration() {
+  if (!declaration_) {
+    declaration_ = AceType::MakeRefPtr<SvgMaskDeclaration>();
+    declaration_->Init();
+    declaration_->InitializeStyle();
+  }
 }
 
-void SvgMaskComponent::InitDeclaration()
-{
-    if (!declaration_) {
-        declaration_ = AceType::MakeRefPtr<SvgMaskDeclaration>();
-        declaration_->Init();
-        declaration_->InitializeStyle();
-    }
+RefPtr<Element> SvgMaskComponent::CreateElement() {
+  return AceType::MakeRefPtr<SvgMaskElement>();
 }
 
-RefPtr<Element> SvgMaskComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<SvgMaskElement>();
+RefPtr<RenderNode> SvgMaskComponent::CreateRenderNode() {
+  return RenderSvgMask::Create();
 }
 
-RefPtr<RenderNode> SvgMaskComponent::CreateRenderNode()
-{
-    return RenderSvgMask::Create();
-}
-
-void SvgMaskComponent::SetDeclaration(const RefPtr<SvgMaskDeclaration>& declaration)
-{
-    if (declaration) {
-        declaration_ = declaration;
-    }
+void SvgMaskComponent::SetDeclaration(
+    const RefPtr<SvgMaskDeclaration> &declaration) {
+  if (declaration) {
+    declaration_ = declaration;
+  }
 }
 
 } // namespace OHOS::Ace

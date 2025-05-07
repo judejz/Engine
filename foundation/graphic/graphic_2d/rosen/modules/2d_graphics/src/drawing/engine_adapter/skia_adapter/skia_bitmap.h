@@ -25,53 +25,52 @@ namespace Rosen {
 namespace Drawing {
 class DRAWING_API SkiaBitmap : public BitmapImpl {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
 
-    SkiaBitmap();
-    ~SkiaBitmap() override {}
+  SkiaBitmap();
+  ~SkiaBitmap() override {}
 
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
-    }
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
 
-    bool Build(int32_t width, int32_t height, const BitmapFormat& format, int32_t stride) override;
-    bool Build(const ImageInfo& imageInfo, int32_t stride) override;
-    int GetWidth() const override;
-    int GetHeight() const override;
-    int GetRowBytes() const override;
-    ColorType GetColorType() const override;
-    AlphaType GetAlphaType() const override;
-    bool ExtractSubset(Bitmap& dst, const Rect& subset) const override;
-    bool ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes,
-                    int32_t srcX, int32_t srcY) const override;
-    void* GetPixels() const override;
-    void SetPixels(void* pixels) override;
-    bool InstallPixels(const ImageInfo& info, void* pixels, size_t rowBytes,
-                       ReleaseProc releaseProc, void* context) override;
-    bool PeekPixels(Pixmap& pixmap) const override;
-    size_t ComputeByteSize() const override;
-    const SkBitmap& ExportSkiaBitmap() const;
-    void CopyPixels(Bitmap& dst, int srcLeft, int srcTop) const override;
-    bool IsImmutable() override;
-    void SetImmutable() override;
-    void ClearWithColor(const ColorQuad& color) const override;
-    ColorQuad GetColor(int x, int y) const override;
-    void Free() override;
-    bool IsValid() const override;
-    bool IsEmpty() const override;
-    Pixmap GetPixmap() const override;
-    std::shared_ptr<Image> MakeImage() const override;
-    void SetInfo(const ImageInfo& info) override;
-    bool TryAllocPixels(const ImageInfo& info) override;
-    void SetSkBitmap(const SkBitmap& skBitmap);
-    SkBitmap& GetSkBitmap();
+  bool Build(int32_t width, int32_t height, const BitmapFormat &format,
+             int32_t stride) override;
+  bool Build(const ImageInfo &imageInfo, int32_t stride) override;
+  int GetWidth() const override;
+  int GetHeight() const override;
+  int GetRowBytes() const override;
+  ColorType GetColorType() const override;
+  AlphaType GetAlphaType() const override;
+  bool ExtractSubset(Bitmap &dst, const Rect &subset) const override;
+  bool ReadPixels(const ImageInfo &dstInfo, void *dstPixels, size_t dstRowBytes,
+                  int32_t srcX, int32_t srcY) const override;
+  void *GetPixels() const override;
+  void SetPixels(void *pixels) override;
+  bool InstallPixels(const ImageInfo &info, void *pixels, size_t rowBytes,
+                     ReleaseProc releaseProc, void *context) override;
+  bool PeekPixels(Pixmap &pixmap) const override;
+  size_t ComputeByteSize() const override;
+  const SkBitmap &ExportSkiaBitmap() const;
+  void CopyPixels(Bitmap &dst, int srcLeft, int srcTop) const override;
+  bool IsImmutable() override;
+  void SetImmutable() override;
+  void ClearWithColor(const ColorQuad &color) const override;
+  ColorQuad GetColor(int x, int y) const override;
+  void Free() override;
+  bool IsValid() const override;
+  bool IsEmpty() const override;
+  Pixmap GetPixmap() const override;
+  std::shared_ptr<Image> MakeImage() const override;
+  void SetInfo(const ImageInfo &info) override;
+  bool TryAllocPixels(const ImageInfo &info) override;
+  void SetSkBitmap(const SkBitmap &skBitmap);
+  SkBitmap &GetSkBitmap();
 
-    std::shared_ptr<Data> Serialize() const override;
-    bool Deserialize(std::shared_ptr<Data> data) override;
-    ImageInfo GetImageInfo() override;
+  std::shared_ptr<Data> Serialize() const override;
+  bool Deserialize(std::shared_ptr<Data> data) override;
+  ImageInfo GetImageInfo() override;
+
 private:
-    SkBitmap skiaBitmap_;
+  SkBitmap skiaBitmap_;
 };
 } // namespace Drawing
 } // namespace Rosen

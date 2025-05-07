@@ -21,49 +21,44 @@
 namespace OHOS::Ace::NG {
 
 class SvgCanvasImage : public CanvasImage {
-    DECLARE_ACE_TYPE(SvgCanvasImage, CanvasImage)
+  DECLARE_ACE_TYPE(SvgCanvasImage, CanvasImage)
 public:
-    explicit SvgCanvasImage(const RefPtr<SvgDomBase>& svgDom) : svgDom_(svgDom) {}
-    ~SvgCanvasImage() override = default;
+  explicit SvgCanvasImage(const RefPtr<SvgDomBase> &svgDom) : svgDom_(svgDom) {}
+  ~SvgCanvasImage() override = default;
 
-    void SetFillColor(const std::optional<Color>& color)
-    {
-        svgDom_->SetFillColor(color);
-    }
+  void SetFillColor(const std::optional<Color> &color) {
+    svgDom_->SetFillColor(color);
+  }
 
-    void SetSmoothEdge(float value)
-    {
-        svgDom_->SetSmoothEdge(value);
-    }
+  void SetSmoothEdge(float value) { svgDom_->SetSmoothEdge(value); }
 
-    void SetColorFilter(const std::optional<ImageColorFilter>& colorFilter)
-    {
-        svgDom_->SetColorFilter(colorFilter);
-    }
+  void SetColorFilter(const std::optional<ImageColorFilter> &colorFilter) {
+    svgDom_->SetColorFilter(colorFilter);
+  }
 
-    const RefPtr<SvgDomBase>& GetSVGDom() const;
+  const RefPtr<SvgDomBase> &GetSVGDom() const;
 
-    int32_t GetWidth() const override
-    {
-        return svgDom_->GetContainerSize().Width();
-    }
+  int32_t GetWidth() const override {
+    return svgDom_->GetContainerSize().Width();
+  }
 
-    int32_t GetHeight() const override
-    {
-        return svgDom_->GetContainerSize().Height();
-    }
+  int32_t GetHeight() const override {
+    return svgDom_->GetContainerSize().Height();
+  }
 
-    void DrawToRSCanvas(
-        RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect, const BorderRadiusArray& radiusXY) override;
-    void DrawRect(RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect) override;
-    bool IsStatic() override;
-    void SetRedrawCallback(std::function<void()>&& callback) override;
-    void SetOnFinishCallback(std::function<void()>&& callback) override;
+  void DrawToRSCanvas(RSCanvas &canvas, const RSRect &srcRect,
+                      const RSRect &dstRect,
+                      const BorderRadiusArray &radiusXY) override;
+  void DrawRect(RSCanvas &canvas, const RSRect &srcRect,
+                const RSRect &dstRect) override;
+  bool IsStatic() override;
+  void SetRedrawCallback(std::function<void()> &&callback) override;
+  void SetOnFinishCallback(std::function<void()> &&callback) override;
 
-    void ControlAnimation(bool play) override;
+  void ControlAnimation(bool play) override;
 
 private:
-    const RefPtr<SvgDomBase> svgDom_;
+  const RefPtr<SvgDomBase> svgDom_;
 };
 } // namespace OHOS::Ace::NG
 

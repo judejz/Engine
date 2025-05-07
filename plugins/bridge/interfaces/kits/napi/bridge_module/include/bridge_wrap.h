@@ -16,37 +16,41 @@
 #ifndef PLUGINS_BRIDGE_WRAP_H
 #define PLUGINS_BRIDGE_WRAP_H
 
-#include <memory>
 #include <map>
+#include <memory>
 
 #include "bridge.h"
 
 namespace OHOS::Plugin::Bridge {
 class BridgeWrap {
 public:
-    BridgeWrap() = default;
-    ~BridgeWrap() = default;
+  BridgeWrap() = default;
+  ~BridgeWrap() = default;
 
-    class Data {
-    public:
-        Data() = default;
-        ~Data() = default;
+  class Data {
+  public:
+    Data() = default;
+    ~Data() = default;
 
-        int32_t ref_ = 0;
-        Bridge* bridge_ = nullptr;
-    };
-    static BridgeWrap& GetInstance();
-    Bridge* CreateBridge(const std::string& bridgeName, const CodecType& codecType);
-    void DeleteBridge(const std::string& bridgeName, int32_t instanceId);
-    std::string GetBridgeNameWithID(const std::string& bridgeName, int32_t instanceId);
+    int32_t ref_ = 0;
+    Bridge *bridge_ = nullptr;
+  };
+  static BridgeWrap &GetInstance();
+  Bridge *CreateBridge(const std::string &bridgeName,
+                       const CodecType &codecType);
+  void DeleteBridge(const std::string &bridgeName, int32_t instanceId);
+  std::string GetBridgeNameWithID(const std::string &bridgeName,
+                                  int32_t instanceId);
+
 private:
-    std::map<std::string, std::shared_ptr<Data>> *bridgeList_ = new std::map<std::string, std::shared_ptr<Data>>;
-    std::mutex *bridgeListLock_ = new std::mutex;
+  std::map<std::string, std::shared_ptr<Data>> *bridgeList_ =
+      new std::map<std::string, std::shared_ptr<Data>>;
+  std::mutex *bridgeListLock_ = new std::mutex;
 
-    std::shared_ptr<Data> findData(const std::string& bridgeNameWithID);
-    Bridge* BuildBridge(
-        const std::string& bridgeName, const CodecType& codecType, const std::string& dataKey, int32_t instanceId);
-    Bridge* CopyBridge(std::shared_ptr<Data> data);
+  std::shared_ptr<Data> findData(const std::string &bridgeNameWithID);
+  Bridge *BuildBridge(const std::string &bridgeName, const CodecType &codecType,
+                      const std::string &dataKey, int32_t instanceId);
+  Bridge *CopyBridge(std::shared_ptr<Data> data);
 };
 } // namespace OHOS::Plugin::Bridge
 #endif

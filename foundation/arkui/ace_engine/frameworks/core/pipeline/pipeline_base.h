@@ -45,17 +45,17 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/animation_option.h"
 #include "core/components/theme/theme_manager.h"
+#include "core/components_ng/manager/display_sync/ui_display_sync_manager.h"
 #include "core/components_ng/property/safe_area_insets.h"
 #include "core/event/axis_event.h"
 #include "core/event/key_event.h"
 #include "core/event/mouse_event.h"
+#include "core/event/pointer_event.h"
 #include "core/event/rotation_event.h"
 #include "core/event/touch_event.h"
-#include "core/event/pointer_event.h"
 #include "core/gestures/gesture_info.h"
 #include "core/image/image_cache.h"
 #include "core/pipeline/container_window_manager.h"
-#include "core/components_ng/manager/display_sync/ui_display_sync_manager.h"
 #include "interfaces/inner_api/ace/serialized_gesture.h"
 
 namespace OHOS::Rosen {
@@ -69,14 +69,14 @@ class FrameNode;
 } // namespace NG
 
 struct KeyboardAnimationCurve {
-    std::string curveType_;
-    std::vector<float> curveParams_;
-    uint32_t duration_ = 0;
+  std::string curveType_;
+  std::vector<float> curveParams_;
+  uint32_t duration_ = 0;
 };
 
 struct KeyboardAnimationConfig {
-    KeyboardAnimationCurve curveIn_;
-    KeyboardAnimationCurve curveOut_;
+  KeyboardAnimationCurve curveIn_;
+  KeyboardAnimationCurve curveOut_;
 };
 
 struct FontInfo;
@@ -89,1437 +89,1199 @@ class ManagerInterface;
 class NavigationController;
 enum class FrontendType;
 enum class KeyboardAction {
-    NONE,
-    CLOSING,
-    OPENING,
+  NONE,
+  CLOSING,
+  OPENING,
 };
-using SharePanelCallback = std::function<void(const std::string& bundleName, const std::string& abilityName)>;
+using SharePanelCallback = std::function<void(const std::string &bundleName,
+                                              const std::string &abilityName)>;
 using AceVsyncCallback = std::function<void(uint64_t, uint32_t)>;
-using EtsCardTouchEventCallback = std::function<void(const TouchEvent&,
-    SerializedGesture& serializedGesture)>;
+using EtsCardTouchEventCallback = std::function<void(
+    const TouchEvent &, SerializedGesture &serializedGesture)>;
 
 class ACE_FORCE_EXPORT PipelineBase : public AceType {
-    DECLARE_ACE_TYPE(PipelineBase, AceType);
+  DECLARE_ACE_TYPE(PipelineBase, AceType);
 
 public:
-    PipelineBase() = default;
-    PipelineBase(std::shared_ptr<Window> window, RefPtr<TaskExecutor> taskExecutor, RefPtr<AssetManager> assetManager,
-        const RefPtr<Frontend>& frontend, int32_t instanceId);
-    PipelineBase(std::shared_ptr<Window> window, RefPtr<TaskExecutor> taskExecutor, RefPtr<AssetManager> assetManager,
-        const RefPtr<Frontend>& frontend, int32_t instanceId, RefPtr<PlatformResRegister> platformResRegister);
-    ~PipelineBase() override;
+  PipelineBase() = default;
+  PipelineBase(std::shared_ptr<Window> window,
+               RefPtr<TaskExecutor> taskExecutor,
+               RefPtr<AssetManager> assetManager,
+               const RefPtr<Frontend> &frontend, int32_t instanceId);
+  PipelineBase(std::shared_ptr<Window> window,
+               RefPtr<TaskExecutor> taskExecutor,
+               RefPtr<AssetManager> assetManager,
+               const RefPtr<Frontend> &frontend, int32_t instanceId,
+               RefPtr<PlatformResRegister> platformResRegister);
+  ~PipelineBase() override;
 
-    static RefPtr<PipelineBase> GetCurrentContext();
+  static RefPtr<PipelineBase> GetCurrentContext();
 
-    static RefPtr<PipelineBase> GetCurrentContextSafely();
+  static RefPtr<PipelineBase> GetCurrentContextSafely();
 
-    static RefPtr<PipelineBase> GetCurrentContextSafelyWithCheck();
+  static RefPtr<PipelineBase> GetCurrentContextSafelyWithCheck();
 
-    static RefPtr<PipelineBase> GetMainPipelineContext();
+  static RefPtr<PipelineBase> GetMainPipelineContext();
 
-    static RefPtr<ThemeManager> CurrentThemeManager();
+  static RefPtr<ThemeManager> CurrentThemeManager();
 
-    static void SetCallBackNode(const WeakPtr<NG::FrameNode>& node);
+  static void SetCallBackNode(const WeakPtr<NG::FrameNode> &node);
 
-    /*
-     * Change px to vp with density of current pipeline
-     */
-    static double Px2VpWithCurrentDensity(double px);
+  /*
+   * Change px to vp with density of current pipeline
+   */
+  static double Px2VpWithCurrentDensity(double px);
 
-    /*
-     * Change vp to px with density of current pipeline
-     */
-    static double Vp2PxWithCurrentDensity(double vp);
+  /*
+   * Change vp to px with density of current pipeline
+   */
+  static double Vp2PxWithCurrentDensity(double vp);
 
-    /*
-     * Get density of current pipeline if valid, or return density of default display
-     */
-    static double GetCurrentDensity();
+  /*
+   * Get density of current pipeline if valid, or return density of default
+   * display
+   */
+  static double GetCurrentDensity();
 
-    virtual void SetupRootElement() = 0;
+  virtual void SetupRootElement() = 0;
 
-    virtual uint64_t GetTimeFromExternalTimer();
+  virtual uint64_t GetTimeFromExternalTimer();
 
-    virtual bool NeedSoftKeyboard() = 0;
+  virtual bool NeedSoftKeyboard() = 0;
 
-    virtual void SetOnWindowFocused(const std::function<void()>& callback) = 0;
+  virtual void SetOnWindowFocused(const std::function<void()> &callback) = 0;
 
-    bool Animate(const AnimationOption& option, const RefPtr<Curve>& curve,
-        const std::function<void()>& propertyCallback, const std::function<void()>& finishCallBack = nullptr);
+  bool Animate(const AnimationOption &option, const RefPtr<Curve> &curve,
+               const std::function<void()> &propertyCallback,
+               const std::function<void()> &finishCallBack = nullptr);
 
-    virtual void AddKeyFrame(
-        float fraction, const RefPtr<Curve>& curve, const std::function<void()>& propertyCallback) = 0;
+  virtual void AddKeyFrame(float fraction, const RefPtr<Curve> &curve,
+                           const std::function<void()> &propertyCallback) = 0;
 
-    virtual void AddKeyFrame(float fraction, const std::function<void()>& propertyCallback) = 0;
+  virtual void AddKeyFrame(float fraction,
+                           const std::function<void()> &propertyCallback) = 0;
 
-    void PrepareOpenImplicitAnimation();
+  void PrepareOpenImplicitAnimation();
 
-    virtual bool CatchInteractiveAnimations(const std::function<void()>& animationCallback)
-    {
-        return false;
-    }
+  virtual bool
+  CatchInteractiveAnimations(const std::function<void()> &animationCallback) {
+    return false;
+  }
 
-    void OpenImplicitAnimation(const AnimationOption& option, const RefPtr<Curve>& curve,
-        const std::function<void()>& finishCallback = nullptr);
+  void
+  OpenImplicitAnimation(const AnimationOption &option,
+                        const RefPtr<Curve> &curve,
+                        const std::function<void()> &finishCallback = nullptr);
 
-    void StartImplicitAnimation(const AnimationOption& operation, const RefPtr<Curve>& curve,
-        const std::function<void()>& finishCallback = nullptr);
+  void
+  StartImplicitAnimation(const AnimationOption &operation,
+                         const RefPtr<Curve> &curve,
+                         const std::function<void()> &finishCallback = nullptr);
 
-    void PrepareCloseImplicitAnimation();
+  void PrepareCloseImplicitAnimation();
 
-    bool CloseImplicitAnimation();
+  bool CloseImplicitAnimation();
 
-    void ForceLayoutForImplicitAnimation();
+  void ForceLayoutForImplicitAnimation();
 
-    void ForceRenderForImplicitAnimation();
+  void ForceRenderForImplicitAnimation();
 
-    // add schedule task and return the unique mark id.
-    virtual uint32_t AddScheduleTask(const RefPtr<ScheduleTask>& task) = 0;
+  // add schedule task and return the unique mark id.
+  virtual uint32_t AddScheduleTask(const RefPtr<ScheduleTask> &task) = 0;
 
-    // remove schedule task by id.
-    virtual void RemoveScheduleTask(uint32_t id) = 0;
+  // remove schedule task by id.
+  virtual void RemoveScheduleTask(uint32_t id) = 0;
 
-    // Called by view when touch event received.
-    virtual void OnTouchEvent(const TouchEvent& point, bool isSubPipe = false) = 0;
+  // Called by view when touch event received.
+  virtual void OnTouchEvent(const TouchEvent &point,
+                            bool isSubPipe = false) = 0;
 
-    // Called by ohos AceContainer when touch event received.
-    virtual void OnTouchEvent(const TouchEvent& point, const RefPtr<NG::FrameNode>& node, bool isSubPipe = false) {}
+  // Called by ohos AceContainer when touch event received.
+  virtual void OnTouchEvent(const TouchEvent &point,
+                            const RefPtr<NG::FrameNode> &node,
+                            bool isSubPipe = false) {}
 
-    virtual void OnAccessibilityHoverEvent(const TouchEvent& point, const RefPtr<NG::FrameNode>& node) {}
+  virtual void OnAccessibilityHoverEvent(const TouchEvent &point,
+                                         const RefPtr<NG::FrameNode> &node) {}
 
-    // Called by container when key event received.
-    // if return false, then this event needs platform to handle it.
-    virtual bool OnKeyEvent(const KeyEvent& event) = 0;
+  // Called by container when key event received.
+  // if return false, then this event needs platform to handle it.
+  virtual bool OnKeyEvent(const KeyEvent &event) = 0;
 
-    // Called by view when mouse event received.
-    virtual void OnMouseEvent(const MouseEvent& event) = 0;
+  // Called by view when mouse event received.
+  virtual void OnMouseEvent(const MouseEvent &event) = 0;
 
-    // Called by ohos AceContainer when mouse event received.
-    virtual void OnMouseEvent(const MouseEvent& event, const RefPtr<NG::FrameNode>& node) {}
+  // Called by ohos AceContainer when mouse event received.
+  virtual void OnMouseEvent(const MouseEvent &event,
+                            const RefPtr<NG::FrameNode> &node) {}
 
-    // Called by view when axis event received.
-    virtual void OnAxisEvent(const AxisEvent& event) = 0;
+  // Called by view when axis event received.
+  virtual void OnAxisEvent(const AxisEvent &event) = 0;
 
-    // Called by ohos AceContainer when axis event received.
-    virtual void OnAxisEvent(const AxisEvent& event, const RefPtr<NG::FrameNode>& node) {}
+  // Called by ohos AceContainer when axis event received.
+  virtual void OnAxisEvent(const AxisEvent &event,
+                           const RefPtr<NG::FrameNode> &node) {}
 
-    // Called by container when rotation event received.
-    // if return false, then this event needs platform to handle it.
-    virtual bool OnRotationEvent(const RotationEvent& event) const = 0;
+  // Called by container when rotation event received.
+  // if return false, then this event needs platform to handle it.
+  virtual bool OnRotationEvent(const RotationEvent &event) const = 0;
 
-    // Called by window when received vsync signal.
-    virtual void OnVsyncEvent(uint64_t nanoTimestamp, uint32_t frameCount);
+  // Called by window when received vsync signal.
+  virtual void OnVsyncEvent(uint64_t nanoTimestamp, uint32_t frameCount);
 
-    // Called by viewr
-    virtual void OnDragEvent(const PointerEvent& pointerEvent, DragEventAction action,
-        const RefPtr<NG::FrameNode>& node = nullptr) = 0;
+  // Called by viewr
+  virtual void OnDragEvent(const PointerEvent &pointerEvent,
+                           DragEventAction action,
+                           const RefPtr<NG::FrameNode> &node = nullptr) = 0;
 
-    // Called by view when idle event.
-    virtual void OnIdle(int64_t deadline) = 0;
+  // Called by view when idle event.
+  virtual void OnIdle(int64_t deadline) = 0;
 
-    virtual void SetBuildAfterCallback(const std::function<void()>& callback) = 0;
+  virtual void SetBuildAfterCallback(const std::function<void()> &callback) = 0;
 
-    virtual void DispatchDisplaySync(uint64_t nanoTimestamp) = 0;
+  virtual void DispatchDisplaySync(uint64_t nanoTimestamp) = 0;
 
-    virtual void FlushAnimation(uint64_t nanoTimestamp) = 0;
+  virtual void FlushAnimation(uint64_t nanoTimestamp) = 0;
 
-    virtual void SendEventToAccessibility(const AccessibilityEvent& accessibilityEvent);
+  virtual void
+  SendEventToAccessibility(const AccessibilityEvent &accessibilityEvent);
 
-    virtual void SaveExplicitAnimationOption(const AnimationOption& option) = 0;
+  virtual void SaveExplicitAnimationOption(const AnimationOption &option) = 0;
 
-    virtual void CreateExplicitAnimator(const std::function<void()>& onFinishEvent) = 0;
+  virtual void
+  CreateExplicitAnimator(const std::function<void()> &onFinishEvent) = 0;
 
-    virtual void ClearExplicitAnimationOption() = 0;
+  virtual void ClearExplicitAnimationOption() = 0;
 
-    virtual AnimationOption GetExplicitAnimationOption() const = 0;
+  virtual AnimationOption GetExplicitAnimationOption() const = 0;
 
-    virtual void Destroy();
+  virtual void Destroy();
 
-    virtual void OnShow() = 0;
+  virtual void OnShow() = 0;
 
-    virtual void OnHide() = 0;
+  virtual void OnHide() = 0;
 
-    virtual void WindowFocus(bool isFocus) = 0;
+  virtual void WindowFocus(bool isFocus) = 0;
 
-    virtual void ContainerModalUnFocus() = 0;
+  virtual void ContainerModalUnFocus() = 0;
 
-    virtual void ShowContainerTitle(bool isShow, bool hasDeco = true, bool needUpdate = false) = 0;
+  virtual void ShowContainerTitle(bool isShow, bool hasDeco = true,
+                                  bool needUpdate = false) = 0;
 
-    virtual void OnSurfaceChanged(int32_t width, int32_t height,
-        WindowSizeChangeReason type = WindowSizeChangeReason::UNDEFINED,
-        const std::shared_ptr<Rosen::RSTransaction>& rsTransaction = nullptr) = 0;
+  virtual void OnSurfaceChanged(
+      int32_t width, int32_t height,
+      WindowSizeChangeReason type = WindowSizeChangeReason::UNDEFINED,
+      const std::shared_ptr<Rosen::RSTransaction> &rsTransaction = nullptr) = 0;
 
-    virtual void OnSurfacePositionChanged(int32_t posX, int32_t posY) = 0;
+  virtual void OnSurfacePositionChanged(int32_t posX, int32_t posY) = 0;
 
-    virtual void OnSurfaceDensityChanged(double density)
-    {
-        // To avoid the race condition caused by the offscreen canvas get density from the pipeline in the worker
-        // thread.
-        std::lock_guard lock(densityChangeMutex_);
-        for (auto&& [id, callback] : densityChangedCallbacks_) {
-            if (callback) {
-                callback(density);
-            }
-        }
+  virtual void OnSurfaceDensityChanged(double density) {
+    // To avoid the race condition caused by the offscreen canvas get density
+    // from the pipeline in the worker thread.
+    std::lock_guard lock(densityChangeMutex_);
+    for (auto &&[id, callback] : densityChangedCallbacks_) {
+      if (callback) {
+        callback(density);
+      }
     }
+  }
 
-    void SendUpdateVirtualNodeFocusEvent()
-    {
-        auto accessibilityManager = GetAccessibilityManager();
-        CHECK_NULL_VOID(accessibilityManager);
-        accessibilityManager->UpdateVirtualNodeFocus();
-    }
+  void SendUpdateVirtualNodeFocusEvent() {
+    auto accessibilityManager = GetAccessibilityManager();
+    CHECK_NULL_VOID(accessibilityManager);
+    accessibilityManager->UpdateVirtualNodeFocus();
+  }
 
-    int32_t RegisterDensityChangedCallback(std::function<void(double)>&& callback)
-    {
-        if (callback) {
-            // To avoid the race condition caused by the offscreen canvas get density from the pipeline in the worker
-            // thread.
-            std::lock_guard lock(densityChangeMutex_);
-            densityChangedCallbacks_.emplace(++densityChangeCallbackId_, std::move(callback));
-            return densityChangeCallbackId_;
-        }
-        return 0;
+  int32_t
+  RegisterDensityChangedCallback(std::function<void(double)> &&callback) {
+    if (callback) {
+      // To avoid the race condition caused by the offscreen canvas get density
+      // from the pipeline in the worker thread.
+      std::lock_guard lock(densityChangeMutex_);
+      densityChangedCallbacks_.emplace(++densityChangeCallbackId_,
+                                       std::move(callback));
+      return densityChangeCallbackId_;
     }
+    return 0;
+  }
 
-    void UnregisterDensityChangedCallback(int32_t callbackId)
-    {
-        // To avoid the race condition caused by the offscreen canvas get density from the pipeline in the worker
-        // thread.
-        std::lock_guard lock(densityChangeMutex_);
-        densityChangedCallbacks_.erase(callbackId);
-    }
+  void UnregisterDensityChangedCallback(int32_t callbackId) {
+    // To avoid the race condition caused by the offscreen canvas get density
+    // from the pipeline in the worker thread.
+    std::lock_guard lock(densityChangeMutex_);
+    densityChangedCallbacks_.erase(callbackId);
+  }
 
-    virtual void OnTransformHintChanged(uint32_t transform) = 0;
+  virtual void OnTransformHintChanged(uint32_t transform) = 0;
 
-    virtual void OnSystemBarHeightChanged(double statusBar, double navigationBar) = 0;
+  virtual void OnSystemBarHeightChanged(double statusBar,
+                                        double navigationBar) = 0;
 
-    virtual void OnSurfaceDestroyed() = 0;
+  virtual void OnSurfaceDestroyed() = 0;
 
-    virtual void NotifyOnPreDraw() = 0;
+  virtual void NotifyOnPreDraw() = 0;
 
-    virtual bool CallRouterBackToPopPage() = 0;
+  virtual bool CallRouterBackToPopPage() = 0;
 
-    virtual bool PopPageStackOverlay()
-    {
-        return false;
-    }
+  virtual bool PopPageStackOverlay() { return false; }
 
-    virtual void HideOverlays() {}
+  virtual void HideOverlays() {}
 
-    virtual void OnPageShow() {}
+  virtual void OnPageShow() {}
 
-    virtual void OnActionEvent(const std::string& action);
+  virtual void OnActionEvent(const std::string &action);
 
-    virtual void Finish(bool autoFinish = true) const {}
+  virtual void Finish(bool autoFinish = true) const {}
 
-    virtual void RequestFullWindow(int32_t duration) {}
+  virtual void RequestFullWindow(int32_t duration) {}
 
-    virtual bool RequestFocus(const std::string& targetNodeId, bool isSyncRequest = false)
-    {
-        return false;
-    }
+  virtual bool RequestFocus(const std::string &targetNodeId,
+                            bool isSyncRequest = false) {
+    return false;
+  }
 
-    // Called by AceContainer.
-    bool Dump(const std::vector<std::string>& params) const;
+  // Called by AceContainer.
+  bool Dump(const std::vector<std::string> &params) const;
 
-    virtual bool IsLastPage()
-    {
-        return false;
-    }
+  virtual bool IsLastPage() { return false; }
 
-    virtual bool GetIsDeclarative() const
-    {
-        return true;
-    }
+  virtual bool GetIsDeclarative() const { return true; }
 
-    virtual void SetAppBgColor(const Color& color)
-    {
-        appBgColor_ = color;
-    }
+  virtual void SetAppBgColor(const Color &color) { appBgColor_ = color; }
 
-    virtual void ChangeDarkModeBrightness() {}
+  virtual void ChangeDarkModeBrightness() {}
 
-    void SetFormRenderingMode(int8_t renderMode)
-    {
-        renderingMode_ = renderMode;
-    }
+  void SetFormRenderingMode(int8_t renderMode) { renderingMode_ = renderMode; }
 
-    const Color& GetAppBgColor() const
-    {
-        return appBgColor_;
-    }
+  const Color &GetAppBgColor() const { return appBgColor_; }
 
-    int32_t GetAppLabelId() const
-    {
-        return appLabelId_;
-    }
+  int32_t GetAppLabelId() const { return appLabelId_; }
 
-    void SetAppLabelId(int32_t appLabelId)
-    {
-        appLabelId_ = appLabelId;
-    }
+  void SetAppLabelId(int32_t appLabelId) { appLabelId_ = appLabelId; }
 
-    virtual void SetAppTitle(const std::string& title) = 0;
+  virtual void SetAppTitle(const std::string &title) = 0;
 
-    virtual void SetAppIcon(const RefPtr<PixelMap>& icon) = 0;
+  virtual void SetAppIcon(const RefPtr<PixelMap> &icon) = 0;
 
-    virtual void SetContainerButtonHide(bool hideSplit, bool hideMaximize, bool hideMinimize) {}
+  virtual void SetContainerButtonHide(bool hideSplit, bool hideMaximize,
+                                      bool hideMinimize) {}
 
-    virtual void RefreshRootBgColor() const {}
+  virtual void RefreshRootBgColor() const {}
 
-    virtual void PostponePageTransition() {}
-    virtual void LaunchPageTransition() {}
+  virtual void PostponePageTransition() {}
+  virtual void LaunchPageTransition() {}
 
-    virtual void GetBoundingRectData(int32_t nodeId, Rect& rect) {}
+  virtual void GetBoundingRectData(int32_t nodeId, Rect &rect) {}
 
-    virtual void CheckAndUpdateKeyboardInset(float keyboardHeight) {}
+  virtual void CheckAndUpdateKeyboardInset(float keyboardHeight) {}
 
-    virtual RefPtr<AccessibilityManager> GetAccessibilityManager() const;
+  virtual RefPtr<AccessibilityManager> GetAccessibilityManager() const;
 
-    virtual std::shared_ptr<NavigationController> GetNavigationController(const std::string& id)
-    {
-        return nullptr;
-    }
+  virtual std::shared_ptr<NavigationController>
+  GetNavigationController(const std::string &id) {
+    return nullptr;
+  }
 
-    void SetRootSize(double density, float width, float height);
+  void SetRootSize(double density, float width, float height);
 
-    void UpdateFontWeightScale();
+  void UpdateFontWeightScale();
 
-    void SetFollowSystem(bool followSystem)
-    {
-        followSystem_ = followSystem;
-    }
+  void SetFollowSystem(bool followSystem) { followSystem_ = followSystem; }
 
-    void SetMaxAppFontScale(float maxAppFontScale)
-    {
-        maxAppFontScale_ = maxAppFontScale;
-    }
+  void SetMaxAppFontScale(float maxAppFontScale) {
+    maxAppFontScale_ = maxAppFontScale;
+  }
 
-    float GetMaxAppFontScale()
-    {
-        return maxAppFontScale_;
-    }
+  float GetMaxAppFontScale() { return maxAppFontScale_; }
 
-    bool IsFollowSystem()
-    {
-        return followSystem_;
-    }
+  bool IsFollowSystem() { return followSystem_; }
 
-    double NormalizeToPx(const Dimension& dimension) const;
+  double NormalizeToPx(const Dimension &dimension) const;
 
-    double ConvertPxToVp(const Dimension& dimension) const;
+  double ConvertPxToVp(const Dimension &dimension) const;
 
-    using FinishEventHandler = std::function<void()>;
-    void SetFinishEventHandler(FinishEventHandler&& listener)
-    {
-        finishEventHandler_ = std::move(listener);
-    }
+  using FinishEventHandler = std::function<void()>;
+  void SetFinishEventHandler(FinishEventHandler &&listener) {
+    finishEventHandler_ = std::move(listener);
+  }
 
-    using StartAbilityHandler = std::function<void(const std::string& address)>;
-    void SetStartAbilityHandler(StartAbilityHandler&& listener)
-    {
-        startAbilityHandler_ = std::move(listener);
-    }
-    void HyperlinkStartAbility(const std::string& address) const;
-
-    using ActionEventHandler = std::function<void(const std::string& action)>;
-    void SetActionEventHandler(ActionEventHandler&& listener)
-    {
-        actionEventHandler_ = std::move(listener);
-    }
+  using StartAbilityHandler = std::function<void(const std::string &address)>;
+  void SetStartAbilityHandler(StartAbilityHandler &&listener) {
+    startAbilityHandler_ = std::move(listener);
+  }
+  void HyperlinkStartAbility(const std::string &address) const;
 
-    using FormLinkInfoUpdateHandler = std::function<void(const std::vector<std::string>&)>;
-    void SetFormLinkInfoUpdateHandler(FormLinkInfoUpdateHandler&& listener)
-    {
-        formLinkInfoUpdateHandler_ = std::move(listener);
-    }
+  using ActionEventHandler = std::function<void(const std::string &action)>;
+  void SetActionEventHandler(ActionEventHandler &&listener) {
+    actionEventHandler_ = std::move(listener);
+  }
 
-    using StatusBarEventHandler = std::function<void(const Color& color)>;
-    void SetStatusBarEventHandler(StatusBarEventHandler&& listener)
-    {
-        statusBarBgColorEventHandler_ = std::move(listener);
-    }
-    void NotifyStatusBarBgColor(const Color& color) const;
-
-    using PopupEventHandler = std::function<void()>;
-    void SetPopupEventHandler(PopupEventHandler&& listener)
-    {
-        popupEventHandler_ = std::move(listener);
-    }
-    void NotifyPopupDismiss() const;
-
-    using MenuEventHandler = std::function<void()>;
-    void SetMenuEventHandler(MenuEventHandler&& listener)
-    {
-        menuEventHandler_ = std::move(listener);
-    }
-    void NotifyMenuDismiss() const;
-
-    using ContextMenuEventHandler = std::function<void()>;
-    void SetContextMenuEventHandler(ContextMenuEventHandler&& listener)
-    {
-        contextMenuEventHandler_ = std::move(listener);
-    }
-    void NotifyContextMenuDismiss() const;
-
-    using RouterBackEventHandler = std::function<void()>;
-    void SetRouterBackEventHandler(RouterBackEventHandler&& listener)
-    {
-        routerBackEventHandler_ = std::move(listener);
-    }
-    void NotifyRouterBackDismiss() const;
-
-    using PopPageSuccessEventHandler = std::function<void(const std::string& pageUrl, const int32_t pageId)>;
-    void SetPopPageSuccessEventHandler(PopPageSuccessEventHandler&& listener)
-    {
-        popPageSuccessEventHandler_.push_back(std::move(listener));
-    }
-    void NotifyPopPageSuccessDismiss(const std::string& pageUrl, int32_t pageId) const;
-
-    using IsPagePathInvalidEventHandler = std::function<void(bool& isPageInvalid)>;
-    void SetIsPagePathInvalidEventHandler(IsPagePathInvalidEventHandler&& listener)
-    {
-        isPagePathInvalidEventHandler_.push_back(std::move(listener));
-    }
-    void NotifyIsPagePathInvalidDismiss(bool isPageInvalid) const;
-
-    using DestroyEventHandler = std::function<void()>;
-    void SetDestroyHandler(DestroyEventHandler&& listener)
-    {
-        destroyEventHandler_.push_back(std::move(listener));
-    }
-    void NotifyDestroyEventDismiss() const;
-
-    using DispatchTouchEventHandler = std::function<void(const TouchEvent& event)>;
-    void SetDispatchTouchEventHandler(DispatchTouchEventHandler&& listener)
-    {
-        dispatchTouchEventHandler_.push_back(std::move(listener));
-    }
-    void NotifyDispatchTouchEventDismiss(const TouchEvent& event) const;
-
-    using GetViewScaleCallback = std::function<bool(float&, float&)>;
-    void SetGetViewScaleCallback(GetViewScaleCallback&& callback)
-    {
-        getViewScaleCallback_ = callback;
-    }
+  using FormLinkInfoUpdateHandler =
+      std::function<void(const std::vector<std::string> &)>;
+  void SetFormLinkInfoUpdateHandler(FormLinkInfoUpdateHandler &&listener) {
+    formLinkInfoUpdateHandler_ = std::move(listener);
+  }
 
-    using OnPageShowCallBack = std::function<void()>;
-    void SetOnPageShow(OnPageShowCallBack&& onPageShowCallBack)
-    {
-        onPageShowCallBack_ = std::move(onPageShowCallBack);
-    }
+  using StatusBarEventHandler = std::function<void(const Color &color)>;
+  void SetStatusBarEventHandler(StatusBarEventHandler &&listener) {
+    statusBarBgColorEventHandler_ = std::move(listener);
+  }
+  void NotifyStatusBarBgColor(const Color &color) const;
 
-    using AnimationCallback = std::function<void()>;
-    void SetAnimationCallback(AnimationCallback&& callback)
-    {
-        animationCallback_ = std::move(callback);
-    }
+  using PopupEventHandler = std::function<void()>;
+  void SetPopupEventHandler(PopupEventHandler &&listener) {
+    popupEventHandler_ = std::move(listener);
+  }
+  void NotifyPopupDismiss() const;
 
-    using ProfilerCallback = std::function<void(const std::string&)>;
-    void SetOnVsyncProfiler(const ProfilerCallback& callback)
-    {
-        onVsyncProfiler_ = callback;
-    }
+  using MenuEventHandler = std::function<void()>;
+  void SetMenuEventHandler(MenuEventHandler &&listener) {
+    menuEventHandler_ = std::move(listener);
+  }
+  void NotifyMenuDismiss() const;
 
-    using OnRouterChangeCallback = bool (*)(const std::string currentRouterPath);
-    void AddRouterChangeCallback(const OnRouterChangeCallback& onRouterChangeCallback)
-    {
-        onRouterChangeCallback_ = onRouterChangeCallback;
-    }
+  using ContextMenuEventHandler = std::function<void()>;
+  void SetContextMenuEventHandler(ContextMenuEventHandler &&listener) {
+    contextMenuEventHandler_ = std::move(listener);
+  }
+  void NotifyContextMenuDismiss() const;
 
-    void onRouterChange(const std::string& url);
+  using RouterBackEventHandler = std::function<void()>;
+  void SetRouterBackEventHandler(RouterBackEventHandler &&listener) {
+    routerBackEventHandler_ = std::move(listener);
+  }
+  void NotifyRouterBackDismiss() const;
 
-    void ResetOnVsyncProfiler()
-    {
-        onVsyncProfiler_ = nullptr;
-    }
+  using PopPageSuccessEventHandler =
+      std::function<void(const std::string &pageUrl, const int32_t pageId)>;
+  void SetPopPageSuccessEventHandler(PopPageSuccessEventHandler &&listener) {
+    popPageSuccessEventHandler_.push_back(std::move(listener));
+  }
+  void NotifyPopPageSuccessDismiss(const std::string &pageUrl,
+                                   int32_t pageId) const;
 
-    bool GetViewScale(float& scaleX, float& scaleY)
-    {
-        if (getViewScaleCallback_) {
-            return getViewScaleCallback_(scaleX, scaleY);
-        }
-        return false;
-    }
+  using IsPagePathInvalidEventHandler =
+      std::function<void(bool &isPageInvalid)>;
+  void
+  SetIsPagePathInvalidEventHandler(IsPagePathInvalidEventHandler &&listener) {
+    isPagePathInvalidEventHandler_.push_back(std::move(listener));
+  }
+  void NotifyIsPagePathInvalidDismiss(bool isPageInvalid) const;
 
-    RefPtr<TaskExecutor> GetTaskExecutor() const
-    {
-        return taskExecutor_;
-    }
+  using DestroyEventHandler = std::function<void()>;
+  void SetDestroyHandler(DestroyEventHandler &&listener) {
+    destroyEventHandler_.push_back(std::move(listener));
+  }
+  void NotifyDestroyEventDismiss() const;
 
-    RefPtr<Frontend> GetFrontend() const;
+  using DispatchTouchEventHandler =
+      std::function<void(const TouchEvent &event)>;
+  void SetDispatchTouchEventHandler(DispatchTouchEventHandler &&listener) {
+    dispatchTouchEventHandler_.push_back(std::move(listener));
+  }
+  void NotifyDispatchTouchEventDismiss(const TouchEvent &event) const;
 
-    int32_t GetInstanceId() const
-    {
-        return instanceId_;
-    }
+  using GetViewScaleCallback = std::function<bool(float &, float &)>;
+  void SetGetViewScaleCallback(GetViewScaleCallback &&callback) {
+    getViewScaleCallback_ = callback;
+  }
 
-    void ClearImageCache();
+  using OnPageShowCallBack = std::function<void()>;
+  void SetOnPageShow(OnPageShowCallBack &&onPageShowCallBack) {
+    onPageShowCallBack_ = std::move(onPageShowCallBack);
+  }
 
-    void SetImageCache(const RefPtr<ImageCache>& imageChache);
+  using AnimationCallback = std::function<void()>;
+  void SetAnimationCallback(AnimationCallback &&callback) {
+    animationCallback_ = std::move(callback);
+  }
 
-    RefPtr<ImageCache> GetImageCache() const;
+  using ProfilerCallback = std::function<void(const std::string &)>;
+  void SetOnVsyncProfiler(const ProfilerCallback &callback) {
+    onVsyncProfiler_ = callback;
+  }
 
-    const RefPtr<SharedImageManager>& GetOrCreateSharedImageManager()
-    {
-        std::scoped_lock<std::shared_mutex> lock(imageMtx_);
-        if (!sharedImageManager_) {
-            sharedImageManager_ = MakeRefPtr<SharedImageManager>(taskExecutor_);
-        }
-        return sharedImageManager_;
-    }
+  using OnRouterChangeCallback = bool (*)(const std::string currentRouterPath);
+  void AddRouterChangeCallback(
+      const OnRouterChangeCallback &onRouterChangeCallback) {
+    onRouterChangeCallback_ = onRouterChangeCallback;
+  }
 
-    const RefPtr<UIDisplaySyncManager>& GetOrCreateUIDisplaySyncManager()
-    {
-        std::call_once(displaySyncFlag_, [this]() {
-            if (!uiDisplaySyncManager_) {
-                uiDisplaySyncManager_ = MakeRefPtr<UIDisplaySyncManager>();
-            }
-        });
-        return uiDisplaySyncManager_;
-    }
+  void onRouterChange(const std::string &url);
 
-    Window* GetWindow()
-    {
-        return window_.get();
-    }
+  void ResetOnVsyncProfiler() { onVsyncProfiler_ = nullptr; }
 
-    RefPtr<AssetManager> GetAssetManager() const
-    {
-        return assetManager_;
+  bool GetViewScale(float &scaleX, float &scaleY) {
+    if (getViewScaleCallback_) {
+      return getViewScaleCallback_(scaleX, scaleY);
     }
+    return false;
+  }
 
-    int32_t GetMinPlatformVersion() const
-    {
-        // Since API10, the platform version data format has changed.
-        // Use the last three digits of data as platform version. For example (4000000010).
-        return minPlatformVersion_ % 1000;
-    }
+  RefPtr<TaskExecutor> GetTaskExecutor() const { return taskExecutor_; }
 
-    void SetMinPlatformVersion(int32_t minPlatformVersion)
-    {
-        minPlatformVersion_ = minPlatformVersion;
-    }
+  RefPtr<Frontend> GetFrontend() const;
 
-    void SetInstallationFree(int32_t installationFree)
-    {
-        installationFree_ = installationFree;
-    }
+  int32_t GetInstanceId() const { return instanceId_; }
 
-    bool GetInstallationFree() const
-    {
-        return installationFree_;
-    }
+  void ClearImageCache();
 
-    void SetSharePanelCallback(SharePanelCallback&& callback)
-    {
-        sharePanelCallback_ = std::move(callback);
-    }
+  void SetImageCache(const RefPtr<ImageCache> &imageChache);
 
-    void FireSharePanelCallback(const std::string& bundleName, const std::string& abilityName)
-    {
-        if (sharePanelCallback_) {
-            sharePanelCallback_(bundleName, abilityName);
-        }
-    }
+  RefPtr<ImageCache> GetImageCache() const;
 
-    RefPtr<ThemeManager> GetThemeManager() const
-    {
-        std::shared_lock<std::shared_mutex> lock(themeMtx_);
-        return themeManager_;
+  const RefPtr<SharedImageManager> &GetOrCreateSharedImageManager() {
+    std::scoped_lock<std::shared_mutex> lock(imageMtx_);
+    if (!sharedImageManager_) {
+      sharedImageManager_ = MakeRefPtr<SharedImageManager>(taskExecutor_);
     }
+    return sharedImageManager_;
+  }
 
-    void SetThemeManager(RefPtr<ThemeManager> theme)
-    {
-        CHECK_RUN_ON(UI);
-        std::unique_lock<std::shared_mutex> lock(themeMtx_);
-        themeManager_ = std::move(theme);
-    }
+  const RefPtr<UIDisplaySyncManager> &GetOrCreateUIDisplaySyncManager() {
+    std::call_once(displaySyncFlag_, [this]() {
+      if (!uiDisplaySyncManager_) {
+        uiDisplaySyncManager_ = MakeRefPtr<UIDisplaySyncManager>();
+      }
+    });
+    return uiDisplaySyncManager_;
+  }
 
-    template<typename T>
-    RefPtr<T> GetTheme() const
-    {
-        std::shared_lock<std::shared_mutex> lock(themeMtx_);
-        if (themeManager_) {
-            return themeManager_->GetTheme<T>();
-        }
-        return {};
-    }
+  Window *GetWindow() { return window_.get(); }
 
-    template<typename T>
-    bool GetDraggable()
-    {
-        if (isJsCard_ || isFormRender_) {
-            return false;
-        }
-        auto theme = GetTheme<T>();
-        CHECK_NULL_RETURN(theme, false);
-        return theme->GetDraggable();
-    }
+  RefPtr<AssetManager> GetAssetManager() const { return assetManager_; }
 
-    const RefPtr<ManagerInterface>& GetTextFieldManager()
-    {
-        return textFieldManager_;
-    }
-    void SetTextFieldManager(const RefPtr<ManagerInterface>& manager);
-
-    const RefPtr<FontManager>& GetFontManager() const
-    {
-        return fontManager_;
-    }
+  int32_t GetMinPlatformVersion() const {
+    // Since API10, the platform version data format has changed.
+    // Use the last three digits of data as platform version. For example
+    // (4000000010).
+    return minPlatformVersion_ % 1000;
+  }
 
-    const RefPtr<DataProviderManagerInterface>& GetDataProviderManager() const
-    {
-        return dataProviderManager_;
-    }
-    void SetDataProviderManager(const RefPtr<DataProviderManagerInterface>& dataProviderManager)
-    {
-        dataProviderManager_ = dataProviderManager;
-    }
+  void SetMinPlatformVersion(int32_t minPlatformVersion) {
+    minPlatformVersion_ = minPlatformVersion;
+  }
 
-    const RefPtr<PlatformBridge>& GetMessageBridge() const
-    {
-        return messageBridge_;
-    }
-    void SetMessageBridge(const RefPtr<PlatformBridge>& messageBridge)
-    {
-        messageBridge_ = messageBridge;
-    }
+  void SetInstallationFree(int32_t installationFree) {
+    installationFree_ = installationFree;
+  }
 
-    void SetIsJsCard(bool isJsCard)
-    {
-        isJsCard_ = isJsCard;
-    }
+  bool GetInstallationFree() const { return installationFree_; }
 
-    void SetIsJsPlugin(bool isJsPlugin)
-    {
-        isJsPlugin_ = isJsPlugin;
-    }
+  void SetSharePanelCallback(SharePanelCallback &&callback) {
+    sharePanelCallback_ = std::move(callback);
+  }
 
-    void SetDrawDelegate(std::unique_ptr<DrawDelegate> delegate)
-    {
-        drawDelegate_ = std::move(delegate);
+  void FireSharePanelCallback(const std::string &bundleName,
+                              const std::string &abilityName) {
+    if (sharePanelCallback_) {
+      sharePanelCallback_(bundleName, abilityName);
     }
+  }
 
-    bool IsJsCard() const
-    {
-        return isJsCard_;
-    }
+  RefPtr<ThemeManager> GetThemeManager() const {
+    std::shared_lock<std::shared_mutex> lock(themeMtx_);
+    return themeManager_;
+  }
 
-    bool IsJsPlugin() const
-    {
-        return isJsPlugin_;
-    }
+  void SetThemeManager(RefPtr<ThemeManager> theme) {
+    CHECK_RUN_ON(UI);
+    std::unique_lock<std::shared_mutex> lock(themeMtx_);
+    themeManager_ = std::move(theme);
+  }
 
-    void SetIsFormRender(bool isEtsCard)
-    {
-        isFormRender_ = isEtsCard;
+  template <typename T> RefPtr<T> GetTheme() const {
+    std::shared_lock<std::shared_mutex> lock(themeMtx_);
+    if (themeManager_) {
+      return themeManager_->GetTheme<T>();
     }
+    return {};
+  }
 
-    bool IsFormRender() const
-    {
-        return isFormRender_;
+  template <typename T> bool GetDraggable() {
+    if (isJsCard_ || isFormRender_) {
+      return false;
     }
+    auto theme = GetTheme<T>();
+    CHECK_NULL_RETURN(theme, false);
+    return theme->GetDraggable();
+  }
 
-    // Get the dp scale which used to covert dp to logic px.
-    double GetDipScale() const
-    {
-        return dipScale_;
-    }
+  const RefPtr<ManagerInterface> &GetTextFieldManager() {
+    return textFieldManager_;
+  }
+  void SetTextFieldManager(const RefPtr<ManagerInterface> &manager);
 
-    // Get the window design scale used to covert lpx to logic px.
-    double GetLogicScale() const
-    {
-        return designWidthScale_;
-    }
+  const RefPtr<FontManager> &GetFontManager() const { return fontManager_; }
 
-    float GetFontScale() const
-    {
-        return fontScale_;
-    }
-    void SetFontScale(float fontScale);
-
-    float GetFontWeightScale() const
-    {
-        return fontWeightScale_;
-    }
-    void SetFontWeightScale(float fontWeightScale);
-
-    uint32_t GetWindowId() const
-    {
-        return windowId_;
-    }
+  const RefPtr<DataProviderManagerInterface> &GetDataProviderManager() const {
+    return dataProviderManager_;
+  }
+  void SetDataProviderManager(
+      const RefPtr<DataProviderManagerInterface> &dataProviderManager) {
+    dataProviderManager_ = dataProviderManager;
+  }
 
-    void SetWindowId(uint32_t windowId)
-    {
-        windowId_ = windowId;
-    }
+  const RefPtr<PlatformBridge> &GetMessageBridge() const {
+    return messageBridge_;
+  }
+  void SetMessageBridge(const RefPtr<PlatformBridge> &messageBridge) {
+    messageBridge_ = messageBridge;
+  }
 
-    void SetFocusWindowId(uint32_t windowId)
-    {
-        focusWindowId_ = windowId;
-    }
+  void SetIsJsCard(bool isJsCard) { isJsCard_ = isJsCard; }
 
-    uint32_t GetFocusWindowId() const
-    {
-        return focusWindowId_.value_or(windowId_);
-    }
+  void SetIsJsPlugin(bool isJsPlugin) { isJsPlugin_ = isJsPlugin; }
 
-    bool IsFocusWindowIdSetted() const
-    {
-        return focusWindowId_.has_value();
-    }
+  void SetDrawDelegate(std::unique_ptr<DrawDelegate> delegate) {
+    drawDelegate_ = std::move(delegate);
+  }
 
-    float GetViewScale() const
-    {
-        return viewScale_;
-    }
+  bool IsJsCard() const { return isJsCard_; }
 
-    double GetRootWidth() const
-    {
-        return rootWidth_;
-    }
+  bool IsJsPlugin() const { return isJsPlugin_; }
 
-    double GetRootHeight() const
-    {
-        return rootHeight_;
-    }
+  void SetIsFormRender(bool isEtsCard) { isFormRender_ = isEtsCard; }
 
-    void SetWindowModal(WindowModal modal)
-    {
-        windowModal_ = modal;
-    }
+  bool IsFormRender() const { return isFormRender_; }
 
-    WindowModal GetWindowModal() const
-    {
-        return windowModal_;
-    }
+  // Get the dp scale which used to covert dp to logic px.
+  double GetDipScale() const { return dipScale_; }
 
-    bool IsFullScreenModal() const
-    {
-        return windowModal_ == WindowModal::NORMAL || windowModal_ == WindowModal::SEMI_MODAL_FULL_SCREEN ||
-               windowModal_ == WindowModal::CONTAINER_MODAL || isFullWindow_;
-    }
+  // Get the window design scale used to covert lpx to logic px.
+  double GetLogicScale() const { return designWidthScale_; }
 
-    void SetIsRightToLeft(bool isRightToLeft)
-    {
-        isRightToLeft_ = isRightToLeft;
-    }
+  float GetFontScale() const { return fontScale_; }
+  void SetFontScale(float fontScale);
 
-    bool IsRightToLeft() const
-    {
-        return isRightToLeft_;
-    }
+  float GetFontWeightScale() const { return fontWeightScale_; }
+  void SetFontWeightScale(float fontWeightScale);
 
-    void SetEventManager(const RefPtr<EventManager>& eventManager)
-    {
-        eventManager_ = eventManager;
-    }
+  uint32_t GetWindowId() const { return windowId_; }
 
-    RefPtr<EventManager> GetEventManager() const
-    {
-        return eventManager_;
-    }
+  void SetWindowId(uint32_t windowId) { windowId_ = windowId; }
 
-    const RefPtr<WindowManager>& GetWindowManager() const
-    {
-        return windowManager_;
-    }
+  void SetFocusWindowId(uint32_t windowId) { focusWindowId_ = windowId; }
 
-    bool HasFloatTitle() const;
+  uint32_t GetFocusWindowId() const {
+    return focusWindowId_.value_or(windowId_);
+  }
 
-    bool IsRebuildFinished() const
-    {
-        return isRebuildFinished_;
-    }
+  bool IsFocusWindowIdSetted() const { return focusWindowId_.has_value(); }
 
-    void RequestFrame();
+  float GetViewScale() const { return viewScale_; }
 
-    void RegisterFont(const std::string& familyName, const std::string& familySrc, const std::string& bundleName = "",
-        const std::string& moduleName = "");
+  double GetRootWidth() const { return rootWidth_; }
 
-    void GetSystemFontList(std::vector<std::string>& fontList);
+  double GetRootHeight() const { return rootHeight_; }
 
-    bool GetSystemFont(const std::string& fontName, FontInfo& fontInfo);
+  void SetWindowModal(WindowModal modal) { windowModal_ = modal; }
 
-    void GetUIFontConfig(FontConfigJsonInfo& fontConfigJsonInfo);
+  WindowModal GetWindowModal() const { return windowModal_; }
 
-    void TryLoadImageInfo(const std::string& src, std::function<void(bool, int32_t, int32_t)>&& loadCallback);
+  bool IsFullScreenModal() const {
+    return windowModal_ == WindowModal::NORMAL ||
+           windowModal_ == WindowModal::SEMI_MODAL_FULL_SCREEN ||
+           windowModal_ == WindowModal::CONTAINER_MODAL || isFullWindow_;
+  }
 
-    RefPtr<OffscreenCanvas> CreateOffscreenCanvas(int32_t width, int32_t height);
+  void SetIsRightToLeft(bool isRightToLeft) { isRightToLeft_ = isRightToLeft; }
 
-    void PostAsyncEvent(TaskExecutor::Task&& task, const std::string& name,
-        TaskExecutor::TaskType type = TaskExecutor::TaskType::UI);
+  bool IsRightToLeft() const { return isRightToLeft_; }
 
-    void PostAsyncEvent(const TaskExecutor::Task& task, const std::string& name,
-        TaskExecutor::TaskType type = TaskExecutor::TaskType::UI);
+  void SetEventManager(const RefPtr<EventManager> &eventManager) {
+    eventManager_ = eventManager;
+  }
 
-    void PostSyncEvent(const TaskExecutor::Task& task, const std::string& name,
-        TaskExecutor::TaskType type = TaskExecutor::TaskType::UI);
+  RefPtr<EventManager> GetEventManager() const { return eventManager_; }
 
-    virtual void FlushReload(const ConfigurationChange& configurationChange, bool fullUpdate = true) {}
-    virtual void FlushBuild() {}
+  const RefPtr<WindowManager> &GetWindowManager() const {
+    return windowManager_;
+  }
 
-    virtual void FlushReloadTransition() {}
-    virtual void RebuildFontNode() {}
-    FrontendType GetFrontendType() const
-    {
-        return frontendType_;
-    }
+  bool HasFloatTitle() const;
 
-    double GetDensity() const
-    {
-        return density_;
-    }
+  bool IsRebuildFinished() const { return isRebuildFinished_; }
 
-    RefPtr<PlatformResRegister> GetPlatformResRegister() const
-    {
-        return platformResRegister_;
-    }
+  void RequestFrame();
 
-    void SetTouchPipeline(const WeakPtr<PipelineBase>& context);
-    void RemoveTouchPipeline(const WeakPtr<PipelineBase>& context);
-
-    void OnVirtualKeyboardAreaChange(Rect keyboardArea,
-        const std::shared_ptr<Rosen::RSTransaction>& rsTransaction = nullptr, const float safeHeight = 0.0f,
-        bool supportAvoidance = false, bool forceChange = false);
-    void OnVirtualKeyboardAreaChange(Rect keyboardArea, double positionY, double height,
-        const std::shared_ptr<Rosen::RSTransaction>& rsTransaction = nullptr, bool forceChange = false);
-    void OnFoldStatusChanged(FoldStatus foldStatus);
-
-    using foldStatusChangedCallback = std::function<bool(FoldStatus)>;
-    void SetFoldStatusChangeCallback(foldStatusChangedCallback&& listener)
-    {
-        foldStatusChangedCallback_.emplace_back(std::move(listener));
-    }
+  void RegisterFont(const std::string &familyName, const std::string &familySrc,
+                    const std::string &bundleName = "",
+                    const std::string &moduleName = "");
 
-    void OnFoldDisplayModeChanged(FoldDisplayMode foldDisplayMode);
-
-    using virtualKeyBoardCallback = std::function<bool(int32_t, int32_t, double)>;
-    void SetVirtualKeyBoardCallback(virtualKeyBoardCallback&& listener)
-    {
-        static std::atomic<int32_t> pseudoId(-1); // -1 will not be conflict with real node ids.
-        auto nodeId = pseudoId.fetch_sub(1, std::memory_order_relaxed);
-        virtualKeyBoardCallback_.emplace(std::make_pair(nodeId, std::move(listener)));
-    }
-    void SetVirtualKeyBoardCallback(int32_t nodeId, virtualKeyBoardCallback&& listener)
-    {
-        virtualKeyBoardCallback_.emplace(std::make_pair(nodeId, std::move(listener)));
-    }
-    void RemoveVirtualKeyBoardCallback(int32_t nodeId)
-    {
-        virtualKeyBoardCallback_.erase(nodeId);
-    }
-    bool NotifyVirtualKeyBoard(int32_t width, int32_t height, double keyboard) const
-    {
-        bool isConsume = false;
-        for (const auto& [nodeId, iterVirtualKeyBoardCallback] : virtualKeyBoardCallback_) {
-            if (iterVirtualKeyBoardCallback && iterVirtualKeyBoardCallback(width, height, keyboard)) {
-                isConsume = true;
-            }
-        }
-        return isConsume;
-    }
+  void GetSystemFontList(std::vector<std::string> &fontList);
 
-    using configChangedCallback = std::function<void()>;
-    void SetConfigChangedCallback(int32_t nodeId, configChangedCallback&& listener)
-    {
-        configChangedCallback_.emplace(make_pair(nodeId, std::move(listener)));
-    }
-    void RemoveConfigChangedCallback(int32_t nodeId)
-    {
-        configChangedCallback_.erase(nodeId);
-    }
+  bool GetSystemFont(const std::string &fontName, FontInfo &fontInfo);
 
-    void NotifyConfigurationChange()
-    {
-        for (const auto& [nodeId, callback] : configChangedCallback_) {
-            if (callback) {
-                callback();
-            }
-        }
-    }
+  void GetUIFontConfig(FontConfigJsonInfo &fontConfigJsonInfo);
 
-    using PostRTTaskCallback = std::function<void(std::function<void()>&&)>;
-    void SetPostRTTaskCallBack(PostRTTaskCallback&& callback)
-    {
-        postRTTaskCallback_ = std::move(callback);
-    }
+  void
+  TryLoadImageInfo(const std::string &src,
+                   std::function<void(bool, int32_t, int32_t)> &&loadCallback);
 
-    void PostTaskToRT(std::function<void()>&& task)
-    {
-        if (postRTTaskCallback_) {
-            postRTTaskCallback_(std::move(task));
-        }
-    }
+  RefPtr<OffscreenCanvas> CreateOffscreenCanvas(int32_t width, int32_t height);
 
-    void SetGetWindowRectImpl(std::function<Rect()>&& callback);
+  void PostAsyncEvent(TaskExecutor::Task &&task, const std::string &name,
+                      TaskExecutor::TaskType type = TaskExecutor::TaskType::UI);
 
-    Rect GetCurrentWindowRect() const;
+  void PostAsyncEvent(const TaskExecutor::Task &task, const std::string &name,
+                      TaskExecutor::TaskType type = TaskExecutor::TaskType::UI);
 
-    using SafeAreaInsets = NG::SafeAreaInsets;
-    virtual void UpdateSystemSafeArea(const SafeAreaInsets& systemSafeArea) {}
+  void PostSyncEvent(const TaskExecutor::Task &task, const std::string &name,
+                     TaskExecutor::TaskType type = TaskExecutor::TaskType::UI);
 
-    virtual void UpdateCutoutSafeArea(const SafeAreaInsets& cutoutSafeArea) {}
+  virtual void FlushReload(const ConfigurationChange &configurationChange,
+                           bool fullUpdate = true) {}
+  virtual void FlushBuild() {}
 
-    virtual void UpdateNavSafeArea(const SafeAreaInsets& navSafeArea) {}
+  virtual void FlushReloadTransition() {}
+  virtual void RebuildFontNode() {}
+  FrontendType GetFrontendType() const { return frontendType_; }
 
-    virtual void UpdateOriginAvoidArea(const Rosen::AvoidArea& avoidArea, uint32_t type) {}
+  double GetDensity() const { return density_; }
 
-    virtual void SetEnableKeyBoardAvoidMode(bool value) {}
+  RefPtr<PlatformResRegister> GetPlatformResRegister() const {
+    return platformResRegister_;
+  }
 
-    virtual bool IsEnableKeyBoardAvoidMode() {
-        return false;
-    }
+  void SetTouchPipeline(const WeakPtr<PipelineBase> &context);
+  void RemoveTouchPipeline(const WeakPtr<PipelineBase> &context);
 
-    virtual void RequireSummary() {}
+  void OnVirtualKeyboardAreaChange(
+      Rect keyboardArea,
+      const std::shared_ptr<Rosen::RSTransaction> &rsTransaction = nullptr,
+      const float safeHeight = 0.0f, bool supportAvoidance = false,
+      bool forceChange = false);
+  void OnVirtualKeyboardAreaChange(
+      Rect keyboardArea, double positionY, double height,
+      const std::shared_ptr<Rosen::RSTransaction> &rsTransaction = nullptr,
+      bool forceChange = false);
+  void OnFoldStatusChanged(FoldStatus foldStatus);
 
-    void SetPluginOffset(const Offset& offset)
-    {
-        pluginOffset_ = offset;
-    }
+  using foldStatusChangedCallback = std::function<bool(FoldStatus)>;
+  void SetFoldStatusChangeCallback(foldStatusChangedCallback &&listener) {
+    foldStatusChangedCallback_.emplace_back(std::move(listener));
+  }
 
-    Offset GetPluginOffset() const
-    {
-        return pluginOffset_;
-    }
+  void OnFoldDisplayModeChanged(FoldDisplayMode foldDisplayMode);
 
-    void SetPluginEventOffset(const Offset& offset)
-    {
-        pluginEventOffset_ = offset;
+  using virtualKeyBoardCallback = std::function<bool(int32_t, int32_t, double)>;
+  void SetVirtualKeyBoardCallback(virtualKeyBoardCallback &&listener) {
+    static std::atomic<int32_t> pseudoId(
+        -1); // -1 will not be conflict with real node ids.
+    auto nodeId = pseudoId.fetch_sub(1, std::memory_order_relaxed);
+    virtualKeyBoardCallback_.emplace(
+        std::make_pair(nodeId, std::move(listener)));
+  }
+  void SetVirtualKeyBoardCallback(int32_t nodeId,
+                                  virtualKeyBoardCallback &&listener) {
+    virtualKeyBoardCallback_.emplace(
+        std::make_pair(nodeId, std::move(listener)));
+  }
+  void RemoveVirtualKeyBoardCallback(int32_t nodeId) {
+    virtualKeyBoardCallback_.erase(nodeId);
+  }
+  bool NotifyVirtualKeyBoard(int32_t width, int32_t height,
+                             double keyboard) const {
+    bool isConsume = false;
+    for (const auto &[nodeId, iterVirtualKeyBoardCallback] :
+         virtualKeyBoardCallback_) {
+      if (iterVirtualKeyBoardCallback &&
+          iterVirtualKeyBoardCallback(width, height, keyboard)) {
+        isConsume = true;
+      }
     }
+    return isConsume;
+  }
 
-    Offset GetPluginEventOffset() const
-    {
-        return pluginEventOffset_;
-    }
-    virtual void NotifyMemoryLevel(int32_t level) {}
-
-    void SetDisplayWindowRectInfo(const Rect& displayWindowRectInfo)
-    {
-        displayWindowRectInfo_ = displayWindowRectInfo;
+  using configChangedCallback = std::function<void()>;
+  void SetConfigChangedCallback(int32_t nodeId,
+                                configChangedCallback &&listener) {
+    configChangedCallback_.emplace(make_pair(nodeId, std::move(listener)));
+  }
+  void RemoveConfigChangedCallback(int32_t nodeId) {
+    configChangedCallback_.erase(nodeId);
+  }
+
+  void NotifyConfigurationChange() {
+    for (const auto &[nodeId, callback] : configChangedCallback_) {
+      if (callback) {
+        callback();
+      }
     }
+  }
 
-    virtual void SetContainerWindow(bool isShow) = 0;
+  using PostRTTaskCallback = std::function<void(std::function<void()> &&)>;
+  void SetPostRTTaskCallBack(PostRTTaskCallback &&callback) {
+    postRTTaskCallback_ = std::move(callback);
+  }
 
-    // This method can get the coordinates and size of the current window,
-    // which can be added to the return value of the GetGlobalOffset method to get the window coordinates of the node.
-    const Rect& GetDisplayWindowRectInfo() const
-    {
-        return displayWindowRectInfo_;
-    }
-    virtual void FlushModifier() {}
-    virtual void FlushMessages() = 0;
-    void SetGSVsyncCallback(std::function<void(void)>&& callback)
-    {
-        gsVsyncCallback_ = std::move(callback);
+  void PostTaskToRT(std::function<void()> &&task) {
+    if (postRTTaskCallback_) {
+      postRTTaskCallback_(std::move(task));
     }
+  }
 
-    virtual void FlushUITasks(bool triggeredByImplicitAnimation = false) = 0;
+  void SetGetWindowRectImpl(std::function<Rect()> &&callback);
 
-    virtual void FlushAfterLayoutCallbackInImplicitAnimationTask() {}
+  Rect GetCurrentWindowRect() const;
 
-    virtual void FlushPipelineImmediately() = 0;
+  using SafeAreaInsets = NG::SafeAreaInsets;
+  virtual void UpdateSystemSafeArea(const SafeAreaInsets &systemSafeArea) {}
 
-    virtual void FlushOnceVsyncTask() = 0;
+  virtual void UpdateCutoutSafeArea(const SafeAreaInsets &cutoutSafeArea) {}
 
-    // get animateTo closure option
-    AnimationOption GetSyncAnimationOption()
-    {
-        return animationOption_;
-    }
+  virtual void UpdateNavSafeArea(const SafeAreaInsets &navSafeArea) {}
 
-    void SetSyncAnimationOption(const AnimationOption& option)
-    {
-        animationOption_ = option;
-    }
+  virtual void UpdateOriginAvoidArea(const Rosen::AvoidArea &avoidArea,
+                                     uint32_t type) {}
 
-    void SetKeyboardAnimationConfig(const KeyboardAnimationConfig& config)
-    {
-        keyboardAnimationConfig_ = config;
-    }
+  virtual void SetEnableKeyBoardAvoidMode(bool value) {}
 
-    KeyboardAnimationConfig GetKeyboardAnimationConfig() const
-    {
-        return keyboardAnimationConfig_;
-    }
+  virtual bool IsEnableKeyBoardAvoidMode() { return false; }
 
-    void SetNextFrameLayoutCallback(std::function<void()>&& callback)
-    {
-        nextFrameLayoutCallback_ = std::move(callback);
-    }
+  virtual void RequireSummary() {}
 
-    void SetForegroundCalled(bool isForegroundCalled)
-    {
-        isForegroundCalled_ = isForegroundCalled;
-    }
+  void SetPluginOffset(const Offset &offset) { pluginOffset_ = offset; }
 
-    void SetIsSubPipeline(bool isSubPipeline)
-    {
-        isSubPipeline_ = isSubPipeline;
-    }
+  Offset GetPluginOffset() const { return pluginOffset_; }
 
-    bool IsSubPipeline() const
-    {
-        return isSubPipeline_;
-    }
+  void SetPluginEventOffset(const Offset &offset) {
+    pluginEventOffset_ = offset;
+  }
 
-    void SetParentPipeline(const WeakPtr<PipelineBase>& pipeline)
-    {
-        parentPipeline_ = pipeline;
-    }
+  Offset GetPluginEventOffset() const { return pluginEventOffset_; }
+  virtual void NotifyMemoryLevel(int32_t level) {}
 
-    void AddEtsCardTouchEventCallback(int32_t ponitId, EtsCardTouchEventCallback&& callback);
+  void SetDisplayWindowRectInfo(const Rect &displayWindowRectInfo) {
+    displayWindowRectInfo_ = displayWindowRectInfo;
+  }
 
-    void HandleEtsCardTouchEvent(const TouchEvent& point, SerializedGesture &serializedGesture);
+  virtual void SetContainerWindow(bool isShow) = 0;
 
-    void RemoveEtsCardTouchEventCallback(int32_t ponitId);
+  // This method can get the coordinates and size of the current window,
+  // which can be added to the return value of the GetGlobalOffset method to get
+  // the window coordinates of the node.
+  const Rect &GetDisplayWindowRectInfo() const {
+    return displayWindowRectInfo_;
+  }
+  virtual void FlushModifier() {}
+  virtual void FlushMessages() = 0;
+  void SetGSVsyncCallback(std::function<void(void)> &&callback) {
+    gsVsyncCallback_ = std::move(callback);
+  }
 
-    void SetSubWindowVsyncCallback(AceVsyncCallback&& callback, int32_t subWindowId);
+  virtual void FlushUITasks(bool triggeredByImplicitAnimation = false) = 0;
 
-    void SetJsFormVsyncCallback(AceVsyncCallback&& callback, int32_t subWindowId);
+  virtual void FlushAfterLayoutCallbackInImplicitAnimationTask() {}
 
-    void RemoveSubWindowVsyncCallback(int32_t subWindowId);
+  virtual void FlushPipelineImmediately() = 0;
 
-    void RemoveJsFormVsyncCallback(int32_t subWindowId);
+  virtual void FlushOnceVsyncTask() = 0;
 
-    virtual void SetIsLayoutFullScreen(bool isLayoutFullScreen) {}
-    virtual void SetIsNeedAvoidWindow(bool isLayoutFullScreen) {}
-    virtual void SetIgnoreViewSafeArea(bool ignoreViewSafeArea) {}
-    virtual void OnFoldStatusChange(FoldStatus foldStatus) {}
-    virtual void OnFoldDisplayModeChange(FoldDisplayMode foldDisplayMode) {}
+  // get animateTo closure option
+  AnimationOption GetSyncAnimationOption() { return animationOption_; }
 
-    void SetIsAppWindow(bool isAppWindow)
-    {
-        isAppWindow_ = isAppWindow;
-    }
+  void SetSyncAnimationOption(const AnimationOption &option) {
+    animationOption_ = option;
+  }
 
-    bool GetIsAppWindow() const
-    {
-        return isAppWindow_;
-    }
+  void SetKeyboardAnimationConfig(const KeyboardAnimationConfig &config) {
+    keyboardAnimationConfig_ = config;
+  }
 
-    void SetFormAnimationStartTime(int64_t time)
-    {
-        formAnimationStartTime_ = time;
-    }
+  KeyboardAnimationConfig GetKeyboardAnimationConfig() const {
+    return keyboardAnimationConfig_;
+  }
 
-    int64_t GetFormAnimationStartTime() const
-    {
-        return formAnimationStartTime_;
-    }
+  void SetNextFrameLayoutCallback(std::function<void()> &&callback) {
+    nextFrameLayoutCallback_ = std::move(callback);
+  }
 
-    void SetIsFormAnimation(bool isFormAnimation)
-    {
-        isFormAnimation_ = isFormAnimation;
-    }
+  void SetForegroundCalled(bool isForegroundCalled) {
+    isForegroundCalled_ = isForegroundCalled;
+  }
 
-    bool IsFormAnimation() const
-    {
-        return isFormAnimation_;
-    }
+  void SetIsSubPipeline(bool isSubPipeline) { isSubPipeline_ = isSubPipeline; }
 
-    void SetFormAnimationFinishCallback(bool isFormAnimationFinishCallback)
-    {
-        isFormAnimationFinishCallback_ = isFormAnimationFinishCallback;
-    }
+  bool IsSubPipeline() const { return isSubPipeline_; }
 
-    bool IsFormAnimationFinishCallback() const
-    {
-        return isFormAnimationFinishCallback_;
-    }
+  void SetParentPipeline(const WeakPtr<PipelineBase> &pipeline) {
+    parentPipeline_ = pipeline;
+  }
 
-    // restore
-    virtual void RestoreNodeInfo(std::unique_ptr<JsonValue> nodeInfo) {}
+  void AddEtsCardTouchEventCallback(int32_t ponitId,
+                                    EtsCardTouchEventCallback &&callback);
 
-    virtual std::unique_ptr<JsonValue> GetStoredNodeInfo()
-    {
-        return nullptr;
-    }
+  void HandleEtsCardTouchEvent(const TouchEvent &point,
+                               SerializedGesture &serializedGesture);
 
-    uint64_t GetLastTouchTime() const
-    {
-        return lastTouchTime_;
-    }
+  void RemoveEtsCardTouchEventCallback(int32_t ponitId);
 
-    void AddFormLinkInfo(int32_t id, const std::string& info)
-    {
-        LOGI("AddFormLinkInfo is %{public}s, id is %{public}d", info.c_str(), id);
-        formLinkInfoMap_[id] = info;
-    }
+  void SetSubWindowVsyncCallback(AceVsyncCallback &&callback,
+                                 int32_t subWindowId);
 
-    virtual bool IsLayouting() const
-    {
-        return false;
-    }
+  void SetJsFormVsyncCallback(AceVsyncCallback &&callback, int32_t subWindowId);
 
-    void SetHalfLeading(bool halfLeading)
-    {
-        halfLeading_ = halfLeading;
-    }
+  void RemoveSubWindowVsyncCallback(int32_t subWindowId);
 
-    bool GetHalfLeading() const
-    {
-        return halfLeading_;
-    }
+  void RemoveJsFormVsyncCallback(int32_t subWindowId);
 
-    void SetHasPreviewTextOption(bool hasOption)
-    {
-        hasPreviewTextOption_ = hasOption;
-    }
+  virtual void SetIsLayoutFullScreen(bool isLayoutFullScreen) {}
+  virtual void SetIsNeedAvoidWindow(bool isLayoutFullScreen) {}
+  virtual void SetIgnoreViewSafeArea(bool ignoreViewSafeArea) {}
+  virtual void OnFoldStatusChange(FoldStatus foldStatus) {}
+  virtual void OnFoldDisplayModeChange(FoldDisplayMode foldDisplayMode) {}
 
-    bool GetHasPreviewTextOption() const
-    {
-        return hasPreviewTextOption_;
-    }
+  void SetIsAppWindow(bool isAppWindow) { isAppWindow_ = isAppWindow; }
 
-    void SetSupportPreviewText(bool changeSupported)
-    {
-        hasSupportedPreviewText_ = !changeSupported;
-    }
+  bool GetIsAppWindow() const { return isAppWindow_; }
 
-    bool GetSupportPreviewText() const
-    {
-        return hasSupportedPreviewText_;
-    }
+  void SetFormAnimationStartTime(int64_t time) {
+    formAnimationStartTime_ = time;
+  }
 
-    void SetUseCutout(bool useCutout)
-    {
-        useCutout_ = useCutout;
-    }
+  int64_t GetFormAnimationStartTime() const { return formAnimationStartTime_; }
 
-    bool GetUseCutout() const
-    {
-        return useCutout_;
-    }
+  void SetIsFormAnimation(bool isFormAnimation) {
+    isFormAnimation_ = isFormAnimation;
+  }
 
-    bool GetOnFoucs() const
-    {
-        return onFocus_;
-    }
+  bool IsFormAnimation() const { return isFormAnimation_; }
 
-    uint64_t GetVsyncTime() const
-    {
-        return vsyncTime_;
-    }
+  void SetFormAnimationFinishCallback(bool isFormAnimationFinishCallback) {
+    isFormAnimationFinishCallback_ = isFormAnimationFinishCallback;
+  }
 
-    void SetVsyncTime(uint64_t time)
-    {
-        vsyncTime_ = time;
-    }
+  bool IsFormAnimationFinishCallback() const {
+    return isFormAnimationFinishCallback_;
+  }
 
-    virtual void UpdateCurrentActiveNode(const WeakPtr<NG::FrameNode>& node) {}
+  // restore
+  virtual void RestoreNodeInfo(std::unique_ptr<JsonValue> nodeInfo) {}
 
-    virtual std::string GetCurrentExtraInfo() { return ""; }
+  virtual std::unique_ptr<JsonValue> GetStoredNodeInfo() { return nullptr; }
 
-    virtual void UpdateTitleInTargetPos(bool isShow = true, int32_t height = 0) {}
+  uint64_t GetLastTouchTime() const { return lastTouchTime_; }
 
-    virtual void SetCursor(int32_t cursorValue) {}
+  void AddFormLinkInfo(int32_t id, const std::string &info) {
+    LOGI("AddFormLinkInfo is %{public}s, id is %{public}d", info.c_str(), id);
+    formLinkInfoMap_[id] = info;
+  }
 
-    virtual void RestoreDefault(int32_t windowId = 0) {}
+  virtual bool IsLayouting() const { return false; }
 
-    void SetOnFormRecycleCallback(std::function<std::string()>&& onFormRecycle)
-    {
-        onFormRecycle_ = std::move(onFormRecycle);
-    }
+  void SetHalfLeading(bool halfLeading) { halfLeading_ = halfLeading; }
 
-    std::string OnFormRecycle();
+  bool GetHalfLeading() const { return halfLeading_; }
 
-    void SetOnFormRecoverCallback(std::function<void(std::string)>&& onFormRecover)
-    {
-        onFormRecover_ = std::move(onFormRecover);
-    }
+  void SetHasPreviewTextOption(bool hasOption) {
+    hasPreviewTextOption_ = hasOption;
+  }
 
-    void OnFormRecover(const std::string& statusData);
+  bool GetHasPreviewTextOption() const { return hasPreviewTextOption_; }
 
-    virtual bool IsDragging() const
-    {
-        return false;
-    }
+  void SetSupportPreviewText(bool changeSupported) {
+    hasSupportedPreviewText_ = !changeSupported;
+  }
 
-    virtual void SetIsDragging(bool isDragging) {}
+  bool GetSupportPreviewText() const { return hasSupportedPreviewText_; }
 
-    virtual void ResetDragging() {}
+  void SetUseCutout(bool useCutout) { useCutout_ = useCutout; }
 
-    virtual const SerializedGesture& GetSerializedGesture() const
-    {
-        return serializedGesture_;
-    }
+  bool GetUseCutout() const { return useCutout_; }
 
-    virtual bool PrintVsyncInfoIfNeed() const
-    {
-        return false;
-    }
+  bool GetOnFoucs() const { return onFocus_; }
 
+  uint64_t GetVsyncTime() const { return vsyncTime_; }
 
-    virtual void StartWindowAnimation() {}
+  void SetVsyncTime(uint64_t time) { vsyncTime_ = time; }
 
-    virtual void StopWindowAnimation() {}
+  virtual void UpdateCurrentActiveNode(const WeakPtr<NG::FrameNode> &node) {}
 
-    virtual void AddSyncGeometryNodeTask(std::function<void()>&& task) {}
+  virtual std::string GetCurrentExtraInfo() { return ""; }
 
-    virtual void FlushSyncGeometryNodeTasks() {}
+  virtual void UpdateTitleInTargetPos(bool isShow = true, int32_t height = 0) {}
 
-    virtual void ChangeSensitiveNodes(bool flag) {}
+  virtual void SetCursor(int32_t cursorValue) {}
 
-    virtual bool IsContainerModalVisible()
-    {
-        return false;
-    }
+  virtual void RestoreDefault(int32_t windowId = 0) {}
 
-    uint32_t GetFrameCount() const
-    {
-        return frameCount_;
-    }
+  void SetOnFormRecycleCallback(std::function<std::string()> &&onFormRecycle) {
+    onFormRecycle_ = std::move(onFormRecycle);
+  }
 
-    KeyboardAction GetKeyboardAction()
-    {
-        return keyboardAction_;
-    }
+  std::string OnFormRecycle();
 
-    void SetKeyboardAction(KeyboardAction action)
-    {
-        keyboardAction_ = action;
-    }
-    void SetUiDvsyncSwitch(bool on);
+  void
+  SetOnFormRecoverCallback(std::function<void(std::string)> &&onFormRecover) {
+    onFormRecover_ = std::move(onFormRecover);
+  }
 
-    virtual void CheckAndLogLastReceivedTouchEventInfo(int32_t eventId, TouchType type) {}
+  void OnFormRecover(const std::string &statusData);
 
-    virtual void CheckAndLogLastConsumedTouchEventInfo(int32_t eventId, TouchType type) {}
+  virtual bool IsDragging() const { return false; }
 
-    virtual void CheckAndLogLastReceivedMouseEventInfo(int32_t eventId, MouseAction action) {}
+  virtual void SetIsDragging(bool isDragging) {}
 
-    virtual void CheckAndLogLastConsumedMouseEventInfo(int32_t eventId, MouseAction action) {}
+  virtual void ResetDragging() {}
 
-    virtual void CheckAndLogLastReceivedAxisEventInfo(int32_t eventId, AxisAction action) {}
+  virtual const SerializedGesture &GetSerializedGesture() const {
+    return serializedGesture_;
+  }
 
-    virtual void CheckAndLogLastConsumedAxisEventInfo(int32_t eventId, AxisAction action) {}
+  virtual bool PrintVsyncInfoIfNeed() const { return false; }
 
-    virtual float GetPageAvoidOffset()
-    {
-        return 0.0f;
-    }
+  virtual void StartWindowAnimation() {}
 
-    virtual bool CheckNeedAvoidInSubWindow()
-    {
-        return false;
-    }
+  virtual void StopWindowAnimation() {}
+
+  virtual void AddSyncGeometryNodeTask(std::function<void()> &&task) {}
+
+  virtual void FlushSyncGeometryNodeTasks() {}
+
+  virtual void ChangeSensitiveNodes(bool flag) {}
+
+  virtual bool IsContainerModalVisible() { return false; }
+
+  uint32_t GetFrameCount() const { return frameCount_; }
+
+  KeyboardAction GetKeyboardAction() { return keyboardAction_; }
+
+  void SetKeyboardAction(KeyboardAction action) { keyboardAction_ = action; }
+  void SetUiDvsyncSwitch(bool on);
+
+  virtual void CheckAndLogLastReceivedTouchEventInfo(int32_t eventId,
+                                                     TouchType type) {}
+
+  virtual void CheckAndLogLastConsumedTouchEventInfo(int32_t eventId,
+                                                     TouchType type) {}
+
+  virtual void CheckAndLogLastReceivedMouseEventInfo(int32_t eventId,
+                                                     MouseAction action) {}
+
+  virtual void CheckAndLogLastConsumedMouseEventInfo(int32_t eventId,
+                                                     MouseAction action) {}
+
+  virtual void CheckAndLogLastReceivedAxisEventInfo(int32_t eventId,
+                                                    AxisAction action) {}
+
+  virtual void CheckAndLogLastConsumedAxisEventInfo(int32_t eventId,
+                                                    AxisAction action) {}
+
+  virtual float GetPageAvoidOffset() { return 0.0f; }
+
+  virtual bool CheckNeedAvoidInSubWindow() { return false; }
 
-    virtual bool IsDensityChanged() const = 0;
+  virtual bool IsDensityChanged() const = 0;
 
-    virtual bool GetOnShow() const = 0;
-    bool IsDestroyed();
+  virtual bool GetOnShow() const = 0;
+  bool IsDestroyed();
 
-    void SetDestroyed();
+  void SetDestroyed();
 
 #if defined(SUPPORT_TOUCH_TARGET_TEST)
-    // Called by hittest to find touch node is equal target.
-    virtual bool OnTouchTargetHitTest(const TouchEvent& point, bool isSubPipe = false,
-        const std::string& target = "") = 0;
+  // Called by hittest to find touch node is equal target.
+  virtual bool OnTouchTargetHitTest(const TouchEvent &point,
+                                    bool isSubPipe = false,
+                                    const std::string &target = "") = 0;
 #endif
-    virtual bool IsWindowFocused() const
-    {
-        return GetOnFoucs();
-    }
+  virtual bool IsWindowFocused() const { return GetOnFoucs(); }
 
-    void SetDragNodeGrayscale(float dragNodeGrayscale)
-    {
-        dragNodeGrayscale_ = dragNodeGrayscale;
-    }
+  void SetDragNodeGrayscale(float dragNodeGrayscale) {
+    dragNodeGrayscale_ = dragNodeGrayscale;
+  }
 
-    float GetDragNodeGrayscale() const
-    {
-        return dragNodeGrayscale_;
-    }
+  float GetDragNodeGrayscale() const { return dragNodeGrayscale_; }
 
-    void SetOpenInvisibleFreeze(bool isOpenInvisibleFreeze)
-    {
-        isOpenInvisibleFreeze_ = isOpenInvisibleFreeze;
-    }
+  void SetOpenInvisibleFreeze(bool isOpenInvisibleFreeze) {
+    isOpenInvisibleFreeze_ = isOpenInvisibleFreeze;
+  }
 
-    bool IsOpenInvisibleFreeze()
-    {
-        return isOpenInvisibleFreeze_;
-    }
+  bool IsOpenInvisibleFreeze() { return isOpenInvisibleFreeze_; }
+
 protected:
-    virtual bool MaybeRelease() override;
-    void TryCallNextFrameLayoutCallback()
-    {
-        if (isForegroundCalled_ && nextFrameLayoutCallback_) {
-            isForegroundCalled_ = false;
-            nextFrameLayoutCallback_();
-            LOGI("nextFrameLayoutCallback called");
-        }
+  virtual bool MaybeRelease() override;
+  void TryCallNextFrameLayoutCallback() {
+    if (isForegroundCalled_ && nextFrameLayoutCallback_) {
+      isForegroundCalled_ = false;
+      nextFrameLayoutCallback_();
+      LOGI("nextFrameLayoutCallback called");
     }
+  }
 
-    virtual bool OnDumpInfo(const std::vector<std::string>& params) const
-    {
-        return false;
+  virtual bool OnDumpInfo(const std::vector<std::string> &params) const {
+    return false;
+  }
+  virtual void FlushVsync(uint64_t nanoTimestamp, uint32_t frameCount) = 0;
+  virtual void SetRootRect(double width, double height,
+                           double offset = 0.0) = 0;
+  virtual void FlushPipelineWithoutAnimation() = 0;
+
+  virtual void OnVirtualKeyboardHeightChange(
+      float keyboardHeight,
+      const std::shared_ptr<Rosen::RSTransaction> &rsTransaction = nullptr,
+      const float safeHeight = 0.0f, const bool supportAvoidance = false,
+      bool forceChange = false) {}
+  virtual void OnVirtualKeyboardHeightChange(
+      float keyboardHeight, double positionY, double height,
+      const std::shared_ptr<Rosen::RSTransaction> &rsTransaction = nullptr,
+      bool forceChange = false) {}
+
+  void UpdateRootSizeAndScale(int32_t width, int32_t height);
+
+  void SetIsReloading(bool isReloading) { isReloading_ = isReloading; }
+
+  std::function<void()>
+  GetWrappedAnimationCallback(const std::function<void()> &finishCallback);
+
+  std::map<int32_t, configChangedCallback> configChangedCallback_;
+  std::map<int32_t, virtualKeyBoardCallback> virtualKeyBoardCallback_;
+  std::list<foldStatusChangedCallback> foldStatusChangedCallback_;
+
+  bool isRebuildFinished_ = false;
+  bool isJsCard_ = false;
+  bool isFormRender_ = false;
+  bool isRightToLeft_ = false;
+  bool isFullWindow_ = false;
+  bool isAppWindow_ = true;
+  bool installationFree_ = false;
+  bool isSubPipeline_ = false;
+  bool isReloading_ = false;
+
+  bool isJsPlugin_ = false;
+  bool isOpenInvisibleFreeze_ = false;
+
+  std::unordered_map<int32_t, AceVsyncCallback> subWindowVsyncCallbacks_;
+  std::unordered_map<int32_t, AceVsyncCallback> jsFormVsyncCallbacks_;
+  int32_t minPlatformVersion_ = 0;
+  uint32_t windowId_ = 0;
+  // UIExtensionAbility need component windowID
+  std::optional<uint32_t> focusWindowId_;
+
+  int32_t appLabelId_ = 0;
+  float fontScale_ = 1.0f;
+  float fontWeightScale_ = 1.0f;
+  float designWidthScale_ = 1.0f;
+  float viewScale_ = 1.0f;
+  double density_ = 1.0;
+  double dipScale_ = 1.0;
+  double rootHeight_ = 0.0;
+  double rootWidth_ = 0.0;
+  FrontendType frontendType_;
+  WindowModal windowModal_ = WindowModal::NORMAL;
+
+  Offset pluginOffset_{0, 0};
+  Offset pluginEventOffset_{0, 0};
+  Color appBgColor_ = Color::WHITE;
+  int8_t renderingMode_ = 0;
+
+  std::unique_ptr<DrawDelegate> drawDelegate_;
+  std::stack<bool> pendingImplicitLayout_;
+  std::stack<bool> pendingImplicitRender_;
+  std::stack<bool> pendingFrontendAnimation_;
+  std::shared_ptr<Window> window_;
+  RefPtr<TaskExecutor> taskExecutor_;
+  RefPtr<AssetManager> assetManager_;
+  WeakPtr<Frontend> weakFrontend_;
+  int32_t instanceId_ = 0;
+  RefPtr<EventManager> eventManager_;
+  RefPtr<ImageCache> imageCache_;
+  RefPtr<SharedImageManager> sharedImageManager_;
+  mutable std::shared_mutex imageMtx_;
+  mutable std::shared_mutex themeMtx_;
+  mutable std::mutex destructMutex_;
+  RefPtr<ThemeManager> themeManager_;
+  RefPtr<DataProviderManagerInterface> dataProviderManager_;
+  RefPtr<FontManager> fontManager_;
+  RefPtr<ManagerInterface> textFieldManager_;
+  RefPtr<PlatformBridge> messageBridge_;
+  RefPtr<WindowManager> windowManager_;
+  OnPageShowCallBack onPageShowCallBack_;
+  AnimationCallback animationCallback_;
+  ProfilerCallback onVsyncProfiler_;
+  FinishEventHandler finishEventHandler_;
+  StartAbilityHandler startAbilityHandler_;
+  ActionEventHandler actionEventHandler_;
+  FormLinkInfoUpdateHandler formLinkInfoUpdateHandler_;
+  RefPtr<PlatformResRegister> platformResRegister_;
+
+  WeakPtr<PipelineBase> parentPipeline_;
+
+  std::vector<WeakPtr<PipelineBase>> touchPluginPipelineContext_;
+  std::unordered_map<int32_t, EtsCardTouchEventCallback>
+      etsCardTouchEventCallback_;
+
+  RefPtr<Clipboard> clipboard_;
+  std::function<void(const std::string &)> clipboardCallback_ = nullptr;
+  Rect displayWindowRectInfo_;
+  AnimationOption animationOption_;
+  KeyboardAnimationConfig keyboardAnimationConfig_;
+
+  std::function<void()> nextFrameLayoutCallback_ = nullptr;
+  SharePanelCallback sharePanelCallback_ = nullptr;
+  std::atomic<bool> isForegroundCalled_ = false;
+  std::atomic<bool> onFocus_ = false;
+  uint64_t lastTouchTime_ = 0;
+  std::map<int32_t, std::string> formLinkInfoMap_;
+  struct FunctionHash {
+    std::size_t operator()(
+        const std::shared_ptr<std::function<void()>> &functionPtr) const {
+      return std::hash<std::function<void()> *>()(functionPtr.get());
     }
-    virtual void FlushVsync(uint64_t nanoTimestamp, uint32_t frameCount) = 0;
-    virtual void SetRootRect(double width, double height, double offset = 0.0) = 0;
-    virtual void FlushPipelineWithoutAnimation() = 0;
+  };
+  std::function<std::string()> onFormRecycle_;
+  std::function<void(std::string)> onFormRecover_;
 
-    virtual void OnVirtualKeyboardHeightChange(float keyboardHeight,
-        const std::shared_ptr<Rosen::RSTransaction>& rsTransaction = nullptr, const float safeHeight = 0.0f,
-        const bool supportAvoidance = false, bool forceChange = false)
-    {}
-    virtual void OnVirtualKeyboardHeightChange(float keyboardHeight, double positionY, double height,
-        const std::shared_ptr<Rosen::RSTransaction>& rsTransaction = nullptr, bool forceChange = false)
-    {}
+  uint64_t compensationValue_ = 0;
+  int64_t recvTime_ = 0;
+  std::once_flag displaySyncFlag_;
+  RefPtr<UIDisplaySyncManager> uiDisplaySyncManager_;
 
-    void UpdateRootSizeAndScale(int32_t width, int32_t height);
+  SerializedGesture serializedGesture_;
 
-    void SetIsReloading(bool isReloading)
-    {
-        isReloading_ = isReloading;
-    }
-
-    std::function<void()> GetWrappedAnimationCallback(const std::function<void()>& finishCallback);
-
-    std::map<int32_t, configChangedCallback> configChangedCallback_;
-    std::map<int32_t, virtualKeyBoardCallback> virtualKeyBoardCallback_;
-    std::list<foldStatusChangedCallback> foldStatusChangedCallback_;
-
-    bool isRebuildFinished_ = false;
-    bool isJsCard_ = false;
-    bool isFormRender_ = false;
-    bool isRightToLeft_ = false;
-    bool isFullWindow_ = false;
-    bool isAppWindow_ = true;
-    bool installationFree_ = false;
-    bool isSubPipeline_ = false;
-    bool isReloading_ = false;
-
-    bool isJsPlugin_ = false;
-    bool isOpenInvisibleFreeze_ = false;
-
-    std::unordered_map<int32_t, AceVsyncCallback> subWindowVsyncCallbacks_;
-    std::unordered_map<int32_t, AceVsyncCallback> jsFormVsyncCallbacks_;
-    int32_t minPlatformVersion_ = 0;
-    uint32_t windowId_ = 0;
-    // UIExtensionAbility need component windowID
-    std::optional<uint32_t> focusWindowId_;
-
-    int32_t appLabelId_ = 0;
-    float fontScale_ = 1.0f;
-    float fontWeightScale_ = 1.0f;
-    float designWidthScale_ = 1.0f;
-    float viewScale_ = 1.0f;
-    double density_ = 1.0;
-    double dipScale_ = 1.0;
-    double rootHeight_ = 0.0;
-    double rootWidth_ = 0.0;
-    FrontendType frontendType_;
-    WindowModal windowModal_ = WindowModal::NORMAL;
-
-    Offset pluginOffset_ { 0, 0 };
-    Offset pluginEventOffset_ { 0, 0 };
-    Color appBgColor_ = Color::WHITE;
-    int8_t renderingMode_ = 0;
-
-    std::unique_ptr<DrawDelegate> drawDelegate_;
-    std::stack<bool> pendingImplicitLayout_;
-    std::stack<bool> pendingImplicitRender_;
-    std::stack<bool> pendingFrontendAnimation_;
-    std::shared_ptr<Window> window_;
-    RefPtr<TaskExecutor> taskExecutor_;
-    RefPtr<AssetManager> assetManager_;
-    WeakPtr<Frontend> weakFrontend_;
-    int32_t instanceId_ = 0;
-    RefPtr<EventManager> eventManager_;
-    RefPtr<ImageCache> imageCache_;
-    RefPtr<SharedImageManager> sharedImageManager_;
-    mutable std::shared_mutex imageMtx_;
-    mutable std::shared_mutex themeMtx_;
-    mutable std::mutex destructMutex_;
-    RefPtr<ThemeManager> themeManager_;
-    RefPtr<DataProviderManagerInterface> dataProviderManager_;
-    RefPtr<FontManager> fontManager_;
-    RefPtr<ManagerInterface> textFieldManager_;
-    RefPtr<PlatformBridge> messageBridge_;
-    RefPtr<WindowManager> windowManager_;
-    OnPageShowCallBack onPageShowCallBack_;
-    AnimationCallback animationCallback_;
-    ProfilerCallback onVsyncProfiler_;
-    FinishEventHandler finishEventHandler_;
-    StartAbilityHandler startAbilityHandler_;
-    ActionEventHandler actionEventHandler_;
-    FormLinkInfoUpdateHandler formLinkInfoUpdateHandler_;
-    RefPtr<PlatformResRegister> platformResRegister_;
-
-    WeakPtr<PipelineBase> parentPipeline_;
-
-    std::vector<WeakPtr<PipelineBase>> touchPluginPipelineContext_;
-    std::unordered_map<int32_t, EtsCardTouchEventCallback> etsCardTouchEventCallback_;
-
-    RefPtr<Clipboard> clipboard_;
-    std::function<void(const std::string&)> clipboardCallback_ = nullptr;
-    Rect displayWindowRectInfo_;
-    AnimationOption animationOption_;
-    KeyboardAnimationConfig keyboardAnimationConfig_;
-
-    std::function<void()> nextFrameLayoutCallback_ = nullptr;
-    SharePanelCallback sharePanelCallback_ = nullptr;
-    std::atomic<bool> isForegroundCalled_ = false;
-    std::atomic<bool> onFocus_ = false;
-    uint64_t lastTouchTime_ = 0;
-    std::map<int32_t, std::string> formLinkInfoMap_;
-    struct FunctionHash {
-        std::size_t operator()(const std::shared_ptr<std::function<void()>>& functionPtr) const
-        {
-            return std::hash<std::function<void()>*>()(functionPtr.get());
-        }
-    };
-    std::function<std::string()> onFormRecycle_;
-    std::function<void(std::string)> onFormRecover_;
-
-    uint64_t compensationValue_ = 0;
-    int64_t recvTime_ = 0;
-    std::once_flag displaySyncFlag_;
-    RefPtr<UIDisplaySyncManager> uiDisplaySyncManager_;
-
-    SerializedGesture serializedGesture_;
 private:
-    void DumpFrontend() const;
-    double ModifyKeyboardHeight(double keyboardHeight) const;
-    StatusBarEventHandler statusBarBgColorEventHandler_;
-    PopupEventHandler popupEventHandler_;
-    MenuEventHandler menuEventHandler_;
-    ContextMenuEventHandler contextMenuEventHandler_;
-    RouterBackEventHandler routerBackEventHandler_;
-    std::list<PopPageSuccessEventHandler> popPageSuccessEventHandler_;
-    std::list<IsPagePathInvalidEventHandler> isPagePathInvalidEventHandler_;
-    std::list<DestroyEventHandler> destroyEventHandler_;
-    std::list<DispatchTouchEventHandler> dispatchTouchEventHandler_;
-    GetViewScaleCallback getViewScaleCallback_;
-    // OnRouterChangeCallback is function point, need to be initialized.
-    OnRouterChangeCallback onRouterChangeCallback_ = nullptr;
-    PostRTTaskCallback postRTTaskCallback_;
-    std::function<void(void)> gsVsyncCallback_;
-    std::unordered_set<std::shared_ptr<std::function<void()>>, FunctionHash> finishFunctions_;
-    bool followSystem_ = false;
-    float maxAppFontScale_ = static_cast<float>(INT32_MAX);
-    bool isFormAnimationFinishCallback_ = false;
-    int64_t formAnimationStartTime_ = 0;
-    bool isFormAnimation_ = false;
-    bool halfLeading_ = false;
-    bool hasSupportedPreviewText_ = true;
-    bool hasPreviewTextOption_ = false;
-    bool useCutout_ = false;
-    uint64_t vsyncTime_ = 0;
-    bool destroyed_ = false;
-    uint32_t frameCount_ = 0;
-    KeyboardAction keyboardAction_ = KeyboardAction::NONE;
-    float dragNodeGrayscale_ = 0.0f;
+  void DumpFrontend() const;
+  double ModifyKeyboardHeight(double keyboardHeight) const;
+  StatusBarEventHandler statusBarBgColorEventHandler_;
+  PopupEventHandler popupEventHandler_;
+  MenuEventHandler menuEventHandler_;
+  ContextMenuEventHandler contextMenuEventHandler_;
+  RouterBackEventHandler routerBackEventHandler_;
+  std::list<PopPageSuccessEventHandler> popPageSuccessEventHandler_;
+  std::list<IsPagePathInvalidEventHandler> isPagePathInvalidEventHandler_;
+  std::list<DestroyEventHandler> destroyEventHandler_;
+  std::list<DispatchTouchEventHandler> dispatchTouchEventHandler_;
+  GetViewScaleCallback getViewScaleCallback_;
+  // OnRouterChangeCallback is function point, need to be initialized.
+  OnRouterChangeCallback onRouterChangeCallback_ = nullptr;
+  PostRTTaskCallback postRTTaskCallback_;
+  std::function<void(void)> gsVsyncCallback_;
+  std::unordered_set<std::shared_ptr<std::function<void()>>, FunctionHash>
+      finishFunctions_;
+  bool followSystem_ = false;
+  float maxAppFontScale_ = static_cast<float>(INT32_MAX);
+  bool isFormAnimationFinishCallback_ = false;
+  int64_t formAnimationStartTime_ = 0;
+  bool isFormAnimation_ = false;
+  bool halfLeading_ = false;
+  bool hasSupportedPreviewText_ = true;
+  bool hasPreviewTextOption_ = false;
+  bool useCutout_ = false;
+  uint64_t vsyncTime_ = 0;
+  bool destroyed_ = false;
+  uint32_t frameCount_ = 0;
+  KeyboardAction keyboardAction_ = KeyboardAction::NONE;
+  float dragNodeGrayscale_ = 0.0f;
 
-    // To avoid the race condition caused by the offscreen canvas get density from the pipeline in the worker thread.
-    std::mutex densityChangeMutex_;
-    int32_t densityChangeCallbackId_ = 0;
-    std::unordered_map<int32_t, std::function<void(double)>> densityChangedCallbacks_;
+  // To avoid the race condition caused by the offscreen canvas get density from
+  // the pipeline in the worker thread.
+  std::mutex densityChangeMutex_;
+  int32_t densityChangeCallbackId_ = 0;
+  std::unordered_map<int32_t, std::function<void(double)>>
+      densityChangedCallbacks_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(PipelineBase);
+  ACE_DISALLOW_COPY_AND_MOVE(PipelineBase);
 };
 
 } // namespace OHOS::Ace

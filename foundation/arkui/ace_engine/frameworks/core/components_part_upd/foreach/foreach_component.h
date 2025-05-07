@@ -22,28 +22,25 @@
 namespace OHOS::Ace::PartUpd {
 
 class ACE_EXPORT ForEachComponent : public MultiComposedComponent {
-    DECLARE_ACE_TYPE(PartUpd::ForEachComponent, MultiComposedComponent);
+  DECLARE_ACE_TYPE(PartUpd::ForEachComponent, MultiComposedComponent);
 
 public:
-    ForEachComponent(const ComposeId& id, const std::string& name) : MultiComposedComponent(id, name) {}
-    ~ForEachComponent() override = default;
+  ForEachComponent(const ComposeId &id, const std::string &name)
+      : MultiComposedComponent(id, name) {}
+  ~ForEachComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 
-    // set array of id created during render
-    // update to ForEachElement
-    void SetIdArray(const std::list<std::string>& newIdArray)
-    {
-        idArray_ = newIdArray;
-    }
+  // set array of id created during render
+  // update to ForEachElement
+  void SetIdArray(const std::list<std::string> &newIdArray) {
+    idArray_ = newIdArray;
+  }
 
-    const std::list<std::string>& GetIdArray() const
-    {
-        return idArray_;
-    }
+  const std::list<std::string> &GetIdArray() const { return idArray_; }
 
 private:
-    std::list<std::string> idArray_;
+  std::list<std::string> idArray_;
 };
 
 } // namespace OHOS::Ace::PartUpd

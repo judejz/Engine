@@ -36,87 +36,88 @@ namespace OHOS::Ace {
 namespace NG {
 class TextPattern;
 class RichEditorPattern;
-}
+} // namespace NG
 
 struct AISpan {
-    int32_t start = 0;
-    int32_t end = 0;
-    std::string content = "";
-    TextDataDetectType type = TextDataDetectType::PHONE_NUMBER;
+  int32_t start = 0;
+  int32_t end = 0;
+  std::string content = "";
+  TextDataDetectType type = TextDataDetectType::PHONE_NUMBER;
 };
 class DataDetectorAdapter : public AceType {
-    DECLARE_ACE_TYPE(DataDetectorAdapter, AceType);
+  DECLARE_ACE_TYPE(DataDetectorAdapter, AceType);
 
 public:
-    DataDetectorAdapter() = default;
-    ~DataDetectorAdapter() override = default;
+  DataDetectorAdapter() = default;
+  ~DataDetectorAdapter() override = default;
 
-    RefPtr<NG::FrameNode> GetHost() const
-    {
-        return frameNode_.Upgrade();
+  RefPtr<NG::FrameNode> GetHost() const { return frameNode_.Upgrade(); }
+  void SetTextDetectResult(const TextDataDetectResult result) {
+    textDetectResult_ = result;
+  }
+  void FireOnResult(const std::string &result) {
+    if (onResult_) {
+      TAG_LOGD(AceLogTag::ACE_TEXT, "Data detect result: %{public}s.",
+               result.c_str());
+      onResult_(result);
     }
-    void SetTextDetectResult(const TextDataDetectResult result)
-    {
-        textDetectResult_ = result;
+  }
+  bool ParseOriText(const std::unique_ptr<JsonValue> &entityJson,
+                    std::string &text);
+  void InitTextDetect(int32_t startPos, std::string detectText);
+  void SetTextDetectTypes(const std::string &types);
+  void ParseAIResult(const TextDataDetectResult &result, int32_t startPos);
+  void ParseAIJson(const std::unique_ptr<JsonValue> &jsonValue,
+                   TextDataDetectType type, int32_t startPos);
+  void StartAITask();
+  void CancelAITask() {
+    if (aiDetectDelayTask_) {
+      aiDetectDelayTask_.Cancel();
     }
-    void FireOnResult(const std::string& result)
-    {
-        if (onResult_) {
-            TAG_LOGD(AceLogTag::ACE_TEXT, "Data detect result: %{public}s.", result.c_str());
-            onResult_(result);
-        }
-    }
-    bool ParseOriText(const std::unique_ptr<JsonValue>& entityJson, std::string& text);
-    void InitTextDetect(int32_t startPos, std::string detectText);
-    void SetTextDetectTypes(const std::string& types);
-    void ParseAIResult(const TextDataDetectResult& result, int32_t startPos);
-    void ParseAIJson(const std::unique_ptr<JsonValue>& jsonValue, TextDataDetectType type, int32_t startPos);
-    void StartAITask();
-    void CancelAITask()
-    {
-        if (aiDetectDelayTask_) {
-            aiDetectDelayTask_.Cancel();
-        }
-        aiDetectInitialized_ = false;
-    }
-    bool ShowAIEntityMenu(const AISpan& aiSpan, const NG::RectF& aiRect, const RefPtr<NG::FrameNode>& targetNode,
-        bool isShowCopy = true, bool isShowSelectText = true);
-    void ResponseBestMatchItem(const AISpan& aiSpan);
+    aiDetectInitialized_ = false;
+  }
+  bool ShowAIEntityMenu(const AISpan &aiSpan, const NG::RectF &aiRect,
+                        const RefPtr<NG::FrameNode> &targetNode,
+                        bool isShowCopy = true, bool isShowSelectText = true);
+  void ResponseBestMatchItem(const AISpan &aiSpan);
 
 private:
-    friend class NG::TextPattern;
-    friend class NG::RichEditorPattern;
+  friend class NG::TextPattern;
+  friend class NG::RichEditorPattern;
 
-    std::function<void()> GetDetectDelayTask(const std::map<int32_t, AISpan>& aiSpanMap);
-    void OnClickAIMenuOption(const AISpan& aiSpan, const std::pair<std::string, FuncVariant>& menuOption,
-        const RefPtr<NG::FrameNode>& targetNode = nullptr);
-    void GetAIEntityMenu();
+  std::function<void()>
+  GetDetectDelayTask(const std::map<int32_t, AISpan> &aiSpanMap);
+  void
+  OnClickAIMenuOption(const AISpan &aiSpan,
+                      const std::pair<std::string, FuncVariant> &menuOption,
+                      const RefPtr<NG::FrameNode> &targetNode = nullptr);
+  void GetAIEntityMenu();
 
-    WeakPtr<NG::FrameNode> frameNode_;
-    bool aiDetectInitialized_ = false;
-    bool hasClickedAISpan_ = false;
-    bool pressedByLeftMouse_ = false;
-    bool typeChanged_ = false;
-    bool hasClickedMenuOption_ = false;
-    AISpan clickedAISpan_;
-    std::string textDetectTypes_;
-    std::string textForAI_;
-    std::string lastTextForAI_;
-    std::set<std::string> textDetectTypesSet_;
-    TextDataDetectResult textDetectResult_;
-    std::function<void(const std::string&)> onResult_;
-    std::function<void(const std::string&)> onClickMenu_;
-    std::map<int32_t, AISpan> aiSpanMap_;
-    CancelableCallback<void()> aiDetectDelayTask_;
-    std::unordered_map<int32_t, std::string> entityJson_;
-    TimeStamp startDetectorTimeStamp_;
-    std::vector<std::string> detectTexts_;
-    int32_t mainContainerId_ = -1;
-    std::optional<Color> entityColor_;
-    std::optional<TextDecoration> entityDecorationType_;
-    std::optional<Color> entityDecorationColor_;
-    std::optional<TextDecorationStyle> entityDecorationStyle_;
-    std::string textDetectConfigStr_;
+  WeakPtr<NG::FrameNode> frameNode_;
+  bool aiDetectInitialized_ = false;
+  bool hasClickedAISpan_ = false;
+  bool pressedByLeftMouse_ = false;
+  bool typeChanged_ = false;
+  bool hasClickedMenuOption_ = false;
+  AISpan clickedAISpan_;
+  std::string textDetectTypes_;
+  std::string textForAI_;
+  std::string lastTextForAI_;
+  std::set<std::string> textDetectTypesSet_;
+  TextDataDetectResult textDetectResult_;
+  std::function<void(const std::string &)> onResult_;
+  std::function<void(const std::string &)> onClickMenu_;
+  std::map<int32_t, AISpan> aiSpanMap_;
+  CancelableCallback<void()> aiDetectDelayTask_;
+  std::unordered_map<int32_t, std::string> entityJson_;
+  TimeStamp startDetectorTimeStamp_;
+  std::vector<std::string> detectTexts_;
+  int32_t mainContainerId_ = -1;
+  std::optional<Color> entityColor_;
+  std::optional<TextDecoration> entityDecorationType_;
+  std::optional<Color> entityDecorationColor_;
+  std::optional<TextDecorationStyle> entityDecorationStyle_;
+  std::string textDetectConfigStr_;
 };
 } // namespace OHOS::Ace
 

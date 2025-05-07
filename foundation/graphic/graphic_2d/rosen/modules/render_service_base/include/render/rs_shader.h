@@ -24,21 +24,22 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSShader {
 public:
-    RSShader() = default;
-    ~RSShader() = default;
-    static std::shared_ptr<RSShader> CreateRSShader();
-    static std::shared_ptr<RSShader> CreateRSShader(const std::shared_ptr<Drawing::ShaderEffect>& drShader);
+  RSShader() = default;
+  ~RSShader() = default;
+  static std::shared_ptr<RSShader> CreateRSShader();
+  static std::shared_ptr<RSShader>
+  CreateRSShader(const std::shared_ptr<Drawing::ShaderEffect> &drShader);
 
-    void SetDrawingShader(const std::shared_ptr<Drawing::ShaderEffect>& drShader);
-    const std::shared_ptr<Drawing::ShaderEffect>& GetDrawingShader() const;
+  void SetDrawingShader(const std::shared_ptr<Drawing::ShaderEffect> &drShader);
+  const std::shared_ptr<Drawing::ShaderEffect> &GetDrawingShader() const;
 
 private:
-    RSShader(const RSShader&) = delete;
-    RSShader(const RSShader&&) = delete;
-    RSShader& operator=(const RSShader&) = delete;
-    RSShader& operator=(const RSShader&&) = delete;
+  RSShader(const RSShader &) = delete;
+  RSShader(const RSShader &&) = delete;
+  RSShader &operator=(const RSShader &) = delete;
+  RSShader &operator=(const RSShader &&) = delete;
 
-    std::shared_ptr<Drawing::ShaderEffect> drShader_ = nullptr;
+  std::shared_ptr<Drawing::ShaderEffect> drShader_ = nullptr;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -27,52 +27,51 @@ namespace Rosen {
 namespace {
 constexpr size_t TYPE_SIZE = 9;
 constexpr size_t SUBTYPE_SIZE = 2;
-}
+} // namespace
 namespace Drawing {
-bool HmSymbolConfigOhosFuzzTest001(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool HmSymbolConfigOhosFuzzTest001(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    uint32_t glyphId = GetObject<uint32_t>();
-    HmSymbolConfigOhos::GetSymbolLayersGroups(glyphId);
-    return true;
+  uint32_t glyphId = GetObject<uint32_t>();
+  HmSymbolConfigOhos::GetSymbolLayersGroups(glyphId);
+  return true;
 }
 
-bool HmSymbolConfigOhosFuzzTest002(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool HmSymbolConfigOhosFuzzTest002(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    uint32_t type = GetObject<uint32_t>();
-    uint32_t commonSubType = GetObject<uint32_t>();
-    uint16_t groupSum = GetObject<uint16_t>();
-    uint16_t animationMode = GetObject<uint16_t>();
-    HmSymbolConfigOhos::GetGroupParameters(static_cast<DrawingAnimationType>(type % TYPE_SIZE), groupSum,
-        animationMode, static_cast<DrawingCommonSubType>(commonSubType % SUBTYPE_SIZE));
-    return true;
+  uint32_t type = GetObject<uint32_t>();
+  uint32_t commonSubType = GetObject<uint32_t>();
+  uint16_t groupSum = GetObject<uint16_t>();
+  uint16_t animationMode = GetObject<uint16_t>();
+  HmSymbolConfigOhos::GetGroupParameters(
+      static_cast<DrawingAnimationType>(type % TYPE_SIZE), groupSum,
+      animationMode,
+      static_cast<DrawingCommonSubType>(commonSubType % SUBTYPE_SIZE));
+  return true;
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::HmSymbolConfigOhosFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::HmSymbolConfigOhosFuzzTest002(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::HmSymbolConfigOhosFuzzTest001(data, size);
+  OHOS::Rosen::Drawing::HmSymbolConfigOhosFuzzTest002(data, size);
+  return 0;
 }

@@ -28,31 +28,30 @@
 namespace OHOS::Ace {
 
 class RosenRenderFocusAnimation : public RenderFocusAnimation {
-    DECLARE_ACE_TYPE(RosenRenderFocusAnimation, RenderFocusAnimation);
+  DECLARE_ACE_TYPE(RosenRenderFocusAnimation, RenderFocusAnimation);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
-    bool IsRepaintBoundary() const override
-    {
-        return RenderNode::IsRepaintBoundary();
-    }
+  bool IsRepaintBoundary() const override {
+    return RenderNode::IsRepaintBoundary();
+  }
 
 private:
 #ifndef USE_ROSEN_DRAWING
-    void PaintGlow(SkCanvas* canvas, SkPaint& paint, int32_t padding) const;
-    void PaintClipRect(SkCanvas* skCanvas, double offset) const;
-    void PaintTVFocus(SkCanvas* skCanvas);
-    void PaintPhoneFocus(SkCanvas* skCanvas);
+  void PaintGlow(SkCanvas *canvas, SkPaint &paint, int32_t padding) const;
+  void PaintClipRect(SkCanvas *skCanvas, double offset) const;
+  void PaintTVFocus(SkCanvas *skCanvas);
+  void PaintPhoneFocus(SkCanvas *skCanvas);
 #else
-    void PaintGlow(RSCanvas* canvas, RSBrush& brush, int32_t padding) const;
-    void PaintClipRect(RSCanvas* canvas, double offset) const;
-    void PaintTVFocus(RSCanvas* canvas);
-    void PaintPhoneFocus(RSCanvas* canvas);
+  void PaintGlow(RSCanvas *canvas, RSBrush &brush, int32_t padding) const;
+  void PaintClipRect(RSCanvas *canvas, double offset) const;
+  void PaintTVFocus(RSCanvas *canvas);
+  void PaintPhoneFocus(RSCanvas *canvas);
 #endif
 
-    double width_ = 0.0;
-    double height_ = 0.0;
+  double width_ = 0.0;
+  double height_ = 0.0;
 };
 
 } // namespace OHOS::Ace

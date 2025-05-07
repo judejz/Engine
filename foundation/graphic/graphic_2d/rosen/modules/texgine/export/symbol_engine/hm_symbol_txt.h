@@ -27,50 +27,35 @@ namespace TextEngine {
 
 class HMSymbolTxt {
 public:
-    HMSymbolTxt() {}
-    ~HMSymbolTxt() {}
+  HMSymbolTxt() {}
+  ~HMSymbolTxt() {}
 
-    void SetRenderColor(const std::vector<RSSColor>& colorList)
-    {
-        colorList_ = colorList;
-    }
+  void SetRenderColor(const std::vector<RSSColor> &colorList) {
+    colorList_ = colorList;
+  }
 
-    void SetRenderColor(const RSSColor& colorList)
-    {
-        colorList_ = {colorList};
-    }
+  void SetRenderColor(const RSSColor &colorList) { colorList_ = {colorList}; }
 
-    void SetRenderMode(RSSymbolRenderingStrategy renderMode)
-    {
-        renderMode_ = renderMode;
-    }
+  void SetRenderMode(RSSymbolRenderingStrategy renderMode) {
+    renderMode_ = renderMode;
+  }
 
-    void SetSymbolEffect(const RSEffectStrategy& effectStrategy)
-    {
-        effectStrategy_ = effectStrategy;
-    }
+  void SetSymbolEffect(const RSEffectStrategy &effectStrategy) {
+    effectStrategy_ = effectStrategy;
+  }
 
-    std::vector<RSSColor> GetRenderColor() const
-    {
-        return colorList_;
-    }
+  std::vector<RSSColor> GetRenderColor() const { return colorList_; }
 
-    RSSymbolRenderingStrategy GetRenderMode() const
-    {
-        return renderMode_;
-    }
+  RSSymbolRenderingStrategy GetRenderMode() const { return renderMode_; }
 
-    RSEffectStrategy GetEffectStrategy() const
-    {
-        return effectStrategy_;
-    }
+  RSEffectStrategy GetEffectStrategy() const { return effectStrategy_; }
 
-    bool operator ==(HMSymbolTxt const &sym) const;
-     
+  bool operator==(HMSymbolTxt const &sym) const;
+
 public:
-    std::vector<RSSColor> colorList_;
-    RSSymbolRenderingStrategy renderMode_ = RSSymbolRenderingStrategy::SINGLE;
-    RSEffectStrategy effectStrategy_ = RSEffectStrategy::NONE;
+  std::vector<RSSColor> colorList_;
+  RSSymbolRenderingStrategy renderMode_ = RSSymbolRenderingStrategy::SINGLE;
+  RSEffectStrategy effectStrategy_ = RSEffectStrategy::NONE;
 };
 } // namespace TextEngine
 } // namespace Rosen

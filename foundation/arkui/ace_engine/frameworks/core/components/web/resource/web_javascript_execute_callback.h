@@ -18,46 +18,50 @@
 
 #include <string>
 
-#include "nweb_value_callback.h"
 #include "foundation/arkui/ace_engine/frameworks/base/memory/referenced.h"
+#include "nweb_value_callback.h"
 
 namespace OHOS::Ace {
 using namespace OHOS::NWeb;
 
 class WebDelegate;
 
-class WebJavaScriptExecuteCallBack : public OHOS::NWeb::NWebMessageValueCallback {
+class WebJavaScriptExecuteCallBack
+    : public OHOS::NWeb::NWebMessageValueCallback {
 public:
-    WebJavaScriptExecuteCallBack() = default;
-    explicit WebJavaScriptExecuteCallBack(const WeakPtr<WebDelegate>& delegate) : webDelegate_(delegate) {}
-    virtual ~WebJavaScriptExecuteCallBack() = default;
+  WebJavaScriptExecuteCallBack() = default;
+  explicit WebJavaScriptExecuteCallBack(const WeakPtr<WebDelegate> &delegate)
+      : webDelegate_(delegate) {}
+  virtual ~WebJavaScriptExecuteCallBack() = default;
 
-    virtual void OnReceiveValue(std::shared_ptr<NWebMessage> result) override;
-    void SetCallBack(const std::function<void(std::string)>&& callback)
-    {
-        callback_ = callback;
-    }
+  virtual void OnReceiveValue(std::shared_ptr<NWebMessage> result) override;
+  void SetCallBack(const std::function<void(std::string)> &&callback) {
+    callback_ = callback;
+  }
 
-    std::function<void(std::string)> callback_;
+  std::function<void(std::string)> callback_;
+
 private:
-    WeakPtr<WebDelegate> webDelegate_;
+  WeakPtr<WebDelegate> webDelegate_;
 };
 
-class WebMessageValueCallBackImpl : public OHOS::NWeb::NWebMessageValueCallback {
+class WebMessageValueCallBackImpl
+    : public OHOS::NWeb::NWebMessageValueCallback {
 public:
-    WebMessageValueCallBackImpl() = default;
-    explicit WebMessageValueCallBackImpl(const WeakPtr<WebDelegate>& delegate) : webDelegate_(delegate) {}
-    virtual ~WebMessageValueCallBackImpl() = default;
+  WebMessageValueCallBackImpl() = default;
+  explicit WebMessageValueCallBackImpl(const WeakPtr<WebDelegate> &delegate)
+      : webDelegate_(delegate) {}
+  virtual ~WebMessageValueCallBackImpl() = default;
 
-    virtual void OnReceiveValue(std::shared_ptr<NWebMessage> result) override;
-    void SetCallBack(const std::function<void(std::string)>&& callback)
-    {
-        callback_ = callback;
-    }
+  virtual void OnReceiveValue(std::shared_ptr<NWebMessage> result) override;
+  void SetCallBack(const std::function<void(std::string)> &&callback) {
+    callback_ = callback;
+  }
 
-    std::function<void(std::string)> callback_;
+  std::function<void(std::string)> callback_;
+
 private:
-    WeakPtr<WebDelegate> webDelegate_;
+  WeakPtr<WebDelegate> webDelegate_;
 };
 } // namespace OHOS::Ace
 

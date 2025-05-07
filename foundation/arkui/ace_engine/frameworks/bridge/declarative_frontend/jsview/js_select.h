@@ -20,57 +20,57 @@
 
 namespace OHOS::Ace::Framework {
 enum class SelectFontType {
-    SELECT = 0,
-    OPTION,
-    SELECTED_OPTION,
+  SELECT = 0,
+  OPTION,
+  SELECTED_OPTION,
 };
 class JSSelect : public JSViewAbstract {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
-    static bool IsPercentStr(std::string& percent);
+  static void Create(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
+  static bool IsPercentStr(std::string &percent);
 
-    static void Selected(const JSCallbackInfo& info);
-    static void Value(const JSCallbackInfo& info);
-    static void Font(const JSCallbackInfo& info);
-    static void FontColor(const JSCallbackInfo& info);
-    static void SelectedOptionBgColor(const JSCallbackInfo& info);
-    static void SelectedOptionFont(const JSCallbackInfo& info);
-    static void SelectedOptionFontColor(const JSCallbackInfo& info);
-    static void OptionBgColor(const JSCallbackInfo& info);
-    static void OptionFont(const JSCallbackInfo& info);
-    static void OptionFontColor(const JSCallbackInfo& info);
-    static void OnSelected(const JSCallbackInfo& info);
-    static void JsWidth(const JSCallbackInfo& info);
-    static void JsHeight(const JSCallbackInfo& info);
-    static void JsSize(const JSCallbackInfo& info);
-    static void JsPadding(const JSCallbackInfo& info);
-    static void SetPaddingTop(const JSCallbackInfo& info);
-    static void SetPaddingBottom(const JSCallbackInfo& info);
-    static void SetPaddingLeft(const JSCallbackInfo& info);
-    static void SetPaddingRight(const JSCallbackInfo& info);
-    static void SetSpace(const JSCallbackInfo& info);
-    static void SetArrowPosition(const JSCallbackInfo& info);
-    static void SetMenuAlign(const JSCallbackInfo& info);
-    static void SetOptionWidth(const JSCallbackInfo& info);
-    static void SetOptionHeight(const JSCallbackInfo& info);
-    static void SetOptionWidthFitTrigger(const JSCallbackInfo& info);
-    static void SetMenuBackgroundColor(const JSCallbackInfo& info);
-    static void SetMenuBackgroundBlurStyle(const JSCallbackInfo& info);
-    static void SetDivider(const JSCallbackInfo& info);
-    static bool CheckDividerValue(const Dimension &dimension);
-    static void SetControlSize(const JSCallbackInfo& info);
-    static void SetDirection(const std::string& dir);
+  static void Selected(const JSCallbackInfo &info);
+  static void Value(const JSCallbackInfo &info);
+  static void Font(const JSCallbackInfo &info);
+  static void FontColor(const JSCallbackInfo &info);
+  static void SelectedOptionBgColor(const JSCallbackInfo &info);
+  static void SelectedOptionFont(const JSCallbackInfo &info);
+  static void SelectedOptionFontColor(const JSCallbackInfo &info);
+  static void OptionBgColor(const JSCallbackInfo &info);
+  static void OptionFont(const JSCallbackInfo &info);
+  static void OptionFontColor(const JSCallbackInfo &info);
+  static void OnSelected(const JSCallbackInfo &info);
+  static void JsWidth(const JSCallbackInfo &info);
+  static void JsHeight(const JSCallbackInfo &info);
+  static void JsSize(const JSCallbackInfo &info);
+  static void JsPadding(const JSCallbackInfo &info);
+  static void SetPaddingTop(const JSCallbackInfo &info);
+  static void SetPaddingBottom(const JSCallbackInfo &info);
+  static void SetPaddingLeft(const JSCallbackInfo &info);
+  static void SetPaddingRight(const JSCallbackInfo &info);
+  static void SetSpace(const JSCallbackInfo &info);
+  static void SetArrowPosition(const JSCallbackInfo &info);
+  static void SetMenuAlign(const JSCallbackInfo &info);
+  static void SetOptionWidth(const JSCallbackInfo &info);
+  static void SetOptionHeight(const JSCallbackInfo &info);
+  static void SetOptionWidthFitTrigger(const JSCallbackInfo &info);
+  static void SetMenuBackgroundColor(const JSCallbackInfo &info);
+  static void SetMenuBackgroundBlurStyle(const JSCallbackInfo &info);
+  static void SetDivider(const JSCallbackInfo &info);
+  static bool CheckDividerValue(const Dimension &dimension);
+  static void SetControlSize(const JSCallbackInfo &info);
+  static void SetDirection(const std::string &dir);
 
-    static void ParseFontSize(const JSRef<JSVal>& jsValue, SelectFontType type);
-    static void ParseFontWeight(const JSRef<JSVal>& jsValue, SelectFontType type);
-    static void ParseFontFamily(const JSRef<JSVal>& jsValue, SelectFontType type);
-    static void ParseFontStyle(const JSRef<JSVal>& jsValue, SelectFontType type);
-    static void ResetFontSize(SelectFontType type);
-    static void ResetFontWeight(SelectFontType type);
-    static void ResetFontFamily(SelectFontType type);
-    static void ResetFontStyle(SelectFontType type);
-    static void ResetFont(SelectFontType type);
+  static void ParseFontSize(const JSRef<JSVal> &jsValue, SelectFontType type);
+  static void ParseFontWeight(const JSRef<JSVal> &jsValue, SelectFontType type);
+  static void ParseFontFamily(const JSRef<JSVal> &jsValue, SelectFontType type);
+  static void ParseFontStyle(const JSRef<JSVal> &jsValue, SelectFontType type);
+  static void ResetFontSize(SelectFontType type);
+  static void ResetFontWeight(SelectFontType type);
+  static void ResetFontFamily(SelectFontType type);
+  static void ResetFontStyle(SelectFontType type);
+  static void ResetFont(SelectFontType type);
 };
 } // namespace OHOS::Ace::Framework
 #endif

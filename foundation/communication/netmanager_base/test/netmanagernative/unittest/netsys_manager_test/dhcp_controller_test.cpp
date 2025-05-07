@@ -32,11 +32,11 @@ using namespace NetsysNative;
 
 class DhcpControllerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
-    static inline auto instance_ = std::make_shared<DhcpController>();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
+  static inline auto instance_ = std::make_shared<DhcpController>();
 };
 
 void DhcpControllerTest::SetUpTestCase() {}
@@ -47,11 +47,10 @@ void DhcpControllerTest::SetUp() {}
 
 void DhcpControllerTest::TearDown() {}
 
-HWTEST_F(DhcpControllerTest, RegisterNotifyCallbackTest001, TestSize.Level1)
-{
-    sptr<INotifyCallback> callback = new (std::nothrow) NotifyCallbackTest();
-    auto ret = instance_->RegisterNotifyCallback(callback);
-    ASSERT_EQ(ret, 0);
+HWTEST_F(DhcpControllerTest, RegisterNotifyCallbackTest001, TestSize.Level1) {
+  sptr<INotifyCallback> callback = new (std::nothrow) NotifyCallbackTest();
+  auto ret = instance_->RegisterNotifyCallback(callback);
+  ASSERT_EQ(ret, 0);
 }
 } // namespace nmd
 } // namespace OHOS

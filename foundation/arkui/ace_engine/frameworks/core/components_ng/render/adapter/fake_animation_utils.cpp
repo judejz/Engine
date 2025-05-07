@@ -18,35 +18,31 @@
 namespace OHOS::Ace {
 #ifndef ENABLE_ROSEN_BACKEND
 void AnimationUtils::OpenImplicitAnimation(
-    const AnimationOption& option, const RefPtr<Curve>& curve, const std::function<void()>& wrapFinishCallback)
-{}
+    const AnimationOption &option, const RefPtr<Curve> &curve,
+    const std::function<void()> &wrapFinishCallback) {}
 
-bool AnimationUtils::CloseImplicitAnimation()
-{
-    return false;
+bool AnimationUtils::CloseImplicitAnimation() { return false; }
+
+void AnimationUtils::Animate(const AnimationOption &option,
+                             const PropertyCallback &callback,
+                             const FinishCallback &finishCallback) {}
+
+class AnimationUtils::Animation {};
+
+void AnimationUtils::AddKeyFrame(float fraction, const RefPtr<Curve> &curve,
+                                 const PropertyCallback &callback) {}
+
+void AnimationUtils::AddKeyFrame(float fraction,
+                                 const PropertyCallback &callback) {}
+
+std::shared_ptr<AnimationUtils::Animation>
+AnimationUtils::StartAnimation(const AnimationOption &option,
+                               const PropertyCallback &callback,
+                               const FinishCallback &finishCallback) {
+  return nullptr;
 }
 
-void AnimationUtils::Animate(
-    const AnimationOption& option, const PropertyCallback& callback, const FinishCallback& finishCallback)
-{}
-
-class AnimationUtils::Animation {
-};
-
-void AnimationUtils::AddKeyFrame(
-    float fraction, const RefPtr<Curve>& curve, const PropertyCallback& callback)
-{}
-
-void AnimationUtils::AddKeyFrame(float fraction, const PropertyCallback& callback)
-{}
-
-std::shared_ptr<AnimationUtils::Animation> AnimationUtils::StartAnimation(
-    const AnimationOption& option, const PropertyCallback& callback, const FinishCallback& finishCallback)
-{
-    return nullptr;
-}
-
-void AnimationUtils::StopAnimation(const std::shared_ptr<AnimationUtils::Animation>& animation)
-{}
+void AnimationUtils::StopAnimation(
+    const std::shared_ptr<AnimationUtils::Animation> &animation) {}
 #endif
 } // namespace OHOS::Ace

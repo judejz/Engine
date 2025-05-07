@@ -22,9 +22,9 @@ namespace OHOS::Ace::Framework {
 
 class JSProfiler {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void JsRegisterVsyncCallback(const JSCallbackInfo& args);
-    static void JsUnregisterVsyncCallback();
+  static void JSBind(BindingTarget globalObj);
+  static void JsRegisterVsyncCallback(const JSCallbackInfo &args);
+  static void JsUnregisterVsyncCallback();
 };
 
 } // namespace OHOS::Ace::Framework

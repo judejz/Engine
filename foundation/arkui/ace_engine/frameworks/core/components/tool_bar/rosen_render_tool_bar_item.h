@@ -24,18 +24,20 @@
 
 namespace OHOS::Ace {
 class RosenRenderToolBarItem : public RenderToolBarItem {
-    DECLARE_ACE_TYPE(RosenRenderToolBarItem, RenderToolBarItem);
+  DECLARE_ACE_TYPE(RosenRenderToolBarItem, RenderToolBarItem);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void Update(const RefPtr<Component>& component) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void Update(const RefPtr<Component> &component) override;
 
 private:
-    void DrawFocus();
+  void DrawFocus();
 #ifndef USE_ROSEN_DRAWING
-    void DrawShape(SkCanvas& canvas, const Rect& paintRect, const Color& color, double radius);
+  void DrawShape(SkCanvas &canvas, const Rect &paintRect, const Color &color,
+                 double radius);
 #else
-    void DrawShape(RSCanvas& canvas, const Rect& paintRect, const Color& color, double radius);
+  void DrawShape(RSCanvas &canvas, const Rect &paintRect, const Color &color,
+                 double radius);
 #endif
 };
 } // namespace OHOS::Ace

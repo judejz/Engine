@@ -26,113 +26,91 @@
 #include "core/components/common/properties/color.h"
 #include "core/components/common/properties/shadow.h"
 #include "core/components/common/properties/text_style.h"
-#include "core/pipeline/base/component_group.h"
 #include "core/components/declaration/text/text_declaration.h"
+#include "core/pipeline/base/component_group.h"
 
 namespace OHOS::Ace {
 
 // A component can show text.
 class ACE_EXPORT TextComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(TextComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(TextComponent, ComponentGroup);
 
 public:
-    explicit TextComponent(const std::string& data);
-    ~TextComponent() override = default;
+  explicit TextComponent(const std::string &data);
+  ~TextComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
-    uint32_t Compare(const RefPtr<Component>& component) const override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  uint32_t Compare(const RefPtr<Component> &component) const override;
 
-    const std::string& GetData() const;
-    void SetData(const std::string& data);
+  const std::string &GetData() const;
+  void SetData(const std::string &data);
 
-    const TextStyle& GetTextStyle() const;
-    void SetTextStyle(const TextStyle& textStyle);
+  const TextStyle &GetTextStyle() const;
+  void SetTextStyle(const TextStyle &textStyle);
 
-    const std::optional<TextAlign>& GetAlignment() const;
-    void SetAlignment(const TextAlign& alignment);
+  const std::optional<TextAlign> &GetAlignment() const;
+  void SetAlignment(const TextAlign &alignment);
 
-    const Color& GetFocusColor() const;
-    void SetFocusColor(const Color& focusColor);
+  const Color &GetFocusColor() const;
+  void SetFocusColor(const Color &focusColor);
 
-    const CopyOptions& GetCopyOption() const;
-    void SetCopyOption(const CopyOptions& copyOption);
+  const CopyOptions &GetCopyOption() const;
+  void SetCopyOption(const CopyOptions &copyOption);
 
-    bool GetMaxWidthLayout() const;
-    void SetMaxWidthLayout(bool isMaxWidthLayout);
+  bool GetMaxWidthLayout() const;
+  void SetMaxWidthLayout(bool isMaxWidthLayout);
 
-    bool GetAutoMaxLines() const;
-    void SetAutoMaxLines(bool autoMaxLines);
+  bool GetAutoMaxLines() const;
+  void SetAutoMaxLines(bool autoMaxLines);
 
-    bool IsChanged() const;
-    void SetIsChanged(bool isChanged);
+  bool IsChanged() const;
+  void SetIsChanged(bool isChanged);
 
-    void SetOnClick(const EventMarker& onClick);
+  void SetOnClick(const EventMarker &onClick);
 
-    const RefPtr<TextDeclaration>& GetDeclaration() const;
-    void SetDeclaration(const RefPtr<TextDeclaration>& declaration);
-    Dimension GetDeclarationHeight() const;
+  const RefPtr<TextDeclaration> &GetDeclaration() const;
+  void SetDeclaration(const RefPtr<TextDeclaration> &declaration);
+  Dimension GetDeclarationHeight() const;
 
-    void SetRemoteMessageEvent(const EventMarker& eventId);
+  void SetRemoteMessageEvent(const EventMarker &eventId);
 
-    const OnDragFunc& GetOnDragStartId() const
-    {
-        return onDragStartId_;
-    }
+  const OnDragFunc &GetOnDragStartId() const { return onDragStartId_; }
 
-    void SetOnDragStartId(const OnDragFunc& onDragStartId)
-    {
-        onDragStartId_ = onDragStartId;
-    }
+  void SetOnDragStartId(const OnDragFunc &onDragStartId) {
+    onDragStartId_ = onDragStartId;
+  }
 
-    const OnDropFunc& GetOnDragEnterId() const
-    {
-        return onDragEnterId_;
-    }
+  const OnDropFunc &GetOnDragEnterId() const { return onDragEnterId_; }
 
-    void SetOnDragEnterId(const OnDropFunc& onDragEnterId)
-    {
-        onDragEnterId_ = onDragEnterId;
-    }
+  void SetOnDragEnterId(const OnDropFunc &onDragEnterId) {
+    onDragEnterId_ = onDragEnterId;
+  }
 
-    const OnDropFunc& GetOnDragMoveId() const
-    {
-        return onDragMoveId_;
-    }
+  const OnDropFunc &GetOnDragMoveId() const { return onDragMoveId_; }
 
-    void SetOnDragMoveId(const OnDropFunc& onDragMoveId)
-    {
-        onDragMoveId_ = onDragMoveId;
-    }
+  void SetOnDragMoveId(const OnDropFunc &onDragMoveId) {
+    onDragMoveId_ = onDragMoveId;
+  }
 
-    const OnDropFunc& GetOnDragLeaveId() const
-    {
-        return onDragLeaveId_;
-    }
+  const OnDropFunc &GetOnDragLeaveId() const { return onDragLeaveId_; }
 
-    void SetOnDragLeaveId(const OnDropFunc& onDragLeaveId)
-    {
-        onDragLeaveId_ = onDragLeaveId;
-    }
+  void SetOnDragLeaveId(const OnDropFunc &onDragLeaveId) {
+    onDragLeaveId_ = onDragLeaveId;
+  }
 
-    const OnDropFunc& GetOnDropId() const
-    {
-        return onDropId_;
-    }
+  const OnDropFunc &GetOnDropId() const { return onDropId_; }
 
-    void SetOnDropId(const OnDropFunc& onDropId)
-    {
-        onDropId_ = onDropId;
-    }
+  void SetOnDropId(const OnDropFunc &onDropId) { onDropId_ = onDropId; }
 
 private:
-    std::optional<TextAlign> alignment_;
-    RefPtr<TextDeclaration> declaration_;
-    OnDragFunc onDragStartId_;
-    OnDropFunc onDragEnterId_;
-    OnDropFunc onDragMoveId_;
-    OnDropFunc onDragLeaveId_;
-    OnDropFunc onDropId_;
+  std::optional<TextAlign> alignment_;
+  RefPtr<TextDeclaration> declaration_;
+  OnDragFunc onDragStartId_;
+  OnDropFunc onDragEnterId_;
+  OnDropFunc onDragMoveId_;
+  OnDropFunc onDragLeaveId_;
+  OnDropFunc onDropId_;
 };
 
 } // namespace OHOS::Ace

@@ -13,12 +13,12 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "texgine/any_span.h"
 #include "texgine/font_providers.h"
 #include "texgine/text_style.h"
 #include "texgine/typography_style.h"
 #include "texgine/typography_types.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -28,91 +28,67 @@ namespace Rosen {
 namespace TextEngine {
 class OHSkiaAnySpanTest : public testing::Test {};
 
-void AnySpan::ReportMemoryUsage(const std::string& member, const bool needThis) const {}
+void AnySpan::ReportMemoryUsage(const std::string &member,
+                                const bool needThis) const {}
 
-void FontFeatures::SetFeature(const std::string &ftag, int fvalue)
-{
-    features_[ftag] = fvalue;
+void FontFeatures::SetFeature(const std::string &ftag, int fvalue) {
+  features_[ftag] = fvalue;
 }
 
-const std::map<std::string, int> &FontFeatures::GetFeatures() const
-{
-    return features_;
+const std::map<std::string, int> &FontFeatures::GetFeatures() const {
+  return features_;
 }
 
-std::shared_ptr<FontProviders> FontProviders::Create() noexcept(true)
-{
-    return std::make_shared<FontProviders>();
+std::shared_ptr<FontProviders> FontProviders::Create() noexcept(true) {
+  return std::make_shared<FontProviders>();
 }
 
-TextAlign TypographyStyle::GetEquivalentAlign() const
-{
-    return align;
-}
+TextAlign TypographyStyle::GetEquivalentAlign() const { return align; }
 
-TextStyle TypographyStyle::ConvertToTextStyle() const
-{
-    TextStyle style;
-    style.fontSize = fontSize;
-    style.fontFamilies = fontFamilies;
-    style.heightScale = heightScale;
-    style.halfLeading = halfLeading;
-    style.heightOnly = heightOnly;
-    style.fontWeight = fontWeight;
-    style.fontStyle = fontStyle;
+TextStyle TypographyStyle::ConvertToTextStyle() const {
+  TextStyle style;
+  style.fontSize = fontSize;
+  style.fontFamilies = fontFamilies;
+  style.heightScale = heightScale;
+  style.halfLeading = halfLeading;
+  style.heightOnly = heightOnly;
+  style.fontWeight = fontWeight;
+  style.fontStyle = fontStyle;
 
-    return style;
+  return style;
 }
 
 class MySpanForTest : public AnySpan {
 public:
-    explicit MySpanForTest()
-    {
-        // 10 is used for initialization
-        width = 10;
-        // 10 is used for initialization
-        height = 10;
-        alignment = AnySpanAlignment::OFFSET_AT_BASELINE;
-        baseline = TextBaseline::ALPHABETIC;
-        // 10 is used for initialization
-        baselineOffset = 10;
-    }
+  explicit MySpanForTest() {
+    // 10 is used for initialization
+    width = 10;
+    // 10 is used for initialization
+    height = 10;
+    alignment = AnySpanAlignment::OFFSET_AT_BASELINE;
+    baseline = TextBaseline::ALPHABETIC;
+    // 10 is used for initialization
+    baselineOffset = 10;
+  }
 
-    double GetWidth() const override
-    {
-        return width;
-    }
+  double GetWidth() const override { return width; }
 
-    double GetHeight() const override
-    {
-        return height;
-    }
+  double GetHeight() const override { return height; }
 
-    AnySpanAlignment GetAlignment() const override
-    {
-        return alignment;
-    }
+  AnySpanAlignment GetAlignment() const override { return alignment; }
 
-    TextBaseline GetBaseline() const override
-    {
-        return baseline;
-    }
+  TextBaseline GetBaseline() const override { return baseline; }
 
-    double GetLineOffset() const override
-    {
-        return baselineOffset;
-    }
+  double GetLineOffset() const override { return baselineOffset; }
 
-    void Paint(TexgineCanvas &canvas, double offsetX, double offsetY) override
-    {
-    }
+  void Paint(TexgineCanvas &canvas, double offsetX, double offsetY) override {}
 
 private:
-    double width;
-    double height;
-    AnySpanAlignment alignment;
-    TextBaseline baseline;
-    double baselineOffset;
+  double width;
+  double height;
+  AnySpanAlignment alignment;
+  TextBaseline baseline;
+  double baselineOffset;
 };
 
 /*
@@ -120,37 +96,37 @@ private:
  * @tc.desc: test for anyspan
  * @tc.type: FUNC
  */
-HWTEST_F(OHSkiaAnySpanTest, OHSkiaAnySpanTest001, TestSize.Level1)
-{
-    MySpanForTest mySpan;
-    TextStyle textStyle;
-    mySpan.SetTextStyle(textStyle);
-    mySpan.SetRoundRectType(RoundRectType::NONE);
-    // 10 is used for initialization
-    mySpan.SetTopInGroup(10);
-    mySpan.SetBottomInGroup(10);
-    mySpan.SetMaxRoundRectRadius(10);
-    EXPECT_EQ(mySpan.GetTopInGroup(), 10);
-    EXPECT_EQ(mySpan.GetBottomInGroup(), 10);
-    EXPECT_EQ(mySpan.GetMaxRoundRectRadius(), 10);
+HWTEST_F(OHSkiaAnySpanTest, OHSkiaAnySpanTest001, TestSize.Level1) {
+  MySpanForTest mySpan;
+  TextStyle textStyle;
+  mySpan.SetTextStyle(textStyle);
+  mySpan.SetRoundRectType(RoundRectType::NONE);
+  // 10 is used for initialization
+  mySpan.SetTopInGroup(10);
+  mySpan.SetBottomInGroup(10);
+  mySpan.SetMaxRoundRectRadius(10);
+  EXPECT_EQ(mySpan.GetTopInGroup(), 10);
+  EXPECT_EQ(mySpan.GetBottomInGroup(), 10);
+  EXPECT_EQ(mySpan.GetMaxRoundRectRadius(), 10);
 
-    TextAlign textAlign1 = TextAlign::DEFAULT | TextAlign::START;
-    textAlign1 = TextAlign::DEFAULT & TextAlign::START;
-    textAlign1 = ~TextAlign::DEFAULT;
-    textAlign1 = TextAlign::DEFAULT ^ TextAlign::START;
-    TextAlign textAlign2 = TextAlign::DEFAULT;
-    textAlign2 &= textAlign1;
-    textAlign2 |= textAlign1;
-    textAlign2 ^= textAlign1;
-    TextDecoration textDecoration1 = TextDecoration::NONE & TextDecoration::UNDERLINE;
-    textDecoration1 = TextDecoration::NONE | TextDecoration::UNDERLINE;
-    textDecoration1 = TextDecoration::NONE ^ TextDecoration::UNDERLINE;
-    textDecoration1 = TextDecoration::NONE + TextDecoration::UNDERLINE;
-    TextDecoration textDecoration2 = TextDecoration::NONE;
-    textDecoration2 &= textDecoration1;
-    textDecoration2 |= textDecoration1;
-    textDecoration2 ^= textDecoration1;
-    textDecoration2 += textDecoration1;
+  TextAlign textAlign1 = TextAlign::DEFAULT | TextAlign::START;
+  textAlign1 = TextAlign::DEFAULT & TextAlign::START;
+  textAlign1 = ~TextAlign::DEFAULT;
+  textAlign1 = TextAlign::DEFAULT ^ TextAlign::START;
+  TextAlign textAlign2 = TextAlign::DEFAULT;
+  textAlign2 &= textAlign1;
+  textAlign2 |= textAlign1;
+  textAlign2 ^= textAlign1;
+  TextDecoration textDecoration1 =
+      TextDecoration::NONE & TextDecoration::UNDERLINE;
+  textDecoration1 = TextDecoration::NONE | TextDecoration::UNDERLINE;
+  textDecoration1 = TextDecoration::NONE ^ TextDecoration::UNDERLINE;
+  textDecoration1 = TextDecoration::NONE + TextDecoration::UNDERLINE;
+  TextDecoration textDecoration2 = TextDecoration::NONE;
+  textDecoration2 &= textDecoration1;
+  textDecoration2 |= textDecoration1;
+  textDecoration2 ^= textDecoration1;
+  textDecoration2 += textDecoration1;
 }
 
 /*
@@ -158,19 +134,18 @@ HWTEST_F(OHSkiaAnySpanTest, OHSkiaAnySpanTest001, TestSize.Level1)
  * @tc.desc: test for anyspan
  * @tc.type: FUNC
  */
-HWTEST_F(OHSkiaAnySpanTest, OHSkiaAnySpanTest002, TestSize.Level1)
-{
-    FontFeatures fontFeatures;
-    // 1 is used for test
-    fontFeatures.SetFeature("123", 1);
-    std::map<std::string, int> features = fontFeatures.GetFeatures();
-    FontProviders fontProviders;
-    std::shared_ptr<FontProviders> fontProviders_ptr = fontProviders.Create();
-    TypographyStyle typographyStyle;
-    TextAlign textAlign = typographyStyle.GetEquivalentAlign();
-    EXPECT_EQ(textAlign, typographyStyle.align);
-    TextStyle textStyle = typographyStyle.ConvertToTextStyle();
-    EXPECT_EQ(textStyle.fontSize, typographyStyle.fontSize);
+HWTEST_F(OHSkiaAnySpanTest, OHSkiaAnySpanTest002, TestSize.Level1) {
+  FontFeatures fontFeatures;
+  // 1 is used for test
+  fontFeatures.SetFeature("123", 1);
+  std::map<std::string, int> features = fontFeatures.GetFeatures();
+  FontProviders fontProviders;
+  std::shared_ptr<FontProviders> fontProviders_ptr = fontProviders.Create();
+  TypographyStyle typographyStyle;
+  TextAlign textAlign = typographyStyle.GetEquivalentAlign();
+  EXPECT_EQ(textAlign, typographyStyle.align);
+  TextStyle textStyle = typographyStyle.ConvertToTextStyle();
+  EXPECT_EQ(textStyle.fontSize, typographyStyle.fontSize);
 }
 } // namespace TextEngine
 } // namespace Rosen

@@ -16,9 +16,9 @@
 #ifndef RDB_UTILS_RESULT_H
 #define RDB_UTILS_RESULT_H
 
+#include <map>
 #include <string>
 #include <vector>
-#include <map>
 
 namespace OHOS {
 namespace Media {
@@ -28,43 +28,46 @@ using namespace OHOS::NativeRdb;
  */
 class RdbUtilsResult {
 public:
-    RdbUtilsResult(const bool isAlbum);
-    ~RdbUtilsResult();
-    std::string GetWhereClause() const;
-    std::vector<std::string> GetWhereArgs() const;
-    bool EqualTo(const std::string &field, const ValueObject &value);
-    bool And();
-    bool OrderByAsc(const std::string &field);
-    bool OrderByDesc(const std::string &field);
-    bool Limit(const int limit);
-    bool In(const std::string &field, const std::vector<std::string> &values);
+  RdbUtilsResult(const bool isAlbum);
+  ~RdbUtilsResult();
+  std::string GetWhereClause() const;
+  std::vector<std::string> GetWhereArgs() const;
+  bool EqualTo(const std::string &field, const ValueObject &value);
+  bool And();
+  bool OrderByAsc(const std::string &field);
+  bool OrderByDesc(const std::string &field);
+  bool Limit(const int limit);
+  bool In(const std::string &field, const std::vector<std::string> &values);
 
-    int GetLimit() const;
-    int GetOffset() const;
-    int GetAlbumType() const;
-    long long GetAlbumSubType() const;
-    std::string GetLocalIdentifier() const;
-    std::map<std::string, int> GetOrder() const;
-    bool Offset(const int offset);
-    bool IsNeedAnd() const;
-    bool IsAscending() const;
+  int GetLimit() const;
+  int GetOffset() const;
+  int GetAlbumType() const;
+  long long GetAlbumSubType() const;
+  std::string GetLocalIdentifier() const;
+  std::map<std::string, int> GetOrder() const;
+  bool Offset(const int offset);
+  bool IsNeedAnd() const;
+  bool IsAscending() const;
+
 private:
-    std::string whereClause;
-    std::map<std::string, int> order;
-    int limit;
-    int offset;
-    bool isNeedAnd;
-    bool isAlbum_;
-    int albumType;
-    long long albumSubtype;
-    std::string localIdentifier;
+  std::string whereClause;
+  std::map<std::string, int> order;
+  int limit;
+  int offset;
+  bool isNeedAnd;
+  bool isAlbum_;
+  int albumType;
+  long long albumSubtype;
+  std::string localIdentifier;
 
-    void Initial();
-    bool CheckParameter(
-        const std::string &methodName, const std::string &field) const;
-    void CheckIsNeedAnd();
-    void AppendWhereClauseWithInOrNotIn(const std::string &methodName, const std::string &field,
-        const std::vector<std::string> &replaceValues);
+  void Initial();
+  bool CheckParameter(const std::string &methodName,
+                      const std::string &field) const;
+  void CheckIsNeedAnd();
+  void
+  AppendWhereClauseWithInOrNotIn(const std::string &methodName,
+                                 const std::string &field,
+                                 const std::vector<std::string> &replaceValues);
 };
 } // namespace Media
 } // namespace OHOS

@@ -24,22 +24,17 @@
 
 namespace OHOS::Ace::NG {
 class GridColLayoutPattern : public Pattern {
-    DECLARE_ACE_TYPE(GridColLayoutPattern, Pattern);
+  DECLARE_ACE_TYPE(GridColLayoutPattern, Pattern);
 
 public:
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<GridColLayoutProperty>();
-    }
+  bool IsAtomicNode() const override { return false; }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<GridColLayoutProperty>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<LinearLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<LinearLayoutAlgorithm>();
+  }
 };
 } // namespace OHOS::Ace::NG
 

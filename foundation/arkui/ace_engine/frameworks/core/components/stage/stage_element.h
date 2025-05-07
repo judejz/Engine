@@ -24,106 +24,119 @@
 
 namespace OHOS::Ace {
 
-enum class StackOperation { NONE, PUSH_PAGE, POP, POP_TO_PAGE, REPLACE, CLEAR, RESTORE };
+enum class StackOperation {
+  NONE,
+  PUSH_PAGE,
+  POP,
+  POP_TO_PAGE,
+  REPLACE,
+  CLEAR,
+  RESTORE
+};
 
-class StageElement : public StackElement, public PageTransitionListenable, public FlushEvent {
-    DECLARE_ACE_TYPE(StageElement, StackElement, FlushEvent);
+class StageElement : public StackElement,
+                     public PageTransitionListenable,
+                     public FlushEvent {
+  DECLARE_ACE_TYPE(StageElement, StackElement, FlushEvent);
 
 public:
-    void PerformBuild() override;
+  void PerformBuild() override;
 
-    virtual void PushPage(const RefPtr<Component>& newComponent);
-    void Pop();
-    void PopToPage(int32_t pageId);
-    void RestorePopPage(const RefPtr<Component>& newComponent);
-    virtual void Replace(const RefPtr<Component>& newComponent);
-    void Replace(const RefPtr<Component>& newComponent, const std::function<void()>& listener);
-    bool ClearOffStage(const std::function<void()>& listener);
-    bool CanPopPage();
-    bool CanPushPage();
-    bool CanReplacePage();
-    bool CanRouterPage();
-    void SetSinglePageId(int32_t pageId);
-    void PostponePageTransition();
-    void LaunchPageTransition();
-    void RefreshFocus();
-    bool IsFocusable() const override;
-    bool InitTransition(const RefPtr<PageTransitionElement>& transitionIn,
-        const RefPtr<PageTransitionElement>& transitionOut, TransitionEvent event);
-    RefPtr<PageElement> GetTopPage() const;
-    StackOperation GetStackOperation() const
-    {
-        return operation_;
-    }
+  virtual void PushPage(const RefPtr<Component> &newComponent);
+  void Pop();
+  void PopToPage(int32_t pageId);
+  void RestorePopPage(const RefPtr<Component> &newComponent);
+  virtual void Replace(const RefPtr<Component> &newComponent);
+  void Replace(const RefPtr<Component> &newComponent,
+               const std::function<void()> &listener);
+  bool ClearOffStage(const std::function<void()> &listener);
+  bool CanPopPage();
+  bool CanPushPage();
+  bool CanReplacePage();
+  bool CanRouterPage();
+  void SetSinglePageId(int32_t pageId);
+  void PostponePageTransition();
+  void LaunchPageTransition();
+  void RefreshFocus();
+  bool IsFocusable() const override;
+  bool InitTransition(const RefPtr<PageTransitionElement> &transitionIn,
+                      const RefPtr<PageTransitionElement> &transitionOut,
+                      TransitionEvent event);
+  RefPtr<PageElement> GetTopPage() const;
+  StackOperation GetStackOperation() const { return operation_; }
 
-    bool IsTransitionStop() const;
+  bool IsTransitionStop() const;
 
-    bool isPageElement() override
-    {
-        return true;
-    }
+  bool isPageElement() override { return true; }
 
 protected:
-    void MarkDirty() override;
-    bool OnKeyEvent(const KeyEvent& keyEvent) override;
+  void MarkDirty() override;
+  bool OnKeyEvent(const KeyEvent &keyEvent) override;
 
 private:
-    void PerformPushPage();
-    void PerformPop();
-    void PerformReplace();
-    void PerformPopToPage();
-    void PerformClear();
+  void PerformPushPage();
+  void PerformPop();
+  void PerformReplace();
+  void PerformPopToPage();
+  void PerformClear();
 #ifndef WEARABLE_PRODUCT
-    void PerformPushMultimodalScene(int32_t pageId);
-    void PerformPopMultimodalScene(int32_t poppedPageId, int32_t incomingPageId);
-    void PerformReplaceActiveScene(int32_t newPageId, int32_t replaceId);
-    void PerformRemoveInactiveScene(int32_t pageId);
+  void PerformPushMultimodalScene(int32_t pageId);
+  void PerformPopMultimodalScene(int32_t poppedPageId, int32_t incomingPageId);
+  void PerformReplaceActiveScene(int32_t newPageId, int32_t replaceId);
+  void PerformRemoveInactiveScene(int32_t pageId);
 #endif
-    bool PerformPushPageTransition(const RefPtr<Element>& elementIn, const RefPtr<Element>& elementOut);
-    bool PerformPopPageTransition(const RefPtr<Element>& elementIn, const RefPtr<Element>& elementOut);
-    void AddListenerForPopPage(const WeakPtr<PageElement>& pageInWeak, const WeakPtr<PageElement>& pageOutWeak);
-    static bool CheckPageTransitionElement(
-        const RefPtr<PageTransitionElement>& transitionIn, const RefPtr<PageTransitionElement>& transitionOut);
-    bool InitTransition(const RefPtr<PageTransitionElement>& transition, TransitionDirection direction,
-        TransitionEvent event, const RRect& cardRect);
-    void PerformPushPageInStage(const WeakPtr<PageElement>& pageOutWeak);
-    void PerformPopPageInStage(const RefPtr<PageElement>& pageOut, const RefPtr<PageTransitionElement>& transitionOut);
-    void ProcessStageInPageTransition();
-    // Page transition parameters depend on the existence of shared element transitions,
-    // Only after PerformBuild can we determine if there is a shared element transition.
-    void OnPostFlush() override;
-    void MakeTopPageTouchable();
+  bool PerformPushPageTransition(const RefPtr<Element> &elementIn,
+                                 const RefPtr<Element> &elementOut);
+  bool PerformPopPageTransition(const RefPtr<Element> &elementIn,
+                                const RefPtr<Element> &elementOut);
+  void AddListenerForPopPage(const WeakPtr<PageElement> &pageInWeak,
+                             const WeakPtr<PageElement> &pageOutWeak);
+  static bool CheckPageTransitionElement(
+      const RefPtr<PageTransitionElement> &transitionIn,
+      const RefPtr<PageTransitionElement> &transitionOut);
+  bool InitTransition(const RefPtr<PageTransitionElement> &transition,
+                      TransitionDirection direction, TransitionEvent event,
+                      const RRect &cardRect);
+  void PerformPushPageInStage(const WeakPtr<PageElement> &pageOutWeak);
+  void
+  PerformPopPageInStage(const RefPtr<PageElement> &pageOut,
+                        const RefPtr<PageTransitionElement> &transitionOut);
+  void ProcessStageInPageTransition();
+  // Page transition parameters depend on the existence of shared element
+  // transitions, Only after PerformBuild can we determine if there is a shared
+  // element transition.
+  void OnPostFlush() override;
+  void MakeTopPageTouchable();
 
-    void RestorePop();
-    void AddListener(const std::function<void()>& listener)
-    {
-        routerListener_ = listener;
-    }
-    void RecycleSinglePage();
+  void RestorePop();
+  void AddListener(const std::function<void()> &listener) {
+    routerListener_ = listener;
+  }
+  void RecycleSinglePage();
 
-    StackOperation operation_ { StackOperation::NONE };
-    StackOperation pendingOperation_ { StackOperation::NONE };
-    bool postponePageTransition_ { false };
+  StackOperation operation_{StackOperation::NONE};
+  StackOperation pendingOperation_{StackOperation::NONE};
+  bool postponePageTransition_{false};
 
-    RefPtr<Component> newComponent_;
-    RefPtr<Animator> controllerIn_;  // Controller for transition in.
-    RefPtr<Animator> controllerOut_; // Controller for transition out.
-    int32_t directedPageId_ = 0;
-    bool isWaitingForBuild_ = false;
-    int32_t singlePageId_ = -1;
+  RefPtr<Component> newComponent_;
+  RefPtr<Animator> controllerIn_;  // Controller for transition in.
+  RefPtr<Animator> controllerOut_; // Controller for transition out.
+  int32_t directedPageId_ = 0;
+  bool isWaitingForBuild_ = false;
+  int32_t singlePageId_ = -1;
 
-    std::function<void()> routerListener_ = nullptr;
+  std::function<void()> routerListener_ = nullptr;
 };
 
 class SectionStageElement : public StageElement {
-    DECLARE_ACE_TYPE(SectionStageElement, StageElement);
+  DECLARE_ACE_TYPE(SectionStageElement, StageElement);
 
 public:
-    void PushPage(const RefPtr<Component>& newComponent) override;
-    void Replace(const RefPtr<Component>& newComponent) override;
+  void PushPage(const RefPtr<Component> &newComponent) override;
+  void Replace(const RefPtr<Component> &newComponent) override;
 
 private:
-    void AddAsOnlyPage(const RefPtr<Component>& newComponent);
+  void AddAsOnlyPage(const RefPtr<Component> &newComponent);
 };
 
 } // namespace OHOS::Ace

@@ -22,8 +22,8 @@ namespace OHOS::Ace::Framework {
 
 class PolygonModelImpl : public OHOS::Ace::PolygonModel {
 public:
-    void Create(bool isPolygon) override;
-    void SetPoints(const ShapePoints& points) override;
+  void Create(bool isPolygon) override;
+  void SetPoints(const ShapePoints &points) override;
 };
 
 } // namespace OHOS::Ace::Framework

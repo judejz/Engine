@@ -23,15 +23,15 @@ namespace nmd {
 static const int LOCAL_NETWORK_NETID = 99;
 
 typedef struct RouteInfoParcel {
-    std::string destination;
-    std::string ifName;
-    std::string nextHop;
-    int mtu;
+  std::string destination;
+  std::string ifName;
+  std::string nextHop;
+  int mtu;
 } RouteInfoParcel;
 
 typedef struct MarkMaskParcel {
-    int mark;
-    int mask;
+  int mark;
+  int mask;
 } MarkMaskParcel;
 } // namespace nmd
 } // namespace OHOS

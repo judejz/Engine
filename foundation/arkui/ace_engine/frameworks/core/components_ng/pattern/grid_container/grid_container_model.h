@@ -25,15 +25,15 @@
 namespace OHOS::Ace {
 class ACE_EXPORT GridContainerModel {
 public:
-    static GridContainerModel* GetInstance();
-    virtual ~GridContainerModel() = default;
+  static GridContainerModel *GetInstance();
+  virtual ~GridContainerModel() = default;
 
-    virtual void Create(const RefPtr<GridContainerInfo>& containerInfo) = 0;
-    virtual void Pop() {}
+  virtual void Create(const RefPtr<GridContainerInfo> &containerInfo) = 0;
+  virtual void Pop() {}
 
 private:
-    static std::unique_ptr<GridContainerModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<GridContainerModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

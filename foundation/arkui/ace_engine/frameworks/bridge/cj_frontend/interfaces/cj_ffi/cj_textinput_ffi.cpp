@@ -23,45 +23,44 @@ using namespace OHOS::Ace::Framework;
 
 namespace OHOS::Ace::Framework {
 
-NGNativeTextInputController::NGNativeTextInputController() : FFIData()
-{
-    LOGI("Native TextInputController constructed: %{public}" PRId64, GetID());
+NGNativeTextInputController::NGNativeTextInputController() : FFIData() {
+  LOGI("Native TextInputController constructed: %{public}" PRId64, GetID());
 }
 
-void NGNativeTextInputController::CaretPosition(int32_t caretPosition)
-{
-    if (controller_) {
-        controller_->CaretPosition(caretPosition);
-    }
+void NGNativeTextInputController::CaretPosition(int32_t caretPosition) {
+  if (controller_) {
+    controller_->CaretPosition(caretPosition);
+  }
 }
 } // namespace OHOS::Ace::Framework
 
 extern "C" {
-void FfiOHOSAceFrameworkTextInputCreate(const char* placeholder, const char* text, int64_t controllerId)
-{
-    auto controller = FFIData::GetData<NGNativeTextInputController>(controllerId);
-    if (controller == nullptr) {
-        LOGE("FfiTextInput invalid controllerId");
-        return;
-    }
-    auto nativeController = TextFieldModel::GetInstance()->CreateTextInput(placeholder, text);
-    controller->SetController(nativeController);
+void FfiOHOSAceFrameworkTextInputCreate(const char *placeholder,
+                                        const char *text,
+                                        int64_t controllerId) {
+  auto controller = FFIData::GetData<NGNativeTextInputController>(controllerId);
+  if (controller == nullptr) {
+    LOGE("FfiTextInput invalid controllerId");
+    return;
+  }
+  auto nativeController =
+      TextFieldModel::GetInstance()->CreateTextInput(placeholder, text);
+  controller->SetController(nativeController);
 }
 
-int64_t FfiOHOSAceFrameworkTextInputControllerCtor()
-{
-    auto controller = FFIData::Create<NGNativeTextInputController>();
-    return controller->GetID();
+int64_t FfiOHOSAceFrameworkTextInputControllerCtor() {
+  auto controller = FFIData::Create<NGNativeTextInputController>();
+  return controller->GetID();
 }
 
-void FfiOHOSAceFrameworkTextInputControllerCaretPosition(int64_t selfID, int32_t value)
-{
-    int32_t position = value < 0 ? 0 : value;
-    auto self = FFIData::GetData<NGNativeTextInputController>(selfID);
-    if (self != nullptr) {
-        self->CaretPosition(position);
-    } else {
-        LOGE("FfiTextInput: invalid textInputControllerId");
-    }
+void FfiOHOSAceFrameworkTextInputControllerCaretPosition(int64_t selfID,
+                                                         int32_t value) {
+  int32_t position = value < 0 ? 0 : value;
+  auto self = FFIData::GetData<NGNativeTextInputController>(selfID);
+  if (self != nullptr) {
+    self->CaretPosition(position);
+  } else {
+    LOGE("FfiTextInput: invalid textInputControllerId");
+  }
 }
 }

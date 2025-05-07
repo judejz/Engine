@@ -18,25 +18,31 @@ namespace OHOS {
 namespace PreferencesJsKit {
 
 static constexpr JsErrorCode JS_ERROR_MAPS[] = {
-    { E_NOT_STAGE_MODE, E_NOT_STAGE_MODE, "Only supported in stage mode" },
-    { E_DATA_GROUP_ID_INVALID, E_DATA_GROUP_ID_INVALID, "The data group id is not valid" },
-    { NativePreferences::E_DELETE_FILE_FAIL, E_DELETE_FILE_FAIL, "Failed to delete preferences file." },
-    { NativePreferences::E_GET_DATAOBSMGRCLIENT_FAIL, E_GET_DATAOBSMGRCLIENT_FAIL,
-        "Failed to obtain subscription service." },
-    { NativePreferences::E_NOT_SUPPORTED, E_NOT_SUPPORTED, "Capability not supported" },
+    {E_NOT_STAGE_MODE, E_NOT_STAGE_MODE, "Only supported in stage mode"},
+    {E_DATA_GROUP_ID_INVALID, E_DATA_GROUP_ID_INVALID,
+     "The data group id is not valid"},
+    {NativePreferences::E_DELETE_FILE_FAIL, E_DELETE_FILE_FAIL,
+     "Failed to delete preferences file."},
+    {NativePreferences::E_GET_DATAOBSMGRCLIENT_FAIL,
+     E_GET_DATAOBSMGRCLIENT_FAIL, "Failed to obtain subscription service."},
+    {NativePreferences::E_NOT_SUPPORTED, E_NOT_SUPPORTED,
+     "Capability not supported"},
 };
 
-const std::optional<JsErrorCode> GetJsErrorCode(int32_t errorCode)
-{
-    auto jsErrorCode = JsErrorCode{ errorCode, -1, "" };
-    auto iter = std::lower_bound(JS_ERROR_MAPS, JS_ERROR_MAPS + sizeof(JS_ERROR_MAPS) / sizeof(JS_ERROR_MAPS[0]),
-        jsErrorCode, [](const JsErrorCode &jsErrorCode1, const JsErrorCode &jsErrorCode2) {
-            return jsErrorCode1.nativeCode < jsErrorCode2.nativeCode;
-        });
-    if (iter < JS_ERROR_MAPS + sizeof(JS_ERROR_MAPS) / sizeof(JS_ERROR_MAPS[0]) && iter->nativeCode == errorCode) {
-        return *iter;
-    }
-    return std::nullopt;
+const std::optional<JsErrorCode> GetJsErrorCode(int32_t errorCode) {
+  auto jsErrorCode = JsErrorCode{errorCode, -1, ""};
+  auto iter = std::lower_bound(
+      JS_ERROR_MAPS,
+      JS_ERROR_MAPS + sizeof(JS_ERROR_MAPS) / sizeof(JS_ERROR_MAPS[0]),
+      jsErrorCode,
+      [](const JsErrorCode &jsErrorCode1, const JsErrorCode &jsErrorCode2) {
+        return jsErrorCode1.nativeCode < jsErrorCode2.nativeCode;
+      });
+  if (iter < JS_ERROR_MAPS + sizeof(JS_ERROR_MAPS) / sizeof(JS_ERROR_MAPS[0]) &&
+      iter->nativeCode == errorCode) {
+    return *iter;
+  }
+  return std::nullopt;
 }
 
 } // namespace PreferencesJsKit

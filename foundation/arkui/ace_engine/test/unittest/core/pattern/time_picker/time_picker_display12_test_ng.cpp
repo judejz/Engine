@@ -24,8 +24,8 @@
 #define private public
 #define protected public
 #include "test/mock/core/common/mock_container.h"
-#include "test/mock/core/common/mock_theme_manager.h"
 #include "test/mock/core/common/mock_theme_default.h"
+#include "test/mock/core/common/mock_theme_manager.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 #include "base/geometry/dimension.h"
@@ -79,1881 +79,2090 @@ const PickerTime TIME_PICKED_PREFIXZERO = PickerTime(3, 3, 3);
 } // namespace
 class TimePickerDisplay12TestNg : public testing::Test {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
-    void SetUp() override;
-    void TearDown() override;
-    void CreateTimePickerColumnNode();
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+  void SetUp() override;
+  void TearDown() override;
+  void CreateTimePickerColumnNode();
 
-    RefPtr<FrameNode> columnNode_;
-    RefPtr<TimePickerColumnPattern> columnPattern_;
+  RefPtr<FrameNode> columnNode_;
+  RefPtr<TimePickerColumnPattern> columnPattern_;
 };
 
 class TestNode : public UINode {
-    DECLARE_ACE_TYPE(TestNode, UINode);
+  DECLARE_ACE_TYPE(TestNode, UINode);
 
 public:
-    static RefPtr<TestNode> CreateTestNode(int32_t nodeId)
-    {
-        auto spanNode = MakeRefPtr<TestNode>(nodeId);
-        return spanNode;
-    }
+  static RefPtr<TestNode> CreateTestNode(int32_t nodeId) {
+    auto spanNode = MakeRefPtr<TestNode>(nodeId);
+    return spanNode;
+  }
 
-    bool IsAtomicNode() const override
-    {
-        return true;
-    }
+  bool IsAtomicNode() const override { return true; }
 
-    explicit TestNode(int32_t nodeId) : UINode("TestNode", nodeId) {}
-    ~TestNode() override = default;
+  explicit TestNode(int32_t nodeId) : UINode("TestNode", nodeId) {}
+  ~TestNode() override = default;
 };
 
-void TimePickerDisplay12TestNg::SetUpTestSuite()
-{
-    MockPipelineContext::SetUp();
-    MockContainer::SetUp();
+void TimePickerDisplay12TestNg::SetUpTestSuite() {
+  MockPipelineContext::SetUp();
+  MockContainer::SetUp();
 }
 
-void TimePickerDisplay12TestNg::TearDownTestSuite()
-{
-    MockPipelineContext::TearDown();
-    MockContainer::TearDown();
+void TimePickerDisplay12TestNg::TearDownTestSuite() {
+  MockPipelineContext::TearDown();
+  MockContainer::TearDown();
 }
 
-void TimePickerDisplay12TestNg::SetUp()
-{
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    EXPECT_CALL(*themeManager, GetTheme(_))
-        .WillRepeatedly([](ThemeType type) -> RefPtr<Theme> {
-            if (type == IconTheme::TypeId()) {
-                return AceType::MakeRefPtr<IconTheme>();
-            } else if (type == DialogTheme::TypeId()) {
-                return AceType::MakeRefPtr<DialogTheme>();
-            } else if (type == PickerTheme::TypeId()) {
-                return MockThemeDefault::GetPickerTheme();
-            } else {
-                return nullptr;
-            }
-        });
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+void TimePickerDisplay12TestNg::SetUp() {
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  EXPECT_CALL(*themeManager, GetTheme(_))
+      .WillRepeatedly([](ThemeType type) -> RefPtr<Theme> {
+        if (type == IconTheme::TypeId()) {
+          return AceType::MakeRefPtr<IconTheme>();
+        } else if (type == DialogTheme::TypeId()) {
+          return AceType::MakeRefPtr<DialogTheme>();
+        } else if (type == PickerTheme::TypeId()) {
+          return MockThemeDefault::GetPickerTheme();
+        } else {
+          return nullptr;
+        }
+      });
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
 }
 
-void TimePickerDisplay12TestNg::TearDown()
-{
-    MockPipelineContext::GetCurrent()->themeManager_ = nullptr;
-    ViewStackProcessor::GetInstance()->ClearStack();
+void TimePickerDisplay12TestNg::TearDown() {
+  MockPipelineContext::GetCurrent()->themeManager_ = nullptr;
+  ViewStackProcessor::GetInstance()->ClearStack();
 }
 
-void TimePickerDisplay12TestNg::CreateTimePickerColumnNode()
-{
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    ASSERT_NE(theme, nullptr);
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme);
-    auto pickerFrameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(pickerFrameNode, nullptr);
-    pickerFrameNode->MarkModifyDone();
+void TimePickerDisplay12TestNg::CreateTimePickerColumnNode() {
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  ASSERT_NE(theme, nullptr);
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme);
+  auto pickerFrameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(pickerFrameNode, nullptr);
+  pickerFrameNode->MarkModifyDone();
 
-    auto timePickerRowPattern = pickerFrameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    columnNode_ = allChildNode["minute"].Upgrade();
-    ASSERT_NE(columnNode_, nullptr);
-    columnPattern_ = columnNode_->GetPattern<TimePickerColumnPattern>();
-    ASSERT_NE(columnPattern_, nullptr);
-    columnPattern_->SetShowCount(SHOW_COUNT);
-    columnPattern_->OnAttachToFrameNode();
-    auto host = timePickerRowPattern->GetHost();
-    EXPECT_NE(host, nullptr);
+  auto timePickerRowPattern =
+      pickerFrameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  columnNode_ = allChildNode["minute"].Upgrade();
+  ASSERT_NE(columnNode_, nullptr);
+  columnPattern_ = columnNode_->GetPattern<TimePickerColumnPattern>();
+  ASSERT_NE(columnPattern_, nullptr);
+  columnPattern_->SetShowCount(SHOW_COUNT);
+  columnPattern_->OnAttachToFrameNode();
+  auto host = timePickerRowPattern->GetHost();
+  EXPECT_NE(host, nullptr);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg001
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, showType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, showType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + ZERO + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE1));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + ZERO + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON +
+                ZERO + std::to_string(CURRENT_INDEX_VALUE1));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + ZERO + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE1));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + ZERO + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON +
+                ZERO + std::to_string(CURRENT_INDEX_VALUE1));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg002
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, showType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg002,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, showType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE1));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON + ZERO +
+                std::to_string(CURRENT_INDEX_VALUE1));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE1));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON + ZERO +
+                std::to_string(CURRENT_INDEX_VALUE1));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg003
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, hideType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg003,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, hideType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE1));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE1));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE1));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE1));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg004
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, hideType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg004,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, hideType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + ZERO + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE2));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + ZERO + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE2));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + ZERO + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE2));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + ZERO + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE2));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg005
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, showType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg005,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, showType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + ZERO + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE2));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + ZERO + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON +
+                ZERO + std::to_string(CURRENT_INDEX_VALUE2));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + ZERO + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE2));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + ZERO + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON +
+                ZERO + std::to_string(CURRENT_INDEX_VALUE2));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg006
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg006, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, showType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg006,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, showType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE2));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON + ZERO +
+                std::to_string(CURRENT_INDEX_VALUE2));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE2));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON + ZERO +
+                std::to_string(CURRENT_INDEX_VALUE2));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg007
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, hideType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg007,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, hideType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE2));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE2));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE2));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + std::to_string(CURRENT_INDEX_VALUE1 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE2));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg008
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg008, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, hideType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg008,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, hideType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON + std::to_string(CURRENT_INDEX_VALUE1));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE1));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON + std::to_string(CURRENT_INDEX_VALUE1));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE1));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg009
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg009, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, showType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg009,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, showType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + ZERO + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE1));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + ZERO + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON +
+                ZERO + std::to_string(CURRENT_INDEX_VALUE1));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + ZERO + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE1));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + ZERO + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON +
+                ZERO + std::to_string(CURRENT_INDEX_VALUE1));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg010
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg010, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, showType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg010,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, showType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE1));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON + ZERO +
+                std::to_string(CURRENT_INDEX_VALUE1));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE1));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON + ZERO +
+                std::to_string(CURRENT_INDEX_VALUE1));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg011
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg011, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, hideType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg011,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, hideType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + std::to_string(CURRENT_INDEX_VALUE2) + COLON + std::to_string(CURRENT_INDEX_VALUE1));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE1));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + std::to_string(CURRENT_INDEX_VALUE2) + COLON + std::to_string(CURRENT_INDEX_VALUE1));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE1));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg012
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg012, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, hideType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg012,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, hideType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + ZERO + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE2));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + ZERO + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE2));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + ZERO + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE2));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + ZERO + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE2));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg013
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg013, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, showType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg013,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, showType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE2));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                std::to_string(CURRENT_INDEX_VALUE2));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE2));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                std::to_string(CURRENT_INDEX_VALUE2));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg014
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg014, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, showType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg014,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, showType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE2));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                std::to_string(CURRENT_INDEX_VALUE2));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE2));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                std::to_string(CURRENT_INDEX_VALUE2));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg015
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg015, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, hideType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg015,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, hideType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + std::to_string(CURRENT_INDEX_VALUE2) + COLON + std::to_string(CURRENT_INDEX_VALUE2));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE2));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + std::to_string(CURRENT_INDEX_VALUE2) + COLON + std::to_string(CURRENT_INDEX_VALUE2));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE2));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg016
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg016, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, hideType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg016,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, hideType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + ZERO + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE3));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + ZERO + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE3));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + ZERO + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE3));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + ZERO + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE3));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg017
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg017, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, showType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg017,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, showType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + ZERO + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE3));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + ZERO + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON +
+                ZERO + std::to_string(CURRENT_INDEX_VALUE3));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + ZERO + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE3));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + ZERO + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON +
+                ZERO + std::to_string(CURRENT_INDEX_VALUE3));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg018
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg018, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, showType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg018,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, showType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE3));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON + ZERO +
+                std::to_string(CURRENT_INDEX_VALUE3));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE3));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + std::to_string(CURRENT_INDEX_VALUE2 + 1) + COLON + ZERO +
+                std::to_string(CURRENT_INDEX_VALUE3));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg019
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg019, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, hideType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg019,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, hideType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + std::to_string(CURRENT_INDEX_VALUE2) + COLON + std::to_string(CURRENT_INDEX_VALUE3));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE3));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + std::to_string(CURRENT_INDEX_VALUE2) + COLON + std::to_string(CURRENT_INDEX_VALUE3));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE3));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg020
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg020, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, hideType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg020,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, hideType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE3));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE3));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE3));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE3));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg021
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg021, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, showType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg021,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, showType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE3));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON +
+                ZERO + std::to_string(CURRENT_INDEX_VALUE3));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE3));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON +
+                ZERO + std::to_string(CURRENT_INDEX_VALUE3));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg022
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg022, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, showType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg022,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, showType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE3));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + ZERO +
+                std::to_string(CURRENT_INDEX_VALUE3));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE3));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + ZERO +
+                std::to_string(CURRENT_INDEX_VALUE3));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg023
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg023, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, hideType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg023,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, hideType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE3));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE3));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE3));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE3));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg024
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg024, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, hideType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg024,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, hideType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE2));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE2));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE2));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE2));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg025
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg025, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, showType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg025,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, showType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE2));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON +
+                ZERO + std::to_string(CURRENT_INDEX_VALUE2));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE2));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON +
+                ZERO + std::to_string(CURRENT_INDEX_VALUE2));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg026
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg026, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, showType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg026,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, showType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE2));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + ZERO +
+                std::to_string(CURRENT_INDEX_VALUE2));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE2));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + ZERO +
+                std::to_string(CURRENT_INDEX_VALUE2));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg027
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg027, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, hideType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg027,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, hideType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE2);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE2));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE2));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE2));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE2));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg028
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg028, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, hideType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg028,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, hideType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE1));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE1));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE1));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE1));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg029
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg029, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, showType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg029,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(showType, showType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE1));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON +
+                ZERO + std::to_string(CURRENT_INDEX_VALUE1));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE1));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + ZERO + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON +
+                ZERO + std::to_string(CURRENT_INDEX_VALUE1));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg030
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg030, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, showType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg030,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, showType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE1));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + ZERO +
+                std::to_string(CURRENT_INDEX_VALUE1));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + ZERO + std::to_string(CURRENT_INDEX_VALUE1));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + ZERO +
+                std::to_string(CURRENT_INDEX_VALUE1));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
 /**
  * @tc.name: TimePickerTextDisplayHour12TestNg031
- * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern when time is not MilitaryTime.
+ * @tc.desc: Test the Text property for leading zero of TimePickerRowPattern
+ * when time is not MilitaryTime.
  * @tc.type: FUNC
  */
-HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg031, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create timepicker with options.
-     */
-    int32_t setApiVersion = 12;
-    int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
-    MockContainer::Current()->SetApiTargetVersion(setApiVersion);
-    auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
-    TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
-    TimePickerModelNG::GetInstance()->SetHour24(false);
-    TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
-    ZeroPrefixType showType = ZeroPrefixType::SHOW;
-    ZeroPrefixType hideType = ZeroPrefixType::HIDE;
-    TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, hideType, showType);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(frameNode, nullptr);
-    frameNode->MarkModifyDone();
-    auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
-    ASSERT_NE(timePickerRowPattern, nullptr);
-    timePickerRowPattern->UpdateAllChildNode();
-    auto allChildNode = timePickerRowPattern->GetAllChildNode();
-    /**
-     * @tc.steps: step2. Get all child nodes and check text in column.
-     * @tc.expected: has zero when DateTimeOption is showType.
-     */
-    auto hourColumn = allChildNode["hour"].Upgrade();
-    ASSERT_NE(hourColumn, nullptr);
-    auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
-    hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
+HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg031,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create timepicker with options.
+   */
+  int32_t setApiVersion = 12;
+  int32_t rollbackApiVersion = MockContainer::Current()->GetApiTargetVersion();
+  MockContainer::Current()->SetApiTargetVersion(setApiVersion);
+  auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
+  TimePickerModelNG::GetInstance()->CreateTimePicker(theme, false);
+  TimePickerModelNG::GetInstance()->SetHour24(false);
+  TimePickerModelNG::GetInstance()->SetSelectedTime(TIME_PICKED_PREFIXZERO);
+  ZeroPrefixType showType = ZeroPrefixType::SHOW;
+  ZeroPrefixType hideType = ZeroPrefixType::HIDE;
+  TimePickerModelNG::GetInstance()->SetDateTimeOptions(hideType, hideType,
+                                                       showType);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(frameNode, nullptr);
+  frameNode->MarkModifyDone();
+  auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
+  ASSERT_NE(timePickerRowPattern, nullptr);
+  timePickerRowPattern->UpdateAllChildNode();
+  auto allChildNode = timePickerRowPattern->GetAllChildNode();
+  /**
+   * @tc.steps: step2. Get all child nodes and check text in column.
+   * @tc.expected: has zero when DateTimeOption is showType.
+   */
+  auto hourColumn = allChildNode["hour"].Upgrade();
+  ASSERT_NE(hourColumn, nullptr);
+  auto hourColumnPattern = hourColumn->GetPattern<TimePickerColumnPattern>();
+  hourColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE3);
 
-    auto minuteColumn = allChildNode["minute"].Upgrade();
-    ASSERT_NE(minuteColumn, nullptr);
-    auto minuteColumnPattern = minuteColumn->GetPattern<TimePickerColumnPattern>();
-    minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
+  auto minuteColumn = allChildNode["minute"].Upgrade();
+  ASSERT_NE(minuteColumn, nullptr);
+  auto minuteColumnPattern =
+      minuteColumn->GetPattern<TimePickerColumnPattern>();
+  minuteColumnPattern->SetCurrentIndex(CURRENT_INDEX_VALUE1);
 
-    auto amPmColumn = allChildNode["amPm"].Upgrade();
-    ASSERT_NE(amPmColumn, nullptr);
-    auto amPmPickerColumnPattern = amPmColumn->GetPattern<TimePickerColumnPattern>();
+  auto amPmColumn = allChildNode["amPm"].Upgrade();
+  ASSERT_NE(amPmColumn, nullptr);
+  auto amPmPickerColumnPattern =
+      amPmColumn->GetPattern<TimePickerColumnPattern>();
 
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
-    ASSERT_NE(accessibilityProperty, nullptr);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
+  ASSERT_NE(accessibilityProperty, nullptr);
 
-    amPmPickerColumnPattern->SetCurrentIndex(0);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        AM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE1));
+  amPmPickerColumnPattern->SetCurrentIndex(0);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            AM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE1));
 
-    amPmPickerColumnPattern->SetCurrentIndex(1);
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        PM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE1));
-    MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
+  amPmPickerColumnPattern->SetCurrentIndex(1);
+  EXPECT_EQ(accessibilityProperty->GetText(),
+            PM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON +
+                std::to_string(CURRENT_INDEX_VALUE1));
+  MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 } // namespace OHOS::Ace::NG

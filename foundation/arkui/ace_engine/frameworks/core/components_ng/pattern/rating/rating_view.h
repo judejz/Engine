@@ -24,15 +24,15 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT RatingView {
 public:
-    static void Create();
-    static void SetRatingScore(double value);
-    static void SetIndicator(bool value);
-    static void SetStars(int32_t value);
-    static void SetStepSize(double value);
-    static void SetForegroundSrc(const std::string& value);
-    static void SetSecondarySrc(const std::string& value);
-    static void SetBackgroundSrc(const std::string& value);
-    static void SetOnChange(ChangeEvent&& onChange);
+  static void Create();
+  static void SetRatingScore(double value);
+  static void SetIndicator(bool value);
+  static void SetStars(int32_t value);
+  static void SetStepSize(double value);
+  static void SetForegroundSrc(const std::string &value);
+  static void SetSecondarySrc(const std::string &value);
+  static void SetBackgroundSrc(const std::string &value);
+  static void SetOnChange(ChangeEvent &&onChange);
 };
 } // namespace OHOS::Ace::NG
 

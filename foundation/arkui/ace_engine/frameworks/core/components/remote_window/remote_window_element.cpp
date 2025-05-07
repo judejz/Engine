@@ -18,11 +18,11 @@
 #include "core/components/remote_window/remote_window_component.h"
 
 namespace OHOS::Ace {
-void RemoteWindowElement::PerformBuild()
-{
-    RefPtr<RemoteWindowComponent> remoteWindow = AceType::DynamicCast<RemoteWindowComponent>(component_);
-    if (remoteWindow) {
-        RenderElement::PerformBuild();
-    }
+void RemoteWindowElement::PerformBuild() {
+  RefPtr<RemoteWindowComponent> remoteWindow =
+      AceType::DynamicCast<RemoteWindowComponent>(component_);
+  if (remoteWindow) {
+    RenderElement::PerformBuild();
+  }
 }
 } // namespace OHOS::Ace

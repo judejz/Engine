@@ -17,34 +17,34 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_WATER_FLOW_ITEM_COMPOSED_ELEMENT_H
 
 #include "core/components/box/box_element.h"
-#include "core/components_v2/water_flow/water_flow_item_element.h"
 #include "core/components_v2/inspector/inspector_composed_element.h"
+#include "core/components_v2/water_flow/water_flow_item_element.h"
 #include "core/pipeline/base/composed_element.h"
 
 namespace OHOS::Ace::V2 {
 
-class ACE_EXPORT WaterFlowItemComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(WaterFlowItemComposedElement, InspectorComposedElement)
+class ACE_EXPORT WaterFlowItemComposedElement
+    : public InspectorComposedElement {
+  DECLARE_ACE_TYPE(WaterFlowItemComposedElement, InspectorComposedElement)
 
 public:
-    explicit WaterFlowItemComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~WaterFlowItemComposedElement() override = default;
+  explicit WaterFlowItemComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~WaterFlowItemComposedElement() override = default;
 
-    void Dump() override;
+  void Dump() override;
 
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return WaterFlowItemElement::TypeId();
-    }
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  AceType::IdType GetTargetTypeId() const override {
+    return WaterFlowItemElement::TypeId();
+  }
 
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<BoxElement>(BoxElement::TypeId());
-    }
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<BoxElement>(BoxElement::TypeId());
+  }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(WaterFlowItemComposedElement);
+  ACE_DISALLOW_COPY_AND_MOVE(WaterFlowItemComposedElement);
 };
 
 } // namespace OHOS::Ace::V2

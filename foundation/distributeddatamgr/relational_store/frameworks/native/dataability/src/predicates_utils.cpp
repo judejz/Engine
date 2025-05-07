@@ -19,60 +19,61 @@
 
 namespace OHOS {
 namespace NativeRdb {
-PredicatesUtils::PredicatesUtils()
-{
+PredicatesUtils::PredicatesUtils() {}
+
+/**
+ * Set the param of whereClause and bindArgs of the specified Predicates.
+ */
+void PredicatesUtils::SetWhereClauseAndArgs(
+    AbsPredicates *predicates, const std::string &whereClause,
+    const std::vector<std::string> &whereArgs) {
+  predicates->SetWhereClause(whereClause);
+  predicates->SetWhereArgs(whereArgs);
 }
 
 /**
  * Set the param of whereClause and bindArgs of the specified Predicates.
  */
 void PredicatesUtils::SetWhereClauseAndArgs(
-    AbsPredicates *predicates, const std::string &whereClause, const std::vector<std::string> &whereArgs)
-{
-    predicates->SetWhereClause(whereClause);
-    predicates->SetWhereArgs(whereArgs);
+    AbsPredicates *predicates, const std::string &whereClause,
+    const std::vector<ValueObject> &bindArgs) {
+  predicates->SetWhereClause(whereClause);
+  predicates->SetBindArgs(bindArgs);
 }
 
 /**
- * Set the param of whereClause and bindArgs of the specified Predicates.
+ * Sets params of the specified Predicates including distinct, index, group,
+ * order, limit and offset.
  */
-void PredicatesUtils::SetWhereClauseAndArgs(AbsPredicates *predicates, const std::string &whereClause,
-    const std::vector<ValueObject> &bindArgs)
-{
-    predicates->SetWhereClause(whereClause);
-    predicates->SetBindArgs(bindArgs);
-}
-
-/**
- * Sets params of the specified Predicates including distinct, index, group, order, limit and offset.
- */
-void PredicatesUtils::SetAttributes(AbsPredicates *predicates, bool isDistinct, const std::string &index,
-    const std::string &group, const std::string &order, const int limit, const int offset)
-{
-    if (isDistinct) {
-        predicates->Distinct();
+void PredicatesUtils::SetAttributes(AbsPredicates *predicates, bool isDistinct,
+                                    const std::string &index,
+                                    const std::string &group,
+                                    const std::string &order, const int limit,
+                                    const int offset) {
+  if (isDistinct) {
+    predicates->Distinct();
+  }
+  if (!index.empty()) {
+    predicates->IndexedBy(index);
+  }
+  if (!group.empty()) {
+    std::vector<std::string> groupArray;
+    std::istringstream iss(group);
+    std::string temp;
+    while (getline(iss, temp, ',')) {
+      groupArray.push_back(temp);
     }
-    if (!index.empty()) {
-        predicates->IndexedBy(index);
-    }
-    if (!group.empty()) {
-        std::vector<std::string> groupArray;
-        std::istringstream iss(group);
-        std::string temp;
-        while (getline(iss, temp, ',')) {
-            groupArray.push_back(temp);
-        }
-        predicates->GroupBy(groupArray);
-    }
-    if (!order.empty()) {
-        predicates->SetOrder(order);
-    }
-    if (limit != AbsPredicates::INIT_LIMIT_VALUE) {
-        predicates->Limit(limit);
-    }
-    if (offset != AbsPredicates::INIT_OFFSET_VALUE) {
-        predicates->Offset(offset);
-    }
+    predicates->GroupBy(groupArray);
+  }
+  if (!order.empty()) {
+    predicates->SetOrder(order);
+  }
+  if (limit != AbsPredicates::INIT_LIMIT_VALUE) {
+    predicates->Limit(limit);
+  }
+  if (offset != AbsPredicates::INIT_OFFSET_VALUE) {
+    predicates->Offset(offset);
+  }
 }
 } // namespace NativeRdb
 } // namespace OHOS

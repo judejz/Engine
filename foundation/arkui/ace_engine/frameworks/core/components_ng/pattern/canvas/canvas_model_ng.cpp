@@ -27,107 +27,102 @@
 namespace OHOS::Ace {
 std::unique_ptr<CanvasModel> CanvasModel::instance_ = nullptr;
 std::mutex CanvasModel::mutex_;
-CanvasModel* CanvasModel::GetInstance()
-{
+CanvasModel *CanvasModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::CanvasModelNG());
+      instance_.reset(new NG::CanvasModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::CanvasModelNG());
-            } else {
-                instance_.reset(new Framework::CanvasModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::CanvasModelNG());
+      } else {
+        instance_.reset(new Framework::CanvasModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace {
-CanvasModel* CanvasModel::GetInstanceNG()
-{
+CanvasModel *CanvasModel::GetInstanceNG() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
-            instance_.reset(new NG::CanvasModelNG());
-        }
+      instance_.reset(new NG::CanvasModelNG());
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::NG {
-RefPtr<AceType> CanvasModelNG::Create()
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::CANVAS_ETS_TAG, nodeId);
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::CANVAS_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<CanvasPattern>(); });
-    stack->Push(frameNode);
-    return frameNode->GetPattern<CanvasPattern>();
+RefPtr<AceType> CanvasModelNG::Create() {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::CANVAS_ETS_TAG, nodeId);
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::CANVAS_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<CanvasPattern>();
+      });
+  stack->Push(frameNode);
+  return frameNode->GetPattern<CanvasPattern>();
 }
 
-RefPtr<AceType> CanvasModelNG::GetTaskPool(RefPtr<AceType>& pattern)
-{
-    return pattern;
+RefPtr<AceType> CanvasModelNG::GetTaskPool(RefPtr<AceType> &pattern) {
+  return pattern;
 }
 
-void CanvasModelNG::SetOnReady(std::function<void()>&& onReady)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<CanvasEventHub>();
-    CHECK_NULL_VOID(eventHub);
+void CanvasModelNG::SetOnReady(std::function<void()> &&onReady) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<CanvasEventHub>();
+  CHECK_NULL_VOID(eventHub);
 
-    auto func = onReady;
-    auto onReadyEvent = [func]() { func(); };
-    eventHub->SetOnReady(std::move(onReadyEvent));
+  auto func = onReady;
+  auto onReadyEvent = [func]() { func(); };
+  eventHub->SetOnReady(std::move(onReadyEvent));
 }
 
-void CanvasModelNG::EnableAnalyzer(bool enable)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<CanvasPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->EnableAnalyzer(enable);
+void CanvasModelNG::EnableAnalyzer(bool enable) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<CanvasPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->EnableAnalyzer(enable);
 }
 
-void CanvasModelNG::SetImageAIOptions(void* options)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<CanvasPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->SetImageAIOptions(options);
+void CanvasModelNG::SetImageAIOptions(void *options) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<CanvasPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->SetImageAIOptions(options);
 }
 
-void CanvasModelNG::SetOnReady(FrameNode* frameNode, std::function<void()>&& onReady)
-{
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<CanvasEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    auto func = onReady;
-    auto onReadyEvent = [func]() { func(); };
-    eventHub->SetOnReady(std::move(onReadyEvent));
+void CanvasModelNG::SetOnReady(FrameNode *frameNode,
+                               std::function<void()> &&onReady) {
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<CanvasEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  auto func = onReady;
+  auto onReadyEvent = [func]() { func(); };
+  eventHub->SetOnReady(std::move(onReadyEvent));
 }
 
-RefPtr<AceType> CanvasModelNG::GetCanvasPattern(FrameNode* node)
-{
-    CHECK_NULL_RETURN(node, nullptr);
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    return frameNode->GetPattern<CanvasPattern>();
+RefPtr<AceType> CanvasModelNG::GetCanvasPattern(FrameNode *node) {
+  CHECK_NULL_RETURN(node, nullptr);
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  return frameNode->GetPattern<CanvasPattern>();
 }
 
-RefPtr<FrameNode> CanvasModelNG::CreateFrameNode(int32_t nodeId)
-{
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::CANVAS_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<CanvasPattern>(); });
-    return frameNode;
+RefPtr<FrameNode> CanvasModelNG::CreateFrameNode(int32_t nodeId) {
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::CANVAS_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<CanvasPattern>();
+      });
+  return frameNode;
 }
 } // namespace OHOS::Ace::NG

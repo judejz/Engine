@@ -21,7 +21,7 @@
 namespace OHOS::Ace::V2 {
 
 class GridColElement : public SoleChildElement, public FocusNode {
-    DECLARE_ACE_TYPE(GridColElement, SoleChildElement, FocusNode);
+  DECLARE_ACE_TYPE(GridColElement, SoleChildElement, FocusNode);
 };
 } // namespace OHOS::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_GRID_LAYOUT_GRID_ROW_ELEMENT_H

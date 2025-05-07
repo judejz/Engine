@@ -24,112 +24,114 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string, std::function<std::string(const ListItemComposedElement&)>> CREATE_JSON_MAP {
-    { "sticky", [](const ListItemComposedElement& inspector) { return inspector.GetSticky(); } },
-    { "editable", [](const ListItemComposedElement& inspector) { return inspector.GetEditable(); } },
-    { "selectable", [](const ListItemComposedElement& inspector) { return inspector.GetSelectable(); } }
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const ListItemComposedElement &)>>
+    CREATE_JSON_MAP{
+        {"sticky",
+         [](const ListItemComposedElement &inspector) {
+           return inspector.GetSticky();
+         }},
+        {"editable",
+         [](const ListItemComposedElement &inspector) {
+           return inspector.GetEditable();
+         }},
+        {"selectable", [](const ListItemComposedElement &inspector) {
+           return inspector.GetSelectable();
+         }}};
 }
 
-void ListItemComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("sticky: ").append(GetSticky()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("editable: ").append(GetEditable()));
+void ListItemComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(std::string("sticky: ").append(GetSticky()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("editable: ").append(GetEditable()));
 }
 
-std::unique_ptr<JsonValue> ListItemComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    return resultJson;
+std::unique_ptr<JsonValue> ListItemComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
 }
 
-std::string ListItemComposedElement::GetSticky() const
-{
-    auto node = GetInspectorNode(ListItemElement::TypeId(), true);
-    if (!node) {
-        return "Sticky.None";
-    }
-    auto renderListItem = AceType::DynamicCast<RenderListItem>(node);
-    if (renderListItem) {
-        auto stickyMode = renderListItem->GetSticky();
-        if (stickyMode == StickyMode::NORMAL) {
-            return "Sticky.Normal";
-        } else if (stickyMode == StickyMode::OPACITY) {
-            return "Sticky.Opacity";
-        }
-    }
+std::string ListItemComposedElement::GetSticky() const {
+  auto node = GetInspectorNode(ListItemElement::TypeId(), true);
+  if (!node) {
     return "Sticky.None";
+  }
+  auto renderListItem = AceType::DynamicCast<RenderListItem>(node);
+  if (renderListItem) {
+    auto stickyMode = renderListItem->GetSticky();
+    if (stickyMode == StickyMode::NORMAL) {
+      return "Sticky.Normal";
+    } else if (stickyMode == StickyMode::OPACITY) {
+      return "Sticky.Opacity";
+    }
+  }
+  return "Sticky.None";
 }
 
-std::string ListItemComposedElement::GetEditable() const
-{
-    auto node = GetInspectorNode(ListItemElement::TypeId(), true);
-    if (!node) {
-        return "false";
-    }
-    auto renderListItem = AceType::DynamicCast<RenderListItem>(node);
-    if (renderListItem) {
-        auto editMode = renderListItem->GetEditMode();
-        if (editMode == EditMode::NONE) {
-            return "EditMode.None";
-        } else if (editMode == EditMode::MOVABLE) {
-            return "EditMode.Movable";
-        } else if (editMode == EditMode::DELETABLE) {
-            return "EditMode.Deletable";
-        } else if (editMode == (EditMode::DELETABLE | EditMode::MOVABLE)) {
-            return "true";
-        } else if (editMode == EditMode::SHAM) {
-            return "false";
-        }
-    }
+std::string ListItemComposedElement::GetEditable() const {
+  auto node = GetInspectorNode(ListItemElement::TypeId(), true);
+  if (!node) {
     return "false";
+  }
+  auto renderListItem = AceType::DynamicCast<RenderListItem>(node);
+  if (renderListItem) {
+    auto editMode = renderListItem->GetEditMode();
+    if (editMode == EditMode::NONE) {
+      return "EditMode.None";
+    } else if (editMode == EditMode::MOVABLE) {
+      return "EditMode.Movable";
+    } else if (editMode == EditMode::DELETABLE) {
+      return "EditMode.Deletable";
+    } else if (editMode == (EditMode::DELETABLE | EditMode::MOVABLE)) {
+      return "true";
+    } else if (editMode == EditMode::SHAM) {
+      return "false";
+    }
+  }
+  return "false";
 }
 
-int32_t ListItemComposedElement::GetZIndex() const
-{
-    auto node = GetInspectorNode(ListItemElement::TypeId(), true);
-    if (!node) {
-        return 0;
-    }
-    auto renderListItem = AceType::DynamicCast<RenderListItem>(node);
-    if (!renderListItem) {
-        return 0;
-    }
-    return renderListItem->GetZIndex();
+int32_t ListItemComposedElement::GetZIndex() const {
+  auto node = GetInspectorNode(ListItemElement::TypeId(), true);
+  if (!node) {
+    return 0;
+  }
+  auto renderListItem = AceType::DynamicCast<RenderListItem>(node);
+  if (!renderListItem) {
+    return 0;
+  }
+  return renderListItem->GetZIndex();
 }
 
-std::string ListItemComposedElement::GetSelectable() const
-{
-    auto node = GetInspectorNode(ListItemElement::TypeId(), true);
-    if (!node) {
-        return "true";
-    }
-    auto renderListItem = AceType::DynamicCast<RenderListItem>(node);
-    if (renderListItem) {
-        return renderListItem->GetSelectable() ? "true" : "false";
-    }
+std::string ListItemComposedElement::GetSelectable() const {
+  auto node = GetInspectorNode(ListItemElement::TypeId(), true);
+  if (!node) {
     return "true";
+  }
+  auto renderListItem = AceType::DynamicCast<RenderListItem>(node);
+  if (renderListItem) {
+    return renderListItem->GetSelectable() ? "true" : "false";
+  }
+  return "true";
 }
 
-void ListItemComposedElement::UpdateChildWithSlot(int32_t slot, const RefPtr<Component>& newComponent)
-{
-    auto child = GetInspectorComposedElement();
-    if (!child) {
-        return;
-    }
-    auto parentElement = child->GetElementParent().Upgrade();
-    if (!parentElement) {
-        return;
-    }
-    slot = DEFAULT_ELEMENT_SLOT;
-    parentElement->UpdateChildWithSlot(child, newComponent, slot, slot);
-    parentElement->MarkDirty();
+void ListItemComposedElement::UpdateChildWithSlot(
+    int32_t slot, const RefPtr<Component> &newComponent) {
+  auto child = GetInspectorComposedElement();
+  if (!child) {
+    return;
+  }
+  auto parentElement = child->GetElementParent().Upgrade();
+  if (!parentElement) {
+    return;
+  }
+  slot = DEFAULT_ELEMENT_SLOT;
+  parentElement->UpdateChildWithSlot(child, newComponent, slot, slot);
+  parentElement->MarkDirty();
 }
 
 } // namespace OHOS::Ace::V2

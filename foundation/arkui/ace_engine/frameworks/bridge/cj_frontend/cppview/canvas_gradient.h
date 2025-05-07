@@ -23,19 +23,16 @@
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT NativeCanvasGradient : public OHOS::FFI::FFIData {
-    DECL_TYPE(NativeCanvasGradient, OHOS::FFI::FFIData)
+  DECL_TYPE(NativeCanvasGradient, OHOS::FFI::FFIData)
 public:
-    explicit NativeCanvasGradient(const Gradient& gradient);
-    ~NativeCanvasGradient() override;
-    void AddColorStop(double offsetValue, const Color& colorValue);
+  explicit NativeCanvasGradient(const Gradient &gradient);
+  ~NativeCanvasGradient() override;
+  void AddColorStop(double offsetValue, const Color &colorValue);
 
-    Gradient& GetGradient()
-    {
-        return gradient_;
-    }
+  Gradient &GetGradient() { return gradient_; }
 
 private:
-    Gradient gradient_;
+  Gradient gradient_;
 };
 
 } // namespace OHOS::Ace::Framework

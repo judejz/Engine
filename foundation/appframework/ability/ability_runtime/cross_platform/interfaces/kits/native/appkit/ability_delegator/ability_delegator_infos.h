@@ -16,32 +16,33 @@
 #ifndef OHOS_ABILITY_RUNTIME_ABILITY_DELEGATOR_INFOS_H
 #define OHOS_ABILITY_RUNTIME_ABILITY_DELEGATOR_INFOS_H
 
-#include <string>
 #include "ability_lifecycle_executor.h"
+#include <string>
 
 class NativeReference;
 
 namespace OHOS {
 namespace AppExecFwk {
 struct ADelegatorAbilityProperty {
-    // name of ability
-    std::string name_;
-    // name of bundle + ability
-    std::string fullName_;
-    // lifecycle state of ability
-    AbilityLifecycleExecutor::LifecycleState lifecycleState_ {AbilityLifecycleExecutor::LifecycleState::UNINITIALIZED};
-    // ability object in jsruntime
-    std::weak_ptr<NativeReference> object_;
-    // id of ability
-    int32_t instanceId_;
+  // name of ability
+  std::string name_;
+  // name of bundle + ability
+  std::string fullName_;
+  // lifecycle state of ability
+  AbilityLifecycleExecutor::LifecycleState lifecycleState_{
+      AbilityLifecycleExecutor::LifecycleState::UNINITIALIZED};
+  // ability object in jsruntime
+  std::weak_ptr<NativeReference> object_;
+  // id of ability
+  int32_t instanceId_;
 };
 
 struct DelegatorAbilityStageProperty {
-    std::string moduleName_;
-    std::string srcEntrance_;
-    std::weak_ptr<NativeReference> object_;
+  std::string moduleName_;
+  std::string srcEntrance_;
+  std::weak_ptr<NativeReference> object_;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 
-#endif  // OHOS_ABILITY_RUNTIME_ABILITY_DELEGATOR_INFOS_H
+#endif // OHOS_ABILITY_RUNTIME_ABILITY_DELEGATOR_INFOS_H

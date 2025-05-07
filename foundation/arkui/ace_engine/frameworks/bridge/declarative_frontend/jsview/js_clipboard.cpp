@@ -25,64 +25,62 @@
 
 namespace OHOS::Ace::Framework {
 
-void JSClipboard::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSClipboard>::Declare("JSClipboard");
-    JSClass<JSClipboard>::StaticMethod("get", &JSClipboard::Get);
-    JSClass<JSClipboard>::StaticMethod("set", &JSClipboard::Set);
-    JSClass<JSClipboard>::StaticMethod("clear", &JSClipboard::Clear);
-    JSClass<JSClipboard>::Bind(globalObj);
+void JSClipboard::JSBind(BindingTarget globalObj) {
+  JSClass<JSClipboard>::Declare("JSClipboard");
+  JSClass<JSClipboard>::StaticMethod("get", &JSClipboard::Get);
+  JSClass<JSClipboard>::StaticMethod("set", &JSClipboard::Set);
+  JSClass<JSClipboard>::StaticMethod("clear", &JSClipboard::Clear);
+  JSClass<JSClipboard>::Bind(globalObj);
 }
 
-void JSClipboard::Get(const JSCallbackInfo& info)
-{
-    auto container = Container::Current();
-    if (!container) {
-        LOGW("container is null");
-        return;
-    }
-    auto executor = container->GetTaskExecutor();
-    auto clipboard = ClipboardProxy::GetInstance()->GetClipboard(executor);
-    if (info[0]->IsFunction()) {
-        RefPtr<JsClipboardFunction> callback = AceType::MakeRefPtr<JsClipboardFunction>(JSRef<JSFunc>::Cast(info[0]));
-        auto function = [execCtx = info.GetExecutionContext(), callback](const std::string& str) {
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-            auto func = std::move(callback);
-            ACE_SCORING_EVENT("clipboard.get");
-            func->Execute(str);
-        };
-        if (clipboard) {
-            clipboard->GetData(function);
-        }
-    }
-}
-
-void JSClipboard::Set(const std::string& data)
-{
-    auto container = Container::Current();
-    if (!container) {
-        LOGW("container is null");
-        return;
-    }
-    auto executor = container->GetTaskExecutor();
-    auto clipboard = ClipboardProxy::GetInstance()->GetClipboard(executor);
+void JSClipboard::Get(const JSCallbackInfo &info) {
+  auto container = Container::Current();
+  if (!container) {
+    LOGW("container is null");
+    return;
+  }
+  auto executor = container->GetTaskExecutor();
+  auto clipboard = ClipboardProxy::GetInstance()->GetClipboard(executor);
+  if (info[0]->IsFunction()) {
+    RefPtr<JsClipboardFunction> callback =
+        AceType::MakeRefPtr<JsClipboardFunction>(JSRef<JSFunc>::Cast(info[0]));
+    auto function = [execCtx = info.GetExecutionContext(),
+                     callback](const std::string &str) {
+      JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+      auto func = std::move(callback);
+      ACE_SCORING_EVENT("clipboard.get");
+      func->Execute(str);
+    };
     if (clipboard) {
-        clipboard->SetData(data);
+      clipboard->GetData(function);
     }
+  }
 }
 
-void JSClipboard::Clear()
-{
-    auto container = Container::Current();
-    if (!container) {
-        LOGW("container is null");
-        return;
-    }
-    auto executor = container->GetTaskExecutor();
-    auto clipboard = ClipboardProxy::GetInstance()->GetClipboard(executor);
-    if (clipboard) {
-        clipboard->Clear();
-    }
+void JSClipboard::Set(const std::string &data) {
+  auto container = Container::Current();
+  if (!container) {
+    LOGW("container is null");
+    return;
+  }
+  auto executor = container->GetTaskExecutor();
+  auto clipboard = ClipboardProxy::GetInstance()->GetClipboard(executor);
+  if (clipboard) {
+    clipboard->SetData(data);
+  }
+}
+
+void JSClipboard::Clear() {
+  auto container = Container::Current();
+  if (!container) {
+    LOGW("container is null");
+    return;
+  }
+  auto executor = container->GetTaskExecutor();
+  auto clipboard = ClipboardProxy::GetInstance()->GetClipboard(executor);
+  if (clipboard) {
+    clipboard->Clear();
+  }
 }
 
 } // namespace OHOS::Ace::Framework

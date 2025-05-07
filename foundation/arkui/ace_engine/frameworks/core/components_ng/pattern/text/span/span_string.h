@@ -22,8 +22,8 @@
 #include <vector>
 
 #include "base/memory/referenced.h"
-#include "core/components_ng/pattern/text/span/tlv_util.h"
 #include "core/components_ng/pattern/text/span/span_object.h"
+#include "core/components_ng/pattern/text/span/tlv_util.h"
 #include "core/components_ng/pattern/text/text_model.h"
 
 namespace OHOS::Ace {
@@ -33,70 +33,90 @@ class SpanStringBase;
 enum class SpanStringOperation { REPLACE = 0, INSERT, REMOVE };
 
 class ACE_EXPORT SpanString : public SpanStringBase {
-    DECLARE_ACE_TYPE(SpanString, SpanStringBase);
+  DECLARE_ACE_TYPE(SpanString, SpanStringBase);
 
 public:
-    explicit SpanString(const std::string& text);
-    explicit SpanString(const ImageSpanOptions& options);
-    explicit SpanString(RefPtr<CustomSpan>& span);
-    ~SpanString() override;
-    const std::string& GetString() const;
-    std::wstring GetWideString();
-    int32_t GetLength() const;
-    void SetString(const std::string& text);
-    void SetSpanItems(const std::list<RefPtr<NG::SpanItem>>&& spanItems);
-    void SetSpanMap(std::unordered_map<SpanType, std::list<RefPtr<SpanBase>>>&& spansMap);
-    const std::unordered_map<SpanType, std::list<RefPtr<SpanBase>>>& GetSpansMap() const;
-    bool IsEqualToSpanString(const RefPtr<SpanString>& other) const;
-    RefPtr<SpanString> GetSubSpanString(int32_t start, int32_t length) const;
-    std::vector<RefPtr<SpanBase>> GetSpans(int32_t start, int32_t length) const;
-    std::vector<RefPtr<SpanBase>> GetSpans(int32_t start, int32_t length, SpanType spanType) const;
-    bool operator==(const SpanString& other) const;
-    std::list<RefPtr<NG::SpanItem>> GetSpanItems() const;
-    void AddSpan(const RefPtr<SpanBase>& span);
-    void RemoveSpan(int32_t start, int32_t length, SpanType key);
-    bool CheckRange(int32_t start, int32_t length, bool allowLengthZero = false) const;
-    void BindWithSpans(const std::vector<RefPtr<SpanBase>>& spans);
-    bool EncodeTlv(std::vector<uint8_t>& buff);
-    static RefPtr<SpanString> DecodeTlv(std::vector<uint8_t>& buff);
-    static void DecodeSpanItemList(std::vector<uint8_t>& buff, int32_t& cursor, RefPtr<SpanString>& spanStr);
-    void ClearSpans();
-    void AppendSpanItem(const RefPtr<NG::SpanItem>& spanItem);
-    void ChangeStartAndEndToCorrectNum(int32_t& start, int32_t& end);
-    void ChangeStartToCorrectNum(int32_t& start);
-    void ChangeEndToCorrectNum(int32_t& end);
-protected:
-    RefPtr<SpanBase> GetSpan(int32_t start, int32_t length, SpanType spanType) const;
-    std::list<RefPtr<SpanBase>> GetSubSpanList(
-        int32_t start, int32_t length, const std::list<RefPtr<SpanBase>>& spans) const;
-    void MergeIntervals(std::list<RefPtr<SpanBase>>& spans);
-    void SplitInterval(std::list<RefPtr<SpanBase>>& spans, std::pair<int32_t, int32_t> interval);
-    void ApplyToSpans(const RefPtr<SpanBase>& span, std::pair<int32_t, int32_t> interval, SpanOperation operation);
-    void SortSpans(std::list<RefPtr<SpanBase>>& spans);
-    bool CanMerge(const RefPtr<SpanBase>& a, const RefPtr<SpanBase>& b);
-    static RefPtr<NG::SpanItem> GetDefaultSpanItem(const std::string& text);
-    static RefPtr<SpanBase> GetDefaultSpan(SpanType type);
-    void AddSpecialSpan(const RefPtr<SpanBase>& span, SpanType type, int32_t start);
-    int32_t GetStepsByPosition(int32_t pos);
-    void UpdateSpansWithOffset(int32_t start, int32_t offset);
-    void UpdateSpanMapWithOffset(int32_t start, int32_t offset);
-    void UpdateSpanBaseWithOffset(RefPtr<SpanBase>& span, int32_t start, int32_t offset);
-    void RemoveSpecialSpan(int32_t start, int32_t end, SpanType type);
-    // For the scene after image remove
-    bool CheckRange(const RefPtr<SpanBase>& spanBase) const;
-    static std::wstring GetWideStringSubstr(const std::wstring& content, int32_t start);
-    static std::wstring GetWideStringSubstr(const std::wstring& content, int32_t start, int32_t length);
-    std::list<RefPtr<NG::SpanItem>>::iterator SplitSpansAndForward(std::list<RefPtr<NG::SpanItem>>::iterator& it);
-    RefPtr<NG::ImageSpanItem> MakeImageSpanItem(const RefPtr<ImageSpan>& imageSpan);
-    RefPtr<NG::CustomSpanItem> MakeCustomSpanItem(const RefPtr<CustomSpan>& customSpan);
-    void GetSpecialTypesVector(std::list<int32_t>& indexList, int32_t start, int32_t length);
-    void GetNormalTypesVector(std::list<std::pair<int32_t, int32_t>>& indexList, int32_t start, int32_t length);
-    bool ContainSpecialNode(int32_t start, int32_t length);
-    bool IsSpecialNode(RefPtr<SpanBase> span);
+  explicit SpanString(const std::string &text);
+  explicit SpanString(const ImageSpanOptions &options);
+  explicit SpanString(RefPtr<CustomSpan> &span);
+  ~SpanString() override;
+  const std::string &GetString() const;
+  std::wstring GetWideString();
+  int32_t GetLength() const;
+  void SetString(const std::string &text);
+  void SetSpanItems(const std::list<RefPtr<NG::SpanItem>> &&spanItems);
+  void SetSpanMap(
+      std::unordered_map<SpanType, std::list<RefPtr<SpanBase>>> &&spansMap);
+  const std::unordered_map<SpanType, std::list<RefPtr<SpanBase>>> &
+  GetSpansMap() const;
+  bool IsEqualToSpanString(const RefPtr<SpanString> &other) const;
+  RefPtr<SpanString> GetSubSpanString(int32_t start, int32_t length) const;
+  std::vector<RefPtr<SpanBase>> GetSpans(int32_t start, int32_t length) const;
+  std::vector<RefPtr<SpanBase>> GetSpans(int32_t start, int32_t length,
+                                         SpanType spanType) const;
+  bool operator==(const SpanString &other) const;
+  std::list<RefPtr<NG::SpanItem>> GetSpanItems() const;
+  void AddSpan(const RefPtr<SpanBase> &span);
+  void RemoveSpan(int32_t start, int32_t length, SpanType key);
+  bool CheckRange(int32_t start, int32_t length,
+                  bool allowLengthZero = false) const;
+  void BindWithSpans(const std::vector<RefPtr<SpanBase>> &spans);
+  bool EncodeTlv(std::vector<uint8_t> &buff);
+  static RefPtr<SpanString> DecodeTlv(std::vector<uint8_t> &buff);
+  static void DecodeSpanItemList(std::vector<uint8_t> &buff, int32_t &cursor,
+                                 RefPtr<SpanString> &spanStr);
+  void ClearSpans();
+  void AppendSpanItem(const RefPtr<NG::SpanItem> &spanItem);
+  void ChangeStartAndEndToCorrectNum(int32_t &start, int32_t &end);
+  void ChangeStartToCorrectNum(int32_t &start);
+  void ChangeEndToCorrectNum(int32_t &end);
 
-    std::string text_;
-    std::unordered_map<SpanType, std::list<RefPtr<SpanBase>>> spansMap_;
-    std::list<RefPtr<NG::SpanItem>> spans_;
+protected:
+  RefPtr<SpanBase> GetSpan(int32_t start, int32_t length,
+                           SpanType spanType) const;
+  std::list<RefPtr<SpanBase>>
+  GetSubSpanList(int32_t start, int32_t length,
+                 const std::list<RefPtr<SpanBase>> &spans) const;
+  void MergeIntervals(std::list<RefPtr<SpanBase>> &spans);
+  void SplitInterval(std::list<RefPtr<SpanBase>> &spans,
+                     std::pair<int32_t, int32_t> interval);
+  void ApplyToSpans(const RefPtr<SpanBase> &span,
+                    std::pair<int32_t, int32_t> interval,
+                    SpanOperation operation);
+  void SortSpans(std::list<RefPtr<SpanBase>> &spans);
+  bool CanMerge(const RefPtr<SpanBase> &a, const RefPtr<SpanBase> &b);
+  static RefPtr<NG::SpanItem> GetDefaultSpanItem(const std::string &text);
+  static RefPtr<SpanBase> GetDefaultSpan(SpanType type);
+  void AddSpecialSpan(const RefPtr<SpanBase> &span, SpanType type,
+                      int32_t start);
+  int32_t GetStepsByPosition(int32_t pos);
+  void UpdateSpansWithOffset(int32_t start, int32_t offset);
+  void UpdateSpanMapWithOffset(int32_t start, int32_t offset);
+  void UpdateSpanBaseWithOffset(RefPtr<SpanBase> &span, int32_t start,
+                                int32_t offset);
+  void RemoveSpecialSpan(int32_t start, int32_t end, SpanType type);
+  // For the scene after image remove
+  bool CheckRange(const RefPtr<SpanBase> &spanBase) const;
+  static std::wstring GetWideStringSubstr(const std::wstring &content,
+                                          int32_t start);
+  static std::wstring GetWideStringSubstr(const std::wstring &content,
+                                          int32_t start, int32_t length);
+  std::list<RefPtr<NG::SpanItem>>::iterator
+  SplitSpansAndForward(std::list<RefPtr<NG::SpanItem>>::iterator &it);
+  RefPtr<NG::ImageSpanItem>
+  MakeImageSpanItem(const RefPtr<ImageSpan> &imageSpan);
+  RefPtr<NG::CustomSpanItem>
+  MakeCustomSpanItem(const RefPtr<CustomSpan> &customSpan);
+  void GetSpecialTypesVector(std::list<int32_t> &indexList, int32_t start,
+                             int32_t length);
+  void GetNormalTypesVector(std::list<std::pair<int32_t, int32_t>> &indexList,
+                            int32_t start, int32_t length);
+  bool ContainSpecialNode(int32_t start, int32_t length);
+  bool IsSpecialNode(RefPtr<SpanBase> span);
+
+  std::string text_;
+  std::unordered_map<SpanType, std::list<RefPtr<SpanBase>>> spansMap_;
+  std::list<RefPtr<NG::SpanItem>> spans_;
 };
 } // namespace OHOS::Ace
 

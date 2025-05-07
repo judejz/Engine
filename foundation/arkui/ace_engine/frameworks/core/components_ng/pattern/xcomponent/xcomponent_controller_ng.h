@@ -24,48 +24,51 @@ class XComponentPattern;
 
 class XComponentControllerNG : public OHOS::Ace::InnerXComponentController {
 public:
-    XComponentControllerNG() = default;
-    ~XComponentControllerNG() override = default;
+  XComponentControllerNG() = default;
+  ~XComponentControllerNG() override = default;
 
-    XComponentControllerErrorCode GetGlobalPosition(float& offsetX, float& offsetY) override;
+  XComponentControllerErrorCode GetGlobalPosition(float &offsetX,
+                                                  float &offsetY) override;
 
-    XComponentControllerErrorCode GetSize(float& width, float& height) override;
+  XComponentControllerErrorCode GetSize(float &width, float &height) override;
 
-    XComponentControllerErrorCode SetExtController(std::shared_ptr<XComponentController> xcomponentController) override;
+  XComponentControllerErrorCode SetExtController(
+      std::shared_ptr<XComponentController> xcomponentController) override;
 
-    XComponentControllerErrorCode ResetExtController(
-        std::shared_ptr<XComponentController> xcomponentController) override;
+  XComponentControllerErrorCode ResetExtController(
+      std::shared_ptr<XComponentController> xcomponentController) override;
 
-    void SetIdealSurfaceWidth(float surfaceWidth) override;
+  void SetIdealSurfaceWidth(float surfaceWidth) override;
 
-    void SetIdealSurfaceHeight(float surfaceHeight) override;
+  void SetIdealSurfaceHeight(float surfaceHeight) override;
 
-    void SetIdealSurfaceOffsetX(float offsetX) override;
+  void SetIdealSurfaceOffsetX(float offsetX) override;
 
-    void SetIdealSurfaceOffsetY(float offsetY) override;
+  void SetIdealSurfaceOffsetY(float offsetY) override;
 
-    void ClearIdealSurfaceOffset(bool isXAxis) override;
+  void ClearIdealSurfaceOffset(bool isXAxis) override;
 
-    void UpdateSurfaceBounds() override;
+  void UpdateSurfaceBounds() override;
 
-    void GetSurfaceSize(float& surfaceWidth, float& surfaceHeight) override;
+  void GetSurfaceSize(float &surfaceWidth, float &surfaceHeight) override;
 
-    void GetLocalLocation(float& offsetX, float& offsetY) override;
+  void GetLocalLocation(float &offsetX, float &offsetY) override;
 
-    void SetPattern(const RefPtr<XComponentPattern>& pattern);
+  void SetPattern(const RefPtr<XComponentPattern> &pattern);
 
-    RefPtr<XComponentPattern> GetPattern();
+  RefPtr<XComponentPattern> GetPattern();
 
-    void StartImageAnalyzer(void* config, OnAnalyzedCallback& onAnalyzed) override;
+  void StartImageAnalyzer(void *config,
+                          OnAnalyzedCallback &onAnalyzed) override;
 
-    void StopImageAnalyzer() override;
+  void StopImageAnalyzer() override;
 
-    void SetSurfaceRotation(bool isLock) override;
+  void SetSurfaceRotation(bool isLock) override;
 
-    bool GetSurfaceRotation() override;
+  bool GetSurfaceRotation() override;
 
 private:
-    WeakPtr<XComponentPattern> pattern_;
+  WeakPtr<XComponentPattern> pattern_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_XCOMPONENT_XCOMPONENT_CONTROLLER_NG_H

@@ -46,183 +46,198 @@ ToastComponent::~ToastComponent() = default;
 
 static std::atomic<int32_t> g_toastId(1);
 
-int32_t ToastComponent::GenerateNextToastId()
-{
-    return g_toastId.fetch_add(1, std::memory_order_relaxed);
+int32_t ToastComponent::GenerateNextToastId() {
+  return g_toastId.fetch_add(1, std::memory_order_relaxed);
 }
 
-void ToastComponent::InitToastAnimation()
-{
-    if (NearZero(toastDurationTime_)) {
-        return;
-    }
-    float midFrameTime = TOAST_ANIMATION_TIME / toastDurationTime_;
-    float stopFrameTime = END_FRAME_TIME - TOAST_ANIMATION_TIME / toastDurationTime_;
-    auto opacityKeyframeStart = AceType::MakeRefPtr<Keyframe<float>>(START_FRAME_TIME, START_FRAME_OPACITY);
-    auto opacityKeyframeMid = AceType::MakeRefPtr<Keyframe<float>>(midFrameTime, MID_FRAME_OPACITY);
-    opacityKeyframeMid->SetCurve(Curves::FRICTION);
-    auto opacityKeyframeStop = AceType::MakeRefPtr<Keyframe<float>>(stopFrameTime, MID_FRAME_OPACITY);
-    opacityKeyframeStop->SetCurve(Curves::LINEAR);
-    auto opacityKeyframeEnd = AceType::MakeRefPtr<Keyframe<float>>(END_FRAME_TIME, END_FRAME_OPACITY);
-    opacityKeyframeEnd->SetCurve(Curves::FRICTION);
-    auto opacityAnimation = AceType::MakeRefPtr<KeyframeAnimation<float>>();
-    opacityAnimation->AddKeyframe(opacityKeyframeStart);
-    opacityAnimation->AddKeyframe(opacityKeyframeMid);
-    opacityAnimation->AddKeyframe(opacityKeyframeStop);
-    opacityAnimation->AddKeyframe(opacityKeyframeEnd);
-    tweenOption_.SetOpacityAnimation(opacityAnimation);
-    tweenOption_.SetDuration(toastDurationTime_);
-    tweenOption_.SetFillMode(FillMode::FORWARDS);
+void ToastComponent::InitToastAnimation() {
+  if (NearZero(toastDurationTime_)) {
+    return;
+  }
+  float midFrameTime = TOAST_ANIMATION_TIME / toastDurationTime_;
+  float stopFrameTime =
+      END_FRAME_TIME - TOAST_ANIMATION_TIME / toastDurationTime_;
+  auto opacityKeyframeStart = AceType::MakeRefPtr<Keyframe<float>>(
+      START_FRAME_TIME, START_FRAME_OPACITY);
+  auto opacityKeyframeMid =
+      AceType::MakeRefPtr<Keyframe<float>>(midFrameTime, MID_FRAME_OPACITY);
+  opacityKeyframeMid->SetCurve(Curves::FRICTION);
+  auto opacityKeyframeStop =
+      AceType::MakeRefPtr<Keyframe<float>>(stopFrameTime, MID_FRAME_OPACITY);
+  opacityKeyframeStop->SetCurve(Curves::LINEAR);
+  auto opacityKeyframeEnd =
+      AceType::MakeRefPtr<Keyframe<float>>(END_FRAME_TIME, END_FRAME_OPACITY);
+  opacityKeyframeEnd->SetCurve(Curves::FRICTION);
+  auto opacityAnimation = AceType::MakeRefPtr<KeyframeAnimation<float>>();
+  opacityAnimation->AddKeyframe(opacityKeyframeStart);
+  opacityAnimation->AddKeyframe(opacityKeyframeMid);
+  opacityAnimation->AddKeyframe(opacityKeyframeStop);
+  opacityAnimation->AddKeyframe(opacityKeyframeEnd);
+  tweenOption_.SetOpacityAnimation(opacityAnimation);
+  tweenOption_.SetDuration(toastDurationTime_);
+  tweenOption_.SetFillMode(FillMode::FORWARDS);
 }
 
-void ToastComponent::BuildToastContent(const RefPtr<TextComponent>& text, const RefPtr<ToastTheme>& toastTheme)
-{
-    if (!text || !toastTheme) {
-        return;
-    }
-    TextStyle toastTextStyle = toastTheme->GetTextStyle();
-    auto deviceType = SystemProperties::GetDeviceType();
+void ToastComponent::BuildToastContent(const RefPtr<TextComponent> &text,
+                                       const RefPtr<ToastTheme> &toastTheme) {
+  if (!text || !toastTheme) {
+    return;
+  }
+  TextStyle toastTextStyle = toastTheme->GetTextStyle();
+  auto deviceType = SystemProperties::GetDeviceType();
 #ifdef OHOS_PLATFORM
-    toastTextStyle.SetTextAlign(TextAlign::CENTER);
+  toastTextStyle.SetTextAlign(TextAlign::CENTER);
 #endif
-    if (deviceType == DeviceType::WATCH) {
-        toastTextStyle.SetAdaptTextSize(toastTextStyle.GetFontSize(), toastTheme->GetMinFontSize());
-        toastTextStyle.SetMaxLines(toastTheme->GetTextMaxLines());
-        toastTextStyle.SetTextOverflow(TextOverflow::ELLIPSIS);
-        toastTextStyle.SetTextAlign(TextAlign::CENTER);
-    }
-    toastTextStyle.SetTextAlign(TextAlign::START);
-    text->SetTextStyle(toastTextStyle);
+  if (deviceType == DeviceType::WATCH) {
+    toastTextStyle.SetAdaptTextSize(toastTextStyle.GetFontSize(),
+                                    toastTheme->GetMinFontSize());
+    toastTextStyle.SetMaxLines(toastTheme->GetTextMaxLines());
+    toastTextStyle.SetTextOverflow(TextOverflow::ELLIPSIS);
+    toastTextStyle.SetTextAlign(TextAlign::CENTER);
+  }
+  toastTextStyle.SetTextAlign(TextAlign::START);
+  text->SetTextStyle(toastTextStyle);
 }
 
-void ToastComponent::BuildPackageBox(const RefPtr<PipelineContext>& context, const RefPtr<BoxComponent>& box,
-    const RefPtr<TextComponent>& text, const RefPtr<ToastTheme>& toastTheme)
-{
-    if (!context || !box || !text || !toastTheme) {
-        return;
+void ToastComponent::BuildPackageBox(const RefPtr<PipelineContext> &context,
+                                     const RefPtr<BoxComponent> &box,
+                                     const RefPtr<TextComponent> &text,
+                                     const RefPtr<ToastTheme> &toastTheme) {
+  if (!context || !box || !text || !toastTheme) {
+    return;
+  }
+  // create base box for background of toast
+  RefPtr<BoxComponent> baseBox = AceType::MakeRefPtr<BoxComponent>();
+  // baseBox set back decoration
+  RefPtr<Decoration> backDecoration = AceType::MakeRefPtr<Decoration>();
+  backDecoration->SetBackgroundColor(toastTheme->GetBackgroundColor());
+  backDecoration->AddShadow(ShadowConfig::DefaultShadowL);
+  Border border;
+  border.SetBorderRadius(toastTheme->GetRadius());
+  backDecoration->SetBorder(border);
+  baseBox->SetBackDecoration(backDecoration);
+  // baseBox set padding
+  baseBox->SetPadding(toastTheme->GetPadding());
+  auto deviceType = SystemProperties::GetDeviceType();
+  if (deviceType == DeviceType::WATCH) {
+    // baseBox set constraints
+    LayoutParam constraints;
+    constraints.SetMinSize(
+        Size(context->NormalizeToPx(toastTheme->GetMinWidth()),
+             context->NormalizeToPx(toastTheme->GetMinHeight())));
+    constraints.SetMaxSize(Size(Size::INFINITE_SIZE, Size::INFINITE_SIZE));
+    baseBox->SetConstraints(constraints);
+  } else {
+    auto gridColumnInfo =
+        GridSystemManager::GetInstance().GetInfoByType(GridColumnType::TOAST);
+    auto parent = gridColumnInfo->GetParent();
+    if (parent) {
+      parent->BuildColumnWidth();
     }
-    // create base box for background of toast
-    RefPtr<BoxComponent> baseBox = AceType::MakeRefPtr<BoxComponent>();
-    // baseBox set back decoration
-    RefPtr<Decoration> backDecoration = AceType::MakeRefPtr<Decoration>();
-    backDecoration->SetBackgroundColor(toastTheme->GetBackgroundColor());
-    backDecoration->AddShadow(ShadowConfig::DefaultShadowL);
-    Border border;
-    border.SetBorderRadius(toastTheme->GetRadius());
-    backDecoration->SetBorder(border);
-    baseBox->SetBackDecoration(backDecoration);
-    // baseBox set padding
-    baseBox->SetPadding(toastTheme->GetPadding());
-    auto deviceType = SystemProperties::GetDeviceType();
-    if (deviceType == DeviceType::WATCH) {
-        // baseBox set constraints
-        LayoutParam constraints;
-        constraints.SetMinSize(Size(
-            context->NormalizeToPx(toastTheme->GetMinWidth()), context->NormalizeToPx(toastTheme->GetMinHeight())));
-        constraints.SetMaxSize(Size(Size::INFINITE_SIZE, Size::INFINITE_SIZE));
-        baseBox->SetConstraints(constraints);
-    } else {
-        auto gridColumnInfo = GridSystemManager::GetInstance().GetInfoByType(GridColumnType::TOAST);
-        auto parent = gridColumnInfo->GetParent();
-        if (parent) {
-            parent->BuildColumnWidth();
+    baseBox->SetGridLayoutInfo(gridColumnInfo);
+  }
+  // baseBox set child
+  if (deviceType == DeviceType::WATCH) {
+    baseBox->SetMargin(toastTheme->GetMarging());
+    baseBox->SetChild(text);
+  } else {
+    // Single line center alignment, multiple lines Left alignment.
+    std::list<RefPtr<Component>> rowChildren;
+    rowChildren.emplace_back(text);
+    RefPtr<RowComponent> row = AceType::MakeRefPtr<RowComponent>(
+        FlexAlign::CENTER, FlexAlign::CENTER, rowChildren);
+    row->SetMainAxisSize(MainAxisSize::MIN);
+    baseBox->SetAlignment(Alignment::CENTER);
+    baseBox->SetChild(row);
+  }
+
+  box->SetFlex(BoxFlex::FLEX_X);
+  box->SetChild(baseBox);
+}
+
+void ToastComponent::Show(const RefPtr<PipelineContext> &context,
+                          const std::string &message, int32_t duration,
+                          const std::string &bottom, bool isRightToLeft) {
+  if (!context) {
+    LOGE("fail to show toast due to context is null");
+    return;
+  }
+  auto stackElement = context->GetLastStack();
+  if (!stackElement) {
+    return;
+  }
+
+  auto themeManager = context->GetThemeManager();
+  if (!themeManager) {
+    return;
+  }
+  auto toastTheme = themeManager->GetTheme<ToastTheme>();
+  if (!toastTheme) {
+    return;
+  }
+
+  RefPtr<TextComponent> text = AceType::MakeRefPtr<TextComponent>(message);
+  text->SetTextDirection(
+      (isRightToLeft ? TextDirection::RTL : TextDirection::LTR));
+  BuildToastContent(text, toastTheme);
+  RefPtr<BoxComponent> box = AceType::MakeRefPtr<BoxComponent>();
+  BuildPackageBox(context, box, text, toastTheme);
+
+  int32_t toastId = GenerateNextToastId();
+  auto deviceType = SystemProperties::GetDeviceType();
+  int32_t barrierfreeDuration =
+      AceApplicationInfo::GetInstance().GetBarrierfreeDuration();
+  duration = duration > barrierfreeDuration ? duration : barrierfreeDuration;
+  // get toast animation playing time
+  toastDurationTime_ = duration;
+  Dimension bottomPosition = StringUtils::StringToDimensionWithThemeValue(
+      bottom, true, toastTheme->GetBottom());
+  RefPtr<TweenComponent> tween = AceType::MakeRefPtr<TweenComponent>(
+      TweenComponent::AllocTweenComponentId(), TOAST_TWEEN_NAME, box);
+  InitToastAnimation();
+  tween->SetTweenOption(tweenOption_);
+  tween->SetAnimationOperation(AnimationOperation::PLAY);
+  // to prevent flicking when play animation
+  tween->SetIsFirstFrameShow(false);
+
+  // prevent layer from clipping shadows
+  tween->SetShadow(ShadowConfig::DefaultShadowL);
+
+  if (deviceType == DeviceType::WATCH) {
+    // center alignment
+    std::list<RefPtr<Component>> alignChildren;
+    alignChildren.emplace_back(tween);
+    RefPtr<AlignComponent> align =
+        AceType::MakeRefPtr<AlignComponent>(alignChildren, Alignment::CENTER);
+    stackElement->PushToastComponent(align, toastId);
+  } else {
+    RefPtr<PositionedComponent> positioned =
+        AceType::MakeRefPtr<PositionedComponent>(tween);
+    positioned->SetBottom(GreatOrEqual(bottomPosition.Value(), 0.0)
+                              ? bottomPosition
+                              : toastTheme->GetBottom());
+    stackElement->PushToastComponent(positioned, toastId);
+  }
+
+  WeakPtr<StackElement> weak = stackElement;
+  context->GetTaskExecutor()->PostDelayedTask(
+      [weak, toastId, stopCallback = stopCallback_] {
+        auto ref = weak.Upgrade();
+        if (ref == nullptr) {
+          return;
         }
-        baseBox->SetGridLayoutInfo(gridColumnInfo);
-    }
-    // baseBox set child
-    if (deviceType == DeviceType::WATCH) {
-        baseBox->SetMargin(toastTheme->GetMarging());
-        baseBox->SetChild(text);
-    } else {
-        // Single line center alignment, multiple lines Left alignment.
-        std::list<RefPtr<Component>> rowChildren;
-        rowChildren.emplace_back(text);
-        RefPtr<RowComponent> row = AceType::MakeRefPtr<RowComponent>(FlexAlign::CENTER, FlexAlign::CENTER, rowChildren);
-        row->SetMainAxisSize(MainAxisSize::MIN);
-        baseBox->SetAlignment(Alignment::CENTER);
-        baseBox->SetChild(row);
-    }
-
-    box->SetFlex(BoxFlex::FLEX_X);
-    box->SetChild(baseBox);
+        ref->PopToastComponent(toastId);
+        if (stopCallback) {
+          LOGI("Animator stop callback.");
+          stopCallback();
+        }
+      },
+      TaskExecutor::TaskType::UI, duration, "ArkUIToastAnimatorStopCallback");
 }
 
-void ToastComponent::Show(const RefPtr<PipelineContext>& context, const std::string& message, int32_t duration,
-    const std::string& bottom, bool isRightToLeft)
-{
-    if (!context) {
-        LOGE("fail to show toast due to context is null");
-        return;
-    }
-    auto stackElement = context->GetLastStack();
-    if (!stackElement) {
-        return;
-    }
-
-    auto themeManager = context->GetThemeManager();
-    if (!themeManager) {
-        return;
-    }
-    auto toastTheme = themeManager->GetTheme<ToastTheme>();
-    if (!toastTheme) {
-        return;
-    }
-
-    RefPtr<TextComponent> text = AceType::MakeRefPtr<TextComponent>(message);
-    text->SetTextDirection((isRightToLeft ? TextDirection::RTL : TextDirection::LTR));
-    BuildToastContent(text, toastTheme);
-    RefPtr<BoxComponent> box = AceType::MakeRefPtr<BoxComponent>();
-    BuildPackageBox(context, box, text, toastTheme);
-
-    int32_t toastId = GenerateNextToastId();
-    auto deviceType = SystemProperties::GetDeviceType();
-    int32_t barrierfreeDuration = AceApplicationInfo::GetInstance().GetBarrierfreeDuration();
-    duration = duration > barrierfreeDuration ? duration : barrierfreeDuration;
-    // get toast animation playing time
-    toastDurationTime_ = duration;
-    Dimension bottomPosition = StringUtils::StringToDimensionWithThemeValue(bottom, true, toastTheme->GetBottom());
-    RefPtr<TweenComponent> tween =
-        AceType::MakeRefPtr<TweenComponent>(TweenComponent::AllocTweenComponentId(), TOAST_TWEEN_NAME, box);
-    InitToastAnimation();
-    tween->SetTweenOption(tweenOption_);
-    tween->SetAnimationOperation(AnimationOperation::PLAY);
-    // to prevent flicking when play animation
-    tween->SetIsFirstFrameShow(false);
-
-    // prevent layer from clipping shadows
-    tween->SetShadow(ShadowConfig::DefaultShadowL);
-
-    if (deviceType == DeviceType::WATCH) {
-        // center alignment
-        std::list<RefPtr<Component>> alignChildren;
-        alignChildren.emplace_back(tween);
-        RefPtr<AlignComponent> align = AceType::MakeRefPtr<AlignComponent>(alignChildren, Alignment::CENTER);
-        stackElement->PushToastComponent(align, toastId);
-    } else {
-        RefPtr<PositionedComponent> positioned = AceType::MakeRefPtr<PositionedComponent>(tween);
-        positioned->SetBottom(GreatOrEqual(bottomPosition.Value(), 0.0) ? bottomPosition : toastTheme->GetBottom());
-        stackElement->PushToastComponent(positioned, toastId);
-    }
-
-    WeakPtr<StackElement> weak = stackElement;
-    context->GetTaskExecutor()->PostDelayedTask(
-        [weak, toastId, stopCallback = stopCallback_] {
-            auto ref = weak.Upgrade();
-            if (ref == nullptr) {
-                return;
-            }
-            ref->PopToastComponent(toastId);
-            if (stopCallback) {
-                LOGI("Animator stop callback.");
-                stopCallback();
-            }
-        },
-        TaskExecutor::TaskType::UI, duration, "ArkUIToastAnimatorStopCallback");
-}
-
-void ToastComponent::SetToastStopListenerCallback(std::function<void()>&& stopCallback)
-{
-    stopCallback_ = std::move(stopCallback);
+void ToastComponent::SetToastStopListenerCallback(
+    std::function<void()> &&stopCallback) {
+  stopCallback_ = std::move(stopCallback);
 }
 
 } // namespace OHOS::Ace

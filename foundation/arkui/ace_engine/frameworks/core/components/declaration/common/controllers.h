@@ -25,23 +25,21 @@ namespace OHOS::Ace {
 using RequestFocusImpl = std::function<void(bool)>;
 
 class FocusableController : public virtual AceType {
-    DECLARE_ACE_TYPE(FocusableController, AceType);
+  DECLARE_ACE_TYPE(FocusableController, AceType);
 
 public:
-    void RequestFocus(bool flag) const
-    {
-        if (requestFocusImpl_) {
-            requestFocusImpl_(flag);
-        }
+  void RequestFocus(bool flag) const {
+    if (requestFocusImpl_) {
+      requestFocusImpl_(flag);
     }
+  }
 
-    void SetRequestFocusImpl(const RequestFocusImpl& requestFocusImpl)
-    {
-        requestFocusImpl_ = requestFocusImpl;
-    }
+  void SetRequestFocusImpl(const RequestFocusImpl &requestFocusImpl) {
+    requestFocusImpl_ = requestFocusImpl;
+  }
 
 private:
-    RequestFocusImpl requestFocusImpl_;
+  RequestFocusImpl requestFocusImpl_;
 };
 
 } // namespace OHOS::Ace

@@ -29,115 +29,123 @@ namespace OHOS::Ace {
 std::unique_ptr<BadgeModel> BadgeModel::instance_ = nullptr;
 std::mutex BadgeModel::mutex_;
 
-BadgeModel* BadgeModel::GetInstance()
-{
+BadgeModel *BadgeModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::BadgeModelNG());
+      instance_.reset(new NG::BadgeModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::BadgeModelNG());
-            } else {
-                instance_.reset(new Framework::BadgeModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::BadgeModelNG());
+      } else {
+        instance_.reset(new Framework::BadgeModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 } // namespace OHOS::Ace
-    
+
 namespace OHOS::Ace::NG {
-void BadgeModelNG::Create(BadgeParameters& badgeParameters)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    int32_t nodeId = (stack == nullptr ? 0 : stack->ClaimNodeId());
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::BADGE_ETS_TAG, nodeId);
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::BADGE_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<BadgePattern>(); });
-    ViewStackProcessor::GetInstance()->Push(frameNode);
+void BadgeModelNG::Create(BadgeParameters &badgeParameters) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  int32_t nodeId = (stack == nullptr ? 0 : stack->ClaimNodeId());
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::BADGE_ETS_TAG, nodeId);
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::BADGE_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<BadgePattern>();
+      });
+  ViewStackProcessor::GetInstance()->Push(frameNode);
 
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto badgeTheme = pipeline->GetTheme<BadgeTheme>();
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto badgeTheme = pipeline->GetTheme<BadgeTheme>();
 
-    auto layoutProperty = frameNode->GetLayoutProperty<BadgeLayoutProperty>();
-    layoutProperty->SetIsDefault(isDefaultFontSize_, isDefaultBadgeSize_);
-    
-    if (badgeParameters.badgeValue.has_value()) {
-        layoutProperty->UpdateBadgeValue(badgeParameters.badgeValue.value());
-    }
-    if (badgeParameters.badgeCount.has_value()) {
-        layoutProperty->UpdateBadgeCount(badgeParameters.badgeCount.value());
-    }
-    if (badgeParameters.badgeMaxCount.has_value()) {
-        layoutProperty->UpdateBadgeMaxCount(badgeParameters.badgeMaxCount.value());
-    } else {
-        layoutProperty->UpdateBadgeMaxCount(badgeTheme->GetMaxCount());
-    }
+  auto layoutProperty = frameNode->GetLayoutProperty<BadgeLayoutProperty>();
+  layoutProperty->SetIsDefault(isDefaultFontSize_, isDefaultBadgeSize_);
 
-    if (badgeParameters.badgePosition.has_value()) {
-        auto badgePosition = static_cast<BadgePosition>(badgeParameters.badgePosition.value());
-        layoutProperty->UpdateBadgePosition(badgePosition);
-    } else {
-        layoutProperty->UpdateBadgePosition(badgeTheme->GetBadgePosition());
-    }
-    if (badgeParameters.badgePositionX.has_value()) {
-        layoutProperty->UpdateBadgePositionX(badgeParameters.badgePositionX.value());
-    } else {
-        layoutProperty->UpdateBadgePositionX(badgeTheme->GetBadgePositionX());
-    }
-    if (badgeParameters.badgePositionY.has_value()) {
-        layoutProperty->UpdateBadgePositionY(badgeParameters.badgePositionY.value());
-    } else {
-        layoutProperty->UpdateBadgePositionY(badgeTheme->GetBadgePositionY());
-    }
-    if (badgeParameters.isPositionXy.has_value()) {
-        layoutProperty->UpdateIsPositionXy(badgeParameters.isPositionXy.value());
-    } else {
-        layoutProperty->UpdateIsPositionXy(badgeTheme->GetIsPositionXy());
-    }
-    UpdateBadgeStyle(badgeParameters, frameNode);
+  if (badgeParameters.badgeValue.has_value()) {
+    layoutProperty->UpdateBadgeValue(badgeParameters.badgeValue.value());
+  }
+  if (badgeParameters.badgeCount.has_value()) {
+    layoutProperty->UpdateBadgeCount(badgeParameters.badgeCount.value());
+  }
+  if (badgeParameters.badgeMaxCount.has_value()) {
+    layoutProperty->UpdateBadgeMaxCount(badgeParameters.badgeMaxCount.value());
+  } else {
+    layoutProperty->UpdateBadgeMaxCount(badgeTheme->GetMaxCount());
+  }
+
+  if (badgeParameters.badgePosition.has_value()) {
+    auto badgePosition =
+        static_cast<BadgePosition>(badgeParameters.badgePosition.value());
+    layoutProperty->UpdateBadgePosition(badgePosition);
+  } else {
+    layoutProperty->UpdateBadgePosition(badgeTheme->GetBadgePosition());
+  }
+  if (badgeParameters.badgePositionX.has_value()) {
+    layoutProperty->UpdateBadgePositionX(
+        badgeParameters.badgePositionX.value());
+  } else {
+    layoutProperty->UpdateBadgePositionX(badgeTheme->GetBadgePositionX());
+  }
+  if (badgeParameters.badgePositionY.has_value()) {
+    layoutProperty->UpdateBadgePositionY(
+        badgeParameters.badgePositionY.value());
+  } else {
+    layoutProperty->UpdateBadgePositionY(badgeTheme->GetBadgePositionY());
+  }
+  if (badgeParameters.isPositionXy.has_value()) {
+    layoutProperty->UpdateIsPositionXy(badgeParameters.isPositionXy.value());
+  } else {
+    layoutProperty->UpdateIsPositionXy(badgeTheme->GetIsPositionXy());
+  }
+  UpdateBadgeStyle(badgeParameters, frameNode);
 }
 
-void BadgeModelNG::UpdateBadgeStyle(BadgeParameters& badgeParameters, const RefPtr<FrameNode>& frameNode)
-{
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto badgeTheme = pipeline->GetTheme<BadgeTheme>();
-    auto layoutProperty = frameNode->GetLayoutProperty<BadgeLayoutProperty>();
-    if (badgeParameters.badgeColor.has_value()) {
-        layoutProperty->UpdateBadgeColor(badgeParameters.badgeColor.value());
-    } else {
-        layoutProperty->UpdateBadgeColor(badgeTheme->GetBadgeColor());
-    }
-    if (badgeParameters.badgeTextColor.has_value()) {
-        layoutProperty->UpdateBadgeTextColor(badgeParameters.badgeTextColor.value());
-    } else {
-        layoutProperty->UpdateBadgeTextColor(badgeTheme->GetBadgeTextColor());
-    }
-    if (badgeParameters.badgeFontSize.has_value()) {
-        layoutProperty->UpdateBadgeFontSize(badgeParameters.badgeFontSize.value());
-    }
-    if (badgeParameters.badgeCircleSize.has_value()) {
-        layoutProperty->UpdateBadgeCircleSize(badgeParameters.badgeCircleSize.value());
-    }
-    if (badgeParameters.badgeBorderColor.has_value()) {
-        layoutProperty->UpdateBadgeBorderColor(badgeParameters.badgeBorderColor.value());
-    } else {
-        layoutProperty->UpdateBadgeBorderColor(badgeTheme->GetBadgeBorderColor());
-    }
-    if (badgeParameters.badgeBorderWidth.has_value()) {
-        layoutProperty->UpdateBadgeBorderWidth(badgeParameters.badgeBorderWidth.value());
-    } else {
-        layoutProperty->UpdateBadgeBorderWidth(badgeTheme->GetBadgeBorderWidth());
-    }
-    if (badgeParameters.badgeFontWeight.has_value()) {
-        layoutProperty->UpdateBadgeFontWeight(badgeParameters.badgeFontWeight.value());
-    } else {
-        layoutProperty->UpdateBadgeFontWeight(FontWeight::NORMAL);
-    }
+void BadgeModelNG::UpdateBadgeStyle(BadgeParameters &badgeParameters,
+                                    const RefPtr<FrameNode> &frameNode) {
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto badgeTheme = pipeline->GetTheme<BadgeTheme>();
+  auto layoutProperty = frameNode->GetLayoutProperty<BadgeLayoutProperty>();
+  if (badgeParameters.badgeColor.has_value()) {
+    layoutProperty->UpdateBadgeColor(badgeParameters.badgeColor.value());
+  } else {
+    layoutProperty->UpdateBadgeColor(badgeTheme->GetBadgeColor());
+  }
+  if (badgeParameters.badgeTextColor.has_value()) {
+    layoutProperty->UpdateBadgeTextColor(
+        badgeParameters.badgeTextColor.value());
+  } else {
+    layoutProperty->UpdateBadgeTextColor(badgeTheme->GetBadgeTextColor());
+  }
+  if (badgeParameters.badgeFontSize.has_value()) {
+    layoutProperty->UpdateBadgeFontSize(badgeParameters.badgeFontSize.value());
+  }
+  if (badgeParameters.badgeCircleSize.has_value()) {
+    layoutProperty->UpdateBadgeCircleSize(
+        badgeParameters.badgeCircleSize.value());
+  }
+  if (badgeParameters.badgeBorderColor.has_value()) {
+    layoutProperty->UpdateBadgeBorderColor(
+        badgeParameters.badgeBorderColor.value());
+  } else {
+    layoutProperty->UpdateBadgeBorderColor(badgeTheme->GetBadgeBorderColor());
+  }
+  if (badgeParameters.badgeBorderWidth.has_value()) {
+    layoutProperty->UpdateBadgeBorderWidth(
+        badgeParameters.badgeBorderWidth.value());
+  } else {
+    layoutProperty->UpdateBadgeBorderWidth(badgeTheme->GetBadgeBorderWidth());
+  }
+  if (badgeParameters.badgeFontWeight.has_value()) {
+    layoutProperty->UpdateBadgeFontWeight(
+        badgeParameters.badgeFontWeight.value());
+  } else {
+    layoutProperty->UpdateBadgeFontWeight(FontWeight::NORMAL);
+  }
 }
 } // namespace OHOS::Ace::NG

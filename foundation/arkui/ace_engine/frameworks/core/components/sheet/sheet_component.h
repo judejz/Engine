@@ -16,24 +16,24 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SHEET_COMPONENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SHEET_COMPONENT_H
 
+#include "core/components/flex/flex_component.h"
+#include "core/components/sheet/sheet_element.h"
 #include "core/pipeline/base/component_group.h"
 #include "core/pipeline/base/element.h"
 #include "core/pipeline/base/render_node.h"
-#include "core/components/flex/flex_component.h"
-#include "core/components/sheet/sheet_element.h"
 
 namespace OHOS::Ace {
 
 class ACE_EXPORT SheetComponent : public ColumnComponent {
-    DECLARE_ACE_TYPE(SheetComponent, ColumnComponent);
+  DECLARE_ACE_TYPE(SheetComponent, ColumnComponent);
 
 public:
-    SheetComponent(FlexAlign mainAxisAlign, FlexAlign crossAxisAlign, const std::list<RefPtr<Component>>& children)
-        : ColumnComponent(mainAxisAlign, crossAxisAlign, children)
-    {}
-    ~SheetComponent() override = default;
+  SheetComponent(FlexAlign mainAxisAlign, FlexAlign crossAxisAlign,
+                 const std::list<RefPtr<Component>> &children)
+      : ColumnComponent(mainAxisAlign, crossAxisAlign, children) {}
+  ~SheetComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 };
 
 } // namespace OHOS::Ace

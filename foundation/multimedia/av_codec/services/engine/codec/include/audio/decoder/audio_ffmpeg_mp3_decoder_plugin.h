@@ -22,32 +22,34 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-class AudioFFMpegMp3DecoderPlugin : public AudioBaseCodec::CodecRegister<AudioFFMpegMp3DecoderPlugin> {
+class AudioFFMpegMp3DecoderPlugin
+    : public AudioBaseCodec::CodecRegister<AudioFFMpegMp3DecoderPlugin> {
 public:
-    AudioFFMpegMp3DecoderPlugin();
-    ~AudioFFMpegMp3DecoderPlugin() override;
+  AudioFFMpegMp3DecoderPlugin();
+  ~AudioFFMpegMp3DecoderPlugin() override;
 
-    int32_t Init(const Format &format) override;
-    int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer) override;
-    int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer) override;
-    int32_t Reset() override;
-    int32_t Release() override;
-    int32_t Flush() override;
-    int32_t GetInputBufferSize() const override;
-    int32_t GetOutputBufferSize() const override;
-    Format GetFormat() const noexcept override;
-    std::string_view GetCodecType() const noexcept override;
+  int32_t Init(const Format &format) override;
+  int32_t
+  ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer) override;
+  int32_t
+  ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer) override;
+  int32_t Reset() override;
+  int32_t Release() override;
+  int32_t Flush() override;
+  int32_t GetInputBufferSize() const override;
+  int32_t GetOutputBufferSize() const override;
+  Format GetFormat() const noexcept override;
+  std::string_view GetCodecType() const noexcept override;
 
-    const static std::string Identify()
-    {
-        return std::string(AVCodecCodecName::AUDIO_DECODER_MP3_NAME);
-    }
+  const static std::string Identify() {
+    return std::string(AVCodecCodecName::AUDIO_DECODER_MP3_NAME);
+  }
 
 private:
-    int32_t Checkinit(const Format &format);
-    int channels;
-    int sampleRate;
-    std::unique_ptr<AudioFfmpegDecoderPlugin> basePlugin;
+  int32_t Checkinit(const Format &format);
+  int channels;
+  int sampleRate;
+  std::unique_ptr<AudioFfmpegDecoderPlugin> basePlugin;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

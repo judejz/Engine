@@ -27,84 +27,78 @@ using AnimationStopCallback = std::function<void()>;
 using AnimationCallback = std::function<void(double)>;
 
 class StepperAnimation : public AceType {
-    DECLARE_ACE_TYPE(StepperAnimation, AceType);
+  DECLARE_ACE_TYPE(StepperAnimation, AceType);
 
 public:
-    StepperAnimation(const WeakPtr<PipelineContext>& context, double start, double end, int delay,
-        int duration, const RefPtr<Curve>& curve, const AnimationCallback& callback);
-    ~StepperAnimation() override = default;
-    void Play();
-    void Stop();
+  StepperAnimation(const WeakPtr<PipelineContext> &context, double start,
+                   double end, int delay, int duration,
+                   const RefPtr<Curve> &curve,
+                   const AnimationCallback &callback);
+  ~StepperAnimation() override = default;
+  void Play();
+  void Stop();
 
-    void AddStopListenerCallback(const AnimationStopCallback& callBack)
-    {
-        if (controller_) {
-            controller_->AddStopListener(callBack);
-        }
+  void AddStopListenerCallback(const AnimationStopCallback &callBack) {
+    if (controller_) {
+      controller_->AddStopListener(callBack);
     }
+  }
 
-    void ClearStopListenerCallback()
-    {
-        if (controller_) {
-            controller_->ClearStopListeners();
-        }
+  void ClearStopListenerCallback() {
+    if (controller_) {
+      controller_->ClearStopListeners();
     }
+  }
 
 private:
-    double start_ = 0.0;
-    double end_ = 0.0;
-    int delay_ = 0;
-    int duration_ = 0;
-    WeakPtr<PipelineContext> context_;
-    RefPtr<Curve> curve_;
-    AnimationCallback callback_;
-    RefPtr<CurveAnimation<double>> animation_;
-    RefPtr<Animator> controller_;
+  double start_ = 0.0;
+  double end_ = 0.0;
+  int delay_ = 0;
+  int duration_ = 0;
+  WeakPtr<PipelineContext> context_;
+  RefPtr<Curve> curve_;
+  AnimationCallback callback_;
+  RefPtr<CurveAnimation<double>> animation_;
+  RefPtr<Animator> controller_;
 };
 
 class StepperAnimationController : public AceType {
-    DECLARE_ACE_TYPE(StepperAnimationController, AceType);
+  DECLARE_ACE_TYPE(StepperAnimationController, AceType);
 
 public:
-    explicit StepperAnimationController(const WeakPtr<PipelineContext>& context) : context_(context) {}
-    ~StepperAnimationController() override = default;
+  explicit StepperAnimationController(const WeakPtr<PipelineContext> &context)
+      : context_(context) {}
+  ~StepperAnimationController() override = default;
 
-    void SetAnimationStopCallback(const AnimationStopCallback& callback)
-    {
-        animationStopCallback_ = callback;
-    }
+  void SetAnimationStopCallback(const AnimationStopCallback &callback) {
+    animationStopCallback_ = callback;
+  }
 
-    void SetRenderStepper(const WeakPtr<RenderNode>& node)
-    {
-        stepper_ = node;
-    }
+  void SetRenderStepper(const WeakPtr<RenderNode> &node) { stepper_ = node; }
 
-    const WeakPtr<RenderNode>& GetRenderStepper() const
-    {
-        return stepper_;
-    }
+  const WeakPtr<RenderNode> &GetRenderStepper() const { return stepper_; }
 
-    void PlayStepperToAnimation(int32_t fromIndex, int32_t toIndex, bool reverse);
+  void PlayStepperToAnimation(int32_t fromIndex, int32_t toIndex, bool reverse);
 
 private:
-    void CreateAnimation();
-    void CreateOpacityAnimation();
-    void CreateTranslateAnimation();
-    void PlayNextAnimation();
-    void StopNextAnimation();
-    void PlayBackAnimation();
-    void StopBackAnimation();
+  void CreateAnimation();
+  void CreateOpacityAnimation();
+  void CreateTranslateAnimation();
+  void PlayNextAnimation();
+  void StopNextAnimation();
+  void PlayBackAnimation();
+  void StopBackAnimation();
 
-    RefPtr<StepperAnimation> fromIndexOpacityAnimation_;
-    RefPtr<StepperAnimation> toIndexOpacityAnimation_;
-    RefPtr<StepperAnimation> fromIndexTranslateAnimationNext_;
-    RefPtr<StepperAnimation> toIndexTranslateAnimationNext_;
-    RefPtr<StepperAnimation> fromIndexTranslateAnimationBack_;
-    RefPtr<StepperAnimation> toIndexTranslateAnimationBack_;
-    WeakPtr<PipelineContext> context_;
-    WeakPtr<RenderNode> stepper_;
-    bool isAnimationCreated_ = false;
-    AnimationStopCallback animationStopCallback_;
+  RefPtr<StepperAnimation> fromIndexOpacityAnimation_;
+  RefPtr<StepperAnimation> toIndexOpacityAnimation_;
+  RefPtr<StepperAnimation> fromIndexTranslateAnimationNext_;
+  RefPtr<StepperAnimation> toIndexTranslateAnimationNext_;
+  RefPtr<StepperAnimation> fromIndexTranslateAnimationBack_;
+  RefPtr<StepperAnimation> toIndexTranslateAnimationBack_;
+  WeakPtr<PipelineContext> context_;
+  WeakPtr<RenderNode> stepper_;
+  bool isAnimationCreated_ = false;
+  AnimationStopCallback animationStopCallback_;
 };
 
 } // namespace OHOS::Ace

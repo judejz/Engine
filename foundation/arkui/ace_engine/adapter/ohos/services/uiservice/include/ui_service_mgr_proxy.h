@@ -27,26 +27,31 @@ namespace Ace {
  */
 class UIServiceMgrProxy : public IRemoteProxy<IUIServiceMgr> {
 public:
-    explicit UIServiceMgrProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IUIServiceMgr>(impl)
-    {}
-    ~UIServiceMgrProxy() override = default;
+  explicit UIServiceMgrProxy(const sptr<IRemoteObject> &impl)
+      : IRemoteProxy<IUIServiceMgr>(impl) {}
+  ~UIServiceMgrProxy() override = default;
 
-    int32_t RegisterCallBack(const AAFwk::Want& want, const sptr<IUIService>& uiService) override;
+  int32_t RegisterCallBack(const AAFwk::Want &want,
+                           const sptr<IUIService> &uiService) override;
 
-    int32_t UnregisterCallBack(const AAFwk::Want& want) override;
+  int32_t UnregisterCallBack(const AAFwk::Want &want) override;
 
-    int32_t Push(const AAFwk::Want& want, const std::string& name, const std::string& jsonPath,
-        const std::string& data, const std::string& extraData) override;
+  int32_t Push(const AAFwk::Want &want, const std::string &name,
+               const std::string &jsonPath, const std::string &data,
+               const std::string &extraData) override;
 
-    int32_t Request(const AAFwk::Want& want, const std::string& name, const std::string& data) override;
+  int32_t Request(const AAFwk::Want &want, const std::string &name,
+                  const std::string &data) override;
 
-    int32_t ReturnRequest(const AAFwk::Want& want, const std::string& source, const std::string& data,
-        const std::string& extraData) override;
+  int32_t ReturnRequest(const AAFwk::Want &want, const std::string &source,
+                        const std::string &data,
+                        const std::string &extraData) override;
+
 private:
-    static bool WriteInterfaceToken(MessageParcel& data);
+  static bool WriteInterfaceToken(MessageParcel &data);
 
-    static inline BrokerDelegator<UIServiceMgrProxy> delegator_;
+  static inline BrokerDelegator<UIServiceMgrProxy> delegator_;
 };
-}  // namespace Ace
-}  // namespace OHOS
-#endif  // OHOS_AAFWK_UI_SERVICE_MANAGER_PROXY_H
+} // namespace Ace
+} // namespace OHOS
+#endif // OHOS_AAFWK_UI_SERVICE_MANAGER_PROXY_H

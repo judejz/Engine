@@ -27,27 +27,22 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT TimePickerPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(TimePickerPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(TimePickerPaintMethod, NodePaintMethod)
 public:
-    TimePickerPaintMethod() = default;
-    ~TimePickerPaintMethod() override = default;
+  TimePickerPaintMethod() = default;
+  ~TimePickerPaintMethod() override = default;
 
-    CanvasDrawFunction GetForegroundDrawFunction(PaintWrapper* paintWrapper) override;
-    void PaintDisable(RSCanvas& canvas, double X, double Y);
+  CanvasDrawFunction
+  GetForegroundDrawFunction(PaintWrapper *paintWrapper) override;
+  void PaintDisable(RSCanvas &canvas, double X, double Y);
 
-    void SetEnabled(bool enabled)
-    {
-        enabled_ = enabled;
-    }
+  void SetEnabled(bool enabled) { enabled_ = enabled; }
 
-    void SetBackgroundColor(const Color& color)
-    {
-        backgroundColor_ = color;
-    }
+  void SetBackgroundColor(const Color &color) { backgroundColor_ = color; }
 
 private:
-    bool enabled_ = true;
-    Color backgroundColor_ = Color::WHITE;
+  bool enabled_ = true;
+  Color backgroundColor_ = Color::WHITE;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TIME_PICKER_TIME_PICKER_PAINT_METHOD_H

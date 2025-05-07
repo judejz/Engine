@@ -21,13 +21,14 @@
 namespace OHOS::Ace {
 
 class AlertDialogComponent : public DialogComponent {
-    DECLARE_ACE_TYPE(AlertDialogComponent, DialogComponent);
+  DECLARE_ACE_TYPE(AlertDialogComponent, DialogComponent);
 
 public:
-    void BuildChild(const RefPtr<ThemeManager>& themeManager) override;
+  void BuildChild(const RefPtr<ThemeManager> &themeManager) override;
 
 protected:
-    void BuildActions(const RefPtr<ThemeManager>& themeManager, const RefPtr<ColumnComponent>& column) override;
+  void BuildActions(const RefPtr<ThemeManager> &themeManager,
+                    const RefPtr<ColumnComponent> &column) override;
 };
 
 } // namespace OHOS::Ace

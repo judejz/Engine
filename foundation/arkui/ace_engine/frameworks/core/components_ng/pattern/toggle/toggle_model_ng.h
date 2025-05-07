@@ -22,68 +22,84 @@
 namespace OHOS::Ace::NG {
 
 class ToggleConfiguration : public CommonConfiguration {
-    public:
-        ToggleConfiguration(bool enabled, bool isOn)
-            : CommonConfiguration(enabled), isOn_(isOn)
-        {}
-        bool isOn_;
+public:
+  ToggleConfiguration(bool enabled, bool isOn)
+      : CommonConfiguration(enabled), isOn_(isOn) {}
+  bool isOn_;
 };
-using SwitchMakeCallback = std::function<RefPtr<FrameNode>(const ToggleConfiguration& toggleConfiguration)>;
+using SwitchMakeCallback = std::function<RefPtr<FrameNode>(
+    const ToggleConfiguration &toggleConfiguration)>;
 class ACE_EXPORT ToggleModelNG : public OHOS::Ace::ToggleModel {
 public:
-    void Create(ToggleType toggleType, bool isOn) override;
-    void SetSelectedColor(const std::optional<Color>& selectedColor) override;
-    void SetSwitchPointColor(const Color& switchPointColor) override;
-    void OnChange(ChangeEvent&& onChange) override;
-    void SetWidth(const Dimension& width) override;
-    void SetHeight(const Dimension& height) override;
-    void SetBackgroundColor(const Color& color, bool flag) override;
-    bool IsToggle() override;
-    void SetPadding(const NG::PaddingPropertyF& args, const NG::PaddingProperty& newArgs) override;
-    void OnChangeEvent(ChangeEvent&& onChangeEvent) override;
-    void SetResponseRegion(const std::vector<DimensionRect>& responseRegion) override;
-    void SetHoverEffect(HoverEffectType hoverEffect) override;
-    void Pop() override;
-    void SetPointRadius(const Dimension& switchPointRadius) override;
-    void ResetPointRadius() override;
-    void SetUnselectedColor(const Color& unselectedColor) override;
-    void SetTrackBorderRadius(const Dimension& borderRadius) override;
-    void ResetTrackBorderRadius() override;
-    static void SetPointRadius(FrameNode* frameNode, const Dimension& switchPointRadius);
-    static void ResetPointRadius(FrameNode* frameNode);
-    static void SetUnselectedColor(FrameNode* frameNode, const Color& unselectedColor);
-    static void SetTrackBorderRadius(FrameNode* frameNode, const Dimension& borderRadius);
-    static void ResetTrackBorderRadius(FrameNode* frameNode);
-    static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId, ToggleType toggleType, bool isOn);
-    static void SetSelectedColor(FrameNode* frameNode, const std::optional<Color>& selectedColor);
-    static void SetSwitchPointColor(FrameNode* frameNode, const Color& switchPointColor);
-    static void SetBackgroundColor(FrameNode* frameNode, const Color& color);
-    static void OnChange(FrameNode* frameNode, ChangeEvent&& onChange);
-    static void SetHeight(FrameNode* frameNode, const Dimension& height);
-    static void SetResponseRegion(FrameNode* frameNode, const std::vector<DimensionRect>& responseRegion);
-    static void SetPadding(FrameNode* frameNode, const NG::PaddingPropertyF& args, const NG::PaddingProperty& newArgs);
-    static void SetHoverEffect(FrameNode* frameNode, HoverEffectType hoverEffect);
-    static void SetSwitchIsOn(FrameNode* frameNode, bool isOn);
-    static void SetBuilderFunc(FrameNode* frameNode, NG::SwitchMakeCallback&& jsMake);
-    static void SetChangeValue(FrameNode* frameNode, bool value);
+  void Create(ToggleType toggleType, bool isOn) override;
+  void SetSelectedColor(const std::optional<Color> &selectedColor) override;
+  void SetSwitchPointColor(const Color &switchPointColor) override;
+  void OnChange(ChangeEvent &&onChange) override;
+  void SetWidth(const Dimension &width) override;
+  void SetHeight(const Dimension &height) override;
+  void SetBackgroundColor(const Color &color, bool flag) override;
+  bool IsToggle() override;
+  void SetPadding(const NG::PaddingPropertyF &args,
+                  const NG::PaddingProperty &newArgs) override;
+  void OnChangeEvent(ChangeEvent &&onChangeEvent) override;
+  void
+  SetResponseRegion(const std::vector<DimensionRect> &responseRegion) override;
+  void SetHoverEffect(HoverEffectType hoverEffect) override;
+  void Pop() override;
+  void SetPointRadius(const Dimension &switchPointRadius) override;
+  void ResetPointRadius() override;
+  void SetUnselectedColor(const Color &unselectedColor) override;
+  void SetTrackBorderRadius(const Dimension &borderRadius) override;
+  void ResetTrackBorderRadius() override;
+  static void SetPointRadius(FrameNode *frameNode,
+                             const Dimension &switchPointRadius);
+  static void ResetPointRadius(FrameNode *frameNode);
+  static void SetUnselectedColor(FrameNode *frameNode,
+                                 const Color &unselectedColor);
+  static void SetTrackBorderRadius(FrameNode *frameNode,
+                                   const Dimension &borderRadius);
+  static void ResetTrackBorderRadius(FrameNode *frameNode);
+  static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId,
+                                           ToggleType toggleType, bool isOn);
+  static void SetSelectedColor(FrameNode *frameNode,
+                               const std::optional<Color> &selectedColor);
+  static void SetSwitchPointColor(FrameNode *frameNode,
+                                  const Color &switchPointColor);
+  static void SetBackgroundColor(FrameNode *frameNode, const Color &color);
+  static void OnChange(FrameNode *frameNode, ChangeEvent &&onChange);
+  static void SetHeight(FrameNode *frameNode, const Dimension &height);
+  static void
+  SetResponseRegion(FrameNode *frameNode,
+                    const std::vector<DimensionRect> &responseRegion);
+  static void SetPadding(FrameNode *frameNode, const NG::PaddingPropertyF &args,
+                         const NG::PaddingProperty &newArgs);
+  static void SetHoverEffect(FrameNode *frameNode, HoverEffectType hoverEffect);
+  static void SetSwitchIsOn(FrameNode *frameNode, bool isOn);
+  static void SetBuilderFunc(FrameNode *frameNode,
+                             NG::SwitchMakeCallback &&jsMake);
+  static void SetChangeValue(FrameNode *frameNode, bool value);
 
-    static Color GetSelectedColor(FrameNode* frameNode);
-    static Color GetSwitchPointColor(FrameNode* frameNode);
-    static bool GetSwitchIsOn(FrameNode* frameNode);
-    static Color GetUnselectedColor(FrameNode* frameNode);
+  static Color GetSelectedColor(FrameNode *frameNode);
+  static Color GetSwitchPointColor(FrameNode *frameNode);
+  static bool GetSwitchIsOn(FrameNode *frameNode);
+  static Color GetUnselectedColor(FrameNode *frameNode);
 
 private:
-    static void ReCreateFrameNode(
-        const RefPtr<FrameNode>& childFrameNode, int32_t nodeId, ToggleType toggleType, bool isOn);
-    static RefPtr<FrameNode> CreateCheckboxFrameNode(int32_t nodeId, bool isOn);
-    static RefPtr<FrameNode> CreateSwitchFrameNode(int32_t nodeId, bool isOn);
-    static RefPtr<FrameNode> CreateButtonFrameNode(int32_t nodeId, bool isOn);
-    static void AddNewChild(const RefPtr<UINode>& parentFrame, int32_t nodeId, int32_t index);
-    static int32_t RemoveNode(const RefPtr<FrameNode>& childFrameNode, int32_t nodeId);
-    static void UpdateSwitchIsOn(const RefPtr<FrameNode>& frameNode, bool isOn);
-    static void UpdateCheckboxIsOn(const RefPtr<FrameNode>& frameNode, bool isOn);
-    static void UpdateToggleButtonIsOn(const RefPtr<FrameNode>& frameNode, bool isOn);
-    static void ReplaceAllChild(const RefPtr<FrameNode>& oldFrameNode);
+  static void ReCreateFrameNode(const RefPtr<FrameNode> &childFrameNode,
+                                int32_t nodeId, ToggleType toggleType,
+                                bool isOn);
+  static RefPtr<FrameNode> CreateCheckboxFrameNode(int32_t nodeId, bool isOn);
+  static RefPtr<FrameNode> CreateSwitchFrameNode(int32_t nodeId, bool isOn);
+  static RefPtr<FrameNode> CreateButtonFrameNode(int32_t nodeId, bool isOn);
+  static void AddNewChild(const RefPtr<UINode> &parentFrame, int32_t nodeId,
+                          int32_t index);
+  static int32_t RemoveNode(const RefPtr<FrameNode> &childFrameNode,
+                            int32_t nodeId);
+  static void UpdateSwitchIsOn(const RefPtr<FrameNode> &frameNode, bool isOn);
+  static void UpdateCheckboxIsOn(const RefPtr<FrameNode> &frameNode, bool isOn);
+  static void UpdateToggleButtonIsOn(const RefPtr<FrameNode> &frameNode,
+                                     bool isOn);
+  static void ReplaceAllChild(const RefPtr<FrameNode> &oldFrameNode);
 };
 
 } // namespace OHOS::Ace::NG

@@ -14,46 +14,45 @@
  */
 
 #include "text_blob_fuzzer.h"
-#include <cstddef>
-#include <cstdint>
 #include "get_object.h"
 #include "text/text_blob.h"
+#include <cstddef>
+#include <cstdint>
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 
-bool TextBlobFuzzTest(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+bool TextBlobFuzzTest(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    const char* str = "as";
-    Font font;
-    auto textblob = TextBlob::MakeFromText(str, strlen(str), font, TextEncoding::UTF8);
-    textblob->Bounds();
-    textblob->Serialize(nullptr);
-    textblob->Deserialize(nullptr, 0, nullptr);
+  const char *str = "as";
+  Font font;
+  auto textblob =
+      TextBlob::MakeFromText(str, strlen(str), font, TextEncoding::UTF8);
+  textblob->Bounds();
+  textblob->Serialize(nullptr);
+  textblob->Deserialize(nullptr, 0, nullptr);
 
-    std::vector<uint16_t> glyphIds = {};
-    TextBlob::GetDrawingGlyphIDforTextBlob(textblob.get(), glyphIds);
-    TextBlob::GetDrawingPathforTextBlob(0, textblob.get());
+  std::vector<uint16_t> glyphIds = {};
+  TextBlob::GetDrawingGlyphIDforTextBlob(textblob.get(), glyphIds);
+  TextBlob::GetDrawingPathforTextBlob(0, textblob.get());
 
-    return true;
+  return true;
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::TextBlobFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::TextBlobFuzzTest(data, size);
+  return 0;
 }

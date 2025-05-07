@@ -48,388 +48,321 @@ namespace OHOS::Ace::Framework {
 
 #ifndef NG_BUILD
 class DOMDocument;
-using JsPageRadioGroups = std::unordered_map<std::string, RadioGroupComponent<std::string>>;
+using JsPageRadioGroups =
+    std::unordered_map<std::string, RadioGroupComponent<std::string>>;
 #endif
 
 const char MERGE_SOURCEMAPS_PATH[] = "sourceMaps.map";
 
-// One JsAcePage corresponding to a JS bundle, so it should maintain page's lifecycle.
+// One JsAcePage corresponding to a JS bundle, so it should maintain page's
+// lifecycle.
 class ACE_FORCE_EXPORT JsAcePage final : public AcePage {
-    DECLARE_ACE_TYPE(JsAcePage, AcePage);
+  DECLARE_ACE_TYPE(JsAcePage, AcePage);
 
 public:
 #ifdef NG_BUILD
-    JsAcePage(int32_t pageId, const std::string& url);
+  JsAcePage(int32_t pageId, const std::string &url);
 #else
-    JsAcePage(int32_t pageId, const RefPtr<DOMDocument>& document, const std::string& url,
-        const WeakPtr<StageElement>& container = nullptr);
+  JsAcePage(int32_t pageId, const RefPtr<DOMDocument> &document,
+            const std::string &url,
+            const WeakPtr<StageElement> &container = nullptr);
 #endif
 
-    ~JsAcePage() override;
+  ~JsAcePage() override;
 
-    RefPtr<PageComponent> BuildPage(const std::string& url) override;
+  RefPtr<PageComponent> BuildPage(const std::string &url) override;
 #ifndef NG_BUILD
-    RefPtr<ComposedComponent> BuildPagePatch(int32_t nodeId);
+  RefPtr<ComposedComponent> BuildPagePatch(int32_t nodeId);
 
-    RefPtr<DOMDocument> GetDomDocument() const
-    {
-        return domDoc_;
-    }
+  RefPtr<DOMDocument> GetDomDocument() const { return domDoc_; }
 #endif
 
-    const std::string& GetUrl() const
-    {
-        return url_;
-    }
+  const std::string &GetUrl() const { return url_; }
 
-    bool CheckPageCreated() const
-    {
-        return pageCreated_;
-    }
+  bool CheckPageCreated() const { return pageCreated_; }
 
-    void SetPageCreated()
-    {
-        pageCreated_ = true;
-    }
+  void SetPageCreated() { pageCreated_ = true; }
 
 #ifndef NG_BUILD
-    void SetPageTransition(const RefPtr<PageTransitionComponent>& pageTransition)
-    {
-        pageTransition_ = pageTransition;
-    }
+  void
+  SetPageTransition(const RefPtr<PageTransitionComponent> &pageTransition) {
+    pageTransition_ = pageTransition;
+  }
 
-    void PushCommand(const RefPtr<JsCommand>& jsCommand)
-    {
-        jsCommands_.emplace_back(jsCommand);
-    }
+  void PushCommand(const RefPtr<JsCommand> &jsCommand) {
+    jsCommands_.emplace_back(jsCommand);
+  }
 
-    void PopAllCommands(std::vector<RefPtr<JsCommand>>& jsCommands)
-    {
-        jsCommands = std::move(jsCommands_);
-    }
+  void PopAllCommands(std::vector<RefPtr<JsCommand>> &jsCommands) {
+    jsCommands = std::move(jsCommands_);
+  }
 #endif
 
-    void PushNewNode(NodeId nodeId, NodeId parentNodeId)
-    {
-        CHECK_RUN_ON(UI);
-        dirtyNodes_.emplace(nodeId);
-        PushDirtyNode(parentNodeId);
-    }
+  void PushNewNode(NodeId nodeId, NodeId parentNodeId) {
+    CHECK_RUN_ON(UI);
+    dirtyNodes_.emplace(nodeId);
+    PushDirtyNode(parentNodeId);
+  }
 
-    void PushDirtyNode(NodeId nodeId)
-    {
-        CHECK_RUN_ON(UI);
-        auto result = dirtyNodes_.emplace(nodeId);
-        if (result.second) {
-            dirtyNodesOrderedByTime_.emplace_back(nodeId);
-        }
+  void PushDirtyNode(NodeId nodeId) {
+    CHECK_RUN_ON(UI);
+    auto result = dirtyNodes_.emplace(nodeId);
+    if (result.second) {
+      dirtyNodesOrderedByTime_.emplace_back(nodeId);
     }
+  }
 
-    void PopAllDirtyNodes(std::vector<NodeId>& dirtyNodes)
-    {
-        CHECK_RUN_ON(UI);
-        dirtyNodes = std::move(dirtyNodesOrderedByTime_);
-        dirtyNodes_.clear();
-    }
+  void PopAllDirtyNodes(std::vector<NodeId> &dirtyNodes) {
+    CHECK_RUN_ON(UI);
+    dirtyNodes = std::move(dirtyNodesOrderedByTime_);
+    dirtyNodes_.clear();
+  }
 
-    void ClearAllDirtyNodes()
-    {
-        CHECK_RUN_ON(UI);
-        dirtyNodesOrderedByTime_.clear();
-        dirtyNodes_.clear();
-    }
+  void ClearAllDirtyNodes() {
+    CHECK_RUN_ON(UI);
+    dirtyNodesOrderedByTime_.clear();
+    dirtyNodes_.clear();
+  }
 
 #ifndef NG_BUILD
-    void ReserveShowCommand(const RefPtr<JsCommand>& command)
-    {
-        if (command) {
-            std::unique_lock<std::mutex> lock(cmdMutex_);
-            showCommands_.emplace_back(command);
-        }
+  void ReserveShowCommand(const RefPtr<JsCommand> &command) {
+    if (command) {
+      std::unique_lock<std::mutex> lock(cmdMutex_);
+      showCommands_.emplace_back(command);
+    }
+  }
+
+  void UpdateShowAttr() {
+    CHECK_RUN_ON(UI);
+    std::unique_lock<std::mutex> lock(cmdMutex_);
+    if (showCommands_.empty()) {
+      return;
     }
 
-    void UpdateShowAttr()
-    {
-        CHECK_RUN_ON(UI);
-        std::unique_lock<std::mutex> lock(cmdMutex_);
-        if (showCommands_.empty()) {
-            return;
-        }
-
-        for (auto& command : showCommands_) {
-            command->Execute(AceType::Claim(this));
-        }
-        showCommandConsumed_ = true;
+    for (auto &command : showCommands_) {
+      command->Execute(AceType::Claim(this));
     }
+    showCommandConsumed_ = true;
+  }
 
-    bool CheckShowCommandConsumed() const
-    {
-        return showCommandConsumed_;
-    }
+  bool CheckShowCommandConsumed() const { return showCommandConsumed_; }
 
-    void ClearShowCommand()
-    {
-        std::unique_lock<std::mutex> lock(cmdMutex_);
-        showCommands_.clear();
-        showCommandConsumed_ = false;
-    }
+  void ClearShowCommand() {
+    std::unique_lock<std::mutex> lock(cmdMutex_);
+    showCommands_.clear();
+    showCommandConsumed_ = false;
+  }
 #endif
 
-    RefPtr<BaseCanvasBridge> GetBridgeById(NodeId nodeId);
-    void PushCanvasBridge(NodeId nodeId, const RefPtr<BaseCanvasBridge>& bridge);
-    void PushOffscreenCanvasBridge(int32_t bridgeId, const RefPtr<BaseCanvasBridge>& bridge);
-    RefPtr<BaseCanvasBridge> GetOffscreenCanvasBridgeById(int32_t nodeId);
+  RefPtr<BaseCanvasBridge> GetBridgeById(NodeId nodeId);
+  void PushCanvasBridge(NodeId nodeId, const RefPtr<BaseCanvasBridge> &bridge);
+  void PushOffscreenCanvasBridge(int32_t bridgeId,
+                                 const RefPtr<BaseCanvasBridge> &bridge);
+  RefPtr<BaseCanvasBridge> GetOffscreenCanvasBridgeById(int32_t nodeId);
 
-    RefPtr<BaseXComponentBridge> GetXComponentBridgeById(NodeId nodeId);
-    void PushXComponentBridge(NodeId nodeId, const RefPtr<BaseXComponentBridge>& bridge);
+  RefPtr<BaseXComponentBridge> GetXComponentBridgeById(NodeId nodeId);
+  void PushXComponentBridge(NodeId nodeId,
+                            const RefPtr<BaseXComponentBridge> &bridge);
 
-    RefPtr<BaseAnimationBridge> GetAnimationBridge(NodeId nodeId);
-    void RemoveAnimationBridge(NodeId nodeId);
-    void AddAnimationBridge(NodeId nodeId, const RefPtr<BaseAnimationBridge>& animationBridge);
+  RefPtr<BaseAnimationBridge> GetAnimationBridge(NodeId nodeId);
+  void RemoveAnimationBridge(NodeId nodeId);
+  void AddAnimationBridge(NodeId nodeId,
+                          const RefPtr<BaseAnimationBridge> &animationBridge);
 
-    RefPtr<BaseAnimationBridge> GetAnimatorBridge(int32_t bridgeId);
-    void RemoveAnimatorBridge(int32_t bridgeId);
-    void AddAnimatorBridge(int32_t bridgeId, const RefPtr<BaseAnimationBridge>& animatorBridge);
+  RefPtr<BaseAnimationBridge> GetAnimatorBridge(int32_t bridgeId);
+  void RemoveAnimatorBridge(int32_t bridgeId);
+  void AddAnimatorBridge(int32_t bridgeId,
+                         const RefPtr<BaseAnimationBridge> &animatorBridge);
 
-    RefPtr<AnimatorInfo> GetAnimatorInfo(const std::string& animatorId);
-    void RemoveAnimatorInfo(const std::string& animatorId);
-    void AddAnimatorInfo(const std::string& animatorId, const RefPtr<AnimatorInfo>& animatorInfo);
+  RefPtr<AnimatorInfo> GetAnimatorInfo(const std::string &animatorId);
+  void RemoveAnimatorInfo(const std::string &animatorId);
+  void AddAnimatorInfo(const std::string &animatorId,
+                       const RefPtr<AnimatorInfo> &animatorInfo);
 
-    void SetPageParams(const std::string& params)
-    {
-        pageParams_ = params;
+  void SetPageParams(const std::string &params) { pageParams_ = params; }
+
+  const std::string &GetPageParams() const { return pageParams_; }
+
+  void
+  SetFlushCallback(std::function<void(const RefPtr<JsAcePage> &)> &&callback) {
+    flushCallback_ = std::move(callback);
+  }
+
+  void FlushCommands() {
+    if (flushCallback_) {
+      fragmentCount_++;
+      flushCallback_(AceType::Claim(this));
     }
+  }
 
-    const std::string& GetPageParams() const
-    {
-        return pageParams_;
-    }
-
-    void SetFlushCallback(std::function<void(const RefPtr<JsAcePage>&)>&& callback)
-    {
-        flushCallback_ = std::move(callback);
-    }
-
-    void FlushCommands()
-    {
-        if (flushCallback_) {
-            fragmentCount_++;
-            flushCallback_(AceType::Claim(this));
-        }
-    }
-
-    int32_t FragmentCount() const
-    {
-        return fragmentCount_;
-    }
+  int32_t FragmentCount() const { return fragmentCount_; }
 
 #ifndef NG_BUILD
-    size_t GetCommandSize() const
-    {
-        return jsCommands_.size();
-    }
+  size_t GetCommandSize() const { return jsCommands_.size(); }
 #endif
 
-    void SetPipelineContext(const WeakPtr<PipelineBase>& pipelineContext)
-    {
-        pipelineContext_ = pipelineContext;
-    }
+  void SetPipelineContext(const WeakPtr<PipelineBase> &pipelineContext) {
+    pipelineContext_ = pipelineContext;
+  }
 
-    WeakPtr<PipelineBase> GetPipelineContext() const
-    {
-        return pipelineContext_;
-    }
+  WeakPtr<PipelineBase> GetPipelineContext() const { return pipelineContext_; }
 
-    bool IsLiteStyle() const
-    {
-        return useLiteStyle_;
-    }
+  bool IsLiteStyle() const { return useLiteStyle_; }
 
-    void SetUseLiteStyle(bool useLiteStyle)
-    {
-        useLiteStyle_ = useLiteStyle;
-    }
+  void SetUseLiteStyle(bool useLiteStyle) { useLiteStyle_ = useLiteStyle; }
 
-    bool IsUseBoxWrap() const
-    {
-        return useBoxWrap_;
-    }
+  bool IsUseBoxWrap() const { return useBoxWrap_; }
 
-    void SetUseBoxWrap(bool useBoxWrap)
-    {
-        useBoxWrap_ = useBoxWrap;
-    }
+  void SetUseBoxWrap(bool useBoxWrap) { useBoxWrap_ = useBoxWrap; }
 
-    const std::string& GetPluginComponentJsonData() const
-    {
-        return pluginComponentJsonData_;
-    }
+  const std::string &GetPluginComponentJsonData() const {
+    return pluginComponentJsonData_;
+  }
 
-    void SetPluginComponentJsonData(const std::string& pluginComponentJsonData)
-    {
-        pluginComponentJsonData_ = pluginComponentJsonData;
-    }
+  void SetPluginComponentJsonData(const std::string &pluginComponentJsonData) {
+    pluginComponentJsonData_ = pluginComponentJsonData;
+  }
 
-    void AddNodeEvent(int32_t nodeId, const std::string& actionType, const std::string& eventAction);
+  void AddNodeEvent(int32_t nodeId, const std::string &actionType,
+                    const std::string &eventAction);
 
-    std::string GetNodeEventAction(int32_t nodeId, const std::string& actionType);
+  std::string GetNodeEventAction(int32_t nodeId, const std::string &actionType);
 #ifndef NG_BUILD
-    std::shared_ptr<JsPageRadioGroups> GetRadioGroups();
+  std::shared_ptr<JsPageRadioGroups> GetRadioGroups();
 #endif
 
-    void SetRootComponent(const RefPtr<Component>& component)
-    {
-        component_ = component;
+  void SetRootComponent(const RefPtr<Component> &component) {
+    component_ = component;
+  }
+
+  void SetRootNode(const RefPtr<NG::UINode> &node);
+
+  const RefPtr<NG::UINode> &GetRootNode() const { return pageRootNode_; }
+
+  void SetPageMap(const std::string &pageMap) {
+    pageMap_ = AceType::MakeRefPtr<RevSourceMap>();
+    pageMap_->Init(pageMap);
+  }
+
+  RefPtr<RevSourceMap> GetPageMap() const { return pageMap_; }
+
+  void SetAppMap(const std::string &appMap) {
+    appMap_ = AceType::MakeRefPtr<RevSourceMap>();
+    appMap_->Init(appMap);
+  }
+
+  RefPtr<RevSourceMap> GetAppMap() const { return appMap_; }
+
+  RefPtr<StageElement> GetStageElement() const { return container_.Upgrade(); }
+
+  void SetDeclarativeOnPageAppearCallback(std::function<void()> &&callback) {
+    onPageAppear_ = callback;
+  }
+
+  void SetDeclarativeOnPageDisAppearCallback(std::function<void()> &&callback) {
+    onPageDisAppear_ = callback;
+  }
+
+  void SetDeclarativeOnBackPressCallback(std::function<bool()> &&callback) {
+    onBackPress_ = callback;
+  }
+
+  void SetDeclarativeOnPageRefreshCallback(std::function<void()> &&callback) {
+    onPageRefresh_ = callback;
+  }
+
+  void SetDeclarativeOnUpdateWithValueParamsCallback(
+      std::function<void(const std::string &)> &&callback) {
+    onUpdateWithValueParams_ = callback;
+  }
+
+  void FireDeclarativeOnPageAppearCallback() const {
+    if (onPageAppear_) {
+      onPageAppear_();
     }
+  }
 
-    void SetRootNode(const RefPtr<NG::UINode>& node);
-
-    const RefPtr<NG::UINode>& GetRootNode() const
-    {
-        return pageRootNode_;
+  void FireDeclarativeOnPageDisAppearCallback() const {
+    if (onPageDisAppear_) {
+      onPageDisAppear_();
     }
+  }
 
-    void SetPageMap(const std::string& pageMap)
-    {
-        pageMap_ = AceType::MakeRefPtr<RevSourceMap>();
-        pageMap_->Init(pageMap);
+  bool FireDeclarativeOnBackPressCallback() const {
+    if (onBackPress_) {
+      return onBackPress_();
     }
+    return false;
+  }
 
-    RefPtr<RevSourceMap> GetPageMap() const
-    {
-        return pageMap_;
+  void FireDeclarativeOnPageRefreshCallback() const {
+    if (onPageRefresh_) {
+      onPageRefresh_();
     }
+  }
 
-    void SetAppMap(const std::string& appMap)
-    {
-        appMap_ = AceType::MakeRefPtr<RevSourceMap>();
-        appMap_->Init(appMap);
+  void FireDeclarativeOnUpdateWithValueParamsCallback(
+      const std::string &params) const {
+    if (onUpdateWithValueParams_) {
+      onUpdateWithValueParams_(params);
     }
+  }
 
-    RefPtr<RevSourceMap> GetAppMap() const
-    {
-        return appMap_;
-    }
-
-    RefPtr<StageElement> GetStageElement() const
-    {
-        return container_.Upgrade();
-    }
-
-    void SetDeclarativeOnPageAppearCallback(std::function<void()>&& callback)
-    {
-        onPageAppear_ = callback;
-    }
-
-    void SetDeclarativeOnPageDisAppearCallback(std::function<void()>&& callback)
-    {
-        onPageDisAppear_ = callback;
-    }
-
-    void SetDeclarativeOnBackPressCallback(std::function<bool()>&& callback)
-    {
-        onBackPress_ = callback;
-    }
-
-    void SetDeclarativeOnPageRefreshCallback(std::function<void()>&& callback)
-    {
-        onPageRefresh_ = callback;
-    }
-
-    void SetDeclarativeOnUpdateWithValueParamsCallback(std::function<void(const std::string&)>&& callback)
-    {
-        onUpdateWithValueParams_ = callback;
-    }
-
-    void FireDeclarativeOnPageAppearCallback() const
-    {
-        if (onPageAppear_) {
-            onPageAppear_();
-        }
-    }
-
-    void FireDeclarativeOnPageDisAppearCallback() const
-    {
-        if (onPageDisAppear_) {
-            onPageDisAppear_();
-        }
-    }
-
-    bool FireDeclarativeOnBackPressCallback() const
-    {
-        if (onBackPress_) {
-            return onBackPress_();
-        }
-        return false;
-    }
-
-    void FireDeclarativeOnPageRefreshCallback() const
-    {
-        if (onPageRefresh_) {
-            onPageRefresh_();
-        }
-    }
-
-    void FireDeclarativeOnUpdateWithValueParamsCallback(const std::string& params) const
-    {
-        if (onUpdateWithValueParams_) {
-            onUpdateWithValueParams_(params);
-        }
-    }
-
-    void OnJsEngineDestroy();
+  void OnJsEngineDestroy();
 
 private:
 #ifndef NG_BUILD
-    void SwapBackgroundDecoration(const RefPtr<PageTransitionComponent>& transition);
+  void
+  SwapBackgroundDecoration(const RefPtr<PageTransitionComponent> &transition);
 #endif
-    std::string GetCardId() const;
+  std::string GetCardId() const;
 
-    bool pageCreated_ = false;
+  bool pageCreated_ = false;
 #ifndef NG_BUILD
-    bool showCommandConsumed_ = false;
+  bool showCommandConsumed_ = false;
 #endif
-    int32_t fragmentCount_ = 0;
+  int32_t fragmentCount_ = 0;
 
-    WeakPtr<PipelineBase> pipelineContext_;
-    RefPtr<PageTransitionComponent> pageTransition_;
-    RefPtr<Component> component_;
-    RefPtr<NG::UINode> pageRootNode_;
-    RefPtr<DOMDocument> domDoc_;
-    std::string url_;
-    WeakPtr<StageElement> container_;
+  WeakPtr<PipelineBase> pipelineContext_;
+  RefPtr<PageTransitionComponent> pageTransition_;
+  RefPtr<Component> component_;
+  RefPtr<NG::UINode> pageRootNode_;
+  RefPtr<DOMDocument> domDoc_;
+  std::string url_;
+  WeakPtr<StageElement> container_;
 
-    RefPtr<RevSourceMap> pageMap_;
-    RefPtr<RevSourceMap> appMap_;
-    bool useLiteStyle_ = false;
-    bool useBoxWrap_ = false;
-    std::string pluginComponentJsonData_;
+  RefPtr<RevSourceMap> pageMap_;
+  RefPtr<RevSourceMap> appMap_;
+  bool useLiteStyle_ = false;
+  bool useBoxWrap_ = false;
+  std::string pluginComponentJsonData_;
 
-    std::vector<RefPtr<JsCommand>> jsCommands_;
-    std::vector<NodeId> dirtyNodesOrderedByTime_;
-    std::unordered_set<NodeId> dirtyNodes_;
-    std::mutex cmdMutex_;
-    std::vector<RefPtr<JsCommand>> showCommands_;
-    std::function<void(const RefPtr<JsAcePage>&)> flushCallback_;
-    std::string pageParams_;
-    std::mutex eventMutex_;
-    std::unordered_map<NodeId, std::unordered_map<std::string, std::string>> nodeEvent_;
-    std::mutex bridgeMutex_;
-    std::unordered_map<NodeId, RefPtr<BaseAnimationBridge>> animationBridges_;
-    std::unordered_map<NodeId, RefPtr<BaseCanvasBridge>> canvasBridges_;
-    std::unordered_map<int32_t, RefPtr<BaseCanvasBridge>> offscreenCanvasBridges_;
-    std::unordered_map<NodeId, RefPtr<BaseXComponentBridge>> xcomponentBridges_;
-    std::unordered_map<int32_t, RefPtr<BaseAnimationBridge>> animatorBridges_;
-    std::unordered_map<std::string, RefPtr<AnimatorInfo>> animatorInfos_;
+  std::vector<RefPtr<JsCommand>> jsCommands_;
+  std::vector<NodeId> dirtyNodesOrderedByTime_;
+  std::unordered_set<NodeId> dirtyNodes_;
+  std::mutex cmdMutex_;
+  std::vector<RefPtr<JsCommand>> showCommands_;
+  std::function<void(const RefPtr<JsAcePage> &)> flushCallback_;
+  std::string pageParams_;
+  std::mutex eventMutex_;
+  std::unordered_map<NodeId, std::unordered_map<std::string, std::string>>
+      nodeEvent_;
+  std::mutex bridgeMutex_;
+  std::unordered_map<NodeId, RefPtr<BaseAnimationBridge>> animationBridges_;
+  std::unordered_map<NodeId, RefPtr<BaseCanvasBridge>> canvasBridges_;
+  std::unordered_map<int32_t, RefPtr<BaseCanvasBridge>> offscreenCanvasBridges_;
+  std::unordered_map<NodeId, RefPtr<BaseXComponentBridge>> xcomponentBridges_;
+  std::unordered_map<int32_t, RefPtr<BaseAnimationBridge>> animatorBridges_;
+  std::unordered_map<std::string, RefPtr<AnimatorInfo>> animatorInfos_;
 #ifndef NG_BUILD
-    std::shared_ptr<JsPageRadioGroups> radioGroups_;
+  std::shared_ptr<JsPageRadioGroups> radioGroups_;
 #endif
 
-    std::function<void()> onPageAppear_;
-    std::function<void()> onPageDisAppear_;
-    std::function<bool()> onBackPress_;
-    std::function<void()> onPageRefresh_;
-    std::function<void(const std::string&)> onUpdateWithValueParams_;
+  std::function<void()> onPageAppear_;
+  std::function<void()> onPageDisAppear_;
+  std::function<bool()> onBackPress_;
+  std::function<void()> onPageRefresh_;
+  std::function<void(const std::string &)> onUpdateWithValueParams_;
 };
 
 } // namespace OHOS::Ace::Framework

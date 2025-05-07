@@ -24,10 +24,10 @@ namespace NetManagerStandard {
 using namespace testing::ext;
 class RouteTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void RouteTest::SetUpTestCase() {}
@@ -43,12 +43,11 @@ void RouteTest::TearDown() {}
  * @tc.desc: Test Route::operator==
  * @tc.type: FUNC
  */
-HWTEST_F(RouteTest, operatorTest, TestSize.Level1)
-{
-    Route routeScr;
-    routeScr.iface_ = "testIface";
-    Route routeDes = routeScr;
-    ASSERT_TRUE(routeDes.iface_ == routeScr.iface_);
+HWTEST_F(RouteTest, operatorTest, TestSize.Level1) {
+  Route routeScr;
+  routeScr.iface_ = "testIface";
+  Route routeDes = routeScr;
+  ASSERT_TRUE(routeDes.iface_ == routeScr.iface_);
 }
 
 /**
@@ -56,18 +55,17 @@ HWTEST_F(RouteTest, operatorTest, TestSize.Level1)
  * @tc.desc: Test static Route::Marshalling
  * @tc.type: FUNC
  */
-HWTEST_F(RouteTest, UnmarshallingTest, TestSize.Level1)
-{
-    MessageParcel data;
-    sptr<Route> route = new (std::nothrow) Route();
-    ASSERT_TRUE(route != nullptr);
-    bool bRet = Route::Marshalling(data, route);
-    ASSERT_TRUE(bRet == true);
+HWTEST_F(RouteTest, UnmarshallingTest, TestSize.Level1) {
+  MessageParcel data;
+  sptr<Route> route = new (std::nothrow) Route();
+  ASSERT_TRUE(route != nullptr);
+  bool bRet = Route::Marshalling(data, route);
+  ASSERT_TRUE(bRet == true);
 
-    sptr<Route> retRoute = Route::Unmarshalling(data);
-    ASSERT_TRUE(retRoute != nullptr);
-    bRet = route->Marshalling(data);
-    ASSERT_TRUE(bRet == true);
+  sptr<Route> retRoute = Route::Unmarshalling(data);
+  ASSERT_TRUE(retRoute != nullptr);
+  bRet = route->Marshalling(data);
+  ASSERT_TRUE(bRet == true);
 }
 
 /**
@@ -75,13 +73,12 @@ HWTEST_F(RouteTest, UnmarshallingTest, TestSize.Level1)
  * @tc.desc: Test Route::ToString
  * @tc.type: FUNC
  */
-HWTEST_F(RouteTest, ToStringTest, TestSize.Level1)
-{
-    sptr<Route> info = new (std::nothrow) Route();
-    ASSERT_TRUE(info != nullptr);
+HWTEST_F(RouteTest, ToStringTest, TestSize.Level1) {
+  sptr<Route> info = new (std::nothrow) Route();
+  ASSERT_TRUE(info != nullptr);
 
-    std::string str = info->ToString("testTab");
-    NETMGR_LOG_D("Route.ToString string is : [%{public}s]", str.c_str());
+  std::string str = info->ToString("testTab");
+  NETMGR_LOG_D("Route.ToString string is : [%{public}s]", str.c_str());
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

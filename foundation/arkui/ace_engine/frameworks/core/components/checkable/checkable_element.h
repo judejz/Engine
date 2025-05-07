@@ -24,31 +24,31 @@
 namespace OHOS::Ace {
 
 class CheckableElement : public RenderElement, public FocusNode {
-    DECLARE_ACE_TYPE(CheckableElement, RenderElement, FocusNode);
+  DECLARE_ACE_TYPE(CheckableElement, RenderElement, FocusNode);
 
 public:
-    CheckableElement() = default;
-    ~CheckableElement() override = default;
+  CheckableElement() = default;
+  ~CheckableElement() override = default;
 
-    void Update() override;
-    void OnClick() override;
-    void OnFocus() override;
-    void OnBlur() override;
-    bool OnKeyEvent(const KeyEvent& keyEvent) override;
-    void SetNewComponent(const RefPtr<Component>& newComponent) override;
-    void Deactivate() override;
+  void Update() override;
+  void OnClick() override;
+  void OnFocus() override;
+  void OnBlur() override;
+  bool OnKeyEvent(const KeyEvent &keyEvent) override;
+  void SetNewComponent(const RefPtr<Component> &newComponent) override;
+  void Deactivate() override;
 
-    bool CanUpdate(const RefPtr<Component>& newComponent) override
-    {
-        auto pipelineContext = context_.Upgrade();
-        if (pipelineContext && pipelineContext->GetIsDeclarative()) {
-            return Element::CanUpdate(newComponent);
-        }
-        return (newComponent == customComponent_) && Element::CanUpdate(newComponent);
+  bool CanUpdate(const RefPtr<Component> &newComponent) override {
+    auto pipelineContext = context_.Upgrade();
+    if (pipelineContext && pipelineContext->GetIsDeclarative()) {
+      return Element::CanUpdate(newComponent);
     }
+    return (newComponent == customComponent_) &&
+           Element::CanUpdate(newComponent);
+  }
 
 private:
-    WeakPtr<Component> customComponent_;
+  WeakPtr<Component> customComponent_;
 };
 
 } // namespace OHOS::Ace

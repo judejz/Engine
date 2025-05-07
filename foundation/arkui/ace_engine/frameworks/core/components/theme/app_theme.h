@@ -29,127 +29,83 @@ namespace OHOS::Ace {
  * using AppTheme::Builder.
  */
 class AppTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(AppTheme, Theme);
+  DECLARE_ACE_TYPE(AppTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<AppTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const;
-    };
+    RefPtr<AppTheme> Build(const RefPtr<ThemeConstants> &themeConstants) const;
+  };
 
-    ~AppTheme() override = default;
+  ~AppTheme() override = default;
 
-    const Color& GetBackgroundColor() const
-    {
-        return backgroundColor_;
-    }
+  const Color &GetBackgroundColor() const { return backgroundColor_; }
 
-    void SetBackgroundColor(const Color& color)
-    {
-        backgroundColor_ = color;
-    }
+  void SetBackgroundColor(const Color &color) { backgroundColor_ = color; }
 
-    float GetHoverScaleStart() const
-    {
-        return hoverScaleStart_;
-    }
+  float GetHoverScaleStart() const { return hoverScaleStart_; }
 
-    void SetHoverScaleStart(float scale)
-    {
-        hoverScaleStart_ = scale;
-    }
+  void SetHoverScaleStart(float scale) { hoverScaleStart_ = scale; }
 
-    float GetHoverScaleEnd() const
-    {
-        return hoverScaleEnd_;
-    }
+  float GetHoverScaleEnd() const { return hoverScaleEnd_; }
 
-    void SetHoverScaleEnd(float scale)
-    {
-        hoverScaleEnd_ = scale;
-    }
+  void SetHoverScaleEnd(float scale) { hoverScaleEnd_ = scale; }
 
-    const Color& GetHoverHighlightStart() const
-    {
-        return hoverHighlightStart_;
-    }
+  const Color &GetHoverHighlightStart() const { return hoverHighlightStart_; }
 
-    void SetHoverHighlightStart(const Color& color)
-    {
-        hoverHighlightStart_ = color;
-    }
+  void SetHoverHighlightStart(const Color &color) {
+    hoverHighlightStart_ = color;
+  }
 
-    const Color& GetHoverHighlightEnd() const
-    {
-        return hoverHighlightEnd_;
-    }
+  const Color &GetHoverHighlightEnd() const { return hoverHighlightEnd_; }
 
-    void SetHoverHighlightEnd(const Color& color)
-    {
-        hoverHighlightEnd_ = color;
-    }
+  void SetHoverHighlightEnd(const Color &color) { hoverHighlightEnd_ = color; }
 
-    int32_t GetHoverDuration() const
-    {
-        return hoverDuration_;
-    }
+  int32_t GetHoverDuration() const { return hoverDuration_; }
 
-    void SetHoverDuration(int32_t duration)
-    {
-        hoverDuration_ = duration;
-    }
+  void SetHoverDuration(int32_t duration) { hoverDuration_ = duration; }
 
-    Color GetFocusColor() const
-    {
-        return focusColor_;
-    }
+  Color GetFocusColor() const { return focusColor_; }
 
-    void SetFocusColor(const Color& focusColor)
-    {
-        focusColor_ = focusColor;
-    }
+  void SetFocusColor(const Color &focusColor) { focusColor_ = focusColor; }
 
-    Dimension GetFocusWidthVp() const
-    {
-        return focusWidthVp_;
-    }
+  Dimension GetFocusWidthVp() const { return focusWidthVp_; }
 
-    void SetFocusWidthVp(const Dimension& focusWidthVp)
-    {
-        focusWidthVp_ = Dimension(focusWidthVp.ConvertToVp(), DimensionUnit::VP);
-    }
+  void SetFocusWidthVp(const Dimension &focusWidthVp) {
+    focusWidthVp_ = Dimension(focusWidthVp.ConvertToVp(), DimensionUnit::VP);
+  }
 
-    Dimension GetFocusOutPaddingVp() const
-    {
-        return focusOutPaddingVp_;
-    }
+  Dimension GetFocusOutPaddingVp() const { return focusOutPaddingVp_; }
 
-    void SetFocusOutPaddingVp(const Dimension& focusOutPaddingVp)
-    {
-        focusOutPaddingVp_ = Dimension(focusOutPaddingVp.ConvertToVp(), DimensionUnit::VP);
-    }
+  void SetFocusOutPaddingVp(const Dimension &focusOutPaddingVp) {
+    focusOutPaddingVp_ =
+        Dimension(focusOutPaddingVp.ConvertToVp(), DimensionUnit::VP);
+  }
 
 protected:
-    AppTheme() = default;
+  AppTheme() = default;
 
 private:
-    Color backgroundColor_;
+  Color backgroundColor_;
 
-    // HoverEffect parameters
-    float hoverScaleStart_ = 1.0f;
-    float hoverScaleEnd_ = 1.05f; // HoverEffect.Scale change from scale rate 1 to 1.05
-    Color hoverHighlightStart_ = Color::TRANSPARENT;
-    Color hoverHighlightEnd_ =
-        Color::FromRGBO(0, 0, 0, 0.05); // HoverEffect.HighLight change transparency from 100% to 5%
-    int32_t hoverDuration_ = 250;       // HoverEffect animation duration
+  // HoverEffect parameters
+  float hoverScaleStart_ = 1.0f;
+  float hoverScaleEnd_ =
+      1.05f; // HoverEffect.Scale change from scale rate 1 to 1.05
+  Color hoverHighlightStart_ = Color::TRANSPARENT;
+  Color hoverHighlightEnd_ = Color::FromRGBO(
+      0, 0, 0,
+      0.05); // HoverEffect.HighLight change transparency from 100% to 5%
+  int32_t hoverDuration_ = 250; // HoverEffect animation duration
 
-    // Focus State parameters
-    Color focusColor_ = Color(0xFF007DFF); // General focus state color
-    Dimension focusWidthVp_ = 2.0_vp;      // General focus border width
-    Dimension focusOutPaddingVp_ = 2.0_vp; // General distance between focus border and component border
+  // Focus State parameters
+  Color focusColor_ = Color(0xFF007DFF); // General focus state color
+  Dimension focusWidthVp_ = 2.0_vp;      // General focus border width
+  Dimension focusOutPaddingVp_ =
+      2.0_vp; // General distance between focus border and component border
 };
 
 } // namespace OHOS::Ace

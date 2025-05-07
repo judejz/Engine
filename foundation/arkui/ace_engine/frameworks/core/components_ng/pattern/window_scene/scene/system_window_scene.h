@@ -25,64 +25,53 @@
 
 namespace OHOS::Ace::NG {
 class SystemWindowScene : public StackPattern, public FocusView {
-    DECLARE_ACE_TYPE(SystemWindowScene, StackPattern, FocusView);
+  DECLARE_ACE_TYPE(SystemWindowScene, StackPattern, FocusView);
 
 public:
-    explicit SystemWindowScene(const sptr<Rosen::Session>& session);
-    ~SystemWindowScene() override = default;
+  explicit SystemWindowScene(const sptr<Rosen::Session> &session);
+  ~SystemWindowScene() override = default;
 
-    std::optional<RenderContext::ContextParam> GetContextParam() const override
-    {
-        return RenderContext::ContextParam { RenderContext::ContextType::EXTERNAL };
+  std::optional<RenderContext::ContextParam> GetContextParam() const override {
+    return RenderContext::ContextParam{RenderContext::ContextType::EXTERNAL};
+  }
+
+  sptr<Rosen::Session> GetSession();
+
+  void OnVisibleChange(bool visible) override;
+
+  std::list<int32_t> GetRouteOfFirstScope() override { return {0}; }
+
+  void LostViewFocus() override;
+
+  void CreateOverlayManager(bool isShow, const RefPtr<FrameNode> &target) {
+    if (!overlayManager_ && isShow) {
+      overlayManager_ = MakeRefPtr<OverlayManager>(target);
+      overlayManager_->SetIsAttachToCustomNode(true);
     }
+  }
 
-    sptr<Rosen::Session> GetSession();
+  const RefPtr<OverlayManager> &GetOverlayManager() { return overlayManager_; }
 
-    void OnVisibleChange(bool visible) override;
-
-    std::list<int32_t> GetRouteOfFirstScope() override
-    {
-        return { 0 };
-    }
-
-    void LostViewFocus() override;
-
-    void CreateOverlayManager(bool isShow, const RefPtr<FrameNode>& target)
-    {
-        if (!overlayManager_ && isShow) {
-            overlayManager_ = MakeRefPtr<OverlayManager>(target);
-            overlayManager_->SetIsAttachToCustomNode(true);
-        }
-    }
-
-    const RefPtr<OverlayManager>& GetOverlayManager()
-    {
-        return overlayManager_;
-    }
-
-    void DeleteOverlayManager()
-    {
-        overlayManager_.Reset();
-    }
+  void DeleteOverlayManager() { overlayManager_.Reset(); }
 
 private:
-    void OnAttachToFrameNode() override;
-    void OnDetachFromFrameNode(FrameNode* frameNode) override;
-    void OnAttachToMainTree() override;
-    void OnDetachFromMainTree() override;
-    void OnBoundsChanged(const Rosen::Vector4f& bounds);
-    void RegisterFocusCallback();
-    void RegisterEventCallback();
-    void RegisterResponseRegionCallback();
-    void PostCheckContextTransparentTask();
-    void PostFaultInjectTask();
-    int32_t instanceId_ = Container::CurrentId();
-    sptr<Rosen::Session> session_;
-    std::function<void(const Rosen::Vector4f&)> boundsChangedCallback_;
-    CancelableCallback<void()> checkContextTransparentTask_;
-    RefPtr<OverlayManager> overlayManager_;
+  void OnAttachToFrameNode() override;
+  void OnDetachFromFrameNode(FrameNode *frameNode) override;
+  void OnAttachToMainTree() override;
+  void OnDetachFromMainTree() override;
+  void OnBoundsChanged(const Rosen::Vector4f &bounds);
+  void RegisterFocusCallback();
+  void RegisterEventCallback();
+  void RegisterResponseRegionCallback();
+  void PostCheckContextTransparentTask();
+  void PostFaultInjectTask();
+  int32_t instanceId_ = Container::CurrentId();
+  sptr<Rosen::Session> session_;
+  std::function<void(const Rosen::Vector4f &)> boundsChangedCallback_;
+  CancelableCallback<void()> checkContextTransparentTask_;
+  RefPtr<OverlayManager> overlayManager_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SystemWindowScene);
+  ACE_DISALLOW_COPY_AND_MOVE(SystemWindowScene);
 };
 } // namespace OHOS::Ace::NG
 

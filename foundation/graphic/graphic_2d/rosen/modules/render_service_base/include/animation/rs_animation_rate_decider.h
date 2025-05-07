@@ -28,29 +28,33 @@ using PropertyValue = std::shared_ptr<RSRenderPropertyBase>;
 
 class RSB_EXPORT RSAnimationRateDecider {
 public:
-    RSAnimationRateDecider() = default;
-    ~RSAnimationRateDecider() = default;
+  RSAnimationRateDecider() = default;
+  ~RSAnimationRateDecider() = default;
 
-    void SetEnable(bool enabled)
-    {
-        isEnabled_ = enabled;
-    }
-    void SetScaleReferenceSize(float width, float height);
-    void Reset();
-    void AddDecisionElement(PropertyId id, const PropertyValue& velocity, FrameRateRange range);
-    void MakeDecision(const FrameRateGetFunc& func);
-    const FrameRateRange& GetFrameRateRange() const;
+  void SetEnable(bool enabled) { isEnabled_ = enabled; }
+  void SetScaleReferenceSize(float width, float height);
+  void Reset();
+  void AddDecisionElement(PropertyId id, const PropertyValue &velocity,
+                          FrameRateRange range);
+  void MakeDecision(const FrameRateGetFunc &func);
+  const FrameRateRange &GetFrameRateRange() const;
+
 private:
-    int32_t CalculatePreferredRate(const PropertyValue& property, const FrameRateGetFunc& func);
-    int32_t ProcessVector4f(const PropertyValue& property, const FrameRateGetFunc& func);
-    int32_t ProcessVector2f(const PropertyValue& property, const FrameRateGetFunc& func);
-    int32_t ProcessFloat(const PropertyValue& property, const FrameRateGetFunc& func);
+  int32_t CalculatePreferredRate(const PropertyValue &property,
+                                 const FrameRateGetFunc &func);
+  int32_t ProcessVector4f(const PropertyValue &property,
+                          const FrameRateGetFunc &func);
+  int32_t ProcessVector2f(const PropertyValue &property,
+                          const FrameRateGetFunc &func);
+  int32_t ProcessFloat(const PropertyValue &property,
+                       const FrameRateGetFunc &func);
 
-    bool isEnabled_ = true;
-    float scaleWidth_ = 0.0f;
-    float scaleHeight_ = 0.0f;
-    FrameRateRange frameRateRange_;
-    std::unordered_map<PropertyId, std::pair<PropertyValue, FrameRateRange>> decisionElements_;
+  bool isEnabled_ = true;
+  float scaleWidth_ = 0.0f;
+  float scaleHeight_ = 0.0f;
+  FrameRateRange frameRateRange_;
+  std::unordered_map<PropertyId, std::pair<PropertyValue, FrameRateRange>>
+      decisionElements_;
 };
 } // namespace Rosen
 } // namespace OHOS

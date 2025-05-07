@@ -25,27 +25,27 @@ namespace OHOS::Ace {
  * Attention: Should keep sync with C++.
  */
 enum class TextInputAction {
-    BEGIN = 0,
-    UNSPECIFIED = BEGIN,
-    NONE = 1,
-    GO = 2,
-    SEARCH = 3,
-    SEND = 4,
-    NEXT = 5,
-    DONE = 6,
-    PREVIOUS = 7,
-    NEW_LINE = 8,
-    END = NEW_LINE,
+  BEGIN = 0,
+  UNSPECIFIED = BEGIN,
+  NONE = 1,
+  GO = 2,
+  SEARCH = 3,
+  SEND = 4,
+  NEXT = 5,
+  DONE = 6,
+  PREVIOUS = 7,
+  NEW_LINE = 8,
+  END = NEW_LINE,
 };
 
 enum class KeyBoardType {
-    SOFT_KEYBOARD = 0,
-    STATUS_BAR,
+  SOFT_KEYBOARD = 0,
+  STATUS_BAR,
 };
 
 struct KeyBoardInfo {
-    KeyBoardType keyBoardType = KeyBoardType::SOFT_KEYBOARD;
-    bool visible = false;
+  KeyBoardType keyBoardType = KeyBoardType::SOFT_KEYBOARD;
+  bool visible = false;
 };
 
 // For convenience of convert int value from Java

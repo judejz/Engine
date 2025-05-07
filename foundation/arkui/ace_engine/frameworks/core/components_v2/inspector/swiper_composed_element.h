@@ -16,57 +16,59 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_SWIPER_COMPOSED_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_SWIPER_COMPOSED_ELEMENT_H
 
-#include "core/components/swiper/swiper_element.h"
 #include "core/components/swiper/render_swiper.h"
+#include "core/components/swiper/swiper_element.h"
 #include "core/components_v2/inspector/inspector_composed_element.h"
 #include "core/pipeline/base/composed_element.h"
 
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT SwiperComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(SwiperComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(SwiperComposedElement, InspectorComposedElement)
 
 public:
-    explicit SwiperComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~SwiperComposedElement() override = default;
+  explicit SwiperComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~SwiperComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetCurrentIndex() const;
-    std::string GetAutoPlay() const;
-    std::string GetInterval() const;
-    std::string GetIndicator() const;
-    std::string GetLoop() const;
-    std::string GetDuration() const;
-    std::string GetVertical() const;
-    std::string GetDisableSwipe() const;
-    std::string GetItemSpace() const;
-    std::string GetCurve() const;
-    std::string GetIndicatorStyle() const;
-    std::string GetSelectedColor() const;
-    std::string GetColor() const;
-    std::string GetSwiperLeft() const;
-    std::string GetSwiperTop() const;
-    std::string GetSwiperRight() const;
-    std::string GetSwiperBottom() const;
-    std::string GetSwiperSize() const;
-    std::string GetEffectMode() const;
-    std::string GetDisplayMode() const;
-    int32_t GetCachedCount() const;
-    int32_t GetDisplayCount() const;
+  std::string GetCurrentIndex() const;
+  std::string GetAutoPlay() const;
+  std::string GetInterval() const;
+  std::string GetIndicator() const;
+  std::string GetLoop() const;
+  std::string GetDuration() const;
+  std::string GetVertical() const;
+  std::string GetDisableSwipe() const;
+  std::string GetItemSpace() const;
+  std::string GetCurve() const;
+  std::string GetIndicatorStyle() const;
+  std::string GetSelectedColor() const;
+  std::string GetColor() const;
+  std::string GetSwiperLeft() const;
+  std::string GetSwiperTop() const;
+  std::string GetSwiperRight() const;
+  std::string GetSwiperBottom() const;
+  std::string GetSwiperSize() const;
+  std::string GetEffectMode() const;
+  std::string GetDisplayMode() const;
+  int32_t GetCachedCount() const;
+  int32_t GetDisplayCount() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return SwiperElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return SwiperElement::TypeId();
+  }
 
-    void AddChildWithSlot(int32_t slot, const RefPtr<Component>& newComponent) override;
-    void UpdateChildWithSlot(int32_t slot, const RefPtr<Component>& newComponent) override;
-    void DeleteChildWithSlot(int32_t slot) override;
+  void AddChildWithSlot(int32_t slot,
+                        const RefPtr<Component> &newComponent) override;
+  void UpdateChildWithSlot(int32_t slot,
+                           const RefPtr<Component> &newComponent) override;
+  void DeleteChildWithSlot(int32_t slot) override;
 
 private:
-    RefPtr<RenderSwiper> GetRenderSwiper() const;
+  RefPtr<RenderSwiper> GetRenderSwiper() const;
 };
 
 } // namespace OHOS::Ace::V2

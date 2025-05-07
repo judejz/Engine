@@ -26,57 +26,52 @@ namespace OHOS::Ace {
 
 constexpr char INTERVAL_LIMIT[] = "ffrt.interval.limit";
 
-bool FrameTraceAdapterImpl::AccessFrameTrace()
-{
+bool FrameTraceAdapterImpl::AccessFrameTrace() {
 #ifdef FRAME_TRACE_ENABLE
-    return true;
+  return true;
 #else
-    return false;
+  return false;
 #endif
 }
 
-void FrameTraceAdapterImpl::QuickExecute(std::function<void()> && func)
-{
-    if (AccessFrameTrace()) {
-        FRAME_TRACE::TraceAndExecute(std::move(func), FRAME_TRACE::TraceType::QUICK_TRACE);
-    }
+void FrameTraceAdapterImpl::QuickExecute(std::function<void()> &&func) {
+  if (AccessFrameTrace()) {
+    FRAME_TRACE::TraceAndExecute(std::move(func),
+                                 FRAME_TRACE::TraceType::QUICK_TRACE);
+  }
 }
 
-void FrameTraceAdapterImpl::SlowExecute(std::function<void()> && func)
-{
-    if (AccessFrameTrace()) {
-        FRAME_TRACE::TraceAndExecute(std::move(func), FRAME_TRACE::TraceType::SLOW_TRACE);
-    }
+void FrameTraceAdapterImpl::SlowExecute(std::function<void()> &&func) {
+  if (AccessFrameTrace()) {
+    FRAME_TRACE::TraceAndExecute(std::move(func),
+                                 FRAME_TRACE::TraceType::SLOW_TRACE);
+  }
 }
 
-bool FrameTraceAdapterImpl::EnableFrameTrace(const std::string &traceTag)
-{
-    if (AccessFrameTrace()) {
-        return FRAME_TRACE::FrameAwareTraceEnable(traceTag);
-    }
-    return false;
+bool FrameTraceAdapterImpl::EnableFrameTrace(const std::string &traceTag) {
+  if (AccessFrameTrace()) {
+    return FRAME_TRACE::FrameAwareTraceEnable(traceTag);
+  }
+  return false;
 }
 
-FrameTraceAdapter* FrameTraceAdapter::GetInstance()
-{
-    static FrameTraceAdapterImpl instance;
-    return &instance;
+FrameTraceAdapter *FrameTraceAdapter::GetInstance() {
+  static FrameTraceAdapterImpl instance;
+  return &instance;
 }
 
-bool FrameTraceAdapterImpl::IsEnabled()
-{
-    if (AccessFrameTrace()) {
-        return FRAME_TRACE::IsEnabled();
-    }
-    return false;
+bool FrameTraceAdapterImpl::IsEnabled() {
+  if (AccessFrameTrace()) {
+    return FRAME_TRACE::IsEnabled();
+  }
+  return false;
 }
 
-void FrameTraceAdapterImpl::SetFrameTraceLimit()
-{
-    bool limitEnabled = OHOS::system::GetBoolParameter(INTERVAL_LIMIT, false);
-    if (!limitEnabled) {
-        LOGI("Set FrameTraceLimit");
-        OHOS::system::SetParameter(INTERVAL_LIMIT, "true");
-    }
+void FrameTraceAdapterImpl::SetFrameTraceLimit() {
+  bool limitEnabled = OHOS::system::GetBoolParameter(INTERVAL_LIMIT, false);
+  if (!limitEnabled) {
+    LOGI("Set FrameTraceLimit");
+    OHOS::system::SetParameter(INTERVAL_LIMIT, "true");
+  }
 }
-}
+} // namespace OHOS::Ace

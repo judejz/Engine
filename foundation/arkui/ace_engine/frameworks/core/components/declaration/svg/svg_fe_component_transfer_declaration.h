@@ -21,15 +21,15 @@
 namespace OHOS::Ace {
 
 class SvgFeComponentTransferDeclaration : public SvgFeDeclaration {
-    DECLARE_ACE_TYPE(SvgFeComponentTransferDeclaration, SvgFeDeclaration);
+  DECLARE_ACE_TYPE(SvgFeComponentTransferDeclaration, SvgFeDeclaration);
 
 public:
-    SvgFeComponentTransferDeclaration() = default;
-    ~SvgFeComponentTransferDeclaration() override = default;
-    void InitializeStyle() override;
+  SvgFeComponentTransferDeclaration() = default;
+  ~SvgFeComponentTransferDeclaration() override = default;
+  void InitializeStyle() override;
 
 protected:
-    void InitSpecialized() override;
+  void InitSpecialized() override;
 };
 
 } // namespace OHOS::Ace

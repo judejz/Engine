@@ -33,203 +33,205 @@
 namespace OHOS::Ace {
 
 class RosenRenderBox : public RenderBox {
-    DECLARE_ACE_TYPE(RosenRenderBox, RenderBox);
+  DECLARE_ACE_TYPE(RosenRenderBox, RenderBox);
 
 public:
-    RosenRenderBox();
-    ~RosenRenderBox() override = default;
+  RosenRenderBox();
+  ~RosenRenderBox() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void CalculateAlignDeclaration() override;
-    bool SupportOpacity() override
-    {
-        return true;
-    }
-    void DrawOnPixelMap() override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void CalculateAlignDeclaration() override;
+  bool SupportOpacity() override { return true; }
+  void DrawOnPixelMap() override;
 
-    bool HasGeometryProperties() const override
-    {
-        return true;
-    }
-    void SyncGeometryProperties() override;
+  bool HasGeometryProperties() const override { return true; }
+  void SyncGeometryProperties() override;
 
-    void OnAttachContext() override;
+  void OnAttachContext() override;
 
-    void SetWidth(double width) override;
-    void SetHeight(double height) override;
-    void SetWidth(const Dimension& width) override;
-    void SetHeight(const Dimension& height) override;
-    void SetColor(const Color& color, bool isBackground) override;
-    void SetBackgroundSize(const BackgroundImageSize& size) override;
-    void SetBackgroundPosition(const BackgroundImagePosition& position) override;
-    void SetShadow(const Shadow& shadow) override;
-    void SetBorderWidth(double width, const BorderEdgeHelper& helper) override;
-    void SetBorderColor(const Color& color, const BorderEdgeHelper& helper) override;
-    void SetBorderStyle(BorderStyle borderStyle, const BorderEdgeHelper& helper) override;
-    void SetBorderRadius(double radius, const BorderRadiusHelper& helper) override;
-    void SetBlurRadius(const AnimatableDimension& radius) override;
-    void SetBackdropRadius(const AnimatableDimension& radius) override;
-    void SetWindowBlurProgress(double progress) override;
+  void SetWidth(double width) override;
+  void SetHeight(double height) override;
+  void SetWidth(const Dimension &width) override;
+  void SetHeight(const Dimension &height) override;
+  void SetColor(const Color &color, bool isBackground) override;
+  void SetBackgroundSize(const BackgroundImageSize &size) override;
+  void SetBackgroundPosition(const BackgroundImagePosition &position) override;
+  void SetShadow(const Shadow &shadow) override;
+  void SetBorderWidth(double width, const BorderEdgeHelper &helper) override;
+  void SetBorderColor(const Color &color,
+                      const BorderEdgeHelper &helper) override;
+  void SetBorderStyle(BorderStyle borderStyle,
+                      const BorderEdgeHelper &helper) override;
+  void SetBorderRadius(double radius,
+                       const BorderRadiusHelper &helper) override;
+  void SetBlurRadius(const AnimatableDimension &radius) override;
+  void SetBackdropRadius(const AnimatableDimension &radius) override;
+  void SetWindowBlurProgress(double progress) override;
 
-    double GetBoundsWidth();
-    double GetBoundsHeight();
+  double GetBoundsWidth();
+  double GetBoundsHeight();
 
-    void AnimateMouseHoverEnter() override;
-    void AnimateMouseHoverExit() override;
+  void AnimateMouseHoverEnter() override;
+  void AnimateMouseHoverExit() override;
 
 protected:
-    bool MaybeRelease() override;
+  bool MaybeRelease() override;
 
-    void OnVisibleChanged() override
-    {
-        RenderBox::OnVisibleChanged();
-        if (renderImage_) {
-            renderImage_->SetVisible(GetVisible());
-            renderImage_->OnVisibleChanged();
-        }
-
-        if (NeedWindowBlur()) {
-            if (GetVisible()) {
-                UpdateWindowBlurRRect();
-            } else {
-                UpdateWindowBlurRRect(true);
-            }
-        }
+  void OnVisibleChanged() override {
+    RenderBox::OnVisibleChanged();
+    if (renderImage_) {
+      renderImage_->SetVisible(GetVisible());
+      renderImage_->OnVisibleChanged();
     }
 
-    void OnHiddenChanged(bool hidden) override
-    {
-        RenderBox::OnHiddenChanged(hidden);
-
-        if (NeedWindowBlur()) {
-            if (GetHidden()) {
-                UpdateWindowBlurRRect(true);
-            } else {
-                UpdateWindowBlurRRect();
-            }
-        }
+    if (NeedWindowBlur()) {
+      if (GetVisible()) {
+        UpdateWindowBlurRRect();
+      } else {
+        UpdateWindowBlurRRect(true);
+      }
     }
+  }
 
-    void OnWindowBlurChanged() override
-    {
-        RenderBox::OnWindowBlurChanged();
+  void OnHiddenChanged(bool hidden) override {
+    RenderBox::OnHiddenChanged(hidden);
 
-        if (NeedWindowBlur()) {
-            UpdateWindowBlurRRect();
-        } else {
-            UpdateWindowBlurRRect(true);
-        }
+    if (NeedWindowBlur()) {
+      if (GetHidden()) {
+        UpdateWindowBlurRRect(true);
+      } else {
+        UpdateWindowBlurRRect();
+      }
     }
+  }
 
-    RRect GetWindowBlurRRect() const override
-    {
-        return windowBlurRRect_;
+  void OnWindowBlurChanged() override {
+    RenderBox::OnWindowBlurChanged();
+
+    if (NeedWindowBlur()) {
+      UpdateWindowBlurRRect();
+    } else {
+      UpdateWindowBlurRRect(true);
     }
+  }
 
-    void OnAppShow() override
-    {
-        RenderBox::OnAppShow();
-        if (renderImage_) {
-            renderImage_->OnAppShow();
-        }
+  RRect GetWindowBlurRRect() const override { return windowBlurRRect_; }
+
+  void OnAppShow() override {
+    RenderBox::OnAppShow();
+    if (renderImage_) {
+      renderImage_->OnAppShow();
     }
+  }
 
-    void OnAppHide() override
-    {
-        RenderBox::OnAppHide();
-        if (renderImage_) {
-            renderImage_->OnAppHide();
-        }
+  void OnAppHide() override {
+    RenderBox::OnAppHide();
+    if (renderImage_) {
+      renderImage_->OnAppHide();
     }
+  }
 
-    void CalculateRepeatParam();
+  void CalculateRepeatParam();
 
-    void SetFetchImageObjBackgroundTask(CancelableTask task)
-    {
-        if (fetchImageObjTask_) {
-            fetchImageObjTask_.Cancel(false);
-        }
-        fetchImageObjTask_ = task;
+  void SetFetchImageObjBackgroundTask(CancelableTask task) {
+    if (fetchImageObjTask_) {
+      fetchImageObjTask_.Cancel(false);
     }
+    fetchImageObjTask_ = task;
+  }
 
 private:
-    void SyncDecorationToRSNode();
+  void SyncDecorationToRSNode();
 
-    bool CheckBorderEdgeForRRect(const Border& border);
+  bool CheckBorderEdgeForRRect(const Border &border);
 #ifndef USE_ROSEN_DRAWING
-    SkVector GetSkRadii(const Radius& radius, double shrinkFactor, double borderWidth);
-    void UpdateBackgroundImage(const RefPtr<BackgroundImage>& image);
-    void UpdateBlurRRect(const SkRRect& rRect, const Offset& offset);
-    void UpdateBorderImageProvider(const RefPtr<BorderImage>& bImage);
-    SkRRect GetBoxRRect(const Offset& offset, const Border& border, double shrinkFactor, bool isRound);
+  SkVector GetSkRadii(const Radius &radius, double shrinkFactor,
+                      double borderWidth);
+  void UpdateBackgroundImage(const RefPtr<BackgroundImage> &image);
+  void UpdateBlurRRect(const SkRRect &rRect, const Offset &offset);
+  void UpdateBorderImageProvider(const RefPtr<BorderImage> &bImage);
+  SkRRect GetBoxRRect(const Offset &offset, const Border &border,
+                      double shrinkFactor, bool isRound);
 #else
-    RSPoint GetRadii(const Radius& radius, double shrinkFactor, double borderWidth);
-    void UpdateBackgroundImage(const RefPtr<BackgroundImage>& image);
-    void UpdateBlurRRect(const RSRoundRect& rRect, const Offset& offset);
-    void UpdateBorderImageProvider(const RefPtr<BorderImage>& bImage);
-    RSRoundRect GetBoxRRect(
-        const Offset& offset, const Border& border, double shrinkFactor, bool isRound);
+  RSPoint GetRadii(const Radius &radius, double shrinkFactor,
+                   double borderWidth);
+  void UpdateBackgroundImage(const RefPtr<BackgroundImage> &image);
+  void UpdateBlurRRect(const RSRoundRect &rRect, const Offset &offset);
+  void UpdateBorderImageProvider(const RefPtr<BorderImage> &bImage);
+  RSRoundRect GetBoxRRect(const Offset &offset, const Border &border,
+                          double shrinkFactor, bool isRound);
 #endif
-    float DimensionToPx(const Dimension& value, const Size& size, LengthMode type) const;
-    void GetSizeAndPosition(GeometryBoxType geometryBoxType, Size& size, Offset& position);
-    float GetFloatRadiusValue(const Dimension& src, const Dimension& dest, const Size& size, LengthMode type);
-
-#ifndef USE_ROSEN_DRAWING
-    bool CreateSkPath(const RefPtr<BasicShape>& basicShape, GeometryBoxType geometryBoxType, SkPath* skPath);
-    bool CreateInset(const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position, SkPath* skPath);
-    bool CreateCircle(const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position, SkPath* skPath);
-    bool CreateEllipse(const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position, SkPath* skPath);
-    bool CreatePolygon(const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position, SkPath* skPath);
-    bool CreatePath(const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position, SkPath* skPath);
-    bool CreateRect(const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position, SkPath* skPath);
-#else
-    bool CreatePath(
-        const RefPtr<BasicShape>& basicShape, GeometryBoxType geometryBoxType, RSPath* drawingPath);
-    bool CreateInset(const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position,
-        RSPath* drawingPath);
-    bool CreateCircle(const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position,
-        RSPath* drawingPath);
-    bool CreateEllipse(const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position,
-        RSPath* drawingPath);
-    bool CreatePolygon(const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position,
-        RSPath* drawingPath);
-    bool CreatePath(const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position,
-        RSPath* drawingPath);
-    bool CreateRect(const RefPtr<BasicShape>& basicShape, const Size& size, const Offset& position,
-        RSPath* drawingPath);
-#endif
-
-    void ImageDataPaintSuccess(const RefPtr<NG::CanvasImage>& image);
-    void ImageObjReady(const RefPtr<ImageObject>& imageObj);
-    void ImageObjFailed();
+  float DimensionToPx(const Dimension &value, const Size &size,
+                      LengthMode type) const;
+  void GetSizeAndPosition(GeometryBoxType geometryBoxType, Size &size,
+                          Offset &position);
+  float GetFloatRadiusValue(const Dimension &src, const Dimension &dest,
+                            const Size &size, LengthMode type);
 
 #ifndef USE_ROSEN_DRAWING
-    void PaintAccessibilityFocus(const SkRect& focusRect, RenderContext& context);
-    void PaintFocus(const SkRect& focusRect, RenderContext& context);
+  bool CreateSkPath(const RefPtr<BasicShape> &basicShape,
+                    GeometryBoxType geometryBoxType, SkPath *skPath);
+  bool CreateInset(const RefPtr<BasicShape> &basicShape, const Size &size,
+                   const Offset &position, SkPath *skPath);
+  bool CreateCircle(const RefPtr<BasicShape> &basicShape, const Size &size,
+                    const Offset &position, SkPath *skPath);
+  bool CreateEllipse(const RefPtr<BasicShape> &basicShape, const Size &size,
+                     const Offset &position, SkPath *skPath);
+  bool CreatePolygon(const RefPtr<BasicShape> &basicShape, const Size &size,
+                     const Offset &position, SkPath *skPath);
+  bool CreatePath(const RefPtr<BasicShape> &basicShape, const Size &size,
+                  const Offset &position, SkPath *skPath);
+  bool CreateRect(const RefPtr<BasicShape> &basicShape, const Size &size,
+                  const Offset &position, SkPath *skPath);
 #else
-    void PaintAccessibilityFocus(const RSRect& focusRect, RenderContext& context);
-    void PaintFocus(const RSRect& focusRect, RenderContext& context);
+  bool CreatePath(const RefPtr<BasicShape> &basicShape,
+                  GeometryBoxType geometryBoxType, RSPath *drawingPath);
+  bool CreateInset(const RefPtr<BasicShape> &basicShape, const Size &size,
+                   const Offset &position, RSPath *drawingPath);
+  bool CreateCircle(const RefPtr<BasicShape> &basicShape, const Size &size,
+                    const Offset &position, RSPath *drawingPath);
+  bool CreateEllipse(const RefPtr<BasicShape> &basicShape, const Size &size,
+                     const Offset &position, RSPath *drawingPath);
+  bool CreatePolygon(const RefPtr<BasicShape> &basicShape, const Size &size,
+                     const Offset &position, RSPath *drawingPath);
+  bool CreatePath(const RefPtr<BasicShape> &basicShape, const Size &size,
+                  const Offset &position, RSPath *drawingPath);
+  bool CreateRect(const RefPtr<BasicShape> &basicShape, const Size &size,
+                  const Offset &position, RSPath *drawingPath);
 #endif
-    void PaintBorderImage(const Offset& offset, SkCanvas* canvas, const sk_sp<SkImage>& image);
-    RRect windowBlurRRect_;
-    void FetchImageData();
-    std::string borderSrc_;
+
+  void ImageDataPaintSuccess(const RefPtr<NG::CanvasImage> &image);
+  void ImageObjReady(const RefPtr<ImageObject> &imageObj);
+  void ImageObjFailed();
+
 #ifndef USE_ROSEN_DRAWING
-    sk_sp<SkImage> image_;
+  void PaintAccessibilityFocus(const SkRect &focusRect, RenderContext &context);
+  void PaintFocus(const SkRect &focusRect, RenderContext &context);
 #else
-	std::shared_ptr<RSImage> image_;
+  void PaintAccessibilityFocus(const RSRect &focusRect, RenderContext &context);
+  void PaintFocus(const RSRect &focusRect, RenderContext &context);
 #endif
-    CancelableTask fetchImageObjTask_;
+  void PaintBorderImage(const Offset &offset, SkCanvas *canvas,
+                        const sk_sp<SkImage> &image);
+  RRect windowBlurRRect_;
+  void FetchImageData();
+  std::string borderSrc_;
+#ifndef USE_ROSEN_DRAWING
+  sk_sp<SkImage> image_;
+#else
+  std::shared_ptr<RSImage> image_;
+#endif
+  CancelableTask fetchImageObjTask_;
 
-    ImageObjSuccessCallback imageObjSuccessCallback_;
-    FailedCallback failedCallback_;
-    OnPostBackgroundTask onPostBackgroundTask_;
+  ImageObjSuccessCallback imageObjSuccessCallback_;
+  FailedCallback failedCallback_;
+  OnPostBackgroundTask onPostBackgroundTask_;
 
-    RefPtr<ImageObject> imageObj_;
-    UploadSuccessCallback uploadSuccessCallback_;
-    double dipScale_ = 0.0;
+  RefPtr<ImageObject> imageObj_;
+  UploadSuccessCallback uploadSuccessCallback_;
+  double dipScale_ = 0.0;
 };
 
 } // namespace OHOS::Ace

@@ -23,17 +23,17 @@
 namespace OHOS::Ace {
 
 class OptionElement : public ComponentGroupElement, public FocusGroup {
-    DECLARE_ACE_TYPE(OptionElement, ComponentGroupElement, FocusGroup);
+  DECLARE_ACE_TYPE(OptionElement, ComponentGroupElement, FocusGroup);
 
 public:
-    void PerformBuild() override;
+  void PerformBuild() override;
 
 protected:
-    bool OnKeyEvent(const KeyEvent& keyEvent) override;
-    void OnFocus() override;
-    void OnClick() override;
-    void OnBlur() override;
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override;
+  bool OnKeyEvent(const KeyEvent &keyEvent) override;
+  void OnFocus() override;
+  void OnClick() override;
+  void OnBlur() override;
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect) override;
 };
 
 } // namespace OHOS::Ace

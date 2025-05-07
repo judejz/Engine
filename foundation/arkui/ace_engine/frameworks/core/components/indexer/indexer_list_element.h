@@ -21,10 +21,10 @@
 namespace OHOS::Ace {
 
 class IndexerListElement : public SoleChildElement, public FocusGroup {
-    DECLARE_ACE_TYPE(IndexerListElement, SoleChildElement, FocusGroup);
+  DECLARE_ACE_TYPE(IndexerListElement, SoleChildElement, FocusGroup);
 
 public:
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override;
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect) override;
 };
 
 } // namespace OHOS::Ace

@@ -32,23 +32,24 @@ using namespace testing::ext;
 namespace OHOS::Ace {
 class UiEventTest : public testing::Test {
 public:
-    static void SetUpTestSuite()
-    {
-        NG::MockPipelineContext::SetUp();
-        MockContainer::SetUp();
-        MockContainer::Current()->pipelineContext_ = PipelineBase::GetCurrentContext();
-        auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-        PipelineBase::GetCurrentContext()->SetThemeManager(themeManager);
-        PipelineBase::GetCurrentContext()->SetEventManager(AceType::MakeRefPtr<EventManager>());
-        EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<PopupTheme>()));
-    }
-    static void TearDownTestSuite()
-    {
-        MockContainer::Current()->pipelineContext_ = nullptr;
-        NG::MockPipelineContext::TearDown();
-    }
-    void SetUp() {}
-    void TearDown() {}
+  static void SetUpTestSuite() {
+    NG::MockPipelineContext::SetUp();
+    MockContainer::SetUp();
+    MockContainer::Current()->pipelineContext_ =
+        PipelineBase::GetCurrentContext();
+    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+    PipelineBase::GetCurrentContext()->SetThemeManager(themeManager);
+    PipelineBase::GetCurrentContext()->SetEventManager(
+        AceType::MakeRefPtr<EventManager>());
+    EXPECT_CALL(*themeManager, GetTheme(_))
+        .WillRepeatedly(Return(AceType::MakeRefPtr<PopupTheme>()));
+  }
+  static void TearDownTestSuite() {
+    MockContainer::Current()->pipelineContext_ = nullptr;
+    NG::MockPipelineContext::TearDown();
+  }
+  void SetUp() {}
+  void TearDown() {}
 };
 
 /**
@@ -56,22 +57,21 @@ public:
  * @tc.desc: test UIEvent GetNodeProperty
  * @tc.type: FUNC
  */
-HWTEST_F(UiEventTest, UiEventTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     */
-    std::string pageUrl = "Pages/Index";
-    auto nodeProperties = std::unordered_map<std::string, std::string>();
+HWTEST_F(UiEventTest, UiEventTest001, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   */
+  std::string pageUrl = "Pages/Index";
+  auto nodeProperties = std::unordered_map<std::string, std::string>();
 
-    /**
-     * @tc.steps2: Call the function GetNodeProperty.
-     * @tc.expected: The function is run ok and IsAvailable() is true.
-     */
-    UIEvent::GetNodeProperty(pageUrl, nodeProperties);
+  /**
+   * @tc.steps2: Call the function GetNodeProperty.
+   * @tc.expected: The function is run ok and IsAvailable() is true.
+   */
+  UIEvent::GetNodeProperty(pageUrl, nodeProperties);
 
-    bool result = UIEventFunc::Get().IsAvailable();
-    EXPECT_FALSE(result);
+  bool result = UIEventFunc::Get().IsAvailable();
+  EXPECT_FALSE(result);
 }
 
 /**
@@ -79,20 +79,19 @@ HWTEST_F(UiEventTest, UiEventTest001, TestSize.Level1)
  * @tc.desc: test UIEvent GetSimplifiedInspectorTree
  * @tc.type: FUNC
  */
-HWTEST_F(UiEventTest, UiEventTest002, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     */
-    std::string tree = "treeTest";
+HWTEST_F(UiEventTest, UiEventTest002, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   */
+  std::string tree = "treeTest";
 
-    /**
-     * @tc.steps2: Call the function GetSimplifiedInspectorTree.
-     * @tc.expected: The function is run ok and IsAvailable() is true.
-     */
-    UIEvent::GetSimplifiedInspectorTree(tree);
-    bool result = UIEventFunc::Get().IsAvailable();
-    EXPECT_FALSE(result);
+  /**
+   * @tc.steps2: Call the function GetSimplifiedInspectorTree.
+   * @tc.expected: The function is run ok and IsAvailable() is true.
+   */
+  UIEvent::GetSimplifiedInspectorTree(tree);
+  bool result = UIEventFunc::Get().IsAvailable();
+  EXPECT_FALSE(result);
 }
 
 /**
@@ -100,23 +99,23 @@ HWTEST_F(UiEventTest, UiEventTest002, TestSize.Level1)
  * @tc.desc: test UIEventFunc RegisterUIEventObserver/UnregisterUIEventObserver
  * @tc.type: FUNC
  */
-HWTEST_F(UiEventTest, UiEventTest003, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters Call the function RegisterUIEventObserver.
-     */
-    std::string config = "configTest";
-    const std::shared_ptr<UIEventObserver> observer = nullptr;
-    UIEventFunc::RegisterUIEventObserver(config, observer);
-    bool result = UIEventFunc::Get().IsAvailable();
-    EXPECT_FALSE(result);
+HWTEST_F(UiEventTest, UiEventTest003, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters Call the function
+   * RegisterUIEventObserver.
+   */
+  std::string config = "configTest";
+  const std::shared_ptr<UIEventObserver> observer = nullptr;
+  UIEventFunc::RegisterUIEventObserver(config, observer);
+  bool result = UIEventFunc::Get().IsAvailable();
+  EXPECT_FALSE(result);
 
-    /**
-     * @tc.steps2: Call the function UnregisterUIEventObserver.
-     * @tc.expected: The function is run ok and IsAvailable() is true.
-     */
-    UIEventFunc::UnregisterUIEventObserver(observer);
-    bool result2 = UIEventFunc::Get().IsAvailable();
-    EXPECT_FALSE(result2);
+  /**
+   * @tc.steps2: Call the function UnregisterUIEventObserver.
+   * @tc.expected: The function is run ok and IsAvailable() is true.
+   */
+  UIEventFunc::UnregisterUIEventObserver(observer);
+  bool result2 = UIEventFunc::Get().IsAvailable();
+  EXPECT_FALSE(result2);
 }
 } // namespace OHOS::Ace

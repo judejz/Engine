@@ -17,21 +17,23 @@
 
 namespace OHOS::Ace {
 
-void RelativeContainerTestUtilsNG::AddAlignRule(const std::string& id, const AlignDirection& direction,
-    const HorizontalAlign& horizontalRule, std::map<AlignDirection, AlignRule>& alignRules)
-{
-    AlignRule alignRule;
-    alignRule.anchor = id;
-    alignRule.horizontal = horizontalRule;
-    alignRules[direction] = alignRule;
+void RelativeContainerTestUtilsNG::AddAlignRule(
+    const std::string &id, const AlignDirection &direction,
+    const HorizontalAlign &horizontalRule,
+    std::map<AlignDirection, AlignRule> &alignRules) {
+  AlignRule alignRule;
+  alignRule.anchor = id;
+  alignRule.horizontal = horizontalRule;
+  alignRules[direction] = alignRule;
 }
 
-void RelativeContainerTestUtilsNG::AddAlignRule(const std::string& id, const AlignDirection& direction,
-    const VerticalAlign& verticalRule, std::map<AlignDirection, AlignRule>& alignRules)
-{
-    AlignRule alignRule;
-    alignRule.anchor = id;
-    alignRule.vertical = verticalRule;
-    alignRules[direction] = alignRule;
+void RelativeContainerTestUtilsNG::AddAlignRule(
+    const std::string &id, const AlignDirection &direction,
+    const VerticalAlign &verticalRule,
+    std::map<AlignDirection, AlignRule> &alignRules) {
+  AlignRule alignRule;
+  alignRule.anchor = id;
+  alignRule.vertical = verticalRule;
+  alignRules[direction] = alignRule;
 }
 } // namespace OHOS::Ace

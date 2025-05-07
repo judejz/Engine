@@ -21,10 +21,10 @@
 #include <vector>
 
 struct JsFrames {
-    std::string functionName;
-    std::string fileName;
-    std::string pos;
-    uintptr_t *nativePointer = nullptr;
+  std::string functionName;
+  std::string fileName;
+  std::string pos;
+  uintptr_t *nativePointer = nullptr;
 };
 
 namespace OHOS {
@@ -34,38 +34,38 @@ class EventRunner;
 namespace AbilityRuntime {
 class Runtime {
 public:
-    enum class Language {
-        JS = 0,
-        CJ,
-    };
+  enum class Language {
+    JS = 0,
+    CJ,
+  };
 
-    struct Options {
-        Language lang = Language::CJ;
-        std::shared_ptr<AppExecFwk::EventRunner> eventRunner;
-        bool loadAce = true;
-        bool preload = false;
-        bool isBundle = true;
-        bool isDebugVersion = false;
-        std::string codePath = "";
-        std::string bundleName = "";
-        std::string appLibPath = "";
+  struct Options {
+    Language lang = Language::CJ;
+    std::shared_ptr<AppExecFwk::EventRunner> eventRunner;
+    bool loadAce = true;
+    bool preload = false;
+    bool isBundle = true;
+    bool isDebugVersion = false;
+    std::string codePath = "";
+    std::string bundleName = "";
+    std::string appLibPath = "";
 #ifdef ANDROID_PLATFORM
-        std::string appDataLibPath = "";
+    std::string appDataLibPath = "";
 #endif
-    };
+  };
 
-    static std::unique_ptr<Runtime> Create(const Options& options);
+  static std::unique_ptr<Runtime> Create(const Options &options);
 
-    Runtime() = default;
-    virtual ~Runtime() = default;
+  Runtime() = default;
+  virtual ~Runtime() = default;
 
-    virtual Language GetLanguage() const = 0;
+  virtual Language GetLanguage() const = 0;
 
-    Runtime(const Runtime&) = delete;
-    Runtime(Runtime&&) = delete;
-    Runtime& operator=(const Runtime&) = delete;
-    Runtime& operator=(Runtime&&) = delete;
+  Runtime(const Runtime &) = delete;
+  Runtime(Runtime &&) = delete;
+  Runtime &operator=(const Runtime &) = delete;
+  Runtime &operator=(Runtime &&) = delete;
 };
-}  // namespace AbilityRuntime
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_RUNTIME_RUNTIME_H
+} // namespace AbilityRuntime
+} // namespace OHOS
+#endif // OHOS_ABILITY_RUNTIME_RUNTIME_H

@@ -30,117 +30,92 @@ namespace {
 constexpr double BUTTON_ALPHA_DISABLED = 0.4;
 } // namespace
 class CounterTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(CounterTheme, Theme);
+  DECLARE_ACE_TYPE(CounterTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<CounterTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<CounterTheme> theme = AceType::MakeRefPtr<CounterTheme>();
-            if (!themeConstants) {
-                return theme;
-            }
+    RefPtr<CounterTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<CounterTheme> theme = AceType::MakeRefPtr<CounterTheme>();
+      if (!themeConstants) {
+        return theme;
+      }
 
-            // init theme from global data
-            ParsePattern(themeConstants, theme);
-            return theme;
-        }
-
-        void ParsePattern(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<CounterTheme>& theme) const
-        {
-            RefPtr<ThemeStyle> counterPattern = themeConstants->GetPatternByName(THEME_PATTERN_COUNTER);
-            if (!counterPattern) {
-                LOGW("find pattern of counter fail");
-                return;
-            }
-            theme->alphaDisabled_ = counterPattern->GetAttr<double>("button_alpha_disabled", BUTTON_ALPHA_DISABLED);
-            theme->contentTextStyle_.SetFontSize(counterPattern->GetAttr<Dimension>("title_font_size", 15.0_vp));
-            theme->contentTextStyle_.SetTextColor(counterPattern->GetAttr<Color>("title_font_color",
-                Color(0xff191919)));
-            theme->backgroundColor_ = counterPattern->GetAttr<Color>("title_background_color", Color::WHITE);
-        }
-    };
-
-    ~CounterTheme() override = default;
-
-    const TextStyle& GetContentTextStyle() const
-    {
-        return contentTextStyle_;
+      // init theme from global data
+      ParsePattern(themeConstants, theme);
+      return theme;
     }
 
-    double GetAlphaDisabled() const
-    {
-        return alphaDisabled_;
+    void ParsePattern(const RefPtr<ThemeConstants> &themeConstants,
+                      const RefPtr<CounterTheme> &theme) const {
+      RefPtr<ThemeStyle> counterPattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_COUNTER);
+      if (!counterPattern) {
+        LOGW("find pattern of counter fail");
+        return;
+      }
+      theme->alphaDisabled_ = counterPattern->GetAttr<double>(
+          "button_alpha_disabled", BUTTON_ALPHA_DISABLED);
+      theme->contentTextStyle_.SetFontSize(
+          counterPattern->GetAttr<Dimension>("title_font_size", 15.0_vp));
+      theme->contentTextStyle_.SetTextColor(counterPattern->GetAttr<Color>(
+          "title_font_color", Color(0xff191919)));
+      theme->backgroundColor_ = counterPattern->GetAttr<Color>(
+          "title_background_color", Color::WHITE);
     }
+  };
 
-    const Color& GetBackGroundColor() const
-    {
-        return backgroundColor_;
-    }
+  ~CounterTheme() override = default;
 
-    const Dimension& GetHeight() const
-    {
-        return height_;
-    }
+  const TextStyle &GetContentTextStyle() const { return contentTextStyle_; }
 
-    const Dimension& GetWidth() const
-    {
-        return width_;
-    }
+  double GetAlphaDisabled() const { return alphaDisabled_; }
 
-    const Dimension& GetControlWidth() const
-    {
-        return controlWidth_;
-    }
+  const Color &GetBackGroundColor() const { return backgroundColor_; }
 
-    const Dimension& GetContentWidth() const
-    {
-        return contentWidth_;
-    }
+  const Dimension &GetHeight() const { return height_; }
 
-    const NG::BorderRadiusProperty& GetBorderRadius() const
-    {
-        return borderRadius_;
-    }
+  const Dimension &GetWidth() const { return width_; }
 
-    const NG::BorderWidthProperty& GetBorderWidth() const
-    {
-        return borderWidth_;
-    }
+  const Dimension &GetControlWidth() const { return controlWidth_; }
 
-    const NG::BorderWidthProperty& GetContentBorderWidth() const
-    {
-        return contentBorderWidth_;
-    }
+  const Dimension &GetContentWidth() const { return contentWidth_; }
 
-    const NG::BorderColorProperty& GetBorderColor() const
-    {
-        return borderColor_;
-    }
+  const NG::BorderRadiusProperty &GetBorderRadius() const {
+    return borderRadius_;
+  }
 
-    const NG::BorderStyleProperty& GetBorderStyle() const
-    {
-        return borderStyle_;
-    }
+  const NG::BorderWidthProperty &GetBorderWidth() const { return borderWidth_; }
+
+  const NG::BorderWidthProperty &GetContentBorderWidth() const {
+    return contentBorderWidth_;
+  }
+
+  const NG::BorderColorProperty &GetBorderColor() const { return borderColor_; }
+
+  const NG::BorderStyleProperty &GetBorderStyle() const { return borderStyle_; }
 
 private:
-    TextStyle contentTextStyle_;
-    Color backgroundColor_ = Color(0xff191919);
-    Dimension height_ = 32.0_vp;
-    Dimension width_ = 100.0_vp;
-    Dimension controlWidth_ = 32.0_vp;
-    Dimension contentWidth_ = 36.0_vp;
-    double alphaDisabled_ = 0.4;
-    NG::BorderRadiusProperty borderRadius_ = { 4.0_vp, 4.0_vp, 4.0_vp, 4.0_vp };
-    NG::BorderWidthProperty borderWidth_ = { 1.0_vp, 1.0_vp, 1.0_vp, 1.0_vp };
-    NG::BorderWidthProperty contentBorderWidth_ = { 0.0_vp, 1.0_vp, 0.0_vp, 1.0_vp };
-    NG::BorderColorProperty borderColor_ = { Color::GRAY, Color::GRAY, Color::GRAY, Color::GRAY };
-    NG::BorderStyleProperty borderStyle_ = { BorderStyle::SOLID, BorderStyle::SOLID, BorderStyle::SOLID,
-        BorderStyle::SOLID };
+  TextStyle contentTextStyle_;
+  Color backgroundColor_ = Color(0xff191919);
+  Dimension height_ = 32.0_vp;
+  Dimension width_ = 100.0_vp;
+  Dimension controlWidth_ = 32.0_vp;
+  Dimension contentWidth_ = 36.0_vp;
+  double alphaDisabled_ = 0.4;
+  NG::BorderRadiusProperty borderRadius_ = {4.0_vp, 4.0_vp, 4.0_vp, 4.0_vp};
+  NG::BorderWidthProperty borderWidth_ = {1.0_vp, 1.0_vp, 1.0_vp, 1.0_vp};
+  NG::BorderWidthProperty contentBorderWidth_ = {0.0_vp, 1.0_vp, 0.0_vp,
+                                                 1.0_vp};
+  NG::BorderColorProperty borderColor_ = {Color::GRAY, Color::GRAY, Color::GRAY,
+                                          Color::GRAY};
+  NG::BorderStyleProperty borderStyle_ = {
+      BorderStyle::SOLID, BorderStyle::SOLID, BorderStyle::SOLID,
+      BorderStyle::SOLID};
 };
 
 } // namespace OHOS::Ace

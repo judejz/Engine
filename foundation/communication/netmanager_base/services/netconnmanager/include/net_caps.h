@@ -25,59 +25,59 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetCaps {
 public:
-    NetCaps() = default;
-    ~NetCaps() = default;
-    explicit NetCaps(const std::set<NetCap> &caps);
+  NetCaps() = default;
+  ~NetCaps() = default;
+  explicit NetCaps(const std::set<NetCap> &caps);
 
-    bool operator==(const NetCaps &netCaps) const;
+  bool operator==(const NetCaps &netCaps) const;
 
-    /**
-     * Determine if a NetCap is valid or not
-     *
-     * @param cap NetCap to check
-     * @return bool cap is valid or not
-     */
-    bool IsValidNetCap(NetCap cap);
+  /**
+   * Determine if a NetCap is valid or not
+   *
+   * @param cap NetCap to check
+   * @return bool cap is valid or not
+   */
+  bool IsValidNetCap(NetCap cap);
 
-    /**
-     * Insert a NetCap
-     *
-     * @param cap A NetCap to insert
-     */
-    void InsertNetCap(NetCap cap);
+  /**
+   * Insert a NetCap
+   *
+   * @param cap A NetCap to insert
+   */
+  void InsertNetCap(NetCap cap);
 
-    /**
-     * Remove a NetCap
-     *
-     * @param cap Netcap to remove
-     */
-    void RemoveNetCap(NetCap cap);
+  /**
+   * Remove a NetCap
+   *
+   * @param cap Netcap to remove
+   */
+  void RemoveNetCap(NetCap cap);
 
-    /**
-     * Determine NetCap exist or not
-     *
-     * @param cap Netcap to check
-     * @return bool cap exist or not
-     */
-    bool HasNetCap(NetCap cap) const;
+  /**
+   * Determine NetCap exist or not
+   *
+   * @param cap Netcap to check
+   * @return bool cap exist or not
+   */
+  bool HasNetCap(NetCap cap) const;
 
-    /**
-     * Determine NetCaps exist or not
-     *
-     * @param cap Netcaps to check
-     * @return bool NetCaps exist or not
-     */
-    bool HasNetCaps(const std::set<NetCap> &caps) const;
+  /**
+   * Determine NetCaps exist or not
+   *
+   * @param cap Netcaps to check
+   * @return bool NetCaps exist or not
+   */
+  bool HasNetCaps(const std::set<NetCap> &caps) const;
 
-    /**
-     * Restorage all Netcap to a std::set<NetCap>
-     *
-     * @return std::set<NetCap> with all Netcap
-     */
-    std::set<NetCap> ToSet() const;
+  /**
+   * Restorage all Netcap to a std::set<NetCap>
+   *
+   * @return std::set<NetCap> with all Netcap
+   */
+  std::set<NetCap> ToSet() const;
 
 private:
-    uint32_t caps_{0};
+  uint32_t caps_{0};
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

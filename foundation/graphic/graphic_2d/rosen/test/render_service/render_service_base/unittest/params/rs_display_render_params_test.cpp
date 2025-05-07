@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
-#include "params/rs_display_render_params.h"
 #include "limit_number.h"
+#include "params/rs_display_render_params.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -23,21 +23,18 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSDisplayRenderParamsTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    static void DisplayTestInfo();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+  static void DisplayTestInfo();
 };
 
 void RSDisplayRenderParamsTest::SetUpTestCase() {}
 void RSDisplayRenderParamsTest::TearDownTestCase() {}
 void RSDisplayRenderParamsTest::SetUp() {}
 void RSDisplayRenderParamsTest::TearDown() {}
-void RSDisplayRenderParamsTest::DisplayTestInfo()
-{
-    return;
-}
+void RSDisplayRenderParamsTest::DisplayTestInfo() { return; }
 
 /**
  * @tc.name: OnSync001
@@ -45,13 +42,12 @@ void RSDisplayRenderParamsTest::DisplayTestInfo()
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSDisplayRenderParamsTest, OnSync001, TestSize.Level1)
-{
-    constexpr NodeId id = TestSrc::limitNumber::Uint64[2];
-    std::unique_ptr<RSRenderParams> target = nullptr;
-    RSDisplayRenderParams params(id);
-    params.OnSync(target);
-    EXPECT_FALSE(params.isMainAndLeashSurfaceDirty_);
+HWTEST_F(RSDisplayRenderParamsTest, OnSync001, TestSize.Level1) {
+  constexpr NodeId id = TestSrc::limitNumber::Uint64[2];
+  std::unique_ptr<RSRenderParams> target = nullptr;
+  RSDisplayRenderParams params(id);
+  params.OnSync(target);
+  EXPECT_FALSE(params.isMainAndLeashSurfaceDirty_);
 }
 
 /**
@@ -60,12 +56,12 @@ HWTEST_F(RSDisplayRenderParamsTest, OnSync001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSDisplayRenderParamsTest, SetMainAndLeashSurfaceDirty001, TestSize.Level1)
-{
-    constexpr NodeId id = TestSrc::limitNumber::Uint64[3];
-    RSDisplayRenderParams params(id);
-    auto res = params.GetMainAndLeashSurfaceDirty();
-    params.SetMainAndLeashSurfaceDirty(res);
+HWTEST_F(RSDisplayRenderParamsTest, SetMainAndLeashSurfaceDirty001,
+         TestSize.Level1) {
+  constexpr NodeId id = TestSrc::limitNumber::Uint64[3];
+  RSDisplayRenderParams params(id);
+  auto res = params.GetMainAndLeashSurfaceDirty();
+  params.SetMainAndLeashSurfaceDirty(res);
 }
 
 /**
@@ -74,12 +70,11 @@ HWTEST_F(RSDisplayRenderParamsTest, SetMainAndLeashSurfaceDirty001, TestSize.Lev
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSDisplayRenderParamsTest, SetRotationChanged001, TestSize.Level1)
-{
-    constexpr NodeId id = TestSrc::limitNumber::Uint64[4];
-    RSDisplayRenderParams params(id);
-    auto res = params.IsRotationChanged();
-    params.SetRotationChanged(res);
+HWTEST_F(RSDisplayRenderParamsTest, SetRotationChanged001, TestSize.Level1) {
+  constexpr NodeId id = TestSrc::limitNumber::Uint64[4];
+  RSDisplayRenderParams params(id);
+  auto res = params.IsRotationChanged();
+  params.SetRotationChanged(res);
 }
 
 /**
@@ -88,12 +83,11 @@ HWTEST_F(RSDisplayRenderParamsTest, SetRotationChanged001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSDisplayRenderParamsTest, SetHDRPresent001, TestSize.Level1)
-{
-    constexpr NodeId id = TestSrc::limitNumber::Uint64[5];
-    RSDisplayRenderParams params(id);
-    auto res = params.GetHDRPresent();
-    params.SetHDRPresent(res);
+HWTEST_F(RSDisplayRenderParamsTest, SetHDRPresent001, TestSize.Level1) {
+  constexpr NodeId id = TestSrc::limitNumber::Uint64[5];
+  RSDisplayRenderParams params(id);
+  auto res = params.GetHDRPresent();
+  params.SetHDRPresent(res);
 }
 
 /**
@@ -102,12 +96,11 @@ HWTEST_F(RSDisplayRenderParamsTest, SetHDRPresent001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSDisplayRenderParamsTest, SetNewColorSpace001, TestSize.Level1)
-{
-    constexpr NodeId id = TestSrc::limitNumber::Uint64[6];
-    RSDisplayRenderParams params(id);
-    GraphicColorGamut newColorSpace = GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB;
-    params.SetNewColorSpace(newColorSpace);
+HWTEST_F(RSDisplayRenderParamsTest, SetNewColorSpace001, TestSize.Level1) {
+  constexpr NodeId id = TestSrc::limitNumber::Uint64[6];
+  RSDisplayRenderParams params(id);
+  GraphicColorGamut newColorSpace = GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB;
+  params.SetNewColorSpace(newColorSpace);
 }
 
 /**
@@ -116,12 +109,11 @@ HWTEST_F(RSDisplayRenderParamsTest, SetNewColorSpace001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSDisplayRenderParamsTest, SetNewPixelFormat001, TestSize.Level1)
-{
-    constexpr NodeId id = TestSrc::limitNumber::Uint64[0];
-    RSDisplayRenderParams params(id);
-    auto res = params.GetNewPixelFormat();
-    params.SetNewPixelFormat(res);
+HWTEST_F(RSDisplayRenderParamsTest, SetNewPixelFormat001, TestSize.Level1) {
+  constexpr NodeId id = TestSrc::limitNumber::Uint64[0];
+  RSDisplayRenderParams params(id);
+  auto res = params.GetNewPixelFormat();
+  params.SetNewPixelFormat(res);
 }
 
 /**
@@ -130,12 +122,11 @@ HWTEST_F(RSDisplayRenderParamsTest, SetNewPixelFormat001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSDisplayRenderParamsTest, HasSecurityLayer001, TestSize.Level1)
-{
-    constexpr NodeId id = TestSrc::limitNumber::Uint64[0];
-    RSDisplayRenderParams params(id);
-    auto displayHasSecSurface = params.GetDisplayHasSecSurface();
-    EXPECT_FALSE(params.HasSecurityLayer());
+HWTEST_F(RSDisplayRenderParamsTest, HasSecurityLayer001, TestSize.Level1) {
+  constexpr NodeId id = TestSrc::limitNumber::Uint64[0];
+  RSDisplayRenderParams params(id);
+  auto displayHasSecSurface = params.GetDisplayHasSecSurface();
+  EXPECT_FALSE(params.HasSecurityLayer());
 }
 
 /**
@@ -144,12 +135,11 @@ HWTEST_F(RSDisplayRenderParamsTest, HasSecurityLayer001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSDisplayRenderParamsTest, HasSkipLayer001, TestSize.Level1)
-{
-    constexpr NodeId id = TestSrc::limitNumber::Uint64[0];
-    RSDisplayRenderParams params(id);
-    params.displayHasSkipSurface_[1] = false;
-    EXPECT_FALSE(params.HasSkipLayer());
+HWTEST_F(RSDisplayRenderParamsTest, HasSkipLayer001, TestSize.Level1) {
+  constexpr NodeId id = TestSrc::limitNumber::Uint64[0];
+  RSDisplayRenderParams params(id);
+  params.displayHasSkipSurface_[1] = false;
+  EXPECT_FALSE(params.HasSkipLayer());
 }
 
 /**
@@ -158,27 +148,11 @@ HWTEST_F(RSDisplayRenderParamsTest, HasSkipLayer001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSDisplayRenderParamsTest, HasProtectedLayer001, TestSize.Level1)
-{
-    constexpr NodeId id = TestSrc::limitNumber::Uint64[2];
-    RSDisplayRenderParams params(id);
-    params.displayHasProtectedSurface_[1] = false;
-    EXPECT_FALSE(params.HasProtectedLayer());
-}
-
-
-/**
- * @tc.name: HasCaptureWindow001
- * @tc.desc:
- * @tc.type:FUNC
- * @tc.require:
- */
-HWTEST_F(RSDisplayRenderParamsTest, HasCaptureWindow001, TestSize.Level1)
-{
-    constexpr NodeId id = TestSrc::limitNumber::Uint64[3];
-    RSDisplayRenderParams params(id);
-    params.hasCaptureWindow_[1] = false;
-    EXPECT_FALSE(params.HasCaptureWindow());
+HWTEST_F(RSDisplayRenderParamsTest, HasProtectedLayer001, TestSize.Level1) {
+  constexpr NodeId id = TestSrc::limitNumber::Uint64[2];
+  RSDisplayRenderParams params(id);
+  params.displayHasProtectedSurface_[1] = false;
+  EXPECT_FALSE(params.HasProtectedLayer());
 }
 
 /**
@@ -187,12 +161,24 @@ HWTEST_F(RSDisplayRenderParamsTest, HasCaptureWindow001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSDisplayRenderParamsTest, SetNeedOffscreen001, TestSize.Level1)
-{
-    constexpr NodeId id = TestSrc::limitNumber::Uint64[3];
-    RSDisplayRenderParams params(id);
-    auto needOffscreen = params.GetNeedOffscreen();
-    params.SetNeedOffscreen(needOffscreen);
+HWTEST_F(RSDisplayRenderParamsTest, HasCaptureWindow001, TestSize.Level1) {
+  constexpr NodeId id = TestSrc::limitNumber::Uint64[3];
+  RSDisplayRenderParams params(id);
+  params.hasCaptureWindow_[1] = false;
+  EXPECT_FALSE(params.HasCaptureWindow());
+}
+
+/**
+ * @tc.name: HasCaptureWindow001
+ * @tc.desc:
+ * @tc.type:FUNC
+ * @tc.require:
+ */
+HWTEST_F(RSDisplayRenderParamsTest, SetNeedOffscreen001, TestSize.Level1) {
+  constexpr NodeId id = TestSrc::limitNumber::Uint64[3];
+  RSDisplayRenderParams params(id);
+  auto needOffscreen = params.GetNeedOffscreen();
+  params.SetNeedOffscreen(needOffscreen);
 }
 
 /**
@@ -201,11 +187,10 @@ HWTEST_F(RSDisplayRenderParamsTest, SetNeedOffscreen001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesIACYVJ
  */
-HWTEST_F(RSDisplayRenderParamsTest, IsSpecialLayerChanged001, TestSize.Level1)
-{
-    constexpr NodeId id = 0;
-    RSDisplayRenderParams params(id);
-    EXPECT_FALSE(params.IsSpecialLayerChanged());
+HWTEST_F(RSDisplayRenderParamsTest, IsSpecialLayerChanged001, TestSize.Level1) {
+  constexpr NodeId id = 0;
+  RSDisplayRenderParams params(id);
+  EXPECT_FALSE(params.IsSpecialLayerChanged());
 }
 
 /**
@@ -214,10 +199,9 @@ HWTEST_F(RSDisplayRenderParamsTest, IsSpecialLayerChanged001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesIAKMJP
  */
-HWTEST_F(RSDisplayRenderParamsTest, GetSecurityExemption001, TestSize.Level1)
-{
-    constexpr NodeId id = TestSrc::limitNumber::Uint64[0];
-    RSDisplayRenderParams params(id);
-    EXPECT_FALSE(params.GetSecurityExemption());
+HWTEST_F(RSDisplayRenderParamsTest, GetSecurityExemption001, TestSize.Level1) {
+  constexpr NodeId id = TestSrc::limitNumber::Uint64[0];
+  RSDisplayRenderParams params(id);
+  EXPECT_FALSE(params.GetSecurityExemption());
 }
 } // namespace OHOS::Rosen

@@ -15,15 +15,14 @@
 
 #include "cj_color_mgr_utils.h"
 
-char* Utils::MallocCString(const std::string& origin)
-{
-    if (origin.empty()) {
-        return nullptr;
-    }
-    auto len = origin.length() + 1;
-    char* res = static_cast<char*>(malloc(sizeof(char) * len));
-    if (res == nullptr) {
-        return nullptr;
-    }
-    return std::char_traits<char>::copy(res, origin.c_str(), len);
+char *Utils::MallocCString(const std::string &origin) {
+  if (origin.empty()) {
+    return nullptr;
+  }
+  auto len = origin.length() + 1;
+  char *res = static_cast<char *>(malloc(sizeof(char) * len));
+  if (res == nullptr) {
+    return nullptr;
+  }
+  return std::char_traits<char>::copy(res, origin.c_str(), len);
 }

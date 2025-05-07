@@ -23,23 +23,26 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSPixelMapShader : public Drawing::ExtendObject {
 public:
-    RSPixelMapShader() = default;
-    RSPixelMapShader(
-        std::shared_ptr<Media::PixelMap> pixelMap, Drawing::TileMode tileX, Drawing::TileMode tileY,
-        const Drawing::SamplingOptions& sampling, const Drawing::Matrix& matrix);
-    ~RSPixelMapShader() override = default;
+  RSPixelMapShader() = default;
+  RSPixelMapShader(std::shared_ptr<Media::PixelMap> pixelMap,
+                   Drawing::TileMode tileX, Drawing::TileMode tileY,
+                   const Drawing::SamplingOptions &sampling,
+                   const Drawing::Matrix &matrix);
+  ~RSPixelMapShader() override = default;
 #ifdef ROSEN_OHOS
-    bool Marshalling(Parcel& parcel) override;
-    bool Unmarshalling(Parcel& parcel) override;
+  bool Marshalling(Parcel &parcel) override;
+  bool Unmarshalling(Parcel &parcel) override;
 #endif
-    // Be Careful: this Function will return an Object Ptr which should be managed by Caller.
-    void* GenerateBaseObject() override;
+  // Be Careful: this Function will return an Object Ptr which should be managed
+  // by Caller.
+  void *GenerateBaseObject() override;
+
 private:
-    std::shared_ptr<Media::PixelMap> pixelMap_;
-    Drawing::TileMode tileX_;
-    Drawing::TileMode tileY_;
-    Drawing::SamplingOptions sampling_;
-    Drawing::Matrix matrix_;
+  std::shared_ptr<Media::PixelMap> pixelMap_;
+  Drawing::TileMode tileX_;
+  Drawing::TileMode tileY_;
+  Drawing::SamplingOptions sampling_;
+  Drawing::Matrix matrix_;
 };
 } // namespace Rosen
 } // namespace OHOS

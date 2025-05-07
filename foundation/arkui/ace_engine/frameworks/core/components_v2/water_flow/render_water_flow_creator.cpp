@@ -16,16 +16,15 @@
 #include "rosen_render_water_flow.h"
 
 namespace OHOS::Ace::V2 {
-RefPtr<RenderNode> RenderWaterFlow::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderWaterFlow::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderWaterFlow>();
+    return AceType::MakeRefPtr<RosenRenderWaterFlow>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace::V2

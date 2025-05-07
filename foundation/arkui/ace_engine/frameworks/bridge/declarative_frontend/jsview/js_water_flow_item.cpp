@@ -22,49 +22,55 @@ namespace OHOS::Ace {
 std::unique_ptr<WaterFlowItemModel> WaterFlowItemModel::instance_ = nullptr;
 std::mutex WaterFlowItemModel::mutex_;
 
-WaterFlowItemModel* WaterFlowItemModel::GetInstance()
-{
+WaterFlowItemModel *WaterFlowItemModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::WaterFlowItemModelNG());
+      instance_.reset(new NG::WaterFlowItemModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::WaterFlowItemModelNG());
-            } else {
-                instance_.reset(new Framework::WaterFlowItemModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::WaterFlowItemModelNG());
+      } else {
+        instance_.reset(new Framework::WaterFlowItemModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
-void JSWaterFlowItem::Create()
-{
-    WaterFlowItemModel::GetInstance()->Create();
-}
+void JSWaterFlowItem::Create() { WaterFlowItemModel::GetInstance()->Create(); }
 
-void JSWaterFlowItem::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSWaterFlowItem>::Declare("FlowItem");
+void JSWaterFlowItem::JSBind(BindingTarget globalObj) {
+  JSClass<JSWaterFlowItem>::Declare("FlowItem");
 
-    MethodOptions opt = MethodOptions::NONE;
-    JSClass<JSWaterFlowItem>::StaticMethod("create", &JSWaterFlowItem::Create, opt);
-    JSClass<JSWaterFlowItem>::StaticMethod("onClick", &JSInteractableView::JsOnClick);
-    JSClass<JSWaterFlowItem>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
-    JSClass<JSWaterFlowItem>::StaticMethod("onHover", &JSInteractableView::JsOnHover);
-    JSClass<JSWaterFlowItem>::StaticMethod("onKeyEvent", &JSInteractableView::JsOnKey);
-    JSClass<JSWaterFlowItem>::StaticMethod("onDeleteEvent", &JSInteractableView::JsOnDelete);
-    JSClass<JSWaterFlowItem>::StaticMethod("onAttach", &JSInteractableView::JsOnAttach);
-    JSClass<JSWaterFlowItem>::StaticMethod("onAppear", &JSInteractableView::JsOnAppear);
-    JSClass<JSWaterFlowItem>::StaticMethod("onDetach", &JSInteractableView::JsOnDetach);
-    JSClass<JSWaterFlowItem>::StaticMethod("onDisAppear", &JSInteractableView::JsOnDisAppear);
-    JSClass<JSWaterFlowItem>::StaticMethod("remoteMessage", &JSInteractableView::JsCommonRemoteMessage);
+  MethodOptions opt = MethodOptions::NONE;
+  JSClass<JSWaterFlowItem>::StaticMethod("create", &JSWaterFlowItem::Create,
+                                         opt);
+  JSClass<JSWaterFlowItem>::StaticMethod("onClick",
+                                         &JSInteractableView::JsOnClick);
+  JSClass<JSWaterFlowItem>::StaticMethod("onTouch",
+                                         &JSInteractableView::JsOnTouch);
+  JSClass<JSWaterFlowItem>::StaticMethod("onHover",
+                                         &JSInteractableView::JsOnHover);
+  JSClass<JSWaterFlowItem>::StaticMethod("onKeyEvent",
+                                         &JSInteractableView::JsOnKey);
+  JSClass<JSWaterFlowItem>::StaticMethod("onDeleteEvent",
+                                         &JSInteractableView::JsOnDelete);
+  JSClass<JSWaterFlowItem>::StaticMethod("onAttach",
+                                         &JSInteractableView::JsOnAttach);
+  JSClass<JSWaterFlowItem>::StaticMethod("onAppear",
+                                         &JSInteractableView::JsOnAppear);
+  JSClass<JSWaterFlowItem>::StaticMethod("onDetach",
+                                         &JSInteractableView::JsOnDetach);
+  JSClass<JSWaterFlowItem>::StaticMethod("onDisAppear",
+                                         &JSInteractableView::JsOnDisAppear);
+  JSClass<JSWaterFlowItem>::StaticMethod(
+      "remoteMessage", &JSInteractableView::JsCommonRemoteMessage);
 
-    JSClass<JSWaterFlowItem>::InheritAndBind<JSContainerBase>(globalObj);
+  JSClass<JSWaterFlowItem>::InheritAndBind<JSContainerBase>(globalObj);
 }
 } // namespace OHOS::Ace::Framework

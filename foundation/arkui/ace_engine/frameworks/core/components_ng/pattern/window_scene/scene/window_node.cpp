@@ -24,129 +24,133 @@ constexpr float MOUSE_RECT_HOT_VP = 4.0f;
 constexpr float TOUCH_RECT_HOT_VP = 20.0f;
 constexpr double DEFAULT_HOT_DENSITY = 1.5f;
 std::map<int32_t, WeakPtr<WindowNode>> g_windowNodeMap;
+} // namespace
+
+WindowNode::WindowNode(const std::string &tag, int32_t nodeId,
+                       int32_t sessionId, const RefPtr<Pattern> &pattern,
+                       bool isRoot)
+    : FrameNode(tag, nodeId, pattern, isRoot) {
+  sessionId_ = sessionId;
 }
 
-WindowNode::WindowNode(const std::string& tag,
-    int32_t nodeId, int32_t sessionId, const RefPtr<Pattern>& pattern, bool isRoot)
-    : FrameNode(tag, nodeId, pattern, isRoot)
-{
-    sessionId_ = sessionId;
+WindowNode::~WindowNode() { g_windowNodeMap.erase(sessionId_); }
+
+RefPtr<WindowNode> WindowNode::GetOrCreateWindowNode(
+    const std::string &tag, int32_t nodeId, int32_t sessionId,
+    const std::function<RefPtr<Pattern>(void)> &patternCreator) {
+  auto windowNode =
+      ElementRegister::GetInstance()->GetSpecificItemById<WindowNode>(nodeId);
+  if (windowNode) {
+    if (windowNode->GetTag() == tag) {
+      return windowNode;
+    }
+    ElementRegister::GetInstance()->RemoveItemSilently(nodeId);
+    auto parent = windowNode->GetParent();
+    if (parent) {
+      parent->RemoveChild(windowNode);
+    }
+  }
+
+  auto iter = g_windowNodeMap.find(sessionId);
+  if (iter != g_windowNodeMap.end()) {
+    auto node = iter->second.Upgrade();
+    if (node) {
+      return node;
+    }
+  }
+
+  auto pattern =
+      patternCreator ? patternCreator() : AceType::MakeRefPtr<Pattern>();
+  windowNode =
+      AceType::MakeRefPtr<WindowNode>(tag, nodeId, sessionId, pattern, false);
+  windowNode->InitializePatternAndContext();
+  ElementRegister::GetInstance()->AddUINode(windowNode);
+  g_windowNodeMap.emplace(sessionId, WeakPtr<WindowNode>(windowNode));
+  return windowNode;
 }
 
-WindowNode::~WindowNode()
-{
-    g_windowNodeMap.erase(sessionId_);
+void WindowNode::SetParent(const WeakPtr<UINode> &parent) {
+  auto prevParent = GetParent();
+  if (prevParent && prevParent != parent.Upgrade()) {
+    RemoveFromParentCleanly(Claim(this), prevParent);
+  }
+  UINode::SetParent(parent);
 }
 
-RefPtr<WindowNode> WindowNode::GetOrCreateWindowNode(const std::string& tag,
-    int32_t nodeId, int32_t sessionId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
-{
-    auto windowNode = ElementRegister::GetInstance()->GetSpecificItemById<WindowNode>(nodeId);
-    if (windowNode) {
-        if (windowNode->GetTag() == tag) {
-            return windowNode;
+bool WindowNode::IsOutOfTouchTestRegion(const PointF &parentLocalPoint,
+                                        const TouchEvent &touchEvent) {
+  auto pattern = GetPattern<WindowPattern>();
+  if (pattern != nullptr) {
+    auto hotAreas = pattern->GetHotAreas();
+    if (!hotAreas.empty()) {
+      auto hotRects = ConvertHotRects(hotAreas);
+      for (auto &hotRect : hotRects) {
+        if (hotRect.IsInRegion(parentLocalPoint)) {
+          return false;
         }
-        ElementRegister::GetInstance()->RemoveItemSilently(nodeId);
-        auto parent = windowNode->GetParent();
-        if (parent) {
-            parent->RemoveChild(windowNode);
-        }
+      }
+      return true;
     }
-
-    auto iter = g_windowNodeMap.find(sessionId);
-    if (iter != g_windowNodeMap.end()) {
-        auto node = iter->second.Upgrade();
-        if (node) {
-            return node;
-        }
-    }
-
-    auto pattern = patternCreator ? patternCreator() : AceType::MakeRefPtr<Pattern>();
-    windowNode = AceType::MakeRefPtr<WindowNode>(tag, nodeId, sessionId, pattern, false);
-    windowNode->InitializePatternAndContext();
-    ElementRegister::GetInstance()->AddUINode(windowNode);
-    g_windowNodeMap.emplace(sessionId, WeakPtr<WindowNode>(windowNode));
-    return windowNode;
+  }
+  const auto &rect = GetPaintRectWithTransform();
+  const auto &hotRect =
+      ConvertHotRect(rect, static_cast<int32_t>(touchEvent.sourceType));
+  if (!hotRect.IsInRegion(parentLocalPoint)) {
+    return true;
+  }
+  return false;
 }
 
-void WindowNode::SetParent(const WeakPtr<UINode>& parent)
-{
-    auto prevParent = GetParent();
-    if (prevParent && prevParent != parent.Upgrade()) {
-        RemoveFromParentCleanly(Claim(this), prevParent);
+std::vector<RectF> WindowNode::GetResponseRegionList(const RectF &rect,
+                                                     int32_t sourceType) {
+  auto pattern = GetPattern<WindowPattern>();
+  if (pattern != nullptr) {
+    auto hotAreas = pattern->GetHotAreas();
+    if (!hotAreas.empty()) {
+      return ConvertHotRects(hotAreas);
     }
-    UINode::SetParent(parent);
+  }
+  std::vector<RectF> responseRegionList;
+  responseRegionList.emplace_back(ConvertHotRect(rect, sourceType));
+  return responseRegionList;
 }
 
-bool WindowNode::IsOutOfTouchTestRegion(const PointF& parentLocalPoint, const TouchEvent& touchEvent)
-{
-    auto pattern = GetPattern<WindowPattern>();
-    if (pattern != nullptr) {
-        auto hotAreas = pattern->GetHotAreas();
-        if (!hotAreas.empty()) {
-            auto hotRects = ConvertHotRects(hotAreas);
-            for (auto& hotRect : hotRects) {
-                if (hotRect.IsInRegion(parentLocalPoint)) {
-                    return false;
-                }
-            }
-            return true;
-        }
-    }
-    const auto& rect = GetPaintRectWithTransform();
-    const auto& hotRect = ConvertHotRect(rect, static_cast<int32_t>(touchEvent.sourceType));
-    if (!hotRect.IsInRegion(parentLocalPoint)) {
-        return true;
-    }
-    return false;
-}
-
-std::vector<RectF> WindowNode::GetResponseRegionList(const RectF& rect, int32_t sourceType)
-{
-    auto pattern = GetPattern<WindowPattern>();
-    if (pattern != nullptr) {
-        auto hotAreas = pattern->GetHotAreas();
-        if (!hotAreas.empty()) {
-            return ConvertHotRects(hotAreas);
-        }
-    }
-    std::vector<RectF> responseRegionList;
-    responseRegionList.emplace_back(ConvertHotRect(rect, sourceType));
-    return responseRegionList;
-}
-
-std::vector<RectF> WindowNode::ConvertHotRects(const std::vector<Rosen::Rect>& hotAreas)
-{
-    std::vector<RectF> responseRegionList;
-    for (size_t i = 0; i < hotAreas.size(); i++) {
-        float hotX = static_cast<float>(hotAreas[i].posX_);
-        float hotY = static_cast<float>(hotAreas[i].posY_);
-        float hotWidth = static_cast<float>(hotAreas[i].width_);
-        float hotHeight = static_cast<float>(hotAreas[i].height_);
-        RectF rectHot(hotX, hotY, hotWidth, hotHeight);
-        responseRegionList.emplace_back(rectHot);
-    }
-    return responseRegionList;
-}
-
-RectF WindowNode::ConvertHotRect(const RectF& rect, int32_t sourceType)
-{
-    auto pattern = GetPattern<WindowPattern>();
-    if (pattern != nullptr && pattern->GetSession() != nullptr &&
-        (pattern->GetSession()->GetWindowType() != Rosen::WindowType::WINDOW_TYPE_APP_MAIN_WINDOW &&
-        pattern->GetSession()->GetWindowType() != Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW)) {
-        return rect;
-    }
-    float hotOffsetVp = (sourceType == static_cast<int32_t>(Ace::SourceType::MOUSE)) ?
-        MOUSE_RECT_HOT_VP : TOUCH_RECT_HOT_VP;
-    auto context = PipelineContext::GetCurrentContext();
-    double density = (context != nullptr) ? context->GetDensity() : DEFAULT_HOT_DENSITY;
-    float hotOffset = static_cast<float>(hotOffsetVp * density);
-    float hotX = rect.GetX() - hotOffset;
-    float hotY = rect.GetY() - hotOffset;
-    float hotWidth = rect.Width() + hotOffset * 2;
-    float hotHeight = rect.Height() + hotOffset * 2;
+std::vector<RectF>
+WindowNode::ConvertHotRects(const std::vector<Rosen::Rect> &hotAreas) {
+  std::vector<RectF> responseRegionList;
+  for (size_t i = 0; i < hotAreas.size(); i++) {
+    float hotX = static_cast<float>(hotAreas[i].posX_);
+    float hotY = static_cast<float>(hotAreas[i].posY_);
+    float hotWidth = static_cast<float>(hotAreas[i].width_);
+    float hotHeight = static_cast<float>(hotAreas[i].height_);
     RectF rectHot(hotX, hotY, hotWidth, hotHeight);
-    return rectHot;
+    responseRegionList.emplace_back(rectHot);
+  }
+  return responseRegionList;
+}
+
+RectF WindowNode::ConvertHotRect(const RectF &rect, int32_t sourceType) {
+  auto pattern = GetPattern<WindowPattern>();
+  if (pattern != nullptr && pattern->GetSession() != nullptr &&
+      (pattern->GetSession()->GetWindowType() !=
+           Rosen::WindowType::WINDOW_TYPE_APP_MAIN_WINDOW &&
+       pattern->GetSession()->GetWindowType() !=
+           Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW)) {
+    return rect;
+  }
+  float hotOffsetVp =
+      (sourceType == static_cast<int32_t>(Ace::SourceType::MOUSE))
+          ? MOUSE_RECT_HOT_VP
+          : TOUCH_RECT_HOT_VP;
+  auto context = PipelineContext::GetCurrentContext();
+  double density =
+      (context != nullptr) ? context->GetDensity() : DEFAULT_HOT_DENSITY;
+  float hotOffset = static_cast<float>(hotOffsetVp * density);
+  float hotX = rect.GetX() - hotOffset;
+  float hotY = rect.GetY() - hotOffset;
+  float hotWidth = rect.Width() + hotOffset * 2;
+  float hotHeight = rect.Height() + hotOffset * 2;
+  RectF rectHot(hotX, hotY, hotWidth, hotHeight);
+  return rectHot;
 }
 } // namespace OHOS::Ace::NG

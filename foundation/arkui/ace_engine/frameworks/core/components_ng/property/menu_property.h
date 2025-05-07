@@ -25,63 +25,69 @@
 namespace OHOS::Ace::NG {
 
 enum class MenuType {
-    // ----- Menu Containers ------
-    MENU,         // corresponds to .bindMenu attribute
-    CONTEXT_MENU, // corresponds to .bindContextMenu attribute, lives in a SubWindow
-    SUB_MENU,     // secondary menu container in a multi-level menu
+  // ----- Menu Containers ------
+  MENU,         // corresponds to .bindMenu attribute
+  CONTEXT_MENU, // corresponds to .bindContextMenu attribute, lives in a
+                // SubWindow
+  SUB_MENU,     // secondary menu container in a multi-level menu
 
-    // ----- innerMenu Node, corersponds to <Menu> tag in the frontend ------
-    MULTI_MENU,   // called multi because it's a multi-leveled menu, its MenuItems can trigger subMenus
-    DESKTOP_MENU, // menu specialized for desktop UI, enabled when multiple sibiling <Menu> nodes are present
+  // ----- innerMenu Node, corersponds to <Menu> tag in the frontend ------
+  MULTI_MENU,   // called multi because it's a multi-leveled menu, its MenuItems
+                // can trigger subMenus
+  DESKTOP_MENU, // menu specialized for desktop UI, enabled when multiple
+                // sibiling <Menu> nodes are present
 
-    // ----- special menu used in other components ------
-    NAVIGATION_MENU,               // menu used in a Navigation component
-    SELECT_OVERLAY_EXTENSION_MENU, // menu used in SelectOverlay Extension of text component,skip menu layout algorithm
-    SELECT_OVERLAY_CUSTOM_MENU,    // menu used in SelectOverlay for custom menu
-                                   // click menu item whill not trigger close menu
-    SELECT_OVERLAY_SUB_MENU,       // menu type used for select overlay sub menu
-    SELECT_OVERLAY_RIGHT_CLICK_MENU, // menu type used for select overlay menu triggered by right-click
+  // ----- special menu used in other components ------
+  NAVIGATION_MENU,               // menu used in a Navigation component
+  SELECT_OVERLAY_EXTENSION_MENU, // menu used in SelectOverlay Extension of text
+                                 // component,skip menu layout algorithm
+  SELECT_OVERLAY_CUSTOM_MENU,    // menu used in SelectOverlay for custom menu
+                                 // click menu item whill not trigger close menu
+  SELECT_OVERLAY_SUB_MENU,       // menu type used for select overlay sub menu
+  SELECT_OVERLAY_RIGHT_CLICK_MENU, // menu type used for select overlay menu
+                                   // triggered by right-click
 };
 
 enum class ContextMenuRegisterType : char {
-    NORMAL_TYPE = 0,
-    CUSTOM_TYPE = 1,
+  NORMAL_TYPE = 0,
+  CUSTOM_TYPE = 1,
 };
 
 enum class MenuBindingType {
-    LONG_PRESS,
-    RIGHT_CLICK,
+  LONG_PRESS,
+  RIGHT_CLICK,
 };
 
 struct MenuParam {
-    std::string title;
-    OffsetF positionOffset;
-    bool setShow = false;
-    bool isShow = false;
-    MenuBindingType menuBindType = MenuBindingType::LONG_PRESS;
-    ContextMenuRegisterType contextMenuRegisterType = ContextMenuRegisterType::NORMAL_TYPE;
-    std::function<void(const std::string&)> onStateChange;
-    std::optional<Placement> placement;
-    std::function<void()> onAppear;
-    std::function<void()> onDisappear;
-    std::function<void()> aboutToAppear;
-    std::function<void()> aboutToDisappear;
-    std::optional<bool> enableArrow;
-    std::optional<Dimension> arrowOffset;
-    bool isShowInSubWindow = true;
-    bool hasTransitionEffect = false;
-    RefPtr<NG::ChainedTransitionEffect> transition;
-    bool hasPreviewTransitionEffect = false;
-    RefPtr<NG::ChainedTransitionEffect> previewTransition;
-    MenuType type = MenuType::MENU;
-    MenuPreviewMode previewMode = MenuPreviewMode::NONE;
-    MenuPreviewAnimationOptions previewAnimationOptions;
-    bool isShowHoverImage = false;
-    MenuPreviewAnimationOptions hoverImageAnimationOptions;
-    std::optional<EffectOption> backgroundEffectOption;
-    std::optional<Color> backgroundColor;
-    std::optional<int32_t> backgroundBlurStyle;
-    std::optional<NG::BorderRadiusProperty> borderRadius;
+  std::string title;
+  OffsetF positionOffset;
+  bool setShow = false;
+  bool isShow = false;
+  MenuBindingType menuBindType = MenuBindingType::LONG_PRESS;
+  ContextMenuRegisterType contextMenuRegisterType =
+      ContextMenuRegisterType::NORMAL_TYPE;
+  std::function<void(const std::string &)> onStateChange;
+  std::optional<Placement> placement;
+  std::function<void()> onAppear;
+  std::function<void()> onDisappear;
+  std::function<void()> aboutToAppear;
+  std::function<void()> aboutToDisappear;
+  std::optional<bool> enableArrow;
+  std::optional<Dimension> arrowOffset;
+  bool isShowInSubWindow = true;
+  bool hasTransitionEffect = false;
+  RefPtr<NG::ChainedTransitionEffect> transition;
+  bool hasPreviewTransitionEffect = false;
+  RefPtr<NG::ChainedTransitionEffect> previewTransition;
+  MenuType type = MenuType::MENU;
+  MenuPreviewMode previewMode = MenuPreviewMode::NONE;
+  MenuPreviewAnimationOptions previewAnimationOptions;
+  bool isShowHoverImage = false;
+  MenuPreviewAnimationOptions hoverImageAnimationOptions;
+  std::optional<EffectOption> backgroundEffectOption;
+  std::optional<Color> backgroundColor;
+  std::optional<int32_t> backgroundBlurStyle;
+  std::optional<NG::BorderRadiusProperty> borderRadius;
 };
 
 } // namespace OHOS::Ace::NG

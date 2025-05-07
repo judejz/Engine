@@ -23,14 +23,14 @@
 
 extern "C" {
 struct CAnimatorOptions {
-    int32_t duration;
-    char* easing;
-    int32_t delay;
-    char* fill;
-    char* direction;
-    int32_t iterations;
-    double begin;
-    double end;
+  int32_t duration;
+  char *easing;
+  int32_t delay;
+  char *fill;
+  char *direction;
+  int32_t iterations;
+  double begin;
+  double end;
 };
 
 CJ_EXPORT int64_t FfiAnimatorCreate(CAnimatorOptions option);

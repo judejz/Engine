@@ -12,11 +12,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifdef ENABLE_RECORDING_DCL
-#include "gtest/gtest.h"
 #include "benchmarks/rs_recording_thread.h"
 #include "render_context/render_context.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -24,10 +24,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSRecordingThreadTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSRecordingThreadTest::SetUpTestCase() {}
@@ -41,12 +41,12 @@ void RSRecordingThreadTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSRecordingThreadTest, CheckAndRecording001, TestSize.Level1)
-{
-    RenderContext* renderContext = RenderContextFactory::GetInstance().CreateEngine();
-    RSRecordingThread rsRecordingThread(renderContext);
-    bool ret = rsRecordingThread.CheckAndRecording();
-    EXPECT_EQ(ret, false);
+HWTEST_F(RSRecordingThreadTest, CheckAndRecording001, TestSize.Level1) {
+  RenderContext *renderContext =
+      RenderContextFactory::GetInstance().CreateEngine();
+  RSRecordingThread rsRecordingThread(renderContext);
+  bool ret = rsRecordingThread.CheckAndRecording();
+  EXPECT_EQ(ret, false);
 }
 
 /**
@@ -55,12 +55,12 @@ HWTEST_F(RSRecordingThreadTest, CheckAndRecording001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSRecordingThreadTest, GetCurDumpFrame001, TestSize.Level1)
-{
-    RenderContext* renderContext = RenderContextFactory::GetInstance().CreateEngine();
-    RSRecordingThread rsRecordingThread(renderContext);
-    bool ret = rsRecordingThread.GetCurDumpFrame();
-    EXPECT_EQ(ret, 0);
+HWTEST_F(RSRecordingThreadTest, GetCurDumpFrame001, TestSize.Level1) {
+  RenderContext *renderContext =
+      RenderContextFactory::GetInstance().CreateEngine();
+  RSRecordingThread rsRecordingThread(renderContext);
+  bool ret = rsRecordingThread.GetCurDumpFrame();
+  EXPECT_EQ(ret, 0);
 }
 
 /**
@@ -69,14 +69,14 @@ HWTEST_F(RSRecordingThreadTest, GetCurDumpFrame001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI5HRIF
  */
-HWTEST_F(RSRecordingThreadTest, RecordingToFile001, TestSize.Level1)
-{
-    int w = 150;
-    int h = 300;
-    auto list = std::make_shared<Drawing::DrawCmdList>(w, h);
-    RenderContext* renderContext = RenderContextFactory::GetInstance().CreateEngine();
-    RSRecordingThread rsRecordingThread(renderContext);
-    rsRecordingThread.RecordingToFile(list);
+HWTEST_F(RSRecordingThreadTest, RecordingToFile001, TestSize.Level1) {
+  int w = 150;
+  int h = 300;
+  auto list = std::make_shared<Drawing::DrawCmdList>(w, h);
+  RenderContext *renderContext =
+      RenderContextFactory::GetInstance().CreateEngine();
+  RSRecordingThread rsRecordingThread(renderContext);
+  rsRecordingThread.RecordingToFile(list);
 }
 } // namespace OHOS::Rosen
 #endif // ENABLE_RECORDING_DCL

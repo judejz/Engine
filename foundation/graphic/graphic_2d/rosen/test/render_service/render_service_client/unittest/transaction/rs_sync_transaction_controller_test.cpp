@@ -25,10 +25,10 @@ namespace OHOS::Rosen {
 
 class RSSyncTransactionControllerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSSyncTransactionControllerTest::SetUpTestCase() {}
@@ -42,15 +42,16 @@ void RSSyncTransactionControllerTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issueI9V4DP
  */
-HWTEST_F(RSSyncTransactionControllerTest, GetRSTransaction001, TestSize.Level1)
-{
-    RSSyncTransactionController* instance = RSSyncTransactionController::GetInstance();
-    std::shared_ptr<RSTransaction> ptr = instance->GetRSTransaction();
-    EXPECT_TRUE(ptr == nullptr);
+HWTEST_F(RSSyncTransactionControllerTest, GetRSTransaction001,
+         TestSize.Level1) {
+  RSSyncTransactionController *instance =
+      RSSyncTransactionController::GetInstance();
+  std::shared_ptr<RSTransaction> ptr = instance->GetRSTransaction();
+  EXPECT_TRUE(ptr == nullptr);
 
-    instance->needCloseSync_ = true;
-    ptr = instance->GetRSTransaction();
-    EXPECT_TRUE(ptr != nullptr);
+  instance->needCloseSync_ = true;
+  ptr = instance->GetRSTransaction();
+  EXPECT_TRUE(ptr != nullptr);
 }
 
 /**
@@ -59,20 +60,21 @@ HWTEST_F(RSSyncTransactionControllerTest, GetRSTransaction001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9V4DP
  */
-HWTEST_F(RSSyncTransactionControllerTest, OpenSyncTransaction001, TestSize.Level1)
-{
-    RSSyncTransactionController* instance = RSSyncTransactionController::GetInstance();
-    instance->needCloseSync_ = false;
-    instance->OpenSyncTransaction();
-    EXPECT_TRUE(instance->needCloseSync_);
+HWTEST_F(RSSyncTransactionControllerTest, OpenSyncTransaction001,
+         TestSize.Level1) {
+  RSSyncTransactionController *instance =
+      RSSyncTransactionController::GetInstance();
+  instance->needCloseSync_ = false;
+  instance->OpenSyncTransaction();
+  EXPECT_TRUE(instance->needCloseSync_);
 
-    instance->OpenSyncTransaction();
-    EXPECT_TRUE(instance->needCloseSync_);
+  instance->OpenSyncTransaction();
+  EXPECT_TRUE(instance->needCloseSync_);
 
-    instance->rsTransaction_ = nullptr;
-    instance->needCloseSync_ = false;
-    instance->OpenSyncTransaction();
-    EXPECT_TRUE(instance->rsTransaction_ == nullptr);
+  instance->rsTransaction_ = nullptr;
+  instance->needCloseSync_ = false;
+  instance->OpenSyncTransaction();
+  EXPECT_TRUE(instance->rsTransaction_ == nullptr);
 }
 
 /**
@@ -81,20 +83,21 @@ HWTEST_F(RSSyncTransactionControllerTest, OpenSyncTransaction001, TestSize.Level
  * @tc.type: FUNC
  * @tc.require: issueI9V4DP
  */
-HWTEST_F(RSSyncTransactionControllerTest, CloseSyncTransaction001, TestSize.Level1)
-{
-    RSSyncTransactionController* instance = RSSyncTransactionController::GetInstance();
-    EXPECT_TRUE(instance->needCloseSync_);
-    instance->CloseSyncTransaction();
-    EXPECT_TRUE(!instance->needCloseSync_);
+HWTEST_F(RSSyncTransactionControllerTest, CloseSyncTransaction001,
+         TestSize.Level1) {
+  RSSyncTransactionController *instance =
+      RSSyncTransactionController::GetInstance();
+  EXPECT_TRUE(instance->needCloseSync_);
+  instance->CloseSyncTransaction();
+  EXPECT_TRUE(!instance->needCloseSync_);
 
-    instance->CloseSyncTransaction();
-    EXPECT_TRUE(!instance->needCloseSync_);
+  instance->CloseSyncTransaction();
+  EXPECT_TRUE(!instance->needCloseSync_);
 
-    instance->needCloseSync_ = true;
-    instance->rsTransaction_ = std::make_shared<RSTransaction>();
-    instance->CloseSyncTransaction();
-    EXPECT_TRUE(instance->rsTransaction_ != nullptr);
-    EXPECT_TRUE(!instance->needCloseSync_);
+  instance->needCloseSync_ = true;
+  instance->rsTransaction_ = std::make_shared<RSTransaction>();
+  instance->CloseSyncTransaction();
+  EXPECT_TRUE(instance->rsTransaction_ != nullptr);
+  EXPECT_TRUE(!instance->needCloseSync_);
 }
 } // namespace OHOS::Rosen

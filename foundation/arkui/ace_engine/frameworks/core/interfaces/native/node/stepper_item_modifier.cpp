@@ -20,77 +20,61 @@
 #include "core/pipeline/base/element_register.h"
 
 namespace OHOS::Ace::NG {
-void SetNextLabel(ArkUINodeHandle node, ArkUI_CharPtr value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    std::string rightLabel = value;
-    StepperItemModelNG::SetNextLabel(frameNode, rightLabel);
+void SetNextLabel(ArkUINodeHandle node, ArkUI_CharPtr value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  std::string rightLabel = value;
+  StepperItemModelNG::SetNextLabel(frameNode, rightLabel);
 }
 
-void ResetNextLabel(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    StepperItemModelNG::ResetNextLabel(frameNode);
+void ResetNextLabel(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  StepperItemModelNG::ResetNextLabel(frameNode);
 }
 
-void SetPrevLabel(ArkUINodeHandle node, ArkUI_CharPtr value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    std::string leftLabel = value;
-    StepperItemModelNG::SetPrevLabel(frameNode, leftLabel);
+void SetPrevLabel(ArkUINodeHandle node, ArkUI_CharPtr value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  std::string leftLabel = value;
+  StepperItemModelNG::SetPrevLabel(frameNode, leftLabel);
 }
 
-void ResetPrevLabel(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    StepperItemModelNG::ResetPrevLabel(frameNode);
+void ResetPrevLabel(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  StepperItemModelNG::ResetPrevLabel(frameNode);
 }
 
-void SetStatus(ArkUINodeHandle node, ArkUI_CharPtr value)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    std::string labelStatus = value;
-    StepperItemModelNG::SetStatus(frameNode, labelStatus);
+void SetStatus(ArkUINodeHandle node, ArkUI_CharPtr value) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  std::string labelStatus = value;
+  StepperItemModelNG::SetStatus(frameNode, labelStatus);
 }
 
-void ResetStatus(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    StepperItemModelNG::ResetStatus(frameNode);
+void ResetStatus(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  StepperItemModelNG::ResetStatus(frameNode);
 }
 namespace NodeModifier {
-const ArkUIStepperItemModifier* GetStepperItemModifier()
-{
-    static const ArkUIStepperItemModifier modifier = {
-        SetNextLabel,
-        ResetNextLabel,
-        SetPrevLabel,
-        ResetPrevLabel,
-        SetStatus,
-        ResetStatus,
-    };
+const ArkUIStepperItemModifier *GetStepperItemModifier() {
+  static const ArkUIStepperItemModifier modifier = {
+      SetNextLabel,   ResetNextLabel, SetPrevLabel,
+      ResetPrevLabel, SetStatus,      ResetStatus,
+  };
 
-    return &modifier;
+  return &modifier;
 }
 
-const CJUIStepperItemModifier* GetCJUIStepperItemModifier()
-{
-    static const CJUIStepperItemModifier modifier = {
-        SetNextLabel,
-        ResetNextLabel,
-        SetPrevLabel,
-        ResetPrevLabel,
-        SetStatus,
-        ResetStatus,
-    };
+const CJUIStepperItemModifier *GetCJUIStepperItemModifier() {
+  static const CJUIStepperItemModifier modifier = {
+      SetNextLabel,   ResetNextLabel, SetPrevLabel,
+      ResetPrevLabel, SetStatus,      ResetStatus,
+  };
 
-    return &modifier;
+  return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

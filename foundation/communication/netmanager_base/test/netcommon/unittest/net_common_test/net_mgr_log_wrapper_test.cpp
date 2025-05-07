@@ -25,10 +25,10 @@ using namespace testing::ext;
 
 class NetMgrLogWrapperTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void NetMgrLogWrapperTest::SetUpTestCase() {}
@@ -39,38 +39,34 @@ void NetMgrLogWrapperTest::SetUp() {}
 
 void NetMgrLogWrapperTest::TearDown() {}
 
-HWTEST_F(NetMgrLogWrapperTest, JudgeLevelTest001, TestSize.Level1)
-{
-    auto ret = NetMgrLogWrapper::JudgeLevel(NetMgrLogLevel::INFO);
-    ASSERT_TRUE(ret);
-    NetMgrLogWrapper::SetLogLevel(NetMgrLogLevel::FATAL);
-    auto level = NetMgrLogWrapper::GetLogLevel();
-    ASSERT_EQ(level, NetMgrLogLevel::FATAL);
-    ret = NetMgrLogWrapper::JudgeLevel(NetMgrLogLevel::INFO);
-    ASSERT_FALSE(ret);
+HWTEST_F(NetMgrLogWrapperTest, JudgeLevelTest001, TestSize.Level1) {
+  auto ret = NetMgrLogWrapper::JudgeLevel(NetMgrLogLevel::INFO);
+  ASSERT_TRUE(ret);
+  NetMgrLogWrapper::SetLogLevel(NetMgrLogLevel::FATAL);
+  auto level = NetMgrLogWrapper::GetLogLevel();
+  ASSERT_EQ(level, NetMgrLogLevel::FATAL);
+  ret = NetMgrLogWrapper::JudgeLevel(NetMgrLogLevel::INFO);
+  ASSERT_FALSE(ret);
 }
 
-HWTEST_F(NetMgrLogWrapperTest, GetBriefFileNameTest001, TestSize.Level1)
-{
-    const std::string testFile = "testFile";
-    auto ret = NetMgrLogWrapper::GetBriefFileName(testFile);
-    EXPECT_EQ(ret, testFile);
+HWTEST_F(NetMgrLogWrapperTest, GetBriefFileNameTest001, TestSize.Level1) {
+  const std::string testFile = "testFile";
+  auto ret = NetMgrLogWrapper::GetBriefFileName(testFile);
+  EXPECT_EQ(ret, testFile);
 }
 
-HWTEST_F(NetMgrLogWrapperTest, GetBriefFileNameTest002, TestSize.Level1)
-{
-    const std::string testPath = "test";
-    const std::string testFileName = "testFile";
-    auto ret = NetMgrLogWrapper::GetBriefFileName(testPath + "/" + testFileName);
-    EXPECT_EQ(ret, testFileName);
+HWTEST_F(NetMgrLogWrapperTest, GetBriefFileNameTest002, TestSize.Level1) {
+  const std::string testPath = "test";
+  const std::string testFileName = "testFile";
+  auto ret = NetMgrLogWrapper::GetBriefFileName(testPath + "/" + testFileName);
+  EXPECT_EQ(ret, testFileName);
 }
 
-HWTEST_F(NetMgrLogWrapperTest, GetBriefFileNameTest003, TestSize.Level1)
-{
-    const std::string testPath = "test";
-    const std::string testFileName = "testFile";
-    auto ret = NetMgrLogWrapper::GetBriefFileName(testPath + "\\" + testFileName);
-    EXPECT_EQ(ret, testFileName);
+HWTEST_F(NetMgrLogWrapperTest, GetBriefFileNameTest003, TestSize.Level1) {
+  const std::string testPath = "test";
+  const std::string testFileName = "testFile";
+  auto ret = NetMgrLogWrapper::GetBriefFileName(testPath + "\\" + testFileName);
+  EXPECT_EQ(ret, testFileName);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

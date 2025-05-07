@@ -25,17 +25,18 @@ class FrameNode;
 
 class ACE_EXPORT StackModelNG : public StackModel {
 public:
-    void Create(Alignment align) override;
-    static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
-    void SetStackFit(StackFit fit) override {}
-    void SetOverflow(Overflow overflow) override {}
-    void SetAlignment(Alignment align) override;
-    void SetHasHeight() override {}
-    void SetHasWidth() override {}
-    static void SetAlignment(FrameNode* frameNode, Alignment align);
-    static Alignment GetAlignment(FrameNode* frameNode);
+  void Create(Alignment align) override;
+  static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
+  void SetStackFit(StackFit fit) override {}
+  void SetOverflow(Overflow overflow) override {}
+  void SetAlignment(Alignment align) override;
+  void SetHasHeight() override {}
+  void SetHasWidth() override {}
+  static void SetAlignment(FrameNode *frameNode, Alignment align);
+  static Alignment GetAlignment(FrameNode *frameNode);
+
 private:
-    void Create() override;
+  void Create() override;
 };
 
 } // namespace OHOS::Ace::NG

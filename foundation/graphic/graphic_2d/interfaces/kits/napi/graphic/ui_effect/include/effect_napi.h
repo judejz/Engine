@@ -40,21 +40,25 @@ namespace Rosen {
 
 class EffectNapi {
 public:
-    EffectNapi();
-    ~EffectNapi();
-    static napi_value Init(napi_env env, napi_value exports);
+  EffectNapi();
+  ~EffectNapi();
+  static napi_value Init(napi_env env, napi_value exports);
 
 private:
-    static thread_local napi_ref sConstructor_;
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void* nativeObject, void* finalize);
+  static thread_local napi_ref sConstructor_;
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *nativeObject, void *finalize);
 
-    static napi_value CreateEffect(napi_env env, napi_callback_info info);
-    static napi_value CreateBrightnessBlender(napi_env env, napi_callback_info info);
-    static napi_value SetbackgroundColorBlender(napi_env env, napi_callback_info info);
-    static bool ParseBrightnessBlender(napi_env env, napi_value jsObject, std::shared_ptr<BrightnessBlender> blender);
+  static napi_value CreateEffect(napi_env env, napi_callback_info info);
+  static napi_value CreateBrightnessBlender(napi_env env,
+                                            napi_callback_info info);
+  static napi_value SetbackgroundColorBlender(napi_env env,
+                                              napi_callback_info info);
+  static bool
+  ParseBrightnessBlender(napi_env env, napi_value jsObject,
+                         std::shared_ptr<BrightnessBlender> blender);
 
-    std::shared_ptr<VisualEffect> m_EffectObj = nullptr;
+  std::shared_ptr<VisualEffect> m_EffectObj = nullptr;
 };
 } // namespace Rosen
 } // namespace OHOS

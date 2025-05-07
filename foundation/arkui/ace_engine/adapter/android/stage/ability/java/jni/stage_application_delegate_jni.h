@@ -25,24 +25,30 @@ namespace AbilityRuntime {
 namespace Platform {
 class StageApplicationDelegateJni {
 public:
-    StageApplicationDelegateJni() = delete;
-    ~StageApplicationDelegateJni() = delete;
+  StageApplicationDelegateJni() = delete;
+  ~StageApplicationDelegateJni() = delete;
 
-    static bool Register(const std::shared_ptr<JNIEnv>& env);
-    static void SetNativeAssetManager(JNIEnv* env, jclass myclass, jobject assetManager);
-    static void SetHapPath(JNIEnv* env, jclass myclass, jstring str);
-    static void SetAssetsFileRelativePath(JNIEnv* env, jclass myclass, jstring str);
-    static void LaunchApplication(JNIEnv* env, jclass clazz, jboolean isCopyNativeLibs);
-    static void SetCacheDir(JNIEnv* env, jclass myclass, jstring str);
-    static void SetFileDir(JNIEnv* env, jclass myclass, jstring str);
-    static void SetAppLibDir(JNIEnv* env, jclass myclass, jstring str);
-    static void SetResourcesFilePrefixPath(JNIEnv* env, jclass myclass, jstring str);
-    static void SetPidAndUid(JNIEnv* env, jclass myclass, jint pid, jint uid);
-    static void InitConfiguration(JNIEnv* env, jclass myclass, jstring data);
-    static void OnConfigurationChanged(JNIEnv* env, jclass myclass, jstring data);
-    static void SetLocale(JNIEnv* env, jclass myclass, jstring jlanguage, jstring jcountry, jstring jscript);
-    static void AttachStageApplicationDelegate(JNIEnv* env, jclass myclass, jobject object);
-    static void SetPackageName(JNIEnv* env, jclass myclass, jstring object);
+  static bool Register(const std::shared_ptr<JNIEnv> &env);
+  static void SetNativeAssetManager(JNIEnv *env, jclass myclass,
+                                    jobject assetManager);
+  static void SetHapPath(JNIEnv *env, jclass myclass, jstring str);
+  static void SetAssetsFileRelativePath(JNIEnv *env, jclass myclass,
+                                        jstring str);
+  static void LaunchApplication(JNIEnv *env, jclass clazz,
+                                jboolean isCopyNativeLibs);
+  static void SetCacheDir(JNIEnv *env, jclass myclass, jstring str);
+  static void SetFileDir(JNIEnv *env, jclass myclass, jstring str);
+  static void SetAppLibDir(JNIEnv *env, jclass myclass, jstring str);
+  static void SetResourcesFilePrefixPath(JNIEnv *env, jclass myclass,
+                                         jstring str);
+  static void SetPidAndUid(JNIEnv *env, jclass myclass, jint pid, jint uid);
+  static void InitConfiguration(JNIEnv *env, jclass myclass, jstring data);
+  static void OnConfigurationChanged(JNIEnv *env, jclass myclass, jstring data);
+  static void SetLocale(JNIEnv *env, jclass myclass, jstring jlanguage,
+                        jstring jcountry, jstring jscript);
+  static void AttachStageApplicationDelegate(JNIEnv *env, jclass myclass,
+                                             jobject object);
+  static void SetPackageName(JNIEnv *env, jclass myclass, jstring object);
 };
 } // namespace Platform
 } // namespace AbilityRuntime

@@ -21,46 +21,49 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT MenuItemPaintProperty : public PaintProperty {
-    DECLARE_ACE_TYPE(MenuItemPaintProperty, PaintProperty)
+  DECLARE_ACE_TYPE(MenuItemPaintProperty, PaintProperty)
 
 public:
-    MenuItemPaintProperty() = default;
-    ~MenuItemPaintProperty() override = default;
+  MenuItemPaintProperty() = default;
+  ~MenuItemPaintProperty() override = default;
 
-    RefPtr<PaintProperty> Clone() const override
-    {
-        auto paintProperty = MakeRefPtr<MenuItemPaintProperty>();
-        paintProperty->propStrokeWidth_ = CloneStrokeWidth();
-        paintProperty->propDividerColor_ = CloneDividerColor();
-        paintProperty->propStartMargin_ = CloneStartMargin();
-        paintProperty->propEndMargin_ = CloneEndMargin();
-        paintProperty->propNeedDivider_ = CloneNeedDivider();
-        paintProperty->propHover_ = CloneHover();
-        paintProperty->propPress_ = ClonePress();
-        return paintProperty;
-    }
+  RefPtr<PaintProperty> Clone() const override {
+    auto paintProperty = MakeRefPtr<MenuItemPaintProperty>();
+    paintProperty->propStrokeWidth_ = CloneStrokeWidth();
+    paintProperty->propDividerColor_ = CloneDividerColor();
+    paintProperty->propStartMargin_ = CloneStartMargin();
+    paintProperty->propEndMargin_ = CloneEndMargin();
+    paintProperty->propNeedDivider_ = CloneNeedDivider();
+    paintProperty->propHover_ = CloneHover();
+    paintProperty->propPress_ = ClonePress();
+    return paintProperty;
+  }
 
-    void Reset() override
-    {
-        PaintProperty::Reset();
-        ResetStrokeWidth();
-        ResetDividerColor();
-        ResetStartMargin();
-        ResetEndMargin();
-        ResetNeedDivider();
-        ResetHover();
-        ResetPress();
-    }
+  void Reset() override {
+    PaintProperty::Reset();
+    ResetStrokeWidth();
+    ResetDividerColor();
+    ResetStartMargin();
+    ResetEndMargin();
+    ResetNeedDivider();
+    ResetHover();
+    ResetPress();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(StrokeWidth, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(DividerColor, Color, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(StartMargin, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(EndMargin, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(NeedDivider, bool, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Hover, bool, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Press, bool, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(StrokeWidth, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(DividerColor, Color,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(StartMargin, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(EndMargin, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(NeedDivider, bool,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Hover, bool, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Press, bool, PROPERTY_UPDATE_MEASURE);
 
-    ACE_DISALLOW_COPY_AND_MOVE(MenuItemPaintProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(MenuItemPaintProperty);
 };
 } // namespace OHOS::Ace::NG
 

@@ -31,33 +31,36 @@
 namespace OHOS::Ace {
 class DragWindowOhos : public DragWindow {
 public:
-    explicit DragWindowOhos(OHOS::sptr<OHOS::Rosen::Window> dragWindow) : dragWindow_(dragWindow) {}
-    ~DragWindowOhos() = default;
+  explicit DragWindowOhos(OHOS::sptr<OHOS::Rosen::Window> dragWindow)
+      : dragWindow_(dragWindow) {}
+  ~DragWindowOhos() = default;
 
-    void MoveTo(int32_t x, int32_t y) const override;
-    void TextDragWindowMove(double x, double y) const override;
-    void Destroy() const override;
-    void DrawPixelMap(const RefPtr<PixelMap>& pixelMap) override;
-    void DrawFrameNode(const RefPtr<NG::FrameNode>& rootNode) override;
+  void MoveTo(int32_t x, int32_t y) const override;
+  void TextDragWindowMove(double x, double y) const override;
+  void Destroy() const override;
+  void DrawPixelMap(const RefPtr<PixelMap> &pixelMap) override;
+  void DrawFrameNode(const RefPtr<NG::FrameNode> &rootNode) override;
 #ifndef USE_ROSEN_DRAWING
-    void DrawImage(void* skImage) override;
+  void DrawImage(void *skImage) override;
 #else
-    void DrawImage(void* drawingImage) override;
+  void DrawImage(void *drawingImage) override;
 #endif
 #ifndef USE_GRAPHIC_TEXT_GINE
-    void DrawText(
-        std::shared_ptr<txt::Paragraph> paragraph, const Offset& offset, const RefPtr<RenderText>& renderText) override;
+  void DrawText(std::shared_ptr<txt::Paragraph> paragraph, const Offset &offset,
+                const RefPtr<RenderText> &renderText) override;
 #else
-    void DrawText(std::shared_ptr<Rosen::Typography> paragraph, const Offset& offset,
-        const RefPtr<RenderText>& renderText) override;
+  void DrawText(std::shared_ptr<Rosen::Typography> paragraph,
+                const Offset &offset,
+                const RefPtr<RenderText> &renderText) override;
 #endif
-    void DrawTextNG(const RefPtr<NG::Paragraph>& paragraph, const RefPtr<NG::TextPattern>& textPattern) override;
+  void DrawTextNG(const RefPtr<NG::Paragraph> &paragraph,
+                  const RefPtr<NG::TextPattern> &textPattern) override;
 
 private:
-    OHOS::sptr<Rosen::Window> dragWindow_;
+  OHOS::sptr<Rosen::Window> dragWindow_;
 #ifdef ENABLE_ROSEN_BACKEND
-    std::shared_ptr<Rosen::RSNode> rootNode_;
-    std::shared_ptr<Rosen::RSUIDirector> rsUiDirector_;
+  std::shared_ptr<Rosen::RSNode> rootNode_;
+  std::shared_ptr<Rosen::RSUIDirector> rsUiDirector_;
 #endif
 };
 } // namespace OHOS::Ace

@@ -22,28 +22,30 @@
 namespace OHOS::Ace::Framework {
 class JSDataPanelTheme {
 public:
-    static void ApplyTheme()
-    {
-        auto themeColors = JSThemeUtils::GetThemeColors();
-        if (!themeColors) {
-            // no need to apply custom theme colors
-            return;
-        }
-
-        std::vector<OHOS::Ace::NG::Gradient> valueColors;
-        OHOS::Ace::NG::Gradient gradient;
-        OHOS::Ace::NG::GradientColor gradientColorStart;
-        gradientColorStart.SetLinearColor(LinearColor(themeColors->CompBackgroundEmphasize()));
-        gradientColorStart.SetDimension(Dimension(0.0));
-        gradient.AddColor(gradientColorStart);
-        OHOS::Ace::NG::GradientColor gradientColorEnd;
-        gradientColorEnd.SetLinearColor(LinearColor(themeColors->CompBackgroundEmphasize()));
-        gradientColorEnd.SetDimension(Dimension(1.0));
-        gradient.AddColor(gradientColorEnd);
-        valueColors.emplace_back(gradient);
-        DataPanelModel::GetInstance()->SetValueColors(valueColors);
-        DataPanelModel::GetInstance()->SetTrackBackground(themeColors->CompBackgroundTertiary());
+  static void ApplyTheme() {
+    auto themeColors = JSThemeUtils::GetThemeColors();
+    if (!themeColors) {
+      // no need to apply custom theme colors
+      return;
     }
+
+    std::vector<OHOS::Ace::NG::Gradient> valueColors;
+    OHOS::Ace::NG::Gradient gradient;
+    OHOS::Ace::NG::GradientColor gradientColorStart;
+    gradientColorStart.SetLinearColor(
+        LinearColor(themeColors->CompBackgroundEmphasize()));
+    gradientColorStart.SetDimension(Dimension(0.0));
+    gradient.AddColor(gradientColorStart);
+    OHOS::Ace::NG::GradientColor gradientColorEnd;
+    gradientColorEnd.SetLinearColor(
+        LinearColor(themeColors->CompBackgroundEmphasize()));
+    gradientColorEnd.SetDimension(Dimension(1.0));
+    gradient.AddColor(gradientColorEnd);
+    valueColors.emplace_back(gradient);
+    DataPanelModel::GetInstance()->SetValueColors(valueColors);
+    DataPanelModel::GetInstance()->SetTrackBackground(
+        themeColors->CompBackgroundTertiary());
+  }
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_DATA_PANEL_THEME_H

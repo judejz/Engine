@@ -14,8 +14,8 @@
  */
 
 #include "want.h"
-#include "json_want.h"
 #include "hilog.h"
+#include "json_want.h"
 
 namespace OHOS {
 namespace AAFwk {
@@ -24,7 +24,8 @@ const std::string Want::INSTANCE_NAME("instance_name");
 const std::string Want::ELEMENT_BUNDLE_NAME("elementBundleName");
 
 /**
- * @description:Default construcotr of Want class, which is used to initialzie flags and URI.
+ * @description:Default construcotr of Want class, which is used to initialzie
+ * flags and URI.
  * @param None
  * @return None
  */
@@ -38,29 +39,23 @@ Want::Want() {}
 Want::~Want() {}
 
 /**
- * @description: Copy construcotr of Want class, which is used to initialzie flags, URI, etc.
+ * @description: Copy construcotr of Want class, which is used to initialzie
+ * flags, URI, etc.
  * @param want the source instance of Want.
  * @return None
  */
-Want::Want(const Want& want)
-{
-    CopyFromWant(want);
-}
+Want::Want(const Want &want) { CopyFromWant(want); }
 
-Want& Want::operator=(const Want& want)
-{
-    CopyFromWant(want);
-    return *this;
+Want &Want::operator=(const Want &want) {
+  CopyFromWant(want);
+  return *this;
 }
 
 /**
  * @description: clear the specific want object.
  * @param want Indicates the want to clear
  */
-void Want::ClearWant(Want* want)
-{
-    want->params_.clear();
-}
+void Want::ClearWant(Want *want) { want->params_.clear(); }
 
 /**
  * @description: Obtains a bool-type value matching the given key.
@@ -69,9 +64,8 @@ void Want::ClearWant(Want* want)
  * @return Returns the bool-type value of the parameter matching the given key;
  * returns the default value if the key does not exist.
  */
-bool Want::GetBoolParam(const std::string& key, bool defaultValue) const
-{
-    return GetValue<bool>(key, defaultValue);
+bool Want::GetBoolParam(const std::string &key, bool defaultValue) const {
+  return GetValue<bool>(key, defaultValue);
 }
 
 /**
@@ -80,9 +74,8 @@ bool Want::GetBoolParam(const std::string& key, bool defaultValue) const
  * @return Returns the bool-type array of the parameter matching the given key;
  * returns null if the key does not exist.
  */
-std::vector<bool> Want::GetBoolArrayParam(const std::string& key) const
-{
-    return GetArrayValue<bool>(key);
+std::vector<bool> Want::GetBoolArrayParam(const std::string &key) const {
+  return GetArrayValue<bool>(key);
 }
 
 /**
@@ -91,11 +84,10 @@ std::vector<bool> Want::GetBoolArrayParam(const std::string& key) const
  * @param value Indicates the boolean value of the parameter.
  * @return Returns this want object containing the parameter value.
  */
-Want& Want::SetParam(const std::string& key, bool value)
-{
-    SetValue<bool>(key, value);
-    types_[key] = VALUE_TYPE_BOOLEAN;
-    return *this;
+Want &Want::SetParam(const std::string &key, bool value) {
+  SetValue<bool>(key, value);
+  types_[key] = VALUE_TYPE_BOOLEAN;
+  return *this;
 }
 
 /**
@@ -104,11 +96,10 @@ Want& Want::SetParam(const std::string& key, bool value)
  * @param value Indicates the boolean array of the parameter.
  * @return Returns this want object containing the parameter value.
  */
-Want& Want::SetParam(const std::string& key, const std::vector<bool>& value)
-{
-    SetArrayValue<bool>(key, value);
-    types_[key] = VALUE_TYPE_BOOLEANARRAY;
-    return *this;
+Want &Want::SetParam(const std::string &key, const std::vector<bool> &value) {
+  SetArrayValue<bool>(key, value);
+  types_[key] = VALUE_TYPE_BOOLEANARRAY;
+  return *this;
 }
 
 /**
@@ -118,10 +109,9 @@ Want& Want::SetParam(const std::string& key, const std::vector<bool>& value)
  * @return Returns the byte-type value of the parameter matching the given key;
  * returns the default value if the key does not exist.
  */
-byte Want::GetByteParam(const std::string& key, const byte defaultValue) const
-{
-    return GetValue<byte>(key, defaultValue);
-    ;
+byte Want::GetByteParam(const std::string &key, const byte defaultValue) const {
+  return GetValue<byte>(key, defaultValue);
+  ;
 }
 
 /**
@@ -130,9 +120,8 @@ byte Want::GetByteParam(const std::string& key, const byte defaultValue) const
  * @return Returns the byte-type array of the parameter matching the given key;
  * returns null if the key does not exist.
  */
-std::vector<byte> Want::GetByteArrayParam(const std::string& key) const
-{
-    return GetArrayValue<byte>(key);
+std::vector<byte> Want::GetByteArrayParam(const std::string &key) const {
+  return GetArrayValue<byte>(key);
 }
 
 /**
@@ -141,11 +130,10 @@ std::vector<byte> Want::GetByteArrayParam(const std::string& key) const
  * @param value Indicates the byte-type value of the parameter.
  * @return Returns this Want object containing the parameter value.
  */
-Want& Want::SetParam(const std::string& key, byte value)
-{
-    SetValue<byte>(key, value);
-    types_[key] = VALUE_TYPE_BYTE;
-    return *this;
+Want &Want::SetParam(const std::string &key, byte value) {
+  SetValue<byte>(key, value);
+  types_[key] = VALUE_TYPE_BYTE;
+  return *this;
 }
 
 /**
@@ -154,11 +142,10 @@ Want& Want::SetParam(const std::string& key, byte value)
  * @param value Indicates the byte array of the parameter.
  * @return Returns this Want object containing the parameter value.
  */
-Want& Want::SetParam(const std::string& key, const std::vector<byte>& value)
-{
-    SetArrayValue<byte>(key, value);
-    types_[key] = VALUE_TYPE_BYTEARRAY;
-    return *this;
+Want &Want::SetParam(const std::string &key, const std::vector<byte> &value) {
+  SetArrayValue<byte>(key, value);
+  types_[key] = VALUE_TYPE_BYTEARRAY;
+  return *this;
 }
 
 /**
@@ -168,9 +155,8 @@ Want& Want::SetParam(const std::string& key, const std::vector<byte>& value)
  * @return Returns the char value of the parameter matching the given key;
  * returns the default value if the key does not exist.
  */
-zchar Want::GetCharParam(const std::string& key, zchar defaultValue) const
-{
-    return GetValue<zchar>(key, defaultValue);
+zchar Want::GetCharParam(const std::string &key, zchar defaultValue) const {
+  return GetValue<zchar>(key, defaultValue);
 }
 
 /**
@@ -179,9 +165,8 @@ zchar Want::GetCharParam(const std::string& key, zchar defaultValue) const
  * @return Returns the char array of the parameter matching the given key;
  * returns null if the key does not exist.
  */
-std::vector<zchar> Want::GetCharArrayParam(const std::string& key) const
-{
-    return GetArrayValue<zchar>(key);
+std::vector<zchar> Want::GetCharArrayParam(const std::string &key) const {
+  return GetArrayValue<zchar>(key);
 }
 
 /**
@@ -190,11 +175,10 @@ std::vector<zchar> Want::GetCharArrayParam(const std::string& key) const
  * @param value Indicates the char value of the parameter.
  * @return Returns this want object containing the parameter value.
  */
-Want& Want::SetParam(const std::string& key, zchar value)
-{
-    SetValue<zchar>(key, value);
-    types_[key] = VALUE_TYPE_CHAR;
-    return *this;
+Want &Want::SetParam(const std::string &key, zchar value) {
+  SetValue<zchar>(key, value);
+  types_[key] = VALUE_TYPE_CHAR;
+  return *this;
 }
 
 /**
@@ -203,11 +187,10 @@ Want& Want::SetParam(const std::string& key, zchar value)
  * @param value Indicates the char array of the parameter.
  * @return Returns this want object containing the parameter value.
  */
-Want& Want::SetParam(const std::string& key, const std::vector<zchar>& value)
-{
-    SetArrayValue<zchar>(key, value);
-    types_[key] = VALUE_TYPE_CHARARRAY;
-    return *this;
+Want &Want::SetParam(const std::string &key, const std::vector<zchar> &value) {
+  SetArrayValue<zchar>(key, value);
+  types_[key] = VALUE_TYPE_CHARARRAY;
+  return *this;
 }
 
 /**
@@ -217,9 +200,8 @@ Want& Want::SetParam(const std::string& key, const std::vector<zchar>& value)
  * @return Returns the int value of the parameter matching the given key;
  * returns the default value if the key does not exist.
  */
-int Want::GetIntParam(const std::string& key, const int defaultValue) const
-{
-    return GetValue<int>(key, defaultValue);
+int Want::GetIntParam(const std::string &key, const int defaultValue) const {
+  return GetValue<int>(key, defaultValue);
 }
 
 /**
@@ -228,9 +210,8 @@ int Want::GetIntParam(const std::string& key, const int defaultValue) const
  * @return Returns the int array of the parameter matching the given key;
  * returns null if the key does not exist.
  */
-std::vector<int> Want::GetIntArrayParam(const std::string& key) const
-{
-    return GetArrayValue<int>(key);
+std::vector<int> Want::GetIntArrayParam(const std::string &key) const {
+  return GetArrayValue<int>(key);
 }
 
 /**
@@ -239,11 +220,10 @@ std::vector<int> Want::GetIntArrayParam(const std::string& key) const
  * @param value Indicates the int value of the parameter.
  * @return Returns this Want object containing the parameter value.
  */
-Want& Want::SetParam(const std::string& key, int value)
-{
-    SetValue<int>(key, value);
-    types_[key] = VALUE_TYPE_INT;
-    return *this;
+Want &Want::SetParam(const std::string &key, int value) {
+  SetValue<int>(key, value);
+  types_[key] = VALUE_TYPE_INT;
+  return *this;
 }
 
 /**
@@ -252,11 +232,10 @@ Want& Want::SetParam(const std::string& key, int value)
  * @param value Indicates the int array of the parameter.
  * @return Returns this Want object containing the parameter value.
  */
-Want& Want::SetParam(const std::string& key, const std::vector<int>& value)
-{
-    SetArrayValue<int>(key, value);
-    types_[key] = VALUE_TYPE_INTARRAY;
-    return *this;
+Want &Want::SetParam(const std::string &key, const std::vector<int> &value) {
+  SetArrayValue<int>(key, value);
+  types_[key] = VALUE_TYPE_INTARRAY;
+  return *this;
 }
 
 /**
@@ -266,9 +245,8 @@ Want& Want::SetParam(const std::string& key, const std::vector<int>& value)
  * @return Returns the double value of the parameter matching the given key;
  * returns the default value if the key does not exist.
  */
-double Want::GetDoubleParam(const std::string& key, double defaultValue) const
-{
-    return GetValue<double>(key, defaultValue);
+double Want::GetDoubleParam(const std::string &key, double defaultValue) const {
+  return GetValue<double>(key, defaultValue);
 }
 
 /**
@@ -277,9 +255,8 @@ double Want::GetDoubleParam(const std::string& key, double defaultValue) const
  * @return Returns the double array of the parameter matching the given key;
  * returns null if the key does not exist.
  */
-std::vector<double> Want::GetDoubleArrayParam(const std::string& key) const
-{
-    return GetArrayValue<double>(key);
+std::vector<double> Want::GetDoubleArrayParam(const std::string &key) const {
+  return GetArrayValue<double>(key);
 }
 
 /**
@@ -288,11 +265,10 @@ std::vector<double> Want::GetDoubleArrayParam(const std::string& key) const
  * @param value Indicates the int value of the parameter.
  * @return Returns this Want object containing the parameter value.
  */
-Want& Want::SetParam(const std::string& key, double value)
-{
-    SetValue<double>(key, value);
-    types_[key] = VALUE_TYPE_DOUBLE;
-    return *this;
+Want &Want::SetParam(const std::string &key, double value) {
+  SetValue<double>(key, value);
+  types_[key] = VALUE_TYPE_DOUBLE;
+  return *this;
 }
 
 /**
@@ -301,11 +277,10 @@ Want& Want::SetParam(const std::string& key, double value)
  * @param value Indicates the double array of the parameter.
  * @return Returns this want object containing the parameter value.
  */
-Want& Want::SetParam(const std::string& key, const std::vector<double>& value)
-{
-    SetArrayValue<double>(key, value);
-    types_[key] = VALUE_TYPE_DOUBLEARRAY;
-    return *this;
+Want &Want::SetParam(const std::string &key, const std::vector<double> &value) {
+  SetArrayValue<double>(key, value);
+  types_[key] = VALUE_TYPE_DOUBLEARRAY;
+  return *this;
 }
 
 /**
@@ -315,9 +290,8 @@ Want& Want::SetParam(const std::string& key, const std::vector<double>& value)
  * @return Returns the float value of the parameter matching the given key;
  * returns the default value if the key does not exist.
  */
-float Want::GetFloatParam(const std::string& key, float defaultValue) const
-{
-    return GetValue<float>(key, defaultValue);
+float Want::GetFloatParam(const std::string &key, float defaultValue) const {
+  return GetValue<float>(key, defaultValue);
 }
 
 /**
@@ -325,9 +299,8 @@ float Want::GetFloatParam(const std::string& key, float defaultValue) const
  * @param key Indicates the key of WantParams.
  * @return Obtains a float array matching the given key.
  */
-std::vector<float> Want::GetFloatArrayParam(const std::string& key) const
-{
-    return GetArrayValue<float>(key);
+std::vector<float> Want::GetFloatArrayParam(const std::string &key) const {
+  return GetArrayValue<float>(key);
 }
 
 /**
@@ -336,11 +309,10 @@ std::vector<float> Want::GetFloatArrayParam(const std::string& key) const
  * @param value Indicates the byte-type value of the parameter.
  * @return Returns this Want object containing the parameter value.
  */
-Want& Want::SetParam(const std::string& key, float value)
-{
-    SetValue<float>(key, value);
-    types_[key] = VALUE_TYPE_FLOAT;
-    return *this;
+Want &Want::SetParam(const std::string &key, float value) {
+  SetValue<float>(key, value);
+  types_[key] = VALUE_TYPE_FLOAT;
+  return *this;
 }
 
 /**
@@ -349,11 +321,10 @@ Want& Want::SetParam(const std::string& key, float value)
  * @param value Indicates the byte-type value of the parameter.
  * @return Returns this Want object containing the parameter value.
  */
-Want& Want::SetParam(const std::string& key, const std::vector<float>& value)
-{
-    SetArrayValue<float>(key, value);
-    types_[key] = VALUE_TYPE_FLOATARRAY;
-    return *this;
+Want &Want::SetParam(const std::string &key, const std::vector<float> &value) {
+  SetArrayValue<float>(key, value);
+  types_[key] = VALUE_TYPE_FLOATARRAY;
+  return *this;
 }
 
 /**
@@ -363,9 +334,8 @@ Want& Want::SetParam(const std::string& key, const std::vector<float>& value)
  * @return Returns the long value of the parameter matching the given key;
  * returns the default value if the key does not exist.
  */
-long Want::GetLongParam(const std::string& key, long defaultValue) const
-{
-    return GetValue<long>(key, defaultValue);
+long Want::GetLongParam(const std::string &key, long defaultValue) const {
+  return GetValue<long>(key, defaultValue);
 }
 
 /**
@@ -374,9 +344,8 @@ long Want::GetLongParam(const std::string& key, long defaultValue) const
  * @return Returns the long array of the parameter matching the given key;
  * returns null if the key does not exist.
  */
-std::vector<long> Want::GetLongArrayParam(const std::string& key) const
-{
-    return GetArrayValue<long>(key);
+std::vector<long> Want::GetLongArrayParam(const std::string &key) const {
+  return GetArrayValue<long>(key);
 }
 
 /**
@@ -385,11 +354,10 @@ std::vector<long> Want::GetLongArrayParam(const std::string& key) const
  * @param value Indicates the byte-type value of the parameter.
  * @return Returns this Want object containing the parameter value.
  */
-Want& Want::SetParam(const std::string& key, long value)
-{
-    SetValue<long>(key, value);
-    types_[key] = VALUE_TYPE_LONG;
-    return *this;
+Want &Want::SetParam(const std::string &key, long value) {
+  SetValue<long>(key, value);
+  types_[key] = VALUE_TYPE_LONG;
+  return *this;
 }
 
 /**
@@ -398,18 +366,16 @@ Want& Want::SetParam(const std::string& key, long value)
  * @param value Indicates the byte-type value of the parameter.
  * @return Returns this Want object containing the parameter value.
  */
-Want& Want::SetParam(const std::string& key, const std::vector<long>& value)
-{
-    SetArrayValue<long>(key, value);
-    types_[key] = VALUE_TYPE_LONGARRAY;
-    return *this;
+Want &Want::SetParam(const std::string &key, const std::vector<long> &value) {
+  SetArrayValue<long>(key, value);
+  types_[key] = VALUE_TYPE_LONGARRAY;
+  return *this;
 }
 
-Want& Want::SetParam(const std::string& key, long long value)
-{
-    SetValue<long long>(key, value);
-    types_[key] = VALUE_TYPE_LONGLONG;
-    return *this;
+Want &Want::SetParam(const std::string &key, long long value) {
+  SetValue<long long>(key, value);
+  types_[key] = VALUE_TYPE_LONGLONG;
+  return *this;
 }
 
 /**
@@ -419,9 +385,8 @@ Want& Want::SetParam(const std::string& key, long long value)
  * @return Returns the short value of the parameter matching the given key;
  * returns the default value if the key does not exist.
  */
-short Want::GetShortParam(const std::string& key, short defaultValue) const
-{
-    return GetValue<short>(key, defaultValue);
+short Want::GetShortParam(const std::string &key, short defaultValue) const {
+  return GetValue<short>(key, defaultValue);
 }
 
 /**
@@ -430,9 +395,8 @@ short Want::GetShortParam(const std::string& key, short defaultValue) const
  * @return Returns the short array of the parameter matching the given key;
  * returns null if the key does not exist.
  */
-std::vector<short> Want::GetShortArrayParam(const std::string& key) const
-{
-    return GetArrayValue<short>(key);
+std::vector<short> Want::GetShortArrayParam(const std::string &key) const {
+  return GetArrayValue<short>(key);
 }
 
 /**
@@ -441,11 +405,10 @@ std::vector<short> Want::GetShortArrayParam(const std::string& key) const
  * @param value Indicates the byte-type value of the parameter.
  * @return Returns this Want object containing the parameter value.
  */
-Want& Want::SetParam(const std::string& key, short value)
-{
-    SetValue<short>(key, value);
-    types_[key] = VALUE_TYPE_SHORT;
-    return *this;
+Want &Want::SetParam(const std::string &key, short value) {
+  SetValue<short>(key, value);
+  types_[key] = VALUE_TYPE_SHORT;
+  return *this;
 }
 
 /**
@@ -454,11 +417,10 @@ Want& Want::SetParam(const std::string& key, short value)
  * @param value Indicates the byte-type value of the parameter.
  * @return Returns this Want object containing the parameter value.
  */
-Want& Want::SetParam(const std::string& key, const std::vector<short>& value)
-{
-    SetArrayValue<short>(key, value);
-    types_[key] = VALUE_TYPE_SHORTARRAY;
-    return *this;
+Want &Want::SetParam(const std::string &key, const std::vector<short> &value) {
+  SetArrayValue<short>(key, value);
+  types_[key] = VALUE_TYPE_SHORTARRAY;
+  return *this;
 }
 
 /**
@@ -467,9 +429,8 @@ Want& Want::SetParam(const std::string& key, const std::vector<short>& value)
  * @return Returns the string value of the parameter matching the given key;
  * returns null if the key does not exist.
  */
-std::string Want::GetStringParam(const std::string& key) const
-{
-    return GetValue<std::string>(key, std::string());
+std::string Want::GetStringParam(const std::string &key) const {
+  return GetValue<std::string>(key, std::string());
 }
 
 /**
@@ -478,39 +439,27 @@ std::string Want::GetStringParam(const std::string& key) const
  * @return Returns the string array of the parameter matching the given key;
  * returns null if the key does not exist.
  */
-std::vector<std::string> Want::GetStringArrayParam(const std::string& key) const
-{
-    return GetArrayValue<std::string>(key);
+std::vector<std::string>
+Want::GetStringArrayParam(const std::string &key) const {
+  return GetArrayValue<std::string>(key);
 }
 
-std::string Want::GetBundleName() const
-{
-    return bundleName_;
+std::string Want::GetBundleName() const { return bundleName_; }
+
+void Want::SetBundleName(const std::string &bundleName) {
+  bundleName_ = bundleName;
 }
 
-void Want::SetBundleName(const std::string& bundleName)
-{
-    bundleName_ = bundleName;
+std::string Want::GetModuleName() const { return moduleName_; }
+
+void Want::SetModuleName(const std::string &moduleName) {
+  moduleName_ = moduleName;
 }
 
-std::string Want::GetModuleName() const
-{
-    return moduleName_;
-}
+std::string Want::GetAbilityName() const { return abilityName_; }
 
-void Want::SetModuleName(const std::string& moduleName)
-{
-    moduleName_ = moduleName;
-}
-
-std::string Want::GetAbilityName() const
-{
-    return abilityName_;
-}
-
-void Want::SetAbilityName(const std::string& abilityName)
-{
-    abilityName_ = abilityName;
+void Want::SetAbilityName(const std::string &abilityName) {
+  abilityName_ = abilityName;
 }
 
 /**
@@ -519,11 +468,10 @@ void Want::SetAbilityName(const std::string& abilityName)
  * @param value Indicates the byte-type value of the parameter.
  * @return Returns this Want object containing the parameter value.
  */
-Want& Want::SetParam(const std::string& key, const std::string& value)
-{
-    SetValue<std::string>(key, value);
-    types_[key] = VALUE_TYPE_STRING;
-    return *this;
+Want &Want::SetParam(const std::string &key, const std::string &value) {
+  SetValue<std::string>(key, value);
+  types_[key] = VALUE_TYPE_STRING;
+  return *this;
 }
 
 /**
@@ -532,197 +480,195 @@ Want& Want::SetParam(const std::string& key, const std::string& value)
  * @param value Indicates the byte-type value of the parameter.
  * @return Returns this Want object containing the parameter value.
  */
-Want& Want::SetParam(const std::string& key, const std::vector<std::string>& value)
-{
-    SetArrayValue<std::string>(key, value);
-    types_[key] = VALUE_TYPE_STRINGARRAY;
-    return *this;
+Want &Want::SetParam(const std::string &key,
+                     const std::vector<std::string> &value) {
+  SetArrayValue<std::string>(key, value);
+  types_[key] = VALUE_TYPE_STRINGARRAY;
+  return *this;
 }
 
 /**
- * @description: Checks whether a Want contains the parameter matching a given key.
+ * @description: Checks whether a Want contains the parameter matching a given
+ * key.
  * @param key Indicates the key.
- * @return Returns true if the Want contains the parameter; returns false otherwise.
+ * @return Returns true if the Want contains the parameter; returns false
+ * otherwise.
  */
-bool Want::HasParameter(const std::string& key) const
-{
-    return params_.find(key) == params_.end();
+bool Want::HasParameter(const std::string &key) const {
+  return params_.find(key) == params_.end();
 }
 
 /**
  * @description: Removes the parameter matching the given key.
  * @param key Indicates the key matching the parameter to be removed.
  */
-void Want::RemoveParam(const std::string& key)
-{
-    auto iter = params_.find(key);
-    if (iter != params_.end()) {
-        params_.erase(iter);
-    }
+void Want::RemoveParam(const std::string &key) {
+  auto iter = params_.find(key);
+  if (iter != params_.end()) {
+    params_.erase(iter);
+  }
 }
 
-template<class T>
-void Want::SetValue(const std::string& key, T value)
-{
-    params_[key] = std::make_shared<T>(value);
+template <class T> void Want::SetValue(const std::string &key, T value) {
+  params_[key] = std::make_shared<T>(value);
 }
 
-template<class T>
-void Want::SetArrayValue(const std::string& key, const std::vector<T>& value)
-{
-    auto ptr = std::make_shared<std::vector<T>>();
-    for (auto it = value.begin(); it != value.end(); it++) {
-        ptr->push_back(*it);
-    }
-    params_[key] = ptr;
+template <class T>
+void Want::SetArrayValue(const std::string &key, const std::vector<T> &value) {
+  auto ptr = std::make_shared<std::vector<T>>();
+  for (auto it = value.begin(); it != value.end(); it++) {
+    ptr->push_back(*it);
+  }
+  params_[key] = ptr;
 }
 
-template<class T>
-T Want::GetValue(const std::string& key, T defaultValue) const
-{
-    T retValue = defaultValue;
-    auto iter = params_.find(key);
-    if (iter != params_.end()) {
-        auto ptr = static_cast<T*>(iter->second.get());
-        if (ptr != nullptr) {
-            retValue = *ptr;
-        }
+template <class T>
+T Want::GetValue(const std::string &key, T defaultValue) const {
+  T retValue = defaultValue;
+  auto iter = params_.find(key);
+  if (iter != params_.end()) {
+    auto ptr = static_cast<T *>(iter->second.get());
+    if (ptr != nullptr) {
+      retValue = *ptr;
     }
-    return retValue;
+  }
+  return retValue;
 }
 
-template<class T>
-std::vector<T> Want::GetArrayValue(const std::string& key) const
-{
-    std::vector<T> array;
-    auto iter = params_.find(key);
-    if (iter != params_.end()) {
-        auto ptr = static_cast<std::vector<T>*>(iter->second.get());
-        if (ptr != nullptr) {
-            for (auto it = ptr->begin(); it != ptr->end(); it++) {
-                array.push_back(*it);
-            }
-        }
+template <class T>
+std::vector<T> Want::GetArrayValue(const std::string &key) const {
+  std::vector<T> array;
+  auto iter = params_.find(key);
+  if (iter != params_.end()) {
+    auto ptr = static_cast<std::vector<T> *>(iter->second.get());
+    if (ptr != nullptr) {
+      for (auto it = ptr->begin(); it != ptr->end(); it++) {
+        array.push_back(*it);
+      }
     }
-    return array;
+  }
+  return array;
 }
 
-void Want::CopyFromWant(const Want& want)
-{
-    for (auto iter = want.params_.begin(); iter != want.params_.end(); iter++) {
-        auto key = iter->first;
-        auto value = iter->second;
-        auto it = want.types_.find(key);
-        if (it != want.types_.end()) {
-            if (it->second == VALUE_TYPE_BOOLEAN) {
-                SetParam(key, *(static_cast<bool*>(value.get())));
-            } else if (it->second == VALUE_TYPE_BOOLEANARRAY) {
-                SetParam(key, *(static_cast<std::vector<bool>*>(value.get())));
-            } else if (it->second == VALUE_TYPE_BYTE) {
-                SetParam(key, *(static_cast<byte*>(value.get())));
-            } else if (it->second == VALUE_TYPE_BYTEARRAY) {
-                SetParam(key, *(static_cast<std::vector<byte>*>(value.get())));
-            } else if (it->second == VALUE_TYPE_CHAR) {
-                SetParam(key, *(static_cast<zchar*>(value.get())));
-            } else if (it->second == VALUE_TYPE_CHARARRAY) {
-                SetParam(key, *(static_cast<std::vector<zchar>*>(value.get())));
-            } else if (it->second == VALUE_TYPE_INT) {
-                SetParam(key, *(static_cast<int*>(value.get())));
-            } else if (it->second == VALUE_TYPE_INTARRAY) {
-                SetParam(key, *(static_cast<std::vector<int>*>(value.get())));
-            } else if (it->second == VALUE_TYPE_FLOAT) {
-                SetParam(key, *(static_cast<float*>(value.get())));
-            } else if (it->second == VALUE_TYPE_FLOATARRAY) {
-                SetParam(key, *(static_cast<std::vector<float>*>(value.get())));
-            } else if (it->second == VALUE_TYPE_DOUBLE) {
-                SetParam(key, *(static_cast<double*>(value.get())));
-            } else if (it->second == VALUE_TYPE_DOUBLEARRAY) {
-                SetParam(key, *(static_cast<std::vector<double>*>(value.get())));
-            } else if (it->second == VALUE_TYPE_SHORT) {
-                SetParam(key, *(static_cast<short*>(value.get())));
-            } else if (it->second == VALUE_TYPE_SHORTARRAY) {
-                SetParam(key, *(static_cast<std::vector<short>*>(value.get())));
-            } else if (it->second == VALUE_TYPE_LONG) {
-                SetParam(key, *(static_cast<long*>(value.get())));
-            } else if (it->second == VALUE_TYPE_LONGLONG) {
-                SetParam(key, *(static_cast<long long*>(value.get())));
-            } else if (it->second == VALUE_TYPE_LONGARRAY) {
-                SetParam(key, *(static_cast<std::vector<long>*>(value.get())));
-            } else if (it->second == VALUE_TYPE_STRING) {
-                SetParam(key, *(static_cast<std::string*>(value.get())));
-            } else if (it->second == VALUE_TYPE_STRINGARRAY) {
-                SetParam(key, *(static_cast<std::vector<std::string>*>(value.get())));
-            }
-        }
+void Want::CopyFromWant(const Want &want) {
+  for (auto iter = want.params_.begin(); iter != want.params_.end(); iter++) {
+    auto key = iter->first;
+    auto value = iter->second;
+    auto it = want.types_.find(key);
+    if (it != want.types_.end()) {
+      if (it->second == VALUE_TYPE_BOOLEAN) {
+        SetParam(key, *(static_cast<bool *>(value.get())));
+      } else if (it->second == VALUE_TYPE_BOOLEANARRAY) {
+        SetParam(key, *(static_cast<std::vector<bool> *>(value.get())));
+      } else if (it->second == VALUE_TYPE_BYTE) {
+        SetParam(key, *(static_cast<byte *>(value.get())));
+      } else if (it->second == VALUE_TYPE_BYTEARRAY) {
+        SetParam(key, *(static_cast<std::vector<byte> *>(value.get())));
+      } else if (it->second == VALUE_TYPE_CHAR) {
+        SetParam(key, *(static_cast<zchar *>(value.get())));
+      } else if (it->second == VALUE_TYPE_CHARARRAY) {
+        SetParam(key, *(static_cast<std::vector<zchar> *>(value.get())));
+      } else if (it->second == VALUE_TYPE_INT) {
+        SetParam(key, *(static_cast<int *>(value.get())));
+      } else if (it->second == VALUE_TYPE_INTARRAY) {
+        SetParam(key, *(static_cast<std::vector<int> *>(value.get())));
+      } else if (it->second == VALUE_TYPE_FLOAT) {
+        SetParam(key, *(static_cast<float *>(value.get())));
+      } else if (it->second == VALUE_TYPE_FLOATARRAY) {
+        SetParam(key, *(static_cast<std::vector<float> *>(value.get())));
+      } else if (it->second == VALUE_TYPE_DOUBLE) {
+        SetParam(key, *(static_cast<double *>(value.get())));
+      } else if (it->second == VALUE_TYPE_DOUBLEARRAY) {
+        SetParam(key, *(static_cast<std::vector<double> *>(value.get())));
+      } else if (it->second == VALUE_TYPE_SHORT) {
+        SetParam(key, *(static_cast<short *>(value.get())));
+      } else if (it->second == VALUE_TYPE_SHORTARRAY) {
+        SetParam(key, *(static_cast<std::vector<short> *>(value.get())));
+      } else if (it->second == VALUE_TYPE_LONG) {
+        SetParam(key, *(static_cast<long *>(value.get())));
+      } else if (it->second == VALUE_TYPE_LONGLONG) {
+        SetParam(key, *(static_cast<long long *>(value.get())));
+      } else if (it->second == VALUE_TYPE_LONGARRAY) {
+        SetParam(key, *(static_cast<std::vector<long> *>(value.get())));
+      } else if (it->second == VALUE_TYPE_STRING) {
+        SetParam(key, *(static_cast<std::string *>(value.get())));
+      } else if (it->second == VALUE_TYPE_STRINGARRAY) {
+        SetParam(key, *(static_cast<std::vector<std::string> *>(value.get())));
+      }
     }
+  }
 
-    bundleName_ = want.GetBundleName();
-    moduleName_ = want.GetModuleName();
-    abilityName_ = want.GetAbilityName();
+  bundleName_ = want.GetBundleName();
+  moduleName_ = want.GetModuleName();
+  abilityName_ = want.GetAbilityName();
 }
 
-std::string Want::ToJson() const
-{
-    JsonWant jsonWant;
-    for (auto iter = types_.begin(); iter != types_.end(); iter++) {
-        if (iter->second == AAFwk::VALUE_TYPE_BOOLEAN) {
-            WantParamsJson param = {iter->first,
-                (GetBoolParam(iter->first, false) ? "true" : "false"), VALUE_TYPE_BOOLEAN};
-            jsonWant.params.emplace_back(param);
-        } else if (iter->second == AAFwk::VALUE_TYPE_INT) {
-            WantParamsJson param = {iter->first, std::to_string(GetIntParam(iter->first, 0)), VALUE_TYPE_INT};
-            jsonWant.params.emplace_back(param);
-        } else if (iter->second == AAFwk::VALUE_TYPE_DOUBLE) {
-            WantParamsJson param = {iter->first, std::to_string(GetDoubleParam(iter->first, 0)), VALUE_TYPE_DOUBLE};
-            jsonWant.params.emplace_back(param);
-        } else if (iter->second == AAFwk::VALUE_TYPE_STRING) {
-            WantParamsJson param = {iter->first, GetStringParam(iter->first), VALUE_TYPE_STRING};
-            jsonWant.params.emplace_back(param);
-        }
+std::string Want::ToJson() const {
+  JsonWant jsonWant;
+  for (auto iter = types_.begin(); iter != types_.end(); iter++) {
+    if (iter->second == AAFwk::VALUE_TYPE_BOOLEAN) {
+      WantParamsJson param = {
+          iter->first, (GetBoolParam(iter->first, false) ? "true" : "false"),
+          VALUE_TYPE_BOOLEAN};
+      jsonWant.params.emplace_back(param);
+    } else if (iter->second == AAFwk::VALUE_TYPE_INT) {
+      WantParamsJson param = {iter->first,
+                              std::to_string(GetIntParam(iter->first, 0)),
+                              VALUE_TYPE_INT};
+      jsonWant.params.emplace_back(param);
+    } else if (iter->second == AAFwk::VALUE_TYPE_DOUBLE) {
+      WantParamsJson param = {iter->first,
+                              std::to_string(GetDoubleParam(iter->first, 0)),
+                              VALUE_TYPE_DOUBLE};
+      jsonWant.params.emplace_back(param);
+    } else if (iter->second == AAFwk::VALUE_TYPE_STRING) {
+      WantParamsJson param = {iter->first, GetStringParam(iter->first),
+                              VALUE_TYPE_STRING};
+      jsonWant.params.emplace_back(param);
     }
+  }
 
-    nlohmann::json jWant = jsonWant;
-    return jWant.dump();
+  nlohmann::json jWant = jsonWant;
+  return jWant.dump();
 }
 
-void Want::ParseJson(const std::string& jsonParams)
-{
-    if (jsonParams.empty()) {
-        return;
-    }
+void Want::ParseJson(const std::string &jsonParams) {
+  if (jsonParams.empty()) {
+    return;
+  }
 
-    nlohmann::json jsonObject = nlohmann::json::parse(jsonParams.c_str(), nullptr, false);
-    if (jsonObject.is_discarded()) {
-        HILOG_ERROR("jsonObject is discarded");
-        return;
-    }
+  nlohmann::json jsonObject =
+      nlohmann::json::parse(jsonParams.c_str(), nullptr, false);
+  if (jsonObject.is_discarded()) {
+    HILOG_ERROR("jsonObject is discarded");
+    return;
+  }
 
-    JsonWant jwant = jsonObject.get<JsonWant>();
-    for (auto iter = jwant.params.begin(); iter != jwant.params.end(); iter++) {
-        if (iter->type == AAFwk::VALUE_TYPE_BOOLEAN) {
-            SetParam(iter->key, (iter->value == "true"));
-        } else if (iter->type == AAFwk::VALUE_TYPE_INT) {
-            SetParam(iter->key, atoi(iter->value.c_str()));
-        } else if (iter->type == AAFwk::VALUE_TYPE_DOUBLE) {
-            SetParam(iter->key, stod(iter->value));
-        } else if (iter->type == AAFwk::VALUE_TYPE_STRING) {
-            SetParam(iter->key, iter->value);
-        }
+  JsonWant jwant = jsonObject.get<JsonWant>();
+  for (auto iter = jwant.params.begin(); iter != jwant.params.end(); iter++) {
+    if (iter->type == AAFwk::VALUE_TYPE_BOOLEAN) {
+      SetParam(iter->key, (iter->value == "true"));
+    } else if (iter->type == AAFwk::VALUE_TYPE_INT) {
+      SetParam(iter->key, atoi(iter->value.c_str()));
+    } else if (iter->type == AAFwk::VALUE_TYPE_DOUBLE) {
+      SetParam(iter->key, stod(iter->value));
+    } else if (iter->type == AAFwk::VALUE_TYPE_STRING) {
+      SetParam(iter->key, iter->value);
     }
+  }
 }
 
-bool Want::IsEmpty() const
-{
-    if (!bundleName_.empty() || !abilityName_.empty() || !moduleName_.empty()) {
-        return false;
-    }
-    if (params_.size() != 0) {
-        return false;
-    }
-    if (types_.size() != 0) {
-        return false;
-    }
-    return true;
+bool Want::IsEmpty() const {
+  if (!bundleName_.empty() || !abilityName_.empty() || !moduleName_.empty()) {
+    return false;
+  }
+  if (params_.size() != 0) {
+    return false;
+  }
+  if (types_.size() != 0) {
+    return false;
+  }
+  return true;
 }
 } // namespace AAFwk
 } // namespace OHOS

@@ -20,12 +20,12 @@
 
 namespace OHOS::Ace {
 class RemoteWindowElement : public RenderElement {
-    DECLARE_ACE_TYPE(RemoteWindowElement, RenderElement);
+  DECLARE_ACE_TYPE(RemoteWindowElement, RenderElement);
 
 public:
-    RemoteWindowElement() = default;
-    ~RemoteWindowElement() override = default;
-    void PerformBuild() override;
+  RemoteWindowElement() = default;
+  ~RemoteWindowElement() override = default;
+  void PerformBuild() override;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_REMOTE_WINDOW_REMOTE_WINDOW_ELEMENT_H

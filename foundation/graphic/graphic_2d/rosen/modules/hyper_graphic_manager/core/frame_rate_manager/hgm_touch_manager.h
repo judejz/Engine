@@ -23,38 +23,40 @@
 
 namespace OHOS::Rosen {
 enum TouchEvent : int32_t {
-    DOWN_EVENT,
-    UP_EVENT,
-    UP_TIMEOUT_EVENT,
-    RS_IDLE_TIMEOUT_EVENT,
+  DOWN_EVENT,
+  UP_EVENT,
+  UP_TIMEOUT_EVENT,
+  RS_IDLE_TIMEOUT_EVENT,
 };
 
 enum TouchState : int32_t {
-    IDLE_STATE,
-    DOWN_STATE,
-    UP_STATE,
+  IDLE_STATE,
+  DOWN_STATE,
+  UP_STATE,
 };
 
 class HgmFrameRateManager;
 class HgmTouchManager final : public HgmStateMachine<TouchState, TouchEvent> {
 public:
-    HgmTouchManager();
-    ~HgmTouchManager() override;
+  HgmTouchManager();
+  ~HgmTouchManager() override;
 
-    void HandleTouchEvent(TouchEvent event, const std::string& pkgName = "");
-    void HandleRsFrame();
-    void HandleThirdFrameIdle();
+  void HandleTouchEvent(TouchEvent event, const std::string &pkgName = "");
+  void HandleRsFrame();
+  void HandleThirdFrameIdle();
 
-    std::string GetPkgName() const { return pkgName_; }
+  std::string GetPkgName() const { return pkgName_; }
+
 protected:
-    std::string State2String(State state) const override;
-    bool CheckChangeStateValid(State lastState, State newState) override;
-    void ExecuteCallback(const std::function<void()>& callback) override;
+  std::string State2String(State state) const override;
+  bool CheckChangeStateValid(State lastState, State newState) override;
+  void ExecuteCallback(const std::function<void()> &callback) override;
+
 private:
-    std::string pkgName_;
-    std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
-    HgmOneShotTimer upTimeoutTimer_;
-    HgmOneShotTimer rsIdleTimeoutTimer_;
+  std::string pkgName_;
+  std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
+  HgmOneShotTimer upTimeoutTimer_;
+  HgmOneShotTimer rsIdleTimeoutTimer_;
 };
-} // OHOS::Rosen
+} // namespace OHOS::Rosen
 #endif // HGM_TOUCH_MANAGER_H

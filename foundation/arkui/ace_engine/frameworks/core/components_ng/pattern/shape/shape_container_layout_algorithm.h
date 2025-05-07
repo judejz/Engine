@@ -20,18 +20,19 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ShapeContainerLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(ShapeContainerLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(ShapeContainerLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    ShapeContainerLayoutAlgorithm() = default;
-    ~ShapeContainerLayoutAlgorithm() override = default;
+  ShapeContainerLayoutAlgorithm() = default;
+  ~ShapeContainerLayoutAlgorithm() override = default;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
 private:
-    SizeF GetChildrenSize(LayoutWrapper* layoutWrapper, SizeF maxSize);
-    ACE_DISALLOW_COPY_AND_MOVE(ShapeContainerLayoutAlgorithm);
+  SizeF GetChildrenSize(LayoutWrapper *layoutWrapper, SizeF maxSize);
+  ACE_DISALLOW_COPY_AND_MOVE(ShapeContainerLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SHAPE_CONTAINER_LAYOUT_ALGORITHM_H

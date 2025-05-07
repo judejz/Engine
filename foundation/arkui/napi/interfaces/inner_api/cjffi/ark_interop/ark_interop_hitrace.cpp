@@ -19,24 +19,21 @@
 #include "hitrace_meter.h"
 
 DECL_START
-void ARKTS_HiTraceStartTrace(const char* name, int32_t taskId)
-{
-    StartAsyncTrace(HITRACE_TAG_APP, name, taskId);
+void ARKTS_HiTraceStartTrace(const char *name, int32_t taskId) {
+  StartAsyncTrace(HITRACE_TAG_APP, name, taskId);
 }
 
-void ARKTS_HiTraceFinishTrace(const char* name, int32_t taskId)
-{
-    FinishAsyncTrace(HITRACE_TAG_APP, name, taskId);
+void ARKTS_HiTraceFinishTrace(const char *name, int32_t taskId) {
+  FinishAsyncTrace(HITRACE_TAG_APP, name, taskId);
 }
 
-void ARKTS_HiTraceCountTrace(const char* name, int64_t count)
-{
-    CountTrace(HITRACE_TAG_APP, name, count);
+void ARKTS_HiTraceCountTrace(const char *name, int64_t count) {
+  CountTrace(HITRACE_TAG_APP, name, count);
 }
 
 DECL_END
 #else
-void ARKTS_HiTraceStartTrace(const char* /* name */, int32_t /* taskId */) {}
-void ARKTS_HiTraceFinishTrace(const char* /* name */, int32_t /* taskId */) {}
-void ARKTS_HiTraceCountTrace(const char* /* name */, int64_t /* taskId */) {}
+void ARKTS_HiTraceStartTrace(const char * /* name */, int32_t /* taskId */) {}
+void ARKTS_HiTraceFinishTrace(const char * /* name */, int32_t /* taskId */) {}
+void ARKTS_HiTraceCountTrace(const char * /* name */, int64_t /* taskId */) {}
 #endif

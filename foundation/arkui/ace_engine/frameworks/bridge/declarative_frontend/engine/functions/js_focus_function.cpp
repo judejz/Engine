@@ -17,16 +17,12 @@
 
 namespace OHOS::Ace::Framework {
 
-void JsFocusFunction::Execute(int direction)
-{
-    JSRef<JSVal> params[1];
-    params[0] = JSRef<JSVal>::Make(ToJSValue(direction));
-    JsFunction::ExecuteJS(1, params);
+void JsFocusFunction::Execute(int direction) {
+  JSRef<JSVal> params[1];
+  params[0] = JSRef<JSVal>::Make(ToJSValue(direction));
+  JsFunction::ExecuteJS(1, params);
 }
 
-void JsFocusFunction::Execute()
-{
-    JsFunction::ExecuteJS();
-}
+void JsFocusFunction::Execute() { JsFunction::ExecuteJS(); }
 
 } // namespace OHOS::Ace::Framework

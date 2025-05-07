@@ -21,293 +21,294 @@
 #include "base/geometry/dimension_offset.h"
 #include "core/components/common/properties/color.h"
 #include "core/components/common/properties/shadow.h"
+#include "core/components/common/properties/text_style.h"
 #include "core/components_ng/event/click_event.h"
 #include "core/components_ng/property/border_property.h"
 #include "core/components_ng/property/transition_property.h"
 #include "core/event/ace_event_handler.h"
 #include "core/pipeline/base/component.h"
-#include "core/components/common/properties/text_style.h"
 
 namespace OHOS::Ace {
 
 enum class DialogType {
-    COMMON = 0,
-    ALERT_DIALOG,
-    ACTION_SHEET,
-    CHECKBOX_DIALOG,
-    PROGRESS_DIALOG,
+  COMMON = 0,
+  ALERT_DIALOG,
+  ACTION_SHEET,
+  CHECKBOX_DIALOG,
+  PROGRESS_DIALOG,
 };
 
 class DialogTypeUtils {
 public:
-    static std::string ConvertDialogTypeToString(DialogType type)
-    {
-        switch (type) {
-            case DialogType::COMMON:
-                return "DialogType.COMMON";
-            case DialogType::ALERT_DIALOG:
-                return "DialogType.ALERT_DIALOG";
-            case DialogType::ACTION_SHEET:
-                return "DialogType.ACTION_SHEET";
-            case DialogType::CHECKBOX_DIALOG:
-                return "DialogType.CHECKBOX_DIALOG";
-            default:
-                break;
-        }
-        return "DialogType.COMMON";
+  static std::string ConvertDialogTypeToString(DialogType type) {
+    switch (type) {
+    case DialogType::COMMON:
+      return "DialogType.COMMON";
+    case DialogType::ALERT_DIALOG:
+      return "DialogType.ALERT_DIALOG";
+    case DialogType::ACTION_SHEET:
+      return "DialogType.ACTION_SHEET";
+    case DialogType::CHECKBOX_DIALOG:
+      return "DialogType.CHECKBOX_DIALOG";
+    default:
+      break;
     }
+    return "DialogType.COMMON";
+  }
 };
 
 enum class DialogButtonStyle {
-    DEFAULT = 0,
-    HIGHTLIGHT,
+  DEFAULT = 0,
+  HIGHTLIGHT,
 };
 
 // Alignment of dialog in vertical.
 enum class DialogAlignment {
-    TOP = 0,
-    CENTER,
-    BOTTOM,
-    DEFAULT,
-    TOP_START,
-    TOP_END,
-    CENTER_START,
-    CENTER_END,
-    BOTTOM_START,
-    BOTTOM_END,
+  TOP = 0,
+  CENTER,
+  BOTTOM,
+  DEFAULT,
+  TOP_START,
+  TOP_END,
+  CENTER_START,
+  CENTER_END,
+  BOTTOM_START,
+  BOTTOM_END,
 };
 
 // Alignment of toast in vertical.
 enum class ToastAlignment {
-    TOP_START = 0,
-    TOP,
-    TOP_END,
-    CENTER_START,
-    CENTER,
-    CENTER_END,
-    BOTTOM_START,
-    BOTTOM,
-    BOTTOM_END,
-    DEFAULT,
+  TOP_START = 0,
+  TOP,
+  TOP_END,
+  CENTER_START,
+  CENTER,
+  CENTER_END,
+  BOTTOM_START,
+  BOTTOM,
+  BOTTOM_END,
+  DEFAULT,
 };
 
 // Direction of buttons in dialog
 enum class DialogButtonDirection {
-    AUTO = 0,
-    HORIZONTAL,
-    VERTICAL,
+  AUTO = 0,
+  HORIZONTAL,
+  VERTICAL,
 };
 
 // avoid mode when keyboard shows
 enum class KeyboardAvoidMode {
-    DEFAULT = 0,
-    NONE,
+  DEFAULT = 0,
+  NONE,
 };
 
 class DialogAlignmentUtils {
 public:
-    static std::string ConvertDialogAlignmentToString(DialogAlignment dialogAlignment)
-    {
-        std::string Alignment = "";
-        switch (dialogAlignment) {
-            case DialogAlignment::TOP:
-                Alignment = "DialogAlignment.TOP";
-                break;
-            case DialogAlignment::CENTER:
-                Alignment = "DialogAlignment.CENTER";
-                break;
-            case DialogAlignment::BOTTOM:
-                Alignment = "DialogAlignment.BOTTOM";
-                break;
-            case DialogAlignment::TOP_START:
-                Alignment = "DialogAlignment.TOP_START";
-                break;
-            case DialogAlignment::TOP_END:
-                Alignment = "DialogAlignment.TOP_END";
-                break;
-            case DialogAlignment::CENTER_START:
-                Alignment = "DialogAlignment.CENTER_START";
-                break;
-            case DialogAlignment::CENTER_END:
-                Alignment = "DialogAlignment.CENTER_END";
-                break;
-            case DialogAlignment::BOTTOM_START:
-                Alignment = "DialogAlignment.BOTTOM_START";
-                break;
-            case DialogAlignment::BOTTOM_END:
-                Alignment = "DialogAlignment.BOTTOM_END";
-                break;
-            default:
-                Alignment = "DialogAlignment.DEFAULT";
-        }
-        return Alignment;
+  static std::string
+  ConvertDialogAlignmentToString(DialogAlignment dialogAlignment) {
+    std::string Alignment = "";
+    switch (dialogAlignment) {
+    case DialogAlignment::TOP:
+      Alignment = "DialogAlignment.TOP";
+      break;
+    case DialogAlignment::CENTER:
+      Alignment = "DialogAlignment.CENTER";
+      break;
+    case DialogAlignment::BOTTOM:
+      Alignment = "DialogAlignment.BOTTOM";
+      break;
+    case DialogAlignment::TOP_START:
+      Alignment = "DialogAlignment.TOP_START";
+      break;
+    case DialogAlignment::TOP_END:
+      Alignment = "DialogAlignment.TOP_END";
+      break;
+    case DialogAlignment::CENTER_START:
+      Alignment = "DialogAlignment.CENTER_START";
+      break;
+    case DialogAlignment::CENTER_END:
+      Alignment = "DialogAlignment.CENTER_END";
+      break;
+    case DialogAlignment::BOTTOM_START:
+      Alignment = "DialogAlignment.BOTTOM_START";
+      break;
+    case DialogAlignment::BOTTOM_END:
+      Alignment = "DialogAlignment.BOTTOM_END";
+      break;
+    default:
+      Alignment = "DialogAlignment.DEFAULT";
     }
+    return Alignment;
+  }
 };
 
 class DialogButtonDirectionUtils {
 public:
-    static std::string ConvertDialogButtonDirectionToString(DialogButtonDirection buttonDirection)
-    {
-        std::string direction = "";
-        switch (buttonDirection) {
-            case DialogButtonDirection::HORIZONTAL:
-                direction = "DialogButtonDirection.HORIZONTAL";
-                break;
-            case DialogButtonDirection::VERTICAL:
-                direction = "DialogButtonDirection.VERTICAL";
-                break;
-            default:
-                direction = "DialogButtonDirection.AUTO";
-        }
-        return direction;
+  static std::string
+  ConvertDialogButtonDirectionToString(DialogButtonDirection buttonDirection) {
+    std::string direction = "";
+    switch (buttonDirection) {
+    case DialogButtonDirection::HORIZONTAL:
+      direction = "DialogButtonDirection.HORIZONTAL";
+      break;
+    case DialogButtonDirection::VERTICAL:
+      direction = "DialogButtonDirection.VERTICAL";
+      break;
+    default:
+      direction = "DialogButtonDirection.AUTO";
     }
+    return direction;
+  }
 };
 
 // Information of ActionSheet
 struct ActionSheetInfo {
-    std::string title;             // title of ActionSheet, necessary.
-    std::string icon;              // icon of ActionSheet, not necessary.
-    RefPtr<Gesture> gesture;       // called when ActionSheet is clicked.
-    RefPtr<NG::ClickEvent> action; // NG sheet item click action
+  std::string title;             // title of ActionSheet, necessary.
+  std::string icon;              // icon of ActionSheet, not necessary.
+  RefPtr<Gesture> gesture;       // called when ActionSheet is clicked.
+  RefPtr<NG::ClickEvent> action; // NG sheet item click action
 
-    // Whether sheetInfo is valid, valid if title if not empty.
-    bool IsValid() const
-    {
-        return !title.empty();
-    }
+  // Whether sheetInfo is valid, valid if title if not empty.
+  bool IsValid() const { return !title.empty(); }
 };
 
 // Information of Button.
 struct ButtonInfo {
-    std::string text;      // text of button.
-    std::string textColor; // style of text in button.
-    bool isBgColorSetted = false;
-    Color bgColor;                                   // background color of button.
-    RefPtr<NG::ClickEvent> action;                   // NG button click action
-    bool enabled = true;                             // status of enabled in button.
-    bool defaultFocus = false;                       // status of defaultFocus in button.
-    std::optional<DialogButtonStyle> dlgButtonStyle; // DialogButtonStyle of dialog.
-    std::optional<ButtonType> type;
-    std::optional<ButtonStyleMode> buttonStyle;
-    std::optional<ButtonRole> role;
-    std::optional<Color> fontColor;
-    std::optional<CalcDimension> fontSize;
-    std::optional<FontWeight> fontWeight;
-    std::optional<FontStyle> fontStyle;
-    std::optional<std::vector<std::string>> fontFamily;
-    std::optional<Color> backgroundColor;
-    std::optional<NG::BorderRadiusProperty> borderRadius;
-    bool isPrimary = false;
-    bool isAcceptButton = false;
+  std::string text;      // text of button.
+  std::string textColor; // style of text in button.
+  bool isBgColorSetted = false;
+  Color bgColor;                 // background color of button.
+  RefPtr<NG::ClickEvent> action; // NG button click action
+  bool enabled = true;           // status of enabled in button.
+  bool defaultFocus = false;     // status of defaultFocus in button.
+  std::optional<DialogButtonStyle>
+      dlgButtonStyle; // DialogButtonStyle of dialog.
+  std::optional<ButtonType> type;
+  std::optional<ButtonStyleMode> buttonStyle;
+  std::optional<ButtonRole> role;
+  std::optional<Color> fontColor;
+  std::optional<CalcDimension> fontSize;
+  std::optional<FontWeight> fontWeight;
+  std::optional<FontStyle> fontStyle;
+  std::optional<std::vector<std::string>> fontFamily;
+  std::optional<Color> backgroundColor;
+  std::optional<NG::BorderRadiusProperty> borderRadius;
+  bool isPrimary = false;
+  bool isAcceptButton = false;
 
-    // Whether button info is valid, valid if text is not empty.
-    bool IsValid() const
-    {
-        return !text.empty();
-    }
+  // Whether button info is valid, valid if text is not empty.
+  bool IsValid() const { return !text.empty(); }
 };
 
 struct DialogProperties {
-    DialogType type = DialogType::COMMON; // type of dialog, current support common dialog and alert dialog.
-    std::string title;                    // title of dialog.
-    std::string subtitle;                 // subtitle of dialog.
-    std::string content;                  // message of dialog.
-    std::string checkboxContent;          // message of checkbox.
-    bool autoCancel = true;               // pop dialog when click mask if autoCancel is true.
-    bool customStyle = false;             // when true, dialog doesn't paint background or constraint child size.
-    bool isMenu = false;
-    bool isSelect = false;                // init checkbox state
-    std::vector<ButtonInfo> buttons;
-    std::function<void()> onCancel;       // NG cancel callback
-    std::function<void(const int32_t& info)> onWillDismiss; // Cancel Dismiss Callback
-    std::function<void(int32_t, int32_t)> onSuccess;      // NG prompt success callback
-    std::function<void(const bool)> onChange;             // onChange success callback
-    std::function<void(DialogProperties&)> onLanguageChange;    // onLanguageChange callback
-    DialogAlignment alignment = DialogAlignment::DEFAULT; // Alignment of dialog.
-    DimensionOffset offset;                               // Offset which base on alignment of Dialog.
-    int32_t gridCount = -1;
-    std::optional<Color> maskColor;
-    std::optional<Color> backgroundColor;
-    std::optional<NG::BorderRadiusProperty> borderRadius;
-    std::optional<AnimationOption> openAnimation;
-    std::optional<AnimationOption> closeAnimation;
-    bool isShowInSubWindow = false;
-    DialogButtonDirection buttonDirection = DialogButtonDirection::AUTO;
-    bool isMask = false;
-    bool isModal = true;
-    bool isScenceBoardDialog = false;
-    bool isSysBlurStyle = true;           // init use sysBlurStyle
-    std::function<void()> customBuilder;
-    std::optional<int32_t> backgroundBlurStyle;
-    std::optional<NG::BorderWidthProperty> borderWidth;
-    std::optional<NG::BorderColorProperty> borderColor;
-    std::optional<NG::BorderStyleProperty> borderStyle;
-    std::optional<Shadow> shadow;
-    std::optional<CalcDimension> width;
-    std::optional<CalcDimension> height;
+  DialogType type = DialogType::COMMON; // type of dialog, current support
+                                        // common dialog and alert dialog.
+  std::string title;                    // title of dialog.
+  std::string subtitle;                 // subtitle of dialog.
+  std::string content;                  // message of dialog.
+  std::string checkboxContent;          // message of checkbox.
+  bool autoCancel = true;   // pop dialog when click mask if autoCancel is true.
+  bool customStyle = false; // when true, dialog doesn't paint background or
+                            // constraint child size.
+  bool isMenu = false;
+  bool isSelect = false; // init checkbox state
+  std::vector<ButtonInfo> buttons;
+  std::function<void()> onCancel; // NG cancel callback
+  std::function<void(const int32_t &info)>
+      onWillDismiss;                               // Cancel Dismiss Callback
+  std::function<void(int32_t, int32_t)> onSuccess; // NG prompt success callback
+  std::function<void(const bool)> onChange;        // onChange success callback
+  std::function<void(DialogProperties &)>
+      onLanguageChange; // onLanguageChange callback
+  DialogAlignment alignment = DialogAlignment::DEFAULT; // Alignment of dialog.
+  DimensionOffset offset; // Offset which base on alignment of Dialog.
+  int32_t gridCount = -1;
+  std::optional<Color> maskColor;
+  std::optional<Color> backgroundColor;
+  std::optional<NG::BorderRadiusProperty> borderRadius;
+  std::optional<AnimationOption> openAnimation;
+  std::optional<AnimationOption> closeAnimation;
+  bool isShowInSubWindow = false;
+  DialogButtonDirection buttonDirection = DialogButtonDirection::AUTO;
+  bool isMask = false;
+  bool isModal = true;
+  bool isScenceBoardDialog = false;
+  bool isSysBlurStyle = true; // init use sysBlurStyle
+  std::function<void()> customBuilder;
+  std::optional<int32_t> backgroundBlurStyle;
+  std::optional<NG::BorderWidthProperty> borderWidth;
+  std::optional<NG::BorderColorProperty> borderColor;
+  std::optional<NG::BorderStyleProperty> borderStyle;
+  std::optional<Shadow> shadow;
+  std::optional<CalcDimension> width;
+  std::optional<CalcDimension> height;
 
 #ifndef NG_BUILD
-    std::unordered_map<std::string, EventMarker> callbacks; // <callback type(success, cancel, complete), eventId>
-    // These ids is used for AlertDialog of declarative.
-    EventMarker primaryId;   // first button's callback.
-    EventMarker secondaryId; // second button's callback.
+  std::unordered_map<std::string, EventMarker>
+      callbacks; // <callback type(success, cancel, complete), eventId>
+  // These ids is used for AlertDialog of declarative.
+  EventMarker primaryId;   // first button's callback.
+  EventMarker secondaryId; // second button's callback.
 #endif
 
-    // These attributes is used for CustomDialog.
-    RefPtr<AceType> customComponent;         // Used for CustomDialog in declarative.
-    std::function<void(bool)> onStatusChanged; // Called when dialog appear or disappear.
+  // These attributes is used for CustomDialog.
+  RefPtr<AceType> customComponent; // Used for CustomDialog in declarative.
+  std::function<void(bool)>
+      onStatusChanged; // Called when dialog appear or disappear.
 
-    // These attributes is used for ActionSheet.
-    std::vector<ActionSheetInfo> sheetsInfo;
+  // These attributes is used for ActionSheet.
+  std::vector<ActionSheetInfo> sheetsInfo;
 
-    WeakPtr<NG::UINode> windowScene;
-    std::optional<DimensionRect> maskRect;
-    RefPtr<NG::ChainedTransitionEffect> transitionEffect = nullptr; // Used for AlertDialog and ActionSheet transition
+  WeakPtr<NG::UINode> windowScene;
+  std::optional<DimensionRect> maskRect;
+  RefPtr<NG::ChainedTransitionEffect> transitionEffect =
+      nullptr; // Used for AlertDialog and ActionSheet transition
 
-    WeakPtr<NG::UINode> contentNode;
-    std::function<void()> onDidAppear;
-    std::function<void()> onDidDisappear;
-    std::function<void()> onWillAppear;
-    std::function<void()> onWillDisappear;
-    std::function<bool(int32_t)> onWillDismissCallByNDK;
+  WeakPtr<NG::UINode> contentNode;
+  std::function<void()> onDidAppear;
+  std::function<void()> onDidDisappear;
+  std::function<void()> onWillAppear;
+  std::function<void()> onWillDisappear;
+  std::function<bool(int32_t)> onWillDismissCallByNDK;
 
-    WordBreak wordBreak = WordBreak::BREAK_ALL;
+  WordBreak wordBreak = WordBreak::BREAK_ALL;
 
-    KeyboardAvoidMode keyboardAvoidMode = KeyboardAvoidMode::DEFAULT;
+  KeyboardAvoidMode keyboardAvoidMode = KeyboardAvoidMode::DEFAULT;
 };
 
 struct PromptDialogAttr {
-    std::string title;
-    std::string message;
-    bool autoCancel = true;
-    bool showInSubWindow = false;
-    bool isModal = false;
-    std::function<void()> customBuilder;
-    std::function<void(const int32_t& info)> customOnWillDismiss;
+  std::string title;
+  std::string message;
+  bool autoCancel = true;
+  bool showInSubWindow = false;
+  bool isModal = false;
+  std::function<void()> customBuilder;
+  std::function<void(const int32_t &info)> customOnWillDismiss;
 
-    std::optional<DialogAlignment> alignment;
-    std::optional<DimensionOffset> offset;
-    std::optional<DimensionRect> maskRect;
-    std::optional<Color> backgroundColor;
-    std::optional<int32_t> backgroundBlurStyle;
-    std::optional<NG::BorderWidthProperty> borderWidth;
-    std::optional<NG::BorderColorProperty> borderColor;
-    std::optional<NG::BorderStyleProperty> borderStyle;
-    std::optional<NG::BorderRadiusProperty> borderRadius;
-    std::optional<Shadow> shadow;
-    std::optional<CalcDimension> width;
-    std::optional<CalcDimension> height;
+  std::optional<DialogAlignment> alignment;
+  std::optional<DimensionOffset> offset;
+  std::optional<DimensionRect> maskRect;
+  std::optional<Color> backgroundColor;
+  std::optional<int32_t> backgroundBlurStyle;
+  std::optional<NG::BorderWidthProperty> borderWidth;
+  std::optional<NG::BorderColorProperty> borderColor;
+  std::optional<NG::BorderStyleProperty> borderStyle;
+  std::optional<NG::BorderRadiusProperty> borderRadius;
+  std::optional<Shadow> shadow;
+  std::optional<CalcDimension> width;
+  std::optional<CalcDimension> height;
 
-    WeakPtr<NG::UINode> contentNode;
-    bool customStyle = false;
-    std::optional<Color> maskColor;
-    RefPtr<NG::ChainedTransitionEffect> transitionEffect = nullptr;
-    std::function<void()> onDidAppear;
-    std::function<void()> onDidDisappear;
-    std::function<void()> onWillAppear;
-    std::function<void()> onWillDisappear;
-    std::function<void(DialogProperties&)> onLanguageChange;
-    KeyboardAvoidMode keyboardAvoidMode = KeyboardAvoidMode::DEFAULT;
+  WeakPtr<NG::UINode> contentNode;
+  bool customStyle = false;
+  std::optional<Color> maskColor;
+  RefPtr<NG::ChainedTransitionEffect> transitionEffect = nullptr;
+  std::function<void()> onDidAppear;
+  std::function<void()> onDidDisappear;
+  std::function<void()> onWillAppear;
+  std::function<void()> onWillDisappear;
+  std::function<void(DialogProperties &)> onLanguageChange;
+  KeyboardAvoidMode keyboardAvoidMode = KeyboardAvoidMode::DEFAULT;
 };
 
 } // namespace OHOS::Ace

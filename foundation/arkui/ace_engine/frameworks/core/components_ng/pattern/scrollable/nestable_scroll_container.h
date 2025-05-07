@@ -23,156 +23,145 @@
 
 namespace OHOS::Ace::NG {
 class NestableScrollContainer : public virtual Pattern {
-    DECLARE_ACE_TYPE(NestableScrollContainer, Pattern)
+  DECLARE_ACE_TYPE(NestableScrollContainer, Pattern)
 public:
-    NestableScrollContainer() = default;
-    ~NestableScrollContainer() override = default;
+  NestableScrollContainer() = default;
+  ~NestableScrollContainer() override = default;
 
-    virtual Axis GetAxis() const = 0;
+  virtual Axis GetAxis() const = 0;
 
-    /**
-     * @brief Handle regular scroll motion.
-     *
-     * @param offset delta on the main axis.
-     * @param source scroll source type defined in scrollable_properties.h.
-     * @param state current nested state. Defines how this function is triggered.
-     * @param velocity current velocity on the main axis.
-     * @return remaining offset and whether the edge is reached
-     */
-    virtual ScrollResult HandleScroll(
-        float offset, int32_t source, NestedState state = NestedState::GESTURE, float velocity = 0.f) = 0;
+  /**
+   * @brief Handle regular scroll motion.
+   *
+   * @param offset delta on the main axis.
+   * @param source scroll source type defined in scrollable_properties.h.
+   * @param state current nested state. Defines how this function is triggered.
+   * @param velocity current velocity on the main axis.
+   * @return remaining offset and whether the edge is reached
+   */
+  virtual ScrollResult HandleScroll(float offset, int32_t source,
+                                    NestedState state = NestedState::GESTURE,
+                                    float velocity = 0.f) = 0;
 
-    /**
-     * @brief Handle drag end velocity, triggering a scroll animation or a bounce animation on overScroll.
-     *
-     * @param velocity drag end velocity.
-     * @param child components that call HandleScrollVelocity.
-     * @return true if velocity is consumed
-     */
-    virtual bool HandleScrollVelocity(float velocity, const RefPtr<NestableScrollContainer>& child = nullptr) = 0;
+  /**
+   * @brief Handle drag end velocity, triggering a scroll animation or a bounce
+   * animation on overScroll.
+   *
+   * @param velocity drag end velocity.
+   * @param child components that call HandleScrollVelocity.
+   * @return true if velocity is consumed
+   */
+  virtual bool HandleScrollVelocity(
+      float velocity,
+      const RefPtr<NestableScrollContainer> &child = nullptr) = 0;
 
-    /**
-     * @brief Called when the scroll starts, recursively pass upwards.
-     *
-     * @param position The global position of the first touch point.
-     * @param velocity current velocity on the main axis.
-     */
-    virtual void OnScrollStartRecursive(float position, float velocity = 0.f) = 0;
+  /**
+   * @brief Called when the scroll starts, recursively pass upwards.
+   *
+   * @param position The global position of the first touch point.
+   * @param velocity current velocity on the main axis.
+   */
+  virtual void OnScrollStartRecursive(float position, float velocity = 0.f) = 0;
 
-    /**
-     * @brief This function is called when the scrolling ends, recursively pass upwards.
-     *
-     * @param velocity The velocity of the DragEnd event. Optionally passed to parent when the child won't call
-     * HandleScrollVelocity.
-     */
-    virtual void OnScrollEndRecursive(const std::optional<float>& velocity) = 0;
+  /**
+   * @brief This function is called when the scrolling ends, recursively pass
+   * upwards.
+   *
+   * @param velocity The velocity of the DragEnd event. Optionally passed to
+   * parent when the child won't call HandleScrollVelocity.
+   */
+  virtual void OnScrollEndRecursive(const std::optional<float> &velocity) = 0;
 
-    const std::unique_ptr<NestedScrollOptions>& GetNestedModeForChildren() const
-    {
-        return childNestedScroll_;
-    }
+  const std::unique_ptr<NestedScrollOptions> &GetNestedModeForChildren() const {
+    return childNestedScroll_;
+  }
 
-    /**
-     * @brief Determine if a component is in an out-of-bounds state.
-     */
-    virtual bool NestedScrollOutOfBoundary()
-    {
-        return false;
-    }
+  /**
+   * @brief Determine if a component is in an out-of-bounds state.
+   */
+  virtual bool NestedScrollOutOfBoundary() { return false; }
 
-    void UpdateNestedModeForChildren(const NestedScrollOptions& childNestedScroll);
+  void
+  UpdateNestedModeForChildren(const NestedScrollOptions &childNestedScroll);
 
-    void SetNestedScroll(const NestedScrollOptions& nestedScroll, bool isFixedNestedScrollMode = false);
+  void SetNestedScroll(const NestedScrollOptions &nestedScroll,
+                       bool isFixedNestedScrollMode = false);
 
-    const NestedScrollOptions GetNestedScroll() const
-    {
-        return nestedScroll_;
-    }
+  const NestedScrollOptions GetNestedScroll() const { return nestedScroll_; }
 
-    void SetIsFixedNestedScrollMode(bool isFixedNestedScrollMode)
-    {
-        isFixedNestedScrollMode_ = isFixedNestedScrollMode;
-    }
+  void SetIsFixedNestedScrollMode(bool isFixedNestedScrollMode) {
+    isFixedNestedScrollMode_ = isFixedNestedScrollMode;
+  }
 
-    bool GetIsFixedNestedScrollMode() const
-    {
-        return isFixedNestedScrollMode_;
-    }
+  bool GetIsFixedNestedScrollMode() const { return isFixedNestedScrollMode_; }
 
-    void SetParentScrollable();
+  void SetParentScrollable();
 
-    RefPtr<NestableScrollContainer> GetNestedScrollParent()
-    {
-        return parent_.Upgrade();
-    }
+  RefPtr<NestableScrollContainer> GetNestedScrollParent() {
+    return parent_.Upgrade();
+  }
 
-    void SetNestedScrollParent(RefPtr<NestableScrollContainer> parent)
-    {
-        parent_ = parent;
-    }
+  void SetNestedScrollParent(RefPtr<NestableScrollContainer> parent) {
+    parent_ = parent;
+  }
 
-    void SetScrollOriginChild(const WeakPtr<NestableScrollContainer>& scrollOriginChild)
-    {
-        scrollOriginChild_ = scrollOriginChild;
-    }
+  void SetScrollOriginChild(
+      const WeakPtr<NestableScrollContainer> &scrollOriginChild) {
+    scrollOriginChild_ = scrollOriginChild;
+  }
 
-    RefPtr<NestableScrollContainer> GetScrollOriginChild()
-    {
-        return scrollOriginChild_.Upgrade();
-    }
+  RefPtr<NestableScrollContainer> GetScrollOriginChild() {
+    return scrollOriginChild_.Upgrade();
+  }
 
-    /**
-     * @brief Passes the velocity of the current component to the child component for processing.
-     *
-     * @param remainVelocity the velocity of the current component.
-     */
-    virtual void RemainVelocityToChild(float remainVelocity) {}
+  /**
+   * @brief Passes the velocity of the current component to the child component
+   * for processing.
+   *
+   * @param remainVelocity the velocity of the current component.
+   */
+  virtual void RemainVelocityToChild(float remainVelocity) {}
 
-    void SetIsSearchRefresh(bool isSearchRefresh)
-    {
-        isSearchRefresh_ = isSearchRefresh;
-    }
+  void SetIsSearchRefresh(bool isSearchRefresh) {
+    isSearchRefresh_ = isSearchRefresh;
+  }
 
-    bool GetIsSearchRefresh() const
-    {
-        return isSearchRefresh_;
-    }
+  bool GetIsSearchRefresh() const { return isSearchRefresh_; }
 
-    void SetIsNestedInterrupt(bool isNestedInterrupt)
-    {
-        isNestedInterrupt_ = isNestedInterrupt;
-    }
+  void SetIsNestedInterrupt(bool isNestedInterrupt) {
+    isNestedInterrupt_ = isNestedInterrupt;
+  }
 
-    bool GetIsNestedInterrupt() const
-    {
-        return isNestedInterrupt_;
-    }
+  bool GetIsNestedInterrupt() const { return isNestedInterrupt_; }
 
-    virtual void OnScrollDragEndRecursive();
+  virtual void OnScrollDragEndRecursive();
 
 protected:
-    /**
-     * @brief Helper function. Searches for the parent NestableScrollContainer of the current instance.
-     *
-     * @return RefPtr<NestableScrollContainer> A reference to the parent NestableScrollContainer.
-     */
-    virtual RefPtr<NestableScrollContainer> SearchParent();
+  /**
+   * @brief Helper function. Searches for the parent NestableScrollContainer of
+   * the current instance.
+   *
+   * @return RefPtr<NestableScrollContainer> A reference to the parent
+   * NestableScrollContainer.
+   */
+  virtual RefPtr<NestableScrollContainer> SearchParent();
 
-    ACE_DISALLOW_COPY_AND_MOVE(NestableScrollContainer);
+  ACE_DISALLOW_COPY_AND_MOVE(NestableScrollContainer);
 
 private:
-    std::unique_ptr<NestedScrollOptions> childNestedScroll_;
-    WeakPtr<NestableScrollContainer> parent_;
-    WeakPtr<NestableScrollContainer> scrollOriginChild_;
+  std::unique_ptr<NestedScrollOptions> childNestedScroll_;
+  WeakPtr<NestableScrollContainer> parent_;
+  WeakPtr<NestableScrollContainer> scrollOriginChild_;
 
-    NestedScrollOptions nestedScroll_ = {
-        .forward = NestedScrollMode::SELF_ONLY,
-        .backward = NestedScrollMode::SELF_ONLY,
-    };
+  NestedScrollOptions nestedScroll_ = {
+      .forward = NestedScrollMode::SELF_ONLY,
+      .backward = NestedScrollMode::SELF_ONLY,
+  };
 
-    bool isFixedNestedScrollMode_ = false;
-    bool isSearchRefresh_ = true;
-    bool isNestedInterrupt_ = false; // nested scroll interrupted by change of nested mode
+  bool isFixedNestedScrollMode_ = false;
+  bool isSearchRefresh_ = true;
+  bool isNestedInterrupt_ =
+      false; // nested scroll interrupted by change of nested mode
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SCROLLABLE_NESTABLE_SCROLL_CONTAINER_H

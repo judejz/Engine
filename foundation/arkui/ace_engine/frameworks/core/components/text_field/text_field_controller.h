@@ -27,24 +27,21 @@ namespace OHOS::Ace {
 class Element;
 
 class ACE_EXPORT TextFieldController : public TextFieldControllerBase {
-    DECLARE_ACE_TYPE(TextFieldController, TextFieldControllerBase);
+  DECLARE_ACE_TYPE(TextFieldController, TextFieldControllerBase);
 
 public:
-    void SetHandler(WeakPtr<Element> element)
-    {
-        element_ = std::move(element);
-    }
+  void SetHandler(WeakPtr<Element> element) { element_ = std::move(element); }
 
-    void Focus(bool focus) override;
+  void Focus(bool focus) override;
 
-    void ShowError(const std::string& errorText) override;
-    void Delete() override;
-    void Insert(const std::string& args) override;
+  void ShowError(const std::string &errorText) override;
+  void Delete() override;
+  void Insert(const std::string &args) override;
 
-    void CaretPosition(int32_t caretPosition) override;
+  void CaretPosition(int32_t caretPosition) override;
 
 private:
-    WeakPtr<Element> element_;
+  WeakPtr<Element> element_;
 };
 
 } // namespace OHOS::Ace

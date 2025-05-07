@@ -19,20 +19,19 @@
 
 namespace OHOS {
 namespace Rosen {
-RSImplicitAnimatorMap& RSImplicitAnimatorMap::Instance()
-{
-    static RSImplicitAnimatorMap animatorMap;
-    return animatorMap;
+RSImplicitAnimatorMap &RSImplicitAnimatorMap::Instance() {
+  static RSImplicitAnimatorMap animatorMap;
+  return animatorMap;
 }
 
-const std::shared_ptr<RSImplicitAnimator>& RSImplicitAnimatorMap::GetAnimator(const int32_t id)
-{
-    std::unique_lock<std::mutex> lock(mutex_);
-    auto& animator = animatorMap_[id];
-    if (animator == nullptr) {
-        animator = std::make_shared<RSImplicitAnimator>();
-    }
-    return animator;
+const std::shared_ptr<RSImplicitAnimator> &
+RSImplicitAnimatorMap::GetAnimator(const int32_t id) {
+  std::unique_lock<std::mutex> lock(mutex_);
+  auto &animator = animatorMap_[id];
+  if (animator == nullptr) {
+    animator = std::make_shared<RSImplicitAnimator>();
+  }
+  return animator;
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -21,76 +21,55 @@ namespace Rosen {
 namespace Drawing {
 SkiaCamera::SkiaCamera() noexcept : view_() {}
 
-void SkiaCamera::Save()
-{
-    view_.save();
+void SkiaCamera::Save() { view_.save(); }
+
+void SkiaCamera::Restore() { view_.restore(); }
+
+void SkiaCamera::Translate(scalar x, scalar y, scalar z) {
+  view_.translate(x, y, z);
 }
 
-void SkiaCamera::Restore()
-{
-    view_.restore();
-}
+void SkiaCamera::RotateX(scalar deg) { view_.rotateX(deg); }
 
-void SkiaCamera::Translate(scalar x, scalar y, scalar z)
-{
-    view_.translate(x, y, z);
-}
+void SkiaCamera::RotateY(scalar deg) { view_.rotateY(deg); }
 
-void SkiaCamera::RotateX(scalar deg)
-{
-    view_.rotateX(deg);
-}
+void SkiaCamera::RotateZ(scalar deg) { view_.rotateZ(deg); }
 
-void SkiaCamera::RotateY(scalar deg)
-{
-    view_.rotateY(deg);
-}
-
-void SkiaCamera::RotateZ(scalar deg)
-{
-    view_.rotateZ(deg);
-}
-
-void SkiaCamera::SetCameraPos(scalar x, scalar y, scalar z)
-{
+void SkiaCamera::SetCameraPos(scalar x, scalar y, scalar z) {
 #if defined(USE_CANVASKIT0310_SKIA)
-    return;
+  return;
 #else
-    view_.setCameraLocation(x, y, z);
+  view_.setCameraLocation(x, y, z);
 #endif
 }
 
-scalar SkiaCamera::GetCameraPosX() const
-{
+scalar SkiaCamera::GetCameraPosX() const {
 #if defined(USE_CANVASKIT0310_SKIA)
-    return 0;
+  return 0;
 #else
-    return view_.getCameraLocationX();
+  return view_.getCameraLocationX();
 #endif
 }
 
-scalar SkiaCamera::GetCameraPosY() const
-{
+scalar SkiaCamera::GetCameraPosY() const {
 #if defined(USE_CANVASKIT0310_SKIA)
-    return 0;
+  return 0;
 #else
-    return view_.getCameraLocationY();
+  return view_.getCameraLocationY();
 #endif
 }
 
-scalar SkiaCamera::GetCameraPosZ() const
-{
+scalar SkiaCamera::GetCameraPosZ() const {
 #if defined(USE_CANVASKIT0310_SKIA)
-    return 0;
+  return 0;
 #else
-    return view_.getCameraLocationZ();
+  return view_.getCameraLocationZ();
 #endif
 }
 
-void SkiaCamera::ApplyToMatrix(Matrix& m)
-{
-    SkMatrix& matrix = m.GetImpl<SkiaMatrix>()->ExportMatrix();
-    view_.getMatrix(&matrix);
+void SkiaCamera::ApplyToMatrix(Matrix &m) {
+  SkMatrix &matrix = m.GetImpl<SkiaMatrix>()->ExportMatrix();
+  view_.getMatrix(&matrix);
 }
 } // namespace Drawing
 } // namespace Rosen

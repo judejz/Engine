@@ -22,46 +22,43 @@
 
 namespace OHOS::Ace {
 
-class ACE_EXPORT FocusableElement final : public SoleChildElement, public FocusGroup {
-    DECLARE_ACE_TYPE(FocusableElement, SoleChildElement, FocusGroup);
+class ACE_EXPORT FocusableElement final : public SoleChildElement,
+                                          public FocusGroup {
+  DECLARE_ACE_TYPE(FocusableElement, SoleChildElement, FocusGroup);
 
 public:
-    void Update() override;
+  void Update() override;
 
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override;
-    bool IsChild() const override;
-    bool IsFocusable() const override;
-    bool OnKeyEvent(const KeyEvent& keyEvent) override;
-    bool AcceptFocusByRectOfLastFocus(const Rect& rect) override;
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect) override;
+  bool IsChild() const override;
+  bool IsFocusable() const override;
+  bool OnKeyEvent(const KeyEvent &keyEvent) override;
+  bool AcceptFocusByRectOfLastFocus(const Rect &rect) override;
 
-    void DumpFocusTree(int32_t depth) override;
-    void OnClick() override;
-    void OnFocus() override;
-    void OnBlur() override;
-    void HandleFocus() override;
+  void DumpFocusTree(int32_t depth) override;
+  void OnClick() override;
+  void OnFocus() override;
+  void OnBlur() override;
+  void HandleFocus() override;
 
-    bool SetFocusOnTouchCallback();
+  bool SetFocusOnTouchCallback();
 
 protected:
-    RefPtr<RenderNode> GetCachedRenderNode() override
-    {
-        auto context = GetContext().Upgrade();
-        if (context) {
-            return context->GetRenderFactory()->GetRenderBoxFactory()->Get();
-        }
-        return nullptr;
+  RefPtr<RenderNode> GetCachedRenderNode() override {
+    auto context = GetContext().Upgrade();
+    if (context) {
+      return context->GetRenderFactory()->GetRenderBoxFactory()->Get();
     }
-    bool IsDeleteDisabled() override
-    {
-        return isDeleteDisabled_;
-    }
+    return nullptr;
+  }
+  bool IsDeleteDisabled() override { return isDeleteDisabled_; }
 
 private:
-    // Deprecated
-    RefPtr<BoxComponent> boxStyle_;
-    RefPtr<BoxComponent> focusedBoxStyle_;
-    bool isNode_{false};
-    bool isDeleteDisabled_{false};
+  // Deprecated
+  RefPtr<BoxComponent> boxStyle_;
+  RefPtr<BoxComponent> focusedBoxStyle_;
+  bool isNode_{false};
+  bool isDeleteDisabled_{false};
 };
 
 } // namespace OHOS::Ace

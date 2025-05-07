@@ -22,17 +22,17 @@ namespace OHOS {
 namespace Ace {
 class UIServiceMgrXCollie {
 public:
-    UIServiceMgrXCollie(const std::string& tag, uint32_t timeoutSeconds = 10);
-    ~UIServiceMgrXCollie();
+  UIServiceMgrXCollie(const std::string &tag, uint32_t timeoutSeconds = 10);
+  ~UIServiceMgrXCollie();
 
-    void CancelUIServiceMgrXCollie();
+  void CancelUIServiceMgrXCollie();
 
 private:
-    int32_t id_;
-    std::string tag_;
-    bool isCanceled_;
+  int32_t id_;
+  std::string tag_;
+  bool isCanceled_;
 };
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS
 
-#endif  // OHOS_ACE_UI_SERVICE_MANAGER_XCOLLIE_H
+#endif // OHOS_ACE_UI_SERVICE_MANAGER_XCOLLIE_H

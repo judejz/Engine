@@ -22,15 +22,14 @@
 namespace OHOS::Ace {
 class LongFrameReportImpl {
 public:
-    LongFrameReportImpl() = default;
-    ~LongFrameReportImpl() = default;
-    void SubmitEvent();
-    void CancelEvent();
+  LongFrameReportImpl() = default;
+  ~LongFrameReportImpl() = default;
+  void SubmitEvent();
+  void CancelEvent();
 
 private:
-    ffrt::task_handle ffrtTask;
+  ffrt::task_handle ffrtTask;
 };
 } // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_LONG_FRAME_REPORT_IMPL_H
-

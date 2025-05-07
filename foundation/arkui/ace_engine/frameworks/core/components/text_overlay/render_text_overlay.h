@@ -40,186 +40,194 @@ const Offset DOT4_POSITION = Offset(17.75, 17.25);
 const Dimension STROKE_MAX_WIDTH = 4.0_vp;
 const Dimension STROKE_MIN_WIDTH = 1.5_vp;
 
-using StartAnimationCallback = std::function<void(const TweenOption&, const TweenOption&, bool, bool)>;
+using StartAnimationCallback =
+    std::function<void(const TweenOption &, const TweenOption &, bool, bool)>;
 
 #ifdef WEB_SUPPORTED
 class RenderWeb;
 #endif
 class RenderTextOverlay : public RenderNode {
-    DECLARE_ACE_TYPE(RenderTextOverlay, RenderNode)
+  DECLARE_ACE_TYPE(RenderTextOverlay, RenderNode)
 
 public:
-    RenderTextOverlay();
-    ~RenderTextOverlay() override;
+  RenderTextOverlay();
+  ~RenderTextOverlay() override;
 
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    bool TouchTest(const Point& globalPoint, const Point& parentLocalPoint, const TouchRestrict& touchRestrict,
-        TouchTestResult& result) override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  bool TouchTest(const Point &globalPoint, const Point &parentLocalPoint,
+                 const TouchRestrict &touchRestrict,
+                 TouchTestResult &result) override;
 
-    void PopOverlay();
-    void OnFocusChange(RenderStatus renderStatus);
-    void SetOnRebuild(const std::function<void(bool, bool, bool, bool, bool)>& onRebuild);
-    void SetStartAnimationCallback(const StartAnimationCallback& value);
+  void PopOverlay();
+  void OnFocusChange(RenderStatus renderStatus);
+  void SetOnRebuild(
+      const std::function<void(bool, bool, bool, bool, bool)> &onRebuild);
+  void SetStartAnimationCallback(const StartAnimationCallback &value);
 
-    void SetIsAnimationStarted(bool isAnimationStart);
-    bool IsAnimationStarted() const;
-    void SetIsAnimationStopped(bool isAnimationStopped);
-    double GetHorizonOffsetForAnimation() const;
-    bool HandleMouseEvent(const MouseEvent& event) override;
+  void SetIsAnimationStarted(bool isAnimationStart);
+  bool IsAnimationStarted() const;
+  void SetIsAnimationStopped(bool isAnimationStopped);
+  double GetHorizonOffsetForAnimation() const;
+  bool HandleMouseEvent(const MouseEvent &event) override;
 
 protected:
-    void OnPaintFinish() override;
-    void OnTouchTestHit(
-        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
+  void OnPaintFinish() override;
+  void OnTouchTestHit(const Offset &coordinateOffset,
+                      const TouchRestrict &touchRestrict,
+                      TouchTestResult &result) override;
 
-    void RestoreMoreButtonStyle();
-    void InitRenderChild(const RefPtr<RenderNode>& render);
-    void ResetRenderChild();
-    bool HasToolBarOnly() const; // Has tool bar and has no menu.
+  void RestoreMoreButtonStyle();
+  void InitRenderChild(const RefPtr<RenderNode> &render);
+  void ResetRenderChild();
+  bool HasToolBarOnly() const; // Has tool bar and has no menu.
 
-    bool hasMenu_ = false;
-    bool hasPoped_ = false;
-    bool reverse_ = false;
-    bool showMagnifier_ = false;
-    bool showOverlay_ = true;
-    bool isDragging_ = false;
-    bool isSingleHandle_ = false;
-    bool isStartDrag_ = false;
-    bool isEndDrag_ = false;
-    bool isTouchStartDrag_ = false;
-    bool isTouchEndDrag_ = false;
-    bool isAnimationStarted_ = true;
-    bool isAnimationStopped_ = true;
-    float rotateDegree_ = 0.0f;
-    double clipWidth_ = 0.0;
-    double lineHeight_ = 0.0;
-    std::optional<double> startHandleHeight_;
-    std::optional<double> endHandleHeight_;
+  bool hasMenu_ = false;
+  bool hasPoped_ = false;
+  bool reverse_ = false;
+  bool showMagnifier_ = false;
+  bool showOverlay_ = true;
+  bool isDragging_ = false;
+  bool isSingleHandle_ = false;
+  bool isStartDrag_ = false;
+  bool isEndDrag_ = false;
+  bool isTouchStartDrag_ = false;
+  bool isTouchEndDrag_ = false;
+  bool isAnimationStarted_ = true;
+  bool isAnimationStopped_ = true;
+  float rotateDegree_ = 0.0f;
+  double clipWidth_ = 0.0;
+  double lineHeight_ = 0.0;
+  std::optional<double> startHandleHeight_;
+  std::optional<double> endHandleHeight_;
 
-    // Mark startHandle and endHandle index
-    int32_t startIndex_ = 0;
-    int32_t endIndex_ = 0;
+  // Mark startHandle and endHandle index
+  int32_t startIndex_ = 0;
+  int32_t endIndex_ = 0;
 
-    OverlayShowOption showOption_;
+  OverlayShowOption showOption_;
 
-    Dimension handleRadius_;
-    Dimension handleRadiusInner_;
-    Dimension handleDiameter_;
-    Dimension handleDiameterInner_;
-    Dimension menuSpacingWithText_;
-    Dimension menuSpacingWithHandle_;
-    Dimension strokeWidth_ = STROKE_MAX_WIDTH;
+  Dimension handleRadius_;
+  Dimension handleRadiusInner_;
+  Dimension handleDiameter_;
+  Dimension handleDiameterInner_;
+  Dimension menuSpacingWithText_;
+  Dimension menuSpacingWithHandle_;
+  Dimension strokeWidth_ = STROKE_MAX_WIDTH;
 
-    Color handleColor_;
-    Color handleColorInner_;
+  Color handleColor_;
+  Color handleColorInner_;
 
-    Offset startHandleOffset_;
-    Offset endHandleOffset_;
-    Offset startHandleCenter_;
-    Offset endHandleCenter_;
-    Offset mouseOffset_;
+  Offset startHandleOffset_;
+  Offset endHandleOffset_;
+  Offset startHandleCenter_;
+  Offset endHandleCenter_;
+  Offset mouseOffset_;
 
-    // dot offset align to arrow endings
-    Offset dot1StartOffset_;
-    Offset dot2StartOffset_;
-    Offset dot3StartOffset_;
-    Offset dot4StartOffset_;
+  // dot offset align to arrow endings
+  Offset dot1StartOffset_;
+  Offset dot2StartOffset_;
+  Offset dot3StartOffset_;
+  Offset dot4StartOffset_;
 
-    // line ending offset compare to dot position in animation
-    Offset dot2Offset_;
-    Offset dot3Offset_;
-    Offset dot4Offset_;
+  // line ending offset compare to dot position in animation
+  Offset dot2Offset_;
+  Offset dot3Offset_;
+  Offset dot4Offset_;
 
-    Offset moreButtonPosition_;
+  Offset moreButtonPosition_;
 
-    Rect clipRect_;
-    TouchRegion startHandleRegion_;
-    TouchRegion endHandleRegion_;
+  Rect clipRect_;
+  TouchRegion startHandleRegion_;
+  TouchRegion endHandleRegion_;
 
-    TextDirection textDirection_ = TextDirection::LTR;
-    TextDirection realTextDirection_ = TextDirection::LTR;
+  TextDirection textDirection_ = TextDirection::LTR;
+  TextDirection realTextDirection_ = TextDirection::LTR;
 
-    RefPtr<RenderBox> renderBox_;
-    RefPtr<RenderClip> renderClip_;
-    RefPtr<RenderSelectPopup> renderMenu_;
-    RefPtr<ClickRecognizer> clickDetector_;
-    RefPtr<DragRecognizer> dragDetector_;
-    RefPtr<RawRecognizer> touchDetector_;
-    WeakPtr<RenderTextField> weakTextField_;
-    WeakPtr<RenderText> weakText_;
-    WeakPtr<RenderImage> weakImage_;
+  RefPtr<RenderBox> renderBox_;
+  RefPtr<RenderClip> renderClip_;
+  RefPtr<RenderSelectPopup> renderMenu_;
+  RefPtr<ClickRecognizer> clickDetector_;
+  RefPtr<DragRecognizer> dragDetector_;
+  RefPtr<RawRecognizer> touchDetector_;
+  WeakPtr<RenderTextField> weakTextField_;
+  WeakPtr<RenderText> weakText_;
+  WeakPtr<RenderImage> weakImage_;
 #ifdef WEB_SUPPORTED
-    WeakPtr<RenderWeb> weakWeb_;
+  WeakPtr<RenderWeb> weakWeb_;
 #endif
-    bool isUsedByWeb_ = false;
-    RefPtr<Animator> controller_;
-    WeakPtr<TextOverlayComponent> overlayComponent_;
+  bool isUsedByWeb_ = false;
+  RefPtr<Animator> controller_;
+  WeakPtr<TextOverlayComponent> overlayComponent_;
 
 private:
-    void UpdateWeakTextField(const RefPtr<TextOverlayComponent>& overlay);
-    void UpdateWeakText(const RefPtr<TextOverlayComponent>& overlay);
-    void UpdateWeakImage(const RefPtr<TextOverlayComponent>& overlay);
+  void UpdateWeakTextField(const RefPtr<TextOverlayComponent> &overlay);
+  void UpdateWeakText(const RefPtr<TextOverlayComponent> &overlay);
+  void UpdateWeakImage(const RefPtr<TextOverlayComponent> &overlay);
 #ifdef WEB_SUPPORTED
-    void UpdateWeakWeb(const RefPtr<TextOverlayComponent>& overlay);
+  void UpdateWeakWeb(const RefPtr<TextOverlayComponent> &overlay);
 #endif
-    void BindBackendEvent(const RefPtr<TextOverlayComponent>& overlay);
-    void BindBackendEventV2(const RefPtr<TextOverlayComponent>& overlay);
-    void RemoveBackendEvent(const RefPtr<TextOverlayComponent>& overlay);
+  void BindBackendEvent(const RefPtr<TextOverlayComponent> &overlay);
+  void BindBackendEventV2(const RefPtr<TextOverlayComponent> &overlay);
+  void RemoveBackendEvent(const RefPtr<TextOverlayComponent> &overlay);
 
-    void HandleClick(const Offset& clickOffset);
-    void HandleDragStart(const Offset& startOffset);
-    void HandleDragUpdateAndEnd(const Offset& offset);
+  void HandleClick(const Offset &clickOffset);
+  void HandleDragStart(const Offset &startOffset);
+  void HandleDragUpdateAndEnd(const Offset &offset);
 
-    void HandleCut();
-    void HandleCopy();
-    void HandlePaste();
-    void HandleCopyAll();
-    void HandleMoreButtonClick();
+  void HandleCut();
+  void HandleCopy();
+  void HandlePaste();
+  void HandleCopyAll();
+  void HandleMoreButtonClick();
 
-    void StartMoreAnimation(bool reverse);
-    void BuildAndStartMoreButtonAnimation();
+  void StartMoreAnimation(bool reverse);
+  void BuildAndStartMoreButtonAnimation();
 
-    void BuildStrokeWidthAnimation(const RefPtr<KeyframeAnimation<Dimension>>& widthAnimation, const Dimension& from,
-            const Dimension& to, bool reverse);
+  void BuildStrokeWidthAnimation(
+      const RefPtr<KeyframeAnimation<Dimension>> &widthAnimation,
+      const Dimension &from, const Dimension &to, bool reverse);
 
-    void ProcessFrictionAnimation(double value);
-    void BuildFrictionAnimation(const RefPtr<KeyframeAnimation<double>>& animation, double from, double to);
+  void ProcessFrictionAnimation(double value);
+  void
+  BuildFrictionAnimation(const RefPtr<KeyframeAnimation<double>> &animation,
+                         double from, double to);
 
-    void ProcessEndPointAnimation(double value);
-    void BuildEndPointOffsetAnimation(
-            const RefPtr<KeyframeAnimation<double>>& offsetAnimation, double from, double to, bool reverse);
+  void ProcessEndPointAnimation(double value);
+  void BuildEndPointOffsetAnimation(
+      const RefPtr<KeyframeAnimation<double>> &offsetAnimation, double from,
+      double to, bool reverse);
 
-    Offset ComputeChildPosition(const RefPtr<RenderNode>& child);
+  Offset ComputeChildPosition(const RefPtr<RenderNode> &child);
 
-    void InitAnimation();
+  void InitAnimation();
 
-    bool needStartTwinkling_ = true;
-    bool needCloseKeyboard_ = true;
-    bool isAnimationInited_ = false;
-    bool animateUntilPaint_ = false;
-    double horizonOffsetForAnimation_ = 0.0;
-    double childRightBoundary_ = 0.0;
+  bool needStartTwinkling_ = true;
+  bool needCloseKeyboard_ = true;
+  bool isAnimationInited_ = false;
+  bool animateUntilPaint_ = false;
+  double horizonOffsetForAnimation_ = 0.0;
+  double childRightBoundary_ = 0.0;
 
-    TweenOption tweenOptionIn_;
-    TweenOption tweenOptionOut_;
-    TweenOption innerTweenOptionIn_;
-    TweenOption innerTweenOptionOut_;
+  TweenOption tweenOptionIn_;
+  TweenOption tweenOptionOut_;
+  TweenOption innerTweenOptionIn_;
+  TweenOption innerTweenOptionOut_;
 
-    CommonCallback onCut_;
-    CommonCallback onCopy_;
-    CommonCallback onPaste_;
-    CopyAllCallback onCopyAll_;
-    StartHandleMoveCallback onStartHandleMove_;
-    EndHandleMoveCallback onEndHandleMove_;
-    StartAnimationCallback startAnimation_;
+  CommonCallback onCut_;
+  CommonCallback onCopy_;
+  CommonCallback onPaste_;
+  CopyAllCallback onCopyAll_;
+  StartHandleMoveCallback onStartHandleMove_;
+  EndHandleMoveCallback onEndHandleMove_;
+  StartAnimationCallback startAnimation_;
 
-    std::function<void(bool, bool)> onFocusChange_;
-    std::function<void(bool, bool, bool, bool, bool)> onRebuild_;
+  std::function<void(bool, bool)> onFocusChange_;
+  std::function<void(bool, bool, bool, bool, bool)> onRebuild_;
 
-    bool isUsingMouse_ = false;
-    bool needClipRect_ = true;
+  bool isUsingMouse_ = false;
+  bool needClipRect_ = true;
 };
 
 } // namespace OHOS::Ace

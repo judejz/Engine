@@ -24,22 +24,22 @@ namespace OHOS::Ace::Framework {
 
 class JSContentSlot {
 public:
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 
-    static void Create(const JSCallbackInfo& info);
+  static void Create(const JSCallbackInfo &info);
 
-    static void Pop();
+  static void Pop();
 };
 
 class JSNodeContent : public Referenced {
 public:
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 
-    static void GetNativeContent(const JSCallbackInfo& info);
+  static void GetNativeContent(const JSCallbackInfo &info);
 
-    static void Constructor(const JSCallbackInfo& info);
+  static void Constructor(const JSCallbackInfo &info);
 
-    static void Destructor(NG::NodeContent* nodeContent);
+  static void Destructor(NG::NodeContent *nodeContent);
 };
 
 } // namespace OHOS::Ace::Framework

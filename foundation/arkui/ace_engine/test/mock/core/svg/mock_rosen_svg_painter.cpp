@@ -20,12 +20,12 @@
 #include "core/components/common/painter/rosen_svg_painter.h"
 
 namespace OHOS::Ace {
-void RosenSvgPainter::SetMask(RSCanvas* canvas) {}
-RSMatrix RosenSvgPainter::ToDrawingMatrix(const Matrix4& matrix4)
-{
-    RSMatrix matrix;
-    return matrix;
+void RosenSvgPainter::SetMask(RSCanvas *canvas) {}
+RSMatrix RosenSvgPainter::ToDrawingMatrix(const Matrix4 &matrix4) {
+  RSMatrix matrix;
+  return matrix;
 }
 
-void RosenSvgPainter::StringToPoints(const char str[], std::vector<Testing::TestingPoint>& points) {}
+void RosenSvgPainter::StringToPoints(
+    const char str[], std::vector<Testing::TestingPoint> &points) {}
 } // namespace OHOS::Ace

@@ -25,26 +25,26 @@
 
 namespace OHOS {
 namespace Rosen {
-std::shared_ptr<RenderContextBase> RenderContextBaseFactory::CreateRenderContext(RenderType renderType)
-{
-    std::shared_ptr<RenderContextBase> renderContext;
+std::shared_ptr<RenderContextBase>
+RenderContextBaseFactory::CreateRenderContext(RenderType renderType) {
+  std::shared_ptr<RenderContextBase> renderContext;
 #if defined(ROSEN_OHOS)
-    if (renderType == RenderType::GLES) {
-        renderContext = std::make_shared<RenderContextOhosGl>();
-    } else if (renderType == RenderType::RASTER) {
-        renderContext = std::make_shared<RenderContextOhosRaster>();
-    } else {
+  if (renderType == RenderType::GLES) {
+    renderContext = std::make_shared<RenderContextOhosGl>();
+  } else if (renderType == RenderType::RASTER) {
+    renderContext = std::make_shared<RenderContextOhosRaster>();
+  } else {
 #ifdef RS_ENABLE_VK
-        if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
-            RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-            renderContext = std::make_shared<RenderContextOhosVk>();
-        }
-#endif
+    if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
+        RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+      renderContext = std::make_shared<RenderContextOhosVk>();
     }
-    renderContext->SetPlatformName(PlatformName::OHOS);
-    renderContext->SetRenderType(renderType);
 #endif
-    return renderContext;
+  }
+  renderContext->SetPlatformName(PlatformName::OHOS);
+  renderContext->SetRenderType(renderType);
+#endif
+  return renderContext;
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

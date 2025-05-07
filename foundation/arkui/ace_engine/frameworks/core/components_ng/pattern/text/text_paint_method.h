@@ -30,36 +30,34 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT TextPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(TextPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(TextPaintMethod, NodePaintMethod)
 public:
-    TextPaintMethod(const WeakPtr<Pattern>& pattern, float baselineOffset,
-        RefPtr<TextContentModifier> textContentModifier, RefPtr<TextOverlayModifier> textOverlayModifier);
+  TextPaintMethod(const WeakPtr<Pattern> &pattern, float baselineOffset,
+                  RefPtr<TextContentModifier> textContentModifier,
+                  RefPtr<TextOverlayModifier> textOverlayModifier);
 
-    ~TextPaintMethod() override = default;
+  ~TextPaintMethod() override = default;
 
-    RefPtr<Modifier> GetContentModifier(PaintWrapper* paintWrapper) override;
-    void UpdateContentModifier(PaintWrapper* paintWrapper) override;
+  RefPtr<Modifier> GetContentModifier(PaintWrapper *paintWrapper) override;
+  void UpdateContentModifier(PaintWrapper *paintWrapper) override;
 
-    RefPtr<Modifier> GetOverlayModifier(PaintWrapper* paintWrapper) override;
-    void UpdateOverlayModifier(PaintWrapper* paintWrapper) override;
+  RefPtr<Modifier> GetOverlayModifier(PaintWrapper *paintWrapper) override;
+  void UpdateOverlayModifier(PaintWrapper *paintWrapper) override;
 
 protected:
-    WeakPtr<Pattern> GetPattern() const
-    {
-        return pattern_;
-    }
+  WeakPtr<Pattern> GetPattern() const { return pattern_; }
 
 private:
-    void UpdateParagraphAndImageSpanNodeList();
+  void UpdateParagraphAndImageSpanNodeList();
 
 private:
-    WeakPtr<Pattern> pattern_;
-    float baselineOffset_;
+  WeakPtr<Pattern> pattern_;
+  float baselineOffset_;
 
-    RefPtr<TextContentModifier> textContentModifier_;
-    RefPtr<TextOverlayModifier> textOverlayModifier_;
+  RefPtr<TextContentModifier> textContentModifier_;
+  RefPtr<TextOverlayModifier> textOverlayModifier_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(TextPaintMethod);
+  ACE_DISALLOW_COPY_AND_MOVE(TextPaintMethod);
 };
 
 } // namespace OHOS::Ace::NG

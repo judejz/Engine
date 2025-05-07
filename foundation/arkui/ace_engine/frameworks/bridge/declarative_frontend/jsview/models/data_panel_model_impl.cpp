@@ -22,56 +22,56 @@
 namespace OHOS::Ace::Framework {
 
 constexpr size_t MAX_COUNT = 9;
-void DataPanelModelImpl::Create(const std::vector<double>& values, double max, int32_t type)
-{
-    RefPtr<PercentageDataPanelComponent> component =
-        AceType::MakeRefPtr<PercentageDataPanelComponent>(ChartType::RAINBOW);
-    double valueSum = 0.0;
-    // values
-    size_t length = static_cast<size_t>(values.size());
-    for (size_t i = 0; i < length && i < MAX_COUNT; i++) {
-        auto value = values[i];
-        if (LessOrEqual(value, 0.0)) {
-            value = 0.0;
-        }
-        valueSum += value;
-        if (GreatOrEqual(valueSum, max) && max > 0) {
-            value = max - (valueSum - value);
-            if (NearEqual(value, 0.0)) {
-                break;
-            }
-            Segment segment;
-            segment.SetValue(value);
-            segment.SetColorType(SegmentStyleType::NONE);
-            component->AppendSegment(segment);
-            break;
-        }
-        Segment segment;
-        segment.SetValue(value);
-        segment.SetColorType(SegmentStyleType::NONE);
-        component->AppendSegment(segment);
+void DataPanelModelImpl::Create(const std::vector<double> &values, double max,
+                                int32_t type) {
+  RefPtr<PercentageDataPanelComponent> component =
+      AceType::MakeRefPtr<PercentageDataPanelComponent>(ChartType::RAINBOW);
+  double valueSum = 0.0;
+  // values
+  size_t length = static_cast<size_t>(values.size());
+  for (size_t i = 0; i < length && i < MAX_COUNT; i++) {
+    auto value = values[i];
+    if (LessOrEqual(value, 0.0)) {
+      value = 0.0;
     }
-    if (LessOrEqual(max, 0.0)) {
-        max = valueSum;
+    valueSum += value;
+    if (GreatOrEqual(valueSum, max) && max > 0) {
+      value = max - (valueSum - value);
+      if (NearEqual(value, 0.0)) {
+        break;
+      }
+      Segment segment;
+      segment.SetValue(value);
+      segment.SetColorType(SegmentStyleType::NONE);
+      component->AppendSegment(segment);
+      break;
     }
-    component->SetMaxValue(max);
-    if (type == 1) {
-        component->SetPanelType(ChartType::LINE);
-    } else if (type == 0) {
-        component->SetPanelType(ChartType::RAINBOW);
-    }
-    RefPtr<ThemeManager> dataPanelManager = AceType::MakeRefPtr<ThemeManagerImpl>();
-    component->InitalStyle(dataPanelManager);
-    ViewStackProcessor::GetInstance()->ClaimElementId(component);
-    ViewStackProcessor::GetInstance()->Push(component);
+    Segment segment;
+    segment.SetValue(value);
+    segment.SetColorType(SegmentStyleType::NONE);
+    component->AppendSegment(segment);
+  }
+  if (LessOrEqual(max, 0.0)) {
+    max = valueSum;
+  }
+  component->SetMaxValue(max);
+  if (type == 1) {
+    component->SetPanelType(ChartType::LINE);
+  } else if (type == 0) {
+    component->SetPanelType(ChartType::RAINBOW);
+  }
+  RefPtr<ThemeManager> dataPanelManager =
+      AceType::MakeRefPtr<ThemeManagerImpl>();
+  component->InitalStyle(dataPanelManager);
+  ViewStackProcessor::GetInstance()->ClaimElementId(component);
+  ViewStackProcessor::GetInstance()->Push(component);
 }
 
-void DataPanelModelImpl::SetEffect(bool isCloseEffect)
-{
-    auto dataPanelComponent =
-        AceType::DynamicCast<DataPanelComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    CHECK_NULL_VOID(dataPanelComponent);
-    dataPanelComponent->SetEffects(!isCloseEffect);
+void DataPanelModelImpl::SetEffect(bool isCloseEffect) {
+  auto dataPanelComponent = AceType::DynamicCast<DataPanelComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  CHECK_NULL_VOID(dataPanelComponent);
+  dataPanelComponent->SetEffects(!isCloseEffect);
 }
 
 } // namespace OHOS::Ace::Framework

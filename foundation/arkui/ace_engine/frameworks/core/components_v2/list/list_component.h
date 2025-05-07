@@ -33,165 +33,134 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT ListComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(V2::ListComponent, ComponentGroup)
+  DECLARE_ACE_TYPE(V2::ListComponent, ComponentGroup)
 
 public:
-    ListComponent() = default;
-    ~ListComponent() override = default;
+  ListComponent() = default;
+  ~ListComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    const std::unique_ptr<ItemDivider>& GetItemDivider() const
-    {
-        return itemDivider_;
+  const std::unique_ptr<ItemDivider> &GetItemDivider() const {
+    return itemDivider_;
+  }
+  void SetItemDivider(std::unique_ptr<ItemDivider> &&divider) {
+    itemDivider_ = std::move(divider);
+  }
+
+  ACE_DEFINE_COMPONENT_PROP(Space, Dimension, 0.0_vp);
+  ACE_DEFINE_COMPONENT_PROP(Direction, Axis, Axis::VERTICAL);
+  ACE_DEFINE_COMPONENT_PROP(EdgeEffect, EdgeEffect, EdgeEffect::SPRING);
+  ACE_DEFINE_COMPONENT_PROP(ScrollBar, DisplayMode, DisplayMode::OFF);
+  ACE_DEFINE_COMPONENT_PROP(InitialIndex, int32_t, 0);
+  ACE_DEFINE_COMPONENT_PROP(CachedCount, int32_t, 3);
+  ACE_DEFINE_COMPONENT_PROP(EditMode, bool, false);
+  ACE_DEFINE_COMPONENT_PROP(ScrollController, RefPtr<ListPositionController>);
+  ACE_DEFINE_COMPONENT_PROP(ScrollBarProxy, RefPtr<ScrollBarProxy>);
+  ACE_DEFINE_COMPONENT_PROP(ChainAnimation, bool, false);
+  ACE_DEFINE_COMPONENT_PROP(MultiSelectable, bool, false);
+  ACE_DEFINE_COMPONENT_PROP(HasHeight, bool, false);
+  ACE_DEFINE_COMPONENT_PROP(HasWidth, bool, false);
+  ACE_DEFINE_COMPONENT_PROP(Sticky, StickyStyle, StickyStyle::NONE);
+  ACE_DEFINE_COMPONENT_PROP(ContentStartOffset, float, 0.0f);
+  ACE_DEFINE_COMPONENT_PROP(ContentEndOffset, float, 0.0f);
+
+  ACE_DEFINE_COMPONENT_EVENT(OnScroll, void(Dimension, ScrollState));
+  ACE_DEFINE_COMPONENT_EVENT(OnScrollIndex, void(int32_t, int32_t, int32_t));
+  ACE_DEFINE_COMPONENT_EVENT(OnReachStart, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnReachEnd, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnScrollStop, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnItemDelete, bool(int32_t));
+  ACE_DEFINE_COMPONENT_EVENT(OnItemMove, bool(int32_t, int32_t));
+
+  uint32_t Compare(const RefPtr<Component> &component) const override;
+
+  OnItemDragStartFunc GetOnItemDragStartId() const {
+    return onItemDragStartId_;
+  }
+
+  void SetOnItemDragStartId(const OnItemDragStartFunc &onItemDragStartId) {
+    onItemDragStartId_ = onItemDragStartId;
+  }
+
+  OnItemDragEnterFunc GetOnItemDragEnterId() const {
+    return onItemDragEnterId_;
+  }
+
+  void SetOnItemDragEnterId(const OnItemDragEnterFunc &onItemDragEnterId) {
+    onItemDragEnterId_ = onItemDragEnterId;
+  }
+
+  OnItemDragMoveFunc GetOnItemDragMoveId() const { return onItemDragMoveId_; }
+
+  void SetOnItemDragMoveId(const OnItemDragMoveFunc &onItemDragMoveId) {
+    onItemDragMoveId_ = onItemDragMoveId;
+  }
+
+  OnItemDragLeaveFunc GetOnItemDragLeaveId() const {
+    return onItemDragLeaveId_;
+  }
+
+  void SetOnItemDragLeaveId(const OnItemDragLeaveFunc &onItemDragLeaveId) {
+    onItemDragLeaveId_ = onItemDragLeaveId;
+  }
+
+  OnItemDropFunc GetOnItemDropId() const { return onItemDropId_; }
+
+  void SetOnItemDropId(const OnItemDropFunc &onItemDropId) {
+    onItemDropId_ = onItemDropId;
+  }
+
+  void ResetLaneContrain() { laneContrain_ = std::nullopt; }
+
+  void SetLaneConstrain(const Dimension &minLength,
+                        const Dimension &maxLength) {
+    laneContrain_.emplace(minLength, maxLength);
+  }
+
+  const std::optional<std::pair<Dimension, Dimension>> &
+  GetLaneConstrain() const {
+    return laneContrain_;
+  }
+
+  void SetLanes(int32_t lanes) {
+    ResetLaneContrain();
+    if (lanes <= 0) {
+      lanes_ = 1;
+      return;
     }
-    void SetItemDivider(std::unique_ptr<ItemDivider>&& divider)
-    {
-        itemDivider_ = std::move(divider);
-    }
+    lanes_ = lanes;
+  }
 
-    ACE_DEFINE_COMPONENT_PROP(Space, Dimension, 0.0_vp);
-    ACE_DEFINE_COMPONENT_PROP(Direction, Axis, Axis::VERTICAL);
-    ACE_DEFINE_COMPONENT_PROP(EdgeEffect, EdgeEffect, EdgeEffect::SPRING);
-    ACE_DEFINE_COMPONENT_PROP(ScrollBar, DisplayMode, DisplayMode::OFF);
-    ACE_DEFINE_COMPONENT_PROP(InitialIndex, int32_t, 0);
-    ACE_DEFINE_COMPONENT_PROP(CachedCount, int32_t, 3);
-    ACE_DEFINE_COMPONENT_PROP(EditMode, bool, false);
-    ACE_DEFINE_COMPONENT_PROP(ScrollController, RefPtr<ListPositionController>);
-    ACE_DEFINE_COMPONENT_PROP(ScrollBarProxy, RefPtr<ScrollBarProxy>);
-    ACE_DEFINE_COMPONENT_PROP(ChainAnimation, bool, false);
-    ACE_DEFINE_COMPONENT_PROP(MultiSelectable, bool, false);
-    ACE_DEFINE_COMPONENT_PROP(HasHeight, bool, false);
-    ACE_DEFINE_COMPONENT_PROP(HasWidth, bool, false);
-    ACE_DEFINE_COMPONENT_PROP(Sticky, StickyStyle, StickyStyle::NONE);
-    ACE_DEFINE_COMPONENT_PROP(ContentStartOffset, float, 0.0f);
-    ACE_DEFINE_COMPONENT_PROP(ContentEndOffset, float, 0.0f);
+  int32_t GetLanes() const { return lanes_; }
 
-    ACE_DEFINE_COMPONENT_EVENT(OnScroll, void(Dimension, ScrollState));
-    ACE_DEFINE_COMPONENT_EVENT(OnScrollIndex, void(int32_t, int32_t, int32_t));
-    ACE_DEFINE_COMPONENT_EVENT(OnReachStart, void());
-    ACE_DEFINE_COMPONENT_EVENT(OnReachEnd, void());
-    ACE_DEFINE_COMPONENT_EVENT(OnScrollStop, void());
-    ACE_DEFINE_COMPONENT_EVENT(OnItemDelete, bool(int32_t));
-    ACE_DEFINE_COMPONENT_EVENT(OnItemMove, bool(int32_t, int32_t));
+  void SetListItemAlign(ListItemAlign listItemAlign) {
+    listItemAlign_ = listItemAlign;
+  }
 
-    uint32_t Compare(const RefPtr<Component>& component) const override;
+  ListItemAlign GetAlignListItemAlign() const { return listItemAlign_; }
 
-    OnItemDragStartFunc GetOnItemDragStartId() const
-    {
-        return onItemDragStartId_;
-    }
+  void SetOnScrollBegin(const ScrollBeginCallback &onScrollBegin) {
+    onScrollBegin_ = onScrollBegin;
+  }
 
-    void SetOnItemDragStartId(const OnItemDragStartFunc& onItemDragStartId)
-    {
-        onItemDragStartId_ = onItemDragStartId;
-    }
-
-    OnItemDragEnterFunc GetOnItemDragEnterId() const
-    {
-        return onItemDragEnterId_;
-    }
-
-    void SetOnItemDragEnterId(const OnItemDragEnterFunc& onItemDragEnterId)
-    {
-        onItemDragEnterId_ = onItemDragEnterId;
-    }
-
-    OnItemDragMoveFunc GetOnItemDragMoveId() const
-    {
-        return onItemDragMoveId_;
-    }
-
-    void SetOnItemDragMoveId(const OnItemDragMoveFunc& onItemDragMoveId)
-    {
-        onItemDragMoveId_ = onItemDragMoveId;
-    }
-
-    OnItemDragLeaveFunc GetOnItemDragLeaveId() const
-    {
-        return onItemDragLeaveId_;
-    }
-
-    void SetOnItemDragLeaveId(const OnItemDragLeaveFunc& onItemDragLeaveId)
-    {
-        onItemDragLeaveId_ = onItemDragLeaveId;
-    }
-
-    OnItemDropFunc GetOnItemDropId() const
-    {
-        return onItemDropId_;
-    }
-
-    void SetOnItemDropId(const OnItemDropFunc& onItemDropId)
-    {
-        onItemDropId_ = onItemDropId;
-    }
-
-    void ResetLaneContrain()
-    {
-        laneContrain_ = std::nullopt;
-    }
-
-    void SetLaneConstrain(const Dimension& minLength, const Dimension& maxLength)
-    {
-        laneContrain_.emplace(minLength, maxLength);
-    }
-
-    const std::optional<std::pair<Dimension, Dimension>>& GetLaneConstrain() const
-    {
-        return laneContrain_;
-    }
-
-    void SetLanes(int32_t lanes)
-    {
-        ResetLaneContrain();
-        if (lanes <= 0) {
-            lanes_ = 1;
-            return;
-        }
-        lanes_ = lanes;
-    }
-
-    int32_t GetLanes() const
-    {
-        return lanes_;
-    }
-
-    void SetListItemAlign(ListItemAlign listItemAlign)
-    {
-        listItemAlign_ = listItemAlign;
-    }
-
-    ListItemAlign GetAlignListItemAlign() const
-    {
-        return listItemAlign_;
-    }
-
-    void SetOnScrollBegin(const ScrollBeginCallback& onScrollBegin)
-    {
-        onScrollBegin_ = onScrollBegin;
-    }
-
-    const ScrollBeginCallback& GetOnScrollBegin() const
-    {
-        return onScrollBegin_;
-    }
+  const ScrollBeginCallback &GetOnScrollBegin() const { return onScrollBegin_; }
 
 private:
-    std::unique_ptr<ItemDivider> itemDivider_;
+  std::unique_ptr<ItemDivider> itemDivider_;
 
-    ScrollBeginCallback onScrollBegin_;
-    OnItemDragStartFunc onItemDragStartId_;
-    OnItemDragEnterFunc onItemDragEnterId_;
-    OnItemDragMoveFunc onItemDragMoveId_;
-    OnItemDragLeaveFunc onItemDragLeaveId_;
-    OnItemDropFunc onItemDropId_;
-    ListItemAlign listItemAlign_ { ListItemAlign::START };
-    std::optional<std::pair<Dimension, Dimension>> laneContrain_;
-    int32_t lanes_ { -1 };
+  ScrollBeginCallback onScrollBegin_;
+  OnItemDragStartFunc onItemDragStartId_;
+  OnItemDragEnterFunc onItemDragEnterId_;
+  OnItemDragMoveFunc onItemDragMoveId_;
+  OnItemDragLeaveFunc onItemDragLeaveId_;
+  OnItemDropFunc onItemDropId_;
+  ListItemAlign listItemAlign_{ListItemAlign::START};
+  std::optional<std::pair<Dimension, Dimension>> laneContrain_;
+  int32_t lanes_{-1};
 
-    ACE_DISALLOW_COPY_AND_MOVE(ListComponent);
+  ACE_DISALLOW_COPY_AND_MOVE(ListComponent);
 };
 
 } // namespace OHOS::Ace::V2

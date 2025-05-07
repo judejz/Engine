@@ -20,10 +20,14 @@ namespace OHOS {
 namespace Rosen {
 class TestCaseFactory {
 public:
-    TestCaseFactory(){};
-    virtual ~TestCaseFactory() = default;
-    static std::unordered_map<std::string, std::function<std::shared_ptr<TestBase>()>> GetFunctionCase();
-    static std::unordered_map<std::string, std::function<std::shared_ptr<TestBase>()>> GetPerformanceCase();
+  TestCaseFactory(){};
+  virtual ~TestCaseFactory() = default;
+  static std::unordered_map<std::string,
+                            std::function<std::shared_ptr<TestBase>()>>
+  GetFunctionCase();
+  static std::unordered_map<std::string,
+                            std::function<std::shared_ptr<TestBase>()>>
+  GetPerformanceCase();
 };
 } // namespace Rosen
 } // namespace OHOS

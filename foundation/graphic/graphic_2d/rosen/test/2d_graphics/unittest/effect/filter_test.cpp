@@ -25,10 +25,10 @@ namespace Rosen {
 namespace Drawing {
 class FilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void FilterTest::SetUpTestCase() {}
@@ -43,10 +43,9 @@ void FilterTest::TearDown() {}
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(FilterTest, CreateAndDestroy001, TestSize.Level1)
-{
-    auto filter = std::make_unique<Filter>();
-    EXPECT_TRUE(nullptr != filter);
+HWTEST_F(FilterTest, CreateAndDestroy001, TestSize.Level1) {
+  auto filter = std::make_unique<Filter>();
+  EXPECT_TRUE(nullptr != filter);
 }
 
 /*
@@ -56,14 +55,14 @@ HWTEST_F(FilterTest, CreateAndDestroy001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(FilterTest, GetterAndSetterColorFilter001, TestSize.Level1)
-{
-    auto filter = std::make_unique<Filter>();
-    ASSERT_TRUE(filter != nullptr);
-    auto colorFilter = std::make_shared<ColorFilter>(ColorFilter::FilterType::BLEND_MODE);
-    filter->SetColorFilter(colorFilter);
-    auto result = filter->GetColorFilter();
-    EXPECT_FALSE(result != colorFilter);
+HWTEST_F(FilterTest, GetterAndSetterColorFilter001, TestSize.Level1) {
+  auto filter = std::make_unique<Filter>();
+  ASSERT_TRUE(filter != nullptr);
+  auto colorFilter =
+      std::make_shared<ColorFilter>(ColorFilter::FilterType::BLEND_MODE);
+  filter->SetColorFilter(colorFilter);
+  auto result = filter->GetColorFilter();
+  EXPECT_FALSE(result != colorFilter);
 }
 
 /*
@@ -73,14 +72,14 @@ HWTEST_F(FilterTest, GetterAndSetterColorFilter001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(FilterTest, GetterAndSetterColorFilter002, TestSize.Level1)
-{
-    auto filter = std::make_unique<Filter>();
-    ASSERT_TRUE(filter != nullptr);
-    auto colorFilter = std::make_shared<ColorFilter>(ColorFilter::FilterType::LINEAR_TO_SRGB_GAMMA);
-    filter->SetColorFilter(colorFilter);
-    auto result = filter->GetColorFilter();
-    EXPECT_FALSE(result != colorFilter);
+HWTEST_F(FilterTest, GetterAndSetterColorFilter002, TestSize.Level1) {
+  auto filter = std::make_unique<Filter>();
+  ASSERT_TRUE(filter != nullptr);
+  auto colorFilter = std::make_shared<ColorFilter>(
+      ColorFilter::FilterType::LINEAR_TO_SRGB_GAMMA);
+  filter->SetColorFilter(colorFilter);
+  auto result = filter->GetColorFilter();
+  EXPECT_FALSE(result != colorFilter);
 }
 
 /*
@@ -89,15 +88,15 @@ HWTEST_F(FilterTest, GetterAndSetterColorFilter002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I73UXK
  */
-HWTEST_F(FilterTest, GetterAndSetterImageFilter001, TestSize.Level1)
-{
-    auto filter = std::make_unique<Filter>();
-    ASSERT_TRUE(filter != nullptr);
-    auto imageFilter = ImageFilter::CreateBlurImageFilter(10.0f, 10.0f, TileMode::CLAMP, nullptr);
-    ASSERT_TRUE(imageFilter != nullptr);
-    filter->SetImageFilter(imageFilter);
-    auto result = filter->GetImageFilter();
-    EXPECT_FALSE(result != imageFilter);
+HWTEST_F(FilterTest, GetterAndSetterImageFilter001, TestSize.Level1) {
+  auto filter = std::make_unique<Filter>();
+  ASSERT_TRUE(filter != nullptr);
+  auto imageFilter = ImageFilter::CreateBlurImageFilter(
+      10.0f, 10.0f, TileMode::CLAMP, nullptr);
+  ASSERT_TRUE(imageFilter != nullptr);
+  filter->SetImageFilter(imageFilter);
+  auto result = filter->GetImageFilter();
+  EXPECT_FALSE(result != imageFilter);
 }
 
 /*
@@ -106,15 +105,15 @@ HWTEST_F(FilterTest, GetterAndSetterImageFilter001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I73UXK
  */
-HWTEST_F(FilterTest, GetterAndSetterImageFilter002, TestSize.Level1)
-{
-    auto filter = std::make_unique<Filter>();
-    ASSERT_TRUE(filter != nullptr);
-    auto imageFilter = ImageFilter::CreateBlurImageFilter(20.0f, 20.0f, TileMode::CLAMP, nullptr);
-    ASSERT_TRUE(imageFilter != nullptr);
-    filter->SetImageFilter(imageFilter);
-    auto result = filter->GetImageFilter();
-    EXPECT_FALSE(result != imageFilter);
+HWTEST_F(FilterTest, GetterAndSetterImageFilter002, TestSize.Level1) {
+  auto filter = std::make_unique<Filter>();
+  ASSERT_TRUE(filter != nullptr);
+  auto imageFilter = ImageFilter::CreateBlurImageFilter(
+      20.0f, 20.0f, TileMode::CLAMP, nullptr);
+  ASSERT_TRUE(imageFilter != nullptr);
+  filter->SetImageFilter(imageFilter);
+  auto result = filter->GetImageFilter();
+  EXPECT_FALSE(result != imageFilter);
 }
 
 /*
@@ -124,14 +123,14 @@ HWTEST_F(FilterTest, GetterAndSetterImageFilter002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(FilterTest, GetterAndSetterMaskFilter001, TestSize.Level1)
-{
-    auto filter = std::make_unique<Filter>();
-    ASSERT_TRUE(filter != nullptr);
-    auto maskFilter = std::make_shared<MaskFilter>(MaskFilter::FilterType::BLUR, BlurType::SOLID, 0.5f);
-    filter->SetMaskFilter(maskFilter);
-    auto result = filter->GetMaskFilter();
-    EXPECT_FALSE(result != maskFilter);
+HWTEST_F(FilterTest, GetterAndSetterMaskFilter001, TestSize.Level1) {
+  auto filter = std::make_unique<Filter>();
+  ASSERT_TRUE(filter != nullptr);
+  auto maskFilter = std::make_shared<MaskFilter>(MaskFilter::FilterType::BLUR,
+                                                 BlurType::SOLID, 0.5f);
+  filter->SetMaskFilter(maskFilter);
+  auto result = filter->GetMaskFilter();
+  EXPECT_FALSE(result != maskFilter);
 }
 
 /*
@@ -141,14 +140,14 @@ HWTEST_F(FilterTest, GetterAndSetterMaskFilter001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(FilterTest, GetterAndSetterMaskFilter002, TestSize.Level1)
-{
-    auto filter = std::make_unique<Filter>();
-    ASSERT_TRUE(filter != nullptr);
-    auto maskFilter = std::make_shared<MaskFilter>(MaskFilter::FilterType::NO_TYPE, BlurType::SOLID, 0.2f);
-    filter->SetMaskFilter(maskFilter);
-    auto result = filter->GetMaskFilter();
-    EXPECT_FALSE(result != maskFilter);
+HWTEST_F(FilterTest, GetterAndSetterMaskFilter002, TestSize.Level1) {
+  auto filter = std::make_unique<Filter>();
+  ASSERT_TRUE(filter != nullptr);
+  auto maskFilter = std::make_shared<MaskFilter>(
+      MaskFilter::FilterType::NO_TYPE, BlurType::SOLID, 0.2f);
+  filter->SetMaskFilter(maskFilter);
+  auto result = filter->GetMaskFilter();
+  EXPECT_FALSE(result != maskFilter);
 }
 
 /*
@@ -158,14 +157,13 @@ HWTEST_F(FilterTest, GetterAndSetterMaskFilter002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(FilterTest, GetterAndSetterFilterQuality001, TestSize.Level1)
-{
-    auto filter = std::make_unique<Filter>();
-    ASSERT_TRUE(filter != nullptr);
-    Filter::FilterQuality filterQuality = Filter::FilterQuality::LOW;
-    filter->SetFilterQuality(filterQuality);
-    auto result = filter->GetFilterQuality();
-    EXPECT_FALSE(result != filterQuality);
+HWTEST_F(FilterTest, GetterAndSetterFilterQuality001, TestSize.Level1) {
+  auto filter = std::make_unique<Filter>();
+  ASSERT_TRUE(filter != nullptr);
+  Filter::FilterQuality filterQuality = Filter::FilterQuality::LOW;
+  filter->SetFilterQuality(filterQuality);
+  auto result = filter->GetFilterQuality();
+  EXPECT_FALSE(result != filterQuality);
 }
 
 /*
@@ -175,14 +173,13 @@ HWTEST_F(FilterTest, GetterAndSetterFilterQuality001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(FilterTest, GetterAndSetterFilterQuality002, TestSize.Level1)
-{
-    auto filter = std::make_unique<Filter>();
-    ASSERT_TRUE(filter != nullptr);
-    Filter::FilterQuality filterQuality = Filter::FilterQuality::MEDIUM;
-    filter->SetFilterQuality(filterQuality);
-    auto result = filter->GetFilterQuality();
-    EXPECT_FALSE(result != filterQuality);
+HWTEST_F(FilterTest, GetterAndSetterFilterQuality002, TestSize.Level1) {
+  auto filter = std::make_unique<Filter>();
+  ASSERT_TRUE(filter != nullptr);
+  Filter::FilterQuality filterQuality = Filter::FilterQuality::MEDIUM;
+  filter->SetFilterQuality(filterQuality);
+  auto result = filter->GetFilterQuality();
+  EXPECT_FALSE(result != filterQuality);
 }
 
 /*
@@ -192,15 +189,16 @@ HWTEST_F(FilterTest, GetterAndSetterFilterQuality002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(FilterTest, OverrideEquals001, TestSize.Level1)
-{
-    Filter filter1;
-    auto colorFilter = std::make_shared<ColorFilter>(ColorFilter::FilterType::BLEND_MODE);
-    filter1.SetColorFilter(colorFilter);
-    Filter filter2;
-    auto colorFilter2 = std::make_shared<ColorFilter>(ColorFilter::FilterType::LINEAR_TO_SRGB_GAMMA);
-    filter2.SetColorFilter(colorFilter2);
-    EXPECT_FALSE(filter1 == filter2);
+HWTEST_F(FilterTest, OverrideEquals001, TestSize.Level1) {
+  Filter filter1;
+  auto colorFilter =
+      std::make_shared<ColorFilter>(ColorFilter::FilterType::BLEND_MODE);
+  filter1.SetColorFilter(colorFilter);
+  Filter filter2;
+  auto colorFilter2 = std::make_shared<ColorFilter>(
+      ColorFilter::FilterType::LINEAR_TO_SRGB_GAMMA);
+  filter2.SetColorFilter(colorFilter2);
+  EXPECT_FALSE(filter1 == filter2);
 }
 
 /*
@@ -210,11 +208,10 @@ HWTEST_F(FilterTest, OverrideEquals001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(FilterTest, OverrideEquals002, TestSize.Level1)
-{
-    Filter filter1;
-    Filter filter2 = filter1;
-    EXPECT_TRUE(filter1 == filter2);
+HWTEST_F(FilterTest, OverrideEquals002, TestSize.Level1) {
+  Filter filter1;
+  Filter filter2 = filter1;
+  EXPECT_TRUE(filter1 == filter2);
 }
 
 /*
@@ -224,15 +221,16 @@ HWTEST_F(FilterTest, OverrideEquals002, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(FilterTest, OverrideNotEquals001, TestSize.Level1)
-{
-    Filter filter1;
-    auto colorFilter = std::make_shared<ColorFilter>(ColorFilter::FilterType::BLEND_MODE);
-    filter1.SetColorFilter(colorFilter);
-    Filter filter2;
-    auto colorFilter2 = std::make_shared<ColorFilter>(ColorFilter::FilterType::LINEAR_TO_SRGB_GAMMA);
-    filter2.SetColorFilter(colorFilter2);
-    EXPECT_TRUE(filter1 != filter2);
+HWTEST_F(FilterTest, OverrideNotEquals001, TestSize.Level1) {
+  Filter filter1;
+  auto colorFilter =
+      std::make_shared<ColorFilter>(ColorFilter::FilterType::BLEND_MODE);
+  filter1.SetColorFilter(colorFilter);
+  Filter filter2;
+  auto colorFilter2 = std::make_shared<ColorFilter>(
+      ColorFilter::FilterType::LINEAR_TO_SRGB_GAMMA);
+  filter2.SetColorFilter(colorFilter2);
+  EXPECT_TRUE(filter1 != filter2);
 }
 
 /*
@@ -242,11 +240,10 @@ HWTEST_F(FilterTest, OverrideNotEquals001, TestSize.Level1)
  * @tc.require: AR000GGNV3
  * @tc.author:
  */
-HWTEST_F(FilterTest, OverrideNotEquals002, TestSize.Level1)
-{
-    Filter filter1;
-    Filter filter2;
-    EXPECT_FALSE(filter1 != filter2);
+HWTEST_F(FilterTest, OverrideNotEquals002, TestSize.Level1) {
+  Filter filter1;
+  Filter filter2;
+  EXPECT_FALSE(filter1 != filter2);
 }
 } // namespace Drawing
 } // namespace Rosen

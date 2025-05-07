@@ -23,28 +23,26 @@
 namespace OHOS::Ace::NG {
 
 class GridContainerLayoutPattern : public LinearLayoutPattern {
-    DECLARE_ACE_TYPE(GridContainerLayoutPattern, LinearLayoutPattern);
+  DECLARE_ACE_TYPE(GridContainerLayoutPattern, LinearLayoutPattern);
 
 public:
-    GridContainerLayoutPattern() : LinearLayoutPattern(true) {}
-    ~GridContainerLayoutPattern() override = default;
+  GridContainerLayoutPattern() : LinearLayoutPattern(true) {}
+  ~GridContainerLayoutPattern() override = default;
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<GridContainerLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<GridContainerLayoutProperty>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<GridContainerLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<GridContainerLayoutAlgorithm>();
+  }
 
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& changeConfig) override
-    {
-        auto layoutProperty = GetLayoutProperty<GridContainerLayoutProperty>();
-        layoutProperty->SetReserveObj(layoutProperty);
-        return LinearLayoutPattern::OnDirtyLayoutWrapperSwap(dirty, changeConfig);
-    }
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &changeConfig) override {
+    auto layoutProperty = GetLayoutProperty<GridContainerLayoutProperty>();
+    layoutProperty->SetReserveObj(layoutProperty);
+    return LinearLayoutPattern::OnDirtyLayoutWrapperSwap(dirty, changeConfig);
+  }
 };
 } // namespace OHOS::Ace::NG
 

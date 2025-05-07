@@ -25,55 +25,54 @@
 namespace OHOS {
 namespace Rosen {
 
-inline const char* RESOURCE_CATEGORY = "Image";
-inline const char* RESOURCE_TYPE = "RS_VULKAN_IMG";
+inline const char *RESOURCE_CATEGORY = "Image";
+inline const char *RESOURCE_TYPE = "RS_VULKAN_IMG";
 
 class RsVulkanMemStat {
 public:
-    RsVulkanMemStat() = default;
-    ~RsVulkanMemStat() = default;
+  RsVulkanMemStat() = default;
+  ~RsVulkanMemStat() = default;
 
-    void InsertResource(const std::string& name, const uint64_t size)
-    {
-        std::lock_guard<std::mutex> lock(mMutex);
-        mResources[name] = {
-            .size = size,
-        };
-    }
+  void InsertResource(const std::string &name, const uint64_t size) {
+    std::lock_guard<std::mutex> lock(mMutex);
+    mResources[name] = {
+        .size = size,
+    };
+  }
 
-    void DeleteResource(const std::string& name)
-    {
-        std::lock_guard<std::mutex> lock(mMutex);
-        auto it = mResources.find(name);
-        if (it != mResources.end()) {
-            mResources.erase(name);
-        } else {
-            ROSEN_LOGE("DeleteResource Error, name is invalid");
-        }
+  void DeleteResource(const std::string &name) {
+    std::lock_guard<std::mutex> lock(mMutex);
+    auto it = mResources.find(name);
+    if (it != mResources.end()) {
+      mResources.erase(name);
+    } else {
+      ROSEN_LOGE("DeleteResource Error, name is invalid");
     }
+  }
 
-    void DumpMemoryStatistics(Drawing::TraceMemoryDump *memoryDump)
-    {
-        std::lock_guard<std::mutex> lock(mMutex);
-        if (!memoryDump) {
-            return;
-        }
-        for (auto it = mResources.begin(); it != mResources.end(); it++) {
-            memoryDump->DumpNumericValue(it->first.c_str(), "size", "bytes", it->second.size);
-            memoryDump->DumpStringValue(it->first.c_str(), "type", RESOURCE_TYPE);
-            memoryDump->DumpStringValue(it->first.c_str(), "category", RESOURCE_CATEGORY);
-        }
+  void DumpMemoryStatistics(Drawing::TraceMemoryDump *memoryDump) {
+    std::lock_guard<std::mutex> lock(mMutex);
+    if (!memoryDump) {
+      return;
     }
+    for (auto it = mResources.begin(); it != mResources.end(); it++) {
+      memoryDump->DumpNumericValue(it->first.c_str(), "size", "bytes",
+                                   it->second.size);
+      memoryDump->DumpStringValue(it->first.c_str(), "type", RESOURCE_TYPE);
+      memoryDump->DumpStringValue(it->first.c_str(), "category",
+                                  RESOURCE_CATEGORY);
+    }
+  }
 
 private:
-    struct MemoryInfo {
-        uint64_t size;
-    };
-    std::unordered_map<std::string, MemoryInfo> mResources;
-    std::mutex mMutex;
+  struct MemoryInfo {
+    uint64_t size;
+  };
+  std::unordered_map<std::string, MemoryInfo> mResources;
+  std::mutex mMutex;
 };
 
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

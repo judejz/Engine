@@ -22,20 +22,14 @@
 namespace OHOS::Ace {
 class FrameTraceAdapter {
 public:
-    FrameTraceAdapter() = default;
-    virtual ~FrameTraceAdapter() = default;
-    static FrameTraceAdapter* GetInstance();
-    virtual void QuickExecute(std::function<void()> && func) {}
-    virtual void SlowExecute(std::function<void()> && func) {}
-    virtual bool EnableFrameTrace(const std::string &traceTag)
-    {
-        return false;
-    }
-    virtual bool IsEnabled()
-    {
-        return false;
-    }
-    virtual void SetFrameTraceLimit() {}
+  FrameTraceAdapter() = default;
+  virtual ~FrameTraceAdapter() = default;
+  static FrameTraceAdapter *GetInstance();
+  virtual void QuickExecute(std::function<void()> &&func) {}
+  virtual void SlowExecute(std::function<void()> &&func) {}
+  virtual bool EnableFrameTrace(const std::string &traceTag) { return false; }
+  virtual bool IsEnabled() { return false; }
+  virtual void SetFrameTraceLimit() {}
 };
-}
+} // namespace OHOS::Ace
 #endif

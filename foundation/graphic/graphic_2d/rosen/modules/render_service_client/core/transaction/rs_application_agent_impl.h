@@ -30,24 +30,25 @@ class RSApplicationAgentImpl final : public RSApplicationAgentStub {
 class RSApplicationAgentImpl final {
 #endif
 public:
-    static RSApplicationAgentImpl* Instance();
-    void RegisterRSApplicationAgent();
+  static RSApplicationAgentImpl *Instance();
+  void RegisterRSApplicationAgent();
 
-    RSApplicationAgentImpl() = default;
-    virtual ~RSApplicationAgentImpl() = default;
+  RSApplicationAgentImpl() = default;
+  virtual ~RSApplicationAgentImpl() = default;
 
 private:
-    RSApplicationAgentImpl(const RSApplicationAgentImpl&) = delete;
-    RSApplicationAgentImpl(const RSApplicationAgentImpl&&) = delete;
-    RSApplicationAgentImpl& operator=(const RSApplicationAgentImpl&) = delete;
-    RSApplicationAgentImpl& operator=(const RSApplicationAgentImpl&&) = delete;
+  RSApplicationAgentImpl(const RSApplicationAgentImpl &) = delete;
+  RSApplicationAgentImpl(const RSApplicationAgentImpl &&) = delete;
+  RSApplicationAgentImpl &operator=(const RSApplicationAgentImpl &) = delete;
+  RSApplicationAgentImpl &operator=(const RSApplicationAgentImpl &&) = delete;
 
 #ifdef ROSEN_OHOS
-    void OnTransaction(std::shared_ptr<RSTransactionData> transactionData) override;
+  void
+  OnTransaction(std::shared_ptr<RSTransactionData> transactionData) override;
 #endif
 
-    static inline std::mutex mutex_;
+  static inline std::mutex mutex_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif // RENDER_SERVICE_CLIENT_CORE_TRANSACTION_RS_APPLICATION_AGENT_IMPL_H

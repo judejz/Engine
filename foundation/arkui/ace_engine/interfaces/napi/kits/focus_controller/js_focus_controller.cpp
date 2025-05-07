@@ -28,71 +28,74 @@ namespace {
 constexpr size_t STR_BUFFER_SIZE = 1024;
 }
 
-static napi_value JSClearFocus(napi_env env, napi_callback_info info)
-{
-    auto delegate = EngineHelper::GetCurrentDelegateSafely();
-    if (!delegate) {
-        return nullptr;
-    }
-    delegate->ResetFocus();
+static napi_value JSClearFocus(napi_env env, napi_callback_info info) {
+  auto delegate = EngineHelper::GetCurrentDelegateSafely();
+  if (!delegate) {
     return nullptr;
+  }
+  delegate->ResetFocus();
+  return nullptr;
 }
 
-static napi_value JSRequestFocus(napi_env env, napi_callback_info info)
-{
-    size_t argc = 1;
-    napi_value argv = nullptr;
-    napi_value thisVar = nullptr;
-    void* data = nullptr;
-    napi_get_cb_info(env, info, &argc, &argv, &thisVar, &data);
-    NAPI_ASSERT(env, argc == 1, "requires 1 parameter");
-    napi_valuetype type = napi_undefined;
-    napi_typeof(env, argv, &type);
-    NAPI_ASSERT(env, type == napi_string, "the type of arg is not string");
-    char outBuffer[STR_BUFFER_SIZE] = { 0 };
-    size_t outSize = 0;
-    napi_get_value_string_utf8(env, argv, outBuffer, STR_BUFFER_SIZE, &outSize);
-    std::string key = std::string(outBuffer);
+static napi_value JSRequestFocus(napi_env env, napi_callback_info info) {
+  size_t argc = 1;
+  napi_value argv = nullptr;
+  napi_value thisVar = nullptr;
+  void *data = nullptr;
+  napi_get_cb_info(env, info, &argc, &argv, &thisVar, &data);
+  NAPI_ASSERT(env, argc == 1, "requires 1 parameter");
+  napi_valuetype type = napi_undefined;
+  napi_typeof(env, argv, &type);
+  NAPI_ASSERT(env, type == napi_string, "the type of arg is not string");
+  char outBuffer[STR_BUFFER_SIZE] = {0};
+  size_t outSize = 0;
+  napi_get_value_string_utf8(env, argv, outBuffer, STR_BUFFER_SIZE, &outSize);
+  std::string key = std::string(outBuffer);
 
-    napi_value obj = nullptr;
-    auto delegate = EngineHelper::GetCurrentDelegateSafely();
-    if (!delegate) {
-        napi_get_boolean(env, false, &obj);
-        return obj;
-    }
-    auto focusCallback = [env](NG::RequestFocusResult result) {
-        switch (result) {
-            case NG::RequestFocusResult::NON_FOCUSABLE:
-                NapiThrow(env, "This component is not focusable.", ERROR_CODE_NON_FOCUSABLE);
-                break;
-            case NG::RequestFocusResult::NON_FOCUSABLE_ANCESTOR:
-                NapiThrow(env, "This component has unfocusable ancestor.", ERROR_CODE_NON_FOCUSABLE_ANCESTOR);
-                break;
-            case NG::RequestFocusResult::NON_EXIST:
-                NapiThrow(env,
-                    "The component doesn't exist, is currently invisible, or has been disabled.",
-                    ERROR_CODE_NON_EXIST);
-                break;
-            default:
-                NapiThrow(env, "An internal error occurred.", ERROR_CODE_INTERNAL_ERROR);
-                break;
-        }
-    };
-    delegate->SetRequestFocusCallback(focusCallback);
-    delegate->RequestFocus(key, true);
-    delegate->ResetRequestFocusCallback();
-    napi_get_null(env, &obj);
+  napi_value obj = nullptr;
+  auto delegate = EngineHelper::GetCurrentDelegateSafely();
+  if (!delegate) {
+    napi_get_boolean(env, false, &obj);
     return obj;
+  }
+  auto focusCallback = [env](NG::RequestFocusResult result) {
+    switch (result) {
+    case NG::RequestFocusResult::NON_FOCUSABLE:
+      NapiThrow(env, "This component is not focusable.",
+                ERROR_CODE_NON_FOCUSABLE);
+      break;
+    case NG::RequestFocusResult::NON_FOCUSABLE_ANCESTOR:
+      NapiThrow(env, "This component has unfocusable ancestor.",
+                ERROR_CODE_NON_FOCUSABLE_ANCESTOR);
+      break;
+    case NG::RequestFocusResult::NON_EXIST:
+      NapiThrow(env,
+                "The component doesn't exist, is currently invisible, or has "
+                "been disabled.",
+                ERROR_CODE_NON_EXIST);
+      break;
+    default:
+      NapiThrow(env, "An internal error occurred.", ERROR_CODE_INTERNAL_ERROR);
+      break;
+    }
+  };
+  delegate->SetRequestFocusCallback(focusCallback);
+  delegate->RequestFocus(key, true);
+  delegate->ResetRequestFocusCallback();
+  napi_get_null(env, &obj);
+  return obj;
 }
 
-static napi_value registerFunc(napi_env env, napi_value exports)
-{
-    napi_property_descriptor animatorDesc[] = {
-        DECLARE_NAPI_FUNCTION("clearFocus", JSClearFocus),
-        DECLARE_NAPI_FUNCTION("requestFocus", JSRequestFocus),
-    };
-    NAPI_CALL(env, napi_define_properties(env, exports, sizeof(animatorDesc) / sizeof(animatorDesc[0]), animatorDesc));
-    return exports;
+static napi_value registerFunc(napi_env env, napi_value exports) {
+  napi_property_descriptor animatorDesc[] = {
+      DECLARE_NAPI_FUNCTION("clearFocus", JSClearFocus),
+      DECLARE_NAPI_FUNCTION("requestFocus", JSRequestFocus),
+  };
+  NAPI_CALL(env,
+            napi_define_properties(
+                env, exports, sizeof(animatorDesc) / sizeof(animatorDesc[0]),
+                animatorDesc));
+  return exports;
 }
 
 static napi_module focusControllerModule = {
@@ -101,12 +104,11 @@ static napi_module focusControllerModule = {
     .nm_filename = nullptr,
     .nm_register_func = registerFunc,
     .nm_modname = "arkui.focusController",
-    .nm_priv = ((void*)0),
-    .reserved = { 0 },
+    .nm_priv = ((void *)0),
+    .reserved = {0},
 };
 
-extern "C" __attribute__((constructor)) void FocusControllerRegister()
-{
-    napi_module_register(&focusControllerModule);
+extern "C" __attribute__((constructor)) void FocusControllerRegister() {
+  napi_module_register(&focusControllerModule);
 }
 } // namespace OHOS::Ace::Napi

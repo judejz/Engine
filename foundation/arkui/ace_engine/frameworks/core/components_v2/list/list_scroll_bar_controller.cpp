@@ -18,52 +18,50 @@
 #include "core/components_v2/list/render_list.h"
 
 namespace OHOS::Ace::V2 {
-void ListScrollBarController::MarkScrollRender()
-{
-    auto list = AceType::DynamicCast<RenderList>(scroll_.Upgrade());
-    if (list) {
-        list->MarkNeedLayout();
-    }
+void ListScrollBarController::MarkScrollRender() {
+  auto list = AceType::DynamicCast<RenderList>(scroll_.Upgrade());
+  if (list) {
+    list->MarkNeedLayout();
+  }
 }
 
-bool ListScrollBarController::CheckScroll()
-{
-    auto list = AceType::DynamicCast<RenderList>(scroll_.Upgrade());
-    return list != nullptr;
+bool ListScrollBarController::CheckScroll() {
+  auto list = AceType::DynamicCast<RenderList>(scroll_.Upgrade());
+  return list != nullptr;
 }
 
-bool ListScrollBarController::UpdateScrollPosition(const double offset, int32_t source)
-{
-    bool ret = true;
-    if (!callback_) {
-        return true;
-    }
-    auto list = AceType::DynamicCast<RenderList>(scroll_.Upgrade());
-    if (!list) {
-        return true;
-    }
-    double height = list->GetLayoutSize().Height();
-    double estimateHeight = list->GetEstimatedHeight();
-    if (NearZero(estimateHeight) || NearZero(height)) {
-        return true;
-    }
-    double activeHeight = height * height / estimateHeight;
-    if (!NearEqual(height, activeHeight)) {
-        double value = offset * estimateHeight / height;
-        ret = source == SCROLL_FROM_AXIS ? callback_(offset, source) : callback_(value, source);
-    }
-    return ret;
+bool ListScrollBarController::UpdateScrollPosition(const double offset,
+                                                   int32_t source) {
+  bool ret = true;
+  if (!callback_) {
+    return true;
+  }
+  auto list = AceType::DynamicCast<RenderList>(scroll_.Upgrade());
+  if (!list) {
+    return true;
+  }
+  double height = list->GetLayoutSize().Height();
+  double estimateHeight = list->GetEstimatedHeight();
+  if (NearZero(estimateHeight) || NearZero(height)) {
+    return true;
+  }
+  double activeHeight = height * height / estimateHeight;
+  if (!NearEqual(height, activeHeight)) {
+    double value = offset * estimateHeight / height;
+    ret = source == SCROLL_FROM_AXIS ? callback_(offset, source)
+                                     : callback_(value, source);
+  }
+  return ret;
 }
 
-void ListScrollBarController::ProcessScrollMotion(double position)
-{
-    if (!NearEqual(currentPos_, position)) {
-        UpdateScrollPosition(0.0, SCROLL_FROM_ANIMATION);
-    } else {
-        if (!UpdateScrollPosition(currentPos_ - position, SCROLL_FROM_BAR)) {
-            dragEndAnimator_->Stop();
-        }
+void ListScrollBarController::ProcessScrollMotion(double position) {
+  if (!NearEqual(currentPos_, position)) {
+    UpdateScrollPosition(0.0, SCROLL_FROM_ANIMATION);
+  } else {
+    if (!UpdateScrollPosition(currentPos_ - position, SCROLL_FROM_BAR)) {
+      dragEndAnimator_->Stop();
     }
-    currentPos_ = position;
+  }
+  currentPos_ = position;
 }
 } // namespace OHOS::Ace::V2

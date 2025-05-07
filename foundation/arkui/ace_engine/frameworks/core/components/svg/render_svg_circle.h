@@ -21,39 +21,31 @@
 namespace OHOS::Ace {
 
 class RenderSvgCircle : public RenderSvgBase {
-    DECLARE_ACE_TYPE(RenderSvgCircle, RenderSvgBase);
+  DECLARE_ACE_TYPE(RenderSvgCircle, RenderSvgBase);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    bool PrepareSelfAnimation(const RefPtr<SvgAnimate>& svgAnimate) override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  bool PrepareSelfAnimation(const RefPtr<SvgAnimate> &svgAnimate) override;
 
-    const Dimension& GetCx() const
-    {
-        return cx_;
-    }
+  const Dimension &GetCx() const { return cx_; }
 
-    const Dimension& GetCy() const
-    {
-        return cy_;
-    }
+  const Dimension &GetCy() const { return cy_; }
 
-    const Dimension& GetR() const
-    {
-        return r_;
-    }
+  const Dimension &GetR() const { return r_; }
 
 protected:
-    Dimension cx_;
-    Dimension cy_;
-    Dimension r_;
+  Dimension cx_;
+  Dimension cy_;
+  Dimension r_;
 
 private:
-    void PrepareAnimations(const RefPtr<Component>& component);
-    bool SetProperty(const std::string& attributeName, const Dimension& value);
-    bool GetProperty(const std::string& attributeName, Dimension& dimension) const;
+  void PrepareAnimations(const RefPtr<Component> &component);
+  bool SetProperty(const std::string &attributeName, const Dimension &value);
+  bool GetProperty(const std::string &attributeName,
+                   Dimension &dimension) const;
 };
 
 } // namespace OHOS::Ace

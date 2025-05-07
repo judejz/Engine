@@ -21,139 +21,137 @@
 #include "core/components/picker/picker_time_component.h"
 
 namespace OHOS::Ace::Framework {
-void DatePickerModelImpl::CreateDatePicker(RefPtr<PickerTheme> theme)
-{
-    auto datePicker = AceType::MakeRefPtr<PickerDateComponent>();
-    ViewStackProcessor::GetInstance()->ClaimElementId(datePicker);
+void DatePickerModelImpl::CreateDatePicker(RefPtr<PickerTheme> theme) {
+  auto datePicker = AceType::MakeRefPtr<PickerDateComponent>();
+  ViewStackProcessor::GetInstance()->ClaimElementId(datePicker);
 
-    datePicker->SetIsDialog(false);
-    datePicker->SetHasButtons(false);
-    datePicker->SetTheme(theme);
-    ViewStackProcessor::GetInstance()->Push(datePicker);
+  datePicker->SetIsDialog(false);
+  datePicker->SetHasButtons(false);
+  datePicker->SetTheme(theme);
+  ViewStackProcessor::GetInstance()->Push(datePicker);
 }
 
-void DatePickerModelImpl::CreateTimePicker(RefPtr<PickerTheme> theme)
-{
+void DatePickerModelImpl::CreateTimePicker(RefPtr<PickerTheme> theme) {
+  auto timePicker = AceType::MakeRefPtr<PickerTimeComponent>();
+  ViewStackProcessor::GetInstance()->ClaimElementId(timePicker);
+  timePicker->SetIsDialog(false);
+  timePicker->SetHasButtons(false);
+
+  timePicker->SetTheme(theme);
+  ViewStackProcessor::GetInstance()->Push(timePicker);
+}
+
+void DatePickerModelImpl::SetStartDate(const PickerDate &value) {
+  JSViewSetProperty(&PickerDateComponent::SetStartDate, value);
+}
+
+void DatePickerModelImpl::SetEndDate(const PickerDate &value) {
+  JSViewSetProperty(&PickerDateComponent::SetEndDate, value);
+}
+
+void DatePickerModelImpl::SetSelectedDate(const PickerDate &value) {
+  JSViewSetProperty(&PickerDateComponent::SetSelectedDate, value);
+}
+
+void DatePickerModelImpl::SetSelectedTime(const PickerTime &selectedTime) {
+  JSViewSetProperty(&PickerTimeComponent::SetSelectedTime, selectedTime);
+}
+
+void DatePickerModelImpl::SetShowLunar(bool lunar) {
+  JSViewSetProperty(&PickerDateComponent::SetShowLunar, lunar);
+}
+
+void DatePickerModelImpl::SetHour24(bool value) {
+  JSViewSetProperty(&PickerTimeComponent::SetHour24, value);
+}
+
+void DatePickerModelImpl::SetOnChange(DateChangeEvent &&onChange) {
+  auto datePicker = EventMarker(
+      [func = std::move(onChange)](const BaseEventInfo *info) { func(info); });
+  JSViewSetProperty(&PickerBaseComponent::SetOnChange, std::move(datePicker));
+}
+
+void DatePickerModelImpl::SetBackgroundColor(const Color &color) {
+  auto pickerBase = AceType::DynamicCast<PickerBaseComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (!pickerBase) {
+    LOGE("PickerBaseComponent is null");
+    return;
+  }
+
+  pickerBase->SetHasBackgroundColor(true);
+}
+
+void DatePickerDialogModelImpl::SetDatePickerDialogShow(
+    PickerDialogInfo &pickerDialog, NG::DatePickerSettingData &settingData,
+    std::function<void()> &&onCancel,
+    std::function<void(const std::string &)> &&onAccept,
+    std::function<void(const std::string &)> &&onDateAccept,
+    std::function<void(const std::string &)> &&onDateChange,
+    std::function<void(const std::string &)> &&onChange,
+    DatePickerType pickerType, PickerDialogEvent &pickerDialogEvent,
+    const std::vector<ButtonInfo> &buttonInfos) {
+  std::string name;
+  RefPtr<Component> component;
+  switch (pickerType) {
+  case DatePickerType::TIME: {
     auto timePicker = AceType::MakeRefPtr<PickerTimeComponent>();
-    ViewStackProcessor::GetInstance()->ClaimElementId(timePicker);
-    timePicker->SetIsDialog(false);
-    timePicker->SetHasButtons(false);
-
-    timePicker->SetTheme(theme);
-    ViewStackProcessor::GetInstance()->Push(timePicker);
-}
-
-void DatePickerModelImpl::SetStartDate(const PickerDate& value)
-{
-    JSViewSetProperty(&PickerDateComponent::SetStartDate, value);
-}
-
-void DatePickerModelImpl::SetEndDate(const PickerDate& value)
-{
-    JSViewSetProperty(&PickerDateComponent::SetEndDate, value);
-}
-
-void DatePickerModelImpl::SetSelectedDate(const PickerDate& value)
-{
-    JSViewSetProperty(&PickerDateComponent::SetSelectedDate, value);
-}
-
-void DatePickerModelImpl::SetSelectedTime(const PickerTime& selectedTime)
-{
-    JSViewSetProperty(&PickerTimeComponent::SetSelectedTime, selectedTime);
-}
-
-void DatePickerModelImpl::SetShowLunar(bool lunar)
-{
-    JSViewSetProperty(&PickerDateComponent::SetShowLunar, lunar);
-}
-
-void DatePickerModelImpl::SetHour24(bool value)
-{
-    JSViewSetProperty(&PickerTimeComponent::SetHour24, value);
-}
-
-void DatePickerModelImpl::SetOnChange(DateChangeEvent&& onChange)
-{
-    auto datePicker = EventMarker([func = std::move(onChange)](const BaseEventInfo* info) { func(info); });
-    JSViewSetProperty(&PickerBaseComponent::SetOnChange, std::move(datePicker));
-}
-
-void DatePickerModelImpl::SetBackgroundColor(const Color& color)
-{
-    auto pickerBase = AceType::DynamicCast<PickerBaseComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (!pickerBase) {
-        LOGE("PickerBaseComponent is null");
-        return;
+    if (pickerDialog.isSelectedDate == true) {
+      timePicker->SetSelectedTime(pickerDialog.pickerTime);
     }
-
-    pickerBase->SetHasBackgroundColor(true);
-}
-
-void DatePickerDialogModelImpl::SetDatePickerDialogShow(PickerDialogInfo& pickerDialog,
-    NG::DatePickerSettingData& settingData, std::function<void()>&& onCancel,
-    std::function<void(const std::string&)>&& onAccept, std::function<void(const std::string&)>&& onDateAccept,
-    std::function<void(const std::string&)>&& onDateChange, std::function<void(const std::string&)>&& onChange,
-    DatePickerType pickerType, PickerDialogEvent& pickerDialogEvent, const std::vector<ButtonInfo>& buttonInfos)
-{
-    std::string name;
-    RefPtr<Component> component;
-    switch (pickerType) {
-        case DatePickerType::TIME: {
-            auto timePicker = AceType::MakeRefPtr<PickerTimeComponent>();
-            if (pickerDialog.isSelectedDate == true) {
-                timePicker->SetSelectedTime(pickerDialog.pickerTime);
-            }
-            timePicker->SetIsDialog(true);
-            timePicker->SetIsCreateDialogComponent(true);
-            timePicker->SetHour24(settingData.useMilitary);
-            component = timePicker;
-            name = "TimePickerDialog";
-            break;
-        }
-        case DatePickerType::DATE: {
-            auto datePicker = AceType::MakeRefPtr<PickerDateComponent>();
-            auto startDays = pickerDialog.parseStartDate.ToDays();
-            auto endDays = pickerDialog.parseEndDate.ToDays();
-            auto selectedDays = pickerDialog.parseSelectedDate.ToDays();
-            if (startDays > endDays || selectedDays < startDays || selectedDays > endDays) {
-                LOGE("date error");
-            }
-            if (pickerDialog.isStartDate == true) {
-                datePicker->SetStartDate(pickerDialog.parseStartDate);
-            }
-            if (pickerDialog.isEndDate == true) {
-                datePicker->SetEndDate(pickerDialog.parseEndDate);
-            }
-            if (pickerDialog.isSelectedDate) {
-                datePicker->SetSelectedDate(pickerDialog.parseSelectedDate);
-            }
-            datePicker->SetIsDialog(true);
-            datePicker->SetIsCreateDialogComponent(true);
-            datePicker->SetShowLunar(settingData.isLunar);
-
-            component = datePicker;
-            name = "DatePickerDialog";
-            break;
-        }
-        default: {
-            LOGE("Undefined date picker type.");
-            return;
-        }
+    timePicker->SetIsDialog(true);
+    timePicker->SetIsCreateDialogComponent(true);
+    timePicker->SetHour24(settingData.useMilitary);
+    component = timePicker;
+    name = "TimePickerDialog";
+    break;
+  }
+  case DatePickerType::DATE: {
+    auto datePicker = AceType::MakeRefPtr<PickerDateComponent>();
+    auto startDays = pickerDialog.parseStartDate.ToDays();
+    auto endDays = pickerDialog.parseEndDate.ToDays();
+    auto selectedDays = pickerDialog.parseSelectedDate.ToDays();
+    if (startDays > endDays || selectedDays < startDays ||
+        selectedDays > endDays) {
+      LOGE("date error");
     }
-    auto datePicker = AceType::DynamicCast<PickerBaseComponent>(component);
-    DialogProperties properties {};
-    properties.alignment = Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN) ? DialogAlignment::CENTER
-                                                                                          : DialogAlignment::DEFAULT;
-    properties.customComponent = datePicker;
-    properties.customStyle = true;
-    auto acceptId = EventMarker(std::move(onAccept));
-    datePicker->SetDialogAcceptEvent(acceptId);
-    auto cancelId = EventMarker(std::move(onCancel));
-    datePicker->SetDialogCancelEvent(cancelId);
-    auto changeId = EventMarker(std::move(onChange));
-    datePicker->SetDialogChangeEvent(changeId);
-    datePicker->SetDialogName(name);
-    datePicker->OpenDialog(properties);
+    if (pickerDialog.isStartDate == true) {
+      datePicker->SetStartDate(pickerDialog.parseStartDate);
+    }
+    if (pickerDialog.isEndDate == true) {
+      datePicker->SetEndDate(pickerDialog.parseEndDate);
+    }
+    if (pickerDialog.isSelectedDate) {
+      datePicker->SetSelectedDate(pickerDialog.parseSelectedDate);
+    }
+    datePicker->SetIsDialog(true);
+    datePicker->SetIsCreateDialogComponent(true);
+    datePicker->SetShowLunar(settingData.isLunar);
+
+    component = datePicker;
+    name = "DatePickerDialog";
+    break;
+  }
+  default: {
+    LOGE("Undefined date picker type.");
+    return;
+  }
+  }
+  auto datePicker = AceType::DynamicCast<PickerBaseComponent>(component);
+  DialogProperties properties{};
+  properties.alignment =
+      Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN)
+          ? DialogAlignment::CENTER
+          : DialogAlignment::DEFAULT;
+  properties.customComponent = datePicker;
+  properties.customStyle = true;
+  auto acceptId = EventMarker(std::move(onAccept));
+  datePicker->SetDialogAcceptEvent(acceptId);
+  auto cancelId = EventMarker(std::move(onCancel));
+  datePicker->SetDialogCancelEvent(cancelId);
+  auto changeId = EventMarker(std::move(onChange));
+  datePicker->SetDialogChangeEvent(changeId);
+  datePicker->SetDialogName(name);
+  datePicker->OpenDialog(properties);
 }
 } // namespace OHOS::Ace::Framework

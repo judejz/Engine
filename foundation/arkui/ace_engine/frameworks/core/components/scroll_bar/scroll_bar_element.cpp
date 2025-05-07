@@ -20,13 +20,13 @@
 
 namespace OHOS::Ace {
 
-void ScrollBarElement::PerformBuild()
-{
-    RefPtr<ScrollBarComponent> scrollBar = AceType::DynamicCast<ScrollBarComponent>(component_);
-    if (scrollBar) {
-        const auto& child = children_.empty() ? nullptr : children_.front();
-        UpdateChild(child, scrollBar->GetChild());
-    }
+void ScrollBarElement::PerformBuild() {
+  RefPtr<ScrollBarComponent> scrollBar =
+      AceType::DynamicCast<ScrollBarComponent>(component_);
+  if (scrollBar) {
+    const auto &child = children_.empty() ? nullptr : children_.front();
+    UpdateChild(child, scrollBar->GetChild());
+  }
 }
 
 } // namespace OHOS::Ace

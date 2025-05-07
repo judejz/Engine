@@ -24,36 +24,35 @@
 #include "common/log_common.h"
 
 enum {
-    K_W = 100,
-    K_H = 100,
+  K_W = 100,
+  K_H = 100,
 };
 
-SkBug8955::SkBug8955()
-{
-    // dm file gm/skbug_8955.cpp
-    bitmapWidth_ = K_W;
-    bitmapHeight_ = K_H;
-    fileName_ = "skbug_8955";
+SkBug8955::SkBug8955() {
+  // dm file gm/skbug_8955.cpp
+  bitmapWidth_ = K_W;
+  bitmapHeight_ = K_H;
+  fileName_ = "skbug_8955";
 }
 
-void SkBug8955::OnTestFunction(OH_Drawing_Canvas* canvas)
-{
-    OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
-    OH_Drawing_Font* font = OH_Drawing_FontCreate();
-    float fSize = 50.f;
-    OH_Drawing_FontSetTextSize(font, fSize);
-    auto blob = OH_Drawing_TextBlobCreateFromText("+", 1, font, TEXT_ENCODING_UTF8); // 1 为字符串长度
-    OH_Drawing_CanvasSave(canvas);
-    OH_Drawing_CanvasScale(canvas, 0, 0);
-    OH_Drawing_CanvasAttachBrush(canvas, brush);
-    float x = 30.f;
-    float y = 60.f;
-    OH_Drawing_CanvasDrawTextBlob(canvas, blob, x, y);
-    OH_Drawing_CanvasRestore(canvas);
-    OH_Drawing_CanvasDrawTextBlob(canvas, blob, x, y);
+void SkBug8955::OnTestFunction(OH_Drawing_Canvas *canvas) {
+  OH_Drawing_Brush *brush = OH_Drawing_BrushCreate();
+  OH_Drawing_Font *font = OH_Drawing_FontCreate();
+  float fSize = 50.f;
+  OH_Drawing_FontSetTextSize(font, fSize);
+  auto blob = OH_Drawing_TextBlobCreateFromText(
+      "+", 1, font, TEXT_ENCODING_UTF8); // 1 为字符串长度
+  OH_Drawing_CanvasSave(canvas);
+  OH_Drawing_CanvasScale(canvas, 0, 0);
+  OH_Drawing_CanvasAttachBrush(canvas, brush);
+  float x = 30.f;
+  float y = 60.f;
+  OH_Drawing_CanvasDrawTextBlob(canvas, blob, x, y);
+  OH_Drawing_CanvasRestore(canvas);
+  OH_Drawing_CanvasDrawTextBlob(canvas, blob, x, y);
 
-    OH_Drawing_CanvasDetachBrush(canvas);
-    OH_Drawing_FontDestroy(font);
-    OH_Drawing_BrushDestroy(brush);
-    OH_Drawing_TextBlobDestroy(blob);
+  OH_Drawing_CanvasDetachBrush(canvas);
+  OH_Drawing_FontDestroy(font);
+  OH_Drawing_BrushDestroy(brush);
+  OH_Drawing_TextBlobDestroy(blob);
 }

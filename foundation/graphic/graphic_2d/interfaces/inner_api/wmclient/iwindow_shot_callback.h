@@ -23,8 +23,8 @@
 namespace OHOS {
 class IWindowShotCallback {
 public:
-    virtual ~IWindowShotCallback() = default;
-    virtual void OnWindowShot(const struct WMImageInfo &info) = 0;
+  virtual ~IWindowShotCallback() = default;
+  virtual void OnWindowShot(const struct WMImageInfo &info) = 0;
 };
 } // namespace OHOS
 

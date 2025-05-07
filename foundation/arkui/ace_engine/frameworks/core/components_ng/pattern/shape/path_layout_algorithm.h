@@ -22,21 +22,22 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT PathLayoutAlgorithm : public ShapeLayoutAlgorithm {
-    DECLARE_ACE_TYPE(PathLayoutAlgorithm, ShapeLayoutAlgorithm);
+  DECLARE_ACE_TYPE(PathLayoutAlgorithm, ShapeLayoutAlgorithm);
 
 public:
-    PathLayoutAlgorithm() = default;
-    explicit PathLayoutAlgorithm(const RefPtr<ShapePaintProperty>& shapePaintProperty)
-        : propertiesFromAncestor_(shapePaintProperty)
-    {}
-    ~PathLayoutAlgorithm() override = default;
+  PathLayoutAlgorithm() = default;
+  explicit PathLayoutAlgorithm(
+      const RefPtr<ShapePaintProperty> &shapePaintProperty)
+      : propertiesFromAncestor_(shapePaintProperty) {}
+  ~PathLayoutAlgorithm() override = default;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
 private:
-    RefPtr<ShapePaintProperty> propertiesFromAncestor_;
-    ACE_DISALLOW_COPY_AND_MOVE(PathLayoutAlgorithm);
+  RefPtr<ShapePaintProperty> propertiesFromAncestor_;
+  ACE_DISALLOW_COPY_AND_MOVE(PathLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SHAPE_PATH_LAYOUT_ALGORITHM_H

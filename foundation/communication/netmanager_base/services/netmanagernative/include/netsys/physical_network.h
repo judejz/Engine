@@ -26,51 +26,42 @@ namespace OHOS {
 namespace nmd {
 class PhysicalNetwork : public NetsysNetwork {
 public:
-    PhysicalNetwork(uint16_t netId, NetworkPermission permission);
-    virtual ~PhysicalNetwork() = default;
+  PhysicalNetwork(uint16_t netId, NetworkPermission permission);
+  virtual ~PhysicalNetwork() = default;
 
-    /**
-     * Call RouteManager's AddInterfaceToDefaultNetwork
-     *
-     */
-    void AddDefault();
+  /**
+   * Call RouteManager's AddInterfaceToDefaultNetwork
+   *
+   */
+  void AddDefault();
 
-    /**
-     * Call RouteManager's RemoveInterfaceFromDefaultNetwork
-     *
-     */
-    void RemoveDefault();
+  /**
+   * Call RouteManager's RemoveInterfaceFromDefaultNetwork
+   *
+   */
+  void RemoveDefault();
 
-    /**
-     * Judge network type whether or not physical
-     *
-     * @return Returns true physical
-     */
-    bool IsPhysical() override
-    {
-        return true;
-    }
+  /**
+   * Judge network type whether or not physical
+   *
+   * @return Returns true physical
+   */
+  bool IsPhysical() override { return true; }
 
-    /**
-     * Get Network permission
-     *
-     * @return Returns permission_
-     */
-    NetworkPermission GetPermission() const
-    {
-        return permission_;
-    }
+  /**
+   * Get Network permission
+   *
+   * @return Returns permission_
+   */
+  NetworkPermission GetPermission() const { return permission_; }
 
 private:
-    std::string GetNetworkType() const override
-    {
-        return "PHYSICAL";
-    };
-    int32_t AddInterface(std::string &interfaceName) override;
-    int32_t RemoveInterface(std::string &interfaceName) override;
-    bool isDefault_ = false;
-    NetworkPermission permission_;
-    std::mutex physicalNetMutex_;
+  std::string GetNetworkType() const override { return "PHYSICAL"; };
+  int32_t AddInterface(std::string &interfaceName) override;
+  int32_t RemoveInterface(std::string &interfaceName) override;
+  bool isDefault_ = false;
+  NetworkPermission permission_;
+  std::mutex physicalNetMutex_;
 };
 } // namespace nmd
 } // namespace OHOS

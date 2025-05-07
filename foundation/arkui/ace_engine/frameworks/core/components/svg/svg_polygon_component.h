@@ -22,38 +22,33 @@
 namespace OHOS::Ace {
 
 class SvgPolygonComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(SvgPolygonComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(SvgPolygonComponent, ComponentGroup);
 
 public:
-    SvgPolygonComponent();
-    explicit SvgPolygonComponent(bool isClose);
-    explicit SvgPolygonComponent(const std::list<RefPtr<Component>>& children);
-    ~SvgPolygonComponent() override = default;
-    void InitDeclaration();
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
-    void SetPoints(const std::string& points);
-    const std::string& GetPoints() const;
-    void SetDeclaration(const RefPtr<SvgPolygonDeclaration>& declaration);
+  SvgPolygonComponent();
+  explicit SvgPolygonComponent(bool isClose);
+  explicit SvgPolygonComponent(const std::list<RefPtr<Component>> &children);
+  ~SvgPolygonComponent() override = default;
+  void InitDeclaration();
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  void SetPoints(const std::string &points);
+  const std::string &GetPoints() const;
+  void SetDeclaration(const RefPtr<SvgPolygonDeclaration> &declaration);
 
-    bool IsClose() const
-    {
-        return isClose_;
-    }
+  bool IsClose() const { return isClose_; }
 
-    const RefPtr<SvgPolygonDeclaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
+  const RefPtr<SvgPolygonDeclaration> &GetDeclaration() const {
+    return declaration_;
+  }
 
-    void Inherit(const RefPtr<SvgBaseDeclaration>& parent)
-    {
-        declaration_->Inherit(parent);
-    }
+  void Inherit(const RefPtr<SvgBaseDeclaration> &parent) {
+    declaration_->Inherit(parent);
+  }
 
 private:
-    bool isClose_ = true;
-    RefPtr<SvgPolygonDeclaration> declaration_;
+  bool isClose_ = true;
+  RefPtr<SvgPolygonDeclaration> declaration_;
 };
 
 } // namespace OHOS::Ace

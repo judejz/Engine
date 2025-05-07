@@ -16,39 +16,39 @@
 #ifndef OUTPUT_H
 #define OUTPUT_H
 
-#include <string>
 #include "algo_filter.h"
-#include "image_source.h"
 #include "image_packer.h"
+#include "image_source.h"
+#include <string>
 
 namespace OHOS {
 namespace Rosen {
 class Output : public AlgoFilter {
 public:
-    static constexpr int COLOR_CHANNEL = 4;
-    Output();
-    virtual ~Output() {};
-    void SetValue(const std::string& key, std::shared_ptr<void> value, int size) override;
-    std::string GetVertexShader() override;
-    std::string GetFragmentShader() override;
-    virtual FILTER_TYPE GetFilterType() override;
-    std::unique_ptr<OHOS::Media::PixelMap> GetPixelMap();
-    std::shared_ptr<uint8_t> GetColorBuffer();
+  static constexpr int COLOR_CHANNEL = 4;
+  Output();
+  virtual ~Output(){};
+  void SetValue(const std::string &key, std::shared_ptr<void> value,
+                int size) override;
+  std::string GetVertexShader() override;
+  std::string GetFragmentShader() override;
+  virtual FILTER_TYPE GetFilterType() override;
+  std::unique_ptr<OHOS::Media::PixelMap> GetPixelMap();
+  std::shared_ptr<uint8_t> GetColorBuffer();
 
 protected:
-    void DoProcess(ProcessData& data) override;
-    void EncodeToFile(ProcessData& data);
-    void EncodeToPixelMap(ProcessData& data);
-    void WriteToBuffer(ProcessData& data);
-    std::string format_;
-    std::string dstImagePath_;
-    std::unique_ptr<OHOS::Media::PixelMap> pixelMap_ = nullptr;
-    std::shared_ptr<uint8_t> colorBuffer_ = nullptr;
+  void DoProcess(ProcessData &data) override;
+  void EncodeToFile(ProcessData &data);
+  void EncodeToPixelMap(ProcessData &data);
+  void WriteToBuffer(ProcessData &data);
+  std::string format_;
+  std::string dstImagePath_;
+  std::unique_ptr<OHOS::Media::PixelMap> pixelMap_ = nullptr;
+  std::shared_ptr<uint8_t> colorBuffer_ = nullptr;
 
 private:
-    void LoadFilterParams() override {};
+  void LoadFilterParams() override{};
 };
 } // namespace Rosen
 } // namespace OHOS
 #endif // OUTPUT_H
-

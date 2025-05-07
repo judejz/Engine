@@ -26,35 +26,26 @@
 namespace OHOS::Ace {
 
 class RenderQrcode : public RenderNode {
-    DECLARE_ACE_TYPE(RenderQrcode, RenderNode);
+  DECLARE_ACE_TYPE(RenderQrcode, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    const std::string& GetValue() const
-    {
-        return value_;
-    }
-    const Color& GetQrcodeColor() const
-    {
-        return color_;
-    }
-    const Color& GetBackgroundColor() const
-    {
-        return backgroundColor_;
-    }
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  const std::string &GetValue() const { return value_; }
+  const Color &GetQrcodeColor() const { return color_; }
+  const Color &GetBackgroundColor() const { return backgroundColor_; }
 
 protected:
-    std::string value_;
-    Color color_ = Color::BLACK;
-    Color backgroundColor_ = Color::WHITE;
-    double width_ = 0.0;
-    double height_ = 0.0;
-    RefPtr<QrcodeComponent> qrcode_;
-    RefPtr<ImageComponent> qrcodeImageComponent_;
-    RefPtr<RenderImage> qrcodeRenderImage_;
+  std::string value_;
+  Color color_ = Color::BLACK;
+  Color backgroundColor_ = Color::WHITE;
+  double width_ = 0.0;
+  double height_ = 0.0;
+  RefPtr<QrcodeComponent> qrcode_;
+  RefPtr<ImageComponent> qrcodeImageComponent_;
+  RefPtr<RenderImage> qrcodeRenderImage_;
 };
 
 } // namespace OHOS::Ace

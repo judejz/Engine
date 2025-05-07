@@ -20,14 +20,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> WatchSliderComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<WatchSliderElement>();
+RefPtr<Element> WatchSliderComponent::CreateElement() {
+  return AceType::MakeRefPtr<WatchSliderElement>();
 }
 
-RefPtr<RenderNode> WatchSliderComponent::CreateRenderNode()
-{
-    return RenderWatchSlider::Create();
+RefPtr<RenderNode> WatchSliderComponent::CreateRenderNode() {
+  return RenderWatchSlider::Create();
 }
 
 } // namespace OHOS::Ace

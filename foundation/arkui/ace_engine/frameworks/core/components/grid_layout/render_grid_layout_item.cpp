@@ -21,144 +21,133 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> RenderGridLayoutItem::Create()
-{
-    return AceType::MakeRefPtr<RenderGridLayoutItem>();
+RefPtr<RenderNode> RenderGridLayoutItem::Create() {
+  return AceType::MakeRefPtr<RenderGridLayoutItem>();
 }
 
-void RenderGridLayoutItem::Update(const RefPtr<Component>& component)
-{
-    const RefPtr<GridLayoutItemComponent> gridItem = AceType::DynamicCast<GridLayoutItemComponent>(component);
-    if (!gridItem) {
-        return;
-    }
-    SetColumnIndex(gridItem->GetColumnIndex());
-    SetRowIndex(gridItem->GetRowIndex());
-    SetColumnSpan(gridItem->GetColumnSpan());
-    SetRowSpan(gridItem->GetRowSpan());
-    SetForceRebuild(gridItem->ForceRebuild());
-    InitAnimationController(GetContext());
-    onSelectId_ = gridItem->GetOnSelectId();
-    selectable_ = gridItem->GetSelectable();
-    itemWidth_ = gridItem->GetGridItemWidth();
-    itemHeight_ = gridItem->GetGridItemHeight();
-    MarkNeedLayout();
+void RenderGridLayoutItem::Update(const RefPtr<Component> &component) {
+  const RefPtr<GridLayoutItemComponent> gridItem =
+      AceType::DynamicCast<GridLayoutItemComponent>(component);
+  if (!gridItem) {
+    return;
+  }
+  SetColumnIndex(gridItem->GetColumnIndex());
+  SetRowIndex(gridItem->GetRowIndex());
+  SetColumnSpan(gridItem->GetColumnSpan());
+  SetRowSpan(gridItem->GetRowSpan());
+  SetForceRebuild(gridItem->ForceRebuild());
+  InitAnimationController(GetContext());
+  onSelectId_ = gridItem->GetOnSelectId();
+  selectable_ = gridItem->GetSelectable();
+  itemWidth_ = gridItem->GetGridItemWidth();
+  itemHeight_ = gridItem->GetGridItemHeight();
+  MarkNeedLayout();
 }
 
-void RenderGridLayoutItem::PerformLayout()
-{
-    if (GetChildren().empty()) {
-        LOGE("RenderGridLayoutItem: no child found in RenderGridLayoutItem!");
-    } else {
-        auto child = GetChildren().front();
-        child->Layout(GetLayoutParam());
-        child->SetPosition(Offset::Zero());
-        SetLayoutSize(child->GetLayoutSize());
-    }
+void RenderGridLayoutItem::PerformLayout() {
+  if (GetChildren().empty()) {
+    LOGE("RenderGridLayoutItem: no child found in RenderGridLayoutItem!");
+  } else {
+    auto child = GetChildren().front();
+    child->Layout(GetLayoutParam());
+    child->SetPosition(Offset::Zero());
+    SetLayoutSize(child->GetLayoutSize());
+  }
 }
 
-void RenderGridLayoutItem::HandleOnFocus()
-{
-    auto parent = GetParent().Upgrade();
-    while (parent) {
-        auto gridLayout = AceType::DynamicCast<RenderGridLayout>(parent);
-        if (gridLayout) {
-            gridLayout->UpdateFocusInfo(index_);
-            break;
-        }
-        parent = parent->GetParent().Upgrade();
+void RenderGridLayoutItem::HandleOnFocus() {
+  auto parent = GetParent().Upgrade();
+  while (parent) {
+    auto gridLayout = AceType::DynamicCast<RenderGridLayout>(parent);
+    if (gridLayout) {
+      gridLayout->UpdateFocusInfo(index_);
+      break;
     }
+    parent = parent->GetParent().Upgrade();
+  }
 }
 
-void RenderGridLayoutItem::SetColumnIndex(int32_t columnIndex)
-{
-    if (columnIndex < 0) {
-        return;
-    }
-    columnIndex_ = columnIndex;
+void RenderGridLayoutItem::SetColumnIndex(int32_t columnIndex) {
+  if (columnIndex < 0) {
+    return;
+  }
+  columnIndex_ = columnIndex;
 }
 
-void RenderGridLayoutItem::SetRowIndex(int32_t rowIndex)
-{
-    if (rowIndex < 0) {
-        return;
-    }
-    rowIndex_ = rowIndex;
+void RenderGridLayoutItem::SetRowIndex(int32_t rowIndex) {
+  if (rowIndex < 0) {
+    return;
+  }
+  rowIndex_ = rowIndex;
 }
 
-void RenderGridLayoutItem::SetColumnSpan(int32_t columnSpan)
-{
-    if (columnSpan <= 0) {
-        LOGW("Invalid columnSpan %{public}d", columnSpan);
-        return;
-    }
-    columnSpan_ = columnSpan;
+void RenderGridLayoutItem::SetColumnSpan(int32_t columnSpan) {
+  if (columnSpan <= 0) {
+    LOGW("Invalid columnSpan %{public}d", columnSpan);
+    return;
+  }
+  columnSpan_ = columnSpan;
 }
 
-void RenderGridLayoutItem::SetRowSpan(int32_t rowSpan)
-{
-    if (rowSpan <= 0) {
-        LOGW("Invalid rowSpan %{public}d", rowSpan);
-        return;
-    }
-    rowSpan_ = rowSpan;
+void RenderGridLayoutItem::SetRowSpan(int32_t rowSpan) {
+  if (rowSpan <= 0) {
+    LOGW("Invalid rowSpan %{public}d", rowSpan);
+    return;
+  }
+  rowSpan_ = rowSpan;
 }
 
-void RenderGridLayoutItem::OnLongPressEvent()
-{
-    if (!OnItemLongPressed_) {
-        LOGE("%{public}s OnItemLongPressed_ is null.", __PRETTY_FUNCTION__);
-        return;
-    }
+void RenderGridLayoutItem::OnLongPressEvent() {
+  if (!OnItemLongPressed_) {
+    LOGE("%{public}s OnItemLongPressed_ is null.", __PRETTY_FUNCTION__);
+    return;
+  }
 
-    OnItemLongPressed_(index_, AceType::WeakClaim(this));
+  OnItemLongPressed_(index_, AceType::WeakClaim(this));
 }
 
-void RenderGridLayoutItem::SetOnItemLongPressed(const OnItemLongPressed& func)
-{
-    if (!func) {
-        LOGE("%{public}s func is null.", __PRETTY_FUNCTION__);
-    }
-    if (!OnItemLongPressed_) {
-        LOGI("%{public}s OnItemLongPressed_ is null before.", __PRETTY_FUNCTION__);
-    }
-    OnItemLongPressed_ = func;
-    if (!OnItemLongPressed_) {
-        LOGE("%{public}s OnItemLongPressed_ is null after.", __PRETTY_FUNCTION__);
-    }
+void RenderGridLayoutItem::SetOnItemLongPressed(const OnItemLongPressed &func) {
+  if (!func) {
+    LOGE("%{public}s func is null.", __PRETTY_FUNCTION__);
+  }
+  if (!OnItemLongPressed_) {
+    LOGI("%{public}s OnItemLongPressed_ is null before.", __PRETTY_FUNCTION__);
+  }
+  OnItemLongPressed_ = func;
+  if (!OnItemLongPressed_) {
+    LOGE("%{public}s OnItemLongPressed_ is null after.", __PRETTY_FUNCTION__);
+  }
 }
 
-void RenderGridLayoutItem::InitAnimationController(const WeakPtr<PipelineContext>& context)
-{
-    if (!animationController_) {
-        animationController_ = CREATE_ANIMATOR(context);
-        animationController_->SetDuration(ITEM_ANIMATION_DURATION);
-    }
+void RenderGridLayoutItem::InitAnimationController(
+    const WeakPtr<PipelineContext> &context) {
+  if (!animationController_) {
+    animationController_ = CREATE_ANIMATOR(context);
+    animationController_->SetDuration(ITEM_ANIMATION_DURATION);
+  }
 }
 
-RefPtr<Animator> RenderGridLayoutItem::GetAnimationController()
-{
-    return animationController_;
+RefPtr<Animator> RenderGridLayoutItem::GetAnimationController() {
+  return animationController_;
 }
 
-bool RenderGridLayoutItem::AnimationAddInterpolator(const RefPtr<Animation<Point>>& animation)
-{
-    if (animationController_) {
-        if (animationController_->IsRunning()) {
-            animationController_->ClearInterpolators();
-            animationController_->ClearAllListeners();
-            animationController_->Stop();
-        }
-        animationController_->AddInterpolator(animation);
-        return true;
+bool RenderGridLayoutItem::AnimationAddInterpolator(
+    const RefPtr<Animation<Point>> &animation) {
+  if (animationController_) {
+    if (animationController_->IsRunning()) {
+      animationController_->ClearInterpolators();
+      animationController_->ClearAllListeners();
+      animationController_->Stop();
     }
-    return false;
+    animationController_->AddInterpolator(animation);
+    return true;
+  }
+  return false;
 }
 
-void RenderGridLayoutItem::AnimationPlay()
-{
-    if (animationController_) {
-        animationController_->Play();
-    }
+void RenderGridLayoutItem::AnimationPlay() {
+  if (animationController_) {
+    animationController_->Play();
+  }
 }
 } // namespace OHOS::Ace

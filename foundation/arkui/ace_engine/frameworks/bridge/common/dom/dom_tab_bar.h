@@ -25,53 +25,46 @@
 namespace OHOS::Ace::Framework {
 
 class DOMTabBar final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMTabBar, DOMNode);
+  DECLARE_ACE_TYPE(DOMTabBar, DOMNode);
 
 public:
-    DOMTabBar(NodeId nodeId, const std::string& nodeName);
-    ~DOMTabBar() override = default;
+  DOMTabBar(NodeId nodeId, const std::string &nodeName);
+  ~DOMTabBar() override = default;
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return tabBarChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override { return tabBarChild_; }
 
-    void UpdateIndex(uint32_t currentIndex);
+  void UpdateIndex(uint32_t currentIndex);
 
-    void BindToTabs(const RefPtr<DOMNode>& tabsNode)
-    {
-        OnMounted(tabsNode);
-    }
+  void BindToTabs(const RefPtr<DOMNode> &tabsNode) { OnMounted(tabsNode); }
 
-    void SetVertical(bool vertical_)
-    {
-        tabBarChild_->SetVertical(vertical_);
-    }
+  void SetVertical(bool vertical_) { tabBarChild_->SetVertical(vertical_); }
 
 protected:
-    void OnMounted(const RefPtr<DOMNode>& parentNode) override;
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    void PrepareSpecializedComponent() override;
-    void ResetInitializedStyle() override;
+  void OnMounted(const RefPtr<DOMNode> &parentNode) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  void PrepareSpecializedComponent() override;
+  void ResetInitializedStyle() override;
 
 private:
-    void PrepareChangeListener();
-    void OnChildActive(const RefPtr<DOMNode>& node, bool active);
-    Edge ParseEdge(const std::string& value) const;
+  void PrepareChangeListener();
+  void OnChildActive(const RefPtr<DOMNode> &node, bool active);
+  Edge ParseEdge(const std::string &value) const;
 
-    RefPtr<TabBarComponent> tabBarChild_;
-    RefPtr<TabBarIndicatorComponent> tabBarIndicator_;
-    uint32_t lastIndex_ = 0;
-    uint32_t controllerId_ = 0;
-    bool vertical_ = false;
-    TabBarMode tabBarMode_ = TabBarMode::SCROLLABLE;
-    Edge padding_;
-    std::optional<Color> indicatorColor_;
+  RefPtr<TabBarComponent> tabBarChild_;
+  RefPtr<TabBarIndicatorComponent> tabBarIndicator_;
+  uint32_t lastIndex_ = 0;
+  uint32_t controllerId_ = 0;
+  bool vertical_ = false;
+  TabBarMode tabBarMode_ = TabBarMode::SCROLLABLE;
+  Edge padding_;
+  std::optional<Color> indicatorColor_;
 };
 
 } // namespace OHOS::Ace::Framework

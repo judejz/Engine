@@ -21,9 +21,10 @@
 namespace OHOS::Ace::Framework {
 class ScrollBarModelImpl : public OHOS::Ace::ScrollBarModel {
 public:
-    RefPtr<ScrollProxy> GetScrollBarProxy(const RefPtr<ScrollProxy>& scrollProxy) override;
-    void Create(const RefPtr<ScrollProxy>& proxy, bool infoflag, bool proxyFlag,
-        int directionValue, int stateValue) override;
+  RefPtr<ScrollProxy>
+  GetScrollBarProxy(const RefPtr<ScrollProxy> &scrollProxy) override;
+  void Create(const RefPtr<ScrollProxy> &proxy, bool infoflag, bool proxyFlag,
+              int directionValue, int stateValue) override;
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_SCROLL_BAR_MODEL_IMPL_H

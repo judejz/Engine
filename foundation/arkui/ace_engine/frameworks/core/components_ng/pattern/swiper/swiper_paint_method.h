@@ -24,33 +24,32 @@
 namespace OHOS::Ace::NG {
 
 class SwiperPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(SwiperPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(SwiperPaintMethod, NodePaintMethod)
 
 public:
-    SwiperPaintMethod(Axis axis, float mainDelta) : axis_(axis), mainDelta_(mainDelta) {};
-    ~SwiperPaintMethod() override = default;
+  SwiperPaintMethod(Axis axis, float mainDelta)
+      : axis_(axis), mainDelta_(mainDelta){};
+  ~SwiperPaintMethod() override = default;
 
-    CanvasDrawFunction GetOverlayDrawFunction(PaintWrapper* paintWrapper) override;
-    CanvasDrawFunction GetContentDrawFunction(PaintWrapper* paintWrapper) override;
+  CanvasDrawFunction
+  GetOverlayDrawFunction(PaintWrapper *paintWrapper) override;
+  CanvasDrawFunction
+  GetContentDrawFunction(PaintWrapper *paintWrapper) override;
 
-    void SetNeedPaintFade(bool needPaintFade)
-    {
-        needPaintFade_ = needPaintFade;
-    }
+  void SetNeedPaintFade(bool needPaintFade) { needPaintFade_ = needPaintFade; }
 
-    void SetNeedClipPadding(bool needClipPadding)
-    {
-        needClipPadding_ = needClipPadding;
-    }
+  void SetNeedClipPadding(bool needClipPadding) {
+    needClipPadding_ = needClipPadding;
+  }
 
 private:
-    void PaintFade(RSCanvas& canvas, PaintWrapper* paintWrapper) const;
-    void ClipPadding(PaintWrapper* paintWrapper, RSCanvas& canvas) const;
+  void PaintFade(RSCanvas &canvas, PaintWrapper *paintWrapper) const;
+  void ClipPadding(PaintWrapper *paintWrapper, RSCanvas &canvas) const;
 
-    bool needPaintFade_ = false;
-    bool needClipPadding_ = false;
-    Axis axis_;
-    float mainDelta_ = 0.0f;
+  bool needPaintFade_ = false;
+  bool needClipPadding_ = false;
+  Axis axis_;
+  float mainDelta_ = 0.0f;
 };
 } // namespace OHOS::Ace::NG
 

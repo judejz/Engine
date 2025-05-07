@@ -20,12 +20,13 @@ namespace OHOS {
 namespace Rosen {
 class DrawPathTest : public TestBase {
 public:
-    DrawPathTest() : TestBase() {}
-    ~DrawPathTest() override = default;
+  DrawPathTest() : TestBase() {}
+  ~DrawPathTest() override = default;
+
 protected:
-    void OnTestFunctionCpu(Drawing::Canvas* canvas) override;
-    void OnTestFunctionGpuUpScreen(Drawing::Canvas* canvas) override;
-    void OnTestPerformance(Drawing::Canvas* canvas) override;
+  void OnTestFunctionCpu(Drawing::Canvas *canvas) override;
+  void OnTestFunctionGpuUpScreen(Drawing::Canvas *canvas) override;
+  void OnTestPerformance(Drawing::Canvas *canvas) override;
 };
 } // namespace Rosen
 } // namespace OHOS

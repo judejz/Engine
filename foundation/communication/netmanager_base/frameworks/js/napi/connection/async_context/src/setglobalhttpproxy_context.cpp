@@ -23,57 +23,65 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 
-bool CheckParamsType(napi_env env, napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_JUST_OPTIONS) {
-        return NapiUtils::GetValueType(env, params[ARG_INDEX_0]) == napi_object;
-    }
+bool CheckParamsType(napi_env env, napi_value *params, size_t paramsCount) {
+  if (paramsCount == PARAM_JUST_OPTIONS) {
+    return NapiUtils::GetValueType(env, params[ARG_INDEX_0]) == napi_object;
+  }
 
-    if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
-        return NapiUtils::GetValueType(env, params[ARG_INDEX_0]) == napi_object &&
-               NapiUtils::GetValueType(env, params[ARG_INDEX_1]) == napi_function;
-    }
-    return false;
+  if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
+    return NapiUtils::GetValueType(env, params[ARG_INDEX_0]) == napi_object &&
+           NapiUtils::GetValueType(env, params[ARG_INDEX_1]) == napi_function;
+  }
+  return false;
 }
 } // namespace
 
-SetGlobalHttpProxyContext::SetGlobalHttpProxyContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+SetGlobalHttpProxyContext::SetGlobalHttpProxyContext(napi_env env,
+                                                     EventManager *manager)
+    : BaseContext(env, manager) {}
 
-void SetGlobalHttpProxyContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(GetEnv(), params, paramsCount)) {
-        NETMANAGER_BASE_LOGE("check params type failed");
-        SetNeedThrowException(true);
-        SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
-        return;
-    }
+void SetGlobalHttpProxyContext::ParseParams(napi_value *params,
+                                            size_t paramsCount) {
+  if (!CheckParamsType(GetEnv(), params, paramsCount)) {
+    NETMANAGER_BASE_LOGE("check params type failed");
+    SetNeedThrowException(true);
+    SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
+    return;
+  }
 
-    httpProxy_.SetHost(NapiUtils::GetStringPropertyUtf8(GetEnv(), params[0], "host"));
-    httpProxy_.SetPort(static_cast<uint16_t>(NapiUtils::GetUint32Property(GetEnv(), params[0], "port")));
-    if (NapiUtils::HasNamedProperty(GetEnv(), params[0], "username")) {
-        SecureData secData = NapiUtils::GetSecureDataPropertyUtf8(GetEnv(), params[0], "username");
-        httpProxy_.SetUserName(secData);
-    }
-    if (NapiUtils::HasNamedProperty(GetEnv(), params[0], "password")) {
-        SecureData secData = NapiUtils::GetSecureDataPropertyUtf8(GetEnv(), params[0], "password");
-        httpProxy_.SetPassword(secData);
-    }
+  httpProxy_.SetHost(
+      NapiUtils::GetStringPropertyUtf8(GetEnv(), params[0], "host"));
+  httpProxy_.SetPort(static_cast<uint16_t>(
+      NapiUtils::GetUint32Property(GetEnv(), params[0], "port")));
+  if (NapiUtils::HasNamedProperty(GetEnv(), params[0], "username")) {
+    SecureData secData =
+        NapiUtils::GetSecureDataPropertyUtf8(GetEnv(), params[0], "username");
+    httpProxy_.SetUserName(secData);
+  }
+  if (NapiUtils::HasNamedProperty(GetEnv(), params[0], "password")) {
+    SecureData secData =
+        NapiUtils::GetSecureDataPropertyUtf8(GetEnv(), params[0], "password");
+    httpProxy_.SetPassword(secData);
+  }
 
-    std::list<std::string> exclusionList;
-    napi_value exclusionValue = NapiUtils::GetNamedProperty(GetEnv(), params[0], "exclusionList");
-    uint32_t listLength = NapiUtils::GetArrayLength(GetEnv(), exclusionValue);
-    for (uint32_t i = 0; i < listLength; ++i) {
-        napi_value element = NapiUtils::GetArrayElement(GetEnv(), exclusionValue, i);
-        exclusionList.push_back(NapiUtils::GetStringFromValueUtf8(GetEnv(), element));
-    }
-    httpProxy_.SetExclusionList(exclusionList);
+  std::list<std::string> exclusionList;
+  napi_value exclusionValue =
+      NapiUtils::GetNamedProperty(GetEnv(), params[0], "exclusionList");
+  uint32_t listLength = NapiUtils::GetArrayLength(GetEnv(), exclusionValue);
+  for (uint32_t i = 0; i < listLength; ++i) {
+    napi_value element =
+        NapiUtils::GetArrayElement(GetEnv(), exclusionValue, i);
+    exclusionList.push_back(
+        NapiUtils::GetStringFromValueUtf8(GetEnv(), element));
+  }
+  httpProxy_.SetExclusionList(exclusionList);
 
-    if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
-        SetParseOK(SetCallback(params[ARG_INDEX_1]) == napi_ok);
-        return;
-    }
+  if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
+    SetParseOK(SetCallback(params[ARG_INDEX_1]) == napi_ok);
+    return;
+  }
 
-    SetParseOK(true);
+  SetParseOK(true);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

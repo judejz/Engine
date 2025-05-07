@@ -16,8 +16,8 @@
 #ifndef OHOS_ACE_FRAMEWORK_CJ_DATA_FFI_H
 #define OHOS_ACE_FRAMEWORK_CJ_DATA_FFI_H
 
-#include "ffi_remote_data.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
+#include "ffi_remote_data.h"
 
 extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkFFIDataRelease(int64_t id);

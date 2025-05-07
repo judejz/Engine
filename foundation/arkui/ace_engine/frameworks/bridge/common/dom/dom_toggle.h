@@ -26,41 +26,40 @@
 namespace OHOS::Ace::Framework {
 
 class DOMToggle final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMToggle, DOMNode);
+  DECLARE_ACE_TYPE(DOMToggle, DOMNode);
 
 public:
-    DOMToggle(NodeId nodeId, const std::string& nodeName);
-    ~DOMToggle() override = default;
+  DOMToggle(NodeId nodeId, const std::string &nodeName);
+  ~DOMToggle() override = default;
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return toggleChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override { return toggleChild_; }
 
 protected:
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
-    void PrepareSpecializedComponent() override;
-    void ResetInitializedStyle() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
+  void PrepareSpecializedComponent() override;
+  void ResetInitializedStyle() override;
 
 private:
-    void PrepareDisabledStyle();
-    void ResetColorStyle();
+  void PrepareDisabledStyle();
+  void ResetColorStyle();
 
-    RefPtr<ToggleComponent> toggleChild_;
-    RefPtr<TextComponent> textChild_;
-    RefPtr<PaddingComponent> paddingChild_;
-    RefPtr<ToggleTheme> toggleTheme_;
+  RefPtr<ToggleComponent> toggleChild_;
+  RefPtr<TextComponent> textChild_;
+  RefPtr<PaddingComponent> paddingChild_;
+  RefPtr<ToggleTheme> toggleTheme_;
 
-    TextStyle textStyle_;
-    Color backgroundColor_;
-    Color checkedColor_;
-    Color textColor_;
-    double blendOpacity_ = 1.0;
-    bool colorChanged_ = false;
+  TextStyle textStyle_;
+  Color backgroundColor_;
+  Color checkedColor_;
+  Color textColor_;
+  double blendOpacity_ = 1.0;
+  bool colorChanged_ = false;
 };
 
 } // namespace OHOS::Ace::Framework

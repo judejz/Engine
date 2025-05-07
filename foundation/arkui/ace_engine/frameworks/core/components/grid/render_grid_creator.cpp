@@ -16,16 +16,15 @@
 #include "rosen_render_grid.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderGrid::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderGrid::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderGrid>();
+    return AceType::MakeRefPtr<RosenRenderGrid>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

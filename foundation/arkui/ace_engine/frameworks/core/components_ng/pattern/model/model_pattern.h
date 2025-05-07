@@ -31,64 +31,60 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ModelPattern : public Pattern {
-    DECLARE_ACE_TYPE(ModelPattern, Pattern);
+  DECLARE_ACE_TYPE(ModelPattern, Pattern);
 
 public:
-    ModelPattern(uint32_t key, const ModelViewContext& context);
-    ~ModelPattern() override;
+  ModelPattern(uint32_t key, const ModelViewContext &context);
+  ~ModelPattern() override;
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<ModelPaintProperty>();
-    }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<ModelPaintProperty>();
+  }
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        return MakeRefPtr<ModelPaintMethod>(WeakClaim(RawPtr(modelAdapter_)));
-    }
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    return MakeRefPtr<ModelPaintMethod>(WeakClaim(RawPtr(modelAdapter_)));
+  }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<LayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<LayoutProperty>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<ModelLayoutAlgorithm>(WeakClaim(RawPtr(modelAdapter_)));
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<ModelLayoutAlgorithm>(WeakClaim(RawPtr(modelAdapter_)));
+  }
 
-    void UpdateTransformHintChangedCallbackId(std::optional<int32_t> id)
-    {
-        transformHintChangedCallbackId_ = id;
-    }
+  void UpdateTransformHintChangedCallbackId(std::optional<int32_t> id) {
+    transformHintChangedCallbackId_ = id;
+  }
 
-    bool HasTransformHintChangedCallbackId() const
-    {
-        return transformHintChangedCallbackId_.has_value();
-    }
+  bool HasTransformHintChangedCallbackId() const {
+    return transformHintChangedCallbackId_.has_value();
+  }
 
-    void OnModifyDone() override;
-    void OnRebuildFrame() override;
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
+  void OnModifyDone() override;
+  void OnRebuildFrame() override;
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
 
 private:
-    uint32_t GetKey();
-    void OnAttachToFrameNode() override;
-    void OnDetachFromFrameNode(FrameNode* node) override;
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
-    bool NeedsRepaint();
-    void HandleTouchEvent(const TouchEventInfo& info);
-    void MarkDirtyNode(const PropertyChangeFlag flag);
+  uint32_t GetKey();
+  void OnAttachToFrameNode() override;
+  void OnDetachFromFrameNode(FrameNode *node) override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
+  bool NeedsRepaint();
+  void HandleTouchEvent(const TouchEventInfo &info);
+  void MarkDirtyNode(const PropertyChangeFlag flag);
 
-    uint32_t key_ = -1;
+  uint32_t key_ = -1;
 
-    RefPtr<ModelAdapterWrapper> modelAdapter_;
-    RefPtr<TouchEventImpl> touchListener_;
+  RefPtr<ModelAdapterWrapper> modelAdapter_;
+  RefPtr<TouchEventImpl> touchListener_;
 
-    std::optional<int32_t> transformHintChangedCallbackId_;
-    uint32_t rotation_ = 0; // Transform
+  std::optional<int32_t> transformHintChangedCallbackId_;
+  uint32_t rotation_ = 0; // Transform
 
-    ACE_DISALLOW_COPY_AND_MOVE(ModelPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(ModelPattern);
 };
 
 } // namespace OHOS::Ace::NG

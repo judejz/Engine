@@ -21,47 +21,48 @@
 #include "core/components_ng/property/calc_length.h"
 #include "core/components_ng/property/measure_utils.h"
 namespace OHOS::Ace::NG {
-RefPtr<WaterFlowLayoutInfoBase> WaterFlowLayoutInfoBase::Create(WaterFlowLayoutMode mode)
-{
-    switch (mode) {
-        case WaterFlowLayoutMode::SLIDING_WINDOW:
-            return MakeRefPtr<WaterFlowLayoutInfoSW>();
-        default:
-            return MakeRefPtr<WaterFlowLayoutInfo>();
-    }
+RefPtr<WaterFlowLayoutInfoBase>
+WaterFlowLayoutInfoBase::Create(WaterFlowLayoutMode mode) {
+  switch (mode) {
+  case WaterFlowLayoutMode::SLIDING_WINDOW:
+    return MakeRefPtr<WaterFlowLayoutInfoSW>();
+  default:
+    return MakeRefPtr<WaterFlowLayoutInfo>();
+  }
 }
 
-int32_t WaterFlowLayoutInfoBase::GetSegment(int32_t itemIdx) const
-{
-    if (segmentTails_.empty() || itemIdx < 0) {
-        return 0;
-    }
-    auto cache = segmentCache_.find(itemIdx);
-    if (cache != segmentCache_.end()) {
-        return cache->second;
-    }
+int32_t WaterFlowLayoutInfoBase::GetSegment(int32_t itemIdx) const {
+  if (segmentTails_.empty() || itemIdx < 0) {
+    return 0;
+  }
+  auto cache = segmentCache_.find(itemIdx);
+  if (cache != segmentCache_.end()) {
+    return cache->second;
+  }
 
-    auto it = std::lower_bound(segmentTails_.begin(), segmentTails_.end(), itemIdx);
-    if (it == segmentTails_.end()) {
-        return static_cast<int32_t>(segmentTails_.size()) - 1;
-    }
-    int32_t idx = it - segmentTails_.begin();
-    segmentCache_[itemIdx] = idx;
-    return idx;
+  auto it =
+      std::lower_bound(segmentTails_.begin(), segmentTails_.end(), itemIdx);
+  if (it == segmentTails_.end()) {
+    return static_cast<int32_t>(segmentTails_.size()) - 1;
+  }
+  int32_t idx = it - segmentTails_.begin();
+  segmentCache_[itemIdx] = idx;
+  return idx;
 }
 
 void WaterFlowLayoutInfoBase::InitMargins(
-    const std::vector<WaterFlowSections::Section>& sections, const ScaleProperty& scale, float percentWidth)
-{
-    size_t n = sections.size();
-    if (n == 0) {
-        return;
+    const std::vector<WaterFlowSections::Section> &sections,
+    const ScaleProperty &scale, float percentWidth) {
+  size_t n = sections.size();
+  if (n == 0) {
+    return;
+  }
+  margins_.resize(n);
+  for (size_t i = 0; i < n; ++i) {
+    if (sections[i].margin) {
+      margins_[i] =
+          ConvertToMarginPropertyF(*sections[i].margin, scale, percentWidth);
     }
-    margins_.resize(n);
-    for (size_t i = 0; i < n; ++i) {
-        if (sections[i].margin) {
-            margins_[i] = ConvertToMarginPropertyF(*sections[i].margin, scale, percentWidth);
-        }
-    }
+  }
 }
 } // namespace OHOS::Ace::NG

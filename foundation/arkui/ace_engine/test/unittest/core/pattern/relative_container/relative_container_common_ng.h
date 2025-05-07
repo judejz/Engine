@@ -24,10 +24,14 @@ namespace OHOS::Ace {
 
 class RelativeContainerTestUtilsNG {
 public:
-    static void AddAlignRule(const std::string& id, const AlignDirection& direction,
-        const HorizontalAlign& horizontalRule, std::map<AlignDirection, AlignRule>& alignRules);
-    static void AddAlignRule(const std::string& id, const AlignDirection& direction, const VerticalAlign& verticalRule,
-        std::map<AlignDirection, AlignRule>& alignRules);
+  static void AddAlignRule(const std::string &id,
+                           const AlignDirection &direction,
+                           const HorizontalAlign &horizontalRule,
+                           std::map<AlignDirection, AlignRule> &alignRules);
+  static void AddAlignRule(const std::string &id,
+                           const AlignDirection &direction,
+                           const VerticalAlign &verticalRule,
+                           std::map<AlignDirection, AlignRule> &alignRules);
 };
 } // namespace OHOS::Ace
 

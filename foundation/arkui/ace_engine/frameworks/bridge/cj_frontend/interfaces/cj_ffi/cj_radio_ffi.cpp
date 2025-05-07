@@ -18,39 +18,36 @@
 #include <optional>
 #include <string>
 
-#include "cj_lambda.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "bridge/declarative_frontend/view_stack_processor.h"
+#include "cj_lambda.h"
 #include "core/components_ng/pattern/radio/radio_model_ng.h"
 
 using namespace OHOS::Ace;
 
 extern "C" {
-void FfiOHOSAceFrameworkRadioCreate(const char* group, const char* value)
-{
-    std::optional<int32_t> indicator;
-    RadioModel::GetInstance()->Create(std::optional<std::string>(value), std::optional<std::string>(group), indicator);
+void FfiOHOSAceFrameworkRadioCreate(const char *group, const char *value) {
+  std::optional<int32_t> indicator;
+  RadioModel::GetInstance()->Create(std::optional<std::string>(value),
+                                    std::optional<std::string>(group),
+                                    indicator);
 }
-void FfiOHOSAceFrameworkRadioChecked(bool value)
-{
-    RadioModel::GetInstance()->SetChecked(value);
+void FfiOHOSAceFrameworkRadioChecked(bool value) {
+  RadioModel::GetInstance()->SetChecked(value);
 }
-void FfiOHOSAceFrameworkRadioOnChange(void (*callback)(bool isChecked))
-{
-    RadioModel::GetInstance()->SetOnChange(CJLambda::Create(callback));
-}
-
-void FfiRadioSetResponseRegion(CJResponseRegion value)
-{
-    std::vector<DimensionRect> result;
-    ParseCJResponseRegion(value, result);
-    RadioModel::GetInstance()->SetResponseRegion(result);
+void FfiOHOSAceFrameworkRadioOnChange(void (*callback)(bool isChecked)) {
+  RadioModel::GetInstance()->SetOnChange(CJLambda::Create(callback));
 }
 
-void FfiRadioSetResponseRegionArray(VectorStringPtr vecContent)
-{
-    std::vector<DimensionRect> result;
-    ParseVectorStringPtr(vecContent, result);
-    RadioModel::GetInstance()->SetResponseRegion(result);
+void FfiRadioSetResponseRegion(CJResponseRegion value) {
+  std::vector<DimensionRect> result;
+  ParseCJResponseRegion(value, result);
+  RadioModel::GetInstance()->SetResponseRegion(result);
+}
+
+void FfiRadioSetResponseRegionArray(VectorStringPtr vecContent) {
+  std::vector<DimensionRect> result;
+  ParseVectorStringPtr(vecContent, result);
+  RadioModel::GetInstance()->SetResponseRegion(result);
 }
 }

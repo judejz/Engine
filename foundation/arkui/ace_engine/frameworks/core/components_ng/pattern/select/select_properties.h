@@ -23,18 +23,18 @@
 
 namespace OHOS::Ace::NG {
 struct SelectDivider final {
-    Dimension strokeWidth = 0.0_vp;
-    Dimension startMargin = 0.0_vp;
-    Dimension endMargin = 0.0_vp;
-    Color color = Color::TRANSPARENT;
-    bool isRtl = false;
-    bool operator==(const SelectDivider& itemDivider) const
-    {
-        return (strokeWidth == itemDivider.strokeWidth) && (startMargin == itemDivider.startMargin) &&
-               (endMargin == itemDivider.endMargin) && (color == itemDivider.color) &&
-               (isRtl == itemDivider.isRtl);
-    }
+  Dimension strokeWidth = 0.0_vp;
+  Dimension startMargin = 0.0_vp;
+  Dimension endMargin = 0.0_vp;
+  Color color = Color::TRANSPARENT;
+  bool isRtl = false;
+  bool operator==(const SelectDivider &itemDivider) const {
+    return (strokeWidth == itemDivider.strokeWidth) &&
+           (startMargin == itemDivider.startMargin) &&
+           (endMargin == itemDivider.endMargin) &&
+           (color == itemDivider.color) && (isRtl == itemDivider.isRtl);
+  }
 };
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SELECT_SELECT_PROPERTIES_H

@@ -16,16 +16,15 @@
 #include "rosen_render_texture.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderTexture::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderTexture::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderTexture>();
+    return AceType::MakeRefPtr<RosenRenderTexture>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

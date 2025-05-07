@@ -28,26 +28,31 @@ namespace OHOS::Ace::Framework {
 
 class DOMButtonUtil final {
 public:
-    DOMButtonUtil() = delete;
-    ~DOMButtonUtil() = delete;
+  DOMButtonUtil() = delete;
+  ~DOMButtonUtil() = delete;
 
-    static RefPtr<ButtonTheme> GetTheme(const NodeId nodeId);
+  static RefPtr<ButtonTheme> GetTheme(const NodeId nodeId);
 
-    static RefPtr<ButtonComponent> CreateComponentAndSetChildAttr(
-        const std::map<std::string, std::string>& attrs, DOMInput& node);
+  static RefPtr<ButtonComponent> CreateComponentAndSetChildAttr(
+      const std::map<std::string, std::string> &attrs, DOMInput &node);
 
-    static void SetChildAttr(const RefPtr<ButtonComponent>& component, const std::map<std::string, std::string>& attrs,
-        const RefPtr<ButtonTheme>& theme);
+  static void SetChildAttr(const RefPtr<ButtonComponent> &component,
+                           const std::map<std::string, std::string> &attrs,
+                           const RefPtr<ButtonTheme> &theme);
 
-    static void SetChildStyle(const RefPtr<BoxComponent>& boxComponent, const RefPtr<ButtonComponent>& component,
-        const std::map<std::string, std::string>& styles, DOMInput& node);
+  static void SetChildStyle(const RefPtr<BoxComponent> &boxComponent,
+                            const RefPtr<ButtonComponent> &component,
+                            const std::map<std::string, std::string> &styles,
+                            DOMInput &node);
 
-    static void AddChildEvent(const RefPtr<ButtonComponent>& component, int32_t pageId, const std::string& nodeId,
-        const std::vector<std::string>& events);
+  static void AddChildEvent(const RefPtr<ButtonComponent> &component,
+                            int32_t pageId, const std::string &nodeId,
+                            const std::vector<std::string> &events);
 
 private:
-    static void InitDefaultValue(const RefPtr<ButtonComponent>& component, const RefPtr<TextComponent>& textChild,
-        const RefPtr<ButtonTheme>& theme);
+  static void InitDefaultValue(const RefPtr<ButtonComponent> &component,
+                               const RefPtr<TextComponent> &textChild,
+                               const RefPtr<ButtonTheme> &theme);
 };
 
 } // namespace OHOS::Ace::Framework

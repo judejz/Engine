@@ -14,8 +14,8 @@
  */
 
 #include "base_shape_pattern_test_ng.h"
-#include "gtest/gtest.h"
 #include "test/mock/core/rosen/mock_canvas.h"
+#include "gtest/gtest.h"
 
 #include "base/geometry/dimension.h"
 #include "base/memory/referenced.h"
@@ -39,158 +39,175 @@ constexpr float END_Y = 30.0f;
 
 class LinePatternTestNg : public BaseShapePatternTestNg {
 public:
-    RefPtr<FrameNode> CreadFrameNode() override
-    {
-        LineModelNG().Create();
-        return AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
+  RefPtr<FrameNode> CreadFrameNode() override {
+    LineModelNG().Create();
+    return AceType::DynamicCast<FrameNode>(
+        ViewStackProcessor::GetInstance()->GetMainElementNode());
+  }
+
+  void Draw(RefPtr<FrameNode> frameNode) override {
+    EXPECT_EQ(frameNode == nullptr, false);
+    auto pattern = frameNode->GetPattern<LinePattern>();
+    EXPECT_EQ(pattern == nullptr, false);
+    auto layoutProperty = frameNode->GetLayoutProperty();
+    EXPECT_EQ(layoutProperty == nullptr, false);
+    auto layoutAlgorithm = AceType::DynamicCast<ShapeLayoutAlgorithm>(
+        pattern->CreateLayoutAlgorithm());
+    EXPECT_EQ(layoutAlgorithm == nullptr, false);
+    LayoutConstraintF layoutConstraint;
+    layoutConstraint.percentReference.SetWidth(WIDTH);
+    layoutConstraint.percentReference.SetHeight(HEIGHT);
+    layoutConstraint.selfIdealSize.SetWidth(WIDTH);
+    layoutConstraint.selfIdealSize.SetHeight(HEIGHT);
+    layoutProperty->UpdateLayoutConstraint(layoutConstraint);
+    layoutProperty->UpdateContentConstraint();
+    auto size = layoutAlgorithm->MeasureContent(
+        layoutProperty->CreateContentConstraint(), nullptr);
+    EXPECT_EQ(size.has_value(), true);
+    auto paintMethod = pattern->CreateNodePaintMethod();
+    EXPECT_EQ(paintMethod == nullptr, false);
+    frameNode->GetGeometryNode()->SetContentSize(size.value());
+    auto paintWrapper = AceType::MakeRefPtr<PaintWrapper>(
+        frameNode->GetRenderContext(), frameNode->GetGeometryNode()->Clone(),
+        frameNode->GetPaintProperty<ShapePaintProperty>());
+    EXPECT_EQ(paintWrapper == nullptr, false);
+    auto contentDraw =
+        paintMethod->GetContentDrawFunction(AceType::RawPtr(paintWrapper));
+    EXPECT_EQ(contentDraw == nullptr, false);
+    Testing::MockCanvas rsCavas;
+    auto shapePaintProperty = AceType::DynamicCast<ShapePaintProperty>(
+        paintWrapper->GetPaintProperty()->Clone());
+    if (!shapePaintProperty->HasStrokeWidth() ||
+        !NearZero(shapePaintProperty->GetStrokeWidth()->Value())) {
+      EXPECT_CALL(rsCavas, AttachPen(_)).WillOnce(ReturnRef(rsCavas));
     }
+    EXPECT_CALL(rsCavas, DrawLine(_, _)).WillOnce(Return());
+    EXPECT_CALL(rsCavas, DetachPen()).WillOnce(ReturnRef(rsCavas));
+    contentDraw(rsCavas);
+  }
 
-    void Draw(RefPtr<FrameNode> frameNode) override
-    {
-        EXPECT_EQ(frameNode == nullptr, false);
-        auto pattern = frameNode->GetPattern<LinePattern>();
-        EXPECT_EQ(pattern == nullptr, false);
-        auto layoutProperty = frameNode->GetLayoutProperty();
-        EXPECT_EQ(layoutProperty == nullptr, false);
-        auto layoutAlgorithm = AceType::DynamicCast<ShapeLayoutAlgorithm>(pattern->CreateLayoutAlgorithm());
-        EXPECT_EQ(layoutAlgorithm == nullptr, false);
-        LayoutConstraintF layoutConstraint;
-        layoutConstraint.percentReference.SetWidth(WIDTH);
-        layoutConstraint.percentReference.SetHeight(HEIGHT);
-        layoutConstraint.selfIdealSize.SetWidth(WIDTH);
-        layoutConstraint.selfIdealSize.SetHeight(HEIGHT);
-        layoutProperty->UpdateLayoutConstraint(layoutConstraint);
-        layoutProperty->UpdateContentConstraint();
-        auto size = layoutAlgorithm->MeasureContent(layoutProperty->CreateContentConstraint(), nullptr);
-        EXPECT_EQ(size.has_value(), true);
-        auto paintMethod = pattern->CreateNodePaintMethod();
-        EXPECT_EQ(paintMethod == nullptr, false);
-        frameNode->GetGeometryNode()->SetContentSize(size.value());
-        auto paintWrapper = AceType::MakeRefPtr<PaintWrapper>(frameNode->GetRenderContext(),
-            frameNode->GetGeometryNode()->Clone(), frameNode->GetPaintProperty<ShapePaintProperty>());
-        EXPECT_EQ(paintWrapper == nullptr, false);
-        auto contentDraw = paintMethod->GetContentDrawFunction(AceType::RawPtr(paintWrapper));
-        EXPECT_EQ(contentDraw == nullptr, false);
-        Testing::MockCanvas rsCavas;
-        auto shapePaintProperty = AceType::DynamicCast<ShapePaintProperty>(paintWrapper->GetPaintProperty()->Clone());
-        if (!shapePaintProperty->HasStrokeWidth() || !NearZero(shapePaintProperty->GetStrokeWidth()->Value())) {
-            EXPECT_CALL(rsCavas, AttachPen(_)).WillOnce(ReturnRef(rsCavas));
-        }
-        EXPECT_CALL(rsCavas, DrawLine(_, _)).WillOnce(Return());
-        EXPECT_CALL(rsCavas, DetachPen()).WillOnce(ReturnRef(rsCavas));
-        contentDraw(rsCavas);
+  void CheckPoints(ShapePoint *startPoint, ShapePoint *endPoint) {
+    auto lineModelNg = LineModelNG();
+    lineModelNg.Create();
+    auto hasStart = (startPoint != nullptr);
+    auto hasEnd = (endPoint != nullptr);
+    if (hasStart) {
+      lineModelNg.StartPoint(*startPoint);
     }
-
-    void CheckPoints(ShapePoint* startPoint, ShapePoint* endPoint)
-    {
-        auto lineModelNg = LineModelNG();
-        lineModelNg.Create();
-        auto hasStart = (startPoint != nullptr);
-        auto hasEnd = (endPoint != nullptr);
-        if (hasStart) {
-            lineModelNg.StartPoint(*startPoint);
-        }
-        if (hasEnd) {
-            lineModelNg.EndPoint(*endPoint);
-        }
-        auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-        EXPECT_EQ(frameNode == nullptr, false);
-        auto shapeAbstactModel = ShapeAbstractModelNG();
-        SetSize(shapeAbstactModel);
-        ViewStackProcessor::GetInstance()->Pop();
-        auto lineProperty = frameNode->GetPaintProperty<LinePaintProperty>();
-        EXPECT_EQ(lineProperty == nullptr, false);
-        if (hasStart) {
-            EXPECT_EQ(lineProperty->HasStartPoint(), true);
-            EXPECT_FLOAT_EQ(lineProperty->GetStartPointValue().first.ConvertToPx(), START_X);
-            EXPECT_FLOAT_EQ(lineProperty->GetStartPointValue().second.ConvertToPx(), START_Y);
-        } else {
-            EXPECT_EQ(lineProperty->HasStartPoint(), true);
-            EXPECT_FLOAT_EQ(lineProperty->GetStartPointValue().first.ConvertToPx(), DEFAULT_POINT.first.ConvertToPx());
-            EXPECT_FLOAT_EQ(
-                lineProperty->GetStartPointValue().second.ConvertToPx(), DEFAULT_POINT.second.ConvertToPx());
-        }
-        if (hasEnd) {
-            EXPECT_EQ(lineProperty->HasEndPoint(), true);
-            EXPECT_FLOAT_EQ(lineProperty->GetEndPointValue().first.ConvertToPx(), END_X);
-            EXPECT_FLOAT_EQ(lineProperty->GetEndPointValue().second.ConvertToPx(), END_Y);
-        } else {
-            EXPECT_EQ(lineProperty->HasEndPoint(), true);
-            EXPECT_FLOAT_EQ(lineProperty->GetEndPointValue().first.ConvertToPx(), DEFAULT_POINT.first.ConvertToPx());
-            EXPECT_FLOAT_EQ(lineProperty->GetEndPointValue().second.ConvertToPx(), DEFAULT_POINT.second.ConvertToPx());
-        }
-        if (hasStart && hasEnd) {
-            Draw(frameNode);
-        }
+    if (hasEnd) {
+      lineModelNg.EndPoint(*endPoint);
     }
-
-    void SetPoints(LineModelNG& lineModelNg, ShapePoint* startPoint, ShapePoint* endPoint)
-    {
-        auto hasStart = (startPoint != nullptr);
-        auto hasEnd = (endPoint != nullptr);
-        if (hasStart) {
-            lineModelNg.StartPoint(*startPoint);
-        }
-        if (hasEnd) {
-            lineModelNg.EndPoint(*endPoint);
-        }
+    auto frameNode = AceType::DynamicCast<FrameNode>(
+        ViewStackProcessor::GetInstance()->GetMainElementNode());
+    EXPECT_EQ(frameNode == nullptr, false);
+    auto shapeAbstactModel = ShapeAbstractModelNG();
+    SetSize(shapeAbstactModel);
+    ViewStackProcessor::GetInstance()->Pop();
+    auto lineProperty = frameNode->GetPaintProperty<LinePaintProperty>();
+    EXPECT_EQ(lineProperty == nullptr, false);
+    if (hasStart) {
+      EXPECT_EQ(lineProperty->HasStartPoint(), true);
+      EXPECT_FLOAT_EQ(lineProperty->GetStartPointValue().first.ConvertToPx(),
+                      START_X);
+      EXPECT_FLOAT_EQ(lineProperty->GetStartPointValue().second.ConvertToPx(),
+                      START_Y);
+    } else {
+      EXPECT_EQ(lineProperty->HasStartPoint(), true);
+      EXPECT_FLOAT_EQ(lineProperty->GetStartPointValue().first.ConvertToPx(),
+                      DEFAULT_POINT.first.ConvertToPx());
+      EXPECT_FLOAT_EQ(lineProperty->GetStartPointValue().second.ConvertToPx(),
+                      DEFAULT_POINT.second.ConvertToPx());
     }
-
-    void SetStrokeWidth(LineModelNG& lineModelNg, bool bSetValue)
-    {
-        auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-        EXPECT_EQ(frameNode == nullptr, false);
-        auto lineProperty = frameNode->GetPaintProperty<LinePaintProperty>();
-        EXPECT_EQ(lineProperty == nullptr, false);
-        if (bSetValue) {
-            lineProperty->UpdateStrokeWidth(Dimension(STROKE_WIDTH));
-        }
-        if (bSetValue) {
-            EXPECT_EQ(lineProperty->HasStrokeWidth(), true);
-            EXPECT_FLOAT_EQ(lineProperty->GetStrokeWidthValue().ConvertToPx(), STROKE_WIDTH);
-        } else {
-            EXPECT_EQ(lineProperty->HasStrokeWidth(), false);
-        }
+    if (hasEnd) {
+      EXPECT_EQ(lineProperty->HasEndPoint(), true);
+      EXPECT_FLOAT_EQ(lineProperty->GetEndPointValue().first.ConvertToPx(),
+                      END_X);
+      EXPECT_FLOAT_EQ(lineProperty->GetEndPointValue().second.ConvertToPx(),
+                      END_Y);
+    } else {
+      EXPECT_EQ(lineProperty->HasEndPoint(), true);
+      EXPECT_FLOAT_EQ(lineProperty->GetEndPointValue().first.ConvertToPx(),
+                      DEFAULT_POINT.first.ConvertToPx());
+      EXPECT_FLOAT_EQ(lineProperty->GetEndPointValue().second.ConvertToPx(),
+                      DEFAULT_POINT.second.ConvertToPx());
     }
-
-    void MeasureContentTest(
-        ShapePoint* startPoint, ShapePoint* endPoint, bool bVaild = true, bool bSetStrokeWidth = true)
-    {
-        auto lineModelNg = LineModelNG();
-        lineModelNg.Create();
-        auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-        RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-        EXPECT_NE(geometryNode, nullptr);
-        auto layoutProperty = frameNode->GetLayoutProperty();
-        EXPECT_EQ(layoutProperty == nullptr, false);
-        RefPtr<LayoutWrapperNode> layoutWrapper =
-            AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, geometryNode, layoutProperty);
-        EXPECT_EQ(frameNode == nullptr, false);
-        auto pattern = frameNode->GetPattern<LinePattern>();
-        EXPECT_EQ(pattern == nullptr, false);
-        auto layoutAlgorithm = AceType::DynamicCast<ShapeLayoutAlgorithm>(pattern->CreateLayoutAlgorithm());
-        EXPECT_EQ(layoutAlgorithm == nullptr, false);
-        LayoutConstraintF layoutConstraint;
-        if (bVaild) {
-            layoutConstraint.percentReference.SetWidth(WIDTH);
-            layoutConstraint.percentReference.SetHeight(HEIGHT);
-            layoutConstraint.selfIdealSize.SetWidth(WIDTH);
-            layoutConstraint.selfIdealSize.SetHeight(HEIGHT);
-        } else {
-            layoutConstraint.selfIdealSize = OptionalSize<float>(std::nullopt, std::nullopt);
-        }
-        layoutProperty->UpdateLayoutConstraint(layoutConstraint);
-        layoutProperty->UpdateContentConstraint();
-
-        SetStrokeWidth(lineModelNg, bSetStrokeWidth);
-        SetPoints(lineModelNg, startPoint, endPoint);
-
-        auto size = layoutAlgorithm->MeasureContent(
-            layoutProperty->CreateContentConstraint(), AccessibilityManager::RawPtr(layoutWrapper));
-        EXPECT_EQ(size.has_value(), true);
+    if (hasStart && hasEnd) {
+      Draw(frameNode);
     }
+  }
 
-    ShapePoint DEFAULT_POINT = ShapePoint(0.0, 0.0);
+  void SetPoints(LineModelNG &lineModelNg, ShapePoint *startPoint,
+                 ShapePoint *endPoint) {
+    auto hasStart = (startPoint != nullptr);
+    auto hasEnd = (endPoint != nullptr);
+    if (hasStart) {
+      lineModelNg.StartPoint(*startPoint);
+    }
+    if (hasEnd) {
+      lineModelNg.EndPoint(*endPoint);
+    }
+  }
+
+  void SetStrokeWidth(LineModelNG &lineModelNg, bool bSetValue) {
+    auto frameNode = AceType::DynamicCast<FrameNode>(
+        ViewStackProcessor::GetInstance()->GetMainElementNode());
+    EXPECT_EQ(frameNode == nullptr, false);
+    auto lineProperty = frameNode->GetPaintProperty<LinePaintProperty>();
+    EXPECT_EQ(lineProperty == nullptr, false);
+    if (bSetValue) {
+      lineProperty->UpdateStrokeWidth(Dimension(STROKE_WIDTH));
+    }
+    if (bSetValue) {
+      EXPECT_EQ(lineProperty->HasStrokeWidth(), true);
+      EXPECT_FLOAT_EQ(lineProperty->GetStrokeWidthValue().ConvertToPx(),
+                      STROKE_WIDTH);
+    } else {
+      EXPECT_EQ(lineProperty->HasStrokeWidth(), false);
+    }
+  }
+
+  void MeasureContentTest(ShapePoint *startPoint, ShapePoint *endPoint,
+                          bool bVaild = true, bool bSetStrokeWidth = true) {
+    auto lineModelNg = LineModelNG();
+    lineModelNg.Create();
+    auto frameNode = AceType::DynamicCast<FrameNode>(
+        ViewStackProcessor::GetInstance()->GetMainElementNode());
+    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+    EXPECT_NE(geometryNode, nullptr);
+    auto layoutProperty = frameNode->GetLayoutProperty();
+    EXPECT_EQ(layoutProperty == nullptr, false);
+    RefPtr<LayoutWrapperNode> layoutWrapper =
+        AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, geometryNode,
+                                               layoutProperty);
+    EXPECT_EQ(frameNode == nullptr, false);
+    auto pattern = frameNode->GetPattern<LinePattern>();
+    EXPECT_EQ(pattern == nullptr, false);
+    auto layoutAlgorithm = AceType::DynamicCast<ShapeLayoutAlgorithm>(
+        pattern->CreateLayoutAlgorithm());
+    EXPECT_EQ(layoutAlgorithm == nullptr, false);
+    LayoutConstraintF layoutConstraint;
+    if (bVaild) {
+      layoutConstraint.percentReference.SetWidth(WIDTH);
+      layoutConstraint.percentReference.SetHeight(HEIGHT);
+      layoutConstraint.selfIdealSize.SetWidth(WIDTH);
+      layoutConstraint.selfIdealSize.SetHeight(HEIGHT);
+    } else {
+      layoutConstraint.selfIdealSize =
+          OptionalSize<float>(std::nullopt, std::nullopt);
+    }
+    layoutProperty->UpdateLayoutConstraint(layoutConstraint);
+    layoutProperty->UpdateContentConstraint();
+
+    SetStrokeWidth(lineModelNg, bSetStrokeWidth);
+    SetPoints(lineModelNg, startPoint, endPoint);
+
+    auto size = layoutAlgorithm->MeasureContent(
+        layoutProperty->CreateContentConstraint(),
+        AccessibilityManager::RawPtr(layoutWrapper));
+    EXPECT_EQ(size.has_value(), true);
+  }
+
+  ShapePoint DEFAULT_POINT = ShapePoint(0.0, 0.0);
 };
 
 /**
@@ -199,11 +216,10 @@ public:
  * @tc.type: FUNC
  */
 
-HWTEST_F(LinePatternTestNg, PointTest001, TestSize.Level1)
-{
-    auto startPoint = ShapePoint(Dimension(START_X), Dimension(START_Y));
-    auto endPoint = ShapePoint(Dimension(END_X), Dimension(END_Y));
-    CheckPoints(&startPoint, &endPoint);
+HWTEST_F(LinePatternTestNg, PointTest001, TestSize.Level1) {
+  auto startPoint = ShapePoint(Dimension(START_X), Dimension(START_Y));
+  auto endPoint = ShapePoint(Dimension(END_X), Dimension(END_Y));
+  CheckPoints(&startPoint, &endPoint);
 }
 
 /**
@@ -212,10 +228,9 @@ HWTEST_F(LinePatternTestNg, PointTest001, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(LinePatternTestNg, PointTest002, TestSize.Level1)
-{
-    auto startPoint = ShapePoint(Dimension(START_X), Dimension(START_Y));
-    CheckPoints(&startPoint, nullptr);
+HWTEST_F(LinePatternTestNg, PointTest002, TestSize.Level1) {
+  auto startPoint = ShapePoint(Dimension(START_X), Dimension(START_Y));
+  CheckPoints(&startPoint, nullptr);
 }
 
 /**
@@ -224,10 +239,9 @@ HWTEST_F(LinePatternTestNg, PointTest002, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(LinePatternTestNg, PointTest003, TestSize.Level1)
-{
-    auto endPoint = ShapePoint(Dimension(END_X), Dimension(END_Y));
-    CheckPoints(nullptr, &endPoint);
+HWTEST_F(LinePatternTestNg, PointTest003, TestSize.Level1) {
+  auto endPoint = ShapePoint(Dimension(END_X), Dimension(END_Y));
+  CheckPoints(nullptr, &endPoint);
 }
 
 /**
@@ -236,9 +250,8 @@ HWTEST_F(LinePatternTestNg, PointTest003, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(LinePatternTestNg, PointTest004, TestSize.Level1)
-{
-    CheckPoints(nullptr, nullptr);
+HWTEST_F(LinePatternTestNg, PointTest004, TestSize.Level1) {
+  CheckPoints(nullptr, nullptr);
 }
 
 /**
@@ -247,14 +260,13 @@ HWTEST_F(LinePatternTestNg, PointTest004, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(LinePatternTestNg, MeasureContent001, TestSize.Level1)
-{
-    /**
-     * @tc.desc: Call MeasureContent(IsValid == FALSE; HasStrokeWidth() == TRUE)
-     */
-    auto startPoint = ShapePoint(Dimension(START_X), Dimension(START_Y));
-    auto endPoint = ShapePoint(Dimension(END_X), Dimension(END_Y));
-    MeasureContentTest(&startPoint, &endPoint, false, true);
+HWTEST_F(LinePatternTestNg, MeasureContent001, TestSize.Level1) {
+  /**
+   * @tc.desc: Call MeasureContent(IsValid == FALSE; HasStrokeWidth() == TRUE)
+   */
+  auto startPoint = ShapePoint(Dimension(START_X), Dimension(START_Y));
+  auto endPoint = ShapePoint(Dimension(END_X), Dimension(END_Y));
+  MeasureContentTest(&startPoint, &endPoint, false, true);
 }
 
 /**
@@ -263,14 +275,13 @@ HWTEST_F(LinePatternTestNg, MeasureContent001, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(LinePatternTestNg, MeasureContent002, TestSize.Level1)
-{
-    /**
-     * @tc.desc: Call MeasureContent(IsValid == FALSE; HasStrokeWidth() == FALSE)
-     */
-    auto startPoint = ShapePoint(Dimension(START_X), Dimension(START_Y));
-    auto endPoint = ShapePoint(Dimension(END_X), Dimension(END_Y));
-    MeasureContentTest(&startPoint, &endPoint, false, false);
+HWTEST_F(LinePatternTestNg, MeasureContent002, TestSize.Level1) {
+  /**
+   * @tc.desc: Call MeasureContent(IsValid == FALSE; HasStrokeWidth() == FALSE)
+   */
+  auto startPoint = ShapePoint(Dimension(START_X), Dimension(START_Y));
+  auto endPoint = ShapePoint(Dimension(END_X), Dimension(END_Y));
+  MeasureContentTest(&startPoint, &endPoint, false, false);
 }
 
 /**
@@ -279,14 +290,14 @@ HWTEST_F(LinePatternTestNg, MeasureContent002, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(LinePatternTestNg, MeasureContent003, TestSize.Level1)
-{
-    /**
-     * @tc.desc: Call MeasureContent(IsValid == FALSE; HasStrokeWidth() == TRUE; width == 0 && height != 0)
-     */
-    auto startPoint = ShapePoint(Dimension(START_ZERO), Dimension(START_Y));
-    auto endPoint = ShapePoint(Dimension(START_ZERO), Dimension(END_Y));
-    MeasureContentTest(&startPoint, &endPoint, false, true);
+HWTEST_F(LinePatternTestNg, MeasureContent003, TestSize.Level1) {
+  /**
+   * @tc.desc: Call MeasureContent(IsValid == FALSE; HasStrokeWidth() == TRUE;
+   * width == 0 && height != 0)
+   */
+  auto startPoint = ShapePoint(Dimension(START_ZERO), Dimension(START_Y));
+  auto endPoint = ShapePoint(Dimension(START_ZERO), Dimension(END_Y));
+  MeasureContentTest(&startPoint, &endPoint, false, true);
 }
 
 /**
@@ -295,14 +306,14 @@ HWTEST_F(LinePatternTestNg, MeasureContent003, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(LinePatternTestNg, MeasureContent004, TestSize.Level1)
-{
-    /**
-     * @tc.desc: Call MeasureContent(IsValid == FALSE; HasStrokeWidth() == TRUE; width != 0 && height == 0)
-     */
-    auto startPoint = ShapePoint(Dimension(START_X), Dimension(START_ZERO));
-    auto endPoint = ShapePoint(Dimension(END_X), Dimension(END_ZERO));
-    MeasureContentTest(&startPoint, &endPoint, false, true);
+HWTEST_F(LinePatternTestNg, MeasureContent004, TestSize.Level1) {
+  /**
+   * @tc.desc: Call MeasureContent(IsValid == FALSE; HasStrokeWidth() == TRUE;
+   * width != 0 && height == 0)
+   */
+  auto startPoint = ShapePoint(Dimension(START_X), Dimension(START_ZERO));
+  auto endPoint = ShapePoint(Dimension(END_X), Dimension(END_ZERO));
+  MeasureContentTest(&startPoint, &endPoint, false, true);
 }
 
 /**
@@ -311,13 +322,13 @@ HWTEST_F(LinePatternTestNg, MeasureContent004, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(LinePatternTestNg, MeasureContent005, TestSize.Level1)
-{
-    /**
-     * @tc.desc: Call MeasureContent(IsValid == FALSE; HasStrokeWidth() == TRUE; width == 0 && height == 0)
-     */
-    auto startPoint = ShapePoint(Dimension(START_ZERO), Dimension(START_ZERO));
-    auto endPoint = ShapePoint(Dimension(END_ZERO), Dimension(END_ZERO));
-    MeasureContentTest(&startPoint, &endPoint, false, true);
+HWTEST_F(LinePatternTestNg, MeasureContent005, TestSize.Level1) {
+  /**
+   * @tc.desc: Call MeasureContent(IsValid == FALSE; HasStrokeWidth() == TRUE;
+   * width == 0 && height == 0)
+   */
+  auto startPoint = ShapePoint(Dimension(START_ZERO), Dimension(START_ZERO));
+  auto endPoint = ShapePoint(Dimension(END_ZERO), Dimension(END_ZERO));
+  MeasureContentTest(&startPoint, &endPoint, false, true);
 }
 } // namespace OHOS::Ace::NG

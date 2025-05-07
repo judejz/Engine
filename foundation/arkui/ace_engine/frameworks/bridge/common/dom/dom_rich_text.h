@@ -22,23 +22,23 @@
 namespace OHOS::Ace::Framework {
 
 class DOMRichText final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMRichText, DOMNode);
+  DECLARE_ACE_TYPE(DOMRichText, DOMNode);
 
 public:
-    DOMRichText(NodeId nodeId, const std::string& nodeName);
-    ~DOMRichText() override = default;
+  DOMRichText(NodeId nodeId, const std::string &nodeName);
+  ~DOMRichText() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return childComponent_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override {
+    return childComponent_;
+  }
 
 protected:
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
 
 private:
-    RefPtr<WebComponent> childComponent_;
+  RefPtr<WebComponent> childComponent_;
 };
 
 } // namespace OHOS::Ace::Framework

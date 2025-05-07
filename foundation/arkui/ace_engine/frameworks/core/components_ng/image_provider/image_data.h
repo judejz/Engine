@@ -21,49 +21,41 @@
 namespace OHOS::Ace::NG {
 
 class ImageData : public AceType {
-    DECLARE_ACE_TYPE(ImageData, AceType);
+  DECLARE_ACE_TYPE(ImageData, AceType);
 
 public:
-    ImageData() = default;
-    ~ImageData() override = default;
-    static RefPtr<ImageData> MakeFromDataWithCopy(const void* data, size_t length);
-    // for sk_sp<SkData>
-    static RefPtr<ImageData> MakeFromDataWrapper(void* dataWrapper);
-    virtual const void* GetDataWrapper() const
-    {
-        return nullptr;
-    };
+  ImageData() = default;
+  ~ImageData() override = default;
+  static RefPtr<ImageData> MakeFromDataWithCopy(const void *data,
+                                                size_t length);
+  // for sk_sp<SkData>
+  static RefPtr<ImageData> MakeFromDataWrapper(void *dataWrapper);
+  virtual const void *GetDataWrapper() const { return nullptr; };
 
-    virtual size_t GetSize() const = 0;
-    virtual const void* GetData() const = 0;
-    virtual std::string ToString() const
-    {
-        return "";
-    }
+  virtual size_t GetSize() const = 0;
+  virtual const void *GetData() const = 0;
+  virtual std::string ToString() const { return ""; }
 
-    ACE_DISALLOW_COPY_AND_MOVE(ImageData);
+  ACE_DISALLOW_COPY_AND_MOVE(ImageData);
 };
 
 class PixmapData : public ImageData {
-    DECLARE_ACE_TYPE(PixmapData, ImageData);
+  DECLARE_ACE_TYPE(PixmapData, ImageData);
 
 public:
-    explicit PixmapData(const RefPtr<PixelMap>& data) : pixmap_(data) {}
-    ~PixmapData() override = default;
+  explicit PixmapData(const RefPtr<PixelMap> &data) : pixmap_(data) {}
+  ~PixmapData() override = default;
 
-    size_t GetSize() const override;
-    const void* GetData() const override;
-    const RefPtr<PixelMap>& GetPixmap()
-    {
-        return pixmap_;
-    }
+  size_t GetSize() const override;
+  const void *GetData() const override;
+  const RefPtr<PixelMap> &GetPixmap() { return pixmap_; }
 
-    std::string ToString() const override;
+  std::string ToString() const override;
 
 private:
-    const RefPtr<PixelMap> pixmap_;
+  const RefPtr<PixelMap> pixmap_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(PixmapData);
+  ACE_DISALLOW_COPY_AND_MOVE(PixmapData);
 };
 
 } // namespace OHOS::Ace::NG

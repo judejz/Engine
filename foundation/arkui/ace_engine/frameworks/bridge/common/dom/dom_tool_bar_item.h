@@ -29,59 +29,59 @@
 namespace OHOS::Ace::Framework {
 
 class DOMToolBarItem final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMToolBarItem, DOMNode);
+  DECLARE_ACE_TYPE(DOMToolBarItem, DOMNode);
 
 public:
-    DOMToolBarItem(NodeId nodeId, const std::string& nodeName);
-    ~DOMToolBarItem() override = default;
+  DOMToolBarItem(NodeId nodeId, const std::string &nodeName);
+  ~DOMToolBarItem() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        if (icon_.empty() && value_.empty()) {
-            return nullptr;
-        }
-        return toolBarItemChild_;
+  RefPtr<Component> GetSpecializedComponent() override {
+    if (icon_.empty() && value_.empty()) {
+      return nullptr;
     }
+    return toolBarItemChild_;
+  }
 
-    void SetIsEndItem(bool isEndItem)
-    {
-        isEndItem_ = isEndItem;
-        PrepareSpecializedComponent();
-    }
+  void SetIsEndItem(bool isEndItem) {
+    isEndItem_ = isEndItem;
+    PrepareSpecializedComponent();
+  }
 
-    void SetPosition(PositionType positionType)
-    {
-        toolBarItemChild_->SetPositionType(positionType);
-    }
+  void SetPosition(PositionType positionType) {
+    toolBarItemChild_->SetPositionType(positionType);
+  }
 
-    RefPtr<OptionComponent> BuildOptionComponent();
-    void InitializeStyle() override;
+  RefPtr<OptionComponent> BuildOptionComponent();
+  void InitializeStyle() override;
 
 protected:
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
-    void PrepareSpecializedComponent() override;
-    void ResetInitializedStyle() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
+  void PrepareSpecializedComponent() override;
+  void ResetInitializedStyle() override;
 
 private:
-    void InitImageStyle();
-    void InitTextStyle();
-    void InitializedToolBarItemChild();
-    void BuildEndItemComponent(std::list<RefPtr<Component>>& children);
-    void BuildCommonComponent(std::list<RefPtr<Component>>& children);
-    const RefPtr<Component> SetPadding(const RefPtr<Component>& component, Edge&& edge);
+  void InitImageStyle();
+  void InitTextStyle();
+  void InitializedToolBarItemChild();
+  void BuildEndItemComponent(std::list<RefPtr<Component>> &children);
+  void BuildCommonComponent(std::list<RefPtr<Component>> &children);
+  const RefPtr<Component> SetPadding(const RefPtr<Component> &component,
+                                     Edge &&edge);
 
-    RefPtr<ToolBarItemComponent> toolBarItemChild_;
-    RefPtr<TextComponent> textChild_;
-    RefPtr<ImageComponent> imageChild_;
-    TextStyle textStyle_;
-    RefPtr<ToolBarTheme> theme_;
+  RefPtr<ToolBarItemComponent> toolBarItemChild_;
+  RefPtr<TextComponent> textChild_;
+  RefPtr<ImageComponent> imageChild_;
+  TextStyle textStyle_;
+  RefPtr<ToolBarTheme> theme_;
 
-    EventMarker clickEventId_;
-    bool isEndItem_ = false;
-    std::string value_;
-    std::string icon_;
+  EventMarker clickEventId_;
+  bool isEndItem_ = false;
+  std::string value_;
+  std::string icon_;
 };
 
 } // namespace OHOS::Ace::Framework

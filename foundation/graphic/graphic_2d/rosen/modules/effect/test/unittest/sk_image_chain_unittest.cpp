@@ -30,17 +30,16 @@ namespace Rosen {
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageChainUnittest, DrawTest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SKImageChainUnittest DrawTest001 start";
+HWTEST_F(SKImageChainUnittest, DrawTest001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "SKImageChainUnittest DrawTest001 start";
 
-    // create from PixelMap
-    auto skImageChain = std::make_shared<SKImageChain>(nullptr, nullptr);
-    ASSERT_NE(skImageChain, nullptr);
+  // create from PixelMap
+  auto skImageChain = std::make_shared<SKImageChain>(nullptr, nullptr);
+  ASSERT_NE(skImageChain, nullptr);
 
-    skImageChain->Draw();
-    skImageChain->ForceCPU(false);
-    skImageChain->Draw();
+  skImageChain->Draw();
+  skImageChain->ForceCPU(false);
+  skImageChain->Draw();
 }
 
 /**
@@ -50,26 +49,25 @@ HWTEST_F(SKImageChainUnittest, DrawTest001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageChainUnittest, DrawTest002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SKImageChainUnittest DrawTest002 start";
+HWTEST_F(SKImageChainUnittest, DrawTest002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "SKImageChainUnittest DrawTest002 start";
 
-    // create from PixelMap
-    Media::InitializationOptions opts;
-    opts.size.width = 1;
-    opts.size.height = 1;
-    opts.editable = true;
-    auto uniPixelMap = Media::PixelMap::Create(opts);
-    ASSERT_NE(uniPixelMap, nullptr);
+  // create from PixelMap
+  Media::InitializationOptions opts;
+  opts.size.width = 1;
+  opts.size.height = 1;
+  opts.editable = true;
+  auto uniPixelMap = Media::PixelMap::Create(opts);
+  ASSERT_NE(uniPixelMap, nullptr);
 
-    std::shared_ptr<Media::PixelMap> srcPixelMap(std::move(uniPixelMap));
-    auto skImageChain = std::make_shared<SKImageChain>(srcPixelMap);
-    ASSERT_NE(skImageChain, nullptr);
+  std::shared_ptr<Media::PixelMap> srcPixelMap(std::move(uniPixelMap));
+  auto skImageChain = std::make_shared<SKImageChain>(srcPixelMap);
+  ASSERT_NE(skImageChain, nullptr);
 
-    skImageChain->Draw();
-    skImageChain->ForceCPU(false);
-    skImageChain->Draw();
-    skImageChain->ForceCPU(true);
+  skImageChain->Draw();
+  skImageChain->ForceCPU(false);
+  skImageChain->Draw();
+  skImageChain->ForceCPU(true);
 }
 
 /**
@@ -79,37 +77,38 @@ HWTEST_F(SKImageChainUnittest, DrawTest002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageChainUnittest, DrawTest003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SKImageChainUnittest DrawTest003 start";
+HWTEST_F(SKImageChainUnittest, DrawTest003, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "SKImageChainUnittest DrawTest003 start";
 
-    // create from PixelMap
-    Media::InitializationOptions opts;
-    opts.size.width = 1;
-    opts.size.height = 1;
-    opts.editable = true;
-    auto uniPixelMap = Media::PixelMap::Create(opts);
-    ASSERT_NE(uniPixelMap, nullptr);
+  // create from PixelMap
+  Media::InitializationOptions opts;
+  opts.size.width = 1;
+  opts.size.height = 1;
+  opts.editable = true;
+  auto uniPixelMap = Media::PixelMap::Create(opts);
+  ASSERT_NE(uniPixelMap, nullptr);
 
-    std::shared_ptr<Media::PixelMap> srcPixelMap(std::move(uniPixelMap));
-    SkImageInfo imageInfo = SkImageInfo::Make(srcPixelMap->GetWidth(), srcPixelMap->GetHeight(),
-        SkColorType::kRGBA_8888_SkColorType,
-        static_cast<SkAlphaType>(srcPixelMap->GetAlphaType()));
-    std::shared_ptr<SkPixmap> dstPixmap = std::make_shared<SkPixmap>(imageInfo, srcPixelMap->GetPixels(),
-        srcPixelMap->GetRowStride());
-    sk_sp<SkSurface> cpuSurface = SkSurface::MakeRasterDirect(imageInfo, const_cast<void*>(dstPixmap->addr()),
-        srcPixelMap->GetRowStride());
-    ASSERT_NE(cpuSurface, nullptr);
+  std::shared_ptr<Media::PixelMap> srcPixelMap(std::move(uniPixelMap));
+  SkImageInfo imageInfo =
+      SkImageInfo::Make(srcPixelMap->GetWidth(), srcPixelMap->GetHeight(),
+                        SkColorType::kRGBA_8888_SkColorType,
+                        static_cast<SkAlphaType>(srcPixelMap->GetAlphaType()));
+  std::shared_ptr<SkPixmap> dstPixmap = std::make_shared<SkPixmap>(
+      imageInfo, srcPixelMap->GetPixels(), srcPixelMap->GetRowStride());
+  sk_sp<SkSurface> cpuSurface = SkSurface::MakeRasterDirect(
+      imageInfo, const_cast<void *>(dstPixmap->addr()),
+      srcPixelMap->GetRowStride());
+  ASSERT_NE(cpuSurface, nullptr);
 
-    auto canvas = cpuSurface->getCanvas();
-    ASSERT_NE(canvas, nullptr);
-    auto skImageChain = std::make_shared<SKImageChain>(canvas, nullptr);
-    ASSERT_NE(skImageChain, nullptr);
+  auto canvas = cpuSurface->getCanvas();
+  ASSERT_NE(canvas, nullptr);
+  auto skImageChain = std::make_shared<SKImageChain>(canvas, nullptr);
+  ASSERT_NE(skImageChain, nullptr);
 
-    skImageChain->Draw();
-    skImageChain->ForceCPU(false);
-    skImageChain->Draw();
-    skImageChain->ForceCPU(true);
+  skImageChain->Draw();
+  skImageChain->ForceCPU(false);
+  skImageChain->Draw();
+  skImageChain->ForceCPU(true);
 }
 
 /**
@@ -119,14 +118,13 @@ HWTEST_F(SKImageChainUnittest, DrawTest003, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageChainUnittest, GetPixelMapTest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SKImageChainUnittest GetPixelMapTest001 start";
+HWTEST_F(SKImageChainUnittest, GetPixelMapTest001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "SKImageChainUnittest GetPixelMapTest001 start";
 
-    auto skImageChain = std::make_shared<SKImageChain>(nullptr, nullptr);
-    ASSERT_NE(skImageChain, nullptr);
+  auto skImageChain = std::make_shared<SKImageChain>(nullptr, nullptr);
+  ASSERT_NE(skImageChain, nullptr);
 
-    ASSERT_EQ(skImageChain->GetPixelMap(), nullptr);
+  ASSERT_EQ(skImageChain->GetPixelMap(), nullptr);
 }
 
 /**
@@ -136,18 +134,17 @@ HWTEST_F(SKImageChainUnittest, GetPixelMapTest001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageChainUnittest, SetTest001, TestSize.Level1)
-{
-    auto skImageChain = std::make_shared<SKImageChain>(nullptr, nullptr);
-    ASSERT_NE(skImageChain, nullptr);
+HWTEST_F(SKImageChainUnittest, SetTest001, TestSize.Level1) {
+  auto skImageChain = std::make_shared<SKImageChain>(nullptr, nullptr);
+  ASSERT_NE(skImageChain, nullptr);
 
-    auto filterBlur = Rosen::SKImageFilterFactory::Blur(0.5);
-    ASSERT_NE(filterBlur, nullptr);
-    skImageChain->SetFilters(filterBlur);
-    
-    auto filterBrightness = Rosen::SKImageFilterFactory::Brightness(0.5);
-    ASSERT_NE(filterBrightness, nullptr);
-    skImageChain->SetFilters(filterBrightness);
+  auto filterBlur = Rosen::SKImageFilterFactory::Blur(0.5);
+  ASSERT_NE(filterBlur, nullptr);
+  skImageChain->SetFilters(filterBlur);
+
+  auto filterBrightness = Rosen::SKImageFilterFactory::Brightness(0.5);
+  ASSERT_NE(filterBrightness, nullptr);
+  skImageChain->SetFilters(filterBrightness);
 }
 
 /**
@@ -157,36 +154,35 @@ HWTEST_F(SKImageChainUnittest, SetTest001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageChainUnittest, SetClipTest001, TestSize.Level1)
-{
-    // create from PixelMap
-    Media::InitializationOptions opts;
-    opts.size.width = 1;
-    opts.size.height = 1;
-    opts.editable = true;
-    auto uniPixelMap = Media::PixelMap::Create(opts);
-    ASSERT_NE(uniPixelMap, nullptr);
+HWTEST_F(SKImageChainUnittest, SetClipTest001, TestSize.Level1) {
+  // create from PixelMap
+  Media::InitializationOptions opts;
+  opts.size.width = 1;
+  opts.size.height = 1;
+  opts.editable = true;
+  auto uniPixelMap = Media::PixelMap::Create(opts);
+  ASSERT_NE(uniPixelMap, nullptr);
 
-    std::shared_ptr<Media::PixelMap> srcPixelMap(std::move(uniPixelMap));
-    auto skImageChain = std::make_shared<SKImageChain>(srcPixelMap);
-    ASSERT_NE(skImageChain, nullptr);
+  std::shared_ptr<Media::PixelMap> srcPixelMap(std::move(uniPixelMap));
+  auto skImageChain = std::make_shared<SKImageChain>(srcPixelMap);
+  ASSERT_NE(skImageChain, nullptr);
 
-    SkRect rect = SkRect::MakeEmpty();
-    SkPath *path = new SkPath();
-    SkRRect *rRect = new SkRRect();
-    skImageChain->SetClipRect(&rect);
-    skImageChain->Draw();
-    skImageChain->SetClipRect(nullptr);
+  SkRect rect = SkRect::MakeEmpty();
+  SkPath *path = new SkPath();
+  SkRRect *rRect = new SkRRect();
+  skImageChain->SetClipRect(&rect);
+  skImageChain->Draw();
+  skImageChain->SetClipRect(nullptr);
 
-    skImageChain->SetClipPath(path);
-    skImageChain->Draw();
-    skImageChain->SetClipPath(nullptr);
+  skImageChain->SetClipPath(path);
+  skImageChain->Draw();
+  skImageChain->SetClipPath(nullptr);
 
-    skImageChain->SetClipRRect(rRect);
-    skImageChain->Draw();
+  skImageChain->SetClipRRect(rRect);
+  skImageChain->Draw();
 
-    delete path;
-    delete rRect;
+  delete path;
+  delete rRect;
 }
 
 /**
@@ -196,29 +192,28 @@ HWTEST_F(SKImageChainUnittest, SetClipTest001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageChainUnittest, DestroyGPUCanvasTest001, TestSize.Level1)
-{
-    // create from PixelMap
-    Media::InitializationOptions opts;
-    opts.size.width = 1;
-    opts.size.height = 1;
-    opts.editable = true;
-    auto uniPixelMap = Media::PixelMap::Create(opts);
-    ASSERT_NE(uniPixelMap, nullptr);
+HWTEST_F(SKImageChainUnittest, DestroyGPUCanvasTest001, TestSize.Level1) {
+  // create from PixelMap
+  Media::InitializationOptions opts;
+  opts.size.width = 1;
+  opts.size.height = 1;
+  opts.editable = true;
+  auto uniPixelMap = Media::PixelMap::Create(opts);
+  ASSERT_NE(uniPixelMap, nullptr);
 
-    std::shared_ptr<Media::PixelMap> srcPixelMap(std::move(uniPixelMap));
-    auto skImageChain = std::make_shared<SKImageChain>(srcPixelMap);
-    ASSERT_NE(skImageChain, nullptr);
+  std::shared_ptr<Media::PixelMap> srcPixelMap(std::move(uniPixelMap));
+  auto skImageChain = std::make_shared<SKImageChain>(srcPixelMap);
+  ASSERT_NE(skImageChain, nullptr);
 
-    SkRect rect = SkRect::MakeEmpty();
-    SkPath *path = new SkPath();
-    SkRRect *rRect = new SkRRect();
-    skImageChain->SetClipRect(&rect);
-    skImageChain->ForceCPU(false);
-    EXPECT_EQ(skImageChain->Draw(), DrawError::ERR_OK);
+  SkRect rect = SkRect::MakeEmpty();
+  SkPath *path = new SkPath();
+  SkRRect *rRect = new SkRRect();
+  skImageChain->SetClipRect(&rect);
+  skImageChain->ForceCPU(false);
+  EXPECT_EQ(skImageChain->Draw(), DrawError::ERR_OK);
 
-    delete path;
-    delete rRect;
+  delete path;
+  delete rRect;
 }
 } // namespace Rosen
 } // namespace OHOS

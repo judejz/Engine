@@ -18,44 +18,44 @@
 
 #include "boot_player.h"
 #include "util.h"
-#include <ui/rs_surface_extractor.h>
 #include "vsync_receiver.h"
+#include <ui/rs_surface_extractor.h>
 
 namespace OHOS {
 class BootPicturePlayer : public BootPlayer {
 public:
-    BootPicturePlayer(const PlayerParams& params);
+  BootPicturePlayer(const PlayerParams &params);
 
-    virtual ~BootPicturePlayer() = default;
+  virtual ~BootPicturePlayer() = default;
 
-    void Play() override;
+  void Play() override;
 
 private:
-    void OnVsync();
-    bool Draw();
-    bool OnDraw(Rosen::Drawing::CoreCanvas* canvas, int32_t curNo);
-    void InitPicCoordinates(Rosen::ScreenId screenId);
-    bool ReadPicZipFile(ImageStructVec& imgVec, int32_t& freq);
-    bool CheckFrameRateValid(int32_t frameRate);
-    std::string GetPicZipPath();
+  void OnVsync();
+  bool Draw();
+  bool OnDraw(Rosen::Drawing::CoreCanvas *canvas, int32_t curNo);
+  void InitPicCoordinates(Rosen::ScreenId screenId);
+  bool ReadPicZipFile(ImageStructVec &imgVec, int32_t &freq);
+  bool CheckFrameRateValid(int32_t frameRate);
+  std::string GetPicZipPath();
 
-    int32_t windowWidth_;
-    int32_t windowHeight_;
-    int32_t picCurNo_ = 0;
-    int32_t realHeight_ = 0;
-    int32_t realWidth_ = 0;
-    int32_t pointX_ = 0;
-    int32_t pointY_ = 0;
-    int32_t imgVecSize_ = 0;
-    int32_t freq_ = 30;
-    ImageStructVec imageVector_;
+  int32_t windowWidth_;
+  int32_t windowHeight_;
+  int32_t picCurNo_ = 0;
+  int32_t realHeight_ = 0;
+  int32_t realWidth_ = 0;
+  int32_t pointX_ = 0;
+  int32_t pointY_ = 0;
+  int32_t imgVecSize_ = 0;
+  int32_t freq_ = 30;
+  ImageStructVec imageVector_;
 
 #ifdef NEW_RENDER_CONTEXT
-    std::shared_ptr<OHOS::Rosen::RSRenderSurface> rsSurface_;
+  std::shared_ptr<OHOS::Rosen::RSRenderSurface> rsSurface_;
 #endif
-    std::shared_ptr<OHOS::Rosen::RSSurface> rsSurface_;
-    std::unique_ptr<OHOS::Rosen::RSSurfaceFrame> rsSurfaceFrame_;
-    std::shared_ptr<OHOS::Rosen::VSyncReceiver> receiver_;
+  std::shared_ptr<OHOS::Rosen::RSSurface> rsSurface_;
+  std::unique_ptr<OHOS::Rosen::RSSurfaceFrame> rsSurfaceFrame_;
+  std::shared_ptr<OHOS::Rosen::VSyncReceiver> receiver_;
 };
 } // namespace OHOS
 

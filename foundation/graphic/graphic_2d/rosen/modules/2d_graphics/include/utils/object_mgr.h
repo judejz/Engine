@@ -16,10 +16,10 @@
 #ifndef OBJECT_MGR_H
 #define OBJECT_MGR_H
 
-#include <mutex>
-#include <vector>
-#include <unordered_map>
 #include <memory>
+#include <mutex>
+#include <unordered_map>
+#include <vector>
 
 #include "text/typeface.h"
 
@@ -32,7 +32,7 @@ namespace OHOS {
 namespace Rosen {
 class FontCollection;
 }
-}
+} // namespace OHOS
 #endif
 
 namespace OHOS {
@@ -40,58 +40,58 @@ namespace Rosen {
 namespace Drawing {
 class ObjectMgr {
 public:
-    static std::shared_ptr<ObjectMgr> GetInstance() noexcept(true);
-    void AddObject(void* obj);
-    bool HasObject(void* obj);
-    bool RemoveObject(void* obj);
-    size_t ObjectCount();
+  static std::shared_ptr<ObjectMgr> GetInstance() noexcept(true);
+  void AddObject(void *obj);
+  bool HasObject(void *obj);
+  bool RemoveObject(void *obj);
+  size_t ObjectCount();
 
 private:
-    static inline std::shared_ptr<ObjectMgr> objectMgr = nullptr;
-    std::vector<void*> vector_;
-    std::mutex mutex_;
+  static inline std::shared_ptr<ObjectMgr> objectMgr = nullptr;
+  std::vector<void *> vector_;
+  std::mutex mutex_;
 };
 
 class FontCollectionMgr {
 public:
-    FontCollectionMgr(const FontCollectionMgr&) = delete;
-    FontCollectionMgr& operator=(const FontCollectionMgr&) = delete;
+  FontCollectionMgr(const FontCollectionMgr &) = delete;
+  FontCollectionMgr &operator=(const FontCollectionMgr &) = delete;
 
-    static FontCollectionMgr& GetInstance();
+  static FontCollectionMgr &GetInstance();
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    using FontCollectionType = rosen::FontCollection;
+  using FontCollectionType = rosen::FontCollection;
 #else
-    using FontCollectionType = ::OHOS::Rosen::FontCollection;
+  using FontCollectionType = ::OHOS::Rosen::FontCollection;
 #endif
 
-    void Insert(void* key, std::shared_ptr<FontCollectionType> fontCollection);
-    std::shared_ptr<FontCollectionType> Find(void* key);
-    bool Remove(void* key);
+  void Insert(void *key, std::shared_ptr<FontCollectionType> fontCollection);
+  std::shared_ptr<FontCollectionType> Find(void *key);
+  bool Remove(void *key);
 
 private:
-    FontCollectionMgr() {}
+  FontCollectionMgr() {}
 
-    std::unordered_map<void*, std::shared_ptr<FontCollectionType>> collections_;
-    std::mutex mutex_;
+  std::unordered_map<void *, std::shared_ptr<FontCollectionType>> collections_;
+  std::mutex mutex_;
 };
 
 class TypefaceMgr {
 public:
-    TypefaceMgr(const TypefaceMgr&) = delete;
-    TypefaceMgr& operator=(const TypefaceMgr&) = delete;
+  TypefaceMgr(const TypefaceMgr &) = delete;
+  TypefaceMgr &operator=(const TypefaceMgr &) = delete;
 
-    static TypefaceMgr& GetInstance();
+  static TypefaceMgr &GetInstance();
 
-    void Insert(void* key, std::shared_ptr<Typeface> typeface);
-    std::shared_ptr<Typeface> Find(void* key);
-    bool Remove(void* key);
+  void Insert(void *key, std::shared_ptr<Typeface> typeface);
+  std::shared_ptr<Typeface> Find(void *key);
+  bool Remove(void *key);
 
 private:
-    TypefaceMgr() {}
+  TypefaceMgr() {}
 
-    std::unordered_map<void*, std::shared_ptr<Typeface>> typeface_;
-    std::mutex mutex_;
+  std::unordered_map<void *, std::shared_ptr<Typeface>> typeface_;
+  std::mutex mutex_;
 };
 } // namespace Drawing
 } // namespace Rosen

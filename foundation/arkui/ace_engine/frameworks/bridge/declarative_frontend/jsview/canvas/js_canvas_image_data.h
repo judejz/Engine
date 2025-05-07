@@ -24,104 +24,60 @@ namespace OHOS::Ace::Framework {
 
 class JSCanvasImageData : public Referenced {
 public:
-    JSCanvasImageData() = default;
-    ~JSCanvasImageData() override = default;
+  JSCanvasImageData() = default;
+  ~JSCanvasImageData() override = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void Constructor(const JSCallbackInfo& args);
-    static void Destructor(JSCanvasImageData* controller);
+  static void JSBind(BindingTarget globalObj);
+  static void Constructor(const JSCallbackInfo &args);
+  static void Destructor(JSCanvasImageData *controller);
 
-    void JsGetWidth(const JSCallbackInfo& info);
-    void JsGetHeight(const JSCallbackInfo& info);
-    void JsGetData(const JSCallbackInfo& info);
-    void JsSetWidth(const JSCallbackInfo& info);
-    void JsSetHeight(const JSCallbackInfo& info);
-    void JsSetData(const JSCallbackInfo& info);
-    bool GetImageDataSize(const JSCallbackInfo& args, int32_t& finalWidth, int32_t& finalHeight);
+  void JsGetWidth(const JSCallbackInfo &info);
+  void JsGetHeight(const JSCallbackInfo &info);
+  void JsGetData(const JSCallbackInfo &info);
+  void JsSetWidth(const JSCallbackInfo &info);
+  void JsSetHeight(const JSCallbackInfo &info);
+  void JsSetData(const JSCallbackInfo &info);
+  bool GetImageDataSize(const JSCallbackInfo &args, int32_t &finalWidth,
+                        int32_t &finalHeight);
 
-    int32_t width_ = 0;
-    int32_t height_ = 0;
-    JSRef<JSUint8ClampedArray> colorArray_;
+  int32_t width_ = 0;
+  int32_t height_ = 0;
+  JSRef<JSUint8ClampedArray> colorArray_;
 
-    void setX(int32_t x)
-    {
-        x_ = x;
-    }
-    int32_t getX() const
-    {
-        return x_;
-    }
-    void setY(int32_t y)
-    {
-        y_ = y;
-    }
-    int32_t getY() const
-    {
-        return y_;
-    }
-    void setDirtyX(int32_t dirtyX)
-    {
-        dirtyX_ = dirtyX;
-    }
-    int32_t getDirtyX() const
-    {
-        return dirtyX_;
-    }
-    void setDirtyY(int32_t dirtyY)
-    {
-        dirtyY_ = dirtyY;
-    }
-    int32_t getDirtyY() const
-    {
-        return dirtyY_;
-    }
-    void setDirtyWidth(int32_t dirtyWidth)
-    {
-        dirtyWidth_ = dirtyWidth;
-    }
-    int32_t getDirtyWidth() const
-    {
-        return dirtyWidth_;
-    }
-    void setDirtyHeight(int32_t dirtyHeight)
-    {
-        dirtyHeight_ = dirtyHeight;
-    }
-    int32_t getDirtyHeight() const
-    {
-        return dirtyHeight_;
-    }
-    void setData(const std::vector<Color>& data)
-    {
-        data_ = data;
-    }
+  void setX(int32_t x) { x_ = x; }
+  int32_t getX() const { return x_; }
+  void setY(int32_t y) { y_ = y; }
+  int32_t getY() const { return y_; }
+  void setDirtyX(int32_t dirtyX) { dirtyX_ = dirtyX; }
+  int32_t getDirtyX() const { return dirtyX_; }
+  void setDirtyY(int32_t dirtyY) { dirtyY_ = dirtyY; }
+  int32_t getDirtyY() const { return dirtyY_; }
+  void setDirtyWidth(int32_t dirtyWidth) { dirtyWidth_ = dirtyWidth; }
+  int32_t getDirtyWidth() const { return dirtyWidth_; }
+  void setDirtyHeight(int32_t dirtyHeight) { dirtyHeight_ = dirtyHeight; }
+  int32_t getDirtyHeight() const { return dirtyHeight_; }
+  void setData(const std::vector<Color> &data) { data_ = data; }
 
-    void SetUnit(CanvasUnit unit)
-    {
-        unit_ = unit;
-    }
+  void SetUnit(CanvasUnit unit) { unit_ = unit; }
 
-    CanvasUnit GetUnit()
-    {
-        return unit_;
-    }
+  CanvasUnit GetUnit() { return unit_; }
 
-    double GetDensity()
-    {
-        double density = PipelineBase::GetCurrentDensity();
-        return ((GetUnit() == CanvasUnit::DEFAULT) && !NearZero(density)) ? density : 1.0;
-    }
+  double GetDensity() {
+    double density = PipelineBase::GetCurrentDensity();
+    return ((GetUnit() == CanvasUnit::DEFAULT) && !NearZero(density)) ? density
+                                                                      : 1.0;
+  }
 
 private:
-    int32_t x_ = 0;
-    int32_t y_ = 0;
-    int32_t dirtyX_ = 0;
-    int32_t dirtyY_ = 0;
-    int32_t dirtyWidth_ = 0;
-    int32_t dirtyHeight_ = 0;
-    std::vector<Color> data_;
-    CanvasUnit unit_ = CanvasUnit::DEFAULT;
-    ACE_DISALLOW_COPY_AND_MOVE(JSCanvasImageData);
+  int32_t x_ = 0;
+  int32_t y_ = 0;
+  int32_t dirtyX_ = 0;
+  int32_t dirtyY_ = 0;
+  int32_t dirtyWidth_ = 0;
+  int32_t dirtyHeight_ = 0;
+  std::vector<Color> data_;
+  CanvasUnit unit_ = CanvasUnit::DEFAULT;
+  ACE_DISALLOW_COPY_AND_MOVE(JSCanvasImageData);
 };
 
 } // namespace OHOS::Ace::Framework

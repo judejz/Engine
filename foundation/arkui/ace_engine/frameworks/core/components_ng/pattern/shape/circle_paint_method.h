@@ -18,8 +18,8 @@
 
 #include "base/geometry/ng/size_t.h"
 #include "core/components_ng/base/geometry_node.h"
-#include "core/components_ng/pattern/shape/shape_paint_method.h"
 #include "core/components_ng/pattern/shape/shape_overlay_modifier.h"
+#include "core/components_ng/pattern/shape/shape_paint_method.h"
 #include "core/components_ng/pattern/shape/shape_paint_property.h"
 #include "core/components_ng/render/circle_painter.h"
 #include "core/components_ng/render/node_paint_method.h"
@@ -27,50 +27,52 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT CirclePaintMethod : public ShapePaintMethod {
-    DECLARE_ACE_TYPE(CirclePaintMethod, ShapePaintMethod)
+  DECLARE_ACE_TYPE(CirclePaintMethod, ShapePaintMethod)
 public:
-    CirclePaintMethod() = default;
-    CirclePaintMethod(
-        const RefPtr<ShapePaintProperty>& shapePaintProperty,
-        const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
-        : ShapePaintMethod(shapePaintProperty, shapeOverlayModifier)
-    {}
-    ~CirclePaintMethod() override = default;
+  CirclePaintMethod() = default;
+  CirclePaintMethod(const RefPtr<ShapePaintProperty> &shapePaintProperty,
+                    const RefPtr<ShapeOverlayModifier> &shapeOverlayModifier)
+      : ShapePaintMethod(shapePaintProperty, shapeOverlayModifier) {}
+  ~CirclePaintMethod() override = default;
 
-    CanvasDrawFunction GetContentDrawFunction(PaintWrapper* paintWrapper) override
-    {
-        CHECK_NULL_RETURN(paintWrapper, nullptr);
-        auto shapePaintProperty = DynamicCast<ShapePaintProperty>(paintWrapper->GetPaintProperty()->Clone());
-        CHECK_NULL_RETURN(shapePaintProperty, nullptr);
+  CanvasDrawFunction
+  GetContentDrawFunction(PaintWrapper *paintWrapper) override {
+    CHECK_NULL_RETURN(paintWrapper, nullptr);
+    auto shapePaintProperty = DynamicCast<ShapePaintProperty>(
+        paintWrapper->GetPaintProperty()->Clone());
+    CHECK_NULL_RETURN(shapePaintProperty, nullptr);
 
-        if (propertiesFromAncestor_) {
-            if (!shapePaintProperty->HasFill() && propertiesFromAncestor_->HasFill()) {
-                auto renderContext = paintWrapper->GetRenderContext();
-                renderContext->UpdateForegroundColor(propertiesFromAncestor_->GetFillValue());
-                renderContext->ResetForegroundColorStrategy();
-            }
-            shapePaintProperty->UpdateShapeProperty(propertiesFromAncestor_);
-        }
-        if (paintWrapper->HasForegroundColor()) {
-            shapePaintProperty->UpdateFill(paintWrapper->GetForegroundColor());
-        } else if (paintWrapper->HasForegroundColorStrategy()) {
-            shapePaintProperty->UpdateFill(Color::FOREGROUND);
-            shapePaintProperty->ResetFillOpacity();
-        }
-        float height = paintWrapper->GetContentSize().Height();
-        float width = paintWrapper->GetContentSize().Width();
-        float radius = (width > height ? height : width) * 0.5;
-        return
-            [radiusValue = radius, offsetValue = paintWrapper->GetContentOffset(), shapePaintProperty, paintWrapper](
-                RSCanvas& canvas) {
-                    CirclePainter::DrawCircle(canvas, radiusValue, offsetValue, *shapePaintProperty);
-                    if (paintWrapper) {
-                        paintWrapper->FlushOverlayModifier();
-                    }
-                };
+    if (propertiesFromAncestor_) {
+      if (!shapePaintProperty->HasFill() &&
+          propertiesFromAncestor_->HasFill()) {
+        auto renderContext = paintWrapper->GetRenderContext();
+        renderContext->UpdateForegroundColor(
+            propertiesFromAncestor_->GetFillValue());
+        renderContext->ResetForegroundColorStrategy();
+      }
+      shapePaintProperty->UpdateShapeProperty(propertiesFromAncestor_);
     }
+    if (paintWrapper->HasForegroundColor()) {
+      shapePaintProperty->UpdateFill(paintWrapper->GetForegroundColor());
+    } else if (paintWrapper->HasForegroundColorStrategy()) {
+      shapePaintProperty->UpdateFill(Color::FOREGROUND);
+      shapePaintProperty->ResetFillOpacity();
+    }
+    float height = paintWrapper->GetContentSize().Height();
+    float width = paintWrapper->GetContentSize().Width();
+    float radius = (width > height ? height : width) * 0.5;
+    return
+        [radiusValue = radius, offsetValue = paintWrapper->GetContentOffset(),
+         shapePaintProperty, paintWrapper](RSCanvas &canvas) {
+          CirclePainter::DrawCircle(canvas, radiusValue, offsetValue,
+                                    *shapePaintProperty);
+          if (paintWrapper) {
+            paintWrapper->FlushOverlayModifier();
+          }
+        };
+  }
 
-    ACE_DISALLOW_COPY_AND_MOVE(CirclePaintMethod);
+  ACE_DISALLOW_COPY_AND_MOVE(CirclePaintMethod);
 };
 
 } // namespace OHOS::Ace::NG

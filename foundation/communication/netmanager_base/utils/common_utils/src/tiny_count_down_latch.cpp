@@ -20,30 +20,27 @@ namespace NetManagerStandard {
 
 TinyCountDownLatch::TinyCountDownLatch(int32_t count) : count_(count) {}
 
-void TinyCountDownLatch::CountDown()
-{
-    std::unique_lock<std::mutex> lock(mtx_);
-    if (count_ > 0) {
-        --count_;
-        if (count_ == 0) {
-            conditionVar_.notify_all();
-        }
+void TinyCountDownLatch::CountDown() {
+  std::unique_lock<std::mutex> lock(mtx_);
+  if (count_ > 0) {
+    --count_;
+    if (count_ == 0) {
+      conditionVar_.notify_all();
     }
+  }
 }
 
-void TinyCountDownLatch::Await()
-{
-    std::unique_lock<std::mutex> lock(mtx_);
-    if (count_ > 0) {
-        conditionVar_.wait(lock, [this] {return count_ == 0;});
-    }
+void TinyCountDownLatch::Await() {
+  std::unique_lock<std::mutex> lock(mtx_);
+  if (count_ > 0) {
+    conditionVar_.wait(lock, [this] { return count_ == 0; });
+  }
 }
 
-int32_t TinyCountDownLatch::GetCount()
-{
-    std::unique_lock<std::mutex> lock(mtx_);
-    return count_;
+int32_t TinyCountDownLatch::GetCount() {
+  std::unique_lock<std::mutex> lock(mtx_);
+  return count_;
 }
 
-} // NetManagerStandard
-} // OHOS
+} // namespace NetManagerStandard
+} // namespace OHOS

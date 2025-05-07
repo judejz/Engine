@@ -17,70 +17,53 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_MULTIPLE_CLICK_RECOGNIZER_H
 
 #include "base/geometry/dimension.h"
-#include "base/thread/cancelable_callback.h"
 #include "base/memory/ace_type.h"
+#include "base/thread/cancelable_callback.h"
 #include "base/utils/type_definition.h"
 #include "core/gestures/gesture_event.h"
 
 namespace OHOS::Ace::NG {
 class MultipleClickRecognizer : public AceType {
-    DECLARE_ACE_TYPE(MultipleClickRecognizer, AceType);
+  DECLARE_ACE_TYPE(MultipleClickRecognizer, AceType);
 
 public:
-    MultipleClickRecognizer() = default;
-    ~MultipleClickRecognizer() = default;
-    void Start(const GestureEvent& event);
-    bool IsSingleClick() const;
-    bool IsDoubleClick() const;
-    bool IsTripleClick() const;
-    bool IsValidClick(const GestureEvent& event) const;
-    void Stop()
-    {
-        clickCountTask_.Cancel();
-        lastClickPosition_.Reset();
-        lastClickTimeStamp_ = TimeStamp();
-    }
+  MultipleClickRecognizer() = default;
+  ~MultipleClickRecognizer() = default;
+  void Start(const GestureEvent &event);
+  bool IsSingleClick() const;
+  bool IsDoubleClick() const;
+  bool IsTripleClick() const;
+  bool IsValidClick(const GestureEvent &event) const;
+  void Stop() {
+    clickCountTask_.Cancel();
+    lastClickPosition_.Reset();
+    lastClickTimeStamp_ = TimeStamp();
+  }
 
-    bool IsRunning() const
-    {
-        return clickCountTask_;
-    }
+  bool IsRunning() const { return clickCountTask_; }
 
-    int32_t GetClickTimes() const
-    {
-        return clickTimes_;
-    }
+  int32_t GetClickTimes() const { return clickTimes_; }
 
-    void SetInterval(float intervalTime)
-    {
-        maxIntervalTime_ = intervalTime;
-    }
+  void SetInterval(float intervalTime) { maxIntervalTime_ = intervalTime; }
 
-    void SetMaxDistance(const Dimension& distance)
-    {
-        maxDeltaDistance_ = distance;
-    }
+  void SetMaxDistance(const Dimension &distance) {
+    maxDeltaDistance_ = distance;
+  }
 
-    const Offset& GetBeginLocalLocation()
-    {
-        return beginLocalLocation_;
-    }
+  const Offset &GetBeginLocalLocation() { return beginLocalLocation_; }
 
-    const Offset& GetBeginGlobalLocation()
-    {
-        return beginGlobalLocation_;
-    }
+  const Offset &GetBeginGlobalLocation() { return beginGlobalLocation_; }
 
 private:
-    CancelableCallback<void()> clickCountTask_;
-    int32_t clickTimes_ = 1;
-    TimeStamp lastClickTimeStamp_;
-    Offset lastClickPosition_;
-    float minIntervalTime_ = 0.0f;
-    float maxIntervalTime_ = 300.0f;
-    Dimension maxDeltaDistance_ = 15.0_vp;
-    Offset beginLocalLocation_;
-    Offset beginGlobalLocation_;
+  CancelableCallback<void()> clickCountTask_;
+  int32_t clickTimes_ = 1;
+  TimeStamp lastClickTimeStamp_;
+  Offset lastClickPosition_;
+  float minIntervalTime_ = 0.0f;
+  float maxIntervalTime_ = 300.0f;
+  Dimension maxDeltaDistance_ = 15.0_vp;
+  Offset beginLocalLocation_;
+  Offset beginGlobalLocation_;
 };
-}
+} // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_MULTIPLE_CLICK_RECOGNIZER_H

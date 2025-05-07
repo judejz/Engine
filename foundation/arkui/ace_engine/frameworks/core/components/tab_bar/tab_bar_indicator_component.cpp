@@ -22,38 +22,39 @@ constexpr double DOUBLE_FACTOR = 2.0;
 
 } // namespace
 
+TabBarIndicatorComponent::TabBarIndicatorComponent(const Edge &padding,
+                                                   const Color &color,
+                                                   const Dimension &borderWidth)
+    : indicatorStyle_(TabBarIndicatorStyle::DEFAULT),
+      indicatorPadding_(padding), indicatorColor_(color),
+      indicatorWidth_(borderWidth) {
+  // build default indicatorDecoration
+  Border border;
+  border.SetBorderRadius(Radius(borderWidth / DOUBLE_FACTOR));
+  indicatorDecoration_ = AceType::MakeRefPtr<Decoration>();
+  indicatorDecoration_->SetBorder(border);
+  indicatorDecoration_->SetBackgroundColor(color);
+  SetHeight(borderWidth.Value(), borderWidth.Unit());
+  Initialize();
+}
+
 TabBarIndicatorComponent::TabBarIndicatorComponent(
-    const Edge& padding, const Color& color, const Dimension& borderWidth)
-    : indicatorStyle_(TabBarIndicatorStyle::DEFAULT), indicatorPadding_(padding), indicatorColor_(color),
-      indicatorWidth_(borderWidth)
-{
-    // build default indicatorDecoration
-    Border border;
-    border.SetBorderRadius(Radius(borderWidth / DOUBLE_FACTOR));
-    indicatorDecoration_ = AceType::MakeRefPtr<Decoration>();
-    indicatorDecoration_->SetBorder(border);
-    indicatorDecoration_->SetBackgroundColor(color);
-    SetHeight(borderWidth.Value(), borderWidth.Unit());
-    Initialize();
+    const RefPtr<Decoration> &indicatorDecoration)
+    : indicatorStyle_(TabBarIndicatorStyle::CUSTOM),
+      indicatorDecoration_(indicatorDecoration) {
+  Initialize();
 }
 
-TabBarIndicatorComponent::TabBarIndicatorComponent(const RefPtr<Decoration>& indicatorDecoration)
-    : indicatorStyle_(TabBarIndicatorStyle::CUSTOM), indicatorDecoration_(indicatorDecoration)
-{
-    Initialize();
-}
+void TabBarIndicatorComponent::Initialize() {
+  if (indicatorStyle_ == TabBarIndicatorStyle::DEFAULT) {
+    SetFlex(BoxFlex::FLEX_X);
+  } else {
+    SetFlex(BoxFlex::FLEX_XY);
+  }
 
-void TabBarIndicatorComponent::Initialize()
-{
-    if (indicatorStyle_ == TabBarIndicatorStyle::DEFAULT) {
-        SetFlex(BoxFlex::FLEX_X);
-    } else {
-        SetFlex(BoxFlex::FLEX_XY);
-    }
-
-    if (indicatorDecoration_) {
-        SetBackDecoration(indicatorDecoration_);
-    }
+  if (indicatorDecoration_) {
+    SetBackDecoration(indicatorDecoration_);
+  }
 }
 
 } // namespace OHOS::Ace

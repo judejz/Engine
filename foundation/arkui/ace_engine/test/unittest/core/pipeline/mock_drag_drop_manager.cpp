@@ -20,86 +20,93 @@ namespace {
 int64_t g_proxyId = 0;
 } // namespace
 
-RefPtr<DragDropProxy> DragDropManager::CreateAndShowDragWindow(
-    const RefPtr<PixelMap>& pixelMap, const GestureEvent& info)
-{
-    return nullptr;
+RefPtr<DragDropProxy>
+DragDropManager::CreateAndShowDragWindow(const RefPtr<PixelMap> &pixelMap,
+                                         const GestureEvent &info) {
+  return nullptr;
 }
 
-RefPtr<DragDropProxy> DragDropManager::CreateAndShowDragWindow(
-    const RefPtr<UINode>& customNode, const GestureEvent& info)
-{
-    currentId_ = ++g_proxyId;
-    return MakeRefPtr<DragDropProxy>(currentId_);
+RefPtr<DragDropProxy>
+DragDropManager::CreateAndShowDragWindow(const RefPtr<UINode> &customNode,
+                                         const GestureEvent &info) {
+  currentId_ = ++g_proxyId;
+  return MakeRefPtr<DragDropProxy>(currentId_);
 }
 
-RefPtr<DragDropProxy> DragDropManager::CreateTextDragDropProxy()
-{
-    return nullptr;
+RefPtr<DragDropProxy> DragDropManager::CreateTextDragDropProxy() {
+  return nullptr;
 }
 
-void DragDropManager::CreateDragWindow(const GestureEvent& info, uint32_t width, uint32_t height) {}
+void DragDropManager::CreateDragWindow(const GestureEvent &info, uint32_t width,
+                                       uint32_t height) {}
 
-RefPtr<FrameNode> DragDropManager::CreateDragRootNode(const RefPtr<UINode>& customNode)
-{
-    return nullptr;
+RefPtr<FrameNode>
+DragDropManager::CreateDragRootNode(const RefPtr<UINode> &customNode) {
+  return nullptr;
 }
 
-void DragDropManager::UpdateDragWindowPosition(int32_t globalX, int32_t globalY) {}
+void DragDropManager::UpdateDragWindowPosition(int32_t globalX,
+                                               int32_t globalY) {}
 
-RefPtr<FrameNode> DragDropManager::FindDragFrameNodeByPosition(float globalX, float globalY)
-{
-    return nullptr;
+RefPtr<FrameNode> DragDropManager::FindDragFrameNodeByPosition(float globalX,
+                                                               float globalY) {
+  return nullptr;
 }
 
-bool DragDropManager::CheckDragDropProxy(int64_t id) const
-{
-    return false;
-}
+bool DragDropManager::CheckDragDropProxy(int64_t id) const { return false; }
 
 void DragDropManager::CancelItemDrag() {}
 
-void DragDropManager::OnDragStart(const Point& point, const RefPtr<FrameNode>& frameNode) {}
+void DragDropManager::OnDragStart(const Point &point,
+                                  const RefPtr<FrameNode> &frameNode) {}
 
-void DragDropManager::OnDragMove(const PointerEvent& pointerEvent, const std::string& extraInfo)
-{
-    currentId_ = static_cast<int32_t>(point.GetX());
+void DragDropManager::OnDragMove(const PointerEvent &pointerEvent,
+                                 const std::string &extraInfo) {
+  currentId_ = static_cast<int32_t>(point.GetX());
 }
 
-void DragDropManager::OnDragMoveOut(const PointerEvent& pointerEvent, const std::string& extraInfo) {}
+void DragDropManager::OnDragMoveOut(const PointerEvent &pointerEvent,
+                                    const std::string &extraInfo) {}
 
-void DragDropManager::OnDragEnd(const PointerEvent& pointerEvent, const std::string& extraInfo) {}
+void DragDropManager::OnDragEnd(const PointerEvent &pointerEvent,
+                                const std::string &extraInfo) {}
 
-void DragDropManager::OnTextDragEnd(float globalX, float globalY, const std::string& extraInfo) {}
+void DragDropManager::OnTextDragEnd(float globalX, float globalY,
+                                    const std::string &extraInfo) {}
 
 void DragDropManager::onDragCancel() {}
 
-void DragDropManager::FireOnDragEvent(
-    const RefPtr<FrameNode>& frameNode, const PointerEvent& pointerEvent,
-    DragEventType type, const std::string& extraInfo)
-{}
+void DragDropManager::FireOnDragEvent(const RefPtr<FrameNode> &frameNode,
+                                      const PointerEvent &pointerEvent,
+                                      DragEventType type,
+                                      const std::string &extraInfo) {}
 
-void DragDropManager::OnItemDragStart(float globalX, float globalY, const RefPtr<FrameNode>& frameNode) {}
+void DragDropManager::OnItemDragStart(float globalX, float globalY,
+                                      const RefPtr<FrameNode> &frameNode) {}
 
-void DragDropManager::OnItemDragMove(float globalX, float globalY, int32_t draggedIndex, DragType dragType) {}
+void DragDropManager::OnItemDragMove(float globalX, float globalY,
+                                     int32_t draggedIndex, DragType dragType) {}
 
-void DragDropManager::OnItemDragEnd(float globalX, float globalY, int32_t draggedIndex, DragType dragType) {}
+void DragDropManager::OnItemDragEnd(float globalX, float globalY,
+                                    int32_t draggedIndex, DragType dragType) {}
 
 void DragDropManager::onItemDragCancel() {}
 
-void DragDropManager::FireOnItemDragEvent(const RefPtr<FrameNode>& frameNode, DragType dragType,
-    const OHOS::Ace::ItemDragInfo& itemDragInfo, DragEventType type, int32_t draggedIndex, int32_t insertIndex)
-{}
+void DragDropManager::FireOnItemDragEvent(
+    const RefPtr<FrameNode> &frameNode, DragType dragType,
+    const OHOS::Ace::ItemDragInfo &itemDragInfo, DragEventType type,
+    int32_t draggedIndex, int32_t insertIndex) {}
 
-bool DragDropManager::FireOnItemDropEvent(const RefPtr<FrameNode>& frameNode, DragType dragType,
-    const OHOS::Ace::ItemDragInfo& itemDragInfo, int32_t draggedIndex, int32_t insertIndex, bool isSuccess)
-{
-    return true;
+bool DragDropManager::FireOnItemDropEvent(
+    const RefPtr<FrameNode> &frameNode, DragType dragType,
+    const OHOS::Ace::ItemDragInfo &itemDragInfo, int32_t draggedIndex,
+    int32_t insertIndex, bool isSuccess) {
+  return true;
 }
 
-void DragDropManager::AddDataToClipboard(const std::string& extraInfo) {}
+void DragDropManager::AddDataToClipboard(const std::string &extraInfo) {}
 
-void DragDropManager::GetExtraInfoFromClipboard(std::string& extraInfo) {}
+void DragDropManager::GetExtraInfoFromClipboard(std::string &extraInfo) {}
 
 void DragDropManager::RestoreClipboardData() {}
 

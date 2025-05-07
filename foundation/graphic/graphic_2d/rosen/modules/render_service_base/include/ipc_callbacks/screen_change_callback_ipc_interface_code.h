@@ -21,7 +21,7 @@
 namespace OHOS {
 namespace Rosen {
 enum class RSIScreenChangeCallbackInterfaceCode : CodeUnderlyingType {
-    ON_SCREEN_CHANGED,
+  ON_SCREEN_CHANGED,
 };
 } // namespace Rosen
 } // namespace OHOS

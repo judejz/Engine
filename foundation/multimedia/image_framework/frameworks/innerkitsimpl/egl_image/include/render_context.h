@@ -38,50 +38,38 @@ namespace OHOS {
 namespace Media {
 class RenderContext {
 public:
-    RenderContext();
-    ~RenderContext() noexcept;
+  RenderContext();
+  ~RenderContext() noexcept;
 
-    // disallow copy and move
-    RenderContext(const RenderContext &) = delete;
-    void operator=(const RenderContext &) = delete;
-    RenderContext(const RenderContext &&) = delete;
-    void operator=(const RenderContext &&) = delete;
+  // disallow copy and move
+  RenderContext(const RenderContext &) = delete;
+  void operator=(const RenderContext &) = delete;
+  RenderContext(const RenderContext &&) = delete;
+  void operator=(const RenderContext &&) = delete;
 
-    bool Init();
+  bool Init();
 
-    void MakeCurrent(EGLSurface surface) const;
+  void MakeCurrent(EGLSurface surface) const;
 
-    sk_sp<GrDirectContext> GetGrContext() const
-    {
-        return grContext_;
-    }
+  sk_sp<GrDirectContext> GetGrContext() const { return grContext_; }
 
-    EGLConfig GetEGLConfig() const
-    {
-        return config_;
-    }
+  EGLConfig GetEGLConfig() const { return config_; }
 
-    EGLContext GetEGLContext() const
-    {
-        return eglContext_;
-    }
+  EGLContext GetEGLContext() const { return eglContext_; }
 
-    EGLDisplay GetEGLDisplay() const
-    {
-        return eglDisplay_;
-    }
+  EGLDisplay GetEGLDisplay() const { return eglDisplay_; }
 
 public:
-    void Clear() noexcept;
-    bool CreatePbufferSurface();
-    bool InitEGLContext();
-    bool InitGrContext();
+  void Clear() noexcept;
+  bool CreatePbufferSurface();
+  bool InitEGLContext();
+  bool InitGrContext();
 
-    EGLDisplay eglDisplay_ = EGL_NO_DISPLAY;
-    EGLConfig config_ = NULL;
-    EGLContext eglContext_ = EGL_NO_CONTEXT;
-    EGLSurface pbufferSurface_ = EGL_NO_SURFACE;
-    sk_sp<GrDirectContext> grContext_;
+  EGLDisplay eglDisplay_ = EGL_NO_DISPLAY;
+  EGLConfig config_ = NULL;
+  EGLContext eglContext_ = EGL_NO_CONTEXT;
+  EGLSurface pbufferSurface_ = EGL_NO_SURFACE;
+  sk_sp<GrDirectContext> grContext_;
 };
 } // namespace Media
 } // namespace OHOS

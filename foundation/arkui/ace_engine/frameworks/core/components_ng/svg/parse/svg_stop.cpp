@@ -22,54 +22,60 @@ namespace OHOS::Ace::NG {
 namespace {
 const char DOM_SVG_SRC_STOP_COLOR[] = "stop-color";
 const char DOM_SVG_SRC_STOP_OPACITY[] = "stop-opacity";
-}
+} // namespace
 
 SvgStop::SvgStop() : SvgNode() {}
 
-RefPtr<SvgNode> SvgStop::Create()
-{
-    auto svgNode = AceType::MakeRefPtr<SvgStop>();
-    svgNode->stopAttr_.gradientColor.SetDimension(0.0);
-    return svgNode;
+RefPtr<SvgNode> SvgStop::Create() {
+  auto svgNode = AceType::MakeRefPtr<SvgStop>();
+  svgNode->stopAttr_.gradientColor.SetDimension(0.0);
+  return svgNode;
 }
 
-const GradientColor& SvgStop::GetGradientColor() const
-{
-    return stopAttr_.gradientColor;
+const GradientColor &SvgStop::GetGradientColor() const {
+  return stopAttr_.gradientColor;
 }
 
-bool SvgStop::ParseAndSetSpecializedAttr(const std::string& name, const std::string& value)
-{
-    static const LinearMapNode<void (*)(const std::string&, SvgStopAttribute&)> attrs[] = {
-        { DOM_SVG_OFFSET,
-            [](const std::string& val, SvgStopAttribute& attribute) {
-                attribute.gradientColor.SetDimension(SvgAttributesParser::ParseDimension(val));
-            } },
-        { DOM_SVG_SRC_STOP_COLOR,
-            [](const std::string& val, SvgStopAttribute& attribute) {
-                Color color = (val == VALUE_NONE ? Color::TRANSPARENT : SvgAttributesParser::GetColor(val));
-                attribute.gradientColor.SetColor(color);
-            } },
-        { DOM_SVG_SRC_STOP_OPACITY,
-            [](const std::string& val, SvgStopAttribute& attribute) {
-                attribute.gradientColor.SetOpacity(SvgAttributesParser::ParseDouble(val));
-            } },
-        { DOM_SVG_STOP_COLOR,
-            [](const std::string& val, SvgStopAttribute& attribute) {
-                Color color = (val == VALUE_NONE ? Color::TRANSPARENT : SvgAttributesParser::GetColor(val));
-                attribute.gradientColor.SetColor(color);
-            } },
-        { DOM_SVG_STOP_OPACITY,
-            [](const std::string& val, SvgStopAttribute& attribute) {
-                attribute.gradientColor.SetOpacity(SvgAttributesParser::ParseDouble(val));
-            } },
-    };
-    auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), name.c_str());
-    if (attrIter != -1) {
-        attrs[attrIter].value(value, stopAttr_);
-        return true;
-    }
-    return false;
+bool SvgStop::ParseAndSetSpecializedAttr(const std::string &name,
+                                         const std::string &value) {
+  static const LinearMapNode<void (*)(const std::string &, SvgStopAttribute &)>
+      attrs[] = {
+          {DOM_SVG_OFFSET,
+           [](const std::string &val, SvgStopAttribute &attribute) {
+             attribute.gradientColor.SetDimension(
+                 SvgAttributesParser::ParseDimension(val));
+           }},
+          {DOM_SVG_SRC_STOP_COLOR,
+           [](const std::string &val, SvgStopAttribute &attribute) {
+             Color color =
+                 (val == VALUE_NONE ? Color::TRANSPARENT
+                                    : SvgAttributesParser::GetColor(val));
+             attribute.gradientColor.SetColor(color);
+           }},
+          {DOM_SVG_SRC_STOP_OPACITY,
+           [](const std::string &val, SvgStopAttribute &attribute) {
+             attribute.gradientColor.SetOpacity(
+                 SvgAttributesParser::ParseDouble(val));
+           }},
+          {DOM_SVG_STOP_COLOR,
+           [](const std::string &val, SvgStopAttribute &attribute) {
+             Color color =
+                 (val == VALUE_NONE ? Color::TRANSPARENT
+                                    : SvgAttributesParser::GetColor(val));
+             attribute.gradientColor.SetColor(color);
+           }},
+          {DOM_SVG_STOP_OPACITY,
+           [](const std::string &val, SvgStopAttribute &attribute) {
+             attribute.gradientColor.SetOpacity(
+                 SvgAttributesParser::ParseDouble(val));
+           }},
+      };
+  auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), name.c_str());
+  if (attrIter != -1) {
+    attrs[attrIter].value(value, stopAttr_);
+    return true;
+  }
+  return false;
 }
 
 } // namespace OHOS::Ace::NG

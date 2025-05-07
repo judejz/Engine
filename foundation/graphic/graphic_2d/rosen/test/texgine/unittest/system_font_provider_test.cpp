@@ -17,10 +17,10 @@
 #include <gtest/gtest.h>
 
 #include "param_test_macros.h"
+#include "texgine/system_font_provider.h"
 #include "texgine_data.h"
 #include "texgine_font_manager.h"
 #include "texgine_stream.h"
-#include "texgine/system_font_provider.h"
 #include "texgine_typeface.h"
 #include "variant_font_style_set.h"
 
@@ -31,20 +31,17 @@ namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
 struct MockVars {
-    std::shared_ptr<TexgineFontStyleSet> fontStyleSet = nullptr;
-    std::shared_ptr<TexgineFontManager> fontMgr = std::make_shared<TexgineFontManager>();
+  std::shared_ptr<TexgineFontStyleSet> fontStyleSet = nullptr;
+  std::shared_ptr<TexgineFontManager> fontMgr =
+      std::make_shared<TexgineFontManager>();
 } g_sfpMockvars;
 
-void InitSfpMockVars(MockVars vars)
-{
-    g_sfpMockvars = std::move(vars);
-}
-
-
+void InitSfpMockVars(MockVars vars) { g_sfpMockvars = std::move(vars); }
 
 class SystemFontProviderTest : public testing::Test {
 public:
-    std::shared_ptr<SystemFontProvider> systemFontProvider = SystemFontProvider::GetInstance();
+  std::shared_ptr<SystemFontProvider> systemFontProvider =
+      SystemFontProvider::GetInstance();
 };
 
 /**
@@ -53,9 +50,8 @@ public:
  * @tc.type:FUNC
  * @tc.require: issueI6V6JD
  */
-HWTEST_F(SystemFontProviderTest, GetInstance, TestSize.Level1)
-{
-    EXPECT_NE(SystemFontProvider::GetInstance(), nullptr);
+HWTEST_F(SystemFontProviderTest, GetInstance, TestSize.Level1) {
+  EXPECT_NE(SystemFontProvider::GetInstance(), nullptr);
 }
 
 /**
@@ -64,11 +60,10 @@ HWTEST_F(SystemFontProviderTest, GetInstance, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI6V6JD
  */
-HWTEST_F(SystemFontProviderTest, MatchFamily1, TestSize.Level1)
-{
-    InitSfpMockVars({.fontMgr = nullptr});
-    auto fss = systemFontProvider->MatchFamily("");
-    EXPECT_NE(fss, nullptr);
+HWTEST_F(SystemFontProviderTest, MatchFamily1, TestSize.Level1) {
+  InitSfpMockVars({.fontMgr = nullptr});
+  auto fss = systemFontProvider->MatchFamily("");
+  EXPECT_NE(fss, nullptr);
 }
 
 /**
@@ -77,12 +72,11 @@ HWTEST_F(SystemFontProviderTest, MatchFamily1, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI6V6JD
  */
-HWTEST_F(SystemFontProviderTest, MatchFamily2, TestSize.Level1)
-{
-    InitSfpMockVars({});
-    auto fss = systemFontProvider->MatchFamily("");
-    EXPECT_NE(fss, nullptr);
-    EXPECT_NE(fss->TryToTexgineFontStyleSet(), nullptr);
+HWTEST_F(SystemFontProviderTest, MatchFamily2, TestSize.Level1) {
+  InitSfpMockVars({});
+  auto fss = systemFontProvider->MatchFamily("");
+  EXPECT_NE(fss, nullptr);
+  EXPECT_NE(fss->TryToTexgineFontStyleSet(), nullptr);
 }
 } // namespace TextEngine
 } // namespace Rosen

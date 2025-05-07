@@ -21,46 +21,40 @@
 
 namespace OHOS::Ace::Framework {
 class JsTabsFunction : public JsFunction {
-    DECLARE_ACE_TYPE(JsTabsFunction, JsFunction)
+  DECLARE_ACE_TYPE(JsTabsFunction, JsFunction)
 
 public:
-    explicit JsTabsFunction(const JSRef<JSFunc>& jsFunction) : JsFunction(JSRef<JSObject>(), jsFunction) {}
-    static void JSBind(BindingTarget globalObj);
+  explicit JsTabsFunction(const JSRef<JSFunc> &jsFunction)
+      : JsFunction(JSRef<JSObject>(), jsFunction) {}
+  static void JSBind(BindingTarget globalObj);
 
-    ~JsTabsFunction() override {};
+  ~JsTabsFunction() override{};
 
-    void Execute() override
-    {
-        ExecuteJS();
-    }
+  void Execute() override { ExecuteJS(); }
 
-    JSRef<JSVal> Execute(int32_t fromIndex, int32_t toIndex);
-    void Execute(const RefPtr<TabContentTransitionProxy>& proxy);
+  JSRef<JSVal> Execute(int32_t fromIndex, int32_t toIndex);
+  void Execute(const RefPtr<TabContentTransitionProxy> &proxy);
 };
 
 class JsTabContentTransitionProxy : public Referenced {
 public:
-    static void JSBind(BindingTarget globalObj);
-    void SetFromIndex(const JSCallbackInfo& args);
-    void GetFromIndex(const JSCallbackInfo& args);
-    void SetToIndex(const JSCallbackInfo& args);
-    void GetToIndex(const JSCallbackInfo& args);
-    void FinishTransition(const JSCallbackInfo& args);
+  static void JSBind(BindingTarget globalObj);
+  void SetFromIndex(const JSCallbackInfo &args);
+  void GetFromIndex(const JSCallbackInfo &args);
+  void SetToIndex(const JSCallbackInfo &args);
+  void GetToIndex(const JSCallbackInfo &args);
+  void FinishTransition(const JSCallbackInfo &args);
 
-    void SetProxy(const RefPtr<TabContentTransitionProxy>& proxy)
-    {
-        proxy_ = proxy;
-    }
+  void SetProxy(const RefPtr<TabContentTransitionProxy> &proxy) {
+    proxy_ = proxy;
+  }
 
-    RefPtr<TabContentTransitionProxy> GetProxy() const
-    {
-        return proxy_;
-    }
+  RefPtr<TabContentTransitionProxy> GetProxy() const { return proxy_; }
 
 private:
-    static void Constructor(const JSCallbackInfo& args);
-    static void Destructor(JsTabContentTransitionProxy* proxy);
-    RefPtr<TabContentTransitionProxy> proxy_;
+  static void Constructor(const JSCallbackInfo &args);
+  static void Destructor(JsTabContentTransitionProxy *proxy);
+  RefPtr<TabContentTransitionProxy> proxy_;
 };
 } // namespace OHOS::Ace::Framework
 

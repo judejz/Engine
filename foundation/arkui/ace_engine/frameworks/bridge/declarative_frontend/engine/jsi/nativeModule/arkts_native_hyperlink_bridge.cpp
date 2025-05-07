@@ -17,55 +17,61 @@
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
 
 namespace OHOS::Ace::NG {
-ArkUINativeModuleValue HyperlinkBridge::SetColor(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> secondArg = runtimeCallInfo->GetCallArgRef(1);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    Color color;
-    if (!ArkTSUtils::ParseJsColorAlpha(vm, secondArg, color)) {
-        GetArkUINodeModifiers()->getHyperlinkModifier()->resetHyperlinkColor(nativeNode);
-    } else {
-        GetArkUINodeModifiers()->getHyperlinkModifier()->setHyperlinkColor(nativeNode, color.GetValue());
-    }
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+HyperlinkBridge::SetColor(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  Local<JSValueRef> secondArg = runtimeCallInfo->GetCallArgRef(1);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  Color color;
+  if (!ArkTSUtils::ParseJsColorAlpha(vm, secondArg, color)) {
+    GetArkUINodeModifiers()->getHyperlinkModifier()->resetHyperlinkColor(
+        nativeNode);
+  } else {
+    GetArkUINodeModifiers()->getHyperlinkModifier()->setHyperlinkColor(
+        nativeNode, color.GetValue());
+  }
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue HyperlinkBridge::ResetColor(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getHyperlinkModifier()->resetHyperlinkColor(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+HyperlinkBridge::ResetColor(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getHyperlinkModifier()->resetHyperlinkColor(
+      nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue HyperlinkBridge::SetDraggable(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> draggableArg = runtimeCallInfo->GetCallArgRef(1);
-    auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
-    if (draggableArg->IsBoolean()) {
-        bool boolValue = draggableArg->ToBoolean(vm)->Value();
-        GetArkUINodeModifiers()->getHyperlinkModifier()->setHyperlinkDraggable(nativeNode, boolValue);
-    } else {
-        GetArkUINodeModifiers()->getHyperlinkModifier()->resetHyperlinkDraggable(nativeNode);
-    }
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+HyperlinkBridge::SetDraggable(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
+  Local<JSValueRef> draggableArg = runtimeCallInfo->GetCallArgRef(1);
+  auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
+  if (draggableArg->IsBoolean()) {
+    bool boolValue = draggableArg->ToBoolean(vm)->Value();
+    GetArkUINodeModifiers()->getHyperlinkModifier()->setHyperlinkDraggable(
+        nativeNode, boolValue);
+  } else {
+    GetArkUINodeModifiers()->getHyperlinkModifier()->resetHyperlinkDraggable(
+        nativeNode);
+  }
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue HyperlinkBridge::ResetDraggable(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getHyperlinkModifier()->resetHyperlinkDraggable(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+HyperlinkBridge::ResetDraggable(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getHyperlinkModifier()->resetHyperlinkDraggable(
+      nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
-}
+} // namespace OHOS::Ace::NG

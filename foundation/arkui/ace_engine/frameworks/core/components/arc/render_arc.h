@@ -24,58 +24,58 @@ namespace OHOS::Ace {
 constexpr double ARC_RADIUS_TO_DIAMETER = 2.0;
 
 class RenderArc : public RenderNode {
-    DECLARE_ACE_TYPE(RenderArc, RenderNode);
+  DECLARE_ACE_TYPE(RenderArc, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 
-    double GetOuterRadius() const;
+  double GetOuterRadius() const;
 
-    double GetWidth() const;
+  double GetWidth() const;
 
-    double GetStartAngle() const;
+  double GetStartAngle() const;
 
-    double GetSweepAngle() const;
+  double GetSweepAngle() const;
 
-    Color GetColor() const;
+  Color GetColor() const;
 
-    void SetOuterRadius(double outerRadius);
+  void SetOuterRadius(double outerRadius);
 
-    void SetWidth(double width);
+  void SetWidth(double width);
 
-    void SetStartAngle(double startAngle);
+  void SetStartAngle(double startAngle);
 
-    void SetSweepAngle(double sweepAngle);
+  void SetSweepAngle(double sweepAngle);
 
-    void SetColor(const Color& color);
+  void SetColor(const Color &color);
 
-    bool IsAcrValid() const;
+  bool IsAcrValid() const;
 
-    bool IsArcShow() const;
+  bool IsArcShow() const;
 
-    double GetPositionAngle(const Offset& position, double correctOffset) const;
+  double GetPositionAngle(const Offset &position, double correctOffset) const;
 
-    bool IsInRegion(const Point& point) const;
+  bool IsInRegion(const Point &point) const;
 
-    double GetShadowWidth() const;
+  double GetShadowWidth() const;
 
 protected:
-    double outerRadius_ = 0.0;
-    double width_ = 0.0;
-    ArcFlex flex_ = ArcFlex::FLEX_X;
+  double outerRadius_ = 0.0;
+  double width_ = 0.0;
+  ArcFlex flex_ = ArcFlex::FLEX_X;
 
-    double startAngle_ = 0.0;
-    double sweepAngle_ = 0.0;
+  double startAngle_ = 0.0;
+  double sweepAngle_ = 0.0;
 
-    Color color_ = Color::BLACK;
+  Color color_ = Color::BLACK;
 
-    double arcRadiusX_ = 0.0;
-    double arcRadiusY_ = 0.0;
-    double arcWidth_ = 0.0;
+  double arcRadiusX_ = 0.0;
+  double arcRadiusY_ = 0.0;
+  double arcWidth_ = 0.0;
 
-    double shadowWidth_ = 0.0;
+  double shadowWidth_ = 0.0;
 }; // class RenderArc
 
 } // namespace OHOS::Ace

@@ -14,23 +14,23 @@
  */
 
 #include "cj_ability_stage_context.h"
+#include "context.h"
 #include "ffi_remote_data.h"
 #include "hap_module_info.h"
-#include "context.h"
 #include "hilog.h"
 
 namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {
 
-std::shared_ptr<AppExecFwk::HapModuleInfo> CJAbilityStageContext::GetHapModuleInfo()
-{
-    auto context = GetContext();
-    if (context == nullptr) {
-        HILOG_ERROR("context is null, getHapModuleInfo failed. ");
-        return nullptr;
-    }
-    return context->GetHapModuleInfo();
+std::shared_ptr<AppExecFwk::HapModuleInfo>
+CJAbilityStageContext::GetHapModuleInfo() {
+  auto context = GetContext();
+  if (context == nullptr) {
+    HILOG_ERROR("context is null, getHapModuleInfo failed. ");
+    return nullptr;
+  }
+  return context->GetHapModuleInfo();
 }
 
 } // namespace Platform

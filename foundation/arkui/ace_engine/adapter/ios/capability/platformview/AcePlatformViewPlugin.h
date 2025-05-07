@@ -18,23 +18,25 @@
 
 #import <Foundation/Foundation.h>
 
+#import "AcePlatformView.h"
+#import "AcePlatformViewDelegate.h"
 #import "AceResourcePlugin.h"
 #import "IAceOnCallResourceMethod.h"
-#import "AcePlatformViewDelegate.h"
-#import "AcePlatformView.h"
 #import "PlatformViewFactory.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface AcePlatformViewPlugin : AceResourcePlugin
-@property (nonatomic, weak) id<AcePlatformViewDelegate> delegate;
-+ (AcePlatformViewPlugin *)createRegister:(NSString *)moudleName abilityInstanceId:(int32_t)abilityInstanceId;
+@property(nonatomic, weak) id<AcePlatformViewDelegate> delegate;
++ (AcePlatformViewPlugin *)createRegister:(NSString *)moudleName
+                        abilityInstanceId:(int32_t)abilityInstanceId;
 - (id)getObject:(NSString *)incId;
-- (int64_t)create:(NSDictionary <NSString *, NSString *> *)param;
+- (int64_t)create:(NSDictionary<NSString *, NSString *> *)param;
 - (BOOL)release:(NSString *)incId;
 - (void)releaseObject;
-+ (NSDictionary<NSString*, AcePlatformView*>*) getObjectMap;
-- (void)registerPlatformViewFactory:(NSObject<PlatformViewFactory> *)platformViewFactory;
++ (NSDictionary<NSString *, AcePlatformView *> *)getObjectMap;
+- (void)registerPlatformViewFactory:
+    (NSObject<PlatformViewFactory> *)platformViewFactory;
 @end
 
 NS_ASSUME_NONNULL_END

@@ -21,26 +21,26 @@
 
 #include <napi/native_api.h>
 
-#include "net_address.h"
 #include "base_context.h"
 #include "event_manager.h"
+#include "net_address.h"
 
 namespace OHOS::NetStack::TlsSocket {
 class TLSBindContext final : public BaseContext {
 public:
-    TLSBindContext() = delete;
-    explicit TLSBindContext(napi_env env, EventManager *manager);
+  TLSBindContext() = delete;
+  explicit TLSBindContext(napi_env env, EventManager *manager);
 
 public:
-    void ParseParams(napi_value *params, size_t paramsCount) override;
-    [[nodiscard]] int GetSocketFd() const;
+  void ParseParams(napi_value *params, size_t paramsCount) override;
+  [[nodiscard]] int GetSocketFd() const;
 
 public:
-    Socket::NetAddress address_;
-    int32_t errorNumber_ = 0;
+  Socket::NetAddress address_;
+  int32_t errorNumber_ = 0;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 } // namespace OHOS::NetStack::TlsSocket
 #endif // TLS_BIND_CONTEXT_H

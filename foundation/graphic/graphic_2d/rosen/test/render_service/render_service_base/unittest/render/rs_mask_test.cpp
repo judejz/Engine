@@ -15,8 +15,8 @@
 
 #include <securec.h>
 
-#include "gtest/gtest.h"
 #include "include/render/rs_mask.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -24,10 +24,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSMaskTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSMaskTest::SetUpTestCase() {}
@@ -40,16 +40,15 @@ void RSMaskTest::TearDown() {}
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaskTest, LifeCycle001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create RSMask by Gradient
-     */
-    Drawing::Brush brush;
-    std::shared_ptr<RSMask> mask = RSMask::CreateGradientMask(brush);
-    ASSERT_TRUE(mask != nullptr);
+HWTEST_F(RSMaskTest, LifeCycle001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create RSMask by Gradient
+   */
+  Drawing::Brush brush;
+  std::shared_ptr<RSMask> mask = RSMask::CreateGradientMask(brush);
+  ASSERT_TRUE(mask != nullptr);
 
-    ASSERT_TRUE(mask->IsGradientMask());
+  ASSERT_TRUE(mask->IsGradientMask());
 }
 
 /**
@@ -57,17 +56,16 @@ HWTEST_F(RSMaskTest, LifeCycle001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaskTest, LifeCycle002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create RSMask by Path
-     */
-    Drawing::Brush brush;
-    Drawing::Path path;
-    std::shared_ptr<RSMask> mask = RSMask::CreatePathMask(path, brush);
-    ASSERT_TRUE(mask != nullptr);
+HWTEST_F(RSMaskTest, LifeCycle002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create RSMask by Path
+   */
+  Drawing::Brush brush;
+  Drawing::Path path;
+  std::shared_ptr<RSMask> mask = RSMask::CreatePathMask(path, brush);
+  ASSERT_TRUE(mask != nullptr);
 
-    ASSERT_TRUE(mask->IsPathMask());
+  ASSERT_TRUE(mask->IsPathMask());
 }
 
 /**
@@ -75,13 +73,12 @@ HWTEST_F(RSMaskTest, LifeCycle002, TestSize.Level1)
  * @tc.desc: Verify function CreatePathMask
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaskTest, CreatePathMaskTest002, TestSize.Level1)
-{
-    Drawing::Brush brush;
-    Drawing::Pen maskPen;
-    Drawing::Path path;
-    std::shared_ptr<RSMask> mask = RSMask::CreatePathMask(path, maskPen, brush);
-    EXPECT_TRUE(mask != nullptr);
+HWTEST_F(RSMaskTest, CreatePathMaskTest002, TestSize.Level1) {
+  Drawing::Brush brush;
+  Drawing::Pen maskPen;
+  Drawing::Path path;
+  std::shared_ptr<RSMask> mask = RSMask::CreatePathMask(path, maskPen, brush);
+  EXPECT_TRUE(mask != nullptr);
 }
 
 /**
@@ -89,21 +86,21 @@ HWTEST_F(RSMaskTest, CreatePathMaskTest002, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaskTest, LifeCycle003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create RSMask by SVG
-     */
-    double x = 0.0f;
-    double y = 0.0f;
-    double scaleX = 1.0f;
-    double scaleY = 1.0f;
-    sk_sp<SkSVGDOM> svgDom = nullptr;
-    std::shared_ptr<RSMask> mask = RSMask::CreateSVGMask(x, y, scaleX, scaleY, svgDom);
-    ASSERT_TRUE(mask != nullptr);
+HWTEST_F(RSMaskTest, LifeCycle003, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create RSMask by SVG
+   */
+  double x = 0.0f;
+  double y = 0.0f;
+  double scaleX = 1.0f;
+  double scaleY = 1.0f;
+  sk_sp<SkSVGDOM> svgDom = nullptr;
+  std::shared_ptr<RSMask> mask =
+      RSMask::CreateSVGMask(x, y, scaleX, scaleY, svgDom);
+  ASSERT_TRUE(mask != nullptr);
 
-    ASSERT_TRUE(mask->IsSvgMask());
-    ASSERT_TRUE(mask->GetSvgDom() == svgDom);
+  ASSERT_TRUE(mask->IsSvgMask());
+  ASSERT_TRUE(mask->GetSvgDom() == svgDom);
 }
 
 /**
@@ -111,19 +108,18 @@ HWTEST_F(RSMaskTest, LifeCycle003, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaskTest, LifeCycle004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create RSMask by Gradient
-     */
-    Drawing::Brush brush;
-    std::shared_ptr<RSMask> mask = RSMask::CreateGradientMask(brush);
-    ASSERT_TRUE(mask != nullptr);
+HWTEST_F(RSMaskTest, LifeCycle004, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create RSMask by Gradient
+   */
+  Drawing::Brush brush;
+  std::shared_ptr<RSMask> mask = RSMask::CreateGradientMask(brush);
+  ASSERT_TRUE(mask != nullptr);
 
-    /**
-     * @tc.steps: step2. check set value
-     */
-    ASSERT_TRUE(mask->GetMaskBrush() == brush);
+  /**
+   * @tc.steps: step2. check set value
+   */
+  ASSERT_TRUE(mask->GetMaskBrush() == brush);
 }
 
 /**
@@ -131,19 +127,18 @@ HWTEST_F(RSMaskTest, LifeCycle004, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaskTest, LifeCycle005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create RSMask by Path
-     */
-    Drawing::Brush brush;
-    Drawing::Path path;
-    std::shared_ptr<RSMask> mask = RSMask::CreatePathMask(path, brush);
-    ASSERT_TRUE(mask != nullptr);
+HWTEST_F(RSMaskTest, LifeCycle005, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create RSMask by Path
+   */
+  Drawing::Brush brush;
+  Drawing::Path path;
+  std::shared_ptr<RSMask> mask = RSMask::CreatePathMask(path, brush);
+  ASSERT_TRUE(mask != nullptr);
 
-    /**
-     * @tc.steps: step2. check set value
-     */
+  /**
+   * @tc.steps: step2. check set value
+   */
 }
 
 /**
@@ -151,26 +146,26 @@ HWTEST_F(RSMaskTest, LifeCycle005, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaskTest, LifeCycle006, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create RSMask by SVG
-     */
-    double x = 0.0f;
-    double y = 0.0f;
-    double scaleX = 1.0f;
-    double scaleY = 1.0f;
-    sk_sp<SkSVGDOM> svgDom = nullptr;
-    std::shared_ptr<RSMask> mask = RSMask::CreateSVGMask(x, y, scaleX, scaleY, svgDom);
-    ASSERT_TRUE(mask != nullptr);
+HWTEST_F(RSMaskTest, LifeCycle006, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create RSMask by SVG
+   */
+  double x = 0.0f;
+  double y = 0.0f;
+  double scaleX = 1.0f;
+  double scaleY = 1.0f;
+  sk_sp<SkSVGDOM> svgDom = nullptr;
+  std::shared_ptr<RSMask> mask =
+      RSMask::CreateSVGMask(x, y, scaleX, scaleY, svgDom);
+  ASSERT_TRUE(mask != nullptr);
 
-    /**
-     * @tc.steps: step2. check set value
-     */
-    ASSERT_EQ(mask->GetSvgX(), x);
-    ASSERT_EQ(mask->GetSvgY(), y);
-    ASSERT_EQ(mask->GetScaleX(), scaleX);
-    ASSERT_EQ(mask->GetScaleY(), scaleY);
+  /**
+   * @tc.steps: step2. check set value
+   */
+  ASSERT_EQ(mask->GetSvgX(), x);
+  ASSERT_EQ(mask->GetSvgY(), y);
+  ASSERT_EQ(mask->GetScaleX(), scaleX);
+  ASSERT_EQ(mask->GetScaleY(), scaleY);
 }
 
 /**
@@ -178,33 +173,33 @@ HWTEST_F(RSMaskTest, LifeCycle006, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaskTest, LifeCycle007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create RSMask by SVG
-     */
-    double x = 0.0f;
-    double y = 0.0f;
-    double scaleX = 1.0f;
-    double scaleY = 1.0f;
-    sk_sp<SkSVGDOM> svgDom = nullptr;
-    std::shared_ptr<RSMask> mask = RSMask::CreateSVGMask(x, y, scaleX, scaleY, svgDom);
-    ASSERT_TRUE(mask != nullptr);
+HWTEST_F(RSMaskTest, LifeCycle007, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create RSMask by SVG
+   */
+  double x = 0.0f;
+  double y = 0.0f;
+  double scaleX = 1.0f;
+  double scaleY = 1.0f;
+  sk_sp<SkSVGDOM> svgDom = nullptr;
+  std::shared_ptr<RSMask> mask =
+      RSMask::CreateSVGMask(x, y, scaleX, scaleY, svgDom);
+  ASSERT_TRUE(mask != nullptr);
 
-    /**
-     * @tc.steps: step2. check set value
-     */
-    mask->SetSvgX(1.0f);
-    ASSERT_EQ(mask->GetSvgX(), 1.0f);
+  /**
+   * @tc.steps: step2. check set value
+   */
+  mask->SetSvgX(1.0f);
+  ASSERT_EQ(mask->GetSvgX(), 1.0f);
 
-    mask->SetSvgY(1.0f);
-    ASSERT_EQ(mask->GetSvgY(), 1.0f);
+  mask->SetSvgY(1.0f);
+  ASSERT_EQ(mask->GetSvgY(), 1.0f);
 
-    mask->SetScaleX(1.0f);
-    ASSERT_EQ(mask->GetScaleX(), 1.0f);
+  mask->SetScaleX(1.0f);
+  ASSERT_EQ(mask->GetScaleX(), 1.0f);
 
-    mask->SetScaleY(1.0f);
-    ASSERT_EQ(mask->GetScaleY(), 1.0f);
+  mask->SetScaleY(1.0f);
+  ASSERT_EQ(mask->GetScaleY(), 1.0f);
 }
 
 /**
@@ -212,25 +207,24 @@ HWTEST_F(RSMaskTest, LifeCycle007, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaskTest, LifeCycle008, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create RSMask by Path
-     */
-    Drawing::Brush brush;
-    Drawing::Path path;
-    std::shared_ptr<RSMask> mask = RSMask::CreatePathMask(path, brush);
-    ASSERT_TRUE(mask != nullptr);
+HWTEST_F(RSMaskTest, LifeCycle008, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create RSMask by Path
+   */
+  Drawing::Brush brush;
+  Drawing::Path path;
+  std::shared_ptr<RSMask> mask = RSMask::CreatePathMask(path, brush);
+  ASSERT_TRUE(mask != nullptr);
 
-    /**
-     * @tc.steps: step2. check set value
-     */
-    Drawing::Path path2;
-    mask->SetMaskPath(path2);
-    auto path3 = mask->GetMaskPath();
-    ASSERT_TRUE(path2.GetBounds() == path3->GetBounds());
+  /**
+   * @tc.steps: step2. check set value
+   */
+  Drawing::Path path2;
+  mask->SetMaskPath(path2);
+  auto path3 = mask->GetMaskPath();
+  ASSERT_TRUE(path2.GetBounds() == path3->GetBounds());
 
-    ASSERT_TRUE(!mask->GetSvgPicture());
+  ASSERT_TRUE(!mask->GetSvgPicture());
 }
 
 /**
@@ -238,21 +232,20 @@ HWTEST_F(RSMaskTest, LifeCycle008, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaskTest, LifeCycle009, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create RSMask by Gradient
-     */
-    Drawing::Brush brush;
-    std::shared_ptr<RSMask> mask = RSMask::CreateGradientMask(brush);
-    ASSERT_TRUE(mask != nullptr);
+HWTEST_F(RSMaskTest, LifeCycle009, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create RSMask by Gradient
+   */
+  Drawing::Brush brush;
+  std::shared_ptr<RSMask> mask = RSMask::CreateGradientMask(brush);
+  ASSERT_TRUE(mask != nullptr);
 
-    /**
-     * @tc.steps: step2. check set value
-     */
-    Drawing::Brush brush2;
-    mask->SetMaskBrush(brush2);
-    ASSERT_TRUE(mask->GetMaskBrush() == brush2);
+  /**
+   * @tc.steps: step2. check set value
+   */
+  Drawing::Brush brush2;
+  mask->SetMaskBrush(brush2);
+  ASSERT_TRUE(mask->GetMaskBrush() == brush2);
 }
 
 /**
@@ -260,16 +253,15 @@ HWTEST_F(RSMaskTest, LifeCycle009, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaskTest, LifeCycle010, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create RSMask by Path
-     */
-    Drawing::Brush brush;
-    Drawing::Pen pen;
-    Drawing::Path path;
-    std::shared_ptr<RSMask> mask = RSMask::CreatePathMask(path, pen, brush);
-    ASSERT_TRUE(mask != nullptr);
+HWTEST_F(RSMaskTest, LifeCycle010, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create RSMask by Path
+   */
+  Drawing::Brush brush;
+  Drawing::Pen pen;
+  Drawing::Path path;
+  std::shared_ptr<RSMask> mask = RSMask::CreatePathMask(path, pen, brush);
+  ASSERT_TRUE(mask != nullptr);
 }
 
 /**
@@ -277,10 +269,9 @@ HWTEST_F(RSMaskTest, LifeCycle010, TestSize.Level1)
  * @tc.desc: Verify function GetMaskPath
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaskTest, GetMaskPathTest001, TestSize.Level1)
-{
-    auto mask = std::make_shared<RSMask>();
-    EXPECT_TRUE(mask->GetMaskPath() != nullptr);
+HWTEST_F(RSMaskTest, GetMaskPathTest001, TestSize.Level1) {
+  auto mask = std::make_shared<RSMask>();
+  EXPECT_TRUE(mask->GetMaskPath() != nullptr);
 }
 
 /**
@@ -288,12 +279,11 @@ HWTEST_F(RSMaskTest, GetMaskPathTest001, TestSize.Level1)
  * @tc.desc: Verify function SetMaskPen
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaskTest, SetMaskPenTest001, TestSize.Level1)
-{
-    auto mask = std::make_shared<RSMask>();
-    Drawing::Pen pen;
-    mask->SetMaskPen(pen);
-    EXPECT_EQ(mask->GetMaskPen(), pen);
+HWTEST_F(RSMaskTest, SetMaskPenTest001, TestSize.Level1) {
+  auto mask = std::make_shared<RSMask>();
+  Drawing::Pen pen;
+  mask->SetMaskPen(pen);
+  EXPECT_EQ(mask->GetMaskPen(), pen);
 }
 
 /**
@@ -301,10 +291,9 @@ HWTEST_F(RSMaskTest, SetMaskPenTest001, TestSize.Level1)
  * @tc.desc: Verify function GetMaskPen
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaskTest, GetMaskPenTest001, TestSize.Level1)
-{
-    auto mask = std::make_shared<RSMask>();
-    EXPECT_EQ(mask->GetMaskPen().GetPathEffect(), nullptr);
+HWTEST_F(RSMaskTest, GetMaskPenTest001, TestSize.Level1) {
+  auto mask = std::make_shared<RSMask>();
+  EXPECT_EQ(mask->GetMaskPen().GetPathEffect(), nullptr);
 }
 
 /**
@@ -312,10 +301,9 @@ HWTEST_F(RSMaskTest, GetMaskPenTest001, TestSize.Level1)
  * @tc.desc: Verify function GetSvgDom
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaskTest, GetSvgDomTest001, TestSize.Level1)
-{
-    auto mask = std::make_shared<RSMask>();
-    EXPECT_TRUE(mask->GetSvgDom() == nullptr);
+HWTEST_F(RSMaskTest, GetSvgDomTest001, TestSize.Level1) {
+  auto mask = std::make_shared<RSMask>();
+  EXPECT_TRUE(mask->GetSvgDom() == nullptr);
 }
 
 /**
@@ -323,10 +311,9 @@ HWTEST_F(RSMaskTest, GetSvgDomTest001, TestSize.Level1)
  * @tc.desc: Verify function GetSvgPicture
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaskTest, GetSvgPictureTest001, TestSize.Level1)
-{
-    auto mask = std::make_shared<RSMask>();
-    EXPECT_TRUE(mask->GetSvgPicture() == nullptr);
+HWTEST_F(RSMaskTest, GetSvgPictureTest001, TestSize.Level1) {
+  auto mask = std::make_shared<RSMask>();
+  EXPECT_TRUE(mask->GetSvgPicture() == nullptr);
 }
 
 /**
@@ -334,11 +321,10 @@ HWTEST_F(RSMaskTest, GetSvgPictureTest001, TestSize.Level1)
  * @tc.desc: Verify function Marshalling
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaskTest, MarshallingTest001, TestSize.Level1)
-{
-    Parcel parcel;
-    auto mask = std::make_shared<RSMask>();
-    EXPECT_TRUE(mask->Marshalling(parcel));
+HWTEST_F(RSMaskTest, MarshallingTest001, TestSize.Level1) {
+  Parcel parcel;
+  auto mask = std::make_shared<RSMask>();
+  EXPECT_TRUE(mask->Marshalling(parcel));
 }
 
 /**
@@ -346,11 +332,10 @@ HWTEST_F(RSMaskTest, MarshallingTest001, TestSize.Level1)
  * @tc.desc: Verify function MarshallingPathAndBrush
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaskTest, MarshallingPathAndBrushTest001, TestSize.Level1)
-{
-    Parcel parcel;
-    auto mask = std::make_shared<RSMask>();
-    EXPECT_TRUE(mask->MarshallingPathAndBrush(parcel));
+HWTEST_F(RSMaskTest, MarshallingPathAndBrushTest001, TestSize.Level1) {
+  Parcel parcel;
+  auto mask = std::make_shared<RSMask>();
+  EXPECT_TRUE(mask->MarshallingPathAndBrush(parcel));
 }
 
 /**
@@ -358,32 +343,32 @@ HWTEST_F(RSMaskTest, MarshallingPathAndBrushTest001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaskTest, MarshlingandUnMarshling001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create RSMask by Gradient
-     */
-    Drawing::Brush brush;
-    std::shared_ptr<RSMask> mask = RSMask::CreateGradientMask(brush);
-    ASSERT_TRUE(mask != nullptr);
-    Parcel parcel;
-    char* buffer = static_cast<char*>(malloc(parcel.GetMaxCapacity()));
-    auto bufferSize = parcel.GetMaxCapacity();
-    memset_s(buffer, parcel.GetMaxCapacity(), 0, parcel.GetMaxCapacity());
-    ASSERT_TRUE(parcel.WriteUnpadBuffer(buffer, parcel.GetMaxCapacity()));
-    bool ret = false;
-    parcel.SkipBytes(bufferSize);
-    while (!ret) {
-        size_t position = parcel.GetWritePosition();
-        ret = mask->Marshalling(parcel) && (RSMask::Unmarshalling(parcel) != nullptr);
-        parcel.SetMaxCapacity(parcel.GetMaxCapacity() + 1);
-        if (!ret) {
-            parcel.RewindWrite(position);
-            parcel.RewindRead(bufferSize);
-        }
+HWTEST_F(RSMaskTest, MarshlingandUnMarshling001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create RSMask by Gradient
+   */
+  Drawing::Brush brush;
+  std::shared_ptr<RSMask> mask = RSMask::CreateGradientMask(brush);
+  ASSERT_TRUE(mask != nullptr);
+  Parcel parcel;
+  char *buffer = static_cast<char *>(malloc(parcel.GetMaxCapacity()));
+  auto bufferSize = parcel.GetMaxCapacity();
+  memset_s(buffer, parcel.GetMaxCapacity(), 0, parcel.GetMaxCapacity());
+  ASSERT_TRUE(parcel.WriteUnpadBuffer(buffer, parcel.GetMaxCapacity()));
+  bool ret = false;
+  parcel.SkipBytes(bufferSize);
+  while (!ret) {
+    size_t position = parcel.GetWritePosition();
+    ret =
+        mask->Marshalling(parcel) && (RSMask::Unmarshalling(parcel) != nullptr);
+    parcel.SetMaxCapacity(parcel.GetMaxCapacity() + 1);
+    if (!ret) {
+      parcel.RewindWrite(position);
+      parcel.RewindRead(bufferSize);
     }
-    free(buffer);
-    ASSERT_TRUE(ret);
+  }
+  free(buffer);
+  ASSERT_TRUE(ret);
 }
 
 /**
@@ -391,18 +376,17 @@ HWTEST_F(RSMaskTest, MarshlingandUnMarshling001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC`
  */
-HWTEST_F(RSMaskTest, CreatePixelMapMask001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create RSMask by PixelMap
-     */
-    std::shared_ptr<Media::PixelMap> pixelmap = nullptr;
-    std::shared_ptr<RSMask> mask = RSMask::CreatePixelMapMask(pixelmap);
-    ASSERT_TRUE(mask != nullptr);
-    mask->SetPixelMap(pixelmap);
-    ASSERT_TRUE(mask->GetImage() == nullptr);
-    EXPECT_EQ(mask->GetPixelMap(), nullptr);
-    ASSERT_TRUE(mask->IsPixelMapMask());
+HWTEST_F(RSMaskTest, CreatePixelMapMask001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create RSMask by PixelMap
+   */
+  std::shared_ptr<Media::PixelMap> pixelmap = nullptr;
+  std::shared_ptr<RSMask> mask = RSMask::CreatePixelMapMask(pixelmap);
+  ASSERT_TRUE(mask != nullptr);
+  mask->SetPixelMap(pixelmap);
+  ASSERT_TRUE(mask->GetImage() == nullptr);
+  EXPECT_EQ(mask->GetPixelMap(), nullptr);
+  ASSERT_TRUE(mask->IsPixelMapMask());
 }
 
 /**
@@ -410,15 +394,14 @@ HWTEST_F(RSMaskTest, CreatePixelMapMask001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSMaskTest, CreatePixelMapMask002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create RSMask by PixelMap
-     */
-    Drawing::Brush brush;
-    std::shared_ptr<RSMask> mask = RSMask::CreateGradientMask(brush);
-    ASSERT_TRUE(mask != nullptr);
-    ASSERT_TRUE(mask->IsPixelMapMask() == false);
+HWTEST_F(RSMaskTest, CreatePixelMapMask002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create RSMask by PixelMap
+   */
+  Drawing::Brush brush;
+  std::shared_ptr<RSMask> mask = RSMask::CreateGradientMask(brush);
+  ASSERT_TRUE(mask != nullptr);
+  ASSERT_TRUE(mask->IsPixelMapMask() == false);
 }
 
 /**
@@ -427,10 +410,9 @@ HWTEST_F(RSMaskTest, CreatePixelMapMask002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issuesI9MO9U
  */
-HWTEST_F(RSMaskTest, GetPixelMapTest, TestSize.Level1)
-{
-    Drawing::Brush brush;
-    std::shared_ptr<RSMask> mask = RSMask::CreateGradientMask(brush);
-    ASSERT_EQ(mask->GetPixelMap(), nullptr);
+HWTEST_F(RSMaskTest, GetPixelMapTest, TestSize.Level1) {
+  Drawing::Brush brush;
+  std::shared_ptr<RSMask> mask = RSMask::CreateGradientMask(brush);
+  ASSERT_EQ(mask->GetPixelMap(), nullptr);
 }
 } // namespace OHOS::Rosen

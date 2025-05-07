@@ -21,35 +21,29 @@
 namespace OHOS::Ace {
 
 class RenderSvgPath : public RenderSvgBase {
-    DECLARE_ACE_TYPE(RenderSvgPath, RenderSvgBase);
+  DECLARE_ACE_TYPE(RenderSvgPath, RenderSvgBase);
 
 public:
-    using SvgPath = std::vector<std::pair<std::string, std::vector<double>>>;
+  using SvgPath = std::vector<std::pair<std::string, std::vector<double>>>;
 
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    bool PrepareSelfAnimation(const RefPtr<SvgAnimate>& svgAnimate) override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  bool PrepareSelfAnimation(const RefPtr<SvgAnimate> &svgAnimate) override;
 
-    void SetWeight(float weight)
-    {
-        weight_ = weight;
-    }
+  void SetWeight(float weight) { weight_ = weight; }
 
-    const std::string& GetD() const
-    {
-        return d_;
-    }
+  const std::string &GetD() const { return d_; }
 
 protected:
-    std::string d_;
-    float weight_ = 0.0f;
-    std::vector<std::string> paths_;
-    bool isBy_ = false;
+  std::string d_;
+  float weight_ = 0.0f;
+  std::vector<std::string> paths_;
+  bool isBy_ = false;
 
 private:
-    void PrepareAnimations(const RefPtr<Component>& component);
+  void PrepareAnimations(const RefPtr<Component> &component);
 };
 
 } // namespace OHOS::Ace

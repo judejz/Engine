@@ -27,19 +27,19 @@ namespace Rosen {
 namespace Drawing {
 class SkiaHelper {
 public:
-    static std::shared_ptr<Data> FlattenableSerialize(const SkFlattenable* flattenable);
+  static std::shared_ptr<Data>
+  FlattenableSerialize(const SkFlattenable *flattenable);
 
-    template <typename T>
-    static sk_sp<T> FlattenableDeserialize(std::shared_ptr<Data> data)
-    {
-        if (data == nullptr) {
-            LOGD("SkiaHelper::FlattenableDeserialize, data is nullptr!");
-            return nullptr;
-        }
-
-        SkReadBuffer reader(data->GetData(), data->GetSize());
-        return reader.readFlattenable<T>();
+  template <typename T>
+  static sk_sp<T> FlattenableDeserialize(std::shared_ptr<Data> data) {
+    if (data == nullptr) {
+      LOGD("SkiaHelper::FlattenableDeserialize, data is nullptr!");
+      return nullptr;
     }
+
+    SkReadBuffer reader(data->GetData(), data->GetSize());
+    return reader.readFlattenable<T>();
+  }
 };
 } // namespace Drawing
 } // namespace Rosen

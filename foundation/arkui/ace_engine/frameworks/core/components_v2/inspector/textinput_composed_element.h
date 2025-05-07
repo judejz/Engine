@@ -24,37 +24,38 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT TextInputComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(TextInputComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(TextInputComposedElement, InspectorComposedElement)
 
 public:
-    explicit TextInputComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~TextInputComposedElement() override = default;
+  explicit TextInputComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~TextInputComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return TextFieldElement::TypeId();
-    }
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  AceType::IdType GetTargetTypeId() const override {
+    return TextFieldElement::TypeId();
+  }
 
-    std::string GetPlaceholder() const;
-    std::string GetText() const;
-    std::string GetTextinputType() const;
-    std::string GetPlaceholderColor() const;
-    std::string GetPlaceholderFont() const;
-    std::string GetEnterKeyType() const;
-    std::string GetCaretColor() const;
-    std::string GetTextInputFontColor() const;
-    std::string GetTextInputFontSize() const;
-    std::string GetTextInputFontStyle() const;
-    std::string GetTextInputFontWeight() const;
-    std::string GetTextInputFontFamily() const;
-    std::string GetTextMaxLength() const;
-    std::string GetTextInputFilter() const;
+  std::string GetPlaceholder() const;
+  std::string GetText() const;
+  std::string GetTextinputType() const;
+  std::string GetPlaceholderColor() const;
+  std::string GetPlaceholderFont() const;
+  std::string GetEnterKeyType() const;
+  std::string GetCaretColor() const;
+  std::string GetTextInputFontColor() const;
+  std::string GetTextInputFontSize() const;
+  std::string GetTextInputFontStyle() const;
+  std::string GetTextInputFontWeight() const;
+  std::string GetTextInputFontFamily() const;
+  std::string GetTextMaxLength() const;
+  std::string GetTextInputFilter() const;
 
 private:
-    RefPtr<RenderTextField> GetRenderTextField() const;
-    std::string ConvertFontFamily(const std::vector<std::string>& fontFamily) const;
+  RefPtr<RenderTextField> GetRenderTextField() const;
+  std::string
+  ConvertFontFamily(const std::vector<std::string> &fontFamily) const;
 };
 
 } // namespace OHOS::Ace::V2

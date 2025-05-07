@@ -19,73 +19,75 @@
 #include "core/components/picker/picker_time_component.h"
 
 namespace OHOS::Ace::Framework {
-void TimePickerModelImpl::CreateTimePicker(RefPtr<PickerTheme> pickerTheme, bool hasSecond)
-{
-    auto timePicker = AceType::MakeRefPtr<PickerTimeComponent>();
-    ViewStackProcessor::GetInstance()->ClaimElementId(timePicker);
+void TimePickerModelImpl::CreateTimePicker(RefPtr<PickerTheme> pickerTheme,
+                                           bool hasSecond) {
+  auto timePicker = AceType::MakeRefPtr<PickerTimeComponent>();
+  ViewStackProcessor::GetInstance()->ClaimElementId(timePicker);
 
-    timePicker->SetIsDialog(false);
-    timePicker->SetHasButtons(false);
-    timePicker->SetTheme(pickerTheme);
-    ViewStackProcessor::GetInstance()->Push(timePicker);
+  timePicker->SetIsDialog(false);
+  timePicker->SetHasButtons(false);
+  timePicker->SetTheme(pickerTheme);
+  ViewStackProcessor::GetInstance()->Push(timePicker);
 }
 
-void TimePickerModelImpl::SetHour24(bool isUseMilitaryTime)
-{
-    JSViewSetProperty(&PickerTimeComponent::SetHour24, isUseMilitaryTime);
+void TimePickerModelImpl::SetHour24(bool isUseMilitaryTime) {
+  JSViewSetProperty(&PickerTimeComponent::SetHour24, isUseMilitaryTime);
 }
 
-void TimePickerModelImpl::SetSelectedTime(const PickerTime& value)
-{
-    JSViewSetProperty(&PickerTimeComponent::SetSelectedTime, value);
+void TimePickerModelImpl::SetSelectedTime(const PickerTime &value) {
+  JSViewSetProperty(&PickerTimeComponent::SetSelectedTime, value);
 }
 
-void TimePickerModelImpl::SetOnChange(ChangeEvent&& onChange)
-{
-    auto datePicker = EventMarker([func = std::move(onChange)](const BaseEventInfo* info) { func(info); });
-    JSViewSetProperty(&PickerBaseComponent::SetOnChange, std::move(datePicker));
+void TimePickerModelImpl::SetOnChange(ChangeEvent &&onChange) {
+  auto datePicker = EventMarker(
+      [func = std::move(onChange)](const BaseEventInfo *info) { func(info); });
+  JSViewSetProperty(&PickerBaseComponent::SetOnChange, std::move(datePicker));
 }
 
-void TimePickerModelImpl::SetBackgroundColor(const Color& color)
-{
-    auto pickerBase = AceType::DynamicCast<PickerBaseComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (!pickerBase) {
-        LOGE("PickerBaseComponent is null");
-        return;
-    }
+void TimePickerModelImpl::SetBackgroundColor(const Color &color) {
+  auto pickerBase = AceType::DynamicCast<PickerBaseComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (!pickerBase) {
+    LOGE("PickerBaseComponent is null");
+    return;
+  }
 
-    pickerBase->SetHasBackgroundColor(true);
+  pickerBase->SetHasBackgroundColor(true);
 }
 
-void TimePickerDialogModelImpl::SetTimePickerDialogShow(PickerDialogInfo& pickerDialog,
-    NG::TimePickerSettingData& settingData, std::function<void()>&& onCancel,
-    std::function<void(const std::string&)>&& onAccept, std::function<void(const std::string&)>&& onChange,
-    TimePickerDialogEvent& timePickerDialogEvent, const std::vector<ButtonInfo>& buttonInfos)
-{
-    RefPtr<Component> component;
-    auto timePicker = AceType::MakeRefPtr<PickerTimeComponent>();
-    bool isUseMilitaryTime = pickerDialog.isUseMilitaryTime;
-    if (pickerDialog.isSelectedTime == true) {
-        timePicker->SetSelectedTime(pickerDialog.pickerTime);
-    }
-    timePicker->SetIsDialog(true);
-    timePicker->SetIsCreateDialogComponent(true);
-    timePicker->SetHour24(isUseMilitaryTime);
-    component = timePicker;
+void TimePickerDialogModelImpl::SetTimePickerDialogShow(
+    PickerDialogInfo &pickerDialog, NG::TimePickerSettingData &settingData,
+    std::function<void()> &&onCancel,
+    std::function<void(const std::string &)> &&onAccept,
+    std::function<void(const std::string &)> &&onChange,
+    TimePickerDialogEvent &timePickerDialogEvent,
+    const std::vector<ButtonInfo> &buttonInfos) {
+  RefPtr<Component> component;
+  auto timePicker = AceType::MakeRefPtr<PickerTimeComponent>();
+  bool isUseMilitaryTime = pickerDialog.isUseMilitaryTime;
+  if (pickerDialog.isSelectedTime == true) {
+    timePicker->SetSelectedTime(pickerDialog.pickerTime);
+  }
+  timePicker->SetIsDialog(true);
+  timePicker->SetIsCreateDialogComponent(true);
+  timePicker->SetHour24(isUseMilitaryTime);
+  component = timePicker;
 
-    auto datePicker = AceType::DynamicCast<PickerBaseComponent>(component);
-    DialogProperties properties {};
-    properties.alignment = Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN) ? DialogAlignment::CENTER
-                                                                                          : DialogAlignment::DEFAULT;
-    properties.customComponent = datePicker;
-    properties.customStyle = true;
-    auto acceptId = EventMarker(std::move(onAccept));
-    datePicker->SetDialogAcceptEvent(acceptId);
-    auto cancelId = EventMarker(std::move(onCancel));
-    datePicker->SetDialogCancelEvent(cancelId);
-    auto changeId = EventMarker(std::move(onChange));
-    datePicker->SetDialogChangeEvent(changeId);
-    datePicker->SetDialogName("TimePickerDialog");
-    datePicker->OpenDialog(properties);
+  auto datePicker = AceType::DynamicCast<PickerBaseComponent>(component);
+  DialogProperties properties{};
+  properties.alignment =
+      Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN)
+          ? DialogAlignment::CENTER
+          : DialogAlignment::DEFAULT;
+  properties.customComponent = datePicker;
+  properties.customStyle = true;
+  auto acceptId = EventMarker(std::move(onAccept));
+  datePicker->SetDialogAcceptEvent(acceptId);
+  auto cancelId = EventMarker(std::move(onCancel));
+  datePicker->SetDialogCancelEvent(cancelId);
+  auto changeId = EventMarker(std::move(onChange));
+  datePicker->SetDialogChangeEvent(changeId);
+  datePicker->SetDialogName("TimePickerDialog");
+  datePicker->OpenDialog(properties);
 }
 } // namespace OHOS::Ace::Framework

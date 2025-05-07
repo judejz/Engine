@@ -19,9 +19,8 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> PopupComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<PopupElement>(GetId());
+RefPtr<Element> PopupComponent::CreateElement() {
+  return AceType::MakeRefPtr<PopupElement>(GetId());
 }
 
 } // namespace OHOS::Ace

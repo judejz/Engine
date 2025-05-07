@@ -23,45 +23,41 @@
 
 namespace OHOS::Ace {
 class ACE_EXPORT ThemeManager : public AceType {
-    DECLARE_ACE_TYPE(ThemeManager, AceType);
+  DECLARE_ACE_TYPE(ThemeManager, AceType);
 
 public:
-    ThemeManager() = default;
-    ~ThemeManager() override = default;
+  ThemeManager() = default;
+  ~ThemeManager() override = default;
 
-    virtual void InitResource(const ResourceInfo& resourceInfo) {}
+  virtual void InitResource(const ResourceInfo &resourceInfo) {}
 
-    virtual void UpdateConfig(const ResourceConfiguration& config) {}
+  virtual void UpdateConfig(const ResourceConfiguration &config) {}
 
-    virtual void LoadSystemTheme(int32_t themeId) {}
+  virtual void LoadSystemTheme(int32_t themeId) {}
 
-    virtual void ParseSystemTheme() {}
+  virtual void ParseSystemTheme() {}
 
-    virtual void LoadCustomTheme(const RefPtr<AssetManager>& assetManager) {}
+  virtual void LoadCustomTheme(const RefPtr<AssetManager> &assetManager) {}
 
-    virtual void SetColorScheme(ColorScheme colorScheme) {}
+  virtual void SetColorScheme(ColorScheme colorScheme) {}
 
-    virtual Color GetBackgroundColor() const = 0;
+  virtual Color GetBackgroundColor() const = 0;
 
-    virtual RefPtr<ThemeConstants> GetThemeConstants(
-        const std::string& bundleName, const std::string& moduleName) const = 0;
+  virtual RefPtr<ThemeConstants>
+  GetThemeConstants(const std::string &bundleName,
+                    const std::string &moduleName) const = 0;
 
-    virtual RefPtr<ThemeConstants> GetThemeConstants() const = 0;
+  virtual RefPtr<ThemeConstants> GetThemeConstants() const = 0;
 
-    virtual RefPtr<Theme> GetTheme(ThemeType type) = 0;
+  virtual RefPtr<Theme> GetTheme(ThemeType type) = 0;
 
-    virtual void LoadResourceThemes() {}
+  virtual void LoadResourceThemes() {}
 
-    template<typename T>
-    RefPtr<T> GetTheme()
-    {
-        return AceType::DynamicCast<T>(GetTheme(T::TypeId()));
-    }
+  template <typename T> RefPtr<T> GetTheme() {
+    return AceType::DynamicCast<T>(GetTheme(T::TypeId()));
+  }
 
-    virtual uint32_t GetResourceLimitKeys() const
-    {
-        return 0;
-    }
+  virtual uint32_t GetResourceLimitKeys() const { return 0; }
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_THEME_THEME_MANAGER_H

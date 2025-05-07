@@ -17,38 +17,33 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-uint8_t *AVMemoryInnerMock::GetAddr() const
-{
-    if (memory_ != nullptr) {
-        return memory_->GetBase();
-    }
-    return nullptr;
+uint8_t *AVMemoryInnerMock::GetAddr() const {
+  if (memory_ != nullptr) {
+    return memory_->GetBase();
+  }
+  return nullptr;
 }
 
-int32_t AVMemoryInnerMock::GetSize() const
-{
-    if (memory_ != nullptr) {
-        return memory_->GetSize();
-    }
-    return -1;
+int32_t AVMemoryInnerMock::GetSize() const {
+  if (memory_ != nullptr) {
+    return memory_->GetSize();
+  }
+  return -1;
 }
 
-uint32_t AVMemoryInnerMock::GetFlags() const
-{
-    if (memory_ != nullptr) {
-        return memory_->GetFlags();
-    }
-    return 0;
+uint32_t AVMemoryInnerMock::GetFlags() const {
+  if (memory_ != nullptr) {
+    return memory_->GetFlags();
+  }
+  return 0;
 }
-int32_t AVMemoryInnerMock::Destory()
-{
-    memory_ = nullptr;
-    return AV_ERR_OK;
+int32_t AVMemoryInnerMock::Destory() {
+  memory_ = nullptr;
+  return AV_ERR_OK;
 }
 
-std::shared_ptr<AVSharedMemory> AVMemoryInnerMock::GetAVMemory()
-{
-    return memory_;
+std::shared_ptr<AVSharedMemory> AVMemoryInnerMock::GetAVMemory() {
+  return memory_;
 }
-}  // namespace MediaAVCodec
-}  // namespace OHOS
+} // namespace MediaAVCodec
+} // namespace OHOS

@@ -25,239 +25,246 @@ namespace OHOS::Ace::NG {
 namespace {
 constexpr int32_t SCROLL_FROM_BAR = 6; // Source type of scroll.
 
-bool CheckScrollable(const RefPtr<Pattern>& pattern)
-{
-    return AceType::InstanceOf<ScrollablePattern>(pattern);
+bool CheckScrollable(const RefPtr<Pattern> &pattern) {
+  return AceType::InstanceOf<ScrollablePattern>(pattern);
 }
 
-float GetScrollableNodeDistance(RefPtr<Pattern> pattern)
-{
-    auto scrollablePattern = AceType::DynamicCast<ScrollablePattern>(pattern);
-    CHECK_NULL_RETURN(scrollablePattern, 0.0f);
-    return scrollablePattern->GetScrollableDistance();
+float GetScrollableNodeDistance(RefPtr<Pattern> pattern) {
+  auto scrollablePattern = AceType::DynamicCast<ScrollablePattern>(pattern);
+  CHECK_NULL_RETURN(scrollablePattern, 0.0f);
+  return scrollablePattern->GetScrollableDistance();
 }
 
-float GetScrollableNodeOffset(RefPtr<Pattern> pattern)
-{
-    auto scrollablePattern = AceType::DynamicCast<ScrollablePattern>(pattern);
-    CHECK_NULL_RETURN(scrollablePattern, 0.0f);
-    return scrollablePattern->GetBarOffset();
+float GetScrollableNodeOffset(RefPtr<Pattern> pattern) {
+  auto scrollablePattern = AceType::DynamicCast<ScrollablePattern>(pattern);
+  CHECK_NULL_RETURN(scrollablePattern, 0.0f);
+  return scrollablePattern->GetBarOffset();
 }
 
-double GetScrollBarOutBoundaryExtent(RefPtr<Pattern> pattern)
-{
-    auto scrollPattern = AceType::DynamicCast<ScrollablePattern>(pattern);
-    CHECK_NULL_RETURN(scrollPattern, 0.0f);
-    return scrollPattern->GetScrollBarOutBoundaryExtent();
+double GetScrollBarOutBoundaryExtent(RefPtr<Pattern> pattern) {
+  auto scrollPattern = AceType::DynamicCast<ScrollablePattern>(pattern);
+  CHECK_NULL_RETURN(scrollPattern, 0.0f);
+  return scrollPattern->GetScrollBarOutBoundaryExtent();
 }
 } // namespace
 
-void ScrollBarProxy::RegisterScrollableNode(const ScrollableNodeInfo& scrollableNode)
-{
-    if (std::find(scrollableNodes_.begin(), scrollableNodes_.end(), scrollableNode) != scrollableNodes_.end()) {
-        return;
-    }
-    scrollableNodes_.emplace_back(scrollableNode);
+void ScrollBarProxy::RegisterScrollableNode(
+    const ScrollableNodeInfo &scrollableNode) {
+  if (std::find(scrollableNodes_.begin(), scrollableNodes_.end(),
+                scrollableNode) != scrollableNodes_.end()) {
+    return;
+  }
+  scrollableNodes_.emplace_back(scrollableNode);
 }
 
-void ScrollBarProxy::RegisterScrollBar(const WeakPtr<ScrollBarPattern>& scrollBar)
-{
-    if (std::find(scrollBars_.begin(), scrollBars_.end(), scrollBar) != scrollBars_.end()) {
-        return;
-    }
-    scrollBars_.emplace_back(scrollBar);
+void ScrollBarProxy::RegisterScrollBar(
+    const WeakPtr<ScrollBarPattern> &scrollBar) {
+  if (std::find(scrollBars_.begin(), scrollBars_.end(), scrollBar) !=
+      scrollBars_.end()) {
+    return;
+  }
+  scrollBars_.emplace_back(scrollBar);
 }
 
-void ScrollBarProxy::UnRegisterScrollableNode(const WeakPtr<ScrollablePattern>& scrollableNode)
-{
-    auto iter = std::find_if(scrollableNodes_.begin(), scrollableNodes_.end(),
-        [&scrollableNode](const ScrollableNodeInfo& info) { return scrollableNode == info.scrollableNode; });
-    if (iter != scrollableNodes_.end()) {
-        scrollableNodes_.erase(iter);
-    }
+void ScrollBarProxy::UnRegisterScrollableNode(
+    const WeakPtr<ScrollablePattern> &scrollableNode) {
+  auto iter = std::find_if(scrollableNodes_.begin(), scrollableNodes_.end(),
+                           [&scrollableNode](const ScrollableNodeInfo &info) {
+                             return scrollableNode == info.scrollableNode;
+                           });
+  if (iter != scrollableNodes_.end()) {
+    scrollableNodes_.erase(iter);
+  }
 }
 
-void ScrollBarProxy::UnRegisterScrollBar(const WeakPtr<ScrollBarPattern>& scrollBar)
-{
-    auto iter = std::find(scrollBars_.begin(), scrollBars_.end(), scrollBar);
-    if (iter != scrollBars_.end()) {
-        scrollBars_.erase(iter);
-    }
+void ScrollBarProxy::UnRegisterScrollBar(
+    const WeakPtr<ScrollBarPattern> &scrollBar) {
+  auto iter = std::find(scrollBars_.begin(), scrollBars_.end(), scrollBar);
+  if (iter != scrollBars_.end()) {
+    scrollBars_.erase(iter);
+  }
 }
 
 void ScrollBarProxy::NotifyScrollableNode(
-    float distance, int32_t source, const WeakPtr<ScrollBarPattern>& weakScrollBar) const
-{
+    float distance, int32_t source,
+    const WeakPtr<ScrollBarPattern> &weakScrollBar) const {
+  auto scrollBar = weakScrollBar.Upgrade();
+  CHECK_NULL_VOID(scrollBar);
+  float barScrollableDistance = scrollBar->GetScrollableDistance();
+
+  for (const auto &node : scrollableNodes_) {
+    if (node.onPositionChanged == nullptr) {
+      continue;
+    }
+    auto scrollable = node.scrollableNode.Upgrade();
+    if (!scrollable || !CheckScrollable(scrollable)) {
+      continue;
+    }
+    float value = CalcPatternOffset(GetScrollableNodeDistance(scrollable),
+                                    barScrollableDistance, distance);
+    node.onPositionChanged(value, source);
+    if (node.scrollbarFRcallback) {
+      node.scrollbarFRcallback(0, SceneStatus::RUNNING);
+    }
+  }
+}
+
+void ScrollBarProxy::NotifyScrollBarNode(float distance, int32_t source) const {
+  for (const auto &node : scrollableNodes_) {
+    if (node.onPositionChanged == nullptr) {
+      continue;
+    }
+    auto scrollable = node.scrollableNode.Upgrade();
+    if (!scrollable || !CheckScrollable(scrollable)) {
+      continue;
+    }
+    node.onPositionChanged(distance, source);
+    if (node.scrollbarFRcallback) {
+      node.scrollbarFRcallback(0, SceneStatus::RUNNING);
+    }
+  }
+}
+
+void ScrollBarProxy::NotifyScrollStart() const {
+  for (const auto &node : scrollableNodes_) {
+    if (node.scrollStartCallback == nullptr) {
+      continue;
+    }
+    node.scrollStartCallback(0, SCROLL_FROM_BAR);
+    if (node.scrollbarFRcallback) {
+      node.scrollbarFRcallback(0, SceneStatus::RUNNING);
+    }
+  }
+}
+
+void ScrollBarProxy::NotifyScrollStop() const {
+  for (const auto &node : scrollableNodes_) {
+    if (node.scrollEndCallback == nullptr) {
+      continue;
+    }
+    node.scrollEndCallback();
+    if (node.scrollbarFRcallback) {
+      node.scrollbarFRcallback(0, SceneStatus::RUNNING);
+    }
+  }
+}
+
+void ScrollBarProxy::NotifyScrollBar(
+    const WeakPtr<ScrollablePattern> &weakScrollableNode) const {
+  auto scrollable = weakScrollableNode.Upgrade();
+  if (!scrollable || !CheckScrollable(scrollable)) {
+    return;
+  }
+
+  float controlDistance = GetScrollableNodeDistance(scrollable);
+  float scrollableNodeOffset =
+      -GetScrollableNodeOffset(scrollable); // scroll bar direction is reverse
+  double scrollBarOutBoundaryDistance =
+      GetScrollBarOutBoundaryExtent(scrollable);
+  for (const auto &weakScrollBar : scrollBars_) {
     auto scrollBar = weakScrollBar.Upgrade();
-    CHECK_NULL_VOID(scrollBar);
-    float barScrollableDistance  = scrollBar->GetScrollableDistance();
-
-    for (const auto& node : scrollableNodes_) {
-        if (node.onPositionChanged == nullptr) {
-            continue;
-        }
-        auto scrollable = node.scrollableNode.Upgrade();
-        if (!scrollable || !CheckScrollable(scrollable)) {
-            continue;
-        }
-        float value = CalcPatternOffset(GetScrollableNodeDistance(scrollable), barScrollableDistance, distance);
-        node.onPositionChanged(value, source);
-        if (node.scrollbarFRcallback) {
-            node.scrollbarFRcallback(0, SceneStatus::RUNNING);
-        }
-    }
-}
-
-void ScrollBarProxy::NotifyScrollBarNode(float distance, int32_t source) const
-{
-    for (const auto& node : scrollableNodes_) {
-        if (node.onPositionChanged == nullptr) {
-            continue;
-        }
-        auto scrollable = node.scrollableNode.Upgrade();
-        if (!scrollable || !CheckScrollable(scrollable)) {
-            continue;
-        }
-        node.onPositionChanged(distance, source);
-        if (node.scrollbarFRcallback) {
-            node.scrollbarFRcallback(0, SceneStatus::RUNNING);
-        }
-    }
-}
-
-void ScrollBarProxy::NotifyScrollStart() const
-{
-    for (const auto& node : scrollableNodes_) {
-        if (node.scrollStartCallback == nullptr) {
-            continue;
-        }
-        node.scrollStartCallback(0, SCROLL_FROM_BAR);
-        if (node.scrollbarFRcallback) {
-            node.scrollbarFRcallback(0, SceneStatus::RUNNING);
-        }
-    }
-}
-
-void ScrollBarProxy::NotifyScrollStop() const
-{
-    for (const auto& node : scrollableNodes_) {
-        if (node.scrollEndCallback == nullptr) {
-            continue;
-        }
-        node.scrollEndCallback();
-        if (node.scrollbarFRcallback) {
-            node.scrollbarFRcallback(0, SceneStatus::RUNNING);
-        }
-    }
-}
-
-void ScrollBarProxy::NotifyScrollBar(const WeakPtr<ScrollablePattern>& weakScrollableNode) const
-{
-    auto scrollable = weakScrollableNode.Upgrade();
-    if (!scrollable || !CheckScrollable(scrollable)) {
-        return;
+    if (!scrollBar) {
+      continue;
     }
 
-    float controlDistance = GetScrollableNodeDistance(scrollable);
-    float scrollableNodeOffset = -GetScrollableNodeOffset(scrollable); // scroll bar direction is reverse
-    double scrollBarOutBoundaryDistance = GetScrollBarOutBoundaryExtent(scrollable);
-    for (const auto& weakScrollBar : scrollBars_) {
-        auto scrollBar = weakScrollBar.Upgrade();
-        if (!scrollBar) {
-            continue;
-        }
-
-        scrollBar->SetControlDistance(controlDistance);
-        scrollBar->SetReverse(scrollable->IsReverse());
-        scrollBar->SetScrollableNodeOffset(
-            !scrollable->IsReverse() ? scrollableNodeOffset : controlDistance - scrollableNodeOffset);
-        scrollBar->HandleScrollBarOutBoundary(scrollBarOutBoundaryDistance);
-        auto host = scrollBar->GetHost();
-        if (!host) {
-            continue;
-        }
-        if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE) && !scrollBar->HasChild()) {
-            scrollBar->UpdateScrollBarOffset();
-            host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
-        } else {
-            host->MarkDirtyNode(PROPERTY_UPDATE_LAYOUT);
-        }
+    scrollBar->SetControlDistance(controlDistance);
+    scrollBar->SetReverse(scrollable->IsReverse());
+    scrollBar->SetScrollableNodeOffset(
+        !scrollable->IsReverse() ? scrollableNodeOffset
+                                 : controlDistance - scrollableNodeOffset);
+    scrollBar->HandleScrollBarOutBoundary(scrollBarOutBoundaryDistance);
+    auto host = scrollBar->GetHost();
+    if (!host) {
+      continue;
     }
-}
-
-void ScrollBarProxy::StartScrollBarAnimator() const
-{
-    for (const auto& weakScrollBar : scrollBars_) {
-        auto scrollBar = weakScrollBar.Upgrade();
-        if (!scrollBar) {
-            continue;
-        }
-        if (scrollBar->GetDisplayMode() == DisplayMode::AUTO) {
-            scrollBar->StartDisappearAnimator();
-        }
-        // AccessibilityEventType::SCROLL_END
-    }
-}
-
-void ScrollBarProxy::StopScrollBarAnimator() const
-{
-    for (const auto& weakScrollBar : scrollBars_) {
-        auto scrollBar = weakScrollBar.Upgrade();
-        if (!scrollBar) {
-            continue;
-        }
-        scrollBar->StopDisappearAnimator();
-        scrollBar->StopMotion();
-        // AccessibilityEventType::SCROLL_START
-    }
-}
-
-bool ScrollBarProxy::NotifySnapScroll(
-    float delta, float velocity, float barScrollableDistance, float dragDistance) const
-{
-    for (const auto& node : scrollableNodes_) {
-        auto scrollable = node.scrollableNode.Upgrade();
-        if (!scrollable || !CheckScrollable(scrollable) || !node.calePredictSnapOffsetCallback ||
-            !node.startScrollSnapMotionCallback) {
-            continue;
-        }
-        auto controlDistance = GetScrollableNodeDistance(scrollable);
-        auto patternOffset = CalcPatternOffset(controlDistance, barScrollableDistance, delta);
-        dragDistance = CalcPatternOffset(controlDistance, barScrollableDistance, dragDistance);
-        auto predictSnapOffset = node.calePredictSnapOffsetCallback(patternOffset, dragDistance, -velocity);
-        // If snap scrolling, predictSnapOffset will has a value.
-        if (predictSnapOffset.has_value() && !NearZero(predictSnapOffset.value())) {
-            node.startScrollSnapMotionCallback(predictSnapOffset.value(), velocity);
-            // Outer scrollBar can only control one snap scrollable component.
-            return true;
-        }
-    }
-    return false;
-}
-
-float ScrollBarProxy::CalcPatternOffset(float controlDistance, float barScrollableDistance, float delta) const
-{
-    if (!NearZero(barScrollableDistance)) {
-        return delta * controlDistance / barScrollableDistance;
+    if (Container::GreatOrEqualAPITargetVersion(
+            PlatformVersion::VERSION_TWELVE) &&
+        !scrollBar->HasChild()) {
+      scrollBar->UpdateScrollBarOffset();
+      host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
     } else {
-        return 0.0f;
+      host->MarkDirtyNode(PROPERTY_UPDATE_LAYOUT);
     }
+  }
 }
 
-void ScrollBarProxy::SetScrollEnabled(bool scrollEnabled, const WeakPtr<ScrollablePattern>& weakScrollableNode) const
-{
-    auto scrollable = weakScrollableNode.Upgrade();
-    if (!scrollable || !CheckScrollable(scrollable)) {
-        return;
+void ScrollBarProxy::StartScrollBarAnimator() const {
+  for (const auto &weakScrollBar : scrollBars_) {
+    auto scrollBar = weakScrollBar.Upgrade();
+    if (!scrollBar) {
+      continue;
+    }
+    if (scrollBar->GetDisplayMode() == DisplayMode::AUTO) {
+      scrollBar->StartDisappearAnimator();
+    }
+    // AccessibilityEventType::SCROLL_END
+  }
+}
+
+void ScrollBarProxy::StopScrollBarAnimator() const {
+  for (const auto &weakScrollBar : scrollBars_) {
+    auto scrollBar = weakScrollBar.Upgrade();
+    if (!scrollBar) {
+      continue;
+    }
+    scrollBar->StopDisappearAnimator();
+    scrollBar->StopMotion();
+    // AccessibilityEventType::SCROLL_START
+  }
+}
+
+bool ScrollBarProxy::NotifySnapScroll(float delta, float velocity,
+                                      float barScrollableDistance,
+                                      float dragDistance) const {
+  for (const auto &node : scrollableNodes_) {
+    auto scrollable = node.scrollableNode.Upgrade();
+    if (!scrollable || !CheckScrollable(scrollable) ||
+        !node.calePredictSnapOffsetCallback ||
+        !node.startScrollSnapMotionCallback) {
+      continue;
+    }
+    auto controlDistance = GetScrollableNodeDistance(scrollable);
+    auto patternOffset =
+        CalcPatternOffset(controlDistance, barScrollableDistance, delta);
+    dragDistance =
+        CalcPatternOffset(controlDistance, barScrollableDistance, dragDistance);
+    auto predictSnapOffset = node.calePredictSnapOffsetCallback(
+        patternOffset, dragDistance, -velocity);
+    // If snap scrolling, predictSnapOffset will has a value.
+    if (predictSnapOffset.has_value() && !NearZero(predictSnapOffset.value())) {
+      node.startScrollSnapMotionCallback(predictSnapOffset.value(), velocity);
+      // Outer scrollBar can only control one snap scrollable component.
+      return true;
+    }
+  }
+  return false;
+}
+
+float ScrollBarProxy::CalcPatternOffset(float controlDistance,
+                                        float barScrollableDistance,
+                                        float delta) const {
+  if (!NearZero(barScrollableDistance)) {
+    return delta * controlDistance / barScrollableDistance;
+  } else {
+    return 0.0f;
+  }
+}
+
+void ScrollBarProxy::SetScrollEnabled(
+    bool scrollEnabled,
+    const WeakPtr<ScrollablePattern> &weakScrollableNode) const {
+  auto scrollable = weakScrollableNode.Upgrade();
+  if (!scrollable || !CheckScrollable(scrollable)) {
+    return;
+  }
+
+  for (const auto &weakScrollBar : scrollBars_) {
+    auto scrollBar = weakScrollBar.Upgrade();
+    if (!scrollBar) {
+      continue;
     }
 
-    for (const auto& weakScrollBar : scrollBars_) {
-        auto scrollBar = weakScrollBar.Upgrade();
-        if (!scrollBar) {
-            continue;
-        }
-
-        scrollBar->SetScrollEnabled(scrollEnabled);
-    }
+    scrollBar->SetScrollEnabled(scrollEnabled);
+  }
 }
 } // namespace OHOS::Ace::NG

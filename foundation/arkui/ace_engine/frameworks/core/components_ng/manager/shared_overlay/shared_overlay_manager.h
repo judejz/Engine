@@ -27,32 +27,37 @@ class FrameNode;
 
 // SharedOverlayManager is for root render node to perform shared transition.
 class ACE_EXPORT SharedOverlayManager : public AceType {
-    DECLARE_ACE_TYPE(SharedOverlayManager, AceType);
+  DECLARE_ACE_TYPE(SharedOverlayManager, AceType);
 
 public:
-    explicit SharedOverlayManager(const RefPtr<FrameNode>& sharedManager) : sharedManager_(sharedManager) {};
-    ~SharedOverlayManager() override = default;
+  explicit SharedOverlayManager(const RefPtr<FrameNode> &sharedManager)
+      : sharedManager_(sharedManager){};
+  ~SharedOverlayManager() override = default;
 
-    void StartSharedTransition(const RefPtr<FrameNode>& pageSrc, const RefPtr<FrameNode>& pageDest);
-    void StopSharedTransition();
-    bool OnBackPressed();
+  void StartSharedTransition(const RefPtr<FrameNode> &pageSrc,
+                             const RefPtr<FrameNode> &pageDest);
+  void StopSharedTransition();
+  bool OnBackPressed();
 
 private:
-    void PrepareSharedTransition(const RefPtr<FrameNode>& pageSrc, const RefPtr<FrameNode>& pageDest);
-    void ClearAllEffects();
-    void CheckAndPrepareTransition(std::list<RefPtr<SharedTransitionEffect>>& effects,
-        std::list<RefPtr<SharedTransitionEffect>>& effectiveEffects);
-    bool PrepareEachTransition(const RefPtr<SharedTransitionEffect>& effect);
-    bool CheckIn(const RefPtr<SharedTransitionEffect>& effect);
-    bool AboardShuttle(const RefPtr<SharedTransitionEffect>& effect);
-    void GetOffShuttle(const RefPtr<SharedTransitionEffect>& effect);
-    void PassengerAboard(const RefPtr<SharedTransitionEffect>& effect, const RefPtr<FrameNode>& passenger);
+  void PrepareSharedTransition(const RefPtr<FrameNode> &pageSrc,
+                               const RefPtr<FrameNode> &pageDest);
+  void ClearAllEffects();
+  void CheckAndPrepareTransition(
+      std::list<RefPtr<SharedTransitionEffect>> &effects,
+      std::list<RefPtr<SharedTransitionEffect>> &effectiveEffects);
+  bool PrepareEachTransition(const RefPtr<SharedTransitionEffect> &effect);
+  bool CheckIn(const RefPtr<SharedTransitionEffect> &effect);
+  bool AboardShuttle(const RefPtr<SharedTransitionEffect> &effect);
+  void GetOffShuttle(const RefPtr<SharedTransitionEffect> &effect);
+  void PassengerAboard(const RefPtr<SharedTransitionEffect> &effect,
+                       const RefPtr<FrameNode> &passenger);
 
-    RefPtr<FrameNode> sharedManager_;
-    OffsetF pageOffset_;
-    std::list<RefPtr<SharedTransitionEffect>> effects_;
+  RefPtr<FrameNode> sharedManager_;
+  OffsetF pageOffset_;
+  std::list<RefPtr<SharedTransitionEffect>> effects_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SharedOverlayManager);
+  ACE_DISALLOW_COPY_AND_MOVE(SharedOverlayManager);
 };
 } // namespace OHOS::Ace::NG
 

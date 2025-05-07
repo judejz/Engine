@@ -21,128 +21,128 @@
 namespace OHOS::Ace {
 
 enum class FeFuncType {
-    DISCRETE,
-    GAMMA,
-    IDENTITY,
-    LINEAR,
-    TABLE,
+  DISCRETE,
+  GAMMA,
+  IDENTITY,
+  LINEAR,
+  TABLE,
 };
 
 struct SvgFeFuncAttribute : SvgFeAttribute {
-    FeFuncType type = FeFuncType::IDENTITY;
-    std::vector<double> tableValues; // list of number between 0 and 1
-    double slope = 0.0;
-    double intercept = 0.0;
-    double amplitude = 1.0;
-    double exponent = 1.0;
-    double offset = 0.0;
+  FeFuncType type = FeFuncType::IDENTITY;
+  std::vector<double> tableValues; // list of number between 0 and 1
+  double slope = 0.0;
+  double intercept = 0.0;
+  double amplitude = 1.0;
+  double exponent = 1.0;
+  double offset = 0.0;
 };
 
 class SvgFeFuncDeclaration : public SvgFeDeclaration {
-    DECLARE_ACE_TYPE(SvgFeFuncDeclaration, SvgFeDeclaration);
+  DECLARE_ACE_TYPE(SvgFeFuncDeclaration, SvgFeDeclaration);
 
 public:
-    SvgFeFuncDeclaration() = default;
-    ~SvgFeFuncDeclaration() override = default;
-    void InitializeStyle() override;
+  SvgFeFuncDeclaration() = default;
+  ~SvgFeFuncDeclaration() override = default;
+  void InitializeStyle() override;
 
-    void SetAmplitude(double amplitude)
-    {
-        auto& attribute = MaybeResetAttribute<SvgFeFuncAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.amplitude = amplitude;
-    }
+  void SetAmplitude(double amplitude) {
+    auto &attribute =
+        MaybeResetAttribute<SvgFeFuncAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.amplitude = amplitude;
+  }
 
-    void SetExponent(double exponent)
-    {
-        auto& attribute = MaybeResetAttribute<SvgFeFuncAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.exponent = exponent;
-    }
+  void SetExponent(double exponent) {
+    auto &attribute =
+        MaybeResetAttribute<SvgFeFuncAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.exponent = exponent;
+  }
 
-    void SetIntercept(double intercept)
-    {
-        auto& attribute = MaybeResetAttribute<SvgFeFuncAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.intercept = intercept;
-    }
+  void SetIntercept(double intercept) {
+    auto &attribute =
+        MaybeResetAttribute<SvgFeFuncAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.intercept = intercept;
+  }
 
-    void SetOffset(double offset)
-    {
-        auto& attribute = MaybeResetAttribute<SvgFeFuncAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.offset = offset;
-    }
+  void SetOffset(double offset) {
+    auto &attribute =
+        MaybeResetAttribute<SvgFeFuncAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.offset = offset;
+  }
 
-    void SetSlope(double slope)
-    {
-        auto& attribute = MaybeResetAttribute<SvgFeFuncAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.slope = slope;
-    }
+  void SetSlope(double slope) {
+    auto &attribute =
+        MaybeResetAttribute<SvgFeFuncAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.slope = slope;
+  }
 
-    void SetTableValues(const std::string& tableValues)
-    {
-        auto& attribute = MaybeResetAttribute<SvgFeFuncAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        StringUtils::StringSplitter(tableValues, ' ', attribute.tableValues);
-    }
+  void SetTableValues(const std::string &tableValues) {
+    auto &attribute =
+        MaybeResetAttribute<SvgFeFuncAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    StringUtils::StringSplitter(tableValues, ' ', attribute.tableValues);
+  }
 
-    void SetType(const std::string& type)
-    {
-        static const LinearMapNode<FeFuncType> FE_FUNC_TABLE[] = {
-            { "discrete", FeFuncType::DISCRETE },
-            { "gamma", FeFuncType::GAMMA },
-            { "identity", FeFuncType::IDENTITY },
-            { "linear", FeFuncType::LINEAR },
-            { "table", FeFuncType::TABLE },
-        };
-        int64_t inIndex = BinarySearchFindIndex(FE_FUNC_TABLE, ArraySize(FE_FUNC_TABLE), type.c_str());
-        if (inIndex != -1) {
-            auto& attribute = MaybeResetAttribute<SvgFeFuncAttribute>(AttributeTag::SPECIALIZED_ATTR);
-            attribute.type = FE_FUNC_TABLE[inIndex].value;
-        }
+  void SetType(const std::string &type) {
+    static const LinearMapNode<FeFuncType> FE_FUNC_TABLE[] = {
+        {"discrete", FeFuncType::DISCRETE}, {"gamma", FeFuncType::GAMMA},
+        {"identity", FeFuncType::IDENTITY}, {"linear", FeFuncType::LINEAR},
+        {"table", FeFuncType::TABLE},
+    };
+    int64_t inIndex = BinarySearchFindIndex(
+        FE_FUNC_TABLE, ArraySize(FE_FUNC_TABLE), type.c_str());
+    if (inIndex != -1) {
+      auto &attribute = MaybeResetAttribute<SvgFeFuncAttribute>(
+          AttributeTag::SPECIALIZED_ATTR);
+      attribute.type = FE_FUNC_TABLE[inIndex].value;
     }
+  }
 
-    FeFuncType GetType() const
-    {
-        auto& attribute = static_cast<SvgFeFuncAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.type;
-    }
+  FeFuncType GetType() const {
+    auto &attribute = static_cast<SvgFeFuncAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.type;
+  }
 
-    double GetAmplitude() const
-    {
-        auto& attribute = static_cast<SvgFeFuncAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.amplitude;
-    }
+  double GetAmplitude() const {
+    auto &attribute = static_cast<SvgFeFuncAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.amplitude;
+  }
 
-    double GetExponent() const
-    {
-        auto& attribute = static_cast<SvgFeFuncAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.exponent;
-    }
+  double GetExponent() const {
+    auto &attribute = static_cast<SvgFeFuncAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.exponent;
+  }
 
-    double GetIntercept() const
-    {
-        auto& attribute = static_cast<SvgFeFuncAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.intercept;
-    }
+  double GetIntercept() const {
+    auto &attribute = static_cast<SvgFeFuncAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.intercept;
+  }
 
-    double GetOffset() const
-    {
-        auto& attribute = static_cast<SvgFeFuncAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.offset;
-    }
+  double GetOffset() const {
+    auto &attribute = static_cast<SvgFeFuncAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.offset;
+  }
 
-    double GetSlope() const
-    {
-        auto& attribute = static_cast<SvgFeFuncAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.slope;
-    }
+  double GetSlope() const {
+    auto &attribute = static_cast<SvgFeFuncAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.slope;
+  }
 
-    const std::vector<double>& GetTableValues() const
-    {
-        auto& attribute = static_cast<SvgFeFuncAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.tableValues;
-    }
+  const std::vector<double> &GetTableValues() const {
+    auto &attribute = static_cast<SvgFeFuncAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.tableValues;
+  }
 
 protected:
-    void InitSpecialized() override;
-    bool SetSpecializedValue(const std::pair<std::string, std::string>& attr) override;
+  void InitSpecialized() override;
+  bool
+  SetSpecializedValue(const std::pair<std::string, std::string> &attr) override;
 };
 
 } // namespace OHOS::Ace

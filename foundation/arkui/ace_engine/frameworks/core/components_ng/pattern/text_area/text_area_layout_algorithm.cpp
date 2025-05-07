@@ -29,200 +29,235 @@ namespace {
 constexpr float PARAGRAPH_SAVE_BOUNDARY = 1.0f;
 } // namespace
 std::optional<SizeF> TextAreaLayoutAlgorithm::MeasureContent(
-    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
-{
-    auto frameNode = layoutWrapper->GetHostNode();
-    CHECK_NULL_RETURN(frameNode, std::nullopt);
-    auto textFieldLayoutProperty = DynamicCast<TextFieldLayoutProperty>(layoutWrapper->GetLayoutProperty());
-    auto pattern = frameNode->GetPattern<TextFieldPattern>();
-    CHECK_NULL_RETURN(pattern, std::nullopt);
+    const LayoutConstraintF &contentConstraint, LayoutWrapper *layoutWrapper) {
+  auto frameNode = layoutWrapper->GetHostNode();
+  CHECK_NULL_RETURN(frameNode, std::nullopt);
+  auto textFieldLayoutProperty =
+      DynamicCast<TextFieldLayoutProperty>(layoutWrapper->GetLayoutProperty());
+  auto pattern = frameNode->GetPattern<TextFieldPattern>();
+  CHECK_NULL_RETURN(pattern, std::nullopt);
 
-    // Construct text style.
-    TextStyle textStyle;
-    ConstructTextStyles(frameNode, textStyle, textContent_, showPlaceHolder_);
+  // Construct text style.
+  TextStyle textStyle;
+  ConstructTextStyles(frameNode, textStyle, textContent_, showPlaceHolder_);
 
-    auto isInlineStyle = pattern->IsNormalInlineState();
-    if (!isInlineStyle && textFieldLayoutProperty->HasNormalMaxViewLines()) {
-        textStyle.SetMaxLines(textFieldLayoutProperty->GetNormalMaxViewLines().value());
+  auto isInlineStyle = pattern->IsNormalInlineState();
+  if (!isInlineStyle && textFieldLayoutProperty->HasNormalMaxViewLines()) {
+    textStyle.SetMaxLines(
+        textFieldLayoutProperty->GetNormalMaxViewLines().value());
+  }
+
+  if (isInlineStyle && textFieldLayoutProperty->HasTextOverflow()) {
+    if (textFieldLayoutProperty->HasTextOverflowMaxLines()) {
+      textStyle.SetMaxLines(
+          textFieldLayoutProperty->GetTextOverflowMaxLinesValue());
+    } else if (textFieldLayoutProperty->HasNormalMaxViewLines()) {
+      textStyle.SetMaxLines(
+          textFieldLayoutProperty->GetNormalMaxViewLines().value());
     }
+  }
 
-    if (isInlineStyle && textFieldLayoutProperty->HasTextOverflow()) {
-        if (textFieldLayoutProperty->HasTextOverflowMaxLines()) {
-            textStyle.SetMaxLines(textFieldLayoutProperty->GetTextOverflowMaxLinesValue());
-        } else if (textFieldLayoutProperty->HasNormalMaxViewLines()) {
-            textStyle.SetMaxLines(textFieldLayoutProperty->GetNormalMaxViewLines().value());
-        }
+  direction_ = textFieldLayoutProperty->GetLayoutDirection();
+
+  // Create paragraph.
+  auto textFieldContentConstraint =
+      CalculateContentMaxSizeWithCalculateConstraint(contentConstraint,
+                                                     layoutWrapper);
+  if (IsNeedAdaptFontSize(textStyle, textFieldLayoutProperty,
+                          textFieldContentConstraint)) {
+    if (!AddAdaptFontSizeAndAnimations(textStyle, textFieldLayoutProperty,
+                                       textFieldContentConstraint,
+                                       layoutWrapper)) {
+      return std::nullopt;
     }
+  } else {
+    CreateParagraphEx(textStyle, textContent_, contentConstraint,
+                      layoutWrapper);
+  }
 
-    direction_ = textFieldLayoutProperty->GetLayoutDirection();
+  autoWidth_ = textFieldLayoutProperty->GetWidthAutoValue(false);
 
-    // Create paragraph.
-    auto textFieldContentConstraint = CalculateContentMaxSizeWithCalculateConstraint(contentConstraint, layoutWrapper);
-    if (IsNeedAdaptFontSize(textStyle, textFieldLayoutProperty, textFieldContentConstraint)) {
-        if (!AddAdaptFontSizeAndAnimations(textStyle, textFieldLayoutProperty, textFieldContentConstraint,
-            layoutWrapper)) {
-            return std::nullopt;
-        }
-    } else {
-        CreateParagraphEx(textStyle, textContent_, contentConstraint, layoutWrapper);
-    }
+  if (textContent_.empty()) {
+    // Used for empty text.
+    preferredHeight_ = pattern->PreferredLineHeight(true);
+  }
 
-    autoWidth_ = textFieldLayoutProperty->GetWidthAutoValue(false);
-
-    if (textContent_.empty()) {
-        // Used for empty text.
-        preferredHeight_ = pattern->PreferredLineHeight(true);
-    }
-
-    // Paragraph layout.}
-    if (isInlineStyle) {
-        CreateInlineParagraph(textStyle, textContent_, false, pattern->GetNakedCharPosition());
-        return InlineMeasureContent(textFieldContentConstraint, layoutWrapper);
-    } else if (showPlaceHolder_) {
-        return PlaceHolderMeasureContent(textFieldContentConstraint, layoutWrapper);
-    } else {
-        return TextAreaMeasureContent(textFieldContentConstraint, layoutWrapper);
-    }
+  // Paragraph layout.}
+  if (isInlineStyle) {
+    CreateInlineParagraph(textStyle, textContent_, false,
+                          pattern->GetNakedCharPosition());
+    return InlineMeasureContent(textFieldContentConstraint, layoutWrapper);
+  } else if (showPlaceHolder_) {
+    return PlaceHolderMeasureContent(textFieldContentConstraint, layoutWrapper);
+  } else {
+    return TextAreaMeasureContent(textFieldContentConstraint, layoutWrapper);
+  }
 }
 
-void TextAreaLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
-{
-    OptionalSizeF frameSize;
-    const auto& content = layoutWrapper->GetGeometryNode()->GetContent();
-    auto frameNode = layoutWrapper->GetHostNode();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<TextFieldPattern>();
-    CHECK_NULL_VOID(pattern);
-    float contentWidth = 0.0f;
-    float contentHeight = 0.0f;
-    if (content) {
-        auto contentSize = content->GetRect().GetSize();
-        contentWidth = contentSize.Width();
-        contentHeight = contentSize.Height();
-    }
-    // Add children height;
-    auto counterNode = pattern->GetCounterNode().Upgrade();
-    if (counterNode && !pattern->IsNormalInlineState()) {
-        auto counterSize = counterNode->GetGeometryNode()->GetFrameSize();
-        contentHeight += counterSize.Height();
-    }
+void TextAreaLayoutAlgorithm::Measure(LayoutWrapper *layoutWrapper) {
+  OptionalSizeF frameSize;
+  const auto &content = layoutWrapper->GetGeometryNode()->GetContent();
+  auto frameNode = layoutWrapper->GetHostNode();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<TextFieldPattern>();
+  CHECK_NULL_VOID(pattern);
+  float contentWidth = 0.0f;
+  float contentHeight = 0.0f;
+  if (content) {
+    auto contentSize = content->GetRect().GetSize();
+    contentWidth = contentSize.Width();
+    contentHeight = contentSize.Height();
+  }
+  // Add children height;
+  auto counterNode = pattern->GetCounterNode().Upgrade();
+  if (counterNode && !pattern->IsNormalInlineState()) {
+    auto counterSize = counterNode->GetGeometryNode()->GetFrameSize();
+    contentHeight += counterSize.Height();
+  }
 
-    auto finalWidth = 0;
-    if (pattern->IsNormalInlineState() && pattern->HasFocus()) {
-        finalWidth = LessOrEqual(contentWidth, 0) ? 0 :
-            contentWidth + pattern->GetHorizontalPaddingAndBorderSum() + PARAGRAPH_SAVE_BOUNDARY;
-        frameSize.SetWidth(finalWidth);
-        frameSize.SetHeight(contentHeight + pattern->GetVerticalPaddingAndBorderSum() + PARAGRAPH_SAVE_BOUNDARY);
-    } else {
-        // The width after MeasureContent is already optimal, but the height needs to be constrained in Measure.
-        finalWidth = LessOrEqual(contentWidth, 0) ? 0 : contentWidth + pattern->GetHorizontalPaddingAndBorderSum();
-        frameSize.SetWidth(finalWidth);
-        ConstraintHeight(layoutWrapper, frameSize, contentHeight);
-    }
-    layoutWrapper->GetGeometryNode()->SetFrameSize(frameSize.ConvertToSizeT());
+  auto finalWidth = 0;
+  if (pattern->IsNormalInlineState() && pattern->HasFocus()) {
+    finalWidth = LessOrEqual(contentWidth, 0)
+                     ? 0
+                     : contentWidth +
+                           pattern->GetHorizontalPaddingAndBorderSum() +
+                           PARAGRAPH_SAVE_BOUNDARY;
+    frameSize.SetWidth(finalWidth);
+    frameSize.SetHeight(contentHeight +
+                        pattern->GetVerticalPaddingAndBorderSum() +
+                        PARAGRAPH_SAVE_BOUNDARY);
+  } else {
+    // The width after MeasureContent is already optimal, but the height needs
+    // to be constrained in Measure.
+    finalWidth =
+        LessOrEqual(contentWidth, 0)
+            ? 0
+            : contentWidth + pattern->GetHorizontalPaddingAndBorderSum();
+    frameSize.SetWidth(finalWidth);
+    ConstraintHeight(layoutWrapper, frameSize, contentHeight);
+  }
+  layoutWrapper->GetGeometryNode()->SetFrameSize(frameSize.ConvertToSizeT());
 }
 
-void TextAreaLayoutAlgorithm::ConstraintHeight(LayoutWrapper* layoutWrapper, OptionalSizeF& frameSize,
-    float contentHeight)
-{
-    auto frameNode = layoutWrapper->GetHostNode();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<TextFieldPattern>();
-    CHECK_NULL_VOID(pattern);
-    auto textFieldLayoutProperty = pattern->GetLayoutProperty<TextFieldLayoutProperty>();
-    CHECK_NULL_VOID(textFieldLayoutProperty);
-    auto contentConstraint = layoutWrapper->GetLayoutProperty()->CreateContentConstraint();
-    auto textFieldContentConstraint =
-        CalculateContentMaxSizeWithCalculateConstraint(contentConstraint, layoutWrapper);
-    if (textFieldContentConstraint.selfIdealSize.Height().has_value()) {
-        if (LessOrEqual(textFieldContentConstraint.maxSize.Height(), 0)) {
-            frameSize.SetHeight(textFieldContentConstraint.maxSize.Height());
-        } else {
-            frameSize.SetHeight(
-                textFieldContentConstraint.maxSize.Height() + pattern->GetVerticalPaddingAndBorderSum());
-        }
+void TextAreaLayoutAlgorithm::ConstraintHeight(LayoutWrapper *layoutWrapper,
+                                               OptionalSizeF &frameSize,
+                                               float contentHeight) {
+  auto frameNode = layoutWrapper->GetHostNode();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<TextFieldPattern>();
+  CHECK_NULL_VOID(pattern);
+  auto textFieldLayoutProperty =
+      pattern->GetLayoutProperty<TextFieldLayoutProperty>();
+  CHECK_NULL_VOID(textFieldLayoutProperty);
+  auto contentConstraint =
+      layoutWrapper->GetLayoutProperty()->CreateContentConstraint();
+  auto textFieldContentConstraint =
+      CalculateContentMaxSizeWithCalculateConstraint(contentConstraint,
+                                                     layoutWrapper);
+  if (textFieldContentConstraint.selfIdealSize.Height().has_value()) {
+    if (LessOrEqual(textFieldContentConstraint.maxSize.Height(), 0)) {
+      frameSize.SetHeight(textFieldContentConstraint.maxSize.Height());
     } else {
-        frameSize.SetHeight(contentHeight + pattern->GetVerticalPaddingAndBorderSum());
+      frameSize.SetHeight(textFieldContentConstraint.maxSize.Height() +
+                          pattern->GetVerticalPaddingAndBorderSum());
     }
+  } else {
+    frameSize.SetHeight(contentHeight +
+                        pattern->GetVerticalPaddingAndBorderSum());
+  }
 
-    // Height is constrained by the CalcLayoutConstraint.
-    const auto& layoutConstraint = layoutWrapper->GetLayoutProperty()->GetLayoutConstraint();
-    if (Container::LessThanAPIVersion(PlatformVersion::VERSION_TEN)) {
-        frameSize.Constrain(layoutConstraint->minSize, layoutConstraint->maxSize);
-    } else if (!layoutWrapper->GetLayoutProperty()->GetLayoutRect()) {
-        auto finalSize = UpdateOptionSizeByCalcLayoutConstraint(frameSize,
-            layoutWrapper->GetLayoutProperty()->GetCalcLayoutConstraint(),
-            layoutWrapper->GetLayoutProperty()->GetLayoutConstraint()->percentReference);
-        frameSize.SetHeight(finalSize.Height());
-    }
+  // Height is constrained by the CalcLayoutConstraint.
+  const auto &layoutConstraint =
+      layoutWrapper->GetLayoutProperty()->GetLayoutConstraint();
+  if (Container::LessThanAPIVersion(PlatformVersion::VERSION_TEN)) {
+    frameSize.Constrain(layoutConstraint->minSize, layoutConstraint->maxSize);
+  } else if (!layoutWrapper->GetLayoutProperty()->GetLayoutRect()) {
+    auto finalSize = UpdateOptionSizeByCalcLayoutConstraint(
+        frameSize,
+        layoutWrapper->GetLayoutProperty()->GetCalcLayoutConstraint(),
+        layoutWrapper->GetLayoutProperty()
+            ->GetLayoutConstraint()
+            ->percentReference);
+    frameSize.SetHeight(finalSize.Height());
+  }
 }
 
-void TextAreaLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
-{
-    // update child position.
-    auto frameNode = layoutWrapper->GetHostNode();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<TextFieldPattern>();
-    CHECK_NULL_VOID(pattern);
-    auto size = layoutWrapper->GetGeometryNode()->GetFrameSize() -
-                SizeF(pattern->GetHorizontalPaddingAndBorderSum(), pattern->GetVerticalPaddingAndBorderSum());
+void TextAreaLayoutAlgorithm::Layout(LayoutWrapper *layoutWrapper) {
+  // update child position.
+  auto frameNode = layoutWrapper->GetHostNode();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<TextFieldPattern>();
+  CHECK_NULL_VOID(pattern);
+  auto size = layoutWrapper->GetGeometryNode()->GetFrameSize() -
+              SizeF(pattern->GetHorizontalPaddingAndBorderSum(),
+                    pattern->GetVerticalPaddingAndBorderSum());
 
-    // Remove counterNode height.
-    auto counterNodeLayoutWrapper = layoutWrapper->GetOrCreateChildByIndex(0);
-    if (counterNodeLayoutWrapper && !pattern->IsNormalInlineState()) {
-        auto counterHeight = counterNodeLayoutWrapper->GetGeometryNode()->GetFrameSize().Height();
-        size.SetHeight(size.Height() - counterHeight);
-    }
+  // Remove counterNode height.
+  auto counterNodeLayoutWrapper = layoutWrapper->GetOrCreateChildByIndex(0);
+  if (counterNodeLayoutWrapper && !pattern->IsNormalInlineState()) {
+    auto counterHeight =
+        counterNodeLayoutWrapper->GetGeometryNode()->GetFrameSize().Height();
+    size.SetHeight(size.Height() - counterHeight);
+  }
 
-    const auto& content = layoutWrapper->GetGeometryNode()->GetContent();
-    CHECK_NULL_VOID(content);
-    auto layoutProperty = DynamicCast<TextFieldLayoutProperty>(layoutWrapper->GetLayoutProperty());
-    CHECK_NULL_VOID(layoutProperty);
-    auto context = layoutWrapper->GetHostNode()->GetContext();
-    CHECK_NULL_VOID(context);
-    parentGlobalOffset_ = layoutWrapper->GetHostNode()->GetPaintRectOffset() - context->GetRootRect().GetOffset();
-    auto align = Alignment::TOP_CENTER;
+  const auto &content = layoutWrapper->GetGeometryNode()->GetContent();
+  CHECK_NULL_VOID(content);
+  auto layoutProperty =
+      DynamicCast<TextFieldLayoutProperty>(layoutWrapper->GetLayoutProperty());
+  CHECK_NULL_VOID(layoutProperty);
+  auto context = layoutWrapper->GetHostNode()->GetContext();
+  CHECK_NULL_VOID(context);
+  parentGlobalOffset_ = layoutWrapper->GetHostNode()->GetPaintRectOffset() -
+                        context->GetRootRect().GetOffset();
+  auto align = Alignment::TOP_CENTER;
 
-    auto offsetBase = OffsetF(
-        pattern->GetPaddingLeft() + pattern->GetBorderLeft(), pattern->GetPaddingTop() + pattern->GetBorderTop());
-    if (layoutWrapper->GetLayoutProperty()->GetPositionProperty()) {
-        align = layoutWrapper->GetLayoutProperty()->GetPositionProperty()->GetAlignment().value_or(align);
+  auto offsetBase =
+      OffsetF(pattern->GetPaddingLeft() + pattern->GetBorderLeft(),
+              pattern->GetPaddingTop() + pattern->GetBorderTop());
+  if (layoutWrapper->GetLayoutProperty()->GetPositionProperty()) {
+    align = layoutWrapper->GetLayoutProperty()
+                ->GetPositionProperty()
+                ->GetAlignment()
+                .value_or(align);
+  }
+  // Update text position.
+  if (LessOrEqual(textRect_.Height(), content->GetRect().Height())) {
+    auto textRect = textRect_.GetSize();
+    if (LessOrEqual(textRect.Height(), 0.0)) {
+      textRect.SetHeight(content->GetRect().Height());
     }
-    // Update text position.
-    if (LessOrEqual(textRect_.Height(), content->GetRect().Height())) {
-        auto textRect = textRect_.GetSize();
-        if (LessOrEqual(textRect.Height(), 0.0)) {
-            textRect.SetHeight(content->GetRect().Height());
-        }
-        OffsetF textRectOffSet = Alignment::GetAlignPosition(size, textRect, align);
-        textRect_.SetOffset(OffsetF(0.0f, textRectOffSet.GetY()) + offsetBase);
-        content->SetOffset(OffsetF(0.0f, textRectOffSet.GetY()) + offsetBase);
-    } else {
-        textRect_.SetOffset(
-            showPlaceHolder_ ? offsetBase : OffsetF(offsetBase.GetX(), pattern->GetTextRect().GetOffset().GetY()));
-        content->SetOffset(offsetBase);
-    }
-    // CounterNode Layout.
-    auto isInlineStyle = pattern->IsNormalInlineState();
-    if (layoutProperty->GetShowCounterValue(false) && layoutProperty->HasMaxLength() && !isInlineStyle) {
-        TextFieldLayoutAlgorithm::CounterLayout(layoutWrapper);
-    }
+    OffsetF textRectOffSet = Alignment::GetAlignPosition(size, textRect, align);
+    textRect_.SetOffset(OffsetF(0.0f, textRectOffSet.GetY()) + offsetBase);
+    content->SetOffset(OffsetF(0.0f, textRectOffSet.GetY()) + offsetBase);
+  } else {
+    textRect_.SetOffset(
+        showPlaceHolder_ ? offsetBase
+                         : OffsetF(offsetBase.GetX(),
+                                   pattern->GetTextRect().GetOffset().GetY()));
+    content->SetOffset(offsetBase);
+  }
+  // CounterNode Layout.
+  auto isInlineStyle = pattern->IsNormalInlineState();
+  if (layoutProperty->GetShowCounterValue(false) &&
+      layoutProperty->HasMaxLength() && !isInlineStyle) {
+    TextFieldLayoutAlgorithm::CounterLayout(layoutWrapper);
+  }
 }
 
-bool TextAreaLayoutAlgorithm::CreateParagraphEx(const TextStyle& textStyle, const std::string& content,
-    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
-{
-    // update child position.
-    auto frameNode = layoutWrapper->GetHostNode();
-    CHECK_NULL_RETURN(frameNode, false);
-    auto pattern = frameNode->GetPattern<TextFieldPattern>();
-    CHECK_NULL_RETURN(pattern, false);
-    auto isInlineStyle = pattern->IsNormalInlineState();
-    if (pattern->IsDragging() && !showPlaceHolder_ && !isInlineStyle) {
-        CreateParagraph(textStyle, pattern->GetDragContents(), content, false);
-    } else {
-        CreateParagraph(textStyle, content, false, pattern->GetNakedCharPosition());
-    }
-    return true;
+bool TextAreaLayoutAlgorithm::CreateParagraphEx(
+    const TextStyle &textStyle, const std::string &content,
+    const LayoutConstraintF &contentConstraint, LayoutWrapper *layoutWrapper) {
+  // update child position.
+  auto frameNode = layoutWrapper->GetHostNode();
+  CHECK_NULL_RETURN(frameNode, false);
+  auto pattern = frameNode->GetPattern<TextFieldPattern>();
+  CHECK_NULL_RETURN(pattern, false);
+  auto isInlineStyle = pattern->IsNormalInlineState();
+  if (pattern->IsDragging() && !showPlaceHolder_ && !isInlineStyle) {
+    CreateParagraph(textStyle, pattern->GetDragContents(), content, false);
+  } else {
+    CreateParagraph(textStyle, content, false, pattern->GetNakedCharPosition());
+  }
+  return true;
 }
 } // namespace OHOS::Ace::NG

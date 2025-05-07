@@ -25,20 +25,20 @@ namespace {
 #define LOG_DOMAIN 0xD001400
 #undef LOG_TAG
 #define LOG_TAG "Vsync"
-}
+} // namespace
 
 #if (defined(__aarch64__) || defined(__x86_64__))
-#define VPUBI64  "%{public}ld"
+#define VPUBI64 "%{public}ld"
 #define VPUB_SIZE "%{public}lu"
-#define VPUBU64  "%{public}lu"
+#define VPUBU64 "%{public}lu"
 #else
-#define VPUBI64  "%{public}lld"
+#define VPUBI64 "%{public}lld"
 #define VPUB_SIZE "%{public}u"
-#define VPUBU64  "%{public}llu"
+#define VPUBU64 "%{public}llu"
 #endif
 
-#define VLOG_BASE(func, fmt, ...) \
-    func(LOG_CORE, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+#define VLOG_BASE(func, fmt, ...)                                              \
+  func(LOG_CORE, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
 
 #ifdef DEBUG
 #define VLOGD(fmt, ...) VLOG_BASE(HILOG_DEBUG, fmt, ##__VA_ARGS__)
@@ -51,19 +51,21 @@ namespace {
 
 #define VLOG_SUCCESS(fmt, ...) VLOGI("Success, Way: " fmt, ##__VA_ARGS__)
 #define VLOG_FAILURE(fmt, ...) VLOGE("Failure, Reason: " fmt, ##__VA_ARGS__)
-#define VLOG_FAILURE_NO(vsync_error) VLOG_FAILURE("%{public}s", GSErrorStr(vsync_error).c_str())
-#define VLOG_FAILURE_RET(vsync_error) \
-    do {                              \
-        VLOG_FAILURE_NO(vsync_error); \
-        return vsync_error;           \
-    } while (0)
-#define VLOG_FAILURE_API(api, ret) VLOG_FAILURE(#api " failed with %{public}s", GSErrorStr(ret).c_str())
+#define VLOG_FAILURE_NO(vsync_error)                                           \
+  VLOG_FAILURE("%{public}s", GSErrorStr(vsync_error).c_str())
+#define VLOG_FAILURE_RET(vsync_error)                                          \
+  do {                                                                         \
+    VLOG_FAILURE_NO(vsync_error);                                              \
+    return vsync_error;                                                        \
+  } while (0)
+#define VLOG_FAILURE_API(api, ret)                                             \
+  VLOG_FAILURE(#api " failed with %{public}s", GSErrorStr(ret).c_str())
 
-#define VLOG_ERROR(errno, fmt, ...) \
-    VLOGE(fmt ", means %{public}s", ##__VA_ARGS__, strerror(errno))
+#define VLOG_ERROR(errno, fmt, ...)                                            \
+  VLOGE(fmt ", means %{public}s", ##__VA_ARGS__, strerror(errno))
 
-#define VLOG_ERROR_API(ret, api) \
-    VLOG_ERROR(ret, #api " failed with %{public}d", ret)
+#define VLOG_ERROR_API(ret, api)                                               \
+  VLOG_ERROR(ret, #api " failed with %{public}d", ret)
 } // namespace OHOS
 
 #endif // FRAMEWORKS_VSYNC_INCLUDE_VSYNC_LOG_H

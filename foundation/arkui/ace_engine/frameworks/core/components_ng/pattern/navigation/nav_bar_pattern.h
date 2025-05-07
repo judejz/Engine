@@ -29,173 +29,126 @@
 namespace OHOS::Ace::NG {
 
 class NavBarPattern : public Pattern, public FocusView {
-    DECLARE_ACE_TYPE(NavBarPattern, Pattern, FocusView);
+  DECLARE_ACE_TYPE(NavBarPattern, Pattern, FocusView);
 
 public:
-    NavBarPattern() = default;
-    ~NavBarPattern() override = default;
+  NavBarPattern() = default;
+  ~NavBarPattern() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<NavBarLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<NavBarLayoutProperty>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<NavBarLayoutAlgorithm>();
-    }
-    
-    bool CheckCustomAvoidKeyboard() const override
-    {
-        return !NearZero(avoidKeyboardOffset_);
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<NavBarLayoutAlgorithm>();
+  }
 
-    void SetTitleBarMenuItems(const std::vector<NG::BarItem>& menuItems)
-    {
-        titleBarMenuItems_ = menuItems;
-    }
+  bool CheckCustomAvoidKeyboard() const override {
+    return !NearZero(avoidKeyboardOffset_);
+  }
 
-    const std::vector<NG::BarItem>& GetTitleBarMenuItems() const
-    {
-        return titleBarMenuItems_;
-    }
+  void SetTitleBarMenuItems(const std::vector<NG::BarItem> &menuItems) {
+    titleBarMenuItems_ = menuItems;
+  }
 
-    void SetToolBarMenuItems(const std::vector<NG::BarItem>& menuItems)
-    {
-        toolBarMenuItems_ = menuItems;
-    }
+  const std::vector<NG::BarItem> &GetTitleBarMenuItems() const {
+    return titleBarMenuItems_;
+  }
 
-    const std::vector<NG::BarItem>& GetToolBarMenuItems() const
-    {
-        return toolBarMenuItems_;
-    }
+  void SetToolBarMenuItems(const std::vector<NG::BarItem> &menuItems) {
+    toolBarMenuItems_ = menuItems;
+  }
 
-    int32_t GetMenuNodeId() const
-    {
-        return menuNodeId_.value();
-    }
+  const std::vector<NG::BarItem> &GetToolBarMenuItems() const {
+    return toolBarMenuItems_;
+  }
 
-    int32_t GetLandscapeMenuNodeId()
-    {
-        if (!landscapeMenuNodeId_.has_value()) {
-            landscapeMenuNodeId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return landscapeMenuNodeId_.value();
-    }
+  int32_t GetMenuNodeId() const { return menuNodeId_.value(); }
 
-    void SetMenuNodeId(const int32_t menuNodeId)
-    {
-        menuNodeId_ = menuNodeId;
+  int32_t GetLandscapeMenuNodeId() {
+    if (!landscapeMenuNodeId_.has_value()) {
+      landscapeMenuNodeId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return landscapeMenuNodeId_.value();
+  }
 
-    void SetLandscapeMenuNodeId(const int32_t landscapeMenuNodeId)
-    {
-        landscapeMenuNodeId_ = landscapeMenuNodeId;
-    }
+  void SetMenuNodeId(const int32_t menuNodeId) { menuNodeId_ = menuNodeId; }
 
-    bool HasMenuNodeId() const
-    {
-        return menuNodeId_.has_value();
-    }
+  void SetLandscapeMenuNodeId(const int32_t landscapeMenuNodeId) {
+    landscapeMenuNodeId_ = landscapeMenuNodeId;
+  }
 
-    bool HasLandscapeMenuNodeId() const
-    {
-        return landscapeMenuNodeId_.has_value();
-    }
+  bool HasMenuNodeId() const { return menuNodeId_.has_value(); }
 
-    void OnCoordScrollStart();
-    float OnCoordScrollUpdate(float offset);
-    void OnCoordScrollEnd();
-    bool CanCoordScrollUp(float offset) const;
+  bool HasLandscapeMenuNodeId() const {
+    return landscapeMenuNodeId_.has_value();
+  }
 
-    bool GetToolbarHideStatus()
-    {
-        return isHideToolbar_;
-    }
+  void OnCoordScrollStart();
+  float OnCoordScrollUpdate(float offset);
+  void OnCoordScrollEnd();
+  bool CanCoordScrollUp(float offset) const;
 
-    void OnAttachToFrameNode() override;
-    void OnWindowFocused() override
-    {
-        WindowFocus(true);
-    }
+  bool GetToolbarHideStatus() { return isHideToolbar_; }
 
-    void OnWindowUnfocused() override
-    {
-        WindowFocus(false);
-    }
+  void OnAttachToFrameNode() override;
+  void OnWindowFocused() override { WindowFocus(true); }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
+  void OnWindowUnfocused() override { WindowFocus(false); }
 
-    std::list<int32_t> GetRouteOfFirstScope() override
-    {
-        return {};
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
 
-    bool IsEntryFocusView() override
-    {
-        return false;
-    }
+  std::list<int32_t> GetRouteOfFirstScope() override { return {}; }
 
-    int32_t GetMaxMenuNum() const
-    {
-        return maxMenuNums_;
-    }
+  bool IsEntryFocusView() override { return false; }
 
-    void SetMaxMenuNum(int32_t maxMenu)
-    {
-        maxMenuNums_ = maxMenu;
-    }
+  int32_t GetMaxMenuNum() const { return maxMenuNums_; }
 
-    bool NeedCoordWithScroll()
-    {
-        return !isHideTitlebar_ && titleMode_ == NavigationTitleMode::FREE;
-    }
-    OffsetF GetShowMenuOffset(const RefPtr<BarItemNode> barItemNode, RefPtr<FrameNode> menuNode);
+  void SetMaxMenuNum(int32_t maxMenu) { maxMenuNums_ = maxMenu; }
 
-    void SetAvoidKeyboardOffset(float avoidKeyboardOffset)
-    {
-        avoidKeyboardOffset_ = avoidKeyboardOffset;
-    }
-    float GetAvoidKeyboardOffset()
-    {
-        return avoidKeyboardOffset_;
-    }
+  bool NeedCoordWithScroll() {
+    return !isHideTitlebar_ && titleMode_ == NavigationTitleMode::FREE;
+  }
+  OffsetF GetShowMenuOffset(const RefPtr<BarItemNode> barItemNode,
+                            RefPtr<FrameNode> menuNode);
+
+  void SetAvoidKeyboardOffset(float avoidKeyboardOffset) {
+    avoidKeyboardOffset_ = avoidKeyboardOffset;
+  }
+  float GetAvoidKeyboardOffset() { return avoidKeyboardOffset_; }
 
 protected:
-    void OnDetachFromFrameNode(FrameNode* frameNode) override;
+  void OnDetachFromFrameNode(FrameNode *frameNode) override;
 
 private:
-    void WindowFocus(bool isFocus);
-    void OnWindowSizeChanged(int32_t width, int32_t height, WindowSizeChangeReason type) override;
-    void OnModifyDone() override;
-    void HandleOnDragStart(float offset);
-    void HandleOnDragUpdate(float offset);
-    void HandleOnDragEnd();
-    void OnColorConfigurationUpdate() override;
-    void SetNavBarMask(bool isWindowFocus);
+  void WindowFocus(bool isFocus);
+  void OnWindowSizeChanged(int32_t width, int32_t height,
+                           WindowSizeChangeReason type) override;
+  void OnModifyDone() override;
+  void HandleOnDragStart(float offset);
+  void HandleOnDragUpdate(float offset);
+  void HandleOnDragEnd();
+  void OnColorConfigurationUpdate() override;
+  void SetNavBarMask(bool isWindowFocus);
 
-    RefPtr<PanEvent> panEvent_;
-    WeakPtr<FrameNode> scrollableNode_;
-    bool isHideToolbar_ = false;
-    bool isHideTitlebar_ = false;
-    std::vector<NG::BarItem> titleBarMenuItems_;
-    std::vector<NG::BarItem> toolBarMenuItems_;
-    std::optional<int32_t> menuNodeId_;
-    std::optional<int32_t> landscapeMenuNodeId_;
-    RefPtr<FrictionMotion> motion_;
-    RefPtr<Animator> controller_;
-    NavigationTitleMode titleMode_ = NavigationTitleMode::FREE;
-    int32_t maxMenuNums_ = -1;
-    float avoidKeyboardOffset_ = 0.0f;
-    bool isWindowFocus_ = true;
+  RefPtr<PanEvent> panEvent_;
+  WeakPtr<FrameNode> scrollableNode_;
+  bool isHideToolbar_ = false;
+  bool isHideTitlebar_ = false;
+  std::vector<NG::BarItem> titleBarMenuItems_;
+  std::vector<NG::BarItem> toolBarMenuItems_;
+  std::optional<int32_t> menuNodeId_;
+  std::optional<int32_t> landscapeMenuNodeId_;
+  RefPtr<FrictionMotion> motion_;
+  RefPtr<Animator> controller_;
+  NavigationTitleMode titleMode_ = NavigationTitleMode::FREE;
+  int32_t maxMenuNums_ = -1;
+  float avoidKeyboardOffset_ = 0.0f;
+  bool isWindowFocus_ = true;
 };
 
 } // namespace OHOS::Ace::NG

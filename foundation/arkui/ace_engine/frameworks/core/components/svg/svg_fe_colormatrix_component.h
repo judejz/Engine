@@ -22,29 +22,28 @@
 namespace OHOS::Ace {
 
 class SvgFeColorMatrixComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(SvgFeColorMatrixComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(SvgFeColorMatrixComponent, ComponentGroup);
 
 public:
-    SvgFeColorMatrixComponent();
-    explicit SvgFeColorMatrixComponent(const std::list<RefPtr<Component>>& children);
-    ~SvgFeColorMatrixComponent() override = default;
-    void InitDeclaration();
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
-    void SetDeclaration(const RefPtr<SvgFeColorMatrixDeclaration>& declaration);
+  SvgFeColorMatrixComponent();
+  explicit SvgFeColorMatrixComponent(
+      const std::list<RefPtr<Component>> &children);
+  ~SvgFeColorMatrixComponent() override = default;
+  void InitDeclaration();
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  void SetDeclaration(const RefPtr<SvgFeColorMatrixDeclaration> &declaration);
 
-    const RefPtr<SvgFeColorMatrixDeclaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
+  const RefPtr<SvgFeColorMatrixDeclaration> &GetDeclaration() const {
+    return declaration_;
+  }
 
-    void Inherit(const RefPtr<SvgBaseDeclaration>& parent)
-    {
-        declaration_->Inherit(parent);
-    }
+  void Inherit(const RefPtr<SvgBaseDeclaration> &parent) {
+    declaration_->Inherit(parent);
+  }
 
 private:
-    RefPtr<SvgFeColorMatrixDeclaration> declaration_;
+  RefPtr<SvgFeColorMatrixDeclaration> declaration_;
 };
 
 } // namespace OHOS::Ace

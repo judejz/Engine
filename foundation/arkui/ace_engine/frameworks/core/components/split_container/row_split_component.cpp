@@ -20,14 +20,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> RowSplitComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<RowSplitElement>();
+RefPtr<Element> RowSplitComponent::CreateElement() {
+  return AceType::MakeRefPtr<RowSplitElement>();
 }
 
-RefPtr<RenderNode> RowSplitComponent::CreateRenderNode()
-{
-    return RenderRowSplit::Create();
+RefPtr<RenderNode> RowSplitComponent::CreateRenderNode() {
+  return RenderRowSplit::Create();
 }
 
 } // namespace OHOS::Ace

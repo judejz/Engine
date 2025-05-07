@@ -25,11 +25,11 @@ namespace OHOS::Ace {
 
 // ComposedElement just maintain a child element may have render node.
 class ACE_EXPORT ForEachElement : public MultiComposedElement {
-    DECLARE_ACE_TYPE(ForEachElement, MultiComposedElement);
+  DECLARE_ACE_TYPE(ForEachElement, MultiComposedElement);
 
 public:
-    explicit ForEachElement(const ComposeId& id) : MultiComposedElement(id) {}
-    ~ForEachElement() override = default;
+  explicit ForEachElement(const ComposeId &id) : MultiComposedElement(id) {}
+  ~ForEachElement() override = default;
 };
 
 } // namespace OHOS::Ace

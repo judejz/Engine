@@ -22,33 +22,28 @@ namespace Rosen {
 namespace Drawing {
 SkiaPicture::SkiaPicture() noexcept : skiaPicture_(nullptr) {}
 
-const sk_sp<SkPicture> SkiaPicture::GetPicture() const
-{
-    return skiaPicture_;
+const sk_sp<SkPicture> SkiaPicture::GetPicture() const { return skiaPicture_; }
+
+std::shared_ptr<Data> SkiaPicture::Serialize() const {
+  if (skiaPicture_ == nullptr) {
+    LOGD("SkiaPicture::Serialize, SkPicture is nullptr!");
+    return nullptr;
+  }
+
+  auto skData = skiaPicture_->serialize();
+  auto data = std::make_shared<Data>();
+  data->GetImpl<SkiaData>()->SetSkData(skData);
+
+  return data;
 }
 
-std::shared_ptr<Data> SkiaPicture::Serialize() const
-{
-    if (skiaPicture_ == nullptr) {
-        LOGD("SkiaPicture::Serialize, SkPicture is nullptr!");
-        return nullptr;
-    }
+bool SkiaPicture::Deserialize(std::shared_ptr<Data> data) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    auto skData = skiaPicture_->serialize();
-    auto data = std::make_shared<Data>();
-    data->GetImpl<SkiaData>()->SetSkData(skData);
-
-    return data;
-}
-
-bool SkiaPicture::Deserialize(std::shared_ptr<Data> data)
-{
-    if (data == nullptr) {
-        return false;
-    }
-
-    skiaPicture_ = SkPicture::MakeFromData(data->GetData(), data->GetSize());
-    return skiaPicture_ != nullptr;
+  skiaPicture_ = SkPicture::MakeFromData(data->GetData(), data->GetSize());
+  return skiaPicture_ != nullptr;
 }
 } // namespace Drawing
 } // namespace Rosen

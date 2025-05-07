@@ -27,27 +27,25 @@
 namespace OHOS::Ace {
 
 class RosenRenderSvgEllipse : public RenderSvgEllipse {
-    DECLARE_ACE_TYPE(RosenRenderSvgEllipse, RenderSvgEllipse);
+  DECLARE_ACE_TYPE(RosenRenderSvgEllipse, RenderSvgEllipse);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
-    void PaintDirectly(RenderContext& context, const Offset& offset) override;
+  void PaintDirectly(RenderContext &context, const Offset &offset) override;
 
-    bool HasEffectiveTransform() const override
-    {
-        return NeedTransform();
-    }
+  bool HasEffectiveTransform() const override { return NeedTransform(); }
 
-    void UpdateMotion(const std::string& path, const std::string& rotate, double percent) override;
+  void UpdateMotion(const std::string &path, const std::string &rotate,
+                    double percent) override;
 
-    Rect GetPaintBounds(const Offset& offset) override;
+  Rect GetPaintBounds(const Offset &offset) override;
 
 protected:
 #ifndef USE_ROSEN_DRAWING
-    void GetPath(SkPath& path);
+  void GetPath(SkPath &path);
 #else
-    void GetPath(RSPath& path);
+  void GetPath(RSPath &path);
 #endif
 
 private:

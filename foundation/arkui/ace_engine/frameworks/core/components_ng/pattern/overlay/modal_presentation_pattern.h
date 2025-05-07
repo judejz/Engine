@@ -24,182 +24,141 @@
 
 namespace OHOS::Ace::NG {
 enum class ContentCoverDismissReason {
-    BACK_PRESSED = 0,
-    TOUCH_OUTSIDE,
-    CLOSE_BUTTON,
+  BACK_PRESSED = 0,
+  TOUCH_OUTSIDE,
+  CLOSE_BUTTON,
 };
 
-class ACE_EXPORT ModalPresentationPattern : public PopupBasePattern, public FocusView {
-    DECLARE_ACE_TYPE(ModalPresentationPattern, PopupBasePattern, FocusView);
+class ACE_EXPORT ModalPresentationPattern : public PopupBasePattern,
+                                            public FocusView {
+  DECLARE_ACE_TYPE(ModalPresentationPattern, PopupBasePattern, FocusView);
 
 public:
-    ModalPresentationPattern(int32_t targetId, ModalTransition type, std::function<void(const std::string&)>&& callback)
-        : targetId_(targetId), type_(type), callback_(std::move(callback))
-    {}
-    ~ModalPresentationPattern() override = default;
+  ModalPresentationPattern(int32_t targetId, ModalTransition type,
+                           std::function<void(const std::string &)> &&callback)
+      : targetId_(targetId), type_(type), callback_(std::move(callback)) {}
+  ~ModalPresentationPattern() override = default;
 
-    bool IsMeasureBoundary() const override
-    {
-        return true;
+  bool IsMeasureBoundary() const override { return true; }
+
+  bool IsAtomicNode() const override { return false; }
+
+  int32_t GetTargetId() const override { return targetId_; }
+
+  ModalTransition GetType() const { return type_; }
+
+  void SetType(ModalTransition type) { type_ = type; }
+
+  void FireCallback(const std::string &value) {
+    if (callback_) {
+      callback_(value);
     }
+  }
 
-    bool IsAtomicNode() const override
-    {
-        return false;
+  void SetHasTransitionEffect(const bool hasTransitionEffect) {
+    hasTransitionEffect_ = hasTransitionEffect;
+  }
+
+  bool HasTransitionEffect() const { return hasTransitionEffect_; }
+
+  void UpdateOnWillDismiss(
+      const std::function<void(int32_t)> &&onWillDismiss) // todo
+  {
+    onWillDismiss_ = std::move(onWillDismiss);
+  }
+
+  bool HasOnWillDismiss() const {
+    if (onWillDismiss_) {
+      return true;
     }
+    return false;
+  }
 
-    int32_t GetTargetId() const override
-    {
-        return targetId_;
+  void CallOnWillDismiss(const int32_t reason) {
+    if (onWillDismiss_) {
+      onWillDismiss_(reason);
     }
+  }
 
-    ModalTransition GetType() const
-    {
-        return type_;
+  void ModalInteractiveDismiss();
+
+  void UpdateOnDisappear(std::function<void()> &&onDisappear) {
+    onDisappear_ = std::move(onDisappear);
+    isExecuteOnDisappear_ = false;
+  }
+
+  void OnDisappear() {
+    if (onDisappear_) {
+      isExecuteOnDisappear_ = true;
+      onDisappear_();
     }
+  }
 
-    void SetType(ModalTransition type)
-    {
-        type_ = type;
+  void UpdateOnWillDisappear(std::function<void()> &&onWillDisappear) {
+    onWillDisappear_ = std::move(onWillDisappear);
+  }
+
+  void OnWillDisappear() {
+    if (onWillDisappear_) {
+      onWillDisappear_();
     }
+  }
 
-    void FireCallback(const std::string& value)
-    {
-        if (callback_) {
-            callback_(value);
-        }
+  void UpdateOnAppear(std::function<void()> &&onAppear) {
+    onAppear_ = std::move(onAppear);
+  }
+
+  void OnAppear() {
+    if (onAppear_) {
+      onAppear_();
     }
+  }
 
-    void SetHasTransitionEffect(const bool hasTransitionEffect)
-    {
-        hasTransitionEffect_ = hasTransitionEffect;
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
 
-    bool HasTransitionEffect() const
-    {
-        return hasTransitionEffect_;
-    }
+  std::list<int32_t> GetRouteOfFirstScope() override { return {0}; }
 
-    void UpdateOnWillDismiss(const std::function<void(int32_t)>&& onWillDismiss) //todo
-    {
-        onWillDismiss_ = std::move(onWillDismiss);
-    }
+  bool IsExecuteOnDisappear() const { return isExecuteOnDisappear_; }
 
-    bool HasOnWillDismiss() const
-    {
-        if (onWillDismiss_) {
-            return true;
-        }
-        return false;
-    }
+  bool IsUIExtension() const { return isUIExtension_; }
 
-    void CallOnWillDismiss(const int32_t reason)
-    {
-        if (onWillDismiss_) {
-            onWillDismiss_(reason);
-        }
-    }
+  void SetProhibitedRemoveByRouter(bool prohibitedRemoveByRouter) {
+    prohibitedRemoveByRouter_ = prohibitedRemoveByRouter;
+  }
 
-    void ModalInteractiveDismiss();
+  bool IsProhibitedRemoveByRouter() const { return prohibitedRemoveByRouter_; }
 
-    void UpdateOnDisappear(std::function<void()>&& onDisappear) {
-        onDisappear_ = std::move(onDisappear);
-        isExecuteOnDisappear_ = false;
-    }
+  bool AvoidKeyboard() const override {
+    // If UIExtensionComponent uses ModalPage, ModalPage will avoid KeyBoard.
+    return isUIExtension_;
+  }
 
-    void OnDisappear() {
-        if (onDisappear_) {
-            isExecuteOnDisappear_ = true;
-            onDisappear_();
-        }
-    }
+  void UpdateUIExtensionMode(bool isUIExtension) {
+    isUIExtension_ = isUIExtension;
+  }
 
-    void UpdateOnWillDisappear(std::function<void()>&& onWillDisappear)
-    {
-        onWillDisappear_ = std::move(onWillDisappear);
-    }
-
-    void OnWillDisappear()
-    {
-        if (onWillDisappear_) {
-            onWillDisappear_();
-        }
-    }
-
-    void UpdateOnAppear(std::function<void()>&& onAppear)
-    {
-        onAppear_ = std::move(onAppear);
-    }
-
-    void OnAppear()
-    {
-        if (onAppear_) {
-            onAppear_();
-        }
-    }
-
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
-
-    std::list<int32_t> GetRouteOfFirstScope() override
-    {
-        return { 0 };
-    }
-
-    bool IsExecuteOnDisappear() const
-    {
-        return isExecuteOnDisappear_;
-    }
-
-    bool IsUIExtension() const
-    {
-        return isUIExtension_;
-    }
-
-    void SetProhibitedRemoveByRouter(bool prohibitedRemoveByRouter)
-    {
-        prohibitedRemoveByRouter_ = prohibitedRemoveByRouter;
-    }
-
-    bool IsProhibitedRemoveByRouter() const
-    {
-        return prohibitedRemoveByRouter_;
-    }
-
-    bool AvoidKeyboard() const override
-    {
-        // If UIExtensionComponent uses ModalPage, ModalPage will avoid KeyBoard.
-        return isUIExtension_;
-    }
-
-    void UpdateUIExtensionMode(bool isUIExtension)
-    {
-        isUIExtension_ = isUIExtension;
-    }
-
-    bool AvoidBottom() const override
-    {
-        // If UIExtensionComponent uses ModalPage, ModalPage will not avoid bottom.
-        return !isUIExtension_;
-    }
+  bool AvoidBottom() const override {
+    // If UIExtensionComponent uses ModalPage, ModalPage will not avoid bottom.
+    return !isUIExtension_;
+  }
 
 private:
-    void OnAttachToFrameNode() override;
-    bool isUIExtension_ = false;
-    bool prohibitedRemoveByRouter_ = false;
-    int32_t targetId_ = -1;
-    ModalTransition type_ = ModalTransition::DEFAULT;
-    bool hasTransitionEffect_ = false;
-    std::function<void(const int32_t& info)> onWillDismiss_;
-    std::function<void(const std::string&)> callback_;
-    std::function<void()> onDisappear_;
-    std::function<void()> onWillDisappear_;
-    std::function<void()> onAppear_;
-    bool isExecuteOnDisappear_ = false;
+  void OnAttachToFrameNode() override;
+  bool isUIExtension_ = false;
+  bool prohibitedRemoveByRouter_ = false;
+  int32_t targetId_ = -1;
+  ModalTransition type_ = ModalTransition::DEFAULT;
+  bool hasTransitionEffect_ = false;
+  std::function<void(const int32_t &info)> onWillDismiss_;
+  std::function<void(const std::string &)> callback_;
+  std::function<void()> onDisappear_;
+  std::function<void()> onWillDisappear_;
+  std::function<void()> onAppear_;
+  bool isExecuteOnDisappear_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ModalPresentationPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(ModalPresentationPattern);
 };
 } // namespace OHOS::Ace::NG
 

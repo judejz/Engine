@@ -43,533 +43,341 @@ constexpr int DIALOG_TITLE_MAX_LINES_VALUE = 2;
 
 } // namespace
 /**
- * DialogTheme defines color and styles of DialogComponent. DialogTheme should be built
- * using DialogTheme::Builder.
+ * DialogTheme defines color and styles of DialogComponent. DialogTheme should
+ * be built using DialogTheme::Builder.
  */
 class DialogTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(DialogTheme, Theme);
+  DECLARE_ACE_TYPE(DialogTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
-
-        RefPtr<DialogTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<DialogTheme> theme = AceType::Claim(new DialogTheme());
-            if (!themeConstants) {
-                return theme;
-            }
-            // init theme from global data
-            ParseNewPattern(themeConstants, theme);
-            ParsePattern(themeConstants, theme);
-            return theme;
-        }
-
-        void ParsePattern(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<DialogTheme>& theme) const;
-        void ParseNewPattern(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<DialogTheme>& theme) const;
-    };
-
-    ~DialogTheme() override = default;
-
-    const Radius& GetRadius() const
-    {
-        return radius_;
-    }
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-    const Color& GetBackgroundColor() const
-    {
-        return backgroundColor_;
+    RefPtr<DialogTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<DialogTheme> theme = AceType::Claim(new DialogTheme());
+      if (!themeConstants) {
+        return theme;
+      }
+      // init theme from global data
+      ParseNewPattern(themeConstants, theme);
+      ParsePattern(themeConstants, theme);
+      return theme;
     }
 
-    const Color& GetCommonButtonBgColor() const
-    {
-        return commonButtonBgColor_;
-    }
+    void ParsePattern(const RefPtr<ThemeConstants> &themeConstants,
+                      const RefPtr<DialogTheme> &theme) const;
+    void ParseNewPattern(const RefPtr<ThemeConstants> &themeConstants,
+                         const RefPtr<DialogTheme> &theme) const;
+  };
 
-    const Color& GetEmphasizeButtonBgColor() const
-    {
-        return emphasizeButtonBgColor_;
-    }
+  ~DialogTheme() override = default;
 
-    const TextStyle& GetTitleTextStyle() const
-    {
-        return titleTextStyle_;
-    }
+  const Radius &GetRadius() const { return radius_; }
 
-    const TextStyle& GetSubTitleTextStyle() const
-    {
-        return subtitleTextStyle_;
-    }
+  const Color &GetBackgroundColor() const { return backgroundColor_; }
 
-    const Dimension& GetTitleMinFontSize() const
-    {
-        return titleMinFontSize_;
-    }
+  const Color &GetCommonButtonBgColor() const { return commonButtonBgColor_; }
 
-    const Dimension& GetContentMinFontSize() const
-    {
-        return contentMinFontSize_;
-    }
+  const Color &GetEmphasizeButtonBgColor() const {
+    return emphasizeButtonBgColor_;
+  }
 
-    uint32_t GetTitleMaxLines() const
-    {
-        return titleMaxLines_;
-    }
+  const TextStyle &GetTitleTextStyle() const { return titleTextStyle_; }
 
-    const TextStyle& GetContentTextStyle() const
-    {
-        return contentTextStyle_;
-    }
+  const TextStyle &GetSubTitleTextStyle() const { return subtitleTextStyle_; }
 
-    const Edge& GetDefaultPadding() const
-    {
-        return defaultPadding_;
-    }
+  const Dimension &GetTitleMinFontSize() const { return titleMinFontSize_; }
 
-    const Edge& GetAdjustPadding() const
-    {
-        return adjustPadding_;
-    }
+  const Dimension &GetContentMinFontSize() const { return contentMinFontSize_; }
 
-    const Edge& GetTitleDefaultPadding() const
-    {
-        return titleDefaultPadding_;
-    }
+  uint32_t GetTitleMaxLines() const { return titleMaxLines_; }
 
-    const Edge& GetTitleAdjustPadding() const
-    {
-        return titleAdjustPadding_;
-    }
+  const TextStyle &GetContentTextStyle() const { return contentTextStyle_; }
 
-    const Edge& GetContentDefaultPadding() const
-    {
-        return contentDefaultPadding_;
-    }
+  const Edge &GetDefaultPadding() const { return defaultPadding_; }
 
-    const Edge& GetContentAdjustPadding() const
-    {
-        return contentAdjustPadding_;
-    }
+  const Edge &GetAdjustPadding() const { return adjustPadding_; }
 
-    const Edge& GetActionsPadding() const
-    {
-        return actionsPadding_;
-    }
+  const Edge &GetTitleDefaultPadding() const { return titleDefaultPadding_; }
 
-    const Edge& GetButtonPaddingLeft() const
-    {
-        return buttonPaddingLeft_;
-    }
+  const Edge &GetTitleAdjustPadding() const { return titleAdjustPadding_; }
 
-    const Edge& GetButtonPaddingRight() const
-    {
-        return buttonPaddingRight_;
-    }
+  const Edge &GetContentDefaultPadding() const {
+    return contentDefaultPadding_;
+  }
 
-    const Edge& GetButtonPaddingCenter() const
-    {
-        return buttonPaddingCenter_;
-    }
+  const Edge &GetContentAdjustPadding() const { return contentAdjustPadding_; }
 
-    const Dimension& GetButtonPaddingBottom() const
-    {
-        return buttonPaddingBottom_;
-    }
+  const Edge &GetActionsPadding() const { return actionsPadding_; }
 
-    const Dimension& GetSingleButtonPaddingStart() const
-    {
-        return singleButtonPaddingStart_;
-    }
+  const Edge &GetButtonPaddingLeft() const { return buttonPaddingLeft_; }
 
-    const Dimension& GetSingleButtonPaddingEnd() const
-    {
-        return singleButtonPaddingEnd_;
-    }
+  const Edge &GetButtonPaddingRight() const { return buttonPaddingRight_; }
 
-    const Dimension& GetMutiButtonPaddingStart() const
-    {
-        return mutiButtonPaddingStart_;
-    }
+  const Edge &GetButtonPaddingCenter() const { return buttonPaddingCenter_; }
 
-    const Dimension& GetMutiButtonPaddingEnd() const
-    {
-        return mutiButtonPaddingEnd_;
-    }
+  const Dimension &GetButtonPaddingBottom() const {
+    return buttonPaddingBottom_;
+  }
 
-    const Dimension& GetMutiButtonPaddingHorizontal() const
-    {
-        return mutiButtonPaddingHorizontal_;
-    }
+  const Dimension &GetSingleButtonPaddingStart() const {
+    return singleButtonPaddingStart_;
+  }
 
-    const Dimension& GetMutiButtonPaddingVertical() const
-    {
-        return mutiButtonPaddingVertical_;
-    }
+  const Dimension &GetSingleButtonPaddingEnd() const {
+    return singleButtonPaddingEnd_;
+  }
 
-    const Dimension& GetButtonSpacingHorizontal() const
-    {
-        return buttonSpacingHorizontal_;
-    }
+  const Dimension &GetMutiButtonPaddingStart() const {
+    return mutiButtonPaddingStart_;
+  }
 
-    const Dimension& GetButtonSpacingVertical() const
-    {
-        return buttonSpacingVertical_;
-    }
+  const Dimension &GetMutiButtonPaddingEnd() const {
+    return mutiButtonPaddingEnd_;
+  }
 
-    const Dimension& GetDividerLength() const
-    {
-        return dividerLength_;
-    }
+  const Dimension &GetMutiButtonPaddingHorizontal() const {
+    return mutiButtonPaddingHorizontal_;
+  }
 
-    const Dimension& GetDividerBetweenButtonWidth_() const
-    {
-        return dividerBetweenButtonWidth_;
-    }
+  const Dimension &GetMutiButtonPaddingVertical() const {
+    return mutiButtonPaddingVertical_;
+  }
 
-    const Color& GetButtonBackgroundColor() const
-    {
-        return buttonBackgroundColor_;
-    }
+  const Dimension &GetButtonSpacingHorizontal() const {
+    return buttonSpacingHorizontal_;
+  }
 
-    const Color& GetButtonClickedColor() const
-    {
-        return buttonClickedColor_;
-    }
+  const Dimension &GetButtonSpacingVertical() const {
+    return buttonSpacingVertical_;
+  }
 
-    const Color& GetButtonHighlightBgColor() const
-    {
-        return buttonHighlightBgColor_;
-    }
+  const Dimension &GetDividerLength() const { return dividerLength_; }
 
-    const Color& GetButtonHighlightFontColor() const
-    {
-        return buttonHighlightFontColor_;
-    }
+  const Dimension &GetDividerBetweenButtonWidth_() const {
+    return dividerBetweenButtonWidth_;
+  }
 
-    const Color& GetButtonDefaultBgColor() const
-    {
-        return buttonDefaultBgColor_;
-    }
+  const Color &GetButtonBackgroundColor() const {
+    return buttonBackgroundColor_;
+  }
 
-    const Color& GetButtonDefaultFontColor() const
-    {
-        return buttonDefaultFontColor_;
-    }
+  const Color &GetButtonClickedColor() const { return buttonClickedColor_; }
 
-    double GetFrameStart() const
-    {
-        return frameStart_;
-    }
+  const Color &GetButtonHighlightBgColor() const {
+    return buttonHighlightBgColor_;
+  }
 
-    double GetFrameEnd() const
-    {
-        return frameEnd_;
-    }
+  const Color &GetButtonHighlightFontColor() const {
+    return buttonHighlightFontColor_;
+  }
 
-    double GetScaleStart() const
-    {
-        return scaleStart_;
-    }
+  const Color &GetButtonDefaultBgColor() const { return buttonDefaultBgColor_; }
 
-    double GetScaleEnd() const
-    {
-        return scaleEnd_;
-    }
+  const Color &GetButtonDefaultFontColor() const {
+    return buttonDefaultFontColor_;
+  }
 
-    double GetOpacityStart() const
-    {
-        return opacityStart_;
-    }
+  double GetFrameStart() const { return frameStart_; }
 
-    double GetOpacityEnd() const
-    {
-        return opacityEnd_;
-    }
+  double GetFrameEnd() const { return frameEnd_; }
 
-    const Dimension& GetTranslateValue() const
-    {
-        return translateValue_;
-    }
+  double GetScaleStart() const { return scaleStart_; }
 
-    const Color& GetMaskColorStart() const
-    {
-        return maskColorStart_;
-    }
+  double GetScaleEnd() const { return scaleEnd_; }
 
-    const Color& GetMaskColorEnd() const
-    {
-        return maskColorEnd_;
-    }
+  double GetOpacityStart() const { return opacityStart_; }
 
-    const Color& GetCommonButtonTextColor() const
-    {
-        return commonButtonTextColor_;
-    }
+  double GetOpacityEnd() const { return opacityEnd_; }
 
-    const Color& GetEmphasizeButtonTextColor() const
-    {
-        return emphasizeButtonTextColor_;
-    }
+  const Dimension &GetTranslateValue() const { return translateValue_; }
 
-    int32_t GetOpacityAnimationDurIn() const
-    {
-        return opacityAnimationDurIn_;
-    }
+  const Color &GetMaskColorStart() const { return maskColorStart_; }
 
-    int32_t GetAnimationDurationIn() const
-    {
-        return animationDurationIn_;
-    }
+  const Color &GetMaskColorEnd() const { return maskColorEnd_; }
 
-    int32_t GetAnimationDurationOut() const
-    {
-        return animationDurationOut_;
-    }
+  const Color &GetCommonButtonTextColor() const {
+    return commonButtonTextColor_;
+  }
 
-    const Color& GetDividerColor()
-    {
-        return dividerColor_;
-    }
+  const Color &GetEmphasizeButtonTextColor() const {
+    return emphasizeButtonTextColor_;
+  }
 
-    const Dimension& GetDividerWidth()
-    {
-        return dividerWidth_;
-    }
+  int32_t GetOpacityAnimationDurIn() const { return opacityAnimationDurIn_; }
 
-    const Dimension& GetDividerHeight()
-    {
-        return dividerHeight_;
-    }
+  int32_t GetAnimationDurationIn() const { return animationDurationIn_; }
 
-    const Edge& GetDividerPadding()
-    {
-        return dividerPadding_;
-    }
+  int32_t GetAnimationDurationOut() const { return animationDurationOut_; }
 
-    const Dimension& GetMarginBottom() const
-    {
-        return marginBottom_;
-    }
+  const Color &GetDividerColor() { return dividerColor_; }
 
-    const Dimension& GetMarginLeft() const
-    {
-        return marginLeft_;
-    }
+  const Dimension &GetDividerWidth() { return dividerWidth_; }
 
-    const Dimension& GetMarginRight() const
-    {
-        return marginRight_;
-    }
+  const Dimension &GetDividerHeight() { return dividerHeight_; }
 
-    const Dimension& GetButtonHeight() const
-    {
-        return buttonHeight_;
-    }
+  const Edge &GetDividerPadding() { return dividerPadding_; }
 
-    const Dimension& GetButtonTextSize() const
-    {
-        return buttonTextSize_;
-    }
+  const Dimension &GetMarginBottom() const { return marginBottom_; }
 
-    const Dimension& GetMinButtonTextSize() const
-    {
-        return buttonMinTextSize_;
-    }
+  const Dimension &GetMarginLeft() const { return marginLeft_; }
 
-    const Dimension& GetDefaultPaddingBottomFixed()
-    {
-        return defaultPaddingBottomFixed_;
-    }
+  const Dimension &GetMarginRight() const { return marginRight_; }
 
-    const Dimension& GetDefaultDialogMarginBottom()
-    {
-        return defaultDialogMarginBottom_;
-    }
+  const Dimension &GetButtonHeight() const { return buttonHeight_; }
 
-    const std::string& GetMultipleDialogDisplay()
-    {
-        return multipleDialogDisplay_;
-    }
+  const Dimension &GetButtonTextSize() const { return buttonTextSize_; }
 
-    bool GetExpandDisplay() const
-    {
-        return expandDisplay_;
-    }
+  const Dimension &GetMinButtonTextSize() const { return buttonMinTextSize_; }
 
-    const Dimension& GetButtonWithContentPadding() const
-    {
-        return buttonWithContentPadding_;
-    }
+  const Dimension &GetDefaultPaddingBottomFixed() {
+    return defaultPaddingBottomFixed_;
+  }
 
-    const Dimension& GetContainerMaxWidth() const
-    {
-        return containerMaxWidth_;
-    }
+  const Dimension &GetDefaultDialogMarginBottom() {
+    return defaultDialogMarginBottom_;
+  }
 
-    uint32_t GetDefaultShadowOn() const
-    {
-        return defaultShadowOn_;
-    }
+  const std::string &GetMultipleDialogDisplay() {
+    return multipleDialogDisplay_;
+  }
 
-    uint32_t GetDefaultShadowOff() const
-    {
-        return defaultShadowOff_;
-    }
-    const DialogAlignment& GetAlignment() const
-    {
-        return alignment_;
-    }
+  bool GetExpandDisplay() const { return expandDisplay_; }
 
-    double GetMaxSizeScaleLandscape() const
-    {
-        return maxSizeScaleLandscape_;
-    }
+  const Dimension &GetButtonWithContentPadding() const {
+    return buttonWithContentPadding_;
+  }
 
-    double GetMaxSizeScalePortrait() const
-    {
-        return maxSizeScalePortrait_;
-    }
+  const Dimension &GetContainerMaxWidth() const { return containerMaxWidth_; }
 
-    const FlexAlign& GetScrollFlexAlign() const
-    {
-        return scrollFlexAlign_;
-    }
+  uint32_t GetDefaultShadowOn() const { return defaultShadowOn_; }
 
-    const NG::MeasureType& GetColumnMeasureType() const
-    {
-        return columnMeasureType_;
-    }
+  uint32_t GetDefaultShadowOff() const { return defaultShadowOff_; }
+  const DialogAlignment &GetAlignment() const { return alignment_; }
 
-    double GetMinFontScaleForElderly() const
-    {
-        return minFontScaleForElderly_;
-    }
+  double GetMaxSizeScaleLandscape() const { return maxSizeScaleLandscape_; }
 
-    double GetDialogDefaultScale() const
-    {
-        return dialogDefaultScale_;
-    }
+  double GetMaxSizeScalePortrait() const { return maxSizeScalePortrait_; }
 
-    double GetContentMaxFontScale() const
-    {
-        return contentMaxFontScale_;
-    }
+  const FlexAlign &GetScrollFlexAlign() const { return scrollFlexAlign_; }
 
-    double GetContentLandscapeMaxFontScale() const
-    {
-        return contentLandscapeMaxFontScale_;
-    }
+  const NG::MeasureType &GetColumnMeasureType() const {
+    return columnMeasureType_;
+  }
 
-    double GetButtonMaxFontScale() const
-    {
-        return buttonMaxFontScale_;
-    }
+  double GetMinFontScaleForElderly() const { return minFontScaleForElderly_; }
 
-    double GetButtonLandscapeMaxFontScale() const
-    {
-        return buttonLandscapeMaxFontScale_;
-    }
+  double GetDialogDefaultScale() const { return dialogDefaultScale_; }
 
-    double GetTitleMaxFontScale() const
-    {
-        return titleMaxFontScale_;
-    }
+  double GetContentMaxFontScale() const { return contentMaxFontScale_; }
 
-    const Dimension& GetDialogLandscapeHeightBoundary() const
-    {
-        return dialogLandscapeHeightBoundary_;
-    }
+  double GetContentLandscapeMaxFontScale() const {
+    return contentLandscapeMaxFontScale_;
+  }
+
+  double GetButtonMaxFontScale() const { return buttonMaxFontScale_; }
+
+  double GetButtonLandscapeMaxFontScale() const {
+    return buttonLandscapeMaxFontScale_;
+  }
+
+  double GetTitleMaxFontScale() const { return titleMaxFontScale_; }
+
+  const Dimension &GetDialogLandscapeHeightBoundary() const {
+    return dialogLandscapeHeightBoundary_;
+  }
 
 protected:
-    DialogTheme() = default;
+  DialogTheme() = default;
 
 private:
-    Radius radius_;
-    Color backgroundColor_;
-    TextStyle titleTextStyle_;
-    TextStyle subtitleTextStyle_;
-    TextStyle contentTextStyle_;
-    Dimension titleMinFontSize_;
-    Dimension contentMinFontSize_;
-    uint32_t titleMaxLines_ = 1;
-    Edge defaultPadding_;
-    Edge adjustPadding_;
-    Edge titleDefaultPadding_;
-    Edge titleAdjustPadding_;
-    Edge contentDefaultPadding_;
-    Edge contentAdjustPadding_;
-    Edge actionsPadding_;
-    Edge buttonPaddingLeft_;
-    Edge buttonPaddingRight_;
-    Edge buttonPaddingCenter_;
-    Dimension buttonSpacingHorizontal_;
-    Dimension buttonSpacingVertical_;
-    Dimension dividerLength_;
-    Dimension dividerBetweenButtonWidth_;
-    Dimension dialogLandscapeHeightBoundary_;
-    Color buttonBackgroundColor_;
-    Color buttonClickedColor_;
-    Color buttonHighlightBgColor_;
-    Color buttonHighlightFontColor_;
-    Color buttonDefaultBgColor_;
-    Color buttonDefaultFontColor_;
-    Color emphasizeButtonTextColor_;
-    Dimension translateValue_;
-    double frameStart_ = 0.0;
-    double frameEnd_ = 1.0;
-    double scaleStart_ = 0.0;
-    double scaleEnd_ = 1.0;
-    double opacityStart_ = 0.0;
-    double opacityEnd_ = 1.0;
-    double minFontScaleForElderly_ = 1.75;
-    double dialogDefaultScale_ = 1.0;
-    double contentMaxFontScale_ = 3.2;
-    double contentLandscapeMaxFontScale_ = 2.0;
-    double buttonMaxFontScale_ = 3.2;
-    double buttonLandscapeMaxFontScale_ = 2.0;
-    double titleMaxFontScale_ = 2.0;
-    int32_t animationDurationIn_ = 250;
-    int32_t opacityAnimationDurIn_ = 150;
-    int32_t animationDurationOut_ = 250;
-    Color maskColorStart_;
-    Color maskColorEnd_;
-    Color dividerColor_;
-    Color commonButtonBgColor_;
-    Color commonButtonTextColor_;
-    Color emphasizeButtonBgColor_;
-    Dimension dividerWidth_;
-    Dimension dividerHeight_;
-    Edge dividerPadding_;
-    Dimension marginLeft_;
-    Dimension marginRight_;
-    Dimension marginBottom_;
-    Dimension buttonHeight_;
-    Dimension buttonTextSize_;
-    Dimension buttonMinTextSize_;
-    Dimension minButtonWidth_;
-    Dimension maxButtonWidth_;
-    Dimension defaultPaddingBottomFixed_;
-    Dimension defaultDialogMarginBottom_;
-    Dimension buttonPaddingBottom_;
-    Dimension singleButtonPaddingStart_;
-    Dimension singleButtonPaddingEnd_;
-    Dimension mutiButtonPaddingStart_;
-    Dimension mutiButtonPaddingEnd_;
-    Dimension mutiButtonPaddingHorizontal_;
-    Dimension mutiButtonPaddingVertical_;
-    std::string multipleDialogDisplay_;
-    bool expandDisplay_ = false;
-    Dimension buttonWithContentPadding_;
-    Dimension containerMaxWidth_;
-    uint32_t defaultShadowOn_ = 6;
-    uint32_t defaultShadowOff_ = 6;
-    DialogAlignment alignment_;
-    double maxSizeScaleLandscape_ = 0.9;
-    double maxSizeScalePortrait_ = 0.8;
-    FlexAlign scrollFlexAlign_ = FlexAlign::FLEX_START;
-    NG::MeasureType columnMeasureType_ = NG::MeasureType::MATCH_CONTENT;
+  Radius radius_;
+  Color backgroundColor_;
+  TextStyle titleTextStyle_;
+  TextStyle subtitleTextStyle_;
+  TextStyle contentTextStyle_;
+  Dimension titleMinFontSize_;
+  Dimension contentMinFontSize_;
+  uint32_t titleMaxLines_ = 1;
+  Edge defaultPadding_;
+  Edge adjustPadding_;
+  Edge titleDefaultPadding_;
+  Edge titleAdjustPadding_;
+  Edge contentDefaultPadding_;
+  Edge contentAdjustPadding_;
+  Edge actionsPadding_;
+  Edge buttonPaddingLeft_;
+  Edge buttonPaddingRight_;
+  Edge buttonPaddingCenter_;
+  Dimension buttonSpacingHorizontal_;
+  Dimension buttonSpacingVertical_;
+  Dimension dividerLength_;
+  Dimension dividerBetweenButtonWidth_;
+  Dimension dialogLandscapeHeightBoundary_;
+  Color buttonBackgroundColor_;
+  Color buttonClickedColor_;
+  Color buttonHighlightBgColor_;
+  Color buttonHighlightFontColor_;
+  Color buttonDefaultBgColor_;
+  Color buttonDefaultFontColor_;
+  Color emphasizeButtonTextColor_;
+  Dimension translateValue_;
+  double frameStart_ = 0.0;
+  double frameEnd_ = 1.0;
+  double scaleStart_ = 0.0;
+  double scaleEnd_ = 1.0;
+  double opacityStart_ = 0.0;
+  double opacityEnd_ = 1.0;
+  double minFontScaleForElderly_ = 1.75;
+  double dialogDefaultScale_ = 1.0;
+  double contentMaxFontScale_ = 3.2;
+  double contentLandscapeMaxFontScale_ = 2.0;
+  double buttonMaxFontScale_ = 3.2;
+  double buttonLandscapeMaxFontScale_ = 2.0;
+  double titleMaxFontScale_ = 2.0;
+  int32_t animationDurationIn_ = 250;
+  int32_t opacityAnimationDurIn_ = 150;
+  int32_t animationDurationOut_ = 250;
+  Color maskColorStart_;
+  Color maskColorEnd_;
+  Color dividerColor_;
+  Color commonButtonBgColor_;
+  Color commonButtonTextColor_;
+  Color emphasizeButtonBgColor_;
+  Dimension dividerWidth_;
+  Dimension dividerHeight_;
+  Edge dividerPadding_;
+  Dimension marginLeft_;
+  Dimension marginRight_;
+  Dimension marginBottom_;
+  Dimension buttonHeight_;
+  Dimension buttonTextSize_;
+  Dimension buttonMinTextSize_;
+  Dimension minButtonWidth_;
+  Dimension maxButtonWidth_;
+  Dimension defaultPaddingBottomFixed_;
+  Dimension defaultDialogMarginBottom_;
+  Dimension buttonPaddingBottom_;
+  Dimension singleButtonPaddingStart_;
+  Dimension singleButtonPaddingEnd_;
+  Dimension mutiButtonPaddingStart_;
+  Dimension mutiButtonPaddingEnd_;
+  Dimension mutiButtonPaddingHorizontal_;
+  Dimension mutiButtonPaddingVertical_;
+  std::string multipleDialogDisplay_;
+  bool expandDisplay_ = false;
+  Dimension buttonWithContentPadding_;
+  Dimension containerMaxWidth_;
+  uint32_t defaultShadowOn_ = 6;
+  uint32_t defaultShadowOff_ = 6;
+  DialogAlignment alignment_;
+  double maxSizeScaleLandscape_ = 0.9;
+  double maxSizeScalePortrait_ = 0.8;
+  FlexAlign scrollFlexAlign_ = FlexAlign::FLEX_START;
+  NG::MeasureType columnMeasureType_ = NG::MeasureType::MATCH_CONTENT;
 };
 
 } // namespace OHOS::Ace

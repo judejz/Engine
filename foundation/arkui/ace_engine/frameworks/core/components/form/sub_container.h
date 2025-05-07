@@ -29,169 +29,135 @@
 
 namespace OHOS::Ace {
 class ACE_EXPORT SubContainer : public virtual AceType {
-    DECLARE_ACE_TYPE(SubContainer, AceType);
+  DECLARE_ACE_TYPE(SubContainer, AceType);
 
 public:
-    using OnFormAcquiredCallback = std::function<void(const int64_t)>;
-    using OnFormLoadCallback = std::function<void()>;
-    using OnFormVisibleCallback = std::function<void()>;
+  using OnFormAcquiredCallback = std::function<void(const int64_t)>;
+  using OnFormLoadCallback = std::function<void()>;
+  using OnFormVisibleCallback = std::function<void()>;
 
-    explicit SubContainer(const WeakPtr<PipelineBase>& context) : outSidePipelineContext_(context) {}
-    SubContainer(const WeakPtr<PipelineBase>& context, int32_t instanceId)
-        : outSidePipelineContext_(context), instanceId_(instanceId)
-    {}
-    ~SubContainer();
+  explicit SubContainer(const WeakPtr<PipelineBase> &context)
+      : outSidePipelineContext_(context) {}
+  SubContainer(const WeakPtr<PipelineBase> &context, int32_t instanceId)
+      : outSidePipelineContext_(context), instanceId_(instanceId) {}
+  ~SubContainer();
 
-    void Initialize();
-    void RunCard(int64_t formId, const std::string& path, const std::string& module, const std::string& data,
-        const std::map<std::string, sptr<AppExecFwk::FormAshmem>>& imageDataMap, const std::string& formSrc,
-        const FrontendType& cardType, const FrontendType& uiSyntax);
-    void RunSameCard();
-    void UpdateCard(
-        const std::string& content, const std::map<std::string, sptr<AppExecFwk::FormAshmem>>& imageDataMap);
-    void Destroy();
-    void GetNamesOfSharedImage(std::vector<std::string>& picNameArray);
-    void UpdateSharedImage(std::vector<std::string>& picNameArray, std::vector<int32_t>& byteLenArray,
-        std::vector<int32_t>& fileDescriptorArray);
-    void GetImageDataFromAshmem(
-        const std::string& picName, Ashmem& ashmem, const RefPtr<PipelineBase>& pipelineContext, int len);
-    void ProcessSharedImage(const std::map<std::string, sptr<AppExecFwk::FormAshmem>> imageDataMap);
+  void Initialize();
+  void RunCard(
+      int64_t formId, const std::string &path, const std::string &module,
+      const std::string &data,
+      const std::map<std::string, sptr<AppExecFwk::FormAshmem>> &imageDataMap,
+      const std::string &formSrc, const FrontendType &cardType,
+      const FrontendType &uiSyntax);
+  void RunSameCard();
+  void UpdateCard(
+      const std::string &content,
+      const std::map<std::string, sptr<AppExecFwk::FormAshmem>> &imageDataMap);
+  void Destroy();
+  void GetNamesOfSharedImage(std::vector<std::string> &picNameArray);
+  void UpdateSharedImage(std::vector<std::string> &picNameArray,
+                         std::vector<int32_t> &byteLenArray,
+                         std::vector<int32_t> &fileDescriptorArray);
+  void GetImageDataFromAshmem(const std::string &picName, Ashmem &ashmem,
+                              const RefPtr<PipelineBase> &pipelineContext,
+                              int len);
+  void ProcessSharedImage(
+      const std::map<std::string, sptr<AppExecFwk::FormAshmem>> imageDataMap);
 
-    void SetFormElement(const WeakPtr<Element>& element)
-    {
-        formElement_ = element;
+  void SetFormElement(const WeakPtr<Element> &element) {
+    formElement_ = element;
+  }
+
+  const WeakPtr<Element> GetFormElement() const { return formElement_; }
+
+  void SetFormComponent(const RefPtr<Component> &mountPoint) {
+    formComponent_ = mountPoint;
+  }
+
+  RefPtr<TaskExecutor> GetTaskExecutor() const { return taskExecutor_; }
+
+  RefPtr<PipelineBase> GetPipelineContext() const { return pipelineContext_; }
+
+  void UpdateRootElementSize();
+  void UpdateSurfaceSize();
+  void UpdateSurfaceSizeWithAnimathion();
+  void UpdateConfiguration();
+  void AddFormAcquireCallback(const OnFormAcquiredCallback &callback) {
+    if (callback) {
+      onFormAcquiredCallback_ = callback;
     }
+  }
 
-    const WeakPtr<Element> GetFormElement() const
-    {
-        return formElement_;
-    }
+  void AddFormVisiableCallback(OnFormVisibleCallback &&callback) {
+    onFormVisibleCallback_ = std::move(callback);
+  }
 
-    void SetFormComponent(const RefPtr<Component>& mountPoint)
-    {
-        formComponent_ = mountPoint;
-    }
+  void SetAllowUpdate(bool update) { allowUpdate_ = update; }
 
-    RefPtr<TaskExecutor> GetTaskExecutor() const
-    {
-        return taskExecutor_;
-    }
+  int64_t GetRunningCardId() const { return runningCardId_; }
+  bool Dump(const std::vector<std::string> &params);
 
-    RefPtr<PipelineBase> GetPipelineContext() const
-    {
-        return pipelineContext_;
-    }
+  WindowConfig GetWindowConfig() const { return cardWindowConfig_; }
 
-    void UpdateRootElementSize();
-    void UpdateSurfaceSize();
-    void UpdateSurfaceSizeWithAnimathion();
-    void UpdateConfiguration();
-    void AddFormAcquireCallback(const OnFormAcquiredCallback& callback)
-    {
-        if (callback) {
-            onFormAcquiredCallback_ = callback;
-        }
-    }
+  void SetWindowConfig(const WindowConfig cardWindowConfig) {
+    cardWindowConfig_ = cardWindowConfig;
+  }
 
-    void AddFormVisiableCallback(OnFormVisibleCallback&& callback)
-    {
-        onFormVisibleCallback_ = std::move(callback);
-    }
+  void SetFormPattern(const WeakPtr<NG::FormPattern> &formPattern) {
+    formPattern_ = formPattern;
+  }
 
-    void SetAllowUpdate(bool update)
-    {
-        allowUpdate_ = update;
-    }
+  RefPtr<NG::FormPattern> GetFormPattern() const {
+    return formPattern_.Upgrade();
+  }
 
-    int64_t GetRunningCardId() const
-    {
-        return runningCardId_;
-    }
-    bool Dump(const std::vector<std::string>& params);
+  FrontendType GetCardType() const { return cardType_; }
 
-    WindowConfig GetWindowConfig() const
-    {
-        return cardWindowConfig_;
-    }
+  FrontendType GetUISyntaxType() const { return uiSyntax_; }
 
-    void SetWindowConfig(const WindowConfig cardWindowConfig)
-    {
-        cardWindowConfig_ = cardWindowConfig;
-    }
+  void SetNodeId(int32_t nodeId) { nodeId_ = static_cast<int64_t>(nodeId); }
 
-    void SetFormPattern(const WeakPtr<NG::FormPattern>& formPattern)
-    {
-        formPattern_ = formPattern;
-    }
+  void SetFormLoadCallback(const OnFormLoadCallback &&callback) {
+    onFormLoadCallback_ = std::move(callback);
+  }
 
-    RefPtr<NG::FormPattern> GetFormPattern() const
-    {
-        return formPattern_.Upgrade();
-    }
+  int64_t GetNodeId() const { return nodeId_; }
 
-    FrontendType GetCardType() const
-    {
-        return cardType_;
-    }
-
-    FrontendType GetUISyntaxType() const
-    {
-        return uiSyntax_;
-    }
-
-    void SetNodeId(int32_t nodeId)
-    {
-        nodeId_ = static_cast<int64_t>(nodeId);
-    }
-
-    void SetFormLoadCallback(const OnFormLoadCallback&& callback)
-    {
-        onFormLoadCallback_ = std::move(callback);
-    }
-
-    int64_t GetNodeId() const
-    {
-        return nodeId_;
-    }
-
-    int32_t GetInstanceId() const
-    {
-        return instanceId_;
-    }
+  int32_t GetInstanceId() const { return instanceId_; }
 
 private:
-    RefPtr<CardFrontend> frontend_;
-    RefPtr<TaskExecutor> taskExecutor_;
-    RefPtr<PipelineBase> pipelineContext_;
-    WeakPtr<PipelineBase> outSidePipelineContext_;
-    RefPtr<AssetManager> assetManager_;
-    int32_t instanceId_;
+  RefPtr<CardFrontend> frontend_;
+  RefPtr<TaskExecutor> taskExecutor_;
+  RefPtr<PipelineBase> pipelineContext_;
+  WeakPtr<PipelineBase> outSidePipelineContext_;
+  RefPtr<AssetManager> assetManager_;
+  int32_t instanceId_;
 
-    int64_t runningCardId_ = 0;
-    int64_t windowId_ = -1;
+  int64_t runningCardId_ = 0;
+  int64_t windowId_ = -1;
 
-    bool allowUpdate_ = true;
+  bool allowUpdate_ = true;
 
-    FrontendType cardType_ = FrontendType::JS_CARD;
-    FrontendType uiSyntax_ = FrontendType::JS_CARD;
+  FrontendType cardType_ = FrontendType::JS_CARD;
+  FrontendType uiSyntax_ = FrontendType::JS_CARD;
 
-    RefPtr<Component> formComponent_;
-    WeakPtr<Element> formElement_;
-    OnFormAcquiredCallback onFormAcquiredCallback_;
+  RefPtr<Component> formComponent_;
+  WeakPtr<Element> formElement_;
+  OnFormAcquiredCallback onFormAcquiredCallback_;
 
-    OnFormLoadCallback onFormLoadCallback_;
-    OnFormVisibleCallback onFormVisibleCallback_;
-    WindowConfig cardWindowConfig_;
+  OnFormLoadCallback onFormLoadCallback_;
+  OnFormVisibleCallback onFormVisibleCallback_;
+  WindowConfig cardWindowConfig_;
 
-    double surfaceWidth_ = 1.0f;
-    double surfaceHeight_ = 1.0f;
-    Dimension rootWidht_ = 0.0_vp;
-    Dimension rootHeight_ = 0.0_vp;
-    double density_ = 1.0f;
+  double surfaceWidth_ = 1.0f;
+  double surfaceHeight_ = 1.0f;
+  Dimension rootWidht_ = 0.0_vp;
+  Dimension rootHeight_ = 0.0_vp;
+  double density_ = 1.0f;
 
-    // Use for NG.
-    WeakPtr<NG::FormPattern> formPattern_;
-    int64_t nodeId_ = 0;
+  // Use for NG.
+  WeakPtr<NG::FormPattern> formPattern_;
+  int64_t nodeId_ = 0;
 };
 
 } // namespace OHOS::Ace

@@ -29,47 +29,48 @@ namespace OHOS::Ace::NG {
  * using FormTheme::Builder.
  */
 class FormTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(FormTheme, Theme);
+  DECLARE_ACE_TYPE(FormTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<FormTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<FormTheme> theme = AceType::Claim(new FormTheme());
-            if (!themeConstants) {
-                return theme;
-            }
+    RefPtr<FormTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<FormTheme> theme = AceType::Claim(new FormTheme());
+      if (!themeConstants) {
+        return theme;
+      }
 
-            ParsePattern(themeConstants, theme);
-            return theme;
-        }
-
-    private:
-        void ParsePattern(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<FormTheme>& theme) const
-        {
-            RefPtr<ThemeStyle> formPattern = themeConstants->GetPatternByName(THEME_PATTERN_FORM);
-            CHECK_NULL_VOID(formPattern);
-
-            theme->unTrustBackgroundColor_ = formPattern->GetAttr<Color>("form_untrust_background_color", Color::RED);
-        }
-    };
-
-    ~FormTheme() override = default;
-
-    const Color& GetUnTrustBackgroundColor() const
-    {
-        return unTrustBackgroundColor_;
+      ParsePattern(themeConstants, theme);
+      return theme;
     }
 
+  private:
+    void ParsePattern(const RefPtr<ThemeConstants> &themeConstants,
+                      const RefPtr<FormTheme> &theme) const {
+      RefPtr<ThemeStyle> formPattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_FORM);
+      CHECK_NULL_VOID(formPattern);
+
+      theme->unTrustBackgroundColor_ = formPattern->GetAttr<Color>(
+          "form_untrust_background_color", Color::RED);
+    }
+  };
+
+  ~FormTheme() override = default;
+
+  const Color &GetUnTrustBackgroundColor() const {
+    return unTrustBackgroundColor_;
+  }
+
 protected:
-    FormTheme() = default;
+  FormTheme() = default;
 
 private:
-    Color unTrustBackgroundColor_ = Color::BLUE;
+  Color unTrustBackgroundColor_ = Color::BLUE;
 };
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_FORM_FORM_THEME_H

@@ -22,20 +22,20 @@
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT DOMSvgFilter : public DOMSvgBase {
-    DECLARE_ACE_TYPE(DOMSvgFilter, DOMSvgBase);
+  DECLARE_ACE_TYPE(DOMSvgFilter, DOMSvgBase);
 
 public:
-    DOMSvgFilter(NodeId nodeId, const std::string& nodeName);
-    ~DOMSvgFilter() override = default;
+  DOMSvgFilter(NodeId nodeId, const std::string &nodeName);
+  ~DOMSvgFilter() override = default;
 
 protected:
-    void OnMounted(const RefPtr<DOMNode>& parentNode) override;
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void PrepareSpecializedComponent() override;
-    RefPtr<Component> GetSpecializedComponent() override;
+  void OnMounted(const RefPtr<DOMNode> &parentNode) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void PrepareSpecializedComponent() override;
+  RefPtr<Component> GetSpecializedComponent() override;
 
 private:
-    RefPtr<SvgFilterComponent> filterComponent_;
+  RefPtr<SvgFilterComponent> filterComponent_;
 };
 
 } // namespace OHOS::Ace::Framework

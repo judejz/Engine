@@ -17,84 +17,83 @@
 
 namespace OHOS {
 namespace Rosen {
-TextStyle TypographyStyle::GetTextStyle() const
-{
-    TextStyle style = {
+TextStyle TypographyStyle::GetTextStyle() const {
+  TextStyle style = {
 #ifndef USE_GRAPHIC_TEXT_GINE
-        .fontWeight_ = fontWeight_,
-        .fontStyle_ = fontStyle_,
-        .fontFamilies_ = { fontFamily_ },
-        .fontSize_ = fontSize_,
-        .heightScale_ = heightScale_,
-        .halfLeading_ = halfLeading_,
-        .heightOnly_ = heightOnly_,
-        .locale_ = locale_,
+      .fontWeight_ = fontWeight_,
+      .fontStyle_ = fontStyle_,
+      .fontFamilies_ = {fontFamily_},
+      .fontSize_ = fontSize_,
+      .heightScale_ = heightScale_,
+      .halfLeading_ = halfLeading_,
+      .heightOnly_ = heightOnly_,
+      .locale_ = locale_,
 #else
-        .fontWeight = fontWeight,
-        .fontStyle = fontStyle,
-        .fontFamilies = { fontFamily },
-        .fontSize = fontSize,
-        .heightScale = heightScale,
-        .halfLeading = halfLeading,
-        .heightOnly = heightOnly,
-        .locale = locale,
+      .fontWeight = fontWeight,
+      .fontStyle = fontStyle,
+      .fontFamilies = {fontFamily},
+      .fontSize = fontSize,
+      .heightScale = heightScale,
+      .halfLeading = halfLeading,
+      .heightOnly = heightOnly,
+      .locale = locale,
 #endif
-    };
+  };
 #ifndef USE_GRAPHIC_TEXT_GINE
-    if (fontSize_ >= 0) {
-        style.fontSize_ = fontSize_;
+  if (fontSize_ >= 0) {
+    style.fontSize_ = fontSize_;
 #else
-    if (fontSize >= 0) {
-        style.fontSize = fontSize;
+  if (fontSize >= 0) {
+    style.fontSize = fontSize;
 #endif
-    }
+  }
 
-    return style;
+  return style;
 }
 
-TextAlign TypographyStyle::GetEffectiveAlign() const
-{
+TextAlign TypographyStyle::GetEffectiveAlign() const {
 #ifndef USE_GRAPHIC_TEXT_GINE
-    if (textAlign_ == TextAlign::START) {
-        return (textDirection_ == TextDirection::LTR) ? TextAlign::LEFT : TextAlign::RIGHT;
-    } else if (textAlign_ == TextAlign::END) {
-        return (textDirection_ == TextDirection::RTL) ? TextAlign::LEFT : TextAlign::RIGHT;
+  if (textAlign_ == TextAlign::START) {
+    return (textDirection_ == TextDirection::LTR) ? TextAlign::LEFT
+                                                  : TextAlign::RIGHT;
+  } else if (textAlign_ == TextAlign::END) {
+    return (textDirection_ == TextDirection::RTL) ? TextAlign::LEFT
+                                                  : TextAlign::RIGHT;
 #else
-    if (textAlign == TextAlign::START) {
-        return (textDirection == TextDirection::LTR) ? TextAlign::LEFT : TextAlign::RIGHT;
-    } else if (textAlign == TextAlign::END) {
-        return (textDirection == TextDirection::RTL) ? TextAlign::LEFT : TextAlign::RIGHT;
+  if (textAlign == TextAlign::START) {
+    return (textDirection == TextDirection::LTR) ? TextAlign::LEFT
+                                                 : TextAlign::RIGHT;
+  } else if (textAlign == TextAlign::END) {
+    return (textDirection == TextDirection::RTL) ? TextAlign::LEFT
+                                                 : TextAlign::RIGHT;
 #endif
-    } else {
+  } else {
 #ifndef USE_GRAPHIC_TEXT_GINE
-        return textAlign_;
+    return textAlign_;
 #else
-        return textAlign;
+    return textAlign;
 #endif
-    }
+  }
 }
 
-bool TypographyStyle::IsUnlimitedLines() const
-{
+bool TypographyStyle::IsUnlimitedLines() const {
 #ifndef USE_GRAPHIC_TEXT_GINE
-    return maxLines_ == 1e9;
+  return maxLines_ == 1e9;
 #else
-    return maxLines == 1e9;     // maximum number of lines
+  return maxLines == 1e9; // maximum number of lines
 #endif
 }
 
-void TypographyStyle::SetTextStyle(TextStyle& textstyle)
-{
-    customTextStyle = true;
-    insideTextStyle = textstyle;
+void TypographyStyle::SetTextStyle(TextStyle &textstyle) {
+  customTextStyle = true;
+  insideTextStyle = textstyle;
 }
 
-bool TypographyStyle::IsEllipsized() const
-{
+bool TypographyStyle::IsEllipsized() const {
 #ifndef USE_GRAPHIC_TEXT_GINE
-    return !ellipsis_.empty();
+  return !ellipsis_.empty();
 #else
-    return !ellipsis.empty();
+  return !ellipsis.empty();
 #endif
 }
 } // namespace Rosen

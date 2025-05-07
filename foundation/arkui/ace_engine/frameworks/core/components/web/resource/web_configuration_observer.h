@@ -19,17 +19,20 @@
 #include "web_delegate.h"
 
 namespace OHOS::Ace {
-class WebConfigurationObserver : public OHOS::AbilityRuntime::EnvironmentCallback {
+class WebConfigurationObserver
+    : public OHOS::AbilityRuntime::EnvironmentCallback {
 public:
-    explicit WebConfigurationObserver(WeakPtr<WebDelegate> delegate) : delegate_(delegate) {}
-    ~WebConfigurationObserver() override = default;
+  explicit WebConfigurationObserver(WeakPtr<WebDelegate> delegate)
+      : delegate_(delegate) {}
+  ~WebConfigurationObserver() override = default;
 
-    void OnConfigurationUpdated(const OHOS::AppExecFwk::Configuration& configuration) override;
+  void OnConfigurationUpdated(
+      const OHOS::AppExecFwk::Configuration &configuration) override;
 
-    void OnMemoryLevel(const int level) override {}
+  void OnMemoryLevel(const int level) override {}
 
 private:
-    WeakPtr<WebDelegate> delegate_ = nullptr;
+  WeakPtr<WebDelegate> delegate_ = nullptr;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_WEB_CONFIGURATION_OBSERVER_H

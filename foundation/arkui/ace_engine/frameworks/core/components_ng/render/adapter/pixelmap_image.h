@@ -24,46 +24,44 @@
 namespace OHOS::Ace::NG {
 
 class PixelMapImage : public virtual CanvasImage {
-    DECLARE_ACE_TYPE(PixelMapImage, CanvasImage)
+  DECLARE_ACE_TYPE(PixelMapImage, CanvasImage)
 public:
-    PixelMapImage() = default;
-    explicit PixelMapImage(RefPtr<PixelMap> pixelMap) : pixelMap_(std::move(pixelMap)) {}
+  PixelMapImage() = default;
+  explicit PixelMapImage(RefPtr<PixelMap> pixelMap)
+      : pixelMap_(std::move(pixelMap)) {}
 
-    ~PixelMapImage() override = default;
+  ~PixelMapImage() override = default;
 
-    int32_t GetWidth() const override;
-    int32_t GetHeight() const override;
+  int32_t GetWidth() const override;
+  int32_t GetHeight() const override;
 
-    RefPtr<PixelMap> GetPixelMap() const override
-    {
-        return pixelMap_;
-    }
+  RefPtr<PixelMap> GetPixelMap() const override { return pixelMap_; }
 
-    void Cache(const std::string& key) override;
+  void Cache(const std::string &key) override;
 
-    RefPtr<CanvasImage> Clone() override;
+  RefPtr<CanvasImage> Clone() override;
 
-    void DrawToRSCanvas(
-        RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect, const BorderRadiusArray& radiusXY) override;
-    void DrawRect(RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect) override;
-    void DrawRect(RSCanvas& canvas, const RSRect& dstRect);
+  void DrawToRSCanvas(RSCanvas &canvas, const RSRect &srcRect,
+                      const RSRect &dstRect,
+                      const BorderRadiusArray &radiusXY) override;
+  void DrawRect(RSCanvas &canvas, const RSRect &srcRect,
+                const RSRect &dstRect) override;
+  void DrawRect(RSCanvas &canvas, const RSRect &dstRect);
 
-    bool DrawImageNine(
-        RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect, const BorderRadiusArray& radiusXY);
-    bool DrawImageLattice(
-        RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect, const BorderRadiusArray& radiusXY);
+  bool DrawImageNine(RSCanvas &canvas, const RSRect &srcRect,
+                     const RSRect &dstRect, const BorderRadiusArray &radiusXY);
+  bool DrawImageLattice(RSCanvas &canvas, const RSRect &srcRect,
+                        const RSRect &dstRect,
+                        const BorderRadiusArray &radiusXY);
 
-    static RefPtr<CanvasImage> QueryFromCache(const std::string& key);
+  static RefPtr<CanvasImage> QueryFromCache(const std::string &key);
 
-    bool HasData() const override
-    {
-        return GetPixelMap();
-    }
+  bool HasData() const override { return GetPixelMap(); }
 
 private:
-    RefPtr<PixelMap> pixelMap_;
+  RefPtr<PixelMap> pixelMap_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(PixelMapImage);
+  ACE_DISALLOW_COPY_AND_MOVE(PixelMapImage);
 };
 } // namespace OHOS::Ace::NG
 

@@ -21,13 +21,16 @@
 
 namespace OHOS::Ace::NG {
 
-class  ACE_EXPORT LinearSplitModelNG : public OHOS::Ace::LinearSplitModel {
+class ACE_EXPORT LinearSplitModelNG : public OHOS::Ace::LinearSplitModel {
 public:
-    void Create(SplitType splitType) override;
-    void SetResizable(NG::SplitType splitType, bool resizable) override;
-    void SetDivider(NG::SplitType splitType, const NG::ItemDivider& divider) override;
-    static void SetResizable(FrameNode* frameNode, NG::SplitType splitType, bool resizable);
-    static void SetDivider(FrameNode* frameNode, NG::SplitType splitType, const NG::ItemDivider& divider);
+  void Create(SplitType splitType) override;
+  void SetResizable(NG::SplitType splitType, bool resizable) override;
+  void SetDivider(NG::SplitType splitType,
+                  const NG::ItemDivider &divider) override;
+  static void SetResizable(FrameNode *frameNode, NG::SplitType splitType,
+                           bool resizable);
+  static void SetDivider(FrameNode *frameNode, NG::SplitType splitType,
+                         const NG::ItemDivider &divider);
 };
 
 } // namespace OHOS::Ace::NG

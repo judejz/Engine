@@ -28,51 +28,37 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT EntryPageInfo : public PageInfo {
-    DECLARE_ACE_TYPE(EntryPageInfo, PageInfo)
+  DECLARE_ACE_TYPE(EntryPageInfo, PageInfo)
 public:
-    EntryPageInfo(int32_t pageId, const std::string& url, const std::string& path, std::string params)
-        : PageInfo(pageId, url, path), params_(std::move(params))
-    {}
-    ~EntryPageInfo() override = default;
+  EntryPageInfo(int32_t pageId, const std::string &url, const std::string &path,
+                std::string params)
+      : PageInfo(pageId, url, path), params_(std::move(params)) {}
+  ~EntryPageInfo() override = default;
 
-    const std::string& GetPageParams() const
-    {
-        return params_;
-    }
+  const std::string &GetPageParams() const { return params_; }
 
-    std::string ReplacePageParams(const std::string& param)
-    {
-        std::string old(std::move(params_));
-        params_ = param;
-        return old;
-    }
+  std::string ReplacePageParams(const std::string &param) {
+    std::string old(std::move(params_));
+    params_ = param;
+    return old;
+  }
 
-    void SetPageMap(const RefPtr<Framework::RevSourceMap>& pageMap)
-    {
-        pageMap_ = pageMap;
-    }
+  void SetPageMap(const RefPtr<Framework::RevSourceMap> &pageMap) {
+    pageMap_ = pageMap;
+  }
 
-    const RefPtr<Framework::RevSourceMap>& GetPageMap() const
-    {
-        return pageMap_;
-    }
+  const RefPtr<Framework::RevSourceMap> &GetPageMap() const { return pageMap_; }
 
-    void SetShowTime(int64_t time)
-    {
-        showTime_ = time;
-    }
+  void SetShowTime(int64_t time) { showTime_ = time; }
 
-    int64_t GetShowTime() const
-    {
-        return showTime_;
-    }
+  int64_t GetShowTime() const { return showTime_; }
 
 private:
-    std::string params_;
-    int64_t showTime_ = 0;
-    RefPtr<Framework::RevSourceMap> pageMap_;
+  std::string params_;
+  int64_t showTime_ = 0;
+  RefPtr<Framework::RevSourceMap> pageMap_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(EntryPageInfo);
+  ACE_DISALLOW_COPY_AND_MOVE(EntryPageInfo);
 };
 
 } // namespace OHOS::Ace::NG

@@ -25,119 +25,122 @@
 namespace OHOS::Ace::NG {
 
 struct ItemInfo {
-    float startPos = 0.0f;
-    float endPos = 0.0f;
+  float startPos = 0.0f;
+  float endPos = 0.0f;
 };
 
 class ACE_EXPORT TabBarLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(TabBarLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(TabBarLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    TabBarLayoutAlgorithm() = default;
-    ~TabBarLayoutAlgorithm() override = default;
+  TabBarLayoutAlgorithm() = default;
+  ~TabBarLayoutAlgorithm() override = default;
 
-    void OnReset() override {}
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void OnReset() override {}
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    void SetCurrentDelta(float currentDelta)
-    {
-        currentDelta_ = currentDelta;
-    }
+  void SetCurrentDelta(float currentDelta) { currentDelta_ = currentDelta; }
 
-    void SetTabBarStyle(TabBarStyle tabBarStyle)
-    {
-        tabBarStyle_ = tabBarStyle;
-    }
+  void SetTabBarStyle(TabBarStyle tabBarStyle) { tabBarStyle_ = tabBarStyle; }
 
-    float GetScrollMargin()
-    {
-        return scrollMargin_;
-    }
+  float GetScrollMargin() { return scrollMargin_; }
 
-    void SetJumpIndex(std::optional<int32_t> jumpIndex)
-    {
-        jumpIndex_ = jumpIndex;
-    }
+  void SetJumpIndex(std::optional<int32_t> jumpIndex) {
+    jumpIndex_ = jumpIndex;
+  }
 
-    std::optional<int32_t> GetJumpIndex()
-    {
-        return jumpIndex_;
-    }
+  std::optional<int32_t> GetJumpIndex() { return jumpIndex_; }
 
-    void SetTargetIndex(std::optional<int32_t> targetIndex)
-    {
-        targetIndex_ = targetIndex;
-    }
+  void SetTargetIndex(std::optional<int32_t> targetIndex) {
+    targetIndex_ = targetIndex;
+  }
 
-    void SetVisibleItemPosition(std::map<int32_t, ItemInfo> visibleItemPosition)
-    {
-        visibleItemPosition_ = visibleItemPosition;
-    }
+  void SetVisibleItemPosition(std::map<int32_t, ItemInfo> visibleItemPosition) {
+    visibleItemPosition_ = visibleItemPosition;
+  }
 
-    std::map<int32_t, ItemInfo> GetVisibleItemPosition()
-    {
-        return visibleItemPosition_;
-    }
+  std::map<int32_t, ItemInfo> GetVisibleItemPosition() {
+    return visibleItemPosition_;
+  }
 
-    void SetCanOverScroll(bool canOverScroll)
-    {
-        canOverScroll_ = canOverScroll;
-    }
+  void SetCanOverScroll(bool canOverScroll) { canOverScroll_ = canOverScroll; }
 
 private:
-    void MeasureFixedMode(LayoutWrapper* layoutWrapper, SizeF frameSize);
-    void MeasureScrollableMode(LayoutWrapper* layoutWrapper, SizeF frameSize);
-    LayoutConstraintF GetChildConstraint(LayoutWrapper* layoutWrapper, SizeF& frameSize);
-    void LayoutChildren(LayoutWrapper* layoutWrapper, const SizeF& frameSize, OffsetF& childOffset);
-    void LayoutMask(LayoutWrapper* layoutWrapper, const std::map<int32_t, OffsetF>& childOffsetDelta);
-    void HandleSpaceBetweenOrCenterLayoutStyle(LayoutWrapper* layoutWrapper);
-    void HandleAlwaysAverageSplitLayoutStyle(LayoutWrapper* layoutWrapper);
-    void MeasureVisibleItems(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint);
-    void MeasureTargetIndex(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint);
-    void MeasureJumpIndex(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint);
-    void MeasureWithOffset(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint);
-    void AdjustPosition(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint,
-        int32_t startIndex, int32_t endIndex, float startPos, float endPos);
-    void MeasureItem(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint, int32_t index);
-    void MeasureItemSecond(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint, SizeF& frameSize);
-    void LayoutForward(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint,
-        int32_t& endIndex, float& endPos);
-    void LayoutBackward(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint,
-        int32_t& startIndex, float& startPos);
-    void MeasureMaxHeight(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint);
-    GridSizeType GetGridSizeType(const SizeF& frameSize) const;
-    float GetGridWidth(const BarGridColumnOptions& option, const SizeF& frameSize, int32_t columns) const;
-    float ApplyBarGridAlign(const RefPtr<TabBarLayoutProperty>& layoutProperty, const SizeF& frameSize) const;
-    void ApplySymmetricExtensible(LayoutWrapper* layoutWrapper, float allocatedWidth);
-    void ApplyLayoutMode(LayoutWrapper* layoutWrapper, float allocatedWidth);
-    float GetContentMainSize(LayoutWrapper* layoutWrapper, const SizeF& frameSize) const;
-    void CalculateItemWidthsForSymmetricExtensible(LayoutWrapper* layoutWrapper,
-        const std::vector<float>& spaceRequests, const std::vector<float>& leftBuffer,
-        const std::vector<float>& rightBuffer, float allocatedWidth);
-    void UpdateHorizontalPadding(LayoutWrapper* layoutWrapper, float horizontalPadding) const;
-    void MeasureMask(LayoutWrapper* layoutWrapper) const;
-    void UpdateChildMarginProperty(float rightMargin, float leftMargin, const RefPtr<LayoutWrapper>& childWrapper);
+  void MeasureFixedMode(LayoutWrapper *layoutWrapper, SizeF frameSize);
+  void MeasureScrollableMode(LayoutWrapper *layoutWrapper, SizeF frameSize);
+  LayoutConstraintF GetChildConstraint(LayoutWrapper *layoutWrapper,
+                                       SizeF &frameSize);
+  void LayoutChildren(LayoutWrapper *layoutWrapper, const SizeF &frameSize,
+                      OffsetF &childOffset);
+  void LayoutMask(LayoutWrapper *layoutWrapper,
+                  const std::map<int32_t, OffsetF> &childOffsetDelta);
+  void HandleSpaceBetweenOrCenterLayoutStyle(LayoutWrapper *layoutWrapper);
+  void HandleAlwaysAverageSplitLayoutStyle(LayoutWrapper *layoutWrapper);
+  void MeasureVisibleItems(LayoutWrapper *layoutWrapper,
+                           LayoutConstraintF &childLayoutConstraint);
+  void MeasureTargetIndex(LayoutWrapper *layoutWrapper,
+                          LayoutConstraintF &childLayoutConstraint);
+  void MeasureJumpIndex(LayoutWrapper *layoutWrapper,
+                        LayoutConstraintF &childLayoutConstraint);
+  void MeasureWithOffset(LayoutWrapper *layoutWrapper,
+                         LayoutConstraintF &childLayoutConstraint);
+  void AdjustPosition(LayoutWrapper *layoutWrapper,
+                      LayoutConstraintF &childLayoutConstraint,
+                      int32_t startIndex, int32_t endIndex, float startPos,
+                      float endPos);
+  void MeasureItem(LayoutWrapper *layoutWrapper,
+                   LayoutConstraintF &childLayoutConstraint, int32_t index);
+  void MeasureItemSecond(LayoutWrapper *layoutWrapper,
+                         LayoutConstraintF &childLayoutConstraint,
+                         SizeF &frameSize);
+  void LayoutForward(LayoutWrapper *layoutWrapper,
+                     LayoutConstraintF &childLayoutConstraint,
+                     int32_t &endIndex, float &endPos);
+  void LayoutBackward(LayoutWrapper *layoutWrapper,
+                      LayoutConstraintF &childLayoutConstraint,
+                      int32_t &startIndex, float &startPos);
+  void MeasureMaxHeight(LayoutWrapper *layoutWrapper,
+                        LayoutConstraintF &childLayoutConstraint);
+  GridSizeType GetGridSizeType(const SizeF &frameSize) const;
+  float GetGridWidth(const BarGridColumnOptions &option, const SizeF &frameSize,
+                     int32_t columns) const;
+  float ApplyBarGridAlign(const RefPtr<TabBarLayoutProperty> &layoutProperty,
+                          const SizeF &frameSize) const;
+  void ApplySymmetricExtensible(LayoutWrapper *layoutWrapper,
+                                float allocatedWidth);
+  void ApplyLayoutMode(LayoutWrapper *layoutWrapper, float allocatedWidth);
+  float GetContentMainSize(LayoutWrapper *layoutWrapper,
+                           const SizeF &frameSize) const;
+  void CalculateItemWidthsForSymmetricExtensible(
+      LayoutWrapper *layoutWrapper, const std::vector<float> &spaceRequests,
+      const std::vector<float> &leftBuffer,
+      const std::vector<float> &rightBuffer, float allocatedWidth);
+  void UpdateHorizontalPadding(LayoutWrapper *layoutWrapper,
+                               float horizontalPadding) const;
+  void MeasureMask(LayoutWrapper *layoutWrapper) const;
+  void UpdateChildMarginProperty(float rightMargin, float leftMargin,
+                                 const RefPtr<LayoutWrapper> &childWrapper);
 
-    bool isRTL_ = false;
-    Axis axis_ = Axis::NONE;
-    TabBarStyle tabBarStyle_;
-    int32_t childCount_ = 0;
-    float scrollMargin_ = 0.0f;
-    float contentMainSize_ = 0.0f;
-    float visibleChildrenMainSize_ = 0.0f;
-    float startMainPos_ = 0.0f;
-    float endMainPos_ = 0.0f;
-    float currentDelta_ = 0.0f;
-    std::map<int32_t, float> visibleItemLength_;
-    std::map<int32_t, ItemInfo> visibleItemPosition_;
-    std::optional<int32_t> jumpIndex_;
-    std::optional<int32_t> targetIndex_;
-    std::optional<float> maxHeight_;
-    std::optional<float> defaultHeight_;
-    bool isBarAdaptiveHeight_ = false;
-    bool useItemWidth_ = true;
-    bool canOverScroll_ = false;
+  bool isRTL_ = false;
+  Axis axis_ = Axis::NONE;
+  TabBarStyle tabBarStyle_;
+  int32_t childCount_ = 0;
+  float scrollMargin_ = 0.0f;
+  float contentMainSize_ = 0.0f;
+  float visibleChildrenMainSize_ = 0.0f;
+  float startMainPos_ = 0.0f;
+  float endMainPos_ = 0.0f;
+  float currentDelta_ = 0.0f;
+  std::map<int32_t, float> visibleItemLength_;
+  std::map<int32_t, ItemInfo> visibleItemPosition_;
+  std::optional<int32_t> jumpIndex_;
+  std::optional<int32_t> targetIndex_;
+  std::optional<float> maxHeight_;
+  std::optional<float> defaultHeight_;
+  bool isBarAdaptiveHeight_ = false;
+  bool useItemWidth_ = true;
+  bool canOverScroll_ = false;
 };
 } // namespace OHOS::Ace::NG
 

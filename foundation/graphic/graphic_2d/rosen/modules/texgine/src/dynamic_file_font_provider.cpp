@@ -24,62 +24,62 @@ namespace Rosen {
 namespace TextEngine {
 #define SUCCESSED 0
 #define FAILED 1
-std::shared_ptr<DynamicFileFontProvider> DynamicFileFontProvider::Create() noexcept(true)
-{
-    return std::make_shared<DynamicFileFontProvider>();
+std::shared_ptr<DynamicFileFontProvider>
+DynamicFileFontProvider::Create() noexcept(true) {
+  return std::make_shared<DynamicFileFontProvider>();
 }
 
-int DynamicFileFontProvider::LoadFont(const std::string &familyName, const std::string &path) noexcept(true)
-{
-    LOGEX_FUNC_LINE_DEBUG(DEBUG) << "loading font: '" << path << "'";
+int DynamicFileFontProvider::LoadFont(const std::string &familyName,
+                                      const std::string &path) noexcept(true) {
+  LOGEX_FUNC_LINE_DEBUG(DEBUG) << "loading font: '" << path << "'";
 #ifdef BUILD_NON_SDK_VER
-    std::error_code ec;
-    auto ret = StdFilesystemExists(path, ec);
-    if (ec) {
-        LOGEX_FUNC_LINE(ERROR) << "open file failed: " << ec.message();
-        return FAILED;
-    }
+  std::error_code ec;
+  auto ret = StdFilesystemExists(path, ec);
+  if (ec) {
+    LOGEX_FUNC_LINE(ERROR) << "open file failed: " << ec.message();
+    return FAILED;
+  }
 #else
-    auto ret = StdFilesystemExists(path);
+  auto ret = StdFilesystemExists(path);
 #endif
-    if (!ret) {
-        LOGEX_FUNC_LINE(ERROR) << "file is not exists";
-        return FAILED;
-    }
+  if (!ret) {
+    LOGEX_FUNC_LINE(ERROR) << "file is not exists";
+    return FAILED;
+  }
 
-    MockIFStream ifs(path);
-    if (!ifs.StdFilesystemIsOpen()) {
-        LOGEX_FUNC_LINE(ERROR) << "file open failed";
-        return FAILED;
-    }
+  MockIFStream ifs(path);
+  if (!ifs.StdFilesystemIsOpen()) {
+    LOGEX_FUNC_LINE(ERROR) << "file open failed";
+    return FAILED;
+  }
 
-    ifs.StdFilesystemSeekg(0, ifs.end);
-    if (!ifs.good()) {
-        LOGEX_FUNC_LINE(ERROR) << "seekg(0, ifs.end) failed!";
-        return FAILED;
-    }
+  ifs.StdFilesystemSeekg(0, ifs.end);
+  if (!ifs.good()) {
+    LOGEX_FUNC_LINE(ERROR) << "seekg(0, ifs.end) failed!";
+    return FAILED;
+  }
 
-    auto size = ifs.StdFilesystemTellg();
-    if (ifs.fail()) {
-        LOGEX_FUNC_LINE(ERROR) << "tellg failed!";
-        return FAILED;
-    }
+  auto size = ifs.StdFilesystemTellg();
+  if (ifs.fail()) {
+    LOGEX_FUNC_LINE(ERROR) << "tellg failed!";
+    return FAILED;
+  }
 
-    ifs.StdFilesystemSeekg(ifs.beg);
-    if (!ifs.good()) {
-        LOGEX_FUNC_LINE(ERROR) << "seekg(ifs.beg) failed!";
-        return FAILED;
-    }
+  ifs.StdFilesystemSeekg(ifs.beg);
+  if (!ifs.good()) {
+    LOGEX_FUNC_LINE(ERROR) << "seekg(ifs.beg) failed!";
+    return FAILED;
+  }
 
-    std::unique_ptr<char[]> buf = std::make_unique<char[]>(size);
-    ifs.StdFilesystemRead(buf.get(), size);
-    if (!ifs.good()) {
-        LOGEX_FUNC_LINE(ERROR) << "read failed!";
-        return FAILED;
-    }
+  std::unique_ptr<char[]> buf = std::make_unique<char[]>(size);
+  ifs.StdFilesystemRead(buf.get(), size);
+  if (!ifs.good()) {
+    LOGEX_FUNC_LINE(ERROR) << "read failed!";
+    return FAILED;
+  }
 
-    ifs.StdFilestystemClose();
-    return DynamicFontProvider::LoadFont(familyName, buf.get(), size);
+  ifs.StdFilestystemClose();
+  return DynamicFontProvider::LoadFont(familyName, buf.get(), size);
 }
 } // namespace TextEngine
 } // namespace Rosen

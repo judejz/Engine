@@ -20,41 +20,43 @@
 
 namespace OHOS::Ace::Framework {
 
-shared_ptr<JsValue> JsiImageAnimatorBridge::JsGetState(const shared_ptr<JsRuntime>& runtime, NodeId nodeId)
-{
-    if (!runtime) {
-        LOGE("JsGetState failed. runtime is null.");
-        return nullptr;
+shared_ptr<JsValue>
+JsiImageAnimatorBridge::JsGetState(const shared_ptr<JsRuntime> &runtime,
+                                   NodeId nodeId) {
+  if (!runtime) {
+    LOGE("JsGetState failed. runtime is null.");
+    return nullptr;
+  }
+  auto engine = static_cast<JsiEngineInstance *>(runtime->GetEmbedderData());
+  if (!engine) {
+    LOGE("JsGetState failed. engine is null.");
+    return runtime->NewUndefined();
+  }
+  auto page = engine->GetRunningPage();
+  if (!page) {
+    LOGE("JsGetState failed. page is null.");
+    return runtime->NewUndefined();
+  }
+  const char *state = "";
+  auto task = [nodeId, page, &state]() {
+    auto domDoc = page->GetDomDocument();
+    if (!domDoc) {
+      return;
     }
-    auto engine = static_cast<JsiEngineInstance*>(runtime->GetEmbedderData());
-    if (!engine) {
-        LOGE("JsGetState failed. engine is null.");
-        return runtime->NewUndefined();
+    auto domImageAnimator =
+        AceType::DynamicCast<DOMImageAnimator>(domDoc->GetDOMNodeById(nodeId));
+    if (!domImageAnimator) {
+      return;
     }
-    auto page = engine->GetRunningPage();
-    if (!page) {
-        LOGE("JsGetState failed. page is null.");
-        return runtime->NewUndefined();
-    }
-    const char* state = "";
-    auto task = [nodeId, page, &state]() {
-        auto domDoc = page->GetDomDocument();
-        if (!domDoc) {
-            return;
-        }
-        auto domImageAnimator = AceType::DynamicCast<DOMImageAnimator>(domDoc->GetDOMNodeById(nodeId));
-        if (!domImageAnimator) {
-            return;
-        }
-        state = domImageAnimator->GetState();
-    };
-    auto delegate = engine->GetFrontendDelegate();
-    if (!delegate) {
-        LOGE("JsGetCurrentOffset failed. delegate is null.");
-        return runtime->NewUndefined();
-    }
-    delegate->PostSyncTaskToPage(task, "ArkUIImageAnimatorGetState");
-    return runtime->NewString(state);
+    state = domImageAnimator->GetState();
+  };
+  auto delegate = engine->GetFrontendDelegate();
+  if (!delegate) {
+    LOGE("JsGetCurrentOffset failed. delegate is null.");
+    return runtime->NewUndefined();
+  }
+  delegate->PostSyncTaskToPage(task, "ArkUIImageAnimatorGetState");
+  return runtime->NewString(state);
 }
 
 } // namespace OHOS::Ace::Framework

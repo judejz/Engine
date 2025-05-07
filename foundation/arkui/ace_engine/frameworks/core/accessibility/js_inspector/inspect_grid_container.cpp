@@ -18,21 +18,21 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectGridContainer::InspectGridContainer(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectGridContainer::InspectGridContainer(NodeId nodeId,
+                                           const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectGridContainer::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("columns", "auto"));
-    attrs_.insert(std::make_pair("sizetype", "auto"));
-    attrs_.insert(std::make_pair("gutter", "24px"));
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("focusable", "true"));
+void InspectGridContainer::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("columns", "auto"));
+  attrs_.insert(std::make_pair("sizetype", "auto"));
+  attrs_.insert(std::make_pair("gutter", "24px"));
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("focusable", "true"));
 
-    // add for the styles
-    styles_.insert(std::make_pair("justify-content", "flex-start"));
-    styles_.insert(std::make_pair("align-items", "stretch"));
-    styles_.insert(std::make_pair("align-content", "flex-start"));
+  // add for the styles
+  styles_.insert(std::make_pair("justify-content", "flex-start"));
+  styles_.insert(std::make_pair("align-items", "stretch"));
+  styles_.insert(std::make_pair("align-content", "flex-start"));
 }
 } // namespace OHOS::Ace::Framework

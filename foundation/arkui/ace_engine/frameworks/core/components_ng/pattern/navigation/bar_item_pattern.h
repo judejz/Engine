@@ -25,111 +25,89 @@
 namespace OHOS::Ace::NG {
 
 class BarItemPattern : public Pattern {
-    DECLARE_ACE_TYPE(BarItemPattern, Pattern);
+  DECLARE_ACE_TYPE(BarItemPattern, Pattern);
 
 public:
-    BarItemPattern() = default;
-    ~BarItemPattern() override = default;
+  BarItemPattern() = default;
+  ~BarItemPattern() override = default;
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<LayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<LayoutProperty>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<BarItemLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<BarItemLayoutAlgorithm>();
+  }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<BarItemEventHub>();
-    }
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<BarItemEventHub>();
+  }
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    void OnModifyDone() override;
+  void OnModifyDone() override;
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::NODE, true };
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::NODE, true};
+  }
 
-    void SetActiveIconImageSourceInfo(const ImageSourceInfo& info)
-    {
-        info_ = info;
-    }
+  void SetActiveIconImageSourceInfo(const ImageSourceInfo &info) {
+    info_ = info;
+  }
 
-    const ImageSourceInfo& GetActiveIconImageSourceInfo() const
-    {
-        return info_;
-    }
+  const ImageSourceInfo &GetActiveIconImageSourceInfo() const { return info_; }
 
-    void SetInitialIconImageSourceInfo(const ImageSourceInfo& info)
-    {
-        initalInfo_ = info;
-    }
+  void SetInitialIconImageSourceInfo(const ImageSourceInfo &info) {
+    initalInfo_ = info;
+  }
 
-    const ImageSourceInfo& GetInitialIconImageSourceInfo() const
-    {
-        return initalInfo_;
-    }
+  const ImageSourceInfo &GetInitialIconImageSourceInfo() const {
+    return initalInfo_;
+  }
 
-    void SetInitialIconSymbol(const std::function<void(WeakPtr<NG::FrameNode>)>& symbol)
-    {
-        initalSymbol_ = symbol;
-    }
+  void SetInitialIconSymbol(
+      const std::function<void(WeakPtr<NG::FrameNode>)> &symbol) {
+    initalSymbol_ = symbol;
+  }
 
-    const std::function<void(WeakPtr<NG::FrameNode>)>& GetInitialIconSymbol() const
-    {
-        return initalSymbol_;
-    }
+  const std::function<void(WeakPtr<NG::FrameNode>)> &
+  GetInitialIconSymbol() const {
+    return initalSymbol_;
+  }
 
-    void SetActiveIconSymbol(const std::function<void(WeakPtr<NG::FrameNode>)>& symbol)
-    {
-        activeSymbol_ = symbol;
-    }
+  void SetActiveIconSymbol(
+      const std::function<void(WeakPtr<NG::FrameNode>)> &symbol) {
+    activeSymbol_ = symbol;
+  }
 
-    const std::function<void(WeakPtr<NG::FrameNode>)>& GetActiveIconSymbol() const
-    {
-        return activeSymbol_;
-    }
+  const std::function<void(WeakPtr<NG::FrameNode>)> &
+  GetActiveIconSymbol() const {
+    return activeSymbol_;
+  }
 
-    void SetToolbarItemStatus(NavToolbarItemStatus status)
-    {
-        status_ = status;
-    }
+  void SetToolbarItemStatus(NavToolbarItemStatus status) { status_ = status; }
 
-    NavToolbarItemStatus GetToolbarItemStatus() const
-    {
-        return status_;
-    }
+  NavToolbarItemStatus GetToolbarItemStatus() const { return status_; }
 
-    void SetCurrentIconStatus(ToolbarIconStatus iconStatus)
-    {
-        iconStatus_ = iconStatus;
-    }
+  void SetCurrentIconStatus(ToolbarIconStatus iconStatus) {
+    iconStatus_ = iconStatus;
+  }
 
-    ToolbarIconStatus GetCurrentIconStatus() const
-    {
-        return iconStatus_;
-    }
+  ToolbarIconStatus GetCurrentIconStatus() const { return iconStatus_; }
 
-    void UpdateBarItemActiveStatusResource();
+  void UpdateBarItemActiveStatusResource();
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
 
 private:
-    RefPtr<ClickEvent> clickListener_;
-    ImageSourceInfo info_;
-    ImageSourceInfo initalInfo_;
-    std::function<void(WeakPtr<NG::FrameNode>)> initalSymbol_;
-    std::function<void(WeakPtr<NG::FrameNode>)> activeSymbol_;
-    NavToolbarItemStatus status_ = NavToolbarItemStatus::NORMAL;
-    ToolbarIconStatus iconStatus_ = ToolbarIconStatus::INITIAL;
+  RefPtr<ClickEvent> clickListener_;
+  ImageSourceInfo info_;
+  ImageSourceInfo initalInfo_;
+  std::function<void(WeakPtr<NG::FrameNode>)> initalSymbol_;
+  std::function<void(WeakPtr<NG::FrameNode>)> activeSymbol_;
+  NavToolbarItemStatus status_ = NavToolbarItemStatus::NORMAL;
+  ToolbarIconStatus iconStatus_ = ToolbarIconStatus::INITIAL;
 };
 
 } // namespace OHOS::Ace::NG

@@ -25,50 +25,49 @@
 namespace OHOS::Ace {
 
 class PickerAnimation : public virtual AceType {
-    DECLARE_ACE_TYPE(PickerAnimation, AceType);
+  DECLARE_ACE_TYPE(PickerAnimation, AceType);
 
 public:
-    PickerAnimation() = delete;
-    ~PickerAnimation() = default;
-    PickerAnimation(const WeakPtr<PipelineBase>& pipe, double start, double end, int delay, int duration,
-        const RefPtr<Curve>& curve, const std::function<void(double)>& callback)
-        : start_(start), end_(end), delay_(delay), duration_(duration), pipe_(pipe), curve_(curve), callback_(callback)
-    {
-        Init();
+  PickerAnimation() = delete;
+  ~PickerAnimation() = default;
+  PickerAnimation(const WeakPtr<PipelineBase> &pipe, double start, double end,
+                  int delay, int duration, const RefPtr<Curve> &curve,
+                  const std::function<void(double)> &callback)
+      : start_(start), end_(end), delay_(delay), duration_(duration),
+        pipe_(pipe), curve_(curve), callback_(callback) {
+    Init();
+  }
+
+  void Play();
+
+  void Stop();
+
+  void AddStopCallback(const std::function<void()> &value) {
+    if (controller_) {
+      controller_->AddStopListener(value);
     }
+  }
 
-    void Play();
-
-    void Stop();
-
-    void AddStopCallback(const std::function<void()>& value)
-    {
-        if (controller_) {
-            controller_->AddStopListener(value);
-        }
+  void ClearStopCallback() {
+    if (!controller_) {
+      return;
     }
-
-    void ClearStopCallback()
-    {
-        if (!controller_) {
-            return;
-        }
-        controller_->ClearStopListeners();
-    }
+    controller_->ClearStopListeners();
+  }
 
 private:
-    void Init();
+  void Init();
 
-    double start_ = 0.0;
-    double end_ = 0.0;
-    int delay_ = 0;
-    int duration_ = 0;
+  double start_ = 0.0;
+  double end_ = 0.0;
+  int delay_ = 0;
+  int duration_ = 0;
 
-    WeakPtr<PipelineBase> pipe_;
-    RefPtr<Curve> curve_;
-    std::function<void(double)> callback_;
-    RefPtr<CurveAnimation<double>> animation_;
-    RefPtr<Animator> controller_;
+  WeakPtr<PipelineBase> pipe_;
+  RefPtr<Curve> curve_;
+  std::function<void(double)> callback_;
+  RefPtr<CurveAnimation<double>> animation_;
+  RefPtr<Animator> controller_;
 };
 
 } // namespace OHOS::Ace

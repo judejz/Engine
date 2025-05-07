@@ -23,65 +23,66 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderSvgUse::Paint(RenderContext& context, const Offset& offset)
-{
-    auto rsNode = static_cast<RosenRenderContext*>(&context)->GetRSNode();
-    if (rsNode == nullptr) {
-        return;
-    }
+void RosenRenderSvgUse::Paint(RenderContext &context, const Offset &offset) {
+  auto rsNode = static_cast<RosenRenderContext *>(&context)->GetRSNode();
+  if (rsNode == nullptr) {
+    return;
+  }
 
-    if (GreatNotEqual(x_.Value(), 0.0) || GreatNotEqual(y_.Value(), 0.0)) {
-        rsNode->SetTranslate(
-            { ConvertDimensionToPx(x_, LengthType::HORIZONTAL), ConvertDimensionToPx(y_, LengthType::VERTICAL) });
-    }
-    if (NeedTransform()) {
-        auto [transform, pivotX, pivotY] = GetRawTransformInfo();
-        rsNode->SetPivot(pivotX, pivotY);
-        RosenRenderTransform::SyncTransformToRsNode(rsNode, transform);
-    }
+  if (GreatNotEqual(x_.Value(), 0.0) || GreatNotEqual(y_.Value(), 0.0)) {
+    rsNode->SetTranslate({ConvertDimensionToPx(x_, LengthType::HORIZONTAL),
+                          ConvertDimensionToPx(y_, LengthType::VERTICAL)});
+  }
+  if (NeedTransform()) {
+    auto [transform, pivotX, pivotY] = GetRawTransformInfo();
+    rsNode->SetPivot(pivotX, pivotY);
+    RosenRenderTransform::SyncTransformToRsNode(rsNode, transform);
+  }
 
-    RenderNode::Paint(context, offset);
+  RenderNode::Paint(context, offset);
 }
 
-void RosenRenderSvgUse::PaintDirectly(RenderContext& context, const Offset& offset)
-{
-    const auto renderContext = static_cast<RosenRenderContext*>(&context);
+void RosenRenderSvgUse::PaintDirectly(RenderContext &context,
+                                      const Offset &offset) {
+  const auto renderContext = static_cast<RosenRenderContext *>(&context);
 #ifndef USE_ROSEN_DRAWING
-    auto skCanvas = renderContext->GetCanvas();
-    if (!skCanvas) {
+  auto skCanvas = renderContext->GetCanvas();
+  if (!skCanvas) {
 #else
-    auto canvas = renderContext->GetCanvas();
-    if (!canvas) {
+  auto canvas = renderContext->GetCanvas();
+  if (!canvas) {
 #endif
-        LOGE("Paint canvas is null");
-        return;
-    }
+    LOGE("Paint canvas is null");
+    return;
+  }
 
 #ifndef USE_ROSEN_DRAWING
-    SkAutoCanvasRestore save(skCanvas, true);
+  SkAutoCanvasRestore save(skCanvas, true);
 #else
-    RSAutoCanvasRestore save(*canvas, true);
+  RSAutoCanvasRestore save(*canvas, true);
 #endif
-    bool translateXY = GreatNotEqual(x_.Value(), 0.0) || GreatNotEqual(y_.Value(), 0.0);
-    if (translateXY) {
+  bool translateXY =
+      GreatNotEqual(x_.Value(), 0.0) || GreatNotEqual(y_.Value(), 0.0);
+  if (translateXY) {
 #ifndef USE_ROSEN_DRAWING
-        skCanvas->translate(
-            ConvertDimensionToPx(x_, LengthType::HORIZONTAL), ConvertDimensionToPx(y_, LengthType::VERTICAL));
+    skCanvas->translate(ConvertDimensionToPx(x_, LengthType::HORIZONTAL),
+                        ConvertDimensionToPx(y_, LengthType::VERTICAL));
 #else
-        canvas->Translate(
-            ConvertDimensionToPx(x_, LengthType::HORIZONTAL), ConvertDimensionToPx(y_, LengthType::VERTICAL));
+    canvas->Translate(ConvertDimensionToPx(x_, LengthType::HORIZONTAL),
+                      ConvertDimensionToPx(y_, LengthType::VERTICAL));
 #endif
-    }
-    if (NeedTransform()) {
+  }
+  if (NeedTransform()) {
 #ifndef USE_ROSEN_DRAWING
-        skCanvas->concat(RosenSvgPainter::ToSkMatrix(GetTransformMatrix4Raw()));
+    skCanvas->concat(RosenSvgPainter::ToSkMatrix(GetTransformMatrix4Raw()));
 #else
-        canvas->ConcatMatrix(RosenSvgPainter::ToDrawingMatrix(GetTransformMatrix4Raw()));
+    canvas->ConcatMatrix(
+        RosenSvgPainter::ToDrawingMatrix(GetTransformMatrix4Raw()));
 #endif
-    }
-    PaintMaskLayer(context, offset, offset);
+  }
+  PaintMaskLayer(context, offset, offset);
 
-    RenderSvgBase::PaintDirectly(context, offset);
+  RenderSvgBase::PaintDirectly(context, offset);
 }
 
 } // namespace OHOS::Ace

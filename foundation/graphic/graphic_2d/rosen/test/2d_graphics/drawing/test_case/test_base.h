@@ -28,52 +28,48 @@ using TestDisplayCanvas = Drawing::RecordingCanvas;
 
 class TestBase {
 public:
-    TestBase(){};
-    virtual ~TestBase() = default;
-    void SetCanvas(TestDisplayCanvas* canvas);
-    void SetFileName(std::string fileName);
-    void SetTestCount(uint32_t count);
-    void TestFunctionCpu();
-    void TestPerformanceCpu();
-    void TestFunctionGpuUpScreen();
-    void TestPerformanceGpuUpScreen();
-    virtual void OnTestFunction(Drawing::Canvas* canvas) {};
-    virtual void OnTestPerformance(Drawing::Canvas* canvas) {};
-    virtual void OnTestFunctionCpu(Drawing::Canvas* canvas)
-    {
-        return OnTestFunction(canvas);
-    };
-    virtual void OnTestPerformanceCpu(Drawing::Canvas* canvas)
-    {
-        return OnTestPerformance(canvas);
-    };
-    virtual void OnTestFunctionGpuUpScreen(Drawing::Canvas* canvas)
-    {
-        return OnTestFunction(canvas);
-    };
-    virtual void OnTestPerformanceGpuUpScreen(Drawing::Canvas* canvas)
-    {
-        return OnTestPerformance(canvas);
-    };
+  TestBase(){};
+  virtual ~TestBase() = default;
+  void SetCanvas(TestDisplayCanvas *canvas);
+  void SetFileName(std::string fileName);
+  void SetTestCount(uint32_t count);
+  void TestFunctionCpu();
+  void TestPerformanceCpu();
+  void TestFunctionGpuUpScreen();
+  void TestPerformanceGpuUpScreen();
+  virtual void OnTestFunction(Drawing::Canvas *canvas){};
+  virtual void OnTestPerformance(Drawing::Canvas *canvas){};
+  virtual void OnTestFunctionCpu(Drawing::Canvas *canvas) {
+    return OnTestFunction(canvas);
+  };
+  virtual void OnTestPerformanceCpu(Drawing::Canvas *canvas) {
+    return OnTestPerformance(canvas);
+  };
+  virtual void OnTestFunctionGpuUpScreen(Drawing::Canvas *canvas) {
+    return OnTestFunction(canvas);
+  };
+  virtual void OnTestPerformanceGpuUpScreen(Drawing::Canvas *canvas) {
+    return OnTestPerformance(canvas);
+  };
 
 protected:
-    int CreateBitmapCanvas();
-    int DiasplayToScreen();
-    void LogStart();
-    void LogEnd();
+  int CreateBitmapCanvas();
+  int DiasplayToScreen();
+  void LogStart();
+  void LogEnd();
 
-    TestDisplayCanvas* playbackCanvas_ = nullptr;
+  TestDisplayCanvas *playbackCanvas_ = nullptr;
 
-    int width_ = DEFAULT_WIDTH;
-    int height_ = DEFAULT_HEIGHT;
-    uint32_t background_ = DEFAULT_BACKGROUND_COLOR;
-    std::string fileName_ = "default";
-    uint32_t testCount_ = DEFAULT_TEST_COUNT;
+  int width_ = DEFAULT_WIDTH;
+  int height_ = DEFAULT_HEIGHT;
+  uint32_t background_ = DEFAULT_BACKGROUND_COLOR;
+  std::string fileName_ = "default";
+  uint32_t testCount_ = DEFAULT_TEST_COUNT;
 
-    Drawing::Bitmap bitmap_;
-    std::shared_ptr<OHOS::Media::PixelMap> pixelMap_;
-    std::shared_ptr<Drawing::Canvas> bitmapCanvas_;
-    std::chrono::high_resolution_clock::time_point timeStart_;
+  Drawing::Bitmap bitmap_;
+  std::shared_ptr<OHOS::Media::PixelMap> pixelMap_;
+  std::shared_ptr<Drawing::Canvas> bitmapCanvas_;
+  std::chrono::high_resolution_clock::time_point timeStart_;
 };
 } // namespace Rosen
 } // namespace OHOS

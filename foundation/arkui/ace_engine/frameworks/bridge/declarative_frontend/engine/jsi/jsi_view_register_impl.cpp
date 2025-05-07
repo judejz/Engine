@@ -262,848 +262,833 @@
 
 namespace OHOS::Ace::Framework {
 
-void AddCustomTitleBarComponent(const panda::Local<panda::ObjectRef>& obj)
-{
-    const auto object = JSRef<JSObject>::Make(obj);
-    const EcmaVM* vm = object->GetEcmaVM();
-    auto* view = static_cast<JSView*>(obj->GetNativePointerField(vm, 0));
-    if (!view && !static_cast<JSViewPartialUpdate*>(view) && !static_cast<JSViewFullUpdate*>(view)) {
-        return;
-    }
-    auto uiNode = AceType::DynamicCast<NG::UINode>(view->CreateViewNode(true));
-    CHECK_NULL_VOID(uiNode);
-    auto customNode = AceType::DynamicCast<NG::CustomTitleNode>(uiNode);
-    CHECK_NULL_VOID(customNode);
+void AddCustomTitleBarComponent(const panda::Local<panda::ObjectRef> &obj) {
+  const auto object = JSRef<JSObject>::Make(obj);
+  const EcmaVM *vm = object->GetEcmaVM();
+  auto *view = static_cast<JSView *>(obj->GetNativePointerField(vm, 0));
+  if (!view && !static_cast<JSViewPartialUpdate *>(view) &&
+      !static_cast<JSViewFullUpdate *>(view)) {
+    return;
+  }
+  auto uiNode = AceType::DynamicCast<NG::UINode>(view->CreateViewNode(true));
+  CHECK_NULL_VOID(uiNode);
+  auto customNode = AceType::DynamicCast<NG::CustomTitleNode>(uiNode);
+  CHECK_NULL_VOID(customNode);
 
-    auto id = ContainerScope::CurrentId();
-    const JSRef<JSVal> setAppTitle = object->GetProperty("setAppTitle");
-    if (setAppTitle->IsFunction()) {
-        JSRef<JSFunc> jsSetAppTitleFunc = JSRef<JSFunc>::Cast(setAppTitle);
-        auto callback = [obj = object, jsFunc = jsSetAppTitleFunc, id, vm](const std::string& title) {
-            ContainerScope scope(id);
-            CHECK_NULL_VOID(vm);
-            JSRef<JSVal> param = JSRef<JSVal>::Make(JsiValueConvertor::toJsiValueWithVM(vm, title));
-            jsFunc->Call(obj, 1, &param);
-        };
-        customNode->SetAppTitleCallback(callback);
-    }
+  auto id = ContainerScope::CurrentId();
+  const JSRef<JSVal> setAppTitle = object->GetProperty("setAppTitle");
+  if (setAppTitle->IsFunction()) {
+    JSRef<JSFunc> jsSetAppTitleFunc = JSRef<JSFunc>::Cast(setAppTitle);
+    auto callback = [obj = object, jsFunc = jsSetAppTitleFunc, id,
+                     vm](const std::string &title) {
+      ContainerScope scope(id);
+      CHECK_NULL_VOID(vm);
+      JSRef<JSVal> param =
+          JSRef<JSVal>::Make(JsiValueConvertor::toJsiValueWithVM(vm, title));
+      jsFunc->Call(obj, 1, &param);
+    };
+    customNode->SetAppTitleCallback(callback);
+  }
 #ifdef PIXEL_MAP_SUPPORTED
-    const JSRef<JSVal> setAppIcon = object->GetProperty("setAppIcon");
-    if (setAppIcon->IsFunction()) {
-        JSRef<JSFunc> jsSetAppIconFunc = JSRef<JSFunc>::Cast(setAppIcon);
-        auto callback = [obj = object, jsFunc = jsSetAppIconFunc, id](const RefPtr<PixelMap>& icon) {
-            ContainerScope scope(id);
-            JSRef<JSVal> param = ConvertPixmap(icon);
-            jsFunc->Call(obj, 1, &param);
-        };
-        customNode->SetAppIconCallback(callback);
-    }
+  const JSRef<JSVal> setAppIcon = object->GetProperty("setAppIcon");
+  if (setAppIcon->IsFunction()) {
+    JSRef<JSFunc> jsSetAppIconFunc = JSRef<JSFunc>::Cast(setAppIcon);
+    auto callback = [obj = object, jsFunc = jsSetAppIconFunc,
+                     id](const RefPtr<PixelMap> &icon) {
+      ContainerScope scope(id);
+      JSRef<JSVal> param = ConvertPixmap(icon);
+      jsFunc->Call(obj, 1, &param);
+    };
+    customNode->SetAppIconCallback(callback);
+  }
 #endif
-    const JSRef<JSVal> onWindowFocused = object->GetProperty("onWindowFocused");
-    if (onWindowFocused->IsFunction()) {
-        JSRef<JSFunc> jsOnWindowFocusedFunc = JSRef<JSFunc>::Cast(onWindowFocused);
-        auto callback = [obj = object, jsFunc = jsOnWindowFocusedFunc, id]() {
-            ContainerScope scope(id);
-            jsFunc->Call(obj);
-        };
-        customNode->SetOnWindowFocusedCallback(callback);
-    }
+  const JSRef<JSVal> onWindowFocused = object->GetProperty("onWindowFocused");
+  if (onWindowFocused->IsFunction()) {
+    JSRef<JSFunc> jsOnWindowFocusedFunc = JSRef<JSFunc>::Cast(onWindowFocused);
+    auto callback = [obj = object, jsFunc = jsOnWindowFocusedFunc, id]() {
+      ContainerScope scope(id);
+      jsFunc->Call(obj);
+    };
+    customNode->SetOnWindowFocusedCallback(callback);
+  }
 
-    const JSRef<JSVal> onWindowUnfocused = object->GetProperty("onWindowUnfocused");
-    if (onWindowUnfocused->IsFunction()) {
-        JSRef<JSFunc> jsOnWindowUnfocusedFunc = JSRef<JSFunc>::Cast(onWindowUnfocused);
-        auto callback = [obj = object, jsFunc = jsOnWindowUnfocusedFunc, id]() {
-            ContainerScope scope(id);
-            jsFunc->Call(obj);
-        };
-        customNode->SetOnWindowUnfocusedCallback(callback);
-    }
-    NG::ViewStackProcessor::GetInstance()->SetCustomTitleNode(customNode);
+  const JSRef<JSVal> onWindowUnfocused =
+      object->GetProperty("onWindowUnfocused");
+  if (onWindowUnfocused->IsFunction()) {
+    JSRef<JSFunc> jsOnWindowUnfocusedFunc =
+        JSRef<JSFunc>::Cast(onWindowUnfocused);
+    auto callback = [obj = object, jsFunc = jsOnWindowUnfocusedFunc, id]() {
+      ContainerScope scope(id);
+      jsFunc->Call(obj);
+    };
+    customNode->SetOnWindowUnfocusedCallback(callback);
+  }
+  NG::ViewStackProcessor::GetInstance()->SetCustomTitleNode(customNode);
 }
 
-void CleanPageNode(const RefPtr<NG::FrameNode>& pageNode)
-{
-    if (pageNode->GetChildren().empty()) {
-        return;
-    }
+void CleanPageNode(const RefPtr<NG::FrameNode> &pageNode) {
+  if (pageNode->GetChildren().empty()) {
+    return;
+  }
 
-    auto oldChild = AceType::DynamicCast<NG::CustomNode>(pageNode->GetChildren().front());
-    if (oldChild) {
+  auto oldChild =
+      AceType::DynamicCast<NG::CustomNode>(pageNode->GetChildren().front());
+  if (oldChild) {
 #ifdef PLUGIN_COMPONENT_SUPPORTED
-        if (Container::CurrentId() >= MIN_PLUGIN_SUBCONTAINER_ID) {
-            oldChild->FireOnDisappear();
-        }
-#endif
-        oldChild->Reset();
+    if (Container::CurrentId() >= MIN_PLUGIN_SUBCONTAINER_ID) {
+      oldChild->FireOnDisappear();
     }
-    pageNode->Clean();
+#endif
+    oldChild->Reset();
+  }
+  pageNode->Clean();
 }
 
-void UpdateRootComponent(const EcmaVM* vm, const panda::Local<panda::ObjectRef>& obj)
-{
-    auto* view = static_cast<JSView*>(obj->GetNativePointerField(vm, 0));
-    if (!view && !static_cast<JSViewPartialUpdate*>(view) && !static_cast<JSViewFullUpdate*>(view)) {
-        return;
-    }
+void UpdateRootComponent(const EcmaVM *vm,
+                         const panda::Local<panda::ObjectRef> &obj) {
+  auto *view = static_cast<JSView *>(obj->GetNativePointerField(vm, 0));
+  if (!view && !static_cast<JSViewPartialUpdate *>(view) &&
+      !static_cast<JSViewFullUpdate *>(view)) {
+    return;
+  }
 
-    auto container = Container::Current();
-    if (!container) {
-        return;
-    }
-    if (container->IsUseNewPipeline()) {
-        RefPtr<NG::FrameNode> pageNode;
+  auto container = Container::Current();
+  if (!container) {
+    return;
+  }
+  if (container->IsUseNewPipeline()) {
+    RefPtr<NG::FrameNode> pageNode;
 #ifdef PLUGIN_COMPONENT_SUPPORTED
-        std::function<void(const std::string&)> callback = [weak = Referenced::WeakClaim(view)](
-                                                               const std::string& params) {
-            auto view = weak.Upgrade();
-            if (view && !params.empty()) {
-                view->ExecuteInitiallyProvidedValue(params);
-            }
+    std::function<void(const std::string &)> callback =
+        [weak = Referenced::WeakClaim(view)](const std::string &params) {
+          auto view = weak.Upgrade();
+          if (view && !params.empty()) {
+            view->ExecuteInitiallyProvidedValue(params);
+          }
         };
-        if (view->isFullUpdate()) {
-            callback = [weak = Referenced::WeakClaim(view)](const std::string& params) {
-                auto view = weak.Upgrade();
-                if (view && !params.empty()) {
-                    view->ExecuteUpdateWithValueParams(params);
-                }
-            };
-        }
-        if (Container::CurrentId() >= MIN_PLUGIN_SUBCONTAINER_ID) {
-            auto pluginContainer = PluginManager::GetInstance().GetPluginSubContainer(Container::CurrentId());
-            CHECK_NULL_VOID(pluginContainer);
-            pageNode = pluginContainer->GetPluginNode().Upgrade();
-            CHECK_NULL_VOID(pageNode);
-            pluginContainer->SetDeclarativeOnUpdateWithValueParamsCallback(std::move(callback));
-        } else
-#endif
-        {
-#ifdef NG_BUILD
-            auto frontEnd = AceType::DynamicCast<DeclarativeFrontendNG>(container->GetFrontend());
-#else
-            auto frontEnd = AceType::DynamicCast<DeclarativeFrontend>(container->GetFrontend());
-#endif
-            CHECK_NULL_VOID(frontEnd);
-            auto pageRouterManager = frontEnd->GetPageRouterManager();
-            CHECK_NULL_VOID(pageRouterManager);
-            pageNode = pageRouterManager->GetCurrentPageNode();
-            CHECK_NULL_VOID(pageNode);
-        }
-        Container::SetCurrentUsePartialUpdate(!view->isFullUpdate());
-        CleanPageNode(pageNode);
-        auto pageRootNode = AceType::DynamicCast<NG::UINode>(view->CreateViewNode());
-        CHECK_NULL_VOID(pageRootNode);
-        // root custom component
-        pageRootNode->MountToParent(pageNode);
-        // update page life cycle function.
-        auto pagePattern = pageNode->GetPattern<NG::PagePattern>();
-        CHECK_NULL_VOID(pagePattern);
-        // Register RenderDone callback to jsView so that js view can notify pagePattern the render function has been
-        // finish. The onPageShow life cycle must be after the InitialRender function execution.
-        view->RegisterRenderDoneCallback([weak = AceType::WeakClaim(AceType::RawPtr(pagePattern))]() {
-            auto pagePattern = weak.Upgrade();
-            CHECK_NULL_VOID(pagePattern);
-            pagePattern->MarkRenderDone();
-        });
-        pagePattern->SetOnPageShow([weak = Referenced::WeakClaim(view)]() {
-            auto view = weak.Upgrade();
-            if (view) {
-                view->FireOnShow();
-            }
-        });
-        pagePattern->SetOnPageHide([weak = Referenced::WeakClaim(view)]() {
-            auto view = weak.Upgrade();
-            if (view) {
-                view->FireOnHide();
-            }
-        });
-        pagePattern->SetOnBackPressed([weak = Referenced::WeakClaim(view)]() {
-            auto view = weak.Upgrade();
-            if (view) {
-                return view->FireOnBackPress();
-            }
-            return false;
-        });
-        auto customNode = AceType::DynamicCast<NG::CustomNodeBase>(pageRootNode);
-
-        pagePattern->SetPageTransitionFunc(
-            [weakCustom = WeakPtr<NG::CustomNodeBase>(customNode), weakPage = WeakPtr<NG::FrameNode>(pageNode)]() {
-                auto custom = weakCustom.Upgrade();
-                auto page = weakPage.Upgrade();
-                if (custom && page) {
-                    NG::ScopedViewStackProcessor scopedViewStackProcessor;
-                    NG::ViewStackProcessor::GetInstance()->SetPageNode(page);
-                    custom->CallPageTransitionFunction();
-                    NG::ViewStackProcessor::GetInstance()->SetPageNode(nullptr);
-                }
-            });
-        auto context = AceType::DynamicCast<NG::PipelineContext>(PipelineContext::GetCurrentContext());
-        CHECK_NULL_VOID(context);
-        context->RegisterDumpInfoListener(
-            [weakView = Referenced::WeakClaim(view)](const std::vector<std::string>& params) {
-                auto view = weakView.Upgrade();
-                if (view) {
-                    view->OnDumpInfo(params);
-                }
-            });
-        return;
-    }
-
-    auto runtime = JsiDeclarativeEngineInstance::GetCurrentRuntime();
-    auto page = JsiDeclarativeEngineInstance::GetStagingPage(Container::CurrentId());
-    JsiDeclarativeEngineInstance::RootViewHandle(obj);
-
-    Container::SetCurrentUsePartialUpdate(!view->isFullUpdate());
-    LOGI("Loading page[%{public}d] root component: Setting pipeline to use %{public}s.", page->GetPageId(),
-        view->isFullUpdate() ? "Full Update" : "Partial Update");
-    auto rootComponent = AceType::DynamicCast<Component>(view->CreateViewNode());
-    std::list<RefPtr<Component>> stackChildren;
-    stackChildren.emplace_back(rootComponent);
-    auto rootStackComponent = AceType::MakeRefPtr<StackComponent>(
-        Alignment::TOP_LEFT, StackFit::INHERIT, Overflow::OBSERVABLE, stackChildren);
-    rootStackComponent->SetMainStackSize(MainStackSize::MAX);
-    auto rootComposed = AceType::MakeRefPtr<ComposedComponent>("0", "root");
-    rootComposed->SetChild(rootStackComponent);
-    page->SetRootComponent(rootComposed);
-    auto pageTransitionComponent = ViewStackProcessor::GetInstance()->GetPageTransitionComponent();
-    ViewStackProcessor::GetInstance()->ClearPageTransitionComponent();
-    page->SetPageTransition(pageTransitionComponent);
-
-    // We are done, tell to the JSAgePage
-    page->SetPageCreated();
-    auto weak = Referenced::WeakClaim(view);
-    page->SetDeclarativeOnPageAppearCallback([weak]() {
-        auto view = weak.Upgrade();
-        if (view) {
-            view->FireOnShow();
-        }
-    });
-    page->SetDeclarativeOnPageDisAppearCallback([weak]() {
-        auto view = weak.Upgrade();
-        if (view) {
-            view->FireOnHide();
-        }
-    });
-    page->SetDeclarativeOnBackPressCallback([weak]() {
-        auto view = weak.Upgrade();
-        if (view) {
-            return view->FireOnBackPress();
-        }
-        return false;
-    });
-    page->SetDeclarativeOnPageRefreshCallback([weak]() {
-        auto view = weak.Upgrade();
-        if (view) {
-            view->MarkNeedUpdate();
-        }
-    });
-    page->SetDeclarativeOnUpdateWithValueParamsCallback([weak](const std::string& params) {
+    if (view->isFullUpdate()) {
+      callback = [weak =
+                      Referenced::WeakClaim(view)](const std::string &params) {
         auto view = weak.Upgrade();
         if (view && !params.empty()) {
-            view->ExecuteUpdateWithValueParams(params);
+          view->ExecuteUpdateWithValueParams(params);
         }
+      };
+    }
+    if (Container::CurrentId() >= MIN_PLUGIN_SUBCONTAINER_ID) {
+      auto pluginContainer = PluginManager::GetInstance().GetPluginSubContainer(
+          Container::CurrentId());
+      CHECK_NULL_VOID(pluginContainer);
+      pageNode = pluginContainer->GetPluginNode().Upgrade();
+      CHECK_NULL_VOID(pageNode);
+      pluginContainer->SetDeclarativeOnUpdateWithValueParamsCallback(
+          std::move(callback));
+    } else
+#endif
+    {
+#ifdef NG_BUILD
+      auto frontEnd =
+          AceType::DynamicCast<DeclarativeFrontendNG>(container->GetFrontend());
+#else
+      auto frontEnd =
+          AceType::DynamicCast<DeclarativeFrontend>(container->GetFrontend());
+#endif
+      CHECK_NULL_VOID(frontEnd);
+      auto pageRouterManager = frontEnd->GetPageRouterManager();
+      CHECK_NULL_VOID(pageRouterManager);
+      pageNode = pageRouterManager->GetCurrentPageNode();
+      CHECK_NULL_VOID(pageNode);
+    }
+    Container::SetCurrentUsePartialUpdate(!view->isFullUpdate());
+    CleanPageNode(pageNode);
+    auto pageRootNode =
+        AceType::DynamicCast<NG::UINode>(view->CreateViewNode());
+    CHECK_NULL_VOID(pageRootNode);
+    // root custom component
+    pageRootNode->MountToParent(pageNode);
+    // update page life cycle function.
+    auto pagePattern = pageNode->GetPattern<NG::PagePattern>();
+    CHECK_NULL_VOID(pagePattern);
+    // Register RenderDone callback to jsView so that js view can notify
+    // pagePattern the render function has been finish. The onPageShow life
+    // cycle must be after the InitialRender function execution.
+    view->RegisterRenderDoneCallback(
+        [weak = AceType::WeakClaim(AceType::RawPtr(pagePattern))]() {
+          auto pagePattern = weak.Upgrade();
+          CHECK_NULL_VOID(pagePattern);
+          pagePattern->MarkRenderDone();
+        });
+    pagePattern->SetOnPageShow([weak = Referenced::WeakClaim(view)]() {
+      auto view = weak.Upgrade();
+      if (view) {
+        view->FireOnShow();
+      }
     });
+    pagePattern->SetOnPageHide([weak = Referenced::WeakClaim(view)]() {
+      auto view = weak.Upgrade();
+      if (view) {
+        view->FireOnHide();
+      }
+    });
+    pagePattern->SetOnBackPressed([weak = Referenced::WeakClaim(view)]() {
+      auto view = weak.Upgrade();
+      if (view) {
+        return view->FireOnBackPress();
+      }
+      return false;
+    });
+    auto customNode = AceType::DynamicCast<NG::CustomNodeBase>(pageRootNode);
+
+    pagePattern->SetPageTransitionFunc(
+        [weakCustom = WeakPtr<NG::CustomNodeBase>(customNode),
+         weakPage = WeakPtr<NG::FrameNode>(pageNode)]() {
+          auto custom = weakCustom.Upgrade();
+          auto page = weakPage.Upgrade();
+          if (custom && page) {
+            NG::ScopedViewStackProcessor scopedViewStackProcessor;
+            NG::ViewStackProcessor::GetInstance()->SetPageNode(page);
+            custom->CallPageTransitionFunction();
+            NG::ViewStackProcessor::GetInstance()->SetPageNode(nullptr);
+          }
+        });
+    auto context = AceType::DynamicCast<NG::PipelineContext>(
+        PipelineContext::GetCurrentContext());
+    CHECK_NULL_VOID(context);
+    context->RegisterDumpInfoListener(
+        [weakView = Referenced::WeakClaim(view)](
+            const std::vector<std::string> &params) {
+          auto view = weakView.Upgrade();
+          if (view) {
+            view->OnDumpInfo(params);
+          }
+        });
+    return;
+  }
+
+  auto runtime = JsiDeclarativeEngineInstance::GetCurrentRuntime();
+  auto page =
+      JsiDeclarativeEngineInstance::GetStagingPage(Container::CurrentId());
+  JsiDeclarativeEngineInstance::RootViewHandle(obj);
+
+  Container::SetCurrentUsePartialUpdate(!view->isFullUpdate());
+  LOGI("Loading page[%{public}d] root component: Setting pipeline to use "
+       "%{public}s.",
+       page->GetPageId(),
+       view->isFullUpdate() ? "Full Update" : "Partial Update");
+  auto rootComponent = AceType::DynamicCast<Component>(view->CreateViewNode());
+  std::list<RefPtr<Component>> stackChildren;
+  stackChildren.emplace_back(rootComponent);
+  auto rootStackComponent = AceType::MakeRefPtr<StackComponent>(
+      Alignment::TOP_LEFT, StackFit::INHERIT, Overflow::OBSERVABLE,
+      stackChildren);
+  rootStackComponent->SetMainStackSize(MainStackSize::MAX);
+  auto rootComposed = AceType::MakeRefPtr<ComposedComponent>("0", "root");
+  rootComposed->SetChild(rootStackComponent);
+  page->SetRootComponent(rootComposed);
+  auto pageTransitionComponent =
+      ViewStackProcessor::GetInstance()->GetPageTransitionComponent();
+  ViewStackProcessor::GetInstance()->ClearPageTransitionComponent();
+  page->SetPageTransition(pageTransitionComponent);
+
+  // We are done, tell to the JSAgePage
+  page->SetPageCreated();
+  auto weak = Referenced::WeakClaim(view);
+  page->SetDeclarativeOnPageAppearCallback([weak]() {
+    auto view = weak.Upgrade();
+    if (view) {
+      view->FireOnShow();
+    }
+  });
+  page->SetDeclarativeOnPageDisAppearCallback([weak]() {
+    auto view = weak.Upgrade();
+    if (view) {
+      view->FireOnHide();
+    }
+  });
+  page->SetDeclarativeOnBackPressCallback([weak]() {
+    auto view = weak.Upgrade();
+    if (view) {
+      return view->FireOnBackPress();
+    }
+    return false;
+  });
+  page->SetDeclarativeOnPageRefreshCallback([weak]() {
+    auto view = weak.Upgrade();
+    if (view) {
+      view->MarkNeedUpdate();
+    }
+  });
+  page->SetDeclarativeOnUpdateWithValueParamsCallback(
+      [weak](const std::string &params) {
+        auto view = weak.Upgrade();
+        if (view && !params.empty()) {
+          view->ExecuteUpdateWithValueParams(params);
+        }
+      });
 }
 
-static const std::unordered_map<std::string, std::function<void(BindingTarget)>> formBindFuncs = {
-    { "Flex", JSFlexImpl::JSBind },
-    { "Text", JSText::JSBind },
-    { "TextClock", JSTextClock::JSBind },
-    { "TextClockController", JSTextClockController::JSBind },
-    { "Animator", JSAnimator::JSBind },
-    { "SpringProp", JSAnimator::JSBind },
-    { "SpringMotion", JSAnimator::JSBind },
-    { "ScrollMotion", JSAnimator::JSBind },
-    { "Animator", JSAnimator::JSBind },
-    { "Span", JSSpan::JSBind },
-    { "SpanString", JSSpanString::JSBind },
-    { "MutableSpanString", JSMutableSpanString::JSBind },
-    { "TextStyle", JSFontSpan::JSBind },
-    { "DecorationStyle", JSDecorationSpan::JSBind },
-    { "BaselineOffsetStyle", JSBaselineOffsetSpan::JSBind },
-    { "LetterSpacingStyle", JSLetterSpacingSpan::JSBind },
-    { "NativeGestureStyle", JSGestureSpan::JSBind },
-    { "TextShadowSpan", JSTextShadowSpan::JSBind },
-    { "ImageAttachment", JSImageAttachment::JSBind },
-    { "ParagraphStyleSpan", JSParagraphStyleSpan::JSBind},
-    { "LineHeightSpan", JSLineHeightSpan::JSBind},
-    { "Button", JSButton::JSBind },
-    { "Canvas", JSCanvas::JSBind },
-    { "Matrix2D", JSMatrix2d::JSBind },
-    { "CanvasPattern", JSCanvasPattern::JSBind },
-    { "List", JSList::JSBind },
-    { "ListItem", JSListItem::JSBind },
-    { "LoadingProgress", JSLoadingProgress::JSBind },
-    { "Image", JSImage::JSBind },
-    { "Counter", JSCounter::JSBind },
-    { "CalendarPicker", JSCalendarPicker::JSBind },
-    { "Progress", JSProgress::JSBind },
-    { "Column", JSColumn::JSBind },
-    { "Row", JSRow::JSBind },
-    { "Slider", JSSlider::JSBind },
-    { "Stack", JSStack::JSBind },
-    { "FolderStack", JSFolderStack::JSBind},
-    { "ForEach", JSForEach::JSBind },
-    { "Divider", JSDivider::JSBind },
-    { "If", JSIfElse::JSBind },
-    { "Scroll", JSScroll::JSBind },
-    { "GridRow", JSGridRow::JSBind },
-    { "GridCol", JSGridCol::JSBind },
-    { "Toggle", JSToggle::JSBind },
-    { "Blank", JSBlank::JSBind },
-    { "Calendar", JSCalendar::JSBind },
-    { "Rect", JSRect::JSBind },
-    { "Shape", JSShape::JSBind },
-    { "Path", JSPath::JSBind },
-    { "Circle", JSCircle::JSBind },
-    { "Line", JSLine::JSBind },
-    { "Polygon", JSPolygon::JSBind },
-    { "Polyline", JSPolyline::JSBind },
-    { "Ellipse", JSEllipse::JSBind },
-    { "Radio", JSRadio::JSBind },
-    { "QRCode", JSQRCode::JSBind },
-    { "Piece", JSPiece::JSBind },
-    { "Rating", JSRating::JSBind },
-    { "DataPanel", JSDataPanel::JSBind },
-    { "Badge", JSBadge::JSBind },
-    { "Gauge", JSGauge::JSBind },
-    { "Marquee", JSMarquee::JSBind },
-    { "Swiper", JSSwiper::JSBind },
-    { "SwiperController", JSSwiperController::JSBind },
-    { "CalendarController", JSCalendarController::JSBind },
-    { "CanvasRenderingContext2D", JSRenderingContext::JSBind },
-    { "OffscreenCanvasRenderingContext2D", JSOffscreenRenderingContext::JSBind },
-    { "CanvasGradient", JSCanvasGradient::JSBind },
-    { "ImageData", JSCanvasImageData::JSBind },
-    { "ImageAnimator", JSImageAnimator::JSBind },
-    { "Path2D", JSPath2D::JSBind },
-    { "RenderingContextSettings", JSRenderingContextSettings::JSBind },
-    { "Sheet", JSSheet::JSBind },
-    { "TextTimer", JSTextTimer::JSBind },
-    { "TextTimerController", JSTextTimerController::JSBind },
-    { "Checkbox", JSCheckbox::JSBind },
-    { "CheckboxGroup", JSCheckboxGroup::JSBind },
-    { "RelativeContainer", JSRelativeContainer::JSBind },
-    { "__Common__", JSCommonView::JSBind },
-    { "LinearGradient", JSLinearGradient::JSBind },
-    { "FormLink", JSFormLink::JSBind },
-    { "SymbolSpan", JSSymbolSpan::JSBind },
-    { "DrawingRenderingContext", JSDrawingRenderingContext::JSBind },
+static const std::unordered_map<std::string, std::function<void(BindingTarget)>>
+    formBindFuncs = {
+        {"Flex", JSFlexImpl::JSBind},
+        {"Text", JSText::JSBind},
+        {"TextClock", JSTextClock::JSBind},
+        {"TextClockController", JSTextClockController::JSBind},
+        {"Animator", JSAnimator::JSBind},
+        {"SpringProp", JSAnimator::JSBind},
+        {"SpringMotion", JSAnimator::JSBind},
+        {"ScrollMotion", JSAnimator::JSBind},
+        {"Animator", JSAnimator::JSBind},
+        {"Span", JSSpan::JSBind},
+        {"SpanString", JSSpanString::JSBind},
+        {"MutableSpanString", JSMutableSpanString::JSBind},
+        {"TextStyle", JSFontSpan::JSBind},
+        {"DecorationStyle", JSDecorationSpan::JSBind},
+        {"BaselineOffsetStyle", JSBaselineOffsetSpan::JSBind},
+        {"LetterSpacingStyle", JSLetterSpacingSpan::JSBind},
+        {"NativeGestureStyle", JSGestureSpan::JSBind},
+        {"TextShadowSpan", JSTextShadowSpan::JSBind},
+        {"ImageAttachment", JSImageAttachment::JSBind},
+        {"ParagraphStyleSpan", JSParagraphStyleSpan::JSBind},
+        {"LineHeightSpan", JSLineHeightSpan::JSBind},
+        {"Button", JSButton::JSBind},
+        {"Canvas", JSCanvas::JSBind},
+        {"Matrix2D", JSMatrix2d::JSBind},
+        {"CanvasPattern", JSCanvasPattern::JSBind},
+        {"List", JSList::JSBind},
+        {"ListItem", JSListItem::JSBind},
+        {"LoadingProgress", JSLoadingProgress::JSBind},
+        {"Image", JSImage::JSBind},
+        {"Counter", JSCounter::JSBind},
+        {"CalendarPicker", JSCalendarPicker::JSBind},
+        {"Progress", JSProgress::JSBind},
+        {"Column", JSColumn::JSBind},
+        {"Row", JSRow::JSBind},
+        {"Slider", JSSlider::JSBind},
+        {"Stack", JSStack::JSBind},
+        {"FolderStack", JSFolderStack::JSBind},
+        {"ForEach", JSForEach::JSBind},
+        {"Divider", JSDivider::JSBind},
+        {"If", JSIfElse::JSBind},
+        {"Scroll", JSScroll::JSBind},
+        {"GridRow", JSGridRow::JSBind},
+        {"GridCol", JSGridCol::JSBind},
+        {"Toggle", JSToggle::JSBind},
+        {"Blank", JSBlank::JSBind},
+        {"Calendar", JSCalendar::JSBind},
+        {"Rect", JSRect::JSBind},
+        {"Shape", JSShape::JSBind},
+        {"Path", JSPath::JSBind},
+        {"Circle", JSCircle::JSBind},
+        {"Line", JSLine::JSBind},
+        {"Polygon", JSPolygon::JSBind},
+        {"Polyline", JSPolyline::JSBind},
+        {"Ellipse", JSEllipse::JSBind},
+        {"Radio", JSRadio::JSBind},
+        {"QRCode", JSQRCode::JSBind},
+        {"Piece", JSPiece::JSBind},
+        {"Rating", JSRating::JSBind},
+        {"DataPanel", JSDataPanel::JSBind},
+        {"Badge", JSBadge::JSBind},
+        {"Gauge", JSGauge::JSBind},
+        {"Marquee", JSMarquee::JSBind},
+        {"Swiper", JSSwiper::JSBind},
+        {"SwiperController", JSSwiperController::JSBind},
+        {"CalendarController", JSCalendarController::JSBind},
+        {"CanvasRenderingContext2D", JSRenderingContext::JSBind},
+        {"OffscreenCanvasRenderingContext2D",
+         JSOffscreenRenderingContext::JSBind},
+        {"CanvasGradient", JSCanvasGradient::JSBind},
+        {"ImageData", JSCanvasImageData::JSBind},
+        {"ImageAnimator", JSImageAnimator::JSBind},
+        {"Path2D", JSPath2D::JSBind},
+        {"RenderingContextSettings", JSRenderingContextSettings::JSBind},
+        {"Sheet", JSSheet::JSBind},
+        {"TextTimer", JSTextTimer::JSBind},
+        {"TextTimerController", JSTextTimerController::JSBind},
+        {"Checkbox", JSCheckbox::JSBind},
+        {"CheckboxGroup", JSCheckboxGroup::JSBind},
+        {"RelativeContainer", JSRelativeContainer::JSBind},
+        {"__Common__", JSCommonView::JSBind},
+        {"LinearGradient", JSLinearGradient::JSBind},
+        {"FormLink", JSFormLink::JSBind},
+        {"SymbolSpan", JSSymbolSpan::JSBind},
+        {"DrawingRenderingContext", JSDrawingRenderingContext::JSBind},
 };
 
-static const std::unordered_map<std::string, std::function<void(BindingTarget)>> bindFuncs = {
-    { "Flex", JSFlexImpl::JSBind },
-    { "TextController", JSTextController::JSBind },
-    { "Text", JSText::JSBind },
-    { "Animator", JSAnimator::JSBind },
-    { "SpringProp", JSAnimator::JSBind },
-    { "SpringMotion", JSAnimator::JSBind },
-    { "ScrollMotion", JSAnimator::JSBind },
-    { "Animator", JSAnimator::JSBind },
-    { "Span", JSSpan::JSBind },
-    { "SpanString", JSSpanString::JSBind },
-    { "MutableSpanString", JSMutableSpanString::JSBind },
-    { "TextStyle", JSFontSpan::JSBind },
-    { "DecorationStyle", JSDecorationSpan::JSBind },
-    { "BaselineOffsetStyle", JSBaselineOffsetSpan::JSBind },
-    { "LetterSpacingStyle", JSLetterSpacingSpan::JSBind },
-    { "NativeGestureStyle", JSGestureSpan::JSBind },
-    { "TextShadowSpan", JSTextShadowSpan::JSBind },
-    { "ImageAttachment", JSImageAttachment::JSBind },
-    { "ParagraphStyleSpan", JSParagraphStyleSpan::JSBind},
-    { "LineHeightSpan", JSLineHeightSpan::JSBind},
-    { "Button", JSButton::JSBind },
-    { "Canvas", JSCanvas::JSBind },
-    { "LazyForEach", JSLazyForEach::JSBind },
-    { "List", JSList::JSBind },
-    { "ListItem", JSListItem::JSBind },
-    { "ListItemGroup", JSListItemGroup::JSBind },
-    { "LoadingProgress", JSLoadingProgress::JSBind },
-    { "Image", JSImage::JSBind },
-    { "ImageAnimator", JSImageAnimator::JSBind },
-    { "Counter", JSCounter::JSBind },
-    { "CalendarPicker", JSCalendarPicker::JSBind },
-    { "Progress", JSProgress::JSBind },
-    { "Column", JSColumn::JSBind },
-    { "Row", JSRow::JSBind },
-    { "Grid", JSGrid::JSBind },
-    { "GridItem", JSGridItem::JSBind },
-    { "GridContainer", JSGridContainer::JSBind },
-    { "Slider", JSSlider::JSBind },
-    { "Stack", JSStack::JSBind },
-    { "FolderStack", JSFolderStack::JSBind},
-    { "ForEach", JSForEach::JSBind },
-    { "Divider", JSDivider::JSBind },
-    { "Swiper", JSSwiper::JSBind },
-    { "Panel", JSSlidingPanel::JSBind },
-    { "RepeatNative", JSRepeat::JSBind },
-    { "RepeatVirtualScrollNative", JSRepeatVirtualScroll::JSBind },
-    { "NavDestination", JSNavDestination::JSBind },
-    { "Navigation", JSNavigation::JSBind },
-    { "NativeNavPathStack", JSNavPathStack::JSBind },
-    { "Navigator", JSNavigator::JSBind },
-    { "NavRouter", JSNavRouter::JSBind },
-    { "ColumnSplit", JSColumnSplit::JSBind },
-    { "If", JSIfElse::JSBind },
-    { "Scroll", JSScroll::JSBind },
-    { "ScrollBar", JSScrollBar::JSBind },
-    { "GridRow", JSGridRow::JSBind },
-    { "GridCol", JSGridCol::JSBind },
-    { "Stepper", JSStepper::JSBind },
-    { "StepperItem", JSStepperItem::JSBind },
-    { "Toggle", JSToggle::JSBind },
-    { "Blank", JSBlank::JSBind },
-    { "Calendar", JSCalendar::JSBind },
-    { "CalendarPickerDialog", JSCalendarPickerDialog::JSBind },
-    { "Rect", JSRect::JSBind },
-    { "Shape", JSShape::JSBind },
-    { "Path", JSPath::JSBind },
-    { "Circle", JSCircle::JSBind },
-    { "Line", JSLine::JSBind },
-    { "Polygon", JSPolygon::JSBind },
-    { "Polyline", JSPolyline::JSBind },
-    { "Ellipse", JSEllipse::JSBind },
-    { "Tabs", JSTabs::JSBind },
-    { "TabContent", JSTabContent::JSBind },
-    { "TextPicker", JSTextPicker::JSBind },
-    { "TimePicker", JSTimePicker::JSBind },
-    { "TextPickerDialog", JSTextPickerDialog::JSBind },
-    { "TimePickerDialog", JSTimePickerDialog::JSBind },
-    { "DatePicker", JSDatePicker::JSBind },
-    { "DatePickerDialog", JSDatePickerDialog::JSBind },
-    { "PageTransitionEnter", JSPageTransition::JSBind },
-    { "PageTransitionExit", JSPageTransition::JSBind },
-    { "RowSplit", JSRowSplit::JSBind },
-    { "ColumnSplit", JSColumnSplit::JSBind },
-    { "AlphabetIndexer", JSIndexer::JSBind },
-    { "Hyperlink", JSHyperlink::JSBind },
-    { "Radio", JSRadio::JSBind },
-    { "ActionSheet", JSActionSheet::JSBind },
-    { "AlertDialog", JSAlertDialog::JSBind },
-    { "ContextMenu", JSContextMenu::JSBind },
-    { "FormLink", JSFormLink::JSBind },
-    { "LocationButton", JSLocationButton::JSBind },
-    { "PasteButton", JSPasteButton::JSBind },
-    { "Particle", JSParticle::JSBind },
-    { "SaveButton", JSSaveButton::JSBind },
-    { "WithTheme", JSWithTheme::JSBind },
-    { "__KeyboardAvoid__", JSKeyboardAvoid::JSBind },
+static const std::unordered_map<std::string, std::function<void(BindingTarget)>>
+    bindFuncs = {
+        {"Flex", JSFlexImpl::JSBind},
+        {"TextController", JSTextController::JSBind},
+        {"Text", JSText::JSBind},
+        {"Animator", JSAnimator::JSBind},
+        {"SpringProp", JSAnimator::JSBind},
+        {"SpringMotion", JSAnimator::JSBind},
+        {"ScrollMotion", JSAnimator::JSBind},
+        {"Animator", JSAnimator::JSBind},
+        {"Span", JSSpan::JSBind},
+        {"SpanString", JSSpanString::JSBind},
+        {"MutableSpanString", JSMutableSpanString::JSBind},
+        {"TextStyle", JSFontSpan::JSBind},
+        {"DecorationStyle", JSDecorationSpan::JSBind},
+        {"BaselineOffsetStyle", JSBaselineOffsetSpan::JSBind},
+        {"LetterSpacingStyle", JSLetterSpacingSpan::JSBind},
+        {"NativeGestureStyle", JSGestureSpan::JSBind},
+        {"TextShadowSpan", JSTextShadowSpan::JSBind},
+        {"ImageAttachment", JSImageAttachment::JSBind},
+        {"ParagraphStyleSpan", JSParagraphStyleSpan::JSBind},
+        {"LineHeightSpan", JSLineHeightSpan::JSBind},
+        {"Button", JSButton::JSBind},
+        {"Canvas", JSCanvas::JSBind},
+        {"LazyForEach", JSLazyForEach::JSBind},
+        {"List", JSList::JSBind},
+        {"ListItem", JSListItem::JSBind},
+        {"ListItemGroup", JSListItemGroup::JSBind},
+        {"LoadingProgress", JSLoadingProgress::JSBind},
+        {"Image", JSImage::JSBind},
+        {"ImageAnimator", JSImageAnimator::JSBind},
+        {"Counter", JSCounter::JSBind},
+        {"CalendarPicker", JSCalendarPicker::JSBind},
+        {"Progress", JSProgress::JSBind},
+        {"Column", JSColumn::JSBind},
+        {"Row", JSRow::JSBind},
+        {"Grid", JSGrid::JSBind},
+        {"GridItem", JSGridItem::JSBind},
+        {"GridContainer", JSGridContainer::JSBind},
+        {"Slider", JSSlider::JSBind},
+        {"Stack", JSStack::JSBind},
+        {"FolderStack", JSFolderStack::JSBind},
+        {"ForEach", JSForEach::JSBind},
+        {"Divider", JSDivider::JSBind},
+        {"Swiper", JSSwiper::JSBind},
+        {"Panel", JSSlidingPanel::JSBind},
+        {"RepeatNative", JSRepeat::JSBind},
+        {"RepeatVirtualScrollNative", JSRepeatVirtualScroll::JSBind},
+        {"NavDestination", JSNavDestination::JSBind},
+        {"Navigation", JSNavigation::JSBind},
+        {"NativeNavPathStack", JSNavPathStack::JSBind},
+        {"Navigator", JSNavigator::JSBind},
+        {"NavRouter", JSNavRouter::JSBind},
+        {"ColumnSplit", JSColumnSplit::JSBind},
+        {"If", JSIfElse::JSBind},
+        {"Scroll", JSScroll::JSBind},
+        {"ScrollBar", JSScrollBar::JSBind},
+        {"GridRow", JSGridRow::JSBind},
+        {"GridCol", JSGridCol::JSBind},
+        {"Stepper", JSStepper::JSBind},
+        {"StepperItem", JSStepperItem::JSBind},
+        {"Toggle", JSToggle::JSBind},
+        {"Blank", JSBlank::JSBind},
+        {"Calendar", JSCalendar::JSBind},
+        {"CalendarPickerDialog", JSCalendarPickerDialog::JSBind},
+        {"Rect", JSRect::JSBind},
+        {"Shape", JSShape::JSBind},
+        {"Path", JSPath::JSBind},
+        {"Circle", JSCircle::JSBind},
+        {"Line", JSLine::JSBind},
+        {"Polygon", JSPolygon::JSBind},
+        {"Polyline", JSPolyline::JSBind},
+        {"Ellipse", JSEllipse::JSBind},
+        {"Tabs", JSTabs::JSBind},
+        {"TabContent", JSTabContent::JSBind},
+        {"TextPicker", JSTextPicker::JSBind},
+        {"TimePicker", JSTimePicker::JSBind},
+        {"TextPickerDialog", JSTextPickerDialog::JSBind},
+        {"TimePickerDialog", JSTimePickerDialog::JSBind},
+        {"DatePicker", JSDatePicker::JSBind},
+        {"DatePickerDialog", JSDatePickerDialog::JSBind},
+        {"PageTransitionEnter", JSPageTransition::JSBind},
+        {"PageTransitionExit", JSPageTransition::JSBind},
+        {"RowSplit", JSRowSplit::JSBind},
+        {"ColumnSplit", JSColumnSplit::JSBind},
+        {"AlphabetIndexer", JSIndexer::JSBind},
+        {"Hyperlink", JSHyperlink::JSBind},
+        {"Radio", JSRadio::JSBind},
+        {"ActionSheet", JSActionSheet::JSBind},
+        {"AlertDialog", JSAlertDialog::JSBind},
+        {"ContextMenu", JSContextMenu::JSBind},
+        {"FormLink", JSFormLink::JSBind},
+        {"LocationButton", JSLocationButton::JSBind},
+        {"PasteButton", JSPasteButton::JSBind},
+        {"Particle", JSParticle::JSBind},
+        {"SaveButton", JSSaveButton::JSBind},
+        {"WithTheme", JSWithTheme::JSBind},
+        {"__KeyboardAvoid__", JSKeyboardAvoid::JSBind},
 #ifdef ABILITY_COMPONENT_SUPPORTED
-    { "AbilityComponent", JSAbilityComponent::JSBind },
+        {"AbilityComponent", JSAbilityComponent::JSBind},
 #endif
-    { "TextArea", JSTextArea::JSBind },
-    { "TextInput", JSTextInput::JSBind },
-    { "TextClock", JSTextClock::JSBind },
-    { "SideBarContainer", JSSideBar::JSBind },
-    { "QRCode", JSQRCode::JSBind },
+        {"TextArea", JSTextArea::JSBind},
+        {"TextInput", JSTextInput::JSBind},
+        {"TextClock", JSTextClock::JSBind},
+        {"SideBarContainer", JSSideBar::JSBind},
+        {"QRCode", JSQRCode::JSBind},
 #ifdef FORM_SUPPORTED
-    { "FormComponent", JSForm::JSBind },
-    { "FormMenuItem", JSFormMenuItem::JSBind },
+        {"FormComponent", JSForm::JSBind},
+        {"FormMenuItem", JSFormMenuItem::JSBind},
 #endif
 #ifdef PLUGIN_COMPONENT_SUPPORTED
-    { "PluginComponent", JSPlugin::JSBind },
+        {"PluginComponent", JSPlugin::JSBind},
 #endif
 #ifdef WEB_SUPPORTED
 #if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
-    { "RichText", JSRichText::JSBind },
-    { "WebController", JSWebController::JSBind },
+        {"RichText", JSRichText::JSBind},
+        {"WebController", JSWebController::JSBind},
 #endif
-    { "Web", JSWeb::JSBind },
+        {"Web", JSWeb::JSBind},
 #endif
 #ifdef REMOTE_WINDOW_SUPPORTED
-    { "RemoteWindow", JSRemoteWindow::JSBind },
+        {"RemoteWindow", JSRemoteWindow::JSBind},
 #endif
 #ifdef EFFECT_COMPONENT_SUPPORTED
-    { "EffectComponent", JSEffectComponent::JSBind },
+        {"EffectComponent", JSEffectComponent::JSBind},
 #endif
 #ifndef WEARABLE_PRODUCT
 #if defined(CAMERA_FRAMEWORK_EXISTS) && defined(PLAYER_FRAMEWORK_EXISTS)
-    { "Camera", JSCamera::JSBind },
+        {"Camera", JSCamera::JSBind},
 #endif
-    { "Piece", JSPiece::JSBind },
-    { "Rating", JSRating::JSBind },
+        {"Piece", JSPiece::JSBind},
+        {"Rating", JSRating::JSBind},
 #if defined(PLAYER_FRAMEWORK_EXISTS)
 #ifdef VIDEO_SUPPORTED
-    { "Video", JSVideo::JSBind },
+        {"Video", JSVideo::JSBind},
 #endif
 #endif
 #endif
 #if defined(XCOMPONENT_SUPPORTED)
-    { "XComponent", JSXComponent::JSBind },
-    { "XComponentController", JSXComponentController::JSBind },
+        {"XComponent", JSXComponent::JSBind},
+        {"XComponentController", JSXComponentController::JSBind},
 #endif
-    { "DataPanel", JSDataPanel::JSBind },
-    { "Badge", JSBadge::JSBind },
-    { "Gauge", JSGauge::JSBind },
-    { "Marquee", JSMarquee::JSBind },
-    { "Menu", JSMenu::JSBind },
-    { "MenuItem", JSMenuItem::JSBind },
-    { "MenuItemGroup", JSMenuItemGroup::JSBind },
-    { "Gesture", JSGesture::JSBind },
-    { "TapGesture", JSGesture::JSBind },
-    { "LongPressGesture", JSGesture::JSBind },
-    { "PanGesture", JSGesture::JSBind },
-    { "SwipeGesture", JSGesture::JSBind },
-    { "PinchGesture", JSGesture::JSBind },
-    { "RotationGesture", JSGesture::JSBind },
-    { "GestureGroup", JSGesture::JSBind },
-    { "PanGestureOption", JSPanGestureOption::JSBind },
-    { "PanGestureOptions", JSPanGestureOption::JSBind },
-    { "NativeCustomDialogController", JSCustomDialogController::JSBind },
-    { "Scroller", JSScroller::JSBind },
-    { "ListScroller", JSListScroller::JSBind },
-    { "SwiperController", JSSwiperController::JSBind },
-    { "TabsController", JSTabsController::JSBind },
-    { "CalendarController", JSCalendarController::JSBind },
+        {"DataPanel", JSDataPanel::JSBind},
+        {"Badge", JSBadge::JSBind},
+        {"Gauge", JSGauge::JSBind},
+        {"Marquee", JSMarquee::JSBind},
+        {"Menu", JSMenu::JSBind},
+        {"MenuItem", JSMenuItem::JSBind},
+        {"MenuItemGroup", JSMenuItemGroup::JSBind},
+        {"Gesture", JSGesture::JSBind},
+        {"TapGesture", JSGesture::JSBind},
+        {"LongPressGesture", JSGesture::JSBind},
+        {"PanGesture", JSGesture::JSBind},
+        {"SwipeGesture", JSGesture::JSBind},
+        {"PinchGesture", JSGesture::JSBind},
+        {"RotationGesture", JSGesture::JSBind},
+        {"GestureGroup", JSGesture::JSBind},
+        {"PanGestureOption", JSPanGestureOption::JSBind},
+        {"PanGestureOptions", JSPanGestureOption::JSBind},
+        {"NativeCustomDialogController", JSCustomDialogController::JSBind},
+        {"Scroller", JSScroller::JSBind},
+        {"ListScroller", JSListScroller::JSBind},
+        {"SwiperController", JSSwiperController::JSBind},
+        {"TabsController", JSTabsController::JSBind},
+        {"CalendarController", JSCalendarController::JSBind},
 #ifdef ABILITY_COMPONENT_SUPPORTED
-    { "AbilityController", JSAbilityComponentController::JSBind },
+        {"AbilityController", JSAbilityComponentController::JSBind},
 #endif
-    { "CanvasRenderingContext2D", JSRenderingContext::JSBind },
-    { "OffscreenCanvasRenderingContext2D", JSOffscreenRenderingContext::JSBind },
-    { "CanvasGradient", JSCanvasGradient::JSBind },
-    { "ImageData", JSCanvasImageData::JSBind },
-    { "Path2D", JSPath2D::JSBind },
-    { "RenderingContextSettings", JSRenderingContextSettings::JSBind },
-    { "Matrix2D", JSMatrix2d::JSBind },
-    { "CanvasPattern", JSCanvasPattern::JSBind },
-    { "DrawingRenderingContext", JSDrawingRenderingContext::JSBind },
+        {"CanvasRenderingContext2D", JSRenderingContext::JSBind},
+        {"OffscreenCanvasRenderingContext2D",
+         JSOffscreenRenderingContext::JSBind},
+        {"CanvasGradient", JSCanvasGradient::JSBind},
+        {"ImageData", JSCanvasImageData::JSBind},
+        {"Path2D", JSPath2D::JSBind},
+        {"RenderingContextSettings", JSRenderingContextSettings::JSBind},
+        {"Matrix2D", JSMatrix2d::JSBind},
+        {"CanvasPattern", JSCanvasPattern::JSBind},
+        {"DrawingRenderingContext", JSDrawingRenderingContext::JSBind},
 #if defined(PLAYER_FRAMEWORK_EXISTS)
 #ifdef VIDEO_SUPPORTED
-    { "VideoController", JSVideoController::JSBind },
+        {"VideoController", JSVideoController::JSBind},
 #endif
 #endif
-    { "Search", JSSearch::JSBind },
-    { "Select", JSSelect::JSBind },
-    { "SearchController", JSSearchController::JSBind },
-    { "TextClockController", JSTextClockController::JSBind },
-    { "Sheet", JSSheet::JSBind },
-    { "JSClipboard", JSClipboard::JSBind },
-    { "PatternLock", JSPatternLock::JSBind },
-    { "PatternLockController", JSPatternLockController::JSBind },
-    { "TextTimer", JSTextTimer::JSBind },
-    { "TextAreaController", JSTextAreaController::JSBind },
-    { "TextInputController", JSTextInputController::JSBind },
-    { "TextTimerController", JSTextTimerController::JSBind },
-    { "Checkbox", JSCheckbox::JSBind },
-    { "CheckboxGroup", JSCheckboxGroup::JSBind },
-    { "Refresh", JSRefresh::JSBind },
-    { "WaterFlow", JSWaterFlow::JSBind },
-    { "FlowItem", JSWaterFlowItem::JSBind },
-    { "RelativeContainer", JSRelativeContainer::JSBind },
-    { "__Common__", JSCommonView::JSBind },
-    { "__Recycle__", JSRecycleView::JSBind },
-    { "LinearGradient", JSLinearGradient::JSBind },
-    { "ImageSpan", JSImageSpan::JSBind },
+        {"Search", JSSearch::JSBind},
+        {"Select", JSSelect::JSBind},
+        {"SearchController", JSSearchController::JSBind},
+        {"TextClockController", JSTextClockController::JSBind},
+        {"Sheet", JSSheet::JSBind},
+        {"JSClipboard", JSClipboard::JSBind},
+        {"PatternLock", JSPatternLock::JSBind},
+        {"PatternLockController", JSPatternLockController::JSBind},
+        {"TextTimer", JSTextTimer::JSBind},
+        {"TextAreaController", JSTextAreaController::JSBind},
+        {"TextInputController", JSTextInputController::JSBind},
+        {"TextTimerController", JSTextTimerController::JSBind},
+        {"Checkbox", JSCheckbox::JSBind},
+        {"CheckboxGroup", JSCheckboxGroup::JSBind},
+        {"Refresh", JSRefresh::JSBind},
+        {"WaterFlow", JSWaterFlow::JSBind},
+        {"FlowItem", JSWaterFlowItem::JSBind},
+        {"RelativeContainer", JSRelativeContainer::JSBind},
+        {"__Common__", JSCommonView::JSBind},
+        {"__Recycle__", JSRecycleView::JSBind},
+        {"LinearGradient", JSLinearGradient::JSBind},
+        {"ImageSpan", JSImageSpan::JSBind},
 #ifdef PREVIEW
-    { "FormComponent", JSForm::JSBind },
-    { "XComponent", JSXComponent::JSBind },
-    { "XComponentController", JSXComponentController::JSBind },
-    { "RichText", JSRichText::JSBind },
-    { "Web", JSWeb::JSBind },
-    { "WebController", JSWebController::JSBind },
+        {"FormComponent", JSForm::JSBind},
+        {"XComponent", JSXComponent::JSBind},
+        {"XComponentController", JSXComponentController::JSBind},
+        {"RichText", JSRichText::JSBind},
+        {"Web", JSWeb::JSBind},
+        {"WebController", JSWebController::JSBind},
 #if defined(PLAYER_FRAMEWORK_EXISTS)
-    { "Video", JSVideo::JSBind },
-    { "VideoController", JSVideoController::JSBind },
+        {"Video", JSVideo::JSBind},
+        {"VideoController", JSVideoController::JSBind},
 #endif
-    { "PluginComponent", JSPlugin::JSBind },
-    { "SecurityUIExtensionComponent", JSSecurityUIExtension::JSBind },
-    { "UIExtensionComponent", JSUIExtension::JSBind },
+        {"PluginComponent", JSPlugin::JSBind},
+        {"SecurityUIExtensionComponent", JSSecurityUIExtension::JSBind},
+        {"UIExtensionComponent", JSUIExtension::JSBind},
 #endif
 #if defined(MODEL_COMPONENT_SUPPORTED)
-    { "Component3D", JSSceneView::JSBind },
+        {"Component3D", JSSceneView::JSBind},
 #endif
 #if defined(WINDOW_SCENE_SUPPORTED)
-    { "EmbeddedComponent", JSEmbeddedComponent::JSBind },
-    { "RootScene", JSRootScene::JSBind },
-    { "Screen", JSScreen::JSBind },
-    { "SecurityUIExtensionComponent", JSSecurityUIExtension::JSBind },
-    { "SecurityUIExtensionProxy", JSSecurityUIExtensionProxy::JSBind },
-    { "UIExtensionComponent", JSUIExtension::JSBind },
-    { "UIExtensionProxy", JSUIExtensionProxy::JSBind },
-    { "WindowScene", JSWindowScene::JSBind },
+        {"EmbeddedComponent", JSEmbeddedComponent::JSBind},
+        {"RootScene", JSRootScene::JSBind},
+        {"Screen", JSScreen::JSBind},
+        {"SecurityUIExtensionComponent", JSSecurityUIExtension::JSBind},
+        {"SecurityUIExtensionProxy", JSSecurityUIExtensionProxy::JSBind},
+        {"UIExtensionComponent", JSUIExtension::JSBind},
+        {"UIExtensionProxy", JSUIExtensionProxy::JSBind},
+        {"WindowScene", JSWindowScene::JSBind},
 #if defined(DYNAMIC_COMPONENT_SUPPORT)
-    { "DynamicComponent", JSDynamicComponent::JSBind },
-    { "IsolatedComponent", JSIsolatedComponent::JSBind },
+        {"DynamicComponent", JSDynamicComponent::JSBind},
+        {"IsolatedComponent", JSIsolatedComponent::JSBind},
 #endif
 #endif
-    { "RichEditor", JSRichEditor::JSBind },
-    { "RichEditorController", JSRichEditorController::JSBind },
-    { "RichEditorStyledStringController", JSRichEditorStyledStringController::JSBind },
-    { "LayoutManager", JSLayoutManager::JSBind },
-    { "NodeContainer", JSNodeContainer::JSBind },
-    { "__JSBaseNode__", JSBaseNode::JSBind },
-    { "ContainerSpan",  JSContainerSpan::JSBind},
-    { "SymbolGlyph", JSSymbol::JSBind },
-    { "SymbolSpan", JSSymbolSpan::JSBind },
-    { "__PathShape__", JSPathShape::JSBind },
-    { "__RectShape__", JSRectShape::JSBind },
-    { "__CircleShape__", JSCircleShape::JSBind },
-    { "__EllipseShape__", JSEllipseShape::JSBind },
-    { "ContentSlot", JSContentSlot::JSBind },
-    { "ArkUINativeNodeContent", JSNodeContent::JSBind },
-    { "GestureRecognizer", JSGestureRecognizer::JSBind },
-    { "EventTargetInfo", JSEventTargetInfo::JSBind },
-    { "ScrollableTargetInfo", JSScrollableTargetInfo::JSBind },
-    { "PanRecognizer", JSPanRecognizer::JSBind }
-};
+        {"RichEditor", JSRichEditor::JSBind},
+        {"RichEditorController", JSRichEditorController::JSBind},
+        {"RichEditorStyledStringController",
+         JSRichEditorStyledStringController::JSBind},
+        {"LayoutManager", JSLayoutManager::JSBind},
+        {"NodeContainer", JSNodeContainer::JSBind},
+        {"__JSBaseNode__", JSBaseNode::JSBind},
+        {"ContainerSpan", JSContainerSpan::JSBind},
+        {"SymbolGlyph", JSSymbol::JSBind},
+        {"SymbolSpan", JSSymbolSpan::JSBind},
+        {"__PathShape__", JSPathShape::JSBind},
+        {"__RectShape__", JSRectShape::JSBind},
+        {"__CircleShape__", JSCircleShape::JSBind},
+        {"__EllipseShape__", JSEllipseShape::JSBind},
+        {"ContentSlot", JSContentSlot::JSBind},
+        {"ArkUINativeNodeContent", JSNodeContent::JSBind},
+        {"GestureRecognizer", JSGestureRecognizer::JSBind},
+        {"EventTargetInfo", JSEventTargetInfo::JSBind},
+        {"ScrollableTargetInfo", JSScrollableTargetInfo::JSBind},
+        {"PanRecognizer", JSPanRecognizer::JSBind}};
 
-void RegisterBindFuncs(BindingTarget globalObj)
-{
-    auto container = Container::Current();
-    if (container && container->IsDynamicRender() && !container->GetRegisterComponents().empty()) {
-        for (auto& moudle : container->GetRegisterComponents()) {
-            auto bindFunc = bindFuncs.find(moudle);
-            if (bindFunc != bindFuncs.end()) {
-                bindFunc->second(globalObj);
-                continue;
-            }
-            if (!RegisterExtraViewByName(globalObj, moudle)) {
-                LOGW("module not exist, name: %{public}s", moudle.c_str());
-            }
-        }
-        return;
+void RegisterBindFuncs(BindingTarget globalObj) {
+  auto container = Container::Current();
+  if (container && container->IsDynamicRender() &&
+      !container->GetRegisterComponents().empty()) {
+    for (auto &moudle : container->GetRegisterComponents()) {
+      auto bindFunc = bindFuncs.find(moudle);
+      if (bindFunc != bindFuncs.end()) {
+        bindFunc->second(globalObj);
+        continue;
+      }
+      if (!RegisterExtraViewByName(globalObj, moudle)) {
+        LOGW("module not exist, name: %{public}s", moudle.c_str());
+      }
     }
+    return;
+  }
 
-    for (auto& iter : bindFuncs) {
-        iter.second(globalObj);
-    }
+  for (auto &iter : bindFuncs) {
+    iter.second(globalObj);
+  }
 }
 
-void RegisterAllModule(BindingTarget globalObj, void* nativeEngine)
-{
-    JSColumn::JSBind(globalObj);
-    JSCommonView::JSBind(globalObj);
-    JSSwiperController::JSBind(globalObj);
-    JSTabsController::JSBind(globalObj);
-    JSScroller::JSBind(globalObj);
-    JSListScroller::JSBind(globalObj);
-    JSCalendarController::JSBind(globalObj);
-    JSRenderingContext::JSBind(globalObj);
-    JSOffscreenRenderingContext::JSBind(globalObj);
-    JSCanvasGradient::JSBind(globalObj);
+void RegisterAllModule(BindingTarget globalObj, void *nativeEngine) {
+  JSColumn::JSBind(globalObj);
+  JSCommonView::JSBind(globalObj);
+  JSSwiperController::JSBind(globalObj);
+  JSTabsController::JSBind(globalObj);
+  JSScroller::JSBind(globalObj);
+  JSListScroller::JSBind(globalObj);
+  JSCalendarController::JSBind(globalObj);
+  JSRenderingContext::JSBind(globalObj);
+  JSOffscreenRenderingContext::JSBind(globalObj);
+  JSCanvasGradient::JSBind(globalObj);
+  JSRenderImage::JSBind(globalObj, nativeEngine);
+  JSCanvasImageData::JSBind(globalObj);
+  JSPath2D::JSBind(globalObj);
+  JSRenderingContextSettings::JSBind(globalObj);
+  JSOffscreenCanvas::JSBind(globalObj, nativeEngine);
+#ifdef ABILITY_COMPONENT_SUPPORTED
+  JSAbilityComponentController::JSBind(globalObj);
+#endif
+#if defined(PLAYER_FRAMEWORK_EXISTS)
+#ifdef VIDEO_SUPPORTED
+  JSVideoController::JSBind(globalObj);
+#endif
+#endif
+  JSTextInputController::JSBind(globalObj);
+  JSTextAreaController::JSBind(globalObj);
+  JSSearchController::JSBind(globalObj);
+  JSTextClockController::JSBind(globalObj);
+  JSTextTimerController::JSBind(globalObj);
+  JSLinearGradient::JSBind(globalObj);
+#ifdef WEB_SUPPORTED
+#if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
+  JSWebController::JSBind(globalObj);
+#endif
+#endif
+  JSRichEditorController::JSBind(globalObj);
+  JSRichEditorStyledStringController::JSBind(globalObj);
+  JSLayoutManager::JSBind(globalObj);
+  JSTextController::JSBind(globalObj);
+  JSNodeContainer::JSBind(globalObj);
+  JSBaseNode::JSBind(globalObj);
+  JSRectShape::JSBind(globalObj);
+  JSCircleShape::JSBind(globalObj);
+  JSEllipseShape::JSBind(globalObj);
+  JSPathShape::JSBind(globalObj);
+
+  RegisterBindFuncs(globalObj);
+  RegisterExtraViews(globalObj);
+}
+
+void RegisterAllFormModule(BindingTarget globalObj, void *nativeEngine) {
+  JSColumn::JSBind(globalObj);
+  JSCommonView::JSBind(globalObj);
+  JSSwiperController::JSBind(globalObj);
+  JSScroller::JSBind(globalObj);
+  JSListScroller::JSBind(globalObj);
+  JSCalendarController::JSBind(globalObj);
+  JSRenderingContext::JSBind(globalObj);
+  JSOffscreenRenderingContext::JSBind(globalObj);
+  JSCanvasGradient::JSBind(globalObj);
+  JSRenderImage::JSBind(globalObj, nativeEngine);
+  JSOffscreenCanvas::JSBind(globalObj, nativeEngine);
+  JSCanvasImageData::JSBind(globalObj);
+  JSPath2D::JSBind(globalObj);
+  JSRenderingContextSettings::JSBind(globalObj);
+  JSTextTimerController::JSBind(globalObj);
+  JSLinearGradient::JSBind(globalObj);
+  for (auto &iter : formBindFuncs) {
+    iter.second(globalObj);
+  }
+  RegisterExtraViews(globalObj);
+}
+
+void RegisterFormModuleByName(BindingTarget globalObj,
+                              const std::string &module, void *nativeEngine) {
+  if (module == "ImageBitmap") {
     JSRenderImage::JSBind(globalObj, nativeEngine);
-    JSCanvasImageData::JSBind(globalObj);
-    JSPath2D::JSBind(globalObj);
-    JSRenderingContextSettings::JSBind(globalObj);
+    return;
+  }
+  if (module == "OffscreenCanvas") {
     JSOffscreenCanvas::JSBind(globalObj, nativeEngine);
+    return;
+  }
+  auto func = bindFuncs.find(module);
+  if (func == bindFuncs.end()) {
+    RegisterExtraViewByName(globalObj, module);
+    return;
+  }
+  if ((*func).first == "Swiper") {
+    JSSwiperController::JSBind(globalObj);
+  } else if ((*func).first == "Calendar") {
+    JSCalendarController::JSBind(globalObj);
+  } else if ((*func).first == "TextTimer") {
+    JSTextTimerController::JSBind(globalObj);
+  } else if ((*func).first == "Canvas") {
+    JSCanvasPattern::JSBind(globalObj);
+    JSCanvasGradient::JSBind(globalObj);
+    JSCanvasImageData::JSBind(globalObj);
+    JSMatrix2d::JSBind(globalObj);
+    JSRenderImage::JSBind(globalObj, nativeEngine);
+  }
+
+  (*func).second(globalObj);
+}
+
+void RegisterModuleByName(BindingTarget globalObj, std::string moduleName) {
+  auto func = bindFuncs.find(moduleName);
+  if (func == bindFuncs.end()) {
+    RegisterExtraViewByName(globalObj, moduleName);
+    return;
+  }
+  if ((*func).first == "Swiper") {
+    JSSwiperController::JSBind(globalObj);
+  } else if ((*func).first == "Tabs") {
+    JSTabsController::JSBind(globalObj);
+  } else if ((*func).first == "Calendar") {
+    JSCalendarController::JSBind(globalObj);
+  } else if ((*func).first == "AbilityComponent") {
 #ifdef ABILITY_COMPONENT_SUPPORTED
     JSAbilityComponentController::JSBind(globalObj);
 #endif
+  } else if ((*func).first == "Video") {
 #if defined(PLAYER_FRAMEWORK_EXISTS)
 #ifdef VIDEO_SUPPORTED
     JSVideoController::JSBind(globalObj);
 #endif
 #endif
-    JSTextInputController::JSBind(globalObj);
-    JSTextAreaController::JSBind(globalObj);
-    JSSearchController::JSBind(globalObj);
-    JSTextClockController::JSBind(globalObj);
+  } else if ((*func).first == "Grid") {
+    JSColumn::JSBind(globalObj);
+  } else if ((*func).first == "TextTimer") {
     JSTextTimerController::JSBind(globalObj);
-    JSLinearGradient::JSBind(globalObj);
+  } else if ((*func).first == "TextInput") {
+    JSTextInputController::JSBind(globalObj);
+  } else if ((*func).first == "TextClock") {
+    JSTextClockController::JSBind(globalObj);
+  } else if ((*func).first == "TextArea") {
+    JSTextAreaController::JSBind(globalObj);
+  } else if ((*func).first == "Search") {
+    JSSearchController::JSBind(globalObj);
+  } else if ((*func).first == "Web") {
 #ifdef WEB_SUPPORTED
-#if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
     JSWebController::JSBind(globalObj);
 #endif
-#endif
+  } else if ((*func).first == V2::RICH_EDITOR_ETS_TAG) {
     JSRichEditorController::JSBind(globalObj);
     JSRichEditorStyledStringController::JSBind(globalObj);
     JSLayoutManager::JSBind(globalObj);
+  } else if ((*func).first == V2::TEXT_ETS_TAG) {
     JSTextController::JSBind(globalObj);
-    JSNodeContainer::JSBind(globalObj);
-    JSBaseNode::JSBind(globalObj);
-    JSRectShape::JSBind(globalObj);
-    JSCircleShape::JSBind(globalObj);
-    JSEllipseShape::JSBind(globalObj);
-    JSPathShape::JSBind(globalObj);
+  }
 
-    RegisterBindFuncs(globalObj);
-    RegisterExtraViews(globalObj);
+  (*func).second(globalObj);
 }
 
-void RegisterAllFormModule(BindingTarget globalObj, void* nativeEngine)
-{
-    JSColumn::JSBind(globalObj);
-    JSCommonView::JSBind(globalObj);
-    JSSwiperController::JSBind(globalObj);
-    JSScroller::JSBind(globalObj);
-    JSListScroller::JSBind(globalObj);
-    JSCalendarController::JSBind(globalObj);
-    JSRenderingContext::JSBind(globalObj);
-    JSOffscreenRenderingContext::JSBind(globalObj);
-    JSCanvasGradient::JSBind(globalObj);
-    JSRenderImage::JSBind(globalObj, nativeEngine);
-    JSOffscreenCanvas::JSBind(globalObj, nativeEngine);
-    JSCanvasImageData::JSBind(globalObj);
-    JSPath2D::JSBind(globalObj);
-    JSRenderingContextSettings::JSBind(globalObj);
-    JSTextTimerController::JSBind(globalObj);
-    JSLinearGradient::JSBind(globalObj);
-    for (auto& iter : formBindFuncs) {
-        iter.second(globalObj);
-    }
-    RegisterExtraViews(globalObj);
+void JsUINodeRegisterCleanUp(BindingTarget globalObj) {
+  // globalObj is panda::Local<panda::ObjectRef>
+  const auto globalObject = JSRef<JSObject>::Make(globalObj);
+
+  const JSRef<JSVal> cleanUpIdleTask =
+      globalObject->GetProperty("uiNodeCleanUpIdleTask");
+  if (cleanUpIdleTask->IsFunction()) {
+    LOGI("CleanUpIdleTask is a valid function");
+    const auto globalFunc = JSRef<JSFunc>::Cast(cleanUpIdleTask);
+    const std::function<void(void)> callback = [jsFunc = globalFunc,
+                                                globalObject = globalObject]() {
+      jsFunc->Call(globalObject);
+    };
+    ElementRegister::GetInstance()->RegisterJSCleanUpIdleTaskFunc(callback);
+  }
 }
 
-void RegisterFormModuleByName(BindingTarget globalObj, const std::string& module, void* nativeEngine)
-{
-    if (module == "ImageBitmap") {
-        JSRenderImage::JSBind(globalObj, nativeEngine);
-        return;
-    }
-    if (module == "OffscreenCanvas") {
-        JSOffscreenCanvas::JSBind(globalObj, nativeEngine);
-        return;
-    }
-    auto func = bindFuncs.find(module);
-    if (func == bindFuncs.end()) {
-        RegisterExtraViewByName(globalObj, module);
-        return;
-    }
-    if ((*func).first == "Swiper") {
-        JSSwiperController::JSBind(globalObj);
-    } else if ((*func).first == "Calendar") {
-        JSCalendarController::JSBind(globalObj);
-    } else if ((*func).first == "TextTimer") {
-        JSTextTimerController::JSBind(globalObj);
-    } else if ((*func).first == "Canvas") {
-        JSCanvasPattern::JSBind(globalObj);
-        JSCanvasGradient::JSBind(globalObj);
-        JSCanvasImageData::JSBind(globalObj);
-        JSMatrix2d::JSBind(globalObj);
-        JSRenderImage::JSBind(globalObj, nativeEngine);
-    }
+void JsRegisterModules(BindingTarget globalObj, std::string modules,
+                       void *nativeEngine) {
+  std::stringstream input(modules);
+  std::string moduleName;
+  while (std::getline(input, moduleName, ',')) {
+    RegisterModuleByName(globalObj, moduleName);
+  }
+  JsUINodeRegisterCleanUp(globalObj);
 
-    (*func).second(globalObj);
+  JSRenderingContext::JSBind(globalObj);
+  JSOffscreenRenderingContext::JSBind(globalObj);
+  JSCanvasGradient::JSBind(globalObj);
+  JSRenderImage::JSBind(globalObj, nativeEngine);
+  JSOffscreenCanvas::JSBind(globalObj, nativeEngine);
+  JSCanvasImageData::JSBind(globalObj);
+  JSPath2D::JSBind(globalObj);
+  JSRenderingContextSettings::JSBind(globalObj);
 }
 
-void RegisterModuleByName(BindingTarget globalObj, std::string moduleName)
-{
-    auto func = bindFuncs.find(moduleName);
-    if (func == bindFuncs.end()) {
-        RegisterExtraViewByName(globalObj, moduleName);
-        return;
-    }
-    if ((*func).first == "Swiper") {
-        JSSwiperController::JSBind(globalObj);
-    } else if ((*func).first == "Tabs") {
-        JSTabsController::JSBind(globalObj);
-    } else if ((*func).first == "Calendar") {
-        JSCalendarController::JSBind(globalObj);
-    } else if ((*func).first == "AbilityComponent") {
-#ifdef ABILITY_COMPONENT_SUPPORTED
-        JSAbilityComponentController::JSBind(globalObj);
-#endif
-    } else if ((*func).first == "Video") {
-#if defined(PLAYER_FRAMEWORK_EXISTS)
-#ifdef VIDEO_SUPPORTED
-        JSVideoController::JSBind(globalObj);
-#endif
-#endif
-    } else if ((*func).first == "Grid") {
-        JSColumn::JSBind(globalObj);
-    } else if ((*func).first == "TextTimer") {
-        JSTextTimerController::JSBind(globalObj);
-    } else if ((*func).first == "TextInput") {
-        JSTextInputController::JSBind(globalObj);
-    } else if ((*func).first == "TextClock") {
-        JSTextClockController::JSBind(globalObj);
-    } else if ((*func).first == "TextArea") {
-        JSTextAreaController::JSBind(globalObj);
-    } else if ((*func).first == "Search") {
-        JSSearchController::JSBind(globalObj);
-    } else if ((*func).first == "Web") {
-#ifdef WEB_SUPPORTED
-        JSWebController::JSBind(globalObj);
-#endif
-    } else if ((*func).first == V2::RICH_EDITOR_ETS_TAG) {
-        JSRichEditorController::JSBind(globalObj);
-        JSRichEditorStyledStringController::JSBind(globalObj);
-        JSLayoutManager::JSBind(globalObj);
-    } else if ((*func).first == V2::TEXT_ETS_TAG) {
-        JSTextController::JSBind(globalObj);
-    }
-
-    (*func).second(globalObj);
-}
-
-void JsUINodeRegisterCleanUp(BindingTarget globalObj)
-{
-    // globalObj is panda::Local<panda::ObjectRef>
-    const auto globalObject = JSRef<JSObject>::Make(globalObj);
-
-    const JSRef<JSVal> cleanUpIdleTask = globalObject->GetProperty("uiNodeCleanUpIdleTask");
-    if (cleanUpIdleTask->IsFunction()) {
-        LOGI("CleanUpIdleTask is a valid function");
-        const auto globalFunc = JSRef<JSFunc>::Cast(cleanUpIdleTask);
-        const std::function<void(void)> callback = [jsFunc = globalFunc, globalObject = globalObject]() {
-            jsFunc->Call(globalObject);
-        };
-        ElementRegister::GetInstance()->RegisterJSCleanUpIdleTaskFunc(callback);
-    }
-}
-
-void JsRegisterModules(BindingTarget globalObj, std::string modules, void* nativeEngine)
-{
-    std::stringstream input(modules);
-    std::string moduleName;
-    while (std::getline(input, moduleName, ',')) {
-        RegisterModuleByName(globalObj, moduleName);
-    }
-    JsUINodeRegisterCleanUp(globalObj);
-
-    JSRenderingContext::JSBind(globalObj);
-    JSOffscreenRenderingContext::JSBind(globalObj);
-    JSCanvasGradient::JSBind(globalObj);
-    JSRenderImage::JSBind(globalObj, nativeEngine);
-    JSOffscreenCanvas::JSBind(globalObj, nativeEngine);
-    JSCanvasImageData::JSBind(globalObj);
-    JSPath2D::JSBind(globalObj);
-    JSRenderingContextSettings::JSBind(globalObj);
-}
-
-void JsBindFormViews(
-    BindingTarget globalObj, const std::unordered_set<std::string>& formModuleList, void* nativeEngine, bool isReload)
-{
-    if (!isReload) {
-        JSViewAbstract::JSBind(globalObj);
-        JSContainerBase::JSBind(globalObj);
-        JSScrollableBase::JSBind(globalObj);
-        JSShapeAbstract::JSBind(globalObj);
-        JSView::JSBind(globalObj);
-        JSDumpLog::JSBind(globalObj);
-        JSDumpRegister::JSBind(globalObj);
-        JSLocalStorage::JSBind(globalObj);
-        JSStateMgmtProfiler::JSBind(globalObj);
-        JSCustomDialogController::JSBind(globalObj);
-
-        JSEnvironment::JSBind(globalObj);
-        JSViewContext::JSBind(globalObj);
-        JSViewStackProcessor::JSBind(globalObj);
-        JSTouchHandler::JSBind(globalObj);
-        JSPersistent::JSBind(globalObj);
-        JSScroller::JSBind(globalObj);
-        JSListScroller::JSBind(globalObj);
-
-        JSProfiler::JSBind(globalObj);
-        JSCommonView::JSBind(globalObj);
-        JSLinearGradient::JSBind(globalObj);
-        JSPath2D::JSBind(globalObj);
-        JSOffscreenRenderingContext::JSBind(globalObj);
-        JSRenderingContextSettings::JSBind(globalObj);
-        JSRenderingContext::JSBind(globalObj);
-    }
-
-    if (!formModuleList.empty()) {
-        for (const std::string& module : formModuleList) {
-            RegisterFormModuleByName(globalObj, module, nativeEngine);
-        }
-    } else {
-        TAG_LOGI(AceLogTag::ACE_FORM, "register all form components, isReload:%{public}d", isReload);
-        RegisterAllFormModule(globalObj, nativeEngine);
-    }
-}
-
-void JsBindViews(BindingTarget globalObj, void* nativeEngine)
-{
+void JsBindFormViews(BindingTarget globalObj,
+                     const std::unordered_set<std::string> &formModuleList,
+                     void *nativeEngine, bool isReload) {
+  if (!isReload) {
     JSViewAbstract::JSBind(globalObj);
     JSContainerBase::JSBind(globalObj);
     JSScrollableBase::JSBind(globalObj);
@@ -1113,45 +1098,85 @@ void JsBindViews(BindingTarget globalObj, void* nativeEngine)
     JSDumpRegister::JSBind(globalObj);
     JSLocalStorage::JSBind(globalObj);
     JSStateMgmtProfiler::JSBind(globalObj);
+    JSCustomDialogController::JSBind(globalObj);
 
     JSEnvironment::JSBind(globalObj);
     JSViewContext::JSBind(globalObj);
     JSViewStackProcessor::JSBind(globalObj);
     JSTouchHandler::JSBind(globalObj);
-    JSPanHandler::JSBind(globalObj);
-    JSGesture::JSBind(globalObj);
-    JSPanGestureOption::JSBind(globalObj);
-    JsDragFunction::JSBind(globalObj);
-    JSCustomDialogController::JSBind(globalObj);
-    JSShareData::JSBind(globalObj);
     JSPersistent::JSBind(globalObj);
     JSScroller::JSBind(globalObj);
     JSListScroller::JSBind(globalObj);
 
     JSProfiler::JSBind(globalObj);
-    JSScopeUtil::JSBind(globalObj);
-
-    auto delegate = JsGetFrontendDelegate();
-    std::string jsModules;
-    if (delegate && delegate->GetAssetContent("component_collection.txt", jsModules)) {
-        JsRegisterModules(globalObj, jsModules, nativeEngine);
-    } else {
-        RegisterAllModule(globalObj, nativeEngine);
-    }
-}
-
-void JsBindWorkerViews(BindingTarget globalObj, void* nativeEngine)
-{
-    JSCanvasGradient::JSBind(globalObj);
-    JSCanvasPattern::JSBind(globalObj);
-    JSMatrix2d::JSBind(globalObj);
-    JSOffscreenCanvas::JSBind(globalObj, nativeEngine);
+    JSCommonView::JSBind(globalObj);
+    JSLinearGradient::JSBind(globalObj);
+    JSPath2D::JSBind(globalObj);
     JSOffscreenRenderingContext::JSBind(globalObj);
     JSRenderingContextSettings::JSBind(globalObj);
-    JSRenderImage::JSBind(globalObj, nativeEngine);
-    JSPath2D::JSBind(globalObj);
-    JSCanvasImageData::JSBind(globalObj);
-    JSMock::JSBind(globalObj);
+    JSRenderingContext::JSBind(globalObj);
+  }
+
+  if (!formModuleList.empty()) {
+    for (const std::string &module : formModuleList) {
+      RegisterFormModuleByName(globalObj, module, nativeEngine);
+    }
+  } else {
+    TAG_LOGI(AceLogTag::ACE_FORM,
+             "register all form components, isReload:%{public}d", isReload);
+    RegisterAllFormModule(globalObj, nativeEngine);
+  }
+}
+
+void JsBindViews(BindingTarget globalObj, void *nativeEngine) {
+  JSViewAbstract::JSBind(globalObj);
+  JSContainerBase::JSBind(globalObj);
+  JSScrollableBase::JSBind(globalObj);
+  JSShapeAbstract::JSBind(globalObj);
+  JSView::JSBind(globalObj);
+  JSDumpLog::JSBind(globalObj);
+  JSDumpRegister::JSBind(globalObj);
+  JSLocalStorage::JSBind(globalObj);
+  JSStateMgmtProfiler::JSBind(globalObj);
+
+  JSEnvironment::JSBind(globalObj);
+  JSViewContext::JSBind(globalObj);
+  JSViewStackProcessor::JSBind(globalObj);
+  JSTouchHandler::JSBind(globalObj);
+  JSPanHandler::JSBind(globalObj);
+  JSGesture::JSBind(globalObj);
+  JSPanGestureOption::JSBind(globalObj);
+  JsDragFunction::JSBind(globalObj);
+  JSCustomDialogController::JSBind(globalObj);
+  JSShareData::JSBind(globalObj);
+  JSPersistent::JSBind(globalObj);
+  JSScroller::JSBind(globalObj);
+  JSListScroller::JSBind(globalObj);
+
+  JSProfiler::JSBind(globalObj);
+  JSScopeUtil::JSBind(globalObj);
+
+  auto delegate = JsGetFrontendDelegate();
+  std::string jsModules;
+  if (delegate &&
+      delegate->GetAssetContent("component_collection.txt", jsModules)) {
+    JsRegisterModules(globalObj, jsModules, nativeEngine);
+  } else {
+    RegisterAllModule(globalObj, nativeEngine);
+  }
+}
+
+void JsBindWorkerViews(BindingTarget globalObj, void *nativeEngine) {
+  JSCanvasGradient::JSBind(globalObj);
+  JSCanvasPattern::JSBind(globalObj);
+  JSMatrix2d::JSBind(globalObj);
+  JSOffscreenCanvas::JSBind(globalObj, nativeEngine);
+  JSOffscreenRenderingContext::JSBind(globalObj);
+  JSRenderingContextSettings::JSBind(globalObj);
+  JSRenderImage::JSBind(globalObj, nativeEngine);
+  JSPath2D::JSBind(globalObj);
+  JSCanvasImageData::JSBind(globalObj);
+  JSMock::JSBind(globalObj);
 }
 
 } // namespace OHOS::Ace::Framework

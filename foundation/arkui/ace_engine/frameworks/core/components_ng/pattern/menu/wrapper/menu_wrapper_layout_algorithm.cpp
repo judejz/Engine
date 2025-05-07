@@ -26,26 +26,26 @@
 
 namespace OHOS::Ace::NG {
 // set wrapper to full screen size
-void MenuWrapperLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
-{
-    auto layoutProperty = layoutWrapper->GetLayoutProperty();
-    CHECK_NULL_VOID(layoutProperty);
-    auto constraint = layoutProperty->GetLayoutConstraint();
-    auto idealSize = CreateIdealSize(
-        constraint.value(), Axis::FREE, layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT), true);
-    layoutWrapper->GetGeometryNode()->SetFrameSize(idealSize);
+void MenuWrapperLayoutAlgorithm::Measure(LayoutWrapper *layoutWrapper) {
+  auto layoutProperty = layoutWrapper->GetLayoutProperty();
+  CHECK_NULL_VOID(layoutProperty);
+  auto constraint = layoutProperty->GetLayoutConstraint();
+  auto idealSize = CreateIdealSize(
+      constraint.value(), Axis::FREE,
+      layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT), true);
+  layoutWrapper->GetGeometryNode()->SetFrameSize(idealSize);
 
-    auto layoutConstraint = layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
-    for (const auto& child : layoutWrapper->GetAllChildrenWithBuild()) {
-        child->Measure(layoutConstraint);
-    }
+  auto layoutConstraint =
+      layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
+  for (const auto &child : layoutWrapper->GetAllChildrenWithBuild()) {
+    child->Measure(layoutConstraint);
+  }
 }
 
-void MenuWrapperLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
-{
-    for (const auto& child : layoutWrapper->GetAllChildrenWithBuild()) {
-        child->Layout();
-    }
+void MenuWrapperLayoutAlgorithm::Layout(LayoutWrapper *layoutWrapper) {
+  for (const auto &child : layoutWrapper->GetAllChildrenWithBuild()) {
+    child->Layout();
+  }
 }
 
 } // namespace OHOS::Ace::NG

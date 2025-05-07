@@ -29,109 +29,106 @@ constexpr int32_t UI_MGR_SERVICE_SA_ID = 7001;
 std::shared_ptr<UIServiceMgrClient> UIServiceMgrClient::instance_ = nullptr;
 std::mutex UIServiceMgrClient::mutex_;
 
-std::shared_ptr<UIServiceMgrClient> UIServiceMgrClient::GetInstance()
-{
+std::shared_ptr<UIServiceMgrClient> UIServiceMgrClient::GetInstance() {
+  if (instance_ == nullptr) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (instance_ == nullptr) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (instance_ == nullptr) {
-            instance_ = std::make_shared<UIServiceMgrClient>();
-        }
+      instance_ = std::make_shared<UIServiceMgrClient>();
     }
-    return instance_;
+  }
+  return instance_;
 }
 
 UIServiceMgrClient::UIServiceMgrClient() = default;
 
-UIServiceMgrClient::~UIServiceMgrClient() =default;
+UIServiceMgrClient::~UIServiceMgrClient() = default;
 
-ErrCode UIServiceMgrClient::RegisterCallBack(const AAFwk::Want& want, const sptr<IUIService>& uiService)
-{
-    if (remoteObject_ == nullptr) {
-        ErrCode err = Connect();
-        if (err != ERR_OK) {
-            LOGW("%{private}s:fail to connect UIMgrService", __func__);
-            return UI_SERVICE_NOT_CONNECTED;
-        }
+ErrCode
+UIServiceMgrClient::RegisterCallBack(const AAFwk::Want &want,
+                                     const sptr<IUIService> &uiService) {
+  if (remoteObject_ == nullptr) {
+    ErrCode err = Connect();
+    if (err != ERR_OK) {
+      LOGW("%{private}s:fail to connect UIMgrService", __func__);
+      return UI_SERVICE_NOT_CONNECTED;
     }
-    sptr<IUIServiceMgr> doms = iface_cast<IUIServiceMgr>(remoteObject_);
-    return doms->RegisterCallBack(want, uiService);
+  }
+  sptr<IUIServiceMgr> doms = iface_cast<IUIServiceMgr>(remoteObject_);
+  return doms->RegisterCallBack(want, uiService);
 }
 
-ErrCode UIServiceMgrClient::UnregisterCallBack(const AAFwk::Want& want)
-{
-    if (remoteObject_ == nullptr) {
-        ErrCode err = Connect();
-        if (err != ERR_OK) {
-            LOGW("%{private}s:fail to connect UIMgrService", __func__);
-            return UI_SERVICE_NOT_CONNECTED;
-        }
+ErrCode UIServiceMgrClient::UnregisterCallBack(const AAFwk::Want &want) {
+  if (remoteObject_ == nullptr) {
+    ErrCode err = Connect();
+    if (err != ERR_OK) {
+      LOGW("%{private}s:fail to connect UIMgrService", __func__);
+      return UI_SERVICE_NOT_CONNECTED;
     }
-    sptr<IUIServiceMgr> doms = iface_cast<IUIServiceMgr>(remoteObject_);
-    return doms->UnregisterCallBack(want);
+  }
+  sptr<IUIServiceMgr> doms = iface_cast<IUIServiceMgr>(remoteObject_);
+  return doms->UnregisterCallBack(want);
 }
 
-ErrCode UIServiceMgrClient::Push(const AAFwk::Want& want, const std::string& name, const std::string& jsonPath,
-    const std::string& data, const std::string& extraData)
-{
-    if (remoteObject_ == nullptr) {
-        ErrCode err = Connect();
-        if (err != ERR_OK) {
-            LOGW("%{private}s:fail to connect UIMgrService", __func__);
-            return UI_SERVICE_NOT_CONNECTED;
-        }
+ErrCode UIServiceMgrClient::Push(const AAFwk::Want &want,
+                                 const std::string &name,
+                                 const std::string &jsonPath,
+                                 const std::string &data,
+                                 const std::string &extraData) {
+  if (remoteObject_ == nullptr) {
+    ErrCode err = Connect();
+    if (err != ERR_OK) {
+      LOGW("%{private}s:fail to connect UIMgrService", __func__);
+      return UI_SERVICE_NOT_CONNECTED;
     }
-    sptr<IUIServiceMgr> doms = iface_cast<IUIServiceMgr>(remoteObject_);
-    return doms->Push(want, name, jsonPath, data, extraData);
+  }
+  sptr<IUIServiceMgr> doms = iface_cast<IUIServiceMgr>(remoteObject_);
+  return doms->Push(want, name, jsonPath, data, extraData);
 }
 
-ErrCode UIServiceMgrClient::Request(const AAFwk::Want& want, const std::string& name, const std::string& data)
-{
-    if (remoteObject_ == nullptr) {
-        ErrCode err = Connect();
-        if (err != ERR_OK) {
-            LOGW("%{private}s:fail to connect UIMgrService", __func__);
-            return UI_SERVICE_NOT_CONNECTED;
-        }
+ErrCode UIServiceMgrClient::Request(const AAFwk::Want &want,
+                                    const std::string &name,
+                                    const std::string &data) {
+  if (remoteObject_ == nullptr) {
+    ErrCode err = Connect();
+    if (err != ERR_OK) {
+      LOGW("%{private}s:fail to connect UIMgrService", __func__);
+      return UI_SERVICE_NOT_CONNECTED;
     }
-    sptr<IUIServiceMgr> doms = iface_cast<IUIServiceMgr>(remoteObject_);
-    return doms->Request(want, name, data);
+  }
+  sptr<IUIServiceMgr> doms = iface_cast<IUIServiceMgr>(remoteObject_);
+  return doms->Request(want, name, data);
 }
 
-ErrCode UIServiceMgrClient::ReturnRequest(const AAFwk::Want& want, const std::string& source,
-    const std::string& data, const std::string& extraData)
-{
-    if (remoteObject_ == nullptr) {
-        ErrCode err = Connect();
-        if (err != ERR_OK) {
-            LOGW("%{private}s:fail to connect UIMgrService", __func__);
-            return UI_SERVICE_NOT_CONNECTED;
-        }
+ErrCode UIServiceMgrClient::ReturnRequest(const AAFwk::Want &want,
+                                          const std::string &source,
+                                          const std::string &data,
+                                          const std::string &extraData) {
+  if (remoteObject_ == nullptr) {
+    ErrCode err = Connect();
+    if (err != ERR_OK) {
+      LOGW("%{private}s:fail to connect UIMgrService", __func__);
+      return UI_SERVICE_NOT_CONNECTED;
     }
-    sptr<IUIServiceMgr> doms = iface_cast<IUIServiceMgr>(remoteObject_);
-    return doms->ReturnRequest(want, source, data, extraData);
+  }
+  sptr<IUIServiceMgr> doms = iface_cast<IUIServiceMgr>(remoteObject_);
+  return doms->ReturnRequest(want, source, data, extraData);
 }
 
-ErrCode UIServiceMgrClient::ShowDialog(const std::string& name,
-                                       const std::string& params,
+ErrCode UIServiceMgrClient::ShowDialog(const std::string &name,
+                                       const std::string &params,
                                        OHOS::Rosen::WindowType windowType,
-                                       int32_t x,
-                                       int32_t y,
-                                       int32_t width,
-                                       int32_t height,
-                                       DialogCallback callback,
-                                       int32_t* id)
-{
-    return GET_UI_SERVICE_FAILED;
+                                       int32_t x, int32_t y, int32_t width,
+                                       int32_t height, DialogCallback callback,
+                                       int32_t *id) {
+  return GET_UI_SERVICE_FAILED;
 }
 
-ErrCode UIServiceMgrClient::CancelDialog(int32_t id)
-{
-    return GET_UI_SERVICE_FAILED;
+ErrCode UIServiceMgrClient::CancelDialog(int32_t id) {
+  return GET_UI_SERVICE_FAILED;
 }
 
-ErrCode UIServiceMgrClient::UpdateDialog(int32_t id, const std::string& data)
-{
-    return GET_UI_SERVICE_FAILED;
+ErrCode UIServiceMgrClient::UpdateDialog(int32_t id, const std::string &data) {
+  return GET_UI_SERVICE_FAILED;
 }
 
 /**
@@ -139,23 +136,23 @@ ErrCode UIServiceMgrClient::UpdateDialog(int32_t id, const std::string& data)
  *
  * @return Returns ERR_OK on success, others on failure.
  */
-ErrCode UIServiceMgrClient::Connect()
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    if (remoteObject_ != nullptr) {
-        return ERR_OK;
-    }
-    sptr<ISystemAbilityManager> systemManager = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
-    if (systemManager == nullptr) {
-        LOGW("%{private}s:fail to get Registry", __func__);
-        return GET_UI_SERVICE_FAILED;
-    }
-    remoteObject_ = systemManager->GetSystemAbility(UI_MGR_SERVICE_SA_ID);
-    if (remoteObject_ == nullptr) {
-        LOGW("%{private}s:fail to connect UIMgrService", __func__);
-        return GET_UI_SERVICE_FAILED;
-    }
+ErrCode UIServiceMgrClient::Connect() {
+  std::lock_guard<std::mutex> lock(mutex_);
+  if (remoteObject_ != nullptr) {
     return ERR_OK;
+  }
+  sptr<ISystemAbilityManager> systemManager =
+      SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
+  if (systemManager == nullptr) {
+    LOGW("%{private}s:fail to get Registry", __func__);
+    return GET_UI_SERVICE_FAILED;
+  }
+  remoteObject_ = systemManager->GetSystemAbility(UI_MGR_SERVICE_SA_ID);
+  if (remoteObject_ == nullptr) {
+    LOGW("%{private}s:fail to connect UIMgrService", __func__);
+    return GET_UI_SERVICE_FAILED;
+  }
+  return ERR_OK;
 }
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS

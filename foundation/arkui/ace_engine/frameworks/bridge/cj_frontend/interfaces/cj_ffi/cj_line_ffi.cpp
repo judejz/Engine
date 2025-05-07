@@ -24,30 +24,28 @@ using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 extern "C" {
-void FfiOHOSAceFrameworkLineCreate(double width, int32_t widthUnit, double height, int32_t heightUnit)
-{
-    LineModel::GetInstance()->Create();
-    if (width > 0.0) {
-        FfiOHOSAceFrameworkShapeSetWidth(width, widthUnit);
-    }
-    if (height > 0.0) {
-        FfiOHOSAceFrameworkShapeSetHeight(height, heightUnit);
-    }
+void FfiOHOSAceFrameworkLineCreate(double width, int32_t widthUnit,
+                                   double height, int32_t heightUnit) {
+  LineModel::GetInstance()->Create();
+  if (width > 0.0) {
+    FfiOHOSAceFrameworkShapeSetWidth(width, widthUnit);
+  }
+  if (height > 0.0) {
+    FfiOHOSAceFrameworkShapeSetHeight(height, heightUnit);
+  }
 }
 
-void FfiOHOSAceFrameworkLineSetStart(double x, double y)
-{
-    ShapePoint startPoint;
-    startPoint.first = Dimension(x, DimensionUnit::VP);
-    startPoint.second = Dimension(y, DimensionUnit::VP);
-    LineModel::GetInstance()->StartPoint(startPoint);
+void FfiOHOSAceFrameworkLineSetStart(double x, double y) {
+  ShapePoint startPoint;
+  startPoint.first = Dimension(x, DimensionUnit::VP);
+  startPoint.second = Dimension(y, DimensionUnit::VP);
+  LineModel::GetInstance()->StartPoint(startPoint);
 }
 
-void FfiOHOSAceFrameworkLineSetEnd(double x, double y)
-{
-    ShapePoint endPoint;
-    endPoint.first = Dimension(x, DimensionUnit::VP);
-    endPoint.second = Dimension(y, DimensionUnit::VP);
-    LineModel::GetInstance()->EndPoint(endPoint);
+void FfiOHOSAceFrameworkLineSetEnd(double x, double y) {
+  ShapePoint endPoint;
+  endPoint.first = Dimension(x, DimensionUnit::VP);
+  endPoint.second = Dimension(y, DimensionUnit::VP);
+  LineModel::GetInstance()->EndPoint(endPoint);
 }
 }

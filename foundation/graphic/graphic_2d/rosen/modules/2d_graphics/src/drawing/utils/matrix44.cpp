@@ -22,55 +22,43 @@ namespace Rosen {
 namespace Drawing {
 Matrix44::Matrix44() : impl_(ImplFactory::CreateMatrix44Impl()) {}
 
-void Matrix44::Translate(scalar dx, scalar dy, scalar dz)
-{
-    impl_->Translate(dx, dy, dz);
+void Matrix44::Translate(scalar dx, scalar dy, scalar dz) {
+  impl_->Translate(dx, dy, dz);
 }
 
-void Matrix44::Scale(scalar sx, scalar sy, scalar sz)
-{
-    impl_->Scale(sx, sy, sz);
+void Matrix44::Scale(scalar sx, scalar sy, scalar sz) {
+  impl_->Scale(sx, sy, sz);
 }
 
-void Matrix44::PreTranslate(scalar dx, scalar dy, scalar dz)
-{
-    impl_->PreTranslate(dx, dy, dz);
+void Matrix44::PreTranslate(scalar dx, scalar dy, scalar dz) {
+  impl_->PreTranslate(dx, dy, dz);
 }
 
-void Matrix44::PostTranslate(scalar dx, scalar dy, scalar dz)
-{
-    impl_->PostTranslate(dx, dy, dz);
+void Matrix44::PostTranslate(scalar dx, scalar dy, scalar dz) {
+  impl_->PostTranslate(dx, dy, dz);
 }
 
-void Matrix44::PreScale(scalar sx, scalar sy, scalar sz)
-{
-    impl_->PreScale(sx, sy, sz);
+void Matrix44::PreScale(scalar sx, scalar sy, scalar sz) {
+  impl_->PreScale(sx, sy, sz);
 }
 
-Matrix44 Matrix44::operator*(const Matrix44& other)
-{
-    impl_->Multiply(*this, other);
-    return *this;
+Matrix44 Matrix44::operator*(const Matrix44 &other) {
+  impl_->Multiply(*this, other);
+  return *this;
 }
 
-Matrix44::operator Matrix() const
-{
-    return impl_->ConvertToMatrix();
+Matrix44::operator Matrix() const { return impl_->ConvertToMatrix(); }
+
+void Matrix44::SetMatrix44ColMajor(const Buffer &buffer) {
+  impl_->SetMatrix44ColMajor(buffer);
 }
 
-void Matrix44::SetMatrix44ColMajor(const Buffer& buffer)
-{
-    impl_->SetMatrix44ColMajor(buffer);
+void Matrix44::SetMatrix44RowMajor(const Buffer &buffer) {
+  impl_->SetMatrix44RowMajor(buffer);
 }
 
-void Matrix44::SetMatrix44RowMajor(const Buffer& buffer)
-{
-    impl_->SetMatrix44RowMajor(buffer);
-}
-
-void Matrix44::SetCol(int column, scalar x, scalar y, scalar z, scalar w)
-{
-    impl_->SetCol(column, x, y, z, w);
+void Matrix44::SetCol(int column, scalar x, scalar y, scalar z, scalar w) {
+  impl_->SetCol(column, x, y, z, w);
 }
 
 } // namespace Drawing

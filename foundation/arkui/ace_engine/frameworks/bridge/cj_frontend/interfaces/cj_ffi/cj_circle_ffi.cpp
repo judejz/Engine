@@ -22,22 +22,25 @@
 #include "core/components_ng/pattern/shape/circle_model_ng.h"
 
 extern "C" {
-void FfiOHOSAceFrameworkCircleCreate(double width, int32_t widthUnit, double height, int32_t heightUnit)
-{
-    OHOS::Ace::CircleModel::GetInstance()->Create();
-    if (width > 0.0) {
-        FfiOHOSAceFrameworkShapeSetWidth(width, widthUnit);
-    }
-    if (height > 0.0) {
-        FfiOHOSAceFrameworkShapeSetHeight(height, heightUnit);
-    }
+void FfiOHOSAceFrameworkCircleCreate(double width, int32_t widthUnit,
+                                     double height, int32_t heightUnit) {
+  OHOS::Ace::CircleModel::GetInstance()->Create();
+  if (width > 0.0) {
+    FfiOHOSAceFrameworkShapeSetWidth(width, widthUnit);
+  }
+  if (height > 0.0) {
+    FfiOHOSAceFrameworkShapeSetHeight(height, heightUnit);
+  }
 }
 
-int64_t FfiOHOSAceFrameworkCircleInsCreate(double width, int32_t widthUnit, double height, int32_t heightUnit)
-{
-    OHOS::Ace::Dimension dWidth(width, static_cast<OHOS::Ace::DimensionUnit>(widthUnit));
-    OHOS::Ace::Dimension dHeight(height, static_cast<OHOS::Ace::DimensionUnit>(heightUnit));
-    auto ret_ = OHOS::FFI::FFIData::Create<OHOS::Ace::Framework::NativeCircle>(dWidth, dHeight);
-    return ret_->GetID();
+int64_t FfiOHOSAceFrameworkCircleInsCreate(double width, int32_t widthUnit,
+                                           double height, int32_t heightUnit) {
+  OHOS::Ace::Dimension dWidth(width,
+                              static_cast<OHOS::Ace::DimensionUnit>(widthUnit));
+  OHOS::Ace::Dimension dHeight(
+      height, static_cast<OHOS::Ace::DimensionUnit>(heightUnit));
+  auto ret_ = OHOS::FFI::FFIData::Create<OHOS::Ace::Framework::NativeCircle>(
+      dWidth, dHeight);
+  return ret_->GetID();
 }
 }

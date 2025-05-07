@@ -43,13 +43,13 @@ const size_t ARRAY_SIZE = 1;
 
 class MockPattern : public Pattern {
 public:
-    MockPattern() = default;
-    ~MockPattern() override = default;
+  MockPattern() = default;
+  ~MockPattern() override = default;
 };
 class AccessibilityPropertyTestNg : public testing::Test {
 public:
-    static void SetUpTestCase() {};
-    static void TearDownTestCase() {};
+  static void SetUpTestCase(){};
+  static void TearDownTestCase(){};
 };
 
 /**
@@ -57,87 +57,102 @@ public:
  * @tc.desc: Set show value into supportActions_ and get SupportAction length.
  * @tc.type: FUNC
  */
-HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. supportActions_ Use default values
-     * @tc.expected: Make the array length returned by the GetSupportAction function 0
-     */
-    AccessibilityProperty props;
-    auto actions = props.GetSupportAction();
-    EXPECT_EQ(actions.size(), 0);
+HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. supportActions_ Use default values
+   * @tc.expected: Make the array length returned by the GetSupportAction
+   * function 0
+   */
+  AccessibilityProperty props;
+  auto actions = props.GetSupportAction();
+  EXPECT_EQ(actions.size(), 0);
 
-    /**
-     * @tc.steps: step2. supportActions_ = AceAction::ACTION_SCROLL_FORWARD
-     * @tc.expected: Make the array length returned by the GetSupportAction function 1
-     */
-    props.supportActions_ = static_cast<uint32_t>(AceAction::ACTION_SCROLL_FORWARD);
-    actions = props.GetSupportAction();
-    EXPECT_EQ(actions.size(), ARRAY_SIZE);
+  /**
+   * @tc.steps: step2. supportActions_ = AceAction::ACTION_SCROLL_FORWARD
+   * @tc.expected: Make the array length returned by the GetSupportAction
+   * function 1
+   */
+  props.supportActions_ =
+      static_cast<uint32_t>(AceAction::ACTION_SCROLL_FORWARD);
+  actions = props.GetSupportAction();
+  EXPECT_EQ(actions.size(), ARRAY_SIZE);
 
-    /**
-     * @tc.steps: step3. supportActions_ = AceAction::ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY
-     * @tc.expected: Make the array length returned by the GetSupportAction function 1
-     */
-    props.supportActions_ = static_cast<uint32_t>(AceAction::ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY);
-    actions = props.GetSupportAction();
-    EXPECT_EQ(actions.size(), 2);
+  /**
+   * @tc.steps: step3. supportActions_ =
+   * AceAction::ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY
+   * @tc.expected: Make the array length returned by the GetSupportAction
+   * function 1
+   */
+  props.supportActions_ =
+      static_cast<uint32_t>(AceAction::ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY);
+  actions = props.GetSupportAction();
+  EXPECT_EQ(actions.size(), 2);
 
-    /**
-     * @tc.steps: step4. supportActions_ = AceAction::ACTION_SET_TEXT
-     * @tc.expected: Make the array length returned by the GetSupportAction function 1
-     */
-    props.supportActions_ = static_cast<uint32_t>(AceAction::ACTION_SET_TEXT);
-    actions = props.GetSupportAction();
-    EXPECT_EQ(actions.size(), ARRAY_SIZE);
+  /**
+   * @tc.steps: step4. supportActions_ = AceAction::ACTION_SET_TEXT
+   * @tc.expected: Make the array length returned by the GetSupportAction
+   * function 1
+   */
+  props.supportActions_ = static_cast<uint32_t>(AceAction::ACTION_SET_TEXT);
+  actions = props.GetSupportAction();
+  EXPECT_EQ(actions.size(), ARRAY_SIZE);
 
-    /**
-     * @tc.steps: step5. supportActions_ = AceAction::ACTION_COPY
-     * @tc.expected: Make the array length returned by the GetSupportAction function 1
-     */
-    props.supportActions_ = static_cast<uint32_t>(AceAction::ACTION_COPY);
-    actions = props.GetSupportAction();
-    EXPECT_EQ(actions.size(), 2);
+  /**
+   * @tc.steps: step5. supportActions_ = AceAction::ACTION_COPY
+   * @tc.expected: Make the array length returned by the GetSupportAction
+   * function 1
+   */
+  props.supportActions_ = static_cast<uint32_t>(AceAction::ACTION_COPY);
+  actions = props.GetSupportAction();
+  EXPECT_EQ(actions.size(), 2);
 
-    /**
-     * @tc.steps: step6. supportActions_ = AceAction::ACTION_PASTE
-     * @tc.expected: Make the array length returned by the GetSupportAction function 1
-     */
-    props.supportActions_ = static_cast<uint32_t>(AceAction::ACTION_PASTE);
-    actions = props.GetSupportAction();
-    EXPECT_EQ(actions.size(), 2);
+  /**
+   * @tc.steps: step6. supportActions_ = AceAction::ACTION_PASTE
+   * @tc.expected: Make the array length returned by the GetSupportAction
+   * function 1
+   */
+  props.supportActions_ = static_cast<uint32_t>(AceAction::ACTION_PASTE);
+  actions = props.GetSupportAction();
+  EXPECT_EQ(actions.size(), 2);
 
-    /**
-     * @tc.steps: step7. supportActions_ = AceAction::ACTION_CUT
-     * @tc.expected: Make the array length returned by the GetSupportAction function 1
-     */
-    props.supportActions_ = static_cast<uint32_t>(AceAction::ACTION_CUT);
-    actions = props.GetSupportAction();
-    EXPECT_EQ(actions.size(), 3);
+  /**
+   * @tc.steps: step7. supportActions_ = AceAction::ACTION_CUT
+   * @tc.expected: Make the array length returned by the GetSupportAction
+   * function 1
+   */
+  props.supportActions_ = static_cast<uint32_t>(AceAction::ACTION_CUT);
+  actions = props.GetSupportAction();
+  EXPECT_EQ(actions.size(), 3);
 
-    /**
-     * @tc.steps: step8. supportActions_ = AceAction::ACTION_SELECT
-     * @tc.expected: Make the array length returned by the GetSupportAction function 1
-     */
-    props.supportActions_ = static_cast<uint32_t>(AceAction::ACTION_SELECT);
-    actions = props.GetSupportAction();
-    EXPECT_EQ(actions.size(), 0);
+  /**
+   * @tc.steps: step8. supportActions_ = AceAction::ACTION_SELECT
+   * @tc.expected: Make the array length returned by the GetSupportAction
+   * function 1
+   */
+  props.supportActions_ = static_cast<uint32_t>(AceAction::ACTION_SELECT);
+  actions = props.GetSupportAction();
+  EXPECT_EQ(actions.size(), 0);
 
-    /**
-     * @tc.steps: step9. supportActions_ = AceAction::ACTION_SELECT
-     * @tc.expected: Make the array length returned by the GetSupportAction function 1
-     */
-    props.supportActions_ = static_cast<uint32_t>(AceAction::ACTION_SET_SELECTION);
-    actions = props.GetSupportAction();
-    EXPECT_EQ(actions.size(), 1);
+  /**
+   * @tc.steps: step9. supportActions_ = AceAction::ACTION_SELECT
+   * @tc.expected: Make the array length returned by the GetSupportAction
+   * function 1
+   */
+  props.supportActions_ =
+      static_cast<uint32_t>(AceAction::ACTION_SET_SELECTION);
+  actions = props.GetSupportAction();
+  EXPECT_EQ(actions.size(), 1);
 
-    /**
-     * @tc.steps: step10. supportActions_ = AceAction::ACTION_CLEAR_SELECTION
-     * @tc.expected: Make the array length returned by the GetSupportAction function 1
-     */
-    props.supportActions_ = static_cast<uint32_t>(AceAction::ACTION_CLEAR_SELECTION);
-    actions = props.GetSupportAction();
-    EXPECT_EQ(actions.size(), 1);
+  /**
+   * @tc.steps: step10. supportActions_ = AceAction::ACTION_CLEAR_SELECTION
+   * @tc.expected: Make the array length returned by the GetSupportAction
+   * function 1
+   */
+  props.supportActions_ =
+      static_cast<uint32_t>(AceAction::ACTION_CLEAR_SELECTION);
+  actions = props.GetSupportAction();
+  EXPECT_EQ(actions.size(), 1);
 }
 
 /**
@@ -145,48 +160,49 @@ HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest001, TestSize.Lev
  * @tc.desc: Set action and execute it.
  * @tc.type: FUNC
  */
-HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. actions is empty
-     * @tc.expected: act every action return false
-     */
-    AccessibilityProperty props;
-    EXPECT_FALSE(props.ActActionClearSelection());
-    EXPECT_FALSE(props.ActActionCopy());
-    EXPECT_FALSE(props.ActActionCut());
-    EXPECT_FALSE(props.ActActionMoveText(1, true));
-    EXPECT_FALSE(props.ActActionPaste());
-    EXPECT_FALSE(props.ActActionScrollBackward());
-    EXPECT_FALSE(props.ActActionScrollForward());
-    EXPECT_FALSE(props.ActActionSelect());
-    EXPECT_FALSE(props.ActActionSetSelection(0, 1));
-    EXPECT_FALSE(props.ActActionSetText("abc"));
+HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest002,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. actions is empty
+   * @tc.expected: act every action return false
+   */
+  AccessibilityProperty props;
+  EXPECT_FALSE(props.ActActionClearSelection());
+  EXPECT_FALSE(props.ActActionCopy());
+  EXPECT_FALSE(props.ActActionCut());
+  EXPECT_FALSE(props.ActActionMoveText(1, true));
+  EXPECT_FALSE(props.ActActionPaste());
+  EXPECT_FALSE(props.ActActionScrollBackward());
+  EXPECT_FALSE(props.ActActionScrollForward());
+  EXPECT_FALSE(props.ActActionSelect());
+  EXPECT_FALSE(props.ActActionSetSelection(0, 1));
+  EXPECT_FALSE(props.ActActionSetText("abc"));
 
-    /**
-     * @tc.steps: step2. Set action functions
-     * @tc.expected: act every action return true
-     */
-    props.SetActionClearSelection([]() {});
-    EXPECT_TRUE(props.ActActionClearSelection());
-    props.SetActionCopy([]() {});
-    EXPECT_TRUE(props.ActActionCopy());
-    props.SetActionCut([]() {});
-    EXPECT_TRUE(props.ActActionCut());
-    props.SetActionMoveText([](int32_t moveUnit, bool forward) {});
-    EXPECT_TRUE(props.ActActionMoveText(1, true));
-    props.SetActionPaste([]() {});
-    EXPECT_TRUE(props.ActActionPaste());
-    props.SetActionScrollBackward([]() {});
-    EXPECT_TRUE(props.ActActionScrollBackward());
-    props.SetActionScrollForward([]() {});
-    EXPECT_TRUE(props.ActActionScrollForward());
-    props.SetActionSelect([]() {});
-    EXPECT_TRUE(props.ActActionSelect());
-    props.SetActionSetSelection([](int32_t start, int32_t end, bool isforward) {});
-    EXPECT_TRUE(props.ActActionSetSelection(0, 1));
-    props.SetActionSetText([](std::string text) {});
-    EXPECT_TRUE(props.ActActionSetText("abc"));
+  /**
+   * @tc.steps: step2. Set action functions
+   * @tc.expected: act every action return true
+   */
+  props.SetActionClearSelection([]() {});
+  EXPECT_TRUE(props.ActActionClearSelection());
+  props.SetActionCopy([]() {});
+  EXPECT_TRUE(props.ActActionCopy());
+  props.SetActionCut([]() {});
+  EXPECT_TRUE(props.ActActionCut());
+  props.SetActionMoveText([](int32_t moveUnit, bool forward) {});
+  EXPECT_TRUE(props.ActActionMoveText(1, true));
+  props.SetActionPaste([]() {});
+  EXPECT_TRUE(props.ActActionPaste());
+  props.SetActionScrollBackward([]() {});
+  EXPECT_TRUE(props.ActActionScrollBackward());
+  props.SetActionScrollForward([]() {});
+  EXPECT_TRUE(props.ActActionScrollForward());
+  props.SetActionSelect([]() {});
+  EXPECT_TRUE(props.ActActionSelect());
+  props.SetActionSetSelection(
+      [](int32_t start, int32_t end, bool isforward) {});
+  EXPECT_TRUE(props.ActActionSetSelection(0, 1));
+  props.SetActionSetText([](std::string text) {});
+  EXPECT_TRUE(props.ActActionSetText("abc"));
 }
 
 /**
@@ -194,54 +210,54 @@ HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest002, TestSize.Lev
  * @tc.desc: Set and get accessibility property.
  * @tc.type: FUNC
  */
-HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Set accessibility property value
-     * @tc.expected: Get default property value
-     */
-    AccessibilityProperty props;
-    props.SetText("test");
-    EXPECT_EQ(props.GetText(), "test");
-    auto json = std::make_unique<JsonValue>();
-    props.ToJsonValue(json, filter);
-    EXPECT_FALSE(json->GetBool("scrollable", false));
-    EXPECT_FALSE(props.IsCheckable());
-    EXPECT_FALSE(props.IsChecked());
-    EXPECT_FALSE(props.IsSelected());
-    EXPECT_FALSE(props.IsPassword());
-    EXPECT_FALSE(props.IsEditable());
-    EXPECT_FALSE(props.IsMultiLine());
-    EXPECT_FALSE(props.IsDeletable());
+HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest003,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Set accessibility property value
+   * @tc.expected: Get default property value
+   */
+  AccessibilityProperty props;
+  props.SetText("test");
+  EXPECT_EQ(props.GetText(), "test");
+  auto json = std::make_unique<JsonValue>();
+  props.ToJsonValue(json, filter);
+  EXPECT_FALSE(json->GetBool("scrollable", false));
+  EXPECT_FALSE(props.IsCheckable());
+  EXPECT_FALSE(props.IsChecked());
+  EXPECT_FALSE(props.IsSelected());
+  EXPECT_FALSE(props.IsPassword());
+  EXPECT_FALSE(props.IsEditable());
+  EXPECT_FALSE(props.IsMultiLine());
+  EXPECT_FALSE(props.IsDeletable());
 
-    EXPECT_FALSE(props.IsHint());
-    EXPECT_FALSE(props.IsScrollable());
-    EXPECT_EQ(props.GetCurrentIndex(), -1);
-    EXPECT_EQ(props.GetBeginIndex(), -1);
-    EXPECT_EQ(props.GetEndIndex(), -1);
-    EXPECT_FALSE(props.HasRange());
-    EXPECT_EQ(props.GetAccessibilityValue().min, 0.0);
-    EXPECT_EQ(props.GetAccessibilityValue().current, 0.0);
-    EXPECT_EQ(props.GetAccessibilityValue().max, 0.0);
-    EXPECT_EQ(props.GetHintText(), "");
-    EXPECT_EQ(props.GetTextLengthLimit(), -1);
-    EXPECT_EQ(props.GetCollectionInfo().columns, 0);
-    EXPECT_EQ(props.GetCollectionInfo().rows, 0);
-    EXPECT_EQ(props.GetCollectionInfo().selectMode, 0);
-    EXPECT_EQ(props.GetCollectionItemInfo().column, 0);
-    EXPECT_EQ(props.GetCollectionItemInfo().columnSpan, 0);
-    EXPECT_EQ(props.GetCollectionItemInfo().row, 0);
-    EXPECT_EQ(props.GetCollectionItemInfo().rowSpan, 0);
-    EXPECT_FALSE(props.GetCollectionItemInfo().heading);
-    EXPECT_EQ(props.GetErrorText(), "");
-    EXPECT_EQ(props.GetTextSelectionStart(), 0);
-    EXPECT_EQ(props.GetTextSelectionEnd(), 0);
-    EXPECT_EQ(props.GetTextInputType(), AceTextCategory::INPUT_TYPE_DEFAULT);
-    EXPECT_EQ(props.GetCollectionItemCounts(), 0);
-    EXPECT_TRUE(props.GetContentInvalid());
-    props.ResetSupportAction();
-    auto actions = props.GetSupportAction();
-    EXPECT_EQ(actions.size(), 0);
+  EXPECT_FALSE(props.IsHint());
+  EXPECT_FALSE(props.IsScrollable());
+  EXPECT_EQ(props.GetCurrentIndex(), -1);
+  EXPECT_EQ(props.GetBeginIndex(), -1);
+  EXPECT_EQ(props.GetEndIndex(), -1);
+  EXPECT_FALSE(props.HasRange());
+  EXPECT_EQ(props.GetAccessibilityValue().min, 0.0);
+  EXPECT_EQ(props.GetAccessibilityValue().current, 0.0);
+  EXPECT_EQ(props.GetAccessibilityValue().max, 0.0);
+  EXPECT_EQ(props.GetHintText(), "");
+  EXPECT_EQ(props.GetTextLengthLimit(), -1);
+  EXPECT_EQ(props.GetCollectionInfo().columns, 0);
+  EXPECT_EQ(props.GetCollectionInfo().rows, 0);
+  EXPECT_EQ(props.GetCollectionInfo().selectMode, 0);
+  EXPECT_EQ(props.GetCollectionItemInfo().column, 0);
+  EXPECT_EQ(props.GetCollectionItemInfo().columnSpan, 0);
+  EXPECT_EQ(props.GetCollectionItemInfo().row, 0);
+  EXPECT_EQ(props.GetCollectionItemInfo().rowSpan, 0);
+  EXPECT_FALSE(props.GetCollectionItemInfo().heading);
+  EXPECT_EQ(props.GetErrorText(), "");
+  EXPECT_EQ(props.GetTextSelectionStart(), 0);
+  EXPECT_EQ(props.GetTextSelectionEnd(), 0);
+  EXPECT_EQ(props.GetTextInputType(), AceTextCategory::INPUT_TYPE_DEFAULT);
+  EXPECT_EQ(props.GetCollectionItemCounts(), 0);
+  EXPECT_TRUE(props.GetContentInvalid());
+  props.ResetSupportAction();
+  auto actions = props.GetSupportAction();
+  EXPECT_EQ(actions.size(), 0);
 }
 
 /**
@@ -249,56 +265,76 @@ HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest003, TestSize.Lev
  * @tc.desc: Set show value into supportActions_ and get SupportAction length.
  * @tc.type: FUNC
  */
-HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. supportActions_ Use default values
-     * @tc.expected: Make the array length returned by the GetSupportAction function 0
-     */
-    auto columnFrameNode1 = FrameNode::GetOrCreateFrameNode(
-        V2::COLUMN_ETS_TAG, 0, []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
-    auto columnFrameNode2 = FrameNode::GetOrCreateFrameNode(
-        V2::COLUMN_ETS_TAG, 1, []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
-    auto buttonNode1 =
-        FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 2, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-    auto buttonNode2 =
-        FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 3, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-    auto buttonNode3 =
-        FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 4, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-    auto buttonNode4 =
-        FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 5, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-    auto buttonAccessibilityProperty1 = buttonNode1->GetAccessibilityProperty<AccessibilityProperty>();
-    auto buttonAccessibilityProperty2 = buttonNode2->GetAccessibilityProperty<AccessibilityProperty>();
-    auto buttonAccessibilityProperty3 = buttonNode3->GetAccessibilityProperty<AccessibilityProperty>();
-    auto buttonAccessibilityProperty4 = buttonNode4->GetAccessibilityProperty<AccessibilityProperty>();
-    auto columnAccessibilityProperty2 = columnFrameNode2->GetAccessibilityProperty<AccessibilityProperty>();
-    buttonAccessibilityProperty1->SetText("Button1");
-    buttonAccessibilityProperty2->SetText("Button2");
-    buttonAccessibilityProperty3->SetText("Button3");
-    buttonAccessibilityProperty4->SetText("Button4");
-    columnAccessibilityProperty2->SetAccessibilityText("column2");
-    buttonAccessibilityProperty1->SetAccessibilityDescription("Button1");
+HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest004,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. supportActions_ Use default values
+   * @tc.expected: Make the array length returned by the GetSupportAction
+   * function 0
+   */
+  auto columnFrameNode1 =
+      FrameNode::GetOrCreateFrameNode(V2::COLUMN_ETS_TAG, 0, []() {
+        return AceType::MakeRefPtr<LinearLayoutPattern>(true);
+      });
+  auto columnFrameNode2 =
+      FrameNode::GetOrCreateFrameNode(V2::COLUMN_ETS_TAG, 1, []() {
+        return AceType::MakeRefPtr<LinearLayoutPattern>(true);
+      });
+  auto buttonNode1 =
+      FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 2, []() {
+        return AceType::MakeRefPtr<ButtonPattern>();
+      });
+  auto buttonNode2 =
+      FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 3, []() {
+        return AceType::MakeRefPtr<ButtonPattern>();
+      });
+  auto buttonNode3 =
+      FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 4, []() {
+        return AceType::MakeRefPtr<ButtonPattern>();
+      });
+  auto buttonNode4 =
+      FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 5, []() {
+        return AceType::MakeRefPtr<ButtonPattern>();
+      });
+  auto buttonAccessibilityProperty1 =
+      buttonNode1->GetAccessibilityProperty<AccessibilityProperty>();
+  auto buttonAccessibilityProperty2 =
+      buttonNode2->GetAccessibilityProperty<AccessibilityProperty>();
+  auto buttonAccessibilityProperty3 =
+      buttonNode3->GetAccessibilityProperty<AccessibilityProperty>();
+  auto buttonAccessibilityProperty4 =
+      buttonNode4->GetAccessibilityProperty<AccessibilityProperty>();
+  auto columnAccessibilityProperty2 =
+      columnFrameNode2->GetAccessibilityProperty<AccessibilityProperty>();
+  buttonAccessibilityProperty1->SetText("Button1");
+  buttonAccessibilityProperty2->SetText("Button2");
+  buttonAccessibilityProperty3->SetText("Button3");
+  buttonAccessibilityProperty4->SetText("Button4");
+  columnAccessibilityProperty2->SetAccessibilityText("column2");
+  buttonAccessibilityProperty1->SetAccessibilityDescription("Button1");
 
-    columnFrameNode1->frameChildren_.emplace(buttonNode1);
-    columnFrameNode1->frameChildren_.emplace(buttonNode2);
-    columnFrameNode1->frameChildren_.emplace(columnFrameNode2);
-    columnFrameNode2->frameChildren_.emplace(buttonNode3);
-    columnFrameNode2->frameChildren_.emplace(buttonNode4);
+  columnFrameNode1->frameChildren_.emplace(buttonNode1);
+  columnFrameNode1->frameChildren_.emplace(buttonNode2);
+  columnFrameNode1->frameChildren_.emplace(columnFrameNode2);
+  columnFrameNode2->frameChildren_.emplace(buttonNode3);
+  columnFrameNode2->frameChildren_.emplace(buttonNode4);
 
-    auto columnAccessibilityProperty1 = columnFrameNode1->GetAccessibilityProperty<AccessibilityProperty>();
-    columnAccessibilityProperty1->SetAccessibilityGroup(true);
-    columnAccessibilityProperty1->SetAccessibilityLevel("yes");
+  auto columnAccessibilityProperty1 =
+      columnFrameNode1->GetAccessibilityProperty<AccessibilityProperty>();
+  columnAccessibilityProperty1->SetAccessibilityGroup(true);
+  columnAccessibilityProperty1->SetAccessibilityLevel("yes");
 
-    auto columnAccessibilityText1 = columnAccessibilityProperty1->GetGroupText();
-    /**
-     * @tc.expected: step1. expect target text combine
-     */
-    EXPECT_EQ(buttonAccessibilityProperty1->GetAccessibilityDescription(), "Button1");
-    EXPECT_EQ(columnAccessibilityText1, "Button1, Button2, Button3, Button4");
+  auto columnAccessibilityText1 = columnAccessibilityProperty1->GetGroupText();
+  /**
+   * @tc.expected: step1. expect target text combine
+   */
+  EXPECT_EQ(buttonAccessibilityProperty1->GetAccessibilityDescription(),
+            "Button1");
+  EXPECT_EQ(columnAccessibilityText1, "Button1, Button2, Button3, Button4");
 
-    columnAccessibilityProperty1->SetAccessibilityLevel("no-hide-descendants");
-    columnAccessibilityText1 = columnAccessibilityProperty1->GetGroupText();
-    EXPECT_EQ(columnAccessibilityText1, "");
+  columnAccessibilityProperty1->SetAccessibilityLevel("no-hide-descendants");
+  columnAccessibilityText1 = columnAccessibilityProperty1->GetGroupText();
+  EXPECT_EQ(columnAccessibilityText1, "");
 }
 
 /**
@@ -306,27 +342,32 @@ HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest004, TestSize.Lev
  * @tc.desc: Set show value into supportActions_ and get SupportAction length.
  * @tc.type: FUNC
  */
-HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest005, TestSize.Level1)
-{
-    std::string tag = "root";
+HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest005,
+         TestSize.Level1) {
+  std::string tag = "root";
 
-    auto spanNode = SpanNode::GetOrCreateSpanNode(1);
-    auto columnFrameNode1 = FrameNode::GetOrCreateFrameNode(
-        V2::COLUMN_ETS_TAG, 0, []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
-    auto buttonNode1 =
-        FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 2, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-    spanNode->AddChild(buttonNode1);
-    columnFrameNode1->AddChild(spanNode);
+  auto spanNode = SpanNode::GetOrCreateSpanNode(1);
+  auto columnFrameNode1 =
+      FrameNode::GetOrCreateFrameNode(V2::COLUMN_ETS_TAG, 0, []() {
+        return AceType::MakeRefPtr<LinearLayoutPattern>(true);
+      });
+  auto buttonNode1 =
+      FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 2, []() {
+        return AceType::MakeRefPtr<ButtonPattern>();
+      });
+  spanNode->AddChild(buttonNode1);
+  columnFrameNode1->AddChild(spanNode);
 
-    std::list<RefPtr<FrameNode>> children;
+  std::list<RefPtr<FrameNode>> children;
 
-    auto columnAccessibilityProperty1 = columnFrameNode1->GetAccessibilityProperty<AccessibilityProperty>();
-    columnAccessibilityProperty1->SetAccessibilityGroup(true);
-    columnAccessibilityProperty1->SetAccessibilityLevel("yes");
-    columnAccessibilityProperty1->SetAccessibilityText("column1");
+  auto columnAccessibilityProperty1 =
+      columnFrameNode1->GetAccessibilityProperty<AccessibilityProperty>();
+  columnAccessibilityProperty1->SetAccessibilityGroup(true);
+  columnAccessibilityProperty1->SetAccessibilityLevel("yes");
+  columnAccessibilityProperty1->SetAccessibilityText("column1");
 
-    auto text = columnAccessibilityProperty1->GetAccessibilityText();
-    EXPECT_EQ(text, "column1");
+  auto text = columnAccessibilityProperty1->GetAccessibilityText();
+  EXPECT_EQ(text, "column1");
 }
 
 /**
@@ -334,51 +375,60 @@ HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest005, TestSize.Lev
  * @tc.desc: Set show value into supportActions_ and get SupportAction length.
  * @tc.type: FUNC
  */
-HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest006, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: Create FrameNode and Add Children
-     */
-    std::string tag = "root";
-    auto spanNode = SpanNode::GetOrCreateSpanNode(1);
-    auto columnFrameNode1 = FrameNode::GetOrCreateFrameNode(
-        V2::COLUMN_ETS_TAG, 0, []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
-    auto buttonNode1 =
-        FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 2, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-    auto customFrameNode2 = CustomNode::CreateCustomNode(1, "Column");
-    spanNode->AddChild(buttonNode1);
-    spanNode->AddChild(customFrameNode2);
-    columnFrameNode1->AddChild(spanNode);
-    columnFrameNode1->AddChild(buttonNode1);
-    auto columnAccessibilityProperty1 = columnFrameNode1->GetAccessibilityProperty<AccessibilityProperty>();
-    columnAccessibilityProperty1->SetAccessibilityGroup(true);
-    columnAccessibilityProperty1->SetAccessibilityLevel("yes");
-    columnAccessibilityProperty1->SetAccessibilityText("column1");
+HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest006,
+         TestSize.Level1) {
+  /**
+   * @tc.steps1: Create FrameNode and Add Children
+   */
+  std::string tag = "root";
+  auto spanNode = SpanNode::GetOrCreateSpanNode(1);
+  auto columnFrameNode1 =
+      FrameNode::GetOrCreateFrameNode(V2::COLUMN_ETS_TAG, 0, []() {
+        return AceType::MakeRefPtr<LinearLayoutPattern>(true);
+      });
+  auto buttonNode1 =
+      FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 2, []() {
+        return AceType::MakeRefPtr<ButtonPattern>();
+      });
+  auto customFrameNode2 = CustomNode::CreateCustomNode(1, "Column");
+  spanNode->AddChild(buttonNode1);
+  spanNode->AddChild(customFrameNode2);
+  columnFrameNode1->AddChild(spanNode);
+  columnFrameNode1->AddChild(buttonNode1);
+  auto columnAccessibilityProperty1 =
+      columnFrameNode1->GetAccessibilityProperty<AccessibilityProperty>();
+  columnAccessibilityProperty1->SetAccessibilityGroup(true);
+  columnAccessibilityProperty1->SetAccessibilityLevel("yes");
+  columnAccessibilityProperty1->SetAccessibilityText("column1");
 
-    /**
-     * @tc.steps2: call GetAccessibilityText
-     * @tc.expected: 'column1'
-     */
-    auto text = columnAccessibilityProperty1->GetAccessibilityText();
-    EXPECT_EQ(text, "column1");
+  /**
+   * @tc.steps2: call GetAccessibilityText
+   * @tc.expected: 'column1'
+   */
+  auto text = columnAccessibilityProperty1->GetAccessibilityText();
+  EXPECT_EQ(text, "column1");
 
-    /**
-     * @tc.steps3: reset accessibilityText_ and call GetAccessibilityText
-     * @tc.expected: ''
-     */
-    columnAccessibilityProperty1->accessibilityText_.reset();
-    text = columnAccessibilityProperty1->GetAccessibilityText();
-    EXPECT_EQ(text, "");
+  /**
+   * @tc.steps3: reset accessibilityText_ and call GetAccessibilityText
+   * @tc.expected: ''
+   */
+  columnAccessibilityProperty1->accessibilityText_.reset();
+  text = columnAccessibilityProperty1->GetAccessibilityText();
+  EXPECT_EQ(text, "");
 
-    /**
-     * @tc.steps4: add a new frameNode and SetAccessibilityText
-     * @tc.expected: 'test'
-     */
-    auto buttonNode2 =
-        FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 3, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-    buttonNode2->GetAccessibilityProperty<AccessibilityProperty>()->SetAccessibilityText("test");
-    text = buttonNode2->GetAccessibilityProperty<AccessibilityProperty>()->GetAccessibilityText();
-    EXPECT_EQ(text, "test");
+  /**
+   * @tc.steps4: add a new frameNode and SetAccessibilityText
+   * @tc.expected: 'test'
+   */
+  auto buttonNode2 =
+      FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 3, []() {
+        return AceType::MakeRefPtr<ButtonPattern>();
+      });
+  buttonNode2->GetAccessibilityProperty<AccessibilityProperty>()
+      ->SetAccessibilityText("test");
+  text = buttonNode2->GetAccessibilityProperty<AccessibilityProperty>()
+             ->GetAccessibilityText();
+  EXPECT_EQ(text, "test");
 }
 
 /**
@@ -386,19 +436,20 @@ HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest006, TestSize.Lev
  * @tc.desc: Set action and execute it.
  * @tc.type: FUNC
  */
-HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. actions is empty
-     * @tc.expected: act every action return false
-     */
-    AccessibilityProperty props;
-    props.SetActionSetSelection([](int32_t start, int32_t end, bool isforward) {});
-    EXPECT_TRUE(props.ActActionSetSelection(0, 1));
-    props.SetActionSetIndex([](int32_t start) {});
-    EXPECT_TRUE(props.ActActionSetIndex(1));
-    props.SetActionGetIndex([]() {return 2;});
-    EXPECT_TRUE(props.ActActionGetIndex());
+HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest007,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. actions is empty
+   * @tc.expected: act every action return false
+   */
+  AccessibilityProperty props;
+  props.SetActionSetSelection(
+      [](int32_t start, int32_t end, bool isforward) {});
+  EXPECT_TRUE(props.ActActionSetSelection(0, 1));
+  props.SetActionSetIndex([](int32_t start) {});
+  EXPECT_TRUE(props.ActActionSetIndex(1));
+  props.SetActionGetIndex([]() { return 2; });
+  EXPECT_TRUE(props.ActActionGetIndex());
 }
 
 /**
@@ -406,11 +457,11 @@ HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest007, TestSize.Lev
  * @tc.desc: GetScrollOffSet
  * @tc.type: FUNC
  */
-HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest008, TestSize.Level1)
-{
-    AccessibilityProperty accessibilityProperty;
-    auto result = accessibilityProperty.GetScrollOffSet();
-    EXPECT_EQ(result, -1.0f);
+HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest008,
+         TestSize.Level1) {
+  AccessibilityProperty accessibilityProperty;
+  auto result = accessibilityProperty.GetScrollOffSet();
+  EXPECT_EQ(result, -1.0f);
 }
 
 /**
@@ -418,15 +469,17 @@ HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest008, TestSize.Lev
  * @tc.desc: HoverTest
  * @tc.type: FUNC
  */
-HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest009, TestSize.Level1)
-{
-    AccessibilityProperty accessibilityProperty;
-    auto root = FrameNode::GetOrCreateFrameNode(
-        V2::BUTTON_ETS_TAG, 11, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-    NG::PointF hoverPoint(0, 0);
-    auto debugInfo = std::make_unique<AccessibilityProperty::HoverTestDebugTraceInfo>();
-    auto result = accessibilityProperty.HoverTest(hoverPoint, root, debugInfo);
-    EXPECT_EQ(result.size(), 0);
+HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest009,
+         TestSize.Level1) {
+  AccessibilityProperty accessibilityProperty;
+  auto root = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 11, []() {
+    return AceType::MakeRefPtr<ButtonPattern>();
+  });
+  NG::PointF hoverPoint(0, 0);
+  auto debugInfo =
+      std::make_unique<AccessibilityProperty::HoverTestDebugTraceInfo>();
+  auto result = accessibilityProperty.HoverTest(hoverPoint, root, debugInfo);
+  EXPECT_EQ(result.size(), 0);
 }
 
 /**
@@ -434,51 +487,60 @@ HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest009, TestSize.Lev
  * @tc.desc: CreateNodeSearchInfo
  * @tc.type: FUNC
  */
-HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest010, TestSize.Level1)
-{
-    AccessibilityProperty accessibilityProperty;
-    bool ancestorGroupFlag = false;
-    auto root = FrameNode::CreateFrameNode(
-        V2::BUTTON_ETS_TAG, 12, AceType::MakeRefPtr<Pattern>(), true);
-    NG::PointF hoverPoint(0, 0);
-    auto result = accessibilityProperty.CreateNodeSearchInfo(root, hoverPoint, ancestorGroupFlag);
-    EXPECT_TRUE(root->IsRootNode());
-    
-    auto subNode = FrameNode::GetOrCreateFrameNode(
-        V2::BUTTON_ETS_TAG, 1, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-    root->AddChild(subNode);
-    EXPECT_FALSE(subNode->IsRootNode());
-    result = accessibilityProperty.CreateNodeSearchInfo(subNode, hoverPoint, ancestorGroupFlag);
-    EXPECT_TRUE(result->Contains("parent"));
-    EXPECT_TRUE(result->Contains("visible"));
+HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest010,
+         TestSize.Level1) {
+  AccessibilityProperty accessibilityProperty;
+  bool ancestorGroupFlag = false;
+  auto root = FrameNode::CreateFrameNode(V2::BUTTON_ETS_TAG, 12,
+                                         AceType::MakeRefPtr<Pattern>(), true);
+  NG::PointF hoverPoint(0, 0);
+  auto result = accessibilityProperty.CreateNodeSearchInfo(root, hoverPoint,
+                                                           ancestorGroupFlag);
+  EXPECT_TRUE(root->IsRootNode());
 
-    auto accessibilityPropertyRoot = root->GetAccessibilityProperty<NG::AccessibilityProperty>();
-    EXPECT_NE(accessibilityPropertyRoot, nullptr);
-    EXPECT_TRUE(result->Contains("accessibilityLevel"));
+  auto subNode = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 1, []() {
+    return AceType::MakeRefPtr<ButtonPattern>();
+  });
+  root->AddChild(subNode);
+  EXPECT_FALSE(subNode->IsRootNode());
+  result = accessibilityProperty.CreateNodeSearchInfo(subNode, hoverPoint,
+                                                      ancestorGroupFlag);
+  EXPECT_TRUE(result->Contains("parent"));
+  EXPECT_TRUE(result->Contains("visible"));
 
-    root->SetHitTestMode(HitTestMode::HTMDEFAULT);
-    result = accessibilityProperty.CreateNodeSearchInfo(subNode, hoverPoint, ancestorGroupFlag);
-    EXPECT_TRUE(result->Contains("hitTestMode"));
-    std::string value = result->GetString("hitTestMode");
-    EXPECT_EQ(value, "Default");
+  auto accessibilityPropertyRoot =
+      root->GetAccessibilityProperty<NG::AccessibilityProperty>();
+  EXPECT_NE(accessibilityPropertyRoot, nullptr);
+  EXPECT_TRUE(result->Contains("accessibilityLevel"));
 
-    auto subNode1 = FrameNode::GetOrCreateFrameNode(
-        V2::BUTTON_ETS_TAG, 2, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-    root->AddChild(subNode1);
-    subNode1->SetHitTestMode(HitTestMode::HTMBLOCK);
-    auto result1 = accessibilityProperty.CreateNodeSearchInfo(subNode1, hoverPoint, ancestorGroupFlag);
-    EXPECT_TRUE(result1->Contains("hitTestMode"));
-    std::string value1 = result1->GetString("hitTestMode");
-    EXPECT_EQ(value1, "Block");
+  root->SetHitTestMode(HitTestMode::HTMDEFAULT);
+  result = accessibilityProperty.CreateNodeSearchInfo(subNode, hoverPoint,
+                                                      ancestorGroupFlag);
+  EXPECT_TRUE(result->Contains("hitTestMode"));
+  std::string value = result->GetString("hitTestMode");
+  EXPECT_EQ(value, "Default");
 
-    auto subNode2 = FrameNode::GetOrCreateFrameNode(
-        V2::BUTTON_ETS_TAG, 3, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-    root->AddChild(subNode2);
-    subNode2->SetHitTestMode(HitTestMode::HTMTRANSPARENT);
-    auto result2 = accessibilityProperty.CreateNodeSearchInfo(subNode2, hoverPoint, ancestorGroupFlag);
-    EXPECT_TRUE(result2->Contains("hitTestMode"));
-    std::string value2 = result2->GetString("hitTestMode");
-    EXPECT_EQ(value2, "Transparent");
+  auto subNode1 = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 2, []() {
+    return AceType::MakeRefPtr<ButtonPattern>();
+  });
+  root->AddChild(subNode1);
+  subNode1->SetHitTestMode(HitTestMode::HTMBLOCK);
+  auto result1 = accessibilityProperty.CreateNodeSearchInfo(
+      subNode1, hoverPoint, ancestorGroupFlag);
+  EXPECT_TRUE(result1->Contains("hitTestMode"));
+  std::string value1 = result1->GetString("hitTestMode");
+  EXPECT_EQ(value1, "Block");
+
+  auto subNode2 = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 3, []() {
+    return AceType::MakeRefPtr<ButtonPattern>();
+  });
+  root->AddChild(subNode2);
+  subNode2->SetHitTestMode(HitTestMode::HTMTRANSPARENT);
+  auto result2 = accessibilityProperty.CreateNodeSearchInfo(
+      subNode2, hoverPoint, ancestorGroupFlag);
+  EXPECT_TRUE(result2->Contains("hitTestMode"));
+  std::string value2 = result2->GetString("hitTestMode");
+  EXPECT_EQ(value2, "Transparent");
 }
 
 /**
@@ -486,29 +548,33 @@ HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest010, TestSize.Lev
  * @tc.desc: HoverTestRecursive
  * @tc.type: FUNC
  */
-HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest011, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "AccessibilityPropertyTest011 start";
-    AccessibilityProperty accessibilityProperty;
-    AccessibilityHoverTestPath path;
-    auto root = FrameNode::GetOrCreateFrameNode(
-        V2::BUTTON_ETS_TAG, 1, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-    NG::PointF hoverPoint(0, 0);
-    auto debugInfo = std::make_unique<AccessibilityProperty::HoverTestDebugTraceInfo>();
+HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest011,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO) << "AccessibilityPropertyTest011 start";
+  AccessibilityProperty accessibilityProperty;
+  AccessibilityHoverTestPath path;
+  auto root = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 1, []() {
+    return AceType::MakeRefPtr<ButtonPattern>();
+  });
+  NG::PointF hoverPoint(0, 0);
+  auto debugInfo =
+      std::make_unique<AccessibilityProperty::HoverTestDebugTraceInfo>();
 
-    bool ancestorGroupFlag = false;
+  bool ancestorGroupFlag = false;
 
-    root->SetActive(false);
-    auto result = accessibilityProperty.HoverTestRecursive(hoverPoint, root, path, debugInfo, ancestorGroupFlag);
-    EXPECT_EQ(result, false);
-    root->SetActive(true);
+  root->SetActive(false);
+  auto result = accessibilityProperty.HoverTestRecursive(
+      hoverPoint, root, path, debugInfo, ancestorGroupFlag);
+  EXPECT_EQ(result, false);
+  root->SetActive(true);
 
-    root->SetInternal();
-    result = accessibilityProperty.HoverTestRecursive(hoverPoint, root, path, debugInfo, ancestorGroupFlag);
-    EXPECT_EQ(result, false);
+  root->SetInternal();
+  result = accessibilityProperty.HoverTestRecursive(
+      hoverPoint, root, path, debugInfo, ancestorGroupFlag);
+  EXPECT_EQ(result, false);
 
-    root->SetActive(true);
-    root->isInternal_ = false;
+  root->SetActive(true);
+  root->isInternal_ = false;
 }
 
 /**
@@ -516,55 +582,72 @@ HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest011, TestSize.Lev
  * @tc.desc: GetSearchStrategy
  * @tc.type: FUNC
  */
-HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest012, TestSize.Level1)
-{
-    AccessibilityProperty accessibilityProperty;
-    bool ancestorGroupFlag = false;
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::BUTTON_ETS_TAG, 14, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-    auto result = accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
-    EXPECT_EQ(result, std::make_tuple(true, true, false));
+HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest012,
+         TestSize.Level1) {
+  AccessibilityProperty accessibilityProperty;
+  bool ancestorGroupFlag = false;
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 14, []() {
+        return AceType::MakeRefPtr<ButtonPattern>();
+      });
+  auto result =
+      accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
+  EXPECT_EQ(result, std::make_tuple(true, true, false));
 
-    auto accessibilityPropertyNew = frameNode->GetAccessibilityProperty<NG::AccessibilityProperty>();
-    EXPECT_NE(accessibilityPropertyNew, nullptr);
-    auto levelBak = accessibilityPropertyNew->GetAccessibilityLevel();
-    accessibilityPropertyNew->SetAccessibilityLevel(AccessibilityProperty::Level::YES_STR);
-    result = accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
-    EXPECT_EQ(result, std::make_tuple(true, true, false));
+  auto accessibilityPropertyNew =
+      frameNode->GetAccessibilityProperty<NG::AccessibilityProperty>();
+  EXPECT_NE(accessibilityPropertyNew, nullptr);
+  auto levelBak = accessibilityPropertyNew->GetAccessibilityLevel();
+  accessibilityPropertyNew->SetAccessibilityLevel(
+      AccessibilityProperty::Level::YES_STR);
+  result =
+      accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
+  EXPECT_EQ(result, std::make_tuple(true, true, false));
 
-    bool hasGroupOrVirtualNodeBak = accessibilityPropertyNew->IsAccessibilityGroup();
-    accessibilityPropertyNew->SetAccessibilityGroup(true);
-    result = accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
-    EXPECT_EQ(result, std::make_tuple(true, true, true));
-    accessibilityPropertyNew->SetAccessibilityGroup(hasGroupOrVirtualNodeBak);
-    accessibilityPropertyNew->SetAccessibilityLevel(levelBak);
+  bool hasGroupOrVirtualNodeBak =
+      accessibilityPropertyNew->IsAccessibilityGroup();
+  accessibilityPropertyNew->SetAccessibilityGroup(true);
+  result =
+      accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
+  EXPECT_EQ(result, std::make_tuple(true, true, true));
+  accessibilityPropertyNew->SetAccessibilityGroup(hasGroupOrVirtualNodeBak);
+  accessibilityPropertyNew->SetAccessibilityLevel(levelBak);
 
-    accessibilityPropertyNew->SetAccessibilityLevel(AccessibilityProperty::Level::NO_HIDE_DESCENDANTS);
-    result = accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
-    EXPECT_EQ(result, std::make_tuple(false, false, false));
-    accessibilityPropertyNew->SetAccessibilityLevel(levelBak);
+  accessibilityPropertyNew->SetAccessibilityLevel(
+      AccessibilityProperty::Level::NO_HIDE_DESCENDANTS);
+  result =
+      accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
+  EXPECT_EQ(result, std::make_tuple(false, false, false));
+  accessibilityPropertyNew->SetAccessibilityLevel(levelBak);
 
-    hasGroupOrVirtualNodeBak = accessibilityPropertyNew->IsAccessibilityGroup();
-    result = accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
-    EXPECT_EQ(result, std::make_tuple(true, true, false));
+  hasGroupOrVirtualNodeBak = accessibilityPropertyNew->IsAccessibilityGroup();
+  result =
+      accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
+  EXPECT_EQ(result, std::make_tuple(true, true, false));
 
-    accessibilityPropertyNew->SetAccessibilityGroup(true);
-    result = accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
-    EXPECT_EQ(result, std::make_tuple(true, true, true));
-    accessibilityPropertyNew->SetAccessibilityGroup(hasGroupOrVirtualNodeBak);
+  accessibilityPropertyNew->SetAccessibilityGroup(true);
+  result =
+      accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
+  EXPECT_EQ(result, std::make_tuple(true, true, true));
+  accessibilityPropertyNew->SetAccessibilityGroup(hasGroupOrVirtualNodeBak);
 
-    accessibilityPropertyNew->SetAccessibilityLevel(AccessibilityProperty::Level::NO_STR);
-    result = accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
-    EXPECT_EQ(result, std::make_tuple(false, true, false));
+  accessibilityPropertyNew->SetAccessibilityLevel(
+      AccessibilityProperty::Level::NO_STR);
+  result =
+      accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
+  EXPECT_EQ(result, std::make_tuple(false, true, false));
 
-    accessibilityPropertyNew->SetAccessibilityLevel(AccessibilityProperty::Level::AUTO);
-    accessibilityPropertyNew->SetAccessibilityGroup(true);
-    bool hasGroupOrVirtualNode = accessibilityPropertyNew->IsAccessibilityGroup() ||
-                accessibilityPropertyNew->HasAccessibilityVirtualNode();
-    EXPECT_TRUE(hasGroupOrVirtualNode);
-    result = accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
-    EXPECT_EQ(result, std::make_tuple(true, true, true));
-    accessibilityPropertyNew->SetAccessibilityGroup(hasGroupOrVirtualNodeBak);
+  accessibilityPropertyNew->SetAccessibilityLevel(
+      AccessibilityProperty::Level::AUTO);
+  accessibilityPropertyNew->SetAccessibilityGroup(true);
+  bool hasGroupOrVirtualNode =
+      accessibilityPropertyNew->IsAccessibilityGroup() ||
+      accessibilityPropertyNew->HasAccessibilityVirtualNode();
+  EXPECT_TRUE(hasGroupOrVirtualNode);
+  result =
+      accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
+  EXPECT_EQ(result, std::make_tuple(true, true, true));
+  accessibilityPropertyNew->SetAccessibilityGroup(hasGroupOrVirtualNodeBak);
 }
 
 /**
@@ -572,79 +655,85 @@ HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest012, TestSize.Lev
  * @tc.desc: IsAccessibilityFocusableDebug
  * @tc.type: FUNC
  */
-HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest013, TestSize.Level1)
-{
-    AccessibilityProperty accessibilityProperty;
-    auto root = FrameNode::CreateFrameNode(
-        V2::BUTTON_ETS_TAG, 15, AceType::MakeRefPtr<Pattern>(), true);
-    std::unique_ptr<JsonValue> info = JsonUtil::Create();
-    
-    auto result = accessibilityProperty.IsAccessibilityFocusableDebug(root, info);
-    EXPECT_EQ(result, false);
+HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest013,
+         TestSize.Level1) {
+  AccessibilityProperty accessibilityProperty;
+  auto root = FrameNode::CreateFrameNode(V2::BUTTON_ETS_TAG, 15,
+                                         AceType::MakeRefPtr<Pattern>(), true);
+  std::unique_ptr<JsonValue> info = JsonUtil::Create();
 
-    bool isRoot = root->IsRootNode();
-    EXPECT_EQ(isRoot, true);
-    auto buttonNode = FrameNode::GetOrCreateFrameNode(
-        V2::BUTTON_ETS_TAG, 6, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-    root->AddChild(buttonNode);
-    result = accessibilityProperty.IsAccessibilityFocusableDebug(buttonNode, info);
-    EXPECT_EQ(result, false);
-    EXPECT_TRUE(info->Contains("parent"));
+  auto result = accessibilityProperty.IsAccessibilityFocusableDebug(root, info);
+  EXPECT_EQ(result, false);
 
-    auto accessibilityPropertyBt = buttonNode->GetAccessibilityProperty<NG::AccessibilityProperty>();
-    EXPECT_NE(accessibilityPropertyBt, nullptr);
-    EXPECT_TRUE(info->Contains("hasAction"));
+  bool isRoot = root->IsRootNode();
+  EXPECT_EQ(isRoot, true);
+  auto buttonNode =
+      FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 6, []() {
+        return AceType::MakeRefPtr<ButtonPattern>();
+      });
+  root->AddChild(buttonNode);
+  result =
+      accessibilityProperty.IsAccessibilityFocusableDebug(buttonNode, info);
+  EXPECT_EQ(result, false);
+  EXPECT_TRUE(info->Contains("parent"));
+
+  auto accessibilityPropertyBt =
+      buttonNode->GetAccessibilityProperty<NG::AccessibilityProperty>();
+  EXPECT_NE(accessibilityPropertyBt, nullptr);
+  EXPECT_TRUE(info->Contains("hasAction"));
 }
-
 
 /**
  * @tc.name: AccessibilityPropertyTest014
  * @tc.desc: IsAccessibilityFocusable
  * @tc.type: FUNC
  */
-HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest014, TestSize.Level1)
-{
-    AccessibilityProperty accessibilityProperty1;
-    auto root = FrameNode::CreateFrameNode(
-        V2::BUTTON_ETS_TAG, 15, AceType::MakeRefPtr<Pattern>(), true);
-    auto result = accessibilityProperty1.IsAccessibilityFocusable(root);
-    EXPECT_EQ(result, false);
+HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest014,
+         TestSize.Level1) {
+  AccessibilityProperty accessibilityProperty1;
+  auto root = FrameNode::CreateFrameNode(V2::BUTTON_ETS_TAG, 15,
+                                         AceType::MakeRefPtr<Pattern>(), true);
+  auto result = accessibilityProperty1.IsAccessibilityFocusable(root);
+  EXPECT_EQ(result, false);
 
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::BUTTON_ETS_TAG, 6, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<NG::AccessibilityProperty>();
-    auto levelBak = accessibilityProperty->GetAccessibilityLevel();
-    EXPECT_NE(accessibilityProperty, nullptr);
+  auto frameNode = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 6, []() {
+    return AceType::MakeRefPtr<ButtonPattern>();
+  });
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<NG::AccessibilityProperty>();
+  auto levelBak = accessibilityProperty->GetAccessibilityLevel();
+  EXPECT_NE(accessibilityProperty, nullptr);
 
-    accessibilityProperty->SetAccessibilityLevel(AccessibilityProperty::Level::YES_STR);
-    result = accessibilityProperty->IsAccessibilityFocusable(frameNode);
-    EXPECT_EQ(result, true);
+  accessibilityProperty->SetAccessibilityLevel(
+      AccessibilityProperty::Level::YES_STR);
+  result = accessibilityProperty->IsAccessibilityFocusable(frameNode);
+  EXPECT_EQ(result, true);
 
-    accessibilityProperty->SetAccessibilityLevel(AccessibilityProperty::Level::NO_STR);
-    result = accessibilityProperty->IsAccessibilityFocusable(frameNode);
-    EXPECT_EQ(result, false);
+  accessibilityProperty->SetAccessibilityLevel(
+      AccessibilityProperty::Level::NO_STR);
+  result = accessibilityProperty->IsAccessibilityFocusable(frameNode);
+  EXPECT_EQ(result, false);
 
-    accessibilityProperty->SetAccessibilityLevel(AccessibilityProperty::Level::AUTO);
-    accessibilityProperty->SetAccessibilityGroup(true);
-    result = accessibilityProperty->IsAccessibilityFocusable(frameNode);
-    EXPECT_EQ(result, true);
+  accessibilityProperty->SetAccessibilityLevel(
+      AccessibilityProperty::Level::AUTO);
+  accessibilityProperty->SetAccessibilityGroup(true);
+  result = accessibilityProperty->IsAccessibilityFocusable(frameNode);
+  EXPECT_EQ(result, true);
 
+  auto eventHub = frameNode->GetEventHub<EventHub>();
+  bool isEnableBak = eventHub->IsEnabled();
+  eventHub->SetEnabledInternal(false);
+  result = accessibilityProperty->IsAccessibilityFocusable(frameNode);
+  EXPECT_EQ(result, true);
+  eventHub->SetEnabledInternal(isEnableBak);
 
-    auto eventHub = frameNode->GetEventHub<EventHub>();
-    bool isEnableBak = eventHub->IsEnabled();
-    eventHub->SetEnabledInternal(false);
-    result = accessibilityProperty->IsAccessibilityFocusable(frameNode);
-    EXPECT_EQ(result, true);
-    eventHub->SetEnabledInternal(isEnableBak);
-    
-    auto gestureEventHubBak = eventHub->GetGestureEventHub();
-    auto gestureEventHubNew = eventHub->GetOrCreateGestureEventHub();
-    EXPECT_TRUE(gestureEventHubNew != nullptr);
-    
+  auto gestureEventHubBak = eventHub->GetGestureEventHub();
+  auto gestureEventHubNew = eventHub->GetOrCreateGestureEventHub();
+  EXPECT_TRUE(gestureEventHubNew != nullptr);
 
-    result = accessibilityProperty->IsAccessibilityFocusable(frameNode);
-    EXPECT_EQ(result, true);
-    eventHub->SetGestureEventHub(gestureEventHubBak);
+  result = accessibilityProperty->IsAccessibilityFocusable(frameNode);
+  EXPECT_EQ(result, true);
+  eventHub->SetGestureEventHub(gestureEventHubBak);
 }
 
 /**
@@ -652,53 +741,57 @@ HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest014, TestSize.Lev
  * @tc.desc: test GetGroupTextRecursive
  * @tc.type: FUNC
  */
-HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest027, TestSize.Level1)
-{
-    AccessibilityProperty accessibilityProperty;
-    const std::string textValue = "textValue";
-    accessibilityProperty.SetUserTextValue(textValue);
-    WeakPtr<FrameNode> hostBak = accessibilityProperty.host_;
-    accessibilityProperty.SetHost(nullptr);
-    std::string text = "";
-    accessibilityProperty.GetGroupTextRecursive(false, text);
-    EXPECT_EQ(text, "");
+HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest027,
+         TestSize.Level1) {
+  AccessibilityProperty accessibilityProperty;
+  const std::string textValue = "textValue";
+  accessibilityProperty.SetUserTextValue(textValue);
+  WeakPtr<FrameNode> hostBak = accessibilityProperty.host_;
+  accessibilityProperty.SetHost(nullptr);
+  std::string text = "";
+  accessibilityProperty.GetGroupTextRecursive(false, text);
+  EXPECT_EQ(text, "");
 
-    accessibilityProperty.SetHost(hostBak);
-    accessibilityProperty.GetGroupTextRecursive(false, text);
-    EXPECT_EQ(text, "");
+  accessibilityProperty.SetHost(hostBak);
+  accessibilityProperty.GetGroupTextRecursive(false, text);
+  EXPECT_EQ(text, "");
 
-    std::string levelBak = accessibilityProperty.GetAccessibilityLevel();
-    accessibilityProperty.SetAccessibilityLevel(AccessibilityProperty::Level::YES_STR);
-    accessibilityProperty.GetGroupTextRecursive(false, text);
-    EXPECT_EQ(text, "");
-    size_t found = text.find(',');
-    EXPECT_FALSE(found != std::string::npos);
-    accessibilityProperty.SetAccessibilityLevel(levelBak);
+  std::string levelBak = accessibilityProperty.GetAccessibilityLevel();
+  accessibilityProperty.SetAccessibilityLevel(
+      AccessibilityProperty::Level::YES_STR);
+  accessibilityProperty.GetGroupTextRecursive(false, text);
+  EXPECT_EQ(text, "");
+  size_t found = text.find(',');
+  EXPECT_FALSE(found != std::string::npos);
+  accessibilityProperty.SetAccessibilityLevel(levelBak);
 
-    text = "";
-    levelBak = accessibilityProperty.GetAccessibilityLevel();
-    accessibilityProperty.SetAccessibilityLevel(AccessibilityProperty::Level::NO_HIDE_DESCENDANTS);
-    accessibilityProperty.GetGroupTextRecursive(false, text);
-    EXPECT_EQ(text, "");
-    accessibilityProperty.SetAccessibilityLevel(levelBak);
+  text = "";
+  levelBak = accessibilityProperty.GetAccessibilityLevel();
+  accessibilityProperty.SetAccessibilityLevel(
+      AccessibilityProperty::Level::NO_HIDE_DESCENDANTS);
+  accessibilityProperty.GetGroupTextRecursive(false, text);
+  EXPECT_EQ(text, "");
+  accessibilityProperty.SetAccessibilityLevel(levelBak);
 
-    text = "";
-    levelBak = accessibilityProperty.GetAccessibilityLevel();
-    accessibilityProperty.SetAccessibilityLevel(AccessibilityProperty::Level::NO_STR);
-    accessibilityProperty.GetGroupTextRecursive(false, text);
-    EXPECT_EQ(text, "");
-    accessibilityProperty.SetAccessibilityLevel(levelBak);
+  text = "";
+  levelBak = accessibilityProperty.GetAccessibilityLevel();
+  accessibilityProperty.SetAccessibilityLevel(
+      AccessibilityProperty::Level::NO_STR);
+  accessibilityProperty.GetGroupTextRecursive(false, text);
+  EXPECT_EQ(text, "");
+  accessibilityProperty.SetAccessibilityLevel(levelBak);
 
-    text = "";
-    levelBak = accessibilityProperty.GetAccessibilityLevel();
-    bool isAccessibilityGroup = accessibilityProperty.IsAccessibilityGroup();
-    accessibilityProperty.SetAccessibilityLevel(AccessibilityProperty::Level::AUTO);
-    accessibilityProperty.SetAccessibilityGroup(true);
-    accessibilityProperty.GetGroupTextRecursive(true, text);
-    found = text.find(',');
-    EXPECT_FALSE(found != std::string::npos);
-    accessibilityProperty.SetAccessibilityLevel(levelBak);
-    accessibilityProperty.SetAccessibilityGroup(isAccessibilityGroup);
+  text = "";
+  levelBak = accessibilityProperty.GetAccessibilityLevel();
+  bool isAccessibilityGroup = accessibilityProperty.IsAccessibilityGroup();
+  accessibilityProperty.SetAccessibilityLevel(
+      AccessibilityProperty::Level::AUTO);
+  accessibilityProperty.SetAccessibilityGroup(true);
+  accessibilityProperty.GetGroupTextRecursive(true, text);
+  found = text.find(',');
+  EXPECT_FALSE(found != std::string::npos);
+  accessibilityProperty.SetAccessibilityLevel(levelBak);
+  accessibilityProperty.SetAccessibilityGroup(isAccessibilityGroup);
 }
 
 /**
@@ -706,25 +799,26 @@ HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest027, TestSize.Lev
  * @tc.desc: test ActionsDefined
  * @tc.type: FUNC
  */
-HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest028, TestSize.Level1)
-{
-    AccessibilityProperty accessibilityProperty;
-    uint32_t actions = static_cast<uint32_t>(ArkUI_AccessibilityActionType::ARKUI_ACCESSIBILITY_ACTION_COPY);
-    accessibilityProperty.ResetAccessibilityActions();
-    bool isDefined = accessibilityProperty.ActionsDefined(actions);
-    EXPECT_FALSE(isDefined);
+HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest028,
+         TestSize.Level1) {
+  AccessibilityProperty accessibilityProperty;
+  uint32_t actions = static_cast<uint32_t>(
+      ArkUI_AccessibilityActionType::ARKUI_ACCESSIBILITY_ACTION_COPY);
+  accessibilityProperty.ResetAccessibilityActions();
+  bool isDefined = accessibilityProperty.ActionsDefined(actions);
+  EXPECT_FALSE(isDefined);
 
-    accessibilityProperty.SetAccessibilityActions(actions);
-    isDefined = accessibilityProperty.ActionsDefined(actions);
-    ActionsImpl actionsImplBak = accessibilityProperty.actionsImpl_;
-    accessibilityProperty.SetActions(nullptr);
-    isDefined = accessibilityProperty.ActionsDefined(actions);
-    EXPECT_FALSE(isDefined);
+  accessibilityProperty.SetAccessibilityActions(actions);
+  isDefined = accessibilityProperty.ActionsDefined(actions);
+  ActionsImpl actionsImplBak = accessibilityProperty.actionsImpl_;
+  accessibilityProperty.SetActions(nullptr);
+  isDefined = accessibilityProperty.ActionsDefined(actions);
+  EXPECT_FALSE(isDefined);
 
-    ActionsImpl actionsImpl = [](uint32_t type){};
-    accessibilityProperty.SetActions(actionsImpl);
-    isDefined = accessibilityProperty.ActionsDefined(actions);
-    EXPECT_TRUE(isDefined);
+  ActionsImpl actionsImpl = [](uint32_t type) {};
+  accessibilityProperty.SetActions(actionsImpl);
+  isDefined = accessibilityProperty.ActionsDefined(actions);
+  EXPECT_TRUE(isDefined);
 }
 
 /**
@@ -732,45 +826,53 @@ HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest028, TestSize.Lev
  * @tc.desc: test CreateNodeSearchInfo
  * @tc.type: FUNC
  */
-HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest029, TestSize.Level1)
-{
-    AccessibilityProperty accessibilityProperty;
-    bool ancestorGroupFlag = false;
-    auto root = FrameNode::CreateFrameNode(
-        V2::BUTTON_ETS_TAG, 12, AceType::MakeRefPtr<Pattern>(), true);
-    NG::PointF hoverPoint(0, 0);
-    auto result = accessibilityProperty.CreateNodeSearchInfo(root, hoverPoint, ancestorGroupFlag);
-    EXPECT_TRUE(root->IsRootNode());
-    
-    auto subNode = FrameNode::GetOrCreateFrameNode(
-        V2::BUTTON_ETS_TAG, 1, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-    root->AddChild(subNode);
-    EXPECT_FALSE(subNode->IsRootNode());
-    result = accessibilityProperty.CreateNodeSearchInfo(subNode, hoverPoint, ancestorGroupFlag);
-    EXPECT_TRUE(result->Contains("parent"));
-    EXPECT_TRUE(result->Contains("visible"));
+HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest029,
+         TestSize.Level1) {
+  AccessibilityProperty accessibilityProperty;
+  bool ancestorGroupFlag = false;
+  auto root = FrameNode::CreateFrameNode(V2::BUTTON_ETS_TAG, 12,
+                                         AceType::MakeRefPtr<Pattern>(), true);
+  NG::PointF hoverPoint(0, 0);
+  auto result = accessibilityProperty.CreateNodeSearchInfo(root, hoverPoint,
+                                                           ancestorGroupFlag);
+  EXPECT_TRUE(root->IsRootNode());
 
-    auto accessibilityPropertyRoot = root->GetAccessibilityProperty<NG::AccessibilityProperty>();
-    EXPECT_NE(accessibilityPropertyRoot, nullptr);
-    EXPECT_TRUE(result->Contains("accessibilityLevel"));
+  auto subNode = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 1, []() {
+    return AceType::MakeRefPtr<ButtonPattern>();
+  });
+  root->AddChild(subNode);
+  EXPECT_FALSE(subNode->IsRootNode());
+  result = accessibilityProperty.CreateNodeSearchInfo(subNode, hoverPoint,
+                                                      ancestorGroupFlag);
+  EXPECT_TRUE(result->Contains("parent"));
+  EXPECT_TRUE(result->Contains("visible"));
 
-    auto subNode3 = FrameNode::GetOrCreateFrameNode(
-        V2::BUTTON_ETS_TAG, 4, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-    root->AddChild(subNode3);
-    subNode3->SetHitTestMode(HitTestMode::HTMNONE);
-    auto result3 = accessibilityProperty.CreateNodeSearchInfo(subNode3, hoverPoint, ancestorGroupFlag);
-    EXPECT_TRUE(result3->Contains("hitTestMode"));
-    std::string value3 = result3->GetString("hitTestMode");
-    EXPECT_EQ(value3, "None");
+  auto accessibilityPropertyRoot =
+      root->GetAccessibilityProperty<NG::AccessibilityProperty>();
+  EXPECT_NE(accessibilityPropertyRoot, nullptr);
+  EXPECT_TRUE(result->Contains("accessibilityLevel"));
 
-    auto subNode4 = FrameNode::GetOrCreateFrameNode(
-        V2::BUTTON_ETS_TAG, 5, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-    root->AddChild(subNode4);
-    subNode4->SetHitTestMode(HitTestMode::HTMTRANSPARENT_SELF);
-    auto result4 = accessibilityProperty.CreateNodeSearchInfo(subNode4, hoverPoint, ancestorGroupFlag);
-    EXPECT_TRUE(result4->Contains("hitTestMode"));
-    std::string value4 = result4->GetString("hitTestMode");
-    EXPECT_EQ(value4, "Unsupported");
+  auto subNode3 = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 4, []() {
+    return AceType::MakeRefPtr<ButtonPattern>();
+  });
+  root->AddChild(subNode3);
+  subNode3->SetHitTestMode(HitTestMode::HTMNONE);
+  auto result3 = accessibilityProperty.CreateNodeSearchInfo(
+      subNode3, hoverPoint, ancestorGroupFlag);
+  EXPECT_TRUE(result3->Contains("hitTestMode"));
+  std::string value3 = result3->GetString("hitTestMode");
+  EXPECT_EQ(value3, "None");
+
+  auto subNode4 = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 5, []() {
+    return AceType::MakeRefPtr<ButtonPattern>();
+  });
+  root->AddChild(subNode4);
+  subNode4->SetHitTestMode(HitTestMode::HTMTRANSPARENT_SELF);
+  auto result4 = accessibilityProperty.CreateNodeSearchInfo(
+      subNode4, hoverPoint, ancestorGroupFlag);
+  EXPECT_TRUE(result4->Contains("hitTestMode"));
+  std::string value4 = result4->GetString("hitTestMode");
+  EXPECT_EQ(value4, "Unsupported");
 }
 
 /**
@@ -778,57 +880,72 @@ HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest029, TestSize.Lev
  * @tc.desc: GetSearchStrategy
  * @tc.type: FUNC
  */
-HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest030, TestSize.Level1)
-{
-    AccessibilityProperty accessibilityProperty;
-    bool ancestorGroupFlag = false;
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::BUTTON_ETS_TAG, 14, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-  
-    auto accessibilityPropertyNew = frameNode->GetAccessibilityProperty<NG::AccessibilityProperty>();
-    EXPECT_NE(accessibilityPropertyNew, nullptr);
-    auto levelBak = accessibilityPropertyNew->GetAccessibilityLevel();
-    accessibilityPropertyNew->SetAccessibilityLevel(AccessibilityProperty::Level::YES_STR);
-    auto result = accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
-    EXPECT_EQ(result, std::make_tuple(true, true, false));
+HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest030,
+         TestSize.Level1) {
+  AccessibilityProperty accessibilityProperty;
+  bool ancestorGroupFlag = false;
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 14, []() {
+        return AceType::MakeRefPtr<ButtonPattern>();
+      });
 
-    bool hasGroupOrVirtualNodeBak = accessibilityPropertyNew->IsAccessibilityGroup();
-    result = accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
-    EXPECT_EQ(result, std::make_tuple(true, true, false));
+  auto accessibilityPropertyNew =
+      frameNode->GetAccessibilityProperty<NG::AccessibilityProperty>();
+  EXPECT_NE(accessibilityPropertyNew, nullptr);
+  auto levelBak = accessibilityPropertyNew->GetAccessibilityLevel();
+  accessibilityPropertyNew->SetAccessibilityLevel(
+      AccessibilityProperty::Level::YES_STR);
+  auto result =
+      accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
+  EXPECT_EQ(result, std::make_tuple(true, true, false));
 
-    accessibilityPropertyNew->SetAccessibilityGroup(true);
-    result = accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
-    EXPECT_EQ(result, std::make_tuple(true, true, true));
-    accessibilityPropertyNew->SetAccessibilityGroup(hasGroupOrVirtualNodeBak);
+  bool hasGroupOrVirtualNodeBak =
+      accessibilityPropertyNew->IsAccessibilityGroup();
+  result =
+      accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
+  EXPECT_EQ(result, std::make_tuple(true, true, false));
 
-    accessibilityPropertyNew->SetAccessibilityText("test");
-    bool hasAccessibilityText = accessibilityPropertyNew->HasAccessibilityTextOrDescription();
-    EXPECT_TRUE(hasAccessibilityText);
-    result = accessibilityPropertyNew->GetSearchStrategy(frameNode, ancestorGroupFlag);
-    EXPECT_EQ(result, std::make_tuple(true, true, false));
-    accessibilityPropertyNew->SetAccessibilityLevel(levelBak);
+  accessibilityPropertyNew->SetAccessibilityGroup(true);
+  result =
+      accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
+  EXPECT_EQ(result, std::make_tuple(true, true, true));
+  accessibilityPropertyNew->SetAccessibilityGroup(hasGroupOrVirtualNodeBak);
 
-    frameNode->accessibilityProperty_ = nullptr;
-    auto accessibilityProperty2 = frameNode->GetAccessibilityProperty<NG::AccessibilityProperty>();
-    EXPECT_EQ(accessibilityProperty2, nullptr);
+  accessibilityPropertyNew->SetAccessibilityText("test");
+  bool hasAccessibilityText =
+      accessibilityPropertyNew->HasAccessibilityTextOrDescription();
+  EXPECT_TRUE(hasAccessibilityText);
+  result =
+      accessibilityPropertyNew->GetSearchStrategy(frameNode, ancestorGroupFlag);
+  EXPECT_EQ(result, std::make_tuple(true, true, false));
+  accessibilityPropertyNew->SetAccessibilityLevel(levelBak);
 
-    auto eventHub = frameNode->GetEventHub<EventHub>();
-    eventHub->SetEnabled(false);
-    EXPECT_FALSE(eventHub->IsEnabled());
-    result = accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
-    EXPECT_EQ(result, std::make_tuple(true, false, false));
+  frameNode->accessibilityProperty_ = nullptr;
+  auto accessibilityProperty2 =
+      frameNode->GetAccessibilityProperty<NG::AccessibilityProperty>();
+  EXPECT_EQ(accessibilityProperty2, nullptr);
 
-    frameNode->SetHitTestMode(HitTestMode::HTMBLOCK);
-    result = accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
-    EXPECT_EQ(result, std::make_tuple(true, false, false));
+  auto eventHub = frameNode->GetEventHub<EventHub>();
+  eventHub->SetEnabled(false);
+  EXPECT_FALSE(eventHub->IsEnabled());
+  result =
+      accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
+  EXPECT_EQ(result, std::make_tuple(true, false, false));
 
-    frameNode->SetHitTestMode(HitTestMode::HTMTRANSPARENT);
-    result = accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
-    EXPECT_EQ(result, std::make_tuple(true, false, false));
+  frameNode->SetHitTestMode(HitTestMode::HTMBLOCK);
+  result =
+      accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
+  EXPECT_EQ(result, std::make_tuple(true, false, false));
 
-    frameNode->SetHitTestMode(HitTestMode::HTMNONE);
-    result = accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
-    EXPECT_EQ(result, std::make_tuple(false, false, false));
+  frameNode->SetHitTestMode(HitTestMode::HTMTRANSPARENT);
+  result =
+      accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
+  EXPECT_EQ(result, std::make_tuple(true, false, false));
+
+  frameNode->SetHitTestMode(HitTestMode::HTMNONE);
+  result =
+      accessibilityProperty.GetSearchStrategy(frameNode, ancestorGroupFlag);
+  EXPECT_EQ(result, std::make_tuple(false, false, false));
 }
 
 /**
@@ -836,24 +953,30 @@ HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest030, TestSize.Lev
  * @tc.desc: GetSearchStrategy
  * @tc.type: FUNC
  */
-HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest031, TestSize.Level1)
-{
-    bool ancestorGroupFlag = true;
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::BUTTON_ETS_TAG, 14, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-    auto vNode = FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<LinearLayoutPattern>(true));
-    auto vChildNode = FrameNode::CreateFrameNode(V2::BUTTON_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<ButtonPattern>());
-    vNode->AddChild(vChildNode);
-    auto accessibilityProperty = frameNode->GetAccessibilityProperty<AccessibilityProperty>();
-    accessibilityProperty->SetAccessibilityLevel("yes");
-    accessibilityProperty->SetAccessibilityGroup(false);
-    accessibilityProperty->SaveAccessibilityVirtualNode(vNode);
+HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest031,
+         TestSize.Level1) {
+  bool ancestorGroupFlag = true;
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 14, []() {
+        return AceType::MakeRefPtr<ButtonPattern>();
+      });
+  auto vNode = FrameNode::CreateFrameNode(
+      V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<LinearLayoutPattern>(true));
+  auto vChildNode = FrameNode::CreateFrameNode(
+      V2::BUTTON_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+      AceType::MakeRefPtr<ButtonPattern>());
+  vNode->AddChild(vChildNode);
+  auto accessibilityProperty =
+      frameNode->GetAccessibilityProperty<AccessibilityProperty>();
+  accessibilityProperty->SetAccessibilityLevel("yes");
+  accessibilityProperty->SetAccessibilityGroup(false);
+  accessibilityProperty->SaveAccessibilityVirtualNode(vNode);
 
-    auto result = accessibilityProperty->GetSearchStrategy(frameNode, ancestorGroupFlag);
-    EXPECT_EQ(accessibilityProperty->HasAccessibilityVirtualNode(), true);
-    EXPECT_EQ(result, std::make_tuple(true, true, true));
+  auto result =
+      accessibilityProperty->GetSearchStrategy(frameNode, ancestorGroupFlag);
+  EXPECT_EQ(accessibilityProperty->HasAccessibilityVirtualNode(), true);
+  EXPECT_EQ(result, std::make_tuple(true, true, true));
 }
 
 /**
@@ -861,18 +984,21 @@ HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest031, TestSize.Lev
  * @tc.desc: ProcessHoverTestRecursive
  * @tc.type: FUNC
  */
-HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest032, TestSize.Level1)
-{
-    AccessibilityProperty accessibilityProperty;
-    AccessibilityHoverTestPath path;
-    auto root = FrameNode::GetOrCreateFrameNode(
-        V2::BUTTON_ETS_TAG, 13, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-    NG::PointF hoverPoint(0, 0);
-    auto debugInfo = std::make_unique<AccessibilityProperty::HoverTestDebugTraceInfo>();
-    AccessibilityProperty::RecursiveParam recursiveParam;
-    recursiveParam.hitTarget = true;
-    recursiveParam.ancestorGroupFlag = true;
-    auto result = accessibilityProperty.ProcessHoverTestRecursive(hoverPoint, root, path, debugInfo, recursiveParam);
-    EXPECT_EQ(result, true);
+HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest032,
+         TestSize.Level1) {
+  AccessibilityProperty accessibilityProperty;
+  AccessibilityHoverTestPath path;
+  auto root = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, 13, []() {
+    return AceType::MakeRefPtr<ButtonPattern>();
+  });
+  NG::PointF hoverPoint(0, 0);
+  auto debugInfo =
+      std::make_unique<AccessibilityProperty::HoverTestDebugTraceInfo>();
+  AccessibilityProperty::RecursiveParam recursiveParam;
+  recursiveParam.hitTarget = true;
+  recursiveParam.ancestorGroupFlag = true;
+  auto result = accessibilityProperty.ProcessHoverTestRecursive(
+      hoverPoint, root, path, debugInfo, recursiveParam);
+  EXPECT_EQ(result, true);
 }
 } // namespace OHOS::Ace::NG

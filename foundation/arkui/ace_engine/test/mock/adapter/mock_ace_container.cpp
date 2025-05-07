@@ -16,34 +16,25 @@
 #include "adapter/ohos/entrance/ace_container.h"
 
 namespace OHOS::Ace::Platform {
-sptr<IRemoteObject> AceContainer::GetToken()
-{
-    return token_;
+sptr<IRemoteObject> AceContainer::GetToken() { return token_; }
+
+sptr<IRemoteObject> AceContainer::GetParentToken() { return token_; }
+
+std::shared_ptr<AbilityRuntime::Context>
+AceContainer::GetAbilityContextByModule(const std::string &bundle,
+                                        const std::string &module) {
+  return nullptr;
 }
 
-sptr<IRemoteObject> AceContainer::GetParentToken()
-{
-    return token_;
+sptr<OHOS::Rosen::Window> AceContainer::GetUIWindow(int32_t instanceId) {
+  return nullptr;
 }
 
-std::shared_ptr<AbilityRuntime::Context> AceContainer::GetAbilityContextByModule(
-    const std::string& bundle, const std::string& module)
-{
-    return nullptr;
+Rosen::AvoidArea AceContainer::GetAvoidAreaByType(Rosen::AvoidAreaType type) {
+  return {};
 }
 
-sptr<OHOS::Rosen::Window> AceContainer::GetUIWindow(int32_t instanceId)
-{
-    return nullptr;
-}
-
-Rosen::AvoidArea AceContainer::GetAvoidAreaByType(Rosen::AvoidAreaType type)
-{
-    return {};
-}
-
-RefPtr<AceContainer> AceContainer::GetContainer(int32_t instanceId)
-{
-    return nullptr;
+RefPtr<AceContainer> AceContainer::GetContainer(int32_t instanceId) {
+  return nullptr;
 }
 } // namespace OHOS::Ace::Platform

@@ -22,18 +22,19 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT RemoteWindowLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(RemoteWindowLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(RemoteWindowLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    RemoteWindowLayoutAlgorithm() = default;
+  RemoteWindowLayoutAlgorithm() = default;
 
-    ~RemoteWindowLayoutAlgorithm() override = default;
+  ~RemoteWindowLayoutAlgorithm() override = default;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(RemoteWindowLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(RemoteWindowLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

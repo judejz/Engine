@@ -23,73 +23,87 @@
 
 namespace OHOS::Ace::NG {
 enum class ToastShowMode {
-    DEFAULT = 0,
-    TOP_MOST = 1,
-    SYSTEM_TOP_MOST = 2,
+  DEFAULT = 0,
+  TOP_MOST = 1,
+  SYSTEM_TOP_MOST = 2,
 };
 struct ToastInfo {
-    std::string message;
-    int32_t duration = 0;
-    std::string bottom;
-    bool isRightToLeft = false;
-    ToastShowMode showMode = ToastShowMode::DEFAULT;
-    int32_t alignment = 0;
-    std::optional<DimensionOffset> offset;
-    std::optional<Color> backgroundColor;
-    std::optional<Color> textColor;
-    std::optional<int32_t> backgroundBlurStyle;
-    std::optional<Shadow> shadow;
+  std::string message;
+  int32_t duration = 0;
+  std::string bottom;
+  bool isRightToLeft = false;
+  ToastShowMode showMode = ToastShowMode::DEFAULT;
+  int32_t alignment = 0;
+  std::optional<DimensionOffset> offset;
+  std::optional<Color> backgroundColor;
+  std::optional<Color> textColor;
+  std::optional<int32_t> backgroundBlurStyle;
+  std::optional<Shadow> shadow;
 };
 class ACE_EXPORT ToastLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(ToastLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(ToastLayoutProperty, LayoutProperty);
 
 public:
-    ToastLayoutProperty() = default;
-    ~ToastLayoutProperty() override = default;
+  ToastLayoutProperty() = default;
+  ~ToastLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto props = MakeRefPtr<ToastLayoutProperty>();
-        props->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        props->propBottom_ = CloneBottom();
-        props->propShowMode_ = CloneShowMode();
-        return props;
+  RefPtr<LayoutProperty> Clone() const override {
+    auto props = MakeRefPtr<ToastLayoutProperty>();
+    props->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    props->propBottom_ = CloneBottom();
+    props->propShowMode_ = CloneShowMode();
+    return props;
+  }
+
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetBottom();
+    ResetShowMode();
+  }
+
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ToastAlignment, Alignment,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ToastOffset, DimensionOffset,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Bottom, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ShowMode, ToastShowMode,
+                                         PROPERTY_UPDATE_LAYOUT);
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    LayoutProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
-
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetBottom();
-        ResetShowMode();
+    json->PutExtAttr("Bottom", GetBottom()->ToString().c_str(), filter);
+    json->PutExtAttr("ToastShowMode",
+                     GetShowModeValue(ToastShowMode::DEFAULT) ==
+                             ToastShowMode::DEFAULT
+                         ? "DEFAULT"
+                         : "TOP_MOST",
+                     filter);
+    if (HasToastAlignment()) {
+      json->PutExtAttr("alignment",
+                       GetToastAlignmentValue(Alignment::BOTTOM_CENTER)
+                           .GetAlignmentStr(TextDirection::AUTO)
+                           .c_str(),
+                       filter);
     }
-
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ToastAlignment, Alignment, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ToastOffset, DimensionOffset, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Bottom, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ShowMode, ToastShowMode, PROPERTY_UPDATE_LAYOUT);
-
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        LayoutProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        json->PutExtAttr("Bottom", GetBottom()->ToString().c_str(), filter);
-        json->PutExtAttr("ToastShowMode",
-            GetShowModeValue(ToastShowMode::DEFAULT) == ToastShowMode::DEFAULT ? "DEFAULT" : "TOP_MOST", filter);
-        if (HasToastAlignment()) {
-            json->PutExtAttr("alignment", GetToastAlignmentValue(Alignment::BOTTOM_CENTER)
-                .GetAlignmentStr(TextDirection::AUTO).c_str(), filter);
-        }
-        auto offsetValue = JsonUtil::Create(true);
-        offsetValue->Put("dX", propToastOffset_.value_or(DimensionOffset()).GetX().ConvertToVp());
-        offsetValue->Put("dY", propToastOffset_.value_or(DimensionOffset()).GetY().ConvertToVp());
-        json->PutExtAttr("offset", offsetValue, filter);
-    }
+    auto offsetValue = JsonUtil::Create(true);
+    offsetValue->Put(
+        "dX",
+        propToastOffset_.value_or(DimensionOffset()).GetX().ConvertToVp());
+    offsetValue->Put(
+        "dY",
+        propToastOffset_.value_or(DimensionOffset()).GetY().ConvertToVp());
+    json->PutExtAttr("offset", offsetValue, filter);
+  }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(ToastLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(ToastLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TOAST_TOAST_LAYOUT_PROPERTY_H

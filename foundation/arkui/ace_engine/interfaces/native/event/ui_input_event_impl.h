@@ -23,16 +23,21 @@ extern "C" {
 #endif
 
 typedef enum {
-    AXIS_EVENT_ID = 0, // defined in ace_engine/frameworks/core/event/axis_event.h
-    TOUCH_EVENT_ID = 1, // defined in ace_engine/frameworks/core/event/touch_event.h
-    C_TOUCH_EVENT_ID = 2, // defined in ace_engine/frameworks/core/interfaces/arkoala/arkoala_api.h
-    C_MOUSE_EVENT_ID = 3, // defined in ace_engine/frameworks/core/interfaces/arkoala/arkoala_api.h
+  AXIS_EVENT_ID = 0, // defined in ace_engine/frameworks/core/event/axis_event.h
+  TOUCH_EVENT_ID =
+      1, // defined in ace_engine/frameworks/core/event/touch_event.h
+  C_TOUCH_EVENT_ID =
+      2, // defined in
+         // ace_engine/frameworks/core/interfaces/arkoala/arkoala_api.h
+  C_MOUSE_EVENT_ID =
+      3, // defined in
+         // ace_engine/frameworks/core/interfaces/arkoala/arkoala_api.h
 } ArkUIEventTypeId;
 
 struct ArkUI_UIInputEvent {
-    ArkUI_UIInputEvent_Type inputType;
-    ArkUIEventTypeId eventTypeId;
-    void* inputEvent;
+  ArkUI_UIInputEvent_Type inputType;
+  ArkUIEventTypeId eventTypeId;
+  void *inputEvent;
 };
 
 #ifdef __cplusplus

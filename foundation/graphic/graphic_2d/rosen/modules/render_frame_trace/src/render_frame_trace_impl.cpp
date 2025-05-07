@@ -14,63 +14,57 @@
  */
 
 #include "render_frame_trace_impl.h"
-#include <unistd.h>
 #include "frame_trace.h"
+#include <unistd.h>
 
 namespace FRAME_TRACE {
 
-RenderFrameTraceImpl* RenderFrameTraceImpl::instance_ = new RenderFrameTraceImpl();
+RenderFrameTraceImpl *RenderFrameTraceImpl::instance_ =
+    new RenderFrameTraceImpl();
 
-RenderFrameTraceImpl::RenderFrameTraceImpl()
-{
-    RenderFrameTrace::RegisterImpl(this);
+RenderFrameTraceImpl::RenderFrameTraceImpl() {
+  RenderFrameTrace::RegisterImpl(this);
 }
 
-bool RenderFrameTraceImpl::AccessFrameTrace()
-{
+bool RenderFrameTraceImpl::AccessFrameTrace() {
 #ifdef FRAME_TRACE_ENABLE
-    return true;
+  return true;
 #else
-    return false;
+  return false;
 #endif
 }
 
-void RenderFrameTraceImpl::RenderStartFrameTrace(const std::string& traceTag)
-{
-    if (AccessFrameTrace()) {
-        QuickStartFrameTrace(traceTag);
-    }
+void RenderFrameTraceImpl::RenderStartFrameTrace(const std::string &traceTag) {
+  if (AccessFrameTrace()) {
+    QuickStartFrameTrace(traceTag);
+  }
 }
 
-void RenderFrameTraceImpl::RenderEndFrameTrace(const std::string& traceTag)
-{
-    if (AccessFrameTrace()) {
-        QuickEndFrameTrace(traceTag);
-    }
+void RenderFrameTraceImpl::RenderEndFrameTrace(const std::string &traceTag) {
+  if (AccessFrameTrace()) {
+    QuickEndFrameTrace(traceTag);
+  }
 }
 
-bool RenderFrameTraceImpl::RenderFrameTraceOpen()
-{
-    if (AccessFrameTrace()) {
-        return FrameAwareTraceOpen();
-    }
-    return false;
+bool RenderFrameTraceImpl::RenderFrameTraceOpen() {
+  if (AccessFrameTrace()) {
+    return FrameAwareTraceOpen();
+  }
+  return false;
 }
 
-bool RenderFrameTraceImpl::RenderFrameTraceIsOpen()
-{
-    if (AccessFrameTrace()) {
-        return FrameAwareTraceIsOpen();
-    }
-    return false;
+bool RenderFrameTraceImpl::RenderFrameTraceIsOpen() {
+  if (AccessFrameTrace()) {
+    return FrameAwareTraceIsOpen();
+  }
+  return false;
 }
 
-bool RenderFrameTraceImpl::RenderFrameTraceClose()
-{
-    if (AccessFrameTrace()) {
-        return FrameAwareTraceClose();
-    }
-    return false;
+bool RenderFrameTraceImpl::RenderFrameTraceClose() {
+  if (AccessFrameTrace()) {
+    return FrameAwareTraceClose();
+  }
+  return false;
 }
 
 } // namespace FRAME_TRACE

@@ -25,48 +25,53 @@ namespace OHOS {
 namespace Rosen {
 
 enum class GEGradientDirection {
-    LEFT = 0,
-    TOP,
-    RIGHT,
-    BOTTOM,
-    LEFT_TOP,
-    LEFT_BOTTOM,
-    RIGHT_TOP,
-    RIGHT_BOTTOM,
-    NONE,
-    START_TO_END,
-    END_TO_START
+  LEFT = 0,
+  TOP,
+  RIGHT,
+  BOTTOM,
+  LEFT_TOP,
+  LEFT_BOTTOM,
+  RIGHT_TOP,
+  RIGHT_BOTTOM,
+  NONE,
+  START_TO_END,
+  END_TO_START
 };
 
 class GELinearGradientBlurPara {
 public:
-    static constexpr float ORIGINAL_BASE = 1000.0f; // 1000.0f represents original radius_base
+  static constexpr float ORIGINAL_BASE =
+      1000.0f; // 1000.0f represents original radius_base
 
-    explicit GELinearGradientBlurPara(const float blurRadius, const std::vector<std::pair<float, float>> fractionStops,
-        const GEGradientDirection direction, const bool maskLinearBlurEnabled)
-        : blurRadius_(blurRadius), fractionStops_(fractionStops), direction_(direction)
-    {
-        if (blurRadius > ORIGINAL_BASE) {
-            useMaskAlgorithm_ = false;
-        } else {
-            useMaskAlgorithm_ = true;
-        }
-
-        if (maskLinearBlurEnabled && useMaskAlgorithm_) {
-            auto kawaseParams = std::make_shared<Drawing::GEKawaseBlurShaderFilterParams>();
-            kawaseParams->radius = blurRadius_ / 2; // 2: experience factor
-            LinearGradientBlurFilter_ = std::make_shared<GEKawaseBlurShaderFilter>(*kawaseParams);
-        }
+  explicit GELinearGradientBlurPara(
+      const float blurRadius,
+      const std::vector<std::pair<float, float>> fractionStops,
+      const GEGradientDirection direction, const bool maskLinearBlurEnabled)
+      : blurRadius_(blurRadius), fractionStops_(fractionStops),
+        direction_(direction) {
+    if (blurRadius > ORIGINAL_BASE) {
+      useMaskAlgorithm_ = false;
+    } else {
+      useMaskAlgorithm_ = true;
     }
 
-    ~GELinearGradientBlurPara() = default;
+    if (maskLinearBlurEnabled && useMaskAlgorithm_) {
+      auto kawaseParams =
+          std::make_shared<Drawing::GEKawaseBlurShaderFilterParams>();
+      kawaseParams->radius = blurRadius_ / 2; // 2: experience factor
+      LinearGradientBlurFilter_ =
+          std::make_shared<GEKawaseBlurShaderFilter>(*kawaseParams);
+    }
+  }
 
-    float blurRadius_;
-    // Each pair in fractionStops_ represents <blur degree, position scale>
-    std::vector<std::pair<float, float>> fractionStops_;
-    GEGradientDirection direction_;
-    std::shared_ptr<GEShaderFilter> LinearGradientBlurFilter_;
-    bool useMaskAlgorithm_;
+  ~GELinearGradientBlurPara() = default;
+
+  float blurRadius_;
+  // Each pair in fractionStops_ represents <blur degree, position scale>
+  std::vector<std::pair<float, float>> fractionStops_;
+  GEGradientDirection direction_;
+  std::shared_ptr<GEShaderFilter> LinearGradientBlurFilter_;
+  bool useMaskAlgorithm_;
 };
 
 } // namespace Rosen

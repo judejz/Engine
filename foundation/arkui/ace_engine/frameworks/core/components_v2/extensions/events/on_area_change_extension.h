@@ -25,39 +25,38 @@
 
 namespace OHOS::Ace::V2 {
 
-using OnAreaChangeEvent = std::function<void(const Rect&, const Offset&, const Rect&, const Offset&)>;
+using OnAreaChangeEvent = std::function<void(const Rect &, const Offset &,
+                                             const Rect &, const Offset &)>;
 
 class OnAreaChangeExtension : public Extension {
-    DECLARE_ACE_TYPE(OnAreaChangeExtension, Extension);
+  DECLARE_ACE_TYPE(OnAreaChangeExtension, Extension);
 
 public:
-    OnAreaChangeExtension() = default;
-    ~OnAreaChangeExtension() override = default;
+  OnAreaChangeExtension() = default;
+  ~OnAreaChangeExtension() override = default;
 
-    void AddOnAreaChangeEvent(const OnAreaChangeEvent& event)
-    {
-        if (!event) {
-            return;
-        }
-        callbacks_.emplace_back(event);
+  void AddOnAreaChangeEvent(const OnAreaChangeEvent &event) {
+    if (!event) {
+      return;
     }
-    void AddOnAreaChangeEvent(OnAreaChangeEvent&& event)
-    {
-        if (!event) {
-            return;
-        }
-        callbacks_.emplace_back(std::move(event));
+    callbacks_.emplace_back(event);
+  }
+  void AddOnAreaChangeEvent(OnAreaChangeEvent &&event) {
+    if (!event) {
+      return;
     }
+    callbacks_.emplace_back(std::move(event));
+  }
 
-    void UpdateArea(const Rect& rect, const Offset& origin, const Rect& lastRect, const Offset& lastOrigin)
-    {
-        for (const auto& callback : callbacks_) {
-            callback(lastRect, lastOrigin, rect, origin);
-        }
+  void UpdateArea(const Rect &rect, const Offset &origin, const Rect &lastRect,
+                  const Offset &lastOrigin) {
+    for (const auto &callback : callbacks_) {
+      callback(lastRect, lastOrigin, rect, origin);
     }
+  }
 
 private:
-    std::list<OnAreaChangeEvent> callbacks_;
+  std::list<OnAreaChangeEvent> callbacks_;
 };
 
 } // namespace OHOS::Ace::V2

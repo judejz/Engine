@@ -17,53 +17,54 @@
 
 namespace OHOS::Ace::Framework {
 
-void JSCircleShape::ConstructorCallback(const JSCallbackInfo& info)
-{
-    auto circle = AceType::MakeRefPtr<Circle>();
+void JSCircleShape::ConstructorCallback(const JSCallbackInfo &info) {
+  auto circle = AceType::MakeRefPtr<Circle>();
 
-    if (info.Length() == 1 && info[0]->IsObject()) {
-        JSRef<JSObject> params = JSRef<JSObject>::Cast(info[0]);
-        JSRef<JSVal> width = params->GetProperty("width");
-        CalcDimension dimWidth;
+  if (info.Length() == 1 && info[0]->IsObject()) {
+    JSRef<JSObject> params = JSRef<JSObject>::Cast(info[0]);
+    JSRef<JSVal> width = params->GetProperty("width");
+    CalcDimension dimWidth;
 
-        if (ParseJsDimensionVpNG(width, dimWidth) && dimWidth.IsValid()) {
-            circle->SetWidth(dimWidth);
-        }
-
-        JSRef<JSVal> height = params->GetProperty("height");
-        CalcDimension dimHeight;
-
-        if (ParseJsDimensionVpNG(height, dimHeight) && dimHeight.IsValid()) {
-            circle->SetHeight(dimHeight);
-        }
+    if (ParseJsDimensionVpNG(width, dimWidth) && dimWidth.IsValid()) {
+      circle->SetWidth(dimWidth);
     }
 
-    auto jsCircle = AceType::MakeRefPtr<JSCircleShape>();
-    jsCircle->SetBasicShape(circle);
-    jsCircle->IncRefCount();
-    info.SetReturnValue(AceType::RawPtr(jsCircle));
-}
+    JSRef<JSVal> height = params->GetProperty("height");
+    CalcDimension dimHeight;
 
-void JSCircleShape::DestructorCallback(JSCircleShape* jsCircleShape)
-{
-    if (jsCircleShape != nullptr) {
-        jsCircleShape->DecRefCount();
+    if (ParseJsDimensionVpNG(height, dimHeight) && dimHeight.IsValid()) {
+      circle->SetHeight(dimHeight);
     }
+  }
+
+  auto jsCircle = AceType::MakeRefPtr<JSCircleShape>();
+  jsCircle->SetBasicShape(circle);
+  jsCircle->IncRefCount();
+  info.SetReturnValue(AceType::RawPtr(jsCircle));
 }
 
-void JSCircleShape::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSCircleShape>::Declare("__CircleShape__");
+void JSCircleShape::DestructorCallback(JSCircleShape *jsCircleShape) {
+  if (jsCircleShape != nullptr) {
+    jsCircleShape->DecRefCount();
+  }
+}
 
-    JSClass<JSCircleShape>::CustomMethod("width", &JSShapeAbstract::ObjectWidth);
-    JSClass<JSCircleShape>::CustomMethod("height", &JSShapeAbstract::ObjectHeight);
-    JSClass<JSCircleShape>::CustomMethod("size", &JSShapeAbstract::ObjectSize);
-    JSClass<JSCircleShape>::CustomMethod("offset", &JSShapeAbstract::ObjectOffset);
-    JSClass<JSCircleShape>::CustomMethod("fill", &JSShapeAbstract::ObjectFill);
-    JSClass<JSCircleShape>::CustomMethod("position", &JSShapeAbstract::ObjectPosition);
+void JSCircleShape::JSBind(BindingTarget globalObj) {
+  JSClass<JSCircleShape>::Declare("__CircleShape__");
 
-    JSClass<JSCircleShape>::InheritAndBind<JSShapeAbstract>(
-        globalObj, JSCircleShape::ConstructorCallback, JSCircleShape::DestructorCallback);
+  JSClass<JSCircleShape>::CustomMethod("width", &JSShapeAbstract::ObjectWidth);
+  JSClass<JSCircleShape>::CustomMethod("height",
+                                       &JSShapeAbstract::ObjectHeight);
+  JSClass<JSCircleShape>::CustomMethod("size", &JSShapeAbstract::ObjectSize);
+  JSClass<JSCircleShape>::CustomMethod("offset",
+                                       &JSShapeAbstract::ObjectOffset);
+  JSClass<JSCircleShape>::CustomMethod("fill", &JSShapeAbstract::ObjectFill);
+  JSClass<JSCircleShape>::CustomMethod("position",
+                                       &JSShapeAbstract::ObjectPosition);
+
+  JSClass<JSCircleShape>::InheritAndBind<JSShapeAbstract>(
+      globalObj, JSCircleShape::ConstructorCallback,
+      JSCircleShape::DestructorCallback);
 }
 
 } // namespace OHOS::Ace::Framework

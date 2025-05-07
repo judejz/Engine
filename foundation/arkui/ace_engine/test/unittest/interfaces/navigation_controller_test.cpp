@@ -27,10 +27,10 @@ constexpr int32_t VALUE = 0;
 
 class NavigationControllerTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
-    void SetUp() {}
-    void TearDown() {}
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
+  void SetUp() {}
+  void TearDown() {}
 };
 
 /**
@@ -38,11 +38,11 @@ public:
  * @tc.desc: Test IsNavDestinationInTopStack function.
  * @tc.type: FUNC
  */
-HWTEST_F(NavigationControllerTest, NavigationController001, TestSize.Level1)
-{
-    std::shared_ptr<NavigationController> navigationController = std::make_shared<NavigationController>();
-    ASSERT_NE(navigationController, nullptr);
-    EXPECT_EQ(navigationController->IsNavDestinationInTopStack(), false);
+HWTEST_F(NavigationControllerTest, NavigationController001, TestSize.Level1) {
+  std::shared_ptr<NavigationController> navigationController =
+      std::make_shared<NavigationController>();
+  ASSERT_NE(navigationController, nullptr);
+  EXPECT_EQ(navigationController->IsNavDestinationInTopStack(), false);
 }
 
 /**
@@ -50,11 +50,11 @@ HWTEST_F(NavigationControllerTest, NavigationController001, TestSize.Level1)
  * @tc.desc: Test GetTopHandle function.
  * @tc.type: FUNC
  */
-HWTEST_F(NavigationControllerTest, NavigationController002, TestSize.Level1)
-{
-    std::shared_ptr<NavigationController> navigationController = std::make_shared<NavigationController>();
-    ASSERT_NE(navigationController, nullptr);
-    EXPECT_EQ(navigationController->GetTopHandle(), VALUE);
+HWTEST_F(NavigationControllerTest, NavigationController002, TestSize.Level1) {
+  std::shared_ptr<NavigationController> navigationController =
+      std::make_shared<NavigationController>();
+  ASSERT_NE(navigationController, nullptr);
+  EXPECT_EQ(navigationController->GetTopHandle(), VALUE);
 }
 
 /**
@@ -62,12 +62,12 @@ HWTEST_F(NavigationControllerTest, NavigationController002, TestSize.Level1)
  * @tc.desc: Test SetInPIPMode function.
  * @tc.type: FUNC
  */
-HWTEST_F(NavigationControllerTest, NavigationController003, TestSize.Level1)
-{
-    std::shared_ptr<NavigationController> navigationController = std::make_shared<NavigationController>();
-    ASSERT_NE(navigationController, nullptr);
-    int32_t handle = 1;
-    navigationController->SetInPIPMode(handle);
+HWTEST_F(NavigationControllerTest, NavigationController003, TestSize.Level1) {
+  std::shared_ptr<NavigationController> navigationController =
+      std::make_shared<NavigationController>();
+  ASSERT_NE(navigationController, nullptr);
+  int32_t handle = 1;
+  navigationController->SetInPIPMode(handle);
 }
 
 /**
@@ -75,12 +75,12 @@ HWTEST_F(NavigationControllerTest, NavigationController003, TestSize.Level1)
  * @tc.desc: Test PopInPIP function.
  * @tc.type: FUNC
  */
-HWTEST_F(NavigationControllerTest, NavigationController004, TestSize.Level1)
-{
-    std::shared_ptr<NavigationController> navigationController = std::make_shared<NavigationController>();
-    ASSERT_NE(navigationController, nullptr);
-    bool destroy = true;
-    navigationController->PopInPIP(destroy);
+HWTEST_F(NavigationControllerTest, NavigationController004, TestSize.Level1) {
+  std::shared_ptr<NavigationController> navigationController =
+      std::make_shared<NavigationController>();
+  ASSERT_NE(navigationController, nullptr);
+  bool destroy = true;
+  navigationController->PopInPIP(destroy);
 }
 
 /**
@@ -88,12 +88,12 @@ HWTEST_F(NavigationControllerTest, NavigationController004, TestSize.Level1)
  * @tc.desc: Test PushInPIP function.
  * @tc.type: FUNC
  */
-HWTEST_F(NavigationControllerTest, NavigationController005, TestSize.Level1)
-{
-    std::shared_ptr<NavigationController> navigationController = std::make_shared<NavigationController>();
-    ASSERT_NE(navigationController, nullptr);
-    int32_t handle = 1;
-    navigationController->PushInPIP(handle);
+HWTEST_F(NavigationControllerTest, NavigationController005, TestSize.Level1) {
+  std::shared_ptr<NavigationController> navigationController =
+      std::make_shared<NavigationController>();
+  ASSERT_NE(navigationController, nullptr);
+  int32_t handle = 1;
+  navigationController->PushInPIP(handle);
 }
 
 /**
@@ -101,11 +101,11 @@ HWTEST_F(NavigationControllerTest, NavigationController005, TestSize.Level1)
  * @tc.desc: Test DeletePIPMode function.
  * @tc.type: FUNC
  */
-HWTEST_F(NavigationControllerTest, NavigationController006, TestSize.Level1)
-{
-    std::shared_ptr<NavigationController> navigationController = std::make_shared<NavigationController>();
-    ASSERT_NE(navigationController, nullptr);
-    int32_t handle = 1;
-    navigationController->DeletePIPMode(handle);
+HWTEST_F(NavigationControllerTest, NavigationController006, TestSize.Level1) {
+  std::shared_ptr<NavigationController> navigationController =
+      std::make_shared<NavigationController>();
+  ASSERT_NE(navigationController, nullptr);
+  int32_t handle = 1;
+  navigationController->DeletePIPMode(handle);
 }
 } // namespace OHOS::Ace

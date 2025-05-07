@@ -31,24 +31,22 @@
 #include "core/components/theme/shadow_theme.h"
 #include "core/components_ng/event/drag_event.h"
 #include "core/components_ng/event/event_hub.h"
-#include "core/components_ng/pattern/text/text_pattern.h"
-#include "core/components_ng/pattern/stack/stack_pattern.h"
 #include "core/components_ng/pattern/grid/grid_item_pattern.h"
-#include "core/components_ng/pattern/list/list_item_pattern.h"
 #include "core/components_ng/pattern/grid/grid_pattern.h"
+#include "core/components_ng/pattern/list/list_item_pattern.h"
 #include "core/components_ng/pattern/list/list_pattern.h"
+#include "core/components_ng/pattern/stack/stack_pattern.h"
+#include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/event/touch_event.h"
 
 namespace OHOS::Ace::NG {
 namespace {
 constexpr double GESTURE_EVENT_PROPERTY_DEFAULT_VALUE = 0.0;
 constexpr double GESTURE_EVENT_PROPERTY_VALUE = 10.0;
-const PanDirection DRAG_DIRECTION = { PanDirection::LEFT };
-const TouchRestrict DRAG_TOUCH_RESTRICT = { TouchRestrict::CLICK };
+const PanDirection DRAG_DIRECTION = {PanDirection::LEFT};
+const TouchRestrict DRAG_TOUCH_RESTRICT = {TouchRestrict::CLICK};
 const TouchRestrict DRAG_TOUCH_RESTRICT_MOUSE = {
-    .forbiddenType = TouchRestrict::CLICK,
-    .sourceType = SourceType::MOUSE
-};
+    .forbiddenType = TouchRestrict::CLICK, .sourceType = SourceType::MOUSE};
 constexpr int32_t UNKNOWN = 1;
 constexpr int32_t FINGERS_NUMBER = 2;
 constexpr int32_t TOUCH_TEST_RESULT_SIZE = 1;
@@ -63,7 +61,8 @@ constexpr int32_t FINGERS_NUMBER_GREATER_THAN_DEFAULT = 2;
 constexpr float DISTANCE_GREATER_THAN_DEFAULT = 6.0f;
 constexpr float DISTANCE_EQUAL_DEFAULT = 5.0f;
 constexpr float IMAGE_INVALID_RECT_WIDTH = 100.0f;
-const std::string COMPONENT_ID = "id of component which you want to get screenshot from";
+const std::string COMPONENT_ID =
+    "id of component which you want to get screenshot from";
 const std::string NO_COMPONENT_ID = "";
 const std::string TOUCH_EVENT_INFO_TYPE = "onTouchDown";
 constexpr int32_t LONG_PRESS_DURATION = 500;
@@ -71,11 +70,11 @@ constexpr int32_t LONG_PRESS_DURATION = 500;
 
 class DragEventTestNg : public testing::Test {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+  void SetUp() override;
+  void TearDown() override;
 };
 } // namespace OHOS::Ace::NG
 
-#endif //TEST_UNITTEST_CORE_EVENT_DRAG_EVENT_TEST_NG_H
+#endif // TEST_UNITTEST_CORE_EVENT_DRAG_EVENT_TEST_NG_H

@@ -21,17 +21,19 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT PluginModelNG : public OHOS::Ace::PluginModel {
 public:
-    void Create(const RequestPluginInfo& pluginInfo) override;
-    void SetOnComplete(std::function<void(const std::string&)>&& OnComplete) override;
-    void SetOnError(std::function<void(const std::string&)>&& OnError) override;
-    void SetPluginSize(const Dimension& width, const Dimension& height) override;
-    void SetData(const std::string& data) override;
-    void SetWidth(const Dimension& width) override;
-    void SetHeight(const Dimension& height) override;
+  void Create(const RequestPluginInfo &pluginInfo) override;
+  void
+  SetOnComplete(std::function<void(const std::string &)> &&OnComplete) override;
+  void SetOnError(std::function<void(const std::string &)> &&OnError) override;
+  void SetPluginSize(const Dimension &width, const Dimension &height) override;
+  void SetData(const std::string &data) override;
+  void SetWidth(const Dimension &width) override;
+  void SetHeight(const Dimension &height) override;
 
-    static void SetPluginSize(FrameNode* frameNode, const Dimension& width, const Dimension& height);
-    static void SetWidth(FrameNode* frameNode, const Dimension& width);
-    static void SetHeight(FrameNode* frameNode, const Dimension& height);
+  static void SetPluginSize(FrameNode *frameNode, const Dimension &width,
+                            const Dimension &height);
+  static void SetWidth(FrameNode *frameNode, const Dimension &width);
+  static void SetHeight(FrameNode *frameNode, const Dimension &height);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PLUGIN_PLUGIN_MODEL_NG_H

@@ -27,24 +27,24 @@ enum class BackendType { SERVICE, DATA, FORM };
 enum class SrcLanguage { ETS, JS };
 
 class ACE_EXPORT Backend : public AceType {
-    DECLARE_ACE_TYPE(Backend, AceType);
+  DECLARE_ACE_TYPE(Backend, AceType);
 
 public:
-    Backend() = default;
-    ~Backend() override = default;
+  Backend() = default;
+  ~Backend() override = default;
 
-    enum class State { ON_CREATE, ON_DESTROY };
+  enum class State { ON_CREATE, ON_DESTROY };
 
-    static RefPtr<Backend> Create();
+  static RefPtr<Backend> Create();
 
-    virtual bool Initialize(BackendType type, SrcLanguage language) = 0;
+  virtual bool Initialize(BackendType type, SrcLanguage language) = 0;
 
-    virtual void LoadEngine(const char* libName, int32_t instanceId) = 0;
+  virtual void LoadEngine(const char *libName, int32_t instanceId) = 0;
 
-    virtual void SetAssetManager(const RefPtr<AssetManager> &assetManager) = 0;
+  virtual void SetAssetManager(const RefPtr<AssetManager> &assetManager) = 0;
 
-    // inform the frontend that onCreate or onDestroy
-    virtual void UpdateState(State) = 0;
+  // inform the frontend that onCreate or onDestroy
+  virtual void UpdateState(State) = 0;
 };
 
 } // namespace OHOS::Ace

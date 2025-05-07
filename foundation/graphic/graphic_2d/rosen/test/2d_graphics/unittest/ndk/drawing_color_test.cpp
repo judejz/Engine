@@ -26,10 +26,10 @@ namespace Rosen {
 namespace Drawing {
 class NativeDrawingColorTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void NativeDrawingColorTest::SetUpTestCase() {}
@@ -43,13 +43,14 @@ void NativeDrawingColorTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingColorTest, NativeDrawingColorTest_color001, TestSize.Level1)
-{
-    OH_Drawing_Brush* brush1 = OH_Drawing_BrushCreate();
-    OH_Drawing_BrushSetAntiAlias(brush1, false);
-    EXPECT_EQ(OH_Drawing_BrushIsAntiAlias(brush1), false);
-    OH_Drawing_BrushSetColor(brush1, OH_Drawing_ColorSetArgb(0xFF, 0xFF, 0x00, 0x00));
-    EXPECT_EQ(OH_Drawing_BrushGetColor(brush1), 0xFFFF0000);
+HWTEST_F(NativeDrawingColorTest, NativeDrawingColorTest_color001,
+         TestSize.Level1) {
+  OH_Drawing_Brush *brush1 = OH_Drawing_BrushCreate();
+  OH_Drawing_BrushSetAntiAlias(brush1, false);
+  EXPECT_EQ(OH_Drawing_BrushIsAntiAlias(brush1), false);
+  OH_Drawing_BrushSetColor(brush1,
+                           OH_Drawing_ColorSetArgb(0xFF, 0xFF, 0x00, 0x00));
+  EXPECT_EQ(OH_Drawing_BrushGetColor(brush1), 0xFFFF0000);
 }
 } // namespace Drawing
 } // namespace Rosen

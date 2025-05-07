@@ -27,28 +27,38 @@ namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT DOMRadioUtil final {
 public:
-    DOMRadioUtil() = delete;
-    ~DOMRadioUtil() = delete;
+  DOMRadioUtil() = delete;
+  ~DOMRadioUtil() = delete;
 
-    static RefPtr<RadioComponent<std::string>> CreateComponentAndSetChildAttr(
-        const std::map<std::string, std::string>& attrs, DOMInput& node);
+  static RefPtr<RadioComponent<std::string>> CreateComponentAndSetChildAttr(
+      const std::map<std::string, std::string> &attrs, DOMInput &node);
 
-    static void SetChildAttr(const DOMInput& node, const RefPtr<RadioComponent<std::string>>& component,
-        const std::map<std::string, std::string>& attrs);
+  static void SetChildAttr(const DOMInput &node,
+                           const RefPtr<RadioComponent<std::string>> &component,
+                           const std::map<std::string, std::string> &attrs);
 
-    static void SetChildStyle(const RefPtr<BoxComponent>& boxComponent,
-        const RefPtr<RadioComponent<std::string>>& component, const std::map<std::string, std::string>& styles);
+  static void
+  SetChildStyle(const RefPtr<BoxComponent> &boxComponent,
+                const RefPtr<RadioComponent<std::string>> &component,
+                const std::map<std::string, std::string> &styles);
 
-    static void AddChildEvent(const RefPtr<RadioComponent<std::string>>& component, int32_t pageId,
-        const std::string& nodeId, const std::vector<std::string>& events);
+  static void
+  AddChildEvent(const RefPtr<RadioComponent<std::string>> &component,
+                int32_t pageId, const std::string &nodeId,
+                const std::vector<std::string> &events);
 
-    static void RemoveRadioComponent(const DOMInput& node, const RefPtr<RadioComponent<std::string>>& component);
+  static void
+  RemoveRadioComponent(const DOMInput &node,
+                       const RefPtr<RadioComponent<std::string>> &component);
 
 private:
-    static void InitDefaultValue(const RefPtr<RadioComponent<std::string>>& component);
+  static void
+  InitDefaultValue(const RefPtr<RadioComponent<std::string>> &component);
 
-    static void CheckRadioGroup(
-        const DOMInput& node, const RefPtr<RadioComponent<std::string>>& component, const std::string& name);
+  static void
+  CheckRadioGroup(const DOMInput &node,
+                  const RefPtr<RadioComponent<std::string>> &component,
+                  const std::string &name);
 };
 
 } // namespace OHOS::Ace::Framework

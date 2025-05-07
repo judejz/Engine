@@ -20,28 +20,25 @@
 
 #include "netfirewall_types.h"
 
-static __always_inline void bitmap_and(bitmap_ptr bitmap, bitmap_ptr val)
-{
-    for (int i = 0; i < BITMAP_LEN; i++) {
-        bitmap[i] &= val[i];
-    }
+static __always_inline void bitmap_and(bitmap_ptr bitmap, bitmap_ptr val) {
+  for (int i = 0; i < BITMAP_LEN; i++) {
+    bitmap[i] &= val[i];
+  }
 }
 
-static __always_inline void bitmap_and_inv(bitmap_ptr bitmap, bitmap_ptr val)
-{
-    for (int i = 0; i < BITMAP_LEN; i++) {
-        bitmap[i] &= (~val[i]);
-    }
+static __always_inline void bitmap_and_inv(bitmap_ptr bitmap, bitmap_ptr val) {
+  for (int i = 0; i < BITMAP_LEN; i++) {
+    bitmap[i] &= (~val[i]);
+  }
 }
 
-static __always_inline bool bitmap_positive(bitmap_ptr bitmap)
-{
-    for (int i = 0; i < BITMAP_LEN; i++) {
-        if (bitmap[i] > 0) {
-            return true;
-        }
+static __always_inline bool bitmap_positive(bitmap_ptr bitmap) {
+  for (int i = 0; i < BITMAP_LEN; i++) {
+    if (bitmap[i] > 0) {
+      return true;
     }
-    return false;
+  }
+  return false;
 }
 
 #endif // NET_FIREWALL_BITMAP_H

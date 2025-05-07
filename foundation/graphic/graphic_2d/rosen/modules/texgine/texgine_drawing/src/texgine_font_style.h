@@ -25,45 +25,45 @@ namespace Rosen {
 namespace TextEngine {
 class TexgineFontStyle {
 public:
-    enum class Slant {
-        K_UPRIGHT_SLANT,
-        K_ITALIC_SLANT,
-        K_OBLIQUE_SLANT,
-    };
+  enum class Slant {
+    K_UPRIGHT_SLANT,
+    K_ITALIC_SLANT,
+    K_OBLIQUE_SLANT,
+  };
 
-    TexgineFontStyle();
+  TexgineFontStyle();
 
-    TexgineFontStyle(int weight, int width, Slant slant);
+  TexgineFontStyle(int weight, int width, Slant slant);
 
-    explicit TexgineFontStyle(const std::shared_ptr<RSFontStyle> style);
+  explicit TexgineFontStyle(const std::shared_ptr<RSFontStyle> style);
 
-    /*
-     * @brief Sets SkFontStyle to TexgineFontStyle
-     */
-    void SetStyle(const RSFontStyle &style);
+  /*
+   * @brief Sets SkFontStyle to TexgineFontStyle
+   */
+  void SetStyle(const RSFontStyle &style);
 
-    /*
-     * @brief Sets SkFontStyle to TexgineFontStyle
-     */
-    void SetFontStyle(const std::shared_ptr<RSFontStyle> fontStyle);
+  /*
+   * @brief Sets SkFontStyle to TexgineFontStyle
+   */
+  void SetFontStyle(const std::shared_ptr<RSFontStyle> fontStyle);
 
-    /*
-     * @brief Returns SkFontStyle
-     */
-    std::shared_ptr<RSFontStyle> GetFontStyle() const;
+  /*
+   * @brief Returns SkFontStyle
+   */
+  std::shared_ptr<RSFontStyle> GetFontStyle() const;
 
-    /*
-     * @brief Returns weight
-     */
-    int GetWeight() const;
+  /*
+   * @brief Returns weight
+   */
+  int GetWeight() const;
 
-    /*
-     * @brief Returns width
-     */
-    int GetWidth() const;
+  /*
+   * @brief Returns width
+   */
+  int GetWidth() const;
 
 private:
-    std::shared_ptr<RSFontStyle> fontStyle_ = nullptr;
+  std::shared_ptr<RSFontStyle> fontStyle_ = nullptr;
 };
 } // namespace TextEngine
 } // namespace Rosen

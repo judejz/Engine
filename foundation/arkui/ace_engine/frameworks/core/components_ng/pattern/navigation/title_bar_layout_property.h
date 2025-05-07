@@ -27,69 +27,72 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT TitleBarLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(TitleBarLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(TitleBarLayoutProperty, LayoutProperty);
 
 public:
-    TitleBarLayoutProperty() = default;
+  TitleBarLayoutProperty() = default;
 
-    ~TitleBarLayoutProperty() override = default;
+  ~TitleBarLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto copy = MakeRefPtr<TitleBarLayoutProperty>();
-        copy->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        copy->propTitleMode_ = CloneTitleMode();
-        copy->propHideBackButton_ = CloneHideBackButton();
-        copy->propTitleBarParentType_ = CloneTitleBarParentType();
-        copy->propTitleHeight_ = CloneTitleHeight();
-        copy->propNoPixMap_ = CloneNoPixMap();
-        copy->propImageSource_ = CloneImageSource();
-        copy->propPixelMap_ = ClonePixelMap();
-        copy->propIsValidImage_ = CloneIsValidImage();
-        copy->backIconSymbol_ = backIconSymbol_;
-        return copy;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto copy = MakeRefPtr<TitleBarLayoutProperty>();
+    copy->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    copy->propTitleMode_ = CloneTitleMode();
+    copy->propHideBackButton_ = CloneHideBackButton();
+    copy->propTitleBarParentType_ = CloneTitleBarParentType();
+    copy->propTitleHeight_ = CloneTitleHeight();
+    copy->propNoPixMap_ = CloneNoPixMap();
+    copy->propImageSource_ = CloneImageSource();
+    copy->propPixelMap_ = ClonePixelMap();
+    copy->propIsValidImage_ = CloneIsValidImage();
+    copy->backIconSymbol_ = backIconSymbol_;
+    return copy;
+  }
 
-    void ResetSymbol()
-    {
-        backIconSymbol_ = nullptr;
-    }
+  void ResetSymbol() { backIconSymbol_ = nullptr; }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetTitleMode();
-        ResetHideBackButton();
-        ResetTitleBarParentType();
-        ResetTitleHeight();
-        ResetNoPixMap();
-        ResetImageSource();
-        ResetPixelMap();
-        ResetSymbol();
-        ResetIsValidImage();
-    }
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetTitleMode();
+    ResetHideBackButton();
+    ResetTitleBarParentType();
+    ResetTitleHeight();
+    ResetNoPixMap();
+    ResetImageSource();
+    ResetPixelMap();
+    ResetSymbol();
+    ResetIsValidImage();
+  }
 
-    const std::function<void(WeakPtr<NG::FrameNode>)>& GetBackIconSymbol() const
-    {
-        return backIconSymbol_;
-    }
+  const std::function<void(WeakPtr<NG::FrameNode>)> &GetBackIconSymbol() const {
+    return backIconSymbol_;
+  }
 
-    void SetBackIconSymbol(const std::function<void(WeakPtr<NG::FrameNode>)>& backIconSymbol)
-    {
-        backIconSymbol_ = backIconSymbol;
-    }
+  void SetBackIconSymbol(
+      const std::function<void(WeakPtr<NG::FrameNode>)> &backIconSymbol) {
+    backIconSymbol_ = backIconSymbol;
+  }
 
 private:
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TitleMode, NavigationTitleMode, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(HideBackButton, bool, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TitleBarParentType, TitleBarParentType, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TitleHeight, Dimension, PROPERTY_UPDATE_MEASURE);
-    // back button icon
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(NoPixMap, bool, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ImageSource, ImageSourceInfo, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PixelMap, RefPtr<PixelMap>, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IsValidImage, bool, PROPERTY_UPDATE_MEASURE);
-    std::function<void(WeakPtr<NG::FrameNode>)> backIconSymbol_;
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TitleMode, NavigationTitleMode,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(HideBackButton, bool,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TitleBarParentType, TitleBarParentType,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TitleHeight, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  // back button icon
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(NoPixMap, bool,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ImageSource, ImageSourceInfo,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PixelMap, RefPtr<PixelMap>,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IsValidImage, bool,
+                                         PROPERTY_UPDATE_MEASURE);
+  std::function<void(WeakPtr<NG::FrameNode>)> backIconSymbol_;
 };
 
 } // namespace OHOS::Ace::NG

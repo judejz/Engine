@@ -23,22 +23,17 @@ namespace OHOS::Ace::NG {
 namespace {
 const std::string SWITCH_TAG = "Switch";
 }
-bool SwitchAccessibilityProperty::IsCheckable() const
-{
-    return true;
+bool SwitchAccessibilityProperty::IsCheckable() const { return true; }
+
+bool SwitchAccessibilityProperty::IsChecked() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, false);
+  auto switchPattern = frameNode->GetPattern<SwitchPattern>();
+  CHECK_NULL_RETURN(switchPattern, false);
+  return switchPattern->IsChecked();
 }
 
-bool SwitchAccessibilityProperty::IsChecked() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, false);
-    auto switchPattern = frameNode->GetPattern<SwitchPattern>();
-    CHECK_NULL_RETURN(switchPattern, false);
-    return switchPattern->IsChecked();
-}
-
-std::string SwitchAccessibilityProperty::GetHintText() const
-{
-    return SWITCH_TAG;
+std::string SwitchAccessibilityProperty::GetHintText() const {
+  return SWITCH_TAG;
 }
 } // namespace OHOS::Ace::NG

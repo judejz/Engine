@@ -21,18 +21,19 @@
 namespace OHOS::Ace {
 
 class AnticipateCurve : public Curve {
-    DECLARE_ACE_TYPE(AnticipateCurve, Curve);
+  DECLARE_ACE_TYPE(AnticipateCurve, Curve);
 
 public:
-    explicit AnticipateCurve(float tension);
-    ~AnticipateCurve() override = default;
+  explicit AnticipateCurve(float tension);
+  ~AnticipateCurve() override = default;
 
-    float MoveInternal(float time) override;
+  float MoveInternal(float time) override;
 
 private:
-    // Default amount of anticipation. When tension equals 0.0f, there is no anticipation and the interpolator
-    // becomes a simple acceleration interpolator.
-    const float tension_;
+  // Default amount of anticipation. When tension equals 0.0f, there is no
+  // anticipation and the interpolator becomes a simple acceleration
+  // interpolator.
+  const float tension_;
 };
 
 } // namespace OHOS::Ace

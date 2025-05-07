@@ -29,26 +29,28 @@
 namespace OHOS::Ace::NG {
 // ProgressLayoutAlgorithm acts as the underlying progress layout.
 class ACE_EXPORT ProgressLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(ProgressLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(ProgressLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    ProgressLayoutAlgorithm();
+  ProgressLayoutAlgorithm();
 
-    ~ProgressLayoutAlgorithm() override = default;
+  ~ProgressLayoutAlgorithm() override = default;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
-    ProgressType GetType() const;
-    float GetStrokeWidth() const;
-    float GetChildHeight(LayoutWrapper* layoutWrapper, float width) const;
+  ProgressType GetType() const;
+  float GetStrokeWidth() const;
+  float GetChildHeight(LayoutWrapper *layoutWrapper, float width) const;
 
 private:
-    std::optional<SizeF> MeasureContentForApiNine(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper);
-    ProgressType type_ = ProgressType::LINEAR;
-    float strokeWidth_= 2.0f;
-    ACE_DISALLOW_COPY_AND_MOVE(ProgressLayoutAlgorithm);
+  std::optional<SizeF>
+  MeasureContentForApiNine(const LayoutConstraintF &contentConstraint,
+                           LayoutWrapper *layoutWrapper);
+  ProgressType type_ = ProgressType::LINEAR;
+  float strokeWidth_ = 2.0f;
+  ACE_DISALLOW_COPY_AND_MOVE(ProgressLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

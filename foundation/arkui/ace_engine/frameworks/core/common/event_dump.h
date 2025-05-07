@@ -21,67 +21,72 @@
 #include <map>
 #include <string>
 
-#include "base/memory/ace_type.h"
-#include "base/memory/referenced.h"
 #include "base/geometry/ng/offset_t.h"
 #include "base/geometry/ng/rect_t.h"
+#include "base/memory/ace_type.h"
+#include "base/memory/referenced.h"
 #include "core/event/touch_event.h"
 
 namespace OHOS::Ace::NG {
 struct FrameNodeSnapshot {
-    void Dump(std::list<std::pair<int32_t, std::string>>& dumpList, int32_t depth) const;
+  void Dump(std::list<std::pair<int32_t, std::string>> &dumpList,
+            int32_t depth) const;
 
-    int32_t nodeId = -1;
-    int32_t parentNodeId = -1;
-    std::string tag;
-    std::string comId;
-    bool monopolizeEvents = false;
-    bool isHit = false;
-    int32_t hitTestMode = 0;
-    std::vector<RectF> responseRegionList;
+  int32_t nodeId = -1;
+  int32_t parentNodeId = -1;
+  std::string tag;
+  std::string comId;
+  bool monopolizeEvents = false;
+  bool isHit = false;
+  int32_t hitTestMode = 0;
+  std::vector<RectF> responseRegionList;
 };
 
 struct TouchPointSnapshot {
-    TouchPointSnapshot() = default;
-    TouchPointSnapshot(const TouchEvent& event);
+  TouchPointSnapshot() = default;
+  TouchPointSnapshot(const TouchEvent &event);
 
-    void Dump(std::list<std::pair<int32_t, std::string>>& dumpList, int32_t depth) const;
+  void Dump(std::list<std::pair<int32_t, std::string>> &dumpList,
+            int32_t depth) const;
 
-    int32_t id = -1;
-    OffsetF point;
-    OffsetF screenPoint;
-    TouchType type = TouchType::UNKNOWN;
-    int64_t timestamp = 0;
-    bool isInjected = false;
+  int32_t id = -1;
+  OffsetF point;
+  OffsetF screenPoint;
+  TouchType type = TouchType::UNKNOWN;
+  int64_t timestamp = 0;
+  bool isInjected = false;
 };
 
 struct EventTree {
-    std::list<TouchPointSnapshot> touchPoints;
-    std::list<FrameNodeSnapshot> hitTestTree;
+  std::list<TouchPointSnapshot> touchPoints;
+  std::list<FrameNodeSnapshot> hitTestTree;
 
-    std::map<int32_t, std::list<RefPtr<GestureSnapshot>>> gestureTree;
-    std::map<uint64_t, RefPtr<GestureSnapshot>> gestureMap;
+  std::map<int32_t, std::list<RefPtr<GestureSnapshot>>> gestureTree;
+  std::map<uint64_t, RefPtr<GestureSnapshot>> gestureMap;
 
-    int32_t touchDownCount = 0;
-    std::set<int32_t> downFingerIds_;
+  int32_t touchDownCount = 0;
+  std::set<int32_t> downFingerIds_;
 };
 
 struct EventTreeRecord {
-    void AddTouchPoint(const TouchEvent& event);
+  void AddTouchPoint(const TouchEvent &event);
 
-    void AddFrameNodeSnapshot(FrameNodeSnapshot&& node);
+  void AddFrameNodeSnapshot(FrameNodeSnapshot &&node);
 
-    void AddGestureSnapshot(int32_t finger, RefPtr<GestureSnapshot>&& gesture);
+  void AddGestureSnapshot(int32_t finger, RefPtr<GestureSnapshot> &&gesture);
 
-    void AddGestureProcedure(uint64_t id,
-        const std::string& procedure, const std::string& state, const std::string& disposal, int64_t timestamp = 0);
+  void AddGestureProcedure(uint64_t id, const std::string &procedure,
+                           const std::string &state,
+                           const std::string &disposal, int64_t timestamp = 0);
 
-    void AddGestureProcedure(uint64_t id,
-        const TouchEvent& point, const std::string& state, const std::string& disposal, int64_t timestamp = 0);
+  void AddGestureProcedure(uint64_t id, const TouchEvent &point,
+                           const std::string &state,
+                           const std::string &disposal, int64_t timestamp = 0);
 
-    void Dump(std::list<std::pair<int32_t, std::string>>& dumpList, int32_t depth, int32_t startNumber = 0) const;
+  void Dump(std::list<std::pair<int32_t, std::string>> &dumpList, int32_t depth,
+            int32_t startNumber = 0) const;
 
-    std::list<EventTree> eventTreeList;
+  std::list<EventTree> eventTreeList;
 };
-}
+} // namespace OHOS::Ace::NG
 #endif

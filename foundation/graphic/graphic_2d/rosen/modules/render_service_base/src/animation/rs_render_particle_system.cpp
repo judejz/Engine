@@ -19,86 +19,85 @@
 namespace OHOS {
 namespace Rosen {
 RSRenderParticleSystem::RSRenderParticleSystem(
-    const std::vector<std::shared_ptr<ParticleRenderParams>>& particlesRenderParams)
-    : particlesRenderParams_(particlesRenderParams)
-{
-    CreateEmitter();
+    const std::vector<std::shared_ptr<ParticleRenderParams>>
+        &particlesRenderParams)
+    : particlesRenderParams_(particlesRenderParams) {
+  CreateEmitter();
 }
 
-void RSRenderParticleSystem::CreateEmitter()
-{
-    size_t index = 0;
-    for (size_t iter = 0; iter < particlesRenderParams_.size(); iter++) {
-        auto& particleRenderParams = particlesRenderParams_[iter];
-        if (particleRenderParams != nullptr) {
-            if (particleRenderParams->GetParticleType() == ParticleType::IMAGES) {
-                particleRenderParams->SetImageIndex(index++);
-                auto& image = particleRenderParams->GetParticleImage();
-                imageVector_.push_back(image);
-            }
-            emitters_.push_back(std::make_shared<RSRenderParticleEmitter>(particleRenderParams));
-        }
+void RSRenderParticleSystem::CreateEmitter() {
+  size_t index = 0;
+  for (size_t iter = 0; iter < particlesRenderParams_.size(); iter++) {
+    auto &particleRenderParams = particlesRenderParams_[iter];
+    if (particleRenderParams != nullptr) {
+      if (particleRenderParams->GetParticleType() == ParticleType::IMAGES) {
+        particleRenderParams->SetImageIndex(index++);
+        auto &image = particleRenderParams->GetParticleImage();
+        imageVector_.push_back(image);
+      }
+      emitters_.push_back(
+          std::make_shared<RSRenderParticleEmitter>(particleRenderParams));
     }
+  }
 }
 
-void RSRenderParticleSystem::ClearEmitter()
-{
-    emitters_.clear();
-}
+void RSRenderParticleSystem::ClearEmitter() { emitters_.clear(); }
 
-void RSRenderParticleSystem::Emit(int64_t deltaTime, std::vector<std::shared_ptr<RSRenderParticle>>& activeParticles,
-    std::vector<std::shared_ptr<RSImage>>& imageVector)
-{
-    for (size_t iter = 0; iter < emitters_.size(); iter++) {
-        if (emitters_[iter] != nullptr) {
-            emitters_[iter]->EmitParticle(deltaTime);
-            auto& particles = emitters_[iter]->GetParticles();
-            activeParticles.insert(activeParticles.end(), particles.begin(), particles.end());
-        }
+void RSRenderParticleSystem::Emit(
+    int64_t deltaTime,
+    std::vector<std::shared_ptr<RSRenderParticle>> &activeParticles,
+    std::vector<std::shared_ptr<RSImage>> &imageVector) {
+  for (size_t iter = 0; iter < emitters_.size(); iter++) {
+    if (emitters_[iter] != nullptr) {
+      emitters_[iter]->EmitParticle(deltaTime);
+      auto &particles = emitters_[iter]->GetParticles();
+      activeParticles.insert(activeParticles.end(), particles.begin(),
+                             particles.end());
     }
-    imageVector = imageVector_;
+  }
+  imageVector = imageVector_;
 }
 
 void RSRenderParticleSystem::UpdateParticle(
-    int64_t deltaTime, std::vector<std::shared_ptr<RSRenderParticle>>& activeParticles)
-{
-    if (activeParticles.empty()) {
-        return;
+    int64_t deltaTime,
+    std::vector<std::shared_ptr<RSRenderParticle>> &activeParticles) {
+  if (activeParticles.empty()) {
+    return;
+  }
+  for (auto it = activeParticles.begin(); it != activeParticles.end();) {
+    // std::shared_ptr<RSRenderParticle> particle = *it;
+    if ((*it) == nullptr || !(*it)->IsAlive()) {
+      it = activeParticles.erase(it);
+    } else {
+      Update((*it), particleNoiseFields_, deltaTime);
+      ++it;
     }
-    for (auto it = activeParticles.begin(); it != activeParticles.end();) {
-        // std::shared_ptr<RSRenderParticle> particle = *it;
-        if ((*it) == nullptr || !(*it)->IsAlive()) {
-            it = activeParticles.erase(it);
-        } else {
-            Update((*it), particleNoiseFields_, deltaTime);
-            ++it;
-        }
-    }
+  }
 }
 
-bool RSRenderParticleSystem::IsFinish(const std::vector<std::shared_ptr<RSRenderParticle>>& activeParticles)
-{
-    bool finish = true;
-    if (!activeParticles.empty()) {
-        return false;
+bool RSRenderParticleSystem::IsFinish(
+    const std::vector<std::shared_ptr<RSRenderParticle>> &activeParticles) {
+  bool finish = true;
+  if (!activeParticles.empty()) {
+    return false;
+  }
+  for (size_t iter = 0; iter < emitters_.size(); iter++) {
+    if (emitters_[iter] != nullptr) {
+      finish = finish && emitters_[iter]->IsEmitterFinish();
     }
-    for (size_t iter = 0; iter < emitters_.size(); iter++) {
-        if (emitters_[iter] != nullptr) {
-            finish = finish && emitters_[iter]->IsEmitterFinish();
-        }
-    }
-    return finish;
+  }
+  return finish;
 }
 
 void RSRenderParticleSystem::UpdateEmitter(
-    const std::vector<std::shared_ptr<ParticleRenderParams>>& particlesRenderParams)
-{
-    particlesRenderParams_ = particlesRenderParams;
+    const std::vector<std::shared_ptr<ParticleRenderParams>>
+        &particlesRenderParams) {
+  particlesRenderParams_ = particlesRenderParams;
 }
 
-void RSRenderParticleSystem::UpdateNoiseField(const std::shared_ptr<ParticleNoiseFields>& particleNoiseFields)
-{
-    particleNoiseFields_ = particleNoiseFields;
+void RSRenderParticleSystem::UpdateNoiseField(
+    const std::shared_ptr<ParticleNoiseFields> &particleNoiseFields) {
+  particleNoiseFields_ = particleNoiseFields;
 }
 } // namespace Rosen
 } // namespace OHOS

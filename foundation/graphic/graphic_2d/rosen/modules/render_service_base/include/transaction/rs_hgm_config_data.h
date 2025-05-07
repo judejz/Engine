@@ -16,75 +16,56 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_RS_HGM_CONFIG_DATA_H
 #define ROSEN_RENDER_SERVICE_BASE_RS_HGM_CONFIG_DATA_H
 
-#include <vector>
 #include <parcel.h>
+#include <vector>
 
 #include "common/rs_macros.h"
 
 namespace OHOS {
 namespace Rosen {
 struct AnimDynamicItem {
-    std::string animType = "";
-    std::string animName = "";
-    int32_t minSpeed = 0;
-    int32_t maxSpeed = 0;
-    int32_t preferredFps = 0;
+  std::string animType = "";
+  std::string animName = "";
+  int32_t minSpeed = 0;
+  int32_t maxSpeed = 0;
+  int32_t preferredFps = 0;
 };
 
 class RSB_EXPORT RSHgmConfigData : public Parcelable {
 public:
-    RSHgmConfigData() = default;
-    RSHgmConfigData(RSHgmConfigData&& other) : configData_(std::move(other.configData_)) {}
-    ~RSHgmConfigData() noexcept;
+  RSHgmConfigData() = default;
+  RSHgmConfigData(RSHgmConfigData &&other)
+      : configData_(std::move(other.configData_)) {}
+  ~RSHgmConfigData() noexcept;
 
-    [[nodiscard]] static RSHgmConfigData* Unmarshalling(Parcel& parcel);
-    bool Marshalling(Parcel& parcel) const override;
+  [[nodiscard]] static RSHgmConfigData *Unmarshalling(Parcel &parcel);
+  bool Marshalling(Parcel &parcel) const override;
 
-    void AddAnimDynamicItem(AnimDynamicItem item)
-    {
-        configData_.emplace_back(item);
-    }
+  void AddAnimDynamicItem(AnimDynamicItem item) {
+    configData_.emplace_back(item);
+  }
 
-    const std::vector<AnimDynamicItem>& GetConfigData() const
-    {
-        return configData_;
-    }
+  const std::vector<AnimDynamicItem> &GetConfigData() const {
+    return configData_;
+  }
 
-    float GetPpi() const
-    {
-        return ppi_;
-    }
+  float GetPpi() const { return ppi_; }
 
-    float GetXDpi() const
-    {
-        return xDpi_;
-    }
+  float GetXDpi() const { return xDpi_; }
 
-    float GetYDpi() const
-    {
-        return yDpi_;
-    }
+  float GetYDpi() const { return yDpi_; }
 
-    void SetPpi(float ppi)
-    {
-        ppi_ = ppi;
-    }
+  void SetPpi(float ppi) { ppi_ = ppi; }
 
-    void SetXDpi(float xDpi)
-    {
-        xDpi_ = xDpi;
-    }
+  void SetXDpi(float xDpi) { xDpi_ = xDpi; }
 
-    void SetYDpi(float yDpi)
-    {
-        yDpi_ = yDpi;
-    }
+  void SetYDpi(float yDpi) { yDpi_ = yDpi; }
 
 private:
-    std::vector<AnimDynamicItem> configData_;
-    float ppi_ = 1.0f;
-    float xDpi_ = 1.0f;
-    float yDpi_ = 1.0f;
+  std::vector<AnimDynamicItem> configData_;
+  float ppi_ = 1.0f;
+  float xDpi_ = 1.0f;
+  float yDpi_ = 1.0f;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -20,27 +20,27 @@
 
 namespace OHOS::Ace::NG {
 SecurityUIExtensionProxy::SecurityUIExtensionProxy(
-    const RefPtr<SessionWrapper>& sessionWrapper,
-    const RefPtr<SecurityUIExtensionPattern>& pattern)
-    : sessionWrapper_(sessionWrapper), pattern_(pattern)
-{}
+    const RefPtr<SessionWrapper> &sessionWrapper,
+    const RefPtr<SecurityUIExtensionPattern> &pattern)
+    : sessionWrapper_(sessionWrapper), pattern_(pattern) {}
 
-void SecurityUIExtensionProxy::SendData(const RefPtr<WantParamsWrap>& wantParams)
-{
-    CHECK_NULL_VOID(sessionWrapper_);
-    auto params = DynamicCast<WantParamsWrapOhos>(wantParams)->GetWantParams();
-    sessionWrapper_->SendDataAsync(params);
+void SecurityUIExtensionProxy::SendData(
+    const RefPtr<WantParamsWrap> &wantParams) {
+  CHECK_NULL_VOID(sessionWrapper_);
+  auto params = DynamicCast<WantParamsWrapOhos>(wantParams)->GetWantParams();
+  sessionWrapper_->SendDataAsync(params);
 }
 
-int32_t SecurityUIExtensionProxy::SendDataSync(
-    const RefPtr<WantParamsWrap>& wantParams, AAFwk::WantParams& reWantParams)
-{
-    auto params = DynamicCast<WantParamsWrapOhos>(wantParams)->GetWantParams();
-    return sessionWrapper_ ? sessionWrapper_->SendDataSync(params, reWantParams) : 0;
+int32_t
+SecurityUIExtensionProxy::SendDataSync(const RefPtr<WantParamsWrap> &wantParams,
+                                       AAFwk::WantParams &reWantParams) {
+  auto params = DynamicCast<WantParamsWrapOhos>(wantParams)->GetWantParams();
+  return sessionWrapper_ ? sessionWrapper_->SendDataSync(params, reWantParams)
+                         : 0;
 }
 
-RefPtr<SecurityUIExtensionPattern> SecurityUIExtensionProxy::GetPattern() const
-{
-    return pattern_.Upgrade();
+RefPtr<SecurityUIExtensionPattern>
+SecurityUIExtensionProxy::GetPattern() const {
+  return pattern_.Upgrade();
 }
 } // namespace OHOS::Ace::NG

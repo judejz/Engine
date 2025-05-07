@@ -22,8 +22,9 @@
 namespace OHOS::Ace::NG {
 class NavRouterBridge : public CommonBridge {
 public:
-    static ArkUINativeModuleValue ResetMode(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetMode(ArkUIRuntimeCallInfo* runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetMode(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue SetMode(ArkUIRuntimeCallInfo *runtimeCallInfo);
 };
 } // namespace OHOS::Ace::NG
 

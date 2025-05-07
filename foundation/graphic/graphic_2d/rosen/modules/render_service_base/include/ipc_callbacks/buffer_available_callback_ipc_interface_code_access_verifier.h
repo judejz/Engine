@@ -16,30 +16,33 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_IBUFFER_AVAILABLE_CALLBACK_INTERFACE_CODE_ACCESS_VERIFIER_H
 #define ROSEN_RENDER_SERVICE_BASE_IBUFFER_AVAILABLE_CALLBACK_INTERFACE_CODE_ACCESS_VERIFIER_H
 
-#include "ipc_security/rs_ipc_interface_code_access_verifier_base.h"
 #include "ipc_callbacks/buffer_available_callback_ipc_interface_code.h"
+#include "ipc_security/rs_ipc_interface_code_access_verifier_base.h"
 
 namespace OHOS {
 namespace Rosen {
-class RSIBufferAvailableCallbackInterfaceCodeAccessVerifier : public RSInterfaceCodeAccessVerifierBase {
+class RSIBufferAvailableCallbackInterfaceCodeAccessVerifier
+    : public RSInterfaceCodeAccessVerifierBase {
 public:
-    /*
-     * specify the enum class of the associated interface code (i.e. CodeEnumType) here
-     * note that term **CodeEnumType** should not be changed
-     */
-    using CodeEnumType = RSIBufferAvailableCallbackInterfaceCode;
-    static inline const std::string codeEnumTypeName_{"RSIBufferAvailableCallbackInterfaceCode"};
+  /*
+   * specify the enum class of the associated interface code (i.e. CodeEnumType)
+   * here note that term **CodeEnumType** should not be changed
+   */
+  using CodeEnumType = RSIBufferAvailableCallbackInterfaceCode;
+  static inline const std::string codeEnumTypeName_{
+      "RSIBufferAvailableCallbackInterfaceCode"};
 
-    /* specify constructor and destructor here */
-    RSIBufferAvailableCallbackInterfaceCodeAccessVerifier();
-    ~RSIBufferAvailableCallbackInterfaceCodeAccessVerifier() noexcept override = default;
+  /* specify constructor and destructor here */
+  RSIBufferAvailableCallbackInterfaceCodeAccessVerifier();
+  ~RSIBufferAvailableCallbackInterfaceCodeAccessVerifier() noexcept override =
+      default;
 
 protected:
-    /* specify exclusive verification rules here */
-    bool IsExclusiveVerificationPassed(CodeUnderlyingType code) override;
+  /* specify exclusive verification rules here */
+  bool IsExclusiveVerificationPassed(CodeUnderlyingType code) override;
 
 private:
-    DISALLOW_COPY_AND_MOVE(RSIBufferAvailableCallbackInterfaceCodeAccessVerifier);
+  DISALLOW_COPY_AND_MOVE(RSIBufferAvailableCallbackInterfaceCodeAccessVerifier);
 };
 } // namespace Rosen
 } // namespace OHOS

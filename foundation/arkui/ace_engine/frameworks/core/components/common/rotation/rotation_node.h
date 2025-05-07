@@ -22,15 +22,15 @@
 namespace OHOS::Ace {
 
 class RotationNode : public virtual AceType {
-    DECLARE_ACE_TYPE(RotationNode, AceType);
+  DECLARE_ACE_TYPE(RotationNode, AceType);
 
 public:
-    ~RotationNode() override = default;
+  ~RotationNode() override = default;
 
-    virtual bool OnRotation(const RotationEvent& event) = 0;
+  virtual bool OnRotation(const RotationEvent &event) = 0;
 
 protected:
-    RotationNode() = default;
+  RotationNode() = default;
 };
 
 } // namespace OHOS::Ace

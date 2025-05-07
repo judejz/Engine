@@ -27,16 +27,14 @@
 namespace OHOS::Ace::Framework {
 
 class JsOnSizeChangeFunction : public JsFunction {
-    DECLARE_ACE_TYPE(JsOnSizeChangeFunction, JsFunction)
+  DECLARE_ACE_TYPE(JsOnSizeChangeFunction, JsFunction)
 
 public:
-    explicit JsOnSizeChangeFunction(const JSRef<JSFunc>& jsFunction) : JsFunction(jsFunction) {}
-    ~JsOnSizeChangeFunction() override = default;
-    void Execute() override
-    {
-        ExecuteJS();
-    }
-    void Execute(const NG::RectF& oldRect, const NG::RectF& rect);
+  explicit JsOnSizeChangeFunction(const JSRef<JSFunc> &jsFunction)
+      : JsFunction(jsFunction) {}
+  ~JsOnSizeChangeFunction() override = default;
+  void Execute() override { ExecuteJS(); }
+  void Execute(const NG::RectF &oldRect, const NG::RectF &rect);
 };
 
 } // namespace OHOS::Ace::Framework

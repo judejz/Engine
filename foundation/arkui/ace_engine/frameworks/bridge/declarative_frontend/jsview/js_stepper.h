@@ -23,14 +23,14 @@ namespace OHOS::Ace::Framework {
 
 class JSStepper : public JSContainerBase {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
 
-    static void OnFinish(const JSCallbackInfo& info);
-    static void OnSkip(const JSCallbackInfo& info);
-    static void OnChange(const JSCallbackInfo& info);
-    static void OnNext(const JSCallbackInfo& info);
-    static void OnPrevious(const JSCallbackInfo& info);
+  static void OnFinish(const JSCallbackInfo &info);
+  static void OnSkip(const JSCallbackInfo &info);
+  static void OnChange(const JSCallbackInfo &info);
+  static void OnNext(const JSCallbackInfo &info);
+  static void OnPrevious(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

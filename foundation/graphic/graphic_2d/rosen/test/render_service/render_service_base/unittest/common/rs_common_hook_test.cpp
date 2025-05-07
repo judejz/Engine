@@ -22,10 +22,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RsCommonHookTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RsCommonHookTest::SetUpTestCase() {}
@@ -39,10 +39,10 @@ void RsCommonHookTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issuesIA96Q3
  */
-HWTEST_F(RsCommonHookTest, RegisterStartNewAnimationListenerTest, TestSize.Level1)
-{
-    auto callback = []() {};
-    RsCommonHook::Instance().RegisterStartNewAnimationListener(callback);
+HWTEST_F(RsCommonHookTest, RegisterStartNewAnimationListenerTest,
+         TestSize.Level1) {
+  auto callback = []() {};
+  RsCommonHook::Instance().RegisterStartNewAnimationListener(callback);
 }
 
 /**
@@ -51,11 +51,10 @@ HWTEST_F(RsCommonHookTest, RegisterStartNewAnimationListenerTest, TestSize.Level
  * @tc.type:FUNC
  * @tc.require: issuesIA96Q3
  */
-HWTEST_F(RsCommonHookTest, OnStartNewAnimationTest1, TestSize.Level1)
-{
-    auto callback = []() {};
-    RsCommonHook::Instance().RegisterStartNewAnimationListener(callback);
-    RsCommonHook::Instance().OnStartNewAnimation();
+HWTEST_F(RsCommonHookTest, OnStartNewAnimationTest1, TestSize.Level1) {
+  auto callback = []() {};
+  RsCommonHook::Instance().RegisterStartNewAnimationListener(callback);
+  RsCommonHook::Instance().OnStartNewAnimation();
 }
 
 /**
@@ -64,9 +63,8 @@ HWTEST_F(RsCommonHookTest, OnStartNewAnimationTest1, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issuesIA96Q3
  */
-HWTEST_F(RsCommonHookTest, OnStartNewAnimationTest2, TestSize.Level1)
-{
-    RsCommonHook::Instance().RegisterStartNewAnimationListener(nullptr);
-    RsCommonHook::Instance().OnStartNewAnimation();
+HWTEST_F(RsCommonHookTest, OnStartNewAnimationTest2, TestSize.Level1) {
+  RsCommonHook::Instance().RegisterStartNewAnimationListener(nullptr);
+  RsCommonHook::Instance().OnStartNewAnimation();
 }
 } // namespace OHOS::Rosen

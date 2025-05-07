@@ -32,7 +32,8 @@ std::map<int32_t, int32_t> g_errNumMap = {
     {NETMANAGER_ERR_STRING_EMPTY, NETMANAGER_ERR_INTERNAL},
     {NETMANAGER_ERR_LOCAL_PTR_NULL, NETMANAGER_ERR_INTERNAL},
     {NETMANAGER_ERR_DESCRIPTOR_MISMATCH, NETMANAGER_ERR_OPERATION_FAILED},
-    {NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL, NETMANAGER_ERR_OPERATION_FAILED},
+    {NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL,
+     NETMANAGER_ERR_OPERATION_FAILED},
     {NETMANAGER_ERR_WRITE_DATA_FAIL, NETMANAGER_ERR_OPERATION_FAILED},
     {NETMANAGER_ERR_WRITE_REPLY_FAIL, NETMANAGER_ERR_OPERATION_FAILED},
     {NETMANAGER_ERR_READ_DATA_FAIL, NETMANAGER_ERR_OPERATION_FAILED},
@@ -49,13 +50,16 @@ std::map<int32_t, int32_t> g_errNumMap = {
     {NETMANAGER_EXT_ERR_STRING_EMPTY, NETMANAGER_EXT_ERR_INTERNAL},
     {NETMANAGER_EXT_ERR_LOCAL_PTR_NULL, NETMANAGER_EXT_ERR_INTERNAL},
     {IPC_PROXY_ERR, NETMANAGER_EXT_ERR_OPERATION_FAILED},
-    {NETMANAGER_EXT_ERR_DESCRIPTOR_MISMATCH, NETMANAGER_EXT_ERR_OPERATION_FAILED},
-    {NETMANAGER_EXT_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL, NETMANAGER_EXT_ERR_OPERATION_FAILED},
+    {NETMANAGER_EXT_ERR_DESCRIPTOR_MISMATCH,
+     NETMANAGER_EXT_ERR_OPERATION_FAILED},
+    {NETMANAGER_EXT_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL,
+     NETMANAGER_EXT_ERR_OPERATION_FAILED},
     {NETMANAGER_EXT_ERR_WRITE_DATA_FAIL, NETMANAGER_EXT_ERR_OPERATION_FAILED},
     {NETMANAGER_EXT_ERR_WRITE_REPLY_FAIL, NETMANAGER_EXT_ERR_OPERATION_FAILED},
     {NETMANAGER_EXT_ERR_READ_DATA_FAIL, NETMANAGER_EXT_ERR_OPERATION_FAILED},
     {NETMANAGER_EXT_ERR_READ_REPLY_FAIL, NETMANAGER_EXT_ERR_OPERATION_FAILED},
-    {NETMANAGER_EXT_ERR_IPC_CONNECT_STUB_FAIL, NETMANAGER_EXT_ERR_OPERATION_FAILED},
+    {NETMANAGER_EXT_ERR_IPC_CONNECT_STUB_FAIL,
+     NETMANAGER_EXT_ERR_OPERATION_FAILED},
     {NETMANAGER_EXT_ERR_GET_PROXY_FAIL, NETMANAGER_EXT_ERR_OPERATION_FAILED},
 };
 std::map<int32_t, const char *> g_errStringMap = {
@@ -66,7 +70,8 @@ std::map<int32_t, const char *> g_errStringMap = {
     {NETMANAGER_ERR_PARAMETER_ERROR, "Parameter error"},
     {NETMANAGER_ERR_CAPABILITY_NOT_SUPPORTED, "Capability not supported"},
     {NETMANAGER_ERR_INVALID_PARAMETER, "Invalid parameter value"},
-    {NETMANAGER_ERR_OPERATION_FAILED, "Operation failed. Cannot connect to service"},
+    {NETMANAGER_ERR_OPERATION_FAILED,
+     "Operation failed. Cannot connect to service"},
     {NETMANAGER_ERR_INTERNAL, "System internal error"},
     /* Net ext common error */
     {NETMANAGER_EXT_SUCCESS, "successful"},
@@ -75,7 +80,8 @@ std::map<int32_t, const char *> g_errStringMap = {
     {NETMANAGER_EXT_ERR_PARAMETER_ERROR, "Parameter error"},
     {NETMANAGER_EXT_ERR_CAPABILITY_NOT_SUPPORTED, "Capability not supported"},
     {NETMANAGER_EXT_ERR_INVALID_PARAMETER, "Invalid parameter value"},
-    {NETMANAGER_EXT_ERR_OPERATION_FAILED, "Operation failed. Cannot connect to service"},
+    {NETMANAGER_EXT_ERR_OPERATION_FAILED,
+     "Operation failed. Cannot connect to service"},
     {NETMANAGER_EXT_ERR_INTERNAL, "System internal error"},
     /* Net Policy Manager */
     {POLICY_ERR_INVALID_UID, "Invalid uid value"},
@@ -84,15 +90,21 @@ std::map<int32_t, const char *> g_errStringMap = {
     {POLICY_ERR_QUOTA_POLICY_NOT_EXIST, "Quota policy not exist"},
     /* Net Ethernet Manager */
     {ETHERNET_ERR_INIT_FAIL, "Failed to initialize the Ethernet"},
-    {ETHERNET_ERR_EMPTY_CONFIGURATION, "The Ethernet configuration file is empty"},
+    {ETHERNET_ERR_EMPTY_CONFIGURATION,
+     "The Ethernet configuration file is empty"},
     {ETHERNET_ERR_DUMP, "Ethernet DUMP error"},
-    {ETHERNET_ERR_DEVICE_CONFIGURATION_INVALID, "Invalid Ethernet configuration file"},
-    {ETHERNET_ERR_DEVICE_INFORMATION_NOT_EXIST, "The device information does not exist"},
+    {ETHERNET_ERR_DEVICE_CONFIGURATION_INVALID,
+     "Invalid Ethernet configuration file"},
+    {ETHERNET_ERR_DEVICE_INFORMATION_NOT_EXIST,
+     "The device information does not exist"},
     {ETHERNET_ERR_DEVICE_NOT_LINK, "The Ethernet device is not connected"},
     {ETHERNET_ERR_USER_CONIFGURATION_WRITE_FAIL,
-     "Description Failed to write user configuration information on the Ethernet"},
-    {ETHERNET_ERR_USER_CONIFGURATION_CLEAR_FAIL, "The Ethernet failed to clear user configuration information"},
-    {ETHERNET_ERR_CONVERT_CONFIGURATINO_FAIL, "The static configuration of Ethernet conversion failed"},
+     "Description Failed to write user configuration information on the "
+     "Ethernet"},
+    {ETHERNET_ERR_USER_CONIFGURATION_CLEAR_FAIL,
+     "The Ethernet failed to clear user configuration information"},
+    {ETHERNET_ERR_CONVERT_CONFIGURATINO_FAIL,
+     "The static configuration of Ethernet conversion failed"},
     /* Net Share Manager */
     {NETWORKSHARE_ERROR_UNKNOWN_TYPE, "Sharing iface type is unkonwn"},
     {NETWORKSHARE_ERROR_UNKNOWN_IFACE, "Try to share an unknown iface"},
@@ -101,11 +113,14 @@ std::map<int32_t, const char *> g_errStringMap = {
     {NETWORKSHARE_ERROR_BT_SHARING, "Bluetooth sharing failed"},
     {NETWORKSHARE_ERROR_USB_SHARING, "Usb sharing failed"},
     {NETWORKSHARE_ERROR_SHARING_IFACE_ERROR, "Sharing iface failed"},
-    {NETWORKSHARE_ERROR_ENABLE_FORWARDING_ERROR, "Network share enable forwarding error"},
+    {NETWORKSHARE_ERROR_ENABLE_FORWARDING_ERROR,
+     "Network share enable forwarding error"},
     {NETWORKSHARE_ERROR_INTERNAL_ERROR, "Network share internal error"},
-    {NETWORKSHARE_ERROR_IFACE_CFG_ERROR, "Network card configuration doesnot exist"},
+    {NETWORKSHARE_ERROR_IFACE_CFG_ERROR,
+     "Network card configuration doesnot exist"},
     {NETWORKSHARE_ERROR_DHCPSERVER_ERROR, "DHCP server failed"},
-    {NETWORKSHARE_ERROR_ISSHARING_CALLBACK_ERROR, "Issharing callback doesnot exist"},
+    {NETWORKSHARE_ERROR_ISSHARING_CALLBACK_ERROR,
+     "Issharing callback doesnot exist"},
     /* Net Stats Manager */
     {STATS_DUMP_MESSAGE_FAIL, "Dump message failed"},
     {STATS_REMOVE_FILE_FAIL, "Remove file failed "},
@@ -120,7 +135,8 @@ std::map<int32_t, const char *> g_errStringMap = {
     {STATS_ERR_GET_IFACE_NAME_FAILED, "Get iface name failed"},
     {STATS_ERR_CLEAR_STATS_DATA_FAIL, "Clear stats data failed"},
     {STATS_ERR_CREATE_TABLE_FAIL, "Create stats table failed"},
-    {STATS_ERR_DATABASE_RECV_NO_DATA, "The data got from database doesnot exist"},
+    {STATS_ERR_DATABASE_RECV_NO_DATA,
+     "The data got from database doesnot exist"},
     {STATS_ERR_WRITE_DATA_FAIL, "Write data into database failed"},
     {STATS_ERR_READ_DATA_FAIL, "Read data from database failed"},
     /* Net connection Manager */
@@ -136,15 +152,19 @@ std::map<int32_t, const char *> g_errStringMap = {
     {NET_CONN_ERR_HTTP_PROXY_INVALID, "the http proxy is invalid"},
     {NET_CONN_ERR_NO_HTTP_PROXY, "the httpProxy in service doesnot exist"},
     {NET_CONN_ERR_INVALID_NETWORK, "the network doesnot exist"},
-    {NET_CONN_ERR_SERVICE_REQUEST_CONNECT_FAIL, "the service request connection failed "},
-    {NET_CONN_ERR_SERVICE_UPDATE_NET_LINK_INFO_FAIL, "the service update net link infomation failed"},
+    {NET_CONN_ERR_SERVICE_REQUEST_CONNECT_FAIL,
+     "the service request connection failed "},
+    {NET_CONN_ERR_SERVICE_UPDATE_NET_LINK_INFO_FAIL,
+     "the service update net link infomation failed"},
     {NET_CONN_ERR_NO_SUPPLIER, "supplier doesn't exist"},
     {NET_CONN_ERR_NET_MONITOR_OPT_FAILED, "net monitor failed"},
     {NET_CONN_ERR_SERVICE_NO_REQUEST, "no service request"},
     {NET_CONN_ERR_NO_ADDRESS, "address list doesnot exist"},
-    {NET_CONN_ERR_NET_NOT_FIND_BESTNETWORK_FOR_REQUEST, "the bestnetwork request was not found"},
+    {NET_CONN_ERR_NET_NOT_FIND_BESTNETWORK_FOR_REQUEST,
+     "the bestnetwork request was not found"},
     {NET_CONN_ERR_NET_NO_RESTRICT_BACKGROUND, "no restrict background "},
-    {NET_CONN_ERR_NET_OVER_MAX_REQUEST_NUM, "the number of requests exceeded the maximum"},
+    {NET_CONN_ERR_NET_OVER_MAX_REQUEST_NUM,
+     "the number of requests exceeded the maximum"},
     {NET_CONN_ERR_CREATE_DUMP_FAILED, "create dump failed"},
     /* Net mDNS Manager */
     {NET_MDNS_ERR_UNKNOWN, "Unknown error"},
@@ -158,34 +178,40 @@ std::map<int32_t, const char *> g_errStringMap = {
     {NET_MDNS_ERR_SERVICE_INSTANCE_NOT_FOUND, "Service instance not found"},
     {NET_MDNS_ERR_SEND, "Send packet failed"},
     /* Net vpn Manager */
-    {NETWORKVPN_ERROR_REFUSE_CREATE_VPN, "VPN creation denied, please check the user type"},
-    {NETWORKVPN_ERROR_VPN_EXIST, "VPN exist already, please execute destroy first"},
+    {NETWORKVPN_ERROR_REFUSE_CREATE_VPN,
+     "VPN creation denied, please check the user type"},
+    {NETWORKVPN_ERROR_VPN_EXIST,
+     "VPN exist already, please execute destroy first"},
     {NETWORKVPN_ERROR_INVALID_FD, "Invalid socket file discriptor"},
 #ifdef FEATURE_NET_FIREWALL_ENABLE
     /* Net firewall Manager */
     {FIREWALL_ERR_NO_USER, "The specified user does not exist"},
-    {FIREWALL_ERR_EXCEED_MAX_RULE, "The number of firewall rules exceeds the maximum"},
-    {FIREWALL_ERR_EXCEED_MAX_IP, "The number of IP address rules in the firewall rule exceeds the maximum"},
-    {FIREWALL_ERR_EXCEED_MAX_PORT, "The number of port rules in the firewall rule exceeds the maximum"},
-    {FIREWALL_ERR_EXCEED_MAX_DOMAIN, "The number of domain rules in the firewall rule exceeds the maximum"},
-    {FIREWALL_ERR_EXCEED_ALL_MAX_DOMAIN, "The number of domain rules exceeds the maximum"},
+    {FIREWALL_ERR_EXCEED_MAX_RULE,
+     "The number of firewall rules exceeds the maximum"},
+    {FIREWALL_ERR_EXCEED_MAX_IP,
+     "The number of IP address rules in the firewall rule exceeds the maximum"},
+    {FIREWALL_ERR_EXCEED_MAX_PORT,
+     "The number of port rules in the firewall rule exceeds the maximum"},
+    {FIREWALL_ERR_EXCEED_MAX_DOMAIN,
+     "The number of domain rules in the firewall rule exceeds the maximum"},
+    {FIREWALL_ERR_EXCEED_ALL_MAX_DOMAIN,
+     "The number of domain rules exceeds the maximum"},
     {FIREWALL_ERR_NO_RULE, "The specified rule does not exist"},
     {FIREWALL_ERR_DNS_RULE_DUPLICATION, "The dns rule is duplication"},
 #endif
 };
 } // namespace
-std::string NetBaseErrorCodeConvertor::ConvertErrorCode(int32_t &errorCode)
-{
-    std::string errmsg;
-    if (errorCode > ERROR_DIVISOR || errorCode == IPC_PROXY_ERR) {
-        if (g_errNumMap.find(errorCode) != g_errNumMap.end()) {
-            errorCode = g_errNumMap.at(errorCode);
-        }
+std::string NetBaseErrorCodeConvertor::ConvertErrorCode(int32_t &errorCode) {
+  std::string errmsg;
+  if (errorCode > ERROR_DIVISOR || errorCode == IPC_PROXY_ERR) {
+    if (g_errNumMap.find(errorCode) != g_errNumMap.end()) {
+      errorCode = g_errNumMap.at(errorCode);
     }
-    if (g_errStringMap.find(errorCode) != g_errStringMap.end()) {
-        errmsg = g_errStringMap.at(errorCode);
-    }
-    return errmsg;
+  }
+  if (g_errStringMap.find(errorCode) != g_errStringMap.end()) {
+    errmsg = g_errStringMap.at(errorCode);
+  }
+  return errmsg;
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

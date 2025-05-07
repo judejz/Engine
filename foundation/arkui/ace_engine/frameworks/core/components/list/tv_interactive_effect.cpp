@@ -17,34 +17,36 @@
 
 namespace OHOS::Ace {
 
-void TVInteractiveEffect::BuildStateAnimation()
-{
-    if (!theme_) {
-        LOGE("theme is invalid, stop build animation");
-        return;
-    }
+void TVInteractiveEffect::BuildStateAnimation() {
+  if (!theme_) {
+    LOGE("theme is invalid, stop build animation");
+    return;
+  }
 
-    auto scaleFrameStart = AceType::MakeRefPtr<Keyframe<double>>(ANIMATION_ZERO_TIME, scaleBegin_);
-    auto scaleFrameEnd = AceType::MakeRefPtr<Keyframe<double>>(ANIMATION_END_TIME, scaleEnd_);
-    scaleFrameEnd->SetCurve(Curves::FRICTION);
+  auto scaleFrameStart =
+      AceType::MakeRefPtr<Keyframe<double>>(ANIMATION_ZERO_TIME, scaleBegin_);
+  auto scaleFrameEnd =
+      AceType::MakeRefPtr<Keyframe<double>>(ANIMATION_END_TIME, scaleEnd_);
+  scaleFrameEnd->SetCurve(Curves::FRICTION);
 
-    auto scaleAnimation = AceType::MakeRefPtr<KeyframeAnimation<double>>();
-    scaleAnimation->AddKeyframe(scaleFrameStart);
-    scaleAnimation->AddKeyframe(scaleFrameEnd);
-    scaleAnimation->AddListener([weakEffect = AceType::WeakClaim(this)](double value) {
+  auto scaleAnimation = AceType::MakeRefPtr<KeyframeAnimation<double>>();
+  scaleAnimation->AddKeyframe(scaleFrameStart);
+  scaleAnimation->AddKeyframe(scaleFrameEnd);
+  scaleAnimation->AddListener(
+      [weakEffect = AceType::WeakClaim(this)](double value) {
         auto effect = weakEffect.Upgrade();
         if (effect) {
-            effect->SetScale(value);
-            effect->MarkItemRender();
+          effect->SetScale(value);
+          effect->MarkItemRender();
         }
-    });
+      });
 
-    if (controller_) {
-        controller_->ClearInterpolators();
-        controller_->AddInterpolator(scaleAnimation);
-        controller_->SetDuration(focusDuration_);
-        controller_->Play();
-    }
+  if (controller_) {
+    controller_->ClearInterpolators();
+    controller_->AddInterpolator(scaleAnimation);
+    controller_->SetDuration(focusDuration_);
+    controller_->Play();
+  }
 }
 
 } // namespace OHOS::Ace

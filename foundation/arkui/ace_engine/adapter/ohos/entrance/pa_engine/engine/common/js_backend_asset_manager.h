@@ -20,23 +20,27 @@
 
 namespace OHOS::Ace {
 class JsBackendAssetManager : public AceType {
-    DECLARE_ACE_TYPE(JsBackendAssetManager, AceType);
-public:
-    explicit JsBackendAssetManager(const RefPtr<AssetManager>& assetManager) : assetManager_(assetManager) {}
-    ~JsBackendAssetManager() override = default;
+  DECLARE_ACE_TYPE(JsBackendAssetManager, AceType);
 
-    std::string GetAssetPath(const std::string& url);
-    bool GetAssetContent(const std::string& url, std::string& content);
-    bool GetAssetContent(const std::string& url, std::vector<uint8_t>& content);
-    bool GetResourceData(const std::string& fileUri, std::vector<uint8_t>& content, std::string& ami);
-    std::vector<std::string> GetLibPath() const;
-    std::string GetAppLibPathKey() const;
+public:
+  explicit JsBackendAssetManager(const RefPtr<AssetManager> &assetManager)
+      : assetManager_(assetManager) {}
+  ~JsBackendAssetManager() override = default;
+
+  std::string GetAssetPath(const std::string &url);
+  bool GetAssetContent(const std::string &url, std::string &content);
+  bool GetAssetContent(const std::string &url, std::vector<uint8_t> &content);
+  bool GetResourceData(const std::string &fileUri,
+                       std::vector<uint8_t> &content, std::string &ami);
+  std::vector<std::string> GetLibPath() const;
+  std::string GetAppLibPathKey() const;
 
 private:
-    bool ParseFileUri(const std::string& fileUri, std::string& assetsFilePath);
-    bool ParseWorkerUri(const std::string& fileUri, std::string& assetsFilePath);
-    void GetFileInfo(const std::string& fileUri, std::string& fileName, std::string& filePath);
-    RefPtr<AssetManager> assetManager_ = nullptr;
+  bool ParseFileUri(const std::string &fileUri, std::string &assetsFilePath);
+  bool ParseWorkerUri(const std::string &fileUri, std::string &assetsFilePath);
+  void GetFileInfo(const std::string &fileUri, std::string &fileName,
+                   std::string &filePath);
+  RefPtr<AssetManager> assetManager_ = nullptr;
 };
 } // namespace OHOS::Ace
 

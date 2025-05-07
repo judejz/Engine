@@ -19,16 +19,15 @@
 
 namespace OHOS::Ace::Platform {
 
-void FontPlatformImpl::GetSystemFontList(std::vector<std::string>& fontList)
-{
-    SystemFontManager systemFontManager;
-    systemFontManager.GetSystemFontList(fontList);
+void FontPlatformImpl::GetSystemFontList(std::vector<std::string> &fontList) {
+  SystemFontManager systemFontManager;
+  systemFontManager.GetSystemFontList(fontList);
 }
 
-bool FontPlatformImpl::GetSystemFont(const std::string& fontName, FontInfo& fontInfo)
-{
-    SystemFontManager systemFontManager;
-    return systemFontManager.GetSystemFont(fontName, fontInfo);
+bool FontPlatformImpl::GetSystemFont(const std::string &fontName,
+                                     FontInfo &fontInfo) {
+  SystemFontManager systemFontManager;
+  return systemFontManager.GetSystemFont(fontName, fontInfo);
 }
 
 } // namespace OHOS::Ace::Platform

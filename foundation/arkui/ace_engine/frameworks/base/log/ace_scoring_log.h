@@ -22,29 +22,31 @@
 #include "base/utils/noncopyable.h"
 
 #define ACE_SCORING_EVENT(event) AceScoringLog AceScoringLog(event)
-#define ACE_SCORING_COMPONENT(page, component, proc) AceScoringLog AceScoringLog(page, component, proc)
+#define ACE_SCORING_COMPONENT(page, component, proc)                           \
+  AceScoringLog AceScoringLog(page, component, proc)
 
 namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT AceScoringLog final {
 public:
-    explicit AceScoringLog(const std::string& eventName);
-    AceScoringLog(const std::string& pageName, const std::string& componentType, const std::string& procType);
+  explicit AceScoringLog(const std::string &eventName);
+  AceScoringLog(const std::string &pageName, const std::string &componentType,
+                const std::string &procType);
 
-    ~AceScoringLog();
+  ~AceScoringLog();
 
 private:
-    AceScoringLog() = default;
+  AceScoringLog() = default;
 
-    void Init();
+  void Init();
 
-    uint64_t startTime_ = 0;
-    uint64_t endTime_ = 0;
-    std::string logInfo_;
-    static std::string procName_;
-    static bool isDebuggingEnabled_;
+  uint64_t startTime_ = 0;
+  uint64_t endTime_ = 0;
+  std::string logInfo_;
+  static std::string procName_;
+  static bool isDebuggingEnabled_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(AceScoringLog);
+  ACE_DISALLOW_COPY_AND_MOVE(AceScoringLog);
 };
 
 } // namespace OHOS::Ace

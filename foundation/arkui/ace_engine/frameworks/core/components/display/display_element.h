@@ -21,14 +21,14 @@
 namespace OHOS::Ace {
 
 class DisplayElement : public SoleChildElement {
-    DECLARE_ACE_TYPE(DisplayElement, SoleChildElement);
+  DECLARE_ACE_TYPE(DisplayElement, SoleChildElement);
 
 public:
-    DisplayElement() = default;
-    ~DisplayElement() override = default;
+  DisplayElement() = default;
+  ~DisplayElement() override = default;
 
-    void Update() override;
-    void PerformBuild() override;
+  void Update() override;
+  void PerformBuild() override;
 };
 
 } // namespace OHOS::Ace

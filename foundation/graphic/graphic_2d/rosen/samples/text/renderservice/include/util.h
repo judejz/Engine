@@ -22,9 +22,10 @@
 #include <hilog/log.h>
 
 namespace OHOS {
-#define LOG(fmt, ...) ::OHOS::HiviewDFX::HiLog::Info(             \
-    ::OHOS::HiviewDFX::HiLogLabel {LOG_CORE, 0, "RenderService"}, \
-    "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+#define LOG(fmt, ...)                                                          \
+  ::OHOS::HiviewDFX::HiLog::Info(                                              \
+      ::OHOS::HiviewDFX::HiLogLabel{LOG_CORE, 0, "RenderService"},             \
+      "%{public}s: " fmt, __func__, ##__VA_ARGS__)
 
 int64_t GetNowTime();
 void PostTask(std::function<void()> func, uint32_t delayTime = 0);

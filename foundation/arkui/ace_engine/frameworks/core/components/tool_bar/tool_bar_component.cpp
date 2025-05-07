@@ -21,14 +21,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> ToolBarComponent::CreateRenderNode()
-{
-    return RenderToolBar::Create();
+RefPtr<RenderNode> ToolBarComponent::CreateRenderNode() {
+  return RenderToolBar::Create();
 }
 
-RefPtr<Element> ToolBarComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<ToolBarElement>();
+RefPtr<Element> ToolBarComponent::CreateElement() {
+  return AceType::MakeRefPtr<ToolBarElement>();
 }
 
 } // namespace OHOS::Ace

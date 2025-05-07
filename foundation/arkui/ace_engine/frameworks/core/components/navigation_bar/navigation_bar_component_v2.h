@@ -26,54 +26,58 @@ namespace OHOS::Ace {
 
 class NavigationBarBuilder : public NavigationBarComponentBase {
 public:
-    NavigationBarBuilder(const RefPtr<NavigationDeclaration>& declaration, ComposeId id, TextDirection direction)
-        : declaration_(declaration), theme_(AceType::MakeRefPtr<ThemeManagerImpl>()->GetTheme<NavigationBarTheme>()),
-          id_(id), direction_(direction), menuZoneSize_(theme_->GetMenuZoneSize()),
-          menuIconSize_(theme_->GetMenuIconSize())
-    {}
-    ~NavigationBarBuilder() override = default;
+  NavigationBarBuilder(const RefPtr<NavigationDeclaration> &declaration,
+                       ComposeId id, TextDirection direction)
+      : declaration_(declaration),
+        theme_(AceType::MakeRefPtr<ThemeManagerImpl>()
+                   ->GetTheme<NavigationBarTheme>()),
+        id_(id), direction_(direction),
+        menuZoneSize_(theme_->GetMenuZoneSize()),
+        menuIconSize_(theme_->GetMenuIconSize()) {}
+  ~NavigationBarBuilder() override = default;
 
-    RefPtr<Component> Build(const WeakPtr<PipelineContext>& context, int32_t menuCount)
-    {
-        context_ = context;
-        menuCount_ = menuCount;
-        RefPtr<Component> navigationBar;
-        if (declaration_->titleMode == NavigationTitleMode::MINI) {
-            navigationBar = BuildMiniLayer();
-        } else if (declaration_->titleMode == NavigationTitleMode::FULL) {
-            navigationBar = BuildFullLayer();
-        } else if (declaration_->titleMode == NavigationTitleMode::FREE) {
-            navigationBar = BuildFreeModeBar();
-        } else {
-            LOGE("unknown navigation title mode");
-        }
-        return navigationBar;
+  RefPtr<Component> Build(const WeakPtr<PipelineContext> &context,
+                          int32_t menuCount) {
+    context_ = context;
+    menuCount_ = menuCount;
+    RefPtr<Component> navigationBar;
+    if (declaration_->titleMode == NavigationTitleMode::MINI) {
+      navigationBar = BuildMiniLayer();
+    } else if (declaration_->titleMode == NavigationTitleMode::FULL) {
+      navigationBar = BuildFullLayer();
+    } else if (declaration_->titleMode == NavigationTitleMode::FREE) {
+      navigationBar = BuildFreeModeBar();
+    } else {
+      LOGE("unknown navigation title mode");
     }
+    return navigationBar;
+  }
 
 private:
-    RefPtr<Component> BuildMiniLayer();
-    RefPtr<Component> BuildFullLayer();
-    RefPtr<Component> BuildFreeModeBar();
-    RefPtr<Component> BuildTitle();
-    bool AddMenu(const RefPtr<ComponentGroup>& container);
-    RefPtr<Component> BuildAnimationContainer(
-        const RefPtr<Component>& content, const Dimension& height, const Edge& edge);
-    void BindMoreButtonClickEvent();
-    void AddOption(const RefPtr<ToolBarItem>& menuItem);
+  RefPtr<Component> BuildMiniLayer();
+  RefPtr<Component> BuildFullLayer();
+  RefPtr<Component> BuildFreeModeBar();
+  RefPtr<Component> BuildTitle();
+  bool AddMenu(const RefPtr<ComponentGroup> &container);
+  RefPtr<Component> BuildAnimationContainer(const RefPtr<Component> &content,
+                                            const Dimension &height,
+                                            const Edge &edge);
+  void BindMoreButtonClickEvent();
+  void AddOption(const RefPtr<ToolBarItem> &menuItem);
 
-    RefPtr<NavigationDeclaration> declaration_;
-    RefPtr<NavigationBarTheme> theme_;
-    ComposeId id_;
-    TextDirection direction_ = TextDirection::LTR;
-    Dimension menuZoneSize_;
-    Dimension menuIconSize_;
+  RefPtr<NavigationDeclaration> declaration_;
+  RefPtr<NavigationBarTheme> theme_;
+  ComposeId id_;
+  TextDirection direction_ = TextDirection::LTR;
+  Dimension menuZoneSize_;
+  Dimension menuIconSize_;
 
-    RefPtr<ComposedComponent> titleComposed_;
-    RefPtr<ComposedComponent> subTitleComposed_;
-    RefPtr<ButtonComponent> moreButton_;
-    RefPtr<MenuComponent> menu_;
-    EventMarker backClickMarker_;
-    int32_t menuCount_ = 0;
+  RefPtr<ComposedComponent> titleComposed_;
+  RefPtr<ComposedComponent> subTitleComposed_;
+  RefPtr<ButtonComponent> moreButton_;
+  RefPtr<MenuComponent> menu_;
+  EventMarker backClickMarker_;
+  int32_t menuCount_ = 0;
 };
 } // namespace OHOS::Ace
 

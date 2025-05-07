@@ -27,304 +27,211 @@
 
 namespace OHOS::Ace {
 
-using RefreshAnimationCallback = std::function<void(const TweenOption&, bool)>;
+using RefreshAnimationCallback = std::function<void(const TweenOption &, bool)>;
 
 class ACE_EXPORT SelectPopupComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(SelectPopupComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(SelectPopupComponent, SoleChildComponent);
 
 public:
-    SelectPopupComponent();
-    ~SelectPopupComponent() override = default;
+  SelectPopupComponent();
+  ~SelectPopupComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    void InitTheme(const RefPtr<ThemeManager>& themeManager);
+  void InitTheme(const RefPtr<ThemeManager> &themeManager);
 
-    std::size_t GetOptionSize() const
-    {
-        return optionSize_;
+  std::size_t GetOptionSize() const { return optionSize_; }
+
+  void SetOptionSize(std::size_t optionSize) { optionSize_ = optionSize; }
+
+  void GetPopupLayout(Offset &leftTop, Offset &rightBottom) const {
+    leftTop = selectLeftTop_;
+    rightBottom = selectRightBottom_;
+  }
+
+  const Dimension &GetPopupRRectSize() const {
+    return theme_->GetPopupRRectSize();
+  }
+
+  const Dimension &GetNormalPadding() const {
+    return theme_->GetNormalPadding();
+  }
+
+  const Dimension &GetPopupMinWidth() const {
+    return theme_->GetPopupMinWidth();
+  }
+
+  const Dimension &GetBorderWidth() const {
+    return theme_->GetPopupBorderWidth();
+  }
+
+  const Dimension &GetShadowWidth() const {
+    return theme_->GetPopupShadowWidth();
+  }
+
+  std::size_t GetSelectOptionCount() const { return options_.size(); }
+
+  RefPtr<OptionComponent> GetSelectOption(std::size_t index) const;
+
+  std::vector<RefPtr<OptionComponent>> GetSelectOptions() const {
+    return options_;
+  }
+
+  void ClearAllOptions() { options_.clear(); }
+
+  void AppendSelectOption(const RefPtr<OptionComponent> &selectOption);
+
+  void RemoveSelectOption(const RefPtr<OptionComponent> &selectOption);
+
+  void InsertSelectOption(const RefPtr<OptionComponent> &selectOption,
+                          uint32_t index);
+
+  void SetOptionClickedCallback(
+      const std::function<void(std::size_t)> &clickedCallback) {
+    optionClickedCallback_ = clickedCallback;
+  }
+
+  void SetPopupCanceledCallback(const std::function<void()> &canceledCallback) {
+    popupCanceledCallback_ = canceledCallback;
+  }
+
+  void
+  SetOptionModifiedCallback(const std::function<void(std::size_t)> &value) {
+    optionModifiedCallback_ = value;
+  }
+
+  const std::function<void()> &GetPopupCanceledCallback() const {
+    return popupCanceledCallback_;
+  }
+
+  bool GetDialogShowed() const { return dialogShowed_; }
+
+  const std::string &GetTitle() const { return title_; }
+
+  void SetTitle(const std::string &title) { title_ = title; }
+
+  const TextStyle &GetTitleStyle() const { return theme_->GetTitleStyle(); }
+
+  void SetTitleStyle(const TextStyle &style) { theme_->SetTitleStyle(style); }
+
+  bool IsTV() const { return theme_->IsTV(); }
+
+  bool IsMenu() const { return isMenu_; }
+
+  bool IsContextMenu() const { return isContextMenu_; }
+
+  void SetIsContextMenu(bool isContextMenu) { isContextMenu_ = isContextMenu; }
+
+  const Dimension &GetHorizontalSpacing() const {
+    return theme_->GetHorizontalSpacing();
+  }
+
+  const Dimension &GetVerticalSpacing() const {
+    return theme_->GetVerticalSpacing();
+  }
+
+  const Dimension &GetContentSpacing() const {
+    return theme_->GetContentSpacing();
+  }
+
+  const TweenOption &GetShowOption() const { return showOption_; }
+  void SetShowOption(const TweenOption &value) {
+    showOption_ = value;
+    if (refreshAnimationCallback_) {
+      refreshAnimationCallback_(showOption_, true);
+    } else {
+      LOGE("refresh animation callback is null.");
     }
+  }
 
-    void SetOptionSize(std::size_t optionSize)
-    {
-        optionSize_ = optionSize;
+  void SetRefreshAnimationCallback(const RefreshAnimationCallback &value) {
+    refreshAnimationCallback_ = value;
+  }
+  const RefreshAnimationCallback &GetRefreshAnimationCallback() const {
+    return refreshAnimationCallback_;
+  }
+
+  const TweenOption &GetHideOption() const { return hideOption_; }
+  void SetHideOption(const TweenOption &value) { hideOption_ = value; }
+
+  const RefPtr<Animator> &GetAnimationController() const {
+    return animationController_;
+  }
+  void SetAnimationController(const RefPtr<Animator> &value) {
+    animationController_ = value;
+  }
+
+  bool IsFullScreen() const { return isFullScreen_; }
+  void SetIsFullScreen(bool isFullScreen) { isFullScreen_ = isFullScreen; }
+
+  void SetTheme(const RefPtr<SelectTheme> &theme) {
+    if (theme) {
+      theme_ = theme->clone();
     }
+  }
 
-    void GetPopupLayout(Offset& leftTop, Offset& rightBottom) const
-    {
-        leftTop = selectLeftTop_;
-        rightBottom = selectRightBottom_;
-    }
+  const RefPtr<SelectTheme> &GetTheme() const { return theme_; }
 
-    const Dimension& GetPopupRRectSize() const
-    {
-        return theme_->GetPopupRRectSize();
-    }
+  void HideDialog(uint32_t index);
+  void ShowDialog(const RefPtr<StackElement> &stackElement,
+                  const Offset &leftTop, const Offset &rightBottom,
+                  bool isMenu);
+  void ShowContextMenu(const Offset &offset);
+  void CloseContextMenu();
 
-    const Dimension& GetNormalPadding() const
-    {
-        return theme_->GetNormalPadding();
-    }
+  bool Initialize(const RefPtr<AccessibilityManager> &manager);
 
-    const Dimension& GetPopupMinWidth() const
-    {
-        return theme_->GetPopupMinWidth();
-    }
+  const RefPtr<AccessibilityNode> GetNode() const { return node_; }
 
-    const Dimension& GetBorderWidth() const
-    {
-        return theme_->GetPopupBorderWidth();
-    }
+  RefPtr<StackElement> GetStackElement() const { return stackElement_; }
 
-    const Dimension& GetShadowWidth() const
-    {
-        return theme_->GetPopupShadowWidth();
-    }
+  void SetNode(const RefPtr<AccessibilityNode> &value) { node_ = value; }
 
-    std::size_t GetSelectOptionCount() const
-    {
-        return options_.size();
-    }
+  // used for inspector node in PC preview
+  void SetSelectPopupId(const int32_t nodeId) { nodeId_ = nodeId; }
 
-    RefPtr<OptionComponent> GetSelectOption(std::size_t index) const;
+  // used for inspector node in PC preview
+  int32_t GetSelectPopupId() const { return nodeId_; }
 
-    std::vector<RefPtr<OptionComponent>> GetSelectOptions() const
-    {
-        return options_;
-    }
+  void SetDefaultSelecting();
 
-    void ClearAllOptions()
-    {
-        options_.clear();
-    }
+  bool GetPopupShowed() { return dialogShowed_; }
 
-    void AppendSelectOption(const RefPtr<OptionComponent>& selectOption);
-
-    void RemoveSelectOption(const RefPtr<OptionComponent>& selectOption);
-
-    void InsertSelectOption(const RefPtr<OptionComponent>& selectOption, uint32_t index);
-
-    void SetOptionClickedCallback(const std::function<void(std::size_t)>& clickedCallback)
-    {
-        optionClickedCallback_ = clickedCallback;
-    }
-
-    void SetPopupCanceledCallback(const std::function<void()>& canceledCallback)
-    {
-        popupCanceledCallback_ = canceledCallback;
-    }
-
-    void SetOptionModifiedCallback(const std::function<void(std::size_t)>& value)
-    {
-        optionModifiedCallback_ = value;
-    }
-
-    const std::function<void()>& GetPopupCanceledCallback() const
-    {
-        return popupCanceledCallback_;
-    }
-
-    bool GetDialogShowed() const
-    {
-        return dialogShowed_;
-    }
-
-    const std::string& GetTitle() const
-    {
-        return title_;
-    }
-
-    void SetTitle(const std::string& title)
-    {
-        title_ = title;
-    }
-
-    const TextStyle& GetTitleStyle() const
-    {
-        return theme_->GetTitleStyle();
-    }
-
-    void SetTitleStyle(const TextStyle& style)
-    {
-        theme_->SetTitleStyle(style);
-    }
-
-    bool IsTV() const
-    {
-        return theme_->IsTV();
-    }
-
-    bool IsMenu() const
-    {
-        return isMenu_;
-    }
-
-    bool IsContextMenu() const
-    {
-        return isContextMenu_;
-    }
-
-    void SetIsContextMenu(bool isContextMenu)
-    {
-        isContextMenu_ = isContextMenu;
-    }
-
-    const Dimension& GetHorizontalSpacing() const
-    {
-        return theme_->GetHorizontalSpacing();
-    }
-
-    const Dimension& GetVerticalSpacing() const
-    {
-        return theme_->GetVerticalSpacing();
-    }
-
-    const Dimension& GetContentSpacing() const
-    {
-        return theme_->GetContentSpacing();
-    }
-
-    const TweenOption& GetShowOption() const
-    {
-        return showOption_;
-    }
-    void SetShowOption(const TweenOption& value)
-    {
-        showOption_ = value;
-        if (refreshAnimationCallback_) {
-            refreshAnimationCallback_(showOption_, true);
-        } else {
-            LOGE("refresh animation callback is null.");
-        }
-    }
-
-    void SetRefreshAnimationCallback(const RefreshAnimationCallback& value)
-    {
-        refreshAnimationCallback_ = value;
-    }
-    const RefreshAnimationCallback& GetRefreshAnimationCallback() const
-    {
-        return refreshAnimationCallback_;
-    }
-
-    const TweenOption& GetHideOption() const
-    {
-        return hideOption_;
-    }
-    void SetHideOption(const TweenOption& value)
-    {
-        hideOption_ = value;
-    }
-
-    const RefPtr<Animator>& GetAnimationController() const
-    {
-        return animationController_;
-    }
-    void SetAnimationController(const RefPtr<Animator>& value)
-    {
-        animationController_ = value;
-    }
-
-    bool IsFullScreen() const
-    {
-        return isFullScreen_;
-    }
-    void SetIsFullScreen(bool isFullScreen)
-    {
-        isFullScreen_ = isFullScreen;
-    }
-
-    void SetTheme(const RefPtr<SelectTheme>& theme)
-    {
-        if (theme) {
-            theme_ = theme->clone();
-        }
-    }
-
-    const RefPtr<SelectTheme>& GetTheme() const
-    {
-        return theme_;
-    }
-
-    void HideDialog(uint32_t index);
-    void ShowDialog(
-        const RefPtr<StackElement>& stackElement, const Offset& leftTop, const Offset& rightBottom, bool isMenu);
-    void ShowContextMenu(const Offset& offset);
-    void CloseContextMenu();
-
-    bool Initialize(const RefPtr<AccessibilityManager>& manager);
-
-    const RefPtr<AccessibilityNode> GetNode() const
-    {
-        return node_;
-    }
-
-    RefPtr<StackElement> GetStackElement() const
-    {
-        return stackElement_;
-    }
-
-    void SetNode(const RefPtr<AccessibilityNode>& value)
-    {
-        node_ = value;
-    }
-
-    // used for inspector node in PC preview
-    void SetSelectPopupId(const int32_t nodeId)
-    {
-        nodeId_ = nodeId;
-    }
-
-    // used for inspector node in PC preview
-    int32_t GetSelectPopupId() const
-    {
-        return nodeId_;
-    }
-
-    void SetDefaultSelecting();
-
-    bool GetPopupShowed()
-    {
-        return dialogShowed_;
-    }
-
-    void SetIsCustomMenu(bool isCustomMenu)
-    {
-        isCustomMenu_ = isCustomMenu;
-    }
+  void SetIsCustomMenu(bool isCustomMenu) { isCustomMenu_ = isCustomMenu; }
 
 private:
-    RefPtr<BoxComponent> InitializeInnerBox(const RefPtr<ScrollComponent>& scroll);
-    void HandleOptionClick(std::size_t index);
-    void HandleOptionModify(std::size_t index);
-    void InnerHideDialog(uint32_t index);
+  RefPtr<BoxComponent>
+  InitializeInnerBox(const RefPtr<ScrollComponent> &scroll);
+  void HandleOptionClick(std::size_t index);
+  void HandleOptionModify(std::size_t index);
+  void InnerHideDialog(uint32_t index);
 
-    bool isFullScreen_ = true;
-    std::size_t optionSize_ { SELECT_DEFAULT_OPTION_SIZE };
-    Offset selectLeftTop_;
-    Offset selectRightBottom_;
-    bool isMenu_ = false;
-    bool isContextMenu_ = false;
-    bool isCustomMenu_ = false;
-    std::vector<RefPtr<OptionComponent>> options_;
-    std::string title_;
-    RefPtr<SelectTheme> theme_;
-    bool dialogShowed_ = false;
-    // used for inspector node in PC preview
-    int32_t nodeId_ = -1;
-    std::function<void(std::size_t)> optionClickedCallback_;
-    std::function<void(std::size_t)> optionModifiedCallback_;
-    std::function<void()> popupCanceledCallback_;
-    RefPtr<StackElement> stackElement_;
+  bool isFullScreen_ = true;
+  std::size_t optionSize_{SELECT_DEFAULT_OPTION_SIZE};
+  Offset selectLeftTop_;
+  Offset selectRightBottom_;
+  bool isMenu_ = false;
+  bool isContextMenu_ = false;
+  bool isCustomMenu_ = false;
+  std::vector<RefPtr<OptionComponent>> options_;
+  std::string title_;
+  RefPtr<SelectTheme> theme_;
+  bool dialogShowed_ = false;
+  // used for inspector node in PC preview
+  int32_t nodeId_ = -1;
+  std::function<void(std::size_t)> optionClickedCallback_;
+  std::function<void(std::size_t)> optionModifiedCallback_;
+  std::function<void()> popupCanceledCallback_;
+  RefPtr<StackElement> stackElement_;
 
-    TweenOption showOption_;
-    TweenOption hideOption_;
-    RefreshAnimationCallback refreshAnimationCallback_;
-    RefPtr<Animator> animationController_;
+  TweenOption showOption_;
+  TweenOption hideOption_;
+  RefreshAnimationCallback refreshAnimationCallback_;
+  RefPtr<Animator> animationController_;
 
-    RefPtr<AccessibilityNode> node_;
-    WeakPtr<AccessibilityManager> manager_;
+  RefPtr<AccessibilityNode> node_;
+  WeakPtr<AccessibilityManager> manager_;
 };
 
 } // namespace OHOS::Ace

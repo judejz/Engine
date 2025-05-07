@@ -25,10 +25,10 @@ namespace OHOS::Rosen {
 
 class RSDrawingFilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSDrawingFilterTest::SetUpTestCase() {}
@@ -42,15 +42,14 @@ void RSDrawingFilterTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issuesI9PH4G
  */
-HWTEST_F(RSDrawingFilterTest, RSDrawingFilter001, TestSize.Level1)
-{
-    auto imageFilter = std::make_shared<Drawing::ImageFilter>();
-    auto filterPtr = std::make_shared<RSShaderFilter>();
-    std::vector<std::shared_ptr<RSShaderFilter>> shaderFilters;
-    shaderFilters.push_back(filterPtr);
-    uint32_t hash = 1;
-    RSDrawingFilter drawingFilter(imageFilter, shaderFilters, hash);
-    EXPECT_TRUE(imageFilter != nullptr);
+HWTEST_F(RSDrawingFilterTest, RSDrawingFilter001, TestSize.Level1) {
+  auto imageFilter = std::make_shared<Drawing::ImageFilter>();
+  auto filterPtr = std::make_shared<RSShaderFilter>();
+  std::vector<std::shared_ptr<RSShaderFilter>> shaderFilters;
+  shaderFilters.push_back(filterPtr);
+  uint32_t hash = 1;
+  RSDrawingFilter drawingFilter(imageFilter, shaderFilters, hash);
+  EXPECT_TRUE(imageFilter != nullptr);
 }
 
 /**
@@ -59,23 +58,24 @@ HWTEST_F(RSDrawingFilterTest, RSDrawingFilter001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9PH4G
  */
-HWTEST_F(RSDrawingFilterTest, GetDescription001, TestSize.Level1)
-{
-    auto imageFilter = std::make_shared<Drawing::ImageFilter>();
-    std::vector<std::pair<float, float>> fractionStops;
-    auto para = std::make_shared<RSLinearGradientBlurPara>(1.f, fractionStops, GradientDirection::LEFT);
-    auto filterPtr = std::make_shared<RSLinearGradientBlurShaderFilter>(para, 1.f, 1.f);
-    filterPtr->type_ = RSShaderFilter::KAWASE;
-    std::vector<std::shared_ptr<RSShaderFilter>> shaderFilters;
-    shaderFilters.push_back(filterPtr);
-    uint32_t hash = 1;
-    RSDrawingFilter drawingFilter(imageFilter, shaderFilters, hash);
-    drawingFilter.SetFilterType(RSFilter::BLUR);
-    EXPECT_TRUE(!drawingFilter.GetDescription().empty());
-    filterPtr->type_ = RSShaderFilter::LINEAR_GRADIENT_BLUR;
-    EXPECT_TRUE(!drawingFilter.GetDescription().empty());
-    filterPtr->type_ = RSShaderFilter::NONE;
-    EXPECT_TRUE(!drawingFilter.GetDescription().empty());
+HWTEST_F(RSDrawingFilterTest, GetDescription001, TestSize.Level1) {
+  auto imageFilter = std::make_shared<Drawing::ImageFilter>();
+  std::vector<std::pair<float, float>> fractionStops;
+  auto para = std::make_shared<RSLinearGradientBlurPara>(
+      1.f, fractionStops, GradientDirection::LEFT);
+  auto filterPtr =
+      std::make_shared<RSLinearGradientBlurShaderFilter>(para, 1.f, 1.f);
+  filterPtr->type_ = RSShaderFilter::KAWASE;
+  std::vector<std::shared_ptr<RSShaderFilter>> shaderFilters;
+  shaderFilters.push_back(filterPtr);
+  uint32_t hash = 1;
+  RSDrawingFilter drawingFilter(imageFilter, shaderFilters, hash);
+  drawingFilter.SetFilterType(RSFilter::BLUR);
+  EXPECT_TRUE(!drawingFilter.GetDescription().empty());
+  filterPtr->type_ = RSShaderFilter::LINEAR_GRADIENT_BLUR;
+  EXPECT_TRUE(!drawingFilter.GetDescription().empty());
+  filterPtr->type_ = RSShaderFilter::NONE;
+  EXPECT_TRUE(!drawingFilter.GetDescription().empty());
 }
 
 /**
@@ -84,31 +84,32 @@ HWTEST_F(RSDrawingFilterTest, GetDescription001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9PH4G
  */
-HWTEST_F(RSDrawingFilterTest, GetDetailedDescription001, TestSize.Level1)
-{
-    auto imageFilter = std::make_shared<Drawing::ImageFilter>();
-    std::vector<std::pair<float, float>> fractionStops;
-    auto para = std::make_shared<RSLinearGradientBlurPara>(1.f, fractionStops, GradientDirection::LEFT);
-    auto filterPtr = std::make_shared<RSLinearGradientBlurShaderFilter>(para, 1.f, 1.f);
-    filterPtr->type_ = RSShaderFilter::KAWASE;
-    std::vector<std::shared_ptr<RSShaderFilter>> shaderFilters;
-    shaderFilters.push_back(filterPtr);
-    uint32_t hash = 1;
-    RSDrawingFilter drawingFilter(imageFilter, shaderFilters, hash);
-    drawingFilter.SetFilterType(RSFilter::BLUR);
-    EXPECT_TRUE(!drawingFilter.GetDetailedDescription().empty());
+HWTEST_F(RSDrawingFilterTest, GetDetailedDescription001, TestSize.Level1) {
+  auto imageFilter = std::make_shared<Drawing::ImageFilter>();
+  std::vector<std::pair<float, float>> fractionStops;
+  auto para = std::make_shared<RSLinearGradientBlurPara>(
+      1.f, fractionStops, GradientDirection::LEFT);
+  auto filterPtr =
+      std::make_shared<RSLinearGradientBlurShaderFilter>(para, 1.f, 1.f);
+  filterPtr->type_ = RSShaderFilter::KAWASE;
+  std::vector<std::shared_ptr<RSShaderFilter>> shaderFilters;
+  shaderFilters.push_back(filterPtr);
+  uint32_t hash = 1;
+  RSDrawingFilter drawingFilter(imageFilter, shaderFilters, hash);
+  drawingFilter.SetFilterType(RSFilter::BLUR);
+  EXPECT_TRUE(!drawingFilter.GetDetailedDescription().empty());
 
-    filterPtr->type_ = RSShaderFilter::GREY;
-    EXPECT_TRUE(!drawingFilter.GetDetailedDescription().empty());
+  filterPtr->type_ = RSShaderFilter::GREY;
+  EXPECT_TRUE(!drawingFilter.GetDetailedDescription().empty());
 
-    filterPtr->type_ = RSShaderFilter::MASK_COLOR;
-    EXPECT_TRUE(!drawingFilter.GetDetailedDescription().empty());
+  filterPtr->type_ = RSShaderFilter::MASK_COLOR;
+  EXPECT_TRUE(!drawingFilter.GetDetailedDescription().empty());
 
-    filterPtr->type_ = RSShaderFilter::LINEAR_GRADIENT_BLUR;
-    EXPECT_TRUE(!drawingFilter.GetDetailedDescription().empty());
+  filterPtr->type_ = RSShaderFilter::LINEAR_GRADIENT_BLUR;
+  EXPECT_TRUE(!drawingFilter.GetDetailedDescription().empty());
 
-    filterPtr->type_ = RSShaderFilter::NONE;
-    EXPECT_TRUE(!drawingFilter.GetDetailedDescription().empty());
+  filterPtr->type_ = RSShaderFilter::NONE;
+  EXPECT_TRUE(!drawingFilter.GetDetailedDescription().empty());
 }
 
 /**
@@ -117,21 +118,20 @@ HWTEST_F(RSDrawingFilterTest, GetDetailedDescription001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9PH4G
  */
-HWTEST_F(RSDrawingFilterTest, Compose001, TestSize.Level1)
-{
-    auto imageFilter = std::make_shared<Drawing::ImageFilter>();
-    auto filterPtr = std::make_shared<RSShaderFilter>();
-    std::vector<std::shared_ptr<RSShaderFilter>> shaderFilters;
-    shaderFilters.push_back(filterPtr);
-    uint32_t hash = 1;
-    RSDrawingFilter drawingFilter(imageFilter, shaderFilters, hash);
-    std::shared_ptr<RSDrawingFilter> other = nullptr;
-    drawingFilter.Compose(other);
-    EXPECT_TRUE(imageFilter != nullptr);
+HWTEST_F(RSDrawingFilterTest, Compose001, TestSize.Level1) {
+  auto imageFilter = std::make_shared<Drawing::ImageFilter>();
+  auto filterPtr = std::make_shared<RSShaderFilter>();
+  std::vector<std::shared_ptr<RSShaderFilter>> shaderFilters;
+  shaderFilters.push_back(filterPtr);
+  uint32_t hash = 1;
+  RSDrawingFilter drawingFilter(imageFilter, shaderFilters, hash);
+  std::shared_ptr<RSDrawingFilter> other = nullptr;
+  drawingFilter.Compose(other);
+  EXPECT_TRUE(imageFilter != nullptr);
 
-    other = std::make_shared<RSDrawingFilter>(imageFilter, shaderFilters, hash);
-    drawingFilter.Compose(other);
-    EXPECT_TRUE(other != nullptr);
+  other = std::make_shared<RSDrawingFilter>(imageFilter, shaderFilters, hash);
+  drawingFilter.Compose(other);
+  EXPECT_TRUE(other != nullptr);
 }
 
 /**
@@ -140,21 +140,20 @@ HWTEST_F(RSDrawingFilterTest, Compose001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9PH4G
  */
-HWTEST_F(RSDrawingFilterTest, Compose002, TestSize.Level1)
-{
-    auto imageFilter = std::make_shared<Drawing::ImageFilter>();
-    auto filterPtr = std::make_shared<RSShaderFilter>();
-    std::vector<std::shared_ptr<RSShaderFilter>> shaderFilters;
-    shaderFilters.push_back(filterPtr);
-    uint32_t hash = 1;
-    RSDrawingFilter drawingFilter(imageFilter, shaderFilters, hash);
-    std::shared_ptr<RSShaderFilter> other = nullptr;
-    drawingFilter.Compose(other);
-    EXPECT_TRUE(imageFilter != nullptr);
+HWTEST_F(RSDrawingFilterTest, Compose002, TestSize.Level1) {
+  auto imageFilter = std::make_shared<Drawing::ImageFilter>();
+  auto filterPtr = std::make_shared<RSShaderFilter>();
+  std::vector<std::shared_ptr<RSShaderFilter>> shaderFilters;
+  shaderFilters.push_back(filterPtr);
+  uint32_t hash = 1;
+  RSDrawingFilter drawingFilter(imageFilter, shaderFilters, hash);
+  std::shared_ptr<RSShaderFilter> other = nullptr;
+  drawingFilter.Compose(other);
+  EXPECT_TRUE(imageFilter != nullptr);
 
-    other = std::make_shared<RSShaderFilter>();
-    drawingFilter.Compose(other);
-    EXPECT_TRUE(other != nullptr);
+  other = std::make_shared<RSShaderFilter>();
+  drawingFilter.Compose(other);
+  EXPECT_TRUE(other != nullptr);
 }
 
 /**
@@ -163,21 +162,20 @@ HWTEST_F(RSDrawingFilterTest, Compose002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9PH4G
  */
-HWTEST_F(RSDrawingFilterTest, Compose003, TestSize.Level1)
-{
-    auto imageFilter = std::make_shared<Drawing::ImageFilter>();
-    auto filterPtr = std::make_shared<RSShaderFilter>();
-    std::vector<std::shared_ptr<RSShaderFilter>> shaderFilters;
-    shaderFilters.push_back(filterPtr);
-    uint32_t hash = 1;
-    RSDrawingFilter drawingFilter(imageFilter, shaderFilters, hash);
-    std::shared_ptr<Drawing::ImageFilter> other = nullptr;
-    drawingFilter.Compose(other, hash);
-    EXPECT_TRUE(imageFilter != nullptr);
+HWTEST_F(RSDrawingFilterTest, Compose003, TestSize.Level1) {
+  auto imageFilter = std::make_shared<Drawing::ImageFilter>();
+  auto filterPtr = std::make_shared<RSShaderFilter>();
+  std::vector<std::shared_ptr<RSShaderFilter>> shaderFilters;
+  shaderFilters.push_back(filterPtr);
+  uint32_t hash = 1;
+  RSDrawingFilter drawingFilter(imageFilter, shaderFilters, hash);
+  std::shared_ptr<Drawing::ImageFilter> other = nullptr;
+  drawingFilter.Compose(other, hash);
+  EXPECT_TRUE(imageFilter != nullptr);
 
-    other = std::make_shared<Drawing::ImageFilter>();
-    drawingFilter.Compose(other, hash);
-    EXPECT_TRUE(other != nullptr);
+  other = std::make_shared<Drawing::ImageFilter>();
+  drawingFilter.Compose(other, hash);
+  EXPECT_TRUE(other != nullptr);
 }
 
 /**
@@ -186,20 +184,19 @@ HWTEST_F(RSDrawingFilterTest, Compose003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9PH4G
  */
-HWTEST_F(RSDrawingFilterTest, ApplyColorFilter001, TestSize.Level1)
-{
-    auto imageFilter = std::make_shared<Drawing::ImageFilter>();
-    auto filterPtr = std::make_shared<RSShaderFilter>();
-    std::vector<std::shared_ptr<RSShaderFilter>> shaderFilters;
-    shaderFilters.push_back(filterPtr);
-    uint32_t hash = 1;
-    RSDrawingFilter drawingFilter(imageFilter, shaderFilters, hash);
-    Drawing::Canvas canvas;
-    auto image = std::make_shared<Drawing::Image>();
-    Drawing::Rect src;
-    Drawing::Rect dst;
-    drawingFilter.ApplyColorFilter(canvas, image, src, dst);
-    EXPECT_TRUE(image != nullptr);
+HWTEST_F(RSDrawingFilterTest, ApplyColorFilter001, TestSize.Level1) {
+  auto imageFilter = std::make_shared<Drawing::ImageFilter>();
+  auto filterPtr = std::make_shared<RSShaderFilter>();
+  std::vector<std::shared_ptr<RSShaderFilter>> shaderFilters;
+  shaderFilters.push_back(filterPtr);
+  uint32_t hash = 1;
+  RSDrawingFilter drawingFilter(imageFilter, shaderFilters, hash);
+  Drawing::Canvas canvas;
+  auto image = std::make_shared<Drawing::Image>();
+  Drawing::Rect src;
+  Drawing::Rect dst;
+  drawingFilter.ApplyColorFilter(canvas, image, src, dst);
+  EXPECT_TRUE(image != nullptr);
 }
 
 /**
@@ -208,24 +205,23 @@ HWTEST_F(RSDrawingFilterTest, ApplyColorFilter001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9PH4G
  */
-HWTEST_F(RSDrawingFilterTest, DrawImageRect001, TestSize.Level1)
-{
-    auto imageFilter = std::make_shared<Drawing::ImageFilter>();
-    auto filterPtr = std::make_shared<RSShaderFilter>();
-    filterPtr->type_ = RSShaderFilter::KAWASE;
-    std::vector<std::shared_ptr<RSShaderFilter>> shaderFilters;
-    shaderFilters.push_back(filterPtr);
-    uint32_t hash = 1;
-    RSDrawingFilter drawingFilter(imageFilter, shaderFilters, hash);
-    Drawing::Canvas canvas;
-    auto image = std::make_shared<Drawing::Image>();
-    Drawing::Rect src;
-    Drawing::Rect dst;
-    drawingFilter.DrawImageRect(canvas, image, src, dst);
-    EXPECT_TRUE(image != nullptr);
+HWTEST_F(RSDrawingFilterTest, DrawImageRect001, TestSize.Level1) {
+  auto imageFilter = std::make_shared<Drawing::ImageFilter>();
+  auto filterPtr = std::make_shared<RSShaderFilter>();
+  filterPtr->type_ = RSShaderFilter::KAWASE;
+  std::vector<std::shared_ptr<RSShaderFilter>> shaderFilters;
+  shaderFilters.push_back(filterPtr);
+  uint32_t hash = 1;
+  RSDrawingFilter drawingFilter(imageFilter, shaderFilters, hash);
+  Drawing::Canvas canvas;
+  auto image = std::make_shared<Drawing::Image>();
+  Drawing::Rect src;
+  Drawing::Rect dst;
+  drawingFilter.DrawImageRect(canvas, image, src, dst);
+  EXPECT_TRUE(image != nullptr);
 
-    filterPtr->type_ = RSShaderFilter::NONE;
-    drawingFilter.DrawImageRect(canvas, image, src, dst);
-    EXPECT_TRUE(image != nullptr);
+  filterPtr->type_ = RSShaderFilter::NONE;
+  drawingFilter.DrawImageRect(canvas, image, src, dst);
+  EXPECT_TRUE(image != nullptr);
 }
 } // namespace OHOS::Rosen

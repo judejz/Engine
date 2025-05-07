@@ -20,45 +20,42 @@
 namespace OHOS {
 namespace Rosen {
 using namespace std;
-napi_value WebGLSampler::Constructor(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
-        return nullptr;
-    }
+napi_value WebGLSampler::Constructor(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
+    return nullptr;
+  }
 
-    unique_ptr<WebGLSampler> webGlSampler = make_unique<WebGLSampler>();
-    if (!NClass::SetEntityFor<WebGLSampler>(env, funcArg.GetThisVar(), move(webGlSampler))) {
-        LOGE("SetEntityFor webGlSampler failed.");
-        return nullptr;
-    }
-    return funcArg.GetThisVar();
+  unique_ptr<WebGLSampler> webGlSampler = make_unique<WebGLSampler>();
+  if (!NClass::SetEntityFor<WebGLSampler>(env, funcArg.GetThisVar(),
+                                          move(webGlSampler))) {
+    LOGE("SetEntityFor webGlSampler failed.");
+    return nullptr;
+  }
+  return funcArg.GetThisVar();
 }
 
-bool WebGLSampler::Export(napi_env env, napi_value exports)
-{
-    vector<napi_property_descriptor> props = {};
+bool WebGLSampler::Export(napi_env env, napi_value exports) {
+  vector<napi_property_descriptor> props = {};
 
-    string className = GetClassName();
-    bool succ = false;
-    napi_value clas = nullptr;
-    tie(succ, clas) = NClass::DefineClass(exports_.env_, className, WebGLSampler::Constructor, std::move(props));
-    if (!succ) {
-        LOGE("DefineClass webGlSampler failed.");
-        return false;
-    }
-    succ = NClass::SaveClass(exports_.env_, className, clas);
-    if (!succ) {
-        LOGE("SaveClass webGlSampler failed.");
-        return false;
-    }
+  string className = GetClassName();
+  bool succ = false;
+  napi_value clas = nullptr;
+  tie(succ, clas) = NClass::DefineClass(
+      exports_.env_, className, WebGLSampler::Constructor, std::move(props));
+  if (!succ) {
+    LOGE("DefineClass webGlSampler failed.");
+    return false;
+  }
+  succ = NClass::SaveClass(exports_.env_, className, clas);
+  if (!succ) {
+    LOGE("SaveClass webGlSampler failed.");
+    return false;
+  }
 
-    return exports_.AddProp(className, clas);
+  return exports_.AddProp(className, clas);
 }
 
-string WebGLSampler::GetClassName()
-{
-    return WebGLSampler::className;
-}
+string WebGLSampler::GetClassName() { return WebGLSampler::className; }
 } // namespace Rosen
 } // namespace OHOS

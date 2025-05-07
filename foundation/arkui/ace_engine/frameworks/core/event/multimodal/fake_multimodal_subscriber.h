@@ -21,20 +21,22 @@
 namespace OHOS::Ace::Platform {
 
 class FakeMultimodalSubscriber : public MultimodalSubscriber {
-    DECLARE_ACE_TYPE(FakeMultimodalSubscriber, MultimodalSubscriber)
+  DECLARE_ACE_TYPE(FakeMultimodalSubscriber, MultimodalSubscriber)
 
 public:
-    FakeMultimodalSubscriber() = default;
-    ~FakeMultimodalSubscriber() override = default;
+  FakeMultimodalSubscriber() = default;
+  ~FakeMultimodalSubscriber() override = default;
 
-    void RegisterCallback(const std::function<void(const AceMultimodalEvent&)>& callback,
-                          const std::function<void()>& successCallback) override {}
-    bool SubscribeVoiceEvents(const std::vector<VoiceEvent>& voiceEvents) override
-    {
-        return false;
-    }
-    void UnSubscribeVoiceEvents(const std::vector<VoiceEvent>& voiceEvents) override {}
-    void UnSubscribeAllEvents() override {}
+  void RegisterCallback(
+      const std::function<void(const AceMultimodalEvent &)> &callback,
+      const std::function<void()> &successCallback) override {}
+  bool
+  SubscribeVoiceEvents(const std::vector<VoiceEvent> &voiceEvents) override {
+    return false;
+  }
+  void
+  UnSubscribeVoiceEvents(const std::vector<VoiceEvent> &voiceEvents) override {}
+  void UnSubscribeAllEvents() override {}
 };
 
 } // namespace OHOS::Ace::Platform

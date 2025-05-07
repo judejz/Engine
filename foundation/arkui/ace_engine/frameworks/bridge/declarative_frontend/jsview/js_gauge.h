@@ -22,26 +22,29 @@
 namespace OHOS::Ace::Framework {
 class JSGauge : public JSViewAbstract {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
 
-    static void SetValue(const JSCallbackInfo& info);
-    static void SetStartAngle(const JSCallbackInfo& info);
-    static void SetEndAngle(const JSCallbackInfo& info);
-    static void SetColors(const JSCallbackInfo& info);
-    static void SetStrokeWidth(const JSCallbackInfo& info);
-    static void SetLabelConfig(const JSCallbackInfo& info);
-    static void SetShadowOptions(const JSCallbackInfo& info);
-    static void SetDescription(const JSCallbackInfo& info);
-    static void SetIndicator(const JSCallbackInfo& info);
+  static void SetValue(const JSCallbackInfo &info);
+  static void SetStartAngle(const JSCallbackInfo &info);
+  static void SetEndAngle(const JSCallbackInfo &info);
+  static void SetColors(const JSCallbackInfo &info);
+  static void SetStrokeWidth(const JSCallbackInfo &info);
+  static void SetLabelConfig(const JSCallbackInfo &info);
+  static void SetShadowOptions(const JSCallbackInfo &info);
+  static void SetDescription(const JSCallbackInfo &info);
+  static void SetIndicator(const JSCallbackInfo &info);
 
 private:
-    static void SetGradientColors(const JSCallbackInfo& info);
-    static void ConvertGradientColor(const JsiRef<JsiValue>& itemParam,
-        std::vector<OHOS::Ace::NG::ColorStopArray>& colors, OHOS::Ace::NG::GaugeType& type);
-    static void ConvertResourceColor(
-        const JsiRef<JsiValue>& itemParam, std::vector<OHOS::Ace::NG::ColorStopArray>& colors);
-    static void SortColorStopOffset(std::vector<NG::ColorStopArray>& colors);
+  static void SetGradientColors(const JSCallbackInfo &info);
+  static void
+  ConvertGradientColor(const JsiRef<JsiValue> &itemParam,
+                       std::vector<OHOS::Ace::NG::ColorStopArray> &colors,
+                       OHOS::Ace::NG::GaugeType &type);
+  static void
+  ConvertResourceColor(const JsiRef<JsiValue> &itemParam,
+                       std::vector<OHOS::Ace::NG::ColorStopArray> &colors);
+  static void SortColorStopOffset(std::vector<NG::ColorStopArray> &colors);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_GAUGE_H

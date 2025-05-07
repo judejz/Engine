@@ -24,26 +24,19 @@ namespace OHOS::Ace::Framework {
 
 class JSIfElse {
 public:
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 
-    static void Create()
-    {
-        IfElseModel::GetInstance()->Create();
-    }
+  static void Create() { IfElseModel::GetInstance()->Create(); }
 
-    static void Pop()
-    {
-        IfElseModel::GetInstance()->Pop();
-    }
+  static void Pop() { IfElseModel::GetInstance()->Pop(); }
 
-    static void SetBranchId(const JSCallbackInfo& info);
+  static void SetBranchId(const JSCallbackInfo &info);
 
-    static int32_t GetBranchId()
-    {
-        return IfElseModel::GetInstance()->GetBranchId();
-    }
+  static int32_t GetBranchId() {
+    return IfElseModel::GetInstance()->GetBranchId();
+  }
 
-    static void CanRetake(const JSCallbackInfo& info);
+  static void CanRetake(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

@@ -16,50 +16,29 @@
 #include "rs_frame_report.h"
 
 namespace OHOS::Rosen {
-RsFrameReport& RsFrameReport::GetInstance()
-{
-    static RsFrameReport instance;
-    return instance;
+RsFrameReport &RsFrameReport::GetInstance() {
+  static RsFrameReport instance;
+  return instance;
 }
 
-RsFrameReport::RsFrameReport()
-{
-}
+RsFrameReport::RsFrameReport() {}
 
-RsFrameReport::~RsFrameReport()
-{
-}
+RsFrameReport::~RsFrameReport() {}
 
-void RsFrameReport::Init()
-{
-}
+void RsFrameReport::Init() {}
 
-int RsFrameReport::GetEnable()
-{
-    return 0;
-}
+int RsFrameReport::GetEnable() { return 0; }
 
-void RsFrameReport::ProcessCommandsStart()
-{
-}
+void RsFrameReport::ProcessCommandsStart() {}
 
-void RsFrameReport::AnimateStart()
-{
-}
+void RsFrameReport::AnimateStart() {}
 
-void RsFrameReport::RenderStart(uint64_t timestamp)
-{
-}
+void RsFrameReport::RenderStart(uint64_t timestamp) {}
 
-void RsFrameReport::RenderEnd()
-{
-}
+void RsFrameReport::RenderEnd() {}
 
-void RsFrameReport::SendCommandsStart()
-{
-}
+void RsFrameReport::SendCommandsStart() {}
 
-void RsFrameReport::SetFrameParam(int requestId, int load, int schedFrameNum, int value)
-{
-}
+void RsFrameReport::SetFrameParam(int requestId, int load, int schedFrameNum,
+                                  int value) {}
 } // namespace OHOS::Rosen

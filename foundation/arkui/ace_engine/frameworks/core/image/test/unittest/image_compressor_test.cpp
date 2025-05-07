@@ -24,27 +24,23 @@ namespace OHOS::Ace {
 
 class ImageCompressorTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
-    void SetUp()
-    {
-        instance->refCount_ = 0;
-    }
-    void TearDown() {}
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
+  void SetUp() { instance->refCount_ = 0; }
+  void TearDown() {}
 
-    std::shared_ptr<ImageCompressor> instance = ImageCompressor::GetInstance();
+  std::shared_ptr<ImageCompressor> instance = ImageCompressor::GetInstance();
 };
 
-static sk_sp<SkImage> LoadImage()
-{
-    auto imageLoader = FileImageLoader();
-    auto data = imageLoader.LoadImageData(ImageSourceInfo(FILE_JPG));
-    auto image = SkImage::MakeFromEncoded(data);
-    GTEST_LOG_(INFO) << "ImageCompressorTest LoadImage " << image;
-    if (image) {
-        return image->makeRasterImage();
-    }
-    return nullptr;
+static sk_sp<SkImage> LoadImage() {
+  auto imageLoader = FileImageLoader();
+  auto data = imageLoader.LoadImageData(ImageSourceInfo(FILE_JPG));
+  auto image = SkImage::MakeFromEncoded(data);
+  GTEST_LOG_(INFO) << "ImageCompressorTest LoadImage " << image;
+  if (image) {
+    return image->makeRasterImage();
+  }
+  return nullptr;
 }
 
 /**
@@ -53,20 +49,19 @@ static sk_sp<SkImage> LoadImage()
  * @tc.type: FUNC
  * @tc.require: issueI5PFV6
  */
-HWTEST_F(ImageCompressorTest, ImageCompressor001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. init instance
-     * @tc.expected: parts inited
-     */
-    instance->Init();
-    ImageCompressor::PartInfo p = {};
-    for (int i = 0; i < 1024; i++) {
-        instance->InitPartitionInfo(&p, instance->partitions_[1], 1);
-        instance->InitPartitionInfo(&p, instance->partitions_[1], 2);
-        instance->InitPartitionInfo(&p, instance->partitions_[1], 3);
-    }
-    ASSERT_TRUE(instance->parts_.size() > 0);
+HWTEST_F(ImageCompressorTest, ImageCompressor001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. init instance
+   * @tc.expected: parts inited
+   */
+  instance->Init();
+  ImageCompressor::PartInfo p = {};
+  for (int i = 0; i < 1024; i++) {
+    instance->InitPartitionInfo(&p, instance->partitions_[1], 1);
+    instance->InitPartitionInfo(&p, instance->partitions_[1], 2);
+    instance->InitPartitionInfo(&p, instance->partitions_[1], 3);
+  }
+  ASSERT_TRUE(instance->parts_.size() > 0);
 }
 
 /**
@@ -75,26 +70,25 @@ HWTEST_F(ImageCompressorTest, ImageCompressor001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5PFV6
  */
-HWTEST_F(ImageCompressorTest, ImageCompressor002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. cache images one by one.
-     */
-    std::string &path = const_cast<std::string &>(instance->shader_path_);
-    path = "";
-    instance->Init();
-    auto image = LoadImage();
-    if (image && instance->CanCompress()) {
-        SkPixmap pixmap;
-        image->peekPixels(&pixmap);
-        std::string key = "key2";
-        int32_t width = static_cast<int32_t>(pixmap.width());
-        int32_t height = static_cast<int32_t>(pixmap.height());
-        auto compressData = instance->GpuCompress(key, pixmap, width, height);
-        ASSERT_TRUE(compressData == nullptr);
-        instance->WriteToFile(key, compressData, {width, height});
-    }
-    path = "/system/bin/astc.bin";
+HWTEST_F(ImageCompressorTest, ImageCompressor002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. cache images one by one.
+   */
+  std::string &path = const_cast<std::string &>(instance->shader_path_);
+  path = "";
+  instance->Init();
+  auto image = LoadImage();
+  if (image && instance->CanCompress()) {
+    SkPixmap pixmap;
+    image->peekPixels(&pixmap);
+    std::string key = "key2";
+    int32_t width = static_cast<int32_t>(pixmap.width());
+    int32_t height = static_cast<int32_t>(pixmap.height());
+    auto compressData = instance->GpuCompress(key, pixmap, width, height);
+    ASSERT_TRUE(compressData == nullptr);
+    instance->WriteToFile(key, compressData, {width, height});
+  }
+  path = "/system/bin/astc.bin";
 }
 
 /**
@@ -103,20 +97,19 @@ HWTEST_F(ImageCompressorTest, ImageCompressor002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5PFV6
  */
-HWTEST_F(ImageCompressorTest, ImageCompressor003, TestSize.Level1)
-{
-    instance->Init();
-    auto image = LoadImage();
-    if (image && instance->CanCompress()) {
-        SkPixmap pixmap;
-        image->peekPixels(&pixmap);
-        std::string key = "key3";
-        int32_t width = static_cast<int32_t>(pixmap.width());
-        int32_t height = static_cast<int32_t>(pixmap.height());
-        auto compressData = instance->GpuCompress(key, pixmap, width, height);
-        ASSERT_TRUE(compressData != nullptr);
-        instance->WriteToFile(key, compressData, {width, height});
-    }
+HWTEST_F(ImageCompressorTest, ImageCompressor003, TestSize.Level1) {
+  instance->Init();
+  auto image = LoadImage();
+  if (image && instance->CanCompress()) {
+    SkPixmap pixmap;
+    image->peekPixels(&pixmap);
+    std::string key = "key3";
+    int32_t width = static_cast<int32_t>(pixmap.width());
+    int32_t height = static_cast<int32_t>(pixmap.height());
+    auto compressData = instance->GpuCompress(key, pixmap, width, height);
+    ASSERT_TRUE(compressData != nullptr);
+    instance->WriteToFile(key, compressData, {width, height});
+  }
 }
 
 /**
@@ -125,21 +118,20 @@ HWTEST_F(ImageCompressorTest, ImageCompressor003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5PFV6
  */
-HWTEST_F(ImageCompressorTest, ImageCompressor004, TestSize.Level1)
-{
-    instance->Init();
-    instance->maxErr_ = 0;
-    auto image = LoadImage();
-    if (image && instance->CanCompress()) {
-        SkPixmap pixmap;
-        image->peekPixels(&pixmap);
-        std::string key = "key4";
-        int32_t width = static_cast<int32_t>(pixmap.width());
-        int32_t height = static_cast<int32_t>(pixmap.height());
-        auto compressData = instance->GpuCompress(key, pixmap, width, height);
-        ASSERT_TRUE(compressData == nullptr);
-        instance->WriteToFile(key, compressData, {width, height});
-    }
+HWTEST_F(ImageCompressorTest, ImageCompressor004, TestSize.Level1) {
+  instance->Init();
+  instance->maxErr_ = 0;
+  auto image = LoadImage();
+  if (image && instance->CanCompress()) {
+    SkPixmap pixmap;
+    image->peekPixels(&pixmap);
+    std::string key = "key4";
+    int32_t width = static_cast<int32_t>(pixmap.width());
+    int32_t height = static_cast<int32_t>(pixmap.height());
+    auto compressData = instance->GpuCompress(key, pixmap, width, height);
+    ASSERT_TRUE(compressData == nullptr);
+    instance->WriteToFile(key, compressData, {width, height});
+  }
 }
 
 /**
@@ -148,24 +140,23 @@ HWTEST_F(ImageCompressorTest, ImageCompressor004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5PFV6
  */
-HWTEST_F(ImageCompressorTest, ImageCompressor005, TestSize.Level1)
-{
-    instance->Init();
-    auto image = LoadImage();
-    if (image && instance->CanCompress()) {
-        SkPixmap pixmap;
-        image->peekPixels(&pixmap);
-        std::string key = "key5";
-        int32_t width = static_cast<int32_t>(pixmap.width());
-        int32_t height = static_cast<int32_t>(pixmap.height());
-        auto compressData = instance->GpuCompress(key, pixmap, width, height);
-        ASSERT_TRUE(compressData != nullptr);
-        instance->WriteToFile(key, compressData, {width, height});
-        auto task = instance->ScheduleReleaseTask();
-        task();
-        ASSERT_TRUE(instance->context_ == nullptr);
-        instance->InitRecords();
-    }
+HWTEST_F(ImageCompressorTest, ImageCompressor005, TestSize.Level1) {
+  instance->Init();
+  auto image = LoadImage();
+  if (image && instance->CanCompress()) {
+    SkPixmap pixmap;
+    image->peekPixels(&pixmap);
+    std::string key = "key5";
+    int32_t width = static_cast<int32_t>(pixmap.width());
+    int32_t height = static_cast<int32_t>(pixmap.height());
+    auto compressData = instance->GpuCompress(key, pixmap, width, height);
+    ASSERT_TRUE(compressData != nullptr);
+    instance->WriteToFile(key, compressData, {width, height});
+    auto task = instance->ScheduleReleaseTask();
+    task();
+    ASSERT_TRUE(instance->context_ == nullptr);
+    instance->InitRecords();
+  }
 }
 
 /**
@@ -174,19 +165,18 @@ HWTEST_F(ImageCompressorTest, ImageCompressor005, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5PFV6
  */
-HWTEST_F(ImageCompressorTest, ImageCompressor006, TestSize.Level1)
-{
-    instance->Init();
-    auto image = LoadImage();
-    if (image && instance->CanCompress()) {
-        SkPixmap pixmap;
-        image->peekPixels(&pixmap);
-        std::string key = "key6";
-        int32_t width = 0;
-        int32_t height = 0;
-        auto compressData = instance->GpuCompress(key, pixmap, width, height);
-        ASSERT_TRUE(compressData == nullptr);
-    }
+HWTEST_F(ImageCompressorTest, ImageCompressor006, TestSize.Level1) {
+  instance->Init();
+  auto image = LoadImage();
+  if (image && instance->CanCompress()) {
+    SkPixmap pixmap;
+    image->peekPixels(&pixmap);
+    std::string key = "key6";
+    int32_t width = 0;
+    int32_t height = 0;
+    auto compressData = instance->GpuCompress(key, pixmap, width, height);
+    ASSERT_TRUE(compressData == nullptr);
+  }
 }
 
 /**
@@ -195,20 +185,19 @@ HWTEST_F(ImageCompressorTest, ImageCompressor006, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5PFV6
  */
-HWTEST_F(ImageCompressorTest, ImageCompressor007, TestSize.Level1)
-{
-    instance->Init();
-    auto image = LoadImage();
-    if (image && instance->CanCompress()) {
-        SkPixmap pixmap;
-        image->peekPixels(&pixmap);
-        std::string key = "key7";
-        int32_t width = static_cast<int32_t>(pixmap.width());
-        int32_t height = static_cast<int32_t>(pixmap.height());
-        auto compressData = instance->GpuCompress(key, pixmap, width, height);
-        auto strip = instance->StripFileHeader(compressData);
-        ASSERT_TRUE(strip != nullptr);
-    }
+HWTEST_F(ImageCompressorTest, ImageCompressor007, TestSize.Level1) {
+  instance->Init();
+  auto image = LoadImage();
+  if (image && instance->CanCompress()) {
+    SkPixmap pixmap;
+    image->peekPixels(&pixmap);
+    std::string key = "key7";
+    int32_t width = static_cast<int32_t>(pixmap.width());
+    int32_t height = static_cast<int32_t>(pixmap.height());
+    auto compressData = instance->GpuCompress(key, pixmap, width, height);
+    auto strip = instance->StripFileHeader(compressData);
+    ASSERT_TRUE(strip != nullptr);
+  }
 }
 
 /**
@@ -217,14 +206,13 @@ HWTEST_F(ImageCompressorTest, ImageCompressor007, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5PFV6
  */
-HWTEST_F(ImageCompressorTest, TestSwitch001, TestSize.Level1)
-{
-    instance->Init();
-    instance->switch_ = false;
-    ASSERT_TRUE(!instance->CanCompress());
-    instance->switch_ = true;
-    instance->clOk_ = true;
-    ASSERT_TRUE(instance->CanCompress());
+HWTEST_F(ImageCompressorTest, TestSwitch001, TestSize.Level1) {
+  instance->Init();
+  instance->switch_ = false;
+  ASSERT_TRUE(!instance->CanCompress());
+  instance->switch_ = true;
+  instance->clOk_ = true;
+  ASSERT_TRUE(instance->CanCompress());
 }
 
 } // namespace OHOS::Ace

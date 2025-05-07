@@ -22,29 +22,29 @@
 #include "core/pipeline/base/composed_element.h"
 namespace OHOS::Ace::V2 {
 class ACE_EXPORT MarqueeComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(MarqueeComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(MarqueeComposedElement, InspectorComposedElement)
 
 public:
-    explicit MarqueeComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~MarqueeComposedElement() override = default;
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return MarqueeElement::TypeId();
-    }
+  explicit MarqueeComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~MarqueeComposedElement() override = default;
+  AceType::IdType GetTargetTypeId() const override {
+    return MarqueeElement::TypeId();
+  }
 
-    std::string GetValue() const;
-    std::string GetStep() const;
-    std::string GetLoop() const;
-    std::string GetStart() const;
-    std::string GetFromStart() const;
-    std::string GetFontSize() const;
-    std::string GetFontColor() const;
-    
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetValue() const;
+  std::string GetStep() const;
+  std::string GetLoop() const;
+  std::string GetStart() const;
+  std::string GetFromStart() const;
+  std::string GetFontSize() const;
+  std::string GetFontColor() const;
+
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
 private:
-    RefPtr<RenderMarquee> GetRenderMarquee() const;
+  RefPtr<RenderMarquee> GetRenderMarquee() const;
 };
 } // namespace OHOS::Ace::V2
 

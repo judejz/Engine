@@ -17,27 +17,27 @@
 
 namespace OHOS::Ace {
 
-void CanvasDeclaration::InitSpecialized()
-{
-    // No specialized info for canvas.
+void CanvasDeclaration::InitSpecialized() {
+  // No specialized info for canvas.
 }
 
-bool CanvasDeclaration::SetSpecializedAttr(const std::pair<std::string, std::string>& attr)
-{
-    // No specialized attr for canvas.
-    return false;
+bool CanvasDeclaration::SetSpecializedAttr(
+    const std::pair<std::string, std::string> &attr) {
+  // No specialized attr for canvas.
+  return false;
 }
 
-bool CanvasDeclaration::SetSpecializedStyle(const std::pair<std::string, std::string>& style)
-{
-    // No specialized style for canvas.
-    return false;
+bool CanvasDeclaration::SetSpecializedStyle(
+    const std::pair<std::string, std::string> &style) {
+  // No specialized style for canvas.
+  return false;
 }
 
-bool CanvasDeclaration::SetSpecializedEvent(int32_t pageId, const std::string& eventId, const std::string& event)
-{
-    // No specialized event for canvas.
-    return false;
+bool CanvasDeclaration::SetSpecializedEvent(int32_t pageId,
+                                            const std::string &eventId,
+                                            const std::string &event) {
+  // No specialized event for canvas.
+  return false;
 }
 
 } // namespace OHOS::Ace

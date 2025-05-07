@@ -31,20 +31,24 @@ namespace OHOS {
 namespace Rosen {
 class RS_EXPORT FontCollection {
 public:
-    static std::shared_ptr<FontCollection> From(std::shared_ptr<txt::FontCollection> fontCollection);
-    static std::shared_ptr<FontCollection> Create();
-    virtual ~FontCollection() = default;
+  static std::shared_ptr<FontCollection>
+  From(std::shared_ptr<txt::FontCollection> fontCollection);
+  static std::shared_ptr<FontCollection> Create();
+  virtual ~FontCollection() = default;
 
-    virtual void DisableFallback() = 0;
-    virtual void DisableSystemFont() = 0;
-    virtual std::shared_ptr<Drawing::Typeface> LoadFont(
-        const std::string &familyName, const uint8_t *data, size_t datalen) = 0;
-    virtual std::shared_ptr<Drawing::Typeface> LoadThemeFont(
-        const std::string &familyName, const uint8_t *data, size_t datalen) = 0;
-    virtual std::shared_ptr<Drawing::FontMgr> GetFontMgr() = 0;
-    virtual bool RegisterTypeface(std::shared_ptr<Drawing::Typeface> typeface) = 0;
+  virtual void DisableFallback() = 0;
+  virtual void DisableSystemFont() = 0;
+  virtual std::shared_ptr<Drawing::Typeface>
+  LoadFont(const std::string &familyName, const uint8_t *data,
+           size_t datalen) = 0;
+  virtual std::shared_ptr<Drawing::Typeface>
+  LoadThemeFont(const std::string &familyName, const uint8_t *data,
+                size_t datalen) = 0;
+  virtual std::shared_ptr<Drawing::FontMgr> GetFontMgr() = 0;
+  virtual bool
+  RegisterTypeface(std::shared_ptr<Drawing::Typeface> typeface) = 0;
 
-    virtual void ClearCaches() = 0;
+  virtual void ClearCaches() = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

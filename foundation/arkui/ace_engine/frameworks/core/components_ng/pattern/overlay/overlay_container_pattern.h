@@ -21,23 +21,19 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT OverlayContainerPattern : public Pattern, public FocusView {
-    DECLARE_ACE_TYPE(OverlayContainerPattern, Pattern, FocusView);
+  DECLARE_ACE_TYPE(OverlayContainerPattern, Pattern, FocusView);
 
 public:
-    OverlayContainerPattern() = default;
-    ~OverlayContainerPattern() override = default;
+  OverlayContainerPattern() = default;
+  ~OverlayContainerPattern() override = default;
 
-    void BeforeCreateLayoutWrapper() override;
+  void BeforeCreateLayoutWrapper() override;
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
 
-    std::list<int32_t> GetRouteOfFirstScope() override
-    {
-        return {};
-    }
+  std::list<int32_t> GetRouteOfFirstScope() override { return {}; }
 };
 } // namespace OHOS::Ace::NG
 

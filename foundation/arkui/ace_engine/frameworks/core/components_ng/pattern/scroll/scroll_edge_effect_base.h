@@ -28,99 +28,76 @@ namespace OHOS::Ace::NG {
 using EdgeCallback = std::function<double()>;
 
 class ScrollEdgeEffectBase : public AceType {
-    DECLARE_ACE_TYPE(ScrollEdgeEffectBase, AceType);
+  DECLARE_ACE_TYPE(ScrollEdgeEffectBase, AceType);
 
 public:
-    explicit ScrollEdgeEffectBase(EdgeEffect edgeEffect) : edgeEffect_(edgeEffect) {}
+  explicit ScrollEdgeEffectBase(EdgeEffect edgeEffect)
+      : edgeEffect_(edgeEffect) {}
 
-    ScrollEdgeEffectBase() : edgeEffect_(EdgeEffect::SPRING) {}
+  ScrollEdgeEffectBase() : edgeEffect_(EdgeEffect::SPRING) {}
 
-    ~ScrollEdgeEffectBase() override
-    {
-        scrollable_ = nullptr;
-    }
+  ~ScrollEdgeEffectBase() override { scrollable_ = nullptr; }
 
-    EdgeEffect GetEdgeEffect() const
-    {
-        return edgeEffect_;
-    }
+  EdgeEffect GetEdgeEffect() const { return edgeEffect_; }
 
-    // support layout out of boundary fill with blank
-    bool IsRestrictBoundary() const
-    {
-        return edgeEffect_ != EdgeEffect::SPRING;
-    }
+  // support layout out of boundary fill with blank
+  bool IsRestrictBoundary() const { return edgeEffect_ != EdgeEffect::SPRING; }
 
-    bool IsFadeEffect() const
-    {
-        return edgeEffect_ == EdgeEffect::FADE;
-    }
+  bool IsFadeEffect() const { return edgeEffect_ == EdgeEffect::FADE; }
 
-    bool IsNoneEffect() const
-    {
-        return edgeEffect_ == EdgeEffect::NONE;
-    }
+  bool IsNoneEffect() const { return edgeEffect_ == EdgeEffect::NONE; }
 
-    bool IsSpringEffect() const
-    {
-        return edgeEffect_ == EdgeEffect::SPRING;
-    }
+  bool IsSpringEffect() const { return edgeEffect_ == EdgeEffect::SPRING; }
 
-    void SetScrollable(const RefPtr<Scrollable>& scrollable)
-    {
-        scrollable_ = scrollable;
-    }
+  void SetScrollable(const RefPtr<Scrollable> &scrollable) {
+    scrollable_ = scrollable;
+  }
 
-    void SetCurrentPositionCallback(const EdgeCallback& currentPositionCallback)
-    {
-        currentPositionCallback_ = currentPositionCallback;
-    }
+  void SetCurrentPositionCallback(const EdgeCallback &currentPositionCallback) {
+    currentPositionCallback_ = currentPositionCallback;
+  }
 
-    void SetLeadingCallback(const EdgeCallback& leadingCallback)
-    {
-        leadingCallback_ = leadingCallback;
-    }
+  void SetLeadingCallback(const EdgeCallback &leadingCallback) {
+    leadingCallback_ = leadingCallback;
+  }
 
-    void SetTrailingCallback(const EdgeCallback& trainingCallback)
-    {
-        trailingCallback_ = trainingCallback;
-    }
+  void SetTrailingCallback(const EdgeCallback &trainingCallback) {
+    trailingCallback_ = trainingCallback;
+  }
 
-    void SetInitLeadingCallback(const EdgeCallback& initLeadingCallback)
-    {
-        initLeadingCallback_ = initLeadingCallback;
-    }
+  void SetInitLeadingCallback(const EdgeCallback &initLeadingCallback) {
+    initLeadingCallback_ = initLeadingCallback;
+  }
 
-    void SetInitTrailingCallback(const EdgeCallback& initTrainingCallback)
-    {
-        initTrailingCallback_ = initTrainingCallback;
-    }
+  void SetInitTrailingCallback(const EdgeCallback &initTrainingCallback) {
+    initTrailingCallback_ = initTrainingCallback;
+  }
 
-    // common use
-    virtual void InitialEdgeEffect() {}
+  // common use
+  virtual void InitialEdgeEffect() {}
 
-    // fade effect use
-    virtual double CalculateOverScroll(double oldPosition, bool isReachMax)
-    {
-        return 0.0;
-    }
+  // fade effect use
+  virtual double CalculateOverScroll(double oldPosition, bool isReachMax) {
+    return 0.0;
+  }
 
-    // spring effect use
-    virtual void RegisterSpringCallback() {}
+  // spring effect use
+  virtual void RegisterSpringCallback() {}
 
-    virtual void ProcessScrollOver(double velocity) {}
-    virtual void ProcessSpringUpdate() {}
+  virtual void ProcessScrollOver(double velocity) {}
+  virtual void ProcessSpringUpdate() {}
+
 protected:
-    RefPtr<Scrollable> scrollable_;
-    EdgeCallback currentPositionCallback_; // get current position
-    EdgeCallback leadingCallback_; // get stable min extent
-    EdgeCallback trailingCallback_; // get stable max extent
-    EdgeCallback initLeadingCallback_; // get current min extent
-    EdgeCallback initTrailingCallback_; // get current max extent
+  RefPtr<Scrollable> scrollable_;
+  EdgeCallback currentPositionCallback_; // get current position
+  EdgeCallback leadingCallback_;         // get stable min extent
+  EdgeCallback trailingCallback_;        // get stable max extent
+  EdgeCallback initLeadingCallback_;     // get current min extent
+  EdgeCallback initTrailingCallback_;    // get current max extent
 private:
-    EdgeEffect edgeEffect_;
+  EdgeEffect edgeEffect_;
 };
 
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SCROLL_SCROLL_EDGE_EFFECT_BASE_NG_H

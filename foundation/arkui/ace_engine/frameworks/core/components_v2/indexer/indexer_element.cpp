@@ -18,84 +18,87 @@
 #include "core/components_v2/indexer/indexer_component.h"
 
 namespace OHOS::Ace::V2 {
-void IndexerElement::PerformBuild()
-{
-    RefPtr<IndexerComponent> indexer = AceType::DynamicCast<IndexerComponent>(component_);
-    if (indexer) {
-        LOGI("[indexer] PerformBuild: Build Indexer");
-        ComponentGroupElement::PerformBuild();
-    }
+void IndexerElement::PerformBuild() {
+  RefPtr<IndexerComponent> indexer =
+      AceType::DynamicCast<IndexerComponent>(component_);
+  if (indexer) {
+    LOGI("[indexer] PerformBuild: Build Indexer");
+    ComponentGroupElement::PerformBuild();
+  }
 }
 
-bool IndexerElement::IndexMoveUp()
-{
-    RefPtr<RenderIndexer> renderIndexer = AceType::DynamicCast<RenderIndexer>(renderNode_);
+bool IndexerElement::IndexMoveUp() {
+  RefPtr<RenderIndexer> renderIndexer =
+      AceType::DynamicCast<RenderIndexer>(renderNode_);
+  int32_t index = renderIndexer->GetFocusIndex();
+  auto prevItem = prevFocusedItem_.Upgrade();
+  if (prevItem) {
+    prevItem->SetFocused(false);
+  }
+  index -= 1;
+  if (index < 0) {
+    renderIndexer->SetFocusIndex(-1);
+    renderIndexer->ClearFocusAnimation();
+    return false;
+  }
+  auto indexerItem = renderIndexer->GetSpecificItem(index);
+  if (!indexerItem) {
+    return false;
+  }
+
+  indexerItem->SetFocused(true);
+  renderIndexer->HandleFocusAnimation(indexerItem->GetLayoutSize(),
+                                      indexerItem->GetGlobalOffset());
+  renderIndexer->MoveSectionWithIndexer(index);
+  renderIndexer->SetFocusIndex(index);
+  prevFocusedItem_ = indexerItem;
+  return true;
+}
+
+bool IndexerElement::IndexMoveDown() {
+  RefPtr<RenderIndexer> renderIndexer =
+      AceType::DynamicCast<RenderIndexer>(renderNode_);
+  int32_t index = renderIndexer->GetFocusIndex();
+  auto prevItem = prevFocusedItem_.Upgrade();
+  if (prevItem) {
+    prevItem->SetFocused(false);
+  }
+  index += 1;
+  auto indexerItem = renderIndexer->GetSpecificItem(index);
+  if (!indexerItem) {
+    renderIndexer->ClearFocusAnimation();
+    return false;
+  }
+
+  indexerItem->SetFocused(true);
+  renderIndexer->HandleFocusAnimation(indexerItem->GetLayoutSize(),
+                                      indexerItem->GetGlobalOffset());
+  renderIndexer->MoveSectionWithIndexer(index);
+  renderIndexer->SetFocusIndex(index);
+  prevFocusedItem_ = indexerItem;
+  return true;
+}
+
+bool IndexerElement::OnKeyEvent(const KeyEvent &keyEvent) {
+  if (keyEvent.action != KeyAction::DOWN) {
+    return false;
+  }
+  if (keyEvent.code == KeyCode::KEY_DPAD_UP) {
+    return IndexMoveUp();
+  } else if (keyEvent.code == KeyCode::KEY_DPAD_DOWN) {
+    return IndexMoveDown();
+  } else if (keyEvent.code == KeyCode::KEY_ENTER ||
+             keyEvent.code == KeyCode::KEY_NUMPAD_ENTER) {
+    RefPtr<RenderIndexer> renderIndexer =
+        AceType::DynamicCast<RenderIndexer>(renderNode_);
     int32_t index = renderIndexer->GetFocusIndex();
-    auto prevItem = prevFocusedItem_.Upgrade();
-    if (prevItem) {
-        prevItem->SetFocused(false);
+    if (index > -1) {
+      renderIndexer->MoveSectionWithIndexer(index);
+      return true;
     }
-    index -= 1;
-    if (index < 0) {
-        renderIndexer->SetFocusIndex(-1);
-        renderIndexer->ClearFocusAnimation();
-        return false;
-    }
-    auto indexerItem = renderIndexer->GetSpecificItem(index);
-    if (!indexerItem) {
-        return false;
-    }
-
-    indexerItem->SetFocused(true);
-    renderIndexer->HandleFocusAnimation(indexerItem->GetLayoutSize(), indexerItem->GetGlobalOffset());
-    renderIndexer->MoveSectionWithIndexer(index);
-    renderIndexer->SetFocusIndex(index);
-    prevFocusedItem_ = indexerItem;
-    return true;
-}
-
-bool IndexerElement::IndexMoveDown()
-{
-    RefPtr<RenderIndexer> renderIndexer = AceType::DynamicCast<RenderIndexer>(renderNode_);
-    int32_t index = renderIndexer->GetFocusIndex();
-    auto prevItem = prevFocusedItem_.Upgrade();
-    if (prevItem) {
-        prevItem->SetFocused(false);
-    }
-    index += 1;
-    auto indexerItem = renderIndexer->GetSpecificItem(index);
-    if (!indexerItem) {
-        renderIndexer->ClearFocusAnimation();
-        return false;
-    }
-    
-    indexerItem->SetFocused(true);
-    renderIndexer->HandleFocusAnimation(indexerItem->GetLayoutSize(), indexerItem->GetGlobalOffset());
-    renderIndexer->MoveSectionWithIndexer(index);
-    renderIndexer->SetFocusIndex(index);
-    prevFocusedItem_ = indexerItem;
-    return true;
-}
-
-bool IndexerElement::OnKeyEvent(const KeyEvent& keyEvent)
-{
-    if (keyEvent.action != KeyAction::DOWN) {
-        return false;
-    }
-    if (keyEvent.code == KeyCode::KEY_DPAD_UP) {
-        return IndexMoveUp();
-    } else if (keyEvent.code == KeyCode::KEY_DPAD_DOWN) {
-        return IndexMoveDown();
-    } else if (keyEvent.code == KeyCode::KEY_ENTER || keyEvent.code == KeyCode::KEY_NUMPAD_ENTER) {
-        RefPtr<RenderIndexer> renderIndexer = AceType::DynamicCast<RenderIndexer>(renderNode_);
-        int32_t index = renderIndexer->GetFocusIndex();
-        if (index > -1) {
-            renderIndexer->MoveSectionWithIndexer(index);
-            return true;
-        }
-        return false;
-    } else {
-        return false;
-    }
+    return false;
+  } else {
+    return false;
+  }
 }
 } // namespace OHOS::Ace::V2

@@ -29,19 +29,20 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT ModelPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(ModelPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(ModelPaintMethod, NodePaintMethod)
 public:
-    ModelPaintMethod(const WeakPtr<ModelAdapterWrapper>& adapter);
-    ~ModelPaintMethod() override = default;
+  ModelPaintMethod(const WeakPtr<ModelAdapterWrapper> &adapter);
+  ~ModelPaintMethod() override = default;
 
-    CanvasDrawFunction GetContentDrawFunction(PaintWrapper* paintWrapper) override;
+  CanvasDrawFunction
+  GetContentDrawFunction(PaintWrapper *paintWrapper) override;
 
 private:
-    void PerformPaint(RSCanvas& canvas, PaintWrapper* paintWrapper);
-    void OnPaintFinish();
+  void PerformPaint(RSCanvas &canvas, PaintWrapper *paintWrapper);
+  void OnPaintFinish();
 
-    WeakPtr<ModelAdapterWrapper> modelAdapter_;
-    ACE_DISALLOW_COPY_AND_MOVE(ModelPaintMethod);
+  WeakPtr<ModelAdapterWrapper> modelAdapter_;
+  ACE_DISALLOW_COPY_AND_MOVE(ModelPaintMethod);
 };
 
 } // namespace OHOS::Ace::NG

@@ -28,59 +28,60 @@ const char ANIMATION_CALC_MODE_SPLINE[] = "spline";
 
 } // namespace
 
-DOMSvgAnimate::DOMSvgAnimate(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName) {}
+DOMSvgAnimate::DOMSvgAnimate(NodeId nodeId, const std::string &nodeName)
+    : DOMNode(nodeId, nodeName) {}
 
-void DOMSvgAnimate::PrepareSpecializedComponent()
-{
-    if (!animateComponent_) {
-        animateComponent_ = AceType::MakeRefPtr<SvgAnimateComponent>(std::to_string(GetNodeId()), GetTag());
-    }
-    SetAnimateAttrs();
+void DOMSvgAnimate::PrepareSpecializedComponent() {
+  if (!animateComponent_) {
+    animateComponent_ = AceType::MakeRefPtr<SvgAnimateComponent>(
+        std::to_string(GetNodeId()), GetTag());
+  }
+  SetAnimateAttrs();
 }
 
-void DOMSvgAnimate::SetAnimateAttrs()
-{
-    auto declaration = AceType::DynamicCast<SvgAnimateDeclaration>(declaration_);
-    if (!declaration) {
-        return;
-    }
-    animateComponent_->SetBegin(declaration->GetBegin());
-    animateComponent_->SetDur(declaration->GetDur());
-    animateComponent_->SetEnd(declaration->GetEnd());
-    animateComponent_->SetRepeatCount(declaration->GetRepeatCount());
-    Fill fillMode = (declaration->GetFillMode() == ANIMATION_FILL_MODE_FREEZE ? Fill::FREEZE : Fill::REMOVE);
-    animateComponent_->SetFillMode(fillMode);
-    animateComponent_->SetCalcMode(ConvertCalcMode(declaration->GetCalcMode()));
-    animateComponent_->SetValues(declaration->GetValues());
-    animateComponent_->SetKeyTimes(declaration->GetKeyTimes());
-    animateComponent_->SetKeySplines(declaration->GetKeySplines());
-    animateComponent_->SetFrom(declaration->GetFrom());
-    animateComponent_->SetTo(declaration->GetTo());
-    animateComponent_->SetAttributeName(declaration->GetAttributeName());
+void DOMSvgAnimate::SetAnimateAttrs() {
+  auto declaration = AceType::DynamicCast<SvgAnimateDeclaration>(declaration_);
+  if (!declaration) {
+    return;
+  }
+  animateComponent_->SetBegin(declaration->GetBegin());
+  animateComponent_->SetDur(declaration->GetDur());
+  animateComponent_->SetEnd(declaration->GetEnd());
+  animateComponent_->SetRepeatCount(declaration->GetRepeatCount());
+  Fill fillMode =
+      (declaration->GetFillMode() == ANIMATION_FILL_MODE_FREEZE ? Fill::FREEZE
+                                                                : Fill::REMOVE);
+  animateComponent_->SetFillMode(fillMode);
+  animateComponent_->SetCalcMode(ConvertCalcMode(declaration->GetCalcMode()));
+  animateComponent_->SetValues(declaration->GetValues());
+  animateComponent_->SetKeyTimes(declaration->GetKeyTimes());
+  animateComponent_->SetKeySplines(declaration->GetKeySplines());
+  animateComponent_->SetFrom(declaration->GetFrom());
+  animateComponent_->SetTo(declaration->GetTo());
+  animateComponent_->SetAttributeName(declaration->GetAttributeName());
 
-    if (animateComponent_->GetSvgAnimateType() == SvgAnimateType::MOTION) {
-        animateComponent_->SetKeyPoints(declaration->GetKeyPoints());
-        animateComponent_->SetPath(declaration->GetPath());
-        animateComponent_->SetRotate(declaration->GetRotate());
-    }
-    if (animateComponent_->GetSvgAnimateType() == SvgAnimateType::TRANSFORM) {
-        animateComponent_->SetTransformType(declaration->GetTransformType());
-    }
+  if (animateComponent_->GetSvgAnimateType() == SvgAnimateType::MOTION) {
+    animateComponent_->SetKeyPoints(declaration->GetKeyPoints());
+    animateComponent_->SetPath(declaration->GetPath());
+    animateComponent_->SetRotate(declaration->GetRotate());
+  }
+  if (animateComponent_->GetSvgAnimateType() == SvgAnimateType::TRANSFORM) {
+    animateComponent_->SetTransformType(declaration->GetTransformType());
+  }
 }
 
-CalcMode DOMSvgAnimate::ConvertCalcMode(const std::string& val) const
-{
-    CalcMode calcMode;
-    if (val == ANIMATION_CALC_MODE_DISCRETE) {
-        calcMode = CalcMode::DISCRETE;
-    } else if (val == ANIMATION_CALC_MODE_PACED) {
-        calcMode = CalcMode::PACED;
-    } else if (val == ANIMATION_CALC_MODE_SPLINE) {
-        calcMode = CalcMode::SPLINE;
-    } else {
-        calcMode = CalcMode::LINEAR;
-    }
-    return calcMode;
+CalcMode DOMSvgAnimate::ConvertCalcMode(const std::string &val) const {
+  CalcMode calcMode;
+  if (val == ANIMATION_CALC_MODE_DISCRETE) {
+    calcMode = CalcMode::DISCRETE;
+  } else if (val == ANIMATION_CALC_MODE_PACED) {
+    calcMode = CalcMode::PACED;
+  } else if (val == ANIMATION_CALC_MODE_SPLINE) {
+    calcMode = CalcMode::SPLINE;
+  } else {
+    calcMode = CalcMode::LINEAR;
+  }
+  return calcMode;
 }
 
 } // namespace OHOS::Ace::Framework

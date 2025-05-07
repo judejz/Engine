@@ -34,88 +34,69 @@ class NodePaintMethod;
 
 // PaintWrapper are used to flush dirty render task.
 class PaintWrapper : public virtual AceType {
-    DECLARE_ACE_TYPE(PaintWrapper, AceType)
+  DECLARE_ACE_TYPE(PaintWrapper, AceType)
 
 public:
-    PaintWrapper(WeakPtr<RenderContext> renderContext, RefPtr<GeometryNode> geometryNode,
-        RefPtr<PaintProperty> layoutProperty, RefPtr<ExtensionHandler> handler = nullptr);
-    ~PaintWrapper() override;
+  PaintWrapper(WeakPtr<RenderContext> renderContext,
+               RefPtr<GeometryNode> geometryNode,
+               RefPtr<PaintProperty> layoutProperty,
+               RefPtr<ExtensionHandler> handler = nullptr);
+  ~PaintWrapper() override;
 
-    void SetNodePaintMethod(const RefPtr<NodePaintMethod>& nodePaintImpl);
+  void SetNodePaintMethod(const RefPtr<NodePaintMethod> &nodePaintImpl);
 
-    void SetTaskThread(TaskThread taskThread)
-    {
-        taskThread_ = taskThread;
-    }
+  void SetTaskThread(TaskThread taskThread) { taskThread_ = taskThread; }
 
-    void FlushRender();
+  void FlushRender();
 
-    TaskThread CanRunOnWhichThread() const
-    {
-        return taskThread_;
-    }
+  TaskThread CanRunOnWhichThread() const { return taskThread_; }
 
-    bool CheckShouldRunOnMain() const
-    {
-        return (CanRunOnWhichThread() & MAIN_TASK) == MAIN_TASK;
-    }
+  bool CheckShouldRunOnMain() const {
+    return (CanRunOnWhichThread() & MAIN_TASK) == MAIN_TASK;
+  }
 
-    const RefPtr<PaintProperty>& GetPaintProperty() const
-    {
-        return paintProperty_;
-    }
+  const RefPtr<PaintProperty> &GetPaintProperty() const {
+    return paintProperty_;
+  }
 
-    const RefPtr<GeometryNode>& GetGeometryNode() const
-    {
-        return geometryNode_;
-    }
+  const RefPtr<GeometryNode> &GetGeometryNode() const { return geometryNode_; }
 
-    RefPtr<RenderContext> GetRenderContext() const
-    {
-        return renderContext_.Upgrade();
-    }
+  RefPtr<RenderContext> GetRenderContext() const {
+    return renderContext_.Upgrade();
+  }
 
-    SizeF GetContentSize() const
-    {
-        return geometryNode_->GetContentSize();
-    }
+  SizeF GetContentSize() const { return geometryNode_->GetContentSize(); }
 
-    OffsetF GetContentOffset() const
-    {
-        return geometryNode_->GetContentOffset();
-    }
+  OffsetF GetContentOffset() const { return geometryNode_->GetContentOffset(); }
 
-    bool HasForegroundColor() const
-    {
-        auto renderContext = renderContext_.Upgrade();
-        return renderContext->HasForegroundColor();
-    }
+  bool HasForegroundColor() const {
+    auto renderContext = renderContext_.Upgrade();
+    return renderContext->HasForegroundColor();
+  }
 
-    bool HasForegroundColorStrategy() const
-    {
-        auto renderContext = renderContext_.Upgrade();
-        return renderContext->HasForegroundColorStrategy();
-    }
+  bool HasForegroundColorStrategy() const {
+    auto renderContext = renderContext_.Upgrade();
+    return renderContext->HasForegroundColorStrategy();
+  }
 
-    Color GetForegroundColor() const
-    {
-        auto renderContext = renderContext_.Upgrade();
-        return renderContext->GetForegroundColor().value_or(Color::FOREGROUND);
-    }
+  Color GetForegroundColor() const {
+    auto renderContext = renderContext_.Upgrade();
+    return renderContext->GetForegroundColor().value_or(Color::FOREGROUND);
+  }
 
-    void FlushOverlayModifier();
+  void FlushOverlayModifier();
 
-    void FlushContentModifier();
+  void FlushContentModifier();
 
-    void FlushForegroundModifier();
+  void FlushForegroundModifier();
 
 private:
-    WeakPtr<RenderContext> renderContext_;
-    RefPtr<GeometryNode> geometryNode_;
-    RefPtr<PaintProperty> paintProperty_;
-    RefPtr<NodePaintMethod> nodePaintImpl_;
-    RefPtr<ExtensionHandler> extensionHandler_;
-    TaskThread taskThread_ = MAIN_TASK;
+  WeakPtr<RenderContext> renderContext_;
+  RefPtr<GeometryNode> geometryNode_;
+  RefPtr<PaintProperty> paintProperty_;
+  RefPtr<NodePaintMethod> nodePaintImpl_;
+  RefPtr<ExtensionHandler> extensionHandler_;
+  TaskThread taskThread_ = MAIN_TASK;
 };
 } // namespace OHOS::Ace::NG
 

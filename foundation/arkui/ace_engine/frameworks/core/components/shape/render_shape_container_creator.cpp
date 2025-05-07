@@ -16,16 +16,15 @@
 #include "rosen_render_shape_container.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderShapeContainer::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderShapeContainer::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderShapeContainer>();
+    return AceType::MakeRefPtr<RosenRenderShapeContainer>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

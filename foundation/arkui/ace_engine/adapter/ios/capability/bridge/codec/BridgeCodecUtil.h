@@ -25,39 +25,40 @@ extern "C" {
 #endif
 
 typedef enum {
-    T_NULL = 0,
-    T_TRUE,
-    T_FALSE,
-    T_INT32,
-    T_INT64,
-    T_DOUBLE,
-    T_STRING,
-    T_LIST_UINT8,
-    T_LIST_BOOL,
-    T_LIST_INT32,
-    T_LIST_INT64,
-    T_LIST_DOUBLE,
-    T_LIST_STRING,
-    T_MAP,
-    T_COMPOSITE_LIST,
+  T_NULL = 0,
+  T_TRUE,
+  T_FALSE,
+  T_INT32,
+  T_INT64,
+  T_DOUBLE,
+  T_STRING,
+  T_LIST_UINT8,
+  T_LIST_BOOL,
+  T_LIST_INT32,
+  T_LIST_INT64,
+  T_LIST_DOUBLE,
+  T_LIST_STRING,
+  T_MAP,
+  T_COMPOSITE_LIST,
 } BridgeCodecType;
 
 typedef enum {
-    BridgeCodecObjectTypeNil = 0,
-    BridgeCodecObjectTypeNSNumber,
-    BridgeCodecObjectTypeNSString,
-    BridgeCodecObjectTypeNumberListData,
-    BridgeCodecObjectTypeNSData,
-    BridgeCodecObjectTypeBoolList,
-    BridgeCodecObjectTypeStringList,
-    BridgeCodecObjectTypeNSArray,
-    BridgeCodecObjectTypeNSDictionary,
-    BridgeCodecObjectTypeUnknown,
+  BridgeCodecObjectTypeNil = 0,
+  BridgeCodecObjectTypeNSNumber,
+  BridgeCodecObjectTypeNSString,
+  BridgeCodecObjectTypeNumberListData,
+  BridgeCodecObjectTypeNSData,
+  BridgeCodecObjectTypeBoolList,
+  BridgeCodecObjectTypeStringList,
+  BridgeCodecObjectTypeNSArray,
+  BridgeCodecObjectTypeNSDictionary,
+  BridgeCodecObjectTypeUnknown,
 } BridgeCodecObjectType;
 
 void BridgeCodecUtilWriteByte(CFMutableDataRef cData, uint8_t value);
 
-void BridgeCodecUtilWriteBytes(CFMutableDataRef cData, const void* bytes, unsigned long length);
+void BridgeCodecUtilWriteBytes(CFMutableDataRef cData, const void *bytes,
+                               unsigned long length);
 
 void BridgeCodecUtilWriteSize(CFMutableDataRef cData, uint32_t size);
 
@@ -69,20 +70,25 @@ void BridgeCodecUtilWriteData(CFMutableDataRef cData, CFDataRef value);
 
 bool BridgeCodecUtilWriteNumber(CFMutableDataRef cData, CFNumberRef number);
 
-bool BridgeCodecUtilWriteNumberWithSize(CFMutableDataRef cData, CFNumberRef number, unsigned long length);
+bool BridgeCodecUtilWriteNumberWithSize(CFMutableDataRef cData,
+                                        CFNumberRef number,
+                                        unsigned long length);
 
-void BridgeCodecUtilReadBytes(unsigned long* location, unsigned long length, void* destination, CFDataRef cData);
+void BridgeCodecUtilReadBytes(unsigned long *location, unsigned long length,
+                              void *destination, CFDataRef cData);
 
-uint8_t BridgeCodecUtilReadByte(unsigned long* location, CFDataRef cData);
+uint8_t BridgeCodecUtilReadByte(unsigned long *location, CFDataRef cData);
 
-uint32_t BridgeCodecUtilReadSize(unsigned long* location, CFDataRef cData);
+uint32_t BridgeCodecUtilReadSize(unsigned long *location, CFDataRef cData);
 
-void BridgeCodecUtilReadAlignment(unsigned long* location, uint8_t alignment);
+void BridgeCodecUtilReadAlignment(unsigned long *location, uint8_t alignment);
 
-CFStringRef BridgeCodecUtilReadUTF8(unsigned long* location, CFDataRef cData);
+CFStringRef BridgeCodecUtilReadUTF8(unsigned long *location, CFDataRef cData);
 
-CFTypeRef BridgeCodecUtilReadValueOfType(unsigned long* location, CFDataRef cData, uint8_t type,
-    CFTypeRef (*ReadValue)(CFTypeRef), CFTypeRef user_data);
+CFTypeRef BridgeCodecUtilReadValueOfType(unsigned long *location,
+                                         CFDataRef cData, uint8_t type,
+                                         CFTypeRef (*ReadValue)(CFTypeRef),
+                                         CFTypeRef user_data);
 
 #if defined(__cplusplus)
 }

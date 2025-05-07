@@ -17,22 +17,21 @@
 #include "bridge/declarative_frontend/jsview/models/loading_progress_model_impl.h"
 
 #include "base/geometry/dimension.h"
-#include "bridge/declarative_frontend/view_stack_processor.h"
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
+#include "bridge/declarative_frontend/view_stack_processor.h"
 
 namespace OHOS::Ace::Framework {
-void LoadingProgressModelImpl::Create()
-{
-    RefPtr<LoadingProgressComponent> loadingProgressComponent =
-        AceType::MakeRefPtr<OHOS::Ace::LoadingProgressComponent>();
-    ViewStackProcessor::GetInstance()->ClaimElementId(loadingProgressComponent);
-    ViewStackProcessor::GetInstance()->Push(loadingProgressComponent);
+void LoadingProgressModelImpl::Create() {
+  RefPtr<LoadingProgressComponent> loadingProgressComponent =
+      AceType::MakeRefPtr<OHOS::Ace::LoadingProgressComponent>();
+  ViewStackProcessor::GetInstance()->ClaimElementId(loadingProgressComponent);
+  ViewStackProcessor::GetInstance()->Push(loadingProgressComponent);
 }
 
-void LoadingProgressModelImpl::SetColor(const Color& value)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto loadingProgress = AceType::DynamicCast<LoadingProgressComponent>(component);
-    loadingProgress->SetProgressColor(value);
+void LoadingProgressModelImpl::SetColor(const Color &value) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto loadingProgress =
+      AceType::DynamicCast<LoadingProgressComponent>(component);
+  loadingProgress->SetProgressColor(value);
 }
 } // namespace OHOS::Ace::Framework

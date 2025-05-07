@@ -23,37 +23,32 @@
 
 namespace OHOS::Ace::NG {
 
-TimepickerAudioHapticImpl::TimepickerAudioHapticImpl()
-{
-    handler_ = std::make_unique<TimePickerHapticController>();
+TimepickerAudioHapticImpl::TimepickerAudioHapticImpl() {
+  handler_ = std::make_unique<TimePickerHapticController>();
 }
 
-void TimepickerAudioHapticImpl::Play(size_t speed)
-{
-    if (handler_) {
-        handler_->Play(speed);
-    }
+void TimepickerAudioHapticImpl::Play(size_t speed) {
+  if (handler_) {
+    handler_->Play(speed);
+  }
 }
 
-void TimepickerAudioHapticImpl::PlayOnce()
-{
-    if (handler_) {
-        handler_->PlayOnce();
-    }
+void TimepickerAudioHapticImpl::PlayOnce() {
+  if (handler_) {
+    handler_->PlayOnce();
+  }
 }
 
-void TimepickerAudioHapticImpl::Stop()
-{
-    if (handler_) {
-        handler_->Stop();
-    }
+void TimepickerAudioHapticImpl::Stop() {
+  if (handler_) {
+    handler_->Stop();
+  }
 }
 
-void TimepickerAudioHapticImpl::HandleDelta(double dy)
-{
-    if (handler_) {
-        handler_->HandleDelta(dy);
-    }
+void TimepickerAudioHapticImpl::HandleDelta(double dy) {
+  if (handler_) {
+    handler_->HandleDelta(dy);
+  }
 }
 
 } // namespace OHOS::Ace::NG

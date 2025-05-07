@@ -23,42 +23,41 @@
 namespace OHOS::Ace::Framework {
 
 class DOMForm : public DOMNode {
-    DECLARE_ACE_TYPE(DOMForm, DOMNode);
+  DECLARE_ACE_TYPE(DOMForm, DOMNode);
 
 public:
-    DOMForm(NodeId nodeId, const std::string& nodeName);
-    ~DOMForm() override = default;
+  DOMForm(NodeId nodeId, const std::string &nodeName);
+  ~DOMForm() override = default;
 
-    void Submit();
+  void Submit();
 
-    void Reset();
+  void Reset();
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return columnContainer_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override {
+    return columnContainer_;
+  }
 
-    void PrepareSpecializedComponent() override;
+  void PrepareSpecializedComponent() override;
 
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
 
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
 
-    void AddInputChild(const WeakPtr<FormValue>& child)
-    {
-        formValueList_.emplace_back(child);
-    }
+  void AddInputChild(const WeakPtr<FormValue> &child) {
+    formValueList_.emplace_back(child);
+  }
 
 protected:
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
 
 private:
-    RefPtr<ColumnComponent> columnContainer_;
-    std::list<WeakPtr<FormValue>> formValueList_;
-    std::function<void(const std::string&)> onSubmit_;
-    std::function<void()> onReset_;
-    std::string formId_;
+  RefPtr<ColumnComponent> columnContainer_;
+  std::list<WeakPtr<FormValue>> formValueList_;
+  std::function<void(const std::string &)> onSubmit_;
+  std::function<void()> onReset_;
+  std::string formId_;
 };
 
 } // namespace OHOS::Ace::Framework

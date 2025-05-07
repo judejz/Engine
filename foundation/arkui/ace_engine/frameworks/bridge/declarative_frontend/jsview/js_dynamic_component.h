@@ -23,11 +23,11 @@ namespace OHOS::Ace::Framework {
 
 class JSDynamicComponent : public JSViewAbstract, public JSInteractableView {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void SetOnSizeChanged(const JSCallbackInfo& info);
-    static void Height(const JSCallbackInfo& info);
-    static void Width(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void SetOnSizeChanged(const JSCallbackInfo &info);
+  static void Height(const JSCallbackInfo &info);
+  static void Width(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

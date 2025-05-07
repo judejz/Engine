@@ -22,16 +22,16 @@
 
 namespace OHOS::Ace::NG {
 class MenuPreviewLayoutAlgorithm : public LinearLayoutAlgorithm {
-    DECLARE_ACE_TYPE(MenuPreviewLayoutAlgorithm, LayoutAlgorithm)
+  DECLARE_ACE_TYPE(MenuPreviewLayoutAlgorithm, LayoutAlgorithm)
 public:
-    MenuPreviewLayoutAlgorithm() = default;
-    ~MenuPreviewLayoutAlgorithm() override = default;
+  MenuPreviewLayoutAlgorithm() = default;
+  ~MenuPreviewLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(MenuPreviewLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(MenuPreviewLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MENU_MENU_PREVIEW_LAYOUT_ALGORITHM_H

@@ -26,204 +26,153 @@
 namespace OHOS::Ace {
 
 // keep same as the doc
-static const char* SHAPE_TYPE_STRINGS[] = { "Rect", "Circle", "Ellipse", "Line", "Polygon", "Polyline", "Path"};
+static const char *SHAPE_TYPE_STRINGS[] = {
+    "Rect", "Circle", "Ellipse", "Line", "Polygon", "Polyline", "Path"};
 
 class ACE_EXPORT ShapeComponent : public RenderComponent, public Measurable {
-    DECLARE_ACE_TYPE(ShapeComponent, RenderComponent, Measurable);
+  DECLARE_ACE_TYPE(ShapeComponent, RenderComponent, Measurable);
 
 public:
-    explicit ShapeComponent(ShapeType shapeType) : RenderComponent(), shapeType_(shapeType) {}
-    ~ShapeComponent() override = default;
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  explicit ShapeComponent(ShapeType shapeType)
+      : RenderComponent(), shapeType_(shapeType) {}
+  ~ShapeComponent() override = default;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    void SetTopLeftRadius(const Radius& topLeftRadius)
-    {
-        topLeftRadius_ = topLeftRadius;
-    }
+  void SetTopLeftRadius(const Radius &topLeftRadius) {
+    topLeftRadius_ = topLeftRadius;
+  }
 
-    void SetTopRightRadius(const Radius& topRightRadius)
-    {
-        topRightRadius_ = topRightRadius;
-    }
+  void SetTopRightRadius(const Radius &topRightRadius) {
+    topRightRadius_ = topRightRadius;
+  }
 
-    void SetBottomRightRadius(const Radius& bottomRightRadius)
-    {
-        bottomRightRadius_ = bottomRightRadius;
-    }
+  void SetBottomRightRadius(const Radius &bottomRightRadius) {
+    bottomRightRadius_ = bottomRightRadius;
+  }
 
-    void SetBottomLeftRadius(const Radius& bottomLeftRadius)
-    {
-        bottomLeftRadius_ = bottomLeftRadius;
-    }
+  void SetBottomLeftRadius(const Radius &bottomLeftRadius) {
+    bottomLeftRadius_ = bottomLeftRadius;
+  }
 
-    void SetStart(const ShapePoint& start)
-    {
-        start_ = start;
-    }
+  void SetStart(const ShapePoint &start) { start_ = start; }
 
-    void SetEnd(const ShapePoint& end)
-    {
-        end_ = end;
-    }
+  void SetEnd(const ShapePoint &end) { end_ = end; }
 
-    void SetPoints(const ShapePoints& points)
-    {
-        points_ = points;
-    }
+  void SetPoints(const ShapePoints &points) { points_ = points; }
 
-    void SetPathCmd(const std::string& pathCmd, const AnimationOption& option = AnimationOption())
-    {
-        pathCmd_ = AnimatablePath(pathCmd, option);
-    }
+  void SetPathCmd(const std::string &pathCmd,
+                  const AnimationOption &option = AnimationOption()) {
+    pathCmd_ = AnimatablePath(pathCmd, option);
+  }
 
-    ShapeType GetShapeType() const
-    {
-        return shapeType_;
-    }
+  ShapeType GetShapeType() const { return shapeType_; }
 
-    Radius GetTopLeftRadius() const
-    {
-        return topLeftRadius_;
-    }
+  Radius GetTopLeftRadius() const { return topLeftRadius_; }
 
-    Radius GetTopRightRadius() const
-    {
-        return topRightRadius_;
-    }
+  Radius GetTopRightRadius() const { return topRightRadius_; }
 
-    Radius GetBottomRightRadius() const
-    {
-        return bottomRightRadius_;
-    }
+  Radius GetBottomRightRadius() const { return bottomRightRadius_; }
 
-    Radius GetBottomLeftRadius() const
-    {
-        return bottomLeftRadius_;
-    }
+  Radius GetBottomLeftRadius() const { return bottomLeftRadius_; }
 
-    void SetRadiusWidth(const Dimension& value, const AnimationOption& option = AnimationOption())
-    {
-        topLeftRadius_.SetX(value, option);
-        topRightRadius_.SetX(value, option);
-        bottomRightRadius_.SetX(value, option);
-        bottomLeftRadius_.SetX(value, option);
-    }
+  void SetRadiusWidth(const Dimension &value,
+                      const AnimationOption &option = AnimationOption()) {
+    topLeftRadius_.SetX(value, option);
+    topRightRadius_.SetX(value, option);
+    bottomRightRadius_.SetX(value, option);
+    bottomLeftRadius_.SetX(value, option);
+  }
 
-    void SetRadiusHeight(const Dimension& value, const AnimationOption& option = AnimationOption())
-    {
-        topLeftRadius_.SetY(value, option);
-        topRightRadius_.SetY(value, option);
-        bottomRightRadius_.SetY(value, option);
-        bottomLeftRadius_.SetY(value, option);
-    }
+  void SetRadiusHeight(const Dimension &value,
+                       const AnimationOption &option = AnimationOption()) {
+    topLeftRadius_.SetY(value, option);
+    topRightRadius_.SetY(value, option);
+    bottomRightRadius_.SetY(value, option);
+    bottomLeftRadius_.SetY(value, option);
+  }
 
-    ShapePoint GetStart() const
-    {
-        return start_;
-    }
+  ShapePoint GetStart() const { return start_; }
 
-    ShapePoint GetEnd() const
-    {
-        return end_;
-    }
+  ShapePoint GetEnd() const { return end_; }
 
-    const AnimatablePath& GetPathCmd() const
-    {
-        return pathCmd_;
-    }
+  const AnimatablePath &GetPathCmd() const { return pathCmd_; }
 
-    const std::vector<ShapePoint>& GetPoints() const
-    {
-        return points_;
-    }
+  const std::vector<ShapePoint> &GetPoints() const { return points_; }
 
-    FillState GetFillState() const
-    {
-        return fillState_;
-    }
+  FillState GetFillState() const { return fillState_; }
 
-    StrokeState GetStrokeState() const
-    {
-        return strokeState_;
-    }
+  StrokeState GetStrokeState() const { return strokeState_; }
 
-    void SetAntiAlias(bool antiAlias)
-    {
-        antiAlias_.first = true;
-        antiAlias_.second = antiAlias;
-    }
+  void SetAntiAlias(bool antiAlias) {
+    antiAlias_.first = true;
+    antiAlias_.second = antiAlias;
+  }
 
-    const std::pair<bool, bool>& GetAntiAlias() const
-    {
-        return antiAlias_;
-    }
+  const std::pair<bool, bool> &GetAntiAlias() const { return antiAlias_; }
 
-    void SetStroke(const Color& color, const AnimationOption& option = AnimationOption())
-    {
-        strokeState_.SetColor(color, true, option);
-    }
+  void SetStroke(const Color &color,
+                 const AnimationOption &option = AnimationOption()) {
+    strokeState_.SetColor(color, true, option);
+  }
 
-    void SetFill(const Color& color, const AnimationOption& option = AnimationOption())
-    {
-        fillState_.SetColor(color, true, option);
-    }
+  void SetFill(const Color &color,
+               const AnimationOption &option = AnimationOption()) {
+    fillState_.SetColor(color, true, option);
+  }
 
-    void SetStrokeDashOffset(const Dimension& dashOffset, const AnimationOption& option = AnimationOption())
-    {
-        strokeState_.SetStrokeDashOffset(dashOffset, true, option);
-    }
+  void SetStrokeDashOffset(const Dimension &dashOffset,
+                           const AnimationOption &option = AnimationOption()) {
+    strokeState_.SetStrokeDashOffset(dashOffset, true, option);
+  }
 
-    void SetStrokeLineCap(LineCapStyle lineCapStyle)
-    {
-        strokeState_.SetLineCap(lineCapStyle);
-    }
+  void SetStrokeLineCap(LineCapStyle lineCapStyle) {
+    strokeState_.SetLineCap(lineCapStyle);
+  }
 
-    void SetStrokeLineJoin(LineJoinStyle lineJoinStyle)
-    {
-        strokeState_.SetLineJoin(lineJoinStyle);
-    }
+  void SetStrokeLineJoin(LineJoinStyle lineJoinStyle) {
+    strokeState_.SetLineJoin(lineJoinStyle);
+  }
 
-    void SetStrokeMiterLimit(double miterLimit)
-    {
-        strokeState_.SetMiterLimit(miterLimit);
-    }
+  void SetStrokeMiterLimit(double miterLimit) {
+    strokeState_.SetMiterLimit(miterLimit);
+  }
 
-    void SetStrokeOpacity(double opacity, const AnimationOption& option = AnimationOption())
-    {
-        strokeState_.SetOpacity(std::clamp(opacity, 0.0, 1.0), true, option);
-    }
+  void SetStrokeOpacity(double opacity,
+                        const AnimationOption &option = AnimationOption()) {
+    strokeState_.SetOpacity(std::clamp(opacity, 0.0, 1.0), true, option);
+  }
 
-    void SetFillOpacity(double opacity, const AnimationOption& option = AnimationOption())
-    {
-        fillState_.SetOpacity(std::clamp(opacity, 0.0, 1.0), true, option);
-    }
+  void SetFillOpacity(double opacity,
+                      const AnimationOption &option = AnimationOption()) {
+    fillState_.SetOpacity(std::clamp(opacity, 0.0, 1.0), true, option);
+  }
 
-    void SetStrokeWidth(const Dimension& lineWidth, const AnimationOption& option = AnimationOption())
-    {
-        strokeState_.SetLineWidth(lineWidth, true, option);
-    }
+  void SetStrokeWidth(const Dimension &lineWidth,
+                      const AnimationOption &option = AnimationOption()) {
+    strokeState_.SetLineWidth(lineWidth, true, option);
+  }
 
-    void SetStrokeDashArray(const std::vector<Dimension>& segments)
-    {
-        strokeState_.SetStrokeDashArray(segments);
-    }
+  void SetStrokeDashArray(const std::vector<Dimension> &segments) {
+    strokeState_.SetStrokeDashArray(segments);
+  }
 
-    void InheritShapeStyle(const FillState& fillState, const StrokeState& strokeState, bool antiAlias);
+  void InheritShapeStyle(const FillState &fillState,
+                         const StrokeState &strokeState, bool antiAlias);
 
 private:
-    ShapeType shapeType_ = ShapeType::RECT;
-    Radius topLeftRadius_ = Radius(-1);
-    Radius topRightRadius_ = Radius(-1);
-    Radius bottomRightRadius_ = Radius(-1);
-    Radius bottomLeftRadius_ = Radius(-1);
-    ShapePoint start_;
-    ShapePoint end_;
-    std::vector<ShapePoint> points_;
-    AnimatablePath pathCmd_;
-    FillState fillState_;
-    StrokeState strokeState_;
-    std::pair<bool, bool> antiAlias_ = std::make_pair(false, true);
+  ShapeType shapeType_ = ShapeType::RECT;
+  Radius topLeftRadius_ = Radius(-1);
+  Radius topRightRadius_ = Radius(-1);
+  Radius bottomRightRadius_ = Radius(-1);
+  Radius bottomLeftRadius_ = Radius(-1);
+  ShapePoint start_;
+  ShapePoint end_;
+  std::vector<ShapePoint> points_;
+  AnimatablePath pathCmd_;
+  FillState fillState_;
+  StrokeState strokeState_;
+  std::pair<bool, bool> antiAlias_ = std::make_pair(false, true);
 };
 
 } // namespace OHOS::Ace

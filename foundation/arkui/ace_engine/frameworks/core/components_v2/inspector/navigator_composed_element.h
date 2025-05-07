@@ -23,30 +23,29 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT NavigatorComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(NavigatorComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(NavigatorComposedElement, InspectorComposedElement)
 
 public:
-    explicit NavigatorComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~NavigatorComposedElement() override = default;
+  explicit NavigatorComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~NavigatorComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetActive() const;
-    std::string GetTarget() const;
-    std::string GetNavigatorType() const;
-    std::string GetParams() const;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetActive() const;
+  std::string GetTarget() const;
+  std::string GetNavigatorType() const;
+  std::string GetParams() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return NavigatorElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return NavigatorElement::TypeId();
+  }
 
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<NavigatorElement>(NavigatorElement::TypeId());
-    }
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<NavigatorElement>(NavigatorElement::TypeId());
+  }
 };
 
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_NAVIGATOR_COMPOSED_ELEMENT_H

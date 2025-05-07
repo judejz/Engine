@@ -28,73 +28,85 @@ class RSInterpolator;
 enum class StepsCurvePosition;
 
 namespace {
-// minimumAmplitudeRatio_ is used for interpointSpring to determine the ending accuracy of spring animation.
-// the smaller the minimumAmplitudeRatio_, the closer it is to the endpoint at the end of the animation,
-// and the longer the animation duration.
+// minimumAmplitudeRatio_ is used for interpointSpring to determine the ending
+// accuracy of spring animation. the smaller the minimumAmplitudeRatio_, the
+// closer it is to the endpoint at the end of the animation, and the longer the
+// animation duration.
 constexpr float DEFAULT_AMPLITUDE_RATIO = 0.00025f;
 } // namespace
 
 class RSC_EXPORT RSAnimationTimingCurve final {
 public:
-    static const RSAnimationTimingCurve DEFAULT;
-    static const RSAnimationTimingCurve LINEAR;
-    static const RSAnimationTimingCurve EASE;
-    static const RSAnimationTimingCurve EASE_IN;
-    static const RSAnimationTimingCurve EASE_OUT;
-    static const RSAnimationTimingCurve EASE_IN_OUT;
-    static const RSAnimationTimingCurve SPRING;
-    static const RSAnimationTimingCurve INTERACTIVE_SPRING;
+  static const RSAnimationTimingCurve DEFAULT;
+  static const RSAnimationTimingCurve LINEAR;
+  static const RSAnimationTimingCurve EASE;
+  static const RSAnimationTimingCurve EASE_IN;
+  static const RSAnimationTimingCurve EASE_OUT;
+  static const RSAnimationTimingCurve EASE_IN_OUT;
+  static const RSAnimationTimingCurve SPRING;
+  static const RSAnimationTimingCurve INTERACTIVE_SPRING;
 
-    static RSAnimationTimingCurve CreateCustomCurve(const std::function<float(float)>& customCurveFunc);
-    static RSAnimationTimingCurve CreateCubicCurve(float ctrlX1, float ctrlY1, float ctrlX2, float ctrlY2);
-    static RSAnimationTimingCurve CreateStepsCurve(int32_t steps, StepsCurvePosition position);
-    // Create interpolating spring, which duration is determined by TimingProtocol. Multiple animations on the same
-    // property will run simultaneously and act additively.
-    static RSAnimationTimingCurve CreateSpringCurve(float velocity, float mass, float stiffness, float damping);
-    // Create interpolating spring, which duration is determined by the spring model. Multiple animations on the same
-    // property will run simultaneously and act additively.
-    static RSAnimationTimingCurve CreateInterpolatingSpring(float mass, float stiffness, float damping, float velocity,
-        float minimumAmplitudeRatio = DEFAULT_AMPLITUDE_RATIO);
-    // Create physical spring, which duration is determined by the spring model. When mixed with other physical spring
-    // animations on the same property, each animation will be replaced by their successor, preserving velocity from one
-    // animation to the next.
-    static RSAnimationTimingCurve CreateSpring(float response, float dampingRatio, float blendDuration = 0.0f);
+  static RSAnimationTimingCurve
+  CreateCustomCurve(const std::function<float(float)> &customCurveFunc);
+  static RSAnimationTimingCurve CreateCubicCurve(float ctrlX1, float ctrlY1,
+                                                 float ctrlX2, float ctrlY2);
+  static RSAnimationTimingCurve CreateStepsCurve(int32_t steps,
+                                                 StepsCurvePosition position);
+  // Create interpolating spring, which duration is determined by
+  // TimingProtocol. Multiple animations on the same property will run
+  // simultaneously and act additively.
+  static RSAnimationTimingCurve
+  CreateSpringCurve(float velocity, float mass, float stiffness, float damping);
+  // Create interpolating spring, which duration is determined by the spring
+  // model. Multiple animations on the same property will run simultaneously and
+  // act additively.
+  static RSAnimationTimingCurve CreateInterpolatingSpring(
+      float mass, float stiffness, float damping, float velocity,
+      float minimumAmplitudeRatio = DEFAULT_AMPLITUDE_RATIO);
+  // Create physical spring, which duration is determined by the spring model.
+  // When mixed with other physical spring animations on the same property, each
+  // animation will be replaced by their successor, preserving velocity from one
+  // animation to the next.
+  static RSAnimationTimingCurve CreateSpring(float response, float dampingRatio,
+                                             float blendDuration = 0.0f);
 
-    RSAnimationTimingCurve();
-    RSAnimationTimingCurve(const RSAnimationTimingCurve& timingCurve) = default;
-    RSAnimationTimingCurve& operator=(const RSAnimationTimingCurve& timingCurve) = default;
-    virtual ~RSAnimationTimingCurve() = default;
+  RSAnimationTimingCurve();
+  RSAnimationTimingCurve(const RSAnimationTimingCurve &timingCurve) = default;
+  RSAnimationTimingCurve &
+  operator=(const RSAnimationTimingCurve &timingCurve) = default;
+  virtual ~RSAnimationTimingCurve() = default;
 
-    enum class CurveType { INTERPOLATING, SPRING, INTERPOLATING_SPRING };
-    CurveType type_ { CurveType::INTERPOLATING };
+  enum class CurveType { INTERPOLATING, SPRING, INTERPOLATING_SPRING };
+  CurveType type_{CurveType::INTERPOLATING};
 
 private:
-    RSAnimationTimingCurve(const std::shared_ptr<RSInterpolator>& interpolator);
-    RSAnimationTimingCurve(const std::function<float(float)>& customCurveFunc);
-    RSAnimationTimingCurve(float response, float dampingRatio, float blendDuration);
-    RSAnimationTimingCurve(
-        float response, float dampingRatio, float initialVelocity, CurveType curveType, float minimumAmplitudeRatio);
+  RSAnimationTimingCurve(const std::shared_ptr<RSInterpolator> &interpolator);
+  RSAnimationTimingCurve(const std::function<float(float)> &customCurveFunc);
+  RSAnimationTimingCurve(float response, float dampingRatio,
+                         float blendDuration);
+  RSAnimationTimingCurve(float response, float dampingRatio,
+                         float initialVelocity, CurveType curveType,
+                         float minimumAmplitudeRatio);
 
-    float response_ { 0.0f };
-    float dampingRatio_ { 0.0f };
-    float blendDuration_ { 0.0f };
-    float initialVelocity_ { 0.0f };
-    float minimumAmplitudeRatio_ { DEFAULT_AMPLITUDE_RATIO };
+  float response_{0.0f};
+  float dampingRatio_{0.0f};
+  float blendDuration_{0.0f};
+  float initialVelocity_{0.0f};
+  float minimumAmplitudeRatio_{DEFAULT_AMPLITUDE_RATIO};
 
-    std::shared_ptr<RSInterpolator> GetInterpolator(int duration) const;
+  std::shared_ptr<RSInterpolator> GetInterpolator(int duration) const;
 
-    std::shared_ptr<RSInterpolator> interpolator_;
-    std::function<float(float)> customCurveFunc_;
+  std::shared_ptr<RSInterpolator> interpolator_;
+  std::function<float(float)> customCurveFunc_;
 
-    friend class RSCurveAnimation;
-    friend class RSInterpolatingSpringAnimation;
-    friend class RSKeyframeAnimation;
-    friend class RSSpringAnimation;
-    friend class RSPathAnimation;
-    friend class RSTransition;
-    friend class ParticleParams;
-    template<typename T>
-    friend class Change;
+  friend class RSCurveAnimation;
+  friend class RSInterpolatingSpringAnimation;
+  friend class RSKeyframeAnimation;
+  friend class RSSpringAnimation;
+  friend class RSPathAnimation;
+  friend class RSTransition;
+  friend class ParticleParams;
+  template <typename T> friend class Change;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -19,48 +19,53 @@
 
 namespace OHOS::Ace {
 
-void WatchInteractiveEffect::BuildClickAnimation()
-{
-    if (!theme_) {
-        LOGE("theme is invalid, stop build animation");
-        return;
-    }
+void WatchInteractiveEffect::BuildClickAnimation() {
+  if (!theme_) {
+    LOGE("theme is invalid, stop build animation");
+    return;
+  }
 
-    if (!NeedClickAnimation()) {
-        return;
-    }
+  if (!NeedClickAnimation()) {
+    return;
+  }
 
-    RefPtr<KeyframeAnimation<double>> scaleAnimation = AceType::MakeRefPtr<KeyframeAnimation<double>>();
-    RefPtr<KeyframeAnimation<double>> alphaAnimation = AceType::MakeRefPtr<KeyframeAnimation<double>>();
-    BuildClickScaleAnimation(scaleAnimation);
-    BuildClickAlphaAnimation(alphaAnimation);
-    if (controller_) {
-        controller_->ClearInterpolators();
-        controller_->AddInterpolator(scaleAnimation);
-        controller_->AddInterpolator(alphaAnimation);
-        controller_->SetDuration(clickDuration_);
-        controller_->Play();
-    }
+  RefPtr<KeyframeAnimation<double>> scaleAnimation =
+      AceType::MakeRefPtr<KeyframeAnimation<double>>();
+  RefPtr<KeyframeAnimation<double>> alphaAnimation =
+      AceType::MakeRefPtr<KeyframeAnimation<double>>();
+  BuildClickScaleAnimation(scaleAnimation);
+  BuildClickAlphaAnimation(alphaAnimation);
+  if (controller_) {
+    controller_->ClearInterpolators();
+    controller_->AddInterpolator(scaleAnimation);
+    controller_->AddInterpolator(alphaAnimation);
+    controller_->SetDuration(clickDuration_);
+    controller_->Play();
+  }
 }
 
-void WatchInteractiveEffect::BuildClickScaleAnimation(const RefPtr<KeyframeAnimation<double>>& scaleAnimation)
-{
-    auto scaleFrameStart = AceType::MakeRefPtr<Keyframe<double>>(ANIMATION_ZERO_TIME, scaleBegin_);
-    auto scaleFrameMid = AceType::MakeRefPtr<Keyframe<double>>(ANIMATION_HALF_TIME, scaleEnd_);
-    auto scaleFrameEnd = AceType::MakeRefPtr<Keyframe<double>>(ANIMATION_END_TIME, scaleBegin_);
-    scaleFrameMid->SetCurve(Curves::FRICTION);
-    scaleFrameEnd->SetCurve(Curves::FRICTION);
+void WatchInteractiveEffect::BuildClickScaleAnimation(
+    const RefPtr<KeyframeAnimation<double>> &scaleAnimation) {
+  auto scaleFrameStart =
+      AceType::MakeRefPtr<Keyframe<double>>(ANIMATION_ZERO_TIME, scaleBegin_);
+  auto scaleFrameMid =
+      AceType::MakeRefPtr<Keyframe<double>>(ANIMATION_HALF_TIME, scaleEnd_);
+  auto scaleFrameEnd =
+      AceType::MakeRefPtr<Keyframe<double>>(ANIMATION_END_TIME, scaleBegin_);
+  scaleFrameMid->SetCurve(Curves::FRICTION);
+  scaleFrameEnd->SetCurve(Curves::FRICTION);
 
-    scaleAnimation->AddKeyframe(scaleFrameStart);
-    scaleAnimation->AddKeyframe(scaleFrameMid);
-    scaleAnimation->AddKeyframe(scaleFrameEnd);
-    scaleAnimation->AddListener([weakEffect = AceType::WeakClaim(this)](double value) {
+  scaleAnimation->AddKeyframe(scaleFrameStart);
+  scaleAnimation->AddKeyframe(scaleFrameMid);
+  scaleAnimation->AddKeyframe(scaleFrameEnd);
+  scaleAnimation->AddListener(
+      [weakEffect = AceType::WeakClaim(this)](double value) {
         auto effect = weakEffect.Upgrade();
         if (effect) {
-            effect->SetScale(value);
-            effect->MarkItemRender();
+          effect->SetScale(value);
+          effect->MarkItemRender();
         }
-    });
+      });
 }
 
 } // namespace OHOS::Ace

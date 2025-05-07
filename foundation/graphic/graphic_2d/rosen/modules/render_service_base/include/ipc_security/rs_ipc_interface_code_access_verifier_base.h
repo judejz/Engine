@@ -16,15 +16,15 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_RS_IPC_INTERFACE_CODE_ACCESS_VERIFIER_BASE_H
 #define ROSEN_RENDER_SERVICE_BASE_RS_IPC_INTERFACE_CODE_ACCESS_VERIFIER_BASE_H
 
+#include <algorithm>
 #include <memory>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
-#include <algorithm>
 
 #ifdef ENABLE_IPC_SECURITY
-#include "accesstoken_kit.h"
 #include "access_token.h"
+#include "accesstoken_kit.h"
 #include "ipc_skeleton.h"
 #include "tokenid_kit.h"
 #endif
@@ -40,43 +40,50 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSInterfaceCodeAccessVerifierBase {
 public:
-    virtual ~RSInterfaceCodeAccessVerifierBase() noexcept = default;
+  virtual ~RSInterfaceCodeAccessVerifierBase() noexcept = default;
 
-    bool IsInterfaceCodeAccessible(CodeUnderlyingType code);
-    virtual bool IsAccessTimesVerificationPassed(CodeUnderlyingType code, uint32_t times) const;
-    static void GetAccessType(bool& isTokenTypeValid, bool& isNonSystemAppCalling);
+  bool IsInterfaceCodeAccessible(CodeUnderlyingType code);
+  virtual bool IsAccessTimesVerificationPassed(CodeUnderlyingType code,
+                                               uint32_t times) const;
+  static void GetAccessType(bool &isTokenTypeValid,
+                            bool &isNonSystemAppCalling);
 
-    static bool IsSystemCalling(const std::string& callingCode);
+  static bool IsSystemCalling(const std::string &callingCode);
+
 protected:
-    /* this class cannot be instantiated */
-    RSInterfaceCodeAccessVerifierBase() = default;
+  /* this class cannot be instantiated */
+  RSInterfaceCodeAccessVerifierBase() = default;
 
-    /* specify the exclusive verification rules in the derived class */
-    virtual bool IsExclusiveVerificationPassed(CodeUnderlyingType code) = 0;
+  /* specify the exclusive verification rules in the derived class */
+  virtual bool IsExclusiveVerificationPassed(CodeUnderlyingType code) = 0;
 
-    /* specify tools for verifying the access right */
+  /* specify tools for verifying the access right */
 #ifdef ENABLE_IPC_SECURITY
-    static Security::AccessToken::ATokenTypeEnum GetTokenType();
-    Security::AccessToken::AccessTokenID GetTokenID() const;
-    bool CheckNativePermission(const Security::AccessToken::AccessTokenID tokenID, const std::string& permission) const;
-    bool CheckHapPermission(const Security::AccessToken::AccessTokenID tokenID, const std::string& permission) const;
-    std::string PermissionEnumToString(PermissionType permission) const;
-    bool AddPermission(CodeUnderlyingType interfaceName, const std::string& newPermission);
-    std::vector<std::string> GetPermissions(CodeUnderlyingType interfaceName) const;
-    int GetInterfacePermissionSize() const;
+  static Security::AccessToken::ATokenTypeEnum GetTokenType();
+  Security::AccessToken::AccessTokenID GetTokenID() const;
+  bool CheckNativePermission(const Security::AccessToken::AccessTokenID tokenID,
+                             const std::string &permission) const;
+  bool CheckHapPermission(const Security::AccessToken::AccessTokenID tokenID,
+                          const std::string &permission) const;
+  std::string PermissionEnumToString(PermissionType permission) const;
+  bool AddPermission(CodeUnderlyingType interfaceName,
+                     const std::string &newPermission);
+  std::vector<std::string>
+  GetPermissions(CodeUnderlyingType interfaceName) const;
+  int GetInterfacePermissionSize() const;
 
-    static bool IsSystemApp();
+  static bool IsSystemApp();
 #endif
-    bool IsFoundationCalling(const std::string& callingCode) const;
-    bool CheckPermission(CodeUnderlyingType code) const;
+  bool IsFoundationCalling(const std::string &callingCode) const;
+  bool CheckPermission(CodeUnderlyingType code) const;
 
 private:
-    DISALLOW_COPY_AND_MOVE(RSInterfaceCodeAccessVerifierBase);
+  DISALLOW_COPY_AND_MOVE(RSInterfaceCodeAccessVerifierBase);
 
-    /* specify the communal verification rules in the base class */
-    bool IsCommonVerificationPassed(CodeUnderlyingType code);
-    std::unordered_map<CodeUnderlyingType, std::vector<std::string>> interfacePermissions_;
-
+  /* specify the communal verification rules in the base class */
+  bool IsCommonVerificationPassed(CodeUnderlyingType code);
+  std::unordered_map<CodeUnderlyingType, std::vector<std::string>>
+      interfacePermissions_;
 };
 } // namespace Rosen
 } // namespace OHOS

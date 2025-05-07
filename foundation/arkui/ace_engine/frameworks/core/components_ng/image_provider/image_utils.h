@@ -21,20 +21,24 @@
 namespace OHOS::Ace::NG {
 class ImageUtils {
 public:
-    static void PostToUI(std::function<void()>&& task, const std::string &name,
-        const int32_t containerId = Container::CurrentId(), PriorityType priorityType = PriorityType::VIP);
-    static void PostToBg(std::function<void()>&& task, const std::string &name,
-        const int32_t containerId = Container::CurrentId(), PriorityType priorityType = PriorityType::IMMEDIATE);
+  static void PostToUI(std::function<void()> &&task, const std::string &name,
+                       const int32_t containerId = Container::CurrentId(),
+                       PriorityType priorityType = PriorityType::VIP);
+  static void PostToBg(std::function<void()> &&task, const std::string &name,
+                       const int32_t containerId = Container::CurrentId(),
+                       PriorityType priorityType = PriorityType::IMMEDIATE);
 
-    inline static std::string GenerateImageKey(const ImageSourceInfo &src, const NG::SizeF &targetSize)
-    {
-        return src.GetKey() + "&size=" + targetSize.ToString();
-    }
+  inline static std::string GenerateImageKey(const ImageSourceInfo &src,
+                                             const NG::SizeF &targetSize) {
+    return src.GetKey() + "&size=" + targetSize.ToString();
+  }
 
 private:
-    // helper function to post task to [TaskType] thread
-    static void PostTask(std::function<void()>&& task, TaskExecutor::TaskType taskType, const char* taskTypeName,
-        PriorityType priorityType = PriorityType::LOW);
+  // helper function to post task to [TaskType] thread
+  static void PostTask(std::function<void()> &&task,
+                       TaskExecutor::TaskType taskType,
+                       const char *taskTypeName,
+                       PriorityType priorityType = PriorityType::LOW);
 };
 } // namespace OHOS::Ace::NG
 

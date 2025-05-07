@@ -32,93 +32,93 @@ int64_t FFI_EXPORT FfiGeneralSizeOfPointer();
 typedef int RetCode;
 
 struct RetDataCString {
-    int32_t code;
-    char* data;
+  int32_t code;
+  char *data;
 };
 
 struct RetDataUI {
-    int32_t code;
-    size_t data;
+  int32_t code;
+  size_t data;
 };
 
 struct RetDataI64 {
-    int32_t code;
-    int64_t data;
+  int32_t code;
+  int64_t data;
 };
 
 struct RetDataI32 {
-    int32_t code;
-    int32_t data;
+  int32_t code;
+  int32_t data;
 };
 
 struct RetDataI64U32 {
-    uint32_t code;
-    int64_t data;
+  uint32_t code;
+  int64_t data;
 };
 
 struct RetDataUI32 {
-    uint32_t code;
-    uint32_t data;
+  uint32_t code;
+  uint32_t data;
 };
 
 struct RetDataBool {
-    int32_t code;
-    bool data;
+  int32_t code;
+  bool data;
 };
 
 struct CArrI64 {
-    int64_t* head;
-    int64_t size;
+  int64_t *head;
+  int64_t size;
 };
 
 struct CArrI32 {
-    int32_t* head;
-    int64_t size;
+  int32_t *head;
+  int64_t size;
 };
 
 struct RetDataCArrI32 {
-    int32_t code;
-    CArrI32 data;
+  int32_t code;
+  CArrI32 data;
 };
 
 struct CArrUI32 {
-    unsigned int* head;
-    int64_t size;
+  unsigned int *head;
+  int64_t size;
 };
 
 struct RetDataCArrI64 {
-    int32_t code;
-    CArrI64 data;
+  int32_t code;
+  CArrI64 data;
 };
 
 struct CArrUI8 {
-    uint8_t* head;
-    int64_t size;
+  uint8_t *head;
+  int64_t size;
 };
 
 struct RetDataCArrUI8 {
-    int32_t code;
-    CArrUI8 data;
+  int32_t code;
+  CArrUI8 data;
 };
 
 struct CArrString {
-    char** head;
-    int64_t size;
+  char **head;
+  int64_t size;
 };
 
 struct RetDataCArrString {
-    int32_t code;
-    CArrString data;
+  int32_t code;
+  CArrString data;
 };
 
 struct CArrUnit {
-    void* head;
-    int64_t size;
+  void *head;
+  int64_t size;
 };
 
 struct RetDataCArrUnit {
-    int32_t code;
-    CArrUnit data;
+  int32_t code;
+  CArrUnit data;
 };
 }
 #endif

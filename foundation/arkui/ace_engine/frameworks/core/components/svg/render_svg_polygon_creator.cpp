@@ -16,16 +16,15 @@
 #include "rosen_render_svg_polygon.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderSvgPolygon::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderSvgPolygon::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderSvgPolygon>();
+    return AceType::MakeRefPtr<RosenRenderSvgPolygon>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

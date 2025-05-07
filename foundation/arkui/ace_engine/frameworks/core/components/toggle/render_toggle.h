@@ -28,72 +28,70 @@
 namespace OHOS::Ace {
 
 class RenderToggle : public RenderNode {
-    DECLARE_ACE_TYPE(RenderToggle, RenderNode);
+  DECLARE_ACE_TYPE(RenderToggle, RenderNode);
 
 public:
-    ~RenderToggle() override = default;
+  ~RenderToggle() override = default;
 
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    void UpdateFocusAnimation();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  void UpdateFocusAnimation();
 
-    RefPtr<ToggleComponent> GetToggleComponent()
-    {
-        return toggleComponent_;
-    }
+  RefPtr<ToggleComponent> GetToggleComponent() { return toggleComponent_; }
 
-    std::string ProvideRestoreInfo() override;
+  std::string ProvideRestoreInfo() override;
 
 protected:
-    RenderToggle();
-    virtual Size Measure() = 0;
-    void OnTouchTestHit(
-        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
-    void HandleClickEvent();
-    void HandleTouchEvent(bool touched);
-    void HandleMoveEvent(const TouchEventInfo& info);
-    void OnMouseHoverEnterTest() override;
-    void OnMouseHoverExitTest() override;
-    void OnMouseClickDownAnimation() override;
-    void OnMouseClickUpAnimation() override;
-    void SetOnChange(const std::function<void(bool)>& value)
-    {
-        onChangeToggle_ = value;
-    }
+  RenderToggle();
+  virtual Size Measure() = 0;
+  void OnTouchTestHit(const Offset &coordinateOffset,
+                      const TouchRestrict &touchRestrict,
+                      TouchTestResult &result) override;
+  void HandleClickEvent();
+  void HandleTouchEvent(bool touched);
+  void HandleMoveEvent(const TouchEventInfo &info);
+  void OnMouseHoverEnterTest() override;
+  void OnMouseHoverExitTest() override;
+  void OnMouseClickDownAnimation() override;
+  void OnMouseClickUpAnimation() override;
+  void SetOnChange(const std::function<void(bool)> &value) {
+    onChangeToggle_ = value;
+  }
 
-    RefPtr<ToggleComponent> toggleComponent_;
+  RefPtr<ToggleComponent> toggleComponent_;
 
-    RefPtr<ClickRecognizer> clickRecognizer_;
-    RefPtr<RawRecognizer> touchRecognizer_;
-    RefPtr<Animator> hoverControllerEnter_;
-    RefPtr<Animator> hoverControllerExit_;
-    RefPtr<Animator> clickControllerDown_;
-    RefPtr<Animator> clickControllerUp_;
-    RefPtr<KeyframeAnimation<float>> scaleAnimationEnter_;
-    RefPtr<KeyframeAnimation<float>> scaleAnimationExit_;
-    RefPtr<KeyframeAnimation<float>> scaleAnimationUp_;
-    RefPtr<KeyframeAnimation<float>> scaleAnimationDown_;
+  RefPtr<ClickRecognizer> clickRecognizer_;
+  RefPtr<RawRecognizer> touchRecognizer_;
+  RefPtr<Animator> hoverControllerEnter_;
+  RefPtr<Animator> hoverControllerExit_;
+  RefPtr<Animator> clickControllerDown_;
+  RefPtr<Animator> clickControllerUp_;
+  RefPtr<KeyframeAnimation<float>> scaleAnimationEnter_;
+  RefPtr<KeyframeAnimation<float>> scaleAnimationExit_;
+  RefPtr<KeyframeAnimation<float>> scaleAnimationUp_;
+  RefPtr<KeyframeAnimation<float>> scaleAnimationDown_;
 
-    bool widthDefined_ = false;
-    bool heightDefined_ = false;
-    bool isPressed_ = false;
-    bool isMoveEventValid_ = false;
-    bool isFocus_ = false;
-    float scale_ = 1.0f;
+  bool widthDefined_ = false;
+  bool heightDefined_ = false;
+  bool isPressed_ = false;
+  bool isMoveEventValid_ = false;
+  bool isFocus_ = false;
+  float scale_ = 1.0f;
 
-    Size toggleSize_;
-    std::function<void()> onClick_;
-    std::function<void(const std::string&)> onChange_;
-    std::function<void(bool)> onChangeToggle_;
+  Size toggleSize_;
+  std::function<void()> onClick_;
+  std::function<void(const std::string &)> onChange_;
+  std::function<void(bool)> onChangeToggle_;
 
 private:
-    void ResetController(RefPtr<Animator>& controller);
-    void CreateFloatAnimation(RefPtr<KeyframeAnimation<float>>& floatAnimation, float beginValue, float endValue);
-    void SetAccessibilityClickImpl();
-    void ApplyRestoreInfo();
-    bool disabled_ = false;
+  void ResetController(RefPtr<Animator> &controller);
+  void CreateFloatAnimation(RefPtr<KeyframeAnimation<float>> &floatAnimation,
+                            float beginValue, float endValue);
+  void SetAccessibilityClickImpl();
+  void ApplyRestoreInfo();
+  bool disabled_ = false;
 };
 
 } // namespace OHOS::Ace

@@ -22,13 +22,13 @@
 namespace OHOS::Ace {
 
 class RosenRenderArc final : public RenderArc {
-    DECLARE_ACE_TYPE(RosenRenderArc, RenderArc);
+  DECLARE_ACE_TYPE(RosenRenderArc, RenderArc);
 
 public:
-    RosenRenderArc() = default;
-    ~RosenRenderArc() override = default;
+  RosenRenderArc() = default;
+  ~RosenRenderArc() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 };
 
 } // namespace OHOS::Ace

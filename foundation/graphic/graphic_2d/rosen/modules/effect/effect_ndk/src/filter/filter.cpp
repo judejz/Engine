@@ -20,79 +20,71 @@
 
 namespace OHOS {
 namespace Rosen {
-Filter::Filter(std::shared_ptr<OHOS::Media::PixelMap> pixelMap) : srcPixelMap_(pixelMap)
-{}
+Filter::Filter(std::shared_ptr<OHOS::Media::PixelMap> pixelMap)
+    : srcPixelMap_(pixelMap) {}
 
-void Filter::Render(bool forceCPU)
-{
-    Rosen::SKImageChain skImage(srcPixelMap_);
-    for (auto filter : skFilters_) {
-        skImage.SetFilters(filter);
-    }
-    skImage.ForceCPU(forceCPU);
-    skImage.Draw();
-    dstPixelMap_ =  skImage.GetPixelMap();
+void Filter::Render(bool forceCPU) {
+  Rosen::SKImageChain skImage(srcPixelMap_);
+  for (auto filter : skFilters_) {
+    skImage.SetFilters(filter);
+  }
+  skImage.ForceCPU(forceCPU);
+  skImage.Draw();
+  dstPixelMap_ = skImage.GetPixelMap();
 }
 
-void Filter::AddNextFilter(sk_sp<SkImageFilter> filter)
-{
-    skFilters_.emplace_back(filter);
+void Filter::AddNextFilter(sk_sp<SkImageFilter> filter) {
+  skFilters_.emplace_back(filter);
 }
 
-std::shared_ptr<OHOS::Media::PixelMap> Filter::GetPixelMap()
-{
-    Render(false);
-    return dstPixelMap_;
+std::shared_ptr<OHOS::Media::PixelMap> Filter::GetPixelMap() {
+  Render(false);
+  return dstPixelMap_;
 }
 
-bool Filter::Blur(float radius)
-{
-    auto blur = Rosen::SKImageFilterFactory::Blur(radius);
-    if (!blur) {
-        return false;
-    }
-    AddNextFilter(blur);
-    return true;
+bool Filter::Blur(float radius) {
+  auto blur = Rosen::SKImageFilterFactory::Blur(radius);
+  if (!blur) {
+    return false;
+  }
+  AddNextFilter(blur);
+  return true;
 }
 
-bool Filter::Brightness(float brightness)
-{
-    auto bright = Rosen::SKImageFilterFactory::Brightness(brightness);
-    if (!bright) {
-        return false;
-    }
-    AddNextFilter(bright);
-    return true;
+bool Filter::Brightness(float brightness) {
+  auto bright = Rosen::SKImageFilterFactory::Brightness(brightness);
+  if (!bright) {
+    return false;
+  }
+  AddNextFilter(bright);
+  return true;
 }
 
-bool Filter::Grayscale()
-{
-    auto grayscale = Rosen::SKImageFilterFactory::Grayscale();
-    if (!grayscale) {
-        return false;
-    }
-    AddNextFilter(grayscale);
-    return true;
+bool Filter::Grayscale() {
+  auto grayscale = Rosen::SKImageFilterFactory::Grayscale();
+  if (!grayscale) {
+    return false;
+  }
+  AddNextFilter(grayscale);
+  return true;
 }
 
-bool Filter::Invert()
-{
-    auto invert = Rosen::SKImageFilterFactory::Invert();
-    if (!invert) {
-        return false;
-    }
-    AddNextFilter(invert);
-    return true;
+bool Filter::Invert() {
+  auto invert = Rosen::SKImageFilterFactory::Invert();
+  if (!invert) {
+    return false;
+  }
+  AddNextFilter(invert);
+  return true;
 }
 
-bool Filter::SetColorMatrix(const PixelColorMatrix& matrix)
-{
-    auto applyColorMatrix = Rosen::SKImageFilterFactory::ApplyColorMatrix(matrix);
-    if (!applyColorMatrix) {
-        return false;
-    }
-    AddNextFilter(applyColorMatrix);
-    return true;
+bool Filter::SetColorMatrix(const PixelColorMatrix &matrix) {
+  auto applyColorMatrix = Rosen::SKImageFilterFactory::ApplyColorMatrix(matrix);
+  if (!applyColorMatrix) {
+    return false;
+  }
+  AddNextFilter(applyColorMatrix);
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS

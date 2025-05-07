@@ -25,47 +25,45 @@ namespace OHOS::Ace {
 constexpr int INVALID_ID = -1;
 
 class WebResource : public virtual AceType {
-    DECLARE_ACE_TYPE(WebResource, AceType);
+  DECLARE_ACE_TYPE(WebResource, AceType);
 
 public:
-    using ErrorCallback = std::function<void(const std::string&, const std::string&)>;
-    using Method = std::string;
+  using ErrorCallback =
+      std::function<void(const std::string &, const std::string &)>;
+  using Method = std::string;
 
-    WebResource(const std::string& type, const WeakPtr<PipelineBase>& context, ErrorCallback&& onError)
-        : type_(type), context_(context), onError_(std::move(onError))
-    {}
-    ~WebResource() override;
+  WebResource(const std::string &type, const WeakPtr<PipelineBase> &context,
+              ErrorCallback &&onError)
+      : type_(type), context_(context), onError_(std::move(onError)) {}
+  ~WebResource() override;
 
-    void Release(const std::function<void(bool)>& onRelease = nullptr);
+  void Release(const std::function<void(bool)> &onRelease = nullptr);
 
-    void CallResRegisterMethod(
-        const Method& method, const std::string& param, const std::function<void(std::string&)>& callback = nullptr);
+  void CallResRegisterMethod(
+      const Method &method, const std::string &param,
+      const std::function<void(std::string &)> &callback = nullptr);
 
-    int GetId() const
-    {
-        return id_;
-    }
+  int GetId() const { return id_; }
 
-    const std::string& GetHashCode() const
-    {
-        return hash_;
-    }
+  const std::string &GetHashCode() const { return hash_; }
 
 protected:
-    double GetDoubleParam(const std::string& param, const std::string& name) const;
-    int32_t GetIntParam(const std::string& param, const std::string& name) const;
-    std::string GetStringParam(const std::string& param, const std::string& name) const;
-    std::string MakeResourceHash() const;
-    std::string MakeEventHash(const std::string& event) const;
-    std::string MakeMethodHash(const std::string& method) const;
+  double GetDoubleParam(const std::string &param,
+                        const std::string &name) const;
+  int32_t GetIntParam(const std::string &param, const std::string &name) const;
+  std::string GetStringParam(const std::string &param,
+                             const std::string &name) const;
+  std::string MakeResourceHash() const;
+  std::string MakeEventHash(const std::string &event) const;
+  std::string MakeMethodHash(const std::string &method) const;
 
-    void OnError(const std::string& errorCode, const std::string& errorMsg);
+  void OnError(const std::string &errorCode, const std::string &errorMsg);
 
-    int id_ = INVALID_ID;
-    std::string hash_;
-    std::string type_;
-    WeakPtr<PipelineBase> context_;
-    ErrorCallback onError_;
+  int id_ = INVALID_ID;
+  std::string hash_;
+  std::string type_;
+  WeakPtr<PipelineBase> context_;
+  ErrorCallback onError_;
 };
 } // namespace OHOS::Ace
 

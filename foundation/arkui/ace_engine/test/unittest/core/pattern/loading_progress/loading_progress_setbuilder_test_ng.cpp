@@ -26,9 +26,9 @@
 #include "core/components_ng/pattern/loading_progress/loading_progress_paint_property.h"
 #include "core/components_ng/pattern/loading_progress/loading_progress_pattern.h"
 #include "core/components_ng/pattern/refresh/refresh_animation_state.h"
-#include "test/mock/core/rosen/mock_canvas.h"
 #include "test/mock/core/common/mock_theme_manager.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
+#include "test/mock/core/rosen/mock_canvas.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -47,30 +47,28 @@ constexpr int32_t NEGATIVE_INT = -2;
 
 class LoadingProgressSetBuilderTestNg : public testing::Test {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
 
 protected:
-    static RefPtr<FrameNode> CreateLoadingProgressNode(const Color& color);
+  static RefPtr<FrameNode> CreateLoadingProgressNode(const Color &color);
 };
 
-void LoadingProgressSetBuilderTestNg::SetUpTestSuite()
-{
-    MockPipelineContext::SetUp();
+void LoadingProgressSetBuilderTestNg::SetUpTestSuite() {
+  MockPipelineContext::SetUp();
 }
 
-void LoadingProgressSetBuilderTestNg::TearDownTestSuite()
-{
-    MockPipelineContext::TearDown();
+void LoadingProgressSetBuilderTestNg::TearDownTestSuite() {
+  MockPipelineContext::TearDown();
 }
 
-RefPtr<FrameNode> LoadingProgressSetBuilderTestNg::CreateLoadingProgressNode(const Color& color)
-{
-    LoadingProgressModelNG modelNg;
-    modelNg.Create();
-    modelNg.SetColor(color);
-    RefPtr<UINode> element = ViewStackProcessor::GetInstance()->Finish();
-    return AceType::DynamicCast<FrameNode>(element);
+RefPtr<FrameNode>
+LoadingProgressSetBuilderTestNg::CreateLoadingProgressNode(const Color &color) {
+  LoadingProgressModelNG modelNg;
+  modelNg.Create();
+  modelNg.SetColor(color);
+  RefPtr<UINode> element = ViewStackProcessor::GetInstance()->Finish();
+  return AceType::DynamicCast<FrameNode>(element);
 }
 
 /**
@@ -78,39 +76,39 @@ RefPtr<FrameNode> LoadingProgressSetBuilderTestNg::CreateLoadingProgressNode(con
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init LoadingProgress node
-     */
-    LoadingProgressModelNG modelNg;
-    modelNg.Create();
-    RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
-    ASSERT_NE(frameNode, nullptr);
-    auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
-    ASSERT_NE(loadingProgressPattern, nullptr);
-    auto eventHub = frameNode->GetEventHub<NG::EventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    /**
-     * @tc.steps: step2. Set LoadingProgressConfiguration
-     */
-    modelNg.SetEnableLoading(CHECKED);
-    eventHub->SetEnabled(CHECKED);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    loadingProgressPattern->SetBuilderFunc(node);
-    loadingProgressPattern->BuildContentModifierNode();
+HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init LoadingProgress node
+   */
+  LoadingProgressModelNG modelNg;
+  modelNg.Create();
+  RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
+  ASSERT_NE(frameNode, nullptr);
+  auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
+  ASSERT_NE(loadingProgressPattern, nullptr);
+  auto eventHub = frameNode->GetEventHub<NG::EventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  /**
+   * @tc.steps: step2. Set LoadingProgressConfiguration
+   */
+  modelNg.SetEnableLoading(CHECKED);
+  eventHub->SetEnabled(CHECKED);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(CHECKED, config.enableloading_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  loadingProgressPattern->SetBuilderFunc(node);
+  loadingProgressPattern->BuildContentModifierNode();
 }
 
 /**
@@ -118,39 +116,39 @@ HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest001, Test
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init LoadingProgress node
-     */
-    LoadingProgressModelNG modelNg;
-    modelNg.Create();
-    RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
-    ASSERT_NE(frameNode, nullptr);
-    auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
-    ASSERT_NE(loadingProgressPattern, nullptr);
-    auto eventHub = frameNode->GetEventHub<NG::EventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    /**
-     * @tc.steps: step2. Set LoadingProgressConfiguration
-     */
-    modelNg.SetEnableLoading(CHECKED);
-    eventHub->SetEnabled(UNCHECKED);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(UNCHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    loadingProgressPattern->SetBuilderFunc(node);
-    loadingProgressPattern->BuildContentModifierNode();
+HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest002,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init LoadingProgress node
+   */
+  LoadingProgressModelNG modelNg;
+  modelNg.Create();
+  RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
+  ASSERT_NE(frameNode, nullptr);
+  auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
+  ASSERT_NE(loadingProgressPattern, nullptr);
+  auto eventHub = frameNode->GetEventHub<NG::EventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  /**
+   * @tc.steps: step2. Set LoadingProgressConfiguration
+   */
+  modelNg.SetEnableLoading(CHECKED);
+  eventHub->SetEnabled(UNCHECKED);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(CHECKED, config.enableloading_);
+    EXPECT_EQ(UNCHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  loadingProgressPattern->SetBuilderFunc(node);
+  loadingProgressPattern->BuildContentModifierNode();
 }
 
 /**
@@ -158,39 +156,39 @@ HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest002, Test
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init LoadingProgress node
-     */
-    LoadingProgressModelNG modelNg;
-    modelNg.Create();
-    RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
-    ASSERT_NE(frameNode, nullptr);
-    auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
-    ASSERT_NE(loadingProgressPattern, nullptr);
-    auto eventHub = frameNode->GetEventHub<NG::EventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    /**
-     * @tc.steps: step2. Set LoadingProgressConfiguration
-     */
-    modelNg.SetEnableLoading(CHECKED);
-    eventHub->SetEnabled(0);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(UNCHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    loadingProgressPattern->SetBuilderFunc(node);
-    loadingProgressPattern->BuildContentModifierNode();
+HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest003,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init LoadingProgress node
+   */
+  LoadingProgressModelNG modelNg;
+  modelNg.Create();
+  RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
+  ASSERT_NE(frameNode, nullptr);
+  auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
+  ASSERT_NE(loadingProgressPattern, nullptr);
+  auto eventHub = frameNode->GetEventHub<NG::EventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  /**
+   * @tc.steps: step2. Set LoadingProgressConfiguration
+   */
+  modelNg.SetEnableLoading(CHECKED);
+  eventHub->SetEnabled(0);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(CHECKED, config.enableloading_);
+    EXPECT_EQ(UNCHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  loadingProgressPattern->SetBuilderFunc(node);
+  loadingProgressPattern->BuildContentModifierNode();
 }
 
 /**
@@ -198,39 +196,39 @@ HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest003, Test
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init LoadingProgress node
-     */
-    LoadingProgressModelNG modelNg;
-    modelNg.Create();
-    RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
-    ASSERT_NE(frameNode, nullptr);
-    auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
-    ASSERT_NE(loadingProgressPattern, nullptr);
-    auto eventHub = frameNode->GetEventHub<NG::EventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    /**
-     * @tc.steps: step2. Set LoadingProgressConfiguration
-     */
-    modelNg.SetEnableLoading(CHECKED);
-    eventHub->SetEnabled(1);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    loadingProgressPattern->SetBuilderFunc(node);
-    loadingProgressPattern->BuildContentModifierNode();
+HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest004,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init LoadingProgress node
+   */
+  LoadingProgressModelNG modelNg;
+  modelNg.Create();
+  RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
+  ASSERT_NE(frameNode, nullptr);
+  auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
+  ASSERT_NE(loadingProgressPattern, nullptr);
+  auto eventHub = frameNode->GetEventHub<NG::EventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  /**
+   * @tc.steps: step2. Set LoadingProgressConfiguration
+   */
+  modelNg.SetEnableLoading(CHECKED);
+  eventHub->SetEnabled(1);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(CHECKED, config.enableloading_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  loadingProgressPattern->SetBuilderFunc(node);
+  loadingProgressPattern->BuildContentModifierNode();
 }
 
 /**
@@ -238,39 +236,39 @@ HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest004, Test
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init LoadingProgress node
-     */
-    LoadingProgressModelNG modelNg;
-    modelNg.Create();
-    RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
-    ASSERT_NE(frameNode, nullptr);
-    auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
-    ASSERT_NE(loadingProgressPattern, nullptr);
-    auto eventHub = frameNode->GetEventHub<NG::EventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    /**
-     * @tc.steps: step2. Set LoadingProgressConfiguration
-     */
-    modelNg.SetEnableLoading(CHECKED);
-    eventHub->SetEnabled(-1);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    loadingProgressPattern->SetBuilderFunc(node);
-    loadingProgressPattern->BuildContentModifierNode();
+HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest005,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init LoadingProgress node
+   */
+  LoadingProgressModelNG modelNg;
+  modelNg.Create();
+  RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
+  ASSERT_NE(frameNode, nullptr);
+  auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
+  ASSERT_NE(loadingProgressPattern, nullptr);
+  auto eventHub = frameNode->GetEventHub<NG::EventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  /**
+   * @tc.steps: step2. Set LoadingProgressConfiguration
+   */
+  modelNg.SetEnableLoading(CHECKED);
+  eventHub->SetEnabled(-1);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(CHECKED, config.enableloading_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  loadingProgressPattern->SetBuilderFunc(node);
+  loadingProgressPattern->BuildContentModifierNode();
 }
 
 /**
@@ -278,39 +276,39 @@ HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest005, Test
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest006, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init LoadingProgress node
-     */
-    LoadingProgressModelNG modelNg;
-    modelNg.Create();
-    RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
-    ASSERT_NE(frameNode, nullptr);
-    auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
-    ASSERT_NE(loadingProgressPattern, nullptr);
-    auto eventHub = frameNode->GetEventHub<NG::EventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    /**
-     * @tc.steps: step2. Set LoadingProgressConfiguration
-     */
-    modelNg.SetEnableLoading(1);
-    eventHub->SetEnabled(CHECKED);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    loadingProgressPattern->SetBuilderFunc(node);
-    loadingProgressPattern->BuildContentModifierNode();
+HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest006,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init LoadingProgress node
+   */
+  LoadingProgressModelNG modelNg;
+  modelNg.Create();
+  RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
+  ASSERT_NE(frameNode, nullptr);
+  auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
+  ASSERT_NE(loadingProgressPattern, nullptr);
+  auto eventHub = frameNode->GetEventHub<NG::EventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  /**
+   * @tc.steps: step2. Set LoadingProgressConfiguration
+   */
+  modelNg.SetEnableLoading(1);
+  eventHub->SetEnabled(CHECKED);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(CHECKED, config.enableloading_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  loadingProgressPattern->SetBuilderFunc(node);
+  loadingProgressPattern->BuildContentModifierNode();
 }
 
 /**
@@ -318,39 +316,39 @@ HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest006, Test
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init LoadingProgress node
-     */
-    LoadingProgressModelNG modelNg;
-    modelNg.Create();
-    RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
-    ASSERT_NE(frameNode, nullptr);
-    auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
-    ASSERT_NE(loadingProgressPattern, nullptr);
-    auto eventHub = frameNode->GetEventHub<NG::EventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    /**
-     * @tc.steps: step2. Set LoadingProgressConfiguration
-     */
-    modelNg.SetEnableLoading(0);
-    eventHub->SetEnabled(CHECKED);
-    loadingProgressPattern->BuildContentModifierNode();
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(UNCHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    loadingProgressPattern->SetBuilderFunc(node);
+HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest007,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init LoadingProgress node
+   */
+  LoadingProgressModelNG modelNg;
+  modelNg.Create();
+  RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
+  ASSERT_NE(frameNode, nullptr);
+  auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
+  ASSERT_NE(loadingProgressPattern, nullptr);
+  auto eventHub = frameNode->GetEventHub<NG::EventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  /**
+   * @tc.steps: step2. Set LoadingProgressConfiguration
+   */
+  modelNg.SetEnableLoading(0);
+  eventHub->SetEnabled(CHECKED);
+  loadingProgressPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(UNCHECKED, config.enableloading_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  loadingProgressPattern->SetBuilderFunc(node);
 }
 
 /**
@@ -358,40 +356,40 @@ HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest007, Test
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest008, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init LoadingProgress node
-     */
-    LoadingProgressModelNG modelNg;
-    modelNg.Create();
-    RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
-    ASSERT_NE(frameNode, nullptr);
-    auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
-    ASSERT_NE(loadingProgressPattern, nullptr);
-    auto eventHub = frameNode->GetEventHub<NG::EventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    /**
-     * @tc.steps: step2. Set LoadingProgressConfiguration
-     */
-    modelNg.SetEnableLoading(-1);
-    eventHub->SetEnabled(CHECKED);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    loadingProgressPattern->SetBuilderFunc(node);
-    loadingProgressPattern->BuildContentModifierNode();
+HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest008,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init LoadingProgress node
+   */
+  LoadingProgressModelNG modelNg;
+  modelNg.Create();
+  RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
+  ASSERT_NE(frameNode, nullptr);
+  auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
+  ASSERT_NE(loadingProgressPattern, nullptr);
+  auto eventHub = frameNode->GetEventHub<NG::EventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  /**
+   * @tc.steps: step2. Set LoadingProgressConfiguration
+   */
+  modelNg.SetEnableLoading(-1);
+  eventHub->SetEnabled(CHECKED);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(CHECKED, config.enableloading_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  loadingProgressPattern->SetBuilderFunc(node);
+  loadingProgressPattern->BuildContentModifierNode();
 }
 
 /**
@@ -399,40 +397,40 @@ HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest008, Test
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest009, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init LoadingProgress node
-     */
-    LoadingProgressModelNG modelNg;
-    modelNg.Create();
-    RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
-    ASSERT_NE(frameNode, nullptr);
-    auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
-    ASSERT_NE(loadingProgressPattern, nullptr);
-    auto eventHub = frameNode->GetEventHub<NG::EventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    /**
-     * @tc.steps: step2. Set LoadingProgressConfiguration
-     */
-    modelNg.SetEnableLoading(CHECKED);
-    eventHub->SetEnabled(BIG_INT);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    loadingProgressPattern->SetBuilderFunc(node);
-    loadingProgressPattern->BuildContentModifierNode();
+HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest009,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init LoadingProgress node
+   */
+  LoadingProgressModelNG modelNg;
+  modelNg.Create();
+  RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
+  ASSERT_NE(frameNode, nullptr);
+  auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
+  ASSERT_NE(loadingProgressPattern, nullptr);
+  auto eventHub = frameNode->GetEventHub<NG::EventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  /**
+   * @tc.steps: step2. Set LoadingProgressConfiguration
+   */
+  modelNg.SetEnableLoading(CHECKED);
+  eventHub->SetEnabled(BIG_INT);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(CHECKED, config.enableloading_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  loadingProgressPattern->SetBuilderFunc(node);
+  loadingProgressPattern->BuildContentModifierNode();
 }
 
 /**
@@ -440,39 +438,39 @@ HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest009, Test
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest010, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init LoadingProgress node
-     */
-    LoadingProgressModelNG modelNg;
-    modelNg.Create();
-    RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
-    ASSERT_NE(frameNode, nullptr);
-    auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
-    ASSERT_NE(loadingProgressPattern, nullptr);
-    auto eventHub = frameNode->GetEventHub<NG::EventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    /**
-     * @tc.steps: step2. Set LoadingProgressConfiguration
-     */
-    modelNg.SetEnableLoading(CHECKED);
-    eventHub->SetEnabled(NEGATIVE_BIG_INT);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    loadingProgressPattern->SetBuilderFunc(node);
-    loadingProgressPattern->BuildContentModifierNode();
+HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest010,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init LoadingProgress node
+   */
+  LoadingProgressModelNG modelNg;
+  modelNg.Create();
+  RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
+  ASSERT_NE(frameNode, nullptr);
+  auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
+  ASSERT_NE(loadingProgressPattern, nullptr);
+  auto eventHub = frameNode->GetEventHub<NG::EventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  /**
+   * @tc.steps: step2. Set LoadingProgressConfiguration
+   */
+  modelNg.SetEnableLoading(CHECKED);
+  eventHub->SetEnabled(NEGATIVE_BIG_INT);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(CHECKED, config.enableloading_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  loadingProgressPattern->SetBuilderFunc(node);
+  loadingProgressPattern->BuildContentModifierNode();
 }
 
 /**
@@ -480,39 +478,39 @@ HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest010, Test
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest011, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init LoadingProgress node
-     */
-    LoadingProgressModelNG modelNg;
-    modelNg.Create();
-    RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
-    ASSERT_NE(frameNode, nullptr);
-    auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
-    ASSERT_NE(loadingProgressPattern, nullptr);
-    auto eventHub = frameNode->GetEventHub<NG::EventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    /**
-     * @tc.steps: step2. Set LoadingProgressConfiguration
-     */
-    modelNg.SetEnableLoading(BIG_INT);
-    eventHub->SetEnabled(CHECKED);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    loadingProgressPattern->SetBuilderFunc(node);
-    loadingProgressPattern->BuildContentModifierNode();
+HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest011,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init LoadingProgress node
+   */
+  LoadingProgressModelNG modelNg;
+  modelNg.Create();
+  RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
+  ASSERT_NE(frameNode, nullptr);
+  auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
+  ASSERT_NE(loadingProgressPattern, nullptr);
+  auto eventHub = frameNode->GetEventHub<NG::EventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  /**
+   * @tc.steps: step2. Set LoadingProgressConfiguration
+   */
+  modelNg.SetEnableLoading(BIG_INT);
+  eventHub->SetEnabled(CHECKED);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(CHECKED, config.enableloading_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  loadingProgressPattern->SetBuilderFunc(node);
+  loadingProgressPattern->BuildContentModifierNode();
 }
 
 /**
@@ -520,39 +518,39 @@ HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest011, Test
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest012, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init LoadingProgress node
-     */
-    LoadingProgressModelNG modelNg;
-    modelNg.Create();
-    RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
-    ASSERT_NE(frameNode, nullptr);
-    auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
-    ASSERT_NE(loadingProgressPattern, nullptr);
-    auto eventHub = frameNode->GetEventHub<NG::EventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    /**
-     * @tc.steps: step2. Set LoadingProgressConfiguration
-     */
-    modelNg.SetEnableLoading(NEGATIVE_BIG_INT);
-    eventHub->SetEnabled(CHECKED);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    loadingProgressPattern->SetBuilderFunc(node);
-    loadingProgressPattern->BuildContentModifierNode();
+HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest012,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init LoadingProgress node
+   */
+  LoadingProgressModelNG modelNg;
+  modelNg.Create();
+  RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
+  ASSERT_NE(frameNode, nullptr);
+  auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
+  ASSERT_NE(loadingProgressPattern, nullptr);
+  auto eventHub = frameNode->GetEventHub<NG::EventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  /**
+   * @tc.steps: step2. Set LoadingProgressConfiguration
+   */
+  modelNg.SetEnableLoading(NEGATIVE_BIG_INT);
+  eventHub->SetEnabled(CHECKED);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(CHECKED, config.enableloading_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  loadingProgressPattern->SetBuilderFunc(node);
+  loadingProgressPattern->BuildContentModifierNode();
 }
 
 /**
@@ -560,39 +558,39 @@ HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest012, Test
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest013, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init LoadingProgress node
-     */
-    LoadingProgressModelNG modelNg;
-    modelNg.Create();
-    RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
-    ASSERT_NE(frameNode, nullptr);
-    auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
-    ASSERT_NE(loadingProgressPattern, nullptr);
-    auto eventHub = frameNode->GetEventHub<NG::EventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    /**
-     * @tc.steps: step2. Set LoadingProgressConfiguration
-     */
-    modelNg.SetEnableLoading(NORMAL_INT);
-    eventHub->SetEnabled(CHECKED);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    loadingProgressPattern->SetBuilderFunc(node);
-    loadingProgressPattern->BuildContentModifierNode();
+HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest013,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init LoadingProgress node
+   */
+  LoadingProgressModelNG modelNg;
+  modelNg.Create();
+  RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
+  ASSERT_NE(frameNode, nullptr);
+  auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
+  ASSERT_NE(loadingProgressPattern, nullptr);
+  auto eventHub = frameNode->GetEventHub<NG::EventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  /**
+   * @tc.steps: step2. Set LoadingProgressConfiguration
+   */
+  modelNg.SetEnableLoading(NORMAL_INT);
+  eventHub->SetEnabled(CHECKED);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(CHECKED, config.enableloading_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  loadingProgressPattern->SetBuilderFunc(node);
+  loadingProgressPattern->BuildContentModifierNode();
 }
 
 /**
@@ -600,39 +598,39 @@ HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest013, Test
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest014, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init LoadingProgress node
-     */
-    LoadingProgressModelNG modelNg;
-    modelNg.Create();
-    RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
-    ASSERT_NE(frameNode, nullptr);
-    auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
-    ASSERT_NE(loadingProgressPattern, nullptr);
-    auto eventHub = frameNode->GetEventHub<NG::EventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    /**
-     * @tc.steps: step2. Set LoadingProgressConfiguration
-     */
-    modelNg.SetEnableLoading(CHECKED);
-    eventHub->SetEnabled(NORMAL_INT);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    loadingProgressPattern->SetBuilderFunc(node);
-    loadingProgressPattern->BuildContentModifierNode();
+HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest014,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init LoadingProgress node
+   */
+  LoadingProgressModelNG modelNg;
+  modelNg.Create();
+  RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
+  ASSERT_NE(frameNode, nullptr);
+  auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
+  ASSERT_NE(loadingProgressPattern, nullptr);
+  auto eventHub = frameNode->GetEventHub<NG::EventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  /**
+   * @tc.steps: step2. Set LoadingProgressConfiguration
+   */
+  modelNg.SetEnableLoading(CHECKED);
+  eventHub->SetEnabled(NORMAL_INT);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(CHECKED, config.enableloading_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  loadingProgressPattern->SetBuilderFunc(node);
+  loadingProgressPattern->BuildContentModifierNode();
 }
 
 /**
@@ -640,39 +638,39 @@ HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest014, Test
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest015, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init LoadingProgress node
-     */
-    LoadingProgressModelNG modelNg;
-    modelNg.Create();
-    RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
-    ASSERT_NE(frameNode, nullptr);
-    auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
-    ASSERT_NE(loadingProgressPattern, nullptr);
-    auto eventHub = frameNode->GetEventHub<NG::EventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    /**
-     * @tc.steps: step2. Set LoadingProgressConfiguration
-     */
-    modelNg.SetEnableLoading(NEGATIVE_BIG_INT);
-    eventHub->SetEnabled(NEGATIVE_BIG_INT);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    loadingProgressPattern->SetBuilderFunc(node);
-    loadingProgressPattern->BuildContentModifierNode();
+HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest015,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init LoadingProgress node
+   */
+  LoadingProgressModelNG modelNg;
+  modelNg.Create();
+  RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
+  ASSERT_NE(frameNode, nullptr);
+  auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
+  ASSERT_NE(loadingProgressPattern, nullptr);
+  auto eventHub = frameNode->GetEventHub<NG::EventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  /**
+   * @tc.steps: step2. Set LoadingProgressConfiguration
+   */
+  modelNg.SetEnableLoading(NEGATIVE_BIG_INT);
+  eventHub->SetEnabled(NEGATIVE_BIG_INT);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(CHECKED, config.enableloading_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  loadingProgressPattern->SetBuilderFunc(node);
+  loadingProgressPattern->BuildContentModifierNode();
 }
 
 /**
@@ -680,39 +678,39 @@ HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest015, Test
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest016, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init LoadingProgress node
-     */
-    LoadingProgressModelNG modelNg;
-    modelNg.Create();
-    RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
-    ASSERT_NE(frameNode, nullptr);
-    auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
-    ASSERT_NE(loadingProgressPattern, nullptr);
-    auto eventHub = frameNode->GetEventHub<NG::EventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    /**
-     * @tc.steps: step2. Set LoadingProgressConfiguration
-     */
-    modelNg.SetEnableLoading(NEGATIVE_INT);
-    eventHub->SetEnabled(CHECKED);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    loadingProgressPattern->SetBuilderFunc(node);
-    loadingProgressPattern->BuildContentModifierNode();
+HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest016,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init LoadingProgress node
+   */
+  LoadingProgressModelNG modelNg;
+  modelNg.Create();
+  RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
+  ASSERT_NE(frameNode, nullptr);
+  auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
+  ASSERT_NE(loadingProgressPattern, nullptr);
+  auto eventHub = frameNode->GetEventHub<NG::EventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  /**
+   * @tc.steps: step2. Set LoadingProgressConfiguration
+   */
+  modelNg.SetEnableLoading(NEGATIVE_INT);
+  eventHub->SetEnabled(CHECKED);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(CHECKED, config.enableloading_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  loadingProgressPattern->SetBuilderFunc(node);
+  loadingProgressPattern->BuildContentModifierNode();
 }
 
 /**
@@ -720,38 +718,38 @@ HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest016, Test
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest017, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Init LoadingProgress node
-     */
-    LoadingProgressModelNG modelNg;
-    modelNg.Create();
-    RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
-    ASSERT_NE(frameNode, nullptr);
-    auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
-    ASSERT_NE(loadingProgressPattern, nullptr);
-    auto eventHub = frameNode->GetEventHub<NG::EventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    /**
-     * @tc.steps: step2. Set LoadingProgressConfiguration
-     */
-    modelNg.SetEnableLoading(CHECKED);
-    eventHub->SetEnabled(NEGATIVE_INT);
-    /**
-     * @tc.steps: step3. make builderFunc
-     */
-    auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    /**
-     * @tc.steps: step4. Set parameters to pattern builderFunc
-     */
-    loadingProgressPattern->SetBuilderFunc(node);
-    loadingProgressPattern->BuildContentModifierNode();
+HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest017,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Init LoadingProgress node
+   */
+  LoadingProgressModelNG modelNg;
+  modelNg.Create();
+  RefPtr<FrameNode> frameNode = CreateLoadingProgressNode(COLOR_DEFAULT);
+  ASSERT_NE(frameNode, nullptr);
+  auto loadingProgressPattern = frameNode->GetPattern<LoadingProgressPattern>();
+  ASSERT_NE(loadingProgressPattern, nullptr);
+  auto eventHub = frameNode->GetEventHub<NG::EventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  /**
+   * @tc.steps: step2. Set LoadingProgressConfiguration
+   */
+  modelNg.SetEnableLoading(CHECKED);
+  eventHub->SetEnabled(NEGATIVE_INT);
+  /**
+   * @tc.steps: step3. make builderFunc
+   */
+  auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(CHECKED, config.enableloading_);
+    EXPECT_EQ(CHECKED, config.enabled_);
+    RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(
+        "child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+    return child;
+  };
+  /**
+   * @tc.steps: step4. Set parameters to pattern builderFunc
+   */
+  loadingProgressPattern->SetBuilderFunc(node);
+  loadingProgressPattern->BuildContentModifierNode();
 }
 } // namespace OHOS::Ace::NG

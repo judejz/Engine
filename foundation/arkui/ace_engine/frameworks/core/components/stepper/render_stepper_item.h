@@ -24,26 +24,23 @@
 
 namespace OHOS::Ace {
 
-using OnEventFunc = std::function<void(const std::string&)>;
+using OnEventFunc = std::function<void(const std::string &)>;
 
 class RenderStepperItem : public RenderNode {
-    DECLARE_ACE_TYPE(RenderStepperItem, RenderNode)
+  DECLARE_ACE_TYPE(RenderStepperItem, RenderNode)
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    void FireAppearEvent() const;
-    void FireDisappearEvent() const;
-    const StepperLabels& GetLabel() const
-    {
-        return label_;
-    }
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  void FireAppearEvent() const;
+  void FireDisappearEvent() const;
+  const StepperLabels &GetLabel() const { return label_; }
 
 private:
-    OnEventFunc appearEvent_;
-    OnEventFunc disappearEvent_;
-    StepperLabels label_;
+  OnEventFunc appearEvent_;
+  OnEventFunc disappearEvent_;
+  StepperLabels label_;
 };
 
 } // namespace OHOS::Ace

@@ -26,123 +26,90 @@
 
 namespace OHOS::Ace::V2 {
 
-
 using DeepRenderFunc = std::function<RefPtr<Component>()>;
 
 class ACE_EXPORT ListItemComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(V2::ListItemComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(V2::ListItemComponent, SoleChildComponent);
 
 public:
-    ListItemComponent() = default;
-    ~ListItemComponent() override = default;
+  ListItemComponent() = default;
+  ~ListItemComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    ACE_DEFINE_COMPONENT_PROP(Type, std::string);
-    ACE_DEFINE_COMPONENT_PROP(Sticky, StickyMode, StickyMode::NONE);
-    ACE_DEFINE_COMPONENT_PROP(EditMode, uint32_t, EditMode::NONE);
-    ACE_DEFINE_COMPONENT_PROP(BorderRadius, Dimension, 0.0_vp);
-    ACE_DEFINE_COMPONENT_PROP(EdgeEffect, SwipeEdgeEffect, SwipeEdgeEffect::Spring);
-    ACE_DEFINE_COMPONENT_PROP(StartDeleteAreaDistance, Dimension, 0.0_vp);
-    ACE_DEFINE_COMPONENT_PROP(UseStartDefaultDeleteAnimation, bool, true);
-    ACE_DEFINE_COMPONENT_PROP(UseEndDefaultDeleteAnimation, bool, true);
-    ACE_DEFINE_COMPONENT_EVENT(OnStartDelete, void());
-    ACE_DEFINE_COMPONENT_EVENT(OnEnterStartDeleteArea, void());
-    ACE_DEFINE_COMPONENT_EVENT(OnExitStartDeleteArea, void());
-    ACE_DEFINE_COMPONENT_PROP(EndDeleteAreaDistance, Dimension, 0.0_vp);
-    ACE_DEFINE_COMPONENT_EVENT(OnEndDelete, void());
-    ACE_DEFINE_COMPONENT_EVENT(OnEnterEndDeleteArea, void());
-    ACE_DEFINE_COMPONENT_EVENT(OnExitEndDeleteArea, void());
+  ACE_DEFINE_COMPONENT_PROP(Type, std::string);
+  ACE_DEFINE_COMPONENT_PROP(Sticky, StickyMode, StickyMode::NONE);
+  ACE_DEFINE_COMPONENT_PROP(EditMode, uint32_t, EditMode::NONE);
+  ACE_DEFINE_COMPONENT_PROP(BorderRadius, Dimension, 0.0_vp);
+  ACE_DEFINE_COMPONENT_PROP(EdgeEffect, SwipeEdgeEffect,
+                            SwipeEdgeEffect::Spring);
+  ACE_DEFINE_COMPONENT_PROP(StartDeleteAreaDistance, Dimension, 0.0_vp);
+  ACE_DEFINE_COMPONENT_PROP(UseStartDefaultDeleteAnimation, bool, true);
+  ACE_DEFINE_COMPONENT_PROP(UseEndDefaultDeleteAnimation, bool, true);
+  ACE_DEFINE_COMPONENT_EVENT(OnStartDelete, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnEnterStartDeleteArea, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnExitStartDeleteArea, void());
+  ACE_DEFINE_COMPONENT_PROP(EndDeleteAreaDistance, Dimension, 0.0_vp);
+  ACE_DEFINE_COMPONENT_EVENT(OnEndDelete, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnEnterEndDeleteArea, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnExitEndDeleteArea, void());
 
-    uint32_t Compare(const RefPtr<Component>& component) const override;
+  uint32_t Compare(const RefPtr<Component> &component) const override;
 
-    bool GetSelectable() const
-    {
-        return selectable_;
-    }
+  bool GetSelectable() const { return selectable_; }
 
-    void SetSelectable(bool selectable)
-    {
-        selectable_ = selectable;
-    }
+  void SetSelectable(bool selectable) { selectable_ = selectable; }
 
-    void SetSwiperStartComponent(RefPtr<Component> component)
-    {
-        swiperStartComponent_ = component;
-    }
+  void SetSwiperStartComponent(RefPtr<Component> component) {
+    swiperStartComponent_ = component;
+  }
 
-    RefPtr<Component> GetSwiperStartComponent()
-    {
-        return swiperStartComponent_;
-    }
+  RefPtr<Component> GetSwiperStartComponent() { return swiperStartComponent_; }
 
-    void SetSwiperEndComponent(RefPtr<Component> component)
-    {
-        swiperEndComponent_ = component;
-    }
+  void SetSwiperEndComponent(RefPtr<Component> component) {
+    swiperEndComponent_ = component;
+  }
 
-    RefPtr<Component> GetSwiperEndComponent()
-    {
-        return swiperEndComponent_;
-    }
+  RefPtr<Component> GetSwiperEndComponent() { return swiperEndComponent_; }
 
-    OnSelectFunc GetOnSelectId() const
-    {
-        return onSelectId_;
-    }
+  OnSelectFunc GetOnSelectId() const { return onSelectId_; }
 
-    void SetOnSelectId(const OnSelectFunc& onSelectId)
-    {
-        onSelectId_ = onSelectId;
-    }
+  void SetOnSelectId(const OnSelectFunc &onSelectId) {
+    onSelectId_ = onSelectId;
+  }
 
-    // transfer ownershop of deepRenderFunc_ to provided ListItemComponent
-    void MoveDeepRenderFunc(RefPtr<ListItemComponent>& component)
-    {
-        component->deepRenderFunc_ = std::move(deepRenderFunc_);
-        ACE_DCHECK(deepRenderFunc_ == nullptr);
-    }
+  // transfer ownershop of deepRenderFunc_ to provided ListItemComponent
+  void MoveDeepRenderFunc(RefPtr<ListItemComponent> &component) {
+    component->deepRenderFunc_ = std::move(deepRenderFunc_);
+    ACE_DCHECK(deepRenderFunc_ == nullptr);
+  }
 
-    void SetDeepRenderFunc(const DeepRenderFunc& deepRenderFunc)
-    {
-        deepRenderFunc_ = deepRenderFunc;
-    }
+  void SetDeepRenderFunc(const DeepRenderFunc &deepRenderFunc) {
+    deepRenderFunc_ = deepRenderFunc;
+  }
 
-    RefPtr<Component> ExecDeepRender() const
-    {
-        return (deepRenderFunc_) ? deepRenderFunc_() : nullptr;
-    }
+  RefPtr<Component> ExecDeepRender() const {
+    return (deepRenderFunc_) ? deepRenderFunc_() : nullptr;
+  }
 
-    void SetIsLazyCreating(const bool isLazy)
-    {
-        isLazyCreating_ = isLazy;
-    }
+  void SetIsLazyCreating(const bool isLazy) { isLazyCreating_ = isLazy; }
 
-    bool GetIsLazyCreating() const
-    {
-        return isLazyCreating_;
-    }
+  bool GetIsLazyCreating() const { return isLazyCreating_; }
 
-    bool IsDragStart() const
-    {
-        return isDragStart_;
-    }
+  bool IsDragStart() const { return isDragStart_; }
 
-    void MarkIsDragStart(bool isDragStart)
-    {
-        isDragStart_ = isDragStart;
-    }
+  void MarkIsDragStart(bool isDragStart) { isDragStart_ = isDragStart; }
 
 private:
-    OnSelectFunc onSelectId_;
-    DeepRenderFunc deepRenderFunc_ = nullptr;
-    bool isLazyCreating_ = false;
-    bool selectable_ = true;
-    bool isDragStart_ = false;
-    RefPtr<Component> swiperStartComponent_;
-    RefPtr<Component> swiperEndComponent_;
-    ACE_DISALLOW_COPY_AND_MOVE(ListItemComponent);
+  OnSelectFunc onSelectId_;
+  DeepRenderFunc deepRenderFunc_ = nullptr;
+  bool isLazyCreating_ = false;
+  bool selectable_ = true;
+  bool isDragStart_ = false;
+  RefPtr<Component> swiperStartComponent_;
+  RefPtr<Component> swiperEndComponent_;
+  ACE_DISALLOW_COPY_AND_MOVE(ListItemComponent);
 };
 
 } // namespace OHOS::Ace::V2

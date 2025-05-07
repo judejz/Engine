@@ -21,20 +21,27 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT GridRowModelNG : public GridRowModel {
 public:
-    void Create() override;
-    void Create(const RefPtr<V2::GridContainerSize>& col, const RefPtr<V2::Gutter>& gutter,
-        const RefPtr<V2::BreakPoints>& breakpoints, V2::GridRowDirection direction) override;
-    void SetOnBreakPointChange(std::function<void(const std::string)>&& onChange) override;
-    void SetAlignItems(FlexAlign alignItem) override;
+  void Create() override;
+  void Create(const RefPtr<V2::GridContainerSize> &col,
+              const RefPtr<V2::Gutter> &gutter,
+              const RefPtr<V2::BreakPoints> &breakpoints,
+              V2::GridRowDirection direction) override;
+  void SetOnBreakPointChange(
+      std::function<void(const std::string)> &&onChange) override;
+  void SetAlignItems(FlexAlign alignItem) override;
 
-    static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
-    static void SetAlignItems(FrameNode* frameNode, FlexAlign alignItem);
-    static void SetGutter(FrameNode* frameNode, const RefPtr<V2::Gutter>& gutter);
-    static void SetColumns(FrameNode* frameNode, const RefPtr<V2::GridContainerSize>& col);
-    static void SetBreakpoints(FrameNode* frameNode, const RefPtr<V2::BreakPoints>& breakpoints);
-    static void SetDirection(FrameNode* frameNode, V2::GridRowDirection direction);
-    static void SetOnBreakPointChange(FrameNode* frameNode,
-        std::function<void(const std::string)>&& onBreakPointChange);
+  static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
+  static void SetAlignItems(FrameNode *frameNode, FlexAlign alignItem);
+  static void SetGutter(FrameNode *frameNode, const RefPtr<V2::Gutter> &gutter);
+  static void SetColumns(FrameNode *frameNode,
+                         const RefPtr<V2::GridContainerSize> &col);
+  static void SetBreakpoints(FrameNode *frameNode,
+                             const RefPtr<V2::BreakPoints> &breakpoints);
+  static void SetDirection(FrameNode *frameNode,
+                           V2::GridRowDirection direction);
+  static void SetOnBreakPointChange(
+      FrameNode *frameNode,
+      std::function<void(const std::string)> &&onBreakPointChange);
 };
 } // namespace OHOS::Ace::NG
 

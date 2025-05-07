@@ -29,15 +29,15 @@
 #include "core/components_ng/pattern/rating/rating_paint_method.h"
 #include "core/components_ng/pattern/rating/rating_pattern.h"
 #include "core/components_ng/pattern/rating/rating_render_property.h"
-#include "test/mock/core/render/mock_canvas_image.h"
-#include "test/mock/core/rosen/mock_canvas.h"
-#include "test/mock/core/rosen/testing_canvas.h"
-#include "test/mock/core/common/mock_theme_manager.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/image/image_source_info.h"
 #include "core/pipeline/base/constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
+#include "test/mock/core/common/mock_theme_manager.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
+#include "test/mock/core/render/mock_canvas_image.h"
+#include "test/mock/core/rosen/mock_canvas.h"
+#include "test/mock/core/rosen/testing_canvas.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -61,30 +61,29 @@ constexpr double RATING_STEP_SIZE_1 = 1;
 
 class RatingContentModifierTestNg : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
 };
 
-void RatingContentModifierTestNg::SetUpTestCase()
-{
-    MockPipelineContext::SetUp();
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly([](ThemeType type) -> RefPtr<Theme> {
+void RatingContentModifierTestNg::SetUpTestCase() {
+  MockPipelineContext::SetUp();
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  EXPECT_CALL(*themeManager, GetTheme(_))
+      .WillRepeatedly([](ThemeType type) -> RefPtr<Theme> {
         if (type == RatingTheme::TypeId()) {
-            return AceType::MakeRefPtr<RatingTheme>();
+          return AceType::MakeRefPtr<RatingTheme>();
         } else if (type == IconTheme::TypeId()) {
-            return AceType::MakeRefPtr<IconTheme>();
+          return AceType::MakeRefPtr<IconTheme>();
         } else {
-            return nullptr;
+          return nullptr;
         }
-    });
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+      });
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
 }
 
-void RatingContentModifierTestNg::TearDownTestCase()
-{
-    MockPipelineContext::GetCurrent()->themeManager_ = nullptr;
-    MockPipelineContext::TearDown();
+void RatingContentModifierTestNg::TearDownTestCase() {
+  MockPipelineContext::GetCurrent()->themeManager_ = nullptr;
+  MockPipelineContext::TearDown();
 }
 
 /**
@@ -92,38 +91,40 @@ void RatingContentModifierTestNg::TearDownTestCase()
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest013, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest013, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_SCORE);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_SCORE);
 }
 
 /**
@@ -131,41 +132,42 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest013, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest014, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest014, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
-            EXPECT_EQ(config.rating_, RATING_SCORE);
-            EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
+    EXPECT_EQ(config.rating_, RATING_SCORE);
+    EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 
 /**
@@ -173,38 +175,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest014, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest015, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_LAST_SCORE);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest015, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_LAST_SCORE);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_LAST_SCORE);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_LAST_SCORE);
 }
 
 /**
@@ -212,38 +216,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest015, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest016, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_4);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest016, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_4);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_SCORE_4);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_SCORE_4);
 }
 
 /**
@@ -251,38 +257,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest016, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest017, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_5);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest017, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_5);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_SCORE_5);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_SCORE_5);
 }
 
 /**
@@ -290,38 +298,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest017, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest018, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_3);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest018, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_3);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_SCORE_3);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_SCORE_3);
 }
 
 /**
@@ -329,38 +339,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest018, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest019, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest019, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_SCORE);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_SCORE);
 }
 
 /**
@@ -368,38 +380,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest019, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest020, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_LAST_SCORE);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest020, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_LAST_SCORE);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_LAST_SCORE);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_LAST_SCORE);
 }
 
 /**
@@ -407,38 +421,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest020, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest021, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_4);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest021, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_4);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_SCORE_4);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_SCORE_4);
 }
 
 /**
@@ -446,38 +462,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest021, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest022, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_5);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest022, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_5);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_SCORE_5);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_SCORE_5);
 }
 
 /**
@@ -485,38 +503,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest022, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest023, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_3);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest023, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_3);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_SCORE_3);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_SCORE_3);
 }
 
 /**
@@ -524,38 +544,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest023, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest024, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(DEFAULT_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest024, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(DEFAULT_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_SCORE);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_SCORE);
 }
 
 /**
@@ -563,38 +585,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest024, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest025, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(DEFAULT_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_LAST_SCORE);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest025, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(DEFAULT_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_LAST_SCORE);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_LAST_SCORE);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_LAST_SCORE);
 }
 
 /**
@@ -602,38 +626,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest025, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest026, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(DEFAULT_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_4);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest026, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(DEFAULT_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_4);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_SCORE_4);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_SCORE_4);
 }
 
 /**
@@ -641,38 +667,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest026, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest027, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(DEFAULT_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_5);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest027, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(DEFAULT_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_5);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_SCORE_5);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_SCORE_5);
 }
 
 /**
@@ -680,38 +708,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest027, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest028, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(DEFAULT_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_3);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest028, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(DEFAULT_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_3);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_SCORE_3);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_SCORE_3);
 }
 
 /**
@@ -719,38 +749,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest028, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest029, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(RATING_STEP_SIZE_1);
-    rating.SetStars(DEFAULT_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest029, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(RATING_STEP_SIZE_1);
+  rating.SetStars(DEFAULT_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_SCORE);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_SCORE);
 }
 
 /**
@@ -758,38 +790,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest029, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest030, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(RATING_STEP_SIZE_1);
-    rating.SetStars(DEFAULT_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_LAST_SCORE);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest030, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(RATING_STEP_SIZE_1);
+  rating.SetStars(DEFAULT_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_LAST_SCORE);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_LAST_SCORE);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_LAST_SCORE);
 }
 
 /**
@@ -797,38 +831,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest030, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest031, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(RATING_STEP_SIZE_1);
-    rating.SetStars(DEFAULT_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_4);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest031, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(RATING_STEP_SIZE_1);
+  rating.SetStars(DEFAULT_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_4);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_SCORE_4);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_SCORE_4);
 }
 
 /**
@@ -836,38 +872,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest031, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest032, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(RATING_STEP_SIZE_1);
-    rating.SetStars(DEFAULT_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_5);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest032, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(RATING_STEP_SIZE_1);
+  rating.SetStars(DEFAULT_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_5);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_SCORE_5);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_SCORE_5);
 }
 
 /**
@@ -875,41 +913,42 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest032, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest033, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest033, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
-            EXPECT_EQ(config.rating_, RATING_SCORE);
-            EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
+    EXPECT_EQ(config.rating_, RATING_SCORE);
+    EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 
 /**
@@ -917,41 +956,42 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest033, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest034, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(RATING_STEP_SIZE_1);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest034, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(RATING_STEP_SIZE_1);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
-            EXPECT_EQ(config.rating_, RATING_SCORE);
-            EXPECT_EQ(config.stepSize_, RATING_STEP_SIZE_1);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
+    EXPECT_EQ(config.rating_, RATING_SCORE);
+    EXPECT_EQ(config.stepSize_, RATING_STEP_SIZE_1);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 
 /**
@@ -959,41 +999,42 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest034, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest035, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(DEFAULT_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest035, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(DEFAULT_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
-            EXPECT_EQ(config.rating_, RATING_SCORE);
-            EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
+    EXPECT_EQ(config.rating_, RATING_SCORE);
+    EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 
 /**
@@ -1001,41 +1042,42 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest035, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest036, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_LAST_SCORE);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest036, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_LAST_SCORE);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
-            EXPECT_EQ(config.rating_, RATING_LAST_SCORE);
-            EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
+    EXPECT_EQ(config.rating_, RATING_LAST_SCORE);
+    EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 
 /**
@@ -1043,41 +1085,42 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest036, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest037, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_4);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest037, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_4);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
-            EXPECT_EQ(config.rating_, RATING_SCORE_4);
-            EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
+    EXPECT_EQ(config.rating_, RATING_SCORE_4);
+    EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 
 /**
@@ -1085,41 +1128,42 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest037, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest038, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_5);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest038, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_5);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
-            EXPECT_EQ(config.rating_, RATING_SCORE_5);
-            EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
+    EXPECT_EQ(config.rating_, RATING_SCORE_5);
+    EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 
 /**
@@ -1127,41 +1171,42 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest038, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest039, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_3);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest039, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_3);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
-            EXPECT_EQ(config.rating_, RATING_SCORE_3);
-            EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
+    EXPECT_EQ(config.rating_, RATING_SCORE_3);
+    EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 
 /**
@@ -1169,41 +1214,42 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest039, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest040, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_LAST_SCORE);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest040, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_LAST_SCORE);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
-            EXPECT_EQ(config.rating_, RATING_LAST_SCORE);
-            EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
+    EXPECT_EQ(config.rating_, RATING_LAST_SCORE);
+    EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 
 /**
@@ -1211,41 +1257,42 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest040, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest041, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_4);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest041, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_4);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
-            EXPECT_EQ(config.rating_, RATING_SCORE_4);
-            EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
+    EXPECT_EQ(config.rating_, RATING_SCORE_4);
+    EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 
 /**
@@ -1253,41 +1300,42 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest041, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest042, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_5);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest042, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_5);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
-            EXPECT_EQ(config.rating_, RATING_SCORE_5);
-            EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
+    EXPECT_EQ(config.rating_, RATING_SCORE_5);
+    EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 
 /**
@@ -1295,41 +1343,42 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest042, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest043, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_3);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest043, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_3);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
-            EXPECT_EQ(config.rating_, RATING_SCORE_3);
-            EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
+    EXPECT_EQ(config.rating_, RATING_SCORE_3);
+    EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 
 /**
@@ -1337,41 +1386,42 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest043, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest044, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(RATING_STEP_SIZE_1);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_LAST_SCORE);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest044, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(RATING_STEP_SIZE_1);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_LAST_SCORE);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
-            EXPECT_EQ(config.rating_, RATING_LAST_SCORE);
-            EXPECT_EQ(config.stepSize_, RATING_STEP_SIZE_1);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
+    EXPECT_EQ(config.rating_, RATING_LAST_SCORE);
+    EXPECT_EQ(config.stepSize_, RATING_STEP_SIZE_1);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 
 /**
@@ -1379,41 +1429,42 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest044, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest045, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(RATING_STEP_SIZE_1);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_4);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest045, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(RATING_STEP_SIZE_1);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_4);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
-            EXPECT_EQ(config.rating_, RATING_SCORE_4);
-            EXPECT_EQ(config.stepSize_, RATING_STEP_SIZE_1);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
+    EXPECT_EQ(config.rating_, RATING_SCORE_4);
+    EXPECT_EQ(config.stepSize_, RATING_STEP_SIZE_1);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 
 /**
@@ -1421,41 +1472,42 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest045, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest046, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(RATING_STEP_SIZE_1);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_5);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest046, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(RATING_STEP_SIZE_1);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_5);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
-            EXPECT_EQ(config.rating_, RATING_SCORE_5);
-            EXPECT_EQ(config.stepSize_, RATING_STEP_SIZE_1);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
+    EXPECT_EQ(config.rating_, RATING_SCORE_5);
+    EXPECT_EQ(config.stepSize_, RATING_STEP_SIZE_1);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 
 /**
@@ -1463,41 +1515,42 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest046, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest047, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(DEFAULT_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_LAST_SCORE);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest047, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(DEFAULT_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_LAST_SCORE);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
-            EXPECT_EQ(config.rating_, RATING_LAST_SCORE);
-            EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
+    EXPECT_EQ(config.rating_, RATING_LAST_SCORE);
+    EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 
 /**
@@ -1505,41 +1558,42 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest047, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest048, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(DEFAULT_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_4);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest048, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(DEFAULT_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_4);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
-            EXPECT_EQ(config.rating_, RATING_SCORE_4);
-            EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
+    EXPECT_EQ(config.rating_, RATING_SCORE_4);
+    EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 
 /**
@@ -1547,41 +1601,42 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest048, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest049, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(DEFAULT_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_5);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest049, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(DEFAULT_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_5);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
-            EXPECT_EQ(config.rating_, RATING_SCORE_5);
-            EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
+    EXPECT_EQ(config.rating_, RATING_SCORE_5);
+    EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 
 /**
@@ -1589,41 +1644,42 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest049, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest050, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(DEFAULT_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_3);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest050, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(DEFAULT_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_3);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
-            EXPECT_EQ(config.rating_, RATING_SCORE_3);
-            EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
+    EXPECT_EQ(config.rating_, RATING_SCORE_3);
+    EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 
 /**
@@ -1631,41 +1687,42 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest050, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest051, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(RATING_STEP_SIZE_1);
-    rating.SetStars(RATING_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_LAST_SCORE);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest051, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(RATING_STEP_SIZE_1);
+  rating.SetStars(RATING_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_LAST_SCORE);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
-            EXPECT_EQ(config.rating_, RATING_LAST_SCORE);
-            EXPECT_EQ(config.stepSize_, RATING_STEP_SIZE_1);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, RATING_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
+    EXPECT_EQ(config.rating_, RATING_LAST_SCORE);
+    EXPECT_EQ(config.stepSize_, RATING_STEP_SIZE_1);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 
 /**
@@ -1673,38 +1730,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest051, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest052, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(DEFAULT_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest052, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(DEFAULT_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_SCORE);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_SCORE);
 }
 
 /**
@@ -1712,38 +1771,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest052, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest053, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(DEFAULT_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_LAST_SCORE);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest053, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(DEFAULT_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_LAST_SCORE);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_LAST_SCORE);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_LAST_SCORE);
 }
 
 /**
@@ -1751,38 +1812,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest053, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest054, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(DEFAULT_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_3);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest054, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(DEFAULT_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_3);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_SCORE_3);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_SCORE_3);
 }
 
 /**
@@ -1790,38 +1853,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest054, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest055, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(DEFAULT_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_4);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest055, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(DEFAULT_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_4);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_SCORE_4);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_SCORE_4);
 }
 
 /**
@@ -1829,38 +1894,40 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest055, TestSize.Level1)
  * @tc.desc: SetChangeValue and get value.
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest056, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(DEFAULT_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingRenderProperty = frameNode->GetPaintProperty<RatingRenderProperty>();
-    ASSERT_NE(ratingRenderProperty, nullptr);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE_5);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest056, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(DEFAULT_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingRenderProperty =
+      frameNode->GetPaintProperty<RatingRenderProperty>();
+  ASSERT_NE(ratingRenderProperty, nullptr);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE_5);
 
-    /**
-     * @tc.steps: step3. Get render property.
-     * @tc.expected: Check the Rating property value.
-     */
-    double ratingScore = DEFAULT_RATING_SCORE;
-    if (ratingRenderProperty->HasRatingScore()) {
-        ratingScore = ratingRenderProperty->GetRatingScore().value();
-    } else {
-        ratingScore = DEFAULT_RATING_SCORE;
-    }
-    EXPECT_EQ(ratingScore, RATING_SCORE_5);
+  /**
+   * @tc.steps: step3. Get render property.
+   * @tc.expected: Check the Rating property value.
+   */
+  double ratingScore = DEFAULT_RATING_SCORE;
+  if (ratingRenderProperty->HasRatingScore()) {
+    ratingScore = ratingRenderProperty->GetRatingScore().value();
+  } else {
+    ratingScore = DEFAULT_RATING_SCORE;
+  }
+  EXPECT_EQ(ratingScore, RATING_SCORE_5);
 }
 
 /**
@@ -1868,41 +1935,42 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest056, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest057, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(DEFAULT_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_SCORE);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest057, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(DEFAULT_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_SCORE);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
-            EXPECT_EQ(config.rating_, RATING_SCORE);
-            EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
+    EXPECT_EQ(config.rating_, RATING_SCORE);
+    EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 
 /**
@@ -1910,40 +1978,41 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest057, TestSize.Level1)
  * @tc.desc: SetBuilderFunc and get value
  * @tc.type: FUNC
  */
-HWTEST_F(RatingContentModifierTestNg, RatingPatternTest058, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create RatingModelNG.
-     */
-    RatingModelNG rating;
-    rating.Create();
-    rating.SetIndicator(RATING_INDICATOR_FALSE);
-    rating.SetStepSize(DEFAULT_STEP_SIZE);
-    rating.SetStars(DEFAULT_STAR_NUM);
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
-    auto ratingPattern = frameNode->GetPattern<RatingPattern>();
-    ASSERT_NE(ratingPattern, nullptr);
-    /**
-     * @tc.steps: step2. Set parameters to pattern ratingScore.
-     */
-    ratingPattern->SetRatingScore(RATING_LAST_SCORE);
+HWTEST_F(RatingContentModifierTestNg, RatingPatternTest058, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create RatingModelNG.
+   */
+  RatingModelNG rating;
+  rating.Create();
+  rating.SetIndicator(RATING_INDICATOR_FALSE);
+  rating.SetStepSize(DEFAULT_STEP_SIZE);
+  rating.SetStars(DEFAULT_STAR_NUM);
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  EXPECT_TRUE(frameNode != nullptr &&
+              frameNode->GetTag() == V2::RATING_ETS_TAG);
+  auto ratingPattern = frameNode->GetPattern<RatingPattern>();
+  ASSERT_NE(ratingPattern, nullptr);
+  /**
+   * @tc.steps: step2. Set parameters to pattern ratingScore.
+   */
+  ratingPattern->SetRatingScore(RATING_LAST_SCORE);
 
-    /**
-     * @tc.steps: step3. Make builderFunc.
-     */
-    auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
-            EXPECT_EQ(config.rating_, RATING_LAST_SCORE);
-            EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
-            return nullptr;
-        };
+  /**
+   * @tc.steps: step3. Make builderFunc.
+   */
+  auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
+    EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
+    EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
+    EXPECT_EQ(config.rating_, RATING_LAST_SCORE);
+    EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
+    return nullptr;
+  };
 
-    /**
-     * @tc.steps: step4. Set paramaters to pattern Builderfunc.
-     */
-    ratingPattern->SetBuilderFunc(node);
-    ratingPattern->BuildContentModifierNode();
+  /**
+   * @tc.steps: step4. Set paramaters to pattern Builderfunc.
+   */
+  ratingPattern->SetBuilderFunc(node);
+  ratingPattern->BuildContentModifierNode();
 }
 } // namespace OHOS::Ace::NG

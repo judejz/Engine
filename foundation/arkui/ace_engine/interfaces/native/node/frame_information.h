@@ -25,13 +25,13 @@ extern "C" {
 #endif
 
 struct ArkUI_ImageAnimatorFrameInfo {
-    std::string src;
-    ArkUI_DrawableDescriptor* drawableDescriptor;
-    std::optional<int32_t> width;
-    std::optional<int32_t> height;
-    std::optional<int32_t> top;
-    std::optional<int32_t> left;
-    std::optional<int32_t> duration;
+  std::string src;
+  ArkUI_DrawableDescriptor *drawableDescriptor;
+  std::optional<int32_t> width;
+  std::optional<int32_t> height;
+  std::optional<int32_t> top;
+  std::optional<int32_t> left;
+  std::optional<int32_t> duration;
 };
 
 #ifdef __cplusplus

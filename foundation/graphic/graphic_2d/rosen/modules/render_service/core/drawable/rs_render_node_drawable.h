@@ -42,180 +42,193 @@ namespace DrawableV2 {
 // Used by RSUniRenderThread and RSChildrenDrawable
 class RSRenderNodeDrawable : public RSRenderNodeDrawableAdapter {
 public:
-    ~RSRenderNodeDrawable() override;
+  ~RSRenderNodeDrawable() override;
 
-    static RSRenderNodeDrawable::Ptr OnGenerate(std::shared_ptr<const RSRenderNode> node);
+  static RSRenderNodeDrawable::Ptr
+  OnGenerate(std::shared_ptr<const RSRenderNode> node);
 
-    void Draw(Drawing::Canvas& canvas) override;
-    virtual void OnDraw(Drawing::Canvas& canvas);
-    virtual void OnCapture(Drawing::Canvas& canvas);
+  void Draw(Drawing::Canvas &canvas) override;
+  virtual void OnDraw(Drawing::Canvas &canvas);
+  virtual void OnCapture(Drawing::Canvas &canvas);
 
-    // deprecated
-    inline std::shared_ptr<const RSRenderNode> GetRenderNode()
-    {
-        return renderNode_.lock();
-    }
+  // deprecated
+  inline std::shared_ptr<const RSRenderNode> GetRenderNode() {
+    return renderNode_.lock();
+  }
 
-    inline bool GetOpDropped() const
-    {
-        return isOpDropped_;
-    }
+  inline bool GetOpDropped() const { return isOpDropped_; }
 
-    bool ShouldPaint() const;
+  bool ShouldPaint() const;
 
-    // opinc switch
-    bool IsOpincRenderCacheEnable();
-    bool IsOpincRealDrawCacheEnable();
-    bool IsAutoCacheDebugEnable();
+  // opinc switch
+  bool IsOpincRenderCacheEnable();
+  bool IsOpincRealDrawCacheEnable();
+  bool IsAutoCacheDebugEnable();
 
-    void OpincCalculateBefore(Drawing::Canvas& canvas,
-        const RSRenderParams& params, bool& isOpincDropNodeExt);
-    void OpincCalculateAfter(Drawing::Canvas& canvas, bool& isOpincDropNodeExt);
-    void BeforeDrawCache(NodeStrategyType& cacheStragy, Drawing::Canvas& canvas, RSRenderParams& params,
-        bool& isOpincDropNodeExt);
-    void AfterDrawCache(NodeStrategyType& cacheStragy, Drawing::Canvas& canvas, RSRenderParams& params,
-        bool& isOpincDropNodeExt, int& opincRootTotalCount);
+  void OpincCalculateBefore(Drawing::Canvas &canvas,
+                            const RSRenderParams &params,
+                            bool &isOpincDropNodeExt);
+  void OpincCalculateAfter(Drawing::Canvas &canvas, bool &isOpincDropNodeExt);
+  void BeforeDrawCache(NodeStrategyType &cacheStragy, Drawing::Canvas &canvas,
+                       RSRenderParams &params, bool &isOpincDropNodeExt);
+  void AfterDrawCache(NodeStrategyType &cacheStragy, Drawing::Canvas &canvas,
+                      RSRenderParams &params, bool &isOpincDropNodeExt,
+                      int &opincRootTotalCount);
 
-    bool DrawAutoCache(RSPaintFilterCanvas& canvas, Drawing::Image& image,
-        const Drawing::SamplingOptions& samplingOption, Drawing::SrcRectConstraint constraint);
-    void DrawAutoCacheDfx(RSPaintFilterCanvas& canvas,
-        std::vector<std::pair<RectI, std::string>>& autoCacheRenderNodeInfos);
-    void DrawableCacheStateReset(RSRenderParams& params);
-    bool PreDrawableCacheState(RSRenderParams& params, bool& isOpincDropNodeExt);
-    void OpincCanvasUnionTranslate(RSPaintFilterCanvas& canvas);
-    void ResumeOpincCanvasTranslate(RSPaintFilterCanvas& canvas);
+  bool DrawAutoCache(RSPaintFilterCanvas &canvas, Drawing::Image &image,
+                     const Drawing::SamplingOptions &samplingOption,
+                     Drawing::SrcRectConstraint constraint);
+  void DrawAutoCacheDfx(
+      RSPaintFilterCanvas &canvas,
+      std::vector<std::pair<RectI, std::string>> &autoCacheRenderNodeInfos);
+  void DrawableCacheStateReset(RSRenderParams &params);
+  bool PreDrawableCacheState(RSRenderParams &params, bool &isOpincDropNodeExt);
+  void OpincCanvasUnionTranslate(RSPaintFilterCanvas &canvas);
+  void ResumeOpincCanvasTranslate(RSPaintFilterCanvas &canvas);
 
-    static int GetTotalProcessedNodeCount();
-    static void TotalProcessedNodeCountInc();
-    static void ClearTotalProcessedNodeCount();
+  static int GetTotalProcessedNodeCount();
+  static void TotalProcessedNodeCountInc();
+  static void ClearTotalProcessedNodeCount();
 
-    // opinc dfx
-    std::string GetNodeDebugInfo();
+  // opinc dfx
+  std::string GetNodeDebugInfo();
 
-    bool IsOpListDrawAreaEnable();
-    bool IsTranslate(Drawing::Matrix& mat);
+  bool IsOpListDrawAreaEnable();
+  bool IsTranslate(Drawing::Matrix &mat);
 
-    const Drawing::Rect& GetOpListUnionArea()
-    {
-        return opListDrawAreas_.GetOpInfo().unionRect;
-    }
+  const Drawing::Rect &GetOpListUnionArea() {
+    return opListDrawAreas_.GetOpInfo().unionRect;
+  }
 
-    bool IsComputeDrawAreaSucc()
-    {
-        return isDrawAreaEnable_ == DrawAreaEnableState::DRAW_AREA_ENABLE;
-    }
+  bool IsComputeDrawAreaSucc() {
+    return isDrawAreaEnable_ == DrawAreaEnableState::DRAW_AREA_ENABLE;
+  }
 
-    // opinc root state
-    bool IsOpincRootNode()
-    {
-        return isOpincRootNode_;
-    }
+  // opinc root state
+  bool IsOpincRootNode() { return isOpincRootNode_; }
 
-    // dfx
-    static void DrawDfxForCacheInfo(RSPaintFilterCanvas& canvas);
-    void DumpDrawableTree(std::string& out) const override;
+  // dfx
+  static void DrawDfxForCacheInfo(RSPaintFilterCanvas &canvas);
+  void DumpDrawableTree(std::string &out) const override;
 
 protected:
-    explicit RSRenderNodeDrawable(std::shared_ptr<const RSRenderNode>&& node);
-    using Registrar = RenderNodeDrawableRegistrar<RSRenderNodeType::RS_NODE, OnGenerate>;
-    static Registrar instance_;
+  explicit RSRenderNodeDrawable(std::shared_ptr<const RSRenderNode> &&node);
+  using Registrar =
+      RenderNodeDrawableRegistrar<RSRenderNodeType::RS_NODE, OnGenerate>;
+  static Registrar instance_;
 
-    // Only use in RSRenderNode::DrawCacheSurface to calculate scale factor
-    float boundsWidth_ = 0.0f;
-    float boundsHeight_ = 0.0f;
+  // Only use in RSRenderNode::DrawCacheSurface to calculate scale factor
+  float boundsWidth_ = 0.0f;
+  float boundsHeight_ = 0.0f;
 
-    void GenerateCacheIfNeed(Drawing::Canvas& canvas, RSRenderParams& params);
-    void CheckCacheTypeAndDraw(Drawing::Canvas& canvas, const RSRenderParams& params, bool isInCapture = false);
+  void GenerateCacheIfNeed(Drawing::Canvas &canvas, RSRenderParams &params);
+  void CheckCacheTypeAndDraw(Drawing::Canvas &canvas,
+                             const RSRenderParams &params,
+                             bool isInCapture = false);
 
-    static inline bool isDrawingCacheEnabled_ = false;
-    static inline bool isDrawingCacheDfxEnabled_ = false;
-    static inline std::mutex drawingCacheInfoMutex_;
-    static inline std::unordered_map<NodeId, std::pair<RectI, int32_t>> drawingCacheInfos_; // (id, <rect, updateTimes>)
-    static inline std::unordered_map<NodeId, bool> cacheUpdatedNodeMap_;
+  static inline bool isDrawingCacheEnabled_ = false;
+  static inline bool isDrawingCacheDfxEnabled_ = false;
+  static inline std::mutex drawingCacheInfoMutex_;
+  static inline std::unordered_map<NodeId, std::pair<RectI, int32_t>>
+      drawingCacheInfos_; // (id, <rect, updateTimes>)
+  static inline std::unordered_map<NodeId, bool> cacheUpdatedNodeMap_;
 
-    // opinc global state
-    static inline bool autoCacheEnable_ = false;
-    static inline bool autoCacheDrawingEnable_ = false;
-    thread_local static inline NodeStrategyType nodeCacheType_ = NodeStrategyType::CACHE_NONE;
-    static inline std::vector<std::pair<RectI, std::string>> autoCacheRenderNodeInfos_;
-    thread_local static inline bool isOpincDropNodeExt_ = true;
-    thread_local static inline int opincRootTotalCount_ = 0;
+  // opinc global state
+  static inline bool autoCacheEnable_ = false;
+  static inline bool autoCacheDrawingEnable_ = false;
+  thread_local static inline NodeStrategyType nodeCacheType_ =
+      NodeStrategyType::CACHE_NONE;
+  static inline std::vector<std::pair<RectI, std::string>>
+      autoCacheRenderNodeInfos_;
+  thread_local static inline bool isOpincDropNodeExt_ = true;
+  thread_local static inline int opincRootTotalCount_ = 0;
 
-    // used for render group cache
-    void SetCacheType(DrawableCacheType cacheType);
-    DrawableCacheType GetCacheType() const;
-    void UpdateCacheInfoForDfx(Drawing::Canvas& canvas, const Drawing::Rect& rect, NodeId id);
+  // used for render group cache
+  void SetCacheType(DrawableCacheType cacheType);
+  DrawableCacheType GetCacheType() const;
+  void UpdateCacheInfoForDfx(Drawing::Canvas &canvas, const Drawing::Rect &rect,
+                             NodeId id);
 
-    std::shared_ptr<Drawing::Surface> GetCachedSurface(pid_t threadId) const;
-    void InitCachedSurface(Drawing::GPUContext* gpuContext, const Vector2f& cacheSize, pid_t threadId);
-    bool NeedInitCachedSurface(const Vector2f& newSize);
-    std::shared_ptr<Drawing::Image> GetCachedImage(RSPaintFilterCanvas& canvas);
-    void DrawCachedImage(RSPaintFilterCanvas& canvas, const Vector2f& boundSize,
-    const std::shared_ptr<RSFilter>& rsFilter = nullptr);
-    void ClearCachedSurface();
+  std::shared_ptr<Drawing::Surface> GetCachedSurface(pid_t threadId) const;
+  void InitCachedSurface(Drawing::GPUContext *gpuContext,
+                         const Vector2f &cacheSize, pid_t threadId);
+  bool NeedInitCachedSurface(const Vector2f &newSize);
+  std::shared_ptr<Drawing::Image> GetCachedImage(RSPaintFilterCanvas &canvas);
+  void DrawCachedImage(RSPaintFilterCanvas &canvas, const Vector2f &boundSize,
+                       const std::shared_ptr<RSFilter> &rsFilter = nullptr);
+  void ClearCachedSurface();
 
-    bool CheckIfNeedUpdateCache(RSRenderParams& params, int32_t& updateTimes);
-    void UpdateCacheSurface(Drawing::Canvas& canvas, const RSRenderParams& params);
-    void TraverseSubTreeAndDrawFilterWithClip(Drawing::Canvas& canvas, const RSRenderParams& params);
+  bool CheckIfNeedUpdateCache(RSRenderParams &params, int32_t &updateTimes);
+  void UpdateCacheSurface(Drawing::Canvas &canvas,
+                          const RSRenderParams &params);
+  void TraverseSubTreeAndDrawFilterWithClip(Drawing::Canvas &canvas,
+                                            const RSRenderParams &params);
 
-    static int GetProcessedNodeCount();
-    static void ProcessedNodeCountInc();
-    static void ClearProcessedNodeCount();
-    static thread_local bool drawBlurForCache_;
+  static int GetProcessedNodeCount();
+  static void ProcessedNodeCountInc();
+  static void ClearProcessedNodeCount();
+  static thread_local bool drawBlurForCache_;
 
 private:
-    std::atomic<DrawableCacheType> cacheType_ = DrawableCacheType::NONE;
-    mutable std::recursive_mutex cacheMutex_;
-    std::shared_ptr<Drawing::Surface> cachedSurface_ = nullptr;
-    std::shared_ptr<Drawing::Image> cachedImage_ = nullptr;
+  std::atomic<DrawableCacheType> cacheType_ = DrawableCacheType::NONE;
+  mutable std::recursive_mutex cacheMutex_;
+  std::shared_ptr<Drawing::Surface> cachedSurface_ = nullptr;
+  std::shared_ptr<Drawing::Image> cachedImage_ = nullptr;
 #if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
-    Drawing::BackendTexture cachedBackendTexture_;
+  Drawing::BackendTexture cachedBackendTexture_;
 #ifdef RS_ENABLE_VK
-    NativeBufferUtils::VulkanCleanupHelper* vulkanCleanupHelper_ = nullptr;
+  NativeBufferUtils::VulkanCleanupHelper *vulkanCleanupHelper_ = nullptr;
 #endif
 #endif
-    // surface thread id, cachedImage_ will update context when image can be reused.
-    std::atomic<pid_t> cacheThreadId_;
+  // surface thread id, cachedImage_ will update context when image can be
+  // reused.
+  std::atomic<pid_t> cacheThreadId_;
 
-    static inline std::mutex drawingCacheMapMutex_;
-    static inline std::unordered_map<NodeId, int32_t> drawingCacheUpdateTimeMap_;
+  static inline std::mutex drawingCacheMapMutex_;
+  static inline std::unordered_map<NodeId, int32_t> drawingCacheUpdateTimeMap_;
 
-    static thread_local bool isOpDropped_;
-    static inline std::atomic<int> totalProcessedNodeCount_ = 0;
-    static inline std::atomic<int> processedNodeCount_ = 0;
-    // used foe render group cache
+  static thread_local bool isOpDropped_;
+  static inline std::atomic<int> totalProcessedNodeCount_ = 0;
+  static inline std::atomic<int> processedNodeCount_ = 0;
+  // used foe render group cache
 
-    // opinc cache state
-    void NodeCacheStateDisable();
-    bool BeforeDrawCacheProcessChildNode(NodeStrategyType& cacheStragy, RSRenderParams& params);
-    void BeforeDrawCacheFindRootNode(Drawing::Canvas& canvas, const RSRenderParams& params, bool& isOpincDropNodeExt);
-    void DrawWithoutNodeGroupCache(
-        Drawing::Canvas& canvas, const RSRenderParams& params, DrawableCacheType originalCacheType);
-    void DrawWithNodeGroupCache(Drawing::Canvas& canvas, const RSRenderParams& params);
+  // opinc cache state
+  void NodeCacheStateDisable();
+  bool BeforeDrawCacheProcessChildNode(NodeStrategyType &cacheStragy,
+                                       RSRenderParams &params);
+  void BeforeDrawCacheFindRootNode(Drawing::Canvas &canvas,
+                                   const RSRenderParams &params,
+                                   bool &isOpincDropNodeExt);
+  void DrawWithoutNodeGroupCache(Drawing::Canvas &canvas,
+                                 const RSRenderParams &params,
+                                 DrawableCacheType originalCacheType);
+  void DrawWithNodeGroupCache(Drawing::Canvas &canvas,
+                              const RSRenderParams &params);
 
-    void CheckRegionAndDrawWithoutFilter(
-        const std::vector<FilterNodeInfo>& filterInfoVec, Drawing::Canvas& canvas, const RSRenderParams& params);
-    void CheckRegionAndDrawWithFilter(std::vector<FilterNodeInfo>::const_iterator& begin,
-        const std::vector<FilterNodeInfo>& filterInfoVec, Drawing::Canvas& canvas, const RSRenderParams& params);
-    bool IsIntersectedWithFilter(std::vector<FilterNodeInfo>::const_iterator& begin,
-        const std::vector<FilterNodeInfo>& filterInfoVec,
-        Drawing::RectI& dstRect);
-    NodeRecordState recordState_ = NodeRecordState::RECORD_NONE;
-    NodeStrategyType rootNodeStragyType_ = NodeStrategyType::CACHE_NONE;
-    NodeStrategyType temNodeStragyType_ = NodeStrategyType::CACHE_NONE;
-    DrawAreaEnableState isDrawAreaEnable_ = DrawAreaEnableState::DRAW_AREA_INIT;
-    Drawing::OpListHandle opListDrawAreas_;
-    bool opCanCache_ = false;
-    int64_t reuseCount_ = 0;
-    bool isOpincRootNode_ = false;
-    bool isOpincDropNodeExtTemp_ = true;
-    bool isOpincCaculateStart_ = false;
-    bool isOpincMarkCached_ = false;
-    bool OpincGetCachedMark() const
-    {
-        return isOpincMarkCached_;
-    }
-    static thread_local bool isOffScreenWithClipHole_;
+  void CheckRegionAndDrawWithoutFilter(
+      const std::vector<FilterNodeInfo> &filterInfoVec, Drawing::Canvas &canvas,
+      const RSRenderParams &params);
+  void CheckRegionAndDrawWithFilter(
+      std::vector<FilterNodeInfo>::const_iterator &begin,
+      const std::vector<FilterNodeInfo> &filterInfoVec, Drawing::Canvas &canvas,
+      const RSRenderParams &params);
+  bool
+  IsIntersectedWithFilter(std::vector<FilterNodeInfo>::const_iterator &begin,
+                          const std::vector<FilterNodeInfo> &filterInfoVec,
+                          Drawing::RectI &dstRect);
+  NodeRecordState recordState_ = NodeRecordState::RECORD_NONE;
+  NodeStrategyType rootNodeStragyType_ = NodeStrategyType::CACHE_NONE;
+  NodeStrategyType temNodeStragyType_ = NodeStrategyType::CACHE_NONE;
+  DrawAreaEnableState isDrawAreaEnable_ = DrawAreaEnableState::DRAW_AREA_INIT;
+  Drawing::OpListHandle opListDrawAreas_;
+  bool opCanCache_ = false;
+  int64_t reuseCount_ = 0;
+  bool isOpincRootNode_ = false;
+  bool isOpincDropNodeExtTemp_ = true;
+  bool isOpincCaculateStart_ = false;
+  bool isOpincMarkCached_ = false;
+  bool OpincGetCachedMark() const { return isOpincMarkCached_; }
+  static thread_local bool isOffScreenWithClipHole_;
 };
 } // namespace DrawableV2
 } // namespace OHOS::Rosen

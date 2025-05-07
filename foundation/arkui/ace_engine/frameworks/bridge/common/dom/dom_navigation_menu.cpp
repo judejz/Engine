@@ -19,80 +19,77 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMNavigationMenu::DOMNavigationMenu(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
-{
-    menuChild_ = AceType::MakeRefPtr<MenuComponent>(std::to_string(nodeId), nodeName);
-    menuChild_->SetTextDirection((IsRightToLeft() ? TextDirection::RTL : TextDirection::LTR));
+DOMNavigationMenu::DOMNavigationMenu(NodeId nodeId, const std::string &nodeName)
+    : DOMNode(nodeId, nodeName) {
+  menuChild_ =
+      AceType::MakeRefPtr<MenuComponent>(std::to_string(nodeId), nodeName);
+  menuChild_->SetTextDirection(
+      (IsRightToLeft() ? TextDirection::RTL : TextDirection::LTR));
 }
 
-void DOMNavigationMenu::InitializeStyle()
-{
-    menuChild_->InitTheme(GetThemeManager());
+void DOMNavigationMenu::InitializeStyle() {
+  menuChild_->InitTheme(GetThemeManager());
 }
 
-void DOMNavigationMenu::ResetInitializedStyle()
-{
-    InitializeStyle();
+void DOMNavigationMenu::ResetInitializedStyle() { InitializeStyle(); }
+
+void DOMNavigationMenu::OnChildNodeAdded(const RefPtr<DOMNode> &child,
+                                         int32_t slot) {
+  if (!child) {
+    return;
+  }
+  auto option =
+      AceType::DynamicCast<OptionComponent>(child->GetSpecializedComponent());
+  if (!option) {
+    return;
+  }
+  if (navigationBar_) {
+    navigationBar_->GetData()->allMenuItems.push_back(option);
+    UpdateNavigationBar();
+  }
 }
 
-void DOMNavigationMenu::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
-{
-    if (!child) {
-        return;
-    }
-    auto option = AceType::DynamicCast<OptionComponent>(child->GetSpecializedComponent());
-    if (!option) {
-        return;
-    }
-    if (navigationBar_) {
-        navigationBar_->GetData()->allMenuItems.push_back(option);
-        UpdateNavigationBar();
-    }
+void DOMNavigationMenu::OnChildNodeRemoved(const RefPtr<DOMNode> &child) {
+  if (!child) {
+    return;
+  }
+  auto option =
+      AceType::DynamicCast<OptionComponent>(child->GetSpecializedComponent());
+  if (!option) {
+    return;
+  }
+  if (navigationBar_) {
+    navigationBar_->GetData()->allMenuItems.remove(option);
+    UpdateNavigationBar();
+  }
 }
 
-void DOMNavigationMenu::OnChildNodeRemoved(const RefPtr<DOMNode>& child)
-{
-    if (!child) {
-        return;
-    }
-    auto option = AceType::DynamicCast<OptionComponent>(child->GetSpecializedComponent());
-    if (!option) {
-        return;
-    }
-    if (navigationBar_) {
-        navigationBar_->GetData()->allMenuItems.remove(option);
-        UpdateNavigationBar();
-    }
+void DOMNavigationMenu::OnMounted(const RefPtr<DOMNode> &parentNode) {
+  auto parentDom = AceType::DynamicCast<DomNavigationBar>(parentNode);
+  if (!parentDom) {
+    return;
+  }
+
+  RefPtr<Component> component = parentDom->GetSpecializedComponent();
+  navigationBar_ = AceType::DynamicCast<NavigationBarComponent>(component);
 }
 
-void DOMNavigationMenu::OnMounted(const RefPtr<DOMNode>& parentNode)
-{
-    auto parentDom = AceType::DynamicCast<DomNavigationBar>(parentNode);
-    if (!parentDom) {
-        return;
-    }
-
-    RefPtr<Component> component = parentDom->GetSpecializedComponent();
-    navigationBar_ = AceType::DynamicCast<NavigationBarComponent>(component);
+bool DOMNavigationMenu::AddSpecializedEvent(int32_t pageId,
+                                            const std::string &event) {
+  if (event == DOM_SELECTED) {
+    menuChild_->SetOnSuccess(EventMarker(GetNodeIdForEvent(), event, pageId));
+    return true;
+  }
+  return false;
 }
 
-bool DOMNavigationMenu::AddSpecializedEvent(int32_t pageId, const std::string& event)
-{
-    if (event == DOM_SELECTED) {
-        menuChild_->SetOnSuccess(EventMarker(GetNodeIdForEvent(), event, pageId));
-        return true;
-    }
-    return false;
-}
-
-void DOMNavigationMenu::UpdateNavigationBar()
-{
-    navigationBar_->MarkNeedUpdate();
-    auto pipelineContext = pipelineContext_.Upgrade();
-    if (!pipelineContext) {
-        return;
-    }
-    pipelineContext->ScheduleUpdate(GetParentNode()->GetRootComponent());
+void DOMNavigationMenu::UpdateNavigationBar() {
+  navigationBar_->MarkNeedUpdate();
+  auto pipelineContext = pipelineContext_.Upgrade();
+  if (!pipelineContext) {
+    return;
+  }
+  pipelineContext->ScheduleUpdate(GetParentNode()->GetRootComponent());
 }
 
 } // namespace OHOS::Ace::Framework

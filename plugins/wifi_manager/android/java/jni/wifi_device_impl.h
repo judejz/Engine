@@ -21,13 +21,13 @@
 namespace OHOS::Plugin {
 class WifiDeviceImpl : public WifiDevice {
 public:
-    WifiDeviceImpl() = default;
-    virtual ~WifiDeviceImpl() = default;
-    virtual ErrCode GetLinkedInfo(WifiLinkedInfo& info) override;
-    virtual ErrCode IsWifiActive(bool& bActive) override;
-    virtual ErrCode IsConnected(bool& isConnected) override;
-    virtual ErrCode On(const std::string& key) override;
-    virtual ErrCode Off(const std::string& key) override;
+  WifiDeviceImpl() = default;
+  virtual ~WifiDeviceImpl() = default;
+  virtual ErrCode GetLinkedInfo(WifiLinkedInfo &info) override;
+  virtual ErrCode IsWifiActive(bool &bActive) override;
+  virtual ErrCode IsConnected(bool &isConnected) override;
+  virtual ErrCode On(const std::string &key) override;
+  virtual ErrCode Off(const std::string &key) override;
 };
 } // namespace OHOS::Plugin
 

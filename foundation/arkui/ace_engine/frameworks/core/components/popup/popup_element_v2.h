@@ -22,63 +22,58 @@
 namespace OHOS::Ace {
 
 class PopupElementV2 : public PopupElement {
-    DECLARE_ACE_TYPE(PopupElementV2, PopupElement);
+  DECLARE_ACE_TYPE(PopupElementV2, PopupElement);
 
 public:
-    explicit PopupElementV2(const ComposeId& id) : PopupElement(id) {}
-    ~PopupElementV2() override = default;
+  explicit PopupElementV2(const ComposeId &id) : PopupElement(id) {}
+  ~PopupElementV2() override = default;
 
-    void PerformBuild() override;
-    bool IsDeclarative();
-    void OnStateChange(bool isVisible) override;
+  void PerformBuild() override;
+  bool IsDeclarative();
+  void OnStateChange(bool isVisible) override;
 
-    std::string GetMessage() const
-    {
-        auto popupComponentV2 = AceType::DynamicCast<PopupComponentV2>(popup_);
-        if (popupComponentV2) {
-            return popupComponentV2->GetMessage();
-        }
-        return "";
+  std::string GetMessage() const {
+    auto popupComponentV2 = AceType::DynamicCast<PopupComponentV2>(popup_);
+    if (popupComponentV2) {
+      return popupComponentV2->GetMessage();
     }
+    return "";
+  }
 
-    bool GetPlacementOnTop()
-    {
-        auto popupComponentV2 = AceType::DynamicCast<PopupComponentV2>(popup_);
-        if (popupComponentV2) {
-            return popupComponentV2->GetPlacementOnTop();
-        }
-        return false;
+  bool GetPlacementOnTop() {
+    auto popupComponentV2 = AceType::DynamicCast<PopupComponentV2>(popup_);
+    if (popupComponentV2) {
+      return popupComponentV2->GetPlacementOnTop();
     }
+    return false;
+  }
 
-    std::string GetPrimaryButtonValue() const
-    {
-        auto popupComponentV2 = AceType::DynamicCast<PopupComponentV2>(popup_);
-        if (popupComponentV2) {
-            return popupComponentV2->GetPrimaryButtonValue();
-        }
-        return "";
+  std::string GetPrimaryButtonValue() const {
+    auto popupComponentV2 = AceType::DynamicCast<PopupComponentV2>(popup_);
+    if (popupComponentV2) {
+      return popupComponentV2->GetPrimaryButtonValue();
     }
+    return "";
+  }
 
-    std::string GetSecondaryButtonValue() const
-    {
-        auto popupComponentV2 = AceType::DynamicCast<PopupComponentV2>(popup_);
-        if (popupComponentV2) {
-            return popupComponentV2->GetSecondaryButtonValue();
-        }
-        return "";
+  std::string GetSecondaryButtonValue() const {
+    auto popupComponentV2 = AceType::DynamicCast<PopupComponentV2>(popup_);
+    if (popupComponentV2) {
+      return popupComponentV2->GetSecondaryButtonValue();
     }
+    return "";
+  }
 
-    bool CanUpdate(const RefPtr<Component>& newComponent) override
-    {
-        return Element::CanUpdate(newComponent);
-    }
+  bool CanUpdate(const RefPtr<Component> &newComponent) override {
+    return Element::CanUpdate(newComponent);
+  }
 
 private:
-    void HandleDeclarativePerformBuild();
-    bool hasShown_ = false;
-    ComposeId showId_;
-    std::function<void(const std::string&)> onStateChange_;
-    std::function<void(const std::string&)> changeEvent_;
+  void HandleDeclarativePerformBuild();
+  bool hasShown_ = false;
+  ComposeId showId_;
+  std::function<void(const std::string &)> onStateChange_;
+  std::function<void(const std::string &)> changeEvent_;
 };
 
 } // namespace OHOS::Ace

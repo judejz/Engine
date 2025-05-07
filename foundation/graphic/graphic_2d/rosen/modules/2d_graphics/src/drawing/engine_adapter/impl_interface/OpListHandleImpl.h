@@ -24,8 +24,8 @@ namespace Drawing {
 
 class OpListHandleImpl : public BaseImpl {
 public:
-    OpListHandleImpl() {};
-    ~OpListHandleImpl() override {}
+  OpListHandleImpl(){};
+  ~OpListHandleImpl() override {}
 };
 } // namespace Drawing
 } // namespace Rosen

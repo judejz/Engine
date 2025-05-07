@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "mock_environment.h"
+#include "gtest/gtest.h"
 
 #include "core/common/environment/environment.h"
 #include "core/common/environment/environment_interface.h"
@@ -27,10 +27,10 @@ namespace OHOS::Ace {
 // namespace
 class EnvironmentTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
-    void SetUp() {}
-    void TearDown() {}
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
+  void SetUp() {}
+  void TearDown() {}
 };
 
 /**
@@ -38,20 +38,19 @@ public:
  * @tc.desc: Test cast to environment.
  * @tc.type: FUNC
  */
-HWTEST_F(EnvironmentTest, CastToEnvironmentTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Call GetInstance first.
-     * @tc.expected: step1. The return value is not null.
-     */
-    EnvironmentProxy* firstResult = EnvironmentProxy::GetInstance();
-    EXPECT_NE(firstResult, nullptr);
-    /**
-     * @tc.steps: step2. Call GetInstance second.
-     * @tc.expected: step2. The return value is same with first.
-     */
-    EnvironmentProxy* secondResult = EnvironmentProxy::GetInstance();
-    EXPECT_EQ(secondResult, firstResult);
+HWTEST_F(EnvironmentTest, CastToEnvironmentTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Call GetInstance first.
+   * @tc.expected: step1. The return value is not null.
+   */
+  EnvironmentProxy *firstResult = EnvironmentProxy::GetInstance();
+  EXPECT_NE(firstResult, nullptr);
+  /**
+   * @tc.steps: step2. Call GetInstance second.
+   * @tc.expected: step2. The return value is same with first.
+   */
+  EnvironmentProxy *secondResult = EnvironmentProxy::GetInstance();
+  EXPECT_EQ(secondResult, firstResult);
 }
 
 /**
@@ -59,17 +58,17 @@ HWTEST_F(EnvironmentTest, CastToEnvironmentTest001, TestSize.Level1)
  * @tc.desc: Test cast to environment.
  * @tc.type: FUNC
  */
-HWTEST_F(EnvironmentTest, CastToEnvironmentTest002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Input delegate is null.
-     * @tc.expected: step1. The return environment is null.
-     */
-    EnvironmentProxy::GetInstance()->SetDelegate(nullptr);
-    RefPtr<TaskExecutor> taskExecutor;
-    RefPtr<Environment> environment = EnvironmentProxy::GetInstance()->GetEnvironment(taskExecutor);
+HWTEST_F(EnvironmentTest, CastToEnvironmentTest002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Input delegate is null.
+   * @tc.expected: step1. The return environment is null.
+   */
+  EnvironmentProxy::GetInstance()->SetDelegate(nullptr);
+  RefPtr<TaskExecutor> taskExecutor;
+  RefPtr<Environment> environment =
+      EnvironmentProxy::GetInstance()->GetEnvironment(taskExecutor);
 
-    EXPECT_EQ(environment, nullptr);
+  EXPECT_EQ(environment, nullptr);
 }
 
 /**
@@ -77,18 +76,19 @@ HWTEST_F(EnvironmentTest, CastToEnvironmentTest002, TestSize.Level1)
  * @tc.desc: Test cast to environment.
  * @tc.type: FUNC
  */
-HWTEST_F(EnvironmentTest, CastToEnvironmentTest003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Input delegate is not null.
-     * @tc.expected: step1. Return expected results.
-     */
-    EnvironmentProxy::GetInstance()->SetDelegate(std::make_unique<MockEnvironmentProxyImpl>());
-    RefPtr<TaskExecutor> taskExecutor;
-    RefPtr<Environment> environment = EnvironmentProxy::GetInstance()->GetEnvironment(taskExecutor);
-    EXPECT_NE(environment, nullptr);
+HWTEST_F(EnvironmentTest, CastToEnvironmentTest003, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Input delegate is not null.
+   * @tc.expected: step1. Return expected results.
+   */
+  EnvironmentProxy::GetInstance()->SetDelegate(
+      std::make_unique<MockEnvironmentProxyImpl>());
+  RefPtr<TaskExecutor> taskExecutor;
+  RefPtr<Environment> environment =
+      EnvironmentProxy::GetInstance()->GetEnvironment(taskExecutor);
+  EXPECT_NE(environment, nullptr);
 
-    std::string value = environment->GetAccessibilityEnabled();
-    EXPECT_EQ(value, RET_TEST);
+  std::string value = environment->GetAccessibilityEnabled();
+  EXPECT_EQ(value, RET_TEST);
 }
 } // namespace OHOS::Ace

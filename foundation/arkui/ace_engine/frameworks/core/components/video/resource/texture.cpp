@@ -31,94 +31,98 @@ const char TEXTURE_HEIGHT[] = "textureHeight";
 const char TEXTURE_ID[] = "textureId";
 const char TEXTURE_WIDTH[] = "textureWidth";
 
-Texture::~Texture()
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("fail to create texture due to context is null");
-        return;
-    }
+Texture::~Texture() {
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("fail to create texture due to context is null");
+    return;
+  }
 
-    auto resRegister = context->GetPlatformResRegister();
-    if (resRegister == nullptr) {
-        return;
-    }
-    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
-    if (platformTaskExecutor.IsRunOnCurrentThread()) {
-        resRegister->UnregisterEvent(MakeEventHash(TEXTURE_METHOD_REFRESH));
-    } else {
-        auto weak = AceType::WeakClaim(AceType::RawPtr(resRegister));
-        platformTaskExecutor.PostTask([eventHash = MakeEventHash(TEXTURE_METHOD_REFRESH), weak] {
-            auto resRegister = weak.Upgrade();
-            if (resRegister == nullptr) {
-                LOGE("resRegister is nullptr");
-                return;
-            }
-            resRegister->UnregisterEvent(eventHash);
-        }, "ArkUIVideoTextureUnregisterEvent");
-    }
+  auto resRegister = context->GetPlatformResRegister();
+  if (resRegister == nullptr) {
+    return;
+  }
+  auto platformTaskExecutor = SingleTaskExecutor::Make(
+      context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
+  if (platformTaskExecutor.IsRunOnCurrentThread()) {
+    resRegister->UnregisterEvent(MakeEventHash(TEXTURE_METHOD_REFRESH));
+  } else {
+    auto weak = AceType::WeakClaim(AceType::RawPtr(resRegister));
+    platformTaskExecutor.PostTask(
+        [eventHash = MakeEventHash(TEXTURE_METHOD_REFRESH), weak] {
+          auto resRegister = weak.Upgrade();
+          if (resRegister == nullptr) {
+            LOGE("resRegister is nullptr");
+            return;
+          }
+          resRegister->UnregisterEvent(eventHash);
+        },
+        "ArkUIVideoTextureUnregisterEvent");
+  }
 }
 
-void Texture::Create(const std::function<void(int64_t)>& onCreate)
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("fail to create texture due to context is null");
-        return;
-    }
+void Texture::Create(const std::function<void(int64_t)> &onCreate) {
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("fail to create texture due to context is null");
+    return;
+  }
 
-    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
+  auto platformTaskExecutor = SingleTaskExecutor::Make(
+      context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
 
-    platformTaskExecutor.PostTask([weak = WeakClaim(this), onCreate] {
+  platformTaskExecutor.PostTask(
+      [weak = WeakClaim(this), onCreate] {
         auto texture = weak.Upgrade();
         if (texture) {
-            texture->CreateTexture(onCreate);
+          texture->CreateTexture(onCreate);
         }
-    }, "ArkUIVideoCreateTexture");
+      },
+      "ArkUIVideoCreateTexture");
 }
 
-void Texture::CreateTexture(const std::function<void(int64_t)>& onCreate)
-{
-    auto context = context_.Upgrade();
-    auto resRegister = context->GetPlatformResRegister();
-    if (resRegister == nullptr) {
-        return;
+void Texture::CreateTexture(const std::function<void(int64_t)> &onCreate) {
+  auto context = context_.Upgrade();
+  auto resRegister = context->GetPlatformResRegister();
+  if (resRegister == nullptr) {
+    return;
+  }
+  id_ = resRegister->CreateResource(type_, PARAM_NONE);
+  if (id_ == INVALID_ID) {
+    if (onError_) {
+      onError_(TEXTURE_ERRORCODE_CREATEFAIL, TEXTURE_ERRORMSG_CREATEFAIL);
     }
-    id_ = resRegister->CreateResource(type_, PARAM_NONE);
-    if (id_ == INVALID_ID) {
-        if (onError_) {
-            onError_(TEXTURE_ERRORCODE_CREATEFAIL, TEXTURE_ERRORMSG_CREATEFAIL);
+    return;
+  }
+  hash_ = MakeResourceHash();
+  resRegister->RegisterEvent(
+      MakeEventHash(TEXTURE_METHOD_REFRESH),
+      [weak = WeakClaim(this)](const std::string &param) {
+        auto texture = weak.Upgrade();
+        if (texture) {
+          texture->OnRefresh(param);
         }
-        return;
-    }
-    hash_ = MakeResourceHash();
-    resRegister->RegisterEvent(
-        MakeEventHash(TEXTURE_METHOD_REFRESH), [weak = WeakClaim(this)](const std::string& param) {
-            auto texture = weak.Upgrade();
-            if (texture) {
-                texture->OnRefresh(param);
-            }
-        });
+      });
 
-    if (onCreate) {
-        onCreate(id_);
-    }
+  if (onCreate) {
+    onCreate(id_);
+  }
 }
 
-void Texture::OnRefresh(const std::string& param)
-{
-    if (onRefreshListener_) {
-        onRefreshListener_();
-    }
+void Texture::OnRefresh(const std::string &param) {
+  if (onRefreshListener_) {
+    onRefreshListener_();
+  }
 }
 
-void Texture::OnSize(int64_t textureId, int32_t textureWidth, int32_t textureHeight)
-{
-    std::stringstream paramStream;
-    paramStream << TEXTURE_ID << PARAM_EQUALS << textureId << PARAM_AND << TEXTURE_WIDTH << PARAM_EQUALS << textureWidth
-                << PARAM_AND << TEXTURE_HEIGHT << PARAM_EQUALS << textureHeight;
-    std::string param = paramStream.str();
-    CallResRegisterMethod(MakeMethodHash(SET_TEXTURE_SIZE), param);
+void Texture::OnSize(int64_t textureId, int32_t textureWidth,
+                     int32_t textureHeight) {
+  std::stringstream paramStream;
+  paramStream << TEXTURE_ID << PARAM_EQUALS << textureId << PARAM_AND
+              << TEXTURE_WIDTH << PARAM_EQUALS << textureWidth << PARAM_AND
+              << TEXTURE_HEIGHT << PARAM_EQUALS << textureHeight;
+  std::string param = paramStream.str();
+  CallResRegisterMethod(MakeMethodHash(SET_TEXTURE_SIZE), param);
 }
 
 } // namespace OHOS::Ace

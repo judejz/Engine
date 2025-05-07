@@ -15,36 +15,42 @@
 
 #include "rs_upload_resource_thread.h"
 
+#include "platform/common/rs_log.h"
 #include "platform/common/rs_system_properties.h"
 #include "rs_trace.h"
-#include "platform/common/rs_log.h"
 #include "src/core/SkImagePriv.h"
 #include "src/image/SkImage_Base.h"
 
 namespace OHOS::Rosen {
 
-void UploadTextureWithSkia(bool paraUpload, const sk_sp<SkImage>& imageUp,
-    const std::shared_ptr<Media::PixelMap>& pixelMapUp, uint64_t uniqueId)
-{
-    auto& instance = RSUploadResourceThread::Instance();
-    if (paraUpload && instance.IsEnable() && imageUp &&
-        (instance.ImageSupportParallelUpload(imageUp->width(), imageUp->height()))) {
-        std::function<void()> uploadTexturetask =
-            [image = imageUp, pixelMap = pixelMapUp, count = instance.GetFrameCount()]() -> void {
-            auto& instance = RSUploadResourceThread::Instance();
-            auto grContext = instance.GetShareGrContext().get();
-            if (grContext && image && pixelMap && instance.TaskIsValid(count)) {
-                RS_TRACE_NAME_FMT("parallel upload texture w%d h%d", image->width(), image->height());
-                SkImage_pinAsTexture(image.get(), grContext);
+void UploadTextureWithSkia(bool paraUpload, const sk_sp<SkImage> &imageUp,
+                           const std::shared_ptr<Media::PixelMap> &pixelMapUp,
+                           uint64_t uniqueId) {
+  auto &instance = RSUploadResourceThread::Instance();
+  if (paraUpload && instance.IsEnable() && imageUp &&
+      (instance.ImageSupportParallelUpload(imageUp->width(),
+                                           imageUp->height()))) {
+    std::function<void()> uploadTexturetask =
+        [image = imageUp, pixelMap = pixelMapUp,
+         count = instance.GetFrameCount()]() -> void {
+      auto &instance = RSUploadResourceThread::Instance();
+      auto grContext = instance.GetShareGrContext().get();
+      if (grContext && image && pixelMap && instance.TaskIsValid(count)) {
+        RS_TRACE_NAME_FMT("parallel upload texture w%d h%d", image->width(),
+                          image->height());
+        SkImage_pinAsTexture(image.get(), grContext);
 #ifdef RS_ENABLE_VK
-                if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::VULKAN ||
-                    OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::DDGR) {
-                    RSUploadResourceThread::Instance().GetShareGrContext()->submit();
-                }
+        if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() ==
+                OHOS::Rosen::GpuApiType::VULKAN ||
+            OHOS::Rosen::RSSystemProperties::GetGpuApiType() ==
+                OHOS::Rosen::GpuApiType::DDGR) {
+          RSUploadResourceThread::Instance().GetShareGrContext()->submit();
+        }
 #endif // RS_ENABLE_VK
-            }
-        };
-        RSUploadResourceThread::Instance().PostTask(uploadTexturetask, std::to_string(uniqueId));
-    }
+      }
+    };
+    RSUploadResourceThread::Instance().PostTask(uploadTexturetask,
+                                                std::to_string(uniqueId));
+  }
 }
-}
+} // namespace OHOS::Rosen

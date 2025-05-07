@@ -26,26 +26,26 @@ namespace Rosen {
 namespace Drawing {
 class DRAWING_API Camera3D {
 public:
-    Camera3D() noexcept;
-    ~Camera3D();
+  Camera3D() noexcept;
+  ~Camera3D();
 
-    void Save();
-    void Restore();
+  void Save();
+  void Restore();
 
-    void Translate(scalar x, scalar y, scalar z);
-    void RotateXDegrees(scalar deg);
-    void RotateYDegrees(scalar deg);
-    void RotateZDegrees(scalar deg);
+  void Translate(scalar x, scalar y, scalar z);
+  void RotateXDegrees(scalar deg);
+  void RotateYDegrees(scalar deg);
+  void RotateZDegrees(scalar deg);
 
-    void SetCameraPos(scalar x, scalar y, scalar z);
-    scalar GetCameraPosX() const;
-    scalar GetCameraPosY() const;
-    scalar GetCameraPosZ() const;
+  void SetCameraPos(scalar x, scalar y, scalar z);
+  scalar GetCameraPosX() const;
+  scalar GetCameraPosY() const;
+  scalar GetCameraPosZ() const;
 
-    void ApplyToMatrix(Matrix& m);
+  void ApplyToMatrix(Matrix &m);
 
 private:
-    std::unique_ptr<CameraImpl> impl_;
+  std::unique_ptr<CameraImpl> impl_;
 };
 } // namespace Drawing
 } // namespace Rosen

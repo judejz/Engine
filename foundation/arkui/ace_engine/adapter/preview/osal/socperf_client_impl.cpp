@@ -16,9 +16,8 @@
 #include "adapter/preview/osal/socperf_client_impl.h"
 
 namespace OHOS::Ace {
-SocPerfClient& SocPerfClient::GetInstance()
-{
-    static SocPerfClient instace;
-    return instace;
+SocPerfClient &SocPerfClient::GetInstance() {
+  static SocPerfClient instace;
+  return instace;
 }
 } // namespace OHOS::Ace

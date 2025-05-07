@@ -19,62 +19,61 @@
 
 namespace OHOS::Ace {
 
-void RenderForm::Update(const RefPtr<Component>& component)
-{
-    auto form = AceType::DynamicCast<FormComponent>(component);
+void RenderForm::Update(const RefPtr<Component> &component) {
+  auto form = AceType::DynamicCast<FormComponent>(component);
 
-    Dimension rootWidht = 0.0_vp;
-    Dimension rootHeight = 0.0_vp;
-    if (form) {
-        rootWidht = form->GetWidth();
-        rootHeight = form->GetHeight();
-    }
+  Dimension rootWidht = 0.0_vp;
+  Dimension rootHeight = 0.0_vp;
+  if (form) {
+    rootWidht = form->GetWidth();
+    rootHeight = form->GetHeight();
+  }
 
-    if (rootWidht_ == rootWidht && rootHeight_ == rootHeight) {
-        LOGE("same size, not resize render form");
-        return;
-    }
+  if (rootWidht_ == rootWidht && rootHeight_ == rootHeight) {
+    LOGE("same size, not resize render form");
+    return;
+  }
 
-    if (rootWidht.IsValid() && rootHeight.IsValid()) {
-        drawSize_ = Size(NormalizeToPx(rootWidht), NormalizeToPx(rootHeight));
-    }
-    rootWidht_ = rootWidht;
-    rootHeight_ = rootHeight;
+  if (rootWidht.IsValid() && rootHeight.IsValid()) {
+    drawSize_ = Size(NormalizeToPx(rootWidht), NormalizeToPx(rootHeight));
+  }
+  rootWidht_ = rootWidht;
+  rootHeight_ = rootHeight;
 
-    MarkNeedLayout();
+  MarkNeedLayout();
 }
 
-void RenderForm::PerformLayout()
-{
-    if (!NeedLayout()) {
-        return;
-    }
+void RenderForm::PerformLayout() {
+  if (!NeedLayout()) {
+    return;
+  }
 
-    SetLayoutSize(drawSize_);
-    SetNeedLayout(false);
-    MarkNeedRender();
+  SetLayoutSize(drawSize_);
+  SetNeedLayout(false);
+  MarkNeedRender();
 }
 
-bool RenderForm::TouchTest(const Point& globalPoint,
-    const Point& parentLocalPoint, const TouchRestrict& touchRestrict, TouchTestResult& result)
-{
-    LOGI("formcomponent begin touch event");
-    Point transformPoint = GetTransformPoint(parentLocalPoint);
-    if (!InTouchRectList(transformPoint, GetTouchRectList())) {
-        return false;
-    }
-    auto subContext = DynamicCast<PipelineContext>(GetSubPipelineContext());
-    if (!subContext) {
-        LOGE("subContext is null");
-        return false;
-    }
-    subContext->SetPluginEventOffset(GetGlobalOffset());
+bool RenderForm::TouchTest(const Point &globalPoint,
+                           const Point &parentLocalPoint,
+                           const TouchRestrict &touchRestrict,
+                           TouchTestResult &result) {
+  LOGI("formcomponent begin touch event");
+  Point transformPoint = GetTransformPoint(parentLocalPoint);
+  if (!InTouchRectList(transformPoint, GetTouchRectList())) {
+    return false;
+  }
+  auto subContext = DynamicCast<PipelineContext>(GetSubPipelineContext());
+  if (!subContext) {
+    LOGE("subContext is null");
+    return false;
+  }
+  subContext->SetPluginEventOffset(GetGlobalOffset());
 
-    auto context = GetContext().Upgrade();
-    if (context) {
-        context->SetTouchPipeline(WeakPtr<PipelineBase>(subContext));
-    }
-    return true;
+  auto context = GetContext().Upgrade();
+  if (context) {
+    context->SetTouchPipeline(WeakPtr<PipelineBase>(subContext));
+  }
+  return true;
 }
 
 }; // namespace OHOS::Ace

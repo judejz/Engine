@@ -25,49 +25,37 @@
 namespace OHOS::Ace {
 
 class MultimodalComponent final : public SoleChildComponent {
-    DECLARE_ACE_TYPE(MultimodalComponent, SoleChildComponent)
+  DECLARE_ACE_TYPE(MultimodalComponent, SoleChildComponent)
 
 public:
-    explicit MultimodalComponent(int32_t pageId) : pageId_(pageId) {}
-    ~MultimodalComponent() override = default;
+  explicit MultimodalComponent(int32_t pageId) : pageId_(pageId) {}
+  ~MultimodalComponent() override = default;
 
-    const CommonMultimodalAttribute& GetMultimodalProperties() const
-    {
-        return multimodalProperties_;
-    }
-    void SetMultimodalProperties(const CommonMultimodalAttribute& multimodalProperties)
-    {
-        multimodalProperties_ = multimodalProperties;
-    }
+  const CommonMultimodalAttribute &GetMultimodalProperties() const {
+    return multimodalProperties_;
+  }
+  void SetMultimodalProperties(
+      const CommonMultimodalAttribute &multimodalProperties) {
+    multimodalProperties_ = multimodalProperties;
+  }
 
-    int32_t GetPageId() const
-    {
-        return pageId_;
-    }
+  int32_t GetPageId() const { return pageId_; }
 
-    const EventMarker& GetOnClickId() const
-    {
-        return onClickId_;
-    }
-    void SetOnClickId(const EventMarker& onClickId)
-    {
-        onClickId_ = onClickId;
-    }
+  const EventMarker &GetOnClickId() const { return onClickId_; }
+  void SetOnClickId(const EventMarker &onClickId) { onClickId_ = onClickId; }
 
-    RefPtr<Element> CreateElement() override
-    {
-        return MakeRefPtr<MultimodalElement>();
-    }
+  RefPtr<Element> CreateElement() override {
+    return MakeRefPtr<MultimodalElement>();
+  }
 
-    RefPtr<RenderNode> CreateRenderNode() override
-    {
-        return RenderMultimodal::Create();
-    }
+  RefPtr<RenderNode> CreateRenderNode() override {
+    return RenderMultimodal::Create();
+  }
 
 private:
-    CommonMultimodalAttribute multimodalProperties_;
-    EventMarker onClickId_;
-    int32_t pageId_ = -1;
+  CommonMultimodalAttribute multimodalProperties_;
+  EventMarker onClickId_;
+  int32_t pageId_ = -1;
 };
 
 } // namespace OHOS::Ace

@@ -21,75 +21,77 @@
 namespace OHOS::Ace {
 
 struct SvgLineAttribute : SvgBaseAttribute {
-    Dimension x1;
-    Dimension y1;
-    Dimension x2;
-    Dimension y2;
+  Dimension x1;
+  Dimension y1;
+  Dimension x2;
+  Dimension y2;
 };
 
 class SvgLineDeclaration : public SvgBaseDeclaration {
-    DECLARE_ACE_TYPE(SvgLineDeclaration, SvgBaseDeclaration);
+  DECLARE_ACE_TYPE(SvgLineDeclaration, SvgBaseDeclaration);
 
 public:
-    SvgLineDeclaration() = default;
-    ~SvgLineDeclaration() override = default;
-    void InitializeStyle() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
+  SvgLineDeclaration() = default;
+  ~SvgLineDeclaration() override = default;
+  void InitializeStyle() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
 
-    void SetX1(const Dimension& x1)
-    {
-        auto& attribute = MaybeResetAttribute<SvgLineAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.x1 = x1;
-    }
+  void SetX1(const Dimension &x1) {
+    auto &attribute =
+        MaybeResetAttribute<SvgLineAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.x1 = x1;
+  }
 
-    void SetX2(const Dimension& x2)
-    {
-        auto& attribute = MaybeResetAttribute<SvgLineAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.x2 = x2;
-    }
+  void SetX2(const Dimension &x2) {
+    auto &attribute =
+        MaybeResetAttribute<SvgLineAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.x2 = x2;
+  }
 
-    void SetY1(const Dimension& y1)
-    {
-        auto& attribute = MaybeResetAttribute<SvgLineAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.y1 = y1;
-    }
+  void SetY1(const Dimension &y1) {
+    auto &attribute =
+        MaybeResetAttribute<SvgLineAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.y1 = y1;
+  }
 
-    void SetY2(const Dimension& y2)
-    {
-        auto& attribute = MaybeResetAttribute<SvgLineAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.y2 = y2;
-    }
+  void SetY2(const Dimension &y2) {
+    auto &attribute =
+        MaybeResetAttribute<SvgLineAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.y2 = y2;
+  }
 
-    const Dimension& GetX1() const
-    {
-        auto& attribute = static_cast<SvgLineAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.x1;
-    }
+  const Dimension &GetX1() const {
+    auto &attribute = static_cast<SvgLineAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.x1;
+  }
 
-    const Dimension& GetX2() const
-    {
-        auto& attribute = static_cast<SvgLineAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.x2;
-    }
+  const Dimension &GetX2() const {
+    auto &attribute = static_cast<SvgLineAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.x2;
+  }
 
-    const Dimension& GetY1() const
-    {
-        auto& attribute = static_cast<SvgLineAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.y1;
-    }
+  const Dimension &GetY1() const {
+    auto &attribute = static_cast<SvgLineAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.y1;
+  }
 
-    const Dimension& GetY2() const
-    {
-        auto& attribute = static_cast<SvgLineAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.y2;
-    }
+  const Dimension &GetY2() const {
+    auto &attribute = static_cast<SvgLineAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.y2;
+  }
 
 protected:
-    void InitSpecialized() override;
+  void InitSpecialized() override;
 
 private:
-    bool SetSpecializedValue(const std::pair<std::string, std::string>& attr);
+  bool SetSpecializedValue(const std::pair<std::string, std::string> &attr);
 };
 
 } // namespace OHOS::Ace

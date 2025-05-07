@@ -16,23 +16,14 @@
 #include "image_packer_ios.h"
 
 namespace OHOS::Ace {
-RefPtr<ImagePacker> ImagePacker::Create()
-{
-    return nullptr;
+RefPtr<ImagePacker> ImagePacker::Create() { return nullptr; }
+
+uint32_t ImagePackerIos::AddImage(PixelMap &pixelMap) { return 0; }
+
+uint32_t ImagePackerIos::StartPacking(uint8_t *data, uint32_t maxSize,
+                                      const PackOption &option) {
+  return 0;
 }
 
-uint32_t ImagePackerIos::AddImage(PixelMap& pixelMap)
-{
-    return 0;
-}
-
-uint32_t ImagePackerIos::StartPacking(uint8_t* data, uint32_t maxSize, const PackOption& option)
-{
-    return 0;
-}
-
-uint32_t ImagePackerIos::FinalizePacking(int64_t& packedSize)
-{
-    return 0;
-}
+uint32_t ImagePackerIos::FinalizePacking(int64_t &packedSize) { return 0; }
 } // namespace OHOS::Ace

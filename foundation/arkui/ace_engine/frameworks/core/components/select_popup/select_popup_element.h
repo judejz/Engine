@@ -23,15 +23,15 @@
 namespace OHOS::Ace {
 
 class SelectPopupElement : public SoleChildElement {
-    DECLARE_ACE_TYPE(SelectPopupElement, SoleChildElement);
+  DECLARE_ACE_TYPE(SelectPopupElement, SoleChildElement);
 
 public:
-    void PerformBuild() override;
+  void PerformBuild() override;
 
 private:
-    RefPtr<TweenElement> GetTween(const RefPtr<Element>& element) const;
-    void OnRefreshAnimation(const TweenOption& option, bool isIn);
-    bool isInAnimation_ = false;
+  RefPtr<TweenElement> GetTween(const RefPtr<Element> &element) const;
+  void OnRefreshAnimation(const TweenOption &option, bool isIn);
+  bool isInAnimation_ = false;
 };
 
 } // namespace OHOS::Ace

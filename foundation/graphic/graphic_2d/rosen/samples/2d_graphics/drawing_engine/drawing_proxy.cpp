@@ -19,60 +19,41 @@
 
 namespace OHOS {
 namespace Rosen {
-DrawingProxy::DrawingProxy()
-{
-    canvasContext_ = CanvasContext::Create();
+DrawingProxy::DrawingProxy() { canvasContext_ = CanvasContext::Create(); }
+
+DrawingProxy::~DrawingProxy() {
+  if (canvasContext_) {
+    delete canvasContext_;
+    canvasContext_ = nullptr;
+  }
 }
 
-DrawingProxy::~DrawingProxy()
-{
-    if (canvasContext_) {
-        delete canvasContext_;
-        canvasContext_ = nullptr;
-    }
+void DrawingProxy::InitDrawContext() { canvasContext_->InitDrawContext(); }
+
+SkCanvas *DrawingProxy::AcquireSkCanvas(std::unique_ptr<SurfaceFrame> &frame) {
+  return canvasContext_->AcquireSkCanvas(frame);
 }
 
-void DrawingProxy::InitDrawContext()
-{
-    canvasContext_->InitDrawContext();
+Drawing::Canvas *
+DrawingProxy::AcquireDrCanvas(std::unique_ptr<SurfaceFrame> &frame) {
+  return canvasContext_->AcquireDrCanvas(frame);
 }
 
-SkCanvas* DrawingProxy::AcquireSkCanvas(std::unique_ptr<SurfaceFrame>& frame)
-{
-    return canvasContext_->AcquireSkCanvas(frame);
+void *DrawingProxy::CreateSurface(void *window) {
+  return canvasContext_->CreateSurface(window);
 }
 
-Drawing::Canvas* DrawingProxy::AcquireDrCanvas(std::unique_ptr<SurfaceFrame>& frame)
-{
-    return canvasContext_->AcquireDrCanvas(frame);
-}
+void DrawingProxy::MakeCurrent() { canvasContext_->MakeCurrent(); }
 
-void* DrawingProxy::CreateSurface(void* window)
-{
-    return canvasContext_->CreateSurface(window);
-}
+void DrawingProxy::SwapBuffers() { canvasContext_->SwapBuffers(); }
 
-void DrawingProxy::MakeCurrent()
-{
-    canvasContext_->MakeCurrent();
-}
+void DrawingProxy::RenderFrame() { canvasContext_->RenderFrame(); }
 
-void DrawingProxy::SwapBuffers()
-{
-    canvasContext_->SwapBuffers();
+void DrawingProxy::Destroy() {
+  if (canvasContext_) {
+    delete canvasContext_;
+    canvasContext_ = nullptr;
+  }
 }
-
-void DrawingProxy::RenderFrame()
-{
-    canvasContext_->RenderFrame();
-}
-
-void DrawingProxy::Destroy()
-{
-    if (canvasContext_) {
-        delete canvasContext_;
-        canvasContext_ = nullptr;
-    }
-}
-}
-}
+} // namespace Rosen
+} // namespace OHOS

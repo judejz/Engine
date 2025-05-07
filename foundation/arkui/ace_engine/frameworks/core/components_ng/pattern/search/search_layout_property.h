@@ -25,79 +25,87 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT SearchLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(SearchLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(SearchLayoutProperty, LayoutProperty);
 
 public:
-    SearchLayoutProperty() = default;
-    ~SearchLayoutProperty() override = default;
+  SearchLayoutProperty() = default;
+  ~SearchLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<SearchLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(AceType::DynamicCast<LayoutProperty>(this));
-        value->propSearchButton_ = CloneSearchButton();
-        value->propCancelButtonStyle_ = CloneCancelButtonStyle();
-        value->propCancelButtonUDSize_ = CloneCancelButtonUDSize();
-        value->propSearchIconUDSize_ = CloneSearchIconUDSize();
-        value->propCaretUDWidth_ = CloneCaretUDWidth();
-        value->propSearchButtonFontSize_ = CloneSearchButtonFontSize();
-        value->propFontFeature_ = CloneFontFeature();
-        return value;
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<SearchLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        AceType::DynamicCast<LayoutProperty>(this));
+    value->propSearchButton_ = CloneSearchButton();
+    value->propCancelButtonStyle_ = CloneCancelButtonStyle();
+    value->propCancelButtonUDSize_ = CloneCancelButtonUDSize();
+    value->propSearchIconUDSize_ = CloneSearchIconUDSize();
+    value->propCaretUDWidth_ = CloneCaretUDWidth();
+    value->propSearchButtonFontSize_ = CloneSearchButtonFontSize();
+    value->propFontFeature_ = CloneFontFeature();
+    return value;
+  }
+
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetSearchButton();
+    ResetCancelButtonStyle();
+    ResetCancelButtonUDSize();
+    ResetSearchIconUDSize();
+    ResetCaretUDWidth();
+    ResetSearchButtonFontSize();
+    ResetFontFeature();
+  }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    LayoutProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    json->PutExtAttr("searchButton", GetSearchButton().value_or("")->c_str(),
+                     filter);
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetSearchButton();
-        ResetCancelButtonStyle();
-        ResetCancelButtonUDSize();
-        ResetSearchIconUDSize();
-        ResetCaretUDWidth();
-        ResetSearchButtonFontSize();
-        ResetFontFeature();
-    }
+  const std::function<void(WeakPtr<NG::FrameNode>)> &
+  GetSearchIconSymbol() const {
+    return searchIconSymbol_;
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        LayoutProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        json->PutExtAttr("searchButton", GetSearchButton().value_or("")->c_str(), filter);
-    }
+  void SetSearchIconSymbol(
+      const std::function<void(WeakPtr<NG::FrameNode>)> &searchIconSymbol) {
+    searchIconSymbol_ = searchIconSymbol;
+  }
 
-    const std::function<void(WeakPtr<NG::FrameNode>)>& GetSearchIconSymbol() const
-    {
-        return searchIconSymbol_;
-    }
+  const std::function<void(WeakPtr<NG::FrameNode>)> &
+  GetCancelIconSymbol() const {
+    return cancelIconSymbol_;
+  }
 
-    void SetSearchIconSymbol(const std::function<void(WeakPtr<NG::FrameNode>)>& searchIconSymbol)
-    {
-        searchIconSymbol_ = searchIconSymbol;
-    }
+  void SetCancelIconSymbol(
+      const std::function<void(WeakPtr<NG::FrameNode>)> &cancelIconSymbol) {
+    cancelIconSymbol_ = cancelIconSymbol;
+  }
 
-    const std::function<void(WeakPtr<NG::FrameNode>)>& GetCancelIconSymbol() const
-    {
-        return cancelIconSymbol_;
-    }
-
-    void SetCancelIconSymbol(const std::function<void(WeakPtr<NG::FrameNode>)>& cancelIconSymbol)
-    {
-        cancelIconSymbol_ = cancelIconSymbol;
-    }
-
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SearchButton, std::optional<std::string>, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CancelButtonStyle, CancelButtonStyle, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CancelButtonUDSize, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SearchIconUDSize, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CaretUDWidth, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SearchButtonFontSize, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FontFeature, FONT_FEATURES_LIST, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SearchButton,
+                                         std::optional<std::string>,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CancelButtonStyle, CancelButtonStyle,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CancelButtonUDSize, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SearchIconUDSize, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CaretUDWidth, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SearchButtonFontSize, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FontFeature, FONT_FEATURES_LIST,
+                                         PROPERTY_UPDATE_MEASURE);
 
 private:
-    std::function<void(WeakPtr<NG::FrameNode>)> searchIconSymbol_;
-    std::function<void(WeakPtr<NG::FrameNode>)> cancelIconSymbol_;
+  std::function<void(WeakPtr<NG::FrameNode>)> searchIconSymbol_;
+  std::function<void(WeakPtr<NG::FrameNode>)> cancelIconSymbol_;
 };
 
 } // namespace OHOS::Ace::NG

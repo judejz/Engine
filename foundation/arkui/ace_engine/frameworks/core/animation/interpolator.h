@@ -25,82 +25,75 @@
 namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT Interpolator : public TimeEvent {
-    DECLARE_ACE_TYPE(Interpolator, TimeEvent);
+  DECLARE_ACE_TYPE(Interpolator, TimeEvent);
 
 public:
-    Interpolator() = default;
-    ~Interpolator() override = default;
+  Interpolator() = default;
+  ~Interpolator() override = default;
 
-    // interpolate animations must have duration, and accept normalized timestamp.
-    // so far, do not support play in sequence, always return 1.0, besides picture animation.
-    float GetDuration() const
-    {
-        return duration_;
+  // interpolate animations must have duration, and accept normalized timestamp.
+  // so far, do not support play in sequence, always return 1.0, besides picture
+  // animation.
+  float GetDuration() const { return duration_; }
+
+  void SetDuration(float duration) { duration_ = duration; }
+
+  // Interpolator use OnNormalizedTimestampChanged instead.
+  void OnTimestampChanged(float timestamp, float normalizedTime,
+                          bool reverse) final {
+    // just pass normalized time to subclass.
+    OnNormalizedTimestampChanged(normalizedTime, reverse);
+  }
+
+  // when a Interpolator starts, animator will notify it through this interface.
+  virtual void OnNormalizedTimestampChanged(float normalized, bool reverse) = 0;
+
+  virtual void OnInitNotify(float normalizedTime, bool reverse) = 0;
+
+  virtual bool IsSupportedRunningAsynchronously() { return true; }
+
+  virtual bool RunAsync(const WeakPtr<Scheduler> &weakScheduler,
+                        const AnimationOption &option,
+                        const std::function<void()> prepareCallback = nullptr,
+                        const std::function<void()> finishCallback = nullptr) {
+    auto scheduler = weakScheduler.Upgrade();
+    if (scheduler == nullptr) {
+      LOGE("run async failed, scheduler is null.");
+      return false;
     }
 
-    void SetDuration(float duration)
-    {
-        duration_ = duration;
+    if (prepareCallback != nullptr) {
+      prepareCallback();
     }
+    OnNormalizedTimestampChanged(NORMALIZED_DURATION_MIN, false);
+    return scheduler->Animate(
+        option, GetCurve(),
+        [weak = AceType::WeakClaim(this),
+         callback = prepareCallback]() -> void {
+          auto animation = weak.Upgrade();
+          if (animation == nullptr) {
+            LOGE("property change failed, animation is null.");
+            return;
+          }
 
-    // Interpolator use OnNormalizedTimestampChanged instead.
-    void OnTimestampChanged(float timestamp, float normalizedTime, bool reverse) final
-    {
-        // just pass normalized time to subclass.
-        OnNormalizedTimestampChanged(normalizedTime, reverse);
-    }
+          if (callback != nullptr) {
+            callback();
+          }
 
-    // when a Interpolator starts, animator will notify it through this interface.
-    virtual void OnNormalizedTimestampChanged(float normalized, bool reverse) = 0;
-
-    virtual void OnInitNotify(float normalizedTime, bool reverse) = 0;
-
-    virtual bool IsSupportedRunningAsynchronously()
-    {
-        return true;
-    }
-
-    virtual bool RunAsync(const WeakPtr<Scheduler>& weakScheduler, const AnimationOption& option,
-        const std::function<void()> prepareCallback = nullptr, const std::function<void()> finishCallback = nullptr)
-    {
-        auto scheduler = weakScheduler.Upgrade();
-        if (scheduler == nullptr) {
-            LOGE("run async failed, scheduler is null.");
-            return false;
-        }
-
-        if (prepareCallback != nullptr) {
-            prepareCallback();
-        }
-        OnNormalizedTimestampChanged(NORMALIZED_DURATION_MIN, false);
-        return scheduler->Animate(
-            option, GetCurve(),
-            [weak = AceType::WeakClaim(this), callback = prepareCallback]() -> void {
-                auto animation = weak.Upgrade();
-                if (animation == nullptr) {
-                    LOGE("property change failed, animation is null.");
-                    return;
-                }
-
-                if (callback != nullptr) {
-                    callback();
-                }
-
-                animation->OnNormalizedTimestampChanged(NORMALIZED_DURATION_MAX, false);
-            },
-            finishCallback);
-    }
+          animation->OnNormalizedTimestampChanged(NORMALIZED_DURATION_MAX,
+                                                  false);
+        },
+        finishCallback);
+  }
 
 protected:
-    virtual RefPtr<Curve> GetCurve()
-    {
-        return Curves::EASE_IN_OUT;
-    }
+  virtual RefPtr<Curve> GetCurve() { return Curves::EASE_IN_OUT; }
 
-    // so far, do not support play multi interpolate animations in sequence. so always set it to 1.0
-    // but do not change it to const, picture animation's duration may be not equals 1.0
-    // and this variable will change to modifiable when support play animations in sequence.
-    float duration_ { NORMALIZED_DURATION_MAX };
+  // so far, do not support play multi interpolate animations in sequence. so
+  // always set it to 1.0 but do not change it to const, picture animation's
+  // duration may be not equals 1.0 and this variable will change to modifiable
+  // when support play animations in sequence.
+  float duration_{NORMALIZED_DURATION_MAX};
 };
 
 } // namespace OHOS::Ace

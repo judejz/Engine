@@ -21,120 +21,119 @@
 namespace OHOS::Plugin::Bridge {
 static constexpr double double_min_value = 0.00001;
 
-bool NAPIUtils::JsonStringToNapiValues(napi_env env, const std::string& str, size_t& argc, napi_value* argv)
-{
-    size_t argNum = 0;
-    Json json = Json::parse(str, nullptr, false);
-    while (json.find(std::to_string(argNum)) != json.end() && argNum < argc) {
-        argv[argNum] = NAPI_GetParams(env, json.at(std::to_string(argNum)));
-        argNum++;
-    }
-    argc = argNum;
-    return true;
+bool NAPIUtils::JsonStringToNapiValues(napi_env env, const std::string &str,
+                                       size_t &argc, napi_value *argv) {
+  size_t argNum = 0;
+  Json json = Json::parse(str, nullptr, false);
+  while (json.find(std::to_string(argNum)) != json.end() && argNum < argc) {
+    argv[argNum] = NAPI_GetParams(env, json.at(std::to_string(argNum)));
+    argNum++;
+  }
+  argc = argNum;
+  return true;
 }
 
-bool NAPIUtils::NapiValuesToJsonString(napi_env env, const size_t& argc,
-    const napi_value* argv, std::string& str)
-{
-    Json json = Json {};
-    for (size_t i = 0; i < argc; i++) {
-        json[std::to_string(i)] = PlatformParams(env, argv[i]);
-    }
-    str = json.dump();
-    return true;
+bool NAPIUtils::NapiValuesToJsonString(napi_env env, const size_t &argc,
+                                       const napi_value *argv,
+                                       std::string &str) {
+  Json json = Json{};
+  for (size_t i = 0; i < argc; i++) {
+    json[std::to_string(i)] = PlatformParams(env, argv[i]);
+  }
+  str = json.dump();
+  return true;
 }
 
-napi_value NAPIUtils::NAPI_GetParams(napi_env env, Json json)
-{
-    napi_value result = nullptr;
-    if (json.is_string()) {
-        result = PluginUtilsNApi::CreateStringUtf8(env, json.get<std::string>());
-    } else if (json.is_boolean()) {
-        result = PluginUtilsNApi::CreateBoolean(env, json.get<bool>());
-    } else if (json.is_number()) {
-        float okResultFloat = json.get<float>();
-        int okResultInt = json.get<int>();
-        if (okResultFloat - okResultInt < double_min_value) {
-            result = PluginUtilsNApi::CreateInt32(env, okResultInt);
-        } else {
-            result = PluginUtilsNApi::CreateDouble(env, okResultFloat);
-        }
-    } else if (json.is_array()) {
-        result = PluginUtilsNApi::CreateArray(env);
-        int i = 0;
-        for (auto& element : json) {
-            napi_value value = NAPI_GetParams(env, element);
-            PluginUtilsNApi::SetSelementToArray(env, result, i, value);
-            i++;
-        }
-    } else if (json.is_object()) {
-        result = PluginUtilsNApi::CreateObject(env);
-        for (const auto& [key, value] : json.items()) {
-            PluginUtilsNApi::SetNamedProperty(env, result, key, NAPI_GetParams(env, value));
-        }
+napi_value NAPIUtils::NAPI_GetParams(napi_env env, Json json) {
+  napi_value result = nullptr;
+  if (json.is_string()) {
+    result = PluginUtilsNApi::CreateStringUtf8(env, json.get<std::string>());
+  } else if (json.is_boolean()) {
+    result = PluginUtilsNApi::CreateBoolean(env, json.get<bool>());
+  } else if (json.is_number()) {
+    float okResultFloat = json.get<float>();
+    int okResultInt = json.get<int>();
+    if (okResultFloat - okResultInt < double_min_value) {
+      result = PluginUtilsNApi::CreateInt32(env, okResultInt);
     } else {
-        result = PluginUtilsNApi::CreateNull(env);
+      result = PluginUtilsNApi::CreateDouble(env, okResultFloat);
     }
-    return result;
+  } else if (json.is_array()) {
+    result = PluginUtilsNApi::CreateArray(env);
+    int i = 0;
+    for (auto &element : json) {
+      napi_value value = NAPI_GetParams(env, element);
+      PluginUtilsNApi::SetSelementToArray(env, result, i, value);
+      i++;
+    }
+  } else if (json.is_object()) {
+    result = PluginUtilsNApi::CreateObject(env);
+    for (const auto &[key, value] : json.items()) {
+      PluginUtilsNApi::SetNamedProperty(env, result, key,
+                                        NAPI_GetParams(env, value));
+    }
+  } else {
+    result = PluginUtilsNApi::CreateNull(env);
+  }
+  return result;
 }
 
-Json NAPIUtils::PlatformParams(napi_env env, napi_value value)
-{
-    Json result;
-    napi_valuetype valueType = PluginUtilsNApi::GetValueType(env, value);
-    switch (valueType) {
-        case napi_boolean: {
-            result = PluginUtilsNApi::GetBool(env, value);
-            break;
-        }
-        case napi_number: {
-            int intValue = PluginUtilsNApi::GetCInt32(value, env);
-            double numberValue = PluginUtilsNApi::GetDouble(env, value);
-            if (numberValue - intValue > double_min_value) {
-                result = numberValue;
-            } else {
-                result = intValue;
-            }
-            break;
-        }
-        case napi_string: {
-            result = PluginUtilsNApi::GetStringFromValueUtf8(env, value);
-            break;
-        }
-        case napi_object: {
-            bool isArray = PluginUtilsNApi::IsArray(env, value);
-            if (isArray) {
-                uint32_t length;
-                napi_get_array_length(env, value, &length);
-                Json arrayValue = Json::array();
-                for (uint32_t i = 0; i < length; i++) {
-                    napi_value elementValue;
-                    napi_get_element(env, value, i, &elementValue);
-                    arrayValue.push_back(PlatformParams(env, elementValue));
-                }
-                result = arrayValue;
-                break;
-            }
-            std::vector<std::string> props;
-            if (PluginUtilsNApi::GetPropertyNames(env, value, props)) {
-                for (auto prop : props) {
-                    result[prop] = PlatformParams(env, PluginUtilsNApi::GetNamedProperty(env, value, prop));
-                }
-            }
-            break;
-        }
-        default:
-            break;
+Json NAPIUtils::PlatformParams(napi_env env, napi_value value) {
+  Json result;
+  napi_valuetype valueType = PluginUtilsNApi::GetValueType(env, value);
+  switch (valueType) {
+  case napi_boolean: {
+    result = PluginUtilsNApi::GetBool(env, value);
+    break;
+  }
+  case napi_number: {
+    int intValue = PluginUtilsNApi::GetCInt32(value, env);
+    double numberValue = PluginUtilsNApi::GetDouble(env, value);
+    if (numberValue - intValue > double_min_value) {
+      result = numberValue;
+    } else {
+      result = intValue;
     }
-    return result;
+    break;
+  }
+  case napi_string: {
+    result = PluginUtilsNApi::GetStringFromValueUtf8(env, value);
+    break;
+  }
+  case napi_object: {
+    bool isArray = PluginUtilsNApi::IsArray(env, value);
+    if (isArray) {
+      uint32_t length;
+      napi_get_array_length(env, value, &length);
+      Json arrayValue = Json::array();
+      for (uint32_t i = 0; i < length; i++) {
+        napi_value elementValue;
+        napi_get_element(env, value, i, &elementValue);
+        arrayValue.push_back(PlatformParams(env, elementValue));
+      }
+      result = arrayValue;
+      break;
+    }
+    std::vector<std::string> props;
+    if (PluginUtilsNApi::GetPropertyNames(env, value, props)) {
+      for (auto prop : props) {
+        result[prop] = PlatformParams(
+            env, PluginUtilsNApi::GetNamedProperty(env, value, prop));
+      }
+    }
+    break;
+  }
+  default:
+    break;
+  }
+  return result;
 }
 
-int NAPIUtils::NAPI_GetErrorCodeFromJson(Json json)
-{
-    int ret = -1;
-    if (json.is_number()) {
-        ret = json.get<int>();
-    }
-    return ret;
+int NAPIUtils::NAPI_GetErrorCodeFromJson(Json json) {
+  int ret = -1;
+  if (json.is_number()) {
+    ret = json.get<int>();
+  }
+  return ret;
 }
 } // namespace OHOS::Plugin::Bridge

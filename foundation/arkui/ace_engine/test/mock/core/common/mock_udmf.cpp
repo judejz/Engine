@@ -16,9 +16,8 @@
 #include "test/mock/core/common/mock_udmf.h"
 
 namespace OHOS::Ace {
-UdmfClient* UdmfClient::GetInstance()
-{
-    static MockUdmfClient instance;
-    return &instance;
+UdmfClient *UdmfClient::GetInstance() {
+  static MockUdmfClient instance;
+  return &instance;
 };
 } // namespace OHOS::Ace

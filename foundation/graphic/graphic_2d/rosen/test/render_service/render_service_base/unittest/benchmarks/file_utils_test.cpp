@@ -15,9 +15,9 @@
 
 #ifdef ENABLE_RECORDING_DCL
 
-#include "gtest/gtest.h"
 #include "benchmarks/file_utils.h"
 #include "message_parcel.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -25,10 +25,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class FileUtilsTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void FileUtilsTest::SetUpTestCase() {}
@@ -41,13 +41,13 @@ void FileUtilsTest::TearDown() {}
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(FileUtilsTest, WriteToFileNoSuchFile, TestSize.Level1)
-{
-    std::string testFile = "/NoSuchFile";
-    MessageParcel messageParcel;
-    messageParcel.WriteInt32(0);
-    bool ret = Benchmarks::WriteToFile(messageParcel.GetData(), messageParcel.GetDataSize(), testFile);
-    EXPECT_EQ(ret, false);
+HWTEST_F(FileUtilsTest, WriteToFileNoSuchFile, TestSize.Level1) {
+  std::string testFile = "/NoSuchFile";
+  MessageParcel messageParcel;
+  messageParcel.WriteInt32(0);
+  bool ret = Benchmarks::WriteToFile(messageParcel.GetData(),
+                                     messageParcel.GetDataSize(), testFile);
+  EXPECT_EQ(ret, false);
 }
 
 /**
@@ -55,25 +55,22 @@ HWTEST_F(FileUtilsTest, WriteToFileNoSuchFile, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(FileUtilsTest, WriteStringToFileNoSuchFile, TestSize.Level1)
-{
-    std::string testFile = "/NoSuchFile";
-    std::string line = "line1";
-    bool ret = Benchmarks::WriteStringToFile(line, testFile);
-    EXPECT_EQ(ret, false);
+HWTEST_F(FileUtilsTest, WriteStringToFileNoSuchFile, TestSize.Level1) {
+  std::string testFile = "/NoSuchFile";
+  std::string line = "line1";
+  bool ret = Benchmarks::WriteStringToFile(line, testFile);
+  EXPECT_EQ(ret, false);
 }
-
 
 /**
  * @tc.name: CreateFileTest
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(FileUtilsTest, CreateFileTest001, TestSize.Level1)
-{
-    std::string testFile1 = "";
-    bool res = Benchmarks::CreateFile(testFile1);
-    EXPECT_FALSE(res);
+HWTEST_F(FileUtilsTest, CreateFileTest001, TestSize.Level1) {
+  std::string testFile1 = "";
+  bool res = Benchmarks::CreateFile(testFile1);
+  EXPECT_FALSE(res);
 }
-}
+} // namespace OHOS::Rosen
 #endif // ENABLE_RECORDING_DCL

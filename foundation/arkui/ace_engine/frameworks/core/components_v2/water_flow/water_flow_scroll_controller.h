@@ -20,21 +20,21 @@
 
 namespace OHOS::Ace::V2 {
 class WaterFlowScrollController : public ScrollBarController {
-    DECLARE_ACE_TYPE(WaterFlowScrollController, ScrollBarController);
+  DECLARE_ACE_TYPE(WaterFlowScrollController, ScrollBarController);
 
 public:
-    WaterFlowScrollController() = default;
-    ~WaterFlowScrollController() override = default;
+  WaterFlowScrollController() = default;
+  ~WaterFlowScrollController() override = default;
 
-    void MarkScrollRender() override;
-    bool CheckScroll() override;
+  void MarkScrollRender() override;
+  bool CheckScroll() override;
 
 protected:
-    bool UpdateScrollPosition(double offset, int32_t source) override;
-    void ProcessScrollMotion(double position) override;
+  bool UpdateScrollPosition(double offset, int32_t source) override;
+  void ProcessScrollMotion(double position) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(WaterFlowScrollController);
+  ACE_DISALLOW_COPY_AND_MOVE(WaterFlowScrollController);
 };
 } // namespace OHOS::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_WATER_FLOW_WATER_FLOW_SCROLL_CONTROLLER_H

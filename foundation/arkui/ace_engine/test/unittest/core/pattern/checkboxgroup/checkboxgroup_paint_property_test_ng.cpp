@@ -18,7 +18,8 @@
 
 #include "gtest/gtest.h"
 
-// Add the following two macro definitions to test the private and protected method.
+// Add the following two macro definitions to test the private and protected
+// method.
 #define private public
 #define protected public
 #include "test/mock/core/common/mock_theme_manager.h"
@@ -80,40 +81,56 @@ constexpr Dimension PADDING_SIZE = Dimension(2.0);
 
 class CheckBoxGroupPaintPropertyTestNG : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
-void CheckBoxGroupPaintPropertyTestNG::SetUpTestCase()
-{
-    MockPipelineContext::SetUp();
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<CheckboxTheme>()));
-    RefPtr<FrameNode> stageNode = AceType::MakeRefPtr<FrameNode>("STAGE", -1, AceType::MakeRefPtr<Pattern>());
-    auto stageManager = AceType::MakeRefPtr<StageManager>(stageNode);
-    MockPipelineContext::GetCurrent()->stageManager_ = stageManager;
+void CheckBoxGroupPaintPropertyTestNG::SetUpTestCase() {
+  MockPipelineContext::SetUp();
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  EXPECT_CALL(*themeManager, GetTheme(_))
+      .WillRepeatedly(Return(AceType::MakeRefPtr<CheckboxTheme>()));
+  RefPtr<FrameNode> stageNode = AceType::MakeRefPtr<FrameNode>(
+      "STAGE", -1, AceType::MakeRefPtr<Pattern>());
+  auto stageManager = AceType::MakeRefPtr<StageManager>(stageNode);
+  MockPipelineContext::GetCurrent()->stageManager_ = stageManager;
 }
 
-void CheckBoxGroupPaintPropertyTestNG::TearDownTestCase()
-{
-    MockPipelineContext::TearDown();
+void CheckBoxGroupPaintPropertyTestNG::TearDownTestCase() {
+  MockPipelineContext::TearDown();
 }
 
 void CheckBoxGroupPaintPropertyTestNG::SetUp() {}
 
 void CheckBoxGroupPaintPropertyTestNG::TearDown() {}
 
-CheckBoxGroupModifier::Parameters CreateDefModifierParam()
-{
-    CheckBoxGroupModifier::Parameters parameters = { BORDER_WIDTH, BORDER_RADIUS, CHECK_STROKE, CHECKMARK_PAINTSIZE,
-        HOVER_DURATION, HOVER_TO_TOUCH_DURATION, POINT_COLOR, ACTIVE_COLOR, INACTIVE_COLOR, SHADOW_COLOR,
-        CLICK_EFFECT_COLOR, HOVER_COLOR, INACTIVE_POINT_COLOR, HOVER_RADIUS, HORIZONTAL_PADDING, VERTICAL_PADDING,
-        SHADOW_WIDTH_FORUPDATE, UIStatus::UNSELECTED, PADDING_SIZE, CheckBoxGroupPaintProperty::SelectStatus::NONE };
+CheckBoxGroupModifier::Parameters CreateDefModifierParam() {
+  CheckBoxGroupModifier::Parameters parameters = {
+      BORDER_WIDTH,
+      BORDER_RADIUS,
+      CHECK_STROKE,
+      CHECKMARK_PAINTSIZE,
+      HOVER_DURATION,
+      HOVER_TO_TOUCH_DURATION,
+      POINT_COLOR,
+      ACTIVE_COLOR,
+      INACTIVE_COLOR,
+      SHADOW_COLOR,
+      CLICK_EFFECT_COLOR,
+      HOVER_COLOR,
+      INACTIVE_POINT_COLOR,
+      HOVER_RADIUS,
+      HORIZONTAL_PADDING,
+      VERTICAL_PADDING,
+      SHADOW_WIDTH_FORUPDATE,
+      UIStatus::UNSELECTED,
+      PADDING_SIZE,
+      CheckBoxGroupPaintProperty::SelectStatus::NONE};
 
-    return parameters;
+  return parameters;
 }
 
 /**
@@ -121,31 +138,33 @@ CheckBoxGroupModifier::Parameters CreateDefModifierParam()
  * @tc.desc: Verify ToJsonValue of shape.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintPropertyTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create CheckBoxGroup model.
-     */
-    CheckBoxGroupModelNG checkBoxGroupModelNG;
-    checkBoxGroupModelNG.Create(std::optional<string>());
+HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintPropertyTest001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create CheckBoxGroup model.
+   */
+  CheckBoxGroupModelNG checkBoxGroupModelNG;
+  checkBoxGroupModelNG.Create(std::optional<string>());
 
-    /**
-     * @tc.steps: step2. Set style to CheckBoxGroup model
-     */
-    checkBoxGroupModelNG.SetCheckboxGroupStyle(CheckBoxStyle::SQUARE_STYLE);
+  /**
+   * @tc.steps: step2. Set style to CheckBoxGroup model
+   */
+  checkBoxGroupModelNG.SetCheckboxGroupStyle(CheckBoxStyle::SQUARE_STYLE);
 
-    /**
-     * @tc.steps: step3. Get paint property and get CheckBoxGroup property
-     * @tc.expected: The checkboxShape value is empty.
-     */
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto paintProperty = frameNode->GetPaintProperty<CheckBoxGroupPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto json = JsonUtil::Create(true);
-    paintProperty->ToJsonValue(json, filter);
-    ASSERT_NE(json, nullptr);
-    EXPECT_EQ(json->GetString("checkboxShape"), "");
+  /**
+   * @tc.steps: step3. Get paint property and get CheckBoxGroup property
+   * @tc.expected: The checkboxShape value is empty.
+   */
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto paintProperty =
+      frameNode->GetPaintProperty<CheckBoxGroupPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto json = JsonUtil::Create(true);
+  paintProperty->ToJsonValue(json, filter);
+  ASSERT_NE(json, nullptr);
+  EXPECT_EQ(json->GetString("checkboxShape"), "");
 }
 
 /**
@@ -153,46 +172,49 @@ HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintPropertyTest001, Te
  * @tc.desc: Test ToJsonValue
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintPropertyTest002, TestSize.Level1)
-{
-    int32_t backupApiVersion = AceApplicationInfo::GetInstance().GetApiTargetVersion();
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
+HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintPropertyTest002,
+         TestSize.Level1) {
+  int32_t backupApiVersion =
+      AceApplicationInfo::GetInstance().GetApiTargetVersion();
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
 
-    /**
-     * @tc.steps: step1. Create CheckBoxGroup model.
-     */
-    CheckBoxGroupModelNG checkBoxGroupModelNG;
-    checkBoxGroupModelNG.Create(std::optional<string>());
+  /**
+   * @tc.steps: step1. Create CheckBoxGroup model.
+   */
+  CheckBoxGroupModelNG checkBoxGroupModelNG;
+  checkBoxGroupModelNG.Create(std::optional<string>());
 
-    /**
-     * @tc.steps: step2. Call SetCheckboxGroupStyle
-     */
-    checkBoxGroupModelNG.SetCheckboxGroupStyle(CheckBoxStyle::SQUARE_STYLE);
+  /**
+   * @tc.steps: step2. Call SetCheckboxGroupStyle
+   */
+  checkBoxGroupModelNG.SetCheckboxGroupStyle(CheckBoxStyle::SQUARE_STYLE);
 
-    /**
-     * @tc.steps: step3. Create the frame node.
-     * @tc.expected: create successfully.
-     */
-    RefPtr<UINode> element = ViewStackProcessor::GetInstance()->Finish();
-    ASSERT_NE(element, nullptr);
+  /**
+   * @tc.steps: step3. Create the frame node.
+   * @tc.expected: create successfully.
+   */
+  RefPtr<UINode> element = ViewStackProcessor::GetInstance()->Finish();
+  ASSERT_NE(element, nullptr);
 
-    auto frameNode = AceType::DynamicCast<FrameNode>(element);
-    ASSERT_NE(frameNode, nullptr);
+  auto frameNode = AceType::DynamicCast<FrameNode>(element);
+  ASSERT_NE(frameNode, nullptr);
 
-    /**
-     * @tc.steps: step4. Call Clone, ToJsonValue and Reset.
-     * @tc.expected: Check the layoutProperty value.
-     */
-    auto paintProperty = frameNode->GetPaintProperty<CheckBoxGroupPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto clone = paintProperty->Clone();
+  /**
+   * @tc.steps: step4. Call Clone, ToJsonValue and Reset.
+   * @tc.expected: Check the layoutProperty value.
+   */
+  auto paintProperty =
+      frameNode->GetPaintProperty<CheckBoxGroupPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto clone = paintProperty->Clone();
 
-    std::unique_ptr<JsonValue> json = std::make_unique<JsonValue>();
-    paintProperty->ToJsonValue(json, filter);
-    paintProperty->Reset();
-    clone.Reset();
-    ASSERT_NE(json, nullptr);
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
+  std::unique_ptr<JsonValue> json = std::make_unique<JsonValue>();
+  paintProperty->ToJsonValue(json, filter);
+  paintProperty->Reset();
+  clone.Reset();
+  ASSERT_NE(json, nullptr);
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
 }
 
 /**
@@ -200,43 +222,47 @@ HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintPropertyTest002, Te
  * @tc.desc: ToJsonValue Function Test
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintPropertyTest003, TestSize.Level1)
-{
-    int32_t backupApiVersion = AceApplicationInfo::GetInstance().GetApiTargetVersion();
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
+HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintPropertyTest003,
+         TestSize.Level1) {
+  int32_t backupApiVersion =
+      AceApplicationInfo::GetInstance().GetApiTargetVersion();
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
 
-    /**
-     * @tc.steps: step1. Init CheckBoxGroup model
-     */
-    CheckBoxGroupModelNG checkBoxGroupModelNG;
-    checkBoxGroupModelNG.Create(std::optional<string>());
+  /**
+   * @tc.steps: step1. Init CheckBoxGroup model
+   */
+  CheckBoxGroupModelNG checkBoxGroupModelNG;
+  checkBoxGroupModelNG.Create(std::optional<string>());
 
-    /**
-     * @tc.steps: step2. Set parameters to CheckBoxGroup model
-     */
-    checkBoxGroupModelNG.SetCheckboxGroupStyle(CheckBoxStyle::CIRCULAR_STYLE);
+  /**
+   * @tc.steps: step2. Set parameters to CheckBoxGroup model
+   */
+  checkBoxGroupModelNG.SetCheckboxGroupStyle(CheckBoxStyle::CIRCULAR_STYLE);
 
-    /**
-     * @tc.steps: step3. Get paint property and get CheckBoxGroup property
-     * @tc.expected: Check the CheckBoxGroup property value
-     */
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto paintProperty = frameNode->GetPaintProperty<CheckBoxGroupPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto json = JsonUtil::Create(true);
-    paintProperty->ToJsonValue(json, filter);
-    EXPECT_EQ(json->GetString("checkboxShape"), "0");
+  /**
+   * @tc.steps: step3. Get paint property and get CheckBoxGroup property
+   * @tc.expected: Check the CheckBoxGroup property value
+   */
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto paintProperty =
+      frameNode->GetPaintProperty<CheckBoxGroupPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto json = JsonUtil::Create(true);
+  paintProperty->ToJsonValue(json, filter);
+  EXPECT_EQ(json->GetString("checkboxShape"), "0");
 
-    /**
-     * @tc.steps: step4. Call UpdateCheckBoxGroupSelectedStyle and ToJsonValue
-     * @tc.expected: Check the CheckBoxGroup property value
-     */
-    paintProperty->UpdateCheckBoxGroupSelectedStyle(CheckBoxStyle::SQUARE_STYLE);
-    json = JsonUtil::Create(true);
-    paintProperty->ToJsonValue(json, filter);
-    EXPECT_EQ(json->GetString("checkboxShape"), "1");
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
+  /**
+   * @tc.steps: step4. Call UpdateCheckBoxGroupSelectedStyle and ToJsonValue
+   * @tc.expected: Check the CheckBoxGroup property value
+   */
+  paintProperty->UpdateCheckBoxGroupSelectedStyle(CheckBoxStyle::SQUARE_STYLE);
+  json = JsonUtil::Create(true);
+  paintProperty->ToJsonValue(json, filter);
+  EXPECT_EQ(json->GetString("checkboxShape"), "1");
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
 }
 
 /**
@@ -244,43 +270,47 @@ HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintPropertyTest003, Te
  * @tc.desc: ToJsonValue Function Test
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintPropertyTest004, TestSize.Level1)
-{
-    int32_t backupApiVersion = AceApplicationInfo::GetInstance().GetApiTargetVersion();
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
+HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintPropertyTest004,
+         TestSize.Level1) {
+  int32_t backupApiVersion =
+      AceApplicationInfo::GetInstance().GetApiTargetVersion();
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
 
-    /**
-     * @tc.steps: step1. Init CheckBoxGroup model
-     */
-    CheckBoxGroupModelNG checkBoxGroupModelNG;
-    checkBoxGroupModelNG.Create(std::optional<string>());
+  /**
+   * @tc.steps: step1. Init CheckBoxGroup model
+   */
+  CheckBoxGroupModelNG checkBoxGroupModelNG;
+  checkBoxGroupModelNG.Create(std::optional<string>());
 
-    /**
-     * @tc.steps: step2. Set parameters to CheckBoxGroup model
-     */
-    checkBoxGroupModelNG.SetCheckboxGroupStyle(CheckBoxStyle::CIRCULAR_STYLE);
+  /**
+   * @tc.steps: step2. Set parameters to CheckBoxGroup model
+   */
+  checkBoxGroupModelNG.SetCheckboxGroupStyle(CheckBoxStyle::CIRCULAR_STYLE);
 
-    /**
-     * @tc.steps: step3. Get paint property and get CheckBoxGroup property
-     * @tc.expected: Check the CheckBoxGroup property value
-     */
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto paintProperty = frameNode->GetPaintProperty<CheckBoxGroupPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    auto json = JsonUtil::Create(true);
-    paintProperty->ToJsonValue(json, filter);
-    EXPECT_EQ(json->GetString("checkboxShape"), "0");
+  /**
+   * @tc.steps: step3. Get paint property and get CheckBoxGroup property
+   * @tc.expected: Check the CheckBoxGroup property value
+   */
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto paintProperty =
+      frameNode->GetPaintProperty<CheckBoxGroupPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  auto json = JsonUtil::Create(true);
+  paintProperty->ToJsonValue(json, filter);
+  EXPECT_EQ(json->GetString("checkboxShape"), "0");
 
-    /**
-     * @tc.steps: step4. Call UpdateCheckBoxGroupSelectedStyle and ToJsonValue
-     * @tc.expected: Check the CheckBoxGroup property value
-     */
-    paintProperty->UpdateCheckBoxGroupSelectedStyle(CheckBoxStyle::SQUARE_STYLE);
-    json = JsonUtil::Create(true);
-    paintProperty->ToJsonValue(json, filter);
-    EXPECT_EQ(json->GetString("checkboxShape"), "1");
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
+  /**
+   * @tc.steps: step4. Call UpdateCheckBoxGroupSelectedStyle and ToJsonValue
+   * @tc.expected: Check the CheckBoxGroup property value
+   */
+  paintProperty->UpdateCheckBoxGroupSelectedStyle(CheckBoxStyle::SQUARE_STYLE);
+  json = JsonUtil::Create(true);
+  paintProperty->ToJsonValue(json, filter);
+  EXPECT_EQ(json->GetString("checkboxShape"), "1");
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
 }
 
 /**
@@ -288,58 +318,63 @@ HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintPropertyTest004, Te
  * @tc.desc: Verify ToJsonValue of shape.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest005, TestSize.Level1)
-{
-    int32_t backupApiVersion = AceApplicationInfo::GetInstance().GetApiTargetVersion();
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
+HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest005,
+         TestSize.Level1) {
+  int32_t backupApiVersion =
+      AceApplicationInfo::GetInstance().GetApiTargetVersion();
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
 
-    /**
-     * @tc.steps: step1. Init CheckBoxGroup model.
-     */
-    CheckBoxGroupModelNG checkBoxGroupModelNG;
-    checkBoxGroupModelNG.Create(std::optional<string>());
+  /**
+   * @tc.steps: step1. Init CheckBoxGroup model.
+   */
+  CheckBoxGroupModelNG checkBoxGroupModelNG;
+  checkBoxGroupModelNG.Create(std::optional<string>());
 
-    /**
-     * @tc.steps: step2. Set parameters to CheckBoxGroup model
-     */
-    checkBoxGroupModelNG.SetCheckboxGroupStyle(CheckBoxStyle::SQUARE_STYLE);
+  /**
+   * @tc.steps: step2. Set parameters to CheckBoxGroup model
+   */
+  checkBoxGroupModelNG.SetCheckboxGroupStyle(CheckBoxStyle::SQUARE_STYLE);
 
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    ASSERT_NE(geometryNode, nullptr);
-    geometryNode->SetContentSize(CONTENT_SIZE);
-    geometryNode->SetContentOffset(CONTENT_OFFSET);
-    auto paintProperty = AceType::MakeRefPtr<CheckBoxGroupPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    PaintWrapper paintWrapper(nullptr, geometryNode, paintProperty);
-    CheckBoxGroupModifier::Parameters parameters = CreateDefModifierParam();
-    auto modifier = AceType::MakeRefPtr<CheckBoxGroupModifier>(parameters);
-    modifier->uiStatus_ = AceType::MakeRefPtr<PropertyInt>(static_cast<int>(UIStatus::ON_TO_OFF));
-    modifier->enabled_ = AceType::MakeRefPtr<PropertyBool>(false);
-    CheckBoxGroupPaintMethod checkBoxPaintMethod(modifier);
-    checkBoxPaintMethod.UpdateContentModifier(&paintWrapper);
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  ASSERT_NE(geometryNode, nullptr);
+  geometryNode->SetContentSize(CONTENT_SIZE);
+  geometryNode->SetContentOffset(CONTENT_OFFSET);
+  auto paintProperty = AceType::MakeRefPtr<CheckBoxGroupPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  PaintWrapper paintWrapper(nullptr, geometryNode, paintProperty);
+  CheckBoxGroupModifier::Parameters parameters = CreateDefModifierParam();
+  auto modifier = AceType::MakeRefPtr<CheckBoxGroupModifier>(parameters);
+  modifier->uiStatus_ =
+      AceType::MakeRefPtr<PropertyInt>(static_cast<int>(UIStatus::ON_TO_OFF));
+  modifier->enabled_ = AceType::MakeRefPtr<PropertyBool>(false);
+  CheckBoxGroupPaintMethod checkBoxPaintMethod(modifier);
+  checkBoxPaintMethod.UpdateContentModifier(&paintWrapper);
 
-    /**
-     * @tc.steps: step3. Get paint property and get CheckBoxGroup property
-     * @tc.expected: Check the CheckBoxGroup property value
-     */
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    paintProperty->UpdateCheckBoxGroupSelectedStyle(CheckBoxStyle::CIRCULAR_STYLE);
-    auto json = JsonUtil::Create(true);
-    paintProperty->ToJsonValue(json, filter);
-    ASSERT_NE(json, nullptr);
-    EXPECT_EQ(json->GetString("checkboxShape"), "0");
+  /**
+   * @tc.steps: step3. Get paint property and get CheckBoxGroup property
+   * @tc.expected: Check the CheckBoxGroup property value
+   */
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  paintProperty->UpdateCheckBoxGroupSelectedStyle(
+      CheckBoxStyle::CIRCULAR_STYLE);
+  auto json = JsonUtil::Create(true);
+  paintProperty->ToJsonValue(json, filter);
+  ASSERT_NE(json, nullptr);
+  EXPECT_EQ(json->GetString("checkboxShape"), "0");
 
-    /**
-     * @tc.steps: step4. Call UpdateCheckBoxGroupSelectedStyle and ToJsonValue
-     * @tc.expected: Check the CheckBoxGroup property value
-     */
-    paintProperty->UpdateCheckBoxGroupSelectedStyle(CheckBoxStyle::SQUARE_STYLE);
-    json = JsonUtil::Create(true);
-    paintProperty->ToJsonValue(json, filter);
-    ASSERT_NE(json, nullptr);
-    EXPECT_EQ(json->GetString("checkboxShape"), "1");
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
+  /**
+   * @tc.steps: step4. Call UpdateCheckBoxGroupSelectedStyle and ToJsonValue
+   * @tc.expected: Check the CheckBoxGroup property value
+   */
+  paintProperty->UpdateCheckBoxGroupSelectedStyle(CheckBoxStyle::SQUARE_STYLE);
+  json = JsonUtil::Create(true);
+  paintProperty->ToJsonValue(json, filter);
+  ASSERT_NE(json, nullptr);
+  EXPECT_EQ(json->GetString("checkboxShape"), "1");
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
 }
 
 /**
@@ -347,68 +382,73 @@ HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest005, Test
  * @tc.desc: Verify ToJsonValue of shape.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest006, TestSize.Level1)
-{
-    int32_t backupApiVersion = AceApplicationInfo::GetInstance().GetApiTargetVersion();
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
+HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest006,
+         TestSize.Level1) {
+  int32_t backupApiVersion =
+      AceApplicationInfo::GetInstance().GetApiTargetVersion();
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
 
-    /**
-     * @tc.steps: step1.  Init CheckBoxGroup model.
-     */
-    CheckBoxGroupModelNG checkBoxGroupModelNG;
-    checkBoxGroupModelNG.Create(std::optional<string>());
+  /**
+   * @tc.steps: step1.  Init CheckBoxGroup model.
+   */
+  CheckBoxGroupModelNG checkBoxGroupModelNG;
+  checkBoxGroupModelNG.Create(std::optional<string>());
 
-    /**
-     * @tc.steps: step2. Set parameters to CheckBoxGroup model
-     */
-    checkBoxGroupModelNG.SetCheckboxGroupStyle(CheckBoxStyle::CIRCULAR_STYLE);
+  /**
+   * @tc.steps: step2. Set parameters to CheckBoxGroup model
+   */
+  checkBoxGroupModelNG.SetCheckboxGroupStyle(CheckBoxStyle::CIRCULAR_STYLE);
 
-    /**
-     * @tc.steps: step3. Create geometryNode
-     * @tc.expected: Create successfully.
-     */
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    ASSERT_NE(geometryNode, nullptr);
-    geometryNode->SetContentSize(CONTENT_SIZE);
-    geometryNode->SetContentOffset(CONTENT_OFFSET);
-    auto paintProperty = AceType::MakeRefPtr<CheckBoxGroupPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    PaintWrapper paintWrapper(nullptr, geometryNode, paintProperty);
+  /**
+   * @tc.steps: step3. Create geometryNode
+   * @tc.expected: Create successfully.
+   */
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  ASSERT_NE(geometryNode, nullptr);
+  geometryNode->SetContentSize(CONTENT_SIZE);
+  geometryNode->SetContentOffset(CONTENT_OFFSET);
+  auto paintProperty = AceType::MakeRefPtr<CheckBoxGroupPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  PaintWrapper paintWrapper(nullptr, geometryNode, paintProperty);
 
-    /**
-     * @tc.steps: step4. Create CheckBoxGroupModifier
-     * @tc.expected: Create successfully.
-     */
-    CheckBoxGroupModifier::Parameters parameters = CreateDefModifierParam();
-    auto modifier = AceType::MakeRefPtr<CheckBoxGroupModifier>(parameters);
-    ASSERT_NE(modifier, nullptr);
-    modifier->uiStatus_ = AceType::MakeRefPtr<PropertyInt>(static_cast<int>(UIStatus::ON_TO_OFF));
-    modifier->enabled_ = AceType::MakeRefPtr<PropertyBool>(false);
-    CheckBoxGroupPaintMethod checkBoxPaintMethod(modifier);
-    checkBoxPaintMethod.UpdateContentModifier(&paintWrapper);
+  /**
+   * @tc.steps: step4. Create CheckBoxGroupModifier
+   * @tc.expected: Create successfully.
+   */
+  CheckBoxGroupModifier::Parameters parameters = CreateDefModifierParam();
+  auto modifier = AceType::MakeRefPtr<CheckBoxGroupModifier>(parameters);
+  ASSERT_NE(modifier, nullptr);
+  modifier->uiStatus_ =
+      AceType::MakeRefPtr<PropertyInt>(static_cast<int>(UIStatus::ON_TO_OFF));
+  modifier->enabled_ = AceType::MakeRefPtr<PropertyBool>(false);
+  CheckBoxGroupPaintMethod checkBoxPaintMethod(modifier);
+  checkBoxPaintMethod.UpdateContentModifier(&paintWrapper);
 
-    /**
-     * @tc.steps: step5. Get paint property and get CheckBoxGroup property
-     * @tc.expected: Check the CheckBoxGroup property value
-     */
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    paintProperty->UpdateCheckBoxGroupSelectedStyle(CheckBoxStyle::SQUARE_STYLE);
-    auto json = JsonUtil::Create(true);
-    paintProperty->ToJsonValue(json, filter);
-    ASSERT_NE(json, nullptr);
-    EXPECT_EQ(json->GetString("checkboxShape"), "1");
+  /**
+   * @tc.steps: step5. Get paint property and get CheckBoxGroup property
+   * @tc.expected: Check the CheckBoxGroup property value
+   */
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  paintProperty->UpdateCheckBoxGroupSelectedStyle(CheckBoxStyle::SQUARE_STYLE);
+  auto json = JsonUtil::Create(true);
+  paintProperty->ToJsonValue(json, filter);
+  ASSERT_NE(json, nullptr);
+  EXPECT_EQ(json->GetString("checkboxShape"), "1");
 
-    /**
-     * @tc.steps: step6. Call UpdateCheckBoxGroupSelectedStyle and ToJsonValue
-     * @tc.expected: Check the CheckBoxGroup property value
-     */
-    paintProperty->UpdateCheckBoxGroupSelectedStyle(CheckBoxStyle::CIRCULAR_STYLE);
-    json = JsonUtil::Create(true);
-    paintProperty->ToJsonValue(json, filter);
-    ASSERT_NE(json, nullptr);
-    EXPECT_EQ(json->GetString("checkboxShape"), "0");
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
+  /**
+   * @tc.steps: step6. Call UpdateCheckBoxGroupSelectedStyle and ToJsonValue
+   * @tc.expected: Check the CheckBoxGroup property value
+   */
+  paintProperty->UpdateCheckBoxGroupSelectedStyle(
+      CheckBoxStyle::CIRCULAR_STYLE);
+  json = JsonUtil::Create(true);
+  paintProperty->ToJsonValue(json, filter);
+  ASSERT_NE(json, nullptr);
+  EXPECT_EQ(json->GetString("checkboxShape"), "0");
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
 }
 
 /**
@@ -416,27 +456,31 @@ HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest006, Test
  * @tc.desc: Set CheckBox value into CheckBoxGroupPaintProperty and get it.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest007, TestSize.Level1)
-{
-    int32_t backupApiVersion = AceApplicationInfo::GetInstance().GetApiTargetVersion();
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
+HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest007,
+         TestSize.Level1) {
+  int32_t backupApiVersion =
+      AceApplicationInfo::GetInstance().GetApiTargetVersion();
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
 
-    /**
-     * @tc.steps: step1. Init CheckBoxGroup model
-     */
-    CheckBoxGroupModelNG checkBoxGroupModelNG;
-    checkBoxGroupModelNG.Create(std::optional<string>());
+  /**
+   * @tc.steps: step1. Init CheckBoxGroup model
+   */
+  CheckBoxGroupModelNG checkBoxGroupModelNG;
+  checkBoxGroupModelNG.Create(std::optional<string>());
 
-    /**
-     * @tc.steps: step2. Get paint property and get CheckBox property
-     * @tc.expected: Check the CheckBoxGroup property value
-     */
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto checkBoxPaintProperty = frameNode->GetPaintProperty<CheckBoxGroupPaintProperty>();
-    ASSERT_NE(checkBoxPaintProperty, nullptr);
-    EXPECT_EQ(checkBoxPaintProperty->HasCheckBoxGroupSelectedStyle(), false);
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
+  /**
+   * @tc.steps: step2. Get paint property and get CheckBox property
+   * @tc.expected: Check the CheckBoxGroup property value
+   */
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto checkBoxPaintProperty =
+      frameNode->GetPaintProperty<CheckBoxGroupPaintProperty>();
+  ASSERT_NE(checkBoxPaintProperty, nullptr);
+  EXPECT_EQ(checkBoxPaintProperty->HasCheckBoxGroupSelectedStyle(), false);
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
 }
 
 /**
@@ -444,43 +488,45 @@ HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest007, Test
  * @tc.desc: Test CheckBoxGroupModifier's DrawTouchAndHoverBoard.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest008, TestSize.Level1)
-{
-    int32_t backupApiVersion = AceApplicationInfo::GetInstance().GetApiTargetVersion();
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
+HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest008,
+         TestSize.Level1) {
+  int32_t backupApiVersion =
+      AceApplicationInfo::GetInstance().GetApiTargetVersion();
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
 
-    /**
-     * @tc.steps: step1. Create geometryNode and some parameters
-     */
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    ASSERT_NE(geometryNode, nullptr);
-    geometryNode->SetContentSize(CONTENT_SIZE);
-    geometryNode->SetContentOffset(CONTENT_OFFSET);
-    auto paintProperty = AceType::MakeRefPtr<CheckBoxGroupPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    PaintWrapper paintWrapper(nullptr, geometryNode, paintProperty);
+  /**
+   * @tc.steps: step1. Create geometryNode and some parameters
+   */
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  ASSERT_NE(geometryNode, nullptr);
+  geometryNode->SetContentSize(CONTENT_SIZE);
+  geometryNode->SetContentOffset(CONTENT_OFFSET);
+  auto paintProperty = AceType::MakeRefPtr<CheckBoxGroupPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  PaintWrapper paintWrapper(nullptr, geometryNode, paintProperty);
 
-    /**
-     * @tc.steps: step2. Get paint property and set CheckBoxGroup style
-     * @tc.expected: Check the CheckBoxGroup property value
-     */
-    CheckBoxGroupModifier::Parameters parameters = CreateDefModifierParam();
-    auto modifier = AceType::MakeRefPtr<CheckBoxGroupModifier>(parameters);
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, DetachPen()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, AttachPen(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    ASSERT_NE(modifier, nullptr);
-    modifier->DrawTouchAndHoverBoard(canvas, CONTENT_SIZE, CONTENT_OFFSET);
-    modifier->SetCheckboxGroupStyle(CheckBoxStyle::CIRCULAR_STYLE);
-    modifier->enabled_->Set(false);
+  /**
+   * @tc.steps: step2. Get paint property and set CheckBoxGroup style
+   * @tc.expected: Check the CheckBoxGroup property value
+   */
+  CheckBoxGroupModifier::Parameters parameters = CreateDefModifierParam();
+  auto modifier = AceType::MakeRefPtr<CheckBoxGroupModifier>(parameters);
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, DetachPen()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, AttachPen(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  ASSERT_NE(modifier, nullptr);
+  modifier->DrawTouchAndHoverBoard(canvas, CONTENT_SIZE, CONTENT_OFFSET);
+  modifier->SetCheckboxGroupStyle(CheckBoxStyle::CIRCULAR_STYLE);
+  modifier->enabled_->Set(false);
 
-    /**
-     * @tc.steps: step3. Call func DrawTouchAndHoverBoard
-     */
-    modifier->DrawTouchAndHoverBoard(canvas, CONTENT_SIZE, CONTENT_OFFSET);
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
+  /**
+   * @tc.steps: step3. Call func DrawTouchAndHoverBoard
+   */
+  modifier->DrawTouchAndHoverBoard(canvas, CONTENT_SIZE, CONTENT_OFFSET);
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
 }
 
 /**
@@ -488,33 +534,37 @@ HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest008, Test
  * @tc.desc: Test CheckBoxPaintProperty's Reset.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest009, TestSize.Level1)
-{
-    int32_t backupApiVersion = AceApplicationInfo::GetInstance().GetApiTargetVersion();
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
+HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest009,
+         TestSize.Level1) {
+  int32_t backupApiVersion =
+      AceApplicationInfo::GetInstance().GetApiTargetVersion();
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
 
-    /**
-     * @tc.steps: step1. Init CheckBoxGroup model
-     */
-    CheckBoxGroupModelNG checkBoxGroupModelNG;
-    checkBoxGroupModelNG.Create(NAME);
+  /**
+   * @tc.steps: step1. Init CheckBoxGroup model
+   */
+  CheckBoxGroupModelNG checkBoxGroupModelNG;
+  checkBoxGroupModelNG.Create(NAME);
 
-    /**
-     * @tc.steps: step2. Set parameters to CheckBoxGroup property
-     */
-    checkBoxGroupModelNG.SetCheckboxGroupStyle(CheckBoxStyle::CIRCULAR_STYLE);
+  /**
+   * @tc.steps: step2. Set parameters to CheckBoxGroup property
+   */
+  checkBoxGroupModelNG.SetCheckboxGroupStyle(CheckBoxStyle::CIRCULAR_STYLE);
 
-    /**
-     * @tc.steps: step3. Get paint property and get CheckBoxGroup property
-     * @tc.expected: Check the CheckBoxGroup property value
-     */
-    auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
-    ASSERT_NE(frameNode, nullptr);
-    auto checkBoxGroupPaintProperty = frameNode->GetPaintProperty<CheckBoxGroupPaintProperty>();
-    ASSERT_NE(checkBoxGroupPaintProperty, nullptr);
-    checkBoxGroupPaintProperty->Reset();
-    ASSERT_FALSE(checkBoxGroupPaintProperty->HasCheckBoxGroupSelectedStyle());
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
+  /**
+   * @tc.steps: step3. Get paint property and get CheckBoxGroup property
+   * @tc.expected: Check the CheckBoxGroup property value
+   */
+  auto frameNode = AceType::DynamicCast<FrameNode>(
+      ViewStackProcessor::GetInstance()->Finish());
+  ASSERT_NE(frameNode, nullptr);
+  auto checkBoxGroupPaintProperty =
+      frameNode->GetPaintProperty<CheckBoxGroupPaintProperty>();
+  ASSERT_NE(checkBoxGroupPaintProperty, nullptr);
+  checkBoxGroupPaintProperty->Reset();
+  ASSERT_FALSE(checkBoxGroupPaintProperty->HasCheckBoxGroupSelectedStyle());
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
 }
 
 /**
@@ -522,41 +572,42 @@ HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest009, Test
  * @tc.desc: Test CheckBoxGroupModifier's DrawRectOrCircle.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest010, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create geometryNode and some parameters
-     */
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    ASSERT_NE(geometryNode, nullptr);
-    geometryNode->SetContentSize(CONTENT_SIZE);
-    geometryNode->SetContentOffset(CONTENT_OFFSET);
-    auto paintProperty = AceType::MakeRefPtr<CheckBoxGroupPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    paintProperty->UpdateCheckBoxGroupSelectedStyle(CheckBoxStyle::SQUARE_STYLE);
-    PaintWrapper paintWrapper(nullptr, geometryNode, paintProperty);
+HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest010,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create geometryNode and some parameters
+   */
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  ASSERT_NE(geometryNode, nullptr);
+  geometryNode->SetContentSize(CONTENT_SIZE);
+  geometryNode->SetContentOffset(CONTENT_OFFSET);
+  auto paintProperty = AceType::MakeRefPtr<CheckBoxGroupPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  paintProperty->UpdateCheckBoxGroupSelectedStyle(CheckBoxStyle::SQUARE_STYLE);
+  PaintWrapper paintWrapper(nullptr, geometryNode, paintProperty);
 
-    /**
-     * @tc.steps: step2. Get paint property and modifier
-     * @tc.expected: Check the CheckBoxGroup property value
-     */
-    CheckBoxGroupModifier::Parameters parameters = CreateDefModifierParam();
-    auto checkBoxGroupModifier = AceType::MakeRefPtr<CheckBoxGroupModifier>(parameters);
-    CheckBoxGroupPaintMethod checkBoxPaintMethod(checkBoxGroupModifier);
-    auto modifier = checkBoxPaintMethod.GetContentModifier(&paintWrapper);
-    ASSERT_NE(modifier, nullptr);
-    checkBoxPaintMethod.UpdateContentModifier(&paintWrapper);
+  /**
+   * @tc.steps: step2. Get paint property and modifier
+   * @tc.expected: Check the CheckBoxGroup property value
+   */
+  CheckBoxGroupModifier::Parameters parameters = CreateDefModifierParam();
+  auto checkBoxGroupModifier =
+      AceType::MakeRefPtr<CheckBoxGroupModifier>(parameters);
+  CheckBoxGroupPaintMethod checkBoxPaintMethod(checkBoxGroupModifier);
+  auto modifier = checkBoxPaintMethod.GetContentModifier(&paintWrapper);
+  ASSERT_NE(modifier, nullptr);
+  checkBoxPaintMethod.UpdateContentModifier(&paintWrapper);
 
-    /**
-     * @tc.steps: step3. Call DrawRectOrCircle
-     */
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, DetachPen()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, AttachPen(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    RSRoundRect rrect;
-    checkBoxGroupModifier->DrawRectOrCircle(canvas, rrect);
+  /**
+   * @tc.steps: step3. Call DrawRectOrCircle
+   */
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, DetachPen()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, AttachPen(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  RSRoundRect rrect;
+  checkBoxGroupModifier->DrawRectOrCircle(canvas, rrect);
 }
 
 /**
@@ -564,40 +615,42 @@ HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest010, Test
  * @tc.desc: Test CheckBoxGroupModifier's DrawRectOrCircle.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest011, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create geometryNode and some parameters
-     */
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    ASSERT_NE(geometryNode, nullptr);
-    geometryNode->SetContentSize(CONTENT_SIZE);
-    geometryNode->SetContentOffset(CONTENT_OFFSET);
-    auto paintProperty = AceType::MakeRefPtr<CheckBoxGroupPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    paintProperty->UpdateCheckBoxGroupSelectedStyle(CheckBoxStyle::CIRCULAR_STYLE);
-    PaintWrapper paintWrapper(nullptr, geometryNode, paintProperty);
+HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest011,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create geometryNode and some parameters
+   */
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  ASSERT_NE(geometryNode, nullptr);
+  geometryNode->SetContentSize(CONTENT_SIZE);
+  geometryNode->SetContentOffset(CONTENT_OFFSET);
+  auto paintProperty = AceType::MakeRefPtr<CheckBoxGroupPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  paintProperty->UpdateCheckBoxGroupSelectedStyle(
+      CheckBoxStyle::CIRCULAR_STYLE);
+  PaintWrapper paintWrapper(nullptr, geometryNode, paintProperty);
 
-    /**
-     * @tc.steps: step2. Update modifier
-     */
-    CheckBoxGroupModifier::Parameters parameters = CreateDefModifierParam();
-    auto checkBoxGroupModifier = AceType::MakeRefPtr<CheckBoxGroupModifier>(parameters);
-    CheckBoxGroupPaintMethod checkBoxPaintMethod(checkBoxGroupModifier);
-    auto modifier = checkBoxPaintMethod.GetContentModifier(&paintWrapper);
-    ASSERT_NE(modifier, nullptr);
-    checkBoxPaintMethod.UpdateContentModifier(&paintWrapper);
+  /**
+   * @tc.steps: step2. Update modifier
+   */
+  CheckBoxGroupModifier::Parameters parameters = CreateDefModifierParam();
+  auto checkBoxGroupModifier =
+      AceType::MakeRefPtr<CheckBoxGroupModifier>(parameters);
+  CheckBoxGroupPaintMethod checkBoxPaintMethod(checkBoxGroupModifier);
+  auto modifier = checkBoxPaintMethod.GetContentModifier(&paintWrapper);
+  ASSERT_NE(modifier, nullptr);
+  checkBoxPaintMethod.UpdateContentModifier(&paintWrapper);
 
-    /**
-     * @tc.steps: step3. Call DrawRectOrCircle
-     */
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, DetachPen()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, AttachPen(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    RSRoundRect rrect;
-    checkBoxGroupModifier->DrawRectOrCircle(canvas, rrect);
+  /**
+   * @tc.steps: step3. Call DrawRectOrCircle
+   */
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, DetachPen()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, AttachPen(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  RSRoundRect rrect;
+  checkBoxGroupModifier->DrawRectOrCircle(canvas, rrect);
 }
 
 /**
@@ -605,36 +658,37 @@ HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest011, Test
  * @tc.desc: Test CheckBoxGroupModifier's DrawRectOrCircle.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest012, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create geometryNode and some parameters
-     */
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    ASSERT_NE(geometryNode, nullptr);
-    geometryNode->SetContentSize(CONTENT_SIZE);
-    geometryNode->SetContentOffset(CONTENT_OFFSET);
-    auto paintProperty = AceType::MakeRefPtr<CheckBoxGroupPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    PaintWrapper paintWrapper(nullptr, geometryNode, paintProperty);
+HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest012,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create geometryNode and some parameters
+   */
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  ASSERT_NE(geometryNode, nullptr);
+  geometryNode->SetContentSize(CONTENT_SIZE);
+  geometryNode->SetContentOffset(CONTENT_OFFSET);
+  auto paintProperty = AceType::MakeRefPtr<CheckBoxGroupPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  PaintWrapper paintWrapper(nullptr, geometryNode, paintProperty);
 
-    CheckBoxGroupModifier::Parameters parameters = CreateDefModifierParam();
-    auto checkBoxGroupModifier = AceType::MakeRefPtr<CheckBoxGroupModifier>(parameters);
-    CheckBoxGroupPaintMethod checkBoxPaintMethod(checkBoxGroupModifier);
-    auto modifier = checkBoxPaintMethod.GetContentModifier(&paintWrapper);
-    ASSERT_NE(modifier, nullptr);
-    checkBoxPaintMethod.UpdateContentModifier(&paintWrapper);
+  CheckBoxGroupModifier::Parameters parameters = CreateDefModifierParam();
+  auto checkBoxGroupModifier =
+      AceType::MakeRefPtr<CheckBoxGroupModifier>(parameters);
+  CheckBoxGroupPaintMethod checkBoxPaintMethod(checkBoxGroupModifier);
+  auto modifier = checkBoxPaintMethod.GetContentModifier(&paintWrapper);
+  ASSERT_NE(modifier, nullptr);
+  checkBoxPaintMethod.UpdateContentModifier(&paintWrapper);
 
-    /**
-     * @tc.steps: step2. Call DrawRectOrCircle
-     */
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, DetachPen()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, AttachPen(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    RSRoundRect rrect;
-    checkBoxGroupModifier->DrawRectOrCircle(canvas, rrect);
+  /**
+   * @tc.steps: step2. Call DrawRectOrCircle
+   */
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, DetachPen()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, AttachPen(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  RSRoundRect rrect;
+  checkBoxGroupModifier->DrawRectOrCircle(canvas, rrect);
 }
 
 /**
@@ -642,40 +696,43 @@ HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest012, Test
  * @tc.desc: Test CheckBoxGroupModifier's DrawRectOrCircle.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest013, TestSize.Level1)
-{
-    int32_t backupApiVersion = AceApplicationInfo::GetInstance().GetApiTargetVersion();
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
+HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest013,
+         TestSize.Level1) {
+  int32_t backupApiVersion =
+      AceApplicationInfo::GetInstance().GetApiTargetVersion();
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
 
-    /**
-     * @tc.steps: step1. Create geometryNode and some parameters
-     */
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    ASSERT_NE(geometryNode, nullptr);
-    geometryNode->SetContentSize(CONTENT_SIZE);
-    geometryNode->SetContentOffset(CONTENT_OFFSET);
-    auto paintProperty = AceType::MakeRefPtr<CheckBoxGroupPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    paintProperty->UpdateCheckBoxGroupSelectedStyle(CheckBoxStyle::SQUARE_STYLE);
-    PaintWrapper paintWrapper(nullptr, geometryNode, paintProperty);
+  /**
+   * @tc.steps: step1. Create geometryNode and some parameters
+   */
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  ASSERT_NE(geometryNode, nullptr);
+  geometryNode->SetContentSize(CONTENT_SIZE);
+  geometryNode->SetContentOffset(CONTENT_OFFSET);
+  auto paintProperty = AceType::MakeRefPtr<CheckBoxGroupPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  paintProperty->UpdateCheckBoxGroupSelectedStyle(CheckBoxStyle::SQUARE_STYLE);
+  PaintWrapper paintWrapper(nullptr, geometryNode, paintProperty);
 
-    /**
-     * @tc.steps: step2. Call DrawRectOrCircle
-     */
-    CheckBoxGroupModifier::Parameters parameters = CreateDefModifierParam();
-    auto checkBoxGroupModifier = AceType::MakeRefPtr<CheckBoxGroupModifier>(parameters);
-    CheckBoxGroupPaintMethod checkBoxPaintMethod(checkBoxGroupModifier);
-    auto modifier = checkBoxPaintMethod.GetContentModifier(&paintWrapper);
-    ASSERT_NE(modifier, nullptr);
-    checkBoxPaintMethod.UpdateContentModifier(&paintWrapper);
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, DetachPen()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, AttachPen(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    RSRoundRect rrect;
-    checkBoxGroupModifier->DrawRectOrCircle(canvas, rrect);
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
+  /**
+   * @tc.steps: step2. Call DrawRectOrCircle
+   */
+  CheckBoxGroupModifier::Parameters parameters = CreateDefModifierParam();
+  auto checkBoxGroupModifier =
+      AceType::MakeRefPtr<CheckBoxGroupModifier>(parameters);
+  CheckBoxGroupPaintMethod checkBoxPaintMethod(checkBoxGroupModifier);
+  auto modifier = checkBoxPaintMethod.GetContentModifier(&paintWrapper);
+  ASSERT_NE(modifier, nullptr);
+  checkBoxPaintMethod.UpdateContentModifier(&paintWrapper);
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, DetachPen()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, AttachPen(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  RSRoundRect rrect;
+  checkBoxGroupModifier->DrawRectOrCircle(canvas, rrect);
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
 }
 
 /**
@@ -683,39 +740,43 @@ HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest013, Test
  * @tc.desc: Test CheckBoxGroupModifier's DrawRectOrCircle.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest014, TestSize.Level1)
-{
-    int32_t backupApiVersion = AceApplicationInfo::GetInstance().GetApiTargetVersion();
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
+HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest014,
+         TestSize.Level1) {
+  int32_t backupApiVersion =
+      AceApplicationInfo::GetInstance().GetApiTargetVersion();
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
 
-    /**
-     * @tc.steps: step1. Create geometryNode and some parameters
-     */
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    ASSERT_NE(geometryNode, nullptr);
-    geometryNode->SetContentSize(CONTENT_SIZE);
-    geometryNode->SetContentOffset(CONTENT_OFFSET);
-    auto checkBoxPaintProperty = AceType::MakeRefPtr<CheckBoxGroupPaintProperty>();
-    ASSERT_NE(checkBoxPaintProperty, nullptr);
-    PaintWrapper paintWrapper(nullptr, geometryNode, checkBoxPaintProperty);
+  /**
+   * @tc.steps: step1. Create geometryNode and some parameters
+   */
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  ASSERT_NE(geometryNode, nullptr);
+  geometryNode->SetContentSize(CONTENT_SIZE);
+  geometryNode->SetContentOffset(CONTENT_OFFSET);
+  auto checkBoxPaintProperty =
+      AceType::MakeRefPtr<CheckBoxGroupPaintProperty>();
+  ASSERT_NE(checkBoxPaintProperty, nullptr);
+  PaintWrapper paintWrapper(nullptr, geometryNode, checkBoxPaintProperty);
 
-    /**
-     * @tc.steps: step2. Call DrawRectOrCircle
-     */
-    CheckBoxGroupModifier::Parameters parameters = CreateDefModifierParam();
-    auto checkBoxGroupModifier = AceType::MakeRefPtr<CheckBoxGroupModifier>(parameters);
-    CheckBoxGroupPaintMethod checkBoxPaintMethod(checkBoxGroupModifier);
-    auto modifier = checkBoxPaintMethod.GetContentModifier(&paintWrapper);
-    ASSERT_NE(modifier, nullptr);
-    checkBoxPaintMethod.UpdateContentModifier(&paintWrapper);
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, DetachPen()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, AttachPen(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    RSRoundRect rrect;
-    checkBoxGroupModifier->DrawRectOrCircle(canvas, rrect);
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
+  /**
+   * @tc.steps: step2. Call DrawRectOrCircle
+   */
+  CheckBoxGroupModifier::Parameters parameters = CreateDefModifierParam();
+  auto checkBoxGroupModifier =
+      AceType::MakeRefPtr<CheckBoxGroupModifier>(parameters);
+  CheckBoxGroupPaintMethod checkBoxPaintMethod(checkBoxGroupModifier);
+  auto modifier = checkBoxPaintMethod.GetContentModifier(&paintWrapper);
+  ASSERT_NE(modifier, nullptr);
+  checkBoxPaintMethod.UpdateContentModifier(&paintWrapper);
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, DetachPen()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, AttachPen(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  RSRoundRect rrect;
+  checkBoxGroupModifier->DrawRectOrCircle(canvas, rrect);
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
 }
 
 /**
@@ -723,42 +784,45 @@ HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest014, Test
  * @tc.desc: Test CheckBoxGroup PaintMethod.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest015, TestSize.Level1)
-{
-    int32_t backupApiVersion = AceApplicationInfo::GetInstance().GetApiTargetVersion();
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
-    /**
-     * @tc.steps: step1. Create geometryNode and some parameters
-     */
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    ASSERT_NE(geometryNode, nullptr);
-    geometryNode->SetContentSize(CONTENT_SIZE);
-    geometryNode->SetContentOffset(CONTENT_OFFSET);
-    auto paintProperty = AceType::MakeRefPtr<CheckBoxGroupPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    paintProperty->UpdateCheckBoxGroupSelectedStyle(CheckBoxStyle::CIRCULAR_STYLE);
-    PaintWrapper paintWrapper(nullptr, geometryNode, paintProperty);
+HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest015,
+         TestSize.Level1) {
+  int32_t backupApiVersion =
+      AceApplicationInfo::GetInstance().GetApiTargetVersion();
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
+  /**
+   * @tc.steps: step1. Create geometryNode and some parameters
+   */
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  ASSERT_NE(geometryNode, nullptr);
+  geometryNode->SetContentSize(CONTENT_SIZE);
+  geometryNode->SetContentOffset(CONTENT_OFFSET);
+  auto paintProperty = AceType::MakeRefPtr<CheckBoxGroupPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  paintProperty->UpdateCheckBoxGroupSelectedStyle(
+      CheckBoxStyle::CIRCULAR_STYLE);
+  PaintWrapper paintWrapper(nullptr, geometryNode, paintProperty);
 
-    /**
-     * @tc.steps: step2. Get paint property
-     * @tc.expected: Check the CheckBoxGroup property value
-     */
-    CheckBoxGroupModifier::Parameters parameters = CreateDefModifierParam();
-    auto modifier = AceType::MakeRefPtr<CheckBoxGroupModifier>(parameters);
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, DetachPen()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, AttachPen(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    modifier->DrawTouchAndHoverBoard(canvas, CONTENT_SIZE, CONTENT_OFFSET);
-    modifier->SetCheckboxGroupStyle(CheckBoxStyle::CIRCULAR_STYLE);
-    modifier->enabled_->Set(false);
+  /**
+   * @tc.steps: step2. Get paint property
+   * @tc.expected: Check the CheckBoxGroup property value
+   */
+  CheckBoxGroupModifier::Parameters parameters = CreateDefModifierParam();
+  auto modifier = AceType::MakeRefPtr<CheckBoxGroupModifier>(parameters);
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, DetachPen()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, AttachPen(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  modifier->DrawTouchAndHoverBoard(canvas, CONTENT_SIZE, CONTENT_OFFSET);
+  modifier->SetCheckboxGroupStyle(CheckBoxStyle::CIRCULAR_STYLE);
+  modifier->enabled_->Set(false);
 
-    /**
-     * @tc.steps: step3s. Call func DrawTouchAndHoverBoard
-     */
-    modifier->DrawTouchAndHoverBoard(canvas, CONTENT_SIZE, CONTENT_OFFSET);
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
+  /**
+   * @tc.steps: step3s. Call func DrawTouchAndHoverBoard
+   */
+  modifier->DrawTouchAndHoverBoard(canvas, CONTENT_SIZE, CONTENT_OFFSET);
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
 }
 
 /**
@@ -766,43 +830,45 @@ HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest015, Test
  * @tc.desc: Test CheckBoxGroup PaintMethod.
  * @tc.type: FUNC
  */
-HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest016, TestSize.Level1)
-{
-    int32_t backupApiVersion = AceApplicationInfo::GetInstance().GetApiTargetVersion();
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
+HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest016,
+         TestSize.Level1) {
+  int32_t backupApiVersion =
+      AceApplicationInfo::GetInstance().GetApiTargetVersion();
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(
+      static_cast<int32_t>(PlatformVersion::VERSION_TWELVE));
 
-    /**
-     * @tc.steps: step1. Create geometryNode and some parameters
-     * @tc.expected: Check the CheckBoxGroup property value
-     */
-    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    ASSERT_NE(geometryNode, nullptr);
-    geometryNode->SetContentSize(CONTENT_SIZE);
-    geometryNode->SetContentOffset(CONTENT_OFFSET);
-    auto paintProperty = AceType::MakeRefPtr<CheckBoxGroupPaintProperty>();
-    ASSERT_NE(paintProperty, nullptr);
-    paintProperty->UpdateCheckBoxGroupSelectedStyle(CheckBoxStyle::SQUARE_STYLE);
-    PaintWrapper paintWrapper(nullptr, geometryNode, paintProperty);
+  /**
+   * @tc.steps: step1. Create geometryNode and some parameters
+   * @tc.expected: Check the CheckBoxGroup property value
+   */
+  RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+  ASSERT_NE(geometryNode, nullptr);
+  geometryNode->SetContentSize(CONTENT_SIZE);
+  geometryNode->SetContentOffset(CONTENT_OFFSET);
+  auto paintProperty = AceType::MakeRefPtr<CheckBoxGroupPaintProperty>();
+  ASSERT_NE(paintProperty, nullptr);
+  paintProperty->UpdateCheckBoxGroupSelectedStyle(CheckBoxStyle::SQUARE_STYLE);
+  PaintWrapper paintWrapper(nullptr, geometryNode, paintProperty);
 
-    /**
-     * @tc.steps: step2. Get paint property
-     * @tc.expected: Check the CheckBoxGroup property value
-     */
-    CheckBoxGroupModifier::Parameters parameters = CreateDefModifierParam();
-    auto modifier = AceType::MakeRefPtr<CheckBoxGroupModifier>(parameters);
-    Testing::MockCanvas canvas;
-    EXPECT_CALL(canvas, DetachPen()).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, AttachPen(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
-    EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
-    modifier->DrawTouchAndHoverBoard(canvas, CONTENT_SIZE, CONTENT_OFFSET);
-    modifier->SetCheckboxGroupStyle(CheckBoxStyle::SQUARE_STYLE);
-    modifier->enabled_->Set(false);
+  /**
+   * @tc.steps: step2. Get paint property
+   * @tc.expected: Check the CheckBoxGroup property value
+   */
+  CheckBoxGroupModifier::Parameters parameters = CreateDefModifierParam();
+  auto modifier = AceType::MakeRefPtr<CheckBoxGroupModifier>(parameters);
+  Testing::MockCanvas canvas;
+  EXPECT_CALL(canvas, DetachPen()).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, AttachPen(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
+  EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
+  modifier->DrawTouchAndHoverBoard(canvas, CONTENT_SIZE, CONTENT_OFFSET);
+  modifier->SetCheckboxGroupStyle(CheckBoxStyle::SQUARE_STYLE);
+  modifier->enabled_->Set(false);
 
-    /**
-     * @tc.steps: step3. Call func DrawTouchAndHoverBoard
-     */
-    modifier->DrawTouchAndHoverBoard(canvas, CONTENT_SIZE, CONTENT_OFFSET);
-    AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
+  /**
+   * @tc.steps: step3. Call func DrawTouchAndHoverBoard
+   */
+  modifier->DrawTouchAndHoverBoard(canvas, CONTENT_SIZE, CONTENT_OFFSET);
+  AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
 }
 } // namespace OHOS::Ace::NG

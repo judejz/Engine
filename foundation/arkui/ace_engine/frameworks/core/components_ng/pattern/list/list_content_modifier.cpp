@@ -21,50 +21,52 @@
 #include "core/components_ng/render/drawing.h"
 
 namespace OHOS::Ace::NG {
-ListContentModifier::ListContentModifier(const OffsetF& clipOffset, const SizeF& clipSize)
-{
-    color_ = AceType::MakeRefPtr<AnimatablePropertyColor>(LinearColor::TRANSPARENT);
-    clipOffset_ = AceType::MakeRefPtr<AnimatablePropertyOffsetF>(clipOffset);
-    clipSize_ = AceType::MakeRefPtr<AnimatablePropertySizeF>(clipSize);
-    clip_ = AceType::MakeRefPtr<PropertyBool>(true);
-    refDivider_ = AceType::MakeRefPtr<RefDividerMap>();
-    ListDividerMap dividerMap;
-    RefPtr<ListDividerArithmetic> lda = AceType::MakeRefPtr<ListDividerArithmetic>(dividerMap, refDivider_);
-    dividerList_ = AceType::MakeRefPtr<AnimatableArithmeticProperty>(
-        AceType::DynamicCast<CustomAnimatableArithmetic>(lda));
+ListContentModifier::ListContentModifier(const OffsetF &clipOffset,
+                                         const SizeF &clipSize) {
+  color_ =
+      AceType::MakeRefPtr<AnimatablePropertyColor>(LinearColor::TRANSPARENT);
+  clipOffset_ = AceType::MakeRefPtr<AnimatablePropertyOffsetF>(clipOffset);
+  clipSize_ = AceType::MakeRefPtr<AnimatablePropertySizeF>(clipSize);
+  clip_ = AceType::MakeRefPtr<PropertyBool>(true);
+  refDivider_ = AceType::MakeRefPtr<RefDividerMap>();
+  ListDividerMap dividerMap;
+  RefPtr<ListDividerArithmetic> lda =
+      AceType::MakeRefPtr<ListDividerArithmetic>(dividerMap, refDivider_);
+  dividerList_ = AceType::MakeRefPtr<AnimatableArithmeticProperty>(
+      AceType::DynamicCast<CustomAnimatableArithmetic>(lda));
 
-    AttachProperty(color_);
-    AttachProperty(clipOffset_);
-    AttachProperty(clipSize_);
-    AttachProperty(clip_);
-    AttachProperty(dividerList_);
+  AttachProperty(color_);
+  AttachProperty(clipOffset_);
+  AttachProperty(clipSize_);
+  AttachProperty(clip_);
+  AttachProperty(dividerList_);
 }
 
-void ListContentModifier::onDraw(DrawingContext& context)
-{
-    if (clip_->Get()) {
-        auto offset = clipOffset_->Get();
-        auto size = clipSize_->Get();
-        auto clipRect = RSRect(offset.GetX(), offset.GetY(),
-            offset.GetX() + size.Width(), offset.GetY() + size.Height());
-        context.canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
-    }
+void ListContentModifier::onDraw(DrawingContext &context) {
+  if (clip_->Get()) {
+    auto offset = clipOffset_->Get();
+    auto size = clipSize_->Get();
+    auto clipRect =
+        RSRect(offset.GetX(), offset.GetY(), offset.GetX() + size.Width(),
+               offset.GetY() + size.Height());
+    context.canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
+  }
 
-    CHECK_NULL_VOID(dividerList_);
-    auto dividerlist = dividerList_->Get();
-    CHECK_NULL_VOID(dividerlist);
-    auto lda = AceType::DynamicCast<ListDividerArithmetic>(dividerlist);
-    CHECK_NULL_VOID(lda);
-    const auto& dividerMap = lda->GetDividerMap();
-    if (!dividerMap.empty()) {
-        DividerPainter dividerPainter(
-            width_, 0, isVertical_, color_->Get().ToColor(), LineCap::SQUARE);
-        for (const auto& child : dividerMap) {
-            if (child.second.length > 0) {
-                dividerPainter.SetDividerLength(child.second.length);
-                dividerPainter.DrawLine(context.canvas, child.second.offset);
-            }
-        }
+  CHECK_NULL_VOID(dividerList_);
+  auto dividerlist = dividerList_->Get();
+  CHECK_NULL_VOID(dividerlist);
+  auto lda = AceType::DynamicCast<ListDividerArithmetic>(dividerlist);
+  CHECK_NULL_VOID(lda);
+  const auto &dividerMap = lda->GetDividerMap();
+  if (!dividerMap.empty()) {
+    DividerPainter dividerPainter(width_, 0, isVertical_,
+                                  color_->Get().ToColor(), LineCap::SQUARE);
+    for (const auto &child : dividerMap) {
+      if (child.second.length > 0) {
+        dividerPainter.SetDividerLength(child.second.length);
+        dividerPainter.DrawLine(context.canvas, child.second.offset);
+      }
     }
+  }
 }
 } // namespace OHOS::Ace::NG

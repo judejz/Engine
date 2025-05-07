@@ -28,41 +28,39 @@
 
 namespace OHOS {
 namespace Rosen {
-RSRootRenderNode::RSRootRenderNode(NodeId id, const std::weak_ptr<RSContext>& context, bool isTextureExportNode)
-    : RSCanvasRenderNode(id, context, isTextureExportNode), dirtyManager_(std::make_shared<RSDirtyRegionManager>())
-{
+RSRootRenderNode::RSRootRenderNode(NodeId id,
+                                   const std::weak_ptr<RSContext> &context,
+                                   bool isTextureExportNode)
+    : RSCanvasRenderNode(id, context, isTextureExportNode),
+      dirtyManager_(std::make_shared<RSDirtyRegionManager>()) {
 #ifndef ROSEN_ARKUI_X
-    MemoryInfo info = {sizeof(*this), ExtractPid(id), id, MEMORY_TYPE::MEM_RENDER_NODE};
-    MemoryTrack::Instance().AddNodeRecord(id, info);
+  MemoryInfo info = {sizeof(*this), ExtractPid(id), id,
+                     MEMORY_TYPE::MEM_RENDER_NODE};
+  MemoryTrack::Instance().AddNodeRecord(id, info);
 #endif
 }
 
-RSRootRenderNode::~RSRootRenderNode()
-{
+RSRootRenderNode::~RSRootRenderNode() {
 #ifndef ROSEN_ARKUI_X
-    MemoryTrack::Instance().RemoveNodeRecord(GetId());
+  MemoryTrack::Instance().RemoveNodeRecord(GetId());
 #endif
 }
 
-void RSRootRenderNode::AttachRSSurfaceNode(NodeId surfaceNodeId)
-{
-    surfaceNodeId_ = surfaceNodeId;
+void RSRootRenderNode::AttachRSSurfaceNode(NodeId surfaceNodeId) {
+  surfaceNodeId_ = surfaceNodeId;
 }
 
-float RSRootRenderNode::GetSuggestedBufferWidth() const
-{
-    return suggestedBufferWidth_;
+float RSRootRenderNode::GetSuggestedBufferWidth() const {
+  return suggestedBufferWidth_;
 }
 
-float RSRootRenderNode::GetSuggestedBufferHeight() const
-{
-    return suggestedBufferHeight_;
+float RSRootRenderNode::GetSuggestedBufferHeight() const {
+  return suggestedBufferHeight_;
 }
 
-void RSRootRenderNode::UpdateSuggestedBufferSize(float width, float height)
-{
-    suggestedBufferHeight_ = height;
-    suggestedBufferWidth_ = width;
+void RSRootRenderNode::UpdateSuggestedBufferSize(float width, float height) {
+  suggestedBufferHeight_ = height;
+  suggestedBufferWidth_ = width;
 }
 #ifdef NEW_RENDER_CONTEXT
 std::shared_ptr<RSRenderSurface> RSRootRenderNode::GetSurface()
@@ -70,44 +68,39 @@ std::shared_ptr<RSRenderSurface> RSRootRenderNode::GetSurface()
 std::shared_ptr<RSSurface> RSRootRenderNode::GetSurface()
 #endif
 {
-    return rsSurface_;
+  return rsSurface_;
 }
 
-NodeId RSRootRenderNode::GetRSSurfaceNodeId()
-{
-    return surfaceNodeId_;
+NodeId RSRootRenderNode::GetRSSurfaceNodeId() { return surfaceNodeId_; }
+
+std::shared_ptr<RSDirtyRegionManager>
+RSRootRenderNode::GetDirtyManager() const {
+  return dirtyManager_;
 }
 
-std::shared_ptr<RSDirtyRegionManager> RSRootRenderNode::GetDirtyManager() const
-{
-    return dirtyManager_;
+void RSRootRenderNode::Prepare(const std::shared_ptr<RSNodeVisitor> &visitor) {
+  if (!visitor) {
+    return;
+  }
+  ApplyModifiers();
+  visitor->PrepareRootRenderNode(*this);
 }
 
-void RSRootRenderNode::Prepare(const std::shared_ptr<RSNodeVisitor>& visitor)
-{
-    if (!visitor) {
-        return;
-    }
-    ApplyModifiers();
-    visitor->PrepareRootRenderNode(*this);
+void RSRootRenderNode::QuickPrepare(
+    const std::shared_ptr<RSNodeVisitor> &visitor) {
+  if (!visitor) {
+    return;
+  }
+  ApplyModifiers();
+  visitor->PrepareRootRenderNode(*this);
 }
 
-void RSRootRenderNode::QuickPrepare(const std::shared_ptr<RSNodeVisitor>& visitor)
-{
-    if (!visitor) {
-        return;
-    }
-    ApplyModifiers();
-    visitor->PrepareRootRenderNode(*this);
-}
-
-void RSRootRenderNode::Process(const std::shared_ptr<RSNodeVisitor>& visitor)
-{
-    if (!visitor) {
-        return;
-    }
-    RSRenderNode::RenderTraceDebug();
-    visitor->ProcessRootRenderNode(*this);
+void RSRootRenderNode::Process(const std::shared_ptr<RSNodeVisitor> &visitor) {
+  if (!visitor) {
+    return;
+  }
+  RSRenderNode::RenderTraceDebug();
+  visitor->ProcessRootRenderNode(*this);
 }
 } // namespace Rosen
 } // namespace OHOS

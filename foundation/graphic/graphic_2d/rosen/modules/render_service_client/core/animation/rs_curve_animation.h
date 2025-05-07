@@ -28,25 +28,30 @@ class RSRenderCurveAnimation;
 
 class RSC_EXPORT RSCurveAnimation : public RSPropertyAnimation {
 public:
-    RSCurveAnimation(std::shared_ptr<RSPropertyBase> property, const std::shared_ptr<RSPropertyBase>& byValue);
-    RSCurveAnimation(std::shared_ptr<RSPropertyBase> property, const std::shared_ptr<RSPropertyBase>& startValue,
-        const std::shared_ptr<RSPropertyBase>& endValue);
-    virtual ~RSCurveAnimation() = default;
+  RSCurveAnimation(std::shared_ptr<RSPropertyBase> property,
+                   const std::shared_ptr<RSPropertyBase> &byValue);
+  RSCurveAnimation(std::shared_ptr<RSPropertyBase> property,
+                   const std::shared_ptr<RSPropertyBase> &startValue,
+                   const std::shared_ptr<RSPropertyBase> &endValue);
+  virtual ~RSCurveAnimation() = default;
 
-    void SetTimingCurve(const RSAnimationTimingCurve& timingCurve);
+  void SetTimingCurve(const RSAnimationTimingCurve &timingCurve);
 
-    const RSAnimationTimingCurve& GetTimingCurve() const;
+  const RSAnimationTimingCurve &GetTimingCurve() const;
 
-    bool IsSupportInteractiveAnimator() override;
+  bool IsSupportInteractiveAnimator() override;
+
 protected:
-    void OnStart() override;
+  void OnStart() override;
 
 private:
-    void StartRenderAnimation(const std::shared_ptr<RSRenderCurveAnimation>& animation);
+  void StartRenderAnimation(
+      const std::shared_ptr<RSRenderCurveAnimation> &animation);
 
-    void StartUIAnimation(const std::shared_ptr<RSRenderCurveAnimation>& animation);
+  void
+  StartUIAnimation(const std::shared_ptr<RSRenderCurveAnimation> &animation);
 
-    RSAnimationTimingCurve timingCurve_ { RSAnimationTimingCurve::DEFAULT };
+  RSAnimationTimingCurve timingCurve_{RSAnimationTimingCurve::DEFAULT};
 };
 } // namespace Rosen
 } // namespace OHOS

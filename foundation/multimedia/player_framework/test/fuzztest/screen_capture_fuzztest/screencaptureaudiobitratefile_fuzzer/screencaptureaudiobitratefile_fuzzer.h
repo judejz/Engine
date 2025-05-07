@@ -16,14 +16,14 @@
 #ifndef SCREENCAPTUREAUDIOBITRATEFILE_FUZZER
 #define SCREENCAPTUREAUDIOBITRATEFILE_FUZZER
 
+#include "test_screen_capture.h"
+#include <climits>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <fcntl.h>
 #include <securec.h>
 #include <unistd.h>
-#include <cstdint>
-#include <climits>
-#include <cstdio>
-#include <cstdlib>
-#include "test_screen_capture.h"
 
 #define FUZZ_PROJECT_NAME "screencaptureaudiobitratefile_fuzzer"
 
@@ -31,10 +31,10 @@ namespace OHOS {
 namespace Media {
 class ScreenCaptureAudioBitRateFileFuzzer : public TestScreenCapture {
 public:
-    ScreenCaptureAudioBitRateFileFuzzer();
-    ~ScreenCaptureAudioBitRateFileFuzzer();
-    bool FuzzScreenCaptureAudioBitRateFile(uint8_t *data, size_t size);
-    std::shared_ptr<TestScreenCapture> screenCapture = nullptr;
+  ScreenCaptureAudioBitRateFileFuzzer();
+  ~ScreenCaptureAudioBitRateFileFuzzer();
+  bool FuzzScreenCaptureAudioBitRateFile(uint8_t *data, size_t size);
+  std::shared_ptr<TestScreenCapture> screenCapture = nullptr;
 };
 } // namespace Media
 bool FuzzTestScreenCaptureAudioBitRateFile(uint8_t *data, size_t size);

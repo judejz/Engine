@@ -20,28 +20,23 @@
 
 namespace OHOS::Ace {
 
-#define DECLARE_SINGLETON(MyClass)               \
-private:                                         \
-    friend Singleton<MyClass>;                   \
-    MyClass& operator=(const MyClass&) = delete; \
-    MyClass(const MyClass&) = delete;            \
-    MyClass();                                   \
-    ~MyClass();
+#define DECLARE_SINGLETON(MyClass)                                             \
+private:                                                                       \
+  friend Singleton<MyClass>;                                                   \
+  MyClass &operator=(const MyClass &) = delete;                                \
+  MyClass(const MyClass &) = delete;                                           \
+  MyClass();                                                                   \
+  ~MyClass();
 
-template<typename T>
-class Singleton : public NonCopyable {
+template <typename T> class Singleton : public NonCopyable {
 public:
-    static T& GetInstance()
-    {
-        return instance_;
-    }
+  static T &GetInstance() { return instance_; }
 
 private:
-    static T instance_;
+  static T instance_;
 };
 
-template<typename T>
-T Singleton<T>::instance_;
+template <typename T> T Singleton<T>::instance_;
 
 } // namespace OHOS::Ace
 

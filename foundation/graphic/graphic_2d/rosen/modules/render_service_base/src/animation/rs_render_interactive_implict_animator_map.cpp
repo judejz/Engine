@@ -19,28 +19,30 @@
 namespace OHOS {
 namespace Rosen {
 using AnimatorPtr = std::shared_ptr<RSRenderInteractiveImplictAnimator>;
-RSRenderInteractiveImplictAnimatorMap::RSRenderInteractiveImplictAnimatorMap()
-{
+RSRenderInteractiveImplictAnimatorMap::RSRenderInteractiveImplictAnimatorMap() {
 }
 
-bool RSRenderInteractiveImplictAnimatorMap::RegisterInteractiveImplictAnimator(const AnimatorPtr& animatorPtr)
-{
-    auto id = animatorPtr->GetId();
-    if (interactiveImplictAnimatorMap_.count(id)) {
-        return false;
-    }
-    interactiveImplictAnimatorMap_.emplace(id, animatorPtr);
-    return true;
+bool RSRenderInteractiveImplictAnimatorMap::RegisterInteractiveImplictAnimator(
+    const AnimatorPtr &animatorPtr) {
+  auto id = animatorPtr->GetId();
+  if (interactiveImplictAnimatorMap_.count(id)) {
+    return false;
+  }
+  interactiveImplictAnimatorMap_.emplace(id, animatorPtr);
+  return true;
 }
 
-void RSRenderInteractiveImplictAnimatorMap::UnregisterInteractiveImplictAnimator(InteractiveImplictAnimatorId id)
-{
-    interactiveImplictAnimatorMap_.erase(id);
+void RSRenderInteractiveImplictAnimatorMap::
+    UnregisterInteractiveImplictAnimator(InteractiveImplictAnimatorId id) {
+  interactiveImplictAnimatorMap_.erase(id);
 }
 
-AnimatorPtr RSRenderInteractiveImplictAnimatorMap::GetInteractiveImplictAnimator(InteractiveImplictAnimatorId id)
-{
-    return interactiveImplictAnimatorMap_.count(id) ? interactiveImplictAnimatorMap_[id] : nullptr;
+AnimatorPtr
+RSRenderInteractiveImplictAnimatorMap::GetInteractiveImplictAnimator(
+    InteractiveImplictAnimatorId id) {
+  return interactiveImplictAnimatorMap_.count(id)
+             ? interactiveImplictAnimatorMap_[id]
+             : nullptr;
 }
 } // namespace Rosen
 } // namespace OHOS

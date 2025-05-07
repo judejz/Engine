@@ -22,12 +22,12 @@
 namespace OHOS::NetStack::Fetch {
 class FetchModule {
 public:
-    static constexpr const char *FUNCTION_FETCH = "fetch";
+  static constexpr const char *FUNCTION_FETCH = "fetch";
 
-    static napi_value InitFetchModule(napi_env env, napi_value exports);
+  static napi_value InitFetchModule(napi_env env, napi_value exports);
 
 private:
-    static napi_value Fetch(napi_env env, napi_callback_info info);
+  static napi_value Fetch(napi_env env, napi_callback_info info);
 };
 } // namespace OHOS::NetStack::Fetch
 #endif /* COMMUNICATIONNETSTACK_FETCH_MODULE_H */

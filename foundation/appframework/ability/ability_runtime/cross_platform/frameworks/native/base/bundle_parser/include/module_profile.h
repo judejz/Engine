@@ -22,20 +22,21 @@
 namespace OHOS {
 namespace AppExecFwk {
 enum OverlayType : int32_t {
-    OVERLAY_INTERNAL_BUNDLE = 1,
-    OVERLAY_EXTERNAL_BUNDLE,
-    NON_OVERLAY_TYPE,
+  OVERLAY_INTERNAL_BUNDLE = 1,
+  OVERLAY_EXTERNAL_BUNDLE,
+  NON_OVERLAY_TYPE,
 };
 
 struct OverlayMsg {
-    OverlayType type = NON_OVERLAY_TYPE;
-    bool isAppPriorityExisted = false;
-    bool isModulePriorityExisted = false;
+  OverlayType type = NON_OVERLAY_TYPE;
+  bool isAppPriorityExisted = false;
+  bool isModulePriorityExisted = false;
 };
 
 class ModuleProfile {
 public:
-    ErrCode TransformTo(const std::vector<uint8_t>& buf, InnerBundleInfo& innerBundleInfo) const;
+  ErrCode TransformTo(const std::vector<uint8_t> &buf,
+                      InnerBundleInfo &innerBundleInfo) const;
 };
 } // namespace AppExecFwk
 } // namespace OHOS

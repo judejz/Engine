@@ -25,22 +25,23 @@ namespace OHOS::Ace::NG {
 class PipelineContext;
 
 class ACE_EXPORT XComponentLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(XComponentLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(XComponentLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    XComponentLayoutAlgorithm() = default;
+  XComponentLayoutAlgorithm() = default;
 
-    ~XComponentLayoutAlgorithm() override = default;
+  ~XComponentLayoutAlgorithm() override = default;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(XComponentLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(XComponentLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

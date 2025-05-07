@@ -15,8 +15,8 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_list_item_ffi.h"
 
-#include "cj_lambda.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
+#include "cj_lambda.h"
 #include "core/common/container.h"
 #include "core/components_ng/pattern/list/list_item_model.h"
 
@@ -24,59 +24,54 @@ using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 namespace {
-const std::vector<V2::StickyMode> STICKY_MODES = { V2::StickyMode::NONE, V2::StickyMode::NORMAL,
-    V2::StickyMode::OPACITY };
+const std::vector<V2::StickyMode> STICKY_MODES = {
+    V2::StickyMode::NONE, V2::StickyMode::NORMAL, V2::StickyMode::OPACITY};
 
-const std::vector<V2::SwipeEdgeEffect> SWIPE_EDGE_EFFECT = { V2::SwipeEdgeEffect::Spring, V2::SwipeEdgeEffect::None };
+const std::vector<V2::SwipeEdgeEffect> SWIPE_EDGE_EFFECT = {
+    V2::SwipeEdgeEffect::Spring, V2::SwipeEdgeEffect::None};
 } // namespace
 
 extern "C" {
-void FfiOHOSAceFrameworkListItemCreate()
-{
-    ListItemModel::GetInstance()->Create();
+void FfiOHOSAceFrameworkListItemCreate() {
+  ListItemModel::GetInstance()->Create();
 }
 
-void FfiOHOSAceFrameworkListItemSetBorderRaduis(double raduis, int32_t unit)
-{
-    Dimension value(raduis, static_cast<DimensionUnit>(unit));
+void FfiOHOSAceFrameworkListItemSetBorderRaduis(double raduis, int32_t unit) {
+  Dimension value(raduis, static_cast<DimensionUnit>(unit));
 
-    ListItemModel::GetInstance()->SetBorderRadius(value);
+  ListItemModel::GetInstance()->SetBorderRadius(value);
 }
 
-void FfiOHOSAceFrameworkListItemSetSticky(int32_t value)
-{
-    if (!Utils::CheckParamsValid(value, STICKY_MODES.size())) {
-        LOGE("invalid value for font style");
-        return;
-    }
-    ListItemModel::GetInstance()->SetSticky(STICKY_MODES[value]);
+void FfiOHOSAceFrameworkListItemSetSticky(int32_t value) {
+  if (!Utils::CheckParamsValid(value, STICKY_MODES.size())) {
+    LOGE("invalid value for font style");
+    return;
+  }
+  ListItemModel::GetInstance()->SetSticky(STICKY_MODES[value]);
 }
 
-void FfiOHOSAceFrameworkListItemSetEditable(bool flag)
-{
-    uint32_t value = flag ? V2::EditMode::DELETABLE : V2::EditMode::SHAM;
-    ListItemModel::GetInstance()->SetEditMode(value);
+void FfiOHOSAceFrameworkListItemSetEditable(bool flag) {
+  uint32_t value = flag ? V2::EditMode::DELETABLE : V2::EditMode::SHAM;
+  ListItemModel::GetInstance()->SetEditMode(value);
 }
 
-void FfiOHOSAceFrameworkListItemSetSelectable(bool flag)
-{
-    ListItemModel::GetInstance()->SetSelectable(flag);
+void FfiOHOSAceFrameworkListItemSetSelectable(bool flag) {
+  ListItemModel::GetInstance()->SetSelectable(flag);
 }
 
-void FfiOHOSAceFrameworkListItemSetOnSelect(void (*callback)(bool flag))
-{
-    ListItemModel::GetInstance()->SetSelectCallback(CJLambda::Create(callback));
+void FfiOHOSAceFrameworkListItemSetOnSelect(void (*callback)(bool flag)) {
+  ListItemModel::GetInstance()->SetSelectCallback(CJLambda::Create(callback));
 }
 
-void FfiOHOSAceFrameworkListItemSetSwipeAction(void (*startBuilder)(), void (*endBuilder)(),
-    void (*onIndexChange)(int32_t index), int32_t edgeEffect)
-{
-    if (!Utils::CheckParamsValid(edgeEffect, SWIPE_EDGE_EFFECT.size())) {
-        LOGE("invalid value for font swipeEdgeAction");
-        return;
-    }
-    ListItemModel::GetInstance()->SetSwiperAction(
-        CJLambda::Create(startBuilder), CJLambda::Create(endBuilder),
-        CJLambda::Create(onIndexChange), SWIPE_EDGE_EFFECT[edgeEffect]);
+void FfiOHOSAceFrameworkListItemSetSwipeAction(
+    void (*startBuilder)(), void (*endBuilder)(),
+    void (*onIndexChange)(int32_t index), int32_t edgeEffect) {
+  if (!Utils::CheckParamsValid(edgeEffect, SWIPE_EDGE_EFFECT.size())) {
+    LOGE("invalid value for font swipeEdgeAction");
+    return;
+  }
+  ListItemModel::GetInstance()->SetSwiperAction(
+      CJLambda::Create(startBuilder), CJLambda::Create(endBuilder),
+      CJLambda::Create(onIndexChange), SWIPE_EDGE_EFFECT[edgeEffect]);
 }
 }

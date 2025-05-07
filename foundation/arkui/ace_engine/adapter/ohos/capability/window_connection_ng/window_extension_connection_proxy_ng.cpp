@@ -19,8 +19,8 @@
 #include "base/memory/ace_type.h"
 
 namespace OHOS::Ace {
-RefPtr<WindowExtensionConnectionAdapterNG> WindowExtensionConnectionProxyNG::CreateAdapter()
-{
-    return AceType::MakeRefPtr<WindowExtensionConnectionAdapterOhosNG>();
+RefPtr<WindowExtensionConnectionAdapterNG>
+WindowExtensionConnectionProxyNG::CreateAdapter() {
+  return AceType::MakeRefPtr<WindowExtensionConnectionAdapterOhosNG>();
 }
 } // namespace OHOS::Ace

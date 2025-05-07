@@ -24,94 +24,98 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string, std::function<std::string(const SwitchComposedElement&)>> CREATE_JSON_MAP {
-    { "isOn", [](const SwitchComposedElement& inspector) { return inspector.GetChecked(); } },
-    { "selectedColor", [](const SwitchComposedElement& inspector) { return inspector.GetSelectedColor(); } },
-    { "switchPointColor", [](const SwitchComposedElement& inspector) { return inspector.GetPointColor(); } },
-    { "type", [](const SwitchComposedElement& inspector) { return inspector.GetToggleType(); } }
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const SwitchComposedElement &)>>
+    CREATE_JSON_MAP{{"isOn",
+                     [](const SwitchComposedElement &inspector) {
+                       return inspector.GetChecked();
+                     }},
+                    {"selectedColor",
+                     [](const SwitchComposedElement &inspector) {
+                       return inspector.GetSelectedColor();
+                     }},
+                    {"switchPointColor",
+                     [](const SwitchComposedElement &inspector) {
+                       return inspector.GetPointColor();
+                     }},
+                    {"type", [](const SwitchComposedElement &inspector) {
+                       return inspector.GetToggleType();
+                     }}};
 
 } // namespace
 
-void SwitchComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(std::string("isOn: ").append(GetChecked()));
-    DumpLog::GetInstance().AddDesc(std::string("SelectedColor: ").append(GetSelectedColor()));
-    DumpLog::GetInstance().AddDesc(std::string("switchPointColor: ").append(GetPointColor()));
-    DumpLog::GetInstance().AddDesc(std::string("type: ").append(GetToggleType()));
+void SwitchComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(std::string("isOn: ").append(GetChecked()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("SelectedColor: ").append(GetSelectedColor()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("switchPointColor: ").append(GetPointColor()));
+  DumpLog::GetInstance().AddDesc(std::string("type: ").append(GetToggleType()));
 }
 
-std::unique_ptr<JsonValue> SwitchComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+std::unique_ptr<JsonValue> SwitchComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
+}
+
+std::string SwitchComposedElement::GetChecked() const {
+  auto renderSwitch = GetRenderSwitch();
+  auto checked = renderSwitch ? renderSwitch->GetChecked() : false;
+  return ConvertBoolToString(checked);
+}
+
+std::string SwitchComposedElement::GetToggleType() const {
+  return std::string("ToggleType.Switch");
+}
+
+std::string SwitchComposedElement::GetSelectedColor() const {
+  auto renderSwitch = GetRenderSwitch();
+  if (renderSwitch) {
+    return renderSwitch->GetActiveColor().ColorToString();
+  }
+  return "";
+}
+
+std::string SwitchComposedElement::GetPointColor() const {
+  auto renderSwitch = GetRenderSwitch();
+  if (renderSwitch) {
+    return renderSwitch->GetPointColor().ColorToString();
+  }
+  return "";
+}
+
+std::string SwitchComposedElement::GetWidth() const {
+  auto renderSwitch = GetRenderSwitch();
+  if (renderSwitch) {
+    auto component = renderSwitch->GetSwitchComponent();
+    if (component) {
+      return component->GetWidth().ToString();
     }
-    return resultJson;
+  }
+  return "";
 }
 
-std::string SwitchComposedElement::GetChecked() const
-{
-    auto renderSwitch = GetRenderSwitch();
-    auto checked = renderSwitch ? renderSwitch->GetChecked() : false;
-    return ConvertBoolToString(checked);
-}
-
-std::string SwitchComposedElement::GetToggleType() const
-{
-    return std::string("ToggleType.Switch");
-}
-
-std::string SwitchComposedElement::GetSelectedColor() const
-{
-    auto renderSwitch = GetRenderSwitch();
-    if (renderSwitch) {
-        return renderSwitch->GetActiveColor().ColorToString();
+std::string SwitchComposedElement::GetHeight() const {
+  auto renderSwitch = GetRenderSwitch();
+  if (renderSwitch) {
+    auto component = renderSwitch->GetSwitchComponent();
+    if (component) {
+      return component->GetHeight().ToString();
     }
-    return "";
+  }
+  return "";
 }
 
-std::string SwitchComposedElement::GetPointColor() const
-{
-    auto renderSwitch = GetRenderSwitch();
-    if (renderSwitch) {
-        return renderSwitch->GetPointColor().ColorToString();
-    }
-    return "";
-}
-
-std::string SwitchComposedElement::GetWidth() const
-{
-    auto renderSwitch = GetRenderSwitch();
-    if (renderSwitch) {
-        auto component = renderSwitch->GetSwitchComponent();
-        if (component) {
-            return component->GetWidth().ToString();
-        }
-    }
-    return "";
-}
-
-std::string SwitchComposedElement::GetHeight() const
-{
-    auto renderSwitch = GetRenderSwitch();
-    if (renderSwitch) {
-        auto component = renderSwitch->GetSwitchComponent();
-        if (component) {
-            return component->GetHeight().ToString();
-        }
-    }
-    return "";
-}
-
-RefPtr<RenderSwitch> SwitchComposedElement::GetRenderSwitch() const
-{
-    auto node = GetInspectorNode(CheckableElement::TypeId());
-    if (node) {
-        return AceType::DynamicCast<RenderSwitch>(node);
-    }
-    return nullptr;
+RefPtr<RenderSwitch> SwitchComposedElement::GetRenderSwitch() const {
+  auto node = GetInspectorNode(CheckableElement::TypeId());
+  if (node) {
+    return AceType::DynamicCast<RenderSwitch>(node);
+  }
+  return nullptr;
 }
 
 } // namespace OHOS::Ace::V2

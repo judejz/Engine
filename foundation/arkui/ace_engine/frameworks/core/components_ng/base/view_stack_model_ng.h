@@ -28,106 +28,83 @@ namespace OHOS::Ace::NG {
 
 class ACE_EXPORT ViewStackModelNG : public ViewStackModel {
 public:
-    void Push(const RefPtr<AceType>& node, bool isCustomView) override
-    {
-        auto uiNode = AceType::DynamicCast<UINode>(node);
-        ViewStackProcessor::GetInstance()->Push(uiNode, isCustomView);
-    }
+  void Push(const RefPtr<AceType> &node, bool isCustomView) override {
+    auto uiNode = AceType::DynamicCast<UINode>(node);
+    ViewStackProcessor::GetInstance()->Push(uiNode, isCustomView);
+  }
 
-    void Pop() override
-    {
-        ViewStackProcessor::GetInstance()->Pop();
-    }
+  void Pop() override { ViewStackProcessor::GetInstance()->Pop(); }
 
-    void PopContainer() override
-    {
-        ViewStackProcessor::GetInstance()->PopContainer();
-    }
+  void PopContainer() override {
+    ViewStackProcessor::GetInstance()->PopContainer();
+  }
 
-    void PushKey(const std::string& key) override
-    {
-        ViewStackProcessor::GetInstance()->PushKey(key);
-    }
+  void PushKey(const std::string &key) override {
+    ViewStackProcessor::GetInstance()->PushKey(key);
+  }
 
-    void PopKey() override
-    {
-        ViewStackProcessor::GetInstance()->PopKey();
-    }
+  void PopKey() override { ViewStackProcessor::GetInstance()->PopKey(); }
 
-    void NewScope() override
-    {
-        scopeStack_ = std::make_unique<ScopedViewStackProcessor>();
-    }
+  void NewScope() override {
+    scopeStack_ = std::make_unique<ScopedViewStackProcessor>();
+  }
 
-    RefPtr<AceType> Finish() override
-    {
-        auto node = ViewStackProcessor::GetInstance()->Finish();
-        scopeStack_.reset();
-        return node;
-    }
+  RefPtr<AceType> Finish() override {
+    auto node = ViewStackProcessor::GetInstance()->Finish();
+    scopeStack_.reset();
+    return node;
+  }
 
-    std::string ProcessViewId(const std::string& viewId) override
-    {
-        return ViewStackProcessor::GetInstance()->ProcessViewId(viewId);
-    }
+  std::string ProcessViewId(const std::string &viewId) override {
+    return ViewStackProcessor::GetInstance()->ProcessViewId(viewId);
+  }
 
-    AnimationOption GetImplicitAnimationOption() override
-    {
-        return ViewStackProcessor::GetInstance()->GetImplicitAnimationOption();
-    }
+  AnimationOption GetImplicitAnimationOption() override {
+    return ViewStackProcessor::GetInstance()->GetImplicitAnimationOption();
+  }
 
-    void ClearVisualState() override
-    {
-        ViewStackProcessor::GetInstance()->ClearVisualState();
-    }
+  void ClearVisualState() override {
+    ViewStackProcessor::GetInstance()->ClearVisualState();
+  }
 
-    void SetVisualState(VisualState state) override
-    {
-        ViewStackProcessor::GetInstance()->SetVisualState(state);
-    }
+  void SetVisualState(VisualState state) override {
+    ViewStackProcessor::GetInstance()->SetVisualState(state);
+  }
 
-    void StartGetAccessRecordingFor(int32_t elmtId) override
-    {
-        ViewStackProcessor::GetInstance()->StartGetAccessRecordingFor(elmtId);
-    }
+  void StartGetAccessRecordingFor(int32_t elmtId) override {
+    ViewStackProcessor::GetInstance()->StartGetAccessRecordingFor(elmtId);
+  }
 
-    int32_t GetElmtIdToAccountFor() override
-    {
-        return ViewStackProcessor::GetInstance()->GetNodeIdToAccountFor();
-    }
+  int32_t GetElmtIdToAccountFor() override {
+    return ViewStackProcessor::GetInstance()->GetNodeIdToAccountFor();
+  }
 
-    void SetElmtIdToAccountFor(int32_t elmtId) override
-    {
-        ViewStackProcessor::GetInstance()->SetNodeIdToAccountFor(elmtId);
-    }
+  void SetElmtIdToAccountFor(int32_t elmtId) override {
+    ViewStackProcessor::GetInstance()->SetNodeIdToAccountFor(elmtId);
+  }
 
-    void StopGetAccessRecording() override
-    {
-        ViewStackProcessor::GetInstance()->StopGetAccessRecording();
-    }
+  void StopGetAccessRecording() override {
+    ViewStackProcessor::GetInstance()->StopGetAccessRecording();
+  }
 
-    void ImplicitPopBeforeContinue() override
-    {
-        ViewStackProcessor::GetInstance()->ImplicitPopBeforeContinue();
-    }
+  void ImplicitPopBeforeContinue() override {
+    ViewStackProcessor::GetInstance()->ImplicitPopBeforeContinue();
+  }
 
-    void GetAndPushFrameNode(const std::string& tag, int32_t elmtId) override
-    {
-        ViewStackProcessor::GetInstance()->GetAndPushFrameNode(tag, elmtId);
-    }
+  void GetAndPushFrameNode(const std::string &tag, int32_t elmtId) override {
+    ViewStackProcessor::GetInstance()->GetAndPushFrameNode(tag, elmtId);
+  }
 
-    bool CheckTopNodeFirstBuilding() const override
-    {
-        return ViewStackProcessor::GetInstance()->CheckTopNodeFirstBuilding();
-    }
+  bool CheckTopNodeFirstBuilding() const override {
+    return ViewStackProcessor::GetInstance()->CheckTopNodeFirstBuilding();
+  }
 
-    bool IsEmptyStack() const override
-    {
-        return ViewStackProcessor::GetInstance()->IsEmpty();
-    }
+  bool IsEmptyStack() const override {
+    return ViewStackProcessor::GetInstance()->IsEmpty();
+  }
 
 private:
-    std::unique_ptr<ScopedViewStackProcessor> scopeStack_;
+  std::unique_ptr<ScopedViewStackProcessor> scopeStack_;
 };
 
 } // namespace OHOS::Ace::NG

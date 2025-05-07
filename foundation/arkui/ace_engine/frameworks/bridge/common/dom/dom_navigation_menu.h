@@ -23,32 +23,29 @@
 namespace OHOS::Ace::Framework {
 
 class DOMNavigationMenu final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMNavigationMenu, DOMNode);
+  DECLARE_ACE_TYPE(DOMNavigationMenu, DOMNode);
 
 public:
-    DOMNavigationMenu(NodeId nodeId, const std::string& nodeName);
-    ~DOMNavigationMenu() override = default;
+  DOMNavigationMenu(NodeId nodeId, const std::string &nodeName);
+  ~DOMNavigationMenu() override = default;
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
-    void ResetInitializedStyle() override;
+  void ResetInitializedStyle() override;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return menuChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override { return menuChild_; }
 
 protected:
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
-    void OnMounted(const RefPtr<DOMNode>& parentNode) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
+  void OnMounted(const RefPtr<DOMNode> &parentNode) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
 
 private:
-    void UpdateNavigationBar();
+  void UpdateNavigationBar();
 
-    RefPtr<MenuComponent> menuChild_;
-    RefPtr<NavigationBarComponent> navigationBar_;
+  RefPtr<MenuComponent> menuChild_;
+  RefPtr<NavigationBarComponent> navigationBar_;
 };
 
 } // namespace OHOS::Ace::Framework

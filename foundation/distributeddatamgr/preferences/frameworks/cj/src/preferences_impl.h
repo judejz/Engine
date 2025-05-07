@@ -17,75 +17,83 @@
 
 #include <string>
 
+#include "ability_context.h"
+#include "ffi_remote_data.h"
 #include "preferences.h"
 #include "preferences_interface.h"
-#include "ffi_remote_data.h"
-#include "ability_context.h"
 #include "preferences_observer.h"
 
 namespace OHOS {
 namespace Preferences {
 using RegisterMode = NativePreferences::PreferencesObserver::RegisterMode;
 
-class CJPreferencesObserver : public OHOS::NativePreferences::PreferencesObserver {
+class CJPreferencesObserver
+    : public OHOS::NativePreferences::PreferencesObserver {
 public:
-    CJPreferencesObserver(std::function<void(std::string)> *callback,
-        const std::function<void(std::string)>& callbackRef);
-    void OnChange(const std::string &key) override;
-    std::function<void(std::string)> *m_callback;
-    std::function<void(std::string)> m_callbackRef;
+  CJPreferencesObserver(std::function<void(std::string)> *callback,
+                        const std::function<void(std::string)> &callbackRef);
+  void OnChange(const std::string &key) override;
+  std::function<void(std::string)> *m_callback;
+  std::function<void(std::string)> m_callbackRef;
 };
 
 class PreferencesImpl : public OHOS::FFI::FFIData {
 public:
-    explicit PreferencesImpl(OHOS::AbilityRuntime::Context* context,
-        const std::string& name, const std::string& dataGroupId, int32_t* errCode);
+  explicit PreferencesImpl(OHOS::AbilityRuntime::Context *context,
+                           const std::string &name,
+                           const std::string &dataGroupId, int32_t *errCode);
 
-    static int32_t DeletePreferences(OHOS::AbilityRuntime::Context* context, const std::string &name,
-        const std::string &dataGroupId);
-    
-    static int32_t RemovePreferencesFromCache(OHOS::AbilityRuntime::Context* context, const std::string &name,
-        const std::string &dataGroupId);
+  static int32_t DeletePreferences(OHOS::AbilityRuntime::Context *context,
+                                   const std::string &name,
+                                   const std::string &dataGroupId);
 
-    int32_t Delete(const std::string &key);
+  static int32_t
+  RemovePreferencesFromCache(OHOS::AbilityRuntime::Context *context,
+                             const std::string &name,
+                             const std::string &dataGroupId);
 
-    bool HasKey(const std::string &key);
+  int32_t Delete(const std::string &key);
 
-    bool HasRegisteredObserver(std::function<void(std::string)> *callback, RegisterMode mode);
+  bool HasKey(const std::string &key);
 
-    int32_t RegisterObserver(const std::string &mode, std::function<void(std::string)> *callback,
-        const std::function<void(std::string)>& callbackRef);
+  bool HasRegisteredObserver(std::function<void(std::string)> *callback,
+                             RegisterMode mode);
 
-    int32_t UnRegisterObserver(const std::string &mode, std::function<void(std::string)> *callback);
+  int32_t RegisterObserver(const std::string &mode,
+                           std::function<void(std::string)> *callback,
+                           const std::function<void(std::string)> &callbackRef);
 
-    int32_t UnRegisteredAllObservers(const std::string &mode);
+  int32_t UnRegisterObserver(const std::string &mode,
+                             std::function<void(std::string)> *callback);
 
-    RegisterMode ConvertToRegisterMode(const std::string &mode);
+  int32_t UnRegisteredAllObservers(const std::string &mode);
 
-    ValueType Get(const std::string &key, const ValueType &defValue);
+  RegisterMode ConvertToRegisterMode(const std::string &mode);
 
-    int32_t Put(const std::string &key, const ValueType &value);
+  ValueType Get(const std::string &key, const ValueType &defValue);
 
-    ValueTypes GetAll();
+  int32_t Put(const std::string &key, const ValueType &value);
 
-    void Flush();
+  ValueTypes GetAll();
 
-    void Clear();
+  void Flush();
 
-    OHOS::FFI::RuntimeType* GetRuntimeType() override;
+  void Clear();
+
+  OHOS::FFI::RuntimeType *GetRuntimeType() override;
 
 private:
-    friend class OHOS::FFI::TypeBase;
-    friend class OHOS::FFI::RuntimeType;
-    static OHOS::FFI::RuntimeType* GetClassType();
-    static constexpr char strChange[] = "change";
-    static constexpr char strMultiProcessChange[] = "multiProcessChange";
-    std::shared_ptr<NativePreferences::Preferences> preferences;
-    std::mutex listMutex_ {};
-    std::list<std::shared_ptr<CJPreferencesObserver>> localObservers_;
-    std::list<std::shared_ptr<CJPreferencesObserver>> multiProcessObservers_;
+  friend class OHOS::FFI::TypeBase;
+  friend class OHOS::FFI::RuntimeType;
+  static OHOS::FFI::RuntimeType *GetClassType();
+  static constexpr char strChange[] = "change";
+  static constexpr char strMultiProcessChange[] = "multiProcessChange";
+  std::shared_ptr<NativePreferences::Preferences> preferences;
+  std::mutex listMutex_{};
+  std::list<std::shared_ptr<CJPreferencesObserver>> localObservers_;
+  std::list<std::shared_ptr<CJPreferencesObserver>> multiProcessObservers_;
 };
-}
-} // namespace OHOS::Preferences
+} // namespace Preferences
+} // namespace OHOS
 
 #endif // PREFERENCES_IMPL_h

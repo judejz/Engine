@@ -24,83 +24,77 @@
 
 namespace OHOS::Ace::Framework {
 
-void GaugeModelImpl::Create(float values, float min, float max)
-{
-    auto progressChild = AceType::MakeRefPtr<ProgressComponent>(min, values, min, max, ProgressType::GAUGE);
-    progressChild->SetIndicatorFlag(true);
-    progressChild->SetInspectorTag("Gauge");
-    ViewStackProcessor::GetInstance()->ClaimElementId(progressChild);
-    ViewStackProcessor::GetInstance()->Push(progressChild);
-    RefPtr<ProgressTheme> progressTheme = JSGauge::GetTheme<ProgressTheme>();
-    progressChild->InitStyle(progressTheme);
+void GaugeModelImpl::Create(float values, float min, float max) {
+  auto progressChild = AceType::MakeRefPtr<ProgressComponent>(
+      min, values, min, max, ProgressType::GAUGE);
+  progressChild->SetIndicatorFlag(true);
+  progressChild->SetInspectorTag("Gauge");
+  ViewStackProcessor::GetInstance()->ClaimElementId(progressChild);
+  ViewStackProcessor::GetInstance()->Push(progressChild);
+  RefPtr<ProgressTheme> progressTheme = JSGauge::GetTheme<ProgressTheme>();
+  progressChild->InitStyle(progressTheme);
 }
 
-void GaugeModelImpl::SetValue(float value)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto gaugeComponent = AceType::DynamicCast<ProgressComponent>(component);
-    if (!gaugeComponent) {
-        return;
-    }
-    gaugeComponent->SetValue(value);
+void GaugeModelImpl::SetValue(float value) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto gaugeComponent = AceType::DynamicCast<ProgressComponent>(component);
+  if (!gaugeComponent) {
+    return;
+  }
+  gaugeComponent->SetValue(value);
 }
 
-void GaugeModelImpl::SetStartAngle(float startAngle)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto gaugeComponent = AceType::DynamicCast<ProgressComponent>(component);
-    if (!gaugeComponent) {
-        return;
-    }
-    gaugeComponent->GetTrack()->GetTrackInfo()->SetStartDegree(startAngle);
+void GaugeModelImpl::SetStartAngle(float startAngle) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto gaugeComponent = AceType::DynamicCast<ProgressComponent>(component);
+  if (!gaugeComponent) {
+    return;
+  }
+  gaugeComponent->GetTrack()->GetTrackInfo()->SetStartDegree(startAngle);
 }
 
-void GaugeModelImpl::SetEndAngle(float endAngle)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto gaugeComponent = AceType::DynamicCast<ProgressComponent>(component);
-    if (!gaugeComponent) {
-        return;
-    }
-    gaugeComponent->GetTrack()->GetTrackInfo()->SetSweepDegree(endAngle);
+void GaugeModelImpl::SetEndAngle(float endAngle) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto gaugeComponent = AceType::DynamicCast<ProgressComponent>(component);
+  if (!gaugeComponent) {
+    return;
+  }
+  gaugeComponent->GetTrack()->GetTrackInfo()->SetSweepDegree(endAngle);
 }
 
-void GaugeModelImpl::SetColors(const std::vector<Color>& colors, const std::vector<float>& values)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    std::vector<double> values_old;
-    for (size_t i = 0; i < values.size(); ++i) {
-        values_old.push_back(values[i]);
-    }
-    auto gaugeComponent = AceType::DynamicCast<ProgressComponent>(component);
-    if (!gaugeComponent) {
-        return;
-    }
-    gaugeComponent->SetSectionsStyle(colors, values_old);
+void GaugeModelImpl::SetColors(const std::vector<Color> &colors,
+                               const std::vector<float> &values) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  std::vector<double> values_old;
+  for (size_t i = 0; i < values.size(); ++i) {
+    values_old.push_back(values[i]);
+  }
+  auto gaugeComponent = AceType::DynamicCast<ProgressComponent>(component);
+  if (!gaugeComponent) {
+    return;
+  }
+  gaugeComponent->SetSectionsStyle(colors, values_old);
 }
 
-void GaugeModelImpl::SetStrokeWidth(const Dimension& strokeWidth)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto gaugeComponent = AceType::DynamicCast<ProgressComponent>(component);
-    if (!gaugeComponent) {
-        return;
-    }
-    gaugeComponent->SetTrackThickness(strokeWidth);
+void GaugeModelImpl::SetStrokeWidth(const Dimension &strokeWidth) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto gaugeComponent = AceType::DynamicCast<ProgressComponent>(component);
+  if (!gaugeComponent) {
+    return;
+  }
+  gaugeComponent->SetTrackThickness(strokeWidth);
 }
 
-void GaugeModelImpl::SetLabelMarkedText(const std::string labelTextString)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto gaugeComponent = AceType::DynamicCast<ProgressComponent>(component);
-    gaugeComponent->SetLabelMarkedText(labelTextString);
+void GaugeModelImpl::SetLabelMarkedText(const std::string labelTextString) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto gaugeComponent = AceType::DynamicCast<ProgressComponent>(component);
+  gaugeComponent->SetLabelMarkedText(labelTextString);
 }
 
-void GaugeModelImpl::SetMarkedTextColor(const Color& color)
-{
-    auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto gaugeComponent = AceType::DynamicCast<ProgressComponent>(component);
-    gaugeComponent->SetMarkedTextColor(color);
+void GaugeModelImpl::SetMarkedTextColor(const Color &color) {
+  auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto gaugeComponent = AceType::DynamicCast<ProgressComponent>(component);
+  gaugeComponent->SetMarkedTextColor(color);
 }
 
 } // namespace OHOS::Ace::Framework

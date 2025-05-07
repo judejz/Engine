@@ -15,8 +15,8 @@
 #ifndef FOUNDATION_ACE_TEST_UNITTEST_CORE_PATTERN_RICH_EDITOR_DRAG_TEST_NG_H
 #define FOUNDATION_ACE_TEST_UNITTEST_CORE_PATTERN_RICH_EDITOR_DRAG_TEST_NG_H
 
-#include "gtest/gtest.h"
 #include "test/unittest/core/pattern/test_ng.h"
+#include "gtest/gtest.h"
 
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
@@ -28,19 +28,19 @@
 namespace OHOS::Ace::NG {
 class RichEditorDragTestNG : public TestNG {
 public:
-    using Callback = std::function<void (RichEditorModelNG& model)>;
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
-    void SetUp() override;
-    void TearDown() override;
-    void CreateRichEditor(Callback&& callback, uint32_t childSpanNum = 0);
-    void CreateDragNodeWithImageSpan(uint32_t childSpanNum);
-    void AddImageSpan();
-    void ClearSpan();
-    RefPtr<FrameNode> frameNode_;
-    RefPtr<RichEditorPattern> pattern_;
-    RefPtr<FrameNode> dragNode_;
-    RefPtr<RichEditorDragPattern> dragPattern_;
+  using Callback = std::function<void(RichEditorModelNG &model)>;
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+  void SetUp() override;
+  void TearDown() override;
+  void CreateRichEditor(Callback &&callback, uint32_t childSpanNum = 0);
+  void CreateDragNodeWithImageSpan(uint32_t childSpanNum);
+  void AddImageSpan();
+  void ClearSpan();
+  RefPtr<FrameNode> frameNode_;
+  RefPtr<RichEditorPattern> pattern_;
+  RefPtr<FrameNode> dragNode_;
+  RefPtr<RichEditorDragPattern> dragPattern_;
 };
 } // namespace OHOS::Ace::NG
 #endif

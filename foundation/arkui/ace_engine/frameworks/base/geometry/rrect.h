@@ -26,131 +26,108 @@
 namespace OHOS::Ace {
 
 struct Corner {
-    Radius topLeftRadius;
-    Radius topRightRadius;
-    Radius bottomRightRadius;
-    Radius bottomLeftRadius;
+  Radius topLeftRadius;
+  Radius topRightRadius;
+  Radius bottomRightRadius;
+  Radius bottomLeftRadius;
 };
 
 class RRect final {
 public:
-    RRect() = default;
-    ~RRect() = default;
+  RRect() = default;
+  ~RRect() = default;
 
-    explicit RRect(const Rect& rect) : rect_(rect) {}
-    RRect(double x, double y, double width, double height)
-    {
-        rect_.SetRect(x, y, width, height);
-    }
+  explicit RRect(const Rect &rect) : rect_(rect) {}
+  RRect(double x, double y, double width, double height) {
+    rect_.SetRect(x, y, width, height);
+  }
 
-    static RRect MakeRect(const Rect& rect)
-    {
-        RRect rrect;
-        rrect.SetRect(rect);
-        return rrect;
-    }
+  static RRect MakeRect(const Rect &rect) {
+    RRect rrect;
+    rrect.SetRect(rect);
+    return rrect;
+  }
 
-    static RRect MakeRRect(const Rect& rect, const Radius& radius)
-    {
-        RRect rrect;
-        rrect.SetRectWithSimpleRadius(rect, radius.GetX().Value(), radius.GetY().Value());
-        return rrect;
-    }
+  static RRect MakeRRect(const Rect &rect, const Radius &radius) {
+    RRect rrect;
+    rrect.SetRectWithSimpleRadius(rect, radius.GetX().Value(),
+                                  radius.GetY().Value());
+    return rrect;
+  }
 
-    static RRect MakeRRect(const Rect& rect, double x, double y)
-    {
-        RRect rrect;
-        rrect.SetRectWithSimpleRadius(rect, x, y);
-        return rrect;
-    }
+  static RRect MakeRRect(const Rect &rect, double x, double y) {
+    RRect rrect;
+    rrect.SetRectWithSimpleRadius(rect, x, y);
+    return rrect;
+  }
 
-    static RRect MakeOval(const Rect& rect)
-    {
-        RRect rrect;
-        rrect.SetOval(rect);
-        return rrect;
-    }
+  static RRect MakeOval(const Rect &rect) {
+    RRect rrect;
+    rrect.SetOval(rect);
+    return rrect;
+  }
 
-    const Rect& GetRect() const
-    {
-        return rect_;
-    }
+  const Rect &GetRect() const { return rect_; }
 
-    const Corner& GetCorner() const
-    {
-        return corner_;
-    }
+  const Corner &GetCorner() const { return corner_; }
 
-    void SetRect(const Rect& rect)
-    {
-        rect_ = rect;
-    }
+  void SetRect(const Rect &rect) { rect_ = rect; }
 
-    void SetCorner(const Corner& corner)
-    {
-        corner_ = corner;
-    }
+  void SetCorner(const Corner &corner) { corner_ = corner; }
 
-    void SetRectWithSimpleRadius(const Rect& rect, double xRadius, double yRadius)
-    {
-        rect_ = rect;
-        if (xRadius <= 0 || yRadius <= 0) {
-            return;
-        }
-        if (rect_.Width() < (xRadius + xRadius) || rect.Height() < (yRadius + yRadius)) {
-            double scale = std::min(rect.Width() / (xRadius + xRadius), rect.Height() / (yRadius + yRadius));
-            xRadius *= scale;
-            yRadius *= scale;
-        }
-        auto radius = Radius(xRadius, yRadius);
-        corner_ = { radius, radius, radius, radius };
+  void SetRectWithSimpleRadius(const Rect &rect, double xRadius,
+                               double yRadius) {
+    rect_ = rect;
+    if (xRadius <= 0 || yRadius <= 0) {
+      return;
     }
+    if (rect_.Width() < (xRadius + xRadius) ||
+        rect.Height() < (yRadius + yRadius)) {
+      double scale = std::min(rect.Width() / (xRadius + xRadius),
+                              rect.Height() / (yRadius + yRadius));
+      xRadius *= scale;
+      yRadius *= scale;
+    }
+    auto radius = Radius(xRadius, yRadius);
+    corner_ = {radius, radius, radius, radius};
+  }
 
-    void ApplyScaleAndRound(float scale)
-    {
-        rect_.ApplyScaleAndRound(Size(scale, scale));
-        corner_.topLeftRadius.ApplyScaleAndRound(scale);
-        corner_.topRightRadius.ApplyScaleAndRound(scale);
-        corner_.bottomRightRadius.ApplyScaleAndRound(scale);
-        corner_.bottomLeftRadius.ApplyScaleAndRound(scale);
-    }
+  void ApplyScaleAndRound(float scale) {
+    rect_.ApplyScaleAndRound(Size(scale, scale));
+    corner_.topLeftRadius.ApplyScaleAndRound(scale);
+    corner_.topRightRadius.ApplyScaleAndRound(scale);
+    corner_.bottomRightRadius.ApplyScaleAndRound(scale);
+    corner_.bottomLeftRadius.ApplyScaleAndRound(scale);
+  }
 
-    void SetOval(const Rect& rect)
-    {
-        rect_ = rect;
-        double xRadius = rect.Width() / 2;
-        double yRadius = rect.Height() / 2;
-        auto radius = Radius(xRadius, yRadius);
-        corner_ = { radius, radius, radius, radius };
-    }
+  void SetOval(const Rect &rect) {
+    rect_ = rect;
+    double xRadius = rect.Width() / 2;
+    double yRadius = rect.Height() / 2;
+    auto radius = Radius(xRadius, yRadius);
+    corner_ = {radius, radius, radius, radius};
+  }
 
-    double Width() const
-    {
-        return rect_.Width();
-    }
+  double Width() const { return rect_.Width(); }
 
-    double Height() const
-    {
-        return rect_.Height();
-    }
+  double Height() const { return rect_.Height(); }
 
-    bool operator==(const RRect& rrect) const
-    {
-        return rrect.GetCorner().bottomLeftRadius == corner_.bottomLeftRadius &&
-               rrect.GetCorner().bottomRightRadius == corner_.bottomRightRadius &&
-               rrect.GetCorner().topLeftRadius == corner_.topLeftRadius &&
-               rrect.GetCorner().topRightRadius == corner_.topRightRadius && rrect.GetRect() == rect_;
-    }
+  bool operator==(const RRect &rrect) const {
+    return rrect.GetCorner().bottomLeftRadius == corner_.bottomLeftRadius &&
+           rrect.GetCorner().bottomRightRadius == corner_.bottomRightRadius &&
+           rrect.GetCorner().topLeftRadius == corner_.topLeftRadius &&
+           rrect.GetCorner().topRightRadius == corner_.topRightRadius &&
+           rrect.GetRect() == rect_;
+  }
 
-    RRect& operator+=(const Offset& offset)
-    {
-        rect_ += offset;
-        return *this;
-    }
+  RRect &operator+=(const Offset &offset) {
+    rect_ += offset;
+    return *this;
+  }
 
 private:
-    Corner corner_ { { 0.0, 0.0 }, { 0.0, 0.0 }, { 0.0, 0.0 }, { 0.0, 0.0 } };
-    Rect rect_;
+  Corner corner_{{0.0, 0.0}, {0.0, 0.0}, {0.0, 0.0}, {0.0, 0.0}};
+  Rect rect_;
 };
 
 } // namespace OHOS::Ace

@@ -22,22 +22,21 @@
 namespace OHOS::Ace {
 
 class SvgStop : public SvgNode {
-    DECLARE_ACE_TYPE(SvgStop, SvgNode);
+  DECLARE_ACE_TYPE(SvgStop, SvgNode);
 
 public:
-    SvgStop();
-    ~SvgStop() override = default;
+  SvgStop();
+  ~SvgStop() override = default;
 
-    static RefPtr<SvgNode> Create();
-    void SetAttr(const std::string& name, const std::string& value) override;
+  static RefPtr<SvgNode> Create();
+  void SetAttr(const std::string &name, const std::string &value) override;
 
-    const GradientColor& GetGradientColor() const
-    {
-        return component_->GetGradientColor();
-    }
+  const GradientColor &GetGradientColor() const {
+    return component_->GetGradientColor();
+  }
 
 private:
-    RefPtr<SvgStopComponent> component_;
+  RefPtr<SvgStopComponent> component_;
 };
 
 } // namespace OHOS::Ace

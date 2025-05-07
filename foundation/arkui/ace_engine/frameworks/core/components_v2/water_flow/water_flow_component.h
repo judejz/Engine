@@ -25,124 +25,87 @@
 
 namespace OHOS::Ace::V2 {
 class ACE_EXPORT WaterFlowComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(WaterFlowComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(WaterFlowComponent, ComponentGroup);
 
 public:
-    explicit WaterFlowComponent(const std::list<RefPtr<Component>>& children) : ComponentGroup(children) {}
+  explicit WaterFlowComponent(const std::list<RefPtr<Component>> &children)
+      : ComponentGroup(children) {}
 
-    ~WaterFlowComponent() override = default;
+  ~WaterFlowComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void SetColumnsGap(const Dimension& columnsGap);
-    void SetRowsGap(const Dimension& rowsGap);
-    void SetLayoutDirection(FlexDirection direction);
-    void SetController(const RefPtr<V2::WaterFlowPositionController>& controller);
-    void SetScrollBarProxy(const RefPtr<ScrollBarProxy>& scrollBarProxy);
-    void SetScrolledEvent(const EventMarker& event);
-    void SetScrollBarDisplayMode(DisplayMode displayMode);
-    void SetScrollBarColor(const std::string& color);
-    void SetScrollBarWidth(const std::string& width);
-    void SetColumnsArgs(const std::string& columnsArgs);
-    void SetRowsArgs(const std::string& rowsArgs);
-    void SetMinWidth(const Dimension& minWidth);
-    void SetMinHeight(const Dimension& minHeight);
-    void SetMaxWidth(const Dimension& maxWidth);
-    void SetMaxHeight(const Dimension& maxHeight);
-    void SetFooterComponent(RefPtr<Component> component);
+  void SetColumnsGap(const Dimension &columnsGap);
+  void SetRowsGap(const Dimension &rowsGap);
+  void SetLayoutDirection(FlexDirection direction);
+  void SetController(const RefPtr<V2::WaterFlowPositionController> &controller);
+  void SetScrollBarProxy(const RefPtr<ScrollBarProxy> &scrollBarProxy);
+  void SetScrolledEvent(const EventMarker &event);
+  void SetScrollBarDisplayMode(DisplayMode displayMode);
+  void SetScrollBarColor(const std::string &color);
+  void SetScrollBarWidth(const std::string &width);
+  void SetColumnsArgs(const std::string &columnsArgs);
+  void SetRowsArgs(const std::string &rowsArgs);
+  void SetMinWidth(const Dimension &minWidth);
+  void SetMinHeight(const Dimension &minHeight);
+  void SetMaxWidth(const Dimension &maxWidth);
+  void SetMaxHeight(const Dimension &maxHeight);
+  void SetFooterComponent(RefPtr<Component> component);
 
-    const Dimension& GetColumnsGap() const
-    {
-        return columnsGap_;
-    }
+  const Dimension &GetColumnsGap() const { return columnsGap_; }
 
-    const Dimension& GetRowsGap() const
-    {
-        return rowsGap_;
-    }
+  const Dimension &GetRowsGap() const { return rowsGap_; }
 
-    FlexDirection GetDirection() const
-    {
-        return direction_;
-    }
+  FlexDirection GetDirection() const { return direction_; }
 
-    const RefPtr<V2::WaterFlowPositionController>& GetController() const
-    {
-        return controller_;
-    }
+  const RefPtr<V2::WaterFlowPositionController> &GetController() const {
+    return controller_;
+  }
 
-    const RefPtr<ScrollBarProxy>& GetScrollBarProxy() const
-    {
-        return scrollBarProxy_;
-    }
+  const RefPtr<ScrollBarProxy> &GetScrollBarProxy() const {
+    return scrollBarProxy_;
+  }
 
-    const EventMarker& GetScrolledEvent() const
-    {
-        return scrolledEvent_;
-    }
+  const EventMarker &GetScrolledEvent() const { return scrolledEvent_; }
 
-    DisplayMode GetScrollBarDisplayMode()
-    {
-        return displayMode_;
-    }
+  DisplayMode GetScrollBarDisplayMode() { return displayMode_; }
 
-    const std::string& GetColumnsArgs() const
-    {
-        return columnsArgs_;
-    }
+  const std::string &GetColumnsArgs() const { return columnsArgs_; }
 
-    const std::string& GetRowsArgs() const
-    {
-        return rowsArgs_;
-    }
+  const std::string &GetRowsArgs() const { return rowsArgs_; }
 
-    const Dimension& GetMinWidth() const
-    {
-        return minWidth_;
-    }
+  const Dimension &GetMinWidth() const { return minWidth_; }
 
-    const Dimension& GetMinHeight() const
-    {
-        return minHeight_;
-    }
+  const Dimension &GetMinHeight() const { return minHeight_; }
 
-    const Dimension& GetMaxWidth() const
-    {
-        return maxWidth_;
-    }
+  const Dimension &GetMaxWidth() const { return maxWidth_; }
 
-    const Dimension& GetMaxHeight() const
-    {
-        return maxHeight_;
-    }
+  const Dimension &GetMaxHeight() const { return maxHeight_; }
 
-    RefPtr<Component> GetFooterComponent() const
-    {
-        return footerComponent_;
-    }
+  RefPtr<Component> GetFooterComponent() const { return footerComponent_; }
 
-    ACE_DEFINE_COMPONENT_EVENT(OnReachStart, void());
-    ACE_DEFINE_COMPONENT_EVENT(OnReachEnd, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnReachStart, void());
+  ACE_DEFINE_COMPONENT_EVENT(OnReachEnd, void());
 
 private:
-    Dimension columnsGap_ = 0.0_px;
-    Dimension rowsGap_ = 0.0_px;
-    FlexDirection direction_ = FlexDirection::COLUMN;
-    std::string columnsArgs_;
-    std::string rowsArgs_;
-    Dimension minWidth_ = 0.0_px;
-    Dimension minHeight_ = 0.0_px;
-    Dimension maxWidth_ = 0.0_px;
-    Dimension maxHeight_ = 0.0_px;
+  Dimension columnsGap_ = 0.0_px;
+  Dimension rowsGap_ = 0.0_px;
+  FlexDirection direction_ = FlexDirection::COLUMN;
+  std::string columnsArgs_;
+  std::string rowsArgs_;
+  Dimension minWidth_ = 0.0_px;
+  Dimension minHeight_ = 0.0_px;
+  Dimension maxWidth_ = 0.0_px;
+  Dimension maxHeight_ = 0.0_px;
 
-    // scroll bar attribute
-    DisplayMode displayMode_ = DisplayMode::ON;
-    RefPtr<V2::WaterFlowPositionController> controller_;
-    RefPtr<ScrollBarProxy> scrollBarProxy_;
-    EventMarker scrolledEvent_;
-    RefPtr<Component> footerComponent_;
-    ACE_DISALLOW_COPY_AND_MOVE(WaterFlowComponent);
+  // scroll bar attribute
+  DisplayMode displayMode_ = DisplayMode::ON;
+  RefPtr<V2::WaterFlowPositionController> controller_;
+  RefPtr<ScrollBarProxy> scrollBarProxy_;
+  EventMarker scrolledEvent_;
+  RefPtr<Component> footerComponent_;
+  ACE_DISALLOW_COPY_AND_MOVE(WaterFlowComponent);
 };
 } // namespace OHOS::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_WATER_FLOW_WATER_FLOW_COMPONENT_H

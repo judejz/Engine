@@ -22,103 +22,106 @@
 namespace OHOS {
 namespace Rosen {
 constexpr int MAX_EMIT_RATE = 5000;
-RSRenderParticleEmitter::RSRenderParticleEmitter(std::shared_ptr<ParticleRenderParams> particleParams)
-    : particleParams_(particleParams)
-{}
+RSRenderParticleEmitter::RSRenderParticleEmitter(
+    std::shared_ptr<ParticleRenderParams> particleParams)
+    : particleParams_(particleParams) {}
 
-void RSRenderParticleEmitter::PreEmit()
-{
-    if (particleParams_ == nullptr) {
-        emitFinish_ = true;
-        return;
+void RSRenderParticleEmitter::PreEmit() {
+  if (particleParams_ == nullptr) {
+    emitFinish_ = true;
+    return;
+  }
+  auto particleType = particleParams_->GetParticleType();
+  auto opacityUpdater = particleParams_->GetOpacityUpdator();
+  auto scaleUpdater = particleParams_->GetScaleUpdator();
+  if (opacityUpdater == ParticleUpdator::NONE &&
+      particleParams_->GetOpacityEndValue() <= 0.f) {
+    emitFinish_ = true;
+    return;
+  } else if (opacityUpdater == ParticleUpdator::RANDOM &&
+             particleParams_->GetOpacityEndValue() <= 0.f &&
+             particleParams_->GetOpacityRandomEnd() <= 0.f) {
+    emitFinish_ = true;
+    return;
+  }
+  if (scaleUpdater == ParticleUpdator::NONE &&
+      particleParams_->GetScaleEndValue() <= 0.f) {
+    emitFinish_ = true;
+    return;
+  } else if (scaleUpdater == ParticleUpdator::RANDOM &&
+             particleParams_->GetScaleEndValue() <= 0.f &&
+             particleParams_->GetScaleRandomEnd() <= 0.f) {
+    emitFinish_ = true;
+    return;
+  }
+  if (particleType == ParticleType::IMAGES) {
+    auto particleImage = particleParams_->GetParticleImage();
+    auto imageSize = particleParams_->GetImageSize();
+    if (particleImage == nullptr ||
+        (imageSize.x_ <= 0.f || imageSize.y_ <= 0.f)) {
+      emitFinish_ = true;
+      return;
     }
-    auto particleType = particleParams_->GetParticleType();
-    auto opacityUpdater = particleParams_->GetOpacityUpdator();
-    auto scaleUpdater = particleParams_->GetScaleUpdator();
-    if (opacityUpdater == ParticleUpdator::NONE && particleParams_->GetOpacityEndValue() <= 0.f) {
-        emitFinish_ = true;
-        return;
-    } else if (opacityUpdater == ParticleUpdator::RANDOM && particleParams_->GetOpacityEndValue() <= 0.f &&
-               particleParams_->GetOpacityRandomEnd() <= 0.f) {
-        emitFinish_ = true;
-        return;
+  }
+  if (particleType == ParticleType::POINTS) {
+    auto radius = particleParams_->GetParticleRadius();
+    if (radius <= 0.f) {
+      emitFinish_ = true;
+      return;
     }
-    if (scaleUpdater == ParticleUpdator::NONE && particleParams_->GetScaleEndValue() <= 0.f) {
-        emitFinish_ = true;
-        return;
-    } else if (scaleUpdater == ParticleUpdator::RANDOM && particleParams_->GetScaleEndValue() <= 0.f &&
-               particleParams_->GetScaleRandomEnd() <= 0.f) {
-        emitFinish_ = true;
-        return;
-    }
-    if (particleType == ParticleType::IMAGES) {
-        auto particleImage = particleParams_->GetParticleImage();
-        auto imageSize = particleParams_->GetImageSize();
-        if (particleImage == nullptr || (imageSize.x_ <= 0.f || imageSize.y_ <= 0.f)) {
-            emitFinish_ = true;
-            return;
-        }
-    }
-    if (particleType == ParticleType::POINTS) {
-        auto radius = particleParams_->GetParticleRadius();
-        if (radius <= 0.f) {
-            emitFinish_ = true;
-            return;
-        }
-    }
+  }
 }
 
-void RSRenderParticleEmitter::EmitParticle(int64_t deltaTime)
-{
-    PreEmit();
-    if (particleParams_ == nullptr || emitFinish_ == true) {
-        return;
-    }
-    auto emitRate = std::min(particleParams_->GetEmitRate(), MAX_EMIT_RATE);
-    auto maxParticle = particleParams_->GetParticleCount();
-    auto lifeTimeStart = particleParams_->GetLifeTimeStartValue();
-    auto lifeTimeEnd = particleParams_->GetLifeTimeEndValue();
-    float last = particleCount_;
-    particles_.clear();
-    if (maxParticle == -1) {
-        maxParticle = INT32_MAX;
-    }
-    if (maxParticle <= 0 || (lifeTimeStart == 0 && lifeTimeEnd == 0) || last > static_cast<float>(maxParticle)) {
-        emitFinish_ = true;
-        return;
-    }
-    particleCount_ += static_cast<float>(emitRate * deltaTime) / NS_TO_S;
-    spawnNum_ += particleCount_ - last;
+void RSRenderParticleEmitter::EmitParticle(int64_t deltaTime) {
+  PreEmit();
+  if (particleParams_ == nullptr || emitFinish_ == true) {
+    return;
+  }
+  auto emitRate = std::min(particleParams_->GetEmitRate(), MAX_EMIT_RATE);
+  auto maxParticle = particleParams_->GetParticleCount();
+  auto lifeTimeStart = particleParams_->GetLifeTimeStartValue();
+  auto lifeTimeEnd = particleParams_->GetLifeTimeEndValue();
+  float last = particleCount_;
+  particles_.clear();
+  if (maxParticle == -1) {
+    maxParticle = INT32_MAX;
+  }
+  if (maxParticle <= 0 || (lifeTimeStart == 0 && lifeTimeEnd == 0) ||
+      last > static_cast<float>(maxParticle)) {
+    emitFinish_ = true;
+    return;
+  }
+  particleCount_ += static_cast<float>(emitRate * deltaTime) / NS_TO_S;
+  spawnNum_ += particleCount_ - last;
 
-    if (ROSEN_EQ(spawnNum_, 0.f)) {
-        return;
+  if (ROSEN_EQ(spawnNum_, 0.f)) {
+    return;
+  }
+  if (ROSEN_EQ(last, 0.f)) {
+    for (int32_t i = 0;
+         i < std::min(static_cast<int32_t>(spawnNum_), maxParticle); i++) {
+      auto particle = std::make_shared<RSRenderParticle>(particleParams_);
+      particles_.push_back(particle);
+      spawnNum_ -= 1.f;
     }
-    if (ROSEN_EQ(last, 0.f)) {
-        for (int32_t i = 0; i < std::min(static_cast<int32_t>(spawnNum_), maxParticle); i++) {
-            auto particle = std::make_shared<RSRenderParticle>(particleParams_);
-            particles_.push_back(particle);
-            spawnNum_ -= 1.f;
-        }
-        if (particleCount_ > static_cast<float>(maxParticle)) {
-            return;
-        }
+    if (particleCount_ > static_cast<float>(maxParticle)) {
+      return;
     }
-    while (spawnNum_ >= 1.f && std::ceil(last) <= static_cast<float>(maxParticle)) {
-        auto particle = std::make_shared<RSRenderParticle>(particleParams_);
-        particles_.push_back(particle);
-        spawnNum_ -= 1.f;
-        last += 1.f;
-    }
+  }
+  while (spawnNum_ >= 1.f &&
+         std::ceil(last) <= static_cast<float>(maxParticle)) {
+    auto particle = std::make_shared<RSRenderParticle>(particleParams_);
+    particles_.push_back(particle);
+    spawnNum_ -= 1.f;
+    last += 1.f;
+  }
 }
 
-bool RSRenderParticleEmitter::IsEmitterFinish()
-{
-    return emitFinish_;
-}
+bool RSRenderParticleEmitter::IsEmitterFinish() { return emitFinish_; }
 
-const std::vector<std::shared_ptr<RSRenderParticle>>& RSRenderParticleEmitter::GetParticles()
-{
-    return particles_;
+const std::vector<std::shared_ptr<RSRenderParticle>> &
+RSRenderParticleEmitter::GetParticles() {
+  return particles_;
 }
 
 } // namespace Rosen

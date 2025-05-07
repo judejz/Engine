@@ -22,31 +22,34 @@
 namespace OHOS::Ace::NG {
 
 class SvgUse : public SvgGraphic {
-    DECLARE_ACE_TYPE(SvgUse, SvgGraphic);
+  DECLARE_ACE_TYPE(SvgUse, SvgGraphic);
 
 public:
-    SvgUse();
-    ~SvgUse() override = default;
+  SvgUse();
+  ~SvgUse() override = default;
 
-    static RefPtr<SvgNode> Create();
+  static RefPtr<SvgNode> Create();
 
-    void OnInitStyle() override;
-    RSRecordingPath AsPath(const Size& viewPort) const override;
-    void OnDraw(RSCanvas& canvas, const Size& layout, const std::optional<Color>& color) override;
-    bool ParseAndSetSpecializedAttr(const std::string& name, const std::string& value) override;
+  void OnInitStyle() override;
+  RSRecordingPath AsPath(const Size &viewPort) const override;
+  void OnDraw(RSCanvas &canvas, const Size &layout,
+              const std::optional<Color> &color) override;
+  bool ParseAndSetSpecializedAttr(const std::string &name,
+                                  const std::string &value) override;
 
 private:
-    // saves the current attributes of the svg node, and restores them when the scope exits.
-    class AttributeScope {
-    public:
-        explicit AttributeScope(const RefPtr<SvgNode>& node);
-        ~AttributeScope();
+  // saves the current attributes of the svg node, and restores them when the
+  // scope exits.
+  class AttributeScope {
+  public:
+    explicit AttributeScope(const RefPtr<SvgNode> &node);
+    ~AttributeScope();
 
-    private:
-        SvgBaseAttribute attributes_;
-        WeakPtr<SvgNode> node_;
-    };
-    SvgAttributes useAttr_;
+  private:
+    SvgBaseAttribute attributes_;
+    WeakPtr<SvgNode> node_;
+  };
+  SvgAttributes useAttr_;
 };
 
 } // namespace OHOS::Ace::NG

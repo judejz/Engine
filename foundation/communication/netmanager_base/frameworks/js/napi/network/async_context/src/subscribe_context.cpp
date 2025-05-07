@@ -15,9 +15,9 @@
 
 #include "subscribe_context.h"
 
-#include "network_constant.h"
-#include "netmanager_base_log.h"
 #include "napi_utils.h"
+#include "netmanager_base_log.h"
+#include "network_constant.h"
 
 static constexpr const int PARAM_NO_OPTIONS = 0;
 
@@ -25,85 +25,81 @@ static constexpr const int PARAM_HAS_OPTIONS = 1;
 
 namespace OHOS::NetManagerStandard {
 SubscribeContext::SubscribeContext(napi_env env, EventManager *manager)
-    : BaseContext(env, manager), failCallback_(nullptr)
-{
+    : BaseContext(env, manager), failCallback_(nullptr) {}
+
+SubscribeContext::~SubscribeContext() {
+  if (failCallback_ != nullptr) {
+    (void)napi_delete_reference(GetEnv(), failCallback_);
+  }
 }
 
-SubscribeContext::~SubscribeContext()
-{
-    if (failCallback_ != nullptr) {
-        (void)napi_delete_reference(GetEnv(), failCallback_);
-    }
+void SubscribeContext::ParseParams(napi_value *params, size_t paramsCount) {
+  if (!CheckParamsType(params, paramsCount)) {
+    return;
+  }
+
+  if (paramsCount == PARAM_HAS_OPTIONS) {
+    SetParseOK(SetSuccessCallback(params[0]) && SetFailCallback(params[0]));
+    return;
+  }
+  NETMANAGER_BASE_LOGI("no callback");
+  SetParseOK(true);
 }
 
-void SubscribeContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(params, paramsCount)) {
-        return;
-    }
-
-    if (paramsCount == PARAM_HAS_OPTIONS) {
-        SetParseOK(SetSuccessCallback(params[0]) && SetFailCallback(params[0]));
-        return;
-    }
-    NETMANAGER_BASE_LOGI("no callback");
-    SetParseOK(true);
-}
-
-bool SubscribeContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_NO_OPTIONS) {
-        return true;
-    }
-
-    SetNeedPromise(false);
-
-    if (paramsCount == PARAM_HAS_OPTIONS) {
-        return NapiUtils::GetValueType(GetEnv(), params[0]) == napi_object;
-    }
-    return false;
-}
-
-bool SubscribeContext::SetSuccessCallback(napi_value options)
-{
-    if (!NapiUtils::HasNamedProperty(GetEnv(), options, KEY_SUCCESS)) {
-        NETMANAGER_BASE_LOGI("do not need success fun");
-        return true;
-    }
-    napi_value callback = NapiUtils::GetNamedProperty(GetEnv(), options, KEY_SUCCESS);
-    if (NapiUtils::GetValueType(GetEnv(), callback) != napi_function) {
-        NETMANAGER_BASE_LOGE("success should be function");
-        return false;
-    }
-
-    GetManager()->AddListener(GetEnv(), EVENT_SUBSCRIBE, callback, false, false);
+bool SubscribeContext::CheckParamsType(napi_value *params, size_t paramsCount) {
+  if (paramsCount == PARAM_NO_OPTIONS) {
     return true;
+  }
+
+  SetNeedPromise(false);
+
+  if (paramsCount == PARAM_HAS_OPTIONS) {
+    return NapiUtils::GetValueType(GetEnv(), params[0]) == napi_object;
+  }
+  return false;
 }
 
-bool SubscribeContext::SetFailCallback(napi_value options)
-{
-    if (!NapiUtils::HasNamedProperty(GetEnv(), options, KEY_FAIL)) {
-        NETMANAGER_BASE_LOGI("do not need fail fun");
-        return true;
-    }
-    napi_value callback = NapiUtils::GetNamedProperty(GetEnv(), options, KEY_FAIL);
-    if (NapiUtils::GetValueType(GetEnv(), callback) != napi_function) {
-        NETMANAGER_BASE_LOGE("success should be function");
-        return false;
-    }
-    if (failCallback_ != nullptr) {
-        (void)napi_delete_reference(GetEnv(), failCallback_);
-    }
-    return napi_create_reference(GetEnv(), callback, 1, &failCallback_) == napi_ok;
+bool SubscribeContext::SetSuccessCallback(napi_value options) {
+  if (!NapiUtils::HasNamedProperty(GetEnv(), options, KEY_SUCCESS)) {
+    NETMANAGER_BASE_LOGI("do not need success fun");
+    return true;
+  }
+  napi_value callback =
+      NapiUtils::GetNamedProperty(GetEnv(), options, KEY_SUCCESS);
+  if (NapiUtils::GetValueType(GetEnv(), callback) != napi_function) {
+    NETMANAGER_BASE_LOGE("success should be function");
+    return false;
+  }
+
+  GetManager()->AddListener(GetEnv(), EVENT_SUBSCRIBE, callback, false, false);
+  return true;
 }
 
-napi_value SubscribeContext::GetFailCallback() const
-{
-    if (failCallback_ == nullptr) {
-        return nullptr;
-    }
-    napi_value callback = nullptr;
-    NAPI_CALL(GetEnv(), napi_get_reference_value(GetEnv(), failCallback_, &callback));
-    return callback;
+bool SubscribeContext::SetFailCallback(napi_value options) {
+  if (!NapiUtils::HasNamedProperty(GetEnv(), options, KEY_FAIL)) {
+    NETMANAGER_BASE_LOGI("do not need fail fun");
+    return true;
+  }
+  napi_value callback =
+      NapiUtils::GetNamedProperty(GetEnv(), options, KEY_FAIL);
+  if (NapiUtils::GetValueType(GetEnv(), callback) != napi_function) {
+    NETMANAGER_BASE_LOGE("success should be function");
+    return false;
+  }
+  if (failCallback_ != nullptr) {
+    (void)napi_delete_reference(GetEnv(), failCallback_);
+  }
+  return napi_create_reference(GetEnv(), callback, 1, &failCallback_) ==
+         napi_ok;
+}
+
+napi_value SubscribeContext::GetFailCallback() const {
+  if (failCallback_ == nullptr) {
+    return nullptr;
+  }
+  napi_value callback = nullptr;
+  NAPI_CALL(GetEnv(),
+            napi_get_reference_value(GetEnv(), failCallback_, &callback));
+  return callback;
 }
 } // namespace OHOS::NetManagerStandard

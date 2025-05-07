@@ -29,115 +29,111 @@ namespace {
 constexpr int32_t BASE_YEAR = 1900;
 }
 
-RenderTextClock::RenderTextClock()
-{
-    timeTextComponent_ = AceType::MakeRefPtr<TextComponent>(std::string(""));
-    renderTimeText_ = AceType::DynamicCast<RenderText>(RenderText::Create());
-    AddChild(renderTimeText_);
+RenderTextClock::RenderTextClock() {
+  timeTextComponent_ = AceType::MakeRefPtr<TextComponent>(std::string(""));
+  renderTimeText_ = AceType::DynamicCast<RenderText>(RenderText::Create());
+  AddChild(renderTimeText_);
 }
 
-void RenderTextClock::Update(const RefPtr<Component>& component)
-{
-    textClockComponent_ = AceType::DynamicCast<TextClockComponent>(component);
-    if (textClockComponent_ == nullptr) {
-        LOGE("textClockComponent is null!");
-        return;
-    }
-    format_ = textClockComponent_->GetFormat();
-    textStyle_ = textClockComponent_->GetTextStyle();
-    hoursWest_ = textClockComponent_->GetHoursWest();
-    if (textClockComponent_->GetOnDateChange()) {
-        onDateChange = *textClockComponent_->GetOnDateChange();
-    }
-    UpdateTimeText();
-    auto textClockController = textClockComponent_->GetTextClockController();
-    if (textClockController) {
-        textClockController->OnStart([wp = WeakClaim(this)]() {
-            auto textClock = wp.Upgrade();
-            if (textClock) {
-                textClock->isStart_ = true;
-                textClock->MarkNeedLayout();
-            }
-        });
-        textClockController->OnStop([wp = WeakClaim(this)]() {
-            auto textClock = wp.Upgrade();
-            if (textClock) {
-                textClock->isStart_ = false;
-                textClock->MarkNeedLayout();
-            }
-        });
-    }
-    timeCallback_ = ([wp = WeakClaim(this)]() {
-        auto renderTextClock = wp.Upgrade();
-        if (renderTextClock) {
-            renderTextClock->UpdateTimeText();
-        } else {
-            LOGE("renderTextClock is empty");
-        }
+void RenderTextClock::Update(const RefPtr<Component> &component) {
+  textClockComponent_ = AceType::DynamicCast<TextClockComponent>(component);
+  if (textClockComponent_ == nullptr) {
+    LOGE("textClockComponent is null!");
+    return;
+  }
+  format_ = textClockComponent_->GetFormat();
+  textStyle_ = textClockComponent_->GetTextStyle();
+  hoursWest_ = textClockComponent_->GetHoursWest();
+  if (textClockComponent_->GetOnDateChange()) {
+    onDateChange = *textClockComponent_->GetOnDateChange();
+  }
+  UpdateTimeText();
+  auto textClockController = textClockComponent_->GetTextClockController();
+  if (textClockController) {
+    textClockController->OnStart([wp = WeakClaim(this)]() {
+      auto textClock = wp.Upgrade();
+      if (textClock) {
+        textClock->isStart_ = true;
+        textClock->MarkNeedLayout();
+      }
     });
-}
-
-void RenderTextClock::UpdateTimeText()
-{
-    currentTimeText_ = GetFormatDateTime(format_);
-    timeTextComponent_->SetData(currentTimeText_);
-    timeTextComponent_->SetTextStyle(textStyle_);
-    renderTimeText_->Attach(GetContext());
-    renderTimeText_->Update(timeTextComponent_);
-}
-
-void RenderTextClock::UpdateTimeTextCallBack()
-{
-    if (timeCallback_) {
-        timeCallback_();
-    }
-    if (!onDateChange) {
-        LOGE("func is Null");
-        return;
+    textClockController->OnStop([wp = WeakClaim(this)]() {
+      auto textClock = wp.Upgrade();
+      if (textClock) {
+        textClock->isStart_ = false;
+        textClock->MarkNeedLayout();
+      }
+    });
+  }
+  timeCallback_ = ([wp = WeakClaim(this)]() {
+    auto renderTextClock = wp.Upgrade();
+    if (renderTextClock) {
+      renderTextClock->UpdateTimeText();
     } else {
-        currentMillisecond_ = GetMilliseconds();
-        onDateChange(std::to_string(currentMillisecond_));
+      LOGE("renderTextClock is empty");
     }
+  });
 }
 
-void RenderTextClock::PerformLayout()
-{
-    if (GetChildren().size() != 1) {
-        return;
-    }
-    const auto& timeTextChild = GetChildren().front();
-    LayoutParam layoutParam = GetLayoutParam();
-    if (!timeTextChild) {
-        return;
-    }
-    timeTextChild->Layout(layoutParam);
-    SetLayoutSize(GetLayoutParam().Constrain(timeTextChild->GetLayoutSize()));
+void RenderTextClock::UpdateTimeText() {
+  currentTimeText_ = GetFormatDateTime(format_);
+  timeTextComponent_->SetData(currentTimeText_);
+  timeTextComponent_->SetTextStyle(textStyle_);
+  renderTimeText_->Attach(GetContext());
+  renderTimeText_->Update(timeTextComponent_);
 }
 
-DateTime RenderTextClock::GetDateTime() const
-{
-    auto now = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
-    auto local = std::localtime(&now);
-    if (local == nullptr) {
-        LOGE("Get localtime failed.");
-        return DateTime();
-    }
-    // This is for i18n date time
-    DateTime dateTime;
-    dateTime.year = static_cast<uint32_t>(local->tm_year + BASE_YEAR);
-    dateTime.month = static_cast<uint32_t>(local->tm_mon);
-    dateTime.day = static_cast<uint32_t>(local->tm_mday);
-    TimeOfNow timeOfNow = GetTimeOfNow(hoursWest_);
-    dateTime.hour = static_cast<uint32_t>(timeOfNow.hour24_);
-    dateTime.minute = static_cast<uint32_t>(timeOfNow.minute_);
-    dateTime.second = static_cast<uint32_t>(timeOfNow.second_);
-    return dateTime;
+void RenderTextClock::UpdateTimeTextCallBack() {
+  if (timeCallback_) {
+    timeCallback_();
+  }
+  if (!onDateChange) {
+    LOGE("func is Null");
+    return;
+  } else {
+    currentMillisecond_ = GetMilliseconds();
+    onDateChange(std::to_string(currentMillisecond_));
+  }
 }
 
-std::string RenderTextClock::GetFormatDateTime(const std::string& format) const
-{
-    DateTime dateTime = GetDateTime();
-    std::string time = Localization::GetInstance()->FormatDateTime(dateTime, format);
-    return time;
+void RenderTextClock::PerformLayout() {
+  if (GetChildren().size() != 1) {
+    return;
+  }
+  const auto &timeTextChild = GetChildren().front();
+  LayoutParam layoutParam = GetLayoutParam();
+  if (!timeTextChild) {
+    return;
+  }
+  timeTextChild->Layout(layoutParam);
+  SetLayoutSize(GetLayoutParam().Constrain(timeTextChild->GetLayoutSize()));
+}
+
+DateTime RenderTextClock::GetDateTime() const {
+  auto now =
+      std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
+  auto local = std::localtime(&now);
+  if (local == nullptr) {
+    LOGE("Get localtime failed.");
+    return DateTime();
+  }
+  // This is for i18n date time
+  DateTime dateTime;
+  dateTime.year = static_cast<uint32_t>(local->tm_year + BASE_YEAR);
+  dateTime.month = static_cast<uint32_t>(local->tm_mon);
+  dateTime.day = static_cast<uint32_t>(local->tm_mday);
+  TimeOfNow timeOfNow = GetTimeOfNow(hoursWest_);
+  dateTime.hour = static_cast<uint32_t>(timeOfNow.hour24_);
+  dateTime.minute = static_cast<uint32_t>(timeOfNow.minute_);
+  dateTime.second = static_cast<uint32_t>(timeOfNow.second_);
+  return dateTime;
+}
+
+std::string
+RenderTextClock::GetFormatDateTime(const std::string &format) const {
+  DateTime dateTime = GetDateTime();
+  std::string time =
+      Localization::GetInstance()->FormatDateTime(dateTime, format);
+  return time;
 }
 } // namespace OHOS::Ace

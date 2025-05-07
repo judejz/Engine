@@ -20,25 +20,27 @@
 
 #include "i_start_drag_listener.h"
 
-using DragEndingCallback = std::function<void(const OHOS::Msdp::DeviceStatus::DragNotifyMsg&)>;
+using DragEndingCallback =
+    std::function<void(const OHOS::Msdp::DeviceStatus::DragNotifyMsg &)>;
 
 namespace OHOS::Ace {
-class StartDragListenerImpl : public OHOS::Msdp::DeviceStatus::IStartDragListener {
+class StartDragListenerImpl
+    : public OHOS::Msdp::DeviceStatus::IStartDragListener {
 public:
-    StartDragListenerImpl() = default;
-    explicit StartDragListenerImpl(DragEndingCallback callback) : callback_(callback) { }
+  StartDragListenerImpl() = default;
+  explicit StartDragListenerImpl(DragEndingCallback callback)
+      : callback_(callback) {}
 
-    void OnDragEndMessage(const OHOS::Msdp::DeviceStatus::DragNotifyMsg &msg) override
-    {
-        if (callback_ != nullptr) {
-            callback_(msg);
-        }
+  void OnDragEndMessage(
+      const OHOS::Msdp::DeviceStatus::DragNotifyMsg &msg) override {
+    if (callback_ != nullptr) {
+      callback_(msg);
     }
-    void OnHideIconMessage() override
-    {
-    }
+  }
+  void OnHideIconMessage() override {}
+
 private:
-    DragEndingCallback callback_;
+  DragEndingCallback callback_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CAPABILITY_INTERACTION_START_DRAG_LISTENER_IMPL_H

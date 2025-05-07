@@ -32,108 +32,99 @@
 #include "core/components_ng/property/property.h"
 
 namespace OHOS::Ace::NG {
-using TextTimerMakeCallback =
-    std::function<RefPtr<FrameNode>(const TextTimerConfiguration& textTimerConfiguration)>;
+using TextTimerMakeCallback = std::function<RefPtr<FrameNode>(
+    const TextTimerConfiguration &textTimerConfiguration)>;
 class TextTimerPattern : public Pattern {
-    DECLARE_ACE_TYPE(TextTimerPattern, Pattern);
+  DECLARE_ACE_TYPE(TextTimerPattern, Pattern);
 
 public:
-    TextTimerPattern();
-    ~TextTimerPattern() override = default;
+  TextTimerPattern();
+  ~TextTimerPattern() override = default;
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<TextTimerLayoutProperty>();
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<TextTimerLayoutProperty>();
+  }
+
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<TextTimerLayoutAlgorithm>();
+  }
+
+  RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override {
+    return MakeRefPtr<TextTimerAccessibilityProperty>();
+  }
+
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<TextTimerEventHub>();
+  }
+
+  RefPtr<TextTimerController> GetTextTimerController() const {
+    return textTimerController_;
+  }
+
+  int32_t GetTextId() {
+    if (!textId_.has_value()) {
+      textId_ = ElementRegister::GetInstance()->MakeUniqueId();
     }
+    return textId_.value();
+  }
+  void ResetCount();
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<TextTimerLayoutAlgorithm>();
+  void SetBuilderFunc(TextTimerMakeCallback &&makeFunc) {
+    if (makeFunc == nullptr) {
+      makeFunc_ = std::nullopt;
+      contentModifierNode_ = nullptr;
+      OnModifyDone();
+      return;
     }
+    makeFunc_ = std::move(makeFunc);
+  }
 
-    RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
-    {
-        return MakeRefPtr<TextTimerAccessibilityProperty>();
-    }
+  bool UseContentModifier() const { return contentModifierNode_ != nullptr; }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<TextTimerEventHub>();
-    }
-
-    RefPtr<TextTimerController> GetTextTimerController() const
-    {
-        return textTimerController_;
-    }
-
-    int32_t GetTextId()
-    {
-        if (!textId_.has_value()) {
-            textId_ = ElementRegister::GetInstance()->MakeUniqueId();
-        }
-        return textId_.value();
-    }
-    void ResetCount();
-
-    void SetBuilderFunc(TextTimerMakeCallback&& makeFunc)
-    {
-        if (makeFunc == nullptr) {
-            makeFunc_ = std::nullopt;
-            contentModifierNode_ = nullptr;
-            OnModifyDone();
-            return;
-        }
-        makeFunc_ = std::move(makeFunc);
-    }
-
-    bool UseContentModifier() const
-    {
-        return contentModifierNode_ != nullptr;
-    }
-
-    void DumpInfo() override;
+  void DumpInfo() override;
 
 private:
-    void OnAttachToFrameNode() override;
-    void OnModifyDone() override;
-    void Tick(uint64_t duration);
-    void InitTextTimerController();
+  void OnAttachToFrameNode() override;
+  void OnModifyDone() override;
+  void Tick(uint64_t duration);
+  void InitTextTimerController();
 
-    void InitTimerDisplay();
-    void UpdateTextTimer(uint32_t elapsedTime);
-    void FireChangeEvent();
+  void InitTimerDisplay();
+  void UpdateTextTimer(uint32_t elapsedTime);
+  void FireChangeEvent();
 
-    void HandleStart();
-    void HandlePause();
-    void HandleReset();
-    uint64_t GetFormatDuration(uint64_t duration) const;
-    uint64_t GetMillisecondsDuration(uint64_t duration) const;
+  void HandleStart();
+  void HandlePause();
+  void HandleReset();
+  uint64_t GetFormatDuration(uint64_t duration) const;
+  uint64_t GetMillisecondsDuration(uint64_t duration) const;
 
-    static void UpdateTextLayoutProperty(
-        RefPtr<TextTimerLayoutProperty>& layoutProperty, RefPtr<TextLayoutProperty>& textLayoutProperty);
-    std::string GetFormat() const;
-    bool GetIsCountDown() const;
-    double GetInputCount() const;
-    RefPtr<FrameNode> GetTextNode();
-    void RegisterVisibleAreaChangeCallback();
-    void OnVisibleAreaChange(bool visible);
-    void FireBuilder();
-    RefPtr<FrameNode> BuildContentModifierNode();
+  static void
+  UpdateTextLayoutProperty(RefPtr<TextTimerLayoutProperty> &layoutProperty,
+                           RefPtr<TextLayoutProperty> &textLayoutProperty);
+  std::string GetFormat() const;
+  bool GetIsCountDown() const;
+  double GetInputCount() const;
+  RefPtr<FrameNode> GetTextNode();
+  void RegisterVisibleAreaChangeCallback();
+  void OnVisibleAreaChange(bool visible);
+  void FireBuilder();
+  RefPtr<FrameNode> BuildContentModifierNode();
 
-    std::optional<TextTimerMakeCallback> makeFunc_;
-    RefPtr<FrameNode> contentModifierNode_;
-    RefPtr<TextTimerController> textTimerController_;
-    RefPtr<Scheduler> scheduler_;
-    RefPtr<FrameNode> textNode_;
-    uint64_t elapsedTime_ = 0; // millisecond.
-    uint64_t lastElapsedTime_ = 0;
-    bool isCountDown_ = false;
-    double inputCount_ = 0.0;
-    std::optional<int32_t> textId_;
-    bool isRegisteredAreaCallback_ = false;
-    bool resetCount_ = false;
+  std::optional<TextTimerMakeCallback> makeFunc_;
+  RefPtr<FrameNode> contentModifierNode_;
+  RefPtr<TextTimerController> textTimerController_;
+  RefPtr<Scheduler> scheduler_;
+  RefPtr<FrameNode> textNode_;
+  uint64_t elapsedTime_ = 0; // millisecond.
+  uint64_t lastElapsedTime_ = 0;
+  bool isCountDown_ = false;
+  double inputCount_ = 0.0;
+  std::optional<int32_t> textId_;
+  bool isRegisteredAreaCallback_ = false;
+  bool resetCount_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(TextTimerPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(TextTimerPattern);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_TIMER_PATTERN_H

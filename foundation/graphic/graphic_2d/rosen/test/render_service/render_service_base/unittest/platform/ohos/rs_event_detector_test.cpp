@@ -23,17 +23,16 @@ namespace OHOS {
 namespace Rosen {
 class RSEventDetectorTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 
-    static inline std::shared_ptr<RSBaseEventDetector> rsDetector = nullptr;
+  static inline std::shared_ptr<RSBaseEventDetector> rsDetector = nullptr;
 };
 
-void RSEventDetectorTest::SetUpTestCase()
-{
-    rsDetector = RSBaseEventDetector::CreateRSTimeOutDetector(1, "0");
+void RSEventDetectorTest::SetUpTestCase() {
+  rsDetector = RSBaseEventDetector::CreateRSTimeOutDetector(1, "0");
 }
 void RSEventDetectorTest::TearDownTestCase() {}
 void RSEventDetectorTest::SetUp() {}
@@ -45,9 +44,8 @@ void RSEventDetectorTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSEventDetectorTest, CreateRSTimeOutDetector, TestSize.Level1)
-{
-    ASSERT_NE(rsDetector, nullptr);
+HWTEST_F(RSEventDetectorTest, CreateRSTimeOutDetector, TestSize.Level1) {
+  ASSERT_NE(rsDetector, nullptr);
 }
 
 /**
@@ -56,21 +54,20 @@ HWTEST_F(RSEventDetectorTest, CreateRSTimeOutDetector, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSEventDetectorTest, settings, TestSize.Level1)
-{
-    rsDetector->SetParam("0", "1");
-    rsDetector->SetParam("timeOutThresholdMs", "1");
-    rsDetector->SetParam("timeOutThresholdMs", "-1");
-    rsDetector->SetLoopStartTag();
-    std::string bundle = "bundle";
-    std::string ability = "ability";
-    rsDetector->SetLoopFinishTag(1, 1, bundle, ability);
-    RSTimeOutDetector rsTimeOutDetector(0, "1");
-    rsTimeOutDetector.SetLoopStartTag();
-    rsTimeOutDetector.timeOutThresholdMs_ = rsTimeOutDetector.startTimeStampMs_;
-    rsTimeOutDetector.SetLoopFinishTag(1, 1, bundle, ability);
-    rsTimeOutDetector.startTimeStampMs_ += rsTimeOutDetector.startTimeStampMs_;
-    rsTimeOutDetector.SetLoopFinishTag(1, 1, bundle, ability);
+HWTEST_F(RSEventDetectorTest, settings, TestSize.Level1) {
+  rsDetector->SetParam("0", "1");
+  rsDetector->SetParam("timeOutThresholdMs", "1");
+  rsDetector->SetParam("timeOutThresholdMs", "-1");
+  rsDetector->SetLoopStartTag();
+  std::string bundle = "bundle";
+  std::string ability = "ability";
+  rsDetector->SetLoopFinishTag(1, 1, bundle, ability);
+  RSTimeOutDetector rsTimeOutDetector(0, "1");
+  rsTimeOutDetector.SetLoopStartTag();
+  rsTimeOutDetector.timeOutThresholdMs_ = rsTimeOutDetector.startTimeStampMs_;
+  rsTimeOutDetector.SetLoopFinishTag(1, 1, bundle, ability);
+  rsTimeOutDetector.startTimeStampMs_ += rsTimeOutDetector.startTimeStampMs_;
+  rsTimeOutDetector.SetLoopFinishTag(1, 1, bundle, ability);
 }
 
 /**
@@ -79,9 +76,8 @@ HWTEST_F(RSEventDetectorTest, settings, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:issuesI9JRWH
  */
-HWTEST_F(RSEventDetectorTest, GetSysTimeMsTest, TestSize.Level1)
-{
-    EXPECT_NE(RSEventTimer::GetSysTimeMs(), 0);
+HWTEST_F(RSEventDetectorTest, GetSysTimeMsTest, TestSize.Level1) {
+  EXPECT_NE(RSEventTimer::GetSysTimeMs(), 0);
 }
 
 /**
@@ -90,10 +86,9 @@ HWTEST_F(RSEventDetectorTest, GetSysTimeMsTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:issuesI9JRWH
  */
-HWTEST_F(RSEventDetectorTest, RSTimeOutDetectorTest, TestSize.Level1)
-{
-    auto rsTimeOutDetector = std::make_shared<RSTimeOutDetector>(1, "0");
-    EXPECT_TRUE(rsTimeOutDetector);
+HWTEST_F(RSEventDetectorTest, RSTimeOutDetectorTest, TestSize.Level1) {
+  auto rsTimeOutDetector = std::make_shared<RSTimeOutDetector>(1, "0");
+  EXPECT_TRUE(rsTimeOutDetector);
 }
 
 /**
@@ -102,14 +97,13 @@ HWTEST_F(RSEventDetectorTest, RSTimeOutDetectorTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:issuesI9JRWH
  */
-HWTEST_F(RSEventDetectorTest, EventReportTest, TestSize.Level1)
-{
-    auto rsTimeOutDetector = std::make_shared<RSTimeOutDetector>(1, "0");
-    rsTimeOutDetector->EventReport(1);
-    EXPECT_TRUE(rsTimeOutDetector->eventCallback_ == nullptr);
-    rsTimeOutDetector->eventCallback_ = [](const RSSysEventMsg& eventMsg) {};
-    rsTimeOutDetector->EventReport(1);
-    EXPECT_TRUE(rsTimeOutDetector->eventCallback_ != nullptr);
+HWTEST_F(RSEventDetectorTest, EventReportTest, TestSize.Level1) {
+  auto rsTimeOutDetector = std::make_shared<RSTimeOutDetector>(1, "0");
+  rsTimeOutDetector->EventReport(1);
+  EXPECT_TRUE(rsTimeOutDetector->eventCallback_ == nullptr);
+  rsTimeOutDetector->eventCallback_ = [](const RSSysEventMsg &eventMsg) {};
+  rsTimeOutDetector->EventReport(1);
+  EXPECT_TRUE(rsTimeOutDetector->eventCallback_ != nullptr);
 }
 } // namespace Rosen
 } // namespace OHOS

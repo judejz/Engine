@@ -24,28 +24,28 @@ using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS {
-static const char* g_fontFamily = "Roboto-Black";
-static const char* g_fontPath = "/data/Roboto-Black.ttf";
+static const char *g_fontFamily = "Roboto-Black";
+static const char *g_fontPath = "/data/Roboto-Black.ttf";
 
-class NativeDrawingRegisterFontTest : public testing::Test {
-};
+class NativeDrawingRegisterFontTest : public testing::Test {};
 
 /*
  * @tc.name: NativeDrawingRegisterFontTest001
  * @tc.desc: test for register font
  * @tc.type: FUNC
  */
-HWTEST_F(NativeDrawingRegisterFontTest, NativeDrawingRegisterFontTest001, TestSize.Level1)
-{
-    OH_Drawing_FontCollection* fontCollection = OH_Drawing_CreateFontCollection();
-    uint32_t errorCode = OH_Drawing_RegisterFont(fontCollection, g_fontFamily, g_fontPath);
-    std::ifstream fileStream(g_fontPath);
-    if (fileStream.is_open()) {
-        EXPECT_EQ(errorCode, 0);
-        fileStream.close();
-    } else {
-        EXPECT_EQ(errorCode, 1);
-    }
-    OH_Drawing_DestroyFontCollection(fontCollection);
+HWTEST_F(NativeDrawingRegisterFontTest, NativeDrawingRegisterFontTest001,
+         TestSize.Level1) {
+  OH_Drawing_FontCollection *fontCollection = OH_Drawing_CreateFontCollection();
+  uint32_t errorCode =
+      OH_Drawing_RegisterFont(fontCollection, g_fontFamily, g_fontPath);
+  std::ifstream fileStream(g_fontPath);
+  if (fileStream.is_open()) {
+    EXPECT_EQ(errorCode, 0);
+    fileStream.close();
+  } else {
+    EXPECT_EQ(errorCode, 1);
+  }
+  OH_Drawing_DestroyFontCollection(fontCollection);
 }
-}
+} // namespace OHOS

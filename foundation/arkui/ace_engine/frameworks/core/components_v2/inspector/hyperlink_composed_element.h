@@ -23,31 +23,30 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT HyperlinkComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(HyperlinkComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(HyperlinkComposedElement, InspectorComposedElement)
 
 public:
-    explicit HyperlinkComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~HyperlinkComposedElement() override = default;
+  explicit HyperlinkComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~HyperlinkComposedElement() override = default;
 
-    void Dump() override;
+  void Dump() override;
 
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetAddress() const;
-    std::string GetContent() const;
-    std::string GetColor() const;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetAddress() const;
+  std::string GetContent() const;
+  std::string GetColor() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return HyperlinkComposedElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return HyperlinkComposedElement::TypeId();
+  }
 
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<HyperlinkElement>(HyperlinkElement::TypeId());
-    }
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<HyperlinkElement>(HyperlinkElement::TypeId());
+  }
 
 private:
-    RefPtr<HyperlinkComponent> GetHyperlinkComponent() const;
+  RefPtr<HyperlinkComponent> GetHyperlinkComponent() const;
 };
 
 } // namespace OHOS::Ace::V2

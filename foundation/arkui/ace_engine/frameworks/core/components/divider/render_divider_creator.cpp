@@ -16,16 +16,15 @@
 #include "rosen_render_divider.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderDivider::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderDivider::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderDivider>();
+    return AceType::MakeRefPtr<RosenRenderDivider>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

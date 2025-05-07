@@ -20,52 +20,51 @@
 
 namespace OHOS::Ace::NG {
 class WindowScene : public WindowPattern {
-    DECLARE_ACE_TYPE(WindowScene, WindowPattern);
+  DECLARE_ACE_TYPE(WindowScene, WindowPattern);
 
 public:
-    explicit WindowScene(const sptr<Rosen::Session>& session);
-    ~WindowScene() override;
+  explicit WindowScene(const sptr<Rosen::Session> &session);
+  ~WindowScene() override;
 
 protected:
-    std::optional<RenderContext::ContextParam> GetContextParam() const override
-    {
-        return RenderContext::ContextParam { RenderContext::ContextType::EXTERNAL };
-    }
+  std::optional<RenderContext::ContextParam> GetContextParam() const override {
+    return RenderContext::ContextParam{RenderContext::ContextType::EXTERNAL};
+  }
 
-    bool HasStartingPage() override
-    {
-        return true;
-    }
+  bool HasStartingPage() override { return true; }
 
-    void OnAttachToFrameNode() override;
-    void OnDetachFromFrameNode(FrameNode* frameNode) override;
-    void OnMountToParentDone() override;
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
+  void OnAttachToFrameNode() override;
+  void OnDetachFromFrameNode(FrameNode *frameNode) override;
+  void OnMountToParentDone() override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
 
-    void OnActivation() override;
-    void OnConnect() override;
-    void OnDisconnect() override;
-    void OnLayoutFinished() override;
-    void OnDrawingCompleted() override;
+  void OnActivation() override;
+  void OnConnect() override;
+  void OnDisconnect() override;
+  void OnLayoutFinished() override;
+  void OnDrawingCompleted() override;
 
 private:
-    std::shared_ptr<Rosen::RSSurfaceNode> CreateLeashWindowNode();
-    void BufferAvailableCallback();
-    void BufferAvailableCallbackForBlank(bool fromMainThread);
-    void BufferAvailableCallbackForSnapshot();
-    void DisposeSnapshotAndBlankWindow();
-    void OnBoundsChanged(const Rosen::Vector4f& bounds);
-    bool IsWindowSizeEqual();
-    void RegisterResponseRegionCallback();
-    void RegisterFocusCallback();
-    void CleanBlankWindow();
-    void SetSubWindowBufferAvailableCallback(const std::shared_ptr<Rosen::RSSurfaceNode>& surfaceNode);
+  std::shared_ptr<Rosen::RSSurfaceNode> CreateLeashWindowNode();
+  void BufferAvailableCallback();
+  void BufferAvailableCallbackForBlank(bool fromMainThread);
+  void BufferAvailableCallbackForSnapshot();
+  void DisposeSnapshotAndBlankWindow();
+  void OnBoundsChanged(const Rosen::Vector4f &bounds);
+  bool IsWindowSizeEqual();
+  void RegisterResponseRegionCallback();
+  void RegisterFocusCallback();
+  void CleanBlankWindow();
+  void SetSubWindowBufferAvailableCallback(
+      const std::shared_ptr<Rosen::RSSurfaceNode> &surfaceNode);
 
-    bool destroyed_ = false;
-    OHOS::Rosen::WindowMode initWindowMode_ = OHOS::Rosen::WindowMode::WINDOW_MODE_UNDEFINED;
-    CancelableCallback<void()> deleteWindowTask_;
+  bool destroyed_ = false;
+  OHOS::Rosen::WindowMode initWindowMode_ =
+      OHOS::Rosen::WindowMode::WINDOW_MODE_UNDEFINED;
+  CancelableCallback<void()> deleteWindowTask_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(WindowScene);
+  ACE_DISALLOW_COPY_AND_MOVE(WindowScene);
 };
 } // namespace OHOS::Ace::NG
 

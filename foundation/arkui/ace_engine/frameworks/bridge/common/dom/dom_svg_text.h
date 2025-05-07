@@ -22,20 +22,20 @@
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT DOMSvgText : public DOMSvgBase {
-    DECLARE_ACE_TYPE(DOMSvgText, DOMSvgBase);
+  DECLARE_ACE_TYPE(DOMSvgText, DOMSvgBase);
 
 public:
-    DOMSvgText(NodeId nodeId, const std::string& nodeName);
-    ~DOMSvgText() override = default;
+  DOMSvgText(NodeId nodeId, const std::string &nodeName);
+  ~DOMSvgText() override = default;
 
 protected:
-    void OnMounted(const RefPtr<DOMNode>& parentNode) override;
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void PrepareSpecializedComponent() override;
-    RefPtr<Component> GetSpecializedComponent() override;
-    double GetRotate() const;
+  void OnMounted(const RefPtr<DOMNode> &parentNode) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void PrepareSpecializedComponent() override;
+  RefPtr<Component> GetSpecializedComponent() override;
+  double GetRotate() const;
 
-    RefPtr<SvgTextComponent> textComponent_;
+  RefPtr<SvgTextComponent> textComponent_;
 };
 
 } // namespace OHOS::Ace::Framework

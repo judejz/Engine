@@ -20,14 +20,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> BoxComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<BoxElement>();
+RefPtr<Element> BoxComponent::CreateElement() {
+  return AceType::MakeRefPtr<BoxElement>();
 }
 
-RefPtr<RenderNode> BoxComponent::CreateRenderNode()
-{
-    return RenderBox::Create();
+RefPtr<RenderNode> BoxComponent::CreateRenderNode() {
+  return RenderBox::Create();
 }
 
 } // namespace OHOS::Ace

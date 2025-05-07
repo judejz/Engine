@@ -22,71 +22,70 @@
 #include "core/components/declaration/svg/svg_fe_declaration.h"
 
 namespace OHOS::Ace {
-enum class FeEdgeMode {
-    EDGE_DUPLICATE,
-    EDGE_WRAP,
-    EDGE_NONE
-};
+enum class FeEdgeMode { EDGE_DUPLICATE, EDGE_WRAP, EDGE_NONE };
 
 struct SvgFeGaussianBlurAttribute : SvgFeAttribute {
-    double stdDeviationX = 0.0;
-    double stdDeviationY = 0.0;
-    FeEdgeMode edgeMode = FeEdgeMode::EDGE_DUPLICATE;
+  double stdDeviationX = 0.0;
+  double stdDeviationY = 0.0;
+  FeEdgeMode edgeMode = FeEdgeMode::EDGE_DUPLICATE;
 };
 
 class SvgFeGaussianBlurDeclaration : public SvgFeDeclaration {
-    DECLARE_ACE_TYPE(SvgFeGaussianBlurDeclaration, SvgFeDeclaration);
+  DECLARE_ACE_TYPE(SvgFeGaussianBlurDeclaration, SvgFeDeclaration);
 
 public:
-    SvgFeGaussianBlurDeclaration() = default;
-    ~SvgFeGaussianBlurDeclaration() override = default;
-    void InitializeStyle() override;
+  SvgFeGaussianBlurDeclaration() = default;
+  ~SvgFeGaussianBlurDeclaration() override = default;
+  void InitializeStyle() override;
 
-    void SetStdDeviation(const std::vector<float>& stdDeviation)
-    {
-        if (stdDeviation.empty() || stdDeviation.size() > 2) {
-            return;
-        }
-        auto& attribute = MaybeResetAttribute<SvgFeGaussianBlurAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.stdDeviationX = stdDeviation[0];
-        attribute.stdDeviationY = stdDeviation.size() > 1 ? stdDeviation[1] : stdDeviation[0];
+  void SetStdDeviation(const std::vector<float> &stdDeviation) {
+    if (stdDeviation.empty() || stdDeviation.size() > 2) {
+      return;
     }
+    auto &attribute = MaybeResetAttribute<SvgFeGaussianBlurAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.stdDeviationX = stdDeviation[0];
+    attribute.stdDeviationY =
+        stdDeviation.size() > 1 ? stdDeviation[1] : stdDeviation[0];
+  }
 
-    void SetEdgeMode(const std::string& edgeMode)
-    {
-        static const LinearMapNode<FeEdgeMode> EDGE_MODE_TABLE[] = {
-            { "duplicate", FeEdgeMode::EDGE_DUPLICATE },
-            { "none", FeEdgeMode::EDGE_NONE },
-            { "wrap", FeEdgeMode::EDGE_WRAP },
-        };
-        int64_t inIndex = BinarySearchFindIndex(EDGE_MODE_TABLE, ArraySize(EDGE_MODE_TABLE), edgeMode.c_str());
-        if (inIndex != -1) {
-            auto& attribute = MaybeResetAttribute<SvgFeGaussianBlurAttribute>(AttributeTag::SPECIALIZED_ATTR);
-            attribute.edgeMode = EDGE_MODE_TABLE[inIndex].value;
-        }
+  void SetEdgeMode(const std::string &edgeMode) {
+    static const LinearMapNode<FeEdgeMode> EDGE_MODE_TABLE[] = {
+        {"duplicate", FeEdgeMode::EDGE_DUPLICATE},
+        {"none", FeEdgeMode::EDGE_NONE},
+        {"wrap", FeEdgeMode::EDGE_WRAP},
+    };
+    int64_t inIndex = BinarySearchFindIndex(
+        EDGE_MODE_TABLE, ArraySize(EDGE_MODE_TABLE), edgeMode.c_str());
+    if (inIndex != -1) {
+      auto &attribute = MaybeResetAttribute<SvgFeGaussianBlurAttribute>(
+          AttributeTag::SPECIALIZED_ATTR);
+      attribute.edgeMode = EDGE_MODE_TABLE[inIndex].value;
     }
+  }
 
-    double GetStdDeviationX() const
-    {
-        auto& attribute = static_cast<SvgFeGaussianBlurAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.stdDeviationX;
-    }
+  double GetStdDeviationX() const {
+    auto &attribute = static_cast<SvgFeGaussianBlurAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.stdDeviationX;
+  }
 
-    double GetStdDeviationY() const
-    {
-        auto& attribute = static_cast<SvgFeGaussianBlurAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.stdDeviationY;
-    }
+  double GetStdDeviationY() const {
+    auto &attribute = static_cast<SvgFeGaussianBlurAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.stdDeviationY;
+  }
 
-    const FeEdgeMode& GetEdgeMode() const
-    {
-        auto& attribute = static_cast<SvgFeGaussianBlurAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.edgeMode;
-    }
+  const FeEdgeMode &GetEdgeMode() const {
+    auto &attribute = static_cast<SvgFeGaussianBlurAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.edgeMode;
+  }
 
 protected:
-    void InitSpecialized() override;
-    bool SetSpecializedValue(const std::pair<std::string, std::string>& attr) override;
+  void InitSpecialized() override;
+  bool
+  SetSpecializedValue(const std::pair<std::string, std::string> &attr) override;
 };
 
 } // namespace OHOS::Ace

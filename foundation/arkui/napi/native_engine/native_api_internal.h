@@ -19,49 +19,48 @@
 #include "napi/native_api.h"
 #include "native_engine.h"
 
-static inline napi_status napi_clear_last_error(napi_env env)
-{
-    ((NativeEngine*)env)->ClearLastError();
-    return napi_ok;
+static inline napi_status napi_clear_last_error(napi_env env) {
+  ((NativeEngine *)env)->ClearLastError();
+  return napi_ok;
 }
 
 static inline napi_status napi_set_last_error(napi_env env,
                                               napi_status error_code,
                                               uint32_t engine_error_code = 0,
-                                              void* engine_reserved = nullptr)
-{
-    ((NativeEngine*)env)->SetLastError(error_code, engine_error_code, engine_reserved);
-    return error_code;
+                                              void *engine_reserved = nullptr) {
+  ((NativeEngine *)env)
+      ->SetLastError(error_code, engine_error_code, engine_reserved);
+  return error_code;
 }
 
-#define RETURN_STATUS_IF_FALSE(env, condition, status) \
-    if (!(condition)) {                                \
-        return napi_set_last_error((env), (status));   \
-    }
+#define RETURN_STATUS_IF_FALSE(env, condition, status)                         \
+  if (!(condition)) {                                                          \
+    return napi_set_last_error((env), (status));                               \
+  }
 
-#define CHECK_ENV(env)           \
-    if ((env) == nullptr) {      \
-        return napi_invalid_arg; \
-    }
+#define CHECK_ENV(env)                                                         \
+  if ((env) == nullptr) {                                                      \
+    return napi_invalid_arg;                                                   \
+  }
 
-#define CHECK_ARG(env, arg) RETURN_STATUS_IF_FALSE((env), ((arg) != nullptr), napi_invalid_arg)
+#define CHECK_ARG(env, arg)                                                    \
+  RETURN_STATUS_IF_FALSE((env), ((arg) != nullptr), napi_invalid_arg)
 
 #define NAPI_PREAMBLE(env)                                                     \
-    CHECK_ENV((env));                                                          \
-    RETURN_STATUS_IF_FALSE(                                                    \
-        (env),                                                                 \
-        (reinterpret_cast<NativeEngine*>(env))->lastException_.IsEmpty(),      \
-        napi_pending_exception);                                               \
-        napi_clear_last_error((env));                                          \
-    TryCatch tryCatch(env)
+  CHECK_ENV((env));                                                            \
+  RETURN_STATUS_IF_FALSE(                                                      \
+      (env),                                                                   \
+      (reinterpret_cast<NativeEngine *>(env))->lastException_.IsEmpty(),       \
+      napi_pending_exception);                                                 \
+  napi_clear_last_error((env));                                                \
+  TryCatch tryCatch(env)
 
 #define GET_RETURN_STATUS(env)                                                 \
-    (!tryCatch.HasCaught()                                                     \
-        ? napi_ok                                                              \
-        : napi_set_last_error((env), napi_pending_exception))
+  (!tryCatch.HasCaught() ? napi_ok                                             \
+                         : napi_set_last_error((env), napi_pending_exception))
 
-#define CHECK_WITH_RETURN(condition, status)   \
-    if (!(condition)) {                        \
-        return status;                         \
-    }
+#define CHECK_WITH_RETURN(condition, status)                                   \
+  if (!(condition)) {                                                          \
+    return status;                                                             \
+  }
 #endif /* FOUNDATION_ACE_NAPI_NATIVE_ENGINE_NATIVE_API_INTERNAL_H */

@@ -22,8 +22,8 @@
 
 namespace OHOS {
 namespace AbilityRuntime {
-void InitWorkerModule(
-    NativeEngine& engine, const std::string& codePath, bool isDebugVersion, bool isBundle);
+void InitWorkerModule(NativeEngine &engine, const std::string &codePath,
+                      bool isDebugVersion, bool isBundle);
 void StartDebuggerInWorkerModule();
 } // namespace AbilityRuntime
 } // namespace OHOS

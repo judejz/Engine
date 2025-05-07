@@ -23,27 +23,26 @@
 namespace OHOS::Ace::NG {
 class SelectOverlayScrollNotifier {
 public:
-    static inline void NotifyOnScrollCallback(WeakPtr<ScrollablePattern> pattern, float offset, int32_t source)
-    {
-        NotifyOnScrollEvent(pattern, offset, source);
-    }
+  static inline void NotifyOnScrollCallback(WeakPtr<ScrollablePattern> pattern,
+                                            float offset, int32_t source) {
+    NotifyOnScrollEvent(pattern, offset, source);
+  }
 
-    static inline void NotifyOnScrollEnd(WeakPtr<ScrollablePattern> pattern)
-    {
-        NotifyOnScrollEvent(pattern, 0, -1);
-    }
+  static inline void NotifyOnScrollEnd(WeakPtr<ScrollablePattern> pattern) {
+    NotifyOnScrollEvent(pattern, 0, -1);
+  }
 
-    static inline void NotifyOnScrollEvent(WeakPtr<ScrollablePattern> pattern, float offset, int32_t source)
-    {
-        auto scrollablePattern = pattern.Upgrade();
-        CHECK_NULL_VOID(scrollablePattern);
-        auto host = scrollablePattern->GetHost();
-        CHECK_NULL_VOID(host);
-        auto context = host->GetContext();
-        CHECK_NULL_VOID(context);
-        context->GetSelectOverlayManager()->NotifyOnScrollCallback(
-            host->GetId(), scrollablePattern->GetAxis(), offset, source);
-    }
+  static inline void NotifyOnScrollEvent(WeakPtr<ScrollablePattern> pattern,
+                                         float offset, int32_t source) {
+    auto scrollablePattern = pattern.Upgrade();
+    CHECK_NULL_VOID(scrollablePattern);
+    auto host = scrollablePattern->GetHost();
+    CHECK_NULL_VOID(host);
+    auto context = host->GetContext();
+    CHECK_NULL_VOID(context);
+    context->GetSelectOverlayManager()->NotifyOnScrollCallback(
+        host->GetId(), scrollablePattern->GetAxis(), offset, source);
+  }
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_SELECT_OVERLAY_SELECT_OVERLAY_SCROLL_NOTIFIER_H

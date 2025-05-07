@@ -22,31 +22,24 @@
 namespace OHOS::Ace::NG {
 class FormLinkInfo final {
 public:
-    FormLinkInfo() = default;
+  FormLinkInfo() = default;
 
-    ~FormLinkInfo() = default;
+  ~FormLinkInfo() = default;
 
-    void SetAction(const std::string& action)
-    {
-        action_ = action;
-    }
+  void SetAction(const std::string &action) { action_ = action; }
 
-    void SetFomLinkRect(const RectF& rect)
-    {
-        formLinkRect_ = rect;
-    }
+  void SetFomLinkRect(const RectF &rect) { formLinkRect_ = rect; }
 
-    std::string ToString()
-    {
-        auto json = JsonUtil::Create(true);
-        json->Put("action", action_.c_str());
-        json->Put("formLinkRect", formLinkRect_.ToString().c_str());
-        return json->ToString();
-    }
+  std::string ToString() {
+    auto json = JsonUtil::Create(true);
+    json->Put("action", action_.c_str());
+    json->Put("formLinkRect", formLinkRect_.ToString().c_str());
+    return json->ToString();
+  }
 
 private:
-    RectF formLinkRect_;
-    std::string action_;
+  RectF formLinkRect_;
+  std::string action_;
 };
 
 } // namespace OHOS::Ace::NG

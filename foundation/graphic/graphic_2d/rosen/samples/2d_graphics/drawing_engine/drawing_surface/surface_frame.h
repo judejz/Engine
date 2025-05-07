@@ -24,11 +24,12 @@ namespace OHOS {
 namespace Rosen {
 class SurfaceFrame {
 public:
-    SurfaceFrame() = default;
-    virtual ~SurfaceFrame() = default;
-    virtual void SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height) = 0;
-    virtual GraphicColorGamut GetColorSpace() const = 0;
-    virtual void SetColorSpace(GraphicColorGamut colorSpace) = 0;
+  SurfaceFrame() = default;
+  virtual ~SurfaceFrame() = default;
+  virtual void SetDamageRegion(int32_t left, int32_t top, int32_t width,
+                               int32_t height) = 0;
+  virtual GraphicColorGamut GetColorSpace() const = 0;
+  virtual void SetColorSpace(GraphicColorGamut colorSpace) = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

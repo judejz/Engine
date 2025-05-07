@@ -19,14 +19,8 @@ namespace OHOS::Ace {
 
 thread_local uint64_t CardScope::currentId_ = 0;
 
-uint64_t CardScope::CurrentId()
-{
-    return currentId_;
-}
+uint64_t CardScope::CurrentId() { return currentId_; }
 
-void CardScope::UpdateCurrent(uint64_t id)
-{
-    currentId_ = id;
-}
+void CardScope::UpdateCurrent(uint64_t id) { currentId_ = id; }
 
 } // namespace OHOS::Ace

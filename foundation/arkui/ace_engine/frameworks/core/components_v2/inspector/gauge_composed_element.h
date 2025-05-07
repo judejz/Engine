@@ -22,25 +22,26 @@
 
 namespace OHOS::Ace::V2 {
 class ACE_EXPORT GaugeComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(GaugeComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(GaugeComposedElement, InspectorComposedElement)
 
 public:
-    explicit GaugeComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~GaugeComposedElement() override = default;
+  explicit GaugeComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~GaugeComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetValue() const;
-    std::string GetMaxValue() const;
-    std::string GetMinValue() const;
-    std::string GetStartAngle() const;
-    std::string GetEndAngle() const;
-    std::string GetStrokeWidth() const;
-    std::string GetColors() const;
+  std::string GetValue() const;
+  std::string GetMaxValue() const;
+  std::string GetMinValue() const;
+  std::string GetStartAngle() const;
+  std::string GetEndAngle() const;
+  std::string GetStrokeWidth() const;
+  std::string GetColors() const;
 
 private:
-    RefPtr<RenderProgress> GetRenderProgress() const;
+  RefPtr<RenderProgress> GetRenderProgress() const;
 };
 } // namespace OHOS::Ace::V2
 

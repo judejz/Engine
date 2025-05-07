@@ -21,18 +21,22 @@
 #include "core/components_ng/render/shape_painter.h"
 
 namespace OHOS::Ace::NG {
-void LinePainter::DrawLine(RSCanvas& canvas, const LinePaintProperty& linePaintProperty, OffsetF offset)
-{
-    RSPen pen;
-    if (!ShapePainter::SetPen(pen, linePaintProperty)) {
-        return;
-    }
-    canvas.AttachPen(pen);
-    PointF startPoint_ = PointF(linePaintProperty.GetStartPointValue().first.ConvertToPx(),
-        linePaintProperty.GetStartPointValue().second.ConvertToPx());
-    PointF endPoint_ = PointF(linePaintProperty.GetEndPointValue().first.ConvertToPx(),
-        linePaintProperty.GetEndPointValue().second.ConvertToPx());
-    canvas.DrawLine(ToRSPoint(startPoint_ + offset), ToRSPoint(endPoint_ + offset));
-    canvas.DetachPen();
+void LinePainter::DrawLine(RSCanvas &canvas,
+                           const LinePaintProperty &linePaintProperty,
+                           OffsetF offset) {
+  RSPen pen;
+  if (!ShapePainter::SetPen(pen, linePaintProperty)) {
+    return;
+  }
+  canvas.AttachPen(pen);
+  PointF startPoint_ =
+      PointF(linePaintProperty.GetStartPointValue().first.ConvertToPx(),
+             linePaintProperty.GetStartPointValue().second.ConvertToPx());
+  PointF endPoint_ =
+      PointF(linePaintProperty.GetEndPointValue().first.ConvertToPx(),
+             linePaintProperty.GetEndPointValue().second.ConvertToPx());
+  canvas.DrawLine(ToRSPoint(startPoint_ + offset),
+                  ToRSPoint(endPoint_ + offset));
+  canvas.DetachPen();
 }
 } // namespace OHOS::Ace::NG

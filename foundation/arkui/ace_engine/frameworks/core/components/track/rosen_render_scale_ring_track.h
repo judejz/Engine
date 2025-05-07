@@ -21,13 +21,13 @@
 namespace OHOS::Ace {
 
 class RosenRenderScaleRingTrack : public RenderScaleRingTrack {
-    DECLARE_ACE_TYPE(RosenRenderScaleRingTrack, RenderScaleRingTrack);
+  DECLARE_ACE_TYPE(RosenRenderScaleRingTrack, RenderScaleRingTrack);
 
 public:
-    RosenRenderScaleRingTrack() = default;
-    ~RosenRenderScaleRingTrack() override = default;
+  RosenRenderScaleRingTrack() = default;
+  ~RosenRenderScaleRingTrack() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 };
 
 } // namespace OHOS::Ace

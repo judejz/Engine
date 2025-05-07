@@ -15,9 +15,9 @@
 #ifndef FOUNDATION_ACE_ADAPTER_CAPABILITY_JAVA_JNI_SYSTEM_FONT_MANAGER_H
 #define FOUNDATION_ACE_ADAPTER_CAPABILITY_JAVA_JNI_SYSTEM_FONT_MANAGER_H
 
+#include <map>
 #include <string>
 #include <vector>
-#include <map>
 
 #include "core/common/font_manager.h"
 
@@ -27,15 +27,16 @@ using FontInfoMap = std::map<std::string, FontInfo>;
 
 class SystemFontManager {
 public:
-    SystemFontManager() = default;
-    virtual ~SystemFontManager() = default;
+  SystemFontManager() = default;
+  virtual ~SystemFontManager() = default;
 
-    void GetSystemFontList(std::vector<std::string>& fontList);
-    bool GetSystemFont(const std::string& fontName, FontInfo& fontInfo);
+  void GetSystemFontList(std::vector<std::string> &fontList);
+  bool GetSystemFont(const std::string &fontName, FontInfo &fontInfo);
+
 private:
-    void GetSystemFontInfoMap();
+  void GetSystemFontInfoMap();
 
-    static std::unique_ptr<FontInfoMap> fontInfoMap_;
+  static std::unique_ptr<FontInfoMap> fontInfoMap_;
 };
 } // namespace OHOS::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_CAPABILITY_JAVA_JNI_SYSTEM_FONT_MANAGER_H

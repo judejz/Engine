@@ -27,13 +27,13 @@ inline constexpr double TIME_DEFAULT_COUNT = 60000.0;
 inline const char DEFAULT_FORMAT[] = "HH:mm:ss.S";
 
 struct TextTimerAttribute : Attribute {
-    double inputCount = TIME_DEFAULT_COUNT;
-    bool isCountDown_ = false;
-    std::string format_ = DEFAULT_FORMAT;
+  double inputCount = TIME_DEFAULT_COUNT;
+  bool isCountDown_ = false;
+  std::string format_ = DEFAULT_FORMAT;
 };
 
 struct TextTimerStyle : Style {
-    TextStyle textStyle;
+  TextStyle textStyle;
 };
 
 struct TextTimerEvent : Event {};
@@ -41,70 +41,68 @@ struct TextTimerEvent : Event {};
 struct TextTimerMethod : Method {};
 
 class TextTimerDeclaration : public Declaration {
-    DECLARE_ACE_TYPE(TextTimerDeclaration, Declaration);
+  DECLARE_ACE_TYPE(TextTimerDeclaration, Declaration);
 
 public:
-    TextTimerDeclaration();
-    ~TextTimerDeclaration() override = default;
+  TextTimerDeclaration();
+  ~TextTimerDeclaration() override = default;
 
-    const RefPtr<TextTimerController>& GetTextTimerController() const
-    {
-        return textTimerController_;
-    }
+  const RefPtr<TextTimerController> &GetTextTimerController() const {
+    return textTimerController_;
+  }
 
-    double GetInputCount() const
-    {
-        auto& attribute = static_cast<TextTimerAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.inputCount;
-    }
+  double GetInputCount() const {
+    auto &attribute = static_cast<TextTimerAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.inputCount;
+  }
 
-    void SetInputCount(double value)
-    {
-        auto& attribute = MaybeResetAttribute<TextTimerAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.inputCount = value;
-    }
+  void SetInputCount(double value) {
+    auto &attribute =
+        MaybeResetAttribute<TextTimerAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.inputCount = value;
+  }
 
-    bool GetIsCountDown() const
-    {
-        auto& attribute = static_cast<TextTimerAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.isCountDown_;
-    }
+  bool GetIsCountDown() const {
+    auto &attribute = static_cast<TextTimerAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.isCountDown_;
+  }
 
-    void SetIsCountDown(bool value)
-    {
-        auto& attribute = MaybeResetAttribute<TextTimerAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.isCountDown_ = value;
-    }
+  void SetIsCountDown(bool value) {
+    auto &attribute =
+        MaybeResetAttribute<TextTimerAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.isCountDown_ = value;
+  }
 
-    const std::string& GetFormat() const
-    {
-        auto& attribute = static_cast<TextTimerAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.format_;
-    }
+  const std::string &GetFormat() const {
+    auto &attribute = static_cast<TextTimerAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.format_;
+  }
 
-    void SetFormat(const std::string& value)
-    {
-        auto& attribute = MaybeResetAttribute<TextTimerAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.format_ = value;
-    }
+  void SetFormat(const std::string &value) {
+    auto &attribute =
+        MaybeResetAttribute<TextTimerAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.format_ = value;
+  }
 
-    void SetTextStyle(const TextStyle& textstyle)
-    {
-        auto& style = MaybeResetStyle<TextTimerStyle>(StyleTag::SPECIALIZED_STYLE);
-        style.textStyle = textstyle;
-    }
+  void SetTextStyle(const TextStyle &textstyle) {
+    auto &style = MaybeResetStyle<TextTimerStyle>(StyleTag::SPECIALIZED_STYLE);
+    style.textStyle = textstyle;
+  }
 
-    const TextStyle& GetTextStyle() const
-    {
-        auto& style = static_cast<TextTimerStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.textStyle;
-    }
+  const TextStyle &GetTextStyle() const {
+    auto &style =
+        static_cast<TextTimerStyle &>(GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.textStyle;
+  }
 
 protected:
-    void InitSpecialized() override;
+  void InitSpecialized() override;
 
 private:
-    RefPtr<TextTimerController> textTimerController_;
+  RefPtr<TextTimerController> textTimerController_;
 };
 } // namespace OHOS::Ace
 

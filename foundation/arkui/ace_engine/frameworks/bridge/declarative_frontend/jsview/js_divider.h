@@ -23,13 +23,13 @@ namespace OHOS::Ace::Framework {
 
 class JSDivider : public JSViewAbstract, public JSInteractableView {
 public:
-    static void SetDividerColor(const JSCallbackInfo& info);
-    static void SetVertical(bool isVertical);
-    static void SetLineCap(int lineCap);
-    static void SetStrokeWidth(const JSCallbackInfo& info);
+  static void SetDividerColor(const JSCallbackInfo &info);
+  static void SetVertical(bool isVertical);
+  static void SetLineCap(int lineCap);
+  static void SetStrokeWidth(const JSCallbackInfo &info);
 
-    static void JSBind(BindingTarget globalObj);
-    static void Create();
+  static void JSBind(BindingTarget globalObj);
+  static void Create();
 };
 
 } // namespace OHOS::Ace::Framework

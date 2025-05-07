@@ -19,8 +19,8 @@
 #include "core/interfaces/native/node/node_api.h"
 
 namespace OHOS::Ace::NG::NodeModifier {
-const ArkUITabContentModifier* GetTabContentModifier();
-const CJUITabContentModifier* GetCJUITabContentModifier();
-}
+const ArkUITabContentModifier *GetTabContentModifier();
+const CJUITabContentModifier *GetCJUITabContentModifier();
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_TAB_CONTENT_MODIFIER_H

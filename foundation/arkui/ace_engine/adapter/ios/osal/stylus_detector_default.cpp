@@ -17,30 +17,27 @@
 
 #include "frameworks/base/log/log_wrapper.h"
 namespace OHOS::Ace {
-StylusDetectorDefault* StylusDetectorDefault::GetInstance()
-{
-    static StylusDetectorDefault instance;
-    return &instance;
+StylusDetectorDefault *StylusDetectorDefault::GetInstance() {
+  static StylusDetectorDefault instance;
+  return &instance;
 }
 
-bool StylusDetectorDefault::IsEnable()
-{
-    return isEnable_;
-}
+bool StylusDetectorDefault::IsEnable() { return isEnable_; }
 
 bool StylusDetectorDefault::RegisterStylusInteractionListener(
-    const std::string& bundleName, const std::shared_ptr<IStylusDetectorCallback>& callback)
-{
-    return false;
+    const std::string &bundleName,
+    const std::shared_ptr<IStylusDetectorCallback> &callback) {
+  return false;
 }
 
-void StylusDetectorDefault::UnRegisterStylusInteractionListener(const std::string& bundleName) {}
+void StylusDetectorDefault::UnRegisterStylusInteractionListener(
+    const std::string &bundleName) {}
 
-bool StylusDetectorDefault::Notify(const NotifyInfo& notifyInfo)
-{
-    defaultNodeId_ = 0;
-    return false;
+bool StylusDetectorDefault::Notify(const NotifyInfo &notifyInfo) {
+  defaultNodeId_ = 0;
+  return false;
 }
 
-void StylusDetectorDefault::ExecuteCommand(const std::vector<std::string>& params) {}
+void StylusDetectorDefault::ExecuteCommand(
+    const std::vector<std::string> &params) {}
 } // namespace OHOS::Ace

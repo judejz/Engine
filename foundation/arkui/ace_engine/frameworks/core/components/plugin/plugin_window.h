@@ -27,34 +27,33 @@
 namespace OHOS::Ace {
 class ACE_EXPORT PluginWindow : public Window {
 public:
-    explicit PluginWindow(WeakPtr<PipelineBase> context) : Window(nullptr), outSidePipelineContext_(context) {}
-    ~PluginWindow()
-    {
-        auto context = outSidePipelineContext_.Upgrade();
-        if (!context) {
-            return;
-        }
-        context->RemoveSubWindowVsyncCallback(pluginWindowId_);
-    };
+  explicit PluginWindow(WeakPtr<PipelineBase> context)
+      : Window(nullptr), outSidePipelineContext_(context) {}
+  ~PluginWindow() {
+    auto context = outSidePipelineContext_.Upgrade();
+    if (!context) {
+      return;
+    }
+    context->RemoveSubWindowVsyncCallback(pluginWindowId_);
+  };
 
-    void RequestFrame() override;
+  void RequestFrame() override;
 
-    void Destroy() override {}
+  void Destroy() override {}
 
-    void SetRootRenderNode(const RefPtr<RenderNode>& root) override {}
+  void SetRootRenderNode(const RefPtr<RenderNode> &root) override {}
 
-    void SetVsyncCallback(AceVsyncCallback&& callback) override;
+  void SetVsyncCallback(AceVsyncCallback &&callback) override;
 
-    void SetPluginWindowId(int64_t pluginWindowId)
-    {
-        pluginWindowId_ = pluginWindowId;
-    };
+  void SetPluginWindowId(int64_t pluginWindowId) {
+    pluginWindowId_ = pluginWindowId;
+  };
 
 private:
-    WeakPtr<PipelineBase> outSidePipelineContext_;
-    int64_t pluginWindowId_ = -1;
+  WeakPtr<PipelineBase> outSidePipelineContext_;
+  int64_t pluginWindowId_ = -1;
 
-    ACE_DISALLOW_COPY_AND_MOVE(PluginWindow);
+  ACE_DISALLOW_COPY_AND_MOVE(PluginWindow);
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENT_PLUGIN_PLUGIN_WINDOW_H

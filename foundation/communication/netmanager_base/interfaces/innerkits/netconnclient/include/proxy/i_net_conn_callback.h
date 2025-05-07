@@ -19,35 +19,42 @@
 #include "conn_ipc_interface_code.h"
 #include "iremote_broker.h"
 
-#include "net_specifier.h"
-#include "net_link_info.h"
 #include "net_handle.h"
+#include "net_link_info.h"
+#include "net_specifier.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
 class INetConnCallback : public IRemoteBroker {
 public:
-    virtual ~INetConnCallback() = default;
-public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetManagerStandard.INetConnCallback");
+  virtual ~INetConnCallback() = default;
 
 public:
-    virtual int32_t NetAvailable(sptr<NetHandle> &netHandle) = 0;
-    virtual int32_t NetCapabilitiesChange(sptr<NetHandle> &netHandle, const sptr<NetAllCapabilities> &netAllCap) = 0;
-    virtual int32_t NetConnectionPropertiesChange(sptr<NetHandle> &netHandle, const sptr<NetLinkInfo> &info) = 0;
-    virtual int32_t NetLost(sptr<NetHandle> &netHandle) = 0;
-    virtual int32_t NetUnavailable() = 0;
-    virtual int32_t NetBlockStatusChange(sptr<NetHandle> &netHandle, bool blocked) = 0;
+  DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetManagerStandard.INetConnCallback");
+
+public:
+  virtual int32_t NetAvailable(sptr<NetHandle> &netHandle) = 0;
+  virtual int32_t
+  NetCapabilitiesChange(sptr<NetHandle> &netHandle,
+                        const sptr<NetAllCapabilities> &netAllCap) = 0;
+  virtual int32_t
+  NetConnectionPropertiesChange(sptr<NetHandle> &netHandle,
+                                const sptr<NetLinkInfo> &info) = 0;
+  virtual int32_t NetLost(sptr<NetHandle> &netHandle) = 0;
+  virtual int32_t NetUnavailable() = 0;
+  virtual int32_t NetBlockStatusChange(sptr<NetHandle> &netHandle,
+                                       bool blocked) = 0;
 };
 
 class IPreAirplaneCallback : public IRemoteBroker {
 public:
-    virtual ~IPreAirplaneCallback() = default;
-public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetManagerStandard.IPreAirplaneCallback");
+  virtual ~IPreAirplaneCallback() = default;
 
 public:
-    virtual int32_t PreAirplaneStart() = 0;
+  DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetManagerStandard.IPreAirplaneCallback");
+
+public:
+  virtual int32_t PreAirplaneStart() = 0;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

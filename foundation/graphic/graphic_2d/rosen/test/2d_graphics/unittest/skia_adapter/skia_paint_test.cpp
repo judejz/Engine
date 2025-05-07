@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include <cstddef>
 #include "core/SkPaint.h"
 #include "gtest/gtest.h"
+#include <cstddef>
 #define private public
 #include "skia_adapter/skia_paint.h"
 #undef private
@@ -36,10 +36,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaPaintTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaPaintTest::SetUpTestCase() {}
@@ -53,11 +53,10 @@ void SkiaPaintTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPaintTest, AsBlendMode001, TestSize.Level1)
-{
-    Brush brush;
-    SkiaPaint skiaPaint;
-    skiaPaint.AsBlendMode(brush);
+HWTEST_F(SkiaPaintTest, AsBlendMode001, TestSize.Level1) {
+  Brush brush;
+  SkiaPaint skiaPaint;
+  skiaPaint.AsBlendMode(brush);
 }
 
 /**
@@ -66,13 +65,12 @@ HWTEST_F(SkiaPaintTest, AsBlendMode001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPaintTest, BrushToSkPaint001, TestSize.Level1)
-{
-    Brush brush;
-    brush.SetAntiAlias(true);
-    SkPaint skPaint;
-    SkiaPaint::BrushToSkPaint(brush, skPaint);
-    EXPECT_TRUE(skPaint.isAntiAlias());
+HWTEST_F(SkiaPaintTest, BrushToSkPaint001, TestSize.Level1) {
+  Brush brush;
+  brush.SetAntiAlias(true);
+  SkPaint skPaint;
+  SkiaPaint::BrushToSkPaint(brush, skPaint);
+  EXPECT_TRUE(skPaint.isAntiAlias());
 }
 
 /**
@@ -81,20 +79,19 @@ HWTEST_F(SkiaPaintTest, BrushToSkPaint001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPaintTest, BrushToSkPaint002, TestSize.Level1)
-{
-    Brush brush;
-    brush.SetAntiAlias(true);
-    Color4f color;
-    auto space = std::make_shared<ColorSpace>();
-    brush.SetColor(color, space);
-    brush.SetAlpha(100);
-    brush.SetShaderEffect(ShaderEffect::CreateColorShader(0xFF000000));
-    auto blender = std::make_shared<Blender>();
-    brush.SetBlender(blender);
-    SkPaint skPaint;
-    SkiaPaint::BrushToSkPaint(brush, skPaint);
-    EXPECT_TRUE(skPaint.isAntiAlias());
+HWTEST_F(SkiaPaintTest, BrushToSkPaint002, TestSize.Level1) {
+  Brush brush;
+  brush.SetAntiAlias(true);
+  Color4f color;
+  auto space = std::make_shared<ColorSpace>();
+  brush.SetColor(color, space);
+  brush.SetAlpha(100);
+  brush.SetShaderEffect(ShaderEffect::CreateColorShader(0xFF000000));
+  auto blender = std::make_shared<Blender>();
+  brush.SetBlender(blender);
+  SkPaint skPaint;
+  SkiaPaint::BrushToSkPaint(brush, skPaint);
+  EXPECT_TRUE(skPaint.isAntiAlias());
 }
 
 /**
@@ -103,13 +100,12 @@ HWTEST_F(SkiaPaintTest, BrushToSkPaint002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPaintTest, PenToSkPaint001, TestSize.Level1)
-{
-    Pen pen;
-    pen.SetAntiAlias(true);
-    SkPaint skPaint;
-    SkiaPaint::PenToSkPaint(pen, skPaint);
-    EXPECT_TRUE(skPaint.isAntiAlias());
+HWTEST_F(SkiaPaintTest, PenToSkPaint001, TestSize.Level1) {
+  Pen pen;
+  pen.SetAntiAlias(true);
+  SkPaint skPaint;
+  SkiaPaint::PenToSkPaint(pen, skPaint);
+  EXPECT_TRUE(skPaint.isAntiAlias());
 }
 
 /**
@@ -118,15 +114,14 @@ HWTEST_F(SkiaPaintTest, PenToSkPaint001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPaintTest, PenToSkPaint002, TestSize.Level1)
-{
-    Pen pen;
-    pen.SetAntiAlias(true);
-    pen.SetCapStyle(Pen::CapStyle::SQUARE_CAP);
-    pen.SetJoinStyle(Pen::JoinStyle::ROUND_JOIN);
-    SkPaint skPaint;
-    SkiaPaint::PenToSkPaint(pen, skPaint);
-    EXPECT_TRUE(skPaint.isAntiAlias());
+HWTEST_F(SkiaPaintTest, PenToSkPaint002, TestSize.Level1) {
+  Pen pen;
+  pen.SetAntiAlias(true);
+  pen.SetCapStyle(Pen::CapStyle::SQUARE_CAP);
+  pen.SetJoinStyle(Pen::JoinStyle::ROUND_JOIN);
+  SkPaint skPaint;
+  SkiaPaint::PenToSkPaint(pen, skPaint);
+  EXPECT_TRUE(skPaint.isAntiAlias());
 }
 
 /**
@@ -135,21 +130,20 @@ HWTEST_F(SkiaPaintTest, PenToSkPaint002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPaintTest, PenToSkPaint003, TestSize.Level1)
-{
-    Pen pen;
-    pen.SetAntiAlias(true);
-    Color4f color;
-    auto space = std::make_shared<ColorSpace>();
-    pen.SetColor(color, space);
-    pen.SetBlendMode(BlendMode::CLEAR);
-    pen.SetCapStyle(Pen::CapStyle::ROUND_CAP);
-    pen.SetJoinStyle(Pen::JoinStyle::BEVEL_JOIN);
-    pen.SetShaderEffect(ShaderEffect::CreateColorShader(0xFF000000));
-    pen.SetPathEffect(PathEffect::CreateCornerPathEffect(10));
-    SkPaint skPaint;
-    SkiaPaint::PenToSkPaint(pen, skPaint);
-    EXPECT_TRUE(skPaint.isAntiAlias());
+HWTEST_F(SkiaPaintTest, PenToSkPaint003, TestSize.Level1) {
+  Pen pen;
+  pen.SetAntiAlias(true);
+  Color4f color;
+  auto space = std::make_shared<ColorSpace>();
+  pen.SetColor(color, space);
+  pen.SetBlendMode(BlendMode::CLEAR);
+  pen.SetCapStyle(Pen::CapStyle::ROUND_CAP);
+  pen.SetJoinStyle(Pen::JoinStyle::BEVEL_JOIN);
+  pen.SetShaderEffect(ShaderEffect::CreateColorShader(0xFF000000));
+  pen.SetPathEffect(PathEffect::CreateCornerPathEffect(10));
+  SkPaint skPaint;
+  SkiaPaint::PenToSkPaint(pen, skPaint);
+  EXPECT_TRUE(skPaint.isAntiAlias());
 }
 
 /**
@@ -158,17 +152,16 @@ HWTEST_F(SkiaPaintTest, PenToSkPaint003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPaintTest, PaintToSkPaint001, TestSize.Level1)
-{
-    Paint paint;
-    paint.SetAntiAlias(true);
-    auto space = std::make_shared<ColorSpace>();
-    Color4f color;
-    paint.SetColor(color, space);
-    paint.SetBlendMode(BlendMode::CLEAR);
-    SkPaint skPaint;
-    SkiaPaint::PaintToSkPaint(paint, skPaint);
-    EXPECT_TRUE(skPaint.isAntiAlias());
+HWTEST_F(SkiaPaintTest, PaintToSkPaint001, TestSize.Level1) {
+  Paint paint;
+  paint.SetAntiAlias(true);
+  auto space = std::make_shared<ColorSpace>();
+  Color4f color;
+  paint.SetColor(color, space);
+  paint.SetBlendMode(BlendMode::CLEAR);
+  SkPaint skPaint;
+  SkiaPaint::PaintToSkPaint(paint, skPaint);
+  EXPECT_TRUE(skPaint.isAntiAlias());
 }
 
 /**
@@ -177,22 +170,21 @@ HWTEST_F(SkiaPaintTest, PaintToSkPaint001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPaintTest, ApplyStrokeParam001, TestSize.Level1)
-{
-    Paint paint;
-    paint.SetStyle(Paint::PaintStyle::PAINT_FILL);
-    paint.SetCapStyle(Pen::CapStyle::ROUND_CAP);
-    paint.SetJoinStyle(Pen::JoinStyle::BEVEL_JOIN);
-    paint.SetPathEffect(PathEffect::CreateCornerPathEffect(10));
-    SkiaPaint skiaPaint;
-    SkPaint skPaint;
-    skiaPaint.ApplyStrokeParam(paint, skPaint);
-    Paint paint2;
-    paint2.SetStyle(Paint::PaintStyle::PAINT_FILL);
-    paint2.SetCapStyle(Pen::CapStyle::SQUARE_CAP);
-    paint2.SetJoinStyle(Pen::JoinStyle::ROUND_JOIN);
-    paint2.SetPathEffect(PathEffect::CreateCornerPathEffect(10));
-    skiaPaint.ApplyStrokeParam(paint2, skPaint);
+HWTEST_F(SkiaPaintTest, ApplyStrokeParam001, TestSize.Level1) {
+  Paint paint;
+  paint.SetStyle(Paint::PaintStyle::PAINT_FILL);
+  paint.SetCapStyle(Pen::CapStyle::ROUND_CAP);
+  paint.SetJoinStyle(Pen::JoinStyle::BEVEL_JOIN);
+  paint.SetPathEffect(PathEffect::CreateCornerPathEffect(10));
+  SkiaPaint skiaPaint;
+  SkPaint skPaint;
+  skiaPaint.ApplyStrokeParam(paint, skPaint);
+  Paint paint2;
+  paint2.SetStyle(Paint::PaintStyle::PAINT_FILL);
+  paint2.SetCapStyle(Pen::CapStyle::SQUARE_CAP);
+  paint2.SetJoinStyle(Pen::JoinStyle::ROUND_JOIN);
+  paint2.SetPathEffect(PathEffect::CreateCornerPathEffect(10));
+  skiaPaint.ApplyStrokeParam(paint2, skPaint);
 }
 
 /**
@@ -201,14 +193,13 @@ HWTEST_F(SkiaPaintTest, ApplyStrokeParam001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPaintTest, ComputeFastBounds001, TestSize.Level1)
-{
-    Brush brush;
-    Rect rect;
-    SkiaPaint skiaPaint;
-    skiaPaint.ComputeFastBounds(brush, rect, nullptr);
-    Rect storage;
-    skiaPaint.ComputeFastBounds(brush, rect, &storage);
+HWTEST_F(SkiaPaintTest, ComputeFastBounds001, TestSize.Level1) {
+  Brush brush;
+  Rect rect;
+  SkiaPaint skiaPaint;
+  skiaPaint.ComputeFastBounds(brush, rect, nullptr);
+  Rect storage;
+  skiaPaint.ComputeFastBounds(brush, rect, &storage);
 }
 
 /**
@@ -217,22 +208,21 @@ HWTEST_F(SkiaPaintTest, ComputeFastBounds001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPaintTest, GetFillPath001, TestSize.Level1)
-{
-    SkiaPaint skiaPaint;
-    Pen pen;
-    pen.SetPathEffect(PathEffect::CreateCornerPathEffect(10));
-    pen.SetWidth(10);
-    Path srcPath;
-    Path dstPath;
-    srcPath.LineTo(100, 100); // 100: x, y
-    Rect rect(0, 0, 100, 100); // 100: right, bottom
-    Matrix matrix;
-    bool ret = false;
-    ret = skiaPaint.GetFillPath(pen, srcPath, dstPath, &rect, matrix);
-    EXPECT_TRUE(ret);
-    ret = skiaPaint.GetFillPath(pen, srcPath, dstPath, nullptr, matrix);
-    EXPECT_TRUE(ret);
+HWTEST_F(SkiaPaintTest, GetFillPath001, TestSize.Level1) {
+  SkiaPaint skiaPaint;
+  Pen pen;
+  pen.SetPathEffect(PathEffect::CreateCornerPathEffect(10));
+  pen.SetWidth(10);
+  Path srcPath;
+  Path dstPath;
+  srcPath.LineTo(100, 100);  // 100: x, y
+  Rect rect(0, 0, 100, 100); // 100: right, bottom
+  Matrix matrix;
+  bool ret = false;
+  ret = skiaPaint.GetFillPath(pen, srcPath, dstPath, &rect, matrix);
+  EXPECT_TRUE(ret);
+  ret = skiaPaint.GetFillPath(pen, srcPath, dstPath, nullptr, matrix);
+  EXPECT_TRUE(ret);
 }
 } // namespace Drawing
 } // namespace Rosen

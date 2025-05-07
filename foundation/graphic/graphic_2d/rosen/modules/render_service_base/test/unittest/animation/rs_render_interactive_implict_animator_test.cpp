@@ -27,15 +27,15 @@ namespace OHOS {
 namespace Rosen {
 class RSRenderInteractiveImplictAnimatorTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 
-    static constexpr InteractiveImplictAnimatorId ANIMATOR_ID = 10001;
-    static constexpr NodeId NODE_ID = 10002;
-    static constexpr AnimationId ANIMATION_ID = 10003;
-    static constexpr uint64_t PROPERTY_ID = 10004;
+  static constexpr InteractiveImplictAnimatorId ANIMATOR_ID = 10001;
+  static constexpr NodeId NODE_ID = 10002;
+  static constexpr AnimationId ANIMATION_ID = 10003;
+  static constexpr uint64_t PROPERTY_ID = 10004;
 };
 
 void RSRenderInteractiveImplictAnimatorTest::SetUpTestCase() {}
@@ -48,32 +48,35 @@ void RSRenderInteractiveImplictAnimatorTest::TearDown() {}
  * @tc.desc: Verify the AddAnimations
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderInteractiveImplictAnimatorTest, AddAnimations001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest AddAnimations001 start";
-    RSContext context;
-    auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(ANIMATOR_ID, context.weak_from_this());
-    EXPECT_TRUE(animator != nullptr);
-    std::vector<std::pair<NodeId, AnimationId>> animations1;
-    animations1.emplace_back(0, 0);
-    animator->AddAnimations(animations1);
+HWTEST_F(RSRenderInteractiveImplictAnimatorTest, AddAnimations001,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest AddAnimations001 start";
+  RSContext context;
+  auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(
+      ANIMATOR_ID, context.weak_from_this());
+  EXPECT_TRUE(animator != nullptr);
+  std::vector<std::pair<NodeId, AnimationId>> animations1;
+  animations1.emplace_back(0, 0);
+  animator->AddAnimations(animations1);
 
-    auto renderNode = std::make_shared<RSCanvasRenderNode>(NODE_ID);
-    context.GetMutableNodeMap().RegisterRenderNode(renderNode);
-    std::vector<std::pair<NodeId, AnimationId>> animations2;
-    animations2.emplace_back(NODE_ID, 0);
-    animator->AddAnimations(animations2);
+  auto renderNode = std::make_shared<RSCanvasRenderNode>(NODE_ID);
+  context.GetMutableNodeMap().RegisterRenderNode(renderNode);
+  std::vector<std::pair<NodeId, AnimationId>> animations2;
+  animations2.emplace_back(NODE_ID, 0);
+  animator->AddAnimations(animations2);
 
-    auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
-    auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property, property1, property2);
-    renderNode->GetAnimationManager().AddAnimation(renderCurveAnimation);
-    std::vector<std::pair<NodeId, AnimationId>> animations3;
-    animations3.emplace_back(NODE_ID, ANIMATION_ID);
-    animator->AddAnimations(animations3);
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest AddAnimations001 end";
+  auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
+  auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
+      ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+  renderNode->GetAnimationManager().AddAnimation(renderCurveAnimation);
+  std::vector<std::pair<NodeId, AnimationId>> animations3;
+  animations3.emplace_back(NODE_ID, ANIMATION_ID);
+  animator->AddAnimations(animations3);
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest AddAnimations001 end";
 }
 
 /**
@@ -81,17 +84,20 @@ HWTEST_F(RSRenderInteractiveImplictAnimatorTest, AddAnimations001, TestSize.Leve
  * @tc.desc: Verify the AddAnimations
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderInteractiveImplictAnimatorTest, AddAnimations002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest AddAnimations002 start";
-    auto context = std::make_shared<RSContext>();
-    auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(ANIMATOR_ID, context);
-    EXPECT_TRUE(animator != nullptr);
-    context = nullptr;
-    std::vector<std::pair<NodeId, AnimationId>> animations1;
-    animations1.emplace_back(0, 0);
-    animator->AddAnimations(animations1);
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest AddAnimations002 end";
+HWTEST_F(RSRenderInteractiveImplictAnimatorTest, AddAnimations002,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest AddAnimations002 start";
+  auto context = std::make_shared<RSContext>();
+  auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(
+      ANIMATOR_ID, context);
+  EXPECT_TRUE(animator != nullptr);
+  context = nullptr;
+  std::vector<std::pair<NodeId, AnimationId>> animations1;
+  animations1.emplace_back(0, 0);
+  animator->AddAnimations(animations1);
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest AddAnimations002 end";
 }
 
 /**
@@ -99,26 +105,29 @@ HWTEST_F(RSRenderInteractiveImplictAnimatorTest, AddAnimations002, TestSize.Leve
  * @tc.desc: Verify the PauseAnimator
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderInteractiveImplictAnimatorTest, PauseAnimator001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest PauseAnimator001 start";
-    RSContext context;
-    auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(ANIMATOR_ID, context.weak_from_this());
-    EXPECT_TRUE(animator != nullptr);
-    auto renderNode = std::make_shared<RSCanvasRenderNode>(NODE_ID);
-    context.GetMutableNodeMap().RegisterRenderNode(renderNode);
-    auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
-    auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property, property1, property2);
-    renderNode->GetAnimationManager().AddAnimation(renderCurveAnimation);
+HWTEST_F(RSRenderInteractiveImplictAnimatorTest, PauseAnimator001,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest PauseAnimator001 start";
+  RSContext context;
+  auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(
+      ANIMATOR_ID, context.weak_from_this());
+  EXPECT_TRUE(animator != nullptr);
+  auto renderNode = std::make_shared<RSCanvasRenderNode>(NODE_ID);
+  context.GetMutableNodeMap().RegisterRenderNode(renderNode);
+  auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
+  auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
+      ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+  renderNode->GetAnimationManager().AddAnimation(renderCurveAnimation);
 
-    std::vector<std::pair<NodeId, AnimationId>> animations;
-    animations.emplace_back(NODE_ID, ANIMATION_ID);
-    animator->AddAnimations(animations);
-    animator->PauseAnimator();
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest PauseAnimator001 end";
+  std::vector<std::pair<NodeId, AnimationId>> animations;
+  animations.emplace_back(NODE_ID, ANIMATION_ID);
+  animator->AddAnimations(animations);
+  animator->PauseAnimator();
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest PauseAnimator001 end";
 }
 
 /**
@@ -126,15 +135,18 @@ HWTEST_F(RSRenderInteractiveImplictAnimatorTest, PauseAnimator001, TestSize.Leve
  * @tc.desc: Verify the PauseAnimator
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderInteractiveImplictAnimatorTest, PauseAnimator002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest PauseAnimator002 start";
-    auto context = std::make_shared<RSContext>();
-    auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(ANIMATOR_ID, context);
-    EXPECT_TRUE(animator != nullptr);
-    context = nullptr;
-    animator->PauseAnimator();
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest PauseAnimator002 end";
+HWTEST_F(RSRenderInteractiveImplictAnimatorTest, PauseAnimator002,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest PauseAnimator002 start";
+  auto context = std::make_shared<RSContext>();
+  auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(
+      ANIMATOR_ID, context);
+  EXPECT_TRUE(animator != nullptr);
+  context = nullptr;
+  animator->PauseAnimator();
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest PauseAnimator002 end";
 }
 
 /**
@@ -142,26 +154,29 @@ HWTEST_F(RSRenderInteractiveImplictAnimatorTest, PauseAnimator002, TestSize.Leve
  * @tc.desc: Verify the ContinueAnimator
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderInteractiveImplictAnimatorTest, ContinueAnimator001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest ContinueAnimator001 start";
-    RSContext context;
-    auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(ANIMATOR_ID, context.weak_from_this());
-    EXPECT_TRUE(animator != nullptr);
-    auto renderNode = std::make_shared<RSCanvasRenderNode>(NODE_ID);
-    context.GetMutableNodeMap().RegisterRenderNode(renderNode);
-    auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
-    auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property, property1, property2);
-    renderNode->GetAnimationManager().AddAnimation(renderCurveAnimation);
+HWTEST_F(RSRenderInteractiveImplictAnimatorTest, ContinueAnimator001,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest ContinueAnimator001 start";
+  RSContext context;
+  auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(
+      ANIMATOR_ID, context.weak_from_this());
+  EXPECT_TRUE(animator != nullptr);
+  auto renderNode = std::make_shared<RSCanvasRenderNode>(NODE_ID);
+  context.GetMutableNodeMap().RegisterRenderNode(renderNode);
+  auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
+  auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
+      ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+  renderNode->GetAnimationManager().AddAnimation(renderCurveAnimation);
 
-    std::vector<std::pair<NodeId, AnimationId>> animations;
-    animations.emplace_back(NODE_ID, ANIMATION_ID);
-    animator->AddAnimations(animations);
-    animator->ContinueAnimator();
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest ContinueAnimator001 end";
+  std::vector<std::pair<NodeId, AnimationId>> animations;
+  animations.emplace_back(NODE_ID, ANIMATION_ID);
+  animator->AddAnimations(animations);
+  animator->ContinueAnimator();
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest ContinueAnimator001 end";
 }
 
 /**
@@ -169,15 +184,18 @@ HWTEST_F(RSRenderInteractiveImplictAnimatorTest, ContinueAnimator001, TestSize.L
  * @tc.desc: Verify the ContinueAnimator
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderInteractiveImplictAnimatorTest, ContinueAnimator002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest ContinueAnimator002 start";
-    auto context = std::make_shared<RSContext>();
-    auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(ANIMATOR_ID, context);
-    EXPECT_TRUE(animator != nullptr);
-    context = nullptr;
-    animator->ContinueAnimator();
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest ContinueAnimator002 end";
+HWTEST_F(RSRenderInteractiveImplictAnimatorTest, ContinueAnimator002,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest ContinueAnimator002 start";
+  auto context = std::make_shared<RSContext>();
+  auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(
+      ANIMATOR_ID, context);
+  EXPECT_TRUE(animator != nullptr);
+  context = nullptr;
+  animator->ContinueAnimator();
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest ContinueAnimator002 end";
 }
 
 /**
@@ -185,26 +203,29 @@ HWTEST_F(RSRenderInteractiveImplictAnimatorTest, ContinueAnimator002, TestSize.L
  * @tc.desc: Verify the FinishAnimator
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderInteractiveImplictAnimatorTest, FinishAnimator001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest FinishAnimator001 start";
-    RSContext context;
-    auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(ANIMATOR_ID, context.weak_from_this());
-    EXPECT_TRUE(animator != nullptr);
-    auto renderNode = std::make_shared<RSCanvasRenderNode>(NODE_ID);
-    context.GetMutableNodeMap().RegisterRenderNode(renderNode);
-    auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
-    auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property, property1, property2);
-    renderNode->GetAnimationManager().AddAnimation(renderCurveAnimation);
+HWTEST_F(RSRenderInteractiveImplictAnimatorTest, FinishAnimator001,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest FinishAnimator001 start";
+  RSContext context;
+  auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(
+      ANIMATOR_ID, context.weak_from_this());
+  EXPECT_TRUE(animator != nullptr);
+  auto renderNode = std::make_shared<RSCanvasRenderNode>(NODE_ID);
+  context.GetMutableNodeMap().RegisterRenderNode(renderNode);
+  auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
+  auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
+      ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+  renderNode->GetAnimationManager().AddAnimation(renderCurveAnimation);
 
-    std::vector<std::pair<NodeId, AnimationId>> animations;
-    animations.emplace_back(NODE_ID, ANIMATION_ID);
-    animator->AddAnimations(animations);
-    animator->FinishAnimator(RSInteractiveAnimationPosition::CURRENT);
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest FinishAnimator001 end";
+  std::vector<std::pair<NodeId, AnimationId>> animations;
+  animations.emplace_back(NODE_ID, ANIMATION_ID);
+  animator->AddAnimations(animations);
+  animator->FinishAnimator(RSInteractiveAnimationPosition::CURRENT);
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest FinishAnimator001 end";
 }
 
 /**
@@ -212,15 +233,18 @@ HWTEST_F(RSRenderInteractiveImplictAnimatorTest, FinishAnimator001, TestSize.Lev
  * @tc.desc: Verify the FinishAnimator
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderInteractiveImplictAnimatorTest, FinishAnimator002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest FinishAnimator002 start";
-    auto context = std::make_shared<RSContext>();
-    auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(ANIMATOR_ID, context);
-    EXPECT_TRUE(animator != nullptr);
-    context = nullptr;
-    animator->FinishAnimator(RSInteractiveAnimationPosition::CURRENT);
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest FinishAnimator002 end";
+HWTEST_F(RSRenderInteractiveImplictAnimatorTest, FinishAnimator002,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest FinishAnimator002 start";
+  auto context = std::make_shared<RSContext>();
+  auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(
+      ANIMATOR_ID, context);
+  EXPECT_TRUE(animator != nullptr);
+  context = nullptr;
+  animator->FinishAnimator(RSInteractiveAnimationPosition::CURRENT);
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest FinishAnimator002 end";
 }
 
 /**
@@ -228,26 +252,29 @@ HWTEST_F(RSRenderInteractiveImplictAnimatorTest, FinishAnimator002, TestSize.Lev
  * @tc.desc: Verify the ReverseAnimator
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderInteractiveImplictAnimatorTest, ReverseAnimator001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest ReverseAnimator001 start";
-    RSContext context;
-    auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(ANIMATOR_ID, context.weak_from_this());
-    EXPECT_TRUE(animator != nullptr);
-    auto renderNode = std::make_shared<RSCanvasRenderNode>(NODE_ID);
-    context.GetMutableNodeMap().RegisterRenderNode(renderNode);
-    auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
-    auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property, property1, property2);
-    renderNode->GetAnimationManager().AddAnimation(renderCurveAnimation);
+HWTEST_F(RSRenderInteractiveImplictAnimatorTest, ReverseAnimator001,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest ReverseAnimator001 start";
+  RSContext context;
+  auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(
+      ANIMATOR_ID, context.weak_from_this());
+  EXPECT_TRUE(animator != nullptr);
+  auto renderNode = std::make_shared<RSCanvasRenderNode>(NODE_ID);
+  context.GetMutableNodeMap().RegisterRenderNode(renderNode);
+  auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
+  auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
+      ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+  renderNode->GetAnimationManager().AddAnimation(renderCurveAnimation);
 
-    std::vector<std::pair<NodeId, AnimationId>> animations;
-    animations.emplace_back(NODE_ID, ANIMATION_ID);
-    animator->AddAnimations(animations);
-    animator->ReverseAnimator();
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest ReverseAnimator001 end";
+  std::vector<std::pair<NodeId, AnimationId>> animations;
+  animations.emplace_back(NODE_ID, ANIMATION_ID);
+  animator->AddAnimations(animations);
+  animator->ReverseAnimator();
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest ReverseAnimator001 end";
 }
 
 /**
@@ -255,15 +282,18 @@ HWTEST_F(RSRenderInteractiveImplictAnimatorTest, ReverseAnimator001, TestSize.Le
  * @tc.desc: Verify the ReverseAnimator
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderInteractiveImplictAnimatorTest, ReverseAnimator002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest ReverseAnimator002 start";
-    auto context = std::make_shared<RSContext>();
-    auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(ANIMATOR_ID, context);
-    EXPECT_TRUE(animator != nullptr);
-    context = nullptr;
-    animator->ReverseAnimator();
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest ReverseAnimator002 end";
+HWTEST_F(RSRenderInteractiveImplictAnimatorTest, ReverseAnimator002,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest ReverseAnimator002 start";
+  auto context = std::make_shared<RSContext>();
+  auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(
+      ANIMATOR_ID, context);
+  EXPECT_TRUE(animator != nullptr);
+  context = nullptr;
+  animator->ReverseAnimator();
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest ReverseAnimator002 end";
 }
 
 /**
@@ -271,26 +301,29 @@ HWTEST_F(RSRenderInteractiveImplictAnimatorTest, ReverseAnimator002, TestSize.Le
  * @tc.desc: Verify the SetFractionAnimator
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderInteractiveImplictAnimatorTest, SetFractionAnimator001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest SetFractionAnimator001 start";
-    RSContext context;
-    auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(ANIMATOR_ID, context.weak_from_this());
-    EXPECT_TRUE(animator != nullptr);
-    auto renderNode = std::make_shared<RSCanvasRenderNode>(NODE_ID);
-    context.GetMutableNodeMap().RegisterRenderNode(renderNode);
-    auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
-    auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property, property1, property2);
-    renderNode->GetAnimationManager().AddAnimation(renderCurveAnimation);
+HWTEST_F(RSRenderInteractiveImplictAnimatorTest, SetFractionAnimator001,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest SetFractionAnimator001 start";
+  RSContext context;
+  auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(
+      ANIMATOR_ID, context.weak_from_this());
+  EXPECT_TRUE(animator != nullptr);
+  auto renderNode = std::make_shared<RSCanvasRenderNode>(NODE_ID);
+  context.GetMutableNodeMap().RegisterRenderNode(renderNode);
+  auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
+  auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
+      ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+  renderNode->GetAnimationManager().AddAnimation(renderCurveAnimation);
 
-    std::vector<std::pair<NodeId, AnimationId>> animations;
-    animations.emplace_back(NODE_ID, ANIMATION_ID);
-    animator->AddAnimations(animations);
-    animator->SetFractionAnimator(1.0f);
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest SetFractionAnimator001 end";
+  std::vector<std::pair<NodeId, AnimationId>> animations;
+  animations.emplace_back(NODE_ID, ANIMATION_ID);
+  animator->AddAnimations(animations);
+  animator->SetFractionAnimator(1.0f);
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest SetFractionAnimator001 end";
 }
 
 /**
@@ -298,15 +331,18 @@ HWTEST_F(RSRenderInteractiveImplictAnimatorTest, SetFractionAnimator001, TestSiz
  * @tc.desc: Verify the SetFractionAnimator
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderInteractiveImplictAnimatorTest, SetFractionAnimator002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest SetFractionAnimator002 start";
-    auto context = std::make_shared<RSContext>();
-    auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(ANIMATOR_ID, context);
-    EXPECT_TRUE(animator != nullptr);
-    context = nullptr;
-    animator->SetFractionAnimator(1.0f);
-    GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest SetFractionAnimator002 end";
+HWTEST_F(RSRenderInteractiveImplictAnimatorTest, SetFractionAnimator002,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest SetFractionAnimator002 start";
+  auto context = std::make_shared<RSContext>();
+  auto animator = std::make_shared<RSRenderInteractiveImplictAnimator>(
+      ANIMATOR_ID, context);
+  EXPECT_TRUE(animator != nullptr);
+  context = nullptr;
+  animator->SetFractionAnimator(1.0f);
+  GTEST_LOG_(INFO)
+      << "RSRenderInteractiveImplictAnimatorTest SetFractionAnimator002 end";
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "rs_profiler_socket.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -22,10 +22,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSProfilerSocketTest : public testing::Test {
 public:
-    static void SetUpTestCase() {};
-    static void TearDownTestCase() {};
-    void SetUp() override {};
-    void TearDown() override {};
+  static void SetUpTestCase(){};
+  static void TearDownTestCase(){};
+  void SetUp() override{};
+  void TearDown() override{};
 };
 
 /*
@@ -34,13 +34,13 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerSocketTest, RSProfilerSocketStateTest, testing::ext::TestSize.Level1)
-{
-    Socket s;
-    EXPECT_EQ(s.GetState(), SocketState::INITIAL);
+HWTEST_F(RSProfilerSocketTest, RSProfilerSocketStateTest,
+         testing::ext::TestSize.Level1) {
+  Socket s;
+  EXPECT_EQ(s.GetState(), SocketState::INITIAL);
 
-    s.SetState(SocketState::CREATE);
-    EXPECT_EQ(s.GetState(), SocketState::CREATE);
+  s.SetState(SocketState::CREATE);
+  EXPECT_EQ(s.GetState(), SocketState::CREATE);
 }
 
 /*
@@ -49,14 +49,14 @@ HWTEST_F(RSProfilerSocketTest, RSProfilerSocketStateTest, testing::ext::TestSize
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerSocketTest, RSProfilerSocketShutdownTest, testing::ext::TestSize.Level1)
-{
-    Socket s;
-    s.Open(5050);
-    s.Shutdown();
-    EXPECT_EQ(s.GetState(), SocketState::SHUTDOWN);
-    EXPECT_EQ(s.socket_, -1);
-    EXPECT_EQ(s.client_, -1);
+HWTEST_F(RSProfilerSocketTest, RSProfilerSocketShutdownTest,
+         testing::ext::TestSize.Level1) {
+  Socket s;
+  s.Open(5050);
+  s.Shutdown();
+  EXPECT_EQ(s.GetState(), SocketState::SHUTDOWN);
+  EXPECT_EQ(s.socket_, -1);
+  EXPECT_EQ(s.client_, -1);
 }
 
 /*
@@ -65,13 +65,13 @@ HWTEST_F(RSProfilerSocketTest, RSProfilerSocketShutdownTest, testing::ext::TestS
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerSocketTest, RSProfilerSocketAcceptClientTest, testing::ext::TestSize.Level1)
-{
-    Socket s;
-    s.AcceptClient();
-    EXPECT_EQ(s.GetState(), SocketState::SHUTDOWN);
-    EXPECT_EQ(s.socket_, -1);
-    EXPECT_EQ(s.client_, -1);
+HWTEST_F(RSProfilerSocketTest, RSProfilerSocketAcceptClientTest,
+         testing::ext::TestSize.Level1) {
+  Socket s;
+  s.AcceptClient();
+  EXPECT_EQ(s.GetState(), SocketState::SHUTDOWN);
+  EXPECT_EQ(s.socket_, -1);
+  EXPECT_EQ(s.client_, -1);
 }
 
 /*
@@ -80,14 +80,14 @@ HWTEST_F(RSProfilerSocketTest, RSProfilerSocketAcceptClientTest, testing::ext::T
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSProfilerSocketTest, RSProfilerSocketGetStatusTest, testing::ext::TestSize.Level1)
-{
-    Socket s;
-    bool readyToReceive;
-    bool readyToSend;
-    s.GetStatus(readyToReceive, readyToSend);
-    EXPECT_FALSE(readyToReceive);
-    EXPECT_FALSE(readyToSend);
+HWTEST_F(RSProfilerSocketTest, RSProfilerSocketGetStatusTest,
+         testing::ext::TestSize.Level1) {
+  Socket s;
+  bool readyToReceive;
+  bool readyToSend;
+  s.GetStatus(readyToReceive, readyToSend);
+  EXPECT_FALSE(readyToReceive);
+  EXPECT_FALSE(readyToSend);
 }
 
 } // namespace OHOS::Rosen

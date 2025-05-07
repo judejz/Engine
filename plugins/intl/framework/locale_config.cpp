@@ -23,28 +23,25 @@ using namespace std;
 
 unique_ptr<Plugin::INTL> LocaleConfig::plugin = Plugin::INTL::Create();
 
-string LocaleConfig::GetSystemLocale()
-{
-    if (!plugin) {
-        return "";
-    }
-    return plugin->GetSystemLocale();
+string LocaleConfig::GetSystemLocale() {
+  if (!plugin) {
+    return "";
+  }
+  return plugin->GetSystemLocale();
 }
 
-string LocaleConfig::GetSystemTimezone()
-{
-    if (!plugin) {
-        return "";
-    }
-    return plugin->GetSystemTimezone();
+string LocaleConfig::GetSystemTimezone() {
+  if (!plugin) {
+    return "";
+  }
+  return plugin->GetSystemTimezone();
 }
 
-bool LocaleConfig::Is24HourClock()
-{
-    if (!plugin) {
-        return false;
-    }
-    return plugin->Is24HourClock();
+bool LocaleConfig::Is24HourClock() {
+  if (!plugin) {
+    return false;
+  }
+  return plugin->Is24HourClock();
 }
 } // namespace I18n
 } // namespace Global

@@ -20,18 +20,17 @@
 #include "pipeline/rs_recording_canvas.h"
 #endif
 
-#if defined (OHOS_STANDARD_SYSTEM) && defined (ENABLE_ROSEN_BACKEND)
+#if defined(OHOS_STANDARD_SYSTEM) && defined(ENABLE_ROSEN_BACKEND)
 #include <ui/rs_surface_node.h>
 #endif
 #include "core/components_ng/render/adapter/rosen_render_surface.h"
 namespace OHOS::Ace::NG {
-void WebContentModifier::onDraw(DrawingContext& drawingContext)
-{
-    ACE_SCOPED_TRACE("WebContentModifier::onDraw");
-    auto surface = DynamicCast<NG::RosenRenderSurface>(renderSuface_);
-    if (surface) {
-        surface->DrawBuffer();
-        return;
-    }
+void WebContentModifier::onDraw(DrawingContext &drawingContext) {
+  ACE_SCOPED_TRACE("WebContentModifier::onDraw");
+  auto surface = DynamicCast<NG::RosenRenderSurface>(renderSuface_);
+  if (surface) {
+    surface->DrawBuffer();
+    return;
+  }
 }
 } // namespace OHOS::Ace::NG

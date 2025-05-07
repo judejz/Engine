@@ -16,24 +16,27 @@
 #ifndef FOUNDATION_ADAPTER_CAPABILITY_SURFACE_ACESURFACEVIEW_H
 #define FOUNDATION_ADAPTER_CAPABILITY_SURFACE_ACESURFACEVIEW_H
 
+#import "IAceOnCallResourceMethod.h"
+#import "IAceOnResourceEvent.h"
+#import "IAceSurface.h"
 #import <AVFoundation/AVFoundation.h>
 #import <UIKit/UIKit.h>
-#import "IAceOnResourceEvent.h"
-#import "IAceOnCallResourceMethod.h"
-#import "IAceSurface.h"
 NS_ASSUME_NONNULL_BEGIN
 
 @interface AceSurfaceView : UIView
-- (instancetype)initWithId:(int64_t)incId callback:(IAceOnResourceEvent)callback
-    param:(NSDictionary*)initParam superTarget:(id)target abilityInstanceId:(int32_t)abilityInstanceId
-    delegate:(id<IAceSurface>)delegate;
+- (instancetype)initWithId:(int64_t)incId
+                  callback:(IAceOnResourceEvent)callback
+                     param:(NSDictionary *)initParam
+               superTarget:(id)target
+         abilityInstanceId:(int32_t)abilityInstanceId
+                  delegate:(id<IAceSurface>)delegate;
 
 /**
  * Get the call method map.
  *
  * @return Map
  */
-- (NSDictionary<NSString*, IAceOnCallSyncResourceMethod>*)getCallMethod;
+- (NSDictionary<NSString *, IAceOnCallSyncResourceMethod> *)getCallMethod;
 
 /**
  * Set the size of the texture
@@ -41,7 +44,7 @@ NS_ASSUME_NONNULL_BEGIN
  * @param params size params
  * @return result of setting texture size
  */
-- (NSString*)setSurfaceBounds:(NSDictionary*)params;
+- (NSString *)setSurfaceBounds:(NSDictionary *)params;
 
 /**
  * Release the surface.

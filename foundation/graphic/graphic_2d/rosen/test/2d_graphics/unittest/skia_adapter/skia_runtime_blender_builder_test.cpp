@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
 #include "skia_adapter/skia_runtime_blender_builder.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -25,10 +25,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaRuntimeBlenderBuilderTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaRuntimeBlenderBuilderTest::SetUpTestCase() {}
@@ -42,10 +42,9 @@ void SkiaRuntimeBlenderBuilderTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I91EQ7
  */
-HWTEST_F(SkiaRuntimeBlenderBuilderTest, MakeBlender001, TestSize.Level1)
-{
-    SkiaRuntimeBlenderBuilder skiaRuntimeBlenderBuilder1;
-    EXPECT_TRUE(!skiaRuntimeBlenderBuilder1.MakeBlender());
+HWTEST_F(SkiaRuntimeBlenderBuilderTest, MakeBlender001, TestSize.Level1) {
+  SkiaRuntimeBlenderBuilder skiaRuntimeBlenderBuilder1;
+  EXPECT_TRUE(!skiaRuntimeBlenderBuilder1.MakeBlender());
 }
 
 /**
@@ -54,10 +53,9 @@ HWTEST_F(SkiaRuntimeBlenderBuilderTest, MakeBlender001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EQ7
  */
-HWTEST_F(SkiaRuntimeBlenderBuilderTest, SetUniform001, TestSize.Level1)
-{
-    SkiaRuntimeBlenderBuilder skiaRuntimeBlenderBuilder1;
-    skiaRuntimeBlenderBuilder1.SetUniform("uniform", 1.0f);
+HWTEST_F(SkiaRuntimeBlenderBuilderTest, SetUniform001, TestSize.Level1) {
+  SkiaRuntimeBlenderBuilder skiaRuntimeBlenderBuilder1;
+  skiaRuntimeBlenderBuilder1.SetUniform("uniform", 1.0f);
 }
 } // namespace Drawing
 } // namespace Rosen

@@ -24,43 +24,43 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderSvgG::Paint(RenderContext& context, const Offset& offset)
-{
-    auto rsNode = static_cast<RosenRenderContext*>(&context)->GetRSNode();
-    if (rsNode == nullptr) {
-        return;
-    }
+void RosenRenderSvgG::Paint(RenderContext &context, const Offset &offset) {
+  auto rsNode = static_cast<RosenRenderContext *>(&context)->GetRSNode();
+  if (rsNode == nullptr) {
+    return;
+  }
 
-    if (NeedTransform()) {
-        auto [transform, pivotX, pivotY] = GetRawTransformInfo();
-        rsNode->SetPivot(pivotX, pivotY);
-        RosenRenderTransform::SyncTransformToRsNode(rsNode, transform);
-    }
-    RenderNode::Paint(context, offset);
+  if (NeedTransform()) {
+    auto [transform, pivotX, pivotY] = GetRawTransformInfo();
+    rsNode->SetPivot(pivotX, pivotY);
+    RosenRenderTransform::SyncTransformToRsNode(rsNode, transform);
+  }
+  RenderNode::Paint(context, offset);
 }
 
-void RosenRenderSvgG::PaintDirectly(RenderContext& context, const Offset& offset)
-{
-    auto canvas = static_cast<RosenRenderContext*>(&context)->GetCanvas();
-    if (!canvas) {
-        LOGE("Paint canvas is null");
-        return;
-    }
+void RosenRenderSvgG::PaintDirectly(RenderContext &context,
+                                    const Offset &offset) {
+  auto canvas = static_cast<RosenRenderContext *>(&context)->GetCanvas();
+  if (!canvas) {
+    LOGE("Paint canvas is null");
+    return;
+  }
 
 #ifndef USE_ROSEN_DRAWING
-    SkAutoCanvasRestore save(canvas, true);
-    if (NeedTransform()) {
-        canvas->concat(RosenSvgPainter::ToSkMatrix(GetTransformMatrix4Raw()));
-    }
+  SkAutoCanvasRestore save(canvas, true);
+  if (NeedTransform()) {
+    canvas->concat(RosenSvgPainter::ToSkMatrix(GetTransformMatrix4Raw()));
+  }
 #else
-    RSAutoCanvasRestore save(*canvas, true);
-    if (NeedTransform()) {
-        canvas->ConcatMatrix(RosenSvgPainter::ToDrawingMatrix(GetTransformMatrix4Raw()));
-    }
+  RSAutoCanvasRestore save(*canvas, true);
+  if (NeedTransform()) {
+    canvas->ConcatMatrix(
+        RosenSvgPainter::ToDrawingMatrix(GetTransformMatrix4Raw()));
+  }
 #endif
-    PaintMaskLayer(context, offset, offset);
+  PaintMaskLayer(context, offset, offset);
 
-    RenderSvgBase::PaintDirectly(context, offset);
+  RenderSvgBase::PaintDirectly(context, offset);
 }
 
 } // namespace OHOS::Ace

@@ -21,37 +21,39 @@
 namespace OHOS::Ace::Framework {
 
 enum class ToggleType {
-    CHECKBOX = 0,
-    SWITCH,
-    BUTTON,
+  CHECKBOX = 0,
+  SWITCH,
+  BUTTON,
 };
 
 class JSToggle : public JSViewAbstract, public JSInteractableView {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void JsWidth(const JSCallbackInfo& info);
-    static void JsHeight(const JSCallbackInfo& info);
-    static void JsPadding(const JSCallbackInfo& info);
-    static void JsResponseRegion(const JSCallbackInfo& info);
-    static void JsWidth(const JSRef<JSVal>& jsValue);
-    static void JsHeight(const JSRef<JSVal>& jsValue);
-    static void JsSize(const JSCallbackInfo& info);
-    static void OnChange(const JSCallbackInfo& info);
-    static void SelectedColor(const JSCallbackInfo& info);
-    static void SwitchPointColor(const JSCallbackInfo& info);
-    static void SetBackgroundColor(const JSCallbackInfo& info);
-    static void JsHoverEffect(const JSCallbackInfo& info);
-    static void Pop();
-    static void SwitchStyle(const JSCallbackInfo& info);
-    static NG::PaddingPropertyF GetOldPadding(const JSCallbackInfo& info);
-    static NG::PaddingProperty GetNewPadding(const JSCallbackInfo& info);
-    static NG::PaddingProperty GetPadding(const std::optional<CalcDimension>& top,
-        const std::optional<CalcDimension>& bottom, const std::optional<CalcDimension>& left,
-        const std::optional<CalcDimension>& right);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void JsWidth(const JSCallbackInfo &info);
+  static void JsHeight(const JSCallbackInfo &info);
+  static void JsPadding(const JSCallbackInfo &info);
+  static void JsResponseRegion(const JSCallbackInfo &info);
+  static void JsWidth(const JSRef<JSVal> &jsValue);
+  static void JsHeight(const JSRef<JSVal> &jsValue);
+  static void JsSize(const JSCallbackInfo &info);
+  static void OnChange(const JSCallbackInfo &info);
+  static void SelectedColor(const JSCallbackInfo &info);
+  static void SwitchPointColor(const JSCallbackInfo &info);
+  static void SetBackgroundColor(const JSCallbackInfo &info);
+  static void JsHoverEffect(const JSCallbackInfo &info);
+  static void Pop();
+  static void SwitchStyle(const JSCallbackInfo &info);
+  static NG::PaddingPropertyF GetOldPadding(const JSCallbackInfo &info);
+  static NG::PaddingProperty GetNewPadding(const JSCallbackInfo &info);
+  static NG::PaddingProperty
+  GetPadding(const std::optional<CalcDimension> &top,
+             const std::optional<CalcDimension> &bottom,
+             const std::optional<CalcDimension> &left,
+             const std::optional<CalcDimension> &right);
 
 private:
-    static int32_t toggleType_;
+  static int32_t toggleType_;
 };
 
 } // namespace OHOS::Ace::Framework

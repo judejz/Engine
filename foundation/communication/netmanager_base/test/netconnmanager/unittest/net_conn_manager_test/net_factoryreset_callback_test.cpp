@@ -15,8 +15,8 @@
 
 #include "net_factoryreset_callback_test.h"
 
-#include <iostream>
 #include <gtest/gtest.h>
+#include <iostream>
 
 #ifdef GTEST_API_
 #define private public
@@ -32,19 +32,17 @@ NetFactoryResetCallbackTest::NetFactoryResetCallbackTest() {}
 
 NetFactoryResetCallbackTest::~NetFactoryResetCallbackTest() {}
 
-
-int32_t NetFactoryResetCallbackTest::OnNetFactoryReset()
-{
-    std::cout << "NetFactoryResetCallbackTest::OnNetFactoryReset"<< std::endl;
-    return 0;
+int32_t NetFactoryResetCallbackTest::OnNetFactoryReset() {
+  std::cout << "NetFactoryResetCallbackTest::OnNetFactoryReset" << std::endl;
+  return 0;
 }
 
 class NetFactoryResetCallbackBranchTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void NetFactoryResetCallbackBranchTest::SetUpTestCase() {}
@@ -55,15 +53,15 @@ void NetFactoryResetCallbackBranchTest::SetUp() {}
 
 void NetFactoryResetCallbackBranchTest::TearDown() {}
 
-HWTEST_F(NetFactoryResetCallbackBranchTest, NetFactoryResetCallbackBranchTest001, TestSize.Level1)
-{
-    NetFactoryResetCallback callback;
-    sptr<INetFactoryResetCallback> resetCallback = nullptr;
-    int32_t ret = callback.UnregisterNetFactoryResetCallbackAsync(resetCallback);
-    EXPECT_EQ(ret, NETMANAGER_ERR_PARAMETER_ERROR);
+HWTEST_F(NetFactoryResetCallbackBranchTest,
+         NetFactoryResetCallbackBranchTest001, TestSize.Level1) {
+  NetFactoryResetCallback callback;
+  sptr<INetFactoryResetCallback> resetCallback = nullptr;
+  int32_t ret = callback.UnregisterNetFactoryResetCallbackAsync(resetCallback);
+  EXPECT_EQ(ret, NETMANAGER_ERR_PARAMETER_ERROR);
 
-    ret = callback.UnregisterNetFactoryResetCallback(resetCallback);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  ret = callback.UnregisterNetFactoryResetCallback(resetCallback);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

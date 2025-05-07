@@ -20,24 +20,25 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 
-using VectorFfiImageHandle = void*;
+using VectorFfiImageHandle = void *;
 
 extern "C" {
 struct FfiImage {
-    const char* src;
-    int32_t duration;
-    double width;
-    int32_t widthUnit;
-    double height;
-    int32_t heightUnit;
-    double top;
-    int32_t topUnit;
-    double left;
-    int32_t leftUnit;
+  const char *src;
+  int32_t duration;
+  double width;
+  int32_t widthUnit;
+  double height;
+  int32_t heightUnit;
+  double top;
+  int32_t topUnit;
+  double left;
+  int32_t leftUnit;
 };
 
 CJ_EXPORT void FfiOHOSAceFrameworkImageAnimatorCreate();
-CJ_EXPORT void FfiOHOSAceFrameworkImageAnimatorSetImages(VectorFfiImageHandle vecContent);
+CJ_EXPORT void
+FfiOHOSAceFrameworkImageAnimatorSetImages(VectorFfiImageHandle vecContent);
 CJ_EXPORT void FfiOHOSAceFrameworkImageAnimatorSetState(int32_t state);
 CJ_EXPORT void FfiOHOSAceFrameworkImageAnimatorSetDuration(int32_t duration);
 CJ_EXPORT void FfiOHOSAceFrameworkImageAnimatorSetReverse(bool isReverse);
@@ -51,7 +52,8 @@ CJ_EXPORT void FfiOHOSAceFrameworkImageAnimatorOnRepeat(void (*callback)());
 CJ_EXPORT void FfiOHOSAceFrameworkImageAnimatorOnCancel(void (*callback)());
 CJ_EXPORT void FfiOHOSAceFrameworkImageAnimatorOnFinish(void (*callback)());
 CJ_EXPORT VectorFfiImageHandle FfiCJCreateVectorFfiImage(int64_t size);
-CJ_EXPORT void FfiCJVectorFfiImageSetElement(VectorFfiImageHandle yec, int64_t index, FfiImage image);
+CJ_EXPORT void FfiCJVectorFfiImageSetElement(VectorFfiImageHandle yec,
+                                             int64_t index, FfiImage image);
 CJ_EXPORT void FfiCJVectorFfiImageDelete(VectorFfiImageHandle vec);
 }
 

@@ -27,18 +27,21 @@
 namespace OHOS::Ace {
 
 class RosenRenderSvgFe : public AceType {
-    DECLARE_ACE_TYPE(RosenRenderSvgFe, AceType);
+  DECLARE_ACE_TYPE(RosenRenderSvgFe, AceType);
 
 public:
 #ifndef USE_ROSEN_DRAWING
-    virtual void OnAsImageFilter(sk_sp<SkImageFilter>& imageFilter) const {}
-    virtual void OnAsImageFilter(const sk_sp<SkImageFilter>& backImageFilter,
-        const sk_sp<SkImageFilter>& foreImageFilter, sk_sp<SkImageFilter>& imageFilter) const
-    {}
+  virtual void OnAsImageFilter(sk_sp<SkImageFilter> &imageFilter) const {}
+  virtual void OnAsImageFilter(const sk_sp<SkImageFilter> &backImageFilter,
+                               const sk_sp<SkImageFilter> &foreImageFilter,
+                               sk_sp<SkImageFilter> &imageFilter) const {}
 #else
-    virtual void OnAsImageFilter(std::shared_ptr<RSImageFilter>& imageFilter) const {}
-    virtual void OnAsImageFilter(const std::shared_ptr<RSImageFilter>& backImageFilter,
-        const std::shared_ptr<RSImageFilter>& foreImageFilter, std::shared_ptr<RSImageFilter>& imageFilter) const {}
+  virtual void
+  OnAsImageFilter(std::shared_ptr<RSImageFilter> &imageFilter) const {}
+  virtual void
+  OnAsImageFilter(const std::shared_ptr<RSImageFilter> &backImageFilter,
+                  const std::shared_ptr<RSImageFilter> &foreImageFilter,
+                  std::shared_ptr<RSImageFilter> &imageFilter) const {}
 #endif
 };
 

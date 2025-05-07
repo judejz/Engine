@@ -22,15 +22,17 @@
 
 namespace OHOS {
 namespace Rosen {
-class RSWindowAnimationFinishedCallback : public RSWindowAnimationFinishedCallbackStub {
+class RSWindowAnimationFinishedCallback
+    : public RSWindowAnimationFinishedCallbackStub {
 public:
-    explicit RSWindowAnimationFinishedCallback(const std::function<void(void)>& callback);
-    virtual ~RSWindowAnimationFinishedCallback() = default;
+  explicit RSWindowAnimationFinishedCallback(
+      const std::function<void(void)> &callback);
+  virtual ~RSWindowAnimationFinishedCallback() = default;
 
-    void OnAnimationFinished() override;
+  void OnAnimationFinished() override;
 
 private:
-    std::function<void(void)> callback_;
+  std::function<void(void)> callback_;
 };
 } // namespace Rosen
 } // namespace OHOS

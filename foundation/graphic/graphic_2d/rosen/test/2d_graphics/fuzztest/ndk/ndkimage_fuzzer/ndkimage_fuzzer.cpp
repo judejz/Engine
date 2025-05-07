@@ -25,7 +25,6 @@
 #include "drawing_bitmap.h"
 #include "drawing_image.h"
 
-
 namespace OHOS {
 namespace Rosen {
 namespace {
@@ -36,49 +35,47 @@ constexpr size_t ALPHAFORMAT_SIZE = 4;
 
 namespace Drawing {
 
-void NativeDrawingImageTest(const uint8_t* data, size_t size)
-{
-    if (data == nullptr || size < DATA_MIN_SIZE) {
-        return;
-    }
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void NativeDrawingImageTest(const uint8_t *data, size_t size) {
+  if (data == nullptr || size < DATA_MIN_SIZE) {
+    return;
+  }
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    OH_Drawing_Image* image = OH_Drawing_ImageCreate();
-    OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
+  OH_Drawing_Image *image = OH_Drawing_ImageCreate();
+  OH_Drawing_Bitmap *bitmap = OH_Drawing_BitmapCreate();
 
-    OH_Drawing_ImageBuildFromBitmap(nullptr, bitmap);
-    OH_Drawing_ImageBuildFromBitmap(image, bitmap);
-    OH_Drawing_ImageGetWidth(nullptr);
-    OH_Drawing_ImageGetWidth(image);
-    OH_Drawing_ImageGetHeight(nullptr);
-    OH_Drawing_ImageGetHeight(image);
+  OH_Drawing_ImageBuildFromBitmap(nullptr, bitmap);
+  OH_Drawing_ImageBuildFromBitmap(image, bitmap);
+  OH_Drawing_ImageGetWidth(nullptr);
+  OH_Drawing_ImageGetWidth(image);
+  OH_Drawing_ImageGetHeight(nullptr);
+  OH_Drawing_ImageGetHeight(image);
 
-    int32_t width = GetObject<int32_t>();
-    int32_t height = GetObject<int32_t>();
-    uint32_t colorType = GetObject<uint32_t>();
-    uint32_t alphaType = GetObject<uint32_t>();
-    OH_Drawing_Image_Info imageInfo = { width, height,
-        static_cast<OH_Drawing_ColorFormat>(colorType % COLORFORMAT_SIZE),
-        static_cast<OH_Drawing_AlphaFormat>(alphaType % ALPHAFORMAT_SIZE) };
-    OH_Drawing_ImageGetImageInfo(nullptr, &imageInfo);
-    OH_Drawing_ImageGetImageInfo(image, &imageInfo);
+  int32_t width = GetObject<int32_t>();
+  int32_t height = GetObject<int32_t>();
+  uint32_t colorType = GetObject<uint32_t>();
+  uint32_t alphaType = GetObject<uint32_t>();
+  OH_Drawing_Image_Info imageInfo = {
+      width, height,
+      static_cast<OH_Drawing_ColorFormat>(colorType % COLORFORMAT_SIZE),
+      static_cast<OH_Drawing_AlphaFormat>(alphaType % ALPHAFORMAT_SIZE)};
+  OH_Drawing_ImageGetImageInfo(nullptr, &imageInfo);
+  OH_Drawing_ImageGetImageInfo(image, &imageInfo);
 
-    OH_Drawing_BitmapDestroy(bitmap);
-    OH_Drawing_ImageDestroy(image);
+  OH_Drawing_BitmapDestroy(bitmap);
+  OH_Drawing_ImageDestroy(image);
 }
-
 
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeDrawingImageTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::NativeDrawingImageTest(data, size);
+  return 0;
 }

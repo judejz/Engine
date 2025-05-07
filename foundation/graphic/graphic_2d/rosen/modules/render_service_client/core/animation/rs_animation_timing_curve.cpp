@@ -41,91 +41,111 @@ const RSAnimationTimingCurve RSAnimationTimingCurve::EASE_IN_OUT =
 
 const RSAnimationTimingCurve RSAnimationTimingCurve::DEFAULT = EASE_IN_OUT;
 
-const RSAnimationTimingCurve RSAnimationTimingCurve::SPRING = RSAnimationTimingCurve::CreateSpring(0.55f, 0.825f, 0.0f);
+const RSAnimationTimingCurve RSAnimationTimingCurve::SPRING =
+    RSAnimationTimingCurve::CreateSpring(0.55f, 0.825f, 0.0f);
 
 const RSAnimationTimingCurve RSAnimationTimingCurve::INTERACTIVE_SPRING =
     RSAnimationTimingCurve::CreateSpring(0.15f, 0.86f, 0.25f);
 
 RSAnimationTimingCurve::RSAnimationTimingCurve()
-    : RSAnimationTimingCurve(std::make_shared<RSCubicBezierInterpolator>(0.42f, 0.0f, 0.58f, 1.0f))
-{}
-
-RSAnimationTimingCurve::RSAnimationTimingCurve(const std::shared_ptr<RSInterpolator>& interpolator)
-    : interpolator_(interpolator), customCurveFunc_(nullptr)
-{}
-
-RSAnimationTimingCurve::RSAnimationTimingCurve(const std::function<float(float)>& customCurveFunc)
-    : interpolator_(nullptr), customCurveFunc_(customCurveFunc)
-{}
-
-RSAnimationTimingCurve::RSAnimationTimingCurve(float response, float dampingRatio, float blendDuration)
-    : type_(CurveType::SPRING), response_(response), dampingRatio_(dampingRatio), blendDuration_(blendDuration),
-      interpolator_(nullptr), customCurveFunc_(nullptr)
-{}
+    : RSAnimationTimingCurve(std::make_shared<RSCubicBezierInterpolator>(
+          0.42f, 0.0f, 0.58f, 1.0f)) {}
 
 RSAnimationTimingCurve::RSAnimationTimingCurve(
-    float response, float dampingRatio, float initialVelocity, CurveType curveType, float minimumAmplitudeRatio)
-    : type_(curveType), response_(response), dampingRatio_(dampingRatio), initialVelocity_(initialVelocity),
-      minimumAmplitudeRatio_(minimumAmplitudeRatio), interpolator_(nullptr), customCurveFunc_(nullptr)
-{}
+    const std::shared_ptr<RSInterpolator> &interpolator)
+    : interpolator_(interpolator), customCurveFunc_(nullptr) {}
 
-RSAnimationTimingCurve RSAnimationTimingCurve::CreateCustomCurve(const std::function<float(float)>& customCurveFunc)
-{
-    return RSAnimationTimingCurve(customCurveFunc);
+RSAnimationTimingCurve::RSAnimationTimingCurve(
+    const std::function<float(float)> &customCurveFunc)
+    : interpolator_(nullptr), customCurveFunc_(customCurveFunc) {}
+
+RSAnimationTimingCurve::RSAnimationTimingCurve(float response,
+                                               float dampingRatio,
+                                               float blendDuration)
+    : type_(CurveType::SPRING), response_(response),
+      dampingRatio_(dampingRatio), blendDuration_(blendDuration),
+      interpolator_(nullptr), customCurveFunc_(nullptr) {}
+
+RSAnimationTimingCurve::RSAnimationTimingCurve(float response,
+                                               float dampingRatio,
+                                               float initialVelocity,
+                                               CurveType curveType,
+                                               float minimumAmplitudeRatio)
+    : type_(curveType), response_(response), dampingRatio_(dampingRatio),
+      initialVelocity_(initialVelocity),
+      minimumAmplitudeRatio_(minimumAmplitudeRatio), interpolator_(nullptr),
+      customCurveFunc_(nullptr) {}
+
+RSAnimationTimingCurve RSAnimationTimingCurve::CreateCustomCurve(
+    const std::function<float(float)> &customCurveFunc) {
+  return RSAnimationTimingCurve(customCurveFunc);
 }
 
-RSAnimationTimingCurve RSAnimationTimingCurve::CreateCubicCurve(float ctrlX1, float ctrlY1, float ctrlX2, float ctrlY2)
-{
-    return RSAnimationTimingCurve(std::make_shared<RSCubicBezierInterpolator>(ctrlX1, ctrlY1, ctrlX2, ctrlY2));
+RSAnimationTimingCurve RSAnimationTimingCurve::CreateCubicCurve(float ctrlX1,
+                                                                float ctrlY1,
+                                                                float ctrlX2,
+                                                                float ctrlY2) {
+  return RSAnimationTimingCurve(std::make_shared<RSCubicBezierInterpolator>(
+      ctrlX1, ctrlY1, ctrlX2, ctrlY2));
 }
 
-RSAnimationTimingCurve RSAnimationTimingCurve::CreateSpringCurve(
-    float velocity, float mass, float stiffness, float damping)
-{
-    if (stiffness <= 0.0f || mass * stiffness <= 0.0f) {
-        constexpr float response = 0.55f;
-        constexpr float dampingRatio = 0.825f;
-        ROSEN_LOGE("RSAnimationTimingCurve::CreateSpringCurve, invalid parameters.");
-        return RSAnimationTimingCurve(std::make_shared<RSSpringInterpolator>(response, dampingRatio, velocity));
-    }
-    float response = 2 * PI * sqrt(mass / stiffness);
-    float dampingRatio = (damping / (2 * sqrt(mass * stiffness)));
-    return RSAnimationTimingCurve(std::make_shared<RSSpringInterpolator>(response, dampingRatio, velocity));
+RSAnimationTimingCurve
+RSAnimationTimingCurve::CreateSpringCurve(float velocity, float mass,
+                                          float stiffness, float damping) {
+  if (stiffness <= 0.0f || mass * stiffness <= 0.0f) {
+    constexpr float response = 0.55f;
+    constexpr float dampingRatio = 0.825f;
+    ROSEN_LOGE(
+        "RSAnimationTimingCurve::CreateSpringCurve, invalid parameters.");
+    return RSAnimationTimingCurve(std::make_shared<RSSpringInterpolator>(
+        response, dampingRatio, velocity));
+  }
+  float response = 2 * PI * sqrt(mass / stiffness);
+  float dampingRatio = (damping / (2 * sqrt(mass * stiffness)));
+  return RSAnimationTimingCurve(
+      std::make_shared<RSSpringInterpolator>(response, dampingRatio, velocity));
 }
 
-RSAnimationTimingCurve RSAnimationTimingCurve::CreateInterpolatingSpring(
-    float mass, float stiffness, float damping, float velocity, float minimumAmplitudeRatio)
-{
-    if (stiffness <= 0.0f || mass * stiffness <= 0.0f) {
-        constexpr float response = 0.55f;
-        constexpr float dampingRatio = 0.825f;
-        ROSEN_LOGE("RSAnimationTimingCurve::CreateInterpolatingSpring, invalid parameters.");
-        return RSAnimationTimingCurve(
-            response, dampingRatio, velocity, CurveType::INTERPOLATING_SPRING, minimumAmplitudeRatio);
-    }
-    float response = 2 * PI * sqrt(mass / stiffness);
-    float dampingRatio = (damping / (2 * sqrt(mass * stiffness)));
-    return RSAnimationTimingCurve(
-        response, dampingRatio, velocity, CurveType::INTERPOLATING_SPRING, minimumAmplitudeRatio);
+RSAnimationTimingCurve
+RSAnimationTimingCurve::CreateInterpolatingSpring(float mass, float stiffness,
+                                                  float damping, float velocity,
+                                                  float minimumAmplitudeRatio) {
+  if (stiffness <= 0.0f || mass * stiffness <= 0.0f) {
+    constexpr float response = 0.55f;
+    constexpr float dampingRatio = 0.825f;
+    ROSEN_LOGE("RSAnimationTimingCurve::CreateInterpolatingSpring, invalid "
+               "parameters.");
+    return RSAnimationTimingCurve(response, dampingRatio, velocity,
+                                  CurveType::INTERPOLATING_SPRING,
+                                  minimumAmplitudeRatio);
+  }
+  float response = 2 * PI * sqrt(mass / stiffness);
+  float dampingRatio = (damping / (2 * sqrt(mass * stiffness)));
+  return RSAnimationTimingCurve(response, dampingRatio, velocity,
+                                CurveType::INTERPOLATING_SPRING,
+                                minimumAmplitudeRatio);
 }
 
-RSAnimationTimingCurve RSAnimationTimingCurve::CreateStepsCurve(int32_t steps, StepsCurvePosition position)
-{
-    return RSAnimationTimingCurve(std::make_shared<RSStepsInterpolator>(steps, position));
+RSAnimationTimingCurve
+RSAnimationTimingCurve::CreateStepsCurve(int32_t steps,
+                                         StepsCurvePosition position) {
+  return RSAnimationTimingCurve(
+      std::make_shared<RSStepsInterpolator>(steps, position));
 }
 
-RSAnimationTimingCurve RSAnimationTimingCurve::CreateSpring(float response, float dampingRatio, float blendDuration)
-{
-    return RSAnimationTimingCurve(response, dampingRatio, blendDuration);
+RSAnimationTimingCurve
+RSAnimationTimingCurve::CreateSpring(float response, float dampingRatio,
+                                     float blendDuration) {
+  return RSAnimationTimingCurve(response, dampingRatio, blendDuration);
 }
 
-std::shared_ptr<RSInterpolator> RSAnimationTimingCurve::GetInterpolator(int duration) const
-{
-    if (customCurveFunc_ != nullptr) {
-        return std::make_shared<RSCustomInterpolator>(customCurveFunc_, duration);
-    }
+std::shared_ptr<RSInterpolator>
+RSAnimationTimingCurve::GetInterpolator(int duration) const {
+  if (customCurveFunc_ != nullptr) {
+    return std::make_shared<RSCustomInterpolator>(customCurveFunc_, duration);
+  }
 
-    return interpolator_;
+  return interpolator_;
 }
 } // namespace Rosen
 } // namespace OHOS

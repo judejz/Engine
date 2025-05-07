@@ -23,12 +23,15 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkMarqueeCreate(bool start, const char* src, double step, int32_t loop, bool fromStart);
+CJ_EXPORT void FfiOHOSAceFrameworkMarqueeCreate(bool start, const char *src,
+                                                double step, int32_t loop,
+                                                bool fromStart);
 CJ_EXPORT void FfiOHOSAceFrameworkMarqueeSetAllowScale(bool value);
 CJ_EXPORT void FfiOHOSAceFrameworkMarqueeSetFontColor(uint32_t color);
-CJ_EXPORT void FfiOHOSAceFrameworkMarqueeSetFontSize(double value, int32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkMarqueeSetFontWeight(const char* fontWeight);
-CJ_EXPORT void FfiOHOSAceFrameworkMarqueeSetFontFamily(const char* fontFamily);
+CJ_EXPORT void FfiOHOSAceFrameworkMarqueeSetFontSize(double value,
+                                                     int32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkMarqueeSetFontWeight(const char *fontWeight);
+CJ_EXPORT void FfiOHOSAceFrameworkMarqueeSetFontFamily(const char *fontFamily);
 CJ_EXPORT void FfiOHOSAceFrameworkMarqueeOnStart(void (*callback)());
 CJ_EXPORT void FfiOHOSAceFrameworkMarqueeOnBounce(void (*callback)());
 CJ_EXPORT void FfiOHOSAceFrameworkMarqueeOnFinish(void (*callback)());

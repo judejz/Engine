@@ -24,38 +24,44 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 
 namespace OHOS::Ace::NG {
-void WindowSceneModel::Create(int32_t persistentId)
-{
-    auto sceneSession = Rosen::SceneSessionManager::GetInstance().GetSceneSession(persistentId);
-    if (sceneSession == nullptr) {
-        TAG_LOGE(AceLogTag::ACE_WINDOW_SCENE,
-            "[WMSMain][WMSSystem] session is nullptr, persistentId:%{public}d", persistentId);
-        return;
-    }
+void WindowSceneModel::Create(int32_t persistentId) {
+  auto sceneSession =
+      Rosen::SceneSessionManager::GetInstance().GetSceneSession(persistentId);
+  if (sceneSession == nullptr) {
+    TAG_LOGE(AceLogTag::ACE_WINDOW_SCENE,
+             "[WMSMain][WMSSystem] session is nullptr, persistentId:%{public}d",
+             persistentId);
+    return;
+  }
 
-    if (sceneSession->GetSessionInfo().isSystem_) {
-        auto stack = ViewStackProcessor::GetInstance();
-        auto nodeId = stack->ClaimNodeId();
-        ACE_SCOPED_TRACE("Create[%s][self:%d][%s]",
-            V2::WINDOW_SCENE_ETS_TAG, nodeId, sceneSession->GetSessionInfo().bundleName_.c_str());
-        auto node = FrameNode::GetOrCreateFrameNode(V2::WINDOW_SCENE_ETS_TAG, nodeId,
-            [sceneSession]() { return AceType::MakeRefPtr<SystemWindowScene>(sceneSession); });
-        stack->Push(node);
-        ACE_UPDATE_LAYOUT_PROPERTY(LayoutProperty, Alignment, Alignment::TOP_LEFT);
-        return;
-    }
-
+  if (sceneSession->GetSessionInfo().isSystem_) {
     auto stack = ViewStackProcessor::GetInstance();
     auto nodeId = stack->ClaimNodeId();
-    ACE_SCOPED_TRACE("Create[%s][self:%d][%s]",
-        V2::WINDOW_SCENE_ETS_TAG, nodeId, sceneSession->GetSessionInfo().bundleName_.c_str());
-    auto windowNode = WindowNode::GetOrCreateWindowNode(V2::WINDOW_SCENE_ETS_TAG, nodeId, persistentId,
-        [sceneSession]() { return AceType::MakeRefPtr<WindowScene>(sceneSession); });
-    stack->Push(windowNode);
+    ACE_SCOPED_TRACE("Create[%s][self:%d][%s]", V2::WINDOW_SCENE_ETS_TAG,
+                     nodeId,
+                     sceneSession->GetSessionInfo().bundleName_.c_str());
+    auto node = FrameNode::GetOrCreateFrameNode(
+        V2::WINDOW_SCENE_ETS_TAG, nodeId, [sceneSession]() {
+          return AceType::MakeRefPtr<SystemWindowScene>(sceneSession);
+        });
+    stack->Push(node);
     ACE_UPDATE_LAYOUT_PROPERTY(LayoutProperty, Alignment, Alignment::TOP_LEFT);
+    return;
+  }
 
-    if (windowNode->GetHitTestMode() == HitTestMode::HTMDEFAULT) {
-        windowNode->SetHitTestMode(HitTestMode::HTMBLOCK);
-    }
+  auto stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  ACE_SCOPED_TRACE("Create[%s][self:%d][%s]", V2::WINDOW_SCENE_ETS_TAG, nodeId,
+                   sceneSession->GetSessionInfo().bundleName_.c_str());
+  auto windowNode = WindowNode::GetOrCreateWindowNode(
+      V2::WINDOW_SCENE_ETS_TAG, nodeId, persistentId, [sceneSession]() {
+        return AceType::MakeRefPtr<WindowScene>(sceneSession);
+      });
+  stack->Push(windowNode);
+  ACE_UPDATE_LAYOUT_PROPERTY(LayoutProperty, Alignment, Alignment::TOP_LEFT);
+
+  if (windowNode->GetHitTestMode() == HitTestMode::HTMDEFAULT) {
+    windowNode->SetHitTestMode(HitTestMode::HTMBLOCK);
+  }
 }
 } // namespace OHOS::Ace::NG

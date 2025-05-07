@@ -14,18 +14,18 @@
  */
 
 #include "native_avscreen_capture.h"
-#include "screen_capture_mock.h"
 #include "screen_capture_capi_mock.h"
+#include "screen_capture_mock.h"
 
 namespace OHOS {
 namespace Media {
-std::shared_ptr<ScreenCaptureMock> ScreenCaptureMockFactory::CreateScreenCapture()
-{
-    OH_AVScreenCapture* screencap = OH_AVScreenCapture_Create();
-    if (screencap != nullptr) {
-        return std::make_shared<ScreenCaptureCapiMock>(screencap);
-    }
-    return nullptr;
+std::shared_ptr<ScreenCaptureMock>
+ScreenCaptureMockFactory::CreateScreenCapture() {
+  OH_AVScreenCapture *screencap = OH_AVScreenCapture_Create();
+  if (screencap != nullptr) {
+    return std::make_shared<ScreenCaptureCapiMock>(screencap);
+  }
+  return nullptr;
 }
 } // namespace Media
 } // namespace OHOS

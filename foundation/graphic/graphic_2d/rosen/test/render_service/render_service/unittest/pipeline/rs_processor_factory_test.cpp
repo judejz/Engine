@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "pipeline/rs_processor_factory.h"
 #include "screen_manager/rs_screen_manager.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -23,10 +23,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSProcessorFactoryTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSProcessorFactoryTest::SetUpTestCase() {}
@@ -40,14 +40,14 @@ void RSProcessorFactoryTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issueI6PXHH
  */
-HWTEST_F(RSProcessorFactoryTest, CreateAndDestroy001, TestSize.Level1)
-{
-    // The using of RSProcessorFactory constructor is not suggested, but allowed.
-    // The using of RSProcessorFactory destructor is not suggested, but allowed.
-    // Use its static function by :: first.
-    RSProcessorFactory f;
-    auto p = f.CreateProcessor(RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
-    EXPECT_FALSE(nullptr == p);
+HWTEST_F(RSProcessorFactoryTest, CreateAndDestroy001, TestSize.Level1) {
+  // The using of RSProcessorFactory constructor is not suggested, but allowed.
+  // The using of RSProcessorFactory destructor is not suggested, but allowed.
+  // Use its static function by :: first.
+  RSProcessorFactory f;
+  auto p =
+      f.CreateProcessor(RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
+  EXPECT_FALSE(nullptr == p);
 }
 
 /**
@@ -56,10 +56,10 @@ HWTEST_F(RSProcessorFactoryTest, CreateAndDestroy001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6PXHH
  */
-HWTEST_F(RSProcessorFactoryTest, CreateProcessor001, TestSize.Level1)
-{
-    auto p = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
-    EXPECT_FALSE(nullptr == p);
+HWTEST_F(RSProcessorFactoryTest, CreateProcessor001, TestSize.Level1) {
+  auto p = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::HARDWARE_COMPOSITE);
+  EXPECT_FALSE(nullptr == p);
 }
 
 /**
@@ -68,10 +68,10 @@ HWTEST_F(RSProcessorFactoryTest, CreateProcessor001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6PXHH
  */
-HWTEST_F(RSProcessorFactoryTest, CreateProcessor002, TestSize.Level1)
-{
-    auto p = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::SOFTWARE_COMPOSITE);
-    EXPECT_FALSE(nullptr == p);
+HWTEST_F(RSProcessorFactoryTest, CreateProcessor002, TestSize.Level1) {
+  auto p = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::SOFTWARE_COMPOSITE);
+  EXPECT_FALSE(nullptr == p);
 }
 
 /**
@@ -80,10 +80,10 @@ HWTEST_F(RSProcessorFactoryTest, CreateProcessor002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6PXHH
  */
-HWTEST_F(RSProcessorFactoryTest, CreateProcessor003, TestSize.Level1)
-{
-    auto p = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::UNI_RENDER_COMPOSITE);
-    EXPECT_TRUE(nullptr != p);
+HWTEST_F(RSProcessorFactoryTest, CreateProcessor003, TestSize.Level1) {
+  auto p = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::UNI_RENDER_COMPOSITE);
+  EXPECT_TRUE(nullptr != p);
 }
 
 /**
@@ -92,10 +92,10 @@ HWTEST_F(RSProcessorFactoryTest, CreateProcessor003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6PXHH
  */
-HWTEST_F(RSProcessorFactoryTest, CreateProcessor004, TestSize.Level1)
-{
-    auto p = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::UNI_RENDER_MIRROR_COMPOSITE);
-    EXPECT_TRUE(nullptr != p);
+HWTEST_F(RSProcessorFactoryTest, CreateProcessor004, TestSize.Level1) {
+  auto p = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::UNI_RENDER_MIRROR_COMPOSITE);
+  EXPECT_TRUE(nullptr != p);
 }
 
 /**
@@ -104,9 +104,9 @@ HWTEST_F(RSProcessorFactoryTest, CreateProcessor004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI6PXHH
  */
-HWTEST_F(RSProcessorFactoryTest, CreateProcessor005, TestSize.Level1)
-{
-    auto p = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::UNI_RENDER_EXPAND_COMPOSITE);
-    EXPECT_TRUE(nullptr != p);
+HWTEST_F(RSProcessorFactoryTest, CreateProcessor005, TestSize.Level1) {
+  auto p = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::UNI_RENDER_EXPAND_COMPOSITE);
+  EXPECT_TRUE(nullptr != p);
 }
 } // namespace OHOS::Rosen

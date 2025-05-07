@@ -21,23 +21,24 @@
 #include "core/components_ng/pattern/ui_extension/ui_extension_pattern.h"
 
 namespace OHOS::Ace::NG {
-RefPtr<SessionWrapper> SessionWrapperFactory::CreateSessionWrapper(SessionType sessionType,
-    const WeakPtr<UIExtensionPattern>& hostPattern, int32_t instanceId, bool isTransferringCaller)
-{
-    if (sessionType == SessionType::UI_EXTENSION_ABILITY || sessionType == SessionType::EMBEDDED_UI_EXTENSION) {
-        return AceType::MakeRefPtr<SessionWrapperImpl>(hostPattern, instanceId, isTransferringCaller, sessionType);
-    }
-    return nullptr;
+RefPtr<SessionWrapper> SessionWrapperFactory::CreateSessionWrapper(
+    SessionType sessionType, const WeakPtr<UIExtensionPattern> &hostPattern,
+    int32_t instanceId, bool isTransferringCaller) {
+  if (sessionType == SessionType::UI_EXTENSION_ABILITY ||
+      sessionType == SessionType::EMBEDDED_UI_EXTENSION) {
+    return AceType::MakeRefPtr<SessionWrapperImpl>(
+        hostPattern, instanceId, isTransferringCaller, sessionType);
+  }
+  return nullptr;
 }
 
 RefPtr<SessionWrapper> SessionWrapperFactory::CreateSessionWrapper(
-    SessionType sessionType, const SessionCreateParam& sessionCreateParam)
-{
-    if (sessionType == SessionType::SECURITY_UI_EXTENSION_ABILITY) {
-        return AceType::MakeRefPtr<SecuritySessionWrapperImpl>(
-            sessionCreateParam.hostPattern, sessionCreateParam.instanceId,
-            sessionCreateParam.isTransferringCaller, sessionType);
-    }
-    return nullptr;
+    SessionType sessionType, const SessionCreateParam &sessionCreateParam) {
+  if (sessionType == SessionType::SECURITY_UI_EXTENSION_ABILITY) {
+    return AceType::MakeRefPtr<SecuritySessionWrapperImpl>(
+        sessionCreateParam.hostPattern, sessionCreateParam.instanceId,
+        sessionCreateParam.isTransferringCaller, sessionType);
+  }
+  return nullptr;
 }
 } // namespace OHOS::Ace::NG

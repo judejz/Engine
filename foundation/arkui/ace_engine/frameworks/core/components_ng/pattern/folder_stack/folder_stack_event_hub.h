@@ -21,40 +21,37 @@
 #include "core/components_ng/pattern/folder_stack/folder_stack_event_info.h"
 
 namespace OHOS::Ace::NG {
-using ChangeEvent = std::function<void(const FolderEventInfo& folderEventInfo)>;
-using HoverStatusChangeEvent = std::function<void(const FolderEventInfo& folderEventInfo)>;
+using ChangeEvent = std::function<void(const FolderEventInfo &folderEventInfo)>;
+using HoverStatusChangeEvent =
+    std::function<void(const FolderEventInfo &folderEventInfo)>;
 
 class FolderStackEventHub : public EventHub {
-    DECLARE_ACE_TYPE(FolderStackEventHub, EventHub)
+  DECLARE_ACE_TYPE(FolderStackEventHub, EventHub)
 
 public:
-    void SetOnFolderStateChange(ChangeEvent&& changeEvent)
-    {
-        changeEvent_ = std::move(changeEvent);
-    }
+  void SetOnFolderStateChange(ChangeEvent &&changeEvent) {
+    changeEvent_ = std::move(changeEvent);
+  }
 
-    void SetOnHoverStatusChange(HoverStatusChangeEvent&& hoverStatusChangeEvent)
-    {
-        hoverStatusChangeEvent_ = std::move(hoverStatusChangeEvent);
-    }
+  void SetOnHoverStatusChange(HoverStatusChangeEvent &&hoverStatusChangeEvent) {
+    hoverStatusChangeEvent_ = std::move(hoverStatusChangeEvent);
+  }
 
-    void OnFolderStateChange(const FolderEventInfo& folderEventInfo) const
-    {
-        if (changeEvent_) {
-            changeEvent_(std::move(folderEventInfo));
-        }
+  void OnFolderStateChange(const FolderEventInfo &folderEventInfo) const {
+    if (changeEvent_) {
+      changeEvent_(std::move(folderEventInfo));
     }
+  }
 
-    void OnHoverStatusChange(const FolderEventInfo&& folderEventInfo) const
-    {
-        if (hoverStatusChangeEvent_) {
-            hoverStatusChangeEvent_(folderEventInfo);
-        }
+  void OnHoverStatusChange(const FolderEventInfo &&folderEventInfo) const {
+    if (hoverStatusChangeEvent_) {
+      hoverStatusChangeEvent_(folderEventInfo);
     }
+  }
 
 private:
-    ChangeEvent changeEvent_;
-    HoverStatusChangeEvent hoverStatusChangeEvent_;
+  ChangeEvent changeEvent_;
+  HoverStatusChangeEvent hoverStatusChangeEvent_;
 };
 } // namespace OHOS::Ace::NG
 

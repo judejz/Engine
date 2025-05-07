@@ -23,46 +23,43 @@
 namespace OHOS::Ace {
 
 class RatingElement : public RenderElement, public FocusNode {
-    DECLARE_ACE_TYPE(RatingElement, RenderElement, FocusNode);
+  DECLARE_ACE_TYPE(RatingElement, RenderElement, FocusNode);
 
 public:
-    void OnFocus() override
-    {
-        const auto& renderRating = AceType::DynamicCast<RenderRating>(renderNode_);
-        if (!renderRating) {
-            return;
-        }
-        renderRating->ChangeStatus(RenderStatus::FOCUS);
-        renderRating->SetFocusEventFlag(true);
-        renderRating->MarkNeedLayout();
+  void OnFocus() override {
+    const auto &renderRating = AceType::DynamicCast<RenderRating>(renderNode_);
+    if (!renderRating) {
+      return;
     }
+    renderRating->ChangeStatus(RenderStatus::FOCUS);
+    renderRating->SetFocusEventFlag(true);
+    renderRating->MarkNeedLayout();
+  }
 
-    void OnBlur() override
-    {
-        const auto& renderRating = AceType::DynamicCast<RenderRating>(renderNode_);
-        if (!renderRating) {
-            return;
-        }
-        renderRating->SetFocusEventFlag(false);
-        renderRating->MarkNeedLayout();
-        auto focusAnimation = renderRating->GetFocusAnimation();
-        if (!focusAnimation) {
-            return;
-        }
-        focusAnimation->CancelFocusAnimation();
+  void OnBlur() override {
+    const auto &renderRating = AceType::DynamicCast<RenderRating>(renderNode_);
+    if (!renderRating) {
+      return;
     }
+    renderRating->SetFocusEventFlag(false);
+    renderRating->MarkNeedLayout();
+    auto focusAnimation = renderRating->GetFocusAnimation();
+    if (!focusAnimation) {
+      return;
+    }
+    focusAnimation->CancelFocusAnimation();
+  }
 
-    bool OnKeyEvent(const KeyEvent& keyEvent) override
-    {
-        if (keyEvent.action != KeyAction::DOWN) {
-            return false;
-        }
-        const auto& renderRating = AceType::DynamicCast<RenderRating>(renderNode_);
-        if (!renderRating) {
-            return false;
-        }
-        return renderRating->HandleFocusEvent(keyEvent);
+  bool OnKeyEvent(const KeyEvent &keyEvent) override {
+    if (keyEvent.action != KeyAction::DOWN) {
+      return false;
     }
+    const auto &renderRating = AceType::DynamicCast<RenderRating>(renderNode_);
+    if (!renderRating) {
+      return false;
+    }
+    return renderRating->HandleFocusEvent(keyEvent);
+  }
 };
 
 } // namespace OHOS::Ace

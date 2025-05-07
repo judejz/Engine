@@ -24,8 +24,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TypographyStyleTest : public testing::Test {
-};
+class TypographyStyleTest : public testing::Test {};
 
 /**
  * @tc.name: GetEquivalentAlign1
@@ -33,12 +32,12 @@ class TypographyStyleTest : public testing::Test {
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(TypographyStyleTest, GetEquivalentAlign1, TestSize.Level1)
-{
-    std::shared_ptr<TypographyStyle> tpStyle = std::make_shared<TypographyStyle>();
-    tpStyle->direction = TextDirection::LTR;
-    tpStyle->align = TextAlign::LEFT;
-    ASSERT_EQ(tpStyle->GetEquivalentAlign(), TextAlign::LEFT);
+HWTEST_F(TypographyStyleTest, GetEquivalentAlign1, TestSize.Level1) {
+  std::shared_ptr<TypographyStyle> tpStyle =
+      std::make_shared<TypographyStyle>();
+  tpStyle->direction = TextDirection::LTR;
+  tpStyle->align = TextAlign::LEFT;
+  ASSERT_EQ(tpStyle->GetEquivalentAlign(), TextAlign::LEFT);
 }
 
 /**
@@ -47,12 +46,12 @@ HWTEST_F(TypographyStyleTest, GetEquivalentAlign1, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(TypographyStyleTest, GetEquivalentAlign2, TestSize.Level1)
-{
-    std::shared_ptr<TypographyStyle> tpStyle = std::make_shared<TypographyStyle>();
-    tpStyle->direction = TextDirection::RTL;
-    tpStyle->align = TextAlign::RIGHT;
-    ASSERT_EQ(tpStyle->GetEquivalentAlign(), TextAlign::RIGHT);
+HWTEST_F(TypographyStyleTest, GetEquivalentAlign2, TestSize.Level1) {
+  std::shared_ptr<TypographyStyle> tpStyle =
+      std::make_shared<TypographyStyle>();
+  tpStyle->direction = TextDirection::RTL;
+  tpStyle->align = TextAlign::RIGHT;
+  ASSERT_EQ(tpStyle->GetEquivalentAlign(), TextAlign::RIGHT);
 }
 
 /**
@@ -61,12 +60,12 @@ HWTEST_F(TypographyStyleTest, GetEquivalentAlign2, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(TypographyStyleTest, GetEquivalentAlign3, TestSize.Level1)
-{
-    std::shared_ptr<TypographyStyle> tpStyle = std::make_shared<TypographyStyle>();
-    tpStyle->direction = TextDirection::LTR;
-    tpStyle->align = TextAlign::END;
-    ASSERT_EQ(tpStyle->GetEquivalentAlign(), TextAlign::RIGHT);
+HWTEST_F(TypographyStyleTest, GetEquivalentAlign3, TestSize.Level1) {
+  std::shared_ptr<TypographyStyle> tpStyle =
+      std::make_shared<TypographyStyle>();
+  tpStyle->direction = TextDirection::LTR;
+  tpStyle->align = TextAlign::END;
+  ASSERT_EQ(tpStyle->GetEquivalentAlign(), TextAlign::RIGHT);
 }
 
 /**
@@ -75,12 +74,12 @@ HWTEST_F(TypographyStyleTest, GetEquivalentAlign3, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(TypographyStyleTest, GetEquivalentAlign4, TestSize.Level1)
-{
-    std::shared_ptr<TypographyStyle> tpStyle = std::make_shared<TypographyStyle>();
-    tpStyle->direction = TextDirection::RTL;
-    tpStyle->align = TextAlign::END;
-    ASSERT_EQ(tpStyle->GetEquivalentAlign(), TextAlign::LEFT);
+HWTEST_F(TypographyStyleTest, GetEquivalentAlign4, TestSize.Level1) {
+  std::shared_ptr<TypographyStyle> tpStyle =
+      std::make_shared<TypographyStyle>();
+  tpStyle->direction = TextDirection::RTL;
+  tpStyle->align = TextAlign::END;
+  ASSERT_EQ(tpStyle->GetEquivalentAlign(), TextAlign::LEFT);
 }
 
 /**
@@ -89,12 +88,12 @@ HWTEST_F(TypographyStyleTest, GetEquivalentAlign4, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(TypographyStyleTest, GetEquivalentAlign5, TestSize.Level1)
-{
-    std::shared_ptr<TypographyStyle> tpStyle = std::make_shared<TypographyStyle>();
-    tpStyle->direction = TextDirection::LTR;
-    tpStyle->align = TextAlign::JUSTIFY;
-    ASSERT_EQ(tpStyle->GetEquivalentAlign(), TextAlign::JUSTIFY);
+HWTEST_F(TypographyStyleTest, GetEquivalentAlign5, TestSize.Level1) {
+  std::shared_ptr<TypographyStyle> tpStyle =
+      std::make_shared<TypographyStyle>();
+  tpStyle->direction = TextDirection::LTR;
+  tpStyle->align = TextAlign::JUSTIFY;
+  ASSERT_EQ(tpStyle->GetEquivalentAlign(), TextAlign::JUSTIFY);
 }
 
 /**
@@ -103,12 +102,12 @@ HWTEST_F(TypographyStyleTest, GetEquivalentAlign5, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(TypographyStyleTest, GetEquivalentAlign6, TestSize.Level1)
-{
-    std::shared_ptr<TypographyStyle> tpStyle = std::make_shared<TypographyStyle>();
-    tpStyle->direction = TextDirection::RTL;
-    tpStyle->align = TextAlign::END;
-    ASSERT_EQ(tpStyle->GetEquivalentAlign(), TextAlign::LEFT);
+HWTEST_F(TypographyStyleTest, GetEquivalentAlign6, TestSize.Level1) {
+  std::shared_ptr<TypographyStyle> tpStyle =
+      std::make_shared<TypographyStyle>();
+  tpStyle->direction = TextDirection::RTL;
+  tpStyle->align = TextAlign::END;
+  ASSERT_EQ(tpStyle->GetEquivalentAlign(), TextAlign::LEFT);
 }
 } // namespace TextEngine
 } // namespace Rosen

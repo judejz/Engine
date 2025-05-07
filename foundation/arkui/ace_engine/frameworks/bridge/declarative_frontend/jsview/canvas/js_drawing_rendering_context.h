@@ -29,54 +29,44 @@ namespace OHOS::Ace::Framework {
 
 class JSDrawingRenderingContext : public Referenced {
 public:
-    JSDrawingRenderingContext();
-    ~JSDrawingRenderingContext() override = default;
+  JSDrawingRenderingContext();
+  ~JSDrawingRenderingContext() override = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void Constructor(const JSCallbackInfo& args);
-    static void Destructor(JSDrawingRenderingContext* controller);
+  static void JSBind(BindingTarget globalObj);
+  static void Constructor(const JSCallbackInfo &args);
+  static void Destructor(JSDrawingRenderingContext *controller);
 
-    void JsGetCanvas(const JSCallbackInfo& info);
-    void JsGetSize(const JSCallbackInfo& info);
-    void JsSetCanvas(const JSCallbackInfo& info);
-    void JsSetSize(const JSCallbackInfo& info);
-    void SetInvalidate(const JSCallbackInfo& info);
-    void SetRSCanvasCallback(RefPtr<AceType>& canvasPattern);
+  void JsGetCanvas(const JSCallbackInfo &info);
+  void JsGetSize(const JSCallbackInfo &info);
+  void JsSetCanvas(const JSCallbackInfo &info);
+  void JsSetSize(const JSCallbackInfo &info);
+  void SetInvalidate(const JSCallbackInfo &info);
+  void SetRSCanvasCallback(RefPtr<AceType> &canvasPattern);
 
-    ACE_DISALLOW_COPY_AND_MOVE(JSDrawingRenderingContext);
-    void SetCanvasPattern(const RefPtr<AceType>& canvas)
-    {
-        canvasPattern_ = canvas;
-    }
-    void SetInstanceId(int32_t id)
-    {
-        instanceId_ = id;
-    }
+  ACE_DISALLOW_COPY_AND_MOVE(JSDrawingRenderingContext);
+  void SetCanvasPattern(const RefPtr<AceType> &canvas) {
+    canvasPattern_ = canvas;
+  }
+  void SetInstanceId(int32_t id) { instanceId_ = id; }
 
-    void SetUnit(CanvasUnit unit)
-    {
-        unit_ = unit;
-    }
+  void SetUnit(CanvasUnit unit) { unit_ = unit; }
 
-    CanvasUnit GetUnit()
-    {
-        return unit_;
-    }
+  CanvasUnit GetUnit() { return unit_; }
 
-    double GetDensity()
-    {
-        double density = PipelineBase::GetCurrentDensity();
-        return ((GetUnit() == CanvasUnit::DEFAULT) && !NearZero(density)) ? density : 1.0;
-    }
+  double GetDensity() {
+    double density = PipelineBase::GetCurrentDensity();
+    return ((GetUnit() == CanvasUnit::DEFAULT) && !NearZero(density)) ? density
+                                                                      : 1.0;
+  }
 
 protected:
-    RefPtr<AceType> canvasPattern_;
-    int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
+  RefPtr<AceType> canvasPattern_;
+  int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
 
 private:
-    JSRef<JSVal> jsCanvasVal_;
-    NG::OptionalSizeF size_;
-    CanvasUnit unit_ = CanvasUnit::DEFAULT;
+  JSRef<JSVal> jsCanvasVal_;
+  NG::OptionalSizeF size_;
+  CanvasUnit unit_ = CanvasUnit::DEFAULT;
 };
 } // namespace OHOS::Ace::Framework
 

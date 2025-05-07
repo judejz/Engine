@@ -23,8 +23,8 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT CommonViewModelNG : public OHOS::Ace::CommonViewModel {
 public:
-    void Create(bool isLayoutNode) override;
-    static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
+  void Create(bool isLayoutNode) override;
+  static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_COMMON_VIEW_COMMON_VIEW_MODEL_NG_H

@@ -14,53 +14,54 @@
  */
 
 #include "vulkan_render_backend.h"
-#include <iostream>
 #include "drawing_utils.h"
 #include "skia_adapter/skia_surface.h"
 #include "surface_ohos_vulkan.h"
+#include <iostream>
 
 namespace OHOS {
 namespace Rosen {
 
-void VulkanRenderBackend::Destroy()
-{
-    grContext_ = nullptr;
-    skSurface_ = nullptr;
+void VulkanRenderBackend::Destroy() {
+  grContext_ = nullptr;
+  skSurface_ = nullptr;
 }
 
-void VulkanRenderBackend::RenderFrame()
-{
-    if (drSurface_ == nullptr) {
-        LOGE("drSurface is nullptr, can not RenderFrame");
-        return;
-    }
-    skSurface_ = drSurface_->GetImpl<Drawing::SkiaSurface>()->GetSkSurface().get();
-    if (skSurface_ == nullptr) {
-        std::cout << "skSurface is nullptr, can not RenderFrame" << std::endl;
-        return;
-    }
-    // flush commands
-    if (skSurface_->getCanvas() != nullptr) {
-        skSurface_->getCanvas()->flush();
-        std::cout << "VulkanRenderBackend skia RenderFrame flushing end" << std::endl;
-    } else {
-        std::cout << "skia canvas is nullptr!!!" << std::endl;
-    }
+void VulkanRenderBackend::RenderFrame() {
+  if (drSurface_ == nullptr) {
+    LOGE("drSurface is nullptr, can not RenderFrame");
+    return;
+  }
+  skSurface_ =
+      drSurface_->GetImpl<Drawing::SkiaSurface>()->GetSkSurface().get();
+  if (skSurface_ == nullptr) {
+    std::cout << "skSurface is nullptr, can not RenderFrame" << std::endl;
+    return;
+  }
+  // flush commands
+  if (skSurface_->getCanvas() != nullptr) {
+    skSurface_->getCanvas()->flush();
+    std::cout << "VulkanRenderBackend skia RenderFrame flushing end"
+              << std::endl;
+  } else {
+    std::cout << "skia canvas is nullptr!!!" << std::endl;
+  }
 }
 
-SkCanvas* VulkanRenderBackend::AcquireSkCanvas(std::unique_ptr<SurfaceFrame>& frame)
-{
-    auto vulkan_frame = reinterpret_cast<SurfaceFrameOhosVulkan*>(frame.get());
-    drSurface_ = vulkan_frame->GetSurface();
-    skSurface_ = drSurface_->GetImpl<Drawing::SkiaSurface>()->GetSkSurface().get();
-    return skSurface_->getCanvas();
+SkCanvas *
+VulkanRenderBackend::AcquireSkCanvas(std::unique_ptr<SurfaceFrame> &frame) {
+  auto vulkan_frame = reinterpret_cast<SurfaceFrameOhosVulkan *>(frame.get());
+  drSurface_ = vulkan_frame->GetSurface();
+  skSurface_ =
+      drSurface_->GetImpl<Drawing::SkiaSurface>()->GetSkSurface().get();
+  return skSurface_->getCanvas();
 }
 
-Drawing::Canvas* VulkanRenderBackend::AcquireDrCanvas(std::unique_ptr<SurfaceFrame>& frame)
-{
-    auto vulkan_frame = reinterpret_cast<SurfaceFrameOhosVulkan*>(frame.get());
-    drSurface_ = vulkan_frame->GetSurface();
-    return vulkan_frame->GetCanvas();
+Drawing::Canvas *
+VulkanRenderBackend::AcquireDrCanvas(std::unique_ptr<SurfaceFrame> &frame) {
+  auto vulkan_frame = reinterpret_cast<SurfaceFrameOhosVulkan *>(frame.get());
+  drSurface_ = vulkan_frame->GetSurface();
+  return vulkan_frame->GetCanvas();
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

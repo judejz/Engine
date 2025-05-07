@@ -21,20 +21,20 @@
 
 // should be same with AudioSampleFormat in audio_info.h
 enum HdiAdapterFormat {
-    SAMPLE_U8 = 0,
-    SAMPLE_S16 = 1,
-    SAMPLE_S24 = 2,
-    SAMPLE_S32 = 3,
-    SAMPLE_F32 = 4,
-    INVALID_WIDTH = -1
+  SAMPLE_U8 = 0,
+  SAMPLE_S16 = 1,
+  SAMPLE_S24 = 2,
+  SAMPLE_S32 = 3,
+  SAMPLE_F32 = 4,
+  INVALID_WIDTH = -1
 };
 
 enum RenderCallbackType {
-    CB_NONBLOCK_WRITE_COMPLETED = 0,
-    CB_DRAIN_COMPLETED = 1,
-    CB_FLUSH_COMPLETED = 2,
-    CB_RENDER_FULL = 3,
-    CB_ERROR_OCCUR = 4,
+  CB_NONBLOCK_WRITE_COMPLETED = 0,
+  CB_DRAIN_COMPLETED = 1,
+  CB_FLUSH_COMPLETED = 2,
+  CB_RENDER_FULL = 3,
+  CB_ERROR_OCCUR = 4,
 };
 
 #endif

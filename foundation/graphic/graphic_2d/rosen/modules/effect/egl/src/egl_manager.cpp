@@ -23,141 +23,140 @@ namespace OHOS {
 namespace Rosen {
 using namespace std;
 
-EGLConfig EglManager::GetConfig(int version, EGLDisplay eglDisplay)
-{
-    int attribList[] = {
-        EGL_SURFACE_TYPE, EGL_WINDOW_BIT,
-        EGL_RED_SIZE, 8,
-        EGL_GREEN_SIZE, 8,
-        EGL_BLUE_SIZE, 8,
-        EGL_ALPHA_SIZE, 8,
-        EGL_RENDERABLE_TYPE, EGL_OPENGL_ES2_BIT,
-        EGL_NONE
-    };
-    EGLConfig configs = NULL;
-    int numConfigs;
-    if (!eglChooseConfig(eglDisplay, attribList, &configs, 1, &numConfigs)) {
-        LOGE("eglChooseConfig ERROR");
-        return NULL;
-    }
-    return configs;
+EGLConfig EglManager::GetConfig(int version, EGLDisplay eglDisplay) {
+  int attribList[] = {EGL_SURFACE_TYPE,
+                      EGL_WINDOW_BIT,
+                      EGL_RED_SIZE,
+                      8,
+                      EGL_GREEN_SIZE,
+                      8,
+                      EGL_BLUE_SIZE,
+                      8,
+                      EGL_ALPHA_SIZE,
+                      8,
+                      EGL_RENDERABLE_TYPE,
+                      EGL_OPENGL_ES2_BIT,
+                      EGL_NONE};
+  EGLConfig configs = NULL;
+  int numConfigs;
+  if (!eglChooseConfig(eglDisplay, attribList, &configs, 1, &numConfigs)) {
+    LOGE("eglChooseConfig ERROR");
+    return NULL;
+  }
+  return configs;
 }
 
-EGLBoolean EglManager::Init()
-{
-    if (initialized_) {
-        if (!IsEGLContextInCurrentThread(EGLDisplay_, EGLContext_)) {
-            LOGW("retry eglMakeCurrent.");
-            eglMakeCurrent(EGLDisplay_, currentSurface_, currentSurface_, EGLContext_);
-            int error = eglGetError();
-            if (error != EGL_SUCCESS) {
-                return EGL_FALSE;
-            }
-        }
-        return EGL_TRUE;
-    }
-    initialized_ = true;
-    LOGI("EglManager ----- Init.\n");
-    if (EGLContext_ != nullptr) {
-        LOGE("EglManager Init EGLContext_ is already init.\n");
+EGLBoolean EglManager::Init() {
+  if (initialized_) {
+    if (!IsEGLContextInCurrentThread(EGLDisplay_, EGLContext_)) {
+      LOGW("retry eglMakeCurrent.");
+      eglMakeCurrent(EGLDisplay_, currentSurface_, currentSurface_,
+                     EGLContext_);
+      int error = eglGetError();
+      if (error != EGL_SUCCESS) {
         return EGL_FALSE;
+      }
     }
-
-    EGLDisplay_ = eglGetDisplay(EGL_DEFAULT_DISPLAY);
-    if (EGLDisplay_ == EGL_NO_DISPLAY) {
-        LOGE("EglManager Init unable to get EGL display.\n");
-        return EGL_FALSE;
-    }
-
-    EGLint eglMajVers, eglMinVers;
-    if (!eglInitialize(EGLDisplay_, &eglMajVers, &eglMinVers)) {
-        EGLDisplay_ = EGL_NO_DISPLAY;
-        LOGE("EglManager Init unable to initialize display");
-        return EGL_FALSE;
-    }
-
-    LOGI("EglManager Init eglMinVers = %{public}u", eglMinVers);
-    int version = EGL_SUPPORT_VERSION;
-    if (eglMinVers >= EGL_LIMIT_VERSION) {
-        version = EGL_SUPPORT_VERSION;
-    }
-
-    EGLConfig_ = EglManager::GetConfig(version, EGLDisplay_);
-    if (EGLConfig_ == NULL) {
-        LOGE("EglManager Init config ERROR");
-        return EGL_FALSE;
-    }
-
-    if (EGLWindow_ != nullptr) {
-        LOGI("EglManager Init eglSurface from eglWindow");
-        currentSurface_ = eglCreateWindowSurface(EGLDisplay_, EGLConfig_, EGLWindow_, NULL);
-        if (currentSurface_ == NULL) {
-            LOGE("EglManager Init eglSurface = null");
-            return EGL_FALSE;
-        }
-    } else {
-        LOGI("EglManager Init eglSurface from PBuffer width = %{public}d, height = %{public}d",
-            EGLWidth_, EGLHeight_);
-        int surfaceAttributes[] = {
-            EGL_WIDTH, EGLWidth_,
-            EGL_HEIGHT, EGLHeight_,
-            EGL_NONE
-        };
-        currentSurface_ = eglCreatePbufferSurface(EGLDisplay_, EGLConfig_, surfaceAttributes);
-        if (currentSurface_ == NULL) {
-            LOGE("EglManager Init eglCreateContext eglSurface = null");
-            return EGL_FALSE;
-        }
-    }
-
-    int attrib3List[] = {
-        EGL_CONTEXT_CLIENT_VERSION, version,
-        EGL_NONE
-    };
-    EGLContext_ = eglCreateContext(EGLDisplay_, EGLConfig_, nullptr, attrib3List);
-    int error = eglGetError();
-    if (error == EGL_SUCCESS) {
-        LOGI("EglManager Init Create EGLContext_ ok");
-    } else {
-        LOGE("EglManager Init eglCreateContext error %x", error);
-        return EGL_FALSE;
-    }
-    eglMakeCurrent(EGLDisplay_, currentSurface_, currentSurface_, EGLContext_);
     return EGL_TRUE;
-}
+  }
+  initialized_ = true;
+  LOGI("EglManager ----- Init.\n");
+  if (EGLContext_ != nullptr) {
+    LOGE("EglManager Init EGLContext_ is already init.\n");
+    return EGL_FALSE;
+  }
 
-void EglManager::Deinit()
-{
-    if (EGLDisplay_ == EGL_NO_DISPLAY) {
-        return;
-    }
- 
-    eglDestroyContext(EGLDisplay_, EGLContext_);
-    if (currentSurface_ != EGL_NO_SURFACE) {
-        eglDestroySurface(EGLDisplay_, currentSurface_);
-    }
-    eglMakeCurrent(EGLDisplay_, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
-    eglTerminate(EGLDisplay_);
-    eglReleaseThread();
- 
+  EGLDisplay_ = eglGetDisplay(EGL_DEFAULT_DISPLAY);
+  if (EGLDisplay_ == EGL_NO_DISPLAY) {
+    LOGE("EglManager Init unable to get EGL display.\n");
+    return EGL_FALSE;
+  }
+
+  EGLint eglMajVers, eglMinVers;
+  if (!eglInitialize(EGLDisplay_, &eglMajVers, &eglMinVers)) {
     EGLDisplay_ = EGL_NO_DISPLAY;
-    EGLContext_ = EGL_NO_CONTEXT;
-    currentSurface_ = EGL_NO_SURFACE;
-    initialized_ = false;
+    LOGE("EglManager Init unable to initialize display");
+    return EGL_FALSE;
+  }
+
+  LOGI("EglManager Init eglMinVers = %{public}u", eglMinVers);
+  int version = EGL_SUPPORT_VERSION;
+  if (eglMinVers >= EGL_LIMIT_VERSION) {
+    version = EGL_SUPPORT_VERSION;
+  }
+
+  EGLConfig_ = EglManager::GetConfig(version, EGLDisplay_);
+  if (EGLConfig_ == NULL) {
+    LOGE("EglManager Init config ERROR");
+    return EGL_FALSE;
+  }
+
+  if (EGLWindow_ != nullptr) {
+    LOGI("EglManager Init eglSurface from eglWindow");
+    currentSurface_ =
+        eglCreateWindowSurface(EGLDisplay_, EGLConfig_, EGLWindow_, NULL);
+    if (currentSurface_ == NULL) {
+      LOGE("EglManager Init eglSurface = null");
+      return EGL_FALSE;
+    }
+  } else {
+    LOGI("EglManager Init eglSurface from PBuffer width = %{public}d, height = "
+         "%{public}d",
+         EGLWidth_, EGLHeight_);
+    int surfaceAttributes[] = {EGL_WIDTH, EGLWidth_, EGL_HEIGHT, EGLHeight_,
+                               EGL_NONE};
+    currentSurface_ =
+        eglCreatePbufferSurface(EGLDisplay_, EGLConfig_, surfaceAttributes);
+    if (currentSurface_ == NULL) {
+      LOGE("EglManager Init eglCreateContext eglSurface = null");
+      return EGL_FALSE;
+    }
+  }
+
+  int attrib3List[] = {EGL_CONTEXT_CLIENT_VERSION, version, EGL_NONE};
+  EGLContext_ = eglCreateContext(EGLDisplay_, EGLConfig_, nullptr, attrib3List);
+  int error = eglGetError();
+  if (error == EGL_SUCCESS) {
+    LOGI("EglManager Init Create EGLContext_ ok");
+  } else {
+    LOGE("EglManager Init eglCreateContext error %x", error);
+    return EGL_FALSE;
+  }
+  eglMakeCurrent(EGLDisplay_, currentSurface_, currentSurface_, EGLContext_);
+  return EGL_TRUE;
 }
 
-EGLBoolean EglManager::IsEGLContextInCurrentThread(EGLDisplay display, EGLContext context)
-{
-    EGLBoolean isContextInCurrent = EGL_FALSE;
-    EGLint isContextLost = 0;
+void EglManager::Deinit() {
+  if (EGLDisplay_ == EGL_NO_DISPLAY) {
+    return;
+  }
 
-    eglQueryContext(display, context, EGL_CONTEXT_LOST, &isContextLost);
+  eglDestroyContext(EGLDisplay_, EGLContext_);
+  if (currentSurface_ != EGL_NO_SURFACE) {
+    eglDestroySurface(EGLDisplay_, currentSurface_);
+  }
+  eglMakeCurrent(EGLDisplay_, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
+  eglTerminate(EGLDisplay_);
+  eglReleaseThread();
 
-    if (!isContextLost && eglGetCurrentContext() == context) {
-        isContextInCurrent = EGL_TRUE;
-    }
- 
-    return isContextInCurrent;
+  EGLDisplay_ = EGL_NO_DISPLAY;
+  EGLContext_ = EGL_NO_CONTEXT;
+  currentSurface_ = EGL_NO_SURFACE;
+  initialized_ = false;
+}
+
+EGLBoolean EglManager::IsEGLContextInCurrentThread(EGLDisplay display,
+                                                   EGLContext context) {
+  EGLBoolean isContextInCurrent = EGL_FALSE;
+  EGLint isContextLost = 0;
+
+  eglQueryContext(display, context, EGL_CONTEXT_LOST, &isContextLost);
+
+  if (!isContextLost && eglGetCurrentContext() == context) {
+    isContextInCurrent = EGL_TRUE;
+  }
+
+  return isContextInCurrent;
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -16,16 +16,15 @@
 #include "rosen_render_multi_child_scroll.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderMultiChildScroll::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderMultiChildScroll::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderMultiChildScroll>();
+    return AceType::MakeRefPtr<RosenRenderMultiChildScroll>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

@@ -23,53 +23,54 @@ namespace OHOS::Ace {
 
 using namespace Framework;
 
-void SvgMaskDeclaration::InitSpecialized()
-{
-    AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_MASK_ATTR);
+void SvgMaskDeclaration::InitSpecialized() {
+  AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_MASK_ATTR);
 }
 
-void SvgMaskDeclaration::InitializeStyle()
-{
-    // self attribute must be initialized first. Otherwise, may be initialized as a base attribute.
-    MaybeResetAttribute<SvgMaskAttribute>(AttributeTag::SPECIALIZED_ATTR);
+void SvgMaskDeclaration::InitializeStyle() {
+  // self attribute must be initialized first. Otherwise, may be initialized as
+  // a base attribute.
+  MaybeResetAttribute<SvgMaskAttribute>(AttributeTag::SPECIALIZED_ATTR);
 }
 
-bool SvgMaskDeclaration::SetSpecializedAttr(const std::pair<std::string, std::string>& attr)
-{
-    static const LinearMapNode<void (*)(const std::string&, SvgMaskDeclaration&)> attrs[] = {
-        { DOM_SVG_HEIGHT,
-            [](const std::string& val, SvgMaskDeclaration& declaration) {
-                declaration.SetHeight(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_MASK_CONTENT_UNITS,
-            [](const std::string& val, SvgMaskDeclaration& declaration) {
-                declaration.SetMaskContentUnits(val);
-            } },
-        { DOM_SVG_MASK_UNITS,
-            [](const std::string& val, SvgMaskDeclaration& declaration) {
-                declaration.SetMaskUnits(val);
-            } },
-        { DOM_SVG_WIDTH,
-            [](const std::string& val, SvgMaskDeclaration& declaration) {
-                declaration.SetWidth(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_X,
-            [](const std::string& val, SvgMaskDeclaration& declaration) {
-                declaration.SetX(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_Y,
-            [](const std::string& val, SvgMaskDeclaration& declaration) {
-                declaration.SetY(declaration.ParseDimension(val));
-            } },
-    };
-    std::string key = attr.first;
-    StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);
-    auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), key.c_str());
-    if (attrIter != -1) {
-        attrs[attrIter].value(attr.second, *this);
-        return true;
-    }
-    return SvgBaseDeclaration::SetPresentationAttr(attr);
+bool SvgMaskDeclaration::SetSpecializedAttr(
+    const std::pair<std::string, std::string> &attr) {
+  static const LinearMapNode<void (*)(const std::string &,
+                                      SvgMaskDeclaration &)>
+      attrs[] = {
+          {DOM_SVG_HEIGHT,
+           [](const std::string &val, SvgMaskDeclaration &declaration) {
+             declaration.SetHeight(declaration.ParseDimension(val));
+           }},
+          {DOM_SVG_MASK_CONTENT_UNITS,
+           [](const std::string &val, SvgMaskDeclaration &declaration) {
+             declaration.SetMaskContentUnits(val);
+           }},
+          {DOM_SVG_MASK_UNITS,
+           [](const std::string &val, SvgMaskDeclaration &declaration) {
+             declaration.SetMaskUnits(val);
+           }},
+          {DOM_SVG_WIDTH,
+           [](const std::string &val, SvgMaskDeclaration &declaration) {
+             declaration.SetWidth(declaration.ParseDimension(val));
+           }},
+          {DOM_SVG_X,
+           [](const std::string &val, SvgMaskDeclaration &declaration) {
+             declaration.SetX(declaration.ParseDimension(val));
+           }},
+          {DOM_SVG_Y,
+           [](const std::string &val, SvgMaskDeclaration &declaration) {
+             declaration.SetY(declaration.ParseDimension(val));
+           }},
+      };
+  std::string key = attr.first;
+  StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);
+  auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), key.c_str());
+  if (attrIter != -1) {
+    attrs[attrIter].value(attr.second, *this);
+    return true;
+  }
+  return SvgBaseDeclaration::SetPresentationAttr(attr);
 }
 
 } // namespace OHOS::Ace

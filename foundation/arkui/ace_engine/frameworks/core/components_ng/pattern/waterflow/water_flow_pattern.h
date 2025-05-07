@@ -27,205 +27,179 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT WaterFlowPattern : public ScrollablePattern {
-    DECLARE_ACE_TYPE(WaterFlowPattern, ScrollablePattern);
+  DECLARE_ACE_TYPE(WaterFlowPattern, ScrollablePattern);
 
 public:
-    bool UpdateCurrentOffset(float delta, int32_t source) override;
-    bool IsScrollable() const override;
-    bool IsAtTop() const override;
-    bool IsAtBottom() const override;
-    bool IsReverse() const override;
-    bool hasFooter()
-    {
-        return footer_.Upgrade() != nullptr;
-    };
-    OverScrollOffset GetOverScrollOffset(double delta) const override;
-    void UpdateScrollBarOffset() override;
+  bool UpdateCurrentOffset(float delta, int32_t source) override;
+  bool IsScrollable() const override;
+  bool IsAtTop() const override;
+  bool IsAtBottom() const override;
+  bool IsReverse() const override;
+  bool hasFooter() { return footer_.Upgrade() != nullptr; };
+  OverScrollOffset GetOverScrollOffset(double delta) const override;
+  void UpdateScrollBarOffset() override;
 
-    using LayoutMode = WaterFlowLayoutMode;
-    void SetLayoutMode(LayoutMode mode);
-    LayoutMode GetLayoutMode() const
-    {
-        return layoutInfo_->Mode();
-    }
+  using LayoutMode = WaterFlowLayoutMode;
+  void SetLayoutMode(LayoutMode mode);
+  LayoutMode GetLayoutMode() const { return layoutInfo_->Mode(); }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override;
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override;
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<WaterFlowLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<WaterFlowLayoutProperty>();
+  }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<WaterFlowEventHub>();
-    }
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<WaterFlowEventHub>();
+  }
 
-    RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
-    {
-        return MakeRefPtr<WaterFlowAccessibilityProperty>();
-    }
+  RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override {
+    return MakeRefPtr<WaterFlowAccessibilityProperty>();
+  }
 
-    RefPtr<ScrollableController> GetPositionController() const
-    {
-        return positionController_;
-    }
+  RefPtr<ScrollableController> GetPositionController() const {
+    return positionController_;
+  }
 
-    void TriggerModifyDone();
+  void TriggerModifyDone();
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override;
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override;
 
-    bool UpdateStartIndex(int32_t index);
+  bool UpdateStartIndex(int32_t index);
 
-    void AddFooter(const RefPtr<NG::UINode>& footer);
+  void AddFooter(const RefPtr<NG::UINode> &footer);
 
-    void ResetLayoutInfo();
+  void ResetLayoutInfo();
 
-    int32_t GetBeginIndex() const
-    {
-        return layoutInfo_->startIndex_;
-    }
+  int32_t GetBeginIndex() const { return layoutInfo_->startIndex_; }
 
-    int32_t GetEndIndex() const
-    {
-        return layoutInfo_->endIndex_;
-    }
+  int32_t GetEndIndex() const { return layoutInfo_->endIndex_; }
 
-    int32_t GetChildrenCount() const;
+  int32_t GetChildrenCount() const;
 
-    float GetTotalOffset() const override
-    {
-        return -layoutInfo_->Offset();
-    }
+  float GetTotalOffset() const override { return -layoutInfo_->Offset(); }
 
-    int32_t GetRows() const;
+  int32_t GetRows() const;
 
-    int32_t GetColumns() const;
+  int32_t GetColumns() const;
 
-    void OnAnimateStop() override;
-    /**
-     * @brief LayoutMode::SLIDING_WINDOW doesn't support scrollTo and animateTo
-     */
-    void ScrollTo(float position) override;
-    /**
-     * @brief LayoutMode::SLIDING_WINDOW doesn't support animateTo
-     */
-    void AnimateTo(
-        float position, float duration, const RefPtr<Curve>& curve, bool smooth, bool canOverScroll,
-        bool useTotalOffset = true) override;
+  void OnAnimateStop() override;
+  /**
+   * @brief LayoutMode::SLIDING_WINDOW doesn't support scrollTo and animateTo
+   */
+  void ScrollTo(float position) override;
+  /**
+   * @brief LayoutMode::SLIDING_WINDOW doesn't support animateTo
+   */
+  void AnimateTo(float position, float duration, const RefPtr<Curve> &curve,
+                 bool smooth, bool canOverScroll,
+                 bool useTotalOffset = true) override;
 
-    void ScrollPage(bool reverse, AccessibilityScrollType scrollType = AccessibilityScrollType::SCROLL_FULL);
+  void ScrollPage(bool reverse, AccessibilityScrollType scrollType =
+                                    AccessibilityScrollType::SCROLL_FULL);
 
-    void ScrollToIndex(int32_t index, bool smooth = false, ScrollAlign align = ScrollAlign::START,
-        std::optional<float> extraOffset = std::nullopt) override;
+  void ScrollToIndex(int32_t index, bool smooth = false,
+                     ScrollAlign align = ScrollAlign::START,
+                     std::optional<float> extraOffset = std::nullopt) override;
 
-    double GetStoredOffset() const
-    {
-        return layoutInfo_->storedOffset_;
-    }
+  double GetStoredOffset() const { return layoutInfo_->storedOffset_; }
 
-    void SetRestoreOffset(double restoreOffset)
-    {
-        layoutInfo_->restoreOffset_ = restoreOffset;
-    }
+  void SetRestoreOffset(double restoreOffset) {
+    layoutInfo_->restoreOffset_ = restoreOffset;
+  }
 
-    void SetScrollAlign(ScrollAlign align)
-    {
-        layoutInfo_->align_ = align;
-    }
+  void SetScrollAlign(ScrollAlign align) { layoutInfo_->align_ = align; }
 
-    std::string ProvideRestoreInfo() override;
-    void OnRestoreInfo(const std::string& restoreInfo) override;
-    Rect GetItemRect(int32_t index) const override;
+  std::string ProvideRestoreInfo() override;
+  void OnRestoreInfo(const std::string &restoreInfo) override;
+  Rect GetItemRect(int32_t index) const override;
 
-    RefPtr<WaterFlowSections> GetSections() const;
-    RefPtr<WaterFlowSections> GetOrCreateWaterFlowSections();
-    void ResetSections();
+  RefPtr<WaterFlowSections> GetSections() const;
+  RefPtr<WaterFlowSections> GetOrCreateWaterFlowSections();
+  void ResetSections();
 
-    /**
-     * @brief Callback function when Sections data has changed.
-     *
-     * @param start the index of the first modified section.
-     */
-    void OnSectionChanged(int32_t start);
+  /**
+   * @brief Callback function when Sections data has changed.
+   *
+   * @param start the index of the first modified section.
+   */
+  void OnSectionChanged(int32_t start);
 
-    void DumpAdvanceInfo() override;
+  void DumpAdvanceInfo() override;
 
-    void SetPredictLayoutParam(std::optional<WaterFlowLayoutBase::PredictLayoutParam> param)
-    {
-        predictLayoutParam_ = param;
-    }
-    std::optional<WaterFlowLayoutBase::PredictLayoutParam> GetPredictLayoutParam() const
-    {
-        return predictLayoutParam_;
-    }
+  void SetPredictLayoutParam(
+      std::optional<WaterFlowLayoutBase::PredictLayoutParam> param) {
+    predictLayoutParam_ = param;
+  }
+  std::optional<WaterFlowLayoutBase::PredictLayoutParam>
+  GetPredictLayoutParam() const {
+    return predictLayoutParam_;
+  }
 
-    void NotifyDataChange(int32_t index, int32_t count) override;
+  void NotifyDataChange(int32_t index, int32_t count) override;
 
-    // ------------------------ Focus adapter --------------------------------
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
-    ScopeFocusAlgorithm GetScopeFocusAlgorithm() override;
-    std::function<bool(int32_t)> GetScrollIndexAbility() override;
-    // ------------------------ Focus ^^^ --------------------------------
-    void BeforeCreateLayoutWrapper() override;
+  // ------------------------ Focus adapter --------------------------------
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
+  ScopeFocusAlgorithm GetScopeFocusAlgorithm() override;
+  std::function<bool(int32_t)> GetScrollIndexAbility() override;
+  // ------------------------ Focus ^^^ --------------------------------
+  void BeforeCreateLayoutWrapper() override;
 
-    void AddSectionChangeStartPos(int32_t start)
-    {
-        sectionChangeStartPos_.emplace_back(start);
-        MarkDirtyNodeSelf();
-    }
+  void AddSectionChangeStartPos(int32_t start) {
+    sectionChangeStartPos_.emplace_back(start);
+    MarkDirtyNodeSelf();
+  }
 
-    float GetPrevOffset() const
-    {
-        return prevOffset_;
-    }
+  float GetPrevOffset() const { return prevOffset_; }
 
 private:
-    DisplayMode GetDefaultScrollBarDisplayMode() const override
-    {
-        return DisplayMode::OFF;
-    }
-    void OnModifyDone() override;
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
-    void CheckScrollable();
-    bool IsOutOfBoundary(bool useCurrentDelta = true) override;
+  DisplayMode GetDefaultScrollBarDisplayMode() const override {
+    return DisplayMode::OFF;
+  }
+  void OnModifyDone() override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
+  void CheckScrollable();
+  bool IsOutOfBoundary(bool useCurrentDelta = true) override;
 
-    void TriggerPostLayoutEvents();
+  void TriggerPostLayoutEvents();
 
-    void SetEdgeEffectCallback(const RefPtr<ScrollEdgeEffect>& scrollEffect) override;
-    SizeF GetContentSize() const;
-    void MarkDirtyNodeSelf();
-    void OnScrollEndCallback() override;
-    bool ScrollToTargetIndex(int32_t index);
-    bool NeedRender();
+  void
+  SetEdgeEffectCallback(const RefPtr<ScrollEdgeEffect> &scrollEffect) override;
+  SizeF GetContentSize() const;
+  void MarkDirtyNodeSelf();
+  void OnScrollEndCallback() override;
+  bool ScrollToTargetIndex(int32_t index);
+  bool NeedRender();
 
-    /**
-     * @param step FocusStep
-     * @param currentFocusNode the currently focused FlowItem.
-     * @return WeakPtr<FocusHub> of the next FlowItem to focus on.
-     */
-    WeakPtr<FocusHub> GetNextFocusNode(FocusStep step, const WeakPtr<FocusHub>& currentFocusNode);
+  /**
+   * @param step FocusStep
+   * @param currentFocusNode the currently focused FlowItem.
+   * @return WeakPtr<FocusHub> of the next FlowItem to focus on.
+   */
+  WeakPtr<FocusHub> GetNextFocusNode(FocusStep step,
+                                     const WeakPtr<FocusHub> &currentFocusNode);
 
-    std::optional<int32_t> targetIndex_;
-    RefPtr<WaterFlowLayoutInfoBase> layoutInfo_ = WaterFlowLayoutInfoBase::Create(LayoutMode::TOP_DOWN);
-    RefPtr<WaterFlowSections> sections_;
+  std::optional<int32_t> targetIndex_;
+  RefPtr<WaterFlowLayoutInfoBase> layoutInfo_ =
+      WaterFlowLayoutInfoBase::Create(LayoutMode::TOP_DOWN);
+  RefPtr<WaterFlowSections> sections_;
 
-    float prevOffset_ = 0.0f;
-    SizeF lastSize_;
-    std::pair<int32_t, int32_t> itemRange_ = { -1, -1 };
-    WeakPtr<UINode> footer_;
-    //for keepVisiableContentPosition mode temporarily.
-    bool keepContentPosition_ = true;
+  float prevOffset_ = 0.0f;
+  SizeF lastSize_;
+  std::pair<int32_t, int32_t> itemRange_ = {-1, -1};
+  WeakPtr<UINode> footer_;
+  // for keepVisiableContentPosition mode temporarily.
+  bool keepContentPosition_ = true;
 
-    // clip padding of WaterFlow
-    RefPtr<WaterFlowContentModifier> contentModifier_;
+  // clip padding of WaterFlow
+  RefPtr<WaterFlowContentModifier> contentModifier_;
 
-    std::optional<WaterFlowLayoutBase::PredictLayoutParam> predictLayoutParam_;
+  std::optional<WaterFlowLayoutBase::PredictLayoutParam> predictLayoutParam_;
 
-    std::vector<int32_t> sectionChangeStartPos_;
+  std::vector<int32_t> sectionChangeStartPos_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_WATERFLOW_WATER_FLOW_PATTERN_H

@@ -21,57 +21,59 @@
 using namespace OHOS::Ace;
 
 extern "C" {
-    void FfiOHOSAceFrameworkRelativeContainerCreate()
-    {
-        RelativeContainerModel::GetInstance()->Create();
-    }
+void FfiOHOSAceFrameworkRelativeContainerCreate() {
+  RelativeContainerModel::GetInstance()->Create();
+}
 
-    void FfiOHOSAceFrameworkReletiveContainerGuideLine(CGuideLineInfos guidelines)
-    {
-        std::vector<GuidelineInfo> guidelineInfos;
-        if (guidelines.guideline == nullptr || guidelines.size == 0) {
-            RelativeContainerModel::GetInstance()->SetGuideline(guidelineInfos);
-            return;
-        }
-        
-        for (int64_t i = 0; i < guidelines.size; i++) {
-            GuidelineInfo guidelineInfoItem;
-            CGuideLineStyle guideline = guidelines.guideline[i];
-            guidelineInfoItem.id = std::string(guideline.id);
-            guidelineInfoItem.direction = static_cast<LineDirection>(guideline.direction);
-            // parse dimension
-            if (guideline.position.start.unit > 0) {
-                guidelineInfoItem.start = CalcDimension(guideline.position.start.value,
-                    static_cast<DimensionUnit>(guideline.position.start.unit));
-            }
-            if (guideline.position.end.unit > 0) {
-                guidelineInfoItem.end = CalcDimension(guideline.position.end.value,
-                    static_cast<DimensionUnit>(guideline.position.end.unit));
-            }
-            guidelineInfos.emplace_back(guidelineInfoItem);
-        }
-        RelativeContainerModel::GetInstance()->SetGuideline(guidelineInfos);
-    }
+void FfiOHOSAceFrameworkReletiveContainerGuideLine(CGuideLineInfos guidelines) {
+  std::vector<GuidelineInfo> guidelineInfos;
+  if (guidelines.guideline == nullptr || guidelines.size == 0) {
+    RelativeContainerModel::GetInstance()->SetGuideline(guidelineInfos);
+    return;
+  }
 
-    void FfiOHOSAceFrameworkReletiveContainerBarrier(CBarrierInfos barriers)
-    {
-        std::vector<BarrierInfo> barrierInfos;
-        if (barriers.barrier == nullptr || barriers.size == 0) {
-            RelativeContainerModel::GetInstance()->SetBarrier(barrierInfos);
-            return;
-        }
-        for (int64_t i = 0; i < barriers.size; i++) {
-            BarrierInfo barrierInfoItem;
-            CBarrierStyle barrier = barriers.barrier[i];
-            barrierInfoItem.id = std::string(barrier.id);
-            barrierInfoItem.direction = static_cast<BarrierDirection>(barrier.direction);
-            for (int64_t j = 0; j < barrier.referencedId.size; j++) {
-                if (barrier.referencedId.head[j] != nullptr) {
-                    barrierInfoItem.referencedId.emplace_back(std::string(barrier.referencedId.head[j]));
-                }
-            }
-            barrierInfos.emplace_back(barrierInfoItem);
-        }
-        RelativeContainerModel::GetInstance()->SetBarrier(barrierInfos);
+  for (int64_t i = 0; i < guidelines.size; i++) {
+    GuidelineInfo guidelineInfoItem;
+    CGuideLineStyle guideline = guidelines.guideline[i];
+    guidelineInfoItem.id = std::string(guideline.id);
+    guidelineInfoItem.direction =
+        static_cast<LineDirection>(guideline.direction);
+    // parse dimension
+    if (guideline.position.start.unit > 0) {
+      guidelineInfoItem.start = CalcDimension(
+          guideline.position.start.value,
+          static_cast<DimensionUnit>(guideline.position.start.unit));
     }
+    if (guideline.position.end.unit > 0) {
+      guidelineInfoItem.end = CalcDimension(
+          guideline.position.end.value,
+          static_cast<DimensionUnit>(guideline.position.end.unit));
+    }
+    guidelineInfos.emplace_back(guidelineInfoItem);
+  }
+  RelativeContainerModel::GetInstance()->SetGuideline(guidelineInfos);
+}
+
+void FfiOHOSAceFrameworkReletiveContainerBarrier(CBarrierInfos barriers) {
+  std::vector<BarrierInfo> barrierInfos;
+  if (barriers.barrier == nullptr || barriers.size == 0) {
+    RelativeContainerModel::GetInstance()->SetBarrier(barrierInfos);
+    return;
+  }
+  for (int64_t i = 0; i < barriers.size; i++) {
+    BarrierInfo barrierInfoItem;
+    CBarrierStyle barrier = barriers.barrier[i];
+    barrierInfoItem.id = std::string(barrier.id);
+    barrierInfoItem.direction =
+        static_cast<BarrierDirection>(barrier.direction);
+    for (int64_t j = 0; j < barrier.referencedId.size; j++) {
+      if (barrier.referencedId.head[j] != nullptr) {
+        barrierInfoItem.referencedId.emplace_back(
+            std::string(barrier.referencedId.head[j]));
+      }
+    }
+    barrierInfos.emplace_back(barrierInfoItem);
+  }
+  RelativeContainerModel::GetInstance()->SetBarrier(barrierInfos);
+}
 }

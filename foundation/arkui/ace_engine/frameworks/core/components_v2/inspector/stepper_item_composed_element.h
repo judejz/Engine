@@ -16,30 +16,31 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_STEPPER_ITEM_COMPOSED_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_STEPPER_ITEM_COMPOSED_ELEMENT_H
 
-#include "core/components/stepper/stepper_item_element.h"
 #include "core/components/stepper/render_stepper.h"
+#include "core/components/stepper/stepper_item_element.h"
 #include "core/components_v2/inspector/inspector_composed_element.h"
 #include "core/pipeline/base/composed_element.h"
 namespace OHOS::Ace::V2 {
 class ACE_EXPORT StepperItemComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(StepperItemComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(StepperItemComposedElement, InspectorComposedElement)
 
 public:
-    explicit StepperItemComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~StepperItemComposedElement() override = default;
+  explicit StepperItemComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~StepperItemComposedElement() override = default;
 
-    void Dump() override;
+  void Dump() override;
 
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetPrevLabel() const;
-    std::string GetNextLabel() const;
-    std::string GetStatus() const;
-    RefPtr<Element> GetElementChildBySlot(const RefPtr<Element>& element, int32_t& slot) const override;
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<FlexElement>(FlexElement::TypeId());
-    }
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetPrevLabel() const;
+  std::string GetNextLabel() const;
+  std::string GetStatus() const;
+  RefPtr<Element> GetElementChildBySlot(const RefPtr<Element> &element,
+                                        int32_t &slot) const override;
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<FlexElement>(FlexElement::TypeId());
+  }
 };
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_STEPPER_ITEM_COMPOSED_ELEMENT_H

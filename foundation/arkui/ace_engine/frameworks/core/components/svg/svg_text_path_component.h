@@ -22,30 +22,29 @@
 namespace OHOS::Ace {
 
 class SvgTextPathComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(SvgTextPathComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(SvgTextPathComponent, ComponentGroup);
 
 public:
-    SvgTextPathComponent();
-    explicit SvgTextPathComponent(const std::list<RefPtr<Component>>& children);
-    ~SvgTextPathComponent() override = default;
-    void InitDeclaration();
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
-    const std::string& GetTextData() const;
-    void SetTextData(const std::string& textData);
-    const std::string& GetPath() const;
-    void SetPath(const std::string& path);
-    void SetStartOffset(const Dimension& startOffset);
-    const Dimension& GetStartOffset() const;
-    void SetDeclaration(const RefPtr<SvgTextPathDeclaration>& declaration);
+  SvgTextPathComponent();
+  explicit SvgTextPathComponent(const std::list<RefPtr<Component>> &children);
+  ~SvgTextPathComponent() override = default;
+  void InitDeclaration();
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  const std::string &GetTextData() const;
+  void SetTextData(const std::string &textData);
+  const std::string &GetPath() const;
+  void SetPath(const std::string &path);
+  void SetStartOffset(const Dimension &startOffset);
+  const Dimension &GetStartOffset() const;
+  void SetDeclaration(const RefPtr<SvgTextPathDeclaration> &declaration);
 
-    const RefPtr<SvgTextPathDeclaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
+  const RefPtr<SvgTextPathDeclaration> &GetDeclaration() const {
+    return declaration_;
+  }
 
 private:
-    RefPtr<SvgTextPathDeclaration> declaration_;
+  RefPtr<SvgTextPathDeclaration> declaration_;
 };
 
 } // namespace OHOS::Ace

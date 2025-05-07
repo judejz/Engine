@@ -29,32 +29,37 @@ using RSSurfaceExtPtr = std::shared_ptr<RSSurfaceExt>;
 
 class RSSurface {
 public:
-    RSSurface() = default;
+  RSSurface() = default;
 
-    virtual ~RSSurface() = default;
+  virtual ~RSSurface() = default;
 
-    virtual bool IsValid() const = 0;
+  virtual bool IsValid() const = 0;
 
-    virtual void SetUiTimeStamp(const std::unique_ptr<RSSurfaceFrame>& frame, uint64_t uiTimestamp = 0) = 0;
+  virtual void SetUiTimeStamp(const std::unique_ptr<RSSurfaceFrame> &frame,
+                              uint64_t uiTimestamp = 0) = 0;
 
-    virtual std::unique_ptr<RSSurfaceFrame> RequestFrame(
-        int32_t width, int32_t height, uint64_t uiTimestamp = 0, bool useAFBC = true, bool isProtected = false) = 0;
+  virtual std::unique_ptr<RSSurfaceFrame>
+  RequestFrame(int32_t width, int32_t height, uint64_t uiTimestamp = 0,
+               bool useAFBC = true, bool isProtected = false) = 0;
 
-    virtual bool FlushFrame(std::unique_ptr<RSSurfaceFrame>& frame, uint64_t uiTimestamp = 0) = 0;
+  virtual bool FlushFrame(std::unique_ptr<RSSurfaceFrame> &frame,
+                          uint64_t uiTimestamp = 0) = 0;
 
-    virtual RenderContext* GetRenderContext() = 0;
-    virtual void SetRenderContext(RenderContext* context) = 0;
-    virtual GraphicColorGamut GetColorSpace() const = 0;
-    virtual void SetColorSpace(GraphicColorGamut colorSpace) = 0;
-    virtual uint32_t GetQueueSize() const = 0;
-    virtual void ClearBuffer() = 0; // clear cache only for producer
+  virtual RenderContext *GetRenderContext() = 0;
+  virtual void SetRenderContext(RenderContext *context) = 0;
+  virtual GraphicColorGamut GetColorSpace() const = 0;
+  virtual void SetColorSpace(GraphicColorGamut colorSpace) = 0;
+  virtual uint32_t GetQueueSize() const = 0;
+  virtual void ClearBuffer() = 0; // clear cache only for producer
 
-    // clear buffer for both producer and consumer and will receive OnGoBackground callback
-    virtual void ClearAllBuffer() = 0;
-    virtual void ResetBufferAge() = 0;
+  // clear buffer for both producer and consumer and will receive OnGoBackground
+  // callback
+  virtual void ClearAllBuffer() = 0;
+  virtual void ResetBufferAge() = 0;
 #ifdef USE_SURFACE_TEXTURE
-    virtual RSSurfaceExtPtr CreateSurfaceExt(const RSSurfaceExtConfig& config) = 0;
-    virtual RSSurfaceExtPtr GetSurfaceExt(const RSSurfaceExtConfig& config) = 0;
+  virtual RSSurfaceExtPtr
+  CreateSurfaceExt(const RSSurfaceExtConfig &config) = 0;
+  virtual RSSurfaceExtPtr GetSurfaceExt(const RSSurfaceExtConfig &config) = 0;
 #endif
 protected:
 private:

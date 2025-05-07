@@ -21,7 +21,8 @@
 namespace OHOS::Ace {
 class TaskRunnerAdapterFactory {
 public:
-    static RefPtr<TaskRunnerAdapter> Create(bool useCurrentEventRunner, const std::string& threadName);
+  static RefPtr<TaskRunnerAdapter> Create(bool useCurrentEventRunner,
+                                          const std::string &threadName);
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_COMMON_TASK_RUNNER_ADAPTER_FACTORY_H

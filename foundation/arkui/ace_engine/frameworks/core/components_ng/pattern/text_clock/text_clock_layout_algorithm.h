@@ -19,16 +19,16 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT TextClockLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(TextClockLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(TextClockLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    TextClockLayoutAlgorithm() = default;
+  TextClockLayoutAlgorithm() = default;
 
-    ~TextClockLayoutAlgorithm() override = default;
+  ~TextClockLayoutAlgorithm() override = default;
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
-    ACE_DISALLOW_COPY_AND_MOVE(TextClockLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(TextClockLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

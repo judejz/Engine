@@ -23,17 +23,19 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT SheetDragBarPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(SheetDragBarPaintMethod, NodePaintMethod);
-public:
-    SheetDragBarPaintMethod() = default;
-    ~SheetDragBarPaintMethod() override = default;
+  DECLARE_ACE_TYPE(SheetDragBarPaintMethod, NodePaintMethod);
 
-    CanvasDrawFunction GetContentDrawFunction(PaintWrapper* paintWrapper) override;
+public:
+  SheetDragBarPaintMethod() = default;
+  ~SheetDragBarPaintMethod() override = default;
+
+  CanvasDrawFunction
+  GetContentDrawFunction(PaintWrapper *paintWrapper) override;
 
 private:
-    void Paint(RSCanvas& canvas, PaintWrapper* paintWrapper) const;
+  void Paint(RSCanvas &canvas, PaintWrapper *paintWrapper) const;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SheetDragBarPaintMethod);
+  ACE_DISALLOW_COPY_AND_MOVE(SheetDragBarPaintMethod);
 };
 } // namespace OHOS::Ace::NG
 

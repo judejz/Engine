@@ -21,14 +21,14 @@ namespace ModuleStatfs {
 /***********************************************
  * Module export and register
  ***********************************************/
-napi_value StatfsExport(napi_env env, napi_value exports)
-{
-    static napi_property_descriptor desc[] = {
-        DECLARE_NAPI_FUNCTION("getFreeBytes", GetFreeBytes),
-        DECLARE_NAPI_FUNCTION("getTotalBytes", GetTotalBytes),
-    };
-    NAPI_CALL(env, napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc));
-    return exports;
+napi_value StatfsExport(napi_env env, napi_value exports) {
+  static napi_property_descriptor desc[] = {
+      DECLARE_NAPI_FUNCTION("getFreeBytes", GetFreeBytes),
+      DECLARE_NAPI_FUNCTION("getTotalBytes", GetTotalBytes),
+  };
+  NAPI_CALL(env, napi_define_properties(env, exports,
+                                        sizeof(desc) / sizeof(desc[0]), desc));
+  return exports;
 }
 
 NAPI_MODULE(statfs, StatfsExport)

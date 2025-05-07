@@ -22,17 +22,17 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT MarqueeLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(MarqueeLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(MarqueeLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    MarqueeLayoutAlgorithm() = default;
+  MarqueeLayoutAlgorithm() = default;
 
-    ~MarqueeLayoutAlgorithm() override = default;
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  ~MarqueeLayoutAlgorithm() override = default;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(MarqueeLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(MarqueeLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

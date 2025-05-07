@@ -34,85 +34,83 @@ namespace OHOS::Ace::NG {
 constexpr uint32_t DEFAULT_GRID_SPAN = 1;
 constexpr int32_t DEFAULT_GRID_OFFSET = 0;
 struct GridTypedProperty {
-    GridTypedProperty(GridSizeType type, uint32_t span, int32_t offset) : type_(type), span_(span), offset_(offset) {}
+  GridTypedProperty(GridSizeType type, uint32_t span, int32_t offset)
+      : type_(type), span_(span), offset_(offset) {}
 
-    bool operator==(const GridTypedProperty& other) const
-    {
-        if ((type_ != GridSizeType::UNDEFINED) && (other.type_ != GridSizeType::UNDEFINED) && (type_ != other.type_)) {
-            return false;
-        }
-        return ((span_ == other.span_) && (offset_ == other.offset_));
+  bool operator==(const GridTypedProperty &other) const {
+    if ((type_ != GridSizeType::UNDEFINED) &&
+        (other.type_ != GridSizeType::UNDEFINED) && (type_ != other.type_)) {
+      return false;
     }
+    return ((span_ == other.span_) && (offset_ == other.offset_));
+  }
 
-    GridSizeType type_ = GridSizeType::UNDEFINED;
-    int32_t span_ = DEFAULT_GRID_SPAN;
-    int32_t offset_ = DEFAULT_GRID_OFFSET;
+  GridSizeType type_ = GridSizeType::UNDEFINED;
+  int32_t span_ = DEFAULT_GRID_SPAN;
+  int32_t offset_ = DEFAULT_GRID_OFFSET;
 };
 
 class ACE_EXPORT GridProperty : public AceType {
-    DECLARE_ACE_TYPE(GridProperty, AceType);
+  DECLARE_ACE_TYPE(GridProperty, AceType);
 
 public:
-    GridProperty() : typedPropertySet_ { { GridSizeType::UNDEFINED, DEFAULT_GRID_SPAN, DEFAULT_GRID_OFFSET } } {}
+  GridProperty()
+      : typedPropertySet_{{GridSizeType::UNDEFINED, DEFAULT_GRID_SPAN,
+                           DEFAULT_GRID_OFFSET}} {}
 
-    GridProperty(const GridProperty& other)
-    {
-        *this = other;
+  GridProperty(const GridProperty &other) { *this = other; }
+
+  ~GridProperty() override = default;
+
+  GridProperty(const GridProperty &&other) = delete;
+
+  GridProperty &operator=(const GridProperty &&other) = delete;
+
+  GridProperty &operator=(const GridProperty &other) {
+    if (&other != this) {
+      typedPropertySet_ = other.typedPropertySet_;
     }
+    container_ = other.container_;
+    gridInfo_ = other.gridInfo_;
+    return *this;
+  }
 
-    ~GridProperty() override = default;
+  Dimension GetWidth();
 
-    GridProperty(const GridProperty&& other) = delete;
+  Dimension GetOffset();
 
-    GridProperty& operator=(const GridProperty&& other) = delete;
+  bool UpdateContainer(const RefPtr<Property> &container,
+                       const RefPtr<AceType> &host);
 
-    GridProperty& operator=(const GridProperty& other)
-    {
-        if (&other != this) {
-            typedPropertySet_ = other.typedPropertySet_;
-        }
-        container_ = other.container_;
-        gridInfo_ = other.gridInfo_;
-        return *this;
+  bool UpdateSpan(int32_t span, GridSizeType type = GridSizeType::UNDEFINED);
+
+  bool UpdateOffset(int32_t offset,
+                    GridSizeType type = GridSizeType::UNDEFINED);
+
+  std::optional<GridTypedProperty> GetTypedProperty(GridSizeType type) const {
+    for (const auto &item : typedPropertySet_) {
+      if (item.type_ == type) {
+        return item;
+      }
     }
+    return std::nullopt;
+  }
 
-    Dimension GetWidth();
+  bool HasContainer() { return container_; }
 
-    Dimension GetOffset();
+  OffsetF GetContainerPosition();
 
-    bool UpdateContainer(const RefPtr<Property>& container, const RefPtr<AceType>& host);
-
-    bool UpdateSpan(int32_t span, GridSizeType type = GridSizeType::UNDEFINED);
-
-    bool UpdateOffset(int32_t offset, GridSizeType type = GridSizeType::UNDEFINED);
-
-    std::optional<GridTypedProperty> GetTypedProperty(GridSizeType type) const
-    {
-        for (const auto& item : typedPropertySet_) {
-            if (item.type_ == type) {
-                return item;
-            }
-        }
-        return std::nullopt;
-    }
-
-    bool HasContainer()
-    {
-        return container_;
-    }
-
-    OffsetF GetContainerPosition();
-
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const;
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const;
 
 private:
-    bool SetSpan(GridSizeType type, int32_t span);
+  bool SetSpan(GridSizeType type, int32_t span);
 
-    bool SetOffset(GridSizeType type, int32_t offset);
+  bool SetOffset(GridSizeType type, int32_t offset);
 
-    std::vector<GridTypedProperty> typedPropertySet_;
-    RefPtr<Property> container_;
-    RefPtr<GridColumnInfo> gridInfo_;
+  std::vector<GridTypedProperty> typedPropertySet_;
+  RefPtr<Property> container_;
+  RefPtr<GridColumnInfo> gridInfo_;
 };
 } // namespace OHOS::Ace::NG
 

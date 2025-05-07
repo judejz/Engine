@@ -25,32 +25,32 @@ namespace OHOS::Ace {
 class PipelineContext;
 
 class MultiModalManager final : public AceType {
-    DECLARE_ACE_TYPE(MultiModalManager, AceType)
+  DECLARE_ACE_TYPE(MultiModalManager, AceType)
 
 public:
-    MultiModalManager() = default;
-    ~MultiModalManager() override = default;
+  MultiModalManager() = default;
+  ~MultiModalManager() override = default;
 
-    void SetMultimodalSubscriber(const RefPtr<MultimodalSubscriber>& subscriber);
-    void OpenChannel(const RefPtr<PipelineContext>& context);
+  void SetMultimodalSubscriber(const RefPtr<MultimodalSubscriber> &subscriber);
+  void OpenChannel(const RefPtr<PipelineContext> &context);
 
-    RefPtr<MultiModalScene> GetMultiModalScene(int32_t pageId);
-    RefPtr<MultiModalScene> GetCurrentMultiModalScene();
+  RefPtr<MultiModalScene> GetMultiModalScene(int32_t pageId);
+  RefPtr<MultiModalScene> GetCurrentMultiModalScene();
 
-    void DumpMultimodalScene();
+  void DumpMultimodalScene();
 
-    void PushActiveScene(int32_t newPageId);
-    void PopActiveScene(int32_t poppedPageId, int32_t incomingPageId);
-    void ReplaceActiveScene(int32_t newPageId, int32_t replaceId);
-    void RemoveInactiveScene(int32_t pageId);
+  void PushActiveScene(int32_t newPageId);
+  void PopActiveScene(int32_t poppedPageId, int32_t incomingPageId);
+  void ReplaceActiveScene(int32_t newPageId, int32_t replaceId);
+  void RemoveInactiveScene(int32_t pageId);
 
 private:
-    void RemoveMultimodalScene(int32_t pageId);
+  void RemoveMultimodalScene(int32_t pageId);
 
-    RefPtr<MultimodalSubscriber> subscriber_;
-    std::unordered_map<int32_t, RefPtr<MultiModalScene>> multiModalScenes_;
-    int32_t activeSceneId_ = -1;
-    bool isRegistered_ = false;
+  RefPtr<MultimodalSubscriber> subscriber_;
+  std::unordered_map<int32_t, RefPtr<MultiModalScene>> multiModalScenes_;
+  int32_t activeSceneId_ = -1;
+  bool isRegistered_ = false;
 };
 
 } // namespace OHOS::Ace

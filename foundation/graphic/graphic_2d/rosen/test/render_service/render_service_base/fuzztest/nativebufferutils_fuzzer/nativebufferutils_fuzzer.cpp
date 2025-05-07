@@ -32,60 +32,59 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-const uint8_t* g_data = nullptr;
+const uint8_t *g_data = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 } // namespace
 
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
-bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSomethingInterestingWithMyAPI(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    int32_t width = GetData<int32_t>();
-    int32_t height = GetData<int32_t>();
-    auto cachedBackendTexture = RSUniRenderUtil::MakeBackendTexture(width, height);
-    auto vkTextureInfo = cachedBackendTexture.GetTextureInfo().GetVKTextureInfo();
-    VulkanCleanupHelper vulkanCleanupHelper(
-        RsVulkanContext::GetSingleton(), vkTextureInfo->vkImage, vkTextureInfo->vkAlloc.memory);
-    vulkanCleanupHelper.Ref();
-    vulkanCleanupHelper.UnRef();
+  int32_t width = GetData<int32_t>();
+  int32_t height = GetData<int32_t>();
+  auto cachedBackendTexture =
+      RSUniRenderUtil::MakeBackendTexture(width, height);
+  auto vkTextureInfo = cachedBackendTexture.GetTextureInfo().GetVKTextureInfo();
+  VulkanCleanupHelper vulkanCleanupHelper(RsVulkanContext::GetSingleton(),
+                                          vkTextureInfo->vkImage,
+                                          vkTextureInfo->vkAlloc.memory);
+  vulkanCleanupHelper.Ref();
+  vulkanCleanupHelper.UnRef();
 
-    NativeSurfaceInfo nativeSurfaceInfo;
-    auto skContext = std::make_shared<Drawing::GPUContext>();
-    MakeFromNativeWindowBuffer(skContext, nullptr, nativeSurfaceInfo, width, height);
-    MakeBackendTextureFromNativeBuffer(nullptr, width, height);
-    DeleteVkImage(nullptr);
-    return true;
+  NativeSurfaceInfo nativeSurfaceInfo;
+  auto skContext = std::make_shared<Drawing::GPUContext>();
+  MakeFromNativeWindowBuffer(skContext, nullptr, nativeSurfaceInfo, width,
+                             height);
+  MakeBackendTextureFromNativeBuffer(nullptr, width, height);
+  DeleteVkImage(nullptr);
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoSomethingInterestingWithMyAPI(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoSomethingInterestingWithMyAPI(data, size);
+  return 0;
 }

@@ -28,8 +28,7 @@
 #include "core/components_ng/base/ui_node.h"
 #include "core/interfaces/arkoala/arkoala_api.h"
 
-
 namespace OHOS::Ace::DragAdapter {
-const ArkUIDragAdapterAPI* GetDragAdapterAPI();
+const ArkUIDragAdapterAPI *GetDragAdapterAPI();
 } // namespace OHOS::Ace::DragAdapter
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_DRAG_ADAPTER_IMPL_H

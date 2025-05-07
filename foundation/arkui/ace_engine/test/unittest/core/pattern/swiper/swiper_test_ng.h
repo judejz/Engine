@@ -26,8 +26,8 @@
 #include "base/memory/referenced.h"
 #include "core/animation/animator.h"
 #include "core/animation/spring_curve.h"
-#include "core/components/common/layout/constants.h"
 #include "core/components/button/button_theme.h"
+#include "core/components/common/layout/constants.h"
 #include "core/components/swiper/swiper_component.h"
 #include "core/components/swiper/swiper_indicator_theme.h"
 #include "core/components/theme/resource_adapter.h"
@@ -42,24 +42,24 @@
 #include "core/components_ng/pattern/swiper/swiper_model_ng.h"
 #include "core/components_ng/pattern/swiper/swiper_paint_method.h"
 #include "core/components_ng/pattern/swiper/swiper_pattern.h"
+#include "core/components_ng/pattern/swiper/swiper_utils.h"
 #include "core/components_ng/pattern/swiper_indicator/dot_indicator/dot_indicator_layout_algorithm.h"
 #include "core/components_ng/pattern/swiper_indicator/dot_indicator/dot_indicator_paint_method.h"
 #include "core/components_ng/pattern/swiper_indicator/dot_indicator/dot_indicator_paint_property.h"
 #include "core/components_ng/pattern/swiper_indicator/indicator_common/swiper_arrow_pattern.h"
 #include "core/components_ng/pattern/swiper_indicator/indicator_common/swiper_indicator_layout_property.h"
 #include "core/components_ng/pattern/swiper_indicator/indicator_common/swiper_indicator_pattern.h"
-#include "core/components_ng/pattern/swiper/swiper_utils.h"
 #include "core/components_ng/pattern/text/text_model_ng.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
-#include "test/mock/core/pattern/mock_nestable_scroll_container.h"
-#include "test/mock/core/render/mock_render_context.h"
-#include "test/mock/core/rosen/mock_canvas.h"
-#include "test/mock/core/common/mock_theme_manager.h"
-#include "test/unittest/core/pattern/test_ng.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 #include "test/mock/base/mock_task_executor.h"
 #include "test/mock/core/common/mock_container.h"
+#include "test/mock/core/common/mock_theme_manager.h"
+#include "test/mock/core/pattern/mock_nestable_scroll_container.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+#include "test/mock/core/render/mock_render_context.h"
+#include "test/mock/core/rosen/mock_canvas.h"
+#include "test/unittest/core/pattern/test_ng.h"
 
 namespace OHOS::Ace::NG {
 using namespace testing;
@@ -70,9 +70,12 @@ constexpr int32_t ITEM_NUMBER = 4;
 constexpr int32_t DEFAULT_INTERVAL = 3000;
 constexpr int32_t DEFAULT_DURATION = 400;
 constexpr float CAPTURE_MARGIN_SIZE = 15.0f;
-const SwiperArrowParameters ARROW_PARAMETERS = {
-    true, true, Dimension(24.f), Color::BLACK, Dimension(18.f), Color::FromString("#182431")
-};
+const SwiperArrowParameters ARROW_PARAMETERS = {true,
+                                                true,
+                                                Dimension(24.f),
+                                                Color::BLACK,
+                                                Dimension(18.f),
+                                                Color::FromString("#182431")};
 const Color HOVER_ARROW_COLOR = Color::GRAY;
 const Color CLICK_ARROW_COLOR = Color::FromString("#19182431");
 constexpr double ARROW_DISABLED_ALPHA = 0.5;
@@ -84,33 +87,35 @@ constexpr float NEXT_MARGIN = 20.f;
 
 class SwiperTestNg : public TestNG {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
-    void SetUp() override;
-    void TearDown() override;
-    void GetInstance();
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+  void SetUp() override;
+  void TearDown() override;
+  void GetInstance();
 
-    void Create(const std::function<void(SwiperModelNG)>& callback = nullptr);
-    void CreateWithItem(const std::function<void(SwiperModelNG)>& callback = nullptr, int32_t itemNumber = ITEM_NUMBER);
-    static void CreateItem(int32_t itemNumber = ITEM_NUMBER);
-    static void CreateItemWithSize(float width, float height);
-    void ShowNext();
-    void ShowPrevious();
-    void ChangeIndex(int32_t index);
+  void Create(const std::function<void(SwiperModelNG)> &callback = nullptr);
+  void
+  CreateWithItem(const std::function<void(SwiperModelNG)> &callback = nullptr,
+                 int32_t itemNumber = ITEM_NUMBER);
+  static void CreateItem(int32_t itemNumber = ITEM_NUMBER);
+  static void CreateItemWithSize(float width, float height);
+  void ShowNext();
+  void ShowPrevious();
+  void ChangeIndex(int32_t index);
 
-    void InitCaptureTest();
+  void InitCaptureTest();
 
-    RefPtr<FrameNode> frameNode_;
-    RefPtr<SwiperPattern> pattern_;
-    RefPtr<SwiperEventHub> eventHub_;
-    RefPtr<SwiperLayoutProperty> layoutProperty_;
-    RefPtr<SwiperPaintProperty> paintProperty_;
-    RefPtr<SwiperAccessibilityProperty> accessibilityProperty_;
-    RefPtr<SwiperController> controller_;
+  RefPtr<FrameNode> frameNode_;
+  RefPtr<SwiperPattern> pattern_;
+  RefPtr<SwiperEventHub> eventHub_;
+  RefPtr<SwiperLayoutProperty> layoutProperty_;
+  RefPtr<SwiperPaintProperty> paintProperty_;
+  RefPtr<SwiperAccessibilityProperty> accessibilityProperty_;
+  RefPtr<SwiperController> controller_;
 
-    RefPtr<FrameNode> indicatorNode_;
-    RefPtr<FrameNode> leftArrowNode_;
-    RefPtr<FrameNode> rightArrowNode_;
+  RefPtr<FrameNode> indicatorNode_;
+  RefPtr<FrameNode> leftArrowNode_;
+  RefPtr<FrameNode> rightArrowNode_;
 };
 } // namespace OHOS::Ace::NG
 

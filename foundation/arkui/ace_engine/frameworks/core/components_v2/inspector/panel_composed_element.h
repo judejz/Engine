@@ -24,36 +24,36 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT PanelComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(PanelComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(PanelComposedElement, InspectorComposedElement)
 
 public:
-    explicit PanelComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~PanelComposedElement() override = default;
+  explicit PanelComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~PanelComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetPanelType() const;
-    std::string GetPanelMode() const;
-    std::string GetDragBar() const;
-    std::string GetFullHeight() const;
-    std::string GetHalfHeight() const;
-    std::string GetMiniHeight() const;
-    std::string GetShow() const;
-    std::string GetBackgroundMask() const;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetPanelType() const;
+  std::string GetPanelMode() const;
+  std::string GetDragBar() const;
+  std::string GetFullHeight() const;
+  std::string GetHalfHeight() const;
+  std::string GetMiniHeight() const;
+  std::string GetShow() const;
+  std::string GetBackgroundMask() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return SlidingPanelElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return SlidingPanelElement::TypeId();
+  }
 
-    RefPtr<Element> GetRenderElement() const override
-    {
-        auto slidingPanelElement = GetContentElement<SlidingPanelElement>(SlidingPanelElement::TypeId());
-        CHECK_NULL_RETURN(slidingPanelElement, nullptr);
-        return GetInspectorComposedElementParent(slidingPanelElement);
-    }
+  RefPtr<Element> GetRenderElement() const override {
+    auto slidingPanelElement =
+        GetContentElement<SlidingPanelElement>(SlidingPanelElement::TypeId());
+    CHECK_NULL_RETURN(slidingPanelElement, nullptr);
+    return GetInspectorComposedElementParent(slidingPanelElement);
+  }
 };
 
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_PANEL_COMPOSED_ELEMENT_H

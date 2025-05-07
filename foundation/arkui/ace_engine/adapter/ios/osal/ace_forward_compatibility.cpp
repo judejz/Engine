@@ -18,10 +18,7 @@
 namespace OHOS {
 namespace Ace {
 
-bool AceForwardCompatibility::IsUseNG()
-{
-    return true;
-}
+bool AceForwardCompatibility::IsUseNG() { return true; }
 
 } // namespace Ace
 } // namespace OHOS

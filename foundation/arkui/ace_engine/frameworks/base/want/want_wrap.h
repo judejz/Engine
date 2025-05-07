@@ -20,8 +20,8 @@
 
 #include "base/memory/ace_type.h"
 
-typedef struct napi_value__* napi_value;
-typedef struct napi_env__* napi_env;
+typedef struct napi_value__ *napi_value;
+typedef struct napi_env__ *napi_env;
 namespace OHOS::AAFwk {
 class Want;
 class WantParams;
@@ -29,25 +29,30 @@ class WantParams;
 
 namespace OHOS::Ace {
 class WantParamsWrap : public AceType {
-    DECLARE_ACE_TYPE(WantParamsWrap, AceType);
+  DECLARE_ACE_TYPE(WantParamsWrap, AceType);
 
 public:
-    static RefPtr<WantParamsWrap> CreateWantWrap(napi_env env, napi_value value);
+  static RefPtr<WantParamsWrap> CreateWantWrap(napi_env env, napi_value value);
 };
 
 class ACE_EXPORT WantWrap : public AceType {
-    DECLARE_ACE_TYPE(WantWrap, AceType);
+  DECLARE_ACE_TYPE(WantWrap, AceType);
 
 public:
-    static napi_value ConvertToNativeValue(const OHOS::AAFwk::Want& want, napi_env env);
-    static napi_value ConvertParamsToNativeValue(const OHOS::AAFwk::WantParams& wantParams, napi_env env);
-    static RefPtr<WantWrap> CreateWantWrap(napi_env env, napi_value value);
-    static RefPtr<WantWrap> CreateWantWrap(const std::string& bundleName, const std::string& abilityName);
+  static napi_value ConvertToNativeValue(const OHOS::AAFwk::Want &want,
+                                         napi_env env);
+  static napi_value
+  ConvertParamsToNativeValue(const OHOS::AAFwk::WantParams &wantParams,
+                             napi_env env);
+  static RefPtr<WantWrap> CreateWantWrap(napi_env env, napi_value value);
+  static RefPtr<WantWrap> CreateWantWrap(const std::string &bundleName,
+                                         const std::string &abilityName);
 
-    virtual void SetWantParamsFromWantWrap(void* want) = 0;
-    virtual void SetWantParam(const std::map<std::string, std::string>& params) = 0;
-    virtual std::string ToString() const = 0;
-    virtual const OHOS::AAFwk::Want& GetWant() const = 0;
+  virtual void SetWantParamsFromWantWrap(void *want) = 0;
+  virtual void
+  SetWantParam(const std::map<std::string, std::string> &params) = 0;
+  virtual std::string ToString() const = 0;
+  virtual const OHOS::AAFwk::Want &GetWant() const = 0;
 };
 
 } // namespace OHOS::Ace

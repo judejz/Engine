@@ -20,66 +20,68 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> Ace::IndexerListComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<IndexerListElement>();
+RefPtr<Element> Ace::IndexerListComponent::CreateElement() {
+  return AceType::MakeRefPtr<IndexerListElement>();
 }
 
-RefPtr<RenderNode> IndexerListComponent::CreateRenderNode()
-{
-    return AceType::MakeRefPtr<RenderIndexerList>();
+RefPtr<RenderNode> IndexerListComponent::CreateRenderNode() {
+  return AceType::MakeRefPtr<RenderIndexerList>();
 }
 
-void IndexerListComponent::InsertChild(uint32_t position, const RefPtr<Component>& child)
-{
-    // the list component will sort all of the items automatically
-    AppendChild(child);
+void IndexerListComponent::InsertChild(uint32_t position,
+                                       const RefPtr<Component> &child) {
+  // the list component will sort all of the items automatically
+  AppendChild(child);
 }
 
-void IndexerListComponent::AppendChild(const RefPtr<Component>& child)
-{
-    if (!list_ || !indexer_) {
-        LOGE("[indexer] listData or indexer is NULL.");
-        return;
+void IndexerListComponent::AppendChild(const RefPtr<Component> &child) {
+  if (!list_ || !indexer_) {
+    LOGE("[indexer] listData or indexer is NULL.");
+    return;
+  }
+  RefPtr<ComposedComponent> composedItem =
+      AceType::DynamicCast<ComposedComponent>(child);
+  if (composedItem && !composedItem->IsInspector()) {
+    RefPtr<ListItemComponent> listItem =
+        AceType::DynamicCast<ListItemComponent>(composedItem->GetChild());
+    if (listItem) {
+      int32_t itemIndex = indexer_->AddItemIndexKey(listItem->GetIndexKey(),
+                                                    listItem->GetType());
+      list_->InsertChild(itemIndex, child);
     }
-    RefPtr<ComposedComponent> composedItem = AceType::DynamicCast<ComposedComponent>(child);
-    if (composedItem && !composedItem->IsInspector()) {
-        RefPtr<ListItemComponent> listItem = AceType::DynamicCast<ListItemComponent>(composedItem->GetChild());
-        if (listItem) {
-            int32_t itemIndex = indexer_->AddItemIndexKey(listItem->GetIndexKey(), listItem->GetType());
-            list_->InsertChild(itemIndex, child);
-        }
-    }
+  }
 }
 
-void IndexerListComponent::RemoveChild(const RefPtr<Component>& child)
-{
-    if (!list_ || !indexer_) {
-        LOGE("[indexer] listData or indexer is NULL.");
-        return;
+void IndexerListComponent::RemoveChild(const RefPtr<Component> &child) {
+  if (!list_ || !indexer_) {
+    LOGE("[indexer] listData or indexer is NULL.");
+    return;
+  }
+  RefPtr<ComposedComponent> composedItem =
+      AceType::DynamicCast<ComposedComponent>(child);
+  if (composedItem && !composedItem->IsInspector()) {
+    RefPtr<ListItemComponent> listItem =
+        AceType::DynamicCast<ListItemComponent>(composedItem->GetChild());
+    if (listItem) {
+      indexer_->RemoveItemIndexKey(listItem->GetIndexKey());
+      list_->RemoveChild(child);
     }
-    RefPtr<ComposedComponent> composedItem = AceType::DynamicCast<ComposedComponent>(child);
-    if (composedItem && !composedItem->IsInspector()) {
-        RefPtr<ListItemComponent> listItem = AceType::DynamicCast<ListItemComponent>(composedItem->GetChild());
-        if (listItem) {
-            indexer_->RemoveItemIndexKey(listItem->GetIndexKey());
-            list_->RemoveChild(child);
-        }
-    }
+  }
 }
 
-void IndexerListComponent::BuildChildren()
-{
-    std::list<RefPtr<Component>> children;
-    children.emplace_back(list_);
-    children.emplace_back(indexer_);
+void IndexerListComponent::BuildChildren() {
+  std::list<RefPtr<Component>> children;
+  children.emplace_back(list_);
+  children.emplace_back(indexer_);
 
-    if (isRightToLeft_) {
-        stack_ = AceType::MakeRefPtr<StackComponent>(Alignment::CENTER_LEFT, StackFit::KEEP, Overflow::CLIP, children);
-    } else {
-        stack_ = AceType::MakeRefPtr<StackComponent>(Alignment::CENTER_RIGHT, StackFit::KEEP, Overflow::CLIP, children);
-    }
-    SetChild(stack_);
+  if (isRightToLeft_) {
+    stack_ = AceType::MakeRefPtr<StackComponent>(
+        Alignment::CENTER_LEFT, StackFit::KEEP, Overflow::CLIP, children);
+  } else {
+    stack_ = AceType::MakeRefPtr<StackComponent>(
+        Alignment::CENTER_RIGHT, StackFit::KEEP, Overflow::CLIP, children);
+  }
+  SetChild(stack_);
 }
 
 } // namespace OHOS::Ace

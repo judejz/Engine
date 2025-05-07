@@ -22,19 +22,20 @@ namespace OHOS {
 namespace AppExecFwk {
 class Dumper {
 public:
-    virtual ~Dumper() = default;
-    /**
-     * Processes the content of a specified string.
-     * @param message the content of a specified string.
-     */
-    virtual void Dump(const std::string& message) = 0;
+  virtual ~Dumper() = default;
+  /**
+   * Processes the content of a specified string.
+   * @param message the content of a specified string.
+   */
+  virtual void Dump(const std::string &message) = 0;
 
-    /**
-     * Obtains the tag information.
-     * which is a prefix added to each string before the string content is processed.
-     * @return the tag information.
-     */
-    virtual std::string GetTag() = 0;
+  /**
+   * Obtains the tag information.
+   * which is a prefix added to each string before the string content is
+   * processed.
+   * @return the tag information.
+   */
+  virtual std::string GetTag() = 0;
 };
 } // namespace AppExecFwk
 } // namespace OHOS

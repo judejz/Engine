@@ -20,12 +20,12 @@
 
 namespace OHOS::Ace::Framework {
 class InspectImageAnimator : public InspectNode {
-    DECLARE_ACE_TYPE(InspectImageAnimator, InspectNode);
+  DECLARE_ACE_TYPE(InspectImageAnimator, InspectNode);
 
 public:
-    InspectImageAnimator(NodeId nodeId, const std::string& nodeName);
-    ~InspectImageAnimator() override = default;
-    void PackAttrAndStyle() override;
+  InspectImageAnimator(NodeId nodeId, const std::string &nodeName);
+  ~InspectImageAnimator() override = default;
+  void PackAttrAndStyle() override;
 };
 } // namespace OHOS::Ace::Framework
 

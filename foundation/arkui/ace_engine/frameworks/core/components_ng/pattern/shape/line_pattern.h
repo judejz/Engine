@@ -26,49 +26,46 @@
 
 namespace OHOS::Ace::NG {
 class LinePattern : public ShapePattern {
-    DECLARE_ACE_TYPE(LinePattern, ShapePattern);
+  DECLARE_ACE_TYPE(LinePattern, ShapePattern);
 
 public:
-    static constexpr ShapePoint DEFAULT_POINT = ShapePoint(0.0, 0.0);
+  static constexpr ShapePoint DEFAULT_POINT = ShapePoint(0.0, 0.0);
 
-    LinePattern() = default;
-    ~LinePattern() override = default;
+  LinePattern() = default;
+  ~LinePattern() override = default;
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<LineLayoutAlgorithm>();
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<LineLayoutAlgorithm>();
+  }
+
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    if (!shapeOverlayModifier_) {
+      shapeOverlayModifier_ = MakeRefPtr<ShapeOverlayModifier>();
     }
+    return MakeRefPtr<LinePaintMethod>(GetAncestorPaintProperty(),
+                                       shapeOverlayModifier_);
+  }
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        if (!shapeOverlayModifier_) {
-            shapeOverlayModifier_ = MakeRefPtr<ShapeOverlayModifier>();
-        }
-        return MakeRefPtr<LinePaintMethod>(GetAncestorPaintProperty(), shapeOverlayModifier_);
-    }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<LinePaintProperty>();
+  }
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<LinePaintProperty>();
+  void OnModifyDone() override {
+    auto host = GetHost();
+    CHECK_NULL_VOID(host);
+    auto paintProperty = host->GetPaintProperty<LinePaintProperty>();
+    CHECK_NULL_VOID(paintProperty);
+    if (!paintProperty->HasStartPoint()) {
+      paintProperty->UpdateStartPoint(DEFAULT_POINT);
     }
-
-    void OnModifyDone() override
-    {
-        auto host = GetHost();
-        CHECK_NULL_VOID(host);
-        auto paintProperty = host->GetPaintProperty<LinePaintProperty>();
-        CHECK_NULL_VOID(paintProperty);
-        if (!paintProperty->HasStartPoint()) {
-            paintProperty->UpdateStartPoint(DEFAULT_POINT);
-        }
-        if (!paintProperty->HasEndPoint()) {
-            paintProperty->UpdateEndPoint(DEFAULT_POINT);
-        }
-        ShapePattern::OnModifyDone();
+    if (!paintProperty->HasEndPoint()) {
+      paintProperty->UpdateEndPoint(DEFAULT_POINT);
     }
+    ShapePattern::OnModifyDone();
+  }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(LinePattern);
+  ACE_DISALLOW_COPY_AND_MOVE(LinePattern);
 };
 } // namespace OHOS::Ace::NG
 

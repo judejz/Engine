@@ -21,7 +21,7 @@
 #include "core/interfaces/cjui/cjui_api.h"
 
 namespace OHOS::Ace::NG::NodeModifier {
-const ArkUINodeContentModifier* GetNodeContentModifier();
-const CJUINodeContentModifier* GetCJUINodeContentModifier();
+const ArkUINodeContentModifier *GetNodeContentModifier();
+const CJUINodeContentModifier *GetCJUINodeContentModifier();
 } // namespace OHOS::Ace::NG::NodeModifier
 #endif

@@ -21,22 +21,22 @@
 
 namespace OHOS::Ace::Framework {
 
-void PolygonModelImpl::Create(bool isPolygon)
-{
-    RefPtr<Component> polygonComponent =
-        AceType::MakeRefPtr<OHOS::Ace::ShapeComponent>(isPolygon ? ShapeType::POLYGON : ShapeType::POLYLINE);
-    ViewStackProcessor::GetInstance()->ClaimElementId(polygonComponent);
-    ViewStackProcessor::GetInstance()->Push(polygonComponent);
+void PolygonModelImpl::Create(bool isPolygon) {
+  RefPtr<Component> polygonComponent =
+      AceType::MakeRefPtr<OHOS::Ace::ShapeComponent>(
+          isPolygon ? ShapeType::POLYGON : ShapeType::POLYLINE);
+  ViewStackProcessor::GetInstance()->ClaimElementId(polygonComponent);
+  ViewStackProcessor::GetInstance()->Push(polygonComponent);
 }
 
-void PolygonModelImpl::SetPoints(const ShapePoints& points)
-{
-    auto polygon = AceType::DynamicCast<ShapeComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (!polygon) {
-        LOGE("ShapeComponent is null.");
-        return;
-    }
-    polygon->SetPoints(points);
+void PolygonModelImpl::SetPoints(const ShapePoints &points) {
+  auto polygon = AceType::DynamicCast<ShapeComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (!polygon) {
+    LOGE("ShapeComponent is null.");
+    return;
+  }
+  polygon->SetPoints(points);
 }
 
 } // namespace OHOS::Ace::Framework

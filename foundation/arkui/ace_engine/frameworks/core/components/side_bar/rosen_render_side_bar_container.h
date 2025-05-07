@@ -22,13 +22,13 @@
 
 namespace OHOS::Ace {
 class RosenRenderSideBarContainer : public RenderSideBarContainer {
-    DECLARE_ACE_TYPE(RosenRenderSideBarContainer, RenderSideBarContainer);
+  DECLARE_ACE_TYPE(RosenRenderSideBarContainer, RenderSideBarContainer);
 
 public:
-    RosenRenderSideBarContainer() = default;
-    ~RosenRenderSideBarContainer() override = default;
+  RosenRenderSideBarContainer() = default;
+  ~RosenRenderSideBarContainer() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 };
 } // namespace OHOS::Ace
 

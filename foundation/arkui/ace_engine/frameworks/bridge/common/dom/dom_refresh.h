@@ -23,38 +23,40 @@
 namespace OHOS::Ace::Framework {
 
 class DOMRefresh final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMRefresh, DOMNode);
+  DECLARE_ACE_TYPE(DOMRefresh, DOMNode);
 
 public:
-    DOMRefresh(NodeId nodeId, const std::string& nodeName);
-    ~DOMRefresh() override = default;
+  DOMRefresh(NodeId nodeId, const std::string &nodeName);
+  ~DOMRefresh() override = default;
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
-    void PrepareSpecializedComponent() override;
-    RefPtr<Component> GetSpecializedComponent() override;
+  void PrepareSpecializedComponent() override;
+  RefPtr<Component> GetSpecializedComponent() override;
 
 protected:
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
-    void ResetInitializedStyle() override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
+  void ResetInitializedStyle() override;
 
 private:
-    RefPtr<RefreshComponent> refreshChild_;
-    RefPtr<ColumnComponent> columnChild_;
-    EventMarker refreshEventId_;
-    EventMarker pullDownEventId_;
+  RefPtr<RefreshComponent> refreshChild_;
+  RefPtr<ColumnComponent> columnChild_;
+  EventMarker refreshEventId_;
+  EventMarker pullDownEventId_;
 
-    bool refreshing_ = false;
-    bool showLastTime_ = false;
-    int32_t friction_ = 0;
-    RefreshType refreshType_ = RefreshType::AUTO;
+  bool refreshing_ = false;
+  bool showLastTime_ = false;
+  int32_t friction_ = 0;
+  RefreshType refreshType_ = RefreshType::AUTO;
 
-    std::pair<Color, bool> progressColor_ { Color(), false };
-    Color backgroundColor_;
+  std::pair<Color, bool> progressColor_{Color(), false};
+  Color backgroundColor_;
 };
 
 } // namespace OHOS::Ace::Framework

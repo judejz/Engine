@@ -13,24 +13,25 @@
  * limitations under the License.
  */
 
+#import "AceResourcePlugin.h"
 #import <Foundation/Foundation.h>
 #import <WebKit/WebKit.h>
-#import "AceResourcePlugin.h"
 
 @interface AceWeb : NSObject
 
--(instancetype)init:(int64_t)incId
-             target:(UIViewController*)target
-     onEvent:(IAceOnResourceEvent)callback
-     abilityInstanceId:(int32_t)abilityInstanceId;
--(void)loadUrl:(NSString*)url header:(NSDictionary*)httpHeaders;
-- (void)loadData:(NSString*)data
-        mimeType:(NSString*)mimeType
-        encoding:(NSString*)encoding
-         baseUrl:(NSString*)baseUrl
-      historyUrl:(NSString*)historyUrl;
-- (NSString*)getUrl;
-- (void)EvaluateJavaScript:(NSString*)script callback:(void (^)(NSString* ocResult))callback;
+- (instancetype)init:(int64_t)incId
+               target:(UIViewController *)target
+              onEvent:(IAceOnResourceEvent)callback
+    abilityInstanceId:(int32_t)abilityInstanceId;
+- (void)loadUrl:(NSString *)url header:(NSDictionary *)httpHeaders;
+- (void)loadData:(NSString *)data
+        mimeType:(NSString *)mimeType
+        encoding:(NSString *)encoding
+         baseUrl:(NSString *)baseUrl
+      historyUrl:(NSString *)historyUrl;
+- (NSString *)getUrl;
+- (void)EvaluateJavaScript:(NSString *)script
+                  callback:(void (^)(NSString *ocResult))callback;
 - (bool)accessBackward;
 - (bool)accessForward;
 - (void)backward;
@@ -38,18 +39,21 @@
 - (void)refresh;
 - (void)removeCache:(bool)value;
 - (void)backOrForward:(NSInteger)step;
-- (NSString*)getTitle;
+- (NSString *)getTitle;
 - (CGFloat)getPageHeight;
-- (void)createWebMessagePorts:(NSArray*)portsName;
-- (void)postWebMessage:(NSString*)message port:(NSString*)port targetUrl:(NSString*)targetUrl;
-- (void)postMessageEvent:(NSString*)message;
-- (void)onMessageEvent:(void (^)(NSString* ocResult))callback;
+- (void)createWebMessagePorts:(NSArray *)portsName;
+- (void)postWebMessage:(NSString *)message
+                  port:(NSString *)port
+             targetUrl:(NSString *)targetUrl;
+- (void)postMessageEvent:(NSString *)message;
+- (void)onMessageEvent:(void (^)(NSString *ocResult))callback;
 - (void)closePort;
-+ (bool)saveHttpAuthCredentials:(NSString*)host
-                          realm:(NSString*)realm
-                       username:(NSString*)username
-                       password:(NSString*)password;
-+ (NSURLCredential*)getHttpAuthCredentials:(NSString*)host realm:(NSString*)realm;
++ (bool)saveHttpAuthCredentials:(NSString *)host
+                          realm:(NSString *)realm
+                       username:(NSString *)username
+                       password:(NSString *)password;
++ (NSURLCredential *)getHttpAuthCredentials:(NSString *)host
+                                      realm:(NSString *)realm;
 + (bool)existHttpAuthCredentials;
 + (bool)deleteHttpAuthCredentials;
 - (bool)accessStep:(NSInteger)step;
@@ -57,11 +61,11 @@
 - (void)scrollBy:(CGFloat)deltaX deltaY:(CGFloat)deltaY;
 - (void)zoom:(CGFloat)factor;
 - (void)stop;
-- (void)setCustomUserAgent:(NSString*)userAgent;
-- (NSString*)getCustomUserAgent;
--(NSDictionary<NSString *, IAceOnCallSyncResourceMethod> *)getSyncCallMethod;
--(void)releaseObject;
--(int64_t)getWebId;
--(WKWebView*)getWeb;
--(NSString*)updateWebLayout:(NSDictionary*) paramMap;
+- (void)setCustomUserAgent:(NSString *)userAgent;
+- (NSString *)getCustomUserAgent;
+- (NSDictionary<NSString *, IAceOnCallSyncResourceMethod> *)getSyncCallMethod;
+- (void)releaseObject;
+- (int64_t)getWebId;
+- (WKWebView *)getWeb;
+- (NSString *)updateWebLayout:(NSDictionary *)paramMap;
 @end

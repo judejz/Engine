@@ -23,16 +23,19 @@ namespace nmd {
 namespace {
 using namespace testing::ext;
 constexpr int32_t TEST_SOCKET = 56;
-WrapperListener::RecvFunc g_func = [](int32_t socket) { std::cout << "Socket :" << socket << std::endl; };
+WrapperListener::RecvFunc g_func = [](int32_t socket) {
+  std::cout << "Socket :" << socket << std::endl;
+};
 } // namespace
 
 class WrapperListenerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
-    std::shared_ptr<WrapperListener> instance_ = std::make_shared<WrapperListener>(TEST_SOCKET, g_func);
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
+  std::shared_ptr<WrapperListener> instance_ =
+      std::make_shared<WrapperListener>(TEST_SOCKET, g_func);
 };
 
 void WrapperListenerTest::SetUpTestCase() {}
@@ -43,22 +46,21 @@ void WrapperListenerTest::SetUp() {}
 
 void WrapperListenerTest::TearDown() {}
 
-HWTEST_F(WrapperListenerTest, StartTest001, TestSize.Level1)
-{
-    int32_t testSocket = -2;
-    std::unique_ptr<WrapperListener> listener = std::make_unique<WrapperListener>(testSocket, g_func);
-    auto ret = listener->Start();
-    EXPECT_EQ(ret, NetlinkResult::ERROR);
-    ret = listener->Stop();
-    EXPECT_EQ(ret, NetlinkResult::ERROR);
+HWTEST_F(WrapperListenerTest, StartTest001, TestSize.Level1) {
+  int32_t testSocket = -2;
+  std::unique_ptr<WrapperListener> listener =
+      std::make_unique<WrapperListener>(testSocket, g_func);
+  auto ret = listener->Start();
+  EXPECT_EQ(ret, NetlinkResult::ERROR);
+  ret = listener->Stop();
+  EXPECT_EQ(ret, NetlinkResult::ERROR);
 }
 
-HWTEST_F(WrapperListenerTest, StartTest002, TestSize.Level1)
-{
-    auto ret = instance_->Start();
-    EXPECT_EQ(ret, NetlinkResult::OK);
-    ret = instance_->Stop();
-    EXPECT_EQ(ret, NetlinkResult::OK);
+HWTEST_F(WrapperListenerTest, StartTest002, TestSize.Level1) {
+  auto ret = instance_->Start();
+  EXPECT_EQ(ret, NetlinkResult::OK);
+  ret = instance_->Stop();
+  EXPECT_EQ(ret, NetlinkResult::OK);
 }
 } // namespace nmd
 } // namespace OHOS

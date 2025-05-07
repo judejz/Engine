@@ -28,48 +28,49 @@ namespace Rosen {
 namespace Drawing {
 class SkiaTypeface : public TypefaceImpl {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
 
-    explicit SkiaTypeface(sk_sp<SkTypeface> skTypeface);
-    ~SkiaTypeface() override = default;
+  explicit SkiaTypeface(sk_sp<SkTypeface> skTypeface);
+  ~SkiaTypeface() override = default;
 
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
-    }
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
 
-    sk_sp<SkTypeface> GetTypeface() const;
+  sk_sp<SkTypeface> GetTypeface() const;
 
-    std::string GetFamilyName() const override;
-    FontStyle GetFontStyle() const override;
-    size_t GetTableSize(uint32_t tag) const override;
-    size_t GetTableData(uint32_t tag, size_t offset, size_t length, void* data) const override;
-    bool GetItalic() const override;
-    uint32_t GetUniqueID() const override;
-    int32_t GetUnitsPerEm() const override;
-    std::shared_ptr<Typeface> MakeClone(const FontArguments& args) const override;
-    bool IsCustomTypeface() const override;
-    sk_sp<SkTypeface> GetSkTypeface();
+  std::string GetFamilyName() const override;
+  FontStyle GetFontStyle() const override;
+  size_t GetTableSize(uint32_t tag) const override;
+  size_t GetTableData(uint32_t tag, size_t offset, size_t length,
+                      void *data) const override;
+  bool GetItalic() const override;
+  uint32_t GetUniqueID() const override;
+  int32_t GetUnitsPerEm() const override;
+  std::shared_ptr<Typeface> MakeClone(const FontArguments &args) const override;
+  bool IsCustomTypeface() const override;
+  sk_sp<SkTypeface> GetSkTypeface();
 
-    static std::shared_ptr<Typeface> MakeDefault();
-    static std::shared_ptr<Typeface> MakeFromFile(const char path[], int index);
-    static std::shared_ptr<Typeface> MakeFromStream(std::unique_ptr<MemoryStream> memoryStream, int32_t index);
-    static std::shared_ptr<Typeface> MakeFromName(const char familyName[], FontStyle fontStyle);
+  static std::shared_ptr<Typeface> MakeDefault();
+  static std::shared_ptr<Typeface> MakeFromFile(const char path[], int index);
+  static std::shared_ptr<Typeface>
+  MakeFromStream(std::unique_ptr<MemoryStream> memoryStream, int32_t index);
+  static std::shared_ptr<Typeface> MakeFromName(const char familyName[],
+                                                FontStyle fontStyle);
 
-    static sk_sp<SkData> SerializeTypeface(SkTypeface* typeface, void* ctx);
-    static sk_sp<SkTypeface> DeserializeTypeface(const void* data, size_t length, void* ctx);
-    std::shared_ptr<Data> Serialize() const override;
-    static std::shared_ptr<Typeface> Deserialize(const void* data, size_t size);
-    /** return stored hash, calculates the hash if no value is stored */
-    uint32_t GetHash() const override;
-    /** store hash, storing a zero causes recalculating a hash when asked */
-    void SetHash(uint32_t hash) override;
+  static sk_sp<SkData> SerializeTypeface(SkTypeface *typeface, void *ctx);
+  static sk_sp<SkTypeface> DeserializeTypeface(const void *data, size_t length,
+                                               void *ctx);
+  std::shared_ptr<Data> Serialize() const override;
+  static std::shared_ptr<Typeface> Deserialize(const void *data, size_t size);
+  /** return stored hash, calculates the hash if no value is stored */
+  uint32_t GetHash() const override;
+  /** store hash, storing a zero causes recalculating a hash when asked */
+  void SetHash(uint32_t hash) override;
 
 private:
-    SkiaTypeface() = default;
+  SkiaTypeface() = default;
 
-    sk_sp<SkTypeface> skTypeface_;
-    mutable uint32_t hash_ { 0 };
+  sk_sp<SkTypeface> skTypeface_;
+  mutable uint32_t hash_{0};
 };
 } // namespace Drawing
 } // namespace Rosen

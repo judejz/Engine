@@ -15,29 +15,34 @@
 
 #ifndef OHOS_BUNDLE_MANAGER_CONVERT_H
 #define OHOS_BUNDLE_MANAGER_CONVERT_H
- 
+
+#include "bundle_info.h"
+#include "bundle_manager_utils.h"
+#include "recoverable_application_info.h"
 #include <cstdint>
 #include <string>
-#include "bundle_manager_utils.h"
-#include "bundle_info.h"
-#include "recoverable_application_info.h"
- 
+
 namespace OHOS {
 namespace CJSystemapi {
 namespace BundleManager {
- 
+
 namespace Convert {
-    RetApplicationInfo ConvertApplicationInfo(const AppExecFwk::ApplicationInfo& cAppInfo);
-    RetExtensionAbilityInfo ConvertExtensionAbilityInfo(const AppExecFwk::ExtensionAbilityInfo& extensionInfos);
-    CArrRetExtensionAbilityInfo ConvertArrExtensionAbilityInfo(
-        const std::vector<AppExecFwk::ExtensionAbilityInfo>& extensionInfos)
-    RetAbilityInfo ConverAbilityInfo(const AppExecFwk::AbilityInfo& cAbilityInfos);
-    RetHapModuleInfo ConvertHapModuleInfo(const AppExecFwk::HapModuleInfo& hapModuleInfo);
-    RetBundleInfo ConvertBundleInfo(AppExecFwk::BundleInfo& cBundleInfo, int32_t flags);
-} // Convert
- 
-} // BundleManager
-} // CJSys
-} // OHOS
+RetApplicationInfo
+ConvertApplicationInfo(const AppExecFwk::ApplicationInfo &cAppInfo);
+RetExtensionAbilityInfo ConvertExtensionAbilityInfo(
+    const AppExecFwk::ExtensionAbilityInfo &extensionInfos);
+CArrRetExtensionAbilityInfo ConvertArrExtensionAbilityInfo(
+    const std::vector<AppExecFwk::ExtensionAbilityInfo> &extensionInfos)
+    RetAbilityInfo
+    ConverAbilityInfo(const AppExecFwk::AbilityInfo &cAbilityInfos);
+RetHapModuleInfo
+ConvertHapModuleInfo(const AppExecFwk::HapModuleInfo &hapModuleInfo);
+RetBundleInfo ConvertBundleInfo(AppExecFwk::BundleInfo &cBundleInfo,
+                                int32_t flags);
+} // namespace Convert
+
+} // namespace BundleManager
+} // namespace CJSystemapi
+} // namespace OHOS
 
 #endif

@@ -26,20 +26,22 @@ namespace OHOS {
 namespace Plugin {
 class CommonEventManager {
 public:
-    CommonEventManager() = default;
-    ~CommonEventManager() = default;
+  CommonEventManager() = default;
+  ~CommonEventManager() = default;
 
-    static CommonEventManager& GetInstance()
-    {
-        static CommonEventManager instance;
-        return instance;
-    }
+  static CommonEventManager &GetInstance() {
+    static CommonEventManager instance;
+    return instance;
+  }
 
-    void PublishCommonEvent(
-        const std::string& event, const std::string& commonEventPublishData, AsyncCallbackInfo* ptr);
-    void SubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber>& subscriber);
-    void UnSubscribeCommonEvent(
-        const std::shared_ptr<CommonEventSubscriber>& subscriber, AsyncCallbackInfo* ptr);
+  void PublishCommonEvent(const std::string &event,
+                          const std::string &commonEventPublishData,
+                          AsyncCallbackInfo *ptr);
+  void SubscribeCommonEvent(
+      const std::shared_ptr<CommonEventSubscriber> &subscriber);
+  void UnSubscribeCommonEvent(
+      const std::shared_ptr<CommonEventSubscriber> &subscriber,
+      AsyncCallbackInfo *ptr);
 };
 } // namespace Plugin
 } // namespace OHOS

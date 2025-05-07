@@ -26,38 +26,34 @@
 #include "core/components_ng/gestures/pan_gesture.h"
 namespace OHOS::Ace::NG {
 
-#define MAX_BYTES_SIZE  (1024*1024*10)
+#define MAX_BYTES_SIZE (1024 * 1024 * 10)
 class ACE_FORCE_EXPORT GestureGroup : public Gesture {
-    DECLARE_ACE_TYPE(GestureGroup, Gesture);
+  DECLARE_ACE_TYPE(GestureGroup, Gesture);
 
 public:
-    GestureGroup(GestureMode mode, const std::vector<RefPtr<Gesture>>& gestures) : mode_(mode), gestures_(gestures) {}
-    explicit GestureGroup(GestureMode mode) : mode_(mode) {}
-    ~GestureGroup() override = default;
-    void AddGesture(RefPtr<Gesture> gesture)
-    {
-        gestures_.emplace_back(gesture);
-    }
-    int32_t SizeofMe() override;
-    virtual int32_t Serialize(char* buff) override;
-    
-    RefPtr<Gesture> MakeGesture(GestureType type);
+  GestureGroup(GestureMode mode, const std::vector<RefPtr<Gesture>> &gestures)
+      : mode_(mode), gestures_(gestures) {}
+  explicit GestureGroup(GestureMode mode) : mode_(mode) {}
+  ~GestureGroup() override = default;
+  void AddGesture(RefPtr<Gesture> gesture) { gestures_.emplace_back(gesture); }
+  int32_t SizeofMe() override;
+  virtual int32_t Serialize(char *buff) override;
 
-    virtual int32_t Deserialize(const char* buff) override;
-    
-    RefPtr<NGGestureRecognizer> CreateRecognizer() override;
+  RefPtr<Gesture> MakeGesture(GestureType type);
 
-    void RemoveChildrenByTag(const std::string& gestureTag, bool& needRecollect);
+  virtual int32_t Deserialize(const char *buff) override;
 
-    void RemoveGesture(RefPtr<Gesture> gesture);
+  RefPtr<NGGestureRecognizer> CreateRecognizer() override;
 
-    const std::vector<RefPtr<Gesture>> &GetGestures() const
-    {
-        return gestures_;
-    }
+  void RemoveChildrenByTag(const std::string &gestureTag, bool &needRecollect);
+
+  void RemoveGesture(RefPtr<Gesture> gesture);
+
+  const std::vector<RefPtr<Gesture>> &GetGestures() const { return gestures_; }
+
 private:
-    GestureMode mode_;
-    std::vector<RefPtr<Gesture>> gestures_;
+  GestureMode mode_;
+  std::vector<RefPtr<Gesture>> gestures_;
 };
 } // namespace OHOS::Ace::NG
 

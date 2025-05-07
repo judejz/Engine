@@ -21,17 +21,17 @@
 namespace OHOS::Ace {
 
 class RenderSvgFeColorMatrix : public RenderSvgFe {
-    DECLARE_ACE_TYPE(RenderSvgFeColorMatrix, RenderSvgFe);
+  DECLARE_ACE_TYPE(RenderSvgFeColorMatrix, RenderSvgFe);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
 protected:
-    std::string type_;
-    std::string values_;
-    float matrix_[20] = {}; // 5 * 4 matrix
+  std::string type_;
+  std::string values_;
+  float matrix_[20] = {}; // 5 * 4 matrix
 };
 
 } // namespace OHOS::Ace

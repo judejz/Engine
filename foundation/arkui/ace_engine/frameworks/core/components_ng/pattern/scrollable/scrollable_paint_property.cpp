@@ -20,58 +20,62 @@
 #include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
-void ScrollablePaintProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
-{
-    PaintProperty::ToJsonValue(json, filter);
-    /* no fixed attr below, just return */
-    if (filter.IsFastFilter()) {
-        return;
-    }
-    json->PutExtAttr("scrollBar", GetBarStateString().c_str(), filter);
-    json->PutExtAttr("scrollBarColor", GetBarColor().ColorToString().c_str(), filter);
-    json->PutExtAttr("scrollBarWidth", GetBarWidth().ToString().c_str(), filter);
+void ScrollablePaintProperty::ToJsonValue(std::unique_ptr<JsonValue> &json,
+                                          const InspectorFilter &filter) const {
+  PaintProperty::ToJsonValue(json, filter);
+  /* no fixed attr below, just return */
+  if (filter.IsFastFilter()) {
+    return;
+  }
+  json->PutExtAttr("scrollBar", GetBarStateString().c_str(), filter);
+  json->PutExtAttr("scrollBarColor", GetBarColor().ColorToString().c_str(),
+                   filter);
+  json->PutExtAttr("scrollBarWidth", GetBarWidth().ToString().c_str(), filter);
 }
 
-Color ScrollablePaintProperty::GetBarColor() const
-{
-    auto context = PipelineContext::GetCurrentContext();
-    CHECK_NULL_RETURN(context, Color::TRANSPARENT);
-    auto themeManager = context->GetThemeManager();
-    CHECK_NULL_RETURN(themeManager, Color::TRANSPARENT);
-    auto scrollBarTheme = themeManager->GetTheme<ScrollBarTheme>();
-    CHECK_NULL_RETURN(scrollBarTheme, Color::TRANSPARENT);
-    auto defaultScrollBarColor = scrollBarTheme->GetForegroundColor();
-    return propScrollBarProperty_ ? propScrollBarProperty_->propScrollBarColor.value_or(defaultScrollBarColor)
-                                  : defaultScrollBarColor;
+Color ScrollablePaintProperty::GetBarColor() const {
+  auto context = PipelineContext::GetCurrentContext();
+  CHECK_NULL_RETURN(context, Color::TRANSPARENT);
+  auto themeManager = context->GetThemeManager();
+  CHECK_NULL_RETURN(themeManager, Color::TRANSPARENT);
+  auto scrollBarTheme = themeManager->GetTheme<ScrollBarTheme>();
+  CHECK_NULL_RETURN(scrollBarTheme, Color::TRANSPARENT);
+  auto defaultScrollBarColor = scrollBarTheme->GetForegroundColor();
+  return propScrollBarProperty_
+             ? propScrollBarProperty_->propScrollBarColor.value_or(
+                   defaultScrollBarColor)
+             : defaultScrollBarColor;
 }
 
-Dimension ScrollablePaintProperty::GetBarWidth() const
-{
-    auto context = PipelineContext::GetCurrentContext();
-    CHECK_NULL_RETURN(context, Dimension());
-    auto themeManager = context->GetThemeManager();
-    CHECK_NULL_RETURN(themeManager, Dimension());
-    auto scrollBarTheme = themeManager->GetTheme<ScrollBarTheme>();
-    CHECK_NULL_RETURN(scrollBarTheme, Dimension());
-    auto defaultScrollBarWidth = scrollBarTheme->GetNormalWidth();
-    return propScrollBarProperty_ ? propScrollBarProperty_->propScrollBarWidth.value_or(defaultScrollBarWidth)
-                                  : defaultScrollBarWidth;
+Dimension ScrollablePaintProperty::GetBarWidth() const {
+  auto context = PipelineContext::GetCurrentContext();
+  CHECK_NULL_RETURN(context, Dimension());
+  auto themeManager = context->GetThemeManager();
+  CHECK_NULL_RETURN(themeManager, Dimension());
+  auto scrollBarTheme = themeManager->GetTheme<ScrollBarTheme>();
+  CHECK_NULL_RETURN(scrollBarTheme, Dimension());
+  auto defaultScrollBarWidth = scrollBarTheme->GetNormalWidth();
+  return propScrollBarProperty_
+             ? propScrollBarProperty_->propScrollBarWidth.value_or(
+                   defaultScrollBarWidth)
+             : defaultScrollBarWidth;
 }
 
-std::string ScrollablePaintProperty::GetBarStateString() const
-{
-    auto mode = propScrollBarProperty_ ? propScrollBarProperty_->propScrollBarMode.value_or(DisplayMode::AUTO)
-                                       : DisplayMode::AUTO;
-    switch (mode) {
-        case DisplayMode::AUTO:
-            return "BarState.Auto";
-        case DisplayMode::ON:
-            return "BarState.On";
-        case DisplayMode::OFF:
-            return "BarState.Off";
-        default:
-            break;
-    }
+std::string ScrollablePaintProperty::GetBarStateString() const {
+  auto mode = propScrollBarProperty_
+                  ? propScrollBarProperty_->propScrollBarMode.value_or(
+                        DisplayMode::AUTO)
+                  : DisplayMode::AUTO;
+  switch (mode) {
+  case DisplayMode::AUTO:
+    return "BarState.Auto";
+  case DisplayMode::ON:
+    return "BarState.On";
+  case DisplayMode::OFF:
     return "BarState.Off";
+  default:
+    break;
+  }
+  return "BarState.Off";
 }
 } // namespace OHOS::Ace::NG

@@ -25,71 +25,67 @@ namespace OHOS::Ace::NG {
 constexpr uint32_t DEFAULT_BG_COLOR = 0xffffffff;
 constexpr double DEFAULT_OPACITY = 1.0;
 
-void SetQRColor(ArkUINodeHandle node, uint32_t color)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    QRCodeModelNG::SetQRCodeColor(frameNode, Color(color));
+void SetQRColor(ArkUINodeHandle node, uint32_t color) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  QRCodeModelNG::SetQRCodeColor(frameNode, Color(color));
 }
 
-void ResetQRColor(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    RefPtr<QrcodeTheme> qrcodeTheme = GetTheme<QrcodeTheme>();
-    CHECK_NULL_VOID(qrcodeTheme);
-    Color qrcodeColor = qrcodeTheme->GetQrcodeColor();
-    QRCodeModelNG::SetQRCodeColor(frameNode, qrcodeColor);
+void ResetQRColor(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  RefPtr<QrcodeTheme> qrcodeTheme = GetTheme<QrcodeTheme>();
+  CHECK_NULL_VOID(qrcodeTheme);
+  Color qrcodeColor = qrcodeTheme->GetQrcodeColor();
+  QRCodeModelNG::SetQRCodeColor(frameNode, qrcodeColor);
 }
 
-void SetQRBackgroundColor(ArkUINodeHandle node, uint32_t color)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    QRCodeModelNG::SetQRBackgroundColor(frameNode, Color(color));
+void SetQRBackgroundColor(ArkUINodeHandle node, uint32_t color) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  QRCodeModelNG::SetQRBackgroundColor(frameNode, Color(color));
 }
 
-void ResetQRBackgroundColor(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    QRCodeModelNG::SetQRBackgroundColor(frameNode, Color(DEFAULT_BG_COLOR));
+void ResetQRBackgroundColor(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  QRCodeModelNG::SetQRBackgroundColor(frameNode, Color(DEFAULT_BG_COLOR));
 }
 
-void SetContentOpacity(ArkUINodeHandle node, ArkUI_Float32 opacity)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    // The minimum value of opacity is 0 and the maximum value is 1.
-    if (LessNotEqual(opacity, 0.0) || GreatNotEqual(opacity, 1.0)) {
-        QRCodeModelNG::SetContentOpacity(frameNode, DEFAULT_OPACITY);
-    } else {
-        QRCodeModelNG::SetContentOpacity(frameNode, opacity);
-    }
-}
-
-void ResetContentOpacity(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
+void SetContentOpacity(ArkUINodeHandle node, ArkUI_Float32 opacity) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  // The minimum value of opacity is 0 and the maximum value is 1.
+  if (LessNotEqual(opacity, 0.0) || GreatNotEqual(opacity, 1.0)) {
     QRCodeModelNG::SetContentOpacity(frameNode, DEFAULT_OPACITY);
+  } else {
+    QRCodeModelNG::SetContentOpacity(frameNode, opacity);
+  }
+}
+
+void ResetContentOpacity(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  QRCodeModelNG::SetContentOpacity(frameNode, DEFAULT_OPACITY);
 }
 
 namespace NodeModifier {
-const ArkUIQRCodeModifier* GetQRCodeModifier()
-{
-    static const ArkUIQRCodeModifier modifier = { SetQRColor, ResetQRColor, SetQRBackgroundColor,
-        ResetQRBackgroundColor, SetContentOpacity, ResetContentOpacity };
+const ArkUIQRCodeModifier *GetQRCodeModifier() {
+  static const ArkUIQRCodeModifier modifier = {
+      SetQRColor,           ResetQRColor,
+      SetQRBackgroundColor, ResetQRBackgroundColor,
+      SetContentOpacity,    ResetContentOpacity};
 
-    return &modifier;
+  return &modifier;
 }
 
-const CJUIQRCodeModifier* GetCJUIQRCodeModifier()
-{
-    static const CJUIQRCodeModifier modifier = { SetQRColor, ResetQRColor, SetQRBackgroundColor,
-        ResetQRBackgroundColor, SetContentOpacity, ResetContentOpacity };
+const CJUIQRCodeModifier *GetCJUIQRCodeModifier() {
+  static const CJUIQRCodeModifier modifier = {
+      SetQRColor,           ResetQRColor,
+      SetQRBackgroundColor, ResetQRBackgroundColor,
+      SetContentOpacity,    ResetContentOpacity};
 
-    return &modifier;
+  return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

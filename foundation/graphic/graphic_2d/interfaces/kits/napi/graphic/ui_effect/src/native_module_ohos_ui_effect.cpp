@@ -22,32 +22,28 @@ namespace Rosen {
 /*
  * Function registering all props and functions of ohos.effectlibrary module
  */
-static napi_value Export(napi_env env, napi_value exports)
-{
-    FilterNapi::Init(env, exports);
-    EffectNapi::Init(env, exports);
-    return exports;
+static napi_value Export(napi_env env, napi_value exports) {
+  FilterNapi::Init(env, exports);
+  EffectNapi::Init(env, exports);
+  return exports;
 }
 
 /*
  * module define
  */
-static napi_module g_module = {
-    .nm_version = 1,
-    .nm_flags = 0,
-    .nm_filename = nullptr,
-    .nm_register_func = Export,
-    .nm_modname = "uieffect",
-    .nm_priv = ((void*)0),
-    .reserved = {0}
-};
+static napi_module g_module = {.nm_version = 1,
+                               .nm_flags = 0,
+                               .nm_filename = nullptr,
+                               .nm_register_func = Export,
+                               .nm_modname = "uieffect",
+                               .nm_priv = ((void *)0),
+                               .reserved = {0}};
 
 /*
  * module register
  */
-extern "C" __attribute__((constructor)) void RegisterModule(void)
-{
-    napi_module_register(&g_module);
+extern "C" __attribute__((constructor)) void RegisterModule(void) {
+  napi_module_register(&g_module);
 }
 } // namespace Rosen
 } // namespace OHOS

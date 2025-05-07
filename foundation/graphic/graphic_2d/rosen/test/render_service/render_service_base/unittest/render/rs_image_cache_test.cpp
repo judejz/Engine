@@ -23,10 +23,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSImageCacheTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSImageCacheTest::SetUpTestCase() {}
@@ -40,9 +40,8 @@ void RSImageCacheTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSImageCacheTest, InstanceTest, TestSize.Level1)
-{
-    EXPECT_TRUE(RSImageCache::Instance().pixelMapCache_.empty());
+HWTEST_F(RSImageCacheTest, InstanceTest, TestSize.Level1) {
+  EXPECT_TRUE(RSImageCache::Instance().pixelMapCache_.empty());
 }
 
 /**
@@ -51,12 +50,11 @@ HWTEST_F(RSImageCacheTest, InstanceTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSImageCacheTest, CacheDrawingImageTest, TestSize.Level1)
-{
-    auto img = std::make_shared<Drawing::Image>();
-    RSImageCache::Instance().CacheDrawingImage(1, img);
-    EXPECT_FALSE(RSImageCache::Instance().drawingImageCache_.empty());
-    RSImageCache::Instance().drawingImageCache_.clear();
+HWTEST_F(RSImageCacheTest, CacheDrawingImageTest, TestSize.Level1) {
+  auto img = std::make_shared<Drawing::Image>();
+  RSImageCache::Instance().CacheDrawingImage(1, img);
+  EXPECT_FALSE(RSImageCache::Instance().drawingImageCache_.empty());
+  RSImageCache::Instance().drawingImageCache_.clear();
 }
 
 /**
@@ -65,13 +63,12 @@ HWTEST_F(RSImageCacheTest, CacheDrawingImageTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSImageCacheTest, GetDrawingImageCacheTest, TestSize.Level1)
-{
-    EXPECT_EQ(RSImageCache::Instance().GetDrawingImageCache(0), nullptr);
-    auto img = std::make_shared<Drawing::Image>();
-    RSImageCache::Instance().CacheDrawingImage(1, img);
-    EXPECT_EQ(RSImageCache::Instance().GetDrawingImageCache(0), nullptr);
-    RSImageCache::Instance().drawingImageCache_.clear();
+HWTEST_F(RSImageCacheTest, GetDrawingImageCacheTest, TestSize.Level1) {
+  EXPECT_EQ(RSImageCache::Instance().GetDrawingImageCache(0), nullptr);
+  auto img = std::make_shared<Drawing::Image>();
+  RSImageCache::Instance().CacheDrawingImage(1, img);
+  EXPECT_EQ(RSImageCache::Instance().GetDrawingImageCache(0), nullptr);
+  RSImageCache::Instance().drawingImageCache_.clear();
 }
 
 /**
@@ -80,13 +77,13 @@ HWTEST_F(RSImageCacheTest, GetDrawingImageCacheTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSImageCacheTest, IncreaseDrawingImageCacheRefCountTest, TestSize.Level1)
-{
-    auto img = std::make_shared<Drawing::Image>();
-    RSImageCache::Instance().CacheDrawingImage(1, img);
-    RSImageCache::Instance().IncreaseDrawingImageCacheRefCount(0);
-    EXPECT_FALSE(RSImageCache::Instance().drawingImageCache_.empty());
-    RSImageCache::Instance().drawingImageCache_.clear();
+HWTEST_F(RSImageCacheTest, IncreaseDrawingImageCacheRefCountTest,
+         TestSize.Level1) {
+  auto img = std::make_shared<Drawing::Image>();
+  RSImageCache::Instance().CacheDrawingImage(1, img);
+  RSImageCache::Instance().IncreaseDrawingImageCacheRefCount(0);
+  EXPECT_FALSE(RSImageCache::Instance().drawingImageCache_.empty());
+  RSImageCache::Instance().drawingImageCache_.clear();
 }
 
 /**
@@ -95,13 +92,12 @@ HWTEST_F(RSImageCacheTest, IncreaseDrawingImageCacheRefCountTest, TestSize.Level
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSImageCacheTest, ReleaseDrawingImageCacheTest, TestSize.Level1)
-{
-    auto img = std::make_shared<Drawing::Image>();
-    RSImageCache::Instance().CacheDrawingImage(1, img);
-    RSImageCache::Instance().ReleaseDrawingImageCache(0);
-    EXPECT_FALSE(RSImageCache::Instance().drawingImageCache_.empty());
-    RSImageCache::Instance().drawingImageCache_.clear();
+HWTEST_F(RSImageCacheTest, ReleaseDrawingImageCacheTest, TestSize.Level1) {
+  auto img = std::make_shared<Drawing::Image>();
+  RSImageCache::Instance().CacheDrawingImage(1, img);
+  RSImageCache::Instance().ReleaseDrawingImageCache(0);
+  EXPECT_FALSE(RSImageCache::Instance().drawingImageCache_.empty());
+  RSImageCache::Instance().drawingImageCache_.clear();
 }
 
 /**
@@ -110,13 +106,12 @@ HWTEST_F(RSImageCacheTest, ReleaseDrawingImageCacheTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSImageCacheTest, GetPixelMapCacheTest, TestSize.Level1)
-{
-    EXPECT_EQ(RSImageCache::Instance().GetPixelMapCache(0), nullptr);
-    auto img = std::make_shared<Drawing::Image>();
-    RSImageCache::Instance().CacheDrawingImage(1, img);
-    EXPECT_EQ(RSImageCache::Instance().GetPixelMapCache(0), nullptr);
-    RSImageCache::Instance().drawingImageCache_.clear();
+HWTEST_F(RSImageCacheTest, GetPixelMapCacheTest, TestSize.Level1) {
+  EXPECT_EQ(RSImageCache::Instance().GetPixelMapCache(0), nullptr);
+  auto img = std::make_shared<Drawing::Image>();
+  RSImageCache::Instance().CacheDrawingImage(1, img);
+  EXPECT_EQ(RSImageCache::Instance().GetPixelMapCache(0), nullptr);
+  RSImageCache::Instance().drawingImageCache_.clear();
 }
 
 /**
@@ -125,13 +120,12 @@ HWTEST_F(RSImageCacheTest, GetPixelMapCacheTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSImageCacheTest, IncreasePixelMapCacheRefCountTest, TestSize.Level1)
-{
-    auto img = std::make_shared<Drawing::Image>();
-    RSImageCache::Instance().CacheDrawingImage(1, img);
-    RSImageCache::Instance().IncreasePixelMapCacheRefCount(0);
-    EXPECT_FALSE(RSImageCache::Instance().drawingImageCache_.empty());
-    RSImageCache::Instance().drawingImageCache_.clear();
+HWTEST_F(RSImageCacheTest, IncreasePixelMapCacheRefCountTest, TestSize.Level1) {
+  auto img = std::make_shared<Drawing::Image>();
+  RSImageCache::Instance().CacheDrawingImage(1, img);
+  RSImageCache::Instance().IncreasePixelMapCacheRefCount(0);
+  EXPECT_FALSE(RSImageCache::Instance().drawingImageCache_.empty());
+  RSImageCache::Instance().drawingImageCache_.clear();
 }
 
 /**
@@ -140,15 +134,14 @@ HWTEST_F(RSImageCacheTest, IncreasePixelMapCacheRefCountTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSImageCacheTest, ReleasePixelMapCacheTest, TestSize.Level1)
-{
-    RSImageCache::Instance().ReleasePixelMapCache(0);
-    EXPECT_TRUE(true);
-    auto img = std::make_shared<Drawing::Image>();
-    RSImageCache::Instance().CacheDrawingImage(1, img);
-    RSImageCache::Instance().ReleasePixelMapCache(0);
-    EXPECT_FALSE(RSImageCache::Instance().drawingImageCache_.empty());
-    RSImageCache::Instance().drawingImageCache_.clear();
+HWTEST_F(RSImageCacheTest, ReleasePixelMapCacheTest, TestSize.Level1) {
+  RSImageCache::Instance().ReleasePixelMapCache(0);
+  EXPECT_TRUE(true);
+  auto img = std::make_shared<Drawing::Image>();
+  RSImageCache::Instance().CacheDrawingImage(1, img);
+  RSImageCache::Instance().ReleasePixelMapCache(0);
+  EXPECT_FALSE(RSImageCache::Instance().drawingImageCache_.empty());
+  RSImageCache::Instance().drawingImageCache_.clear();
 }
 
 /**
@@ -157,12 +150,13 @@ HWTEST_F(RSImageCacheTest, ReleasePixelMapCacheTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSImageCacheTest, CacheRenderDrawingImageByPixelMapIdTest, TestSize.Level1)
-{
-    auto img = std::make_shared<Drawing::Image>();
-    RSImageCache::Instance().CacheRenderDrawingImageByPixelMapId(1, img, 0);
-    EXPECT_FALSE(RSImageCache::Instance().pixelMapIdRelatedDrawingImageCache_.empty());
-    RSImageCache::Instance().pixelMapIdRelatedDrawingImageCache_.clear();
+HWTEST_F(RSImageCacheTest, CacheRenderDrawingImageByPixelMapIdTest,
+         TestSize.Level1) {
+  auto img = std::make_shared<Drawing::Image>();
+  RSImageCache::Instance().CacheRenderDrawingImageByPixelMapId(1, img, 0);
+  EXPECT_FALSE(
+      RSImageCache::Instance().pixelMapIdRelatedDrawingImageCache_.empty());
+  RSImageCache::Instance().pixelMapIdRelatedDrawingImageCache_.clear();
 }
 
 /**
@@ -171,13 +165,17 @@ HWTEST_F(RSImageCacheTest, CacheRenderDrawingImageByPixelMapIdTest, TestSize.Lev
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSImageCacheTest, GetRenderDrawingImageCacheByPixelMapIdTest, TestSize.Level1)
-{
-    EXPECT_EQ(RSImageCache::Instance().GetRenderDrawingImageCacheByPixelMapId(0, 0), nullptr);
-    auto img = std::make_shared<Drawing::Image>();
-    RSImageCache::Instance().CacheRenderDrawingImageByPixelMapId(1, img, 0);
-    EXPECT_EQ(RSImageCache::Instance().GetRenderDrawingImageCacheByPixelMapId(0, 0), nullptr);
-    RSImageCache::Instance().pixelMapIdRelatedDrawingImageCache_.clear();
+HWTEST_F(RSImageCacheTest, GetRenderDrawingImageCacheByPixelMapIdTest,
+         TestSize.Level1) {
+  EXPECT_EQ(
+      RSImageCache::Instance().GetRenderDrawingImageCacheByPixelMapId(0, 0),
+      nullptr);
+  auto img = std::make_shared<Drawing::Image>();
+  RSImageCache::Instance().CacheRenderDrawingImageByPixelMapId(1, img, 0);
+  EXPECT_EQ(
+      RSImageCache::Instance().GetRenderDrawingImageCacheByPixelMapId(0, 0),
+      nullptr);
+  RSImageCache::Instance().pixelMapIdRelatedDrawingImageCache_.clear();
 }
 
 /**
@@ -186,12 +184,13 @@ HWTEST_F(RSImageCacheTest, GetRenderDrawingImageCacheByPixelMapIdTest, TestSize.
  * @tc.type:FUNC
  * @tc.require: issueI9I9D1
  */
-HWTEST_F(RSImageCacheTest, ReleaseDrawingImageCacheByPixelMapIdTest, TestSize.Level1)
-{
-    auto img = std::make_shared<Drawing::Image>();
-    RSImageCache::Instance().CacheRenderDrawingImageByPixelMapId(1, img, 0);
-    RSImageCache::Instance().ReleaseDrawingImageCacheByPixelMapId(0);
-    EXPECT_FALSE(RSImageCache::Instance().pixelMapIdRelatedDrawingImageCache_.empty());
-    RSImageCache::Instance().pixelMapIdRelatedDrawingImageCache_.clear();
+HWTEST_F(RSImageCacheTest, ReleaseDrawingImageCacheByPixelMapIdTest,
+         TestSize.Level1) {
+  auto img = std::make_shared<Drawing::Image>();
+  RSImageCache::Instance().CacheRenderDrawingImageByPixelMapId(1, img, 0);
+  RSImageCache::Instance().ReleaseDrawingImageCacheByPixelMapId(0);
+  EXPECT_FALSE(
+      RSImageCache::Instance().pixelMapIdRelatedDrawingImageCache_.empty());
+  RSImageCache::Instance().pixelMapIdRelatedDrawingImageCache_.clear();
 }
 } // namespace OHOS::Rosen

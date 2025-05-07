@@ -37,34 +37,33 @@ class LeastSquareImplTest : public testing::Test {};
  * @tc.desc: Test all functions of the class LeastSquareImpl.
  * @tc.type: FUNC
  */
-HWTEST_F(LeastSquareImplTest, LeastSquareImplTest001, TestSize.Level1)
-{
-    LeastSquareImpl leastSquareImpl1(PARAMS_NUM1);
-    std::vector<double> params;
-    EXPECT_FALSE(leastSquareImpl1.GetLeastSquareParams(params));
-    EXPECT_TRUE(params.empty());
+HWTEST_F(LeastSquareImplTest, LeastSquareImplTest001, TestSize.Level1) {
+  LeastSquareImpl leastSquareImpl1(PARAMS_NUM1);
+  std::vector<double> params;
+  EXPECT_FALSE(leastSquareImpl1.GetLeastSquareParams(params));
+  EXPECT_TRUE(params.empty());
 
-    params.clear();
-    LeastSquareImpl leastSquareImpl2(PARAMS_NUM2);
-    leastSquareImpl2.UpdatePoint(NUM_D1, NUM_D2);
-    leastSquareImpl2.UpdatePoint(NUM_D1, NUM_D2);
-    EXPECT_FALSE(leastSquareImpl2.GetLeastSquareParams(params));
+  params.clear();
+  LeastSquareImpl leastSquareImpl2(PARAMS_NUM2);
+  leastSquareImpl2.UpdatePoint(NUM_D1, NUM_D2);
+  leastSquareImpl2.UpdatePoint(NUM_D1, NUM_D2);
+  EXPECT_FALSE(leastSquareImpl2.GetLeastSquareParams(params));
 
-    params.clear();
-    LeastSquareImpl leastSquareImpl3(PARAMS_NUM3);
-    leastSquareImpl3.UpdatePoint(NUM_D1, NUM_D2);
-    leastSquareImpl3.UpdatePoint(NUM_D1, NUM_D2);
-    leastSquareImpl3.UpdatePoint(NUM_D1, NUM_D2);
-    EXPECT_FALSE(leastSquareImpl3.GetLeastSquareParams(params));
+  params.clear();
+  LeastSquareImpl leastSquareImpl3(PARAMS_NUM3);
+  leastSquareImpl3.UpdatePoint(NUM_D1, NUM_D2);
+  leastSquareImpl3.UpdatePoint(NUM_D1, NUM_D2);
+  leastSquareImpl3.UpdatePoint(NUM_D1, NUM_D2);
+  EXPECT_FALSE(leastSquareImpl3.GetLeastSquareParams(params));
 
-    params.clear();
-    LeastSquareImpl leastSquareImpl4(PARAMS_NUM4);
-    leastSquareImpl4.UpdatePoint(NUM_D1, NUM_D2);
-    leastSquareImpl4.UpdatePoint(NUM_D1, NUM_D2);
-    leastSquareImpl4.UpdatePoint(NUM_D1, NUM_D2);
-    leastSquareImpl4.UpdatePoint(NUM_D1, NUM_D2);
-    EXPECT_TRUE(leastSquareImpl4.GetLeastSquareParams(params));
-    // In the second call, the function is not calculated and returns directly.
-    EXPECT_TRUE(leastSquareImpl4.GetLeastSquareParams(params));
+  params.clear();
+  LeastSquareImpl leastSquareImpl4(PARAMS_NUM4);
+  leastSquareImpl4.UpdatePoint(NUM_D1, NUM_D2);
+  leastSquareImpl4.UpdatePoint(NUM_D1, NUM_D2);
+  leastSquareImpl4.UpdatePoint(NUM_D1, NUM_D2);
+  leastSquareImpl4.UpdatePoint(NUM_D1, NUM_D2);
+  EXPECT_TRUE(leastSquareImpl4.GetLeastSquareParams(params));
+  // In the second call, the function is not calculated and returns directly.
+  EXPECT_TRUE(leastSquareImpl4.GetLeastSquareParams(params));
 }
 } // namespace OHOS::Ace

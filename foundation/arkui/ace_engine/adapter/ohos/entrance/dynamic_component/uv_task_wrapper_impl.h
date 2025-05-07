@@ -25,30 +25,28 @@ namespace OHOS::Ace::NG {
 
 class UVTaskWrapperImpl : public TaskWrapper {
 public:
-    explicit UVTaskWrapperImpl(napi_env env);
-    bool WillRunOnCurrentThread() override;
-    void Call(const TaskExecutor::Task& task) override;
+  explicit UVTaskWrapperImpl(napi_env env);
+  bool WillRunOnCurrentThread() override;
+  void Call(const TaskExecutor::Task &task) override;
 
 private:
-    uv_loop_t* loop_ = nullptr;
-    pthread_t threadId_ = 0;
+  uv_loop_t *loop_ = nullptr;
+  pthread_t threadId_ = 0;
 };
 
 class UVWorkWrapper : public uv_work_t {
 public:
-    explicit UVWorkWrapper(const TaskExecutor::Task& task) : uv_work_t(), task_(task)
-    {
-    }
+  explicit UVWorkWrapper(const TaskExecutor::Task &task)
+      : uv_work_t(), task_(task) {}
 
-    void operator()() const
-    {
-        if (task_) {
-            task_();
-        }
+  void operator()() const {
+    if (task_) {
+      task_();
     }
+  }
 
 private:
-    TaskExecutor::Task task_;
+  TaskExecutor::Task task_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_DYNAMIC_COMPONENT_UV_TASK_WRAPPER_H

@@ -22,20 +22,20 @@
 namespace OHOS {
 namespace Rosen {
 enum class BenchMarkName {
-    SINGLETHREAD = 0,
-    MULTITHREAD,
-    API,
-    DCL,
-    LASTNAME,
+  SINGLETHREAD = 0,
+  MULTITHREAD,
+  API,
+  DCL,
+  LASTNAME,
 };
 
 class BenchmarkConfig {
 public:
-    BenchmarkConfig() {}
-    ~BenchmarkConfig() {}
-    static void SetBenchMarkType(const std::string &type);
-    static enum BenchMarkName benchMarkType_;
+  BenchmarkConfig() {}
+  ~BenchmarkConfig() {}
+  static void SetBenchMarkType(const std::string &type);
+  static enum BenchMarkName benchMarkType_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

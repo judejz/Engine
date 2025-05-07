@@ -23,28 +23,27 @@
 namespace OHOS::Ace::NG {
 
 class PixelMapImageObject : public ImageObject {
-    DECLARE_ACE_TYPE(PixelMapImageObject, ImageObject);
+  DECLARE_ACE_TYPE(PixelMapImageObject, ImageObject);
 
 public:
-    PixelMapImageObject(const RefPtr<PixelMap>& pixmap, const ImageSourceInfo& src, const SizeF& imageSize)
-        : ImageObject(src, imageSize, nullptr), pixmap_(pixmap)
-    {}
-    ~PixelMapImageObject() override = default;
+  PixelMapImageObject(const RefPtr<PixelMap> &pixmap,
+                      const ImageSourceInfo &src, const SizeF &imageSize)
+      : ImageObject(src, imageSize, nullptr), pixmap_(pixmap) {}
+  ~PixelMapImageObject() override = default;
 
-    void MakeCanvasImage(const RefPtr<ImageLoadingContext>& ctx, const SizeF& resizeTarget, bool forceResize,
-        bool syncLoad, bool loadInVipChannel = false) override;
+  void MakeCanvasImage(const RefPtr<ImageLoadingContext> &ctx,
+                       const SizeF &resizeTarget, bool forceResize,
+                       bool syncLoad, bool loadInVipChannel = false) override;
 
-    static RefPtr<PixelMapImageObject> Create(const ImageSourceInfo& src, const RefPtr<ImageData>& data);
+  static RefPtr<PixelMapImageObject> Create(const ImageSourceInfo &src,
+                                            const RefPtr<ImageData> &data);
 
-    RefPtr<ImageObject> Clone() override
-    {
-        return Claim(this);
-    }
+  RefPtr<ImageObject> Clone() override { return Claim(this); }
 
 private:
-    const RefPtr<PixelMap> pixmap_;
+  const RefPtr<PixelMap> pixmap_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(PixelMapImageObject);
+  ACE_DISALLOW_COPY_AND_MOVE(PixelMapImageObject);
 };
 
 } // namespace OHOS::Ace::NG

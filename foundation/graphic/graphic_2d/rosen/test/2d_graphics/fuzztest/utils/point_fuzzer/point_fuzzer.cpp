@@ -25,122 +25,121 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-void PointFuzzTest000(const uint8_t* data, size_t size)
-{
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void PointFuzzTest000(const uint8_t *data, size_t size) {
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    scalar x = GetObject<scalar>();
-    scalar y = GetObject<scalar>();
-    scalar scale = GetObject<scalar>();
-    scalar divisor = GetObject<scalar>();
+  scalar x = GetObject<scalar>();
+  scalar y = GetObject<scalar>();
+  scalar scale = GetObject<scalar>();
+  scalar divisor = GetObject<scalar>();
 
-    PointF pointf;
-    PointF pointf1 = PointF(x, y);
+  PointF pointf;
+  PointF pointf1 = PointF(x, y);
 
-    pointf.SetX(x);
-    pointf.GetX();
-    pointf.SetY(y);
-    pointf.GetY();
-    pointf.Set(x, y);
+  pointf.SetX(x);
+  pointf.GetX();
+  pointf.SetY(y);
+  pointf.GetY();
+  pointf.Set(x, y);
 
-    pointf.IsZero();
-    pointf.Offset(x, y);
+  pointf.IsZero();
+  pointf.Offset(x, y);
 
-    pointf1 += pointf;
-    pointf1 -= pointf;
-    pointf1 *= scale;
-    pointf1 /= divisor;
+  pointf1 += pointf;
+  pointf1 -= pointf;
+  pointf1 *= scale;
+  pointf1 /= divisor;
 }
 
-void PointFuzzTest001(const uint8_t* data, size_t size)
-{
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void PointFuzzTest001(const uint8_t *data, size_t size) {
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    scalar x = GetObject<scalar>();
-    scalar y = GetObject<scalar>();
-    scalar scale = GetObject<scalar>();
-    scalar divisor = GetObject<scalar>();
+  scalar x = GetObject<scalar>();
+  scalar y = GetObject<scalar>();
+  scalar scale = GetObject<scalar>();
+  scalar divisor = GetObject<scalar>();
 
-    PointF pointf;
-    PointF pointf1 = PointF(x, y);
-    PointF pointf2 = PointF(pointf);
+  PointF pointf;
+  PointF pointf1 = PointF(x, y);
+  PointF pointf2 = PointF(pointf);
 
-    pointf = pointf1 + pointf2;
-    pointf = pointf1 - pointf2;
-    pointf = scale * pointf2;
-    pointf = pointf1 * scale;
-    pointf = pointf1 / divisor;
+  pointf = pointf1 + pointf2;
+  pointf = pointf1 - pointf2;
+  pointf = scale * pointf2;
+  pointf = pointf1 * scale;
+  pointf = pointf1 / divisor;
 
-    if (pointf == pointf1) {}
-    if (pointf != pointf1) {}
+  if (pointf == pointf1) {
+  }
+  if (pointf != pointf1) {
+  }
 }
 
-void PointFuzzTest002(const uint8_t* data, size_t size)
-{
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void PointFuzzTest002(const uint8_t *data, size_t size) {
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    int x = GetObject<int>();
-    int y = GetObject<int>();
-    scalar scale = GetObject<scalar>();
-    scalar divisor = GetObject<scalar>();
+  int x = GetObject<int>();
+  int y = GetObject<int>();
+  scalar scale = GetObject<scalar>();
+  scalar divisor = GetObject<scalar>();
 
-    PointI pointi;
-    PointI pointi1 = PointI(x, y);
+  PointI pointi;
+  PointI pointi1 = PointI(x, y);
 
-    pointi.SetX(x);
-    pointi.GetX();
-    pointi.SetY(y);
-    pointi.GetY();
-    pointi.Set(x, y);
+  pointi.SetX(x);
+  pointi.GetX();
+  pointi.SetY(y);
+  pointi.GetY();
+  pointi.Set(x, y);
 
-    pointi1 += pointi;
-    pointi1 -= pointi;
-    pointi1 *= scale;
-    pointi1 /= divisor;
+  pointi1 += pointi;
+  pointi1 -= pointi;
+  pointi1 *= scale;
+  pointi1 /= divisor;
 }
 
-void PointFuzzTest003(const uint8_t* data, size_t size)
-{
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void PointFuzzTest003(const uint8_t *data, size_t size) {
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    int x = GetObject<int>();
-    int y = GetObject<int>();
-    scalar scale = GetObject<scalar>();
-    scalar divisor = GetObject<scalar>();
+  int x = GetObject<int>();
+  int y = GetObject<int>();
+  scalar scale = GetObject<scalar>();
+  scalar divisor = GetObject<scalar>();
 
-    PointI pointi;
-    PointI pointi1 = PointI(x, y);
-    PointI pointi2 = PointI(pointi1);
+  PointI pointi;
+  PointI pointi1 = PointI(x, y);
+  PointI pointi2 = PointI(pointi1);
 
-    pointi = pointi1 + pointi2;
-    pointi = pointi1 - pointi2;
-    pointi = scale * pointi2;
-    pointi = pointi1 * scale;
-    pointi = pointi1 / divisor;
+  pointi = pointi1 + pointi2;
+  pointi = pointi1 - pointi2;
+  pointi = scale * pointi2;
+  pointi = pointi1 * scale;
+  pointi = pointi1 / divisor;
 
-    if (pointi == pointi1) {}
-    if (pointi != pointi1) {}
+  if (pointi == pointi1) {
+  }
+  if (pointi != pointi1) {
+  }
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::PointFuzzTest000(data, size);
-    OHOS::Rosen::Drawing::PointFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::PointFuzzTest002(data, size);
-    OHOS::Rosen::Drawing::PointFuzzTest003(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::PointFuzzTest000(data, size);
+  OHOS::Rosen::Drawing::PointFuzzTest001(data, size);
+  OHOS::Rosen::Drawing::PointFuzzTest002(data, size);
+  OHOS::Rosen::Drawing::PointFuzzTest003(data, size);
+  return 0;
 }

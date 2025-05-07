@@ -17,35 +17,29 @@
 
 namespace OHOS {
 namespace Rosen {
-ScaleFilter::ScaleFilter()
-{
-    CreateProgram(GetVertexShader(), GetFragmentShader());
+ScaleFilter::ScaleFilter() {
+  CreateProgram(GetVertexShader(), GetFragmentShader());
 }
 
-void ScaleFilter::SetValue(const std::string& key, std::shared_ptr<void> value, int size)
-{
-    if (key == "scale" && size > 0) {
-        std::shared_ptr<float> scale = std::static_pointer_cast<float>(value);
-        scale_ = *(scale.get());
-    }
-    LOGD("The scale is %{public}f.", scale_);
+void ScaleFilter::SetValue(const std::string &key, std::shared_ptr<void> value,
+                           int size) {
+  if (key == "scale" && size > 0) {
+    std::shared_ptr<float> scale = std::static_pointer_cast<float>(value);
+    scale_ = *(scale.get());
+  }
+  LOGD("The scale is %{public}f.", scale_);
 }
 
-void ScaleFilter::SetScale(float scale)
-{
-    scale_ = scale;
+void ScaleFilter::SetScale(float scale) { scale_ = scale; }
+
+void ScaleFilter::DoProcess(ProcessData &data) {
+  data.textureHeight = std::floorf(scale_ * data.textureHeight);
+  data.textureWidth = std::floorf(scale_ * data.textureWidth);
+  std::swap(data.srcTextureID, data.dstTextureID);
 }
 
-void ScaleFilter::DoProcess(ProcessData& data)
-{
-    data.textureHeight = std::floorf(scale_ * data.textureHeight);
-    data.textureWidth = std::floorf(scale_ * data.textureWidth);
-    std::swap(data.srcTextureID, data.dstTextureID);
-}
-
-std::string ScaleFilter::GetVertexShader()
-{
-    return R"SHADER(#version 320 es
+std::string ScaleFilter::GetVertexShader() {
+  return R"SHADER(#version 320 es
         precision mediump float;
         layout (location = 0) in vec3 vertexCoord;
         layout (location = 1) in vec2 inputTexCoord;
@@ -59,9 +53,8 @@ std::string ScaleFilter::GetVertexShader()
     )SHADER";
 }
 
-std::string ScaleFilter::GetFragmentShader()
-{
-    return R"SHADER(#version 320 es
+std::string ScaleFilter::GetFragmentShader() {
+  return R"SHADER(#version 320 es
         precision mediump float;
         in vec2 texCoord;
         out vec4 fragColor;
@@ -72,5 +65,5 @@ std::string ScaleFilter::GetFragmentShader()
         }
     )SHADER";
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

@@ -18,23 +18,24 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectStepperItem::InspectStepperItem(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {}
+InspectStepperItem::InspectStepperItem(NodeId nodeId,
+                                       const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectStepperItem::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("disabled", "false"));
+void InspectStepperItem::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("disabled", "false"));
 
-    // add for the styles
-    styles_.insert(std::make_pair("color", "#e600000"));
-    styles_.insert(std::make_pair("font-size", "16px"));
-    styles_.insert(std::make_pair("allow-scale", "true"));
-    styles_.insert(std::make_pair("font-style", "normal"));
-    styles_.insert(std::make_pair("font-weight", "normal"));
-    styles_.insert(std::make_pair("text-decoration", "none"));
-    styles_.insert(std::make_pair("font-family", "sans-serif"));
-    styles_.erase("flex-grow");
-    styles_.erase("flex-shrink");
-    styles_.erase("position");
+  // add for the styles
+  styles_.insert(std::make_pair("color", "#e600000"));
+  styles_.insert(std::make_pair("font-size", "16px"));
+  styles_.insert(std::make_pair("allow-scale", "true"));
+  styles_.insert(std::make_pair("font-style", "normal"));
+  styles_.insert(std::make_pair("font-weight", "normal"));
+  styles_.insert(std::make_pair("text-decoration", "none"));
+  styles_.insert(std::make_pair("font-family", "sans-serif"));
+  styles_.erase("flex-grow");
+  styles_.erase("flex-shrink");
+  styles_.erase("position");
 }
 } // namespace OHOS::Ace::Framework

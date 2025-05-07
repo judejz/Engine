@@ -18,13 +18,12 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectCamera::InspectCamera(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectCamera::InspectCamera(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectCamera::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("flash", "off"));
-    attrs_.insert(std::make_pair("deviceposition", "back"));
+void InspectCamera::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("flash", "off"));
+  attrs_.insert(std::make_pair("deviceposition", "back"));
 }
 } // namespace OHOS::Ace::Framework

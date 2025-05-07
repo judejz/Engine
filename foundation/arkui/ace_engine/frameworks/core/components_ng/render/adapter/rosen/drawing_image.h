@@ -24,94 +24,81 @@
 
 namespace OHOS::Ace::NG {
 class DrawingImage : public virtual CanvasImage {
-    DECLARE_ACE_TYPE(DrawingImage, CanvasImage)
+  DECLARE_ACE_TYPE(DrawingImage, CanvasImage)
 public:
-    explicit DrawingImage(const std::shared_ptr<RSImage>& image) : image_(image) {}
-    DrawingImage() = default;
-    ~DrawingImage() override = default;
+  explicit DrawingImage(const std::shared_ptr<RSImage> &image)
+      : image_(image) {}
+  DrawingImage() = default;
+  ~DrawingImage() override = default;
 
-    virtual std::shared_ptr<RSImage> GetImage() const
-    {
-        return image_;
-    }
+  virtual std::shared_ptr<RSImage> GetImage() const { return image_; }
 
-    virtual std::shared_ptr<RSData> GetCompressData() const
-    {
-        return compressData_;
-    }
+  virtual std::shared_ptr<RSData> GetCompressData() const {
+    return compressData_;
+  }
 
-    bool HasData() const override
-    {
-        return GetCompressData() || GetImage();
-    }
+  bool HasData() const override { return GetCompressData() || GetImage(); }
 
-    void SetCompressData(std::shared_ptr<RSData> data, int32_t w, int32_t h)
-    {
-        compressData_ = data;
-        compressWidth_ = w;
-        compressHeight_ = h;
-        uniqueId_ = image_->GetUniqueID();
-    }
+  void SetCompressData(std::shared_ptr<RSData> data, int32_t w, int32_t h) {
+    compressData_ = data;
+    compressWidth_ = w;
+    compressHeight_ = h;
+    uniqueId_ = image_->GetUniqueID();
+  }
 
-    void SetRawCompressData(void* dataPtr, int32_t w, int32_t h) override
-    {
-        auto* rsData = reinterpret_cast<std::shared_ptr<RSData>*>(dataPtr);
-        SetCompressData(*rsData, w, h);
-    }
+  void SetRawCompressData(void *dataPtr, int32_t w, int32_t h) override {
+    auto *rsData = reinterpret_cast<std::shared_ptr<RSData> *>(dataPtr);
+    SetCompressData(*rsData, w, h);
+  }
 
-    virtual int32_t GetCompressWidth() const
-    {
-        return compressWidth_;
-    }
+  virtual int32_t GetCompressWidth() const { return compressWidth_; }
 
-    virtual int32_t GetCompressHeight() const
-    {
-        return compressHeight_;
-    }
+  virtual int32_t GetCompressHeight() const { return compressHeight_; }
 
-    virtual uint32_t GetUniqueID() const
-    {
-        return uniqueId_;
-    }
+  virtual uint32_t GetUniqueID() const { return uniqueId_; }
 
-    virtual void SetUniqueID(uint32_t id)
-    {
-        uniqueId_ = id;
-    }
+  virtual void SetUniqueID(uint32_t id) { uniqueId_ = id; }
 
-    RefPtr<CanvasImage> Clone() override;
+  RefPtr<CanvasImage> Clone() override;
 
-    void Cache(const std::string& key) override;
+  void Cache(const std::string &key) override;
 
-    RefPtr<PixelMap> GetPixelMap() const override;
+  RefPtr<PixelMap> GetPixelMap() const override;
 
-    void ReplaceRSImage(std::shared_ptr<RSImage> image);
-    int32_t GetWidth() const override;
-    int32_t GetHeight() const override;
+  void ReplaceRSImage(std::shared_ptr<RSImage> image);
+  int32_t GetWidth() const override;
+  int32_t GetHeight() const override;
 
-    void DrawToRSCanvas(
-        RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect, const BorderRadiusArray& radiusXY) override;
-    bool DrawImageNine(
-        RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect, const BorderRadiusArray& radiusXY);
-    bool DrawImageLattice(
-        RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect, const BorderRadiusArray& radiusXY);
-    void DrawRect(RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect) override;
-    static RefPtr<CanvasImage> QueryFromCache(const std::string& key);
+  void DrawToRSCanvas(RSCanvas &canvas, const RSRect &srcRect,
+                      const RSRect &dstRect,
+                      const BorderRadiusArray &radiusXY) override;
+  bool DrawImageNine(RSCanvas &canvas, const RSRect &srcRect,
+                     const RSRect &dstRect, const BorderRadiusArray &radiusXY);
+  bool DrawImageLattice(RSCanvas &canvas, const RSRect &srcRect,
+                        const RSRect &dstRect,
+                        const BorderRadiusArray &radiusXY);
+  void DrawRect(RSCanvas &canvas, const RSRect &srcRect,
+                const RSRect &dstRect) override;
+  static RefPtr<CanvasImage> QueryFromCache(const std::string &key);
 
-    static std::shared_ptr<RSImage> MakeRSImageFromPixmap(const RefPtr<PixelMap>& pixmap);
-    static std::shared_ptr<RSColorSpace> ColorSpaceToRSColorSpace(const RefPtr<PixelMap>& pixmap);
-    static RSAlphaType AlphaTypeToRSAlphaType(const RefPtr<PixelMap>& pixmap);
-    static RSColorType PixelFormatToRSColorType(const RefPtr<PixelMap>& pixmap);
+  static std::shared_ptr<RSImage>
+  MakeRSImageFromPixmap(const RefPtr<PixelMap> &pixmap);
+  static std::shared_ptr<RSColorSpace>
+  ColorSpaceToRSColorSpace(const RefPtr<PixelMap> &pixmap);
+  static RSAlphaType AlphaTypeToRSAlphaType(const RefPtr<PixelMap> &pixmap);
+  static RSColorType PixelFormatToRSColorType(const RefPtr<PixelMap> &pixmap);
 
 private:
-    void ClipRRect(RSCanvas& canvas, const RSRect& dstRect, const BorderRadiusArray& radiusXY);
-    bool DrawWithRecordingCanvas(RSCanvas& canvas, const BorderRadiusArray& radiusXY);
+  void ClipRRect(RSCanvas &canvas, const RSRect &dstRect,
+                 const BorderRadiusArray &radiusXY);
+  bool DrawWithRecordingCanvas(RSCanvas &canvas,
+                               const BorderRadiusArray &radiusXY);
 
-    uint32_t uniqueId_ = 0;
-    std::shared_ptr<RSImage> image_;
-    std::shared_ptr<RSData> compressData_;
-    int32_t compressWidth_ = 0;
-    int32_t compressHeight_ = 0;
+  uint32_t uniqueId_ = 0;
+  std::shared_ptr<RSImage> image_;
+  std::shared_ptr<RSData> compressData_;
+  int32_t compressWidth_ = 0;
+  int32_t compressHeight_ = 0;
 };
 } // namespace OHOS::Ace::NG
 

@@ -27,79 +27,80 @@
 
 namespace OHOS::Ace::NG {
 class RosenRenderContext;
-class ColorAnimatableArithmetic : public Rosen::RSAnimatableArithmetic<ColorAnimatableArithmetic> {
+class ColorAnimatableArithmetic
+    : public Rosen::RSAnimatableArithmetic<ColorAnimatableArithmetic> {
 public:
-    ColorAnimatableArithmetic() = default;
-    explicit ColorAnimatableArithmetic(const Gradient& gradient);
+  ColorAnimatableArithmetic() = default;
+  explicit ColorAnimatableArithmetic(const Gradient &gradient);
 
-    ColorAnimatableArithmetic Add(const ColorAnimatableArithmetic& value) const override;
-    ColorAnimatableArithmetic Minus(const ColorAnimatableArithmetic& value) const override;
-    ColorAnimatableArithmetic Multiply(const float scale) const override;
-    bool IsEqual(const ColorAnimatableArithmetic& value) const override;
-    const std::vector<Color>& GetColors() const
-    {
-        return colors_;
-    }
+  ColorAnimatableArithmetic
+  Add(const ColorAnimatableArithmetic &value) const override;
+  ColorAnimatableArithmetic
+  Minus(const ColorAnimatableArithmetic &value) const override;
+  ColorAnimatableArithmetic Multiply(const float scale) const override;
+  bool IsEqual(const ColorAnimatableArithmetic &value) const override;
+  const std::vector<Color> &GetColors() const { return colors_; }
 
-    void PaddingColors(size_t size, const Color& defaultColor)
-    {
-        auto color = colors_.empty() ? defaultColor : colors_.back();
-        colors_.insert(colors_.end(), size, color);
-    }
+  void PaddingColors(size_t size, const Color &defaultColor) {
+    auto color = colors_.empty() ? defaultColor : colors_.back();
+    colors_.insert(colors_.end(), size, color);
+  }
 
 private:
-    std::vector<Color> colors_;
+  std::vector<Color> colors_;
 };
 
-class ColorStopAnimatableArithmetic : public Rosen::RSAnimatableArithmetic<ColorStopAnimatableArithmetic> {
+class ColorStopAnimatableArithmetic
+    : public Rosen::RSAnimatableArithmetic<ColorStopAnimatableArithmetic> {
 public:
-    ColorStopAnimatableArithmetic() = default;
-    explicit ColorStopAnimatableArithmetic(const Gradient& gradient);
+  ColorStopAnimatableArithmetic() = default;
+  explicit ColorStopAnimatableArithmetic(const Gradient &gradient);
 
-    ColorStopAnimatableArithmetic Add(const ColorStopAnimatableArithmetic& value) const override;
-    ColorStopAnimatableArithmetic Minus(const ColorStopAnimatableArithmetic& value) const override;
-    ColorStopAnimatableArithmetic Multiply(const float scale) const override;
-    bool IsEqual(const ColorStopAnimatableArithmetic& value) const override;
-    const std::vector<Dimension>& GetColorStops() const
-    {
-        return colorStops_;
-    }
+  ColorStopAnimatableArithmetic
+  Add(const ColorStopAnimatableArithmetic &value) const override;
+  ColorStopAnimatableArithmetic
+  Minus(const ColorStopAnimatableArithmetic &value) const override;
+  ColorStopAnimatableArithmetic Multiply(const float scale) const override;
+  bool IsEqual(const ColorStopAnimatableArithmetic &value) const override;
+  const std::vector<Dimension> &GetColorStops() const { return colorStops_; }
 
-    void PaddingColorStops(size_t size, const Dimension& dimension)
-    {
-        colorStops_.insert(colorStops_.end(), size, dimension);
-    }
+  void PaddingColorStops(size_t size, const Dimension &dimension) {
+    colorStops_.insert(colorStops_.end(), size, dimension);
+  }
 
 private:
-    std::vector<Dimension> colorStops_;
+  std::vector<Dimension> colorStops_;
 };
 
 class GradientStyleModifier : public Rosen::RSBackgroundStyleModifier {
 public:
-    explicit GradientStyleModifier(const WeakPtr<RosenRenderContext>& context) : renderContext_(context) {}
-    ~GradientStyleModifier() override = default;
+  explicit GradientStyleModifier(const WeakPtr<RosenRenderContext> &context)
+      : renderContext_(context) {}
+  ~GradientStyleModifier() override = default;
 
-    void Draw(RSDrawingContext& context) const override;
+  void Draw(RSDrawingContext &context) const override;
 #ifndef USE_ROSEN_DRAWING
-    void PaintGradient(SkCanvas& canvas, const SizeF& frameSize) const;
+  void PaintGradient(SkCanvas &canvas, const SizeF &frameSize) const;
 #else
-    void PaintGradient(RSCanvas& canvas, const SizeF& frameSize) const;
+  void PaintGradient(RSCanvas &canvas, const SizeF &frameSize) const;
 #endif
 
-    Gradient GetGradient() const;
-    void SetGradient(const Gradient& gradient);
-    void PaddingColors(ColorAnimatableArithmetic& colors);
-    void PaddingColorStops(ColorStopAnimatableArithmetic& colorStops);
-    void SetSizeF(const SizeF& size);
+  Gradient GetGradient() const;
+  void SetGradient(const Gradient &gradient);
+  void PaddingColors(ColorAnimatableArithmetic &colors);
+  void PaddingColorStops(ColorStopAnimatableArithmetic &colorStops);
+  void SetSizeF(const SizeF &size);
 
 private:
-    WeakPtr<RosenRenderContext> renderContext_;
-    // Animatable
-    std::shared_ptr<Rosen::RSAnimatableProperty<ColorAnimatableArithmetic>> colors_;
-    std::shared_ptr<Rosen::RSAnimatableProperty<ColorStopAnimatableArithmetic>> colorStops_;
-    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>> sizeF_;
-    // No animatable
-    std::shared_ptr<Rosen::RSProperty<Gradient>> gradient_;
+  WeakPtr<RosenRenderContext> renderContext_;
+  // Animatable
+  std::shared_ptr<Rosen::RSAnimatableProperty<ColorAnimatableArithmetic>>
+      colors_;
+  std::shared_ptr<Rosen::RSAnimatableProperty<ColorStopAnimatableArithmetic>>
+      colorStops_;
+  std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>> sizeF_;
+  // No animatable
+  std::shared_ptr<Rosen::RSProperty<Gradient>> gradient_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_GRADIENT_STYLE_MODIFIER_H

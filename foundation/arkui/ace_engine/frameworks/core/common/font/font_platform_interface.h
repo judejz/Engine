@@ -23,9 +23,9 @@ namespace OHOS::Ace {
 
 class FontPlatformInterface {
 public:
-    virtual ~FontPlatformInterface() = default;
+  virtual ~FontPlatformInterface() = default;
 
-    virtual RefPtr<FontPlatform> GetFontPlatform() const = 0;
+  virtual RefPtr<FontPlatform> GetFontPlatform() const = 0;
 };
 
 } // namespace OHOS::Ace

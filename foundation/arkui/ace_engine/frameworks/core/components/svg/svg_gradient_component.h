@@ -22,63 +22,47 @@
 namespace OHOS::Ace {
 
 class SvgGradientComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(SvgGradientComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(SvgGradientComponent, ComponentGroup);
 
 public:
-    SvgGradientComponent()
-    {
-        InitDeclaration();
-    }
+  SvgGradientComponent() { InitDeclaration(); }
 
-    explicit SvgGradientComponent(const std::list<RefPtr<Component>>& children) : ComponentGroup(children)
-    {
-        InitDeclaration();
-    }
+  explicit SvgGradientComponent(const std::list<RefPtr<Component>> &children)
+      : ComponentGroup(children) {
+    InitDeclaration();
+  }
 
-    ~SvgGradientComponent() override = default;
-    RefPtr<RenderNode> CreateRenderNode() override
-    {
-        return nullptr;
-    }
+  ~SvgGradientComponent() override = default;
+  RefPtr<RenderNode> CreateRenderNode() override { return nullptr; }
 
-    RefPtr<Element> CreateElement() override
-    {
-        return nullptr;
-    }
+  RefPtr<Element> CreateElement() override { return nullptr; }
 
-    void InitDeclaration()
-    {
-        if (!declaration_) {
-            declaration_ = AceType::MakeRefPtr<SvgGradientDeclaration>();
-            declaration_->Init();
-            declaration_->InitializeStyle();
-        }
+  void InitDeclaration() {
+    if (!declaration_) {
+      declaration_ = AceType::MakeRefPtr<SvgGradientDeclaration>();
+      declaration_->Init();
+      declaration_->InitializeStyle();
     }
+  }
 
-    void SetDeclaration(const RefPtr<SvgGradientDeclaration>& declaration)
-    {
-        if (declaration) {
-            declaration_ = declaration;
-        }
+  void SetDeclaration(const RefPtr<SvgGradientDeclaration> &declaration) {
+    if (declaration) {
+      declaration_ = declaration;
     }
+  }
 
-    const RefPtr<SvgGradientDeclaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
+  const RefPtr<SvgGradientDeclaration> &GetDeclaration() const {
+    return declaration_;
+  }
 
-    const Gradient& GetGradient() const
-    {
-        return declaration_->GetGradient();
-    }
+  const Gradient &GetGradient() const { return declaration_->GetGradient(); }
 
-    void AddGradientColor(const GradientColor& gradientColor)
-    {
-        declaration_->AddGradientColor(gradientColor);
-    }
+  void AddGradientColor(const GradientColor &gradientColor) {
+    declaration_->AddGradientColor(gradientColor);
+  }
 
 private:
-    RefPtr<SvgGradientDeclaration> declaration_;
+  RefPtr<SvgGradientDeclaration> declaration_;
 };
 
 } // namespace OHOS::Ace

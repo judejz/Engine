@@ -35,44 +35,45 @@ constexpr size_t OPMODE_SIZE = 6;
 
 namespace Drawing {
 
-void NativeDrawingRegionTest001(const uint8_t* data, size_t size)
-{
-    if (data == nullptr || size < DATA_MIN_SIZE) {
-        return;
-    }
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void NativeDrawingRegionTest001(const uint8_t *data, size_t size) {
+  if (data == nullptr || size < DATA_MIN_SIZE) {
+    return;
+  }
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    OH_Drawing_Region* region = OH_Drawing_RegionCreate();
-    int32_t x = GetObject<int32_t>();
-    int32_t y = GetObject<int32_t>();
-    OH_Drawing_RegionContains(nullptr, x, y);
-    OH_Drawing_RegionContains(region, x, y);
+  OH_Drawing_Region *region = OH_Drawing_RegionCreate();
+  int32_t x = GetObject<int32_t>();
+  int32_t y = GetObject<int32_t>();
+  OH_Drawing_RegionContains(nullptr, x, y);
+  OH_Drawing_RegionContains(region, x, y);
 
-    OH_Drawing_Region* dst = OH_Drawing_RegionCreate();
-    uint32_t op = GetObject<uint32_t>();
-    OH_Drawing_RegionOp(nullptr, dst, static_cast<OH_Drawing_RegionOpMode>(op % OPMODE_SIZE));
-    OH_Drawing_RegionOp(region, dst, static_cast<OH_Drawing_RegionOpMode>(op % OPMODE_SIZE));
+  OH_Drawing_Region *dst = OH_Drawing_RegionCreate();
+  uint32_t op = GetObject<uint32_t>();
+  OH_Drawing_RegionOp(nullptr, dst,
+                      static_cast<OH_Drawing_RegionOpMode>(op % OPMODE_SIZE));
+  OH_Drawing_RegionOp(region, dst,
+                      static_cast<OH_Drawing_RegionOpMode>(op % OPMODE_SIZE));
 
-    float left = GetObject<float>();
-    float top = GetObject<float>();
-    float right = GetObject<float>();
-    float bottom = GetObject<float>();
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(left, top, right, bottom);
-    OH_Drawing_RegionSetRect(nullptr, rect);
-    OH_Drawing_RegionSetRect(region, rect);
+  float left = GetObject<float>();
+  float top = GetObject<float>();
+  float right = GetObject<float>();
+  float bottom = GetObject<float>();
+  OH_Drawing_Rect *rect = OH_Drawing_RectCreate(left, top, right, bottom);
+  OH_Drawing_RegionSetRect(nullptr, rect);
+  OH_Drawing_RegionSetRect(region, rect);
 
-    OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_RegionSetPath(nullptr, path, dst);
-    OH_Drawing_RegionSetPath(region, path, dst);
+  OH_Drawing_Path *path = OH_Drawing_PathCreate();
+  OH_Drawing_RegionSetPath(nullptr, path, dst);
+  OH_Drawing_RegionSetPath(region, path, dst);
 
-    OH_Drawing_RegionDestroy(region);
-    OH_Drawing_RegionDestroy(dst);
-    OH_Drawing_RectDestroy(rect);
-    OH_Drawing_PathDestroy(path);
-    OH_Drawing_RegionDestroy(nullptr);
+  OH_Drawing_RegionDestroy(region);
+  OH_Drawing_RegionDestroy(dst);
+  OH_Drawing_RectDestroy(rect);
+  OH_Drawing_PathDestroy(path);
+  OH_Drawing_RegionDestroy(nullptr);
 }
 
 } // namespace Drawing
@@ -80,9 +81,8 @@ void NativeDrawingRegionTest001(const uint8_t* data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeDrawingRegionTest001(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::NativeDrawingRegionTest001(data, size);
+  return 0;
 }

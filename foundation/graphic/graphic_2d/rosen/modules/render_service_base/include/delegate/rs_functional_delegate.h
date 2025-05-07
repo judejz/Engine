@@ -20,22 +20,21 @@
 #include <memory>
 
 #include "common/rs_common_def.h"
-#include "delegate/rs_delegate.h"
 #include "common/rs_macros.h"
+#include "delegate/rs_delegate.h"
 
 namespace OHOS::Rosen {
 class RSB_EXPORT RSFunctionalDelegate : public RSDelegate {
 public:
-    static std::shared_ptr<RSFunctionalDelegate> Create()
-    {
-        return std::make_shared<RSFunctionalDelegate>();
-    }
+  static std::shared_ptr<RSFunctionalDelegate> Create() {
+    return std::make_shared<RSFunctionalDelegate>();
+  }
 
-    void SetRepaintCallback(std::function<void()> repaintCallback);
-    void Repaint() override;
+  void SetRepaintCallback(std::function<void()> repaintCallback);
+  void Repaint() override;
 
 private:
-    std::function<void()> repaintCallback_ = nullptr;
+  std::function<void()> repaintCallback_ = nullptr;
 };
 } // namespace OHOS::Rosen
 

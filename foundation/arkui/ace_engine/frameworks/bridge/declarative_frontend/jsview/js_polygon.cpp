@@ -25,88 +25,88 @@ namespace OHOS::Ace {
 std::unique_ptr<PolygonModel> PolygonModel::instance_ = nullptr;
 std::mutex PolygonModel::mutex_;
 
-PolygonModel* PolygonModel::GetInstance()
-{
+PolygonModel *PolygonModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::PolygonModelNG());
+      instance_.reset(new NG::PolygonModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::PolygonModelNG());
-            } else {
-                instance_.reset(new Framework::PolygonModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::PolygonModelNG());
+      } else {
+        instance_.reset(new Framework::PolygonModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
 
-void JSPolygon::Create(const JSCallbackInfo& info)
-{
-    PolygonModel::GetInstance()->Create(true);
-    JSShapeAbstract::SetSize(info);
+void JSPolygon::Create(const JSCallbackInfo &info) {
+  PolygonModel::GetInstance()->Create(true);
+  JSShapeAbstract::SetSize(info);
 }
 
-void JSPolygon::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSPolygon>::Declare("Polygon");
-    MethodOptions opt = MethodOptions::NONE;
-    JSClass<JSPolygon>::StaticMethod("create", &JSPolygon::Create, opt);
+void JSPolygon::JSBind(BindingTarget globalObj) {
+  JSClass<JSPolygon>::Declare("Polygon");
+  MethodOptions opt = MethodOptions::NONE;
+  JSClass<JSPolygon>::StaticMethod("create", &JSPolygon::Create, opt);
 
-    JSClass<JSPolygon>::StaticMethod("width", &JSShapeAbstract::JsWidth);
-    JSClass<JSPolygon>::StaticMethod("height", &JSShapeAbstract::JsHeight);
-    JSClass<JSPolygon>::StaticMethod("points", &JSPolygon::JsPoints);
+  JSClass<JSPolygon>::StaticMethod("width", &JSShapeAbstract::JsWidth);
+  JSClass<JSPolygon>::StaticMethod("height", &JSShapeAbstract::JsHeight);
+  JSClass<JSPolygon>::StaticMethod("points", &JSPolygon::JsPoints);
 
-    JSClass<JSPolygon>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
-    JSClass<JSPolygon>::StaticMethod("onHover", &JSInteractableView::JsOnHover);
-    JSClass<JSPolygon>::StaticMethod("onKeyEvent", &JSInteractableView::JsOnKey);
-    JSClass<JSPolygon>::StaticMethod("onClick", &JSInteractableView::JsOnClick);
+  JSClass<JSPolygon>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
+  JSClass<JSPolygon>::StaticMethod("onHover", &JSInteractableView::JsOnHover);
+  JSClass<JSPolygon>::StaticMethod("onKeyEvent", &JSInteractableView::JsOnKey);
+  JSClass<JSPolygon>::StaticMethod("onClick", &JSInteractableView::JsOnClick);
 
-    JSClass<JSPolygon>::InheritAndBind<JSShapeAbstract>(globalObj);
+  JSClass<JSPolygon>::InheritAndBind<JSShapeAbstract>(globalObj);
 }
 
-void JSPolygon::JsPoints(const JSCallbackInfo& info)
-{
-    ShapePoints shapePoints;
-    PolygonModel::GetInstance()->SetPoints(shapePoints);
-    if (info.Length() < 1 || !info[0]->IsArray()) {
-        return;
+void JSPolygon::JsPoints(const JSCallbackInfo &info) {
+  ShapePoints shapePoints;
+  PolygonModel::GetInstance()->SetPoints(shapePoints);
+  if (info.Length() < 1 || !info[0]->IsArray()) {
+    return;
+  }
+  ShapePoint shapePoint;
+  JSRef<JSArray> pointsArray = JSRef<JSArray>::Cast(info[0]);
+  if (pointsArray->Length() < 2) {
+    return;
+  }
+  for (size_t i = 0; i < pointsArray->Length(); i++) {
+    JSRef<JSVal> val = pointsArray->GetValueAt(i);
+    if (!val->IsArray()) {
+      continue;
     }
-    ShapePoint shapePoint;
-    JSRef<JSArray> pointsArray = JSRef<JSArray>::Cast(info[0]);
-    if (pointsArray->Length() < 2) {
-        return;
+    JSRef<JSArray> pointArray = JSRef<JSArray>::Cast(val);
+    if (pointArray->GetValueAt(0)->IsNumber()) {
+      shapePoint.first = Dimension(
+          pointArray->GetValueAt(0)->ToNumber<double>(), DimensionUnit::VP);
+    } else if (pointArray->GetValueAt(0)->IsString()) {
+      shapePoint.first = StringUtils::StringToDimension(
+          pointArray->GetValueAt(0)->ToString(), true);
+    } else {
+      return;
     }
-    for (size_t i = 0; i < pointsArray->Length(); i++) {
-        JSRef<JSVal> val = pointsArray->GetValueAt(i);
-        if (!val->IsArray()) {
-            continue;
-        }
-        JSRef<JSArray> pointArray = JSRef<JSArray>::Cast(val);
-        if (pointArray->GetValueAt(0)->IsNumber()) {
-            shapePoint.first = Dimension(pointArray->GetValueAt(0)->ToNumber<double>(), DimensionUnit::VP);
-        } else if (pointArray->GetValueAt(0)->IsString()) {
-            shapePoint.first = StringUtils::StringToDimension(pointArray->GetValueAt(0)->ToString(), true);
-        } else {
-            return;
-        }
-        if (pointArray->GetValueAt(1)->IsNumber()) {
-            shapePoint.second = Dimension(pointArray->GetValueAt(1)->ToNumber<double>(), DimensionUnit::VP);
-        } else if (pointArray->GetValueAt(1)->IsString()) {
-            shapePoint.second = StringUtils::StringToDimension(pointArray->GetValueAt(1)->ToString(), true);
-        } else {
-            return;
-        }
-        shapePoints.push_back(shapePoint);
+    if (pointArray->GetValueAt(1)->IsNumber()) {
+      shapePoint.second = Dimension(
+          pointArray->GetValueAt(1)->ToNumber<double>(), DimensionUnit::VP);
+    } else if (pointArray->GetValueAt(1)->IsString()) {
+      shapePoint.second = StringUtils::StringToDimension(
+          pointArray->GetValueAt(1)->ToString(), true);
+    } else {
+      return;
     }
-    PolygonModel::GetInstance()->SetPoints(shapePoints);
+    shapePoints.push_back(shapePoint);
+  }
+  PolygonModel::GetInstance()->SetPoints(shapePoints);
 }
 
 } // namespace OHOS::Ace::Framework

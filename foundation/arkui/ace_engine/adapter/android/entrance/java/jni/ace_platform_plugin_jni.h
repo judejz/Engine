@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_ACE_PLATFORM_PLUGIN_JNI_H
 #define FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_ACE_PLATFORM_PLUGIN_JNI_H
 
-#include <memory>
 #include <map>
+#include <memory>
 
 #include "jni.h"
 
@@ -27,28 +27,32 @@
 namespace OHOS::Ace::Platform {
 class AcePlatformPluginJni {
 public:
-    AcePlatformPluginJni() = delete;
-    ~AcePlatformPluginJni() = delete;
+  AcePlatformPluginJni() = delete;
+  ~AcePlatformPluginJni() = delete;
 
-    static bool Register(const std::shared_ptr<JNIEnv>& env);
+  static bool Register(const std::shared_ptr<JNIEnv> &env);
 
-    static jlong InitResRegister(JNIEnv* env, jobject myObject, jobject resRegister, jint instanceId);
+  static jlong InitResRegister(JNIEnv *env, jobject myObject,
+                               jobject resRegister, jint instanceId);
 
-    static RefPtr<AceResourceRegister> GetResRegister(int32_t instanceId);
-    static void RegisterSurface(JNIEnv* env, jobject myObject,
-        jint instanceId, jlong texture_id, jobject surface);
-    static void UnregisterSurface(JNIEnv* env, jobject myObject, jint instanceId, jlong texture_id);
-    static void* GetNativeWindow(int32_t instanceId, int64_t textureId);
-    static void ReleaseInstance(int32_t instanceId);
-    
-    static void RegisterTexture(JNIEnv* env, jobject myObject,
-        jint instanceId, jlong textureId, jobject surfaceTexture);
-    static void UnregisterTexture(JNIEnv* env, jobject myObject, jint instanceId, jlong textureId);
+  static RefPtr<AceResourceRegister> GetResRegister(int32_t instanceId);
+  static void RegisterSurface(JNIEnv *env, jobject myObject, jint instanceId,
+                              jlong texture_id, jobject surface);
+  static void UnregisterSurface(JNIEnv *env, jobject myObject, jint instanceId,
+                                jlong texture_id);
+  static void *GetNativeWindow(int32_t instanceId, int64_t textureId);
+  static void ReleaseInstance(int32_t instanceId);
 
-    static jlong AttachNativeWindow(JNIEnv* env, jobject myObject, jobject surface);
+  static void RegisterTexture(JNIEnv *env, jobject myObject, jint instanceId,
+                              jlong textureId, jobject surfaceTexture);
+  static void UnregisterTexture(JNIEnv *env, jobject myObject, jint instanceId,
+                                jlong textureId);
+
+  static jlong AttachNativeWindow(JNIEnv *env, jobject myObject,
+                                  jobject surface);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(AcePlatformPluginJni);
+  ACE_DISALLOW_COPY_AND_MOVE(AcePlatformPluginJni);
 };
 } // namespace OHOS::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_ACE_PLATFORM_PLUGIN_JNI_H

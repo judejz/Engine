@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
- /**
+/**
  * @file ashmem.h
  *
  * @brief Provide class Ashmem implemented in c_utils to operate the
@@ -23,10 +23,10 @@
 #ifndef UTILS_BASE_ASHMEM_H
 #define UTILS_BASE_ASHMEM_H
 
+#include "parcel.h"
+#include "refbase.h"
 #include <cstddef>
 #include <linux/ashmem.h>
-#include "refbase.h"
-#include "parcel.h"
 
 namespace OHOS {
 /**
@@ -66,140 +66,137 @@ int AshmemGetSize(int fd);
  */
 class Ashmem : public virtual RefBase {
 public:
-    /**
-     * @brief Create an Ashmem object with specified name and region size.
-     *
-     * File '/dev/ashmem' will be opened whose file descriptor will be held by
-     * this Ashmem object.
-     *
-     * @param name Name for identifying the ashmem in kernel.
-     * @param size Size of the ashmem region.
-     * @return An Ashmem object referenced by a smart pointer.
-     * @note Memory has not been mapped, use `MapAshmem()` before
-     * writing/reading.
-     */
-    static sptr<Ashmem> CreateAshmem(const char *name, int32_t size);
+  /**
+   * @brief Create an Ashmem object with specified name and region size.
+   *
+   * File '/dev/ashmem' will be opened whose file descriptor will be held by
+   * this Ashmem object.
+   *
+   * @param name Name for identifying the ashmem in kernel.
+   * @param size Size of the ashmem region.
+   * @return An Ashmem object referenced by a smart pointer.
+   * @note Memory has not been mapped, use `MapAshmem()` before
+   * writing/reading.
+   */
+  static sptr<Ashmem> CreateAshmem(const char *name, int32_t size);
 
-    /**
-     * @brief Close the ashmem(i.e. close it via file descriptor).
-     *
-     * All inner parameters will be cleared.
-     *
-     * @note An ashmem  will be unmapped first by `UnmapAshmem()` before close.
-     */
-    void CloseAshmem();
+  /**
+   * @brief Close the ashmem(i.e. close it via file descriptor).
+   *
+   * All inner parameters will be cleared.
+   *
+   * @note An ashmem  will be unmapped first by `UnmapAshmem()` before close.
+   */
+  void CloseAshmem();
 
-    /**
-     * @brief Map the ashmem region in the kernel to user space.
-     *
-     * @param mapType Protection flag of the mapped region in user space.
-     * @return True if mapping successful.
-     */
-    bool MapAshmem(int mapType);
+  /**
+   * @brief Map the ashmem region in the kernel to user space.
+   *
+   * @param mapType Protection flag of the mapped region in user space.
+   * @return True if mapping successful.
+   */
+  bool MapAshmem(int mapType);
 
-    /**
-     * @brief Map the ashmem region in Read/Write mode.
-     *
-     * It calls `MapAshmem(PROT_READ | PROT_WRITE)`.
-     *
-     * @return True if mapping successful.
-     */
-    bool MapReadAndWriteAshmem();
+  /**
+   * @brief Map the ashmem region in Read/Write mode.
+   *
+   * It calls `MapAshmem(PROT_READ | PROT_WRITE)`.
+   *
+   * @return True if mapping successful.
+   */
+  bool MapReadAndWriteAshmem();
 
-    /**
-     * @brief Map the ashmem region in Read-Only mode.
-     *
-     * It calls `MapAshmem(PROT_READ)`.
-     *
-     * @return True if mapping successful.
-     */
-    bool MapReadOnlyAshmem();
+  /**
+   * @brief Map the ashmem region in Read-Only mode.
+   *
+   * It calls `MapAshmem(PROT_READ)`.
+   *
+   * @return True if mapping successful.
+   */
+  bool MapReadOnlyAshmem();
 
-    /**
-     * @brief Unmap the ashmem.
-     *
-     * Unmap when mapped ashmem exists, protection flag will be cleared
-     * meanwhile.
-     */
-    void UnmapAshmem();
+  /**
+   * @brief Unmap the ashmem.
+   *
+   * Unmap when mapped ashmem exists, protection flag will be cleared
+   * meanwhile.
+   */
+  void UnmapAshmem();
 
-    /**
-     * @brief Set the protection flag of ashmem region in kernel.
-     *
-     * @param protectionType Value of protection flag.
-     * @return True if set successful.
-     */
-    bool SetProtection(int protectionType);
+  /**
+   * @brief Set the protection flag of ashmem region in kernel.
+   *
+   * @param protectionType Value of protection flag.
+   * @return True if set successful.
+   */
+  bool SetProtection(int protectionType);
 
-    /**
-     * @brief Get the protection flag of ashmem region in kernel.
-     *
-     * @return Value of protection flag. Refer to linux manual.
-     */
-    int GetProtection();
+  /**
+   * @brief Get the protection flag of ashmem region in kernel.
+   *
+   * @return Value of protection flag. Refer to linux manual.
+   */
+  int GetProtection();
 
-    /**
-     * @brief Get the size of ashmem region in kernel.
-     *
-     * @return Value of size.
-     */
-    int32_t GetAshmemSize();
+  /**
+   * @brief Get the size of ashmem region in kernel.
+   *
+   * @return Value of size.
+   */
+  int32_t GetAshmemSize();
 
-    /**
-     * @brief Write data to the `offset` position of ashmem region.
-     *
-     * Bounds and protection flag will be checked.
-     *
-     * @param data Pointer to input data.
-     * @param size Size of the input data(bytes).
-     * @param offset Offset from beginning of the region.
-     * @return True if writting successful. False if data to be write overflows
-     * or protection flag is illegal.
-     * @note Require write authority of both ashmem in kernel and the mapped
-     * one in user space.
-     */
-    bool WriteToAshmem(const void *data, int32_t size, int32_t offset);
+  /**
+   * @brief Write data to the `offset` position of ashmem region.
+   *
+   * Bounds and protection flag will be checked.
+   *
+   * @param data Pointer to input data.
+   * @param size Size of the input data(bytes).
+   * @param offset Offset from beginning of the region.
+   * @return True if writting successful. False if data to be write overflows
+   * or protection flag is illegal.
+   * @note Require write authority of both ashmem in kernel and the mapped
+   * one in user space.
+   */
+  bool WriteToAshmem(const void *data, int32_t size, int32_t offset);
 
-    /**
-     * @brief Read data from the `offset` position of ashmem region.
-     *
-     * Bounds and protection flag will be checked.
-     *
-     * @param size Size of data to be read(bytes).
-     * @param offset Offset from beginning of the region.
-     * @return Void-type pointer to the data. `nullptr` returns if data to be
-     * read overflows or protection flag is illegal.
-     * @note Require read authority of both ashmem in kernel and the mapped one
-     * in user space.
-     */
-    const void *ReadFromAshmem(int32_t size, int32_t offset);
+  /**
+   * @brief Read data from the `offset` position of ashmem region.
+   *
+   * Bounds and protection flag will be checked.
+   *
+   * @param size Size of data to be read(bytes).
+   * @param offset Offset from beginning of the region.
+   * @return Void-type pointer to the data. `nullptr` returns if data to be
+   * read overflows or protection flag is illegal.
+   * @note Require read authority of both ashmem in kernel and the mapped one
+   * in user space.
+   */
+  const void *ReadFromAshmem(int32_t size, int32_t offset);
 
-    /**
-     * @brief Construct a new Ashmem object.
-     *
-     * @param fd File descriptor of an ashmem in kenrel.
-     * @param size Size of the corresponding ashmem region in kernel.
-     */
-    Ashmem(int fd, int32_t size);
-    ~Ashmem() override;
+  /**
+   * @brief Construct a new Ashmem object.
+   *
+   * @param fd File descriptor of an ashmem in kenrel.
+   * @param size Size of the corresponding ashmem region in kernel.
+   */
+  Ashmem(int fd, int32_t size);
+  ~Ashmem() override;
 
-    /**
-     * @brief Get file descriptor of the corresponding ashmem in kernel.
-     *
-     * @return Corresponding file descriptor of this Ashmem object. It will be
-     * 0 when ashmem is closed.
-     */
-    int GetAshmemFd() const
-    {
-        return memoryFd_;
-    };
-    
+  /**
+   * @brief Get file descriptor of the corresponding ashmem in kernel.
+   *
+   * @return Corresponding file descriptor of this Ashmem object. It will be
+   * 0 when ashmem is closed.
+   */
+  int GetAshmemFd() const { return memoryFd_; };
+
 private:
-    int memoryFd_; // corresponding file descriptor of ashmem.
-    int32_t memorySize_; // size of ashmem.
-    int flag_; // protection flag of ashmem in user space.
-    void *startAddr_; // start address of ashmem region.
-    bool CheckValid(int32_t size, int32_t offset, int cmd);
+  int memoryFd_;       // corresponding file descriptor of ashmem.
+  int32_t memorySize_; // size of ashmem.
+  int flag_;           // protection flag of ashmem in user space.
+  void *startAddr_;    // start address of ashmem region.
+  bool CheckValid(int32_t size, int32_t offset, int cmd);
 };
 } // namespace OHOS
 #endif

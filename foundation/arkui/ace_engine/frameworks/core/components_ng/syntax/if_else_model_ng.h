@@ -25,13 +25,13 @@ namespace OHOS::Ace::NG {
 
 class ACE_EXPORT IfElseModelNG : public OHOS::Ace::IfElseModel {
 public:
-    ~IfElseModelNG() override = default;
-    void Create() override;
-    void Pop() override;
-    void SetBranchId(int32_t value, std::list<int32_t>& removedElmtId) override;
-    int32_t GetBranchId() override;
-    bool CanRetake(const std::string& id) override;
+  ~IfElseModelNG() override = default;
+  void Create() override;
+  void Pop() override;
+  void SetBranchId(int32_t value, std::list<int32_t> &removedElmtId) override;
+  int32_t GetBranchId() override;
+  bool CanRetake(const std::string &id) override;
 };
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_IF_ELSE_MODEL_NG_H

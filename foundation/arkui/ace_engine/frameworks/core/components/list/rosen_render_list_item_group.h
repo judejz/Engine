@@ -21,11 +21,11 @@
 namespace OHOS::Ace {
 
 class RosenRenderListItemGroup : public RenderListItemGroup {
-    DECLARE_ACE_TYPE(RosenRenderListItemGroup, RenderListItemGroup);
+  DECLARE_ACE_TYPE(RosenRenderListItemGroup, RenderListItemGroup);
 
 public:
-    RosenRenderListItemGroup() = default;
-    ~RosenRenderListItemGroup() override = default;
+  RosenRenderListItemGroup() = default;
+  ~RosenRenderListItemGroup() override = default;
 };
 
 } // namespace OHOS::Ace

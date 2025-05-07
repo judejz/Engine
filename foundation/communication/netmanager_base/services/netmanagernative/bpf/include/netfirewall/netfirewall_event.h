@@ -15,8 +15,8 @@
 #ifndef NET_FIREWALL_EVENT_H
 #define NET_FIREWALL_EVENT_H
 
-#include "netfirewall_types.h"
 #include "netfirewall_event_map.h"
+#include "netfirewall_types.h"
 
 /**
  * @brief output event to ring buffer for user polling
@@ -25,33 +25,33 @@
  * @param data event data
  * @param len  event data len
  */
-static __always_inline void output_to_user(enum event_type type, void *data, __u32 len)
-{
-    if (data && len > 0) {
-        struct event *e = bpf_ringbuf_reserve(&EVENT_MAP, sizeof(struct event), 0);
-        if (!e) {
-            return;
-        }
-
-        e->type = type;
-        e->len = len;
-
-        switch (type) {
-            case EVENT_DEBUG:
-                memcpy(&(e->debug), data, len);
-                break;
-            case EVENT_INTERCEPT:
-                memcpy(&(e->intercept), data, len);
-                break;
-            case EVENT_TUPLE_DEBUG:
-                memcpy(&(e->tuple), data, len);
-                break;
-            default:
-                break;
-        }
-
-        bpf_ringbuf_submit(e, 0);
+static __always_inline void output_to_user(enum event_type type, void *data,
+                                           __u32 len) {
+  if (data && len > 0) {
+    struct event *e = bpf_ringbuf_reserve(&EVENT_MAP, sizeof(struct event), 0);
+    if (!e) {
+      return;
     }
+
+    e->type = type;
+    e->len = len;
+
+    switch (type) {
+    case EVENT_DEBUG:
+      memcpy(&(e->debug), data, len);
+      break;
+    case EVENT_INTERCEPT:
+      memcpy(&(e->intercept), data, len);
+      break;
+    case EVENT_TUPLE_DEBUG:
+      memcpy(&(e->tuple), data, len);
+      break;
+    default:
+      break;
+    }
+
+    bpf_ringbuf_submit(e, 0);
+  }
 }
 
 /**
@@ -59,29 +59,28 @@ static __always_inline void output_to_user(enum event_type type, void *data, __u
  *
  * @param tuple struct match_tuple
  */
-static __always_inline void log_intercept(struct match_tuple *tuple)
-{
-    if (!tuple) {
-        return;
-    }
+static __always_inline void log_intercept(struct match_tuple *tuple) {
+  if (!tuple) {
+    return;
+  }
 
-    struct intercept_event ev = {
-        .dir = tuple->dir,
-        .family = tuple->family,
-        .protocol = tuple->protocol,
-        .sport = tuple->sport,
-        .dport = tuple->dport,
-        .appuid = tuple->appuid,
-    };
+  struct intercept_event ev = {
+      .dir = tuple->dir,
+      .family = tuple->family,
+      .protocol = tuple->protocol,
+      .sport = tuple->sport,
+      .dport = tuple->dport,
+      .appuid = tuple->appuid,
+  };
 
-    if (AF_INET == tuple->family) {
-        ev.ipv4.saddr = tuple->ipv4.saddr;
-        ev.ipv4.daddr = tuple->ipv4.daddr;
-    } else if (AF_INET6 == tuple->family) {
-        ev.ipv6.saddr = tuple->ipv6.saddr;
-        ev.ipv6.daddr = tuple->ipv6.daddr;
-    }
-    output_to_user(EVENT_INTERCEPT, &ev, sizeof(struct intercept_event));
+  if (AF_INET == tuple->family) {
+    ev.ipv4.saddr = tuple->ipv4.saddr;
+    ev.ipv4.daddr = tuple->ipv4.daddr;
+  } else if (AF_INET6 == tuple->family) {
+    ev.ipv6.saddr = tuple->ipv6.saddr;
+    ev.ipv6.daddr = tuple->ipv6.daddr;
+  }
+  output_to_user(EVENT_INTERCEPT, &ev, sizeof(struct intercept_event));
 }
 
 #if NET_FIREWALL_DEBUG_TUPLE
@@ -90,13 +89,12 @@ static __always_inline void log_intercept(struct match_tuple *tuple)
  *
  * @param tuple struct match_tuple
  */
-static __always_inline void log_tuple(struct match_tuple *tuple)
-{
-    if (!tuple) {
-        return;
-    }
+static __always_inline void log_tuple(struct match_tuple *tuple) {
+  if (!tuple) {
+    return;
+  }
 
-    output_to_user(EVENT_TUPLE_DEBUG, tuple, sizeof(struct match_tuple));
+  output_to_user(EVENT_TUPLE_DEBUG, tuple, sizeof(struct match_tuple));
 }
 
 #else // NET_FIREWALL_DEBUG_TUPLE
@@ -106,81 +104,80 @@ static __always_inline void log_tuple(struct match_tuple *tuple)
 #endif // NET_FIREWALL_DEBUG_TUPLE
 
 #if NET_FIREWALL_DEBUG
-static __always_inline void log_dbg_any(enum debug_type type, __u32 arg1)
-{
-    struct debug_event ev = {
-        .type = type,
-        .arg1 = arg1,
-    };
+static __always_inline void log_dbg_any(enum debug_type type, __u32 arg1) {
+  struct debug_event ev = {
+      .type = type,
+      .arg1 = arg1,
+  };
 
-    output_to_user(EVENT_DEBUG, &ev, sizeof(struct debug_event));
+  output_to_user(EVENT_DEBUG, &ev, sizeof(struct debug_event));
 }
 
-static __always_inline void log_dbg(enum debug_type type, enum stream_dir dir, __u32 arg1)
-{
-    struct debug_event ev = {
-        .type = type,
-        .dir = dir,
-        .arg1 = arg1,
-    };
+static __always_inline void log_dbg(enum debug_type type, enum stream_dir dir,
+                                    __u32 arg1) {
+  struct debug_event ev = {
+      .type = type,
+      .dir = dir,
+      .arg1 = arg1,
+  };
 
-    output_to_user(EVENT_DEBUG, &ev, sizeof(struct debug_event));
+  output_to_user(EVENT_DEBUG, &ev, sizeof(struct debug_event));
 }
 
-static __always_inline void log_dbg2(enum debug_type type, enum stream_dir dir, __u32 arg1, __u32 arg2)
-{
-    struct debug_event ev = {
-        .type = type,
-        .dir = dir,
-        .arg1 = arg1,
-        .arg2 = arg2,
-    };
+static __always_inline void log_dbg2(enum debug_type type, enum stream_dir dir,
+                                     __u32 arg1, __u32 arg2) {
+  struct debug_event ev = {
+      .type = type,
+      .dir = dir,
+      .arg1 = arg1,
+      .arg2 = arg2,
+  };
 
-    output_to_user(EVENT_DEBUG, &ev, sizeof(struct debug_event));
+  output_to_user(EVENT_DEBUG, &ev, sizeof(struct debug_event));
 }
 
-static __always_inline void log_dbg3(enum debug_type type, enum stream_dir dir, __u32 arg1, __u32 arg2, __u32 arg3)
-{
-    struct debug_event ev = {
-        .type = type,
-        .dir = dir,
-        .arg1 = arg1,
-        .arg2 = arg2,
-        .arg3 = arg3,
-    };
+static __always_inline void log_dbg3(enum debug_type type, enum stream_dir dir,
+                                     __u32 arg1, __u32 arg2, __u32 arg3) {
+  struct debug_event ev = {
+      .type = type,
+      .dir = dir,
+      .arg1 = arg1,
+      .arg2 = arg2,
+      .arg3 = arg3,
+  };
 
-    output_to_user(EVENT_DEBUG, &ev, sizeof(struct debug_event));
+  output_to_user(EVENT_DEBUG, &ev, sizeof(struct debug_event));
 }
 
-static __always_inline void log_dbg4(enum debug_type type, enum stream_dir dir, __u32 arg1, __u32 arg2, __u32 arg3,
-    __u32 arg4)
-{
-    struct debug_event ev = {
-        .type = type,
-        .dir = dir,
-        .arg1 = arg1,
-        .arg2 = arg2,
-        .arg3 = arg3,
-        .arg4 = arg4,
-    };
+static __always_inline void log_dbg4(enum debug_type type, enum stream_dir dir,
+                                     __u32 arg1, __u32 arg2, __u32 arg3,
+                                     __u32 arg4) {
+  struct debug_event ev = {
+      .type = type,
+      .dir = dir,
+      .arg1 = arg1,
+      .arg2 = arg2,
+      .arg3 = arg3,
+      .arg4 = arg4,
+  };
 
-    output_to_user(EVENT_DEBUG, &ev, sizeof(struct debug_event));
+  output_to_user(EVENT_DEBUG, &ev, sizeof(struct debug_event));
 }
 
-static __always_inline void log_dbg5(enum debug_type type, enum stream_dir dir, __u32 arg1, __u32 arg2, __u32 arg3,
-    __u32 arg4, __u32 arg5)
-{
-    struct debug_event ev = {
-        .type = type,
-        .dir = dir,
-        .arg1 = arg1,
-        .arg2 = arg2,
-        .arg3 = arg3,
-        .arg4 = arg4,
-        .arg5 = arg5,
-    };
+static __always_inline void log_dbg5(enum debug_type type, enum stream_dir dir,
+                                     __u32 arg1, __u32 arg2, __u32 arg3,
+                                     __u32 arg4, __u32 arg5) {
+  struct debug_event ev = {
+      .type = type,
+      .dir = dir,
+      .arg1 = arg1,
+      .arg2 = arg2,
+      .arg3 = arg3,
+      .arg4 = arg4,
+      .arg5 = arg5,
+  };
 
-    output_to_user(EVENT_DEBUG, &ev, sizeof(struct debug_event));
+  output_to_user(EVENT_DEBUG, &ev, sizeof(struct debug_event));
 }
 
 #else // NET_FIREWALL_DEBUG

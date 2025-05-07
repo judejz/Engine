@@ -14,8 +14,8 @@
  */
 #include "gtest/gtest.h"
 
-#include "pipeline/rs_render_node_gc.h"
 #include "drawable/rs_render_node_shadow_drawable.h"
+#include "pipeline/rs_render_node_gc.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -25,10 +25,10 @@ namespace Rosen {
 
 class RSRenderNodeGCTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSRenderNodeGCTest::SetUpTestCase() {}
@@ -42,11 +42,10 @@ void RSRenderNodeGCTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issueI9UX8W
  */
-HWTEST_F(RSRenderNodeGCTest, NodeDestructor001, TestSize.Level1)
-{
-    auto ptr = std::make_shared<RSRenderNode>(0);
-    RSRenderNodeGC::NodeDestructor(ptr.get());
-    EXPECT_TRUE(ptr != nullptr);
+HWTEST_F(RSRenderNodeGCTest, NodeDestructor001, TestSize.Level1) {
+  auto ptr = std::make_shared<RSRenderNode>(0);
+  RSRenderNodeGC::NodeDestructor(ptr.get());
+  EXPECT_TRUE(ptr != nullptr);
 }
 
 /**
@@ -55,18 +54,17 @@ HWTEST_F(RSRenderNodeGCTest, NodeDestructor001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9UX8W
  */
-HWTEST_F(RSRenderNodeGCTest, NodeDestructorInner001, TestSize.Level1)
-{
-    RSRenderNodeGC& node = RSRenderNodeGC::Instance();
-    node.NodeDestructorInner(nullptr);
-    EXPECT_TRUE(node.nodeBucket_.size() == 1);
+HWTEST_F(RSRenderNodeGCTest, NodeDestructorInner001, TestSize.Level1) {
+  RSRenderNodeGC &node = RSRenderNodeGC::Instance();
+  node.NodeDestructorInner(nullptr);
+  EXPECT_TRUE(node.nodeBucket_.size() == 1);
 
-    auto ptr = std::make_shared<RSRenderNode>(0);
-    node.NodeDestructorInner(ptr.get());
-    EXPECT_TRUE(ptr != nullptr);
+  auto ptr = std::make_shared<RSRenderNode>(0);
+  node.NodeDestructorInner(ptr.get());
+  EXPECT_TRUE(ptr != nullptr);
 
-    node.NodeDestructorInner(ptr.get());
-    EXPECT_TRUE(ptr != nullptr);
+  node.NodeDestructorInner(ptr.get());
+  EXPECT_TRUE(ptr != nullptr);
 }
 
 /**
@@ -75,18 +73,17 @@ HWTEST_F(RSRenderNodeGCTest, NodeDestructorInner001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9UX8W
  */
-HWTEST_F(RSRenderNodeGCTest, ReleaseNodeMemory001, TestSize.Level1)
-{
-    RSRenderNodeGC& node = RSRenderNodeGC::Instance();
-    std::queue<std::vector<RSRenderNode*>> tempQueue;
-    node.nodeBucket_.swap(tempQueue);
-    node.ReleaseNodeMemory();
-    EXPECT_TRUE(node.nodeBucket_.size() == 0);
+HWTEST_F(RSRenderNodeGCTest, ReleaseNodeMemory001, TestSize.Level1) {
+  RSRenderNodeGC &node = RSRenderNodeGC::Instance();
+  std::queue<std::vector<RSRenderNode *>> tempQueue;
+  node.nodeBucket_.swap(tempQueue);
+  node.ReleaseNodeMemory();
+  EXPECT_TRUE(node.nodeBucket_.size() == 0);
 
-    auto ptrToNode = new RSRenderNode(0);
-    node.NodeDestructorInner(ptrToNode);
-    node.ReleaseNodeMemory();
-    EXPECT_TRUE(node.nodeBucket_.size() == 0);
+  auto ptrToNode = new RSRenderNode(0);
+  node.NodeDestructorInner(ptrToNode);
+  node.ReleaseNodeMemory();
+  EXPECT_TRUE(node.nodeBucket_.size() == 0);
 }
 
 /**
@@ -95,24 +92,26 @@ HWTEST_F(RSRenderNodeGCTest, ReleaseNodeMemory001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9UX8W
  */
-HWTEST_F(RSRenderNodeGCTest, ReleaseDrawableMemory001, TestSize.Level1)
-{
-    class ConcreteRSRenderNodeDrawableAdapter : public DrawableV2::RSRenderNodeDrawableAdapter {
-    public:
-        explicit ConcreteRSRenderNodeDrawableAdapter(std::shared_ptr<const RSRenderNode> node)
-            : RSRenderNodeDrawableAdapter(std::move(node))
-        {}
-        void Draw(Drawing::Canvas& canvas) {}
-    };
-    RSRenderNodeGC& node = RSRenderNodeGC::Instance();
-    node.ReleaseDrawableMemory();
-    EXPECT_TRUE(node.drawableBucket_.size() == 0);
+HWTEST_F(RSRenderNodeGCTest, ReleaseDrawableMemory001, TestSize.Level1) {
+  class ConcreteRSRenderNodeDrawableAdapter
+      : public DrawableV2::RSRenderNodeDrawableAdapter {
+  public:
+    explicit ConcreteRSRenderNodeDrawableAdapter(
+        std::shared_ptr<const RSRenderNode> node)
+        : RSRenderNodeDrawableAdapter(std::move(node)) {}
+    void Draw(Drawing::Canvas &canvas) {}
+  };
+  RSRenderNodeGC &node = RSRenderNodeGC::Instance();
+  node.ReleaseDrawableMemory();
+  EXPECT_TRUE(node.drawableBucket_.size() == 0);
 
-    std::shared_ptr<const RSRenderNode> otherNode = std::make_shared<const RSRenderNode>(0);
-    DrawableV2::RSRenderNodeDrawableAdapter* ptrToNode = new ConcreteRSRenderNodeDrawableAdapter(otherNode);
-    node.DrawableDestructorInner(ptrToNode);
-    node.ReleaseDrawableMemory();
-    EXPECT_TRUE(node.drawableBucket_.size() == 0);
+  std::shared_ptr<const RSRenderNode> otherNode =
+      std::make_shared<const RSRenderNode>(0);
+  DrawableV2::RSRenderNodeDrawableAdapter *ptrToNode =
+      new ConcreteRSRenderNodeDrawableAdapter(otherNode);
+  node.DrawableDestructorInner(ptrToNode);
+  node.ReleaseDrawableMemory();
+  EXPECT_TRUE(node.drawableBucket_.size() == 0);
 }
 } // namespace Rosen
 } // namespace OHOS

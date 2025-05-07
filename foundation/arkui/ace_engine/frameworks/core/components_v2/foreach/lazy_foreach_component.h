@@ -24,67 +24,63 @@
 namespace OHOS::Ace::V2 {
 
 typedef struct Operation {
-    std::string type;
-    int32_t count;
-    int32_t index;
-    std::pair<int32_t, int32_t> coupleIndex;
-    std::string key;
-    std::pair<std::string, std::string> coupleKey;
-    std::list<std::string> keyList;
+  std::string type;
+  int32_t count;
+  int32_t index;
+  std::pair<int32_t, int32_t> coupleIndex;
+  std::string key;
+  std::pair<std::string, std::string> coupleKey;
+  std::list<std::string> keyList;
 } Operation;
 
 class DataChangeListener : virtual public AceType {
-    DECLARE_ACE_TYPE(DataChangeListener, AceType)
+  DECLARE_ACE_TYPE(DataChangeListener, AceType)
 public:
-    virtual void OnDataReloaded() = 0;
-    virtual void OnDataAdded(size_t index) = 0;
-    virtual void OnDataBulkAdded(size_t index, size_t count) = 0;
-    virtual void OnDataDeleted(size_t index) = 0;
-    virtual void OnDataBulkDeleted(size_t index, size_t count) = 0;
-    virtual void OnDataChanged(size_t index) = 0;
-    // this is exchange impl.
-    virtual void OnDataMoved(size_t from, size_t to) = 0;
-    virtual void OnDatasetChange(const std::list<Operation>& DataOperations) = 0;
-    virtual void OnDataBulkChanged(size_t index, size_t count) {}
-    virtual void OnDataMoveToNewPlace(size_t from, size_t to) {}
+  virtual void OnDataReloaded() = 0;
+  virtual void OnDataAdded(size_t index) = 0;
+  virtual void OnDataBulkAdded(size_t index, size_t count) = 0;
+  virtual void OnDataDeleted(size_t index) = 0;
+  virtual void OnDataBulkDeleted(size_t index, size_t count) = 0;
+  virtual void OnDataChanged(size_t index) = 0;
+  // this is exchange impl.
+  virtual void OnDataMoved(size_t from, size_t to) = 0;
+  virtual void OnDatasetChange(const std::list<Operation> &DataOperations) = 0;
+  virtual void OnDataBulkChanged(size_t index, size_t count) {}
+  virtual void OnDataMoveToNewPlace(size_t from, size_t to) {}
 };
 
 class ACE_EXPORT LazyForEachComponent : public V1::ForEachComponent {
-    DECLARE_ACE_TYPE(V2::LazyForEachComponent, V1::ForEachComponent);
+  DECLARE_ACE_TYPE(V2::LazyForEachComponent, V1::ForEachComponent);
 
 public:
-    explicit LazyForEachComponent(const std::string& id) : V1::ForEachComponent(id, "LazyForEach") {}
-    ~LazyForEachComponent() override = default;
+  explicit LazyForEachComponent(const std::string &id)
+      : V1::ForEachComponent(id, "LazyForEach") {}
+  ~LazyForEachComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 
-    size_t Count() override
-    {
-        return TotalCount();
-    }
+  size_t Count() override { return TotalCount(); }
 
-    size_t TotalCount();
-    RefPtr<Component> GetChildByIndex(size_t index);
+  size_t TotalCount();
+  RefPtr<Component> GetChildByIndex(size_t index);
 
-    virtual void ReleaseChildGroupByComposedId(const std::string& composedId) {}
-    virtual void RegisterDataChangeListener(const RefPtr<DataChangeListener>& listener) = 0;
-    virtual void UnregisterDataChangeListener(DataChangeListener* listener) = 0;
+  virtual void ReleaseChildGroupByComposedId(const std::string &composedId) {}
+  virtual void
+  RegisterDataChangeListener(const RefPtr<DataChangeListener> &listener) = 0;
+  virtual void UnregisterDataChangeListener(DataChangeListener *listener) = 0;
 
 protected:
-    virtual size_t OnGetTotalCount() = 0;
-    virtual RefPtr<Component> OnGetChildByIndex(size_t index) = 0;
+  virtual size_t OnGetTotalCount() = 0;
+  virtual RefPtr<Component> OnGetChildByIndex(size_t index) = 0;
 
-    std::list<RefPtr<Component>>& ExpandChildren() override;
+  std::list<RefPtr<Component>> &ExpandChildren() override;
 
-    bool Expanded() const
-    {
-        return expanded_;
-    }
+  bool Expanded() const { return expanded_; }
 
 private:
-    bool expanded_ = false;
+  bool expanded_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(LazyForEachComponent);
+  ACE_DISALLOW_COPY_AND_MOVE(LazyForEachComponent);
 };
 
 } // namespace OHOS::Ace::V2

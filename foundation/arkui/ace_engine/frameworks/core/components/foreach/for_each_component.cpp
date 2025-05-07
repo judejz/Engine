@@ -13,16 +13,14 @@
  * limitations under the License.
  */
 
-
 #include "frameworks/core/components/foreach/for_each_component.h"
 
 #include "frameworks/core/components/foreach/for_each_element.h"
 
 namespace OHOS::Ace {
 
-RefPtr<Element> ForEachComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<ForEachElement>(GetId());
+RefPtr<Element> ForEachComponent::CreateElement() {
+  return AceType::MakeRefPtr<ForEachElement>(GetId());
 }
 
 } // namespace OHOS::Ace

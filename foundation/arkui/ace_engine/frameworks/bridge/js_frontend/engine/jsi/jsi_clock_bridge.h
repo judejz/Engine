@@ -23,18 +23,16 @@
 namespace OHOS::Ace::Framework {
 
 class JsiClockBridge : virtual public AceType {
-    DECLARE_ACE_TYPE(JsiClockBridge, AceType)
+  DECLARE_ACE_TYPE(JsiClockBridge, AceType)
 
 public:
-    void ParseClockConfig(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& valObject);
+  void ParseClockConfig(const shared_ptr<JsRuntime> &runtime,
+                        const shared_ptr<JsValue> &valObject);
 
-    const ClockConfig& GetClockConfig() const
-    {
-        return clockConfig_;
-    }
+  const ClockConfig &GetClockConfig() const { return clockConfig_; }
 
 private:
-    ClockConfig clockConfig_;
+  ClockConfig clockConfig_;
 };
 
 } // namespace OHOS::Ace::Framework

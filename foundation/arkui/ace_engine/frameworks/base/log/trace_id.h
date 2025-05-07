@@ -22,11 +22,11 @@ namespace OHOS::Ace {
 
 class TraceId {
 public:
-    TraceId() = default;
-    virtual ~TraceId() = default;
-    static TraceId* CreateTraceId();
-    virtual void SetTraceId() {}
-    virtual void ClearTraceId() {}
+  TraceId() = default;
+  virtual ~TraceId() = default;
+  static TraceId *CreateTraceId();
+  virtual void SetTraceId() {}
+  virtual void ClearTraceId() {}
 };
 
 } // namespace OHOS::Ace

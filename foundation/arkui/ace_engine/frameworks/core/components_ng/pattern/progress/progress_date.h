@@ -19,97 +19,93 @@
 #include "base/geometry/dimension.h"
 #include "core/components/common/properties/color.h"
 #include "core/components/common/properties/text_style.h"
-#include "core/components_ng/property/property.h"
 #include "core/components_ng/base/common_configuration.h"
+#include "core/components_ng/property/property.h"
 
 namespace OHOS::Ace::NG {
 
 enum class ProgressType {
-    LINEAR = 1,
-    RING = 2,
-    SCALE = 3,
-    CIRCLE = 4,
-    GAUGE = 5,
-    ARC = 6,
-    MOON = 7,
-    BUBBLE = 8,
-    CAPSULE = 9,
+  LINEAR = 1,
+  RING = 2,
+  SCALE = 3,
+  CIRCLE = 4,
+  GAUGE = 5,
+  ARC = 6,
+  MOON = 7,
+  BUBBLE = 8,
+  CAPSULE = 9,
 };
 
-enum class ProgressStatus {
-    PROGRESSING = 0,
-    LOADING
-};
+enum class ProgressStatus { PROGRESSING = 0, LOADING };
 
 class ProgressTypeUtils {
 public:
-    static std::string ConvertProgressTypeToString(ProgressType progressType)
-    {
-        std::string progressTypeUtils = "";
-        switch (progressType) {
-            case ProgressType::LINEAR:
-                progressTypeUtils = "ProgressStyle.Linear";
-                break;
-            case ProgressType::MOON:
-                progressTypeUtils = "ProgressStyle.Eclipse";
-                break;
-            case ProgressType::SCALE:
-                progressTypeUtils = "ProgressStyle.ScaleRing";
-                break;
-            case ProgressType::RING:
-                progressTypeUtils = "ProgressStyle.Ring";
-                break;
-            case ProgressType::CAPSULE:
-                progressTypeUtils = "ProgressStyle.Capsule";
-                break;
-            default:
-                progressTypeUtils = "ProgressStyle.Linear";
-        }
-        return progressTypeUtils;
+  static std::string ConvertProgressTypeToString(ProgressType progressType) {
+    std::string progressTypeUtils = "";
+    switch (progressType) {
+    case ProgressType::LINEAR:
+      progressTypeUtils = "ProgressStyle.Linear";
+      break;
+    case ProgressType::MOON:
+      progressTypeUtils = "ProgressStyle.Eclipse";
+      break;
+    case ProgressType::SCALE:
+      progressTypeUtils = "ProgressStyle.ScaleRing";
+      break;
+    case ProgressType::RING:
+      progressTypeUtils = "ProgressStyle.Ring";
+      break;
+    case ProgressType::CAPSULE:
+      progressTypeUtils = "ProgressStyle.Capsule";
+      break;
+    default:
+      progressTypeUtils = "ProgressStyle.Linear";
     }
+    return progressTypeUtils;
+  }
 };
 
 struct ProgressDate {
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(MaxValue, double);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(Value, double);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(StrokeWidth, Dimension);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(ScaleCount, int32_t);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(ScaleWidth, Dimension);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(BorderWidth, Dimension);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(TextSize, Dimension);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(Text, std::string);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(EnableScanEffect, bool);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(FontWeight, FontWeight);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(FontFamily, std::vector<std::string>);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(ItalicFontStyle, Ace::FontStyle);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(TextColor, Color);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(EnableRingScanEffect, bool);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(EnableLinearScanEffect, bool);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(EnableShowText, bool);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(StrokeRadius, Dimension);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(MaxValue, double);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(Value, double);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(StrokeWidth, Dimension);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(ScaleCount, int32_t);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(ScaleWidth, Dimension);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(BorderWidth, Dimension);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(TextSize, Dimension);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(Text, std::string);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(EnableScanEffect, bool);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(FontWeight, FontWeight);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(FontFamily, std::vector<std::string>);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(ItalicFontStyle, Ace::FontStyle);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(TextColor, Color);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(EnableRingScanEffect, bool);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(EnableLinearScanEffect, bool);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(EnableShowText, bool);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(StrokeRadius, Dimension);
 };
 
 struct ProgressStyle {
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(Color, Color);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(BackgroundColor, Color);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(Type, ProgressType);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(Color, Color);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(BackgroundColor, Color);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(Type, ProgressType);
 };
 
 struct ProgressAnimatableProperty {
-    Color color;
-    Color bgColor;
-    Color borderColor;
-    float strokeWidth = 0.0f;
-    float strokeRadius = 0.0f;
-    float value = 0.0f;
+  Color color;
+  Color bgColor;
+  Color borderColor;
+  float strokeWidth = 0.0f;
+  float strokeRadius = 0.0f;
+  float value = 0.0f;
 };
 
 class ProgressConfiguration : public CommonConfiguration {
-    public:
-        ProgressConfiguration(float value, float total, bool enabled)
-            : CommonConfiguration(enabled), value_(value), total_(total) {}
-        float value_ = 0.0f;
-        float total_ = 0.0f;
+public:
+  ProgressConfiguration(float value, float total, bool enabled)
+      : CommonConfiguration(enabled), value_(value), total_(total) {}
+  float value_ = 0.0f;
+  float total_ = 0.0f;
 };
 
 } // namespace OHOS::Ace::NG

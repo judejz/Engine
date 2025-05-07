@@ -17,24 +17,28 @@
 
 namespace OHOS::Ace::NG {
 RefPtr<MovingPhotoNode> MovingPhotoNode::GetOrCreateMovingPhotoNode(
-    const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
-{
-    auto movingPhotoNode = ElementRegister::GetInstance()->GetSpecificItemById<MovingPhotoNode>(nodeId);
-    if (movingPhotoNode) {
-        if (movingPhotoNode->GetTag() == tag) {
-            return movingPhotoNode;
-        }
-        ElementRegister::GetInstance()->RemoveItemSilently(nodeId);
-        auto parent = movingPhotoNode->GetParent();
-        if (parent) {
-            parent->RemoveChild(movingPhotoNode);
-        }
+    const std::string &tag, int32_t nodeId,
+    const std::function<RefPtr<Pattern>(void)> &patternCreator) {
+  auto movingPhotoNode =
+      ElementRegister::GetInstance()->GetSpecificItemById<MovingPhotoNode>(
+          nodeId);
+  if (movingPhotoNode) {
+    if (movingPhotoNode->GetTag() == tag) {
+      return movingPhotoNode;
     }
+    ElementRegister::GetInstance()->RemoveItemSilently(nodeId);
+    auto parent = movingPhotoNode->GetParent();
+    if (parent) {
+      parent->RemoveChild(movingPhotoNode);
+    }
+  }
 
-    auto pattern = patternCreator ? patternCreator() : AceType::MakeRefPtr<Pattern>();
-    movingPhotoNode = AceType::MakeRefPtr<MovingPhotoNode>(tag, nodeId, pattern, false);
-    movingPhotoNode->InitializePatternAndContext();
-    ElementRegister::GetInstance()->AddUINode(movingPhotoNode);
-    return movingPhotoNode;
+  auto pattern =
+      patternCreator ? patternCreator() : AceType::MakeRefPtr<Pattern>();
+  movingPhotoNode =
+      AceType::MakeRefPtr<MovingPhotoNode>(tag, nodeId, pattern, false);
+  movingPhotoNode->InitializePatternAndContext();
+  ElementRegister::GetInstance()->AddUINode(movingPhotoNode);
+  return movingPhotoNode;
 }
 } // namespace OHOS::Ace::NG

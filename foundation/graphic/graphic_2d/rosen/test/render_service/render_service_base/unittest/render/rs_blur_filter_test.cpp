@@ -23,10 +23,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSBlurFilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSBlurFilterTest::SetUpTestCase() {}
@@ -39,18 +39,18 @@ void RSBlurFilterTest::TearDown() {}
  * @tc.desc: Verify function IsNearEqual
  * @tc.type:FUNC
  */
-HWTEST_F(RSBlurFilterTest, RSBlurFilterTest001, TestSize.Level1)
-{
-    float blurRadiusX = 1.0f;
-    float blurRadiusY = 1.0f;
-    auto filter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+HWTEST_F(RSBlurFilterTest, RSBlurFilterTest001, TestSize.Level1) {
+  float blurRadiusX = 1.0f;
+  float blurRadiusY = 1.0f;
+  auto filter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
 
-    float blurRadiusX1 = 1.2f;
-    std::shared_ptr<RSFilter> other1 = std::make_shared<RSBlurFilter>(blurRadiusX1, blurRadiusY);
+  float blurRadiusX1 = 1.2f;
+  std::shared_ptr<RSFilter> other1 =
+      std::make_shared<RSBlurFilter>(blurRadiusX1, blurRadiusY);
 
-    float threshold = 1.0f;
-    EXPECT_TRUE(filter->IsNearEqual(other1, threshold));
-    EXPECT_TRUE(filter->IsNearEqual(nullptr, threshold));
+  float threshold = 1.0f;
+  EXPECT_TRUE(filter->IsNearEqual(other1, threshold));
+  EXPECT_TRUE(filter->IsNearEqual(nullptr, threshold));
 }
 
 /**
@@ -58,14 +58,13 @@ HWTEST_F(RSBlurFilterTest, RSBlurFilterTest001, TestSize.Level1)
  * @tc.desc: Verify function IsNearZero
  * @tc.type:FUNC
  */
-HWTEST_F(RSBlurFilterTest, IsNearZero001, TestSize.Level1)
-{
-    float blurRadiusX = 0.2f;
-    float blurRadiusY = 0.2f;
-    auto filter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+HWTEST_F(RSBlurFilterTest, IsNearZero001, TestSize.Level1) {
+  float blurRadiusX = 0.2f;
+  float blurRadiusY = 0.2f;
+  auto filter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
 
-    float threshold = 0.5f;
-    EXPECT_TRUE(filter->IsNearZero(threshold));
+  float threshold = 0.5f;
+  EXPECT_TRUE(filter->IsNearZero(threshold));
 }
 
 /**
@@ -74,13 +73,12 @@ HWTEST_F(RSBlurFilterTest, IsNearZero001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I98H
  */
-HWTEST_F(RSBlurFilterTest, GetBlurRadiusXTest, TestSize.Level1)
-{
-    float blurRadiusX = 1.0f;
-    float blurRadiusY = 1.0f;
-    auto filter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    float blurRadiusX1 = filter->GetBlurRadiusX();
-    EXPECT_EQ(blurRadiusX, blurRadiusX1);
+HWTEST_F(RSBlurFilterTest, GetBlurRadiusXTest, TestSize.Level1) {
+  float blurRadiusX = 1.0f;
+  float blurRadiusY = 1.0f;
+  auto filter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  float blurRadiusX1 = filter->GetBlurRadiusX();
+  EXPECT_EQ(blurRadiusX, blurRadiusX1);
 }
 
 /**
@@ -89,13 +87,12 @@ HWTEST_F(RSBlurFilterTest, GetBlurRadiusXTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I98H
  */
-HWTEST_F(RSBlurFilterTest, GetBlurRadiusYTest, TestSize.Level1)
-{
-    float blurRadiusX = 1.0f;
-    float blurRadiusY = 1.0f;
-    auto filter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    float blurRadiusY1 = filter->GetBlurRadiusY();
-    EXPECT_EQ(blurRadiusY, blurRadiusY1);
+HWTEST_F(RSBlurFilterTest, GetBlurRadiusYTest, TestSize.Level1) {
+  float blurRadiusX = 1.0f;
+  float blurRadiusY = 1.0f;
+  auto filter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  float blurRadiusY1 = filter->GetBlurRadiusY();
+  EXPECT_EQ(blurRadiusY, blurRadiusY1);
 }
 
 /**
@@ -104,12 +101,13 @@ HWTEST_F(RSBlurFilterTest, GetBlurRadiusYTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I98H
  */
-HWTEST_F(RSBlurFilterTest, GetDescriptionTest, TestSize.Level1)
-{
-    float blurRadiusX = 1.0f;
-    float blurRadiusY = 1.0f;
-    auto blurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    EXPECT_EQ(blurFilter->GetDescription(), "RSBlurFilter blur radius is " + std::to_string(blurRadiusX) + " sigma");
+HWTEST_F(RSBlurFilterTest, GetDescriptionTest, TestSize.Level1) {
+  float blurRadiusX = 1.0f;
+  float blurRadiusY = 1.0f;
+  auto blurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  EXPECT_EQ(blurFilter->GetDescription(), "RSBlurFilter blur radius is " +
+                                              std::to_string(blurRadiusX) +
+                                              " sigma");
 }
 
 /**
@@ -118,12 +116,11 @@ HWTEST_F(RSBlurFilterTest, GetDescriptionTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I98H
  */
-HWTEST_F(RSBlurFilterTest, IsValidTest, TestSize.Level1)
-{
-    float blurRadiusX = 1.0f;
-    float blurRadiusY = 1.0f;
-    auto blurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    EXPECT_TRUE(blurFilter->IsValid());
+HWTEST_F(RSBlurFilterTest, IsValidTest, TestSize.Level1) {
+  float blurRadiusX = 1.0f;
+  float blurRadiusY = 1.0f;
+  auto blurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  EXPECT_TRUE(blurFilter->IsValid());
 }
 
 /**
@@ -132,14 +129,13 @@ HWTEST_F(RSBlurFilterTest, IsValidTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I98H
  */
-HWTEST_F(RSBlurFilterTest, ComposeTest, TestSize.Level1)
-{
-    float blurRadiusX = 1.0f;
-    float blurRadiusY = 1.0f;
-    auto blurFilter1 = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    auto blurFilter2 = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    auto composedFilter = blurFilter1->Compose(blurFilter2);
-    EXPECT_NE(composedFilter, nullptr);
+HWTEST_F(RSBlurFilterTest, ComposeTest, TestSize.Level1) {
+  float blurRadiusX = 1.0f;
+  float blurRadiusY = 1.0f;
+  auto blurFilter1 = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  auto blurFilter2 = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  auto composedFilter = blurFilter1->Compose(blurFilter2);
+  EXPECT_NE(composedFilter, nullptr);
 }
 
 /**
@@ -148,21 +144,21 @@ HWTEST_F(RSBlurFilterTest, ComposeTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I98H
  */
-HWTEST_F(RSBlurFilterTest, AddTest, TestSize.Level1)
-{
-    float blurRadiusX = 1.0f;
-    float blurRadiusY = 1.0f;
-    auto blurFilter1 = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    auto blurFilter2 = blurFilter1->Add(nullptr);
-    EXPECT_NE(blurFilter2, nullptr);
+HWTEST_F(RSBlurFilterTest, AddTest, TestSize.Level1) {
+  float blurRadiusX = 1.0f;
+  float blurRadiusY = 1.0f;
+  auto blurFilter1 = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  auto blurFilter2 = blurFilter1->Add(nullptr);
+  EXPECT_NE(blurFilter2, nullptr);
 
-    auto materialFilter = RSFilter::CreateMaterialFilter(1, 1.0f, BLUR_COLOR_MODE::DEFAULT, 1.0f);
-    auto blurFilter3 = blurFilter1->Add(materialFilter);
-    EXPECT_NE(blurFilter3, nullptr);
+  auto materialFilter =
+      RSFilter::CreateMaterialFilter(1, 1.0f, BLUR_COLOR_MODE::DEFAULT, 1.0f);
+  auto blurFilter3 = blurFilter1->Add(materialFilter);
+  EXPECT_NE(blurFilter3, nullptr);
 
-    auto rhs = RSFilter::CreateBlurFilter(blurRadiusX, blurRadiusY);
-    auto blurFilter4 = blurFilter1->Add(rhs);
-    EXPECT_NE(blurFilter4, nullptr);
+  auto rhs = RSFilter::CreateBlurFilter(blurRadiusX, blurRadiusY);
+  auto blurFilter4 = blurFilter1->Add(rhs);
+  EXPECT_NE(blurFilter4, nullptr);
 }
 
 /**
@@ -171,21 +167,21 @@ HWTEST_F(RSBlurFilterTest, AddTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I98H
  */
-HWTEST_F(RSBlurFilterTest, SubTest, TestSize.Level1)
-{
-    float blurRadiusX = 1.0f;
-    float blurRadiusY = 1.0f;
-    auto blurFilter1 = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    auto blurFilter2 = blurFilter1->Add(nullptr);
-    EXPECT_NE(blurFilter2, nullptr);
+HWTEST_F(RSBlurFilterTest, SubTest, TestSize.Level1) {
+  float blurRadiusX = 1.0f;
+  float blurRadiusY = 1.0f;
+  auto blurFilter1 = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  auto blurFilter2 = blurFilter1->Add(nullptr);
+  EXPECT_NE(blurFilter2, nullptr);
 
-    auto materialFilter = RSFilter::CreateMaterialFilter(1, 1.0f, BLUR_COLOR_MODE::DEFAULT, 1.0f);
-    auto blurFilter3 = blurFilter1->Add(materialFilter);
-    EXPECT_NE(blurFilter3, nullptr);
+  auto materialFilter =
+      RSFilter::CreateMaterialFilter(1, 1.0f, BLUR_COLOR_MODE::DEFAULT, 1.0f);
+  auto blurFilter3 = blurFilter1->Add(materialFilter);
+  EXPECT_NE(blurFilter3, nullptr);
 
-    auto rhs = RSFilter::CreateBlurFilter(blurRadiusX, blurRadiusY);
-    auto blurFilter4 = blurFilter1->Add(rhs);
-    EXPECT_NE(blurFilter4, nullptr);
+  auto rhs = RSFilter::CreateBlurFilter(blurRadiusX, blurRadiusY);
+  auto blurFilter4 = blurFilter1->Add(rhs);
+  EXPECT_NE(blurFilter4, nullptr);
 }
 
 /**
@@ -194,13 +190,12 @@ HWTEST_F(RSBlurFilterTest, SubTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I98H
  */
-HWTEST_F(RSBlurFilterTest, MultiplyTest, TestSize.Level1)
-{
-    float blurRadiusX = 1.0f;
-    float blurRadiusY = 1.0f;
-    auto blurFilter1 = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    auto blurFilter2 = blurFilter1->Multiply(1.0f);
-    EXPECT_NE(blurFilter2, nullptr);
+HWTEST_F(RSBlurFilterTest, MultiplyTest, TestSize.Level1) {
+  float blurRadiusX = 1.0f;
+  float blurRadiusY = 1.0f;
+  auto blurFilter1 = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  auto blurFilter2 = blurFilter1->Multiply(1.0f);
+  EXPECT_NE(blurFilter2, nullptr);
 }
 
 /**
@@ -209,13 +204,12 @@ HWTEST_F(RSBlurFilterTest, MultiplyTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I98H
  */
-HWTEST_F(RSBlurFilterTest, NegateTest, TestSize.Level1)
-{
-    float blurRadiusX = 1.0f;
-    float blurRadiusY = 1.0f;
-    auto blurFilter1 = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    auto blurFilter2 = blurFilter1->Negate();
-    EXPECT_NE(blurFilter2, nullptr);
+HWTEST_F(RSBlurFilterTest, NegateTest, TestSize.Level1) {
+  float blurRadiusX = 1.0f;
+  float blurRadiusY = 1.0f;
+  auto blurFilter1 = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  auto blurFilter2 = blurFilter1->Negate();
+  EXPECT_NE(blurFilter2, nullptr);
 }
 
 /**
@@ -224,15 +218,14 @@ HWTEST_F(RSBlurFilterTest, NegateTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I98H
  */
-HWTEST_F(RSBlurFilterTest, SetGreyCoefTest, TestSize.Level1)
-{
-    float blurRadiusX = 1.0f;
-    float blurRadiusY = 1.0f;
-    auto blurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    Vector2f vector2;
-    std::optional<Vector2f> greyCoef = vector2;
-    blurFilter->SetGreyCoef(greyCoef);
-    EXPECT_EQ(blurFilter->greyCoef_, greyCoef);
+HWTEST_F(RSBlurFilterTest, SetGreyCoefTest, TestSize.Level1) {
+  float blurRadiusX = 1.0f;
+  float blurRadiusY = 1.0f;
+  auto blurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  Vector2f vector2;
+  std::optional<Vector2f> greyCoef = vector2;
+  blurFilter->SetGreyCoef(greyCoef);
+  EXPECT_EQ(blurFilter->greyCoef_, greyCoef);
 }
 
 /**
@@ -241,12 +234,11 @@ HWTEST_F(RSBlurFilterTest, SetGreyCoefTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I98H
  */
-HWTEST_F(RSBlurFilterTest, CanSkipFrameTest, TestSize.Level1)
-{
-    float blurRadiusX = 27.0f;
-    float blurRadiusY = 26.0f;
-    auto blurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    EXPECT_TRUE(blurFilter->CanSkipFrame());
+HWTEST_F(RSBlurFilterTest, CanSkipFrameTest, TestSize.Level1) {
+  float blurRadiusX = 27.0f;
+  float blurRadiusY = 26.0f;
+  auto blurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  EXPECT_TRUE(blurFilter->CanSkipFrame());
 }
 
 /**
@@ -254,16 +246,15 @@ HWTEST_F(RSBlurFilterTest, CanSkipFrameTest, TestSize.Level1)
  * @tc.desc: Verify function GetDetailedDescription
  * @tc.type:FUNC
  */
-HWTEST_F(RSBlurFilterTest, GetDetailedDescriptionTest, TestSize.Level1)
-{
-    float blurRadiusX = 27.0f;
-    float blurRadiusY = 26.0f;
-    auto blurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    blurFilter->GetDetailedDescription();
+HWTEST_F(RSBlurFilterTest, GetDetailedDescriptionTest, TestSize.Level1) {
+  float blurRadiusX = 27.0f;
+  float blurRadiusY = 26.0f;
+  auto blurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  blurFilter->GetDetailedDescription();
 
-    std::optional<Vector2f> greyCoef({ 1.f, 1.f });
-    blurFilter->SetGreyCoef(greyCoef);
-    blurFilter->GetDetailedDescription();
+  std::optional<Vector2f> greyCoef({1.f, 1.f});
+  blurFilter->SetGreyCoef(greyCoef);
+  blurFilter->GetDetailedDescription();
 }
 
 /**
@@ -271,12 +262,11 @@ HWTEST_F(RSBlurFilterTest, GetDetailedDescriptionTest, TestSize.Level1)
  * @tc.desc: Verify function Sub
  * @tc.type:FUNC
  */
-HWTEST_F(RSBlurFilterTest, SubTest002, TestSize.Level1)
-{
-    float blurRadiusX = 27.0f;
-    float blurRadiusY = 26.0f;
-    auto blurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    EXPECT_EQ(blurFilter->Sub(nullptr), blurFilter);
+HWTEST_F(RSBlurFilterTest, SubTest002, TestSize.Level1) {
+  float blurRadiusX = 27.0f;
+  float blurRadiusY = 26.0f;
+  auto blurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  EXPECT_EQ(blurFilter->Sub(nullptr), blurFilter);
 }
 
 /**
@@ -284,15 +274,15 @@ HWTEST_F(RSBlurFilterTest, SubTest002, TestSize.Level1)
  * @tc.desc: Verify function Sub
  * @tc.type:FUNC
  */
-HWTEST_F(RSBlurFilterTest, SubTest003, TestSize.Level1)
-{
-    float blurRadiusX = 27.0f;
-    float blurRadiusY = 26.0f;
-    auto blurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    auto materialFilter = RSFilter::CreateMaterialFilter(1, 1.0f, BLUR_COLOR_MODE::DEFAULT, 1.0f);
+HWTEST_F(RSBlurFilterTest, SubTest003, TestSize.Level1) {
+  float blurRadiusX = 27.0f;
+  float blurRadiusY = 26.0f;
+  auto blurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  auto materialFilter =
+      RSFilter::CreateMaterialFilter(1, 1.0f, BLUR_COLOR_MODE::DEFAULT, 1.0f);
 
-    EXPECT_EQ(blurFilter->Sub(materialFilter), blurFilter);
-    EXPECT_NE(blurFilter->Sub(blurFilter), blurFilter);
+  EXPECT_EQ(blurFilter->Sub(materialFilter), blurFilter);
+  EXPECT_NE(blurFilter->Sub(blurFilter), blurFilter);
 }
 
 /**
@@ -300,15 +290,15 @@ HWTEST_F(RSBlurFilterTest, SubTest003, TestSize.Level1)
  * @tc.desc: Verify function Sub
  * @tc.type:FUNC
  */
-HWTEST_F(RSBlurFilterTest, IsEqualTest001, TestSize.Level1)
-{
-    float blurRadiusX = 27.0f;
-    float blurRadiusY = 26.0f;
-    auto blurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
-    auto materialFilter = RSFilter::CreateMaterialFilter(1, 1.0f, BLUR_COLOR_MODE::DEFAULT, 1.0f);
+HWTEST_F(RSBlurFilterTest, IsEqualTest001, TestSize.Level1) {
+  float blurRadiusX = 27.0f;
+  float blurRadiusY = 26.0f;
+  auto blurFilter = std::make_shared<RSBlurFilter>(blurRadiusX, blurRadiusY);
+  auto materialFilter =
+      RSFilter::CreateMaterialFilter(1, 1.0f, BLUR_COLOR_MODE::DEFAULT, 1.0f);
 
-    EXPECT_FALSE(blurFilter->IsEqual(materialFilter));
-    EXPECT_TRUE(blurFilter->IsEqual(nullptr));
+  EXPECT_FALSE(blurFilter->IsEqual(materialFilter));
+  EXPECT_TRUE(blurFilter->IsEqual(nullptr));
 }
 
 /**
@@ -316,16 +306,15 @@ HWTEST_F(RSBlurFilterTest, IsEqualTest001, TestSize.Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSBlurFilterTest, DrawImageRect, TestSize.Level1)
-{
-    RSBlurFilter rsBlurFilter(0, 1);
-    Drawing::Canvas canvas;
-    Drawing::Rect src;
-    Drawing::Rect dst;
-    std::shared_ptr<Drawing::Image> image = std::make_shared<Drawing::Image>();
-    rsBlurFilter.DrawImageRect(canvas, image, src, dst);
-    std::optional<Vector2f> greyCoef({ 1.f, 1.f });
-    rsBlurFilter.SetGreyCoef(greyCoef);
-    rsBlurFilter.DrawImageRect(canvas, image, src, dst);
+HWTEST_F(RSBlurFilterTest, DrawImageRect, TestSize.Level1) {
+  RSBlurFilter rsBlurFilter(0, 1);
+  Drawing::Canvas canvas;
+  Drawing::Rect src;
+  Drawing::Rect dst;
+  std::shared_ptr<Drawing::Image> image = std::make_shared<Drawing::Image>();
+  rsBlurFilter.DrawImageRect(canvas, image, src, dst);
+  std::optional<Vector2f> greyCoef({1.f, 1.f});
+  rsBlurFilter.SetGreyCoef(greyCoef);
+  rsBlurFilter.DrawImageRect(canvas, image, src, dst);
 }
 } // namespace OHOS::Rosen

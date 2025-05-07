@@ -20,58 +20,76 @@
 namespace OHOS::Ace::NG {
 class RosenRenderContext;
 void RosenRenderParticle::UpdateDisturbance(
-    const RefPtr<FrameNode>& frameNode, const std::vector<ParticleDisturbance>& disturbanceArray)
-{
-    auto renderContext = AceType::DynamicCast<NG::RosenRenderContext>(frameNode->GetRenderContext());
-    auto rsNode = renderContext->GetRSNode();
-    std::shared_ptr<Rosen::ParticleNoiseFields> fields = std::make_shared<Rosen::ParticleNoiseFields>();
-    for (auto field : disturbanceArray) {
-        double sizeWidthPx = Dimension(field.size[0], DimensionUnit::VP).ConvertToPx();
-        double sizeHeightPx = Dimension(field.size[1], DimensionUnit::VP).ConvertToPx();
-        double positionXPx = Dimension(field.position[0], DimensionUnit::VP).ConvertToPx();
-        double positionYPx = Dimension(field.position[1], DimensionUnit::VP).ConvertToPx();
-        Rosen::Vector2f size = {static_cast<float>(sizeWidthPx), static_cast<float>(sizeHeightPx)};
-        Rosen::Vector2f position = {static_cast<float>(positionXPx), static_cast<float>(positionYPx)};
-        auto rsField = std::make_shared<Rosen::ParticleNoiseField>(static_cast<int>(field.strength),
-            static_cast<Rosen::ShapeType>(field.shape), size, position, field.feather, field.noiseScale,
-            field.noiseFrequency, field.noiseAmplitude);
-        fields->AddField(rsField);
-    }
-    rsNode->SetParticleNoiseFields(fields);
+    const RefPtr<FrameNode> &frameNode,
+    const std::vector<ParticleDisturbance> &disturbanceArray) {
+  auto renderContext = AceType::DynamicCast<NG::RosenRenderContext>(
+      frameNode->GetRenderContext());
+  auto rsNode = renderContext->GetRSNode();
+  std::shared_ptr<Rosen::ParticleNoiseFields> fields =
+      std::make_shared<Rosen::ParticleNoiseFields>();
+  for (auto field : disturbanceArray) {
+    double sizeWidthPx =
+        Dimension(field.size[0], DimensionUnit::VP).ConvertToPx();
+    double sizeHeightPx =
+        Dimension(field.size[1], DimensionUnit::VP).ConvertToPx();
+    double positionXPx =
+        Dimension(field.position[0], DimensionUnit::VP).ConvertToPx();
+    double positionYPx =
+        Dimension(field.position[1], DimensionUnit::VP).ConvertToPx();
+    Rosen::Vector2f size = {static_cast<float>(sizeWidthPx),
+                            static_cast<float>(sizeHeightPx)};
+    Rosen::Vector2f position = {static_cast<float>(positionXPx),
+                                static_cast<float>(positionYPx)};
+    auto rsField = std::make_shared<Rosen::ParticleNoiseField>(
+        static_cast<int>(field.strength),
+        static_cast<Rosen::ShapeType>(field.shape), size, position,
+        field.feather, field.noiseScale, field.noiseFrequency,
+        field.noiseAmplitude);
+    fields->AddField(rsField);
+  }
+  rsNode->SetParticleNoiseFields(fields);
 }
 
 void RosenRenderParticle::updateEmitterPosition(
-    const RefPtr<FrameNode>& frameNode, std::vector<EmitterProperty>& props)
-{
-    if (props.size() == 0) {
-        return;
+    const RefPtr<FrameNode> &frameNode, std::vector<EmitterProperty> &props) {
+  if (props.size() == 0) {
+    return;
+  }
+  auto renderContext = frameNode->GetRenderContext();
+  CHECK_NULL_VOID(renderContext);
+  auto rsNode =
+      AceType::DynamicCast<NG::RosenRenderContext>(renderContext)->GetRSNode();
+  CHECK_NULL_VOID(rsNode);
+  std::vector<std::shared_ptr<Rosen::EmitterUpdater>> emitUpdater;
+  for (const auto &prop : props) {
+    std::optional<Rosen::Vector2f> position = std::nullopt;
+    if (prop.position) {
+      double positionXPx =
+          Dimension(prop.position->x, DimensionUnit::VP).ConvertToPx();
+      double positionYPx =
+          Dimension(prop.position->y, DimensionUnit::VP).ConvertToPx();
+      position = {static_cast<float>(positionXPx),
+                  static_cast<float>(positionYPx)};
     }
-    auto renderContext = frameNode->GetRenderContext();
-    CHECK_NULL_VOID(renderContext);
-    auto rsNode = AceType::DynamicCast<NG::RosenRenderContext>(renderContext)->GetRSNode();
-    CHECK_NULL_VOID(rsNode);
-    std::vector<std::shared_ptr<Rosen::EmitterUpdater>> emitUpdater;
-    for (const auto& prop : props) {
-        std::optional<Rosen::Vector2f> position = std::nullopt;
-        if (prop.position) {
-            double positionXPx = Dimension(prop.position->x, DimensionUnit::VP).ConvertToPx();
-            double positionYPx = Dimension(prop.position->y, DimensionUnit::VP).ConvertToPx();
-            position = { static_cast<float>(positionXPx), static_cast<float>(positionYPx) };
-        }
 
-        std::optional<Rosen::Vector2f> size = std::nullopt;
-        if (prop.size) {
-            double sizeWidthPx = Dimension(prop.size->x, DimensionUnit::VP).ConvertToPx();
-            double sizeHeightPx = Dimension(prop.size->y, DimensionUnit::VP).ConvertToPx();
-            size = { static_cast<float>(sizeWidthPx), static_cast<float>(sizeHeightPx) };
-        }
+    std::optional<Rosen::Vector2f> size = std::nullopt;
+    if (prop.size) {
+      double sizeWidthPx =
+          Dimension(prop.size->x, DimensionUnit::VP).ConvertToPx();
+      double sizeHeightPx =
+          Dimension(prop.size->y, DimensionUnit::VP).ConvertToPx();
+      size = {static_cast<float>(sizeWidthPx),
+              static_cast<float>(sizeHeightPx)};
+    }
 
-        std::shared_ptr<Rosen::EmitterUpdater> updater = std::make_shared<Rosen::EmitterUpdater>(
-            prop.index, position, size, prop.emitRate ? prop.emitRate : std::nullopt);
-        emitUpdater.push_back(updater);
-    }
-    if (!emitUpdater.empty()) {
-        rsNode->SetEmitterUpdater(emitUpdater);
-    }
+    std::shared_ptr<Rosen::EmitterUpdater> updater =
+        std::make_shared<Rosen::EmitterUpdater>(prop.index, position, size,
+                                                prop.emitRate ? prop.emitRate
+                                                              : std::nullopt);
+    emitUpdater.push_back(updater);
+  }
+  if (!emitUpdater.empty()) {
+    rsNode->SetEmitterUpdater(emitUpdater);
+  }
 }
 } // namespace OHOS::Ace::NG

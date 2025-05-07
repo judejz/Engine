@@ -22,8 +22,8 @@ namespace OHOS::Ace::Framework {
 
 class PathModelImpl : public OHOS::Ace::PathModel {
 public:
-    void Create() override;
-    void SetCommands(const std::string& pathCmd) override;
+  void Create() override;
+  void SetCommands(const std::string &pathCmd) override;
 };
 
 } // namespace OHOS::Ace::Framework

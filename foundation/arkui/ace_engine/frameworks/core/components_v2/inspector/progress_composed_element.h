@@ -23,24 +23,25 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT ProgressComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(ProgressComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(ProgressComposedElement, InspectorComposedElement)
 
 public:
-    explicit ProgressComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~ProgressComposedElement() override = default;
+  explicit ProgressComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~ProgressComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string ProgressOptions() const;
-    std::string GetValue() const;
-    std::string GetTotal() const;
-    std::string GetColor() const;
-    std::string GetTypeProgress() const;
-    std::unique_ptr<JsonValue> GetCircularStyle() const;
+  std::string ProgressOptions() const;
+  std::string GetValue() const;
+  std::string GetTotal() const;
+  std::string GetColor() const;
+  std::string GetTypeProgress() const;
+  std::unique_ptr<JsonValue> GetCircularStyle() const;
 
 private:
-    RefPtr<RenderProgress> GetRenderProgress() const;
+  RefPtr<RenderProgress> GetRenderProgress() const;
 };
 
 } // namespace OHOS::Ace::V2

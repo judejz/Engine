@@ -23,10 +23,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSShaderTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSShaderTest::SetUpTestCase() {}
@@ -39,10 +39,9 @@ void RSShaderTest::TearDown() {}
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSShaderTest, CreateRSShaderTest, TestSize.Level1)
-{
-    auto rsShader = RSShader::CreateRSShader();
-    ASSERT_NE(rsShader, nullptr);
+HWTEST_F(RSShaderTest, CreateRSShaderTest, TestSize.Level1) {
+  auto rsShader = RSShader::CreateRSShader();
+  ASSERT_NE(rsShader, nullptr);
 }
 
 /**
@@ -50,10 +49,9 @@ HWTEST_F(RSShaderTest, CreateRSShaderTest, TestSize.Level1)
  * @tc.desc: Verify function CreateRSShader
  * @tc.type: FUNC
  */
-HWTEST_F(RSShaderTest, CreateRSShaderTest002, TestSize.Level1)
-{
-    std::shared_ptr<Drawing::ShaderEffect> drShader;
-    EXPECT_NE(RSShader::CreateRSShader(drShader), nullptr);
+HWTEST_F(RSShaderTest, CreateRSShaderTest002, TestSize.Level1) {
+  std::shared_ptr<Drawing::ShaderEffect> drShader;
+  EXPECT_NE(RSShader::CreateRSShader(drShader), nullptr);
 }
 
 /**
@@ -61,11 +59,10 @@ HWTEST_F(RSShaderTest, CreateRSShaderTest002, TestSize.Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSShaderTest, SetSkShaderTest, TestSize.Level1)
-{
-    std::shared_ptr<RSShader> shaderPtr = RSShader::CreateRSShader();
-    std::shared_ptr<Drawing::ShaderEffect> drawingShader;
-    shaderPtr->SetDrawingShader(drawingShader);
+HWTEST_F(RSShaderTest, SetSkShaderTest, TestSize.Level1) {
+  std::shared_ptr<RSShader> shaderPtr = RSShader::CreateRSShader();
+  std::shared_ptr<Drawing::ShaderEffect> drawingShader;
+  shaderPtr->SetDrawingShader(drawingShader);
 }
 
 /**
@@ -73,10 +70,9 @@ HWTEST_F(RSShaderTest, SetSkShaderTest, TestSize.Level1)
  * @tc.desc: Verify function CreateRSShader
  * @tc.type: FUNC
  */
-HWTEST_F(RSShaderTest, CreateRSShaderTest001, TestSize.Level1)
-{
-    auto rsShader = RSShader::CreateRSShader();
-    EXPECT_EQ(rsShader->GetDrawingShader(), nullptr);
+HWTEST_F(RSShaderTest, CreateRSShaderTest001, TestSize.Level1) {
+  auto rsShader = RSShader::CreateRSShader();
+  EXPECT_EQ(rsShader->GetDrawingShader(), nullptr);
 }
 
 } // namespace OHOS::Rosen

@@ -19,87 +19,83 @@
 #include "core/common/ai/image_analyzer_default.h"
 
 namespace OHOS::Ace {
-ImageAnalyzerMgr& ImageAnalyzerMgr::GetInstance()
-{
-    static ImageAnalyzerMgr instance;
-    return instance;
+ImageAnalyzerMgr &ImageAnalyzerMgr::GetInstance() {
+  static ImageAnalyzerMgr instance;
+  return instance;
 }
 
-ImageAnalyzerMgr::ImageAnalyzerMgr()
-{
-    auto lib = ImageAnalyzerLoader::Load();
-    if (!lib || (engine_ = lib->CreateImageAnalyzer()) == nullptr) {
-        engine_ = ImageAnalyzerInstance(new ImageAnalyzerDefault, [](ImageAnalyzerInterface* e) {
-            auto* p = reinterpret_cast<ImageAnalyzerDefault*>(e);
-            delete p;
+ImageAnalyzerMgr::ImageAnalyzerMgr() {
+  auto lib = ImageAnalyzerLoader::Load();
+  if (!lib || (engine_ = lib->CreateImageAnalyzer()) == nullptr) {
+    engine_ = ImageAnalyzerInstance(
+        new ImageAnalyzerDefault, [](ImageAnalyzerInterface *e) {
+          auto *p = reinterpret_cast<ImageAnalyzerDefault *>(e);
+          delete p;
         });
-    }
+  }
 }
 
-bool ImageAnalyzerMgr::IsImageAnalyzerSupported()
-{
-    if (engine_) {
-        return engine_->IsImageAnalyzerSupported();
-    }
-    return false;
+bool ImageAnalyzerMgr::IsImageAnalyzerSupported() {
+  if (engine_) {
+    return engine_->IsImageAnalyzerSupported();
+  }
+  return false;
 }
 
-void ImageAnalyzerMgr::BuildNodeFunc(
-    void* pixelMap, void* config, ImageAnalyzerInnerConfig* uiConfig, void** overlayData)
-{
-    if (engine_) {
-        return engine_->BuildNodeFunc(pixelMap, config, uiConfig, overlayData);
-    }
+void ImageAnalyzerMgr::BuildNodeFunc(void *pixelMap, void *config,
+                                     ImageAnalyzerInnerConfig *uiConfig,
+                                     void **overlayData) {
+  if (engine_) {
+    return engine_->BuildNodeFunc(pixelMap, config, uiConfig, overlayData);
+  }
 }
-void ImageAnalyzerMgr::UpdateImage(
-    void** overlayData, void* pixelMap, void* config, ImageAnalyzerInnerConfig* uiConfig)
-{
-    if (engine_) {
-        return engine_->UpdateImage(overlayData, pixelMap, config, uiConfig);
-    }
+void ImageAnalyzerMgr::UpdateImage(void **overlayData, void *pixelMap,
+                                   void *config,
+                                   ImageAnalyzerInnerConfig *uiConfig) {
+  if (engine_) {
+    return engine_->UpdateImage(overlayData, pixelMap, config, uiConfig);
+  }
 }
-void ImageAnalyzerMgr::UpdateConfig(void** overlayData, void* config)
-{
-    if (engine_) {
-        return engine_->UpdateConfig(overlayData, config);
-    }
+void ImageAnalyzerMgr::UpdateConfig(void **overlayData, void *config) {
+  if (engine_) {
+    return engine_->UpdateConfig(overlayData, config);
+  }
 }
-void ImageAnalyzerMgr::UpdateInnerConfig(void** overlayData, ImageAnalyzerInnerConfig* config)
-{
-    if (engine_) {
-        return engine_->UpdateInnerConfig(overlayData, config);
-    }
+void ImageAnalyzerMgr::UpdateInnerConfig(void **overlayData,
+                                         ImageAnalyzerInnerConfig *config) {
+  if (engine_) {
+    return engine_->UpdateInnerConfig(overlayData, config);
+  }
 }
-void ImageAnalyzerMgr::Release(void** overlayData)
-{
-    if (engine_) {
-        return engine_->Release(overlayData);
-    }
+void ImageAnalyzerMgr::Release(void **overlayData) {
+  if (engine_) {
+    return engine_->Release(overlayData);
+  }
 }
-void ImageAnalyzerMgr::UpdatePressOverlay(void** overlayData, ImageAnalyzerInnerConfig* config)
-{
-    if (engine_) {
-        return engine_->UpdatePressOverlay(overlayData, config);
-    }
+void ImageAnalyzerMgr::UpdatePressOverlay(void **overlayData,
+                                          ImageAnalyzerInnerConfig *config) {
+  if (engine_) {
+    return engine_->UpdatePressOverlay(overlayData, config);
+  }
 }
-void ImageAnalyzerMgr::UpdateOverlayStatus(void** overlayData, ImageAnalyzerInnerConfig* config)
-{
-    if (engine_) {
-        return engine_->UpdateOverlayStatus(overlayData, config);
-    }
+void ImageAnalyzerMgr::UpdateOverlayStatus(void **overlayData,
+                                           ImageAnalyzerInnerConfig *config) {
+  if (engine_) {
+    return engine_->UpdateOverlayStatus(overlayData, config);
+  }
 }
 
-void ImageAnalyzerMgr::UpdateOverlayActiveStatus(void** overlayData, bool status)
-{
-    if (engine_) {
-        return engine_->UpdateOverlayActiveStatus(overlayData, status);
-    }
+void ImageAnalyzerMgr::UpdateOverlayActiveStatus(void **overlayData,
+                                                 bool status) {
+  if (engine_) {
+    return engine_->UpdateOverlayActiveStatus(overlayData, status);
+  }
 }
 
-void ImageAnalyzerMgr::UpdateAIButtonConfig(void** overlayData, AIButtonConfig* config)
-{
-    if (engine_) {
-        return engine_->UpdateAIButtonConfig(overlayData, config);
-    }
+void ImageAnalyzerMgr::UpdateAIButtonConfig(void **overlayData,
+                                            AIButtonConfig *config) {
+  if (engine_) {
+    return engine_->UpdateAIButtonConfig(overlayData, config);
+  }
 }
-}
+} // namespace OHOS::Ace

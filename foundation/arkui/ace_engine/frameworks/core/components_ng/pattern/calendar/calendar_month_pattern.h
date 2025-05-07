@@ -32,110 +32,88 @@
 namespace OHOS::Ace::NG {
 
 class CalendarMonthPattern : public Pattern {
-    DECLARE_ACE_TYPE(CalendarMonthPattern, Pattern);
+  DECLARE_ACE_TYPE(CalendarMonthPattern, Pattern);
 
 public:
-    CalendarMonthPattern() = default;
-    ~CalendarMonthPattern() override = default;
+  CalendarMonthPattern() = default;
+  ~CalendarMonthPattern() override = default;
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<CalendarPaintProperty>();
-    }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<CalendarPaintProperty>();
+  }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<CalendarEventHub>();
-    }
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<CalendarEventHub>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<CalendarLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<CalendarLayoutAlgorithm>();
+  }
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        return MakeRefPtr<CalendarPaintMethod>(obtainedMonth_, calendarDay_, isCalendarDialog_);
-    }
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    return MakeRefPtr<CalendarPaintMethod>(obtainedMonth_, calendarDay_,
+                                           isCalendarDialog_);
+  }
 
-    const ObtainedMonth& GetMonthData() const
-    {
-        return obtainedMonth_;
-    }
+  const ObtainedMonth &GetMonthData() const { return obtainedMonth_; }
 
-    void SetMonthData(const ObtainedMonth& obtainedMonth, MonthState monthState)
-    {
-        obtainedMonth_ = obtainedMonth;
-        monthState_ = monthState;
-    }
+  void SetMonthData(const ObtainedMonth &obtainedMonth, MonthState monthState) {
+    obtainedMonth_ = obtainedMonth;
+    monthState_ = monthState;
+  }
 
-    const CalendarDay& GetCalendarDay() const
-    {
-        return calendarDay_;
-    }
+  const CalendarDay &GetCalendarDay() const { return calendarDay_; }
 
-    void SetCalendarDay(const CalendarDay& calendarDay)
-    {
-        calendarDay_ = calendarDay;
-        if (monthState_ == MonthState::CUR_MONTH && !obtainedMonth_.days.empty()) {
-            for (auto& day : obtainedMonth_.days) {
-                if (day.month.year == calendarDay.month.year && day.month.month == calendarDay.month.month &&
-                    day.day == calendarDay.day) {
-                    day.focused = true;
-                }
-            }
+  void SetCalendarDay(const CalendarDay &calendarDay) {
+    calendarDay_ = calendarDay;
+    if (monthState_ == MonthState::CUR_MONTH && !obtainedMonth_.days.empty()) {
+      for (auto &day : obtainedMonth_.days) {
+        if (day.month.year == calendarDay.month.year &&
+            day.month.month == calendarDay.month.month &&
+            day.day == calendarDay.day) {
+          day.focused = true;
         }
+      }
     }
+  }
 
-    bool IsCalendarDialog() const
-    {
-        return isCalendarDialog_;
-    }
+  bool IsCalendarDialog() const { return isCalendarDialog_; }
 
-    void SetCalendarDialogFlag(bool isCalendarDialog)
-    {
-        isCalendarDialog_ = isCalendarDialog;
-    }
+  void SetCalendarDialogFlag(bool isCalendarDialog) {
+    isCalendarDialog_ = isCalendarDialog;
+  }
 
-    void SetHoverState(bool state)
-    {
-        hoverState_ = state;
-    }
+  void SetHoverState(bool state) { hoverState_ = state; }
 
-    bool GetHoverState() const
-    {
-        return hoverState_;
-    }
+  bool GetHoverState() const { return hoverState_; }
 
-    void UpdateColRowSpace()
-    {
-        SetColRowSpace();
-    }
+  void UpdateColRowSpace() { SetColRowSpace(); }
 
 private:
-    void OnAttachToFrameNode() override;
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
-    void OnModifyDone() override;
-    void OnClick(Offset& localLocation, const ObtainedMonth& obtainedMonth);
-    void OnTouchEvent(const Offset& localLocation, bool isPressed);
-    void OnHoverEvent(const Offset& localLocation, bool state);
-    void InitClickEvent();
-    void InitTouchEvent();
-    void InitHoverEvent();
-    void SetColRowSpace();
-    int32_t JudgeArea(const Offset& offset);
-    Dimension GetDaySize(const RefPtr<CalendarTheme>& theme);
-    bool isCalendarDialog_ = false;
-    bool hoverState_ = false;
+  void OnAttachToFrameNode() override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
+  void OnModifyDone() override;
+  void OnClick(Offset &localLocation, const ObtainedMonth &obtainedMonth);
+  void OnTouchEvent(const Offset &localLocation, bool isPressed);
+  void OnHoverEvent(const Offset &localLocation, bool state);
+  void InitClickEvent();
+  void InitTouchEvent();
+  void InitHoverEvent();
+  void SetColRowSpace();
+  int32_t JudgeArea(const Offset &offset);
+  Dimension GetDaySize(const RefPtr<CalendarTheme> &theme);
+  bool isCalendarDialog_ = false;
+  bool hoverState_ = false;
 
-    CalendarDay calendarDay_;
-    ObtainedMonth obtainedMonth_;
-    MonthState monthState_ = MonthState::CUR_MONTH;
-    RefPtr<ClickEvent> clickListener_;
-    RefPtr<TouchEventImpl> touchListener_;
-    RefPtr<InputEvent> hoverListener_;
+  CalendarDay calendarDay_;
+  ObtainedMonth obtainedMonth_;
+  MonthState monthState_ = MonthState::CUR_MONTH;
+  RefPtr<ClickEvent> clickListener_;
+  RefPtr<TouchEventImpl> touchListener_;
+  RefPtr<InputEvent> hoverListener_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(CalendarMonthPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(CalendarMonthPattern);
 };
 } // namespace OHOS::Ace::NG
 

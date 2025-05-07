@@ -26,42 +26,50 @@
 #include "matrix_test.h"
 #include "path_effect_test.h"
 #include "path_test.h"
+#include "pen_test.h"
 #include "shader_test.h"
 #include "shadow_test.h"
-#include "pen_test.h"
 
 using namespace OHOS;
 using namespace Rosen;
 using namespace Drawing;
 using namespace std;
 
-using TestFunc = std::function<void(Canvas&, uint32_t, uint32_t)>;
+using TestFunc = std::function<void(Canvas &, uint32_t, uint32_t)>;
 
-static void TestHello()
-{
-    std::cout << "Drawing module test start.\n";
-    std::cout << "If you want to get more information, \n";
-    std::cout << "please type 'hilog | grep Drawing' in another hdc shell window\n";
-    std::cout << "-------------------------------------------------------\n";
+static void TestHello() {
+  std::cout << "Drawing module test start.\n";
+  std::cout << "If you want to get more information, \n";
+  std::cout
+      << "please type 'hilog | grep Drawing' in another hdc shell window\n";
+  std::cout << "-------------------------------------------------------\n";
 }
 
-int main()
-{
-    TestHello();
-    std::map<string, std::vector<TestFunc>> testFuncMap;
+int main() {
+  TestHello();
+  std::map<string, std::vector<TestFunc>> testFuncMap;
 
-    testFuncMap.insert(pair<string, std::vector<TestFunc>>("BitmapTest", BitmapTest::GetInstance().BitmapTestCase()));
-    testFuncMap.insert(pair<string, std::vector<TestFunc>>("CameraTest", CameraTest::GetInstance().CameraTestCase()));
-    testFuncMap.insert(pair<string, std::vector<TestFunc>>("FilterTest", FilterTest::GetInstance().FilterTestCase()));
-    testFuncMap.insert(pair<string, std::vector<TestFunc>>("ImageTest", ImageTest::GetInstance().ImageTestCase()));
-    testFuncMap.insert(pair<string, std::vector<TestFunc>>("MatrixTest", MatrixTest::GetInstance().MatrixTestCase()));
-    testFuncMap.insert(pair<string, std::vector<TestFunc>>("PathTest", PathTest::GetInstance().PathTestCase()));
-    testFuncMap.insert(pair<string, std::vector<TestFunc>>("ShaderTest", ShaderTest::GetInstance().ShaderTestCase()));
-    testFuncMap.insert(pair<string, std::vector<TestFunc>>("ShadowTest", ShadowTest::GetInstance().ShadowTestCase()));
-    testFuncMap.insert(pair<string, std::vector<TestFunc>>("PenTest", PenTest::GetInstance().PenTestCase()));
+  testFuncMap.insert(pair<string, std::vector<TestFunc>>(
+      "BitmapTest", BitmapTest::GetInstance().BitmapTestCase()));
+  testFuncMap.insert(pair<string, std::vector<TestFunc>>(
+      "CameraTest", CameraTest::GetInstance().CameraTestCase()));
+  testFuncMap.insert(pair<string, std::vector<TestFunc>>(
+      "FilterTest", FilterTest::GetInstance().FilterTestCase()));
+  testFuncMap.insert(pair<string, std::vector<TestFunc>>(
+      "ImageTest", ImageTest::GetInstance().ImageTestCase()));
+  testFuncMap.insert(pair<string, std::vector<TestFunc>>(
+      "MatrixTest", MatrixTest::GetInstance().MatrixTestCase()));
+  testFuncMap.insert(pair<string, std::vector<TestFunc>>(
+      "PathTest", PathTest::GetInstance().PathTestCase()));
+  testFuncMap.insert(pair<string, std::vector<TestFunc>>(
+      "ShaderTest", ShaderTest::GetInstance().ShaderTestCase()));
+  testFuncMap.insert(pair<string, std::vector<TestFunc>>(
+      "ShadowTest", ShadowTest::GetInstance().ShadowTestCase()));
+  testFuncMap.insert(pair<string, std::vector<TestFunc>>(
+      "PenTest", PenTest::GetInstance().PenTestCase()));
 
-    DrawingSample m;
-    m.SetDraw(testFuncMap).Run();
-    std::cout << "Drawing module test end.\n";
-    return 0;
+  DrawingSample m;
+  m.SetDraw(testFuncMap).Run();
+  std::cout << "Drawing module test end.\n";
+  return 0;
 }

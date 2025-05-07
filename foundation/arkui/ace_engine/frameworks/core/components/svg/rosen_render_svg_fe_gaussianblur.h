@@ -21,14 +21,17 @@
 
 namespace OHOS::Ace {
 
-class RosenRenderSvgFeGaussianBlur : public RenderSvgFeGaussianBlur, RosenRenderSvgFe {
-    DECLARE_ACE_TYPE(RosenRenderSvgFeGaussianBlur, RenderSvgFeGaussianBlur, RosenRenderSvgFe);
+class RosenRenderSvgFeGaussianBlur : public RenderSvgFeGaussianBlur,
+                                     RosenRenderSvgFe {
+  DECLARE_ACE_TYPE(RosenRenderSvgFeGaussianBlur, RenderSvgFeGaussianBlur,
+                   RosenRenderSvgFe);
 
 public:
 #ifndef USE_ROSEN_DRAWING
-    void OnAsImageFilter(sk_sp<SkImageFilter>& imageFilter) const override;
+  void OnAsImageFilter(sk_sp<SkImageFilter> &imageFilter) const override;
 #else
-    void OnAsImageFilter(std::shared_ptr<RSImageFilter>& imageFilter) const override;
+  void
+  OnAsImageFilter(std::shared_ptr<RSImageFilter> &imageFilter) const override;
 #endif
 };
 

@@ -19,13 +19,13 @@
 #include <memory>
 #include <vector>
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkShader.h"
 #include "include/core/SkColorFilter.h"
+#include "include/core/SkColorSpace.h"
 #include "include/core/SkImageFilter.h"
 #include "include/core/SkMaskFilter.h"
+#include "include/core/SkPaint.h"
 #include "include/core/SkPathEffect.h"
+#include "include/core/SkShader.h"
 #include "src/core/SkPaintDefaults.h"
 
 #include "draw/paint.h"
@@ -37,22 +37,24 @@ const int MAX_PAINTS_NUMBER = 2;
 
 class SkiaPaint {
 public:
-    SkiaPaint() noexcept;
-    ~SkiaPaint();
+  SkiaPaint() noexcept;
+  ~SkiaPaint();
 
-    static void BrushToSkPaint(const Brush& brush, SkPaint& paint);
-    static void PenToSkPaint(const Pen& pen, SkPaint& paint);
-    static void PaintToSkPaint(const Paint& paint, SkPaint& skPaint);
+  static void BrushToSkPaint(const Brush &brush, SkPaint &paint);
+  static void PenToSkPaint(const Pen &pen, SkPaint &paint);
+  static void PaintToSkPaint(const Paint &paint, SkPaint &skPaint);
 
-    static bool GetFillPath(const Pen& pen, const Path& src, Path& dst, const Rect* rect, const Matrix& matrix);
-    static bool CanComputeFastBounds(const Brush& brush);
-    static const Rect& ComputeFastBounds(const Brush& brush, const Rect& orig, Rect* storage);
+  static bool GetFillPath(const Pen &pen, const Path &src, Path &dst,
+                          const Rect *rect, const Matrix &matrix);
+  static bool CanComputeFastBounds(const Brush &brush);
+  static const Rect &ComputeFastBounds(const Brush &brush, const Rect &orig,
+                                       Rect *storage);
 
-    static bool AsBlendMode(const Brush& brush);
+  static bool AsBlendMode(const Brush &brush);
 
 private:
-    static void ApplyFilter(SkPaint& paint, const Filter& filter);
-    static void ApplyStrokeParam(const Paint& paint, SkPaint& skPaint);
+  static void ApplyFilter(SkPaint &paint, const Filter &filter);
+  static void ApplyStrokeParam(const Paint &paint, SkPaint &skPaint);
 };
 } // namespace Drawing
 } // namespace Rosen

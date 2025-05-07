@@ -30,16 +30,22 @@
 namespace OHOS::Ace::NG {
 class ImagePainterUtils {
 public:
-    static constexpr uint8_t RADIUS_POINTS_SIZE = 4;
+  static constexpr uint8_t RADIUS_POINTS_SIZE = 4;
 #ifndef USE_ROSEN_DRAWING
-    static std::unique_ptr<SkVector[]> ToSkRadius(const BorderRadiusArray& radiusXY);
-    static void ClipRRect(RSCanvas& canvas, const RSRect& dstRect, const BorderRadiusArray& radiusXY);
+  static std::unique_ptr<SkVector[]>
+  ToSkRadius(const BorderRadiusArray &radiusXY);
+  static void ClipRRect(RSCanvas &canvas, const RSRect &dstRect,
+                        const BorderRadiusArray &radiusXY);
 
-    static void AddFilter(SkPaint& paint, SkSamplingOptions& options, const ImagePaintConfig& config);
+  static void AddFilter(SkPaint &paint, SkSamplingOptions &options,
+                        const ImagePaintConfig &config);
 #else
-    static std::unique_ptr<RSPoint[]> ToRSRadius(const BorderRadiusArray& radiusXY);
-    static void ClipRRect(RSCanvas& canvas, const RSRect& dstRect, const BorderRadiusArray& radiusXY);
-    static void AddFilter(RSBrush& brush, RSSamplingOptions& options, const ImagePaintConfig& config);
+  static std::unique_ptr<RSPoint[]>
+  ToRSRadius(const BorderRadiusArray &radiusXY);
+  static void ClipRRect(RSCanvas &canvas, const RSRect &dstRect,
+                        const BorderRadiusArray &radiusXY);
+  static void AddFilter(RSBrush &brush, RSSamplingOptions &options,
+                        const ImagePaintConfig &config);
 #endif
 };
 } // namespace OHOS::Ace::NG

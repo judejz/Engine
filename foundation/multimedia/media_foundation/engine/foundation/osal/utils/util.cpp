@@ -17,29 +17,24 @@
 #include <climits>
 
 #ifdef WIN32
-#include <windows.h>
 #include <io.h>
+#include <windows.h>
 
-void usleep(__int64 usec)
-{
-    HANDLE timer = CreateWaitableTimer(nullptr, TRUE, nullptr);
-    // set interval to 100 nanosecond, using relative time
-    LARGE_INTEGER dueTime;
-    dueTime.QuadPart = -(10 * usec); // 10
-    SetWaitableTimer(timer, &dueTime, 0, nullptr, nullptr, 0);
-    WaitForSingleObject(timer, INFINITE);
-    CloseHandle(timer);
+void usleep(__int64 usec) {
+  HANDLE timer = CreateWaitableTimer(nullptr, TRUE, nullptr);
+  // set interval to 100 nanosecond, using relative time
+  LARGE_INTEGER dueTime;
+  dueTime.QuadPart = -(10 * usec); // 10
+  SetWaitableTimer(timer, &dueTime, 0, nullptr, nullptr, 0);
+  WaitForSingleObject(timer, INFINITE);
+  CloseHandle(timer);
 }
 
-char *realpath(const char *__restrict name, char *__restrict resolved)
-{
-    return _fullpath(resolved, name, PATH_MAX);
+char *realpath(const char *__restrict name, char *__restrict resolved) {
+  return _fullpath(resolved, name, PATH_MAX);
 }
 
-int access(const char *name, int type)
-{
-    return _access(name, type);
-}
+int access(const char *name, int type) { return _access(name, type); }
 #else
 #include <unistd.h>
 #endif
@@ -47,26 +42,24 @@ int access(const char *name, int type)
 namespace OHOS {
 namespace Media {
 namespace OSAL {
-void SleepFor(unsigned ms)
-{
-    constexpr int factor = 1000;
-    usleep(ms * factor);
+void SleepFor(unsigned ms) {
+  constexpr int factor = 1000;
+  usleep(ms * factor);
 }
 
-bool ConvertFullPath(const std::string& partialPath, std::string& fullPath)
-{
-    if (partialPath.empty() || partialPath.length() >= PATH_MAX) {
-        return false;
-    }
-    char tmpPath[PATH_MAX] = {0};
-    if (realpath(partialPath.c_str(), tmpPath) == nullptr) {
-        return false;
-    }
-    if (access(tmpPath, F_OK) || access(tmpPath, R_OK)) {
-        return false;
-    }
-    fullPath = tmpPath;
-    return true;
+bool ConvertFullPath(const std::string &partialPath, std::string &fullPath) {
+  if (partialPath.empty() || partialPath.length() >= PATH_MAX) {
+    return false;
+  }
+  char tmpPath[PATH_MAX] = {0};
+  if (realpath(partialPath.c_str(), tmpPath) == nullptr) {
+    return false;
+  }
+  if (access(tmpPath, F_OK) || access(tmpPath, R_OK)) {
+    return false;
+  }
+  fullPath = tmpPath;
+  return true;
 }
 } // namespace OSAL
 } // namespace Media

@@ -23,21 +23,21 @@
 #include "core/interfaces/arkoala/arkoala_api.h"
 
 struct ArkUI_NodeEvent {
-    int32_t category;
-    int32_t kind;
-    int32_t targetId;
-    ArkUI_NodeHandle node;
-    void* userData;
-    void* origin;
-    int32_t eventId;
+  int32_t category;
+  int32_t kind;
+  int32_t targetId;
+  ArkUI_NodeHandle node;
+  void *userData;
+  void *origin;
+  int32_t eventId;
 };
 
 enum NodeEventCategory {
-    NODE_EVENT_CATEGORY_UNKOWN = -1,
-    NODE_EVENT_CATEGORY_INPUT_EVENT,
-    NODE_EVENT_CATEGORY_COMPONENT_EVENT,
-    NODE_EVENT_CATEGORY_STRING_ASYNC_EVENT,
-    NODE_EVENT_CATEGORY_MIXED_EVENT,
+  NODE_EVENT_CATEGORY_UNKOWN = -1,
+  NODE_EVENT_CATEGORY_INPUT_EVENT,
+  NODE_EVENT_CATEGORY_COMPONENT_EVENT,
+  NODE_EVENT_CATEGORY_STRING_ASYNC_EVENT,
+  NODE_EVENT_CATEGORY_MIXED_EVENT,
 };
 
 namespace OHOS::Ace::NodeModel {
@@ -47,17 +47,18 @@ ArkUI_Int32 ConvertToNodeEventType(ArkUIEventSubKind type);
 bool IsStringEvent(ArkUI_Int32 type);
 bool IsTouchEvent(ArkUI_Int32 type);
 
-bool ConvertEvent(ArkUINodeEvent* origin, ArkUI_NodeEvent* event);
+bool ConvertEvent(ArkUINodeEvent *origin, ArkUI_NodeEvent *event);
 
-void HandleInnerEvent(ArkUINodeEvent* innerEvent);
+void HandleInnerEvent(ArkUINodeEvent *innerEvent);
 int32_t ConvertToCTouchActionType(int32_t originActionType);
 int32_t ConvertToCInputEventToolType(int32_t originSourceType);
 
-bool ConvertEvent(ArkUINodeEvent* origin, ArkUI_CompatibleNodeEvent* event);
-bool ConvertEventResult(ArkUI_CompatibleNodeEvent* event, ArkUINodeEvent* origin);
+bool ConvertEvent(ArkUINodeEvent *origin, ArkUI_CompatibleNodeEvent *event);
+bool ConvertEventResult(ArkUI_CompatibleNodeEvent *event,
+                        ArkUINodeEvent *origin);
 
 int32_t ConvertToCMouseActionType(int32_t originActionType);
 int32_t ConvertToCMouseEventButtonType(int32_t originButtonType);
 
-}; // namespace OHOS::Ace::NodeModel
+};     // namespace OHOS::Ace::NodeModel
 #endif // ARKUI_NATIVE_NODE_EVENT_CONVERTER_H

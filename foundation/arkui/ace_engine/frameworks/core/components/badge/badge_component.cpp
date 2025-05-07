@@ -20,179 +20,146 @@
 
 namespace OHOS::Ace {
 
-BadgeComponent::BadgeComponent() : SoleChildComponent()
-{
-    if (!declaration_) {
-        declaration_ = AceType::MakeRefPtr<BadgeDeclaration>();
-        declaration_->Init();
-    }
+BadgeComponent::BadgeComponent() : SoleChildComponent() {
+  if (!declaration_) {
+    declaration_ = AceType::MakeRefPtr<BadgeDeclaration>();
+    declaration_->Init();
+  }
 }
 
-RefPtr<RenderNode> BadgeComponent::CreateRenderNode()
-{
-    return RenderBadge::Create();
+RefPtr<RenderNode> BadgeComponent::CreateRenderNode() {
+  return RenderBadge::Create();
 }
 
-RefPtr<Element> BadgeComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<BadgeElement>();
+RefPtr<Element> BadgeComponent::CreateElement() {
+  return AceType::MakeRefPtr<BadgeElement>();
 }
 
-const Color& BadgeComponent::GetBadgeColor() const
-{
-    return declaration_->GetBadgeColor();
+const Color &BadgeComponent::GetBadgeColor() const {
+  return declaration_->GetBadgeColor();
 }
 
-const Color& BadgeComponent::GetBadgeTextColor() const
-{
-    return declaration_->GetBadgeTextColor();
+const Color &BadgeComponent::GetBadgeTextColor() const {
+  return declaration_->GetBadgeTextColor();
 }
 
-const Dimension& BadgeComponent::GetBadgeFontSize() const
-{
-    return declaration_->GetBadgeFontSize();
+const Dimension &BadgeComponent::GetBadgeFontSize() const {
+  return declaration_->GetBadgeFontSize();
 }
 
-const EventMarker& BadgeComponent::GetClickEvent() const
-{
-    return declaration_->GetClickEvent();
+const EventMarker &BadgeComponent::GetClickEvent() const {
+  return declaration_->GetClickEvent();
 }
 
-BadgePosition BadgeComponent::GetBadgePosition() const
-{
-    return declaration_->GetBadgePosition();
+BadgePosition BadgeComponent::GetBadgePosition() const {
+  return declaration_->GetBadgePosition();
 }
 
-const Dimension& BadgeComponent::GetBadgePositionX() const
-{
-    return declaration_->GetBadgePositionX();
+const Dimension &BadgeComponent::GetBadgePositionX() const {
+  return declaration_->GetBadgePositionX();
 }
 
-const Dimension& BadgeComponent::GetBadgePositionY() const
-{
-    return declaration_->GetBadgePositionY();
+const Dimension &BadgeComponent::GetBadgePositionY() const {
+  return declaration_->GetBadgePositionY();
 }
 
-bool BadgeComponent::IsPositionXy() const
-{
-    return declaration_->IsPositionXy();
+bool BadgeComponent::IsPositionXy() const {
+  return declaration_->IsPositionXy();
 }
 
-const Edge& BadgeComponent::GetPadding() const
-{
-    return declaration_->GetPadding();
+const Edge &BadgeComponent::GetPadding() const {
+  return declaration_->GetPadding();
 }
 
-const Dimension& BadgeComponent::GetBadgeCircleSize() const
-{
-    return declaration_->GetBadgeCircleSize();
+const Dimension &BadgeComponent::GetBadgeCircleSize() const {
+  return declaration_->GetBadgeCircleSize();
 }
 
-const std::optional<std::string>& BadgeComponent::GetBadgeLabel() const
-{
-    return declaration_->GetBadgeLabel();
+const std::optional<std::string> &BadgeComponent::GetBadgeLabel() const {
+  return declaration_->GetBadgeLabel();
 }
 
-void BadgeComponent::SetPadding(const Edge& padding)
-{
-    declaration_->SetPadding(padding);
+void BadgeComponent::SetPadding(const Edge &padding) {
+  declaration_->SetPadding(padding);
 }
 
-int64_t BadgeComponent::GetMessageCount() const
-{
-    return declaration_->GetMessageCount();
+int64_t BadgeComponent::GetMessageCount() const {
+  return declaration_->GetMessageCount();
 }
 
-bool BadgeComponent::IsShowMessage() const
-{
-    return declaration_->IsShowMessage();
+bool BadgeComponent::IsShowMessage() const {
+  return declaration_->IsShowMessage();
 }
 
-int64_t BadgeComponent::GetMaxCount() const
-{
-    return declaration_->GetMaxCount();
+int64_t BadgeComponent::GetMaxCount() const {
+  return declaration_->GetMaxCount();
 }
 
-bool BadgeComponent::IsBadgeCircleSizeDefined() const
-{
-    return declaration_->IsBadgeCircleSizeDefined();
+bool BadgeComponent::IsBadgeCircleSizeDefined() const {
+  return declaration_->IsBadgeCircleSizeDefined();
 }
 
-void BadgeComponent::SetBadgeCircleSizeDefined(bool badgeCircleSizeDefined)
-{
-    declaration_->SetBadgeCircleSizeDefined(badgeCircleSizeDefined);
+void BadgeComponent::SetBadgeCircleSizeDefined(bool badgeCircleSizeDefined) {
+  declaration_->SetBadgeCircleSizeDefined(badgeCircleSizeDefined);
 }
 
-void BadgeComponent::SetMaxCount(int64_t maxCount)
-{
-    declaration_->SetMaxCount(maxCount);
+void BadgeComponent::SetMaxCount(int64_t maxCount) {
+  declaration_->SetMaxCount(maxCount);
 }
 
-void BadgeComponent::SetShowMessage(bool showMessage)
-{
-    declaration_->SetShowMessage(showMessage);
+void BadgeComponent::SetShowMessage(bool showMessage) {
+  declaration_->SetShowMessage(showMessage);
 }
 
-void BadgeComponent::SetMessageCount(int64_t messageCount)
-{
-    declaration_->SetMessageCount(messageCount);
+void BadgeComponent::SetMessageCount(int64_t messageCount) {
+  declaration_->SetMessageCount(messageCount);
 }
 
-void BadgeComponent::SetBadgePosition(BadgePosition badgePostion)
-{
-    declaration_->SetBadgePosition(badgePostion);
+void BadgeComponent::SetBadgePosition(BadgePosition badgePostion) {
+  declaration_->SetBadgePosition(badgePostion);
 }
 
-void BadgeComponent::SetBadgePositionX(const Dimension& badgePostionX)
-{
-    declaration_->SetBadgePositionX(badgePostionX);
+void BadgeComponent::SetBadgePositionX(const Dimension &badgePostionX) {
+  declaration_->SetBadgePositionX(badgePostionX);
 }
 
-void BadgeComponent::SetBadgePositionY(const Dimension& badgePostionY)
-{
-    declaration_->SetBadgePositionY(badgePostionY);
+void BadgeComponent::SetBadgePositionY(const Dimension &badgePostionY) {
+  declaration_->SetBadgePositionY(badgePostionY);
 }
 
-void BadgeComponent::SetIsPositionXy(bool isPositionXy)
-{
-    declaration_->SetIsPositionXy(isPositionXy);
+void BadgeComponent::SetIsPositionXy(bool isPositionXy) {
+  declaration_->SetIsPositionXy(isPositionXy);
 }
 
-void BadgeComponent::SetBadgeTextColor(const Color& badgeTextColor)
-{
-    declaration_->SetBadgeTextColor(badgeTextColor);
+void BadgeComponent::SetBadgeTextColor(const Color &badgeTextColor) {
+  declaration_->SetBadgeTextColor(badgeTextColor);
 }
 
-void BadgeComponent::SetBadgeFontSize(const Dimension& badgeFontSize)
-{
-    declaration_->SetBadgeFontSize(badgeFontSize);
+void BadgeComponent::SetBadgeFontSize(const Dimension &badgeFontSize) {
+  declaration_->SetBadgeFontSize(badgeFontSize);
 }
 
-void BadgeComponent::SetBadgeColor(const Color& color)
-{
-    declaration_->SetBadgeColor(color);
+void BadgeComponent::SetBadgeColor(const Color &color) {
+  declaration_->SetBadgeColor(color);
 }
 
-void BadgeComponent::SetClickEvent(const EventMarker& event)
-{
-    declaration_->SetClickEvent(event);
+void BadgeComponent::SetClickEvent(const EventMarker &event) {
+  declaration_->SetClickEvent(event);
 }
 
-void BadgeComponent::SetBadgeCircleSize(const Dimension& badgeCircleSize)
-{
-    declaration_->SetBadgeCircleSize(badgeCircleSize);
+void BadgeComponent::SetBadgeCircleSize(const Dimension &badgeCircleSize) {
+  declaration_->SetBadgeCircleSize(badgeCircleSize);
 }
 
-void BadgeComponent::SetBadgeLabel(const std::string& badgeLabel)
-{
-    declaration_->SetBadgeLabel(badgeLabel);
+void BadgeComponent::SetBadgeLabel(const std::string &badgeLabel) {
+  declaration_->SetBadgeLabel(badgeLabel);
 }
 
-void BadgeComponent::SetDeclaration(const RefPtr<BadgeDeclaration>& declaration)
-{
-    if (declaration) {
-        declaration_ = declaration;
-    }
+void BadgeComponent::SetDeclaration(
+    const RefPtr<BadgeDeclaration> &declaration) {
+  if (declaration) {
+    declaration_ = declaration;
+  }
 }
 
 } // namespace OHOS::Ace

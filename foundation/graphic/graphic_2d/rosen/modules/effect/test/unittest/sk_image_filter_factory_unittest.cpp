@@ -28,12 +28,11 @@ namespace Rosen {
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageFilterFactoryUnittest, BlurTest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest BlurTest001 start";
-    // 0.5 blur radius for test
-    auto filter = Rosen::SKImageFilterFactory::Blur(0.5);
-    EXPECT_TRUE(filter != nullptr);
+HWTEST_F(SKImageFilterFactoryUnittest, BlurTest001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest BlurTest001 start";
+  // 0.5 blur radius for test
+  auto filter = Rosen::SKImageFilterFactory::Blur(0.5);
+  EXPECT_TRUE(filter != nullptr);
 }
 
 /**
@@ -43,12 +42,11 @@ HWTEST_F(SKImageFilterFactoryUnittest, BlurTest001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageFilterFactoryUnittest, BlurTest002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest BlurTest002 start";
-    // 0 blur radius for test
-    auto filter = Rosen::SKImageFilterFactory::Blur(0);
-    EXPECT_TRUE(filter == nullptr);
+HWTEST_F(SKImageFilterFactoryUnittest, BlurTest002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest BlurTest002 start";
+  // 0 blur radius for test
+  auto filter = Rosen::SKImageFilterFactory::Blur(0);
+  EXPECT_TRUE(filter == nullptr);
 }
 
 /**
@@ -58,12 +56,11 @@ HWTEST_F(SKImageFilterFactoryUnittest, BlurTest002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageFilterFactoryUnittest, BlurTest003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest BlurTest003 start";
-    // 0.5 blur radius for test
-    auto filter = Rosen::SKImageFilterFactory::Blur(0.5, TileMode::CLAMP);
-    EXPECT_TRUE(filter != nullptr);
+HWTEST_F(SKImageFilterFactoryUnittest, BlurTest003, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest BlurTest003 start";
+  // 0.5 blur radius for test
+  auto filter = Rosen::SKImageFilterFactory::Blur(0.5, TileMode::CLAMP);
+  EXPECT_TRUE(filter != nullptr);
 }
 
 /**
@@ -73,12 +70,11 @@ HWTEST_F(SKImageFilterFactoryUnittest, BlurTest003, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageFilterFactoryUnittest, BlurTest004, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest BlurTest004 start";
-    // 0.5 blur radius for test
-    auto filter = Rosen::SKImageFilterFactory::Blur(0.5, TileMode::REPEAT);
-    EXPECT_TRUE(filter != nullptr);
+HWTEST_F(SKImageFilterFactoryUnittest, BlurTest004, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest BlurTest004 start";
+  // 0.5 blur radius for test
+  auto filter = Rosen::SKImageFilterFactory::Blur(0.5, TileMode::REPEAT);
+  EXPECT_TRUE(filter != nullptr);
 }
 
 /**
@@ -88,12 +84,11 @@ HWTEST_F(SKImageFilterFactoryUnittest, BlurTest004, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageFilterFactoryUnittest, BlurTest005, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest BlurTest005 start";
-    // 0.5 blur radius for test
-    auto filter = Rosen::SKImageFilterFactory::Blur(0.5, TileMode::MIRROR);
-    EXPECT_TRUE(filter != nullptr);
+HWTEST_F(SKImageFilterFactoryUnittest, BlurTest005, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest BlurTest005 start";
+  // 0.5 blur radius for test
+  auto filter = Rosen::SKImageFilterFactory::Blur(0.5, TileMode::MIRROR);
+  EXPECT_TRUE(filter != nullptr);
 }
 
 /**
@@ -103,12 +98,11 @@ HWTEST_F(SKImageFilterFactoryUnittest, BlurTest005, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageFilterFactoryUnittest, BrightnessTest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest BrightnessTest001 start";
-    // 0.5 brightness for test
-    auto filter = Rosen::SKImageFilterFactory::Brightness(0.5);
-    EXPECT_TRUE(filter != nullptr);
+HWTEST_F(SKImageFilterFactoryUnittest, BrightnessTest001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest BrightnessTest001 start";
+  // 0.5 brightness for test
+  auto filter = Rosen::SKImageFilterFactory::Brightness(0.5);
+  EXPECT_TRUE(filter != nullptr);
 }
 
 /**
@@ -118,12 +112,11 @@ HWTEST_F(SKImageFilterFactoryUnittest, BrightnessTest001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageFilterFactoryUnittest, BrightnessTest002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest BrightnessTest002 start";
-    // -1 brightness for test
-    auto filter = Rosen::SKImageFilterFactory::Brightness(-1);
-    EXPECT_TRUE(filter != nullptr);
+HWTEST_F(SKImageFilterFactoryUnittest, BrightnessTest002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest BrightnessTest002 start";
+  // -1 brightness for test
+  auto filter = Rosen::SKImageFilterFactory::Brightness(-1);
+  EXPECT_TRUE(filter != nullptr);
 }
 
 /**
@@ -133,11 +126,10 @@ HWTEST_F(SKImageFilterFactoryUnittest, BrightnessTest002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageFilterFactoryUnittest, GrayscaleTest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest GrayscaleTest001 start";
-    auto filter = Rosen::SKImageFilterFactory::Grayscale();
-    EXPECT_TRUE(filter != nullptr);
+HWTEST_F(SKImageFilterFactoryUnittest, GrayscaleTest001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest GrayscaleTest001 start";
+  auto filter = Rosen::SKImageFilterFactory::Grayscale();
+  EXPECT_TRUE(filter != nullptr);
 }
 
 /**
@@ -147,11 +139,10 @@ HWTEST_F(SKImageFilterFactoryUnittest, GrayscaleTest001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageFilterFactoryUnittest, InvertTest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest InvertTest001 start";
-    auto filter = Rosen::SKImageFilterFactory::Invert();
-    EXPECT_TRUE(filter != nullptr);
+HWTEST_F(SKImageFilterFactoryUnittest, InvertTest001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest InvertTest001 start";
+  auto filter = Rosen::SKImageFilterFactory::Invert();
+  EXPECT_TRUE(filter != nullptr);
 }
 
 /**
@@ -161,12 +152,13 @@ HWTEST_F(SKImageFilterFactoryUnittest, InvertTest001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest ApplyColorMatrixTest001 start";
-    struct PixelColorMatrix matrix;
-    auto filter = Rosen::SKImageFilterFactory::ApplyColorMatrix(matrix);
-    EXPECT_TRUE(filter != nullptr);
+HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest001,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "SKImageFilterFactoryUnittest ApplyColorMatrixTest001 start";
+  struct PixelColorMatrix matrix;
+  auto filter = Rosen::SKImageFilterFactory::ApplyColorMatrix(matrix);
+  EXPECT_TRUE(filter != nullptr);
 }
 
 /**
@@ -176,24 +168,22 @@ HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest ApplyColorMatrixTest002 start";
-    struct PixelColorMatrix colorMatrix;
-    // grayscale matrix
-    // [0.2126, 0.7152, 0.0722, 0, 0, 0.2126, 0.7152, 0.0722, 0, 0, 0.2126, 0.7152, 0.0722, 0, 0, 0, 0, 0, 1, 0]
-    // for test
-    float matrix[colorMatrix.MATRIX_SIZE] = {
-        0.2126, 0.7152, 0.0722, 0, 0,
-        0.2126, 0.7152, 0.0722, 0, 0,
-        0.2126, 0.7152, 0.0722, 0, 0,
-        0, 0, 0, 1, 0
-    };
-    for (int i = 0; i < colorMatrix.MATRIX_SIZE; ++i) {
-        colorMatrix.val[i] = matrix[i];
-    }
-    auto filter = Rosen::SKImageFilterFactory::ApplyColorMatrix(colorMatrix);
-    EXPECT_TRUE(filter != nullptr);
+HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest002,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "SKImageFilterFactoryUnittest ApplyColorMatrixTest002 start";
+  struct PixelColorMatrix colorMatrix;
+  // grayscale matrix
+  // [0.2126, 0.7152, 0.0722, 0, 0, 0.2126, 0.7152, 0.0722, 0, 0, 0.2126,
+  // 0.7152, 0.0722, 0, 0, 0, 0, 0, 1, 0] for test
+  float matrix[colorMatrix.MATRIX_SIZE] = {
+      0.2126, 0.7152, 0.0722, 0, 0, 0.2126, 0.7152, 0.0722, 0, 0,
+      0.2126, 0.7152, 0.0722, 0, 0, 0,      0,      0,      1, 0};
+  for (int i = 0; i < colorMatrix.MATRIX_SIZE; ++i) {
+    colorMatrix.val[i] = matrix[i];
+  }
+  auto filter = Rosen::SKImageFilterFactory::ApplyColorMatrix(colorMatrix);
+  EXPECT_TRUE(filter != nullptr);
 }
 
 /**
@@ -203,24 +193,22 @@ HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest ApplyColorMatrixTest003 start";
-    // 0.5 for test
-    float degree = 0.5;
-    struct PixelColorMatrix colorMatrix;
-    // brightness matrix for test
-    float matrix[colorMatrix.MATRIX_SIZE] = {
-        1, 0, 0, 0, degree,
-        0, 1, 0, 0, degree,
-        0, 0, 1, 0, degree,
-        0, 0, 0, 1, 0
-    };
-    for (int i = 0; i < colorMatrix.MATRIX_SIZE; ++i) {
-        colorMatrix.val[i] = matrix[i];
-    }
-    auto filter = Rosen::SKImageFilterFactory::ApplyColorMatrix(colorMatrix);
-    EXPECT_TRUE(filter != nullptr);
+HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest003,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "SKImageFilterFactoryUnittest ApplyColorMatrixTest003 start";
+  // 0.5 for test
+  float degree = 0.5;
+  struct PixelColorMatrix colorMatrix;
+  // brightness matrix for test
+  float matrix[colorMatrix.MATRIX_SIZE] = {1,      0, 0,      0, degree, 0, 1,
+                                           0,      0, degree, 0, 0,      1, 0,
+                                           degree, 0, 0,      0, 1,      0};
+  for (int i = 0; i < colorMatrix.MATRIX_SIZE; ++i) {
+    colorMatrix.val[i] = matrix[i];
+  }
+  auto filter = Rosen::SKImageFilterFactory::ApplyColorMatrix(colorMatrix);
+  EXPECT_TRUE(filter != nullptr);
 }
 
 /**
@@ -230,24 +218,22 @@ HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest003, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest004, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest ApplyColorMatrixTest004 start";
-    // -1.0 for test
-    float degree = -1.0;
-    struct PixelColorMatrix colorMatrix;
-    // brightness matrix for test
-    float matrix[colorMatrix.MATRIX_SIZE] = {
-        1, 0, 0, 0, degree,
-        0, 1, 0, 0, degree,
-        0, 0, 1, 0, degree,
-        0, 0, 0, 1, 0
-    };
-    for (int i = 0; i < colorMatrix.MATRIX_SIZE; ++i) {
-        colorMatrix.val[i] = matrix[i];
-    }
-    auto filter = Rosen::SKImageFilterFactory::ApplyColorMatrix(colorMatrix);
-    EXPECT_TRUE(filter != nullptr);
+HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest004,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "SKImageFilterFactoryUnittest ApplyColorMatrixTest004 start";
+  // -1.0 for test
+  float degree = -1.0;
+  struct PixelColorMatrix colorMatrix;
+  // brightness matrix for test
+  float matrix[colorMatrix.MATRIX_SIZE] = {1,      0, 0,      0, degree, 0, 1,
+                                           0,      0, degree, 0, 0,      1, 0,
+                                           degree, 0, 0,      0, 1,      0};
+  for (int i = 0; i < colorMatrix.MATRIX_SIZE; ++i) {
+    colorMatrix.val[i] = matrix[i];
+  }
+  auto filter = Rosen::SKImageFilterFactory::ApplyColorMatrix(colorMatrix);
+  EXPECT_TRUE(filter != nullptr);
 }
 
 /**
@@ -257,24 +243,22 @@ HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest004, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest005, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest ApplyColorMatrixTest005 start";
-    // 1.0 for test
-    float degree = 1.0;
-    struct PixelColorMatrix colorMatrix;
-    // brightness matrix for test
-    float matrix[colorMatrix.MATRIX_SIZE] = {
-        1, 0, 0, 0, degree,
-        0, 1, 0, 0, degree,
-        0, 0, 1, 0, degree,
-        0, 0, 0, 1, 0
-    };
-    for (int i = 0; i < colorMatrix.MATRIX_SIZE; ++i) {
-        colorMatrix.val[i] = matrix[i];
-    }
-    auto filter = Rosen::SKImageFilterFactory::ApplyColorMatrix(colorMatrix);
-    EXPECT_TRUE(filter != nullptr);
+HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest005,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "SKImageFilterFactoryUnittest ApplyColorMatrixTest005 start";
+  // 1.0 for test
+  float degree = 1.0;
+  struct PixelColorMatrix colorMatrix;
+  // brightness matrix for test
+  float matrix[colorMatrix.MATRIX_SIZE] = {1,      0, 0,      0, degree, 0, 1,
+                                           0,      0, degree, 0, 0,      1, 0,
+                                           degree, 0, 0,      0, 1,      0};
+  for (int i = 0; i < colorMatrix.MATRIX_SIZE; ++i) {
+    colorMatrix.val[i] = matrix[i];
+  }
+  auto filter = Rosen::SKImageFilterFactory::ApplyColorMatrix(colorMatrix);
+  EXPECT_TRUE(filter != nullptr);
 }
 
 /**
@@ -284,24 +268,21 @@ HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest005, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest006, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest ApplyColorMatrixTest006 start";
-    struct PixelColorMatrix colorMatrix;
-    // invert matrix
-    // [-1.0, 0, 0, 0, 1, 0, -1.0, 0, 0, 1, 0, 0, -1.0, 0, 1, 0, 0, 0, 1, 0]
-    // for test
-    float matrix[colorMatrix.MATRIX_SIZE] = {
-        -1.0, 0, 0, 0, 1,
-        0, -1.0, 0, 0, 1,
-        0, 0, -1.0, 0, 1,
-        0, 0, 0, 1, 0
-    };
-    for (int i = 0; i < colorMatrix.MATRIX_SIZE; ++i) {
-        colorMatrix.val[i] = matrix[i];
-    }
-    auto filter = Rosen::SKImageFilterFactory::ApplyColorMatrix(colorMatrix);
-    EXPECT_TRUE(filter != nullptr);
+HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest006,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "SKImageFilterFactoryUnittest ApplyColorMatrixTest006 start";
+  struct PixelColorMatrix colorMatrix;
+  // invert matrix
+  // [-1.0, 0, 0, 0, 1, 0, -1.0, 0, 0, 1, 0, 0, -1.0, 0, 1, 0, 0, 0, 1, 0]
+  // for test
+  float matrix[colorMatrix.MATRIX_SIZE] = {
+      -1.0, 0, 0, 0, 1, 0, -1.0, 0, 0, 1, 0, 0, -1.0, 0, 1, 0, 0, 0, 1, 0};
+  for (int i = 0; i < colorMatrix.MATRIX_SIZE; ++i) {
+    colorMatrix.val[i] = matrix[i];
+  }
+  auto filter = Rosen::SKImageFilterFactory::ApplyColorMatrix(colorMatrix);
+  EXPECT_TRUE(filter != nullptr);
 }
 
 /**
@@ -311,24 +292,22 @@ HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest006, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest007, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest ApplyColorMatrixTest007 start";
-    struct PixelColorMatrix colorMatrix;
-    // increase matrix
-    // [1.5, 0, 0, 0, -0.25, 0, 1.5, 0, 0, -0.25, 0, 0, 1.5, 0, -0.25, 0, 0, 0, 1, 0]
-    // for test
-    float matrix[colorMatrix.MATRIX_SIZE] = {
-        1.5, 0, 0, 0, -0.25,
-        0, 1.5, 0, 0, -0.25,
-        0, 0, 1.5, 0, -0.25,
-        0, 0, 0, 1, 0
-    };
-    for (int i = 0; i < colorMatrix.MATRIX_SIZE; ++i) {
-        colorMatrix.val[i] = matrix[i];
-    }
-    auto filter = Rosen::SKImageFilterFactory::ApplyColorMatrix(colorMatrix);
-    EXPECT_TRUE(filter != nullptr);
+HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest007,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "SKImageFilterFactoryUnittest ApplyColorMatrixTest007 start";
+  struct PixelColorMatrix colorMatrix;
+  // increase matrix
+  // [1.5, 0, 0, 0, -0.25, 0, 1.5, 0, 0, -0.25, 0, 0, 1.5, 0, -0.25, 0, 0, 0, 1,
+  // 0] for test
+  float matrix[colorMatrix.MATRIX_SIZE] = {1.5,   0, 0,     0, -0.25, 0,   1.5,
+                                           0,     0, -0.25, 0, 0,     1.5, 0,
+                                           -0.25, 0, 0,     0, 1,     0};
+  for (int i = 0; i < colorMatrix.MATRIX_SIZE; ++i) {
+    colorMatrix.val[i] = matrix[i];
+  }
+  auto filter = Rosen::SKImageFilterFactory::ApplyColorMatrix(colorMatrix);
+  EXPECT_TRUE(filter != nullptr);
 }
 
 /**
@@ -338,24 +317,22 @@ HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest007, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest008, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "SKImageFilterFactoryUnittest ApplyColorMatrixTest008 start";
-    struct PixelColorMatrix colorMatrix;
-    // decrease matrix
-    // [0.6065, 0.3575, 0.036, 0, 0, 0.1065, 0.8575, 0.036, 0, 0, 0.1065, 0.3575, 0.536, 0, 0, 0, 0, 0, 1, 0]
-    // for test
-    float matrix[colorMatrix.MATRIX_SIZE] = {
-        0.6065, 0.3575, 0.036, 0, 0,
-        0.1065, 0.8575, 0.036, 0, 0,
-        0.1065, 0.3575, 0.536, 0, 0,
-        0, 0, 0, 1, 0
-    };
-    for (int i = 0; i < colorMatrix.MATRIX_SIZE; ++i) {
-        colorMatrix.val[i] = matrix[i];
-    }
-    auto filter = Rosen::SKImageFilterFactory::ApplyColorMatrix(colorMatrix);
-    EXPECT_TRUE(filter != nullptr);
+HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest008,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "SKImageFilterFactoryUnittest ApplyColorMatrixTest008 start";
+  struct PixelColorMatrix colorMatrix;
+  // decrease matrix
+  // [0.6065, 0.3575, 0.036, 0, 0, 0.1065, 0.8575, 0.036, 0, 0, 0.1065, 0.3575,
+  // 0.536, 0, 0, 0, 0, 0, 1, 0] for test
+  float matrix[colorMatrix.MATRIX_SIZE] = {
+      0.6065, 0.3575, 0.036, 0, 0, 0.1065, 0.8575, 0.036, 0, 0,
+      0.1065, 0.3575, 0.536, 0, 0, 0,      0,      0,     1, 0};
+  for (int i = 0; i < colorMatrix.MATRIX_SIZE; ++i) {
+    colorMatrix.val[i] = matrix[i];
+  }
+  auto filter = Rosen::SKImageFilterFactory::ApplyColorMatrix(colorMatrix);
+  EXPECT_TRUE(filter != nullptr);
 }
 } // namespace Rosen
 } // namespace OHOS

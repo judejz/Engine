@@ -23,110 +23,90 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT PopupComponentV2 : public PopupComponent {
-    DECLARE_ACE_TYPE(PopupComponentV2, PopupComponent);
+  DECLARE_ACE_TYPE(PopupComponentV2, PopupComponent);
 
 public:
-    PopupComponentV2(const ComposeId& id, const std::string& name, const RefPtr<Component>& child)
-        : PopupComponent(id, name, child) {}
-    PopupComponentV2(const ComposeId& id, const std::string& name) : PopupComponent(id, name) {}
-    ~PopupComponentV2() override = default;
+  PopupComponentV2(const ComposeId &id, const std::string &name,
+                   const RefPtr<Component> &child)
+      : PopupComponent(id, name, child) {}
+  PopupComponentV2(const ComposeId &id, const std::string &name)
+      : PopupComponent(id, name) {}
+  ~PopupComponentV2() override = default;
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 
-    void SetMessage(const std::string& message)
-    {
-        message_ = message;
-    }
+  void SetMessage(const std::string &message) { message_ = message; }
 
-    std::string GetMessage() const
-    {
-        return message_;
-    }
+  std::string GetMessage() const { return message_; }
 
-    const EventMarker& GetOnStateChange() const
-    {
-        return onStateChange_;
-    }
+  const EventMarker &GetOnStateChange() const { return onStateChange_; }
 
-    void SetOnStateChange(const EventMarker& onStateChange)
-    {
-        onStateChange_ = onStateChange;
-    }
+  void SetOnStateChange(const EventMarker &onStateChange) {
+    onStateChange_ = onStateChange;
+  }
 
-    const EventMarker& GetChangeEvent() const
-    {
-        return changeEvent_;
-    }
+  const EventMarker &GetChangeEvent() const { return changeEvent_; }
 
-    void SetChangeEvent(const EventMarker& changeEvent)
-    {
-        changeEvent_ = changeEvent;
-    }
+  void SetChangeEvent(const EventMarker &changeEvent) {
+    changeEvent_ = changeEvent;
+  }
 
-    void Initialization(
-        const RefPtr<ThemeManager>& themeManager, const WeakPtr<PipelineContext>& context);
+  void Initialization(const RefPtr<ThemeManager> &themeManager,
+                      const WeakPtr<PipelineContext> &context);
 
-    void SetPrimaryButtonProperties(const ButtonProperties& properties)
-    {
-        primaryButtonProperties_ = properties;
-    }
+  void SetPrimaryButtonProperties(const ButtonProperties &properties) {
+    primaryButtonProperties_ = properties;
+  }
 
-    std::string GetPrimaryButtonValue() const
-    {
-        return primaryButtonProperties_.value;
-    }
+  std::string GetPrimaryButtonValue() const {
+    return primaryButtonProperties_.value;
+  }
 
-    void SetSecondaryButtonProperties(const ButtonProperties& properties)
-    {
-        secondaryButtonProperties_ = properties;
-    }
+  void SetSecondaryButtonProperties(const ButtonProperties &properties) {
+    secondaryButtonProperties_ = properties;
+  }
 
-    std::string GetSecondaryButtonValue() const
-    {
-        return secondaryButtonProperties_.value;
-    }
+  std::string GetSecondaryButtonValue() const {
+    return secondaryButtonProperties_.value;
+  }
 
-    void SetPlacementOnTop(bool placementOnTop)
-    {
-        placementOnTop_ = placementOnTop;
-    }
+  void SetPlacementOnTop(bool placementOnTop) {
+    placementOnTop_ = placementOnTop;
+  }
 
-    bool GetPlacementOnTop() const
-    {
-        return placementOnTop_;
-    }
+  bool GetPlacementOnTop() const { return placementOnTop_; }
 
-    void SetCustomComponent(const RefPtr<Component>& customComponent)
-    {
-        customComponent_ = customComponent;
-    }
+  void SetCustomComponent(const RefPtr<Component> &customComponent) {
+    customComponent_ = customComponent;
+  }
 
-    const RefPtr<Component>& GetCustomComponent() const
-    {
-        return customComponent_;
-    }
+  const RefPtr<Component> &GetCustomComponent() const {
+    return customComponent_;
+  }
 
 private:
-    const RefPtr<Component> CreateChild();
-    const RefPtr<Component> CreateMessage();
-    const RefPtr<Component> CreateButtons();
-    const RefPtr<Component> CreateButton(const ButtonProperties& buttonProperties);
-    const RefPtr<Component> SetPadding(const RefPtr<Component>& component, const Edge& edge);
-    const RefPtr<BoxComponent> CreateBox(const RefPtr<PopupTheme>& popupTheme);
+  const RefPtr<Component> CreateChild();
+  const RefPtr<Component> CreateMessage();
+  const RefPtr<Component> CreateButtons();
+  const RefPtr<Component>
+  CreateButton(const ButtonProperties &buttonProperties);
+  const RefPtr<Component> SetPadding(const RefPtr<Component> &component,
+                                     const Edge &edge);
+  const RefPtr<BoxComponent> CreateBox(const RefPtr<PopupTheme> &popupTheme);
 
-    std::string message_;
-    bool hasInitialization_ = false;
-    bool placementOnTop_ = false;
-    EventMarker onStateChange_;
-    EventMarker changeEvent_;
-    RefPtr<PopupParam> popupParam_;
-    RefPtr<PopupController> popupController_;
-    RefPtr<ThemeManager> themeManager_;
-    RefPtr<Component> customComponent_;
-    WeakPtr<PipelineContext> context_;
+  std::string message_;
+  bool hasInitialization_ = false;
+  bool placementOnTop_ = false;
+  EventMarker onStateChange_;
+  EventMarker changeEvent_;
+  RefPtr<PopupParam> popupParam_;
+  RefPtr<PopupController> popupController_;
+  RefPtr<ThemeManager> themeManager_;
+  RefPtr<Component> customComponent_;
+  WeakPtr<PipelineContext> context_;
 
-    ButtonProperties primaryButtonProperties_;   // first button.
-    ButtonProperties secondaryButtonProperties_; // second button.
+  ButtonProperties primaryButtonProperties_;   // first button.
+  ButtonProperties secondaryButtonProperties_; // second button.
 };
 
 } // namespace OHOS::Ace

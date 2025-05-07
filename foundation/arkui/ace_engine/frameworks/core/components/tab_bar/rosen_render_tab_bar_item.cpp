@@ -29,52 +29,62 @@ constexpr double CLICKED_RADIUS = 8.0;
 
 } // namespace
 
-void RosenRenderTabBarItem::Paint(RenderContext& context, const Offset& offset)
-{
-    auto rsNode = static_cast<RosenRenderContext*>(&context)->GetRSNode();
-    if (!rsNode) {
-        return;
-    }
-    rsNode->SetClipToFrame(true);
-    RenderNode::Paint(context, offset);
+void RosenRenderTabBarItem::Paint(RenderContext &context,
+                                  const Offset &offset) {
+  auto rsNode = static_cast<RosenRenderContext *>(&context)->GetRSNode();
+  if (!rsNode) {
+    return;
+  }
+  rsNode->SetClipToFrame(true);
+  RenderNode::Paint(context, offset);
 
-    auto pipelineContext = context_.Upgrade();
-    if (!pipelineContext) {
-        return;
-    }
+  auto pipelineContext = context_.Upgrade();
+  if (!pipelineContext) {
+    return;
+  }
 
-    pipelineContext->AddDirtyLayoutNode(AceType::Claim(this));
+  pipelineContext->AddDirtyLayoutNode(AceType::Claim(this));
 
-    double dipScale = pipelineContext->GetDipScale();
+  double dipScale = pipelineContext->GetDipScale();
 
-    rsNode->SetForegroundColor(Color::BLACK.BlendOpacity(hoverOpacity_).GetValue());
-    rsNode->SetCornerRadius(Dimension(CLICKED_RADIUS, DimensionUnit::VP).ConvertToPx(dipScale));
-    RenderTabBarItemBoundary(context, offset, GetLayoutSize().Width(), GetLayoutSize().Height());
+  rsNode->SetForegroundColor(
+      Color::BLACK.BlendOpacity(hoverOpacity_).GetValue());
+  rsNode->SetCornerRadius(
+      Dimension(CLICKED_RADIUS, DimensionUnit::VP).ConvertToPx(dipScale));
+  RenderTabBarItemBoundary(context, offset, GetLayoutSize().Width(),
+                           GetLayoutSize().Height());
 }
 
-void RosenRenderTabBarItem::RenderTabBarItemBoundary(RenderContext& context, const Offset& offset,
-    double width, double height)
-{
-    if (SystemProperties::GetDebugBoundaryEnabled()) {
-        auto rsNode = static_cast<RosenRenderContext*>(&context)->GetRSNode();
-        if (rsNode == nullptr) {
-            LOGE("Paint rsNode is null.");
-            return;
-        }
-#ifndef USE_ROSEN_DRAWING
-        rsNode->DrawOnNode(Rosen::RSModifierType::OVERLAY_STYLE,
-            [offset, layoutSize = Size(width, height)](std::shared_ptr<SkCanvas> canvas) {
-                DebugBoundaryPainter::PaintDebugBoundary(canvas.get(), offset, layoutSize);
-                DebugBoundaryPainter::PaintDebugCorner(canvas.get(), offset, layoutSize);
-            });
-#else
-        rsNode->DrawOnNode(Rosen::RSModifierType::OVERLAY_STYLE,
-            [offset, layoutSize = Size(width, height)](std::shared_ptr<RSCanvas> canvas) {
-                DebugBoundaryPainter::PaintDebugBoundary(canvas.get(), offset, layoutSize);
-                DebugBoundaryPainter::PaintDebugCorner(canvas.get(), offset, layoutSize);
-            });
-#endif
+void RosenRenderTabBarItem::RenderTabBarItemBoundary(RenderContext &context,
+                                                     const Offset &offset,
+                                                     double width,
+                                                     double height) {
+  if (SystemProperties::GetDebugBoundaryEnabled()) {
+    auto rsNode = static_cast<RosenRenderContext *>(&context)->GetRSNode();
+    if (rsNode == nullptr) {
+      LOGE("Paint rsNode is null.");
+      return;
     }
+#ifndef USE_ROSEN_DRAWING
+    rsNode->DrawOnNode(Rosen::RSModifierType::OVERLAY_STYLE,
+                       [offset, layoutSize = Size(width, height)](
+                           std::shared_ptr<SkCanvas> canvas) {
+                         DebugBoundaryPainter::PaintDebugBoundary(
+                             canvas.get(), offset, layoutSize);
+                         DebugBoundaryPainter::PaintDebugCorner(
+                             canvas.get(), offset, layoutSize);
+                       });
+#else
+    rsNode->DrawOnNode(Rosen::RSModifierType::OVERLAY_STYLE,
+                       [offset, layoutSize = Size(width, height)](
+                           std::shared_ptr<RSCanvas> canvas) {
+                         DebugBoundaryPainter::PaintDebugBoundary(
+                             canvas.get(), offset, layoutSize);
+                         DebugBoundaryPainter::PaintDebugCorner(
+                             canvas.get(), offset, layoutSize);
+                       });
+#endif
+  }
 }
 
 } // namespace OHOS::Ace

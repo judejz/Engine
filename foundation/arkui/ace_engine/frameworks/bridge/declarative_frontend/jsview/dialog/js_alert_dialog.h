@@ -23,8 +23,8 @@ namespace OHOS::Ace::Framework {
 
 class JSAlertDialog : public JSViewAbstract, public JSInteractableView {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Show(const JSCallbackInfo& args);
+  static void JSBind(BindingTarget globalObj);
+  static void Show(const JSCallbackInfo &args);
 };
 
 } // namespace OHOS::Ace::Framework

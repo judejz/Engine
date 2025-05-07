@@ -25,21 +25,21 @@
 namespace OHOS::NetManagerStandard {
 class ParseNetHandleContext final : public BaseContext {
 public:
-    ParseNetHandleContext() = delete;
+  ParseNetHandleContext() = delete;
 
-    explicit ParseNetHandleContext(napi_env env, EventManager *manager);
+  explicit ParseNetHandleContext(napi_env env, EventManager *manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
 public:
-    NetHandle netHandle_;
+  NetHandle netHandle_;
 
-    NetAllCapabilities capabilities_;
+  NetAllCapabilities capabilities_;
 
-    NetLinkInfo linkInfo_;
+  NetLinkInfo linkInfo_;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 
 using GetNetCapabilitiesContext = ParseNetHandleContext;

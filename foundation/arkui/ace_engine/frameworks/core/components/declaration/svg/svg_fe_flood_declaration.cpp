@@ -21,35 +21,37 @@ namespace OHOS::Ace {
 
 using namespace Framework;
 
-void SvgFeFloodDeclaration::InitSpecialized()
-{
-    AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_FE_FLOOD_ATTR);
+void SvgFeFloodDeclaration::InitSpecialized() {
+  AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_FE_FLOOD_ATTR);
 }
 
-void SvgFeFloodDeclaration::InitializeStyle()
-{
-    // self attribute must be initialized first. Otherwise, may be initialized as a base attribute.
-    MaybeResetAttribute<SvgFeFloodAttribute>(AttributeTag::SPECIALIZED_ATTR);
+void SvgFeFloodDeclaration::InitializeStyle() {
+  // self attribute must be initialized first. Otherwise, may be initialized as
+  // a base attribute.
+  MaybeResetAttribute<SvgFeFloodAttribute>(AttributeTag::SPECIALIZED_ATTR);
 }
 
-bool SvgFeFloodDeclaration::SetSpecializedValue(const std::pair<std::string, std::string>& attr)
-{
-    static const LinearMapNode<void (*)(const std::string&, SvgFeFloodDeclaration&)> attrs[] = {
-        { DOM_SVG_FE_FLOOD_COLOR,
-            [](const std::string& val, SvgFeFloodDeclaration& declaration) {
-                declaration.SetFloodColor(declaration.ParseColor(val));
-            } },
-        { DOM_SVG_FE_FLOOD_OPACITY,
-            [](const std::string& val, SvgFeFloodDeclaration& declaration) {
-                declaration.SetFloodOpacity(declaration.ParseDouble(val));
-            } },
-    };
-    auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
-    if (attrIter != -1) {
-        attrs[attrIter].value(attr.second, *this);
-        return true;
-    }
-    return SvgFeDeclaration::SetSpecializedValue(attr);
+bool SvgFeFloodDeclaration::SetSpecializedValue(
+    const std::pair<std::string, std::string> &attr) {
+  static const LinearMapNode<void (*)(const std::string &,
+                                      SvgFeFloodDeclaration &)>
+      attrs[] = {
+          {DOM_SVG_FE_FLOOD_COLOR,
+           [](const std::string &val, SvgFeFloodDeclaration &declaration) {
+             declaration.SetFloodColor(declaration.ParseColor(val));
+           }},
+          {DOM_SVG_FE_FLOOD_OPACITY,
+           [](const std::string &val, SvgFeFloodDeclaration &declaration) {
+             declaration.SetFloodOpacity(declaration.ParseDouble(val));
+           }},
+      };
+  auto attrIter =
+      BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
+  if (attrIter != -1) {
+    attrs[attrIter].value(attr.second, *this);
+    return true;
+  }
+  return SvgFeDeclaration::SetSpecializedValue(attr);
 }
 
 } // namespace OHOS::Ace

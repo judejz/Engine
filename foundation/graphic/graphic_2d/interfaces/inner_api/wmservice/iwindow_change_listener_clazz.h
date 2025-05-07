@@ -19,10 +19,10 @@
 namespace OHOS {
 class IWindowChangeListenerClazz {
 public:
-    virtual ~IWindowChangeListenerClazz() = default;
+  virtual ~IWindowChangeListenerClazz() = default;
 
-    virtual void OnWindowCreate(int32_t pid, int32_t wid) = 0;
-    virtual void OnWindowDestroy(int32_t pid, int32_t wid) = 0;
+  virtual void OnWindowCreate(int32_t pid, int32_t wid) = 0;
+  virtual void OnWindowDestroy(int32_t pid, int32_t wid) = 0;
 };
 } // namespace OHOS
 

@@ -25,9 +25,9 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetFactoryResetCallbackTest : public NetFactoryResetCallbackStub {
 public:
-    NetFactoryResetCallbackTest();
-    ~NetFactoryResetCallbackTest() override;
-    int32_t OnNetFactoryReset() override;
+  NetFactoryResetCallbackTest();
+  ~NetFactoryResetCallbackTest() override;
+  int32_t OnNetFactoryReset() override;
 
 private:
 };

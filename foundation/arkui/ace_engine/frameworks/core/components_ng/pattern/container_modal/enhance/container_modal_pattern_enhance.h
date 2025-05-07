@@ -19,40 +19,43 @@
 #include "core/components_ng/pattern/container_modal/container_modal_pattern.h"
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ContainerModalPatternEnhance : public ContainerModalPattern {
-    DECLARE_ACE_TYPE(ContainerModalPatternEnhance, ContainerModalPattern);
+  DECLARE_ACE_TYPE(ContainerModalPatternEnhance, ContainerModalPattern);
 
 public:
-    ContainerModalPatternEnhance() = default;
-    ~ContainerModalPatternEnhance() override = default;
-    void OnWindowFocused() override;
-    void OnWindowUnfocused() override;
-    void OnWindowForceUnfocused() override;
-    void UpdateTitleInTargetPos(bool isShow, int32_t height);
-    void SetContainerButtonHide(bool hideSplit, bool hideMaximize, bool hideMinimize) override;
-    void ShowTitle(bool isShow, bool hasDeco = true, bool needUpdate = false) override;
-    VisibleType GetControlButtonVisibleBeforeAnim()
-    {
-        return controlButtonVisibleBeforeAnim_;
-    }
+  ContainerModalPatternEnhance() = default;
+  ~ContainerModalPatternEnhance() override = default;
+  void OnWindowFocused() override;
+  void OnWindowUnfocused() override;
+  void OnWindowForceUnfocused() override;
+  void UpdateTitleInTargetPos(bool isShow, int32_t height);
+  void SetContainerButtonHide(bool hideSplit, bool hideMaximize,
+                              bool hideMinimize) override;
+  void ShowTitle(bool isShow, bool hasDeco = true,
+                 bool needUpdate = false) override;
+  VisibleType GetControlButtonVisibleBeforeAnim() {
+    return controlButtonVisibleBeforeAnim_;
+  }
 
-    void SetControlButtonVisibleBeforeAnim(VisibleType visibleType)
-    {
-        controlButtonVisibleBeforeAnim_ = visibleType;
-    }
+  void SetControlButtonVisibleBeforeAnim(VisibleType visibleType) {
+    controlButtonVisibleBeforeAnim_ = visibleType;
+  }
 
 protected:
-    RefPtr<UINode> GetTitleItemByIndex(const RefPtr<FrameNode>& controlButtonsNode, int32_t originIndex) override;
-    void ChangeFloatingTitle(bool isFocus) override;
+  RefPtr<UINode>
+  GetTitleItemByIndex(const RefPtr<FrameNode> &controlButtonsNode,
+                      int32_t originIndex) override;
+  void ChangeFloatingTitle(bool isFocus) override;
 
-    void ChangeCustomTitle(bool isFocus) override;
+  void ChangeCustomTitle(bool isFocus) override;
 
-    void ChangeControlButtons(bool isFocus) override;
+  void ChangeControlButtons(bool isFocus) override;
 
-    void ChangeTitleButtonIcon(
-        const RefPtr<FrameNode>& buttonNode, InternalResource::ResourceId icon, bool isFocus, bool isCloseBtn) override;
+  void ChangeTitleButtonIcon(const RefPtr<FrameNode> &buttonNode,
+                             InternalResource::ResourceId icon, bool isFocus,
+                             bool isCloseBtn) override;
 
 private:
-    VisibleType controlButtonVisibleBeforeAnim_;
+  VisibleType controlButtonVisibleBeforeAnim_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CONTAINER_MODAL_CONTAINER_MODAL_PATTERN_ENHANCE_H

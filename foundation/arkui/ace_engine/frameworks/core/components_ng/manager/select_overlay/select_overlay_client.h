@@ -34,139 +34,114 @@ namespace OHOS::Ace::NG {
 enum class HandleShowMode { DOUBLE, SINGLE, NONE };
 
 struct OverlayExtraInfo {
-    std::map<std::string, bool> boolExtra;
+  std::map<std::string, bool> boolExtra;
 
-    bool GetBoolOrDefault(std::string key, bool defaultValue)
-    {
-        auto it = boolExtra.find(key);
-        if (it == boolExtra.end()) {
-            return defaultValue;
-        }
-        return it->second;
-    };
+  bool GetBoolOrDefault(std::string key, bool defaultValue) {
+    auto it = boolExtra.find(key);
+    if (it == boolExtra.end()) {
+      return defaultValue;
+    }
+    return it->second;
+  };
 };
 
 struct ClientOverlayInfo {
-    std::optional<SelectHandleInfo> firstHandleInfo;
-    std::optional<SelectHandleInfo> secondHandleInfo;
-    std::optional<Color> handlerColor;
-    RectF selectArea;
-    bool isNewAvoid = false;
-    bool animation = true;
-    bool isMenuShow = true;
-    bool isShowMouseMenu = false;
-    bool isShowPaste = false;
-    bool isUpdateMenu = true;
+  std::optional<SelectHandleInfo> firstHandleInfo;
+  std::optional<SelectHandleInfo> secondHandleInfo;
+  std::optional<Color> handlerColor;
+  RectF selectArea;
+  bool isNewAvoid = false;
+  bool animation = true;
+  bool isMenuShow = true;
+  bool isShowMouseMenu = false;
+  bool isShowPaste = false;
+  bool isUpdateMenu = true;
 };
 
 struct ScrollableParentInfo {
-    bool hasParent = true;
-    std::vector<int32_t> parentIds;
+  bool hasParent = true;
+  std::vector<int32_t> parentIds;
 };
 
-enum class SelectOverlayMenuId {
-    COPY,
-    CUT,
-    PASTE,
-    SELECT_ALL,
-    CAMERA_INPUT
-};
+enum class SelectOverlayMenuId { COPY, CUT, PASTE, SELECT_ALL, CAMERA_INPUT };
 
 class SelectOverlayClient : public SelectionHost {
-    DECLARE_ACE_TYPE(SelectOverlayClient, SelectionHost);
+  DECLARE_ACE_TYPE(SelectOverlayClient, SelectionHost);
 
 public:
-    void InitSelectOverlay();
-    void RequestOpenSelectOverlay(ClientOverlayInfo& overlayInfo);
-    virtual void RequestCloseSelectOverlay(bool animation);
-    bool SelectOverlayIsOn();
+  void InitSelectOverlay();
+  void RequestOpenSelectOverlay(ClientOverlayInfo &overlayInfo);
+  virtual void RequestCloseSelectOverlay(bool animation);
+  bool SelectOverlayIsOn();
 
-    virtual bool CheckHandleVisible(const RectF& paintRect)
-    {
-        return true;
+  virtual bool CheckHandleVisible(const RectF &paintRect) { return true; }
+
+  virtual bool CheckSelectionRectVisible() { return false; }
+
+  virtual bool OnPreShowSelectOverlay(SelectOverlayInfo &overlayInfo,
+                                      const ClientOverlayInfo &clientInfo,
+                                      bool isSelectOverlayOn) {
+    return false;
+  }
+
+  virtual void OnSelectOverlayMenuClicked(SelectOverlayMenuId menuId) {}
+  virtual void OnHandleMoveStart(const GestureEvent &event, bool isFirst) {}
+  virtual void OnHandleMove(const RectF &, bool isFirst) {}
+  virtual void OnHandleMoveDone(const RectF &, bool isFirst) {}
+  virtual void OnHandleClosed(bool closedByGlobalEvent) {
+    if (closedByGlobalEvent) {
+      StopListeningScrollableParent(GetClientHost());
     }
+  }
 
-    virtual bool CheckSelectionRectVisible()
-    {
-        return false;
-    }
+  virtual RefPtr<FrameNode> GetClientHost() const { return nullptr; }
 
-    virtual bool OnPreShowSelectOverlay(
-        SelectOverlayInfo& overlayInfo, const ClientOverlayInfo& clientInfo, bool isSelectOverlayOn)
-    {
-        return false;
-    }
+  void UpdateSelectInfo(const std::string &selectInfo);
 
-    virtual void OnSelectOverlayMenuClicked(SelectOverlayMenuId menuId) {}
-    virtual void OnHandleMoveStart(const GestureEvent& event, bool isFirst) {}
-    virtual void OnHandleMove(const RectF&, bool isFirst) {}
-    virtual void OnHandleMoveDone(const RectF&, bool isFirst) {}
-    virtual void OnHandleClosed(bool closedByGlobalEvent)
-    {
-        if (closedByGlobalEvent) {
-            StopListeningScrollableParent(GetClientHost());
-        }
-    }
+  virtual void OnParentScrollStartOrEnd(bool isEnd, bool noAnimation = false);
 
-    virtual RefPtr<FrameNode> GetClientHost() const
-    {
-        return nullptr;
-    }
+  virtual void OnParentScrollCallback(Axis axis, int32_t offset){};
 
-    void UpdateSelectInfo(const std::string& selectInfo);
+  void StartListeningScrollableParent(const RefPtr<FrameNode> &host);
 
-    virtual void OnParentScrollStartOrEnd(bool isEnd, bool noAnimation = false);
+  void StopListeningScrollableParent(const RefPtr<FrameNode> &host);
 
-    virtual void OnParentScrollCallback(Axis axis, int32_t offset) {};
+  void UpdateSelectMenuInfo(std::function<void(SelectMenuInfo &)> updateAction);
 
-    void StartListeningScrollableParent(const RefPtr<FrameNode>& host);
+  void UpdateSelectMenuVisibility(bool isVisible);
 
-    void StopListeningScrollableParent(const RefPtr<FrameNode>& host);
+  bool IsShowingSingleHandle() {
+    auto proxy = GetSelectOverlayProxy();
+    CHECK_NULL_RETURN(proxy, false);
+    return proxy->IsSingleHandle();
+  }
 
-    void UpdateSelectMenuInfo(std::function<void(SelectMenuInfo&)> updateAction);
-
-    void UpdateSelectMenuVisibility(bool isVisible);
-
-    bool IsShowingSingleHandle()
-    {
-        auto proxy = GetSelectOverlayProxy();
-        CHECK_NULL_RETURN(proxy, false);
-        return proxy->IsSingleHandle();
-    }
-
-    RectF GetVisibleContentRect(WeakPtr<FrameNode> parent, RectF visibleRect);
+  RectF GetVisibleContentRect(WeakPtr<FrameNode> parent, RectF visibleRect);
 
 protected:
-    const RefPtr<SelectOverlayProxy>& GetSelectOverlayProxy()
-    {
-        return selectOverlayProxy_;
-    }
+  const RefPtr<SelectOverlayProxy> &GetSelectOverlayProxy() {
+    return selectOverlayProxy_;
+  }
 
-    void ResetSelectOverlayClient()
-    {
-        scrollableParentInfo_.hasParent = true;
-        scrollableParentInfo_.parentIds.clear();
-    }
+  void ResetSelectOverlayClient() {
+    scrollableParentInfo_.hasParent = true;
+    scrollableParentInfo_.parentIds.clear();
+  }
 
-    void UpdateOriginIsMenuShow(bool isShow)
-    {
-        originIsMenuShow_ = isShow;
-    }
-    
-    bool GetOriginIsMenuShow()
-    {
-        return originIsMenuShow_;
-    }
+  void UpdateOriginIsMenuShow(bool isShow) { originIsMenuShow_ = isShow; }
+
+  bool GetOriginIsMenuShow() { return originIsMenuShow_; }
 
 private:
-    bool originIsMenuShow_ = true;
-    void RegisterParentScrollCallback(int32_t parentId, int32_t callbackId);
-    std::optional<SelectOverlayInfo> GetSelectOverlayInfo(const ClientOverlayInfo& clientInfo);
-    void CreateSelectOverlay(const ClientOverlayInfo& showOverlayInfo);
-    void UpdateShowingSelectOverlay(ClientOverlayInfo& clientInfo);
-    ScrollableParentInfo scrollableParentInfo_;
-    SelectOverlayInfo selectOverlayInfo_;
-    RefPtr<SelectOverlayProxy> selectOverlayProxy_;
+  bool originIsMenuShow_ = true;
+  void RegisterParentScrollCallback(int32_t parentId, int32_t callbackId);
+  std::optional<SelectOverlayInfo>
+  GetSelectOverlayInfo(const ClientOverlayInfo &clientInfo);
+  void CreateSelectOverlay(const ClientOverlayInfo &showOverlayInfo);
+  void UpdateShowingSelectOverlay(ClientOverlayInfo &clientInfo);
+  ScrollableParentInfo scrollableParentInfo_;
+  SelectOverlayInfo selectOverlayInfo_;
+  RefPtr<SelectOverlayProxy> selectOverlayProxy_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_SELECT_OVERLAY_SELECT_OVERLAY_CLIENT_H

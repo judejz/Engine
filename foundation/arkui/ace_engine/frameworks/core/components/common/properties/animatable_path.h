@@ -26,52 +26,44 @@ using RenderNodeAnimationCallback = std::function<void()>;
 
 class ACE_EXPORT AnimatablePath final {
 public:
-    AnimatablePath() = default;
-    explicit AnimatablePath(std::string path, const AnimationOption& option = AnimationOption())
-        : path_(path), animationOption_(option) {}
-    ~AnimatablePath() = default;
+  AnimatablePath() = default;
+  explicit AnimatablePath(std::string path,
+                          const AnimationOption &option = AnimationOption())
+      : path_(path), animationOption_(option) {}
+  ~AnimatablePath() = default;
 
-    void SetContextAndCallback(const WeakPtr<PipelineBase>& context, const RenderNodeAnimationCallback& callback)
-    {
-        context_ = context;
-        animationCallback_ = callback;
-    }
+  void SetContextAndCallback(const WeakPtr<PipelineBase> &context,
+                             const RenderNodeAnimationCallback &callback) {
+    context_ = context;
+    animationCallback_ = callback;
+  }
 
-    std::string GetValue() const
-    {
-        return path_;
-    }
+  std::string GetValue() const { return path_; }
 
-    void SetValue(std::string path)
-    {
-        path_ = path;
-    }
+  void SetValue(std::string path) { path_ = path; }
 
-    const AnimationOption& GetAnimationOption() const
-    {
-        return animationOption_;
-    }
+  const AnimationOption &GetAnimationOption() const { return animationOption_; }
 
-    void SetAnimationOption(const AnimationOption& option)
-    {
-        animationOption_ = option;
-    }
+  void SetAnimationOption(const AnimationOption &option) {
+    animationOption_ = option;
+  }
 
-    AnimatablePath& operator=(const AnimatablePath& newPath);
+  AnimatablePath &operator=(const AnimatablePath &newPath);
+
 private:
-    void AnimateTo(std::string endValue);
-    void ResetController();
-    void OnAnimationCallback(double value);
-    std::string FormatPathString(const std::string& path);
+  void AnimateTo(std::string endValue);
+  void ResetController();
+  void OnAnimationCallback(double value);
+  std::string FormatPathString(const std::string &path);
 
-    bool isFirstAssign_ = true;
-    std::string path_;
-    std::string pathFrom_;
-    std::string pathTo_;
-    AnimationOption animationOption_;
-    RefPtr<Animator> animationController_;
-    WeakPtr<PipelineBase> context_;
-    RenderNodeAnimationCallback animationCallback_ = nullptr;
+  bool isFirstAssign_ = true;
+  std::string path_;
+  std::string pathFrom_;
+  std::string pathTo_;
+  AnimationOption animationOption_;
+  RefPtr<Animator> animationController_;
+  WeakPtr<PipelineBase> context_;
+  RenderNodeAnimationCallback animationCallback_ = nullptr;
 };
 
 } // namespace OHOS::Ace

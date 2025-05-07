@@ -23,41 +23,33 @@ namespace Rosen {
 namespace Drawing {
 class OpItem {
 public:
-    explicit OpItem(uint32_t type) : type_(type) {}
-    virtual ~OpItem() = default;
+  explicit OpItem(uint32_t type) : type_(type) {}
+  virtual ~OpItem() = default;
 
-    /**
-     * @brief Gets the offset of next OpItem.
-     */
-    uint32_t GetNextOpItemOffset() const
-    {
-        return nextOpItem_;
-    }
+  /**
+   * @brief Gets the offset of next OpItem.
+   */
+  uint32_t GetNextOpItemOffset() const { return nextOpItem_; }
 
-    /**
-     * @brief Sets the offset of next OpItem.
-     * @param offset  The offset of next OpItem.
-     */
-    void SetNextOpItemOffset(uint32_t offset)
-    {
-        nextOpItem_ = offset;
-    }
+  /**
+   * @brief Sets the offset of next OpItem.
+   * @param offset  The offset of next OpItem.
+   */
+  void SetNextOpItemOffset(uint32_t offset) { nextOpItem_ = offset; }
 
-    /**
-     * @brief Gets the type of OpItem.
-     */
-    uint32_t GetType() const
-    {
-        return type_;
-    }
+  /**
+   * @brief Gets the type of OpItem.
+   */
+  uint32_t GetType() const { return type_; }
 
-    OpItem(OpItem&&) = delete;
-    OpItem(const OpItem&) = default;
-    OpItem& operator=(OpItem&&) = delete;
-    OpItem& operator=(const OpItem&) = default;
+  OpItem(OpItem &&) = delete;
+  OpItem(const OpItem &) = default;
+  OpItem &operator=(OpItem &&) = delete;
+  OpItem &operator=(const OpItem &) = default;
+
 private:
-    uint32_t nextOpItem_ = 0;
-    uint32_t type_;
+  uint32_t nextOpItem_ = 0;
+  uint32_t type_;
 };
 } // namespace Drawing
 } // namespace Rosen

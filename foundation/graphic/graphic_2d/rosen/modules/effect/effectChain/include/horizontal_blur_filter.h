@@ -22,28 +22,30 @@ namespace OHOS {
 namespace Rosen {
 class HorizontalBlurFilter : public AlgoFilter {
 public:
-    static constexpr int RADIUS = 3;
-    static constexpr float DEFAULT_WEIGHT_ONE = 0.227f;
-    static constexpr float DEFAULT_WEIGHT_TWO = 0.316f;
-    static constexpr float DEFAULT_WEIGHT_THREE = 0.070f;
-    static constexpr float DEFAULT_OFFSET_ONE = 0.0;
-    static constexpr float DEFAULT_OFFSET_TWO = 1.385f;
-    static constexpr float DEFAULT_OFFSET_THREE = 3.231f;
+  static constexpr int RADIUS = 3;
+  static constexpr float DEFAULT_WEIGHT_ONE = 0.227f;
+  static constexpr float DEFAULT_WEIGHT_TWO = 0.316f;
+  static constexpr float DEFAULT_WEIGHT_THREE = 0.070f;
+  static constexpr float DEFAULT_OFFSET_ONE = 0.0;
+  static constexpr float DEFAULT_OFFSET_TWO = 1.385f;
+  static constexpr float DEFAULT_OFFSET_THREE = 3.231f;
 
-    HorizontalBlurFilter();
-    virtual ~HorizontalBlurFilter() {};
-    void SetValue(const std::string& key, std::shared_ptr<void> value, int size) override;
-    std::string GetFragmentShader() override;
-    std::string GetVertexShader() override;
+  HorizontalBlurFilter();
+  virtual ~HorizontalBlurFilter(){};
+  void SetValue(const std::string &key, std::shared_ptr<void> value,
+                int size) override;
+  std::string GetFragmentShader() override;
+  std::string GetVertexShader() override;
 
 private:
-    void LoadFilterParams() override;
-    GLint weightID_ = 0;
-    GLint offsetID_ = 0;
-    float weight_[RADIUS] = {DEFAULT_WEIGHT_ONE, DEFAULT_WEIGHT_TWO, DEFAULT_WEIGHT_THREE};
-    float offset_[RADIUS] = {DEFAULT_OFFSET_ONE, DEFAULT_OFFSET_TWO, DEFAULT_OFFSET_THREE};
+  void LoadFilterParams() override;
+  GLint weightID_ = 0;
+  GLint offsetID_ = 0;
+  float weight_[RADIUS] = {DEFAULT_WEIGHT_ONE, DEFAULT_WEIGHT_TWO,
+                           DEFAULT_WEIGHT_THREE};
+  float offset_[RADIUS] = {DEFAULT_OFFSET_ONE, DEFAULT_OFFSET_TWO,
+                           DEFAULT_OFFSET_THREE};
 };
 } // namespace Rosen
 } // namespace OHOS
 #endif // HORIZONTAL_BLUR_FILTER_H
-

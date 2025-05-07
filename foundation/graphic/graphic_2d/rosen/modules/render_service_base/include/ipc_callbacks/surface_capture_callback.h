@@ -25,12 +25,12 @@ namespace OHOS {
 namespace Rosen {
 class RSISurfaceCaptureCallback : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.SurfaceCaptureListener");
+  DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.SurfaceCaptureListener");
 
-    RSISurfaceCaptureCallback() = default;
-    virtual ~RSISurfaceCaptureCallback() noexcept = default;
+  RSISurfaceCaptureCallback() = default;
+  virtual ~RSISurfaceCaptureCallback() noexcept = default;
 
-    virtual void OnSurfaceCapture(NodeId id, Media::PixelMap* pixelmap) = 0;
+  virtual void OnSurfaceCapture(NodeId id, Media::PixelMap *pixelmap) = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

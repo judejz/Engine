@@ -23,10 +23,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSInterpolatorTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSInterpolatorTest::SetUpTestCase() {}
@@ -36,10 +36,10 @@ void RSInterpolatorTest::TearDown() {}
 
 class LinearInterpolatorTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void LinearInterpolatorTest::SetUpTestCase() {}
@@ -49,10 +49,10 @@ void LinearInterpolatorTest::TearDown() {}
 
 class RSCustomInterpolatorTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSCustomInterpolatorTest::SetUpTestCase() {}
@@ -65,13 +65,12 @@ void RSCustomInterpolatorTest::TearDown() {}
  * @tc.desc: test results of Marshalling
  * @tc.type: FUNC
  */
-HWTEST_F(LinearInterpolatorTest, MarshallingTest, TestSize.Level1)
-{
-    uint64_t id = 0;
-    LinearInterpolator linearInterpolator(id);
-    Parcel parcel;
-    bool res = linearInterpolator.Marshalling(parcel);
-    EXPECT_EQ(res, true);
+HWTEST_F(LinearInterpolatorTest, MarshallingTest, TestSize.Level1) {
+  uint64_t id = 0;
+  LinearInterpolator linearInterpolator(id);
+  Parcel parcel;
+  bool res = linearInterpolator.Marshalling(parcel);
+  EXPECT_EQ(res, true);
 }
 
 /**
@@ -79,14 +78,13 @@ HWTEST_F(LinearInterpolatorTest, MarshallingTest, TestSize.Level1)
  * @tc.desc: test results of Unmarshalling
  * @tc.type: FUNC
  */
-HWTEST_F(LinearInterpolatorTest, UnmarshallingTest, TestSize.Level1)
-{
-    uint64_t id = 0;
-    LinearInterpolator linearInterpolator(id);
-    Parcel parcel;
-    LinearInterpolator* linear;
-    linear = linearInterpolator.Unmarshalling(parcel);
-    EXPECT_EQ(linear, nullptr);
+HWTEST_F(LinearInterpolatorTest, UnmarshallingTest, TestSize.Level1) {
+  uint64_t id = 0;
+  LinearInterpolator linearInterpolator(id);
+  Parcel parcel;
+  LinearInterpolator *linear;
+  linear = linearInterpolator.Unmarshalling(parcel);
+  EXPECT_EQ(linear, nullptr);
 }
 
 /**
@@ -94,14 +92,13 @@ HWTEST_F(LinearInterpolatorTest, UnmarshallingTest, TestSize.Level1)
  * @tc.desc: test results of Marshalling
  * @tc.type: FUNC
  */
-HWTEST_F(RSCustomInterpolatorTest, MarshallingTest, TestSize.Level1)
-{
-    std::function<float(float)> func;
-    int duration = 0;
-    RSCustomInterpolator rsCustomInterpolator(func, duration);
-    Parcel parcel;
-    bool res = rsCustomInterpolator.Marshalling(parcel);
-    EXPECT_EQ(res, true);
+HWTEST_F(RSCustomInterpolatorTest, MarshallingTest, TestSize.Level1) {
+  std::function<float(float)> func;
+  int duration = 0;
+  RSCustomInterpolator rsCustomInterpolator(func, duration);
+  Parcel parcel;
+  bool res = rsCustomInterpolator.Marshalling(parcel);
+  EXPECT_EQ(res, true);
 }
 
 /**
@@ -109,15 +106,14 @@ HWTEST_F(RSCustomInterpolatorTest, MarshallingTest, TestSize.Level1)
  * @tc.desc: test results of Unmarshalling
  * @tc.type: FUNC
  */
-HWTEST_F(RSCustomInterpolatorTest, UnmarshallingTest, TestSize.Level1)
-{
-    std::function<float(float)> func;
-    int duration = 0;
-    RSCustomInterpolator rsCustomInterpolator(func, duration);
-    Parcel parcel;
-    RSCustomInterpolator* rsCustom;
-    rsCustom = rsCustomInterpolator.Unmarshalling(parcel);
-    EXPECT_NE(rsCustom, nullptr);
+HWTEST_F(RSCustomInterpolatorTest, UnmarshallingTest, TestSize.Level1) {
+  std::function<float(float)> func;
+  int duration = 0;
+  RSCustomInterpolator rsCustomInterpolator(func, duration);
+  Parcel parcel;
+  RSCustomInterpolator *rsCustom;
+  rsCustom = rsCustomInterpolator.Unmarshalling(parcel);
+  EXPECT_NE(rsCustom, nullptr);
 }
 
 /**
@@ -125,23 +121,22 @@ HWTEST_F(RSCustomInterpolatorTest, UnmarshallingTest, TestSize.Level1)
  * @tc.desc: test results of Convert
  * @tc.type: FUNC
  */
-HWTEST_F(RSCustomInterpolatorTest, ConvertTest, TestSize.Level1)
-{
-    std::function<float(float)> func;
-    int duration = 0;
-    RSCustomInterpolator rsCustomInterpolator(func, duration);
-    rsCustomInterpolator.Convert(duration);
-    EXPECT_EQ(duration, 0);
+HWTEST_F(RSCustomInterpolatorTest, ConvertTest, TestSize.Level1) {
+  std::function<float(float)> func;
+  int duration = 0;
+  RSCustomInterpolator rsCustomInterpolator(func, duration);
+  rsCustomInterpolator.Convert(duration);
+  EXPECT_EQ(duration, 0);
 
-    auto f = [](float a) { return a; };
-    func = f;
-    RSCustomInterpolator rsCustomInterpolator1(func, duration);
-    rsCustomInterpolator1.Convert(duration);
-    EXPECT_NE(func, nullptr);
+  auto f = [](float a) { return a; };
+  func = f;
+  RSCustomInterpolator rsCustomInterpolator1(func, duration);
+  rsCustomInterpolator1.Convert(duration);
+  EXPECT_NE(func, nullptr);
 
-    duration = 1;
-    rsCustomInterpolator1.Convert(duration);
-    EXPECT_NE(func, nullptr);
+  duration = 1;
+  rsCustomInterpolator1.Convert(duration);
+  EXPECT_NE(func, nullptr);
 }
 
 /**
@@ -149,19 +144,18 @@ HWTEST_F(RSCustomInterpolatorTest, ConvertTest, TestSize.Level1)
  * @tc.desc: test results of InterpolateImpl
  * @tc.type: FUNC
  */
-HWTEST_F(RSCustomInterpolatorTest, InterpolateImplTest, TestSize.Level1)
-{
-    auto f = [](float a) { return a; };
-    std::function<float(float)> func = f;
-    int duration = 0;
-    RSCustomInterpolator rsCustomInterpolator(func, duration);
-    float input = 1e-6f;
-    rsCustomInterpolator.Convert(1);
-    float res = rsCustomInterpolator.InterpolateImpl(input);
-    EXPECT_NE(res, 0.f);
+HWTEST_F(RSCustomInterpolatorTest, InterpolateImplTest, TestSize.Level1) {
+  auto f = [](float a) { return a; };
+  std::function<float(float)> func = f;
+  int duration = 0;
+  RSCustomInterpolator rsCustomInterpolator(func, duration);
+  float input = 1e-6f;
+  rsCustomInterpolator.Convert(1);
+  float res = rsCustomInterpolator.InterpolateImpl(input);
+  EXPECT_NE(res, 0.f);
 
-    input = 300.0f;
-    res = rsCustomInterpolator.InterpolateImpl(input);
-    EXPECT_NE(res, 0.f);
+  input = 300.0f;
+  res = rsCustomInterpolator.InterpolateImpl(input);
+  EXPECT_NE(res, 0.f);
 }
 } // namespace OHOS::Rosen

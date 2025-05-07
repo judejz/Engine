@@ -21,14 +21,14 @@
 namespace OHOS::Ace::V2 {
 
 class RosenRenderAbilityComponent final : public RenderAbilityComponent {
-    DECLARE_ACE_TYPE(RosenRenderAbilityComponent, V2::RenderAbilityComponent);
+  DECLARE_ACE_TYPE(RosenRenderAbilityComponent, V2::RenderAbilityComponent);
 
 public:
-    RosenRenderAbilityComponent();
-    ~RosenRenderAbilityComponent() override;
+  RosenRenderAbilityComponent();
+  ~RosenRenderAbilityComponent() override;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void SyncGeometryProperties() override;
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void SyncGeometryProperties() override;
 };
 
 } // namespace OHOS::Ace::V2

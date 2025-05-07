@@ -32,42 +32,46 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT KeyboardView {
 public:
-    static RefPtr<FrameNode> CreateKeyboard(int32_t targetId, std::function<void()> builder)
-    {
-        CHECK_NULL_RETURN(builder, nullptr);
-        // build keyboard node
-        NG::ScopedViewStackProcessor builderViewStackProcessor;
-        builder();
-        auto customNode = NG::ViewStackProcessor::GetInstance()->Finish();
-        auto keyboardNode = AceType::DynamicCast<UINode>(customNode);
+  static RefPtr<FrameNode> CreateKeyboard(int32_t targetId,
+                                          std::function<void()> builder) {
+    CHECK_NULL_RETURN(builder, nullptr);
+    // build keyboard node
+    NG::ScopedViewStackProcessor builderViewStackProcessor;
+    builder();
+    auto customNode = NG::ViewStackProcessor::GetInstance()->Finish();
+    auto keyboardNode = AceType::DynamicCast<UINode>(customNode);
 
-        return CreateKeyboardWithNode(targetId, keyboardNode);
-    };
+    return CreateKeyboardWithNode(targetId, keyboardNode);
+  };
 
-    static RefPtr<FrameNode> CreateKeyboardWithNode(int32_t targetId, const RefPtr<UINode>& keyboardNode)
-    {
-        CHECK_NULL_RETURN(keyboardNode, nullptr);
-        auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
-        ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::KEYBOARD_ETS_TAG, targetId);
-        // create wrapper node
-        auto wrapperNode = FrameNode::CreateFrameNode(V2::KEYBOARD_ETS_TAG,
-            nodeId, AceType::MakeRefPtr<KeyboardPattern>(targetId));
-        auto wrapperLayoutProperty = wrapperNode->GetLayoutProperty<LinearLayoutProperty>();
-        CHECK_NULL_RETURN(wrapperLayoutProperty, nullptr);
-        wrapperLayoutProperty->UpdateMeasureType(MeasureType::MATCH_PARENT_CROSS_AXIS);
+  static RefPtr<FrameNode>
+  CreateKeyboardWithNode(int32_t targetId, const RefPtr<UINode> &keyboardNode) {
+    CHECK_NULL_RETURN(keyboardNode, nullptr);
+    auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
+    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::KEYBOARD_ETS_TAG,
+                            targetId);
+    // create wrapper node
+    auto wrapperNode = FrameNode::CreateFrameNode(
+        V2::KEYBOARD_ETS_TAG, nodeId,
+        AceType::MakeRefPtr<KeyboardPattern>(targetId));
+    auto wrapperLayoutProperty =
+        wrapperNode->GetLayoutProperty<LinearLayoutProperty>();
+    CHECK_NULL_RETURN(wrapperLayoutProperty, nullptr);
+    wrapperLayoutProperty->UpdateMeasureType(
+        MeasureType::MATCH_PARENT_CROSS_AXIS);
 
-        wrapperNode->AddChild(keyboardNode);
-        wrapperNode->MarkModifyDone();
+    wrapperNode->AddChild(keyboardNode);
+    wrapperNode->MarkModifyDone();
 
-        // disable focus
-        auto focusHub = wrapperNode->GetOrCreateFocusHub();
-        focusHub->SetFocusable(false);
+    // disable focus
+    auto focusHub = wrapperNode->GetOrCreateFocusHub();
+    focusHub->SetFocusable(false);
 
-        // transparent touch event
-        auto gestureHub = wrapperNode->GetOrCreateGestureEventHub();
-        gestureHub->SetHitTestMode(HitTestMode::HTMTRANSPARENT_SELF);
-        return wrapperNode;
-    };
+    // transparent touch event
+    auto gestureHub = wrapperNode->GetOrCreateGestureEventHub();
+    gestureHub->SetHitTestMode(HitTestMode::HTMTRANSPARENT_SELF);
+    return wrapperNode;
+  };
 };
 } // namespace OHOS::Ace::NG
 

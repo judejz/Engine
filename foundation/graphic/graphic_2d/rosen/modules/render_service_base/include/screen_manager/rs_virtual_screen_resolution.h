@@ -25,24 +25,24 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSVirtualScreenResolution : public Parcelable {
 public:
-    RSVirtualScreenResolution() = default;
-    RSVirtualScreenResolution(uint32_t width, uint32_t height);
-    ~RSVirtualScreenResolution() noexcept = default;
+  RSVirtualScreenResolution() = default;
+  RSVirtualScreenResolution(uint32_t width, uint32_t height);
+  ~RSVirtualScreenResolution() noexcept = default;
 
-    RSVirtualScreenResolution(const RSVirtualScreenResolution& other);
-    RSVirtualScreenResolution& operator=(const RSVirtualScreenResolution& other);
+  RSVirtualScreenResolution(const RSVirtualScreenResolution &other);
+  RSVirtualScreenResolution &operator=(const RSVirtualScreenResolution &other);
 
-    bool Marshalling(Parcel &parcel) const override;
-    static RSVirtualScreenResolution *Unmarshalling(Parcel &parcel);
+  bool Marshalling(Parcel &parcel) const override;
+  static RSVirtualScreenResolution *Unmarshalling(Parcel &parcel);
 
-    uint32_t GetVirtualScreenWidth() const;
-    uint32_t GetVirtualScreenHeight() const;
-    void SetVirtualScreenWidth(uint32_t width);
-    void SetVirtualScreenHeight(uint32_t height);
+  uint32_t GetVirtualScreenWidth() const;
+  uint32_t GetVirtualScreenHeight() const;
+  void SetVirtualScreenWidth(uint32_t width);
+  void SetVirtualScreenHeight(uint32_t height);
 
 private:
-    uint32_t width_ = 0;
-    uint32_t height_ = 0;
+  uint32_t width_ = 0;
+  uint32_t height_ = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

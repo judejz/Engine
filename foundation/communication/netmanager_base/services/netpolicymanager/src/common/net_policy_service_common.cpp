@@ -19,16 +19,15 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-int32_t NetPolicyServiceCommon::ResetPolicies()
-{
-    return DelayedSingleton<NetPolicyService>::GetInstance()->ResetPolicies("");
+int32_t NetPolicyServiceCommon::ResetPolicies() {
+  return DelayedSingleton<NetPolicyService>::GetInstance()->ResetPolicies("");
 }
 
-bool NetPolicyServiceCommon::IsUidNetAllowed(uint32_t uid, bool metered)
-{
-    bool isAllowed = false;
-    DelayedSingleton<NetPolicyService>::GetInstance()->IsUidNetAllowed(uid, metered, isAllowed);
-    return isAllowed;
+bool NetPolicyServiceCommon::IsUidNetAllowed(uint32_t uid, bool metered) {
+  bool isAllowed = false;
+  DelayedSingleton<NetPolicyService>::GetInstance()->IsUidNetAllowed(
+      uid, metered, isAllowed);
+  return isAllowed;
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

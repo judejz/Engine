@@ -28,136 +28,126 @@ namespace OHOS::Ace {
 std::unique_ptr<FlexModel> FlexModel::instance_ = nullptr;
 std::mutex FlexModel::mutex_;
 
-FlexModel* FlexModel::GetInstance()
-{
+FlexModel *FlexModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::FlexModelNG());
+      instance_.reset(new NG::FlexModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::FlexModelNG());
-            } else {
-                instance_.reset(new Framework::FlexModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::FlexModelNG());
+      } else {
+        instance_.reset(new Framework::FlexModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 } // namespace OHOS::Ace
 namespace OHOS::Ace::Framework {
 
-void JSFlex::SetFillParent()
-{
-    /* Deprecated */
+void JSFlex::SetFillParent() { /* Deprecated */ }
+
+void JSFlex::SetWrapContent() { /* Deprecated */ }
+
+void JSFlex::SetJustifyContent(int32_t value) {
+  if ((value == static_cast<int32_t>(FlexAlign::FLEX_START)) ||
+      (value == static_cast<int32_t>(FlexAlign::FLEX_END)) ||
+      (value == static_cast<int32_t>(FlexAlign::CENTER)) ||
+      (value == static_cast<int32_t>(FlexAlign::SPACE_AROUND)) ||
+      (value == static_cast<int32_t>(FlexAlign::SPACE_BETWEEN)) ||
+      (value == static_cast<int32_t>(FlexAlign::SPACE_EVENLY))) {
+    FlexModel::GetInstance()->SetJustifyContent(value);
+  } else if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_TEN)) {
+    FlexModel::GetInstance()->SetJustifyContent(
+        static_cast<int32_t>(FlexAlign::FLEX_START));
+    LOGE("invalid value for justifyContent");
+  }
 }
 
-void JSFlex::SetWrapContent()
-{
-    /* Deprecated */
+void JSFlex::SetAlignItems(int32_t value) {
+  if ((value == static_cast<int32_t>(FlexAlign::FLEX_START)) ||
+      (value == static_cast<int32_t>(FlexAlign::FLEX_END)) ||
+      (value == static_cast<int32_t>(FlexAlign::CENTER)) ||
+      (value == static_cast<int32_t>(FlexAlign::STRETCH))) {
+    FlexModel::GetInstance()->SetAlignItems(value);
+  } else if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_TEN)) {
+    FlexModel::GetInstance()->SetAlignItems(
+        static_cast<int32_t>(FlexAlign::FLEX_START));
+    LOGE("invalid value for alignItems");
+  }
 }
 
-void JSFlex::SetJustifyContent(int32_t value)
-{
-    if ((value == static_cast<int32_t>(FlexAlign::FLEX_START)) ||
-        (value == static_cast<int32_t>(FlexAlign::FLEX_END)) || (value == static_cast<int32_t>(FlexAlign::CENTER)) ||
-        (value == static_cast<int32_t>(FlexAlign::SPACE_AROUND)) ||
-        (value == static_cast<int32_t>(FlexAlign::SPACE_BETWEEN)) ||
-        (value == static_cast<int32_t>(FlexAlign::SPACE_EVENLY))) {
-        FlexModel::GetInstance()->SetJustifyContent(value);
-    } else if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_TEN)) {
-        FlexModel::GetInstance()->SetJustifyContent(static_cast<int32_t>(FlexAlign::FLEX_START));
-        LOGE("invalid value for justifyContent");
-    }
+void JSFlex::SetAlignContent(int32_t value) {
+  if ((value == static_cast<int32_t>(WrapAlignment::START)) ||
+      (value == static_cast<int32_t>(WrapAlignment::CENTER)) ||
+      (value == static_cast<int32_t>(WrapAlignment::END)) ||
+      (value == static_cast<int32_t>(WrapAlignment::SPACE_AROUND)) ||
+      (value == static_cast<int32_t>(WrapAlignment::SPACE_BETWEEN)) ||
+      (value == static_cast<int32_t>(WrapAlignment::STRETCH))) {
+    FlexModel::GetInstance()->SetAlignContent(value);
+  } else {
+    LOGE("invalid value for alignContent");
+  }
 }
 
-void JSFlex::SetAlignItems(int32_t value)
-{
-    if ((value == static_cast<int32_t>(FlexAlign::FLEX_START)) ||
-        (value == static_cast<int32_t>(FlexAlign::FLEX_END)) || (value == static_cast<int32_t>(FlexAlign::CENTER)) ||
-        (value == static_cast<int32_t>(FlexAlign::STRETCH))) {
-        FlexModel::GetInstance()->SetAlignItems(value);
-    } else if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_TEN)) {
-        FlexModel::GetInstance()->SetAlignItems(static_cast<int32_t>(FlexAlign::FLEX_START));
-        LOGE("invalid value for alignItems");
-    }
+void JSFlex::JsHeight(const JSCallbackInfo &info) {
+  if (info.Length() < 1) {
+    LOGE("The arg is wrong, it is supposed to have atleast 1 arguments");
+    return;
+  }
+
+  SetHeight(info[0]);
 }
 
-void JSFlex::SetAlignContent(int32_t value)
-{
-    if ((value == static_cast<int32_t>(WrapAlignment::START)) ||
-        (value == static_cast<int32_t>(WrapAlignment::CENTER)) || (value == static_cast<int32_t>(WrapAlignment::END)) ||
-        (value == static_cast<int32_t>(WrapAlignment::SPACE_AROUND)) ||
-        (value == static_cast<int32_t>(WrapAlignment::SPACE_BETWEEN)) ||
-        (value == static_cast<int32_t>(WrapAlignment::STRETCH))) {
-        FlexModel::GetInstance()->SetAlignContent(value);
-    } else {
-        LOGE("invalid value for alignContent");
-    }
+void JSFlex::SetHeight(const JSRef<JSVal> &jsValue) {
+  if (!JSViewAbstract::JsHeight(jsValue)) {
+    // JsHeight return false, just return.
+    return;
+  }
+  FlexModel::GetInstance()->SetHasHeight();
 }
 
-void JSFlex::JsHeight(const JSCallbackInfo& info)
-{
-    if (info.Length() < 1) {
-        LOGE("The arg is wrong, it is supposed to have atleast 1 arguments");
-        return;
-    }
+void JSFlex::JsWidth(const JSCallbackInfo &info) {
+  if (info.Length() < 1) {
+    LOGE("The arg is wrong, it is supposed to have atleast 1 arguments");
+    return;
+  }
 
-    SetHeight(info[0]);
+  SetWidth(info[0]);
 }
 
-void JSFlex::SetHeight(const JSRef<JSVal>& jsValue)
-{
-    if (!JSViewAbstract::JsHeight(jsValue)) {
-        // JsHeight return false, just return.
-        return;
-    }
-    FlexModel::GetInstance()->SetHasHeight();
+void JSFlex::SetWidth(const JSRef<JSVal> &jsValue) {
+  if (!JSViewAbstract::JsWidth(jsValue)) {
+    // JsWidth return false, just return.
+    return;
+  }
+  FlexModel::GetInstance()->SetHasWidth();
 }
 
-void JSFlex::JsWidth(const JSCallbackInfo& info)
-{
-    if (info.Length() < 1) {
-        LOGE("The arg is wrong, it is supposed to have atleast 1 arguments");
-        return;
-    }
+void JSFlex::JsSize(const JSCallbackInfo &info) {
+  if (info.Length() < 1) {
+    LOGE("The arg is wrong, it is supposed to have atleast 1 arguments");
+    return;
+  }
 
-    SetWidth(info[0]);
-}
+  if (info[0]->IsUndefined()) {
+    ViewAbstractModel::GetInstance()->ClearWidthOrHeight(true);
+    ViewAbstractModel::GetInstance()->ClearWidthOrHeight(false);
+    return;
+  }
 
-void JSFlex::SetWidth(const JSRef<JSVal>& jsValue)
-{
-    if (!JSViewAbstract::JsWidth(jsValue)) {
-        // JsWidth return false, just return.
-        return;
-    }
-    FlexModel::GetInstance()->SetHasWidth();
-}
+  if (!info[0]->IsObject()) {
+    LOGE("arg is not Object or String.");
+    return;
+  }
 
-void JSFlex::JsSize(const JSCallbackInfo& info)
-{
-    if (info.Length() < 1) {
-        LOGE("The arg is wrong, it is supposed to have atleast 1 arguments");
-        return;
-    }
-
-    if (info[0]->IsUndefined()) {
-        ViewAbstractModel::GetInstance()->ClearWidthOrHeight(true);
-        ViewAbstractModel::GetInstance()->ClearWidthOrHeight(false);
-        return;
-    }
-
-    if (!info[0]->IsObject()) {
-        LOGE("arg is not Object or String.");
-        return;
-    }
-
-    JSRef<JSObject> sizeObj = JSRef<JSObject>::Cast(info[0]);
-    SetWidth(sizeObj->GetProperty("width"));
-    SetHeight(sizeObj->GetProperty("height"));
+  JSRef<JSObject> sizeObj = JSRef<JSObject>::Cast(info[0]);
+  SetWidth(sizeObj->GetProperty("width"));
+  SetHeight(sizeObj->GetProperty("height"));
 }
 
 }; // namespace OHOS::Ace::Framework

@@ -32,42 +32,41 @@ namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
 namespace {
-class MeasurerTest : public testing::Test {
-};
+class MeasurerTest : public testing::Test {};
 
 /**
  * @tc.name: Measure
  * @tc.desc: Verify the Measure
  * @tc.type FUNC
  */
-HWTEST_F(MeasurerTest, Measure, TestSize.Level1)
-{
-    auto providers = FontProviders::Create();
-    auto fc = providers->GenerateFontCollection({});
-    GTEST_ASSERT_NE(fc, nullptr);
+HWTEST_F(MeasurerTest, Measure, TestSize.Level1) {
+  auto providers = FontProviders::Create();
+  auto fc = providers->GenerateFontCollection({});
+  GTEST_ASSERT_NE(fc, nullptr);
 
-    auto text = TextConverter::ToUTF16("啊123\u261d\U0001f3ff \u261d321");
-    auto measurer = Measurer::Create(text, *fc);
-    measurer->SetFontStyle({});
-    measurer->SetLocale("zh_CN.utf-8");
-    measurer->SetRTL(false);
-    measurer->SetRange(0, text.size());
-    CharGroups cgs;
-    GTEST_ASSERT_EQ(measurer->Measure(cgs), 0);
-    GTEST_ASSERT_EQ(cgs.GetNumberOfCharGroup(), 11u);
+  auto text = TextConverter::ToUTF16("啊123\u261d\U0001f3ff \u261d321");
+  auto measurer = Measurer::Create(text, *fc);
+  measurer->SetFontStyle({});
+  measurer->SetLocale("zh_CN.utf-8");
+  measurer->SetRTL(false);
+  measurer->SetRange(0, text.size());
+  CharGroups cgs;
+  GTEST_ASSERT_EQ(measurer->Measure(cgs), 0);
+  GTEST_ASSERT_EQ(cgs.GetNumberOfCharGroup(), 11u);
 
-    for (const auto &cg : cgs) {
-        std::stringstream ss;
-        ss << "cg: " << "width=" << cg.GetWidth() << ", ";
-        for (const auto &c : cg.chars) {
-            ss << "[0x" << std::hex << c << "]";
-            GTEST_ASSERT_GT(c, 0);
-        }
-        DEBUG_LOG() << ss.str();
-
-        GTEST_ASSERT_GT(cg.chars.size(), 0u);
-        GTEST_ASSERT_GT(cg.GetWidth(), 0);
+  for (const auto &cg : cgs) {
+    std::stringstream ss;
+    ss << "cg: "
+       << "width=" << cg.GetWidth() << ", ";
+    for (const auto &c : cg.chars) {
+      ss << "[0x" << std::hex << c << "]";
+      GTEST_ASSERT_GT(c, 0);
     }
+    DEBUG_LOG() << ss.str();
+
+    GTEST_ASSERT_GT(cg.chars.size(), 0u);
+    GTEST_ASSERT_GT(cg.GetWidth(), 0);
+  }
 }
 } // namespace
 } // namespace TextEngine

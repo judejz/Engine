@@ -14,8 +14,8 @@
  */
 
 #include "core/common/container_scope.h"
-#include "core/common/container_consts.h"
 #include "base/utils/utils.h"
+#include "core/common/container_consts.h"
 
 namespace OHOS::Ace {
 namespace {
@@ -31,107 +31,90 @@ std::set<int32_t> containerSet_;
 thread_local int32_t currentId_(DEFAULT_ID);
 std::atomic<int32_t> recentActiveId_(DEFAULT_ID);
 std::atomic<int32_t> recentForegroundId_(DEFAULT_ID);
+} // namespace
+
+int32_t ContainerScope::CurrentId() { return currentId_; }
+
+int32_t ContainerScope::DefaultId() {
+  if (ContainerCount() > 0) {
+    std::shared_lock<std::shared_mutex> lock(mutex_);
+    return *containerSet_.rbegin();
+  }
+  return INSTANCE_ID_UNDEFINED;
 }
 
-int32_t ContainerScope::CurrentId()
-{
-    return currentId_;
-}
-
-int32_t ContainerScope::DefaultId()
-{
-    if (ContainerCount() > 0) {
-        std::shared_lock<std::shared_mutex> lock(mutex_);
-        return *containerSet_.rbegin();
-    }
+int32_t ContainerScope::SingletonId() {
+  if (ContainerCount() != 1) {
     return INSTANCE_ID_UNDEFINED;
+  }
+  std::shared_lock<std::shared_mutex> lock(mutex_);
+  return *containerSet_.begin();
 }
 
-int32_t ContainerScope::SingletonId()
-{
-    if (ContainerCount() != 1) {
-        return INSTANCE_ID_UNDEFINED;
-    }
-    std::shared_lock<std::shared_mutex> lock(mutex_);
-    return *containerSet_.begin();
+int32_t ContainerScope::RecentActiveId() {
+  return recentActiveId_.load(std::memory_order_relaxed);
 }
 
-int32_t ContainerScope::RecentActiveId()
-{
-    return recentActiveId_.load(std::memory_order_relaxed);
+int32_t ContainerScope::RecentForegroundId() {
+  return recentForegroundId_.load(std::memory_order_relaxed);
 }
 
-int32_t ContainerScope::RecentForegroundId()
-{
-    return recentForegroundId_.load(std::memory_order_relaxed);
+std::pair<int32_t, InstanceIdGenReason> ContainerScope::CurrentIdWithReason() {
+  int32_t currentId = CurrentId();
+  if (currentId >= 0) {
+    return {currentId, InstanceIdGenReason::SCOPE};
+  }
+  uint32_t containerCount = ContainerCount();
+  if (containerCount == 0) {
+    return {INSTANCE_ID_UNDEFINED, InstanceIdGenReason::UNDEFINED};
+  }
+  if (containerCount == 1) {
+    return {SingletonId(), InstanceIdGenReason::SINGLETON};
+  }
+  currentId = ContainerScope::RecentActiveId();
+  if (currentId >= 0) {
+    return {currentId, InstanceIdGenReason::ACTIVE};
+  }
+  currentId = ContainerScope::RecentForegroundId();
+  if (currentId >= 0) {
+    return {currentId, InstanceIdGenReason::FOREGROUND};
+  }
+  return {ContainerScope::DefaultId(), InstanceIdGenReason::DEFAULT};
 }
 
-std::pair<int32_t, InstanceIdGenReason> ContainerScope::CurrentIdWithReason()
-{
-    int32_t currentId = CurrentId();
-    if (currentId >= 0) {
-        return { currentId, InstanceIdGenReason::SCOPE };
-    }
-    uint32_t containerCount = ContainerCount();
-    if (containerCount == 0) {
-        return { INSTANCE_ID_UNDEFINED, InstanceIdGenReason::UNDEFINED };
-    }
-    if (containerCount == 1) {
-        return { SingletonId(), InstanceIdGenReason::SINGLETON };
-    }
-    currentId = ContainerScope::RecentActiveId();
-    if (currentId >= 0) {
-        return { currentId, InstanceIdGenReason::ACTIVE };
-    }
-    currentId = ContainerScope::RecentForegroundId();
-    if (currentId >= 0) {
-        return { currentId, InstanceIdGenReason::FOREGROUND };
-    }
-    return { ContainerScope::DefaultId(), InstanceIdGenReason::DEFAULT };
+void ContainerScope::UpdateCurrent(int32_t id) { currentId_ = id; }
+
+void ContainerScope::UpdateRecentActive(int32_t id) {
+  recentActiveId_.store(id, std::memory_order_relaxed);
 }
 
-void ContainerScope::UpdateCurrent(int32_t id)
-{
-    currentId_ = id;
+void ContainerScope::UpdateRecentForeground(int32_t id) {
+  recentForegroundId_.store(id, std::memory_order_relaxed);
 }
 
-void ContainerScope::UpdateRecentActive(int32_t id)
-{
-    recentActiveId_.store(id, std::memory_order_relaxed);
+uint32_t ContainerScope::ContainerCount() {
+  std::shared_lock<std::shared_mutex> lock(mutex_);
+  return static_cast<uint32_t>(containerSet_.size());
 }
 
-void ContainerScope::UpdateRecentForeground(int32_t id)
-{
-    recentForegroundId_.store(id, std::memory_order_relaxed);
+void ContainerScope::Add(int32_t id) {
+  std::unique_lock<std::shared_mutex> lock(mutex_);
+  containerSet_.emplace(id);
 }
 
-uint32_t ContainerScope::ContainerCount()
-{
-    std::shared_lock<std::shared_mutex> lock(mutex_);
-    return static_cast<uint32_t>(containerSet_.size());
+void ContainerScope::Remove(int32_t id) {
+  std::unique_lock<std::shared_mutex> lock(mutex_);
+  containerSet_.erase(id);
 }
 
-void ContainerScope::Add(int32_t id)
-{
-    std::unique_lock<std::shared_mutex> lock(mutex_);
-    containerSet_.emplace(id);
-}
-
-void ContainerScope::Remove(int32_t id)
-{
-    std::unique_lock<std::shared_mutex> lock(mutex_);
-    containerSet_.erase(id);
-}
-
-void ContainerScope::RemoveAndCheck(int32_t id)
-{
-    Remove(id);
-    if (RecentActiveId() == id) {
-        UpdateRecentActive(INSTANCE_ID_UNDEFINED);
-    }
-    if (RecentForegroundId() == id) {
-        UpdateRecentForeground(INSTANCE_ID_UNDEFINED);
-    }
+void ContainerScope::RemoveAndCheck(int32_t id) {
+  Remove(id);
+  if (RecentActiveId() == id) {
+    UpdateRecentActive(INSTANCE_ID_UNDEFINED);
+  }
+  if (RecentForegroundId() == id) {
+    UpdateRecentForeground(INSTANCE_ID_UNDEFINED);
+  }
 }
 
 } // namespace OHOS::Ace

@@ -31,91 +31,87 @@ namespace Rosen {
 namespace Drawing {
 class DRAWING_API TextBlob {
 public:
-    explicit TextBlob(std::shared_ptr<TextBlobImpl> textBlobImpl) noexcept;
-    virtual ~TextBlob() = default;
+  explicit TextBlob(std::shared_ptr<TextBlobImpl> textBlobImpl) noexcept;
+  virtual ~TextBlob() = default;
 
-    static std::shared_ptr<TextBlob> MakeFromText(const void* text, size_t byteLength,
-        const Font& font, TextEncoding encoding = TextEncoding::UTF8);
-    static std::shared_ptr<TextBlob> MakeFromPosText(const void* text, size_t byteLength,
-        const Point pos[], const Font& font, TextEncoding encoding = TextEncoding::UTF8);
-    static std::shared_ptr<TextBlob> MakeFromString(const char* str,
-        const Font& font, TextEncoding encoding = TextEncoding::UTF8);
-    static std::shared_ptr<TextBlob> MakeFromRSXform(const void* text, size_t byteLength,
-        const RSXform xform[], const Font& font, TextEncoding encoding = TextEncoding::UTF8);
-    int GetIntercepts(const float bounds[], float intervals[], const Paint* paint);
+  static std::shared_ptr<TextBlob>
+  MakeFromText(const void *text, size_t byteLength, const Font &font,
+               TextEncoding encoding = TextEncoding::UTF8);
+  static std::shared_ptr<TextBlob>
+  MakeFromPosText(const void *text, size_t byteLength, const Point pos[],
+                  const Font &font, TextEncoding encoding = TextEncoding::UTF8);
+  static std::shared_ptr<TextBlob>
+  MakeFromString(const char *str, const Font &font,
+                 TextEncoding encoding = TextEncoding::UTF8);
+  static std::shared_ptr<TextBlob>
+  MakeFromRSXform(const void *text, size_t byteLength, const RSXform xform[],
+                  const Font &font, TextEncoding encoding = TextEncoding::UTF8);
+  int GetIntercepts(const float bounds[], float intervals[],
+                    const Paint *paint);
 
-    /**
-     * @brief   Serialize TextBlob.
-     * @param ctx  Serialize context.
-     * @return  A shared point to serialized data.
-     */
-    std::shared_ptr<Data> Serialize(void* ctx) const;
+  /**
+   * @brief   Serialize TextBlob.
+   * @param ctx  Serialize context.
+   * @return  A shared point to serialized data.
+   */
+  std::shared_ptr<Data> Serialize(void *ctx) const;
 
-    /**
-     * @brief       Deserialize TextBlob.
-     * @param data  Serialized data.
-     * @param size  Data size.
-     * @param ctx   Deserialize context.
-     * @return      A shared point to deserialized data.
-     */
-    static std::shared_ptr<TextBlob> Deserialize(const void* data, size_t size, void* ctx);
-    static void GetDrawingGlyphIDforTextBlob(const TextBlob* blob, std::vector<uint16_t>& glyphIds);
-    static Path GetDrawingPathforTextBlob(uint16_t glyphId, const TextBlob* blob);
-    static void GetDrawingPointsForTextBlob(const TextBlob* blob, std::vector<Point>& points);
+  /**
+   * @brief       Deserialize TextBlob.
+   * @param data  Serialized data.
+   * @param size  Data size.
+   * @param ctx   Deserialize context.
+   * @return      A shared point to deserialized data.
+   */
+  static std::shared_ptr<TextBlob> Deserialize(const void *data, size_t size,
+                                               void *ctx);
+  static void GetDrawingGlyphIDforTextBlob(const TextBlob *blob,
+                                           std::vector<uint16_t> &glyphIds);
+  static Path GetDrawingPathforTextBlob(uint16_t glyphId, const TextBlob *blob);
+  static void GetDrawingPointsForTextBlob(const TextBlob *blob,
+                                          std::vector<Point> &points);
 
-    template<typename T>
-    T* GetImpl() const
-    {
-        if (textBlobImpl_) {
-            return textBlobImpl_->DowncastingTo<T>();
-        }
-        return nullptr;
+  template <typename T> T *GetImpl() const {
+    if (textBlobImpl_) {
+      return textBlobImpl_->DowncastingTo<T>();
+    }
+    return nullptr;
+  }
+
+  std::shared_ptr<Rect> Bounds() const;
+
+  uint32_t UniqueID() const;
+
+  bool IsEmoji() { return this->isEmoji; }
+
+  void SetEmoji(bool emoji) { this->isEmoji = emoji; }
+
+  class Context {
+  public:
+    explicit Context(std::shared_ptr<Typeface> typeface,
+                     bool isCustomTypeface) noexcept
+        : typeface_(typeface), isCustomTypeface_(isCustomTypeface) {}
+
+    std::shared_ptr<Typeface> &GetTypeface() { return typeface_; }
+
+    void SetTypeface(std::shared_ptr<Typeface> typeface) {
+      typeface_ = typeface;
     }
 
-    std::shared_ptr<Rect> Bounds() const;
+    bool IsCustomTypeface() { return isCustomTypeface_; }
 
-    uint32_t UniqueID() const;
-
-    bool IsEmoji() {
-        return this->isEmoji;
-    }
- 
-    void SetEmoji(bool emoji) {
-        this->isEmoji = emoji;
+    void SetIsCustomTypeface(bool isCustomTypeface) {
+      isCustomTypeface_ = isCustomTypeface;
     }
 
-    class Context {
-    public:
-        explicit Context(std::shared_ptr<Typeface> typeface, bool isCustomTypeface) noexcept
-            : typeface_(typeface), isCustomTypeface_(isCustomTypeface) {}
-
-        std::shared_ptr<Typeface>& GetTypeface()
-        {
-            return typeface_;
-        }
-
-        void SetTypeface(std::shared_ptr<Typeface> typeface)
-        {
-            typeface_ = typeface;
-        }
-
-        bool IsCustomTypeface()
-        {
-            return isCustomTypeface_;
-        }
-
-        void SetIsCustomTypeface(bool isCustomTypeface)
-        {
-            isCustomTypeface_ = isCustomTypeface;
-        }
-    private:
-        std::shared_ptr<Typeface> typeface_ = nullptr;
-        bool isCustomTypeface_ = false;
-    };
+  private:
+    std::shared_ptr<Typeface> typeface_ = nullptr;
+    bool isCustomTypeface_ = false;
+  };
 
 private:
-    std::shared_ptr<TextBlobImpl> textBlobImpl_;
-    bool isEmoji = false;
+  std::shared_ptr<TextBlobImpl> textBlobImpl_;
+  bool isEmoji = false;
 };
 } // namespace Drawing
 } // namespace Rosen

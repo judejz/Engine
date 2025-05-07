@@ -22,37 +22,41 @@
 namespace OHOS::Ace {
 
 class FontLoader : public virtual AceType {
-    DECLARE_ACE_TYPE(FontLoader, AceType);
+  DECLARE_ACE_TYPE(FontLoader, AceType);
 
 public:
-    FontLoader(const std::string& familyName, const std::string& familySrc);
-    ~FontLoader() override = default;
+  FontLoader(const std::string &familyName, const std::string &familySrc);
+  ~FontLoader() override = default;
 
-    virtual void AddFont(const RefPtr<PipelineBase>& context, const std::string& bundleName = "",
-        const std::string& moduleName = "") = 0;
+  virtual void AddFont(const RefPtr<PipelineBase> &context,
+                       const std::string &bundleName = "",
+                       const std::string &moduleName = "") = 0;
 
-    virtual void SetDefaultFontFamily(const char* fontFamily, const char* familySrc)
-    {
-        return;
-    }
+  virtual void SetDefaultFontFamily(const char *fontFamily,
+                                    const char *familySrc) {
+    return;
+  }
 
-    static RefPtr<FontLoader> Create(const std::string& familyName, const std::string& familySrc);
+  static RefPtr<FontLoader> Create(const std::string &familyName,
+                                   const std::string &familySrc);
 
-    const std::string& GetFamilyName() const;
-    void SetOnLoaded(const WeakPtr<RenderNode>& node, const std::function<void()>& callback);
-    void RemoveCallback(const WeakPtr<RenderNode>& node);
-    void SetVariationChanged(const std::function<void()>& variationChanged);
+  const std::string &GetFamilyName() const;
+  void SetOnLoaded(const WeakPtr<RenderNode> &node,
+                   const std::function<void()> &callback);
+  void RemoveCallback(const WeakPtr<RenderNode> &node);
+  void SetVariationChanged(const std::function<void()> &variationChanged);
 
-    void SetOnLoadedNG(const WeakPtr<NG::UINode>& node, const std::function<void()>& callback);
-    void RemoveCallbackNG(const WeakPtr<NG::UINode>& node);
+  void SetOnLoadedNG(const WeakPtr<NG::UINode> &node,
+                     const std::function<void()> &callback);
+  void RemoveCallbackNG(const WeakPtr<NG::UINode> &node);
 
 protected:
-    std::string familyName_;
-    std::string familySrc_;
-    std::map<WeakPtr<RenderNode>, std::function<void()>> callbacks_;
-    std::map<WeakPtr<NG::UINode>, std::function<void()>> callbacksNG_;
-    bool isLoaded_ = false;
-    std::function<void()> variationChanged_;
+  std::string familyName_;
+  std::string familySrc_;
+  std::map<WeakPtr<RenderNode>, std::function<void()>> callbacks_;
+  std::map<WeakPtr<NG::UINode>, std::function<void()>> callbacksNG_;
+  bool isLoaded_ = false;
+  std::function<void()> variationChanged_;
 };
 
 } // namespace OHOS::Ace

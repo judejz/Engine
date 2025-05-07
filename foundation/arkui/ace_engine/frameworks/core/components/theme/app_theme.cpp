@@ -19,27 +19,29 @@
 
 namespace OHOS::Ace {
 
-RefPtr<AppTheme> AppTheme::Builder::Build(const RefPtr<ThemeConstants>& themeConstants) const
-{
-    RefPtr<AppTheme> theme = AceType::Claim(new AppTheme());
-    if (!themeConstants) {
-        return theme;
-    }
-    auto themeStyle = themeConstants->GetThemeStyle();
-    if (!themeStyle) {
-        return theme;
-    }
-
-    theme->backgroundColor_ = themeStyle->GetAttr<Color>(THEME_ATTR_BG_COLOR, Color::WHITE);
-    auto color = themeStyle->GetAttr<Color>("focus_color", Color());
-    if (color != Color(0xff000000)) {
-        theme->focusColor_ = color;
-    }
-
-    auto hoverColor = themeStyle->GetAttr<Color>(THEME_ATTR_HOVER_COLOR, Color::FromRGBO(0, 0, 0, 0.05));
-    if (hoverColor != Color(0xff000000)) {
-        theme->hoverHighlightEnd_ = hoverColor;
-    }
+RefPtr<AppTheme>
+AppTheme::Builder::Build(const RefPtr<ThemeConstants> &themeConstants) const {
+  RefPtr<AppTheme> theme = AceType::Claim(new AppTheme());
+  if (!themeConstants) {
     return theme;
+  }
+  auto themeStyle = themeConstants->GetThemeStyle();
+  if (!themeStyle) {
+    return theme;
+  }
+
+  theme->backgroundColor_ =
+      themeStyle->GetAttr<Color>(THEME_ATTR_BG_COLOR, Color::WHITE);
+  auto color = themeStyle->GetAttr<Color>("focus_color", Color());
+  if (color != Color(0xff000000)) {
+    theme->focusColor_ = color;
+  }
+
+  auto hoverColor = themeStyle->GetAttr<Color>(THEME_ATTR_HOVER_COLOR,
+                                               Color::FromRGBO(0, 0, 0, 0.05));
+  if (hoverColor != Color(0xff000000)) {
+    theme->hoverHighlightEnd_ = hoverColor;
+  }
+  return theme;
 }
 } // namespace OHOS::Ace

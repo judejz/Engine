@@ -29,22 +29,18 @@
 namespace OHOS::Ace {
 namespace {
 
-constexpr int LOG_LEVEL[] = { ANDROID_LOG_DEBUG, ANDROID_LOG_INFO, ANDROID_LOG_WARN, ANDROID_LOG_ERROR,
-    ANDROID_LOG_FATAL };
+constexpr int LOG_LEVEL[] = {ANDROID_LOG_DEBUG, ANDROID_LOG_INFO,
+                             ANDROID_LOG_WARN, ANDROID_LOG_ERROR,
+                             ANDROID_LOG_FATAL};
 
-const char* LOG_TAGS[] = {
+const char *LOG_TAGS[] = {
     "Ace",
     "JSApp",
 };
 
 #ifdef ACE_INSTANCE_LOG
-constexpr const char* INSTANCE_ID_GEN_REASONS[] = {
-    "scope",
-    "active",
-    "default",
-    "singleton",
-    "foreground",
-    "undefined",
+constexpr const char *INSTANCE_ID_GEN_REASONS[] = {
+    "scope", "active", "default", "singleton", "foreground", "undefined",
 };
 #endif
 
@@ -53,53 +49,49 @@ constexpr const char* INSTANCE_ID_GEN_REASONS[] = {
 // Initialize the static member object
 LogLevel LogWrapper::level_ = LogLevel::DEBUG;
 
-char LogWrapper::GetSeparatorCharacter()
-{
-    return '/';
-}
+char LogWrapper::GetSeparatorCharacter() { return '/'; }
 
-void LogWrapper::PrintLog(LogDomain domain, LogLevel level, AceLogTag tag, const char* fmt, va_list args)
-{
-    std::string newFmt(fmt);
-    StripFormatString("{public}", newFmt);
-    StripFormatString("{private}", newFmt);
-    __android_log_vprint(
-        LOG_LEVEL[static_cast<int>(level)], LOG_TAGS[static_cast<uint32_t>(domain)], newFmt.c_str(), args);
+void LogWrapper::PrintLog(LogDomain domain, LogLevel level, AceLogTag tag,
+                          const char *fmt, va_list args) {
+  std::string newFmt(fmt);
+  StripFormatString("{public}", newFmt);
+  StripFormatString("{private}", newFmt);
+  __android_log_vprint(LOG_LEVEL[static_cast<int>(level)],
+                       LOG_TAGS[static_cast<uint32_t>(domain)], newFmt.c_str(),
+                       args);
 }
 
 #ifdef ACE_INSTANCE_LOG
-int32_t LogWrapper::GetId()
-{
-    return Container::CurrentId();
-}
+int32_t LogWrapper::GetId() { return Container::CurrentId(); }
 
-const std::string LogWrapper::GetIdWithReason()
-{
-    int32_t currentId = ContainerScope::CurrentId();
-    std::pair<int32_t, InstanceIdGenReason> idWithReason = ContainerScope::CurrentIdWithReason();
-    return std::to_string(currentId) + ":" + std::to_string(idWithReason.first) + ":" +
-           INSTANCE_ID_GEN_REASONS[static_cast<uint32_t>(idWithReason.second)];
+const std::string LogWrapper::GetIdWithReason() {
+  int32_t currentId = ContainerScope::CurrentId();
+  std::pair<int32_t, InstanceIdGenReason> idWithReason =
+      ContainerScope::CurrentIdWithReason();
+  return std::to_string(currentId) + ":" + std::to_string(idWithReason.first) +
+         ":" +
+         INSTANCE_ID_GEN_REASONS[static_cast<uint32_t>(idWithReason.second)];
 }
 #endif
 
-bool LogBacktrace(size_t maxFrameNums)
-{
-    static const char* (*pfnGetTrace)(size_t, size_t);
+bool LogBacktrace(size_t maxFrameNums) {
+  static const char *(*pfnGetTrace)(size_t, size_t);
 #ifdef _GNU_SOURCE
-    if (!pfnGetTrace) {
-        pfnGetTrace = (decltype(pfnGetTrace))dlsym(RTLD_DEFAULT, "GetTrace");
-    }
+  if (!pfnGetTrace) {
+    pfnGetTrace = (decltype(pfnGetTrace))dlsym(RTLD_DEFAULT, "GetTrace");
+  }
 #endif
-    if (!pfnGetTrace) {
-        return false;
-    }
+  if (!pfnGetTrace) {
+    return false;
+  }
 
-    static std::mutex mtx;
-    std::lock_guard lock(mtx);
-    size_t skipFrameNum = 2;
-    LOGI("Backtrace: skipFrameNum=%{public}zu maxFrameNums=%{public}zu\n%{public}s",
-        skipFrameNum, maxFrameNums, pfnGetTrace(skipFrameNum, maxFrameNums));
-    return true;
+  static std::mutex mtx;
+  std::lock_guard lock(mtx);
+  size_t skipFrameNum = 2;
+  LOGI("Backtrace: skipFrameNum=%{public}zu "
+       "maxFrameNums=%{public}zu\n%{public}s",
+       skipFrameNum, maxFrameNums, pfnGetTrace(skipFrameNum, maxFrameNums));
+  return true;
 }
 
 } // namespace OHOS::Ace

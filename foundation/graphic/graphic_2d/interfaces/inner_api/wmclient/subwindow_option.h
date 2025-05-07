@@ -24,21 +24,21 @@
 namespace OHOS {
 class SubwindowOption : public RefBase {
 public:
-    static sptr<SubwindowOption> Get();
+  static sptr<SubwindowOption> Get();
 
-    virtual GSError SetWindowType(SubwindowType type) = 0;
-    virtual GSError SetX(int32_t x) = 0;
-    virtual GSError SetY(int32_t y) = 0;
-    virtual GSError SetWidth(uint32_t w) = 0;
-    virtual GSError SetHeight(uint32_t h) = 0;
-    virtual GSError SetConsumerSurface(const sptr<Surface> &surf) = 0;
+  virtual GSError SetWindowType(SubwindowType type) = 0;
+  virtual GSError SetX(int32_t x) = 0;
+  virtual GSError SetY(int32_t y) = 0;
+  virtual GSError SetWidth(uint32_t w) = 0;
+  virtual GSError SetHeight(uint32_t h) = 0;
+  virtual GSError SetConsumerSurface(const sptr<Surface> &surf) = 0;
 
-    virtual SubwindowType GetWindowType() const = 0;
-    virtual int32_t GetX() const = 0;
-    virtual int32_t GetY() const = 0;
-    virtual uint32_t GetWidth() const = 0;
-    virtual uint32_t GetHeight() const = 0;
-    virtual sptr<Surface> GetConsumerSurface() const = 0;
+  virtual SubwindowType GetWindowType() const = 0;
+  virtual int32_t GetX() const = 0;
+  virtual int32_t GetY() const = 0;
+  virtual uint32_t GetWidth() const = 0;
+  virtual uint32_t GetHeight() const = 0;
+  virtual sptr<Surface> GetConsumerSurface() const = 0;
 };
 } // namespace OHOS
 

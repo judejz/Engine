@@ -25,61 +25,64 @@
 namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT SpringMotion : public Motion {
-    DECLARE_ACE_TYPE(SpringMotion, Motion);
+  DECLARE_ACE_TYPE(SpringMotion, Motion);
 
 public:
-    SpringMotion(double start, double end, double velocity, const RefPtr<SpringProperty>& spring);
+  SpringMotion(double start, double end, double velocity,
+               const RefPtr<SpringProperty> &spring);
 
-    ~SpringMotion() override = default;
+  ~SpringMotion() override = default;
 
-    void Move(float offsetTime) override;
+  void Move(float offsetTime) override;
 
-    SpringModelType GetType();
+  SpringModelType GetType();
 
-    double GetCurrentPosition() override;
+  double GetCurrentPosition() override;
 
-    double GetCurrentVelocity() override;
+  double GetCurrentVelocity() override;
 
-    double GetEndValue() const;
+  double GetEndValue() const;
 
-    bool IsCompleted(double value, double velocity) const;
+  bool IsCompleted(double value, double velocity) const;
 
-    bool IsCompleted() override;
+  bool IsCompleted() override;
 
-    void SetAccuracy(double accuracy);
+  void SetAccuracy(double accuracy);
 
-    void SetVelocityAccuracy(double velocityAccuracy);
+  void SetVelocityAccuracy(double velocityAccuracy);
 
-    void Reset(double start, double end, double velocity, const RefPtr<SpringProperty>& spring);
+  void Reset(double start, double end, double velocity,
+             const RefPtr<SpringProperty> &spring);
 
-    std::string GetMotionType() const override;
+  std::string GetMotionType() const override;
 
 protected:
-    double endPosition_ = 0.0;
-    double currentPosition_ = 0.0;
-    double currentVelocity_ = 0.0;
-    double accuracy_ = NEAR_ZERO;
-    double velocityAccuracy_ = NEAR_ZERO;
-    RefPtr<SpringModel> model_;
+  double endPosition_ = 0.0;
+  double currentPosition_ = 0.0;
+  double currentVelocity_ = 0.0;
+  double accuracy_ = NEAR_ZERO;
+  double velocityAccuracy_ = NEAR_ZERO;
+  RefPtr<SpringModel> model_;
 
 private:
-    // the threshold close to zero
-    static constexpr double NEAR_ZERO = 0.1;
+  // the threshold close to zero
+  static constexpr double NEAR_ZERO = 0.1;
 };
 
 class ScrollSpringMotion : public SpringMotion {
-    DECLARE_ACE_TYPE(ScrollSpringMotion, SpringMotion);
+  DECLARE_ACE_TYPE(ScrollSpringMotion, SpringMotion);
 
 public:
-    ScrollSpringMotion(double start, double end, double velocity, const RefPtr<SpringProperty>& spring);
+  ScrollSpringMotion(double start, double end, double velocity,
+                     const RefPtr<SpringProperty> &spring);
 
-    ~ScrollSpringMotion() override = default;
-    
-    void Move(float offsetTime) override;
+  ~ScrollSpringMotion() override = default;
 
-    bool IsCompleted() override;
+  void Move(float offsetTime) override;
 
-    double GetCurrentPosition() override;
+  bool IsCompleted() override;
+
+  double GetCurrentPosition() override;
 };
 
 } // namespace OHOS::Ace

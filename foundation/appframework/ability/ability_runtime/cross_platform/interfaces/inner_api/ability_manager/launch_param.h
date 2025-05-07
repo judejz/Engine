@@ -24,11 +24,11 @@ namespace Platform {
  * LaunchReason defines the reason of launching ability.
  */
 enum LaunchReason {
-    LAUNCHREASON_UNKNOWN = 0,
-    LAUNCHREASON_START_ABILITY,
-    LAUNCHREASON_CALL,
-    LAUNCHREASON_CONTINUATION,
-    LAUNCHREASON_APP_RECOVERY
+  LAUNCHREASON_UNKNOWN = 0,
+  LAUNCHREASON_START_ABILITY,
+  LAUNCHREASON_CALL,
+  LAUNCHREASON_CONTINUATION,
+  LAUNCHREASON_APP_RECOVERY
 };
 
 /**
@@ -36,9 +36,9 @@ enum LaunchReason {
  * LastExitReason defines the reason of last exist.
  */
 enum LastExitReason {
-    LASTEXITREASON_UNKNOWN = 0,
-    LASTEXITREASON_ABILITY_NOT_RESPONDING,
-    LASTEXITREASON_NORMAL
+  LASTEXITREASON_UNKNOWN = 0,
+  LASTEXITREASON_ABILITY_NOT_RESPONDING,
+  LASTEXITREASON_NORMAL
 };
 
 /**
@@ -46,8 +46,8 @@ enum LastExitReason {
  * LaunchParam is used to save information about ability launch param.
  */
 struct LaunchParam {
-    LaunchReason launchReason = LaunchReason::LAUNCHREASON_UNKNOWN;
-    LastExitReason lastExitReason = LastExitReason::LASTEXITREASON_NORMAL;
+  LaunchReason launchReason = LaunchReason::LAUNCHREASON_UNKNOWN;
+  LastExitReason lastExitReason = LastExitReason::LASTEXITREASON_NORMAL;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

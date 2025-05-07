@@ -32,61 +32,57 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-const uint8_t* DATA = nullptr;
+const uint8_t *DATA = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 } // namespace
 
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (DATA == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, DATA + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (DATA == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, DATA + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
-bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
+bool DoSomethingInterestingWithMyAPI(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
+
+  // initialize
+  DATA = data;
+  g_size = size;
+  g_pos = 0;
+
+  uint32_t code = GetData<uint32_t>();
+  MessageParcel value;
+  MessageParcel reply;
+  MessageOption option;
+  class MyApplicationAgentStub : public OHOS::Rosen::RSApplicationAgentStub {
+  public:
+    void
+    OnTransaction(std::shared_ptr<RSTransactionData> transactionData) override {
+      if (transactionData != nullptr) {
+        return;
+      }
     }
-
-    // initialize
-    DATA = data;
-    g_size = size;
-    g_pos = 0;
-
-    uint32_t code = GetData<uint32_t>();
-    MessageParcel value;
-    MessageParcel reply;
-    MessageOption option;
-    class MyApplicationAgentStub : public OHOS::Rosen::RSApplicationAgentStub {
-    public:
-        void OnTransaction(std::shared_ptr<RSTransactionData> transactionData) override
-        {
-            if (transactionData != nullptr) {
-                return;
-            }
-        }
-    };
-    MyApplicationAgentStub myApplicationAgentStub;
-    myApplicationAgentStub.OnRemoteRequest(code, value, reply, option);
-    return true;
+  };
+  MyApplicationAgentStub myApplicationAgentStub;
+  myApplicationAgentStub.OnRemoteRequest(code, value, reply, option);
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoSomethingInterestingWithMyAPI(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoSomethingInterestingWithMyAPI(data, size);
+  return 0;
 }

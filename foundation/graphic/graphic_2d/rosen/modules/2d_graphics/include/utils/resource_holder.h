@@ -22,13 +22,14 @@ namespace Rosen {
 namespace Drawing {
 class DRAWING_API ResourceHolder final {
 public:
-    ResourceHolder();
-    ~ResourceHolder() = default;
-    void HoldResource(const std::shared_ptr<Drawing::Image>& img);
-    void ReleaseResource();
-    bool IsEmpty();
+  ResourceHolder();
+  ~ResourceHolder() = default;
+  void HoldResource(const std::shared_ptr<Drawing::Image> &img);
+  void ReleaseResource();
+  bool IsEmpty();
+
 private:
-    std::shared_ptr<ResourceHolderImpl> impl_;
+  std::shared_ptr<ResourceHolderImpl> impl_;
 };
 } // namespace Drawing
 } // namespace Rosen

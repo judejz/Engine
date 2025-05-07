@@ -17,20 +17,20 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-std::shared_ptr<Data> SkiaHelper::FlattenableSerialize(const SkFlattenable* flattenable)
-{
-    if (flattenable == nullptr) {
-        LOGD("SkiaHelper::FlattenableSerialize, flattenable is nullptr!");
-        return nullptr;
-    }
+std::shared_ptr<Data>
+SkiaHelper::FlattenableSerialize(const SkFlattenable *flattenable) {
+  if (flattenable == nullptr) {
+    LOGD("SkiaHelper::FlattenableSerialize, flattenable is nullptr!");
+    return nullptr;
+  }
 
-    SkBinaryWriteBuffer writer;
-    writer.writeFlattenable(flattenable);
-    size_t length = writer.bytesWritten();
-    std::shared_ptr<Data> data = std::make_shared<Data>();
-    data->BuildUninitialized(length);
-    writer.writeToMemory(data->WritableData());
-    return data;
+  SkBinaryWriteBuffer writer;
+  writer.writeFlattenable(flattenable);
+  size_t length = writer.bytesWritten();
+  std::shared_ptr<Data> data = std::make_shared<Data>();
+  data->BuildUninitialized(length);
+  writer.writeToMemory(data->WritableData());
+  return data;
 }
 
 } // namespace Drawing

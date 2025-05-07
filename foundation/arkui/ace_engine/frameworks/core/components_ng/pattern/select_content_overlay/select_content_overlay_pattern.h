@@ -22,39 +22,39 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT SelectContentOverlayPattern : public SelectOverlayPattern {
-    DECLARE_ACE_TYPE(SelectContentOverlayPattern, SelectOverlayPattern);
+  DECLARE_ACE_TYPE(SelectContentOverlayPattern, SelectOverlayPattern);
 
 public:
-    explicit SelectContentOverlayPattern(std::shared_ptr<SelectOverlayInfo> info, SelectOverlayMode mode)
-        : SelectOverlayPattern(info, mode)
-    {}
-    ~SelectContentOverlayPattern() override = default;
+  explicit SelectContentOverlayPattern(std::shared_ptr<SelectOverlayInfo> info,
+                                       SelectOverlayMode mode)
+      : SelectOverlayPattern(info, mode) {}
+  ~SelectContentOverlayPattern() override = default;
 
-    void UpdateMenuIsShow(bool menuIsShow, bool noAnimation = false);
-    void UpdateMenuInfo(const SelectMenuInfo& info);
-    void UpdateIsShowHandleLine(bool isShowHandleLine);
-    void UpdateIsSingleHandle(bool isSingleHandle);
-    void RestartHiddenHandleTask(bool isDelay);
-    void CancelHiddenHandleTask();
-    SelectMenuInfo GetSelectMenuInfo();
-    void UpdateViewPort(const std::optional<RectF>& viewPort);
-    void UpdateSelectArea(const RectF& selectArea) override;
-    void SetHandleCircleIsShow(bool isFirst, bool isShow);
-    void SetIsHandleLineShow(bool isShow);
+  void UpdateMenuIsShow(bool menuIsShow, bool noAnimation = false);
+  void UpdateMenuInfo(const SelectMenuInfo &info);
+  void UpdateIsShowHandleLine(bool isShowHandleLine);
+  void UpdateIsSingleHandle(bool isSingleHandle);
+  void RestartHiddenHandleTask(bool isDelay);
+  void CancelHiddenHandleTask();
+  SelectMenuInfo GetSelectMenuInfo();
+  void UpdateViewPort(const std::optional<RectF> &viewPort);
+  void UpdateSelectArea(const RectF &selectArea) override;
+  void SetHandleCircleIsShow(bool isFirst, bool isShow);
+  void SetIsHandleLineShow(bool isShow);
 
 protected:
-    void CheckHandleReverse() override;
-    void UpdateHandleHotZone() override;
+  void CheckHandleReverse() override;
+  void UpdateHandleHotZone() override;
 
 private:
-    bool UpdateHandleHotZoneWithPoint();
-    void UpdateHandleHotRegion(RectF& hotRegion, const OffsetF& offset);
-    DimensionRect ConvertToHotRect(const RectF& rect);
-    bool IsHandleInSameLine(const RectF& first, const RectF& second);
-    OffsetF GetHandleHotZoneOffset(bool isFirst, float raidus, bool handleOnTop);
+  bool UpdateHandleHotZoneWithPoint();
+  void UpdateHandleHotRegion(RectF &hotRegion, const OffsetF &offset);
+  DimensionRect ConvertToHotRect(const RectF &rect);
+  bool IsHandleInSameLine(const RectF &first, const RectF &second);
+  OffsetF GetHandleHotZoneOffset(bool isFirst, float raidus, bool handleOnTop);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(SelectContentOverlayPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(SelectContentOverlayPattern);
 };
 } // namespace OHOS::Ace::NG
 

@@ -14,8 +14,8 @@
  */
 
 #include "fstream"
-#include "gtest/gtest.h"
 #include "pixel_map.h"
+#include "gtest/gtest.h"
 
 #include "common/rs_common_tools.h"
 using namespace testing;
@@ -24,10 +24,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSCommonToolsTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSCommonToolsTest::SetUpTestCase() {}
@@ -41,10 +41,9 @@ void RSCommonToolsTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issuesI9OX7J
  */
-HWTEST_F(RSCommonToolsTest, GetLocalTimeTest, TestSize.Level1)
-{
-    std::string currentTime = CommonTools::GetLocalTime();
-    EXPECT_FALSE(currentTime.empty());
+HWTEST_F(RSCommonToolsTest, GetLocalTimeTest, TestSize.Level1) {
+  std::string currentTime = CommonTools::GetLocalTime();
+  EXPECT_FALSE(currentTime.empty());
 }
 
 /**
@@ -53,19 +52,18 @@ HWTEST_F(RSCommonToolsTest, GetLocalTimeTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issuesI9OX7J
  */
-HWTEST_F(RSCommonToolsTest, SavePixelmapToFileTest, TestSize.Level1)
-{
-    Media::InitializationOptions opts;
-    opts.size.width = 512;
-    opts.size.height = 512;
-    opts.editable = true;
-    auto pixelMap = Media::PixelMap::Create(opts);
-    EXPECT_FALSE(pixelMap == nullptr);
-    auto shpPixelMap = std::shared_ptr<Media::PixelMap>(pixelMap.release());
-    std::string dst = "/path/to/nonexistent/directory/";
-    CommonTools::SavePixelmapToFile(shpPixelMap, dst);
-    dst = "";
-    CommonTools::SavePixelmapToFile(shpPixelMap, dst);
-    EXPECT_FALSE(shpPixelMap == nullptr);
+HWTEST_F(RSCommonToolsTest, SavePixelmapToFileTest, TestSize.Level1) {
+  Media::InitializationOptions opts;
+  opts.size.width = 512;
+  opts.size.height = 512;
+  opts.editable = true;
+  auto pixelMap = Media::PixelMap::Create(opts);
+  EXPECT_FALSE(pixelMap == nullptr);
+  auto shpPixelMap = std::shared_ptr<Media::PixelMap>(pixelMap.release());
+  std::string dst = "/path/to/nonexistent/directory/";
+  CommonTools::SavePixelmapToFile(shpPixelMap, dst);
+  dst = "";
+  CommonTools::SavePixelmapToFile(shpPixelMap, dst);
+  EXPECT_FALSE(shpPixelMap == nullptr);
 }
 } // namespace OHOS::Rosen

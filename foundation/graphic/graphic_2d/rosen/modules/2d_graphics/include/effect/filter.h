@@ -28,41 +28,41 @@ namespace Rosen {
 namespace Drawing {
 class DRAWING_API Filter {
 public:
-    enum class FilterQuality {
-        NONE,
-        LOW,
-        MEDIUM,
-        HIGH,
-    };
+  enum class FilterQuality {
+    NONE,
+    LOW,
+    MEDIUM,
+    HIGH,
+  };
 
-    Filter() noexcept;
-    ~Filter() {};
+  Filter() noexcept;
+  ~Filter(){};
 
-    void SetColorFilter(std::shared_ptr<ColorFilter> colorFilter);
-    std::shared_ptr<ColorFilter> GetColorFilter() const;
-    const ColorFilter* GetColorFilterPtr() const;
+  void SetColorFilter(std::shared_ptr<ColorFilter> colorFilter);
+  std::shared_ptr<ColorFilter> GetColorFilter() const;
+  const ColorFilter *GetColorFilterPtr() const;
 
-    void SetImageFilter(std::shared_ptr<ImageFilter> imageFilter);
-    std::shared_ptr<ImageFilter> GetImageFilter() const;
-    const ImageFilter* GetImageFilterPtr() const;
+  void SetImageFilter(std::shared_ptr<ImageFilter> imageFilter);
+  std::shared_ptr<ImageFilter> GetImageFilter() const;
+  const ImageFilter *GetImageFilterPtr() const;
 
-    void SetMaskFilter(std::shared_ptr<MaskFilter> maskFilter);
-    std::shared_ptr<MaskFilter> GetMaskFilter() const;
-    const MaskFilter* GetMaskFilterPtr() const;
+  void SetMaskFilter(std::shared_ptr<MaskFilter> maskFilter);
+  std::shared_ptr<MaskFilter> GetMaskFilter() const;
+  const MaskFilter *GetMaskFilterPtr() const;
 
-    FilterQuality GetFilterQuality() const;
-    void SetFilterQuality(FilterQuality fq);
+  FilterQuality GetFilterQuality() const;
+  void SetFilterQuality(FilterQuality fq);
 
-    void Reset();
+  void Reset();
 
-    friend bool operator==(const Filter& f1, const Filter& f2);
-    friend bool operator!=(const Filter& f1, const Filter& f2);
+  friend bool operator==(const Filter &f1, const Filter &f2);
+  friend bool operator!=(const Filter &f1, const Filter &f2);
 
 private:
-    std::shared_ptr<ColorFilter> colorFilter_;
-    std::shared_ptr<ImageFilter> imageFilter_;
-    std::shared_ptr<MaskFilter> maskFilter_;
-    FilterQuality filterQuality_;
+  std::shared_ptr<ColorFilter> colorFilter_;
+  std::shared_ptr<ImageFilter> imageFilter_;
+  std::shared_ptr<MaskFilter> maskFilter_;
+  FilterQuality filterQuality_;
 };
 } // namespace Drawing
 } // namespace Rosen

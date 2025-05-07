@@ -21,77 +21,71 @@
 #include <queue>
 #include <unordered_map>
 
-#include <surface.h>
 #include "EGL/egl.h"
 #include "EGL/eglext.h"
 #include "GLES/gl.h"
 #include "GLES/glext.h"
 #include "GLES3/gl32.h"
-#include "sync_fence.h"
 #include "pipeline/rs_context.h"
+#include "sync_fence.h"
+#include <surface.h>
 
 namespace OHOS {
 namespace Rosen {
 class ImageCacheSeq {
 public:
-    static std::unique_ptr<ImageCacheSeq> Create(
-        EGLDisplay eglDisplay,
-        EGLContext eglContext,
-        const sptr<OHOS::SurfaceBuffer>& buffer);
+  static std::unique_ptr<ImageCacheSeq>
+  Create(EGLDisplay eglDisplay, EGLContext eglContext,
+         const sptr<OHOS::SurfaceBuffer> &buffer);
 
-    ImageCacheSeq(
-        EGLDisplay eglDisplay,
-        EGLImageKHR eglImage,
-        EGLClientBuffer eglClientBuffer);
-    ~ImageCacheSeq() noexcept;
+  ImageCacheSeq(EGLDisplay eglDisplay, EGLImageKHR eglImage,
+                EGLClientBuffer eglClientBuffer);
+  ~ImageCacheSeq() noexcept;
 
-    GLuint TextureId() const
-    {
-        return textureId_;
-    }
+  GLuint TextureId() const { return textureId_; }
 
-    pid_t GetThreadIndex() const
-    {
-        return threadIndex_;
-    }
+  pid_t GetThreadIndex() const { return threadIndex_; }
 
-    void SetThreadIndex(const pid_t threadIndex)
-    {
-        threadIndex_ = threadIndex;
-    }
+  void SetThreadIndex(const pid_t threadIndex) { threadIndex_ = threadIndex; }
+
 private:
-    // generate a texture and bind eglImage to it.
-    bool BindToTexture();
+  // generate a texture and bind eglImage to it.
+  bool BindToTexture();
 
-    EGLDisplay eglDisplay_ = EGL_NO_DISPLAY;
-    EGLImageKHR eglImage_ = EGL_NO_IMAGE_KHR;
-    EGLClientBuffer eglClientBuffer_ = nullptr;
-    GLuint textureId_ = 0;
-    pid_t threadIndex_ = 0;
+  EGLDisplay eglDisplay_ = EGL_NO_DISPLAY;
+  EGLImageKHR eglImage_ = EGL_NO_IMAGE_KHR;
+  EGLClientBuffer eglClientBuffer_ = nullptr;
+  GLuint textureId_ = 0;
+  pid_t threadIndex_ = 0;
 };
 
 class RSEglImageManager {
 public:
-    explicit RSEglImageManager(EGLDisplay display);
-    ~RSEglImageManager() noexcept = default;
+  explicit RSEglImageManager(EGLDisplay display);
+  ~RSEglImageManager() noexcept = default;
 
-    GLuint MapEglImageFromSurfaceBuffer(const sptr<OHOS::SurfaceBuffer>& buffer,
-        const sptr<SyncFence>& acquireFence, pid_t threadIndex);
-    void UnMapEglImageFromSurfaceBuffer(int32_t seqNum);
-    void UnMapEglImageFromSurfaceBufferForUniRedraw(int32_t seqNum);
-    void ShrinkCachesIfNeeded(bool isForUniRedraw = false); // only used for divided_render
-    std::unique_ptr<ImageCacheSeq> CreateImageCacheFromBuffer(const sptr<OHOS::SurfaceBuffer>& buffer,
-        const sptr<SyncFence>& acquireFence);
+  GLuint MapEglImageFromSurfaceBuffer(const sptr<OHOS::SurfaceBuffer> &buffer,
+                                      const sptr<SyncFence> &acquireFence,
+                                      pid_t threadIndex);
+  void UnMapEglImageFromSurfaceBuffer(int32_t seqNum);
+  void UnMapEglImageFromSurfaceBufferForUniRedraw(int32_t seqNum);
+  void ShrinkCachesIfNeeded(
+      bool isForUniRedraw = false); // only used for divided_render
+  std::unique_ptr<ImageCacheSeq>
+  CreateImageCacheFromBuffer(const sptr<OHOS::SurfaceBuffer> &buffer,
+                             const sptr<SyncFence> &acquireFence);
+
 private:
-    void WaitAcquireFence(const sptr<SyncFence>& acquireFence);
-    GLuint CreateImageCacheFromBuffer(const sptr<OHOS::SurfaceBuffer>& buffer,
-        const pid_t threadIndex);
+  void WaitAcquireFence(const sptr<SyncFence> &acquireFence);
+  GLuint CreateImageCacheFromBuffer(const sptr<OHOS::SurfaceBuffer> &buffer,
+                                    const pid_t threadIndex);
 
-    mutable std::mutex opMutex_;
-    static constexpr size_t MAX_CACHE_SIZE = 16;
-    std::queue<int32_t> cacheQueue_; // fifo, size restricted by MAX_CACHE_SIZE
-    std::unordered_map<int32_t, std::unique_ptr<ImageCacheSeq>> imageCacheSeqs_; // guarded by opMutex_.
-    EGLDisplay eglDisplay_ = EGL_NO_DISPLAY;
+  mutable std::mutex opMutex_;
+  static constexpr size_t MAX_CACHE_SIZE = 16;
+  std::queue<int32_t> cacheQueue_; // fifo, size restricted by MAX_CACHE_SIZE
+  std::unordered_map<int32_t, std::unique_ptr<ImageCacheSeq>>
+      imageCacheSeqs_; // guarded by opMutex_.
+  EGLDisplay eglDisplay_ = EGL_NO_DISPLAY;
 };
 } // namespace Rosen
 } // namespace OHOS

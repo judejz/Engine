@@ -28,23 +28,28 @@
 namespace OHOS::Ace {
 
 class RosenRenderTextSpan final : public RenderTextSpan {
-    DECLARE_ACE_TYPE(RosenRenderTextSpan, RenderTextSpan);
+  DECLARE_ACE_TYPE(RosenRenderTextSpan, RenderTextSpan);
 
 public:
-    RosenRenderTextSpan() = default;
-    ~RosenRenderTextSpan() override = default;
+  RosenRenderTextSpan() = default;
+  ~RosenRenderTextSpan() override = default;
 
-    // Called by parent to add text with style to builder.
+  // Called by parent to add text with style to builder.
 #ifndef USE_GRAPHIC_TEXT_GINE
-    void UpdateText(txt::ParagraphBuilder& builder,
-        std::map<int32_t, std::map<GestureType, EventMarker>>& touchRegions, std::string& textValue);
+  void UpdateText(
+      txt::ParagraphBuilder &builder,
+      std::map<int32_t, std::map<GestureType, EventMarker>> &touchRegions,
+      std::string &textValue);
 #else
-    void UpdateText(Rosen::TypographyCreate& builder,
-        std::map<int32_t, std::map<GestureType, EventMarker>>& touchRegions, std::string& textValue);
+  void UpdateText(
+      Rosen::TypographyCreate &builder,
+      std::map<int32_t, std::map<GestureType, EventMarker>> &touchRegions,
+      std::string &textValue);
 #endif
 
 private:
-    void UpdateTouchRegions(std::map<int32_t, std::map<GestureType, EventMarker>>& touchRegions);
+  void UpdateTouchRegions(
+      std::map<int32_t, std::map<GestureType, EventMarker>> &touchRegions);
 };
 
 } // namespace OHOS::Ace

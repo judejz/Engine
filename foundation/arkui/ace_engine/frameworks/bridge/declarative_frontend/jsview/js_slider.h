@@ -22,46 +22,47 @@
 namespace OHOS::Ace::Framework {
 
 enum class SliderStyle {
-    OUTSET = 0,
-    INSET,
-    NONE,
-    CAPSULE,
+  OUTSET = 0,
+  INSET,
+  NONE,
+  CAPSULE,
 };
 
 enum class SliderChangeMode {
-    BEGIN = 0,
-    MOVING,
-    END,
+  BEGIN = 0,
+  MOVING,
+  END,
 };
 
 class JSSlider : public JSViewAbstract {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
-    static void SetBlockColor(const JSCallbackInfo& info);
-    static void SetTrackColor(const JSCallbackInfo& info);
-    static void SetThickness(const JSCallbackInfo& info);
-    static void SetSelectedColor(const JSCallbackInfo& info);
-    static void SetMinLabel(const JSCallbackInfo& info);
-    static void SetMaxLabel(const JSCallbackInfo& info);
-    static void SetMinResponsiveDistance(const JSCallbackInfo& info);
-    static void SetShowSteps(const JSCallbackInfo& info);
-    static void SetShowTips(const JSCallbackInfo& info);
-    static void SetSliderInteractionMode(const JSCallbackInfo& info);
-    static void SetBlockBorderColor(const JSCallbackInfo& info);
-    static void SetBlockBorderWidth(const JSCallbackInfo& info);
-    static void SetStepColor(const JSCallbackInfo& info);
-    static void SetTrackBorderRadius(const JSCallbackInfo& info);
-    static void SetSelectedBorderRadius(const JSCallbackInfo& info);
-    static void SetBlockSize(const JSCallbackInfo& info);
-    static void SetBlockStyle(const JSCallbackInfo& info);
-    static void SetStepSize(const JSCallbackInfo& info);
-    static void OnChange(const JSCallbackInfo& info);
-    static void SetValidSlideRange(const JSCallbackInfo& info);
+  static void Create(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
+  static void SetBlockColor(const JSCallbackInfo &info);
+  static void SetTrackColor(const JSCallbackInfo &info);
+  static void SetThickness(const JSCallbackInfo &info);
+  static void SetSelectedColor(const JSCallbackInfo &info);
+  static void SetMinLabel(const JSCallbackInfo &info);
+  static void SetMaxLabel(const JSCallbackInfo &info);
+  static void SetMinResponsiveDistance(const JSCallbackInfo &info);
+  static void SetShowSteps(const JSCallbackInfo &info);
+  static void SetShowTips(const JSCallbackInfo &info);
+  static void SetSliderInteractionMode(const JSCallbackInfo &info);
+  static void SetBlockBorderColor(const JSCallbackInfo &info);
+  static void SetBlockBorderWidth(const JSCallbackInfo &info);
+  static void SetStepColor(const JSCallbackInfo &info);
+  static void SetTrackBorderRadius(const JSCallbackInfo &info);
+  static void SetSelectedBorderRadius(const JSCallbackInfo &info);
+  static void SetBlockSize(const JSCallbackInfo &info);
+  static void SetBlockStyle(const JSCallbackInfo &info);
+  static void SetStepSize(const JSCallbackInfo &info);
+  static void OnChange(const JSCallbackInfo &info);
+  static void SetValidSlideRange(const JSCallbackInfo &info);
 
 private:
-    static void ResetBlockStyle();
-    static bool ConvertGradientColor(const JsiRef<JsiValue>& param, NG::Gradient& gradient);
+  static void ResetBlockStyle();
+  static bool ConvertGradientColor(const JsiRef<JsiValue> &param,
+                                   NG::Gradient &gradient);
 };
 
 } // namespace OHOS::Ace::Framework

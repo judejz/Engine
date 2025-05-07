@@ -24,13 +24,13 @@
 extern "C" {
 #endif
 
-const struct ArkUINodeModifiers* GetArkUINodeModifiers(void);
+const struct ArkUINodeModifiers *GetArkUINodeModifiers(void);
 
 // use internal, not for export.
-const struct ArkUIFullNodeAPI* GetArkUIFullNodeAPI(void);
-const struct CJUINodeModifiers* GetCJUINodeModifiers(void);
-void SendArkUIAsyncEvent(struct ArkUINodeEvent* event);
-void SendArkUIAsyncCustomEvent(struct ArkUICustomNodeEvent* event);
+const struct ArkUIFullNodeAPI *GetArkUIFullNodeAPI(void);
+const struct CJUINodeModifiers *GetCJUINodeModifiers(void);
+void SendArkUIAsyncEvent(struct ArkUINodeEvent *event);
+void SendArkUIAsyncCustomEvent(struct ArkUICustomNodeEvent *event);
 #ifdef __cplusplus
 };
 #endif

@@ -19,34 +19,32 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> RenderSvgDefs::Create()
-{
-    return AceType::MakeRefPtr<RenderSvgDefs>();
+RefPtr<RenderNode> RenderSvgDefs::Create() {
+  return AceType::MakeRefPtr<RenderSvgDefs>();
 }
 
-void RenderSvgDefs::Update(const RefPtr<Component>& component)
-{
-    const RefPtr<SvgDefsComponent> svgDefsComponent = AceType::DynamicCast<SvgDefsComponent>(component);
-    if (!svgDefsComponent) {
-        LOGW("component is null");
-        return;
-    }
-    RenderSvgBase::SetPresentationAttrs(svgDefsComponent->GetDeclaration());
-    MarkNeedLayout();
+void RenderSvgDefs::Update(const RefPtr<Component> &component) {
+  const RefPtr<SvgDefsComponent> svgDefsComponent =
+      AceType::DynamicCast<SvgDefsComponent>(component);
+  if (!svgDefsComponent) {
+    LOGW("component is null");
+    return;
+  }
+  RenderSvgBase::SetPresentationAttrs(svgDefsComponent->GetDeclaration());
+  MarkNeedLayout();
 }
 
-void RenderSvgDefs::PerformLayout()
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("context is null");
-        return;
-    }
-    const auto& children = GetChildren();
-    for (const auto& child : children) {
-        child->Layout(GetLayoutParam());
-    }
-    SetLayoutSize(GetLayoutParam().GetMaxSize());
+void RenderSvgDefs::PerformLayout() {
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("context is null");
+    return;
+  }
+  const auto &children = GetChildren();
+  for (const auto &child : children) {
+    child->Layout(GetLayoutParam());
+  }
+  SetLayoutSize(GetLayoutParam().GetMaxSize());
 }
 
 } // namespace OHOS::Ace

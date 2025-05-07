@@ -19,49 +19,52 @@
 #include "core/common/task_runner_adapter_factory.h"
 
 namespace OHOS::Ace {
-std::unique_ptr<ThreadModelImpl> ThreadModelImpl::CreateThreadModel(
-    bool useCurrentEventRunner, bool hasUiThread, bool hasGpuThread)
-{
-    // Create threads
-    static size_t sCount = 1;
-    auto threadLabel = std::to_string(sCount++);
-    uint64_t typeMask = 0;
+std::unique_ptr<ThreadModelImpl>
+ThreadModelImpl::CreateThreadModel(bool useCurrentEventRunner, bool hasUiThread,
+                                   bool hasGpuThread) {
+  // Create threads
+  static size_t sCount = 1;
+  auto threadLabel = std::to_string(sCount++);
+  uint64_t typeMask = 0;
 
-    if (hasUiThread) {
-        typeMask |= ThreadContainer::ThreadType::UI;
-    }
-    if (hasGpuThread) {
-        typeMask |= ThreadContainer::ThreadType::GPU;
-    }
-    ThreadContainer threadContainer = { threadLabel, typeMask };
+  if (hasUiThread) {
+    typeMask |= ThreadContainer::ThreadType::UI;
+  }
+  if (hasGpuThread) {
+    typeMask |= ThreadContainer::ThreadType::GPU;
+  }
+  ThreadContainer threadContainer = {threadLabel, typeMask};
 
-    // Create Taskrunners
-    RefPtr<TaskRunnerAdapter> gpuRunner;
-    RefPtr<TaskRunnerAdapter> uiRunner;
+  // Create Taskrunners
+  RefPtr<TaskRunnerAdapter> gpuRunner;
+  RefPtr<TaskRunnerAdapter> uiRunner;
 
-    RefPtr<TaskRunnerAdapter> platformRunner = TaskRunnerAdapterFactory::Create(useCurrentEventRunner, "");
-    if (hasUiThread) {
-        uiRunner = threadContainer.uiThread;
-    } else {
-        uiRunner = platformRunner;
-    }
-    if (hasGpuThread) {
-        gpuRunner = threadContainer.gpuThread;
-    } else {
-        gpuRunner = uiRunner;
-    }
+  RefPtr<TaskRunnerAdapter> platformRunner =
+      TaskRunnerAdapterFactory::Create(useCurrentEventRunner, "");
+  if (hasUiThread) {
+    uiRunner = threadContainer.uiThread;
+  } else {
+    uiRunner = platformRunner;
+  }
+  if (hasGpuThread) {
+    gpuRunner = threadContainer.gpuThread;
+  } else {
+    gpuRunner = uiRunner;
+  }
 
-    TaskRunners taskRunners(threadLabel, platformRunner, gpuRunner, uiRunner, uiRunner);
+  TaskRunners taskRunners(threadLabel, platformRunner, gpuRunner, uiRunner,
+                          uiRunner);
 
-    return std::make_unique<ThreadModelImpl>(std::move(threadContainer), std::move(taskRunners));
+  return std::make_unique<ThreadModelImpl>(std::move(threadContainer),
+                                           std::move(taskRunners));
 }
 
-const TaskRunners& ThreadModelImpl::GetTaskRunners() const
-{
-    return taskRunners_;
+const TaskRunners &ThreadModelImpl::GetTaskRunners() const {
+  return taskRunners_;
 }
 
-ThreadModelImpl::ThreadModelImpl(ThreadContainer threadContainer, TaskRunners taskRunners)
-    : threadContainer_(std::move(threadContainer)), taskRunners_(std::move(taskRunners))
-{}
+ThreadModelImpl::ThreadModelImpl(ThreadContainer threadContainer,
+                                 TaskRunners taskRunners)
+    : threadContainer_(std::move(threadContainer)),
+      taskRunners_(std::move(taskRunners)) {}
 } // namespace OHOS::Ace

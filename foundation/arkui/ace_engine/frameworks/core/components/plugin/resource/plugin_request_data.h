@@ -24,34 +24,36 @@
 
 namespace OHOS::Ace {
 struct RequestPluginInfo {
-    int32_t id = 0;
-    std::string pluginName;
-    std::string bundleName;
-    std::string abilityName;
-    std::string moduleName;
-    std::string source;
-    std::string moduleResPath;
-    int32_t dimension = -1;
-    bool allowUpdate = true;
-    Dimension width;
-    Dimension height;
-    uint64_t index = GetNanoseconds();
+  int32_t id = 0;
+  std::string pluginName;
+  std::string bundleName;
+  std::string abilityName;
+  std::string moduleName;
+  std::string source;
+  std::string moduleResPath;
+  int32_t dimension = -1;
+  bool allowUpdate = true;
+  Dimension width;
+  Dimension height;
+  uint64_t index = GetNanoseconds();
 
-    std::string ToString() const
-    {
-        std::stringstream paramStream;
-        paramStream << bundleName << abilityName << moduleName << pluginName << source << dimension << index;
-        return paramStream.str();
-    }
+  std::string ToString() const {
+    std::stringstream paramStream;
+    paramStream << bundleName << abilityName << moduleName << pluginName
+                << source << dimension << index;
+    return paramStream.str();
+  }
 
-    bool operator==(const RequestPluginInfo& pluginInfo) const
-    {
-        return id == pluginInfo.id && pluginName == pluginInfo.pluginName && bundleName == pluginInfo.bundleName &&
-               abilityName == pluginInfo.abilityName && moduleName == pluginInfo.moduleName &&
-               source == pluginInfo.source && moduleResPath == pluginInfo.moduleResPath &&
-               dimension == pluginInfo.dimension && allowUpdate == pluginInfo.allowUpdate &&
-               width == pluginInfo.width && height == pluginInfo.height && index == pluginInfo.index;
-    }
+  bool operator==(const RequestPluginInfo &pluginInfo) const {
+    return id == pluginInfo.id && pluginName == pluginInfo.pluginName &&
+           bundleName == pluginInfo.bundleName &&
+           abilityName == pluginInfo.abilityName &&
+           moduleName == pluginInfo.moduleName && source == pluginInfo.source &&
+           moduleResPath == pluginInfo.moduleResPath &&
+           dimension == pluginInfo.dimension &&
+           allowUpdate == pluginInfo.allowUpdate && width == pluginInfo.width &&
+           height == pluginInfo.height && index == pluginInfo.index;
+  }
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PLUGIN_RESOURCE_PLUGIN_REQUEST_DATA_H

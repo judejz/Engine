@@ -24,29 +24,28 @@
 #include "core/components_ng/pattern/list/list_item_pattern.h"
 
 namespace OHOS::Ace::NG {
-bool ListItemAccessibilityProperty::IsSelected() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, false);
-    auto listItemPattern = frameNode->GetPattern<ListItemPattern>();
-    CHECK_NULL_RETURN(listItemPattern, false);
-    return listItemPattern->IsSelected();
+bool ListItemAccessibilityProperty::IsSelected() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, false);
+  auto listItemPattern = frameNode->GetPattern<ListItemPattern>();
+  CHECK_NULL_RETURN(listItemPattern, false);
+  return listItemPattern->IsSelected();
 }
 
-void ListItemAccessibilityProperty::SetSpecificSupportAction()
-{
-    AddSupportAction(AceAction::ACTION_SELECT);
-    AddSupportAction(AceAction::ACTION_CLEAR_SELECTION);
+void ListItemAccessibilityProperty::SetSpecificSupportAction() {
+  AddSupportAction(AceAction::ACTION_SELECT);
+  AddSupportAction(AceAction::ACTION_CLEAR_SELECTION);
 }
 
-void ListItemAccessibilityProperty::GetExtraElementInfo(Accessibility::ExtraElementInfo& extraElementInfo)
-{
+void ListItemAccessibilityProperty::GetExtraElementInfo(
+    Accessibility::ExtraElementInfo &extraElementInfo) {
 #if defined(OHOS_STANDARD_SYSTEM) and !defined(ACE_UNITTEST)
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_VOID(frameNode);
-    auto listItemPattern = frameNode->GetPattern<ListItemPattern>();
-    CHECK_NULL_VOID(listItemPattern);
-    extraElementInfo.SetExtraElementInfo("ListItemIndex", listItemPattern->GetIndexInList());
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_VOID(frameNode);
+  auto listItemPattern = frameNode->GetPattern<ListItemPattern>();
+  CHECK_NULL_VOID(listItemPattern);
+  extraElementInfo.SetExtraElementInfo("ListItemIndex",
+                                       listItemPattern->GetIndexInList());
 #endif
 }
 } // namespace OHOS::Ace::NG

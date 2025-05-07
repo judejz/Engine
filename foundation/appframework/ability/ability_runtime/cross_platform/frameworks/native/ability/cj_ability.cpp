@@ -14,110 +14,111 @@
  */
 #include "cj_ability.h"
 
+#include <cstdlib>
 #include <dlfcn.h>
 #include <regex>
-#include <cstdlib>
 
-#include "hilog.h"
-#include "cj_runtime.h"
 #include "cj_ability_object.h"
+#include "cj_runtime.h"
+#include "hilog.h"
 #include "window_view_adapter.h"
 
 namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {
 namespace {
-sptr<OHOS::Rosen::CJWindowStageImpl> CreateCJWindowStage(std::shared_ptr<Rosen::WindowStage> windowStage)
-{
-    auto id = OHOS_CreateCJWindowStage(windowStage);
-    return OHOS::FFI::FFIData::GetData<OHOS::Rosen::CJWindowStageImpl>(id);
+sptr<OHOS::Rosen::CJWindowStageImpl>
+CreateCJWindowStage(std::shared_ptr<Rosen::WindowStage> windowStage) {
+  auto id = OHOS_CreateCJWindowStage(windowStage);
+  return OHOS::FFI::FFIData::GetData<OHOS::Rosen::CJWindowStageImpl>(id);
 }
 } // namespace
 
-std::shared_ptr<Ability> CJAbility::Create(const std::unique_ptr<Runtime> &runtime)
-{
-    return std::make_shared<CJAbility>(static_cast<CJRuntime&>(*runtime));
+std::shared_ptr<Ability>
+CJAbility::Create(const std::unique_ptr<Runtime> &runtime) {
+  return std::make_shared<CJAbility>(static_cast<CJRuntime &>(*runtime));
 }
 
-CJAbility::CJAbility(CJRuntime& cjRuntime) : cjRuntime_(cjRuntime)
-{
-    HILOG_INFO("CJAbility::CJAbility called");
+CJAbility::CJAbility(CJRuntime &cjRuntime) : cjRuntime_(cjRuntime) {
+  HILOG_INFO("CJAbility::CJAbility called");
 }
 
-void CJAbility::Init(const std::shared_ptr<AppExecFwk::AbilityInfo>& abilityInfo)
-{
-    HILOG_INFO("CJAbility::Init begin.");
-    if (!abilityInfo) {
-        HILOG_ERROR("abilityInfo is nullptr");
-        return;
-    }
+void CJAbility::Init(
+    const std::shared_ptr<AppExecFwk::AbilityInfo> &abilityInfo) {
+  HILOG_INFO("CJAbility::Init begin.");
+  if (!abilityInfo) {
+    HILOG_ERROR("abilityInfo is nullptr");
+    return;
+  }
 
-    Ability::Init(abilityInfo);
-    cjAbilityObj_ = CJAbilityObject::LoadModule(abilityInfo->name);
-    if (cjAbilityObj_ == nullptr) {
-        HILOG_ERROR("Failed to get CJAbility object");
-        return;
-    }
-    cjAbilityObj_->Init(this);
+  Ability::Init(abilityInfo);
+  cjAbilityObj_ = CJAbilityObject::LoadModule(abilityInfo->name);
+  if (cjAbilityObj_ == nullptr) {
+    HILOG_ERROR("Failed to get CJAbility object");
+    return;
+  }
+  cjAbilityObj_->Init(this);
 }
 
-void CJAbility::OnCreate(const Want& want)
-{
-    HILOG_INFO("CJAbility::OnCreate begin.");
-    HILOG_INFO("CJAbility::OnCreate ability name:%{public}s", GetAbilityName().c_str());
-    Ability::OnCreate(want);
+void CJAbility::OnCreate(const Want &want) {
+  HILOG_INFO("CJAbility::OnCreate begin.");
+  HILOG_INFO("CJAbility::OnCreate ability name:%{public}s",
+             GetAbilityName().c_str());
+  Ability::OnCreate(want);
+  if (windowStage_ == nullptr) {
+    windowStage_ = std::make_shared<Rosen::WindowStage>();
     if (windowStage_ == nullptr) {
-        windowStage_ = std::make_shared<Rosen::WindowStage>();
-        if (windowStage_ == nullptr) {
-            HILOG_ERROR("windowStage_ is nullptr");
-            return;
-        }
+      HILOG_ERROR("windowStage_ is nullptr");
+      return;
+    }
 #ifdef IOS_PLATFORM
-        windowStage_->Init(
-            GetAbilityContext(), WindowViewAdapter::GetInstance()->GetWindowView(GetInstanceName()));
+    windowStage_->Init(
+        GetAbilityContext(),
+        WindowViewAdapter::GetInstance()->GetWindowView(GetInstanceName()));
 #else
-        windowStage_->Init(GetAbilityContext(), WindowViewAdapter::GetInstance()->GetWindowView(GetInstanceName()),
-            WindowViewAdapter::GetInstance()->GetJniEnv().get());
+    windowStage_->Init(
+        GetAbilityContext(),
+        WindowViewAdapter::GetInstance()->GetWindowView(GetInstanceName()),
+        WindowViewAdapter::GetInstance()->GetJniEnv().get());
 #endif
-        isDispatchOnWindowStageCreated_ = true;
-    }
-    if (!cjAbilityObj_) {
-        HILOG_ERROR("null cjAbilityObj");
-        return;
-    }
-    cjAbilityObj_->OnCreate(want, GetLaunchParam());
+    isDispatchOnWindowStageCreated_ = true;
+  }
+  if (!cjAbilityObj_) {
+    HILOG_ERROR("null cjAbilityObj");
+    return;
+  }
+  cjAbilityObj_->OnCreate(want, GetLaunchParam());
 }
 
-void CJAbility::OnForeground(const Want& want)
-{
-    HILOG_INFO("CJAbility::OnForeground begin.");
-    HILOG_INFO("CJAbility::OnForeground ability name:%{public}s", GetAbilityName().c_str());
-    if (isDispatchOnWindowStageCreated_) {
-        OnWindowStageCreated();
-        isDispatchOnWindowStageCreated_ = false;
-    }
-    
-    Ability::OnForeground(want);
+void CJAbility::OnForeground(const Want &want) {
+  HILOG_INFO("CJAbility::OnForeground begin.");
+  HILOG_INFO("CJAbility::OnForeground ability name:%{public}s",
+             GetAbilityName().c_str());
+  if (isDispatchOnWindowStageCreated_) {
+    OnWindowStageCreated();
+    isDispatchOnWindowStageCreated_ = false;
+  }
 
-    if (!cjAbilityObj_) {
-        HILOG_ERROR("null cjAbilityObj");
-        return;
-    }
+  Ability::OnForeground(want);
 
-    cjAbilityObj_->OnForeground(want);
+  if (!cjAbilityObj_) {
+    HILOG_ERROR("null cjAbilityObj");
+    return;
+  }
+
+  cjAbilityObj_->OnForeground(want);
 }
 
-void CJAbility::OnWindowStageCreated()
-{
-    HILOG_INFO("CJAbility::OnWindowStageCreated begin.");
-    Ability::OnWindowStageCreated();
+void CJAbility::OnWindowStageCreated() {
+  HILOG_INFO("CJAbility::OnWindowStageCreated begin.");
+  Ability::OnWindowStageCreated();
 
-    cjWindowStage_ = CreateCJWindowStage(windowStage_);
-    if (!cjWindowStage_) {
-        HILOG_ERROR("create CJWindowStage object failed");
-        return;
-    }
-    cjAbilityObj_->OnWindowStageCreated(cjWindowStage_.GetRefPtr());
+  cjWindowStage_ = CreateCJWindowStage(windowStage_);
+  if (!cjWindowStage_) {
+    HILOG_ERROR("create CJWindowStage object failed");
+    return;
+  }
+  cjAbilityObj_->OnWindowStageCreated(cjWindowStage_.GetRefPtr());
 }
 } // namespace Platform
 } // namespace AbilityRuntime

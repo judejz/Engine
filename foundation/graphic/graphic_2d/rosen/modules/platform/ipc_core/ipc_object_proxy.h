@@ -24,96 +24,93 @@
 namespace OHOS {
 class IPCObjectProxy : public IRemoteObject {
 public:
-    explicit IPCObjectProxy(int handle, std::u16string descriptor = std::u16string(),
-        int proto = IRemoteObject::IF_PROT_DEFAULT);
-    ~IPCObjectProxy();
+  explicit IPCObjectProxy(int handle,
+                          std::u16string descriptor = std::u16string(),
+                          int proto = IRemoteObject::IF_PROT_DEFAULT);
+  ~IPCObjectProxy();
 
-    int SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &optionoption) override;
+  int SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                  MessageOption &optionoption) override;
 
-    bool IsProxyObject() const override
-    {
-        return true;
-    };
+  bool IsProxyObject() const override { return true; };
 
-    bool IsObjectDead() const;
+  bool IsObjectDead() const;
 
-    int32_t GetObjectRefCount() override;
+  int32_t GetObjectRefCount() override;
 
-    int Dump(int fd, const std::vector<std::u16string> &args) override;
+  int Dump(int fd, const std::vector<std::u16string> &args) override;
 
-    void OnFirstStrongRef(const void *objectId) override;
+  void OnFirstStrongRef(const void *objectId) override;
 
-    void OnLastStrongRef(const void *objectId) override;
+  void OnLastStrongRef(const void *objectId) override;
 
-    bool AddDeathRecipient(const sptr<DeathRecipient> &recipient) override;
+  bool AddDeathRecipient(const sptr<DeathRecipient> &recipient) override;
 
-    bool RemoveDeathRecipient(const sptr<DeathRecipient> &recipient) override;
+  bool RemoveDeathRecipient(const sptr<DeathRecipient> &recipient) override;
 
-    void SendObituary();
+  void SendObituary();
 
-    bool IsSubscribeDeathNotice() const
-    {
-        if (recipients_.empty()) {
-            return false;
-        }
-        return true;
-    };
+  bool IsSubscribeDeathNotice() const {
+    if (recipients_.empty()) {
+      return false;
+    }
+    return true;
+  };
 
-    uint32_t GetHandle() const
-    {
-        return handle_;
-    };
+  uint32_t GetHandle() const { return handle_; };
 
-    int InvokeListenThread(MessageParcel &data, MessageParcel &reply);
-    int32_t NoticeServiceDie();
-    int GetPidUid(MessageParcel &reply);
-    std::string GetSessionName();
-    std::string GetSessionNameForPidUid(uint32_t uid, uint32_t pid);
-    std::string GetGrantedSessionName();
-    int GetProto() const;
-    void WaitForInit();
-    std::u16string GetInterfaceDescriptor();
+  int InvokeListenThread(MessageParcel &data, MessageParcel &reply);
+  int32_t NoticeServiceDie();
+  int GetPidUid(MessageParcel &reply);
+  std::string GetSessionName();
+  std::string GetSessionNameForPidUid(uint32_t uid, uint32_t pid);
+  std::string GetGrantedSessionName();
+  int GetProto() const;
+  void WaitForInit();
+  std::u16string GetInterfaceDescriptor();
 
 private:
-    void MarkObjectDied();
-    int SendLocalRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &optionoption);
-    int SendRequestInner(bool isLocal, uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option);
-    void ClearDeathRecipients();
+  void MarkObjectDied();
+  int SendLocalRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                       MessageOption &optionoption);
+  int SendRequestInner(bool isLocal, uint32_t code, MessageParcel &data,
+                       MessageParcel &reply, MessageOption &option);
+  void ClearDeathRecipients();
 
 #ifndef CONFIG_IPC_SINGLE
-    void SetProto(int proto);
+  void SetProto(int proto);
 
-    int UpdateProto();
+  int UpdateProto();
 
-    void ReleaseProto();
+  void ReleaseProto();
 
-    int32_t IncRefToRemote();
+  int32_t IncRefToRemote();
 
-    int GetProtoInfo();
+  int GetProtoInfo();
 
-    bool AddDbinderDeathRecipient();
+  bool AddDbinderDeathRecipient();
 
-    bool RemoveDbinderDeathRecipient();
+  bool RemoveDbinderDeathRecipient();
 
-    void ReleaseDatabusProto();
+  void ReleaseDatabusProto();
 
-    void ReleaseBinderProto();
+  void ReleaseBinderProto();
 
-    bool UpdateDatabusClientSession(int handle, MessageParcel &reply);
+  bool UpdateDatabusClientSession(int handle, MessageParcel &reply);
 
-    bool CheckHaveSession();
+  bool CheckHaveSession();
 #endif
 
 private:
-    std::mutex initMutex_;
-    std::recursive_mutex mutex_;
+  std::mutex initMutex_;
+  std::recursive_mutex mutex_;
 
-    std::vector<sptr<DeathRecipient>> recipients_;
-    const uint32_t handle_;
-    int proto_;
-    bool isFinishInit_;
-    bool isRemoteDead_;
-    std::u16string remoteDescriptor_;
+  std::vector<sptr<DeathRecipient>> recipients_;
+  const uint32_t handle_;
+  int proto_;
+  bool isFinishInit_;
+  bool isRemoteDead_;
+  std::u16string remoteDescriptor_;
 };
 } // namespace OHOS
 #endif // OHOS_IPC_IPC_OBJECT_PROXY_H

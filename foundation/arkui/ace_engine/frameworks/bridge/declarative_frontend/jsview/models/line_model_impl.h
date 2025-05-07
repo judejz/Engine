@@ -22,9 +22,9 @@ namespace OHOS::Ace::Framework {
 
 class LineModelImpl : public OHOS::Ace::LineModel {
 public:
-    void Create() override;
-    void StartPoint(const ShapePoint& value) override;
-    void EndPoint(const ShapePoint& value) override;
+  void Create() override;
+  void StartPoint(const ShapePoint &value) override;
+  void EndPoint(const ShapePoint &value) override;
 };
 
 } // namespace OHOS::Ace::Framework

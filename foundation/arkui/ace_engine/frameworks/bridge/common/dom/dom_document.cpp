@@ -127,362 +127,376 @@ const char PROXY_PREFIX[] = "proxy_";
 const int32_t ROOT_STACK_ID = -1;
 const char ROOT_STACK_NAME[] = "ComposedStack";
 
-template<class T>
-RefPtr<DOMNode> DOMNodeCreator(NodeId nodeId, const std::string& tag, int32_t)
-{
-    return AceType::MakeRefPtr<T>(nodeId, tag);
+template <class T>
+RefPtr<DOMNode> DOMNodeCreator(NodeId nodeId, const std::string &tag, int32_t) {
+  return AceType::MakeRefPtr<T>(nodeId, tag);
 }
 
-template<class T>
-RefPtr<DOMNode> DOMListItemCreator(NodeId nodeId, const std::string& tag, int32_t itemIndex)
-{
-    return AceType::MakeRefPtr<T>(nodeId, tag, itemIndex);
+template <class T>
+RefPtr<DOMNode> DOMListItemCreator(NodeId nodeId, const std::string &tag,
+                                   int32_t itemIndex) {
+  return AceType::MakeRefPtr<T>(nodeId, tag, itemIndex);
 }
 
 } // namespace
 
-DOMDocument::~DOMDocument()
-{
-    CHECK_RUN_ON(UI);
-    LOG_DESTROY();
+DOMDocument::~DOMDocument() {
+  CHECK_RUN_ON(UI);
+  LOG_DESTROY();
 }
 
-RefPtr<DOMNode> DOMDocument::CreateNodeWithId(const std::string& tag, NodeId nodeId, int32_t itemIndex)
-{
-    static const LinearMapNode<RefPtr<DOMNode> (*)(NodeId, const std::string&, int32_t)> domNodeCreators[] = {
-        { DOM_NODE_TAG_ANIMATE, &DOMNodeCreator<DOMSvgAnimate> },
-        { DOM_NODE_TAG_ANIMATE_MOTION, &DOMNodeCreator<DOMSvgAnimateMotion> },
-        { DOM_NODE_TAG_ANIMATE_TRANSFORM, &DOMNodeCreator<DOMSvgAnimateTransform> },
-        { DOM_NODE_TAG_BADGE, &DOMNodeCreator<DOMBadge> },
-        { DOM_NODE_TAG_BUTTON, &DOMNodeCreator<DOMButton> },
-        { DOM_NODE_TAG_CALENDAR, &DOMNodeCreator<DomCalendar> },
+RefPtr<DOMNode> DOMDocument::CreateNodeWithId(const std::string &tag,
+                                              NodeId nodeId,
+                                              int32_t itemIndex) {
+  static const LinearMapNode<RefPtr<DOMNode> (*)(NodeId, const std::string &,
+                                                 int32_t)>
+      domNodeCreators[] = {
+        {DOM_NODE_TAG_ANIMATE, &DOMNodeCreator<DOMSvgAnimate>},
+        {DOM_NODE_TAG_ANIMATE_MOTION, &DOMNodeCreator<DOMSvgAnimateMotion>},
+        {DOM_NODE_TAG_ANIMATE_TRANSFORM,
+         &DOMNodeCreator<DOMSvgAnimateTransform>},
+        {DOM_NODE_TAG_BADGE, &DOMNodeCreator<DOMBadge>},
+        {DOM_NODE_TAG_BUTTON, &DOMNodeCreator<DOMButton>},
+        {DOM_NODE_TAG_CALENDAR, &DOMNodeCreator<DomCalendar>},
 #ifndef WEARABLE_PRODUCT
 #if defined(CAMERA_FRAMEWORK_EXISTS) && defined(PLAYER_FRAMEWORK_EXISTS)
-        { DOM_NODE_TAG_CAMERA, &DOMNodeCreator<DOMCamera> },
+        {DOM_NODE_TAG_CAMERA, &DOMNodeCreator<DOMCamera>},
 #endif
 #endif
-        { DOM_NODE_TAG_CANVAS, &DOMNodeCreator<DOMCanvas> },
-        { DOM_NODE_TAG_CHART, &DOMNodeCreator<DOMChart> },
-        { DOM_NODE_TAG_CIRCLE, &DOMNodeCreator<DOMSvgCircle> },
-        { DOM_NODE_TAG_CLOCK, &DOMNodeCreator<DOMClock> },
-        { DOM_NODE_TAG_DEFS, &DOMNodeCreator<DOMSvgDefs> },
-        { DOM_NODE_TAG_DIALOG, &DOMNodeCreator<DOMDialog> },
-        { DOM_NODE_TAG_DIV, &DOMNodeCreator<DOMDiv> },
-        { DOM_NODE_TAG_DIVIDER, &DOMNodeCreator<DOMDivider> },
-        { DOM_NODE_TAG_ELLIPSE, &DOMNodeCreator<DOMSvgEllipse> },
-        { DOM_NODE_TAG_FE_COLORMATRIX, &DOMNodeCreator<DOMSvgFeColorMatrix> },
-        { DOM_NODE_TAG_FE_COMPOSITE, &DOMNodeCreator<DOMSvgFeComposite> },
-        { DOM_NODE_TAG_FE_GAUSSIANBLUR, &DOMNodeCreator<DOMSvgFeGaussianBlur> },
-        { DOM_NODE_TAG_FE_OFFSET, &DOMNodeCreator<DOMSvgFeOffset> },
-        { DOM_NODE_TAG_FILTER, &DOMNodeCreator<DOMSvgFilter> },
-        { DOM_NODE_TAG_FORM, &DOMNodeCreator<DOMForm> },
-        { DOM_NODE_TAG_G, &DOMNodeCreator<DOMSvgG> },
-        { DOM_NODE_TAG_GRID_COLUMN, &DOMNodeCreator<DomGridColumn> },
-        { DOM_NODE_TAG_GRID_CONTAINER, &DOMNodeCreator<DomGridContainer> },
-        { DOM_NODE_TAG_GRID_ROW, &DOMNodeCreator<DomGridRow> },
-        { DOM_NODE_TAG_IMAGE, &DOMNodeCreator<DOMImage> },
-        { DOM_NODE_TAG_IMAGE_ANIMATOR, &DOMNodeCreator<DOMImageAnimator> },
-        { DOM_NODE_TAG_INPUT, &DOMNodeCreator<DOMInput> },
-        { DOM_NODE_TAG_LABEL, &DOMNodeCreator<DOMLabel> },
-        { DOM_NODE_TAG_LINE, &DOMNodeCreator<DOMSvgLine> },
-        { DOM_NODE_TAG_LIST, &DOMNodeCreator<DOMList> },
-        { DOM_NODE_TAG_LIST_ITEM, &DOMListItemCreator<DOMListItem> },
-        { DOM_NODE_TAG_LIST_ITEM_GROUP, &DOMListItemCreator<DOMListItemGroup> },
-        { DOM_NODE_TAG_MARQUEE, &DOMNodeCreator<DOMMarquee> },
-        { DOM_NODE_TAG_MASK, &DOMNodeCreator<DOMSvgMask> },
+        {DOM_NODE_TAG_CANVAS, &DOMNodeCreator<DOMCanvas>},
+        {DOM_NODE_TAG_CHART, &DOMNodeCreator<DOMChart>},
+        {DOM_NODE_TAG_CIRCLE, &DOMNodeCreator<DOMSvgCircle>},
+        {DOM_NODE_TAG_CLOCK, &DOMNodeCreator<DOMClock>},
+        {DOM_NODE_TAG_DEFS, &DOMNodeCreator<DOMSvgDefs>},
+        {DOM_NODE_TAG_DIALOG, &DOMNodeCreator<DOMDialog>},
+        {DOM_NODE_TAG_DIV, &DOMNodeCreator<DOMDiv>},
+        {DOM_NODE_TAG_DIVIDER, &DOMNodeCreator<DOMDivider>},
+        {DOM_NODE_TAG_ELLIPSE, &DOMNodeCreator<DOMSvgEllipse>},
+        {DOM_NODE_TAG_FE_COLORMATRIX, &DOMNodeCreator<DOMSvgFeColorMatrix>},
+        {DOM_NODE_TAG_FE_COMPOSITE, &DOMNodeCreator<DOMSvgFeComposite>},
+        {DOM_NODE_TAG_FE_GAUSSIANBLUR, &DOMNodeCreator<DOMSvgFeGaussianBlur>},
+        {DOM_NODE_TAG_FE_OFFSET, &DOMNodeCreator<DOMSvgFeOffset>},
+        {DOM_NODE_TAG_FILTER, &DOMNodeCreator<DOMSvgFilter>},
+        {DOM_NODE_TAG_FORM, &DOMNodeCreator<DOMForm>},
+        {DOM_NODE_TAG_G, &DOMNodeCreator<DOMSvgG>},
+        {DOM_NODE_TAG_GRID_COLUMN, &DOMNodeCreator<DomGridColumn>},
+        {DOM_NODE_TAG_GRID_CONTAINER, &DOMNodeCreator<DomGridContainer>},
+        {DOM_NODE_TAG_GRID_ROW, &DOMNodeCreator<DomGridRow>},
+        {DOM_NODE_TAG_IMAGE, &DOMNodeCreator<DOMImage>},
+        {DOM_NODE_TAG_IMAGE_ANIMATOR, &DOMNodeCreator<DOMImageAnimator>},
+        {DOM_NODE_TAG_INPUT, &DOMNodeCreator<DOMInput>},
+        {DOM_NODE_TAG_LABEL, &DOMNodeCreator<DOMLabel>},
+        {DOM_NODE_TAG_LINE, &DOMNodeCreator<DOMSvgLine>},
+        {DOM_NODE_TAG_LIST, &DOMNodeCreator<DOMList>},
+        {DOM_NODE_TAG_LIST_ITEM, &DOMListItemCreator<DOMListItem>},
+        {DOM_NODE_TAG_LIST_ITEM_GROUP, &DOMListItemCreator<DOMListItemGroup>},
+        {DOM_NODE_TAG_MARQUEE, &DOMNodeCreator<DOMMarquee>},
+        {DOM_NODE_TAG_MASK, &DOMNodeCreator<DOMSvgMask>},
 #ifndef WEARABLE_PRODUCT
-        { DOM_NODE_TAG_MENU, &DOMNodeCreator<DOMMenu> },
+        {DOM_NODE_TAG_MENU, &DOMNodeCreator<DOMMenu>},
 #endif
-        { DOM_NODE_TAG_NAVIGATION_BAR, &DOMNodeCreator<DomNavigationBar> },
+        {DOM_NODE_TAG_NAVIGATION_BAR, &DOMNodeCreator<DomNavigationBar>},
 #ifndef WEARABLE_PRODUCT
-        { DOM_NODE_TAG_NAVIGATION_MENU, &DOMNodeCreator<DOMNavigationMenu> },
-        { DOM_NODE_TAG_OPTION, &DOMNodeCreator<DOMOption> },
-        { DOM_NODE_TAG_PANEL, &DOMNodeCreator<DOMPanel> },
+        {DOM_NODE_TAG_NAVIGATION_MENU, &DOMNodeCreator<DOMNavigationMenu>},
+        {DOM_NODE_TAG_OPTION, &DOMNodeCreator<DOMOption>},
+        {DOM_NODE_TAG_PANEL, &DOMNodeCreator<DOMPanel>},
 #endif
-        { DOM_NODE_TAG_PATH, &DOMNodeCreator<DOMSvgPath> },
+        {DOM_NODE_TAG_PATH, &DOMNodeCreator<DOMSvgPath>},
 #ifndef WEARABLE_PRODUCT
-        { DOM_NODE_TAG_PICKER_DIALOG, &DOMNodeCreator<DOMPickerDialog> },
+        {DOM_NODE_TAG_PICKER_DIALOG, &DOMNodeCreator<DOMPickerDialog>},
 #endif
-        { DOM_NODE_TAG_PICKER_VIEW, &DOMNodeCreator<DOMPickerView> },
-        { DOM_NODE_TAG_POLYGON, &DOMNodeCreator<DOMSvgPolygon> },
-        { DOM_NODE_TAG_POLYLINE, &DOMNodeCreator<DOMSvgPolyline> },
+        {DOM_NODE_TAG_PICKER_VIEW, &DOMNodeCreator<DOMPickerView>},
+        {DOM_NODE_TAG_POLYGON, &DOMNodeCreator<DOMSvgPolygon>},
+        {DOM_NODE_TAG_POLYLINE, &DOMNodeCreator<DOMSvgPolyline>},
 #ifndef WEARABLE_PRODUCT
-        { DOM_NODE_TAG_POPUP, &DOMNodeCreator<DOMPopup> },
+        {DOM_NODE_TAG_POPUP, &DOMNodeCreator<DOMPopup>},
 #endif
-        { DOM_NODE_TAG_PROGRESS, &DOMNodeCreator<DOMProgress> },
-        { DOM_NODE_TAG_QRCODE, &DOMNodeCreator<DOMQrcode> },
+        {DOM_NODE_TAG_PROGRESS, &DOMNodeCreator<DOMProgress>},
+        {DOM_NODE_TAG_QRCODE, &DOMNodeCreator<DOMQrcode>},
 #ifndef WEARABLE_PRODUCT
-        { DOM_NODE_TAG_RATING, &DOMNodeCreator<DOMRating> },
+        {DOM_NODE_TAG_RATING, &DOMNodeCreator<DOMRating>},
 #endif
-        { DOM_NODE_TAG_RECT, &DOMNodeCreator<DOMSvgRect> },
-        { DOM_NODE_TAG_REFRESH, &DOMNodeCreator<DOMRefresh> },
+        {DOM_NODE_TAG_RECT, &DOMNodeCreator<DOMSvgRect>},
+        {DOM_NODE_TAG_REFRESH, &DOMNodeCreator<DOMRefresh>},
 #ifdef WEB_SUPPORTED
-        { DOM_NODE_TAG_RICH_TEXT, &DOMNodeCreator<DOMRichText> },
+        {DOM_NODE_TAG_RICH_TEXT, &DOMNodeCreator<DOMRichText>},
 #endif
-        { DOM_NODE_TAG_SEARCH, &DOMNodeCreator<DOMSearch> },
+        {DOM_NODE_TAG_SEARCH, &DOMNodeCreator<DOMSearch>},
 #ifndef WEARABLE_PRODUCT
-        { DOM_NODE_TAG_SELECT, &DOMNodeCreator<DOMSelect> },
+        {DOM_NODE_TAG_SELECT, &DOMNodeCreator<DOMSelect>},
 #endif
-        { DOM_NODE_TAG_SLIDER, &DOMNodeCreator<DOMSlider> },
-        { DOM_NODE_TAG_SPAN, &DOMNodeCreator<DOMSpan> },
-        { DOM_NODE_TAG_STACK, &DOMNodeCreator<DOMStack> },
+        {DOM_NODE_TAG_SLIDER, &DOMNodeCreator<DOMSlider>},
+        {DOM_NODE_TAG_SPAN, &DOMNodeCreator<DOMSpan>},
+        {DOM_NODE_TAG_STACK, &DOMNodeCreator<DOMStack>},
 #ifndef WEARABLE_PRODUCT
-        { DOM_NODE_TAG_STEPPER, &DOMNodeCreator<DOMStepper> },
-        { DOM_NODE_TAG_STEPPER_ITEM, &DOMListItemCreator<DOMStepperItem> },
+        {DOM_NODE_TAG_STEPPER, &DOMNodeCreator<DOMStepper>},
+        {DOM_NODE_TAG_STEPPER_ITEM, &DOMListItemCreator<DOMStepperItem>},
 #endif
-        { DOM_NODE_TAG_SVG, &DOMNodeCreator<DOMSvg> },
-        { DOM_NODE_TAG_SVG_TEXT, &DOMNodeCreator<DOMSvgText> },
-        { DOM_NODE_TAG_SWIPER, &DOMNodeCreator<DOMSwiper> },
-        { DOM_NODE_TAG_SWITCH, &DOMNodeCreator<DOMSwitch> },
+        {DOM_NODE_TAG_SVG, &DOMNodeCreator<DOMSvg>},
+        {DOM_NODE_TAG_SVG_TEXT, &DOMNodeCreator<DOMSvgText>},
+        {DOM_NODE_TAG_SWIPER, &DOMNodeCreator<DOMSwiper>},
+        {DOM_NODE_TAG_SWITCH, &DOMNodeCreator<DOMSwitch>},
 #ifndef WEARABLE_PRODUCT
-        { DOM_NODE_TAG_TAB_BAR, &DOMNodeCreator<DOMTabBar> },
-        { DOM_NODE_TAG_TAB_CONTENT, &DOMNodeCreator<DOMTabContent> },
-        { DOM_NODE_TAG_TABS, &DOMNodeCreator<DOMTabs> },
+        {DOM_NODE_TAG_TAB_BAR, &DOMNodeCreator<DOMTabBar>},
+        {DOM_NODE_TAG_TAB_CONTENT, &DOMNodeCreator<DOMTabContent>},
+        {DOM_NODE_TAG_TABS, &DOMNodeCreator<DOMTabs>},
 #endif
-        { DOM_NODE_TAG_TEXT, &DOMNodeCreator<DOMText> },
-        { DOM_NODE_TAG_TEXTAREA, &DOMNodeCreator<DOMTextarea> },
-        { DOM_NODE_TAG_TEXT_PATH, &DOMNodeCreator<DOMSvgTextPath> },
-        { DOM_NODE_TAG_TOGGLE, &DOMNodeCreator<DOMToggle> },
+        {DOM_NODE_TAG_TEXT, &DOMNodeCreator<DOMText>},
+        {DOM_NODE_TAG_TEXTAREA, &DOMNodeCreator<DOMTextarea>},
+        {DOM_NODE_TAG_TEXT_PATH, &DOMNodeCreator<DOMSvgTextPath>},
+        {DOM_NODE_TAG_TOGGLE, &DOMNodeCreator<DOMToggle>},
 #ifndef WEARABLE_PRODUCT
-        { DOM_NODE_TAG_TOOL_BAR, &DOMNodeCreator<DOMToolBar> },
-        { DOM_NODE_TAG_TOOL_BAR_ITEM, &DOMNodeCreator<DOMToolBarItem> },
+        {DOM_NODE_TAG_TOOL_BAR, &DOMNodeCreator<DOMToolBar>},
+        {DOM_NODE_TAG_TOOL_BAR_ITEM, &DOMNodeCreator<DOMToolBarItem>},
 #endif
-        { DOM_NODE_TAG_TSPAN, &DOMNodeCreator<DOMSvgTspan> },
-        { DOM_NODE_TAG_USE, &DOMNodeCreator<DOMSvgUse> },
+        {DOM_NODE_TAG_TSPAN, &DOMNodeCreator<DOMSvgTspan>},
+        {DOM_NODE_TAG_USE, &DOMNodeCreator<DOMSvgUse>},
 #ifndef WEARABLE_PRODUCT
 #if defined(PLAYER_FRAMEWORK_EXISTS)
-        { DOM_NODE_TAG_VIDEO, &DOMNodeCreator<DOMVideo> },
+        {DOM_NODE_TAG_VIDEO, &DOMNodeCreator<DOMVideo>},
 #endif
 #ifdef WEB_SUPPORTED
-        { DOM_NODE_TAG_WEB, &DOMNodeCreator<DOMWeb> },
+        {DOM_NODE_TAG_WEB, &DOMNodeCreator<DOMWeb>},
 #endif
 #endif
 #ifdef XCOMPONENT_SUPPORTED
-        { DOM_NODE_TAG_XCOMPONENT, &DOMNodeCreator<DOMXComponent> },
+        {DOM_NODE_TAG_XCOMPONENT, &DOMNodeCreator<DOMXComponent>},
 #endif
-    };
+      };
 #ifndef WEARABLE_PRODUCT
-    static const LinearMapNode<RefPtr<DOMNode> (*)(NodeId, const std::string&, int32_t)> phoneNodeCreators[] = {
-        { DOM_NODE_TAG_PIECE, &DOMNodeCreator<DOMPiece> },
-    };
+  static const LinearMapNode<RefPtr<DOMNode> (*)(NodeId, const std::string &,
+                                                 int32_t)>
+      phoneNodeCreators[] = {
+          {DOM_NODE_TAG_PIECE, &DOMNodeCreator<DOMPiece>},
+      };
 #endif
 
-    RefPtr<DOMNode> domNode;
-    int64_t creatorIndex = BinarySearchFindIndex(domNodeCreators, ArraySize(domNodeCreators), tag.c_str());
-    if (creatorIndex >= 0) {
-        domNode = domNodeCreators[creatorIndex].value(nodeId, tag, itemIndex);
+  RefPtr<DOMNode> domNode;
+  int64_t creatorIndex = BinarySearchFindIndex(
+      domNodeCreators, ArraySize(domNodeCreators), tag.c_str());
+  if (creatorIndex >= 0) {
+    domNode = domNodeCreators[creatorIndex].value(nodeId, tag, itemIndex);
 #ifndef WEARABLE_PRODUCT
+  } else {
+    if (SystemProperties::GetDeviceType() == DeviceType::PHONE ||
+        SystemProperties::GetDeviceType() == DeviceType::TABLET ||
+        SystemProperties::GetDeviceType() == DeviceType::TWO_IN_ONE) {
+      creatorIndex = BinarySearchFindIndex(
+          phoneNodeCreators, ArraySize(phoneNodeCreators), tag.c_str());
+      if (creatorIndex >= 0) {
+        domNode = phoneNodeCreators[creatorIndex].value(nodeId, tag, itemIndex);
+      }
     } else {
-        if (SystemProperties::GetDeviceType() == DeviceType::PHONE ||
-            SystemProperties::GetDeviceType() == DeviceType::TABLET ||
-            SystemProperties::GetDeviceType() == DeviceType::TWO_IN_ONE) {
-            creatorIndex = BinarySearchFindIndex(phoneNodeCreators, ArraySize(phoneNodeCreators), tag.c_str());
-            if (creatorIndex >= 0) {
-                domNode = phoneNodeCreators[creatorIndex].value(nodeId, tag, itemIndex);
-            }
-        } else {
-            return nullptr;
-        }
-#endif
+      return nullptr;
     }
-    if (!domNode) {
+#endif
+  }
+  if (!domNode) {
 #if defined(PREVIEW)
-        if (std::strcmp(tag.c_str(), DOM_NODE_TAG_WEB) == 0 || std::strcmp(tag.c_str(), DOM_NODE_TAG_XCOMPONENT) == 0 ||
-            std::strcmp(tag.c_str(), DOM_NODE_TAG_RICH_TEXT) == 0) {
-            LOGW("[Engine Log] Unable to use the %{public}s component in the Previewer. Perform this operation on the "
-                 "emulator or a real device instead.",
-                tag.c_str());
-        }
+    if (std::strcmp(tag.c_str(), DOM_NODE_TAG_WEB) == 0 ||
+        std::strcmp(tag.c_str(), DOM_NODE_TAG_XCOMPONENT) == 0 ||
+        std::strcmp(tag.c_str(), DOM_NODE_TAG_RICH_TEXT) == 0) {
+      LOGW("[Engine Log] Unable to use the %{public}s component in the "
+           "Previewer. Perform this operation on the "
+           "emulator or a real device instead.",
+           tag.c_str());
+    }
 #endif
-        return nullptr;
-    }
+    return nullptr;
+  }
 
-    auto result = domNodes_.try_emplace(nodeId, domNode);
-    if (!result.second) {
-        return nullptr;
-    }
-    domNode->SetIsRootNode(nodeId == rootNodeId_);
-    domNode->SetPageId(rootNodeId_ - DOM_ROOT_NODE_ID_BASE);
-    return domNode;
+  auto result = domNodes_.try_emplace(nodeId, domNode);
+  if (!result.second) {
+    return nullptr;
+  }
+  domNode->SetIsRootNode(nodeId == rootNodeId_);
+  domNode->SetPageId(rootNodeId_ - DOM_ROOT_NODE_ID_BASE);
+  return domNode;
 }
 
-RefPtr<DOMProxy> DOMDocument::CreateProxyNodeWithId(const std::string& tag, NodeId nodeId)
-{
-    // generate proxy tag and id, proxy id marked different from root tag id
-    std::string proxyTag = std::string(PROXY_PREFIX) + tag;
-    NodeId proxyId = PROXY_ID + nodeId;
-    auto proxy = AceType::MakeRefPtr<DOMProxy>(proxyId, proxyTag);
-    auto result = domNodes_.try_emplace(proxyId, proxy);
-    if (!result.second) {
-        return nullptr;
-    }
-    proxyRelatedNode_.emplace(nodeId);
-    return proxy;
+RefPtr<DOMProxy> DOMDocument::CreateProxyNodeWithId(const std::string &tag,
+                                                    NodeId nodeId) {
+  // generate proxy tag and id, proxy id marked different from root tag id
+  std::string proxyTag = std::string(PROXY_PREFIX) + tag;
+  NodeId proxyId = PROXY_ID + nodeId;
+  auto proxy = AceType::MakeRefPtr<DOMProxy>(proxyId, proxyTag);
+  auto result = domNodes_.try_emplace(proxyId, proxy);
+  if (!result.second) {
+    return nullptr;
+  }
+  proxyRelatedNode_.emplace(nodeId);
+  return proxy;
 }
 
-RefPtr<DOMNode> DOMDocument::GetDOMNodeById(NodeId nodeId) const
-{
-    const auto itNode = domNodes_.find(nodeId);
-    if (itNode == domNodes_.end()) {
-        LOGI("the node is not in the map");
-        return nullptr;
-    }
-    return itNode->second;
+RefPtr<DOMNode> DOMDocument::GetDOMNodeById(NodeId nodeId) const {
+  const auto itNode = domNodes_.find(nodeId);
+  if (itNode == domNodes_.end()) {
+    LOGI("the node is not in the map");
+    return nullptr;
+  }
+  return itNode->second;
 }
 
-void DOMDocument::RemoveNodes(const RefPtr<DOMNode>& node, bool scheduleUpdate)
-{
-    if (!node) {
-        return;
+void DOMDocument::RemoveNodes(const RefPtr<DOMNode> &node,
+                              bool scheduleUpdate) {
+  if (!node) {
+    return;
+  }
+  auto children = node->GetChildList();
+  for (auto it = children.begin(); it != children.end();) {
+    RemoveNodes(*it++, scheduleUpdate);
+  }
+  auto parentId = node->GetParentId();
+  RefPtr<DOMNode> parentNode;
+  if (parentId != -1) {
+    parentNode = GetDOMNodeById(parentId);
+    if (parentNode) {
+      parentNode->RemoveNode(node);
     }
-    auto children = node->GetChildList();
-    for (auto it = children.begin(); it != children.end();) {
-        RemoveNodes(*it++, scheduleUpdate);
+  }
+  // Fixed positioned node and navigation bar node need to delete the relative
+  // proxy node.
+  if (node->GetPosition() == PositionType::PTFIXED && rootStackComponent_) {
+    rootStackComponent_->RemoveChild(node->GetRootComponent());
+    auto context = node->GetPipelineContext().Upgrade();
+    if (context && scheduleUpdate) {
+      context->ScheduleUpdate(rootComposedStack_);
     }
-    auto parentId = node->GetParentId();
-    RefPtr<DOMNode> parentNode;
-    if (parentId != -1) {
-        parentNode = GetDOMNodeById(parentId);
+    auto proxyId = node->GetNodeId() + PROXY_ID;
+    auto proxy = GetDOMNodeById(proxyId);
+    if (proxy) {
+      if (parentNode) {
+        parentNode->RemoveNode(proxy);
+      }
+      domNodes_.erase(proxyId);
+      proxyRelatedNode_.erase(node->GetNodeId());
+    }
+  }
+  if (node->GetTag() == DOM_NODE_TAG_NAVIGATION_BAR && rootStackComponent_ &&
+      rootStackComponent_->HasNavigationBar()) {
+    auto rootColumn = AceType::DynamicCast<ColumnComponent>(
+        rootStackComponent_->GetChildren().front());
+    if (rootColumn) {
+      rootColumn->RemoveChild(node->GetRootComponent());
+      auto proxyId = node->GetNodeId() + PROXY_ID;
+      auto proxy = GetDOMNodeById(proxyId);
+      if (proxy) {
         if (parentNode) {
-            parentNode->RemoveNode(node);
+          parentNode->RemoveNode(proxy);
         }
+        domNodes_.erase(proxyId);
+        proxyRelatedNode_.erase(node->GetNodeId());
+      }
     }
-    // Fixed positioned node and navigation bar node need to delete the relative proxy node.
-    if (node->GetPosition() == PositionType::PTFIXED && rootStackComponent_) {
-        rootStackComponent_->RemoveChild(node->GetRootComponent());
-        auto context = node->GetPipelineContext().Upgrade();
-        if (context && scheduleUpdate) {
-            context->ScheduleUpdate(rootComposedStack_);
-        }
-        auto proxyId = node->GetNodeId() + PROXY_ID;
-        auto proxy = GetDOMNodeById(proxyId);
-        if (proxy) {
-            if (parentNode) {
-                parentNode->RemoveNode(proxy);
-            }
-            domNodes_.erase(proxyId);
-            proxyRelatedNode_.erase(node->GetNodeId());
-        }
-    }
-    if (node->GetTag() == DOM_NODE_TAG_NAVIGATION_BAR && rootStackComponent_ &&
-        rootStackComponent_->HasNavigationBar()) {
-        auto rootColumn = AceType::DynamicCast<ColumnComponent>(rootStackComponent_->GetChildren().front());
-        if (rootColumn) {
-            rootColumn->RemoveChild(node->GetRootComponent());
-            auto proxyId = node->GetNodeId() + PROXY_ID;
-            auto proxy = GetDOMNodeById(proxyId);
-            if (proxy) {
-                if (parentNode) {
-                    parentNode->RemoveNode(proxy);
-                }
-                domNodes_.erase(proxyId);
-                proxyRelatedNode_.erase(node->GetNodeId());
-            }
-        }
-    }
-    domNodes_.erase(node->GetNodeId());
+  }
+  domNodes_.erase(node->GetNodeId());
 }
 
-void DOMDocument::AddNodeWithId(const std::string& key, const RefPtr<DOMNode>& domNode)
-{
-    nodeWithIdVec_.emplace_back(key, domNode);
+void DOMDocument::AddNodeWithId(const std::string &key,
+                                const RefPtr<DOMNode> &domNode) {
+  nodeWithIdVec_.emplace_back(key, domNode);
 }
 
-void DOMDocument::AddNodeWithTarget(const std::string& key, const RefPtr<DOMNode>& domNode)
-{
-    // Always save only one (the last) 'target' dom node
-    for (auto iter = nodeWithTargetVec_.begin(); iter != nodeWithTargetVec_.end();) {
-        if (iter->first == key) {
-            iter = nodeWithTargetVec_.erase(iter);
-        } else {
-            ++iter;
-        }
-    }
-    nodeWithTargetVec_.emplace_back(key, domNode);
-}
-
-void DOMDocument::HandleComponentPostBinding()
-{
-    for (auto iterTarget = nodeWithTargetVec_.begin(); iterTarget != nodeWithTargetVec_.end();) {
-        auto targetNode = iterTarget->second.Upgrade();
-        if (!targetNode) {
-            LOGW("DOM Node with target %{public}s has been invalid", iterTarget->first.c_str());
-            iterTarget = nodeWithTargetVec_.erase(iterTarget);
-            continue;
-        }
-
-        for (auto iterId = nodeWithIdVec_.begin(); iterId != nodeWithIdVec_.end();) {
-            auto idNode = iterId->second.Upgrade();
-            if (!idNode) {
-                LOGW("DOM Node with id %{public}s has been invalid, add targetNode fail", iterId->first.c_str());
-                iterId = nodeWithIdVec_.erase(iterId);
-                continue;
-            }
-
-            if (iterTarget->first != iterId->first) {
-                ++iterId;
-                continue;
-            }
-
-            auto component = targetNode->GetSpecializedComponent();
-            if (AceType::InstanceOf<TouchListenerComponent>(component)) {
-                auto labelNode = AceType::DynamicCast<DOMLabel>(targetNode);
-                if (labelNode) {
-                    labelNode->SetTargetNode(idNode);
-                }
-#ifndef WEARABLE_PRODUCT
-            } else if (AceType::InstanceOf<PopupComponent>(component)) {
-                auto popupNode = AceType::DynamicCast<DOMPopup>(targetNode);
-                if (popupNode) {
-                    // DOMPopup bind node with ID node
-                    popupNode->BindIdNode(idNode);
-                }
-            } else if (AceType::InstanceOf<MenuComponent>(component)) {
-                auto menuNode = AceType::DynamicCast<DOMMenu>(targetNode);
-                if (menuNode) {
-                    // DOMMenu bind node with ID node
-                    menuNode->BindIdNode(idNode);
-                }
-            } else if (AceType::InstanceOf<DOMTabBar>(targetNode)) {
-                auto tabBarNode = AceType::DynamicCast<DOMTabBar>(targetNode);
-                // DOMTabBar in navigation bar bind tabs with ID node
-                tabBarNode->BindToTabs(idNode);
-#endif
-            }
-            ++iterId;
-        }
-        ++iterTarget;
-    }
-}
-
-void DOMDocument::HandlePageLoadFinish()
-{
-    for (auto iter : domNodes_) {
-        if (iter.second) {
-            iter.second->OnPageLoadFinish();
-        }
-    }
-}
-
-void DOMDocument::SetUpRootComponent(const RefPtr<DOMNode>& node)
-{
-    if (!node) {
-        EventReport::SendComponentException(ComponentExcepType::SET_ROOT_DOM_NODE_ERR);
-        return;
-    }
-    std::list<RefPtr<Component>> stackChildren { node->GetRootComponent() };
-    rootStackComponent_ = AceType::MakeRefPtr<StackComponent>(
-        Alignment::TOP_LEFT, StackFit::INHERIT, Overflow::OBSERVABLE, stackChildren);
-    auto context = pipelineContext_.Upgrade();
-    if (context && !context->IsFullScreenModal()) {
-        rootStackComponent_->SetMainStackSize(MainStackSize::MIN);
-        rootStackComponent_->SetStackFit(StackFit::FIRST_CHILD);
+void DOMDocument::AddNodeWithTarget(const std::string &key,
+                                    const RefPtr<DOMNode> &domNode) {
+  // Always save only one (the last) 'target' dom node
+  for (auto iter = nodeWithTargetVec_.begin();
+       iter != nodeWithTargetVec_.end();) {
+    if (iter->first == key) {
+      iter = nodeWithTargetVec_.erase(iter);
     } else {
-        rootStackComponent_->SetMainStackSize(MainStackSize::MAX);
+      ++iter;
     }
-    rootComposedStack_ =
-        AceType::MakeRefPtr<ComposedComponent>(std::to_string(ROOT_STACK_ID - rootNodeId_), ROOT_STACK_NAME);
-    rootComposedStack_->SetChild(rootStackComponent_);
+  }
+  nodeWithTargetVec_.emplace_back(key, domNode);
+}
+
+void DOMDocument::HandleComponentPostBinding() {
+  for (auto iterTarget = nodeWithTargetVec_.begin();
+       iterTarget != nodeWithTargetVec_.end();) {
+    auto targetNode = iterTarget->second.Upgrade();
+    if (!targetNode) {
+      LOGW("DOM Node with target %{public}s has been invalid",
+           iterTarget->first.c_str());
+      iterTarget = nodeWithTargetVec_.erase(iterTarget);
+      continue;
+    }
+
+    for (auto iterId = nodeWithIdVec_.begin();
+         iterId != nodeWithIdVec_.end();) {
+      auto idNode = iterId->second.Upgrade();
+      if (!idNode) {
+        LOGW(
+            "DOM Node with id %{public}s has been invalid, add targetNode fail",
+            iterId->first.c_str());
+        iterId = nodeWithIdVec_.erase(iterId);
+        continue;
+      }
+
+      if (iterTarget->first != iterId->first) {
+        ++iterId;
+        continue;
+      }
+
+      auto component = targetNode->GetSpecializedComponent();
+      if (AceType::InstanceOf<TouchListenerComponent>(component)) {
+        auto labelNode = AceType::DynamicCast<DOMLabel>(targetNode);
+        if (labelNode) {
+          labelNode->SetTargetNode(idNode);
+        }
+#ifndef WEARABLE_PRODUCT
+      } else if (AceType::InstanceOf<PopupComponent>(component)) {
+        auto popupNode = AceType::DynamicCast<DOMPopup>(targetNode);
+        if (popupNode) {
+          // DOMPopup bind node with ID node
+          popupNode->BindIdNode(idNode);
+        }
+      } else if (AceType::InstanceOf<MenuComponent>(component)) {
+        auto menuNode = AceType::DynamicCast<DOMMenu>(targetNode);
+        if (menuNode) {
+          // DOMMenu bind node with ID node
+          menuNode->BindIdNode(idNode);
+        }
+      } else if (AceType::InstanceOf<DOMTabBar>(targetNode)) {
+        auto tabBarNode = AceType::DynamicCast<DOMTabBar>(targetNode);
+        // DOMTabBar in navigation bar bind tabs with ID node
+        tabBarNode->BindToTabs(idNode);
+#endif
+      }
+      ++iterId;
+    }
+    ++iterTarget;
+  }
+}
+
+void DOMDocument::HandlePageLoadFinish() {
+  for (auto iter : domNodes_) {
+    if (iter.second) {
+      iter.second->OnPageLoadFinish();
+    }
+  }
+}
+
+void DOMDocument::SetUpRootComponent(const RefPtr<DOMNode> &node) {
+  if (!node) {
+    EventReport::SendComponentException(
+        ComponentExcepType::SET_ROOT_DOM_NODE_ERR);
+    return;
+  }
+  std::list<RefPtr<Component>> stackChildren{node->GetRootComponent()};
+  rootStackComponent_ = AceType::MakeRefPtr<StackComponent>(
+      Alignment::TOP_LEFT, StackFit::INHERIT, Overflow::OBSERVABLE,
+      stackChildren);
+  auto context = pipelineContext_.Upgrade();
+  if (context && !context->IsFullScreenModal()) {
+    rootStackComponent_->SetMainStackSize(MainStackSize::MIN);
+    rootStackComponent_->SetStackFit(StackFit::FIRST_CHILD);
+  } else {
+    rootStackComponent_->SetMainStackSize(MainStackSize::MAX);
+  }
+  rootComposedStack_ = AceType::MakeRefPtr<ComposedComponent>(
+      std::to_string(ROOT_STACK_ID - rootNodeId_), ROOT_STACK_NAME);
+  rootComposedStack_->SetChild(rootStackComponent_);
 }
 
 } // namespace OHOS::Ace::Framework

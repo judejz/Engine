@@ -35,107 +35,100 @@ using namespace Drawing;
 auto rsPath = std::make_shared<RSPath>();
 
 namespace {
-const uint8_t* g_data = nullptr;
+const uint8_t *g_data = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 } // namespace
 
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
-bool DoOtherFunc(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoOtherFunc(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    RSPath::CreateRSPath();
-    rsPath->GetDistance();
-    rsPath->Reverse();
-    rsPath->GetDrawingPath();
-    return true;
+  RSPath::CreateRSPath();
+  rsPath->GetDistance();
+  rsPath->Reverse();
+  rsPath->GetDrawingPath();
+  return true;
 }
-bool DoCreateRSPath(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoCreateRSPath(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    Path path;
-    RSPath::CreateRSPath(path);
+  Path path;
+  RSPath::CreateRSPath(path);
 
-    std::string emptyString;
-    RSPath::CreateRSPath(emptyString);
-    return true;
+  std::string emptyString;
+  RSPath::CreateRSPath(emptyString);
+  return true;
 }
-bool DoGetPosTan(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetPosTan(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    float distance = GetData<float>();
-    float degrees = GetData<float>();
-    float pos = GetData<float>();
-    rsPath->GetPosTan(distance, pos, degrees);
+  float distance = GetData<float>();
+  float degrees = GetData<float>();
+  float pos = GetData<float>();
+  rsPath->GetPosTan(distance, pos, degrees);
 
-    float postion = GetData<float>();
-    float postions = GetData<float>();
-    rsPath->GetPosTan(distance, postion, degrees);
-    rsPath->GetPosTan(distance, postions, degrees);
-    return true;
+  float postion = GetData<float>();
+  float postions = GetData<float>();
+  rsPath->GetPosTan(distance, postion, degrees);
+  rsPath->GetPosTan(distance, postions, degrees);
+  return true;
 }
-bool DoSetDrawingPath(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetDrawingPath(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    Path path;
-    rsPath->SetDrawingPath(path);
-    return true;
+  Path path;
+  rsPath->SetDrawingPath(path);
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoOtherFunc(data, size);      // CreateRSPath
-    OHOS::Rosen::DoCreateRSPath(data, size);   // CreateRSPath
-    OHOS::Rosen::DoGetPosTan(data, size);      // GetPosTan
-    OHOS::Rosen::DoSetDrawingPath(data, size); // SetDrawingPath
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoOtherFunc(data, size);      // CreateRSPath
+  OHOS::Rosen::DoCreateRSPath(data, size);   // CreateRSPath
+  OHOS::Rosen::DoGetPosTan(data, size);      // GetPosTan
+  OHOS::Rosen::DoSetDrawingPath(data, size); // SetDrawingPath
+  return 0;
 }

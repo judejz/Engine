@@ -21,18 +21,21 @@
 #include "core/common/window_ng/window_extension_connection_adapter_ng.h"
 
 namespace OHOS::Ace {
-class ACE_EXPORT WindowExtensionConnectionAdapterOhosNG : public WindowExtensionConnectionAdapterNG {
-    DECLARE_ACE_TYPE(WindowExtensionConnectionAdapterOhosNG, WindowExtensionConnectionAdapterNG);
+class ACE_EXPORT WindowExtensionConnectionAdapterOhosNG
+    : public WindowExtensionConnectionAdapterNG {
+  DECLARE_ACE_TYPE(WindowExtensionConnectionAdapterOhosNG,
+                   WindowExtensionConnectionAdapterNG);
 
 public:
-    void ConnectExtension(const RefPtr<NG::FrameNode>& node, int32_t windowId) override;
-    void RemoveExtension() override;
-    void UpdateRect(const Rect& rect) override;
-    void Show() override;
-    void Hide() override;
+  void ConnectExtension(const RefPtr<NG::FrameNode> &node,
+                        int32_t windowId) override;
+  void RemoveExtension() override;
+  void UpdateRect(const Rect &rect) override;
+  void Show() override;
+  void Hide() override;
 
 private:
-    std::unique_ptr<Rosen::WindowExtensionConnection> windowExtension_;
+  std::unique_ptr<Rosen::WindowExtensionConnection> windowExtension_;
 };
 } // namespace OHOS::Ace
 

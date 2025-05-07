@@ -21,62 +21,64 @@
 namespace OHOS::Ace {
 
 struct SvgCircleAttribute : SvgBaseAttribute {
-    Dimension cx;
-    Dimension cy;
-    Dimension r;
+  Dimension cx;
+  Dimension cy;
+  Dimension r;
 };
 
 class SvgCircleDeclaration : public SvgBaseDeclaration {
-    DECLARE_ACE_TYPE(SvgCircleDeclaration, SvgBaseDeclaration);
+  DECLARE_ACE_TYPE(SvgCircleDeclaration, SvgBaseDeclaration);
 
 public:
-    SvgCircleDeclaration() = default;
-    ~SvgCircleDeclaration() override = default;
-    void InitializeStyle() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
+  SvgCircleDeclaration() = default;
+  ~SvgCircleDeclaration() override = default;
+  void InitializeStyle() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
 
-    void SetCx(const Dimension& cx)
-    {
-        auto& attribute = MaybeResetAttribute<SvgCircleAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.cx = cx;
-    }
+  void SetCx(const Dimension &cx) {
+    auto &attribute =
+        MaybeResetAttribute<SvgCircleAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.cx = cx;
+  }
 
-    const Dimension& GetCx() const
-    {
-        auto& attribute = static_cast<SvgCircleAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.cx;
-    }
+  const Dimension &GetCx() const {
+    auto &attribute = static_cast<SvgCircleAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.cx;
+  }
 
-    void SetCy(const Dimension& cy)
-    {
-        auto& attribute = MaybeResetAttribute<SvgCircleAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.cy = cy;
-    }
+  void SetCy(const Dimension &cy) {
+    auto &attribute =
+        MaybeResetAttribute<SvgCircleAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.cy = cy;
+  }
 
-    const Dimension& GetCy() const
-    {
-        auto& attribute = static_cast<SvgCircleAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.cy;
-    }
+  const Dimension &GetCy() const {
+    auto &attribute = static_cast<SvgCircleAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.cy;
+  }
 
-    void SetR(const Dimension& r)
-    {
-        auto& attribute = MaybeResetAttribute<SvgCircleAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.r = r;
-    }
+  void SetR(const Dimension &r) {
+    auto &attribute =
+        MaybeResetAttribute<SvgCircleAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.r = r;
+  }
 
-    const Dimension& GetR() const
-    {
-        auto& attribute = static_cast<SvgCircleAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.r;
-    }
+  const Dimension &GetR() const {
+    auto &attribute = static_cast<SvgCircleAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.r;
+  }
 
 protected:
-    void InitSpecialized() override;
+  void InitSpecialized() override;
 
 private:
-    bool SetSpecializedValue(const std::pair<std::string, std::string>& attr);
+  bool SetSpecializedValue(const std::pair<std::string, std::string> &attr);
 };
 
 } // namespace OHOS::Ace

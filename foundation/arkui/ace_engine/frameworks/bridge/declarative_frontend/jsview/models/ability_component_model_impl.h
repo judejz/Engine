@@ -26,15 +26,16 @@ namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT AbilityComponentModelImpl : public AbilityComponentModel {
 public:
-    void Create(const std::string& bundleName, const std::string& abilityName) override;
-    void SetWant(const std::string& want) override;
-    void SetOnConnect(std::function<void()>&& onConnect) override;
-    void SetOnDisConnect(std::function<void()>&& onDisConnect) override;
-    void SetWidth(Dimension value) override;
-    void SetHeight(Dimension value) override;
+  void Create(const std::string &bundleName,
+              const std::string &abilityName) override;
+  void SetWant(const std::string &want) override;
+  void SetOnConnect(std::function<void()> &&onConnect) override;
+  void SetOnDisConnect(std::function<void()> &&onDisConnect) override;
+  void SetWidth(Dimension value) override;
+  void SetHeight(Dimension value) override;
 
 private:
-    static RefPtr<OHOS::Ace::V2::AbilityComponent> GetComponent();
+  static RefPtr<OHOS::Ace::V2::AbilityComponent> GetComponent();
 };
 } // namespace OHOS::Ace::Framework
 

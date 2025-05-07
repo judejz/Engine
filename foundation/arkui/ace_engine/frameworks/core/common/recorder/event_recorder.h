@@ -25,47 +25,47 @@
 
 namespace OHOS::Ace::Recorder {
 enum EventType : int32_t {
-    INVALID = 0,
-    PAGE_SHOW,
-    PAGE_HIDE,
-    CLICK,
-    LONG_PRESS,
-    CHANGE,
-    EXPOSURE,
-    NAVIGATOR,
-    REFRESH,
-    STEPPER_FINISH,
-    STEPPER_SKIP,
-    STEPPER_NEXT,
-    STEPPER_PREVIOUS,
-    SEARCH_SUBMIT,
-    WEB_PAGE_BEGIN,
-    WEB_PAGE_END,
-    VIDEO_START,
-    VIDEO_PAUSE,
-    VIDEO_FINISH,
-    VIDEO_ERROR,
-    VIDEO_PREPARED,
-    VIDEO_SEEKED,
-    VIDEO_SCREEN_CHANGE,
-    VIDEO_STOP,
-    DIALOG_SHOW,
-    DIALOG_CANCEL,
-    DIALOG_ACTION,
-    DIALOG_SELECT,
-    DIALOG_ACCEPT,
+  INVALID = 0,
+  PAGE_SHOW,
+  PAGE_HIDE,
+  CLICK,
+  LONG_PRESS,
+  CHANGE,
+  EXPOSURE,
+  NAVIGATOR,
+  REFRESH,
+  STEPPER_FINISH,
+  STEPPER_SKIP,
+  STEPPER_NEXT,
+  STEPPER_PREVIOUS,
+  SEARCH_SUBMIT,
+  WEB_PAGE_BEGIN,
+  WEB_PAGE_END,
+  VIDEO_START,
+  VIDEO_PAUSE,
+  VIDEO_FINISH,
+  VIDEO_ERROR,
+  VIDEO_PREPARED,
+  VIDEO_SEEKED,
+  VIDEO_SCREEN_CHANGE,
+  VIDEO_STOP,
+  DIALOG_SHOW,
+  DIALOG_CANCEL,
+  DIALOG_ACTION,
+  DIALOG_SELECT,
+  DIALOG_ACCEPT,
 };
 
-enum PageEventType: int32_t {
-    ROUTER_PAGE = 0,
-    NAV_PAGE,
+enum PageEventType : int32_t {
+  ROUTER_PAGE = 0,
+  NAV_PAGE,
 };
 
 struct EventSwitch {
-    bool pageEnable = true;
-    bool exposureEnable = false;
-    bool componentEnable = false;
-    bool pageParamEnable = false;
+  bool pageEnable = true;
+  bool exposureEnable = false;
+  bool componentEnable = false;
+  bool pageParamEnable = false;
 };
 
 constexpr char KEY_ID[] = "id";
@@ -89,101 +89,101 @@ ACE_FORCE_EXPORT bool IsCacheAvaliable();
 
 class ACE_FORCE_EXPORT EventParamsBuilder {
 public:
-    EventParamsBuilder();
+  EventParamsBuilder();
 
-    ~EventParamsBuilder() = default;
+  ~EventParamsBuilder() = default;
 
-    EventParamsBuilder& SetEventType(EventType eventType);
+  EventParamsBuilder &SetEventType(EventType eventType);
 
-    EventParamsBuilder& SetId(const std::string& id);
+  EventParamsBuilder &SetId(const std::string &id);
 
-    EventParamsBuilder& SetType(const std::string& type);
+  EventParamsBuilder &SetType(const std::string &type);
 
-    EventParamsBuilder& SetDescription(const std::string& desc);
+  EventParamsBuilder &SetDescription(const std::string &desc);
 
-    EventParamsBuilder& SetNavDst(const std::string& dstName);
+  EventParamsBuilder &SetNavDst(const std::string &dstName);
 
-    EventParamsBuilder& SetPageUrl(const std::string& pageUrl);
+  EventParamsBuilder &SetPageUrl(const std::string &pageUrl);
 
-    EventParamsBuilder& SetText(const std::string& value);
+  EventParamsBuilder &SetText(const std::string &value);
 
-    EventParamsBuilder& SetChecked(bool value);
+  EventParamsBuilder &SetChecked(bool value);
 
-    EventParamsBuilder& SetIndex(int value);
+  EventParamsBuilder &SetIndex(int value);
 
-    EventParamsBuilder& SetTextArray(const std::vector<std::string>& value);
+  EventParamsBuilder &SetTextArray(const std::vector<std::string> &value);
 
-    EventParamsBuilder& SetExtra(const std::string& key, const std::string& value);
+  EventParamsBuilder &SetExtra(const std::string &key,
+                               const std::string &value);
 
-    std::shared_ptr<std::unordered_map<std::string, std::string>> build();
+  std::shared_ptr<std::unordered_map<std::string, std::string>> build();
 
-    EventType GetEventType() const;
+  EventType GetEventType() const;
 
-    std::string GetText() const;
+  std::string GetText() const;
 
-    std::string ToString() const;
+  std::string ToString() const;
 
 private:
-    std::shared_ptr<std::unordered_map<std::string, std::string>> params_;
-    EventType eventType_ = EventType::INVALID;
+  std::shared_ptr<std::unordered_map<std::string, std::string>> params_;
+  EventType eventType_ = EventType::INVALID;
 };
 
-std::string MapToString(const std::shared_ptr<std::unordered_map<std::string, std::string>>& input);
+std::string MapToString(
+    const std::shared_ptr<std::unordered_map<std::string, std::string>> &input);
 
 class ACE_FORCE_EXPORT EventRecorder final {
 public:
-    static EventRecorder& Get();
+  static EventRecorder &Get();
 
-    bool IsPageRecordEnable() const;
-    bool IsPageParamRecordEnable() const;
-    bool IsExposureRecordEnable() const;
-    bool IsComponentRecordEnable() const;
-    void UpdateEventSwitch(const EventSwitch& eventSwitch);
+  bool IsPageRecordEnable() const;
+  bool IsPageParamRecordEnable() const;
+  bool IsExposureRecordEnable() const;
+  bool IsComponentRecordEnable() const;
+  void UpdateEventSwitch(const EventSwitch &eventSwitch);
 
-    void SetContainerChanged()
-    {
-        isFocusContainerChanged_ = true;
-    }
+  void SetContainerChanged() { isFocusContainerChanged_ = true; }
 
-    void SetContainerInfo(const std::string& windowName, int32_t id, bool foreground);
-    void SetFocusContainerInfo(const std::string& windowName, int32_t id);
-    int32_t GetContainerId();
-    const std::string& GetPageUrl();
-    const std::string& GetNavDstName() const;
+  void SetContainerInfo(const std::string &windowName, int32_t id,
+                        bool foreground);
+  void SetFocusContainerInfo(const std::string &windowName, int32_t id);
+  int32_t GetContainerId();
+  const std::string &GetPageUrl();
+  const std::string &GetNavDstName() const;
 
-    void OnPageShow(const std::string& pageUrl, const std::string& param);
-    void OnPageHide(const std::string& pageUrl, const int64_t duration);
-    void OnClick(EventParamsBuilder&& builder);
-    void OnChange(EventParamsBuilder&& builder);
-    void OnEvent(EventParamsBuilder&& builder);
-    void OnNavDstShow(EventParamsBuilder&& builder);
-    void OnNavDstHide(EventParamsBuilder&& builder);
-    void OnExposure(EventParamsBuilder&& builder);
+  void OnPageShow(const std::string &pageUrl, const std::string &param);
+  void OnPageHide(const std::string &pageUrl, const int64_t duration);
+  void OnClick(EventParamsBuilder &&builder);
+  void OnChange(EventParamsBuilder &&builder);
+  void OnEvent(EventParamsBuilder &&builder);
+  void OnNavDstShow(EventParamsBuilder &&builder);
+  void OnNavDstHide(EventParamsBuilder &&builder);
+  void OnExposure(EventParamsBuilder &&builder);
 
 private:
-    EventRecorder();
-    ~EventRecorder() = default;
-    friend class EventConfig;
+  EventRecorder();
+  ~EventRecorder() = default;
+  friend class EventConfig;
 
-    EventSwitch eventSwitch_;
+  EventSwitch eventSwitch_;
 
-    bool pageEnable_ = true;
-    bool pageParamEnable_ = false;
-    bool componentEnable_ = true;
-    bool exposureEnable_ = true;
+  bool pageEnable_ = true;
+  bool pageParamEnable_ = false;
+  bool componentEnable_ = true;
+  bool exposureEnable_ = true;
 
-    int32_t containerId_ = -1;
-    int32_t focusContainerId_ = -1;
-    int32_t containerCount_ = 0;
+  int32_t containerId_ = -1;
+  int32_t focusContainerId_ = -1;
+  int32_t containerCount_ = 0;
 
-    std::string pageUrl_;
-    std::string navDstName_;
-    int64_t navShowTime_ = -1;
-    bool isFocusContainerChanged_ = false;
+  std::string pageUrl_;
+  std::string navDstName_;
+  int64_t navShowTime_ = -1;
+  bool isFocusContainerChanged_ = false;
 
-    RefPtr<TaskExecutor> taskExecutor_;
+  RefPtr<TaskExecutor> taskExecutor_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(EventRecorder);
+  ACE_DISALLOW_COPY_AND_MOVE(EventRecorder);
 };
 } // namespace OHOS::Ace::Recorder
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_RECORDER_EVENT_RECORDER_H

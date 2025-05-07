@@ -18,54 +18,49 @@
 namespace OHOS::Ace {
 void StylusDetectorMgr::StylusDetectorCallBack::RequestFocus(int32_t nodeId) {}
 
-void StylusDetectorMgr::StylusDetectorCallBack::SetText(int32_t nodeId, std::string args) {}
+void StylusDetectorMgr::StylusDetectorCallBack::SetText(int32_t nodeId,
+                                                        std::string args) {}
 
-std::string StylusDetectorMgr::StylusDetectorCallBack::GetText(int32_t nodeId)
-{
-    return "";
+std::string StylusDetectorMgr::StylusDetectorCallBack::GetText(int32_t nodeId) {
+  return "";
 }
 
 void StylusDetectorMgr::StylusDetectorCallBack::OnDetector(
-    const CommandType& command, std::string args, std::shared_ptr<IAceStylusCallback> callback)
-{}
+    const CommandType &command, std::string args,
+    std::shared_ptr<IAceStylusCallback> callback) {}
 
-StylusDetectorMgr* StylusDetectorMgr::GetInstance()
-{
-    static StylusDetectorMgr instance;
-    return &instance;
+StylusDetectorMgr *StylusDetectorMgr::GetInstance() {
+  static StylusDetectorMgr instance;
+  return &instance;
 }
 
-bool StylusDetectorMgr::IsEnable()
-{
-    return false;
-}
+bool StylusDetectorMgr::IsEnable() { return false; }
 
 bool StylusDetectorMgr::RegisterStylusInteractionListener(
-    const std::string& bundleName, const std::shared_ptr<IStylusDetectorCallback>& callback)
-{
-    isRegistered_ = true;
-    return false;
+    const std::string &bundleName,
+    const std::shared_ptr<IStylusDetectorCallback> &callback) {
+  isRegistered_ = true;
+  return false;
 }
-void StylusDetectorMgr::UnRegisterStylusInteractionListener(const std::string& bundleName) {}
+void StylusDetectorMgr::UnRegisterStylusInteractionListener(
+    const std::string &bundleName) {}
 
-bool StylusDetectorMgr::Notify(const NotifyInfo& notifyInfo)
-{
-    return false;
-}
+bool StylusDetectorMgr::Notify(const NotifyInfo &notifyInfo) { return false; }
 
 bool StylusDetectorMgr::IsNeedInterceptedTouchEvent(
-    const TouchEvent& touchEvent, std::unordered_map<size_t, TouchTestResult> touchTestResults)
-{
-    return false;
+    const TouchEvent &touchEvent,
+    std::unordered_map<size_t, TouchTestResult> touchTestResults) {
+  return false;
 }
 
-void StylusDetectorMgr::AddTextFieldFrameNode(const RefPtr<NG::FrameNode>& frameNode) {}
+void StylusDetectorMgr::AddTextFieldFrameNode(
+    const RefPtr<NG::FrameNode> &frameNode) {}
 void StylusDetectorMgr::RemoveTextFieldFrameNode(const int32_t id) {}
 
-StylusDetectorMgr::StylusDetectorMgr() : engine_(nullptr), isRegistered_(false) {}
+StylusDetectorMgr::StylusDetectorMgr()
+    : engine_(nullptr), isRegistered_(false) {}
 
-bool StylusDetectorMgr::IsStylusTouchEvent(const TouchEvent& touchEvent) const
-{
-    return false;
+bool StylusDetectorMgr::IsStylusTouchEvent(const TouchEvent &touchEvent) const {
+  return false;
 }
 } // namespace OHOS::Ace

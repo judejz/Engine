@@ -22,22 +22,22 @@
 namespace OHOS::Ace {
 
 class RenderSvgFeComposite : public RenderSvgFe {
-    DECLARE_ACE_TYPE(RenderSvgFeComposite, RenderSvgFe);
+  DECLARE_ACE_TYPE(RenderSvgFeComposite, RenderSvgFe);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
-    FeInType GetIn2Type();
+  FeInType GetIn2Type();
 
 protected:
-    FeInType in2_ = FeInType::PRIMITIVE;
-    FeOperatorType operatorType_ = FeOperatorType::FE_OVER;
-    double k1_ = 0.0;
-    double k2_ = 0.0;
-    double k3_ = 0.0;
-    double k4_ = 0.0;
+  FeInType in2_ = FeInType::PRIMITIVE;
+  FeOperatorType operatorType_ = FeOperatorType::FE_OVER;
+  double k1_ = 0.0;
+  double k2_ = 0.0;
+  double k3_ = 0.0;
+  double k4_ = 0.0;
 };
 
 } // namespace OHOS::Ace

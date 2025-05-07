@@ -25,8 +25,8 @@ namespace FileManagement {
 namespace ModuleFileIO {
 class Move final {
 public:
-    static napi_value Sync(napi_env env, napi_callback_info info);
-    static napi_value Async(napi_env env, napi_callback_info info);
+  static napi_value Sync(napi_env env, napi_callback_info info);
+  static napi_value Async(napi_env env, napi_callback_info info);
 };
 constexpr int MODE_FORCE_MOVE = 0;
 constexpr int MODE_THROW_ERR = 1;

@@ -23,47 +23,46 @@
 namespace OHOS::Ace {
 
 class SelectElement : public SoleChildElement, public FocusNode {
-    DECLARE_ACE_TYPE(SelectElement, SoleChildElement, FocusNode);
+  DECLARE_ACE_TYPE(SelectElement, SoleChildElement, FocusNode);
 
 public:
-    void PerformBuild() override;
+  void PerformBuild() override;
 
-    bool CanUpdate(const RefPtr<Component>& newComponent) override
-    {
-        auto context = context_.Upgrade();
-        if (context && context->GetIsDeclarative()) {
-            return true;
-        } else {
-            return false;
-        }
+  bool CanUpdate(const RefPtr<Component> &newComponent) override {
+    auto context = context_.Upgrade();
+    if (context && context->GetIsDeclarative()) {
+      return true;
+    } else {
+      return false;
     }
+  }
 
-    void FlushRefresh();
+  void FlushRefresh();
 
 protected:
-    void OnClick() override;
-    void OnFocus() override;
-    void OnBlur() override;
+  void OnClick() override;
+  void OnFocus() override;
+  void OnBlur() override;
 
 private:
-    void HandleClickedEvent();
-    void HandleTouchEvent(bool isDown);
-    void HandleOptionClickedEvent(std::size_t index);
-    void HandleOptionModifiedEvent(std::size_t index);
-    Corner GetCorner() const;
-    void SetBackgroundColor(bool isDown, const Color& color);
-    void CreateColorAnimation(RefPtr<KeyframeAnimation<Color>>& animation,
-        const Color& from, const Color& to, bool isDown);
-    void PlayEventEffectAnimation(bool isDown, const Color& endColor);
-    RefPtr<RenderNode> GetRenderText() const;
-    RefPtr<RenderNode> GetRenderBox() const;
+  void HandleClickedEvent();
+  void HandleTouchEvent(bool isDown);
+  void HandleOptionClickedEvent(std::size_t index);
+  void HandleOptionModifiedEvent(std::size_t index);
+  Corner GetCorner() const;
+  void SetBackgroundColor(bool isDown, const Color &color);
+  void CreateColorAnimation(RefPtr<KeyframeAnimation<Color>> &animation,
+                            const Color &from, const Color &to, bool isDown);
+  void PlayEventEffectAnimation(bool isDown, const Color &endColor);
+  RefPtr<RenderNode> GetRenderText() const;
+  RefPtr<RenderNode> GetRenderBox() const;
 
-    RefPtr<Component> dataComponent_;
-    std::function<void(const std::string&)> onChangeCallback_;
-    Dimension normalPadding_;
-    Color eventEffectColor_ = Color::TRANSPARENT;
-    RefPtr<Animator> eventEffectController_;
-    std::function<void(std::size_t, std::string)> onSelected_;
+  RefPtr<Component> dataComponent_;
+  std::function<void(const std::string &)> onChangeCallback_;
+  Dimension normalPadding_;
+  Color eventEffectColor_ = Color::TRANSPARENT;
+  RefPtr<Animator> eventEffectController_;
+  std::function<void(std::size_t, std::string)> onSelected_;
 };
 
 } // namespace OHOS::Ace

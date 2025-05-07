@@ -16,16 +16,15 @@
 #include "core/components/text_clock/rosen_render_text_clock.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderTextClock::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderTextClock::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderTextClock>();
+    return AceType::MakeRefPtr<RosenRenderTextClock>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

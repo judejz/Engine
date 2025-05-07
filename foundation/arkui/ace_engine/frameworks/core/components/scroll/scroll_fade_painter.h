@@ -29,60 +29,40 @@ class SkCanvas;
 namespace OHOS::Ace {
 
 enum class OverScrollDirection {
-    UP = 0,
-    DOWN,
-    LEFT,
-    RIGHT,
+  UP = 0,
+  DOWN,
+  LEFT,
+  RIGHT,
 };
 
 class ScrollFadePainter : public AceType {
-    DECLARE_ACE_TYPE(ScrollFadePainter, AceType);
+  DECLARE_ACE_TYPE(ScrollFadePainter, AceType);
 
 public:
-    static RefPtr<ScrollFadePainter> CreatePainter();
+  static RefPtr<ScrollFadePainter> CreatePainter();
 
-    virtual void PaintSide(RenderContext& context, const Size& size, const Offset& offset) = 0;
+  virtual void PaintSide(RenderContext &context, const Size &size,
+                         const Offset &offset) = 0;
 
-    Color GetColor() const
-    {
-        return color_;
-    }
+  Color GetColor() const { return color_; }
 
-    void SetColor(const Color& color)
-    {
-        color_ = color;
-    }
+  void SetColor(const Color &color) { color_ = color; }
 
-    double GetOpacity() const
-    {
-        return opacity_;
-    }
+  double GetOpacity() const { return opacity_; }
 
-    void SetOpacity(double opacity)
-    {
-        opacity_ = opacity;
-    }
+  void SetOpacity(double opacity) { opacity_ = opacity; }
 
-    double GetScaleFactor() const
-    {
-        return scaleFactor_;
-    }
+  double GetScaleFactor() const { return scaleFactor_; }
 
-    void SetScaleFactor(double scaleFactor)
-    {
-        scaleFactor_ = scaleFactor;
-    }
+  void SetScaleFactor(double scaleFactor) { scaleFactor_ = scaleFactor; }
 
-    void SetDirection(OverScrollDirection direction)
-    {
-        direction_ = direction;
-    }
+  void SetDirection(OverScrollDirection direction) { direction_ = direction; }
 
 protected:
-    OverScrollDirection direction_ = OverScrollDirection::UP;
-    Color color_ = Color::GRAY;
-    double opacity_ = 0.0;
-    double scaleFactor_ = 0.0;
+  OverScrollDirection direction_ = OverScrollDirection::UP;
+  Color color_ = Color::GRAY;
+  double opacity_ = 0.0;
+  double scaleFactor_ = 0.0;
 };
 
 } // namespace OHOS::Ace

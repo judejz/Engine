@@ -13,33 +13,33 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
-#include "limit_number.h"
+#include "common/rs_obj_abs_geometry.h"
 #include "drawable/rs_display_render_node_drawable.h"
+#include "limit_number.h"
 #include "params/rs_render_params.h"
+#include "pipeline/round_corner_display/rs_rcd_surface_render_node.h"
 #include "pipeline/rs_main_thread.h"
 #include "pipeline/rs_processor_factory.h"
+#include "pipeline/rs_render_engine.h"
 #include "pipeline/rs_uni_render_engine.h"
 #include "pipeline/rs_uni_render_virtual_processor.h"
-#include "common/rs_obj_abs_geometry.h"
-#include "pipeline/round_corner_display/rs_rcd_surface_render_node.h"
-#include "pipeline/rs_render_engine.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
 using namespace OHOS::Rosen::DrawableV2;
 
 namespace {
-    constexpr uint32_t DEFAULT_CANVAS_WIDTH = 800;
-    constexpr uint32_t DEFAULT_CANVAS_HEIGHT = 600;
-}
+constexpr uint32_t DEFAULT_CANVAS_WIDTH = 800;
+constexpr uint32_t DEFAULT_CANVAS_HEIGHT = 600;
+} // namespace
 namespace OHOS::Rosen {
 class RSUniRenderVirtualProcessorTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSUniRenderVirtualProcessorTest::SetUpTestCase() {}
@@ -54,13 +54,13 @@ void RSUniRenderVirtualProcessorTest::TearDown() {}
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(RSUniRenderVirtualProcessorTest, CreateAndDestroy, TestSize.Level2)
-{
-    // The best way to create RSUniRenderVirtualProcessor.
-    auto type = RSDisplayRenderNode::CompositeType::UNI_RENDER_MIRROR_COMPOSITE;
-    auto processor = RSProcessorFactory::CreateProcessor(type);
-    auto rsUniRenderVirtualProcessor = std::static_pointer_cast<RSUniRenderVirtualProcessor>(processor);
-    ASSERT_NE(nullptr, rsUniRenderVirtualProcessor);
+HWTEST_F(RSUniRenderVirtualProcessorTest, CreateAndDestroy, TestSize.Level2) {
+  // The best way to create RSUniRenderVirtualProcessor.
+  auto type = RSDisplayRenderNode::CompositeType::UNI_RENDER_MIRROR_COMPOSITE;
+  auto processor = RSProcessorFactory::CreateProcessor(type);
+  auto rsUniRenderVirtualProcessor =
+      std::static_pointer_cast<RSUniRenderVirtualProcessor>(processor);
+  ASSERT_NE(nullptr, rsUniRenderVirtualProcessor);
 }
 
 /**
@@ -70,20 +70,20 @@ HWTEST_F(RSUniRenderVirtualProcessorTest, CreateAndDestroy, TestSize.Level2)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(RSUniRenderVirtualProcessorTest, Init001, TestSize.Level2)
-{
-    RSDisplayNodeConfig config;
-    NodeId id = 0;
-    int32_t offsetX = 0;
-    int32_t offsetY = 0;
-    RSDisplayRenderNode rsDisplayRenderNode(id, config);
-    auto processor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        UNI_RENDER_MIRROR_COMPOSITE);
-    auto& uniRenderThread = RSUniRenderThread::Instance();
-    uniRenderThread.uniRenderEngine_ = std::make_shared<RSUniRenderEngine>();
-    auto renderEngine = uniRenderThread.GetRenderEngine();
-    ASSERT_NE(nullptr, processor);
-    ASSERT_EQ(false, processor->Init(rsDisplayRenderNode, offsetX, offsetY, INVALID_SCREEN_ID, renderEngine));
+HWTEST_F(RSUniRenderVirtualProcessorTest, Init001, TestSize.Level2) {
+  RSDisplayNodeConfig config;
+  NodeId id = 0;
+  int32_t offsetX = 0;
+  int32_t offsetY = 0;
+  RSDisplayRenderNode rsDisplayRenderNode(id, config);
+  auto processor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::UNI_RENDER_MIRROR_COMPOSITE);
+  auto &uniRenderThread = RSUniRenderThread::Instance();
+  uniRenderThread.uniRenderEngine_ = std::make_shared<RSUniRenderEngine>();
+  auto renderEngine = uniRenderThread.GetRenderEngine();
+  ASSERT_NE(nullptr, processor);
+  ASSERT_EQ(false, processor->Init(rsDisplayRenderNode, offsetX, offsetY,
+                                   INVALID_SCREEN_ID, renderEngine));
 }
 
 /**
@@ -93,13 +93,12 @@ HWTEST_F(RSUniRenderVirtualProcessorTest, Init001, TestSize.Level2)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(RSUniRenderVirtualProcessorTest, ProcessSurface, TestSize.Level2)
-{
-    RSSurfaceRenderNodeConfig config;
-    RSSurfaceRenderNode rsSurfaceRenderNode(config);
-    auto processor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        UNI_RENDER_MIRROR_COMPOSITE);
-    processor->ProcessSurface(rsSurfaceRenderNode);
+HWTEST_F(RSUniRenderVirtualProcessorTest, ProcessSurface, TestSize.Level2) {
+  RSSurfaceRenderNodeConfig config;
+  RSSurfaceRenderNode rsSurfaceRenderNode(config);
+  auto processor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::UNI_RENDER_MIRROR_COMPOSITE);
+  processor->ProcessSurface(rsSurfaceRenderNode);
 }
 
 /**
@@ -109,15 +108,15 @@ HWTEST_F(RSUniRenderVirtualProcessorTest, ProcessSurface, TestSize.Level2)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(RSUniRenderVirtualProcessorTest, ProcessDisplaySurface, TestSize.Level2)
-{
-    RSDisplayNodeConfig config;
-    NodeId id = 0;
-    RSDisplayRenderNode rsDisplayRenderNode(id, config);
-    auto processor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        UNI_RENDER_MIRROR_COMPOSITE);
-    ASSERT_NE(nullptr, processor);
-    processor->ProcessDisplaySurface(rsDisplayRenderNode);
+HWTEST_F(RSUniRenderVirtualProcessorTest, ProcessDisplaySurface,
+         TestSize.Level2) {
+  RSDisplayNodeConfig config;
+  NodeId id = 0;
+  RSDisplayRenderNode rsDisplayRenderNode(id, config);
+  auto processor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::UNI_RENDER_MIRROR_COMPOSITE);
+  ASSERT_NE(nullptr, processor);
+  processor->ProcessDisplaySurface(rsDisplayRenderNode);
 }
 
 /**
@@ -127,11 +126,10 @@ HWTEST_F(RSUniRenderVirtualProcessorTest, ProcessDisplaySurface, TestSize.Level2
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(RSUniRenderVirtualProcessorTest, PostProcess, TestSize.Level2)
-{
-    auto processor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        UNI_RENDER_MIRROR_COMPOSITE);
-    processor->PostProcess();
+HWTEST_F(RSUniRenderVirtualProcessorTest, PostProcess, TestSize.Level2) {
+  auto processor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::UNI_RENDER_MIRROR_COMPOSITE);
+  processor->PostProcess();
 }
 
 /**
@@ -140,20 +138,29 @@ HWTEST_F(RSUniRenderVirtualProcessorTest, PostProcess, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI992VW
  */
-HWTEST_F(RSUniRenderVirtualProcessorTest, OriginScreenRotation, TestSize.Level2)
-{
-    auto processor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        UNI_RENDER_MIRROR_COMPOSITE);
-    auto virtualProcessor = std::static_pointer_cast<RSUniRenderVirtualProcessor>(processor);
-    ASSERT_NE(nullptr, virtualProcessor);
-    auto drawingCanvas = std::make_shared<Drawing::Canvas>(DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT);
-    ASSERT_NE(nullptr, drawingCanvas);
-    virtualProcessor->canvas_ = std::make_unique<RSPaintFilterCanvas>(drawingCanvas.get());
-    ASSERT_NE(nullptr, virtualProcessor->canvas_);
-    virtualProcessor->OriginScreenRotation(ScreenRotation::ROTATION_0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT);
-    virtualProcessor->OriginScreenRotation(ScreenRotation::ROTATION_90, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT);
-    virtualProcessor->OriginScreenRotation(ScreenRotation::ROTATION_180, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT);
-    virtualProcessor->OriginScreenRotation(ScreenRotation::ROTATION_270, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT);
+HWTEST_F(RSUniRenderVirtualProcessorTest, OriginScreenRotation,
+         TestSize.Level2) {
+  auto processor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::UNI_RENDER_MIRROR_COMPOSITE);
+  auto virtualProcessor =
+      std::static_pointer_cast<RSUniRenderVirtualProcessor>(processor);
+  ASSERT_NE(nullptr, virtualProcessor);
+  auto drawingCanvas = std::make_shared<Drawing::Canvas>(DEFAULT_CANVAS_WIDTH,
+                                                         DEFAULT_CANVAS_HEIGHT);
+  ASSERT_NE(nullptr, drawingCanvas);
+  virtualProcessor->canvas_ =
+      std::make_unique<RSPaintFilterCanvas>(drawingCanvas.get());
+  ASSERT_NE(nullptr, virtualProcessor->canvas_);
+  virtualProcessor->OriginScreenRotation(
+      ScreenRotation::ROTATION_0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT);
+  virtualProcessor->OriginScreenRotation(
+      ScreenRotation::ROTATION_90, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT);
+  virtualProcessor->OriginScreenRotation(ScreenRotation::ROTATION_180,
+                                         DEFAULT_CANVAS_WIDTH,
+                                         DEFAULT_CANVAS_HEIGHT);
+  virtualProcessor->OriginScreenRotation(ScreenRotation::ROTATION_270,
+                                         DEFAULT_CANVAS_WIDTH,
+                                         DEFAULT_CANVAS_HEIGHT);
 }
 
 /**
@@ -162,30 +169,35 @@ HWTEST_F(RSUniRenderVirtualProcessorTest, OriginScreenRotation, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI992VW
  */
-HWTEST_F(RSUniRenderVirtualProcessorTest, ScaleMirrorIfNeed, TestSize.Level2)
-{
-    auto processor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        UNI_RENDER_MIRROR_COMPOSITE);
-    auto virtualProcessor = std::static_pointer_cast<RSUniRenderVirtualProcessor>(processor);
-    ASSERT_NE(nullptr, virtualProcessor);
-    RSDisplayNodeConfig config;
-    NodeId id = 0;
-    RSDisplayRenderNode rsDisplayRenderNode(id, config);
-    auto drawingCanvas = std::make_shared<Drawing::Canvas>(DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT);
-    ASSERT_NE(nullptr, drawingCanvas);
-    virtualProcessor->canvas_ = std::make_unique<RSPaintFilterCanvas>(drawingCanvas.get());
-    ASSERT_NE(nullptr, virtualProcessor->canvas_);
-    virtualProcessor->scaleMode_ = ScreenScaleMode::FILL_MODE;
-    virtualProcessor->ScaleMirrorIfNeed(rsDisplayRenderNode, *virtualProcessor->canvas_);
+HWTEST_F(RSUniRenderVirtualProcessorTest, ScaleMirrorIfNeed, TestSize.Level2) {
+  auto processor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::UNI_RENDER_MIRROR_COMPOSITE);
+  auto virtualProcessor =
+      std::static_pointer_cast<RSUniRenderVirtualProcessor>(processor);
+  ASSERT_NE(nullptr, virtualProcessor);
+  RSDisplayNodeConfig config;
+  NodeId id = 0;
+  RSDisplayRenderNode rsDisplayRenderNode(id, config);
+  auto drawingCanvas = std::make_shared<Drawing::Canvas>(DEFAULT_CANVAS_WIDTH,
+                                                         DEFAULT_CANVAS_HEIGHT);
+  ASSERT_NE(nullptr, drawingCanvas);
+  virtualProcessor->canvas_ =
+      std::make_unique<RSPaintFilterCanvas>(drawingCanvas.get());
+  ASSERT_NE(nullptr, virtualProcessor->canvas_);
+  virtualProcessor->scaleMode_ = ScreenScaleMode::FILL_MODE;
+  virtualProcessor->ScaleMirrorIfNeed(rsDisplayRenderNode,
+                                      *virtualProcessor->canvas_);
 
-    virtualProcessor->virtualScreenWidth_ = DEFAULT_CANVAS_WIDTH;
-    virtualProcessor->virtualScreenHeight_ = DEFAULT_CANVAS_HEIGHT;
-    virtualProcessor->mirroredScreenWidth_ = DEFAULT_CANVAS_WIDTH / 2;
-    virtualProcessor->mirroredScreenHeight_ = DEFAULT_CANVAS_HEIGHT / 2;
-    virtualProcessor->ScaleMirrorIfNeed(rsDisplayRenderNode, *virtualProcessor->canvas_);
+  virtualProcessor->virtualScreenWidth_ = DEFAULT_CANVAS_WIDTH;
+  virtualProcessor->virtualScreenHeight_ = DEFAULT_CANVAS_HEIGHT;
+  virtualProcessor->mirroredScreenWidth_ = DEFAULT_CANVAS_WIDTH / 2;
+  virtualProcessor->mirroredScreenHeight_ = DEFAULT_CANVAS_HEIGHT / 2;
+  virtualProcessor->ScaleMirrorIfNeed(rsDisplayRenderNode,
+                                      *virtualProcessor->canvas_);
 
-    virtualProcessor->scaleMode_ = ScreenScaleMode::UNISCALE_MODE;
-    virtualProcessor->ScaleMirrorIfNeed(rsDisplayRenderNode, *virtualProcessor->canvas_);
+  virtualProcessor->scaleMode_ = ScreenScaleMode::UNISCALE_MODE;
+  virtualProcessor->ScaleMirrorIfNeed(rsDisplayRenderNode,
+                                      *virtualProcessor->canvas_);
 }
 
 /**
@@ -194,17 +206,18 @@ HWTEST_F(RSUniRenderVirtualProcessorTest, ScaleMirrorIfNeed, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI992VW
  */
-HWTEST_F(RSUniRenderVirtualProcessorTest, Fill, TestSize.Level2)
-{
-    auto processor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        UNI_RENDER_MIRROR_COMPOSITE);
-    auto virtualProcessor = std::static_pointer_cast<RSUniRenderVirtualProcessor>(processor);
-    ASSERT_NE(nullptr, virtualProcessor);
-    auto drawingCanvas = std::make_shared<Drawing::Canvas>(DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT);
-    ASSERT_NE(nullptr, drawingCanvas);
-    auto canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
-    virtualProcessor->Fill(*canvas, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT,
-        DEFAULT_CANVAS_WIDTH / 2, DEFAULT_CANVAS_HEIGHT / 2);
+HWTEST_F(RSUniRenderVirtualProcessorTest, Fill, TestSize.Level2) {
+  auto processor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::UNI_RENDER_MIRROR_COMPOSITE);
+  auto virtualProcessor =
+      std::static_pointer_cast<RSUniRenderVirtualProcessor>(processor);
+  ASSERT_NE(nullptr, virtualProcessor);
+  auto drawingCanvas = std::make_shared<Drawing::Canvas>(DEFAULT_CANVAS_WIDTH,
+                                                         DEFAULT_CANVAS_HEIGHT);
+  ASSERT_NE(nullptr, drawingCanvas);
+  auto canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
+  virtualProcessor->Fill(*canvas, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT,
+                         DEFAULT_CANVAS_WIDTH / 2, DEFAULT_CANVAS_HEIGHT / 2);
 }
 
 /**
@@ -213,19 +226,22 @@ HWTEST_F(RSUniRenderVirtualProcessorTest, Fill, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI992VW
  */
-HWTEST_F(RSUniRenderVirtualProcessorTest, UniScale, TestSize.Level2)
-{
-    auto processor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        UNI_RENDER_MIRROR_COMPOSITE);
-    auto virtualProcessor = std::static_pointer_cast<RSUniRenderVirtualProcessor>(processor);
-    ASSERT_NE(nullptr, virtualProcessor);
-    auto drawingCanvas = std::make_shared<Drawing::Canvas>(DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT);
-    ASSERT_NE(nullptr, drawingCanvas);
-    auto canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
-    virtualProcessor->UniScale(*canvas, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT,
-        DEFAULT_CANVAS_WIDTH / 3, DEFAULT_CANVAS_HEIGHT / 2);
-    virtualProcessor->UniScale(*canvas, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT,
-        DEFAULT_CANVAS_WIDTH / 2, DEFAULT_CANVAS_HEIGHT / 3);
+HWTEST_F(RSUniRenderVirtualProcessorTest, UniScale, TestSize.Level2) {
+  auto processor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::UNI_RENDER_MIRROR_COMPOSITE);
+  auto virtualProcessor =
+      std::static_pointer_cast<RSUniRenderVirtualProcessor>(processor);
+  ASSERT_NE(nullptr, virtualProcessor);
+  auto drawingCanvas = std::make_shared<Drawing::Canvas>(DEFAULT_CANVAS_WIDTH,
+                                                         DEFAULT_CANVAS_HEIGHT);
+  ASSERT_NE(nullptr, drawingCanvas);
+  auto canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
+  virtualProcessor->UniScale(*canvas, DEFAULT_CANVAS_WIDTH,
+                             DEFAULT_CANVAS_HEIGHT, DEFAULT_CANVAS_WIDTH / 3,
+                             DEFAULT_CANVAS_HEIGHT / 2);
+  virtualProcessor->UniScale(*canvas, DEFAULT_CANVAS_WIDTH,
+                             DEFAULT_CANVAS_HEIGHT, DEFAULT_CANVAS_WIDTH / 2,
+                             DEFAULT_CANVAS_HEIGHT / 3);
 }
 
 /**
@@ -234,14 +250,14 @@ HWTEST_F(RSUniRenderVirtualProcessorTest, UniScale, TestSize.Level2)
  * @tc.type:FUNC
  * @tc.require:issuesI9KRF1
  */
-HWTEST_F(RSUniRenderVirtualProcessorTest, ProcessRcdSurfaceTest, TestSize.Level2)
-{
-    auto processor = std::make_shared<RSUniRenderVirtualProcessor>();
-    constexpr NodeId nodeId = TestSrc::limitNumber::Uint64[0];
-    RCDSurfaceType type = RCDSurfaceType::INVALID;
-    RSRcdSurfaceRenderNode node(nodeId, type);
-    processor->ProcessRcdSurface(node);
-    EXPECT_FALSE(processor->forceCPU_);
+HWTEST_F(RSUniRenderVirtualProcessorTest, ProcessRcdSurfaceTest,
+         TestSize.Level2) {
+  auto processor = std::make_shared<RSUniRenderVirtualProcessor>();
+  constexpr NodeId nodeId = TestSrc::limitNumber::Uint64[0];
+  RCDSurfaceType type = RCDSurfaceType::INVALID;
+  RSRcdSurfaceRenderNode node(nodeId, type);
+  processor->ProcessRcdSurface(node);
+  EXPECT_FALSE(processor->forceCPU_);
 }
 
 /**
@@ -250,23 +266,23 @@ HWTEST_F(RSUniRenderVirtualProcessorTest, ProcessRcdSurfaceTest, TestSize.Level2
  * @tc.type:FUNC
  * @tc.require:issuesI9KRF1
  */
-HWTEST_F(RSUniRenderVirtualProcessorTest, ProcessDisplaySurfaceTest, TestSize.Level2)
-{
-    RSDisplayNodeConfig config;
-    NodeId id = 0;
-    auto rsDisplayRenderNode = std::make_shared<RSDisplayRenderNode>(id, config);
-    ASSERT_NE(rsDisplayRenderNode, nullptr);
-    auto processor = std::make_shared<RSUniRenderVirtualProcessor>();
-    ASSERT_NE(processor, nullptr);
-    processor->ProcessDisplaySurface(*rsDisplayRenderNode);
-    Drawing::Canvas canvas;
-    processor->canvas_ = std::make_unique<RSPaintFilterCanvas>(&canvas);
-    auto displayDrawable =
-        static_cast<RSDisplayRenderNodeDrawable*>(RSDisplayRenderNodeDrawable::OnGenerate(rsDisplayRenderNode));
-    auto surfaceHandler = displayDrawable->GetRSSurfaceHandlerOnDraw();
-    surfaceHandler->buffer_.buffer = OHOS::SurfaceBuffer::Create();
-    processor->ProcessDisplaySurface(*rsDisplayRenderNode);
-    EXPECT_FALSE(processor->forceCPU_);
+HWTEST_F(RSUniRenderVirtualProcessorTest, ProcessDisplaySurfaceTest,
+         TestSize.Level2) {
+  RSDisplayNodeConfig config;
+  NodeId id = 0;
+  auto rsDisplayRenderNode = std::make_shared<RSDisplayRenderNode>(id, config);
+  ASSERT_NE(rsDisplayRenderNode, nullptr);
+  auto processor = std::make_shared<RSUniRenderVirtualProcessor>();
+  ASSERT_NE(processor, nullptr);
+  processor->ProcessDisplaySurface(*rsDisplayRenderNode);
+  Drawing::Canvas canvas;
+  processor->canvas_ = std::make_unique<RSPaintFilterCanvas>(&canvas);
+  auto displayDrawable = static_cast<RSDisplayRenderNodeDrawable *>(
+      RSDisplayRenderNodeDrawable::OnGenerate(rsDisplayRenderNode));
+  auto surfaceHandler = displayDrawable->GetRSSurfaceHandlerOnDraw();
+  surfaceHandler->buffer_.buffer = OHOS::SurfaceBuffer::Create();
+  processor->ProcessDisplaySurface(*rsDisplayRenderNode);
+  EXPECT_FALSE(processor->forceCPU_);
 }
 
 /**
@@ -275,15 +291,18 @@ HWTEST_F(RSUniRenderVirtualProcessorTest, ProcessDisplaySurfaceTest, TestSize.Le
  * @tc.type:FUNC
  * @tc.require:issuesIAOEPL
  */
-HWTEST_F(RSUniRenderVirtualProcessorTest, CanvasClipRegion_001, TestSize.Level2)
-{
-    auto processor = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::
-        UNI_RENDER_MIRROR_COMPOSITE);
-    auto virtualProcessor = std::static_pointer_cast<RSUniRenderVirtualProcessor>(processor);
-    ASSERT_NE(nullptr, virtualProcessor);
-    auto drawingCanvas = std::make_shared<Drawing::Canvas>(DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT);
-    ASSERT_NE(nullptr, drawingCanvas);
-    auto canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
-    virtualProcessor->CanvasClipRegion(*canvas, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT);
+HWTEST_F(RSUniRenderVirtualProcessorTest, CanvasClipRegion_001,
+         TestSize.Level2) {
+  auto processor = RSProcessorFactory::CreateProcessor(
+      RSDisplayRenderNode::CompositeType::UNI_RENDER_MIRROR_COMPOSITE);
+  auto virtualProcessor =
+      std::static_pointer_cast<RSUniRenderVirtualProcessor>(processor);
+  ASSERT_NE(nullptr, virtualProcessor);
+  auto drawingCanvas = std::make_shared<Drawing::Canvas>(DEFAULT_CANVAS_WIDTH,
+                                                         DEFAULT_CANVAS_HEIGHT);
+  ASSERT_NE(nullptr, drawingCanvas);
+  auto canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
+  virtualProcessor->CanvasClipRegion(*canvas, DEFAULT_CANVAS_WIDTH,
+                                     DEFAULT_CANVAS_HEIGHT);
 }
 } // namespace OHOS::Rosen

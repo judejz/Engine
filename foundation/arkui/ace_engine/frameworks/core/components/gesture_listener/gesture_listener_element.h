@@ -21,7 +21,7 @@
 namespace OHOS::Ace {
 
 class GestureListenerElement final : public SoleChildElement {
-    DECLARE_ACE_TYPE(GestureListenerElement, SoleChildElement);
+  DECLARE_ACE_TYPE(GestureListenerElement, SoleChildElement);
 };
 
 } // namespace OHOS::Ace

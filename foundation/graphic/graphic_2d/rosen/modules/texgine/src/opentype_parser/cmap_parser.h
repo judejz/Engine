@@ -27,33 +27,34 @@ namespace TextEngine {
 struct CmapSubtable;
 class CmapParser {
 public:
-    static constexpr int32_t INVALID_GLYPH_ID = Ranges::INVALID_GLYPH_ID;
+  static constexpr int32_t INVALID_GLYPH_ID = Ranges::INVALID_GLYPH_ID;
 
-    /*
-     * @brief Parse the cmap data
-     * @param data The data stream of cmap table
-     * @param size The size of data
-     */
-    int Parse(const char *data, int32_t size);
+  /*
+   * @brief Parse the cmap data
+   * @param data The data stream of cmap table
+   * @param size The size of data
+   */
+  int Parse(const char *data, int32_t size);
 
-    /*
-     * @brief Return the glyph id of the codepoint in cmap table
-     */
-    int32_t GetGlyphId(int32_t codepoint) const;
+  /*
+   * @brief Return the glyph id of the codepoint in cmap table
+   */
+  int32_t GetGlyphId(int32_t codepoint) const;
 
-    /*
-     * @brief Print the dump info of cmap parse
-     */
-    void Dump() const;
+  /*
+   * @brief Print the dump info of cmap parse
+   */
+  void Dump() const;
 
 private:
-    friend void ReportMemoryUsage(const std::string &member, const CmapParser &that, bool needThis);
+  friend void ReportMemoryUsage(const std::string &member,
+                                const CmapParser &that, bool needThis);
 
-    int ParseFormat4(const CmapSubtable &subtable, const std::size_t size);
-    int ParseFormat12(const CmapSubtable &subtable, const std::size_t size);
-    void ParseFormat4NoOffset(int32_t delta, uint32_t start, uint32_t end);
+  int ParseFormat4(const CmapSubtable &subtable, const std::size_t size);
+  int ParseFormat12(const CmapSubtable &subtable, const std::size_t size);
+  void ParseFormat4NoOffset(int32_t delta, uint32_t start, uint32_t end);
 
-    Ranges ranges_;
+  Ranges ranges_;
 };
 } // namespace TextEngine
 } // namespace Rosen

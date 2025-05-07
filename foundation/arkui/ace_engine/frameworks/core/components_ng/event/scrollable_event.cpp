@@ -19,90 +19,103 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/event/gesture_event_hub.h"
-#include "core/pipeline_ng/pipeline_context.h"
 #include "core/components_ng/pattern/list/list_pattern.h"
+#include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
 
-ScrollableActuator::ScrollableActuator(const WeakPtr<GestureEventHub>& gestureEventHub)
-    : gestureEventHub_(gestureEventHub)
-{}
+ScrollableActuator::ScrollableActuator(
+    const WeakPtr<GestureEventHub> &gestureEventHub)
+    : gestureEventHub_(gestureEventHub) {}
 
-void ScrollableActuator::AddScrollEdgeEffect(const Axis& axis, RefPtr<ScrollEdgeEffect>& effect)
-{
-    CHECK_NULL_VOID(effect);
-    auto scrollable = scrollableEvents_[axis];
-    CHECK_NULL_VOID(scrollable);
-    effect->SetScrollable(scrollable->GetScrollable());
-    effect->InitialEdgeEffect();
-    scrollEffects_[axis] = effect;
+void ScrollableActuator::AddScrollEdgeEffect(const Axis &axis,
+                                             RefPtr<ScrollEdgeEffect> &effect) {
+  CHECK_NULL_VOID(effect);
+  auto scrollable = scrollableEvents_[axis];
+  CHECK_NULL_VOID(scrollable);
+  effect->SetScrollable(scrollable->GetScrollable());
+  effect->InitialEdgeEffect();
+  scrollEffects_[axis] = effect;
 }
 
-bool ScrollableActuator::RemoveScrollEdgeEffect(const RefPtr<ScrollEdgeEffect>& effect)
-{
-    CHECK_NULL_RETURN(effect, false);
-    for (auto iter = scrollEffects_.begin(); iter != scrollEffects_.end(); ++iter) {
-        if (effect == iter->second) {
-            scrollEffects_.erase(iter);
-            return true;
-        }
+bool ScrollableActuator::RemoveScrollEdgeEffect(
+    const RefPtr<ScrollEdgeEffect> &effect) {
+  CHECK_NULL_RETURN(effect, false);
+  for (auto iter = scrollEffects_.begin(); iter != scrollEffects_.end();
+       ++iter) {
+    if (effect == iter->second) {
+      scrollEffects_.erase(iter);
+      return true;
     }
-    return false;
+  }
+  return false;
 }
 
-void ScrollableActuator::CollectTouchTarget(const OffsetF& coordinateOffset, const TouchRestrict& touchRestrict,
-    const GetEventTargetImpl& getEventTargetImpl, TouchTestResult& result, const PointF& localPoint,
-    const RefPtr<FrameNode>& frameNode, const RefPtr<TargetComponent>& targetComponent,
-    ResponseLinkResult& responseLinkResult)
-{
-    for (const auto& [axis, event] : scrollableEvents_) {
-        if (!event) {
-            continue;
-        }
-        if (event->GetEnabled()) {
-            if (event->InBarRegion(localPoint, touchRestrict.sourceType)) {
-                event->BarCollectTouchTarget(
-                    coordinateOffset, getEventTargetImpl, result, frameNode, targetComponent, responseLinkResult);
-            } else if (event->GetScrollable()) {
-                const auto& scrollable = event->GetScrollable();
-                scrollable->SetGetEventTargetImpl(getEventTargetImpl);
-                scrollable->SetCoordinateOffset(Offset(coordinateOffset.GetX(), coordinateOffset.GetY()));
-                scrollable->OnCollectTouchTarget(result, frameNode, targetComponent, responseLinkResult);
-            }
-        }
-        bool clickJudge = event->ClickJudge(localPoint);
-        if (event->GetEnabled() || clickJudge) {
-            InitClickRecognizer(coordinateOffset, getEventTargetImpl, frameNode, targetComponent, event, clickJudge);
-            result.emplace_front(clickRecognizer_);
-            responseLinkResult.emplace_back(clickRecognizer_);
-        }
-        break;
+void ScrollableActuator::CollectTouchTarget(
+    const OffsetF &coordinateOffset, const TouchRestrict &touchRestrict,
+    const GetEventTargetImpl &getEventTargetImpl, TouchTestResult &result,
+    const PointF &localPoint, const RefPtr<FrameNode> &frameNode,
+    const RefPtr<TargetComponent> &targetComponent,
+    ResponseLinkResult &responseLinkResult) {
+  for (const auto &[axis, event] : scrollableEvents_) {
+    if (!event) {
+      continue;
     }
+    if (event->GetEnabled()) {
+      if (event->InBarRegion(localPoint, touchRestrict.sourceType)) {
+        event->BarCollectTouchTarget(coordinateOffset, getEventTargetImpl,
+                                     result, frameNode, targetComponent,
+                                     responseLinkResult);
+      } else if (event->GetScrollable()) {
+        const auto &scrollable = event->GetScrollable();
+        scrollable->SetGetEventTargetImpl(getEventTargetImpl);
+        scrollable->SetCoordinateOffset(
+            Offset(coordinateOffset.GetX(), coordinateOffset.GetY()));
+        scrollable->OnCollectTouchTarget(result, frameNode, targetComponent,
+                                         responseLinkResult);
+      }
+    }
+    bool clickJudge = event->ClickJudge(localPoint);
+    if (event->GetEnabled() || clickJudge) {
+      InitClickRecognizer(coordinateOffset, getEventTargetImpl, frameNode,
+                          targetComponent, event, clickJudge);
+      result.emplace_front(clickRecognizer_);
+      responseLinkResult.emplace_back(clickRecognizer_);
+    }
+    break;
+  }
 }
 
-void ScrollableActuator::InitClickRecognizer(const OffsetF& coordinateOffset,
-    const GetEventTargetImpl& getEventTargetImpl, const RefPtr<FrameNode>& frameNode,
-    const RefPtr<TargetComponent>& targetComponent,
-    const RefPtr<ScrollableEvent>& event, bool clickJudge)
-{
-    if (!clickRecognizer_) {
-        clickRecognizer_ = MakeRefPtr<ClickRecognizer>();
-    }
-    bool isHitTestBlock = event->IsHitTestBlock();
-    clickRecognizer_->SetCoordinateOffset(Offset(coordinateOffset.GetX(), coordinateOffset.GetY()));
-    clickRecognizer_->SetGetEventTargetImpl(getEventTargetImpl);
-    clickRecognizer_->SetNodeId(frameNode->GetId());
-    clickRecognizer_->AttachFrameNode(frameNode);
-    clickRecognizer_->SetTargetComponent(targetComponent);
-    clickRecognizer_->SetIsSystemGesture(true);
-    clickRecognizer_->SetRecognizerType(GestureTypeName::TAP_GESTURE);
-    clickRecognizer_->SetSysGestureJudge([isHitTestBlock, clickJudge](const RefPtr<GestureInfo>& gestureInfo,
-                                             const std::shared_ptr<BaseGestureEvent>&) -> GestureJudgeResult {
-        TAG_LOGI(
-            AceLogTag::ACE_SCROLLABLE, "Scrollable GestureJudge:%{public}d, %{public}d", isHitTestBlock, clickJudge);
-        return isHitTestBlock || clickJudge ? GestureJudgeResult::CONTINUE : GestureJudgeResult::REJECT;
-    });
-    clickRecognizer_->SetOnClick([weak = WeakClaim(RawPtr(frameNode))](const ClickInfo&) {
+void ScrollableActuator::InitClickRecognizer(
+    const OffsetF &coordinateOffset,
+    const GetEventTargetImpl &getEventTargetImpl,
+    const RefPtr<FrameNode> &frameNode,
+    const RefPtr<TargetComponent> &targetComponent,
+    const RefPtr<ScrollableEvent> &event, bool clickJudge) {
+  if (!clickRecognizer_) {
+    clickRecognizer_ = MakeRefPtr<ClickRecognizer>();
+  }
+  bool isHitTestBlock = event->IsHitTestBlock();
+  clickRecognizer_->SetCoordinateOffset(
+      Offset(coordinateOffset.GetX(), coordinateOffset.GetY()));
+  clickRecognizer_->SetGetEventTargetImpl(getEventTargetImpl);
+  clickRecognizer_->SetNodeId(frameNode->GetId());
+  clickRecognizer_->AttachFrameNode(frameNode);
+  clickRecognizer_->SetTargetComponent(targetComponent);
+  clickRecognizer_->SetIsSystemGesture(true);
+  clickRecognizer_->SetRecognizerType(GestureTypeName::TAP_GESTURE);
+  clickRecognizer_->SetSysGestureJudge(
+      [isHitTestBlock, clickJudge](
+          const RefPtr<GestureInfo> &gestureInfo,
+          const std::shared_ptr<BaseGestureEvent> &) -> GestureJudgeResult {
+        TAG_LOGI(AceLogTag::ACE_SCROLLABLE,
+                 "Scrollable GestureJudge:%{public}d, %{public}d",
+                 isHitTestBlock, clickJudge);
+        return isHitTestBlock || clickJudge ? GestureJudgeResult::CONTINUE
+                                            : GestureJudgeResult::REJECT;
+      });
+  clickRecognizer_->SetOnClick(
+      [weak = WeakClaim(RawPtr(frameNode))](const ClickInfo &) {
         auto frameNode = weak.Upgrade();
         CHECK_NULL_VOID(frameNode);
         auto pattern = frameNode->GetPattern<ListPattern>();
@@ -110,6 +123,6 @@ void ScrollableActuator::InitClickRecognizer(const OffsetF& coordinateOffset,
         auto item = pattern->GetSwiperItem().Upgrade();
         CHECK_NULL_VOID(item);
         item->ResetSwipeStatus();
-    });
+      });
 }
 } // namespace OHOS::Ace::NG

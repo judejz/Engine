@@ -22,19 +22,19 @@
 namespace OHOS::Ace::Framework {
 
 class DOMSvgTextPath : public DOMSvgBase {
-    DECLARE_ACE_TYPE(DOMSvgTextPath, DOMSvgBase);
+  DECLARE_ACE_TYPE(DOMSvgTextPath, DOMSvgBase);
 
 public:
-    DOMSvgTextPath(NodeId nodeId, const std::string& nodeName);
-    ~DOMSvgTextPath() override = default;
+  DOMSvgTextPath(NodeId nodeId, const std::string &nodeName);
+  ~DOMSvgTextPath() override = default;
 
 protected:
-    void OnMounted(const RefPtr<DOMNode>& parentNode) override;
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void PrepareSpecializedComponent() override;
-    RefPtr<Component> GetSpecializedComponent() override;
+  void OnMounted(const RefPtr<DOMNode> &parentNode) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void PrepareSpecializedComponent() override;
+  RefPtr<Component> GetSpecializedComponent() override;
 
-    RefPtr<SvgTextPathComponent> textPathComponent_;
+  RefPtr<SvgTextPathComponent> textPathComponent_;
 };
 
 } // namespace OHOS::Ace::Framework

@@ -22,100 +22,80 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 enum class FilterMode {
-    NEAREST,
-    LINEAR,
+  NEAREST,
+  LINEAR,
 };
 
 enum class MipmapMode {
-    NONE,
-    NEAREST,
-    LINEAR,
+  NONE,
+  NEAREST,
+  LINEAR,
 };
 
 struct CubicResampler {
-    float cubicCoffB = 0;
-    float cubicCoffC = 0;
-    static constexpr CubicResampler Mitchell()
-    {
-        return { 1 / 3.0f, 1 / 3.0f };
-    }
-    static constexpr CubicResampler CatmullRom()
-    {
-        return { 0.0f, 1 / 2.0f };
-    }
+  float cubicCoffB = 0;
+  float cubicCoffC = 0;
+  static constexpr CubicResampler Mitchell() { return {1 / 3.0f, 1 / 3.0f}; }
+  static constexpr CubicResampler CatmullRom() { return {0.0f, 1 / 2.0f}; }
 };
 
 class DRAWING_API SamplingOptions {
 public:
-    inline SamplingOptions() noexcept;
-    inline SamplingOptions(FilterMode fm) noexcept;
-    inline SamplingOptions(FilterMode fm, MipmapMode mm) noexcept;
-    inline SamplingOptions(const CubicResampler& c) noexcept;
+  inline SamplingOptions() noexcept;
+  inline SamplingOptions(FilterMode fm) noexcept;
+  inline SamplingOptions(FilterMode fm, MipmapMode mm) noexcept;
+  inline SamplingOptions(const CubicResampler &c) noexcept;
 
-    inline ~SamplingOptions() {}
+  inline ~SamplingOptions() {}
 
-    inline bool GetUseCubic() const;
-    inline FilterMode GetFilterMode() const;
-    inline MipmapMode GetMipmapMode() const;
-    inline float GetCubicCoffB() const;
-    inline float GetCubicCoffC() const;
+  inline bool GetUseCubic() const;
+  inline FilterMode GetFilterMode() const;
+  inline MipmapMode GetMipmapMode() const;
+  inline float GetCubicCoffB() const;
+  inline float GetCubicCoffC() const;
 
-    friend inline bool operator==(const SamplingOptions& a, const SamplingOptions& b);
-    friend inline bool operator!=(const SamplingOptions& a, const SamplingOptions& b);
+  friend inline bool operator==(const SamplingOptions &a,
+                                const SamplingOptions &b);
+  friend inline bool operator!=(const SamplingOptions &a,
+                                const SamplingOptions &b);
 
 private:
-    bool useCubic;
-    CubicResampler cubic;
-    FilterMode filter;
-    MipmapMode mipmap;
+  bool useCubic;
+  CubicResampler cubic;
+  FilterMode filter;
+  MipmapMode mipmap;
 };
 
 inline SamplingOptions::SamplingOptions() noexcept
-    : useCubic(false), filter(FilterMode::NEAREST), mipmap(MipmapMode::NONE)
-{}
+    : useCubic(false), filter(FilterMode::NEAREST), mipmap(MipmapMode::NONE) {}
 
-inline SamplingOptions::SamplingOptions(FilterMode fm) noexcept : useCubic(false), filter(fm), mipmap(MipmapMode::NONE)
-{}
+inline SamplingOptions::SamplingOptions(FilterMode fm) noexcept
+    : useCubic(false), filter(fm), mipmap(MipmapMode::NONE) {}
 
-inline SamplingOptions::SamplingOptions(FilterMode fm, MipmapMode mm) noexcept : useCubic(false), filter(fm), mipmap(mm)
-{}
+inline SamplingOptions::SamplingOptions(FilterMode fm, MipmapMode mm) noexcept
+    : useCubic(false), filter(fm), mipmap(mm) {}
 
-inline SamplingOptions::SamplingOptions(const CubicResampler& c) noexcept : useCubic(true), cubic(c) {}
+inline SamplingOptions::SamplingOptions(const CubicResampler &c) noexcept
+    : useCubic(true), cubic(c) {}
 
-inline bool SamplingOptions::GetUseCubic() const
-{
-    return useCubic;
+inline bool SamplingOptions::GetUseCubic() const { return useCubic; }
+
+inline FilterMode SamplingOptions::GetFilterMode() const { return filter; }
+
+inline MipmapMode SamplingOptions::GetMipmapMode() const { return mipmap; }
+
+inline float SamplingOptions::GetCubicCoffB() const { return cubic.cubicCoffB; }
+
+inline float SamplingOptions::GetCubicCoffC() const { return cubic.cubicCoffC; }
+
+inline bool operator==(const SamplingOptions &a, const SamplingOptions &b) {
+  return a.useCubic == b.useCubic && a.cubic.cubicCoffB == b.cubic.cubicCoffB &&
+         a.cubic.cubicCoffC == b.cubic.cubicCoffC && a.filter == b.filter &&
+         a.mipmap == b.mipmap;
 }
 
-inline FilterMode SamplingOptions::GetFilterMode() const
-{
-    return filter;
-}
-
-inline MipmapMode SamplingOptions::GetMipmapMode() const
-{
-    return mipmap;
-}
-
-inline float SamplingOptions::GetCubicCoffB() const
-{
-    return cubic.cubicCoffB;
-}
-
-inline float SamplingOptions::GetCubicCoffC() const
-{
-    return cubic.cubicCoffC;
-}
-
-inline bool operator==(const SamplingOptions& a, const SamplingOptions& b)
-{
-    return a.useCubic == b.useCubic && a.cubic.cubicCoffB == b.cubic.cubicCoffB &&
-        a.cubic.cubicCoffC == b.cubic.cubicCoffC && a.filter == b.filter && a.mipmap == b.mipmap;
-}
-
-inline bool operator!=(const SamplingOptions& a, const SamplingOptions& b)
-{
-    return !(a == b);
+inline bool operator!=(const SamplingOptions &a, const SamplingOptions &b) {
+  return !(a == b);
 }
 } // namespace Drawing
 } // namespace Rosen

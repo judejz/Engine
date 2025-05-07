@@ -27,10 +27,10 @@ namespace OHOS {
 namespace Rosen {
 class RSSurfaceCaptureTaskParallelTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSSurfaceCaptureTaskParallelTest::SetUpTestCase() {}
@@ -43,14 +43,14 @@ void RSSurfaceCaptureTaskParallelTest::TearDown() {}
  * @tc.desc: function test
  * @tc.type: FUNC
  * @tc.require: issueI9PKY5
-*/
-HWTEST_F(RSSurfaceCaptureTaskParallelTest, CalPixelMapRotation, TestSize.Level2)
-{
-    RSSurfaceCaptureConfig captureConfig;
-    RSSurfaceCaptureTaskParallel task(0, captureConfig);
-    task.screenCorrection_ = ScreenRotation::ROTATION_90;
-    task.screenRotation_ = ScreenRotation::ROTATION_270;
-    ASSERT_EQ(task.CalPixelMapRotation(), RS_ROTATION_180);
+ */
+HWTEST_F(RSSurfaceCaptureTaskParallelTest, CalPixelMapRotation,
+         TestSize.Level2) {
+  RSSurfaceCaptureConfig captureConfig;
+  RSSurfaceCaptureTaskParallel task(0, captureConfig);
+  task.screenCorrection_ = ScreenRotation::ROTATION_90;
+  task.screenRotation_ = ScreenRotation::ROTATION_270;
+  ASSERT_EQ(task.CalPixelMapRotation(), RS_ROTATION_180);
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

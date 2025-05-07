@@ -27,38 +27,39 @@ namespace OHOS::Ace {
 class Animator;
 
 class CardTransitionController : public AceType {
-DECLARE_ACE_TYPE(CardTransitionController, AceType);
+  DECLARE_ACE_TYPE(CardTransitionController, AceType);
 
 public:
-    explicit CardTransitionController(const WeakPtr<PipelineContext>& context);
-    ~CardTransitionController() override = default;
-    void RegisterTransitionListener();
-    RRect GetCardRect(const ComposeId& composeId) const;
+  explicit CardTransitionController(const WeakPtr<PipelineContext> &context);
+  ~CardTransitionController() override = default;
+  void RegisterTransitionListener();
+  RRect GetCardRect(const ComposeId &composeId) const;
 
-    const RefPtr<Animator>& GetAnimator() const
-    {
-        return controller_;
-    }
+  const RefPtr<Animator> &GetAnimator() const { return controller_; }
 
 private:
-    void PrepareTransition();
-    void CreateCardAnimation(const RefPtr<Element>& cardComposeElement, const Offset& globalOffset, const RRect& rrect);
-    void CreateCardOpacityAnimation(RefPtr<RenderNode>& displayRender);
-    void CreateCardTranslateAnimation(const WeakPtr<RenderTransform>& weakTransform, const Offset& globalOffset,
-        const Offset& marginOffset);
-    void CreateCardScaleAnimation(const WeakPtr<RenderTransform>& weakTransform, const RRect& rrect);
-    void CreateCardListAnimation(const RefPtr<RenderNode>& renderNode);
-    void CreateExternalAnimation(double height, double cardOffsetY);
-    RefPtr<Element> GetCardTransformElement(const RefPtr<Element>& element);
-    void AddPrepareListener(const WeakPtr<RenderTransform>& weakTransform);
-    void AddStopListener(const WeakPtr<RenderTransform>& weakTransform);
+  void PrepareTransition();
+  void CreateCardAnimation(const RefPtr<Element> &cardComposeElement,
+                           const Offset &globalOffset, const RRect &rrect);
+  void CreateCardOpacityAnimation(RefPtr<RenderNode> &displayRender);
+  void
+  CreateCardTranslateAnimation(const WeakPtr<RenderTransform> &weakTransform,
+                               const Offset &globalOffset,
+                               const Offset &marginOffset);
+  void CreateCardScaleAnimation(const WeakPtr<RenderTransform> &weakTransform,
+                                const RRect &rrect);
+  void CreateCardListAnimation(const RefPtr<RenderNode> &renderNode);
+  void CreateExternalAnimation(double height, double cardOffsetY);
+  RefPtr<Element> GetCardTransformElement(const RefPtr<Element> &element);
+  void AddPrepareListener(const WeakPtr<RenderTransform> &weakTransform);
+  void AddStopListener(const WeakPtr<RenderTransform> &weakTransform);
 
-    WeakPtr<PipelineContext> context_;
-    WeakPtr<PageElement> pageDest_;
-    WeakPtr<PageElement> pageSrc_;
-    RefPtr<Animator> controller_;
-    TransitionEvent event_ { TransitionEvent::PUSH_START };
-    uint64_t currentTimestamp_ = 0;
+  WeakPtr<PipelineContext> context_;
+  WeakPtr<PageElement> pageDest_;
+  WeakPtr<PageElement> pageSrc_;
+  RefPtr<Animator> controller_;
+  TransitionEvent event_{TransitionEvent::PUSH_START};
+  uint64_t currentTimestamp_ = 0;
 };
 
 } // namespace OHOS::Ace

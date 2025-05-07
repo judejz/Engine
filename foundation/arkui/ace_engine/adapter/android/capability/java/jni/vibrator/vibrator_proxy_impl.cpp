@@ -20,9 +20,9 @@
 
 namespace OHOS::Ace::Platform {
 
-RefPtr<Vibrator> VibratorProxyImpl::GetVibrator(const RefPtr<TaskExecutor>& taskExecutor)
-{
-    return AceType::MakeRefPtr<VibratorImpl>(taskExecutor);
+RefPtr<Vibrator>
+VibratorProxyImpl::GetVibrator(const RefPtr<TaskExecutor> &taskExecutor) {
+  return AceType::MakeRefPtr<VibratorImpl>(taskExecutor);
 }
 
 } // namespace OHOS::Ace::Platform

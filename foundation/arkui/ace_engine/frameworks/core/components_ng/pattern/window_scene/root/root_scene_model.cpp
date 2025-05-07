@@ -20,12 +20,12 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 
 namespace OHOS::Ace::NG {
-void RootSceneModel::Create()
-{
-    auto stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::ROOT_SCENE_ETS_TAG, nodeId);
-    auto rootSceneNode = RootSceneNode::GetOrCreateRootSceneNode(nodeId);
-    stack->Push(rootSceneNode);
+void RootSceneModel::Create() {
+  auto stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::ROOT_SCENE_ETS_TAG,
+                          nodeId);
+  auto rootSceneNode = RootSceneNode::GetOrCreateRootSceneNode(nodeId);
+  stack->Push(rootSceneNode);
 }
 } // namespace OHOS::Ace::NG

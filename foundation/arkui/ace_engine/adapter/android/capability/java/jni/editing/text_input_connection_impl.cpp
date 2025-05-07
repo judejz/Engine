@@ -25,55 +25,59 @@ namespace OHOS::Ace::Platform {
 constexpr uint32_t KEYBOARD_SHOW_DELAY_TIME = 50;
 
 TextInputConnectionImpl::TextInputConnectionImpl(
-    const WeakPtr<TextInputClient>& client, const RefPtr<TaskExecutor>& taskExecutor)
-    : TextInputConnection(client, taskExecutor)
-{}
+    const WeakPtr<TextInputClient> &client,
+    const RefPtr<TaskExecutor> &taskExecutor)
+    : TextInputConnection(client, taskExecutor) {}
 
-void TextInputConnectionImpl::Show(bool isFocusViewChanged, int32_t instanceId)
-{
-    if (taskExecutor_ && Attached(instanceId)) {
-        taskExecutor_->PostDelayedTask(
-            [instanceId, isFocusViewChanged] {
-                TextInputJni::ShowTextInput(isFocusViewChanged, instanceId);
-            },
-            TaskExecutor::TaskType::PLATFORM, KEYBOARD_SHOW_DELAY_TIME, "ArkUI-XTextInputConnectionImplShow");
-    }
+void TextInputConnectionImpl::Show(bool isFocusViewChanged,
+                                   int32_t instanceId) {
+  if (taskExecutor_ && Attached(instanceId)) {
+    taskExecutor_->PostDelayedTask(
+        [instanceId, isFocusViewChanged] {
+          TextInputJni::ShowTextInput(isFocusViewChanged, instanceId);
+        },
+        TaskExecutor::TaskType::PLATFORM, KEYBOARD_SHOW_DELAY_TIME,
+        "ArkUI-XTextInputConnectionImplShow");
+  }
 }
 
-void TextInputConnectionImpl::SetEditingState(
-    const TextEditingValue& value, int32_t instanceId, bool needFireChangeEvent)
-{
-    if (taskExecutor_ && Attached(instanceId)) {
-        taskExecutor_->PostTask(
-            [value, instanceId, needFireChangeEvent] {
-                TextInputJni::SetEditingState(value, instanceId, needFireChangeEvent);
-            },
-            TaskExecutor::TaskType::PLATFORM, "ArkUI-XTextInputConnectionImplSetEditingState");
-    }
+void TextInputConnectionImpl::SetEditingState(const TextEditingValue &value,
+                                              int32_t instanceId,
+                                              bool needFireChangeEvent) {
+  if (taskExecutor_ && Attached(instanceId)) {
+    taskExecutor_->PostTask(
+        [value, instanceId, needFireChangeEvent] {
+          TextInputJni::SetEditingState(value, instanceId, needFireChangeEvent);
+        },
+        TaskExecutor::TaskType::PLATFORM,
+        "ArkUI-XTextInputConnectionImplSetEditingState");
+  }
 }
 
-void TextInputConnectionImpl::Close(int32_t instanceId)
-{
-    if (taskExecutor_ && Attached(instanceId)) {
-        taskExecutor_->PostSyncTask(
-            [instanceId] {
-                TextInputJni::ClearClient(instanceId);
-                TextInputJni::HideTextInput(instanceId);
-            },
-            TaskExecutor::TaskType::PLATFORM, "ArkUI-XTextInputConnectionImplClose");
-    }
-    TextInputClientHandler::GetInstance().SetCurrentConnection(instanceId, nullptr);
+void TextInputConnectionImpl::Close(int32_t instanceId) {
+  if (taskExecutor_ && Attached(instanceId)) {
+    taskExecutor_->PostSyncTask(
+        [instanceId] {
+          TextInputJni::ClearClient(instanceId);
+          TextInputJni::HideTextInput(instanceId);
+        },
+        TaskExecutor::TaskType::PLATFORM,
+        "ArkUI-XTextInputConnectionImplClose");
+  }
+  TextInputClientHandler::GetInstance().SetCurrentConnection(instanceId,
+                                                             nullptr);
 
-    if (Attached(instanceId)) {
-        LOGE("text input connection close failed");
-        EventReport::SendComponentException(ComponentExcepType::TEXT_INPUT_CONNECTION_CLOSE_ERR);
-    }
+  if (Attached(instanceId)) {
+    LOGE("text input connection close failed");
+    EventReport::SendComponentException(
+        ComponentExcepType::TEXT_INPUT_CONNECTION_CLOSE_ERR);
+  }
 }
 
-bool TextInputConnectionImpl::Attached(int32_t instanceId)
-{
-    // Should be called on AceUI thread.
-    return TextInputClientHandler::GetInstance().ConnectionIsCurrent(instanceId, this);
+bool TextInputConnectionImpl::Attached(int32_t instanceId) {
+  // Should be called on AceUI thread.
+  return TextInputClientHandler::GetInstance().ConnectionIsCurrent(instanceId,
+                                                                   this);
 }
 
 } // namespace OHOS::Ace::Platform

@@ -15,18 +15,17 @@
 
 #include "cj_blank_ffi.h"
 
-#include "utils.h"
 #include "core/components_ng/base/view_abstract_model_ng.h"
 #include "core/components_ng/pattern/blank/blank_model_ng.h"
+#include "utils.h"
 
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 extern "C" {
-void FfiOHOSAceFrameworkBlankCreate(double minSize, int32_t unit)
-{
-    Dimension blankMin(minSize, static_cast<DimensionUnit>(unit));
-    BlankModel::GetInstance()->Create();
-    BlankModel::GetInstance()->SetBlankMin(blankMin);
+void FfiOHOSAceFrameworkBlankCreate(double minSize, int32_t unit) {
+  Dimension blankMin(minSize, static_cast<DimensionUnit>(unit));
+  BlankModel::GetInstance()->Create();
+  BlankModel::GetInstance()->SetBlankMin(blankMin);
 }
 }

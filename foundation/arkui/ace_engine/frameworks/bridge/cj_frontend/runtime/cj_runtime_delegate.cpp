@@ -28,44 +28,40 @@ namespace {
 constexpr int64_t VERIFY_VERSION = 10000;
 }
 
-CJRuntimeDelegate* CJRuntimeDelegate::instance_ = nullptr;
+CJRuntimeDelegate *CJRuntimeDelegate::instance_ = nullptr;
 
-void* CJRuntimeDelegate::LoadCJLibrary(const char* dlName)
-{
-    // return CJEnvironment::GetInstance()->LoadCJLibrary(dlName);
+void *CJRuntimeDelegate::LoadCJLibrary(const char *dlName) {
+  // return CJEnvironment::GetInstance()->LoadCJLibrary(dlName);
 }
 
-void* CJRuntimeDelegate::GetUIScheduler()
-{
-    // return CJEnvironment::GetInstance()->GetUIScheduler();
+void *CJRuntimeDelegate::GetUIScheduler() {
+  // return CJEnvironment::GetInstance()->GetUIScheduler();
 }
 
-void CJRuntimeDelegate::RegisterCJFuncs(AtCPackage funcs)
-{
-    if (!atCPackageLoaded_) {
-        atCPackage_ = funcs;
-        atCPackageLoaded_ = true;
-    }
+void CJRuntimeDelegate::RegisterCJFuncs(AtCPackage funcs) {
+  if (!atCPackageLoaded_) {
+    atCPackage_ = funcs;
+    atCPackageLoaded_ = true;
+  }
 }
 
-bool CJRuntimeDelegate::LoadAtCPackage()
-{
-    if (!atCPackageLoaded_) {
-        return false;
-    }
-    bool result = false;
-    AtCOHOSAceFrameworkCJInstanceInitializeParams params(0, VERIFY_VERSION, &atCPackage_, &result);
-    atCPackage_.atCOHOSAceFrameworkCJInstanceInitialize(&params);
-    return result;
+bool CJRuntimeDelegate::LoadAtCPackage() {
+  if (!atCPackageLoaded_) {
+    return false;
+  }
+  bool result = false;
+  AtCOHOSAceFrameworkCJInstanceInitializeParams params(0, VERIFY_VERSION,
+                                                       &atCPackage_, &result);
+  atCPackage_.atCOHOSAceFrameworkCJInstanceInitialize(&params);
+  return result;
 }
 
-bool CJRuntimeDelegate::LoadAppEntry(const std::string& name)
-{
-    if (!atCPackageLoaded_ && !LoadAtCPackage()) {
-        return false;
-    }
-    bool result = false;
-    AtCOHOSAceFrameworkCJInstanceLoadEntryParams params(name.c_str(), &result);
-    atCPackage_.atCOHOSAceFrameworkCJInstanceLoadEntry(&params);
-    return result;
+bool CJRuntimeDelegate::LoadAppEntry(const std::string &name) {
+  if (!atCPackageLoaded_ && !LoadAtCPackage()) {
+    return false;
+  }
+  bool result = false;
+  AtCOHOSAceFrameworkCJInstanceLoadEntryParams params(name.c_str(), &result);
+  atCPackage_.atCOHOSAceFrameworkCJInstanceLoadEntry(&params);
+  return result;
 }

@@ -26,7 +26,6 @@
 #include "interfaces/inner_api/ace/navigation_controller.h"
 
 #include "base/memory/ace_type.h"
-#include "base/view_data/hint_to_type_wrap.h"
 #include "base/resource/asset_manager.h"
 #include "base/resource/shared_image_manager.h"
 #include "base/thread/task_executor.h"
@@ -34,6 +33,7 @@
 #include "base/utils/noncopyable.h"
 #include "base/utils/system_properties.h"
 #include "base/utils/utils.h"
+#include "base/view_data/hint_to_type_wrap.h"
 #include "core/common/ace_application_info.h"
 #include "core/common/container_consts.h"
 #include "core/common/display_info.h"
@@ -54,600 +54,461 @@
 namespace OHOS::Ace {
 
 using PageTask = std::function<void()>;
-using TouchEventCallback = std::function<void(const TouchEvent&, const std::function<void()>&,
-    const RefPtr<NG::FrameNode>&)>;
-using KeyEventCallback = std::function<bool(const KeyEvent&)>;
-using MouseEventCallback = std::function<void(const MouseEvent&, const std::function<void()>&,
-    const RefPtr<NG::FrameNode>&)>;
-using AxisEventCallback = std::function<void(const AxisEvent&, const std::function<void()>&,
-    const RefPtr<NG::FrameNode>&)>;
-using RotationEventCallBack = std::function<bool(const RotationEvent&)>;
-using CardViewPositionCallBack = std::function<void(int id, float offsetX, float offsetY)>;
-using DragEventCallBack = std::function<void(const PointerEvent&, const DragEventAction&,
-    const RefPtr<NG::FrameNode>&)>;
+using TouchEventCallback =
+    std::function<void(const TouchEvent &, const std::function<void()> &,
+                       const RefPtr<NG::FrameNode> &)>;
+using KeyEventCallback = std::function<bool(const KeyEvent &)>;
+using MouseEventCallback =
+    std::function<void(const MouseEvent &, const std::function<void()> &,
+                       const RefPtr<NG::FrameNode> &)>;
+using AxisEventCallback =
+    std::function<void(const AxisEvent &, const std::function<void()> &,
+                       const RefPtr<NG::FrameNode> &)>;
+using RotationEventCallBack = std::function<bool(const RotationEvent &)>;
+using CardViewPositionCallBack =
+    std::function<void(int id, float offsetX, float offsetY)>;
+using DragEventCallBack =
+    std::function<void(const PointerEvent &, const DragEventAction &,
+                       const RefPtr<NG::FrameNode> &)>;
 using StopDragCallback = std::function<void()>;
 
 class ACE_FORCE_EXPORT Container : public virtual AceType {
-    DECLARE_ACE_TYPE(Container, AceType);
+  DECLARE_ACE_TYPE(Container, AceType);
 
 public:
-    Container() = default;
-    ~Container() override = default;
+  Container() = default;
+  ~Container() override = default;
 
-    virtual void Initialize() = 0;
+  virtual void Initialize() = 0;
 
-    virtual void Destroy() = 0;
+  virtual void Destroy() = 0;
 
-    virtual bool IsKeyboard()
-    {
-        return false;
-    }
+  virtual bool IsKeyboard() { return false; }
 
-    virtual void DestroyView() {}
-    virtual bool UpdatePopupUIExtension(const RefPtr<NG::FrameNode>& node,
-        uint32_t autoFillSessionId, bool isNative = true)
-    {
-        return false;
-    }
+  virtual void DestroyView() {}
+  virtual bool UpdatePopupUIExtension(const RefPtr<NG::FrameNode> &node,
+                                      uint32_t autoFillSessionId,
+                                      bool isNative = true) {
+    return false;
+  }
 
-    virtual bool ClosePopupUIExtension(uint32_t autoFillSessionId)
-    {
-        return false;
-    }
+  virtual bool ClosePopupUIExtension(uint32_t autoFillSessionId) {
+    return false;
+  }
 
-    virtual HintToTypeWrap PlaceHolderToType(const std::string& onePlaceHolder)
-    {
-        HintToTypeWrap hintToTypeWrap;
-        return hintToTypeWrap;
-    }
+  virtual HintToTypeWrap PlaceHolderToType(const std::string &onePlaceHolder) {
+    HintToTypeWrap hintToTypeWrap;
+    return hintToTypeWrap;
+  }
 
-    // Get the instance id of this container
-    virtual int32_t GetInstanceId() const = 0;
+  // Get the instance id of this container
+  virtual int32_t GetInstanceId() const = 0;
 
-    // Get the ability name of this container
-    virtual std::string GetHostClassName() const = 0;
+  // Get the ability name of this container
+  virtual std::string GetHostClassName() const = 0;
 
-    // Get the frontend of container
-    virtual RefPtr<Frontend> GetFrontend() const = 0;
+  // Get the frontend of container
+  virtual RefPtr<Frontend> GetFrontend() const = 0;
 
-    // Get task executor.
-    virtual RefPtr<TaskExecutor> GetTaskExecutor() const = 0;
+  // Get task executor.
+  virtual RefPtr<TaskExecutor> GetTaskExecutor() const = 0;
 
-    // Get assert manager.
-    virtual RefPtr<AssetManager> GetAssetManager() const = 0;
+  // Get assert manager.
+  virtual RefPtr<AssetManager> GetAssetManager() const = 0;
 
-    // Get platform resource register.
-    virtual RefPtr<PlatformResRegister> GetPlatformResRegister() const = 0;
+  // Get platform resource register.
+  virtual RefPtr<PlatformResRegister> GetPlatformResRegister() const = 0;
 
-    // Get the pipelineContext of container.
-    virtual RefPtr<PipelineBase> GetPipelineContext() const = 0;
+  // Get the pipelineContext of container.
+  virtual RefPtr<PipelineBase> GetPipelineContext() const = 0;
 
-    // Dump container.
-    virtual bool Dump(const std::vector<std::string>& params, std::vector<std::string>& info);
+  // Dump container.
+  virtual bool Dump(const std::vector<std::string> &params,
+                    std::vector<std::string> &info);
 
-    // Get the width/height of the view
-    virtual int32_t GetViewWidth() const = 0;
-    virtual int32_t GetViewHeight() const = 0;
-    virtual int32_t GetViewPosX() const = 0;
-    virtual int32_t GetViewPosY() const = 0;
+  // Get the width/height of the view
+  virtual int32_t GetViewWidth() const = 0;
+  virtual int32_t GetViewHeight() const = 0;
+  virtual int32_t GetViewPosX() const = 0;
+  virtual int32_t GetViewPosY() const = 0;
 
-    virtual uint32_t GetWindowId() const = 0;
-    virtual void SetWindowId(uint32_t windowId) {}
-    virtual bool WindowIsShow() const
-    {
-        return false;
-    }
+  virtual uint32_t GetWindowId() const = 0;
+  virtual void SetWindowId(uint32_t windowId) {}
+  virtual bool WindowIsShow() const { return false; }
 
-    virtual RefPtr<AceView> GetAceView() const = 0;
+  virtual RefPtr<AceView> GetAceView() const = 0;
 
-    virtual void* GetView() const = 0;
+  virtual void *GetView() const = 0;
 
-    // Trigger garbage collection
-    virtual void TriggerGarbageCollection() {}
+  // Trigger garbage collection
+  virtual void TriggerGarbageCollection() {}
 
-    virtual void DumpHeapSnapshot(bool isPrivate) {}
+  virtual void DumpHeapSnapshot(bool isPrivate) {}
 
-    virtual void DestroyHeapProfiler() {}
+  virtual void DestroyHeapProfiler() {}
 
-    virtual void ForceFullGC() {}
+  virtual void ForceFullGC() {}
 
-    virtual void NotifyFontNodes() {}
+  virtual void NotifyFontNodes() {}
 
-    virtual void NotifyAppStorage(const std::string& key, const std::string& value) {}
+  virtual void NotifyAppStorage(const std::string &key,
+                                const std::string &value) {}
 
-    virtual void SetCardFrontend(WeakPtr<Frontend> frontend, int64_t cardId) {}
+  virtual void SetCardFrontend(WeakPtr<Frontend> frontend, int64_t cardId) {}
 
-    virtual WeakPtr<Frontend> GetCardFrontend(int64_t cardId) const
-    {
-        return nullptr;
-    }
+  virtual WeakPtr<Frontend> GetCardFrontend(int64_t cardId) const {
+    return nullptr;
+  }
 
-    virtual void SetCardPipeline(WeakPtr<PipelineBase>, int64_t cardId) {}
+  virtual void SetCardPipeline(WeakPtr<PipelineBase>, int64_t cardId) {}
 
-    virtual WeakPtr<PipelineBase> GetCardPipeline(int64_t cardId) const
-    {
-        return nullptr;
-    }
+  virtual WeakPtr<PipelineBase> GetCardPipeline(int64_t cardId) const {
+    return nullptr;
+  }
 
-    // Get MultiModal ptr.
-    virtual uintptr_t GetMutilModalPtr() const
-    {
-        return 0;
-    }
+  // Get MultiModal ptr.
+  virtual uintptr_t GetMutilModalPtr() const { return 0; }
 
-    virtual void ProcessScreenOnEvents() {}
+  virtual void ProcessScreenOnEvents() {}
 
-    virtual void ProcessScreenOffEvents() {}
+  virtual void ProcessScreenOffEvents() {}
 
-    virtual void SetOrientation(Orientation orientation) {}
+  virtual void SetOrientation(Orientation orientation) {}
 
-    virtual Orientation GetOrientation()
-    {
-        return Orientation::UNSPECIFIED;
-    }
+  virtual Orientation GetOrientation() { return Orientation::UNSPECIFIED; }
 
-    virtual RefPtr<DisplayInfo> GetDisplayInfo()
-    {
-        return MakeRefPtr<DisplayInfo>();
-    }
+  virtual RefPtr<DisplayInfo> GetDisplayInfo() {
+    return MakeRefPtr<DisplayInfo>();
+  }
 
-    virtual void InitIsFoldable() {}
+  virtual void InitIsFoldable() {}
 
-    virtual bool IsFoldable() const
-    {
-        return false;
-    }
+  virtual bool IsFoldable() const { return false; }
 
-    virtual FoldStatus GetCurrentFoldStatus()
-    {
-        return FoldStatus::UNKNOWN;
-    }
+  virtual FoldStatus GetCurrentFoldStatus() { return FoldStatus::UNKNOWN; }
 
-    virtual NG::SafeAreaInsets GetKeyboardSafeArea()
-    {
-        return {};
-    }
+  virtual NG::SafeAreaInsets GetKeyboardSafeArea() { return {}; }
 
-    virtual std::string GetHapPath() const
-    {
-        return {};
-    }
+  virtual std::string GetHapPath() const { return {}; }
 
-    virtual std::string GetWebHapPath() const
-    {
-        return {};
-    }
+  virtual std::string GetWebHapPath() const { return {}; }
 
-    void SetCreateTime(std::chrono::time_point<std::chrono::high_resolution_clock> time)
-    {
-        createTime_ = time;
-    }
+  void SetCreateTime(
+      std::chrono::time_point<std::chrono::high_resolution_clock> time) {
+    createTime_ = time;
+  }
 
-    bool IsFirstUpdate() const
-    {
-        return firstUpdateData_;
-    }
+  bool IsFirstUpdate() const { return firstUpdateData_; }
 
-    void AlreadyFirstUpdate()
-    {
-        firstUpdateData_ = false;
-    }
+  void AlreadyFirstUpdate() { firstUpdateData_ = false; }
 
-    void SetBundleName(const std::string& bundleName)
-    {
-        bundleName_ = bundleName;
-    }
+  void SetBundleName(const std::string &bundleName) {
+    bundleName_ = bundleName;
+  }
 
-    const std::string& GetBundleName() const
-    {
-        return bundleName_;
-    }
+  const std::string &GetBundleName() const { return bundleName_; }
 
-    void SetModuleName(const std::string& moduleName)
-    {
-        moduleName_ = moduleName;
-    }
+  void SetModuleName(const std::string &moduleName) {
+    moduleName_ = moduleName;
+  }
 
-    std::string GetModuleName() const
-    {
-        return moduleName_;
-    }
+  std::string GetModuleName() const { return moduleName_; }
 
-    virtual bool IsMainWindow() const { return false; }
-    virtual bool IsSubWindow() const { return false; }
-    virtual bool IsDialogWindow() const { return false; }
-    virtual bool IsSystemWindow() const { return false; }
-    virtual bool IsHostMainWindow() const { return false; }
-    virtual bool IsHostSubWindow() const { return false; }
-    virtual bool IsHostDialogWindow() const { return false; }
-    virtual bool IsHostSystemWindow() const { return false; }
-    virtual bool IsHostScenceBoardWindow() const { return false; }
-    virtual bool IsSubContainer() const { return false; }
-    virtual bool IsFormRender() const { return false; }
-    virtual uint32_t GetParentMainWindowId(uint32_t currentWindowId) const
-    {
-        return 0;
-    }
+  virtual bool IsMainWindow() const { return false; }
+  virtual bool IsSubWindow() const { return false; }
+  virtual bool IsDialogWindow() const { return false; }
+  virtual bool IsSystemWindow() const { return false; }
+  virtual bool IsHostMainWindow() const { return false; }
+  virtual bool IsHostSubWindow() const { return false; }
+  virtual bool IsHostDialogWindow() const { return false; }
+  virtual bool IsHostSystemWindow() const { return false; }
+  virtual bool IsHostScenceBoardWindow() const { return false; }
+  virtual bool IsSubContainer() const { return false; }
+  virtual bool IsFormRender() const { return false; }
+  virtual uint32_t GetParentMainWindowId(uint32_t currentWindowId) const {
+    return 0;
+  }
 
-    virtual void SetIsFormRender(bool isFormRender) {};
+  virtual void SetIsFormRender(bool isFormRender){};
 
-    const std::string& GetCardHapPath() const
-    {
-        return cardHapPath_;
-    }
+  const std::string &GetCardHapPath() const { return cardHapPath_; }
 
-    bool UpdateState(const Frontend::State& state);
+  bool UpdateState(const Frontend::State &state);
 
-    Settings& GetSettings()
-    {
-        return settings_;
-    }
+  Settings &GetSettings() { return settings_; }
 
-    void SetBundlePath(const std::string& path)
-    {
-        bundlePath_ = path;
-    }
+  void SetBundlePath(const std::string &path) { bundlePath_ = path; }
 
-    const std::string& GetBundlePath() const
-    {
-        return bundlePath_;
-    }
+  const std::string &GetBundlePath() const { return bundlePath_; }
 
-    void SetFilesDataPath(const std::string& path)
-    {
-        filesDataPath_ = path;
-    }
+  void SetFilesDataPath(const std::string &path) { filesDataPath_ = path; }
 
-    const std::string& GetFilesDataPath() const
-    {
-        return filesDataPath_;
-    }
+  const std::string &GetFilesDataPath() const { return filesDataPath_; }
 
-    void SetTempDir(const std::string& path)
-    {
-        tempDir_ = path;
-    }
+  void SetTempDir(const std::string &path) { tempDir_ = path; }
 
-    const std::string& GetTempDir() const
-    {
-        return tempDir_;
-    }
+  const std::string &GetTempDir() const { return tempDir_; }
 
-    virtual void SetViewFirstUpdating(std::chrono::time_point<std::chrono::high_resolution_clock> time) {}
-
-    virtual void UpdateResourceConfiguration(const std::string& jsonStr) {}
-
-    static int32_t SafelyId();
-    static int32_t CurrentId();
-    static int32_t CurrentIdSafely();
-    static int32_t CurrentIdSafelyWithCheck();
-    static RefPtr<Container> Current();
-    static RefPtr<Container> CurrentSafely();
-    static RefPtr<Container> CurrentSafelyWithCheck();
-    static RefPtr<Container> GetContainer(int32_t containerId);
-    static RefPtr<Container> GetActive();
-    static RefPtr<Container> GetDefault();
-    static RefPtr<Container> GetFoucsed();
-    static RefPtr<TaskExecutor> CurrentTaskExecutor();
-    static RefPtr<TaskExecutor> CurrentTaskExecutorSafely();
-    static RefPtr<TaskExecutor> CurrentTaskExecutorSafelyWithCheck();
-    static void UpdateCurrent(int32_t id);
-
-    void SetUseNewPipeline()
-    {
-        useNewPipeline_ = true;
-    }
+  virtual void SetViewFirstUpdating(
+      std::chrono::time_point<std::chrono::high_resolution_clock> time) {}
 
-    void SetUsePartialUpdate()
-    {
-        usePartialUpdate_ = true;
-    }
+  virtual void UpdateResourceConfiguration(const std::string &jsonStr) {}
 
-    bool IsUseNewPipeline() const
-    {
-        return useNewPipeline_;
-    }
+  static int32_t SafelyId();
+  static int32_t CurrentId();
+  static int32_t CurrentIdSafely();
+  static int32_t CurrentIdSafelyWithCheck();
+  static RefPtr<Container> Current();
+  static RefPtr<Container> CurrentSafely();
+  static RefPtr<Container> CurrentSafelyWithCheck();
+  static RefPtr<Container> GetContainer(int32_t containerId);
+  static RefPtr<Container> GetActive();
+  static RefPtr<Container> GetDefault();
+  static RefPtr<Container> GetFoucsed();
+  static RefPtr<TaskExecutor> CurrentTaskExecutor();
+  static RefPtr<TaskExecutor> CurrentTaskExecutorSafely();
+  static RefPtr<TaskExecutor> CurrentTaskExecutorSafelyWithCheck();
+  static void UpdateCurrent(int32_t id);
 
-    static bool IsCurrentUseNewPipeline()
-    {
-        auto container = Current();
-        return container ? container->useNewPipeline_ : AceForwardCompatibility::IsUseNG();
-    }
+  void SetUseNewPipeline() { useNewPipeline_ = true; }
 
-    // SetCurrentUsePartialUpdate is called when initial render on a page
-    // starts, see zyz_view_register loadDocument() implementation
-    static bool IsCurrentUsePartialUpdate()
-    {
-        auto container = Current();
-        return container ? container->usePartialUpdate_ : false;
-    }
+  void SetUsePartialUpdate() { usePartialUpdate_ = true; }
 
-    static void SetCurrentUsePartialUpdate(bool useIt = false)
-    {
-        auto container = Current();
-        if (container) {
-            container->usePartialUpdate_ = useIt;
-        }
-    }
+  bool IsUseNewPipeline() const { return useNewPipeline_; }
 
-    static bool IsInFormContainer() {
-        auto container = Current();
-        return container ? container->isFRSCardContainer_ : false;
-    }
+  static bool IsCurrentUseNewPipeline() {
+    auto container = Current();
+    return container ? container->useNewPipeline_
+                     : AceForwardCompatibility::IsUseNG();
+  }
 
-    static bool IsInSubContainer()
-    {
-        auto container = Current();
-        return container ? container->IsSubContainer() : false;
-    }
+  // SetCurrentUsePartialUpdate is called when initial render on a page
+  // starts, see zyz_view_register loadDocument() implementation
+  static bool IsCurrentUsePartialUpdate() {
+    auto container = Current();
+    return container ? container->usePartialUpdate_ : false;
+  }
 
-    Window* GetWindow() const
-    {
-        auto context = GetPipelineContext();
-        return context ? context->GetWindow() : nullptr;
+  static void SetCurrentUsePartialUpdate(bool useIt = false) {
+    auto container = Current();
+    if (container) {
+      container->usePartialUpdate_ = useIt;
     }
+  }
 
-    virtual bool IsUseStageModel() const
-    {
-        return false;
-    }
+  static bool IsInFormContainer() {
+    auto container = Current();
+    return container ? container->isFRSCardContainer_ : false;
+  }
 
-    virtual void GetCardFrontendMap(std::unordered_map<int64_t, WeakPtr<Frontend>>& cardFrontendMap) const {}
+  static bool IsInSubContainer() {
+    auto container = Current();
+    return container ? container->IsSubContainer() : false;
+  }
 
-    virtual void SetSharedRuntime(void* runtime) {}
-    virtual void* GetSharedRuntime()
-    {
-        return nullptr;
-    }
+  Window *GetWindow() const {
+    auto context = GetPipelineContext();
+    return context ? context->GetWindow() : nullptr;
+  }
 
-    bool IsFRSCardContainer() const
-    {
-        return isFRSCardContainer_;
-    }
+  virtual bool IsUseStageModel() const { return false; }
 
-    void SetIsFRSCardContainer(bool isFRSCardContainer)
-    {
-        isFRSCardContainer_ = isFRSCardContainer;
-    }
+  virtual void GetCardFrontendMap(
+      std::unordered_map<int64_t, WeakPtr<Frontend>> &cardFrontendMap) const {}
 
-    bool IsDynamicRender() const
-    {
-        return isDynamicRender_;
-    }
+  virtual void SetSharedRuntime(void *runtime) {}
+  virtual void *GetSharedRuntime() { return nullptr; }
 
-    void SetIsDynamicRender(bool isDynamicRender)
-    {
-        isDynamicRender_ = isDynamicRender;
-    }
+  bool IsFRSCardContainer() const { return isFRSCardContainer_; }
 
-    virtual std::vector<std::string> GetRegisterComponents() { return {}; };
+  void SetIsFRSCardContainer(bool isFRSCardContainer) {
+    isFRSCardContainer_ = isFRSCardContainer;
+  }
 
-    void SetPageUrlChecker(const RefPtr<PageUrlChecker>& pageUrlChecker)
-    {
-        pageUrlChecker_ = pageUrlChecker;
-    }
+  bool IsDynamicRender() const { return isDynamicRender_; }
 
-    const RefPtr<PageUrlChecker>& GetPageUrlChecker()
-    {
-        return pageUrlChecker_;
-    }
+  void SetIsDynamicRender(bool isDynamicRender) {
+    isDynamicRender_ = isDynamicRender;
+  }
 
-    void SetNavigationRoute(const RefPtr<NG::NavigationRoute>& navigationRoute)
-    {
-        navigationRoute_ = navigationRoute;
-    }
+  virtual std::vector<std::string> GetRegisterComponents() { return {}; };
 
-    RefPtr<NG::NavigationRoute> GetNavigationRoute() const
-    {
-        return navigationRoute_;
-    }
+  void SetPageUrlChecker(const RefPtr<PageUrlChecker> &pageUrlChecker) {
+    pageUrlChecker_ = pageUrlChecker;
+  }
 
-    virtual bool IsDialogContainer() const
-    {
-        return false;
-    }
+  const RefPtr<PageUrlChecker> &GetPageUrlChecker() { return pageUrlChecker_; }
 
-    virtual void SetWindowScale(float windowScale) {}
+  void SetNavigationRoute(const RefPtr<NG::NavigationRoute> &navigationRoute) {
+    navigationRoute_ = navigationRoute;
+  }
 
-    virtual float GetWindowScale() const
-    {
-        return 1.0f;
-    }
+  RefPtr<NG::NavigationRoute> GetNavigationRoute() const {
+    return navigationRoute_;
+  }
 
-    virtual void NotifyConfigurationChange(bool, const ConfigurationChange& configurationChange = { false, false }) {}
-    virtual void HotReload() {}
+  virtual bool IsDialogContainer() const { return false; }
 
-    void SetIsModule(bool isModule)
-    {
-        isModule_ = isModule;
-    }
+  virtual void SetWindowScale(float windowScale) {}
 
-    bool IsModule() const
-    {
-        return isModule_;
-    }
+  virtual float GetWindowScale() const { return 1.0f; }
 
-    void SetDistributedUI(std::shared_ptr<NG::DistributedUI>& distributedUI)
-    {
-        distributedUI_ = distributedUI;
-    }
+  virtual void NotifyConfigurationChange(
+      bool, const ConfigurationChange &configurationChange = {false, false}) {}
+  virtual void HotReload() {}
 
-    std::shared_ptr<NG::DistributedUI>& GetDistributedUI()
-    {
-        return distributedUI_;
-    }
+  void SetIsModule(bool isModule) { isModule_ = isModule; }
 
-    virtual bool IsLauncherContainer()
-    {
-        return false;
-    }
+  bool IsModule() const { return isModule_; }
 
-    virtual bool IsScenceBoardWindow()
-    {
-        return false;
-    }
+  void SetDistributedUI(std::shared_ptr<NG::DistributedUI> &distributedUI) {
+    distributedUI_ = distributedUI;
+  }
 
-    virtual bool IsUIExtensionWindow()
-    {
-        return false;
-    }
+  std::shared_ptr<NG::DistributedUI> &GetDistributedUI() {
+    return distributedUI_;
+  }
 
-    virtual bool IsSceneBoardEnabled()
-    {
-        return false;
-    }
+  virtual bool IsLauncherContainer() { return false; }
 
-    virtual bool GetCurPointerEventInfo(
-        int32_t& pointerId, int32_t& globalX, int32_t& globalY, int32_t& sourceType,
-        int32_t& sourceTool, StopDragCallback&& stopDragCallback)
-    {
-        return false;
-    }
+  virtual bool IsScenceBoardWindow() { return false; }
 
-    virtual bool GetCurPointerEventSourceType(int32_t& sourceType)
-    {
-        return false;
-    }
+  virtual bool IsUIExtensionWindow() { return false; }
 
-    virtual bool RequestAutoFill(const RefPtr<NG::FrameNode>& node, AceAutoFillType autoFillType,
-        bool isNewPassWord, bool& isPopup, uint32_t& autoFillSessionId, bool isNative = true)
-    {
-        return false;
-    }
+  virtual bool IsSceneBoardEnabled() { return false; }
 
-    virtual bool IsNeedToCreatePopupWindow(const AceAutoFillType& autoFillType)
-    {
-        return false;
-    }
+  virtual bool GetCurPointerEventInfo(int32_t &pointerId, int32_t &globalX,
+                                      int32_t &globalY, int32_t &sourceType,
+                                      int32_t &sourceTool,
+                                      StopDragCallback &&stopDragCallback) {
+    return false;
+  }
 
-    virtual bool RequestAutoSave(const RefPtr<NG::FrameNode>& node, const std::function<void()>& onFinish = nullptr,
-        const std::function<void()>& onUIExtNodeBindingCompleted = nullptr, bool isNative = true,
-        int32_t instanceId = -1)
-    {
-        return false;
-    }
+  virtual bool GetCurPointerEventSourceType(int32_t &sourceType) {
+    return false;
+  }
 
+  virtual bool RequestAutoFill(const RefPtr<NG::FrameNode> &node,
+                               AceAutoFillType autoFillType, bool isNewPassWord,
+                               bool &isPopup, uint32_t &autoFillSessionId,
+                               bool isNative = true) {
+    return false;
+  }
 
-    virtual std::shared_ptr<NavigationController> GetNavigationController(const std::string& navigationId)
-    {
-        return nullptr;
-    }
+  virtual bool IsNeedToCreatePopupWindow(const AceAutoFillType &autoFillType) {
+    return false;
+  }
 
-    static bool LessThanAPIVersion(PlatformVersion version)
-    {
-        return PipelineBase::GetCurrentContext() &&
-               PipelineBase::GetCurrentContext()->GetMinPlatformVersion() < static_cast<int32_t>(version);
-    }
+  virtual bool RequestAutoSave(
+      const RefPtr<NG::FrameNode> &node,
+      const std::function<void()> &onFinish = nullptr,
+      const std::function<void()> &onUIExtNodeBindingCompleted = nullptr,
+      bool isNative = true, int32_t instanceId = -1) {
+    return false;
+  }
 
-    static bool GreatOrEqualAPIVersion(PlatformVersion version)
-    {
-        return PipelineBase::GetCurrentContext() &&
-               PipelineBase::GetCurrentContext()->GetMinPlatformVersion() >= static_cast<int32_t>(version);
-    }
+  virtual std::shared_ptr<NavigationController>
+  GetNavigationController(const std::string &navigationId) {
+    return nullptr;
+  }
 
-    static bool LessThanAPITargetVersion(PlatformVersion version)
-    {
-        auto container = Current();
-        CHECK_NULL_RETURN(container, false);
-        auto apiTargetVersion = container->GetApiTargetVersion();
-        return apiTargetVersion < static_cast<int32_t>(version);
-    }
+  static bool LessThanAPIVersion(PlatformVersion version) {
+    return PipelineBase::GetCurrentContext() &&
+           PipelineBase::GetCurrentContext()->GetMinPlatformVersion() <
+               static_cast<int32_t>(version);
+  }
 
-    static bool GreatOrEqualAPITargetVersion(PlatformVersion version)
-    {
-        auto container = Current();
-        if (!container) {
-            auto apiTargetVersion = AceApplicationInfo::GetInstance().GetApiTargetVersion() % 1000;
-            return apiTargetVersion >= static_cast<int32_t>(version);
-        }
-        auto apiTargetVersion = container->GetApiTargetVersion();
-        return apiTargetVersion >= static_cast<int32_t>(version);
-    }
+  static bool GreatOrEqualAPIVersion(PlatformVersion version) {
+    return PipelineBase::GetCurrentContext() &&
+           PipelineBase::GetCurrentContext()->GetMinPlatformVersion() >=
+               static_cast<int32_t>(version);
+  }
 
-    void SetAppBar(const RefPtr<NG::AppBarView>& appBar)
-    {
-        appBar_ = appBar;
-    }
+  static bool LessThanAPITargetVersion(PlatformVersion version) {
+    auto container = Current();
+    CHECK_NULL_RETURN(container, false);
+    auto apiTargetVersion = container->GetApiTargetVersion();
+    return apiTargetVersion < static_cast<int32_t>(version);
+  }
 
-    RefPtr<NG::AppBarView> GetAppBar() const
-    {
-        return appBar_;
+  static bool GreatOrEqualAPITargetVersion(PlatformVersion version) {
+    auto container = Current();
+    if (!container) {
+      auto apiTargetVersion =
+          AceApplicationInfo::GetInstance().GetApiTargetVersion() % 1000;
+      return apiTargetVersion >= static_cast<int32_t>(version);
     }
+    auto apiTargetVersion = container->GetApiTargetVersion();
+    return apiTargetVersion >= static_cast<int32_t>(version);
+  }
 
-    virtual void TerminateUIExtension() {}
+  void SetAppBar(const RefPtr<NG::AppBarView> &appBar) { appBar_ = appBar; }
 
-    template<ContainerType type>
-    static int32_t GenerateId();
-    static void SetFontScale(int32_t instanceId, float fontScale);
-    static void SetFontWeightScale(int32_t instanceId, float fontScale);
+  RefPtr<NG::AppBarView> GetAppBar() const { return appBar_; }
 
-    int32_t GetApiTargetVersion() const
-    {
-        return apiTargetVersion_;
-    }
+  virtual void TerminateUIExtension() {}
 
-    void SetApiTargetVersion(int32_t apiTargetVersion)
-    {
-        apiTargetVersion_ = apiTargetVersion % 1000;
-    }
+  template <ContainerType type> static int32_t GenerateId();
+  static void SetFontScale(int32_t instanceId, float fontScale);
+  static void SetFontWeightScale(int32_t instanceId, float fontScale);
 
-    UIContentType GetUIContentType() const
-    {
-        return uIContentType_;
-    }
+  int32_t GetApiTargetVersion() const { return apiTargetVersion_; }
 
-    void SetUIContentType(UIContentType uIContentType)
-    {
-        uIContentType_ = uIContentType;
-    }
+  void SetApiTargetVersion(int32_t apiTargetVersion) {
+    apiTargetVersion_ = apiTargetVersion % 1000;
+  }
+
+  UIContentType GetUIContentType() const { return uIContentType_; }
+
+  void SetUIContentType(UIContentType uIContentType) {
+    uIContentType_ = uIContentType;
+  }
 
-    virtual ResourceConfiguration GetResourceConfiguration() const = 0;
+  virtual ResourceConfiguration GetResourceConfiguration() const = 0;
 
 private:
-    static bool IsIdAvailable(int32_t id);
+  static bool IsIdAvailable(int32_t id);
 
 protected:
-    std::chrono::time_point<std::chrono::high_resolution_clock> createTime_;
-    bool firstUpdateData_ = true;
-    std::string cardHapPath_;
-    bool useNewPipeline_ = false;
-    std::mutex stateMutex_;
-    Frontend::State state_ = Frontend::State::UNDEFINE;
-    bool isFRSCardContainer_ = false;
-    bool isDynamicRender_ = false;
+  std::chrono::time_point<std::chrono::high_resolution_clock> createTime_;
+  bool firstUpdateData_ = true;
+  std::string cardHapPath_;
+  bool useNewPipeline_ = false;
+  std::mutex stateMutex_;
+  Frontend::State state_ = Frontend::State::UNDEFINE;
+  bool isFRSCardContainer_ = false;
+  bool isDynamicRender_ = false;
 
 private:
-    std::string bundleName_;
-    std::string moduleName_;
-    std::string bundlePath_;
-    std::string filesDataPath_;
-    std::string tempDir_;
-    bool usePartialUpdate_ = false;
-    Settings settings_;
-    RefPtr<PageUrlChecker> pageUrlChecker_;
-    RefPtr<NG::NavigationRoute> navigationRoute_;
-    bool isModule_ = false;
-    std::shared_ptr<NG::DistributedUI> distributedUI_;
-    RefPtr<NG::AppBarView> appBar_;
-    int32_t apiTargetVersion_ = 0;
-    // Define the type of UI Content, for example, Security UIExtension.
-    UIContentType uIContentType_ = UIContentType::UNDEFINED;
-    ACE_DISALLOW_COPY_AND_MOVE(Container);
+  std::string bundleName_;
+  std::string moduleName_;
+  std::string bundlePath_;
+  std::string filesDataPath_;
+  std::string tempDir_;
+  bool usePartialUpdate_ = false;
+  Settings settings_;
+  RefPtr<PageUrlChecker> pageUrlChecker_;
+  RefPtr<NG::NavigationRoute> navigationRoute_;
+  bool isModule_ = false;
+  std::shared_ptr<NG::DistributedUI> distributedUI_;
+  RefPtr<NG::AppBarView> appBar_;
+  int32_t apiTargetVersion_ = 0;
+  // Define the type of UI Content, for example, Security UIExtension.
+  UIContentType uIContentType_ = UIContentType::UNDEFINED;
+  ACE_DISALLOW_COPY_AND_MOVE(Container);
 };
 
-template<ContainerType type>
-int32_t Container::GenerateId()
-{
-    static std::atomic<int32_t> gInstanceId;
-    int32_t id;
-    do {
-        id = type * CONTAINER_ID_DIVIDE_SIZE + gInstanceId.fetch_add(1) % CONTAINER_ID_DIVIDE_SIZE;
-    } while (!IsIdAvailable(id));
-    return id;
+template <ContainerType type> int32_t Container::GenerateId() {
+  static std::atomic<int32_t> gInstanceId;
+  int32_t id;
+  do {
+    id = type * CONTAINER_ID_DIVIDE_SIZE +
+         gInstanceId.fetch_add(1) % CONTAINER_ID_DIVIDE_SIZE;
+  } while (!IsIdAvailable(id));
+  return id;
 }
 
-template<>
-int32_t Container::GenerateId<PLUGIN_SUBCONTAINER>();
+template <> int32_t Container::GenerateId<PLUGIN_SUBCONTAINER>();
 
 } // namespace OHOS::Ace
 

@@ -19,19 +19,20 @@
 #endif
 
 namespace OHOS::Ace::NG {
-std::shared_ptr<ITimepickerAudioHaptic> TimepickerAudioHapticFactory::instance_ { nullptr };
+std::shared_ptr<ITimepickerAudioHaptic> TimepickerAudioHapticFactory::instance_{
+    nullptr};
 std::mutex TimepickerAudioHapticFactory::mutex_;
 
-std::shared_ptr<ITimepickerAudioHaptic> TimepickerAudioHapticFactory::GetInstance()
-{
+std::shared_ptr<ITimepickerAudioHaptic>
+TimepickerAudioHapticFactory::GetInstance() {
+  if (instance_ == nullptr) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (instance_ == nullptr) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (instance_ == nullptr) {
 #if defined(AUDIO_FRAMEWORK_EXISTS) && defined(PLAYER_FRAMEWORK_EXISTS)
-            instance_ = std::make_shared<TimepickerAudioHapticImpl>();
+      instance_ = std::make_shared<TimepickerAudioHapticImpl>();
 #endif
-        }
     }
-    return instance_;
+  }
+  return instance_;
 }
 } // namespace OHOS::Ace::NG

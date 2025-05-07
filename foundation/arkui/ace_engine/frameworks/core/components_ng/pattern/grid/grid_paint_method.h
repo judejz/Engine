@@ -22,35 +22,35 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT GridPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(GridPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(GridPaintMethod, NodePaintMethod)
 public:
-    explicit GridPaintMethod(const RefPtr<ScrollBar>& scrollBar) : scrollBar_(scrollBar) {}
+  explicit GridPaintMethod(const RefPtr<ScrollBar> &scrollBar)
+      : scrollBar_(scrollBar) {}
 
-    ~GridPaintMethod() override = default;
+  ~GridPaintMethod() override = default;
 
-    CanvasDrawFunction GetForegroundDrawFunction(PaintWrapper* paintWrapper) override;
-    void PaintEdgeEffect(PaintWrapper* paintWrapper, RSCanvas& canvas);
-    void SetEdgeEffect(WeakPtr<ScrollEdgeEffect>&& edgeEffect)
-    {
-        edgeEffect_ = edgeEffect;
-    }
+  CanvasDrawFunction
+  GetForegroundDrawFunction(PaintWrapper *paintWrapper) override;
+  void PaintEdgeEffect(PaintWrapper *paintWrapper, RSCanvas &canvas);
+  void SetEdgeEffect(WeakPtr<ScrollEdgeEffect> &&edgeEffect) {
+    edgeEffect_ = edgeEffect;
+  }
 
-    void SetScrollBarOverlayModifier(WeakPtr<ScrollBarOverlayModifier>&& scrollBarOverlayModifier)
-    {
-        scrollBarOverlayModifier_ = scrollBarOverlayModifier;
-    }
+  void SetScrollBarOverlayModifier(
+      WeakPtr<ScrollBarOverlayModifier> &&scrollBarOverlayModifier) {
+    scrollBarOverlayModifier_ = scrollBarOverlayModifier;
+  }
 
-    RefPtr<Modifier> GetOverlayModifier(PaintWrapper* paintWrapper) override
-    {
-        return scrollBarOverlayModifier_.Upgrade();
-    }
+  RefPtr<Modifier> GetOverlayModifier(PaintWrapper *paintWrapper) override {
+    return scrollBarOverlayModifier_.Upgrade();
+  }
 
-    void UpdateOverlayModifier(PaintWrapper* paintWrapper) override;
+  void UpdateOverlayModifier(PaintWrapper *paintWrapper) override;
 
 private:
-    WeakPtr<ScrollBar> scrollBar_;
-    WeakPtr<ScrollEdgeEffect> edgeEffect_;
-    WeakPtr<ScrollBarOverlayModifier> scrollBarOverlayModifier_;
+  WeakPtr<ScrollBar> scrollBar_;
+  WeakPtr<ScrollEdgeEffect> edgeEffect_;
+  WeakPtr<ScrollBarOverlayModifier> scrollBarOverlayModifier_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GRID_GRID_PAINT_METHOD_H

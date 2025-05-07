@@ -22,80 +22,51 @@ namespace OHOS::Ace::NG {
 
 class ShapeViewBox final {
 public:
-    ShapeViewBox() = default;
-    ShapeViewBox(const Dimension& x, const Dimension& y, const Dimension& width, const Dimension& height);
-    ~ShapeViewBox() = default;
+  ShapeViewBox() = default;
+  ShapeViewBox(const Dimension &x, const Dimension &y, const Dimension &width,
+               const Dimension &height);
+  ~ShapeViewBox() = default;
 
-    const Dimension& Left() const
-    {
-        return x_;
-    }
+  const Dimension &Left() const { return x_; }
 
-    const Dimension& Top() const
-    {
-        return y_;
-    }
+  const Dimension &Top() const { return y_; }
 
-    const Dimension& Width() const
-    {
-        return width_;
-    }
+  const Dimension &Width() const { return width_; }
 
-    const Dimension& Height() const
-    {
-        return height_;
-    }
+  const Dimension &Height() const { return height_; }
 
-    void SetLeft(const Dimension& left)
-    {
-        x_ = left;
-    }
+  void SetLeft(const Dimension &left) { x_ = left; }
 
-    void SetTop(const Dimension& top)
-    {
-        y_ = top;
-    }
+  void SetTop(const Dimension &top) { y_ = top; }
 
-    void SetWidth(const Dimension& width)
-    {
-        width_ = width;
-    }
+  void SetWidth(const Dimension &width) { width_ = width; }
 
-    void SetHeight(const Dimension& height)
-    {
-        height_ = height;
-    }
-    bool IsValid() const
-    {
-        return width_.Value() > 0.0 && height_.Value() > 0.0;
-    }
+  void SetHeight(const Dimension &height) { height_ = height; }
+  bool IsValid() const { return width_.Value() > 0.0 && height_.Value() > 0.0; }
 
-    ShapeViewBox& operator=(const ShapeViewBox& shapeViewBox)
-    {
-        x_ = shapeViewBox.x_;
-        y_ = shapeViewBox.y_;
-        width_ = shapeViewBox.width_;
-        height_ = shapeViewBox.height_;
-        return *this;
-    }
+  ShapeViewBox &operator=(const ShapeViewBox &shapeViewBox) {
+    x_ = shapeViewBox.x_;
+    y_ = shapeViewBox.y_;
+    width_ = shapeViewBox.width_;
+    height_ = shapeViewBox.height_;
+    return *this;
+  }
 
-    bool operator==(const ShapeViewBox& shapeViewBox) const
-    {
-        return (x_ == shapeViewBox.x_) && (y_ == shapeViewBox.y_) && (width_ == shapeViewBox.width_) &&
-               (height_ == shapeViewBox.height_);
-    }
+  bool operator==(const ShapeViewBox &shapeViewBox) const {
+    return (x_ == shapeViewBox.x_) && (y_ == shapeViewBox.y_) &&
+           (width_ == shapeViewBox.width_) && (height_ == shapeViewBox.height_);
+  }
 
-    bool operator!=(const ShapeViewBox& shapeViewBox) const
-    {
-        return (x_ != shapeViewBox.x_) || (y_ != shapeViewBox.y_) || (width_ != shapeViewBox.width_) ||
-               (height_ != shapeViewBox.height_);
-    }
+  bool operator!=(const ShapeViewBox &shapeViewBox) const {
+    return (x_ != shapeViewBox.x_) || (y_ != shapeViewBox.y_) ||
+           (width_ != shapeViewBox.width_) || (height_ != shapeViewBox.height_);
+  }
 
 private:
-    Dimension x_ = Dimension(-1.0);
-    Dimension y_ = Dimension(-1.0);
-    Dimension width_ = Dimension(-1.0);
-    Dimension height_ = Dimension(-1.0);
+  Dimension x_ = Dimension(-1.0);
+  Dimension y_ = Dimension(-1.0);
+  Dimension width_ = Dimension(-1.0);
+  Dimension height_ = Dimension(-1.0);
 };
 
 } // namespace OHOS::Ace::NG

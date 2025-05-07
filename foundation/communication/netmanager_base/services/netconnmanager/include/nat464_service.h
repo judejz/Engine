@@ -29,38 +29,38 @@ class NetSupplier;
 
 class Nat464Service {
 public:
-    Nat464Service(int32_t netId, const std::string &v6Iface);
+  Nat464Service(int32_t netId, const std::string &v6Iface);
 
-    void UpdateService(Nat464UpdateFlag updateFlag);
+  void UpdateService(Nat464UpdateFlag updateFlag);
 
-    void MaybeUpdateV6Iface(const std::string &v6Iface);
+  void MaybeUpdateV6Iface(const std::string &v6Iface);
 
 private:
-    void UpdateServiceState(Nat464UpdateFlag updateFlag);
+  void UpdateServiceState(Nat464UpdateFlag updateFlag);
 
-    void StartPrefixDiscovery();
+  void StartPrefixDiscovery();
 
-    void DiscoverPrefix();
+  void DiscoverPrefix();
 
-    bool GetPrefixFromDns64();
+  bool GetPrefixFromDns64();
 
-    void StopPrefixDiscovery();
+  void StopPrefixDiscovery();
 
-    void StartService();
+  void StartService();
 
-    void StopService();
+  void StopService();
 
-    int32_t netId_;
-    std::string v6Iface_;
-    std::string v4TunIface_;
-    static inline ffrt::queue serviceUpdateQueue_{"Nat464ServiceUpdateState"};
+  int32_t netId_;
+  std::string v6Iface_;
+  std::string v4TunIface_;
+  static inline ffrt::queue serviceUpdateQueue_{"Nat464ServiceUpdateState"};
 
-    std::atomic<bool> tryStopDiscovery_;
-    uint32_t discoveryCycleMs_;
-    uint8_t discoveryIter_;
-    INetAddr nat64PrefixFromDns_;
+  std::atomic<bool> tryStopDiscovery_;
+  uint32_t discoveryCycleMs_;
+  uint8_t discoveryIter_;
+  INetAddr nat64PrefixFromDns_;
 
-    volatile Nat464ServiceState serviceState_;
+  volatile Nat464ServiceState serviceState_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

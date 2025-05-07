@@ -28,234 +28,216 @@ namespace OHOS::Ace::NG {
 namespace {
 const RefPtr<UINode> INVALID_NODE = nullptr;
 }
-thread_local std::unique_ptr<ViewStackProcessor> ViewStackProcessor::instance = nullptr;
+thread_local std::unique_ptr<ViewStackProcessor> ViewStackProcessor::instance =
+    nullptr;
 
-ViewStackProcessor* ViewStackProcessor::GetInstance()
-{
-    if (!instance) {
-        instance.reset(new ViewStackProcessor);
-    }
-    return instance.get();
+ViewStackProcessor *ViewStackProcessor::GetInstance() {
+  if (!instance) {
+    instance.reset(new ViewStackProcessor);
+  }
+  return instance.get();
 }
 
 ViewStackProcessor::ViewStackProcessor() = default;
 
-FrameNode* ViewStackProcessor::GetMainFrameNode() const
-{
-    auto uiNode = GetMainElementNode();
-    if (!uiNode || !uiNode->IsLayoutSeperaely()) {
-        return nullptr;
-    }
-    return static_cast<FrameNode*>(Referenced::RawPtr(uiNode));
+FrameNode *ViewStackProcessor::GetMainFrameNode() const {
+  auto uiNode = GetMainElementNode();
+  if (!uiNode || !uiNode->IsLayoutSeperaely()) {
+    return nullptr;
+  }
+  return static_cast<FrameNode *>(Referenced::RawPtr(uiNode));
 }
 
-const RefPtr<UINode>& ViewStackProcessor::GetMainElementNode() const
-{
-    if (elementsStack_.empty()) {
-        return INVALID_NODE;
-    }
-    return elementsStack_.top();
+const RefPtr<UINode> &ViewStackProcessor::GetMainElementNode() const {
+  if (elementsStack_.empty()) {
+    return INVALID_NODE;
+  }
+  return elementsStack_.top();
 }
 
-void ViewStackProcessor::Push(const RefPtr<UINode>& element, bool /*isCustomView*/)
-{
-    if (ShouldPopImmediately()) {
-        Pop();
-    }
-    element->SetRemoveSilently(false);
-    elementsStack_.push(element);
+void ViewStackProcessor::Push(const RefPtr<UINode> &element,
+                              bool /*isCustomView*/) {
+  if (ShouldPopImmediately()) {
+    Pop();
+  }
+  element->SetRemoveSilently(false);
+  elementsStack_.push(element);
 }
 
-bool ViewStackProcessor::ShouldPopImmediately()
-{
-    if (elementsStack_.size() <= 1) {
-        return false;
-    }
-    // for custom node and atomic node, just pop top node when next node is coming.
-    return GetMainElementNode()->IsAtomicNode();
+bool ViewStackProcessor::ShouldPopImmediately() {
+  if (elementsStack_.size() <= 1) {
+    return false;
+  }
+  // for custom node and atomic node, just pop top node when next node is
+  // coming.
+  return GetMainElementNode()->IsAtomicNode();
 }
 
-void ViewStackProcessor::ImplicitPopBeforeContinue()
-{
-    if ((elementsStack_.size() > 1) && ShouldPopImmediately()) {
-        Pop();
-    }
+void ViewStackProcessor::ImplicitPopBeforeContinue() {
+  if ((elementsStack_.size() > 1) && ShouldPopImmediately()) {
+    Pop();
+  }
 }
 
-void ViewStackProcessor::FlushImplicitAnimation()
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    if (frameNode->IsOnMainTree()) {
-        frameNode->MarkDirtyNode();
-    }
+void ViewStackProcessor::FlushImplicitAnimation() {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  if (frameNode->IsOnMainTree()) {
+    frameNode->MarkDirtyNode();
+  }
 }
 
-void ViewStackProcessor::FlushRerenderTask()
-{
-    auto node = Finish();
-    CHECK_NULL_VOID(node);
-    node->FlushUpdateAndMarkDirty();
+void ViewStackProcessor::FlushRerenderTask() {
+  auto node = Finish();
+  CHECK_NULL_VOID(node);
+  node->FlushUpdateAndMarkDirty();
 }
 
-void ViewStackProcessor::Pop()
-{
-    if (elementsStack_.empty() || elementsStack_.size() == 1) {
-        return;
-    }
+void ViewStackProcessor::Pop() {
+  if (elementsStack_.empty() || elementsStack_.size() == 1) {
+    return;
+  }
 
-    auto currentNode = Finish();
-    currentNode->SetBuildByJs(true);
-    auto parent = GetMainElementNode();
-    if (AceType::InstanceOf<GroupNode>(parent)) {
-        auto groupNode = AceType::DynamicCast<GroupNode>(parent);
-        groupNode->AddChildToGroup(currentNode);
-        return;
-    }
+  auto currentNode = Finish();
+  currentNode->SetBuildByJs(true);
+  auto parent = GetMainElementNode();
+  if (AceType::InstanceOf<GroupNode>(parent)) {
+    auto groupNode = AceType::DynamicCast<GroupNode>(parent);
+    groupNode->AddChildToGroup(currentNode);
+    return;
+  }
 
-    currentNode->MountToParent(
-        parent, DEFAULT_NODE_SLOT, AceType::InstanceOf<ForEachNode>(parent), AceType::InstanceOf<IfElseNode>(parent));
-    auto currentFrameNode = AceType::DynamicCast<FrameNode>(currentNode);
-    if (currentFrameNode) {
-        currentFrameNode->OnMountToParentDone();
-    }
+  currentNode->MountToParent(parent, DEFAULT_NODE_SLOT,
+                             AceType::InstanceOf<ForEachNode>(parent),
+                             AceType::InstanceOf<IfElseNode>(parent));
+  auto currentFrameNode = AceType::DynamicCast<FrameNode>(currentNode);
+  if (currentFrameNode) {
+    currentFrameNode->OnMountToParentDone();
+  }
 }
 
-void ViewStackProcessor::PopContainer()
-{
-    auto top = GetMainElementNode();
-    // for container node.
-    if (top && !top->IsAtomicNode()) {
-        Pop();
-        return;
-    }
+void ViewStackProcessor::PopContainer() {
+  auto top = GetMainElementNode();
+  // for container node.
+  if (top && !top->IsAtomicNode()) {
+    Pop();
+    return;
+  }
 
-    while (top && (top->IsAtomicNode())) {
-        if (elementsStack_.size() == 1) {
-            return;
-        }
-        Pop();
-        top = GetMainElementNode();
+  while (top && (top->IsAtomicNode())) {
+    if (elementsStack_.size() == 1) {
+      return;
     }
     Pop();
+    top = GetMainElementNode();
+  }
+  Pop();
 }
 
-RefPtr<UINode> ViewStackProcessor::Finish()
-{
-    if (elementsStack_.empty()) {
-        return nullptr;
+RefPtr<UINode> ViewStackProcessor::Finish() {
+  if (elementsStack_.empty()) {
+    return nullptr;
+  }
+  auto element = elementsStack_.top();
+  elementsStack_.pop();
+  auto frameNode = AceType::DynamicCast<FrameNode>(element);
+  if (frameNode) {
+    frameNode->MarkBuildDone();
+    frameNode->MarkModifyDone();
+    auto renderContext = frameNode->GetRenderContext();
+    if (renderContext) {
+      renderContext->SetNeedDebugBoundary(true);
     }
-    auto element = elementsStack_.top();
-    elementsStack_.pop();
-    auto frameNode = AceType::DynamicCast<FrameNode>(element);
-    if (frameNode) {
-        frameNode->MarkBuildDone();
-        frameNode->MarkModifyDone();
-        auto renderContext = frameNode->GetRenderContext();
-        if (renderContext) {
-            renderContext->SetNeedDebugBoundary(true);
-        }
-    }
-    // ForEach Partial Update Path.
-    if (AceType::InstanceOf<ForEachNode>(element)) {
-        auto forEachNode = AceType::DynamicCast<ForEachNode>(element);
-        forEachNode->CompareAndUpdateChildren();
-    }
-    return element;
+  }
+  // ForEach Partial Update Path.
+  if (AceType::InstanceOf<ForEachNode>(element)) {
+    auto forEachNode = AceType::DynamicCast<ForEachNode>(element);
+    forEachNode->CompareAndUpdateChildren();
+  }
+  return element;
 }
 
-void ViewStackProcessor::SetVisualState(VisualState state)
-{
-    switch (state) {
-        case VisualState::DISABLED:
-            visualState_ = UI_STATE_DISABLED;
-            break;
-        case VisualState::FOCUSED:
-            visualState_ = UI_STATE_FOCUSED;
-            break;
-        case VisualState::PRESSED:
-            visualState_ = UI_STATE_PRESSED;
-            break;
-        case VisualState::SELECTED:
-            visualState_ = UI_STATE_SELECTED;
-            break;
-        case VisualState::NORMAL:
-        default:
-            visualState_ = UI_STATE_NORMAL;
-    }
-    auto eventHub = GetMainFrameNodeEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->AddSupportedState(visualState_.value());
+void ViewStackProcessor::SetVisualState(VisualState state) {
+  switch (state) {
+  case VisualState::DISABLED:
+    visualState_ = UI_STATE_DISABLED;
+    break;
+  case VisualState::FOCUSED:
+    visualState_ = UI_STATE_FOCUSED;
+    break;
+  case VisualState::PRESSED:
+    visualState_ = UI_STATE_PRESSED;
+    break;
+  case VisualState::SELECTED:
+    visualState_ = UI_STATE_SELECTED;
+    break;
+  case VisualState::NORMAL:
+  default:
+    visualState_ = UI_STATE_NORMAL;
+  }
+  auto eventHub = GetMainFrameNodeEventHub<EventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->AddSupportedState(visualState_.value());
 }
 
-bool ViewStackProcessor::IsCurrentVisualStateProcess()
-{
-    if (!visualState_.has_value()) {
-        return true;
-    }
-    auto eventHub = GetMainFrameNodeEventHub<EventHub>();
-    CHECK_NULL_RETURN(eventHub, false);
-    auto result = eventHub->IsCurrentStateOn(visualState_.value());
-    return result;
+bool ViewStackProcessor::IsCurrentVisualStateProcess() {
+  if (!visualState_.has_value()) {
+    return true;
+  }
+  auto eventHub = GetMainFrameNodeEventHub<EventHub>();
+  CHECK_NULL_RETURN(eventHub, false);
+  auto result = eventHub->IsCurrentStateOn(visualState_.value());
+  return result;
 }
 
-void ViewStackProcessor::PushKey(const std::string& key)
-{
-    if (viewKey_.empty()) {
-        // For the root node, the key value is xxx.
-        viewKey_ = key;
-        keyStack_.emplace(key.length());
-    } else {
-        // For descendant nodes, the key value is xxx_xxx
-        viewKey_.append("_").append(key);
-        keyStack_.emplace(key.length() + 1);
-    }
+void ViewStackProcessor::PushKey(const std::string &key) {
+  if (viewKey_.empty()) {
+    // For the root node, the key value is xxx.
+    viewKey_ = key;
+    keyStack_.emplace(key.length());
+  } else {
+    // For descendant nodes, the key value is xxx_xxx
+    viewKey_.append("_").append(key);
+    keyStack_.emplace(key.length() + 1);
+  }
 }
 
-void ViewStackProcessor::PopKey()
-{
-    size_t length = keyStack_.top();
-    keyStack_.pop();
+void ViewStackProcessor::PopKey() {
+  size_t length = keyStack_.top();
+  keyStack_.pop();
 
-    if (length > 0) {
-        viewKey_.erase(viewKey_.length() - length);
-    }
+  if (length > 0) {
+    viewKey_.erase(viewKey_.length() - length);
+  }
 }
 
-std::string ViewStackProcessor::GetKey()
-{
-    return viewKey_.empty() ? "" : viewKey_;
+std::string ViewStackProcessor::GetKey() {
+  return viewKey_.empty() ? "" : viewKey_;
 }
 
-std::string ViewStackProcessor::ProcessViewId(const std::string& viewId)
-{
-    return viewKey_.empty() ? viewId : viewKey_ + "_" + viewId;
+std::string ViewStackProcessor::ProcessViewId(const std::string &viewId) {
+  return viewKey_.empty() ? viewId : viewKey_ + "_" + viewId;
 }
 
-void ViewStackProcessor::SetImplicitAnimationOption(const AnimationOption& option)
-{
-    implicitAnimationOption_ = option;
+void ViewStackProcessor::SetImplicitAnimationOption(
+    const AnimationOption &option) {
+  implicitAnimationOption_ = option;
 }
 
-const AnimationOption& ViewStackProcessor::GetImplicitAnimationOption() const
-{
-    return implicitAnimationOption_;
+const AnimationOption &ViewStackProcessor::GetImplicitAnimationOption() const {
+  return implicitAnimationOption_;
 }
 
-RefPtr<UINode> ViewStackProcessor::GetNewUINode()
-{
-    return Finish();
+RefPtr<UINode> ViewStackProcessor::GetNewUINode() { return Finish(); }
+
+ScopedViewStackProcessor::ScopedViewStackProcessor(int32_t containerId) {
+  std::swap(instance_, ViewStackProcessor::instance);
+  ViewStackProcessor::GetInstance()->SetRebuildContainerId(containerId);
 }
 
-ScopedViewStackProcessor::ScopedViewStackProcessor(int32_t containerId)
-{
-    std::swap(instance_, ViewStackProcessor::instance);
-    ViewStackProcessor::GetInstance()->SetRebuildContainerId(containerId);
-}
-
-ScopedViewStackProcessor::~ScopedViewStackProcessor()
-{
-    ViewStackProcessor::GetInstance()->SetRebuildContainerId(OHOS::Ace::INSTANCE_ID_UNDEFINED);
-    std::swap(instance_, ViewStackProcessor::instance);
+ScopedViewStackProcessor::~ScopedViewStackProcessor() {
+  ViewStackProcessor::GetInstance()->SetRebuildContainerId(
+      OHOS::Ace::INSTANCE_ID_UNDEFINED);
+  std::swap(instance_, ViewStackProcessor::instance);
 }
 } // namespace OHOS::Ace::NG

@@ -19,32 +19,30 @@
 
 namespace OHOS::Ace {
 
-void DragBarElement::OnFocus()
-{
-    FocusNode::OnFocus();
-    if (renderNode_) {
-        renderNode_->ChangeStatus(RenderStatus::FOCUS);
-    }
+void DragBarElement::OnFocus() {
+  FocusNode::OnFocus();
+  if (renderNode_) {
+    renderNode_->ChangeStatus(RenderStatus::FOCUS);
+  }
 }
 
-void DragBarElement::OnBlur()
-{
-    FocusNode::OnBlur();
-    if (renderNode_) {
-        renderNode_->ChangeStatus(RenderStatus::BLUR);
-    }
+void DragBarElement::OnBlur() {
+  FocusNode::OnBlur();
+  if (renderNode_) {
+    renderNode_->ChangeStatus(RenderStatus::BLUR);
+  }
 }
 
-bool DragBarElement::OnKeyEvent(const KeyEvent& keyEvent)
-{
-    if ((keyEvent.code == KeyCode::KEY_ENTER) || (keyEvent.code == KeyCode::KEY_NUMPAD_ENTER) ||
-        (keyEvent.code == KeyCode::KEY_SPACE)) {
-        auto dragBar = AceType::DynamicCast<RenderDragBar>(renderNode_);
-        if (dragBar) {
-            dragBar->HandleClick(Offset());
-        }
+bool DragBarElement::OnKeyEvent(const KeyEvent &keyEvent) {
+  if ((keyEvent.code == KeyCode::KEY_ENTER) ||
+      (keyEvent.code == KeyCode::KEY_NUMPAD_ENTER) ||
+      (keyEvent.code == KeyCode::KEY_SPACE)) {
+    auto dragBar = AceType::DynamicCast<RenderDragBar>(renderNode_);
+    if (dragBar) {
+      dragBar->HandleClick(Offset());
     }
-    return FocusNode::OnKeyEvent(keyEvent);
+  }
+  return FocusNode::OnKeyEvent(keyEvent);
 }
 
 } // namespace OHOS::Ace

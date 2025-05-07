@@ -20,22 +20,21 @@
 
 namespace OHOS::Ace::V2 {
 void WaterFlowPositionController::ScrollToIndex(
-    int32_t index, bool /* smooth */, ScrollAlign /* align */, std::optional<float> /* extraOffset */)
-{
-    auto waterFlow = AceType::DynamicCast<V2::RenderWaterFlow>(scroll_.Upgrade());
-    if (!waterFlow) {
-        return;
-    }
-    waterFlow->ScrollToIndex(index);
+    int32_t index, bool /* smooth */, ScrollAlign /* align */,
+    std::optional<float> /* extraOffset */) {
+  auto waterFlow = AceType::DynamicCast<V2::RenderWaterFlow>(scroll_.Upgrade());
+  if (!waterFlow) {
+    return;
+  }
+  waterFlow->ScrollToIndex(index);
 }
 
-Axis WaterFlowPositionController::GetScrollDirection() const
-{
-    auto waterFlow = AceType::DynamicCast<V2::RenderWaterFlow>(scroll_.Upgrade());
-    if (!waterFlow) {
-        return Axis::VERTICAL;
-    }
-    return waterFlow->GetAxis();
+Axis WaterFlowPositionController::GetScrollDirection() const {
+  auto waterFlow = AceType::DynamicCast<V2::RenderWaterFlow>(scroll_.Upgrade());
+  if (!waterFlow) {
+    return Axis::VERTICAL;
+  }
+  return waterFlow->GetAxis();
 }
 
 } // namespace OHOS::Ace::V2

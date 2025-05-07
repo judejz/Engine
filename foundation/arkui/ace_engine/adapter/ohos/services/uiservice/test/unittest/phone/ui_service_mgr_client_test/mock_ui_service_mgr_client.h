@@ -31,33 +31,33 @@
 namespace OHOS::Ace {
 class MockUIServiceMgrClient : public UIServiceMgrClient {
 public:
-    static std::shared_ptr<UIServiceMgrClient> GetInstance();
-    ErrCode Connect();
+  static std::shared_ptr<UIServiceMgrClient> GetInstance();
+  ErrCode Connect();
 };
 
-std::shared_ptr<UIServiceMgrClient> MockUIServiceMgrClient::GetInstance()
-{
-    if (instance_ == nullptr) {
-        std::shared_ptr<UIServiceMgrClient> client = std::make_shared<MockUIServiceMgrClient>();
-        if (client != nullptr) {
-            ((MockUIServiceMgrClient *)client.get())->Connect();
-        }
-        instance_ = client;
+std::shared_ptr<UIServiceMgrClient> MockUIServiceMgrClient::GetInstance() {
+  if (instance_ == nullptr) {
+    std::shared_ptr<UIServiceMgrClient> client =
+        std::make_shared<MockUIServiceMgrClient>();
+    if (client != nullptr) {
+      ((MockUIServiceMgrClient *)client.get())->Connect();
     }
-    return instance_;
+    instance_ = client;
+  }
+  return instance_;
 }
 
-ErrCode MockUIServiceMgrClient::Connect()
-{
-    if (remoteObject_ == nullptr) {
-        sptr<IRemoteObject> mockUIServiceManager = (new (std::nothrow) MockUIMgrService());
-        if (mockUIServiceManager != nullptr) {
-            ((MockUIMgrService *)mockUIServiceManager.GetRefPtr())->OnStart();
-        }
-
-        remoteObject_ = mockUIServiceManager;
+ErrCode MockUIServiceMgrClient::Connect() {
+  if (remoteObject_ == nullptr) {
+    sptr<IRemoteObject> mockUIServiceManager =
+        (new (std::nothrow) MockUIMgrService());
+    if (mockUIServiceManager != nullptr) {
+      ((MockUIMgrService *)mockUIServiceManager.GetRefPtr())->OnStart();
     }
-    return ERR_OK;
+
+    remoteObject_ = mockUIServiceManager;
+  }
+  return ERR_OK;
 }
-} // namespace OHOS:Ace
-#endif  // MOCK_FOUNDATION_AAFWK_MOCK_DATAOBS_MGR_CLIENT_H
+} // namespace OHOS::Ace
+#endif // MOCK_FOUNDATION_AAFWK_MOCK_DATAOBS_MGR_CLIENT_H

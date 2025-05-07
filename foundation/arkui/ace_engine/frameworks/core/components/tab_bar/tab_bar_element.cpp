@@ -21,158 +21,154 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> TabBarElement::CreateRenderNode()
-{
-    RefPtr<RenderNode> node = ComponentGroupElement::CreateRenderNode();
+RefPtr<RenderNode> TabBarElement::CreateRenderNode() {
+  RefPtr<RenderNode> node = ComponentGroupElement::CreateRenderNode();
 
-    RefPtr<RenderTabBar> tabBar = AceType::DynamicCast<RenderTabBar>(node);
-    if (tabBar) {
-        tabBar->RegisterCallback([weakTabBarElement = AceType::WeakClaim(this)](int32_t index) {
-            auto tabBar = weakTabBarElement.Upgrade();
-            if (tabBar) {
-                tabBar->UpdateElement(index);
-            }
+  RefPtr<RenderTabBar> tabBar = AceType::DynamicCast<RenderTabBar>(node);
+  if (tabBar) {
+    tabBar->RegisterCallback(
+        [weakTabBarElement = AceType::WeakClaim(this)](int32_t index) {
+          auto tabBar = weakTabBarElement.Upgrade();
+          if (tabBar) {
+            tabBar->UpdateElement(index);
+          }
         });
-    }
-    return node;
+  }
+  return node;
 }
 
-void TabBarElement::UpdateElement(int32_t index)
-{
-    if (controller_) {
-        int32_t preIndex = controller_->GetIndex();
-        controller_->SetIndex(index);
-        int32_t curIndex = controller_->GetIndex();
-        if (preIndex != curIndex) {
-            controller_->ChangeDispatch(curIndex);
-        }
-        controller_->OnTabBarChanged(index);
-        UpdateIndex(curIndex);
+void TabBarElement::UpdateElement(int32_t index) {
+  if (controller_) {
+    int32_t preIndex = controller_->GetIndex();
+    controller_->SetIndex(index);
+    int32_t curIndex = controller_->GetIndex();
+    if (preIndex != curIndex) {
+      controller_->ChangeDispatch(curIndex);
     }
+    controller_->OnTabBarChanged(index);
+    UpdateIndex(curIndex);
+  }
 }
 
-void TabBarElement::Update()
-{
-    if (component_) {
-        RefPtr<TabBarComponent> tabBar = AceType::DynamicCast<TabBarComponent>(component_);
-        tabBar_ = tabBar;
+void TabBarElement::Update() {
+  if (component_) {
+    RefPtr<TabBarComponent> tabBar =
+        AceType::DynamicCast<TabBarComponent>(component_);
+    tabBar_ = tabBar;
 
-        if (!tabBar) {
-            LOGE("TabBarElement::Update: get TabBarComponent failed!");
-            return;
-        }
-        indicatorStyle_ = tabBar->GetIndicator();
-        focusIndicatorStyle_ = tabBar->GetFocusIndicator();
-        tabs_.clear();
-        tabBar->BuildItems(tabs_);
-        vertical_ = tabBar->IsVertical();
-        auto controller = tabBar->GetController();
-        if (controller && (controller_ != controller)) {
-            // Get index from old controller before replace.
-            if (!controller->IsIndexDefined() && controller_) {
-                controller->SetIndexWithoutChangeContent(controller_->GetIndex());
-            }
-            controller_ = controller;
-        }
-        if (!controller_) {
-            LOGE("fail to get controller");
-            return;
-        }
-        controller_->SetBarElement(AceType::Claim(this));
-        auto domChangeEvent = AceAsyncEvent<void(uint32_t)>::Create(tabBar->GetDomChangeEventId(), GetContext());
-        if (domChangeEvent) {
-            domChangeEvent(controller_->GetIndex());
-        }
+    if (!tabBar) {
+      LOGE("TabBarElement::Update: get TabBarComponent failed!");
+      return;
     }
-    ComponentGroupElement::Update();
+    indicatorStyle_ = tabBar->GetIndicator();
+    focusIndicatorStyle_ = tabBar->GetFocusIndicator();
+    tabs_.clear();
+    tabBar->BuildItems(tabs_);
+    vertical_ = tabBar->IsVertical();
+    auto controller = tabBar->GetController();
+    if (controller && (controller_ != controller)) {
+      // Get index from old controller before replace.
+      if (!controller->IsIndexDefined() && controller_) {
+        controller->SetIndexWithoutChangeContent(controller_->GetIndex());
+      }
+      controller_ = controller;
+    }
+    if (!controller_) {
+      LOGE("fail to get controller");
+      return;
+    }
+    controller_->SetBarElement(AceType::Claim(this));
+    auto domChangeEvent = AceAsyncEvent<void(uint32_t)>::Create(
+        tabBar->GetDomChangeEventId(), GetContext());
+    if (domChangeEvent) {
+      domChangeEvent(controller_->GetIndex());
+    }
+  }
+  ComponentGroupElement::Update();
 }
 
-bool TabBarElement::RequestNextFocus(bool vertical, bool reverse, const Rect& rect)
-{
-    if (vertical_ == vertical) {
-        if (GoToNextFocus(reverse)) {
-            int32_t index = std::distance(focusNodes_.begin(), itLastFocusNode_);
-            UpdateElement(index);
-            return true;
-        }
+bool TabBarElement::RequestNextFocus(bool vertical, bool reverse,
+                                     const Rect &rect) {
+  if (vertical_ == vertical) {
+    if (GoToNextFocus(reverse)) {
+      int32_t index = std::distance(focusNodes_.begin(), itLastFocusNode_);
+      UpdateElement(index);
+      return true;
     }
-    return false;
+  }
+  return false;
 }
 
-void TabBarElement::UpdateScrollIndicator(double percent, int32_t newIndex, bool needChange)
-{
-    RefPtr<RenderTabBar> tabBar = AceType::DynamicCast<RenderTabBar>(renderNode_);
-    if (tabBar) {
-        tabBar->SetScrollIndicator(percent, newIndex, needChange);
-    }
+void TabBarElement::UpdateScrollIndicator(double percent, int32_t newIndex,
+                                          bool needChange) {
+  RefPtr<RenderTabBar> tabBar = AceType::DynamicCast<RenderTabBar>(renderNode_);
+  if (tabBar) {
+    tabBar->SetScrollIndicator(percent, newIndex, needChange);
+  }
 }
 
-void TabBarElement::UpdateIndex(int32_t index)
-{
-    RefPtr<RenderTabBar> tabBar = AceType::DynamicCast<RenderTabBar>(renderNode_);
-    if (tabBar) {
-        tabBar->SetIndex(index);
-    }
+void TabBarElement::UpdateIndex(int32_t index) {
+  RefPtr<RenderTabBar> tabBar = AceType::DynamicCast<RenderTabBar>(renderNode_);
+  if (tabBar) {
+    tabBar->SetIndex(index);
+  }
 }
 
-void TabBarElement::PerformBuild()
-{
-    if (tabs_.empty()) {
-        ComponentGroupElement::PerformBuild();
-        return;
-    }
-    auto itChild = children_.begin();
-    auto itChildEnd = children_.end();
-    auto itComponent = tabs_.begin();
-    auto itComponentEnd = tabs_.end();
+void TabBarElement::PerformBuild() {
+  if (tabs_.empty()) {
+    ComponentGroupElement::PerformBuild();
+    return;
+  }
+  auto itChild = children_.begin();
+  auto itChildEnd = children_.end();
+  auto itComponent = tabs_.begin();
+  auto itComponentEnd = tabs_.end();
 
-    while (itChild != itChildEnd && itComponent != itComponentEnd) {
-        UpdateChild(*(itChild++), *(itComponent++));
-    }
-    // delete useless element.
-    while (itChild != itChildEnd) {
-        UpdateChild(*(itChild++), nullptr);
-    }
-    // update component.
-    while (itComponent != itComponentEnd) {
-        UpdateChild(nullptr, *(itComponent++));
-    }
-    GetRenderNode()->MarkNeedLayout();
+  while (itChild != itChildEnd && itComponent != itComponentEnd) {
+    UpdateChild(*(itChild++), *(itComponent++));
+  }
+  // delete useless element.
+  while (itChild != itChildEnd) {
+    UpdateChild(*(itChild++), nullptr);
+  }
+  // update component.
+  while (itComponent != itComponentEnd) {
+    UpdateChild(nullptr, *(itComponent++));
+  }
+  GetRenderNode()->MarkNeedLayout();
 }
 
-void TabBarElement::OnFocus()
-{
-    RefPtr<RenderTabBar> tabBar = AceType::DynamicCast<RenderTabBar>(renderNode_);
-    if (tabBar) {
-        tabBar->HandleFocusEvent(true);
-        if (focusIndicatorStyle_) {
-            tabBar->UpdateIndicatorStyle(focusIndicatorStyle_);
-        }
+void TabBarElement::OnFocus() {
+  RefPtr<RenderTabBar> tabBar = AceType::DynamicCast<RenderTabBar>(renderNode_);
+  if (tabBar) {
+    tabBar->HandleFocusEvent(true);
+    if (focusIndicatorStyle_) {
+      tabBar->UpdateIndicatorStyle(focusIndicatorStyle_);
     }
-    if (controller_) {
-        int32_t index = controller_->GetIndex();
-        int32_t size = static_cast<int32_t>(focusNodes_.size());
-        if (size > 0) {
-            size--;
-        }
-        index = std::clamp(index, 0, size);
-        itLastFocusNode_ = focusNodes_.begin();
-        std::advance(itLastFocusNode_, index);
+  }
+  if (controller_) {
+    int32_t index = controller_->GetIndex();
+    int32_t size = static_cast<int32_t>(focusNodes_.size());
+    if (size > 0) {
+      size--;
     }
+    index = std::clamp(index, 0, size);
+    itLastFocusNode_ = focusNodes_.begin();
+    std::advance(itLastFocusNode_, index);
+  }
 
-    return FocusGroup::OnFocus();
+  return FocusGroup::OnFocus();
 }
 
-void TabBarElement::OnBlur()
-{
-    RefPtr<RenderTabBar> tabBar = AceType::DynamicCast<RenderTabBar>(renderNode_);
-    if (tabBar) {
-        tabBar->HandleFocusEvent(false);
-        if (indicatorStyle_) {
-            tabBar->UpdateIndicatorStyle(indicatorStyle_);
-        }
+void TabBarElement::OnBlur() {
+  RefPtr<RenderTabBar> tabBar = AceType::DynamicCast<RenderTabBar>(renderNode_);
+  if (tabBar) {
+    tabBar->HandleFocusEvent(false);
+    if (indicatorStyle_) {
+      tabBar->UpdateIndicatorStyle(indicatorStyle_);
     }
-    return FocusGroup::OnBlur();
+  }
+  return FocusGroup::OnBlur();
 }
 
 } // namespace OHOS::Ace

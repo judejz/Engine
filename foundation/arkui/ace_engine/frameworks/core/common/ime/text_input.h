@@ -26,10 +26,12 @@ namespace OHOS::Ace {
 
 class TextInput {
 public:
-    virtual ~TextInput() = default;
+  virtual ~TextInput() = default;
 
-    virtual RefPtr<TextInputConnection> Attach(const WeakPtr<TextInputClient>& client,
-        const TextInputConfiguration& config, const RefPtr<TaskExecutor>& taskExecutor, int32_t instanceId) = 0;
+  virtual RefPtr<TextInputConnection>
+  Attach(const WeakPtr<TextInputClient> &client,
+         const TextInputConfiguration &config,
+         const RefPtr<TaskExecutor> &taskExecutor, int32_t instanceId) = 0;
 };
 
 } // namespace OHOS::Ace

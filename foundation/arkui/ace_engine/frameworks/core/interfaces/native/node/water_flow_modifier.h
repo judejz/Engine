@@ -19,17 +19,17 @@
 #include "core/interfaces/native/node/node_api.h"
 
 namespace OHOS::Ace::NG::NodeModifier {
-const ArkUIWaterFlowModifier* GetWaterFlowModifier();
-const CJUIWaterFlowModifier* GetCJUIWaterFlowModifier();
+const ArkUIWaterFlowModifier *GetWaterFlowModifier();
+const CJUIWaterFlowModifier *GetCJUIWaterFlowModifier();
 
-void SetOnWillScroll(ArkUINodeHandle node, void* extraParam);
-void SetOnWaterFlowReachEnd(ArkUINodeHandle node, void* extraParam);
-void SetOnDidScroll(ArkUINodeHandle node, void* extraParam);
-void SetOnWaterFlowScrollStart(ArkUINodeHandle node, void* extraParam);
-void SetOnWaterFlowScrollStop(ArkUINodeHandle node, void* extraParam);
-void SetOnWaterFlowScrollFrameBegin(ArkUINodeHandle node, void* extraParam);
-void SetOnWaterFlowScrollIndex(ArkUINodeHandle node, void* extraParam);
-void SetOnWaterFlowReachStart(ArkUINodeHandle node, void* extraParam);
+void SetOnWillScroll(ArkUINodeHandle node, void *extraParam);
+void SetOnWaterFlowReachEnd(ArkUINodeHandle node, void *extraParam);
+void SetOnDidScroll(ArkUINodeHandle node, void *extraParam);
+void SetOnWaterFlowScrollStart(ArkUINodeHandle node, void *extraParam);
+void SetOnWaterFlowScrollStop(ArkUINodeHandle node, void *extraParam);
+void SetOnWaterFlowScrollFrameBegin(ArkUINodeHandle node, void *extraParam);
+void SetOnWaterFlowScrollIndex(ArkUINodeHandle node, void *extraParam);
+void SetOnWaterFlowReachStart(ArkUINodeHandle node, void *extraParam);
 
 void ResetOnWillScroll(ArkUINodeHandle node);
 void ResetOnWaterFlowReachEnd(ArkUINodeHandle node);

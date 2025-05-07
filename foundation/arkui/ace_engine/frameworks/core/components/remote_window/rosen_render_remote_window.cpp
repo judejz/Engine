@@ -18,23 +18,23 @@
 #include "render_service_client/core/ui/rs_proxy_node.h"
 
 namespace OHOS::Ace {
-void RosenRenderRemoteWindow::Update(const RefPtr<Component>& component)
-{
-    RenderRemoteWindow::Update(component);
-    
-    MarkNeedSyncGeometryProperties();
+void RosenRenderRemoteWindow::Update(const RefPtr<Component> &component) {
+  RenderRemoteWindow::Update(component);
+
+  MarkNeedSyncGeometryProperties();
 }
 
-std::shared_ptr<Rosen::RSNode> RosenRenderRemoteWindow::ExtractRSNode(const RefPtr<Component>& component)
-{
-    RefPtr<RemoteWindowComponent> remoteWindowComponent = AceType::DynamicCast<RemoteWindowComponent>(component);
-    if (!remoteWindowComponent) {
-        return nullptr;
-    }
+std::shared_ptr<Rosen::RSNode>
+RosenRenderRemoteWindow::ExtractRSNode(const RefPtr<Component> &component) {
+  RefPtr<RemoteWindowComponent> remoteWindowComponent =
+      AceType::DynamicCast<RemoteWindowComponent>(component);
+  if (!remoteWindowComponent) {
+    return nullptr;
+  }
 
-    auto rsNode = remoteWindowComponent->GetExternalRSNode();
-    // reduce reference count
-    remoteWindowComponent->SetExternalRSNode(nullptr);
-    return rsNode;
+  auto rsNode = remoteWindowComponent->GetExternalRSNode();
+  // reduce reference count
+  remoteWindowComponent->SetExternalRSNode(nullptr);
+  return rsNode;
 }
 } // namespace OHOS::Ace

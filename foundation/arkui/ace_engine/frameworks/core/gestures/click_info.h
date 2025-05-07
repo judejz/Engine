@@ -20,13 +20,14 @@
 namespace OHOS::Ace {
 
 class ClickInfo : public TouchLocationInfo {
-    DECLARE_RELATIONSHIP_OF_CLASSES(ClickInfo, TouchLocationInfo);
+  DECLARE_RELATIONSHIP_OF_CLASSES(ClickInfo, TouchLocationInfo);
 
 public:
-    explicit ClickInfo(int32_t fingerId) : TouchLocationInfo("onClick", fingerId) {}
-    ~ClickInfo() override = default;
+  explicit ClickInfo(int32_t fingerId)
+      : TouchLocationInfo("onClick", fingerId) {}
+  ~ClickInfo() override = default;
 };
-using ClickCallback = std::function<void(const ClickInfo&)>;
+using ClickCallback = std::function<void(const ClickInfo &)>;
 
 } // namespace OHOS::Ace
 

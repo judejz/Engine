@@ -21,9 +21,11 @@
 namespace OHOS::Ace::Framework {
 class RichTextModelImpl : public OHOS::Ace::RichTextModel {
 public:
-    void Create(const std::string&) override;
-    void SetOnPageStart(std::function<void(const BaseEventInfo*)>&& onStarted) override;
-    void SetOnPageFinish(std::function<void(const BaseEventInfo*)>&& onFinish) override;
+  void Create(const std::string &) override;
+  void SetOnPageStart(
+      std::function<void(const BaseEventInfo *)> &&onStarted) override;
+  void SetOnPageFinish(
+      std::function<void(const BaseEventInfo *)> &&onFinish) override;
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_RICHTEXT_MODEL_IMPL_H

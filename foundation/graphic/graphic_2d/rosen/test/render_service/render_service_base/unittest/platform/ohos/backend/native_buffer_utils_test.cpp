@@ -25,10 +25,10 @@ namespace OHOS {
 namespace Rosen {
 class NativeBufferUtilsTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void NativeBufferUtilsTest::SetUpTestCase() {}
@@ -42,16 +42,17 @@ void NativeBufferUtilsTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require: issueI9VVLE
  */
-HWTEST_F(NativeBufferUtilsTest, DeleteVkImage001, TestSize.Level1)
-{
-    int32_t width = 1;
-    int32_t height = 1;
-    auto cachedBackendTexture = RSUniRenderUtil::MakeBackendTexture(width, height);
-    auto vkTextureInfo = cachedBackendTexture.GetTextureInfo().GetVKTextureInfo();
-    VulkanCleanupHelper vulkanCleanupHelper(
-        RsVulkanContext::GetSingleton(), vkTextureInfo->vkImage, vkTextureInfo->vkAlloc.memory);
-    DeleteVkImage(vulkanCleanupHelper);
-    EXPECT_TRUE(vulkanCleanupHelper.fRefCnt_ == 1);
+HWTEST_F(NativeBufferUtilsTest, DeleteVkImage001, TestSize.Level1) {
+  int32_t width = 1;
+  int32_t height = 1;
+  auto cachedBackendTexture =
+      RSUniRenderUtil::MakeBackendTexture(width, height);
+  auto vkTextureInfo = cachedBackendTexture.GetTextureInfo().GetVKTextureInfo();
+  VulkanCleanupHelper vulkanCleanupHelper(RsVulkanContext::GetSingleton(),
+                                          vkTextureInfo->vkImage,
+                                          vkTextureInfo->vkAlloc.memory);
+  DeleteVkImage(vulkanCleanupHelper);
+  EXPECT_TRUE(vulkanCleanupHelper.fRefCnt_ == 1);
 }
 
 /**
@@ -60,18 +61,20 @@ HWTEST_F(NativeBufferUtilsTest, DeleteVkImage001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9VVLE
  */
-HWTEST_F(RSSurfaceFrameOhosVulkanTest, MakeFromNativeWindowBuffer001, TestSize.Level1)
-{
-    int32_t width = 1;
-    int32_t height = 1;
-    NativeSurfaceInfo nativeSurfaceInfo;
-    auto skContext = std::make_shared<Drawing::GPUContext>();
-    auto ret = MakeFromNativeWindowBuffer(skContext, nullptr, nativeSurfaceInfo, width, height);
-    EXPECT_TRUE(ret == false);
+HWTEST_F(RSSurfaceFrameOhosVulkanTest, MakeFromNativeWindowBuffer001,
+         TestSize.Level1) {
+  int32_t width = 1;
+  int32_t height = 1;
+  NativeSurfaceInfo nativeSurfaceInfo;
+  auto skContext = std::make_shared<Drawing::GPUContext>();
+  auto ret = MakeFromNativeWindowBuffer(skContext, nullptr, nativeSurfaceInfo,
+                                        width, height);
+  EXPECT_TRUE(ret == false);
 
-    NativeWindowBuffer nativeWindowBuffer;
-    ret = MakeFromNativeWindowBuffer(skContext, &nativeWindowBuffer, nativeSurfaceInfo, width, height);
-    EXPECT_TRUE(ret == true);
+  NativeWindowBuffer nativeWindowBuffer;
+  ret = MakeFromNativeWindowBuffer(skContext, &nativeWindowBuffer,
+                                   nativeSurfaceInfo, width, height);
+  EXPECT_TRUE(ret == true);
 }
 
 /**
@@ -80,16 +83,16 @@ HWTEST_F(RSSurfaceFrameOhosVulkanTest, MakeFromNativeWindowBuffer001, TestSize.L
  * @tc.type:FUNC
  * @tc.require: issueI9VVLE
  */
-HWTEST_F(RSSurfaceFrameOhosVulkanTest, MakeBackendTextureFromNativeBuffer001, TestSize.Level1)
-{
-    int32_t width = 1;
-    int32_t height = 1;
-    auto ret = MakeBackendTextureFromNativeBuffer(nullptr, width, height);
-    EXPECT_TRUE(ret == false);
+HWTEST_F(RSSurfaceFrameOhosVulkanTest, MakeBackendTextureFromNativeBuffer001,
+         TestSize.Level1) {
+  int32_t width = 1;
+  int32_t height = 1;
+  auto ret = MakeBackendTextureFromNativeBuffer(nullptr, width, height);
+  EXPECT_TRUE(ret == false);
 
-    NativeWindowBuffer nativeWindowBuffer;
-    ret = MakeBackendTextureFromNativeBuffer(&nativeWindowBuffer, width, height);
-    EXPECT_TRUE(ret == true);
+  NativeWindowBuffer nativeWindowBuffer;
+  ret = MakeBackendTextureFromNativeBuffer(&nativeWindowBuffer, width, height);
+  EXPECT_TRUE(ret == true);
 }
 
 /**
@@ -98,15 +101,14 @@ HWTEST_F(RSSurfaceFrameOhosVulkanTest, MakeBackendTextureFromNativeBuffer001, Te
  * @tc.type:FUNC
  * @tc.require: issueI9VVLE
  */
-HWTEST_F(RSSurfaceFrameOhosVulkanTest, CreateVkImage001, TestSize.Level1)
-{
-    auto vkContext = RsVulkanContext::GetSingleton();
-    VkImage image = VK_NULL_HANDLE;
-    VkExtent3D imageSize;
-    VkNativeBufferFormatPropertiesOHOS nbFormatProps;
-    nbFormatProps.format == VK_FORMAT_UNDEFINED;
-    CreateVkImage(vkContext, &image, nbFormatProps, imageSize);
-    EXPECT_TRUE(nbFormatProps.format == VK_FORMAT_UNDEFINED);
+HWTEST_F(RSSurfaceFrameOhosVulkanTest, CreateVkImage001, TestSize.Level1) {
+  auto vkContext = RsVulkanContext::GetSingleton();
+  VkImage image = VK_NULL_HANDLE;
+  VkExtent3D imageSize;
+  VkNativeBufferFormatPropertiesOHOS nbFormatProps;
+  nbFormatProps.format == VK_FORMAT_UNDEFINED;
+  CreateVkImage(vkContext, &image, nbFormatProps, imageSize);
+  EXPECT_TRUE(nbFormatProps.format == VK_FORMAT_UNDEFINED);
 }
 
 /**
@@ -115,11 +117,10 @@ HWTEST_F(RSSurfaceFrameOhosVulkanTest, CreateVkImage001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9VVLE
  */
-HWTEST_F(RSSurfaceFrameOhosVulkanTest, GetYcbcrInfo001, TestSize.Level1)
-{
-    VkNativeBufferFormatPropertiesOHOS nbFormatProps;
-    auto ret = GetYcbcrInfo(nbFormatProps);
-    EXPECT_TRUE(ret.fForceExplicitReconstruction == VK_FALSE);
+HWTEST_F(RSSurfaceFrameOhosVulkanTest, GetYcbcrInfo001, TestSize.Level1) {
+  VkNativeBufferFormatPropertiesOHOS nbFormatProps;
+  auto ret = GetYcbcrInfo(nbFormatProps);
+  EXPECT_TRUE(ret.fForceExplicitReconstruction == VK_FALSE);
 }
 
 } // namespace Rosen

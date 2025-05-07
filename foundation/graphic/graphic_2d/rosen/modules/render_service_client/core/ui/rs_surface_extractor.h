@@ -28,9 +28,11 @@ namespace Rosen {
 class RSC_EXPORT RSSurfaceExtractor {
 public:
 #ifdef NEW_RENDER_CONTEXT
-    static std::shared_ptr<RSRenderSurface> ExtractRSSurface(std::shared_ptr<RSSurfaceNode> node);
+  static std::shared_ptr<RSRenderSurface>
+  ExtractRSSurface(std::shared_ptr<RSSurfaceNode> node);
 #else
-    static std::shared_ptr<RSSurface> ExtractRSSurface(std::shared_ptr<RSSurfaceNode> node);
+  static std::shared_ptr<RSSurface>
+  ExtractRSSurface(std::shared_ptr<RSSurfaceNode> node);
 #endif
 };
 } // namespace Rosen

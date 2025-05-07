@@ -16,59 +16,63 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_LINEAR_SPLIT_LINEAR_SPLIT_LAYOUT_PROPERTY_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_LINEAR_SPLIT_LINEAR_SPLIT_LAYOUT_PROPERTY_H
 
-#include "linear_split_model.h"
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/layout/layout_property.h"
+#include "linear_split_model.h"
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT LinearSplitLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(LinearSplitLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(LinearSplitLayoutProperty, LayoutProperty);
 
 public:
-    LinearSplitLayoutProperty() = default;
+  LinearSplitLayoutProperty() = default;
 
-    ~LinearSplitLayoutProperty() override = default;
+  ~LinearSplitLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<LinearSplitLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propResizable_ = CloneResizable();
-        value->propDivider_ = CloneDivider();
-        return value;
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<LinearSplitLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propResizable_ = CloneResizable();
+    value->propDivider_ = CloneDivider();
+    return value;
+  }
+
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetResizable();
+    ResetDivider();
+  }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    LayoutProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
-
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetResizable();
-        ResetDivider();
+    json->PutExtAttr("resizeable",
+                     propResizable_.value_or(false) ? "true" : "false", filter);
+    if (propDivider_.has_value()) {
+      auto divider = JsonUtil::Create(true);
+      divider->Put("startMargin",
+                   propDivider_.value().startMargin.ToString().c_str());
+      divider->Put("endMargin",
+                   propDivider_.value().endMargin.ToString().c_str());
+      json->PutExtAttr("divider", divider, filter);
+    } else {
+      auto divider = JsonUtil::Create(true);
+      json->PutExtAttr("divider", divider, filter);
     }
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        LayoutProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        json->PutExtAttr("resizeable", propResizable_.value_or(false) ? "true" : "false", filter);
-        if (propDivider_.has_value()) {
-            auto divider = JsonUtil::Create(true);
-            divider->Put("startMargin", propDivider_.value().startMargin.ToString().c_str());
-            divider->Put("endMargin", propDivider_.value().endMargin.ToString().c_str());
-            json->PutExtAttr("divider", divider, filter);
-        } else {
-            auto divider = JsonUtil::Create(true);
-            json->PutExtAttr("divider", divider, filter);
-        }
-    }
-
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Resizable, bool, PROPERTY_UPDATE_NORMAL);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Divider, ItemDivider, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Resizable, bool,
+                                         PROPERTY_UPDATE_NORMAL);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Divider, ItemDivider,
+                                         PROPERTY_UPDATE_MEASURE);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(LinearSplitLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(LinearSplitLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 

@@ -35,46 +35,61 @@ class Image;
 namespace OHOS::Ace::NG {
 using RSImage = Rosen::Drawing::Image;
 class SkiaDecorationPainter : public virtual AceType {
-    DECLARE_ACE_TYPE(SkiaDecorationPainter, AceType);
+  DECLARE_ACE_TYPE(SkiaDecorationPainter, AceType);
 
 public:
-    SkiaDecorationPainter() = default;
-    ~SkiaDecorationPainter() override = default;
-    static float ConvertRadiusToSigma(float radius)
-    {
-        constexpr float BlurSigmaScale = 0.57735f;
-        return radius > 0.0f ? BlurSigmaScale * radius + SK_ScalarHalf : 0.0f;
-    }
+  SkiaDecorationPainter() = default;
+  ~SkiaDecorationPainter() override = default;
+  static float ConvertRadiusToSigma(float radius) {
+    constexpr float BlurSigmaScale = 0.57735f;
+    return radius > 0.0f ? BlurSigmaScale * radius + SK_ScalarHalf : 0.0f;
+  }
 
-    static sk_sp<SkShader> CreateGradientShader(const NG::Gradient& gradient, const SizeF& size);
-    static SkPath SkiaCreateSkPath(const RefPtr<BasicShape>& basicShape, const SizeF& size);
-    static void SkiaCreateInset(
-        const RefPtr<BasicShape>& basicShape, const SizeF& size, const OffsetF& position, SkPath& skPath);
-    static void SkiaCreateCircle(
-        const RefPtr<BasicShape>& basicShape, const SizeF& size, const OffsetF& position, SkPath& skPath);
-    static void SkiaCreateEllipse(
-        const RefPtr<BasicShape>& basicShape, const SizeF& size, const OffsetF& position, SkPath& skPath);
-    static void SkiaCreatePolygon(
-        const RefPtr<BasicShape>& basicShape, const SizeF& size, const OffsetF& position, SkPath& skPath);
-    static void SkiaCreatePath(
-        const RefPtr<BasicShape>& basicShape, const SizeF& size, const OffsetF& position, SkPath& skPath);
-    static void SkiaCreateRect(
-        const RefPtr<BasicShape>& basicShape, const SizeF& size, const OffsetF& position, SkPath& skPath);
-    static float SkiaDimensionToPx(const Dimension& value, const SizeF& size, LengthMode type);
-    static float SkiaGetFloatRadiusValue(
-        const Dimension& src, const Dimension& dest, const SizeF& size, LengthMode type);
+  static sk_sp<SkShader> CreateGradientShader(const NG::Gradient &gradient,
+                                              const SizeF &size);
+  static SkPath SkiaCreateSkPath(const RefPtr<BasicShape> &basicShape,
+                                 const SizeF &size);
+  static void SkiaCreateInset(const RefPtr<BasicShape> &basicShape,
+                              const SizeF &size, const OffsetF &position,
+                              SkPath &skPath);
+  static void SkiaCreateCircle(const RefPtr<BasicShape> &basicShape,
+                               const SizeF &size, const OffsetF &position,
+                               SkPath &skPath);
+  static void SkiaCreateEllipse(const RefPtr<BasicShape> &basicShape,
+                                const SizeF &size, const OffsetF &position,
+                                SkPath &skPath);
+  static void SkiaCreatePolygon(const RefPtr<BasicShape> &basicShape,
+                                const SizeF &size, const OffsetF &position,
+                                SkPath &skPath);
+  static void SkiaCreatePath(const RefPtr<BasicShape> &basicShape,
+                             const SizeF &size, const OffsetF &position,
+                             SkPath &skPath);
+  static void SkiaCreateRect(const RefPtr<BasicShape> &basicShape,
+                             const SizeF &size, const OffsetF &position,
+                             SkPath &skPath);
+  static float SkiaDimensionToPx(const Dimension &value, const SizeF &size,
+                                 LengthMode type);
+  static float SkiaGetFloatRadiusValue(const Dimension &src,
+                                       const Dimension &dest, const SizeF &size,
+                                       LengthMode type);
 
-    static void PaintGrayScale(const SkRRect& rRect, SkCanvas* canvas, float grayscale);
-    static void PaintBrightness(const SkRRect& rRect, SkCanvas* canvas, float brightness);
-    static void PaintContrast(const SkRRect& rRect, SkCanvas* canvas, float contrast);
-    static void PaintColorBlend(
-        const SkRRect& rRect, SkCanvas* canvas, const Color& colorBlend);
-    static void PaintSaturate(const SkRRect& rRect, SkCanvas* canvas, float saturate);
-    static void PaintSepia(const SkRRect& rRect, SkCanvas* canvas, float sepia);
-    static void PaintInvert(const SkRRect& rRect, SkCanvas* canvas, float invert);
-    static void PaintHueRotate(const SkRRect& rRect, SkCanvas* canvas, float hueRotate);
-    static SkPaint CreateMaskSkPaint(const RefPtr<BasicShape>& basicShape);
-    static RSImage CreateBorderImageGradient(const NG::Gradient& gradients, const SizeF& paintSize);
+  static void PaintGrayScale(const SkRRect &rRect, SkCanvas *canvas,
+                             float grayscale);
+  static void PaintBrightness(const SkRRect &rRect, SkCanvas *canvas,
+                              float brightness);
+  static void PaintContrast(const SkRRect &rRect, SkCanvas *canvas,
+                            float contrast);
+  static void PaintColorBlend(const SkRRect &rRect, SkCanvas *canvas,
+                              const Color &colorBlend);
+  static void PaintSaturate(const SkRRect &rRect, SkCanvas *canvas,
+                            float saturate);
+  static void PaintSepia(const SkRRect &rRect, SkCanvas *canvas, float sepia);
+  static void PaintInvert(const SkRRect &rRect, SkCanvas *canvas, float invert);
+  static void PaintHueRotate(const SkRRect &rRect, SkCanvas *canvas,
+                             float hueRotate);
+  static SkPaint CreateMaskSkPaint(const RefPtr<BasicShape> &basicShape);
+  static RSImage CreateBorderImageGradient(const NG::Gradient &gradients,
+                                           const SizeF &paintSize);
 };
 } // namespace OHOS::Ace::NG
 

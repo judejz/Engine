@@ -18,46 +18,46 @@
 namespace OHOS::Ace::NG {
 
 RefPtr<CounterNode> CounterNode::GetOrCreateCounterNode(
-    const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
-{
-    auto counterNode = ElementRegister::GetInstance()->GetSpecificItemById<CounterNode>(nodeId);
-    if (counterNode) {
-        if (counterNode->GetTag() == tag) {
-            return counterNode;
-        }
-        ElementRegister::GetInstance()->RemoveItemSilently(nodeId);
-        auto parent = counterNode->GetParent();
-        if (parent) {
-            parent->RemoveChild(counterNode);
-        }
+    const std::string &tag, int32_t nodeId,
+    const std::function<RefPtr<Pattern>(void)> &patternCreator) {
+  auto counterNode =
+      ElementRegister::GetInstance()->GetSpecificItemById<CounterNode>(nodeId);
+  if (counterNode) {
+    if (counterNode->GetTag() == tag) {
+      return counterNode;
     }
+    ElementRegister::GetInstance()->RemoveItemSilently(nodeId);
+    auto parent = counterNode->GetParent();
+    if (parent) {
+      parent->RemoveChild(counterNode);
+    }
+  }
 
-    auto pattern = patternCreator ? patternCreator() : AceType::MakeRefPtr<Pattern>();
-    counterNode = AceType::MakeRefPtr<CounterNode>(tag, nodeId, pattern, false);
-    counterNode->InitializePatternAndContext();
-    ElementRegister::GetInstance()->AddUINode(counterNode);
-    return counterNode;
+  auto pattern =
+      patternCreator ? patternCreator() : AceType::MakeRefPtr<Pattern>();
+  counterNode = AceType::MakeRefPtr<CounterNode>(tag, nodeId, pattern, false);
+  counterNode->InitializePatternAndContext();
+  ElementRegister::GetInstance()->AddUINode(counterNode);
+  return counterNode;
 }
 
-void CounterNode::AddChildToGroup(const RefPtr<UINode>& child, int32_t slot)
-{
-    int32_t contentId = GetPattern<CounterPattern>()->GetContentId();
-    auto contentNode = GetChildAtIndex(GetChildIndexById(contentId));
-    CHECK_NULL_VOID(contentNode);
-    child->MountToParent(contentNode);
+void CounterNode::AddChildToGroup(const RefPtr<UINode> &child, int32_t slot) {
+  int32_t contentId = GetPattern<CounterPattern>()->GetContentId();
+  auto contentNode = GetChildAtIndex(GetChildIndexById(contentId));
+  CHECK_NULL_VOID(contentNode);
+  child->MountToParent(contentNode);
 }
 
-void CounterNode::DeleteChildFromGroup(int32_t slot)
-{
-    auto pattern = GetPattern<CounterPattern>();
-    CHECK_NULL_VOID(pattern);
-    if (!pattern->HasContentNode()) {
-        return;
-    }
-    int32_t contentId = pattern->GetContentId();
-    const auto contentNode = GetChildAtIndex(GetChildIndexById(contentId));
-    CHECK_NULL_VOID(contentNode);
-    contentNode->RemoveChild(contentNode->GetFirstChild());
+void CounterNode::DeleteChildFromGroup(int32_t slot) {
+  auto pattern = GetPattern<CounterPattern>();
+  CHECK_NULL_VOID(pattern);
+  if (!pattern->HasContentNode()) {
+    return;
+  }
+  int32_t contentId = pattern->GetContentId();
+  const auto contentNode = GetChildAtIndex(GetChildIndexById(contentId));
+  CHECK_NULL_VOID(contentNode);
+  contentNode->RemoveChild(contentNode->GetFirstChild());
 }
 
 } // namespace OHOS::Ace::NG

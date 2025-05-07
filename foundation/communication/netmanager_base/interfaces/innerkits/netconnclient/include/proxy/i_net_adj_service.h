@@ -18,23 +18,27 @@
 #include <list>
 
 #include "conn_ipc_interface_code.h"
-#include "iremote_broker.h"
 #include "i_net_adj_callback.h"
+#include "iremote_broker.h"
 #include "net_adj_iface_info.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
 class INetAdjService : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetManagerStandard.INetAdjService");
+  DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetManagerStandard.INetAdjService");
 
 public:
-    virtual int32_t SystemReady() = 0;
-    virtual int32_t AddNetAdjIface(const sptr<NetAdjIfaceInfo> &adjIface) = 0;
-    virtual int32_t RemoveNetAdjIface(const std::string &ifaceName) = 0;
-    virtual int32_t RegisterAdjIfaceCallback(const sptr<INetAdjCallback> &callback) = 0;
-    virtual int32_t UnregisterAdjIfaceCallback(const sptr<INetAdjCallback> &callback) = 0;
-    virtual int32_t UpdateNetAdjInfo(const std::string &iface, const sptr<NetAdjIfaceInfo> &adjIfaceINfo) = 0;
+  virtual int32_t SystemReady() = 0;
+  virtual int32_t AddNetAdjIface(const sptr<NetAdjIfaceInfo> &adjIface) = 0;
+  virtual int32_t RemoveNetAdjIface(const std::string &ifaceName) = 0;
+  virtual int32_t
+  RegisterAdjIfaceCallback(const sptr<INetAdjCallback> &callback) = 0;
+  virtual int32_t
+  UnregisterAdjIfaceCallback(const sptr<INetAdjCallback> &callback) = 0;
+  virtual int32_t
+  UpdateNetAdjInfo(const std::string &iface,
+                   const sptr<NetAdjIfaceInfo> &adjIfaceINfo) = 0;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

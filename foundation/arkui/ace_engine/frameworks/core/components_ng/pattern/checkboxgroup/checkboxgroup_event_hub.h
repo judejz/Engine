@@ -26,73 +26,64 @@
 
 namespace OHOS::Ace::NG {
 
-using GroupChangeEvent = std::function<void(const BaseEventInfo* info)>;
+using GroupChangeEvent = std::function<void(const BaseEventInfo *info)>;
 
 class CheckBoxGroupEventHub : public EventHub {
-    DECLARE_ACE_TYPE(CheckBoxGroupEventHub, EventHub)
+  DECLARE_ACE_TYPE(CheckBoxGroupEventHub, EventHub)
 
 public:
-    CheckBoxGroupEventHub() = default;
-    ~CheckBoxGroupEventHub() override = default;
+  CheckBoxGroupEventHub() = default;
+  ~CheckBoxGroupEventHub() override = default;
 
-    void SetOnChange(GroupChangeEvent&& changeEvent)
-    {
-        changeEvent_ = std::move(changeEvent);
+  void SetOnChange(GroupChangeEvent &&changeEvent) {
+    changeEvent_ = std::move(changeEvent);
+  }
+
+  void UpdateChangeEvent(const BaseEventInfo *info) const {
+    if (selectAllChangeEvent_) {
+      selectAllChangeEvent_(info);
     }
-
-    void UpdateChangeEvent(const BaseEventInfo* info) const
-    {
-        if (selectAllChangeEvent_) {
-            selectAllChangeEvent_(info);
+    if (changeEvent_) {
+      changeEvent_(info);
+    }
+    auto groupRet = TypeInfoHelper::DynamicCast<CheckboxGroupResult>(info);
+    if (!groupRet) {
+      return;
+    }
+    if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
+      Recorder::EventParamsBuilder builder;
+      auto host = GetFrameNode();
+      if (host) {
+        auto id = host->GetInspectorIdValue("");
+        builder.SetId(id)
+            .SetType(host->GetHostTag())
+            .SetDescription(host->GetAutoEventParamValue(""));
+        if (!id.empty()) {
+          Recorder::NodeDataCache::Get().PutMultiple(host, id, groupname_,
+                                                     groupRet->GetNameList());
         }
-        if (changeEvent_) {
-            changeEvent_(info);
-        }
-        auto groupRet = TypeInfoHelper::DynamicCast<CheckboxGroupResult>(info);
-        if (!groupRet) {
-            return;
-        }
-        if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
-            Recorder::EventParamsBuilder builder;
-            auto host = GetFrameNode();
-            if (host) {
-                auto id = host->GetInspectorIdValue("");
-                builder.SetId(id).SetType(host->GetHostTag()).SetDescription(host->GetAutoEventParamValue(""));
-                if (!id.empty()) {
-                    Recorder::NodeDataCache::Get().PutMultiple(host, id, groupname_, groupRet->GetNameList());
-                }
-            }
-            builder.SetTextArray(groupRet->GetNameList()).SetText(groupname_);
-            Recorder::EventRecorder::Get().OnChange(std::move(builder));
-        }
+      }
+      builder.SetTextArray(groupRet->GetNameList()).SetText(groupname_);
+      Recorder::EventRecorder::Get().OnChange(std::move(builder));
     }
+  }
 
-    const std::string& GetGroupName()
-    {
-        return groupname_;
-    }
+  const std::string &GetGroupName() { return groupname_; }
 
-    void SetGroupName(const std::string& groupname)
-    {
-        groupname_ = groupname;
-    }
+  void SetGroupName(const std::string &groupname) { groupname_ = groupname; }
 
-    void SetChangeEvent(GroupChangeEvent&& changeEvent)
-    {
-        selectAllChangeEvent_ = std::move(changeEvent);
-    }
+  void SetChangeEvent(GroupChangeEvent &&changeEvent) {
+    selectAllChangeEvent_ = std::move(changeEvent);
+  }
 
-    bool HasChangeEvent()
-    {
-        return selectAllChangeEvent_ != nullptr;
-    }
+  bool HasChangeEvent() { return selectAllChangeEvent_ != nullptr; }
 
 private:
-    GroupChangeEvent changeEvent_;
-    std::string groupname_;
-    GroupChangeEvent selectAllChangeEvent_;
+  GroupChangeEvent changeEvent_;
+  std::string groupname_;
+  GroupChangeEvent selectAllChangeEvent_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(CheckBoxGroupEventHub);
+  ACE_DISALLOW_COPY_AND_MOVE(CheckBoxGroupEventHub);
 };
 
 } // namespace OHOS::Ace::NG

@@ -21,15 +21,14 @@ namespace OHOS::Ace {
 
 using namespace Framework;
 
-void SvgFeMergeDeclaration::InitSpecialized()
-{
-    AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_FE_MERGE_ATTR);
+void SvgFeMergeDeclaration::InitSpecialized() {
+  AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_FE_MERGE_ATTR);
 }
 
-void SvgFeMergeDeclaration::InitializeStyle()
-{
-    // self attribute must be initialized first. Otherwise, may be initialized as a base attribute.
-    MaybeResetAttribute<SvgFeOffsetAttribute>(AttributeTag::SPECIALIZED_ATTR);
+void SvgFeMergeDeclaration::InitializeStyle() {
+  // self attribute must be initialized first. Otherwise, may be initialized as
+  // a base attribute.
+  MaybeResetAttribute<SvgFeOffsetAttribute>(AttributeTag::SPECIALIZED_ATTR);
 }
 
 } // namespace OHOS::Ace

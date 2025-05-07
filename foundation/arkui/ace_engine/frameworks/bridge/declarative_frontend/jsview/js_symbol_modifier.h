@@ -20,12 +20,12 @@
 namespace OHOS::Ace::Framework {
 
 class JSSymbolGlyphModifier : public SymbolModifier {
-    DECLARE_ACE_TYPE(JSSymbolGlyphModifier, SymbolModifier);
+  DECLARE_ACE_TYPE(JSSymbolGlyphModifier, SymbolModifier);
 
 public:
-    JSSymbolGlyphModifier() = default;
-    ~JSSymbolGlyphModifier() = default;
-    JSRef<JSVal> symbol_;
+  JSSymbolGlyphModifier() = default;
+  ~JSSymbolGlyphModifier() = default;
+  JSRef<JSVal> symbol_;
 };
 
 } // namespace OHOS::Ace::Framework

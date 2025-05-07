@@ -22,36 +22,42 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-GetIfaceRxBytesContext::GetIfaceRxBytesContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+GetIfaceRxBytesContext::GetIfaceRxBytesContext(napi_env env,
+                                               EventManager *manager)
+    : BaseContext(env, manager) {}
 
-void GetIfaceRxBytesContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(params, paramsCount)) {
-        SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
-        SetNeedThrowException(true);
-        return;
-    }
+void GetIfaceRxBytesContext::ParseParams(napi_value *params,
+                                         size_t paramsCount) {
+  if (!CheckParamsType(params, paramsCount)) {
+    SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
+    SetNeedThrowException(true);
+    return;
+  }
 
-    interfaceName_ = NapiUtils::GetStringFromValueUtf8(GetEnv(), params[ARG_INDEX_0]);
+  interfaceName_ =
+      NapiUtils::GetStringFromValueUtf8(GetEnv(), params[ARG_INDEX_0]);
 
-    if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
-        SetParseOK(SetCallback(params[ARG_INDEX_1]) == napi_ok);
-        return;
-    }
-    SetParseOK(true);
+  if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
+    SetParseOK(SetCallback(params[ARG_INDEX_1]) == napi_ok);
+    return;
+  }
+  SetParseOK(true);
 }
 
-bool GetIfaceRxBytesContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_JUST_OPTIONS) {
-        return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_string;
-    }
+bool GetIfaceRxBytesContext::CheckParamsType(napi_value *params,
+                                             size_t paramsCount) {
+  if (paramsCount == PARAM_JUST_OPTIONS) {
+    return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) ==
+           napi_string;
+  }
 
-    if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
-        return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_function &&
-               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_string;
-    }
-    return false;
+  if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
+    return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) ==
+               napi_function &&
+           NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) ==
+               napi_string;
+  }
+  return false;
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -12,12 +12,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #include "icu_data.h"
 
 #include "ucmndata.h"
-#include "unicode/utypes.h"
 #include "unicode/udata.h"
+#include "unicode/utypes.h"
 
 #include <mutex>
 
@@ -26,18 +26,17 @@ extern "C" const DataHeader U_DATA_API U_ICUDATA_ENTRY_POINT;
 namespace {
 static int status = 0;
 std::mutex dataMutex;
-}
+} // namespace
 
 /**
  * set icu data files to hwDirectory
  */
-void InitIcuData()
-{
-    std::lock_guard<std::mutex> lock(dataMutex);
-    if (status != 0) {
-        return;
-    }
-    UErrorCode err;
-    udata_setCommonDataAfterClean(&U_ICUDATA_ENTRY_POINT, &err);
-    status = 1;
+void InitIcuData() {
+  std::lock_guard<std::mutex> lock(dataMutex);
+  if (status != 0) {
+    return;
+  }
+  UErrorCode err;
+  udata_setCommonDataAfterClean(&U_ICUDATA_ENTRY_POINT, &err);
+  status = 1;
 }

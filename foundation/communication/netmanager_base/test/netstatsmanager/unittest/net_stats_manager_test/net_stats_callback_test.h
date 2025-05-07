@@ -16,8 +16,8 @@
 #ifndef NET_STATS_CALLBACK_TEST_H
 #define NET_STATS_CALLBACK_TEST_H
 
-#include <mutex>
 #include <condition_variable>
+#include <mutex>
 
 #include "net_stats_callback_stub.h"
 #include "net_stats_constants.h"
@@ -26,27 +26,21 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetStatsCallbackTest : public NetStatsCallbackStub {
 public:
-    NetStatsCallbackTest();
-    ~NetStatsCallbackTest() override;
-    int32_t NetIfaceStatsChanged(const std::string &iface) override;
-    int32_t NetUidStatsChanged(const std::string &iface, uint32_t uid) override;
-    void WaitFor(int32_t timeoutSecond);
+  NetStatsCallbackTest();
+  ~NetStatsCallbackTest() override;
+  int32_t NetIfaceStatsChanged(const std::string &iface) override;
+  int32_t NetUidStatsChanged(const std::string &iface, uint32_t uid) override;
+  void WaitFor(int32_t timeoutSecond);
 
-    std::string GetIface() const
-    {
-        return iface_;
-    }
-    uint32_t GetUid() const
-    {
-        return uid_;
-    }
+  std::string GetIface() const { return iface_; }
+  uint32_t GetUid() const { return uid_; }
 
 private:
-    void NotifyAll();
-    std::string iface_ = "eth0";
-    uint32_t uid_ = 0;
-    std::mutex callbackMutex_;
-    std::condition_variable cv_;
+  void NotifyAll();
+  std::string iface_ = "eth0";
+  uint32_t uid_ = 0;
+  std::mutex callbackMutex_;
+  std::condition_variable cv_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

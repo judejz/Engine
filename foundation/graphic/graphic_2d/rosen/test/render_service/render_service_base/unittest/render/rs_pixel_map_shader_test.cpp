@@ -13,12 +13,12 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "draw/surface.h"
+#include "pixel_map.h"
 #include "recording/cmd_list_helper.h"
 #include "recording/draw_cmd_list.h"
 #include "render/rs_pixel_map_shader.h"
-#include "pixel_map.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -26,10 +26,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSPixelMapShaderTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSPixelMapShaderTest::SetUpTestCase() {}
@@ -37,37 +37,37 @@ void RSPixelMapShaderTest::TearDownTestCase() {}
 void RSPixelMapShaderTest::SetUp() {}
 void RSPixelMapShaderTest::TearDown() {}
 
-static std::shared_ptr<Media::PixelMap> CreatePixelMap(int width, int height)
-{
-    Media::InitializationOptions opts;
-    opts.size.width = width;
-    opts.size.height = height;
-    auto pixelmap = Media::PixelMap::Create(opts);
-    if (pixelmap == nullptr) {
-        return nullptr;
-    }
-    auto address = const_cast<uint32_t*>(pixelmap->GetPixel32(0, 0));
-    if (address == nullptr) {
-        return nullptr;
-    }
-    Drawing::ImageInfo info =
-        Drawing::ImageInfo(pixelmap->GetWidth(), pixelmap->GetHeight(),
-        Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL);
-    auto surface = Drawing::Surface::MakeRasterDirect(info, address, pixelmap->GetRowBytes());
-    if (surface == nullptr) {
-        return nullptr;
-    }
-    auto canvas = surface->GetCanvas();
-    if (canvas == nullptr) {
-        return nullptr;
-    }
-    canvas->Clear(Drawing::Color::COLOR_YELLOW);
-    Drawing::Brush brush;
-    brush.SetColor(Drawing::Color::COLOR_RED);
-    canvas->AttachBrush(brush);
-    canvas->DrawRect(Drawing::Rect(0, 0, width, height));
-    canvas->DetachBrush();
-    return pixelmap;
+static std::shared_ptr<Media::PixelMap> CreatePixelMap(int width, int height) {
+  Media::InitializationOptions opts;
+  opts.size.width = width;
+  opts.size.height = height;
+  auto pixelmap = Media::PixelMap::Create(opts);
+  if (pixelmap == nullptr) {
+    return nullptr;
+  }
+  auto address = const_cast<uint32_t *>(pixelmap->GetPixel32(0, 0));
+  if (address == nullptr) {
+    return nullptr;
+  }
+  Drawing::ImageInfo info = Drawing::ImageInfo(
+      pixelmap->GetWidth(), pixelmap->GetHeight(), Drawing::COLORTYPE_RGBA_8888,
+      Drawing::ALPHATYPE_PREMUL);
+  auto surface = Drawing::Surface::MakeRasterDirect(info, address,
+                                                    pixelmap->GetRowBytes());
+  if (surface == nullptr) {
+    return nullptr;
+  }
+  auto canvas = surface->GetCanvas();
+  if (canvas == nullptr) {
+    return nullptr;
+  }
+  canvas->Clear(Drawing::Color::COLOR_YELLOW);
+  Drawing::Brush brush;
+  brush.SetColor(Drawing::Color::COLOR_RED);
+  canvas->AttachBrush(brush);
+  canvas->DrawRect(Drawing::Rect(0, 0, width, height));
+  canvas->DetachBrush();
+  return pixelmap;
 }
 
 /**
@@ -75,11 +75,10 @@ static std::shared_ptr<Media::PixelMap> CreatePixelMap(int width, int height)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSPixelMapShaderTest, CreateRSPixelMapShaderTest001, TestSize.Level1)
-{
-    RSPixelMapShader* rsPixelMapShader = new RSPixelMapShader();
-    ASSERT_NE(rsPixelMapShader, nullptr);
-    delete rsPixelMapShader;
+HWTEST_F(RSPixelMapShaderTest, CreateRSPixelMapShaderTest001, TestSize.Level1) {
+  RSPixelMapShader *rsPixelMapShader = new RSPixelMapShader();
+  ASSERT_NE(rsPixelMapShader, nullptr);
+  delete rsPixelMapShader;
 }
 
 /**
@@ -87,15 +86,15 @@ HWTEST_F(RSPixelMapShaderTest, CreateRSPixelMapShaderTest001, TestSize.Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSPixelMapShaderTest, CreateRSPixelMapShaderTest002, TestSize.Level1)
-{
-    int width = 200;
-    int height = 300;
-    std::shared_ptr<Media::PixelMap> pixelMap = CreatePixelMap(width, height);
-    RSPixelMapShader* rsPixelMapShader = new RSPixelMapShader(pixelMap, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
-    ASSERT_NE(rsPixelMapShader, nullptr);
-    delete rsPixelMapShader;
+HWTEST_F(RSPixelMapShaderTest, CreateRSPixelMapShaderTest002, TestSize.Level1) {
+  int width = 200;
+  int height = 300;
+  std::shared_ptr<Media::PixelMap> pixelMap = CreatePixelMap(width, height);
+  RSPixelMapShader *rsPixelMapShader = new RSPixelMapShader(
+      pixelMap, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP,
+      Drawing::SamplingOptions(), Drawing::Matrix());
+  ASSERT_NE(rsPixelMapShader, nullptr);
+  delete rsPixelMapShader;
 }
 
 /**
@@ -103,12 +102,12 @@ HWTEST_F(RSPixelMapShaderTest, CreateRSPixelMapShaderTest002, TestSize.Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSPixelMapShaderTest, CreateRSPixelMapShaderTest003, TestSize.Level1)
-{
-    RSPixelMapShader* rsPixelMapShader = new RSPixelMapShader(nullptr, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
-    ASSERT_NE(rsPixelMapShader, nullptr);
-    delete rsPixelMapShader;
+HWTEST_F(RSPixelMapShaderTest, CreateRSPixelMapShaderTest003, TestSize.Level1) {
+  RSPixelMapShader *rsPixelMapShader = new RSPixelMapShader(
+      nullptr, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP,
+      Drawing::SamplingOptions(), Drawing::Matrix());
+  ASSERT_NE(rsPixelMapShader, nullptr);
+  delete rsPixelMapShader;
 }
 
 /**
@@ -116,28 +115,29 @@ HWTEST_F(RSPixelMapShaderTest, CreateRSPixelMapShaderTest003, TestSize.Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSPixelMapShaderTest, MarshallingTest, TestSize.Level1)
-{
-    Parcel parcel;
-    RSPixelMapShader* rsPixelMapShader1 = new RSPixelMapShader();
-    ASSERT_NE(rsPixelMapShader1, nullptr);
-    ASSERT_EQ(rsPixelMapShader1->Marshalling(parcel), true);
-    delete rsPixelMapShader1;
+HWTEST_F(RSPixelMapShaderTest, MarshallingTest, TestSize.Level1) {
+  Parcel parcel;
+  RSPixelMapShader *rsPixelMapShader1 = new RSPixelMapShader();
+  ASSERT_NE(rsPixelMapShader1, nullptr);
+  ASSERT_EQ(rsPixelMapShader1->Marshalling(parcel), true);
+  delete rsPixelMapShader1;
 
-    int width = 200;
-    int height = 300;
-    std::shared_ptr<Media::PixelMap> pixelMap = CreatePixelMap(width, height);
-    RSPixelMapShader* rsPixelMapShader2 = new RSPixelMapShader(pixelMap, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
-    ASSERT_NE(rsPixelMapShader2, nullptr);
-    ASSERT_EQ(rsPixelMapShader2->Marshalling(parcel), true);
-    delete rsPixelMapShader2;
+  int width = 200;
+  int height = 300;
+  std::shared_ptr<Media::PixelMap> pixelMap = CreatePixelMap(width, height);
+  RSPixelMapShader *rsPixelMapShader2 = new RSPixelMapShader(
+      pixelMap, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP,
+      Drawing::SamplingOptions(), Drawing::Matrix());
+  ASSERT_NE(rsPixelMapShader2, nullptr);
+  ASSERT_EQ(rsPixelMapShader2->Marshalling(parcel), true);
+  delete rsPixelMapShader2;
 
-    RSPixelMapShader* rsPixelMapShader3 = new RSPixelMapShader(nullptr, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
-    ASSERT_NE(rsPixelMapShader3, nullptr);
-    ASSERT_EQ(rsPixelMapShader3->Marshalling(parcel), true);
-    delete rsPixelMapShader3;
+  RSPixelMapShader *rsPixelMapShader3 = new RSPixelMapShader(
+      nullptr, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP,
+      Drawing::SamplingOptions(), Drawing::Matrix());
+  ASSERT_NE(rsPixelMapShader3, nullptr);
+  ASSERT_EQ(rsPixelMapShader3->Marshalling(parcel), true);
+  delete rsPixelMapShader3;
 }
 
 /**
@@ -145,22 +145,22 @@ HWTEST_F(RSPixelMapShaderTest, MarshallingTest, TestSize.Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSPixelMapShaderTest, UnmarshallingTest, TestSize.Level1)
-{
-    Parcel parcel;
-    int width = 200;
-    int height = 300;
-    std::shared_ptr<Media::PixelMap> pixelMap = CreatePixelMap(width, height);
-    RSPixelMapShader* rsPixelMapShader1 = new RSPixelMapShader(pixelMap, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
-    ASSERT_NE(rsPixelMapShader1, nullptr);
-    ASSERT_EQ(rsPixelMapShader1->Marshalling(parcel), true);
-    delete rsPixelMapShader1;
+HWTEST_F(RSPixelMapShaderTest, UnmarshallingTest, TestSize.Level1) {
+  Parcel parcel;
+  int width = 200;
+  int height = 300;
+  std::shared_ptr<Media::PixelMap> pixelMap = CreatePixelMap(width, height);
+  RSPixelMapShader *rsPixelMapShader1 = new RSPixelMapShader(
+      pixelMap, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP,
+      Drawing::SamplingOptions(), Drawing::Matrix());
+  ASSERT_NE(rsPixelMapShader1, nullptr);
+  ASSERT_EQ(rsPixelMapShader1->Marshalling(parcel), true);
+  delete rsPixelMapShader1;
 
-    RSPixelMapShader* rsPixelMapShader2 = new RSPixelMapShader();
-    ASSERT_NE(rsPixelMapShader2, nullptr);
-    ASSERT_EQ(rsPixelMapShader2->Unmarshalling(parcel), true);
-    delete rsPixelMapShader2;
+  RSPixelMapShader *rsPixelMapShader2 = new RSPixelMapShader();
+  ASSERT_NE(rsPixelMapShader2, nullptr);
+  ASSERT_EQ(rsPixelMapShader2->Unmarshalling(parcel), true);
+  delete rsPixelMapShader2;
 }
 
 /**
@@ -168,32 +168,33 @@ HWTEST_F(RSPixelMapShaderTest, UnmarshallingTest, TestSize.Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSPixelMapShaderTest, GenerateBaseObjectTest, TestSize.Level1)
-{
-    RSPixelMapShader* rsPixelMapShader1 = new RSPixelMapShader();
-    ASSERT_NE(rsPixelMapShader1, nullptr);
-    void* base1 = rsPixelMapShader1->GenerateBaseObject();
-    ASSERT_EQ(base1, nullptr);
-    delete rsPixelMapShader1;
+HWTEST_F(RSPixelMapShaderTest, GenerateBaseObjectTest, TestSize.Level1) {
+  RSPixelMapShader *rsPixelMapShader1 = new RSPixelMapShader();
+  ASSERT_NE(rsPixelMapShader1, nullptr);
+  void *base1 = rsPixelMapShader1->GenerateBaseObject();
+  ASSERT_EQ(base1, nullptr);
+  delete rsPixelMapShader1;
 
-    int width = 200;
-    int height = 300;
-    std::shared_ptr<Media::PixelMap> pixelMap = CreatePixelMap(width, height);
-    RSPixelMapShader* rsPixelMapShader2 = new RSPixelMapShader(pixelMap, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
-    ASSERT_NE(rsPixelMapShader2, nullptr);
-    void* base2 = rsPixelMapShader2->GenerateBaseObject();
-    ASSERT_NE(base2, nullptr);
-    std::shared_ptr<Drawing::ShaderEffect> shaderEffect;
-    shaderEffect.reset(reinterpret_cast<Drawing::ShaderEffect*>(base2));
-    delete rsPixelMapShader2;
+  int width = 200;
+  int height = 300;
+  std::shared_ptr<Media::PixelMap> pixelMap = CreatePixelMap(width, height);
+  RSPixelMapShader *rsPixelMapShader2 = new RSPixelMapShader(
+      pixelMap, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP,
+      Drawing::SamplingOptions(), Drawing::Matrix());
+  ASSERT_NE(rsPixelMapShader2, nullptr);
+  void *base2 = rsPixelMapShader2->GenerateBaseObject();
+  ASSERT_NE(base2, nullptr);
+  std::shared_ptr<Drawing::ShaderEffect> shaderEffect;
+  shaderEffect.reset(reinterpret_cast<Drawing::ShaderEffect *>(base2));
+  delete rsPixelMapShader2;
 
-    RSPixelMapShader* rsPixelMapShader3 = new RSPixelMapShader(nullptr, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
-    ASSERT_NE(rsPixelMapShader3, nullptr);
-    void* base3 = rsPixelMapShader3->GenerateBaseObject();
-    ASSERT_EQ(base3, nullptr);
-    delete rsPixelMapShader3;
+  RSPixelMapShader *rsPixelMapShader3 = new RSPixelMapShader(
+      nullptr, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP,
+      Drawing::SamplingOptions(), Drawing::Matrix());
+  ASSERT_NE(rsPixelMapShader3, nullptr);
+  void *base3 = rsPixelMapShader3->GenerateBaseObject();
+  ASSERT_EQ(base3, nullptr);
+  delete rsPixelMapShader3;
 }
 
 /**
@@ -201,23 +202,26 @@ HWTEST_F(RSPixelMapShaderTest, GenerateBaseObjectTest, TestSize.Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSPixelMapShaderTest, ExtendShaderTest, TestSize.Level1)
-{
-    int width = 200;
-    int height = 300;
-    std::shared_ptr<Media::PixelMap> pixelMap = CreatePixelMap(width, height);
-    std::shared_ptr<RSPixelMapShader> rsPixelMapShader = std::make_shared<RSPixelMapShader>(
-        pixelMap, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
-    ASSERT_NE(rsPixelMapShader, nullptr);
-    std::shared_ptr<Drawing::ShaderEffect> effect = Drawing::ShaderEffect::CreateExtendShader(rsPixelMapShader);
-    ASSERT_NE(effect, nullptr);
-    ASSERT_EQ(effect->GetExtendObject(), rsPixelMapShader);
+HWTEST_F(RSPixelMapShaderTest, ExtendShaderTest, TestSize.Level1) {
+  int width = 200;
+  int height = 300;
+  std::shared_ptr<Media::PixelMap> pixelMap = CreatePixelMap(width, height);
+  std::shared_ptr<RSPixelMapShader> rsPixelMapShader =
+      std::make_shared<RSPixelMapShader>(
+          pixelMap, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP,
+          Drawing::SamplingOptions(), Drawing::Matrix());
+  ASSERT_NE(rsPixelMapShader, nullptr);
+  std::shared_ptr<Drawing::ShaderEffect> effect =
+      Drawing::ShaderEffect::CreateExtendShader(rsPixelMapShader);
+  ASSERT_NE(effect, nullptr);
+  ASSERT_EQ(effect->GetExtendObject(), rsPixelMapShader);
 
-    auto cmdList = Drawing::DrawCmdList::CreateFromData({ nullptr, 0 }, false);
-    Drawing::FlattenableHandle handle = Drawing::CmdListHelper::AddShaderEffectToCmdList(*cmdList, effect);
-    EXPECT_EQ(handle.size, 1);
-    std::shared_ptr<Drawing::ShaderEffect> effect_ =
-        Drawing::CmdListHelper::GetShaderEffectFromCmdList(*cmdList, handle);
-    ASSERT_NE(effect_, nullptr);
+  auto cmdList = Drawing::DrawCmdList::CreateFromData({nullptr, 0}, false);
+  Drawing::FlattenableHandle handle =
+      Drawing::CmdListHelper::AddShaderEffectToCmdList(*cmdList, effect);
+  EXPECT_EQ(handle.size, 1);
+  std::shared_ptr<Drawing::ShaderEffect> effect_ =
+      Drawing::CmdListHelper::GetShaderEffectFromCmdList(*cmdList, handle);
+  ASSERT_NE(effect_, nullptr);
 }
 } // namespace OHOS::Rosen

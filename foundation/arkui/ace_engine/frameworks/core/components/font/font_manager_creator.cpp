@@ -24,23 +24,22 @@
 
 namespace OHOS::Ace {
 
-RefPtr<FontManager> FontManager::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<FontManager> FontManager::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenFontManager>();
+    return AceType::MakeRefPtr<RosenFontManager>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
+  } else {
 #ifdef NG_BUILD
-        // TODO: adapt to flutter fontmanager for ng
-        return nullptr;
+    // TODO: adapt to flutter fontmanager for ng
+    return nullptr;
 #else
 
-        return nullptr;
+    return nullptr;
 #endif
-    }
+  }
 }
 
 } // namespace OHOS::Ace

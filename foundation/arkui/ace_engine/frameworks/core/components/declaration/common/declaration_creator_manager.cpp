@@ -57,62 +57,72 @@ namespace OHOS::Ace {
 DeclarationCreatorManager::DeclarationCreatorManager() = default;
 DeclarationCreatorManager::~DeclarationCreatorManager() = default;
 
-template<class T>
-RefPtr<Declaration> DeclarationCreator(const std::string& tag)
-{
-    return AceType::MakeRefPtr<T>();
+template <class T>
+RefPtr<Declaration> DeclarationCreator(const std::string &tag) {
+  return AceType::MakeRefPtr<T>();
 }
 
-const RefPtr<Declaration> DeclarationCreatorManager::CreateDeclaration(const std::string& tag)
-{
-    static const LinearMapNode<std::function<RefPtr<Declaration>(const std::string&)>> declarationCreators[] = {
-        { DOM_NODE_TAG_ANIMATE, DeclarationCreator<SvgAnimateDeclaration> },
-        { DOM_NODE_TAG_ANIMATE_MOTION, DeclarationCreator<SvgAnimateDeclaration> },
-        { DOM_NODE_TAG_ANIMATE_TRANSFORM, DeclarationCreator<SvgAnimateDeclaration> },
-        { DOM_NODE_TAG_BADGE, DeclarationCreator<BadgeDeclaration> },
-        { DOM_NODE_TAG_BUTTON, DeclarationCreator<ButtonDeclaration> },
-        { DOM_NODE_TAG_CANVAS, DeclarationCreator<CanvasDeclaration> },
-        { DOM_NODE_TAG_CIRCLE, DeclarationCreator<SvgCircleDeclaration> },
-        { DOM_NODE_TAG_CLOCK, DeclarationCreator<ClockDeclaration> },
-        { DOM_NODE_TAG_ELLIPSE, DeclarationCreator<SvgEllipseDeclaration> },
-        { DOM_NODE_TAG_FE_COLORMATRIX, DeclarationCreator<SvgFeColorMatrixDeclaration> },
-        { DOM_NODE_TAG_FE_COMPOSITE, DeclarationCreator<SvgFeCompositeDeclaration> },
-        { DOM_NODE_TAG_FE_GAUSSIANBLUR, DeclarationCreator<SvgFeGaussianBlurDeclaration> },
-        { DOM_NODE_TAG_FE_OFFSET, DeclarationCreator<SvgFeOffsetDeclaration> },
-        { DOM_NODE_TAG_FILTER, DeclarationCreator<SvgFilterDeclaration> },
-        { DOM_NODE_TAG_G, DeclarationCreator<SvgDeclaration> },
-        { DOM_NODE_TAG_LINEAR_GRADIENT, DeclarationCreator<SvgGradientDeclaration> },
-        { DOM_NODE_TAG_IMAGE_ANIMATOR, DeclarationCreator<ImageAnimatorDeclaration> },
-        { DOM_NODE_TAG_LABEL, DeclarationCreator<TextDeclaration> },
-        { DOM_NODE_TAG_LINE, DeclarationCreator<SvgLineDeclaration> },
-        { DOM_NODE_TAG_MASK, DeclarationCreator<SvgMaskDeclaration> },
-        { DOM_NODE_TAG_PATH, DeclarationCreator<SvgPathDeclaration> },
-        { DOM_NODE_TAG_PIECE, DeclarationCreator<PieceDeclaration> },
-        { DOM_NODE_TAG_POLYGON, DeclarationCreator<SvgPolygonDeclaration> },
-        { DOM_NODE_TAG_POLYLINE, DeclarationCreator<SvgPolygonDeclaration> },
-        { DOM_NODE_TAG_QRCODE, DeclarationCreator<QrcodeDeclaration> },
-        { DOM_NODE_TAG_RADIAL_GRADIENT, DeclarationCreator<SvgGradientDeclaration> },
-        { DOM_NODE_TAG_RECT, DeclarationCreator<SvgRectDeclaration> },
-        { DOM_NODE_TAG_RICH_TEXT, DeclarationCreator<RichTextDeclaration> },
-        { DOM_NODE_TAG_SPAN, DeclarationCreator<SpanDeclaration> },
-        { DOM_NODE_TAG_STOP, DeclarationCreator<SvgStopDeclaration> },
-        { DOM_NODE_TAG_SVG, DeclarationCreator<SvgDeclaration> },
-        { DOM_NODE_TAG_SVG_TEXT, DeclarationCreator<SvgTextDeclaration> },
-        { DOM_NODE_TAG_SWIPER, DeclarationCreator<SwiperDeclaration> },
-        { DOM_NODE_TAG_TEXT, DeclarationCreator<TextDeclaration> },
-        { DOM_NODE_TAG_TEXT_PATH, DeclarationCreator<SvgTextPathDeclaration> },
-        { DOM_NODE_TAG_TSPAN, DeclarationCreator<SvgTextDeclaration> },
-        { DOM_NODE_TAG_USE, DeclarationCreator<SvgDeclaration> },
-        { DOM_NODE_TAG_WEB, DeclarationCreator<WebDeclaration> },
-        { DOM_NODE_TAG_XCOMPONENT, DeclarationCreator<XComponentDeclaration> },
-    };
-    int64_t creatorIndex = BinarySearchFindIndex(declarationCreators, ArraySize(declarationCreators), tag.c_str());
-    RefPtr<Declaration> declaration = AceType::MakeRefPtr<Declaration>();
-    if (creatorIndex >= 0) {
-        declaration = declarationCreators[creatorIndex].value(tag);
-    }
-    declaration->Init();
-    return declaration;
+const RefPtr<Declaration>
+DeclarationCreatorManager::CreateDeclaration(const std::string &tag) {
+  static const LinearMapNode<
+      std::function<RefPtr<Declaration>(const std::string &)>>
+      declarationCreators[] = {
+          {DOM_NODE_TAG_ANIMATE, DeclarationCreator<SvgAnimateDeclaration>},
+          {DOM_NODE_TAG_ANIMATE_MOTION,
+           DeclarationCreator<SvgAnimateDeclaration>},
+          {DOM_NODE_TAG_ANIMATE_TRANSFORM,
+           DeclarationCreator<SvgAnimateDeclaration>},
+          {DOM_NODE_TAG_BADGE, DeclarationCreator<BadgeDeclaration>},
+          {DOM_NODE_TAG_BUTTON, DeclarationCreator<ButtonDeclaration>},
+          {DOM_NODE_TAG_CANVAS, DeclarationCreator<CanvasDeclaration>},
+          {DOM_NODE_TAG_CIRCLE, DeclarationCreator<SvgCircleDeclaration>},
+          {DOM_NODE_TAG_CLOCK, DeclarationCreator<ClockDeclaration>},
+          {DOM_NODE_TAG_ELLIPSE, DeclarationCreator<SvgEllipseDeclaration>},
+          {DOM_NODE_TAG_FE_COLORMATRIX,
+           DeclarationCreator<SvgFeColorMatrixDeclaration>},
+          {DOM_NODE_TAG_FE_COMPOSITE,
+           DeclarationCreator<SvgFeCompositeDeclaration>},
+          {DOM_NODE_TAG_FE_GAUSSIANBLUR,
+           DeclarationCreator<SvgFeGaussianBlurDeclaration>},
+          {DOM_NODE_TAG_FE_OFFSET, DeclarationCreator<SvgFeOffsetDeclaration>},
+          {DOM_NODE_TAG_FILTER, DeclarationCreator<SvgFilterDeclaration>},
+          {DOM_NODE_TAG_G, DeclarationCreator<SvgDeclaration>},
+          {DOM_NODE_TAG_LINEAR_GRADIENT,
+           DeclarationCreator<SvgGradientDeclaration>},
+          {DOM_NODE_TAG_IMAGE_ANIMATOR,
+           DeclarationCreator<ImageAnimatorDeclaration>},
+          {DOM_NODE_TAG_LABEL, DeclarationCreator<TextDeclaration>},
+          {DOM_NODE_TAG_LINE, DeclarationCreator<SvgLineDeclaration>},
+          {DOM_NODE_TAG_MASK, DeclarationCreator<SvgMaskDeclaration>},
+          {DOM_NODE_TAG_PATH, DeclarationCreator<SvgPathDeclaration>},
+          {DOM_NODE_TAG_PIECE, DeclarationCreator<PieceDeclaration>},
+          {DOM_NODE_TAG_POLYGON, DeclarationCreator<SvgPolygonDeclaration>},
+          {DOM_NODE_TAG_POLYLINE, DeclarationCreator<SvgPolygonDeclaration>},
+          {DOM_NODE_TAG_QRCODE, DeclarationCreator<QrcodeDeclaration>},
+          {DOM_NODE_TAG_RADIAL_GRADIENT,
+           DeclarationCreator<SvgGradientDeclaration>},
+          {DOM_NODE_TAG_RECT, DeclarationCreator<SvgRectDeclaration>},
+          {DOM_NODE_TAG_RICH_TEXT, DeclarationCreator<RichTextDeclaration>},
+          {DOM_NODE_TAG_SPAN, DeclarationCreator<SpanDeclaration>},
+          {DOM_NODE_TAG_STOP, DeclarationCreator<SvgStopDeclaration>},
+          {DOM_NODE_TAG_SVG, DeclarationCreator<SvgDeclaration>},
+          {DOM_NODE_TAG_SVG_TEXT, DeclarationCreator<SvgTextDeclaration>},
+          {DOM_NODE_TAG_SWIPER, DeclarationCreator<SwiperDeclaration>},
+          {DOM_NODE_TAG_TEXT, DeclarationCreator<TextDeclaration>},
+          {DOM_NODE_TAG_TEXT_PATH, DeclarationCreator<SvgTextPathDeclaration>},
+          {DOM_NODE_TAG_TSPAN, DeclarationCreator<SvgTextDeclaration>},
+          {DOM_NODE_TAG_USE, DeclarationCreator<SvgDeclaration>},
+          {DOM_NODE_TAG_WEB, DeclarationCreator<WebDeclaration>},
+          {DOM_NODE_TAG_XCOMPONENT, DeclarationCreator<XComponentDeclaration>},
+      };
+  int64_t creatorIndex = BinarySearchFindIndex(
+      declarationCreators, ArraySize(declarationCreators), tag.c_str());
+  RefPtr<Declaration> declaration = AceType::MakeRefPtr<Declaration>();
+  if (creatorIndex >= 0) {
+    declaration = declarationCreators[creatorIndex].value(tag);
+  }
+  declaration->Init();
+  return declaration;
 }
 
 } // namespace OHOS::Ace

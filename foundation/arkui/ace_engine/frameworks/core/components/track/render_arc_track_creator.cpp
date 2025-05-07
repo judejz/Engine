@@ -16,16 +16,15 @@
 #include "rosen_render_arc_track.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderArcTrack::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderArcTrack::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderArcTrack>();
+    return AceType::MakeRefPtr<RosenRenderArcTrack>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

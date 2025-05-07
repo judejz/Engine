@@ -15,36 +15,35 @@
 #include "core/components_ng/pattern/node_container/node_container_node.h"
 
 namespace OHOS::Ace::NG {
-RefPtr<FrameNode> NodeContainerNode::GetOrCreateNodeContainerNode(int32_t nodeId)
-{
-    auto frameNode = GetFrameNode(V2::NODE_CONTAINER_ETS_TAG, nodeId);
-    if (frameNode) {
-        return frameNode;
-    }
-    auto pattern = AceType::MakeRefPtr<NodeContainerPattern>();
-    frameNode = AceType::MakeRefPtr<NodeContainerNode>(V2::NODE_CONTAINER_ETS_TAG, nodeId, pattern);
-    ElementRegister::GetInstance()->AddUINode(frameNode);
-    frameNode->InitializePatternAndContext();
+RefPtr<FrameNode>
+NodeContainerNode::GetOrCreateNodeContainerNode(int32_t nodeId) {
+  auto frameNode = GetFrameNode(V2::NODE_CONTAINER_ETS_TAG, nodeId);
+  if (frameNode) {
     return frameNode;
+  }
+  auto pattern = AceType::MakeRefPtr<NodeContainerPattern>();
+  frameNode = AceType::MakeRefPtr<NodeContainerNode>(V2::NODE_CONTAINER_ETS_TAG,
+                                                     nodeId, pattern);
+  ElementRegister::GetInstance()->AddUINode(frameNode);
+  frameNode->InitializePatternAndContext();
+  return frameNode;
 }
 
-void NodeContainerNode::OnRecycle()
-{
-    for (const auto& destroyCallback : GetDestroyCallback()) {
-        destroyCallback();
-    }
-    GetLayoutProperty()->ResetGeometryTransition();
-    GetPattern()->OnRecycle();
+void NodeContainerNode::OnRecycle() {
+  for (const auto &destroyCallback : GetDestroyCallback()) {
+    destroyCallback();
+  }
+  GetLayoutProperty()->ResetGeometryTransition();
+  GetPattern()->OnRecycle();
 }
 
-void NodeContainerNode::OnReuse()
-{
-    auto pattern = GetPattern<NodeContainerPattern>();
-    if (pattern) {
-        pattern->OnReuse();
-    }
-    if (SystemProperties::GetDeveloperModeOn()) {
-        PaintDebugBoundary(SystemProperties::GetDebugBoundaryEnabled());
-    }
+void NodeContainerNode::OnReuse() {
+  auto pattern = GetPattern<NodeContainerPattern>();
+  if (pattern) {
+    pattern->OnReuse();
+  }
+  if (SystemProperties::GetDeveloperModeOn()) {
+    PaintDebugBoundary(SystemProperties::GetDebugBoundaryEnabled());
+  }
 }
 } // namespace OHOS::Ace::NG

@@ -19,9 +19,9 @@
 #include "core/interfaces/native/node/node_api.h"
 
 namespace OHOS::Ace::NG::NodeModifier {
-const ArkUISelectModifier* GetSelectModifier();
-const CJUISelectModifier* GetCJUISelectModifier();
-void SetOnSelectSelect(ArkUINodeHandle node, void* extraParam);
-}
+const ArkUISelectModifier *GetSelectModifier();
+const CJUISelectModifier *GetCJUISelectModifier();
+void SetOnSelectSelect(ArkUINodeHandle node, void *extraParam);
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_SELECT_MODIFIER_H

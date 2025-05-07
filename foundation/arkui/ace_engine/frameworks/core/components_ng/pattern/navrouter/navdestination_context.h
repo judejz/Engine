@@ -24,127 +24,75 @@
 namespace OHOS::Ace::NG {
 class NavigationStack;
 class NavPathInfo : public virtual AceType {
-    DECLARE_ACE_TYPE(NavPathInfo, AceType)
+  DECLARE_ACE_TYPE(NavPathInfo, AceType)
 public:
-    NavPathInfo() = default;
-    explicit NavPathInfo(const std::string& name) : name_(name) {}
-    NavPathInfo(const std::string& name, bool isEntry) : name_(name), isEntry_(isEntry) {}
-    virtual ~NavPathInfo() = default;
+  NavPathInfo() = default;
+  explicit NavPathInfo(const std::string &name) : name_(name) {}
+  NavPathInfo(const std::string &name, bool isEntry)
+      : name_(name), isEntry_(isEntry) {}
+  virtual ~NavPathInfo() = default;
 
-    void SetName(const std::string& name)
-    {
-        name_ = name;
-    }
+  void SetName(const std::string &name) { name_ = name; }
 
-    std::string GetName() const
-    {
-        return name_;
-    }
+  std::string GetName() const { return name_; }
 
-    virtual napi_value GetParamObj() const
-    {
-        return nullptr;
-    }
+  virtual napi_value GetParamObj() const { return nullptr; }
 
-    bool GetIsEntry() const
-    {
-        return isEntry_;
-    }
+  bool GetIsEntry() const { return isEntry_; }
 
-    void SetIsEntry(bool isEntry)
-    {
-        isEntry_ = isEntry;
-    }
+  void SetIsEntry(bool isEntry) { isEntry_ = isEntry; }
 
 protected:
-    std::string name_;
-    bool isEntry_ = false;
+  std::string name_;
+  bool isEntry_ = false;
 };
 
 class NavDestinationContext : public virtual AceType {
-    DECLARE_ACE_TYPE(NavDestinationContext, AceType)
+  DECLARE_ACE_TYPE(NavDestinationContext, AceType)
 public:
-    NavDestinationContext() = default;
-    virtual ~NavDestinationContext() = default;
+  NavDestinationContext() = default;
+  virtual ~NavDestinationContext() = default;
 
-    void SetNavPathInfo(RefPtr<NavPathInfo> info)
-    {
-        pathInfo_ = info;
-    }
+  void SetNavPathInfo(RefPtr<NavPathInfo> info) { pathInfo_ = info; }
 
-    RefPtr<NavPathInfo> GetNavPathInfo() const
-    {
-        return pathInfo_;
-    }
+  RefPtr<NavPathInfo> GetNavPathInfo() const { return pathInfo_; }
 
-    void SetNavigationStack(WeakPtr<NavigationStack> stack)
-    {
-        navigationStack_ = stack;
-    }
+  void SetNavigationStack(WeakPtr<NavigationStack> stack) {
+    navigationStack_ = stack;
+  }
 
-    WeakPtr<NavigationStack> GetNavigationStack() const
-    {
-        return navigationStack_;
-    }
+  WeakPtr<NavigationStack> GetNavigationStack() const {
+    return navigationStack_;
+  }
 
-    int32_t GetIndex() const
-    {
-        return index_;
-    }
+  int32_t GetIndex() const { return index_; }
 
-    void SetIndex(int32_t index)
-    {
-        index_ = index;
-    }
+  void SetIndex(int32_t index) { index_ = index; }
 
-    int32_t GetPreIndex() const
-    {
-        return preIndex_;
-    }
+  int32_t GetPreIndex() const { return preIndex_; }
 
-    void SetPreIndex(int32_t index)
-    {
-        preIndex_ = index;
-    }
+  void SetPreIndex(int32_t index) { preIndex_ = index; }
 
-    uint64_t GetNavDestinationId() const
-    {
-        return navDestinationId_;
-    }
+  uint64_t GetNavDestinationId() const { return navDestinationId_; }
 
-    void SetNavDestinationId(uint64_t id)
-    {
-        navDestinationId_ = id;
-    }
+  void SetNavDestinationId(uint64_t id) { navDestinationId_ = id; }
 
-    void SetIsEmpty(bool isEmpty)
-    {
-        isEmpty_ = isEmpty;
-    }
+  void SetIsEmpty(bool isEmpty) { isEmpty_ = isEmpty; }
 
-    bool GetIsEmpty() const
-    {
-        return isEmpty_;
-    }
+  bool GetIsEmpty() const { return isEmpty_; }
 
-    void SetMode(NavDestinationMode mode)
-    {
-        mode_ = mode;
-    }
+  void SetMode(NavDestinationMode mode) { mode_ = mode; }
 
-    NavDestinationMode GetMode() const
-    {
-        return mode_;
-    }
+  NavDestinationMode GetMode() const { return mode_; }
 
 protected:
-    int32_t index_ = -1;
-    int32_t preIndex_ = -1;
-    uint64_t navDestinationId_ = 0;
-    NavDestinationMode mode_;
-    RefPtr<NavPathInfo> pathInfo_;
-    bool isEmpty_ = false;
-    WeakPtr<NavigationStack> navigationStack_;
+  int32_t index_ = -1;
+  int32_t preIndex_ = -1;
+  uint64_t navDestinationId_ = 0;
+  NavDestinationMode mode_;
+  RefPtr<NavPathInfo> pathInfo_;
+  bool isEmpty_ = false;
+  WeakPtr<NavigationStack> navigationStack_;
 };
 } // namespace OHOS::Ace::NG
 

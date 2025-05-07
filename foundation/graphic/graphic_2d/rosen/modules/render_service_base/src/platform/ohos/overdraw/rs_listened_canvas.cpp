@@ -20,228 +20,225 @@
 
 namespace OHOS {
 namespace Rosen {
-RSListenedCanvas::RSListenedCanvas(Drawing::Canvas& canvas) : RSPaintFilterCanvas(&canvas) {}
+RSListenedCanvas::RSListenedCanvas(Drawing::Canvas &canvas)
+    : RSPaintFilterCanvas(&canvas) {}
 
-RSListenedCanvas::RSListenedCanvas(Drawing::Surface& surface) : RSPaintFilterCanvas(&surface) {}
+RSListenedCanvas::RSListenedCanvas(Drawing::Surface &surface)
+    : RSPaintFilterCanvas(&surface) {}
 
-void RSListenedCanvas::SetListener(const std::shared_ptr<RSCanvasListener> &listener)
-{
-    listener_ = listener;
+void RSListenedCanvas::SetListener(
+    const std::shared_ptr<RSCanvasListener> &listener) {
+  listener_ = listener;
 }
 
 using namespace Drawing;
 
-void RSListenedCanvas::DrawPoint(const Point& point)
-{
-    RSPaintFilterCanvas::DrawPoint(point);
-    if (listener_ != nullptr) {
-        listener_->DrawPoint(point);
-    }
+void RSListenedCanvas::DrawPoint(const Point &point) {
+  RSPaintFilterCanvas::DrawPoint(point);
+  if (listener_ != nullptr) {
+    listener_->DrawPoint(point);
+  }
 }
 
-void RSListenedCanvas::DrawLine(const Point& startPt, const Point& endPt)
-{
-    RSPaintFilterCanvas::DrawLine(startPt, endPt);
-    if (listener_ != nullptr) {
-        listener_->DrawLine(startPt, endPt);
-    }
+void RSListenedCanvas::DrawLine(const Point &startPt, const Point &endPt) {
+  RSPaintFilterCanvas::DrawLine(startPt, endPt);
+  if (listener_ != nullptr) {
+    listener_->DrawLine(startPt, endPt);
+  }
 }
 
-void RSListenedCanvas::DrawRect(const Rect& rect)
-{
-    RSPaintFilterCanvas::DrawRect(rect);
-    if (listener_ != nullptr) {
-        listener_->DrawRect(rect);
-    }
+void RSListenedCanvas::DrawRect(const Rect &rect) {
+  RSPaintFilterCanvas::DrawRect(rect);
+  if (listener_ != nullptr) {
+    listener_->DrawRect(rect);
+  }
 }
 
-void RSListenedCanvas::DrawRoundRect(const RoundRect& roundRect)
-{
-    RSPaintFilterCanvas::DrawRoundRect(roundRect);
-    if (listener_ != nullptr) {
-        listener_->DrawRoundRect(roundRect);
-    }
+void RSListenedCanvas::DrawRoundRect(const RoundRect &roundRect) {
+  RSPaintFilterCanvas::DrawRoundRect(roundRect);
+  if (listener_ != nullptr) {
+    listener_->DrawRoundRect(roundRect);
+  }
 }
 
-void RSListenedCanvas::DrawNestedRoundRect(const RoundRect& outer, const RoundRect& inner)
-{
-    RSPaintFilterCanvas::DrawNestedRoundRect(outer, inner);
-    if (listener_ != nullptr) {
-        listener_->DrawNestedRoundRect(outer, inner);
-    }
+void RSListenedCanvas::DrawNestedRoundRect(const RoundRect &outer,
+                                           const RoundRect &inner) {
+  RSPaintFilterCanvas::DrawNestedRoundRect(outer, inner);
+  if (listener_ != nullptr) {
+    listener_->DrawNestedRoundRect(outer, inner);
+  }
 }
 
-void RSListenedCanvas::DrawArc(const Rect& oval, scalar startAngle, scalar sweepAngle)
-{
-    RSPaintFilterCanvas::DrawArc(oval, startAngle, sweepAngle);
-    if (listener_ != nullptr) {
-        listener_->DrawArc(oval, startAngle, sweepAngle);
-    }
+void RSListenedCanvas::DrawArc(const Rect &oval, scalar startAngle,
+                               scalar sweepAngle) {
+  RSPaintFilterCanvas::DrawArc(oval, startAngle, sweepAngle);
+  if (listener_ != nullptr) {
+    listener_->DrawArc(oval, startAngle, sweepAngle);
+  }
 }
 
-void RSListenedCanvas::DrawPie(const Rect& oval, scalar startAngle, scalar sweepAngle)
-{
-    RSPaintFilterCanvas::DrawPie(oval, startAngle, sweepAngle);
-    if (listener_ != nullptr) {
-        listener_->DrawPie(oval, startAngle, sweepAngle);
-    }
+void RSListenedCanvas::DrawPie(const Rect &oval, scalar startAngle,
+                               scalar sweepAngle) {
+  RSPaintFilterCanvas::DrawPie(oval, startAngle, sweepAngle);
+  if (listener_ != nullptr) {
+    listener_->DrawPie(oval, startAngle, sweepAngle);
+  }
 }
 
-void RSListenedCanvas::DrawOval(const Rect& oval)
-{
-    RSPaintFilterCanvas::DrawOval(oval);
-    if (listener_ != nullptr) {
-        listener_->DrawOval(oval);
-    }
+void RSListenedCanvas::DrawOval(const Rect &oval) {
+  RSPaintFilterCanvas::DrawOval(oval);
+  if (listener_ != nullptr) {
+    listener_->DrawOval(oval);
+  }
 }
 
-void RSListenedCanvas::DrawCircle(const Point& centerPt, scalar radius)
-{
-    RSPaintFilterCanvas::DrawCircle(centerPt, radius);
-    if (listener_ != nullptr) {
-        listener_->DrawCircle(centerPt, radius);
-    }
+void RSListenedCanvas::DrawCircle(const Point &centerPt, scalar radius) {
+  RSPaintFilterCanvas::DrawCircle(centerPt, radius);
+  if (listener_ != nullptr) {
+    listener_->DrawCircle(centerPt, radius);
+  }
 }
 
-void RSListenedCanvas::DrawPath(const Path& path)
-{
-    RSPaintFilterCanvas::DrawPath(path);
-    if (listener_ != nullptr) {
-        listener_->DrawPath(path);
-    }
+void RSListenedCanvas::DrawPath(const Path &path) {
+  RSPaintFilterCanvas::DrawPath(path);
+  if (listener_ != nullptr) {
+    listener_->DrawPath(path);
+  }
 }
 
-void RSListenedCanvas::DrawBackground(const Brush& brush)
-{
-    RSPaintFilterCanvas::DrawBackground(brush);
-    if (listener_ != nullptr) {
-        listener_->DrawBackground(brush);
-    }
+void RSListenedCanvas::DrawBackground(const Brush &brush) {
+  RSPaintFilterCanvas::DrawBackground(brush);
+  if (listener_ != nullptr) {
+    listener_->DrawBackground(brush);
+  }
 }
 
-void RSListenedCanvas::DrawShadow(const Path& path, const Point3& planeParams, const Point3& devLightPos,
-    scalar lightRadius, Color ambientColor, Color spotColor, ShadowFlags flag)
-{
-    RSPaintFilterCanvas::DrawShadow(path, planeParams, devLightPos, lightRadius, ambientColor, spotColor, flag);
-    if (listener_ != nullptr) {
-        listener_->DrawShadow(path, planeParams, devLightPos, lightRadius, ambientColor, spotColor, flag);
-    }
+void RSListenedCanvas::DrawShadow(const Path &path, const Point3 &planeParams,
+                                  const Point3 &devLightPos, scalar lightRadius,
+                                  Color ambientColor, Color spotColor,
+                                  ShadowFlags flag) {
+  RSPaintFilterCanvas::DrawShadow(path, planeParams, devLightPos, lightRadius,
+                                  ambientColor, spotColor, flag);
+  if (listener_ != nullptr) {
+    listener_->DrawShadow(path, planeParams, devLightPos, lightRadius,
+                          ambientColor, spotColor, flag);
+  }
 }
 
-void RSListenedCanvas::DrawShadowStyle(const Path& path, const Point3& planeParams, const Point3& devLightPos,
-    scalar lightRadius, Color ambientColor, Color spotColor, ShadowFlags flag, bool isLimitElevation)
-{
-    RSPaintFilterCanvas::DrawShadowStyle(
-        path, planeParams, devLightPos, lightRadius, ambientColor, spotColor, flag, isLimitElevation);
-    if (listener_ != nullptr) {
-        listener_->DrawShadowStyle(
-            path, planeParams, devLightPos, lightRadius, ambientColor, spotColor, flag, isLimitElevation);
-    }
+void RSListenedCanvas::DrawShadowStyle(const Path &path,
+                                       const Point3 &planeParams,
+                                       const Point3 &devLightPos,
+                                       scalar lightRadius, Color ambientColor,
+                                       Color spotColor, ShadowFlags flag,
+                                       bool isLimitElevation) {
+  RSPaintFilterCanvas::DrawShadowStyle(path, planeParams, devLightPos,
+                                       lightRadius, ambientColor, spotColor,
+                                       flag, isLimitElevation);
+  if (listener_ != nullptr) {
+    listener_->DrawShadowStyle(path, planeParams, devLightPos, lightRadius,
+                               ambientColor, spotColor, flag, isLimitElevation);
+  }
 }
 
-void RSListenedCanvas::DrawRegion(const Drawing::Region& region)
-{
-    RSPaintFilterCanvas::DrawRegion(region);
-    if (listener_ != nullptr) {
-        listener_->DrawRegion(region);
-    }
+void RSListenedCanvas::DrawRegion(const Drawing::Region &region) {
+  RSPaintFilterCanvas::DrawRegion(region);
+  if (listener_ != nullptr) {
+    listener_->DrawRegion(region);
+  }
 }
 
-void RSListenedCanvas::DrawTextBlob(const Drawing::TextBlob* blob, const Drawing::scalar x, const Drawing::scalar y)
-{
-    RSPaintFilterCanvas::DrawTextBlob(blob, x, y);
-    if (listener_ != nullptr) {
-        listener_->DrawTextBlob(blob, x, y);
-    }
+void RSListenedCanvas::DrawTextBlob(const Drawing::TextBlob *blob,
+                                    const Drawing::scalar x,
+                                    const Drawing::scalar y) {
+  RSPaintFilterCanvas::DrawTextBlob(blob, x, y);
+  if (listener_ != nullptr) {
+    listener_->DrawTextBlob(blob, x, y);
+  }
 }
 
-void RSListenedCanvas::DrawBitmap(const Bitmap& bitmap, const scalar px, const scalar py)
-{
-    RSPaintFilterCanvas::DrawBitmap(bitmap, px, py);
-    if (listener_ != nullptr) {
-        listener_->DrawBitmap(bitmap, px, py);
-    }
+void RSListenedCanvas::DrawBitmap(const Bitmap &bitmap, const scalar px,
+                                  const scalar py) {
+  RSPaintFilterCanvas::DrawBitmap(bitmap, px, py);
+  if (listener_ != nullptr) {
+    listener_->DrawBitmap(bitmap, px, py);
+  }
 }
 
-void RSListenedCanvas::DrawImage(const Image& image, const scalar px, const scalar py, const SamplingOptions& sampling)
-{
-    RSPaintFilterCanvas::DrawImage(image, px, py, sampling);
-    if (listener_ != nullptr) {
-        listener_->DrawImage(image, px, py, sampling);
-    }
+void RSListenedCanvas::DrawImage(const Image &image, const scalar px,
+                                 const scalar py,
+                                 const SamplingOptions &sampling) {
+  RSPaintFilterCanvas::DrawImage(image, px, py, sampling);
+  if (listener_ != nullptr) {
+    listener_->DrawImage(image, px, py, sampling);
+  }
 }
 
-void RSListenedCanvas::DrawImageRect(const Image& image, const Rect& src, const Rect& dst,
-    const SamplingOptions& sampling, SrcRectConstraint constraint)
-{
-    RSPaintFilterCanvas::DrawImageRect(image, src, dst, sampling, constraint);
-    if (listener_ != nullptr) {
-        listener_->DrawImageRect(image, src, dst, sampling, constraint);
-    }
+void RSListenedCanvas::DrawImageRect(const Image &image, const Rect &src,
+                                     const Rect &dst,
+                                     const SamplingOptions &sampling,
+                                     SrcRectConstraint constraint) {
+  RSPaintFilterCanvas::DrawImageRect(image, src, dst, sampling, constraint);
+  if (listener_ != nullptr) {
+    listener_->DrawImageRect(image, src, dst, sampling, constraint);
+  }
 }
 
-void RSListenedCanvas::DrawImageRect(const Image& image, const Rect& dst, const SamplingOptions& sampling)
-{
-    RSPaintFilterCanvas::DrawImageRect(image, dst, sampling);
-    if (listener_ != nullptr) {
-        listener_->DrawImageRect(image, dst, sampling);
-    }
+void RSListenedCanvas::DrawImageRect(const Image &image, const Rect &dst,
+                                     const SamplingOptions &sampling) {
+  RSPaintFilterCanvas::DrawImageRect(image, dst, sampling);
+  if (listener_ != nullptr) {
+    listener_->DrawImageRect(image, dst, sampling);
+  }
 }
 
-void RSListenedCanvas::DrawPicture(const Picture& picture)
-{
-    RSPaintFilterCanvas::DrawPicture(picture);
-    if (listener_ != nullptr) {
-        listener_->DrawPicture(picture);
-    }
+void RSListenedCanvas::DrawPicture(const Picture &picture) {
+  RSPaintFilterCanvas::DrawPicture(picture);
+  if (listener_ != nullptr) {
+    listener_->DrawPicture(picture);
+  }
 }
 
-void RSListenedCanvas::Clear(Drawing::ColorQuad color)
-{
-    RSPaintFilterCanvas::Clear(color);
-    if (listener_ != nullptr) {
-        listener_->Clear(color);
-    }
+void RSListenedCanvas::Clear(Drawing::ColorQuad color) {
+  RSPaintFilterCanvas::Clear(color);
+  if (listener_ != nullptr) {
+    listener_->Clear(color);
+  }
 }
 
-CoreCanvas& RSListenedCanvas::AttachPen(const Drawing::Pen& pen)
-{
-    RSPaintFilterCanvas::AttachPen(pen);
-    if (listener_ != nullptr) {
-        listener_->AttachPen(pen);
-    }
+CoreCanvas &RSListenedCanvas::AttachPen(const Drawing::Pen &pen) {
+  RSPaintFilterCanvas::AttachPen(pen);
+  if (listener_ != nullptr) {
+    listener_->AttachPen(pen);
+  }
 
-    return *this;
+  return *this;
 }
 
-CoreCanvas& RSListenedCanvas::AttachBrush(const Drawing::Brush& brush)
-{
-    RSPaintFilterCanvas::AttachBrush(brush);
-    if (listener_ != nullptr) {
-        listener_->AttachBrush(brush);
-    }
+CoreCanvas &RSListenedCanvas::AttachBrush(const Drawing::Brush &brush) {
+  RSPaintFilterCanvas::AttachBrush(brush);
+  if (listener_ != nullptr) {
+    listener_->AttachBrush(brush);
+  }
 
-    return *this;
+  return *this;
 }
 
-CoreCanvas& RSListenedCanvas::DetachPen()
-{
-    RSPaintFilterCanvas::DetachPen();
-    if (listener_ != nullptr) {
-        listener_->DetachPen();
-    }
+CoreCanvas &RSListenedCanvas::DetachPen() {
+  RSPaintFilterCanvas::DetachPen();
+  if (listener_ != nullptr) {
+    listener_->DetachPen();
+  }
 
-    return *this;
+  return *this;
 }
 
-CoreCanvas& RSListenedCanvas::DetachBrush()
-{
-    RSPaintFilterCanvas::DetachBrush();
-    if (listener_ != nullptr) {
-        listener_->DetachBrush();
-    }
+CoreCanvas &RSListenedCanvas::DetachBrush() {
+  RSPaintFilterCanvas::DetachBrush();
+  if (listener_ != nullptr) {
+    listener_->DetachBrush();
+  }
 
-    return *this;
+  return *this;
 }
 } // namespace Rosen
 } // namespace OHOS

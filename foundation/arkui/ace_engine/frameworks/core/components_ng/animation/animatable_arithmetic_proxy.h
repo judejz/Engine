@@ -19,61 +19,58 @@
 #include "core/components_ng/animation/animatable_arithmetic.h"
 
 namespace OHOS::Ace::NG {
-class AnimatableArithmeticProxy : public AnimatableArithmetic<AnimatableArithmeticProxy> {
+class AnimatableArithmeticProxy
+    : public AnimatableArithmetic<AnimatableArithmeticProxy> {
 public:
-    AnimatableArithmeticProxy() = default;
-    explicit AnimatableArithmeticProxy(RefPtr<CustomAnimatableArithmetic> object) : object_(object) {}
-    virtual ~AnimatableArithmeticProxy() = default;
+  AnimatableArithmeticProxy() = default;
+  explicit AnimatableArithmeticProxy(RefPtr<CustomAnimatableArithmetic> object)
+      : object_(object) {}
+  virtual ~AnimatableArithmeticProxy() = default;
 
-    AnimatableArithmeticProxy Add(const AnimatableArithmeticProxy& val) const override
-    {
-        if (!object_) {
-            return {};
-        }
-        if (!val.object_) {
-            return {};
-        }
-
-        return AnimatableArithmeticProxy(object_->Add(val.object_));
+  AnimatableArithmeticProxy
+  Add(const AnimatableArithmeticProxy &val) const override {
+    if (!object_) {
+      return {};
+    }
+    if (!val.object_) {
+      return {};
     }
 
-    AnimatableArithmeticProxy Minus(const AnimatableArithmeticProxy& val) const override
-    {
-        if (!object_) {
-            return {};
-        }
-        if (!val.object_) {
-            return {};
-        }
-        return AnimatableArithmeticProxy(object_->Minus(val.object_));
-    }
+    return AnimatableArithmeticProxy(object_->Add(val.object_));
+  }
 
-    AnimatableArithmeticProxy Multiply(const float scale) const override
-    {
-        if (!object_) {
-            return {};
-        }
-        return AnimatableArithmeticProxy(object_->Multiply(scale));
+  AnimatableArithmeticProxy
+  Minus(const AnimatableArithmeticProxy &val) const override {
+    if (!object_) {
+      return {};
     }
+    if (!val.object_) {
+      return {};
+    }
+    return AnimatableArithmeticProxy(object_->Minus(val.object_));
+  }
 
-    bool IsEqual(const AnimatableArithmeticProxy& val) const override
-    {
-        if (!object_) {
-            return {};
-        }
-        if (!val.object_) {
-            return {};
-        }
-        return object_->IsEqual(val.object_);
+  AnimatableArithmeticProxy Multiply(const float scale) const override {
+    if (!object_) {
+      return {};
     }
+    return AnimatableArithmeticProxy(object_->Multiply(scale));
+  }
 
-    RefPtr<CustomAnimatableArithmetic> GetObject() const
-    {
-        return object_;
+  bool IsEqual(const AnimatableArithmeticProxy &val) const override {
+    if (!object_) {
+      return {};
     }
+    if (!val.object_) {
+      return {};
+    }
+    return object_->IsEqual(val.object_);
+  }
+
+  RefPtr<CustomAnimatableArithmetic> GetObject() const { return object_; }
 
 private:
-    RefPtr<CustomAnimatableArithmetic> object_;
+  RefPtr<CustomAnimatableArithmetic> object_;
 };
 } // namespace OHOS::Ace::NG
 

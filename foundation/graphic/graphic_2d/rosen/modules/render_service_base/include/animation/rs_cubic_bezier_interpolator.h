@@ -25,27 +25,29 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSCubicBezierInterpolator : public RSInterpolator {
 public:
-    RSCubicBezierInterpolator(float ctlX1, float ctlY1, float ctlX2, float ctlY2);
-    ~RSCubicBezierInterpolator() override = default;
+  RSCubicBezierInterpolator(float ctlX1, float ctlY1, float ctlX2, float ctlY2);
+  ~RSCubicBezierInterpolator() override = default;
 
-    float InterpolateImpl(float input) const override;
+  float InterpolateImpl(float input) const override;
 
-    bool Marshalling(Parcel& parcel) const override;
-    [[nodiscard]] static RSCubicBezierInterpolator* Unmarshalling(Parcel& parcel);
+  bool Marshalling(Parcel &parcel) const override;
+  [[nodiscard]] static RSCubicBezierInterpolator *Unmarshalling(Parcel &parcel);
 
-    InterpolatorType GetType() override { return InterpolatorType::CUBIC_BEZIER; }
+  InterpolatorType GetType() override { return InterpolatorType::CUBIC_BEZIER; }
+
 private:
-    RSCubicBezierInterpolator(uint64_t id, float ctlX1, float ctlY1, float ctlX2, float ctlY2);
+  RSCubicBezierInterpolator(uint64_t id, float ctlX1, float ctlY1, float ctlX2,
+                            float ctlY2);
 
-    int BinarySearch(float key) const;
+  int BinarySearch(float key) const;
 
-    constexpr static int MAX_RESOLUTION = 4000;
-    constexpr static float SEARCH_STEP = 1.0f / MAX_RESOLUTION;
+  constexpr static int MAX_RESOLUTION = 4000;
+  constexpr static float SEARCH_STEP = 1.0f / MAX_RESOLUTION;
 
-    float controlX1_ { 0.0 };
-    float controlY1_ { 0.0 };
-    float controlX2_ { 0.0 };
-    float controlY2_ { 0.0 };
+  float controlX1_{0.0};
+  float controlY1_{0.0};
+  float controlX2_{0.0};
+  float controlY2_{0.0};
 };
 } // namespace Rosen
 } // namespace OHOS

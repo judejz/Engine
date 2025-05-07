@@ -16,16 +16,17 @@
 #import <Foundation/Foundation.h>
 
 #import "AceResourcePlugin.h"
-#import <UIKit/UIKit.h>
 #import "AceWeb.h"
+#import <UIKit/UIKit.h>
 NS_ASSUME_NONNULL_BEGIN
 
 @interface AceWebResourcePlugin : AceResourcePlugin
-+ (AceWebResourcePlugin *)createRegister:(UIViewController *)target abilityInstanceId:(int32_t)abilityInstanceId;
++ (AceWebResourcePlugin *)createRegister:(UIViewController *)target
+                       abilityInstanceId:(int32_t)abilityInstanceId;
 
 - (id)getObject:(NSString *)incId;
-+ (NSDictionary<NSString*, AceWeb*>*) getObjectMap;
-- (int64_t)create:(NSDictionary <NSString *, NSString *> *)param;
++ (NSDictionary<NSString *, AceWeb *> *)getObjectMap;
+- (int64_t)create:(NSDictionary<NSString *, NSString *> *)param;
 - (BOOL)release:(NSString *)incId;
 - (void)releaseObject;
 @end

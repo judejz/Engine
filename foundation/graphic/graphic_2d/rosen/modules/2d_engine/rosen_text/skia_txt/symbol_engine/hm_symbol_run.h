@@ -18,8 +18,8 @@
 
 #include <iostream>
 #include <string>
-#include <vector>
 #include <utility>
+#include <vector>
 
 #include "drawing.h"
 
@@ -31,45 +31,49 @@ namespace Rosen {
 namespace SPText {
 class HMSymbolRun {
 public:
-    HMSymbolRun() {}
-    ~HMSymbolRun() {}
+  HMSymbolRun() {}
+  ~HMSymbolRun() {}
 
-    static RSSymbolLayers GetSymbolLayers(uint16_t glyphId, const HMSymbolTxt& symbolText);
+  static RSSymbolLayers GetSymbolLayers(uint16_t glyphId,
+                                        const HMSymbolTxt &symbolText);
 
-    static void SetSymbolRenderColor(const RSSymbolRenderingStrategy& renderMode,
-        const std::vector<RSSColor>& colors, RSSymbolLayers& symbolInfo);
+  static void SetSymbolRenderColor(const RSSymbolRenderingStrategy &renderMode,
+                                   const std::vector<RSSColor> &colors,
+                                   RSSymbolLayers &symbolInfo);
 
-    static bool GetAnimationGroups(uint16_t glyphid, const RSEffectStrategy effectStrategy,
-        RSAnimationSetting& animationOut);
+  static bool GetAnimationGroups(uint16_t glyphid,
+                                 const RSEffectStrategy effectStrategy,
+                                 RSAnimationSetting &animationOut);
 
-    bool SymbolAnimation(const RSHMSymbolData& symbol, uint16_t glyphid,
-        const std::pair<float, float>& offset, const HMSymbolTxt& symbolTxt);
+  bool SymbolAnimation(const RSHMSymbolData &symbol, uint16_t glyphid,
+                       const std::pair<float, float> &offset,
+                       const HMSymbolTxt &symbolTxt);
 
-    void ClearSymbolAnimation(const RSHMSymbolData& symbol, const std::pair<float, float>& offset);
+  void ClearSymbolAnimation(const RSHMSymbolData &symbol,
+                            const std::pair<float, float> &offset);
 
-    void DrawSymbol(RSCanvas* canvas, RSTextBlob* blob, const RSPoint& offset, const HMSymbolTxt& symbolTxt);
+  void DrawSymbol(RSCanvas *canvas, RSTextBlob *blob, const RSPoint &offset,
+                  const HMSymbolTxt &symbolTxt);
 
-    void SetAnimation(
-        const std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>&
-        animationFunc)
-    {
-        if (animationFunc) {
-            animationFunc_ = animationFunc;
-        }
+  void SetAnimation(
+      const std::function<bool(
+          const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>
+              &)> &animationFunc) {
+    if (animationFunc) {
+      animationFunc_ = animationFunc;
     }
+  }
 
-    void SetSymbolId(const uint64_t& symbolId)
-    {
-        symbolId_ = symbolId;
-    }
+  void SetSymbolId(const uint64_t &symbolId) { symbolId_ = symbolId; }
 
 private:
-    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>
-        animationFunc_ = nullptr;
+  std::function<bool(
+      const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig> &)>
+      animationFunc_ = nullptr;
 
-    uint64_t symbolId_ = 0;
+  uint64_t symbolId_ = 0;
 };
-}
-}
-}
+} // namespace SPText
+} // namespace Rosen
+} // namespace OHOS
 #endif

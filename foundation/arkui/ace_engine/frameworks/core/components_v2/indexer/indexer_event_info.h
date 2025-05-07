@@ -20,22 +20,21 @@
 
 namespace OHOS::Ace::V2 {
 class IndexerEventInfo : public BaseEventInfo, public EventToJSONStringAdapter {
-    DECLARE_RELATIONSHIP_OF_CLASSES(IndexerEventInfo, BaseEventInfo, EventToJSONStringAdapter);
+  DECLARE_RELATIONSHIP_OF_CLASSES(IndexerEventInfo, BaseEventInfo,
+                                  EventToJSONStringAdapter);
+
 public:
-    explicit IndexerEventInfo(int32_t selectedIndex) : BaseEventInfo("indexer"), selectedIndex_(selectedIndex)
-    {}
+  explicit IndexerEventInfo(int32_t selectedIndex)
+      : BaseEventInfo("indexer"), selectedIndex_(selectedIndex) {}
 
-    ~IndexerEventInfo() = default;
+  ~IndexerEventInfo() = default;
 
-    std::string ToJSONString() const override;
+  std::string ToJSONString() const override;
 
-    int32_t GetSelectedIndex() const
-    {
-        return selectedIndex_;
-    }
+  int32_t GetSelectedIndex() const { return selectedIndex_; }
 
 private:
-    int32_t selectedIndex_ = 0;
+  int32_t selectedIndex_ = 0;
 };
 } // namespace OHOS::Ace::V2
 

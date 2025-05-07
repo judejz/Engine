@@ -26,84 +26,55 @@ namespace OHOS::Ace {
 
 // The slider block in slider
 class BlockComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(BlockComponent, RenderComponent);
+  DECLARE_ACE_TYPE(BlockComponent, RenderComponent);
 
 public:
-    BlockComponent() = default;
-    ~BlockComponent() override = default;
+  BlockComponent() = default;
+  ~BlockComponent() override = default;
 
-    RefPtr<Element> CreateElement() override
-    {
-        // never use element to create element tree.
-        return nullptr;
-    }
+  RefPtr<Element> CreateElement() override {
+    // never use element to create element tree.
+    return nullptr;
+  }
 
-    const Color& GetBlockColor() const
-    {
-        return blockColor_;
-    }
+  const Color &GetBlockColor() const { return blockColor_; }
 
-    void SetBlockColor(const Color& color)
-    {
-        blockColor_ = color;
-    }
+  void SetBlockColor(const Color &color) { blockColor_ = color; }
 
-    const Dimension& GetBlockSize() const
-    {
-        return blockSize_;
-    }
+  const Dimension &GetBlockSize() const { return blockSize_; }
 
-    const Dimension& GetHotRegionWidth() const
-    {
-        return hotRegionWidth_;
-    }
+  const Dimension &GetHotRegionWidth() const { return hotRegionWidth_; }
 
-    const Dimension& GetHotRegionHeight() const
-    {
-        return hotRegionHeight_;
-    }
+  const Dimension &GetHotRegionHeight() const { return hotRegionHeight_; }
 
-    void SetBlockSize(const Dimension& size)
-    {
-        blockSize_ = size;
-    }
+  void SetBlockSize(const Dimension &size) { blockSize_ = size; }
 
-    void SetHotRegionWidth(const Dimension& width)
-    {
-        hotRegionWidth_ = width;
-    }
+  void SetHotRegionWidth(const Dimension &width) { hotRegionWidth_ = width; }
 
-    void SetHotRegionHeight(const Dimension& height)
-    {
-        hotRegionHeight_ = height;
-    }
+  void SetHotRegionHeight(const Dimension &height) {
+    hotRegionHeight_ = height;
+  }
 
-    const Color& GetHoverColor() const
-    {
-        return hoverColor_;
-    }
+  const Color &GetHoverColor() const { return hoverColor_; }
 
-    void SetHoverColor(const Color& color)
-    {
-        hoverColor_ = color;
-    }
+  void SetHoverColor(const Color &color) { hoverColor_ = color; }
 
 private:
-    Color hoverColor_;
-    Color blockColor_;
-    Dimension blockSize_;
-    Dimension hotRegionWidth_;
-    Dimension hotRegionHeight_;
+  Color hoverColor_;
+  Color blockColor_;
+  Dimension blockSize_;
+  Dimension hotRegionWidth_;
+  Dimension hotRegionHeight_;
 };
 
 class CircleBlock : public BlockComponent {
-    DECLARE_ACE_TYPE(CircleBlock, BlockComponent);
+  DECLARE_ACE_TYPE(CircleBlock, BlockComponent);
 
 public:
-    CircleBlock() = default;
-    ~CircleBlock() override = default;
+  CircleBlock() = default;
+  ~CircleBlock() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 };
 
 } // namespace OHOS::Ace

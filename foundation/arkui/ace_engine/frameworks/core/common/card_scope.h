@@ -29,26 +29,22 @@ constexpr uint64_t INVALID_CARD_ID = 0;
 
 class ACE_EXPORT CardScope {
 public:
-    explicit CardScope(uint64_t id)
-    {
-        restoreId_ = CardScope::CurrentId();
-        CardScope::UpdateCurrent(id);
-    }
+  explicit CardScope(uint64_t id) {
+    restoreId_ = CardScope::CurrentId();
+    CardScope::UpdateCurrent(id);
+  }
 
-    ~CardScope()
-    {
-        CardScope::UpdateCurrent(restoreId_);
-    }
+  ~CardScope() { CardScope::UpdateCurrent(restoreId_); }
 
-    static uint64_t CurrentId();
+  static uint64_t CurrentId();
 
-    static void UpdateCurrent(uint64_t id);
+  static void UpdateCurrent(uint64_t id);
 
 private:
-    static thread_local uint64_t currentId_;
-    uint64_t restoreId_ = INVALID_CARD_ID;
+  static thread_local uint64_t currentId_;
+  uint64_t restoreId_ = INVALID_CARD_ID;
 
-    ACE_DISALLOW_COPY_AND_MOVE(CardScope);
+  ACE_DISALLOW_COPY_AND_MOVE(CardScope);
 };
 
 } // namespace OHOS::Ace

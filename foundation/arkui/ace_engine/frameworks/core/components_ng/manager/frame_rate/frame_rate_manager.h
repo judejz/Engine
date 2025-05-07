@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_FRAME_RATE_FRAME_RATE_MANAGER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_FRAME_RATE_FRAME_RATE_MANAGER_H
 
-#include <unordered_map>
 #include <algorithm>
+#include <unordered_map>
 
 #include "base/memory/ace_type.h"
 #include "base/utils/noncopyable.h"
@@ -28,37 +28,37 @@ constexpr int32_t DISPLAY_SYNC_FRAME_RATE_TYPE = 3;
 constexpr int32_t ACE_COMPONENT_FRAME_RATE_TYPE = 4;
 
 class FrameRateManager : public virtual AceType {
-    DECLARE_ACE_TYPE(FrameRateManager, AceType);
+  DECLARE_ACE_TYPE(FrameRateManager, AceType);
 
 public:
-    FrameRateManager() = default;
-    ~FrameRateManager() override = default;
+  FrameRateManager() = default;
+  ~FrameRateManager() override = default;
 
-    bool IsRateChanged();
+  bool IsRateChanged();
 
-    void SetIsRateChanged(bool isChanged);
+  void SetIsRateChanged(bool isChanged);
 
-    void AddNodeRate(int32_t nodeId, int32_t rate = 0);
+  void AddNodeRate(int32_t nodeId, int32_t rate = 0);
 
-    void RemoveNodeRate(int32_t nodeId);
+  void RemoveNodeRate(int32_t nodeId);
 
-    void UpdateNodeRate(int32_t nodeId, int32_t rate);
+  void UpdateNodeRate(int32_t nodeId, int32_t rate);
 
-    void SetAnimateRate(int32_t rate);
+  void SetAnimateRate(int32_t rate);
 
-    void SetDisplaySyncRate(int32_t displaySyncRate);
+  void SetDisplaySyncRate(int32_t displaySyncRate);
 
-    int32_t GetDisplaySyncRate() const;
+  int32_t GetDisplaySyncRate() const;
 
-    std::pair<int32_t, int32_t> GetExpectedRate();
+  std::pair<int32_t, int32_t> GetExpectedRate();
 
 private:
-    std::unordered_map<int32_t, int32_t> nodeRateMap_;
-    bool isRateChanged_ = false;
-    int32_t displaySyncRate_ = 0;
-    int32_t animateRate_ = 0;
+  std::unordered_map<int32_t, int32_t> nodeRateMap_;
+  bool isRateChanged_ = false;
+  int32_t displaySyncRate_ = 0;
+  int32_t animateRate_ = 0;
 
-    ACE_DISALLOW_COPY_AND_MOVE(FrameRateManager);
+  ACE_DISALLOW_COPY_AND_MOVE(FrameRateManager);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_FRAME_RATE_FRAME_RATE_MANAGER_H

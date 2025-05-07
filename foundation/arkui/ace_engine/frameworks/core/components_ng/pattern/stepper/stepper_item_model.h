@@ -26,19 +26,19 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT StepperItemModel {
 public:
-    static StepperItemModel* GetInstance();
-    virtual ~StepperItemModel() = default;
+  static StepperItemModel *GetInstance();
+  virtual ~StepperItemModel() = default;
 
-    virtual void Create() = 0;
-    virtual void SetPrevLabel(const std::string& leftLabel) = 0;
-    virtual void SetNextLabel(const std::string& rightLabel) = 0;
-    virtual void SetStatus(const std::string& labelStatus) = 0;
-    virtual void ResetPrevLabel() {}
-    virtual void ResetNextLabel() {}
+  virtual void Create() = 0;
+  virtual void SetPrevLabel(const std::string &leftLabel) = 0;
+  virtual void SetNextLabel(const std::string &rightLabel) = 0;
+  virtual void SetStatus(const std::string &labelStatus) = 0;
+  virtual void ResetPrevLabel() {}
+  virtual void ResetNextLabel() {}
 
 private:
-    static std::unique_ptr<StepperItemModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<StepperItemModel> instance_;
+  static std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace

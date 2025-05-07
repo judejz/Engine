@@ -23,25 +23,25 @@
 namespace OHOS::Ace {
 
 class RenderAbilityComponent : public RenderNode {
-    DECLARE_ACE_TYPE(RenderAbilityComponent, RenderNode);
+  DECLARE_ACE_TYPE(RenderAbilityComponent, RenderNode);
 
 public:
-    ~RenderAbilityComponent() override = default;
+  ~RenderAbilityComponent() override = default;
 
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 
 protected:
-    void OnGlobalPositionChanged() override;
-    void OnSizeChanged() override;
-    void ClearRenderObject() override;
+  void OnGlobalPositionChanged() override;
+  void OnSizeChanged() override;
+  void ClearRenderObject() override;
 
-    RefPtr<AbilityComponentDelegate> delegate_;
-    bool hasPositionInited_ = false;
+  RefPtr<AbilityComponentDelegate> delegate_;
+  bool hasPositionInited_ = false;
 
 private:
-    void UpdateRenderRect(bool isPositionChanged);
+  void UpdateRenderRect(bool isPositionChanged);
 };
 
 } // namespace OHOS::Ace

@@ -51,1553 +51,1181 @@ constexpr double BOX_END_SIZE = 100.0;
 constexpr double PERCENT_TRANSLATE = 100.0;
 
 enum class GradientDirection {
-    LEFT = 0,
-    TOP,
-    RIGHT,
-    BOTTOM,
-    LEFT_TOP,
-    LEFT_BOTTOM,
-    RIGHT_TOP,
-    RIGHT_BOTTOM,
-    NONE,
-    START_TO_END,
-    END_TO_START,
+  LEFT = 0,
+  TOP,
+  RIGHT,
+  BOTTOM,
+  LEFT_TOP,
+  LEFT_BOTTOM,
+  RIGHT_TOP,
+  RIGHT_BOTTOM,
+  NONE,
+  START_TO_END,
+  END_TO_START,
 };
 
 enum class GradientType {
-    LINEAR,
-    RADIAL,
-    SWEEP,
-    CONIC,
+  LINEAR,
+  RADIAL,
+  SWEEP,
+  CONIC,
 };
 
 enum class RadialSizeType {
-    CLOSEST_SIDE,
-    CLOSEST_CORNER,
-    FARTHEST_SIDE,
-    FARTHEST_CORNER,
-    NONE,
+  CLOSEST_SIDE,
+  CLOSEST_CORNER,
+  FARTHEST_SIDE,
+  FARTHEST_CORNER,
+  NONE,
 };
 
 enum class RadialShapeType {
-    CIRCLE,
-    ELLIPSE,
-    NONE,
+  CIRCLE,
+  ELLIPSE,
+  NONE,
 };
 
 enum class SpreadMethod {
-    PAD,
-    REFLECT,
-    REPEAT,
+  PAD,
+  REFLECT,
+  REPEAT,
 };
 
-
 enum class ThemeColorMode {
-    SYSTEM = 0,
-    LIGHT,
-    DARK,
+  SYSTEM = 0,
+  LIGHT,
+  DARK,
 };
 
 struct MotionBlurAnchor {
-    float x = 0.0f;
-    float y = 0.0f;
-    bool operator==(const MotionBlurAnchor& other) const
-    {
-        return NearEqual(x, other.x) && NearEqual(y, other.y);
-    }
-    bool operator!=(const MotionBlurAnchor& other) const
-    {
-        return !operator==(other);
-    }
+  float x = 0.0f;
+  float y = 0.0f;
+  bool operator==(const MotionBlurAnchor &other) const {
+    return NearEqual(x, other.x) && NearEqual(y, other.y);
+  }
+  bool operator!=(const MotionBlurAnchor &other) const {
+    return !operator==(other);
+  }
 };
 
 struct MotionBlurOption {
-    float radius = 0.0f;
-    MotionBlurAnchor anchor;
-    bool operator==(const MotionBlurOption& other) const
-    {
-        return NearEqual(radius, other.radius) && anchor == other.anchor;
-    }
-    bool operator!=(const MotionBlurOption& other) const
-    {
-        return !operator==(other);
-    }
+  float radius = 0.0f;
+  MotionBlurAnchor anchor;
+  bool operator==(const MotionBlurOption &other) const {
+    return NearEqual(radius, other.radius) && anchor == other.anchor;
+  }
+  bool operator!=(const MotionBlurOption &other) const {
+    return !operator==(other);
+  }
 };
 
 struct BlurStyleOption {
-    BlurStyle blurStyle = BlurStyle::NO_MATERIAL;
-    ThemeColorMode colorMode = ThemeColorMode::SYSTEM;
-    AdaptiveColor adaptiveColor = AdaptiveColor::DEFAULT;
-    double scale = 1.0;
-    BlurOption blurOption;
-    bool operator==(const BlurStyleOption& other) const
-    {
-        return blurStyle == other.blurStyle && colorMode == other.colorMode && adaptiveColor == other.adaptiveColor &&
-               NearEqual(scale, other.scale);
+  BlurStyle blurStyle = BlurStyle::NO_MATERIAL;
+  ThemeColorMode colorMode = ThemeColorMode::SYSTEM;
+  AdaptiveColor adaptiveColor = AdaptiveColor::DEFAULT;
+  double scale = 1.0;
+  BlurOption blurOption;
+  bool operator==(const BlurStyleOption &other) const {
+    return blurStyle == other.blurStyle && colorMode == other.colorMode &&
+           adaptiveColor == other.adaptiveColor &&
+           NearEqual(scale, other.scale);
+  }
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const NG::InspectorFilter &filter) const {
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const NG::InspectorFilter& filter) const
-    {
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        static const char* STYLE[] = { "BlurStyle.NONE", "BlurStyle.Thin", "BlurStyle.Regular", "BlurStyle.Thick",
-            "BlurStyle.BACKGROUND_THIN", "BlurStyle.BACKGROUND_REGULAR", "BlurStyle.BACKGROUND_THICK",
-            "BlurStyle.BACKGROUND_ULTRA_THICK", "BlurStyle.COMPONENT_ULTRA_THIN", "BlurStyle.COMPONENT_THIN",
-            "BlurStyle.COMPONENT_REGULAR", "BlurStyle.COMPONENT_THICK", "BlurStyle.COMPONENT_ULTRA_THICK" };
-        static const char* COLOR_MODE[] = { "ThemeColorMode.System", "ThemeColorMode.Light", "ThemeColorMode.Dark" };
-        static const char* ADAPTIVE_COLOR[] = { "AdaptiveColor.Default", "AdaptiveColor.Average" };
-        auto jsonBlurStyle = JsonUtil::Create(true);
-        jsonBlurStyle->Put("value", STYLE[static_cast<int>(blurStyle)]);
-        auto jsonBlurStyleOption = JsonUtil::Create(true);
-        jsonBlurStyleOption->Put("colorMode", COLOR_MODE[static_cast<int>(colorMode)]);
-        jsonBlurStyleOption->Put("adaptiveColor", ADAPTIVE_COLOR[static_cast<int>(adaptiveColor)]);
-        jsonBlurStyleOption->Put("scale", scale);
-        jsonBlurStyle->Put("options", jsonBlurStyleOption);
+    static const char *STYLE[] = {"BlurStyle.NONE",
+                                  "BlurStyle.Thin",
+                                  "BlurStyle.Regular",
+                                  "BlurStyle.Thick",
+                                  "BlurStyle.BACKGROUND_THIN",
+                                  "BlurStyle.BACKGROUND_REGULAR",
+                                  "BlurStyle.BACKGROUND_THICK",
+                                  "BlurStyle.BACKGROUND_ULTRA_THICK",
+                                  "BlurStyle.COMPONENT_ULTRA_THIN",
+                                  "BlurStyle.COMPONENT_THIN",
+                                  "BlurStyle.COMPONENT_REGULAR",
+                                  "BlurStyle.COMPONENT_THICK",
+                                  "BlurStyle.COMPONENT_ULTRA_THICK"};
+    static const char *COLOR_MODE[] = {
+        "ThemeColorMode.System", "ThemeColorMode.Light", "ThemeColorMode.Dark"};
+    static const char *ADAPTIVE_COLOR[] = {"AdaptiveColor.Default",
+                                           "AdaptiveColor.Average"};
+    auto jsonBlurStyle = JsonUtil::Create(true);
+    jsonBlurStyle->Put("value", STYLE[static_cast<int>(blurStyle)]);
+    auto jsonBlurStyleOption = JsonUtil::Create(true);
+    jsonBlurStyleOption->Put("colorMode",
+                             COLOR_MODE[static_cast<int>(colorMode)]);
+    jsonBlurStyleOption->Put("adaptiveColor",
+                             ADAPTIVE_COLOR[static_cast<int>(adaptiveColor)]);
+    jsonBlurStyleOption->Put("scale", scale);
+    jsonBlurStyle->Put("options", jsonBlurStyleOption);
 
-        json->PutExtAttr("backgroundBlurStyle", jsonBlurStyle, filter);
-    }
+    json->PutExtAttr("backgroundBlurStyle", jsonBlurStyle, filter);
+  }
 };
 
 struct MenuPreviewAnimationOptions {
-    float scaleFrom { -1.0f };
-    float scaleTo { -1.0f };
+  float scaleFrom{-1.0f};
+  float scaleTo{-1.0f};
 };
 
-
-
 struct BrightnessOption {
-    double rate { 1.0f };
-    double lightUpDegree { 0.0f };
-    double cubicCoeff { 0.0f };
-    double quadCoeff { 0.0f };
-    double saturation { 1.0f };
-    std::vector<float> posRGB = { 0.0f, 0.0f, 0.0f };
-    std::vector<float> negRGB = { 0.0f, 0.0f, 0.0f };
-    double fraction { 1.0f };
-    bool operator==(const BrightnessOption& other) const
-    {
-        return NearEqual(rate, other.rate) && NearEqual(lightUpDegree, other.lightUpDegree) &&
-               NearEqual(cubicCoeff, other.cubicCoeff) && NearEqual(quadCoeff, other.quadCoeff) &&
-               NearEqual(saturation, other.saturation) && posRGB == other.posRGB && negRGB == other.negRGB &&
-               NearEqual(fraction, other.fraction);
+  double rate{1.0f};
+  double lightUpDegree{0.0f};
+  double cubicCoeff{0.0f};
+  double quadCoeff{0.0f};
+  double saturation{1.0f};
+  std::vector<float> posRGB = {0.0f, 0.0f, 0.0f};
+  std::vector<float> negRGB = {0.0f, 0.0f, 0.0f};
+  double fraction{1.0f};
+  bool operator==(const BrightnessOption &other) const {
+    return NearEqual(rate, other.rate) &&
+           NearEqual(lightUpDegree, other.lightUpDegree) &&
+           NearEqual(cubicCoeff, other.cubicCoeff) &&
+           NearEqual(quadCoeff, other.quadCoeff) &&
+           NearEqual(saturation, other.saturation) && posRGB == other.posRGB &&
+           negRGB == other.negRGB && NearEqual(fraction, other.fraction);
+  }
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const NG::InspectorFilter &filter) const {
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const NG::InspectorFilter& filter) const
-    {
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        auto jsonBrightnessOption = JsonUtil::Create(true);
-        jsonBrightnessOption->Put("rate", rate);
-        jsonBrightnessOption->Put("lightUpDegree", lightUpDegree);
-        jsonBrightnessOption->Put("cubicCoeff", cubicCoeff);
-        jsonBrightnessOption->Put("quadCoeff", quadCoeff);
-        auto posRGBstr = "[0.0,0.0,0.0]";
-        if (posRGB.size() > 1) {
-            posRGBstr =
-                ("[" + std::to_string(posRGB[0]) + "," + std::to_string(posRGB[1]) + "," +
-                std::to_string(posRGB[2]) + "]").c_str();
-        }
-        jsonBrightnessOption->Put("posRGB", posRGBstr);
-        auto negRGBstr = "[0.0,0.0,0.0]";
-        if (negRGB.size() > 1) {
-            negRGBstr =
-                ("[" + std::to_string(negRGB[0]) + "," + std::to_string(negRGB[1]) + "," +
-                std::to_string(negRGB[2]) + "]").c_str();
-        }
-        jsonBrightnessOption->Put("negRGB", negRGBstr);
-        jsonBrightnessOption->Put("fraction", fraction);
-        json->PutExtAttr("brightnessEffect", jsonBrightnessOption, filter);
+    auto jsonBrightnessOption = JsonUtil::Create(true);
+    jsonBrightnessOption->Put("rate", rate);
+    jsonBrightnessOption->Put("lightUpDegree", lightUpDegree);
+    jsonBrightnessOption->Put("cubicCoeff", cubicCoeff);
+    jsonBrightnessOption->Put("quadCoeff", quadCoeff);
+    auto posRGBstr = "[0.0,0.0,0.0]";
+    if (posRGB.size() > 1) {
+      posRGBstr =
+          ("[" + std::to_string(posRGB[0]) + "," + std::to_string(posRGB[1]) +
+           "," + std::to_string(posRGB[2]) + "]")
+              .c_str();
     }
+    jsonBrightnessOption->Put("posRGB", posRGBstr);
+    auto negRGBstr = "[0.0,0.0,0.0]";
+    if (negRGB.size() > 1) {
+      negRGBstr =
+          ("[" + std::to_string(negRGB[0]) + "," + std::to_string(negRGB[1]) +
+           "," + std::to_string(negRGB[2]) + "]")
+              .c_str();
+    }
+    jsonBrightnessOption->Put("negRGB", negRGBstr);
+    jsonBrightnessOption->Put("fraction", fraction);
+    json->PutExtAttr("brightnessEffect", jsonBrightnessOption, filter);
+  }
 };
 
 struct PixStretchEffectOption {
-    Dimension left;
-    Dimension top;
-    Dimension right;
-    Dimension bottom;
-    bool operator==(const PixStretchEffectOption& other) const
-    {
-        return left == other.left && top == other.top && right == other.right && bottom == other.bottom;
-    }
+  Dimension left;
+  Dimension top;
+  Dimension right;
+  Dimension bottom;
+  bool operator==(const PixStretchEffectOption &other) const {
+    return left == other.left && top == other.top && right == other.right &&
+           bottom == other.bottom;
+  }
 
-    bool IsPercentOption() const
-    {
-        return (left.Unit() == DimensionUnit::PERCENT && top.Unit() == DimensionUnit::PERCENT &&
-                right.Unit() == DimensionUnit::PERCENT && bottom.Unit() == DimensionUnit::PERCENT);
-    }
+  bool IsPercentOption() const {
+    return (left.Unit() == DimensionUnit::PERCENT &&
+            top.Unit() == DimensionUnit::PERCENT &&
+            right.Unit() == DimensionUnit::PERCENT &&
+            bottom.Unit() == DimensionUnit::PERCENT);
+  }
 
-    void ResetValue()
-    {
-        left = Dimension(0.0f);
-        top = Dimension(0.0f);
-        right = Dimension(0.0f);
-        bottom = Dimension(0.0f);
-    }
+  void ResetValue() {
+    left = Dimension(0.0f);
+    top = Dimension(0.0f);
+    right = Dimension(0.0f);
+    bottom = Dimension(0.0f);
+  }
 
-    std::string ToString() const
-    {
-        return std::string("PixStretchEffectOption (")
-            .append(left.ToString())
-            .append(",")
-            .append(top.ToString())
-            .append(",")
-            .append(right.ToString())
-            .append(",")
-            .append(bottom.ToString())
-            .append(")");
-    }
+  std::string ToString() const {
+    return std::string("PixStretchEffectOption (")
+        .append(left.ToString())
+        .append(",")
+        .append(top.ToString())
+        .append(",")
+        .append(right.ToString())
+        .append(",")
+        .append(bottom.ToString())
+        .append(")");
+  }
 };
 
 struct LinearGradientInfo {
-    double x1 = 0.0;
-    double x2 = 0.0;
-    double y1 = 0.0;
-    double y2 = 0.0;
+  double x1 = 0.0;
+  double x2 = 0.0;
+  double y1 = 0.0;
+  double y2 = 0.0;
 };
 
 struct RadialGradientInfo {
-    double r = 0.0;
-    double cx = 0.0;
-    double cy = 0.0;
-    double fx = 0.0;
-    double fy = 0.0;
+  double r = 0.0;
+  double cx = 0.0;
+  double cy = 0.0;
+  double fx = 0.0;
+  double fy = 0.0;
 };
 
 class GradientColor final {
 public:
-    GradientColor() = default;
-    ~GradientColor() = default;
+  GradientColor() = default;
+  ~GradientColor() = default;
 
-    explicit GradientColor(const Color& color)
-    {
-        color_ = color;
-    }
+  explicit GradientColor(const Color &color) { color_ = color; }
 
-    void SetDimension(double value, DimensionUnit unit = DimensionUnit::PERCENT)
-    {
-        if (value < 0.0) {
-            return;
-        }
-        if (unit == DimensionUnit::PERCENT && value > BOX_END_SIZE) {
-            return;
-        }
-        dimension_ = Dimension(value, unit);
+  void SetDimension(double value, DimensionUnit unit = DimensionUnit::PERCENT) {
+    if (value < 0.0) {
+      return;
     }
+    if (unit == DimensionUnit::PERCENT && value > BOX_END_SIZE) {
+      return;
+    }
+    dimension_ = Dimension(value, unit);
+  }
 
-    void SetDimension(const Dimension& dimension)
-    {
-        if (dimension.Value() < 0.0) {
-            return;
-        }
-        if (dimension.Unit() == DimensionUnit::PERCENT && dimension.Value() > BOX_END_SIZE) {
-            return;
-        }
-        dimension_ = dimension;
+  void SetDimension(const Dimension &dimension) {
+    if (dimension.Value() < 0.0) {
+      return;
     }
+    if (dimension.Unit() == DimensionUnit::PERCENT &&
+        dimension.Value() > BOX_END_SIZE) {
+      return;
+    }
+    dimension_ = dimension;
+  }
 
-    void SetHasValue(bool hasValue)
-    {
-        hasValue_ = hasValue;
-    }
+  void SetHasValue(bool hasValue) { hasValue_ = hasValue; }
 
-    void SetColor(const Color& color)
-    {
-        color_ = color;
-    }
+  void SetColor(const Color &color) { color_ = color; }
 
-    const Color& GetColor() const
-    {
-        return color_;
-    }
+  const Color &GetColor() const { return color_; }
 
-    const Dimension& GetDimension() const
-    {
-        return dimension_;
-    }
+  const Dimension &GetDimension() const { return dimension_; }
 
-    bool GetHasValue() const
-    {
-        return hasValue_;
-    }
+  bool GetHasValue() const { return hasValue_; }
 
-    void SetOpacity(double opacity)
-    {
-        opacity_ = opacity;
-    }
+  void SetOpacity(double opacity) { opacity_ = opacity; }
 
-    double GetOpacity() const
-    {
-        return opacity_;
-    }
+  double GetOpacity() const { return opacity_; }
 
 private:
-    bool hasValue_ = true;
-    Color color_ { Color::TRANSPARENT };
-    Dimension dimension_ { BOX_END_SIZE, DimensionUnit::PERCENT };
-    double opacity_ = 1.0;
+  bool hasValue_ = true;
+  Color color_{Color::TRANSPARENT};
+  Dimension dimension_{BOX_END_SIZE, DimensionUnit::PERCENT};
+  double opacity_ = 1.0;
 };
 
 struct ACE_EXPORT RadialGradient {
-    // size type
-    std::optional<RadialSizeType> radialSizeType;
-    // shape circle or ellipse
-    std::optional<RadialShapeType> radialShape;
-    // size in x-axis
-    std::optional<AnimatableDimension> radialHorizontalSize;
-    // size in y-axis
-    std::optional<AnimatableDimension> radialVerticalSize;
-    // center of shape
-    std::optional<AnimatableDimension> radialCenterX;
-    std::optional<AnimatableDimension> radialCenterY;
+  // size type
+  std::optional<RadialSizeType> radialSizeType;
+  // shape circle or ellipse
+  std::optional<RadialShapeType> radialShape;
+  // size in x-axis
+  std::optional<AnimatableDimension> radialHorizontalSize;
+  // size in y-axis
+  std::optional<AnimatableDimension> radialVerticalSize;
+  // center of shape
+  std::optional<AnimatableDimension> radialCenterX;
+  std::optional<AnimatableDimension> radialCenterY;
 
-    std::optional<Dimension> fRadialCenterX;
-    std::optional<Dimension> fRadialCenterY;
+  std::optional<Dimension> fRadialCenterX;
+  std::optional<Dimension> fRadialCenterY;
 };
 
 struct ACE_EXPORT LinearGradient {
-    // direction in x-axis
-    std::optional<GradientDirection> linearX;
-    // direction in y-axis
-    std::optional<GradientDirection> linearY;
-    // angle of gradient line in bearing angle
-    std::optional<AnimatableDimension> angle;
+  // direction in x-axis
+  std::optional<GradientDirection> linearX;
+  // direction in y-axis
+  std::optional<GradientDirection> linearY;
+  // angle of gradient line in bearing angle
+  std::optional<AnimatableDimension> angle;
 
-    std::optional<Dimension> x1;
-    std::optional<Dimension> y1;
-    std::optional<Dimension> x2;
-    std::optional<Dimension> y2;
+  std::optional<Dimension> x1;
+  std::optional<Dimension> y1;
+  std::optional<Dimension> x2;
+  std::optional<Dimension> y2;
 
-    // is direction in x-axis
-    static bool IsXAxis(GradientDirection direction)
-    {
-        return (direction == GradientDirection::LEFT || direction == GradientDirection::RIGHT ||
-                direction == GradientDirection::START_TO_END || direction == GradientDirection::END_TO_START);
-    }
+  // is direction in x-axis
+  static bool IsXAxis(GradientDirection direction) {
+    return (direction == GradientDirection::LEFT ||
+            direction == GradientDirection::RIGHT ||
+            direction == GradientDirection::START_TO_END ||
+            direction == GradientDirection::END_TO_START);
+  }
 };
 
 struct ACE_EXPORT SweepGradient {
-    // center of x-axis
-    std::optional<AnimatableDimension> centerX;
-    // center of y-axis
-    std::optional<AnimatableDimension> centerY;
-    // startAngle in degree
-    std::optional<AnimatableDimension> startAngle;
-    // endAngle in degree
-    std::optional<AnimatableDimension> endAngle;
-    // rotation in degree
-    std::optional<AnimatableDimension> rotation;
+  // center of x-axis
+  std::optional<AnimatableDimension> centerX;
+  // center of y-axis
+  std::optional<AnimatableDimension> centerY;
+  // startAngle in degree
+  std::optional<AnimatableDimension> startAngle;
+  // endAngle in degree
+  std::optional<AnimatableDimension> endAngle;
+  // rotation in degree
+  std::optional<AnimatableDimension> rotation;
 };
 
 struct ACE_EXPORT ConicGradient {
-    // center of x-axis
-    std::optional<AnimatableDimension> centerX;
-    // center of y-axis
-    std::optional<AnimatableDimension> centerY;
-    // startAngle in radian
-    std::optional<AnimatableDimension> startAngle;
+  // center of x-axis
+  std::optional<AnimatableDimension> centerX;
+  // center of y-axis
+  std::optional<AnimatableDimension> centerY;
+  // startAngle in radian
+  std::optional<AnimatableDimension> startAngle;
 };
 
 class ACE_FORCE_EXPORT Gradient final {
 public:
-    void AddColor(const GradientColor& color);
+  void AddColor(const GradientColor &color);
 
-    void ClearColors();
+  void ClearColors();
 
-    bool IsSweepGradientValid() const
-    {
-        if (sweepGradient_.startAngle.has_value() && sweepGradient_.endAngle.has_value()) {
-            return LessOrEqual(sweepGradient_.startAngle.value().Value(), sweepGradient_.endAngle.value().Value());
-        }
-        if (sweepGradient_.startAngle.has_value() && !sweepGradient_.endAngle.has_value()) {
-            return LessOrEqual(sweepGradient_.startAngle.value().Value(), 0.0);
-        }
-        if (!sweepGradient_.startAngle.has_value() && sweepGradient_.endAngle.has_value()) {
-            return LessOrEqual(0.0, sweepGradient_.endAngle.value().Value());
-        }
-        return true;
+  bool IsSweepGradientValid() const {
+    if (sweepGradient_.startAngle.has_value() &&
+        sweepGradient_.endAngle.has_value()) {
+      return LessOrEqual(sweepGradient_.startAngle.value().Value(),
+                         sweepGradient_.endAngle.value().Value());
     }
-
-    bool IsValid() const
-    {
-        if (GetType() == GradientType::SWEEP) {
-            return IsSweepGradientValid() && colors_.size() > 1;
-        }
-        return colors_.size() > 1;
+    if (sweepGradient_.startAngle.has_value() &&
+        !sweepGradient_.endAngle.has_value()) {
+      return LessOrEqual(sweepGradient_.startAngle.value().Value(), 0.0);
     }
-
-    void SetRepeat(bool repeat)
-    {
-        repeat_ = repeat;
+    if (!sweepGradient_.startAngle.has_value() &&
+        sweepGradient_.endAngle.has_value()) {
+      return LessOrEqual(0.0, sweepGradient_.endAngle.value().Value());
     }
+    return true;
+  }
 
-    bool GetRepeat() const
-    {
-        return repeat_;
+  bool IsValid() const {
+    if (GetType() == GradientType::SWEEP) {
+      return IsSweepGradientValid() && colors_.size() > 1;
     }
+    return colors_.size() > 1;
+  }
 
-    const std::vector<GradientColor>& GetColors() const
-    {
-        return colors_;
-    }
+  void SetRepeat(bool repeat) { repeat_ = repeat; }
 
-    const Offset& GetBeginOffset() const
-    {
-        return beginOffset_;
-    }
+  bool GetRepeat() const { return repeat_; }
 
-    void SetBeginOffset(const Offset& beginOffset)
-    {
-        beginOffset_ = beginOffset;
-    }
+  const std::vector<GradientColor> &GetColors() const { return colors_; }
 
-    const Offset& GetEndOffset() const
-    {
-        return endOffset_;
-    }
+  const Offset &GetBeginOffset() const { return beginOffset_; }
 
-    void SetEndOffset(const Offset& endOffset)
-    {
-        endOffset_ = endOffset;
-    }
+  void SetBeginOffset(const Offset &beginOffset) { beginOffset_ = beginOffset; }
 
-    double GetInnerRadius() const
-    {
-        return innerRadius_;
-    }
+  const Offset &GetEndOffset() const { return endOffset_; }
 
-    void SetInnerRadius(double innerRadius)
-    {
-        innerRadius_ = innerRadius;
-    }
+  void SetEndOffset(const Offset &endOffset) { endOffset_ = endOffset; }
 
-    double GetOuterRadius() const
-    {
-        return outerRadius_;
-    }
+  double GetInnerRadius() const { return innerRadius_; }
 
-    void SetOuterRadius(double outerRadius)
-    {
-        outerRadius_ = outerRadius;
-    }
+  void SetInnerRadius(double innerRadius) { innerRadius_ = innerRadius; }
 
-    GradientType GetType() const
-    {
-        return type_;
-    }
+  double GetOuterRadius() const { return outerRadius_; }
 
-    void SetType(GradientType type)
-    {
-        type_ = type;
-    }
+  void SetOuterRadius(double outerRadius) { outerRadius_ = outerRadius; }
 
-    std::string ToString() const
-    {
-        return std::string("Gradient (")
-            .append(beginOffset_.ToString())
-            .append(",")
-            .append(std::to_string(innerRadius_))
-            .append(" --- ")
-            .append(endOffset_.ToString())
-            .append(",")
-            .append(std::to_string(outerRadius_))
-            .append(")");
-    }
+  GradientType GetType() const { return type_; }
 
-    SweepGradient& GetSweepGradient()
-    {
-        return sweepGradient_;
-    }
+  void SetType(GradientType type) { type_ = type; }
 
-    const SweepGradient& GetSweepGradient() const
-    {
-        return sweepGradient_;
-    }
+  std::string ToString() const {
+    return std::string("Gradient (")
+        .append(beginOffset_.ToString())
+        .append(",")
+        .append(std::to_string(innerRadius_))
+        .append(" --- ")
+        .append(endOffset_.ToString())
+        .append(",")
+        .append(std::to_string(outerRadius_))
+        .append(")");
+  }
 
-    void SetSweepGradient(const SweepGradient& sweepGradient)
-    {
-        sweepGradient_ = sweepGradient;
-    }
+  SweepGradient &GetSweepGradient() { return sweepGradient_; }
 
-    ConicGradient& GetConicGradient()
-    {
-        return conicGradient_;
-    }
+  const SweepGradient &GetSweepGradient() const { return sweepGradient_; }
 
-    const ConicGradient& GetConicGradient() const
-    {
-        return conicGradient_;
-    }
+  void SetSweepGradient(const SweepGradient &sweepGradient) {
+    sweepGradient_ = sweepGradient;
+  }
 
-    void SetConicGradient(const ConicGradient& conicGradient)
-    {
-        conicGradient_ = conicGradient;
-    }
+  ConicGradient &GetConicGradient() { return conicGradient_; }
 
-    RadialGradient& GetRadialGradient()
-    {
-        return radialGradient_;
-    }
+  const ConicGradient &GetConicGradient() const { return conicGradient_; }
 
-    const RadialGradient& GetRadialGradient() const
-    {
-        return radialGradient_;
-    }
+  void SetConicGradient(const ConicGradient &conicGradient) {
+    conicGradient_ = conicGradient;
+  }
 
-    void SetRadialGradient(const RadialGradient& radialGradient)
-    {
-        radialGradient_ = radialGradient;
-    }
+  RadialGradient &GetRadialGradient() { return radialGradient_; }
 
-    LinearGradient& GetLinearGradient()
-    {
-        return linearGradient_;
-    }
+  const RadialGradient &GetRadialGradient() const { return radialGradient_; }
 
-    const LinearGradient& GetLinearGradient() const
-    {
-        return linearGradient_;
-    }
+  void SetRadialGradient(const RadialGradient &radialGradient) {
+    radialGradient_ = radialGradient;
+  }
 
-    void SetLinearGradient(const LinearGradient& linearGradient)
-    {
-        linearGradient_ = linearGradient;
-    }
+  LinearGradient &GetLinearGradient() { return linearGradient_; }
 
-    void SetDirection(const GradientDirection& direction)
-    {
-        if (LinearGradient::IsXAxis(direction)) {
-            linearGradient_.linearX = direction;
-        } else {
-            linearGradient_.linearY = direction;
-        }
-    }
+  const LinearGradient &GetLinearGradient() const { return linearGradient_; }
 
-    void SetSpreadMethod(SpreadMethod spreadMethod)
-    {
-        spreadMethod_ = spreadMethod;
-    }
+  void SetLinearGradient(const LinearGradient &linearGradient) {
+    linearGradient_ = linearGradient;
+  }
 
-    void SetGradientTransform(const std::string& gradientTransform)
-    {
-        gradientTransform_ = gradientTransform;
+  void SetDirection(const GradientDirection &direction) {
+    if (LinearGradient::IsXAxis(direction)) {
+      linearGradient_.linearX = direction;
+    } else {
+      linearGradient_.linearY = direction;
     }
+  }
 
-    SpreadMethod GetSpreadMethod() const
-    {
-        return spreadMethod_;
-    }
+  void SetSpreadMethod(SpreadMethod spreadMethod) {
+    spreadMethod_ = spreadMethod;
+  }
 
-    const std::string& GetGradientTransform() const
-    {
-        return gradientTransform_;
-    }
+  void SetGradientTransform(const std::string &gradientTransform) {
+    gradientTransform_ = gradientTransform;
+  }
 
-    const RadialGradientInfo& GetRadialGradientInfo() const
-    {
-        return radialGradientInfo_;
-    }
+  SpreadMethod GetSpreadMethod() const { return spreadMethod_; }
 
-    void SetRadialGradientInfo(const RadialGradientInfo& radialGradientInfo)
-    {
-        radialGradientInfo_ = radialGradientInfo;
-    }
+  const std::string &GetGradientTransform() const { return gradientTransform_; }
 
-    const LinearGradientInfo& GetLinearGradientInfo() const
-    {
-        return linearGradientInfo_;
-    }
+  const RadialGradientInfo &GetRadialGradientInfo() const {
+    return radialGradientInfo_;
+  }
 
-    void SetLinearGradientInfo(const LinearGradientInfo& linearGradientInfo)
-    {
-        linearGradientInfo_ = linearGradientInfo;
-    }
+  void SetRadialGradientInfo(const RadialGradientInfo &radialGradientInfo) {
+    radialGradientInfo_ = radialGradientInfo;
+  }
+
+  const LinearGradientInfo &GetLinearGradientInfo() const {
+    return linearGradientInfo_;
+  }
+
+  void SetLinearGradientInfo(const LinearGradientInfo &linearGradientInfo) {
+    linearGradientInfo_ = linearGradientInfo;
+  }
 
 private:
-    GradientType type_ = GradientType::LINEAR;
-    bool repeat_ = false;
-    std::vector<GradientColor> colors_;
-    // for RadialGradient
-    RadialGradient radialGradient_;
-    // for LinearGradient
-    LinearGradient linearGradient_;
-    // for SweepGradient
-    SweepGradient sweepGradient_;
-    // for ConicGradient
-    ConicGradient conicGradient_;
-    // used for CanvasLinearGradient
-    Offset beginOffset_;
-    Offset endOffset_;
-    // used for CanvasRadialGradient
-    double innerRadius_ = 0.0;
-    double outerRadius_ = 0.0;
-    SpreadMethod spreadMethod_ = SpreadMethod::PAD;
-    std::string gradientTransform_;
-    LinearGradientInfo linearGradientInfo_;
-    RadialGradientInfo radialGradientInfo_;
+  GradientType type_ = GradientType::LINEAR;
+  bool repeat_ = false;
+  std::vector<GradientColor> colors_;
+  // for RadialGradient
+  RadialGradient radialGradient_;
+  // for LinearGradient
+  LinearGradient linearGradient_;
+  // for SweepGradient
+  SweepGradient sweepGradient_;
+  // for ConicGradient
+  ConicGradient conicGradient_;
+  // used for CanvasLinearGradient
+  Offset beginOffset_;
+  Offset endOffset_;
+  // used for CanvasRadialGradient
+  double innerRadius_ = 0.0;
+  double outerRadius_ = 0.0;
+  SpreadMethod spreadMethod_ = SpreadMethod::PAD;
+  std::string gradientTransform_;
+  LinearGradientInfo linearGradientInfo_;
+  RadialGradientInfo radialGradientInfo_;
 };
 
 enum class ACE_EXPORT BackgroundImageSizeType {
-    CONTAIN = 0,
-    COVER,
-    AUTO,
-    FILL,
-    LENGTH,
-    PERCENT,
+  CONTAIN = 0,
+  COVER,
+  AUTO,
+  FILL,
+  LENGTH,
+  PERCENT,
 };
 
 enum class ACE_EXPORT ClickEffectLevel {
-    UNDEFINED = -1,
-    LIGHT = 0,
-    MIDDLE,
-    HEAVY,
+  UNDEFINED = -1,
+  LIGHT = 0,
+  MIDDLE,
+  HEAVY,
 };
 
 struct ClickEffectInfo {
-    ClickEffectLevel level = ClickEffectLevel::LIGHT;
-    float scaleNumber = 0.0f;
-    bool operator==(const ClickEffectInfo& other) const
-    {
-        return level == other.level && NearEqual(scaleNumber, other.scaleNumber);
-    }
+  ClickEffectLevel level = ClickEffectLevel::LIGHT;
+  float scaleNumber = 0.0f;
+  bool operator==(const ClickEffectInfo &other) const {
+    return level == other.level && NearEqual(scaleNumber, other.scaleNumber);
+  }
 };
 
 class ACE_FORCE_EXPORT BackgroundImageSize final {
 public:
-    BackgroundImageSize() = default;
-    BackgroundImageSize(BackgroundImageSizeType type, double value) : typeX_(type), valueX_(value) {}
-    BackgroundImageSize(BackgroundImageSizeType typeX, double valueX, BackgroundImageSizeType typeY, double valueY)
-        : typeX_(typeX), valueX_(valueX), typeY_(typeY), valueY_(valueY)
-    {}
-    ~BackgroundImageSize() = default;
+  BackgroundImageSize() = default;
+  BackgroundImageSize(BackgroundImageSizeType type, double value)
+      : typeX_(type), valueX_(value) {}
+  BackgroundImageSize(BackgroundImageSizeType typeX, double valueX,
+                      BackgroundImageSizeType typeY, double valueY)
+      : typeX_(typeX), valueX_(valueX), typeY_(typeY), valueY_(valueY) {}
+  ~BackgroundImageSize() = default;
 
-    void SetSizeTypeX(BackgroundImageSizeType type);
-    void SetSizeTypeY(BackgroundImageSizeType type);
-    void SetSizeValueX(double value);
-    void SetSizeValueY(double value);
-    bool IsValid() const;
-    BackgroundImageSizeType GetSizeTypeX() const;
-    BackgroundImageSizeType GetSizeTypeY() const;
-    double GetSizeValueX() const;
-    double GetSizeValueY() const;
+  void SetSizeTypeX(BackgroundImageSizeType type);
+  void SetSizeTypeY(BackgroundImageSizeType type);
+  void SetSizeValueX(double value);
+  void SetSizeValueY(double value);
+  bool IsValid() const;
+  BackgroundImageSizeType GetSizeTypeX() const;
+  BackgroundImageSizeType GetSizeTypeY() const;
+  double GetSizeValueX() const;
+  double GetSizeValueY() const;
 
-    BackgroundImageSize operator+(const BackgroundImageSize& size) const;
-    BackgroundImageSize operator-(const BackgroundImageSize& size) const;
-    BackgroundImageSize operator*(double value) const;
+  BackgroundImageSize operator+(const BackgroundImageSize &size) const;
+  BackgroundImageSize operator-(const BackgroundImageSize &size) const;
+  BackgroundImageSize operator*(double value) const;
 
-    bool operator==(const BackgroundImageSize& size) const;
-    bool operator!=(const BackgroundImageSize& size) const;
+  bool operator==(const BackgroundImageSize &size) const;
+  bool operator!=(const BackgroundImageSize &size) const;
 
-    std::string ToString() const;
+  std::string ToString() const;
 
 private:
-    BackgroundImageSizeType typeX_ { BackgroundImageSizeType::AUTO };
-    double valueX_ = 0.0;
-    BackgroundImageSizeType typeY_ { BackgroundImageSizeType::AUTO };
-    double valueY_ = 0.0;
+  BackgroundImageSizeType typeX_{BackgroundImageSizeType::AUTO};
+  double valueX_ = 0.0;
+  BackgroundImageSizeType typeY_{BackgroundImageSizeType::AUTO};
+  double valueY_ = 0.0;
 };
 
 enum class ACE_EXPORT BackgroundImagePositionType {
-    PERCENT = 0,
-    PX,
+  PERCENT = 0,
+  PX,
 };
 
 class ACE_EXPORT BackgroundImagePosition {
 public:
-    BackgroundImagePosition() = default;
-    ~BackgroundImagePosition() = default;
-    BackgroundImagePosition(
-        BackgroundImagePositionType typeX, double valueX, BackgroundImagePositionType typeY, double valueY)
-        : typeX_(typeX), typeY_(typeY), valueX_(AnimatableDimension(valueX)), valueY_(AnimatableDimension(valueY))
-    {}
+  BackgroundImagePosition() = default;
+  ~BackgroundImagePosition() = default;
+  BackgroundImagePosition(BackgroundImagePositionType typeX, double valueX,
+                          BackgroundImagePositionType typeY, double valueY)
+      : typeX_(typeX), typeY_(typeY), valueX_(AnimatableDimension(valueX)),
+        valueY_(AnimatableDimension(valueY)) {}
 
-    void SetContextAndCallback(const WeakPtr<PipelineContext>& context, const RenderNodeAnimationCallback& callback)
-    {
-        valueX_.SetContextAndCallback(context, callback);
-        valueY_.SetContextAndCallback(context, callback);
+  void SetContextAndCallback(const WeakPtr<PipelineContext> &context,
+                             const RenderNodeAnimationCallback &callback) {
+    valueX_.SetContextAndCallback(context, callback);
+    valueY_.SetContextAndCallback(context, callback);
+  }
+
+  void SetSizeTypeX(BackgroundImagePositionType type) { typeX_ = type; }
+
+  void SetSizeX(const AnimatableDimension &sizeX) {
+    if (sizeX.Unit() == DimensionUnit::PERCENT) {
+      typeX_ = BackgroundImagePositionType::PERCENT;
+    } else {
+      typeX_ = BackgroundImagePositionType::PX;
     }
+    valueX_ = sizeX;
+  }
 
-    void SetSizeTypeX(BackgroundImagePositionType type)
-    {
-        typeX_ = type;
+  void SetSizeTypeY(BackgroundImagePositionType type) { typeY_ = type; }
+
+  void SetSizeY(const AnimatableDimension &sizeY) {
+    if (sizeY.Unit() == DimensionUnit::PERCENT) {
+      typeY_ = BackgroundImagePositionType::PERCENT;
+    } else {
+      typeY_ = BackgroundImagePositionType::PX;
     }
+    valueY_ = sizeY;
+  }
 
-    void SetSizeX(const AnimatableDimension& sizeX)
-    {
-        if (sizeX.Unit() == DimensionUnit::PERCENT) {
-            typeX_ = BackgroundImagePositionType::PERCENT;
-        } else {
-            typeX_ = BackgroundImagePositionType::PX;
-        }
-        valueX_ = sizeX;
-    }
+  void SetSizeValueX(double value) { valueX_ = AnimatableDimension(value); }
 
-    void SetSizeTypeY(BackgroundImagePositionType type)
-    {
-        typeY_ = type;
-    }
+  void SetSizeValueY(double value) { valueY_ = AnimatableDimension(value); }
 
-    void SetSizeY(const AnimatableDimension& sizeY)
-    {
-        if (sizeY.Unit() == DimensionUnit::PERCENT) {
-            typeY_ = BackgroundImagePositionType::PERCENT;
-        } else {
-            typeY_ = BackgroundImagePositionType::PX;
-        }
-        valueY_ = sizeY;
-    }
+  void SetIsAlign(bool isAlign) { isAlign_ = isAlign; }
 
-    void SetSizeValueX(double value)
-    {
-        valueX_ = AnimatableDimension(value);
-    }
+  BackgroundImagePositionType GetSizeTypeX() const { return typeX_; }
 
-    void SetSizeValueY(double value)
-    {
-        valueY_ = AnimatableDimension(value);
-    }
+  BackgroundImagePositionType GetSizeTypeY() const { return typeY_; }
 
-    void SetIsAlign(bool isAlign)
-    {
-        isAlign_ = isAlign;
-    }
+  const AnimatableDimension &GetSizeX() const { return valueX_; }
 
-    BackgroundImagePositionType GetSizeTypeX() const
-    {
-        return typeX_;
-    }
+  const AnimatableDimension &GetSizeY() const { return valueY_; }
 
-    BackgroundImagePositionType GetSizeTypeY() const
-    {
-        return typeY_;
-    }
+  double GetSizeValueX() const { return valueX_.Value(); }
 
-    const AnimatableDimension& GetSizeX() const
-    {
-        return valueX_;
-    }
+  double GetSizeValueY() const { return valueY_.Value(); }
 
-    const AnimatableDimension& GetSizeY() const
-    {
-        return valueY_;
-    }
+  bool IsAlign() const { return isAlign_; }
 
-    double GetSizeValueX() const
-    {
-        return valueX_.Value();
-    }
+  BackgroundImagePosition
+  operator+(const BackgroundImagePosition &position) const;
 
-    double GetSizeValueY() const
-    {
-        return valueY_.Value();
-    }
+  BackgroundImagePosition
+  operator-(const BackgroundImagePosition &position) const;
 
-    bool IsAlign() const
-    {
-        return isAlign_;
-    }
+  BackgroundImagePosition operator*(double value) const;
 
-    BackgroundImagePosition operator+(const BackgroundImagePosition& position) const;
+  bool operator==(const BackgroundImagePosition &backgroundImagePosition) const;
 
-    BackgroundImagePosition operator-(const BackgroundImagePosition& position) const;
+  bool operator!=(const BackgroundImagePosition &backgroundImagePosition) const;
 
-    BackgroundImagePosition operator*(double value) const;
-
-    bool operator==(const BackgroundImagePosition& backgroundImagePosition) const;
-
-    bool operator!=(const BackgroundImagePosition& backgroundImagePosition) const;
-
-    std::string ToString() const;
+  std::string ToString() const;
 
 private:
-    BackgroundImagePositionType typeX_ { BackgroundImagePositionType::PX };
-    BackgroundImagePositionType typeY_ { BackgroundImagePositionType::PX };
-    AnimatableDimension valueX_ = AnimatableDimension(-1.0);
-    AnimatableDimension valueY_ = AnimatableDimension(0.0);
-    bool isAlign_ = false;
+  BackgroundImagePositionType typeX_{BackgroundImagePositionType::PX};
+  BackgroundImagePositionType typeY_{BackgroundImagePositionType::PX};
+  AnimatableDimension valueX_ = AnimatableDimension(-1.0);
+  AnimatableDimension valueY_ = AnimatableDimension(0.0);
+  bool isAlign_ = false;
 };
 
 class ImageObjectPosition final : public BackgroundImagePosition {};
 
 class BackgroundImage final : public AceType {
-    DECLARE_ACE_TYPE(BackgroundImage, AceType);
+  DECLARE_ACE_TYPE(BackgroundImage, AceType);
 
 public:
-    BackgroundImage() = default;
-    ~BackgroundImage() override = default;
+  BackgroundImage() = default;
+  ~BackgroundImage() override = default;
 
-    const BackgroundImageSize& GetImageSize() const
-    {
-        return imageSize_;
-    }
+  const BackgroundImageSize &GetImageSize() const { return imageSize_; }
 
-    const BackgroundImagePosition& GetImagePosition() const
-    {
-        return imagePosition_;
-    }
+  const BackgroundImagePosition &GetImagePosition() const {
+    return imagePosition_;
+  }
 
-    ImageRepeat GetImageRepeat() const
-    {
-        return imageRepeat_;
-    }
+  ImageRepeat GetImageRepeat() const { return imageRepeat_; }
 
-    const std::string& GetSrc() const
-    {
-        return src_;
-    }
+  const std::string &GetSrc() const { return src_; }
 
-    void SetImageSize(BackgroundImageSize imageSize)
-    {
-        imageSize_ = imageSize;
-    }
+  void SetImageSize(BackgroundImageSize imageSize) { imageSize_ = imageSize; }
 
-    void SetImageSize(BackgroundImageSizeType type, double value = FULL_IMG_SIZE)
-    {
-        imageSize_ = BackgroundImageSize(type, value);
-    }
+  void SetImageSize(BackgroundImageSizeType type,
+                    double value = FULL_IMG_SIZE) {
+    imageSize_ = BackgroundImageSize(type, value);
+  }
 
-    void SetImageSize(BackgroundImageSizeType typeX, double valueX, BackgroundImageSizeType typeY, double valueY)
-    {
-        imageSize_ = BackgroundImageSize(typeX, valueX, typeY, valueY);
-    }
+  void SetImageSize(BackgroundImageSizeType typeX, double valueX,
+                    BackgroundImageSizeType typeY, double valueY) {
+    imageSize_ = BackgroundImageSize(typeX, valueX, typeY, valueY);
+  }
 
-    void SetImagePosition(const BackgroundImagePosition& imagePosition)
-    {
-        imagePosition_ = imagePosition;
-    }
+  void SetImagePosition(const BackgroundImagePosition &imagePosition) {
+    imagePosition_ = imagePosition;
+  }
 
-    void SetImagePosition(
-        BackgroundImagePositionType typeX, double valueX, BackgroundImagePositionType typeY, double valueY)
-    {
-        imagePosition_ = BackgroundImagePosition(typeX, valueX, typeY, valueY);
-    }
+  void SetImagePosition(BackgroundImagePositionType typeX, double valueX,
+                        BackgroundImagePositionType typeY, double valueY) {
+    imagePosition_ = BackgroundImagePosition(typeX, valueX, typeY, valueY);
+  }
 
-    void SetImageRepeat(const ImageRepeat& imageRepeat)
-    {
-        imageRepeat_ = imageRepeat;
-    }
+  void SetImageRepeat(const ImageRepeat &imageRepeat) {
+    imageRepeat_ = imageRepeat;
+  }
 
-    void SetSrc(const std::string& src, const RefPtr<ThemeConstants>& themeConstants)
-    {
-        // If match the regex, src with the outer "url()" removed is returned.
-        // Otherwise return a copy of src directly.
-        auto imgSrc = std::regex_replace(src, std::regex(R"(^url\(\s*['"]?\s*([^()]+?)\s*['"]?\s*\)$)"), "$1");
-        src_ = ThemeUtils::ProcessImageSource(imgSrc, themeConstants);
-    }
+  void SetSrc(const std::string &src,
+              const RefPtr<ThemeConstants> &themeConstants) {
+    // If match the regex, src with the outer "url()" removed is returned.
+    // Otherwise return a copy of src directly.
+    auto imgSrc = std::regex_replace(
+        src, std::regex(R"(^url\(\s*['"]?\s*([^()]+?)\s*['"]?\s*\)$)"), "$1");
+    src_ = ThemeUtils::ProcessImageSource(imgSrc, themeConstants);
+  }
 
-    void SetParsedSrc(const std::string& src)
-    {
-        // src is processed by ParseJsMedia function
-        src_ = src;
-    }
+  void SetParsedSrc(const std::string &src) {
+    // src is processed by ParseJsMedia function
+    src_ = src;
+  }
 
-    bool operator==(const BackgroundImage& image) const
-    {
-        bool fileName = src_ == image.GetSrc();
-        bool size = imageSize_ == image.GetImageSize();
-        bool position = imagePosition_ == image.GetImagePosition();
-        bool repeat = imageRepeat_ == image.GetImageRepeat();
-        return fileName && size && position && repeat;
-    }
+  bool operator==(const BackgroundImage &image) const {
+    bool fileName = src_ == image.GetSrc();
+    bool size = imageSize_ == image.GetImageSize();
+    bool position = imagePosition_ == image.GetImagePosition();
+    bool repeat = imageRepeat_ == image.GetImageRepeat();
+    return fileName && size && position && repeat;
+  }
 
-    bool operator!=(const BackgroundImage& image) const
-    {
-        return !operator==(image);
-    }
+  bool operator!=(const BackgroundImage &image) const {
+    return !operator==(image);
+  }
 
 private:
-    std::string src_;
-    BackgroundImageSize imageSize_;
-    BackgroundImagePosition imagePosition_;
-    ImageRepeat imageRepeat_ { ImageRepeat::REPEAT };
+  std::string src_;
+  BackgroundImageSize imageSize_;
+  BackgroundImagePosition imagePosition_;
+  ImageRepeat imageRepeat_{ImageRepeat::REPEAT};
 };
 
 class ArcBackground final : public AceType {
-    DECLARE_ACE_TYPE(ArcBackground, AceType);
+  DECLARE_ACE_TYPE(ArcBackground, AceType);
 
 public:
-    ~ArcBackground() override = default;
-    ArcBackground(Point center, double radius)
-    {
-        SetCenter(center);
-        SetRadius(radius);
-    }
+  ~ArcBackground() override = default;
+  ArcBackground(Point center, double radius) {
+    SetCenter(center);
+    SetRadius(radius);
+  }
 
-    const Point& GetCenter() const
-    {
-        return center_;
-    }
+  const Point &GetCenter() const { return center_; }
 
-    double GetRadius() const
-    {
-        return radius_;
-    }
+  double GetRadius() const { return radius_; }
 
-    void SetCenter(const Point& center)
-    {
-        center_ = center;
-    }
+  void SetCenter(const Point &center) { center_ = center; }
 
-    void SetRadius(double radius)
-    {
-        radius_ = radius;
-    }
+  void SetRadius(double radius) { radius_ = radius; }
 
-    void SetColor(const Color& color)
-    {
-        color_ = color;
-    }
+  void SetColor(const Color &color) { color_ = color; }
 
-    const Color& GetColor() const
-    {
-        return color_;
-    }
+  const Color &GetColor() const { return color_; }
 
 private:
-    Point center_;
-    double radius_ = 0.0;
-    Color color_;
+  Point center_;
+  double radius_ = 0.0;
+  Color color_;
 };
 
 class Decoration final : public AceType {
-    DECLARE_ACE_TYPE(Decoration, AceType);
+  DECLARE_ACE_TYPE(Decoration, AceType);
 
 public:
-    Decoration() = default;
-    ~Decoration() override = default;
+  Decoration() = default;
+  ~Decoration() override = default;
 
-    void SetContextAndCallback(const WeakPtr<PipelineContext>& context, const RenderNodeAnimationCallback& callback);
+  void SetContextAndCallback(const WeakPtr<PipelineContext> &context,
+                             const RenderNodeAnimationCallback &callback);
 
-    void AddShadow(const Shadow& shadow);
+  void AddShadow(const Shadow &shadow);
 
-    void ClearAllShadow();
+  void ClearAllShadow();
 
-    void SetBackgroundColor(const Color& backgroundColor, const AnimationOption& option = AnimationOption())
-    {
-        backgroundColor_ = AnimatableColor(backgroundColor, option);
-    }
+  void SetBackgroundColor(const Color &backgroundColor,
+                          const AnimationOption &option = AnimationOption()) {
+    backgroundColor_ = AnimatableColor(backgroundColor, option);
+  }
 
-    void SetBackgroundColor(const AnimatableColor& backgroundColor)
-    {
-        backgroundColor_ = backgroundColor;
-    }
+  void SetBackgroundColor(const AnimatableColor &backgroundColor) {
+    backgroundColor_ = backgroundColor;
+  }
 
-    void SetAnimationColor(const Color& animationColor)
-    {
-        animationColor_ = animationColor;
-    }
+  void SetAnimationColor(const Color &animationColor) {
+    animationColor_ = animationColor;
+  }
 
-    void SetGradient(const Gradient& gradient, const WeakPtr<PipelineContext>& context = nullptr,
-        const RenderNodeAnimationCallback& callback = nullptr)
-    {
-        gradient_ = gradient;
-        if (callback) {
-            switch (gradient_.GetType()) {
-                case GradientType::LINEAR:
-                    if (gradient_.GetLinearGradient().angle) {
-                        gradient_.GetLinearGradient().angle->SetContextAndCallbackAfterFirstAssign(context, callback);
-                    }
-                    break;
-                case GradientType::SWEEP:
-                    if (gradient_.GetSweepGradient().centerX) {
-                        gradient_.GetSweepGradient().centerX->SetContextAndCallbackAfterFirstAssign(context, callback);
-                    }
-                    if (gradient_.GetSweepGradient().centerY) {
-                        gradient_.GetSweepGradient().centerY->SetContextAndCallbackAfterFirstAssign(context, callback);
-                    }
-                    if (gradient_.GetSweepGradient().startAngle) {
-                        gradient_.GetSweepGradient().startAngle->SetContextAndCallbackAfterFirstAssign(
-                            context, callback);
-                    }
-                    if (gradient_.GetSweepGradient().endAngle) {
-                        gradient_.GetSweepGradient().endAngle->SetContextAndCallbackAfterFirstAssign(context, callback);
-                    }
-                    if (gradient_.GetSweepGradient().rotation) {
-                        gradient_.GetSweepGradient().rotation->SetContextAndCallbackAfterFirstAssign(context, callback);
-                    }
-                    break;
-                case GradientType::RADIAL:
-                    if (gradient_.GetRadialGradient().radialHorizontalSize) {
-                        gradient_.GetRadialGradient().radialHorizontalSize->SetContextAndCallbackAfterFirstAssign(
-                            context, callback);
-                    }
-                    if (gradient_.GetRadialGradient().radialVerticalSize) {
-                        gradient_.GetRadialGradient().radialVerticalSize->SetContextAndCallbackAfterFirstAssign(
-                            context, callback);
-                    }
-                    if (gradient_.GetRadialGradient().radialCenterX) {
-                        gradient_.GetRadialGradient().radialCenterX->SetContextAndCallbackAfterFirstAssign(
-                            context, callback);
-                    }
-                    if (gradient_.GetRadialGradient().radialCenterY) {
-                        gradient_.GetRadialGradient().radialCenterY->SetContextAndCallbackAfterFirstAssign(
-                            context, callback);
-                    }
-                    break;
-                default:
-                    break;
-            }
+  void SetGradient(const Gradient &gradient,
+                   const WeakPtr<PipelineContext> &context = nullptr,
+                   const RenderNodeAnimationCallback &callback = nullptr) {
+    gradient_ = gradient;
+    if (callback) {
+      switch (gradient_.GetType()) {
+      case GradientType::LINEAR:
+        if (gradient_.GetLinearGradient().angle) {
+          gradient_.GetLinearGradient()
+              .angle->SetContextAndCallbackAfterFirstAssign(context, callback);
         }
-    }
-
-    void SetBorderImageGradient(const Gradient& gradient)
-    {
-        gradientBorderImage_ = gradient;
-    }
-    void SetImage(const RefPtr<BackgroundImage>& image)
-    {
-        image_ = image;
-    }
-
-    void SetBorderImage(const RefPtr<BorderImage>& borderImage)
-    {
-        borderImage_ = borderImage;
-    }
-
-    void SetHasBorderImageSource(const bool tag)
-    {
-        hasBorderImageSource_ = tag;
-    }
-
-    void SetHasBorderImageSlice(const bool tag)
-    {
-        hasBorderImageSlice_ = tag;
-    }
-
-    void SetHasBorderImageWidth(const bool tag)
-    {
-        hasBorderImageWidth_ = tag;
-    }
-
-    void SetHasBorderImageOutset(const bool tag)
-    {
-        hasBorderImageOutset_ = tag;
-    }
-
-    void SetHasBorderImageRepeat(const bool tag)
-    {
-        hasBorderImageRepeat_ = tag;
-    }
-
-    void SetHasBorderImageGradient(const bool tag)
-    {
-        hasBorderImageGradient_ = tag;
-    }
-
-    void SetPadding(const Edge& padding)
-    {
-        padding_ = padding;
-    }
-
-    void SetBorderRadius(const Radius& radius)
-    {
-        border_.SetBorderRadius(radius);
-    }
-
-    void SetBorder(const Border& border)
-    {
-        border_ = border;
-    }
-
-    void SetArcBackground(const RefPtr<ArcBackground>& arcBG)
-    {
-        arcBG_ = arcBG;
-    }
-
-    void SetBlurRadius(const Dimension& radius)
-    {
-        blurRadius_ = radius;
-    }
-
-    void SetBlurRadius(const AnimatableDimension& radius)
-    {
-        blurRadius_ = radius;
-    }
-
-    const Color& GetColorBlend(void) const
-    {
-        return colorBlend;
-    }
-
-    void SetColorBlend(const Color& color)
-    {
-        colorBlend = color;
-    }
-
-    void SetWindowBlurProgress(float progress)
-    {
-        windowBlurProgress_ = progress;
-    }
-
-    void SetWindowBlurStyle(WindowBlurStyle style)
-    {
-        windowBlurStyle_ = style;
-    }
-
-    void SetBlurStyle(const BlurStyleOption& style)
-    {
-        blurStyle_ = style;
-    }
-
-    const Border& GetBorder() const
-    {
-        return border_;
-    }
-
-    const Edge& GetPadding() const
-    {
-        return padding_;
-    }
-
-    const RefPtr<BackgroundImage>& GetImage() const
-    {
-        return image_;
-    }
-
-    const RefPtr<BorderImage>& GetBorderImage() const
-    {
-        return borderImage_;
-    }
-
-    const Gradient& GetGradient() const
-    {
-        return gradient_;
-    }
-
-    const Gradient& GetBorderImageGradient() const
-    {
-        return gradientBorderImage_;
-    }
-
-    bool GetHasBorderImageSource()
-    {
-        return hasBorderImageSource_;
-    }
-
-    bool GetHasBorderImageSlice()
-    {
-        return hasBorderImageSlice_;
-    }
-
-    bool GetHasBorderImageWidth()
-    {
-        return hasBorderImageWidth_;
-    }
-
-    bool GetHasBorderImageOutset()
-    {
-        return hasBorderImageOutset_;
-    }
-
-    bool GetHasBorderImageRepeat()
-    {
-        return hasBorderImageRepeat_;
-    }
-
-    bool GetHasBorderImageGradient()
-    {
-        return hasBorderImageGradient_;
-    }
-
-    const AnimatableColor& GetBackgroundColor() const
-    {
-        return backgroundColor_;
-    }
-
-    const Color& GetAnimationColor() const
-    {
-        return animationColor_;
-    }
-
-    const std::vector<Shadow>& GetShadows() const
-    {
-        return shadows_;
-    }
-
-    void SetShadows(const std::vector<Shadow>& shadows)
-    {
-        shadows_.assign(shadows.begin(), shadows.end());
-    }
-
-    BlendMode GetBlendMode() const
-    {
-        return blendMode_;
-    }
-
-    void SetBlendMode(BlendMode blendMode)
-    {
-        blendMode_ = blendMode;
-    }
-
-    BlendApplyType GetBlendApplyType() const
-    {
-        return blendApplyType_;
-    }
-
-    void SetBlendApplyType(BlendApplyType blendApplyType)
-    {
-        blendApplyType_ = blendApplyType;
-    }
-
-    const Dimension& GetGrayScale(void) const
-    {
-        return grayScale_;
-    }
-
-    void SetGrayScale(const Dimension& grayScale)
-    {
-        grayScale_ = grayScale;
-    }
-
-    void SetBrightness(const Dimension& brightness)
-    {
-        brightness_ = brightness;
-    }
-
-    const Dimension& GetBrightness() const
-    {
-        return brightness_;
-    }
-
-    const Dimension& GetContrast(void) const
-    {
-        return contrast_;
-    }
-
-    void SetContrast(const Dimension& contrast)
-    {
-        contrast_ = contrast;
-    }
-
-    const Dimension& GetSaturate(void) const
-    {
-        return saturate_;
-    }
-
-    void SetSaturate(const Dimension& saturate)
-    {
-        saturate_ = saturate;
-    }
-
-    const Dimension& GetSepia(void) const
-    {
-        return sepia_;
-    }
-
-    void SetSepia(const Dimension& sepia)
-    {
-        sepia_ = sepia;
-    }
-
-    void SetInvert(const Dimension& invert)
-    {
-        invert_ = invert;
-    }
-
-    const Dimension& GetInvert(void) const
-    {
-        return invert_;
-    }
-
-    float GetHueRotate(void) const
-    {
-        return hueRotate_;
-    }
-
-    void SetHueRotate(const float& hueRotate)
-    {
-        hueRotate_ = hueRotate;
-    }
-
-    const RefPtr<ArcBackground>& GetArcBackground() const
-    {
-        return arcBG_;
-    }
-
-    bool NeedReloadImage(const RefPtr<Decoration>& lastDecoration) const
-    {
-        if (!image_) {
-            return false;
+        break;
+      case GradientType::SWEEP:
+        if (gradient_.GetSweepGradient().centerX) {
+          gradient_.GetSweepGradient()
+              .centerX->SetContextAndCallbackAfterFirstAssign(context,
+                                                              callback);
         }
-
-        if (!lastDecoration || !(lastDecoration->GetImage())) {
-            return true;
+        if (gradient_.GetSweepGradient().centerY) {
+          gradient_.GetSweepGradient()
+              .centerY->SetContextAndCallbackAfterFirstAssign(context,
+                                                              callback);
         }
+        if (gradient_.GetSweepGradient().startAngle) {
+          gradient_.GetSweepGradient()
+              .startAngle->SetContextAndCallbackAfterFirstAssign(context,
+                                                                 callback);
+        }
+        if (gradient_.GetSweepGradient().endAngle) {
+          gradient_.GetSweepGradient()
+              .endAngle->SetContextAndCallbackAfterFirstAssign(context,
+                                                               callback);
+        }
+        if (gradient_.GetSweepGradient().rotation) {
+          gradient_.GetSweepGradient()
+              .rotation->SetContextAndCallbackAfterFirstAssign(context,
+                                                               callback);
+        }
+        break;
+      case GradientType::RADIAL:
+        if (gradient_.GetRadialGradient().radialHorizontalSize) {
+          gradient_.GetRadialGradient()
+              .radialHorizontalSize->SetContextAndCallbackAfterFirstAssign(
+                  context, callback);
+        }
+        if (gradient_.GetRadialGradient().radialVerticalSize) {
+          gradient_.GetRadialGradient()
+              .radialVerticalSize->SetContextAndCallbackAfterFirstAssign(
+                  context, callback);
+        }
+        if (gradient_.GetRadialGradient().radialCenterX) {
+          gradient_.GetRadialGradient()
+              .radialCenterX->SetContextAndCallbackAfterFirstAssign(context,
+                                                                    callback);
+        }
+        if (gradient_.GetRadialGradient().radialCenterY) {
+          gradient_.GetRadialGradient()
+              .radialCenterY->SetContextAndCallbackAfterFirstAssign(context,
+                                                                    callback);
+        }
+        break;
+      default:
+        break;
+      }
+    }
+  }
 
-        return (*image_) != (*(lastDecoration->GetImage()));
+  void SetBorderImageGradient(const Gradient &gradient) {
+    gradientBorderImage_ = gradient;
+  }
+  void SetImage(const RefPtr<BackgroundImage> &image) { image_ = image; }
+
+  void SetBorderImage(const RefPtr<BorderImage> &borderImage) {
+    borderImage_ = borderImage;
+  }
+
+  void SetHasBorderImageSource(const bool tag) { hasBorderImageSource_ = tag; }
+
+  void SetHasBorderImageSlice(const bool tag) { hasBorderImageSlice_ = tag; }
+
+  void SetHasBorderImageWidth(const bool tag) { hasBorderImageWidth_ = tag; }
+
+  void SetHasBorderImageOutset(const bool tag) { hasBorderImageOutset_ = tag; }
+
+  void SetHasBorderImageRepeat(const bool tag) { hasBorderImageRepeat_ = tag; }
+
+  void SetHasBorderImageGradient(const bool tag) {
+    hasBorderImageGradient_ = tag;
+  }
+
+  void SetPadding(const Edge &padding) { padding_ = padding; }
+
+  void SetBorderRadius(const Radius &radius) {
+    border_.SetBorderRadius(radius);
+  }
+
+  void SetBorder(const Border &border) { border_ = border; }
+
+  void SetArcBackground(const RefPtr<ArcBackground> &arcBG) { arcBG_ = arcBG; }
+
+  void SetBlurRadius(const Dimension &radius) { blurRadius_ = radius; }
+
+  void SetBlurRadius(const AnimatableDimension &radius) {
+    blurRadius_ = radius;
+  }
+
+  const Color &GetColorBlend(void) const { return colorBlend; }
+
+  void SetColorBlend(const Color &color) { colorBlend = color; }
+
+  void SetWindowBlurProgress(float progress) { windowBlurProgress_ = progress; }
+
+  void SetWindowBlurStyle(WindowBlurStyle style) { windowBlurStyle_ = style; }
+
+  void SetBlurStyle(const BlurStyleOption &style) { blurStyle_ = style; }
+
+  const Border &GetBorder() const { return border_; }
+
+  const Edge &GetPadding() const { return padding_; }
+
+  const RefPtr<BackgroundImage> &GetImage() const { return image_; }
+
+  const RefPtr<BorderImage> &GetBorderImage() const { return borderImage_; }
+
+  const Gradient &GetGradient() const { return gradient_; }
+
+  const Gradient &GetBorderImageGradient() const {
+    return gradientBorderImage_;
+  }
+
+  bool GetHasBorderImageSource() { return hasBorderImageSource_; }
+
+  bool GetHasBorderImageSlice() { return hasBorderImageSlice_; }
+
+  bool GetHasBorderImageWidth() { return hasBorderImageWidth_; }
+
+  bool GetHasBorderImageOutset() { return hasBorderImageOutset_; }
+
+  bool GetHasBorderImageRepeat() { return hasBorderImageRepeat_; }
+
+  bool GetHasBorderImageGradient() { return hasBorderImageGradient_; }
+
+  const AnimatableColor &GetBackgroundColor() const { return backgroundColor_; }
+
+  const Color &GetAnimationColor() const { return animationColor_; }
+
+  const std::vector<Shadow> &GetShadows() const { return shadows_; }
+
+  void SetShadows(const std::vector<Shadow> &shadows) {
+    shadows_.assign(shadows.begin(), shadows.end());
+  }
+
+  BlendMode GetBlendMode() const { return blendMode_; }
+
+  void SetBlendMode(BlendMode blendMode) { blendMode_ = blendMode; }
+
+  BlendApplyType GetBlendApplyType() const { return blendApplyType_; }
+
+  void SetBlendApplyType(BlendApplyType blendApplyType) {
+    blendApplyType_ = blendApplyType;
+  }
+
+  const Dimension &GetGrayScale(void) const { return grayScale_; }
+
+  void SetGrayScale(const Dimension &grayScale) { grayScale_ = grayScale; }
+
+  void SetBrightness(const Dimension &brightness) { brightness_ = brightness; }
+
+  const Dimension &GetBrightness() const { return brightness_; }
+
+  const Dimension &GetContrast(void) const { return contrast_; }
+
+  void SetContrast(const Dimension &contrast) { contrast_ = contrast; }
+
+  const Dimension &GetSaturate(void) const { return saturate_; }
+
+  void SetSaturate(const Dimension &saturate) { saturate_ = saturate; }
+
+  const Dimension &GetSepia(void) const { return sepia_; }
+
+  void SetSepia(const Dimension &sepia) { sepia_ = sepia; }
+
+  void SetInvert(const Dimension &invert) { invert_ = invert; }
+
+  const Dimension &GetInvert(void) const { return invert_; }
+
+  float GetHueRotate(void) const { return hueRotate_; }
+
+  void SetHueRotate(const float &hueRotate) { hueRotate_ = hueRotate; }
+
+  const RefPtr<ArcBackground> &GetArcBackground() const { return arcBG_; }
+
+  bool NeedReloadImage(const RefPtr<Decoration> &lastDecoration) const {
+    if (!image_) {
+      return false;
     }
 
-    const AnimatableDimension& GetBlurRadius() const
-    {
-        return blurRadius_;
+    if (!lastDecoration || !(lastDecoration->GetImage())) {
+      return true;
     }
 
-    float GetWindowBlurProgress() const
-    {
-        return windowBlurProgress_;
-    }
+    return (*image_) != (*(lastDecoration->GetImage()));
+  }
 
-    WindowBlurStyle GetWindowBlurStyle() const
-    {
-        return windowBlurStyle_;
-    }
+  const AnimatableDimension &GetBlurRadius() const { return blurRadius_; }
 
-    const BlurStyleOption& GetBlurStyle() const
-    {
-        return blurStyle_;
-    }
+  float GetWindowBlurProgress() const { return windowBlurProgress_; }
 
-    // Indicate how much size the decoration taken, excluding the content size.
-    Size GetOccupiedSize(double dipScale) const;
-    double HorizontalSpaceOccupied(double dipScale) const;
-    double VerticalSpaceOccupied(double dipScale) const;
+  WindowBlurStyle GetWindowBlurStyle() const { return windowBlurStyle_; }
 
-    Offset GetOffset(double dipScale) const;
+  const BlurStyleOption &GetBlurStyle() const { return blurStyle_; }
+
+  // Indicate how much size the decoration taken, excluding the content size.
+  Size GetOccupiedSize(double dipScale) const;
+  double HorizontalSpaceOccupied(double dipScale) const;
+  double VerticalSpaceOccupied(double dipScale) const;
+
+  Offset GetOffset(double dipScale) const;
 
 private:
-    bool hasBorderImageSource_ = false;
-    bool hasBorderImageSlice_ = false;
-    bool hasBorderImageWidth_ = false;
-    bool hasBorderImageOutset_ = false;
-    bool hasBorderImageRepeat_ = false;
-    bool hasBorderImageGradient_ = false;
+  bool hasBorderImageSource_ = false;
+  bool hasBorderImageSlice_ = false;
+  bool hasBorderImageWidth_ = false;
+  bool hasBorderImageOutset_ = false;
+  bool hasBorderImageRepeat_ = false;
+  bool hasBorderImageGradient_ = false;
 
-    // padding is zero
-    Edge padding_;
-    // border contains black color and 1.0f thickness as default
-    Border border_;
-    // shadow vector is empty
-    std::vector<Shadow> shadows_;
-    // blendMode
-    BlendMode blendMode_ = BlendMode::NONE;
-    BlendApplyType blendApplyType_ = BlendApplyType::FAST;
-    Dimension grayScale_;
-    // Brightness (1.0 as default), range = (0, 2)
-    Dimension brightness_ = 1.0_px;
-    // hueRotate
-    float hueRotate_ = 0.0f;
-    // Contrast (1.0 as default), complete gray at 0
-    Dimension contrast_ = 1.0_px;
-    // Saturate
-    Dimension saturate_ = 1.0_px;
-    // Sepia
-    Dimension sepia_;
-    // invert
-    Dimension invert_;
-    // color is transparent
-    AnimatableColor backgroundColor_ { Color::TRANSPARENT };
-    Color animationColor_ = Color::TRANSPARENT;
-    // Gradient is not implemented
-    Gradient gradient_ = Gradient();
-    Gradient gradientBorderImage_ = Gradient();
-    RefPtr<BackgroundImage> image_;
-    RefPtr<BorderImage> borderImage_;
-    RefPtr<ArcBackground> arcBG_;
-    // Blur radius
-    AnimatableDimension blurRadius_;
-    // window blur progress
-    float windowBlurProgress_ = 0.0f;
-    // window blur style;
-    WindowBlurStyle windowBlurStyle_ = WindowBlurStyle::STYLE_BACKGROUND_SMALL_LIGHT;
-    Color colorBlend;
-    // blur from rosen
-    BlurStyleOption blurStyle_;
+  // padding is zero
+  Edge padding_;
+  // border contains black color and 1.0f thickness as default
+  Border border_;
+  // shadow vector is empty
+  std::vector<Shadow> shadows_;
+  // blendMode
+  BlendMode blendMode_ = BlendMode::NONE;
+  BlendApplyType blendApplyType_ = BlendApplyType::FAST;
+  Dimension grayScale_;
+  // Brightness (1.0 as default), range = (0, 2)
+  Dimension brightness_ = 1.0_px;
+  // hueRotate
+  float hueRotate_ = 0.0f;
+  // Contrast (1.0 as default), complete gray at 0
+  Dimension contrast_ = 1.0_px;
+  // Saturate
+  Dimension saturate_ = 1.0_px;
+  // Sepia
+  Dimension sepia_;
+  // invert
+  Dimension invert_;
+  // color is transparent
+  AnimatableColor backgroundColor_{Color::TRANSPARENT};
+  Color animationColor_ = Color::TRANSPARENT;
+  // Gradient is not implemented
+  Gradient gradient_ = Gradient();
+  Gradient gradientBorderImage_ = Gradient();
+  RefPtr<BackgroundImage> image_;
+  RefPtr<BorderImage> borderImage_;
+  RefPtr<ArcBackground> arcBG_;
+  // Blur radius
+  AnimatableDimension blurRadius_;
+  // window blur progress
+  float windowBlurProgress_ = 0.0f;
+  // window blur style;
+  WindowBlurStyle windowBlurStyle_ =
+      WindowBlurStyle::STYLE_BACKGROUND_SMALL_LIGHT;
+  Color colorBlend;
+  // blur from rosen
+  BlurStyleOption blurStyle_;
 };
 
 class Pattern final : std::enable_shared_from_this<Pattern> {
 public:
-    bool IsValid() const
-    {
-        return (!imgSrc_.empty() || pixelMap_);
-    }
+  bool IsValid() const { return (!imgSrc_.empty() || pixelMap_); }
 
-    const std::string& GetImgSrc() const
-    {
-        return imgSrc_;
-    }
+  const std::string &GetImgSrc() const { return imgSrc_; }
 
-    void SetImgSrc(const std::string& imgSrc)
-    {
-        imgSrc_ = imgSrc;
-    }
+  void SetImgSrc(const std::string &imgSrc) { imgSrc_ = imgSrc; }
 
-    const std::string& GetRepetition() const
-    {
-        return repetition_;
-    }
+  const std::string &GetRepetition() const { return repetition_; }
 
-    void SetRepetition(const std::string& repetition)
-    {
-        repetition_ = repetition;
-    }
+  void SetRepetition(const std::string &repetition) {
+    repetition_ = repetition;
+  }
 
-    double GetImageWidth() const
-    {
-        return imageWidth_;
-    }
+  double GetImageWidth() const { return imageWidth_; }
 
-    void SetImageWidth(double imageWidth)
-    {
-        imageWidth_ = imageWidth;
-    }
+  void SetImageWidth(double imageWidth) { imageWidth_ = imageWidth; }
 
-    double GetImageHeight() const
-    {
-        return imageHeight_;
-    }
+  double GetImageHeight() const { return imageHeight_; }
 
-    void SetImageHeight(double imageHeight)
-    {
-        imageHeight_ = imageHeight;
-    }
+  void SetImageHeight(double imageHeight) { imageHeight_ = imageHeight; }
 
-    double GetScaleX() const
-    {
-        return scaleX_;
-    }
+  double GetScaleX() const { return scaleX_; }
 
-    void SetScaleX(double scaleX)
-    {
-        transformable_ = true;
-        scaleX_ = scaleX;
-    }
+  void SetScaleX(double scaleX) {
+    transformable_ = true;
+    scaleX_ = scaleX;
+  }
 
-    double GetScaleY() const
-    {
-        return scaleY_;
-    }
+  double GetScaleY() const { return scaleY_; }
 
-    void SetScaleY(double scaleY)
-    {
-        transformable_ = true;
-        scaleY_ = scaleY;
-    }
+  void SetScaleY(double scaleY) {
+    transformable_ = true;
+    scaleY_ = scaleY;
+  }
 
-    double GetSkewX() const
-    {
-        return skewX_;
-    }
+  double GetSkewX() const { return skewX_; }
 
-    void SetSkewX(double skewX)
-    {
-        transformable_ = true;
-        skewX_ = skewX;
-    }
+  void SetSkewX(double skewX) {
+    transformable_ = true;
+    skewX_ = skewX;
+  }
 
-    double GetSkewY() const
-    {
-        return skewY_;
-    }
+  double GetSkewY() const { return skewY_; }
 
-    void SetSkewY(double skewY)
-    {
-        transformable_ = true;
-        skewY_ = skewY;
-    }
+  void SetSkewY(double skewY) {
+    transformable_ = true;
+    skewY_ = skewY;
+  }
 
-    double GetTranslateX() const
-    {
-        return translateX_;
-    }
+  double GetTranslateX() const { return translateX_; }
 
-    void SetTranslateX(double translateX)
-    {
-        transformable_ = true;
-        translateX_ = translateX;
-    }
+  void SetTranslateX(double translateX) {
+    transformable_ = true;
+    translateX_ = translateX;
+  }
 
-    double GetTranslateY() const
-    {
-        return translateY_;
-    }
+  double GetTranslateY() const { return translateY_; }
 
-    void SetTranslateY(double translateY)
-    {
-        transformable_ = true;
-        translateY_ = translateY;
-    }
+  void SetTranslateY(double translateY) {
+    transformable_ = true;
+    translateY_ = translateY;
+  }
 
-    bool IsTransformable() const
-    {
-        return transformable_;
-    }
+  bool IsTransformable() const { return transformable_; }
 
-    void SetPixelMap(const RefPtr<PixelMap>& pixelMap)
-    {
-        pixelMap_ = pixelMap;
-    }
+  void SetPixelMap(const RefPtr<PixelMap> &pixelMap) { pixelMap_ = pixelMap; }
 
-    RefPtr<PixelMap> GetPixelMap() const
-    {
-        return pixelMap_;
-    }
+  RefPtr<PixelMap> GetPixelMap() const { return pixelMap_; }
 
 private:
-    double imageWidth_ = 0.0;
-    double imageHeight_ = 0.0;
-    double scaleX_ = 0.0;
-    double skewX_ = 0.0;
-    double skewY_ = 0.0;
-    double scaleY_ = 0.0;
-    double translateX_ = 0.0;
-    double translateY_ = 0.0;
-    bool transformable_ = false;
-    std::string imgSrc_;
-    std::string repetition_;
-    RefPtr<PixelMap> pixelMap_;
+  double imageWidth_ = 0.0;
+  double imageHeight_ = 0.0;
+  double scaleX_ = 0.0;
+  double skewX_ = 0.0;
+  double skewY_ = 0.0;
+  double scaleY_ = 0.0;
+  double translateX_ = 0.0;
+  double translateY_ = 0.0;
+  bool transformable_ = false;
+  std::string imgSrc_;
+  std::string repetition_;
+  RefPtr<PixelMap> pixelMap_;
 };
 
 enum class PathCmd {
-    CMDS,
-    TRANSFORM,
-    MOVE_TO,
-    LINE_TO,
-    ARC,
-    ARC_TO,
-    QUADRATIC_CURVE_TO,
-    BEZIER_CURVE_TO,
-    ELLIPSE,
-    RECT,
-    CLOSE_PATH,
+  CMDS,
+  TRANSFORM,
+  MOVE_TO,
+  LINE_TO,
+  ARC,
+  ARC_TO,
+  QUADRATIC_CURVE_TO,
+  BEZIER_CURVE_TO,
+  ELLIPSE,
+  RECT,
+  CLOSE_PATH,
 };
 
 struct PathArgs {
-    std::string cmds;
-    double para1 = 0.0;
-    double para2 = 0.0;
-    double para3 = 0.0;
-    double para4 = 0.0;
-    double para5 = 0.0;
-    double para6 = 0.0;
-    double para7 = 0.0;
-    double para8 = 0.0;
+  std::string cmds;
+  double para1 = 0.0;
+  double para2 = 0.0;
+  double para3 = 0.0;
+  double para4 = 0.0;
+  double para5 = 0.0;
+  double para6 = 0.0;
+  double para7 = 0.0;
+  double para8 = 0.0;
 };
 
 class ACE_FORCE_EXPORT CanvasPath2D : virtual public AceType {
-    DECLARE_ACE_TYPE(CanvasPath2D, AceType)
+  DECLARE_ACE_TYPE(CanvasPath2D, AceType)
 public:
-    CanvasPath2D() = default;
-    ~CanvasPath2D() = default;
-    explicit CanvasPath2D(const std::string& cmds);
-    explicit CanvasPath2D(const RefPtr<CanvasPath2D>& path);
-    void AddPath(const RefPtr<CanvasPath2D>& path);
-    void SetTransform(double a, double b, double c, double d, double e, double f);
-    void MoveTo(double x, double y);
-    void LineTo(double x, double y);
-    void Arc(double x, double y, double radius, double startAngle, double endAngle, double ccw);
-    void ArcTo(double x1, double y1, double x2, double y2, double radius);
-    void QuadraticCurveTo(double cpx, double cpy, double x, double y);
-    void BezierCurveTo(double cp1x, double cp1y, double cp2x, double cp2y, double x, double y);
-    void Ellipse(double x, double y, double radiusX, double radiusY, double rotation, double startAngle,
-        double endAngle, double ccw);
-    void Rect(double x, double y, double width, double height);
-    void ClosePath();
-    const std::vector<std::pair<PathCmd, PathArgs>>& GetCaches() const;
-    std::string ToString() const;
+  CanvasPath2D() = default;
+  ~CanvasPath2D() = default;
+  explicit CanvasPath2D(const std::string &cmds);
+  explicit CanvasPath2D(const RefPtr<CanvasPath2D> &path);
+  void AddPath(const RefPtr<CanvasPath2D> &path);
+  void SetTransform(double a, double b, double c, double d, double e, double f);
+  void MoveTo(double x, double y);
+  void LineTo(double x, double y);
+  void Arc(double x, double y, double radius, double startAngle,
+           double endAngle, double ccw);
+  void ArcTo(double x1, double y1, double x2, double y2, double radius);
+  void QuadraticCurveTo(double cpx, double cpy, double x, double y);
+  void BezierCurveTo(double cp1x, double cp1y, double cp2x, double cp2y,
+                     double x, double y);
+  void Ellipse(double x, double y, double radiusX, double radiusY,
+               double rotation, double startAngle, double endAngle, double ccw);
+  void Rect(double x, double y, double width, double height);
+  void ClosePath();
+  const std::vector<std::pair<PathCmd, PathArgs>> &GetCaches() const;
+  std::string ToString() const;
 
 private:
-    std::vector<std::pair<PathCmd, PathArgs>> caches_;
+  std::vector<std::pair<PathCmd, PathArgs>> caches_;
 };
 
 } // namespace OHOS::Ace

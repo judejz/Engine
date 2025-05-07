@@ -21,7 +21,8 @@ namespace Rosen {
 namespace Drawing {
 
 OpListHandle::OpListHandle() : opImpl_(ImplFactory::CreateOplistHandleImpl()) {}
-OpListHandle::OpListHandle(OpInfo info) : opImpl_(ImplFactory::CreateOplistHandleImpl()), opInfo_(info) {}
+OpListHandle::OpListHandle(OpInfo info)
+    : opImpl_(ImplFactory::CreateOplistHandleImpl()), opInfo_(info) {}
 
 } // namespace Drawing
 } // namespace Rosen

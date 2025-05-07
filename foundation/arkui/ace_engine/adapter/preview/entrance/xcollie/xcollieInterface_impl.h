@@ -22,7 +22,8 @@
 
 namespace OHOS::Ace {
 class XcollieInterfaceImpl : public XcollieInterface {
-    DECLARE_ACE_TYPE(XcollieInterfaceImpl, XcollieInterface);
+  DECLARE_ACE_TYPE(XcollieInterfaceImpl, XcollieInterface);
+
 public:
 };
 } // namespace OHOS::Ace

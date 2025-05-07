@@ -18,10 +18,9 @@
 #include "core/components_ng/pattern/custom/custom_title_node.h"
 
 namespace OHOS::Ace::NG {
-bool ExecuteCustomTitleAbc()
-{
-    auto custom = CustomTitleNode::CreateCustomNode(-1, "");
-    ViewStackProcessor::GetInstance()->SetCustomTitleNode(custom);
-    return true;
+bool ExecuteCustomTitleAbc() {
+  auto custom = CustomTitleNode::CreateCustomNode(-1, "");
+  ViewStackProcessor::GetInstance()->SetCustomTitleNode(custom);
+  return true;
 }
 } // namespace OHOS::Ace::NG

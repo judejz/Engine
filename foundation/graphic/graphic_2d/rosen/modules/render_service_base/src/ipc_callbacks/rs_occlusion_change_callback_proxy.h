@@ -23,15 +23,17 @@
 
 namespace OHOS {
 namespace Rosen {
-class RSOcclusionChangeCallbackProxy : public IRemoteProxy<RSIOcclusionChangeCallback> {
+class RSOcclusionChangeCallbackProxy
+    : public IRemoteProxy<RSIOcclusionChangeCallback> {
 public:
-    explicit RSOcclusionChangeCallbackProxy(const sptr<IRemoteObject>& impl);
-    virtual ~RSOcclusionChangeCallbackProxy() noexcept = default;
+  explicit RSOcclusionChangeCallbackProxy(const sptr<IRemoteObject> &impl);
+  virtual ~RSOcclusionChangeCallbackProxy() noexcept = default;
 
-    void OnOcclusionVisibleChanged(std::shared_ptr<RSOcclusionData> occlusionData) override;
+  void OnOcclusionVisibleChanged(
+      std::shared_ptr<RSOcclusionData> occlusionData) override;
 
 private:
-    static inline BrokerDelegator<RSOcclusionChangeCallbackProxy> delegator_;
+  static inline BrokerDelegator<RSOcclusionChangeCallbackProxy> delegator_;
 };
 } // namespace Rosen
 } // namespace OHOS

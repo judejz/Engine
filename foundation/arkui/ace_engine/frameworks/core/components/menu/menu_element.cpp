@@ -20,162 +20,163 @@
 
 namespace OHOS::Ace {
 
-void MenuElement::PerformBuild()
-{
-    data_ = AceType::DynamicCast<MenuComponent>(component_);
-    if (!data_) {
-        LOGE("component is null.");
-        return;
-    }
+void MenuElement::PerformBuild() {
+  data_ = AceType::DynamicCast<MenuComponent>(component_);
+  if (!data_) {
+    LOGE("component is null.");
+    return;
+  }
 
-    auto popup = data_->GetPopup();
-    if (!popup) {
-        LOGE("popup of menu is null.");
-        return;
-    }
+  auto popup = data_->GetPopup();
+  if (!popup) {
+    LOGE("popup of menu is null.");
+    return;
+  }
 
-    popup->SetOptionClickedCallback([weak = WeakClaim(this)](std::size_t index) {
+  popup->SetOptionClickedCallback([weak = WeakClaim(this)](std::size_t index) {
+    auto refPtr = weak.Upgrade();
+    if (!refPtr) {
+      return;
+    }
+    refPtr->OnOptionCallback(index);
+  });
+  popup->SetPopupCanceledCallback([weak = WeakClaim(this)]() {
+    auto refPtr = weak.Upgrade();
+    if (!refPtr) {
+      return;
+    }
+    refPtr->OnCanceledCallback();
+  });
+  if (!data_->GetOnCancel().IsEmpty()) {
+    jsCancelCallback_ = AceAsyncEvent<void(const std::string &)>::Create(
+        data_->GetOnCancel(), context_);
+  }
+  if (!data_->GetOnSuccess().IsEmpty()) {
+    jsSuccessCallback_ = AceAsyncEvent<void(const std::string &)>::Create(
+        data_->GetOnSuccess(), context_);
+  }
+
+  data_->SetTargetCallback(
+      [weak = WeakClaim(this), isContextMenu = data_->IsContextMenu()](
+          const ComposeId &id, const Offset &point) {
         auto refPtr = weak.Upgrade();
         if (!refPtr) {
-            return;
+          return;
         }
-        refPtr->OnOptionCallback(index);
-    });
-    popup->SetPopupCanceledCallback([weak = WeakClaim(this)]() {
-        auto refPtr = weak.Upgrade();
-        if (!refPtr) {
-            return;
+        if (isContextMenu) {
+          LOGI("The menu is contextMenu, set the callback.");
+          refPtr->OnTargetContextCallback(id, point);
+        } else {
+          refPtr->OnTargetCallback(id, point);
         }
-        refPtr->OnCanceledCallback();
-    });
-    if (!data_->GetOnCancel().IsEmpty()) {
-        jsCancelCallback_ = AceAsyncEvent<void(const std::string&)>::Create(data_->GetOnCancel(), context_);
-    }
-    if (!data_->GetOnSuccess().IsEmpty()) {
-        jsSuccessCallback_ = AceAsyncEvent<void(const std::string&)>::Create(data_->GetOnSuccess(), context_);
-    }
-
-    data_->SetTargetCallback(
-        [weak = WeakClaim(this), isContextMenu = data_->IsContextMenu()](const ComposeId& id, const Offset& point) {
-            auto refPtr = weak.Upgrade();
-            if (!refPtr) {
-                return;
-            }
-            if (isContextMenu) {
-                LOGI("The menu is contextMenu, set the callback.");
-                refPtr->OnTargetContextCallback(id, point);
-            } else {
-                refPtr->OnTargetCallback(id, point);
-            }
-        });
+      });
 }
 
-void MenuElement::OnTargetCallback(const ComposeId& id, const Offset& point)
-{
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("context is null.");
-        return;
-    }
+void MenuElement::OnTargetCallback(const ComposeId &id, const Offset &point) {
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("context is null.");
+    return;
+  }
 
-    auto stack = context->GetLastStack();
-    if (!stack) {
-        LOGE("can not get last stack.");
-        return;
-    }
+  auto stack = context->GetLastStack();
+  if (!stack) {
+    LOGE("can not get last stack.");
+    return;
+  }
 
-    if (!data_ || !data_->GetPopup()) {
-        LOGE("can not get popup component.");
-        return;
-    }
+  if (!data_ || !data_->GetPopup()) {
+    LOGE("can not get popup component.");
+    return;
+  }
 
-    auto popup = data_->GetPopup();
-    if (id == "BindMenu" || id.empty()) {
-        popup->ShowDialog(stack, point, point, true);
-        context->SetContextMenu(popup);
-        return;
-    }
+  auto popup = data_->GetPopup();
+  if (id == "BindMenu" || id.empty()) {
+    popup->ShowDialog(stack, point, point, true);
+    context->SetContextMenu(popup);
+    return;
+  }
 
-    auto targetRender = GetBoxRenderChild(context->GetComposedElementById(id));
-    if (!targetRender) {
-        LOGE("OnTargetCallback: targetRender is null.");
-        return;
-    }
+  auto targetRender = GetBoxRenderChild(context->GetComposedElementById(id));
+  if (!targetRender) {
+    LOGE("OnTargetCallback: targetRender is null.");
+    return;
+  }
 
-    Size targetSize = targetRender->GetPaintSize();
-    Offset targetGlobalOffset = targetRender->GetOffsetToStage() + targetRender->GetPaintPosition();
+  Size targetSize = targetRender->GetPaintSize();
+  Offset targetGlobalOffset =
+      targetRender->GetOffsetToStage() + targetRender->GetPaintPosition();
 
-    Offset targetRightBottom(targetGlobalOffset.GetX() + targetSize.Width(),
-        targetGlobalOffset.GetY() + targetSize.Height());
+  Offset targetRightBottom(targetGlobalOffset.GetX() + targetSize.Width(),
+                           targetGlobalOffset.GetY() + targetSize.Height());
 
-    popup->ShowDialog(stack, targetGlobalOffset, targetRightBottom, true);
+  popup->ShowDialog(stack, targetGlobalOffset, targetRightBottom, true);
 }
 
-void MenuElement::OnTargetContextCallback(const ComposeId& id, const Offset& point)
-{
-    LOGI("Execute the callback");
-    auto context = context_.Upgrade();
-    if (!context) {
-        LOGE("Get Context failed, context is null.");
-        return;
-    }
+void MenuElement::OnTargetContextCallback(const ComposeId &id,
+                                          const Offset &point) {
+  LOGI("Execute the callback");
+  auto context = context_.Upgrade();
+  if (!context) {
+    LOGE("Get Context failed, context is null.");
+    return;
+  }
 
-    if (!data_ || !data_->GetPopup()) {
-        LOGE("Get component failed, component is null.");
-        return;
-    }
+  if (!data_ || !data_->GetPopup()) {
+    LOGE("Get component failed, component is null.");
+    return;
+  }
 
-    auto popup = data_->GetPopup();
-    if (popup) {
-        LOGI("Window is ready, prepare to show the menu.");
-        popup->ShowContextMenu(point);
-    }
+  auto popup = data_->GetPopup();
+  if (popup) {
+    LOGI("Window is ready, prepare to show the menu.");
+    popup->ShowContextMenu(point);
+  }
 }
 
-RefPtr<RenderBox> MenuElement::GetBoxRenderChild(const RefPtr<Element>& element)
-{
-    auto targetElement = element;
-    RefPtr<RenderNode> targetRender;
-    while (targetElement) {
-        auto boxElement = AceType::DynamicCast<BoxElement>(targetElement);
-        if (boxElement) {
-            targetRender = boxElement->GetRenderNode();
-            break;
-        }
-        targetElement =  targetElement->GetChildren().front();
+RefPtr<RenderBox>
+MenuElement::GetBoxRenderChild(const RefPtr<Element> &element) {
+  auto targetElement = element;
+  RefPtr<RenderNode> targetRender;
+  while (targetElement) {
+    auto boxElement = AceType::DynamicCast<BoxElement>(targetElement);
+    if (boxElement) {
+      targetRender = boxElement->GetRenderNode();
+      break;
     }
-    return AceType::DynamicCast<RenderBox>(targetRender);
+    targetElement = targetElement->GetChildren().front();
+  }
+  return AceType::DynamicCast<RenderBox>(targetRender);
 }
 
-void MenuElement::OnOptionCallback(std::size_t index)
-{
-    if (!jsSuccessCallback_) {
-        return;
-    }
+void MenuElement::OnOptionCallback(std::size_t index) {
+  if (!jsSuccessCallback_) {
+    return;
+  }
 
-    if (!data_ || !data_->GetPopup()) {
-        LOGE("data component or popup is null.");
-        return;
-    }
+  if (!data_ || !data_->GetPopup()) {
+    LOGE("data component or popup is null.");
+    return;
+  }
 
-    auto popup = data_->GetPopup();
-    auto option = popup->GetSelectOption(index);
-    if (!option) {
-        LOGE("option of the index is null.");
-        return;
-    }
+  auto popup = data_->GetPopup();
+  auto option = popup->GetSelectOption(index);
+  if (!option) {
+    LOGE("option of the index is null.");
+    return;
+  }
 
-    std::string param = std::string("\"selected\",{\"value\":\"").append(option->GetValue().append("\"},null"));
-    jsSuccessCallback_(param);
+  std::string param = std::string("\"selected\",{\"value\":\"")
+                          .append(option->GetValue().append("\"},null"));
+  jsSuccessCallback_(param);
 }
 
-void MenuElement::OnCanceledCallback()
-{
-    if (!jsCancelCallback_) {
-        return;
-    }
+void MenuElement::OnCanceledCallback() {
+  if (!jsCancelCallback_) {
+    return;
+  }
 
-    jsCancelCallback_("\"cancel\",{},null");
+  jsCancelCallback_("\"cancel\",{},null");
 }
 
 } // namespace OHOS::Ace

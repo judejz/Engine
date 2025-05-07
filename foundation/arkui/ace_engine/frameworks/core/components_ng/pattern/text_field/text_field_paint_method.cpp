@@ -39,180 +39,206 @@
 #include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
-TextFieldPaintMethod::TextFieldPaintMethod(const WeakPtr<Pattern>& pattern,
-    const RefPtr<TextFieldOverlayModifier>& textFieldOverlayModifier,
-    const RefPtr<TextFieldContentModifier>& textFieldContentModifier)
+TextFieldPaintMethod::TextFieldPaintMethod(
+    const WeakPtr<Pattern> &pattern,
+    const RefPtr<TextFieldOverlayModifier> &textFieldOverlayModifier,
+    const RefPtr<TextFieldContentModifier> &textFieldContentModifier)
     : pattern_(pattern), textFieldOverlayModifier_(textFieldOverlayModifier),
-      textFieldContentModifier_(textFieldContentModifier)
-{}
+      textFieldContentModifier_(textFieldContentModifier) {}
 
-RefPtr<Modifier> TextFieldPaintMethod::GetContentModifier(PaintWrapper* paintWrapper)
-{
-    return textFieldContentModifier_;
+RefPtr<Modifier>
+TextFieldPaintMethod::GetContentModifier(PaintWrapper *paintWrapper) {
+  return textFieldContentModifier_;
 }
 
-void TextFieldPaintMethod::UpdateContentModifier(PaintWrapper* paintWrapper)
-{
-    CHECK_NULL_VOID(paintWrapper);
-    CHECK_NULL_VOID(textFieldContentModifier_);
-    auto paintProperty = DynamicCast<TextFieldPaintProperty>(paintWrapper->GetPaintProperty());
-    CHECK_NULL_VOID(paintProperty);
-    OffsetF contentOffset = paintWrapper->GetContentOffset();
-    SizeF contentSize = paintWrapper->GetContentSize();
-    auto textFieldPattern = DynamicCast<TextFieldPattern>(pattern_.Upgrade());
-    CHECK_NULL_VOID(textFieldPattern);
-    if (textFieldPattern->GetContChange()) {
-        textFieldContentModifier_->ChangeDragStatus();
-        textFieldPattern->ResetContChange();
-    }
+void TextFieldPaintMethod::UpdateContentModifier(PaintWrapper *paintWrapper) {
+  CHECK_NULL_VOID(paintWrapper);
+  CHECK_NULL_VOID(textFieldContentModifier_);
+  auto paintProperty =
+      DynamicCast<TextFieldPaintProperty>(paintWrapper->GetPaintProperty());
+  CHECK_NULL_VOID(paintProperty);
+  OffsetF contentOffset = paintWrapper->GetContentOffset();
+  SizeF contentSize = paintWrapper->GetContentSize();
+  auto textFieldPattern = DynamicCast<TextFieldPattern>(pattern_.Upgrade());
+  CHECK_NULL_VOID(textFieldPattern);
+  if (textFieldPattern->GetContChange()) {
+    textFieldContentModifier_->ChangeDragStatus();
+    textFieldPattern->ResetContChange();
+  }
 
-    auto textFieldLayoutProperty = textFieldPattern->GetLayoutProperty<TextFieldLayoutProperty>();
-    CHECK_NULL_VOID(textFieldLayoutProperty);
-    auto textValue = textFieldPattern->GetTextValue();
-    auto isPasswordType = textFieldPattern->IsInPasswordMode();
-    auto showPlaceHolder = textFieldLayoutProperty->GetValueValue("").empty();
-    auto needObscureText = isPasswordType && textFieldPattern->GetTextObscured() && !showPlaceHolder;
-    auto frameNode = textFieldPattern->GetHost();
-    CHECK_NULL_VOID(frameNode);
-    auto pipeline = frameNode->GetContext();
-    CHECK_NULL_VOID(pipeline);
-    auto theme = pipeline->GetTheme<TextFieldTheme>();
-    CHECK_NULL_VOID(theme);
-    auto text =
-        TextFieldPattern::CreateDisplayText(textValue, textFieldPattern->GetNakedCharPosition(),
-            needObscureText, theme->IsShowPasswordDirectly());
-    auto displayText = StringUtils::Str16ToStr8(text);
-    textFieldContentModifier_->SetTextValue(displayText);
-    textFieldContentModifier_->SetPlaceholderValue(textFieldPattern->GetPlaceHolder());
+  auto textFieldLayoutProperty =
+      textFieldPattern->GetLayoutProperty<TextFieldLayoutProperty>();
+  CHECK_NULL_VOID(textFieldLayoutProperty);
+  auto textValue = textFieldPattern->GetTextValue();
+  auto isPasswordType = textFieldPattern->IsInPasswordMode();
+  auto showPlaceHolder = textFieldLayoutProperty->GetValueValue("").empty();
+  auto needObscureText =
+      isPasswordType && textFieldPattern->GetTextObscured() && !showPlaceHolder;
+  auto frameNode = textFieldPattern->GetHost();
+  CHECK_NULL_VOID(frameNode);
+  auto pipeline = frameNode->GetContext();
+  CHECK_NULL_VOID(pipeline);
+  auto theme = pipeline->GetTheme<TextFieldTheme>();
+  CHECK_NULL_VOID(theme);
+  auto text = TextFieldPattern::CreateDisplayText(
+      textValue, textFieldPattern->GetNakedCharPosition(), needObscureText,
+      theme->IsShowPasswordDirectly());
+  auto displayText = StringUtils::Str16ToStr8(text);
+  textFieldContentModifier_->SetTextValue(displayText);
+  textFieldContentModifier_->SetPlaceholderValue(
+      textFieldPattern->GetPlaceHolder());
 
-    auto currentTextRectOffsetX = textFieldPattern->GetTextRect().GetX();
-    auto currentTextRectOffsetY =
-        textFieldPattern->IsTextArea() ? textFieldPattern->GetTextRect().GetY() : contentOffset.GetY();
-    if (textFieldContentModifier_->GetTextRectX() != currentTextRectOffsetX ||
-        (textFieldPattern->IsTextArea() ? textFieldContentModifier_->GetTextRectY()
-                                        : textFieldContentModifier_->GetContentOffsetY()) != currentTextRectOffsetY) {
-        auto searchField = DynamicCast<SearchTextFieldPattern>(textFieldPattern);
-        if (searchField) {
-            auto parentFrameNode = AceType::DynamicCast<FrameNode>(frameNode->GetParent());
-            CHECK_NULL_VOID(parentFrameNode);
-            auto searchPattern = parentFrameNode->GetPattern<SearchPattern>();
-            CHECK_NULL_VOID(searchPattern);
-            auto textFieldOffset = searchPattern->GetTextFieldOffset();
-            currentTextRectOffsetX += textFieldOffset.GetX();
-            currentTextRectOffsetY += textFieldOffset.GetY();
-        }
-        auto eventHub = frameNode->GetEventHub<TextFieldEventHub>();
-        eventHub->FireOnScrollChangeEvent(currentTextRectOffsetX, currentTextRectOffsetY);
+  auto currentTextRectOffsetX = textFieldPattern->GetTextRect().GetX();
+  auto currentTextRectOffsetY = textFieldPattern->IsTextArea()
+                                    ? textFieldPattern->GetTextRect().GetY()
+                                    : contentOffset.GetY();
+  if (textFieldContentModifier_->GetTextRectX() != currentTextRectOffsetX ||
+      (textFieldPattern->IsTextArea()
+           ? textFieldContentModifier_->GetTextRectY()
+           : textFieldContentModifier_->GetContentOffsetY()) !=
+          currentTextRectOffsetY) {
+    auto searchField = DynamicCast<SearchTextFieldPattern>(textFieldPattern);
+    if (searchField) {
+      auto parentFrameNode =
+          AceType::DynamicCast<FrameNode>(frameNode->GetParent());
+      CHECK_NULL_VOID(parentFrameNode);
+      auto searchPattern = parentFrameNode->GetPattern<SearchPattern>();
+      CHECK_NULL_VOID(searchPattern);
+      auto textFieldOffset = searchPattern->GetTextFieldOffset();
+      currentTextRectOffsetX += textFieldOffset.GetX();
+      currentTextRectOffsetY += textFieldOffset.GetY();
     }
-    textFieldContentModifier_->SetContentOffset(contentOffset);
-    textFieldContentModifier_->SetContentSize(contentSize);
-    textFieldContentModifier_->SetTextRectY(textFieldPattern->GetTextRect().GetY());
-    textFieldContentModifier_->SetTextRectX(textFieldPattern->GetTextRect().GetX());
-    textFieldContentModifier_->SetTextAlign(textFieldPattern->GetTextAlign());
-    auto layoutProperty = frameNode->GetLayoutProperty<TextFieldLayoutProperty>();
-    CHECK_NULL_VOID(layoutProperty);
-    textFieldContentModifier_->SetTextObscured(textFieldPattern->GetTextObscured());
-    textFieldContentModifier_->SetShowErrorState(
-        layoutProperty->GetShowErrorTextValue(false) &&
-        !textFieldPattern->IsNormalInlineState());
-    textFieldContentModifier_->SetErrorTextValue(layoutProperty->GetErrorTextValue(""));
-    textFieldContentModifier_->SetShowUnderlineState(layoutProperty->GetShowUnderlineValue(false));
-    PropertyChangeFlag flag = 0;
-    if (textFieldContentModifier_->NeedMeasureUpdate(flag)) {
-        frameNode->MarkDirtyNode(flag);
-    }
+    auto eventHub = frameNode->GetEventHub<TextFieldEventHub>();
+    eventHub->FireOnScrollChangeEvent(currentTextRectOffsetX,
+                                      currentTextRectOffsetY);
+  }
+  textFieldContentModifier_->SetContentOffset(contentOffset);
+  textFieldContentModifier_->SetContentSize(contentSize);
+  textFieldContentModifier_->SetTextRectY(
+      textFieldPattern->GetTextRect().GetY());
+  textFieldContentModifier_->SetTextRectX(
+      textFieldPattern->GetTextRect().GetX());
+  textFieldContentModifier_->SetTextAlign(textFieldPattern->GetTextAlign());
+  auto layoutProperty = frameNode->GetLayoutProperty<TextFieldLayoutProperty>();
+  CHECK_NULL_VOID(layoutProperty);
+  textFieldContentModifier_->SetTextObscured(
+      textFieldPattern->GetTextObscured());
+  textFieldContentModifier_->SetShowErrorState(
+      layoutProperty->GetShowErrorTextValue(false) &&
+      !textFieldPattern->IsNormalInlineState());
+  textFieldContentModifier_->SetErrorTextValue(
+      layoutProperty->GetErrorTextValue(""));
+  textFieldContentModifier_->SetShowUnderlineState(
+      layoutProperty->GetShowUnderlineValue(false));
+  PropertyChangeFlag flag = 0;
+  if (textFieldContentModifier_->NeedMeasureUpdate(flag)) {
+    frameNode->MarkDirtyNode(flag);
+  }
 }
 
-RefPtr<Modifier> TextFieldPaintMethod::GetOverlayModifier(PaintWrapper* paintWrapper)
-{
-    return textFieldOverlayModifier_;
+RefPtr<Modifier>
+TextFieldPaintMethod::GetOverlayModifier(PaintWrapper *paintWrapper) {
+  return textFieldOverlayModifier_;
 }
 
-void TextFieldPaintMethod::SetShowUnderlineWidth()
-{
-    auto textFieldPattern = DynamicCast<TextFieldPattern>(pattern_.Upgrade());
-    CHECK_NULL_VOID(textFieldPattern);
-    auto textFieldLayoutProperty = textFieldPattern->GetLayoutProperty<TextFieldLayoutProperty>();
-    CHECK_NULL_VOID(textFieldLayoutProperty);
-    if (textFieldLayoutProperty->HasShowUnderline() && textFieldLayoutProperty->GetShowUnderlineValue()) {
-        textFieldOverlayModifier_->SetUnderlineWidth(textFieldPattern->GetUnderlineWidth());
-        textFieldOverlayModifier_->SetUnderlineColor(textFieldPattern->GetUnderlineColor());
-    } else {
-        textFieldOverlayModifier_->SetUnderlineWidth(0.0f);
-    }
+void TextFieldPaintMethod::SetShowUnderlineWidth() {
+  auto textFieldPattern = DynamicCast<TextFieldPattern>(pattern_.Upgrade());
+  CHECK_NULL_VOID(textFieldPattern);
+  auto textFieldLayoutProperty =
+      textFieldPattern->GetLayoutProperty<TextFieldLayoutProperty>();
+  CHECK_NULL_VOID(textFieldLayoutProperty);
+  if (textFieldLayoutProperty->HasShowUnderline() &&
+      textFieldLayoutProperty->GetShowUnderlineValue()) {
+    textFieldOverlayModifier_->SetUnderlineWidth(
+        textFieldPattern->GetUnderlineWidth());
+    textFieldOverlayModifier_->SetUnderlineColor(
+        textFieldPattern->GetUnderlineColor());
+  } else {
+    textFieldOverlayModifier_->SetUnderlineWidth(0.0f);
+  }
 }
 
-void TextFieldPaintMethod::UpdateOverlayModifier(PaintWrapper* paintWrapper)
-{
-    CHECK_NULL_VOID(paintWrapper);
-    CHECK_NULL_VOID(textFieldOverlayModifier_);
+void TextFieldPaintMethod::UpdateOverlayModifier(PaintWrapper *paintWrapper) {
+  CHECK_NULL_VOID(paintWrapper);
+  CHECK_NULL_VOID(textFieldOverlayModifier_);
 
-    auto textFieldPattern = DynamicCast<TextFieldPattern>(pattern_.Upgrade());
-    CHECK_NULL_VOID(textFieldPattern);
-    auto paintProperty = DynamicCast<TextFieldPaintProperty>(paintWrapper->GetPaintProperty());
-    CHECK_NULL_VOID(paintProperty);
+  auto textFieldPattern = DynamicCast<TextFieldPattern>(pattern_.Upgrade());
+  CHECK_NULL_VOID(textFieldPattern);
+  auto paintProperty =
+      DynamicCast<TextFieldPaintProperty>(paintWrapper->GetPaintProperty());
+  CHECK_NULL_VOID(paintProperty);
 
-    auto pipelineContext = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipelineContext);
-    auto themeManager = pipelineContext->GetThemeManager();
-    CHECK_NULL_VOID(themeManager);
-    auto theme = themeManager->GetTheme<TextFieldTheme>();
-    CHECK_NULL_VOID(theme);
+  auto pipelineContext = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipelineContext);
+  auto themeManager = pipelineContext->GetThemeManager();
+  CHECK_NULL_VOID(themeManager);
+  auto theme = themeManager->GetTheme<TextFieldTheme>();
+  CHECK_NULL_VOID(theme);
 
-    OffsetF contentOffset = paintWrapper->GetContentOffset();
-    textFieldOverlayModifier_->SetContentOffset(contentOffset);
-    SizeF contentSize = paintWrapper->GetContentSize();
-    textFieldOverlayModifier_->SetContentSize(contentSize);
-    auto frameSize = paintWrapper->GetGeometryNode()->GetFrameSize();
-    textFieldOverlayModifier_->SetFrameSize(frameSize);
-    auto currentOffset = textFieldPattern->GetCurrentOffset();
-    textFieldOverlayModifier_->SetCurrentOffset(currentOffset);
+  OffsetF contentOffset = paintWrapper->GetContentOffset();
+  textFieldOverlayModifier_->SetContentOffset(contentOffset);
+  SizeF contentSize = paintWrapper->GetContentSize();
+  textFieldOverlayModifier_->SetContentSize(contentSize);
+  auto frameSize = paintWrapper->GetGeometryNode()->GetFrameSize();
+  textFieldOverlayModifier_->SetFrameSize(frameSize);
+  auto currentOffset = textFieldPattern->GetCurrentOffset();
+  textFieldOverlayModifier_->SetCurrentOffset(currentOffset);
 
-    auto cursorVisible = textFieldPattern->GetCursorVisible();
-    textFieldOverlayModifier_->SetCursorVisible(cursorVisible);
-    auto cursorRect = textFieldPattern->GetCaretRect();
-    textFieldOverlayModifier_->SetCursorOffset(cursorRect.GetOffset());
-    textFieldOverlayModifier_->SetCursorWidth(cursorRect.Width());
-    auto cursorColor = paintProperty->GetCursorColorValue(theme->GetCursorColor());
-    textFieldOverlayModifier_->SetCursorColor(cursorColor);
+  auto cursorVisible = textFieldPattern->GetCursorVisible();
+  textFieldOverlayModifier_->SetCursorVisible(cursorVisible);
+  auto cursorRect = textFieldPattern->GetCaretRect();
+  textFieldOverlayModifier_->SetCursorOffset(cursorRect.GetOffset());
+  textFieldOverlayModifier_->SetCursorWidth(cursorRect.Width());
+  auto cursorColor =
+      paintProperty->GetCursorColorValue(theme->GetCursorColor());
+  textFieldOverlayModifier_->SetCursorColor(cursorColor);
 
-    InputStyle inputStyle = paintProperty->GetInputStyleValue(InputStyle::DEFAULT);
-    textFieldOverlayModifier_->SetInputStyle(inputStyle);
+  InputStyle inputStyle =
+      paintProperty->GetInputStyleValue(InputStyle::DEFAULT);
+  textFieldOverlayModifier_->SetInputStyle(inputStyle);
 
-    auto selectedColor = paintProperty->GetSelectedBackgroundColorValue(theme->GetSelectedColor());
-    textFieldOverlayModifier_->SetSelectedBackGroundColor(selectedColor);
+  auto selectedColor =
+      paintProperty->GetSelectedBackgroundColorValue(theme->GetSelectedColor());
+  textFieldOverlayModifier_->SetSelectedBackGroundColor(selectedColor);
 
-    SetShowUnderlineWidth();
+  SetShowUnderlineWidth();
 
-    textFieldOverlayModifier_->SetShowSelect(textFieldPattern->GetShowSelect());
-    textFieldOverlayModifier_->SetChangeSelectedRects(textFieldPattern->NeedPaintSelect());
-    auto textSelectController = textFieldPattern->GetTextSelectController();
-    CHECK_NULL_VOID(textSelectController);
-    textSelectController->FireSelectEvent();
+  textFieldOverlayModifier_->SetShowSelect(textFieldPattern->GetShowSelect());
+  textFieldOverlayModifier_->SetChangeSelectedRects(
+      textFieldPattern->NeedPaintSelect());
+  auto textSelectController = textFieldPattern->GetTextSelectController();
+  CHECK_NULL_VOID(textSelectController);
+  textSelectController->FireSelectEvent();
 
-    textFieldOverlayModifier_->SetTextRect(textFieldPattern->GetTextRect());
-    textFieldOverlayModifier_->SetShowPreviewTextDecoration(textFieldPattern->GetIsPreviewText());
-    textFieldOverlayModifier_->SetPreviewTextRects(textFieldPattern->NeedDrawPreviewText());
-    auto previewDecorationColor = paintProperty->GetCursorColorValue(textFieldPattern->GetPreviewDecorationColor());
-    textFieldOverlayModifier_->SetPreviewTextDecorationColor(previewDecorationColor);
-    textFieldOverlayModifier_->SetPreviewTextStyle(textFieldPattern->GetPreviewTextStyle());
-    UpdateScrollBar();
+  textFieldOverlayModifier_->SetTextRect(textFieldPattern->GetTextRect());
+  textFieldOverlayModifier_->SetShowPreviewTextDecoration(
+      textFieldPattern->GetIsPreviewText());
+  textFieldOverlayModifier_->SetPreviewTextRects(
+      textFieldPattern->NeedDrawPreviewText());
+  auto previewDecorationColor = paintProperty->GetCursorColorValue(
+      textFieldPattern->GetPreviewDecorationColor());
+  textFieldOverlayModifier_->SetPreviewTextDecorationColor(
+      previewDecorationColor);
+  textFieldOverlayModifier_->SetPreviewTextStyle(
+      textFieldPattern->GetPreviewTextStyle());
+  UpdateScrollBar();
 }
 
-void TextFieldPaintMethod::UpdateScrollBar()
-{
-    auto scrollBar = scrollBar_.Upgrade();
-    if (!scrollBar || !scrollBar->NeedPaint()) {
-        return;
-    }
-    if (scrollBar->GetPositionModeUpdate()) {
-        textFieldOverlayModifier_->SetPositionMode(scrollBar->GetPositionMode());
-    }
-    OffsetF fgOffset(scrollBar->GetActiveRect().Left(), scrollBar->GetActiveRect().Top());
-    textFieldOverlayModifier_->StartBarAnimation(scrollBar->GetHoverAnimationType(),
-        scrollBar->GetOpacityAnimationType(), scrollBar->GetNeedAdaptAnimation(), scrollBar->GetActiveRect());
-    scrollBar->SetHoverAnimationType(HoverAnimationType::NONE);
-    textFieldOverlayModifier_->SetBarColor(scrollBar->GetForegroundColor());
-    scrollBar->SetOpacityAnimationType(OpacityAnimationType::NONE);
+void TextFieldPaintMethod::UpdateScrollBar() {
+  auto scrollBar = scrollBar_.Upgrade();
+  if (!scrollBar || !scrollBar->NeedPaint()) {
+    return;
+  }
+  if (scrollBar->GetPositionModeUpdate()) {
+    textFieldOverlayModifier_->SetPositionMode(scrollBar->GetPositionMode());
+  }
+  OffsetF fgOffset(scrollBar->GetActiveRect().Left(),
+                   scrollBar->GetActiveRect().Top());
+  textFieldOverlayModifier_->StartBarAnimation(
+      scrollBar->GetHoverAnimationType(), scrollBar->GetOpacityAnimationType(),
+      scrollBar->GetNeedAdaptAnimation(), scrollBar->GetActiveRect());
+  scrollBar->SetHoverAnimationType(HoverAnimationType::NONE);
+  textFieldOverlayModifier_->SetBarColor(scrollBar->GetForegroundColor());
+  scrollBar->SetOpacityAnimationType(OpacityAnimationType::NONE);
 }
 } // namespace OHOS::Ace::NG

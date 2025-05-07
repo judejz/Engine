@@ -26,22 +26,24 @@ namespace Rosen {
 namespace Drawing {
 class TraceMemoryDumpImpl : public BaseImpl {
 public:
-    TraceMemoryDumpImpl(const char* categoryKey, bool itemizeType) {};
-    ~TraceMemoryDumpImpl() override {};
+  TraceMemoryDumpImpl(const char *categoryKey, bool itemizeType){};
+  ~TraceMemoryDumpImpl() override{};
 
-    virtual void DumpNumericValue(const char* dumpName, const char* valueName, const char* units, uint64_t value) = 0;
+  virtual void DumpNumericValue(const char *dumpName, const char *valueName,
+                                const char *units, uint64_t value) = 0;
 
-    virtual void DumpStringValue(const char* dumpName, const char* valueName, const char* value) = 0;
+  virtual void DumpStringValue(const char *dumpName, const char *valueName,
+                               const char *value) = 0;
 
-    virtual void LogOutput(OHOS::Rosen::DfxString& log) = 0;
+  virtual void LogOutput(OHOS::Rosen::DfxString &log) = 0;
 
-    virtual void LogTotals(OHOS::Rosen::DfxString& log) = 0;
+  virtual void LogTotals(OHOS::Rosen::DfxString &log) = 0;
 
-    virtual float GetGpuMemorySizeInMB() = 0;
+  virtual float GetGpuMemorySizeInMB() = 0;
 
-    virtual float GetGLMemorySize() = 0;
+  virtual float GetGLMemorySize() = 0;
 };
-}
-}
-}
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS
 #endif // TRACE_MEMORY_DUMP_IMPL_H

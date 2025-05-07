@@ -16,20 +16,21 @@
 #ifndef NET_BUNDLE__H
 #define NET_BUNDLE__H
 
-#include <string>
 #include <optional>
+#include <string>
 
 namespace OHOS {
 namespace NetManagerStandard {
 class INetBundle {
 public:
-    virtual int32_t GetJsonFromBundle(std::string &jsonProfile) = 0;
-    virtual bool IsAtomicService(std::string &bundleName) = 0;
-    virtual std::optional<int32_t> ObtainTargetApiVersionForSelf() = 0;
-    virtual std::optional<std::string> ObtainBundleNameForSelf() = 0;
+  virtual int32_t GetJsonFromBundle(std::string &jsonProfile) = 0;
+  virtual bool IsAtomicService(std::string &bundleName) = 0;
+  virtual std::optional<int32_t> ObtainTargetApiVersionForSelf() = 0;
+  virtual std::optional<std::string> ObtainBundleNameForSelf() = 0;
 };
 extern "C" __attribute__((visibility("default"))) INetBundle *GetNetBundle();
-extern "C" __attribute__((visibility("default"))) bool IsAtomicService(std::string &bundleName);
+extern "C" __attribute__((visibility("default"))) bool
+IsAtomicService(std::string &bundleName);
 } // namespace NetManagerStandard
 } // namespace OHOS
 #endif // NET_BUNDLE__H

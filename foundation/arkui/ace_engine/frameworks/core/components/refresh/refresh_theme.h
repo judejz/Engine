@@ -29,106 +29,91 @@ constexpr int TEXT_FIELD_FONT_WEIGHT = 3;
  * RefreshTheme should be built using RefreshTheme::Builder.
  */
 class RefreshTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(RefreshTheme, Theme);
+  DECLARE_ACE_TYPE(RefreshTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<RefreshTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<RefreshTheme> theme = AceType::Claim(new RefreshTheme());
-            if (!themeConstants) {
-                return theme;
-            }
-            ParsePattern(themeConstants, theme);
-            return theme;
-        }
-    private:
-        void ParsePattern(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<RefreshTheme>& theme) const
-        {
-            RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_REFRESH);
-            if (!pattern) {
-                LOGW("find pattern of refresh fail");
-                return;
-            }
-            theme->textStyle_.SetFontSize(pattern->GetAttr<Dimension>(PATTERN_TEXT_SIZE, 0.0_vp));
-            theme->textStyle_.SetTextColor(pattern->GetAttr<Color>(PATTERN_TEXT_COLOR, Color::BLACK));
-            theme->progressColor_ = pattern->GetAttr<Color>("progress_color", Color::BLACK);
-            theme->backgroundColor_ = pattern->GetAttr<Color>("progress_bg_color", Color::WHITE);
-            theme->loadingDistance_ = pattern->GetAttr<Dimension>("default_loading_distance", 16.0_vp);
-            theme->refreshDistance_ = pattern->GetAttr<Dimension>("default_refreshing_distance", 64.0_vp);
-            theme->maxDistance_ = pattern->GetAttr<Dimension>("default_max_distance", 128.0_vp);
-            theme->progressDistance_ = pattern->GetAttr<Dimension>("default_progress_distance", 16.0_vp);
-            theme->progressDiameter_ = pattern->GetAttr<Dimension>("default_progress_diameter", 32.0_vp);
-            theme->showTimeDistance_ = pattern->GetAttr<Dimension>("default_showtime_distance", 96.0_vp);
-            theme->textStyle_.SetFontWeight(FontWeight(pattern->GetAttr<int>("textfield_font_weight",
-                TEXT_FIELD_FONT_WEIGHT)));
-        }
-    };
-
-    ~RefreshTheme() override = default;
-
-    const Dimension& GetLoadingDistance() const
-    {
-        return loadingDistance_;
+    RefPtr<RefreshTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<RefreshTheme> theme = AceType::Claim(new RefreshTheme());
+      if (!themeConstants) {
+        return theme;
+      }
+      ParsePattern(themeConstants, theme);
+      return theme;
     }
 
-    const Dimension& GetRefreshDistance() const
-    {
-        return refreshDistance_;
+  private:
+    void ParsePattern(const RefPtr<ThemeConstants> &themeConstants,
+                      const RefPtr<RefreshTheme> &theme) const {
+      RefPtr<ThemeStyle> pattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_REFRESH);
+      if (!pattern) {
+        LOGW("find pattern of refresh fail");
+        return;
+      }
+      theme->textStyle_.SetFontSize(
+          pattern->GetAttr<Dimension>(PATTERN_TEXT_SIZE, 0.0_vp));
+      theme->textStyle_.SetTextColor(
+          pattern->GetAttr<Color>(PATTERN_TEXT_COLOR, Color::BLACK));
+      theme->progressColor_ =
+          pattern->GetAttr<Color>("progress_color", Color::BLACK);
+      theme->backgroundColor_ =
+          pattern->GetAttr<Color>("progress_bg_color", Color::WHITE);
+      theme->loadingDistance_ =
+          pattern->GetAttr<Dimension>("default_loading_distance", 16.0_vp);
+      theme->refreshDistance_ =
+          pattern->GetAttr<Dimension>("default_refreshing_distance", 64.0_vp);
+      theme->maxDistance_ =
+          pattern->GetAttr<Dimension>("default_max_distance", 128.0_vp);
+      theme->progressDistance_ =
+          pattern->GetAttr<Dimension>("default_progress_distance", 16.0_vp);
+      theme->progressDiameter_ =
+          pattern->GetAttr<Dimension>("default_progress_diameter", 32.0_vp);
+      theme->showTimeDistance_ =
+          pattern->GetAttr<Dimension>("default_showtime_distance", 96.0_vp);
+      theme->textStyle_.SetFontWeight(FontWeight(pattern->GetAttr<int>(
+          "textfield_font_weight", TEXT_FIELD_FONT_WEIGHT)));
     }
+  };
 
-    const Dimension& GetProgressDistance() const
-    {
-        return progressDistance_;
-    }
+  ~RefreshTheme() override = default;
 
-    const Dimension& GetShowTimeDistance() const
-    {
-        return showTimeDistance_;
-    }
+  const Dimension &GetLoadingDistance() const { return loadingDistance_; }
 
-    const Dimension& GetMaxDistance() const
-    {
-        return maxDistance_;
-    }
+  const Dimension &GetRefreshDistance() const { return refreshDistance_; }
 
-    const Dimension& GetProgressDiameter() const
-    {
-        return progressDiameter_;
-    }
+  const Dimension &GetProgressDistance() const { return progressDistance_; }
 
-    const TextStyle& GetTextStyle() const
-    {
-        return textStyle_;
-    }
+  const Dimension &GetShowTimeDistance() const { return showTimeDistance_; }
 
-    const Color& GetProgressColor() const
-    {
-        return progressColor_;
-    }
+  const Dimension &GetMaxDistance() const { return maxDistance_; }
 
-    const Color& GetBackgroundColor() const
-    {
-        return backgroundColor_;
-    }
+  const Dimension &GetProgressDiameter() const { return progressDiameter_; }
+
+  const TextStyle &GetTextStyle() const { return textStyle_; }
+
+  const Color &GetProgressColor() const { return progressColor_; }
+
+  const Color &GetBackgroundColor() const { return backgroundColor_; }
 
 protected:
-    RefreshTheme() = default;
+  RefreshTheme() = default;
 
 private:
-    Dimension loadingDistance_;
-    Dimension progressDistance_;
-    Dimension refreshDistance_;
-    Dimension maxDistance_;
-    Dimension progressDiameter_;
-    Dimension showTimeDistance_;
-    TextStyle textStyle_;
-    Color progressColor_;
-    Color backgroundColor_;
+  Dimension loadingDistance_;
+  Dimension progressDistance_;
+  Dimension refreshDistance_;
+  Dimension maxDistance_;
+  Dimension progressDiameter_;
+  Dimension showTimeDistance_;
+  TextStyle textStyle_;
+  Color progressColor_;
+  Color backgroundColor_;
 };
 
 } // namespace OHOS::Ace

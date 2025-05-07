@@ -22,35 +22,39 @@
 #include "iremote_stub.h"
 
 #include "i_net_supplier_callback.h"
-#include "net_supplier_callback_base.h"
 #include "net_all_capabilities.h"
 #include "net_manager_constants.h"
+#include "net_supplier_callback_base.h"
 namespace OHOS {
 namespace NetManagerStandard {
 class NetSupplierCallbackStub : public IRemoteStub<INetSupplierCallback> {
 public:
-    NetSupplierCallbackStub();
-    virtual ~NetSupplierCallbackStub();
+  NetSupplierCallbackStub();
+  virtual ~NetSupplierCallbackStub();
 
-    void RegisterSupplierCallbackImpl(const sptr<NetSupplierCallbackBase> &callback);
+  void
+  RegisterSupplierCallbackImpl(const sptr<NetSupplierCallbackBase> &callback);
 
-    int32_t OnRemoteRequest(
-        uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+  int32_t OnRemoteRequest(uint32_t code, MessageParcel &data,
+                          MessageParcel &reply, MessageOption &option) override;
 
-    int32_t RequestNetwork(const std::string &ident, const std::set<NetCap> &netCaps,
-        const NetRequest &netRequest = {}) override;
-    int32_t ReleaseNetwork(const std::string &ident, const std::set<NetCap> &netCaps) override;
-
-private:
-    using NetSupplierCallbackFunc = int32_t (NetSupplierCallbackStub::*)(MessageParcel &, MessageParcel &);
-
-private:
-    int32_t OnRequestNetwork(MessageParcel &data, MessageParcel &reply);
-    int32_t OnReleaseNetwork(MessageParcel &data, MessageParcel &reply);
+  int32_t RequestNetwork(const std::string &ident,
+                         const std::set<NetCap> &netCaps,
+                         const NetRequest &netRequest = {}) override;
+  int32_t ReleaseNetwork(const std::string &ident,
+                         const std::set<NetCap> &netCaps) override;
 
 private:
-    std::map<uint32_t, NetSupplierCallbackFunc> memberFuncMap_;
-    sptr<NetSupplierCallbackBase> callback_;
+  using NetSupplierCallbackFunc =
+      int32_t (NetSupplierCallbackStub::*)(MessageParcel &, MessageParcel &);
+
+private:
+  int32_t OnRequestNetwork(MessageParcel &data, MessageParcel &reply);
+  int32_t OnReleaseNetwork(MessageParcel &data, MessageParcel &reply);
+
+private:
+  std::map<uint32_t, NetSupplierCallbackFunc> memberFuncMap_;
+  sptr<NetSupplierCallbackBase> callback_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

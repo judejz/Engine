@@ -25,30 +25,28 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-void ScalarFuzzTest000(const uint8_t* data, size_t size)
-{
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void ScalarFuzzTest000(const uint8_t *data, size_t size) {
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    scalar a = GetObject<scalar>();
-    scalar b = GetObject<scalar>();
+  scalar a = GetObject<scalar>();
+  scalar b = GetObject<scalar>();
 
-    IsScalarAlmostEqual(a, b);
-    ConvertRadiusToSigma(a);
-    ConvertSigmaToRadius(b);
-    ConvertRadiansToDegrees(a);
+  IsScalarAlmostEqual(a, b);
+  ConvertRadiusToSigma(a);
+  ConvertSigmaToRadius(b);
+  ConvertRadiansToDegrees(a);
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::ScalarFuzzTest000(data, size);
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::ScalarFuzzTest000(data, size);
 
-    return 0;
+  return 0;
 }

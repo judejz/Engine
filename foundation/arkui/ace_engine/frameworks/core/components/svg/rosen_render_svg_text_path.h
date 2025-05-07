@@ -22,23 +22,23 @@
 namespace OHOS::Ace {
 
 class RosenRenderSvgTextPath : public RenderSvgTextPath {
-    DECLARE_ACE_TYPE(RosenRenderSvgTextPath, RenderSvgTextPath);
+  DECLARE_ACE_TYPE(RosenRenderSvgTextPath, RenderSvgTextPath);
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Paint(RenderContext& context, const Offset& offset) override;
-    Offset PaintTextPath(RenderContext& context, const Offset& offset);
-    Offset MeasureTextPathBounds(const Offset& offset, Rect& bounds);
+  static RefPtr<RenderNode> Create();
+  void Paint(RenderContext &context, const Offset &offset) override;
+  Offset PaintTextPath(RenderContext &context, const Offset &offset);
+  Offset MeasureTextPathBounds(const Offset &offset, Rect &bounds);
 
-    Rect GetPaintBounds(const Offset& offset) override;
-    void DrawTextPath(RenderContext& context, PathOffset& pathOffset);
+  Rect GetPaintBounds(const Offset &offset) override;
+  void DrawTextPath(RenderContext &context, PathOffset &pathOffset);
 
 protected:
-    void OnNotifyRender() override;
+  void OnNotifyRender() override;
 
 private:
-    double OnDrawTextPath(RenderContext& context, const PathOffset& pathOffset);
-    double OnMeasureTextPathBounds(const PathOffset& pathOffset, Rect& bounds);
+  double OnDrawTextPath(RenderContext &context, const PathOffset &pathOffset);
+  double OnMeasureTextPathBounds(const PathOffset &pathOffset, Rect &bounds);
 
 private:
 };

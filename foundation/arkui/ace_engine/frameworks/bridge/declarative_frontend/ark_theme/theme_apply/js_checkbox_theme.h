@@ -22,25 +22,26 @@
 namespace OHOS::Ace::Framework {
 class JSCheckBoxTheme {
 public:
-    static void ApplyTheme()
-    {
-        auto themeColors = JSThemeUtils::GetThemeColors();
-        if (!themeColors.has_value()) {
-            return;
-        }
-        CheckBoxModel::GetInstance()->SetSelectedColor(themeColors->CompBackgroundEmphasize());
-        CheckBoxModel::GetInstance()->SetUnSelectedColor(themeColors->IconFourth());
-        CheckBoxModel::GetInstance()->SetCheckMarkColor(themeColors->IconOnPrimary());
+  static void ApplyTheme() {
+    auto themeColors = JSThemeUtils::GetThemeColors();
+    if (!themeColors.has_value()) {
+      return;
     }
+    CheckBoxModel::GetInstance()->SetSelectedColor(
+        themeColors->CompBackgroundEmphasize());
+    CheckBoxModel::GetInstance()->SetUnSelectedColor(themeColors->IconFourth());
+    CheckBoxModel::GetInstance()->SetCheckMarkColor(
+        themeColors->IconOnPrimary());
+  }
 
-    static bool ObtainCheckMarkColor(Color& color)
-    {
-        if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
-            color = themeColors->IconOnPrimary();
-            return true;
-        }
-        return false;
+  static bool ObtainCheckMarkColor(Color &color) {
+    if (auto themeColors = JSThemeUtils::GetThemeColors();
+        themeColors.has_value()) {
+      color = themeColors->IconOnPrimary();
+      return true;
     }
+    return false;
+  }
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_CHECKBOX_THEME_H

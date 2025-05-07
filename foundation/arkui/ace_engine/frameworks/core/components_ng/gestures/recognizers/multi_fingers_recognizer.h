@@ -25,87 +25,81 @@
 namespace OHOS::Ace::NG {
 
 class MultiFingersRecognizer : public NGGestureRecognizer {
-    DECLARE_ACE_TYPE(MultiFingersRecognizer, NGGestureRecognizer);
+  DECLARE_ACE_TYPE(MultiFingersRecognizer, NGGestureRecognizer);
 
 public:
-    MultiFingersRecognizer() = default;
-    explicit MultiFingersRecognizer(int32_t fingers);
+  MultiFingersRecognizer() = default;
+  explicit MultiFingersRecognizer(int32_t fingers);
 
-    ~MultiFingersRecognizer() override = default;
+  ~MultiFingersRecognizer() override = default;
 
-    void UpdateFingerListInfo();
+  void UpdateFingerListInfo();
 
-    bool CheckTouchId(int32_t touchId) override
-    {
-        return touchPoints_.find(touchId) != touchPoints_.end();
+  bool CheckTouchId(int32_t touchId) override {
+    return touchPoints_.find(touchId) != touchPoints_.end();
+  }
+
+  int GetFingers() { return fingers_; }
+
+  void ForceCleanRecognizer() override {
+    for (const auto &iter : touchPoints_) {
+      touchPoints_[iter.first] = {};
     }
+    fingersId_.clear();
+    fingerList_.clear();
+    activeFingers_.clear();
+    currentFingers_ = 0;
+    refereeState_ = RefereeState::READY;
+    disposal_ = GestureDisposal::NONE;
+    lastPointEvent_.reset();
+  }
 
-    int GetFingers()
-    {
-        return fingers_;
-    }
+  void CleanRecognizerState() override;
 
-    void ForceCleanRecognizer() override
-    {
-        for (const auto& iter : touchPoints_) {
-            touchPoints_[iter.first] = {};
-        }
-        fingersId_.clear();
-        fingerList_.clear();
-        activeFingers_.clear();
-        currentFingers_ = 0;
-        refereeState_ = RefereeState::READY;
-        disposal_ = GestureDisposal::NONE;
-        lastPointEvent_.reset();
-    }
+  int32_t GetValidFingersCount() {
+    return std::count_if(touchPoints_.begin(), touchPoints_.end(),
+                         [](const auto &item) {
+                           return item.second.type != TouchType::UNKNOWN;
+                         });
+  }
 
-    void CleanRecognizerState() override;
-
-    int32_t GetValidFingersCount()
-    {
-        return std::count_if(touchPoints_.begin(), touchPoints_.end(),
-            [](const auto& item) { return item.second.type != TouchType::UNKNOWN; });
-    }
-
-    int32_t GetTouchPointsSize() const
-    {
-        return static_cast<int32_t>(touchPoints_.size());
-    }
+  int32_t GetTouchPointsSize() const {
+    return static_cast<int32_t>(touchPoints_.size());
+  }
 
 protected:
-    void OnBeginGestureReferee(int32_t touchId, bool needUpdateChild = false) override
-    {
-        touchPoints_[touchId] = {};
-    }
+  void OnBeginGestureReferee(int32_t touchId,
+                             bool needUpdateChild = false) override {
+    touchPoints_[touchId] = {};
+  }
 
-    void UpdateTouchPointWithAxisEvent(const AxisEvent& event);
+  void UpdateTouchPointWithAxisEvent(const AxisEvent &event);
 
-    void OnFinishGestureReferee(int32_t touchId, bool isBlocked) override;
+  void OnFinishGestureReferee(int32_t touchId, bool isBlocked) override;
 
-    void OnResetStatus() override
-    {
-        touchPoints_.clear();
-        fingersId_.clear();
-        fingerList_.clear();
-        activeFingers_.clear();
-        lastPointEvent_.reset();
-        currentFingers_ = 0;
-        refereeState_ = RefereeState::READY;
-        disposal_ = GestureDisposal::NONE;
-    }
+  void OnResetStatus() override {
+    touchPoints_.clear();
+    fingersId_.clear();
+    fingerList_.clear();
+    activeFingers_.clear();
+    lastPointEvent_.reset();
+    currentFingers_ = 0;
+    refereeState_ = RefereeState::READY;
+    disposal_ = GestureDisposal::NONE;
+  }
 
-    bool IsNeedResetStatus();
+  bool IsNeedResetStatus();
 
-    bool IsActiveFinger(int32_t touchId) const
-    {
-        return std::find(activeFingers_.begin(), activeFingers_.end(), touchId) != activeFingers_.end();
-    }
+  bool IsActiveFinger(int32_t touchId) const {
+    return std::find(activeFingers_.begin(), activeFingers_.end(), touchId) !=
+           activeFingers_.end();
+  }
 
-    std::map<int32_t, TouchEvent> touchPoints_;
-    std::list<FingerInfo> fingerList_;
-    std::list<int32_t> activeFingers_;
-    std::shared_ptr<MMI::PointerEvent> lastPointEvent_;
-    int32_t fingers_ = 1;
+  std::map<int32_t, TouchEvent> touchPoints_;
+  std::list<FingerInfo> fingerList_;
+  std::list<int32_t> activeFingers_;
+  std::shared_ptr<MMI::PointerEvent> lastPointEvent_;
+  int32_t fingers_ = 1;
 };
 
 } // namespace OHOS::Ace::NG

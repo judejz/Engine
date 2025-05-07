@@ -32,88 +32,76 @@ constexpr double QRCODE_SIZE = 200.0;
 } // namespace
 
 class QrcodeTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(QrcodeTheme, Theme);
+  DECLARE_ACE_TYPE(QrcodeTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<QrcodeTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<QrcodeTheme> theme = AceType::Claim(new QrcodeTheme());
-            if (!themeConstants) {
-                return theme;
-            }
-            ParsePattern(themeConstants, theme);
-            return theme;
-        }
-
-        void ParsePattern(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<QrcodeTheme>& theme) const
-        {
-            RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_QRCODE);
-            if (!pattern) {
-                return;
-            }
-            theme->backgroundColor_ = pattern->GetAttr<Color>("qrcode_background_color", Color::RED);
-            if (Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN)) {
-                theme->qrcodeColor_ = Color(0xff000000);
-                theme->qrcodeType_ = QrcodeType::RECT;
-                theme->qrcodeWidth_ = Dimension(QRCODE_SIZE, DimensionUnit::PX);
-                theme->qrcodeHeight_ = Dimension(QRCODE_SIZE, DimensionUnit::PX);
-                return;
-            }
-            theme->qrcodeColor_ = pattern->GetAttr<Color>("qrcode_foreground_color", Color::RED);
-            theme->focusedColor_ = pattern->GetAttr<Color>("qrcode_focused_color", Color::RED);
-            theme->qrcodeType_ = QrcodeType(pattern->GetAttr<int>("qrcode_type", 0));
-            theme->qrcodeWidth_ = pattern->GetAttr<Dimension>("qrcode_size", 200.0_px);
-            theme->qrcodeHeight_ = pattern->GetAttr<Dimension>("qrcode_size", 200.0_px);
-        }
-    };
-
-    ~QrcodeTheme() override = default;
-
-    const Color& GetQrcodeColor() const
-    {
-        return qrcodeColor_;
+    RefPtr<QrcodeTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<QrcodeTheme> theme = AceType::Claim(new QrcodeTheme());
+      if (!themeConstants) {
+        return theme;
+      }
+      ParsePattern(themeConstants, theme);
+      return theme;
     }
 
-    const Color& GetBackgroundColor() const
-    {
-        return backgroundColor_;
+    void ParsePattern(const RefPtr<ThemeConstants> &themeConstants,
+                      const RefPtr<QrcodeTheme> &theme) const {
+      RefPtr<ThemeStyle> pattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_QRCODE);
+      if (!pattern) {
+        return;
+      }
+      theme->backgroundColor_ =
+          pattern->GetAttr<Color>("qrcode_background_color", Color::RED);
+      if (Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN)) {
+        theme->qrcodeColor_ = Color(0xff000000);
+        theme->qrcodeType_ = QrcodeType::RECT;
+        theme->qrcodeWidth_ = Dimension(QRCODE_SIZE, DimensionUnit::PX);
+        theme->qrcodeHeight_ = Dimension(QRCODE_SIZE, DimensionUnit::PX);
+        return;
+      }
+      theme->qrcodeColor_ =
+          pattern->GetAttr<Color>("qrcode_foreground_color", Color::RED);
+      theme->focusedColor_ =
+          pattern->GetAttr<Color>("qrcode_focused_color", Color::RED);
+      theme->qrcodeType_ = QrcodeType(pattern->GetAttr<int>("qrcode_type", 0));
+      theme->qrcodeWidth_ =
+          pattern->GetAttr<Dimension>("qrcode_size", 200.0_px);
+      theme->qrcodeHeight_ =
+          pattern->GetAttr<Dimension>("qrcode_size", 200.0_px);
     }
+  };
 
-    const Color& GetFocusedColor() const
-    {
-        return focusedColor_;
-    }
+  ~QrcodeTheme() override = default;
 
-    QrcodeType GetQrcodeType() const
-    {
-        return qrcodeType_;
-    }
+  const Color &GetQrcodeColor() const { return qrcodeColor_; }
 
-    const Dimension& GetQrcodeWidth() const
-    {
-        return qrcodeWidth_;
-    }
+  const Color &GetBackgroundColor() const { return backgroundColor_; }
 
-    const Dimension& GetQrcodeHeight() const
-    {
-        return qrcodeHeight_;
-    }
+  const Color &GetFocusedColor() const { return focusedColor_; }
+
+  QrcodeType GetQrcodeType() const { return qrcodeType_; }
+
+  const Dimension &GetQrcodeWidth() const { return qrcodeWidth_; }
+
+  const Dimension &GetQrcodeHeight() const { return qrcodeHeight_; }
 
 protected:
-    QrcodeTheme() = default;
+  QrcodeTheme() = default;
 
 private:
-    Color qrcodeColor_;
-    Color backgroundColor_;
-    Color focusedColor_;
-    QrcodeType qrcodeType_ { QrcodeType::RECT };
-    Dimension qrcodeWidth_;
-    Dimension qrcodeHeight_;
+  Color qrcodeColor_;
+  Color backgroundColor_;
+  Color focusedColor_;
+  QrcodeType qrcodeType_{QrcodeType::RECT};
+  Dimension qrcodeWidth_;
+  Dimension qrcodeHeight_;
 };
 
 } // namespace OHOS::Ace

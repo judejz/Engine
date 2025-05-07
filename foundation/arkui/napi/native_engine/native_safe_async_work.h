@@ -29,85 +29,83 @@
 
 #if defined(ENABLE_EVENT_HANDLER)
 namespace OHOS::AppExecFwk {
-    class EventHandler;
+class EventHandler;
 }
 #endif
 
 enum class SafeAsyncCode {
-    UNKNOWN = 0,
-    SAFE_ASYNC_QUEUE_FULL,
-    SAFE_ASYNC_INVALID_ARGS,
-    SAFE_ASYNC_CLOSED,
-    SAFE_ASYNC_FAILED,
-    SAFE_ASYNC_OK,
+  UNKNOWN = 0,
+  SAFE_ASYNC_QUEUE_FULL,
+  SAFE_ASYNC_INVALID_ARGS,
+  SAFE_ASYNC_CLOSED,
+  SAFE_ASYNC_FAILED,
+  SAFE_ASYNC_OK,
 };
 
 enum class SafeAsyncStatus {
-    UNKNOW = 0,
-    SAFE_ASYNC_STATUS_INTE,
-    SAFE_ASYNC_STATUS_CLOSING,
-    SAFE_ASYNC_STATUS_CLOSED,
+  UNKNOW = 0,
+  SAFE_ASYNC_STATUS_INTE,
+  SAFE_ASYNC_STATUS_CLOSING,
+  SAFE_ASYNC_STATUS_CLOSED,
 };
 
 typedef struct CallbackWrapper_ {
-    std::function<void()> cb;
+  std::function<void()> cb;
 } CallbackWrapper;
 
 class NativeSafeAsyncWork {
 public:
-    static void AsyncCallback(uv_async_t* asyncHandler);
-    static void CallJs(NativeEngine* engine, napi_value js_call_func, void* context, void* data);
+  static void AsyncCallback(uv_async_t *asyncHandler);
+  static void CallJs(NativeEngine *engine, napi_value js_call_func,
+                     void *context, void *data);
 
-    NativeSafeAsyncWork(NativeEngine* engine,
-                        napi_value func,
-                        napi_value asyncResource,
-                        napi_value asyncResourceName,
-                        size_t maxQueueSize,
-                        size_t threadCount,
-                        void* finalizeData,
-                        NativeFinalize finalizeCallback,
-                        void* context,
-                        NativeThreadSafeFunctionCallJs callJsCallback);
+  NativeSafeAsyncWork(NativeEngine *engine, napi_value func,
+                      napi_value asyncResource, napi_value asyncResourceName,
+                      size_t maxQueueSize, size_t threadCount,
+                      void *finalizeData, NativeFinalize finalizeCallback,
+                      void *context,
+                      NativeThreadSafeFunctionCallJs callJsCallback);
 
-    virtual ~NativeSafeAsyncWork();
-    virtual bool Init();
-    virtual SafeAsyncCode Send(void* data, NativeThreadSafeFunctionCallMode mode);
-    virtual SafeAsyncCode Acquire();
-    virtual SafeAsyncCode Release(NativeThreadSafeFunctionReleaseMode mode);
-    virtual bool Ref();
-    virtual bool Unref();
-    virtual void* GetContext();
-    virtual napi_status PostTask(void *data, int32_t priority, bool isTail);
-    virtual napi_status SendEvent(const std::function<void()> &cb, napi_event_priority priority);
+  virtual ~NativeSafeAsyncWork();
+  virtual bool Init();
+  virtual SafeAsyncCode Send(void *data, NativeThreadSafeFunctionCallMode mode);
+  virtual SafeAsyncCode Acquire();
+  virtual SafeAsyncCode Release(NativeThreadSafeFunctionReleaseMode mode);
+  virtual bool Ref();
+  virtual bool Unref();
+  virtual void *GetContext();
+  virtual napi_status PostTask(void *data, int32_t priority, bool isTail);
+  virtual napi_status SendEvent(const std::function<void()> &cb,
+                                napi_event_priority priority);
 
 private:
-    void ProcessAsyncHandle();
-    SafeAsyncCode CloseHandles();
-    void CleanUp();
-    bool IsSameTid();
-    bool IsMaxQueueSize();
+  void ProcessAsyncHandle();
+  SafeAsyncCode CloseHandles();
+  void CleanUp();
+  bool IsSameTid();
+  bool IsMaxQueueSize();
 
-    NativeEngine* engine_ = nullptr;
-    NativeReference* ref_ = nullptr;
-    size_t maxQueueSize_ = 0;
-    size_t threadCount_ = 0;
-    void* finalizeData_ = nullptr;
-    NativeFinalize finalizeCallback_ = nullptr;
-    void* context_ = nullptr;
-    NativeThreadSafeFunctionCallJs callJsCallback_ = nullptr;
-    NativeAsyncContext asyncContext_;
-    uv_async_t asyncHandler_;
-    std::mutex mutex_;
-    std::queue<void*> queue_;
-    std::condition_variable condition_;
-    SafeAsyncStatus status_ = SafeAsyncStatus::UNKNOW;
+  NativeEngine *engine_ = nullptr;
+  NativeReference *ref_ = nullptr;
+  size_t maxQueueSize_ = 0;
+  size_t threadCount_ = 0;
+  void *finalizeData_ = nullptr;
+  NativeFinalize finalizeCallback_ = nullptr;
+  void *context_ = nullptr;
+  NativeThreadSafeFunctionCallJs callJsCallback_ = nullptr;
+  NativeAsyncContext asyncContext_;
+  uv_async_t asyncHandler_;
+  std::mutex mutex_;
+  std::queue<void *> queue_;
+  std::condition_variable condition_;
+  SafeAsyncStatus status_ = SafeAsyncStatus::UNKNOW;
 #if defined(ENABLE_EVENT_HANDLER)
-    std::mutex eventHandlerMutex_;
-    std::shared_ptr<OHOS::AppExecFwk::EventHandler> eventHandler_ = nullptr;
+  std::mutex eventHandlerMutex_;
+  std::shared_ptr<OHOS::AppExecFwk::EventHandler> eventHandler_ = nullptr;
 #endif
 
 #ifdef ENABLE_CONTAINER_SCOPE
-    int32_t containerScopeId_;
+  int32_t containerScopeId_;
 #endif
 };
 

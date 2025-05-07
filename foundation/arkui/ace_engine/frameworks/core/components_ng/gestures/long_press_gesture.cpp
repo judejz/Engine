@@ -20,30 +20,29 @@
 
 namespace OHOS::Ace::NG {
 
-RefPtr<NGGestureRecognizer> LongPressGesture::CreateRecognizer()
-{
-    auto longPressRecognizer = AceType::MakeRefPtr<LongPressRecognizer>(
-        duration_, fingers_, repeat_, isForDrag_, isDisableMouseLeft_);
-    longPressRecognizer->SetPriority(priority_);
-    longPressRecognizer->SetPriorityMask(gestureMask_);
-    longPressRecognizer->SetGestureInfo(gestureInfo_);
-    if (onActionId_) {
-        longPressRecognizer->SetOnAction(*onActionId_);
-    }
+RefPtr<NGGestureRecognizer> LongPressGesture::CreateRecognizer() {
+  auto longPressRecognizer = AceType::MakeRefPtr<LongPressRecognizer>(
+      duration_, fingers_, repeat_, isForDrag_, isDisableMouseLeft_);
+  longPressRecognizer->SetPriority(priority_);
+  longPressRecognizer->SetPriorityMask(gestureMask_);
+  longPressRecognizer->SetGestureInfo(gestureInfo_);
+  if (onActionId_) {
+    longPressRecognizer->SetOnAction(*onActionId_);
+  }
 
-    if (onActionEndId_) {
-        longPressRecognizer->SetOnActionEnd(*onActionEndId_);
-    }
+  if (onActionEndId_) {
+    longPressRecognizer->SetOnActionEnd(*onActionEndId_);
+  }
 
-    if (onActionCancelId_) {
-        longPressRecognizer->SetOnActionCancel(*onActionCancelId_);
-    }
-    if (gestureInfo_) {
-        gestureInfo_->SetDisposeTag(false);
-    }
-    longPressRecognizer->SetUserData(userData_);
+  if (onActionCancelId_) {
+    longPressRecognizer->SetOnActionCancel(*onActionCancelId_);
+  }
+  if (gestureInfo_) {
+    gestureInfo_->SetDisposeTag(false);
+  }
+  longPressRecognizer->SetUserData(userData_);
 
-    return longPressRecognizer;
+  return longPressRecognizer;
 }
 
 } // namespace OHOS::Ace::NG

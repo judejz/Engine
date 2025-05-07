@@ -19,29 +19,31 @@
 #include "core/components/counter/render_counter.h"
 
 namespace OHOS::Ace::V2 {
-std::string CounterComposedElement::GetWidth() const
-{
-    auto renderCounter = GetContentRender<RenderCounter>(CounterElement::TypeId());
-    if (!renderCounter) {
-        return "";
-    }
-    auto component = AceType::DynamicCast<CounterComponent>(renderCounter->GetComponent());
-    if (!component) {
-        return "";
-    }
-    return component->GetWidth().ToString();
+std::string CounterComposedElement::GetWidth() const {
+  auto renderCounter =
+      GetContentRender<RenderCounter>(CounterElement::TypeId());
+  if (!renderCounter) {
+    return "";
+  }
+  auto component =
+      AceType::DynamicCast<CounterComponent>(renderCounter->GetComponent());
+  if (!component) {
+    return "";
+  }
+  return component->GetWidth().ToString();
 }
 
-std::string CounterComposedElement::GetHeight() const
-{
-    auto renderCounter = GetContentRender<RenderCounter>(CounterElement::TypeId());
-    if (!renderCounter) {
-        return "";
-    }
-    auto component = AceType::DynamicCast<CounterComponent>(renderCounter->GetComponent());
-    if (!component) {
-        return "";
-    }
-    return component->GetHeight().ToString();
+std::string CounterComposedElement::GetHeight() const {
+  auto renderCounter =
+      GetContentRender<RenderCounter>(CounterElement::TypeId());
+  if (!renderCounter) {
+    return "";
+  }
+  auto component =
+      AceType::DynamicCast<CounterComponent>(renderCounter->GetComponent());
+  if (!component) {
+    return "";
+  }
+  return component->GetHeight().ToString();
 }
-}
+} // namespace OHOS::Ace::V2

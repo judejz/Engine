@@ -20,16 +20,16 @@
 
 namespace OHOS::Ace {
 struct InvertOption final {
-    float low_ = 0.0f;
-    float high_ = 0.0f;
-    float threshold_ = 0.0f;
-    float thresholdRange_ = 0.0f;
+  float low_ = 0.0f;
+  float high_ = 0.0f;
+  float threshold_ = 0.0f;
+  float thresholdRange_ = 0.0f;
 
-    bool operator==(const InvertOption& opt) const
-    {
-        return NearEqual(high_, opt.high_) && NearEqual(low_, opt.high_) && NearEqual(threshold_, opt.threshold_) &&
-               NearEqual(thresholdRange_, opt.thresholdRange_);
-    }
+  bool operator==(const InvertOption &opt) const {
+    return NearEqual(high_, opt.high_) && NearEqual(low_, opt.high_) &&
+           NearEqual(threshold_, opt.threshold_) &&
+           NearEqual(thresholdRange_, opt.thresholdRange_);
+  }
 };
 using InvertVariant = std::variant<float, InvertOption>;
 } // namespace OHOS::Ace

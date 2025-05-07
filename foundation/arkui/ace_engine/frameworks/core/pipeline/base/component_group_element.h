@@ -22,19 +22,20 @@
 namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT ComponentGroupElement : public RenderElement {
-    DECLARE_ACE_TYPE(ComponentGroupElement, RenderElement);
+  DECLARE_ACE_TYPE(ComponentGroupElement, RenderElement);
 
 public:
-    ComponentGroupElement() = default;
-    ~ComponentGroupElement() override = default;
+  ComponentGroupElement() = default;
+  ~ComponentGroupElement() override = default;
 
-    static RefPtr<Element> Create();
+  static RefPtr<Element> Create();
 
-    void PerformBuild() override;
+  void PerformBuild() override;
 
 protected:
-    void UpdateChildren(const std::list<RefPtr<Component>>& newComponents);
-    void UpdateChildrenForDeclarative(const std::list<RefPtr<Component>>& newComponents);
+  void UpdateChildren(const std::list<RefPtr<Component>> &newComponents);
+  void UpdateChildrenForDeclarative(
+      const std::list<RefPtr<Component>> &newComponents);
 };
 
 } // namespace OHOS::Ace

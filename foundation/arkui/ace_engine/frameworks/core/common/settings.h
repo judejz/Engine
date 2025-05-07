@@ -25,36 +25,33 @@ namespace OHOS::Ace {
 
 struct ACE_FORCE_EXPORT Settings {
 public:
-    Settings() = default;
-    ~Settings() = default;
+  Settings() = default;
+  ~Settings() = default;
 
-    void SetUsingSharedRuntime(bool useSharedRuntime)
-    {
-        usingSharedRuntime = useSharedRuntime;
-        usePlatformAsUIThread = useSharedRuntime;
+  void SetUsingSharedRuntime(bool useSharedRuntime) {
+    usingSharedRuntime = useSharedRuntime;
+    usePlatformAsUIThread = useSharedRuntime;
+  }
+
+  void SetCustomParams(const std::string &key, const std::string &value) {
+    customParams_[key] = value;
+  }
+
+  const std::string &GetCustomParams(const std::string &key) {
+    static std::string empty;
+    auto it = customParams_.find(key);
+    if (it != customParams_.end()) {
+      return it->second;
     }
+    return empty;
+  }
 
-    void SetCustomParams(const std::string& key, const std::string& value)
-    {
-        customParams_[key] = value;
-    }
-
-    const std::string& GetCustomParams(const std::string& key)
-    {
-        static std::string empty;
-        auto it = customParams_.find(key);
-        if (it != customParams_.end()) {
-            return it->second;
-        }
-        return empty;
-    }
-
-    bool usingSharedRuntime = false;
-    bool usePlatformAsUIThread = false;
-    bool useUIAsJSThread = false;
+  bool usingSharedRuntime = false;
+  bool usePlatformAsUIThread = false;
+  bool useUIAsJSThread = false;
 
 private:
-    std::unordered_map<std::string, std::string> customParams_;
+  std::unordered_map<std::string, std::string> customParams_;
 };
 
 } // namespace OHOS::Ace

@@ -18,13 +18,14 @@
 #include "dm/dm_common.h"
 
 namespace OHOS::Ace {
-DeviceOrientation WindowUtils::GetDeviceOrientation(int32_t windowOrientation)
-{
-    DeviceOrientation newOrientation =
-        ((windowOrientation == static_cast<int32_t>(Rosen::DisplayOrientation::LANDSCAPE)) ||
-            (windowOrientation == static_cast<int32_t>(Rosen::DisplayOrientation::LANDSCAPE_INVERTED)))
-            ? DeviceOrientation::LANDSCAPE
-            : DeviceOrientation::PORTRAIT;
-    return newOrientation;
+DeviceOrientation WindowUtils::GetDeviceOrientation(int32_t windowOrientation) {
+  DeviceOrientation newOrientation =
+      ((windowOrientation ==
+        static_cast<int32_t>(Rosen::DisplayOrientation::LANDSCAPE)) ||
+       (windowOrientation ==
+        static_cast<int32_t>(Rosen::DisplayOrientation::LANDSCAPE_INVERTED)))
+          ? DeviceOrientation::LANDSCAPE
+          : DeviceOrientation::PORTRAIT;
+  return newOrientation;
 }
 } // namespace OHOS::Ace

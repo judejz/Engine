@@ -22,27 +22,17 @@ namespace OHOS::Ace::V2 {
 
 class ListItemGenerator : virtual public Referenced {
 public:
-    static constexpr size_t INVALID_INDEX = std::numeric_limits<size_t>::max();
+  static constexpr size_t INVALID_INDEX = std::numeric_limits<size_t>::max();
 
-    virtual RefPtr<RenderListItem> RequestListItem(size_t index) = 0;
-    virtual RefPtr<RenderNode> RequestListItemHeader()
-    {
-        return nullptr;
-    }
-    virtual RefPtr<RenderNode> RequestListItemFooter()
-    {
-        return nullptr;
-    }
-    virtual void RecycleListItem(size_t index) = 0;
-    virtual size_t TotalCount() = 0;
-    virtual size_t FindPreviousStickyListItem(size_t  /* index */)
-    {
-        return INVALID_INDEX;
-    }
-    virtual size_t FindItemStartIndex(size_t  /* index */)
-    {
-        return 0;
-    }
+  virtual RefPtr<RenderListItem> RequestListItem(size_t index) = 0;
+  virtual RefPtr<RenderNode> RequestListItemHeader() { return nullptr; }
+  virtual RefPtr<RenderNode> RequestListItemFooter() { return nullptr; }
+  virtual void RecycleListItem(size_t index) = 0;
+  virtual size_t TotalCount() = 0;
+  virtual size_t FindPreviousStickyListItem(size_t /* index */) {
+    return INVALID_INDEX;
+  }
+  virtual size_t FindItemStartIndex(size_t /* index */) { return 0; }
 };
 
 } // namespace OHOS::Ace::V2

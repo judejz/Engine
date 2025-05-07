@@ -20,17 +20,17 @@
 
 namespace OHOS::Ace::V2 {
 class RosenRenderWaterFlow : public RenderWaterFlow {
-    DECLARE_ACE_TYPE(RosenRenderWaterFlow, RenderWaterFlow);
+  DECLARE_ACE_TYPE(RosenRenderWaterFlow, RenderWaterFlow);
 
 public:
-    RosenRenderWaterFlow() = default;
-    ~RosenRenderWaterFlow() override = default;
+  RosenRenderWaterFlow() = default;
+  ~RosenRenderWaterFlow() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Update(const RefPtr<Component> &component) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(RosenRenderWaterFlow);
+  ACE_DISALLOW_COPY_AND_MOVE(RosenRenderWaterFlow);
 };
 } // namespace OHOS::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_WATER_FLOW_ROSEN_RENDER_WATER_FLOW_H

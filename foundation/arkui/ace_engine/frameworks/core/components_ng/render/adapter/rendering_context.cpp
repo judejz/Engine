@@ -28,99 +28,109 @@
 #endif
 
 namespace OHOS::Ace::NG {
-RefPtr<CanvasImage> CanvasImage::Create(const RefPtr<PixelMap>& pixelMap)
-{
+RefPtr<CanvasImage> CanvasImage::Create(const RefPtr<PixelMap> &pixelMap) {
 #ifndef NG_BUILD
-    return AceType::MakeRefPtr<PixelMapImage>(pixelMap);
+  return AceType::MakeRefPtr<PixelMapImage>(pixelMap);
 #else
-    return nullptr;
+  return nullptr;
 #endif
 }
 
-int32_t PixelMapImage::GetWidth() const
-{
-    if (pixelMap_) {
-        return pixelMap_->GetWidth();
-    }
-    LOGW("pixelMap_ is nullptr, return width 0.");
-    return 0;
+int32_t PixelMapImage::GetWidth() const {
+  if (pixelMap_) {
+    return pixelMap_->GetWidth();
+  }
+  LOGW("pixelMap_ is nullptr, return width 0.");
+  return 0;
 }
 
-int32_t PixelMapImage::GetHeight() const
-{
-    if (pixelMap_) {
-        return pixelMap_->GetHeight();
-    }
-    LOGW("rsCanvas is nullptr, return height 0.");
-    return 0;
+int32_t PixelMapImage::GetHeight() const {
+  if (pixelMap_) {
+    return pixelMap_->GetHeight();
+  }
+  LOGW("rsCanvas is nullptr, return height 0.");
+  return 0;
 }
 
 #ifdef ENABLE_ROSEN_BACKEND
 #ifndef USE_ROSEN_DRAWING
-void PixelMapImage::DrawToRSCanvas(
-    RSCanvas& canvas, const RSRect& /* srcRect */, const RSRect& /* dstRect */, const BorderRadiusArray& radiusXY)
-{
-    if (!pixelMap_) {
-        return;
-    }
+void PixelMapImage::DrawToRSCanvas(RSCanvas &canvas,
+                                   const RSRect & /* srcRect */,
+                                   const RSRect & /* dstRect */,
+                                   const BorderRadiusArray &radiusXY) {
+  if (!pixelMap_) {
+    return;
+  }
 
-    auto rsCanvas = canvas.GetImpl<RSSkCanvas>();
-    if (rsCanvas == nullptr) {
-        LOGE("rsCanvas is nullptr.");
-        return;
-    }
-    auto skCanvas = rsCanvas->ExportSkCanvas();
-    if (skCanvas == nullptr) {
-        LOGE("skCanvas is nullptr.");
-        return;
-    }
-    auto recordingCanvas = static_cast<OHOS::Rosen::RSRecordingCanvas*>(skCanvas);
-    if (recordingCanvas == nullptr) {
-        LOGE("recordingCanvas is nullptr.");
-        return;
-    }
-    SkPaint paint;
-    auto config = GetPaintConfig();
+  auto rsCanvas = canvas.GetImpl<RSSkCanvas>();
+  if (rsCanvas == nullptr) {
+    LOGE("rsCanvas is nullptr.");
+    return;
+  }
+  auto skCanvas = rsCanvas->ExportSkCanvas();
+  if (skCanvas == nullptr) {
+    LOGE("skCanvas is nullptr.");
+    return;
+  }
+  auto recordingCanvas =
+      static_cast<OHOS::Rosen::RSRecordingCanvas *>(skCanvas);
+  if (recordingCanvas == nullptr) {
+    LOGE("recordingCanvas is nullptr.");
+    return;
+  }
+  SkPaint paint;
+  auto config = GetPaintConfig();
 
-    SkSamplingOptions options;
-    ImagePainterUtils::AddFilter(paint, options, config);
-    auto radii = ImagePainterUtils::ToSkRadius(radiusXY);
-    recordingCanvas->ClipAdaptiveRRect(radii.get());
-    recordingCanvas->scale(config.scaleX_, config.scaleY_);
+  SkSamplingOptions options;
+  ImagePainterUtils::AddFilter(paint, options, config);
+  auto radii = ImagePainterUtils::ToSkRadius(radiusXY);
+  recordingCanvas->ClipAdaptiveRRect(radii.get());
+  recordingCanvas->scale(config.scaleX_, config.scaleY_);
 
-    Rosen::RsImageInfo rsImageInfo((int)(config.imageFit_), (int)(config.imageRepeat_), radii.get(), 1.0, 0, 0, 0);
+  Rosen::RsImageInfo rsImageInfo((int)(config.imageFit_),
+                                 (int)(config.imageRepeat_), radii.get(), 1.0,
+                                 0, 0, 0);
 
-    recordingCanvas->DrawPixelMapWithParm(pixelMap_->GetPixelMapSharedPtr(), rsImageInfo, paint);
+  recordingCanvas->DrawPixelMapWithParm(pixelMap_->GetPixelMapSharedPtr(),
+                                        rsImageInfo, paint);
 }
 #else
-void PixelMapImage::DrawToRSCanvas(
-    RSCanvas& canvas, const RSRect& /* srcRect */, const RSRect& /* dstRect */, const BorderRadiusArray& radiusXY)
-{
-    if (!pixelMap_) {
-        return;
-    }
+void PixelMapImage::DrawToRSCanvas(RSCanvas &canvas,
+                                   const RSRect & /* srcRect */,
+                                   const RSRect & /* dstRect */,
+                                   const BorderRadiusArray &radiusXY) {
+  if (!pixelMap_) {
+    return;
+  }
 
-    auto& recordingCanvas = static_cast<Rosen::ExtendRecordingCanvas&>(canvas);
-    RSBrush brush;
-    auto config = GetPaintConfig();
-    RSSamplingOptions options;
-    ImagePainterUtils::AddFilter(brush, options, config);
-    std::vector<RSPoint> radius;
-    static const int pointCount = 4;
-    for (int i = 0; i < pointCount; i++) {
-        RSPoint point(radiusXY[i].GetX(), radiusXY[i].GetY());
-        radius.emplace_back(point);
-    }
-    recordingCanvas.ClipAdaptiveRoundRect(radius);
-    recordingCanvas.Scale(config.scaleX_, config.scaleY_);
+  auto &recordingCanvas = static_cast<Rosen::ExtendRecordingCanvas &>(canvas);
+  RSBrush brush;
+  auto config = GetPaintConfig();
+  RSSamplingOptions options;
+  ImagePainterUtils::AddFilter(brush, options, config);
+  std::vector<RSPoint> radius;
+  static const int pointCount = 4;
+  for (int i = 0; i < pointCount; i++) {
+    RSPoint point(radiusXY[i].GetX(), radiusXY[i].GetY());
+    radius.emplace_back(point);
+  }
+  recordingCanvas.ClipAdaptiveRoundRect(radius);
+  recordingCanvas.Scale(config.scaleX_, config.scaleY_);
 
-    CHECK_NULL_VOID_NOLOG(pixelMap_->GetPixelMapSharedPtr());
-    auto radii = ImagePainterUtils::ToRSRadius(radiusXY);
-    Rosen::Drawing::AdaptiveImageInfo rsImageInfo = { static_cast<int32_t>(config.imageFit_),
-        static_cast<int32_t>(config.imageRepeat_), radii, 1.0, 0, 0, 0 };
-    recordingCanvas.AttachBrush(brush);
-    recordingCanvas.DrawPixelMapWithParm(pixelMap->GetPixelMapSharedPtr(), rsImageInfo, options);
-    recordingCanvas.DetachBrush();
+  CHECK_NULL_VOID_NOLOG(pixelMap_->GetPixelMapSharedPtr());
+  auto radii = ImagePainterUtils::ToRSRadius(radiusXY);
+  Rosen::Drawing::AdaptiveImageInfo rsImageInfo = {
+      static_cast<int32_t>(config.imageFit_),
+      static_cast<int32_t>(config.imageRepeat_),
+      radii,
+      1.0,
+      0,
+      0,
+      0};
+  recordingCanvas.AttachBrush(brush);
+  recordingCanvas.DrawPixelMapWithParm(pixelMap->GetPixelMapSharedPtr(),
+                                       rsImageInfo, options);
+  recordingCanvas.DetachBrush();
 }
 #endif
 #endif

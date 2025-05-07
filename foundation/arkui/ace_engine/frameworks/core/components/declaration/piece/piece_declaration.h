@@ -23,194 +23,186 @@
 namespace OHOS::Ace {
 
 struct PieceAttribute : Attribute {
-    bool showDelete = false;
-    std::string content;
-    std::string icon;
-    Dimension interval; // Interval between text and icon.
-    Dimension iconSize;
-    InternalResource::ResourceId iconResource = InternalResource::ResourceId::NO_ID;
+  bool showDelete = false;
+  std::string content;
+  std::string icon;
+  Dimension interval; // Interval between text and icon.
+  Dimension iconSize;
+  InternalResource::ResourceId iconResource =
+      InternalResource::ResourceId::NO_ID;
 };
 
 struct PieceStyle : Style {
-    TextStyle textStyle;
-    Edge margin;
-    Border border;
-    Color hoverColor;
-    Color backGroundColor;
+  TextStyle textStyle;
+  Edge margin;
+  Border border;
+  Color hoverColor;
+  Color backGroundColor;
 };
 
 struct PieceEvent : Event {
-    EventMarker onDelete;
+  EventMarker onDelete;
 };
 
 class PieceDeclaration : public Declaration {
-    DECLARE_ACE_TYPE(PieceDeclaration, Declaration);
+  DECLARE_ACE_TYPE(PieceDeclaration, Declaration);
 
 public:
-    PieceDeclaration() = default;
-    ~PieceDeclaration() override = default;
+  PieceDeclaration() = default;
+  ~PieceDeclaration() override = default;
 
-    void InitializeStyle(RefPtr<PieceTheme>& theme);
-    void InitializeStyle() override;
-    const std::string& GetContent() const
-    {
-        auto& attribute = static_cast<PieceAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.content;
-    }
-    void SetContent(const std::string& content)
-    {
-        auto& attribute = MaybeResetAttribute<PieceAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.content = content;
-    }
+  void InitializeStyle(RefPtr<PieceTheme> &theme);
+  void InitializeStyle() override;
+  const std::string &GetContent() const {
+    auto &attribute = static_cast<PieceAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.content;
+  }
+  void SetContent(const std::string &content) {
+    auto &attribute =
+        MaybeResetAttribute<PieceAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.content = content;
+  }
 
-    const std::string& GetIcon() const
-    {
-        auto& attribute = static_cast<PieceAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.icon;
-    }
-    void SetIcon(const std::string& icon)
-    {
-        auto& attribute = MaybeResetAttribute<PieceAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.icon = icon;
-    }
+  const std::string &GetIcon() const {
+    auto &attribute = static_cast<PieceAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.icon;
+  }
+  void SetIcon(const std::string &icon) {
+    auto &attribute =
+        MaybeResetAttribute<PieceAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.icon = icon;
+  }
 
-    bool ShowDelete() const
-    {
-        auto& attribute = static_cast<PieceAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.showDelete;
-    }
-    void SetShowDelete(bool showDelete)
-    {
-        auto& attribute = MaybeResetAttribute<PieceAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.showDelete = showDelete;
-    }
+  bool ShowDelete() const {
+    auto &attribute = static_cast<PieceAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.showDelete;
+  }
+  void SetShowDelete(bool showDelete) {
+    auto &attribute =
+        MaybeResetAttribute<PieceAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.showDelete = showDelete;
+  }
 
-    const Dimension& GetInterval() const
-    {
-        auto& attribute = static_cast<PieceAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.interval;
-    }
-    void SetInterval(const Dimension& interval)
-    {
-        auto& attribute = MaybeResetAttribute<PieceAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.interval = interval;
-    }
+  const Dimension &GetInterval() const {
+    auto &attribute = static_cast<PieceAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.interval;
+  }
+  void SetInterval(const Dimension &interval) {
+    auto &attribute =
+        MaybeResetAttribute<PieceAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.interval = interval;
+  }
 
-    InternalResource::ResourceId GetIconResource() const
-    {
-        auto& attribute = static_cast<PieceAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.iconResource;
-    }
-    void SetIconResource(InternalResource::ResourceId iconResource)
-    {
-        auto& attribute = MaybeResetAttribute<PieceAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.iconResource = iconResource;
-    }
+  InternalResource::ResourceId GetIconResource() const {
+    auto &attribute = static_cast<PieceAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.iconResource;
+  }
+  void SetIconResource(InternalResource::ResourceId iconResource) {
+    auto &attribute =
+        MaybeResetAttribute<PieceAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.iconResource = iconResource;
+  }
 
-    const Dimension& GetIconSize() const
-    {
-        auto& attribute = static_cast<PieceAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.iconSize;
-    }
-    void SetIconSize(const Dimension& iconSize)
-    {
-        auto& attribute = MaybeResetAttribute<PieceAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.iconSize = iconSize;
-    }
+  const Dimension &GetIconSize() const {
+    auto &attribute = static_cast<PieceAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.iconSize;
+  }
+  void SetIconSize(const Dimension &iconSize) {
+    auto &attribute =
+        MaybeResetAttribute<PieceAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.iconSize = iconSize;
+  }
 
-    const TextStyle& GetTextStyle() const
-    {
-        auto& style = static_cast<PieceStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.textStyle;
-    }
-    void SetTextStyle(const TextStyle& textStyle)
-    {
-        auto& style = MaybeResetStyle<PieceStyle>(StyleTag::SPECIALIZED_STYLE);
-        style.textStyle = textStyle;
-    }
+  const TextStyle &GetTextStyle() const {
+    auto &style =
+        static_cast<PieceStyle &>(GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.textStyle;
+  }
+  void SetTextStyle(const TextStyle &textStyle) {
+    auto &style = MaybeResetStyle<PieceStyle>(StyleTag::SPECIALIZED_STYLE);
+    style.textStyle = textStyle;
+  }
 
-    const Edge& GetMargin() const
-    {
-        auto& style = static_cast<PieceStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.margin;
-    }
-    void SetMargin(const Edge& margin)
-    {
-        auto& style = MaybeResetStyle<PieceStyle>(StyleTag::SPECIALIZED_STYLE);
-        style.margin = margin;
-    }
+  const Edge &GetMargin() const {
+    auto &style =
+        static_cast<PieceStyle &>(GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.margin;
+  }
+  void SetMargin(const Edge &margin) {
+    auto &style = MaybeResetStyle<PieceStyle>(StyleTag::SPECIALIZED_STYLE);
+    style.margin = margin;
+  }
 
-    const Border& GetBorder() const
-    {
-        auto& style = static_cast<PieceStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.border;
-    }
-    void SetBorder(const Border& border)
-    {
-        auto& style = MaybeResetStyle<PieceStyle>(StyleTag::SPECIALIZED_STYLE);
-        style.border = border;
-    }
+  const Border &GetBorder() const {
+    auto &style =
+        static_cast<PieceStyle &>(GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.border;
+  }
+  void SetBorder(const Border &border) {
+    auto &style = MaybeResetStyle<PieceStyle>(StyleTag::SPECIALIZED_STYLE);
+    style.border = border;
+  }
 
-    const Color& GetHoverColor() const
-    {
-        auto& style = static_cast<PieceStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.hoverColor;
-    }
+  const Color &GetHoverColor() const {
+    auto &style =
+        static_cast<PieceStyle &>(GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.hoverColor;
+  }
 
-    void SetHoverColor(const Color& hoverColor)
-    {
-        auto& style = MaybeResetStyle<PieceStyle>(StyleTag::SPECIALIZED_STYLE);
-        style.hoverColor = hoverColor;
-    }
+  void SetHoverColor(const Color &hoverColor) {
+    auto &style = MaybeResetStyle<PieceStyle>(StyleTag::SPECIALIZED_STYLE);
+    style.hoverColor = hoverColor;
+  }
 
-    void SetBackGroundColor(const Color& backGroundColor)
-    {
-        auto& style = MaybeResetStyle<PieceStyle>(StyleTag::SPECIALIZED_STYLE);
-        style.backGroundColor = backGroundColor;
-    }
+  void SetBackGroundColor(const Color &backGroundColor) {
+    auto &style = MaybeResetStyle<PieceStyle>(StyleTag::SPECIALIZED_STYLE);
+    style.backGroundColor = backGroundColor;
+  }
 
-    const Color& GetBackGroundColor() const
-    {
-        auto& style = static_cast<PieceStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.backGroundColor;
-    }
+  const Color &GetBackGroundColor() const {
+    auto &style =
+        static_cast<PieceStyle &>(GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.backGroundColor;
+  }
 
-    const EventMarker& GetOnDelete() const
-    {
-        auto& event = static_cast<PieceEvent&>(GetEvent(EventTag::SPECIALIZED_EVENT));
-        return event.onDelete;
-    }
-    void SetOnDelete(const EventMarker& onDelete)
-    {
-        auto& event = MaybeResetEvent<PieceEvent>(EventTag::SPECIALIZED_EVENT);
-        event.onDelete = onDelete;
-    }
+  const EventMarker &GetOnDelete() const {
+    auto &event =
+        static_cast<PieceEvent &>(GetEvent(EventTag::SPECIALIZED_EVENT));
+    return event.onDelete;
+  }
+  void SetOnDelete(const EventMarker &onDelete) {
+    auto &event = MaybeResetEvent<PieceEvent>(EventTag::SPECIALIZED_EVENT);
+    event.onDelete = onDelete;
+  }
 
-    bool HasContent() const
-    {
-        return hasContent_;
-    }
+  bool HasContent() const { return hasContent_; }
 
-    bool HasBackground() const
-    {
-        return hasBackground_;
-    }
+  bool HasBackground() const { return hasBackground_; }
 
-    const std::optional<Color>& GetImageFill() const
-    {
-        auto& imageStyle = static_cast<CommonImageStyle&>(GetStyle(StyleTag::COMMON_IMAGE_STYLE));
-        return imageStyle.imageFill;
-    }
+  const std::optional<Color> &GetImageFill() const {
+    auto &imageStyle =
+        static_cast<CommonImageStyle &>(GetStyle(StyleTag::COMMON_IMAGE_STYLE));
+    return imageStyle.imageFill;
+  }
 
 protected:
-    void InitSpecialized() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool SetSpecializedEvent(int32_t pageId, const std::string& eventId, const std::string& event) override;
+  void InitSpecialized() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool SetSpecializedEvent(int32_t pageId, const std::string &eventId,
+                           const std::string &event) override;
 
 private:
-    bool hasContent_ = false;
-    bool hasBackground_ = false;
+  bool hasContent_ = false;
+  bool hasBackground_ = false;
 };
 
 } // namespace OHOS::Ace

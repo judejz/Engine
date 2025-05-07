@@ -26,17 +26,17 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  * return a reference to `UIView` .
  */
-- (UIView*)view;
+- (UIView *)view;
 
 /**
-  * dispose platform view
-  */
-- (void) onDispose;
+ * dispose platform view
+ */
+- (void)onDispose;
 
 /**
-  * return tag of platform view
-  */
-- (NSString*)getPlatformViewID;
+ * return tag of platform view
+ */
+- (NSString *)getPlatformViewID;
 
 @end
 

@@ -16,42 +16,48 @@
 #ifndef I_SCREEN_CAPTURE_SERVICE_H
 #define I_SCREEN_CAPTURE_SERVICE_H
 
-#include <string>
 #include "avcodec_common.h"
 #include "avcodec_info.h"
 #include "buffer/avsharedmemory.h"
 #include "refbase.h"
-#include "surface.h"
 #include "screen_capture.h"
+#include "surface.h"
+#include <string>
 
 namespace OHOS {
 namespace Media {
 class IScreenCaptureService {
 public:
-    virtual ~IScreenCaptureService() = default;
-    virtual int32_t SetCaptureMode(CaptureMode captureMode) = 0;
-    virtual int32_t SetDataType(DataType dataType) = 0;
-    virtual int32_t SetRecorderInfo(RecorderInfo recorderInfo) = 0;
-    virtual int32_t SetOutputFile(int32_t fd) = 0;
-    virtual int32_t InitAudioEncInfo(AudioEncInfo audioEncInfo) = 0;
-    virtual int32_t InitAudioCap(AudioCaptureInfo audioInfo) = 0;
-    virtual int32_t InitVideoEncInfo(VideoEncInfo videoEncInfo) = 0;
-    virtual int32_t InitVideoCap(VideoCaptureInfo videoInfo) = 0;
-    virtual int32_t StartScreenCapture(bool isPrivacyAuthorityEnabled = false) = 0;
-    virtual int32_t StartScreenCaptureWithSurface(sptr<Surface> surface, bool isPrivacyAuthorityEnabled = false) = 0;
-    virtual int32_t StopScreenCapture() = 0;
-    virtual int32_t AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &audioBuffer, AudioCaptureSourceType type) = 0;
-    virtual int32_t AcquireVideoBuffer(sptr<OHOS::SurfaceBuffer> &surfacebuffer, int32_t &fence,
-                                       int64_t &timestamp, OHOS::Rect &damage) = 0;
-    virtual int32_t ReleaseAudioBuffer(AudioCaptureSourceType type) = 0;
-    virtual int32_t ReleaseVideoBuffer() = 0;
-    virtual int32_t SetMicrophoneEnabled(bool isMicrophone) = 0;
-    virtual int32_t SetCanvasRotation(bool canvasRotation) = 0;
-    virtual int32_t ResizeCanvas(int32_t width, int32_t height) = 0;
-    virtual int32_t SkipPrivacyMode(std::vector<uint64_t> &windowIDsVec) = 0;
-    virtual int32_t SetScreenCaptureCallback(const std::shared_ptr<ScreenCaptureCallBack> &callback) = 0;
-    virtual void Release() = 0;
-    virtual int32_t ExcludeContent(ScreenCaptureContentFilter &contentFilter) = 0;
+  virtual ~IScreenCaptureService() = default;
+  virtual int32_t SetCaptureMode(CaptureMode captureMode) = 0;
+  virtual int32_t SetDataType(DataType dataType) = 0;
+  virtual int32_t SetRecorderInfo(RecorderInfo recorderInfo) = 0;
+  virtual int32_t SetOutputFile(int32_t fd) = 0;
+  virtual int32_t InitAudioEncInfo(AudioEncInfo audioEncInfo) = 0;
+  virtual int32_t InitAudioCap(AudioCaptureInfo audioInfo) = 0;
+  virtual int32_t InitVideoEncInfo(VideoEncInfo videoEncInfo) = 0;
+  virtual int32_t InitVideoCap(VideoCaptureInfo videoInfo) = 0;
+  virtual int32_t
+  StartScreenCapture(bool isPrivacyAuthorityEnabled = false) = 0;
+  virtual int32_t
+  StartScreenCaptureWithSurface(sptr<Surface> surface,
+                                bool isPrivacyAuthorityEnabled = false) = 0;
+  virtual int32_t StopScreenCapture() = 0;
+  virtual int32_t AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &audioBuffer,
+                                     AudioCaptureSourceType type) = 0;
+  virtual int32_t AcquireVideoBuffer(sptr<OHOS::SurfaceBuffer> &surfacebuffer,
+                                     int32_t &fence, int64_t &timestamp,
+                                     OHOS::Rect &damage) = 0;
+  virtual int32_t ReleaseAudioBuffer(AudioCaptureSourceType type) = 0;
+  virtual int32_t ReleaseVideoBuffer() = 0;
+  virtual int32_t SetMicrophoneEnabled(bool isMicrophone) = 0;
+  virtual int32_t SetCanvasRotation(bool canvasRotation) = 0;
+  virtual int32_t ResizeCanvas(int32_t width, int32_t height) = 0;
+  virtual int32_t SkipPrivacyMode(std::vector<uint64_t> &windowIDsVec) = 0;
+  virtual int32_t SetScreenCaptureCallback(
+      const std::shared_ptr<ScreenCaptureCallBack> &callback) = 0;
+  virtual void Release() = 0;
+  virtual int32_t ExcludeContent(ScreenCaptureContentFilter &contentFilter) = 0;
 };
 } // namespace Media
 } // namespace OHOS

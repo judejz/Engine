@@ -22,8 +22,8 @@
 
 namespace OHOS::Ace::NG {
 struct ContentCoverParam {
-    std::function<void(int32_t)> onWillDismiss;
-    RefPtr<ChainedTransitionEffect> transitionEffect;
+  std::function<void(int32_t)> onWillDismiss;
+  RefPtr<ChainedTransitionEffect> transitionEffect;
 };
 } // namespace OHOS::Ace::NG
 

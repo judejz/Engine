@@ -17,49 +17,45 @@
 
 namespace OHOS::Ace::Framework {
 
-static bool IsASTCResource(const JSRef<JSVal>& jsValue)
-{
-    if (!jsValue->IsObject()) {
-        return false;
-    }
-    
-    JSRef<JSObject> jsObj = JSRef<JSObject>::Cast(jsValue);
-    if (jsObj->IsUndefined()) {
-        return false;
-    }
-    auto sources = jsObj->GetProperty("sources");
-    auto column = jsObj->GetProperty("column");
-    if (sources->IsEmpty() || column->IsEmpty()) {
-        return false;
-    }
-    return true;
+static bool IsASTCResource(const JSRef<JSVal> &jsValue) {
+  if (!jsValue->IsObject()) {
+    return false;
+  }
+
+  JSRef<JSObject> jsObj = JSRef<JSObject>::Cast(jsValue);
+  if (jsObj->IsUndefined()) {
+    return false;
+  }
+  auto sources = jsObj->GetProperty("sources");
+  auto column = jsObj->GetProperty("column");
+  if (sources->IsEmpty() || column->IsEmpty()) {
+    return false;
+  }
+  return true;
 }
 
-void JSCachedImage::Create(const JSCallbackInfo& info)
-{
-    if (info.Length() < 1) {
-        return;
-    }
+void JSCachedImage::Create(const JSCallbackInfo &info) {
+  if (info.Length() < 1) {
+    return;
+  }
 
-    if (!IsASTCResource(info[0])) {
-        JSImage::Create(info);
-    }
+  if (!IsASTCResource(info[0])) {
+    JSImage::Create(info);
+  }
 }
 
-void JSCachedImage::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSCachedImage>::Declare("CachedImage");
-    MethodOptions opt = MethodOptions::NONE;
-    JSClass<JSCachedImage>::StaticMethod("create", &JSCachedImage::Create, opt);
-    JSClass<JSCachedImage>::InheritAndBind<JSImage>(globalObj);
+void JSCachedImage::JSBind(BindingTarget globalObj) {
+  JSClass<JSCachedImage>::Declare("CachedImage");
+  MethodOptions opt = MethodOptions::NONE;
+  JSClass<JSCachedImage>::StaticMethod("create", &JSCachedImage::Create, opt);
+  JSClass<JSCachedImage>::InheritAndBind<JSImage>(globalObj);
 }
 
-void JSCachedImage::JSBindMediaCachedImage(BindingTarget globalObj)
-{
-    JSClass<JSCachedImage>::Declare("MediaCachedImage");
-    MethodOptions opt = MethodOptions::NONE;
-    JSClass<JSCachedImage>::StaticMethod("create", &JSCachedImage::Create, opt);
-    JSClass<JSCachedImage>::InheritAndBind<JSImage>(globalObj);
+void JSCachedImage::JSBindMediaCachedImage(BindingTarget globalObj) {
+  JSClass<JSCachedImage>::Declare("MediaCachedImage");
+  MethodOptions opt = MethodOptions::NONE;
+  JSClass<JSCachedImage>::StaticMethod("create", &JSCachedImage::Create, opt);
+  JSClass<JSCachedImage>::InheritAndBind<JSImage>(globalObj);
 }
 
 } // namespace OHOS::Ace::Framework

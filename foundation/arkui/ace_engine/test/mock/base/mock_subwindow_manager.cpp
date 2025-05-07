@@ -24,51 +24,46 @@ static RefPtr<Subwindow> g_currentWindow;
 
 std::shared_ptr<SubwindowManager> SubwindowManager::instance_;
 
-std::shared_ptr<SubwindowManager> SubwindowManager::GetInstance()
-{
-    if (!instance_) {
-        instance_ = std::make_shared<SubwindowManager>();
-    }
-    return instance_;
+std::shared_ptr<SubwindowManager> SubwindowManager::GetInstance() {
+  if (!instance_) {
+    instance_ = std::make_shared<SubwindowManager>();
+  }
+  return instance_;
 }
 
 void SubwindowManager::HidePopupNG(int32_t targetId, int32_t instanceId) {}
 
-void SubwindowManager::ShowPopupNG(const RefPtr<NG::FrameNode>& targetNode, const NG::PopupInfo& popupInfo,
-    const std::function<void(int32_t)>&& onWillDismiss, bool interactiveDismiss)
-{}
+void SubwindowManager::ShowPopupNG(
+    const RefPtr<NG::FrameNode> &targetNode, const NG::PopupInfo &popupInfo,
+    const std::function<void(int32_t)> &&onWillDismiss,
+    bool interactiveDismiss) {}
 
-void SubwindowManager::HideMenuNG(const RefPtr<NG::FrameNode>& menu, int32_t targetId) {}
+void SubwindowManager::HideMenuNG(const RefPtr<NG::FrameNode> &menu,
+                                  int32_t targetId) {}
 
 void SubwindowManager::HideMenuNG(bool showPreviewAnimation, bool startDrag) {}
 
-void SubwindowManager::SetHotAreas(const std::vector<Rect>& rects, int32_t overlayId, int32_t instanceId) {}
+void SubwindowManager::SetHotAreas(const std::vector<Rect> &rects,
+                                   int32_t overlayId, int32_t instanceId) {}
 
 void SubwindowManager::HideSubWindowNG() {}
 
-const RefPtr<Subwindow>& SubwindowManager::GetCurrentWindow()
-{
-    return g_currentWindow;
+const RefPtr<Subwindow> &SubwindowManager::GetCurrentWindow() {
+  return g_currentWindow;
 }
 
-Rect SubwindowManager::GetParentWindowRect()
-{
-    return Rect();
+Rect SubwindowManager::GetParentWindowRect() { return Rect(); }
+
+int32_t SubwindowManager::GetParentContainerId(int32_t containerId) {
+  return -1;
 }
 
-int32_t SubwindowManager::GetParentContainerId(int32_t containerId)
-{
-    return -1;
+int32_t SubwindowManager::GetSubContainerId(int32_t parentContainerId) {
+  return -1;
 }
 
-int32_t SubwindowManager::GetSubContainerId(int32_t parentContainerId)
-{
-    return -1;
-}
-
-const RefPtr<Subwindow> SubwindowManager::GetSubwindow(int32_t instanceId)
-{
-    return nullptr;
+const RefPtr<Subwindow> SubwindowManager::GetSubwindow(int32_t instanceId) {
+  return nullptr;
 }
 
 void SubwindowManager::ResizeWindowForFoldStatus(int32_t parentContainerId) {}

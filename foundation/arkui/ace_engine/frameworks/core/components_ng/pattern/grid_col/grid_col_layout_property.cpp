@@ -24,48 +24,48 @@ namespace OHOS::Ace::NG {
 
 using OHOS::Ace::V2::GridContainerUtils;
 
-void GridColLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
-{
-    LayoutProperty::ToJsonValue(json, filter);
-    /* no fixed attr below, just return */
-    if (filter.IsFastFilter()) {
-        return;
-    }
-    auto sizeType = GetSizeTypeValue(V2::GridSizeType::UNDEFINED);
+void GridColLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue> &json,
+                                        const InspectorFilter &filter) const {
+  LayoutProperty::ToJsonValue(json, filter);
+  /* no fixed attr below, just return */
+  if (filter.IsFastFilter()) {
+    return;
+  }
+  auto sizeType = GetSizeTypeValue(V2::GridSizeType::UNDEFINED);
 
-    auto span = GetSpan(sizeType);
-    auto offset = GetOffset(sizeType);
-    auto order = GetOrder(sizeType);
-    json->PutExtAttr("span", std::to_string(span).c_str(), filter);
-    json->PutExtAttr("offset", std::to_string(offset).c_str(), filter);
-    json->PutExtAttr("gridColOffset", std::to_string(offset).c_str(), filter);
-    json->PutExtAttr("order", std::to_string(order).c_str(), filter);
+  auto span = GetSpan(sizeType);
+  auto offset = GetOffset(sizeType);
+  auto order = GetOrder(sizeType);
+  json->PutExtAttr("span", std::to_string(span).c_str(), filter);
+  json->PutExtAttr("offset", std::to_string(offset).c_str(), filter);
+  json->PutExtAttr("gridColOffset", std::to_string(offset).c_str(), filter);
+  json->PutExtAttr("order", std::to_string(order).c_str(), filter);
 }
 
-int32_t GridColLayoutProperty::GetPropValue(const V2::GridContainerSize& prop, V2::GridSizeType sizeType)
-{
-    switch (sizeType) {
-        case V2::GridSizeType::XS:
-            return prop.xs;
-            break;
-        case V2::GridSizeType::SM:
-            return prop.sm;
-            break;
-        case V2::GridSizeType::MD:
-            return prop.md;
-            break;
-        case V2::GridSizeType::LG:
-            return prop.lg;
-            break;
-        case V2::GridSizeType::XL:
-            return prop.xl;
-            break;
-        case V2::GridSizeType::XXL:
-            return prop.xxl;
-            break;
-        default:
-            return prop.xs;
-    }
+int32_t GridColLayoutProperty::GetPropValue(const V2::GridContainerSize &prop,
+                                            V2::GridSizeType sizeType) {
+  switch (sizeType) {
+  case V2::GridSizeType::XS:
+    return prop.xs;
+    break;
+  case V2::GridSizeType::SM:
+    return prop.sm;
+    break;
+  case V2::GridSizeType::MD:
+    return prop.md;
+    break;
+  case V2::GridSizeType::LG:
+    return prop.lg;
+    break;
+  case V2::GridSizeType::XL:
+    return prop.xl;
+    break;
+  case V2::GridSizeType::XXL:
+    return prop.xxl;
+    break;
+  default:
+    return prop.xs;
+  }
 }
 
 } // namespace OHOS::Ace::NG

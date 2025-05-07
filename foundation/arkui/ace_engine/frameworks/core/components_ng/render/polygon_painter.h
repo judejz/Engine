@@ -25,9 +25,11 @@ namespace OHOS::Ace::NG {
 
 class PolygonPainter {
 public:
-    PolygonPainter() = default;
-    ~PolygonPainter() = default;
-    static void DrawPolygon(RSCanvas& canvas, const PolygonPaintProperty& polygonPaintProperty, bool isclose);
+  PolygonPainter() = default;
+  ~PolygonPainter() = default;
+  static void DrawPolygon(RSCanvas &canvas,
+                          const PolygonPaintProperty &polygonPaintProperty,
+                          bool isclose);
 };
 
 } // namespace OHOS::Ace::NG

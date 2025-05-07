@@ -22,9 +22,9 @@
 namespace OHOS::Ace::Framework {
 class JSGridContainer : public JSColumn {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void Pop();
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void Pop();
 };
 
 } // namespace OHOS::Ace::Framework

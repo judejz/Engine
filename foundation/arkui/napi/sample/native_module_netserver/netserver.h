@@ -27,91 +27,91 @@
 #define EVENT_TYPE_BUFFER_SIZE 64
 
 struct WriteReq {
-    uv_write_t req = { 0 };
-    uv_buf_t buf = { 0 };
+  uv_write_t req = {0};
+  uv_buf_t buf = {0};
 };
 
 class NetServerEvent {
 public:
-    NetServerEvent(napi_env env, const char* type, char* buffer = nullptr, size_t length = 0)
-    {
-        env_ = env;
+  NetServerEvent(napi_env env, const char *type, char *buffer = nullptr,
+                 size_t length = 0) {
+    env_ = env;
 
-        (void)strncpy_s(type_, EVENT_TYPE_BUFFER_SIZE, type, strlen(type));
+    (void)strncpy_s(type_, EVENT_TYPE_BUFFER_SIZE, type, strlen(type));
 
-        buffer_ = buffer;
-        length_ = length;
+    buffer_ = buffer;
+    length_ = length;
+  }
+
+  virtual ~NetServerEvent() {}
+
+  virtual napi_value ToJsObject() {
+    napi_value result;
+    napi_create_object(env_, &result);
+
+    napi_value type;
+    napi_create_string_utf8(env_, type_, strlen(type_), &type);
+    napi_set_named_property(env_, result, "type", type);
+
+    if (length_ > 0) {
+      napi_value data;
+      napi_create_string_utf8(env_, buffer_, length_, &data);
+      napi_set_named_property(env_, result, "data", data);
     }
 
-    virtual ~NetServerEvent() {}
-
-    virtual napi_value ToJsObject()
-    {
-        napi_value result;
-        napi_create_object(env_, &result);
-
-        napi_value type;
-        napi_create_string_utf8(env_, type_, strlen(type_), &type);
-        napi_set_named_property(env_, result, "type", type);
-
-        if (length_ > 0) {
-            napi_value data;
-            napi_create_string_utf8(env_, buffer_, length_, &data);
-            napi_set_named_property(env_, result, "data", data);
-        }
-
-        return result;
-    }
+    return result;
+  }
 
 private:
-    napi_env env_;
+  napi_env env_;
 
-    char type_[EVENT_TYPE_BUFFER_SIZE];
-    char* buffer_;
-    size_t length_;
+  char type_[EVENT_TYPE_BUFFER_SIZE];
+  char *buffer_;
+  size_t length_;
 };
 
 struct NetClient {
-    uv_tcp_t tcp = { 0 };
-    uv_write_t req = { 0 };
-    uv_buf_t buf = { 0 };
-    NetClient* next = nullptr;
+  uv_tcp_t tcp = {0};
+  uv_write_t req = {0};
+  uv_buf_t buf = {0};
+  NetClient *next = nullptr;
 };
 
 class NetServer : public EventTarget {
-    NetServer(napi_env env, napi_value thisVar);
-    virtual ~NetServer();
+  NetServer(napi_env env, napi_value thisVar);
+  virtual ~NetServer();
 
 public:
-    int Start(int port);
-    void Stop();
+  int Start(int port);
+  void Stop();
 
-    static napi_value Export(napi_env env, napi_value exports);
+  static napi_value Export(napi_env env, napi_value exports);
 
 private:
-    // Napi methods and properties
-    static napi_value JS_Constructor(napi_env env, napi_callback_info cbinfo);
-    static napi_value JS_Start(napi_env env, napi_callback_info cbinfo);
-    static napi_value JS_Stop(napi_env env, napi_callback_info cbinfo);
-    static napi_value JS_On(napi_env env, napi_callback_info cbinfo);
-    static napi_value JS_Once(napi_env env, napi_callback_info cbinfo);
-    static napi_value JS_Off(napi_env env, napi_callback_info cbinfo);
+  // Napi methods and properties
+  static napi_value JS_Constructor(napi_env env, napi_callback_info cbinfo);
+  static napi_value JS_Start(napi_env env, napi_callback_info cbinfo);
+  static napi_value JS_Stop(napi_env env, napi_callback_info cbinfo);
+  static napi_value JS_On(napi_env env, napi_callback_info cbinfo);
+  static napi_value JS_Once(napi_env env, napi_callback_info cbinfo);
+  static napi_value JS_Off(napi_env env, napi_callback_info cbinfo);
 
-    // C function and members
-    static void EchoAlloc(uv_handle_t* handle, size_t suggestedSize, uv_buf_t* buf);
-    static void AfterShutdown(uv_shutdown_t* req, int status);
-    static void AfterWrite(uv_write_t* req, int status);
-    static void AfterRead(uv_stream_t*, ssize_t nread, const uv_buf_t* buf);
-    static void TakeDiffactionsByStatus(uv_stream_t* handle, ssize_t nread,
-                                        const uv_buf_t* buf, NetServer* that);
-    static void OnClose(uv_handle_t* peer);
-    static void OnServerClose(uv_handle_t* handle);
-    static void OnConnection(uv_stream_t*, int status);
+  // C function and members
+  static void EchoAlloc(uv_handle_t *handle, size_t suggestedSize,
+                        uv_buf_t *buf);
+  static void AfterShutdown(uv_shutdown_t *req, int status);
+  static void AfterWrite(uv_write_t *req, int status);
+  static void AfterRead(uv_stream_t *, ssize_t nread, const uv_buf_t *buf);
+  static void TakeDiffactionsByStatus(uv_stream_t *handle, ssize_t nread,
+                                      const uv_buf_t *buf, NetServer *that);
+  static void OnClose(uv_handle_t *peer);
+  static void OnServerClose(uv_handle_t *handle);
+  static void OnConnection(uv_stream_t *, int status);
 
-    uv_loop_t* loop_;
-    int serverClosed_;
-    uv_tcp_t tcpServer_;
-    NetClient* clients_;
+  uv_loop_t *loop_;
+  int serverClosed_;
+  uv_tcp_t tcpServer_;
+  NetClient *clients_;
 };
 
 #endif /* FOUNDATION_ACE_NAPI_TEST_NATIVE_MODULE_NETSERVER_NETSERVER_H */

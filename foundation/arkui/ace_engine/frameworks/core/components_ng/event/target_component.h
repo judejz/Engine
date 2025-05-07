@@ -32,60 +32,62 @@ namespace OHOS::Ace::NG {
 class UINode;
 class NGGestureRecognizer;
 using GestureJudgeFunc = std::function<GestureJudgeResult(
-    const RefPtr<GestureInfo>& gestureInfo, const std::shared_ptr<BaseGestureEvent>& info)>;
+    const RefPtr<GestureInfo> &gestureInfo,
+    const std::shared_ptr<BaseGestureEvent> &info)>;
 
-using GestureRecognizerJudgeFunc = std::function<GestureJudgeResult(const std::shared_ptr<BaseGestureEvent>& info,
-    const RefPtr<NGGestureRecognizer>& current, const std::list<RefPtr<NGGestureRecognizer>>& others)>;
+using GestureRecognizerJudgeFunc = std::function<GestureJudgeResult(
+    const std::shared_ptr<BaseGestureEvent> &info,
+    const RefPtr<NGGestureRecognizer> &current,
+    const std::list<RefPtr<NGGestureRecognizer>> &others)>;
 
 class ACE_EXPORT TargetComponent : public virtual AceType {
-    DECLARE_ACE_TYPE(TargetComponent, AceType);
+  DECLARE_ACE_TYPE(TargetComponent, AceType);
 
 public:
-    TargetComponent() = default;
-    ~TargetComponent() override = default;
+  TargetComponent() = default;
+  ~TargetComponent() override = default;
 
-    void SetNode(const WeakPtr<UINode>& uiNode);
+  void SetNode(const WeakPtr<UINode> &uiNode);
 
-    void SetNodeLinkGesture(const RefPtr<NGGestureRecognizer>& nodeLinkGesture);
+  void SetNodeLinkGesture(const RefPtr<NGGestureRecognizer> &nodeLinkGesture);
 
-    void SetNodeGesture(const RefPtr<NGGestureRecognizer>& nodeGesture);
+  void SetNodeGesture(const RefPtr<NGGestureRecognizer> &nodeGesture);
 
-    WeakPtr<UINode> GetUINode();
+  WeakPtr<UINode> GetUINode();
 
-    void AddChild(const RefPtr<TargetComponent>& child);
+  void AddChild(const RefPtr<TargetComponent> &child);
 
-    void AddPath(int32_t pathId);
+  void AddPath(int32_t pathId);
 
-    void SetSourceType(SourceType sourceType);
+  void SetSourceType(SourceType sourceType);
 
-    void SetOnGestureJudgeBegin(GestureJudgeFunc&& onGestureJudgeBegin);
+  void SetOnGestureJudgeBegin(GestureJudgeFunc &&onGestureJudgeBegin);
 
-    void SetOnGestureJudgeNativeBegin(GestureJudgeFunc&& onGestureJudgeBegin);
+  void SetOnGestureJudgeNativeBegin(GestureJudgeFunc &&onGestureJudgeBegin);
 
-    GestureJudgeFunc GetOnGestureJudgeBeginCallback()
-    {
-        return onGestureJudgeBegin_;
-    }
+  GestureJudgeFunc GetOnGestureJudgeBeginCallback() {
+    return onGestureJudgeBegin_;
+  }
 
-    GestureJudgeFunc GetOnGestureJudgeNativeBeginCallback()
-    {
-        return onGestureJudgeNativeBegin_;
-    }
+  GestureJudgeFunc GetOnGestureJudgeNativeBeginCallback() {
+    return onGestureJudgeNativeBegin_;
+  }
 
-    void SetOnGestureRecognizerJudgeBegin(GestureRecognizerJudgeFunc&& gestureRecognizerJudgeFunc);
+  void SetOnGestureRecognizerJudgeBegin(
+      GestureRecognizerJudgeFunc &&gestureRecognizerJudgeFunc);
 
-    GestureRecognizerJudgeFunc GetOnGestureRecognizerJudgeBegin() const;
+  GestureRecognizerJudgeFunc GetOnGestureRecognizerJudgeBegin() const;
 
 private:
-    WeakPtr<UINode> node_;
-    RefPtr<NGGestureRecognizer> nodeLinkGesture_;
-    RefPtr<NGGestureRecognizer> nodeGesture_;
-    std::list<RefPtr<TargetComponent>> targetComponentChildren_;
-    GestureJudgeFunc onGestureJudgeBegin_;
-    GestureJudgeFunc onGestureJudgeNativeBegin_;
-    GestureRecognizerJudgeFunc gestureRecognizerJudgeFunc_;
-    std::set<int32_t> path_;
-    SourceType sourceType_ = SourceType::TOUCH;
+  WeakPtr<UINode> node_;
+  RefPtr<NGGestureRecognizer> nodeLinkGesture_;
+  RefPtr<NGGestureRecognizer> nodeGesture_;
+  std::list<RefPtr<TargetComponent>> targetComponentChildren_;
+  GestureJudgeFunc onGestureJudgeBegin_;
+  GestureJudgeFunc onGestureJudgeNativeBegin_;
+  GestureRecognizerJudgeFunc gestureRecognizerJudgeFunc_;
+  std::set<int32_t> path_;
+  SourceType sourceType_ = SourceType::TOUCH;
 };
 } // namespace OHOS::Ace::NG
 

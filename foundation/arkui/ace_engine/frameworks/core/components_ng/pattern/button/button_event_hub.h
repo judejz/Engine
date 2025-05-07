@@ -23,26 +23,20 @@
 namespace OHOS::Ace::NG {
 
 class ButtonEventHub : public EventHub {
-    DECLARE_ACE_TYPE(ButtonEventHub, EventHub)
+  DECLARE_ACE_TYPE(ButtonEventHub, EventHub)
 
 public:
-    ButtonEventHub() = default;
-    ~ButtonEventHub() override = default;
+  ButtonEventHub() = default;
+  ~ButtonEventHub() override = default;
 
-    void SetStateEffect(bool stateEffect)
-    {
-        stateEffect_ = stateEffect;
-    }
+  void SetStateEffect(bool stateEffect) { stateEffect_ = stateEffect; }
 
-    bool GetStateEffect() const
-    {
-        return stateEffect_.value_or(true);
-    }
+  bool GetStateEffect() const { return stateEffect_.value_or(true); }
 
 private:
-    std::optional<bool> stateEffect_;
+  std::optional<bool> stateEffect_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ButtonEventHub);
+  ACE_DISALLOW_COPY_AND_MOVE(ButtonEventHub);
 };
 } // namespace OHOS::Ace::NG
 

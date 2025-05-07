@@ -24,33 +24,33 @@
 namespace OHOS::Ace {
 
 class TextareaDeclaration : public Declaration {
-    DECLARE_ACE_TYPE(TextareaDeclaration, Declaration);
+  DECLARE_ACE_TYPE(TextareaDeclaration, Declaration);
 
 public:
-    TextareaDeclaration();
-    ~TextareaDeclaration() override = default;
+  TextareaDeclaration();
+  ~TextareaDeclaration() override = default;
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
-    bool HasBoxRadius() const
-    {
-        return textFieldDeclaration_->HasBoxRadius();
-    }
+  bool HasBoxRadius() const { return textFieldDeclaration_->HasBoxRadius(); }
 
-    const RefPtr<TextFieldDeclaration>& GetTextFieldDeclaration() const
-    {
-        return textFieldDeclaration_;
-    }
+  const RefPtr<TextFieldDeclaration> &GetTextFieldDeclaration() const {
+    return textFieldDeclaration_;
+  }
 
 protected:
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool SetSpecializedEvent(int32_t pageId, const std::string& eventId, const std::string& event) override;
-    void CallSpecializedMethod(const std::string& method, const std::string& args) override;
-    void OnRequestFocus(bool shouldFocus) override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool SetSpecializedEvent(int32_t pageId, const std::string &eventId,
+                           const std::string &event) override;
+  void CallSpecializedMethod(const std::string &method,
+                             const std::string &args) override;
+  void OnRequestFocus(bool shouldFocus) override;
 
 private:
-    RefPtr<TextFieldDeclaration> textFieldDeclaration_;
+  RefPtr<TextFieldDeclaration> textFieldDeclaration_;
 };
 
 } // namespace OHOS::Ace

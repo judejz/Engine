@@ -26,180 +26,137 @@
 namespace OHOS::Ace {
 
 enum class DevicePosition : int32_t {
-    CAMERA_FACING_FRONT = 0,
-    CAMERA_FACING_BACK,
-    CAMERA_FACING_OTHERS,
+  CAMERA_FACING_FRONT = 0,
+  CAMERA_FACING_BACK,
+  CAMERA_FACING_OTHERS,
 };
 
 enum class FlashType : int32_t {
-    OFF = 0,
-    ON,
-    AUTO,
-    TORCH,
+  OFF = 0,
+  ON,
+  AUTO,
+  TORCH,
 };
 
 struct TakePhotoParams {
-    std::string quality;
-    std::string success;
-    std::string fail;
-    std::string complete;
+  std::string quality;
+  std::string success;
+  std::string fail;
+  std::string complete;
 
-    void clear()
-    {
-        quality.clear();
-        success.clear();
-        fail.clear();
-        complete.clear();
-    }
+  void clear() {
+    quality.clear();
+    success.clear();
+    fail.clear();
+    complete.clear();
+  }
 };
 
 class CameraController : public virtual AceType {
-    DECLARE_ACE_TYPE(CameraController, AceType);
+  DECLARE_ACE_TYPE(CameraController, AceType);
 
 public:
-    using TakePhotoImpl = std::function<void(const TakePhotoParams&)>;
-    using StartRecorderImpl = std::function<void()>;
-    using CloseRecordImpl = std::function<void(const std::string&)>;
+  using TakePhotoImpl = std::function<void(const TakePhotoParams &)>;
+  using StartRecorderImpl = std::function<void()>;
+  using CloseRecordImpl = std::function<void(const std::string &)>;
 
-    void TakePhoto(const TakePhotoParams& params)
-    {
-        if (takePhotoImpl_) {
-            takePhotoImpl_(params);
-        }
+  void TakePhoto(const TakePhotoParams &params) {
+    if (takePhotoImpl_) {
+      takePhotoImpl_(params);
     }
+  }
 
-    void SetTakePhotoImpl(TakePhotoImpl&& takePhotoImpl)
-    {
-        takePhotoImpl_ = std::move(takePhotoImpl);
-    }
+  void SetTakePhotoImpl(TakePhotoImpl &&takePhotoImpl) {
+    takePhotoImpl_ = std::move(takePhotoImpl);
+  }
 
-    void StartRecord()
-    {
-        if (startRecorderImpl_) {
-            startRecorderImpl_();
-        }
+  void StartRecord() {
+    if (startRecorderImpl_) {
+      startRecorderImpl_();
     }
+  }
 
-    void SetStartRecordImpl(StartRecorderImpl&& startRecorderImpl)
-    {
-        startRecorderImpl_ = std::move(startRecorderImpl);
-    }
+  void SetStartRecordImpl(StartRecorderImpl &&startRecorderImpl) {
+    startRecorderImpl_ = std::move(startRecorderImpl);
+  }
 
-    void CloseRecorder(const std::string& recorderId)
-    {
-        if (closeRecordImpl_) {
-            closeRecordImpl_(recorderId);
-        }
+  void CloseRecorder(const std::string &recorderId) {
+    if (closeRecordImpl_) {
+      closeRecordImpl_(recorderId);
     }
+  }
 
-    void SetCloseRecorderImpl(CloseRecordImpl&& closeRecordImpl)
-    {
-        closeRecordImpl_ = std::move(closeRecordImpl);
-    }
+  void SetCloseRecorderImpl(CloseRecordImpl &&closeRecordImpl) {
+    closeRecordImpl_ = std::move(closeRecordImpl);
+  }
 
 private:
-    TakePhotoImpl takePhotoImpl_;
-    StartRecorderImpl startRecorderImpl_;
-    CloseRecordImpl closeRecordImpl_;
+  TakePhotoImpl takePhotoImpl_;
+  StartRecorderImpl startRecorderImpl_;
+  CloseRecordImpl closeRecordImpl_;
 };
 
 class ACE_EXPORT CameraComponent : public TextureComponent {
-    DECLARE_ACE_TYPE(CameraComponent, TextureComponent);
+  DECLARE_ACE_TYPE(CameraComponent, TextureComponent);
 
 public:
-    CameraComponent()
-    {
-        cameraController_ = AceType::MakeRefPtr<CameraController>();
-    };
-    ~CameraComponent() override = default;
+  CameraComponent() {
+    cameraController_ = AceType::MakeRefPtr<CameraController>();
+  };
+  ~CameraComponent() override = default;
 
-    RefPtr<CameraController> GetCameraController() const
-    {
-        return cameraController_;
-    }
+  RefPtr<CameraController> GetCameraController() const {
+    return cameraController_;
+  }
 
-    void SetFlash(FlashType flash)
-    {
-        flash_ = flash;
-    }
+  void SetFlash(FlashType flash) { flash_ = flash; }
 
-    FlashType GetFlash() const
-    {
-        return flash_;
-    }
+  FlashType GetFlash() const { return flash_; }
 
-    void SetDevicePosition(DevicePosition devicePosition)
-    {
-        devicePosition_ = devicePosition;
-    }
+  void SetDevicePosition(DevicePosition devicePosition) {
+    devicePosition_ = devicePosition;
+  }
 
-    DevicePosition GetDevicePosition() const
-    {
-        return devicePosition_;
-    }
+  DevicePosition GetDevicePosition() const { return devicePosition_; }
 
-    void SetErrorEventId(const EventMarker& eventId)
-    {
-        errorEventId_ = eventId;
-    }
+  void SetErrorEventId(const EventMarker &eventId) { errorEventId_ = eventId; }
 
-    const EventMarker& GetErrorEventId() const
-    {
-        return errorEventId_;
-    }
+  const EventMarker &GetErrorEventId() const { return errorEventId_; }
 
-    void SetCameraId(const std::string& cameraId)
-    {
-        cameraId_ = cameraId;
-    }
+  void SetCameraId(const std::string &cameraId) { cameraId_ = cameraId; }
 
-    const std::string& GetCameraId() const
-    {
-        return cameraId_;
-    }
+  const std::string &GetCameraId() const { return cameraId_; }
 
-    void SetResolutionWidth(int32_t resolutionWidth)
-    {
-        resolutionWidth_ = resolutionWidth;
-    }
+  void SetResolutionWidth(int32_t resolutionWidth) {
+    resolutionWidth_ = resolutionWidth;
+  }
 
-    int32_t GetResolutionWidth() const
-    {
-        return resolutionWidth_;
-    }
+  int32_t GetResolutionWidth() const { return resolutionWidth_; }
 
-    void SetResolutionHeight(int32_t resolutionHeight)
-    {
-        resolutionHeight_ = resolutionHeight;
-    }
+  void SetResolutionHeight(int32_t resolutionHeight) {
+    resolutionHeight_ = resolutionHeight;
+  }
 
-    int32_t GetResolutionHeight() const
-    {
-        return resolutionHeight_;
-    }
+  int32_t GetResolutionHeight() const { return resolutionHeight_; }
 
-    void SignSetResolution(bool isSetResolution)
-    {
-        isSetResolution_ = isSetResolution;
-    }
+  void SignSetResolution(bool isSetResolution) {
+    isSetResolution_ = isSetResolution;
+  }
 
-    bool IsSetResolution() const
-    {
-        return isSetResolution_;
-    }
+  bool IsSetResolution() const { return isSetResolution_; }
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
 private:
-    RefPtr<CameraController> cameraController_;
-    FlashType flash_ = FlashType::AUTO;
-    DevicePosition devicePosition_ = DevicePosition::CAMERA_FACING_BACK;
-    EventMarker errorEventId_;
-    std::string cameraId_;
-    int32_t resolutionWidth_ = 0;
-    int32_t resolutionHeight_ = 0;
-    bool isSetResolution_ = false;
+  RefPtr<CameraController> cameraController_;
+  FlashType flash_ = FlashType::AUTO;
+  DevicePosition devicePosition_ = DevicePosition::CAMERA_FACING_BACK;
+  EventMarker errorEventId_;
+  std::string cameraId_;
+  int32_t resolutionWidth_ = 0;
+  int32_t resolutionHeight_ = 0;
+  bool isSetResolution_ = false;
 };
 
 } // namespace OHOS::Ace

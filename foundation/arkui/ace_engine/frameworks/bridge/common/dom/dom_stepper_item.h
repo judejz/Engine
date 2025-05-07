@@ -22,63 +22,52 @@
 namespace OHOS::Ace::Framework {
 
 class DOMStepperItem final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMStepperItem, DOMNode);
+  DECLARE_ACE_TYPE(DOMStepperItem, DOMNode);
 
 public:
-    DOMStepperItem(NodeId nodeId, const std::string& nodeName, int32_t index);
-    ~DOMStepperItem() override = default;
+  DOMStepperItem(NodeId nodeId, const std::string &nodeName, int32_t index);
+  ~DOMStepperItem() override = default;
 
-    void SetLabel(const StepperLabels& label)
-    {
-        label_ = label;
-    }
+  void SetLabel(const StepperLabels &label) { label_ = label; }
 
-    const StepperLabels& GetLabel() const
-    {
-        return label_;
-    }
+  const StepperLabels &GetLabel() const { return label_; }
 
-    const TextStyle& GetTextStyle() const
-    {
-        return textStyle_;
-    }
+  const TextStyle &GetTextStyle() const { return textStyle_; }
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return stepperItemComponent_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override {
+    return stepperItemComponent_;
+  }
 
-    int32_t GetItemIndex() const
-    {
-        return itemIndex_;
-    }
+  int32_t GetItemIndex() const { return itemIndex_; }
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
 protected:
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
-    void PrepareSpecializedComponent() override;
-    RefPtr<Component> CompositeSpecializedComponent(const std::vector<RefPtr<SingleChild>>& components) override;
-    void ResetInitializedStyle() override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
+  void PrepareSpecializedComponent() override;
+  RefPtr<Component> CompositeSpecializedComponent(
+      const std::vector<RefPtr<SingleChild>> &components) override;
+  void ResetInitializedStyle() override;
 
 private:
-    void AddStepperItem(const RefPtr<DOMNode>& node, int32_t slot);
-    void RemoveStepperItem(const RefPtr<DOMNode>& node);
+  void AddStepperItem(const RefPtr<DOMNode> &node, int32_t slot);
+  void RemoveStepperItem(const RefPtr<DOMNode> &node);
 
-    RefPtr<StepperItemComponent> stepperItemComponent_;
-    TextStyle textStyle_;
-    StepperLabels label_;
-    EventMarker appearEventId_;
-    EventMarker disappearEventId_;
-    int32_t itemIndex_ = -1;
-    FlexDirection flexDirection_ { FlexDirection::ROW };
-    FlexAlign flexMainAlign_ { FlexAlign::FLEX_START };
-    FlexAlign flexCrossAlign_ { FlexAlign::FLEX_START };
-    RefPtr<FlexComponent> flexComponent_;
-    RefPtr<DisplayComponent> displayComponent_;
+  RefPtr<StepperItemComponent> stepperItemComponent_;
+  TextStyle textStyle_;
+  StepperLabels label_;
+  EventMarker appearEventId_;
+  EventMarker disappearEventId_;
+  int32_t itemIndex_ = -1;
+  FlexDirection flexDirection_{FlexDirection::ROW};
+  FlexAlign flexMainAlign_{FlexAlign::FLEX_START};
+  FlexAlign flexCrossAlign_{FlexAlign::FLEX_START};
+  RefPtr<FlexComponent> flexComponent_;
+  RefPtr<DisplayComponent> displayComponent_;
 };
 
 } // namespace OHOS::Ace::Framework

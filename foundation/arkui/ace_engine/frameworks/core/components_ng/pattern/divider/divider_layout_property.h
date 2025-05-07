@@ -23,59 +23,64 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT DividerLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(DividerLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(DividerLayoutProperty, LayoutProperty);
 
 public:
-    DividerLayoutProperty() = default;
-    ~DividerLayoutProperty() override = default;
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<DividerLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propVertical_ = CloneVertical();
-        value->propStrokeWidth_ = CloneStrokeWidth();
-        value->propStrokeWidthLimitation_ = CloneStrokeWidthLimitation();
-        return value;
-    }
+  DividerLayoutProperty() = default;
+  ~DividerLayoutProperty() override = default;
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<DividerLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propVertical_ = CloneVertical();
+    value->propStrokeWidth_ = CloneStrokeWidth();
+    value->propStrokeWidthLimitation_ = CloneStrokeWidthLimitation();
+    return value;
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetVertical();
-        ResetStrokeWidth();
-        ResetStrokeWidthLimitation();
-    }
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetVertical();
+    ResetStrokeWidth();
+    ResetStrokeWidthLimitation();
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        LayoutProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        json->PutExtAttr("vertical", propVertical_.value_or(true) ? "true" : "false", filter);
-        json->PutExtAttr("strokeWidth",
-            propStrokeWidth_
-                .value_or(
-                    Dimension(1, Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_TEN) ? DimensionUnit::PX
-                                                                                                 : DimensionUnit::VP))
-                .ToString()
-                .c_str(), filter);
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    LayoutProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
+    json->PutExtAttr("vertical",
+                     propVertical_.value_or(true) ? "true" : "false", filter);
+    json->PutExtAttr(
+        "strokeWidth",
+        propStrokeWidth_
+            .value_or(Dimension(1, Container::GreatOrEqualAPIVersion(
+                                       PlatformVersion::VERSION_TEN)
+                                       ? DimensionUnit::PX
+                                       : DimensionUnit::VP))
+            .ToString()
+            .c_str(),
+        filter);
+  }
 
-    void FromJson(const std::unique_ptr<JsonValue>& json) override
-    {
-        UpdateVertical(json->GetString("vertical") == "true");
-        UpdateStrokeWidth(Dimension::FromString(json->GetString("strokeWidth")));
-        LayoutProperty::FromJson(json);
-    }
+  void FromJson(const std::unique_ptr<JsonValue> &json) override {
+    UpdateVertical(json->GetString("vertical") == "true");
+    UpdateStrokeWidth(Dimension::FromString(json->GetString("strokeWidth")));
+    LayoutProperty::FromJson(json);
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Vertical, bool, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(StrokeWidth, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(StrokeWidthLimitation, bool, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Vertical, bool,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(StrokeWidth, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(StrokeWidthLimitation, bool,
+                                         PROPERTY_UPDATE_MEASURE);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(DividerLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(DividerLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_DIVIDER_DIVIDER_LAYOUT_PROPERTY_H

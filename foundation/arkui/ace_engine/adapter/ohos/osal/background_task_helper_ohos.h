@@ -21,10 +21,10 @@
 namespace OHOS::Ace {
 
 class BackgroundTaskHelperOhos : public BackgroundTaskHelper {
-    DECLARE_ACE_TYPE(BackgroundTaskHelperOhos, BackgroundTaskHelper);
+  DECLARE_ACE_TYPE(BackgroundTaskHelperOhos, BackgroundTaskHelper);
 
 public:
-    bool HasBackgroundTask() override;
+  bool HasBackgroundTask() override;
 };
 
 } // namespace OHOS::Ace

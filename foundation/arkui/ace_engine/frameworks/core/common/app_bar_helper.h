@@ -25,7 +25,7 @@ namespace OHOS::Ace {
 
 class ACE_EXPORT AppBarHelper final {
 public:
-    static std::string QueryAppGalleryBundleName();
+  static std::string QueryAppGalleryBundleName();
 };
 
 } // namespace OHOS::Ace

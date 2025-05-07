@@ -19,40 +19,40 @@
 
 namespace OHOS::Ace {
 
-RefPtr<SvgNode> SvgFeColorMatrix::Create()
-{
-    return AceType::MakeRefPtr<SvgFeColorMatrix>();
+RefPtr<SvgNode> SvgFeColorMatrix::Create() {
+  return AceType::MakeRefPtr<SvgFeColorMatrix>();
 }
 
-SvgFeColorMatrix::SvgFeColorMatrix() : SvgNode()
-{
-    component_ = AceType::MakeRefPtr<SvgFeColorMatrixComponent>();
+SvgFeColorMatrix::SvgFeColorMatrix() : SvgNode() {
+  component_ = AceType::MakeRefPtr<SvgFeColorMatrixComponent>();
 }
 
-void SvgFeColorMatrix::SetAttr(const std::string& name, const std::string& value)
-{
-    if (!component_->GetDeclaration()->SetSpecializedAttr(std::make_pair(name, value))) {
-        component_->GetDeclaration()->SetAttr({ std::make_pair(name, value) });
-    }
+void SvgFeColorMatrix::SetAttr(const std::string &name,
+                               const std::string &value) {
+  if (!component_->GetDeclaration()->SetSpecializedAttr(
+          std::make_pair(name, value))) {
+    component_->GetDeclaration()->SetAttr({std::make_pair(name, value)});
+  }
 }
 
-void SvgFeColorMatrix::AppendChild(const RefPtr<SvgNode>& child)
-{
-    component_->AppendChild(child->GetComponent());
+void SvgFeColorMatrix::AppendChild(const RefPtr<SvgNode> &child) {
+  component_->AppendChild(child->GetComponent());
 }
 
-RefPtr<RenderNode> SvgFeColorMatrix::CreateRender(
-    const LayoutParam& layoutParam, const RefPtr<SvgBaseDeclaration>& parent, bool useBox)
-{
-    component_->Inherit(parent);
-    auto renderNode = AceType::DynamicCast<RenderSvgFeColorMatrix>(component_->CreateRenderNode());
-    if (!renderNode) {
-        LOGE("create renderNode failed");
-        return nullptr;
-    }
-    renderNode->Attach(context_);
-    renderNode->Update(component_);
-    return renderNode;
+RefPtr<RenderNode>
+SvgFeColorMatrix::CreateRender(const LayoutParam &layoutParam,
+                               const RefPtr<SvgBaseDeclaration> &parent,
+                               bool useBox) {
+  component_->Inherit(parent);
+  auto renderNode = AceType::DynamicCast<RenderSvgFeColorMatrix>(
+      component_->CreateRenderNode());
+  if (!renderNode) {
+    LOGE("create renderNode failed");
+    return nullptr;
+  }
+  renderNode->Attach(context_);
+  renderNode->Update(component_);
+  return renderNode;
 }
 
 } // namespace OHOS::Ace

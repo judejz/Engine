@@ -18,9 +18,8 @@
 #include "core/components/declaration/common/declaration_constants.h"
 
 namespace OHOS::Ace {
-void SideBarDeclaration::InitSpecialized()
-{
-    AddSpecializedAttribute(DeclarationConstants::DEFAULT_SIDE_BAR_ATTR);
-    AddSpecializedEvent(DeclarationConstants::DEFAULT_REGION_EVENT);
+void SideBarDeclaration::InitSpecialized() {
+  AddSpecializedAttribute(DeclarationConstants::DEFAULT_SIDE_BAR_ATTR);
+  AddSpecializedEvent(DeclarationConstants::DEFAULT_REGION_EVENT);
 }
-}
+} // namespace OHOS::Ace

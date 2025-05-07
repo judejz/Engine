@@ -23,95 +23,68 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ListItemLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(ListItemLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(ListItemLayoutAlgorithm, BoxLayoutAlgorithm);
+
 public:
-    ListItemLayoutAlgorithm(int32_t startNodeIndex, int32_t endNodeIndex, int32_t childNodeIndex)
-        :startNodeIndex_(startNodeIndex), endNodeIndex_(endNodeIndex), childNodeIndex_(childNodeIndex) {}
+  ListItemLayoutAlgorithm(int32_t startNodeIndex, int32_t endNodeIndex,
+                          int32_t childNodeIndex)
+      : startNodeIndex_(startNodeIndex), endNodeIndex_(endNodeIndex),
+        childNodeIndex_(childNodeIndex) {}
 
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    void PerformMeasureSelf(LayoutWrapper* layoutWrapper) const;
+  void PerformMeasureSelf(LayoutWrapper *layoutWrapper) const;
 
-    void SetAxis(Axis axis)
-    {
-        axis_ = axis;
-    }
+  void SetAxis(Axis axis) { axis_ = axis; }
 
-    void SetCurOffset(float curOffset)
-    {
-        curOffset_ = curOffset;
-    }
+  void SetCurOffset(float curOffset) { curOffset_ = curOffset; }
 
-    void SetStartNodeSize(float startNodeSize)
-    {
-        startNodeSize_ = startNodeSize;
-    }
+  void SetStartNodeSize(float startNodeSize) { startNodeSize_ = startNodeSize; }
 
-    float GetStartNodeSize() const
-    {
-        return startNodeSize_;
-    }
+  float GetStartNodeSize() const { return startNodeSize_; }
 
-    void SetEndNodeSize(float endNodeSize)
-    {
-        endNodeSize_ = endNodeSize;
-    }
+  void SetEndNodeSize(float endNodeSize) { endNodeSize_ = endNodeSize; }
 
-    float GetEndNodeSize() const
-    {
-        return endNodeSize_;
-    }
+  float GetEndNodeSize() const { return endNodeSize_; }
 
-    void SetIndexInList(int32_t index)
-    {
-        indexInList_ = index;
-    }
+  void SetIndexInList(int32_t index) { indexInList_ = index; }
 
-    void SetIndexInListItemGroup(int32_t indexInGroup)
-    {
-        indexInListItemGroup_ = indexInGroup;
-    }
+  void SetIndexInListItemGroup(int32_t indexInGroup) {
+    indexInListItemGroup_ = indexInGroup;
+  }
 
-    int32_t GetIndexInList() const
-    {
-        return indexInList_;
-    }
+  int32_t GetIndexInList() const { return indexInList_; }
 
-    int32_t GetIndexInListItemGroup() const
-    {
-        return indexInListItemGroup_;
-    }
+  int32_t GetIndexInListItemGroup() const { return indexInListItemGroup_; }
 
-    void SetHasStartDeleteArea(bool hasStartDeleteArea)
-    {
-        hasStartDeleteArea_ = hasStartDeleteArea;
-    }
+  void SetHasStartDeleteArea(bool hasStartDeleteArea) {
+    hasStartDeleteArea_ = hasStartDeleteArea;
+  }
 
-    void SetHasEndDeleteArea(bool hasEndDeleteArea)
-    {
-        hasEndDeleteArea_ = hasEndDeleteArea;
-    }
+  void SetHasEndDeleteArea(bool hasEndDeleteArea) {
+    hasEndDeleteArea_ = hasEndDeleteArea;
+  }
 
-    bool IsRTLAndVertical(LayoutWrapper* layoutWrapper) const;
-    float SetReverseValue(LayoutWrapper* layoutWrapper, float offset);
+  bool IsRTLAndVertical(LayoutWrapper *layoutWrapper) const;
+  float SetReverseValue(LayoutWrapper *layoutWrapper, float offset);
 
 private:
-    int32_t startNodeIndex_;
-    int32_t endNodeIndex_;
-    int32_t childNodeIndex_;
+  int32_t startNodeIndex_;
+  int32_t endNodeIndex_;
+  int32_t childNodeIndex_;
 
-    int32_t indexInList_ = 0;
-    int32_t indexInListItemGroup_ = -1;
+  int32_t indexInList_ = 0;
+  int32_t indexInListItemGroup_ = -1;
 
-    float curOffset_ = 0.0f;
-    float startNodeSize_ = 0.0f;
-    float endNodeSize_ = 0.0f;
-    bool hasStartDeleteArea_ = false;
-    bool hasEndDeleteArea_ = false;
+  float curOffset_ = 0.0f;
+  float startNodeSize_ = 0.0f;
+  float endNodeSize_ = 0.0f;
+  bool hasStartDeleteArea_ = false;
+  bool hasEndDeleteArea_ = false;
 
-    Axis axis_ = Axis::VERTICAL;
+  Axis axis_ = Axis::VERTICAL;
 };
 } // namespace OHOS::Ace::NG
 

@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "animation/rs_curve_animation.h"
 #include "animation/rs_render_keyframe_animation.h"
 #include "modifier/rs_property.h"
+#include "gtest/gtest.h"
 #include <sys/types.h>
 #include <unistd.h>
 #ifdef ROSEN_OHOS
@@ -29,10 +29,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSCurveAnimationTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSCurveAnimationTest::SetUpTestCase() {}
@@ -45,14 +45,13 @@ void RSCurveAnimationTest::TearDown() {}
  * @tc.desc: RemoveModifier test.
  * @tc.type: FUNC
  */
-HWTEST_F(RSCurveAnimationTest, StartRenderAnimationTest, Level1)
-{
-    auto property = std::make_shared<RSPropertyBase>();
-    auto byValue = std::make_shared<RSPropertyBase>();
-    RSCurveAnimation rsCurveAnimation(property, byValue);
-    auto animation = std::make_shared<RSRenderCurveAnimation>();
-    rsCurveAnimation.StartInner(nullptr);
-    rsCurveAnimation.StartRenderAnimation(animation);
-    ASSERT_NE(animation, nullptr);
+HWTEST_F(RSCurveAnimationTest, StartRenderAnimationTest, Level1) {
+  auto property = std::make_shared<RSPropertyBase>();
+  auto byValue = std::make_shared<RSPropertyBase>();
+  RSCurveAnimation rsCurveAnimation(property, byValue);
+  auto animation = std::make_shared<RSRenderCurveAnimation>();
+  rsCurveAnimation.StartInner(nullptr);
+  rsCurveAnimation.StartRenderAnimation(animation);
+  ASSERT_NE(animation, nullptr);
 }
-}
+} // namespace OHOS::Rosen

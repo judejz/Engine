@@ -23,10 +23,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class Vector4Test : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void Vector4Test::SetUpTestCase() {}
@@ -40,11 +40,10 @@ void Vector4Test::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Normalized001, TestSize.Level1)
-{
-    Vector4 vector(1.f, 2.f, 2.f, 1.f); // for test
-    vector.Normalized();
-    EXPECT_TRUE(vector.data_[0] == 1.f);
+HWTEST_F(Vector4Test, Normalized001, TestSize.Level1) {
+  Vector4 vector(1.f, 2.f, 2.f, 1.f); // for test
+  vector.Normalized();
+  EXPECT_TRUE(vector.data_[0] == 1.f);
 }
 
 /**
@@ -53,12 +52,11 @@ HWTEST_F(Vector4Test, Normalized001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Dot001, TestSize.Level1)
-{
-    Vector4 vector(1.f, 1.f, 1.f, 1.f); // for test
-    Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
-    float sum = vector.Dot(vectorNew);
-    EXPECT_TRUE(sum != 1.f);
+HWTEST_F(Vector4Test, Dot001, TestSize.Level1) {
+  Vector4 vector(1.f, 1.f, 1.f, 1.f);    // for test
+  Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
+  float sum = vector.Dot(vectorNew);
+  EXPECT_TRUE(sum != 1.f);
 }
 
 /**
@@ -67,11 +65,10 @@ HWTEST_F(Vector4Test, Dot001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, GetSqrLength001, TestSize.Level1)
-{
-    Vector4 vector(1.f, 1.f, 1.f, 1.f); // for test
-    float sum = vector.GetSqrLength();
-    EXPECT_TRUE(sum == 4.f);
+HWTEST_F(Vector4Test, GetSqrLength001, TestSize.Level1) {
+  Vector4 vector(1.f, 1.f, 1.f, 1.f); // for test
+  float sum = vector.GetSqrLength();
+  EXPECT_TRUE(sum == 4.f);
 }
 
 /**
@@ -80,11 +77,10 @@ HWTEST_F(Vector4Test, GetSqrLength001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, GetLength001, TestSize.Level1)
-{
-    Vector4 vector(1.f, 1.f, 1.f, 1.f); // for test
-    float res = vector.GetLength();
-    EXPECT_TRUE(res == 2.f);
+HWTEST_F(Vector4Test, GetLength001, TestSize.Level1) {
+  Vector4 vector(1.f, 1.f, 1.f, 1.f); // for test
+  float res = vector.GetLength();
+  EXPECT_TRUE(res == 2.f);
 }
 
 /**
@@ -93,11 +89,10 @@ HWTEST_F(Vector4Test, GetLength001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Normalize001, TestSize.Level1)
-{
-    Vector4 vector(1.f, 1.f, 1.f, 1.f); // for test
-    float res = vector.Normalize();
-    EXPECT_TRUE(res == 2.f);
+HWTEST_F(Vector4Test, Normalize001, TestSize.Level1) {
+  Vector4 vector(1.f, 1.f, 1.f, 1.f); // for test
+  float res = vector.Normalize();
+  EXPECT_TRUE(res == 2.f);
 }
 
 /**
@@ -106,11 +101,10 @@ HWTEST_F(Vector4Test, Normalize001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Identity001, TestSize.Level1)
-{
-    Vector4 vector(1.f, 1.f, 1.f, 1.f); // for test
-    vector.Identity();
-    EXPECT_TRUE(vector.data_[0] == 0.f);
+HWTEST_F(Vector4Test, Identity001, TestSize.Level1) {
+  Vector4 vector(1.f, 1.f, 1.f, 1.f); // for test
+  vector.Identity();
+  EXPECT_TRUE(vector.data_[0] == 0.f);
 }
 
 /**
@@ -119,12 +113,11 @@ HWTEST_F(Vector4Test, Identity001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, IsInfinite001, TestSize.Level1)
-{
-    double num = 3.1415926; // for test
-    Vector4d vector(num, num, num, num); // for test
-    vector.data_[0] = std::numeric_limits<double>::infinity();
-    EXPECT_TRUE(vector.IsInfinite());
+HWTEST_F(Vector4Test, IsInfinite001, TestSize.Level1) {
+  double num = 3.1415926;              // for test
+  Vector4d vector(num, num, num, num); // for test
+  vector.data_[0] = std::numeric_limits<double>::infinity();
+  EXPECT_TRUE(vector.IsInfinite());
 }
 
 /**
@@ -133,10 +126,9 @@ HWTEST_F(Vector4Test, IsInfinite001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, IsIdentity001, TestSize.Level1)
-{
-    Vector4 vector(0.f, 0.f, 0.f, 1.f); // for test
-    EXPECT_TRUE(vector.IsIdentity());
+HWTEST_F(Vector4Test, IsIdentity001, TestSize.Level1) {
+  Vector4 vector(0.f, 0.f, 0.f, 1.f); // for test
+  EXPECT_TRUE(vector.IsIdentity());
 }
 
 /**
@@ -145,10 +137,9 @@ HWTEST_F(Vector4Test, IsIdentity001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, IsZero001, TestSize.Level1)
-{
-    Vector4 vector(0.f, 0.f, 0.f, 0.f); // for test
-    EXPECT_TRUE(vector.IsZero());
+HWTEST_F(Vector4Test, IsZero001, TestSize.Level1) {
+  Vector4 vector(0.f, 0.f, 0.f, 0.f); // for test
+  EXPECT_TRUE(vector.IsZero());
 }
 
 /**
@@ -157,11 +148,10 @@ HWTEST_F(Vector4Test, IsZero001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, SetValues001, TestSize.Level1)
-{
-    Vector4 vector(0.f, 0.f, 0.f, 0.f); // for test
-    vector.SetValues(1.f, 1.f, 1.f, 1.f);
-    EXPECT_TRUE(vector.data_[0] == 1.f);
+HWTEST_F(Vector4Test, SetValues001, TestSize.Level1) {
+  Vector4 vector(0.f, 0.f, 0.f, 0.f); // for test
+  vector.SetValues(1.f, 1.f, 1.f, 1.f);
+  EXPECT_TRUE(vector.data_[0] == 1.f);
 }
 
 /**
@@ -170,11 +160,10 @@ HWTEST_F(Vector4Test, SetValues001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, SetZero001, TestSize.Level1)
-{
-    Vector4 vector(1.f, 0.f, 0.f, 0.f); // for test
-    vector.SetZero();
-    EXPECT_TRUE(vector.data_[0] == 0.f);
+HWTEST_F(Vector4Test, SetZero001, TestSize.Level1) {
+  Vector4 vector(1.f, 0.f, 0.f, 0.f); // for test
+  vector.SetZero();
+  EXPECT_TRUE(vector.data_[0] == 0.f);
 }
 
 /**
@@ -183,10 +172,9 @@ HWTEST_F(Vector4Test, SetZero001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(Vector4Test, Size001, TestSize.Level1)
-{
-    Vector4 vector(1.f, 0.f, 0.f, 0.f); // for test
-    EXPECT_EQ(vector.Size(), 4);
+HWTEST_F(Vector4Test, Size001, TestSize.Level1) {
+  Vector4 vector(1.f, 0.f, 0.f, 0.f); // for test
+  EXPECT_EQ(vector.Size(), 4);
 }
 
 /**
@@ -195,12 +183,11 @@ HWTEST_F(Vector4Test, Size001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Minus001, TestSize.Level1)
-{
-    Vector4 vector(1.f, 0.f, 0.f, 0.f); // for test
-    Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
-    Vector4 vectorRes = vector - vectorNew;
-    EXPECT_TRUE(vectorRes.data_[0] == 0.f);
+HWTEST_F(Vector4Test, Minus001, TestSize.Level1) {
+  Vector4 vector(1.f, 0.f, 0.f, 0.f);    // for test
+  Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
+  Vector4 vectorRes = vector - vectorNew;
+  EXPECT_TRUE(vectorRes.data_[0] == 0.f);
 }
 
 /**
@@ -209,10 +196,9 @@ HWTEST_F(Vector4Test, Minus001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Minus002, TestSize.Level1)
-{
-    Vector4 vector(1.f, 0.f, 0.f, 0.f); // for test
-    EXPECT_TRUE((-vector).data_[0] == -1.f);
+HWTEST_F(Vector4Test, Minus002, TestSize.Level1) {
+  Vector4 vector(1.f, 0.f, 0.f, 0.f); // for test
+  EXPECT_TRUE((-vector).data_[0] == -1.f);
 }
 
 /**
@@ -221,12 +207,11 @@ HWTEST_F(Vector4Test, Minus002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Add001, TestSize.Level1)
-{
-    Vector4 vector(1.f, 0.f, 0.f, 0.f); // for test
-    Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
-    Vector4 vectorRes = vector + vectorNew;
-    EXPECT_TRUE(vectorRes.data_[0] == 2.f);
+HWTEST_F(Vector4Test, Add001, TestSize.Level1) {
+  Vector4 vector(1.f, 0.f, 0.f, 0.f);    // for test
+  Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
+  Vector4 vectorRes = vector + vectorNew;
+  EXPECT_TRUE(vectorRes.data_[0] == 2.f);
 }
 
 /**
@@ -235,11 +220,10 @@ HWTEST_F(Vector4Test, Add001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Divide001, TestSize.Level1)
-{
-    Vector4 vector(4.f, 2.f, 0.f, 0.f); // for test
-    Vector4 vectorRes = vector / 2.f;
-    EXPECT_TRUE(vectorRes.data_[0] == 2.f);
+HWTEST_F(Vector4Test, Divide001, TestSize.Level1) {
+  Vector4 vector(4.f, 2.f, 0.f, 0.f); // for test
+  Vector4 vectorRes = vector / 2.f;
+  EXPECT_TRUE(vectorRes.data_[0] == 2.f);
 }
 
 /**
@@ -248,11 +232,10 @@ HWTEST_F(Vector4Test, Divide001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Multiply001, TestSize.Level1)
-{
-    Vector4 vector(4.f, 2.f, 0.f, 0.f); // for test
-    Vector4 vectorRes = vector * 2.f;
-    EXPECT_TRUE(vectorRes.data_[0] == 8.f);
+HWTEST_F(Vector4Test, Multiply001, TestSize.Level1) {
+  Vector4 vector(4.f, 2.f, 0.f, 0.f); // for test
+  Vector4 vectorRes = vector * 2.f;
+  EXPECT_TRUE(vectorRes.data_[0] == 8.f);
 }
 
 /**
@@ -261,12 +244,11 @@ HWTEST_F(Vector4Test, Multiply001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Multiply002, TestSize.Level1)
-{
-    Vector4 vector(4.f, 2.f, 0.f, 0.f); // for test
-    Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
-    Vector4 vectorRes = vector * vectorNew;
-    EXPECT_TRUE(vectorRes.data_[0] == 4.f);
+HWTEST_F(Vector4Test, Multiply002, TestSize.Level1) {
+  Vector4 vector(4.f, 2.f, 0.f, 0.f);    // for test
+  Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
+  Vector4 vectorRes = vector * vectorNew;
+  EXPECT_TRUE(vectorRes.data_[0] == 4.f);
 }
 
 /**
@@ -275,12 +257,11 @@ HWTEST_F(Vector4Test, Multiply002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, MultiplyEqual001, TestSize.Level1)
-{
-    Vector4 vector(4.f, 2.f, 0.f, 0.f); // for test
-    Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
-    vector *= vectorNew;
-    EXPECT_TRUE(vector.data_[0] == 4.f);
+HWTEST_F(Vector4Test, MultiplyEqual001, TestSize.Level1) {
+  Vector4 vector(4.f, 2.f, 0.f, 0.f);    // for test
+  Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
+  vector *= vectorNew;
+  EXPECT_TRUE(vector.data_[0] == 4.f);
 }
 
 /**
@@ -289,12 +270,11 @@ HWTEST_F(Vector4Test, MultiplyEqual001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Equal001, TestSize.Level1)
-{
-    Vector4 vector(4.f, 2.f, 0.f, 0.f); // for test
-    Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
-    vector = vectorNew;
-    EXPECT_TRUE(vector.data_[0] == 1.f);
+HWTEST_F(Vector4Test, Equal001, TestSize.Level1) {
+  Vector4 vector(4.f, 2.f, 0.f, 0.f);    // for test
+  Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
+  vector = vectorNew;
+  EXPECT_TRUE(vector.data_[0] == 1.f);
 }
 
 /**
@@ -303,11 +283,10 @@ HWTEST_F(Vector4Test, Equal001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Equal002, TestSize.Level1)
-{
-    Vector4 vector(1.f, 2.f, 2.f, 1.f); // for test
-    Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
-    EXPECT_TRUE(vector == vectorNew);
+HWTEST_F(Vector4Test, Equal002, TestSize.Level1) {
+  Vector4 vector(1.f, 2.f, 2.f, 1.f);    // for test
+  Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
+  EXPECT_TRUE(vector == vectorNew);
 }
 
 /**
@@ -316,11 +295,10 @@ HWTEST_F(Vector4Test, Equal002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, UnEqual001, TestSize.Level1)
-{
-    Vector4 vector(1.f, 4.f, 2.f, 1.f); // for test
-    Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
-    EXPECT_TRUE(vector != vectorNew);
+HWTEST_F(Vector4Test, UnEqual001, TestSize.Level1) {
+  Vector4 vector(1.f, 4.f, 2.f, 1.f);    // for test
+  Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
+  EXPECT_TRUE(vector != vectorNew);
 }
 
 /**
@@ -329,11 +307,10 @@ HWTEST_F(Vector4Test, UnEqual001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, IsNearEqual001, TestSize.Level1)
-{
-    Vector4 vector(1.f, 4.f, 2.f, 1.f); // for test
-    Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
-    EXPECT_TRUE(vector.IsNearEqual(vectorNew, 3.f));
+HWTEST_F(Vector4Test, IsNearEqual001, TestSize.Level1) {
+  Vector4 vector(1.f, 4.f, 2.f, 1.f);    // for test
+  Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
+  EXPECT_TRUE(vector.IsNearEqual(vectorNew, 3.f));
 }
 
 /**
@@ -342,11 +319,10 @@ HWTEST_F(Vector4Test, IsNearEqual001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Brackets001, TestSize.Level1)
-{
-    Vector4 vector(1.f, 4.f, 2.f, 1.f); // for test
-    vector.data_[1] += 1.f;
-    EXPECT_TRUE(vector.data_[1] == 5.f);
+HWTEST_F(Vector4Test, Brackets001, TestSize.Level1) {
+  Vector4 vector(1.f, 4.f, 2.f, 1.f); // for test
+  vector.data_[1] += 1.f;
+  EXPECT_TRUE(vector.data_[1] == 5.f);
 }
 
 /**
@@ -355,10 +331,9 @@ HWTEST_F(Vector4Test, Brackets001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Brackets002, TestSize.Level1)
-{
-    const Vector4 vector(1.f, 4.f, 2.f, 1.f); // for test
-    EXPECT_TRUE(vector.data_[0] == 1.f);
+HWTEST_F(Vector4Test, Brackets002, TestSize.Level1) {
+  const Vector4 vector(1.f, 4.f, 2.f, 1.f); // for test
+  EXPECT_TRUE(vector.data_[0] == 1.f);
 }
 
 /**
@@ -367,11 +342,10 @@ HWTEST_F(Vector4Test, Brackets002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, GetData001, TestSize.Level1)
-{
-    Vector4 vector(1.f, 4.f, 2.f, 1.f); // for test
-    vector.GetData();
-    EXPECT_TRUE(vector.data_[1] != 2.f);
+HWTEST_F(Vector4Test, GetData001, TestSize.Level1) {
+  Vector4 vector(1.f, 4.f, 2.f, 1.f); // for test
+  vector.GetData();
+  EXPECT_TRUE(vector.data_[1] != 2.f);
 }
 
 /**
@@ -380,11 +354,10 @@ HWTEST_F(Vector4Test, GetData001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Scale001, TestSize.Level1)
-{
-    Vector4 vector(1.f, 4.f, 2.f, 1.f); // for test
-    vector.Scale(2.f);
-    EXPECT_TRUE(vector.data_[0] == 2.f);
+HWTEST_F(Vector4Test, Scale001, TestSize.Level1) {
+  Vector4 vector(1.f, 4.f, 2.f, 1.f); // for test
+  vector.Scale(2.f);
+  EXPECT_TRUE(vector.data_[0] == 2.f);
 }
 
 /**
@@ -393,12 +366,11 @@ HWTEST_F(Vector4Test, Scale001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Sub001, TestSize.Level1)
-{
-    Vector4 vector(1.f, 4.f, 2.f, 1.f); // for test
-    Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
-    vector.Sub(vectorNew);
-    EXPECT_TRUE(vector.data_[0] == 0.f);
+HWTEST_F(Vector4Test, Sub001, TestSize.Level1) {
+  Vector4 vector(1.f, 4.f, 2.f, 1.f);    // for test
+  Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
+  vector.Sub(vectorNew);
+  EXPECT_TRUE(vector.data_[0] == 0.f);
 }
 
 /**
@@ -407,12 +379,11 @@ HWTEST_F(Vector4Test, Sub001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Add002, TestSize.Level1)
-{
-    Vector4 vector(1.f, 4.f, 2.f, 1.f); // for test
-    Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
-    vector.Add(vectorNew);
-    EXPECT_TRUE(vector.data_[0] == 2.f);
+HWTEST_F(Vector4Test, Add002, TestSize.Level1) {
+  Vector4 vector(1.f, 4.f, 2.f, 1.f);    // for test
+  Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
+  vector.Add(vectorNew);
+  EXPECT_TRUE(vector.data_[0] == 2.f);
 }
 
 /**
@@ -421,12 +392,11 @@ HWTEST_F(Vector4Test, Add002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Multiply003, TestSize.Level1)
-{
-    Vector4 vector(1.f, 4.f, 2.f, 1.f); // for test
-    Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
-    vector.Multiply(vectorNew);
-    EXPECT_TRUE(vector.data_[0] == 1.f);
+HWTEST_F(Vector4Test, Multiply003, TestSize.Level1) {
+  Vector4 vector(1.f, 4.f, 2.f, 1.f);    // for test
+  Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
+  vector.Multiply(vectorNew);
+  EXPECT_TRUE(vector.data_[0] == 1.f);
 }
 
 /**
@@ -435,12 +405,11 @@ HWTEST_F(Vector4Test, Multiply003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Div001, TestSize.Level1)
-{
-    Vector4 vector(1.f, 4.f, 2.f, 1.f); // for test
-    Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
-    vector.Div(vectorNew);
-    EXPECT_TRUE(vector.data_[1] == 2.f);
+HWTEST_F(Vector4Test, Div001, TestSize.Level1) {
+  Vector4 vector(1.f, 4.f, 2.f, 1.f);    // for test
+  Vector4 vectorNew(1.f, 2.f, 2.f, 1.f); // for test
+  vector.Div(vectorNew);
+  EXPECT_TRUE(vector.data_[1] == 2.f);
 }
 
 /**
@@ -449,11 +418,10 @@ HWTEST_F(Vector4Test, Div001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Negate001, TestSize.Level1)
-{
-    Vector4 vector(1.f, 4.f, 2.f, 1.f); // for test
-    vector.Negate();
-    EXPECT_TRUE(vector.data_[0] == -1.f);
+HWTEST_F(Vector4Test, Negate001, TestSize.Level1) {
+  Vector4 vector(1.f, 4.f, 2.f, 1.f); // for test
+  vector.Negate();
+  EXPECT_TRUE(vector.data_[0] == -1.f);
 }
 
 /**
@@ -462,11 +430,10 @@ HWTEST_F(Vector4Test, Negate001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Absolute001, TestSize.Level1)
-{
-    Vector4 vector(1.f, -4.f, 2.f, 1.f); // for test
-    vector.Absolute();
-    EXPECT_TRUE(vector.data_[1] == 4.f);
+HWTEST_F(Vector4Test, Absolute001, TestSize.Level1) {
+  Vector4 vector(1.f, -4.f, 2.f, 1.f); // for test
+  vector.Absolute();
+  EXPECT_TRUE(vector.data_[1] == 4.f);
 }
 
 /**
@@ -475,13 +442,12 @@ HWTEST_F(Vector4Test, Absolute001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Min001, TestSize.Level1)
-{
-    Vector4 a(1.f, 2.f, 2.f, 1.f); // for test
-    Vector4 b(1.f, 1.f, 1.f, 1.f); // for test
-    Vector4 result(2.f, 1.f, 2.f, 1.f); // for test
-    Vector4<float>::Min(a, b, result);
-    EXPECT_TRUE(result.data_[1] == 1.f);
+HWTEST_F(Vector4Test, Min001, TestSize.Level1) {
+  Vector4 a(1.f, 2.f, 2.f, 1.f);      // for test
+  Vector4 b(1.f, 1.f, 1.f, 1.f);      // for test
+  Vector4 result(2.f, 1.f, 2.f, 1.f); // for test
+  Vector4<float>::Min(a, b, result);
+  EXPECT_TRUE(result.data_[1] == 1.f);
 }
 
 /**
@@ -490,13 +456,12 @@ HWTEST_F(Vector4Test, Min001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Max001, TestSize.Level1)
-{
-    Vector4 a(1.f, 2.f, 2.f, 1.f); // for test
-    Vector4 b(1.f, 1.f, 1.f, 1.f); // for test
-    Vector4 result(2.f, 1.f, 2.f, 1.f); // for test
-    Vector4<float>::Max(a, b, result);
-    EXPECT_TRUE(result.data_[1] == 2.f);
+HWTEST_F(Vector4Test, Max001, TestSize.Level1) {
+  Vector4 a(1.f, 2.f, 2.f, 1.f);      // for test
+  Vector4 b(1.f, 1.f, 1.f, 1.f);      // for test
+  Vector4 result(2.f, 1.f, 2.f, 1.f); // for test
+  Vector4<float>::Max(a, b, result);
+  EXPECT_TRUE(result.data_[1] == 2.f);
 }
 
 /**
@@ -505,12 +470,11 @@ HWTEST_F(Vector4Test, Max001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9MO8D
  */
-HWTEST_F(Vector4Test, Mix001, TestSize.Level1)
-{
-    Vector4 min(1.f, 1.f, 2.f, 1.f); // for test
-    Vector4 max(1.f, 2.f, 1.f, 1.f); // for test
-    Vector4 result(2.f, 1.f, 2.f, 1.f); // for test
-    Vector4<float>::Mix(min, max, 2.f, result);
-    EXPECT_TRUE(result.data_[1] == 3.f);
+HWTEST_F(Vector4Test, Mix001, TestSize.Level1) {
+  Vector4 min(1.f, 1.f, 2.f, 1.f);    // for test
+  Vector4 max(1.f, 2.f, 1.f, 1.f);    // for test
+  Vector4 result(2.f, 1.f, 2.f, 1.f); // for test
+  Vector4<float>::Mix(min, max, 2.f, result);
+  EXPECT_TRUE(result.data_[1] == 3.f);
 }
 } // namespace OHOS::Rosen

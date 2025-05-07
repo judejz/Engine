@@ -13,22 +13,22 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
+#include "pipeline/rs_render_thread_visitor.h"
 #include "pipeline/rs_root_render_node.h"
 #include "platform/common/rs_log.h"
-#include "pipeline/rs_render_thread_visitor.h"
+#include "gtest/gtest.h"
 using namespace testing;
 using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 class RSRootRenderNodeTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    static inline NodeId id;
-    static inline std::weak_ptr<RSContext> context = {};
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+  static inline NodeId id;
+  static inline std::weak_ptr<RSContext> context = {};
 };
 
 void RSRootRenderNodeTest::SetUpTestCase() {}
@@ -42,19 +42,18 @@ void RSRootRenderNodeTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSRootRenderNodeTest, settings, TestSize.Level1)
-{
-    NodeId nodeId = 0;
-    RSRootRenderNode rsRootRenderNode(nodeId, context);
+HWTEST_F(RSRootRenderNodeTest, settings, TestSize.Level1) {
+  NodeId nodeId = 0;
+  RSRootRenderNode rsRootRenderNode(nodeId, context);
 
-    rsRootRenderNode.AttachRSSurfaceNode(nodeId);
-    EXPECT_EQ(rsRootRenderNode.GetRSSurfaceNodeId(), 0);
+  rsRootRenderNode.AttachRSSurfaceNode(nodeId);
+  EXPECT_EQ(rsRootRenderNode.GetRSSurfaceNodeId(), 0);
 
-    float width = 1.0;
-    float height = 2.0;
-    rsRootRenderNode.UpdateSuggestedBufferSize(width, height);
-    EXPECT_EQ(rsRootRenderNode.GetSuggestedBufferWidth(), 1.0);
-    EXPECT_EQ(rsRootRenderNode.GetSuggestedBufferHeight(), 2.0);
+  float width = 1.0;
+  float height = 2.0;
+  rsRootRenderNode.UpdateSuggestedBufferSize(width, height);
+  EXPECT_EQ(rsRootRenderNode.GetSuggestedBufferWidth(), 1.0);
+  EXPECT_EQ(rsRootRenderNode.GetSuggestedBufferHeight(), 2.0);
 }
 
 /**
@@ -63,17 +62,17 @@ HWTEST_F(RSRootRenderNodeTest, settings, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSRootRenderNodeTest, Prepare, TestSize.Level1)
-{
-    std::shared_ptr<RSNodeVisitor> visitor = nullptr;
-    NodeId nodeId = 0;
-    std::weak_ptr<RSContext> context;
-    RSRootRenderNode rsRootRenderNode(nodeId, context);
-    rsRootRenderNode.Prepare(visitor);
+HWTEST_F(RSRootRenderNodeTest, Prepare, TestSize.Level1) {
+  std::shared_ptr<RSNodeVisitor> visitor = nullptr;
+  NodeId nodeId = 0;
+  std::weak_ptr<RSContext> context;
+  RSRootRenderNode rsRootRenderNode(nodeId, context);
+  rsRootRenderNode.Prepare(visitor);
 
-    std::shared_ptr<RSNodeVisitor> visitorTwo = std::make_shared<RSRenderThreadVisitor>();
-    rsRootRenderNode.Prepare(visitorTwo);
-    ASSERT_TRUE(true);
+  std::shared_ptr<RSNodeVisitor> visitorTwo =
+      std::make_shared<RSRenderThreadVisitor>();
+  rsRootRenderNode.Prepare(visitorTwo);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -82,17 +81,17 @@ HWTEST_F(RSRootRenderNodeTest, Prepare, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSRootRenderNodeTest, Process, TestSize.Level1)
-{
-    std::shared_ptr<RSNodeVisitor> visitor = nullptr;
-    NodeId nodeId = 0;
-    std::weak_ptr<RSContext> context;
-    RSRootRenderNode rsRootRenderNode(nodeId, context);
-    rsRootRenderNode.Process(visitor);
+HWTEST_F(RSRootRenderNodeTest, Process, TestSize.Level1) {
+  std::shared_ptr<RSNodeVisitor> visitor = nullptr;
+  NodeId nodeId = 0;
+  std::weak_ptr<RSContext> context;
+  RSRootRenderNode rsRootRenderNode(nodeId, context);
+  rsRootRenderNode.Process(visitor);
 
-    std::shared_ptr<RSNodeVisitor> visitorTwo = std::make_shared<RSRenderThreadVisitor>();
-    rsRootRenderNode.Process(visitorTwo);
-    ASSERT_TRUE(true);
+  std::shared_ptr<RSNodeVisitor> visitorTwo =
+      std::make_shared<RSRenderThreadVisitor>();
+  rsRootRenderNode.Process(visitorTwo);
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -101,17 +100,17 @@ HWTEST_F(RSRootRenderNodeTest, Process, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSRootRenderNodeTest, QuickPrepare, TestSize.Level1)
-{
-    std::shared_ptr<RSNodeVisitor> visitor = nullptr;
-    NodeId nodeId = 0;
-    std::weak_ptr<RSContext> context;
-    RSRootRenderNode rsRootRenderNode(nodeId, context);
-    rsRootRenderNode.QuickPrepare(visitor);
+HWTEST_F(RSRootRenderNodeTest, QuickPrepare, TestSize.Level1) {
+  std::shared_ptr<RSNodeVisitor> visitor = nullptr;
+  NodeId nodeId = 0;
+  std::weak_ptr<RSContext> context;
+  RSRootRenderNode rsRootRenderNode(nodeId, context);
+  rsRootRenderNode.QuickPrepare(visitor);
 
-    std::shared_ptr<RSNodeVisitor> visitorTwo = std::make_shared<RSRenderThreadVisitor>();
-    rsRootRenderNode.QuickPrepare(visitorTwo);
-    ASSERT_TRUE(true);
+  std::shared_ptr<RSNodeVisitor> visitorTwo =
+      std::make_shared<RSRenderThreadVisitor>();
+  rsRootRenderNode.QuickPrepare(visitorTwo);
+  ASSERT_TRUE(true);
 }
 } // namespace Rosen
 } // namespace OHOS

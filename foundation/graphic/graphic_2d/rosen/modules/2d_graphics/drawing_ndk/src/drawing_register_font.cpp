@@ -16,9 +16,9 @@
 #ifdef BUILD_NON_SDK_VER
 #include <filesystem>
 #endif
+#include "drawing_register_font.h"
 #include <cstdlib>
 #include <fstream>
-#include "drawing_register_font.h"
 #ifndef USE_GRAPHIC_TEXT_GINE
 #include "rosen_text/ui/font_collection.h"
 #else
@@ -46,114 +46,112 @@ using namespace OHOS::Rosen;
 #define ERROR_FILE_CORRUPTION 9
 
 #ifdef BUILD_NON_SDK_VER
-static bool StdFilesystemExists(const std::string &p, std::error_code &ec)
-{
-    return std::filesystem::exists(p, ec);
+static bool StdFilesystemExists(const std::string &p, std::error_code &ec) {
+  return std::filesystem::exists(p, ec);
 }
 #else
-static bool StdFilesystemExists(const std::string &p)
-{
-    std::ifstream f(p.c_str());
-    return f.good();
+static bool StdFilesystemExists(const std::string &p) {
+  std::ifstream f(p.c_str());
+  return f.good();
 }
 #endif
 
-template<typename T1, typename T2>
-inline T1* ConvertToOriginalText(T2* ptr)
-{
-    return reinterpret_cast<T1*>(ptr);
+template <typename T1, typename T2> inline T1 *ConvertToOriginalText(T2 *ptr) {
+  return reinterpret_cast<T1 *>(ptr);
 }
 
-static uint32_t LoadFromFontCollection(OH_Drawing_FontCollection* fontCollection,
-    const std::string &familyName, const uint8_t* data, size_t dataLength)
-{
-    if (fontCollection == nullptr) {
-        return ERROR_NULL_FONT_COLLECTION;
-    }
-    auto fc = ConvertToOriginalText<FontCollection>(fontCollection);
+static uint32_t
+LoadFromFontCollection(OH_Drawing_FontCollection *fontCollection,
+                       const std::string &familyName, const uint8_t *data,
+                       size_t dataLength) {
+  if (fontCollection == nullptr) {
+    return ERROR_NULL_FONT_COLLECTION;
+  }
+  auto fc = ConvertToOriginalText<FontCollection>(fontCollection);
 #ifndef USE_GRAPHIC_TEXT_GINE
-    auto face = fc->LoadFontFromList(data, dataLength, familyName);
-    if (face == nullptr) {
-        return ERROR_FILE_CORRUPTION;
-    }
+  auto face = fc->LoadFontFromList(data, dataLength, familyName);
+  if (face == nullptr) {
+    return ERROR_FILE_CORRUPTION;
+  }
 #else
-    auto face = fc->LoadFont(familyName, data, dataLength);
-    if (face == nullptr) {
-        return ERROR_FILE_CORRUPTION;
-    }
+  auto face = fc->LoadFont(familyName, data, dataLength);
+  if (face == nullptr) {
+    return ERROR_FILE_CORRUPTION;
+  }
 #endif
-    return 0;
+  return 0;
 }
 
-uint32_t OH_Drawing_RegisterFont(OH_Drawing_FontCollection* fontCollection, const char* fontFamily,
-    const char* familySrc)
-{
-    const std::string path = familySrc;
+uint32_t OH_Drawing_RegisterFont(OH_Drawing_FontCollection *fontCollection,
+                                 const char *fontFamily,
+                                 const char *familySrc) {
+  const std::string path = familySrc;
 #ifdef BUILD_NON_SDK_VER
-    std::error_code ec;
-    auto ret = StdFilesystemExists(path, ec);
-    if (ec) {
-        return ERROR_OPEN_FILE_FAILED;
-    }
+  std::error_code ec;
+  auto ret = StdFilesystemExists(path, ec);
+  if (ec) {
+    return ERROR_OPEN_FILE_FAILED;
+  }
 #else
-    auto ret = StdFilesystemExists(path);
+  auto ret = StdFilesystemExists(path);
 #endif
-    if (!ret) {
-        return ERROR_FILE_NOT_EXISTS;
-    }
+  if (!ret) {
+    return ERROR_FILE_NOT_EXISTS;
+  }
 
-    char tmpPath[PATH_MAX] = {0};
-    if (realpath(path.c_str(), tmpPath) == nullptr) {
-        return ERROR_FILE_NOT_EXISTS;
-    }
+  char tmpPath[PATH_MAX] = {0};
+  if (realpath(path.c_str(), tmpPath) == nullptr) {
+    return ERROR_FILE_NOT_EXISTS;
+  }
 
-    std::ifstream ifs(tmpPath, std::ios_base::in);
-    if (!ifs.is_open()) {
-        return ERROR_OPEN_FILE_FAILED;
-    }
+  std::ifstream ifs(tmpPath, std::ios_base::in);
+  if (!ifs.is_open()) {
+    return ERROR_OPEN_FILE_FAILED;
+  }
 
-    ifs.seekg(0, ifs.end);
-    if (!ifs.good()) {
-        ifs.close();
-        return ERROR_SEEK_FAILED;
-    }
-
-    auto size = ifs.tellg();
-    if (ifs.fail()) {
-        ifs.close();
-        return ERROR_GET_SIZE_FAILED;
-    }
-
-    ifs.seekg(ifs.beg);
-    if (!ifs.good()) {
-        ifs.close();
-        return ERROR_SEEK_FAILED;
-    }
-
-    std::unique_ptr<char[]> buffer = std::make_unique<char[]>(size);
-    ifs.read(buffer.get(), size);
-    if (!ifs.good()) {
-        ifs.close();
-        return ERROR_READ_FILE_FAILED;
-    }
-
+  ifs.seekg(0, ifs.end);
+  if (!ifs.good()) {
     ifs.close();
-    const std::string familyName = fontFamily;
-    const uint8_t* data = reinterpret_cast<uint8_t*>(buffer.get());
-    return LoadFromFontCollection(fontCollection, familyName, data, size);
+    return ERROR_SEEK_FAILED;
+  }
+
+  auto size = ifs.tellg();
+  if (ifs.fail()) {
+    ifs.close();
+    return ERROR_GET_SIZE_FAILED;
+  }
+
+  ifs.seekg(ifs.beg);
+  if (!ifs.good()) {
+    ifs.close();
+    return ERROR_SEEK_FAILED;
+  }
+
+  std::unique_ptr<char[]> buffer = std::make_unique<char[]>(size);
+  ifs.read(buffer.get(), size);
+  if (!ifs.good()) {
+    ifs.close();
+    return ERROR_READ_FILE_FAILED;
+  }
+
+  ifs.close();
+  const std::string familyName = fontFamily;
+  const uint8_t *data = reinterpret_cast<uint8_t *>(buffer.get());
+  return LoadFromFontCollection(fontCollection, familyName, data, size);
 }
 
-uint32_t OH_Drawing_RegisterFontBuffer(OH_Drawing_FontCollection* fontCollection, const char* fontFamily,
-    uint8_t* fontBuffer, size_t length)
-{
-    if (fontBuffer == nullptr) {
-        return ERROR_NULL_FONT_BUFFER;
-    }
+uint32_t
+OH_Drawing_RegisterFontBuffer(OH_Drawing_FontCollection *fontCollection,
+                              const char *fontFamily, uint8_t *fontBuffer,
+                              size_t length) {
+  if (fontBuffer == nullptr) {
+    return ERROR_NULL_FONT_BUFFER;
+  }
 
-    if (length == 0) {
-        return ERROR_BUFFER_SIZE_ZERO;
-    }
+  if (length == 0) {
+    return ERROR_BUFFER_SIZE_ZERO;
+  }
 
-    const std::string familyName = fontFamily;
-    return LoadFromFontCollection(fontCollection, familyName, fontBuffer, length);
+  const std::string familyName = fontFamily;
+  return LoadFromFontCollection(fontCollection, familyName, fontBuffer, length);
 }

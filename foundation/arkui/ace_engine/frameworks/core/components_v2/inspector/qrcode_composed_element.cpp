@@ -24,56 +24,55 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string, std::function<std::string(const QrcodeComposedElement&)>> CREATE_JSON_MAP {
-    { "value", [](const QrcodeComposedElement& inspector) { return inspector.GetValue(); } },
-    { "color", [](const QrcodeComposedElement& inspector) { return inspector.GetQrcodeColor(); } }
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const QrcodeComposedElement &)>>
+    CREATE_JSON_MAP{{"value",
+                     [](const QrcodeComposedElement &inspector) {
+                       return inspector.GetValue();
+                     }},
+                    {"color", [](const QrcodeComposedElement &inspector) {
+                       return inspector.GetQrcodeColor();
+                     }}};
 
 } // namespace
 
-void QrcodeComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(std::string("value: ").append(GetValue()));
+void QrcodeComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(std::string("value: ").append(GetValue()));
 }
 
-std::unique_ptr<JsonValue> QrcodeComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    return resultJson;
+std::unique_ptr<JsonValue> QrcodeComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
 }
 
-std::string QrcodeComposedElement::GetValue() const
-{
-    auto renderQrcode = GetRenderQrcode();
-    auto value = renderQrcode ? renderQrcode->GetValue() : "";
-    return value;
+std::string QrcodeComposedElement::GetValue() const {
+  auto renderQrcode = GetRenderQrcode();
+  auto value = renderQrcode ? renderQrcode->GetValue() : "";
+  return value;
 }
 
-std::string QrcodeComposedElement::GetQrcodeColor() const
-{
-    auto renderQrcode = GetRenderQrcode();
-    auto color = renderQrcode ? renderQrcode->GetQrcodeColor() : Color::BLACK;
-    return ConvertColorToString(color);
+std::string QrcodeComposedElement::GetQrcodeColor() const {
+  auto renderQrcode = GetRenderQrcode();
+  auto color = renderQrcode ? renderQrcode->GetQrcodeColor() : Color::BLACK;
+  return ConvertColorToString(color);
 }
 
-std::string QrcodeComposedElement::GetBackgroundColor() const
-{
-    auto renderQrcode = GetRenderQrcode();
-    auto color = renderQrcode ? renderQrcode->GetBackgroundColor() : Color::WHITE;
-    return ConvertColorToString(color);
+std::string QrcodeComposedElement::GetBackgroundColor() const {
+  auto renderQrcode = GetRenderQrcode();
+  auto color = renderQrcode ? renderQrcode->GetBackgroundColor() : Color::WHITE;
+  return ConvertColorToString(color);
 }
 
-RefPtr<RenderQrcode> QrcodeComposedElement::GetRenderQrcode() const
-{
-    auto node = GetInspectorNode(QrcodeElement::TypeId());
-    if (node) {
-        return AceType::DynamicCast<RenderQrcode>(node);
-    }
-    return nullptr;
+RefPtr<RenderQrcode> QrcodeComposedElement::GetRenderQrcode() const {
+  auto node = GetInspectorNode(QrcodeElement::TypeId());
+  if (node) {
+    return AceType::DynamicCast<RenderQrcode>(node);
+  }
+  return nullptr;
 }
 
 } // namespace OHOS::Ace::V2

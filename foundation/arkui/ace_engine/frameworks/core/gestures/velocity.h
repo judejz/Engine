@@ -22,73 +22,52 @@ namespace OHOS::Ace {
 
 class Velocity final {
 public:
-    Velocity() = default;
-    explicit Velocity(const Offset& offsetPerSecond) : offsetPerSecond_(offsetPerSecond) {}
-    ~Velocity() = default;
+  Velocity() = default;
+  explicit Velocity(const Offset &offsetPerSecond)
+      : offsetPerSecond_(offsetPerSecond) {}
+  ~Velocity() = default;
 
-    void Reset()
-    {
-        offsetPerSecond_.Reset();
-    }
+  void Reset() { offsetPerSecond_.Reset(); }
 
-    void SetOffsetPerSecond(const Offset& offsetPerSecond)
-    {
-        offsetPerSecond_ = offsetPerSecond;
-    }
+  void SetOffsetPerSecond(const Offset &offsetPerSecond) {
+    offsetPerSecond_ = offsetPerSecond;
+  }
 
-    Velocity operator+(const Velocity& velocity) const
-    {
-        return Velocity(offsetPerSecond_ + velocity.offsetPerSecond_);
-    }
+  Velocity operator+(const Velocity &velocity) const {
+    return Velocity(offsetPerSecond_ + velocity.offsetPerSecond_);
+  }
 
-    Velocity operator-(const Velocity& velocity) const
-    {
-        return Velocity(offsetPerSecond_ - velocity.offsetPerSecond_);
-    }
+  Velocity operator-(const Velocity &velocity) const {
+    return Velocity(offsetPerSecond_ - velocity.offsetPerSecond_);
+  }
 
-    Velocity operator*(double value) const
-    {
-        return Velocity(offsetPerSecond_ * value);
-    }
+  Velocity operator*(double value) const {
+    return Velocity(offsetPerSecond_ * value);
+  }
 
-    Velocity& operator+=(const Velocity& velocity)
-    {
-        offsetPerSecond_ += velocity.offsetPerSecond_;
-        return *this;
-    }
+  Velocity &operator+=(const Velocity &velocity) {
+    offsetPerSecond_ += velocity.offsetPerSecond_;
+    return *this;
+  }
 
-    bool operator==(const Velocity& velocity) const
-    {
-        return offsetPerSecond_ == velocity.offsetPerSecond_;
-    }
+  bool operator==(const Velocity &velocity) const {
+    return offsetPerSecond_ == velocity.offsetPerSecond_;
+  }
 
-    bool operator!=(const Velocity& velocity) const
-    {
-        return !operator==(velocity);
-    }
+  bool operator!=(const Velocity &velocity) const {
+    return !operator==(velocity);
+  }
 
-    const Offset& GetOffsetPerSecond() const
-    {
-        return offsetPerSecond_;
-    }
+  const Offset &GetOffsetPerSecond() const { return offsetPerSecond_; }
 
-    double GetVelocityX() const
-    {
-        return offsetPerSecond_.GetX();
-    }
+  double GetVelocityX() const { return offsetPerSecond_.GetX(); }
 
-    double GetVelocityY() const
-    {
-        return offsetPerSecond_.GetY();
-    }
+  double GetVelocityY() const { return offsetPerSecond_.GetY(); }
 
-    double GetVelocityValue() const
-    {
-        return offsetPerSecond_.GetDistance();
-    }
+  double GetVelocityValue() const { return offsetPerSecond_.GetDistance(); }
 
 private:
-    Offset offsetPerSecond_;
+  Offset offsetPerSecond_;
 };
 
 } // namespace OHOS::Ace

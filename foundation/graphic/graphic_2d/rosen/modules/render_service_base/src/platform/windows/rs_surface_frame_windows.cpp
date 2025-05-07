@@ -20,53 +20,45 @@
 namespace OHOS {
 namespace Rosen {
 RSSurfaceFrameWindows::RSSurfaceFrameWindows(int32_t width, int32_t height)
-    : width_(width), height_(height)
-{
-    addr_ = std::make_unique<uint32_t[]>(width_ * height_);
+    : width_(width), height_(height) {
+  addr_ = std::make_unique<uint32_t[]>(width_ * height_);
 }
 
-void RSSurfaceFrameWindows::SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height)
-{
+void RSSurfaceFrameWindows::SetDamageRegion(int32_t left, int32_t top,
+                                            int32_t width, int32_t height) {}
+
+int32_t RSSurfaceFrameWindows::GetBufferAge() const { return -1; }
+
+Drawing::Canvas *RSSurfaceFrameWindows::GetCanvas() {
+  if (surface_ == nullptr) {
+    CreateSurface();
+  }
+  return surface_->GetCanvas().get();
 }
 
-int32_t RSSurfaceFrameWindows::GetBufferAge() const
-{
-    return -1;
+std::shared_ptr<Drawing::Surface> RSSurfaceFrameWindows::GetSurface() {
+  if (surface_ == nullptr) {
+    CreateSurface();
+  }
+  return surface_;
 }
 
-Drawing::Canvas* RSSurfaceFrameWindows::GetCanvas()
-{
-    if (surface_ == nullptr) {
-        CreateSurface();
-    }
-    return surface_->GetCanvas().get();
+void RSSurfaceFrameWindows::SetRenderContext(RenderContext *context) {
+  renderContext_ = context;
 }
 
-std::shared_ptr<Drawing::Surface> RSSurfaceFrameWindows::GetSurface()
-{
-    if (surface_ == nullptr) {
-        CreateSurface();
-    }
-    return surface_;
-}
-
-void RSSurfaceFrameWindows::SetRenderContext(RenderContext* context)
-{
-    renderContext_ = context;
-}
-
-void RSSurfaceFrameWindows::CreateSurface()
-{
-    if (addr_ == nullptr) {
-        ROSEN_LOGW("RSSurfaceFrameWindows::GetCanvas buffer is nullptr");
-        return;
-    }
-    bitmap_ = std::make_shared<Drawing::Bitmap>();
-    Drawing::BitmapFormat format { Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL };
-    bitmap_->Build(width_, height_, format);
-    bitmap_->SetPixels(addr_.get());
-    surface_ = std::make_shared<Drawing::Surface>();
-    surface_->Bind(*bitmap_);
+void RSSurfaceFrameWindows::CreateSurface() {
+  if (addr_ == nullptr) {
+    ROSEN_LOGW("RSSurfaceFrameWindows::GetCanvas buffer is nullptr");
+    return;
+  }
+  bitmap_ = std::make_shared<Drawing::Bitmap>();
+  Drawing::BitmapFormat format{Drawing::COLORTYPE_RGBA_8888,
+                               Drawing::ALPHATYPE_PREMUL};
+  bitmap_->Build(width_, height_, format);
+  bitmap_->SetPixels(addr_.get());
+  surface_ = std::make_shared<Drawing::Surface>();
+  surface_->Bind(*bitmap_);
 }
 } // namespace Rosen
 } // namespace OHOS

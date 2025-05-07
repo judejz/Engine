@@ -22,30 +22,28 @@
 namespace OHOS::Ace {
 
 class SvgPatternComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(SvgPatternComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(SvgPatternComponent, ComponentGroup);
 
 public:
-    SvgPatternComponent();
-    explicit SvgPatternComponent(const std::list<RefPtr<Component>>& children);
-    ~SvgPatternComponent() override = default;
-    void InitDeclaration();
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  SvgPatternComponent();
+  explicit SvgPatternComponent(const std::list<RefPtr<Component>> &children);
+  ~SvgPatternComponent() override = default;
+  void InitDeclaration();
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    void SetDeclaration(const RefPtr<SvgPatternDeclaration>& declaration);
+  void SetDeclaration(const RefPtr<SvgPatternDeclaration> &declaration);
 
-    const RefPtr<SvgPatternDeclaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
+  const RefPtr<SvgPatternDeclaration> &GetDeclaration() const {
+    return declaration_;
+  }
 
-    void Inherit(const RefPtr<SvgBaseDeclaration>& parent)
-    {
-        declaration_->Inherit(parent);
-    }
+  void Inherit(const RefPtr<SvgBaseDeclaration> &parent) {
+    declaration_->Inherit(parent);
+  }
 
 private:
-    RefPtr<SvgPatternDeclaration> declaration_;
+  RefPtr<SvgPatternDeclaration> declaration_;
 };
 
 } // namespace OHOS::Ace

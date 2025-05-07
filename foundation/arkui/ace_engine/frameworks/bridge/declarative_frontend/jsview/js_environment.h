@@ -24,18 +24,18 @@ namespace OHOS::Ace::Framework {
 
 class JSEnvironment final : public Referenced {
 public:
-    void GetAccessibilityEnabled(const JSCallbackInfo& args);
-    void GetColorMode(const JSCallbackInfo& args);
-    void GetFontScale(const JSCallbackInfo& args);
-    void GetFontWeightScale(const JSCallbackInfo& args);
-    void GetLayoutDirection(const JSCallbackInfo& args);
-    void GetLanguageCode(const JSCallbackInfo& args);
-    void onChange(const JSCallbackInfo& args);
+  void GetAccessibilityEnabled(const JSCallbackInfo &args);
+  void GetColorMode(const JSCallbackInfo &args);
+  void GetFontScale(const JSCallbackInfo &args);
+  void GetFontWeightScale(const JSCallbackInfo &args);
+  void GetLayoutDirection(const JSCallbackInfo &args);
+  void GetLanguageCode(const JSCallbackInfo &args);
+  void onChange(const JSCallbackInfo &args);
 
-    static void ConstructorCallback(const JSCallbackInfo& args);
-    static void DestructorCallback(JSEnvironment* obj);
+  static void ConstructorCallback(const JSCallbackInfo &args);
+  static void DestructorCallback(JSEnvironment *obj);
 
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 
 private:
 };

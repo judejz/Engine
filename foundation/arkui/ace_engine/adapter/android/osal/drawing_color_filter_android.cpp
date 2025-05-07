@@ -16,23 +16,22 @@
 #include "drawing_color_filter_android.h"
 
 namespace OHOS::Ace {
-RefPtr<DrawingColorFilter> DrawingColorFilter::CreateDrawingColorFilter(void* sptrAddr)
-{
-    return nullptr;
+RefPtr<DrawingColorFilter>
+DrawingColorFilter::CreateDrawingColorFilter(void *sptrAddr) {
+  return nullptr;
 }
 
-RefPtr<DrawingColorFilter> DrawingColorFilter::CreateDrawingColorFilter(const std::vector<float>& matrix)
-{
-    return nullptr;
+RefPtr<DrawingColorFilter>
+DrawingColorFilter::CreateDrawingColorFilter(const std::vector<float> &matrix) {
+  return nullptr;
 }
 
-RefPtr<DrawingColorFilter> DrawingColorFilter::CreateDrawingColorFilterFromNative(void* sptrAddr)
-{
-    return nullptr;
+RefPtr<DrawingColorFilter>
+DrawingColorFilter::CreateDrawingColorFilterFromNative(void *sptrAddr) {
+  return nullptr;
 }
 
-void* DrawingColorFilterAndroid::GetDrawingColorFilterSptrAddr()
-{
-    return nullptr;
+void *DrawingColorFilterAndroid::GetDrawingColorFilterSptrAddr() {
+  return nullptr;
 }
 } // namespace OHOS::Ace

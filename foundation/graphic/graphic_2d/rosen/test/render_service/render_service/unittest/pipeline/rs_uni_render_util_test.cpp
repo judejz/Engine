@@ -12,10 +12,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include "gtest/gtest.h"
 #include "rs_test_util.h"
 #include "surface_buffer_impl.h"
 #include "surface_type.h"
+#include "gtest/gtest.h"
 
 #include "drawable/rs_display_render_node_drawable.h"
 #include "drawable/rs_surface_render_node_drawable.h"
@@ -32,28 +32,27 @@ using namespace OHOS::Rosen::DrawableV2;
 namespace OHOS::Rosen {
 class RSUniRenderUtilTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 
 private:
-    static std::shared_ptr<Drawing::Image> CreateSkImage();
+  static std::shared_ptr<Drawing::Image> CreateSkImage();
 };
 
-std::shared_ptr<Drawing::Image> CreateSkImage()
-{
-    const Drawing::ImageInfo info =
-    Drawing::ImageInfo{200, 200, Drawing::COLORTYPE_N32, Drawing::ALPHATYPE_OPAQUE };
-    auto surface = Drawing::Surface::MakeRaster(info);
-    auto canvas = surface->GetCanvas();
-    canvas->Clear(Drawing::Color::COLOR_YELLOW);
-    Drawing::Brush paint;
-    paint.SetColor(Drawing::Color::COLOR_RED);
-    canvas->AttachBrush(paint);
-    canvas->DrawRect(Drawing::Rect(50, 50, 100, 100));
-    canvas->DetachBrush();
-    return surface->GetImageSnapshot();
+std::shared_ptr<Drawing::Image> CreateSkImage() {
+  const Drawing::ImageInfo info = Drawing::ImageInfo{
+      200, 200, Drawing::COLORTYPE_N32, Drawing::ALPHATYPE_OPAQUE};
+  auto surface = Drawing::Surface::MakeRaster(info);
+  auto canvas = surface->GetCanvas();
+  canvas->Clear(Drawing::Color::COLOR_YELLOW);
+  Drawing::Brush paint;
+  paint.SetColor(Drawing::Color::COLOR_RED);
+  canvas->AttachBrush(paint);
+  canvas->DrawRect(Drawing::Rect(50, 50, 100, 100));
+  canvas->DetachBrush();
+  return surface->GetImageSnapshot();
 }
 
 void RSUniRenderUtilTest::SetUpTestCase() {}
@@ -66,201 +65,234 @@ void RSUniRenderUtilTest::TearDown() {}
  * @tc.desc: default value
  * @tc.type: FUNC
  * @tc.require:
-*/
-HWTEST_F(RSUniRenderUtilTest, MergeDirtyHistory, Function | SmallTest | Level2)
-{
-    NodeId id = 0;
-    RSDisplayNodeConfig config;
-    auto node = std::make_shared<RSDisplayRenderNode>(id, config);
-    auto rsRenderNode = std::make_shared<RSRenderNode>(id);
-    node->renderDrawable_ = std::make_shared<DrawableV2::RSRenderNodeDrawable>(rsRenderNode);
-    node->renderDrawable_->renderParams_ = std::make_unique<RSRenderParams>(id);
-    int32_t bufferAge = 0;
-    RSUniRenderUtil::MergeDirtyHistory(node, bufferAge);
+ */
+HWTEST_F(RSUniRenderUtilTest, MergeDirtyHistory,
+         Function | SmallTest | Level2) {
+  NodeId id = 0;
+  RSDisplayNodeConfig config;
+  auto node = std::make_shared<RSDisplayRenderNode>(id, config);
+  auto rsRenderNode = std::make_shared<RSRenderNode>(id);
+  node->renderDrawable_ =
+      std::make_shared<DrawableV2::RSRenderNodeDrawable>(rsRenderNode);
+  node->renderDrawable_->renderParams_ = std::make_unique<RSRenderParams>(id);
+  int32_t bufferAge = 0;
+  RSUniRenderUtil::MergeDirtyHistory(node, bufferAge);
 }
 
 /*
  * @tc.name: MergeDirtyHistoryInVirtual001
- * @tc.desc: Verify function MergeDirtyHistoryInVirtual while displayNode has no param
+ * @tc.desc: Verify function MergeDirtyHistoryInVirtual while displayNode has no
+ * param
  * @tc.type: FUNC
  * @tc.require: issueIAE6P0
-*/
-HWTEST_F(RSUniRenderUtilTest, MergeDirtyHistoryInVirtual001, Function | SmallTest | Level2)
-{
-    NodeId nodeId = 1;
-    auto node = std::make_shared<RSRenderNode>(nodeId);
-    DrawableV2::RSDisplayRenderNodeDrawable drawable(node);
-    RSUniRenderUtil::MergeDirtyHistoryInVirtual(drawable, 0);
-    ASSERT_EQ(drawable.renderParams_, nullptr);
+ */
+HWTEST_F(RSUniRenderUtilTest, MergeDirtyHistoryInVirtual001,
+         Function | SmallTest | Level2) {
+  NodeId nodeId = 1;
+  auto node = std::make_shared<RSRenderNode>(nodeId);
+  DrawableV2::RSDisplayRenderNodeDrawable drawable(node);
+  RSUniRenderUtil::MergeDirtyHistoryInVirtual(drawable, 0);
+  ASSERT_EQ(drawable.renderParams_, nullptr);
 }
 
 /*
  * @tc.name: MergeDirtyHistoryInVirtual002
- * @tc.desc: Verify function MergeDirtyHistoryInVirtual while drawable is App Window
+ * @tc.desc: Verify function MergeDirtyHistoryInVirtual while drawable is App
+ * Window
  * @tc.type: FUNC
  * @tc.require: issueIAE6P0
-*/
-HWTEST_F(RSUniRenderUtilTest, MergeDirtyHistoryInVirtual002, Function | SmallTest | Level2)
-{
-    NodeId nodeId = 1;
-    auto topNode = std::make_shared<RSRenderNode>(nodeId++);
-    DrawableV2::RSDisplayRenderNodeDrawable displayNodeDrawable(topNode);
-    auto displayNodeDrawableParam = std::make_unique<RSDisplayRenderParams>(displayNodeDrawable.nodeId_);
-    auto node = std::make_shared<RSSurfaceRenderNode>(nodeId++);
-    auto drawable = std::make_shared<DrawableV2::RSSurfaceRenderNodeDrawable>(node);
-    auto drawableParam = std::make_unique<RSSurfaceRenderParams>(drawable->nodeId_);
-    drawableParam->SetWindowInfo(false, false, true);
-    drawable->renderParams_ = std::move(drawableParam);
-    displayNodeDrawableParam->allMainAndLeashSurfaceDrawables_.push_back(nullptr);
-    displayNodeDrawableParam->allMainAndLeashSurfaceDrawables_.push_back(drawable);
-    displayNodeDrawable.renderParams_ = std::move(displayNodeDrawableParam);
-    RSUniRenderUtil::MergeDirtyHistoryInVirtual(displayNodeDrawable, 0);
-    ASSERT_NE(displayNodeDrawable.renderParams_, nullptr);
+ */
+HWTEST_F(RSUniRenderUtilTest, MergeDirtyHistoryInVirtual002,
+         Function | SmallTest | Level2) {
+  NodeId nodeId = 1;
+  auto topNode = std::make_shared<RSRenderNode>(nodeId++);
+  DrawableV2::RSDisplayRenderNodeDrawable displayNodeDrawable(topNode);
+  auto displayNodeDrawableParam =
+      std::make_unique<RSDisplayRenderParams>(displayNodeDrawable.nodeId_);
+  auto node = std::make_shared<RSSurfaceRenderNode>(nodeId++);
+  auto drawable =
+      std::make_shared<DrawableV2::RSSurfaceRenderNodeDrawable>(node);
+  auto drawableParam =
+      std::make_unique<RSSurfaceRenderParams>(drawable->nodeId_);
+  drawableParam->SetWindowInfo(false, false, true);
+  drawable->renderParams_ = std::move(drawableParam);
+  displayNodeDrawableParam->allMainAndLeashSurfaceDrawables_.push_back(nullptr);
+  displayNodeDrawableParam->allMainAndLeashSurfaceDrawables_.push_back(
+      drawable);
+  displayNodeDrawable.renderParams_ = std::move(displayNodeDrawableParam);
+  RSUniRenderUtil::MergeDirtyHistoryInVirtual(displayNodeDrawable, 0);
+  ASSERT_NE(displayNodeDrawable.renderParams_, nullptr);
 }
 
 /*
  * @tc.name: MergeDirtyHistoryInVirtual003
- * @tc.desc: Verify function MergeDirtyHistoryInVirtual while drawable is not App Window
+ * @tc.desc: Verify function MergeDirtyHistoryInVirtual while drawable is not
+ * App Window
  * @tc.type: FUNC
  * @tc.require: issueIAE6P0
-*/
-HWTEST_F(RSUniRenderUtilTest, MergeDirtyHistoryInVirtual003, Function | SmallTest | Level2)
-{
-    NodeId nodeId = 1;
-    auto topNode = std::make_shared<RSRenderNode>(nodeId++);
-    DrawableV2::RSDisplayRenderNodeDrawable displayNodeDrawable(topNode);
-    auto displayNodeDrawableParam = std::make_unique<RSDisplayRenderParams>(displayNodeDrawable.nodeId_);
-    auto node = std::make_shared<RSSurfaceRenderNode>(nodeId++);
-    auto drawable = std::make_shared<DrawableV2::RSSurfaceRenderNodeDrawable>(node);
-    auto drawableParam = std::make_unique<RSSurfaceRenderParams>(drawable->nodeId_);
-    drawableParam->SetWindowInfo(false, false, false);
-    drawable->renderParams_ = std::move(drawableParam);
-    displayNodeDrawableParam->allMainAndLeashSurfaceDrawables_.push_back(drawable);
-    displayNodeDrawable.renderParams_ = std::move(displayNodeDrawableParam);
-    RSUniRenderUtil::MergeDirtyHistoryInVirtual(displayNodeDrawable, 0);
-    ASSERT_NE(displayNodeDrawable.renderParams_, nullptr);
+ */
+HWTEST_F(RSUniRenderUtilTest, MergeDirtyHistoryInVirtual003,
+         Function | SmallTest | Level2) {
+  NodeId nodeId = 1;
+  auto topNode = std::make_shared<RSRenderNode>(nodeId++);
+  DrawableV2::RSDisplayRenderNodeDrawable displayNodeDrawable(topNode);
+  auto displayNodeDrawableParam =
+      std::make_unique<RSDisplayRenderParams>(displayNodeDrawable.nodeId_);
+  auto node = std::make_shared<RSSurfaceRenderNode>(nodeId++);
+  auto drawable =
+      std::make_shared<DrawableV2::RSSurfaceRenderNodeDrawable>(node);
+  auto drawableParam =
+      std::make_unique<RSSurfaceRenderParams>(drawable->nodeId_);
+  drawableParam->SetWindowInfo(false, false, false);
+  drawable->renderParams_ = std::move(drawableParam);
+  displayNodeDrawableParam->allMainAndLeashSurfaceDrawables_.push_back(
+      drawable);
+  displayNodeDrawable.renderParams_ = std::move(displayNodeDrawableParam);
+  RSUniRenderUtil::MergeDirtyHistoryInVirtual(displayNodeDrawable, 0);
+  ASSERT_NE(displayNodeDrawable.renderParams_, nullptr);
 }
 
 /*
  * @tc.name: MergeVisibleDirtyRegionInVirtualTest001
- * @tc.desc: Verify function MergeVisibleDirtyRegionInVirtual while drawable is not App Window
+ * @tc.desc: Verify function MergeVisibleDirtyRegionInVirtual while drawable is
+ * not App Window
  * @tc.type: FUNC
  * @tc.require: issueIAE6P0
-*/
-HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionInVirtualTest001, Function | SmallTest | Level2)
-{
-    NodeId nodeId = 1;
-    std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr> allSurfaceNodeDrawables;
-    auto node = std::make_shared<RSSurfaceRenderNode>(nodeId);
-    auto drawable = std::make_shared<DrawableV2::RSSurfaceRenderNodeDrawable>(node);
-    auto param = std::make_unique<RSSurfaceRenderParams>(drawable->nodeId_);
-    param->SetWindowInfo(false, false, true);
-    drawable->renderParams_ = std::move(param);
-    allSurfaceNodeDrawables.push_back(nullptr);
-    allSurfaceNodeDrawables.push_back(drawable);
-    RSUniRenderUtil::MergeVisibleDirtyRegionInVirtual(allSurfaceNodeDrawables);
-    RSUniRenderUtil::MergeVisibleDirtyRegionInVirtual(allSurfaceNodeDrawables);
-    ASSERT_NE(drawable->renderParams_, nullptr);
+ */
+HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionInVirtualTest001,
+         Function | SmallTest | Level2) {
+  NodeId nodeId = 1;
+  std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr>
+      allSurfaceNodeDrawables;
+  auto node = std::make_shared<RSSurfaceRenderNode>(nodeId);
+  auto drawable =
+      std::make_shared<DrawableV2::RSSurfaceRenderNodeDrawable>(node);
+  auto param = std::make_unique<RSSurfaceRenderParams>(drawable->nodeId_);
+  param->SetWindowInfo(false, false, true);
+  drawable->renderParams_ = std::move(param);
+  allSurfaceNodeDrawables.push_back(nullptr);
+  allSurfaceNodeDrawables.push_back(drawable);
+  RSUniRenderUtil::MergeVisibleDirtyRegionInVirtual(allSurfaceNodeDrawables);
+  RSUniRenderUtil::MergeVisibleDirtyRegionInVirtual(allSurfaceNodeDrawables);
+  ASSERT_NE(drawable->renderParams_, nullptr);
 }
 
 /*
  * @tc.name: MergeVisibleDirtyRegionInVirtualTest002
- * @tc.desc: Verify function MergeVisibleDirtyRegionInVirtual while drawable is not App Window
+ * @tc.desc: Verify function MergeVisibleDirtyRegionInVirtual while drawable is
+ * not App Window
  * @tc.type: FUNC
  * @tc.require: issueIAE6P0
-*/
-HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionInVirtualTest002, Function | SmallTest | Level2)
-{
-    NodeId nodeId = 1;
-    std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr> allSurfaceNodeDrawables;
-    auto node = std::make_shared<RSSurfaceRenderNode>(nodeId);
-    auto drawable = std::make_shared<DrawableV2::RSSurfaceRenderNodeDrawable>(node);
-    auto param = std::make_unique<RSSurfaceRenderParams>(drawable->nodeId_);
-    param->SetWindowInfo(false, false, false);
-    drawable->renderParams_ = std::move(param);
-    allSurfaceNodeDrawables.push_back(drawable);
-    RSUniRenderUtil::MergeVisibleDirtyRegionInVirtual(allSurfaceNodeDrawables);
-    RSUniRenderUtil::MergeVisibleDirtyRegionInVirtual(allSurfaceNodeDrawables);
-    ASSERT_NE(drawable->renderParams_, nullptr);
+ */
+HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionInVirtualTest002,
+         Function | SmallTest | Level2) {
+  NodeId nodeId = 1;
+  std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr>
+      allSurfaceNodeDrawables;
+  auto node = std::make_shared<RSSurfaceRenderNode>(nodeId);
+  auto drawable =
+      std::make_shared<DrawableV2::RSSurfaceRenderNodeDrawable>(node);
+  auto param = std::make_unique<RSSurfaceRenderParams>(drawable->nodeId_);
+  param->SetWindowInfo(false, false, false);
+  drawable->renderParams_ = std::move(param);
+  allSurfaceNodeDrawables.push_back(drawable);
+  RSUniRenderUtil::MergeVisibleDirtyRegionInVirtual(allSurfaceNodeDrawables);
+  RSUniRenderUtil::MergeVisibleDirtyRegionInVirtual(allSurfaceNodeDrawables);
+  ASSERT_NE(drawable->renderParams_, nullptr);
 }
 
 /*
  * @tc.name: MergeVisibleDirtyRegionInVirtualTest003
- * @tc.desc: Verify function MergeVisibleDirtyRegionInVirtual while drawable has no param
+ * @tc.desc: Verify function MergeVisibleDirtyRegionInVirtual while drawable has
+ * no param
  * @tc.type: FUNC
  * @tc.require: issueIAE6P0
-*/
-HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionInVirtualTest003, Function | SmallTest | Level2)
-{
-    NodeId nodeId = 1;
-    std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr> allSurfaceNodeDrawables;
-    auto node = std::make_shared<RSSurfaceRenderNode>(nodeId);
-    auto drawable = std::make_shared<DrawableV2::RSSurfaceRenderNodeDrawable>(node);
-    allSurfaceNodeDrawables.push_back(drawable);
-    RSUniRenderUtil::MergeVisibleDirtyRegionInVirtual(allSurfaceNodeDrawables);
-    RSUniRenderUtil::MergeVisibleDirtyRegionInVirtual(allSurfaceNodeDrawables);
-    ASSERT_EQ(drawable->renderParams_, nullptr);
+ */
+HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionInVirtualTest003,
+         Function | SmallTest | Level2) {
+  NodeId nodeId = 1;
+  std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr>
+      allSurfaceNodeDrawables;
+  auto node = std::make_shared<RSSurfaceRenderNode>(nodeId);
+  auto drawable =
+      std::make_shared<DrawableV2::RSSurfaceRenderNodeDrawable>(node);
+  allSurfaceNodeDrawables.push_back(drawable);
+  RSUniRenderUtil::MergeVisibleDirtyRegionInVirtual(allSurfaceNodeDrawables);
+  RSUniRenderUtil::MergeVisibleDirtyRegionInVirtual(allSurfaceNodeDrawables);
+  ASSERT_EQ(drawable->renderParams_, nullptr);
 }
 
 /*
  * @tc.name: SetAllSurfaceDrawableGlobalDityRegionTest001
- * @tc.desc: Verify function SetAllSurfaceDrawableGlobalDityRegion while drawable is not Main Window
+ * @tc.desc: Verify function SetAllSurfaceDrawableGlobalDityRegion while
+ * drawable is not Main Window
  * @tc.type: FUNC
  * @tc.require: issueIAE6P0
-*/
-HWTEST_F(RSUniRenderUtilTest, SetAllSurfaceDrawableGlobalDityRegionTest001, Function | SmallTest | Level2)
-{
-    NodeId nodeId = 1;
-    std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr> allSurfaceDrawables;
-    RectI globalDirtyRegion;
-    auto node = std::make_shared<RSSurfaceRenderNode>(nodeId);
-    auto drawable = std::make_shared<DrawableV2::RSSurfaceRenderNodeDrawable>(node);
-    auto param = std::make_unique<RSSurfaceRenderParams>(drawable->nodeId_);
-    param->SetWindowInfo(false, false, false);
-    drawable->renderParams_ = std::move(param);
-    allSurfaceDrawables.push_back(drawable);
-    RSUniRenderUtil::SetAllSurfaceDrawableGlobalDityRegion(allSurfaceDrawables, globalDirtyRegion);
-    ASSERT_NE(drawable->renderParams_, nullptr);
+ */
+HWTEST_F(RSUniRenderUtilTest, SetAllSurfaceDrawableGlobalDityRegionTest001,
+         Function | SmallTest | Level2) {
+  NodeId nodeId = 1;
+  std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr>
+      allSurfaceDrawables;
+  RectI globalDirtyRegion;
+  auto node = std::make_shared<RSSurfaceRenderNode>(nodeId);
+  auto drawable =
+      std::make_shared<DrawableV2::RSSurfaceRenderNodeDrawable>(node);
+  auto param = std::make_unique<RSSurfaceRenderParams>(drawable->nodeId_);
+  param->SetWindowInfo(false, false, false);
+  drawable->renderParams_ = std::move(param);
+  allSurfaceDrawables.push_back(drawable);
+  RSUniRenderUtil::SetAllSurfaceDrawableGlobalDityRegion(allSurfaceDrawables,
+                                                         globalDirtyRegion);
+  ASSERT_NE(drawable->renderParams_, nullptr);
 }
 
 /*
  * @tc.name: SetAllSurfaceDrawableGlobalDityRegionTest002
- * @tc.desc: Verify function SetAllSurfaceDrawableGlobalDityRegion while drawable is Main Window
+ * @tc.desc: Verify function SetAllSurfaceDrawableGlobalDityRegion while
+ * drawable is Main Window
  * @tc.type: FUNC
  * @tc.require: issueIAE6P0
-*/
-HWTEST_F(RSUniRenderUtilTest, SetAllSurfaceDrawableGlobalDityRegionTest002, Function | SmallTest | Level2)
-{
-    NodeId nodeId = 1;
-    std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr> allSurfaceDrawables;
-    RectI globalDirtyRegion;
-    auto node = std::make_shared<RSSurfaceRenderNode>(nodeId);
-    auto drawable = std::make_shared<DrawableV2::RSSurfaceRenderNodeDrawable>(node);
-    auto param = std::make_unique<RSSurfaceRenderParams>(drawable->nodeId_);
-    param->SetWindowInfo(true, false, true);
-    drawable->renderParams_ = std::move(param);
-    allSurfaceDrawables.push_back(nullptr);
-    allSurfaceDrawables.push_back(drawable);
-    RSUniRenderUtil::SetAllSurfaceDrawableGlobalDityRegion(allSurfaceDrawables, globalDirtyRegion);
-    ASSERT_NE(drawable->renderParams_, nullptr);
+ */
+HWTEST_F(RSUniRenderUtilTest, SetAllSurfaceDrawableGlobalDityRegionTest002,
+         Function | SmallTest | Level2) {
+  NodeId nodeId = 1;
+  std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr>
+      allSurfaceDrawables;
+  RectI globalDirtyRegion;
+  auto node = std::make_shared<RSSurfaceRenderNode>(nodeId);
+  auto drawable =
+      std::make_shared<DrawableV2::RSSurfaceRenderNodeDrawable>(node);
+  auto param = std::make_unique<RSSurfaceRenderParams>(drawable->nodeId_);
+  param->SetWindowInfo(true, false, true);
+  drawable->renderParams_ = std::move(param);
+  allSurfaceDrawables.push_back(nullptr);
+  allSurfaceDrawables.push_back(drawable);
+  RSUniRenderUtil::SetAllSurfaceDrawableGlobalDityRegion(allSurfaceDrawables,
+                                                         globalDirtyRegion);
+  ASSERT_NE(drawable->renderParams_, nullptr);
 }
 
 /*
  * @tc.name: SetAllSurfaceDrawableGlobalDityRegionTest003
- * @tc.desc: Verify function SetAllSurfaceDrawableGlobalDityRegion while drawable has no param
+ * @tc.desc: Verify function SetAllSurfaceDrawableGlobalDityRegion while
+ * drawable has no param
  * @tc.type: FUNC
  * @tc.require: issueIAE6P0
-*/
-HWTEST_F(RSUniRenderUtilTest, SetAllSurfaceDrawableGlobalDityRegionTest003, Function | SmallTest | Level2)
-{
-    NodeId nodeId = 1;
-    std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr> allSurfaceDrawables;
-    RectI globalDirtyRegion;
-    auto node = std::make_shared<RSSurfaceRenderNode>(nodeId);
-    auto drawable = std::make_shared<DrawableV2::RSSurfaceRenderNodeDrawable>(node);
-    allSurfaceDrawables.push_back(drawable);
-    RSUniRenderUtil::SetAllSurfaceDrawableGlobalDityRegion(allSurfaceDrawables, globalDirtyRegion);
-    ASSERT_EQ(drawable->renderParams_, nullptr);
+ */
+HWTEST_F(RSUniRenderUtilTest, SetAllSurfaceDrawableGlobalDityRegionTest003,
+         Function | SmallTest | Level2) {
+  NodeId nodeId = 1;
+  std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr>
+      allSurfaceDrawables;
+  RectI globalDirtyRegion;
+  auto node = std::make_shared<RSSurfaceRenderNode>(nodeId);
+  auto drawable =
+      std::make_shared<DrawableV2::RSSurfaceRenderNodeDrawable>(node);
+  allSurfaceDrawables.push_back(drawable);
+  RSUniRenderUtil::SetAllSurfaceDrawableGlobalDityRegion(allSurfaceDrawables,
+                                                         globalDirtyRegion);
+  ASSERT_EQ(drawable->renderParams_, nullptr);
 }
 
 /*
@@ -268,16 +300,18 @@ HWTEST_F(RSUniRenderUtilTest, SetAllSurfaceDrawableGlobalDityRegionTest003, Func
  * @tc.desc: default value
  * @tc.type: FUNC
  * @tc.require:
-*/
-HWTEST_F(RSUniRenderUtilTest, SrcRectScaleDown_001, Function | SmallTest | Level2)
-{
-    auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNode();
-    ASSERT_NE(rsSurfaceRenderNode, nullptr);
-    RSSurfaceRenderNode& node = static_cast<RSSurfaceRenderNode&>(*(rsSurfaceRenderNode.get()));
-    BufferDrawParam params;
-    RectF localBounds;
-    RSUniRenderUtil::SrcRectScaleDown(
-        params, node.GetRSSurfaceHandler()->GetBuffer(), node.GetRSSurfaceHandler()->GetConsumer(), localBounds);
+ */
+HWTEST_F(RSUniRenderUtilTest, SrcRectScaleDown_001,
+         Function | SmallTest | Level2) {
+  auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNode();
+  ASSERT_NE(rsSurfaceRenderNode, nullptr);
+  RSSurfaceRenderNode &node =
+      static_cast<RSSurfaceRenderNode &>(*(rsSurfaceRenderNode.get()));
+  BufferDrawParam params;
+  RectF localBounds;
+  RSUniRenderUtil::SrcRectScaleDown(
+      params, node.GetRSSurfaceHandler()->GetBuffer(),
+      node.GetRSSurfaceHandler()->GetConsumer(), localBounds);
 }
 
 /*
@@ -285,16 +319,18 @@ HWTEST_F(RSUniRenderUtilTest, SrcRectScaleDown_001, Function | SmallTest | Level
  * @tc.desc: default value
  * @tc.type: FUNC
  * @tc.require:
-*/
-HWTEST_F(RSUniRenderUtilTest, SrcRectScaleDown_002, Function | SmallTest | Level2)
-{
-    auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    ASSERT_NE(rsSurfaceRenderNode, nullptr);
-    RSSurfaceRenderNode& node = static_cast<RSSurfaceRenderNode&>(*(rsSurfaceRenderNode.get()));
-    BufferDrawParam params;
-    RectF localBounds;
-    RSUniRenderUtil::SrcRectScaleDown(
-        params, node.GetRSSurfaceHandler()->GetBuffer(), node.GetRSSurfaceHandler()->GetConsumer(), localBounds);
+ */
+HWTEST_F(RSUniRenderUtilTest, SrcRectScaleDown_002,
+         Function | SmallTest | Level2) {
+  auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  ASSERT_NE(rsSurfaceRenderNode, nullptr);
+  RSSurfaceRenderNode &node =
+      static_cast<RSSurfaceRenderNode &>(*(rsSurfaceRenderNode.get()));
+  BufferDrawParam params;
+  RectF localBounds;
+  RSUniRenderUtil::SrcRectScaleDown(
+      params, node.GetRSSurfaceHandler()->GetBuffer(),
+      node.GetRSSurfaceHandler()->GetConsumer(), localBounds);
 }
 
 /*
@@ -302,16 +338,18 @@ HWTEST_F(RSUniRenderUtilTest, SrcRectScaleDown_002, Function | SmallTest | Level
  * @tc.desc: default value
  * @tc.type: FUNC
  * @tc.require:
-*/
-HWTEST_F(RSUniRenderUtilTest, SrcRectScaleFit_001, Function | SmallTest | Level2)
-{
-    auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNode();
-    ASSERT_NE(rsSurfaceRenderNode, nullptr);
-    RSSurfaceRenderNode& node = static_cast<RSSurfaceRenderNode&>(*(rsSurfaceRenderNode.get()));
-    BufferDrawParam params;
-    RectF localBounds;
-    RSUniRenderUtil::SrcRectScaleFit(
-        params, node.GetRSSurfaceHandler()->GetBuffer(), node.GetRSSurfaceHandler()->GetConsumer(), localBounds);
+ */
+HWTEST_F(RSUniRenderUtilTest, SrcRectScaleFit_001,
+         Function | SmallTest | Level2) {
+  auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNode();
+  ASSERT_NE(rsSurfaceRenderNode, nullptr);
+  RSSurfaceRenderNode &node =
+      static_cast<RSSurfaceRenderNode &>(*(rsSurfaceRenderNode.get()));
+  BufferDrawParam params;
+  RectF localBounds;
+  RSUniRenderUtil::SrcRectScaleFit(
+      params, node.GetRSSurfaceHandler()->GetBuffer(),
+      node.GetRSSurfaceHandler()->GetConsumer(), localBounds);
 }
 
 /*
@@ -319,16 +357,18 @@ HWTEST_F(RSUniRenderUtilTest, SrcRectScaleFit_001, Function | SmallTest | Level2
  * @tc.desc: default value
  * @tc.type: FUNC
  * @tc.require:
-*/
-HWTEST_F(RSUniRenderUtilTest, SrcRectScaleFit_002, Function | SmallTest | Level2)
-{
-    auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    ASSERT_NE(rsSurfaceRenderNode, nullptr);
-    RSSurfaceRenderNode& node = static_cast<RSSurfaceRenderNode&>(*(rsSurfaceRenderNode.get()));
-    BufferDrawParam params;
-    RectF localBounds;
-    RSUniRenderUtil::SrcRectScaleFit(
-        params, node.GetRSSurfaceHandler()->GetBuffer(), node.GetRSSurfaceHandler()->GetConsumer(), localBounds);
+ */
+HWTEST_F(RSUniRenderUtilTest, SrcRectScaleFit_002,
+         Function | SmallTest | Level2) {
+  auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  ASSERT_NE(rsSurfaceRenderNode, nullptr);
+  RSSurfaceRenderNode &node =
+      static_cast<RSSurfaceRenderNode &>(*(rsSurfaceRenderNode.get()));
+  BufferDrawParam params;
+  RectF localBounds;
+  RSUniRenderUtil::SrcRectScaleFit(
+      params, node.GetRSSurfaceHandler()->GetBuffer(),
+      node.GetRSSurfaceHandler()->GetConsumer(), localBounds);
 }
 
 /*
@@ -337,12 +377,13 @@ HWTEST_F(RSUniRenderUtilTest, SrcRectScaleFit_002, Function | SmallTest | Level2
  * @tc.type: FUNC
  * @tc.require: #I9E60C
  */
-HWTEST_F(RSUniRenderUtilTest, GetMatrixOfBufferToRelRect_001, Function | SmallTest | Level2)
-{
-    auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNode();
-    ASSERT_NE(rsSurfaceRenderNode, nullptr);
-    RSSurfaceRenderNode& node = static_cast<RSSurfaceRenderNode&>(*(rsSurfaceRenderNode.get()));
-    RSUniRenderUtil::GetMatrixOfBufferToRelRect(node);
+HWTEST_F(RSUniRenderUtilTest, GetMatrixOfBufferToRelRect_001,
+         Function | SmallTest | Level2) {
+  auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNode();
+  ASSERT_NE(rsSurfaceRenderNode, nullptr);
+  RSSurfaceRenderNode &node =
+      static_cast<RSSurfaceRenderNode &>(*(rsSurfaceRenderNode.get()));
+  RSUniRenderUtil::GetMatrixOfBufferToRelRect(node);
 }
 
 /*
@@ -351,12 +392,13 @@ HWTEST_F(RSUniRenderUtilTest, GetMatrixOfBufferToRelRect_001, Function | SmallTe
  * @tc.type: FUNC
  * @tc.require: #I9E60C
  */
-HWTEST_F(RSUniRenderUtilTest, GetMatrixOfBufferToRelRect_002, Function | SmallTest | Level2)
-{
-    auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    ASSERT_NE(rsSurfaceRenderNode, nullptr);
-    RSSurfaceRenderNode& node = static_cast<RSSurfaceRenderNode&>(*(rsSurfaceRenderNode.get()));
-    RSUniRenderUtil::GetMatrixOfBufferToRelRect(node);
+HWTEST_F(RSUniRenderUtilTest, GetMatrixOfBufferToRelRect_002,
+         Function | SmallTest | Level2) {
+  auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  ASSERT_NE(rsSurfaceRenderNode, nullptr);
+  RSSurfaceRenderNode &node =
+      static_cast<RSSurfaceRenderNode &>(*(rsSurfaceRenderNode.get()));
+  RSUniRenderUtil::GetMatrixOfBufferToRelRect(node);
 }
 
 /*
@@ -365,20 +407,21 @@ HWTEST_F(RSUniRenderUtilTest, GetMatrixOfBufferToRelRect_002, Function | SmallTe
  * @tc.type: FUNC
  * @tc.require:#IANH95
  */
-HWTEST_F(RSUniRenderUtilTest, CreateBufferDrawParam_002, Function | SmallTest | Level2)
-{
-    NodeId id = 0;
-    bool forceCPU = false;
-    RSDisplayNodeConfig config;
-    auto node = std::make_shared<RSDisplayRenderNode>(id, config);
-    auto displayDrawable =
-        static_cast<RSDisplayRenderNodeDrawable*>(RSDisplayRenderNodeDrawable::OnGenerate(node));
-    ASSERT_NE(displayDrawable, nullptr);
-    auto surfaceHandler = displayDrawable->GetRSSurfaceHandlerOnDraw();
-    ASSERT_NE(surfaceHandler, nullptr);
-    surfaceHandler->buffer_.buffer = OHOS::SurfaceBuffer::Create();
-    node->renderDrawable_ = std::shared_ptr<RSDisplayRenderNodeDrawable>(displayDrawable);
-    EXPECT_TRUE(RSUniRenderUtil::CreateBufferDrawParam(*node, forceCPU).buffer);
+HWTEST_F(RSUniRenderUtilTest, CreateBufferDrawParam_002,
+         Function | SmallTest | Level2) {
+  NodeId id = 0;
+  bool forceCPU = false;
+  RSDisplayNodeConfig config;
+  auto node = std::make_shared<RSDisplayRenderNode>(id, config);
+  auto displayDrawable = static_cast<RSDisplayRenderNodeDrawable *>(
+      RSDisplayRenderNodeDrawable::OnGenerate(node));
+  ASSERT_NE(displayDrawable, nullptr);
+  auto surfaceHandler = displayDrawable->GetRSSurfaceHandlerOnDraw();
+  ASSERT_NE(surfaceHandler, nullptr);
+  surfaceHandler->buffer_.buffer = OHOS::SurfaceBuffer::Create();
+  node->renderDrawable_ =
+      std::shared_ptr<RSDisplayRenderNodeDrawable>(displayDrawable);
+  EXPECT_TRUE(RSUniRenderUtil::CreateBufferDrawParam(*node, forceCPU).buffer);
 }
 
 /*
@@ -387,11 +430,11 @@ HWTEST_F(RSUniRenderUtilTest, CreateBufferDrawParam_002, Function | SmallTest | 
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSUniRenderUtilTest, CreateLayerBufferDrawParam_001, Function | SmallTest | Level2)
-{
-    bool forceCPU = false;
-    LayerInfoPtr layer = HdiLayerInfo::CreateHdiLayerInfo();
-    RSUniRenderUtil::CreateLayerBufferDrawParam(layer, forceCPU);
+HWTEST_F(RSUniRenderUtilTest, CreateLayerBufferDrawParam_001,
+         Function | SmallTest | Level2) {
+  bool forceCPU = false;
+  LayerInfoPtr layer = HdiLayerInfo::CreateHdiLayerInfo();
+  RSUniRenderUtil::CreateLayerBufferDrawParam(layer, forceCPU);
 }
 
 /*
@@ -400,15 +443,16 @@ HWTEST_F(RSUniRenderUtilTest, CreateLayerBufferDrawParam_001, Function | SmallTe
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSUniRenderUtilTest, CreateLayerBufferDrawParam_002, Function | SmallTest | Level2)
-{
-    bool forceCPU = false;
-    auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    ASSERT_NE(surfaceNode, nullptr);
-    auto buffer = surfaceNode->GetRSSurfaceHandler()->GetBuffer();
-    LayerInfoPtr layer = HdiLayerInfo::CreateHdiLayerInfo();
-    layer->SetBuffer(buffer, surfaceNode->GetRSSurfaceHandler()->GetAcquireFence());
-    RSUniRenderUtil::CreateLayerBufferDrawParam(layer, forceCPU);
+HWTEST_F(RSUniRenderUtilTest, CreateLayerBufferDrawParam_002,
+         Function | SmallTest | Level2) {
+  bool forceCPU = false;
+  auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  ASSERT_NE(surfaceNode, nullptr);
+  auto buffer = surfaceNode->GetRSSurfaceHandler()->GetBuffer();
+  LayerInfoPtr layer = HdiLayerInfo::CreateHdiLayerInfo();
+  layer->SetBuffer(buffer,
+                   surfaceNode->GetRSSurfaceHandler()->GetAcquireFence());
+  RSUniRenderUtil::CreateLayerBufferDrawParam(layer, forceCPU);
 }
 
 /*
@@ -417,15 +461,17 @@ HWTEST_F(RSUniRenderUtilTest, CreateLayerBufferDrawParam_002, Function | SmallTe
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSUniRenderUtilTest, AlignedDirtyRegion_001, Function | SmallTest | Level2)
-{
-    Occlusion::Region dirtyRegion;
-    int32_t alignedBits = 0;
-    Occlusion::Region alignedRegion = RSUniRenderUtil::AlignedDirtyRegion(dirtyRegion, alignedBits);
-    ASSERT_EQ(dirtyRegion.GetSize(), alignedRegion.GetSize());
-    for (size_t i = 0; i < dirtyRegion.GetSize(); i++) {
-        ASSERT_TRUE(dirtyRegion.GetRegionRects()[i] == alignedRegion.GetRegionRects()[i]);
-    }
+HWTEST_F(RSUniRenderUtilTest, AlignedDirtyRegion_001,
+         Function | SmallTest | Level2) {
+  Occlusion::Region dirtyRegion;
+  int32_t alignedBits = 0;
+  Occlusion::Region alignedRegion =
+      RSUniRenderUtil::AlignedDirtyRegion(dirtyRegion, alignedBits);
+  ASSERT_EQ(dirtyRegion.GetSize(), alignedRegion.GetSize());
+  for (size_t i = 0; i < dirtyRegion.GetSize(); i++) {
+    ASSERT_TRUE(dirtyRegion.GetRegionRects()[i] ==
+                alignedRegion.GetRegionRects()[i]);
+  }
 }
 
 /*
@@ -434,15 +480,17 @@ HWTEST_F(RSUniRenderUtilTest, AlignedDirtyRegion_001, Function | SmallTest | Lev
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSUniRenderUtilTest, AlignedDirtyRegion_002, Function | SmallTest | Level2)
-{
-    Occlusion::Region dirtyRegion;
-    int32_t alignedBits = 2;
-    Occlusion::Region alignedRegion = RSUniRenderUtil::AlignedDirtyRegion(dirtyRegion, alignedBits);
-    ASSERT_EQ(dirtyRegion.GetSize(), alignedRegion.GetSize());
-    for (size_t i = 0; i < dirtyRegion.GetSize(); i++) {
-        ASSERT_TRUE(dirtyRegion.GetRegionRects()[i] != alignedRegion.GetRegionRects()[i]);
-    }
+HWTEST_F(RSUniRenderUtilTest, AlignedDirtyRegion_002,
+         Function | SmallTest | Level2) {
+  Occlusion::Region dirtyRegion;
+  int32_t alignedBits = 2;
+  Occlusion::Region alignedRegion =
+      RSUniRenderUtil::AlignedDirtyRegion(dirtyRegion, alignedBits);
+  ASSERT_EQ(dirtyRegion.GetSize(), alignedRegion.GetSize());
+  for (size_t i = 0; i < dirtyRegion.GetSize(); i++) {
+    ASSERT_TRUE(dirtyRegion.GetRegionRects()[i] !=
+                alignedRegion.GetRegionRects()[i]);
+  }
 }
 
 /*
@@ -451,13 +499,13 @@ HWTEST_F(RSUniRenderUtilTest, AlignedDirtyRegion_002, Function | SmallTest | Lev
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSUniRenderUtilTest, GetRotationFromMatrix, Function | SmallTest | Level2)
-{
-    int angle;
-    Drawing::Matrix matrix = Drawing::Matrix();
-    matrix.SetMatrix(1, 0, 0, 0, 1, 0, 0, 0, 1);
-    angle = RSUniRenderUtil::GetRotationFromMatrix(matrix);
-    ASSERT_EQ(angle, 0);
+HWTEST_F(RSUniRenderUtilTest, GetRotationFromMatrix,
+         Function | SmallTest | Level2) {
+  int angle;
+  Drawing::Matrix matrix = Drawing::Matrix();
+  matrix.SetMatrix(1, 0, 0, 0, 1, 0, 0, 0, 1);
+  angle = RSUniRenderUtil::GetRotationFromMatrix(matrix);
+  ASSERT_EQ(angle, 0);
 }
 
 /*
@@ -466,13 +514,13 @@ HWTEST_F(RSUniRenderUtilTest, GetRotationFromMatrix, Function | SmallTest | Leve
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSUniRenderUtilTest, GetRotationDegreeFromMatrix, Function | SmallTest | Level2)
-{
-    int angle;
-    Drawing::Matrix matrix = Drawing::Matrix();
-    matrix.SetMatrix(1, 0, 0, 0, 1, 0, 0, 0, 1);
-    angle = RSUniRenderUtil::GetRotationDegreeFromMatrix(matrix);
-    ASSERT_EQ(angle, 0);
+HWTEST_F(RSUniRenderUtilTest, GetRotationDegreeFromMatrix,
+         Function | SmallTest | Level2) {
+  int angle;
+  Drawing::Matrix matrix = Drawing::Matrix();
+  matrix.SetMatrix(1, 0, 0, 0, 1, 0, 0, 0, 1);
+  angle = RSUniRenderUtil::GetRotationDegreeFromMatrix(matrix);
+  ASSERT_EQ(angle, 0);
 }
 
 /*
@@ -481,13 +529,12 @@ HWTEST_F(RSUniRenderUtilTest, GetRotationDegreeFromMatrix, Function | SmallTest 
  * @tc.type: FUNC
  * @tc.require: #IANH95
  */
-HWTEST_F(RSUniRenderUtilTest, Is3DRotation_001, Function | SmallTest | Level2)
-{
-    bool is3DRotation;
-    Drawing::Matrix matrix = Drawing::Matrix();
-    matrix.SetMatrix(1, 0, 0, 0, 1, 0, 0, 0, 1);
-    is3DRotation = RSUniRenderUtil::Is3DRotation(matrix);
-    ASSERT_FALSE(is3DRotation);
+HWTEST_F(RSUniRenderUtilTest, Is3DRotation_001, Function | SmallTest | Level2) {
+  bool is3DRotation;
+  Drawing::Matrix matrix = Drawing::Matrix();
+  matrix.SetMatrix(1, 0, 0, 0, 1, 0, 0, 0, 1);
+  is3DRotation = RSUniRenderUtil::Is3DRotation(matrix);
+  ASSERT_FALSE(is3DRotation);
 }
 
 /*
@@ -496,13 +543,12 @@ HWTEST_F(RSUniRenderUtilTest, Is3DRotation_001, Function | SmallTest | Level2)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSUniRenderUtilTest, Is3DRotation_002, Function | SmallTest | Level2)
-{
-    bool is3DRotation;
-    Drawing::Matrix matrix = Drawing::Matrix();
-    matrix.SetMatrix(-1, 0, 0, 0, -1, 0, 0, 0, 1);
-    is3DRotation = RSUniRenderUtil::Is3DRotation(matrix);
-    ASSERT_FALSE(is3DRotation);
+HWTEST_F(RSUniRenderUtilTest, Is3DRotation_002, Function | SmallTest | Level2) {
+  bool is3DRotation;
+  Drawing::Matrix matrix = Drawing::Matrix();
+  matrix.SetMatrix(-1, 0, 0, 0, -1, 0, 0, 0, 1);
+  is3DRotation = RSUniRenderUtil::Is3DRotation(matrix);
+  ASSERT_FALSE(is3DRotation);
 }
 
 /*
@@ -511,15 +557,15 @@ HWTEST_F(RSUniRenderUtilTest, Is3DRotation_002, Function | SmallTest | Level2)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSUniRenderUtilTest, AssignWindowNodes, Function | SmallTest | Level2)
-{
-    std::list<std::shared_ptr<RSSurfaceRenderNode>> mainThreadNodes;
-    std::list<std::shared_ptr<RSSurfaceRenderNode>> subThreadNodes;
-    RSUniRenderUtil::AssignWindowNodes(nullptr, mainThreadNodes, subThreadNodes);
-    NodeId id = 0;
-    RSDisplayNodeConfig config;
-    auto node = std::make_shared<RSDisplayRenderNode>(id, config);
-    RSUniRenderUtil::AssignWindowNodes(node, mainThreadNodes, subThreadNodes);
+HWTEST_F(RSUniRenderUtilTest, AssignWindowNodes,
+         Function | SmallTest | Level2) {
+  std::list<std::shared_ptr<RSSurfaceRenderNode>> mainThreadNodes;
+  std::list<std::shared_ptr<RSSurfaceRenderNode>> subThreadNodes;
+  RSUniRenderUtil::AssignWindowNodes(nullptr, mainThreadNodes, subThreadNodes);
+  NodeId id = 0;
+  RSDisplayNodeConfig config;
+  auto node = std::make_shared<RSDisplayRenderNode>(id, config);
+  RSUniRenderUtil::AssignWindowNodes(node, mainThreadNodes, subThreadNodes);
 }
 
 /*
@@ -528,15 +574,15 @@ HWTEST_F(RSUniRenderUtilTest, AssignWindowNodes, Function | SmallTest | Level2)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSUniRenderUtilTest, ClearSurfaceIfNeed, Function | SmallTest | Level2)
-{
-    RSRenderNodeMap map;
-    std::set<std::shared_ptr<RSBaseRenderNode>> oldChildren;
-    RSUniRenderUtil::ClearSurfaceIfNeed(map, nullptr, oldChildren);
-    NodeId id = 0;
-    RSDisplayNodeConfig config;
-    auto node = std::make_shared<RSDisplayRenderNode>(id, config);
-    RSUniRenderUtil::ClearSurfaceIfNeed(map, node, oldChildren);
+HWTEST_F(RSUniRenderUtilTest, ClearSurfaceIfNeed,
+         Function | SmallTest | Level2) {
+  RSRenderNodeMap map;
+  std::set<std::shared_ptr<RSBaseRenderNode>> oldChildren;
+  RSUniRenderUtil::ClearSurfaceIfNeed(map, nullptr, oldChildren);
+  NodeId id = 0;
+  RSDisplayNodeConfig config;
+  auto node = std::make_shared<RSDisplayRenderNode>(id, config);
+  RSUniRenderUtil::ClearSurfaceIfNeed(map, node, oldChildren);
 }
 
 /*
@@ -545,12 +591,13 @@ HWTEST_F(RSUniRenderUtilTest, ClearSurfaceIfNeed, Function | SmallTest | Level2)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSUniRenderUtilTest, ClearCacheSurface, Function | SmallTest | Level2)
-{
-    auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNode();
-    RSSurfaceRenderNode& node = static_cast<RSSurfaceRenderNode&>(*(rsSurfaceRenderNode.get()));
-    uint32_t threadIndex = 0;
-    RSUniRenderUtil::ClearCacheSurface(node, threadIndex);
+HWTEST_F(RSUniRenderUtilTest, ClearCacheSurface,
+         Function | SmallTest | Level2) {
+  auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNode();
+  RSSurfaceRenderNode &node =
+      static_cast<RSSurfaceRenderNode &>(*(rsSurfaceRenderNode.get()));
+  uint32_t threadIndex = 0;
+  RSUniRenderUtil::ClearCacheSurface(node, threadIndex);
 }
 
 /*
@@ -559,21 +606,23 @@ HWTEST_F(RSUniRenderUtilTest, ClearCacheSurface, Function | SmallTest | Level2)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSUniRenderUtilTest, ClearNodeCacheSurface, Function | SmallTest | Level2)
-{
-    uint32_t threadIndex = 1;
-    RSUniRenderUtil::ClearNodeCacheSurface(nullptr, nullptr, threadIndex, 0);
-    NodeId id = 0;
-    RSDisplayNodeConfig config;
-    auto node = std::make_shared<RSDisplayRenderNode>(id, config);
-    threadIndex = UNI_MAIN_THREAD_INDEX;
-    auto cacheSurface = node->GetCacheSurface(threadIndex, false);
-    auto completedSurface= node->GetCompletedCacheSurface(0, true);
-    RSUniRenderUtil::ClearNodeCacheSurface(std::move(cacheSurface), std::move(completedSurface), threadIndex, 0);
-    threadIndex = 1;
-    auto cacheSurface1 = node->GetCacheSurface(threadIndex, false);
-    auto completedSurface1= node->GetCompletedCacheSurface(0, true);
-    RSUniRenderUtil::ClearNodeCacheSurface(std::move(cacheSurface1), std::move(completedSurface1), threadIndex, 0);
+HWTEST_F(RSUniRenderUtilTest, ClearNodeCacheSurface,
+         Function | SmallTest | Level2) {
+  uint32_t threadIndex = 1;
+  RSUniRenderUtil::ClearNodeCacheSurface(nullptr, nullptr, threadIndex, 0);
+  NodeId id = 0;
+  RSDisplayNodeConfig config;
+  auto node = std::make_shared<RSDisplayRenderNode>(id, config);
+  threadIndex = UNI_MAIN_THREAD_INDEX;
+  auto cacheSurface = node->GetCacheSurface(threadIndex, false);
+  auto completedSurface = node->GetCompletedCacheSurface(0, true);
+  RSUniRenderUtil::ClearNodeCacheSurface(
+      std::move(cacheSurface), std::move(completedSurface), threadIndex, 0);
+  threadIndex = 1;
+  auto cacheSurface1 = node->GetCacheSurface(threadIndex, false);
+  auto completedSurface1 = node->GetCompletedCacheSurface(0, true);
+  RSUniRenderUtil::ClearNodeCacheSurface(
+      std::move(cacheSurface1), std::move(completedSurface1), threadIndex, 0);
 }
 
 /*
@@ -582,13 +631,13 @@ HWTEST_F(RSUniRenderUtilTest, ClearNodeCacheSurface, Function | SmallTest | Leve
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSUniRenderUtilTest, HandleCaptureNode, Function | SmallTest | Level2)
-{
-    Drawing::Canvas drawingCanvas;
-    RSPaintFilterCanvas canvas(&drawingCanvas);
-    auto surfaceNode = RSTestUtil::CreateSurfaceNode();
-    ASSERT_NE(surfaceNode, nullptr);
-    RSUniRenderUtil::HandleCaptureNode(*surfaceNode, canvas);
+HWTEST_F(RSUniRenderUtilTest, HandleCaptureNode,
+         Function | SmallTest | Level2) {
+  Drawing::Canvas drawingCanvas;
+  RSPaintFilterCanvas canvas(&drawingCanvas);
+  auto surfaceNode = RSTestUtil::CreateSurfaceNode();
+  ASSERT_NE(surfaceNode, nullptr);
+  RSUniRenderUtil::HandleCaptureNode(*surfaceNode, canvas);
 }
 
 /*
@@ -597,14 +646,14 @@ HWTEST_F(RSUniRenderUtilTest, HandleCaptureNode, Function | SmallTest | Level2)
  * @tc.type: FUNC
  * @tc.require:issueI7KK3I
  */
-HWTEST_F(RSUniRenderUtilTest, AssignMainThreadNode, Function | SmallTest | Level2)
-{
-    std::list<std::shared_ptr<RSSurfaceRenderNode>> mainThreadNodes;
-    RSUniRenderUtil::AssignMainThreadNode(mainThreadNodes, nullptr);
-    ASSERT_EQ(0, mainThreadNodes.size());
-    auto node = RSTestUtil::CreateSurfaceNode();
-    RSUniRenderUtil::AssignMainThreadNode(mainThreadNodes, node);
-    ASSERT_EQ(1, mainThreadNodes.size());
+HWTEST_F(RSUniRenderUtilTest, AssignMainThreadNode,
+         Function | SmallTest | Level2) {
+  std::list<std::shared_ptr<RSSurfaceRenderNode>> mainThreadNodes;
+  RSUniRenderUtil::AssignMainThreadNode(mainThreadNodes, nullptr);
+  ASSERT_EQ(0, mainThreadNodes.size());
+  auto node = RSTestUtil::CreateSurfaceNode();
+  RSUniRenderUtil::AssignMainThreadNode(mainThreadNodes, node);
+  ASSERT_EQ(1, mainThreadNodes.size());
 }
 
 /*
@@ -613,14 +662,14 @@ HWTEST_F(RSUniRenderUtilTest, AssignMainThreadNode, Function | SmallTest | Level
  * @tc.type: FUNC
  * @tc.require:issueI7KK3I
  */
-HWTEST_F(RSUniRenderUtilTest, AssignSubThreadNode, Function | SmallTest | Level2)
-{
-    std::list<std::shared_ptr<RSSurfaceRenderNode>> subThreadNodes;
-    RSUniRenderUtil::AssignSubThreadNode(subThreadNodes, nullptr);
-    ASSERT_EQ(0, subThreadNodes.size());
-    auto node = RSTestUtil::CreateSurfaceNode();
-    RSUniRenderUtil::AssignSubThreadNode(subThreadNodes, node);
-    ASSERT_EQ(1, subThreadNodes.size());
+HWTEST_F(RSUniRenderUtilTest, AssignSubThreadNode,
+         Function | SmallTest | Level2) {
+  std::list<std::shared_ptr<RSSurfaceRenderNode>> subThreadNodes;
+  RSUniRenderUtil::AssignSubThreadNode(subThreadNodes, nullptr);
+  ASSERT_EQ(0, subThreadNodes.size());
+  auto node = RSTestUtil::CreateSurfaceNode();
+  RSUniRenderUtil::AssignSubThreadNode(subThreadNodes, node);
+  ASSERT_EQ(1, subThreadNodes.size());
 }
 
 /*
@@ -629,97 +678,110 @@ HWTEST_F(RSUniRenderUtilTest, AssignSubThreadNode, Function | SmallTest | Level2
  * @tc.type: FUNC
  * @tc.require: issueI904G4
  */
-HWTEST_F(RSUniRenderUtilTest, IsNodeAssignSubThread001, Function | SmallTest | Level2)
-{
-    NodeId id = 0;
-    RSDisplayNodeConfig config;
-    auto displayNode = std::make_shared<RSDisplayRenderNode>(id, config);
-    auto surfaceNode = RSTestUtil::CreateSurfaceNode();
-    ASSERT_NE(displayNode, nullptr);
-    ASSERT_NE(surfaceNode, nullptr);
-    displayNode->AddChild(surfaceNode);
+HWTEST_F(RSUniRenderUtilTest, IsNodeAssignSubThread001,
+         Function | SmallTest | Level2) {
+  NodeId id = 0;
+  RSDisplayNodeConfig config;
+  auto displayNode = std::make_shared<RSDisplayRenderNode>(id, config);
+  auto surfaceNode = RSTestUtil::CreateSurfaceNode();
+  ASSERT_NE(displayNode, nullptr);
+  ASSERT_NE(surfaceNode, nullptr);
+  displayNode->AddChild(surfaceNode);
 
-    auto mainThread = RSMainThread::Instance();
-    if (mainThread->GetDeviceType() == DeviceType::PC) {
-        ASSERT_EQ(RSUniRenderUtil::IsNodeAssignSubThread(surfaceNode, displayNode->IsRotationChanged()),
-            surfaceNode->QuerySubAssignable(displayNode->IsRotationChanged()));
-    }
+  auto mainThread = RSMainThread::Instance();
+  if (mainThread->GetDeviceType() == DeviceType::PC) {
+    ASSERT_EQ(
+        RSUniRenderUtil::IsNodeAssignSubThread(
+            surfaceNode, displayNode->IsRotationChanged()),
+        surfaceNode->QuerySubAssignable(displayNode->IsRotationChanged()));
+  }
 }
 
 /*
  * @tc.name: IsNodeAssignSubThread002
- * @tc.desc: test IsNodeAssignSubThread for focus node which has shared transition
+ * @tc.desc: test IsNodeAssignSubThread for focus node which has shared
+ * transition
  * @tc.type: FUNC
  * @tc.require: issueI904G4
  */
-HWTEST_F(RSUniRenderUtilTest, IsNodeAssignSubThread002, Function | SmallTest | Level2)
-{
-    NodeId id = 0;
-    RSDisplayNodeConfig config;
-    auto displayNode = std::make_shared<RSDisplayRenderNode>(id, config);
-    auto surfaceNode = RSTestUtil::CreateSurfaceNode();
-    ASSERT_NE(displayNode, nullptr);
-    ASSERT_NE(surfaceNode, nullptr);
-    displayNode->AddChild(surfaceNode);
-    surfaceNode->SetHasSharedTransitionNode(true);
-    
-    auto mainThread = RSMainThread::Instance();
-    std::string str = "";
-    mainThread->SetFocusAppInfo(-1, -1, str, str, surfaceNode->GetId());
-    if (mainThread->GetDeviceType() == DeviceType::PC) {
-        ASSERT_FALSE(RSUniRenderUtil::IsNodeAssignSubThread(surfaceNode, displayNode->IsRotationChanged()));
-    }
+HWTEST_F(RSUniRenderUtilTest, IsNodeAssignSubThread002,
+         Function | SmallTest | Level2) {
+  NodeId id = 0;
+  RSDisplayNodeConfig config;
+  auto displayNode = std::make_shared<RSDisplayRenderNode>(id, config);
+  auto surfaceNode = RSTestUtil::CreateSurfaceNode();
+  ASSERT_NE(displayNode, nullptr);
+  ASSERT_NE(surfaceNode, nullptr);
+  displayNode->AddChild(surfaceNode);
+  surfaceNode->SetHasSharedTransitionNode(true);
+
+  auto mainThread = RSMainThread::Instance();
+  std::string str = "";
+  mainThread->SetFocusAppInfo(-1, -1, str, str, surfaceNode->GetId());
+  if (mainThread->GetDeviceType() == DeviceType::PC) {
+    ASSERT_FALSE(RSUniRenderUtil::IsNodeAssignSubThread(
+        surfaceNode, displayNode->IsRotationChanged()));
+  }
 }
 
 /*
  * @tc.name: IsNodeAssignSubThread003
- * @tc.desc: test IsNodeAssignSubThread for focus node which don't have shared transition
+ * @tc.desc: test IsNodeAssignSubThread for focus node which don't have shared
+ * transition
  * @tc.type: FUNC
  * @tc.require: issueI904G4
  */
-HWTEST_F(RSUniRenderUtilTest, IsNodeAssignSubThread003, Function | SmallTest | Level2)
-{
-    NodeId id = 0;
-    RSDisplayNodeConfig config;
-    auto displayNode = std::make_shared<RSDisplayRenderNode>(id, config);
-    auto surfaceNode = RSTestUtil::CreateSurfaceNode();
-    ASSERT_NE(displayNode, nullptr);
-    ASSERT_NE(surfaceNode, nullptr);
-    displayNode->AddChild(surfaceNode);
-    surfaceNode->SetHasSharedTransitionNode(false);
-    
-    auto mainThread = RSMainThread::Instance();
-    std::string str = "";
-    mainThread->SetFocusAppInfo(-1, -1, str, str, surfaceNode->GetId());
-    if (mainThread->GetDeviceType() == DeviceType::PC) {
-        ASSERT_EQ(RSUniRenderUtil::IsNodeAssignSubThread(surfaceNode, displayNode->IsRotationChanged()),
-            surfaceNode->QuerySubAssignable(displayNode->IsRotationChanged()));
-    }
+HWTEST_F(RSUniRenderUtilTest, IsNodeAssignSubThread003,
+         Function | SmallTest | Level2) {
+  NodeId id = 0;
+  RSDisplayNodeConfig config;
+  auto displayNode = std::make_shared<RSDisplayRenderNode>(id, config);
+  auto surfaceNode = RSTestUtil::CreateSurfaceNode();
+  ASSERT_NE(displayNode, nullptr);
+  ASSERT_NE(surfaceNode, nullptr);
+  displayNode->AddChild(surfaceNode);
+  surfaceNode->SetHasSharedTransitionNode(false);
+
+  auto mainThread = RSMainThread::Instance();
+  std::string str = "";
+  mainThread->SetFocusAppInfo(-1, -1, str, str, surfaceNode->GetId());
+  if (mainThread->GetDeviceType() == DeviceType::PC) {
+    ASSERT_EQ(
+        RSUniRenderUtil::IsNodeAssignSubThread(
+            surfaceNode, displayNode->IsRotationChanged()),
+        surfaceNode->QuerySubAssignable(displayNode->IsRotationChanged()));
+  }
 }
 
 /*
  * @tc.name: IsNodeAssignSubThread004
- * @tc.desc: test IsNodeAssignSubThread for self drawing node & self drawing window node
+ * @tc.desc: test IsNodeAssignSubThread for self drawing node & self drawing
+ * window node
  * @tc.type: FUNC
  * @tc.require: issueI98VTC
  */
-HWTEST_F(RSUniRenderUtilTest, IsNodeAssignSubThread004, Function | SmallTest | Level2)
-{
-    NodeId id = 0;
-    RSDisplayNodeConfig config;
-    auto displayNode = std::make_shared<RSDisplayRenderNode>(id, config);
-    auto selfDrawingNode = RSTestUtil::CreateSurfaceNode();
-    auto selfDrawingWindowNode = RSTestUtil::CreateSurfaceNode();
-    ASSERT_NE(displayNode, nullptr);
-    ASSERT_NE(selfDrawingNode, nullptr);
-    ASSERT_NE(selfDrawingWindowNode, nullptr);
-    displayNode->AddChild(selfDrawingNode);
-    displayNode->AddChild(selfDrawingWindowNode);
-    selfDrawingNode->SetSurfaceNodeType(RSSurfaceNodeType::SELF_DRAWING_NODE);
-    selfDrawingWindowNode->SetSurfaceNodeType(RSSurfaceNodeType::SELF_DRAWING_WINDOW_NODE);
-    
-    ASSERT_EQ(RSUniRenderUtil::IsNodeAssignSubThread(selfDrawingNode, displayNode->IsRotationChanged()), false);
-    ASSERT_EQ(RSUniRenderUtil::IsNodeAssignSubThread(selfDrawingWindowNode, displayNode->IsRotationChanged()), false);
+HWTEST_F(RSUniRenderUtilTest, IsNodeAssignSubThread004,
+         Function | SmallTest | Level2) {
+  NodeId id = 0;
+  RSDisplayNodeConfig config;
+  auto displayNode = std::make_shared<RSDisplayRenderNode>(id, config);
+  auto selfDrawingNode = RSTestUtil::CreateSurfaceNode();
+  auto selfDrawingWindowNode = RSTestUtil::CreateSurfaceNode();
+  ASSERT_NE(displayNode, nullptr);
+  ASSERT_NE(selfDrawingNode, nullptr);
+  ASSERT_NE(selfDrawingWindowNode, nullptr);
+  displayNode->AddChild(selfDrawingNode);
+  displayNode->AddChild(selfDrawingWindowNode);
+  selfDrawingNode->SetSurfaceNodeType(RSSurfaceNodeType::SELF_DRAWING_NODE);
+  selfDrawingWindowNode->SetSurfaceNodeType(
+      RSSurfaceNodeType::SELF_DRAWING_WINDOW_NODE);
+
+  ASSERT_EQ(RSUniRenderUtil::IsNodeAssignSubThread(
+                selfDrawingNode, displayNode->IsRotationChanged()),
+            false);
+  ASSERT_EQ(RSUniRenderUtil::IsNodeAssignSubThread(
+                selfDrawingWindowNode, displayNode->IsRotationChanged()),
+            false);
 }
 
 /*
@@ -728,18 +790,20 @@ HWTEST_F(RSUniRenderUtilTest, IsNodeAssignSubThread004, Function | SmallTest | L
  * @tc.type: FUNC
  * @tc.require: issueI98VTC
  */
-HWTEST_F(RSUniRenderUtilTest, IsNodeAssignSubThread005, Function | SmallTest | Level2)
-{
-    NodeId id = 0;
-    RSDisplayNodeConfig config;
-    auto displayNode = std::make_shared<RSDisplayRenderNode>(id, config);
-    auto surfaceNode = RSTestUtil::CreateSurfaceNode();
-    ASSERT_NE(displayNode, nullptr);
-    ASSERT_NE(surfaceNode, nullptr);
-    displayNode->AddChild(surfaceNode);
-    surfaceNode->SetCacheSurfaceProcessedStatus(CacheProcessStatus::WAITING);
-    
-    ASSERT_EQ(RSUniRenderUtil::IsNodeAssignSubThread(surfaceNode, displayNode->IsRotationChanged()), false);
+HWTEST_F(RSUniRenderUtilTest, IsNodeAssignSubThread005,
+         Function | SmallTest | Level2) {
+  NodeId id = 0;
+  RSDisplayNodeConfig config;
+  auto displayNode = std::make_shared<RSDisplayRenderNode>(id, config);
+  auto surfaceNode = RSTestUtil::CreateSurfaceNode();
+  ASSERT_NE(displayNode, nullptr);
+  ASSERT_NE(surfaceNode, nullptr);
+  displayNode->AddChild(surfaceNode);
+  surfaceNode->SetCacheSurfaceProcessedStatus(CacheProcessStatus::WAITING);
+
+  ASSERT_EQ(RSUniRenderUtil::IsNodeAssignSubThread(
+                surfaceNode, displayNode->IsRotationChanged()),
+            false);
 }
 
 /**
@@ -748,25 +812,28 @@ HWTEST_F(RSUniRenderUtilTest, IsNodeAssignSubThread005, Function | SmallTest | L
  * @tc.type:FUNC
  * @tc.require:issuesI9KRF1
  */
-HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionTest, Function | SmallTest | Level2)
-{
-    std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr> allSurfaceDrawawble;
-    std::vector<NodeId> hasVisibleDirtyRegionSurfaceVec;
-    NodeId id = 1;
-    auto surfaceNode = std::make_shared<RSSurfaceRenderNode>(id);
-    auto drawable = RSSurfaceRenderNodeDrawable::OnGenerate(surfaceNode);
-    ASSERT_NE(drawable, nullptr);
-    drawable->renderParams_ = std::make_unique<RSSurfaceRenderParams>(id);
-    auto surfaceDrawable =
-        std::shared_ptr<RSSurfaceRenderNodeDrawable>(static_cast<RSSurfaceRenderNodeDrawable*>(drawable));
-    ASSERT_NE(surfaceDrawable, nullptr);
-    surfaceDrawable->syncDirtyManager_ = std::make_shared<RSDirtyRegionManager>();
+HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionTest,
+         Function | SmallTest | Level2) {
+  std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr>
+      allSurfaceDrawawble;
+  std::vector<NodeId> hasVisibleDirtyRegionSurfaceVec;
+  NodeId id = 1;
+  auto surfaceNode = std::make_shared<RSSurfaceRenderNode>(id);
+  auto drawable = RSSurfaceRenderNodeDrawable::OnGenerate(surfaceNode);
+  ASSERT_NE(drawable, nullptr);
+  drawable->renderParams_ = std::make_unique<RSSurfaceRenderParams>(id);
+  auto surfaceDrawable = std::shared_ptr<RSSurfaceRenderNodeDrawable>(
+      static_cast<RSSurfaceRenderNodeDrawable *>(drawable));
+  ASSERT_NE(surfaceDrawable, nullptr);
+  surfaceDrawable->syncDirtyManager_ = std::make_shared<RSDirtyRegionManager>();
 
-    allSurfaceDrawawble.emplace_back(nullptr);
-    allSurfaceDrawawble.emplace_back(surfaceDrawable);
-    RSUniRenderUtil::MergeVisibleDirtyRegion(allSurfaceDrawawble, hasVisibleDirtyRegionSurfaceVec, false);
-    RSUniRenderUtil::MergeVisibleDirtyRegion(allSurfaceDrawawble, hasVisibleDirtyRegionSurfaceVec, true);
-    EXPECT_TRUE(surfaceDrawable->renderParams_);
+  allSurfaceDrawawble.emplace_back(nullptr);
+  allSurfaceDrawawble.emplace_back(surfaceDrawable);
+  RSUniRenderUtil::MergeVisibleDirtyRegion(
+      allSurfaceDrawawble, hasVisibleDirtyRegionSurfaceVec, false);
+  RSUniRenderUtil::MergeVisibleDirtyRegion(
+      allSurfaceDrawawble, hasVisibleDirtyRegionSurfaceVec, true);
+  EXPECT_TRUE(surfaceDrawable->renderParams_);
 }
 
 /**
@@ -775,29 +842,32 @@ HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionTest, Function | SmallTest 
  * @tc.type:FUNC
  * @tc.require:issuesI9KRF1
  */
-HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionTest001, Function | SmallTest | Level2)
-{
-    std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr> allSurfaceNodeDrawables;
-    std::vector<NodeId> hasVisibleDirtyRegionSurfaceVec;
+HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionTest001,
+         Function | SmallTest | Level2) {
+  std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr>
+      allSurfaceNodeDrawables;
+  std::vector<NodeId> hasVisibleDirtyRegionSurfaceVec;
 
-    NodeId id = 1;
-    auto surfaceNode = std::make_shared<RSSurfaceRenderNode>(id);
-    auto drawable = RSSurfaceRenderNodeDrawable::OnGenerate(surfaceNode);
-    ASSERT_NE(drawable, nullptr);
-    auto param = std::make_unique<RSSurfaceRenderParams>(id);
-    ASSERT_NE(param, nullptr);
-    param->SetWindowInfo(false, false, true);
-    drawable->renderParams_ = std::move(param);
+  NodeId id = 1;
+  auto surfaceNode = std::make_shared<RSSurfaceRenderNode>(id);
+  auto drawable = RSSurfaceRenderNodeDrawable::OnGenerate(surfaceNode);
+  ASSERT_NE(drawable, nullptr);
+  auto param = std::make_unique<RSSurfaceRenderParams>(id);
+  ASSERT_NE(param, nullptr);
+  param->SetWindowInfo(false, false, true);
+  drawable->renderParams_ = std::move(param);
 
-    auto surfaceDrawable =
-        std::shared_ptr<RSSurfaceRenderNodeDrawable>(static_cast<RSSurfaceRenderNodeDrawable*>(drawable));
-    ASSERT_NE(surfaceDrawable, nullptr);
-    surfaceDrawable->syncDirtyManager_ = std::make_shared<RSDirtyRegionManager>();
-    allSurfaceNodeDrawables.push_back(nullptr);
-    allSurfaceNodeDrawables.push_back(surfaceDrawable);
-    RSUniRenderUtil::MergeVisibleDirtyRegion(allSurfaceNodeDrawables, hasVisibleDirtyRegionSurfaceVec, false);
-    RSUniRenderUtil::MergeVisibleDirtyRegion(allSurfaceNodeDrawables, hasVisibleDirtyRegionSurfaceVec, true);
-    ASSERT_TRUE(drawable->renderParams_);
+  auto surfaceDrawable = std::shared_ptr<RSSurfaceRenderNodeDrawable>(
+      static_cast<RSSurfaceRenderNodeDrawable *>(drawable));
+  ASSERT_NE(surfaceDrawable, nullptr);
+  surfaceDrawable->syncDirtyManager_ = std::make_shared<RSDirtyRegionManager>();
+  allSurfaceNodeDrawables.push_back(nullptr);
+  allSurfaceNodeDrawables.push_back(surfaceDrawable);
+  RSUniRenderUtil::MergeVisibleDirtyRegion(
+      allSurfaceNodeDrawables, hasVisibleDirtyRegionSurfaceVec, false);
+  RSUniRenderUtil::MergeVisibleDirtyRegion(
+      allSurfaceNodeDrawables, hasVisibleDirtyRegionSurfaceVec, true);
+  ASSERT_TRUE(drawable->renderParams_);
 }
 
 /**
@@ -806,52 +876,59 @@ HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionTest001, Function | SmallTe
  * @tc.type:FUNC
  * @tc.require:issuesI9KRF1
  */
-HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionTest002, Function | SmallTest | Level2)
-{
-    std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr> allSurfaceNodeDrawables;
-    std::vector<NodeId> hasVisibleDirtyRegionSurfaceVec;
-    NodeId id = 1;
-    auto surfaceNode = std::make_shared<RSSurfaceRenderNode>(id);
-    auto drawable = RSSurfaceRenderNodeDrawable::OnGenerate(surfaceNode);
-    ASSERT_NE(drawable, nullptr);
-    auto surfaceDrawable =
-        std::shared_ptr<RSSurfaceRenderNodeDrawable>(static_cast<RSSurfaceRenderNodeDrawable*>(drawable));
-    ASSERT_NE(surfaceDrawable, nullptr);
-    surfaceDrawable->syncDirtyManager_ = std::make_shared<RSDirtyRegionManager>();
-    allSurfaceNodeDrawables.push_back(surfaceDrawable);
-    RSUniRenderUtil::MergeVisibleDirtyRegion(allSurfaceNodeDrawables, hasVisibleDirtyRegionSurfaceVec, false);
-    RSUniRenderUtil::MergeVisibleDirtyRegion(allSurfaceNodeDrawables, hasVisibleDirtyRegionSurfaceVec, true);
-    ASSERT_FALSE(drawable->renderParams_);
+HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionTest002,
+         Function | SmallTest | Level2) {
+  std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr>
+      allSurfaceNodeDrawables;
+  std::vector<NodeId> hasVisibleDirtyRegionSurfaceVec;
+  NodeId id = 1;
+  auto surfaceNode = std::make_shared<RSSurfaceRenderNode>(id);
+  auto drawable = RSSurfaceRenderNodeDrawable::OnGenerate(surfaceNode);
+  ASSERT_NE(drawable, nullptr);
+  auto surfaceDrawable = std::shared_ptr<RSSurfaceRenderNodeDrawable>(
+      static_cast<RSSurfaceRenderNodeDrawable *>(drawable));
+  ASSERT_NE(surfaceDrawable, nullptr);
+  surfaceDrawable->syncDirtyManager_ = std::make_shared<RSDirtyRegionManager>();
+  allSurfaceNodeDrawables.push_back(surfaceDrawable);
+  RSUniRenderUtil::MergeVisibleDirtyRegion(
+      allSurfaceNodeDrawables, hasVisibleDirtyRegionSurfaceVec, false);
+  RSUniRenderUtil::MergeVisibleDirtyRegion(
+      allSurfaceNodeDrawables, hasVisibleDirtyRegionSurfaceVec, true);
+  ASSERT_FALSE(drawable->renderParams_);
 }
 
 /**
  * @tc.name: MergeVisibleDirtyRegionTest003
- * @tc.desc: Verify function MergeVisibleDirtyRegion while node is not App Window
+ * @tc.desc: Verify function MergeVisibleDirtyRegion while node is not App
+ * Window
  * @tc.type:FUNC
  * @tc.require:issuesI9KRF1
  */
-HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionTest003, Function | SmallTest | Level2)
-{
-    std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr> allSurfaceNodeDrawables;
-    std::vector<NodeId> hasVisibleDirtyRegionSurfaceVec;
-    NodeId id = 1;
-    auto surfaceNode = std::make_shared<RSSurfaceRenderNode>(id);
-    auto drawable = RSSurfaceRenderNodeDrawable::OnGenerate(surfaceNode);
-    ASSERT_NE(drawable, nullptr);
-    auto param = std::make_unique<RSSurfaceRenderParams>(id);
-    ASSERT_NE(param, nullptr);
-    param->SetWindowInfo(false, false, false);
-    drawable->renderParams_ = std::move(param);
+HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionTest003,
+         Function | SmallTest | Level2) {
+  std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr>
+      allSurfaceNodeDrawables;
+  std::vector<NodeId> hasVisibleDirtyRegionSurfaceVec;
+  NodeId id = 1;
+  auto surfaceNode = std::make_shared<RSSurfaceRenderNode>(id);
+  auto drawable = RSSurfaceRenderNodeDrawable::OnGenerate(surfaceNode);
+  ASSERT_NE(drawable, nullptr);
+  auto param = std::make_unique<RSSurfaceRenderParams>(id);
+  ASSERT_NE(param, nullptr);
+  param->SetWindowInfo(false, false, false);
+  drawable->renderParams_ = std::move(param);
 
-    auto surfaceDrawable =
-        std::shared_ptr<RSSurfaceRenderNodeDrawable>(static_cast<RSSurfaceRenderNodeDrawable*>(drawable));
-    ASSERT_NE(surfaceDrawable, nullptr);
-    surfaceDrawable->syncDirtyManager_ = std::make_shared<RSDirtyRegionManager>();
-    allSurfaceNodeDrawables.push_back(surfaceDrawable);
+  auto surfaceDrawable = std::shared_ptr<RSSurfaceRenderNodeDrawable>(
+      static_cast<RSSurfaceRenderNodeDrawable *>(drawable));
+  ASSERT_NE(surfaceDrawable, nullptr);
+  surfaceDrawable->syncDirtyManager_ = std::make_shared<RSDirtyRegionManager>();
+  allSurfaceNodeDrawables.push_back(surfaceDrawable);
 
-    RSUniRenderUtil::MergeVisibleDirtyRegion(allSurfaceNodeDrawables, hasVisibleDirtyRegionSurfaceVec, false);
-    RSUniRenderUtil::MergeVisibleDirtyRegion(allSurfaceNodeDrawables, hasVisibleDirtyRegionSurfaceVec, true);
-    ASSERT_TRUE(drawable->renderParams_);
+  RSUniRenderUtil::MergeVisibleDirtyRegion(
+      allSurfaceNodeDrawables, hasVisibleDirtyRegionSurfaceVec, false);
+  RSUniRenderUtil::MergeVisibleDirtyRegion(
+      allSurfaceNodeDrawables, hasVisibleDirtyRegionSurfaceVec, true);
+  ASSERT_TRUE(drawable->renderParams_);
 }
 
 /**
@@ -860,11 +937,12 @@ HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionTest003, Function | SmallTe
  * @tc.type:FUNC
  * @tc.require:issuesI9KRF1
  */
-HWTEST_F(RSUniRenderUtilTest, ScreenIntersectDirtyRectsTest, Function | SmallTest | Level2)
-{
-    Occlusion::Region region;
-    ScreenInfo screenInfo;
-    EXPECT_TRUE(RSUniRenderUtil::ScreenIntersectDirtyRects(region, screenInfo).empty());
+HWTEST_F(RSUniRenderUtilTest, ScreenIntersectDirtyRectsTest,
+         Function | SmallTest | Level2) {
+  Occlusion::Region region;
+  ScreenInfo screenInfo;
+  EXPECT_TRUE(
+      RSUniRenderUtil::ScreenIntersectDirtyRects(region, screenInfo).empty());
 }
 
 /**
@@ -873,13 +951,14 @@ HWTEST_F(RSUniRenderUtilTest, ScreenIntersectDirtyRectsTest, Function | SmallTes
  * @tc.type:FUNC
  * @tc.require:issuesI9KRF1
  */
-HWTEST_F(RSUniRenderUtilTest, IsNeedClientsTest, Function | SmallTest | Level2)
-{
-    auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNode();
-    ASSERT_NE(rsSurfaceRenderNode, nullptr);
-    RSSurfaceRenderNode& node = static_cast<RSSurfaceRenderNode&>(*(rsSurfaceRenderNode.get()));
-    ComposeInfo info;
-    EXPECT_FALSE(RSUniRenderUtil::IsNeedClient(node, info));
+HWTEST_F(RSUniRenderUtilTest, IsNeedClientsTest,
+         Function | SmallTest | Level2) {
+  auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNode();
+  ASSERT_NE(rsSurfaceRenderNode, nullptr);
+  RSSurfaceRenderNode &node =
+      static_cast<RSSurfaceRenderNode &>(*(rsSurfaceRenderNode.get()));
+  ComposeInfo info;
+  EXPECT_FALSE(RSUniRenderUtil::IsNeedClient(node, info));
 }
 
 /*
@@ -888,21 +967,21 @@ HWTEST_F(RSUniRenderUtilTest, IsNeedClientsTest, Function | SmallTest | Level2)
  * @tc.type: FUNC
  * @tc.require: issuesI9KRF1
  */
-HWTEST_F(RSUniRenderUtilTest, DrawRectForDfxTest, Function | SmallTest | Level2)
-{
-    Drawing::Canvas canvas;
-    RSPaintFilterCanvas filterCanvas(&canvas);
-    RectI rect(1, 1, -1, -1);
-    Drawing::Color color;
-    float alpha = 1.f;
-    std::string extraInfo = "";
-    RSUniRenderUtil::DrawRectForDfx(filterCanvas, rect, color, alpha, extraInfo);
-    EXPECT_TRUE(rect.width_ <= 0);
+HWTEST_F(RSUniRenderUtilTest, DrawRectForDfxTest,
+         Function | SmallTest | Level2) {
+  Drawing::Canvas canvas;
+  RSPaintFilterCanvas filterCanvas(&canvas);
+  RectI rect(1, 1, -1, -1);
+  Drawing::Color color;
+  float alpha = 1.f;
+  std::string extraInfo = "";
+  RSUniRenderUtil::DrawRectForDfx(filterCanvas, rect, color, alpha, extraInfo);
+  EXPECT_TRUE(rect.width_ <= 0);
 
-    rect.width_ = 1;
-    rect.height_ = 1;
-    RSUniRenderUtil::DrawRectForDfx(filterCanvas, rect, color, alpha, extraInfo);
-    EXPECT_TRUE(rect.width_ >= 0);
+  rect.width_ = 1;
+  rect.height_ = 1;
+  RSUniRenderUtil::DrawRectForDfx(filterCanvas, rect, color, alpha, extraInfo);
+  EXPECT_TRUE(rect.width_ >= 0);
 }
 
 /*
@@ -911,26 +990,26 @@ HWTEST_F(RSUniRenderUtilTest, DrawRectForDfxTest, Function | SmallTest | Level2)
  * @tc.type: FUNC
  * @tc.require: issuesI9KRF1
  */
-HWTEST_F(RSUniRenderUtilTest, DealWithNodeGravityTest, Function | SmallTest | Level2)
-{
-    NodeId id = 0;
-    RSSurfaceRenderNode node(id);
-    ScreenInfo screenInfo;
-    node.GetRSSurfaceHandler()->buffer_.buffer = OHOS::SurfaceBuffer::Create();
-    node.renderContent_->renderProperties_.frameGravity_ = Gravity::RESIZE;
-    RSUniRenderUtil::DealWithNodeGravity(node, screenInfo);
-    node.renderContent_->renderProperties_.frameGravity_ = Gravity::TOP_LEFT;
-    RSUniRenderUtil::DealWithNodeGravity(node, screenInfo);
-    node.renderContent_->renderProperties_.frameGravity_ = Gravity::DEFAULT;
-    node.renderContent_->renderProperties_.boundsGeo_->SetHeight(-1.0f);
-    RSUniRenderUtil::DealWithNodeGravity(node, screenInfo);
-    node.renderContent_->renderProperties_.boundsGeo_->SetWidth(-1.0f);
-    RSUniRenderUtil::DealWithNodeGravity(node, screenInfo);
-    screenInfo.rotation = ScreenRotation::ROTATION_90;
-    RSUniRenderUtil::DealWithNodeGravity(node, screenInfo);
-    screenInfo.rotation = ScreenRotation::ROTATION_270;
-    RSUniRenderUtil::DealWithNodeGravity(node, screenInfo);
-    EXPECT_TRUE(screenInfo.width == 0);
+HWTEST_F(RSUniRenderUtilTest, DealWithNodeGravityTest,
+         Function | SmallTest | Level2) {
+  NodeId id = 0;
+  RSSurfaceRenderNode node(id);
+  ScreenInfo screenInfo;
+  node.GetRSSurfaceHandler()->buffer_.buffer = OHOS::SurfaceBuffer::Create();
+  node.renderContent_->renderProperties_.frameGravity_ = Gravity::RESIZE;
+  RSUniRenderUtil::DealWithNodeGravity(node, screenInfo);
+  node.renderContent_->renderProperties_.frameGravity_ = Gravity::TOP_LEFT;
+  RSUniRenderUtil::DealWithNodeGravity(node, screenInfo);
+  node.renderContent_->renderProperties_.frameGravity_ = Gravity::DEFAULT;
+  node.renderContent_->renderProperties_.boundsGeo_->SetHeight(-1.0f);
+  RSUniRenderUtil::DealWithNodeGravity(node, screenInfo);
+  node.renderContent_->renderProperties_.boundsGeo_->SetWidth(-1.0f);
+  RSUniRenderUtil::DealWithNodeGravity(node, screenInfo);
+  screenInfo.rotation = ScreenRotation::ROTATION_90;
+  RSUniRenderUtil::DealWithNodeGravity(node, screenInfo);
+  screenInfo.rotation = ScreenRotation::ROTATION_270;
+  RSUniRenderUtil::DealWithNodeGravity(node, screenInfo);
+  EXPECT_TRUE(screenInfo.width == 0);
 }
 
 /*
@@ -939,23 +1018,22 @@ HWTEST_F(RSUniRenderUtilTest, DealWithNodeGravityTest, Function | SmallTest | Le
  * @tc.type: FUNC
  * @tc.require: issuesI9KRF1
  */
-HWTEST_F(RSUniRenderUtilTest, LayerRotateTest, Function | SmallTest | Level2)
-{
-    NodeId id = 0;
-    RSSurfaceRenderNode node(id);
-    ScreenInfo screenInfo;
-    screenInfo.rotation = ScreenRotation::ROTATION_90;
-    RSUniRenderUtil::LayerRotate(node, screenInfo);
+HWTEST_F(RSUniRenderUtilTest, LayerRotateTest, Function | SmallTest | Level2) {
+  NodeId id = 0;
+  RSSurfaceRenderNode node(id);
+  ScreenInfo screenInfo;
+  screenInfo.rotation = ScreenRotation::ROTATION_90;
+  RSUniRenderUtil::LayerRotate(node, screenInfo);
 
-    screenInfo.rotation = ScreenRotation::ROTATION_180;
-    RSUniRenderUtil::LayerRotate(node, screenInfo);
+  screenInfo.rotation = ScreenRotation::ROTATION_180;
+  RSUniRenderUtil::LayerRotate(node, screenInfo);
 
-    screenInfo.rotation = ScreenRotation::ROTATION_270;
-    RSUniRenderUtil::LayerRotate(node, screenInfo);
+  screenInfo.rotation = ScreenRotation::ROTATION_270;
+  RSUniRenderUtil::LayerRotate(node, screenInfo);
 
-    screenInfo.rotation = ScreenRotation::ROTATION_0;
-    RSUniRenderUtil::LayerRotate(node, screenInfo);
-    EXPECT_EQ(screenInfo.width, 0);
+  screenInfo.rotation = ScreenRotation::ROTATION_0;
+  RSUniRenderUtil::LayerRotate(node, screenInfo);
+  EXPECT_EQ(screenInfo.width, 0);
 }
 
 /*
@@ -964,17 +1042,16 @@ HWTEST_F(RSUniRenderUtilTest, LayerRotateTest, Function | SmallTest | Level2)
  * @tc.type: FUNC
  * @tc.require: issuesI9KRF1
  */
-HWTEST_F(RSUniRenderUtilTest, LayerCropTest, Function | SmallTest | Level2)
-{
-    NodeId id = 0;
-    RSSurfaceRenderNode node(id);
-    ScreenInfo screenInfo;
-    RSUniRenderUtil::LayerCrop(node, screenInfo);
+HWTEST_F(RSUniRenderUtilTest, LayerCropTest, Function | SmallTest | Level2) {
+  NodeId id = 0;
+  RSSurfaceRenderNode node(id);
+  ScreenInfo screenInfo;
+  RSUniRenderUtil::LayerCrop(node, screenInfo);
 
-    auto dstRect = node.GetDstRect();
-    dstRect.left_ = 1;
-    RSUniRenderUtil::LayerCrop(node, screenInfo);
-    EXPECT_EQ(screenInfo.width, 0);
+  auto dstRect = node.GetDstRect();
+  dstRect.left_ = 1;
+  RSUniRenderUtil::LayerCrop(node, screenInfo);
+  EXPECT_EQ(screenInfo.width, 0);
 }
 
 /*
@@ -983,16 +1060,17 @@ HWTEST_F(RSUniRenderUtilTest, LayerCropTest, Function | SmallTest | Level2)
  * @tc.type: FUNC
  * @tc.require: issuesI9KRF1
  */
-HWTEST_F(RSUniRenderUtilTest, GetLayerTransformTest, Function | SmallTest | Level2)
-{
-    NodeId id = 0;
-    RSSurfaceRenderNode node(id);
-    ScreenInfo screenInfo;
-    GraphicTransformType type = RSUniRenderUtil::GetLayerTransform(node, screenInfo);
+HWTEST_F(RSUniRenderUtilTest, GetLayerTransformTest,
+         Function | SmallTest | Level2) {
+  NodeId id = 0;
+  RSSurfaceRenderNode node(id);
+  ScreenInfo screenInfo;
+  GraphicTransformType type =
+      RSUniRenderUtil::GetLayerTransform(node, screenInfo);
 
-    node.GetRSSurfaceHandler()->consumer_ = IConsumerSurface::Create();
-    type = RSUniRenderUtil::GetLayerTransform(node, screenInfo);
-    EXPECT_TRUE(type == GraphicTransformType::GRAPHIC_ROTATE_NONE);
+  node.GetRSSurfaceHandler()->consumer_ = IConsumerSurface::Create();
+  type = RSUniRenderUtil::GetLayerTransform(node, screenInfo);
+  EXPECT_TRUE(type == GraphicTransformType::GRAPHIC_ROTATE_NONE);
 }
 
 /*
@@ -1001,15 +1079,17 @@ HWTEST_F(RSUniRenderUtilTest, GetLayerTransformTest, Function | SmallTest | Leve
  * @tc.type: FUNC
  * @tc.require: issuesI9KRF1
  */
-HWTEST_F(RSUniRenderUtilTest, SrcRectRotateTransformTest, Function | SmallTest | Level2)
-{
-    NodeId id = 0;
-    RSSurfaceRenderNode node(id);
-    RSUniRenderUtil::SrcRectRotateTransform(node, GraphicTransformType::GRAPHIC_ROTATE_NONE);
+HWTEST_F(RSUniRenderUtilTest, SrcRectRotateTransformTest,
+         Function | SmallTest | Level2) {
+  NodeId id = 0;
+  RSSurfaceRenderNode node(id);
+  RSUniRenderUtil::SrcRectRotateTransform(
+      node, GraphicTransformType::GRAPHIC_ROTATE_NONE);
 
-    node.GetRSSurfaceHandler()->consumer_ = IConsumerSurface::Create();
-    RSUniRenderUtil::SrcRectRotateTransform(node, GraphicTransformType::GRAPHIC_ROTATE_NONE);
-    EXPECT_FALSE(node.GetRSSurfaceHandler()->GetBuffer());
+  node.GetRSSurfaceHandler()->consumer_ = IConsumerSurface::Create();
+  RSUniRenderUtil::SrcRectRotateTransform(
+      node, GraphicTransformType::GRAPHIC_ROTATE_NONE);
+  EXPECT_FALSE(node.GetRSSurfaceHandler()->GetBuffer());
 }
 
 /*
@@ -1018,17 +1098,17 @@ HWTEST_F(RSUniRenderUtilTest, SrcRectRotateTransformTest, Function | SmallTest |
  * @tc.type: FUNC
  * @tc.require: issuesI9KRF1
  */
-HWTEST_F(RSUniRenderUtilTest, HandleHardwareNodeTest, Function | SmallTest | Level2)
-{
-    NodeId id = 0;
-    auto node = std::make_shared<RSSurfaceRenderNode>(id);
-    RSUniRenderUtil::HandleHardwareNode(node);
-    node->hasHardwareNode_ = true;
-    RSUniRenderUtil::HandleHardwareNode(node);
-    node->children_.emplace_back(std::make_shared<RSRenderNode>(id));
-    node->nodeType_ = RSSurfaceNodeType::LEASH_WINDOW_NODE;
-    RSUniRenderUtil::HandleHardwareNode(node);
-    EXPECT_FALSE(node->GetRSSurfaceHandler()->GetBuffer());
+HWTEST_F(RSUniRenderUtilTest, HandleHardwareNodeTest,
+         Function | SmallTest | Level2) {
+  NodeId id = 0;
+  auto node = std::make_shared<RSSurfaceRenderNode>(id);
+  RSUniRenderUtil::HandleHardwareNode(node);
+  node->hasHardwareNode_ = true;
+  RSUniRenderUtil::HandleHardwareNode(node);
+  node->children_.emplace_back(std::make_shared<RSRenderNode>(id));
+  node->nodeType_ = RSSurfaceNodeType::LEASH_WINDOW_NODE;
+  RSUniRenderUtil::HandleHardwareNode(node);
+  EXPECT_FALSE(node->GetRSSurfaceHandler()->GetBuffer());
 }
 
 /*
@@ -1037,18 +1117,18 @@ HWTEST_F(RSUniRenderUtilTest, HandleHardwareNodeTest, Function | SmallTest | Lev
  * @tc.type: FUNC
  * @tc.require: issuesI9KRF1
  */
-HWTEST_F(RSUniRenderUtilTest, UpdateRealSrcRectTest, Function | SmallTest | Level2)
-{
-    NodeId id = 0;
-    RSSurfaceRenderNode node(id);
-    RectI absRect;
-    node.GetRSSurfaceHandler()->buffer_.buffer = OHOS::SurfaceBuffer::Create();
-    node.GetRSSurfaceHandler()->consumer_ = IConsumerSurface::Create();
-    RSUniRenderUtil::UpdateRealSrcRect(node, absRect);
+HWTEST_F(RSUniRenderUtilTest, UpdateRealSrcRectTest,
+         Function | SmallTest | Level2) {
+  NodeId id = 0;
+  RSSurfaceRenderNode node(id);
+  RectI absRect;
+  node.GetRSSurfaceHandler()->buffer_.buffer = OHOS::SurfaceBuffer::Create();
+  node.GetRSSurfaceHandler()->consumer_ = IConsumerSurface::Create();
+  RSUniRenderUtil::UpdateRealSrcRect(node, absRect);
 
-    absRect = RectI(1, 1, 1, 1);
-    RSUniRenderUtil::UpdateRealSrcRect(node, absRect);
-    EXPECT_TRUE(node.GetRSSurfaceHandler()->buffer_.buffer);
+  absRect = RectI(1, 1, 1, 1);
+  RSUniRenderUtil::UpdateRealSrcRect(node, absRect);
+  EXPECT_TRUE(node.GetRSSurfaceHandler()->buffer_.buffer);
 }
 
 /*
@@ -1057,15 +1137,15 @@ HWTEST_F(RSUniRenderUtilTest, UpdateRealSrcRectTest, Function | SmallTest | Leve
  * @tc.type: FUNC
  * @tc.require: issuesI9KRF1
  */
-HWTEST_F(RSUniRenderUtilTest, CheckForceHardwareAndUpdateDstRectTest, Function | SmallTest | Level2)
-{
-    NodeId id = 0;
-    RSSurfaceRenderNode node(id);
-    node.GetRSSurfaceHandler()->buffer_.buffer = OHOS::SurfaceBuffer::Create();
-    RSUniRenderUtil::CheckForceHardwareAndUpdateDstRect(node);
-    node.isFixRotationByUser_ = true;
-    RSUniRenderUtil::CheckForceHardwareAndUpdateDstRect(node);
-    EXPECT_TRUE(node.GetOriginalDstRect().IsEmpty());
+HWTEST_F(RSUniRenderUtilTest, CheckForceHardwareAndUpdateDstRectTest,
+         Function | SmallTest | Level2) {
+  NodeId id = 0;
+  RSSurfaceRenderNode node(id);
+  node.GetRSSurfaceHandler()->buffer_.buffer = OHOS::SurfaceBuffer::Create();
+  RSUniRenderUtil::CheckForceHardwareAndUpdateDstRect(node);
+  node.isFixRotationByUser_ = true;
+  RSUniRenderUtil::CheckForceHardwareAndUpdateDstRect(node);
+  EXPECT_TRUE(node.GetOriginalDstRect().IsEmpty());
 }
 
 /*
@@ -1074,41 +1154,43 @@ HWTEST_F(RSUniRenderUtilTest, CheckForceHardwareAndUpdateDstRectTest, Function |
  * @tc.type: FUNC
  * @tc.require: issuesI9KRF1
  */
-HWTEST_F(RSUniRenderUtilTest, SortSubThreadNodesTest, TestSize.Level1)
-{
-    RSUniRenderUtil rsUniRenderUtil;
-    std::list<std::shared_ptr<RSSurfaceRenderNode>> subThreadNodes;
-    std::shared_ptr<RSSurfaceRenderNode> nodeTest1 = std::make_shared<RSSurfaceRenderNode>(0);
-    EXPECT_TRUE(nodeTest1);
-    std::shared_ptr<RSSurfaceRenderNode> nodeTest2 = std::make_shared<RSSurfaceRenderNode>(0);
-    EXPECT_TRUE(nodeTest2);
-    std::shared_ptr<RSSurfaceRenderNode> nodeTest3 = std::make_shared<RSSurfaceRenderNode>(0);
-    EXPECT_TRUE(nodeTest3);
-    std::shared_ptr<RSSurfaceRenderNode> nodeTest4 = nullptr;
+HWTEST_F(RSUniRenderUtilTest, SortSubThreadNodesTest, TestSize.Level1) {
+  RSUniRenderUtil rsUniRenderUtil;
+  std::list<std::shared_ptr<RSSurfaceRenderNode>> subThreadNodes;
+  std::shared_ptr<RSSurfaceRenderNode> nodeTest1 =
+      std::make_shared<RSSurfaceRenderNode>(0);
+  EXPECT_TRUE(nodeTest1);
+  std::shared_ptr<RSSurfaceRenderNode> nodeTest2 =
+      std::make_shared<RSSurfaceRenderNode>(0);
+  EXPECT_TRUE(nodeTest2);
+  std::shared_ptr<RSSurfaceRenderNode> nodeTest3 =
+      std::make_shared<RSSurfaceRenderNode>(0);
+  EXPECT_TRUE(nodeTest3);
+  std::shared_ptr<RSSurfaceRenderNode> nodeTest4 = nullptr;
 
-    nodeTest1->SetPriority(NodePriorityType::SUB_FOCUSNODE_PRIORITY);
-    nodeTest1->renderContent_->renderProperties_.SetPositionZ(1.0f);
-    nodeTest2->SetPriority(NodePriorityType::MAIN_PRIORITY);
-    // for test
-    nodeTest2->renderContent_->renderProperties_.SetPositionZ(2.0f);
-    nodeTest3->SetPriority(NodePriorityType::MAIN_PRIORITY);
-    nodeTest3->renderContent_->renderProperties_.SetPositionZ(1.0f);
+  nodeTest1->SetPriority(NodePriorityType::SUB_FOCUSNODE_PRIORITY);
+  nodeTest1->renderContent_->renderProperties_.SetPositionZ(1.0f);
+  nodeTest2->SetPriority(NodePriorityType::MAIN_PRIORITY);
+  // for test
+  nodeTest2->renderContent_->renderProperties_.SetPositionZ(2.0f);
+  nodeTest3->SetPriority(NodePriorityType::MAIN_PRIORITY);
+  nodeTest3->renderContent_->renderProperties_.SetPositionZ(1.0f);
 
-    subThreadNodes.push_back(nodeTest1);
-    subThreadNodes.push_back(nodeTest2);
-    subThreadNodes.push_back(nodeTest3);
-    // node4 is nullptr
-    subThreadNodes.push_back(nodeTest4);
+  subThreadNodes.push_back(nodeTest1);
+  subThreadNodes.push_back(nodeTest2);
+  subThreadNodes.push_back(nodeTest3);
+  // node4 is nullptr
+  subThreadNodes.push_back(nodeTest4);
 
-    rsUniRenderUtil.SortSubThreadNodes(subThreadNodes);
-    auto it = subThreadNodes.begin();
-    EXPECT_EQ((*it)->GetPriority(), NodePriorityType::MAIN_PRIORITY);
-    ++it;
-    EXPECT_EQ((*it)->GetPriority(), NodePriorityType::MAIN_PRIORITY);
-    ++it;
-    EXPECT_EQ((*it)->GetPriority(), NodePriorityType::SUB_FOCUSNODE_PRIORITY);
-    // for test
-    EXPECT_EQ(subThreadNodes.size(), 4);
+  rsUniRenderUtil.SortSubThreadNodes(subThreadNodes);
+  auto it = subThreadNodes.begin();
+  EXPECT_EQ((*it)->GetPriority(), NodePriorityType::MAIN_PRIORITY);
+  ++it;
+  EXPECT_EQ((*it)->GetPriority(), NodePriorityType::MAIN_PRIORITY);
+  ++it;
+  EXPECT_EQ((*it)->GetPriority(), NodePriorityType::SUB_FOCUSNODE_PRIORITY);
+  // for test
+  EXPECT_EQ(subThreadNodes.size(), 4);
 }
 
 /*
@@ -1117,31 +1199,34 @@ HWTEST_F(RSUniRenderUtilTest, SortSubThreadNodesTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9KRF1
  */
-HWTEST_F(RSUniRenderUtilTest, CacheSubThreadNodesTest, TestSize.Level1)
-{
-    RSUniRenderUtil rsUniRenderUtil;
+HWTEST_F(RSUniRenderUtilTest, CacheSubThreadNodesTest, TestSize.Level1) {
+  RSUniRenderUtil rsUniRenderUtil;
 
-    std::list<std::shared_ptr<RSSurfaceRenderNode>> subThreadNodes;
-    std::list<std::shared_ptr<RSSurfaceRenderNode>> oldSubThreadNodes;
+  std::list<std::shared_ptr<RSSurfaceRenderNode>> subThreadNodes;
+  std::list<std::shared_ptr<RSSurfaceRenderNode>> oldSubThreadNodes;
 
-    std::shared_ptr<RSSurfaceRenderNode> nodeTest1 = std::make_shared<RSSurfaceRenderNode>(0);
-    EXPECT_TRUE(nodeTest1);
-    std::shared_ptr<RSSurfaceRenderNode> nodeTest2 = std::make_shared<RSSurfaceRenderNode>(1);
-    EXPECT_TRUE(nodeTest2);
-    std::shared_ptr<RSSurfaceRenderNode> nodeTest3 = std::make_shared<RSSurfaceRenderNode>(0);
-    nodeTest3->cacheProcessStatus_ = CacheProcessStatus::DOING;
-    EXPECT_TRUE(nodeTest3);
-    std::shared_ptr<RSSurfaceRenderNode> nodeTest4 = std::make_shared<RSSurfaceRenderNode>(1);
-    EXPECT_TRUE(nodeTest4);
+  std::shared_ptr<RSSurfaceRenderNode> nodeTest1 =
+      std::make_shared<RSSurfaceRenderNode>(0);
+  EXPECT_TRUE(nodeTest1);
+  std::shared_ptr<RSSurfaceRenderNode> nodeTest2 =
+      std::make_shared<RSSurfaceRenderNode>(1);
+  EXPECT_TRUE(nodeTest2);
+  std::shared_ptr<RSSurfaceRenderNode> nodeTest3 =
+      std::make_shared<RSSurfaceRenderNode>(0);
+  nodeTest3->cacheProcessStatus_ = CacheProcessStatus::DOING;
+  EXPECT_TRUE(nodeTest3);
+  std::shared_ptr<RSSurfaceRenderNode> nodeTest4 =
+      std::make_shared<RSSurfaceRenderNode>(1);
+  EXPECT_TRUE(nodeTest4);
 
-    subThreadNodes.push_back(nodeTest1);
-    subThreadNodes.push_back(nodeTest2);
-    oldSubThreadNodes.push_back(nodeTest3);
-    oldSubThreadNodes.push_back(nodeTest4);
+  subThreadNodes.push_back(nodeTest1);
+  subThreadNodes.push_back(nodeTest2);
+  oldSubThreadNodes.push_back(nodeTest3);
+  oldSubThreadNodes.push_back(nodeTest4);
 
-    rsUniRenderUtil.CacheSubThreadNodes(oldSubThreadNodes, subThreadNodes);
-    // fot test
-    EXPECT_EQ(oldSubThreadNodes.size(), 3);
+  rsUniRenderUtil.CacheSubThreadNodes(oldSubThreadNodes, subThreadNodes);
+  // fot test
+  EXPECT_EQ(oldSubThreadNodes.size(), 3);
 }
 
 /*
@@ -1150,17 +1235,17 @@ HWTEST_F(RSUniRenderUtilTest, CacheSubThreadNodesTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9KRF1
  */
-HWTEST_F(RSUniRenderUtilTest, LayerScaleDownTest, TestSize.Level1)
-{
-    RSUniRenderUtil rsUniRenderUtil;
-    RSSurfaceRenderNode nodesTest1(0);
-    nodesTest1.GetRSSurfaceHandler()->buffer_.buffer = nullptr;
-    rsUniRenderUtil.LayerScaleDown(nodesTest1);
+HWTEST_F(RSUniRenderUtilTest, LayerScaleDownTest, TestSize.Level1) {
+  RSUniRenderUtil rsUniRenderUtil;
+  RSSurfaceRenderNode nodesTest1(0);
+  nodesTest1.GetRSSurfaceHandler()->buffer_.buffer = nullptr;
+  rsUniRenderUtil.LayerScaleDown(nodesTest1);
 
-    RSSurfaceRenderNode nodesTest2(1);
-    nodesTest2.GetRSSurfaceHandler()->buffer_.buffer = OHOS::SurfaceBuffer::Create();
-    nodesTest2.GetRSSurfaceHandler()->consumer_ = nullptr;
-    rsUniRenderUtil.LayerScaleDown(nodesTest2);
+  RSSurfaceRenderNode nodesTest2(1);
+  nodesTest2.GetRSSurfaceHandler()->buffer_.buffer =
+      OHOS::SurfaceBuffer::Create();
+  nodesTest2.GetRSSurfaceHandler()->consumer_ = nullptr;
+  rsUniRenderUtil.LayerScaleDown(nodesTest2);
 }
 
 /*
@@ -1169,25 +1254,25 @@ HWTEST_F(RSUniRenderUtilTest, LayerScaleDownTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9SDDH
  */
-HWTEST_F(RSUniRenderUtilTest, LayerScaleFitTest01, TestSize.Level2)
-{
-    RSUniRenderUtil rsUniRenderUtil;
-    auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    ASSERT_NE(rsSurfaceRenderNode, nullptr);
-    RSSurfaceRenderNode& node = static_cast<RSSurfaceRenderNode&>(*(rsSurfaceRenderNode.get()));
-    auto srcRect = node.GetSrcRect();
-    srcRect.width_ = 100;
-    srcRect.height_ = 100;
-    node.SetSrcRect(srcRect);
-    auto dstRect = node.GetDstRect();
-    dstRect.width_ = 200;
-    dstRect.height_ = 200;
-    node.SetDstRect(dstRect);
-    int32_t retWidth = dstRect.width_;
-    int32_t retHeight = dstRect.height_;
-    rsUniRenderUtil.LayerScaleFit(node);
-    ASSERT_EQ(node.GetDstRect().width_, retWidth);
-    ASSERT_EQ(node.GetDstRect().height_, retHeight);
+HWTEST_F(RSUniRenderUtilTest, LayerScaleFitTest01, TestSize.Level2) {
+  RSUniRenderUtil rsUniRenderUtil;
+  auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  ASSERT_NE(rsSurfaceRenderNode, nullptr);
+  RSSurfaceRenderNode &node =
+      static_cast<RSSurfaceRenderNode &>(*(rsSurfaceRenderNode.get()));
+  auto srcRect = node.GetSrcRect();
+  srcRect.width_ = 100;
+  srcRect.height_ = 100;
+  node.SetSrcRect(srcRect);
+  auto dstRect = node.GetDstRect();
+  dstRect.width_ = 200;
+  dstRect.height_ = 200;
+  node.SetDstRect(dstRect);
+  int32_t retWidth = dstRect.width_;
+  int32_t retHeight = dstRect.height_;
+  rsUniRenderUtil.LayerScaleFit(node);
+  ASSERT_EQ(node.GetDstRect().width_, retWidth);
+  ASSERT_EQ(node.GetDstRect().height_, retHeight);
 }
 
 /*
@@ -1196,25 +1281,25 @@ HWTEST_F(RSUniRenderUtilTest, LayerScaleFitTest01, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI9SDDH
  */
-HWTEST_F(RSUniRenderUtilTest, LayerScaleFitTest02, TestSize.Level2)
-{
-    RSUniRenderUtil rsUniRenderUtil;
-    auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    ASSERT_NE(rsSurfaceRenderNode, nullptr);
-    RSSurfaceRenderNode& node = static_cast<RSSurfaceRenderNode&>(*(rsSurfaceRenderNode.get()));
-    auto srcRect = node.GetSrcRect();
-    srcRect.width_ = 100;
-    srcRect.height_ = 200;
-    node.SetSrcRect(srcRect);
-    auto dstRect = node.GetDstRect();
-    dstRect.width_ = 300;
-    dstRect.height_ = 400;
-    node.SetDstRect(dstRect);
-    int32_t retWidth = srcRect.width_ * dstRect.height_ / srcRect.height_;
-    int32_t retHeight = dstRect.height_;
-    rsUniRenderUtil.LayerScaleFit(node);
-    ASSERT_EQ(node.GetDstRect().width_, retWidth);
-    ASSERT_EQ(node.GetDstRect().height_, retHeight);
+HWTEST_F(RSUniRenderUtilTest, LayerScaleFitTest02, TestSize.Level2) {
+  RSUniRenderUtil rsUniRenderUtil;
+  auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  ASSERT_NE(rsSurfaceRenderNode, nullptr);
+  RSSurfaceRenderNode &node =
+      static_cast<RSSurfaceRenderNode &>(*(rsSurfaceRenderNode.get()));
+  auto srcRect = node.GetSrcRect();
+  srcRect.width_ = 100;
+  srcRect.height_ = 200;
+  node.SetSrcRect(srcRect);
+  auto dstRect = node.GetDstRect();
+  dstRect.width_ = 300;
+  dstRect.height_ = 400;
+  node.SetDstRect(dstRect);
+  int32_t retWidth = srcRect.width_ * dstRect.height_ / srcRect.height_;
+  int32_t retHeight = dstRect.height_;
+  rsUniRenderUtil.LayerScaleFit(node);
+  ASSERT_EQ(node.GetDstRect().width_, retWidth);
+  ASSERT_EQ(node.GetDstRect().height_, retHeight);
 }
 
 /*
@@ -1223,74 +1308,79 @@ HWTEST_F(RSUniRenderUtilTest, LayerScaleFitTest02, TestSize.Level2)
  * @tc.type: FUNC
  * @tc.require: issueI9SDDH
  */
-HWTEST_F(RSUniRenderUtilTest, LayerScaleFitTest03, TestSize.Level2)
-{
-    RSUniRenderUtil rsUniRenderUtil;
-    auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    ASSERT_NE(rsSurfaceRenderNode, nullptr);
-    RSSurfaceRenderNode& node = static_cast<RSSurfaceRenderNode&>(*(rsSurfaceRenderNode.get()));
-    auto srcRect = node.GetSrcRect();
-    srcRect.width_ = 400;
-    srcRect.height_ = 600;
-    node.SetSrcRect(srcRect);
-    auto dstRect = node.GetDstRect();
-    dstRect.width_ = 100;
-    dstRect.height_ = 200;
-    node.SetDstRect(dstRect);
-    int32_t retWidth = dstRect.width_;
-    int32_t retHeight = srcRect.height_ * dstRect.width_ / srcRect.width_;
-    rsUniRenderUtil.LayerScaleFit(node);
-    ASSERT_EQ(node.GetDstRect().width_, retWidth);
-    ASSERT_EQ(node.GetDstRect().height_, retHeight);
+HWTEST_F(RSUniRenderUtilTest, LayerScaleFitTest03, TestSize.Level2) {
+  RSUniRenderUtil rsUniRenderUtil;
+  auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
+  ASSERT_NE(rsSurfaceRenderNode, nullptr);
+  RSSurfaceRenderNode &node =
+      static_cast<RSSurfaceRenderNode &>(*(rsSurfaceRenderNode.get()));
+  auto srcRect = node.GetSrcRect();
+  srcRect.width_ = 400;
+  srcRect.height_ = 600;
+  node.SetSrcRect(srcRect);
+  auto dstRect = node.GetDstRect();
+  dstRect.width_ = 100;
+  dstRect.height_ = 200;
+  node.SetDstRect(dstRect);
+  int32_t retWidth = dstRect.width_;
+  int32_t retHeight = srcRect.height_ * dstRect.width_ / srcRect.width_;
+  rsUniRenderUtil.LayerScaleFit(node);
+  ASSERT_EQ(node.GetDstRect().width_, retWidth);
+  ASSERT_EQ(node.GetDstRect().height_, retHeight);
 }
 
 /*
  * @tc.name: UIExtensionFindAndTraverseAncestor_001
- * @tc.desc: test when node map is empty or host node is not surface node, expect empty callback data
+ * @tc.desc: test when node map is empty or host node is not surface node,
+ * expect empty callback data
  * @tc.type: FUNC
  * @tc.require: issueI9SDDH
  */
-HWTEST_F(RSUniRenderUtilTest, UIExtensionFindAndTraverseAncestor_001, TestSize.Level2)
-{
-    RSRenderNodeMap nodeMap;
-    UIExtensionCallbackData callbackData;
-    NodeId uiExtensionNodeId = 0;
-    NodeId hostNodeId = 1;
-    RSSurfaceRenderNode::secUIExtensionNodes_.insert(std::pair<NodeId, NodeId>(uiExtensionNodeId, hostNodeId));
-    // empty nodeMap
-    RSUniRenderUtil::UIExtensionFindAndTraverseAncestor(nodeMap, callbackData);
-    ASSERT_TRUE(callbackData.empty());
-    // hostnode is not surface node
-    auto canvasNode = std::make_shared<RSRenderNode>(hostNodeId);
-    nodeMap.renderNodeMap_.insert(std::pair(hostNodeId, canvasNode));
-    RSUniRenderUtil::UIExtensionFindAndTraverseAncestor(nodeMap, callbackData);
-    ASSERT_TRUE(callbackData.empty());
+HWTEST_F(RSUniRenderUtilTest, UIExtensionFindAndTraverseAncestor_001,
+         TestSize.Level2) {
+  RSRenderNodeMap nodeMap;
+  UIExtensionCallbackData callbackData;
+  NodeId uiExtensionNodeId = 0;
+  NodeId hostNodeId = 1;
+  RSSurfaceRenderNode::secUIExtensionNodes_.insert(
+      std::pair<NodeId, NodeId>(uiExtensionNodeId, hostNodeId));
+  // empty nodeMap
+  RSUniRenderUtil::UIExtensionFindAndTraverseAncestor(nodeMap, callbackData);
+  ASSERT_TRUE(callbackData.empty());
+  // hostnode is not surface node
+  auto canvasNode = std::make_shared<RSRenderNode>(hostNodeId);
+  nodeMap.renderNodeMap_.insert(std::pair(hostNodeId, canvasNode));
+  RSUniRenderUtil::UIExtensionFindAndTraverseAncestor(nodeMap, callbackData);
+  ASSERT_TRUE(callbackData.empty());
 }
 
 /*
  * @tc.name: UIExtensionFindAndTraverseAncestor_002
- * @tc.desc: test when host node is surface node and one uiextension child, callback data is not empty
+ * @tc.desc: test when host node is surface node and one uiextension child,
+ * callback data is not empty
  * @tc.type: FUNC
  * @tc.require: issueI9SDDH
  */
-HWTEST_F(RSUniRenderUtilTest, UIExtensionFindAndTraverseAncestor_002, TestSize.Level2)
-{
-    RSRenderNodeMap nodeMap;
-    UIExtensionCallbackData callbackData;
-    NodeId uiExtensionNodeId = 0;
-    NodeId hostNodeId = 1;
-    // hostnode is surface node
-    auto hostNode = std::make_shared<RSSurfaceRenderNode>(hostNodeId);
-    RSSurfaceRenderNodeConfig config = { .id = uiExtensionNodeId,
-                                         .nodeType = RSSurfaceNodeType::UI_EXTENSION_SECURE_NODE };
-    auto uiExtensionNode = std::make_shared<RSSurfaceRenderNode>(config);
-    hostNode->AddChild(uiExtensionNode);
-    hostNode->GenerateFullChildrenList();
-    uiExtensionNode->SetIsOnTheTree(true, hostNodeId, INVALID_NODEID, INVALID_NODEID);
-    nodeMap.renderNodeMap_.insert(std::pair(hostNodeId, hostNode));
+HWTEST_F(RSUniRenderUtilTest, UIExtensionFindAndTraverseAncestor_002,
+         TestSize.Level2) {
+  RSRenderNodeMap nodeMap;
+  UIExtensionCallbackData callbackData;
+  NodeId uiExtensionNodeId = 0;
+  NodeId hostNodeId = 1;
+  // hostnode is surface node
+  auto hostNode = std::make_shared<RSSurfaceRenderNode>(hostNodeId);
+  RSSurfaceRenderNodeConfig config = {
+      .id = uiExtensionNodeId,
+      .nodeType = RSSurfaceNodeType::UI_EXTENSION_SECURE_NODE};
+  auto uiExtensionNode = std::make_shared<RSSurfaceRenderNode>(config);
+  hostNode->AddChild(uiExtensionNode);
+  hostNode->GenerateFullChildrenList();
+  uiExtensionNode->SetIsOnTheTree(true, hostNodeId, INVALID_NODEID,
+                                  INVALID_NODEID);
+  nodeMap.renderNodeMap_.insert(std::pair(hostNodeId, hostNode));
 
-    RSUniRenderUtil::UIExtensionFindAndTraverseAncestor(nodeMap, callbackData);
-    ASSERT_FALSE(callbackData.empty());
+  RSUniRenderUtil::UIExtensionFindAndTraverseAncestor(nodeMap, callbackData);
+  ASSERT_FALSE(callbackData.empty());
 }
 
 /*
@@ -1299,73 +1389,77 @@ HWTEST_F(RSUniRenderUtilTest, UIExtensionFindAndTraverseAncestor_002, TestSize.L
  * @tc.type: FUNC
  * @tc.require: issueI9SDDH
  */
-HWTEST_F(RSUniRenderUtilTest, TraverseAndCollectUIExtensionInfo_001, TestSize.Level2)
-{
-    RSRenderNodeMap nodeMap;
-    UIExtensionCallbackData callbackData;
-    NodeId hostNodeId = 0;
-    // hostnode is surface node
-    auto hostNode = std::make_shared<RSSurfaceRenderNode>(hostNodeId);
-    hostNode->AddChild(nullptr);
-    hostNode->GenerateFullChildrenList();
-    nodeMap.renderNodeMap_.insert(std::pair(hostNodeId, hostNode));
+HWTEST_F(RSUniRenderUtilTest, TraverseAndCollectUIExtensionInfo_001,
+         TestSize.Level2) {
+  RSRenderNodeMap nodeMap;
+  UIExtensionCallbackData callbackData;
+  NodeId hostNodeId = 0;
+  // hostnode is surface node
+  auto hostNode = std::make_shared<RSSurfaceRenderNode>(hostNodeId);
+  hostNode->AddChild(nullptr);
+  hostNode->GenerateFullChildrenList();
+  nodeMap.renderNodeMap_.insert(std::pair(hostNodeId, hostNode));
 
-    RSUniRenderUtil::UIExtensionFindAndTraverseAncestor(nodeMap, callbackData);
-    ASSERT_TRUE(callbackData.empty());
+  RSUniRenderUtil::UIExtensionFindAndTraverseAncestor(nodeMap, callbackData);
+  ASSERT_TRUE(callbackData.empty());
 }
 
 /*
  * @tc.name: TraverseAndCollectUIExtensionInfo_002
- * @tc.desc: test when the node does not need to be collected, callback data is empty
+ * @tc.desc: test when the node does not need to be collected, callback data is
+ * empty
  * @tc.type: FUNC
  * @tc.require: issueI9SDDH
  */
-HWTEST_F(RSUniRenderUtilTest, TraverseAndCollectUIExtensionInfo_002, TestSize.Level2)
-{
-    RSRenderNodeMap nodeMap;
-    UIExtensionCallbackData callbackData;
-    NodeId hostNodeId = 0;
-    NodeId childNodeId = 1;
-    // hostnode is surface node
-    auto hostNode = std::make_shared<RSSurfaceRenderNode>(hostNodeId);
-    auto childNode = std::make_shared<RSRenderNode>(childNodeId);
-    hostNode->AddChild(childNode);
-    hostNode->GenerateFullChildrenList();
-    nodeMap.renderNodeMap_.insert(std::pair(hostNodeId, hostNode));
+HWTEST_F(RSUniRenderUtilTest, TraverseAndCollectUIExtensionInfo_002,
+         TestSize.Level2) {
+  RSRenderNodeMap nodeMap;
+  UIExtensionCallbackData callbackData;
+  NodeId hostNodeId = 0;
+  NodeId childNodeId = 1;
+  // hostnode is surface node
+  auto hostNode = std::make_shared<RSSurfaceRenderNode>(hostNodeId);
+  auto childNode = std::make_shared<RSRenderNode>(childNodeId);
+  hostNode->AddChild(childNode);
+  hostNode->GenerateFullChildrenList();
+  nodeMap.renderNodeMap_.insert(std::pair(hostNodeId, hostNode));
 
-    RSUniRenderUtil::UIExtensionFindAndTraverseAncestor(nodeMap, callbackData);
-    ASSERT_TRUE(callbackData.empty());
+  RSUniRenderUtil::UIExtensionFindAndTraverseAncestor(nodeMap, callbackData);
+  ASSERT_TRUE(callbackData.empty());
 }
 
 /*
  * @tc.name: TraverseAndCollectUIExtensionInfo_003
- * @tc.desc: test when the node collected after UIExtension, callback data is not empty
+ * @tc.desc: test when the node collected after UIExtension, callback data is
+ * not empty
  * @tc.type: FUNC
  * @tc.require: issueI9SDDH
  */
-HWTEST_F(RSUniRenderUtilTest, TraverseAndCollectUIExtensionInfo_003, TestSize.Level2)
-{
-    RSRenderNodeMap nodeMap;
-    UIExtensionCallbackData callbackData;
-    NodeId uiExtensionNodeId = 0;
-    NodeId hostNodeId = 1;
-    // hostnode is surface node
-    auto hostNode = std::make_shared<RSSurfaceRenderNode>(hostNodeId);
-    RSSurfaceRenderNodeConfig config = { .id = uiExtensionNodeId,
-                                         .nodeType = RSSurfaceNodeType::UI_EXTENSION_SECURE_NODE };
-    auto uiExtensionNode = std::make_shared<RSSurfaceRenderNode>(config);
-    hostNode->AddChild(uiExtensionNode);
-    NodeId canvasNodeId = 2;
-    auto upperNode = std::make_shared<RSRenderNode>(canvasNodeId);
-    hostNode->AddChild(upperNode);
+HWTEST_F(RSUniRenderUtilTest, TraverseAndCollectUIExtensionInfo_003,
+         TestSize.Level2) {
+  RSRenderNodeMap nodeMap;
+  UIExtensionCallbackData callbackData;
+  NodeId uiExtensionNodeId = 0;
+  NodeId hostNodeId = 1;
+  // hostnode is surface node
+  auto hostNode = std::make_shared<RSSurfaceRenderNode>(hostNodeId);
+  RSSurfaceRenderNodeConfig config = {
+      .id = uiExtensionNodeId,
+      .nodeType = RSSurfaceNodeType::UI_EXTENSION_SECURE_NODE};
+  auto uiExtensionNode = std::make_shared<RSSurfaceRenderNode>(config);
+  hostNode->AddChild(uiExtensionNode);
+  NodeId canvasNodeId = 2;
+  auto upperNode = std::make_shared<RSRenderNode>(canvasNodeId);
+  hostNode->AddChild(upperNode);
 
-    hostNode->GenerateFullChildrenList();
-    uiExtensionNode->SetIsOnTheTree(true, hostNodeId, INVALID_NODEID, INVALID_NODEID);
-    nodeMap.renderNodeMap_.insert(std::pair(hostNodeId, hostNode));
+  hostNode->GenerateFullChildrenList();
+  uiExtensionNode->SetIsOnTheTree(true, hostNodeId, INVALID_NODEID,
+                                  INVALID_NODEID);
+  nodeMap.renderNodeMap_.insert(std::pair(hostNodeId, hostNode));
 
-    RSUniRenderUtil::UIExtensionFindAndTraverseAncestor(nodeMap, callbackData);
-    ASSERT_FALSE(callbackData.empty());
-    ASSERT_FALSE(callbackData[hostNodeId].empty());
-    ASSERT_FALSE(callbackData[hostNodeId][0].upperNodes.empty());
+  RSUniRenderUtil::UIExtensionFindAndTraverseAncestor(nodeMap, callbackData);
+  ASSERT_FALSE(callbackData.empty());
+  ASSERT_FALSE(callbackData[hostNodeId].empty());
+  ASSERT_FALSE(callbackData[hostNodeId][0].upperNodes.empty());
 }
 } // namespace OHOS::Rosen

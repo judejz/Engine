@@ -16,134 +16,75 @@
 #include "base/log/frame_report.h"
 
 namespace OHOS::Ace {
-FrameReport& FrameReport::GetInstance()
-{
-    static FrameReport instance;
-    return instance;
+FrameReport &FrameReport::GetInstance() {
+  static FrameReport instance;
+  return instance;
 }
 
 FrameReport::FrameReport() {}
 
 FrameReport::~FrameReport() {}
 
-bool FrameReport::LoadLibrary()
-{
-    frameSchedHandle_ = nullptr;
-    frameSchedSoLoaded_ = false;
-    enable_ = false;
-    return false;
+bool FrameReport::LoadLibrary() {
+  frameSchedHandle_ = nullptr;
+  frameSchedSoLoaded_ = false;
+  enable_ = false;
+  return false;
 }
 
 void FrameReport::CloseLibrary() {}
 
-void* FrameReport::LoadSymbol(const char* symName)
-{
-    return nullptr;
+void *FrameReport::LoadSymbol(const char *symName) { return nullptr; }
+
+void FrameReport::Init() { frameInitFunc_ = nullptr; }
+
+int FrameReport::GetEnable() {
+  frameGetEnableFunc_ = nullptr;
+  return true;
 }
 
-void FrameReport::Init()
-{
-    frameInitFunc_ = nullptr;
+int FrameReport::GetFrameReportEnable() { return false; }
+
+void FrameReport::BeginFlushAnimation() { beginFlushAnimationFunc_ = nullptr; }
+
+void FrameReport::EndFlushAnimation() { endFlushAnimationFunc_ = nullptr; }
+
+void FrameReport::BeginFlushBuild() { beginFlushBuildFunc_ = nullptr; }
+
+void FrameReport::EndFlushBuild() { endFlushBuildFunc_ = nullptr; }
+
+void FrameReport::BeginFlushLayout() { beginFlushLayoutFunc_ = nullptr; }
+
+void FrameReport::EndFlushLayout() { endFlushLayoutFunc_ = nullptr; }
+
+void FrameReport::BeginFlushRender() { beginFlushRenderFunc_ = nullptr; }
+
+void FrameReport::EndFlushRender() { endFlushRenderFunc_ = nullptr; }
+
+void FrameReport::BeginFlushRenderFinish() {
+  beginFlushRenderFinishFunc_ = nullptr;
 }
 
-int FrameReport::GetEnable()
-{
-    frameGetEnableFunc_ = nullptr;
-    return true;
+void FrameReport::EndFlushRenderFinish() {
+  endFlushRenderFinishFunc_ = nullptr;
 }
 
-int FrameReport::GetFrameReportEnable()
-{
-    return false;
+void FrameReport::BeginProcessPostFlush() { beginProcessPostFunc_ = nullptr; }
+
+void FrameReport::BeginListFling() { beginListFlingFunc_ = nullptr; }
+
+void FrameReport::EndListFling() { endListFlingFunc_ = nullptr; }
+
+void FrameReport::FlushBegin() { flushBeginFunc_ = nullptr; }
+
+void FrameReport::FlushEnd() { flushEndFunc_ = nullptr; }
+
+void FrameReport::SetFrameParam(int requestId, int load, int schedFrameNum,
+                                int value) {
+  setFrameParamFunc_ = nullptr;
 }
 
-void FrameReport::BeginFlushAnimation()
-{
-    beginFlushAnimationFunc_ = nullptr;
-}
+void FrameReport::EnableSelfRender() { enableSelfRenderFunc_ = nullptr; }
 
-void FrameReport::EndFlushAnimation()
-{
-    endFlushAnimationFunc_ = nullptr;
-}
-
-void FrameReport::BeginFlushBuild()
-{
-    beginFlushBuildFunc_ = nullptr;
-}
-
-void FrameReport::EndFlushBuild()
-{
-    endFlushBuildFunc_ = nullptr;
-}
-
-void FrameReport::BeginFlushLayout()
-{
-    beginFlushLayoutFunc_ = nullptr;
-}
-
-void FrameReport::EndFlushLayout()
-{
-    endFlushLayoutFunc_ = nullptr;
-}
-
-void FrameReport::BeginFlushRender()
-{
-    beginFlushRenderFunc_ = nullptr;
-}
-
-void FrameReport::EndFlushRender()
-{
-    endFlushRenderFunc_ = nullptr;
-}
-
-void FrameReport::BeginFlushRenderFinish()
-{
-    beginFlushRenderFinishFunc_ = nullptr;
-}
-
-void FrameReport::EndFlushRenderFinish()
-{
-    endFlushRenderFinishFunc_ = nullptr;
-}
-
-void FrameReport::BeginProcessPostFlush()
-{
-    beginProcessPostFunc_ = nullptr;
-}
-
-void FrameReport::BeginListFling()
-{
-    beginListFlingFunc_ = nullptr;
-}
-
-void FrameReport::EndListFling()
-{
-    endListFlingFunc_ = nullptr;
-}
-
-void FrameReport::FlushBegin()
-{
-    flushBeginFunc_ = nullptr;
-}
-
-void FrameReport::FlushEnd()
-{
-    flushEndFunc_ = nullptr;
-}
-
-void FrameReport::SetFrameParam(int requestId, int load, int schedFrameNum, int value)
-{
-    setFrameParamFunc_ = nullptr;
-}
-
-void FrameReport::EnableSelfRender()
-{
-    enableSelfRenderFunc_ = nullptr;
-}
-
-void FrameReport::DisableSelfRender()
-{
-    disableSelfRenderFunc_ = nullptr;
-}
+void FrameReport::DisableSelfRender() { disableSelfRenderFunc_ = nullptr; }
 } // namespace OHOS::Ace

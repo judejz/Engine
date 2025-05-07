@@ -26,62 +26,64 @@ NetPolicyCallbackTest::NetPolicyCallbackTest() = default;
 
 NetPolicyCallbackTest::~NetPolicyCallbackTest() = default;
 
-void NetPolicyCallbackTest::NotifyAll()
-{
-    std::unique_lock<std::mutex> callbackLock(callbackMutex_);
-    cv_.notify_all();
+void NetPolicyCallbackTest::NotifyAll() {
+  std::unique_lock<std::mutex> callbackLock(callbackMutex_);
+  cv_.notify_all();
 }
 
-void NetPolicyCallbackTest::WaitFor(int32_t timeoutSecond)
-{
-    std::unique_lock<std::mutex> callbackLock(callbackMutex_);
-    cv_.wait_for(callbackLock, std::chrono::seconds(timeoutSecond));
+void NetPolicyCallbackTest::WaitFor(int32_t timeoutSecond) {
+  std::unique_lock<std::mutex> callbackLock(callbackMutex_);
+  cv_.wait_for(callbackLock, std::chrono::seconds(timeoutSecond));
 }
 
-int32_t NetPolicyCallbackTest::NetUidPolicyChange(uint32_t uid, uint32_t policy)
-{
-    std::cout << "unittest NetUidPolicyChange, uid:" << uid << "policy:" << policy << std::endl;
-    uid_ = uid;
-    uidPolicy_ = policy;
-    NotifyAll();
+int32_t NetPolicyCallbackTest::NetUidPolicyChange(uint32_t uid,
+                                                  uint32_t policy) {
+  std::cout << "unittest NetUidPolicyChange, uid:" << uid << "policy:" << policy
+            << std::endl;
+  uid_ = uid;
+  uidPolicy_ = policy;
+  NotifyAll();
 
-    return 0;
+  return 0;
 }
 
-int32_t NetPolicyCallbackTest::NetUidRuleChange(uint32_t uid, uint32_t rule)
-{
-    std::cout << "unittest NetUidRuleChange, uid:" << uid << "rule:" << rule << std::endl;
-    uid_ = uid;
-    rule_ = rule;
-    NotifyAll();
+int32_t NetPolicyCallbackTest::NetUidRuleChange(uint32_t uid, uint32_t rule) {
+  std::cout << "unittest NetUidRuleChange, uid:" << uid << "rule:" << rule
+            << std::endl;
+  uid_ = uid;
+  rule_ = rule;
+  NotifyAll();
 
-    return 0;
+  return 0;
 }
 
-int32_t NetPolicyCallbackTest::NetBackgroundPolicyChange(bool isBackgroundPolicyAllow)
-{
-    std::cout << "unittest NetBackgroundPolicyChange, isBackgroundPolicyAllow:" << isBackgroundPolicyAllow << std::endl;
-    isBackgroundPolicyAllow_ = isBackgroundPolicyAllow;
-    NotifyAll();
+int32_t
+NetPolicyCallbackTest::NetBackgroundPolicyChange(bool isBackgroundPolicyAllow) {
+  std::cout << "unittest NetBackgroundPolicyChange, isBackgroundPolicyAllow:"
+            << isBackgroundPolicyAllow << std::endl;
+  isBackgroundPolicyAllow_ = isBackgroundPolicyAllow;
+  NotifyAll();
 
-    return 0;
+  return 0;
 }
 
-int32_t NetPolicyCallbackTest::NetQuotaPolicyChange(const std::vector<NetQuotaPolicy> &quotaPolicies)
-{
-    std::cout << "unittest NetQuotaPolicyChange, quotaPolicies.size:" << quotaPolicies.size() << std::endl;
-    quotaPoliciesSize_ = quotaPolicies.size();
-    NotifyAll();
-    return 0;
+int32_t NetPolicyCallbackTest::NetQuotaPolicyChange(
+    const std::vector<NetQuotaPolicy> &quotaPolicies) {
+  std::cout << "unittest NetQuotaPolicyChange, quotaPolicies.size:"
+            << quotaPolicies.size() << std::endl;
+  quotaPoliciesSize_ = quotaPolicies.size();
+  NotifyAll();
+  return 0;
 }
 
-int32_t NetPolicyCallbackTest::NetMeteredIfacesChange(std::vector<std::string> &ifaces)
-{
-    for (auto &iface : ifaces) {
-        std::cout << "unittest NetMeteredIfacesChange, iface:" << iface.c_str() << std::endl;
-    }
-    NotifyAll();
-    return 0;
+int32_t NetPolicyCallbackTest::NetMeteredIfacesChange(
+    std::vector<std::string> &ifaces) {
+  for (auto &iface : ifaces) {
+    std::cout << "unittest NetMeteredIfacesChange, iface:" << iface.c_str()
+              << std::endl;
+  }
+  NotifyAll();
+  return 0;
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -21,100 +21,101 @@
 
 namespace OHOS::Ace {
 struct XComponentAttribute : Attribute {
-    std::string name;
-    std::string id;
-    std::string type;
-    std::string libraryName;
+  std::string name;
+  std::string id;
+  std::string type;
+  std::string libraryName;
 };
 
 struct XComponentEvent : Event {
-    EventMarker xComponentInitEventId;
-    EventMarker xComponentDestroyEventId;
+  EventMarker xComponentInitEventId;
+  EventMarker xComponentDestroyEventId;
 };
 
 class ACE_EXPORT XComponentDeclaration : public Declaration {
-    DECLARE_ACE_TYPE(XComponentDeclaration, Declaration);
+  DECLARE_ACE_TYPE(XComponentDeclaration, Declaration);
 
 public:
-    XComponentDeclaration() = default;
-    ~XComponentDeclaration() override = default;
+  XComponentDeclaration() = default;
+  ~XComponentDeclaration() override = default;
 
-    void SetXComponentName(const std::string& name)
-    {
-        auto& attribute = MaybeResetAttribute<XComponentAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.name = name;
-    }
+  void SetXComponentName(const std::string &name) {
+    auto &attribute = MaybeResetAttribute<XComponentAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.name = name;
+  }
 
-    const std::string& GetXComponentName() const
-    {
-        auto& attribute = static_cast<XComponentAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.name;
-    }
+  const std::string &GetXComponentName() const {
+    auto &attribute = static_cast<XComponentAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.name;
+  }
 
-    void SetXComponentId(const std::string& id)
-    {
-        auto& attribute = MaybeResetAttribute<XComponentAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.id = id;
-    }
+  void SetXComponentId(const std::string &id) {
+    auto &attribute = MaybeResetAttribute<XComponentAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.id = id;
+  }
 
-    const std::string& GetXComponentId() const
-    {
-        auto& attribute = static_cast<XComponentAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.id;
-    }
+  const std::string &GetXComponentId() const {
+    auto &attribute = static_cast<XComponentAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.id;
+  }
 
-    void SetXComponentType(const std::string& type)
-    {
-        auto& attribute = MaybeResetAttribute<XComponentAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.type = type;
-    }
+  void SetXComponentType(const std::string &type) {
+    auto &attribute = MaybeResetAttribute<XComponentAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.type = type;
+  }
 
-    const std::string& GetXComponentType() const
-    {
-        auto& attribute = static_cast<XComponentAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.type;
-    }
+  const std::string &GetXComponentType() const {
+    auto &attribute = static_cast<XComponentAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.type;
+  }
 
-    void SetXComponentLibraryName(const std::string& libraryName)
-    {
-        auto& attribute = MaybeResetAttribute<XComponentAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.libraryName = libraryName;
-    }
+  void SetXComponentLibraryName(const std::string &libraryName) {
+    auto &attribute = MaybeResetAttribute<XComponentAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.libraryName = libraryName;
+  }
 
-    const std::string& GetXComponentLibraryName() const
-    {
-        auto& attribute = static_cast<XComponentAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.libraryName;
-    }
+  const std::string &GetXComponentLibraryName() const {
+    auto &attribute = static_cast<XComponentAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.libraryName;
+  }
 
-    void SetXComponentInitEventId(const EventMarker& xComponentInitEventId)
-    {
-        auto& event = MaybeResetEvent<XComponentEvent>(EventTag::SPECIALIZED_EVENT);
-        event.xComponentInitEventId = xComponentInitEventId;
-    }
+  void SetXComponentInitEventId(const EventMarker &xComponentInitEventId) {
+    auto &event = MaybeResetEvent<XComponentEvent>(EventTag::SPECIALIZED_EVENT);
+    event.xComponentInitEventId = xComponentInitEventId;
+  }
 
-    const EventMarker& GetXComponentInitEventId() const
-    {
-        auto& event = static_cast<XComponentEvent&>(GetEvent(EventTag::SPECIALIZED_EVENT));
-        return event.xComponentInitEventId;
-    }
+  const EventMarker &GetXComponentInitEventId() const {
+    auto &event =
+        static_cast<XComponentEvent &>(GetEvent(EventTag::SPECIALIZED_EVENT));
+    return event.xComponentInitEventId;
+  }
 
-    void SetXComponentDestroyEventId(const EventMarker& xComponentDestroyEventId)
-    {
-        auto& event = MaybeResetEvent<XComponentEvent>(EventTag::SPECIALIZED_EVENT);
-        event.xComponentDestroyEventId = xComponentDestroyEventId;
-    }
+  void
+  SetXComponentDestroyEventId(const EventMarker &xComponentDestroyEventId) {
+    auto &event = MaybeResetEvent<XComponentEvent>(EventTag::SPECIALIZED_EVENT);
+    event.xComponentDestroyEventId = xComponentDestroyEventId;
+  }
 
-    const EventMarker& GetXComponentDestroyEventId() const
-    {
-        auto& event = static_cast<XComponentEvent&>(GetEvent(EventTag::SPECIALIZED_EVENT));
-        return event.xComponentDestroyEventId;
-    }
+  const EventMarker &GetXComponentDestroyEventId() const {
+    auto &event =
+        static_cast<XComponentEvent &>(GetEvent(EventTag::SPECIALIZED_EVENT));
+    return event.xComponentDestroyEventId;
+  }
 
 protected:
-    void InitSpecialized() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedEvent(int32_t pageId, const std::string& eventId, const std::string& event) override;
+  void InitSpecialized() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedEvent(int32_t pageId, const std::string &eventId,
+                           const std::string &event) override;
 };
 } // namespace OHOS::Ace
 

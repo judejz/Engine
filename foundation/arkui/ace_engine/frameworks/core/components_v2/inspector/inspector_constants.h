@@ -399,7 +399,8 @@ ACE_EXPORT extern const char STEPPER_ITEM_ETS_TAG[];
 ACE_EXPORT extern const char SCROLL_BAR_COMPONENT_TAG[];
 ACE_EXPORT extern const char SCROLL_BAR_ETS_TAG[];
 
-ACE_EXPORT extern const std::unordered_map<std::string, std::string> COMPONENT_TAG_TO_ETS_TAG_MAP;
+ACE_EXPORT extern const std::unordered_map<std::string, std::string>
+    COMPONENT_TAG_TO_ETS_TAG_MAP;
 // refresh
 ACE_EXPORT extern const char REFRESH_COMPONENT_TAG[];
 ACE_EXPORT extern const char REFRESH_ETS_TAG[];
@@ -599,13 +600,13 @@ ACE_EXPORT extern const char SYMBOL_ETS_TAG[];
 ACE_EXPORT extern const char ISOLATED_COMPONENT_TAG[];
 ACE_EXPORT extern const char ISOLATED_COMPONENT_ETS_TAG[];
 
-//RenderNode
+// RenderNode
 ACE_EXPORT extern const char RENDER_NODE_ETS_TAG[];
 
-//NodeContainer
+// NodeContainer
 ACE_EXPORT extern const char NODE_CONTAINER_ETS_TAG[];
 
-//CustomFrameNode
+// CustomFrameNode
 ACE_EXPORT extern const char CUSTOM_FRAME_NODE_ETS_TAG[];
 
 // MovingPhoto

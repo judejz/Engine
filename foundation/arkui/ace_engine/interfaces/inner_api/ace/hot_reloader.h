@@ -25,7 +25,7 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT HotReloader {
 public:
-    static void HotReload();
+  static void HotReload();
 };
 
 } // namespace OHOS::Ace

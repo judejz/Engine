@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
-#include "skia_adapter/skia_color_filter.h"
 #include "effect/color_filter.h"
+#include "skia_adapter/skia_color_filter.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -26,10 +26,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaColorFilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaColorFilterTest::SetUpTestCase() {}
@@ -43,13 +43,13 @@ void SkiaColorFilterTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(SkiaColorFilterTest, InitWithCompose001, TestSize.Level1)
-{
-    auto colorFilter1 = ColorFilter::FilterType::LINEAR_TO_SRGB_GAMMA;
-    auto colorFilter2 = ColorFilter::FilterType::SRGB_GAMMA_TO_LINEAR;
-    SkiaColorFilter skiaColorFilter;
-    skiaColorFilter.InitWithCompose(ColorFilter(colorFilter1), ColorFilter(colorFilter2));
-    EXPECT_TRUE(skiaColorFilter.GetColorFilter() != nullptr);
+HWTEST_F(SkiaColorFilterTest, InitWithCompose001, TestSize.Level1) {
+  auto colorFilter1 = ColorFilter::FilterType::LINEAR_TO_SRGB_GAMMA;
+  auto colorFilter2 = ColorFilter::FilterType::SRGB_GAMMA_TO_LINEAR;
+  SkiaColorFilter skiaColorFilter;
+  skiaColorFilter.InitWithCompose(ColorFilter(colorFilter1),
+                                  ColorFilter(colorFilter2));
+  EXPECT_TRUE(skiaColorFilter.GetColorFilter() != nullptr);
 }
 
 /**
@@ -58,13 +58,12 @@ HWTEST_F(SkiaColorFilterTest, InitWithCompose001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(SkiaColorFilterTest, Compose001, TestSize.Level1)
-{
-    auto colorFilter = ColorFilter::FilterType::SRGB_GAMMA_TO_LINEAR;
-    SkiaColorFilter skiaColorFilter;
-    skiaColorFilter.InitWithLinearToSrgbGamma();
-    skiaColorFilter.Compose(ColorFilter(colorFilter));
-    EXPECT_TRUE(skiaColorFilter.GetColorFilter() != nullptr);
+HWTEST_F(SkiaColorFilterTest, Compose001, TestSize.Level1) {
+  auto colorFilter = ColorFilter::FilterType::SRGB_GAMMA_TO_LINEAR;
+  SkiaColorFilter skiaColorFilter;
+  skiaColorFilter.InitWithLinearToSrgbGamma();
+  skiaColorFilter.Compose(ColorFilter(colorFilter));
+  EXPECT_TRUE(skiaColorFilter.GetColorFilter() != nullptr);
 }
 
 /**
@@ -73,11 +72,10 @@ HWTEST_F(SkiaColorFilterTest, Compose001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaColorFilterTest, InitWithBlendMode001, TestSize.Level1)
-{
-    ColorQuad c = 0xFF000000;
-    SkiaColorFilter skiaColorFilter;
-    skiaColorFilter.InitWithBlendMode(c, BlendMode::CLEAR);
+HWTEST_F(SkiaColorFilterTest, InitWithBlendMode001, TestSize.Level1) {
+  ColorQuad c = 0xFF000000;
+  SkiaColorFilter skiaColorFilter;
+  skiaColorFilter.InitWithBlendMode(c, BlendMode::CLEAR);
 }
 
 /**
@@ -86,11 +84,10 @@ HWTEST_F(SkiaColorFilterTest, InitWithBlendMode001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaColorFilterTest, InitWithColorMatrix001, TestSize.Level1)
-{
-    ColorMatrix cm;
-    SkiaColorFilter skiaColorFilter;
-    skiaColorFilter.InitWithColorMatrix(cm);
+HWTEST_F(SkiaColorFilterTest, InitWithColorMatrix001, TestSize.Level1) {
+  ColorMatrix cm;
+  SkiaColorFilter skiaColorFilter;
+  skiaColorFilter.InitWithColorMatrix(cm);
 }
 
 /**
@@ -99,16 +96,12 @@ HWTEST_F(SkiaColorFilterTest, InitWithColorMatrix001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaColorFilterTest, InitWithColorFloat001, TestSize.Level1)
-{
-    static const float colorMatrixArray[20] = {
-        0.402,  -1.174, -0.228, 1.0, 0.0,
-        -0.598, -0.174, -0.228, 1.0, 0.0,
-        -0.599, -1.175, 0.772,  1.0, 0.0,
-        0.0,    0.0,    0.0,    1.0, 0.0
-    };
-    SkiaColorFilter skiaColorFilter;
-    skiaColorFilter.InitWithColorFloat(colorMatrixArray);
+HWTEST_F(SkiaColorFilterTest, InitWithColorFloat001, TestSize.Level1) {
+  static const float colorMatrixArray[20] = {
+      0.402,  -1.174, -0.228, 1.0, 0.0, -0.598, -0.174, -0.228, 1.0, 0.0,
+      -0.599, -1.175, 0.772,  1.0, 0.0, 0.0,    0.0,    0.0,    1.0, 0.0};
+  SkiaColorFilter skiaColorFilter;
+  skiaColorFilter.InitWithColorFloat(colorMatrixArray);
 }
 
 /**
@@ -117,10 +110,9 @@ HWTEST_F(SkiaColorFilterTest, InitWithColorFloat001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaColorFilterTest, InitWithSrgbGammaToLinear001, TestSize.Level1)
-{
-    SkiaColorFilter skiaColorFilter;
-    skiaColorFilter.InitWithSrgbGammaToLinear();
+HWTEST_F(SkiaColorFilterTest, InitWithSrgbGammaToLinear001, TestSize.Level1) {
+  SkiaColorFilter skiaColorFilter;
+  skiaColorFilter.InitWithSrgbGammaToLinear();
 }
 
 /**
@@ -129,10 +121,9 @@ HWTEST_F(SkiaColorFilterTest, InitWithSrgbGammaToLinear001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaColorFilterTest, InitWithLuma001, TestSize.Level1)
-{
-    SkiaColorFilter skiaColorFilter;
-    skiaColorFilter.InitWithLuma();
+HWTEST_F(SkiaColorFilterTest, InitWithLuma001, TestSize.Level1) {
+  SkiaColorFilter skiaColorFilter;
+  skiaColorFilter.InitWithLuma();
 }
 
 /**
@@ -141,11 +132,10 @@ HWTEST_F(SkiaColorFilterTest, InitWithLuma001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaColorFilterTest, Serialize001, TestSize.Level1)
-{
-    SkiaColorFilter skiaColorFilter;
-    skiaColorFilter.Serialize();
-    skiaColorFilter.Deserialize(nullptr);
+HWTEST_F(SkiaColorFilterTest, Serialize001, TestSize.Level1) {
+  SkiaColorFilter skiaColorFilter;
+  skiaColorFilter.Serialize();
+  skiaColorFilter.Deserialize(nullptr);
 }
 
 /**
@@ -154,18 +144,14 @@ HWTEST_F(SkiaColorFilterTest, Serialize001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EH1
  */
-HWTEST_F(SkiaColorFilterTest, AsAColorMatrix001, TestSize.Level1)
-{
-    SkiaColorFilter skiaColorFilter;
-    scalar colorMatrixArray[20] = {
-        0.402,  -1.174, -0.228, 1.0, 0.0,
-        -0.598, -0.174, -0.228, 1.0, 0.0,
-        -0.599, -1.175, 0.772,  1.0, 0.0,
-        0.0,    0.0,    0.0,    1.0, 0.0
-    };
-    skiaColorFilter.AsAColorMatrix(colorMatrixArray);
-    skiaColorFilter.InitWithLuma();
-    skiaColorFilter.AsAColorMatrix(colorMatrixArray);
+HWTEST_F(SkiaColorFilterTest, AsAColorMatrix001, TestSize.Level1) {
+  SkiaColorFilter skiaColorFilter;
+  scalar colorMatrixArray[20] = {
+      0.402,  -1.174, -0.228, 1.0, 0.0, -0.598, -0.174, -0.228, 1.0, 0.0,
+      -0.599, -1.175, 0.772,  1.0, 0.0, 0.0,    0.0,    0.0,    1.0, 0.0};
+  skiaColorFilter.AsAColorMatrix(colorMatrixArray);
+  skiaColorFilter.InitWithLuma();
+  skiaColorFilter.AsAColorMatrix(colorMatrixArray);
 }
 
 } // namespace Drawing

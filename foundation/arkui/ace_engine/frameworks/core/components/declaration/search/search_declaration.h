@@ -25,216 +25,211 @@
 namespace OHOS::Ace {
 
 struct SearchAttribute : Attribute {
-    Dimension closeIconSize;
-    Dimension closeIconHotZoneHorizontal;
-    std::string searchText;
-    std::string closeIconSrc;
-    Dimension searchHeight;
-    Dimension searchWidth;
+  Dimension closeIconSize;
+  Dimension closeIconHotZoneHorizontal;
+  std::string searchText;
+  std::string closeIconSrc;
+  Dimension searchHeight;
+  Dimension searchWidth;
 };
 
 struct SearchStyle : Style {
-    RefPtr<Decoration> decoration;
-    Color hoverColor;
-    Color pressColor;
-    TextStyle editingStyle;
-    TextStyle placeHoldStyle;
+  RefPtr<Decoration> decoration;
+  Color hoverColor;
+  Color pressColor;
+  TextStyle editingStyle;
+  TextStyle placeHoldStyle;
 };
 
 struct SearchEvent : Event {
-    std::function<void(const std::string&)> submitEvent;
-    EventMarker changeEventId;
-    EventMarker submitEventId;
+  std::function<void(const std::string &)> submitEvent;
+  EventMarker changeEventId;
+  EventMarker submitEventId;
 };
 
 struct SearchMethod : Method {};
 
 class SearchDeclaration : public Declaration {
-    DECLARE_ACE_TYPE(SearchDeclaration, Declaration);
+  DECLARE_ACE_TYPE(SearchDeclaration, Declaration);
 
 public:
-    SearchDeclaration();
-    ~SearchDeclaration() override = default;
+  SearchDeclaration();
+  ~SearchDeclaration() override = default;
 
-    void InitializeStyle() override;
-    void OnRequestFocus(bool shouldFocus) override;
+  void InitializeStyle() override;
+  void OnRequestFocus(bool shouldFocus) override;
 
-    void SetCloseIconSize(const Dimension& closeIconSize)
-    {
-        auto& attribute = MaybeResetAttribute<SearchAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.closeIconSize = closeIconSize;
-    }
+  void SetCloseIconSize(const Dimension &closeIconSize) {
+    auto &attribute =
+        MaybeResetAttribute<SearchAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.closeIconSize = closeIconSize;
+  }
 
-    const Dimension& GetCloseIconSize() const
-    {
-        auto& attribute = static_cast<SearchAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.closeIconSize;
-    }
+  const Dimension &GetCloseIconSize() const {
+    auto &attribute = static_cast<SearchAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.closeIconSize;
+  }
 
-    void SetCloseIconHotZoneHorizontal(const Dimension& closeIconHotZoneHorizontal)
-    {
-        auto& attribute = MaybeResetAttribute<SearchAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.closeIconHotZoneHorizontal = closeIconHotZoneHorizontal;
-    }
+  void
+  SetCloseIconHotZoneHorizontal(const Dimension &closeIconHotZoneHorizontal) {
+    auto &attribute =
+        MaybeResetAttribute<SearchAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.closeIconHotZoneHorizontal = closeIconHotZoneHorizontal;
+  }
 
-    const Dimension& GetCloseIconHotZoneHorizontal() const
-    {
-        auto& attribute = static_cast<SearchAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.closeIconHotZoneHorizontal;
-    }
+  const Dimension &GetCloseIconHotZoneHorizontal() const {
+    auto &attribute = static_cast<SearchAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.closeIconHotZoneHorizontal;
+  }
 
-    const std::string& GetSearchText() const
-    {
-        auto& attribute = static_cast<SearchAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.searchText;
-    }
+  const std::string &GetSearchText() const {
+    auto &attribute = static_cast<SearchAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.searchText;
+  }
 
-    void SetSearchText(const std::string& searchText)
-    {
-        auto& attribute = MaybeResetAttribute<SearchAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.searchText = searchText;
-    }
+  void SetSearchText(const std::string &searchText) {
+    auto &attribute =
+        MaybeResetAttribute<SearchAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.searchText = searchText;
+  }
 
-    const std::string& GetCloseIconSrc() const
-    {
-        auto& attribute = static_cast<SearchAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.closeIconSrc;
-    }
+  const std::string &GetCloseIconSrc() const {
+    auto &attribute = static_cast<SearchAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.closeIconSrc;
+  }
 
-    void SetCloseIconSrc(const std::string& closeIconSrc)
-    {
-        auto& attribute = MaybeResetAttribute<SearchAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.closeIconSrc = closeIconSrc;
-    }
+  void SetCloseIconSrc(const std::string &closeIconSrc) {
+    auto &attribute =
+        MaybeResetAttribute<SearchAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.closeIconSrc = closeIconSrc;
+  }
 
-    void SetChangeEventId(const EventMarker& changeEventId)
-    {
-        auto& event = MaybeResetEvent<SearchEvent>(EventTag::SPECIALIZED_EVENT);
-        event.changeEventId = changeEventId;
-    }
+  void SetChangeEventId(const EventMarker &changeEventId) {
+    auto &event = MaybeResetEvent<SearchEvent>(EventTag::SPECIALIZED_EVENT);
+    event.changeEventId = changeEventId;
+  }
 
-    const EventMarker& GetChangeEventId() const
-    {
-        auto& event = static_cast<SearchEvent&>(GetEvent(EventTag::SPECIALIZED_EVENT));
-        return event.changeEventId;
-    }
+  const EventMarker &GetChangeEventId() const {
+    auto &event =
+        static_cast<SearchEvent &>(GetEvent(EventTag::SPECIALIZED_EVENT));
+    return event.changeEventId;
+  }
 
-    void SetSubmitEventId(const EventMarker& submitEventId)
-    {
-        auto& event = MaybeResetEvent<SearchEvent>(EventTag::SPECIALIZED_EVENT);
-        event.submitEventId = submitEventId;
-    }
+  void SetSubmitEventId(const EventMarker &submitEventId) {
+    auto &event = MaybeResetEvent<SearchEvent>(EventTag::SPECIALIZED_EVENT);
+    event.submitEventId = submitEventId;
+  }
 
-    const EventMarker& GetSubmitEventId() const
-    {
-        auto& event = static_cast<SearchEvent&>(GetEvent(EventTag::SPECIALIZED_EVENT));
-        return event.submitEventId;
-    }
+  const EventMarker &GetSubmitEventId() const {
+    auto &event =
+        static_cast<SearchEvent &>(GetEvent(EventTag::SPECIALIZED_EVENT));
+    return event.submitEventId;
+  }
 
-    void SetSubmitEvent(const std::function<void(const std::string&)>& submitEvent)
-    {
-        auto& event = MaybeResetEvent<SearchEvent>(EventTag::SPECIALIZED_EVENT);
-        event.submitEvent = submitEvent;
-    }
+  void
+  SetSubmitEvent(const std::function<void(const std::string &)> &submitEvent) {
+    auto &event = MaybeResetEvent<SearchEvent>(EventTag::SPECIALIZED_EVENT);
+    event.submitEvent = submitEvent;
+  }
 
-    const std::function<void(const std::string&)>& GetSubmitEvent() const
-    {
-        auto& event = static_cast<SearchEvent&>(GetEvent(EventTag::SPECIALIZED_EVENT));
-        return event.submitEvent;
-    }
+  const std::function<void(const std::string &)> &GetSubmitEvent() const {
+    auto &event =
+        static_cast<SearchEvent &>(GetEvent(EventTag::SPECIALIZED_EVENT));
+    return event.submitEvent;
+  }
 
-    RefPtr<Decoration> GetDecoration() const
-    {
-        auto& style = static_cast<SearchStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.decoration;
-    }
+  RefPtr<Decoration> GetDecoration() const {
+    auto &style =
+        static_cast<SearchStyle &>(GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.decoration;
+  }
 
-    void SetDecoration(const RefPtr<Decoration>& decoration)
-    {
-        auto& style = MaybeResetStyle<SearchStyle>(StyleTag::SPECIALIZED_STYLE);
-        style.decoration = decoration;
-    }
+  void SetDecoration(const RefPtr<Decoration> &decoration) {
+    auto &style = MaybeResetStyle<SearchStyle>(StyleTag::SPECIALIZED_STYLE);
+    style.decoration = decoration;
+  }
 
-    const Color& GetHoverColor() const
-    {
-        auto& style = static_cast<SearchStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.hoverColor;
-    }
+  const Color &GetHoverColor() const {
+    auto &style =
+        static_cast<SearchStyle &>(GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.hoverColor;
+  }
 
-    void SetHoverColor(const Color& hoverColor)
-    {
-        auto& style = MaybeResetStyle<SearchStyle>(StyleTag::SPECIALIZED_STYLE);
-        style.hoverColor = hoverColor;
-    }
+  void SetHoverColor(const Color &hoverColor) {
+    auto &style = MaybeResetStyle<SearchStyle>(StyleTag::SPECIALIZED_STYLE);
+    style.hoverColor = hoverColor;
+  }
 
-    const Color& GetPressColor() const
-    {
-        auto& style = static_cast<SearchStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.pressColor;
-    }
+  const Color &GetPressColor() const {
+    auto &style =
+        static_cast<SearchStyle &>(GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.pressColor;
+  }
 
-    void SetPressColor(const Color& pressColor)
-    {
-        auto& style = MaybeResetStyle<SearchStyle>(StyleTag::SPECIALIZED_STYLE);
-        style.pressColor = pressColor;
-    }
+  void SetPressColor(const Color &pressColor) {
+    auto &style = MaybeResetStyle<SearchStyle>(StyleTag::SPECIALIZED_STYLE);
+    style.pressColor = pressColor;
+  }
 
-    const RefPtr<TextFieldDeclaration>& GetTextFieldDeclaration() const
-    {
-        return textFieldDeclaration_;
-    }
+  const RefPtr<TextFieldDeclaration> &GetTextFieldDeclaration() const {
+    return textFieldDeclaration_;
+  }
 
-    void SetTextFieldDeclaration(const RefPtr<TextFieldDeclaration>& textFieldDeclaration)
-    {
-        textFieldDeclaration_ = textFieldDeclaration;
-    }
+  void SetTextFieldDeclaration(
+      const RefPtr<TextFieldDeclaration> &textFieldDeclaration) {
+    textFieldDeclaration_ = textFieldDeclaration;
+  }
 
-    const RefPtr<TextEditController>& GetTextEditController() const
-    {
-        return textEditController_;
-    }
+  const RefPtr<TextEditController> &GetTextEditController() const {
+    return textEditController_;
+  }
 
-    void SetTextEditController(const RefPtr<TextEditController>& controller)
-    {
-        textEditController_ = controller;
-    }
+  void SetTextEditController(const RefPtr<TextEditController> &controller) {
+    textEditController_ = controller;
+  }
 
-    void SetPlaceHoldStyle(const TextStyle& textstyle)
-    {
-        auto& style = MaybeResetStyle<SearchStyle>(StyleTag::SPECIALIZED_STYLE);
-        style.placeHoldStyle = textstyle;
-    }
+  void SetPlaceHoldStyle(const TextStyle &textstyle) {
+    auto &style = MaybeResetStyle<SearchStyle>(StyleTag::SPECIALIZED_STYLE);
+    style.placeHoldStyle = textstyle;
+  }
 
-    void SetEditingStyle(const TextStyle& textstyle)
-    {
-        auto& style = MaybeResetStyle<SearchStyle>(StyleTag::SPECIALIZED_STYLE);
-        style.editingStyle = textstyle;
-    }
+  void SetEditingStyle(const TextStyle &textstyle) {
+    auto &style = MaybeResetStyle<SearchStyle>(StyleTag::SPECIALIZED_STYLE);
+    style.editingStyle = textstyle;
+  }
 
-    const TextStyle& GetPlaceHoldStyle() const
-    {
-        auto& style = static_cast<SearchStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.placeHoldStyle;
-    }
+  const TextStyle &GetPlaceHoldStyle() const {
+    auto &style =
+        static_cast<SearchStyle &>(GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.placeHoldStyle;
+  }
 
-    const TextStyle& GetEditingStyle() const
-    {
-        auto& style = static_cast<SearchStyle&>(GetStyle(StyleTag::SPECIALIZED_STYLE));
-        return style.editingStyle;
-    }
+  const TextStyle &GetEditingStyle() const {
+    auto &style =
+        static_cast<SearchStyle &>(GetStyle(StyleTag::SPECIALIZED_STYLE));
+    return style.editingStyle;
+  }
 
 protected:
-    void InitSpecialized() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool SetSpecializedEvent(int32_t pageId, const std::string& eventId, const std::string& event) override;
-    void CallSpecializedMethod(const std::string& method, const std::string& args) override;
+  void InitSpecialized() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool SetSpecializedEvent(int32_t pageId, const std::string &eventId,
+                           const std::string &event) override;
+  void CallSpecializedMethod(const std::string &method,
+                             const std::string &args) override;
 
 private:
-    bool hasBoxRadius_ = false;
-    bool isPaddingChanged_ = true;
-    RefPtr<TextEditController> textEditController_;
-    RefPtr<TextFieldDeclaration> textFieldDeclaration_;
+  bool hasBoxRadius_ = false;
+  bool isPaddingChanged_ = true;
+  RefPtr<TextEditController> textEditController_;
+  RefPtr<TextFieldDeclaration> textFieldDeclaration_;
 };
 
 } // namespace OHOS::Ace

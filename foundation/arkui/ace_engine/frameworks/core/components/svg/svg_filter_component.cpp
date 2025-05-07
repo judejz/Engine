@@ -20,40 +20,35 @@
 
 namespace OHOS::Ace {
 
-SvgFilterComponent::SvgFilterComponent()
-{
-    InitDeclaration();
+SvgFilterComponent::SvgFilterComponent() { InitDeclaration(); }
+
+SvgFilterComponent::SvgFilterComponent(
+    const std::list<RefPtr<Component>> &children)
+    : ComponentGroup(children) {
+  InitDeclaration();
 }
 
-SvgFilterComponent::SvgFilterComponent(const std::list<RefPtr<Component>>& children) : ComponentGroup(children)
-{
-    InitDeclaration();
+void SvgFilterComponent::InitDeclaration() {
+  if (!declaration_) {
+    declaration_ = AceType::MakeRefPtr<SvgFilterDeclaration>();
+    declaration_->Init();
+    declaration_->InitializeStyle();
+  }
 }
 
-void SvgFilterComponent::InitDeclaration()
-{
-    if (!declaration_) {
-        declaration_ = AceType::MakeRefPtr<SvgFilterDeclaration>();
-        declaration_->Init();
-        declaration_->InitializeStyle();
-    }
+RefPtr<Element> SvgFilterComponent::CreateElement() {
+  return AceType::MakeRefPtr<SvgFilterElement>();
 }
 
-RefPtr<Element> SvgFilterComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<SvgFilterElement>();
+RefPtr<RenderNode> SvgFilterComponent::CreateRenderNode() {
+  return RenderSvgFilter::Create();
 }
 
-RefPtr<RenderNode> SvgFilterComponent::CreateRenderNode()
-{
-    return RenderSvgFilter::Create();
-}
-
-void SvgFilterComponent::SetDeclaration(const RefPtr<SvgFilterDeclaration>& declaration)
-{
-    if (declaration) {
-        declaration_ = declaration;
-    }
+void SvgFilterComponent::SetDeclaration(
+    const RefPtr<SvgFilterDeclaration> &declaration) {
+  if (declaration) {
+    declaration_ = declaration;
+  }
 }
 
 } // namespace OHOS::Ace

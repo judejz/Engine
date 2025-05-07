@@ -19,34 +19,33 @@
 #include <cstdint>
 
 #include "base/utils/measure_util.h"
-#include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
-
+#include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 // using namespace OHOS::Ace;
 
 extern "C" {
 typedef struct CJMeasureContextToC {
-    char* textContent;
-    char* fontWeight;
-    char* fontFamily;
-    NativeOptionLength constraintWidth;
-    NativeOptionLength fontSize;
-    NativeOptionLength lineHeight;
-    NativeOptionLength baselineOffset;
-    NativeOptionLength letterSpacing;
-    NativeOptionLength textIndent;
-    uint32_t maxLines;
-    int32_t textAlign;
-    int32_t fontStyle;
-    int32_t overflow;
-    int32_t textCase;
-    int32_t wordBreak;
+  char *textContent;
+  char *fontWeight;
+  char *fontFamily;
+  NativeOptionLength constraintWidth;
+  NativeOptionLength fontSize;
+  NativeOptionLength lineHeight;
+  NativeOptionLength baselineOffset;
+  NativeOptionLength letterSpacing;
+  NativeOptionLength textIndent;
+  uint32_t maxLines;
+  int32_t textAlign;
+  int32_t fontStyle;
+  int32_t overflow;
+  int32_t textCase;
+  int32_t wordBreak;
 } CJMeasureContextToC;
 
 typedef struct CJSize {
-    double width;
-    double height;
+  double width;
+  double height;
 } CJSize;
 
 CJ_EXPORT double FfiMeasureText(const CJMeasureContextToC cjcontext);

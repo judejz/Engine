@@ -16,16 +16,15 @@
 #include "rosen_render_pattern_lock.h"
 
 namespace OHOS::Ace::V2 {
-RefPtr<RenderNode> RenderPatternLock::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderPatternLock::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderPatternLock>();
+    return AceType::MakeRefPtr<RosenRenderPatternLock>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace::V2

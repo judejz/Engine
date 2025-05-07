@@ -30,361 +30,300 @@
 namespace OHOS::Ace {
 
 class RenderBoxBase : public RenderNode {
-    DECLARE_ACE_TYPE(RenderBoxBase, RenderNode);
+  DECLARE_ACE_TYPE(RenderBoxBase, RenderNode);
 
 public:
-    using LayoutCallback = std::function<void()>;
+  using LayoutCallback = std::function<void()>;
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    void Dump() override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  void Dump() override;
 
-    Offset GetPaintPosition() const;
-    const Size& GetPaintSize() const;
-    void SetPaintSize(const Size& paintSize);
-    virtual Size GetBorderSize() const;
-    double CalculateHeightPercent(double percent) const; // add for text filed
-    virtual void DrawOnPixelMap() {}
+  Offset GetPaintPosition() const;
+  const Size &GetPaintSize() const;
+  void SetPaintSize(const Size &paintSize);
+  virtual Size GetBorderSize() const;
+  double CalculateHeightPercent(double percent) const; // add for text filed
+  virtual void DrawOnPixelMap() {}
 
-    FloatPropertyAnimatable::SetterMap GetFloatPropertySetterMap() override;
-    FloatPropertyAnimatable::GetterMap GetFloatPropertyGetterMap() override;
+  FloatPropertyAnimatable::SetterMap GetFloatPropertySetterMap() override;
+  FloatPropertyAnimatable::GetterMap GetFloatPropertyGetterMap() override;
 
-    void OnAttachContext() override
-    {
-        width_.SetContextAndCallback(context_, [weak = WeakClaim(this)] {
-            auto renderBox = weak.Upgrade();
-            if (renderBox) {
-                renderBox->OnAnimationCallback();
-            }
-        });
-        height_.SetContextAndCallback(context_, [weak = WeakClaim(this)] {
-            auto renderBox = weak.Upgrade();
-            if (renderBox) {
-                renderBox->OnAnimationCallback();
-            }
-        });
-        marginOrigin_.SetContextAndCallback(context_, [weak = WeakClaim(this)] {
-            auto renderBox = weak.Upgrade();
-            if (renderBox) {
-                renderBox->OnAnimationCallback();
-            }
-        });
-        paddingOrigin_.SetContextAndCallback(context_, [weak = WeakClaim(this)] {
-            auto renderBox = weak.Upgrade();
-            if (renderBox) {
-                renderBox->OnAnimationCallback();
-            }
-        });
-        aspectRatio_.SetContextAndCallback(context_, [weak = WeakClaim(this)] {
-            auto renderBox = weak.Upgrade();
-            if (renderBox) {
-                renderBox->OnAnimationCallback();
-            }
-        });
+  void OnAttachContext() override {
+    width_.SetContextAndCallback(context_, [weak = WeakClaim(this)] {
+      auto renderBox = weak.Upgrade();
+      if (renderBox) {
+        renderBox->OnAnimationCallback();
+      }
+    });
+    height_.SetContextAndCallback(context_, [weak = WeakClaim(this)] {
+      auto renderBox = weak.Upgrade();
+      if (renderBox) {
+        renderBox->OnAnimationCallback();
+      }
+    });
+    marginOrigin_.SetContextAndCallback(context_, [weak = WeakClaim(this)] {
+      auto renderBox = weak.Upgrade();
+      if (renderBox) {
+        renderBox->OnAnimationCallback();
+      }
+    });
+    paddingOrigin_.SetContextAndCallback(context_, [weak = WeakClaim(this)] {
+      auto renderBox = weak.Upgrade();
+      if (renderBox) {
+        renderBox->OnAnimationCallback();
+      }
+    });
+    aspectRatio_.SetContextAndCallback(context_, [weak = WeakClaim(this)] {
+      auto renderBox = weak.Upgrade();
+      if (renderBox) {
+        renderBox->OnAnimationCallback();
+      }
+    });
+  }
+
+  virtual const Color &GetColor() const { return Color::TRANSPARENT; }
+
+  virtual void UpdateStyleFromRenderNode(PropertyAnimatableType type) {}
+
+  AnimatableDimension GetMargin(const DimensionHelper &helper) const {
+    return helper.Get(marginOrigin_);
+  }
+
+  void SetMargin(const AnimatableDimension &value,
+                 const DimensionHelper &helper) // add for animation
+  {
+    if (helper.Set(value, &marginOrigin_)) {
+      MarkNeedLayout();
     }
+  }
 
-    virtual const Color& GetColor() const
-    {
-        return Color::TRANSPARENT;
+  AnimatableDimension GetPadding(const DimensionHelper &helper) const {
+    return helper.Get(paddingOrigin_);
+  }
+
+  void SetPadding(const AnimatableDimension &value,
+                  const DimensionHelper &helper) // add for animation
+  {
+    if (helper.Set(value, &paddingOrigin_)) {
+      MarkNeedLayout();
     }
+  }
 
-    virtual void UpdateStyleFromRenderNode(PropertyAnimatableType type) {}
+  void SetPadding(const Edge &padding) {
+    paddingOrigin_ = padding;
+    MarkNeedLayout();
+  }
 
-    AnimatableDimension GetMargin(const DimensionHelper& helper) const
-    {
-        return helper.Get(marginOrigin_);
+  double GetWidth() const // add for animation
+  {
+    return width_.Value();
+  }
+
+  double GetHeight() const // add for animation
+  {
+    return height_.Value();
+  }
+
+  virtual void SetWidth(double width) // add for animation
+  {
+    if (GreatOrEqual(width, 0.0) && !NearEqual(width_.Value(), width)) {
+      width_.SetValue(width);
+      MarkNeedLayout();
     }
+  }
 
-    void SetMargin(const AnimatableDimension& value, const DimensionHelper& helper) // add for animation
-    {
-        if (helper.Set(value, &marginOrigin_)) {
-            MarkNeedLayout();
-        }
+  virtual void SetHeight(double height) // add for animation
+  {
+    if (GreatOrEqual(height, 0.0) && !NearEqual(height_.Value(), height)) {
+      height_.SetValue(height);
+      MarkNeedLayout();
     }
+  }
 
-    AnimatableDimension GetPadding(const DimensionHelper& helper) const
-    {
-        return helper.Get(paddingOrigin_);
+  virtual void SetWidth(const Dimension &width) // add for animation
+  {
+    if (width_ != width) {
+      width_ = width;
+      MarkNeedLayout();
     }
+  }
 
-    void SetPadding(const AnimatableDimension& value, const DimensionHelper& helper) // add for animation
-    {
-        if (helper.Set(value, &paddingOrigin_)) {
-            MarkNeedLayout();
-        }
-    }
+  Dimension GetWidthDimension() const { return width_; }
 
-    void SetPadding(const Edge& padding)
-    {
-        paddingOrigin_ = padding;
-        MarkNeedLayout();
+  virtual void SetHeight(const Dimension &height) // add for animation
+  {
+    if (height_ != height) {
+      height_ = height;
+      MarkNeedLayout();
     }
+  }
 
-    double GetWidth() const // add for animation
-    {
-        return width_.Value();
-    }
+  Dimension GetHeightDimension() const { return height_; }
 
-    double GetHeight() const // add for animation
-    {
-        return height_.Value();
-    }
+  EdgePx GetMargin() const { return margin_; }
 
-    virtual void SetWidth(double width) // add for animation
-    {
-        if (GreatOrEqual(width, 0.0) && !NearEqual(width_.Value(), width)) {
-            width_.SetValue(width);
-            MarkNeedLayout();
-        }
-    }
+  EdgePx GetPadding() const { return padding_; }
 
-    virtual void SetHeight(double height) // add for animation
-    {
-        if (GreatOrEqual(height, 0.0) && !NearEqual(height_.Value(), height)) {
-            height_.SetValue(height);
-            MarkNeedLayout();
-        }
-    }
+  Size GetMarginSize() const { return margin_.GetLayoutSize(); }
 
-    virtual void SetWidth(const Dimension& width) // add for animation
-    {
-        if (width_ != width) {
-            width_ = width;
-            MarkNeedLayout();
-        }
-    }
+  Size GetPaddingSize() const { return padding_.GetLayoutSize(); }
 
-    Dimension GetWidthDimension() const
-    {
-        return width_;
-    }
+  void SetLayoutCallback(LayoutCallback &&layoutCallback) {
+    layoutCallback_ = layoutCallback;
+  }
 
-    virtual void SetHeight(const Dimension& height) // add for animation
-    {
-        if (height_ != height) {
-            height_ = height;
-            MarkNeedLayout();
-        }
-    }
+  const Rect &GetTouchArea() const { return touchArea_; }
 
-    Dimension GetHeightDimension() const
-    {
-        return height_;
-    }
+  void SetConstraints(const LayoutParam &constraints) {
+    constraints_ = constraints;
+    MarkNeedLayout();
+  }
+  const LayoutParam &GetConstraints() { return constraints_; }
 
-    EdgePx GetMargin() const
-    {
-        return margin_;
-    }
+  void SetBoxFlex(BoxFlex flex) { flex_ = flex; }
 
-    EdgePx GetPadding() const
-    {
-        return padding_;
-    }
+  AlignDeclarationPtr GetAlignDeclarationPtr() const { return alignPtr_; }
 
-    Size GetMarginSize() const
-    {
-        return margin_.GetLayoutSize();
-    }
+  AlignDeclaration::Edge GetUseAlignSide() const { return alignSide_; }
 
-    Size GetPaddingSize() const
-    {
-        return padding_.GetLayoutSize();
-    }
+  const Dimension &GetUseAlignOffset() const { return alignItemOffset_; }
 
-    void SetLayoutCallback(LayoutCallback&& layoutCallback)
-    {
-        layoutCallback_ = layoutCallback;
-    }
+  virtual void CalculateAlignDeclaration();
 
-    const Rect& GetTouchArea() const
-    {
-        return touchArea_;
-    }
+  const Alignment &GetAlign() const { return align_; }
 
-    void SetConstraints(const LayoutParam& constraints)
-    {
-        constraints_ = constraints;
-        MarkNeedLayout();
-    }
-    const LayoutParam& GetConstraints()
-    {
-        return constraints_;
-    }
+  double GetAspectRatio() const { return aspectRatio_.Value(); }
 
-    void SetBoxFlex(BoxFlex flex)
-    {
-        flex_ = flex;
-    }
+  void SetAspectRatio(const Dimension &aspectRatio) {
+    aspectRatio_ = aspectRatio;
+  }
 
-    AlignDeclarationPtr GetAlignDeclarationPtr() const
-    {
-        return alignPtr_;
-    }
+  const RefPtr<ClipPath> &GetClipPath() const { return clipPath_; }
 
-    AlignDeclaration::Edge GetUseAlignSide() const
-    {
-        return alignSide_;
-    }
+  bool GetBoxClipFlag() const { return boxClipFlag_; }
 
-    const Dimension& GetUseAlignOffset() const
-    {
-        return alignItemOffset_;
-    }
+  const RefPtr<Mask> &GetMask() const { return mask_; }
 
-    virtual void CalculateAlignDeclaration();
+  const RefPtr<GridColumnInfo> &GetGridColumnInfo() const {
+    return gridColumnInfo_;
+  }
 
-    const Alignment& GetAlign() const
-    {
-        return align_;
-    }
+  const RefPtr<GridContainerInfo> &GetGridContainerInfo() const {
+    return gridContainerInfo_;
+  }
 
-    double GetAspectRatio() const
-    {
-        return aspectRatio_.Value();
-    }
+  const RefPtr<PixelMap> &GetPixelMap() const { return pixelMap_; }
 
-    void SetAspectRatio(const Dimension& aspectRatio)
-    {
-        aspectRatio_ = aspectRatio;
-    }
+  Rect GetPaintRectExcludeMargin() const {
+    Rect rect;
+    rect.SetSize(paintSize_);
+    rect.SetOffset(GetPaintRect().GetOffset() +
+                   Offset(margin_.LeftPx(), margin_.TopPx()));
+    return rect;
+  }
 
-    const RefPtr<ClipPath>& GetClipPath() const
-    {
-        return clipPath_;
-    }
-
-    bool GetBoxClipFlag() const
-    {
-        return boxClipFlag_;
-    }
-
-    const RefPtr<Mask>& GetMask() const
-    {
-        return mask_;
-    }
-
-    const RefPtr<GridColumnInfo>& GetGridColumnInfo() const
-    {
-        return gridColumnInfo_;
-    }
-
-    const RefPtr<GridContainerInfo>& GetGridContainerInfo() const
-    {
-        return gridContainerInfo_;
-    }
-
-    const RefPtr<PixelMap>& GetPixelMap() const
-    {
-        return pixelMap_;
-    }
-
-    Rect GetPaintRectExcludeMargin() const
-    {
-        Rect rect;
-        rect.SetSize(paintSize_);
-        rect.SetOffset(GetPaintRect().GetOffset() + Offset(margin_.LeftPx(), margin_.TopPx()));
-        return rect;
-    }
-
-    const  WeakPtr<BoxComponent> GetBoxComponent() const
-    {
-        return boxComponent_;
-    }
+  const WeakPtr<BoxComponent> GetBoxComponent() const { return boxComponent_; }
 
 protected:
-    void ClearRenderObject() override;
-    virtual Offset GetBorderOffset() const;
-    virtual Radius GetBorderRadius() const;
+  void ClearRenderObject() override;
+  virtual Offset GetBorderOffset() const;
+  virtual Radius GetBorderRadius() const;
 
-    EdgePx ConvertEdgeToPx(const Edge& edge, bool additional);
-    double ConvertMarginToPx(CalcDimension dimension, bool vertical, bool additional) const;
-    double ConvertDimensionToPx(CalcDimension dimension, bool vertical, bool defaultZero = false) const;
-    double ConvertHorizontalDimensionToPx(CalcDimension dimension, bool defaultZero = false) const;
-    double ConvertVerticalDimensionToPx(CalcDimension dimension, bool defaultZero = false) const;
-    void CalculateWidth();
-    void CalculateHeight();
-    Edge SetAutoMargin(FlexDirection flexDir, double freeSpace, bool isFirst);
-    void CalculateAutoMargin();
-    void ConvertMarginPaddingToPx();
-    void ConvertConstraintsToPx();
-    void CalculateGridLayoutSize();
-    void CalculateSelfLayoutParam();
-    void SetChildLayoutParam();
-    void ConvertPaddingForLayoutInBox();
-    void CalculateSelfLayoutSize();
-    void CalculateChildPosition();
-    void AdjustSizeByAspectRatio();
-    virtual void OnAnimationCallback();
+  EdgePx ConvertEdgeToPx(const Edge &edge, bool additional);
+  double ConvertMarginToPx(CalcDimension dimension, bool vertical,
+                           bool additional) const;
+  double ConvertDimensionToPx(CalcDimension dimension, bool vertical,
+                              bool defaultZero = false) const;
+  double ConvertHorizontalDimensionToPx(CalcDimension dimension,
+                                        bool defaultZero = false) const;
+  double ConvertVerticalDimensionToPx(CalcDimension dimension,
+                                      bool defaultZero = false) const;
+  void CalculateWidth();
+  void CalculateHeight();
+  Edge SetAutoMargin(FlexDirection flexDir, double freeSpace, bool isFirst);
+  void CalculateAutoMargin();
+  void ConvertMarginPaddingToPx();
+  void ConvertConstraintsToPx();
+  void CalculateGridLayoutSize();
+  void CalculateSelfLayoutParam();
+  void SetChildLayoutParam();
+  void ConvertPaddingForLayoutInBox();
+  void CalculateSelfLayoutSize();
+  void CalculateChildPosition();
+  void AdjustSizeByAspectRatio();
+  virtual void OnAnimationCallback();
 
-    AnimatableDimension width_ { AnimatableDimension(-1.0, DimensionUnit::PX) };  // exclude margin
-    AnimatableDimension height_ { AnimatableDimension(-1.0, DimensionUnit::PX) }; // exclude margin
-    AnimatableDimension aspectRatio_ = AnimatableDimension();
+  AnimatableDimension width_{
+      AnimatableDimension(-1.0, DimensionUnit::PX)}; // exclude margin
+  AnimatableDimension height_{
+      AnimatableDimension(-1.0, DimensionUnit::PX)}; // exclude margin
+  AnimatableDimension aspectRatio_ = AnimatableDimension();
 
-    BoxFlex flex_ = BoxFlex::FLEX_NO;
-    LayoutParam constraints_ = LayoutParam(Size(), Size()); // exclude margin
-    EdgePx padding_;
-    EdgePx margin_;
-    Alignment align_;
-    Size paintSize_; // exclude margin
-    Rect touchArea_; // exclude margin
-    bool deliverMinToChild_ = true;
-    bool scrollPage_ = false;
-    uint32_t percentFlag_ = 0;
-    bool layoutInBox_ = false;
-    Edge paddingOrigin_;
-    Edge marginOrigin_;
-    DisplayType displayType_;
-    LayoutCallback layoutCallback_;
-    bool useLiteStyle_ = false;
-    Overflow overflow_ = Overflow::OBSERVABLE;
-    bool isChildOverflow_ = false;
-    RefPtr<ClipPath> clipPath_;
-    RefPtr<Mask> mask_;
-    BoxSizing boxSizing_ = BoxSizing::BORDER_BOX;
-    WeakPtr<BoxComponent> boxComponent_;
+  BoxFlex flex_ = BoxFlex::FLEX_NO;
+  LayoutParam constraints_ = LayoutParam(Size(), Size()); // exclude margin
+  EdgePx padding_;
+  EdgePx margin_;
+  Alignment align_;
+  Size paintSize_; // exclude margin
+  Rect touchArea_; // exclude margin
+  bool deliverMinToChild_ = true;
+  bool scrollPage_ = false;
+  uint32_t percentFlag_ = 0;
+  bool layoutInBox_ = false;
+  Edge paddingOrigin_;
+  Edge marginOrigin_;
+  DisplayType displayType_;
+  LayoutCallback layoutCallback_;
+  bool useLiteStyle_ = false;
+  Overflow overflow_ = Overflow::OBSERVABLE;
+  bool isChildOverflow_ = false;
+  RefPtr<ClipPath> clipPath_;
+  RefPtr<Mask> mask_;
+  BoxSizing boxSizing_ = BoxSizing::BORDER_BOX;
+  WeakPtr<BoxComponent> boxComponent_;
 
-    bool isUseAlign_ = false;
-    AlignDeclarationPtr alignPtr_ = nullptr;
-    AlignDeclaration::Edge alignSide_ { AlignDeclaration::Edge::AUTO };
-    Dimension alignItemOffset_;
-    Offset alignOffset_;
-    bool boxClipFlag_ = false;
-    RefPtr<PixelMap> pixelMap_ = nullptr;
+  bool isUseAlign_ = false;
+  AlignDeclarationPtr alignPtr_ = nullptr;
+  AlignDeclaration::Edge alignSide_{AlignDeclaration::Edge::AUTO};
+  Dimension alignItemOffset_;
+  Offset alignOffset_;
+  bool boxClipFlag_ = false;
+  RefPtr<PixelMap> pixelMap_ = nullptr;
 
 private:
-    bool IsSizeValid(const Dimension& value, double maxLimit);
-    bool IsDeclarativePara();
+  bool IsSizeValid(const Dimension &value, double maxLimit);
+  bool IsDeclarativePara();
 
-    Edge additionalPadding_;
-    bool useFlexWidth_ = false;
-    bool useFlexHeight_ = false;
-    bool selfDefineWidth_ = false;
-    bool selfDefineHeight_ = false;
-    double selfMaxWidth_ = Size::INFINITE_SIZE;  // exclude margin
-    double selfMinWidth_ = 0.0;                  // exclude margin
-    double selfMaxHeight_ = Size::INFINITE_SIZE; // exclude margin
-    double selfMinHeight_ = 0.0;                 // exclude margin
-    CalcDimension minWidth_ = Dimension();
-    CalcDimension minHeight_ = Dimension();
-    CalcDimension maxWidth_ = Dimension();
-    CalcDimension maxHeight_ = Dimension();
+  Edge additionalPadding_;
+  bool useFlexWidth_ = false;
+  bool useFlexHeight_ = false;
+  bool selfDefineWidth_ = false;
+  bool selfDefineHeight_ = false;
+  double selfMaxWidth_ = Size::INFINITE_SIZE;  // exclude margin
+  double selfMinWidth_ = 0.0;                  // exclude margin
+  double selfMaxHeight_ = Size::INFINITE_SIZE; // exclude margin
+  double selfMinHeight_ = 0.0;                 // exclude margin
+  CalcDimension minWidth_ = Dimension();
+  CalcDimension minHeight_ = Dimension();
+  CalcDimension maxWidth_ = Dimension();
+  CalcDimension maxHeight_ = Dimension();
 
-    // result for layout
-    LayoutParam selfLayoutParam_; // include margin
-    Size selfLayoutSize_;         // include margin
-    LayoutParam childLayoutParam_;
-    Size childSize_;
-    Offset childPosition_;
+  // result for layout
+  LayoutParam selfLayoutParam_; // include margin
+  Size selfLayoutSize_;         // include margin
+  LayoutParam childLayoutParam_;
+  Size childSize_;
+  Offset childPosition_;
 
-    bool needReCalc_ = false;
-    Edge marginBackup_;
-    double childWidth_ = 0.0;
-    double childHeight_ = 0.0;
+  bool needReCalc_ = false;
+  Edge marginBackup_;
+  double childWidth_ = 0.0;
+  double childHeight_ = 0.0;
 
-    // grid layout
-    RefPtr<GridColumnInfo> gridColumnInfo_;
-    RefPtr<GridContainerInfo> gridContainerInfo_;
+  // grid layout
+  RefPtr<GridColumnInfo> gridColumnInfo_;
+  RefPtr<GridContainerInfo> gridContainerInfo_;
 };
 
 } // namespace OHOS::Ace

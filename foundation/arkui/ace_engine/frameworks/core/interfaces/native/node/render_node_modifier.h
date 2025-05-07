@@ -19,8 +19,8 @@
 #include "core/interfaces/native/node/node_api.h"
 
 namespace OHOS::Ace::NG::NodeModifier {
-const ArkUIRenderNodeModifier* GetRenderNodeModifier();
-const CJUIRenderNodeModifier* GetCJUIRenderNodeModifier();
-} // namespace OHOS::Ace::NG
+const ArkUIRenderNodeModifier *GetRenderNodeModifier();
+const CJUIRenderNodeModifier *GetCJUIRenderNodeModifier();
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_RENDER_NODE_MODIFIER_H

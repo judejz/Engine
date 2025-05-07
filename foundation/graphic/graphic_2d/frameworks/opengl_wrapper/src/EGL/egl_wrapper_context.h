@@ -16,34 +16,30 @@
 #ifndef FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_CONTEXT_H
 #define FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_CONTEXT_H
 
-#include <EGL/egl.h>
-#include "egl_wrapper_object.h"
 #include "egl_defs.h"
+#include "egl_wrapper_object.h"
+#include <EGL/egl.h>
 namespace OHOS {
 class EglWrapperDisplay;
 
 class EglWrapperContext : public EglWrapperObject {
 public:
-    EglWrapperContext(EglWrapperDisplay *disp, EGLContext context,
-        EGLint version = EglWrapperDispatchTable::GLESV1_INDEX);
-    void SetCurrentSurface(EGLSurface draw, EGLSurface read);
-    EGLSurface GetCurrentSurface(EGLint type) const;
-    static EglWrapperContext *GetWrapperContext(EGLContext ctx);
-    inline EGLContext GetEglContext() const
-    {
-        return context_;
-    };
-    inline EGLint GetEglVersion() const
-    {
-        return version_;
-    };
+  EglWrapperContext(EglWrapperDisplay *disp, EGLContext context,
+                    EGLint version = EglWrapperDispatchTable::GLESV1_INDEX);
+  void SetCurrentSurface(EGLSurface draw, EGLSurface read);
+  EGLSurface GetCurrentSurface(EGLint type) const;
+  static EglWrapperContext *GetWrapperContext(EGLContext ctx);
+  inline EGLContext GetEglContext() const { return context_; };
+  inline EGLint GetEglVersion() const { return version_; };
+
 protected:
-    ~EglWrapperContext() override;
+  ~EglWrapperContext() override;
+
 private:
-    EGLContext context_;
-    EGLSurface read_;
-    EGLSurface draw_;
-    EGLint version_;
+  EGLContext context_;
+  EGLSurface read_;
+  EGLSurface draw_;
+  EGLint version_;
 };
 } // namespace OHOS
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_CONTEXT_H

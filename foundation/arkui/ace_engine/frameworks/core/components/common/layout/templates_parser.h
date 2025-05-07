@@ -16,50 +16,60 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_COMMON_LAYOUT_TEMPLATES_PARSER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_COMMON_LAYOUT_TEMPLATES_PARSER_H
 
-#include "base/utils/noncopyable.h"
 #include "base/geometry/dimension.h"
+#include "base/utils/noncopyable.h"
 #include "core/pipeline/base/render_node.h"
 
 namespace OHOS::Ace {
 class TemplatesParser final : public NonCopyable {
 public:
-    TemplatesParser() = default;
-    ~TemplatesParser() override = default;
-    explicit TemplatesParser(const WeakPtr<RenderNode>& renderNode) : renderNode_(renderNode) {}
+  TemplatesParser() = default;
+  ~TemplatesParser() override = default;
+  explicit TemplatesParser(const WeakPtr<RenderNode> &renderNode)
+      : renderNode_(renderNode) {}
 
-    std::vector<double> ParseArgs(const WeakPtr<RenderNode>& node, const std::string& args, double size, double gap);
+  std::vector<double> ParseArgs(const WeakPtr<RenderNode> &node,
+                                const std::string &args, double size,
+                                double gap);
 
 private:
-    enum class RepeatType {
-        NONE = 0,
-        FIXED_COUNT,
-        AUTO_FILL,
-    };
+  enum class RepeatType {
+    NONE = 0,
+    FIXED_COUNT,
+    AUTO_FILL,
+  };
 
-    using Value = struct {
-        std::string str;
-        bool isRepeat = false;
-    };
+  using Value = struct {
+    std::string str;
+    bool isRepeat = false;
+  };
 
-    static void RTrim(std::string& str);
-    static std::string TrimTemplate(std::string& str);
-    static std::string GetRepeat(const std::string& str);
-    double ParseUnit(const Value& val, double size);
+  static void RTrim(std::string &str);
+  static std::string TrimTemplate(std::string &str);
+  static std::string GetRepeat(const std::string &str);
+  double ParseUnit(const Value &val, double size);
 
-    static void ConvertRepeatArgs(std::string& handledArg);
-    static std::vector<double> ParseArgs(const std::string& args, double size, double gap);
-    static std::vector<double> ParseAutoFill(const std::vector<std::string>& strs, double size, double gap);
+  static void ConvertRepeatArgs(std::string &handledArg);
+  static std::vector<double> ParseArgs(const std::string &args, double size,
+                                       double gap);
+  static std::vector<double> ParseAutoFill(const std::vector<std::string> &strs,
+                                           double size, double gap);
 
-    double ConvertVirtualSize(const std::string& val, const DimensionUnit& unit, double size);
-    static bool SplitTemplate(const std::string& str, std::vector<Value>& vec, bool isRepeat = false);
-    std::vector<double> ParseArgsWithAutoFill(const std::string& args, double size, double gap);
-    static bool CheckRepeatAndSplitString(
-        std::vector<std::string>& vec, std::string& repeat, std::vector<Value>& resultvec);
-    static bool CheckAutoFillParameter(
-        const std::string& args, double size, std::vector<double>& out,  std::vector<Value>& resultvec);
+  double ConvertVirtualSize(const std::string &val, const DimensionUnit &unit,
+                            double size);
+  static bool SplitTemplate(const std::string &str, std::vector<Value> &vec,
+                            bool isRepeat = false);
+  std::vector<double> ParseArgsWithAutoFill(const std::string &args,
+                                            double size, double gap);
+  static bool CheckRepeatAndSplitString(std::vector<std::string> &vec,
+                                        std::string &repeat,
+                                        std::vector<Value> &resultvec);
+  static bool CheckAutoFillParameter(const std::string &args, double size,
+                                     std::vector<double> &out,
+                                     std::vector<Value> &resultvec);
 
-    WeakPtr<RenderNode> renderNode_;
-    ACE_DISALLOW_COPY_AND_MOVE(TemplatesParser);
+  WeakPtr<RenderNode> renderNode_;
+  ACE_DISALLOW_COPY_AND_MOVE(TemplatesParser);
 };
 } // namespace OHOS::Ace
 

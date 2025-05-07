@@ -21,31 +21,33 @@
 
 namespace OHOS::Ace {
 
-void RenderSvgFeColorMatrix::Update(const RefPtr<Component>& component)
-{
-    const RefPtr<SvgFeColorMatrixComponent> feComponent = AceType::DynamicCast<SvgFeColorMatrixComponent>(component);
-    if (!feComponent) {
-        LOGW("line component is null");
-        return;
-    }
+void RenderSvgFeColorMatrix::Update(const RefPtr<Component> &component) {
+  const RefPtr<SvgFeColorMatrixComponent> feComponent =
+      AceType::DynamicCast<SvgFeColorMatrixComponent>(component);
+  if (!feComponent) {
+    LOGW("line component is null");
+    return;
+  }
 
-    auto& declaration = feComponent->GetDeclaration();
-    if (declaration) {
-        values_ = declaration->GetValues();
-        if (memset_s(matrix_, sizeof(matrix_), 0, sizeof(matrix_)) != EOK) {
-            return;
-        }
-        std::vector<float> matrix;
-        StringUtils::StringSplitter(values_, ' ', matrix);
-        if (matrix.empty()) {
-            StringUtils::StringSplitter(values_, ',', matrix);
-        }
-        for (int i = 0; i < int(sizeof(matrix_) / sizeof(float)) && i < (int)matrix.size(); i++) {
-            // tv skia is range 0.0 and 1.0
-            matrix_[i] = matrix[i];
-        }
-        SetFeCommonAttrs(declaration);
+  auto &declaration = feComponent->GetDeclaration();
+  if (declaration) {
+    values_ = declaration->GetValues();
+    if (memset_s(matrix_, sizeof(matrix_), 0, sizeof(matrix_)) != EOK) {
+      return;
     }
+    std::vector<float> matrix;
+    StringUtils::StringSplitter(values_, ' ', matrix);
+    if (matrix.empty()) {
+      StringUtils::StringSplitter(values_, ',', matrix);
+    }
+    for (int i = 0;
+         i < int(sizeof(matrix_) / sizeof(float)) && i < (int)matrix.size();
+         i++) {
+      // tv skia is range 0.0 and 1.0
+      matrix_[i] = matrix[i];
+    }
+    SetFeCommonAttrs(declaration);
+  }
 }
 
 } // namespace OHOS::Ace

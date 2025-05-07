@@ -21,57 +21,58 @@ namespace OHOS::Ace {
 
 using namespace Framework;
 
-void SvgFeFuncDeclaration::InitSpecialized()
-{
-    AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_FE_FUNC_ATTR);
+void SvgFeFuncDeclaration::InitSpecialized() {
+  AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_FE_FUNC_ATTR);
 }
 
-void SvgFeFuncDeclaration::InitializeStyle()
-{
-    // self attribute must be initialized first. Otherwise, may be initialized as a base attribute.
-    MaybeResetAttribute<SvgFeFuncAttribute>(AttributeTag::SPECIALIZED_ATTR);
+void SvgFeFuncDeclaration::InitializeStyle() {
+  // self attribute must be initialized first. Otherwise, may be initialized as
+  // a base attribute.
+  MaybeResetAttribute<SvgFeFuncAttribute>(AttributeTag::SPECIALIZED_ATTR);
 }
 
-bool SvgFeFuncDeclaration::SetSpecializedValue(const std::pair<std::string, std::string>& attr)
-{
-    static const LinearMapNode<void (*)(const std::string&, SvgFeFuncDeclaration&)> attrs[] = {
-        { DOM_SVG_FE_AMPLITUDE,
-            [](const std::string& val, SvgFeFuncDeclaration& declaration) {
-                declaration.SetAmplitude(declaration.ParseDouble(val));
-            } },
-        { DOM_SVG_FE_EXPONENT,
-            [](const std::string& val, SvgFeFuncDeclaration& declaration) {
-                declaration.SetExponent(declaration.ParseDouble(val));
-            } },
-        { DOM_SVG_FE_INTERCEPT,
-            [](const std::string& val, SvgFeFuncDeclaration& declaration) {
-                declaration.SetIntercept(declaration.ParseDouble(val));
-            } },
-        { DOM_SVG_OFFSET,
-            [](const std::string& val, SvgFeFuncDeclaration& declaration) {
-                declaration.SetOffset(declaration.ParseDouble(val));
-            } },
-        { DOM_SVG_FE_SLOPE,
-            [](const std::string& val, SvgFeFuncDeclaration& declaration) {
-                declaration.SetSlope(declaration.ParseDouble(val));
-            } },
-        { DOM_SVG_FE_TABLE_VALUES,
-            [](const std::string& val, SvgFeFuncDeclaration& declaration) {
-                declaration.SetTableValues(val);
-            } },
-        { DOM_SVG_FE_TYPE,
-            [](const std::string& val, SvgFeFuncDeclaration& declaration) {
-                declaration.SetType(val);
-            } },
-    };
-    std::string key = attr.first;
-    StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);
-    auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), key.c_str());
-    if (attrIter != -1) {
-        attrs[attrIter].value(attr.second, *this);
-        return true;
-    }
-    return SvgFeDeclaration::SetSpecializedValue(attr);
+bool SvgFeFuncDeclaration::SetSpecializedValue(
+    const std::pair<std::string, std::string> &attr) {
+  static const LinearMapNode<void (*)(const std::string &,
+                                      SvgFeFuncDeclaration &)>
+      attrs[] = {
+          {DOM_SVG_FE_AMPLITUDE,
+           [](const std::string &val, SvgFeFuncDeclaration &declaration) {
+             declaration.SetAmplitude(declaration.ParseDouble(val));
+           }},
+          {DOM_SVG_FE_EXPONENT,
+           [](const std::string &val, SvgFeFuncDeclaration &declaration) {
+             declaration.SetExponent(declaration.ParseDouble(val));
+           }},
+          {DOM_SVG_FE_INTERCEPT,
+           [](const std::string &val, SvgFeFuncDeclaration &declaration) {
+             declaration.SetIntercept(declaration.ParseDouble(val));
+           }},
+          {DOM_SVG_OFFSET,
+           [](const std::string &val, SvgFeFuncDeclaration &declaration) {
+             declaration.SetOffset(declaration.ParseDouble(val));
+           }},
+          {DOM_SVG_FE_SLOPE,
+           [](const std::string &val, SvgFeFuncDeclaration &declaration) {
+             declaration.SetSlope(declaration.ParseDouble(val));
+           }},
+          {DOM_SVG_FE_TABLE_VALUES,
+           [](const std::string &val, SvgFeFuncDeclaration &declaration) {
+             declaration.SetTableValues(val);
+           }},
+          {DOM_SVG_FE_TYPE,
+           [](const std::string &val, SvgFeFuncDeclaration &declaration) {
+             declaration.SetType(val);
+           }},
+      };
+  std::string key = attr.first;
+  StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);
+  auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), key.c_str());
+  if (attrIter != -1) {
+    attrs[attrIter].value(attr.second, *this);
+    return true;
+  }
+  return SvgFeDeclaration::SetSpecializedValue(attr);
 }
 
 } // namespace OHOS::Ace

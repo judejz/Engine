@@ -26,20 +26,23 @@
 namespace OHOS::Ace {
 
 class RosenRenderSearch : public RenderSearch {
-    DECLARE_ACE_TYPE(RosenRenderSearch, RenderSearch);
+  DECLARE_ACE_TYPE(RosenRenderSearch, RenderSearch);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
-    void PaintFocus();
-    void PaintOverlayForHoverAndPress(RenderContext& context, const Offset& offset);
+  void PaintFocus();
+  void PaintOverlayForHoverAndPress(RenderContext &context,
+                                    const Offset &offset);
 #ifndef USE_ROSEN_DRAWING
-    SkRRect MakeRRect(const Offset& offset, const Size& size, const Border& border);
-    SkCanvas* GetSkCanvas(RenderContext& context);
+  SkRRect MakeRRect(const Offset &offset, const Size &size,
+                    const Border &border);
+  SkCanvas *GetSkCanvas(RenderContext &context);
 #else
-    RSRoundRect MakeRRect(const Offset& offset, const Size& size, const Border& border);
-    RSCanvas* GetDrawingCanvas(RenderContext& context);
+  RSRoundRect MakeRRect(const Offset &offset, const Size &size,
+                        const Border &border);
+  RSCanvas *GetDrawingCanvas(RenderContext &context);
 #endif
 };
 

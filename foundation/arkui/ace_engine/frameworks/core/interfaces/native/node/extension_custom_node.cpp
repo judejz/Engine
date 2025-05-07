@@ -17,27 +17,30 @@
 #include "core/interfaces/arkoala/arkoala_api.h"
 
 namespace OHOS::Ace::NG {
-void ExtensionCustomNode::OnMeasure(const ExtensionLayoutConstraint& layoutConstraint)
-{
-    if (measureCallback_) {
-        auto param = LayoutConstraintF();
-        param.minSize = SizeF(layoutConstraint.minWidth, layoutConstraint.minHeight);
-        param.maxSize = SizeF(layoutConstraint.maxWidth, layoutConstraint.maxHeight);
-        param.percentReference = SizeF(layoutConstraint.parentIdealWidth, layoutConstraint.parentIdealHeight);
-        measureCallback_(param);
-    } else {
-        // call origin measure.
-        InnerMeasure(layoutConstraint);
-    }
+void ExtensionCustomNode::OnMeasure(
+    const ExtensionLayoutConstraint &layoutConstraint) {
+  if (measureCallback_) {
+    auto param = LayoutConstraintF();
+    param.minSize =
+        SizeF(layoutConstraint.minWidth, layoutConstraint.minHeight);
+    param.maxSize =
+        SizeF(layoutConstraint.maxWidth, layoutConstraint.maxHeight);
+    param.percentReference = SizeF(layoutConstraint.parentIdealWidth,
+                                   layoutConstraint.parentIdealHeight);
+    measureCallback_(param);
+  } else {
+    // call origin measure.
+    InnerMeasure(layoutConstraint);
+  }
 }
 
-void ExtensionCustomNode::OnLayout(int32_t width, int32_t height, int32_t positionX, int32_t positionY)
-{
-    if (layoutCallback_) {
-        auto position = OffsetF(positionX, positionY);
-        layoutCallback_(position);
-    } else {
-        InnerLayout(width, height, positionX, positionY);
-    }
+void ExtensionCustomNode::OnLayout(int32_t width, int32_t height,
+                                   int32_t positionX, int32_t positionY) {
+  if (layoutCallback_) {
+    auto position = OffsetF(positionX, positionY);
+    layoutCallback_(position);
+  } else {
+    InnerLayout(width, height, positionX, positionY);
+  }
 }
 } // namespace OHOS::Ace::NG

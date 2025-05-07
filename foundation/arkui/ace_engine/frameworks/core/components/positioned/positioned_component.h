@@ -23,176 +23,112 @@
 namespace OHOS::Ace {
 
 class PositionedComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(PositionedComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(PositionedComponent, SoleChildComponent);
 
 public:
-    PositionedComponent() = default;
-    explicit PositionedComponent(const RefPtr<Component>& child) : SoleChildComponent(child) {}
-    ~PositionedComponent() override = default;
+  PositionedComponent() = default;
+  explicit PositionedComponent(const RefPtr<Component> &child)
+      : SoleChildComponent(child) {}
+  ~PositionedComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override
-    {
-        return RenderPositioned::Create();
-    }
+  RefPtr<RenderNode> CreateRenderNode() override {
+    return RenderPositioned::Create();
+  }
 
-    RefPtr<Element> CreateElement() override
-    {
-        RefPtr<PositionedElement> positionedElement = AceType::MakeRefPtr<PositionedElement>();
-        positionedElement->SetIsAutoFocus(isAutoFocus_);
-        return positionedElement;
-    }
+  RefPtr<Element> CreateElement() override {
+    RefPtr<PositionedElement> positionedElement =
+        AceType::MakeRefPtr<PositionedElement>();
+    positionedElement->SetIsAutoFocus(isAutoFocus_);
+    return positionedElement;
+  }
 
-    const Dimension& GetBottom() const override
-    {
-        return bottom_;
-    }
+  const Dimension &GetBottom() const override { return bottom_; }
 
-    void SetBottom(const Dimension& bottom) override
-    {
-        bottom_ = bottom;
-        hasBottom_ = true;
-    }
+  void SetBottom(const Dimension &bottom) override {
+    bottom_ = bottom;
+    hasBottom_ = true;
+  }
 
-    double GetHeight() const
-    {
-        return height_;
-    }
+  double GetHeight() const { return height_; }
 
-    void SetHeight(double height)
-    {
-        height_ = height;
-    }
+  void SetHeight(double height) { height_ = height; }
 
-    const Dimension& GetLeft() const override
-    {
-        return left_;
-    }
+  const Dimension &GetLeft() const override { return left_; }
 
-    void SetLeft(const Dimension& left) override
-    {
-        left_ = left;
-        hasLeft_ = true;
-    }
+  void SetLeft(const Dimension &left) override {
+    left_ = left;
+    hasLeft_ = true;
+  }
 
-    const Dimension& GetRight() const override
-    {
-        return right_;
-    }
+  const Dimension &GetRight() const override { return right_; }
 
-    void SetRight(const Dimension& right) override
-    {
-        right_ = right;
-        hasRight_ = true;
-    }
+  void SetRight(const Dimension &right) override {
+    right_ = right;
+    hasRight_ = true;
+  }
 
-    const Dimension& GetTop() const override
-    {
-        return top_;
-    }
+  const Dimension &GetTop() const override { return top_; }
 
-    void SetTop(const Dimension& top) override
-    {
-        top_ = top;
-        hasTop_ = true;
-    }
+  void SetTop(const Dimension &top) override {
+    top_ = top;
+    hasTop_ = true;
+  }
 
-    double GetWidth() const
-    {
-        return width_;
-    }
+  double GetWidth() const { return width_; }
 
-    void SetWidth(double width)
-    {
-        width_ = width;
-    }
+  void SetWidth(double width) { width_ = width; }
 
-    bool IsAutoFocus() const
-    {
-        return isAutoFocus_;
-    }
+  bool IsAutoFocus() const { return isAutoFocus_; }
 
-    void SetAutoFocus(bool isAutoFocus)
-    {
-        isAutoFocus_ = isAutoFocus;
-    }
+  void SetAutoFocus(bool isAutoFocus) { isAutoFocus_ = isAutoFocus; }
 
-    bool HasLeft() const override
-    {
-        return hasLeft_;
-    }
+  bool HasLeft() const override { return hasLeft_; }
 
-    void SetHasLeft(bool hasLeft)
-    {
-        hasLeft_ = hasLeft;
-    }
+  void SetHasLeft(bool hasLeft) { hasLeft_ = hasLeft; }
 
-    bool HasTop() const override
-    {
-        return hasTop_;
-    }
+  bool HasTop() const override { return hasTop_; }
 
-    void SetHasTop(bool hasTop)
-    {
-        hasTop_ = hasTop;
-    }
+  void SetHasTop(bool hasTop) { hasTop_ = hasTop; }
 
-    bool HasRight() const override
-    {
-        return hasRight_;
-    }
+  bool HasRight() const override { return hasRight_; }
 
-    void SetHasRight(bool hasRight)
-    {
-        hasRight_ = hasRight;
-    }
+  void SetHasRight(bool hasRight) { hasRight_ = hasRight; }
 
-    bool HasBottom() const override
-    {
-        return hasBottom_;
-    }
+  bool HasBottom() const override { return hasBottom_; }
 
-    void SetHasBottom(bool hasBottom)
-    {
-        hasBottom_ = hasBottom;
-    }
+  void SetHasBottom(bool hasBottom) { hasBottom_ = hasBottom; }
 
-    bool HasPositionStyle() const
-    {
-        return hasPositionStyle_;
-    }
+  bool HasPositionStyle() const { return hasPositionStyle_; }
 
-    void SetHasPositionStyle(bool hasPositionStyle)
-    {
-        hasPositionStyle_ = hasPositionStyle;
-    }
+  void SetHasPositionStyle(bool hasPositionStyle) {
+    hasPositionStyle_ = hasPositionStyle;
+  }
 
-    const UpdatePositionFunc& GetUpdatePositionFuncId() const
-    {
-        return updatePositionFunc_;
-    }
+  const UpdatePositionFunc &GetUpdatePositionFuncId() const {
+    return updatePositionFunc_;
+  }
 
-    void SetUpdatePositionFuncId(const UpdatePositionFunc& updatePositionFunc)
-    {
-        updatePositionFunc_ = updatePositionFunc;
-    }
+  void SetUpdatePositionFuncId(const UpdatePositionFunc &updatePositionFunc) {
+    updatePositionFunc_ = updatePositionFunc;
+  }
 
 private:
-    Dimension bottom_;
-    Dimension left_;
-    Dimension right_;
-    Dimension top_;
-    double height_ = 0.0;
-    double width_ = 0.0;
+  Dimension bottom_;
+  Dimension left_;
+  Dimension right_;
+  Dimension top_;
+  double height_ = 0.0;
+  double width_ = 0.0;
 
-    bool hasLeft_ = false;
-    bool hasTop_ = false;
-    bool hasRight_ = false;
-    bool hasBottom_ = false;
-    bool hasPositionStyle_ = false;
+  bool hasLeft_ = false;
+  bool hasTop_ = false;
+  bool hasRight_ = false;
+  bool hasBottom_ = false;
+  bool hasPositionStyle_ = false;
 
-    bool isAutoFocus_ = false;
+  bool isAutoFocus_ = false;
 
-    UpdatePositionFunc updatePositionFunc_;
+  UpdatePositionFunc updatePositionFunc_;
 };
 
 } // namespace OHOS::Ace

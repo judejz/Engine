@@ -30,42 +30,37 @@
 
 namespace OHOS::Ace::NG {
 class ShapeContainerPattern : public Pattern {
-    DECLARE_ACE_TYPE(ShapeContainerPattern, Pattern);
+  DECLARE_ACE_TYPE(ShapeContainerPattern, Pattern);
 
 public:
-    ShapeContainerPattern() = default;
-    ~ShapeContainerPattern() override = default;
+  ShapeContainerPattern() = default;
+  ~ShapeContainerPattern() override = default;
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<ShapeContainerLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<ShapeContainerLayoutAlgorithm>();
+  }
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<ShapeContainerPaintProperty>();
-    }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<ShapeContainerPaintProperty>();
+  }
 
-    void OnModifyDone() override;
+  void OnModifyDone() override;
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    void AddChildShapeNode(WeakPtr<FrameNode> childNode)
-    {
-        ChildNodes_.push_back(std::move(childNode));
-    }
+  void AddChildShapeNode(WeakPtr<FrameNode> childNode) {
+    ChildNodes_.push_back(std::move(childNode));
+  }
 
 private:
-    void ViewPortTransform();
-    void OnAttachToFrameNode() override;
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, bool skipMeasure, bool skipLayout) override;
-    bool isShapeContainerInit_ = false;
-    std::vector<WeakPtr<FrameNode>> ChildNodes_;
+  void ViewPortTransform();
+  void OnAttachToFrameNode() override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                bool skipMeasure, bool skipLayout) override;
+  bool isShapeContainerInit_ = false;
+  std::vector<WeakPtr<FrameNode>> ChildNodes_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ShapeContainerPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(ShapeContainerPattern);
 };
 } // namespace OHOS::Ace::NG
 

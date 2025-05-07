@@ -22,32 +22,26 @@ using namespace testing::ext;
 
 class ModuleManagerTest : public testing::Test {
 public:
-    ModuleManagerTest() {}
+  ModuleManagerTest() {}
 
-    virtual ~ModuleManagerTest() {}
+  virtual ~ModuleManagerTest() {}
 
-    static void SetUpTestCase();
+  static void SetUpTestCase();
 
-    static void TearDownTestCase();
+  static void TearDownTestCase();
 
-    void SetUp();
+  void SetUp();
 
-    void TearDown();
+  void TearDown();
 };
 
 void ModuleManagerTest::SetUpTestCase() {}
 
 void ModuleManagerTest::TearDownTestCase() {}
 
-void ModuleManagerTest::SetUp()
-{
-    MockResetModuleManagerState();
-}
+void ModuleManagerTest::SetUp() { MockResetModuleManagerState(); }
 
-void ModuleManagerTest::TearDown()
-{
-    MockResetModuleManagerState();
-}
+void ModuleManagerTest::TearDown() { MockResetModuleManagerState(); }
 
 /*
  * @tc.name: LoadNativeModuleTest_001
@@ -55,16 +49,16 @@ void ModuleManagerTest::TearDown()
  * @tc.type: FUNC
  * @tc.require: #I76XTV
  */
-HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_001 starts";
+HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_001 starts";
 
-    std::string errInfo = "";
-    NativeModuleManager* moduleManager = NativeModuleManager::GetInstance();
-    NativeModule *module = moduleManager->LoadNativeModule(nullptr, nullptr, false, errInfo, false, nullptr);
-    EXPECT_EQ(module, nullptr);
+  std::string errInfo = "";
+  NativeModuleManager *moduleManager = NativeModuleManager::GetInstance();
+  NativeModule *module = moduleManager->LoadNativeModule(
+      nullptr, nullptr, false, errInfo, false, nullptr);
+  EXPECT_EQ(module, nullptr);
 
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_001 ends";
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_001 ends";
 }
 
 /*
@@ -73,25 +67,26 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I76XTV
  */
-HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_002 starts";
+HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_002 starts";
 
-    const char *moduleName = "moduleName_002";
-    NativeModule mockModule;
-    NativeModule *module;
-    NativeModuleManager* moduleManager = NativeModuleManager::GetInstance();
+  const char *moduleName = "moduleName_002";
+  NativeModule mockModule;
+  NativeModule *module;
+  NativeModuleManager *moduleManager = NativeModuleManager::GetInstance();
 
-    MockFindNativeModuleByDisk(&mockModule);
+  MockFindNativeModuleByDisk(&mockModule);
 
-    std::string errInfo = "";
-    module = moduleManager->LoadNativeModule(moduleName, nullptr, false, errInfo, false, "");
-    EXPECT_EQ(module, &mockModule);
+  std::string errInfo = "";
+  module = moduleManager->LoadNativeModule(moduleName, nullptr, false, errInfo,
+                                           false, "");
+  EXPECT_EQ(module, &mockModule);
 
-    module = moduleManager->LoadNativeModule(moduleName, nullptr, false, errInfo, false);
-    EXPECT_EQ(module, &mockModule);
+  module = moduleManager->LoadNativeModule(moduleName, nullptr, false, errInfo,
+                                           false);
+  EXPECT_EQ(module, &mockModule);
 
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_002 end";
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_002 end";
 }
 
 /*
@@ -100,22 +95,23 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I76XTV
  */
-HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_003 starts";
+HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_003, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_003 starts";
 
-    const char *moduleName = "moduleName_003";
-    NativeModule *module;
-    NativeModuleManager* moduleManager = NativeModuleManager::GetInstance();
+  const char *moduleName = "moduleName_003";
+  NativeModule *module;
+  NativeModuleManager *moduleManager = NativeModuleManager::GetInstance();
 
-    std::string errInfo = "";
-    module = moduleManager->LoadNativeModule(moduleName, nullptr, false, errInfo, false, "");
-    EXPECT_EQ(module, nullptr);
+  std::string errInfo = "";
+  module = moduleManager->LoadNativeModule(moduleName, nullptr, false, errInfo,
+                                           false, "");
+  EXPECT_EQ(module, nullptr);
 
-    module = moduleManager->LoadNativeModule(moduleName, nullptr, false, errInfo, false);
-    EXPECT_EQ(module, nullptr);
+  module = moduleManager->LoadNativeModule(moduleName, nullptr, false, errInfo,
+                                           false);
+  EXPECT_EQ(module, nullptr);
 
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_003 end";
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_003 end";
 }
 
 /*
@@ -124,24 +120,24 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I76XTV
  */
-HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_004, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_004 starts";
+HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_004, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_004 starts";
 
-    const char *moduleName = "moduleName_004";
-    const char *relativePath = "relativePath_004";
-    NativeModule mockModule;
-    NativeModule *module;
-    NativeModuleManager* moduleManager = NativeModuleManager::GetInstance();
+  const char *moduleName = "moduleName_004";
+  const char *relativePath = "relativePath_004";
+  NativeModule mockModule;
+  NativeModule *module;
+  NativeModuleManager *moduleManager = NativeModuleManager::GetInstance();
 
-    MockFindNativeModuleByDisk(&mockModule);
+  MockFindNativeModuleByDisk(&mockModule);
 
-    std::string errInfo = "";
-    module = moduleManager->LoadNativeModule(moduleName, nullptr, false, errInfo, false, relativePath);
-    EXPECT_EQ(module, &mockModule);
-    moduleManager->Register(module);
+  std::string errInfo = "";
+  module = moduleManager->LoadNativeModule(moduleName, nullptr, false, errInfo,
+                                           false, relativePath);
+  EXPECT_EQ(module, &mockModule);
+  moduleManager->Register(module);
 
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_004 end";
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_004 end";
 }
 
 /*
@@ -150,24 +146,23 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I76XTV
  */
-HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_005, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_005 starts";
+HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_005, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_005 starts";
 
-    const char *moduleName = "moduleName_005";
-    const char *relativePath = "errorPath_005";
+  const char *moduleName = "moduleName_005";
+  const char *relativePath = "errorPath_005";
 
-    NativeModuleManager* moduleManager = NativeModuleManager::GetInstance();
+  NativeModuleManager *moduleManager = NativeModuleManager::GetInstance();
 
-    MockCheckModuleLoadable(true);
-    MockLoadModuleLibrary(nullptr);
+  MockCheckModuleLoadable(true);
+  MockLoadModuleLibrary(nullptr);
 
-    std::string errInfo = "";
-    NativeModule *module = moduleManager->LoadNativeModule(moduleName, nullptr,
-                                                           false, errInfo, false, relativePath);
-    EXPECT_EQ(module, nullptr);
+  std::string errInfo = "";
+  NativeModule *module = moduleManager->LoadNativeModule(
+      moduleName, nullptr, false, errInfo, false, relativePath);
+  EXPECT_EQ(module, nullptr);
 
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_005 end";
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_005 end";
 }
 
 /*
@@ -176,20 +171,19 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_005, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I76XTV
  */
-HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_006, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_006 starts";
+HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_006, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_006 starts";
 
-    std::string moduleKey = "this is moduleKey";
-    const char *moduleName = "moduleName_006";
-    NativeEngine* engine = nullptr;
-    NativeModuleManager moduleManager;
-    moduleManager.SetNativeEngine(moduleKey, engine);
+  std::string moduleKey = "this is moduleKey";
+  const char *moduleName = "moduleName_006";
+  NativeEngine *engine = nullptr;
+  NativeModuleManager moduleManager;
+  moduleManager.SetNativeEngine(moduleKey, engine);
 
-    MockFindNativeModuleByCache(nullptr);
-    std::string result = moduleManager.GetModuleFileName(moduleName, true);
-    EXPECT_TRUE(result.empty());
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_006 end";
+  MockFindNativeModuleByCache(nullptr);
+  std::string result = moduleManager.GetModuleFileName(moduleName, true);
+  EXPECT_TRUE(result.empty());
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_006 end";
 }
 
 /*
@@ -198,17 +192,16 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_006, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I76XTV
  */
-HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_007, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_007 starts";
-    const char *moduleName = "moduleName_007";
-    NativeModule mockModule;
-    NativeModuleManager moduleManager;
+HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_007, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_007 starts";
+  const char *moduleName = "moduleName_007";
+  NativeModule mockModule;
+  NativeModuleManager moduleManager;
 
-    MockFindNativeModuleByCache(&mockModule);
-    std::string result = moduleManager.GetModuleFileName(moduleName, true);
-    EXPECT_FALSE(result.empty());
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_007 end";
+  MockFindNativeModuleByCache(&mockModule);
+  std::string result = moduleManager.GetModuleFileName(moduleName, true);
+  EXPECT_FALSE(result.empty());
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_007 end";
 }
 
 /*
@@ -217,18 +210,18 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_007, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I76XTV
  */
-HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_008, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_008 starts";
-    std::string moduleName = "moduleName_008";
-    const char* libPath = nullptr;
-    std::shared_ptr<NativeModuleManager> moduleManager = std::make_shared<NativeModuleManager>();
-    ASSERT_NE(nullptr, moduleManager);
+HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_008, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_008 starts";
+  std::string moduleName = "moduleName_008";
+  const char *libPath = nullptr;
+  std::shared_ptr<NativeModuleManager> moduleManager =
+      std::make_shared<NativeModuleManager>();
+  ASSERT_NE(nullptr, moduleManager);
 
-    moduleManager->Register(nullptr);
-    moduleManager->CreateSharedLibsSonames();
-    moduleManager->CreateLdNamespace(moduleName, libPath, true);
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_008 end";
+  moduleManager->Register(nullptr);
+  moduleManager->CreateSharedLibsSonames();
+  moduleManager->CreateLdNamespace(moduleName, libPath, true);
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_008 end";
 }
 
 /*
@@ -237,18 +230,18 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_008, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I76XTV
  */
-HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_009, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_009 starts";
-    std::string moduleName = "moduleName_009";
-    const char* libPath = nullptr;
-    std::shared_ptr<NativeModuleManager> moduleManager = std::make_shared<NativeModuleManager>();
-    ASSERT_NE(nullptr, moduleManager);
+HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_009, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_009 starts";
+  std::string moduleName = "moduleName_009";
+  const char *libPath = nullptr;
+  std::shared_ptr<NativeModuleManager> moduleManager =
+      std::make_shared<NativeModuleManager>();
+  ASSERT_NE(nullptr, moduleManager);
 
-    moduleManager->CreateLdNamespace(moduleName, libPath, false);
-    std::vector<std::string> appLibPath;
-    moduleManager->SetAppLibPath(moduleName, appLibPath, false);
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_009 end";
+  moduleManager->CreateLdNamespace(moduleName, libPath, false);
+  std::vector<std::string> appLibPath;
+  moduleManager->SetAppLibPath(moduleName, appLibPath, false);
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_009 end";
 }
 
 /*
@@ -257,16 +250,16 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_009, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I76XTV
  */
-HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_010, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_010 starts";
-    std::string moduleName = "moduleName_010";
-    std::shared_ptr<NativeModuleManager> moduleManager = std::make_shared<NativeModuleManager>();
-    ASSERT_NE(nullptr, moduleManager);
+HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_010, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_010 starts";
+  std::string moduleName = "moduleName_010";
+  std::shared_ptr<NativeModuleManager> moduleManager =
+      std::make_shared<NativeModuleManager>();
+  ASSERT_NE(nullptr, moduleManager);
 
-    std::vector<std::string> appLibPath1 = { "0", "1", "2" };
-    moduleManager->SetAppLibPath(moduleName, appLibPath1, false);
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_010 end";
+  std::vector<std::string> appLibPath1 = {"0", "1", "2"};
+  moduleManager->SetAppLibPath(moduleName, appLibPath1, false);
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_010 end";
 }
 
 /*
@@ -275,22 +268,24 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_010, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I76XTV
  */
-HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_011, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_011 starts";
-    const char* moduleName = "moduleName_010";
-    std::shared_ptr<NativeModuleManager> moduleManager = std::make_shared<NativeModuleManager>();
-    ASSERT_NE(nullptr, moduleManager);
-    MockFindNativeModuleByDisk(nullptr);
-    char nativeModulePath[3][4096];
-    nativeModulePath[0][0] = 0;
-    nativeModulePath[1][0] = 0;
-    nativeModulePath[2][0] = 0;
+HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_011, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_011 starts";
+  const char *moduleName = "moduleName_010";
+  std::shared_ptr<NativeModuleManager> moduleManager =
+      std::make_shared<NativeModuleManager>();
+  ASSERT_NE(nullptr, moduleManager);
+  MockFindNativeModuleByDisk(nullptr);
+  char nativeModulePath[3][4096];
+  nativeModulePath[0][0] = 0;
+  nativeModulePath[1][0] = 0;
+  nativeModulePath[2][0] = 0;
 
-    std::string errInfo = "";
-    EXPECT_EQ(moduleManager->FindNativeModuleByDisk(moduleName, nullptr, nullptr, false, false, errInfo,
-        nativeModulePath, nullptr), nullptr);
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_011 end";
+  std::string errInfo = "";
+  EXPECT_EQ(moduleManager->FindNativeModuleByDisk(moduleName, nullptr, nullptr,
+                                                  false, false, errInfo,
+                                                  nativeModulePath, nullptr),
+            nullptr);
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_011 end";
 }
 
 /*
@@ -299,20 +294,20 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_011, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I76XTV
  */
-HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_012, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_012 starts";
-    std::shared_ptr<NativeModuleManager> moduleManager = std::make_shared<NativeModuleManager>();
-    ASSERT_NE(nullptr, moduleManager);
+HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_012, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_012 starts";
+  std::shared_ptr<NativeModuleManager> moduleManager =
+      std::make_shared<NativeModuleManager>();
+  ASSERT_NE(nullptr, moduleManager);
 
-    std::string moduleKey = "aa";
-    moduleManager->EmplaceModuleLib(moduleKey, nullptr);
-    bool result1 = moduleManager->RemoveModuleLib(moduleKey);
-    std::string moduleKey1 = "bb";
-    bool result2 = moduleManager->RemoveModuleLib(moduleKey1);
-    EXPECT_EQ(result1, false);
-    EXPECT_EQ(result2, false);
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_012 end";
+  std::string moduleKey = "aa";
+  moduleManager->EmplaceModuleLib(moduleKey, nullptr);
+  bool result1 = moduleManager->RemoveModuleLib(moduleKey);
+  std::string moduleKey1 = "bb";
+  bool result2 = moduleManager->RemoveModuleLib(moduleKey1);
+  EXPECT_EQ(result1, false);
+  EXPECT_EQ(result2, false);
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_012 end";
 }
 
 /*
@@ -321,19 +316,19 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_012, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I76XTV
  */
-HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_013, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_013 starts";
-    std::shared_ptr<NativeModuleManager> moduleManager = std::make_shared<NativeModuleManager>();
-    ASSERT_NE(nullptr, moduleManager);
+HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_013, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_013 starts";
+  std::shared_ptr<NativeModuleManager> moduleManager =
+      std::make_shared<NativeModuleManager>();
+  ASSERT_NE(nullptr, moduleManager);
 
-    std::string moduleKey = "aa";
-    moduleManager->EmplaceModuleLib(moduleKey, nullptr);
-    std::string moduleKey1 = "bb";
-    EXPECT_EQ(moduleManager->GetNativeModuleHandle(moduleKey1), nullptr);
-    bool result2 = moduleManager->UnloadNativeModule(moduleKey1);
-    EXPECT_EQ(result2, false);
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_013 end";
+  std::string moduleKey = "aa";
+  moduleManager->EmplaceModuleLib(moduleKey, nullptr);
+  std::string moduleKey1 = "bb";
+  EXPECT_EQ(moduleManager->GetNativeModuleHandle(moduleKey1), nullptr);
+  bool result2 = moduleManager->UnloadNativeModule(moduleKey1);
+  EXPECT_EQ(result2, false);
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_013 end";
 }
 
 /*
@@ -342,23 +337,23 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_013, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I76XTV
  */
-HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_014, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_014 starts";
-    std::shared_ptr<NativeModuleManager> moduleManager = std::make_shared<NativeModuleManager>();
-    ASSERT_NE(nullptr, moduleManager);
+HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_014, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_014 starts";
+  std::shared_ptr<NativeModuleManager> moduleManager =
+      std::make_shared<NativeModuleManager>();
+  ASSERT_NE(nullptr, moduleManager);
 
-    std::string moduleKey = "aa";
-    moduleManager->EmplaceModuleLib(moduleKey, nullptr);
-    std::string moduleKey1 = "bb";
-    bool result = moduleManager->RemoveModuleLib(moduleKey1);
-    EXPECT_EQ(result, false);
+  std::string moduleKey = "aa";
+  moduleManager->EmplaceModuleLib(moduleKey, nullptr);
+  std::string moduleKey1 = "bb";
+  bool result = moduleManager->RemoveModuleLib(moduleKey1);
+  EXPECT_EQ(result, false);
 
-    bool result2 = moduleManager->RemoveNativeModule(moduleKey1);
-    EXPECT_EQ(result2, false);
-    bool result3 = moduleManager->UnloadNativeModule(moduleKey1);
-    EXPECT_EQ(result3, false);
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_014 end";
+  bool result2 = moduleManager->RemoveNativeModule(moduleKey1);
+  EXPECT_EQ(result2, false);
+  bool result3 = moduleManager->UnloadNativeModule(moduleKey1);
+  EXPECT_EQ(result3, false);
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_014 end";
 }
 
 /*
@@ -367,17 +362,17 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_014, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I76XTV
  */
-HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_015, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_015 starts";
-    std::shared_ptr<NativeModuleManager> moduleManager = std::make_shared<NativeModuleManager>();
-    ASSERT_NE(nullptr, moduleManager);
+HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_015, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_015 starts";
+  std::shared_ptr<NativeModuleManager> moduleManager =
+      std::make_shared<NativeModuleManager>();
+  ASSERT_NE(nullptr, moduleManager);
 
-    std::string moduleKey = "aa";
-    moduleManager->EmplaceModuleLib(moduleKey, nullptr);
-    bool result = moduleManager->UnloadNativeModule(moduleKey);
-    EXPECT_EQ(result, false);
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_015 end";
+  std::string moduleKey = "aa";
+  moduleManager->EmplaceModuleLib(moduleKey, nullptr);
+  bool result = moduleManager->UnloadNativeModule(moduleKey);
+  EXPECT_EQ(result, false);
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_015 end";
 }
 
 /*
@@ -386,15 +381,15 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_015, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I76XTV
  */
-HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_016, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_016 starts";
-    std::shared_ptr<NativeModuleManager> moduleManager = std::make_shared<NativeModuleManager>();
-    ASSERT_NE(nullptr, moduleManager);
+HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_016, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_016 starts";
+  std::shared_ptr<NativeModuleManager> moduleManager =
+      std::make_shared<NativeModuleManager>();
+  ASSERT_NE(nullptr, moduleManager);
 
-    bool result = moduleManager->UnloadModuleLibrary(nullptr);
-    EXPECT_EQ(result, false);
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_016 end";
+  bool result = moduleManager->UnloadModuleLibrary(nullptr);
+  EXPECT_EQ(result, false);
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_016 end";
 }
 
 /*
@@ -403,16 +398,16 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_016, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I76XTV
  */
-HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_017, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_017 starts";
-    std::shared_ptr<NativeModuleManager> moduleManager = std::make_shared<NativeModuleManager>();
-    ASSERT_NE(nullptr, moduleManager);
+HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_017, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_017 starts";
+  std::shared_ptr<NativeModuleManager> moduleManager =
+      std::make_shared<NativeModuleManager>();
+  ASSERT_NE(nullptr, moduleManager);
 
-    std::string moduleKey = "aa";
-    bool result = moduleManager->RemoveNativeModuleByCache(moduleKey);
-    EXPECT_EQ(result, false);
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_017 end";
+  std::string moduleKey = "aa";
+  bool result = moduleManager->RemoveNativeModuleByCache(moduleKey);
+  EXPECT_EQ(result, false);
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_017 end";
 }
 
 /*
@@ -421,19 +416,19 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_017, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I76XTV
  */
-HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_018, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_018 starts";
+HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_018, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_018 starts";
 
-    NativeModuleManager* moduleManager = NativeModuleManager::GetInstance();
+  NativeModuleManager *moduleManager = NativeModuleManager::GetInstance();
 
-    std::string errInfo = "";
-    /* isModuleRestricted is true and isAppModule is false, we will check the restriction */
-    EXPECT_EQ(moduleManager->CheckModuleRestricted("dummy"), false);
+  std::string errInfo = "";
+  /* isModuleRestricted is true and isAppModule is false, we will check the
+   * restriction */
+  EXPECT_EQ(moduleManager->CheckModuleRestricted("dummy"), false);
 
-    EXPECT_EQ(moduleManager->CheckModuleRestricted("worker"), true);
+  EXPECT_EQ(moduleManager->CheckModuleRestricted("worker"), true);
 
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_018 end";
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_018 end";
 }
 
 /*
@@ -442,16 +437,16 @@ HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_018, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: #I76XTV
  */
-HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_019, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_019 starts";
+HWTEST_F(ModuleManagerTest, LoadNativeModuleTest_019, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_019 starts";
 
-    NativeModuleManager* moduleManager = NativeModuleManager::GetInstance();
+  NativeModuleManager *moduleManager = NativeModuleManager::GetInstance();
 
-    /* isModuleRestricted is true and isAppModule is false, we will check the restriction */
-    EXPECT_EQ(moduleManager->CheckModuleRestricted("dummy"), false);
+  /* isModuleRestricted is true and isAppModule is false, we will check the
+   * restriction */
+  EXPECT_EQ(moduleManager->CheckModuleRestricted("dummy"), false);
 
-    EXPECT_EQ(moduleManager->CheckModuleRestricted("worker"), true);
+  EXPECT_EQ(moduleManager->CheckModuleRestricted("worker"), true);
 
-    GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_019 end";
+  GTEST_LOG_(INFO) << "ModuleManagerTest, LoadNativeModuleTest_019 end";
 }

@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
 #include "skia_adapter/skia_gpu_context.h"
 #include "text/font.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -26,10 +26,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaGPUContextTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaGPUContextTest::SetUpTestCase() {}
@@ -44,12 +44,11 @@ void SkiaGPUContextTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaGPUContextTest, BuildFromVK001, TestSize.Level1)
-{
-    auto gpuContext = std::make_shared<SkiaGPUContext>();
-    ASSERT_TRUE(gpuContext != nullptr);
-    GrVkBackendContext grVkBackendContext;
-    gpuContext->BuildFromVK(grVkBackendContext);
+HWTEST_F(SkiaGPUContextTest, BuildFromVK001, TestSize.Level1) {
+  auto gpuContext = std::make_shared<SkiaGPUContext>();
+  ASSERT_TRUE(gpuContext != nullptr);
+  GrVkBackendContext grVkBackendContext;
+  gpuContext->BuildFromVK(grVkBackendContext);
 }
 
 /**
@@ -58,14 +57,13 @@ HWTEST_F(SkiaGPUContextTest, BuildFromVK001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaGPUContextTest, storeVkPipelineCacheData001, TestSize.Level1)
-{
-    auto gpuContext = std::make_shared<SkiaGPUContext>();
-    ASSERT_TRUE(gpuContext != nullptr);
-    gpuContext->storeVkPipelineCacheData();
-    GrMockOptions options;
-    gpuContext->SetGrContext(GrDirectContext::MakeMock(&options));
-    gpuContext->storeVkPipelineCacheData();
+HWTEST_F(SkiaGPUContextTest, storeVkPipelineCacheData001, TestSize.Level1) {
+  auto gpuContext = std::make_shared<SkiaGPUContext>();
+  ASSERT_TRUE(gpuContext != nullptr);
+  gpuContext->storeVkPipelineCacheData();
+  GrMockOptions options;
+  gpuContext->SetGrContext(GrDirectContext::MakeMock(&options));
+  gpuContext->storeVkPipelineCacheData();
 }
 #endif
 
@@ -75,16 +73,15 @@ HWTEST_F(SkiaGPUContextTest, storeVkPipelineCacheData001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaGPUContextTest, GetResourceCacheUsage001, TestSize.Level1)
-{
-    auto gpuContext = std::make_shared<SkiaGPUContext>();
-    ASSERT_TRUE(gpuContext != nullptr);
-    gpuContext->GetResourceCacheUsage(nullptr, nullptr);
-    GrMockOptions options;
-    gpuContext->SetGrContext(GrDirectContext::MakeMock(&options));
-    int resourceCount = 1;
-    size_t resourceBytes = 1;
-    gpuContext->GetResourceCacheUsage(&resourceCount, &resourceBytes);
+HWTEST_F(SkiaGPUContextTest, GetResourceCacheUsage001, TestSize.Level1) {
+  auto gpuContext = std::make_shared<SkiaGPUContext>();
+  ASSERT_TRUE(gpuContext != nullptr);
+  gpuContext->GetResourceCacheUsage(nullptr, nullptr);
+  GrMockOptions options;
+  gpuContext->SetGrContext(GrDirectContext::MakeMock(&options));
+  int resourceCount = 1;
+  size_t resourceBytes = 1;
+  gpuContext->GetResourceCacheUsage(&resourceCount, &resourceBytes);
 }
 
 /**
@@ -93,11 +90,10 @@ HWTEST_F(SkiaGPUContextTest, GetResourceCacheUsage001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaGPUContextTest, FreeGpuResources001, TestSize.Level1)
-{
-    auto gpuContext = std::make_shared<SkiaGPUContext>();
-    ASSERT_TRUE(gpuContext != nullptr);
-    gpuContext->FreeGpuResources();
+HWTEST_F(SkiaGPUContextTest, FreeGpuResources001, TestSize.Level1) {
+  auto gpuContext = std::make_shared<SkiaGPUContext>();
+  ASSERT_TRUE(gpuContext != nullptr);
+  gpuContext->FreeGpuResources();
 }
 
 /**
@@ -106,12 +102,11 @@ HWTEST_F(SkiaGPUContextTest, FreeGpuResources001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaGPUContextTest, DumpGpuStats001, TestSize.Level1)
-{
-    auto gpuContext = std::make_shared<SkiaGPUContext>();
-    ASSERT_TRUE(gpuContext != nullptr);
-    std::string out = "11";
-    gpuContext->DumpGpuStats(out);
+HWTEST_F(SkiaGPUContextTest, DumpGpuStats001, TestSize.Level1) {
+  auto gpuContext = std::make_shared<SkiaGPUContext>();
+  ASSERT_TRUE(gpuContext != nullptr);
+  std::string out = "11";
+  gpuContext->DumpGpuStats(out);
 }
 
 /**
@@ -120,14 +115,14 @@ HWTEST_F(SkiaGPUContextTest, DumpGpuStats001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaGPUContextTest, ReleaseResourcesAndAbandonContext001, TestSize.Level1)
-{
-    auto gpuContext = std::make_shared<SkiaGPUContext>();
-    ASSERT_TRUE(gpuContext != nullptr);
-    gpuContext->ReleaseResourcesAndAbandonContext();
-    GrMockOptions options;
-    gpuContext->SetGrContext(GrDirectContext::MakeMock(&options));
-    gpuContext->ReleaseResourcesAndAbandonContext();
+HWTEST_F(SkiaGPUContextTest, ReleaseResourcesAndAbandonContext001,
+         TestSize.Level1) {
+  auto gpuContext = std::make_shared<SkiaGPUContext>();
+  ASSERT_TRUE(gpuContext != nullptr);
+  gpuContext->ReleaseResourcesAndAbandonContext();
+  GrMockOptions options;
+  gpuContext->SetGrContext(GrDirectContext::MakeMock(&options));
+  gpuContext->ReleaseResourcesAndAbandonContext();
 }
 
 /**
@@ -136,11 +131,10 @@ HWTEST_F(SkiaGPUContextTest, ReleaseResourcesAndAbandonContext001, TestSize.Leve
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaGPUContextTest, PurgeUnlockedResources001, TestSize.Level1)
-{
-    auto gpuContext = std::make_shared<SkiaGPUContext>();
-    ASSERT_TRUE(gpuContext != nullptr);
-    gpuContext->PurgeUnlockedResources(true);
+HWTEST_F(SkiaGPUContextTest, PurgeUnlockedResources001, TestSize.Level1) {
+  auto gpuContext = std::make_shared<SkiaGPUContext>();
+  ASSERT_TRUE(gpuContext != nullptr);
+  gpuContext->PurgeUnlockedResources(true);
 }
 
 /**
@@ -149,15 +143,14 @@ HWTEST_F(SkiaGPUContextTest, PurgeUnlockedResources001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaGPUContextTest, PurgeUnlockedResourcesByTag001, TestSize.Level1)
-{
-    auto gpuContext = std::make_shared<SkiaGPUContext>();
-    ASSERT_TRUE(gpuContext != nullptr);
-    GPUResourceTag tag;
-    gpuContext->PurgeUnlockedResourcesByTag(true, tag);
-    GrMockOptions options;
-    gpuContext->SetGrContext(GrDirectContext::MakeMock(&options));
-    gpuContext->PurgeUnlockedResourcesByTag(true, tag);
+HWTEST_F(SkiaGPUContextTest, PurgeUnlockedResourcesByTag001, TestSize.Level1) {
+  auto gpuContext = std::make_shared<SkiaGPUContext>();
+  ASSERT_TRUE(gpuContext != nullptr);
+  GPUResourceTag tag;
+  gpuContext->PurgeUnlockedResourcesByTag(true, tag);
+  GrMockOptions options;
+  gpuContext->SetGrContext(GrDirectContext::MakeMock(&options));
+  gpuContext->PurgeUnlockedResourcesByTag(true, tag);
 }
 
 /**
@@ -166,16 +159,15 @@ HWTEST_F(SkiaGPUContextTest, PurgeUnlockedResourcesByTag001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaGPUContextTest, PurgeUnlockedResourcesByPid001, TestSize.Level1)
-{
-    auto gpuContext = std::make_shared<SkiaGPUContext>();
-    ASSERT_TRUE(gpuContext != nullptr);
-    GPUResourceTag tag;
-    std::set<pid_t> pidset;
-    gpuContext->PurgeUnlockedResourcesByPid(true, pidset);
-    GrMockOptions options;
-    gpuContext->SetGrContext(GrDirectContext::MakeMock(&options));
-    gpuContext->PurgeUnlockedResourcesByPid(true, pidset);
+HWTEST_F(SkiaGPUContextTest, PurgeUnlockedResourcesByPid001, TestSize.Level1) {
+  auto gpuContext = std::make_shared<SkiaGPUContext>();
+  ASSERT_TRUE(gpuContext != nullptr);
+  GPUResourceTag tag;
+  std::set<pid_t> pidset;
+  gpuContext->PurgeUnlockedResourcesByPid(true, pidset);
+  GrMockOptions options;
+  gpuContext->SetGrContext(GrDirectContext::MakeMock(&options));
+  gpuContext->PurgeUnlockedResourcesByPid(true, pidset);
 }
 
 /**
@@ -184,11 +176,11 @@ HWTEST_F(SkiaGPUContextTest, PurgeUnlockedResourcesByPid001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaGPUContextTest, PurgeUnlockAndSafeCacheGpuResources001, TestSize.Level1)
-{
-    auto gpuContext = std::make_shared<SkiaGPUContext>();
-    ASSERT_TRUE(gpuContext != nullptr);
-    gpuContext->PurgeUnlockAndSafeCacheGpuResources();
+HWTEST_F(SkiaGPUContextTest, PurgeUnlockAndSafeCacheGpuResources001,
+         TestSize.Level1) {
+  auto gpuContext = std::make_shared<SkiaGPUContext>();
+  ASSERT_TRUE(gpuContext != nullptr);
+  gpuContext->PurgeUnlockAndSafeCacheGpuResources();
 }
 
 /**
@@ -197,11 +189,10 @@ HWTEST_F(SkiaGPUContextTest, PurgeUnlockAndSafeCacheGpuResources001, TestSize.Le
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaGPUContextTest, Submit001, TestSize.Level1)
-{
-    auto gpuContext = std::make_shared<SkiaGPUContext>();
-    ASSERT_TRUE(gpuContext != nullptr);
-    gpuContext->Submit();
+HWTEST_F(SkiaGPUContextTest, Submit001, TestSize.Level1) {
+  auto gpuContext = std::make_shared<SkiaGPUContext>();
+  ASSERT_TRUE(gpuContext != nullptr);
+  gpuContext->Submit();
 }
 
 /**
@@ -210,15 +201,14 @@ HWTEST_F(SkiaGPUContextTest, Submit001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaGPUContextTest, ReleaseByTag001, TestSize.Level1)
-{
-    auto gpuContext = std::make_shared<SkiaGPUContext>();
-    ASSERT_TRUE(gpuContext != nullptr);
-    GPUResourceTag tag;
-    gpuContext->ReleaseByTag(tag);
-    GrMockOptions options;
-    gpuContext->SetGrContext(GrDirectContext::MakeMock(&options));
-    gpuContext->ReleaseByTag(tag);
+HWTEST_F(SkiaGPUContextTest, ReleaseByTag001, TestSize.Level1) {
+  auto gpuContext = std::make_shared<SkiaGPUContext>();
+  ASSERT_TRUE(gpuContext != nullptr);
+  GPUResourceTag tag;
+  gpuContext->ReleaseByTag(tag);
+  GrMockOptions options;
+  gpuContext->SetGrContext(GrDirectContext::MakeMock(&options));
+  gpuContext->ReleaseByTag(tag);
 }
 
 /**
@@ -227,14 +217,13 @@ HWTEST_F(SkiaGPUContextTest, ReleaseByTag001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaGPUContextTest, DumpMemoryStatisticsByTag001, TestSize.Level1)
-{
-    auto gpuContext = std::make_shared<SkiaGPUContext>();
-    ASSERT_TRUE(gpuContext != nullptr);
-    GPUResourceTag tag;
-    gpuContext->DumpMemoryStatisticsByTag(nullptr, tag);
-    gpuContext->SetGrContext(nullptr);
-    gpuContext->DumpMemoryStatisticsByTag(nullptr, tag);
+HWTEST_F(SkiaGPUContextTest, DumpMemoryStatisticsByTag001, TestSize.Level1) {
+  auto gpuContext = std::make_shared<SkiaGPUContext>();
+  ASSERT_TRUE(gpuContext != nullptr);
+  GPUResourceTag tag;
+  gpuContext->DumpMemoryStatisticsByTag(nullptr, tag);
+  gpuContext->SetGrContext(nullptr);
+  gpuContext->DumpMemoryStatisticsByTag(nullptr, tag);
 }
 
 /**
@@ -243,11 +232,10 @@ HWTEST_F(SkiaGPUContextTest, DumpMemoryStatisticsByTag001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaGPUContextTest, DumpMemoryStatistics001, TestSize.Level1)
-{
-    auto gpuContext = std::make_shared<SkiaGPUContext>();
-    ASSERT_TRUE(gpuContext != nullptr);
-    gpuContext->DumpMemoryStatistics(nullptr);
+HWTEST_F(SkiaGPUContextTest, DumpMemoryStatistics001, TestSize.Level1) {
+  auto gpuContext = std::make_shared<SkiaGPUContext>();
+  ASSERT_TRUE(gpuContext != nullptr);
+  gpuContext->DumpMemoryStatistics(nullptr);
 }
 
 /**
@@ -256,12 +244,11 @@ HWTEST_F(SkiaGPUContextTest, DumpMemoryStatistics001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaGPUContextTest, SetCurrentGpuResourceTag001, TestSize.Level1)
-{
-    auto gpuContext = std::make_shared<SkiaGPUContext>();
-    ASSERT_TRUE(gpuContext != nullptr);
-    GPUResourceTag gPUResourceTag;
-    gpuContext->SetCurrentGpuResourceTag(gPUResourceTag);
+HWTEST_F(SkiaGPUContextTest, SetCurrentGpuResourceTag001, TestSize.Level1) {
+  auto gpuContext = std::make_shared<SkiaGPUContext>();
+  ASSERT_TRUE(gpuContext != nullptr);
+  GPUResourceTag gPUResourceTag;
+  gpuContext->SetCurrentGpuResourceTag(gPUResourceTag);
 }
 } // namespace Drawing
 } // namespace Rosen

@@ -16,34 +16,35 @@
 #ifndef INPUT_H
 #define INPUT_H
 
-#include <vector>
-#include <string>
+#include "filter.h"
+#include "image_source.h"
+#include "mesh.h"
 #include <algorithm>
 #include <memory>
-#include "filter.h"
-#include "mesh.h"
-#include "image_source.h"
+#include <string>
+#include <vector>
 
 namespace OHOS {
 namespace Rosen {
 class Input : public Filter {
 public:
-    Input() {};
-    virtual ~Input() {};
-    void SetValue(const std::string& key, std::shared_ptr<void> value, int size) override;
-    virtual FILTER_TYPE GetFilterType() override;
+  Input(){};
+  virtual ~Input(){};
+  void SetValue(const std::string &key, std::shared_ptr<void> value,
+                int size) override;
+  virtual FILTER_TYPE GetFilterType() override;
 
 protected:
-    void DoProcess(ProcessData& data) override;
-    void DecodeFromFile(ProcessData& data);
-    void DecodeFromPixelMap(ProcessData& data);
-    void DecodeFromBuffer(ProcessData& data);
-    std::string format_;
-    std::string srcImagePath_;
-    std::shared_ptr<OHOS::Media::PixelMap> pixelMap_ = nullptr;
-    std::shared_ptr<uint8_t> buffer_ = nullptr;
-    int bufferWidth_ = 0;
-    int bufferHeight_ = 0;
+  void DoProcess(ProcessData &data) override;
+  void DecodeFromFile(ProcessData &data);
+  void DecodeFromPixelMap(ProcessData &data);
+  void DecodeFromBuffer(ProcessData &data);
+  std::string format_;
+  std::string srcImagePath_;
+  std::shared_ptr<OHOS::Media::PixelMap> pixelMap_ = nullptr;
+  std::shared_ptr<uint8_t> buffer_ = nullptr;
+  int bufferWidth_ = 0;
+  int bufferHeight_ = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -16,85 +16,86 @@
 
 namespace OHOS {
 namespace Ace {
-UIServiceStub::UIServiceStub()
-{
-    requestFuncMap_[UI_SERVICE_PUSH_CALL_BACK] = &UIServiceStub::OnPushCallBackInner;
-    requestFuncMap_[UI_SERVICE_REQUEST_CALL_BACK] = &UIServiceStub::OnRequestCallBackInner;
-    requestFuncMap_[UI_SERVICE_RETURN_REQUEST] = &UIServiceStub::OnReturnRequestInner;
+UIServiceStub::UIServiceStub() {
+  requestFuncMap_[UI_SERVICE_PUSH_CALL_BACK] =
+      &UIServiceStub::OnPushCallBackInner;
+  requestFuncMap_[UI_SERVICE_REQUEST_CALL_BACK] =
+      &UIServiceStub::OnRequestCallBackInner;
+  requestFuncMap_[UI_SERVICE_RETURN_REQUEST] =
+      &UIServiceStub::OnReturnRequestInner;
 }
 
-UIServiceStub::~UIServiceStub()
-{
-    requestFuncMap_.clear();
-}
+UIServiceStub::~UIServiceStub() { requestFuncMap_.clear(); }
 
-int32_t UIServiceStub::OnRemoteRequest(
-    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
-{
-    std::u16string descriptor = UIServiceStub::GetDescriptor();
-    std::u16string remoteDescriptor = data.ReadInterfaceToken();
-    if (descriptor != remoteDescriptor) {
-        return ERR_INVALID_STATE;
+int32_t UIServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data,
+                                       MessageParcel &reply,
+                                       MessageOption &option) {
+  std::u16string descriptor = UIServiceStub::GetDescriptor();
+  std::u16string remoteDescriptor = data.ReadInterfaceToken();
+  if (descriptor != remoteDescriptor) {
+    return ERR_INVALID_STATE;
+  }
+
+  auto itFunc = requestFuncMap_.find(code);
+  if (itFunc != requestFuncMap_.end()) {
+    auto requestFunc = itFunc->second;
+    if (requestFunc != nullptr) {
+      return (this->*requestFunc)(data, reply);
     }
-
-    auto itFunc = requestFuncMap_.find(code);
-    if (itFunc != requestFuncMap_.end()) {
-        auto requestFunc = itFunc->second;
-        if (requestFunc != nullptr) {
-            return (this->*requestFunc)(data, reply);
-        }
-    }
-    return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
+  }
+  return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t UIServiceStub::OnPushCallBackInner(MessageParcel& data, MessageParcel& reply)
-{
-    std::shared_ptr<AAFwk::Want> want(data.ReadParcelable<AAFwk::Want>());
-    if (want == nullptr) {
-        return ERR_INVALID_VALUE;
-    }
-    const std::string& name = data.ReadString();
-    const std::string& jsonPath = data.ReadString();
-    const std::string& dataStr = data.ReadString();
-    const std::string& extraData = data.ReadString();
-    OnPushCallBack(*want, name, jsonPath, dataStr, extraData);
-    return ERR_NONE;
+int32_t UIServiceStub::OnPushCallBackInner(MessageParcel &data,
+                                           MessageParcel &reply) {
+  std::shared_ptr<AAFwk::Want> want(data.ReadParcelable<AAFwk::Want>());
+  if (want == nullptr) {
+    return ERR_INVALID_VALUE;
+  }
+  const std::string &name = data.ReadString();
+  const std::string &jsonPath = data.ReadString();
+  const std::string &dataStr = data.ReadString();
+  const std::string &extraData = data.ReadString();
+  OnPushCallBack(*want, name, jsonPath, dataStr, extraData);
+  return ERR_NONE;
 }
 
-int32_t UIServiceStub::OnReturnRequestInner(MessageParcel& data, MessageParcel& reply)
-{
-    std::shared_ptr<AAFwk::Want> want(data.ReadParcelable<AAFwk::Want>());
-    if (want == nullptr) {
-        return ERR_INVALID_VALUE;
-    }
-    const std::string& source = data.ReadString();
-    const std::string& dataStr = data.ReadString();
-    const std::string& extraData = data.ReadString();
-    OnReturnRequest(*want, source, dataStr, extraData);
-    return ERR_NONE;
+int32_t UIServiceStub::OnReturnRequestInner(MessageParcel &data,
+                                            MessageParcel &reply) {
+  std::shared_ptr<AAFwk::Want> want(data.ReadParcelable<AAFwk::Want>());
+  if (want == nullptr) {
+    return ERR_INVALID_VALUE;
+  }
+  const std::string &source = data.ReadString();
+  const std::string &dataStr = data.ReadString();
+  const std::string &extraData = data.ReadString();
+  OnReturnRequest(*want, source, dataStr, extraData);
+  return ERR_NONE;
 }
 
-int32_t UIServiceStub::OnRequestCallBackInner(MessageParcel& data, MessageParcel& reply)
-{
-    std::shared_ptr<AAFwk::Want> want(data.ReadParcelable<AAFwk::Want>());
-    if (want == nullptr) {
-        return ERR_INVALID_VALUE;
-    }
-    const std::string& name = data.ReadString();
-    const std::string& dataStr = data.ReadString();
-    OnRequestCallBack(*want, name, dataStr);
-    return ERR_NONE;
+int32_t UIServiceStub::OnRequestCallBackInner(MessageParcel &data,
+                                              MessageParcel &reply) {
+  std::shared_ptr<AAFwk::Want> want(data.ReadParcelable<AAFwk::Want>());
+  if (want == nullptr) {
+    return ERR_INVALID_VALUE;
+  }
+  const std::string &name = data.ReadString();
+  const std::string &dataStr = data.ReadString();
+  OnRequestCallBack(*want, name, dataStr);
+  return ERR_NONE;
 }
 
-void UIServiceCallbackRecipient::OnRemoteDied(const wptr<IRemoteObject>& remote)
-{
-    if (handler_) {
-        handler_(remote);
-    }
+void UIServiceCallbackRecipient::OnRemoteDied(
+    const wptr<IRemoteObject> &remote) {
+  if (handler_) {
+    handler_(remote);
+  }
 }
 
-UIServiceCallbackRecipient::UIServiceCallbackRecipient(RemoteDiedHandler handler) : handler_(handler) {}
+UIServiceCallbackRecipient::UIServiceCallbackRecipient(
+    RemoteDiedHandler handler)
+    : handler_(handler) {}
 
 UIServiceCallbackRecipient::~UIServiceCallbackRecipient() = default;
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS

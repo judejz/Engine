@@ -26,8 +26,7 @@
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
 namespace OHOS::Ace::NG {
-const RefPtr<GroupManager>& PageEventHub::GetGroupManager() const
-{
-    return groupManager_;
+const RefPtr<GroupManager> &PageEventHub::GetGroupManager() const {
+  return groupManager_;
 }
 } // namespace OHOS::Ace::NG

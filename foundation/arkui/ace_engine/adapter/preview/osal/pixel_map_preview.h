@@ -20,37 +20,39 @@
 
 namespace OHOS::Ace {
 class PixelMapPreview : public PixelMap {
-    DECLARE_ACE_TYPE(PixelMapPreview, PixelMap)
+  DECLARE_ACE_TYPE(PixelMapPreview, PixelMap)
 
 public:
-    explicit PixelMapPreview(std::shared_ptr<Media::PixelMap> pixmap) : pixmap_(std::move(pixmap)) {}
-    static RefPtr<PixelMap> CreatePixelMap(void* sptrAddr);
-    static RefPtr<PixelMap> CreatePixelMapFromDataAbility(void* uniquePtr);
-    static RefPtr<PixelMap> ConvertSkImageToPixmap(
-        const uint32_t* colors, uint32_t colorLength, int32_t width, int32_t height);
-    int32_t GetWidth() const override;
-    int32_t GetHeight() const override;
-    bool GetPixelsVec(std::vector<uint8_t>& data) const override;
-    const uint8_t* GetPixels() const override;
-    PixelFormat GetPixelFormat() const override;
-    AlphaType GetAlphaType() const override;
-    int32_t GetRowStride() const override;
-    int32_t GetRowBytes() const override;
-    int32_t GetByteCount() const override;
-    void* GetPixelManager() const override;
-    void* GetRawPixelMapPtr() const override;
-    std::string GetId() override;
-    std::string GetModifyId() override;
-    void Scale(float xAxis, float yAxis) override;
-    void Scale(float xAxis, float yAxis, const AceAntiAliasingOption &option) override;
-    std::shared_ptr<Media::PixelMap> GetPixelMapSharedPtr() override
-    {
-        return pixmap_;
-    }
-    bool EncodeTlv(std::vector<uint8_t>& buff) override;
+  explicit PixelMapPreview(std::shared_ptr<Media::PixelMap> pixmap)
+      : pixmap_(std::move(pixmap)) {}
+  static RefPtr<PixelMap> CreatePixelMap(void *sptrAddr);
+  static RefPtr<PixelMap> CreatePixelMapFromDataAbility(void *uniquePtr);
+  static RefPtr<PixelMap> ConvertSkImageToPixmap(const uint32_t *colors,
+                                                 uint32_t colorLength,
+                                                 int32_t width, int32_t height);
+  int32_t GetWidth() const override;
+  int32_t GetHeight() const override;
+  bool GetPixelsVec(std::vector<uint8_t> &data) const override;
+  const uint8_t *GetPixels() const override;
+  PixelFormat GetPixelFormat() const override;
+  AlphaType GetAlphaType() const override;
+  int32_t GetRowStride() const override;
+  int32_t GetRowBytes() const override;
+  int32_t GetByteCount() const override;
+  void *GetPixelManager() const override;
+  void *GetRawPixelMapPtr() const override;
+  std::string GetId() override;
+  std::string GetModifyId() override;
+  void Scale(float xAxis, float yAxis) override;
+  void Scale(float xAxis, float yAxis,
+             const AceAntiAliasingOption &option) override;
+  std::shared_ptr<Media::PixelMap> GetPixelMapSharedPtr() override {
+    return pixmap_;
+  }
+  bool EncodeTlv(std::vector<uint8_t> &buff) override;
 
 private:
-    std::shared_ptr<Media::PixelMap> pixmap_;
+  std::shared_ptr<Media::PixelMap> pixmap_;
 };
 } // namespace OHOS::Ace
 

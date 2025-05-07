@@ -20,14 +20,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> AbilityComponent::CreateRenderNode()
-{
-    return RenderAbilityComponent::Create();
+RefPtr<RenderNode> AbilityComponent::CreateRenderNode() {
+  return RenderAbilityComponent::Create();
 }
 
-RefPtr<Element> AbilityComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<AbilityComponentElement>();
+RefPtr<Element> AbilityComponent::CreateElement() {
+  return AceType::MakeRefPtr<AbilityComponentElement>();
 }
 
 } // namespace OHOS::Ace

@@ -19,8 +19,8 @@
 #include "core/interfaces/native/node/node_api.h"
 
 namespace OHOS::Ace::NG::NodeModifier {
-const ArkUIRectModifier* GetRectModifier();
-const CJUIRectModifier* GetCJUIRectModifier();
-}
+const ArkUIRectModifier *GetRectModifier();
+const CJUIRectModifier *GetCJUIRectModifier();
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_RECT_MODIFIER_H

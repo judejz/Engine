@@ -16,8 +16,8 @@
 #include <memory>
 
 #include "base_shape_pattern_test_ng.h"
-#include "gtest/gtest.h"
 #include "test/mock/core/rosen/mock_canvas.h"
+#include "gtest/gtest.h"
 
 #include "base/geometry/dimension.h"
 #include "base/memory/ace_type.h"
@@ -34,53 +34,59 @@ using namespace testing::ext;
 namespace OHOS::Ace::NG {
 
 class CirclePatternTestNg : public BaseShapePatternTestNg {
-    RefPtr<FrameNode> CreadFrameNode() override
-    {
-        CircleModelNG().Create();
-        return AceType::Claim(ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    }
+  RefPtr<FrameNode> CreadFrameNode() override {
+    CircleModelNG().Create();
+    return AceType::Claim(
+        ViewStackProcessor::GetInstance()->GetMainFrameNode());
+  }
 
-    void Draw(RefPtr<FrameNode> frameNode) override
-    {
-        EXPECT_EQ(frameNode == nullptr, false);
-        auto pattern = frameNode->GetPattern<CirclePattern>();
-        EXPECT_EQ(pattern == nullptr, false);
-        auto layoutProperty = frameNode->GetLayoutProperty();
-        EXPECT_EQ(layoutProperty == nullptr, false);
-        auto layoutAlgorithm = AceType::DynamicCast<ShapeLayoutAlgorithm>(pattern->CreateLayoutAlgorithm());
-        EXPECT_EQ(layoutAlgorithm == nullptr, false);
-        LayoutConstraintF layoutConstraint;
-        layoutConstraint.percentReference.SetWidth(WIDTH);
-        layoutConstraint.percentReference.SetHeight(HEIGHT);
-        layoutConstraint.selfIdealSize.SetWidth(WIDTH);
-        layoutConstraint.selfIdealSize.SetHeight(HEIGHT);
-        layoutProperty->UpdateLayoutConstraint(layoutConstraint);
-        layoutProperty->UpdateContentConstraint();
-        RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-        ASSERT_NE(geometryNode, nullptr);
-        LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode, geometryNode, frameNode->GetLayoutProperty());
-        auto size = layoutAlgorithm->MeasureContent(layoutProperty->CreateContentConstraint(), &layoutWrapper);
-        EXPECT_EQ(size.has_value(), true);
-        auto paintMethod = pattern->CreateNodePaintMethod();
-        EXPECT_EQ(paintMethod == nullptr, false);
-        frameNode->GetGeometryNode()->SetContentSize(size.value());
-        auto paintWrapper = AceType::MakeRefPtr<PaintWrapper>(frameNode->GetRenderContext(),
-            frameNode->GetGeometryNode()->Clone(), frameNode->GetPaintProperty<ShapePaintProperty>());
-        EXPECT_EQ(paintWrapper == nullptr, false);
-        auto contentDraw = paintMethod->GetContentDrawFunction(AceType::RawPtr(paintWrapper));
-        EXPECT_EQ(contentDraw == nullptr, false);
-        std::shared_ptr<SkCanvas> canvas = std::make_shared<SkCanvas>();
-        Testing::MockCanvas rsCavas(&canvas);
-        auto shapePaintProperty = AceType::DynamicCast<ShapePaintProperty>(paintWrapper->GetPaintProperty()->Clone());
-        if (!shapePaintProperty->HasStrokeWidth() || !NearZero(shapePaintProperty->GetStrokeWidth()->Value())) {
-            EXPECT_CALL(rsCavas, AttachPen(_)).WillOnce(ReturnRef(rsCavas));
-        }
-        EXPECT_CALL(rsCavas, AttachBrush(_)).WillOnce(ReturnRef(rsCavas));
-        EXPECT_CALL(rsCavas, DrawCircle(_, _)).WillOnce(Return());
-        EXPECT_CALL(rsCavas, DetachPen()).WillOnce(ReturnRef(rsCavas));
-        EXPECT_CALL(rsCavas, DetachBrush()).WillOnce(ReturnRef(rsCavas));
-        contentDraw(rsCavas);
+  void Draw(RefPtr<FrameNode> frameNode) override {
+    EXPECT_EQ(frameNode == nullptr, false);
+    auto pattern = frameNode->GetPattern<CirclePattern>();
+    EXPECT_EQ(pattern == nullptr, false);
+    auto layoutProperty = frameNode->GetLayoutProperty();
+    EXPECT_EQ(layoutProperty == nullptr, false);
+    auto layoutAlgorithm = AceType::DynamicCast<ShapeLayoutAlgorithm>(
+        pattern->CreateLayoutAlgorithm());
+    EXPECT_EQ(layoutAlgorithm == nullptr, false);
+    LayoutConstraintF layoutConstraint;
+    layoutConstraint.percentReference.SetWidth(WIDTH);
+    layoutConstraint.percentReference.SetHeight(HEIGHT);
+    layoutConstraint.selfIdealSize.SetWidth(WIDTH);
+    layoutConstraint.selfIdealSize.SetHeight(HEIGHT);
+    layoutProperty->UpdateLayoutConstraint(layoutConstraint);
+    layoutProperty->UpdateContentConstraint();
+    RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
+    ASSERT_NE(geometryNode, nullptr);
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(
+        frameNode, geometryNode, frameNode->GetLayoutProperty());
+    auto size = layoutAlgorithm->MeasureContent(
+        layoutProperty->CreateContentConstraint(), &layoutWrapper);
+    EXPECT_EQ(size.has_value(), true);
+    auto paintMethod = pattern->CreateNodePaintMethod();
+    EXPECT_EQ(paintMethod == nullptr, false);
+    frameNode->GetGeometryNode()->SetContentSize(size.value());
+    auto paintWrapper = AceType::MakeRefPtr<PaintWrapper>(
+        frameNode->GetRenderContext(), frameNode->GetGeometryNode()->Clone(),
+        frameNode->GetPaintProperty<ShapePaintProperty>());
+    EXPECT_EQ(paintWrapper == nullptr, false);
+    auto contentDraw =
+        paintMethod->GetContentDrawFunction(AceType::RawPtr(paintWrapper));
+    EXPECT_EQ(contentDraw == nullptr, false);
+    std::shared_ptr<SkCanvas> canvas = std::make_shared<SkCanvas>();
+    Testing::MockCanvas rsCavas(&canvas);
+    auto shapePaintProperty = AceType::DynamicCast<ShapePaintProperty>(
+        paintWrapper->GetPaintProperty()->Clone());
+    if (!shapePaintProperty->HasStrokeWidth() ||
+        !NearZero(shapePaintProperty->GetStrokeWidth()->Value())) {
+      EXPECT_CALL(rsCavas, AttachPen(_)).WillOnce(ReturnRef(rsCavas));
     }
+    EXPECT_CALL(rsCavas, AttachBrush(_)).WillOnce(ReturnRef(rsCavas));
+    EXPECT_CALL(rsCavas, DrawCircle(_, _)).WillOnce(Return());
+    EXPECT_CALL(rsCavas, DetachPen()).WillOnce(ReturnRef(rsCavas));
+    EXPECT_CALL(rsCavas, DetachBrush()).WillOnce(ReturnRef(rsCavas));
+    contentDraw(rsCavas);
+  }
 };
 
 /**
@@ -89,10 +95,7 @@ class CirclePatternTestNg : public BaseShapePatternTestNg {
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, Creator001, TestSize.Level1)
-{
-    CheckSize(true);
-}
+HWTEST_F(CirclePatternTestNg, Creator001, TestSize.Level1) { CheckSize(true); }
 
 /**
  * @tc.name: PaintFill001
@@ -100,9 +103,8 @@ HWTEST_F(CirclePatternTestNg, Creator001, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintFill001, TestSize.Level1)
-{
-    CheckFill(true);
+HWTEST_F(CirclePatternTestNg, PaintFill001, TestSize.Level1) {
+  CheckFill(true);
 }
 
 /**
@@ -111,9 +113,8 @@ HWTEST_F(CirclePatternTestNg, PaintFill001, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintFill002, TestSize.Level1)
-{
-    CheckFill(false);
+HWTEST_F(CirclePatternTestNg, PaintFill002, TestSize.Level1) {
+  CheckFill(false);
 }
 
 /**
@@ -122,9 +123,8 @@ HWTEST_F(CirclePatternTestNg, PaintFill002, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintFillOpacity001, TestSize.Level1)
-{
-    CheckFillOpacity(true);
+HWTEST_F(CirclePatternTestNg, PaintFillOpacity001, TestSize.Level1) {
+  CheckFillOpacity(true);
 }
 
 /**
@@ -133,9 +133,8 @@ HWTEST_F(CirclePatternTestNg, PaintFillOpacity001, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintFillOpacity002, TestSize.Level1)
-{
-    CheckFillOpacity(false);
+HWTEST_F(CirclePatternTestNg, PaintFillOpacity002, TestSize.Level1) {
+  CheckFillOpacity(false);
 }
 
 /**
@@ -144,9 +143,8 @@ HWTEST_F(CirclePatternTestNg, PaintFillOpacity002, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintStroke001, TestSize.Level1)
-{
-    CheckStroke(true);
+HWTEST_F(CirclePatternTestNg, PaintStroke001, TestSize.Level1) {
+  CheckStroke(true);
 }
 
 /**
@@ -155,9 +153,8 @@ HWTEST_F(CirclePatternTestNg, PaintStroke001, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintStroke002, TestSize.Level1)
-{
-    CheckStroke(false);
+HWTEST_F(CirclePatternTestNg, PaintStroke002, TestSize.Level1) {
+  CheckStroke(false);
 }
 
 /**
@@ -166,9 +163,8 @@ HWTEST_F(CirclePatternTestNg, PaintStroke002, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintAntiAlias001, TestSize.Level1)
-{
-    CheckAntiAlias(true);
+HWTEST_F(CirclePatternTestNg, PaintAntiAlias001, TestSize.Level1) {
+  CheckAntiAlias(true);
 }
 
 /**
@@ -177,9 +173,8 @@ HWTEST_F(CirclePatternTestNg, PaintAntiAlias001, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintAntiAlias002, TestSize.Level1)
-{
-    CheckAntiAlias(false);
+HWTEST_F(CirclePatternTestNg, PaintAntiAlias002, TestSize.Level1) {
+  CheckAntiAlias(false);
 }
 
 /**
@@ -188,9 +183,8 @@ HWTEST_F(CirclePatternTestNg, PaintAntiAlias002, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintStrokeWidth001, TestSize.Level1)
-{
-    CheckStrokeWidth(true);
+HWTEST_F(CirclePatternTestNg, PaintStrokeWidth001, TestSize.Level1) {
+  CheckStrokeWidth(true);
 }
 
 /**
@@ -199,9 +193,8 @@ HWTEST_F(CirclePatternTestNg, PaintStrokeWidth001, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintStrokeWidth002, TestSize.Level1)
-{
-    CheckStrokeWidth(false);
+HWTEST_F(CirclePatternTestNg, PaintStrokeWidth002, TestSize.Level1) {
+  CheckStrokeWidth(false);
 }
 
 /**
@@ -210,9 +203,8 @@ HWTEST_F(CirclePatternTestNg, PaintStrokeWidth002, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintStrokeOpacity001, TestSize.Level1)
-{
-    CheckStrokeOpacity(true);
+HWTEST_F(CirclePatternTestNg, PaintStrokeOpacity001, TestSize.Level1) {
+  CheckStrokeOpacity(true);
 }
 
 /**
@@ -221,9 +213,8 @@ HWTEST_F(CirclePatternTestNg, PaintStrokeOpacity001, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintStrokeOpacity002, TestSize.Level1)
-{
-    CheckStrokeOpacity(false);
+HWTEST_F(CirclePatternTestNg, PaintStrokeOpacity002, TestSize.Level1) {
+  CheckStrokeOpacity(false);
 }
 
 /**
@@ -232,9 +223,8 @@ HWTEST_F(CirclePatternTestNg, PaintStrokeOpacity002, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintStrokeDashArray001, TestSize.Level1)
-{
-    CheckStrokeDashArray(true);
+HWTEST_F(CirclePatternTestNg, PaintStrokeDashArray001, TestSize.Level1) {
+  CheckStrokeDashArray(true);
 }
 
 /**
@@ -243,9 +233,8 @@ HWTEST_F(CirclePatternTestNg, PaintStrokeDashArray001, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintStrokeDashArray002, TestSize.Level1)
-{
-    CheckStrokeDashArray(false);
+HWTEST_F(CirclePatternTestNg, PaintStrokeDashArray002, TestSize.Level1) {
+  CheckStrokeDashArray(false);
 }
 
 /**
@@ -254,9 +243,8 @@ HWTEST_F(CirclePatternTestNg, PaintStrokeDashArray002, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintStrokeDashOffset001, TestSize.Level1)
-{
-    CheckStrokeDashOffset(true);
+HWTEST_F(CirclePatternTestNg, PaintStrokeDashOffset001, TestSize.Level1) {
+  CheckStrokeDashOffset(true);
 }
 
 /**
@@ -265,9 +253,8 @@ HWTEST_F(CirclePatternTestNg, PaintStrokeDashOffset001, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintStrokeDashOffset002, TestSize.Level1)
-{
-    CheckStrokeDashOffset(false);
+HWTEST_F(CirclePatternTestNg, PaintStrokeDashOffset002, TestSize.Level1) {
+  CheckStrokeDashOffset(false);
 }
 
 /**
@@ -276,9 +263,8 @@ HWTEST_F(CirclePatternTestNg, PaintStrokeDashOffset002, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintStrokeLineCap001, TestSize.Level1)
-{
-    CheckStrokeLineCap(true);
+HWTEST_F(CirclePatternTestNg, PaintStrokeLineCap001, TestSize.Level1) {
+  CheckStrokeLineCap(true);
 }
 
 /**
@@ -287,9 +273,8 @@ HWTEST_F(CirclePatternTestNg, PaintStrokeLineCap001, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintStrokeLineCap002, TestSize.Level1)
-{
-    CheckStrokeLineCap(false);
+HWTEST_F(CirclePatternTestNg, PaintStrokeLineCap002, TestSize.Level1) {
+  CheckStrokeLineCap(false);
 }
 
 /**
@@ -298,9 +283,8 @@ HWTEST_F(CirclePatternTestNg, PaintStrokeLineCap002, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintStrokeLineJoin001, TestSize.Level1)
-{
-    CheckStrokeLineJoin(true);
+HWTEST_F(CirclePatternTestNg, PaintStrokeLineJoin001, TestSize.Level1) {
+  CheckStrokeLineJoin(true);
 }
 
 /**
@@ -309,9 +293,8 @@ HWTEST_F(CirclePatternTestNg, PaintStrokeLineJoin001, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintStrokeLineJoin002, TestSize.Level1)
-{
-    CheckStrokeLineJoin(false);
+HWTEST_F(CirclePatternTestNg, PaintStrokeLineJoin002, TestSize.Level1) {
+  CheckStrokeLineJoin(false);
 }
 
 /**
@@ -320,9 +303,8 @@ HWTEST_F(CirclePatternTestNg, PaintStrokeLineJoin002, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintStrokeMiterLimit001, TestSize.Level1)
-{
-    CheckStrokeMiterLimit(true);
+HWTEST_F(CirclePatternTestNg, PaintStrokeMiterLimit001, TestSize.Level1) {
+  CheckStrokeMiterLimit(true);
 }
 
 /**
@@ -331,9 +313,8 @@ HWTEST_F(CirclePatternTestNg, PaintStrokeMiterLimit001, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-HWTEST_F(CirclePatternTestNg, PaintStrokeMiterLimit002, TestSize.Level1)
-{
-    CheckStrokeMiterLimit(false);
+HWTEST_F(CirclePatternTestNg, PaintStrokeMiterLimit002, TestSize.Level1) {
+  CheckStrokeMiterLimit(false);
 }
 
 } // namespace OHOS::Ace::NG

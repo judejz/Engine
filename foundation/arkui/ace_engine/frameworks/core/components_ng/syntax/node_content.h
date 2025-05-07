@@ -25,54 +25,43 @@
 namespace OHOS::Ace::NG {
 
 class NodeContent : public AceType {
-    DECLARE_ACE_TYPE(NodeContent, AceType)
+  DECLARE_ACE_TYPE(NodeContent, AceType)
 public:
-    NodeContent() = default;
-    ~NodeContent() override = default;
+  NodeContent() = default;
+  ~NodeContent() override = default;
 
-    void AttachToNode(UINode* node);
-    void DetachFromNode();
+  void AttachToNode(UINode *node);
+  void DetachFromNode();
 
-    void AddNode(UINode* node, int32_t position = -1);
-    void RemoveNode(UINode* node);
+  void AddNode(UINode *node, int32_t position = -1);
+  void RemoveNode(UINode *node);
 
-    void OnAttachToMainTree();
+  void OnAttachToMainTree();
 
-    void OnDetachFromMainTree();
+  void OnDetachFromMainTree();
 
-    void SetAttachToMainTreeCallback(std::function<void()>&& callback)
-    {
-        onAttachCallback_ = std::move(callback);
-    }
+  void SetAttachToMainTreeCallback(std::function<void()> &&callback) {
+    onAttachCallback_ = std::move(callback);
+  }
 
-    void SetDetachFromMainTreeCallback(std::function<void()>&& callback)
-    {
-        onDetachCallback_ = std::move(callback);
-    }
+  void SetDetachFromMainTreeCallback(std::function<void()> &&callback) {
+    onDetachCallback_ = std::move(callback);
+  }
 
-    void* GetUserData() const
-    {
-        return userData_;
-    }
+  void *GetUserData() const { return userData_; }
 
-    void SetUserData(void* userData)
-    {
-        userData_ = userData;
-    }
+  void SetUserData(void *userData) { userData_ = userData; }
 
-    WeakPtr<UINode> GetContentSlot()
-    {
-        return nodeSlot_;
-    }
+  WeakPtr<UINode> GetContentSlot() { return nodeSlot_; }
 
 private:
-    WeakPtr<UINode> nodeSlot_;
-    std::list<RefPtr<UINode>> children_;
-    std::function<void()> onAttachCallback_;
-    std::function<void()> onDetachCallback_;
-    void* userData_ = nullptr;
+  WeakPtr<UINode> nodeSlot_;
+  std::list<RefPtr<UINode>> children_;
+  std::function<void()> onAttachCallback_;
+  std::function<void()> onDetachCallback_;
+  void *userData_ = nullptr;
 
-    bool onMainTree_ = false;
+  bool onMainTree_ = false;
 };
 
 } // namespace OHOS::Ace::NG

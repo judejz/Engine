@@ -23,13 +23,13 @@
 namespace OHOS::Ace {
 class PatternLockController {
 public:
-    PatternLockController() = default;
-    ~PatternLockController() = default;
-    void Reset();
-    void SetController(const RefPtr<V2::PatternLockController>& controller);
+  PatternLockController() = default;
+  ~PatternLockController() = default;
+  void Reset();
+  void SetController(const RefPtr<V2::PatternLockController> &controller);
 
 private:
-    RefPtr<V2::PatternLockController> controller_;
+  RefPtr<V2::PatternLockController> controller_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PATTERNLOCK_PATTERN_LOCK_CONTROLLER_H

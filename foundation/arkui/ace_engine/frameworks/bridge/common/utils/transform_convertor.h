@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_UTILS_TRANSFORM_CONVERTOR_H
 #define FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_UTILS_TRANSFORM_CONVERTOR_H
 
-#include <unordered_map>
 #include <list>
+#include <unordered_map>
 
 #include "base/geometry/transform_util.h"
 #include "core/animation/animation_pub.h"
@@ -28,38 +28,46 @@ namespace OHOS::Ace {
 
 class TransformConvertor {
 public:
-    static const std::vector<std::string> TransformKey;
+  static const std::vector<std::string> TransformKey;
 
-    template<class T>
-    using TransformUnorderedMap = std::unordered_map<AnimationType, RefPtr<KeyframeAnimation<T>>>;
+  template <class T>
+  using TransformUnorderedMap =
+      std::unordered_map<AnimationType, RefPtr<KeyframeAnimation<T>>>;
 
-    template<class T>
-    using TransformList = std::list<RefPtr<KeyframeAnimation<T>>>;
+  template <class T>
+  using TransformList = std::list<RefPtr<KeyframeAnimation<T>>>;
 
-    TransformConvertor() = default;
-    ~TransformConvertor() = default;
-    void Convert(const std::string& key, const std::string& value, double time);
-    void InsertIdentityKeyframe(double time);
-    void AddAnimationToTweenOption(TweenOption& option) const;
-    void ApplyCurve(const RefPtr<Curve>& curve);
-    void ClearAnimations();
-
-private:
-    void AddKeyframe(AnimationType type, const RefPtr<Keyframe<TransformOperation>>& keyframe);
-    void AddKeyframe(AnimationType type, double time, const TranslateOperation& translate);
-    void AddKeyframe(AnimationType type, double time, const RotateOperation& rotate);
-    void AddKeyframe(AnimationType type, double time, const SkewOperation& skew);
-    void AddKeyframe(AnimationType type, double time, const ScaleOperation& scale);
-    void AddKeyframe(AnimationType type, double time, const Matrix4& matrix);
-    void AddKeyframe(AnimationType type, double time, const PerspectiveOperation& distance);
+  TransformConvertor() = default;
+  ~TransformConvertor() = default;
+  void Convert(const std::string &key, const std::string &value, double time);
+  void InsertIdentityKeyframe(double time);
+  void AddAnimationToTweenOption(TweenOption &option) const;
+  void ApplyCurve(const RefPtr<Curve> &curve);
+  void ClearAnimations();
 
 private:
-    TransformUnorderedMap<TransformOperation> operationMap_;
-    TransformList<TransformOperation> operationList_;
-    std::list<float> noneKeyframeTimes_;
+  void AddKeyframe(AnimationType type,
+                   const RefPtr<Keyframe<TransformOperation>> &keyframe);
+  void AddKeyframe(AnimationType type, double time,
+                   const TranslateOperation &translate);
+  void AddKeyframe(AnimationType type, double time,
+                   const RotateOperation &rotate);
+  void AddKeyframe(AnimationType type, double time, const SkewOperation &skew);
+  void AddKeyframe(AnimationType type, double time,
+                   const ScaleOperation &scale);
+  void AddKeyframe(AnimationType type, double time, const Matrix4 &matrix);
+  void AddKeyframe(AnimationType type, double time,
+                   const PerspectiveOperation &distance);
 
-    static const std::unordered_map<std::string, void (*)(const std::string&, const double&, TransformConvertor&)>
-        TransformConvertorMap;
+private:
+  TransformUnorderedMap<TransformOperation> operationMap_;
+  TransformList<TransformOperation> operationList_;
+  std::list<float> noneKeyframeTimes_;
+
+  static const std::unordered_map<std::string,
+                                  void (*)(const std::string &, const double &,
+                                           TransformConvertor &)>
+      TransformConvertorMap;
 };
 
 } // namespace OHOS::Ace

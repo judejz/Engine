@@ -26,53 +26,48 @@
 namespace OHOS::Ace {
 
 class RenderSelect : public RenderNode {
-    DECLARE_ACE_TYPE(RenderSelect, RenderNode);
+  DECLARE_ACE_TYPE(RenderSelect, RenderNode);
 
 public:
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
 
-    void OnPaintFinish() override
-    {
-        if (onFocusCallback_) {
-            onFocusCallback_();
-        }
+  void OnPaintFinish() override {
+    if (onFocusCallback_) {
+      onFocusCallback_();
     }
+  }
 
-    RefPtr<SelectComponent> GetSelectComponent() const
-    {
-        return data_;
-    }
+  RefPtr<SelectComponent> GetSelectComponent() const { return data_; }
 
-    void SetFocusCallback(const std::function<void()>& value)
-    {
-        onFocusCallback_ = value;
-    }
+  void SetFocusCallback(const std::function<void()> &value) {
+    onFocusCallback_ = value;
+  }
 
-    void SetClickRecognizer(const RefPtr<ClickRecognizer>& clickRecognizer)
-    {
-        clickRecognizer_ = clickRecognizer;
-    }
+  void SetClickRecognizer(const RefPtr<ClickRecognizer> &clickRecognizer) {
+    clickRecognizer_ = clickRecognizer;
+  }
 
-    void SetRawRecognizer(const RefPtr<RawRecognizer>& rawRecognizer)
-    {
-        rawRecognizer_ = rawRecognizer;
-    }
+  void SetRawRecognizer(const RefPtr<RawRecognizer> &rawRecognizer) {
+    rawRecognizer_ = rawRecognizer;
+  }
 
-    std::string ProvideRestoreInfo() override;
+  std::string ProvideRestoreInfo() override;
 
 protected:
-    void OnTouchTestHit(
-        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
+  void OnTouchTestHit(const Offset &coordinateOffset,
+                      const TouchRestrict &touchRestrict,
+                      TouchTestResult &result) override;
 
-    Size selectSize_;
-    RefPtr<ClickRecognizer> clickRecognizer_;
-    RefPtr<RawRecognizer> rawRecognizer_;
-    RefPtr<SelectComponent> data_;
-    std::function<void()> onFocusCallback_;
-    std::size_t index_ = 0;
+  Size selectSize_;
+  RefPtr<ClickRecognizer> clickRecognizer_;
+  RefPtr<RawRecognizer> rawRecognizer_;
+  RefPtr<SelectComponent> data_;
+  std::function<void()> onFocusCallback_;
+  std::size_t index_ = 0;
+
 private:
-    void ApplyRestoreInfo();
+  void ApplyRestoreInfo();
 };
 
 } // namespace OHOS::Ace

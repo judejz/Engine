@@ -28,31 +28,35 @@ namespace TextEngine {
 class VariantFontStyleSet;
 
 /*
- * @brief IFontProvider is abstraction for a source of fonts. Subclasses can be backed by
- *        a memory font, or a font directory, or a font file, or network fonts manager,
- *        or something else.
+ * @brief IFontProvider is abstraction for a source of fonts. Subclasses can be
+ * backed by a memory font, or a font directory, or a font file, or network
+ * fonts manager, or something else.
  */
 class IFontProvider : public MemoryObject {
 public:
-    virtual ~IFontProvider() = default;
+  virtual ~IFontProvider() = default;
 
-    /*
-     * @brief Returns FontStyleSet when familyName can correspond to a FontStyleSet.
-     *        This may return nullptr if there is no FontStyleSet correspond to familyName.
-     */
-    virtual std::shared_ptr<VariantFontStyleSet> MatchFamily(const std::string& familyName) noexcept(true) = 0;
+  /*
+   * @brief Returns FontStyleSet when familyName can correspond to a
+   * FontStyleSet. This may return nullptr if there is no FontStyleSet
+   * correspond to familyName.
+   */
+  virtual std::shared_ptr<VariantFontStyleSet>
+  MatchFamily(const std::string &familyName) noexcept(true) = 0;
 
 protected:
-    IFontProvider() = default;
+  IFontProvider() = default;
 
 private:
-    friend void ReportMemoryUsage(const std::string& member, const IFontProvider& that, const bool needThis);
-    void ReportMemoryUsage(const std::string& member, const bool needThis) const override;
+  friend void ReportMemoryUsage(const std::string &member,
+                                const IFontProvider &that, const bool needThis);
+  void ReportMemoryUsage(const std::string &member,
+                         const bool needThis) const override;
 
-    IFontProvider(const IFontProvider&) = delete;
-    IFontProvider(IFontProvider&&) = delete;
-    IFontProvider& operator=(const IFontProvider&) = delete;
-    IFontProvider& operator=(const IFontProvider&&) = delete;
+  IFontProvider(const IFontProvider &) = delete;
+  IFontProvider(IFontProvider &&) = delete;
+  IFontProvider &operator=(const IFontProvider &) = delete;
+  IFontProvider &operator=(const IFontProvider &&) = delete;
 };
 } // namespace TextEngine
 } // namespace Rosen

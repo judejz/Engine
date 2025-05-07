@@ -22,9 +22,9 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT FontCollection : public virtual AceType {
-    DECLARE_ACE_TYPE(FontCollection, AceType)
+  DECLARE_ACE_TYPE(FontCollection, AceType)
 public:
-    static RefPtr<FontCollection> Current();
+  static RefPtr<FontCollection> Current();
 };
 
 } // namespace OHOS::Ace::NG

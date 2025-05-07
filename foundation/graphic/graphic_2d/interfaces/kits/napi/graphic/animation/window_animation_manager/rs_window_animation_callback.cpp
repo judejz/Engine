@@ -20,22 +20,20 @@
 namespace OHOS {
 namespace Rosen {
 RSWindowAnimationCallback::RSWindowAnimationCallback(
-    const sptr<RSIWindowAnimationFinishedCallback>& finishedCallback)
+    const sptr<RSIWindowAnimationFinishedCallback> &finishedCallback)
     : RSWindowAnimationFinishedCallback(std::function<void()>()),
-    finishedCallback_(finishedCallback)
-{}
+      finishedCallback_(finishedCallback) {}
 
-void RSWindowAnimationCallback::OnAnimationFinished()
-{
-    if (finishedCallback_ == nullptr) {
-        return;
-    }
+void RSWindowAnimationCallback::OnAnimationFinished() {
+  if (finishedCallback_ == nullptr) {
+    return;
+  }
 
-    if (finishedCallback_.GetRefPtr()->GetSptrRefCount() == 1) {
-        finishedCallback_->OnAnimationFinished();
-    } else {
-        finishedCallback_ = nullptr;
-    }
+  if (finishedCallback_.GetRefPtr()->GetSptrRefCount() == 1) {
+    finishedCallback_->OnAnimationFinished();
+  } else {
+    finishedCallback_ = nullptr;
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

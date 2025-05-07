@@ -19,13 +19,11 @@
 #include "core/components_v2/grid_layout/render_grid_col.h"
 
 namespace OHOS::Ace::V2 {
-RefPtr<RenderNode> GridColComponent::CreateRenderNode()
-{
-    return RenderGridCol::Create();
+RefPtr<RenderNode> GridColComponent::CreateRenderNode() {
+  return RenderGridCol::Create();
 }
 
-RefPtr<Element> GridColComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<GridColElement>();
+RefPtr<Element> GridColComponent::CreateElement() {
+  return AceType::MakeRefPtr<GridColElement>();
 }
 } // namespace OHOS::Ace::V2

@@ -30,16 +30,11 @@ static constexpr int ERR_DOMAIN_MASKED = -7;
 static constexpr int ERR_EMPTY_EVENT = -8;
 static constexpr int ERR_RAW_DATA_WROTE_EXCEPTION = -9;
 static constexpr char ERR_MSG_LEVEL0[][32] = {
-    "invalid domain name",
-    "invalid event name",
-    "socket init error",
-    "over size",
-    "send data failed",
-    "write too frequently",
-    "domain has been masked",
-    "empty event",
-    "raw data wrote failed"
-};
+    "invalid domain name",    "invalid event name",
+    "socket init error",      "over size",
+    "send data failed",       "write too frequently",
+    "domain has been masked", "empty event",
+    "raw data wrote failed"};
 
 static constexpr int ERR_KEY_NAME_INVALID = 1;
 static constexpr int ERR_VALUE_LENGTH_TOO_LONG = 2;
@@ -47,12 +42,8 @@ static constexpr int ERR_KEY_NUMBER_TOO_MUCH = 3;
 static constexpr int ERR_ARRAY_TOO_MUCH = 4;
 static constexpr int ERR_VALUE_INVALID = 5;
 static constexpr char ERR_MSG_LEVEL1[][32] = {
-    "invalid key name",
-    "string value too long",
-    "too many keys (>128)",
-    "too many array items (>100)",
-    "invalid value"
-};
+    "invalid key name", "string value too long", "too many keys (>128)",
+    "too many array items (>100)", "invalid value"};
 
 static constexpr unsigned int MAX_DOMAIN_LENGTH = 16;
 static constexpr unsigned int MAX_EVENT_NAME_LENGTH = 32;

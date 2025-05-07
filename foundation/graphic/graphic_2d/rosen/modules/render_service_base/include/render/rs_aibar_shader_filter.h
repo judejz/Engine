@@ -21,18 +21,19 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSAIBarShaderFilter : public RSShaderFilter {
 public:
-    RSAIBarShaderFilter();
-    RSAIBarShaderFilter(const RSAIBarShaderFilter&) = delete;
-    RSAIBarShaderFilter operator=(const RSAIBarShaderFilter&) = delete;
-    ~RSAIBarShaderFilter() override;
+  RSAIBarShaderFilter();
+  RSAIBarShaderFilter(const RSAIBarShaderFilter &) = delete;
+  RSAIBarShaderFilter operator=(const RSAIBarShaderFilter &) = delete;
+  ~RSAIBarShaderFilter() override;
 
-    void GenerateGEVisualEffect(std::shared_ptr<Drawing::GEVisualEffectContainer> visualEffectContainer) override;
+  void GenerateGEVisualEffect(std::shared_ptr<Drawing::GEVisualEffectContainer>
+                                  visualEffectContainer) override;
 
-    static bool IsAiInvertCoefValid(const std::vector<float>& aiInvertCoef);
-    static std::vector<float> GetAiInvertCoef();
+  static bool IsAiInvertCoefValid(const std::vector<float> &aiInvertCoef);
+  static std::vector<float> GetAiInvertCoef();
 
 private:
-    friend class RSMarshallingHelper;
+  friend class RSMarshallingHelper;
 };
 } // namespace Rosen
 } // namespace OHOS

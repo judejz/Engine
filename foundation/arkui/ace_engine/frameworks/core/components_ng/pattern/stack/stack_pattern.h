@@ -17,48 +17,38 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_STACK_STACK_PATTERN_H
 
 #include "core/components_ng/pattern/pattern.h"
-#include "core/components_ng/pattern/stack/stack_layout_property.h"
 #include "core/components_ng/pattern/stack/stack_layout_algorithm.h"
+#include "core/components_ng/pattern/stack/stack_layout_property.h"
 
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT StackPattern : public Pattern {
-    DECLARE_ACE_TYPE(StackPattern, Pattern);
+  DECLARE_ACE_TYPE(StackPattern, Pattern);
 
 public:
-    StackPattern() = default;
-    ~StackPattern() override = default;
+  StackPattern() = default;
+  ~StackPattern() override = default;
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<StackLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<StackLayoutAlgorithm>();
+  }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<StackLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<StackLayoutProperty>();
+  }
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
 
-    bool IsNeedInitClickEventRecorder() const override
-    {
-        return true;
-    }
+  bool IsNeedInitClickEventRecorder() const override { return true; }
 
-    ScopeFocusAlgorithm GetScopeFocusAlgorithm() override
-    {
-        return ScopeFocusAlgorithm(ScopeFocusDirection::UNIVERSAL, false, true,
-            ScopeType::OTHERS);
-    }
+  ScopeFocusAlgorithm GetScopeFocusAlgorithm() override {
+    return ScopeFocusAlgorithm(ScopeFocusDirection::UNIVERSAL, false, true,
+                               ScopeType::OTHERS);
+  }
 };
 } // namespace OHOS::Ace::NG
 

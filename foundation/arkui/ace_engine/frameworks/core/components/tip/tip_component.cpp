@@ -20,14 +20,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> TipComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<TipElement>();
+RefPtr<Element> TipComponent::CreateElement() {
+  return AceType::MakeRefPtr<TipElement>();
 }
 
-RefPtr<RenderNode> TipComponent::CreateRenderNode()
-{
-    return RenderTip::Create();
+RefPtr<RenderNode> TipComponent::CreateRenderNode() {
+  return RenderTip::Create();
 }
 
 } // namespace OHOS::Ace

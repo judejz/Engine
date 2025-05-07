@@ -23,37 +23,34 @@ namespace OHOS::Ace::NG {
 using ChangeEvent = std::function<void(const bool)>;
 
 class SideBarContainerEventHub : public EventHub {
-    DECLARE_ACE_TYPE(SideBarContainerEventHub, EventHub)
+  DECLARE_ACE_TYPE(SideBarContainerEventHub, EventHub)
 
 public:
-    SideBarContainerEventHub() = default;
-    ~SideBarContainerEventHub() override = default;
+  SideBarContainerEventHub() = default;
+  ~SideBarContainerEventHub() override = default;
 
-    void SetOnChange(ChangeEvent&& changeEvent)
-    {
-        changeEvent_ = std::move(changeEvent);
-    }
+  void SetOnChange(ChangeEvent &&changeEvent) {
+    changeEvent_ = std::move(changeEvent);
+  }
 
-    void FireChangeEvent(bool isShow)
-    {
-        if (isShowChangeEvent_) {
-            isShowChangeEvent_(isShow);
-        }
-        if (changeEvent_) {
-            changeEvent_(isShow);
-        }
+  void FireChangeEvent(bool isShow) {
+    if (isShowChangeEvent_) {
+      isShowChangeEvent_(isShow);
     }
+    if (changeEvent_) {
+      changeEvent_(isShow);
+    }
+  }
 
-    void SetOnChangeEvent(ChangeEvent&& changeEventEvent)
-    {
-        isShowChangeEvent_ = std::move(changeEventEvent);
-    }
+  void SetOnChangeEvent(ChangeEvent &&changeEventEvent) {
+    isShowChangeEvent_ = std::move(changeEventEvent);
+  }
 
 private:
-    ChangeEvent changeEvent_;
-    ChangeEvent isShowChangeEvent_;
+  ChangeEvent changeEvent_;
+  ChangeEvent isShowChangeEvent_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SideBarContainerEventHub);
+  ACE_DISALLOW_COPY_AND_MOVE(SideBarContainerEventHub);
 };
 
 } // namespace OHOS::Ace::NG

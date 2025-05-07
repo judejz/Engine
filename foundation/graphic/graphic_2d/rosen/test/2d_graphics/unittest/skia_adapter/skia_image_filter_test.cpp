@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
 #include "include/effects/SkImageFilters.h"
 #include "skia_adapter/skia_image_filter.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -26,10 +26,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaImageFilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaImageFilterTest::SetUpTestCase() {}
@@ -43,15 +43,16 @@ void SkiaImageFilterTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaImageFilterTest, InitWithBlur001, TestSize.Level1)
-{
-    std::shared_ptr<SkiaImageFilter> skiaImageFilter = std::make_shared<SkiaImageFilter>();
-    Rect noCropRect = {
-        -std::numeric_limits<scalar>::infinity(), -std::numeric_limits<scalar>::infinity(),
-        std::numeric_limits<scalar>::infinity(), std::numeric_limits<scalar>::infinity()
-    };
-    skiaImageFilter->InitWithBlur(
-        5.0f, 5.0f, TileMode::REPEAT, nullptr, ImageBlurType::GAUSS, noCropRect); // 5.0f: sigmaX and sigmaY
+HWTEST_F(SkiaImageFilterTest, InitWithBlur001, TestSize.Level1) {
+  std::shared_ptr<SkiaImageFilter> skiaImageFilter =
+      std::make_shared<SkiaImageFilter>();
+  Rect noCropRect = {-std::numeric_limits<scalar>::infinity(),
+                     -std::numeric_limits<scalar>::infinity(),
+                     std::numeric_limits<scalar>::infinity(),
+                     std::numeric_limits<scalar>::infinity()};
+  skiaImageFilter->InitWithBlur(5.0f, 5.0f, TileMode::REPEAT, nullptr,
+                                ImageBlurType::GAUSS,
+                                noCropRect); // 5.0f: sigmaX and sigmaY
 }
 
 /**
@@ -60,15 +61,16 @@ HWTEST_F(SkiaImageFilterTest, InitWithBlur001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaImageFilterTest, InitWithBlur002, TestSize.Level1)
-{
-    std::shared_ptr<SkiaImageFilter> skiaImageFilter = std::make_shared<SkiaImageFilter>();
-    Rect noCropRect = {
-        -std::numeric_limits<scalar>::infinity(), -std::numeric_limits<scalar>::infinity(),
-        std::numeric_limits<scalar>::infinity(), std::numeric_limits<scalar>::infinity()
-    };
-    skiaImageFilter->InitWithBlur(
-        5.0f, 5.0f, TileMode::MIRROR, nullptr, ImageBlurType::GAUSS, noCropRect); // 5.0f: sigmaX and sigmaY
+HWTEST_F(SkiaImageFilterTest, InitWithBlur002, TestSize.Level1) {
+  std::shared_ptr<SkiaImageFilter> skiaImageFilter =
+      std::make_shared<SkiaImageFilter>();
+  Rect noCropRect = {-std::numeric_limits<scalar>::infinity(),
+                     -std::numeric_limits<scalar>::infinity(),
+                     std::numeric_limits<scalar>::infinity(),
+                     std::numeric_limits<scalar>::infinity()};
+  skiaImageFilter->InitWithBlur(5.0f, 5.0f, TileMode::MIRROR, nullptr,
+                                ImageBlurType::GAUSS,
+                                noCropRect); // 5.0f: sigmaX and sigmaY
 }
 
 /**
@@ -77,15 +79,16 @@ HWTEST_F(SkiaImageFilterTest, InitWithBlur002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaImageFilterTest, InitWithBlur003, TestSize.Level1)
-{
-    std::shared_ptr<SkiaImageFilter> skiaImageFilter = std::make_shared<SkiaImageFilter>();
-    Rect noCropRect = {
-        -std::numeric_limits<scalar>::infinity(), -std::numeric_limits<scalar>::infinity(),
-        std::numeric_limits<scalar>::infinity(), std::numeric_limits<scalar>::infinity()
-    };
-    skiaImageFilter->InitWithBlur(
-        5.0f, 5.0f, TileMode::DECAL, nullptr, ImageBlurType::GAUSS, noCropRect); // 5.0f: sigmaX and sigmaY
+HWTEST_F(SkiaImageFilterTest, InitWithBlur003, TestSize.Level1) {
+  std::shared_ptr<SkiaImageFilter> skiaImageFilter =
+      std::make_shared<SkiaImageFilter>();
+  Rect noCropRect = {-std::numeric_limits<scalar>::infinity(),
+                     -std::numeric_limits<scalar>::infinity(),
+                     std::numeric_limits<scalar>::infinity(),
+                     std::numeric_limits<scalar>::infinity()};
+  skiaImageFilter->InitWithBlur(5.0f, 5.0f, TileMode::DECAL, nullptr,
+                                ImageBlurType::GAUSS,
+                                noCropRect); // 5.0f: sigmaX and sigmaY
 }
 
 /**
@@ -94,13 +97,14 @@ HWTEST_F(SkiaImageFilterTest, InitWithBlur003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaImageFilterTest, Serialize001, TestSize.Level1)
-{
-    std::shared_ptr<SkiaImageFilter> skiaImageFilter = std::make_shared<SkiaImageFilter>();
-    skiaImageFilter->Serialize();
-    sk_sp<SkImageFilter> blur(SkImageFilters::Blur(20.0f, 20.0f, nullptr)); // 20.0f: sigmaX and sigmaY
-    skiaImageFilter->SetSkImageFilter(blur);
-    skiaImageFilter->Serialize();
+HWTEST_F(SkiaImageFilterTest, Serialize001, TestSize.Level1) {
+  std::shared_ptr<SkiaImageFilter> skiaImageFilter =
+      std::make_shared<SkiaImageFilter>();
+  skiaImageFilter->Serialize();
+  sk_sp<SkImageFilter> blur(
+      SkImageFilters::Blur(20.0f, 20.0f, nullptr)); // 20.0f: sigmaX and sigmaY
+  skiaImageFilter->SetSkImageFilter(blur);
+  skiaImageFilter->Serialize();
 }
 
 /**
@@ -109,12 +113,12 @@ HWTEST_F(SkiaImageFilterTest, Serialize001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaImageFilterTest, Deserialize001, TestSize.Level1)
-{
-    std::shared_ptr<SkiaImageFilter> skiaImageFilter = std::make_shared<SkiaImageFilter>();
-    skiaImageFilter->Deserialize(nullptr);
-    std::shared_ptr<Data> data = std::make_shared<Data>();
-    skiaImageFilter->Deserialize(data);
+HWTEST_F(SkiaImageFilterTest, Deserialize001, TestSize.Level1) {
+  std::shared_ptr<SkiaImageFilter> skiaImageFilter =
+      std::make_shared<SkiaImageFilter>();
+  skiaImageFilter->Deserialize(nullptr);
+  std::shared_ptr<Data> data = std::make_shared<Data>();
+  skiaImageFilter->Deserialize(data);
 }
 } // namespace Drawing
 } // namespace Rosen

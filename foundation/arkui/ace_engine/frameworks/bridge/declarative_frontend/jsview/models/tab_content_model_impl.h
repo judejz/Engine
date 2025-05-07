@@ -23,36 +23,42 @@ namespace OHOS::Ace::Framework {
 
 class TabContentModelImpl : public OHOS::Ace::TabContentModel {
 public:
-    void Create(std::function<void()>&& deepRenderFunc) override;
-    void Create() override;
-    void Pop() override;
-    void SetTabBar(const std::optional<std::string>& text, const std::optional<std::string>& icon,
-        const std::optional<TabBarSymbol>& tabBarSymbol, std::function<void()>&& builder,
-        bool useContentOnly) override;
-    void SetTabBarStyle(TabBarStyle tabBarStyle) override {}
-    void SetIndicator(const IndicatorStyle& indicator) override {}
-    void SetBoard(const BoardStyle& board) override {}
-    void SetSelectedMode(SelectedMode selectedMode) override {}
-    void SetLabelStyle(const LabelStyle& labelStyle) override {}
-    void SetIconStyle(const IconStyle& iconStyle) override {}
-    void SetPadding(const NG::PaddingProperty& padding) override {}
-    void SetUseLocalizedPadding(bool useLocalizedPadding) override {}
-    void SetLayoutMode(LayoutMode layoutMode) override {}
-    void SetVerticalAlign(FlexAlign verticalAlign) override {}
-    void SetSymmetricExtensible(bool isExtensible) override {}
-    void SetId(const std::string& id) override {}
-    void SetOnWillShow(std::function<void()>&& onWillShow) override {}
-    void SetOnWillHide(std::function<void()>&& onWillHide) override {}
+  void Create(std::function<void()> &&deepRenderFunc) override;
+  void Create() override;
+  void Pop() override;
+  void SetTabBar(const std::optional<std::string> &text,
+                 const std::optional<std::string> &icon,
+                 const std::optional<TabBarSymbol> &tabBarSymbol,
+                 std::function<void()> &&builder, bool useContentOnly) override;
+  void SetTabBarStyle(TabBarStyle tabBarStyle) override {}
+  void SetIndicator(const IndicatorStyle &indicator) override {}
+  void SetBoard(const BoardStyle &board) override {}
+  void SetSelectedMode(SelectedMode selectedMode) override {}
+  void SetLabelStyle(const LabelStyle &labelStyle) override {}
+  void SetIconStyle(const IconStyle &iconStyle) override {}
+  void SetPadding(const NG::PaddingProperty &padding) override {}
+  void SetUseLocalizedPadding(bool useLocalizedPadding) override {}
+  void SetLayoutMode(LayoutMode layoutMode) override {}
+  void SetVerticalAlign(FlexAlign verticalAlign) override {}
+  void SetSymmetricExtensible(bool isExtensible) override {}
+  void SetId(const std::string &id) override {}
+  void SetOnWillShow(std::function<void()> &&onWillShow) override {}
+  void SetOnWillHide(std::function<void()> &&onWillHide) override {}
 
 private:
-    RefPtr<Component> ProcessTabBarBuilderFunction(
-        RefPtr<V2::TabContentItemComponent>& tabContent, std::function<void()>&& builderFunc);
-    RefPtr<Component> ProcessTabBarTextIconPair(RefPtr<V2::TabContentItemComponent>& tabContent,
-        const std::optional<std::string>& textVal, const std::optional<std::string>& iconVal);
-    RefPtr<Component> CreateTabBarLabelComponent(
-        RefPtr<V2::TabContentItemComponent>& tabContent, const std::string& labelStr);
-    RefPtr<Component> ProcessTabBarLabel(
-        RefPtr<V2::TabContentItemComponent>& tabContent, const std::optional<std::string>& textVal);
+  RefPtr<Component>
+  ProcessTabBarBuilderFunction(RefPtr<V2::TabContentItemComponent> &tabContent,
+                               std::function<void()> &&builderFunc);
+  RefPtr<Component>
+  ProcessTabBarTextIconPair(RefPtr<V2::TabContentItemComponent> &tabContent,
+                            const std::optional<std::string> &textVal,
+                            const std::optional<std::string> &iconVal);
+  RefPtr<Component>
+  CreateTabBarLabelComponent(RefPtr<V2::TabContentItemComponent> &tabContent,
+                             const std::string &labelStr);
+  RefPtr<Component>
+  ProcessTabBarLabel(RefPtr<V2::TabContentItemComponent> &tabContent,
+                     const std::optional<std::string> &textVal);
 };
 
 } // namespace OHOS::Ace::Framework

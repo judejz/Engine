@@ -23,27 +23,28 @@ namespace NotificationNapi {
 using namespace OHOS::Notification;
 
 enum class ContentType {
-    NOTIFICATION_CONTENT_BASIC_TEXT,
-    NOTIFICATION_CONTENT_LONG_TEXT,
-    NOTIFICATION_CONTENT_PICTURE,
-    NOTIFICATION_CONTENT_CONVERSATION,
-    NOTIFICATION_CONTENT_MULTILINE,
-    NOTIFICATION_CONTENT_LOCAL_LIVE_VIEW,
-    NOTIFICATION_CONTENT_LIVE_VIEW
+  NOTIFICATION_CONTENT_BASIC_TEXT,
+  NOTIFICATION_CONTENT_LONG_TEXT,
+  NOTIFICATION_CONTENT_PICTURE,
+  NOTIFICATION_CONTENT_CONVERSATION,
+  NOTIFICATION_CONTENT_MULTILINE,
+  NOTIFICATION_CONTENT_LOCAL_LIVE_VIEW,
+  NOTIFICATION_CONTENT_LIVE_VIEW
 };
 
 class AnsEnumUtil {
 public:
-    /**
-     * @brief Converts content type from js to native
-     *
-     * @param inType Indicates a js ContentType object
-     * @param outType Indicates a NotificationContent object
-     * @return Returns true if success, returns false otherwise
-     */
-    static bool ContentTypeJSToC(const ContentType &inType, NotificationContent::Type &outType);
+  /**
+   * @brief Converts content type from js to native
+   *
+   * @param inType Indicates a js ContentType object
+   * @param outType Indicates a NotificationContent object
+   * @return Returns true if success, returns false otherwise
+   */
+  static bool ContentTypeJSToC(const ContentType &inType,
+                               NotificationContent::Type &outType);
 };
-}
-}
+} // namespace NotificationNapi
+} // namespace OHOS
 
 #endif

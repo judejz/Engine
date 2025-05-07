@@ -18,9 +18,9 @@
 
 #include <memory>
 
+#include "draw/canvas.h"
 #include "surface_frame.h"
 #include "surface_type.h"
-#include "draw/canvas.h"
 
 class SkCanvas;
 
@@ -29,28 +29,28 @@ namespace Rosen {
 class DrawingProxy;
 class SurfaceBase {
 public:
-    SurfaceBase() = default;
+  SurfaceBase() = default;
 
-    virtual ~SurfaceBase() = default;
+  virtual ~SurfaceBase() = default;
 
-    virtual bool IsValid() const = 0;
+  virtual bool IsValid() const = 0;
 
-    virtual std::unique_ptr<SurfaceFrame> RequestFrame(int32_t width, int32_t height) = 0;
+  virtual std::unique_ptr<SurfaceFrame> RequestFrame(int32_t width,
+                                                     int32_t height) = 0;
 
-    virtual std::unique_ptr<SurfaceFrame> NativeRequestFrame(int32_t width, int32_t height) = 0;
+  virtual std::unique_ptr<SurfaceFrame> NativeRequestFrame(int32_t width,
+                                                           int32_t height) = 0;
 
-    virtual bool FlushFrame(std::unique_ptr<SurfaceFrame>& frame) = 0;
+  virtual bool FlushFrame(std::unique_ptr<SurfaceFrame> &frame) = 0;
 
-    virtual bool NativeFlushFrame(std::unique_ptr<SurfaceFrame>& frame) = 0;
-    virtual Drawing::Canvas* GetCanvas(std::unique_ptr<SurfaceFrame>& frame) = 0;
-    virtual SkCanvas* GetSkCanvas(std::unique_ptr<SurfaceFrame>& frame) = 0;
+  virtual bool NativeFlushFrame(std::unique_ptr<SurfaceFrame> &frame) = 0;
+  virtual Drawing::Canvas *GetCanvas(std::unique_ptr<SurfaceFrame> &frame) = 0;
+  virtual SkCanvas *GetSkCanvas(std::unique_ptr<SurfaceFrame> &frame) = 0;
 
-    void SetDrawingProxy(DrawingProxy* proxy)
-    {
-        drawingProxy_ = proxy;
-    }
+  void SetDrawingProxy(DrawingProxy *proxy) { drawingProxy_ = proxy; }
+
 protected:
-    DrawingProxy* drawingProxy_;
+  DrawingProxy *drawingProxy_;
 };
 } // namespace Rosen
 } // namespace OHOS

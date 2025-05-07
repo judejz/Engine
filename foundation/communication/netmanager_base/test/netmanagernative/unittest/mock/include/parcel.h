@@ -21,31 +21,31 @@ namespace OHOS::NetsysNative {
 class Parcelable;
 class Parcel {
 public:
-    Parcel() {}
-    virtual ~Parcel() = default;
+  Parcel() {}
+  virtual ~Parcel() = default;
 
-    virtual bool WriteUint32(uint32_t) = 0;
+  virtual bool WriteUint32(uint32_t) = 0;
 
-    virtual bool WriteUint16(uint16_t) = 0;
+  virtual bool WriteUint16(uint16_t) = 0;
 
-    virtual bool WriteBool(bool) = 0;
+  virtual bool WriteBool(bool) = 0;
 
-    virtual bool WriteString(const std::string &) = 0;
+  virtual bool WriteString(const std::string &) = 0;
 
-    virtual bool ReadUint32(uint32_t) = 0;
+  virtual bool ReadUint32(uint32_t) = 0;
 
-    virtual bool ReadString(const std::string &) = 0;
+  virtual bool ReadString(const std::string &) = 0;
 
-    virtual bool ReadUint16(uint16_t) = 0;
+  virtual bool ReadUint16(uint16_t) = 0;
 
-    virtual bool ReadBool(bool) = 0;
+  virtual bool ReadBool(bool) = 0;
 };
 
 class Parcelable {
 public:
-    Parcelable() = default;
-    virtual ~Parcelable() = default;
-    virtual bool Marshalling(Parcel &parcel) const = 0;
+  Parcelable() = default;
+  virtual ~Parcelable() = default;
+  virtual bool Marshalling(Parcel &parcel) const = 0;
 };
-}  // namespace OHOS::NetsysNative
+} // namespace OHOS::NetsysNative
 #endif

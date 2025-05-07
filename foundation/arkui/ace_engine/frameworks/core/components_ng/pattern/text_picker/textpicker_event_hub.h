@@ -21,79 +21,77 @@
 
 namespace OHOS::Ace::NG {
 
-using TextChangeEvent = std::function<void(const std::vector<std::string>&, const std::vector<double>&)>;
-using TextValueChangeEvent = std::function<void(const std::vector<std::string>&)>;
-using TextSelectedChangeEvent = std::function<void(const std::vector<double>&)>;
-using DialogTextEvent = std::function<void(const std::string&)>;
+using TextChangeEvent = std::function<void(const std::vector<std::string> &,
+                                           const std::vector<double> &)>;
+using TextValueChangeEvent =
+    std::function<void(const std::vector<std::string> &)>;
+using TextSelectedChangeEvent =
+    std::function<void(const std::vector<double> &)>;
+using DialogTextEvent = std::function<void(const std::string &)>;
 using DialogCancelEvent = std::function<void()>;
-using DialogGestureEvent = std::function<void(const GestureEvent& info)>;
+using DialogGestureEvent = std::function<void(const GestureEvent &info)>;
 
 class TextPickerEventHub : public EventHub {
-    DECLARE_ACE_TYPE(TextPickerEventHub, EventHub)
+  DECLARE_ACE_TYPE(TextPickerEventHub, EventHub)
 
 public:
-    TextPickerEventHub() = default;
-    ~TextPickerEventHub() override = default;
+  TextPickerEventHub() = default;
+  ~TextPickerEventHub() override = default;
 
-    void SetOnChange(TextChangeEvent&& TextChangeEvent)
-    {
-        TextChangeEvent_ = std::move(TextChangeEvent);
-    }
+  void SetOnChange(TextChangeEvent &&TextChangeEvent) {
+    TextChangeEvent_ = std::move(TextChangeEvent);
+  }
 
-    void FireChangeEvent(const std::vector<std::string>& value, const std::vector<double>& index) const
-    {
-        if (onValueChangeEvent_) {
-            onValueChangeEvent_(value);
-        }
-        if (onSelectedChangeEvent_) {
-            onSelectedChangeEvent_(index);
-        }
-        if (TextChangeEvent_) {
-            TextChangeEvent_(value, index);
-        }
+  void FireChangeEvent(const std::vector<std::string> &value,
+                       const std::vector<double> &index) const {
+    if (onValueChangeEvent_) {
+      onValueChangeEvent_(value);
     }
+    if (onSelectedChangeEvent_) {
+      onSelectedChangeEvent_(index);
+    }
+    if (TextChangeEvent_) {
+      TextChangeEvent_(value, index);
+    }
+  }
 
-    void SetDialogChange(DialogTextEvent&& onChange)
-    {
-        DialogChangeEvent_ = std::move(onChange);
-    }
+  void SetDialogChange(DialogTextEvent &&onChange) {
+    DialogChangeEvent_ = std::move(onChange);
+  }
 
-    void FireDialogChangeEvent(const std::string& info) const
-    {
-        if (DialogChangeEvent_) {
-            DialogChangeEvent_(info);
-        }
+  void FireDialogChangeEvent(const std::string &info) const {
+    if (DialogChangeEvent_) {
+      DialogChangeEvent_(info);
     }
+  }
 
-    void SetDialogAcceptEvent(DialogTextEvent&& onChange)
-    {
-        DialogAcceptEvent_ = std::move(onChange);
-    }
+  void SetDialogAcceptEvent(DialogTextEvent &&onChange) {
+    DialogAcceptEvent_ = std::move(onChange);
+  }
 
-    void FireDialogAcceptEvent(const std::string& info) const
-    {
-        if (DialogAcceptEvent_) {
-            DialogAcceptEvent_(info);
-        }
+  void FireDialogAcceptEvent(const std::string &info) const {
+    if (DialogAcceptEvent_) {
+      DialogAcceptEvent_(info);
     }
+  }
 
-    void SetOnValueChangeEvent(TextValueChangeEvent&& onValueChangeEvent)
-    {
-        onValueChangeEvent_ = std::move(onValueChangeEvent);
-    }
+  void SetOnValueChangeEvent(TextValueChangeEvent &&onValueChangeEvent) {
+    onValueChangeEvent_ = std::move(onValueChangeEvent);
+  }
 
-    void SetOnSelectedChangeEvent(TextSelectedChangeEvent&& onSelectedChangeEvent)
-    {
-        onSelectedChangeEvent_ = std::move(onSelectedChangeEvent);
-    }
+  void
+  SetOnSelectedChangeEvent(TextSelectedChangeEvent &&onSelectedChangeEvent) {
+    onSelectedChangeEvent_ = std::move(onSelectedChangeEvent);
+  }
+
 private:
-    TextChangeEvent TextChangeEvent_;
-    DialogTextEvent DialogChangeEvent_;
-    DialogTextEvent DialogAcceptEvent_;
-    TextValueChangeEvent onValueChangeEvent_;
-    TextSelectedChangeEvent onSelectedChangeEvent_;
+  TextChangeEvent TextChangeEvent_;
+  DialogTextEvent DialogChangeEvent_;
+  DialogTextEvent DialogAcceptEvent_;
+  TextValueChangeEvent onValueChangeEvent_;
+  TextSelectedChangeEvent onSelectedChangeEvent_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(TextPickerEventHub);
+  ACE_DISALLOW_COPY_AND_MOVE(TextPickerEventHub);
 };
 
 } // namespace OHOS::Ace::NG

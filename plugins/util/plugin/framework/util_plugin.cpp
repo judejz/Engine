@@ -13,26 +13,25 @@
  * limitations under the License.
  */
 
-#include "plugins/util/plugin/util.h"
 #include "../include/util_plugin.h"
+#include "plugins/util/plugin/util.h"
 
 namespace OHOS::Util {
 
 std::unique_ptr<Plugin::Util> UtilPlugin::plugin = Plugin::Util::Create();
 
-std::string UtilPlugin::EncodeIntoChinese(std::string input, std::string encoding)
-{
-    if (!plugin) {
-        return "";
-    }
-    return plugin->EncodeIntoChinese(input, encoding);
+std::string UtilPlugin::EncodeIntoChinese(std::string input,
+                                          std::string encoding) {
+  if (!plugin) {
+    return "";
+  }
+  return plugin->EncodeIntoChinese(input, encoding);
 }
 
-std::string UtilPlugin::Decode(std::string input, std::string encoding)
-{
-    if (!plugin) {
-        return "";
-    }
-    return plugin->Decode(input, encoding);
+std::string UtilPlugin::Decode(std::string input, std::string encoding) {
+  if (!plugin) {
+    return "";
+  }
+  return plugin->Decode(input, encoding);
 }
 } // namespace OHOS::Util

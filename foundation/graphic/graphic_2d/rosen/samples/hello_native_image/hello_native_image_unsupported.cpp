@@ -15,8 +15,8 @@
 
 #include <iostream>
 
-int main()
-{
-    std::cout << "surface image not supported beacause there is no gpu " << std::endl;
-    return 0;
+int main() {
+  std::cout << "surface image not supported beacause there is no gpu "
+            << std::endl;
+  return 0;
 }

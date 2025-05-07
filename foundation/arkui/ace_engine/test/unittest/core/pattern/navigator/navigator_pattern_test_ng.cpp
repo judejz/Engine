@@ -34,31 +34,32 @@ const std::string URL_VALUE2 = "pages/back";
 } // namespace
 
 struct TestProperty {
-    std::optional<NavigatorType> typeValue = std::nullopt;
-    std::optional<std::string> params = std::nullopt;
-    std::optional<std::string> url = std::nullopt;
-    std::optional<bool> active = std::nullopt;
+  std::optional<NavigatorType> typeValue = std::nullopt;
+  std::optional<std::string> params = std::nullopt;
+  std::optional<std::string> url = std::nullopt;
+  std::optional<bool> active = std::nullopt;
 };
 
 class NavigatorPatternTestNg : public testing::Test {
 public:
 protected:
-    RefPtr<FrameNode> CreateNavigator(const TestProperty& testProperty);
+  RefPtr<FrameNode> CreateNavigator(const TestProperty &testProperty);
 };
 
-RefPtr<FrameNode> NavigatorPatternTestNg::CreateNavigator(const TestProperty& testProperty)
-{
-    NavigatorModelNG navigator;
-    navigator.Create();
-    if (testProperty.typeValue.has_value()) {
-        navigator.SetType(testProperty.typeValue.value());
-        navigator.SetUri(testProperty.url.value());
-        navigator.SetActive(testProperty.active.value());
-        navigator.SetParams(testProperty.params.value());
-    }
+RefPtr<FrameNode>
+NavigatorPatternTestNg::CreateNavigator(const TestProperty &testProperty) {
+  NavigatorModelNG navigator;
+  navigator.Create();
+  if (testProperty.typeValue.has_value()) {
+    navigator.SetType(testProperty.typeValue.value());
+    navigator.SetUri(testProperty.url.value());
+    navigator.SetActive(testProperty.active.value());
+    navigator.SetParams(testProperty.params.value());
+  }
 
-    RefPtr<UINode> element = ViewStackProcessor::GetInstance()->Finish(); // TextView pop
-    return AceType::DynamicCast<FrameNode>(element);
+  RefPtr<UINode> element =
+      ViewStackProcessor::GetInstance()->Finish(); // TextView pop
+  return AceType::DynamicCast<FrameNode>(element);
 }
 
 /**
@@ -67,28 +68,28 @@ RefPtr<FrameNode> NavigatorPatternTestNg::CreateNavigator(const TestProperty& te
  * @tc.type: FUNC
  * @tc.author: zhoutianer
  */
-HWTEST_F(NavigatorPatternTestNg, NavigatorFrameNodeCreator001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create navigator with properties
-     */
-    TestProperty testProperty;
-    testProperty.typeValue = std::make_optional(NavigatorType::REPLACE);
-    testProperty.params = std::make_optional(PARAMS_VALUE);
-    testProperty.url = std::make_optional(URL_VALUE);
-    testProperty.active = std::make_optional(false);
+HWTEST_F(NavigatorPatternTestNg, NavigatorFrameNodeCreator001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create navigator with properties
+   */
+  TestProperty testProperty;
+  testProperty.typeValue = std::make_optional(NavigatorType::REPLACE);
+  testProperty.params = std::make_optional(PARAMS_VALUE);
+  testProperty.url = std::make_optional(URL_VALUE);
+  testProperty.active = std::make_optional(false);
 
-    RefPtr<FrameNode> frameNode = CreateNavigator(testProperty);
-    /**
-     * @tc.steps: step2. check if properties are initiated correctly
-     */
-    EXPECT_EQ(frameNode == nullptr, false);
-    auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
-    EXPECT_EQ(eventHub->GetUrl(), URL_VALUE);
-    EXPECT_FALSE(eventHub->GetActive());
-    EXPECT_EQ(eventHub->GetParams(), PARAMS_VALUE);
-    EXPECT_EQ(eventHub->GetType(), NavigatorType::REPLACE);
-    eventHub->NavigatePage();
+  RefPtr<FrameNode> frameNode = CreateNavigator(testProperty);
+  /**
+   * @tc.steps: step2. check if properties are initiated correctly
+   */
+  EXPECT_EQ(frameNode == nullptr, false);
+  auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
+  EXPECT_EQ(eventHub->GetUrl(), URL_VALUE);
+  EXPECT_FALSE(eventHub->GetActive());
+  EXPECT_EQ(eventHub->GetParams(), PARAMS_VALUE);
+  EXPECT_EQ(eventHub->GetType(), NavigatorType::REPLACE);
+  eventHub->NavigatePage();
 }
 
 /**
@@ -97,31 +98,31 @@ HWTEST_F(NavigatorPatternTestNg, NavigatorFrameNodeCreator001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author: zhoutianer
  */
-HWTEST_F(NavigatorPatternTestNg, NavigatorFrameNodeCreator002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create navigator with properties
-     */
-    TestProperty testProperty;
-    testProperty.typeValue = std::make_optional(NavigatorType::BACK);
-    testProperty.params = std::make_optional(PARAMS_VALUE2);
-    testProperty.url = std::make_optional(URL_VALUE2);
-    testProperty.active = std::make_optional(false);
+HWTEST_F(NavigatorPatternTestNg, NavigatorFrameNodeCreator002,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create navigator with properties
+   */
+  TestProperty testProperty;
+  testProperty.typeValue = std::make_optional(NavigatorType::BACK);
+  testProperty.params = std::make_optional(PARAMS_VALUE2);
+  testProperty.url = std::make_optional(URL_VALUE2);
+  testProperty.active = std::make_optional(false);
 
-    RefPtr<FrameNode> frameNode = CreateNavigator(testProperty);
-    /**
-     * @tc.steps: step2. check if properties are initiated correctly
-     */
-    EXPECT_EQ(frameNode == nullptr, false);
-    auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
-    EXPECT_EQ(eventHub->GetUrl(), URL_VALUE2);
-    EXPECT_FALSE(eventHub->GetActive());
-    EXPECT_EQ(eventHub->GetType(), NavigatorType::BACK);
-    EXPECT_EQ(eventHub->GetParams(), PARAMS_VALUE2);
-    /**
-     * @tc.steps: step3. BACK navigate
-     */
-    eventHub->NavigatePage();
+  RefPtr<FrameNode> frameNode = CreateNavigator(testProperty);
+  /**
+   * @tc.steps: step2. check if properties are initiated correctly
+   */
+  EXPECT_EQ(frameNode == nullptr, false);
+  auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
+  EXPECT_EQ(eventHub->GetUrl(), URL_VALUE2);
+  EXPECT_FALSE(eventHub->GetActive());
+  EXPECT_EQ(eventHub->GetType(), NavigatorType::BACK);
+  EXPECT_EQ(eventHub->GetParams(), PARAMS_VALUE2);
+  /**
+   * @tc.steps: step3. BACK navigate
+   */
+  eventHub->NavigatePage();
 }
 
 /**
@@ -130,28 +131,28 @@ HWTEST_F(NavigatorPatternTestNg, NavigatorFrameNodeCreator002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author: zhoutianer
  */
-HWTEST_F(NavigatorPatternTestNg, NavigatorFrameNodeCreator003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create navigator with properties
-     */
-    TestProperty testProperty;
-    testProperty.typeValue = std::make_optional(NavigatorType::PUSH);
-    testProperty.params = std::make_optional(PARAMS_VALUE);
-    testProperty.url = std::make_optional(URL_VALUE);
-    testProperty.active = std::make_optional(false);
+HWTEST_F(NavigatorPatternTestNg, NavigatorFrameNodeCreator003,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create navigator with properties
+   */
+  TestProperty testProperty;
+  testProperty.typeValue = std::make_optional(NavigatorType::PUSH);
+  testProperty.params = std::make_optional(PARAMS_VALUE);
+  testProperty.url = std::make_optional(URL_VALUE);
+  testProperty.active = std::make_optional(false);
 
-    RefPtr<FrameNode> frameNode = CreateNavigator(testProperty);
-    /**
-     * @tc.steps: step2. check if properties are initiated correctly
-     */
-    EXPECT_EQ(frameNode == nullptr, false);
-    auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
-    EXPECT_EQ(eventHub->GetUrl(), URL_VALUE);
-    EXPECT_FALSE(eventHub->GetActive());
-    EXPECT_EQ(eventHub->GetParams(), PARAMS_VALUE);
-    EXPECT_EQ(eventHub->GetType(), NavigatorType::PUSH);
-    eventHub->NavigatePage();
+  RefPtr<FrameNode> frameNode = CreateNavigator(testProperty);
+  /**
+   * @tc.steps: step2. check if properties are initiated correctly
+   */
+  EXPECT_EQ(frameNode == nullptr, false);
+  auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
+  EXPECT_EQ(eventHub->GetUrl(), URL_VALUE);
+  EXPECT_FALSE(eventHub->GetActive());
+  EXPECT_EQ(eventHub->GetParams(), PARAMS_VALUE);
+  EXPECT_EQ(eventHub->GetType(), NavigatorType::PUSH);
+  eventHub->NavigatePage();
 }
 
 /**
@@ -160,29 +161,29 @@ HWTEST_F(NavigatorPatternTestNg, NavigatorFrameNodeCreator003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author: zhoutianer
  */
-HWTEST_F(NavigatorPatternTestNg, NavigatorFrameNodeCreator004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create navigator with DEFAULT NavigatorType
-     */
-    TestProperty testProperty;
-    testProperty.typeValue = std::make_optional(NavigatorType::DEFAULT);
-    testProperty.params = std::make_optional(PARAMS_VALUE2);
-    testProperty.url = std::make_optional(URL_VALUE2);
-    testProperty.active = std::make_optional(false);
+HWTEST_F(NavigatorPatternTestNg, NavigatorFrameNodeCreator004,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create navigator with DEFAULT NavigatorType
+   */
+  TestProperty testProperty;
+  testProperty.typeValue = std::make_optional(NavigatorType::DEFAULT);
+  testProperty.params = std::make_optional(PARAMS_VALUE2);
+  testProperty.url = std::make_optional(URL_VALUE2);
+  testProperty.active = std::make_optional(false);
 
-    RefPtr<FrameNode> frameNode = CreateNavigator(testProperty);
-    /**
-     * @tc.steps: step2. check if properties are initiated correctly
-     */
-    EXPECT_EQ(frameNode == nullptr, false);
-    auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
-    EXPECT_EQ(eventHub->GetUrl(), URL_VALUE2);
-    EXPECT_FALSE(eventHub->GetActive());
-    EXPECT_EQ(eventHub->GetParams(), PARAMS_VALUE2);
-    EXPECT_EQ(eventHub->GetType(), NavigatorType::DEFAULT);
-    // Navigator Type is invalid
-    eventHub->NavigatePage();
+  RefPtr<FrameNode> frameNode = CreateNavigator(testProperty);
+  /**
+   * @tc.steps: step2. check if properties are initiated correctly
+   */
+  EXPECT_EQ(frameNode == nullptr, false);
+  auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
+  EXPECT_EQ(eventHub->GetUrl(), URL_VALUE2);
+  EXPECT_FALSE(eventHub->GetActive());
+  EXPECT_EQ(eventHub->GetParams(), PARAMS_VALUE2);
+  EXPECT_EQ(eventHub->GetType(), NavigatorType::DEFAULT);
+  // Navigator Type is invalid
+  eventHub->NavigatePage();
 }
 
 /**
@@ -191,23 +192,23 @@ HWTEST_F(NavigatorPatternTestNg, NavigatorFrameNodeCreator004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author: zhoutianer
  */
-HWTEST_F(NavigatorPatternTestNg, NavigatorFrameNodeCreator005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create navigator with no properties
-     */
-    TestProperty testProperty;
-    RefPtr<FrameNode> frameNode = CreateNavigator(testProperty);
-    /**
-     * @tc.steps: step2. check if properties are initiated correctly
-     */
-    EXPECT_EQ(frameNode == nullptr, false);
-    auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
-    EXPECT_EQ(eventHub->GetUrl(), "");
-    EXPECT_FALSE(eventHub->GetActive());
-    EXPECT_EQ(eventHub->GetParams(), "");
-    EXPECT_EQ(eventHub->GetType(), NavigatorType::PUSH);
-    eventHub->NavigatePage();
+HWTEST_F(NavigatorPatternTestNg, NavigatorFrameNodeCreator005,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create navigator with no properties
+   */
+  TestProperty testProperty;
+  RefPtr<FrameNode> frameNode = CreateNavigator(testProperty);
+  /**
+   * @tc.steps: step2. check if properties are initiated correctly
+   */
+  EXPECT_EQ(frameNode == nullptr, false);
+  auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
+  EXPECT_EQ(eventHub->GetUrl(), "");
+  EXPECT_FALSE(eventHub->GetActive());
+  EXPECT_EQ(eventHub->GetParams(), "");
+  EXPECT_EQ(eventHub->GetType(), NavigatorType::PUSH);
+  eventHub->NavigatePage();
 }
 
 /**
@@ -216,37 +217,36 @@ HWTEST_F(NavigatorPatternTestNg, NavigatorFrameNodeCreator005, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author: zhoutianer
  */
-HWTEST_F(NavigatorPatternTestNg, NavigatorFrameNodeSetFuncs, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create navigator
-     */
-    TestProperty testProperty;
-    testProperty.typeValue = std::make_optional(NavigatorType::PUSH);
-    testProperty.params = std::make_optional(PARAMS_VALUE);
-    testProperty.url = std::make_optional(URL_VALUE);
-    testProperty.active = std::make_optional(false);
+HWTEST_F(NavigatorPatternTestNg, NavigatorFrameNodeSetFuncs, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create navigator
+   */
+  TestProperty testProperty;
+  testProperty.typeValue = std::make_optional(NavigatorType::PUSH);
+  testProperty.params = std::make_optional(PARAMS_VALUE);
+  testProperty.url = std::make_optional(URL_VALUE);
+  testProperty.active = std::make_optional(false);
 
-    /**
-     * @tc.steps: step2. check current properties
-     */
-    RefPtr<FrameNode> frameNode = CreateNavigator(testProperty);
-    EXPECT_TRUE(frameNode);
-    auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
-    EXPECT_EQ(eventHub->GetUrl(), URL_VALUE);
-    EXPECT_FALSE(eventHub->GetActive());
-    EXPECT_EQ(eventHub->GetParams(), PARAMS_VALUE);
-    EXPECT_EQ(eventHub->GetType(), NavigatorType::PUSH);
+  /**
+   * @tc.steps: step2. check current properties
+   */
+  RefPtr<FrameNode> frameNode = CreateNavigator(testProperty);
+  EXPECT_TRUE(frameNode);
+  auto eventHub = frameNode->GetEventHub<NavigatorEventHub>();
+  EXPECT_EQ(eventHub->GetUrl(), URL_VALUE);
+  EXPECT_FALSE(eventHub->GetActive());
+  EXPECT_EQ(eventHub->GetParams(), PARAMS_VALUE);
+  EXPECT_EQ(eventHub->GetType(), NavigatorType::PUSH);
 
-    /**
-     * @tc.steps: step3. change properties and recheck
-     */
-    eventHub->SetParams(PARAMS_VALUE2);
-    eventHub->SetUrl(URL_VALUE2);
-    eventHub->SetType(NavigatorType::BACK);
-    EXPECT_EQ(eventHub->GetUrl(), URL_VALUE2);
-    EXPECT_EQ(eventHub->GetParams(), PARAMS_VALUE2);
-    EXPECT_EQ(eventHub->GetType(), NavigatorType::BACK);
+  /**
+   * @tc.steps: step3. change properties and recheck
+   */
+  eventHub->SetParams(PARAMS_VALUE2);
+  eventHub->SetUrl(URL_VALUE2);
+  eventHub->SetType(NavigatorType::BACK);
+  EXPECT_EQ(eventHub->GetUrl(), URL_VALUE2);
+  EXPECT_EQ(eventHub->GetParams(), PARAMS_VALUE2);
+  EXPECT_EQ(eventHub->GetType(), NavigatorType::BACK);
 }
 
 /**
@@ -255,20 +255,19 @@ HWTEST_F(NavigatorPatternTestNg, NavigatorFrameNodeSetFuncs, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author: zhoutianer
  */
-HWTEST_F(NavigatorPatternTestNg, NavigatorFrameNodeActive, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. initialze navigator with active_ set to true
-     */
-    TestProperty testProperty;
-    testProperty.typeValue = std::make_optional(NavigatorType::PUSH);
-    testProperty.params = std::make_optional(PARAMS_VALUE);
-    testProperty.url = std::make_optional(URL_VALUE);
-    testProperty.active = std::make_optional(true);
+HWTEST_F(NavigatorPatternTestNg, NavigatorFrameNodeActive, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. initialze navigator with active_ set to true
+   */
+  TestProperty testProperty;
+  testProperty.typeValue = std::make_optional(NavigatorType::PUSH);
+  testProperty.params = std::make_optional(PARAMS_VALUE);
+  testProperty.url = std::make_optional(URL_VALUE);
+  testProperty.active = std::make_optional(true);
 
-    RefPtr<FrameNode> frameNode = CreateNavigator(testProperty);
-    EXPECT_TRUE(frameNode);
-    // should navigate immediately
+  RefPtr<FrameNode> frameNode = CreateNavigator(testProperty);
+  EXPECT_TRUE(frameNode);
+  // should navigate immediately
 }
 
 /**
@@ -277,28 +276,27 @@ HWTEST_F(NavigatorPatternTestNg, NavigatorFrameNodeActive, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author: zhoutianer
  */
-HWTEST_F(NavigatorPatternTestNg, NavigatorModifyDone, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create navigator
-     */
-    TestProperty testProperty;
-    testProperty.typeValue = std::make_optional(NavigatorType::PUSH);
-    testProperty.params = std::make_optional(PARAMS_VALUE);
-    testProperty.url = std::make_optional(URL_VALUE);
-    testProperty.active = std::make_optional(false);
+HWTEST_F(NavigatorPatternTestNg, NavigatorModifyDone, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create navigator
+   */
+  TestProperty testProperty;
+  testProperty.typeValue = std::make_optional(NavigatorType::PUSH);
+  testProperty.params = std::make_optional(PARAMS_VALUE);
+  testProperty.url = std::make_optional(URL_VALUE);
+  testProperty.active = std::make_optional(false);
 
-    RefPtr<FrameNode> frameNode = CreateNavigator(testProperty);
-    EXPECT_TRUE(frameNode);
-    auto pattern = frameNode->GetPattern<NavigatorPattern>();
-    EXPECT_TRUE(pattern);
+  RefPtr<FrameNode> frameNode = CreateNavigator(testProperty);
+  EXPECT_TRUE(frameNode);
+  auto pattern = frameNode->GetPattern<NavigatorPattern>();
+  EXPECT_TRUE(pattern);
 
-    // mark modify done multiple times
-    frameNode->MarkModifyDone();
-    frameNode->MarkModifyDone();
-    // assert only one click event is created
-    auto gestureHub = frameNode->GetOrCreateGestureEventHub();
-    auto events = gestureHub->clickEventActuator_->clickEvents_;
-    EXPECT_EQ(events.size(), 1);
+  // mark modify done multiple times
+  frameNode->MarkModifyDone();
+  frameNode->MarkModifyDone();
+  // assert only one click event is created
+  auto gestureHub = frameNode->GetOrCreateGestureEventHub();
+  auto events = gestureHub->clickEventActuator_->clickEvents_;
+  EXPECT_EQ(events.size(), 1);
 }
 } // namespace OHOS::Ace::NG

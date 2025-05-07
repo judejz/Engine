@@ -13,23 +13,23 @@
  * limitations under the License.
  */
 
+#include "cj_transitioneffect.h"
 #include <cstdint>
 #include <string>
-#include "cj_transitioneffect.h"
 
 namespace OHOS::Ace::Framework {
-    NativeTransitionEffect::NativeTransitionEffect(RefPtr<NG::ChainedTransitionEffect> effect)
-    {
-        this->effect = effect;
-    }
+NativeTransitionEffect::NativeTransitionEffect(
+    RefPtr<NG::ChainedTransitionEffect> effect) {
+  this->effect = effect;
+}
 
-    void NativeTransitionEffect::Combine(sptr<OHOS::Ace::Framework::NativeTransitionEffect> tagEffect)
-    {
-        this->effect->SetNext(tagEffect->effect);
-    }
+void NativeTransitionEffect::Combine(
+    sptr<OHOS::Ace::Framework::NativeTransitionEffect> tagEffect) {
+  this->effect->SetNext(tagEffect->effect);
+}
 
-    void NativeTransitionEffect::Animation(const std::shared_ptr<AnimationOption> option)
-    {
-        this->effect->SetAnimationOption(option);
-    }
+void NativeTransitionEffect::Animation(
+    const std::shared_ptr<AnimationOption> option) {
+  this->effect->SetAnimationOption(option);
+}
 } // namespace OHOS::Ace::Framework

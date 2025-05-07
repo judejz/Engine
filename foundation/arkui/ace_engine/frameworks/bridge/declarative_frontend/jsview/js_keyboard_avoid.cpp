@@ -21,48 +21,48 @@
 #include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::Framework {
-const std::vector<KeyBoardAvoidMode> KEYBOARD_AVOID_MODES = { KeyBoardAvoidMode::OFFSET, KeyBoardAvoidMode::RESIZE };
+const std::vector<KeyBoardAvoidMode> KEYBOARD_AVOID_MODES = {
+    KeyBoardAvoidMode::OFFSET, KeyBoardAvoidMode::RESIZE};
 
-void JSKeyboardAvoid::SetKeyboardAvoidMode(const JSCallbackInfo& info)
-{
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    if (info.Length() < 1) {
-        return;
-    }
-    if (!info[0]->IsNumber()) {
-        pipeline->SetEnableKeyBoardAvoidMode(false);
-        return;
-    }
-    auto index = info[0]->ToNumber<int32_t>();
-    if (index < 0 || index >= static_cast<int32_t>(KEYBOARD_AVOID_MODES.size())) {
-        return;
-    }
-    if (KEYBOARD_AVOID_MODES[index] == KeyBoardAvoidMode::RESIZE) {
-        pipeline->SetEnableKeyBoardAvoidMode(true);
-    } else {
-        pipeline->SetEnableKeyBoardAvoidMode(false);
-    }
+void JSKeyboardAvoid::SetKeyboardAvoidMode(const JSCallbackInfo &info) {
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  if (info.Length() < 1) {
+    return;
+  }
+  if (!info[0]->IsNumber()) {
+    pipeline->SetEnableKeyBoardAvoidMode(false);
+    return;
+  }
+  auto index = info[0]->ToNumber<int32_t>();
+  if (index < 0 || index >= static_cast<int32_t>(KEYBOARD_AVOID_MODES.size())) {
+    return;
+  }
+  if (KEYBOARD_AVOID_MODES[index] == KeyBoardAvoidMode::RESIZE) {
+    pipeline->SetEnableKeyBoardAvoidMode(true);
+  } else {
+    pipeline->SetEnableKeyBoardAvoidMode(false);
+  }
 }
 
-void JSKeyboardAvoid::GetKeyboardAvoidMode(const JSCallbackInfo& info)
-{
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto obj = "KeyBoardAvoidMode.OFFSET";
-    if (pipeline->IsEnableKeyBoardAvoidMode()) {
-        obj =  "KeyBoardAvoidMode.RESIZE";
-    }
-    auto returnValue = JSVal(ToJSValue(obj));
-    auto returnPtr = JSRef<JSVal>::Make(returnValue);
-    info.SetReturnValue(returnPtr);
+void JSKeyboardAvoid::GetKeyboardAvoidMode(const JSCallbackInfo &info) {
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto obj = "KeyBoardAvoidMode.OFFSET";
+  if (pipeline->IsEnableKeyBoardAvoidMode()) {
+    obj = "KeyBoardAvoidMode.RESIZE";
+  }
+  auto returnValue = JSVal(ToJSValue(obj));
+  auto returnPtr = JSRef<JSVal>::Make(returnValue);
+  info.SetReturnValue(returnPtr);
 }
 
-void JSKeyboardAvoid::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSKeyboardAvoid>::Declare("__KeyboardAvoid__");
-    JSClass<JSKeyboardAvoid>::StaticMethod("setKeyboardAvoid", &JSKeyboardAvoid::SetKeyboardAvoidMode);
-    JSClass<JSKeyboardAvoid>::StaticMethod("getKeyboardAvoid", &JSKeyboardAvoid::GetKeyboardAvoidMode);
-    JSClass<JSKeyboardAvoid>::InheritAndBind<JSViewAbstract>(globalObj);
+void JSKeyboardAvoid::JSBind(BindingTarget globalObj) {
+  JSClass<JSKeyboardAvoid>::Declare("__KeyboardAvoid__");
+  JSClass<JSKeyboardAvoid>::StaticMethod(
+      "setKeyboardAvoid", &JSKeyboardAvoid::SetKeyboardAvoidMode);
+  JSClass<JSKeyboardAvoid>::StaticMethod(
+      "getKeyboardAvoid", &JSKeyboardAvoid::GetKeyboardAvoidMode);
+  JSClass<JSKeyboardAvoid>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 } // namespace OHOS::Ace::Framework

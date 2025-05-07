@@ -20,36 +20,37 @@
 #include "core/components_ng/base/frame_node.h"
 
 namespace OHOS::Ace::NG {
-bool ResponseCtrl::ShouldResponse(const WeakPtr<NG::FrameNode>& frameNode)
-{
-    if (state_ != MonopolizeState::ON) {
-        return true;
-    }
-    return frameNode == firstResponseNode_;
+bool ResponseCtrl::ShouldResponse(const WeakPtr<NG::FrameNode> &frameNode) {
+  if (state_ != MonopolizeState::ON) {
+    return true;
+  }
+  return frameNode == firstResponseNode_;
 }
 
-void ResponseCtrl::TrySetFirstResponse(const WeakPtr<NG::FrameNode>& frameNode)
-{
-    if (state_ != MonopolizeState::INIT) {
-        return;
-    }
-    auto node = frameNode.Upgrade();
-    if (node) {
-        state_ = node->GetMonopolizeEvents() ? MonopolizeState::ON : MonopolizeState::OFF;
-        firstResponseNode_ = frameNode;
-        if (state_ == MonopolizeState::ON) {
-            TAG_LOGI(AceLogTag::ACE_GESTURE, "monopolize on by node id:%d, tag:%s, comId:%s",
-                node->GetId(), node->GetTag().c_str(), node->GetInspectorId().value_or("").c_str());
-        }
-    }
-}
-
-void ResponseCtrl::Reset()
-{
+void ResponseCtrl::TrySetFirstResponse(
+    const WeakPtr<NG::FrameNode> &frameNode) {
+  if (state_ != MonopolizeState::INIT) {
+    return;
+  }
+  auto node = frameNode.Upgrade();
+  if (node) {
+    state_ = node->GetMonopolizeEvents() ? MonopolizeState::ON
+                                         : MonopolizeState::OFF;
+    firstResponseNode_ = frameNode;
     if (state_ == MonopolizeState::ON) {
-        TAG_LOGI(AceLogTag::ACE_GESTURE, "monopolize reset from on");
+      TAG_LOGI(AceLogTag::ACE_GESTURE,
+               "monopolize on by node id:%d, tag:%s, comId:%s", node->GetId(),
+               node->GetTag().c_str(),
+               node->GetInspectorId().value_or("").c_str());
     }
-    state_ = MonopolizeState::INIT;
-    firstResponseNode_.Reset();
+  }
+}
+
+void ResponseCtrl::Reset() {
+  if (state_ == MonopolizeState::ON) {
+    TAG_LOGI(AceLogTag::ACE_GESTURE, "monopolize reset from on");
+  }
+  state_ = MonopolizeState::INIT;
+  firstResponseNode_.Reset();
 }
 } // namespace OHOS::Ace::NG

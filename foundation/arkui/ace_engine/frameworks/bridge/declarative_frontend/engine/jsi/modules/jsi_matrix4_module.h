@@ -23,7 +23,8 @@
 
 namespace OHOS::Ace::Framework {
 
-void InitMatrix4Module(const shared_ptr<JsRuntime>& runtime, shared_ptr<JsValue>& moduleObj);
+void InitMatrix4Module(const shared_ptr<JsRuntime> &runtime,
+                       shared_ptr<JsValue> &moduleObj);
 
 }
 

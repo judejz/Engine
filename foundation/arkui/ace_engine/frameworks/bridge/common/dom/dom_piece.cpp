@@ -19,48 +19,45 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMPiece::DOMPiece(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
-{
-    pieceChild_ = AceType::MakeRefPtr<PieceComponent>();
+DOMPiece::DOMPiece(NodeId nodeId, const std::string &nodeName)
+    : DOMNode(nodeId, nodeName) {
+  pieceChild_ = AceType::MakeRefPtr<PieceComponent>();
 }
 
-void DOMPiece::ResetInitializedStyle()
-{
-    if (declaration_) {
-        declaration_->InitializeStyle();
-    }
+void DOMPiece::ResetInitializedStyle() {
+  if (declaration_) {
+    declaration_->InitializeStyle();
+  }
 }
 
-void DOMPiece::PrepareSpecializedComponent()
-{
-    auto declaration = AceType::DynamicCast<PieceDeclaration>(declaration_);
-    if (!declaration) {
-        return;
-    }
+void DOMPiece::PrepareSpecializedComponent() {
+  auto declaration = AceType::DynamicCast<PieceDeclaration>(declaration_);
+  if (!declaration) {
+    return;
+  }
 
-    pieceChild_->SetTextDirection(declaration->IsRightToLeft() ? TextDirection::RTL : TextDirection::LTR);
-    if (!declaration->HasBackGroundColor() && declaration->HasBackground()) {
-        declaration->GetBackDecoration()->SetBackgroundColor(Color::TRANSPARENT);
-    }
-    declaration->SetMargin(GetBoxComponent()->GetMargin());
-    if (boxComponent_->GetBackDecoration()) {
-        declaration->SetBorder(boxComponent_->GetBackDecoration()->GetBorder());
-    }
+  pieceChild_->SetTextDirection(
+      declaration->IsRightToLeft() ? TextDirection::RTL : TextDirection::LTR);
+  if (!declaration->HasBackGroundColor() && declaration->HasBackground()) {
+    declaration->GetBackDecoration()->SetBackgroundColor(Color::TRANSPARENT);
+  }
+  declaration->SetMargin(GetBoxComponent()->GetMargin());
+  if (boxComponent_->GetBackDecoration()) {
+    declaration->SetBorder(boxComponent_->GetBackDecoration()->GetBorder());
+  }
 
-    // If content is not exist, clear style.
-    if (!declaration->HasContent()) {
-        boxComponent_->SetWidth(0.0);
-        boxComponent_->SetHeight(0.0);
-        boxComponent_->SetPadding(Edge());
-        boxComponent_->SetMargin(Edge());
-    }
+  // If content is not exist, clear style.
+  if (!declaration->HasContent()) {
+    boxComponent_->SetWidth(0.0);
+    boxComponent_->SetHeight(0.0);
+    boxComponent_->SetPadding(Edge());
+    boxComponent_->SetMargin(Edge());
+  }
 
-    pieceChild_->SetDeclaration(AceType::DynamicCast<PieceDeclaration>(declaration_));
+  pieceChild_->SetDeclaration(
+      AceType::DynamicCast<PieceDeclaration>(declaration_));
 }
 
-RefPtr<Component> DOMPiece::GetSpecializedComponent()
-{
-    return pieceChild_;
-}
+RefPtr<Component> DOMPiece::GetSpecializedComponent() { return pieceChild_; }
 
 }; // namespace OHOS::Ace::Framework

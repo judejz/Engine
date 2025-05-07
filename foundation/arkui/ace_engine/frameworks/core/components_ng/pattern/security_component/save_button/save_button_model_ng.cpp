@@ -28,43 +28,44 @@ std::mutex SaveButtonModelNG::mutex_;
 static const std::vector<uint32_t> ICON_RESOURCE_TABLE = {
     static_cast<uint32_t>(InternalResource::ResourceId::SAVE_BUTTON_FILLED_SVG),
     static_cast<uint32_t>(InternalResource::ResourceId::SAVE_BUTTON_LINE_SVG),
-    static_cast<uint32_t>(InternalResource::ResourceId::SAVE_BUTTON_PICTURE_SVG)
-};
+    static_cast<uint32_t>(
+        InternalResource::ResourceId::SAVE_BUTTON_PICTURE_SVG)};
 
-SaveButtonModelNG* SaveButtonModelNG::GetInstance()
-{
+SaveButtonModelNG *SaveButtonModelNG::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
-            instance_.reset(new SaveButtonModelNG());
-        }
+      instance_.reset(new SaveButtonModelNG());
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 void SaveButtonModelNG::Create(int32_t text, int32_t icon,
-    int32_t backgroundType, bool isArkuiComponent)
-{
-    SecurityComponentModelNG::CreateCommon(V2::SAVE_BUTTON_ETS_TAG,
-        text, icon, backgroundType, []() { return AceType::MakeRefPtr<SecurityComponentPattern>(); }, isArkuiComponent);
+                               int32_t backgroundType, bool isArkuiComponent) {
+  SecurityComponentModelNG::CreateCommon(
+      V2::SAVE_BUTTON_ETS_TAG, text, icon, backgroundType,
+      []() { return AceType::MakeRefPtr<SecurityComponentPattern>(); },
+      isArkuiComponent);
 }
 
-bool SaveButtonModelNG::GetIconResource(int32_t iconStyle, InternalResource::ResourceId& id)
-{
-    if ((iconStyle < 0) || (static_cast<uint32_t>(iconStyle) >= ICON_RESOURCE_TABLE.size())) {
-        return false;
-    }
-    id = static_cast<InternalResource::ResourceId>(ICON_RESOURCE_TABLE[iconStyle]);
-    return true;
+bool SaveButtonModelNG::GetIconResource(int32_t iconStyle,
+                                        InternalResource::ResourceId &id) {
+  if ((iconStyle < 0) ||
+      (static_cast<uint32_t>(iconStyle) >= ICON_RESOURCE_TABLE.size())) {
+    return false;
+  }
+  id =
+      static_cast<InternalResource::ResourceId>(ICON_RESOURCE_TABLE[iconStyle]);
+  return true;
 }
 
-bool SaveButtonModelNG::GetTextResource(int32_t textStyle, std::string& text)
-{
-    auto theme = GetTheme();
-    if (theme == nullptr) {
-        return false;
-    }
-    text = theme->GetSaveDescriptions(textStyle);
-    return true;
+bool SaveButtonModelNG::GetTextResource(int32_t textStyle, std::string &text) {
+  auto theme = GetTheme();
+  if (theme == nullptr) {
+    return false;
+  }
+  text = theme->GetSaveDescriptions(textStyle);
+  return true;
 }
 } // namespace OHOS::Ace::NG

@@ -16,9 +16,9 @@
 #ifndef WEBGL_EGL_MANAGER_H
 #define WEBGL_EGL_MANAGER_H
 
-#include <GLES2/gl2.h>
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
+#include <GLES2/gl2.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -28,62 +28,52 @@ namespace OHOS {
 namespace Rosen {
 class EglManager {
 public:
-    static EglManager& GetInstance()
-    {
-        static EglManager manager;
-        return manager;
-    }
+  static EglManager &GetInstance() {
+    static EglManager manager;
+    return manager;
+  }
 
-    ~EglManager() {}
+  ~EglManager() {}
 
-    void SetCurrentSurface(EGLSurface eglSurface)
-    {
-        currentSurface_ = eglSurface;
-    }
+  void SetCurrentSurface(EGLSurface eglSurface) {
+    currentSurface_ = eglSurface;
+  }
 
-    void SetPbufferAttributes(int eglWidth, int eglHeight)
-    {
-        eglWidth_ = eglWidth;
-        eglHeight_ = eglHeight;
-    }
+  void SetPbufferAttributes(int eglWidth, int eglHeight) {
+    eglWidth_ = eglWidth;
+    eglHeight_ = eglHeight;
+  }
 
-    EGLSurface GetCurrentSurface() const
-    {
-        return currentSurface_;
-    }
+  EGLSurface GetCurrentSurface() const { return currentSurface_; }
 
-    EGLDisplay GetEGLDisplay() const
-    {
-        return eglDisplay_;
-    }
+  EGLDisplay GetEGLDisplay() const { return eglDisplay_; }
 
-    EGLContext GetEGLContext() const
-    {
-        return eglContext_;
-    }
+  EGLContext GetEGLContext() const { return eglContext_; }
 
-    EGLConfig GetConfig(int version, EGLDisplay eglDisplay);
+  EGLConfig GetConfig(int version, EGLDisplay eglDisplay);
 
-    void MakeCurrentIfNeeded(EGLSurface newEGLSurface);
+  void MakeCurrentIfNeeded(EGLSurface newEGLSurface);
 
-    void Init();
+  void Init();
 
-    EGLSurface CreateSurface(NativeWindow* window);
+  EGLSurface CreateSurface(NativeWindow *window);
 
-    void CreateContext(int version);
+  void CreateContext(int version);
+
 private:
-    EglManager() : eglDisplay_(EGL_NO_DISPLAY), eglConfig_(nullptr), eglContext_(EGL_NO_CONTEXT),
-        currentSurface_(nullptr) {}
-    EglManager(const EglManager&) = delete;
-    EglManager& operator=(const EglManager&) = delete;
-    EGLDisplay eglDisplay_;
-    EGLConfig eglConfig_;
-    EGLContext eglContext_;
-    EGLSurface currentSurface_;
-    NativeWindow *eglWindow_ = nullptr;
-    bool initialized_ = false;
-    int32_t eglWidth_ = 0;
-    int32_t eglHeight_ = 0;
+  EglManager()
+      : eglDisplay_(EGL_NO_DISPLAY), eglConfig_(nullptr),
+        eglContext_(EGL_NO_CONTEXT), currentSurface_(nullptr) {}
+  EglManager(const EglManager &) = delete;
+  EglManager &operator=(const EglManager &) = delete;
+  EGLDisplay eglDisplay_;
+  EGLConfig eglConfig_;
+  EGLContext eglContext_;
+  EGLSurface currentSurface_;
+  NativeWindow *eglWindow_ = nullptr;
+  bool initialized_ = false;
+  int32_t eglWidth_ = 0;
+  int32_t eglHeight_ = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

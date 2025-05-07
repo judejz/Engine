@@ -21,25 +21,25 @@
 namespace OHOS::Ace {
 
 enum class TextInputType {
-    BEGIN = -1,
-    // Default type.
-    UNSPECIFIED = BEGIN,
-    TEXT = 0,
-    // Specialized [TEXT] which support press Enter key to new line.
-    MULTILINE = 1,
-    NUMBER = 2,
-    PHONE = 3,
-    DATETIME = 4,
-    EMAIL_ADDRESS = 5,
-    URL = 6,
-    VISIBLE_PASSWORD = 7,
-    NUMBER_PASSWORD = 8,
-    SCREEN_LOCK_PASSWORD = 9,
-    USER_NAME = 10,
-    NEW_PASSWORD = 11,
-    NUMBER_DECIMAL = 12,
-    JS_ENUM_URL = 13,
-    END = JS_ENUM_URL,
+  BEGIN = -1,
+  // Default type.
+  UNSPECIFIED = BEGIN,
+  TEXT = 0,
+  // Specialized [TEXT] which support press Enter key to new line.
+  MULTILINE = 1,
+  NUMBER = 2,
+  PHONE = 3,
+  DATETIME = 4,
+  EMAIL_ADDRESS = 5,
+  URL = 6,
+  VISIBLE_PASSWORD = 7,
+  NUMBER_PASSWORD = 8,
+  SCREEN_LOCK_PASSWORD = 9,
+  USER_NAME = 10,
+  NEW_PASSWORD = 11,
+  NUMBER_DECIMAL = 12,
+  JS_ENUM_URL = 13,
+  END = JS_ENUM_URL,
 };
 
 TextInputType CastToTextInputType(int32_t value);

@@ -39,11 +39,11 @@
 #ifndef OHOS_DRM_NATIVE_MEDIA_KEY_SYSTEM_H
 #define OHOS_DRM_NATIVE_MEDIA_KEY_SYSTEM_H
 
-#include <stdint.h>
-#include <stdbool.h>
-#include <stdio.h>
-#include "native_drm_err.h"
 #include "native_drm_common.h"
+#include "native_drm_err.h"
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -55,12 +55,14 @@ extern "C" {
  * @param info Event info gotten from media key system.
  * @param infoLen Event info len.
  * @param extra Extra info gotten from media key system.
- * @return DRM_ERR_INVALID_VAL when the params checked failure, return DRM_ERR_OK when function called successfully.
+ * @return DRM_ERR_INVALID_VAL when the params checked failure, return
+ * DRM_ERR_OK when function called successfully.
  * @since 11
  * @version 1.0
  */
-typedef  Drm_ErrCode (*MediaKeySystem_Callback)(DRM_EventType eventType, uint8_t *info,
-    int32_t infoLen, char *extra);
+typedef Drm_ErrCode (*MediaKeySystem_Callback)(DRM_EventType eventType,
+                                               uint8_t *info, int32_t infoLen,
+                                               char *extra);
 
 /**
  * @brief Call back will be invoked when event triggers.
@@ -69,24 +71,28 @@ typedef  Drm_ErrCode (*MediaKeySystem_Callback)(DRM_EventType eventType, uint8_t
  * @param info Event info gotten from media key system.
  * @param infoLen Event info len.
  * @param extra Extra info gotten from media key system.
- * @return DRM_ERR_INVALID_VAL when the params checked failure, return DRM_ERR_OK when function called successfully.
+ * @return DRM_ERR_INVALID_VAL when the params checked failure, return
+ * DRM_ERR_OK when function called successfully.
  * @since 12
  * @version 1.0
  */
-typedef Drm_ErrCode (*OH_MediaKeySystem_Callback)(MediaKeySystem *mediaKeySystem, DRM_EventType eventType,
-    uint8_t *info, int32_t infoLen, char *extra);
+typedef Drm_ErrCode (*OH_MediaKeySystem_Callback)(
+    MediaKeySystem *mediaKeySystem, DRM_EventType eventType, uint8_t *info,
+    int32_t infoLen, char *extra);
 
 /**
  * @brief Set media key system event callback.
  * @param mediaKeySystem Media key system instance.
  * @param callback Callback to be set to the media key system.
  * @return {@link DRM_ERR_OK} 0 - Success.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - If the mediaKeySystem instance is nullptr or invalid,
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - If the mediaKeySystem instance
+is nullptr or invalid,
  *         or the mediaKeySession is nullptr or invalid.
  * @since 12
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_SetCallback(MediaKeySystem *mediaKeySystem, OH_MediaKeySystem_Callback callback);
+Drm_ErrCode OH_MediaKeySystem_SetCallback(MediaKeySystem *mediaKeySystem,
+                                          OH_MediaKeySystem_Callback callback);
 
 /**
  * @brief Acquire supported media key systems' name and uuid.
@@ -95,12 +101,15 @@ Drm_ErrCode OH_MediaKeySystem_SetCallback(MediaKeySystem *mediaKeySystem, OH_Med
  * @return {@link DRM_ERR_OK} 0 - Success.
  *         {@link DRM_ERR_INVALID_VAL} 24700503 - Probably caused by:
  *         1.the description or the count is nullptr.
- *         2. the size of the description array is smaller than the actual number obtained.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         2. the size of the description array is smaller than the actual
+number obtained.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error
+occurred, it is recommended to check the logs.
  * @since 12
  * @version 1.0
  */
-Drm_ErrCode  OH_MediaKeySystem_GetMediaKeySystems(DRM_MediaKeySystemDescription *descs, uint32_t *count);
+Drm_ErrCode
+OH_MediaKeySystem_GetMediaKeySystems(DRM_MediaKeySystemDescription *descs,
+                                     uint32_t *count);
 
 /**
  * @brief Query if media key system is supported.
@@ -128,7 +137,8 @@ bool OH_MediaKeySystem_IsSupported2(const char *name, const char *mimeType);
  * @since 11
  * @version 1.0
  */
-bool OH_MediaKeySystem_IsSupported3(const char *name, const char *mimeType,
+bool OH_MediaKeySystem_IsSupported3(
+    const char *name, const char *mimeType,
     DRM_ContentProtectionLevel contentProtectionLevel);
 
 /**
@@ -139,26 +149,29 @@ bool OH_MediaKeySystem_IsSupported3(const char *name, const char *mimeType,
  *         {@link DRM_ERR_INVALID_VAL} 24700503 - Probably caused by:
  *         1. the name is nullptr or the length of name is zero.
  *         2. the mediaKeySystem is nullptr.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
- *         {@link DRM_ERR_SERVICE_DIED} 24700507 - Service died.
- *         {@link DRM_ERR_MAX_SYSTEM_NUM_REACHED} 24700510 - The maximum number of media key systems is reached.
+ *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is
+recommended to check the logs.  *         {@link DRM_ERR_SERVICE_DIED} 24700507
+- Service died.  *         {@link DRM_ERR_MAX_SYSTEM_NUM_REACHED} 24700510 - The
+maximum number of media key systems is reached.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_Create(const char *name, MediaKeySystem **mediaKeySystem);
+Drm_ErrCode OH_MediaKeySystem_Create(const char *name,
+                                     MediaKeySystem **mediaKeySystem);
 /**
  * @brief Set media key system configuration value by name.
  * @param mediaKeySystem Media key system instance.
  * @param configName Configuration name string.
  * @param value Configuration vaule string to be set.
  * @return {@link DRM_ERR_OK} 0 - Success.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_SetConfigurationString(MediaKeySystem *mediaKeySystem,
-    const char *configName, const char *value);
+Drm_ErrCode OH_MediaKeySystem_SetConfigurationString(
+    MediaKeySystem *mediaKeySystem, const char *configName, const char *value);
 /**
  * @brief Get media key system configuration value by name.
  * @param mediaKeySystem Media key system instance.
@@ -167,13 +180,16 @@ Drm_ErrCode OH_MediaKeySystem_SetConfigurationString(MediaKeySystem *mediaKeySys
  * @param valueLen Configuration vaule string len for in buffer.
  * @return {@link DRM_ERR_OK} 0 - Success.
  *         {@link DRM_ERR_NO_MEMORY} 24700501 - Memory errors.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_GetConfigurationString(MediaKeySystem *mediaKeySystem,
-    const char *configName, char *value, int32_t valueLen);
+Drm_ErrCode
+OH_MediaKeySystem_GetConfigurationString(MediaKeySystem *mediaKeySystem,
+                                         const char *configName, char *value,
+                                         int32_t valueLen);
 /**
  * @brief Set media key system configuration value by name.
  * @param mediaKeySystem Media key system instance.
@@ -182,13 +198,16 @@ Drm_ErrCode OH_MediaKeySystem_GetConfigurationString(MediaKeySystem *mediaKeySys
  * @param valueLen Value array len.
  * @return {@link DRM_ERR_OK} 0 - Success.
  *         {@link DRM_ERR_NO_MEMORY} 24700501 - Memory errors.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_SetConfigurationByteArray(MediaKeySystem *mediaKeySystem,
-    const char *configName, uint8_t *value, int32_t valueLen);
+Drm_ErrCode
+OH_MediaKeySystem_SetConfigurationByteArray(MediaKeySystem *mediaKeySystem,
+                                            const char *configName,
+                                            uint8_t *value, int32_t valueLen);
 /**
  * @brief Get media key system configuration value by name.
  * @param mediaKeySystem Media key system instance.
@@ -197,52 +216,62 @@ Drm_ErrCode OH_MediaKeySystem_SetConfigurationByteArray(MediaKeySystem *mediaKey
  * @param valueLen Configuration vaule len for in buffer and out data.
  * @return {@link DRM_ERR_OK} 0 - Success.
  *         {@link DRM_ERR_NO_MEMORY} 24700501 - Memory errors.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_GetConfigurationByteArray(MediaKeySystem *mediaKeySystem,
-    const char *configName, uint8_t *value, int32_t *valueLen);
+Drm_ErrCode
+OH_MediaKeySystem_GetConfigurationByteArray(MediaKeySystem *mediaKeySystem,
+                                            const char *configName,
+                                            uint8_t *value, int32_t *valueLen);
 /**
  * @brief Get media key system statistics info.
  * @param mediaKeySystem Media key system instance.
  * @param statistics Statistic info gotten.
  * @return {@link DRM_ERR_OK} 0 - Success.
  *         {@link DRM_ERR_NO_MEMORY} 24700501 - Memory errors.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_GetStatistics(MediaKeySystem *mediaKeySystem, DRM_Statistics *statistics);
+Drm_ErrCode OH_MediaKeySystem_GetStatistics(MediaKeySystem *mediaKeySystem,
+                                            DRM_Statistics *statistics);
 /**
  * @brief Get the max content protection level media key system supported.
  * @param mediaKeySystem Media key system instance.
  * @param contentProtectionLevel Content protection level.
  * @return {@link DRM_ERR_OK} 0 - Success.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_GetMaxContentProtectionLevel(MediaKeySystem *mediaKeySystem,
+Drm_ErrCode OH_MediaKeySystem_GetMaxContentProtectionLevel(
+    MediaKeySystem *mediaKeySystem,
     DRM_ContentProtectionLevel *contentProtectionLevel);
 /**
  * @brief Set media key system event callback.
  * @param mediaKeySystem Media key system instance.
  * @param callback Callback to be set to the media key system.
  * @return {@link DRM_ERR_OK} 0 - Success.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_SetMediaKeySystemCallback(MediaKeySystem *mediaKeySystem,
-    MediaKeySystem_Callback callback);
+Drm_ErrCode
+OH_MediaKeySystem_SetMediaKeySystemCallback(MediaKeySystem *mediaKeySystem,
+                                            MediaKeySystem_Callback callback);
 
 /**
  * @brief Create a media key session instance.
- * @param mediaKeySystem Media key system instance which will create the media key session.
+ * @param mediaKeySystem Media key system instance which will create the media
+key session.
  * @param level Specifies the content protection level.
  * @param mediaKeySession Media key session instance.
  * @return {@link DRM_ERR_OK} 0 - Success.
@@ -250,14 +279,17 @@ Drm_ErrCode OH_MediaKeySystem_SetMediaKeySystemCallback(MediaKeySystem *mediaKey
  *         {@link DRM_ERR_INVALID_VAL} 24700503 - Probably caused by:
  *         1. The parameter passed in is a null pointer or invalid.
  *         2. the level is beyond reasonable range.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
- *         {@link DRM_ERR_SERVICE_DIED} 24700507 - Service died.
- *         {@link DRM_ERR_MAX_SESSION_NUM_REACHED} 24700511 - The maximum number of media key sessions is reached.
+ *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is
+recommended to check the logs.  *         {@link DRM_ERR_SERVICE_DIED} 24700507
+- Service died.  *         {@link DRM_ERR_MAX_SESSION_NUM_REACHED} 24700511 -
+The maximum number of media key sessions is reached.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_CreateMediaKeySession(MediaKeySystem *mediaKeySystem,
-    DRM_ContentProtectionLevel *level, MediaKeySession **mediaKeySession);
+Drm_ErrCode
+OH_MediaKeySystem_CreateMediaKeySession(MediaKeySystem *mediaKeySystem,
+                                        DRM_ContentProtectionLevel *level,
+                                        MediaKeySession **mediaKeySession);
 
 /**
  * @brief Generate a media key system provision request.
@@ -268,13 +300,15 @@ Drm_ErrCode OH_MediaKeySystem_CreateMediaKeySession(MediaKeySystem *mediaKeySyst
  * @param defaultUrlLen Provision server URL len for in buffer.
  * @return {@link DRM_ERR_OK} 0 - Success.
  *         {@link DRM_ERR_NO_MEMORY} 24700501 - Memory errors.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_GenerateKeySystemRequest(MediaKeySystem *mediaKeySystem, uint8_t *request,
-    int32_t *requestLen, char *defaultUrl, int32_t defaultUrlLen);
+Drm_ErrCode OH_MediaKeySystem_GenerateKeySystemRequest(
+    MediaKeySystem *mediaKeySystem, uint8_t *request, int32_t *requestLen,
+    char *defaultUrl, int32_t defaultUrlLen);
 
 /**
  * @brief Process a media key system provision response.
@@ -282,13 +316,14 @@ Drm_ErrCode OH_MediaKeySystem_GenerateKeySystemRequest(MediaKeySystem *mediaKeyS
  * @param response The provision reponse will be processed.
  * @param responseLen The response len.
  * @return {@link DRM_ERR_OK} 0 - Success.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_ProcessKeySystemResponse(MediaKeySystem *mediaKeySystem,
-    uint8_t *response, int32_t responseLen);
+Drm_ErrCode OH_MediaKeySystem_ProcessKeySystemResponse(
+    MediaKeySystem *mediaKeySystem, uint8_t *response, int32_t responseLen);
 
 /**
  * @brief Get offline media key ids .
@@ -296,12 +331,14 @@ Drm_ErrCode OH_MediaKeySystem_ProcessKeySystemResponse(MediaKeySystem *mediaKeyS
  * @param offlineMediaKeyIds Media key ids of all offline media keys.
  * @return {@link DRM_ERR_OK} 0 - Success.
  *         {@link DRM_ERR_NO_MEMORY} 24700501 - Memory errors.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_GetOfflineMediaKeyIds(MediaKeySystem *mediaKeySystem,
+Drm_ErrCode OH_MediaKeySystem_GetOfflineMediaKeyIds(
+    MediaKeySystem *mediaKeySystem,
     DRM_OfflineMediakeyIdArray *offlineMediaKeyIds);
 
 /**
@@ -311,13 +348,15 @@ Drm_ErrCode OH_MediaKeySystem_GetOfflineMediaKeyIds(MediaKeySystem *mediaKeySyst
  * @param offlineMediaKeyIdLen Offline media key identifier len.
  * @param status The media key status gotten.
  * @return {@link DRM_ERR_OK} 0 - Success.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_GetOfflineMediaKeyStatus(MediaKeySystem *mediaKeySystem,
-    uint8_t *offlineMediaKeyId, int32_t offlineMediaKeyIdLen, DRM_OfflineMediaKeyStatus *status);
+Drm_ErrCode OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+    MediaKeySystem *mediaKeySystem, uint8_t *offlineMediaKeyId,
+    int32_t offlineMediaKeyIdLen, DRM_OfflineMediaKeyStatus *status);
 
 /**
  * @brief Clear an offline media key by id.
@@ -325,33 +364,40 @@ Drm_ErrCode OH_MediaKeySystem_GetOfflineMediaKeyStatus(MediaKeySystem *mediaKeyS
  * @param offlineMediaKeyId Offline media key identifier.
  * @param offlineMediaKeyIdLen Offline media key identifier len.
  * @return {@link DRM_ERR_OK} 0 - Success.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_ClearOfflineMediaKeys(MediaKeySystem *mediaKeySystem,
-    uint8_t *offlineMediaKeyId, int32_t offlineMediaKeyIdLen);
+Drm_ErrCode
+OH_MediaKeySystem_ClearOfflineMediaKeys(MediaKeySystem *mediaKeySystem,
+                                        uint8_t *offlineMediaKeyId,
+                                        int32_t offlineMediaKeyIdLen);
 
 /**
  * @brief Get certificate status of media key system.
  * @param mediaKeySystem Media key system instance.
  * @param certStatus Status will be gotten.
  * @return {@link DRM_ERR_OK} 0 - Success.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_GetCertificateStatus(MediaKeySystem *mediaKeySystem,
-    DRM_CertificateStatus *certStatus);
+Drm_ErrCode
+OH_MediaKeySystem_GetCertificateStatus(MediaKeySystem *mediaKeySystem,
+                                       DRM_CertificateStatus *certStatus);
 
 /**
  * @brief Destroy a media key system instance.
- * @param mediaKeySystem Secifies which media key system instance will be destroyed.
+ * @param mediaKeySystem Secifies which media key system instance will be
+destroyed.
  * @return {@link DRM_ERR_OK} 0 - Success.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */

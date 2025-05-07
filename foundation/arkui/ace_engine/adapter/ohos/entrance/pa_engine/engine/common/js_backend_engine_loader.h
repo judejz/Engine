@@ -22,11 +22,12 @@ namespace OHOS::Ace {
 
 class JsBackendEngineLoader {
 public:
-    virtual ~JsBackendEngineLoader() = default;
+  virtual ~JsBackendEngineLoader() = default;
 
-    static JsBackendEngineLoader& Get(const char* sharedLibrary);
+  static JsBackendEngineLoader &Get(const char *sharedLibrary);
 
-    virtual RefPtr<JsBackendEngine> CreateJsBackendEngine(int32_t instanceId) const = 0;
+  virtual RefPtr<JsBackendEngine>
+  CreateJsBackendEngine(int32_t instanceId) const = 0;
 };
 
 } // namespace OHOS::Ace

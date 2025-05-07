@@ -29,12 +29,12 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSDrawableTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    static void DisplayTestInfo();
-    static inline std::weak_ptr<RSContext> context = {};
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+  static void DisplayTestInfo();
+  static inline std::weak_ptr<RSContext> context = {};
 };
 
 void RSDrawableTest::SetUpTestCase() {}
@@ -48,17 +48,17 @@ void RSDrawableTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSDrawableTest, CalculateDirtySlots, TestSize.Level1)
-{
-    NodeId id = 1;
-    RSRenderNode node(id);
-    ModifierDirtyTypes dirtyTypes;
-    RSDrawable::Vec drawableVec;
-    dirtyTypes.set();
-    std::optional<Vector4f> aiInvert = { Vector4f() };
-    node.renderContent_->GetMutableRenderProperties().SetAiInvert(aiInvert);
-    ASSERT_TRUE(node.GetRenderProperties().GetAiInvert());
-    ASSERT_EQ(RSDrawable::CalculateDirtySlots(dirtyTypes, drawableVec).size(), 33);
+HWTEST_F(RSDrawableTest, CalculateDirtySlots, TestSize.Level1) {
+  NodeId id = 1;
+  RSRenderNode node(id);
+  ModifierDirtyTypes dirtyTypes;
+  RSDrawable::Vec drawableVec;
+  dirtyTypes.set();
+  std::optional<Vector4f> aiInvert = {Vector4f()};
+  node.renderContent_->GetMutableRenderProperties().SetAiInvert(aiInvert);
+  ASSERT_TRUE(node.GetRenderProperties().GetAiInvert());
+  ASSERT_EQ(RSDrawable::CalculateDirtySlots(dirtyTypes, drawableVec).size(),
+            33);
 }
 
 /**
@@ -67,23 +67,23 @@ HWTEST_F(RSDrawableTest, CalculateDirtySlots, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSDrawableTest, UpdateDirtySlots, TestSize.Level1)
-{
-    NodeId id = 1;
-    RSRenderNode node(id);
-    RSDrawable::Vec drawableVec;
-    ModifierDirtyTypes dirtyTypes;
-    dirtyTypes.set();
-    std::optional<Vector4f> aiInvert = { Vector4f() };
-    node.renderContent_->GetMutableRenderProperties().SetAiInvert(aiInvert);
-    std::unordered_set<RSDrawableSlot> dirtySlots = RSDrawable::CalculateDirtySlots(dirtyTypes, drawableVec);
-    std::shared_ptr<RSShader> shader = RSShader::CreateRSShader();
-    node.renderContent_->GetMutableRenderProperties().SetBackgroundShader(shader);
-    for (auto& drawable : drawableVec) {
-        drawable = DrawableV2::RSBackgroundShaderDrawable::OnGenerate(node);
-        ASSERT_TRUE(drawable);
-    }
-    ASSERT_FALSE(RSDrawable::UpdateDirtySlots(node, drawableVec, dirtySlots));
+HWTEST_F(RSDrawableTest, UpdateDirtySlots, TestSize.Level1) {
+  NodeId id = 1;
+  RSRenderNode node(id);
+  RSDrawable::Vec drawableVec;
+  ModifierDirtyTypes dirtyTypes;
+  dirtyTypes.set();
+  std::optional<Vector4f> aiInvert = {Vector4f()};
+  node.renderContent_->GetMutableRenderProperties().SetAiInvert(aiInvert);
+  std::unordered_set<RSDrawableSlot> dirtySlots =
+      RSDrawable::CalculateDirtySlots(dirtyTypes, drawableVec);
+  std::shared_ptr<RSShader> shader = RSShader::CreateRSShader();
+  node.renderContent_->GetMutableRenderProperties().SetBackgroundShader(shader);
+  for (auto &drawable : drawableVec) {
+    drawable = DrawableV2::RSBackgroundShaderDrawable::OnGenerate(node);
+    ASSERT_TRUE(drawable);
+  }
+  ASSERT_FALSE(RSDrawable::UpdateDirtySlots(node, drawableVec, dirtySlots));
 }
 
 /**
@@ -92,38 +92,43 @@ HWTEST_F(RSDrawableTest, UpdateDirtySlots, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSDrawableTest, UpdateSaveRestore, TestSize.Level1)
-{
-    NodeId id = 1;
-    RSSurfaceRenderNode node(id, context);
-    RSDrawable::Vec drawableVec;
-    auto& properties = node.GetMutableRenderProperties();
-    properties.clipToBounds_ = true;
-    RectF rect = {1.0, 2.0, 3.0, 4.0};
-    properties.clipRRect_ = std::make_optional<RRect>(rect, 1.0, 2.0);
-    auto path = std::make_shared<RSPath>();
-    properties.SetClipBounds(path);
-    properties.colorBlendMode_ = 1;
-    properties.fgBrightnessParams_ = std::make_optional<RSDynamicBrightnessPara>();
-    properties.fgBrightnessParams_->fraction_ = 0;
-    node.renderContent_->GetMutableRenderProperties().SetUseEffect(true);
-    std::shared_ptr<RSDrawable> drawable = DrawableV2::RSUseEffectDrawable::OnGenerate(node);
-    drawableVec[static_cast<size_t>(RSDrawableSlot::CONTENT_BEGIN)] = drawable;
-    drawableVec[static_cast<size_t>(RSDrawableSlot::BG_PROPERTIES_BEGIN)] = drawable;
-    drawableVec[static_cast<size_t>(RSDrawableSlot::FG_PROPERTIES_BEGIN)] = drawable;
-    drawableVec[static_cast<size_t>(RSDrawableSlot::TRANSITION_PROPERTIES_BEGIN)] = drawable;
-    drawableVec[static_cast<size_t>(RSDrawableSlot::EXTRA_PROPERTIES_BEGIN)] = drawable;
-    uint8_t drawableVecStatus = 0;
-    RSDrawable::UpdateSaveRestore(node, drawableVec, drawableVecStatus);
-    ASSERT_EQ(drawableVecStatus, 63);
-    drawableVecStatus = 53;
-    RSDrawable::UpdateSaveRestore(node, drawableVec, drawableVecStatus);
-    ASSERT_EQ(drawableVecStatus, 63);
-    drawableVecStatus = 51;
-    RSDrawable::UpdateSaveRestore(node, drawableVec, drawableVecStatus);
-    ASSERT_EQ(drawableVecStatus, 63);
-    drawableVecStatus = 49;
-    RSDrawable::UpdateSaveRestore(node, drawableVec, drawableVecStatus);
-    ASSERT_EQ(drawableVecStatus, 63);
+HWTEST_F(RSDrawableTest, UpdateSaveRestore, TestSize.Level1) {
+  NodeId id = 1;
+  RSSurfaceRenderNode node(id, context);
+  RSDrawable::Vec drawableVec;
+  auto &properties = node.GetMutableRenderProperties();
+  properties.clipToBounds_ = true;
+  RectF rect = {1.0, 2.0, 3.0, 4.0};
+  properties.clipRRect_ = std::make_optional<RRect>(rect, 1.0, 2.0);
+  auto path = std::make_shared<RSPath>();
+  properties.SetClipBounds(path);
+  properties.colorBlendMode_ = 1;
+  properties.fgBrightnessParams_ =
+      std::make_optional<RSDynamicBrightnessPara>();
+  properties.fgBrightnessParams_->fraction_ = 0;
+  node.renderContent_->GetMutableRenderProperties().SetUseEffect(true);
+  std::shared_ptr<RSDrawable> drawable =
+      DrawableV2::RSUseEffectDrawable::OnGenerate(node);
+  drawableVec[static_cast<size_t>(RSDrawableSlot::CONTENT_BEGIN)] = drawable;
+  drawableVec[static_cast<size_t>(RSDrawableSlot::BG_PROPERTIES_BEGIN)] =
+      drawable;
+  drawableVec[static_cast<size_t>(RSDrawableSlot::FG_PROPERTIES_BEGIN)] =
+      drawable;
+  drawableVec[static_cast<size_t>(
+      RSDrawableSlot::TRANSITION_PROPERTIES_BEGIN)] = drawable;
+  drawableVec[static_cast<size_t>(RSDrawableSlot::EXTRA_PROPERTIES_BEGIN)] =
+      drawable;
+  uint8_t drawableVecStatus = 0;
+  RSDrawable::UpdateSaveRestore(node, drawableVec, drawableVecStatus);
+  ASSERT_EQ(drawableVecStatus, 63);
+  drawableVecStatus = 53;
+  RSDrawable::UpdateSaveRestore(node, drawableVec, drawableVecStatus);
+  ASSERT_EQ(drawableVecStatus, 63);
+  drawableVecStatus = 51;
+  RSDrawable::UpdateSaveRestore(node, drawableVec, drawableVecStatus);
+  ASSERT_EQ(drawableVecStatus, 63);
+  drawableVecStatus = 49;
+  RSDrawable::UpdateSaveRestore(node, drawableVec, drawableVecStatus);
+  ASSERT_EQ(drawableVecStatus, 63);
 }
 } // namespace OHOS::Rosen

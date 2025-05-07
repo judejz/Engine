@@ -24,135 +24,91 @@
 namespace OHOS::Ace {
 
 class WrapComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(WrapComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(WrapComponent, ComponentGroup);
 
 public:
-    WrapComponent(double spacing, double contentSpacing, const std::list<RefPtr<Component>>& children)
-        : ComponentGroup(children), spacing_(Dimension(spacing, DimensionUnit::PX)),
-          contentSpacing_(Dimension(contentSpacing, DimensionUnit::PX))
-    {}
-    explicit WrapComponent(const std::list<RefPtr<Component>>& children) : ComponentGroup(children) {}
-    ~WrapComponent() override = default;
+  WrapComponent(double spacing, double contentSpacing,
+                const std::list<RefPtr<Component>> &children)
+      : ComponentGroup(children),
+        spacing_(Dimension(spacing, DimensionUnit::PX)),
+        contentSpacing_(Dimension(contentSpacing, DimensionUnit::PX)) {}
+  explicit WrapComponent(const std::list<RefPtr<Component>> &children)
+      : ComponentGroup(children) {}
+  ~WrapComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override
-    {
-        return RenderWrap::Create();
-    }
+  RefPtr<RenderNode> CreateRenderNode() override {
+    return RenderWrap::Create();
+  }
 
-    RefPtr<Element> CreateElement() override
-    {
-        return AceType::MakeRefPtr<WrapElement>();
-    }
+  RefPtr<Element> CreateElement() override {
+    return AceType::MakeRefPtr<WrapElement>();
+  }
 
-    const Dimension& GetSpacing() const
-    {
-        return spacing_;
-    }
+  const Dimension &GetSpacing() const { return spacing_; }
 
-    void SetSpacing(const Dimension& spacing)
-    {
-        spacing_ = spacing;
-    }
+  void SetSpacing(const Dimension &spacing) { spacing_ = spacing; }
 
-    const Dimension& GetContentSpacing() const
-    {
-        return contentSpacing_;
-    }
+  const Dimension &GetContentSpacing() const { return contentSpacing_; }
 
-    void SetContentSpacing(const Dimension& contentSpacing)
-    {
-        contentSpacing_ = contentSpacing;
-    }
+  void SetContentSpacing(const Dimension &contentSpacing) {
+    contentSpacing_ = contentSpacing;
+  }
 
-    // get/set enum type below
-    WrapDirection GetDirection() const
-    {
-        return direction_;
-    }
+  // get/set enum type below
+  WrapDirection GetDirection() const { return direction_; }
 
-    void SetDirection(WrapDirection direction)
-    {
-        direction_ = direction;
-    }
+  void SetDirection(WrapDirection direction) { direction_ = direction; }
 
-    WrapAlignment GetAlignment() const
-    {
-        return alignment_;
-    }
+  WrapAlignment GetAlignment() const { return alignment_; }
 
-    void SetAlignment(WrapAlignment alignment)
-    {
-        alignment_ = alignment;
-    }
+  void SetAlignment(WrapAlignment alignment) { alignment_ = alignment; }
 
-    WrapAlignment GetCrossAlignment() const
-    {
-        return crossAlignment_;
-    }
+  WrapAlignment GetCrossAlignment() const { return crossAlignment_; }
 
-    void SetCrossAlignment(WrapAlignment crossAlignment)
-    {
-        crossAlignment_ = crossAlignment;
-    }
+  void SetCrossAlignment(WrapAlignment crossAlignment) {
+    crossAlignment_ = crossAlignment;
+  }
 
-    WrapAlignment GetMainAlignment() const
-    {
-        return mainAlignment_;
-    }
+  WrapAlignment GetMainAlignment() const { return mainAlignment_; }
 
-    void SetMainAlignment(WrapAlignment mainAlignment)
-    {
-        mainAlignment_ = mainAlignment;
-    }
+  void SetMainAlignment(WrapAlignment mainAlignment) {
+    mainAlignment_ = mainAlignment;
+  }
 
-    bool GetDialogStretch() const
-    {
-        return dialogStretch_;
-    }
+  bool GetDialogStretch() const { return dialogStretch_; }
 
-    void SetDialogStretch(bool dialogStretch)
-    {
-        dialogStretch_ = dialogStretch;
-    }
+  void SetDialogStretch(bool dialogStretch) { dialogStretch_ = dialogStretch; }
 
-    MeasureType GetHorizontalMeasure() const
-    {
-        return horizontalMeasure_;
-    }
+  MeasureType GetHorizontalMeasure() const { return horizontalMeasure_; }
 
-    void SetHorizontalMeasure(MeasureType horizontalMeasure)
-    {
-        horizontalMeasure_ = horizontalMeasure;
-    }
+  void SetHorizontalMeasure(MeasureType horizontalMeasure) {
+    horizontalMeasure_ = horizontalMeasure;
+  }
 
-    MeasureType GetVerticalMeasure() const
-    {
-        return verticalMeasure_;
-    }
+  MeasureType GetVerticalMeasure() const { return verticalMeasure_; }
 
-    void SetVerticalMeasure(MeasureType verticalMeasure)
-    {
-        verticalMeasure_ = verticalMeasure;
-    }
+  void SetVerticalMeasure(MeasureType verticalMeasure) {
+    verticalMeasure_ = verticalMeasure;
+  }
 
 private:
-    // The direction of main axis
-    WrapDirection direction_ = WrapDirection::HORIZONTAL;
-    // The overall alignment of all children in the wrap component
-    WrapAlignment alignment_ = WrapAlignment::START;
-    // The alignment of all components in current direction
-    WrapAlignment mainAlignment_ = WrapAlignment::SPACE_AROUND;
-    // The alignment in cross direction of all component in one direction group.
-    WrapAlignment crossAlignment_ = WrapAlignment::CENTER;
-    // The space between item in one direction content
-    Dimension spacing_;
-    // The space between each direction content
-    Dimension contentSpacing_;
+  // The direction of main axis
+  WrapDirection direction_ = WrapDirection::HORIZONTAL;
+  // The overall alignment of all children in the wrap component
+  WrapAlignment alignment_ = WrapAlignment::START;
+  // The alignment of all components in current direction
+  WrapAlignment mainAlignment_ = WrapAlignment::SPACE_AROUND;
+  // The alignment in cross direction of all component in one direction group.
+  WrapAlignment crossAlignment_ = WrapAlignment::CENTER;
+  // The space between item in one direction content
+  Dimension spacing_;
+  // The space between each direction content
+  Dimension contentSpacing_;
 
-    MeasureType horizontalMeasure_ = MeasureType::CONTENT;
-    MeasureType verticalMeasure_ = MeasureType::CONTENT;
+  MeasureType horizontalMeasure_ = MeasureType::CONTENT;
+  MeasureType verticalMeasure_ = MeasureType::CONTENT;
 
-    bool dialogStretch_ = false;
+  bool dialogStretch_ = false;
 };
 
 } // namespace OHOS::Ace

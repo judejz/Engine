@@ -24,10 +24,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class BootAnimationUtilsTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void BootAnimationUtilsTest::SetUpTestCase() {}
@@ -40,12 +40,13 @@ void BootAnimationUtilsTest::TearDown() {}
  * @tc.desc: Verify the SetBootAnimationSoundEnabled
  * @tc.type:FUNC
  */
-HWTEST_F(BootAnimationUtilsTest, SetBootAnimationSoundEnabled, TestSize.Level1)
-{
-    BootAnimationUtils::SetBootAnimationSoundEnabled(false);
-    bool soundEnabled =
-        std::atoi((system::GetParameter("persist.graphic.bootsound.enabled", "1")).c_str()) != 0;
-    EXPECT_EQ(soundEnabled, false);
+HWTEST_F(BootAnimationUtilsTest, SetBootAnimationSoundEnabled,
+         TestSize.Level1) {
+  BootAnimationUtils::SetBootAnimationSoundEnabled(false);
+  bool soundEnabled =
+      std::atoi((system::GetParameter("persist.graphic.bootsound.enabled", "1"))
+                    .c_str()) != 0;
+  EXPECT_EQ(soundEnabled, false);
 }
 
 /**
@@ -53,11 +54,12 @@ HWTEST_F(BootAnimationUtilsTest, SetBootAnimationSoundEnabled, TestSize.Level1)
  * @tc.desc: Verify the GetBootAnimationSoundEnabled
  * @tc.type:FUNC
  */
-HWTEST_F(BootAnimationUtilsTest, GetBootAnimationSoundEnabled, TestSize.Level1)
-{
-    bool isEnabled = BootAnimationUtils::GetBootAnimationSoundEnabled();
-    bool soundEnabled =
-        std::atoi((system::GetParameter("persist.graphic.bootsound.enabled", "1")).c_str()) != 0;
-    EXPECT_EQ(soundEnabled, isEnabled);
+HWTEST_F(BootAnimationUtilsTest, GetBootAnimationSoundEnabled,
+         TestSize.Level1) {
+  bool isEnabled = BootAnimationUtils::GetBootAnimationSoundEnabled();
+  bool soundEnabled =
+      std::atoi((system::GetParameter("persist.graphic.bootsound.enabled", "1"))
+                    .c_str()) != 0;
+  EXPECT_EQ(soundEnabled, isEnabled);
 }
-}
+} // namespace OHOS::Rosen

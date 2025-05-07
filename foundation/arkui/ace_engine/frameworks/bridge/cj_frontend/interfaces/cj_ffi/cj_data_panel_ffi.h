@@ -21,35 +21,44 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
-using VectorDoubleHandle = void*;
-using VectorStringPtr = void*;
-using VectorNativeLinearGradientHandle = void*;
+using VectorDoubleHandle = void *;
+using VectorStringPtr = void *;
+using VectorNativeLinearGradientHandle = void *;
 
 extern "C" {
 struct NativeLinearGradient {
-    int32_t firstColor;
-    double firstOffset;
-    int32_t secondColor;
-    double secondOffset;
+  int32_t firstColor;
+  double firstOffset;
+  int32_t secondColor;
+  double secondOffset;
 };
-CJ_EXPORT VectorNativeLinearGradientHandle FFICJCreateVectorNativeLinearGradient(int64_t size);
-CJ_EXPORT void FFICJVectorNativeLinearGradientSetElement(
-    VectorNativeLinearGradientHandle vec, int64_t index, NativeLinearGradient linearGradient);
-CJ_EXPORT void FFICJVectorNativeLinearGradientDelete(VectorNativeLinearGradientHandle vec);
-
+CJ_EXPORT VectorNativeLinearGradientHandle
+FFICJCreateVectorNativeLinearGradient(int64_t size);
+CJ_EXPORT void
+FFICJVectorNativeLinearGradientSetElement(VectorNativeLinearGradientHandle vec,
+                                          int64_t index,
+                                          NativeLinearGradient linearGradient);
+CJ_EXPORT void
+FFICJVectorNativeLinearGradientDelete(VectorNativeLinearGradientHandle vec);
 
 struct NativeDataPanelShadow {
-    double radius;
-    double offsetX;
-    double offsetY;
-    VectorStringPtr colors;
+  double radius;
+  double offsetX;
+  double offsetY;
+  VectorStringPtr colors;
 };
 
-CJ_EXPORT void FfiOHOSAceFrameworkDataPanelCreate(VectorDoubleHandle values, double max, int32_t panelType);
+CJ_EXPORT void FfiOHOSAceFrameworkDataPanelCreate(VectorDoubleHandle values,
+                                                  double max,
+                                                  int32_t panelType);
 CJ_EXPORT void FfiOHOSAceFrameworkDataPanelSetCloseEffect(bool isCloseEffect);
-CJ_EXPORT void FfiOHOSAceFrameworkDataPanelSetValueColors(VectorStringPtr vecContent);
-CJ_EXPORT void FfiOHOSAceFrameworkDataPanelSetTrackBackgroundColor(uint32_t color);
-CJ_EXPORT void FfiOHOSAceFrameworkDataPanelSetStrokeWidth(double strokeWidth, int32_t widthUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkDataPanelSetTrackShadow(NativeDataPanelShadow nativeDataPanelShadow);
+CJ_EXPORT void
+FfiOHOSAceFrameworkDataPanelSetValueColors(VectorStringPtr vecContent);
+CJ_EXPORT void
+FfiOHOSAceFrameworkDataPanelSetTrackBackgroundColor(uint32_t color);
+CJ_EXPORT void FfiOHOSAceFrameworkDataPanelSetStrokeWidth(double strokeWidth,
+                                                          int32_t widthUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkDataPanelSetTrackShadow(
+    NativeDataPanelShadow nativeDataPanelShadow);
 };
 #endif

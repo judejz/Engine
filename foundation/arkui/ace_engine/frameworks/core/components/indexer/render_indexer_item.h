@@ -26,129 +26,98 @@
 namespace OHOS::Ace {
 
 class RenderIndexerItem : public RenderNode {
-    DECLARE_ACE_TYPE(RenderIndexerItem, RenderNode);
+  DECLARE_ACE_TYPE(RenderIndexerItem, RenderNode);
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    void UpdateItemBackground(const Color& color);
-    void UpdateItemStyle();
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  void UpdateItemBackground(const Color &color);
+  void UpdateItemStyle();
 
-    bool IsBackgroundColorEnabled();
+  bool IsBackgroundColorEnabled();
 
-    void MarkItemInAnimation(bool inAnimation = true)
-    {
-        isAnimating_ = inAnimation;
+  void MarkItemInAnimation(bool inAnimation = true) {
+    isAnimating_ = inAnimation;
+  }
+
+  int32_t GetItemType() const { return itemType_; }
+
+  bool IsItemPrimary() const { return isPrimary_; }
+
+  const std::string GetSectionText() const {
+    return StringUtils::Str16ToStr8(strText_);
+  }
+
+  int32_t GetSectionIndex() const { return sectionIndex_; }
+
+  void SetSectionIndex(int32_t index) { sectionIndex_ = index; }
+
+  uint32_t GetKeyCount() const { return keyCount_; }
+
+  void SetKeyCount(uint32_t keyCount) { keyCount_ = keyCount; }
+
+  bool GetClicked() const { return clicked_; }
+
+  void SetFocused(bool getFocus) {
+    focused_ = getFocus;
+    UpdateItemStyle();
+  }
+
+  void SetClicked(bool clicked) {
+    bool preClicked = clicked_;
+    clicked_ = (clicked && keyCount_ > 0);
+    if (clicked_ != preClicked) {
+      UpdateItemStyle();
     }
+  }
 
-    int32_t GetItemType() const
-    {
-        return itemType_;
+  void SetRotate(double angle) {
+    RefPtr<RenderTransform> rotate =
+        AceType::DynamicCast<RenderTransform>(GetChildren().front());
+    if (rotate) {
+      rotateAngle_ = angle;
+      rotate->ResetTransform();
+      rotate->RotateZ(angle);
     }
+  }
 
-    bool IsItemPrimary() const
-    {
-        return isPrimary_;
-    }
+  const TextStyle &GetNormalTextStyle() const { return normalStyle_; }
 
-    const std::string GetSectionText() const
-    {
-        return StringUtils::Str16ToStr8(strText_);
-    }
-
-    int32_t GetSectionIndex() const
-    {
-        return sectionIndex_;
-    }
-
-    void SetSectionIndex(int32_t index)
-    {
-        sectionIndex_ = index;
-    }
-
-    uint32_t GetKeyCount() const
-    {
-        return keyCount_;
-    }
-
-    void SetKeyCount(uint32_t keyCount)
-    {
-        keyCount_ = keyCount;
-    }
-
-    bool GetClicked() const
-    {
-        return clicked_;
-    }
-
-    void SetFocused(bool getFocus)
-    {
-        focused_ = getFocus;
-        UpdateItemStyle();
-    }
-
-    void SetClicked(bool clicked)
-    {
-        bool preClicked = clicked_;
-        clicked_ = (clicked && keyCount_ > 0);
-        if (clicked_ != preClicked) {
-            UpdateItemStyle();
-        }
-    }
-
-    void SetRotate(double angle)
-    {
-        RefPtr<RenderTransform> rotate = AceType::DynamicCast<RenderTransform>(GetChildren().front());
-        if (rotate) {
-            rotateAngle_ = angle;
-            rotate->ResetTransform();
-            rotate->RotateZ(angle);
-        }
-    }
-
-    const TextStyle& GetNormalTextStyle() const
-    {
-        return normalStyle_;
-    }
-
-    const TextStyle& GetActiveTextStyle() const
-    {
-        return activeStyle_;
-    }
+  const TextStyle &GetActiveTextStyle() const { return activeStyle_; }
 
 protected:
-    bool MouseHoverTest(const Point& parentLocalPoint) override;
-    void OnMouseHoverEnterTest() override;
-    void OnMouseHoverExitTest() override;
+  bool MouseHoverTest(const Point &parentLocalPoint) override;
+  void OnMouseHoverEnterTest() override;
+  void OnMouseHoverExitTest() override;
 
 private:
-    void StartHoverAnimation(RefPtr<Animator> controller,
-        RefPtr<KeyframeAnimation<Color>>& colorAnimation);
-    void ResetController(RefPtr<Animator>& controller);
-    void CreateColorAnimation(RefPtr<KeyframeAnimation<Color>>& colorAnimation, const Color& beginValue,
-        const Color& endValue);
+  void StartHoverAnimation(RefPtr<Animator> controller,
+                           RefPtr<KeyframeAnimation<Color>> &colorAnimation);
+  void ResetController(RefPtr<Animator> &controller);
+  void CreateColorAnimation(RefPtr<KeyframeAnimation<Color>> &colorAnimation,
+                            const Color &beginValue, const Color &endValue);
 
-    bool clicked_ = false;
-    bool focused_ = false;
-    int32_t itemType_ = 0;
-    int32_t sectionIndex_ = 0;
-    uint32_t keyCount_ = 0;
-    RefPtr<TextComponent> textComponent_;
-    RefPtr<Animator> controllerEnter_;
-    RefPtr<Animator> controllerExit_;
-    RefPtr<KeyframeAnimation<Color>> colorAnimationEnter_;
-    RefPtr<KeyframeAnimation<Color>> colorAnimationExit_;
-    TextStyle normalStyle_;
-    TextStyle activeStyle_;
-    double currentTextSize_ = 0.0;
-    double defaultTextSize_ = 0.0;
-    bool circleMode_ = true;
-    bool rotate_ = false;
-    bool isPrimary_ = false;
-    bool isAnimating_ = false;
-    double rotateAngle_ = 0.0;
-    std::u16string strText_;
+  bool clicked_ = false;
+  bool focused_ = false;
+  int32_t itemType_ = 0;
+  int32_t sectionIndex_ = 0;
+  uint32_t keyCount_ = 0;
+  RefPtr<TextComponent> textComponent_;
+  RefPtr<Animator> controllerEnter_;
+  RefPtr<Animator> controllerExit_;
+  RefPtr<KeyframeAnimation<Color>> colorAnimationEnter_;
+  RefPtr<KeyframeAnimation<Color>> colorAnimationExit_;
+  TextStyle normalStyle_;
+  TextStyle activeStyle_;
+  double currentTextSize_ = 0.0;
+  double defaultTextSize_ = 0.0;
+  bool circleMode_ = true;
+  bool rotate_ = false;
+  bool isPrimary_ = false;
+  bool isAnimating_ = false;
+  double rotateAngle_ = 0.0;
+  std::u16string strText_;
 }; // class RenderIndexerItem
 
 } // namespace OHOS::Ace

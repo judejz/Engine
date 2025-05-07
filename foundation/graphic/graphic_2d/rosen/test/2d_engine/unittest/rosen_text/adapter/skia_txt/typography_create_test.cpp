@@ -15,28 +15,28 @@
 
 #include <codecvt>
 
-#include "gtest/gtest.h"
 #include "typography_create.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS {
 namespace Rosen {
-class OH_Drawing_TypographyCreateTest : public testing::Test {
-};
+class OH_Drawing_TypographyCreateTest : public testing::Test {};
 
 /*
  * @tc.name: OH_Drawing_TypographyCreateTest001
  * @tc.desc: test for constuctor of TypographyCreate
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TypographyCreateTest, OH_Drawing_TypographyCreateTest001, TestSize.Level1)
-{
-    OHOS::Rosen::TypographyStyle typographyStyle;
-    std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
-    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate = OHOS::Rosen::TypographyCreate::Create(
-        typographyStyle, fontCollection);
+HWTEST_F(OH_Drawing_TypographyCreateTest, OH_Drawing_TypographyCreateTest001,
+         TestSize.Level1) {
+  OHOS::Rosen::TypographyStyle typographyStyle;
+  std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection =
+      OHOS::Rosen::FontCollection::Create();
+  std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate =
+      OHOS::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
 }
 
 /*
@@ -44,26 +44,30 @@ HWTEST_F(OH_Drawing_TypographyCreateTest, OH_Drawing_TypographyCreateTest001, Te
  * @tc.desc: test for constuctor of TypographyCreate
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TypographyCreateTest, OH_Drawing_TypographyCreateTest002, TestSize.Level1)
-{
-    OHOS::Rosen::TypographyStyle typographyStyle;
-    std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
-    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate = OHOS::Rosen::TypographyCreate::Create(
-        typographyStyle, fontCollection);
-    OHOS::Rosen::TextStyle txtStyle;
-    typographyCreate->PushStyle(txtStyle);
-    typographyCreate->PopStyle();
-    const char* text = "test";
-    const std::u16string wideText =
-        std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.from_bytes(text);
-    typographyCreate->AppendText(wideText);
-    // 0.0 for unit test
-    const OHOS::Rosen::PlaceholderSpan placeholderSpan = {0.0, 0.0,
-        PlaceholderVerticalAlignment::OFFSET_AT_BASELINE, TextBaseline::ALPHABETIC, 0.0};
-    typographyCreate->AppendPlaceholder(placeholderSpan);
-    std::unique_ptr<OHOS::Rosen::Typography> typography = typographyCreate->CreateTypography();
-    EXPECT_EQ(typography != nullptr, true);
-    typographyCreate->AppendSymbol(0);
+HWTEST_F(OH_Drawing_TypographyCreateTest, OH_Drawing_TypographyCreateTest002,
+         TestSize.Level1) {
+  OHOS::Rosen::TypographyStyle typographyStyle;
+  std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection =
+      OHOS::Rosen::FontCollection::Create();
+  std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate =
+      OHOS::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
+  OHOS::Rosen::TextStyle txtStyle;
+  typographyCreate->PushStyle(txtStyle);
+  typographyCreate->PopStyle();
+  const char *text = "test";
+  const std::u16string wideText =
+      std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}
+          .from_bytes(text);
+  typographyCreate->AppendText(wideText);
+  // 0.0 for unit test
+  const OHOS::Rosen::PlaceholderSpan placeholderSpan = {
+      0.0, 0.0, PlaceholderVerticalAlignment::OFFSET_AT_BASELINE,
+      TextBaseline::ALPHABETIC, 0.0};
+  typographyCreate->AppendPlaceholder(placeholderSpan);
+  std::unique_ptr<OHOS::Rosen::Typography> typography =
+      typographyCreate->CreateTypography();
+  EXPECT_EQ(typography != nullptr, true);
+  typographyCreate->AppendSymbol(0);
 }
 } // namespace Rosen
 } // namespace OHOS

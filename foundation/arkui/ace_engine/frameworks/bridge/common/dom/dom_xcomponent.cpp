@@ -20,49 +20,49 @@
 #include "frameworks/bridge/common/dom/dom_type.h"
 
 namespace OHOS::Ace::Framework {
-DOMXComponent::DOMXComponent(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
-{
-    xComponentChild_ = AceType::MakeRefPtr<XComponentComponent>(nodeName);
-    xComponentChild_->SetNodeId(nodeId);
+DOMXComponent::DOMXComponent(NodeId nodeId, const std::string &nodeName)
+    : DOMNode(nodeId, nodeName) {
+  xComponentChild_ = AceType::MakeRefPtr<XComponentComponent>(nodeName);
+  xComponentChild_->SetNodeId(nodeId);
 }
 
-void DOMXComponent::PrepareSpecializedComponent()
-{
-    auto xcomponentDeclaration = AceType::DynamicCast<XComponentDeclaration>(declaration_);
-    if (!xcomponentDeclaration) {
-        return;
-    }
+void DOMXComponent::PrepareSpecializedComponent() {
+  auto xcomponentDeclaration =
+      AceType::DynamicCast<XComponentDeclaration>(declaration_);
+  if (!xcomponentDeclaration) {
+    return;
+  }
 
-    auto& commonAttr = declaration_->MaybeResetAttribute<CommonAttribute>(AttributeTag::COMMON_ATTR);
-    if (commonAttr.IsValid()) {
-        xcomponentDeclaration->SetXComponentId(commonAttr.id);
-    }
+  auto &commonAttr = declaration_->MaybeResetAttribute<CommonAttribute>(
+      AttributeTag::COMMON_ATTR);
+  if (commonAttr.IsValid()) {
+    xcomponentDeclaration->SetXComponentId(commonAttr.id);
+  }
 
-    xComponentChild_->SetDeclaration(xcomponentDeclaration);
+  xComponentChild_->SetDeclaration(xcomponentDeclaration);
 }
 
-std::string DOMXComponent::GetSurfaceId() const
-{
-    if (!xComponentChild_) {
-        return 0;
-    }
-    const auto& controller = xComponentChild_->GetXComponentController();
-    if (!controller) {
-        return 0;
-    }
-    auto surfaceId = controller->GetSurfaceId();
-    return surfaceId;
+std::string DOMXComponent::GetSurfaceId() const {
+  if (!xComponentChild_) {
+    return 0;
+  }
+  const auto &controller = xComponentChild_->GetXComponentController();
+  if (!controller) {
+    return 0;
+  }
+  auto surfaceId = controller->GetSurfaceId();
+  return surfaceId;
 }
 
-void DOMXComponent::SetSurfaceSize(uint32_t surfaceWidth, uint32_t surfaceHeight) const
-{
-    if (!xComponentChild_) {
-        return;
-    }
-    const auto& controller = xComponentChild_->GetXComponentController();
-    if (!controller) {
-        return;
-    }
-    controller->ConfigSurface(surfaceWidth, surfaceHeight);
+void DOMXComponent::SetSurfaceSize(uint32_t surfaceWidth,
+                                   uint32_t surfaceHeight) const {
+  if (!xComponentChild_) {
+    return;
+  }
+  const auto &controller = xComponentChild_->GetXComponentController();
+  if (!controller) {
+    return;
+  }
+  controller->ConfigSurface(surfaceWidth, surfaceHeight);
 }
 } // namespace OHOS::Ace::Framework

@@ -21,20 +21,20 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 
 namespace OHOS::Ace::NG {
-void WaterFlowItemModelNG::Create()
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::FLOW_ITEM_ETS_TAG, nodeId);
-    auto frameNode = WaterFlowItemNode::GetOrCreateFlowItem(
-        V2::FLOW_ITEM_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<WaterFlowItemPattern>(); });
-    stack->Push(frameNode);
+void WaterFlowItemModelNG::Create() {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::FLOW_ITEM_ETS_TAG, nodeId);
+  auto frameNode = WaterFlowItemNode::GetOrCreateFlowItem(
+      V2::FLOW_ITEM_ETS_TAG, nodeId,
+      []() { return AceType::MakeRefPtr<WaterFlowItemPattern>(); });
+  stack->Push(frameNode);
 }
 
-RefPtr<FrameNode> WaterFlowItemModelNG::CreateFrameNode(int32_t nodeId)
-{
-    auto frameNode =
-        FrameNode::CreateFrameNode(V2::FLOW_ITEM_ETS_TAG, nodeId, AceType::MakeRefPtr<WaterFlowItemPattern>());
-    return frameNode;
+RefPtr<FrameNode> WaterFlowItemModelNG::CreateFrameNode(int32_t nodeId) {
+  auto frameNode =
+      FrameNode::CreateFrameNode(V2::FLOW_ITEM_ETS_TAG, nodeId,
+                                 AceType::MakeRefPtr<WaterFlowItemPattern>());
+  return frameNode;
 }
 } // namespace OHOS::Ace::NG

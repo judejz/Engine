@@ -27,41 +27,39 @@ namespace OHOS::Ace::NG {
 
 class BorderImageModifier : public Rosen::RSForegroundStyleModifier {
 public:
-    BorderImageModifier() = default;
-    ~BorderImageModifier() override = default;
+  BorderImageModifier() = default;
+  ~BorderImageModifier() override = default;
 
-    void Draw(RSDrawingContext& context) const override
-    {
+  void Draw(RSDrawingContext &context) const override {
 #ifndef USE_ROSEN_DRAWING
-        std::shared_ptr<SkCanvas> skCanvas { context.canvas, [](SkCanvas* /*unused*/) {} };
-        RSCanvas rsCanvas(&skCanvas);
-        CHECK_NULL_VOID(paintTask_);
-        paintTask_(rsCanvas);
+    std::shared_ptr<SkCanvas> skCanvas{context.canvas,
+                                       [](SkCanvas * /*unused*/) {}};
+    RSCanvas rsCanvas(&skCanvas);
+    CHECK_NULL_VOID(paintTask_);
+    paintTask_(rsCanvas);
 #else
-        CHECK_NULL_VOID(context.canvas);
-        CHECK_NULL_VOID(paintTask_);
-        paintTask_(*context.canvas);
+    CHECK_NULL_VOID(context.canvas);
+    CHECK_NULL_VOID(paintTask_);
+    paintTask_(*context.canvas);
 #endif
-    }
+  }
 
-    void SetPaintTask(std::function<void(RSCanvas&)>&& paintTask)
-    {
-        paintTask_ = paintTask;
-    }
+  void SetPaintTask(std::function<void(RSCanvas &)> &&paintTask) {
+    paintTask_ = paintTask;
+  }
 
-    void Modify()
-    {
-        if (!flag_) {
-            flag_ = std::make_shared<Rosen::RSProperty<bool>>(0);
-            AttachProperty(flag_);
-        } else {
-            flag_->Set(!flag_->Get());
-        }
+  void Modify() {
+    if (!flag_) {
+      flag_ = std::make_shared<Rosen::RSProperty<bool>>(0);
+      AttachProperty(flag_);
+    } else {
+      flag_->Set(!flag_->Get());
     }
+  }
 
 private:
-    std::shared_ptr<Rosen::RSProperty<bool>> flag_;
-    std::function<void(RSCanvas&)> paintTask_;
+  std::shared_ptr<Rosen::RSProperty<bool>> flag_;
+  std::function<void(RSCanvas &)> paintTask_;
 };
 
 } // namespace OHOS::Ace::NG

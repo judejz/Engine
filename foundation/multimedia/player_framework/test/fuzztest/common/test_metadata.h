@@ -17,18 +17,19 @@
 #define TEST_METADATA_H
 
 #include "avmetadatahelper.h"
-#include "window.h"
-#include "surface.h"
 #include "display_type.h"
+#include "surface.h"
+#include "window.h"
 
 namespace OHOS {
 namespace Media {
 class TestMetadata : public NoCopyable {
 public:
-    TestMetadata();
-    ~TestMetadata();
-    int32_t MetaDataSetSource(const std::string &path, std::shared_ptr<AVMetadataHelper> avmetadata);
+  TestMetadata();
+  ~TestMetadata();
+  int32_t MetaDataSetSource(const std::string &path,
+                            std::shared_ptr<AVMetadataHelper> avmetadata);
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif

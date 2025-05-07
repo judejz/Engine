@@ -13,23 +13,22 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "limit_number.h"
 #include "pipeline/rs_render_service.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
 
-
 namespace OHOS::Rosen {
 class RSRenderServiceTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    
-    const std::string defaultCmd_ = "hidumper -s 10";
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+
+  const std::string defaultCmd_ = "hidumper -s 10";
 };
 
 void RSRenderServiceTest::SetUpTestCase() {}
@@ -43,11 +42,10 @@ void RSRenderServiceTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issueI5X0TR
  */
-HWTEST_F(RSRenderServiceTest, TestRenderService001, TestSize.Level1)
-{
-    const std::string rsCmd = defaultCmd_ + " -a nodeNotOnTree";
-    int ret = system(rsCmd.c_str());
-    ASSERT_EQ(ret, 0);
+HWTEST_F(RSRenderServiceTest, TestRenderService001, TestSize.Level1) {
+  const std::string rsCmd = defaultCmd_ + " -a nodeNotOnTree";
+  int ret = system(rsCmd.c_str());
+  ASSERT_EQ(ret, 0);
 }
 
 /**
@@ -56,11 +54,10 @@ HWTEST_F(RSRenderServiceTest, TestRenderService001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5X0TR
  */
-HWTEST_F(RSRenderServiceTest, TestRenderService002, TestSize.Level1)
-{
-    const std::string rsCmd = defaultCmd_ + " -a allSurfacesMem";
-    int ret = system(rsCmd.c_str());
-    ASSERT_EQ(ret, 0);
+HWTEST_F(RSRenderServiceTest, TestRenderService002, TestSize.Level1) {
+  const std::string rsCmd = defaultCmd_ + " -a allSurfacesMem";
+  int ret = system(rsCmd.c_str());
+  ASSERT_EQ(ret, 0);
 }
 
 /**
@@ -69,11 +66,10 @@ HWTEST_F(RSRenderServiceTest, TestRenderService002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5X0TR
  */
-HWTEST_F(RSRenderServiceTest, TestRenderService003, TestSize.Level1)
-{
-    const std::string rsCmd = defaultCmd_ + " -a EventParamList";
-    int ret = system(rsCmd.c_str());
-    ASSERT_EQ(ret, 0);
+HWTEST_F(RSRenderServiceTest, TestRenderService003, TestSize.Level1) {
+  const std::string rsCmd = defaultCmd_ + " -a EventParamList";
+  int ret = system(rsCmd.c_str());
+  ASSERT_EQ(ret, 0);
 }
 
 /**
@@ -82,13 +78,11 @@ HWTEST_F(RSRenderServiceTest, TestRenderService003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5X0TR
  */
-HWTEST_F(RSRenderServiceTest, TestRenderService004, TestSize.Level1)
-{
-    const std::string rsCmd = defaultCmd_ + " -a RSTree";
-    int ret = system(rsCmd.c_str());
-    ASSERT_EQ(ret, 0);
+HWTEST_F(RSRenderServiceTest, TestRenderService004, TestSize.Level1) {
+  const std::string rsCmd = defaultCmd_ + " -a RSTree";
+  int ret = system(rsCmd.c_str());
+  ASSERT_EQ(ret, 0);
 }
-
 
 /**
  * @tc.name: TestRenderService005
@@ -96,20 +90,19 @@ HWTEST_F(RSRenderServiceTest, TestRenderService004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5ZCVU
  */
-HWTEST_F(RSRenderServiceTest, TestRenderService005, TestSize.Level1)
-{
-    const std::string rsCmd1 = defaultCmd_;
-    int ret = system(rsCmd1.c_str());
-    ASSERT_EQ(ret, 0);
-    const std::string rsCmd2 = defaultCmd_ + " -a h";
-    ret = system(rsCmd2.c_str());
-    ASSERT_EQ(ret, 0);
-    const std::string rsCmd3 = defaultCmd_ + " ";
-    ret = system(rsCmd3.c_str());
-    ASSERT_EQ(ret, 0);
-    const std::string rsCmd4 = defaultCmd_ + " -h";
-    ret = system(rsCmd4.c_str());
-    ASSERT_EQ(ret, 0);
+HWTEST_F(RSRenderServiceTest, TestRenderService005, TestSize.Level1) {
+  const std::string rsCmd1 = defaultCmd_;
+  int ret = system(rsCmd1.c_str());
+  ASSERT_EQ(ret, 0);
+  const std::string rsCmd2 = defaultCmd_ + " -a h";
+  ret = system(rsCmd2.c_str());
+  ASSERT_EQ(ret, 0);
+  const std::string rsCmd3 = defaultCmd_ + " ";
+  ret = system(rsCmd3.c_str());
+  ASSERT_EQ(ret, 0);
+  const std::string rsCmd4 = defaultCmd_ + " -h";
+  ret = system(rsCmd4.c_str());
+  ASSERT_EQ(ret, 0);
 }
 
 /**
@@ -118,11 +111,10 @@ HWTEST_F(RSRenderServiceTest, TestRenderService005, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5ZCVU
  */
-HWTEST_F(RSRenderServiceTest, TestRenderService006, TestSize.Level1)
-{
-    const std::string rsCmd = defaultCmd_ + " -a surface";
-    int ret = system(rsCmd.c_str());
-    ASSERT_EQ(ret, 0);
+HWTEST_F(RSRenderServiceTest, TestRenderService006, TestSize.Level1) {
+  const std::string rsCmd = defaultCmd_ + " -a surface";
+  int ret = system(rsCmd.c_str());
+  ASSERT_EQ(ret, 0);
 }
 
 /**
@@ -131,11 +123,10 @@ HWTEST_F(RSRenderServiceTest, TestRenderService006, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5ZCVU
  */
-HWTEST_F(RSRenderServiceTest, TestRenderService007, TestSize.Level1)
-{
-    const std::string rsCmd = defaultCmd_ + " -a screen";
-    int ret = system(rsCmd.c_str());
-    ASSERT_EQ(ret, 0);
+HWTEST_F(RSRenderServiceTest, TestRenderService007, TestSize.Level1) {
+  const std::string rsCmd = defaultCmd_ + " -a screen";
+  int ret = system(rsCmd.c_str());
+  ASSERT_EQ(ret, 0);
 }
 
 /**
@@ -144,11 +135,10 @@ HWTEST_F(RSRenderServiceTest, TestRenderService007, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5ZCVU
  */
-HWTEST_F(RSRenderServiceTest, TestRenderService008, TestSize.Level1)
-{
-    const std::string rsCmd = defaultCmd_ + " -a allInfo";
-    int ret = system(rsCmd.c_str());
-    ASSERT_EQ(ret, 0);
+HWTEST_F(RSRenderServiceTest, TestRenderService008, TestSize.Level1) {
+  const std::string rsCmd = defaultCmd_ + " -a allInfo";
+  int ret = system(rsCmd.c_str());
+  ASSERT_EQ(ret, 0);
 }
 
 /**
@@ -157,11 +147,10 @@ HWTEST_F(RSRenderServiceTest, TestRenderService008, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5ZCVU
  */
-HWTEST_F(RSRenderServiceTest, TestRenderService009, TestSize.Level1)
-{
-    const std::string rsCmd = defaultCmd_ + " -a 'composer fps'";
-    int ret = system(rsCmd.c_str());
-    ASSERT_EQ(ret, 0);
+HWTEST_F(RSRenderServiceTest, TestRenderService009, TestSize.Level1) {
+  const std::string rsCmd = defaultCmd_ + " -a 'composer fps'";
+  int ret = system(rsCmd.c_str());
+  ASSERT_EQ(ret, 0);
 }
 
 /**
@@ -170,15 +159,14 @@ HWTEST_F(RSRenderServiceTest, TestRenderService009, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSRenderServiceTest, TestRenderService010, TestSize.Level1)
-{
-    const std::string rsCmd = defaultCmd_ + " -a 'surfacenode 0'";
-    int ret = system(rsCmd.c_str());
-    ASSERT_EQ(ret, 0);
+HWTEST_F(RSRenderServiceTest, TestRenderService010, TestSize.Level1) {
+  const std::string rsCmd = defaultCmd_ + " -a 'surfacenode 0'";
+  int ret = system(rsCmd.c_str());
+  ASSERT_EQ(ret, 0);
 
-    const std::string rsCmd1 = defaultCmd_ + " -a 'surfacenode'";
-    ret = system(rsCmd1.c_str());
-    ASSERT_EQ(ret, 0);
+  const std::string rsCmd1 = defaultCmd_ + " -a 'surfacenode'";
+  ret = system(rsCmd1.c_str());
+  ASSERT_EQ(ret, 0);
 }
 
 /**
@@ -187,11 +175,10 @@ HWTEST_F(RSRenderServiceTest, TestRenderService010, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSRenderServiceTest, TestRenderService011, TestSize.Level1)
-{
-    const std::string rsCmd = defaultCmd_ + " -a 'DisplayNode fps'";
-    int ret = system(rsCmd.c_str());
-    ASSERT_EQ(ret, 0);
+HWTEST_F(RSRenderServiceTest, TestRenderService011, TestSize.Level1) {
+  const std::string rsCmd = defaultCmd_ + " -a 'DisplayNode fps'";
+  int ret = system(rsCmd.c_str());
+  ASSERT_EQ(ret, 0);
 }
 
 /**
@@ -200,11 +187,10 @@ HWTEST_F(RSRenderServiceTest, TestRenderService011, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSRenderServiceTest, TestRenderService012, TestSize.Level1)
-{
-    const std::string rsCmd = defaultCmd_ + " -a 'DisplayNode fpsClear'";
-    int ret = system(rsCmd.c_str());
-    ASSERT_EQ(ret, 0);
+HWTEST_F(RSRenderServiceTest, TestRenderService012, TestSize.Level1) {
+  const std::string rsCmd = defaultCmd_ + " -a 'DisplayNode fpsClear'";
+  int ret = system(rsCmd.c_str());
+  ASSERT_EQ(ret, 0);
 }
 
 /**
@@ -213,11 +199,10 @@ HWTEST_F(RSRenderServiceTest, TestRenderService012, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSRenderServiceTest, TestRenderService013, TestSize.Level1)
-{
-    const std::string rsCmd = defaultCmd_ + " -a 'dumpMem'";
-    int ret = system(rsCmd.c_str());
-    ASSERT_EQ(ret, 0);
+HWTEST_F(RSRenderServiceTest, TestRenderService013, TestSize.Level1) {
+  const std::string rsCmd = defaultCmd_ + " -a 'dumpMem'";
+  int ret = system(rsCmd.c_str());
+  ASSERT_EQ(ret, 0);
 }
 
 /**
@@ -226,19 +211,18 @@ HWTEST_F(RSRenderServiceTest, TestRenderService013, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI78T3Z
  */
-HWTEST_F(RSRenderServiceTest, TestRenderService014, TestSize.Level1)
-{
-    std::string rsCmd = defaultCmd_ + " -a 'trimMem cpu'";
-    int ret = system(rsCmd.c_str());
-    ASSERT_EQ(ret, 0);
-    rsCmd = defaultCmd_ + " -a 'trimMem gpu'";
-    ret = system(rsCmd.c_str());
-    ASSERT_EQ(ret, 0);
-    rsCmd = defaultCmd_ + " -a 'trimMem shader'";
-    ret = system(rsCmd.c_str());
-    ASSERT_EQ(ret, 0);
-    rsCmd = defaultCmd_ + " -a 'trimMem uihidden'";
-    ret = system(rsCmd.c_str());
-    ASSERT_EQ(ret, 0);
+HWTEST_F(RSRenderServiceTest, TestRenderService014, TestSize.Level1) {
+  std::string rsCmd = defaultCmd_ + " -a 'trimMem cpu'";
+  int ret = system(rsCmd.c_str());
+  ASSERT_EQ(ret, 0);
+  rsCmd = defaultCmd_ + " -a 'trimMem gpu'";
+  ret = system(rsCmd.c_str());
+  ASSERT_EQ(ret, 0);
+  rsCmd = defaultCmd_ + " -a 'trimMem shader'";
+  ret = system(rsCmd.c_str());
+  ASSERT_EQ(ret, 0);
+  rsCmd = defaultCmd_ + " -a 'trimMem uihidden'";
+  ret = system(rsCmd.c_str());
+  ASSERT_EQ(ret, 0);
 }
 } // namespace OHOS::Rosen

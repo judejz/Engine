@@ -24,12 +24,12 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetPolicyListener : public EventFwk::CommonEventSubscriber {
 public:
-    explicit NetPolicyListener(const EventFwk::CommonEventSubscribeInfo &sp,
-                               std::shared_ptr<NetPolicyService> NetPolicy);
-    void OnReceiveEvent(const EventFwk::CommonEventData &data) override;
+  explicit NetPolicyListener(const EventFwk::CommonEventSubscribeInfo &sp,
+                             std::shared_ptr<NetPolicyService> NetPolicy);
+  void OnReceiveEvent(const EventFwk::CommonEventData &data) override;
 
 private:
-    std::shared_ptr<NetPolicyService> netPolicyService_ = nullptr;
+  std::shared_ptr<NetPolicyService> netPolicyService_ = nullptr;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

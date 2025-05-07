@@ -21,105 +21,106 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMTabContent::DOMTabContent(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
-{
-    std::list<RefPtr<Component>> tabContents;
-    RefPtr<TabController> controller;
-    tabContentChild_ = AceType::MakeRefPtr<TabContentComponent>(tabContents, controller);
+DOMTabContent::DOMTabContent(NodeId nodeId, const std::string &nodeName)
+    : DOMNode(nodeId, nodeName) {
+  std::list<RefPtr<Component>> tabContents;
+  RefPtr<TabController> controller;
+  tabContentChild_ =
+      AceType::MakeRefPtr<TabContentComponent>(tabContents, controller);
 }
 
-bool DOMTabContent::SetSpecializedAttr(const std::pair<std::string, std::string>& attr)
-{
-    if (attr.first == DOM_TAB_CONTENT_SCROLLABLE) {
-        scrollable_ = StringToBool(attr.second);
-        tabContentChild_->SetScrollable(scrollable_);
-        return true;
-    }
-    return false;
+bool DOMTabContent::SetSpecializedAttr(
+    const std::pair<std::string, std::string> &attr) {
+  if (attr.first == DOM_TAB_CONTENT_SCROLLABLE) {
+    scrollable_ = StringToBool(attr.second);
+    tabContentChild_->SetScrollable(scrollable_);
+    return true;
+  }
+  return false;
 }
 
-void DOMTabContent::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
-{
-    if (!child) {
-        return;
-    }
-    if (tabContentChild_) {
-        tabContentChild_->InsertChild(slot, child->GetRootComponent());
-    }
+void DOMTabContent::OnChildNodeAdded(const RefPtr<DOMNode> &child,
+                                     int32_t slot) {
+  if (!child) {
+    return;
+  }
+  if (tabContentChild_) {
+    tabContentChild_->InsertChild(slot, child->GetRootComponent());
+  }
 }
 
-void DOMTabContent::PrepareChangeListener(const RefPtr<DOMTabs>& parentNode)
-{
-    auto weak = AceType::WeakClaim(this);
-    WeakPtr<DOMTabs> weakParent = parentNode;
-    auto changeCallback = [weak, weakParent](uint32_t currentIndex) {
-        auto domNode = weak.Upgrade();
-        if (!domNode) {
-            return;
+void DOMTabContent::PrepareChangeListener(const RefPtr<DOMTabs> &parentNode) {
+  auto weak = AceType::WeakClaim(this);
+  WeakPtr<DOMTabs> weakParent = parentNode;
+  auto changeCallback = [weak, weakParent](uint32_t currentIndex) {
+    auto domNode = weak.Upgrade();
+    if (!domNode) {
+      return;
+    }
+
+    auto parentRef = weakParent.Upgrade();
+    if (!parentRef) {
+      return;
+    }
+    for (const auto &node : parentRef->GetChildList()) {
+      if (node->GetTag() == DOM_NODE_TAG_TAB_BAR) {
+        const auto &tabBarNode = AceType::DynamicCast<DOMTabBar>(node);
+        if (tabBarNode) {
+          tabBarNode->UpdateIndex(currentIndex);
+          break;
         }
-
-        auto parentRef = weakParent.Upgrade();
-        if (!parentRef) {
-            return;
-        }
-        for (const auto& node : parentRef->GetChildList()) {
-            if (node->GetTag() == DOM_NODE_TAG_TAB_BAR) {
-                const auto& tabBarNode = AceType::DynamicCast<DOMTabBar>(node);
-                if (tabBarNode) {
-                    tabBarNode->UpdateIndex(currentIndex);
-                    break;
-                }
-            }
-        }
-    };
-    auto changeMarker = BackEndEventManager<void(uint32_t)>::GetInstance().GetAvailableMarker();
-    BackEndEventManager<void(uint32_t)>::GetInstance().BindBackendEvent(changeMarker, changeCallback);
-    tabContentChild_->SetDomChangeEventId(changeMarker);
+      }
+    }
+  };
+  auto changeMarker =
+      BackEndEventManager<void(uint32_t)>::GetInstance().GetAvailableMarker();
+  BackEndEventManager<void(uint32_t)>::GetInstance().BindBackendEvent(
+      changeMarker, changeCallback);
+  tabContentChild_->SetDomChangeEventId(changeMarker);
 }
 
-void DOMTabContent::OnMounted(const RefPtr<DOMNode>& parentNode)
-{
-    if (!parentNode) {
-        return;
+void DOMTabContent::OnMounted(const RefPtr<DOMNode> &parentNode) {
+  if (!parentNode) {
+    return;
+  }
+  if (parentNode->GetTag() == DOM_NODE_TAG_TABS) {
+    const auto &parentNodeTmp = AceType::DynamicCast<DOMTabs>(parentNode);
+    if (!parentNodeTmp) {
+      return;
     }
-    if (parentNode->GetTag() == DOM_NODE_TAG_TABS) {
-        const auto& parentNodeTmp = AceType::DynamicCast<DOMTabs>(parentNode);
-        if (!parentNodeTmp) {
-            return;
-        }
-        index_ = parentNodeTmp->GetTabIndex();
-        controllerId_ = parentNodeTmp->GetTabControllerId();
-        const auto& controller = parentNodeTmp->GetTabController();
-        controller->SetIndexWithoutChangeContent(static_cast<int32_t>(index_));
-        tabContentChild_->SetController(controller);
+    index_ = parentNodeTmp->GetTabIndex();
+    controllerId_ = parentNodeTmp->GetTabControllerId();
+    const auto &controller = parentNodeTmp->GetTabController();
+    controller->SetIndexWithoutChangeContent(static_cast<int32_t>(index_));
+    tabContentChild_->SetController(controller);
 
-        vertical_ = parentNodeTmp->IsVertical();
-        tabContentChild_->SetVertical(vertical_);
+    vertical_ = parentNodeTmp->IsVertical();
+    tabContentChild_->SetVertical(vertical_);
 
-        changeEventId_ = EventMarker(
-            parentNodeTmp->GetTabEventId(), parentNodeTmp->GetTabEventType(), parentNodeTmp->GetTabPageId());
-        if (parentNodeTmp->GetTabEventType() == DOM_CHANGE) {
-            tabContentChild_->SetChangeEventId(changeEventId_);
-        }
-        PrepareChangeListener(parentNodeTmp);
+    changeEventId_ = EventMarker(parentNodeTmp->GetTabEventId(),
+                                 parentNodeTmp->GetTabEventType(),
+                                 parentNodeTmp->GetTabPageId());
+    if (parentNodeTmp->GetTabEventType() == DOM_CHANGE) {
+      tabContentChild_->SetChangeEventId(changeEventId_);
     }
+    PrepareChangeListener(parentNodeTmp);
+  }
 }
 
-void DOMTabContent::OnChildNodeRemoved(const RefPtr<DOMNode>& child)
-{
-    if (!child) {
-        return;
-    }
-    if (tabContentChild_) {
-        tabContentChild_->RemoveChild(child->GetRootComponent());
-    }
+void DOMTabContent::OnChildNodeRemoved(const RefPtr<DOMNode> &child) {
+  if (!child) {
+    return;
+  }
+  if (tabContentChild_) {
+    tabContentChild_->RemoveChild(child->GetRootComponent());
+  }
 }
 
-void DOMTabContent::PrepareSpecializedComponent()
-{
-    if (tabContentChild_) {
-        tabContentChild_->SetTextDirection(IsRightToLeft() ? TextDirection::RTL : TextDirection::LTR);
-    }
+void DOMTabContent::PrepareSpecializedComponent() {
+  if (tabContentChild_) {
+    tabContentChild_->SetTextDirection(IsRightToLeft() ? TextDirection::RTL
+                                                       : TextDirection::LTR);
+  }
 }
 
 } // namespace OHOS::Ace::Framework

@@ -21,25 +21,25 @@
 #include "core/components_ng/pattern/gauge/gauge_pattern.h"
 
 namespace OHOS::Ace::NG {
-AccessibilityValue GaugeAccessibilityProperty::GetAccessibilityValue() const
-{
-    AccessibilityValue accessibilityValue;
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, accessibilityValue);
-    auto gaugePaintProperty = frameNode->GetPaintProperty<NG::GaugePaintProperty>();
-    CHECK_NULL_RETURN(gaugePaintProperty, accessibilityValue);
-    accessibilityValue.min = gaugePaintProperty->GetMin().value_or(0);
-    accessibilityValue.max = gaugePaintProperty->GetMax().value_or(0);
-    accessibilityValue.current = gaugePaintProperty->GetValue().value_or(0);
-    return accessibilityValue;
+AccessibilityValue GaugeAccessibilityProperty::GetAccessibilityValue() const {
+  AccessibilityValue accessibilityValue;
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, accessibilityValue);
+  auto gaugePaintProperty =
+      frameNode->GetPaintProperty<NG::GaugePaintProperty>();
+  CHECK_NULL_RETURN(gaugePaintProperty, accessibilityValue);
+  accessibilityValue.min = gaugePaintProperty->GetMin().value_or(0);
+  accessibilityValue.max = gaugePaintProperty->GetMax().value_or(0);
+  accessibilityValue.current = gaugePaintProperty->GetValue().value_or(0);
+  return accessibilityValue;
 }
 
-std::string GaugeAccessibilityProperty::GetText() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, "");
-    auto gaugePaintProperty = frameNode->GetPaintProperty<NG::GaugePaintProperty>();
-    CHECK_NULL_RETURN(gaugePaintProperty, "");
-    return std::to_string(gaugePaintProperty->GetValue().value_or(0));
+std::string GaugeAccessibilityProperty::GetText() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, "");
+  auto gaugePaintProperty =
+      frameNode->GetPaintProperty<NG::GaugePaintProperty>();
+  CHECK_NULL_RETURN(gaugePaintProperty, "");
+  return std::to_string(gaugePaintProperty->GetValue().value_or(0));
 }
 } // namespace OHOS::Ace::NG

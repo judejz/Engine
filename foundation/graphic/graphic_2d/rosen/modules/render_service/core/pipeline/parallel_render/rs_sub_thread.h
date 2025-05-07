@@ -16,70 +16,71 @@
 #ifndef RENDER_SERVICE_CORE_PIPELINE_PARALLEL_RENDER_RS_SUB_THREAD_H
 #define RENDER_SERVICE_CORE_PIPELINE_PARALLEL_RENDER_RS_SUB_THREAD_H
 
-#include <cstdint>
 #include "EGL/egl.h"
 #include "EGL/eglext.h"
 #include "include/core/SkSurface.h"
 #include "include/gpu/GrDirectContext.h"
+#include <cstdint>
 #ifdef RS_ENABLE_VK
 #include "include/gpu/vk/GrVkBackendContext.h"
 #endif
+#include "event_handler.h"
 #include "pipeline/parallel_render/rs_render_task.h"
 #include "render_context/render_context.h"
-#include "event_handler.h"
 
 namespace OHOS::Rosen {
 class RSSubThread {
 public:
-    RSSubThread(RenderContext* context, uint32_t threadIndex) : threadIndex_(threadIndex), renderContext_(context) {}
-    ~RSSubThread();
+  RSSubThread(RenderContext *context, uint32_t threadIndex)
+      : threadIndex_(threadIndex), renderContext_(context) {}
+  ~RSSubThread();
 
-    pid_t Start();
-    void PostTask(const std::function<void()>& task, const std::string& name = std::string());
-    void PostSyncTask(const std::function<void()>& task);
-    void RemoveTask(const std::string& name);
-    void RenderCache(const std::shared_ptr<RSSuperRenderTask>& threadTask);
-    void DrawableCache(std::shared_ptr<DrawableV2::RSSurfaceRenderNodeDrawable> nodeDrawable);
-    void ReleaseSurface();
-    void ReleaseCacheSurfaceOnly(std::shared_ptr<DrawableV2::RSSurfaceRenderNodeDrawable> nodeDrawable);
-    void AddToReleaseQueue(std::shared_ptr<Drawing::Surface>&& surface);
-    void ResetGrContext();
-    void ThreadSafetyReleaseTexture();
-    void DumpMem(DfxString& log);
-    MemoryGraphic CountSubMem(int pid);
-    float GetAppGpuMemoryInMB();
-    unsigned int GetDoingCacheProcessNum()
-    {
-        return doingCacheProcessNum_.load();
-    }
-    inline void DoingCacheProcessNumInc()
-    {
-        doingCacheProcessNum_++;
-    }
-    void DrawableCacheWithSkImage(std::shared_ptr<DrawableV2::RSSurfaceRenderNodeDrawable> nodeDrawable);
-    void DrawableCacheWithDma(std::shared_ptr<DrawableV2::RSSurfaceRenderNodeDrawable> nodeDrawable);
-    std::shared_ptr<Drawing::GPUContext> GetGrContext() const
-    {
-        return grContext_;
-    }
+  pid_t Start();
+  void PostTask(const std::function<void()> &task,
+                const std::string &name = std::string());
+  void PostSyncTask(const std::function<void()> &task);
+  void RemoveTask(const std::string &name);
+  void RenderCache(const std::shared_ptr<RSSuperRenderTask> &threadTask);
+  void DrawableCache(
+      std::shared_ptr<DrawableV2::RSSurfaceRenderNodeDrawable> nodeDrawable);
+  void ReleaseSurface();
+  void ReleaseCacheSurfaceOnly(
+      std::shared_ptr<DrawableV2::RSSurfaceRenderNodeDrawable> nodeDrawable);
+  void AddToReleaseQueue(std::shared_ptr<Drawing::Surface> &&surface);
+  void ResetGrContext();
+  void ThreadSafetyReleaseTexture();
+  void DumpMem(DfxString &log);
+  MemoryGraphic CountSubMem(int pid);
+  float GetAppGpuMemoryInMB();
+  unsigned int GetDoingCacheProcessNum() {
+    return doingCacheProcessNum_.load();
+  }
+  inline void DoingCacheProcessNumInc() { doingCacheProcessNum_++; }
+  void DrawableCacheWithSkImage(
+      std::shared_ptr<DrawableV2::RSSurfaceRenderNodeDrawable> nodeDrawable);
+  void DrawableCacheWithDma(
+      std::shared_ptr<DrawableV2::RSSurfaceRenderNodeDrawable> nodeDrawable);
+  std::shared_ptr<Drawing::GPUContext> GetGrContext() const {
+    return grContext_;
+  }
 
 private:
-    void CreateShareEglContext();
-    void DestroyShareEglContext();
-    std::shared_ptr<Drawing::GPUContext> CreateShareGrContext();
-    void SetHighContrastIfEnabled(RSPaintFilterCanvas& canvas);
+  void CreateShareEglContext();
+  void DestroyShareEglContext();
+  std::shared_ptr<Drawing::GPUContext> CreateShareGrContext();
+  void SetHighContrastIfEnabled(RSPaintFilterCanvas &canvas);
 
-    std::shared_ptr<AppExecFwk::EventRunner> runner_ = nullptr;
-    std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
-    uint32_t threadIndex_ = UNI_RENDER_THREAD_INDEX;
-    RenderContext *renderContext_ = nullptr;
+  std::shared_ptr<AppExecFwk::EventRunner> runner_ = nullptr;
+  std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
+  uint32_t threadIndex_ = UNI_RENDER_THREAD_INDEX;
+  RenderContext *renderContext_ = nullptr;
 #ifdef RS_ENABLE_GL
-    EGLContext eglShareContext_ = EGL_NO_CONTEXT;
+  EGLContext eglShareContext_ = EGL_NO_CONTEXT;
 #endif
-    std::shared_ptr<Drawing::GPUContext> grContext_ = nullptr;
-    std::mutex mutex_;
-    std::queue<std::shared_ptr<Drawing::Surface>> tmpSurfaces_;
-    std::atomic<unsigned int> doingCacheProcessNum_ = 0;
+  std::shared_ptr<Drawing::GPUContext> grContext_ = nullptr;
+  std::mutex mutex_;
+  std::queue<std::shared_ptr<Drawing::Surface>> tmpSurfaces_;
+  std::atomic<unsigned int> doingCacheProcessNum_ = 0;
 };
-}
+} // namespace OHOS::Rosen
 #endif // RENDER_SERVICE_CORE_PIPELINE_PARALLEL_RENDER_RS_SUB_THREAD_H

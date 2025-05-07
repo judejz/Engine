@@ -26,59 +26,59 @@ namespace {
 constexpr double MAX_OPACITY = 255.0;
 const std::string DISPLAY_COMPOSED_NAME = "SwiperDisplayChild";
 
-std::string GetDisplayComposedId(const RefPtr<DOMNode>& child)
-{
-    return "display" + std::to_string(child->GetNodeId());
+std::string GetDisplayComposedId(const RefPtr<DOMNode> &child) {
+  return "display" + std::to_string(child->GetNodeId());
 }
 
 } // namespace
 
-DOMSwiper::DOMSwiper(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
-{
-    swiperChild_ = AceType::MakeRefPtr<SwiperComponent>(std::list<RefPtr<Component>>());
+DOMSwiper::DOMSwiper(NodeId nodeId, const std::string &nodeName)
+    : DOMNode(nodeId, nodeName) {
+  swiperChild_ =
+      AceType::MakeRefPtr<SwiperComponent>(std::list<RefPtr<Component>>());
 }
 
-void DOMSwiper::InitializeStyle()
-{
-    if (declaration_) {
-        declaration_->InitializeStyle();
+void DOMSwiper::InitializeStyle() {
+  if (declaration_) {
+    declaration_->InitializeStyle();
+  }
+}
+
+void DOMSwiper::OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) {
+  ACE_DCHECK(child);
+  auto display =
+      AceType::MakeRefPtr<DisplayComponent>(child->GetRootComponent());
+  display->SetOpacity(MAX_OPACITY);
+  swiperChild_->InsertChild(
+      slot, AceType::MakeRefPtr<ComposedComponent>(
+                GetDisplayComposedId(child), DISPLAY_COMPOSED_NAME, display));
+}
+
+void DOMSwiper::OnChildNodeRemoved(const RefPtr<DOMNode> &child) {
+  ACE_DCHECK(child);
+  swiperChild_->RemoveChildByComposedId(GetDisplayComposedId(child));
+}
+
+void DOMSwiper::PrepareSpecializedComponent() {
+  swiperChild_->SetShow(GetDisplay() == DisplayType::NO_SETTING ||
+                        GetDisplay() == DisplayType::FLEX);
+  swiperChild_->SetDeclaration(
+      AceType::DynamicCast<SwiperDeclaration>(declaration_));
+  swiperChild_->SetTextDirection(IsRightToLeft() ? TextDirection::RTL
+                                                 : TextDirection::LTR);
+  for (const auto &item : swiperChild_->GetChildren()) {
+    auto composedDisplay = AceType::DynamicCast<ComposedComponent>(item);
+    if (composedDisplay) {
+      composedDisplay->MarkNeedUpdate();
     }
+  }
 }
 
-void DOMSwiper::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
-{
-    ACE_DCHECK(child);
-    auto display = AceType::MakeRefPtr<DisplayComponent>(child->GetRootComponent());
-    display->SetOpacity(MAX_OPACITY);
-    swiperChild_->InsertChild(
-        slot, AceType::MakeRefPtr<ComposedComponent>(GetDisplayComposedId(child), DISPLAY_COMPOSED_NAME, display));
-}
-
-void DOMSwiper::OnChildNodeRemoved(const RefPtr<DOMNode>& child)
-{
-    ACE_DCHECK(child);
-    swiperChild_->RemoveChildByComposedId(GetDisplayComposedId(child));
-}
-
-void DOMSwiper::PrepareSpecializedComponent()
-{
-    swiperChild_->SetShow(GetDisplay() == DisplayType::NO_SETTING || GetDisplay() == DisplayType::FLEX);
-    swiperChild_->SetDeclaration(AceType::DynamicCast<SwiperDeclaration>(declaration_));
-    swiperChild_->SetTextDirection(IsRightToLeft() ? TextDirection::RTL : TextDirection::LTR);
-    for (const auto& item : swiperChild_->GetChildren()) {
-        auto composedDisplay = AceType::DynamicCast<ComposedComponent>(item);
-        if (composedDisplay) {
-            composedDisplay->MarkNeedUpdate();
-        }
-    }
-}
-
-void DOMSwiper::AdjustSpecialParamInLiteMode()
-{
-    auto declaration = AceType::DynamicCast<SwiperDeclaration>(declaration_);
-    if (declaration) {
-        declaration->SetShowIndicator(false);
-    }
+void DOMSwiper::AdjustSpecialParamInLiteMode() {
+  auto declaration = AceType::DynamicCast<SwiperDeclaration>(declaration_);
+  if (declaration) {
+    declaration->SetShowIndicator(false);
+  }
 }
 
 } // namespace OHOS::Ace::Framework

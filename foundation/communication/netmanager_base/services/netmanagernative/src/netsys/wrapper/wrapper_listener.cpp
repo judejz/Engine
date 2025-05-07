@@ -20,10 +20,10 @@
 #include <fcntl.h>
 #include <memory>
 #include <poll.h>
+#include <pthread.h>
 #include <sys/socket.h>
 #include <unistd.h>
 #include <vector>
-#include <pthread.h>
 
 #include "ffrt.h"
 #include "ffrt_inner.h"
@@ -35,93 +35,89 @@ namespace {
 constexpr int32_t PRET_SIZE = 2;
 } // namespace
 
-WrapperListener::WrapperListener(int32_t socket, std::function<void(int32_t)> recvFunc)
-{
-    socket_ = socket;
-    startReceiveFunc_ = recvFunc;
+WrapperListener::WrapperListener(int32_t socket,
+                                 std::function<void(int32_t)> recvFunc) {
+  socket_ = socket;
+  startReceiveFunc_ = recvFunc;
 }
 
-WrapperListener::~WrapperListener()
-{
-    Stop();
+WrapperListener::~WrapperListener() { Stop(); }
+
+int32_t WrapperListener::Start() {
+  if (socket_ < 0) {
+    NETNATIVE_LOGE("listener socket_ < 0 %{public}d", socket_);
+    return NetlinkResult::ERROR;
+  }
+
+  int pipeRet = pipe2(pipe_, O_CLOEXEC);
+  if (pipeRet != 0) {
+    NETNATIVE_LOGE("pipeRes = %{public}d, pipe create failed errno = "
+                   "%{public}d, %{public}s",
+                   pipeRet, errno, strerror(errno));
+    return NetlinkResult::ERROR;
+  }
+  ffrt::submit([this]() { WrapperListener::ListenThread(this); }, {}, {},
+               ffrt::task_attr().name("WrapListen"));
+  return NetlinkResult::OK;
 }
 
-int32_t WrapperListener::Start()
-{
-    if (socket_ < 0) {
-        NETNATIVE_LOGE("listener socket_ < 0 %{public}d", socket_);
-        return NetlinkResult::ERROR;
-    }
+int32_t WrapperListener::Stop() {
+  NETNATIVE_LOGI("WrapperListener: Stop");
+  char pipe = PIPE_SHUTDOWN;
+  if (TEMP_FAILURE_RETRY(write(pipe_[1], &pipe, sizeof(pipe))) != 1) {
+    NETNATIVE_LOGE("write pipe failed errno = %{public}d, %{public}s", errno,
+                   strerror(errno));
+    return NetlinkResult::ERROR;
+  }
 
-    int pipeRet = pipe2(pipe_, O_CLOEXEC);
-    if (pipeRet != 0) {
-        NETNATIVE_LOGE("pipeRes = %{public}d, pipe create failed errno = %{public}d, %{public}s", pipeRet, errno,
-                       strerror(errno));
-        return NetlinkResult::ERROR;
+  for (auto &pi : pipe_) {
+    if (pi > 0) {
+      close(pi);
     }
-    ffrt::submit([this]() { WrapperListener::ListenThread(this); }, {}, {}, ffrt::task_attr().name("WrapListen"));
-    return NetlinkResult::OK;
+  }
+
+  if (socket_ > -1) {
+    close(socket_);
+  }
+
+  return NetlinkResult::OK;
 }
 
-int32_t WrapperListener::Stop()
-{
-    NETNATIVE_LOGI("WrapperListener: Stop");
-    char pipe = PIPE_SHUTDOWN;
-    if (TEMP_FAILURE_RETRY(write(pipe_[1], &pipe, sizeof(pipe))) != 1) {
-        NETNATIVE_LOGE("write pipe failed errno = %{public}d, %{public}s", errno, strerror(errno));
-        return NetlinkResult::ERROR;
-    }
-
-    for (auto &pi : pipe_) {
-        if (pi > 0) {
-            close(pi);
-        }
-    }
-
-    if (socket_ > -1) {
-        close(socket_);
-    }
-
-    return NetlinkResult::OK;
+void WrapperListener::ListenThread(WrapperListener *listener) {
+  listener->Listen();
 }
 
-void WrapperListener::ListenThread(WrapperListener *listener)
-{
-    listener->Listen();
-}
-
-void WrapperListener::Listen()
-{
-    if (startReceiveFunc_ == nullptr) {
-        NETNATIVE_LOGE("startReceiveFunc_ is nullptr start listen failed");
-        return;
+void WrapperListener::Listen() {
+  if (startReceiveFunc_ == nullptr) {
+    NETNATIVE_LOGE("startReceiveFunc_ is nullptr start listen failed");
+    return;
+  }
+  while (true) {
+    std::vector<pollfd> pollFds;
+    std::lock_guard<ffrt::mutex> lock(clientsLock_);
+    pollFds.reserve(PRET_SIZE + 1);
+    pollfd polfd;
+    polfd.fd = pipe_[0];
+    polfd.events = POLLIN;
+    pollFds.emplace_back(polfd);
+    polfd.fd = socket_;
+    polfd.events = POLLIN;
+    pollFds.emplace_back(polfd);
+    ffrt::sync_io(socket_);
+    int32_t ret = TEMP_FAILURE_RETRY(poll(pollFds.data(), pollFds.size(), -1));
+    if (ret < 0) {
+      ffrt::this_task::sleep_for(std::chrono::seconds(1));
     }
-    while (true) {
-        std::vector<pollfd> pollFds;
-        std::lock_guard<ffrt::mutex> lock(clientsLock_);
-        pollFds.reserve(PRET_SIZE + 1);
-        pollfd polfd;
-        polfd.fd = pipe_[0];
-        polfd.events = POLLIN;
-        pollFds.emplace_back(polfd);
-        polfd.fd = socket_;
-        polfd.events = POLLIN;
-        pollFds.emplace_back(polfd);
-        ffrt::sync_io(socket_);
-        int32_t ret = TEMP_FAILURE_RETRY(poll(pollFds.data(), pollFds.size(), -1));
-        if (ret < 0) {
-            ffrt::this_task::sleep_for(std::chrono::seconds(1));
-        }
 
-        if (pollFds[0].revents & (POLLIN | POLLERR)) {
-            char ctlp = PIPE_SHUTDOWN;
-            TEMP_FAILURE_RETRY(read(pipe_[0], &ctlp, sizeof(ctlp)));
-            if (ctlp == PIPE_SHUTDOWN) {
-                break;
-            }
-            continue;
-        }
-        startReceiveFunc_(socket_);
+    if (pollFds[0].revents & (POLLIN | POLLERR)) {
+      char ctlp = PIPE_SHUTDOWN;
+      TEMP_FAILURE_RETRY(read(pipe_[0], &ctlp, sizeof(ctlp)));
+      if (ctlp == PIPE_SHUTDOWN) {
+        break;
+      }
+      continue;
     }
+    startReceiveFunc_(socket_);
+  }
 }
 } // namespace OHOS::nmd

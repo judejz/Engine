@@ -16,36 +16,30 @@
 #include "core/common/frontend.h"
 
 namespace OHOS::Ace {
-Frontend::~Frontend()
-{
+Frontend::~Frontend() {
+  std::lock_guard lock(destructMutex_);
+  LOG_DESTROY();
+}
+
+bool Frontend::MaybeRelease() {
+  CHECK_NULL_RETURN(taskExecutor_, true);
+  if (taskExecutor_->WillRunOnCurrentThread(TaskExecutor::TaskType::JS)) {
+    LOGI("Destroy Frontend on JS thread.");
+    return true;
+  } else {
     std::lock_guard lock(destructMutex_);
-    LOG_DESTROY();
+    LOGI("Post Destroy Frontend Task to JS thread.");
+    return !taskExecutor_->PostTask([this] { delete this; },
+                                    TaskExecutor::TaskType::JS,
+                                    "ArkUIFrontendRelease");
+  }
 }
 
-bool Frontend::MaybeRelease()
-{
-    CHECK_NULL_RETURN(taskExecutor_, true);
-    if (taskExecutor_->WillRunOnCurrentThread(TaskExecutor::TaskType::JS)) {
-        LOGI("Destroy Frontend on JS thread.");
-        return true;
-    } else {
-        std::lock_guard lock(destructMutex_);
-        LOGI("Post Destroy Frontend Task to JS thread.");
-        return !taskExecutor_->PostTask([this] { delete this; }, TaskExecutor::TaskType::JS, "ArkUIFrontendRelease");
-    }
-}
-
-std::string Frontend::stateToString(int state)
-{
-    static const char* stateMap[7] = {
-        "ON_CREATE",
-        "ON_DESTROY",
-        "ON_SHOW",
-        "ON_HIDE",
-        "ON_ACTIVE",
-        "ON_INACTIVE",
-        "UNDEFINE",
-    };
-    return stateMap[state];
+std::string Frontend::stateToString(int state) {
+  static const char *stateMap[7] = {
+      "ON_CREATE", "ON_DESTROY",  "ON_SHOW",  "ON_HIDE",
+      "ON_ACTIVE", "ON_INACTIVE", "UNDEFINE",
+  };
+  return stateMap[state];
 }
 } // namespace OHOS::Ace

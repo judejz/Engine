@@ -16,8 +16,5 @@
 #include "base/utils/system_properties.h"
 
 namespace OHOS::Ace {
-float SystemProperties::GetFontScale()
-{
-    return 1.0f;
-}
+float SystemProperties::GetFontScale() { return 1.0f; }
 } // namespace OHOS::Ace

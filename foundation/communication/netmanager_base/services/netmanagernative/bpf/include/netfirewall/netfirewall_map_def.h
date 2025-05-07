@@ -53,7 +53,9 @@
 #define STR(x) #x
 #define MAP_NAME(x) STR(x)
 #define MAP_PATH(name) MAPS_DIR() MAP_NAME(name)
-#define GET_MAP_PATH(ingress, name) ((ingress) ? MAPS_DIR() "in_" #name "_map" : MAPS_DIR() "out_" #name "_map")
-#define GET_MAP(ingress, name) ((ingress) ? &in_##name##_map : &out_##name##_map)
+#define GET_MAP_PATH(ingress, name)                                            \
+  ((ingress) ? MAPS_DIR() "in_" #name "_map" : MAPS_DIR() "out_" #name "_map")
+#define GET_MAP(ingress, name)                                                 \
+  ((ingress) ? &in_##name##_map : &out_##name##_map)
 
 #endif // NET_FIREWALL_MAP_DEF_H

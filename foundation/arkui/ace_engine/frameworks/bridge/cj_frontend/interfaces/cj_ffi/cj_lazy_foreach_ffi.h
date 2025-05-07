@@ -21,7 +21,9 @@
 #include "base/memory/referenced.h"
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkLazyForEachCreate(int64_t viewID, int64_t parentViewID, int64_t lazyForEachFuncsID);
+CJ_EXPORT void FfiOHOSAceFrameworkLazyForEachCreate(int64_t viewID,
+                                                    int64_t parentViewID,
+                                                    int64_t lazyForEachFuncsID);
 CJ_EXPORT void FfiOHOSAceFrameworkLazyForEachPop();
 }
 

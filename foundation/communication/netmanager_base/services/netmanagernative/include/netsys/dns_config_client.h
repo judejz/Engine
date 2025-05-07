@@ -41,65 +41,66 @@ extern "C" {
 #define MAX_RESULTS 32
 #define MAX_CANON_NAME 256
 #define MAX_HOST_NAME_LEN 256
-#define MAX_KEY_LENGTH (MAX_HOST_NAME_LEN + 1 + MAX_SERVER_LENGTH + 1 + sizeof(uint32_t) * 4 + 3 + 1)
+#define MAX_KEY_LENGTH                                                         \
+  (MAX_HOST_NAME_LEN + 1 + MAX_SERVER_LENGTH + 1 + sizeof(uint32_t) * 4 + 3 + 1)
 #define DEFAULT_TIMEOUT 5000
 #define DEFAULT_RETRY 2
 #define DEFAULT_SERVER_LENTH 16
 #define DEFAULT_SERVER_NAME 114
 
 enum CommandType {
-    GET_CONFIG = 1,
-    GET_CACHE = 2,
-    SET_CACHE = 3,
-    JUDGE_IPV6 = 4,
-    POST_DNS_RESULT = 5,
-    GET_DEFAULT_NETWORK = 6,
-    BIND_SOCKET = 7
+  GET_CONFIG = 1,
+  GET_CACHE = 2,
+  SET_CACHE = 3,
+  JUDGE_IPV6 = 4,
+  POST_DNS_RESULT = 5,
+  GET_DEFAULT_NETWORK = 6,
+  BIND_SOCKET = 7
 };
 
 struct RequestInfo {
-    uint32_t uid;
-    uint32_t command;
-    uint32_t netId;
+  uint32_t uid;
+  uint32_t command;
+  uint32_t netId;
 };
 
 struct ResolvConfig {
-    int32_t error;
-    int32_t timeoutMs;
-    uint32_t retryCount;
-    char nameservers[MAX_SERVER_NUM][MAX_SERVER_LENGTH + 1];
+  int32_t error;
+  int32_t timeoutMs;
+  uint32_t retryCount;
+  char nameservers[MAX_SERVER_NUM][MAX_SERVER_LENGTH + 1];
 };
 
 typedef union {
-    struct sockaddr sa;
-    struct sockaddr_in6 sin6;
-    struct sockaddr_in sin;
+  struct sockaddr sa;
+  struct sockaddr_in6 sin6;
+  struct sockaddr_in sin;
 } AlignedSockAddr;
 
 struct AddrInfo {
-    uint32_t aiFlags;
-    uint32_t aiFamily;
-    uint32_t aiSockType;
-    uint32_t aiProtocol;
-    uint32_t aiAddrLen;
-    AlignedSockAddr aiAddr;
-    char aiCanonName[MAX_CANON_NAME + 1];
+  uint32_t aiFlags;
+  uint32_t aiFamily;
+  uint32_t aiSockType;
+  uint32_t aiProtocol;
+  uint32_t aiAddrLen;
+  AlignedSockAddr aiAddr;
+  char aiCanonName[MAX_CANON_NAME + 1];
 };
 
 struct ParamWrapper {
-    char *host;
-    char *serv;
-    struct addrinfo *hint;
+  char *host;
+  char *serv;
+  struct addrinfo *hint;
 };
 
 typedef int32_t (*FuncNetDnsqueryHook)(int32_t, int32_t, int32_t);
 
 struct QueryParam {
-    int32_t type;
-    int32_t netId;
-    int32_t mark;
-    int32_t flags;
-    FuncNetDnsqueryHook qHook;
+  int32_t type;
+  int32_t netId;
+  int32_t mark;
+  int32_t flags;
+  FuncNetDnsqueryHook qHook;
 };
 
 #ifdef __cplusplus

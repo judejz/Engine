@@ -21,20 +21,22 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT GridPositionController : public ScrollController {
-    DECLARE_ACE_TYPE(GridPositionController, ScrollController);
+  DECLARE_ACE_TYPE(GridPositionController, ScrollController);
 
 public:
-    GridPositionController() = default;
-    ~GridPositionController() override = default;
-    Axis GetScrollDirection() const override;
+  GridPositionController() = default;
+  ~GridPositionController() override = default;
+  Axis GetScrollDirection() const override;
 
-    void ScrollToIndex(int32_t index, bool smooth = false, ScrollAlign align = ScrollAlign::START,
-        std::optional<float> extraOffset = std::nullopt) override;
-    bool AnimateTo(const Dimension& position, float duration, const RefPtr<Curve>& curve, bool smooth,
-        bool canOverScroll = false) override;
-    void ScrollToEdge(ScrollEdgeType scrollEdgeType, bool smooth) override;
-    void ScrollPage(bool reverse, bool smooth) override;
-    Offset GetCurrentOffset() const override;
+  void ScrollToIndex(int32_t index, bool smooth = false,
+                     ScrollAlign align = ScrollAlign::START,
+                     std::optional<float> extraOffset = std::nullopt) override;
+  bool AnimateTo(const Dimension &position, float duration,
+                 const RefPtr<Curve> &curve, bool smooth,
+                 bool canOverScroll = false) override;
+  void ScrollToEdge(ScrollEdgeType scrollEdgeType, bool smooth) override;
+  void ScrollPage(bool reverse, bool smooth) override;
+  Offset GetCurrentOffset() const override;
 };
 
 } // namespace OHOS::Ace::V2

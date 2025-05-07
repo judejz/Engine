@@ -26,25 +26,26 @@
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT NapiAsyncEvent {
 public:
-    NapiAsyncEvent(napi_env env, napi_value callback);
-    ~NapiAsyncEvent();
-    napi_value Call(int32_t argc, napi_value* argv);
-    napi_env GetEnv();
+  NapiAsyncEvent(napi_env env, napi_value callback);
+  ~NapiAsyncEvent();
+  napi_value Call(int32_t argc, napi_value *argv);
+  napi_env GetEnv();
 
 private:
-    napi_env env_;
-    napi_ref ref_;
+  napi_env env_;
+  napi_ref ref_;
 };
 
 class ACE_FORCE_EXPORT ExtNapiUtils {
 public:
-    static napi_value CreateInt32(napi_env env, int32_t code);
-    static int32_t GetCInt32(napi_env env, napi_value value);
-    static napi_value CreateNull(napi_env env);
-    static bool GetBool(napi_env env, napi_value value);
-    static napi_valuetype GetValueType(napi_env env, napi_value value);
-    static std::string GetStringFromValueUtf8(napi_env env, napi_value value);
-    static bool CheckTypeForNapiValue(napi_env env, napi_value param, napi_valuetype expectType);
+  static napi_value CreateInt32(napi_env env, int32_t code);
+  static int32_t GetCInt32(napi_env env, napi_value value);
+  static napi_value CreateNull(napi_env env);
+  static bool GetBool(napi_env env, napi_value value);
+  static napi_valuetype GetValueType(napi_env env, napi_value value);
+  static std::string GetStringFromValueUtf8(napi_env env, napi_value value);
+  static bool CheckTypeForNapiValue(napi_env env, napi_value param,
+                                    napi_valuetype expectType);
 };
-}
+} // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_COMPONENTEXT_EXT_COMMON_EXT_NAPI_UTILS_H

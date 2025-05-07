@@ -25,10 +25,10 @@ using namespace FRAME_TRACE;
 
 class FrameRateReportTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void FrameRateReportTest::SetUpTestCase() {}
@@ -42,13 +42,12 @@ void FrameRateReportTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(FrameRateReportTest, SendFrameRates001, TestSize.Level1)
-{
-    std::unordered_map<int, uint32_t> rates;
-    FrameRateReport::GetInstance().SendFrameRates(rates);
-    rates[1008] = 60;
-    rates[-1] = 120;
-    FrameRateReport::GetInstance().SendFrameRates(rates);
+HWTEST_F(FrameRateReportTest, SendFrameRates001, TestSize.Level1) {
+  std::unordered_map<int, uint32_t> rates;
+  FrameRateReport::GetInstance().SendFrameRates(rates);
+  rates[1008] = 60;
+  rates[-1] = 120;
+  FrameRateReport::GetInstance().SendFrameRates(rates);
 }
 
 /**
@@ -57,13 +56,12 @@ HWTEST_F(FrameRateReportTest, SendFrameRates001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(FrameRateReportTest, SendFrameRatesToRss001, TestSize.Level1)
-{
-    std::unordered_map<int, uint32_t> rates;
-    FrameRateReport::GetInstance().SendFrameRatesToRss(rates);
-    rates[1008] = 60;
-    rates[-1] = 120;
-    FrameRateReport::GetInstance().SendFrameRatesToRss(rates);
+HWTEST_F(FrameRateReportTest, SendFrameRatesToRss001, TestSize.Level1) {
+  std::unordered_map<int, uint32_t> rates;
+  FrameRateReport::GetInstance().SendFrameRatesToRss(rates);
+  rates[1008] = 60;
+  rates[-1] = 120;
+  FrameRateReport::GetInstance().SendFrameRatesToRss(rates);
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -16,27 +16,24 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_PIPELINE_NG_TEST_UNITTEST_MOCK_SCHEDULE_TASK_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_PIPELINE_NG_TEST_UNITTEST_MOCK_SCHEDULE_TASK_H
 
-#include "gmock/gmock-function-mocker.h"
-#include "gmock/gmock.h"
 #include "base/memory/ace_type.h"
 #include "core/animation/schedule_task.h"
+#include "gmock/gmock-function-mocker.h"
+#include "gmock/gmock.h"
 
 namespace OHOS::Ace {
 class MockScheduleTask : public ScheduleTask {
-    DECLARE_ACE_TYPE(MockScheduleTask, ScheduleTask);
+  DECLARE_ACE_TYPE(MockScheduleTask, ScheduleTask);
 
 public:
-    void OnFrame(uint64_t nanoTimestamp) override
-    {
-        nanoTimestamp_ = nanoTimestamp;
-    }
+  void OnFrame(uint64_t nanoTimestamp) override {
+    nanoTimestamp_ = nanoTimestamp;
+  }
 
-    uint64_t GetNanoTimestamp() const
-    {
-        return nanoTimestamp_;
-    }
+  uint64_t GetNanoTimestamp() const { return nanoTimestamp_; }
+
 private:
-    uint64_t nanoTimestamp_ = 0;
+  uint64_t nanoTimestamp_ = 0;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PIPELINE_NG_TEST_UNITTEST_MOCK_SCHEDULE_TASK_H

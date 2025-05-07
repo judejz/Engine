@@ -26,40 +26,32 @@ uint32_t g_transitionComponentId = 0;
 
 } // namespace
 
-RefPtr<Element> TransitionComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<TransitionElement>(GetId());
+RefPtr<Element> TransitionComponent::CreateElement() {
+  return AceType::MakeRefPtr<TransitionElement>(GetId());
 }
 
-void TransitionComponent::SetTransitionOption(const TweenOption& in, const TweenOption& out)
-{
-    inOption_ = in;
-    outOption_ = out;
+void TransitionComponent::SetTransitionOption(const TweenOption &in,
+                                              const TweenOption &out) {
+  inOption_ = in;
+  outOption_ = out;
 }
 
-const TweenOption& TransitionComponent::GetTransitionInOption() const
-{
-    return inOption_;
+const TweenOption &TransitionComponent::GetTransitionInOption() const {
+  return inOption_;
 }
 
-const TweenOption& TransitionComponent::GetTransitionOutOption() const
-{
-    return outOption_;
+const TweenOption &TransitionComponent::GetTransitionOutOption() const {
+  return outOption_;
 }
 
-ComposeId TransitionComponent::AllocTransitionComponentId()
-{
-    return PREFIX + (std::to_string(g_transitionComponentId++));
+ComposeId TransitionComponent::AllocTransitionComponentId() {
+  return PREFIX + (std::to_string(g_transitionComponentId++));
 }
 
-bool TransitionComponent::IsFirstFrameShow() const
-{
-    return isFirstFrameShow_;
-}
+bool TransitionComponent::IsFirstFrameShow() const { return isFirstFrameShow_; }
 
-void TransitionComponent::SetIsFirstFrameShow(bool isFirstFrameShow)
-{
-    isFirstFrameShow_ = isFirstFrameShow;
+void TransitionComponent::SetIsFirstFrameShow(bool isFirstFrameShow) {
+  isFirstFrameShow_ = isFirstFrameShow;
 }
 
 } // namespace OHOS::Ace

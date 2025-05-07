@@ -15,17 +15,12 @@
 
 #include "AceWebErrorReceiveInfoObject.h"
 
-std::string AceWebErrorReceiveInfoObject::GetRequestUrl()
-{
-    return this->requestUrl_;
+std::string AceWebErrorReceiveInfoObject::GetRequestUrl() {
+  return this->requestUrl_;
 }
 
-std::string AceWebErrorReceiveInfoObject::GetErrorInfo()
-{
-    return this->errorInfo_;
+std::string AceWebErrorReceiveInfoObject::GetErrorInfo() {
+  return this->errorInfo_;
 }
 
-long AceWebErrorReceiveInfoObject::GetErrorCode()
-{
-    return this->errorCode_;
-}
+long AceWebErrorReceiveInfoObject::GetErrorCode() { return this->errorCode_; }

@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
-#include <string>
 #include "incall_observer.h"
 #include <cstdlib>
+#include <gtest/gtest.h>
+#include <string>
 
 using namespace std;
 using namespace testing::ext;
@@ -29,47 +29,39 @@ namespace InCallObserverFuncUT {
 
 class InCallObserverTestCallBack : public InCallObserverCallBack {
 public:
-    InCallObserverTestCallBack() {}
-    ~InCallObserverTestCallBack() {}
-    bool StopAndRelease(AVScreenCaptureStateCode state)
-    {
-        return true;
-    }
+  InCallObserverTestCallBack() {}
+  ~InCallObserverTestCallBack() {}
+  bool StopAndRelease(AVScreenCaptureStateCode state) { return true; }
 };
 
 class InCallObserverTestFalseCallBack : public InCallObserverCallBack {
 public:
-    InCallObserverTestFalseCallBack() {}
-    ~InCallObserverTestFalseCallBack() {}
-    bool StopAndRelease(AVScreenCaptureStateCode state)
-    {
-        return false;
-    }
+  InCallObserverTestFalseCallBack() {}
+  ~InCallObserverTestFalseCallBack() {}
+  bool StopAndRelease(AVScreenCaptureStateCode state) { return false; }
 };
 
 class InCallObserverInnerUnitTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
+  static void SetUpTestCase(void);
 
-    static void TearDownTestCase(void);
+  static void TearDownTestCase(void);
 
-    void SetUp(void);
+  void SetUp(void);
 
-    void TearDown(void);
+  void TearDown(void);
 };
 
 void InCallObserverInnerUnitTest::SetUpTestCase(void) {}
 
 void InCallObserverInnerUnitTest::TearDownTestCase(void) {}
 
-void InCallObserverInnerUnitTest::SetUp(void)
-{
-    std::cout << "[SetUp]: SetUp!!!, test: "<< std::endl;
+void InCallObserverInnerUnitTest::SetUp(void) {
+  std::cout << "[SetUp]: SetUp!!!, test: " << std::endl;
 }
 
-void InCallObserverInnerUnitTest::TearDown(void)
-{
-    std::cout << "[TearDown]: over!!!" << std::endl;
+void InCallObserverInnerUnitTest::TearDown(void) {
+  std::cout << "[TearDown]: over!!!" << std::endl;
 }
 
 /**
@@ -77,10 +69,9 @@ void InCallObserverInnerUnitTest::TearDown(void)
  * @tc.desc: RegisterObserver_01
  * @tc.type: FUNC
  */
-HWTEST_F(InCallObserverInnerUnitTest, RegisterObserver_01, TestSize.Level1)
-{
-    ASSERT_TRUE(InCallObserver::GetInstance().RegisterObserver());
-    InCallObserver::GetInstance().UnRegisterObserver();
+HWTEST_F(InCallObserverInnerUnitTest, RegisterObserver_01, TestSize.Level1) {
+  ASSERT_TRUE(InCallObserver::GetInstance().RegisterObserver());
+  InCallObserver::GetInstance().UnRegisterObserver();
 }
 
 /**
@@ -88,13 +79,12 @@ HWTEST_F(InCallObserverInnerUnitTest, RegisterObserver_01, TestSize.Level1)
  * @tc.desc: OnCallStateUpdated_01
  * @tc.type: FUNC
  */
-HWTEST_F(InCallObserverInnerUnitTest, OnCallStateUpdated_01, TestSize.Level1)
-{
-    ASSERT_FALSE(InCallObserver::GetInstance().IsInCall());
-    InCallObserver::GetInstance().OnCallStateUpdated(true);
-    ASSERT_TRUE(InCallObserver::GetInstance().IsInCall());
-    InCallObserver::GetInstance().OnCallStateUpdated(false);
-    ASSERT_FALSE(InCallObserver::GetInstance().IsInCall());
+HWTEST_F(InCallObserverInnerUnitTest, OnCallStateUpdated_01, TestSize.Level1) {
+  ASSERT_FALSE(InCallObserver::GetInstance().IsInCall());
+  InCallObserver::GetInstance().OnCallStateUpdated(true);
+  ASSERT_TRUE(InCallObserver::GetInstance().IsInCall());
+  InCallObserver::GetInstance().OnCallStateUpdated(false);
+  ASSERT_FALSE(InCallObserver::GetInstance().IsInCall());
 }
 
 /**
@@ -102,13 +92,14 @@ HWTEST_F(InCallObserverInnerUnitTest, OnCallStateUpdated_01, TestSize.Level1)
  * @tc.desc: RegisterInCallObserverCallBack_01
  * @tc.type: FUNC
  */
-HWTEST_F(InCallObserverInnerUnitTest, RegisterInCallObserverCallBack_01, TestSize.Level1)
-{
-    auto inCallObserverCallBack = std::make_shared<InCallObserverTestCallBack>();
-    ASSERT_TRUE(InCallObserver::GetInstance().RegisterInCallObserverCallBack(inCallObserverCallBack));
-    InCallObserver::GetInstance().UnRegisterInCallObserverCallBack();
-    ASSERT_TRUE(inCallObserverCallBack->StopAndRelease(
-        AVScreenCaptureStateCode::SCREEN_CAPTURE_STATE_STOPPED_BY_CALL));
+HWTEST_F(InCallObserverInnerUnitTest, RegisterInCallObserverCallBack_01,
+         TestSize.Level1) {
+  auto inCallObserverCallBack = std::make_shared<InCallObserverTestCallBack>();
+  ASSERT_TRUE(InCallObserver::GetInstance().RegisterInCallObserverCallBack(
+      inCallObserverCallBack));
+  InCallObserver::GetInstance().UnRegisterInCallObserverCallBack();
+  ASSERT_TRUE(inCallObserverCallBack->StopAndRelease(
+      AVScreenCaptureStateCode::SCREEN_CAPTURE_STATE_STOPPED_BY_CALL));
 }
 
 /**
@@ -116,15 +107,16 @@ HWTEST_F(InCallObserverInnerUnitTest, RegisterInCallObserverCallBack_01, TestSiz
  * @tc.desc: InCallCallBackReturn_01
  * @tc.type: FUNC
  */
-HWTEST_F(InCallObserverInnerUnitTest, InCallCallBackReturn_01, TestSize.Level1)
-{
-    InCallObserver::GetInstance().UnRegisterObserver();
-    ASSERT_TRUE(InCallObserver::GetInstance().RegisterObserver());
-    auto inCallObserverCallBack = std::make_shared<InCallObserverTestCallBack>();
-    ASSERT_TRUE(InCallObserver::GetInstance().RegisterInCallObserverCallBack(inCallObserverCallBack));
-    ASSERT_TRUE(InCallObserver::GetInstance().OnCallStateUpdated(true));
-    ASSERT_TRUE(InCallObserver::GetInstance().IsInCall());
-    InCallObserver::GetInstance().UnRegisterObserver();
+HWTEST_F(InCallObserverInnerUnitTest, InCallCallBackReturn_01,
+         TestSize.Level1) {
+  InCallObserver::GetInstance().UnRegisterObserver();
+  ASSERT_TRUE(InCallObserver::GetInstance().RegisterObserver());
+  auto inCallObserverCallBack = std::make_shared<InCallObserverTestCallBack>();
+  ASSERT_TRUE(InCallObserver::GetInstance().RegisterInCallObserverCallBack(
+      inCallObserverCallBack));
+  ASSERT_TRUE(InCallObserver::GetInstance().OnCallStateUpdated(true));
+  ASSERT_TRUE(InCallObserver::GetInstance().IsInCall());
+  InCallObserver::GetInstance().UnRegisterObserver();
 }
 
 /**
@@ -132,23 +124,24 @@ HWTEST_F(InCallObserverInnerUnitTest, InCallCallBackReturn_01, TestSize.Level1)
  * @tc.desc: InCallCallBackReturn_02
  * @tc.type: FUNC
  */
-HWTEST_F(InCallObserverInnerUnitTest, InCallCallBackReturn_02, TestSize.Level1)
-{
-    InCallObserver::GetInstance().UnRegisterObserver();
-    ASSERT_TRUE(InCallObserver::GetInstance().RegisterObserver());
-    auto inCallObserverCallBack = std::make_shared<InCallObserverTestCallBack>();
-    ASSERT_TRUE(InCallObserver::GetInstance().RegisterInCallObserverCallBack(inCallObserverCallBack));
-    ASSERT_TRUE(InCallObserver::GetInstance().OnCallStateUpdated(true));
-    ASSERT_TRUE(InCallObserver::GetInstance().IsInCall());
-    ASSERT_TRUE(InCallObserver::GetInstance().OnCallStateUpdated(false));
-    ASSERT_FALSE(InCallObserver::GetInstance().IsInCall());
-    sleep(3); // 3 second
-    ASSERT_TRUE(InCallObserver::GetInstance().OnCallStateUpdated(true));
-    ASSERT_TRUE(InCallObserver::GetInstance().IsInCall());
-    InCallObserver::GetInstance().UnRegisterInCallObserverCallBack();
-    ASSERT_TRUE(InCallObserver::GetInstance().OnCallStateUpdated(true));
-    ASSERT_TRUE(InCallObserver::GetInstance().IsInCall());
-    InCallObserver::GetInstance().UnRegisterObserver();
+HWTEST_F(InCallObserverInnerUnitTest, InCallCallBackReturn_02,
+         TestSize.Level1) {
+  InCallObserver::GetInstance().UnRegisterObserver();
+  ASSERT_TRUE(InCallObserver::GetInstance().RegisterObserver());
+  auto inCallObserverCallBack = std::make_shared<InCallObserverTestCallBack>();
+  ASSERT_TRUE(InCallObserver::GetInstance().RegisterInCallObserverCallBack(
+      inCallObserverCallBack));
+  ASSERT_TRUE(InCallObserver::GetInstance().OnCallStateUpdated(true));
+  ASSERT_TRUE(InCallObserver::GetInstance().IsInCall());
+  ASSERT_TRUE(InCallObserver::GetInstance().OnCallStateUpdated(false));
+  ASSERT_FALSE(InCallObserver::GetInstance().IsInCall());
+  sleep(3); // 3 second
+  ASSERT_TRUE(InCallObserver::GetInstance().OnCallStateUpdated(true));
+  ASSERT_TRUE(InCallObserver::GetInstance().IsInCall());
+  InCallObserver::GetInstance().UnRegisterInCallObserverCallBack();
+  ASSERT_TRUE(InCallObserver::GetInstance().OnCallStateUpdated(true));
+  ASSERT_TRUE(InCallObserver::GetInstance().IsInCall());
+  InCallObserver::GetInstance().UnRegisterObserver();
 }
 
 /**
@@ -156,21 +149,23 @@ HWTEST_F(InCallObserverInnerUnitTest, InCallCallBackReturn_02, TestSize.Level1)
  * @tc.desc: InCallCallBackReturn_03
  * @tc.type: FUNC
  */
-HWTEST_F(InCallObserverInnerUnitTest, InCallCallBackReturn_03, TestSize.Level1)
-{
-    InCallObserver::GetInstance().UnRegisterObserver();
-    ASSERT_TRUE(InCallObserver::GetInstance().RegisterObserver());
-    auto inCallObserverTestFalseCallBack = std::make_shared<InCallObserverTestFalseCallBack>();
-    ASSERT_TRUE(InCallObserver::GetInstance().RegisterInCallObserverCallBack(inCallObserverTestFalseCallBack));
-    ASSERT_TRUE(InCallObserver::GetInstance().OnCallStateUpdated(false));
-    ASSERT_FALSE(InCallObserver::GetInstance().IsInCall());
-    sleep(3); // 3 second
-    ASSERT_FALSE(InCallObserver::GetInstance().OnCallStateUpdated(true));
-    ASSERT_TRUE(InCallObserver::GetInstance().IsInCall());
-    InCallObserver::GetInstance().UnRegisterInCallObserverCallBack();
-    ASSERT_TRUE(InCallObserver::GetInstance().OnCallStateUpdated(true));
-    ASSERT_TRUE(InCallObserver::GetInstance().IsInCall());
-    InCallObserver::GetInstance().UnRegisterObserver();
+HWTEST_F(InCallObserverInnerUnitTest, InCallCallBackReturn_03,
+         TestSize.Level1) {
+  InCallObserver::GetInstance().UnRegisterObserver();
+  ASSERT_TRUE(InCallObserver::GetInstance().RegisterObserver());
+  auto inCallObserverTestFalseCallBack =
+      std::make_shared<InCallObserverTestFalseCallBack>();
+  ASSERT_TRUE(InCallObserver::GetInstance().RegisterInCallObserverCallBack(
+      inCallObserverTestFalseCallBack));
+  ASSERT_TRUE(InCallObserver::GetInstance().OnCallStateUpdated(false));
+  ASSERT_FALSE(InCallObserver::GetInstance().IsInCall());
+  sleep(3); // 3 second
+  ASSERT_FALSE(InCallObserver::GetInstance().OnCallStateUpdated(true));
+  ASSERT_TRUE(InCallObserver::GetInstance().IsInCall());
+  InCallObserver::GetInstance().UnRegisterInCallObserverCallBack();
+  ASSERT_TRUE(InCallObserver::GetInstance().OnCallStateUpdated(true));
+  ASSERT_TRUE(InCallObserver::GetInstance().IsInCall());
+  InCallObserver::GetInstance().UnRegisterObserver();
 }
 } // namespace InCallObserverFuncUT
 } // namespace Media

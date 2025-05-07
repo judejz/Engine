@@ -17,70 +17,72 @@
 
 namespace OHOS::Ace {
 
-void RenderShapeContainer::Update(const RefPtr<Component>& component)
-{
-    auto shapeContainerComponent = AceType::DynamicCast<ShapeContainerComponent>(component);
-    if (!shapeContainerComponent) {
-        LOGW("component is null");
-        return;
-    }
-    viewBox_ = shapeContainerComponent->GetViewBox();
-    hasDefineWidth_ = shapeContainerComponent->GetWidthFlag();
-    hasDefineHeight_ = shapeContainerComponent->GetHeightFlag();
-    fillState_ = shapeContainerComponent->GetFillState();
-    strokeState_ = shapeContainerComponent->GetStrokeState();
-    antiAlias_ = shapeContainerComponent->GetAntiAlias();
-    column_ = shapeContainerComponent->GetMeshColumn();
-    row_ = shapeContainerComponent->GetMeshRow();
-    mesh_ = shapeContainerComponent->GetMesh();
-    MarkNeedLayout();
+void RenderShapeContainer::Update(const RefPtr<Component> &component) {
+  auto shapeContainerComponent =
+      AceType::DynamicCast<ShapeContainerComponent>(component);
+  if (!shapeContainerComponent) {
+    LOGW("component is null");
+    return;
+  }
+  viewBox_ = shapeContainerComponent->GetViewBox();
+  hasDefineWidth_ = shapeContainerComponent->GetWidthFlag();
+  hasDefineHeight_ = shapeContainerComponent->GetHeightFlag();
+  fillState_ = shapeContainerComponent->GetFillState();
+  strokeState_ = shapeContainerComponent->GetStrokeState();
+  antiAlias_ = shapeContainerComponent->GetAntiAlias();
+  column_ = shapeContainerComponent->GetMeshColumn();
+  row_ = shapeContainerComponent->GetMeshRow();
+  mesh_ = shapeContainerComponent->GetMesh();
+  MarkNeedLayout();
 }
 
-void RenderShapeContainer::PerformLayout()
-{
-    for (const auto& child : GetChildren()) {
-        child->SetPosition(Offset(0, 0));
-    }
+void RenderShapeContainer::PerformLayout() {
+  for (const auto &child : GetChildren()) {
+    child->SetPosition(Offset(0, 0));
+  }
 
-    if (!hasDefineWidth_ && !hasDefineHeight_) {
-        if (viewBox_.IsValid()) {
-            double viewBoxWidth = NormalizePercentToPx(viewBox_.Width(), false);
-            double viewBoxHeight = NormalizePercentToPx(viewBox_.Height(), true);
-            Size newSize = GetLayoutParam().Constrain(Size(viewBoxWidth, viewBoxHeight));
-            SetLayoutSize(newSize);
-            const auto& children = GetChildren();
-            for (const auto& child : children) {
-                child->Layout(LayoutParam(newSize, GetLayoutParam().GetMinSize()));
-            }
-            return;
-        }
+  if (!hasDefineWidth_ && !hasDefineHeight_) {
+    if (viewBox_.IsValid()) {
+      double viewBoxWidth = NormalizePercentToPx(viewBox_.Width(), false);
+      double viewBoxHeight = NormalizePercentToPx(viewBox_.Height(), true);
+      Size newSize =
+          GetLayoutParam().Constrain(Size(viewBoxWidth, viewBoxHeight));
+      SetLayoutSize(newSize);
+      const auto &children = GetChildren();
+      for (const auto &child : children) {
+        child->Layout(LayoutParam(newSize, GetLayoutParam().GetMinSize()));
+      }
+      return;
     }
+  }
 
-    const auto& children = GetChildren();
-    for (const auto& child : children) {
-        child->Layout(GetLayoutParam());
+  const auto &children = GetChildren();
+  for (const auto &child : children) {
+    child->Layout(GetLayoutParam());
+  }
+  if (!hasDefineWidth_ || !hasDefineHeight_) {
+    double maxX = 0.0;
+    double maxY = 0.0;
+    for (const auto &item : GetChildren()) {
+      if (!hasDefineWidth_) {
+        maxX = std::max(maxX, item->GetLayoutSize().Width() +
+                                  NormalizePercentToPx(item->GetLeft(), false));
+      }
+      if (!hasDefineHeight_) {
+        maxY = std::max(maxY, item->GetLayoutSize().Height() +
+                                  NormalizePercentToPx(item->GetTop(), true));
+      }
     }
-    if (!hasDefineWidth_ || !hasDefineHeight_) {
-        double maxX = 0.0;
-        double maxY = 0.0;
-        for (const auto& item : GetChildren()) {
-            if (!hasDefineWidth_) {
-                maxX = std::max(maxX, item->GetLayoutSize().Width() + NormalizePercentToPx(item->GetLeft(), false));
-            }
-            if (!hasDefineHeight_) {
-                maxY = std::max(maxY, item->GetLayoutSize().Height() + NormalizePercentToPx(item->GetTop(), true));
-            }
-        }
-        if (hasDefineWidth_) {
-            maxX = GetLayoutParam().GetMaxSize().Width();
-        }
-        if (hasDefineHeight_) {
-            maxY = GetLayoutParam().GetMaxSize().Height();
-        }
-        SetLayoutSize(GetLayoutParam().Constrain(Size(maxX, maxY)));
-    } else {
-        SetLayoutSize(GetLayoutParam().GetMaxSize());
+    if (hasDefineWidth_) {
+      maxX = GetLayoutParam().GetMaxSize().Width();
     }
+    if (hasDefineHeight_) {
+      maxY = GetLayoutParam().GetMaxSize().Height();
+    }
+    SetLayoutSize(GetLayoutParam().Constrain(Size(maxX, maxY)));
+  } else {
+    SetLayoutSize(GetLayoutParam().GetMaxSize());
+  }
 }
 
 } // namespace OHOS::Ace

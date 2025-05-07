@@ -22,57 +22,51 @@ namespace Rosen {
 namespace SPText {
 namespace skt = skia::textlayout;
 
-RunImpl::RunImpl(std::unique_ptr<skt::RunBase> runBase, const std::vector<PaintRecord>& paints)
-    : runBase_(std::move(runBase)), paints_(paints)
-{}
+RunImpl::RunImpl(std::unique_ptr<skt::RunBase> runBase,
+                 const std::vector<PaintRecord> &paints)
+    : runBase_(std::move(runBase)), paints_(paints) {}
 
-Drawing::Font RunImpl::GetFont() const
-{
-    if (!runBase_) {
-        return {};
-    }
-    return runBase_->font();
+Drawing::Font RunImpl::GetFont() const {
+  if (!runBase_) {
+    return {};
+  }
+  return runBase_->font();
 }
 
-size_t RunImpl::GetGlyphCount() const
-{
-    if (!runBase_) {
-        return 0;
-    }
-    return runBase_->size();
+size_t RunImpl::GetGlyphCount() const {
+  if (!runBase_) {
+    return 0;
+  }
+  return runBase_->size();
 }
 
-std::vector<uint16_t> RunImpl::GetGlyphs() const
-{
-    if (!runBase_) {
-        return {};
-    }
-    return runBase_->getGlyphs();
+std::vector<uint16_t> RunImpl::GetGlyphs() const {
+  if (!runBase_) {
+    return {};
+  }
+  return runBase_->getGlyphs();
 }
 
-std::vector<Drawing::Point> RunImpl::GetPositions()
-{
-    if (!runBase_) {
-        return {};
-    }
-    return runBase_->getPositions();
+std::vector<Drawing::Point> RunImpl::GetPositions() {
+  if (!runBase_) {
+    return {};
+  }
+  return runBase_->getPositions();
 }
 
-std::vector<Drawing::Point> RunImpl::GetOffsets()
-{
-    if (!runBase_) {
-        return {};
-    }
-    return runBase_->getOffsets();
+std::vector<Drawing::Point> RunImpl::GetOffsets() {
+  if (!runBase_) {
+    return {};
+  }
+  return runBase_->getOffsets();
 }
 
-void RunImpl::Paint(Drawing::Canvas* canvas, double x, double y)
-{
-    if (!runBase_ || !canvas) {
-        return;
-    }
-    RSCanvasParagraphPainter painter(canvas, paints_);
-    runBase_->paint(&painter, x, y);
+void RunImpl::Paint(Drawing::Canvas *canvas, double x, double y) {
+  if (!runBase_ || !canvas) {
+    return;
+  }
+  RSCanvasParagraphPainter painter(canvas, paints_);
+  runBase_->paint(&painter, x, y);
 }
 
 } // namespace SPText

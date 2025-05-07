@@ -26,10 +26,10 @@ namespace Rosen {
 
 class RSMaskColorShaderFilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSMaskColorShaderFilterTest::SetUpTestCase() {}

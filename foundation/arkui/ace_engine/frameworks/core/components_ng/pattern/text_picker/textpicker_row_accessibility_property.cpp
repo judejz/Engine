@@ -17,24 +17,24 @@
 
 #include "base/utils/utils.h"
 #include "core/components_ng/base/frame_node.h"
-#include "core/components_ng/pattern/text_picker/textpicker_pattern.h"
 #include "core/components_ng/pattern/text_picker/textpicker_column_pattern.h"
+#include "core/components_ng/pattern/text_picker/textpicker_pattern.h"
 
 namespace OHOS::Ace::NG {
-std::string TextPickerRowAccessibilityProperty::GetText() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, "");
-    auto textPickerPattern = frameNode->GetPattern<NG::TextPickerPattern>();
-    CHECK_NULL_RETURN(textPickerPattern, "");
-    auto allChildNode = textPickerPattern->GetColumnNodes();
-    std::string result = "";
-    for (auto it : allChildNode) {
-        CHECK_NULL_RETURN(it.second, "");
-        auto textPickerColumnPattern = it.second->GetPattern<NG::TextPickerColumnPattern>();
-        auto currentIndex = textPickerColumnPattern->GetCurrentIndex();
-        result += textPickerColumnPattern->GetOption(currentIndex);
-    }
-    return result;
+std::string TextPickerRowAccessibilityProperty::GetText() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, "");
+  auto textPickerPattern = frameNode->GetPattern<NG::TextPickerPattern>();
+  CHECK_NULL_RETURN(textPickerPattern, "");
+  auto allChildNode = textPickerPattern->GetColumnNodes();
+  std::string result = "";
+  for (auto it : allChildNode) {
+    CHECK_NULL_RETURN(it.second, "");
+    auto textPickerColumnPattern =
+        it.second->GetPattern<NG::TextPickerColumnPattern>();
+    auto currentIndex = textPickerColumnPattern->GetCurrentIndex();
+    result += textPickerColumnPattern->GetOption(currentIndex);
+  }
+  return result;
 }
 } // namespace OHOS::Ace::NG

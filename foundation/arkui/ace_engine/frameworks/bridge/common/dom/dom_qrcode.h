@@ -24,23 +24,20 @@
 namespace OHOS::Ace::Framework {
 
 class DOMQrcode final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMQrcode, DOMNode);
+  DECLARE_ACE_TYPE(DOMQrcode, DOMNode);
 
 public:
-    DOMQrcode(NodeId nodeId, const std::string& nodeName);
-    ~DOMQrcode() override = default;
+  DOMQrcode(NodeId nodeId, const std::string &nodeName);
+  ~DOMQrcode() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return qrcodeChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override { return qrcodeChild_; }
 
 protected:
-    void ResetInitializedStyle() override;
-    void PrepareSpecializedComponent() override;
+  void ResetInitializedStyle() override;
+  void PrepareSpecializedComponent() override;
 
 private:
-    RefPtr<QrcodeComponent> qrcodeChild_;
+  RefPtr<QrcodeComponent> qrcodeChild_;
 };
 
 } // namespace OHOS::Ace::Framework

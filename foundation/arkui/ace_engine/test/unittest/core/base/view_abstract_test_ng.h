@@ -52,21 +52,21 @@
 
 namespace OHOS::Ace::NG {
 namespace {
-const Dimension WIDTH { 50.0, DimensionUnit::PX };
-const Dimension HEIGHT { 100.0, DimensionUnit::PX };
-const Dimension MIN_WIDTH { 10.0, DimensionUnit::PX };
-const Dimension MIN_HEIGHT { 20.0, DimensionUnit::PX };
-const Dimension RADIUS { 10.0, DimensionUnit::PX };
-const Dimension LEFT { 10.0, DimensionUnit::PX };
-const Dimension TOP { 20.0, DimensionUnit::PX };
-const Dimension RIGHT { 10.0, DimensionUnit::PX };
-const Dimension BOTTOM { 20.0, DimensionUnit::PX };
-const Dimension VALUE { -50.0, DimensionUnit::PX };
-const Dimension ZERO { 0.0, DimensionUnit::PX };
+const Dimension WIDTH{50.0, DimensionUnit::PX};
+const Dimension HEIGHT{100.0, DimensionUnit::PX};
+const Dimension MIN_WIDTH{10.0, DimensionUnit::PX};
+const Dimension MIN_HEIGHT{20.0, DimensionUnit::PX};
+const Dimension RADIUS{10.0, DimensionUnit::PX};
+const Dimension LEFT{10.0, DimensionUnit::PX};
+const Dimension TOP{20.0, DimensionUnit::PX};
+const Dimension RIGHT{10.0, DimensionUnit::PX};
+const Dimension BOTTOM{20.0, DimensionUnit::PX};
+const Dimension VALUE{-50.0, DimensionUnit::PX};
+const Dimension ZERO{0.0, DimensionUnit::PX};
 const BiasPair biasPair(0.5f, 0.5f);
 const InvertVariant invert = 0.0f;
-const OffsetF OFFSETF { 1.0, 1.0 };
-const Offset OFFSET { 2.0, 2.0 };
+const OffsetF OFFSETF{1.0, 1.0};
+const Offset OFFSET{2.0, 2.0};
 const float RATIO = 1.0f;
 const double OPACITYS = 10;
 const int32_t TEN = 10;
@@ -74,19 +74,24 @@ const int32_t FOUF = 4;
 const int32_t INDEX = 1;
 const Color BLUE = Color(0xff0000ff);
 const SafeAreaExpandOpts safeAreaExpandOpts = SafeAreaExpandOpts();
-const std::vector<ObscuredReasons> reasonsVector = { ObscuredReasons::PLACEHOLDER };
+const std::vector<ObscuredReasons> reasonsVector = {
+    ObscuredReasons::PLACEHOLDER};
 
-const BackgroundImageSize BACKGROUNDSIZE { BackgroundImageSizeType::AUTO, 1.0 };
-const BackgroundImagePosition BACKGROUNDPOSITION { BackgroundImagePositionType::PERCENT, -1.0,
-    BackgroundImagePositionType::PERCENT, 0.0 };
+const BackgroundImageSize BACKGROUNDSIZE{BackgroundImageSizeType::AUTO, 1.0};
+const BackgroundImagePosition BACKGROUNDPOSITION{
+    BackgroundImagePositionType::PERCENT, -1.0,
+    BackgroundImagePositionType::PERCENT, 0.0};
 
 constexpr char TAG_ROOT[] = "root";
 constexpr char TAG_CHILD[] = "child";
 const auto MOCK_PATTERN_ROOT = AceType::MakeRefPtr<Pattern>();
-const auto FRAME_NODE_ROOT = FrameNode::CreateFrameNode(TAG_ROOT, 1, MOCK_PATTERN_ROOT, true);
-const auto FRAME_NODE_CHILD = FrameNode::CreateFrameNode(TAG_CHILD, 2, MOCK_PATTERN_ROOT, false);
+const auto FRAME_NODE_ROOT =
+    FrameNode::CreateFrameNode(TAG_ROOT, 1, MOCK_PATTERN_ROOT, true);
+const auto FRAME_NODE_CHILD =
+    FrameNode::CreateFrameNode(TAG_CHILD, 2, MOCK_PATTERN_ROOT, false);
 const uint32_t REGISTER_ID = 1 << 20;
-const auto FRAME_NODE_REGISTER = FrameNode::CreateFrameNode(TAG_ROOT, REGISTER_ID, MOCK_PATTERN_ROOT, false);
+const auto FRAME_NODE_REGISTER =
+    FrameNode::CreateFrameNode(TAG_ROOT, REGISTER_ID, MOCK_PATTERN_ROOT, false);
 
 std::string srcimages = "common/images/mmm.jpg";
 const std::string VALUE_EMPTY = "";
@@ -97,22 +102,22 @@ const std::string VALUE_DPAD_UP = "DPAD_UP";
 ViewAbstractModelNG viewAbstractModelNG;
 auto callback = []() { srcimages = "test"; };
 int32_t flag = 0;
-const ImageSourceInfo imageSourceInfo = ImageSourceInfo("common/images/mmm.jpg", "abstract", "abstract");
+const ImageSourceInfo imageSourceInfo =
+    ImageSourceInfo("common/images/mmm.jpg", "abstract", "abstract");
 }; // namespace
 class ViewAbstractTestNg : public testing::Test {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
-    void SetUp() override
-    {
-        auto* stack = ViewStackProcessor::GetInstance();
-        auto nodeId = stack->ClaimNodeId();
-        auto frameNode =
-            FrameNode::GetOrCreateFrameNode("components", nodeId, []() { return AceType::MakeRefPtr<Pattern>(); });
-        stack->Push(frameNode);
-    }
-    void TearDown() override {}
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+  void SetUp() override {
+    auto *stack = ViewStackProcessor::GetInstance();
+    auto nodeId = stack->ClaimNodeId();
+    auto frameNode = FrameNode::GetOrCreateFrameNode(
+        "components", nodeId, []() { return AceType::MakeRefPtr<Pattern>(); });
+    stack->Push(frameNode);
+  }
+  void TearDown() override {}
 };
 } // namespace OHOS::Ace::NG
 
-#endif //TEST_UNITTEST_CORE_BASE_VIEW_ABSTRACT_TEST_NG_H
+#endif // TEST_UNITTEST_CORE_BASE_VIEW_ABSTRACT_TEST_NG_H

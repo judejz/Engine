@@ -21,14 +21,16 @@
 namespace OHOS::Ace::Framework {
 class ACE_EXPORT CheckBoxGroupModelImpl : public OHOS::Ace::CheckBoxGroupModel {
 public:
-    void Create(const std::optional<std::string>& groupName) override;
-    void SetSelectAll(bool isSelected) override;
-    void SetSelectedColor(const Color& color) override;
-    void SetOnChange(NG::GroupChangeEvent&& onChange) override;
-    void SetWidth(const Dimension& width) override;
-    void SetHeight(const Dimension& height) override;
-    void SetPadding(const NG::PaddingPropertyF& args, const NG::PaddingProperty& newArgs, bool flag) override;
-    void SetResponseRegion(const std::vector<DimensionRect>& responseRegion) override {};
+  void Create(const std::optional<std::string> &groupName) override;
+  void SetSelectAll(bool isSelected) override;
+  void SetSelectedColor(const Color &color) override;
+  void SetOnChange(NG::GroupChangeEvent &&onChange) override;
+  void SetWidth(const Dimension &width) override;
+  void SetHeight(const Dimension &height) override;
+  void SetPadding(const NG::PaddingPropertyF &args,
+                  const NG::PaddingProperty &newArgs, bool flag) override;
+  void SetResponseRegion(
+      const std::vector<DimensionRect> &responseRegion) override{};
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_CHECKBOXGROUP_MODEL_IMPL_H

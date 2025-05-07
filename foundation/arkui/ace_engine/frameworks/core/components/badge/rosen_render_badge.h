@@ -28,39 +28,43 @@
 namespace OHOS::Ace {
 
 class RosenRenderBadge : public RenderBadge {
-    DECLARE_ACE_TYPE(RosenRenderBadge, RenderBadge);
+  DECLARE_ACE_TYPE(RosenRenderBadge, RenderBadge);
 
 public:
-    RosenRenderBadge() = default;
-    ~RosenRenderBadge() override = default;
+  RosenRenderBadge() = default;
+  ~RosenRenderBadge() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
 private:
-    void DrawBadge(RenderContext& context, const Offset& offset);
-    Size CalculateTextSize(
-        const std::string& text, const TextStyle& textStyle, RefPtr<RenderText>& renderText) override;
-    void PaintText(const Offset& textOffset, RenderContext& context) const;
+  void DrawBadge(RenderContext &context, const Offset &offset);
+  Size CalculateTextSize(const std::string &text, const TextStyle &textStyle,
+                         RefPtr<RenderText> &renderText) override;
+  void PaintText(const Offset &textOffset, RenderContext &context) const;
 #ifndef USE_ROSEN_DRAWING
-    void DrawCircleBadge(SkCanvas* canvas, const Offset& offset);
-    void DrawNumericalBadge(SkCanvas* canvas, const Offset& offset);
-    void RenderBadgeBoundary(SkCanvas* canvas, double startX, double startY, double width, double height);
-    void SetBoundaryForNumericalBadge(
-        double& boundaryStartX, double& boundaryStartY, SkRRect& rRect, const Offset& offset);
+  void DrawCircleBadge(SkCanvas *canvas, const Offset &offset);
+  void DrawNumericalBadge(SkCanvas *canvas, const Offset &offset);
+  void RenderBadgeBoundary(SkCanvas *canvas, double startX, double startY,
+                           double width, double height);
+  void SetBoundaryForNumericalBadge(double &boundaryStartX,
+                                    double &boundaryStartY, SkRRect &rRect,
+                                    const Offset &offset);
 #else
-    void DrawCircleBadge(RSCanvas* canvas, const Offset& offset);
-    void DrawNumericalBadge(RSCanvas* canvas, const Offset& offset);
-    void RenderBadgeBoundary(RSCanvas* canvas, double startX, double startY, double width, double height);
-    void SetBoundaryForNumericalBadge(
-        double& boundaryStartX, double& boundaryStartY, RSRoundRect& rRect, const Offset& offset);
+  void DrawCircleBadge(RSCanvas *canvas, const Offset &offset);
+  void DrawNumericalBadge(RSCanvas *canvas, const Offset &offset);
+  void RenderBadgeBoundary(RSCanvas *canvas, double startX, double startY,
+                           double width, double height);
+  void SetBoundaryForNumericalBadge(double &boundaryStartX,
+                                    double &boundaryStartY, RSRoundRect &rRect,
+                                    const Offset &offset);
 #endif
 
-    double badgeCircleDiameter_ = 0.0;
-    double badgeCircleRadius_ = 0.0;
-    double badgeWidth_ = 0.0;
-    double badgeHeight_ = 0.0;
-    Size textSize_;
-    Offset textInitialOffset_;
+  double badgeCircleDiameter_ = 0.0;
+  double badgeCircleRadius_ = 0.0;
+  double badgeWidth_ = 0.0;
+  double badgeHeight_ = 0.0;
+  Size textSize_;
+  Offset textInitialOffset_;
 };
 
 } // namespace OHOS::Ace

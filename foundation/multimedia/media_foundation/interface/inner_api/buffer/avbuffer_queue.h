@@ -16,9 +16,9 @@
 #ifndef HISTREAMER_FOUNDATION_AVBUFFER_QUEUE_H
 #define HISTREAMER_FOUNDATION_AVBUFFER_QUEUE_H
 
+#include "buffer/avbuffer_queue_consumer.h"
 #include "buffer/avbuffer_queue_define.h"
 #include "buffer/avbuffer_queue_producer.h"
-#include "buffer/avbuffer_queue_consumer.h"
 #include "surface.h"
 
 namespace OHOS {
@@ -26,31 +26,32 @@ namespace Media {
 
 class AVBufferQueue {
 public:
-    static std::shared_ptr<AVBufferQueue> Create(uint32_t size, MemoryType type = MemoryType::UNKNOWN_MEMORY,
-        const std::string& name = "", bool disableAlloc = false);
-    static std::shared_ptr<AVBufferQueue> CreateAsSurfaceProducer(
-            sptr<Surface>& surface, const std::string& name = "");
-    static std::shared_ptr<AVBufferQueue> CreateAsSurfaceConsumer(
-            sptr<Surface>& surface, const std::string& name = "");
+  static std::shared_ptr<AVBufferQueue>
+  Create(uint32_t size, MemoryType type = MemoryType::UNKNOWN_MEMORY,
+         const std::string &name = "", bool disableAlloc = false);
+  static std::shared_ptr<AVBufferQueue>
+  CreateAsSurfaceProducer(sptr<Surface> &surface, const std::string &name = "");
+  static std::shared_ptr<AVBufferQueue>
+  CreateAsSurfaceConsumer(sptr<Surface> &surface, const std::string &name = "");
 
-    AVBufferQueue() = default;
-    virtual ~AVBufferQueue() = default;
-    AVBufferQueue(const AVBufferQueue&) = delete;
+  AVBufferQueue() = default;
+  virtual ~AVBufferQueue() = default;
+  AVBufferQueue(const AVBufferQueue &) = delete;
 
-    virtual std::shared_ptr<AVBufferQueueProducer> GetLocalProducer() = 0;
-    virtual std::shared_ptr<AVBufferQueueConsumer> GetLocalConsumer() = 0;
+  virtual std::shared_ptr<AVBufferQueueProducer> GetLocalProducer() = 0;
+  virtual std::shared_ptr<AVBufferQueueConsumer> GetLocalConsumer() = 0;
 
-    // 跨进程对象智能指针
-    virtual sptr<AVBufferQueueProducer> GetProducer() = 0;
-    virtual sptr<AVBufferQueueConsumer> GetConsumer() = 0;
+  // 跨进程对象智能指针
+  virtual sptr<AVBufferQueueProducer> GetProducer() = 0;
+  virtual sptr<AVBufferQueueConsumer> GetConsumer() = 0;
 
-    virtual sptr<Surface> GetSurfaceAsProducer() = 0;
-    virtual sptr<Surface> GetSurfaceAsConsumer() = 0;
+  virtual sptr<Surface> GetSurfaceAsProducer() = 0;
+  virtual sptr<Surface> GetSurfaceAsConsumer() = 0;
 
-    virtual uint32_t GetQueueSize() = 0;
-    virtual Status SetQueueSize(uint32_t size) = 0;
-    virtual bool IsBufferInQueue(const std::shared_ptr<AVBuffer>& buffer) = 0;
-    virtual Status Clear() = 0;
+  virtual uint32_t GetQueueSize() = 0;
+  virtual Status SetQueueSize(uint32_t size) = 0;
+  virtual bool IsBufferInQueue(const std::shared_ptr<AVBuffer> &buffer) = 0;
+  virtual Status Clear() = 0;
 };
 
 } // namespace Media

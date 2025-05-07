@@ -19,9 +19,9 @@
 namespace OHOS::Rosen {
 class RSDelegate {
 public:
-    virtual ~RSDelegate() = default;
+  virtual ~RSDelegate() = default;
 
-    virtual void Repaint() = 0;
+  virtual void Repaint() = 0;
 };
 } // namespace OHOS::Rosen
 

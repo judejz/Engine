@@ -19,75 +19,77 @@
 
 namespace OHOS::Ace {
 
-SvgLine::SvgLine() : SvgNode()
-{
-    component_ = AceType::MakeRefPtr<SvgLineComponent>();
+SvgLine::SvgLine() : SvgNode() {
+  component_ = AceType::MakeRefPtr<SvgLineComponent>();
 }
 
-RefPtr<SvgNode> SvgLine::Create()
-{
-    return AceType::MakeRefPtr<SvgLine>();
+RefPtr<SvgNode> SvgLine::Create() { return AceType::MakeRefPtr<SvgLine>(); }
+
+void SvgLine::SetAttr(const std::string &name, const std::string &value) {
+  component_->GetDeclaration()->SetSpecializedAttr(std::make_pair(name, value));
 }
 
-void SvgLine::SetAttr(const std::string& name, const std::string& value)
-{
-    component_->GetDeclaration()->SetSpecializedAttr(std::make_pair(name, value));
+void SvgLine::AppendChild(const RefPtr<SvgNode> &child) {
+  component_->AppendChild(child->GetComponent());
 }
 
-void SvgLine::AppendChild(const RefPtr<SvgNode>& child)
-{
-    component_->AppendChild(child->GetComponent());
-}
-
-RefPtr<RenderNode> SvgLine::CreateRender(
-    const LayoutParam& layoutParam, const RefPtr<SvgBaseDeclaration>& parent, bool useBox)
-{
-    component_->Inherit(parent);
-    auto href = component_->GetDeclaration()->GetFillState().GetHref();
-    if (!href.empty()) {
-        auto gradient = GetGradient(href);
-        if (gradient) {
-            component_->GetDeclaration()->SetGradient(gradient.value());
-        }
+RefPtr<RenderNode>
+SvgLine::CreateRender(const LayoutParam &layoutParam,
+                      const RefPtr<SvgBaseDeclaration> &parent, bool useBox) {
+  component_->Inherit(parent);
+  auto href = component_->GetDeclaration()->GetFillState().GetHref();
+  if (!href.empty()) {
+    auto gradient = GetGradient(href);
+    if (gradient) {
+      component_->GetDeclaration()->SetGradient(gradient.value());
     }
-    auto renderNode = AceType::DynamicCast<RenderSvgLine>(component_->CreateRenderNode());
-    if (!renderNode) {
-        LOGE("create renderNode failed");
-        return nullptr;
-    }
-    renderNode->Attach(context_);
-    renderNode->Update(component_);
-    if (!useBox) {
-        return renderNode;
-    }
+  }
+  auto renderNode =
+      AceType::DynamicCast<RenderSvgLine>(component_->CreateRenderNode());
+  if (!renderNode) {
+    LOGE("create renderNode failed");
+    return nullptr;
+  }
+  renderNode->Attach(context_);
+  renderNode->Update(component_);
+  if (!useBox) {
+    return renderNode;
+  }
 
-    auto boxComponent = CreateBoxComponent(layoutParam, component_->GetDeclaration()->GetClipPathHref());
-    auto renderBox = boxComponent->CreateRenderNode();
-    renderBox->Attach(context_);
-    renderBox->Update(boxComponent);
-    renderBox->AddChild(renderNode);
-    return renderBox;
+  auto boxComponent = CreateBoxComponent(
+      layoutParam, component_->GetDeclaration()->GetClipPathHref());
+  auto renderBox = boxComponent->CreateRenderNode();
+  renderBox->Attach(context_);
+  renderBox->Update(boxComponent);
+  renderBox->AddChild(renderNode);
+  return renderBox;
 }
 
 #ifndef USE_ROSEN_DRAWING
-SkPath SvgLine::AsPath(const Size& viewPort) const
-{
-    SkPath path;
-    path.moveTo(ConvertDimensionToPx(component_->GetX1(), viewPort, SvgLengthType::HORIZONTAL),
-        ConvertDimensionToPx(component_->GetY1(), viewPort, SvgLengthType::VERTICAL));
-    path.lineTo(ConvertDimensionToPx(component_->GetX2(), viewPort, SvgLengthType::HORIZONTAL),
-        ConvertDimensionToPx(component_->GetY2(), viewPort, SvgLengthType::VERTICAL));
-    return path;
+SkPath SvgLine::AsPath(const Size &viewPort) const {
+  SkPath path;
+  path.moveTo(ConvertDimensionToPx(component_->GetX1(), viewPort,
+                                   SvgLengthType::HORIZONTAL),
+              ConvertDimensionToPx(component_->GetY1(), viewPort,
+                                   SvgLengthType::VERTICAL));
+  path.lineTo(ConvertDimensionToPx(component_->GetX2(), viewPort,
+                                   SvgLengthType::HORIZONTAL),
+              ConvertDimensionToPx(component_->GetY2(), viewPort,
+                                   SvgLengthType::VERTICAL));
+  return path;
 }
 #else
-RSPath SvgLine::AsPath(const Size& viewPort) const
-{
-    RSPath path;
-    path.MoveTo(ConvertDimensionToPx(component_->GetX1(), viewPort, SvgLengthType::HORIZONTAL),
-        ConvertDimensionToPx(component_->GetY1(), viewPort, SvgLengthType::VERTICAL));
-    path.LineTo(ConvertDimensionToPx(component_->GetX2(), viewPort, SvgLengthType::HORIZONTAL),
-        ConvertDimensionToPx(component_->GetY2(), viewPort, SvgLengthType::VERTICAL));
-    return path;
+RSPath SvgLine::AsPath(const Size &viewPort) const {
+  RSPath path;
+  path.MoveTo(ConvertDimensionToPx(component_->GetX1(), viewPort,
+                                   SvgLengthType::HORIZONTAL),
+              ConvertDimensionToPx(component_->GetY1(), viewPort,
+                                   SvgLengthType::VERTICAL));
+  path.LineTo(ConvertDimensionToPx(component_->GetX2(), viewPort,
+                                   SvgLengthType::HORIZONTAL),
+              ConvertDimensionToPx(component_->GetY2(), viewPort,
+                                   SvgLengthType::VERTICAL));
+  return path;
 }
 #endif
 

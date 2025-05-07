@@ -19,9 +19,9 @@
 #include <mutex>
 
 #include "dynamic_font_style_set.h"
+#include "texgine/utils/exlog.h"
 #include "texgine_exception.h"
 #include "texgine_stream.h"
-#include "texgine/utils/exlog.h"
 #include "typeface.h"
 #include "variant_font_style_set.h"
 
@@ -32,57 +32,58 @@ namespace TextEngine {
 #define PARAMETERERROR 1
 #define APIERROR 2
 
-std::shared_ptr<ThemeFontProvider> ThemeFontProvider::GetInstance() noexcept(true)
-{
+std::shared_ptr<ThemeFontProvider>
+ThemeFontProvider::GetInstance() noexcept(true) {
+  if (tfp == nullptr) {
+    static std::mutex mutex;
+    std::lock_guard<std::mutex> lock(mutex);
     if (tfp == nullptr) {
-        static std::mutex mutex;
-        std::lock_guard<std::mutex> lock(mutex);
-        if (tfp == nullptr) {
-            tfp.reset(new ThemeFontProvider());
-        }
+      tfp.reset(new ThemeFontProvider());
     }
-    return tfp;
+  }
+  return tfp;
 }
 
-int ThemeFontProvider::LoadFont(const std::string &familyName, const void *data, size_t datalen) noexcept(true)
-{
-    if (familyName.empty() || data == nullptr) {
-        familyName_ = "";
-        themeFontStyleSet_ = nullptr;
-        return SUCCESS;
-    }
-
-    if (datalen == 0) {
-        LOGEX_FUNC_LINE(ERROR) << "datalen is 0!";
-        return PARAMETERERROR;
-    }
-
-    auto stream = TexgineMemoryStream::MakeCopy(data, datalen);
-    if (stream == nullptr) {
-        LOGEX_FUNC_LINE(ERROR) << "stream is nullptr!";
-        return APIERROR;
-    }
-
-    auto texgineTypeface = TexgineTypeface::MakeFromStream(std::move(stream));
-    if (texgineTypeface == nullptr) {
-        LOGEX_FUNC_LINE(ERROR) << "texgineTypeface is nullptr!";
-        return APIERROR;
-    }
-
-    auto typeface = std::make_unique<Typeface>(texgineTypeface);
-    LOGEX_FUNC_LINE_DEBUG() << "load font name:" << familyName;
-    auto dfss = std::make_shared<DynamicFontStyleSet>(std::move(typeface));
-    familyName_ = familyName;
-    themeFontStyleSet_.reset(new VariantFontStyleSet(dfss));
+int ThemeFontProvider::LoadFont(const std::string &familyName, const void *data,
+                                size_t datalen) noexcept(true) {
+  if (familyName.empty() || data == nullptr) {
+    familyName_ = "";
+    themeFontStyleSet_ = nullptr;
     return SUCCESS;
+  }
+
+  if (datalen == 0) {
+    LOGEX_FUNC_LINE(ERROR) << "datalen is 0!";
+    return PARAMETERERROR;
+  }
+
+  auto stream = TexgineMemoryStream::MakeCopy(data, datalen);
+  if (stream == nullptr) {
+    LOGEX_FUNC_LINE(ERROR) << "stream is nullptr!";
+    return APIERROR;
+  }
+
+  auto texgineTypeface = TexgineTypeface::MakeFromStream(std::move(stream));
+  if (texgineTypeface == nullptr) {
+    LOGEX_FUNC_LINE(ERROR) << "texgineTypeface is nullptr!";
+    return APIERROR;
+  }
+
+  auto typeface = std::make_unique<Typeface>(texgineTypeface);
+  LOGEX_FUNC_LINE_DEBUG() << "load font name:" << familyName;
+  auto dfss = std::make_shared<DynamicFontStyleSet>(std::move(typeface));
+  familyName_ = familyName;
+  themeFontStyleSet_.reset(new VariantFontStyleSet(dfss));
+  return SUCCESS;
 }
 
-std::shared_ptr<VariantFontStyleSet> ThemeFontProvider::MatchFamily(const std::string &familyName) noexcept(true)
-{
-    if (themeFontStyleSet_ != nullptr && (familyName == familyName_ || familyName.empty())) {
-        return themeFontStyleSet_;
-    }
-    return nullptr;
+std::shared_ptr<VariantFontStyleSet>
+ThemeFontProvider::MatchFamily(const std::string &familyName) noexcept(true) {
+  if (themeFontStyleSet_ != nullptr &&
+      (familyName == familyName_ || familyName.empty())) {
+    return themeFontStyleSet_;
+  }
+  return nullptr;
 }
 } // namespace TextEngine
 } // namespace Rosen

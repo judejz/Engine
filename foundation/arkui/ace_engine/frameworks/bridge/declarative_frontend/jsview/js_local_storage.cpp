@@ -20,63 +20,61 @@
 
 namespace OHOS::Ace::Framework {
 
-thread_local std::unordered_map<int32_t, JSRef<JSObject>> JSLocalStorage::storages_;
+thread_local std::unordered_map<int32_t, JSRef<JSObject>>
+    JSLocalStorage::storages_;
 
 JSLocalStorage::JSLocalStorage() {}
 
 JSLocalStorage::~JSLocalStorage() {}
 
-void JSLocalStorage::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSLocalStorage>::Declare("NativeLocalStorage");
-    JSClass<JSLocalStorage>::StaticMethod("GetShared", JSLocalStorage::GetShared);
-    JSClass<JSLocalStorage>::Bind(globalObj, ConstructorCallback, DestructorCallback);
+void JSLocalStorage::JSBind(BindingTarget globalObj) {
+  JSClass<JSLocalStorage>::Declare("NativeLocalStorage");
+  JSClass<JSLocalStorage>::StaticMethod("GetShared", JSLocalStorage::GetShared);
+  JSClass<JSLocalStorage>::Bind(globalObj, ConstructorCallback,
+                                DestructorCallback);
 }
 
-void JSLocalStorage::ConstructorCallback(const JSCallbackInfo& info)
-{
-    auto* instance = new JSLocalStorage();
-    instance->IncRefCount();
-    info.SetReturnValue(instance);
+void JSLocalStorage::ConstructorCallback(const JSCallbackInfo &info) {
+  auto *instance = new JSLocalStorage();
+  instance->IncRefCount();
+  info.SetReturnValue(instance);
 }
 
-void JSLocalStorage::DestructorCallback(JSLocalStorage* instance)
-{
-    instance->DecRefCount();
+void JSLocalStorage::DestructorCallback(JSLocalStorage *instance) {
+  instance->DecRefCount();
 }
 
-void JSLocalStorage::AddStorage(int32_t key, const JSRef<JSObject>& value)
-{
-    if (storages_.find(key) != storages_.end()) {
-        LOGW("A local storage already exists for key %d", key);
-        return;
-    }
+void JSLocalStorage::AddStorage(int32_t key, const JSRef<JSObject> &value) {
+  if (storages_.find(key) != storages_.end()) {
+    LOGW("A local storage already exists for key %d", key);
+    return;
+  }
 
-    storages_.emplace(key, value);
+  storages_.emplace(key, value);
 }
 
-void JSLocalStorage::RemoveStorage(int32_t key)
-{
-    auto it = storages_.find(key);
-    if (it != storages_.end()) {
-        storages_.erase(it);
-    } else {
-        LOGW("A local storage with key %{public}d does not exist!", key);
-    }
+void JSLocalStorage::RemoveStorage(int32_t key) {
+  auto it = storages_.find(key);
+  if (it != storages_.end()) {
+    storages_.erase(it);
+  } else {
+    LOGW("A local storage with key %{public}d does not exist!", key);
+  }
 }
 
-void JSLocalStorage::GetShared(const JSCallbackInfo& info)
-{
-    int32_t currentInstance = Container::CurrentIdSafely();
-    if (currentInstance >= MIN_SUBCONTAINER_ID && currentInstance < MIN_PLUGIN_SUBCONTAINER_ID) {
-        currentInstance = SubwindowManager::GetInstance()->GetParentContainerId(currentInstance);
-    }
-    auto it = storages_.find(currentInstance);
-    if (it == storages_.end()) {
-        LOGW("LocalStorage with ID %{public}d not found!", currentInstance);
-        return;
-    }
-    info.SetReturnValue(it->second);
+void JSLocalStorage::GetShared(const JSCallbackInfo &info) {
+  int32_t currentInstance = Container::CurrentIdSafely();
+  if (currentInstance >= MIN_SUBCONTAINER_ID &&
+      currentInstance < MIN_PLUGIN_SUBCONTAINER_ID) {
+    currentInstance =
+        SubwindowManager::GetInstance()->GetParentContainerId(currentInstance);
+  }
+  auto it = storages_.find(currentInstance);
+  if (it == storages_.end()) {
+    LOGW("LocalStorage with ID %{public}d not found!", currentInstance);
+    return;
+  }
+  info.SetReturnValue(it->second);
 }
 
 } // namespace OHOS::Ace::Framework

@@ -24,59 +24,66 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string, std::function<std::string(const ToggleComposedElement&)>> CREATE_JSON_MAP {
-    { "isOn", [](const ToggleComposedElement& inspector) { return inspector.GetChecked(); } },
-    { "selectedColor", [](const ToggleComposedElement& inspector) { return inspector.GetSelectedColor(); } },
-    { "type", [](const ToggleComposedElement& inspector) { return inspector.GetToggleType(); } }
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const ToggleComposedElement &)>>
+    CREATE_JSON_MAP{{"isOn",
+                     [](const ToggleComposedElement &inspector) {
+                       return inspector.GetChecked();
+                     }},
+                    {"selectedColor",
+                     [](const ToggleComposedElement &inspector) {
+                       return inspector.GetSelectedColor();
+                     }},
+                    {"type", [](const ToggleComposedElement &inspector) {
+                       return inspector.GetToggleType();
+                     }}};
 
 } // namespace
 
-void ToggleComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(std::string("isOn: ").append(GetChecked()));
-    DumpLog::GetInstance().AddDesc(std::string("selectedColor: ").append(GetSelectedColor()));
-    DumpLog::GetInstance().AddDesc(std::string("type: ").append(GetToggleType()));
+void ToggleComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(std::string("isOn: ").append(GetChecked()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("selectedColor: ").append(GetSelectedColor()));
+  DumpLog::GetInstance().AddDesc(std::string("type: ").append(GetToggleType()));
 }
 
-std::unique_ptr<JsonValue> ToggleComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    return resultJson;
+std::unique_ptr<JsonValue> ToggleComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
 }
 
-std::string ToggleComposedElement::GetChecked() const
-{
-    auto renderToggle = GetRenderToggle();
-    auto checked = renderToggle ? renderToggle->GetToggleComponent()->GetCheckedState() : false;
-    return ConvertBoolToString(checked);
+std::string ToggleComposedElement::GetChecked() const {
+  auto renderToggle = GetRenderToggle();
+  auto checked = renderToggle
+                     ? renderToggle->GetToggleComponent()->GetCheckedState()
+                     : false;
+  return ConvertBoolToString(checked);
 }
 
-std::string ToggleComposedElement::GetToggleType() const
-{
-    return std::string("ToggleType.Button");
+std::string ToggleComposedElement::GetToggleType() const {
+  return std::string("ToggleType.Button");
 }
 
-std::string ToggleComposedElement::GetSelectedColor() const
-{
-    auto renderToggle = GetRenderToggle();
-    if (renderToggle) {
-        return renderToggle->GetToggleComponent()->GetCheckedColor().ColorToString();
-    }
-    return "";
+std::string ToggleComposedElement::GetSelectedColor() const {
+  auto renderToggle = GetRenderToggle();
+  if (renderToggle) {
+    return renderToggle->GetToggleComponent()
+        ->GetCheckedColor()
+        .ColorToString();
+  }
+  return "";
 }
 
-RefPtr<RenderToggle> ToggleComposedElement::GetRenderToggle() const
-{
-    auto node = GetInspectorNode(ToggleElement::TypeId());
-    if (node) {
-        return AceType::DynamicCast<RenderToggle>(node);
-    }
-    return nullptr;
+RefPtr<RenderToggle> ToggleComposedElement::GetRenderToggle() const {
+  auto node = GetInspectorNode(ToggleElement::TypeId());
+  if (node) {
+    return AceType::DynamicCast<RenderToggle>(node);
+  }
+  return nullptr;
 }
 
 } // namespace OHOS::Ace::V2

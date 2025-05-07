@@ -25,34 +25,34 @@
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT DOMImageAnimator final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMImageAnimator, DOMNode);
+  DECLARE_ACE_TYPE(DOMImageAnimator, DOMNode);
 
 public:
-    DOMImageAnimator(NodeId nodeId, const std::string& nodeName);
-    ~DOMImageAnimator() override = default;
+  DOMImageAnimator(NodeId nodeId, const std::string &nodeName);
+  ~DOMImageAnimator() override = default;
 
-    void CallSpecializedMethod(const std::string& method, const std::string& args) override;
+  void CallSpecializedMethod(const std::string &method,
+                             const std::string &args) override;
 
-    const char* GetState() const;
+  const char *GetState() const;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return imageAnimator_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override {
+    return imageAnimator_;
+  }
 
-    void SetImagesAttr(std::vector<ImageProperties>& imagesAttr)
-    {
-        imagesAttr_ = std::move(imagesAttr);
-    }
+  void SetImagesAttr(std::vector<ImageProperties> &imagesAttr) {
+    imagesAttr_ = std::move(imagesAttr);
+  }
 
 protected:
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
-    void PrepareSpecializedComponent() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
+  void PrepareSpecializedComponent() override;
 
 private:
-    RefPtr<ImageAnimatorComponent> imageAnimator_;
-    std::vector<ImageProperties> imagesAttr_;
+  RefPtr<ImageAnimatorComponent> imageAnimator_;
+  std::vector<ImageProperties> imagesAttr_;
 };
 
 } // namespace OHOS::Ace::Framework

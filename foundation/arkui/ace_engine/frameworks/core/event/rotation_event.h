@@ -19,7 +19,7 @@
 namespace OHOS::Ace {
 
 struct RotationEvent final {
-    double value = 0.0;
+  double value = 0.0;
 };
 
 } // namespace OHOS::Ace

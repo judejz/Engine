@@ -26,46 +26,46 @@ class SvgDomBase;
 }
 namespace OHOS::Ace {
 struct BaseInfo {
-    bool isOffscreen;
-    bool anti;
-    PaintState paintState;
-    RefPtr<AceType> canvasPattern;
-    RefPtr<AceType> offscreenPattern;
+  bool isOffscreen;
+  bool anti;
+  PaintState paintState;
+  RefPtr<AceType> canvasPattern;
+  RefPtr<AceType> offscreenPattern;
 };
 
 struct FillTextInfo {
-    std::string text;
-    double x;
-    double y;
-    std::optional<double> maxWidth;
+  std::string text;
+  double x;
+  double y;
+  std::optional<double> maxWidth;
 };
 
 struct ImageInfo {
-    CanvasImage image;
-    double imgWidth;
-    double imgHeight;
-    RefPtr<PixelMap> pixelMap;
-    RefPtr<NG::SvgDomBase> svgDom;
-    bool isImage;
-    bool isSvg;
-    NG::SizeF imageSize;
-    ImageFit imageFit;
-    int32_t instanceId = 0;
+  CanvasImage image;
+  double imgWidth;
+  double imgHeight;
+  RefPtr<PixelMap> pixelMap;
+  RefPtr<NG::SvgDomBase> svgDom;
+  bool isImage;
+  bool isSvg;
+  NG::SizeF imageSize;
+  ImageFit imageFit;
+  int32_t instanceId = 0;
 };
 
 struct ImageSize {
-    double left;
-    double top;
-    double width;
-    double height;
+  double left;
+  double top;
+  double width;
+  double height;
 };
 
 struct BitmapMeshInfo {
-    std::vector<double> mesh;
-    double column;
-    double row;
-    RefPtr<AceType> offscreenPattern;
-    RefPtr<AceType> pool;
+  std::vector<double> mesh;
+  double column;
+  double row;
+  RefPtr<AceType> offscreenPattern;
+  RefPtr<AceType> pool;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CANVAS_RENDERER_CANVAS_RENDERER_TYPE_H

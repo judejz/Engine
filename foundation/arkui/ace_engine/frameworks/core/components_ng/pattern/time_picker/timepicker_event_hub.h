@@ -21,79 +21,71 @@
 
 namespace OHOS::Ace::NG {
 
-using TimeChangeEvent = std::function<void(const BaseEventInfo* info)>;
-using DialogEvent = std::function<void(const std::string&)>;
+using TimeChangeEvent = std::function<void(const BaseEventInfo *info)>;
+using DialogEvent = std::function<void(const std::string &)>;
 using DialogCancelEvent = std::function<void()>;
-using DialogGestureEvent = std::function<void(const GestureEvent& info)>;
+using DialogGestureEvent = std::function<void(const GestureEvent &info)>;
 using TimeChangeEventForDatePicker = std::function<void()>;
 
 class TimePickerEventHub : public EventHub {
-    DECLARE_ACE_TYPE(TimePickerEventHub, EventHub)
+  DECLARE_ACE_TYPE(TimePickerEventHub, EventHub)
 
 public:
-    TimePickerEventHub() = default;
-    ~TimePickerEventHub() override = default;
+  TimePickerEventHub() = default;
+  ~TimePickerEventHub() override = default;
 
-    void SetOnChange(TimeChangeEvent&& changeEvent)
-    {
-        changeEvent_ = std::move(changeEvent);
-    }
+  void SetOnChange(TimeChangeEvent &&changeEvent) {
+    changeEvent_ = std::move(changeEvent);
+  }
 
-    void SetOnChangeForDatePicker(TimeChangeEventForDatePicker&& changeEvent)
-    {
-        changeEventForDatePicker_ = std::move(changeEvent);
-    }
+  void SetOnChangeForDatePicker(TimeChangeEventForDatePicker &&changeEvent) {
+    changeEventForDatePicker_ = std::move(changeEvent);
+  }
 
-    void FireChangeEvent(const BaseEventInfo* info) const
-    {
-        if (selectedTimeChangeEvent_) {
-            selectedTimeChangeEvent_(info);
-        }
-        if (changeEvent_) {
-            changeEvent_(info);
-        }
-        if (changeEventForDatePicker_) {
-            changeEventForDatePicker_();
-        }
+  void FireChangeEvent(const BaseEventInfo *info) const {
+    if (selectedTimeChangeEvent_) {
+      selectedTimeChangeEvent_(info);
     }
+    if (changeEvent_) {
+      changeEvent_(info);
+    }
+    if (changeEventForDatePicker_) {
+      changeEventForDatePicker_();
+    }
+  }
 
-    void SetDialogChange(DialogEvent&& onChange)
-    {
-        DialogChangeEvent_ = std::move(onChange);
-    }
+  void SetDialogChange(DialogEvent &&onChange) {
+    DialogChangeEvent_ = std::move(onChange);
+  }
 
-    void FireDialogChangeEvent(const std::string& info) const
-    {
-        if (DialogChangeEvent_) {
-            DialogChangeEvent_(info);
-        }
+  void FireDialogChangeEvent(const std::string &info) const {
+    if (DialogChangeEvent_) {
+      DialogChangeEvent_(info);
     }
+  }
 
-    void SetDialogAcceptEvent(DialogEvent&& onChange)
-    {
-        DialogAcceptEvent_ = std::move(onChange);
-    }
+  void SetDialogAcceptEvent(DialogEvent &&onChange) {
+    DialogAcceptEvent_ = std::move(onChange);
+  }
 
-    void FireDialogAcceptEvent(const std::string& info) const
-    {
-        if (DialogAcceptEvent_) {
-            DialogAcceptEvent_(info);
-        }
+  void FireDialogAcceptEvent(const std::string &info) const {
+    if (DialogAcceptEvent_) {
+      DialogAcceptEvent_(info);
     }
+  }
 
-    void SetChangeEvent(TimeChangeEvent&& changeEvent)
-    {
-        selectedTimeChangeEvent_ = std::move(changeEvent);
-    }
+  void SetChangeEvent(TimeChangeEvent &&changeEvent) {
+    selectedTimeChangeEvent_ = std::move(changeEvent);
+  }
 
 private:
-    TimeChangeEvent changeEvent_;
-    DialogEvent DialogChangeEvent_;
-    DialogEvent DialogAcceptEvent_;
-    TimeChangeEvent selectedTimeChangeEvent_;
-    TimeChangeEventForDatePicker changeEventForDatePicker_;
+  TimeChangeEvent changeEvent_;
+  DialogEvent DialogChangeEvent_;
+  DialogEvent DialogAcceptEvent_;
+  TimeChangeEvent selectedTimeChangeEvent_;
+  TimeChangeEventForDatePicker changeEventForDatePicker_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(TimePickerEventHub);
+  ACE_DISALLOW_COPY_AND_MOVE(TimePickerEventHub);
 };
 
 } // namespace OHOS::Ace::NG

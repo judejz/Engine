@@ -27,24 +27,22 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT QRCodeLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(QRCodeLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(QRCodeLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    QRCodeLayoutAlgorithm() = default;
-    ~QRCodeLayoutAlgorithm() override = default;
+  QRCodeLayoutAlgorithm() = default;
+  ~QRCodeLayoutAlgorithm() override = default;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
-    float GetQRCodeSize() const
-    {
-        return qrCodeSize_;
-    }
+  float GetQRCodeSize() const { return qrCodeSize_; }
 
 private:
-    Color color_ = Color::BLACK;
-    Color backgroundColor_ = Color::WHITE;
-    float qrCodeSize_ = 0.0f;
+  Color color_ = Color::BLACK;
+  Color backgroundColor_ = Color::WHITE;
+  float qrCodeSize_ = 0.0f;
 };
 
 } // namespace OHOS::Ace::NG

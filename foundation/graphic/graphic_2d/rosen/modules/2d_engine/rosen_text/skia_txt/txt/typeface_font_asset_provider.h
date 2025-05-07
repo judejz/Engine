@@ -16,10 +16,10 @@
 #ifndef ROSEN_MODULES_SPTEXT_TYPEFACE_FONT_ASSET_PROVIDER_H
 #define ROSEN_MODULES_SPTEXT_TYPEFACE_FONT_ASSET_PROVIDER_H
 
+#include <mutex>
 #include <string>
 #include <unordered_map>
 #include <vector>
-#include <mutex>
 
 #include "include/core/SkFontMgr.h"
 #include "txt/font_asset_provider.h"
@@ -28,49 +28,51 @@
 namespace txt {
 class TypefaceFontStyleSet : public SkFontStyleSet {
 public:
-    TypefaceFontStyleSet();
+  TypefaceFontStyleSet();
 
-    ~TypefaceFontStyleSet() override;
+  ~TypefaceFontStyleSet() override;
 
-    void registerTypeface(sk_sp<SkTypeface> typeface);
+  void registerTypeface(sk_sp<SkTypeface> typeface);
 
-    void unregisterTypefaces();
+  void unregisterTypefaces();
 
-    int count() override;
+  int count() override;
 
-    void getStyle(int index, SkFontStyle* style, SkString* name) override;
+  void getStyle(int index, SkFontStyle *style, SkString *name) override;
 
-    SkTypeface* createTypeface(int index) override;
+  SkTypeface *createTypeface(int index) override;
 
-    SkTypeface* matchStyle(const SkFontStyle& pattern) override;
+  SkTypeface *matchStyle(const SkFontStyle &pattern) override;
 
 private:
-    std::vector<sk_sp<SkTypeface>> typefaces_;
+  std::vector<sk_sp<SkTypeface>> typefaces_;
 
-    DISALLOW_COPY_AND_ASSIGN(TypefaceFontStyleSet);
+  DISALLOW_COPY_AND_ASSIGN(TypefaceFontStyleSet);
 };
 
 class TypefaceFontAssetProvider : public FontAssetProvider {
 public:
-    TypefaceFontAssetProvider();
-    ~TypefaceFontAssetProvider() override;
+  TypefaceFontAssetProvider();
+  ~TypefaceFontAssetProvider() override;
 
-    void RegisterTypeface(sk_sp<SkTypeface> typeface);
+  void RegisterTypeface(sk_sp<SkTypeface> typeface);
 
-    void RegisterTypeface(sk_sp<SkTypeface> typeface, std::string familyNameAlias);
+  void RegisterTypeface(sk_sp<SkTypeface> typeface,
+                        std::string familyNameAlias);
 
-    size_t GetFamilyCount() const override;
+  size_t GetFamilyCount() const override;
 
-    std::string GetFamilyName(int index) const override;
+  std::string GetFamilyName(int index) const override;
 
-    SkFontStyleSet* MatchFamily(const std::string& familyName) override;
+  SkFontStyleSet *MatchFamily(const std::string &familyName) override;
 
 private:
-    std::unordered_map<std::string, sk_sp<TypefaceFontStyleSet>> registeredFamilies_;
-    std::vector<std::string> familyNames_;
-    mutable std::mutex assetMutex_;
+  std::unordered_map<std::string, sk_sp<TypefaceFontStyleSet>>
+      registeredFamilies_;
+  std::vector<std::string> familyNames_;
+  mutable std::mutex assetMutex_;
 
-    DISALLOW_COPY_AND_ASSIGN(TypefaceFontAssetProvider);
+  DISALLOW_COPY_AND_ASSIGN(TypefaceFontAssetProvider);
 };
 } // namespace txt
 

@@ -23,34 +23,29 @@ namespace OHOS {
 namespace Rosen {
 class WebGLSync final : public NExporter, public WebGLObject {
 public:
-    inline static const std::string className = "WebGLSync";
-    inline static const int objectType = WEBGL_OBJECT_SYNC;
+  inline static const std::string className = "WebGLSync";
+  inline static const int objectType = WEBGL_OBJECT_SYNC;
 
-    bool Export(napi_env env, napi_value exports) override;
+  bool Export(napi_env env, napi_value exports) override;
 
-    std::string GetClassName() override;
+  std::string GetClassName() override;
 
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static NVal CreateObjectInstance(napi_env env, WebGLSync **instance)
-    {
-        return WebGLObject::CreateObjectInstance<WebGLSync>(env, instance);
-    }
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static NVal CreateObjectInstance(napi_env env, WebGLSync **instance) {
+    return WebGLObject::CreateObjectInstance<WebGLSync>(env, instance);
+  }
 
-    void SetSync(int64_t sync)
-    {
-        sync_ = sync;
-    }
+  void SetSync(int64_t sync) { sync_ = sync; }
 
-    int64_t GetSync() const
-    {
-        return sync_;
-    }
+  int64_t GetSync() const { return sync_; }
 
-    explicit WebGLSync() : sync_(0) {};
-    WebGLSync(napi_env env, napi_value exports) : NExporter(env, exports), sync_(0) {};
-    ~WebGLSync() {};
+  explicit WebGLSync() : sync_(0){};
+  WebGLSync(napi_env env, napi_value exports)
+      : NExporter(env, exports), sync_(0){};
+  ~WebGLSync(){};
+
 private:
-    int64_t sync_;
+  int64_t sync_;
 };
 } // namespace Rosen
 } // namespace OHOS

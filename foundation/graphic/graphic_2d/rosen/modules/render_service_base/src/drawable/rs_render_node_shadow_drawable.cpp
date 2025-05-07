@@ -22,40 +22,42 @@
 namespace OHOS::Rosen::DrawableV2 {
 
 RSRenderNodeShadowDrawable::RSRenderNodeShadowDrawable(
-    std::shared_ptr<const RSRenderNode> node, std::shared_ptr<RSRenderNodeDrawableAdapter> nodeDrawable)
-    : RSRenderNodeDrawableAdapter(std::move(node)), nodeDrawable_(std::move(nodeDrawable))
-{
-    // tell associated RSRenderNodeDrawableAdapter to skip shadow, as we take care of drawing shadow
-    // Planning: directly set skip type (a RT flag!) here may cause shadow display error in some cases
-    nodeDrawable_->SetSkip(SkipType::SKIP_SHADOW);
+    std::shared_ptr<const RSRenderNode> node,
+    std::shared_ptr<RSRenderNodeDrawableAdapter> nodeDrawable)
+    : RSRenderNodeDrawableAdapter(std::move(node)),
+      nodeDrawable_(std::move(nodeDrawable)) {
+  // tell associated RSRenderNodeDrawableAdapter to skip shadow, as we take care
+  // of drawing shadow Planning: directly set skip type (a RT flag!) here may
+  // cause shadow display error in some cases
+  nodeDrawable_->SetSkip(SkipType::SKIP_SHADOW);
 }
 
-void RSRenderNodeShadowDrawable::Draw(Drawing::Canvas& canvas)
-{
-    // rect is not directly used, make a dummy rect
-    static const Drawing::Rect rect;
+void RSRenderNodeShadowDrawable::Draw(Drawing::Canvas &canvas) {
+  // rect is not directly used, make a dummy rect
+  static const Drawing::Rect rect;
 
-    auto shadowIndex = nodeDrawable_->drawCmdIndex_.shadowIndex_;
-    if (shadowIndex == -1) {
-        return;
-    }
+  auto shadowIndex = nodeDrawable_->drawCmdIndex_.shadowIndex_;
+  if (shadowIndex == -1) {
+    return;
+  }
 
-    const auto& params = nodeDrawable_->GetRenderParams();
-    if (!params) {
-        RS_LOGE("params is nullptr");
-        return;
-    }
-    if (!params->GetShouldPaint()) {
-        return;
-    }
-    auto paintFilterCanvas = static_cast<RSPaintFilterCanvas*>(&canvas);
-    RSAutoCanvasRestore acr(paintFilterCanvas, RSPaintFilterCanvas::SaveType::kCanvasAndAlpha);
-    params->ApplyAlphaAndMatrixToCanvas(*paintFilterCanvas);
-    
-    // PLANNING: add support for op drop
+  const auto &params = nodeDrawable_->GetRenderParams();
+  if (!params) {
+    RS_LOGE("params is nullptr");
+    return;
+  }
+  if (!params->GetShouldPaint()) {
+    return;
+  }
+  auto paintFilterCanvas = static_cast<RSPaintFilterCanvas *>(&canvas);
+  RSAutoCanvasRestore acr(paintFilterCanvas,
+                          RSPaintFilterCanvas::SaveType::kCanvasAndAlpha);
+  params->ApplyAlphaAndMatrixToCanvas(*paintFilterCanvas);
 
-    for (auto i = 0; i <= shadowIndex; i++) {
-        nodeDrawable_->drawCmdList_[i](&canvas, &rect);
-    }
+  // PLANNING: add support for op drop
+
+  for (auto i = 0; i <= shadowIndex; i++) {
+    nodeDrawable_->drawCmdList_[i](&canvas, &rect);
+  }
 }
 } // namespace OHOS::Rosen::DrawableV2

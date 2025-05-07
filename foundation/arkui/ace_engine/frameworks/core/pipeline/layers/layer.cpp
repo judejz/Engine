@@ -21,25 +21,24 @@
 
 namespace OHOS::Ace::Flutter {
 
-void Layer::AddChildren(const RefPtr<Layer>& layer)
-{
-    auto it = std::find(children_.begin(), children_.end(), layer);
-    if (it == children_.end()) {
-        layer->SetParent(AceType::Claim(this));
-        children_.push_back(layer);
-    }
+void Layer::AddChildren(const RefPtr<Layer> &layer) {
+  auto it = std::find(children_.begin(), children_.end(), layer);
+  if (it == children_.end()) {
+    layer->SetParent(AceType::Claim(this));
+    children_.push_back(layer);
+  }
 }
 
-void Layer::DumpTree(int32_t depth)
-{
-    if (DumpLog::GetInstance().GetDumpFile()) {
-        Dump();
-        DumpLog::GetInstance().Print(depth, AceType::TypeName(this), children_.size());
-    }
+void Layer::DumpTree(int32_t depth) {
+  if (DumpLog::GetInstance().GetDumpFile()) {
+    Dump();
+    DumpLog::GetInstance().Print(depth, AceType::TypeName(this),
+                                 children_.size());
+  }
 
-    for (const auto& item : children_) {
-        item->DumpTree(depth + 1);
-    }
+  for (const auto &item : children_) {
+    item->DumpTree(depth + 1);
+  }
 }
 
 } // namespace OHOS::Ace::Flutter

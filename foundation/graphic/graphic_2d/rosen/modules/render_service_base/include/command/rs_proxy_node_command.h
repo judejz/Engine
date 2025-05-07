@@ -23,20 +23,23 @@ namespace OHOS {
 namespace Rosen {
 
 enum RSProxyNodeCommandType : uint16_t {
-    PROXY_NODE_CREATE,
-    PROXY_NODE_RESET_CONTEXT_VARIABLE_CACHE,
-    REMOVE_MODIFIERS,
+  PROXY_NODE_CREATE,
+  PROXY_NODE_RESET_CONTEXT_VARIABLE_CACHE,
+  REMOVE_MODIFIERS,
 };
 
 class RSB_EXPORT ProxyNodeCommandHelper {
 public:
-    static void Create(RSContext& context, NodeId id, NodeId target);
-    static void ResetContextVariableCache(RSContext& context, NodeId id);
+  static void Create(RSContext &context, NodeId id, NodeId target);
+  static void ResetContextVariableCache(RSContext &context, NodeId id);
 };
 
-ADD_COMMAND(RSProxyNodeCreate, ARG(PROXY_NODE, PROXY_NODE_CREATE, ProxyNodeCommandHelper::Create, NodeId, NodeId))
+ADD_COMMAND(RSProxyNodeCreate,
+            ARG(PROXY_NODE, PROXY_NODE_CREATE, ProxyNodeCommandHelper::Create,
+                NodeId, NodeId))
 ADD_COMMAND(RSProxyNodeResetContextVariableCache,
-    ARG(PROXY_NODE, PROXY_NODE_RESET_CONTEXT_VARIABLE_CACHE, ProxyNodeCommandHelper::ResetContextVariableCache, NodeId))
+            ARG(PROXY_NODE, PROXY_NODE_RESET_CONTEXT_VARIABLE_CACHE,
+                ProxyNodeCommandHelper::ResetContextVariableCache, NodeId))
 
 } // namespace Rosen
 } // namespace OHOS

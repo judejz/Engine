@@ -32,257 +32,272 @@ namespace OHOS::Ace {
 std::unique_ptr<ListItemModel> ListItemModel::instance_ = nullptr;
 std::mutex ListItemModel::mutex_;
 
-ListItemModel* ListItemModel::GetInstance()
-{
+ListItemModel *ListItemModel::GetInstance() {
+  if (!instance_) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::ListItemModelNG());
+      instance_.reset(new NG::ListItemModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::ListItemModelNG());
-            } else {
-                instance_.reset(new Framework::ListItemModelImpl());
-            }
+      if (Container::IsCurrentUseNewPipeline()) {
+        instance_.reset(new NG::ListItemModelNG());
+      } else {
+        instance_.reset(new Framework::ListItemModelImpl());
+      }
 #endif
-        }
     }
-    return instance_.get();
+  }
+  return instance_.get();
 }
 
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::NG {
 
-void ListItemModelNG::Create(std::function<void(int32_t)>&& deepRenderFunc, V2::ListItemStyle listItemStyle)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::LIST_ITEM_ETS_TAG, nodeId);
-    if (deepRenderFunc) {
-        auto deepRender = [nodeId, deepRenderFunc = std::move(deepRenderFunc)]() -> RefPtr<UINode> {
-            CHECK_NULL_RETURN(deepRenderFunc, nullptr);
-            ScopedViewStackProcessor scopedViewStackProcessor;
-            deepRenderFunc(nodeId);
-            return ViewStackProcessor::GetInstance()->Finish();
-        };
-        auto frameNode = ScrollableItemPool::GetInstance().Allocate(V2::LIST_ITEM_ETS_TAG, nodeId,
-            [shallowBuilder = AceType::MakeRefPtr<ShallowBuilder>(std::move(deepRender)), itemStyle = listItemStyle]() {
-                return AceType::MakeRefPtr<ListItemPattern>(shallowBuilder, itemStyle);
-            });
-        stack->Push(frameNode);
-    } else {
-        auto frameNode = FrameNode::GetOrCreateFrameNode(V2::LIST_ITEM_ETS_TAG, nodeId,
-            [listItemStyle]() { return AceType::MakeRefPtr<ListItemPattern>(nullptr, listItemStyle); });
-        stack->Push(frameNode);
-    }
-}
-
-void ListItemModelNG::Create()
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    auto frameNode = FrameNode::GetOrCreateFrameNode(V2::LIST_ITEM_ETS_TAG, nodeId,
-        []() { return AceType::MakeRefPtr<ListItemPattern>(nullptr, V2::ListItemStyle::NONE); });
+void ListItemModelNG::Create(std::function<void(int32_t)> &&deepRenderFunc,
+                             V2::ListItemStyle listItemStyle) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::LIST_ITEM_ETS_TAG, nodeId);
+  if (deepRenderFunc) {
+    auto deepRender = [nodeId, deepRenderFunc = std::move(
+                                   deepRenderFunc)]() -> RefPtr<UINode> {
+      CHECK_NULL_RETURN(deepRenderFunc, nullptr);
+      ScopedViewStackProcessor scopedViewStackProcessor;
+      deepRenderFunc(nodeId);
+      return ViewStackProcessor::GetInstance()->Finish();
+    };
+    auto frameNode = ScrollableItemPool::GetInstance().Allocate(
+        V2::LIST_ITEM_ETS_TAG, nodeId,
+        [shallowBuilder =
+             AceType::MakeRefPtr<ShallowBuilder>(std::move(deepRender)),
+         itemStyle = listItemStyle]() {
+          return AceType::MakeRefPtr<ListItemPattern>(shallowBuilder,
+                                                      itemStyle);
+        });
     stack->Push(frameNode);
+  } else {
+    auto frameNode = FrameNode::GetOrCreateFrameNode(
+        V2::LIST_ITEM_ETS_TAG, nodeId, [listItemStyle]() {
+          return AceType::MakeRefPtr<ListItemPattern>(nullptr, listItemStyle);
+        });
+    stack->Push(frameNode);
+  }
 }
 
-void ListItemModelNG::OnDidPop()
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<ListItemPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->OnDidPop();
+void ListItemModelNG::Create() {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::LIST_ITEM_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<ListItemPattern>(nullptr,
+                                                    V2::ListItemStyle::NONE);
+      });
+  stack->Push(frameNode);
 }
 
-RefPtr<FrameNode> ListItemModelNG::CreateFrameNode(int32_t nodeId)
-{
-    auto frameNode = FrameNode::CreateFrameNode(V2::LIST_ITEM_ETS_TAG, nodeId,
-        AceType::MakeRefPtr<ListItemPattern>(nullptr, V2::ListItemStyle::NONE));
-    return frameNode;
+void ListItemModelNG::OnDidPop() {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<ListItemPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->OnDidPop();
+}
+
+RefPtr<FrameNode> ListItemModelNG::CreateFrameNode(int32_t nodeId) {
+  auto frameNode = FrameNode::CreateFrameNode(
+      V2::LIST_ITEM_ETS_TAG, nodeId,
+      AceType::MakeRefPtr<ListItemPattern>(nullptr, V2::ListItemStyle::NONE));
+  return frameNode;
 }
 
 // use SetDeleteArea to update builder function
-void ListItemModelNG::SetSwiperAction(std::function<void()>&& startAction, std::function<void()>&& endAction,
-    OnOffsetChangeFunc&& onOffsetChangeFunc, V2::SwipeEdgeEffect edgeEffect)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<ListItemPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->SetOffsetChangeCallBack(std::move(onOffsetChangeFunc));
-    ACE_UPDATE_LAYOUT_PROPERTY(ListItemLayoutProperty, EdgeEffect, edgeEffect);
+void ListItemModelNG::SetSwiperAction(std::function<void()> &&startAction,
+                                      std::function<void()> &&endAction,
+                                      OnOffsetChangeFunc &&onOffsetChangeFunc,
+                                      V2::SwipeEdgeEffect edgeEffect) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<ListItemPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->SetOffsetChangeCallBack(std::move(onOffsetChangeFunc));
+  ACE_UPDATE_LAYOUT_PROPERTY(ListItemLayoutProperty, EdgeEffect, edgeEffect);
 }
 
-void ListItemModelNG::SetSticky(V2::StickyMode stickyMode)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(ListItemLayoutProperty, StickyMode, stickyMode);
+void ListItemModelNG::SetSticky(V2::StickyMode stickyMode) {
+  ACE_UPDATE_LAYOUT_PROPERTY(ListItemLayoutProperty, StickyMode, stickyMode);
 }
 
-void ListItemModelNG::SetEditMode(uint32_t editMode)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(ListItemLayoutProperty, EditMode, editMode);
+void ListItemModelNG::SetEditMode(uint32_t editMode) {
+  ACE_UPDATE_LAYOUT_PROPERTY(ListItemLayoutProperty, EditMode, editMode);
 }
 
-void ListItemModelNG::SetSelectable(bool selectable)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<ListItemPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->SetSelectable(selectable);
+void ListItemModelNG::SetSelectable(bool selectable) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<ListItemPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->SetSelectable(selectable);
 }
 
-void ListItemModelNG::SetSelected(bool selected)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<ListItemPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->SetSelected(selected);
-    auto eventHub = frameNode->GetEventHub<ListItemEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetCurrentUIState(UI_STATE_SELECTED, selected);
+void ListItemModelNG::SetSelected(bool selected) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<ListItemPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->SetSelected(selected);
+  auto eventHub = frameNode->GetEventHub<ListItemEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetCurrentUIState(UI_STATE_SELECTED, selected);
 }
 
-void ListItemModelNG::SetSelectChangeEvent(std::function<void(bool)>&& changeEvent)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<ListItemEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetSelectChangeEvent(std::move(changeEvent));
+void ListItemModelNG::SetSelectChangeEvent(
+    std::function<void(bool)> &&changeEvent) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<ListItemEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetSelectChangeEvent(std::move(changeEvent));
 }
 
-void ListItemModelNG::SetSelectCallback(OnSelectFunc&& selectCallback)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<ListItemEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetOnSelect(std::move(selectCallback));
+void ListItemModelNG::SetSelectCallback(OnSelectFunc &&selectCallback) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<ListItemEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetOnSelect(std::move(selectCallback));
 }
 
-void ListItemModelNG::SetDeleteArea(std::function<void()>&& builderAction, OnDeleteEvent&& onDelete,
-    OnEnterDeleteAreaEvent&& onEnterDeleteArea, OnExitDeleteAreaEvent&& onExitDeleteArea,
-    OnStateChangedEvent&& onStateChange, const Dimension& length, bool isStartArea)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<ListItemEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    auto pattern = frameNode->GetPattern<ListItemPattern>();
-    CHECK_NULL_VOID(pattern);
-    if (isStartArea) {
-        RefPtr<NG::UINode> startNode;
-        if (builderAction) {
-            NG::ScopedViewStackProcessor builderViewStackProcessor;
-            builderAction();
-            startNode = NG::ViewStackProcessor::GetInstance()->Finish();
-        }
-        pattern->SetStartNode(startNode);
-        InstallSwiperCallBack(eventHub, std::move(onDelete), std::move(onEnterDeleteArea), std::move(onExitDeleteArea),
-            std::move(onStateChange), isStartArea);
-        ACE_UPDATE_LAYOUT_PROPERTY(ListItemLayoutProperty, StartDeleteAreaDistance, length);
-    } else {
-        RefPtr<NG::UINode> endNode;
-        if (builderAction) {
-            NG::ScopedViewStackProcessor builderViewStackProcessor;
-            builderAction();
-            endNode = NG::ViewStackProcessor::GetInstance()->Finish();
-        }
-        pattern->SetEndNode(endNode);
-        InstallSwiperCallBack(eventHub, std::move(onDelete), std::move(onEnterDeleteArea), std::move(onExitDeleteArea),
-            std::move(onStateChange), isStartArea);
-        ACE_UPDATE_LAYOUT_PROPERTY(ListItemLayoutProperty, EndDeleteAreaDistance, length);
+void ListItemModelNG::SetDeleteArea(std::function<void()> &&builderAction,
+                                    OnDeleteEvent &&onDelete,
+                                    OnEnterDeleteAreaEvent &&onEnterDeleteArea,
+                                    OnExitDeleteAreaEvent &&onExitDeleteArea,
+                                    OnStateChangedEvent &&onStateChange,
+                                    const Dimension &length, bool isStartArea) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<ListItemEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  auto pattern = frameNode->GetPattern<ListItemPattern>();
+  CHECK_NULL_VOID(pattern);
+  if (isStartArea) {
+    RefPtr<NG::UINode> startNode;
+    if (builderAction) {
+      NG::ScopedViewStackProcessor builderViewStackProcessor;
+      builderAction();
+      startNode = NG::ViewStackProcessor::GetInstance()->Finish();
     }
-}
-
-void ListItemModelNG::InstallSwiperCallBack(RefPtr<ListItemEventHub> eventHub, OnDeleteEvent&& onDelete,
-    OnEnterDeleteAreaEvent&& onEnterDeleteArea, OnExitDeleteAreaEvent&& onExitDeleteArea,
-    OnStateChangedEvent&& onStateChange, bool isStartArea)
-{
-    CHECK_NULL_VOID(eventHub);
-    if (isStartArea) {
-        eventHub->SetStartOnDelete(std::move(onDelete));
-        eventHub->SetOnEnterStartDeleteArea(std::move(onEnterDeleteArea));
-        eventHub->SetOnExitStartDeleteArea(std::move(onExitDeleteArea));
-        eventHub->SetStartOnStateChange(std::move(onStateChange));
-    } else {
-        eventHub->SetEndOnDelete(std::move(onDelete));
-        eventHub->SetOnEnterEndDeleteArea(std::move(onEnterDeleteArea));
-        eventHub->SetOnExitEndDeleteArea(std::move(onExitDeleteArea));
-        eventHub->SetEndOnStateChange(std::move(onStateChange));
+    pattern->SetStartNode(startNode);
+    InstallSwiperCallBack(
+        eventHub, std::move(onDelete), std::move(onEnterDeleteArea),
+        std::move(onExitDeleteArea), std::move(onStateChange), isStartArea);
+    ACE_UPDATE_LAYOUT_PROPERTY(ListItemLayoutProperty, StartDeleteAreaDistance,
+                               length);
+  } else {
+    RefPtr<NG::UINode> endNode;
+    if (builderAction) {
+      NG::ScopedViewStackProcessor builderViewStackProcessor;
+      builderAction();
+      endNode = NG::ViewStackProcessor::GetInstance()->Finish();
     }
+    pattern->SetEndNode(endNode);
+    InstallSwiperCallBack(
+        eventHub, std::move(onDelete), std::move(onEnterDeleteArea),
+        std::move(onExitDeleteArea), std::move(onStateChange), isStartArea);
+    ACE_UPDATE_LAYOUT_PROPERTY(ListItemLayoutProperty, EndDeleteAreaDistance,
+                               length);
+  }
 }
 
-void ListItemModelNG::SetSelected(FrameNode* frameNode, bool selected)
-{
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<ListItemPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->SetSelected(selected);
-    auto eventHub = frameNode->GetEventHub<ListItemEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetCurrentUIState(UI_STATE_SELECTED, selected);
+void ListItemModelNG::InstallSwiperCallBack(
+    RefPtr<ListItemEventHub> eventHub, OnDeleteEvent &&onDelete,
+    OnEnterDeleteAreaEvent &&onEnterDeleteArea,
+    OnExitDeleteAreaEvent &&onExitDeleteArea,
+    OnStateChangedEvent &&onStateChange, bool isStartArea) {
+  CHECK_NULL_VOID(eventHub);
+  if (isStartArea) {
+    eventHub->SetStartOnDelete(std::move(onDelete));
+    eventHub->SetOnEnterStartDeleteArea(std::move(onEnterDeleteArea));
+    eventHub->SetOnExitStartDeleteArea(std::move(onExitDeleteArea));
+    eventHub->SetStartOnStateChange(std::move(onStateChange));
+  } else {
+    eventHub->SetEndOnDelete(std::move(onDelete));
+    eventHub->SetOnEnterEndDeleteArea(std::move(onEnterDeleteArea));
+    eventHub->SetOnExitEndDeleteArea(std::move(onExitDeleteArea));
+    eventHub->SetEndOnStateChange(std::move(onStateChange));
+  }
 }
 
-void ListItemModelNG::SetSelectable(FrameNode* frameNode, bool selectable)
-{
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<ListItemPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->SetSelectable(selectable);
+void ListItemModelNG::SetSelected(FrameNode *frameNode, bool selected) {
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<ListItemPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->SetSelected(selected);
+  auto eventHub = frameNode->GetEventHub<ListItemEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetCurrentUIState(UI_STATE_SELECTED, selected);
 }
 
-void ListItemModelNG::SetDeleteArea(FrameNode* frameNode, FrameNode* buildNode, OnDeleteEvent&& onDelete,
-    OnEnterDeleteAreaEvent&& onEnterDeleteArea, OnExitDeleteAreaEvent&& onExitDeleteArea,
-    OnStateChangedEvent&& onStateChange, const Dimension& length, bool isStartArea)
-{
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<ListItemEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    auto pattern = frameNode->GetPattern<ListItemPattern>();
-    CHECK_NULL_VOID(pattern);
-    if (isStartArea) {
-        const auto startNode = AceType::Claim<UINode>(buildNode);
-        pattern->SetStartNode(startNode);
-
-        eventHub->SetStartOnDelete(std::move(onDelete));
-        eventHub->SetOnEnterStartDeleteArea(std::move(onEnterDeleteArea));
-        eventHub->SetOnExitStartDeleteArea(std::move(onExitDeleteArea));
-        eventHub->SetStartOnStateChange(std::move(onStateChange));
-        ACE_UPDATE_NODE_LAYOUT_PROPERTY(ListItemLayoutProperty, StartDeleteAreaDistance, length, frameNode);
-    } else {
-        const auto endNode = AceType::Claim<UINode>(buildNode);
-        pattern->SetEndNode(endNode);
-
-        eventHub->SetEndOnDelete(std::move(onDelete));
-        eventHub->SetOnEnterEndDeleteArea(std::move(onEnterDeleteArea));
-        eventHub->SetOnExitEndDeleteArea(std::move(onExitDeleteArea));
-        eventHub->SetEndOnStateChange(std::move(onStateChange));
-        ACE_UPDATE_NODE_LAYOUT_PROPERTY(ListItemLayoutProperty, EndDeleteAreaDistance, length, frameNode);
-    }
+void ListItemModelNG::SetSelectable(FrameNode *frameNode, bool selectable) {
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<ListItemPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->SetSelectable(selectable);
 }
 
-void ListItemModelNG::SetSwiperAction(FrameNode* frameNode, std::function<void()>&& startAction,
-    std::function<void()>&& endAction, OnOffsetChangeFunc&& onOffsetChangeFunc, V2::SwipeEdgeEffect edgeEffect)
-{
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<ListItemPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->SetOffsetChangeCallBack(std::move(onOffsetChangeFunc));
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(ListItemLayoutProperty, EdgeEffect, edgeEffect, frameNode);
+void ListItemModelNG::SetDeleteArea(FrameNode *frameNode, FrameNode *buildNode,
+                                    OnDeleteEvent &&onDelete,
+                                    OnEnterDeleteAreaEvent &&onEnterDeleteArea,
+                                    OnExitDeleteAreaEvent &&onExitDeleteArea,
+                                    OnStateChangedEvent &&onStateChange,
+                                    const Dimension &length, bool isStartArea) {
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<ListItemEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  auto pattern = frameNode->GetPattern<ListItemPattern>();
+  CHECK_NULL_VOID(pattern);
+  if (isStartArea) {
+    const auto startNode = AceType::Claim<UINode>(buildNode);
+    pattern->SetStartNode(startNode);
+
+    eventHub->SetStartOnDelete(std::move(onDelete));
+    eventHub->SetOnEnterStartDeleteArea(std::move(onEnterDeleteArea));
+    eventHub->SetOnExitStartDeleteArea(std::move(onExitDeleteArea));
+    eventHub->SetStartOnStateChange(std::move(onStateChange));
+    ACE_UPDATE_NODE_LAYOUT_PROPERTY(ListItemLayoutProperty,
+                                    StartDeleteAreaDistance, length, frameNode);
+  } else {
+    const auto endNode = AceType::Claim<UINode>(buildNode);
+    pattern->SetEndNode(endNode);
+
+    eventHub->SetEndOnDelete(std::move(onDelete));
+    eventHub->SetOnEnterEndDeleteArea(std::move(onEnterDeleteArea));
+    eventHub->SetOnExitEndDeleteArea(std::move(onExitDeleteArea));
+    eventHub->SetEndOnStateChange(std::move(onStateChange));
+    ACE_UPDATE_NODE_LAYOUT_PROPERTY(ListItemLayoutProperty,
+                                    EndDeleteAreaDistance, length, frameNode);
+  }
 }
 
-void ListItemModelNG::SetSelectCallback(FrameNode* frameNode, OnSelectFunc&& selectCallback)
-{
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<ListItemEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetOnSelect(std::move(selectCallback));
+void ListItemModelNG::SetSwiperAction(FrameNode *frameNode,
+                                      std::function<void()> &&startAction,
+                                      std::function<void()> &&endAction,
+                                      OnOffsetChangeFunc &&onOffsetChangeFunc,
+                                      V2::SwipeEdgeEffect edgeEffect) {
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<ListItemPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->SetOffsetChangeCallBack(std::move(onOffsetChangeFunc));
+  ACE_UPDATE_NODE_LAYOUT_PROPERTY(ListItemLayoutProperty, EdgeEffect,
+                                  edgeEffect, frameNode);
+}
+
+void ListItemModelNG::SetSelectCallback(FrameNode *frameNode,
+                                        OnSelectFunc &&selectCallback) {
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<ListItemEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetOnSelect(std::move(selectCallback));
 }
 
 } // namespace OHOS::Ace::NG

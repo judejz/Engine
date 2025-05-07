@@ -24,14 +24,13 @@
 
 class MaskFilterCreateBlur : public TestBase {
 public:
-    explicit MaskFilterCreateBlur(int type) : TestBase(type)
-    {
-        fileName_ = "mask_filter_createblur";
-    };
-    ~MaskFilterCreateBlur() override {};
+  explicit MaskFilterCreateBlur(int type) : TestBase(type) {
+    fileName_ = "mask_filter_createblur";
+  };
+  ~MaskFilterCreateBlur() override{};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 
 #endif // MASK_FILTER_TEST_H

@@ -19,9 +19,8 @@
 
 namespace OHOS::Ace::NG {
 
-RefPtr<SvgNode> SvgClipPath::Create()
-{
-    return AceType::MakeRefPtr<SvgClipPath>();
+RefPtr<SvgNode> SvgClipPath::Create() {
+  return AceType::MakeRefPtr<SvgClipPath>();
 }
 
 } // namespace OHOS::Ace::NG

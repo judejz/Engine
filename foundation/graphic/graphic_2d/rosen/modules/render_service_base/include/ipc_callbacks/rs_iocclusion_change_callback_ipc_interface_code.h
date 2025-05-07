@@ -21,7 +21,7 @@
 namespace OHOS {
 namespace Rosen {
 enum class RSIOcclusionChangeCallbackInterfaceCode : CodeUnderlyingType {
-    ON_OCCLUSION_VISIBLE_CHANGED,
+  ON_OCCLUSION_VISIBLE_CHANGED,
 };
 } // namespace Rosen
 } // namespace OHOS

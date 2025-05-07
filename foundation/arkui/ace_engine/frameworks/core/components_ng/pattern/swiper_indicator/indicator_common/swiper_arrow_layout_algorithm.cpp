@@ -23,22 +23,20 @@
 #include "core/components_ng/property/measure_property.h"
 
 namespace OHOS::Ace::NG {
-void SwiperArrowLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
-{
-    CHECK_NULL_VOID(layoutWrapper);
-    auto layoutPropertyConstraint = layoutWrapper->GetLayoutProperty();
-    CHECK_NULL_VOID(layoutPropertyConstraint);
-    auto layoutConstraint = layoutPropertyConstraint->CreateChildConstraint();
-    for (auto&& child : layoutWrapper->GetAllChildrenWithBuild()) {
-        child->Measure(layoutConstraint);
-    }
+void SwiperArrowLayoutAlgorithm::Measure(LayoutWrapper *layoutWrapper) {
+  CHECK_NULL_VOID(layoutWrapper);
+  auto layoutPropertyConstraint = layoutWrapper->GetLayoutProperty();
+  CHECK_NULL_VOID(layoutPropertyConstraint);
+  auto layoutConstraint = layoutPropertyConstraint->CreateChildConstraint();
+  for (auto &&child : layoutWrapper->GetAllChildrenWithBuild()) {
+    child->Measure(layoutConstraint);
+  }
 }
 
-void SwiperArrowLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
-{
-    CHECK_NULL_VOID(layoutWrapper);
-    for (auto&& child : layoutWrapper->GetAllChildrenWithBuild()) {
-        child->Layout();
-    }
+void SwiperArrowLayoutAlgorithm::Layout(LayoutWrapper *layoutWrapper) {
+  CHECK_NULL_VOID(layoutWrapper);
+  for (auto &&child : layoutWrapper->GetAllChildrenWithBuild()) {
+    child->Layout();
+  }
 }
 } // namespace OHOS::Ace::NG

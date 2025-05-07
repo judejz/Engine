@@ -22,14 +22,15 @@
 namespace OHOS::Ace::NG {
 class TimepickerAudioHapticImpl : public ITimepickerAudioHaptic {
 public:
-    TimepickerAudioHapticImpl();
-    ~TimepickerAudioHapticImpl() = default;
-    void Play(size_t speed) override;
-    void PlayOnce() override;
-    void Stop() override;
-    void HandleDelta(double dy) override;
+  TimepickerAudioHapticImpl();
+  ~TimepickerAudioHapticImpl() = default;
+  void Play(size_t speed) override;
+  void PlayOnce() override;
+  void Stop() override;
+  void HandleDelta(double dy) override;
+
 private:
-    std::unique_ptr<TimePickerHapticController> handler_ = nullptr;
+  std::unique_ptr<TimePickerHapticController> handler_ = nullptr;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_ENGINE_ADAPTER_OHOS_TIMEPICKER_AUDIO_HAPTIC_IMPL_H

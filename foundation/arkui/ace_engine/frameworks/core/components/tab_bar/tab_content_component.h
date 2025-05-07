@@ -29,90 +29,60 @@ namespace OHOS::Ace {
 inline constexpr float DEFAULT_TABCONTENT_ANIMATION_DURATION = 200.0f;
 
 class TabContentComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(TabContentComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(TabContentComponent, ComponentGroup);
 
 public:
-    TabContentComponent(const std::list<RefPtr<Component>>& contents, const RefPtr<TabController>& controller);
-    ~TabContentComponent() override = default;
+  TabContentComponent(const std::list<RefPtr<Component>> &contents,
+                      const RefPtr<TabController> &controller);
+  ~TabContentComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void SetController(const RefPtr<TabController>& controller)
-    {
-        controller_ = controller;
-    }
+  void SetController(const RefPtr<TabController> &controller) {
+    controller_ = controller;
+  }
 
-    RefPtr<TabController> GetController() const
-    {
-        return controller_;
-    }
+  RefPtr<TabController> GetController() const { return controller_; }
 
-    void SetScrollable(bool scrollable)
-    {
-        scrollable_ = scrollable;
-    }
+  void SetScrollable(bool scrollable) { scrollable_ = scrollable; }
 
-    bool IsScrollable() const
-    {
-        return scrollable_;
-    }
+  bool IsScrollable() const { return scrollable_; }
 
-    void SetVertical(bool isVertical)
-    {
-        vertical_ = isVertical;
-    }
+  void SetVertical(bool isVertical) { vertical_ = isVertical; }
 
-    bool IsVertical() const
-    {
-        return vertical_;
-    }
+  bool IsVertical() const { return vertical_; }
 
-    void SetScrollDuration(float scrollDuration)
-    {
-        scrollDuration_ = scrollDuration;
-    }
+  void SetScrollDuration(float scrollDuration) {
+    scrollDuration_ = scrollDuration;
+  }
 
-    float GetScrollDuration() const
-    {
-        return scrollDuration_;
-    }
+  float GetScrollDuration() const { return scrollDuration_; }
 
-    void SetChangeEventId(const EventMarker& changeEventId)
-    {
-        changeEventId_ = changeEventId;
-    }
+  void SetChangeEventId(const EventMarker &changeEventId) {
+    changeEventId_ = changeEventId;
+  }
 
-    const EventMarker& GetChangeEventId() const
-    {
-        return changeEventId_;
-    }
+  const EventMarker &GetChangeEventId() const { return changeEventId_; }
 
-    void SetDomChangeEventId(const EventMarker& domChangeEventId)
-    {
-        domChangeEventId_ = domChangeEventId;
-    }
+  void SetDomChangeEventId(const EventMarker &domChangeEventId) {
+    domChangeEventId_ = domChangeEventId;
+  }
 
-    const EventMarker& GetDomChangeEventId() const
-    {
-        return domChangeEventId_;
-    }
+  const EventMarker &GetDomChangeEventId() const { return domChangeEventId_; }
 
-    void SetUseProxy(bool useProxy)
-    {
-        useProxy_ = useProxy;
-    }
+  void SetUseProxy(bool useProxy) { useProxy_ = useProxy; }
 
 private:
-    RefPtr<TabController> controller_;
+  RefPtr<TabController> controller_;
 
-    bool scrollable_ = true; // the default value is true
-    bool vertical_ = false;  // the tab is vertical or not, default value is false
-    bool useProxy_ = false;
-    float scrollDuration_ = DEFAULT_TABCONTENT_ANIMATION_DURATION;
+  bool scrollable_ = true; // the default value is true
+  bool vertical_ = false;  // the tab is vertical or not, default value is false
+  bool useProxy_ = false;
+  float scrollDuration_ = DEFAULT_TABCONTENT_ANIMATION_DURATION;
 
-    EventMarker changeEventId_;
-    EventMarker domChangeEventId_;
+  EventMarker changeEventId_;
+  EventMarker domChangeEventId_;
 };
 
 } // namespace OHOS::Ace

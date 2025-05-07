@@ -23,37 +23,40 @@
 namespace OHOS::Ace::Framework {
 class ACE_EXPORT SideBarContainerModelImpl : public SideBarContainerModel {
 public:
-    void Create() override {}
-    void SetSideBarContainerType(SideBarContainerType type) override;
-    void SetShowSideBar(bool isShow) override;
-    void SetShowControlButton(bool showControlButton) override;
-    void ParseAndSetWidth(WidthType widthType, Dimension& width) override;
-    void SetSideBarWidth(const Dimension& sideBarWidth) override;
-    void SetMinSideBarWidth(const Dimension& minSideBarWidth) override;
-    void SetMaxSideBarWidth(const Dimension& maxSideBarWidth) override;
-    void SetAutoHide(bool autoHide) override;
-    void SetSideBarPosition(SideBarPosition sideBarPosition) override;
-    void SetControlButtonWidth(const Dimension& width) override;
-    void SetControlButtonHeight(const Dimension& height) override;
-    void SetControlButtonLeft(const Dimension& left) override;
-    void SetControlButtonTop(const Dimension& top) override;
-    void SetControlButtonShowIconInfo(
-        const std::string& showIconStr, bool isPixelMap, RefPtr<PixelMap> pixMap) override;
-    void SetControlButtonHiddenIconInfo(
-        const std::string& hiddenIconStr, bool isPixelMap, RefPtr<PixelMap> pixMap) override;
-    void SetControlButtonSwitchingIconInfo(
-        const std::string& switchingIconStr, bool isPixelMap, RefPtr<PixelMap> pixMap) override;
-    void ResetControlButtonIconInfo() override;
-    void SetOnChange(std::function<void(const bool)>&& onChange) override;
-    void SetDividerStrokeWidth(const Dimension& strokeWidth) override;
-    void SetDividerColor(const Color& color) override;
-    void SetDividerStartMargin(const Dimension& startMargin) override;
-    void SetDividerEndMargin(const Dimension& endMargin) override;
-    void SetOnChangeEvent(std::function<void(const bool)>&& onChange) override {};
-    void SetMinContentWidth(const Dimension& minContentWidth) override;
+  void Create() override {}
+  void SetSideBarContainerType(SideBarContainerType type) override;
+  void SetShowSideBar(bool isShow) override;
+  void SetShowControlButton(bool showControlButton) override;
+  void ParseAndSetWidth(WidthType widthType, Dimension &width) override;
+  void SetSideBarWidth(const Dimension &sideBarWidth) override;
+  void SetMinSideBarWidth(const Dimension &minSideBarWidth) override;
+  void SetMaxSideBarWidth(const Dimension &maxSideBarWidth) override;
+  void SetAutoHide(bool autoHide) override;
+  void SetSideBarPosition(SideBarPosition sideBarPosition) override;
+  void SetControlButtonWidth(const Dimension &width) override;
+  void SetControlButtonHeight(const Dimension &height) override;
+  void SetControlButtonLeft(const Dimension &left) override;
+  void SetControlButtonTop(const Dimension &top) override;
+  void SetControlButtonShowIconInfo(const std::string &showIconStr,
+                                    bool isPixelMap,
+                                    RefPtr<PixelMap> pixMap) override;
+  void SetControlButtonHiddenIconInfo(const std::string &hiddenIconStr,
+                                      bool isPixelMap,
+                                      RefPtr<PixelMap> pixMap) override;
+  void SetControlButtonSwitchingIconInfo(const std::string &switchingIconStr,
+                                         bool isPixelMap,
+                                         RefPtr<PixelMap> pixMap) override;
+  void ResetControlButtonIconInfo() override;
+  void SetOnChange(std::function<void(const bool)> &&onChange) override;
+  void SetDividerStrokeWidth(const Dimension &strokeWidth) override;
+  void SetDividerColor(const Color &color) override;
+  void SetDividerStartMargin(const Dimension &startMargin) override;
+  void SetDividerEndMargin(const Dimension &endMargin) override;
+  void SetOnChangeEvent(std::function<void(const bool)> &&onChange) override{};
+  void SetMinContentWidth(const Dimension &minContentWidth) override;
 
 private:
-    void MarkNeedInitRealSideBarWidth() override;
+  void MarkNeedInitRealSideBarWidth() override;
 };
 } // namespace OHOS::Ace::Framework
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SIDE_BAR_CONTAINER_MODEL_IMPL_H

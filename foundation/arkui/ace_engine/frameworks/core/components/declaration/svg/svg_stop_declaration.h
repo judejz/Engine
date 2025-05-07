@@ -21,48 +21,50 @@
 namespace OHOS::Ace {
 
 struct SvgStopAttribute : Attribute {
-    GradientColor gradientColor;
+  GradientColor gradientColor;
 };
 
 class SvgStopDeclaration : public SvgBaseDeclaration {
-    DECLARE_ACE_TYPE(SvgStopDeclaration, SvgBaseDeclaration);
+  DECLARE_ACE_TYPE(SvgStopDeclaration, SvgBaseDeclaration);
 
 public:
-    SvgStopDeclaration() = default;
-    ~SvgStopDeclaration() override = default;
-    void InitializeStyle() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
+  SvgStopDeclaration() = default;
+  ~SvgStopDeclaration() override = default;
+  void InitializeStyle() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
 
-    void SetOffset(const Dimension& offset)
-    {
-        auto& attribute = MaybeResetAttribute<SvgStopAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.gradientColor.SetDimension(offset);
-    }
+  void SetOffset(const Dimension &offset) {
+    auto &attribute =
+        MaybeResetAttribute<SvgStopAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.gradientColor.SetDimension(offset);
+  }
 
-    void SetColor(const Color& color)
-    {
-        auto& attribute = MaybeResetAttribute<SvgStopAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.gradientColor.SetColor(color);
-    }
+  void SetColor(const Color &color) {
+    auto &attribute =
+        MaybeResetAttribute<SvgStopAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.gradientColor.SetColor(color);
+  }
 
-    void SetOpacity(double opacity)
-    {
-        auto& attribute = MaybeResetAttribute<SvgStopAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.gradientColor.SetOpacity(opacity);
-    }
+  void SetOpacity(double opacity) {
+    auto &attribute =
+        MaybeResetAttribute<SvgStopAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.gradientColor.SetOpacity(opacity);
+  }
 
-    const GradientColor& GetGradientColor() const
-    {
-        auto& attribute = static_cast<SvgStopAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.gradientColor;
-    }
+  const GradientColor &GetGradientColor() const {
+    auto &attribute = static_cast<SvgStopAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.gradientColor;
+  }
 
 protected:
-    void InitSpecialized() override;
+  void InitSpecialized() override;
 
 private:
-    bool SetSpecializedValue(const std::pair<std::string, std::string>& attr);
+  bool SetSpecializedValue(const std::pair<std::string, std::string> &attr);
 };
 
 } // namespace OHOS::Ace

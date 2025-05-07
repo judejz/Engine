@@ -26,125 +26,104 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT GridColComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(GridColComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(GridColComponent, SoleChildComponent);
 
 public:
-    void SetSpan(const RefPtr<GridContainerSize>& span)
-    {
-        span_ = span;
+  void SetSpan(const RefPtr<GridContainerSize> &span) { span_ = span; }
+
+  void SetOffset(const RefPtr<GridContainerSize> &offset) { offset_ = offset; }
+
+  void SetOrder(const RefPtr<GridContainerSize> &order) { order_ = order; }
+
+  RefPtr<GridContainerSize> GetSpan() const { return span_; }
+
+  int32_t GetSpan(GridSizeType sizeType) const {
+    switch (sizeType) {
+    case GridSizeType::XS:
+      return span_->xs;
+      break;
+    case GridSizeType::SM:
+      return span_->sm;
+      break;
+    case GridSizeType::MD:
+      return span_->md;
+      break;
+    case GridSizeType::LG:
+      return span_->lg;
+      break;
+    case GridSizeType::XL:
+      return span_->xl;
+      break;
+    case GridSizeType::XXL:
+      return span_->xxl;
+      break;
+    default:
+      return span_->xs;
     }
+  }
 
-    void SetOffset(const RefPtr<GridContainerSize>& offset)
-    {
-        offset_ = offset;
+  RefPtr<GridContainerSize> GetOffset() const { return offset_; }
+
+  int32_t GetOffset(GridSizeType sizeType) const {
+    switch (sizeType) {
+    case GridSizeType::XS:
+      return offset_->xs;
+      break;
+    case GridSizeType::SM:
+      return offset_->sm;
+      break;
+    case GridSizeType::MD:
+      return offset_->md;
+      break;
+    case GridSizeType::LG:
+      return offset_->lg;
+      break;
+    case GridSizeType::XL:
+      return offset_->xl;
+      break;
+    case GridSizeType::XXL:
+      return offset_->xxl;
+      break;
+    default:
+      return offset_->xs;
     }
+  }
 
-    void SetOrder(const RefPtr<GridContainerSize>& order)
-    {
-        order_ = order;
+  RefPtr<GridContainerSize> GetOrder() const { return order_; }
+
+  int32_t GetOrder(GridSizeType sizeType) const {
+    switch (sizeType) {
+    case GridSizeType::XS:
+      return order_->xs;
+      break;
+    case GridSizeType::SM:
+      return order_->sm;
+      break;
+    case GridSizeType::MD:
+      return order_->md;
+      break;
+    case GridSizeType::LG:
+      return order_->lg;
+      break;
+    case GridSizeType::XL:
+      return order_->xl;
+      break;
+    case GridSizeType::XXL:
+      return order_->xxl;
+      break;
+    default:
+      return order_->xs;
     }
+  }
 
-    RefPtr<GridContainerSize> GetSpan() const
-    {
-        return span_;
-    }
+  RefPtr<Element> CreateElement() override;
 
-    int32_t GetSpan(GridSizeType sizeType) const
-    {
-        switch (sizeType) {
-            case GridSizeType::XS:
-                return span_->xs;
-                break;
-            case GridSizeType::SM:
-                return span_->sm;
-                break;
-            case GridSizeType::MD:
-                return span_->md;
-                break;
-            case GridSizeType::LG:
-                return span_->lg;
-                break;
-            case GridSizeType::XL:
-                return span_->xl;
-                break;
-            case GridSizeType::XXL:
-                return span_->xxl;
-                break;
-            default:
-                return span_->xs;
-        }
-    }
-
-    RefPtr<GridContainerSize> GetOffset() const
-    {
-        return offset_;
-    }
-
-    int32_t GetOffset(GridSizeType sizeType) const
-    {
-        switch (sizeType) {
-            case GridSizeType::XS:
-                return offset_->xs;
-                break;
-            case GridSizeType::SM:
-                return offset_->sm;
-                break;
-            case GridSizeType::MD:
-                return offset_->md;
-                break;
-            case GridSizeType::LG:
-                return offset_->lg;
-                break;
-            case GridSizeType::XL:
-                return offset_->xl;
-                break;
-            case GridSizeType::XXL:
-                return offset_->xxl;
-                break;
-            default:
-                return offset_->xs;
-        }
-    }
-
-    RefPtr<GridContainerSize> GetOrder() const
-    {
-        return order_;
-    }
-
-    int32_t GetOrder(GridSizeType sizeType) const
-    {
-        switch (sizeType) {
-            case GridSizeType::XS:
-                return order_->xs;
-                break;
-            case GridSizeType::SM:
-                return order_->sm;
-                break;
-            case GridSizeType::MD:
-                return order_->md;
-                break;
-            case GridSizeType::LG:
-                return order_->lg;
-                break;
-            case GridSizeType::XL:
-                return order_->xl;
-                break;
-            case GridSizeType::XXL:
-                return order_->xxl;
-                break;
-            default:
-                return order_->xs;
-        }
-    }
-
-    RefPtr<Element> CreateElement() override;
-
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
 private:
-    RefPtr<GridContainerSize> span_ = AceType::MakeRefPtr<GridContainerSize>(1);
-    RefPtr<GridContainerSize> offset_ = AceType::MakeRefPtr<GridContainerSize>(0);
-    RefPtr<GridContainerSize> order_ = AceType::MakeRefPtr<GridContainerSize>(0);
+  RefPtr<GridContainerSize> span_ = AceType::MakeRefPtr<GridContainerSize>(1);
+  RefPtr<GridContainerSize> offset_ = AceType::MakeRefPtr<GridContainerSize>(0);
+  RefPtr<GridContainerSize> order_ = AceType::MakeRefPtr<GridContainerSize>(0);
 };
 
 } // namespace OHOS::Ace::V2

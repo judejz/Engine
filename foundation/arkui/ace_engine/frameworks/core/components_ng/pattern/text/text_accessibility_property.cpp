@@ -20,63 +20,58 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 
 namespace OHOS::Ace::NG {
-std::string TextAccessibilityProperty::GetText() const
-{
-    std::string value = "";
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, value);
-    auto children = frameNode->GetChildren();
-    if (children.empty()) {
-        auto textLayoutProperty = frameNode->GetLayoutProperty<TextLayoutProperty>();
-        CHECK_NULL_RETURN(textLayoutProperty, value);
-        value = textLayoutProperty->GetContentValue(value);
-    } else {
-        auto textPattern = frameNode->GetPattern<TextPattern>();
-        CHECK_NULL_RETURN(textPattern, value);
-        value = textPattern->GetTextForDisplay();
-    }
-    return value;
-}
-
-bool TextAccessibilityProperty::IsSelected() const
-{
-    return isSelected_;
-}
-
-int32_t TextAccessibilityProperty::GetTextSelectionStart() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, -1);
+std::string TextAccessibilityProperty::GetText() const {
+  std::string value = "";
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, value);
+  auto children = frameNode->GetChildren();
+  if (children.empty()) {
+    auto textLayoutProperty =
+        frameNode->GetLayoutProperty<TextLayoutProperty>();
+    CHECK_NULL_RETURN(textLayoutProperty, value);
+    value = textLayoutProperty->GetContentValue(value);
+  } else {
     auto textPattern = frameNode->GetPattern<TextPattern>();
-    CHECK_NULL_RETURN(textPattern, -1);
-    const auto& textSelector = textPattern->GetTextSelector();
-    return textSelector.GetTextStart();
+    CHECK_NULL_RETURN(textPattern, value);
+    value = textPattern->GetTextForDisplay();
+  }
+  return value;
 }
 
-int32_t TextAccessibilityProperty::GetTextSelectionEnd() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, -1);
-    auto textPattern = frameNode->GetPattern<TextPattern>();
-    CHECK_NULL_RETURN(textPattern, -1);
-    const auto& textSelector = textPattern->GetTextSelector();
-    return textSelector.GetTextEnd();
+bool TextAccessibilityProperty::IsSelected() const { return isSelected_; }
+
+int32_t TextAccessibilityProperty::GetTextSelectionStart() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, -1);
+  auto textPattern = frameNode->GetPattern<TextPattern>();
+  CHECK_NULL_RETURN(textPattern, -1);
+  const auto &textSelector = textPattern->GetTextSelector();
+  return textSelector.GetTextStart();
 }
 
-void TextAccessibilityProperty::SetSpecificSupportAction()
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_VOID(frameNode);
-    auto textLayoutProperty = frameNode->GetLayoutProperty<TextLayoutProperty>();
-    CHECK_NULL_VOID(textLayoutProperty);
-    if (textLayoutProperty->GetCopyOptionValue(CopyOptions::None) != CopyOptions::None) {
-        AddSupportAction(AceAction::ACTION_COPY);
-        AddSupportAction(AceAction::ACTION_SET_SELECTION);
-        AddSupportAction(AceAction::ACTION_CLEAR_SELECTION);
-    }
-    if (actionSelectImpl_) {
-        AddSupportAction(AceAction::ACTION_SELECT);
-        AddSupportAction(AceAction::ACTION_CLEAR_SELECTION);
-    }
+int32_t TextAccessibilityProperty::GetTextSelectionEnd() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, -1);
+  auto textPattern = frameNode->GetPattern<TextPattern>();
+  CHECK_NULL_RETURN(textPattern, -1);
+  const auto &textSelector = textPattern->GetTextSelector();
+  return textSelector.GetTextEnd();
+}
+
+void TextAccessibilityProperty::SetSpecificSupportAction() {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_VOID(frameNode);
+  auto textLayoutProperty = frameNode->GetLayoutProperty<TextLayoutProperty>();
+  CHECK_NULL_VOID(textLayoutProperty);
+  if (textLayoutProperty->GetCopyOptionValue(CopyOptions::None) !=
+      CopyOptions::None) {
+    AddSupportAction(AceAction::ACTION_COPY);
+    AddSupportAction(AceAction::ACTION_SET_SELECTION);
+    AddSupportAction(AceAction::ACTION_CLEAR_SELECTION);
+  }
+  if (actionSelectImpl_) {
+    AddSupportAction(AceAction::ACTION_SELECT);
+    AddSupportAction(AceAction::ACTION_CLEAR_SELECTION);
+  }
 }
 } // namespace OHOS::Ace::NG

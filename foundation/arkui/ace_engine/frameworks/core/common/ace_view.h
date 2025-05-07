@@ -33,177 +33,156 @@ class RSTransaction;
 namespace OHOS::Ace {
 
 class AceView : public AceType {
-    DECLARE_ACE_TYPE(AceView, AceType);
+  DECLARE_ACE_TYPE(AceView, AceType);
 
 public:
-    enum class ViewType : int32_t {
-        SURFACE_VIEW = 0,
-        NATIVE_VIEW,
-        AGP_COMPONENT,
-    };
+  enum class ViewType : int32_t {
+    SURFACE_VIEW = 0,
+    NATIVE_VIEW,
+    AGP_COMPONENT,
+  };
 
-    AceView() = default;
-    virtual ~AceView() = default;
+  AceView() = default;
+  virtual ~AceView() = default;
 
-    virtual bool QueryIfWindowInScreen()
-    {
-        return true;
-    }
-    virtual void RegisterScreenBroadcast() {}
-    virtual void RegisterTouchEventCallback(TouchEventCallback&& callback) = 0;
-    virtual void RegisterDragEventCallback(DragEventCallBack&& callback) = 0;
-    virtual void RegisterKeyEventCallback(KeyEventCallback&& callback) = 0;
-    virtual void RegisterMouseEventCallback(MouseEventCallback&& callback) = 0;
-    virtual void RegisterAxisEventCallback(AxisEventCallback&& callback) = 0;
-    virtual void RegisterRotationEventCallback(RotationEventCallBack&& callback) = 0;
-    virtual void RegisterCardViewPositionCallback(CardViewPositionCallBack&& callback) = 0;
-    virtual void Launch() = 0;
-    virtual int32_t GetInstanceId() const = 0;
-    virtual const RefPtr<PlatformResRegister>& GetPlatformResRegister() const = 0;
+  virtual bool QueryIfWindowInScreen() { return true; }
+  virtual void RegisterScreenBroadcast() {}
+  virtual void RegisterTouchEventCallback(TouchEventCallback &&callback) = 0;
+  virtual void RegisterDragEventCallback(DragEventCallBack &&callback) = 0;
+  virtual void RegisterKeyEventCallback(KeyEventCallback &&callback) = 0;
+  virtual void RegisterMouseEventCallback(MouseEventCallback &&callback) = 0;
+  virtual void RegisterAxisEventCallback(AxisEventCallback &&callback) = 0;
+  virtual void
+  RegisterRotationEventCallback(RotationEventCallBack &&callback) = 0;
+  virtual void
+  RegisterCardViewPositionCallback(CardViewPositionCallBack &&callback) = 0;
+  virtual void Launch() = 0;
+  virtual int32_t GetInstanceId() const = 0;
+  virtual const RefPtr<PlatformResRegister> &GetPlatformResRegister() const = 0;
 
-    using CardViewAccessibilityParamsCallback = std::function<void(const std::string& key, bool focus)>;
-    virtual void RegisterCardViewAccessibilityParamsCallback(CardViewAccessibilityParamsCallback&& callback) = 0;
+  using CardViewAccessibilityParamsCallback =
+      std::function<void(const std::string &key, bool focus)>;
+  virtual void RegisterCardViewAccessibilityParamsCallback(
+      CardViewAccessibilityParamsCallback &&callback) = 0;
 
-    using ViewChangeCallback = std::function<void(int32_t width, int32_t height,
-        WindowSizeChangeReason type, const std::shared_ptr<Rosen::RSTransaction>& rsTransaction)>;
-    virtual void RegisterViewChangeCallback(ViewChangeCallback&& callback) = 0;
+  using ViewChangeCallback = std::function<void(
+      int32_t width, int32_t height, WindowSizeChangeReason type,
+      const std::shared_ptr<Rosen::RSTransaction> &rsTransaction)>;
+  virtual void RegisterViewChangeCallback(ViewChangeCallback &&callback) = 0;
 
-    using ViewPositionChangeCallback = std::function<void(int32_t posX, int32_t posY)>;
-    virtual void RegisterViewPositionChangeCallback(ViewPositionChangeCallback&& callback) = 0;
+  using ViewPositionChangeCallback =
+      std::function<void(int32_t posX, int32_t posY)>;
+  virtual void
+  RegisterViewPositionChangeCallback(ViewPositionChangeCallback &&callback) = 0;
 
-    using DensityChangeCallback = std::function<void(double density)>;
-    virtual void RegisterDensityChangeCallback(DensityChangeCallback&& callback) = 0;
+  using DensityChangeCallback = std::function<void(double density)>;
+  virtual void
+  RegisterDensityChangeCallback(DensityChangeCallback &&callback) = 0;
 
-    using TransformHintChangeCallback = std::function<void(uint32_t transform)>;
-    virtual void RegisterTransformHintChangeCallback(TransformHintChangeCallback&& callback) = 0;
+  using TransformHintChangeCallback = std::function<void(uint32_t transform)>;
+  virtual void RegisterTransformHintChangeCallback(
+      TransformHintChangeCallback &&callback) = 0;
 
-    using SystemBarHeightChangeCallback = std::function<void(double statusBar, double navigationBar)>;
-    virtual void RegisterSystemBarHeightChangeCallback(SystemBarHeightChangeCallback&& callback) = 0;
+  using SystemBarHeightChangeCallback =
+      std::function<void(double statusBar, double navigationBar)>;
+  virtual void RegisterSystemBarHeightChangeCallback(
+      SystemBarHeightChangeCallback &&callback) = 0;
 
-    using SurfaceDestroyCallback = std::function<void()>;
-    virtual void RegisterSurfaceDestroyCallback(SurfaceDestroyCallback&& callback) = 0;
+  using SurfaceDestroyCallback = std::function<void()>;
+  virtual void
+  RegisterSurfaceDestroyCallback(SurfaceDestroyCallback &&callback) = 0;
 
-    using IdleCallback = std::function<void(int64_t)>;
-    virtual void RegisterIdleCallback(IdleCallback&& callback) = 0;
+  using IdleCallback = std::function<void(int64_t)>;
+  virtual void RegisterIdleCallback(IdleCallback &&callback) = 0;
 
-    using PreDrawCallback = std::function<void()>;
-    virtual void RegisterPreDrawCallback(PreDrawCallback&& callback) {}
+  using PreDrawCallback = std::function<void()>;
+  virtual void RegisterPreDrawCallback(PreDrawCallback &&callback) {}
 
-    using RequestFrameCallback = std::function<void()>;
-    virtual void RegisterRequestFrameCallback(RequestFrameCallback&& callback) {}
+  using RequestFrameCallback = std::function<void()>;
+  virtual void RegisterRequestFrameCallback(RequestFrameCallback &&callback) {}
 
-    virtual bool Dump(const std::vector<std::string>& params) = 0;
+  virtual bool Dump(const std::vector<std::string> &params) = 0;
 
-    // Use to receive event from pc previewer
-    virtual bool HandleTouchEvent(const TouchEvent& touchEvent)
-    {
-        return false;
-    }
-    // Use to receive key event from pc previewer
-    virtual bool HandleKeyEvent(const KeyEvent& keyEvent)
-    {
-        return false;
-    }
-    // Use to get native window handle by texture id
-    virtual const void* GetNativeWindowById(uint64_t textureId) = 0;
+  // Use to receive event from pc previewer
+  virtual bool HandleTouchEvent(const TouchEvent &touchEvent) { return false; }
+  // Use to receive key event from pc previewer
+  virtual bool HandleKeyEvent(const KeyEvent &keyEvent) { return false; }
+  // Use to get native window handle by texture id
+  virtual const void *GetNativeWindowById(uint64_t textureId) = 0;
 
-    virtual ViewType GetViewType() const = 0;
-    virtual std::unique_ptr<DrawDelegate> GetDrawDelegate() = 0;
-    virtual std::unique_ptr<PlatformWindow> GetPlatformWindow() = 0;
-    virtual void UpdateWindowBlurRegion(const std::vector<std::vector<float>>& blurRRects) {}
-    virtual void UpdateWindowblurDrawOp() {}
-    virtual void StartSystemDrag(const std::string& str, void* pixelMapManager, int32_t byteCount) {}
-    virtual void InitDragListener() {}
+  virtual ViewType GetViewType() const = 0;
+  virtual std::unique_ptr<DrawDelegate> GetDrawDelegate() = 0;
+  virtual std::unique_ptr<PlatformWindow> GetPlatformWindow() = 0;
+  virtual void
+  UpdateWindowBlurRegion(const std::vector<std::vector<float>> &blurRRects) {}
+  virtual void UpdateWindowblurDrawOp() {}
+  virtual void StartSystemDrag(const std::string &str, void *pixelMapManager,
+                               int32_t byteCount) {}
+  virtual void InitDragListener() {}
 #ifdef WEARABLE_PRODUCT
-    virtual void CloseSwipeToRight(bool isEnabled) {}
+  virtual void CloseSwipeToRight(bool isEnabled) {}
 #endif
-    virtual bool GetScale(float& scaleX, float& scaleY)
-    {
-        return false;
-    }
+  virtual bool GetScale(float &scaleX, float &scaleY) { return false; }
 
-    void SetBackgroundColor(const Color& color)
-    {
-        backgroundColor_ = color;
-        if (!hasSet_) {
-            promise_.set_value(true);
-        }
+  void SetBackgroundColor(const Color &color) {
+    backgroundColor_ = color;
+    if (!hasSet_) {
+      promise_.set_value(true);
     }
+  }
 
-    const Color& GetBackgroundColor()
-    {
-        if (!hasSet_) {
-            hasSet_ = future_.get();
-        }
-        return backgroundColor_;
+  const Color &GetBackgroundColor() {
+    if (!hasSet_) {
+      hasSet_ = future_.get();
     }
+    return backgroundColor_;
+  }
 
-    void SetCachePath(const std::string& cachePath)
-    {
-        cachePath_ = cachePath;
-    }
+  void SetCachePath(const std::string &cachePath) { cachePath_ = cachePath; }
 
-    const std::string& GetCachePath()
-    {
-        return cachePath_;
-    }
+  const std::string &GetCachePath() { return cachePath_; }
 
-    void SetCreateTime(std::chrono::time_point<std::chrono::high_resolution_clock> time)
-    {
-        createTime_ = time;
-    }
+  void SetCreateTime(
+      std::chrono::time_point<std::chrono::high_resolution_clock> time) {
+    createTime_ = time;
+  }
 
-    void SetFirstUpDating(std::chrono::time_point<std::chrono::high_resolution_clock> time)
-    {
-        firstUpdating_ = true;
-        firstUpdateBegin_ = time;
-    }
+  void SetFirstUpDating(
+      std::chrono::time_point<std::chrono::high_resolution_clock> time) {
+    firstUpdating_ = true;
+    firstUpdateBegin_ = time;
+  }
 
-    void SetSessionID(const std::string& sessionID)
-    {
-        sessionID_ = sessionID;
-    }
+  void SetSessionID(const std::string &sessionID) { sessionID_ = sessionID; }
 
-    int32_t GetWidth() const
-    {
-        return width_;
-    }
+  int32_t GetWidth() const { return width_; }
 
-    int32_t GetHeight() const
-    {
-        return height_;
-    }
+  int32_t GetHeight() const { return height_; }
 
-    int32_t GetPosX() const
-    {
-        return posX_;
-    }
+  int32_t GetPosX() const { return posX_; }
 
-    int32_t GetPosY() const
-    {
-        return posY_;
-    }
+  int32_t GetPosY() const { return posY_; }
 
 protected:
-    std::chrono::time_point<std::chrono::high_resolution_clock> createTime_;
-    std::chrono::time_point<std::chrono::high_resolution_clock> firstUpdateBegin_;
-    std::string sessionID_;
-    bool firstUpdating_ = false;
-    int32_t width_ = 0;
-    int32_t height_ = 0;
-    int32_t posX_ = 0;
-    int32_t posY_ = 0;
-    uint32_t transform_ = 0;
+  std::chrono::time_point<std::chrono::high_resolution_clock> createTime_;
+  std::chrono::time_point<std::chrono::high_resolution_clock> firstUpdateBegin_;
+  std::string sessionID_;
+  bool firstUpdating_ = false;
+  int32_t width_ = 0;
+  int32_t height_ = 0;
+  int32_t posX_ = 0;
+  int32_t posY_ = 0;
+  uint32_t transform_ = 0;
 
 private:
-    std::mutex backgroundColorMutex_;
-    Color backgroundColor_;
-    std::string cachePath_;
-    std::promise<bool> promise_;
-    std::shared_future<bool> future_ = promise_.get_future();
-    bool hasSet_ = false;
+  std::mutex backgroundColorMutex_;
+  Color backgroundColor_;
+  std::string cachePath_;
+  std::promise<bool> promise_;
+  std::shared_future<bool> future_ = promise_.get_future();
+  bool hasSet_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(AceView);
+  ACE_DISALLOW_COPY_AND_MOVE(AceView);
 };
 
 } // namespace OHOS::Ace

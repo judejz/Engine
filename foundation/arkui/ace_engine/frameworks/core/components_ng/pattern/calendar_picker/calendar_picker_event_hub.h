@@ -23,70 +23,63 @@
 #include "core/components_ng/event/gesture_event_hub.h"
 
 namespace OHOS::Ace::NG {
-using SelectedChangeEvent = std::function<void(const std::string&)>;
+using SelectedChangeEvent = std::function<void(const std::string &)>;
 using LayoutChangeEvent = std::function<void()>;
 
 class CalendarPickerEventHub : public EventHub {
-    DECLARE_ACE_TYPE(CalendarPickerEventHub, EventHub)
+  DECLARE_ACE_TYPE(CalendarPickerEventHub, EventHub)
 
 public:
-    CalendarPickerEventHub() = default;
-    ~CalendarPickerEventHub() override = default;
+  CalendarPickerEventHub() = default;
+  ~CalendarPickerEventHub() override = default;
 
-    void SetInputChangeEvent(const SelectedChangeEvent& selectedChangeEvent)
-    {
-        inputChangeEvent_ = selectedChangeEvent;
-    }
+  void SetInputChangeEvent(const SelectedChangeEvent &selectedChangeEvent) {
+    inputChangeEvent_ = selectedChangeEvent;
+  }
 
-    void UpdateInputChangeEvent(const std::string& info) const
-    {
-        if (inputChangeEvent_) {
-            inputChangeEvent_(info);
-        }
+  void UpdateInputChangeEvent(const std::string &info) const {
+    if (inputChangeEvent_) {
+      inputChangeEvent_(info);
     }
+  }
 
-    void UpdateOnChangeEvent(const std::string& info) const
-    {
-        if (onChangeEvent_) {
-            onChangeEvent_(info);
-        }
+  void UpdateOnChangeEvent(const std::string &info) const {
+    if (onChangeEvent_) {
+      onChangeEvent_(info);
     }
+  }
 
-    void SetOnChangeEvent(const SelectedChangeEvent& onChangeEvent)
-    {
-        onChangeEvent_ = onChangeEvent;
-    }
+  void SetOnChangeEvent(const SelectedChangeEvent &onChangeEvent) {
+    onChangeEvent_ = onChangeEvent;
+  }
 
-    void UpdateChangeEvent(const std::string& info) const
-    {
-        if (changeEvent_) {
-            changeEvent_(info);
-        }
+  void UpdateChangeEvent(const std::string &info) const {
+    if (changeEvent_) {
+      changeEvent_(info);
     }
+  }
 
-    void SetChangeEvent(const SelectedChangeEvent& changeEvent)
-    {
-        changeEvent_ = changeEvent;
-    }
+  void SetChangeEvent(const SelectedChangeEvent &changeEvent) {
+    changeEvent_ = changeEvent;
+  }
 
-    void FireLayoutChangeEvent() const
-    {
-        if (layoutChangeEvent_) {
-            layoutChangeEvent_();
-        }
+  void FireLayoutChangeEvent() const {
+    if (layoutChangeEvent_) {
+      layoutChangeEvent_();
     }
+  }
 
-    void SetLayoutChangeEvent(const LayoutChangeEvent& event)
-    {
-        layoutChangeEvent_ = event;
-    }
+  void SetLayoutChangeEvent(const LayoutChangeEvent &event) {
+    layoutChangeEvent_ = event;
+  }
+
 private:
-    SelectedChangeEvent inputChangeEvent_;
-    SelectedChangeEvent onChangeEvent_;
-    SelectedChangeEvent changeEvent_;
-    LayoutChangeEvent layoutChangeEvent_;
+  SelectedChangeEvent inputChangeEvent_;
+  SelectedChangeEvent onChangeEvent_;
+  SelectedChangeEvent changeEvent_;
+  LayoutChangeEvent layoutChangeEvent_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(CalendarPickerEventHub);
+  ACE_DISALLOW_COPY_AND_MOVE(CalendarPickerEventHub);
 };
 } // namespace OHOS::Ace::NG
 

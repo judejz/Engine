@@ -27,51 +27,51 @@ int32_t g_tabControllerId = 0;
 
 } // namespace
 
-TabsComponent::TabsComponent(
-    std::list<RefPtr<Component>>& children, BarPosition barPosition, const RefPtr<TabController>& controller)
-    : FlexComponent(FlexDirection::COLUMN, FlexAlign::FLEX_START, FlexAlign::CENTER, children)
-{
-    SetTabsFlag(true);
+TabsComponent::TabsComponent(std::list<RefPtr<Component>> &children,
+                             BarPosition barPosition,
+                             const RefPtr<TabController> &controller)
+    : FlexComponent(FlexDirection::COLUMN, FlexAlign::FLEX_START,
+                    FlexAlign::CENTER, children) {
+  SetTabsFlag(true);
 
-    if (!controller) {
-        controller_ = TabController::GetController(++g_tabControllerId);
-    } else {
-        controller_ = controller;
-    }
-    controller_->SetPageReady(true);
-    tabBarIndicator_ = AceType::MakeRefPtr<TabBarIndicatorComponent>();
-    tabBar_ = AceType::MakeRefPtr<TabBarComponent>(tabBarChildren_, controller_, tabBarIndicator_);
-    tabBar_->SetBarPosition(barPosition);
-    tabContent_ = AceType::MakeRefPtr<TabContentComponent>(tabContentChildren_, controller_);
-    tabContent_->SetUseProxy(true);
-    flexItem_ = AceType::MakeRefPtr<FlexItemComponent>(0, 1, 0);
-    flexItem_->SetChild(tabContent_);
-    auto box = AceType::MakeRefPtr<BoxComponent>();
-    box->SetChild(tabBar_);
-    box->SetIgnoreInspector(true);
-    box->SetFlex(BoxFlex::FLEX_XY);
-    if (barPosition == BarPosition::END) {
-        AppendChildDirectly(flexItem_);
-        AppendChildDirectly(box);
-    } else {
-        AppendChildDirectly(box);
-        AppendChildDirectly(flexItem_);
-    }
+  if (!controller) {
+    controller_ = TabController::GetController(++g_tabControllerId);
+  } else {
+    controller_ = controller;
+  }
+  controller_->SetPageReady(true);
+  tabBarIndicator_ = AceType::MakeRefPtr<TabBarIndicatorComponent>();
+  tabBar_ = AceType::MakeRefPtr<TabBarComponent>(tabBarChildren_, controller_,
+                                                 tabBarIndicator_);
+  tabBar_->SetBarPosition(barPosition);
+  tabContent_ = AceType::MakeRefPtr<TabContentComponent>(tabContentChildren_,
+                                                         controller_);
+  tabContent_->SetUseProxy(true);
+  flexItem_ = AceType::MakeRefPtr<FlexItemComponent>(0, 1, 0);
+  flexItem_->SetChild(tabContent_);
+  auto box = AceType::MakeRefPtr<BoxComponent>();
+  box->SetChild(tabBar_);
+  box->SetIgnoreInspector(true);
+  box->SetFlex(BoxFlex::FLEX_XY);
+  if (barPosition == BarPosition::END) {
+    AppendChildDirectly(flexItem_);
+    AppendChildDirectly(box);
+  } else {
+    AppendChildDirectly(box);
+    AppendChildDirectly(flexItem_);
+  }
 }
 
-RefPtr<Element> TabsComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<TabsElement>();
+RefPtr<Element> TabsComponent::CreateElement() {
+  return AceType::MakeRefPtr<TabsElement>();
 }
 
-void TabsComponent::AppendChild(const RefPtr<Component>& child)
-{
-    tabContent_->AppendChildDirectly(child);
+void TabsComponent::AppendChild(const RefPtr<Component> &child) {
+  tabContent_->AppendChildDirectly(child);
 }
 
-void TabsComponent::RemoveChild(const RefPtr<Component>& child)
-{
-    tabContent_->RemoveChildDirectly(child);
+void TabsComponent::RemoveChild(const RefPtr<Component> &child) {
+  tabContent_->RemoveChildDirectly(child);
 }
 
 } // namespace OHOS::Ace::V2

@@ -15,12 +15,12 @@
 
 #include <gtest/gtest.h>
 
-#include "transaction/rs_transaction_data.h"
 #include "command/rs_command.h"
 #include "command/rs_command_factory.h"
 #include "pipeline/rs_surface_render_node.h"
 #include "platform/common/rs_log.h"
 #include "platform/common/rs_system_properties.h"
+#include "transaction/rs_transaction_data.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -30,10 +30,10 @@ namespace Rosen {
 
 class RSTransactionDataTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSTransactionDataTest::SetUpTestCase() {}
@@ -47,13 +47,11 @@ void RSTransactionDataTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionDataTest, ProcessTest, TestSize.Level1)
-{
-    RSContext context;
-    RSTransactionData rsTransactionData;
-    rsTransactionData.Process(context);
-    ASSERT_TRUE(rsTransactionData.IsEmpty());
-
+HWTEST_F(RSTransactionDataTest, ProcessTest, TestSize.Level1) {
+  RSContext context;
+  RSTransactionData rsTransactionData;
+  rsTransactionData.Process(context);
+  ASSERT_TRUE(rsTransactionData.IsEmpty());
 }
 
 /**
@@ -62,11 +60,10 @@ HWTEST_F(RSTransactionDataTest, ProcessTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSTransactionDataTest, ClearTest, TestSize.Level1)
-{
-    RSTransactionData rsTransactionData;
-    rsTransactionData.Clear();
-    ASSERT_TRUE(rsTransactionData.IsEmpty());
+HWTEST_F(RSTransactionDataTest, ClearTest, TestSize.Level1) {
+  RSTransactionData rsTransactionData;
+  rsTransactionData.Clear();
+  ASSERT_TRUE(rsTransactionData.IsEmpty());
 }
 
 /**
@@ -75,11 +72,10 @@ HWTEST_F(RSTransactionDataTest, ClearTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSTransactionDataTest, Unmarshalling, TestSize.Level1)
-{
-    RSTransactionData rsTransactionData;
-    Parcel parcel;
-    ASSERT_EQ(rsTransactionData.Unmarshalling(parcel), nullptr);
+HWTEST_F(RSTransactionDataTest, Unmarshalling, TestSize.Level1) {
+  RSTransactionData rsTransactionData;
+  Parcel parcel;
+  ASSERT_EQ(rsTransactionData.Unmarshalling(parcel), nullptr);
 }
 
 /**
@@ -88,12 +84,11 @@ HWTEST_F(RSTransactionDataTest, Unmarshalling, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSTransactionDataTest, UnmarshallingCommand001, TestSize.Level1)
-{
-    RSTransactionData rsTransactionData;
-    Parcel parcel;
-    rsTransactionData.Marshalling(parcel);
-    ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), true);
+HWTEST_F(RSTransactionDataTest, UnmarshallingCommand001, TestSize.Level1) {
+  RSTransactionData rsTransactionData;
+  Parcel parcel;
+  rsTransactionData.Marshalling(parcel);
+  ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), true);
 }
 
 /**
@@ -102,11 +97,10 @@ HWTEST_F(RSTransactionDataTest, UnmarshallingCommand001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSTransactionDataTest, UnmarshallingCommand002, TestSize.Level1)
-{
-    RSTransactionData rsTransactionData;
-    Parcel parcel;
-    ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), false);
+HWTEST_F(RSTransactionDataTest, UnmarshallingCommand002, TestSize.Level1) {
+  RSTransactionData rsTransactionData;
+  Parcel parcel;
+  ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), false);
 }
 
 /**
@@ -115,13 +109,12 @@ HWTEST_F(RSTransactionDataTest, UnmarshallingCommand002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSTransactionDataTest, UnmarshallingCommand003, TestSize.Level1)
-{
-    RSTransactionData rsTransactionData;
-    Parcel parcel;
-    parcel.WriteInt32(57); // for test commandSize > readableSize
-    rsTransactionData.Marshalling(parcel);
-    ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), false);
+HWTEST_F(RSTransactionDataTest, UnmarshallingCommand003, TestSize.Level1) {
+  RSTransactionData rsTransactionData;
+  Parcel parcel;
+  parcel.WriteInt32(57); // for test commandSize > readableSize
+  rsTransactionData.Marshalling(parcel);
+  ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), false);
 }
 
 /**
@@ -130,12 +123,12 @@ HWTEST_F(RSTransactionDataTest, UnmarshallingCommand003, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSTransactionDataTest, UnmarshallingCommand004, TestSize.Level1)
-{
-    RSTransactionData rsTransactionData;
-    Parcel parcel;
-    parcel.WriteInt32(static_cast<int32_t>(rsTransactionData.payload_.size())); // for test commandSize
-    ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), false);
+HWTEST_F(RSTransactionDataTest, UnmarshallingCommand004, TestSize.Level1) {
+  RSTransactionData rsTransactionData;
+  Parcel parcel;
+  parcel.WriteInt32(static_cast<int32_t>(
+      rsTransactionData.payload_.size())); // for test commandSize
+  ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), false);
 }
 
 /**
@@ -144,13 +137,13 @@ HWTEST_F(RSTransactionDataTest, UnmarshallingCommand004, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSTransactionDataTest, UnmarshallingCommand005, TestSize.Level1)
-{
-    RSTransactionData rsTransactionData;
-    Parcel parcel;
-    parcel.WriteInt32(static_cast<int32_t>(rsTransactionData.payload_.size())); // for test commandSize
-    parcel.WriteBool(false); // for test isUniRender
-    ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), false);
+HWTEST_F(RSTransactionDataTest, UnmarshallingCommand005, TestSize.Level1) {
+  RSTransactionData rsTransactionData;
+  Parcel parcel;
+  parcel.WriteInt32(static_cast<int32_t>(
+      rsTransactionData.payload_.size())); // for test commandSize
+  parcel.WriteBool(false);                 // for test isUniRender
+  ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), false);
 }
 
 /**
@@ -159,14 +152,14 @@ HWTEST_F(RSTransactionDataTest, UnmarshallingCommand005, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSTransactionDataTest, UnmarshallingCommand006, TestSize.Level1)
-{
-    RSTransactionData rsTransactionData;
-    Parcel parcel;
-    parcel.WriteInt32(static_cast<int32_t>(rsTransactionData.payload_.size())); // for test commandSize
-    parcel.WriteBool(false); // for test isUniRender
-    parcel.WriteUint64(1); // for test nodeId
-    ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), false);
+HWTEST_F(RSTransactionDataTest, UnmarshallingCommand006, TestSize.Level1) {
+  RSTransactionData rsTransactionData;
+  Parcel parcel;
+  parcel.WriteInt32(static_cast<int32_t>(
+      rsTransactionData.payload_.size())); // for test commandSize
+  parcel.WriteBool(false);                 // for test isUniRender
+  parcel.WriteUint64(1);                   // for test nodeId
+  ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), false);
 }
 
 /**
@@ -175,15 +168,15 @@ HWTEST_F(RSTransactionDataTest, UnmarshallingCommand006, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSTransactionDataTest, UnmarshallingCommand007, TestSize.Level1)
-{
-    RSTransactionData rsTransactionData;
-    Parcel parcel;
-    parcel.WriteInt32(static_cast<int32_t>(rsTransactionData.payload_.size())); // for test commandSize
-    parcel.WriteBool(false); // for test isUniRender
-    parcel.WriteUint64(1); // for test nodeId
-    parcel.WriteUint8(1); // for test followType
-    ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), false);
+HWTEST_F(RSTransactionDataTest, UnmarshallingCommand007, TestSize.Level1) {
+  RSTransactionData rsTransactionData;
+  Parcel parcel;
+  parcel.WriteInt32(static_cast<int32_t>(
+      rsTransactionData.payload_.size())); // for test commandSize
+  parcel.WriteBool(false);                 // for test isUniRender
+  parcel.WriteUint64(1);                   // for test nodeId
+  parcel.WriteUint8(1);                    // for test followType
+  ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), false);
 }
 
 /**
@@ -192,16 +185,16 @@ HWTEST_F(RSTransactionDataTest, UnmarshallingCommand007, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSTransactionDataTest, UnmarshallingCommand008, TestSize.Level1)
-{
-    RSTransactionData rsTransactionData;
-    Parcel parcel;
-    parcel.WriteInt32(static_cast<int32_t>(rsTransactionData.payload_.size())); // for test commandSize
-    parcel.WriteBool(false); // for test isUniRender
-    parcel.WriteUint64(1); // for test nodeId
-    parcel.WriteUint8(1); // for test followType
-    parcel.WriteUint8(1); // for test hasCommand
-    ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), false);
+HWTEST_F(RSTransactionDataTest, UnmarshallingCommand008, TestSize.Level1) {
+  RSTransactionData rsTransactionData;
+  Parcel parcel;
+  parcel.WriteInt32(static_cast<int32_t>(
+      rsTransactionData.payload_.size())); // for test commandSize
+  parcel.WriteBool(false);                 // for test isUniRender
+  parcel.WriteUint64(1);                   // for test nodeId
+  parcel.WriteUint8(1);                    // for test followType
+  parcel.WriteUint8(1);                    // for test hasCommand
+  ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), false);
 }
 
 /**
@@ -210,17 +203,17 @@ HWTEST_F(RSTransactionDataTest, UnmarshallingCommand008, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSTransactionDataTest, UnmarshallingCommand009, TestSize.Level1)
-{
-    RSTransactionData rsTransactionData;
-    Parcel parcel;
-    parcel.WriteInt32(static_cast<int32_t>(rsTransactionData.payload_.size())); // for test commandSize
-    parcel.WriteBool(false); // for test isUniRender
-    parcel.WriteUint64(1); // for test nodeId
-    parcel.WriteUint8(1); // for test followType
-    parcel.WriteUint8(1); // for test hasCommand
-    parcel.WriteUint16(0); // for test commandType
-    ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), false);
+HWTEST_F(RSTransactionDataTest, UnmarshallingCommand009, TestSize.Level1) {
+  RSTransactionData rsTransactionData;
+  Parcel parcel;
+  parcel.WriteInt32(static_cast<int32_t>(
+      rsTransactionData.payload_.size())); // for test commandSize
+  parcel.WriteBool(false);                 // for test isUniRender
+  parcel.WriteUint64(1);                   // for test nodeId
+  parcel.WriteUint8(1);                    // for test followType
+  parcel.WriteUint8(1);                    // for test hasCommand
+  parcel.WriteUint16(0);                   // for test commandType
+  ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), false);
 }
 
 /**
@@ -229,18 +222,18 @@ HWTEST_F(RSTransactionDataTest, UnmarshallingCommand009, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSTransactionDataTest, UnmarshallingCommand010, TestSize.Level1)
-{
-    RSTransactionData rsTransactionData;
-    Parcel parcel;
-    parcel.WriteInt32(static_cast<int32_t>(rsTransactionData.payload_.size())); // for test commandSize
-    parcel.WriteBool(false); // for test isUniRender
-    parcel.WriteUint64(1); // for test nodeId
-    parcel.WriteUint8(1); // for test followType
-    parcel.WriteUint8(1); // for test hasCommand
-    parcel.WriteUint16(100); // for test commandType
-    parcel.WriteUint16(100); // for test commandSubType
-    ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), false);
+HWTEST_F(RSTransactionDataTest, UnmarshallingCommand010, TestSize.Level1) {
+  RSTransactionData rsTransactionData;
+  Parcel parcel;
+  parcel.WriteInt32(static_cast<int32_t>(
+      rsTransactionData.payload_.size())); // for test commandSize
+  parcel.WriteBool(false);                 // for test isUniRender
+  parcel.WriteUint64(1);                   // for test nodeId
+  parcel.WriteUint8(1);                    // for test followType
+  parcel.WriteUint8(1);                    // for test hasCommand
+  parcel.WriteUint16(100);                 // for test commandType
+  parcel.WriteUint16(100);                 // for test commandSubType
+  ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), false);
 }
 
 /**
@@ -249,18 +242,18 @@ HWTEST_F(RSTransactionDataTest, UnmarshallingCommand010, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSTransactionDataTest, UnmarshallingCommand011, TestSize.Level1)
-{
-    RSTransactionData rsTransactionData;
-    Parcel parcel;
-    parcel.WriteInt32(static_cast<int32_t>(rsTransactionData.payload_.size())); // for test commandSize
-    parcel.WriteBool(false); // for test isUniRender
-    parcel.WriteUint64(1); // for test nodeId
-    parcel.WriteUint8(1); // for test followType
-    parcel.WriteUint8(1); // for test hasCommand
-    parcel.WriteUint16(0); // for test commandType
-    parcel.WriteUint16(0); // for test commandSubType
-    ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), false);
+HWTEST_F(RSTransactionDataTest, UnmarshallingCommand011, TestSize.Level1) {
+  RSTransactionData rsTransactionData;
+  Parcel parcel;
+  parcel.WriteInt32(static_cast<int32_t>(
+      rsTransactionData.payload_.size())); // for test commandSize
+  parcel.WriteBool(false);                 // for test isUniRender
+  parcel.WriteUint64(1);                   // for test nodeId
+  parcel.WriteUint8(1);                    // for test followType
+  parcel.WriteUint8(1);                    // for test hasCommand
+  parcel.WriteUint16(0);                   // for test commandType
+  parcel.WriteUint16(0);                   // for test commandSubType
+  ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), false);
 }
 
 /**
@@ -269,26 +262,26 @@ HWTEST_F(RSTransactionDataTest, UnmarshallingCommand011, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSTransactionDataTest, UnmarshallingCommand012, TestSize.Level1)
-{
-    RSTransactionData rsTransactionData;
-    Parcel parcel;
-    parcel.WriteInt32(static_cast<int32_t>(rsTransactionData.payload_.size())); // for test commandSize
-    parcel.WriteBool(false); // for test isUniRender
-    parcel.WriteUint64(1); // for test nodeId
-    parcel.WriteUint8(1); // for test followType
-    parcel.WriteUint8(1); // for test hasCommand
-    parcel.WriteUint16(0); // for test commandType
-    parcel.WriteUint16(0); // for test commandSubType
-    parcel.WriteBool(true); // for test needSync_
-    parcel.WriteBool(true); // for test needCloseSync_
-    parcel.WriteInt32(100); // for test syncTransactionCount_
-    parcel.WriteUint64(100); // for test timestamp_
-    parcel.WriteInt32(1); // for test pid
-    parcel.WriteUint64(1); // for test index_
-    parcel.WriteUint64(1); // for test syncId_
-    parcel.WriteInt32(1); // for test hostPid_
-    ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), true);
+HWTEST_F(RSTransactionDataTest, UnmarshallingCommand012, TestSize.Level1) {
+  RSTransactionData rsTransactionData;
+  Parcel parcel;
+  parcel.WriteInt32(static_cast<int32_t>(
+      rsTransactionData.payload_.size())); // for test commandSize
+  parcel.WriteBool(false);                 // for test isUniRender
+  parcel.WriteUint64(1);                   // for test nodeId
+  parcel.WriteUint8(1);                    // for test followType
+  parcel.WriteUint8(1);                    // for test hasCommand
+  parcel.WriteUint16(0);                   // for test commandType
+  parcel.WriteUint16(0);                   // for test commandSubType
+  parcel.WriteBool(true);                  // for test needSync_
+  parcel.WriteBool(true);                  // for test needCloseSync_
+  parcel.WriteInt32(100);                  // for test syncTransactionCount_
+  parcel.WriteUint64(100);                 // for test timestamp_
+  parcel.WriteInt32(1);                    // for test pid
+  parcel.WriteUint64(1);                   // for test index_
+  parcel.WriteUint64(1);                   // for test syncId_
+  parcel.WriteInt32(1);                    // for test hostPid_
+  ASSERT_EQ(rsTransactionData.UnmarshallingCommand(parcel), true);
 }
 
 /**
@@ -297,11 +290,10 @@ HWTEST_F(RSTransactionDataTest, UnmarshallingCommand012, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSTransactionDataTest, Marshalling, TestSize.Level1)
-{
-    RSTransactionData rsTransactionData;
-    Parcel parcel;
-    ASSERT_EQ(rsTransactionData.Marshalling(parcel), true);
+HWTEST_F(RSTransactionDataTest, Marshalling, TestSize.Level1) {
+  RSTransactionData rsTransactionData;
+  Parcel parcel;
+  ASSERT_EQ(rsTransactionData.Marshalling(parcel), true);
 }
 
 /**
@@ -310,10 +302,9 @@ HWTEST_F(RSTransactionDataTest, Marshalling, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSTransactionDataTest, AlarmRsNodeLog, TestSize.Level1)
-{
-    RSTransactionData rsTransactionData;
-    rsTransactionData.AlarmRsNodeLog();
+HWTEST_F(RSTransactionDataTest, AlarmRsNodeLog, TestSize.Level1) {
+  RSTransactionData rsTransactionData;
+  rsTransactionData.AlarmRsNodeLog();
 }
 
 /**
@@ -322,12 +313,11 @@ HWTEST_F(RSTransactionDataTest, AlarmRsNodeLog, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSTransactionDataTest, AddCommand, TestSize.Level1)
-{
-    RSTransactionData rsTransactionData;
-    Parcel parcel;
-    std::unique_ptr<RSCommand> command;
-    rsTransactionData.AddCommand(command, 1, FollowType::FOLLOW_TO_PARENT);
+HWTEST_F(RSTransactionDataTest, AddCommand, TestSize.Level1) {
+  RSTransactionData rsTransactionData;
+  Parcel parcel;
+  std::unique_ptr<RSCommand> command;
+  rsTransactionData.AddCommand(command, 1, FollowType::FOLLOW_TO_PARENT);
 }
 
 /**
@@ -336,14 +326,13 @@ HWTEST_F(RSTransactionDataTest, AddCommand, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSTransactionDataTest, ProcessBySingleFrameComposer, TestSize.Level1)
-{
-    RSTransactionData rsTransactionData;
-    Parcel parcel;
-    std::unique_ptr<RSCommand> command;
-    rsTransactionData.AddCommand(command, 1, FollowType::FOLLOW_TO_PARENT);
-    RSContext context;
-    rsTransactionData.ProcessBySingleFrameComposer(context);
+HWTEST_F(RSTransactionDataTest, ProcessBySingleFrameComposer, TestSize.Level1) {
+  RSTransactionData rsTransactionData;
+  Parcel parcel;
+  std::unique_ptr<RSCommand> command;
+  rsTransactionData.AddCommand(command, 1, FollowType::FOLLOW_TO_PARENT);
+  RSContext context;
+  rsTransactionData.ProcessBySingleFrameComposer(context);
 }
 
 /**
@@ -352,17 +341,16 @@ HWTEST_F(RSTransactionDataTest, ProcessBySingleFrameComposer, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueIAI1VN
  */
-HWTEST_F(RSTransactionDataTest, IsCallingPidValid, TestSize.Level1)
-{
-    RSTransactionData rsTransactionData;
-    RSRenderNodeMap rsRenderNodeMap;
-    pid_t callingPid = -1;
-    pid_t conflictCommandPid = 0;
-    std::string commandMapDesc = "";
+HWTEST_F(RSTransactionDataTest, IsCallingPidValid, TestSize.Level1) {
+  RSTransactionData rsTransactionData;
+  RSRenderNodeMap rsRenderNodeMap;
+  pid_t callingPid = -1;
+  pid_t conflictCommandPid = 0;
+  std::string commandMapDesc = "";
 
-    bool isCallingPidValid =
-        rsTransactionData.IsCallingPidValid(callingPid, rsRenderNodeMap, conflictCommandPid, commandMapDesc);
-    EXPECT_TRUE(isCallingPidValid);
+  bool isCallingPidValid = rsTransactionData.IsCallingPidValid(
+      callingPid, rsRenderNodeMap, conflictCommandPid, commandMapDesc);
+  EXPECT_TRUE(isCallingPidValid);
 }
 } // namespace Rosen
 } // namespace OHOS

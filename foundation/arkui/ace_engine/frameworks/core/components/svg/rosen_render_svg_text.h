@@ -21,24 +21,24 @@
 namespace OHOS::Ace {
 
 class RosenRenderSvgText : public RenderSvgText {
-    DECLARE_ACE_TYPE(RosenRenderSvgText, RenderSvgText);
+  DECLARE_ACE_TYPE(RosenRenderSvgText, RenderSvgText);
 
 public:
-    RosenRenderSvgText();
-    ~RosenRenderSvgText() override = default;
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void PaintDirectly(RenderContext& context, const Offset& offset) override;
+  RosenRenderSvgText();
+  ~RosenRenderSvgText() override = default;
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void PaintDirectly(RenderContext &context, const Offset &offset) override;
 
 protected:
-    Rect GetPaintBounds(const Offset& offset) override;
-    bool isDrawSpace_ = false;
+  Rect GetPaintBounds(const Offset &offset) override;
+  bool isDrawSpace_ = false;
 
 private:
-    void MeasureTextBounds(DrawOffset& drawOffset, Rect& bounds);
-    void DrawText(RenderContext& context, DrawOffset& drawOffset);
-    Offset OnDrawText(RenderContext& context, const DrawOffset& drawOffset);
-    Offset OnMeasureTextBounds(const DrawOffset& drawOffset, Rect& bounds);
-    virtual void UpdateDrawOffset(DrawOffset& drawOffset);
+  void MeasureTextBounds(DrawOffset &drawOffset, Rect &bounds);
+  void DrawText(RenderContext &context, DrawOffset &drawOffset);
+  Offset OnDrawText(RenderContext &context, const DrawOffset &drawOffset);
+  Offset OnMeasureTextBounds(const DrawOffset &drawOffset, Rect &bounds);
+  virtual void UpdateDrawOffset(DrawOffset &drawOffset);
 
 private:
 };

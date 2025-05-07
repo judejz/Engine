@@ -34,17 +34,17 @@ constexpr int PARAM_TRIPLE_OPTIONS_AND_CALLBACK = 4;
 constexpr int PARAM_FOUR_OPTIONS_AND_CALLBACK = 5;
 
 enum {
-    ARG_NUM_0 = 0,
-    ARG_NUM_1,
-    ARG_NUM_2,
+  ARG_NUM_0 = 0,
+  ARG_NUM_1,
+  ARG_NUM_2,
 };
 
 enum {
-    ARG_INDEX_0 = 0,
-    ARG_INDEX_1,
-    ARG_INDEX_2,
-    ARG_INDEX_3,
-    ARG_INDEX_4,
+  ARG_INDEX_0 = 0,
+  ARG_INDEX_1,
+  ARG_INDEX_2,
+  ARG_INDEX_3,
+  ARG_INDEX_4,
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

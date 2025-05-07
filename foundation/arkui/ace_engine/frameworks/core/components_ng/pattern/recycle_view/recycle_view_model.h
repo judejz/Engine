@@ -16,20 +16,21 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RECYCLE_VIEW_RECYCLE_VIEW_MODEL_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RECYCLE_VIEW_RECYCLE_VIEW_MODEL_H
 
+#include "base/utils/macros.h"
 #include <memory>
 #include <mutex>
-#include "base/utils/macros.h"
 
 namespace OHOS::Ace {
 class ACE_EXPORT RecycleViewModel {
 public:
-    static RecycleViewModel* GetInstance();
-    virtual ~RecycleViewModel() = default;
+  static RecycleViewModel *GetInstance();
+  virtual ~RecycleViewModel() = default;
 
-    virtual void Create() = 0;
+  virtual void Create() = 0;
+
 private:
-    static std::unique_ptr<RecycleViewModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<RecycleViewModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

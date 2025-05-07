@@ -23,71 +23,72 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
+#include "cj_animate_param_ffi.h"
 #include "core/components/dialog/dialog_component.h"
 #include "core/components_ng/pattern/dialog/custom_dialog_controller_model.h"
 #include "ffi_remote_data.h"
-#include "cj_animate_param_ffi.h"
 
 extern "C" {
 struct NativeCustomDialogControllerOptions {
-    void(*cancel)();
-    bool autoCancel;
-    int32_t alignment;
-    NativeOffset offset;
-    bool customStyle;
-    NativeOptionInt32 gridCount;
-    uint32_t maskColor;
-    NativeRectangle maskRect;
-    NativeOptionAnimateParam openAnimation;
-    NativeOptionAnimateParam closeAnimation;
-    bool showInSubWindow;
-    NativeOptionUInt32 backgroundColor;
-    NativeLength cornerRadius;
+  void (*cancel)();
+  bool autoCancel;
+  int32_t alignment;
+  NativeOffset offset;
+  bool customStyle;
+  NativeOptionInt32 gridCount;
+  uint32_t maskColor;
+  NativeRectangle maskRect;
+  NativeOptionAnimateParam openAnimation;
+  NativeOptionAnimateParam closeAnimation;
+  bool showInSubWindow;
+  NativeOptionUInt32 backgroundColor;
+  NativeLength cornerRadius;
 };
 
-CJ_EXPORT int64_t FfiOHOSAceFrameworkCustomDialogControllerCtor(NativeCustomDialogControllerOptions options);
-CJ_EXPORT void FfiOHOSAceFrameworkCustomDialogControllerBindView(int64_t controllerId, int64_t nativeViewId);
-CJ_EXPORT void FfiOHOSAceFrameworkCustomDialogControllerSetBuilder(int64_t controllerId, void(*builder)());
+CJ_EXPORT int64_t FfiOHOSAceFrameworkCustomDialogControllerCtor(
+    NativeCustomDialogControllerOptions options);
+CJ_EXPORT void
+FfiOHOSAceFrameworkCustomDialogControllerBindView(int64_t controllerId,
+                                                  int64_t nativeViewId);
+CJ_EXPORT void
+FfiOHOSAceFrameworkCustomDialogControllerSetBuilder(int64_t controllerId,
+                                                    void (*builder)());
 CJ_EXPORT void FfiOHOSAceFrameworkCustomDialogControllerOpen(int64_t id);
 CJ_EXPORT void FfiOHOSAceFrameworkCustomDialogControllerClose(int64_t id);
 }
 
 namespace OHOS::Ace::Framework {
 
-class ACE_EXPORT NativeCustomDialogController : public OHOS::FFI::FFIData, public virtual AceType {
-    DECLARE_ACE_TYPE(NativeCustomDialogController, AceType)
+class ACE_EXPORT NativeCustomDialogController : public OHOS::FFI::FFIData,
+                                                public virtual AceType {
+  DECLARE_ACE_TYPE(NativeCustomDialogController, AceType)
 public:
-    NativeCustomDialogController(NativeCustomDialogControllerOptions options);
+  NativeCustomDialogController(NativeCustomDialogControllerOptions options);
 
-    void SetView(NativeView* view)
-    {
-        ownerView_ = view;
-    };
+  void SetView(NativeView *view) { ownerView_ = view; };
 
-    void OpenDialog();
+  void OpenDialog();
 
-    void CloseDialog();
+  void CloseDialog();
 
-    void SetBuilder(std::function<void()> builderFunc)
-    {
-        builderFunction_ = builderFunc;
-    };
+  void SetBuilder(std::function<void()> builderFunc) {
+    builderFunction_ = builderFunc;
+  };
 
 private:
+  NativeView *ownerView_ = nullptr;
+  bool isShown_ = false;
+  bool pending_ = false;
+  // NG
+  std::vector<WeakPtr<AceType>> dialogs_;
 
-    NativeView* ownerView_ = nullptr;
-    bool isShown_ = false;
-    bool pending_ = false;
-    // NG
-    std::vector<WeakPtr<AceType>> dialogs_;
-
-    DialogProperties dialogProperties_;
-    std::function<void()> builderFunction_;
-    std::function<void()> cancelFunction_;
-    RefPtr<AceType> customDialog_;
-    RefPtr<AceType> dialogComponent_;
-    RefPtr<AceType> refself_;
-    std::list<DialogOperation> dialogOperation_;
+  DialogProperties dialogProperties_;
+  std::function<void()> builderFunction_;
+  std::function<void()> cancelFunction_;
+  RefPtr<AceType> customDialog_;
+  RefPtr<AceType> dialogComponent_;
+  RefPtr<AceType> refself_;
+  std::list<DialogOperation> dialogOperation_;
 };
 } // namespace OHOS::Ace::Framework
 

@@ -24,52 +24,48 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-const uint8_t* DATA = nullptr;
+const uint8_t *DATA = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 } // namespace
 
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (DATA == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, DATA + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (DATA == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, DATA + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
 
-bool RSRSRenderServiceSecurityUtilsFuzztest(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
-    // initialize
-    DATA = data;
-    g_size = size;
-    g_pos = 0;
-    
-    // get data
-    uint32_t code = GetData<uint32_t>();
-    RSRenderServiceSecurityUtils securityUtils;
-    securityUtils.GetCodeAccessCounter(code);
-    securityUtils.IncreaseAccessCounter(code);
-    return true;
+bool RSRSRenderServiceSecurityUtilsFuzztest(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
+  // initialize
+  DATA = data;
+  g_size = size;
+  g_pos = 0;
+
+  // get data
+  uint32_t code = GetData<uint32_t>();
+  RSRenderServiceSecurityUtils securityUtils;
+  securityUtils.GetCodeAccessCounter(code);
+  securityUtils.IncreaseAccessCounter(code);
+  return true;
 }
 
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::RSRSRenderServiceSecurityUtilsFuzztest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::RSRSRenderServiceSecurityUtilsFuzztest(data, size);
+  return 0;
 }

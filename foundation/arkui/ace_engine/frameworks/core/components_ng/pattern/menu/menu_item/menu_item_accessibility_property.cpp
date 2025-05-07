@@ -19,26 +19,24 @@
 #include "core/components_ng/pattern/menu/menu_item/menu_item_pattern.h"
 
 namespace OHOS::Ace::NG {
-std::string MenuItemAccessibilityProperty::GetText() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, "");
-    auto menuItemLayoutProperty = frameNode->GetLayoutProperty<MenuItemLayoutProperty>();
-    CHECK_NULL_RETURN(menuItemLayoutProperty, "");
-    return menuItemLayoutProperty->GetContentValue("");
+std::string MenuItemAccessibilityProperty::GetText() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, "");
+  auto menuItemLayoutProperty =
+      frameNode->GetLayoutProperty<MenuItemLayoutProperty>();
+  CHECK_NULL_RETURN(menuItemLayoutProperty, "");
+  return menuItemLayoutProperty->GetContentValue("");
 }
 
-bool MenuItemAccessibilityProperty::IsSelected() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, false);
-    auto menuItemPattern = frameNode->GetPattern<MenuItemPattern>();
-    CHECK_NULL_RETURN(menuItemPattern, false);
-    return menuItemPattern->IsSelected();
+bool MenuItemAccessibilityProperty::IsSelected() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, false);
+  auto menuItemPattern = frameNode->GetPattern<MenuItemPattern>();
+  CHECK_NULL_RETURN(menuItemPattern, false);
+  return menuItemPattern->IsSelected();
 }
 
-void MenuItemAccessibilityProperty::SetSpecificSupportAction()
-{
-    AddSupportAction(AceAction::ACTION_SELECT);
+void MenuItemAccessibilityProperty::SetSpecificSupportAction() {
+  AddSupportAction(AceAction::ACTION_SELECT);
 }
 } // namespace OHOS::Ace::NG

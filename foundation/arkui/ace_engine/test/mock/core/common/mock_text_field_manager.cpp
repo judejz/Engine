@@ -16,46 +16,35 @@
 #include "core/common/text_field_manager.h"
 
 namespace OHOS::Ace {
-void TextFieldManager::SetClickPosition(const Offset& position)
-{
-    position_ = position;
+void TextFieldManager::SetClickPosition(const Offset &position) {
+  position_ = position;
 }
 
-void TextFieldManager::SetScrollElement(int32_t pageId, const WeakPtr<ScrollElement>& scrollElement)
-{
-    auto iter = scrollMap_.find(pageId);
-    if (iter == scrollMap_.end()) {
-        scrollMap_.try_emplace(pageId, scrollElement);
-    }
+void TextFieldManager::SetScrollElement(
+    int32_t pageId, const WeakPtr<ScrollElement> &scrollElement) {
+  auto iter = scrollMap_.find(pageId);
+  if (iter == scrollMap_.end()) {
+    scrollMap_.try_emplace(pageId, scrollElement);
+  }
 }
 
-void TextFieldManager::MovePage(int32_t pageId, const Offset& rootRect, double offsetHeight)
-{
-    hasMove_ = false;
+void TextFieldManager::MovePage(int32_t pageId, const Offset &rootRect,
+                                double offsetHeight) {
+  hasMove_ = false;
 }
 
-void TextFieldManager::RemovePageId(int32_t pageId)
-{
-    scrollMap_.erase(pageId);
+void TextFieldManager::RemovePageId(int32_t pageId) {
+  scrollMap_.erase(pageId);
 }
 
-const Offset& TextFieldManager::GetClickPosition()
-{
-    return position_;
+const Offset &TextFieldManager::GetClickPosition() { return position_; }
+
+bool TextFieldManager::UpdatePanelForVirtualKeyboard(double offsetY,
+                                                     double fullHeight) {
+  return true;
 }
 
-bool TextFieldManager::UpdatePanelForVirtualKeyboard(double offsetY, double fullHeight)
-{
-    return true;
-}
+bool TextFieldManager::ResetSlidingPanelParentHeight() { return true; }
 
-bool TextFieldManager::ResetSlidingPanelParentHeight()
-{
-    return true;
-}
-
-void TextFieldManager::ClearOnFocusTextField()
-{
-    onFocusTextField_ = nullptr;
-}
+void TextFieldManager::ClearOnFocusTextField() { onFocusTextField_ = nullptr; }
 }; // namespace OHOS::Ace

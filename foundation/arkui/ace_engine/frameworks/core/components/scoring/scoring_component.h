@@ -23,29 +23,24 @@
 
 namespace OHOS::Ace {
 class ACE_EXPORT ScoringComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(ScoringComponent, SoleChildComponent);
+  DECLARE_ACE_TYPE(ScoringComponent, SoleChildComponent);
 
 public:
-    explicit ScoringComponent(const std::string& name, const std::string& pageName) : name_(name), pageName_(pageName)
-    {}
-    ~ScoringComponent() override = default;
+  explicit ScoringComponent(const std::string &name,
+                            const std::string &pageName)
+      : name_(name), pageName_(pageName) {}
+  ~ScoringComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
 
-    std::string GetName() const
-    {
-        return name_;
-    }
+  std::string GetName() const { return name_; }
 
-    std::string GetPageName() const
-    {
-        return pageName_;
-    }
+  std::string GetPageName() const { return pageName_; }
 
 private:
-    std::string name_;
-    std::string pageName_;
+  std::string name_;
+  std::string pageName_;
 };
 
 } // namespace OHOS::Ace

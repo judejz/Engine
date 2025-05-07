@@ -17,64 +17,62 @@
 
 namespace OHOS::Ace::Framework {
 
-bool ByteBufferReader::ReadData(std::map<std::string, std::string>& mapValue) const
-{
-    int32_t size = -1;
-    if (!ReadData(size) || size < 0) {
-        LOGW("Could not read map size or map size is invalid");
-        return false;
-    }
+bool ByteBufferReader::ReadData(
+    std::map<std::string, std::string> &mapValue) const {
+  int32_t size = -1;
+  if (!ReadData(size) || size < 0) {
+    LOGW("Could not read map size or map size is invalid");
+    return false;
+  }
 
-    mapValue.clear();
+  mapValue.clear();
 
-    std::string key;
-    std::string value;
-    for (int32_t idx = 0; idx < size; ++idx) {
-        if (!ReadData(key) || !ReadData(value)) {
-            LOGW("Failed to read key or value");
-            return false;
-        }
-        mapValue.emplace(std::move(key), std::move(value));
+  std::string key;
+  std::string value;
+  for (int32_t idx = 0; idx < size; ++idx) {
+    if (!ReadData(key) || !ReadData(value)) {
+      LOGW("Failed to read key or value");
+      return false;
     }
-    return true;
+    mapValue.emplace(std::move(key), std::move(value));
+  }
+  return true;
 }
 
-bool ByteBufferReader::ReadData(std::set<std::string>& setValue) const
-{
-    int32_t size = -1;
-    if (!ReadData(size) || size < 0) {
-        LOGW("Could not read map size or map size is invalid");
-        return false;
-    }
+bool ByteBufferReader::ReadData(std::set<std::string> &setValue) const {
+  int32_t size = -1;
+  if (!ReadData(size) || size < 0) {
+    LOGW("Could not read map size or map size is invalid");
+    return false;
+  }
 
-    setValue.clear();
+  setValue.clear();
 
-    std::string value;
-    for (int32_t idx = 0; idx < size; ++idx) {
-        if (!ReadData(value)) {
-            LOGW("Failed to read string value");
-            return false;
-        }
-        setValue.emplace(std::move(value));
+  std::string value;
+  for (int32_t idx = 0; idx < size; ++idx) {
+    if (!ReadData(value)) {
+      LOGW("Failed to read string value");
+      return false;
     }
-    return true;
+    setValue.emplace(std::move(value));
+  }
+  return true;
 }
 
-void ByteBufferWriter::WriteData(const std::map<std::string, std::string>& mapValue)
-{
-    WriteData(static_cast<int32_t>(mapValue.size()));
-    for (const auto& [key, value] : mapValue) {
-        WriteData(key);
-        WriteData(value);
-    }
+void ByteBufferWriter::WriteData(
+    const std::map<std::string, std::string> &mapValue) {
+  WriteData(static_cast<int32_t>(mapValue.size()));
+  for (const auto &[key, value] : mapValue) {
+    WriteData(key);
+    WriteData(value);
+  }
 }
 
-void ByteBufferWriter::WriteData(const std::set<std::string>& setValue)
-{
-    WriteData(static_cast<int32_t>(setValue.size()));
-    for (const auto& value : setValue) {
-        WriteData(value);
-    }
+void ByteBufferWriter::WriteData(const std::set<std::string> &setValue) {
+  WriteData(static_cast<int32_t>(setValue.size()));
+  for (const auto &value : setValue) {
+    WriteData(value);
+  }
 }
 
 } // namespace OHOS::Ace::Framework

@@ -24,10 +24,11 @@
 namespace OHOS::Ace::NG {
 class ShapePainter {
 public:
-    ShapePainter() = default;
-    ~ShapePainter() = default;
-    static bool SetPen(RSPen& pen, const ShapePaintProperty& shapePaintProperty);
-    static void SetBrush(RSBrush& brush, const ShapePaintProperty& shapePaintProperty);
+  ShapePainter() = default;
+  ~ShapePainter() = default;
+  static bool SetPen(RSPen &pen, const ShapePaintProperty &shapePaintProperty);
+  static void SetBrush(RSBrush &brush,
+                       const ShapePaintProperty &shapePaintProperty);
 };
 } // namespace OHOS::Ace::NG
 

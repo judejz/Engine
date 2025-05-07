@@ -19,20 +19,20 @@ namespace OHOS::Ace {
 namespace {
 const std::string DEFAULT_PATH = "resource:///ohos_test_image.svg";
 } // namespace
-RefPtr<IconTheme> IconTheme::Builder::Build(const RefPtr<ThemeConstants>& /* themeConstants */) const
-{
-    return nullptr;
+RefPtr<IconTheme> IconTheme::Builder::Build(
+    const RefPtr<ThemeConstants> & /* themeConstants */) const {
+  return nullptr;
 }
 
 void IconTheme::Builder::ParsePattern(
-    const RefPtr<ThemeConstants>& themeConstants, const RefPtr<IconTheme>& theme) const
-{}
+    const RefPtr<ThemeConstants> &themeConstants,
+    const RefPtr<IconTheme> &theme) const {}
 
-std::string IconTheme::GetIconPath(const InternalResource::ResourceId& resourceId) const
-{
-    if (resourceId == InternalResource::ResourceId::NO_ID) {
-        return {};
-    }
-    return DEFAULT_PATH;
+std::string
+IconTheme::GetIconPath(const InternalResource::ResourceId &resourceId) const {
+  if (resourceId == InternalResource::ResourceId::NO_ID) {
+    return {};
+  }
+  return DEFAULT_PATH;
 }
 } // namespace OHOS::Ace

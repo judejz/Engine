@@ -22,27 +22,28 @@ namespace OHOS::Ace::Framework {
 
 class VideoModelImpl : public OHOS::Ace::VideoModel {
 public:
-    void Create(const RefPtr<VideoControllerV2>& videoController) override;
-    void SetSrc(const std::string& src) override;
-    void SetProgressRate(double progressRate) override;
-    void SetPosterSourceInfo(const std::string& posterUrl, const std::string &bundleName,
-        const std::string &moduleName) override;
-    void SetPosterSourceByPixelMap(RefPtr<PixelMap>& pixMap) override;
-    void SetMuted(bool muted) override;
-    void SetAutoPlay(bool autoPlay) override;
-    void SetControls(bool controls) override;
-    void SetObjectFit(ImageFit objectFit) override;
-    void SetLoop(bool loop) override;
+  void Create(const RefPtr<VideoControllerV2> &videoController) override;
+  void SetSrc(const std::string &src) override;
+  void SetProgressRate(double progressRate) override;
+  void SetPosterSourceInfo(const std::string &posterUrl,
+                           const std::string &bundleName,
+                           const std::string &moduleName) override;
+  void SetPosterSourceByPixelMap(RefPtr<PixelMap> &pixMap) override;
+  void SetMuted(bool muted) override;
+  void SetAutoPlay(bool autoPlay) override;
+  void SetControls(bool controls) override;
+  void SetObjectFit(ImageFit objectFit) override;
+  void SetLoop(bool loop) override;
 
-    void SetOnStart(VideoEventFunc&& onStart) override;
-    void SetOnPause(VideoEventFunc&& onPause) override;
-    void SetOnFinish(VideoEventFunc&& onFinish) override;
-    void SetOnError(VideoEventFunc&& onError) override;
-    void SetOnPrepared(VideoEventFunc&& onPrepared) override;
-    void SetOnSeeking(VideoEventFunc&& onSeeking) override;
-    void SetOnSeeked(VideoEventFunc&& onSeeked) override;
-    void SetOnUpdate(VideoEventFunc&& onUpdate) override;
-    void SetOnFullScreenChange(VideoEventFunc&& onFullScreenChange) override;
+  void SetOnStart(VideoEventFunc &&onStart) override;
+  void SetOnPause(VideoEventFunc &&onPause) override;
+  void SetOnFinish(VideoEventFunc &&onFinish) override;
+  void SetOnError(VideoEventFunc &&onError) override;
+  void SetOnPrepared(VideoEventFunc &&onPrepared) override;
+  void SetOnSeeking(VideoEventFunc &&onSeeking) override;
+  void SetOnSeeked(VideoEventFunc &&onSeeked) override;
+  void SetOnUpdate(VideoEventFunc &&onUpdate) override;
+  void SetOnFullScreenChange(VideoEventFunc &&onFullScreenChange) override;
 };
 
 } // namespace OHOS::Ace::Framework

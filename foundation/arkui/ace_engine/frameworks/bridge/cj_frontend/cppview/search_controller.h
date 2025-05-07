@@ -26,21 +26,20 @@
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT SearchController : public OHOS::FFI::FFIData {
-    DECL_TYPE(SearchController, OHOS::FFI::FFIData)
+  DECL_TYPE(SearchController, OHOS::FFI::FFIData)
 public:
-    SearchController() : FFIData()
-    {
-        LOGI("SearchController constructed: %{public}." PRId64, GetID());
-    };
-    ~SearchController() override = default;
-    void CaretPosition(int32_t caretPosition);
-    void SetController(const RefPtr<OHOS::Ace::TextFieldControllerBase>& controller)
-    {
-        controller_ = controller;
-    }
+  SearchController() : FFIData() {
+    LOGI("SearchController constructed: %{public}." PRId64, GetID());
+  };
+  ~SearchController() override = default;
+  void CaretPosition(int32_t caretPosition);
+  void
+  SetController(const RefPtr<OHOS::Ace::TextFieldControllerBase> &controller) {
+    controller_ = controller;
+  }
 
 private:
-    WeakPtr<TextFieldControllerBase> controller_;
+  WeakPtr<TextFieldControllerBase> controller_;
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_SEARCH_H

@@ -16,35 +16,20 @@
 #include "socket_state_base.h"
 
 namespace OHOS::NetStack::Socket {
-SocketStateBase::SocketStateBase() : isBound_(false), isClose_(false), isConnected_(false) {}
+SocketStateBase::SocketStateBase()
+    : isBound_(false), isClose_(false), isConnected_(false) {}
 
-void SocketStateBase::SetIsBound(bool isBound)
-{
-    isBound_ = isBound;
+void SocketStateBase::SetIsBound(bool isBound) { isBound_ = isBound; }
+
+void SocketStateBase::SetIsClose(bool isClose) { isClose_ = isClose; }
+
+void SocketStateBase::SetIsConnected(bool isConnected) {
+  isConnected_ = isConnected;
 }
 
-void SocketStateBase::SetIsClose(bool isClose)
-{
-    isClose_ = isClose;
-}
+bool SocketStateBase::IsBound() const { return isBound_; }
 
-void SocketStateBase::SetIsConnected(bool isConnected)
-{
-    isConnected_ = isConnected;
-}
+bool SocketStateBase::IsClose() const { return isClose_; }
 
-bool SocketStateBase::IsBound() const
-{
-    return isBound_;
-}
-
-bool SocketStateBase::IsClose() const
-{
-    return isClose_;
-}
-
-bool SocketStateBase::IsConnected() const
-{
-    return isConnected_;
-}
+bool SocketStateBase::IsConnected() const { return isConnected_; }
 } // namespace OHOS::NetStack::Socket

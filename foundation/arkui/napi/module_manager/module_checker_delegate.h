@@ -15,10 +15,10 @@
 #ifndef FOUNDATION_ACE_NAPI_MODULE_MANAGER_MODULE_CHECKER_H
 #define FOUNDATION_ACE_NAPI_MODULE_MANAGER_MODULE_CHECKER_H
 
-#include <memory>
 #include <functional>
+#include <memory>
 
-typedef std::function<bool(const std::string&)> ApiAllowListChecker;
+typedef std::function<bool(const std::string &)> ApiAllowListChecker;
 
 /**
  * @brief Module checker interface. check whether module can be loaded
@@ -26,25 +26,26 @@ typedef std::function<bool(const std::string&)> ApiAllowListChecker;
  */
 class ModuleCheckerDelegate {
 public:
-    virtual ~ModuleCheckerDelegate() = default;
+  virtual ~ModuleCheckerDelegate() = default;
 
-    /**
-     * @brief Check whether the module is allowed to be loaded
-     *
-     * @param moduleName module name
-     * @return true The module can be loaded
-     * @return false The module cannot be loaded
-     */
-    virtual bool CheckModuleLoadable(const char* moduleName,
-        std::unique_ptr<ApiAllowListChecker>& apiAllowListChecker) = 0;
+  /**
+   * @brief Check whether the module is allowed to be loaded
+   *
+   * @param moduleName module name
+   * @return true The module can be loaded
+   * @return false The module cannot be loaded
+   */
+  virtual bool CheckModuleLoadable(
+      const char *moduleName,
+      std::unique_ptr<ApiAllowListChecker> &apiAllowListChecker) = 0;
 
-    /**
-     * @brief Whether loadable rules only work for disk case
-     *
-     * @return true Disk check only
-     * @return false Check both cache and disk
-     */
-    virtual bool DiskCheckOnly();
+  /**
+   * @brief Whether loadable rules only work for disk case
+   *
+   * @return true Disk check only
+   * @return false Check both cache and disk
+   */
+  virtual bool DiskCheckOnly();
 };
 
 #endif /* FOUNDATION_ACE_NAPI_MODULE_MANAGER_MODULE_CHECKER_H */

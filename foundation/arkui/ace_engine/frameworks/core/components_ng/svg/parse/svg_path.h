@@ -21,22 +21,23 @@
 namespace OHOS::Ace::NG {
 
 class SvgPath : public SvgGraphic {
-    DECLARE_ACE_TYPE(SvgPath, SvgGraphic);
+  DECLARE_ACE_TYPE(SvgPath, SvgGraphic);
 
 public:
-    SvgPath();
-    ~SvgPath() override = default;
-    static RefPtr<SvgNode> Create();
+  SvgPath();
+  ~SvgPath() override = default;
+  static RefPtr<SvgNode> Create();
 
-    bool ParseAndSetSpecializedAttr(const std::string& name, const std::string& value) override;
+  bool ParseAndSetSpecializedAttr(const std::string &name,
+                                  const std::string &value) override;
 
 #ifndef USE_ROSEN_DRAWING
-    SkPath AsPath(const Size& viewPort) const override;
+  SkPath AsPath(const Size &viewPort) const override;
 #else
-    RSRecordingPath AsPath(const Size& viewPort) const override;
+  RSRecordingPath AsPath(const Size &viewPort) const override;
 #endif
 private:
-    std::string d_;
+  std::string d_;
 };
 
 } // namespace OHOS::Ace::NG

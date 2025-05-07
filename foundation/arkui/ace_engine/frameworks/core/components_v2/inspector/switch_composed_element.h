@@ -24,29 +24,29 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT SwitchComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(SwitchComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(SwitchComposedElement, InspectorComposedElement)
 
 public:
-    explicit SwitchComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~SwitchComposedElement() override = default;
+  explicit SwitchComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~SwitchComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetChecked() const;
-    std::string GetSelectedColor() const;
-    std::string GetPointColor() const;
-    std::string GetToggleType() const;
-    std::string GetWidth() const override;
-    std::string GetHeight() const override;
+  std::string GetChecked() const;
+  std::string GetSelectedColor() const;
+  std::string GetPointColor() const;
+  std::string GetToggleType() const;
+  std::string GetWidth() const override;
+  std::string GetHeight() const override;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return CheckableElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return CheckableElement::TypeId();
+  }
 
 private:
-    RefPtr<RenderSwitch> GetRenderSwitch() const;
+  RefPtr<RenderSwitch> GetRenderSwitch() const;
 };
 
 } // namespace OHOS::Ace::V2

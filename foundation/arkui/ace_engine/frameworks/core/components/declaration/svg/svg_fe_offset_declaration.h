@@ -21,51 +21,52 @@
 namespace OHOS::Ace {
 
 struct SvgFeOffsetAttribute : SvgFeAttribute {
-    Dimension dx;
-    Dimension dy;
+  Dimension dx;
+  Dimension dy;
 };
 
 class SvgFeOffsetDeclaration : public SvgFeDeclaration {
-    DECLARE_ACE_TYPE(SvgFeOffsetDeclaration, SvgFeDeclaration);
+  DECLARE_ACE_TYPE(SvgFeOffsetDeclaration, SvgFeDeclaration);
 
 public:
-    SvgFeOffsetDeclaration() = default;
-    ~SvgFeOffsetDeclaration() override = default;
-    void InitializeStyle() override;
+  SvgFeOffsetDeclaration() = default;
+  ~SvgFeOffsetDeclaration() override = default;
+  void InitializeStyle() override;
 
-    void SetDx(const Dimension& dx)
-    {
-        auto& attribute = MaybeResetAttribute<SvgFeOffsetAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.dx = dx;
-    }
+  void SetDx(const Dimension &dx) {
+    auto &attribute = MaybeResetAttribute<SvgFeOffsetAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.dx = dx;
+  }
 
-    void SetDy(const Dimension& dy)
-    {
-        auto& attribute = MaybeResetAttribute<SvgFeOffsetAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.dy = dy;
-    }
+  void SetDy(const Dimension &dy) {
+    auto &attribute = MaybeResetAttribute<SvgFeOffsetAttribute>(
+        AttributeTag::SPECIALIZED_ATTR);
+    attribute.dy = dy;
+  }
 
-    double GetDx() const
-    {
-        auto& attribute = static_cast<SvgFeOffsetAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        if (attribute.dx.Unit() == DimensionUnit::PERCENT) {
-            return 0.0;
-        }
-        return attribute.dx.Value();
+  double GetDx() const {
+    auto &attribute = static_cast<SvgFeOffsetAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    if (attribute.dx.Unit() == DimensionUnit::PERCENT) {
+      return 0.0;
     }
+    return attribute.dx.Value();
+  }
 
-    double GetDy() const
-    {
-        auto& attribute = static_cast<SvgFeOffsetAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        if (attribute.dy.Unit() == DimensionUnit::PERCENT) {
-            return 0.0;
-        }
-        return attribute.dy.Value();
+  double GetDy() const {
+    auto &attribute = static_cast<SvgFeOffsetAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    if (attribute.dy.Unit() == DimensionUnit::PERCENT) {
+      return 0.0;
     }
+    return attribute.dy.Value();
+  }
 
 protected:
-    void InitSpecialized() override;
-    bool SetSpecializedValue(const std::pair<std::string, std::string>& attr) override;
+  void InitSpecialized() override;
+  bool
+  SetSpecializedValue(const std::pair<std::string, std::string> &attr) override;
 };
 
 } // namespace OHOS::Ace

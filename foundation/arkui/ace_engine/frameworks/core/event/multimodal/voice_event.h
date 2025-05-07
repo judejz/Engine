@@ -23,61 +23,48 @@
 namespace OHOS::Ace {
 
 enum class SceneLabel {
-    COMMON = 0,
-    VIDEO,
-    AUDIO,
-    PAGE,
-    SWITCH,
+  COMMON = 0,
+  VIDEO,
+  AUDIO,
+  PAGE,
+  SWITCH,
 };
 
 class VoiceEvent final {
 public:
-    VoiceEvent() = default;
-    ~VoiceEvent() = default;
-    VoiceEvent(const std::string& voice, SceneLabel scene, bool isBadge = false)
-        : voice_(voice), scene_(scene), isBadge_(isBadge)
-    {}
+  VoiceEvent() = default;
+  ~VoiceEvent() = default;
+  VoiceEvent(const std::string &voice, SceneLabel scene, bool isBadge = false)
+      : voice_(voice), scene_(scene), isBadge_(isBadge) {}
 
-    void SetBadgeList(const std::vector<std::pair<std::string, std::string>>& badgeList)
-    {
-        badges_ = badgeList;
-    }
+  void SetBadgeList(
+      const std::vector<std::pair<std::string, std::string>> &badgeList) {
+    badges_ = badgeList;
+  }
 
-    const std::string& GetVoiceContent() const
-    {
-        return voice_;
-    }
+  const std::string &GetVoiceContent() const { return voice_; }
 
-    SceneLabel GetVoiceScene() const
-    {
-        return scene_;
-    }
+  SceneLabel GetVoiceScene() const { return scene_; }
 
-    bool IsBadge() const
-    {
-        return isBadge_;
-    }
+  bool IsBadge() const { return isBadge_; }
 
-    const std::vector<std::pair<std::string, std::string>>& GetBadgeList() const
-    {
-        return badges_;
-    }
+  const std::vector<std::pair<std::string, std::string>> &GetBadgeList() const {
+    return badges_;
+  }
 
-    bool operator==(const VoiceEvent& rhs) const
-    {
-        return voice_ == rhs.GetVoiceContent() && scene_ == rhs.GetVoiceScene();
-    }
+  bool operator==(const VoiceEvent &rhs) const {
+    return voice_ == rhs.GetVoiceContent() && scene_ == rhs.GetVoiceScene();
+  }
 
-    bool operator!=(const VoiceEvent& rhs) const
-    {
-        return voice_ != rhs.GetVoiceContent() || scene_ != rhs.GetVoiceScene();
-    }
+  bool operator!=(const VoiceEvent &rhs) const {
+    return voice_ != rhs.GetVoiceContent() || scene_ != rhs.GetVoiceScene();
+  }
 
 private:
-    std::string voice_;
-    SceneLabel scene_ = SceneLabel::COMMON;
-    bool isBadge_ = false;
-    std::vector<std::pair<std::string, std::string>> badges_;
+  std::string voice_;
+  SceneLabel scene_ = SceneLabel::COMMON;
+  bool isBadge_ = false;
+  std::vector<std::pair<std::string, std::string>> badges_;
 };
 
 } // namespace OHOS::Ace

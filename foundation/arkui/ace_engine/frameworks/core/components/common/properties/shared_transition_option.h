@@ -25,12 +25,13 @@
 namespace OHOS::Ace {
 
 struct SharedTransitionOption {
-    int32_t duration = 0;
-    int32_t delay = 0;
-    int32_t zIndex = 0;
-    RefPtr<Curve> curve;
-    MotionPathOption motionPathOption;
-    SharedTransitionEffectType type = SharedTransitionEffectType::SHARED_EFFECT_EXCHANGE;
+  int32_t duration = 0;
+  int32_t delay = 0;
+  int32_t zIndex = 0;
+  RefPtr<Curve> curve;
+  MotionPathOption motionPathOption;
+  SharedTransitionEffectType type =
+      SharedTransitionEffectType::SHARED_EFFECT_EXCHANGE;
 };
 
 } // namespace OHOS::Ace

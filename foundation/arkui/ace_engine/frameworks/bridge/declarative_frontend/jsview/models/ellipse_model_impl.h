@@ -22,7 +22,7 @@ namespace OHOS::Ace::Framework {
 
 class EllipseModelImpl : public OHOS::Ace::EllipseModel {
 public:
-    void Create() override;
+  void Create() override;
 };
 
 } // namespace OHOS::Ace::Framework

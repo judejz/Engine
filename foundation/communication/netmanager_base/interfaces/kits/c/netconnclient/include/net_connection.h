@@ -20,7 +20,8 @@
  * @addtogroup NetConnection
  * @{
  *
- * @brief Provide C interface for the data network connection module of network management.
+ * @brief Provide C interface for the data network connection module of network
+ * management.
  *
  * @since 11
  * @version 1.0
@@ -29,7 +30,8 @@
 /**
  * @file net_connection.h
  *
- * @brief Provide C interface for the data network connection module of network management.
+ * @brief Provide C interface for the data network connection module of network
+ * management.
  *
  * @syscap SystemCapability.Communication.NetManager.Core
  * @library libnet_connection.so
@@ -48,7 +50,8 @@ extern "C" {
 /**
  * @brief Checks whether a default activated data network is available.
  *
- * @param hasDefaultNet Pointer to the result that specifies whether a default activated data network is available.
+ * @param hasDefaultNet Pointer to the result that specifies whether a default
+ * activated data network is available.
  * @return 0 - Success. 201 - Missing permissions.
  *         401 - Parameter error. 2100002 - Unable to connect to service.
  *         2100003 - Internal error.
@@ -76,7 +79,8 @@ int32_t OH_NetConn_GetDefaultNet(NetConn_NetHandle *netHandle);
 /**
  * @brief Checks whether metering is enabled for the default data network.
  *
- * @param isMetered Pointer to the result that specifies whether metering is enabled.
+ * @param isMetered Pointer to the result that specifies whether metering is
+ * enabled.
  * @return 0 - Success. 201 - Missing permissions.
  *         401 - Parameter error. 2100002 - Unable to connect to service.
  *         2100003 - Internal error.
@@ -100,7 +104,8 @@ int32_t OH_NetConn_IsDefaultNetMetered(int32_t *isMetered);
  * @since 11
  * @version 1.0
  */
-int32_t OH_NetConn_GetConnectionProperties(NetConn_NetHandle *netHandle, NetConn_ConnectionProperties *prop);
+int32_t OH_NetConn_GetConnectionProperties(NetConn_NetHandle *netHandle,
+                                           NetConn_ConnectionProperties *prop);
 
 /**
  * @brief Obtains the capabilities of a data network.
@@ -115,7 +120,8 @@ int32_t OH_NetConn_GetConnectionProperties(NetConn_NetHandle *netHandle, NetConn
  * @since 11
  * @version 1.0
  */
-int32_t OH_NetConn_GetNetCapabilities(NetConn_NetHandle *netHandle, NetConn_NetCapabilities *netCapacities);
+int32_t OH_NetConn_GetNetCapabilities(NetConn_NetHandle *netHandle,
+                                      NetConn_NetCapabilities *netCapacities);
 
 /**
  * @brief Obtains the default http proxy.
@@ -146,7 +152,8 @@ int32_t OH_NetConn_GetDefaultHttpProxy(NetConn_HttpProxy *httpProxy);
  * @since 11
  * @version 1.0
  */
-int32_t OH_NetConn_GetAddrInfo(char *host, char *serv, struct addrinfo *hint, struct addrinfo **res, int32_t netId);
+int32_t OH_NetConn_GetAddrInfo(char *host, char *serv, struct addrinfo *hint,
+                               struct addrinfo **res, int32_t netId);
 
 /**
  * @brief Free DNS result.
@@ -212,23 +219,28 @@ int32_t OHOS_NetConn_UnregisterDnsResolver(void);
  *         401 - Parameter error.
  *         2100002 - Unable to connect to service.
  *         2100003 - Internal error.
- * @{link 401} - if socketFd less than 0 or netId less than 100 or netHandle is null.
+ * @{link 401} - if socketFd less than 0 or netId less than 100 or netHandle is
+ * null.
  * @syscap SystemCapability.Communication.NetManager.Core
  * @since 12
  * @version 1.0
  */
 int32_t OH_NetConn_BindSocket(int32_t socketFd, NetConn_NetHandle *netHandle);
 
-int32_t OH_NetConn_RegisterNetConnCallback(NetConn_NetSpecifier *specifier, NetConn_NetConnCallback *netConnCallback,
-                                           uint32_t timeout, uint32_t *callbackId);
+int32_t
+OH_NetConn_RegisterNetConnCallback(NetConn_NetSpecifier *specifier,
+                                   NetConn_NetConnCallback *netConnCallback,
+                                   uint32_t timeout, uint32_t *callbackId);
 
-int32_t OH_NetConn_RegisterDefaultNetConnCallback(NetConn_NetConnCallback *netConnCallback, uint32_t *callbackId);
+int32_t OH_NetConn_RegisterDefaultNetConnCallback(
+    NetConn_NetConnCallback *netConnCallback, uint32_t *callbackId);
 
 int32_t OH_NetConn_UnregisterNetConnCallback(uint32_t callBackId);
 
 int32_t OH_NetConn_SetAppHttpProxy(NetConn_HttpProxy *httpProxy);
 
-int32_t OH_NetConn_RegisterAppHttpProxyCallback(OH_NetConn_AppHttpProxyChange appHttpProxyChange, uint32_t *callbackId);
+int32_t OH_NetConn_RegisterAppHttpProxyCallback(
+    OH_NetConn_AppHttpProxyChange appHttpProxyChange, uint32_t *callbackId);
 
 void OH_NetConn_UnregisterAppHttpProxyCallback(uint32_t callbackId);
 

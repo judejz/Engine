@@ -21,14 +21,17 @@
 namespace OHOS::Ace {
 
 class MouseStyleIOS : public MouseStyle {
-    DECLARE_ACE_TYPE(MouseStyleIOS, MouseStyle)
+  DECLARE_ACE_TYPE(MouseStyleIOS, MouseStyle)
 
 public:
-    MouseStyleIOS() = default;
-    ~MouseStyleIOS() = default;
-    bool SetPointerStyle(int32_t windowId, MouseFormat pointerStyle) const override;
-    int32_t GetPointerStyle(int32_t windowId, int32_t& pointerStyle) const override;
-    bool ChangePointerStyle(int32_t windowId, MouseFormat mouseFormat) const override;
+  MouseStyleIOS() = default;
+  ~MouseStyleIOS() = default;
+  bool SetPointerStyle(int32_t windowId,
+                       MouseFormat pointerStyle) const override;
+  int32_t GetPointerStyle(int32_t windowId,
+                          int32_t &pointerStyle) const override;
+  bool ChangePointerStyle(int32_t windowId,
+                          MouseFormat mouseFormat) const override;
 };
 
 } // namespace OHOS::Ace

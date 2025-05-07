@@ -21,53 +21,53 @@
 
 namespace OHOS::Ace {
 
-Shadow Shadow::Blend(const Shadow& to, const Shadow& from, float progress)
-{
-    auto offset = from.offset_ + (to.offset_ - from.offset_) * progress;
-    auto blurRadius = from.blurRadius_ + (to.blurRadius_ - from.blurRadius_) * progress;
-    auto spreadRadius = from.spreadRadius_ + (to.spreadRadius_ - from.spreadRadius_) * progress;
-    LinearEvaluator<Color> evaluator;
-    auto color = evaluator.Evaluate(from.color_, to.color_, progress);
-    return Shadow(blurRadius, spreadRadius, offset, color);
+Shadow Shadow::Blend(const Shadow &to, const Shadow &from, float progress) {
+  auto offset = from.offset_ + (to.offset_ - from.offset_) * progress;
+  auto blurRadius =
+      from.blurRadius_ + (to.blurRadius_ - from.blurRadius_) * progress;
+  auto spreadRadius =
+      from.spreadRadius_ + (to.spreadRadius_ - from.spreadRadius_) * progress;
+  LinearEvaluator<Color> evaluator;
+  auto color = evaluator.Evaluate(from.color_, to.color_, progress);
+  return Shadow(blurRadius, spreadRadius, offset, color);
 }
 
-Shadow Shadow::CreateShadow(ShadowStyle style)
-{
-    auto colorMode = SystemProperties::GetColorMode();
-    if (colorMode == ColorMode::DARK) {
-        switch (style) {
-            case ShadowStyle::OuterDefaultXS:
-                return ShadowConfig::DefaultShadowXSDark;
-            case ShadowStyle::OuterDefaultSM:
-                return ShadowConfig::DefaultShadowSDark;
-            case ShadowStyle::OuterDefaultMD:
-                return ShadowConfig::DefaultShadowMDark;
-            case ShadowStyle::OuterDefaultLG:
-                return ShadowConfig::DefaultShadowLDark;
-            case ShadowStyle::OuterFloatingSM:
-                return ShadowConfig::FloatingShadowSDark;
-            case ShadowStyle::OuterFloatingMD:
-                return ShadowConfig::FloatingShadowMDark;
-            default:
-                return ShadowConfig::NoneShadow;
-        }
-    }
+Shadow Shadow::CreateShadow(ShadowStyle style) {
+  auto colorMode = SystemProperties::GetColorMode();
+  if (colorMode == ColorMode::DARK) {
     switch (style) {
-        case ShadowStyle::OuterDefaultXS:
-            return ShadowConfig::DefaultShadowXS;
-        case ShadowStyle::OuterDefaultSM:
-            return ShadowConfig::DefaultShadowS;
-        case ShadowStyle::OuterDefaultMD:
-            return ShadowConfig::DefaultShadowM;
-        case ShadowStyle::OuterDefaultLG:
-            return ShadowConfig::DefaultShadowL;
-        case ShadowStyle::OuterFloatingSM:
-            return ShadowConfig::FloatingShadowS;
-        case ShadowStyle::OuterFloatingMD:
-            return ShadowConfig::FloatingShadowM;
-        default:
-            return ShadowConfig::NoneShadow;
+    case ShadowStyle::OuterDefaultXS:
+      return ShadowConfig::DefaultShadowXSDark;
+    case ShadowStyle::OuterDefaultSM:
+      return ShadowConfig::DefaultShadowSDark;
+    case ShadowStyle::OuterDefaultMD:
+      return ShadowConfig::DefaultShadowMDark;
+    case ShadowStyle::OuterDefaultLG:
+      return ShadowConfig::DefaultShadowLDark;
+    case ShadowStyle::OuterFloatingSM:
+      return ShadowConfig::FloatingShadowSDark;
+    case ShadowStyle::OuterFloatingMD:
+      return ShadowConfig::FloatingShadowMDark;
+    default:
+      return ShadowConfig::NoneShadow;
     }
+  }
+  switch (style) {
+  case ShadowStyle::OuterDefaultXS:
+    return ShadowConfig::DefaultShadowXS;
+  case ShadowStyle::OuterDefaultSM:
+    return ShadowConfig::DefaultShadowS;
+  case ShadowStyle::OuterDefaultMD:
+    return ShadowConfig::DefaultShadowM;
+  case ShadowStyle::OuterDefaultLG:
+    return ShadowConfig::DefaultShadowL;
+  case ShadowStyle::OuterFloatingSM:
+    return ShadowConfig::FloatingShadowS;
+  case ShadowStyle::OuterFloatingMD:
+    return ShadowConfig::FloatingShadowM;
+  default:
     return ShadowConfig::NoneShadow;
+  }
+  return ShadowConfig::NoneShadow;
 }
 } // namespace OHOS::Ace

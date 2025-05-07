@@ -23,11 +23,11 @@
 namespace OHOS::Ace {
 
 class BadgeElement : public SoleChildElement {
-    DECLARE_ACE_TYPE(BadgeElement, SoleChildElement);
+  DECLARE_ACE_TYPE(BadgeElement, SoleChildElement);
 
 public:
-    BadgeElement() = default;
-    ~BadgeElement() override = default;
+  BadgeElement() = default;
+  ~BadgeElement() override = default;
 };
 
 } // namespace OHOS::Ace

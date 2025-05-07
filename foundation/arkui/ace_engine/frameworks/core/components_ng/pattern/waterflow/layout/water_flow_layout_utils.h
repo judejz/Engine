@@ -23,42 +23,50 @@
 namespace OHOS::Ace::NG {
 class WaterFlowLayoutUtils {
 public:
-    static std::string PreParseArgs(const std::string& args);
-    static FlowItemPosition GetItemPosition(const RefPtr<WaterFlowLayoutInfo>& info, int32_t index, float mainGap);
+  static std::string PreParseArgs(const std::string &args);
+  static FlowItemPosition
+  GetItemPosition(const RefPtr<WaterFlowLayoutInfo> &info, int32_t index,
+                  float mainGap);
 
-    struct ConstraintParams {
-        float crossSize = 0.0f;
-        float mainSize = 0.0f;
-        Axis axis = Axis::VERTICAL;
-        bool haveUserDefSize = false;
-    };
-    static LayoutConstraintF CreateChildConstraint(const ConstraintParams& params,
-        const RefPtr<WaterFlowLayoutProperty>& props, const RefPtr<LayoutWrapper>& child);
+  struct ConstraintParams {
+    float crossSize = 0.0f;
+    float mainSize = 0.0f;
+    Axis axis = Axis::VERTICAL;
+    bool haveUserDefSize = false;
+  };
+  static LayoutConstraintF
+  CreateChildConstraint(const ConstraintParams &params,
+                        const RefPtr<WaterFlowLayoutProperty> &props,
+                        const RefPtr<LayoutWrapper> &child);
 
-    /**
-     * @brief Measure self before measuring children.
-     *
-     * @return [idealSize given by parent, whether measure is successful (need to adapt to children size if not)].
-     */
-    static std::pair<SizeF, bool> PreMeasureSelf(LayoutWrapper* wrapper, Axis axis);
+  /**
+   * @brief Measure self before measuring children.
+   *
+   * @return [idealSize given by parent, whether measure is successful (need to
+   * adapt to children size if not)].
+   */
+  static std::pair<SizeF, bool> PreMeasureSelf(LayoutWrapper *wrapper,
+                                               Axis axis);
 
-    /**
-     * @brief Helper to measure the footer node.
-     * REQUIRES: footer resides at index 0.
-     * @return main length of the footer node.
-     */
-    static float MeasureFooter(LayoutWrapper* layoutWrapper, Axis axis);
+  /**
+   * @brief Helper to measure the footer node.
+   * REQUIRES: footer resides at index 0.
+   * @return main length of the footer node.
+   */
+  static float MeasureFooter(LayoutWrapper *layoutWrapper, Axis axis);
 
-    /**
-     * @brief Get user defined height of an item from Sections.
-     *
-     * @param sections WaterFlowSections
-     * @param seg section index
-     * @param idx item index
-     * @return user defined item height, -1 if not defined.
-     */
-    static float GetUserDefHeight(const RefPtr<WaterFlowSections>& sections, int32_t seg, int32_t idx);
-    static void UpdateItemIdealSize(const RefPtr<LayoutWrapper>& item, Axis axis, float userHeight);
+  /**
+   * @brief Get user defined height of an item from Sections.
+   *
+   * @param sections WaterFlowSections
+   * @param seg section index
+   * @param idx item index
+   * @return user defined item height, -1 if not defined.
+   */
+  static float GetUserDefHeight(const RefPtr<WaterFlowSections> &sections,
+                                int32_t seg, int32_t idx);
+  static void UpdateItemIdealSize(const RefPtr<LayoutWrapper> &item, Axis axis,
+                                  float userHeight);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WATERFLOW_WATER_FLOW_LAYOUT_UTILS_H

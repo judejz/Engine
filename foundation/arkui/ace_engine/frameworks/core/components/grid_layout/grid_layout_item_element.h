@@ -21,19 +21,19 @@
 namespace OHOS::Ace {
 
 class GridLayoutItemElement : public SoleChildElement, public FocusGroup {
-    DECLARE_ACE_TYPE(GridLayoutItemElement, SoleChildElement, FocusGroup);
+  DECLARE_ACE_TYPE(GridLayoutItemElement, SoleChildElement, FocusGroup);
 
 public:
-    void HandleOnFocus();
+  void HandleOnFocus();
 
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override
-    {
-        // Grid Item just one child, all focus move event make it blur.
-        return false;
-    }
+  bool RequestNextFocus(bool vertical, bool reverse,
+                        const Rect &rect) override {
+    // Grid Item just one child, all focus move event make it blur.
+    return false;
+  }
 
 private:
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 };
 
 } // namespace OHOS::Ace

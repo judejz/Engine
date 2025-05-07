@@ -21,38 +21,35 @@
 namespace DistributedDB {
 class ISyncTarget {
 public:
-    enum TaskType {
-        REQUEST = 1,
-        RESPONSE
-    };
+  enum TaskType { REQUEST = 1, RESPONSE };
 
-    virtual ~ISyncTarget() {};
+  virtual ~ISyncTarget(){};
 
-    // Get the Sync Id of this task
-    virtual int GetSyncId() const = 0;
+  // Get the Sync Id of this task
+  virtual int GetSyncId() const = 0;
 
-    // Set the type of this task request or response
-    virtual void SetTaskType(int taskType) = 0;
+  // Set the type of this task request or response
+  virtual void SetTaskType(int taskType) = 0;
 
-    // Get the type of this task request or response
-    virtual int GetTaskType() const = 0;
+  // Get the type of this task request or response
+  virtual int GetTaskType() const = 0;
 
-    // Set the mode of this task request or response
-    virtual void SetMode(int mode) = 0;
+  // Set the mode of this task request or response
+  virtual void SetMode(int mode) = 0;
 
-    // Get the mode of this task request or response
-    virtual int GetMode() const = 0;
+  // Get the mode of this task request or response
+  virtual int GetMode() const = 0;
 
-    // Set a SyncOperation
-    virtual void SetSyncOperation(SyncOperation *operation) = 0;
+  // Set a SyncOperation
+  virtual void SetSyncOperation(SyncOperation *operation) = 0;
 
-    // Get a SyncOperation
-    virtual void GetSyncOperation(SyncOperation *&operation) const = 0;
+  // Get a SyncOperation
+  virtual void GetSyncOperation(SyncOperation *&operation) const = 0;
 
-    // Is this target is an auto sync
-    virtual bool IsAutoSync() const = 0;
+  // Is this target is an auto sync
+  virtual bool IsAutoSync() const = 0;
 
-    virtual uint32_t GetResponseSessionId() const = 0;
+  virtual uint32_t GetResponseSessionId() const = 0;
 };
 } // namespace DistributedDB
 

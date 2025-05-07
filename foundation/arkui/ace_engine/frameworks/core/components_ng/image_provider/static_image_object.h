@@ -22,21 +22,22 @@
 namespace OHOS::Ace::NG {
 
 class StaticImageObject : public ImageObject {
-    DECLARE_ACE_TYPE(StaticImageObject, ImageObject);
+  DECLARE_ACE_TYPE(StaticImageObject, ImageObject);
 
 public:
-    StaticImageObject(const ImageSourceInfo& src, const SizeF& size, const RefPtr<ImageData>& data)
-        : ImageObject(src, size, data)
-    {}
-    ~StaticImageObject() override = default;
+  StaticImageObject(const ImageSourceInfo &src, const SizeF &size,
+                    const RefPtr<ImageData> &data)
+      : ImageObject(src, size, data) {}
+  ~StaticImageObject() override = default;
 
-    void MakeCanvasImage(const RefPtr<ImageLoadingContext>& ctxWp, const SizeF& targetSize, bool forceResize,
-        bool syncLoad, bool loadInVipChannel = false) override;
+  void MakeCanvasImage(const RefPtr<ImageLoadingContext> &ctxWp,
+                       const SizeF &targetSize, bool forceResize, bool syncLoad,
+                       bool loadInVipChannel = false) override;
 
-    RefPtr<ImageObject> Clone() override;
+  RefPtr<ImageObject> Clone() override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(StaticImageObject);
+  ACE_DISALLOW_COPY_AND_MOVE(StaticImageObject);
 };
 
 } // namespace OHOS::Ace::NG

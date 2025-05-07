@@ -21,20 +21,20 @@
 
 namespace OHOS::Ace::NG {
 class MenuAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(MenuAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(MenuAccessibilityProperty, AccessibilityProperty);
 
 public:
-    MenuAccessibilityProperty() = default;
+  MenuAccessibilityProperty() = default;
 
-    ~MenuAccessibilityProperty() override = default;
+  ~MenuAccessibilityProperty() override = default;
 
-    bool IsScrollable() const override;
+  bool IsScrollable() const override;
 
 protected:
-    void SetSpecificSupportAction() override;
+  void SetSpecificSupportAction() override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(MenuAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(MenuAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

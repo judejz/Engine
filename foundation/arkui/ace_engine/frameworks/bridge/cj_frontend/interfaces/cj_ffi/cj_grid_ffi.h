@@ -24,13 +24,14 @@ extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkGridCreate();
 CJ_EXPORT void FfiOHOSAceFrameworkGridCreateScroller(int64_t scrollerID);
 CJ_EXPORT void FfiOHOSAceFrameworkGridSetCachedCount(int32_t cachedCount);
-CJ_EXPORT void FfiOHOSAceFrameworkGridColumnsTemplate(const char* value);
-CJ_EXPORT void FfiOHOSAceFrameworkGridRowsTemplate(const char* value);
-CJ_EXPORT void FfiOHOSAceFrameworkGridColumnsGapWithString(const char* value);
+CJ_EXPORT void FfiOHOSAceFrameworkGridColumnsTemplate(const char *value);
+CJ_EXPORT void FfiOHOSAceFrameworkGridRowsTemplate(const char *value);
+CJ_EXPORT void FfiOHOSAceFrameworkGridColumnsGapWithString(const char *value);
 CJ_EXPORT void FfiOHOSAceFrameworkGridColumnsGapWithNum(int32_t value);
-CJ_EXPORT void FfiOHOSAceFrameworkGridRowsGapWithString(const char* value);
+CJ_EXPORT void FfiOHOSAceFrameworkGridRowsGapWithString(const char *value);
 CJ_EXPORT void FfiOHOSAceFrameworkGridRowsGapWithNum(int32_t value);
-CJ_EXPORT void FfiOHOSAceFrameworkGridOnScrollIndex(void (*callback)(uint32_t index));
+CJ_EXPORT void
+FfiOHOSAceFrameworkGridOnScrollIndex(void (*callback)(uint32_t index));
 }
 
 #endif // OHOS_ACE_FRAMWORK_CJ_GRID_FFI_H

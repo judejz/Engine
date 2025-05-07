@@ -21,20 +21,21 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT MovingPhotoLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(MovingPhotoLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(MovingPhotoLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    MovingPhotoLayoutAlgorithm() = default;
+  MovingPhotoLayoutAlgorithm() = default;
 
-    ~MovingPhotoLayoutAlgorithm() override = default;
+  ~MovingPhotoLayoutAlgorithm() override = default;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(MovingPhotoLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(MovingPhotoLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

@@ -23,57 +23,58 @@ namespace OHOS::Ace {
 
 using namespace Framework;
 
-bool SvgFeDeclaration::SetSpecializedAttr(const std::pair<std::string, std::string>& attr)
-{
-    return SetSpecializedValue(attr);
+bool SvgFeDeclaration::SetSpecializedAttr(
+    const std::pair<std::string, std::string> &attr) {
+  return SetSpecializedValue(attr);
 }
 
-bool SvgFeDeclaration::SetSpecializedStyle(const std::pair<std::string, std::string>& style)
-{
-    return SetSpecializedValue(style);
+bool SvgFeDeclaration::SetSpecializedStyle(
+    const std::pair<std::string, std::string> &style) {
+  return SetSpecializedValue(style);
 }
 
-bool SvgFeDeclaration::SetSpecializedValue(const std::pair<std::string, std::string>& attr)
-{
-    static const LinearMapNode<void (*)(const std::string&, SvgFeDeclaration&)> attrs[] = {
-        { DOM_SVG_FE_COLOR_INTERPOLATION_FILTERS,
-            [](const std::string& val, SvgFeDeclaration& declaration) {
-                declaration.SetColorInterpolationType(val);
-            } },
-        { DOM_SVG_HEIGHT,
-            [](const std::string& val, SvgFeDeclaration& declaration) {
-                declaration.SetHeight(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_FE_IN,
-            [](const std::string& val, SvgFeDeclaration& declaration) {
-                declaration.SetIn(val);
-            } },
-        { DOM_SVG_FE_RESULT,
-            [](const std::string& val, SvgFeDeclaration& declaration) {
-                declaration.SetResult(val);
-            } },
-        { DOM_SVG_WIDTH,
-            [](const std::string& val, SvgFeDeclaration& declaration) {
-                declaration.SetWidth(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_X,
-            [](const std::string& val, SvgFeDeclaration& declaration) {
-                declaration.SetX(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_Y,
-            [](const std::string& val, SvgFeDeclaration& declaration) {
-                declaration.SetY(declaration.ParseDimension(val));
-            } },
-    };
+bool SvgFeDeclaration::SetSpecializedValue(
+    const std::pair<std::string, std::string> &attr) {
+  static const LinearMapNode<void (*)(const std::string &, SvgFeDeclaration &)>
+      attrs[] = {
+          {DOM_SVG_FE_COLOR_INTERPOLATION_FILTERS,
+           [](const std::string &val, SvgFeDeclaration &declaration) {
+             declaration.SetColorInterpolationType(val);
+           }},
+          {DOM_SVG_HEIGHT,
+           [](const std::string &val, SvgFeDeclaration &declaration) {
+             declaration.SetHeight(declaration.ParseDimension(val));
+           }},
+          {DOM_SVG_FE_IN,
+           [](const std::string &val, SvgFeDeclaration &declaration) {
+             declaration.SetIn(val);
+           }},
+          {DOM_SVG_FE_RESULT,
+           [](const std::string &val, SvgFeDeclaration &declaration) {
+             declaration.SetResult(val);
+           }},
+          {DOM_SVG_WIDTH,
+           [](const std::string &val, SvgFeDeclaration &declaration) {
+             declaration.SetWidth(declaration.ParseDimension(val));
+           }},
+          {DOM_SVG_X,
+           [](const std::string &val, SvgFeDeclaration &declaration) {
+             declaration.SetX(declaration.ParseDimension(val));
+           }},
+          {DOM_SVG_Y,
+           [](const std::string &val, SvgFeDeclaration &declaration) {
+             declaration.SetY(declaration.ParseDimension(val));
+           }},
+      };
 
-    std::string key = attr.first;
-    StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);
-    auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), key.c_str());
-    if (attrIter != -1) {
-        attrs[attrIter].value(attr.second, *this);
-        return true;
-    }
-    return SvgBaseDeclaration::SetPresentationAttr(attr);
+  std::string key = attr.first;
+  StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);
+  auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), key.c_str());
+  if (attrIter != -1) {
+    attrs[attrIter].value(attr.second, *this);
+    return true;
+  }
+  return SvgBaseDeclaration::SetPresentationAttr(attr);
 }
 
 } // namespace OHOS::Ace

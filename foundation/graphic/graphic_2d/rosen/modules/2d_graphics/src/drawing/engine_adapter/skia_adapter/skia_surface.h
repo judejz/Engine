@@ -16,8 +16,8 @@
 #ifndef SKIA_SURFACE_H
 #define SKIA_SURFACE_H
 
-#include "include/core/SkSurface.h"
 #include "include/core/SkImage.h"
+#include "include/core/SkSurface.h"
 
 #include "draw/surface.h"
 #include "impl_interface/surface_impl.h"
@@ -27,54 +27,61 @@ namespace Rosen {
 namespace Drawing {
 class SkiaSurface : public SurfaceImpl {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
 
-    SkiaSurface();
-    ~SkiaSurface() override;
+  SkiaSurface();
+  ~SkiaSurface() override;
 
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
-    }
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
 
-    bool Bind(const Bitmap& bitmap) override;
+  bool Bind(const Bitmap &bitmap) override;
 #ifdef ACE_ENABLE_GPU
-    bool Bind(const Image& image) override;
-    bool Bind(const FrameBuffer& frameBuffer) override;
+  bool Bind(const Image &image) override;
+  bool Bind(const FrameBuffer &frameBuffer) override;
 #ifdef RS_ENABLE_VK
-    static std::shared_ptr<Surface> MakeFromBackendRenderTarget(GPUContext* gpuContext, const TextureInfo& info,
-        TextureOrigin origin, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace,
-        void (*deleteVkImage)(void *), void* cleanHelper);
+  static std::shared_ptr<Surface>
+  MakeFromBackendRenderTarget(GPUContext *gpuContext, const TextureInfo &info,
+                              TextureOrigin origin, ColorType colorType,
+                              std::shared_ptr<ColorSpace> colorSpace,
+                              void (*deleteVkImage)(void *), void *cleanHelper);
 #endif
-    static std::shared_ptr<Surface> MakeFromBackendTexture(GPUContext* gpuContext, const TextureInfo& info,
-        TextureOrigin origin, int sampleCnt, ColorType colorType,
-        std::shared_ptr<ColorSpace> colorSpace, void (*deleteVkImage)(void *), void* cleanHelper);
-    static std::shared_ptr<Surface> MakeRenderTarget(GPUContext* gpuContext, bool budgeted, const ImageInfo& imageInfo);
+  static std::shared_ptr<Surface>
+  MakeFromBackendTexture(GPUContext *gpuContext, const TextureInfo &info,
+                         TextureOrigin origin, int sampleCnt,
+                         ColorType colorType,
+                         std::shared_ptr<ColorSpace> colorSpace,
+                         void (*deleteVkImage)(void *), void *cleanHelper);
+  static std::shared_ptr<Surface> MakeRenderTarget(GPUContext *gpuContext,
+                                                   bool budgeted,
+                                                   const ImageInfo &imageInfo);
 #endif
-    static std::shared_ptr<Surface> MakeRaster(const ImageInfo& imageInfo);
-    static std::shared_ptr<Surface> MakeRasterDirect(const ImageInfo& imageInfo, void* pixels, size_t rowBytes);
-    static std::shared_ptr<Surface> MakeRasterN32Premul(int32_t width, int32_t height);
+  static std::shared_ptr<Surface> MakeRaster(const ImageInfo &imageInfo);
+  static std::shared_ptr<Surface>
+  MakeRasterDirect(const ImageInfo &imageInfo, void *pixels, size_t rowBytes);
+  static std::shared_ptr<Surface> MakeRasterN32Premul(int32_t width,
+                                                      int32_t height);
 
-    std::shared_ptr<Canvas> GetCanvas() const override;
-    std::shared_ptr<Image> GetImageSnapshot() const override;
-    std::shared_ptr<Image> GetImageSnapshot(const RectI& bounds) const override;
-    std::shared_ptr<Surface> MakeSurface(int width, int height) const override;
-    BackendTexture GetBackendTexture(BackendAccess access) const override;
-    void SetSkSurface(const sk_sp<SkSurface>& skSurface);
-    void FlushAndSubmit(bool syncCpu) override;
-    void Flush(FlushInfo *drawingflushInfo = nullptr) override;
+  std::shared_ptr<Canvas> GetCanvas() const override;
+  std::shared_ptr<Image> GetImageSnapshot() const override;
+  std::shared_ptr<Image> GetImageSnapshot(const RectI &bounds) const override;
+  std::shared_ptr<Surface> MakeSurface(int width, int height) const override;
+  BackendTexture GetBackendTexture(BackendAccess access) const override;
+  void SetSkSurface(const sk_sp<SkSurface> &skSurface);
+  void FlushAndSubmit(bool syncCpu) override;
+  void Flush(FlushInfo *drawingflushInfo = nullptr) override;
 #ifdef RS_ENABLE_VK
-    void Wait(int32_t time, const VkSemaphore& semaphore) override;
-    void SetDrawingArea(const std::vector<RectI>& rects) override;
-    void ClearDrawingArea() override;
+  void Wait(int32_t time, const VkSemaphore &semaphore) override;
+  void SetDrawingArea(const std::vector<RectI> &rects) override;
+  void ClearDrawingArea() override;
 #endif
-    sk_sp<SkSurface> GetSkSurface() const;
-    int Width() const override;
-    int Height() const override;
+  sk_sp<SkSurface> GetSkSurface() const;
+  int Width() const override;
+  int Height() const override;
+
 private:
-    void PostSkSurfaceToTargetThread();
-    sk_sp<SkSurface> skSurface_ = nullptr;
-    sk_sp<SkImage> skImage_ = nullptr;
+  void PostSkSurfaceToTargetThread();
+  sk_sp<SkSurface> skSurface_ = nullptr;
+  sk_sp<SkImage> skImage_ = nullptr;
 };
 } // namespace Drawing
 } // namespace Rosen

@@ -31,83 +31,85 @@
 namespace OHOS::Ace {
 
 enum class SearchNodeType {
-    NONE = 0,
-    IMAGE,
-    BUTTON,
-    SEARCH,
+  NONE = 0,
+  IMAGE,
+  BUTTON,
+  SEARCH,
 };
 
 class RenderSearch : public RenderNode, public ValueChangeObserver {
-    DECLARE_ACE_TYPE(RenderSearch, RenderNode, ValueChangeObserver);
+  DECLARE_ACE_TYPE(RenderSearch, RenderNode, ValueChangeObserver);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    void OnValueChanged(bool needFireChangeEvent = true, bool needFireSelectChangeEvent = true) override;
-    void FireSubmitEvent(const std::string& searchKey);
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  void OnValueChanged(bool needFireChangeEvent = true,
+                      bool needFireSelectChangeEvent = true) override;
+  void FireSubmitEvent(const std::string &searchKey);
 
-    bool HandleEnterEvent();
-    bool HandleFocusEvent(bool vertical, bool reverse);
+  bool HandleEnterEvent();
+  bool HandleFocusEvent(bool vertical, bool reverse);
 
-    bool HandleMouseEvent(const MouseEvent& event) override;
-    void HandleMouseHoverEvent(MouseState mouseState) override;
+  bool HandleMouseEvent(const MouseEvent &event) override;
+  void HandleMouseHoverEvent(MouseState mouseState) override;
 
-    const RefPtr<SearchComponent>& GetSearchComponent() const
-    {
-        return searchComponent_;
-    }
+  const RefPtr<SearchComponent> &GetSearchComponent() const {
+    return searchComponent_;
+  }
 
 protected:
-    bool TouchTest(const Point& globalPoint, const Point& parentLocalPoint, const TouchRestrict& touchRestrict,
-        TouchTestResult& result) override;
-    void OnTouchTestHit(
-        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
+  bool TouchTest(const Point &globalPoint, const Point &parentLocalPoint,
+                 const TouchRestrict &touchRestrict,
+                 TouchTestResult &result) override;
+  void OnTouchTestHit(const Offset &coordinateOffset,
+                      const TouchRestrict &touchRestrict,
+                      TouchTestResult &result) override;
 
-    bool MouseHoverTest(const Point& parentLocalPoint) override;
+  bool MouseHoverTest(const Point &parentLocalPoint) override;
 
-    Dimension closeIconSize_;
-    Dimension closeIconHotZoneHorizontal_;
-    bool showCloseIcon_ = false;
-    bool needReverse_ = false;
-    std::string searchText_;
-    std::function<void(const std::string&)> changeEvent_;
-    std::function<void(const std::string&)> submitEvent_;
-    RefPtr<RenderImage> renderCloseIcon_;
-    RefPtr<RenderBox> renderSearchBox_;
-    RefPtr<TextEditController> textEditController_;
-    RefPtr<Decoration> decoration_;
-    RefPtr<SearchComponent> searchComponent_;
-    // Overlay color for hover and press.
-    Color overlayColor_ = Color::TRANSPARENT;
+  Dimension closeIconSize_;
+  Dimension closeIconHotZoneHorizontal_;
+  bool showCloseIcon_ = false;
+  bool needReverse_ = false;
+  std::string searchText_;
+  std::function<void(const std::string &)> changeEvent_;
+  std::function<void(const std::string &)> submitEvent_;
+  RefPtr<RenderImage> renderCloseIcon_;
+  RefPtr<RenderBox> renderSearchBox_;
+  RefPtr<TextEditController> textEditController_;
+  RefPtr<Decoration> decoration_;
+  RefPtr<SearchComponent> searchComponent_;
+  // Overlay color for hover and press.
+  Color overlayColor_ = Color::TRANSPARENT;
 
-    Rect closeIconRect_;
-    Rect closeIconHotZoneRect_;
-    Rect searchTextRect_;
-    Rect searchReactRect_;
-    Offset searchBoxOffset_;
-    SearchNodeType focusRender_ = SearchNodeType::NONE;
-    SearchNodeType hoverOrPressRender_ = SearchNodeType::NONE;
+  Rect closeIconRect_;
+  Rect closeIconHotZoneRect_;
+  Rect searchTextRect_;
+  Rect searchReactRect_;
+  Offset searchBoxOffset_;
+  SearchNodeType focusRender_ = SearchNodeType::NONE;
+  SearchNodeType hoverOrPressRender_ = SearchNodeType::NONE;
 
 private:
-    void CreateRenderImage(const RefPtr<SearchComponent>& searchComponent);
-    void CreateRenderButton(const RefPtr<SearchComponent>& searchComponent);
+  void CreateRenderImage(const RefPtr<SearchComponent> &searchComponent);
+  void CreateRenderButton(const RefPtr<SearchComponent> &searchComponent);
 
-    void InitRect(const RefPtr<RenderTextField>& renderTextField);
-    void CancelTextFieldHover();
-    void HandleClick();
+  void InitRect(const RefPtr<RenderTextField> &renderTextField);
+  void CancelTextFieldHover();
+  void HandleClick();
 
-    RefPtr<ClickRecognizer> clickRecognizer_;
-    RefPtr<RawRecognizer> rawRecognizer_;
+  RefPtr<ClickRecognizer> clickRecognizer_;
+  RefPtr<RawRecognizer> rawRecognizer_;
 
-    Color hoverColor_;
-    Color pressColor_;
+  Color hoverColor_;
+  Color pressColor_;
 
-    TextStyle placeHoldStyle_;
-    TextStyle editingStyle_;
-    bool isInSearchButton_ = false;
-    bool preIsInSearchButton_ = false;
+  TextStyle placeHoldStyle_;
+  TextStyle editingStyle_;
+  bool isInSearchButton_ = false;
+  bool preIsInSearchButton_ = false;
 };
 
 } // namespace OHOS::Ace

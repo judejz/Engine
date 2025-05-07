@@ -29,34 +29,34 @@ namespace OHOS {
 namespace NetManagerStandard {
 class GetTrafficStatsByNetworkContext final : public BaseContext {
 public:
-    GetTrafficStatsByNetworkContext() = delete;
-    explicit GetTrafficStatsByNetworkContext(napi_env env, EventManager *manager);
+  GetTrafficStatsByNetworkContext() = delete;
+  explicit GetTrafficStatsByNetworkContext(napi_env env, EventManager *manager);
 
-    void SetNetBearType(uint32_t bearerType);
-    void SetStartTime(uint32_t startTime);
-    void SetEndTime(uint32_t endTime);
-    void SetSimId(uint32_t simId);
-    uint32_t GetNetBearType() const;
-    uint32_t GetStartTime() const;
-    uint32_t GetEndTime() const;
-    uint32_t GetSimId() const;
+  void SetNetBearType(uint32_t bearerType);
+  void SetStartTime(uint32_t startTime);
+  void SetEndTime(uint32_t endTime);
+  void SetSimId(uint32_t simId);
+  uint32_t GetNetBearType() const;
+  uint32_t GetStartTime() const;
+  uint32_t GetEndTime() const;
+  uint32_t GetSimId() const;
 
-    std::unordered_map<uint32_t, NetStatsInfo> &GetNetStatsInfo();
+  std::unordered_map<uint32_t, NetStatsInfo> &GetNetStatsInfo();
 
-    void ParseParams(napi_value *params, size_t paramsCount);
-
-private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
-
-    bool CheckNetworkParams(napi_value *params, size_t paramsCount);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
 private:
-    uint32_t netBearType_ = 0;
-    uint32_t startTime_ = 0;
-    uint32_t endTime_ = 0;
-    uint32_t simId_ = UINT32_MAX;
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 
-    std::unordered_map<uint32_t, NetStatsInfo> stats_;
+  bool CheckNetworkParams(napi_value *params, size_t paramsCount);
+
+private:
+  uint32_t netBearType_ = 0;
+  uint32_t startTime_ = 0;
+  uint32_t endTime_ = 0;
+  uint32_t simId_ = UINT32_MAX;
+
+  std::unordered_map<uint32_t, NetStatsInfo> stats_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -18,10 +18,10 @@
 #include "core/interfaces/native/node/node_api.h"
 
 namespace OHOS::Ace::NG::NodeModifier {
-const ArkUIListItemModifier* GetListItemModifier();
-const CJUIListItemModifier* GetCJUIListItemModifier();
-void SetListItemOnSelect(ArkUINodeHandle node, void* extraParam);
+const ArkUIListItemModifier *GetListItemModifier();
+const CJUIListItemModifier *GetCJUIListItemModifier();
+void SetListItemOnSelect(ArkUINodeHandle node, void *extraParam);
 void ResetListItemOnSelect(ArkUINodeHandle node);
-}
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_ARKTS_NATIVE_NODE_LIST_ITEM_BRIDGE_MODIFIER_H

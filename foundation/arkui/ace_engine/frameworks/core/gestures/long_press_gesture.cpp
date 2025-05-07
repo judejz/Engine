@@ -19,25 +19,27 @@
 
 namespace OHOS::Ace {
 
-RefPtr<GestureRecognizer> LongPressGesture::CreateRecognizer(WeakPtr<PipelineBase> context)
-{
-    auto longPressRecognizer = AceType::MakeRefPtr<OHOS::Ace::LongPressRecognizer>(
-        context, duration_, fingers_, repeat_, isForDrag_, isDisableMouseLeft_);
-    longPressRecognizer->SetPriority(priority_);
-    longPressRecognizer->SetPriorityMask(gestureMask_);
-    if (onActionId_) {
-        longPressRecognizer->SetOnAction(*onActionId_);
-    }
+RefPtr<GestureRecognizer>
+LongPressGesture::CreateRecognizer(WeakPtr<PipelineBase> context) {
+  auto longPressRecognizer =
+      AceType::MakeRefPtr<OHOS::Ace::LongPressRecognizer>(
+          context, duration_, fingers_, repeat_, isForDrag_,
+          isDisableMouseLeft_);
+  longPressRecognizer->SetPriority(priority_);
+  longPressRecognizer->SetPriorityMask(gestureMask_);
+  if (onActionId_) {
+    longPressRecognizer->SetOnAction(*onActionId_);
+  }
 
-    if (onActionEndId_) {
-        longPressRecognizer->SetOnActionEnd(*onActionEndId_);
-    }
+  if (onActionEndId_) {
+    longPressRecognizer->SetOnActionEnd(*onActionEndId_);
+  }
 
-    if (onActionCancelId_) {
-        longPressRecognizer->SetOnActionCancel(*onActionCancelId_);
-    }
+  if (onActionCancelId_) {
+    longPressRecognizer->SetOnActionCancel(*onActionCancelId_);
+  }
 
-    return longPressRecognizer;
+  return longPressRecognizer;
 }
 
 } // namespace OHOS::Ace

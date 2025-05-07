@@ -22,32 +22,33 @@ namespace OHOS::Ace {
  * @param pictureInfo
  * @return
  */
-bool APngImageAnimation::AddPicture(float duration, const int32_t &pictureInfo)
-{
-    if (pictures_.empty()) {
-        this->duration_ = 0.0f;
-    }
+bool APngImageAnimation::AddPicture(float duration,
+                                    const int32_t &pictureInfo) {
+  if (pictures_.empty()) {
+    this->duration_ = 0.0f;
+  }
 
-    pictures_.emplace_back(AceType::MakeRefPtr<Ace::PictureFrame<int32_t>>(duration, pictureInfo));
-    this->duration_ += duration;
-    return true;
+  pictures_.emplace_back(
+      AceType::MakeRefPtr<Ace::PictureFrame<int32_t>>(duration, pictureInfo));
+  this->duration_ += duration;
+  return true;
 }
 
 /**
  * Send notify to listener
  * @param picture
  */
-void APngImageAnimation::UpdateAndNotifyPicture(const RefPtr<PictureFrame<int32_t>> &picture)
-{
-    if (!picture) {
-        LOGE("update picture is null.");
-        return;
-    }
+void APngImageAnimation::UpdateAndNotifyPicture(
+    const RefPtr<PictureFrame<int32_t>> &picture) {
+  if (!picture) {
+    LOGE("update picture is null.");
+    return;
+  }
 
-    if (currentPicture_ != picture) {
-        ValueListenable<int32_t>::NotifyListener(picture->GetPictureInfo());
-        currentPicture_ = picture;
-    }
+  if (currentPicture_ != picture) {
+    ValueListenable<int32_t>::NotifyListener(picture->GetPictureInfo());
+    currentPicture_ = picture;
+  }
 }
 
 /**
@@ -55,35 +56,35 @@ void APngImageAnimation::UpdateAndNotifyPicture(const RefPtr<PictureFrame<int32_
  * @param normalized
  * @param revserse
  */
-void APngImageAnimation::OnNormalizedTimestampChanged(float normalized, bool revserse)
-{
-    totalTime_ += normalized;
+void APngImageAnimation::OnNormalizedTimestampChanged(float normalized,
+                                                      bool revserse) {
+  totalTime_ += normalized;
 
-    if (pictures_.empty()) {
-        return;
-    }
+  if (pictures_.empty()) {
+    return;
+  }
 
-    if (currentIndex_ == pictures_.size() - 1) {
-        currentIndex_ = -1;
-    }
+  if (currentIndex_ == pictures_.size() - 1) {
+    currentIndex_ = -1;
+  }
 
-    uint32_t index = 0;
-    if (currentIndex_ >= 0) {
-        index = currentIndex_ + 1;
-    }
+  uint32_t index = 0;
+  if (currentIndex_ >= 0) {
+    index = currentIndex_ + 1;
+  }
 
-    if (index >= pictures_.size()) {
-        index = 0;
-    }
+  if (index >= pictures_.size()) {
+    index = 0;
+  }
 
-    auto picture = pictures_[index];
-    float duration = picture->GetDuration();
-    if (totalTime_ - lastFrameTime_ < duration) {
-        return;
-    }
+  auto picture = pictures_[index];
+  float duration = picture->GetDuration();
+  if (totalTime_ - lastFrameTime_ < duration) {
+    return;
+  }
 
-    UpdateAndNotifyPicture(picture);
-    currentIndex_ = index;
-    lastFrameTime_ = totalTime_;
+  UpdateAndNotifyPicture(picture);
+  currentIndex_ = index;
+  lastFrameTime_ = totalTime_;
 }
 } // namespace OHOS::Ace

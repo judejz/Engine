@@ -16,32 +16,33 @@
 #ifndef I_STANDARD_SCREEN_CAPTURE_CONTROLLER_H
 #define I_STANDARD_SCREEN_CAPTURE_CONTROLLER_H
 
-#include <memory>
-#include <atomic>
-#include "securec.h"
+#include "i_screen_capture_controller.h"
 #include "ipc_types.h"
 #include "iremote_broker.h"
 #include "iremote_proxy.h"
 #include "iremote_stub.h"
-#include "i_screen_capture_controller.h"
+#include "securec.h"
+#include <atomic>
+#include <memory>
 
 namespace OHOS {
 namespace Media {
 class IStandardScreenCaptureController : public IRemoteBroker {
 public:
-    virtual ~IStandardScreenCaptureController() = default;
-    virtual int32_t ReportAVScreenCaptureUserChoice(int32_t sessionId, std::string choice) = 0;
-    virtual int32_t DestroyStub() = 0;
+  virtual ~IStandardScreenCaptureController() = default;
+  virtual int32_t ReportAVScreenCaptureUserChoice(int32_t sessionId,
+                                                  std::string choice) = 0;
+  virtual int32_t DestroyStub() = 0;
 
-    /**
-     * IPC code ID
-     */
-    enum ScreenCaptureControllerMsg {
-        REPORT_USER_CHOICE,
-        DESTROY,
-    };
+  /**
+   * IPC code ID
+   */
+  enum ScreenCaptureControllerMsg {
+    REPORT_USER_CHOICE,
+    DESTROY,
+  };
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardScreenCaptureController");
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardScreenCaptureController");
 };
 } // namespace Media
 } // namespace OHOS

@@ -16,36 +16,38 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_ACTIONSHEETDIALOG_COMPOSED_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_ACTIONSHEETDIALOG_COMPOSED_ELEMENT_H
 
+#include "core/components/dialog/dialog_element.h"
 #include "core/components/dialog/render_dialog.h"
 #include "core/components_v2/inspector/inspector_composed_element.h"
 #include "core/pipeline/base/composed_element.h"
-#include "core/components/dialog/dialog_element.h"
 
 namespace OHOS::Ace::V2 {
 
-class ACE_EXPORT ActionSheetDialogComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(ActionSheetDialogComposedElement, InspectorComposedElement)
+class ACE_EXPORT ActionSheetDialogComposedElement
+    : public InspectorComposedElement {
+  DECLARE_ACE_TYPE(ActionSheetDialogComposedElement, InspectorComposedElement)
 
 public:
-    explicit ActionSheetDialogComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~ActionSheetDialogComposedElement() override = default;
+  explicit ActionSheetDialogComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~ActionSheetDialogComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string Show() const;
-    std::string GetTitle() const;
-    std::string GetMessage() const;
-    std::string GetAutoCancel() const;
-    std::unique_ptr<JsonValue> GetConfirm() const;
-    std::string GetAlignment() const;
-    std::unique_ptr<JsonValue> GetDialogOffset() const;
-    std::unique_ptr<JsonValue> GetSheets() const;
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return DialogElement::TypeId();
-    }
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string Show() const;
+  std::string GetTitle() const;
+  std::string GetMessage() const;
+  std::string GetAutoCancel() const;
+  std::unique_ptr<JsonValue> GetConfirm() const;
+  std::string GetAlignment() const;
+  std::unique_ptr<JsonValue> GetDialogOffset() const;
+  std::unique_ptr<JsonValue> GetSheets() const;
+  AceType::IdType GetTargetTypeId() const override {
+    return DialogElement::TypeId();
+  }
+
 private:
-    RefPtr<RenderDialog> GetRenderDialog() const;
+  RefPtr<RenderDialog> GetRenderDialog() const;
 };
 
 } // namespace OHOS::Ace::V2

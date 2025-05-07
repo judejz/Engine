@@ -22,20 +22,20 @@
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT DOMSvgFeComposite : public DOMSvgBase {
-    DECLARE_ACE_TYPE(DOMSvgFeComposite, DOMSvgBase);
+  DECLARE_ACE_TYPE(DOMSvgFeComposite, DOMSvgBase);
 
 public:
-    DOMSvgFeComposite(NodeId nodeId, const std::string& nodeName);
-    ~DOMSvgFeComposite() override = default;
+  DOMSvgFeComposite(NodeId nodeId, const std::string &nodeName);
+  ~DOMSvgFeComposite() override = default;
 
 protected:
-    void OnMounted(const RefPtr<DOMNode>& parentNode) override;
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void PrepareSpecializedComponent() override;
-    RefPtr<Component> GetSpecializedComponent() override;
+  void OnMounted(const RefPtr<DOMNode> &parentNode) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void PrepareSpecializedComponent() override;
+  RefPtr<Component> GetSpecializedComponent() override;
 
 private:
-    RefPtr<SvgFeCompositeComponent> feCompositeComponent_;
+  RefPtr<SvgFeCompositeComponent> feCompositeComponent_;
 };
 
 } // namespace OHOS::Ace::Framework

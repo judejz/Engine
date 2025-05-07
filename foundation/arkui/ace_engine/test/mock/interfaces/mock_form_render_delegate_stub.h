@@ -25,17 +25,23 @@ namespace OHOS {
 namespace Ace {
 class MockFormRenderDelegateStub : public FormRendererDelegateStub {
 public:
-    MOCK_METHOD3(OnSurfaceCreate, int32_t(const std::shared_ptr<Rosen::RSSurfaceNode>& surfaceNode,
-        const AppExecFwk::FormJsInfo& formJsInfo, const AAFwk::Want& want));
-    MOCK_METHOD3(OnSurfaceReuse, int32_t(uint64_t surfaceId, const AppExecFwk::FormJsInfo& formJsInfo,
-        const AAFwk::Want& want));
-    MOCK_METHOD1(OnSurfaceRelease, int32_t(uint64_t surfaceId));
-    MOCK_METHOD1(OnActionEvent, int32_t(const std::string& action));
-    MOCK_METHOD2(OnError, int32_t(const std::string& code, const std::string& msg));
-    MOCK_METHOD3(OnSurfaceChange, int32_t(float width, float height, float borderWidth));
-    MOCK_METHOD1(OnSurfaceDetach, int32_t(uint64_t surfaceId));
-    MOCK_METHOD1(OnFormLinkInfoUpdate, int32_t(const std::vector<std::string>& formLinkInfos));
-    MOCK_METHOD2(OnGetRectRelativeToWindow, int32_t(int32_t &top, int32_t &left));
+  MOCK_METHOD3(OnSurfaceCreate,
+               int32_t(const std::shared_ptr<Rosen::RSSurfaceNode> &surfaceNode,
+                       const AppExecFwk::FormJsInfo &formJsInfo,
+                       const AAFwk::Want &want));
+  MOCK_METHOD3(OnSurfaceReuse, int32_t(uint64_t surfaceId,
+                                       const AppExecFwk::FormJsInfo &formJsInfo,
+                                       const AAFwk::Want &want));
+  MOCK_METHOD1(OnSurfaceRelease, int32_t(uint64_t surfaceId));
+  MOCK_METHOD1(OnActionEvent, int32_t(const std::string &action));
+  MOCK_METHOD2(OnError,
+               int32_t(const std::string &code, const std::string &msg));
+  MOCK_METHOD3(OnSurfaceChange,
+               int32_t(float width, float height, float borderWidth));
+  MOCK_METHOD1(OnSurfaceDetach, int32_t(uint64_t surfaceId));
+  MOCK_METHOD1(OnFormLinkInfoUpdate,
+               int32_t(const std::vector<std::string> &formLinkInfos));
+  MOCK_METHOD2(OnGetRectRelativeToWindow, int32_t(int32_t &top, int32_t &left));
 };
 } // namespace Ace
 } // namespace OHOS

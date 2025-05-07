@@ -22,22 +22,23 @@
 namespace OHOS::Ace {
 
 class RenderSvgFe : public RenderSvgBase {
-    DECLARE_ACE_TYPE(RenderSvgFe, RenderSvgBase);
+  DECLARE_ACE_TYPE(RenderSvgFe, RenderSvgBase);
 
 public:
-    void PerformLayout() override;
-    void SetFeCommonAttrs(const RefPtr<SvgFeDeclaration>& feDeclaration);
-    FeInType GetInType() const;
-    ColorInterpolationType GetColorType() const;
+  void PerformLayout() override;
+  void SetFeCommonAttrs(const RefPtr<SvgFeDeclaration> &feDeclaration);
+  FeInType GetInType() const;
+  ColorInterpolationType GetColorType() const;
 
 protected:
-    Dimension x_;
-    Dimension y_;
-    Dimension height_;
-    Dimension width_;
-    std::string result_;
-    FeInType in_ = FeInType::PRIMITIVE;
-    ColorInterpolationType colorInterpolationType_ = ColorInterpolationType::LINEAR_RGB;
+  Dimension x_;
+  Dimension y_;
+  Dimension height_;
+  Dimension width_;
+  std::string result_;
+  FeInType in_ = FeInType::PRIMITIVE;
+  ColorInterpolationType colorInterpolationType_ =
+      ColorInterpolationType::LINEAR_RGB;
 };
 
 } // namespace OHOS::Ace

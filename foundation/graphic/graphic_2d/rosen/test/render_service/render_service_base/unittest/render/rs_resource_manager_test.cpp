@@ -24,10 +24,10 @@ namespace Rosen {
 
 class RSResourceManagerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSResourceManagerTest::SetUpTestCase() {}
@@ -36,19 +36,19 @@ void RSResourceManagerTest::SetUp() {}
 void RSResourceManagerTest::TearDown() {}
 
 static bool g_uploadFunctionCalled = false;
-static void TestHookFunction(bool paraUpload, const std::shared_ptr<Drawing::Image>& image,
-    const std::shared_ptr<Media::PixelMap>& pixelMap, uint64_t uniqueId)
-{
-    g_uploadFunctionCalled = true;
+static void TestHookFunction(bool paraUpload,
+                             const std::shared_ptr<Drawing::Image> &image,
+                             const std::shared_ptr<Media::PixelMap> &pixelMap,
+                             uint64_t uniqueId) {
+  g_uploadFunctionCalled = true;
 }
 /**
  * @tc.name: InstanceTest001
  * @tc.desc: Verify function Instance
  * @tc.type:FUNC
  */
-HWTEST_F(RSResourceManagerTest, InstanceTest001, TestSize.Level1)
-{
-    EXPECT_EQ(RSResourceManager::Instance().hookFunction_, nullptr);
+HWTEST_F(RSResourceManagerTest, InstanceTest001, TestSize.Level1) {
+  EXPECT_EQ(RSResourceManager::Instance().hookFunction_, nullptr);
 }
 
 /**
@@ -56,17 +56,16 @@ HWTEST_F(RSResourceManagerTest, InstanceTest001, TestSize.Level1)
  * @tc.desc: Verify function UploadTexture
  * @tc.type:FUNC
  */
-HWTEST_F(RSResourceManagerTest, UploadTextureTest001, TestSize.Level1)
-{
-    auto resourceManager = std::make_shared<RSResourceManager>();
-    auto image = std::make_shared<Drawing::Image>();
-    auto pixelMap = std::make_shared<Media::PixelMap>();
-    resourceManager->UploadTexture(true, image, pixelMap, 1);
-    EXPECT_FALSE(g_uploadFunctionCalled);
-    resourceManager->SetUploadTextureFunction(TestHookFunction);
-    resourceManager->UploadTexture(true, image, pixelMap, 1);
-    EXPECT_TRUE(g_uploadFunctionCalled);
-    g_uploadFunctionCalled = false;
+HWTEST_F(RSResourceManagerTest, UploadTextureTest001, TestSize.Level1) {
+  auto resourceManager = std::make_shared<RSResourceManager>();
+  auto image = std::make_shared<Drawing::Image>();
+  auto pixelMap = std::make_shared<Media::PixelMap>();
+  resourceManager->UploadTexture(true, image, pixelMap, 1);
+  EXPECT_FALSE(g_uploadFunctionCalled);
+  resourceManager->SetUploadTextureFunction(TestHookFunction);
+  resourceManager->UploadTexture(true, image, pixelMap, 1);
+  EXPECT_TRUE(g_uploadFunctionCalled);
+  g_uploadFunctionCalled = false;
 }
 
 /**
@@ -74,17 +73,17 @@ HWTEST_F(RSResourceManagerTest, UploadTextureTest001, TestSize.Level1)
  * @tc.desc: Verify function SetUploadTextureFunction
  * @tc.type:FUNC
  */
-HWTEST_F(RSResourceManagerTest, SetUploadTextureFunctionTest001, TestSize.Level1)
-{
-    auto resourceManager = std::make_shared<RSResourceManager>();
-    auto image = std::make_shared<Drawing::Image>();
-    auto pixelMap = std::make_shared<Media::PixelMap>();
-    resourceManager->SetUploadTextureFunction(nullptr);
-    resourceManager->UploadTexture(true, image, pixelMap, 1);
-    EXPECT_FALSE(g_uploadFunctionCalled);
-    resourceManager->SetUploadTextureFunction(TestHookFunction);
-    resourceManager->UploadTexture(true, image, pixelMap, 1);
-    EXPECT_TRUE(g_uploadFunctionCalled);
+HWTEST_F(RSResourceManagerTest, SetUploadTextureFunctionTest001,
+         TestSize.Level1) {
+  auto resourceManager = std::make_shared<RSResourceManager>();
+  auto image = std::make_shared<Drawing::Image>();
+  auto pixelMap = std::make_shared<Media::PixelMap>();
+  resourceManager->SetUploadTextureFunction(nullptr);
+  resourceManager->UploadTexture(true, image, pixelMap, 1);
+  EXPECT_FALSE(g_uploadFunctionCalled);
+  resourceManager->SetUploadTextureFunction(TestHookFunction);
+  resourceManager->UploadTexture(true, image, pixelMap, 1);
+  EXPECT_TRUE(g_uploadFunctionCalled);
 }
 
 } // namespace Rosen

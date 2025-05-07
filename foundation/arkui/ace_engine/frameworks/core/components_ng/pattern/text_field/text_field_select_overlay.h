@@ -27,80 +27,74 @@
 namespace OHOS::Ace::NG {
 
 class TextFieldSelectOverlay : public BaseTextSelectOverlay {
-    DECLARE_ACE_TYPE(TextFieldSelectOverlay, BaseTextSelectOverlay);
+  DECLARE_ACE_TYPE(TextFieldSelectOverlay, BaseTextSelectOverlay);
 
 public:
-    explicit TextFieldSelectOverlay(const WeakPtr<TextBase>& textBase) : BaseTextSelectOverlay(textBase) {}
-    ~TextFieldSelectOverlay() = default;
+  explicit TextFieldSelectOverlay(const WeakPtr<TextBase> &textBase)
+      : BaseTextSelectOverlay(textBase) {}
+  ~TextFieldSelectOverlay() = default;
 
-    // override BaseTextSelectOverlay
-    bool PreProcessOverlay(const OverlayRequest& request) override;
-    bool CheckHandleVisible(const RectF& paintRect) override;
+  // override BaseTextSelectOverlay
+  bool PreProcessOverlay(const OverlayRequest &request) override;
+  bool CheckHandleVisible(const RectF &paintRect) override;
 
-    std::vector<std::string> GetPasteMimeTypes() override
-    {
-        return pasteMimeTypes_;
-    }
+  std::vector<std::string> GetPasteMimeTypes() override {
+    return pasteMimeTypes_;
+  }
 
-    void OnResetTextSelection() override;
-    void AfterCloseOverlay() override;
-    RectF GetFirstHandleLocalPaintRect() override;
-    RectF GetSecondHandleLocalPaintRect() override;
-    void OnAncestorNodeChanged(FrameNodeChangeInfoFlag flag) override;
+  void OnResetTextSelection() override;
+  void AfterCloseOverlay() override;
+  RectF GetFirstHandleLocalPaintRect() override;
+  RectF GetSecondHandleLocalPaintRect() override;
+  void OnAncestorNodeChanged(FrameNodeChangeInfoFlag flag) override;
 
-    // override SelectOverlayHolder
-    std::optional<SelectHandleInfo> GetFirstHandleInfo() override;
-    std::optional<SelectHandleInfo> GetSecondHandleInfo() override;
-    void OnUpdateMenuInfo(SelectMenuInfo& menuInfo, SelectOverlayDirtyFlag dirtyFlag) override;
-    void OnUpdateSelectOverlayInfo(SelectOverlayInfo& overlayInfo, int32_t requestCode) override;
-    RectF GetSelectArea() override;
-    std::string GetSelectedText() override;
+  // override SelectOverlayHolder
+  std::optional<SelectHandleInfo> GetFirstHandleInfo() override;
+  std::optional<SelectHandleInfo> GetSecondHandleInfo() override;
+  void OnUpdateMenuInfo(SelectMenuInfo &menuInfo,
+                        SelectOverlayDirtyFlag dirtyFlag) override;
+  void OnUpdateSelectOverlayInfo(SelectOverlayInfo &overlayInfo,
+                                 int32_t requestCode) override;
+  RectF GetSelectArea() override;
+  std::string GetSelectedText() override;
 
-    // override SelectOverlayCallback
-    void OnMenuItemAction(OptionMenuActionId id, OptionMenuType type) override;
-    void OnHandleMove(const RectF& rect, bool isFirst) override;
-    void OnHandleMoveDone(const RectF& rect, bool isFirst) override;
-    void OnAfterSelectOverlayShow(bool isCreate) override;
-    void OnCloseOverlay(OptionMenuType menuType, CloseReason reason, RefPtr<OverlayInfo> info = nullptr) override;
-    void OnHandleGlobalTouchEvent(SourceType sourceType, TouchType touchType) override;
-    void OnHandleIsHidden() override;
-    void OnHandleMoveStart(const GestureEvent& event, bool isFirst) override;
+  // override SelectOverlayCallback
+  void OnMenuItemAction(OptionMenuActionId id, OptionMenuType type) override;
+  void OnHandleMove(const RectF &rect, bool isFirst) override;
+  void OnHandleMoveDone(const RectF &rect, bool isFirst) override;
+  void OnAfterSelectOverlayShow(bool isCreate) override;
+  void OnCloseOverlay(OptionMenuType menuType, CloseReason reason,
+                      RefPtr<OverlayInfo> info = nullptr) override;
+  void OnHandleGlobalTouchEvent(SourceType sourceType,
+                                TouchType touchType) override;
+  void OnHandleIsHidden() override;
+  void OnHandleMoveStart(const GestureEvent &event, bool isFirst) override;
 
-    void HandleOnShowMenu();
+  void HandleOnShowMenu();
 
-    void ProcessSelectAllOverlay(const OverlayRequest& request);
+  void ProcessSelectAllOverlay(const OverlayRequest &request);
 
-    void SetLastSourceType(SourceType sourceType)
-    {
-        lastSourceType_ = sourceType;
-    }
+  void SetLastSourceType(SourceType sourceType) {
+    lastSourceType_ = sourceType;
+  }
 
-    bool IsUseTouchAtLast()
-    {
-        return lastSourceType_ == SourceType::TOUCH;
-    }
+  bool IsUseTouchAtLast() { return lastSourceType_ == SourceType::TOUCH; }
 
-    void OnHandleLevelModeChanged(HandleLevelMode mode) override;
-    void OnOverlayClick(const GestureEvent& event, bool isFirst) override;
-    bool IsRegisterTouchCallback() override
-    {
-        return true;
-    }
+  void OnHandleLevelModeChanged(HandleLevelMode mode) override;
+  void OnOverlayClick(const GestureEvent &event, bool isFirst) override;
+  bool IsRegisterTouchCallback() override { return true; }
 
-    int32_t GetCaretPositionOnHandleMove(const OffsetF& localOffset);
-    bool IsClipHandleWithViewPort() override
-    {
-        return !HasRenderTransform();
-    }
+  int32_t GetCaretPositionOnHandleMove(const OffsetF &localOffset);
+  bool IsClipHandleWithViewPort() override { return !HasRenderTransform(); }
 
 private:
-    std::optional<SelectHandleInfo> GetHandleInfo(const RectF& handlePaintRect);
-    void UpdatePattern(const OverlayRequest& request);
-    int32_t GetTextAreaCaretPosition(const OffsetF& localOffset);
-    int32_t GetTextInputCaretPosition(const OffsetF& localOffset);
-    void CloseMagnifier();
-    SourceType lastSourceType_ = SourceType::NONE;
-    std::vector<std::string> pasteMimeTypes_ = { "text/plain", "text/html" };
+  std::optional<SelectHandleInfo> GetHandleInfo(const RectF &handlePaintRect);
+  void UpdatePattern(const OverlayRequest &request);
+  int32_t GetTextAreaCaretPosition(const OffsetF &localOffset);
+  int32_t GetTextInputCaretPosition(const OffsetF &localOffset);
+  void CloseMagnifier();
+  SourceType lastSourceType_ = SourceType::NONE;
+  std::vector<std::string> pasteMimeTypes_ = {"text/plain", "text/html"};
 };
 
 } // namespace OHOS::Ace::NG

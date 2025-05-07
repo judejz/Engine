@@ -22,7 +22,7 @@
 namespace OHOS::Ace {
 
 class SvgFeCompositeElement : public ComponentGroupElement {
-    DECLARE_ACE_TYPE(SvgFeCompositeElement, ComponentGroupElement);
+  DECLARE_ACE_TYPE(SvgFeCompositeElement, ComponentGroupElement);
 };
 
 } // namespace OHOS::Ace

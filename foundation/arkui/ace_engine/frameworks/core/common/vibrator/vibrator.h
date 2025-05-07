@@ -22,17 +22,18 @@
 namespace OHOS::Ace {
 
 class Vibrator : public AceType {
-DECLARE_ACE_TYPE(Vibrator, AceType);
+  DECLARE_ACE_TYPE(Vibrator, AceType);
 
 public:
-    ~Vibrator() override = default;
+  ~Vibrator() override = default;
 
-    virtual void Vibrate(int32_t duration) = 0;
-    virtual void Vibrate(const std::string& effectId) = 0;
+  virtual void Vibrate(int32_t duration) = 0;
+  virtual void Vibrate(const std::string &effectId) = 0;
 
 protected:
-    explicit Vibrator(const RefPtr<TaskExecutor>& taskExecutor) : taskExecutor_(taskExecutor) {}
-    RefPtr<TaskExecutor> taskExecutor_;
+  explicit Vibrator(const RefPtr<TaskExecutor> &taskExecutor)
+      : taskExecutor_(taskExecutor) {}
+  RefPtr<TaskExecutor> taskExecutor_;
 };
 
 } // namespace OHOS::Ace

@@ -17,8 +17,8 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_IF_ELSE_MODEL_H
 
 #include <cstdint>
-#include <memory>
 #include <list>
+#include <memory>
 #include <mutex>
 
 #include "base/utils/macros.h"
@@ -27,14 +27,15 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT IfElseModel {
 public:
-    static IfElseModel* GetInstance();
+  static IfElseModel *GetInstance();
 
-    virtual ~IfElseModel() = default;
-    virtual void Create() = 0;
-    virtual void Pop() = 0;
-    virtual void SetBranchId(int32_t value, std::list<int32_t>& removedElmtId) = 0;
-    virtual int32_t GetBranchId() = 0;
-    virtual bool CanRetake(const std::string& id) = 0;
+  virtual ~IfElseModel() = default;
+  virtual void Create() = 0;
+  virtual void Pop() = 0;
+  virtual void SetBranchId(int32_t value,
+                           std::list<int32_t> &removedElmtId) = 0;
+  virtual int32_t GetBranchId() = 0;
+  virtual bool CanRetake(const std::string &id) = 0;
 };
 } // namespace OHOS::Ace
 

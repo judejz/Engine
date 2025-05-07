@@ -20,19 +20,19 @@
 
 namespace OHOS::Ace::V2 {
 class ListScrollBarController : public ScrollBarController {
-    DECLARE_ACE_TYPE(ListScrollBarController, ScrollBarController);
+  DECLARE_ACE_TYPE(ListScrollBarController, ScrollBarController);
 
 public:
-    ListScrollBarController() = default;
-    ~ListScrollBarController() override = default;
+  ListScrollBarController() = default;
+  ~ListScrollBarController() override = default;
 
-    void MarkScrollRender() override;
-    bool CheckScroll() override;
+  void MarkScrollRender() override;
+  bool CheckScroll() override;
 
 protected:
-    bool UpdateScrollPosition(double offset, int32_t source) override;
+  bool UpdateScrollPosition(double offset, int32_t source) override;
 
-    void ProcessScrollMotion(double position) override;
+  void ProcessScrollMotion(double position) override;
 };
 } // namespace OHOS::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_LIST_LIST_SCROLL_BAR_CONTROLLER_H

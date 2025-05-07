@@ -17,57 +17,52 @@
 
 namespace OHOS::Ace::Framework {
 
-void DOMProxy::Mount(int32_t slot)
-{
-    auto parentNode = parentNode_.Upgrade();
-    if (!parentNode) {
-        return;
-    }
-    rootComponent_->SetChild(boxComponent_);
-    rootComponent_->MarkNeedUpdate();
+void DOMProxy::Mount(int32_t slot) {
+  auto parentNode = parentNode_.Upgrade();
+  if (!parentNode) {
+    return;
+  }
+  rootComponent_->SetChild(boxComponent_);
+  rootComponent_->MarkNeedUpdate();
 
-    parentNode->AddNode(AceType::Claim(this), slot);
-    OnMounted(parentNode);
+  parentNode->AddNode(AceType::Claim(this), slot);
+  OnMounted(parentNode);
 }
 
-void DOMProxy::SetShowAttr(const std::string& showValue)
-{
-    auto targetNode = targetNode_.Upgrade();
-    if (!targetNode) {
-        return;
-    }
-    auto targetDeclaration = targetNode->GetDeclaration();
-    if (targetDeclaration) {
-        targetDeclaration->SetHasDisplayStyle(true);
-    }
-    targetNode->SetShowAttr(showValue);
-    targetNode->GetRootComponent()->SetUpdateType(UpdateType::ALL);
-    targetNode->GenerateComponentNode();
-    auto pipeline = pipelineContext_.Upgrade();
-    if (pipeline) {
-        pipeline->ScheduleUpdate(targetNode->GetRootComponent());
-    }
+void DOMProxy::SetShowAttr(const std::string &showValue) {
+  auto targetNode = targetNode_.Upgrade();
+  if (!targetNode) {
+    return;
+  }
+  auto targetDeclaration = targetNode->GetDeclaration();
+  if (targetDeclaration) {
+    targetDeclaration->SetHasDisplayStyle(true);
+  }
+  targetNode->SetShowAttr(showValue);
+  targetNode->GetRootComponent()->SetUpdateType(UpdateType::ALL);
+  targetNode->GenerateComponentNode();
+  auto pipeline = pipelineContext_.Upgrade();
+  if (pipeline) {
+    pipeline->ScheduleUpdate(targetNode->GetRootComponent());
+  }
 }
 
-void DOMProxy::ConnectWith(const WeakPtr<DOMNode>& target)
-{
-    targetNode_ = target;
+void DOMProxy::ConnectWith(const WeakPtr<DOMNode> &target) {
+  targetNode_ = target;
 }
 
-void DOMProxy::UpdateStyleWithChildren()
-{
-    auto target = targetNode_.Upgrade();
-    if (!target) {
-        return;
-    }
-    target->UpdateStyleWithChildren();
+void DOMProxy::UpdateStyleWithChildren() {
+  auto target = targetNode_.Upgrade();
+  if (!target) {
+    return;
+  }
+  target->UpdateStyleWithChildren();
 }
 
-void DOMProxy::SetIsIgnored(bool ignore)
-{
-    if (boxComponent_) {
-        boxComponent_->SetIsIgnored(ignore);
-    }
+void DOMProxy::SetIsIgnored(bool ignore) {
+  if (boxComponent_) {
+    boxComponent_->SetIsIgnored(ignore);
+  }
 }
 
 } // namespace OHOS::Ace::Framework

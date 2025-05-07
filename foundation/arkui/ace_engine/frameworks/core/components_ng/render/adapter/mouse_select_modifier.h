@@ -23,45 +23,44 @@ namespace OHOS::Ace::NG {
 
 class MouseSelectModifier : public Rosen::RSForegroundStyleModifier {
 public:
-    MouseSelectModifier() = default;
-    ~MouseSelectModifier() override = default;
+  MouseSelectModifier() = default;
+  ~MouseSelectModifier() override = default;
 
-    void Draw(RSDrawingContext& context) const override
-    {
-        CHECK_NULL_VOID(rectProperty_);
+  void Draw(RSDrawingContext &context) const override {
+    CHECK_NULL_VOID(rectProperty_);
 
 #ifndef USE_ROSEN_DRAWING
-        std::shared_ptr<SkCanvas> skCanvas { context.canvas, [](SkCanvas* /*unused*/) {} };
-        RSCanvas rsCanvas(&skCanvas);
-        CHECK_NULL_VOID(&rsCanvas);
-        paintTask_(rectProperty_->Get(), rsCanvas);
+    std::shared_ptr<SkCanvas> skCanvas{context.canvas,
+                                       [](SkCanvas * /*unused*/) {}};
+    RSCanvas rsCanvas(&skCanvas);
+    CHECK_NULL_VOID(&rsCanvas);
+    paintTask_(rectProperty_->Get(), rsCanvas);
 #else
-        CHECK_NULL_VOID(context.canvas);
-        CHECK_NULL_VOID(paintTask_);
-        paintTask_(rectProperty_->Get(), *context.canvas);
+    CHECK_NULL_VOID(context.canvas);
+    CHECK_NULL_VOID(paintTask_);
+    paintTask_(rectProperty_->Get(), *context.canvas);
 #endif
-    }
+  }
 
-    void SetSelectRect(const RectF& rect)
-    {
-        if (rectProperty_ == nullptr) {
-            rectProperty_ = std::make_shared<Rosen::RSProperty<RectF>>(rect);
-            AttachProperty(rectProperty_);
-        } else {
-            rectProperty_->Set(rect);
-        }
+  void SetSelectRect(const RectF &rect) {
+    if (rectProperty_ == nullptr) {
+      rectProperty_ = std::make_shared<Rosen::RSProperty<RectF>>(rect);
+      AttachProperty(rectProperty_);
+    } else {
+      rectProperty_->Set(rect);
     }
+  }
 
-    void SetPaintTask(const std::function<void(const RectF&, RSCanvas&)>& paintTask)
-    {
-        paintTask_ = paintTask;
-    }
+  void SetPaintTask(
+      const std::function<void(const RectF &, RSCanvas &)> &paintTask) {
+    paintTask_ = paintTask;
+  }
 
 private:
-    std::shared_ptr<Rosen::RSProperty<RectF>> rectProperty_;
-    std::function<void(const RectF&, RSCanvas&)> paintTask_;
+  std::shared_ptr<Rosen::RSProperty<RectF>> rectProperty_;
+  std::function<void(const RectF &, RSCanvas &)> paintTask_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(MouseSelectModifier);
+  ACE_DISALLOW_COPY_AND_MOVE(MouseSelectModifier);
 };
 
 } // namespace OHOS::Ace::NG

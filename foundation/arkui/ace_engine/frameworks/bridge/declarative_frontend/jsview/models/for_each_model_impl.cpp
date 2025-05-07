@@ -27,64 +27,58 @@
 
 namespace OHOS::Ace::Framework {
 
+void ForEachModelImpl::Create(const std::string &compilerGenId,
+                              const OHOS::Ace::ForEachFunc &ForEachFunc) {
+  if (compilerGenId == "") {
+    LOGE("Missing ForEach id");
+    return;
+  }
+  if (!ForEachFunc.idGenFunc_ || !ForEachFunc.itemGenFunc_) {
+    LOGE("for each func is nullptr");
+    return;
+  }
 
-void ForEachModelImpl::Create(const std::string& compilerGenId, const OHOS::Ace::ForEachFunc& ForEachFunc)
-{
-    if (compilerGenId == "") {
-        LOGE("Missing ForEach id");
-        return;
-    }
-    if (!ForEachFunc.idGenFunc_ || !ForEachFunc.itemGenFunc_) {
-        LOGE("for each func is nullptr");
-        return;
-    }
+  auto *viewStack = ViewStackProcessor::GetInstance();
+  std::string viewId = viewStack->ProcessViewId(compilerGenId);
+  viewStack->Push(AceType::MakeRefPtr<ForEachComponent>(viewId, "ForEach"));
 
-    auto* viewStack = ViewStackProcessor::GetInstance();
-    std::string viewId = viewStack->ProcessViewId(compilerGenId);
-    viewStack->Push(AceType::MakeRefPtr<ForEachComponent>(viewId, "ForEach"));
+  std::vector<std::string> keys = ForEachFunc.idGenFunc_();
+  for (size_t i = 0; i < keys.size(); i++) {
+    keys[i].insert(0, "-");
+    keys[i].insert(0, compilerGenId);
+    viewStack->PushKey(keys[i]);
 
-    std::vector<std::string> keys = ForEachFunc.idGenFunc_();
-    for (size_t i = 0; i < keys.size(); i++) {
-        keys[i].insert(0, "-");
-        keys[i].insert(0, compilerGenId);
-        viewStack->PushKey(keys[i]);
-
-        viewStack->Push(AceType::MakeRefPtr<MultiComposedComponent>(viewStack->GetKey(), "ForEachItem"));
-        ForEachFunc.itemGenFunc_(i);
-        viewStack->PopContainer();
-        viewStack->PopKey();
-    }
+    viewStack->Push(AceType::MakeRefPtr<MultiComposedComponent>(
+        viewStack->GetKey(), "ForEachItem"));
+    ForEachFunc.itemGenFunc_(i);
+    viewStack->PopContainer();
+    viewStack->PopKey();
+  }
 }
 
-void ForEachModelImpl::Create()
-{
-    LOGE("Create (no params) unsupported by ForEachModelImpl");
+void ForEachModelImpl::Create() {
+  LOGE("Create (no params) unsupported by ForEachModelImpl");
 }
 
-void ForEachModelImpl::Pop()
-{
-    ViewStackProcessor::GetInstance()->PopContainer();
+void ForEachModelImpl::Pop() {
+  ViewStackProcessor::GetInstance()->PopContainer();
 }
 
-std::list<std::string> ForEachModelImpl::GetCurrentIdList(int32_t nodeId)
-{
-    LOGE("GetCurrentIdList unsupported by ForEachModelImpl");
-    return {};
+std::list<std::string> ForEachModelImpl::GetCurrentIdList(int32_t nodeId) {
+  LOGE("GetCurrentIdList unsupported by ForEachModelImpl");
+  return {};
 }
 
-void ForEachModelImpl::SetNewIds(std::list<std::string>&& newIds)
-{
-    LOGE("SetNewIds unsupported by ForEachModelImpl");
+void ForEachModelImpl::SetNewIds(std::list<std::string> &&newIds) {
+  LOGE("SetNewIds unsupported by ForEachModelImpl");
 }
 
-void ForEachModelImpl::CreateNewChildStart(const std::string& id)
-{
-    LOGE("CreateNewChildStart unsupported by ForEachModelImpl");
+void ForEachModelImpl::CreateNewChildStart(const std::string &id) {
+  LOGE("CreateNewChildStart unsupported by ForEachModelImpl");
 }
 
-void ForEachModelImpl::CreateNewChildFinish(const std::string& id)
-{
-    LOGE("CreateNewChildFinish unsupported by ForEachModelImpl");
+void ForEachModelImpl::CreateNewChildFinish(const std::string &id) {
+  LOGE("CreateNewChildFinish unsupported by ForEachModelImpl");
 }
 
 } // namespace OHOS::Ace::Framework

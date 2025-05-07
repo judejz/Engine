@@ -20,12 +20,12 @@
 
 namespace OHOS::Ace::Framework {
 class InspectDialog : public InspectNode {
-    DECLARE_ACE_TYPE(InspectDialog, InspectNode);
+  DECLARE_ACE_TYPE(InspectDialog, InspectNode);
 
 public:
-    InspectDialog(NodeId nodeId, const std::string& nodeName);
-    ~InspectDialog() override = default;
-    void PackAttrAndStyle() override;
+  InspectDialog(NodeId nodeId, const std::string &nodeName);
+  ~InspectDialog() override = default;
+  void PackAttrAndStyle() override;
 };
 } // namespace OHOS::Ace::Framework
 

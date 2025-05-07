@@ -46,10 +46,10 @@
 #include "core/components_ng/pattern/select/select_pattern.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
-#include "core/components_v2/inspector/inspector_constants.h"
 #include "core/components_ng/syntax/lazy_for_each_model.h"
 #include "core/components_ng/syntax/lazy_for_each_node.h"
 #include "core/components_ng/syntax/lazy_layout_wrapper_builder.h"
+#include "core/components_v2/inspector/inspector_constants.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -73,91 +73,94 @@ const CalcSize TEXT_IDEAL_SIZE = CalcSize(CalcLength("50vp"), std::nullopt);
 constexpr float FULL_SCREEN_WIDTH = 720.0f;
 constexpr float FULL_SCREEN_HEIGHT = 1136.0f;
 const SizeF FULL_SCREEN_SIZE(FULL_SCREEN_WIDTH, FULL_SCREEN_HEIGHT);
-const std::vector<std::string> FONT_FAMILY_VALUE = { "cursive" };
+const std::vector<std::string> FONT_FAMILY_VALUE = {"cursive"};
 const Color TEXT_COLOR_VALUE = Color::FromRGB(255, 100, 100);
 const Color BG_COLOR_VALUE = Color::FromRGB(100, 255, 100);
-const std::vector<SelectParam> CREATE_VALUE = { { OPTION_TEXT, FILE_SOURCE }, { OPTION_TEXT_2, INTERNAL_SOURCE },
-    { OPTION_TEXT_3, INTERNAL_SOURCE } };
+const std::vector<SelectParam> CREATE_VALUE = {
+    {OPTION_TEXT, FILE_SOURCE},
+    {OPTION_TEXT_2, INTERNAL_SOURCE},
+    {OPTION_TEXT_3, INTERNAL_SOURCE}};
 } // namespace
 struct TestProperty {
-    std::optional<Dimension> FontSize = std::nullopt;
-    std::optional<Ace::FontStyle> FontStyle = std::nullopt;
-    std::optional<FontWeight> FontWeight = std::nullopt;
-    std::optional<std::vector<std::string>> FontFamily = std::nullopt;
-    std::optional<Color> FontColor = std::nullopt;
+  std::optional<Dimension> FontSize = std::nullopt;
+  std::optional<Ace::FontStyle> FontStyle = std::nullopt;
+  std::optional<FontWeight> FontWeight = std::nullopt;
+  std::optional<std::vector<std::string>> FontFamily = std::nullopt;
+  std::optional<Color> FontColor = std::nullopt;
 };
 class SelectPatternTestNg : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    void InitSelectPatternTestNg();
-    RefPtr<FrameNode> frameNode_;
-    RefPtr<SelectPattern> selectPattern_;
-    RefPtr<SelectAccessibilityProperty> selectAccessibilityProperty_;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+  void InitSelectPatternTestNg();
+  RefPtr<FrameNode> frameNode_;
+  RefPtr<SelectPattern> selectPattern_;
+  RefPtr<SelectAccessibilityProperty> selectAccessibilityProperty_;
 
 protected:
-    static RefPtr<FrameNode> CreateSelect(const std::vector<SelectParam>& value, const TestProperty& test);
+  static RefPtr<FrameNode> CreateSelect(const std::vector<SelectParam> &value,
+                                        const TestProperty &test);
 };
 
-void SelectPatternTestNg::SetUpTestCase()
-{
-    MockPipelineContext::SetUp();
-    auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<SelectTheme>()));
+void SelectPatternTestNg::SetUpTestCase() {
+  MockPipelineContext::SetUp();
+  auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
+  MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
+  EXPECT_CALL(*themeManager, GetTheme(_))
+      .WillRepeatedly(Return(AceType::MakeRefPtr<SelectTheme>()));
 }
 
-void SelectPatternTestNg::TearDownTestCase()
-{
-    MockPipelineContext::TearDown();
+void SelectPatternTestNg::TearDownTestCase() {
+  MockPipelineContext::TearDown();
 }
 
 void SelectPatternTestNg::SetUp() {}
 
-void SelectPatternTestNg::TearDown()
-{
-    frameNode_ = nullptr;
-    selectPattern_ = nullptr;
-    selectAccessibilityProperty_ = nullptr;
+void SelectPatternTestNg::TearDown() {
+  frameNode_ = nullptr;
+  selectPattern_ = nullptr;
+  selectAccessibilityProperty_ = nullptr;
 }
 
-void SelectPatternTestNg::InitSelectPatternTestNg()
-{
-    frameNode_ = FrameNode::GetOrCreateFrameNode(V2::SELECT_ETS_TAG, ViewStackProcessor::GetInstance()->ClaimNodeId(),
-        []() { return AceType::MakeRefPtr<SelectPattern>(); });
-    ASSERT_NE(frameNode_, nullptr);
+void SelectPatternTestNg::InitSelectPatternTestNg() {
+  frameNode_ = FrameNode::GetOrCreateFrameNode(
+      V2::SELECT_ETS_TAG, ViewStackProcessor::GetInstance()->ClaimNodeId(),
+      []() { return AceType::MakeRefPtr<SelectPattern>(); });
+  ASSERT_NE(frameNode_, nullptr);
 
-    selectPattern_ = frameNode_->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern_, nullptr);
+  selectPattern_ = frameNode_->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern_, nullptr);
 
-    selectAccessibilityProperty_ = frameNode_->GetAccessibilityProperty<SelectAccessibilityProperty>();
-    ASSERT_NE(selectAccessibilityProperty_, nullptr);
+  selectAccessibilityProperty_ =
+      frameNode_->GetAccessibilityProperty<SelectAccessibilityProperty>();
+  ASSERT_NE(selectAccessibilityProperty_, nullptr);
 }
 
-RefPtr<FrameNode> SelectPatternTestNg::CreateSelect(const std::vector<SelectParam>& value, const TestProperty& test)
-{
-    SelectModelNG selectModelInstance;
-    selectModelInstance.Create(value);
-    if (test.FontSize.has_value()) {
-        selectModelInstance.SetFontSize(test.FontSize.value());
-    }
-    if (test.FontColor.has_value()) {
-        selectModelInstance.SetFontColor(test.FontColor.value());
-    }
-    if (test.FontStyle.has_value()) {
-        selectModelInstance.SetItalicFontStyle(test.FontStyle.value());
-    }
-    if (test.FontWeight.has_value()) {
-        selectModelInstance.SetFontWeight(test.FontWeight.value());
-    }
-    if (test.FontFamily.has_value()) {
-        selectModelInstance.SetFontFamily(test.FontFamily.value());
-    }
+RefPtr<FrameNode>
+SelectPatternTestNg::CreateSelect(const std::vector<SelectParam> &value,
+                                  const TestProperty &test) {
+  SelectModelNG selectModelInstance;
+  selectModelInstance.Create(value);
+  if (test.FontSize.has_value()) {
+    selectModelInstance.SetFontSize(test.FontSize.value());
+  }
+  if (test.FontColor.has_value()) {
+    selectModelInstance.SetFontColor(test.FontColor.value());
+  }
+  if (test.FontStyle.has_value()) {
+    selectModelInstance.SetItalicFontStyle(test.FontStyle.value());
+  }
+  if (test.FontWeight.has_value()) {
+    selectModelInstance.SetFontWeight(test.FontWeight.value());
+  }
+  if (test.FontFamily.has_value()) {
+    selectModelInstance.SetFontFamily(test.FontFamily.value());
+  }
 
-    RefPtr<UINode> element = ViewStackProcessor::GetInstance()->Finish();
-    return AceType::DynamicCast<FrameNode>(element);
+  RefPtr<UINode> element = ViewStackProcessor::GetInstance()->Finish();
+  return AceType::DynamicCast<FrameNode>(element);
 }
 
 /**
@@ -165,33 +168,32 @@ RefPtr<FrameNode> SelectPatternTestNg::CreateSelect(const std::vector<SelectPara
  * @tc.desc: Test SelectPattern OnModifyDone
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, OnModifyDone002, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call OnModifyDone.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->OnModifyDone();
-    auto val = menuPattern->IsSelectMenu();
+HWTEST_F(SelectPatternTestNg, OnModifyDone002, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call OnModifyDone.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->OnModifyDone();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, true);
+  EXPECT_EQ(val, true);
 }
 
 /**
@@ -199,33 +201,32 @@ HWTEST_F(SelectPatternTestNg, OnModifyDone002, TestSize.Level1)
  * @tc.desc: Test SelectPattern OnModifyDone
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, OnModifyDone003, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_2, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call OnModifyDone.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->OnModifyDone();
-    auto val = menuPattern->IsSelectMenu();
+HWTEST_F(SelectPatternTestNg, OnModifyDone003, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_2, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call OnModifyDone.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->OnModifyDone();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, true);
+  EXPECT_EQ(val, true);
 }
 
 /**
@@ -233,33 +234,32 @@ HWTEST_F(SelectPatternTestNg, OnModifyDone003, TestSize.Level1)
  * @tc.desc: Test SelectPattern OnModifyDone
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, OnModifyDone004, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call OnModifyDone.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->OnModifyDone();
-    auto val = menuPattern->IsSelectMenu();
+HWTEST_F(SelectPatternTestNg, OnModifyDone004, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call OnModifyDone.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->OnModifyDone();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, true);
+  EXPECT_EQ(val, true);
 }
 
 /**
@@ -267,67 +267,66 @@ HWTEST_F(SelectPatternTestNg, OnModifyDone004, TestSize.Level1)
  * @tc.desc: Test SelectPattern OnModifyDone
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, OnModifyDone005, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE }, { OPTION_TEXT_2, INTERNAL_SOURCE },
-        { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call OnModifyDone.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->OnModifyDone();
-    auto val = menuPattern->IsSelectMenu();
+HWTEST_F(SelectPatternTestNg, OnModifyDone005, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE},
+                                     {OPTION_TEXT_2, INTERNAL_SOURCE},
+                                     {OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call OnModifyDone.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->OnModifyDone();
+  auto val = menuPattern->IsSelectMenu();
 
-    EXPECT_EQ(val, true);
+  EXPECT_EQ(val, true);
 }
 /**
  * @tc.name: OnModifyDone006
  * @tc.desc: Test SelectPattern OnModifyDone
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, OnModifyDone006, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call OnModifyDone.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->OnModifyDone();
-    auto val = menuNode->isRestoreInfoUsed_;
+HWTEST_F(SelectPatternTestNg, OnModifyDone006, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call OnModifyDone.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->OnModifyDone();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -335,33 +334,32 @@ HWTEST_F(SelectPatternTestNg, OnModifyDone006, TestSize.Level1)
  * @tc.desc: Test SelectPattern OnModifyDone
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, OnModifyDone007, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_2, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call OnModifyDone.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->OnModifyDone();
-    auto val = menuNode->isRestoreInfoUsed_;
+HWTEST_F(SelectPatternTestNg, OnModifyDone007, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_2, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call OnModifyDone.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->OnModifyDone();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -369,33 +367,32 @@ HWTEST_F(SelectPatternTestNg, OnModifyDone007, TestSize.Level1)
  * @tc.desc: Test SelectPattern OnModifyDone
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, OnModifyDone008, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call OnModifyDone.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->OnModifyDone();
-    auto val = menuNode->isRestoreInfoUsed_;
+HWTEST_F(SelectPatternTestNg, OnModifyDone008, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call OnModifyDone.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->OnModifyDone();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -403,34 +400,34 @@ HWTEST_F(SelectPatternTestNg, OnModifyDone008, TestSize.Level1)
  * @tc.desc: Test SelectPattern OnModifyDone
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, OnModifyDone009, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE }, { OPTION_TEXT_2, INTERNAL_SOURCE },
-        { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call OnModifyDone.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->OnModifyDone();
-    auto val = menuNode->isRestoreInfoUsed_;
+HWTEST_F(SelectPatternTestNg, OnModifyDone009, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE},
+                                     {OPTION_TEXT_2, INTERNAL_SOURCE},
+                                     {OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call OnModifyDone.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->OnModifyDone();
+  auto val = menuNode->isRestoreInfoUsed_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -438,33 +435,32 @@ HWTEST_F(SelectPatternTestNg, OnModifyDone009, TestSize.Level1)
  * @tc.desc: Test SelectPattern OnModifyDone
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, OnModifyDone010, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call OnModifyDone.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->OnModifyDone();
-    auto val = selectPattern->isSelected_;
+HWTEST_F(SelectPatternTestNg, OnModifyDone010, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call OnModifyDone.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->OnModifyDone();
+  auto val = selectPattern->isSelected_;
 
-    EXPECT_NE(val, true);
+  EXPECT_NE(val, true);
 }
 
 /**
@@ -472,33 +468,32 @@ HWTEST_F(SelectPatternTestNg, OnModifyDone010, TestSize.Level1)
  * @tc.desc: Test SelectPattern OnModifyDone
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, OnModifyDone011, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_2, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call OnModifyDone.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->OnModifyDone();
-    auto val = selectPattern->isSelected_;
+HWTEST_F(SelectPatternTestNg, OnModifyDone011, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_2, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call OnModifyDone.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->OnModifyDone();
+  auto val = selectPattern->isSelected_;
 
-    EXPECT_NE(val, true);
+  EXPECT_NE(val, true);
 }
 
 /**
@@ -506,33 +501,32 @@ HWTEST_F(SelectPatternTestNg, OnModifyDone011, TestSize.Level1)
  * @tc.desc: Test SelectPattern OnModifyDone
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, OnModifyDone0012, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call OnModifyDone.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->OnModifyDone();
-    auto val = selectPattern->isSelected_;
+HWTEST_F(SelectPatternTestNg, OnModifyDone0012, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call OnModifyDone.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->OnModifyDone();
+  auto val = selectPattern->isSelected_;
 
-    EXPECT_NE(val, true);
+  EXPECT_NE(val, true);
 }
 
 /**
@@ -540,69 +534,67 @@ HWTEST_F(SelectPatternTestNg, OnModifyDone0012, TestSize.Level1)
  * @tc.desc: Test SelectPattern OnModifyDone
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, OnModifyDone013, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE }, { OPTION_TEXT_2, INTERNAL_SOURCE },
-        { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call OnModifyDone.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->OnModifyDone();
-    auto val = selectPattern->isSelected_;
+HWTEST_F(SelectPatternTestNg, OnModifyDone013, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE},
+                                     {OPTION_TEXT_2, INTERNAL_SOURCE},
+                                     {OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call OnModifyDone.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->OnModifyDone();
+  auto val = selectPattern->isSelected_;
 
-    EXPECT_NE(val, true);
+  EXPECT_NE(val, true);
 }
-
 
 /**
  * @tc.name: SetItemSelected001
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected001, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(0, "content");
-    auto val = selectPattern->isSelected_;
+HWTEST_F(SelectPatternTestNg, SetItemSelected001, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(0, "content");
+  auto val = selectPattern->isSelected_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -610,33 +602,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected001, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected002, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_2, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(0, "content");
-    auto val = selectPattern->isSelected_;
+HWTEST_F(SelectPatternTestNg, SetItemSelected002, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_2, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(0, "content");
+  auto val = selectPattern->isSelected_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -644,33 +635,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected002, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected003, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(0, "content");
-    auto val = selectPattern->isSelected_;
+HWTEST_F(SelectPatternTestNg, SetItemSelected003, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(0, "content");
+  auto val = selectPattern->isSelected_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -678,34 +668,34 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected003, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected004, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE }, { OPTION_TEXT_2, INTERNAL_SOURCE },
-        { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(0, "content");
-    auto val = selectPattern->isSelected_;
+HWTEST_F(SelectPatternTestNg, SetItemSelected004, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE},
+                                     {OPTION_TEXT_2, INTERNAL_SOURCE},
+                                     {OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(0, "content");
+  auto val = selectPattern->isSelected_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -713,33 +703,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected004, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected005, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(1, "content");
-    auto val = selectPattern->isSelected_;
+HWTEST_F(SelectPatternTestNg, SetItemSelected005, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(1, "content");
+  auto val = selectPattern->isSelected_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -747,33 +736,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected005, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected006, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_2, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(1, "content");
-    auto val = selectPattern->isSelected_;
+HWTEST_F(SelectPatternTestNg, SetItemSelected006, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_2, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(1, "content");
+  auto val = selectPattern->isSelected_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -781,33 +769,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected006, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected007, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(1, "content");
-    auto val = selectPattern->isSelected_;
+HWTEST_F(SelectPatternTestNg, SetItemSelected007, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(1, "content");
+  auto val = selectPattern->isSelected_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -815,34 +802,34 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected007, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected008, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE }, { OPTION_TEXT_2, INTERNAL_SOURCE },
-        { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(1, "content");
-    auto val = selectPattern->isSelected_;
+HWTEST_F(SelectPatternTestNg, SetItemSelected008, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE},
+                                     {OPTION_TEXT_2, INTERNAL_SOURCE},
+                                     {OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(1, "content");
+  auto val = selectPattern->isSelected_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -850,33 +837,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected008, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected009, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(2, ITEM_TEXT);
-    auto val = selectPattern->isSelected_;
+HWTEST_F(SelectPatternTestNg, SetItemSelected009, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(2, ITEM_TEXT);
+  auto val = selectPattern->isSelected_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -884,33 +870,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected009, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected010, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_2, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(2, ITEM_TEXT);
-    auto val = selectPattern->isSelected_;
+HWTEST_F(SelectPatternTestNg, SetItemSelected010, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_2, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(2, ITEM_TEXT);
+  auto val = selectPattern->isSelected_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -918,33 +903,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected010, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected011, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(2, ITEM_TEXT);
-    auto val = selectPattern->isSelected_;
+HWTEST_F(SelectPatternTestNg, SetItemSelected011, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(2, ITEM_TEXT);
+  auto val = selectPattern->isSelected_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -952,34 +936,34 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected011, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected012, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE }, { OPTION_TEXT_2, INTERNAL_SOURCE },
-        { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(2, ITEM_TEXT);
-    auto val = selectPattern->isSelected_;
+HWTEST_F(SelectPatternTestNg, SetItemSelected012, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE},
+                                     {OPTION_TEXT_2, INTERNAL_SOURCE},
+                                     {OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(2, ITEM_TEXT);
+  auto val = selectPattern->isSelected_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -987,33 +971,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected012, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected013, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(3, ITEM_TEXT);
-    auto val = selectPattern->isSelected_;
+HWTEST_F(SelectPatternTestNg, SetItemSelected013, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(3, ITEM_TEXT);
+  auto val = selectPattern->isSelected_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -1021,33 +1004,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected013, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected014, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_2, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(3, ITEM_TEXT);
-    auto val = selectPattern->isSelected_;
+HWTEST_F(SelectPatternTestNg, SetItemSelected014, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_2, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(3, ITEM_TEXT);
+  auto val = selectPattern->isSelected_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -1055,33 +1037,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected014, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected015, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(3, ITEM_TEXT);
-    auto val = selectPattern->isSelected_;
+HWTEST_F(SelectPatternTestNg, SetItemSelected015, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(3, ITEM_TEXT);
+  auto val = selectPattern->isSelected_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -1089,34 +1070,34 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected015, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected016, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE }, { OPTION_TEXT_2, INTERNAL_SOURCE },
-        { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(3, ITEM_TEXT);
-    auto val = selectPattern->isSelected_;
+HWTEST_F(SelectPatternTestNg, SetItemSelected016, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE},
+                                     {OPTION_TEXT_2, INTERNAL_SOURCE},
+                                     {OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(3, ITEM_TEXT);
+  auto val = selectPattern->isSelected_;
 
-    EXPECT_NE(val, false);
+  EXPECT_NE(val, false);
 }
 
 /**
@@ -1124,33 +1105,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected016, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected017, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(0, "content");
-    auto val = selectPattern->GetSelected();
+HWTEST_F(SelectPatternTestNg, SetItemSelected017, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(0, "content");
+  auto val = selectPattern->GetSelected();
 
-    EXPECT_EQ(val, 0);
+  EXPECT_EQ(val, 0);
 }
 
 /**
@@ -1158,33 +1138,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected017, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected018, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_2, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(0, "content");
-    auto val = selectPattern->GetSelected();
+HWTEST_F(SelectPatternTestNg, SetItemSelected018, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_2, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(0, "content");
+  auto val = selectPattern->GetSelected();
 
-    EXPECT_EQ(val, 0);
+  EXPECT_EQ(val, 0);
 }
 
 /**
@@ -1192,33 +1171,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected018, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected019, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(0, "content");
-    auto val = selectPattern->GetSelected();
+HWTEST_F(SelectPatternTestNg, SetItemSelected019, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(0, "content");
+  auto val = selectPattern->GetSelected();
 
-    EXPECT_EQ(val, 0);
+  EXPECT_EQ(val, 0);
 }
 
 /**
@@ -1226,34 +1204,34 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected019, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected020, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE }, { OPTION_TEXT_2, INTERNAL_SOURCE },
-        { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(0, "content");
-    auto val = selectPattern->GetSelected();
+HWTEST_F(SelectPatternTestNg, SetItemSelected020, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE},
+                                     {OPTION_TEXT_2, INTERNAL_SOURCE},
+                                     {OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(0, "content");
+  auto val = selectPattern->GetSelected();
 
-    EXPECT_EQ(val, 0);
+  EXPECT_EQ(val, 0);
 }
 
 /**
@@ -1261,33 +1239,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected020, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected021, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(1, "content");
-    auto val = selectPattern->GetSelected();
+HWTEST_F(SelectPatternTestNg, SetItemSelected021, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(1, "content");
+  auto val = selectPattern->GetSelected();
 
-    EXPECT_EQ(val, -1);
+  EXPECT_EQ(val, -1);
 }
 
 /**
@@ -1295,33 +1272,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected021, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected022, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_2, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(1, "content");
-    auto val = selectPattern->GetSelected();
+HWTEST_F(SelectPatternTestNg, SetItemSelected022, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_2, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(1, "content");
+  auto val = selectPattern->GetSelected();
 
-    EXPECT_EQ(val, -1);
+  EXPECT_EQ(val, -1);
 }
 
 /**
@@ -1329,33 +1305,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected022, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected023, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(1, "content");
-    auto val = selectPattern->GetSelected();
+HWTEST_F(SelectPatternTestNg, SetItemSelected023, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(1, "content");
+  auto val = selectPattern->GetSelected();
 
-    EXPECT_EQ(val, -1);
+  EXPECT_EQ(val, -1);
 }
 
 /**
@@ -1363,34 +1338,34 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected023, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected024, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE }, { OPTION_TEXT_2, INTERNAL_SOURCE },
-        { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(1, "content");
-    auto val = selectPattern->GetSelected();
+HWTEST_F(SelectPatternTestNg, SetItemSelected024, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE},
+                                     {OPTION_TEXT_2, INTERNAL_SOURCE},
+                                     {OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(1, "content");
+  auto val = selectPattern->GetSelected();
 
-    EXPECT_EQ(val, 1);
+  EXPECT_EQ(val, 1);
 }
 
 /**
@@ -1398,33 +1373,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected024, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected025, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(2, ITEM_TEXT);
-    auto val = selectPattern->GetSelected();
+HWTEST_F(SelectPatternTestNg, SetItemSelected025, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(2, ITEM_TEXT);
+  auto val = selectPattern->GetSelected();
 
-    EXPECT_EQ(val, -1);
+  EXPECT_EQ(val, -1);
 }
 
 /**
@@ -1432,33 +1406,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected025, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected026, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_2, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(2, ITEM_TEXT);
-    auto val = selectPattern->GetSelected();
+HWTEST_F(SelectPatternTestNg, SetItemSelected026, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_2, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(2, ITEM_TEXT);
+  auto val = selectPattern->GetSelected();
 
-    EXPECT_EQ(val, -1);
+  EXPECT_EQ(val, -1);
 }
 
 /**
@@ -1466,33 +1439,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected026, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected027, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(2, ITEM_TEXT);
-    auto val = selectPattern->GetSelected();
+HWTEST_F(SelectPatternTestNg, SetItemSelected027, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(2, ITEM_TEXT);
+  auto val = selectPattern->GetSelected();
 
-    EXPECT_EQ(val, -1);
+  EXPECT_EQ(val, -1);
 }
 
 /**
@@ -1500,34 +1472,34 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected027, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected028, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE }, { OPTION_TEXT_2, INTERNAL_SOURCE },
-        { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(2, ITEM_TEXT);
-    auto val = selectPattern->GetSelected();
+HWTEST_F(SelectPatternTestNg, SetItemSelected028, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE},
+                                     {OPTION_TEXT_2, INTERNAL_SOURCE},
+                                     {OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(2, ITEM_TEXT);
+  auto val = selectPattern->GetSelected();
 
-    EXPECT_EQ(val, 2);
+  EXPECT_EQ(val, 2);
 }
 
 /**
@@ -1535,33 +1507,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected028, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected029, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(3, ITEM_TEXT);
-    auto val = selectPattern->GetSelected();
+HWTEST_F(SelectPatternTestNg, SetItemSelected029, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(3, ITEM_TEXT);
+  auto val = selectPattern->GetSelected();
 
-    EXPECT_EQ(val, -1);
+  EXPECT_EQ(val, -1);
 }
 
 /**
@@ -1569,33 +1540,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected029, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected030, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_2, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(3, ITEM_TEXT);
-    auto val = selectPattern->GetSelected();
+HWTEST_F(SelectPatternTestNg, SetItemSelected030, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_2, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(3, ITEM_TEXT);
+  auto val = selectPattern->GetSelected();
 
-    EXPECT_EQ(val, -1);
+  EXPECT_EQ(val, -1);
 }
 
 /**
@@ -1603,33 +1573,32 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected030, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected031, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(3, ITEM_TEXT);
-    auto val = selectPattern->GetSelected();
+HWTEST_F(SelectPatternTestNg, SetItemSelected031, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(3, ITEM_TEXT);
+  auto val = selectPattern->GetSelected();
 
-    EXPECT_EQ(val, -1);
+  EXPECT_EQ(val, -1);
 }
 
 /**
@@ -1637,34 +1606,34 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected031, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetItemSelected
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetItemSelected032, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Create select.
-     */
-    std::vector<SelectParam> params = { { OPTION_TEXT, FILE_SOURCE }, { OPTION_TEXT_2, INTERNAL_SOURCE },
-        { OPTION_TEXT_3, INTERNAL_SOURCE } };
-    selectModelInstance.Create(params);
-    /**
-     * @tc.steps: step2. Get frameNode and pattern.
-     */
-    auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(select, nullptr);
-    auto selectPattern = select->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
-    auto menuNode = selectPattern->GetMenuNode();
-    ASSERT_NE(menuNode, nullptr);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    ASSERT_NE(menuPattern, nullptr);
-    /**
-     * @tc.steps: step3. Call SetItemSelected.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetItemSelected(3, ITEM_TEXT);
-    auto val = selectPattern->GetSelected();
+HWTEST_F(SelectPatternTestNg, SetItemSelected032, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Create select.
+   */
+  std::vector<SelectParam> params = {{OPTION_TEXT, FILE_SOURCE},
+                                     {OPTION_TEXT_2, INTERNAL_SOURCE},
+                                     {OPTION_TEXT_3, INTERNAL_SOURCE}};
+  selectModelInstance.Create(params);
+  /**
+   * @tc.steps: step2. Get frameNode and pattern.
+   */
+  auto select = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(select, nullptr);
+  auto selectPattern = select->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
+  auto menuNode = selectPattern->GetMenuNode();
+  ASSERT_NE(menuNode, nullptr);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  ASSERT_NE(menuPattern, nullptr);
+  /**
+   * @tc.steps: step3. Call SetItemSelected.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetItemSelected(3, ITEM_TEXT);
+  auto val = selectPattern->GetSelected();
 
-    EXPECT_EQ(val, -1);
+  EXPECT_EQ(val, -1);
 }
 
 /**
@@ -1672,23 +1641,22 @@ HWTEST_F(SelectPatternTestNg, SetItemSelected032, TestSize.Level1)
  * @tc.desc: Test SelectPattern SetControlSize
  * @tc.type: FUNC
  */
-HWTEST_F(SelectPatternTestNg, SetControlSize001, TestSize.Level1)
-{
-    SelectModelNG selectModelInstance;
-    /**
-     * @tc.steps: step1. Get frameNode and pattern.
-     */
-    auto *selectFrameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    ASSERT_NE(selectFrameNode, nullptr);
-    auto selectPattern = selectFrameNode->GetPattern<SelectPattern>();
-    ASSERT_NE(selectPattern, nullptr);
+HWTEST_F(SelectPatternTestNg, SetControlSize001, TestSize.Level1) {
+  SelectModelNG selectModelInstance;
+  /**
+   * @tc.steps: step1. Get frameNode and pattern.
+   */
+  auto *selectFrameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  ASSERT_NE(selectFrameNode, nullptr);
+  auto selectPattern = selectFrameNode->GetPattern<SelectPattern>();
+  ASSERT_NE(selectPattern, nullptr);
 
-    /**
-     * @tc.steps: step2. Call SetControlSize.
-     * @tc.expected: the function runs normally
-     */
-    selectPattern->SetControlSize(ControlSize::SMALL);
-    auto controlSize = selectPattern->GetControlSize();
-    EXPECT_EQ(ControlSize::SMALL, controlSize);
+  /**
+   * @tc.steps: step2. Call SetControlSize.
+   * @tc.expected: the function runs normally
+   */
+  selectPattern->SetControlSize(ControlSize::SMALL);
+  auto controlSize = selectPattern->GetControlSize();
+  EXPECT_EQ(ControlSize::SMALL, controlSize);
 }
 } // namespace OHOS::Ace::NG

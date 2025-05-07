@@ -22,28 +22,32 @@
 namespace OHOS::Ace::Framework {
 class JSToggleTheme {
 public:
-    static void ApplyTheme(NG::ToggleType toggleType)
-    {
-        auto themeColors = JSThemeUtils::GetThemeColors();
-        if (!themeColors) {
-            return;
-        }
-
-        switch (toggleType) {
-            case NG::ToggleType::CHECKBOX:
-                ToggleModel::GetInstance()->SetSelectedColor(themeColors->CompBackgroundEmphasize());
-                break;
-            case NG::ToggleType::SWITCH:
-                ToggleModel::GetInstance()->SetSwitchPointColor(themeColors->CompBackgroundPrimaryContrary());
-                ToggleModel::GetInstance()->SetSelectedColor(themeColors->CompBackgroundEmphasize());
-                break;
-            case NG::ToggleType::BUTTON:
-                ToggleModel::GetInstance()->SetBackgroundColor(themeColors->CompBackgroundTertiary(), true);
-                ToggleModel::GetInstance()->SetSelectedColor(themeColors->CompEmphasizeSecondary());
-                break;
-        }
+  static void ApplyTheme(NG::ToggleType toggleType) {
+    auto themeColors = JSThemeUtils::GetThemeColors();
+    if (!themeColors) {
+      return;
     }
+
+    switch (toggleType) {
+    case NG::ToggleType::CHECKBOX:
+      ToggleModel::GetInstance()->SetSelectedColor(
+          themeColors->CompBackgroundEmphasize());
+      break;
+    case NG::ToggleType::SWITCH:
+      ToggleModel::GetInstance()->SetSwitchPointColor(
+          themeColors->CompBackgroundPrimaryContrary());
+      ToggleModel::GetInstance()->SetSelectedColor(
+          themeColors->CompBackgroundEmphasize());
+      break;
+    case NG::ToggleType::BUTTON:
+      ToggleModel::GetInstance()->SetBackgroundColor(
+          themeColors->CompBackgroundTertiary(), true);
+      ToggleModel::GetInstance()->SetSelectedColor(
+          themeColors->CompEmphasizeSecondary());
+      break;
+    }
+  }
 };
-}
+} // namespace OHOS::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_TOGGLE_THEME_H

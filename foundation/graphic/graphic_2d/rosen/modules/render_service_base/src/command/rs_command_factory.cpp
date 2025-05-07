@@ -44,37 +44,38 @@ namespace OHOS {
 namespace Rosen {
 
 namespace {
-inline uint32_t MakeKey(uint16_t commandType, uint16_t commandSubType)
-{
-    // 16: concat two uint16 into uint32
-    return ((uint32_t)commandType << 16) | commandSubType;
+inline uint32_t MakeKey(uint16_t commandType, uint16_t commandSubType) {
+  // 16: concat two uint16 into uint32
+  return ((uint32_t)commandType << 16) | commandSubType;
 }
 } // namespace
 
-RSCommandFactory& RSCommandFactory::Instance()
-{
-    static RSCommandFactory instance;
-    return instance;
+RSCommandFactory &RSCommandFactory::Instance() {
+  static RSCommandFactory instance;
+  return instance;
 }
 
-void RSCommandFactory::Register(uint16_t type, uint16_t subtype, UnmarshallingFunc func)
-{
-    auto result = unmarshallingFuncLUT_.try_emplace(MakeKey(type, subtype), func);
-    if (!result.second) {
-        ROSEN_LOGD("RSCommandFactory::Register, Duplicate command & sub_command detected!"
-            " type: %{public}d subtype: %{public}d", type, subtype);
-    }
+void RSCommandFactory::Register(uint16_t type, uint16_t subtype,
+                                UnmarshallingFunc func) {
+  auto result = unmarshallingFuncLUT_.try_emplace(MakeKey(type, subtype), func);
+  if (!result.second) {
+    ROSEN_LOGD(
+        "RSCommandFactory::Register, Duplicate command & sub_command detected!"
+        " type: %{public}d subtype: %{public}d",
+        type, subtype);
+  }
 }
 
-UnmarshallingFunc RSCommandFactory::GetUnmarshallingFunc(uint16_t type, uint16_t subtype)
-{
-    auto it = unmarshallingFuncLUT_.find(MakeKey(type, subtype));
-    if (it == unmarshallingFuncLUT_.end()) {
-        ROSEN_LOGE("RSCommandFactory::GetUnmarshallingFunc, Func is not found,"
-            " type=%{public}d subtype=%{public}d", type, subtype);
-        return nullptr;
-    }
-    return it->second;
+UnmarshallingFunc RSCommandFactory::GetUnmarshallingFunc(uint16_t type,
+                                                         uint16_t subtype) {
+  auto it = unmarshallingFuncLUT_.find(MakeKey(type, subtype));
+  if (it == unmarshallingFuncLUT_.end()) {
+    ROSEN_LOGE("RSCommandFactory::GetUnmarshallingFunc, Func is not found,"
+               " type=%{public}d subtype=%{public}d",
+               type, subtype);
+    return nullptr;
+  }
+  return it->second;
 }
 } // namespace Rosen
 } // namespace OHOS

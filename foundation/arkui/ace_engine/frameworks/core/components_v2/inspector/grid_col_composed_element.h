@@ -23,28 +23,27 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT GridColComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(GridColComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(GridColComposedElement, InspectorComposedElement)
 
 public:
-    explicit GridColComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~GridColComposedElement() override = default;
+  explicit GridColComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~GridColComposedElement() override = default;
 
-    void Dump() override;
+  void Dump() override;
 
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetGridColSpan() const;
-    std::string GetGridColOffset() const;
-    std::string GetGridColOrder() const;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetGridColSpan() const;
+  std::string GetGridColOffset() const;
+  std::string GetGridColOrder() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return GridColElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return GridColElement::TypeId();
+  }
 
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<GridColElement>(GridColElement::TypeId());
-    }
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<GridColElement>(GridColElement::TypeId());
+  }
 };
 
 } // namespace OHOS::Ace::V2

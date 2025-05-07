@@ -21,26 +21,26 @@
 
 namespace OHOS::Ace {
 
-void ScrollElement::PerformBuild()
-{
-    RefPtr<ScrollComponent> scroll = AceType::DynamicCast<ScrollComponent>(component_);
-    if (scroll) {
-        const auto& child = children_.empty() ? nullptr : children_.front();
-        UpdateChild(child, scroll->GetChild());
-    }
+void ScrollElement::PerformBuild() {
+  RefPtr<ScrollComponent> scroll =
+      AceType::DynamicCast<ScrollComponent>(component_);
+  if (scroll) {
+    const auto &child = children_.empty() ? nullptr : children_.front();
+    UpdateChild(child, scroll->GetChild());
+  }
 
-    if (GetRenderNode()) {
-        GetRenderNode()->MarkNeedLayout();
-    }
+  if (GetRenderNode()) {
+    GetRenderNode()->MarkNeedLayout();
+  }
 }
 
-void ScrollElement::OnMount()
-{
-    auto context = context_.Upgrade();
-    if (context && context->GetTextFieldManager() && context->GetLastPage()) {
-        auto textFieldManager = context->GetTextFieldManager();
-        textFieldManager->SetScrollElement(context->GetLastPage()->GetPageId(), WeakClaim(this));
-    }
+void ScrollElement::OnMount() {
+  auto context = context_.Upgrade();
+  if (context && context->GetTextFieldManager() && context->GetLastPage()) {
+    auto textFieldManager = context->GetTextFieldManager();
+    textFieldManager->SetScrollElement(context->GetLastPage()->GetPageId(),
+                                       WeakClaim(this));
+  }
 }
 
 } // namespace OHOS::Ace

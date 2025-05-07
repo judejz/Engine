@@ -21,24 +21,21 @@
 
 namespace OHOS::Ace::NG {
 class RatingAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(RatingAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(RatingAccessibilityProperty, AccessibilityProperty);
 
 public:
-    RatingAccessibilityProperty() = default;
+  RatingAccessibilityProperty() = default;
 
-    ~RatingAccessibilityProperty() override = default;
+  ~RatingAccessibilityProperty() override = default;
 
-    bool HasRange() const override
-    {
-        return true;
-    }
+  bool HasRange() const override { return true; }
 
-    AccessibilityValue GetAccessibilityValue() const override;
+  AccessibilityValue GetAccessibilityValue() const override;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(RatingAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(RatingAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

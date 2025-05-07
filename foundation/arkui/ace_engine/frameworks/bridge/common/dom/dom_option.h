@@ -25,37 +25,38 @@
 namespace OHOS::Ace::Framework {
 
 class DOMOption final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMOption, DOMNode);
+  DECLARE_ACE_TYPE(DOMOption, DOMNode);
 
 public:
-    DOMOption(NodeId nodeId, const std::string& nodeName);
-    ~DOMOption() override = default;
+  DOMOption(NodeId nodeId, const std::string &nodeName);
+  ~DOMOption() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return selectOptionComponent_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override {
+    return selectOptionComponent_;
+  }
 
-    void InitializeStyle() override;
+  void InitializeStyle() override;
 
-    void PrepareSpecializedComponent() override;
-    void ResetInitializedStyle() override;
+  void PrepareSpecializedComponent() override;
+  void ResetInitializedStyle() override;
 
 protected:
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
 #if defined(PREVIEW)
-    void OnSetStyleFinished() override;
+  void OnSetStyleFinished() override;
 #endif
 
 private:
-    RefPtr<SelectTheme> theme_;
-    RefPtr<OptionComponent> selectOptionComponent_;
-    RefPtr<TextComponent> content_;
-    RefPtr<ImageComponent> icon_;
-    // used for inspector node in PC preview
-    std::vector<std::pair<std::string, std::string>> styles_;
-    std::vector<std::pair<std::string, std::string>> attrs_;
+  RefPtr<SelectTheme> theme_;
+  RefPtr<OptionComponent> selectOptionComponent_;
+  RefPtr<TextComponent> content_;
+  RefPtr<ImageComponent> icon_;
+  // used for inspector node in PC preview
+  std::vector<std::pair<std::string, std::string>> styles_;
+  std::vector<std::pair<std::string, std::string>> attrs_;
 };
 
 } // namespace OHOS::Ace::Framework

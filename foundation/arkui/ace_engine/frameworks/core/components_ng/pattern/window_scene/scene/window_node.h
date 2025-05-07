@@ -22,25 +22,28 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT WindowNode : public FrameNode {
-    DECLARE_ACE_TYPE(WindowNode, FrameNode);
+  DECLARE_ACE_TYPE(WindowNode, FrameNode);
 
 public:
-    WindowNode(const std::string& tag,
-        int32_t nodeId, int32_t sessionId, const RefPtr<Pattern>& pattern, bool isRoot = false);
-    ~WindowNode() override;
+  WindowNode(const std::string &tag, int32_t nodeId, int32_t sessionId,
+             const RefPtr<Pattern> &pattern, bool isRoot = false);
+  ~WindowNode() override;
 
-    static RefPtr<WindowNode> GetOrCreateWindowNode(const std::string& tag,
-        int32_t nodeId, int32_t sessionId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
+  static RefPtr<WindowNode> GetOrCreateWindowNode(
+      const std::string &tag, int32_t nodeId, int32_t sessionId,
+      const std::function<RefPtr<Pattern>(void)> &patternCreator);
 
-    void SetParent(const WeakPtr<UINode>& parent) override;
-    bool IsOutOfTouchTestRegion(const PointF& parentLocalPoint, const TouchEvent& touchEvent) override;
-    std::vector<RectF> GetResponseRegionList(const RectF& rect, int32_t sourceType) override;
+  void SetParent(const WeakPtr<UINode> &parent) override;
+  bool IsOutOfTouchTestRegion(const PointF &parentLocalPoint,
+                              const TouchEvent &touchEvent) override;
+  std::vector<RectF> GetResponseRegionList(const RectF &rect,
+                                           int32_t sourceType) override;
 
 private:
-    RectF ConvertHotRect(const RectF& rect, int32_t sourceType);
-    std::vector<RectF> ConvertHotRects(const std::vector<Rosen::Rect>& hotAreas);
+  RectF ConvertHotRect(const RectF &rect, int32_t sourceType);
+  std::vector<RectF> ConvertHotRects(const std::vector<Rosen::Rect> &hotAreas);
 
-    int32_t sessionId_ = 0;
+  int32_t sessionId_ = 0;
 };
 } // namespace OHOS::Ace::NG
 

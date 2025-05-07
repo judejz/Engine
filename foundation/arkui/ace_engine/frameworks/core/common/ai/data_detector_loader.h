@@ -16,31 +16,34 @@
 #ifndef FOUNDATION_ACE_INTERFACE_INNERKITS_DATA_DETECTOR_LOADER_H
 #define FOUNDATION_ACE_INTERFACE_INNERKITS_DATA_DETECTOR_LOADER_H
 
-#include <memory>
 #include "interfaces/inner_api/ace/ai/data_detector_interface.h"
+#include <memory>
 namespace OHOS::Ace {
-using DataDetectorInstance = std::unique_ptr<DataDetectorInterface, std::function<void (DataDetectorInterface*)>>;
+using DataDetectorInstance =
+    std::unique_ptr<DataDetectorInterface,
+                    std::function<void(DataDetectorInterface *)>>;
 
-class DataDetectorLoader : public std::enable_shared_from_this<DataDetectorLoader> {
+class DataDetectorLoader
+    : public std::enable_shared_from_this<DataDetectorLoader> {
 public:
-    static std::shared_ptr<DataDetectorLoader> Load();
-    ~DataDetectorLoader();
-    DataDetectorLoader() = default;
+  static std::shared_ptr<DataDetectorLoader> Load();
+  ~DataDetectorLoader();
+  DataDetectorLoader() = default;
 
-    DataDetectorLoader(const DataDetectorLoader&) = delete;
-    DataDetectorLoader(DataDetectorLoader&&) = delete;
-    DataDetectorLoader& operator=(const DataDetectorLoader&) = delete;
-    DataDetectorLoader& operator=(DataDetectorLoader&&) = delete;
+  DataDetectorLoader(const DataDetectorLoader &) = delete;
+  DataDetectorLoader(DataDetectorLoader &&) = delete;
+  DataDetectorLoader &operator=(const DataDetectorLoader &) = delete;
+  DataDetectorLoader &operator=(DataDetectorLoader &&) = delete;
 
-    DataDetectorInstance CreateDataDetector();
+  DataDetectorInstance CreateDataDetector();
 
 private:
-    bool Init();
-    void Close();
+  bool Init();
+  void Close();
 
-    void *mLibraryHandle_ = nullptr;
-    DataDetectorInterface* (*mCreateDataDetectorInstance_)() = nullptr;
-    void (*mDestoryDataDetectorInstance_)(DataDetectorInterface*) = nullptr;
+  void *mLibraryHandle_ = nullptr;
+  DataDetectorInterface *(*mCreateDataDetectorInstance_)() = nullptr;
+  void (*mDestoryDataDetectorInstance_)(DataDetectorInterface *) = nullptr;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_DATA_DETECTOR_LOADER_H

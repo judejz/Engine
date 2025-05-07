@@ -23,10 +23,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSTagTrackerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSTagTrackerTest::SetUpTestCase() {}
@@ -40,21 +40,32 @@ void RSTagTrackerTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSTagTrackerTest, TagType2String001, TestSize.Level1)
-{
-    NodeId nodeId = static_cast<NodeId>(0);
-    RSTagTracker tagTracker(nullptr, nodeId, RSTagTracker::TAGTYPE::TAG_FILTER, "TagType2String001");
-    ASSERT_EQ("savelayer_draw_node", RSTagTracker::TagType2String(RSTagTracker::TAGTYPE::TAG_SAVELAYER_DRAW_NODE));
-    ASSERT_EQ(
-        "restorelayer_draw_node", RSTagTracker::TagType2String(RSTagTracker::TAGTYPE::TAG_RESTORELAYER_DRAW_NODE));
-    ASSERT_EQ(
-        "savelayer_color_filter", RSTagTracker::TagType2String(RSTagTracker::TAGTYPE::TAG_SAVELAYER_COLOR_FILTER));
-    ASSERT_EQ("filter", RSTagTracker::TagType2String(RSTagTracker::TAGTYPE::TAG_FILTER));
-    ASSERT_EQ("capture", RSTagTracker::TagType2String(RSTagTracker::TAGTYPE::TAG_CAPTURE));
-    ASSERT_EQ("acquire_surface", RSTagTracker::TagType2String(RSTagTracker::TAGTYPE::TAG_ACQUIRE_SURFACE));
-    ASSERT_EQ("render_frame", RSTagTracker::TagType2String(RSTagTracker::TAGTYPE::TAG_RENDER_FRAME));
-    ASSERT_EQ("draw_surface_node", RSTagTracker::TagType2String(RSTagTracker::TAGTYPE::TAG_DRAW_SURFACENODE));
-    ASSERT_EQ("", RSTagTracker::TagType2String(static_cast<RSTagTracker::TAGTYPE>(15)));
+HWTEST_F(RSTagTrackerTest, TagType2String001, TestSize.Level1) {
+  NodeId nodeId = static_cast<NodeId>(0);
+  RSTagTracker tagTracker(nullptr, nodeId, RSTagTracker::TAGTYPE::TAG_FILTER,
+                          "TagType2String001");
+  ASSERT_EQ("savelayer_draw_node",
+            RSTagTracker::TagType2String(
+                RSTagTracker::TAGTYPE::TAG_SAVELAYER_DRAW_NODE));
+  ASSERT_EQ("restorelayer_draw_node",
+            RSTagTracker::TagType2String(
+                RSTagTracker::TAGTYPE::TAG_RESTORELAYER_DRAW_NODE));
+  ASSERT_EQ("savelayer_color_filter",
+            RSTagTracker::TagType2String(
+                RSTagTracker::TAGTYPE::TAG_SAVELAYER_COLOR_FILTER));
+  ASSERT_EQ("filter",
+            RSTagTracker::TagType2String(RSTagTracker::TAGTYPE::TAG_FILTER));
+  ASSERT_EQ("capture",
+            RSTagTracker::TagType2String(RSTagTracker::TAGTYPE::TAG_CAPTURE));
+  ASSERT_EQ("acquire_surface", RSTagTracker::TagType2String(
+                                   RSTagTracker::TAGTYPE::TAG_ACQUIRE_SURFACE));
+  ASSERT_EQ("render_frame", RSTagTracker::TagType2String(
+                                RSTagTracker::TAGTYPE::TAG_RENDER_FRAME));
+  ASSERT_EQ("draw_surface_node",
+            RSTagTracker::TagType2String(
+                RSTagTracker::TAGTYPE::TAG_DRAW_SURFACENODE));
+  ASSERT_EQ(
+      "", RSTagTracker::TagType2String(static_cast<RSTagTracker::TAGTYPE>(15)));
 }
 
 /**
@@ -63,12 +74,11 @@ HWTEST_F(RSTagTrackerTest, TagType2String001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSTagTrackerTest, RSTagTracker001, TestSize.Level1)
-{
-    Drawing::GPUResourceTag tag(0, 0, 0, 0, "RSTagTracker001");
-    Drawing::GPUContext* gpuContext = nullptr;
-    RSTagTracker tagTracker(gpuContext, tag);
-    tagTracker.SetTagEnd();
+HWTEST_F(RSTagTrackerTest, RSTagTracker001, TestSize.Level1) {
+  Drawing::GPUResourceTag tag(0, 0, 0, 0, "RSTagTracker001");
+  Drawing::GPUContext *gpuContext = nullptr;
+  RSTagTracker tagTracker(gpuContext, tag);
+  tagTracker.SetTagEnd();
 }
 
 /**
@@ -77,14 +87,13 @@ HWTEST_F(RSTagTrackerTest, RSTagTracker001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSTagTrackerTest, RSTagTracker002, TestSize.Level1)
-{
-    RSTagTracker::TAGTYPE tagType = RSTagTracker::TAGTYPE::TAG_DRAW_SURFACENODE;
-    Drawing::GPUContext* gpuContext = new Drawing::GPUContext;
-    RSTagTracker tagTracker(gpuContext, tagType);
-    tagTracker.UpdateReleaseResourceEnabled(true);
-    RSTagTracker tagTracker1(gpuContext, tagType);
-    tagTracker.SetTagEnd();
+HWTEST_F(RSTagTrackerTest, RSTagTracker002, TestSize.Level1) {
+  RSTagTracker::TAGTYPE tagType = RSTagTracker::TAGTYPE::TAG_DRAW_SURFACENODE;
+  Drawing::GPUContext *gpuContext = new Drawing::GPUContext;
+  RSTagTracker tagTracker(gpuContext, tagType);
+  tagTracker.UpdateReleaseResourceEnabled(true);
+  RSTagTracker tagTracker1(gpuContext, tagType);
+  tagTracker.SetTagEnd();
 }
 
 /**
@@ -93,14 +102,13 @@ HWTEST_F(RSTagTrackerTest, RSTagTracker002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSTagTrackerTest, RSTagTracker003, TestSize.Level1)
-{
-    RSTagTracker::TAGTYPE tagType = RSTagTracker::TAGTYPE::TAG_DRAW_SURFACENODE;
-    Drawing::GPUContext* gpuContext = new Drawing::GPUContext;
-    RSTagTracker tagTracker(gpuContext, tagType);
-    tagTracker.UpdateReleaseResourceEnabled(false);
-    RSTagTracker tagTracker1(gpuContext, tagType);
-    tagTracker.SetTagEnd();
+HWTEST_F(RSTagTrackerTest, RSTagTracker003, TestSize.Level1) {
+  RSTagTracker::TAGTYPE tagType = RSTagTracker::TAGTYPE::TAG_DRAW_SURFACENODE;
+  Drawing::GPUContext *gpuContext = new Drawing::GPUContext;
+  RSTagTracker tagTracker(gpuContext, tagType);
+  tagTracker.UpdateReleaseResourceEnabled(false);
+  RSTagTracker tagTracker1(gpuContext, tagType);
+  tagTracker.SetTagEnd();
 }
 
 /**
@@ -109,14 +117,15 @@ HWTEST_F(RSTagTrackerTest, RSTagTracker003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSTagTrackerTest, RSTagTracker004, TestSize.Level1)
-{
-    Drawing::GPUContext* gpuContext = new Drawing::GPUContext;
-    NodeId nodeId = 1;
-    RSTagTracker tagTracker(gpuContext, nodeId, RSTagTracker::TAGTYPE::TAG_FILTER, "RSTagTracker004");
-    tagTracker.UpdateReleaseResourceEnabled(false);
-    RSTagTracker tagTracker1(gpuContext, nodeId, RSTagTracker::TAGTYPE::TAG_FILTER, "RSTagTracker004");
-    tagTracker.SetTagEnd();
+HWTEST_F(RSTagTrackerTest, RSTagTracker004, TestSize.Level1) {
+  Drawing::GPUContext *gpuContext = new Drawing::GPUContext;
+  NodeId nodeId = 1;
+  RSTagTracker tagTracker(gpuContext, nodeId, RSTagTracker::TAGTYPE::TAG_FILTER,
+                          "RSTagTracker004");
+  tagTracker.UpdateReleaseResourceEnabled(false);
+  RSTagTracker tagTracker1(
+      gpuContext, nodeId, RSTagTracker::TAGTYPE::TAG_FILTER, "RSTagTracker004");
+  tagTracker.SetTagEnd();
 }
 
 /**
@@ -125,12 +134,12 @@ HWTEST_F(RSTagTrackerTest, RSTagTracker004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSTagTrackerTest, RSTagTracker005, TestSize.Level1)
-{
-    Drawing::GPUContext* gpuContext = nullptr;
-    NodeId nodeId = 1;
-    RSTagTracker tagTracker(gpuContext, nodeId, RSTagTracker::TAGTYPE::TAG_FILTER, "RSTagTracker005");
-    tagTracker.SetTagEnd();
+HWTEST_F(RSTagTrackerTest, RSTagTracker005, TestSize.Level1) {
+  Drawing::GPUContext *gpuContext = nullptr;
+  NodeId nodeId = 1;
+  RSTagTracker tagTracker(gpuContext, nodeId, RSTagTracker::TAGTYPE::TAG_FILTER,
+                          "RSTagTracker005");
+  tagTracker.SetTagEnd();
 }
 
 /**
@@ -139,14 +148,15 @@ HWTEST_F(RSTagTrackerTest, RSTagTracker005, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSTagTrackerTest, RSTagTracker006, TestSize.Level1)
-{
-    Drawing::GPUContext* gpuContext = nullptr;
-    NodeId nodeId = 1;
-    RSTagTracker tagTracker(gpuContext, nodeId, RSTagTracker::TAGTYPE::TAG_FILTER, "RSTagTracker005");
-    tagTracker.UpdateReleaseResourceEnabled(false);
-    RSTagTracker tagTracker1(gpuContext, nodeId, RSTagTracker::TAGTYPE::TAG_FILTER, "RSTagTracker005");
-    tagTracker.SetTagEnd();
+HWTEST_F(RSTagTrackerTest, RSTagTracker006, TestSize.Level1) {
+  Drawing::GPUContext *gpuContext = nullptr;
+  NodeId nodeId = 1;
+  RSTagTracker tagTracker(gpuContext, nodeId, RSTagTracker::TAGTYPE::TAG_FILTER,
+                          "RSTagTracker005");
+  tagTracker.UpdateReleaseResourceEnabled(false);
+  RSTagTracker tagTracker1(
+      gpuContext, nodeId, RSTagTracker::TAGTYPE::TAG_FILTER, "RSTagTracker005");
+  tagTracker.SetTagEnd();
 }
 
 /**
@@ -155,14 +165,15 @@ HWTEST_F(RSTagTrackerTest, RSTagTracker006, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSTagTrackerTest, RSTagTracker007, TestSize.Level1)
-{
-    Drawing::GPUContext* gpuContext = new Drawing::GPUContext;
-    NodeId nodeId = 1;
-    RSTagTracker tagTracker(gpuContext, nodeId, RSTagTracker::TAGTYPE::TAG_FILTER, "RSTagTracker007");
-    tagTracker.UpdateReleaseResourceEnabled(true);
-    RSTagTracker tagTracker1(gpuContext, nodeId, RSTagTracker::TAGTYPE::TAG_FILTER, "RSTagTracker007");
-    tagTracker.SetTagEnd();
+HWTEST_F(RSTagTrackerTest, RSTagTracker007, TestSize.Level1) {
+  Drawing::GPUContext *gpuContext = new Drawing::GPUContext;
+  NodeId nodeId = 1;
+  RSTagTracker tagTracker(gpuContext, nodeId, RSTagTracker::TAGTYPE::TAG_FILTER,
+                          "RSTagTracker007");
+  tagTracker.UpdateReleaseResourceEnabled(true);
+  RSTagTracker tagTracker1(
+      gpuContext, nodeId, RSTagTracker::TAGTYPE::TAG_FILTER, "RSTagTracker007");
+  tagTracker.SetTagEnd();
 }
 
 /**
@@ -171,14 +182,13 @@ HWTEST_F(RSTagTrackerTest, RSTagTracker007, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSTagTrackerTest, RSTagTracker008, TestSize.Level1)
-{
-    Drawing::GPUResourceTag tag(0, 0, 0, 0, "RSTagTracker008");
-    Drawing::GPUContext gpuContext;
-    RSTagTracker tagTracker(&gpuContext, tag);
-    tagTracker.UpdateReleaseResourceEnabled(true);
-    RSTagTracker tagTracker1(&gpuContext, tag);
-    tagTracker.SetTagEnd();
+HWTEST_F(RSTagTrackerTest, RSTagTracker008, TestSize.Level1) {
+  Drawing::GPUResourceTag tag(0, 0, 0, 0, "RSTagTracker008");
+  Drawing::GPUContext gpuContext;
+  RSTagTracker tagTracker(&gpuContext, tag);
+  tagTracker.UpdateReleaseResourceEnabled(true);
+  RSTagTracker tagTracker1(&gpuContext, tag);
+  tagTracker.SetTagEnd();
 }
 
 /**
@@ -187,14 +197,13 @@ HWTEST_F(RSTagTrackerTest, RSTagTracker008, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSTagTrackerTest, RSTagTracker009, TestSize.Level1)
-{
-    Drawing::GPUResourceTag tag(0, 0, 0, 0, "RSTagTracker009");
-    Drawing::GPUContext gpuContext;
-    RSTagTracker tagTracker(&gpuContext, tag);
-    tagTracker.UpdateReleaseResourceEnabled(false);
-    RSTagTracker tagTracker1(&gpuContext, tag);
-    tagTracker.SetTagEnd();
+HWTEST_F(RSTagTrackerTest, RSTagTracker009, TestSize.Level1) {
+  Drawing::GPUResourceTag tag(0, 0, 0, 0, "RSTagTracker009");
+  Drawing::GPUContext gpuContext;
+  RSTagTracker tagTracker(&gpuContext, tag);
+  tagTracker.UpdateReleaseResourceEnabled(false);
+  RSTagTracker tagTracker1(&gpuContext, tag);
+  tagTracker.SetTagEnd();
 }
 
 /**
@@ -203,14 +212,13 @@ HWTEST_F(RSTagTrackerTest, RSTagTracker009, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSTagTrackerTest, RSTagTracker010, TestSize.Level1)
-{
-    RSTagTracker::TAGTYPE tagType = RSTagTracker::TAGTYPE::TAG_DRAW_SURFACENODE;
-    Drawing::GPUContext* gpuContext = nullptr;
-    RSTagTracker tagTracker(gpuContext, tagType);
-    tagTracker.UpdateReleaseResourceEnabled(false);
-    RSTagTracker tagTracker1(gpuContext, tagType);
-    tagTracker.SetTagEnd();
+HWTEST_F(RSTagTrackerTest, RSTagTracker010, TestSize.Level1) {
+  RSTagTracker::TAGTYPE tagType = RSTagTracker::TAGTYPE::TAG_DRAW_SURFACENODE;
+  Drawing::GPUContext *gpuContext = nullptr;
+  RSTagTracker tagTracker(gpuContext, tagType);
+  tagTracker.UpdateReleaseResourceEnabled(false);
+  RSTagTracker tagTracker1(gpuContext, tagType);
+  tagTracker.SetTagEnd();
 }
 
 /**
@@ -219,18 +227,19 @@ HWTEST_F(RSTagTrackerTest, RSTagTracker010, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSTagTrackerTest, UpdateReleaseResourceEnabled, TestSize.Level1)
-{
-    Drawing::GPUResourceTag tag(0, 0, 0, 0, "UpdateReleaseResourceEnabled");
-    Drawing::GPUContext gpuContext;
-    RSTagTracker tagTracker(&gpuContext, tag);
-    tagTracker.SetTagEnd();
-    RSTagTracker::UpdateReleaseResourceEnabled(true);
-    tagTracker.SetTagEnd();
-    ASSERT_TRUE(tagTracker.isSetTagEnd_);
-    NodeId nodeId = 1;
-    RSTagTracker tagTrackerTwo(&gpuContext, nodeId, RSTagTracker::TAGTYPE::TAG_FILTER, "UpdateReleaseResEnabled");
-    RSTagTracker tagTrackerThree(&gpuContext, RSTagTracker::TAGTYPE::TAG_FILTER);
-    ASSERT_NE(&gpuContext, nullptr);
+HWTEST_F(RSTagTrackerTest, UpdateReleaseResourceEnabled, TestSize.Level1) {
+  Drawing::GPUResourceTag tag(0, 0, 0, 0, "UpdateReleaseResourceEnabled");
+  Drawing::GPUContext gpuContext;
+  RSTagTracker tagTracker(&gpuContext, tag);
+  tagTracker.SetTagEnd();
+  RSTagTracker::UpdateReleaseResourceEnabled(true);
+  tagTracker.SetTagEnd();
+  ASSERT_TRUE(tagTracker.isSetTagEnd_);
+  NodeId nodeId = 1;
+  RSTagTracker tagTrackerTwo(&gpuContext, nodeId,
+                             RSTagTracker::TAGTYPE::TAG_FILTER,
+                             "UpdateReleaseResEnabled");
+  RSTagTracker tagTrackerThree(&gpuContext, RSTagTracker::TAGTYPE::TAG_FILTER);
+  ASSERT_NE(&gpuContext, nullptr);
 }
 } // namespace OHOS::Rosen

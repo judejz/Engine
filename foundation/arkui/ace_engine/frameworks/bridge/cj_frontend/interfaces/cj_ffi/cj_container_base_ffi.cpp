@@ -21,8 +21,7 @@ using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 extern "C" {
-void FfiOHOSAceFrameworkContainerBasePop()
-{
-    ViewStackModel::GetInstance()->PopContainer();
+void FfiOHOSAceFrameworkContainerBasePop() {
+  ViewStackModel::GetInstance()->PopContainer();
 }
 }

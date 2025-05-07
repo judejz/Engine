@@ -19,9 +19,9 @@
 #include <cstdint>
 namespace OHOS::Ace::NG {
 enum class SceneStatus : int8_t {
-    START = 0,
-    RUNNING,
-    END,
+  START = 0,
+  RUNNING,
+  END,
 };
 } // namespace OHOS::Ace::NG
 

@@ -24,43 +24,49 @@
 #include "bridge/cj_frontend/cppview/native_view.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_native_view_ffi.h"
 #include "core/components_ng/base/view_stack_processor.h"
-#include "core/components_ng/syntax/lazy_for_each_model.h"
 #include "core/components_ng/syntax/lazy_for_each_builder.h"
+#include "core/components_ng/syntax/lazy_for_each_model.h"
 
 namespace OHOS {
 namespace Ace {
 namespace Framework {
 
-class ACE_EXPORT CJLazyForEachBuilder : public NG::LazyForEachBuilder, public LazyForEachActuator {
-    DECLARE_ACE_TYPE(CJLazyForEachBuilder, NG::LazyForEachBuilder, LazyForEachActuator)
+class ACE_EXPORT CJLazyForEachBuilder : public NG::LazyForEachBuilder,
+                                        public LazyForEachActuator {
+  DECLARE_ACE_TYPE(CJLazyForEachBuilder, NG::LazyForEachBuilder,
+                   LazyForEachActuator)
 public:
-    explicit CJLazyForEachBuilder(sptr<LazyForEachFuncs>&& cjBuilder) : cjBuilder_(cjBuilder) {}
-    int32_t OnGetTotalCount() override
-    {
-        return cjBuilder_->GetTotalCount();
-    }
-    void OnExpandChildrenOnInitialInNG() override;
-    std::pair<std::string, RefPtr<NG::UINode>> OnGetChildByIndex(
-        int32_t index, std::unordered_map<std::string, std::pair<int32_t, RefPtr<NG::UINode>>>& cachedItems) override;
-    std::pair<std::string, RefPtr<NG::UINode>> OnGetChildByIndexNew(int32_t index,
-        std::map<int32_t, NG::LazyForEachChild>& cachedItems,
-        std::unordered_map<std::string, NG::LazyForEachCacheChild>& expiringItems) override;
-    void ReleaseChildGroupById(const std::string& id) override;
-    void RegisterDataChangeListener(const RefPtr<V2::DataChangeListener>& listener) override;
-    void UnregisterDataChangeListener(V2::DataChangeListener* listener) override;
-    bool DeleteExpiringItemImmediately() override
-    {
-        return false;
-    }
-    void NotifyDataChanged(size_t index, const RefPtr<NG::UINode>& lazyForEachNode, bool isRebuild = true) override {};
-    void NotifyDataDeleted(const RefPtr<NG::UINode>& lazyForEachNode, size_t index, bool removeIds) override {};
-    void NotifyDataAdded(size_t index) override {};
-    void KeepRemovedItemInCache(NG::LazyForEachChild node,
-        std::unordered_map<std::string, NG::LazyForEachCacheChild>& cachedItems) override {}
+  explicit CJLazyForEachBuilder(sptr<LazyForEachFuncs> &&cjBuilder)
+      : cjBuilder_(cjBuilder) {}
+  int32_t OnGetTotalCount() override { return cjBuilder_->GetTotalCount(); }
+  void OnExpandChildrenOnInitialInNG() override;
+  std::pair<std::string, RefPtr<NG::UINode>> OnGetChildByIndex(
+      int32_t index,
+      std::unordered_map<std::string, std::pair<int32_t, RefPtr<NG::UINode>>>
+          &cachedItems) override;
+  std::pair<std::string, RefPtr<NG::UINode>> OnGetChildByIndexNew(
+      int32_t index, std::map<int32_t, NG::LazyForEachChild> &cachedItems,
+      std::unordered_map<std::string, NG::LazyForEachCacheChild> &expiringItems)
+      override;
+  void ReleaseChildGroupById(const std::string &id) override;
+  void RegisterDataChangeListener(
+      const RefPtr<V2::DataChangeListener> &listener) override;
+  void UnregisterDataChangeListener(V2::DataChangeListener *listener) override;
+  bool DeleteExpiringItemImmediately() override { return false; }
+  void NotifyDataChanged(size_t index,
+                         const RefPtr<NG::UINode> &lazyForEachNode,
+                         bool isRebuild = true) override{};
+  void NotifyDataDeleted(const RefPtr<NG::UINode> &lazyForEachNode,
+                         size_t index, bool removeIds) override{};
+  void NotifyDataAdded(size_t index) override{};
+  void KeepRemovedItemInCache(
+      NG::LazyForEachChild node,
+      std::unordered_map<std::string, NG::LazyForEachCacheChild> &cachedItems)
+      override {}
 
 private:
-    sptr<LazyForEachFuncs> cjBuilder_;
-    wptr<CJDataChangeListener> weakListenerManager_;
+  sptr<LazyForEachFuncs> cjBuilder_;
+  wptr<CJDataChangeListener> weakListenerManager_;
 };
 
 } // namespace Framework

@@ -28,163 +28,120 @@ namespace OHOS::Ace {
 
 class AnimationOption final {
 public:
-    AnimationOption() = default;
-    AnimationOption(const RefPtr<Curve>& curve, int32_t duration) : duration_(duration), curve_(curve) {}
-    ~AnimationOption() = default;
+  AnimationOption() = default;
+  AnimationOption(const RefPtr<Curve> &curve, int32_t duration)
+      : duration_(duration), curve_(curve) {}
+  ~AnimationOption() = default;
 
-    void SetDuration(int32_t duration)
-    {
-        duration_ = duration;
-    }
+  void SetDuration(int32_t duration) { duration_ = duration; }
 
-    int32_t GetDuration() const
-    {
-        return duration_;
-    }
+  int32_t GetDuration() const { return duration_; }
 
-    void SetDelay(int32_t delay)
-    {
-        delay_ = delay;
-    }
+  void SetDelay(int32_t delay) { delay_ = delay; }
 
-    int32_t GetDelay() const
-    {
-        return delay_;
-    }
+  int32_t GetDelay() const { return delay_; }
 
-    void SetCurve(const RefPtr<Curve>& curve)
-    {
-        if (!curve) {
-            LOGE("set curve failed. curve is null.");
-            return;
-        }
-        curve_ = curve;
+  void SetCurve(const RefPtr<Curve> &curve) {
+    if (!curve) {
+      LOGE("set curve failed. curve is null.");
+      return;
     }
+    curve_ = curve;
+  }
 
-    void SetIteration(int32_t iteration)
-    {
-        if (iteration < 0 && iteration != ANIMATION_REPEAT_INFINITE) {
-            return;
-        }
-        iteration_ = iteration;
+  void SetIteration(int32_t iteration) {
+    if (iteration < 0 && iteration != ANIMATION_REPEAT_INFINITE) {
+      return;
     }
+    iteration_ = iteration;
+  }
 
-    int32_t GetIteration() const
-    {
-        return iteration_;
-    }
+  int32_t GetIteration() const { return iteration_; }
 
-    void SetTempo(float tempo)
-    {
-        if (tempo < 0.0f) {
-            return;
-        }
-        tempo_ = tempo;
+  void SetTempo(float tempo) {
+    if (tempo < 0.0f) {
+      return;
     }
+    tempo_ = tempo;
+  }
 
-    float GetTempo() const
-    {
-        return tempo_;
-    }
+  float GetTempo() const { return tempo_; }
 
-    void SetAnimationDirection(AnimationDirection direction)
-    {
-        direction_ = direction;
-    }
+  void SetAnimationDirection(AnimationDirection direction) {
+    direction_ = direction;
+  }
 
-    AnimationDirection GetAnimationDirection() const
-    {
-        return direction_;
-    }
+  AnimationDirection GetAnimationDirection() const { return direction_; }
 
-    const RefPtr<Curve>& GetCurve() const
-    {
-        return curve_;
-    }
+  const RefPtr<Curve> &GetCurve() const { return curve_; }
 
-    void SetFillMode(const FillMode& fillMode)
-    {
-        fillMode_ = fillMode;
-    }
+  void SetFillMode(const FillMode &fillMode) { fillMode_ = fillMode; }
 
-    FillMode GetFillMode() const
-    {
-        return fillMode_;
-    }
+  FillMode GetFillMode() const { return fillMode_; }
 
-    void SetOnFinishEvent(const std::function<void()>& onFinishEvent)
-    {
-        onFinishEvent_ = onFinishEvent;
-    }
+  void SetOnFinishEvent(const std::function<void()> &onFinishEvent) {
+    onFinishEvent_ = onFinishEvent;
+  }
 
-    const std::function<void()>& GetOnFinishEvent() const
-    {
-        return onFinishEvent_;
-    }
+  const std::function<void()> &GetOnFinishEvent() const {
+    return onFinishEvent_;
+  }
 
-    bool IsValid() const
-    {
-        return (GetDuration() > 0 || GetAllowRunningAsynchronously());
-    }
+  bool IsValid() const {
+    return (GetDuration() > 0 || GetAllowRunningAsynchronously());
+  }
 
-    void SetAllowRunningAsynchronously(bool runAsync)
-    {
-        allowRunningAsynchronously_ = runAsync;
-    }
+  void SetAllowRunningAsynchronously(bool runAsync) {
+    allowRunningAsynchronously_ = runAsync;
+  }
 
-    bool GetAllowRunningAsynchronously() const
-    {
-        return allowRunningAsynchronously_;
-    }
+  bool GetAllowRunningAsynchronously() const {
+    return allowRunningAsynchronously_;
+  }
 
-    void SetFinishCallbackType(FinishCallbackType finishCallbackType)
-    {
-        finishCallbackType_ = finishCallbackType;
-    }
+  void SetFinishCallbackType(FinishCallbackType finishCallbackType) {
+    finishCallbackType_ = finishCallbackType;
+  }
 
-    FinishCallbackType GetFinishCallbackType() const
-    {
-        return finishCallbackType_;
-    }
+  FinishCallbackType GetFinishCallbackType() const {
+    return finishCallbackType_;
+  }
 
-    void SetFrameRateRange(const RefPtr<FrameRateRange>& rateRange)
-    {
-        rateRange_ = rateRange;
-    }
+  void SetFrameRateRange(const RefPtr<FrameRateRange> &rateRange) {
+    rateRange_ = rateRange;
+  }
 
-    const RefPtr<FrameRateRange>& GetFrameRateRange() const
-    {
-        return rateRange_;
-    }
+  const RefPtr<FrameRateRange> &GetFrameRateRange() const { return rateRange_; }
 
-    std::string ToString() const
-    {
-        std::string result = std::string("duration:").append(std::to_string(duration_))
-            .append(", curve:").append(curve_ ? curve_->ToString() : "");
-        if (iteration_ != 1) {
-            result.append(", iteration:").append(std::to_string(iteration_));
-        }
-        if (delay_) {
-            result.append(", delay:").append(std::to_string(delay_));
-        }
-        if (!NearEqual(tempo_, 1.0f)) {
-            result.append(", tempo:").append(std::to_string(tempo_));
-        }
-        return result;
+  std::string ToString() const {
+    std::string result = std::string("duration:")
+                             .append(std::to_string(duration_))
+                             .append(", curve:")
+                             .append(curve_ ? curve_->ToString() : "");
+    if (iteration_ != 1) {
+      result.append(", iteration:").append(std::to_string(iteration_));
     }
+    if (delay_) {
+      result.append(", delay:").append(std::to_string(delay_));
+    }
+    if (!NearEqual(tempo_, 1.0f)) {
+      result.append(", tempo:").append(std::to_string(tempo_));
+    }
+    return result;
+  }
 
 private:
-    int32_t duration_ = 0;
-    int32_t delay_ = 0;
-    int32_t iteration_ = 1;
-    float tempo_ = 1.0f;
-    FillMode fillMode_ = FillMode::FORWARDS;
-    bool allowRunningAsynchronously_ = false;
-    RefPtr<Curve> curve_;
-    std::function<void()> onFinishEvent_;
-    AnimationDirection direction_ = AnimationDirection::NORMAL;
-    FinishCallbackType finishCallbackType_ = FinishCallbackType::REMOVED;
-    RefPtr<FrameRateRange> rateRange_;
+  int32_t duration_ = 0;
+  int32_t delay_ = 0;
+  int32_t iteration_ = 1;
+  float tempo_ = 1.0f;
+  FillMode fillMode_ = FillMode::FORWARDS;
+  bool allowRunningAsynchronously_ = false;
+  RefPtr<Curve> curve_;
+  std::function<void()> onFinishEvent_;
+  AnimationDirection direction_ = AnimationDirection::NORMAL;
+  FinishCallbackType finishCallbackType_ = FinishCallbackType::REMOVED;
+  RefPtr<FrameRateRange> rateRange_;
 };
 
 } // namespace OHOS::Ace

@@ -25,15 +25,16 @@
 namespace OHOS::nmd {
 class DnsQualityEventHandler : public AppExecFwk::EventHandler {
 public:
-    static constexpr int32_t MSG_DNS_MONITOR_LOOP = 1;
-    static constexpr int32_t MSG_DNS_QUERY_FAIL = 2;
-    static constexpr int32_t MSG_DNS_REPORT_LOOP = 3;
-    static constexpr int32_t MSG_DNS_NEW_REPORT = 4;
+  static constexpr int32_t MSG_DNS_MONITOR_LOOP = 1;
+  static constexpr int32_t MSG_DNS_QUERY_FAIL = 2;
+  static constexpr int32_t MSG_DNS_REPORT_LOOP = 3;
+  static constexpr int32_t MSG_DNS_NEW_REPORT = 4;
 
-    DnsQualityEventHandler(const std::shared_ptr<AppExecFwk::EventRunner> &runner);
-    virtual ~DnsQualityEventHandler() override;
+  DnsQualityEventHandler(
+      const std::shared_ptr<AppExecFwk::EventRunner> &runner);
+  virtual ~DnsQualityEventHandler() override;
 
-    void ProcessEvent(const AppExecFwk::InnerEvent::Pointer &event) override;
+  void ProcessEvent(const AppExecFwk::InnerEvent::Pointer &event) override;
 };
 } // namespace OHOS::nmd
 #endif // DNS_QUALITY_EVENT_HANDLER_H

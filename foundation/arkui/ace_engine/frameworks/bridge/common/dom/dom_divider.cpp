@@ -22,71 +22,70 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMDivider::DOMDivider(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
-{
-    dividerChild_ = AceType::MakeRefPtr<DividerComponent>();
+DOMDivider::DOMDivider(NodeId nodeId, const std::string &nodeName)
+    : DOMNode(nodeId, nodeName) {
+  dividerChild_ = AceType::MakeRefPtr<DividerComponent>();
 }
 
-void DOMDivider::InitializeStyle()
-{
-    auto theme = GetTheme<DividerTheme>();
-    if (theme) {
-        dividerChild_->SetDividerColor(theme->GetColor());
-    }
+void DOMDivider::InitializeStyle() {
+  auto theme = GetTheme<DividerTheme>();
+  if (theme) {
+    dividerChild_->SetDividerColor(theme->GetColor());
+  }
 }
 
-bool DOMDivider::SetSpecializedStyle(const std::pair<std::string, std::string>& style)
-{
-    static const LinearMapNode<void (*)(const std::string&, DOMDivider&)> driverStyleOperators[] = {
-        { DOM_COLOR, [](const std::string& val,
-                     DOMDivider& divider) { divider.dividerChild_->SetDividerColor(divider.ParseColor(val)); } },
-        { DOM_DIVIDER_LINE_CAP,
-            [](const std::string& val, DOMDivider& divider) {
-                if (val == "butt") {
-                    divider.dividerChild_->SetLineCap(LineCap::BUTT);
-                } else if (val == "round") {
-                    divider.dividerChild_->SetLineCap(LineCap::ROUND);
-                } else if (val == "square") {
-                    divider.dividerChild_->SetLineCap(LineCap::SQUARE);
-                } else {
-                    LOGW("not support value: %{public}s", val.c_str());
-                }
-            } },
-        { DOM_DIVIDER_STROKE_WIDTH,
-            [](const std::string& val, DOMDivider& divider) {
-                divider.dividerChild_->SetStrokeWidth(divider.ParseDimension(val));
-            } },
-    };
-    auto operatorIter =
-        BinarySearchFindIndex(driverStyleOperators, ArraySize(driverStyleOperators), style.first.c_str());
-    if (operatorIter != -1) {
-        driverStyleOperators[operatorIter].value(style.second, *this);
-        return true;
-    }
-    return false;
+bool DOMDivider::SetSpecializedStyle(
+    const std::pair<std::string, std::string> &style) {
+  static const LinearMapNode<void (*)(const std::string &, DOMDivider &)>
+      driverStyleOperators[] = {
+          {DOM_COLOR,
+           [](const std::string &val, DOMDivider &divider) {
+             divider.dividerChild_->SetDividerColor(divider.ParseColor(val));
+           }},
+          {DOM_DIVIDER_LINE_CAP,
+           [](const std::string &val, DOMDivider &divider) {
+             if (val == "butt") {
+               divider.dividerChild_->SetLineCap(LineCap::BUTT);
+             } else if (val == "round") {
+               divider.dividerChild_->SetLineCap(LineCap::ROUND);
+             } else if (val == "square") {
+               divider.dividerChild_->SetLineCap(LineCap::SQUARE);
+             } else {
+               LOGW("not support value: %{public}s", val.c_str());
+             }
+           }},
+          {DOM_DIVIDER_STROKE_WIDTH,
+           [](const std::string &val, DOMDivider &divider) {
+             divider.dividerChild_->SetStrokeWidth(divider.ParseDimension(val));
+           }},
+      };
+  auto operatorIter = BinarySearchFindIndex(driverStyleOperators,
+                                            ArraySize(driverStyleOperators),
+                                            style.first.c_str());
+  if (operatorIter != -1) {
+    driverStyleOperators[operatorIter].value(style.second, *this);
+    return true;
+  }
+  return false;
 }
 
-void DOMDivider::PrepareSpecializedComponent()
-{
-    if (dividerChild_->IsVertical()) {
-        boxComponent_->SetFlex(BoxFlex::FLEX_Y);
-    } else {
-        boxComponent_->SetFlex(BoxFlex::FLEX_X);
-    }
+void DOMDivider::PrepareSpecializedComponent() {
+  if (dividerChild_->IsVertical()) {
+    boxComponent_->SetFlex(BoxFlex::FLEX_Y);
+  } else {
+    boxComponent_->SetFlex(BoxFlex::FLEX_X);
+  }
 }
 
-bool DOMDivider::SetSpecializedAttr(const std::pair<std::string, std::string>& attr)
-{
-    if (attr.first == DOM_DIVIDER_VERTICAL) {
-        dividerChild_->SetVertical(StringToBool(attr.second));
-        return true;
-    }
-    return false;
+bool DOMDivider::SetSpecializedAttr(
+    const std::pair<std::string, std::string> &attr) {
+  if (attr.first == DOM_DIVIDER_VERTICAL) {
+    dividerChild_->SetVertical(StringToBool(attr.second));
+    return true;
+  }
+  return false;
 }
 
-void DOMDivider::ResetInitializedStyle()
-{
-    InitializeStyle();
-}
+void DOMDivider::ResetInitializedStyle() { InitializeStyle(); }
 
 } // namespace OHOS::Ace::Framework

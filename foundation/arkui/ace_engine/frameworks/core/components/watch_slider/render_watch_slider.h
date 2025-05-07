@@ -27,58 +27,59 @@
 namespace OHOS::Ace {
 
 class RenderWatchSlider : public RenderNode, public RotationNode {
-    DECLARE_ACE_TYPE(RenderWatchSlider, RenderNode, RotationNode);
+  DECLARE_ACE_TYPE(RenderWatchSlider, RenderNode, RotationNode);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
-    void PerformLayout() override;
+  void PerformLayout() override;
 
-    void Initialize();
+  void Initialize();
 
-    bool OnRotation(const RotationEvent& event) override;
+  bool OnRotation(const RotationEvent &event) override;
 
-    void UpdatePosition(const Offset& offset);
+  void UpdatePosition(const Offset &offset);
 
 protected:
-    Color backgroundColor_;
-    Color selectColor_;
-    std::string maxIconUrl_;
-    std::string minIconUrl_;
-    Rect topIconRect_;
-    Rect bottomIconRect_;
-    double value_ = 0.0;
-    double max_ = 100.0;
-    double min_ = 0.0;
-    double step_ = 1.0;
-    bool disable_ = false;
-    bool isContinuous_ = false;
+  Color backgroundColor_;
+  Color selectColor_;
+  std::string maxIconUrl_;
+  std::string minIconUrl_;
+  Rect topIconRect_;
+  Rect bottomIconRect_;
+  double value_ = 0.0;
+  double max_ = 100.0;
+  double min_ = 0.0;
+  double step_ = 1.0;
+  bool disable_ = false;
+  bool isContinuous_ = false;
 
-    RefPtr<RenderNode> topIcon_;
-    RefPtr<RenderNode> bottomIcon_;
-    Offset topIconPosition_;
-    Offset bottomIconPosition_;
+  RefPtr<RenderNode> topIcon_;
+  RefPtr<RenderNode> bottomIcon_;
+  Offset topIconPosition_;
+  Offset bottomIconPosition_;
 
-    double accumulatedValue_ = 0.0;
+  double accumulatedValue_ = 0.0;
 
 private:
-    void HandleDragUpdate(double delta);
-    void HandleDragEnd(double delta);
-    void OnTouchTestHit(
-        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
-    void HandleClick(const Offset& clickPosition);
+  void HandleDragUpdate(double delta);
+  void HandleDragEnd(double delta);
+  void OnTouchTestHit(const Offset &coordinateOffset,
+                      const TouchRestrict &touchRestrict,
+                      TouchTestResult &result) override;
+  void HandleClick(const Offset &clickPosition);
 
-    void OnPaintFinish() override;
-    void UpdateAccessibilityAttr();
-    void InitAccessibilityEventListener();
+  void OnPaintFinish() override;
+  void UpdateAccessibilityAttr();
+  void InitAccessibilityEventListener();
 
-    std::function<void(const std::string&)> onMoveEnd_;
-    std::function<void(const std::string&)> onMoving_;
+  std::function<void(const std::string &)> onMoveEnd_;
+  std::function<void(const std::string &)> onMoving_;
 
-    RefPtr<DragRecognizer> dragDetector_;
-    RefPtr<ClickRecognizer> clickDetector_;
+  RefPtr<DragRecognizer> dragDetector_;
+  RefPtr<ClickRecognizer> clickDetector_;
 };
 
 } // namespace OHOS::Ace

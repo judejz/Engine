@@ -30,20 +30,16 @@ namespace OHOS {
 namespace Ace {
 class UIServiceMgrClientTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
-void UIServiceMgrClientTest::SetUpTestCase(void)
-{}
-void UIServiceMgrClientTest::TearDownTestCase(void)
-{}
-void UIServiceMgrClientTest::SetUp()
-{}
-void UIServiceMgrClientTest::TearDown()
-{}
+void UIServiceMgrClientTest::SetUpTestCase(void) {}
+void UIServiceMgrClientTest::TearDownTestCase(void) {}
+void UIServiceMgrClientTest::SetUp() {}
+void UIServiceMgrClientTest::TearDown() {}
 
 /**
  * @tc.name: UIServiceMgrClient_RegisterCallBack_0100
@@ -51,23 +47,29 @@ void UIServiceMgrClientTest::TearDown()
  * @tc.type: FUNC
  * @tc.require: issueI5IZU9
  */
-HWTEST_F(UIServiceMgrClientTest, UIServiceMgrClient_RegisterCallBack_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIServiceMgrClientTest_UIServiceMgrClient_RegisterCallBack_0100 start";
+HWTEST_F(UIServiceMgrClientTest, UIServiceMgrClient_RegisterCallBack_0100,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIServiceMgrClientTest_UIServiceMgrClient_"
+                      "RegisterCallBack_0100 start";
 
-    sptr<MockUIServiceCallBack> callBack(new (std::nothrow) MockUIServiceCallBack());
-    sptr<UIServiceProxy> uiServiceProxy(new (std::nothrow) UIServiceProxy(callBack));
+  sptr<MockUIServiceCallBack> callBack(new (std::nothrow)
+                                           MockUIServiceCallBack());
+  sptr<UIServiceProxy> uiServiceProxy(new (std::nothrow)
+                                          UIServiceProxy(callBack));
 
-    MockUIServiceMgrClient::GetInstance();
+  MockUIServiceMgrClient::GetInstance();
 
-    EXPECT_CALL(*((MockUIMgrService *)(UIServiceMgrClient::GetInstance()->remoteObject_).GetRefPtr()),
-        RegisterCallBackCall(testing::_, testing::_))
-        .Times(1);
-    AAFwk::Want want;
-    MockUIServiceMgrClient::GetInstance()->RegisterCallBack(want, uiServiceProxy);
+  EXPECT_CALL(
+      *((MockUIMgrService *)(UIServiceMgrClient::GetInstance()->remoteObject_)
+            .GetRefPtr()),
+      RegisterCallBackCall(testing::_, testing::_))
+      .Times(1);
+  AAFwk::Want want;
+  MockUIServiceMgrClient::GetInstance()->RegisterCallBack(want, uiServiceProxy);
 
-    testing::Mock::AllowLeak(UIServiceMgrClient::GetInstance()->remoteObject_);
-    GTEST_LOG_(INFO) << "UIServiceMgrClientTest_UIServiceMgrClient_RegisterCallBack_0100 end";
+  testing::Mock::AllowLeak(UIServiceMgrClient::GetInstance()->remoteObject_);
+  GTEST_LOG_(INFO)
+      << "UIServiceMgrClientTest_UIServiceMgrClient_RegisterCallBack_0100 end";
 }
 
 /**
@@ -76,18 +78,22 @@ HWTEST_F(UIServiceMgrClientTest, UIServiceMgrClient_RegisterCallBack_0100, TestS
  * @tc.type: FUNC
  * @tc.require: issueI5IZU9
  */
-HWTEST_F(UIServiceMgrClientTest, UIServiceMgrClient_UnregisterCallBack_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIServiceMgrClientTest_UIServiceMgrClient_UnregisterCallBack_0100 start";
-    MockUIServiceMgrClient::GetInstance();
-    EXPECT_CALL(*((MockUIMgrService *)(UIServiceMgrClient::GetInstance()->remoteObject_).GetRefPtr()),
-        UnregisterCallBackCall(testing::_))
-        .Times(1);
-    AAFwk::Want want;
-    MockUIServiceMgrClient::GetInstance()->UnregisterCallBack(want);
+HWTEST_F(UIServiceMgrClientTest, UIServiceMgrClient_UnregisterCallBack_0100,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO) << "UIServiceMgrClientTest_UIServiceMgrClient_"
+                      "UnregisterCallBack_0100 start";
+  MockUIServiceMgrClient::GetInstance();
+  EXPECT_CALL(
+      *((MockUIMgrService *)(UIServiceMgrClient::GetInstance()->remoteObject_)
+            .GetRefPtr()),
+      UnregisterCallBackCall(testing::_))
+      .Times(1);
+  AAFwk::Want want;
+  MockUIServiceMgrClient::GetInstance()->UnregisterCallBack(want);
 
-    testing::Mock::AllowLeak(UIServiceMgrClient::GetInstance()->remoteObject_);
-    GTEST_LOG_(INFO) << "UIServiceMgrClientTest_UIServiceMgrClient_UnregisterCallBack_0100 end";
+  testing::Mock::AllowLeak(UIServiceMgrClient::GetInstance()->remoteObject_);
+  GTEST_LOG_(INFO) << "UIServiceMgrClientTest_UIServiceMgrClient_"
+                      "UnregisterCallBack_0100 end";
 }
 
 /**
@@ -96,24 +102,28 @@ HWTEST_F(UIServiceMgrClientTest, UIServiceMgrClient_UnregisterCallBack_0100, Tes
  * @tc.type: FUNC
  * @tc.require: issueI5IZU9
  */
-HWTEST_F(UIServiceMgrClientTest, UIServiceMgrClient_Push_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIServiceMgrClientTest_UIServiceMgrClient_Push_0100 start";
+HWTEST_F(UIServiceMgrClientTest, UIServiceMgrClient_Push_0100,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "UIServiceMgrClientTest_UIServiceMgrClient_Push_0100 start";
 
-    MockUIServiceMgrClient::GetInstance()->Connect();
+  MockUIServiceMgrClient::GetInstance()->Connect();
 
-    EXPECT_CALL(*((MockUIMgrService *)(UIServiceMgrClient::GetInstance()->remoteObject_).GetRefPtr()),
-        PushCall(testing::_, testing::_, testing::_, testing::_, testing::_))
-        .Times(1);
+  EXPECT_CALL(
+      *((MockUIMgrService *)(UIServiceMgrClient::GetInstance()->remoteObject_)
+            .GetRefPtr()),
+      PushCall(testing::_, testing::_, testing::_, testing::_, testing::_))
+      .Times(1);
 
-    AAFwk::Want want;
-    const std::string name = "name";
-    const std::string jsonPath = "jsonPath";
-    const std::string data = "data";
-    const std::string extraData = "extraData";
-    MockUIServiceMgrClient::GetInstance()->Push(want, name, jsonPath, data, extraData);
-    testing::Mock::AllowLeak(UIServiceMgrClient::GetInstance()->remoteObject_);
-    GTEST_LOG_(INFO) << "UIServiceMgrClientTest_UIServiceMgrClient_Push_0100 end";
+  AAFwk::Want want;
+  const std::string name = "name";
+  const std::string jsonPath = "jsonPath";
+  const std::string data = "data";
+  const std::string extraData = "extraData";
+  MockUIServiceMgrClient::GetInstance()->Push(want, name, jsonPath, data,
+                                              extraData);
+  testing::Mock::AllowLeak(UIServiceMgrClient::GetInstance()->remoteObject_);
+  GTEST_LOG_(INFO) << "UIServiceMgrClientTest_UIServiceMgrClient_Push_0100 end";
 }
 
 /**
@@ -122,22 +132,26 @@ HWTEST_F(UIServiceMgrClientTest, UIServiceMgrClient_Push_0100, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5IZU9
  */
-HWTEST_F(UIServiceMgrClientTest, UIServiceMgrClient_Request_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIServiceMgrClientTest_UIServiceMgrClient_Request_0100 start";
+HWTEST_F(UIServiceMgrClientTest, UIServiceMgrClient_Request_0100,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "UIServiceMgrClientTest_UIServiceMgrClient_Request_0100 start";
 
-    MockUIServiceMgrClient::GetInstance()->Connect();
+  MockUIServiceMgrClient::GetInstance()->Connect();
 
-    EXPECT_CALL(*((MockUIMgrService *)(UIServiceMgrClient::GetInstance()->remoteObject_).GetRefPtr()),
-        RequestCall(testing::_, testing::_, testing::_))
-        .Times(1);
+  EXPECT_CALL(
+      *((MockUIMgrService *)(UIServiceMgrClient::GetInstance()->remoteObject_)
+            .GetRefPtr()),
+      RequestCall(testing::_, testing::_, testing::_))
+      .Times(1);
 
-    AAFwk::Want want;
-    const std::string name = "name";
-    const std::string data = "data";
-    MockUIServiceMgrClient::GetInstance()->Request(want, name, data);
-    testing::Mock::AllowLeak(UIServiceMgrClient::GetInstance()->remoteObject_);
-    GTEST_LOG_(INFO) << "UIServiceMgrClientTest_UIServiceMgrClient_Request_0100 end";
+  AAFwk::Want want;
+  const std::string name = "name";
+  const std::string data = "data";
+  MockUIServiceMgrClient::GetInstance()->Request(want, name, data);
+  testing::Mock::AllowLeak(UIServiceMgrClient::GetInstance()->remoteObject_);
+  GTEST_LOG_(INFO)
+      << "UIServiceMgrClientTest_UIServiceMgrClient_Request_0100 end";
 }
 
 /**
@@ -146,23 +160,28 @@ HWTEST_F(UIServiceMgrClientTest, UIServiceMgrClient_Request_0100, TestSize.Level
  * @tc.type: FUNC
  * @tc.require: issueI5IZU9
  */
-HWTEST_F(UIServiceMgrClientTest, UIServiceMgrClient_ReturnRequest_0100, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "UIServiceMgrClientTest_UIServiceMgrClient_ReturnRequest_0100 start";
+HWTEST_F(UIServiceMgrClientTest, UIServiceMgrClient_ReturnRequest_0100,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "UIServiceMgrClientTest_UIServiceMgrClient_ReturnRequest_0100 start";
 
-    MockUIServiceMgrClient::GetInstance()->Connect();
+  MockUIServiceMgrClient::GetInstance()->Connect();
 
-    EXPECT_CALL(*((MockUIMgrService *)(UIServiceMgrClient::GetInstance()->remoteObject_).GetRefPtr()),
-        ReturnRequestCall(testing::_, testing::_, testing::_, testing::_))
-        .Times(1);
+  EXPECT_CALL(
+      *((MockUIMgrService *)(UIServiceMgrClient::GetInstance()->remoteObject_)
+            .GetRefPtr()),
+      ReturnRequestCall(testing::_, testing::_, testing::_, testing::_))
+      .Times(1);
 
-    AAFwk::Want want;
-    const std::string source = "source";
-    const std::string data = "data";
-    const std::string extraData = "extraData";
-    MockUIServiceMgrClient::GetInstance()->ReturnRequest(want, source, data, extraData);
-    testing::Mock::AllowLeak(UIServiceMgrClient::GetInstance()->remoteObject_);
-    GTEST_LOG_(INFO) << "UIServiceMgrClientTest_UIServiceMgrClient_ReturnRequest_0100 end";
+  AAFwk::Want want;
+  const std::string source = "source";
+  const std::string data = "data";
+  const std::string extraData = "extraData";
+  MockUIServiceMgrClient::GetInstance()->ReturnRequest(want, source, data,
+                                                       extraData);
+  testing::Mock::AllowLeak(UIServiceMgrClient::GetInstance()->remoteObject_);
+  GTEST_LOG_(INFO)
+      << "UIServiceMgrClientTest_UIServiceMgrClient_ReturnRequest_0100 end";
 }
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS

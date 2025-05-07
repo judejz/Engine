@@ -24,36 +24,37 @@
 
 namespace OHOS::Ace::Framework {
 struct BorderRadius {
-    CalcDimension radiusTopLeft;
-    CalcDimension radiusTopRight;
-    CalcDimension radiusBottomLeft;
-    CalcDimension radiusBottomRight;
+  CalcDimension radiusTopLeft;
+  CalcDimension radiusTopRight;
+  CalcDimension radiusBottomLeft;
+  CalcDimension radiusBottomRight;
 };
 
 class JSSlidingPanel : public JSContainerBase {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void Pop();
-    static void SetHasDragBar(const JSCallbackInfo& info);
-    static void SetShowCloseIcon(const JSCallbackInfo& info);
-    static void SetShow(const JSCallbackInfo& info);
-    static void SetPanelMode(const JSCallbackInfo& info);
-    static void SetPanelType(const JSCallbackInfo& info);
-    static void SetCustomHeight(const JSCallbackInfo& info);
-    static void SetMiniHeight(const JSCallbackInfo& info);
-    static void SetHalfHeight(const JSCallbackInfo& info);
-    static void SetFullHeight(const JSCallbackInfo& info);
-    static void SetOnSizeChange(const JSCallbackInfo& info);
-    static void JsBackgroundColor(const JSCallbackInfo& info);
-    static void JsPanelBorder(const JSCallbackInfo& info);
-    static void JsPanelBorderColor(const JSCallbackInfo& info);
-    static void JsPanelBorderStyle(int32_t style);
-    static void JsPanelBorderWidth(const JSCallbackInfo& info);
-    static void ParsePanelRadius(const JSRef<JSVal>& args, BorderRadius& borderRadius);
-    static void SetBackgroundMask(const JSCallbackInfo& info);
-    static void SetOnHeightChange(const JSCallbackInfo& args);
-    static void JsPanelBorderRadius(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void Pop();
+  static void SetHasDragBar(const JSCallbackInfo &info);
+  static void SetShowCloseIcon(const JSCallbackInfo &info);
+  static void SetShow(const JSCallbackInfo &info);
+  static void SetPanelMode(const JSCallbackInfo &info);
+  static void SetPanelType(const JSCallbackInfo &info);
+  static void SetCustomHeight(const JSCallbackInfo &info);
+  static void SetMiniHeight(const JSCallbackInfo &info);
+  static void SetHalfHeight(const JSCallbackInfo &info);
+  static void SetFullHeight(const JSCallbackInfo &info);
+  static void SetOnSizeChange(const JSCallbackInfo &info);
+  static void JsBackgroundColor(const JSCallbackInfo &info);
+  static void JsPanelBorder(const JSCallbackInfo &info);
+  static void JsPanelBorderColor(const JSCallbackInfo &info);
+  static void JsPanelBorderStyle(int32_t style);
+  static void JsPanelBorderWidth(const JSCallbackInfo &info);
+  static void ParsePanelRadius(const JSRef<JSVal> &args,
+                               BorderRadius &borderRadius);
+  static void SetBackgroundMask(const JSCallbackInfo &info);
+  static void SetOnHeightChange(const JSCallbackInfo &args);
+  static void JsPanelBorderRadius(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

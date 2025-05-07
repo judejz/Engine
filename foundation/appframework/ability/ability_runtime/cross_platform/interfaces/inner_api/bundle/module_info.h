@@ -22,8 +22,8 @@ namespace OHOS {
 namespace AppExecFwk {
 // stores module information about an application
 struct ModuleInfo {
-    std::string moduleName; // the "name" in module part in config.json
-    std::string moduleSourceDir;
+  std::string moduleName; // the "name" in module part in config.json
+  std::string moduleSourceDir;
 };
 } // namespace AppExecFwk
 } // namespace OHOS

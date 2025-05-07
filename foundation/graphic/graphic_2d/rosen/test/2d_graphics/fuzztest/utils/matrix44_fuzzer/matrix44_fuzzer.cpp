@@ -30,61 +30,58 @@ constexpr size_t MATH_ONE = 1;
 } // namespace
 
 namespace Drawing {
-void Martix44FuzzTest000(const uint8_t* data, size_t size)
-{
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void Martix44FuzzTest000(const uint8_t *data, size_t size) {
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    scalar dx = GetObject<scalar>();
-    scalar dy = GetObject<scalar>();
-    scalar dz = GetObject<scalar>();
-    scalar w = GetObject<scalar>();
+  scalar dx = GetObject<scalar>();
+  scalar dy = GetObject<scalar>();
+  scalar dz = GetObject<scalar>();
+  scalar w = GetObject<scalar>();
 
-    Matrix44 matrix;
-    matrix.Translate(dx, dy, dz);
-    matrix.PreTranslate(dx, dy);
-    matrix.PreTranslate(dx, dy, dz);
-    matrix.PostTranslate(dx, dy);
-    matrix.PostTranslate(dx, dy, dz);
-    matrix.Scale(dx, dy, dz);
-    matrix.PreScale(dx, dy);
-    matrix.PreScale(dx, dy, dz);
-    matrix.SetCol(MATH_ONE, dx, dy, dz, w);
+  Matrix44 matrix;
+  matrix.Translate(dx, dy, dz);
+  matrix.PreTranslate(dx, dy);
+  matrix.PreTranslate(dx, dy, dz);
+  matrix.PostTranslate(dx, dy);
+  matrix.PostTranslate(dx, dy, dz);
+  matrix.Scale(dx, dy, dz);
+  matrix.PreScale(dx, dy);
+  matrix.PreScale(dx, dy, dz);
+  matrix.SetCol(MATH_ONE, dx, dy, dz, w);
 }
 
-void Martix44FuzzTest001(const uint8_t* data, size_t size)
-{
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void Martix44FuzzTest001(const uint8_t *data, size_t size) {
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    scalar w = GetObject<scalar>();
+  scalar w = GetObject<scalar>();
 
-    Matrix44::Buffer buffer;
-    for (size_t i = 0; i < Matrix44::MATRIX44_SIZE; i++) {
-        buffer[i] = w;
-    }
-    Matrix44 matrix;
-    Matrix44 matrix1;
+  Matrix44::Buffer buffer;
+  for (size_t i = 0; i < Matrix44::MATRIX44_SIZE; i++) {
+    buffer[i] = w;
+  }
+  Matrix44 matrix;
+  Matrix44 matrix1;
 
-    matrix.SetMatrix44ColMajor(buffer);
-    matrix.SetMatrix44RowMajor(buffer);
-    matrix.GetImpl<SkiaMatrix>();
-    Matrix44 matrix2 = matrix * matrix1;
-    Matrix mat = static_cast<Matrix>(matrix1);
+  matrix.SetMatrix44ColMajor(buffer);
+  matrix.SetMatrix44RowMajor(buffer);
+  matrix.GetImpl<SkiaMatrix>();
+  Matrix44 matrix2 = matrix * matrix1;
+  Matrix mat = static_cast<Matrix>(matrix1);
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::Martix44FuzzTest000(data, size);
-    OHOS::Rosen::Drawing::Martix44FuzzTest001(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::Martix44FuzzTest000(data, size);
+  OHOS::Rosen::Drawing::Martix44FuzzTest001(data, size);
+  return 0;
 }

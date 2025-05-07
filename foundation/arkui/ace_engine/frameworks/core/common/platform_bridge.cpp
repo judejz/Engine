@@ -27,49 +27,50 @@ const char FUNCTION_NAME[] = "callAbility";
 
 using namespace Framework;
 
-void PlatformBridge::SendMessage(const std::vector<CodecData>& args, const PlatformCallbackHandler& handler)
-{
-    int32_t callbackId = callbackIds_++;
-    auto result = callBackHandlers_.try_emplace(callbackId, handler);
-    if (!result.second) {
-        LOGE("module callback function has been existed!");
-        return;
-    }
+void PlatformBridge::SendMessage(const std::vector<CodecData> &args,
+                                 const PlatformCallbackHandler &handler) {
+  int32_t callbackId = callbackIds_++;
+  auto result = callBackHandlers_.try_emplace(callbackId, handler);
+  if (!result.second) {
+    LOGE("module callback function has been existed!");
+    return;
+  }
 
-    FunctionCall functionCall(FUNCTION_NAME, args);
-    StandardFunctionCodec codec;
-    std::vector<uint8_t> dataBuf;
-    codec.EncodeFunctionCall(functionCall, dataBuf);
+  FunctionCall functionCall(FUNCTION_NAME, args);
+  StandardFunctionCodec codec;
+  std::vector<uint8_t> dataBuf;
+  codec.EncodeFunctionCall(functionCall, dataBuf);
 
-    auto dispatcher = dispatcher_.Upgrade();
-    CHECK_NULL_VOID(dispatcher);
-    dispatcher->Dispatch(INTERNAL_MODULE_GROUP, std::move(dataBuf), callbackId, true);
+  auto dispatcher = dispatcher_.Upgrade();
+  CHECK_NULL_VOID(dispatcher);
+  dispatcher->Dispatch(INTERNAL_MODULE_GROUP, std::move(dataBuf), callbackId,
+                       true);
 }
 
-void PlatformBridge::HandleCallback(int32_t callbackId, std::vector<uint8_t>&& messageData)
-{
-    std::string resultString;
-    CodecData codecResult;
-    StandardFunctionCodec codec;
-    if (codec.DecodePlatformMessage(messageData, codecResult)) {
-        resultString = codecResult.GetStringValue();
-        if (resultString.empty()) {
-            LOGE("reply message is empty!");
-            return;
-        }
-    } else {
-        LOGE("decode platform reply message failed!");
-        return;
+void PlatformBridge::HandleCallback(int32_t callbackId,
+                                    std::vector<uint8_t> &&messageData) {
+  std::string resultString;
+  CodecData codecResult;
+  StandardFunctionCodec codec;
+  if (codec.DecodePlatformMessage(messageData, codecResult)) {
+    resultString = codecResult.GetStringValue();
+    if (resultString.empty()) {
+      LOGE("reply message is empty!");
+      return;
     }
+  } else {
+    LOGE("decode platform reply message failed!");
+    return;
+  }
 
-    auto itFunc = callBackHandlers_.find(callbackId);
-    if (itFunc != callBackHandlers_.end()) {
-        auto handler = itFunc->second;
-        if (handler) {
-            handler(resultString);
-        }
-        callBackHandlers_.erase(itFunc);
+  auto itFunc = callBackHandlers_.find(callbackId);
+  if (itFunc != callBackHandlers_.end()) {
+    auto handler = itFunc->second;
+    if (handler) {
+      handler(resultString);
     }
+    callBackHandlers_.erase(itFunc);
+  }
 }
 
 } // namespace OHOS::Ace

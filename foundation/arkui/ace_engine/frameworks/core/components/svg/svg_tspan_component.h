@@ -21,16 +21,17 @@
 namespace OHOS::Ace {
 
 class SvgTspanComponent : public SvgTextComponent {
-    DECLARE_ACE_TYPE(SvgTspanComponent, SvgTextComponent);
+  DECLARE_ACE_TYPE(SvgTspanComponent, SvgTextComponent);
 
 public:
-    SvgTspanComponent() = default;
-    explicit SvgTspanComponent(const std::list<RefPtr<Component>>& children) : SvgTextComponent(children) {}
-    ~SvgTspanComponent() override = default;
+  SvgTspanComponent() = default;
+  explicit SvgTspanComponent(const std::list<RefPtr<Component>> &children)
+      : SvgTextComponent(children) {}
+  ~SvgTspanComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 };
 
 } // namespace OHOS::Ace

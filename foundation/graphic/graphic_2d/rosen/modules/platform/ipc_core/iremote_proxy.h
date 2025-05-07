@@ -17,27 +17,27 @@
 #define OHOS_IPC_IREMOTE_PROXY_H
 
 #include "iremote_broker.h"
-#include "peer_holder.h"
 #include "iremote_object.h"
+#include "peer_holder.h"
 
 namespace OHOS {
-template <typename INTERFACE> class IRemoteProxy : public PeerHolder, public INTERFACE {
+template <typename INTERFACE>
+class IRemoteProxy : public PeerHolder, public INTERFACE {
 public:
-    explicit IRemoteProxy(const sptr<IRemoteObject> &object);
-    ~IRemoteProxy() override = default;
+  explicit IRemoteProxy(const sptr<IRemoteObject> &object);
+  ~IRemoteProxy() override = default;
 
 protected:
-    sptr<IRemoteObject> AsObject() override;
+  sptr<IRemoteObject> AsObject() override;
 };
 
 template <typename INTERFACE>
-IRemoteProxy<INTERFACE>::IRemoteProxy(const sptr<IRemoteObject> &object) : PeerHolder(object)
-{
-}
+IRemoteProxy<INTERFACE>::IRemoteProxy(const sptr<IRemoteObject> &object)
+    : PeerHolder(object) {}
 
-template <typename INTERFACE> sptr<IRemoteObject> IRemoteProxy<INTERFACE>::AsObject()
-{
-    return Remote();
+template <typename INTERFACE>
+sptr<IRemoteObject> IRemoteProxy<INTERFACE>::AsObject() {
+  return Remote();
 }
 } // namespace OHOS
 #endif // OHOS_IPC_IREMOTE_PROXY_H

@@ -23,140 +23,108 @@ namespace Rosen {
 namespace Drawing {
 
 enum class EncodedImageFormat {
-    JPEG,
-    PNG,
-    WEBP,
-    UNKNOWN,
+  JPEG,
+  PNG,
+  WEBP,
+  UNKNOWN,
 };
 
 class ImageInfo {
 public:
-    ImageInfo() = default;
-    ImageInfo(int width, int height, ColorType colorType, AlphaType alphaType,
-	          std::shared_ptr<ColorSpace> colorSpace = nullptr)
-        : width_(width), height_(height), colorType_(colorType), alphaType_(alphaType), colorSpace_(colorSpace) {}
-    ~ImageInfo() = default;
-    
-    static ImageInfo MakeN32Premul(int32_t width, int32_t height)
-    {
-        return ImageInfo(width, height, COLORTYPE_N32, ALPHATYPE_PREMUL, nullptr);
-    }
-    /**
-     * @brief Gets the width value of ImageInfo.
-     */
-    int GetWidth() const
-    {
-        return width_;
-    }
+  ImageInfo() = default;
+  ImageInfo(int width, int height, ColorType colorType, AlphaType alphaType,
+            std::shared_ptr<ColorSpace> colorSpace = nullptr)
+      : width_(width), height_(height), colorType_(colorType),
+        alphaType_(alphaType), colorSpace_(colorSpace) {}
+  ~ImageInfo() = default;
 
-    /**
-     * @brief Gets the height value of ImageInfo.
-     */
-    int GetHeight() const
-    {
-        return height_;
-    }
+  static ImageInfo MakeN32Premul(int32_t width, int32_t height) {
+    return ImageInfo(width, height, COLORTYPE_N32, ALPHATYPE_PREMUL, nullptr);
+  }
+  /**
+   * @brief Gets the width value of ImageInfo.
+   */
+  int GetWidth() const { return width_; }
 
-    /**
-     * @brief Gets the color type value of ImageInfo.
-     */
-    ColorType GetColorType() const
-    {
-        return colorType_;
-    }
+  /**
+   * @brief Gets the height value of ImageInfo.
+   */
+  int GetHeight() const { return height_; }
 
-    /**
-     * @brief Gets the alpha type value of ImageInfo.
-     */
-    AlphaType GetAlphaType() const
-    {
-        return alphaType_;
-    }
+  /**
+   * @brief Gets the color type value of ImageInfo.
+   */
+  ColorType GetColorType() const { return colorType_; }
 
-    /**
-     * @brief Gets the color space value of ImageInfo.
-     */
-    std::shared_ptr<ColorSpace> GetColorSpace() const
-    {
-        return colorSpace_;
-    }
+  /**
+   * @brief Gets the alpha type value of ImageInfo.
+   */
+  AlphaType GetAlphaType() const { return alphaType_; }
 
-    /**
-     * @brief Returns number of bytes per pixel.
-     */
-    int32_t GetBytesPerPixel() const
-    {
-        // returns the number of bytes per pixel: 1byte, 2bytes, 4bytes
-        switch (colorType_) {
-            case COLORTYPE_ALPHA_8:
-                return 1;
-            case COLORTYPE_RGB_565:
-            case COLORTYPE_ARGB_4444:
-                return 2;
-            case COLORTYPE_RGBA_8888:
-            case COLORTYPE_BGRA_8888:
-            case COLORTYPE_RGB_888X:
-            case COLORTYPE_N32:
-                return 4;
-            default:
-                return 0;
-        }
-    }
+  /**
+   * @brief Gets the color space value of ImageInfo.
+   */
+  std::shared_ptr<ColorSpace> GetColorSpace() const { return colorSpace_; }
 
-    /**
-     * @brief Sets the width value of ImageInfo.
-     */
-    void SetWidth(int width)
-    {
-        width_ = width;
+  /**
+   * @brief Returns number of bytes per pixel.
+   */
+  int32_t GetBytesPerPixel() const {
+    // returns the number of bytes per pixel: 1byte, 2bytes, 4bytes
+    switch (colorType_) {
+    case COLORTYPE_ALPHA_8:
+      return 1;
+    case COLORTYPE_RGB_565:
+    case COLORTYPE_ARGB_4444:
+      return 2;
+    case COLORTYPE_RGBA_8888:
+    case COLORTYPE_BGRA_8888:
+    case COLORTYPE_RGB_888X:
+    case COLORTYPE_N32:
+      return 4;
+    default:
+      return 0;
     }
+  }
 
-    /**
-     * @brief Sets the height value of ImageInfo.
-     */
-    void SetHeight(int height)
-    {
-        height_ = height;
-    }
+  /**
+   * @brief Sets the width value of ImageInfo.
+   */
+  void SetWidth(int width) { width_ = width; }
 
-    /**
-     * @brief Sets the color type value of ImageInfo.
-     */
-    void SetColorType(ColorType colorType)
-    {
-        colorType_ = colorType;
-    }
+  /**
+   * @brief Sets the height value of ImageInfo.
+   */
+  void SetHeight(int height) { height_ = height; }
 
-    /**
-     * @brief Sets the alpha type value of ImageInfo.
-     */
-    void SetAlphaType(AlphaType alphaType)
-    {
-        alphaType_ = alphaType;
-    }
+  /**
+   * @brief Sets the color type value of ImageInfo.
+   */
+  void SetColorType(ColorType colorType) { colorType_ = colorType; }
 
-    /**
-     * @brief Sets the color space value of ImageInfo.
-     */
-    void SetColorSpace(std::shared_ptr<ColorSpace> colorSpace)
-    {
-        colorSpace_ = colorSpace;
-    }
+  /**
+   * @brief Sets the alpha type value of ImageInfo.
+   */
+  void SetAlphaType(AlphaType alphaType) { alphaType_ = alphaType; }
 
-    /**
-     * @brief Gets the bounds of ImageInfo.
-     */
-    RectI GetBound() const
-    {
-        return RectI(0, 0, width_, height_);
-    }
+  /**
+   * @brief Sets the color space value of ImageInfo.
+   */
+  void SetColorSpace(std::shared_ptr<ColorSpace> colorSpace) {
+    colorSpace_ = colorSpace;
+  }
+
+  /**
+   * @brief Gets the bounds of ImageInfo.
+   */
+  RectI GetBound() const { return RectI(0, 0, width_, height_); }
 
 private:
-    int width_ = 0;
-    int height_ = 0;
-    ColorType colorType_ = COLORTYPE_UNKNOWN;
-    AlphaType alphaType_ = ALPHATYPE_UNKNOWN;
-    std::shared_ptr<ColorSpace> colorSpace_ = nullptr;
+  int width_ = 0;
+  int height_ = 0;
+  ColorType colorType_ = COLORTYPE_UNKNOWN;
+  AlphaType alphaType_ = ALPHATYPE_UNKNOWN;
+  std::shared_ptr<ColorSpace> colorSpace_ = nullptr;
 };
 } // namespace Drawing
 } // namespace Rosen

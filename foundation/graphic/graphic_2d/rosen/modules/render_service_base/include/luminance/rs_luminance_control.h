@@ -25,71 +25,72 @@ namespace OHOS {
 namespace Rosen {
 
 enum HDR_TYPE : int32_t {
-    PHOTO,
-    VIDEO,
-    MAX = 255,
+  PHOTO,
+  VIDEO,
+  MAX = 255,
 };
 
 class RSB_EXPORT RSLuminanceControl {
 public:
-    RSLuminanceControl(const RSLuminanceControl&) = delete;
-    RSLuminanceControl& operator=(const RSLuminanceControl&) = delete;
-    RSLuminanceControl(RSLuminanceControl&&) = delete;
-    RSLuminanceControl& operator=(RSLuminanceControl&&) = delete;
+  RSLuminanceControl(const RSLuminanceControl &) = delete;
+  RSLuminanceControl &operator=(const RSLuminanceControl &) = delete;
+  RSLuminanceControl(RSLuminanceControl &&) = delete;
+  RSLuminanceControl &operator=(RSLuminanceControl &&) = delete;
 
-    RSB_EXPORT static RSLuminanceControl& Get();
-    RSB_EXPORT void Init();
+  RSB_EXPORT static RSLuminanceControl &Get();
+  RSB_EXPORT void Init();
 
-    RSB_EXPORT bool SetHdrStatus(ScreenId screenId, bool isHdrOn, int32_t type = HDR_TYPE::PHOTO);
-    RSB_EXPORT bool IsHdrOn(ScreenId screenId);
-    RSB_EXPORT bool IsDimmingOn(ScreenId screenId);
-    RSB_EXPORT void DimmingIncrease(ScreenId screenId);
+  RSB_EXPORT bool SetHdrStatus(ScreenId screenId, bool isHdrOn,
+                               int32_t type = HDR_TYPE::PHOTO);
+  RSB_EXPORT bool IsHdrOn(ScreenId screenId);
+  RSB_EXPORT bool IsDimmingOn(ScreenId screenId);
+  RSB_EXPORT void DimmingIncrease(ScreenId screenId);
 
-    RSB_EXPORT void SetSdrLuminance(ScreenId screenId, uint32_t level);
-    RSB_EXPORT uint32_t GetNewHdrLuminance(ScreenId screenId);
-    RSB_EXPORT void SetNowHdrLuminance(ScreenId screenId, uint32_t level);
-    RSB_EXPORT bool IsNeedUpdateLuminance(ScreenId screenId);
+  RSB_EXPORT void SetSdrLuminance(ScreenId screenId, uint32_t level);
+  RSB_EXPORT uint32_t GetNewHdrLuminance(ScreenId screenId);
+  RSB_EXPORT void SetNowHdrLuminance(ScreenId screenId, uint32_t level);
+  RSB_EXPORT bool IsNeedUpdateLuminance(ScreenId screenId);
 
-    RSB_EXPORT float GetHdrTmoNits(ScreenId screenId, int32_t mode);
-    RSB_EXPORT float GetHdrDisplayNits(ScreenId screenId);
-    RSB_EXPORT double GetHdrBrightnessRatio(ScreenId screenId, int32_t mode);
+  RSB_EXPORT float GetHdrTmoNits(ScreenId screenId, int32_t mode);
+  RSB_EXPORT float GetHdrDisplayNits(ScreenId screenId);
+  RSB_EXPORT double GetHdrBrightnessRatio(ScreenId screenId, int32_t mode);
 
 private:
-    RSLuminanceControl() = default;
-    ~RSLuminanceControl();
+  RSLuminanceControl() = default;
+  ~RSLuminanceControl();
 #ifdef ROSEN_OHOS
-    bool LoadLibrary();
-    bool LoadStatusControl();
-    bool LoadLumControl();
-    bool LoadTmoControl();
-    void CloseLibrary();
+  bool LoadLibrary();
+  bool LoadStatusControl();
+  bool LoadLumControl();
+  bool LoadTmoControl();
+  void CloseLibrary();
 
-    bool initStatus_{false};
-    void *extLibHandle_{nullptr};
+  bool initStatus_{false};
+  void *extLibHandle_{nullptr};
 
-    using SetHdrStatusFunc = bool(*)(ScreenId, bool, int32_t);
-    using IsHdrOnFunc = bool(*)(ScreenId);
-    using IsDimmingOnFunc = bool(*)(ScreenId);
-    using DimmingIncreaseFunc = void(*)(ScreenId);
-    using SetSdrLuminanceFunc = void(*)(ScreenId, uint32_t);
-    using GetNewHdrLuminanceFunc = uint32_t(*)(ScreenId);
-    using SetNowHdrLuminanceFunc = void(*)(ScreenId, uint32_t);
-    using IsNeedUpdateLuminanceFunc = bool(*)(ScreenId);
-    using GetHdrTmoNitsFunc = float(*)(ScreenId, int32_t);
-    using GetHdrDisplayNitsFunc = float(*)(ScreenId);
-    using GetNonlinearRatioFunc = double(*)(ScreenId, int32_t);
+  using SetHdrStatusFunc = bool (*)(ScreenId, bool, int32_t);
+  using IsHdrOnFunc = bool (*)(ScreenId);
+  using IsDimmingOnFunc = bool (*)(ScreenId);
+  using DimmingIncreaseFunc = void (*)(ScreenId);
+  using SetSdrLuminanceFunc = void (*)(ScreenId, uint32_t);
+  using GetNewHdrLuminanceFunc = uint32_t (*)(ScreenId);
+  using SetNowHdrLuminanceFunc = void (*)(ScreenId, uint32_t);
+  using IsNeedUpdateLuminanceFunc = bool (*)(ScreenId);
+  using GetHdrTmoNitsFunc = float (*)(ScreenId, int32_t);
+  using GetHdrDisplayNitsFunc = float (*)(ScreenId);
+  using GetNonlinearRatioFunc = double (*)(ScreenId, int32_t);
 
-    SetHdrStatusFunc setHdrStatus_{nullptr};
-    IsHdrOnFunc isHdrOn_{nullptr};
-    IsDimmingOnFunc isDimmingOn_{nullptr};
-    DimmingIncreaseFunc dimmingIncrease_{nullptr};
-    SetSdrLuminanceFunc setSdrLuminance_{nullptr};
-    GetNewHdrLuminanceFunc getNewHdrLuminance_{nullptr};
-    SetNowHdrLuminanceFunc setNowHdrLuminance_{nullptr};
-    IsNeedUpdateLuminanceFunc isNeedUpdateLuminance_{nullptr};
-    GetHdrTmoNitsFunc getHdrTmoNits_{nullptr};
-    GetHdrDisplayNitsFunc getHdrDisplayNits_{nullptr};
-    GetNonlinearRatioFunc getNonlinearRatio_{nullptr};
+  SetHdrStatusFunc setHdrStatus_{nullptr};
+  IsHdrOnFunc isHdrOn_{nullptr};
+  IsDimmingOnFunc isDimmingOn_{nullptr};
+  DimmingIncreaseFunc dimmingIncrease_{nullptr};
+  SetSdrLuminanceFunc setSdrLuminance_{nullptr};
+  GetNewHdrLuminanceFunc getNewHdrLuminance_{nullptr};
+  SetNowHdrLuminanceFunc setNowHdrLuminance_{nullptr};
+  IsNeedUpdateLuminanceFunc isNeedUpdateLuminance_{nullptr};
+  GetHdrTmoNitsFunc getHdrTmoNits_{nullptr};
+  GetHdrDisplayNitsFunc getHdrDisplayNits_{nullptr};
+  GetNonlinearRatioFunc getNonlinearRatio_{nullptr};
 #endif
 };
 

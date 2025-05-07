@@ -22,20 +22,24 @@
 
 namespace OHOS {
 namespace Rosen {
-class RSB_EXPORT RSSpringInterpolator : public RSSpringModel<float>, public RSInterpolator {
+class RSB_EXPORT RSSpringInterpolator : public RSSpringModel<float>,
+                                        public RSInterpolator {
 public:
-    RSSpringInterpolator(float response, float dampingRatio, float initialVelocity);
+  RSSpringInterpolator(float response, float dampingRatio,
+                       float initialVelocity);
 
-    ~RSSpringInterpolator() override {};
+  ~RSSpringInterpolator() override{};
 
-    float InterpolateImpl(float fraction) const override;
-    bool Marshalling(Parcel& parcel) const override;
-    [[nodiscard]] static RSSpringInterpolator* Unmarshalling(Parcel& parcel);
+  float InterpolateImpl(float fraction) const override;
+  bool Marshalling(Parcel &parcel) const override;
+  [[nodiscard]] static RSSpringInterpolator *Unmarshalling(Parcel &parcel);
 
-    InterpolatorType GetType() override { return InterpolatorType::SPRING; }
+  InterpolatorType GetType() override { return InterpolatorType::SPRING; }
+
 private:
-    RSSpringInterpolator(uint64_t id, float response, float dampingRatio, float initialVelocity);
-    float estimatedDuration_ = 0.0f;
+  RSSpringInterpolator(uint64_t id, float response, float dampingRatio,
+                       float initialVelocity);
+  float estimatedDuration_ = 0.0f;
 };
 } // namespace Rosen
 } // namespace OHOS

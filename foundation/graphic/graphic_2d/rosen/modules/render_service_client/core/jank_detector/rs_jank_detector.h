@@ -22,26 +22,28 @@ namespace OHOS {
 namespace Rosen {
 class RSJankDetector final {
 public:
-    RSJankDetector() = default;
-    ~RSJankDetector() {}
+  RSJankDetector() = default;
+  ~RSJankDetector() {}
 
-    uint64_t GetSysTimeNs();
-    void SetRefreshPeriod(uint64_t refreshPeriod);
-    uint64_t GetRefreshPeriod() const;
-    void UpdateUiDrawFrameMsg(uint64_t startTimeStamp, uint64_t endTimeStamp, const std::string& abilityName);
-    void CalculateSkippedFrame(uint64_t renderStartTimeStamp, uint64_t renderEndTimeStamp);
+  uint64_t GetSysTimeNs();
+  void SetRefreshPeriod(uint64_t refreshPeriod);
+  uint64_t GetRefreshPeriod() const;
+  void UpdateUiDrawFrameMsg(uint64_t startTimeStamp, uint64_t endTimeStamp,
+                            const std::string &abilityName);
+  void CalculateSkippedFrame(uint64_t renderStartTimeStamp,
+                             uint64_t renderEndTimeStamp);
 
 private:
-    struct UiDrawFrameMsg {
-        uint64_t startTimeStamp = 0;
-        uint64_t endTimeStamp = 0;
-        std::string abilityName;
-    };
+  struct UiDrawFrameMsg {
+    uint64_t startTimeStamp = 0;
+    uint64_t endTimeStamp = 0;
+    std::string abilityName;
+  };
 
-    const int JANK_SKIPPED_THRESHOLD = 5;
-    const uint64_t NO_DRAW_THRESHOLD = 5000000000; // 5s
-    uint64_t refreshPeriod_ = 16666667;
-    std::vector<UiDrawFrameMsg> uiDrawFrames_;
+  const int JANK_SKIPPED_THRESHOLD = 5;
+  const uint64_t NO_DRAW_THRESHOLD = 5000000000; // 5s
+  uint64_t refreshPeriod_ = 16666667;
+  std::vector<UiDrawFrameMsg> uiDrawFrames_;
 };
 } // namespace Rosen
 } // namespace OHOS

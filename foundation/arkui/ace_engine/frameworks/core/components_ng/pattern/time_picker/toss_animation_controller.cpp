@@ -36,161 +36,165 @@ constexpr int32_t DISMAX = 30;
 constexpr double VMAX = 5.0;
 } // namespace
 
-void TimePickerTossAnimationController::SetStart(double y)
-{
-    auto weak = AceType::WeakClaim(this);
-    auto ref = weak.Upgrade();
-    auto column = AceType::DynamicCast<TimePickerColumnPattern>(ref->column_.Upgrade());
-    CHECK_NULL_VOID(column);
-    auto isTouchBreak = column->GetTouchBreakStatus();
-    if (isTouchBreak == false) {
-        column->SetYOffset(0.0);
-    }
-    if (property_) {
-        StopTossAnimation();
-    }
+void TimePickerTossAnimationController::SetStart(double y) {
+  auto weak = AceType::WeakClaim(this);
+  auto ref = weak.Upgrade();
+  auto column =
+      AceType::DynamicCast<TimePickerColumnPattern>(ref->column_.Upgrade());
+  CHECK_NULL_VOID(column);
+  auto isTouchBreak = column->GetTouchBreakStatus();
+  if (isTouchBreak == false) {
+    column->SetYOffset(0.0);
+  }
+  if (property_) {
+    StopTossAnimation();
+  }
 
-    yStart_ = y;
-    timeStart_ = GetCurrentTime();
+  yStart_ = y;
+  timeStart_ = GetCurrentTime();
 }
 
-void TimePickerTossAnimationController::SetEnd(double y)
-{
-    if (property_) {
-        StopTossAnimation();
-    }
+void TimePickerTossAnimationController::SetEnd(double y) {
+  if (property_) {
+    StopTossAnimation();
+  }
 
-    yEnd_ = y;
-    timeEnd_ = GetCurrentTime();
+  yEnd_ = y;
+  timeEnd_ = GetCurrentTime();
 }
 
-bool TimePickerTossAnimationController::Play()
-{
-    auto weak = AceType::WeakClaim(this);
-    auto ref = weak.Upgrade();
-    auto column = AceType::DynamicCast<TimePickerColumnPattern>(ref->column_.Upgrade());
-    CHECK_NULL_RETURN(column, false);
-    auto timeDiff = timeEnd_ - timeStart_;
-    if (timeDiff < MIN_TIME) {
-        TAG_LOGW(AceLogTag::ACE_DIALOG_TIMEPICKER, "toss time[%{public}lf] too small.", timeDiff);
-        return false;
-    }
-    speed_ = column->GetMainVelocity() / VELOCTY_TRANS;
-    if (std::abs(speed_) < PICKER_SPEED_TH) {
-        return false;
-    }
-    StartSpringMotion();
-    return true;
+bool TimePickerTossAnimationController::Play() {
+  auto weak = AceType::WeakClaim(this);
+  auto ref = weak.Upgrade();
+  auto column =
+      AceType::DynamicCast<TimePickerColumnPattern>(ref->column_.Upgrade());
+  CHECK_NULL_RETURN(column, false);
+  auto timeDiff = timeEnd_ - timeStart_;
+  if (timeDiff < MIN_TIME) {
+    TAG_LOGW(AceLogTag::ACE_DIALOG_TIMEPICKER,
+             "toss time[%{public}lf] too small.", timeDiff);
+    return false;
+  }
+  speed_ = column->GetMainVelocity() / VELOCTY_TRANS;
+  if (std::abs(speed_) < PICKER_SPEED_TH) {
+    return false;
+  }
+  StartSpringMotion();
+  return true;
 }
 
-void TimePickerTossAnimationController::StartSpringMotion()
-{
-    auto weak = AceType::WeakClaim(this);
-    auto ref = weak.Upgrade();
-    auto column = AceType::DynamicCast<TimePickerColumnPattern>(ref->column_.Upgrade());
-    CHECK_NULL_VOID(column);
-    auto columnNode = column->GetHost();
-    CHECK_NULL_VOID(columnNode);
-    auto offset = column->GetOffset();
-    auto speed = column->GetMainVelocity() / VELOCTY_TRANS;
-    auto renderContext = columnNode->GetRenderContext();
-    CHECK_NULL_VOID(renderContext);
-    auto springCurve = UpdatePlayAnimationValue();
-    CHECK_NULL_VOID(springCurve);
-    double midIndex = column->GetShowCount() / 2;
-    auto optionProperties = column->GetMidShiftDistance();
-    auto midShiftDistance =
-        (speed) < 0.0 ? optionProperties[midIndex].prevDistance : optionProperties[midIndex].nextDistance;
-    column->SetYLast(0.0);
-    end_ = midShiftDistance * showCount_ - offset;
-    AnimationOption option = AnimationOption();
-    option.SetCurve(springCurve);
-    CreatePropertyCallback();
-    CHECK_NULL_VOID(property_);
-    renderContext->AttachNodeAnimatableProperty(property_);
-    property_->SetPropertyUnit(PropertyUnit::PIXEL_POSITION);
-    auto finishCallback = [weak, column]() {
-        auto ref = weak.Upgrade();
-        CHECK_NULL_VOID(ref);
-        column->UpdateToss(static_cast<int>(ref->end_));
-        column->TossAnimationStoped();
-        auto isTouchBreak = column->GetTouchBreakStatus();
-        if (isTouchBreak == false) {
-            column->SetTossStatus(false);
-            column->SetYOffset(0.0);
-        }
-    };
-    AnimationUtils::Animate(
-        option,
-        [weak]() {
-            auto ref = weak.Upgrade();
-            CHECK_NULL_VOID(ref);
-            ref->property_->Set(ref->end_);
-        },
-        finishCallback);
-}
-
-void TimePickerTossAnimationController::StopTossAnimation()
-{
-    auto weak = AceType::WeakClaim(this);
+void TimePickerTossAnimationController::StartSpringMotion() {
+  auto weak = AceType::WeakClaim(this);
+  auto ref = weak.Upgrade();
+  auto column =
+      AceType::DynamicCast<TimePickerColumnPattern>(ref->column_.Upgrade());
+  CHECK_NULL_VOID(column);
+  auto columnNode = column->GetHost();
+  CHECK_NULL_VOID(columnNode);
+  auto offset = column->GetOffset();
+  auto speed = column->GetMainVelocity() / VELOCTY_TRANS;
+  auto renderContext = columnNode->GetRenderContext();
+  CHECK_NULL_VOID(renderContext);
+  auto springCurve = UpdatePlayAnimationValue();
+  CHECK_NULL_VOID(springCurve);
+  double midIndex = column->GetShowCount() / 2;
+  auto optionProperties = column->GetMidShiftDistance();
+  auto midShiftDistance = (speed) < 0.0
+                              ? optionProperties[midIndex].prevDistance
+                              : optionProperties[midIndex].nextDistance;
+  column->SetYLast(0.0);
+  end_ = midShiftDistance * showCount_ - offset;
+  AnimationOption option = AnimationOption();
+  option.SetCurve(springCurve);
+  CreatePropertyCallback();
+  CHECK_NULL_VOID(property_);
+  renderContext->AttachNodeAnimatableProperty(property_);
+  property_->SetPropertyUnit(PropertyUnit::PIXEL_POSITION);
+  auto finishCallback = [weak, column]() {
     auto ref = weak.Upgrade();
     CHECK_NULL_VOID(ref);
-    CHECK_NULL_VOID(ref->property_);
-    auto column = AceType::DynamicCast<TimePickerColumnPattern>(ref->column_.Upgrade());
-    CHECK_NULL_VOID(column);
-    column->SetTossStatus(false);
-    AnimationOption option;
-    option.SetCurve(Curves::LINEAR);
-    option.SetDuration(0);
-    option.SetDelay(0);
-    AnimationUtils::Animate(option, [weak]() {
+    column->UpdateToss(static_cast<int>(ref->end_));
+    column->TossAnimationStoped();
+    auto isTouchBreak = column->GetTouchBreakStatus();
+    if (isTouchBreak == false) {
+      column->SetTossStatus(false);
+      column->SetYOffset(0.0);
+    }
+  };
+  AnimationUtils::Animate(
+      option,
+      [weak]() {
         auto ref = weak.Upgrade();
         CHECK_NULL_VOID(ref);
-        ref->property_->Set(0.0);
-    });
-}
-RefPtr<Curve> TimePickerTossAnimationController::UpdatePlayAnimationValue()
-{
-    double mass = PICKER_SPRING_MASS;
-    double stiffness = PICKER_SPRING_STIFFNESS;
-    double damping = PICKER_SPRING_DAMPING;
-    double showCountMax = DISMAX;
-    double velocityMax = VMAX;
-    speed_ = std::abs(speed_) >= std::abs(velocityMax) ? std::abs(velocityMax) : std::abs(speed_);
-    showCount_ = static_cast<int>(DISMIN + (showCountMax - DISMIN) * (std::abs(speed_) - VMIN) / (velocityMax - VMIN));
-    return AceType::MakeRefPtr<InterpolatingSpring>(speed_, mass, stiffness, damping);
+        ref->property_->Set(ref->end_);
+      },
+      finishCallback);
 }
 
-double TimePickerTossAnimationController::GetCurrentTime() const
-{
-    struct timeval tv = { 0 };
-    int result = gettimeofday(&tv, nullptr);
-    if (result != 0) {
-        return 0.0;
-    }
-
-    double sec = static_cast<double>(tv.tv_sec);
-    double msec = static_cast<double>(tv.tv_usec / 1000.0); // usec / 1000 is msec
-    return (sec * 1000 + msec);                             // sec * 1000 is msec
-}
-
-void TimePickerTossAnimationController::CreatePropertyCallback()
-{
-    if (property_) {
-        return;
-    }
-    auto weak = AceType::WeakClaim(this);
+void TimePickerTossAnimationController::StopTossAnimation() {
+  auto weak = AceType::WeakClaim(this);
+  auto ref = weak.Upgrade();
+  CHECK_NULL_VOID(ref);
+  CHECK_NULL_VOID(ref->property_);
+  auto column =
+      AceType::DynamicCast<TimePickerColumnPattern>(ref->column_.Upgrade());
+  CHECK_NULL_VOID(column);
+  column->SetTossStatus(false);
+  AnimationOption option;
+  option.SetCurve(Curves::LINEAR);
+  option.SetDuration(0);
+  option.SetDelay(0);
+  AnimationUtils::Animate(option, [weak]() {
     auto ref = weak.Upgrade();
-    auto column = AceType::DynamicCast<TimePickerColumnPattern>(ref->column_.Upgrade());
-    CHECK_NULL_VOID(column);
-    auto propertyCallback = [weak, column](float position) {
-        auto isTouchBreak = column->GetTouchBreakStatus();
-        if ((isTouchBreak) || (static_cast<int32_t>(position) == DISMIN)) {
-            return;
-        }
-        column->UpdateToss(static_cast<int>(position));
-        column->SetTossStatus(true);
-    };
-    property_ = AceType::MakeRefPtr<NodeAnimatablePropertyFloat>(0.0, std::move(propertyCallback));
+    CHECK_NULL_VOID(ref);
+    ref->property_->Set(0.0);
+  });
+}
+RefPtr<Curve> TimePickerTossAnimationController::UpdatePlayAnimationValue() {
+  double mass = PICKER_SPRING_MASS;
+  double stiffness = PICKER_SPRING_STIFFNESS;
+  double damping = PICKER_SPRING_DAMPING;
+  double showCountMax = DISMAX;
+  double velocityMax = VMAX;
+  speed_ = std::abs(speed_) >= std::abs(velocityMax) ? std::abs(velocityMax)
+                                                     : std::abs(speed_);
+  showCount_ = static_cast<int>(DISMIN + (showCountMax - DISMIN) *
+                                             (std::abs(speed_) - VMIN) /
+                                             (velocityMax - VMIN));
+  return AceType::MakeRefPtr<InterpolatingSpring>(speed_, mass, stiffness,
+                                                  damping);
+}
+
+double TimePickerTossAnimationController::GetCurrentTime() const {
+  struct timeval tv = {0};
+  int result = gettimeofday(&tv, nullptr);
+  if (result != 0) {
+    return 0.0;
+  }
+
+  double sec = static_cast<double>(tv.tv_sec);
+  double msec = static_cast<double>(tv.tv_usec / 1000.0); // usec / 1000 is msec
+  return (sec * 1000 + msec);                             // sec * 1000 is msec
+}
+
+void TimePickerTossAnimationController::CreatePropertyCallback() {
+  if (property_) {
+    return;
+  }
+  auto weak = AceType::WeakClaim(this);
+  auto ref = weak.Upgrade();
+  auto column =
+      AceType::DynamicCast<TimePickerColumnPattern>(ref->column_.Upgrade());
+  CHECK_NULL_VOID(column);
+  auto propertyCallback = [weak, column](float position) {
+    auto isTouchBreak = column->GetTouchBreakStatus();
+    if ((isTouchBreak) || (static_cast<int32_t>(position) == DISMIN)) {
+      return;
+    }
+    column->UpdateToss(static_cast<int>(position));
+    column->SetTossStatus(true);
+  };
+  property_ = AceType::MakeRefPtr<NodeAnimatablePropertyFloat>(
+      0.0, std::move(propertyCallback));
 }
 } // namespace OHOS::Ace::NG

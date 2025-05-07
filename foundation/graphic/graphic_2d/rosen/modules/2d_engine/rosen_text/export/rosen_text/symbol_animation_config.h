@@ -16,40 +16,40 @@
 #ifndef ROSEN_TEXT_SYMBOL_ANIMATION_CONFIG_H
 #define ROSEN_TEXT_SYMBOL_ANIMATION_CONFIG_H
 
+#include "common/rs_vector4.h"
 #include "draw/path.h"
 #include "text/hm_symbol.h"
-#include "common/rs_vector4.h"
-
 
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
 
 struct NodeLayerInfo {
-    Drawing::Path path;
-    Drawing::DrawingSColor color;
+  Drawing::Path path;
+  Drawing::DrawingSColor color;
 };
 
 struct SymbolNode {
-    std::vector<NodeLayerInfo> pathsInfo;
-    Vector4f nodeBoundary;
-    Drawing::DrawingHMSymbolData symbolData;
-    int animationIndex = 0;
-    bool isMask = false;
+  std::vector<NodeLayerInfo> pathsInfo;
+  Vector4f nodeBoundary;
+  Drawing::DrawingHMSymbolData symbolData;
+  int animationIndex = 0;
+  bool isMask = false;
 };
 struct SymbolAnimationConfig {
-    std::vector<SymbolNode> symbolNodes;
-    uint32_t numNodes = 0;
-    Drawing::DrawingEffectStrategy effectStrategy = Drawing::DrawingEffectStrategy::NONE;
-    uint64_t symbolSpanId = 0;
-    uint16_t animationMode = 0;
-    int repeatCount = 1;
-    bool animationStart = false;
-    Drawing::DrawingCommonSubType commonSubType = Drawing::DrawingCommonSubType::DOWN;
+  std::vector<SymbolNode> symbolNodes;
+  uint32_t numNodes = 0;
+  Drawing::DrawingEffectStrategy effectStrategy =
+      Drawing::DrawingEffectStrategy::NONE;
+  uint64_t symbolSpanId = 0;
+  uint16_t animationMode = 0;
+  int repeatCount = 1;
+  bool animationStart = false;
+  Drawing::DrawingCommonSubType commonSubType =
+      Drawing::DrawingCommonSubType::DOWN;
 };
-}
-}
-}
-
+} // namespace TextEngine
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

@@ -16,9 +16,10 @@
 #ifndef RS_BACKGROUND_THREAD_H
 #define RS_BACKGROUND_THREAD_H
 
-#include "event_handler.h"
 #include "common/rs_macros.h"
-#if defined(RS_ENABLE_UNI_RENDER) && (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
+#include "event_handler.h"
+#if defined(RS_ENABLE_UNI_RENDER) &&                                           \
+    (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
 #include "image/gpu_context.h"
 #endif
 
@@ -27,33 +28,35 @@ class RenderContext;
 
 class RSB_EXPORT RSBackgroundThread final {
 public:
-    static RSBackgroundThread& Instance();
-    void PostTask(const std::function<void()>& task);
-    void PostSyncTask(const std::function<void()>& task);
-#if defined(RS_ENABLE_UNI_RENDER) && (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
-    void InitRenderContext(RenderContext* context);
-    void CleanGrResource();
-    std::shared_ptr<Drawing::GPUContext> GetShareGPUContext() const;
+  static RSBackgroundThread &Instance();
+  void PostTask(const std::function<void()> &task);
+  void PostSyncTask(const std::function<void()> &task);
+#if defined(RS_ENABLE_UNI_RENDER) &&                                           \
+    (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
+  void InitRenderContext(RenderContext *context);
+  void CleanGrResource();
+  std::shared_ptr<Drawing::GPUContext> GetShareGPUContext() const;
 #endif
 private:
-    RSBackgroundThread();
-    ~RSBackgroundThread() = default;
-    RSBackgroundThread(const RSBackgroundThread&);
-    RSBackgroundThread(const RSBackgroundThread&&);
-    RSBackgroundThread& operator=(const RSBackgroundThread&);
-    RSBackgroundThread& operator=(const RSBackgroundThread&&);
+  RSBackgroundThread();
+  ~RSBackgroundThread() = default;
+  RSBackgroundThread(const RSBackgroundThread &);
+  RSBackgroundThread(const RSBackgroundThread &&);
+  RSBackgroundThread &operator=(const RSBackgroundThread &);
+  RSBackgroundThread &operator=(const RSBackgroundThread &&);
 
-    std::shared_ptr<AppExecFwk::EventRunner> runner_ = nullptr;
-    std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
-#if defined(RS_ENABLE_UNI_RENDER) && (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
+  std::shared_ptr<AppExecFwk::EventRunner> runner_ = nullptr;
+  std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
+#if defined(RS_ENABLE_UNI_RENDER) &&                                           \
+    (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
 #ifdef RS_ENABLE_GL
-    void CreateShareEglContext();
-    EGLContext eglShareContext_ = static_cast<EGLContext>(0);
+  void CreateShareEglContext();
+  EGLContext eglShareContext_ = static_cast<EGLContext>(0);
 #endif
-    RenderContext* renderContext_ = nullptr;
-    std::shared_ptr<Drawing::GPUContext> CreateShareGPUContext();
-    std::shared_ptr<Drawing::GPUContext> gpuContext_ = nullptr;
+  RenderContext *renderContext_ = nullptr;
+  std::shared_ptr<Drawing::GPUContext> CreateShareGPUContext();
+  std::shared_ptr<Drawing::GPUContext> gpuContext_ = nullptr;
 #endif
 };
-}
+} // namespace OHOS::Rosen
 #endif // RS_BACKGROUND_THREAD_H

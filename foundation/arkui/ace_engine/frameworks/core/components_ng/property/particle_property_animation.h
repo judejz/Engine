@@ -19,82 +19,52 @@
 
 #include "core/animation/curve.h"
 namespace OHOS::Ace::NG {
-template<typename T>
-struct ParticlePropertyAnimation {
+template <typename T> struct ParticlePropertyAnimation {
 public:
-    T GetFrom() const
-    {
-        return from_;
-    }
+  T GetFrom() const { return from_; }
 
-    void SetFrom(T& from)
-    {
-        from_ = from;
-    }
+  void SetFrom(T &from) { from_ = from; }
 
-    T GetTo() const
-    {
-        return to_;
-    }
+  T GetTo() const { return to_; }
 
-    void SetTo(T& to)
-    {
-        to_ = to;
-    }
+  void SetTo(T &to) { to_ = to; }
 
-    int32_t GetStartMills() const
-    {
-        return startMills_;
-    }
+  int32_t GetStartMills() const { return startMills_; }
 
-    void SetStartMills(int32_t startMills)
-    {
-        startMills_ = startMills;
-    }
+  void SetStartMills(int32_t startMills) { startMills_ = startMills; }
 
-    int32_t GetEndMills() const
-    {
-        return endMills_;
-    }
+  int32_t GetEndMills() const { return endMills_; }
 
-    void SetEndMills(int32_t endMills)
-    {
-        endMills_ = endMills;
-    }
+  void SetEndMills(int32_t endMills) { endMills_ = endMills; }
 
-    RefPtr<Curve> GetCurve() const
-    {
-        return curve_;
-    }
+  RefPtr<Curve> GetCurve() const { return curve_; }
 
-    void SetCurve(RefPtr<Curve> curve)
-    {
-        curve_ = curve;
-    }
+  void SetCurve(RefPtr<Curve> curve) { curve_ = curve; }
 
-    bool operator==(const ParticlePropertyAnimation<T>& other) const
-    {
-        bool isCurveEqual = (curve_ && curve_->IsEqual(other.GetCurve())) || (!curve_ && !other.GetCurve());
-        return NearEqual(from_, other.GetFrom()) && NearEqual(to_, other.GetTo()) &&
-               (startMills_ == other.GetStartMills()) && (endMills_ == other.GetEndMills()) &&
-               isCurveEqual;
-    }
+  bool operator==(const ParticlePropertyAnimation<T> &other) const {
+    bool isCurveEqual = (curve_ && curve_->IsEqual(other.GetCurve())) ||
+                        (!curve_ && !other.GetCurve());
+    return NearEqual(from_, other.GetFrom()) && NearEqual(to_, other.GetTo()) &&
+           (startMills_ == other.GetStartMills()) &&
+           (endMills_ == other.GetEndMills()) && isCurveEqual;
+  }
 
-    std::string ToString() const
-    {
-        std::string str;
-        str.append("startMills: [").append(std::to_string(startMills_)).append("]");
-        str.append("endMills: [").append(std::to_string(endMills_)).append("]");
-        str.append("curve: [").append(curve_ ? curve_->ToString() : "NA").append("]");
-        return str;
-    }
+  std::string ToString() const {
+    std::string str;
+    str.append("startMills: [").append(std::to_string(startMills_)).append("]");
+    str.append("endMills: [").append(std::to_string(endMills_)).append("]");
+    str.append("curve: [")
+        .append(curve_ ? curve_->ToString() : "NA")
+        .append("]");
+    return str;
+  }
 
 private:
-    T from_;
-    T to_;
-    int32_t startMills_ = 0;
-    int32_t endMills_ = 0;
-    RefPtr<Curve> curve_;
+  T from_;
+  T to_;
+  int32_t startMills_ = 0;
+  int32_t endMills_ = 0;
+  RefPtr<Curve> curve_;
 };
 } // namespace OHOS::Ace::NG
 #endif

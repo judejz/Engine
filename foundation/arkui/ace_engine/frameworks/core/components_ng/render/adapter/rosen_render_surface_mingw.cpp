@@ -22,60 +22,36 @@
 #include "core/components_ng/render/adapter/rosen_render_context.h"
 
 namespace OHOS::Ace::NG {
-RosenRenderSurface::~RosenRenderSurface()
-{
-}
+RosenRenderSurface::~RosenRenderSurface() {}
 
-void RosenRenderSurface::InitSurface()
-{
-}
+void RosenRenderSurface::InitSurface() {}
 
-void RosenRenderSurface::UpdateSurfaceConfig()
-{
-}
+void RosenRenderSurface::UpdateSurfaceConfig() {}
 
-void* RosenRenderSurface::GetNativeWindow()
-{
-    return nullptr;
-}
+void *RosenRenderSurface::GetNativeWindow() { return nullptr; }
 
-void RosenRenderSurface::SetRenderContext(const RefPtr<RenderContext>& renderContext)
-{
-}
+void RosenRenderSurface::SetRenderContext(
+    const RefPtr<RenderContext> &renderContext) {}
 
-void RosenRenderSurface::ConfigSurface(uint32_t surfaceWidth, uint32_t surfaceHeight)
-{
-}
+void RosenRenderSurface::ConfigSurface(uint32_t surfaceWidth,
+                                       uint32_t surfaceHeight) {}
 
-bool RosenRenderSurface::IsSurfaceValid() const
-{
-    return false;
-}
+bool RosenRenderSurface::IsSurfaceValid() const { return false; }
 
-void RosenRenderSurface::CreateNativeWindow()
-{
-}
+void RosenRenderSurface::CreateNativeWindow() {}
 
-void RosenRenderSurface::AdjustNativeWindowSize(uint32_t width, uint32_t height)
-{
-}
+void RosenRenderSurface::AdjustNativeWindowSize(uint32_t width,
+                                                uint32_t height) {}
 
-std::string RosenRenderSurface::GetUniqueId() const
-{
-    return "";
-}
+std::string RosenRenderSurface::GetUniqueId() const { return ""; }
 
-void RosenRenderSurface::SetExtSurfaceBounds(int32_t left, int32_t top, int32_t width, int32_t height)
-{
-}
+void RosenRenderSurface::SetExtSurfaceBounds(int32_t left, int32_t top,
+                                             int32_t width, int32_t height) {}
 
-void RosenRenderSurface::SetExtSurfaceCallback(const RefPtr<ExtSurfaceCallbackInterface>& extSurfaceCallback)
-{
-}
+void RosenRenderSurface::SetExtSurfaceCallback(
+    const RefPtr<ExtSurfaceCallbackInterface> &extSurfaceCallback) {}
 
-void RosenRenderSurface::SetTransformHint(uint32_t rotation)
-{
-}
+void RosenRenderSurface::SetTransformHint(uint32_t rotation) {}
 
 void RosenRenderSurface::SetSurfaceDefaultSize(int32_t width, int32_t height) {}
 
@@ -85,13 +61,14 @@ void DrawBuffer() {}
 
 void ConsumeXComponentBuffer() {}
 
-void RosenRenderSurface::DrawBufferForXComponent(
-    RSCanvas& canvas, float width, float height, float offsetX, float offsetY)
-{}
+void RosenRenderSurface::DrawBufferForXComponent(RSCanvas &canvas, float width,
+                                                 float height, float offsetX,
+                                                 float offsetY) {}
 
 void RosenRenderSurface::ReleaseSurfaceBuffers() {}
 
-void RosenRenderSurface::UpdateSurfaceSizeInUserData(uint32_t width, uint32_t height) {}
+void RosenRenderSurface::UpdateSurfaceSizeInUserData(uint32_t width,
+                                                     uint32_t height) {}
 
 void RosenRenderSurface::DumpInfo() {}
 
@@ -103,10 +80,7 @@ void RosenRenderSurface::Connect() const {}
 
 void RosenRenderSurface::Disconnect() const {}
 
-uint64_t RosenRenderSurface::GetUniqueIdNum() const
-{
-    return 0;
-}
+uint64_t RosenRenderSurface::GetUniqueIdNum() const { return 0; }
 
 void RosenRenderSurface::RegisterBufferCallback() {}
 

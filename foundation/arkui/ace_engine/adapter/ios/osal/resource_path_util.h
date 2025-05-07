@@ -19,8 +19,8 @@
 namespace OHOS::Ace {
 class ResourcePathUtil {
 public:
-    static std::string GetBundlePath();
-    static std::string GetSandboxPath();
+  static std::string GetBundlePath();
+  static std::string GetSandboxPath();
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_ADAPTER_IOS_OSAL_RESOURCE_PATH_UTIL_H

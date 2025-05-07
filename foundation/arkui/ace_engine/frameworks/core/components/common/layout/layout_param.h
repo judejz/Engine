@@ -22,131 +22,99 @@ namespace OHOS::Ace {
 
 class LayoutParam {
 public:
-    LayoutParam() = default;
-    ~LayoutParam() = default;
+  LayoutParam() = default;
+  ~LayoutParam() = default;
 
-    LayoutParam(Size max, Size min)
-    {
-        SetMaxSize(max);
-        SetMinSize(min);
-    }
+  LayoutParam(Size max, Size min) {
+    SetMaxSize(max);
+    SetMinSize(min);
+  }
 
-    const Size& GetMaxSize() const
-    {
-        return maxSize_;
-    }
+  const Size &GetMaxSize() const { return maxSize_; }
 
-    void SetMaxSize(const Size& size)
-    {
-        maxSize_ = size;
-    }
+  void SetMaxSize(const Size &size) { maxSize_ = size; }
 
-    const Size& GetMinSize() const
-    {
-        return minSize_;
-    }
+  const Size &GetMinSize() const { return minSize_; }
 
-    void SetMinSize(const Size& size)
-    {
-        minSize_ = size;
-    }
+  void SetMinSize(const Size &size) { minSize_ = size; }
 
-    void SetFixedSize(const Size& size)
-    {
-        minSize_ = size;
-        maxSize_ = size;
-    }
+  void SetFixedSize(const Size &size) {
+    minSize_ = size;
+    maxSize_ = size;
+  }
 
-    void SetHasUsedConstraints(bool flag)
-    {
-        hasUsedConstraints_ = flag;
-    }
+  void SetHasUsedConstraints(bool flag) { hasUsedConstraints_ = flag; }
 
-    bool HasUsedConstraints() const
-    {
-        return hasUsedConstraints_;
-    }
+  bool HasUsedConstraints() const { return hasUsedConstraints_; }
 
-    bool IsValid() const
-    {
-        return maxSize_.IsValid();
-    }
+  bool IsValid() const { return maxSize_.IsValid(); }
 
-    bool IsTight() const
-    {
-        return (minSize_.Width() >= maxSize_.Width()) && (minSize_.Height() >= maxSize_.Height());
-    }
+  bool IsTight() const {
+    return (minSize_.Width() >= maxSize_.Width()) &&
+           (minSize_.Height() >= maxSize_.Height());
+  }
 
-    bool IsWidthValid() const
-    {
-        return (maxSize_.Width() >= minSize_.Width()) && (maxSize_.Width() > 0.0);
-    }
+  bool IsWidthValid() const {
+    return (maxSize_.Width() >= minSize_.Width()) && (maxSize_.Width() > 0.0);
+  }
 
-    bool IsHeightValid() const
-    {
-        return (maxSize_.Height() >= minSize_.Height()) && (maxSize_.Height() > 0.0);
-    }
+  bool IsHeightValid() const {
+    return (maxSize_.Height() >= minSize_.Height()) &&
+           (maxSize_.Height() > 0.0);
+  }
 
-    Size Constrain(Size size) const
-    {
-        Size constrainSize;
-        if (size.Width() < 0) {
-            constrainSize.SetWidth(size.Width());
-        } else {
-            constrainSize.SetWidth(std::clamp(size.Width(), minSize_.Width(), maxSize_.Width()));
-        }
-        if (size.Height() < 0) {
-            constrainSize.SetHeight(size.Height());
-        } else {
-            constrainSize.SetHeight(std::clamp(size.Height(), minSize_.Height(), maxSize_.Height()));
-        }
-        return constrainSize;
+  Size Constrain(Size size) const {
+    Size constrainSize;
+    if (size.Width() < 0) {
+      constrainSize.SetWidth(size.Width());
+    } else {
+      constrainSize.SetWidth(
+          std::clamp(size.Width(), minSize_.Width(), maxSize_.Width()));
     }
+    if (size.Height() < 0) {
+      constrainSize.SetHeight(size.Height());
+    } else {
+      constrainSize.SetHeight(
+          std::clamp(size.Height(), minSize_.Height(), maxSize_.Height()));
+    }
+    return constrainSize;
+  }
 
-    LayoutParam Enforce(const LayoutParam& layoutParam) const
-    {
-        Size min = layoutParam.Constrain(minSize_);
-        Size max = layoutParam.Constrain(maxSize_);
-        return LayoutParam(max, min);
-    }
+  LayoutParam Enforce(const LayoutParam &layoutParam) const {
+    Size min = layoutParam.Constrain(minSize_);
+    Size max = layoutParam.Constrain(maxSize_);
+    return LayoutParam(max, min);
+  }
 
-    bool operator==(const LayoutParam& layoutParam) const
-    {
-        return (minSize_ == layoutParam.minSize_) && (maxSize_ == layoutParam.maxSize_);
-    }
+  bool operator==(const LayoutParam &layoutParam) const {
+    return (minSize_ == layoutParam.minSize_) &&
+           (maxSize_ == layoutParam.maxSize_);
+  }
 
-    bool operator!=(const LayoutParam& layoutParam) const
-    {
-        return !operator==(layoutParam);
-    }
+  bool operator!=(const LayoutParam &layoutParam) const {
+    return !operator==(layoutParam);
+  }
 
-    std::string ToString() const
-    {
-        return std::string(minSize_.ToString())
-            .append(" - ")
-            .append(maxSize_.ToString());
-    }
+  std::string ToString() const {
+    return std::string(minSize_.ToString())
+        .append(" - ")
+        .append(maxSize_.ToString());
+  }
 
-    void SetMinWidth(double value)
-    {
-        minSize_.SetWidth(value);
-    }
+  void SetMinWidth(double value) { minSize_.SetWidth(value); }
 
-    void SetMaxWidth(double value)
-    {
-        maxSize_.SetWidth(value);
-    }
+  void SetMaxWidth(double value) { maxSize_.SetWidth(value); }
 
 private:
-    Size minSize_ { 0.0f, 0.0f };
-    Size maxSize_ { Size::INFINITE_SIZE, Size::INFINITE_SIZE };
-    bool hasUsedConstraints_ = false;
+  Size minSize_{0.0f, 0.0f};
+  Size maxSize_{Size::INFINITE_SIZE, Size::INFINITE_SIZE};
+  bool hasUsedConstraints_ = false;
 };
 
 enum class MeasureType {
-    PARENT,       // return the max layout params from parent
-    CONTENT,      // return the current component size
-    DEFAULT       // user hasn't set the component size
+  PARENT,  // return the max layout params from parent
+  CONTENT, // return the current component size
+  DEFAULT  // user hasn't set the component size
 };
 
 } // namespace OHOS::Ace

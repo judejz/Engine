@@ -20,99 +20,79 @@ namespace Rosen {
 namespace SPText {
 static const float MINLOSE = 1E-6;
 
-bool HMSymbolTxt::operator ==(HMSymbolTxt const &symbol) const
-{
-    if (colorList_.size() != symbol.colorList_.size()) {
-        return false;
+bool HMSymbolTxt::operator==(HMSymbolTxt const &symbol) const {
+  if (colorList_.size() != symbol.colorList_.size()) {
+    return false;
+  }
+  if (renderMode_ != symbol.renderMode_ ||
+      effectStrategy_ != symbol.effectStrategy_) {
+    return false;
+  }
+  for (size_t i = 0; i < colorList_.size(); i++) {
+    if (abs(colorList_[i].a - symbol.colorList_[i].a) > MINLOSE ||
+        colorList_[i].r != symbol.colorList_[i].r ||
+        colorList_[i].g != symbol.colorList_[i].g ||
+        colorList_[i].b != symbol.colorList_[i].b) {
+      return false;
     }
-    if (renderMode_ != symbol.renderMode_ || effectStrategy_ != symbol.effectStrategy_) {
-        return false;
-    }
-    for (size_t i = 0; i < colorList_.size(); i++) {
-        if (abs(colorList_[i].a - symbol.colorList_[i].a) > MINLOSE ||
-            colorList_[i].r != symbol.colorList_[i].r ||
-            colorList_[i].g != symbol.colorList_[i].g ||
-            colorList_[i].b != symbol.colorList_[i].b) {
-            return false;
-        }
-    }
-    return true;
+  }
+  return true;
 }
 
-void HMSymbolTxt::SetRenderColor(const std::vector<RSSColor>& colorList)
-{
-    colorList_ = colorList;
+void HMSymbolTxt::SetRenderColor(const std::vector<RSSColor> &colorList) {
+  colorList_ = colorList;
 }
 
-void HMSymbolTxt::SetRenderColor(const RSSColor& colorList)
-{
-    colorList_ = {colorList};
+void HMSymbolTxt::SetRenderColor(const RSSColor &colorList) {
+  colorList_ = {colorList};
 }
 
-void HMSymbolTxt::SetRenderMode(RSSymbolRenderingStrategy renderMode)
-{
-    renderMode_ = renderMode;
+void HMSymbolTxt::SetRenderMode(RSSymbolRenderingStrategy renderMode) {
+  renderMode_ = renderMode;
 }
 
-void HMSymbolTxt::SetSymbolEffect(const RSEffectStrategy& effectStrategy)
-{
-    effectStrategy_ = effectStrategy;
+void HMSymbolTxt::SetSymbolEffect(const RSEffectStrategy &effectStrategy) {
+  effectStrategy_ = effectStrategy;
 }
 
-std::vector<RSSColor> HMSymbolTxt::GetRenderColor() const
-{
-    return colorList_;
+std::vector<RSSColor> HMSymbolTxt::GetRenderColor() const { return colorList_; }
+
+RSSymbolRenderingStrategy HMSymbolTxt::GetRenderMode() const {
+  return renderMode_;
 }
 
-RSSymbolRenderingStrategy HMSymbolTxt::GetRenderMode() const
-{
-    return renderMode_;
+RSEffectStrategy HMSymbolTxt::GetEffectStrategy() const {
+  return effectStrategy_;
 }
 
-RSEffectStrategy HMSymbolTxt::GetEffectStrategy() const
-{
-    return effectStrategy_;
+void HMSymbolTxt::SetAnimationMode(const uint16_t animationMode) {
+  animationMode_ = animationMode > 0
+                       ? 1
+                       : 0; // 1 is whole or add, 0 is hierarchical or iterate
 }
 
-void HMSymbolTxt::SetAnimationMode(const uint16_t animationMode)
-{
-    animationMode_ = animationMode > 0 ? 1 : 0; // 1 is whole or add, 0 is hierarchical or iterate
+void HMSymbolTxt::SetRepeatCount(const int repeatCount) {
+  repeatCount_ = repeatCount;
 }
 
-void HMSymbolTxt::SetRepeatCount(const int repeatCount)
-{
-    repeatCount_ = repeatCount;
+void HMSymbolTxt::SetAnimationStart(const bool animationStart) {
+  animationStart_ = animationStart;
 }
 
-void HMSymbolTxt::SetAnimationStart(const bool animationStart)
-{
-    animationStart_ = animationStart;
+uint16_t HMSymbolTxt::GetAnimationMode() const { return animationMode_; }
+
+int HMSymbolTxt::GetRepeatCount() const { return repeatCount_; }
+
+bool HMSymbolTxt::GetAnimationStart() const { return animationStart_; }
+
+void HMSymbolTxt::SetCommonSubType(
+    Drawing::DrawingCommonSubType commonSubType) {
+  commonSubType_ = commonSubType;
 }
 
-uint16_t HMSymbolTxt::GetAnimationMode() const
-{
-    return animationMode_;
+Drawing::DrawingCommonSubType HMSymbolTxt::GetCommonSubType() const {
+  return commonSubType_;
 }
-
-int HMSymbolTxt::GetRepeatCount() const
-{
-    return repeatCount_;
-}
-
-bool HMSymbolTxt::GetAnimationStart() const
-{
-    return animationStart_;
-}
-
-void HMSymbolTxt::SetCommonSubType(Drawing::DrawingCommonSubType commonSubType)
-{
-    commonSubType_ = commonSubType;
-}
-
-Drawing::DrawingCommonSubType HMSymbolTxt::GetCommonSubType() const
-{
-    return commonSubType_;
-}
-} // SPText
-} // Rosen
-} // OHOS
+} // namespace SPText
+} // namespace Rosen
+} // namespace OHOS

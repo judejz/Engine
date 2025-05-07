@@ -18,7 +18,8 @@
 #include "net_policy_inner_define.h"
 namespace OHOS {
 namespace NetManagerStandard {
-PowerSaveFirewallRule::PowerSaveFirewallRule() : FirewallRule(FIREWALL_CHAIN_POWER_SAVE) {}
+PowerSaveFirewallRule::PowerSaveFirewallRule()
+    : FirewallRule(FIREWALL_CHAIN_POWER_SAVE) {}
 
 PowerSaveFirewallRule::~PowerSaveFirewallRule() = default;
 } // namespace NetManagerStandard

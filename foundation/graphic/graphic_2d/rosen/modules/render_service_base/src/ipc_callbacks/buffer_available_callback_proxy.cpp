@@ -22,27 +22,28 @@
 
 namespace OHOS {
 namespace Rosen {
-RSBufferAvailableCallbackProxy::RSBufferAvailableCallbackProxy(const sptr<IRemoteObject>& impl)
-    : IRemoteProxy<RSIBufferAvailableCallback>(impl)
-{
-}
+RSBufferAvailableCallbackProxy::RSBufferAvailableCallbackProxy(
+    const sptr<IRemoteObject> &impl)
+    : IRemoteProxy<RSIBufferAvailableCallback>(impl) {}
 
-void RSBufferAvailableCallbackProxy::OnBufferAvailable()
-{
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+void RSBufferAvailableCallbackProxy::OnBufferAvailable() {
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    if (!data.WriteInterfaceToken(RSIBufferAvailableCallback::GetDescriptor())) {
-        return;
-    }
+  if (!data.WriteInterfaceToken(RSIBufferAvailableCallback::GetDescriptor())) {
+    return;
+  }
 
-    option.SetFlags(MessageOption::TF_ASYNC);
-    uint32_t code = static_cast<uint32_t>(RSIBufferAvailableCallbackInterfaceCode::ON_BUFFER_AVAILABLE);
-    int32_t err = Remote()->SendRequest(code, data, reply, option);
-    if (err != NO_ERROR) {
-        ROSEN_LOGE("RSBufferAvailableCallbackProxy::OnBufferAvailable error = %{public}d", err);
-    }
+  option.SetFlags(MessageOption::TF_ASYNC);
+  uint32_t code = static_cast<uint32_t>(
+      RSIBufferAvailableCallbackInterfaceCode::ON_BUFFER_AVAILABLE);
+  int32_t err = Remote()->SendRequest(code, data, reply, option);
+  if (err != NO_ERROR) {
+    ROSEN_LOGE(
+        "RSBufferAvailableCallbackProxy::OnBufferAvailable error = %{public}d",
+        err);
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

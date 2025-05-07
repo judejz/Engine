@@ -28,26 +28,26 @@
 namespace OHOS::Ace {
 
 struct NodeInfo {
-    std::string viewId;
-    std::function<void()> appearFunc;
-    std::function<RefPtr<AceType>()> renderFunc;
-    std::function<void()> removeFunc;
-    std::function<void(const RefPtr<AceType>&)> updateNodeFunc;
-    std::function<void()> pageTransitionFunc;
-    bool isStatic = false;
+  std::string viewId;
+  std::function<void()> appearFunc;
+  std::function<RefPtr<AceType>()> renderFunc;
+  std::function<void()> removeFunc;
+  std::function<void(const RefPtr<AceType> &)> updateNodeFunc;
+  std::function<void()> pageTransitionFunc;
+  bool isStatic = false;
 };
 
 class ACE_EXPORT ViewFullUpdateModel {
 public:
-    static ViewFullUpdateModel* GetInstance();
-    virtual ~ViewFullUpdateModel() = default;
+  static ViewFullUpdateModel *GetInstance();
+  virtual ~ViewFullUpdateModel() = default;
 
-    virtual RefPtr<AceType> CreateNode(NodeInfo&& info) = 0;
-    virtual bool MarkNeedUpdate(const WeakPtr<AceType>& node) = 0;
+  virtual RefPtr<AceType> CreateNode(NodeInfo &&info) = 0;
+  virtual bool MarkNeedUpdate(const WeakPtr<AceType> &node) = 0;
 
 private:
-    static std::unique_ptr<ViewFullUpdateModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<ViewFullUpdateModel> instance_;
+  static std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace

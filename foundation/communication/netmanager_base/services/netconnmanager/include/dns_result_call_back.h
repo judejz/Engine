@@ -19,30 +19,32 @@
 #include <map>
 #include <mutex>
 
-#include "netsys_net_dns_result_data.h"
 #include "netsys_dns_report_callback.h"
+#include "netsys_net_dns_result_data.h"
 #include "safe_map.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
 
 struct NetDnsResult {
-    uint32_t        totalReports_;
-    uint32_t        failReports_;
+  uint32_t totalReports_;
+  uint32_t failReports_;
 };
 
 class NetDnsResultCallback : public NetsysDnsReportCallback {
 public:
-    int32_t OnDnsResultReport(uint32_t size, const std::list<NetsysNative::NetDnsResultReport>);
-    void GetDumpMessageForDnsResult(std::string &message);
+  int32_t OnDnsResultReport(uint32_t size,
+                            const std::list<NetsysNative::NetDnsResultReport>);
+  void GetDumpMessageForDnsResult(std::string &message);
 
 private:
-    void IterateDnsReportResults(const std::list<NetsysNative::NetDnsResultReport> netDnsResultReport);
-    void RequestNetDetection(uint32_t &failvalue_, uint32_t netid);
+  void IterateDnsReportResults(
+      const std::list<NetsysNative::NetDnsResultReport> netDnsResultReport);
+  void RequestNetDetection(uint32_t &failvalue_, uint32_t netid);
 
 private:
-    SafeMap<uint32_t, NetDnsResult> netDnsResult_;
-    SafeMap<uint32_t, uint32_t> failCount_;
+  SafeMap<uint32_t, NetDnsResult> netDnsResult_;
+  SafeMap<uint32_t, uint32_t> failCount_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

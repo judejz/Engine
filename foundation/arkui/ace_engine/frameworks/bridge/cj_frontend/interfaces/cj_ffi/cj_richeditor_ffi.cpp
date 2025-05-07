@@ -15,9 +15,9 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_richeditor_ffi.h"
 
-#include "cj_lambda.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
+#include "cj_lambda.h"
 #include "core/components_ng/pattern/rich_editor/rich_editor_model.h"
 #include "core/components_ng/pattern/rich_editor/rich_editor_model_ng.h"
 
@@ -27,233 +27,239 @@ using namespace OHOS::Ace::Framework;
 
 namespace {
 std::vector<NG::TextResponseType> RESPONSE_TYPES = {
-    NG::TextResponseType::RIGHT_CLICK, NG::TextResponseType::LONG_PRESS
-};
+    NG::TextResponseType::RIGHT_CLICK, NG::TextResponseType::LONG_PRESS};
 
 std::vector<NG::TextSpanType> EDITOR_TYPES = {
-    NG::TextSpanType::TEXT, NG::TextSpanType::IMAGE, NG::TextSpanType::MIXED
-};
+    NG::TextSpanType::TEXT, NG::TextSpanType::IMAGE, NG::TextSpanType::MIXED};
 
 std::vector<CopyOptions> COPYOPTIONS_TYPES = {
-    CopyOptions::None, CopyOptions::InApp, CopyOptions::Local
-};
-}
+    CopyOptions::None, CopyOptions::InApp, CopyOptions::Local};
+} // namespace
 
 extern "C" {
-void FfiOHOSAceFrameworkRichEditorCreateWithController(int64_t controllerId)
-{
-    RichEditorModel::GetInstance()->Create();
-    RefPtr<RichEditorBaseControllerBase> controller = RichEditorModel::GetInstance()->GetRichEditorController();
+void FfiOHOSAceFrameworkRichEditorCreateWithController(int64_t controllerId) {
+  RichEditorModel::GetInstance()->Create();
+  RefPtr<RichEditorBaseControllerBase> controller =
+      RichEditorModel::GetInstance()->GetRichEditorController();
 
-    auto nativeController = FFIData::GetData<NativeRichEditorController>(controllerId);
-    if (nativeController != nullptr) {
-        nativeController->SetInstanceId(Container::CurrentId());
-        nativeController->SetController(controller);
-    } else {
-        LOGE("RichEditorController is invalid ");
-    }
+  auto nativeController =
+      FFIData::GetData<NativeRichEditorController>(controllerId);
+  if (nativeController != nullptr) {
+    nativeController->SetInstanceId(Container::CurrentId());
+    nativeController->SetController(controller);
+  } else {
+    LOGE("RichEditorController is invalid ");
+  }
 }
 
-void FfiOHOSAceFrameworkRichEditorCustomKeyboard(void(*builder)())
-{
-    auto builderFunc = CJLambda::Create(builder);
-    RichEditorModel::GetInstance()->SetCustomKeyboard(std::move(builderFunc));
+void FfiOHOSAceFrameworkRichEditorCustomKeyboard(void (*builder)()) {
+  auto builderFunc = CJLambda::Create(builder);
+  RichEditorModel::GetInstance()->SetCustomKeyboard(std::move(builderFunc));
 }
 
-void FfiOHOSAceFrameworkRichEditorBindSelectionMenu(
-    int32_t spantype, void(*content)(), int32_t responseType, void(*onAppear)(), void(*onDisappear)())
-{
-    if (!Utils::CheckParamsValid(responseType, RESPONSE_TYPES.size())) {
-        LOGE("BindSelectionMenu error, invalid value for responseType");
-        return;
-    }
+void FfiOHOSAceFrameworkRichEditorBindSelectionMenu(int32_t spantype,
+                                                    void (*content)(),
+                                                    int32_t responseType,
+                                                    void (*onAppear)(),
+                                                    void (*onDisappear)()) {
+  if (!Utils::CheckParamsValid(responseType, RESPONSE_TYPES.size())) {
+    LOGE("BindSelectionMenu error, invalid value for responseType");
+    return;
+  }
 
-    if (!Utils::CheckParamsValid(spantype, EDITOR_TYPES.size())) {
-        LOGE("BindSelectionMenu error, invalid value for spantype");
-        return;
-    }
+  if (!Utils::CheckParamsValid(spantype, EDITOR_TYPES.size())) {
+    LOGE("BindSelectionMenu error, invalid value for spantype");
+    return;
+  }
 
-    NG::SelectMenuParam menuParam;
-    menuParam.onAppear = [onAppear = CJLambda::Create(onAppear)](
-        int32_t start, int32_t end) { onAppear(); };
-    menuParam.onDisappear = [onDisappear = CJLambda::Create(onDisappear)]() { onDisappear(); };
+  NG::SelectMenuParam menuParam;
+  menuParam.onAppear = [onAppear = CJLambda::Create(onAppear)](
+                           int32_t start, int32_t end) { onAppear(); };
+  menuParam.onDisappear = [onDisappear = CJLambda::Create(onDisappear)]() {
+    onDisappear();
+  };
 
-    std::function<void()> buildFunc = CJLambda::Create(content);
+  std::function<void()> buildFunc = CJLambda::Create(content);
 
-    RichEditorModel::GetInstance()->BindSelectionMenu(
-        EDITOR_TYPES[spantype], RESPONSE_TYPES[responseType], buildFunc, menuParam);
+  RichEditorModel::GetInstance()->BindSelectionMenu(
+      EDITOR_TYPES[spantype], RESPONSE_TYPES[responseType], buildFunc,
+      menuParam);
 }
 
-void FfiOHOSAceFrameworkRichEditorCopyOptions(int32_t copyOptions)
-{
-    if (!Utils::CheckParamsValid(copyOptions, COPYOPTIONS_TYPES.size())) {
-        LOGE("CopyOptions error, invalid value for copyOptions");
-        return;
-    }
-    RichEditorModel::GetInstance()->SetCopyOption(COPYOPTIONS_TYPES[copyOptions]);
+void FfiOHOSAceFrameworkRichEditorCopyOptions(int32_t copyOptions) {
+  if (!Utils::CheckParamsValid(copyOptions, COPYOPTIONS_TYPES.size())) {
+    LOGE("CopyOptions error, invalid value for copyOptions");
+    return;
+  }
+  RichEditorModel::GetInstance()->SetCopyOption(COPYOPTIONS_TYPES[copyOptions]);
 }
 
-void FfiOHOSAceFrameworkRichEditorOnReady(void(*callback)())
-{
-    RichEditorModel::GetInstance()->SetOnReady(CJLambda::Create(callback));
+void FfiOHOSAceFrameworkRichEditorOnReady(void (*callback)()) {
+  RichEditorModel::GetInstance()->SetOnReady(CJLambda::Create(callback));
 }
 
-void FfiOHOSAceFrameworkRichEditorOnDeleteComplete(void(*callback)())
-{
-    RichEditorModel::GetInstance()->SetOnDeleteComplete(CJLambda::Create(callback));
+void FfiOHOSAceFrameworkRichEditorOnDeleteComplete(void (*callback)()) {
+  RichEditorModel::GetInstance()->SetOnDeleteComplete(
+      CJLambda::Create(callback));
 }
 
-void FfiOHOSAceFrameworkRichEditorAboutToIMEInput(bool(*callback)(NativeRichEditorInsertValue))
-{
-    auto aboutToIMEInputFunc = [cjCallback = CJLambda::Create(callback)](
-        const NG::RichEditorInsertValue& insertValue) -> bool {
-        NativeRichEditorInsertValue result {
-            insertValue.GetInsertOffset(), insertValue.GetInsertValue().c_str()
-        };
-        return cjCallback(result);
-    };
-    RichEditorModel::GetInstance()->SetAboutToIMEInput(std::move(aboutToIMEInputFunc));
+void FfiOHOSAceFrameworkRichEditorAboutToIMEInput(
+    bool (*callback)(NativeRichEditorInsertValue)) {
+  auto aboutToIMEInputFunc =
+      [cjCallback = CJLambda::Create(callback)](
+          const NG::RichEditorInsertValue &insertValue) -> bool {
+    NativeRichEditorInsertValue result{insertValue.GetInsertOffset(),
+                                       insertValue.GetInsertValue().c_str()};
+    return cjCallback(result);
+  };
+  RichEditorModel::GetInstance()->SetAboutToIMEInput(
+      std::move(aboutToIMEInputFunc));
 }
 
-void FfiOHOSAceFrameworkRichEditorOnIMEInputComplete(void(*callback)(NativeRichEditorTextSpanResult))
-{
-    auto onIMEInputCompleteFunc = [cjCallback = CJLambda::Create(callback)](
-        const NG::RichEditorAbstractSpanResult& textSpanResult) {
-        NativeRichEditorSpanPosition spanPosition {
-            textSpanResult.GetSpanIndex(),
-            textSpanResult.GetSpanRangeStart(),
-            textSpanResult.GetSpanRangeEnd()
-        };
+void FfiOHOSAceFrameworkRichEditorOnIMEInputComplete(
+    void (*callback)(NativeRichEditorTextSpanResult)) {
+  auto onIMEInputCompleteFunc =
+      [cjCallback = CJLambda::Create(callback)](
+          const NG::RichEditorAbstractSpanResult &textSpanResult) {
+        NativeRichEditorSpanPosition spanPosition{
+            textSpanResult.GetSpanIndex(), textSpanResult.GetSpanRangeStart(),
+            textSpanResult.GetSpanRangeEnd()};
 
-        NativeTextDecorationResult decoration {
+        NativeTextDecorationResult decoration{
             static_cast<int32_t>(textSpanResult.GetTextDecoration()),
             textSpanResult.GetColor().c_str(),
         };
 
-        NativeRichEditorTextStyleResult textStyle {
+        NativeRichEditorTextStyleResult textStyle{
             textSpanResult.GetFontColor().c_str(),
             textSpanResult.GetFontSize(),
             static_cast<int32_t>(textSpanResult.GetFontStyle()),
             textSpanResult.GetFontWeight(),
             textSpanResult.GetFontFamily().c_str(),
-            decoration
-        };
+            decoration};
 
-        NativeRichEditorTextSpanResult result {
-            spanPosition,
-            textSpanResult.GetValue().c_str(),
-            textStyle,
+        NativeRichEditorTextSpanResult result{
+            spanPosition, textSpanResult.GetValue().c_str(), textStyle,
             textSpanResult.OffsetInSpan(),
-            textSpanResult.OffsetInSpan() + textSpanResult.GetEraseLength()
-        };
+            textSpanResult.OffsetInSpan() + textSpanResult.GetEraseLength()};
 
         cjCallback(result);
-    };
-    RichEditorModel::GetInstance()->SetOnIMEInputComplete(std::move(onIMEInputCompleteFunc));
+      };
+  RichEditorModel::GetInstance()->SetOnIMEInputComplete(
+      std::move(onIMEInputCompleteFunc));
 }
 
-void FfiOHOSAceFrameworkRichEditorOnSelect(void(*callback)(NativeRichEditorSelection))
-{
-    auto onSelectFunc = [cjCallback = CJLambda::Create(callback)](const BaseEventInfo* info) {
-        const auto* eventInfo = TypeInfoHelper::DynamicCast<SelectionInfo>(info);
-        auto selectionInfo = eventInfo->GetSelection();
+void FfiOHOSAceFrameworkRichEditorOnSelect(
+    void (*callback)(NativeRichEditorSelection)) {
+  auto onSelectFunc = [cjCallback = CJLambda::Create(callback)](
+                          const BaseEventInfo *info) {
+    const auto *eventInfo = TypeInfoHelper::DynamicCast<SelectionInfo>(info);
+    auto selectionInfo = eventInfo->GetSelection();
 
-        auto selectionStart = selectionInfo.selection[0];
-        auto selectionEnd = selectionInfo.selection[1];
+    auto selectionStart = selectionInfo.selection[0];
+    auto selectionEnd = selectionInfo.selection[1];
 
-        const std::list<ResultObject>& spanObjectList = selectionInfo.resultObjects;
-        auto spans = new NativeRichEditorSpanResult[spanObjectList.size()];
-        size_t idx = 0;
-        for (const ResultObject& spanObject : spanObjectList) {
-            NativeRichEditorSpanResult current;
-            if (spanObject.type == SelectSpanType::TYPESPAN) {
-                current.isText = true;
-                NativeRichEditorTextSpanResult textResult;
-                NativeRichEditorController::ParseRichEditorTextSpanResult(spanObject, textResult);
-                current.textResult = textResult;
-            } else {
-                current.isText = false;
-                NativeRichEditorImageSpanResult imageResult;
-                NativeRichEditorController::ParseRichEditorImageSpanResult(spanObject, imageResult);
-                current.imageResult = imageResult;
-            }
-            spans[idx] = current;
-            idx ++;
-        }
-        NativeRichEditorSelection result;
-        result.selectionStart = selectionStart;
-        result.selectionEnd = selectionEnd;
-        result.spans = spans;
-        result.spanSize = static_cast<int64_t>(spanObjectList.size());
+    const std::list<ResultObject> &spanObjectList = selectionInfo.resultObjects;
+    auto spans = new NativeRichEditorSpanResult[spanObjectList.size()];
+    size_t idx = 0;
+    for (const ResultObject &spanObject : spanObjectList) {
+      NativeRichEditorSpanResult current;
+      if (spanObject.type == SelectSpanType::TYPESPAN) {
+        current.isText = true;
+        NativeRichEditorTextSpanResult textResult;
+        NativeRichEditorController::ParseRichEditorTextSpanResult(spanObject,
+                                                                  textResult);
+        current.textResult = textResult;
+      } else {
+        current.isText = false;
+        NativeRichEditorImageSpanResult imageResult;
+        NativeRichEditorController::ParseRichEditorImageSpanResult(spanObject,
+                                                                   imageResult);
+        current.imageResult = imageResult;
+      }
+      spans[idx] = current;
+      idx++;
+    }
+    NativeRichEditorSelection result;
+    result.selectionStart = selectionStart;
+    result.selectionEnd = selectionEnd;
+    result.spans = spans;
+    result.spanSize = static_cast<int64_t>(spanObjectList.size());
 
-        cjCallback(result);
-        delete[] spans;
-    };
-    RichEditorModel::GetInstance()->SetOnSelect(std::move(onSelectFunc));
+    cjCallback(result);
+    delete[] spans;
+  };
+  RichEditorModel::GetInstance()->SetOnSelect(std::move(onSelectFunc));
 }
 
-void FfiOHOSAceFrameworkRichEditorAboutToDelete(bool(*callback)(NativeRichEditorDeleteValue))
-{
-    auto aboutToDeleteFunc = [cjCallback = CJLambda::Create(callback)](
-            const NG::RichEditorDeleteValue& deleteValue) -> bool {
-        const std::list<NG::RichEditorAbstractSpanResult>& deleteSpans = deleteValue.GetRichEditorDeleteSpans();
-        auto spans = new NativeRichEditorSpanResult[deleteSpans.size()];
-        size_t idx = 0;
-        for (const NG::RichEditorAbstractSpanResult& spanObject : deleteSpans) {
-            NativeRichEditorSpanResult current;
-            if (spanObject.GetType() == NG::SpanResultType::TEXT) {
-                current.isText = true;
-                NativeRichEditorTextSpanResult textResult;
-                NativeRichEditorController::ParseRichEditorAbstractTextSpanResult(spanObject, textResult);
-                current.textResult = textResult;
-            } else {
-                current.isText = false;
-                NativeRichEditorImageSpanResult imageResult;
-                NativeRichEditorController::ParseRichEditorAbstractImageSpanResult(spanObject, imageResult);
-                current.imageResult = imageResult;
-            }
-            spans[idx] = current;
-            idx ++;
-        }
-        NativeRichEditorDeleteValue result;
-        result.offset = deleteValue.GetOffset();
-        result.direction = static_cast<int32_t>(deleteValue.GetRichEditorDeleteDirection());
-        result.length = deleteValue.GetLength();
-        result.richEditorDeleteSpans = spans;
-        result.spanSize = static_cast<int64_t>(deleteSpans.size());
+void FfiOHOSAceFrameworkRichEditorAboutToDelete(
+    bool (*callback)(NativeRichEditorDeleteValue)) {
+  auto aboutToDeleteFunc =
+      [cjCallback = CJLambda::Create(callback)](
+          const NG::RichEditorDeleteValue &deleteValue) -> bool {
+    const std::list<NG::RichEditorAbstractSpanResult> &deleteSpans =
+        deleteValue.GetRichEditorDeleteSpans();
+    auto spans = new NativeRichEditorSpanResult[deleteSpans.size()];
+    size_t idx = 0;
+    for (const NG::RichEditorAbstractSpanResult &spanObject : deleteSpans) {
+      NativeRichEditorSpanResult current;
+      if (spanObject.GetType() == NG::SpanResultType::TEXT) {
+        current.isText = true;
+        NativeRichEditorTextSpanResult textResult;
+        NativeRichEditorController::ParseRichEditorAbstractTextSpanResult(
+            spanObject, textResult);
+        current.textResult = textResult;
+      } else {
+        current.isText = false;
+        NativeRichEditorImageSpanResult imageResult;
+        NativeRichEditorController::ParseRichEditorAbstractImageSpanResult(
+            spanObject, imageResult);
+        current.imageResult = imageResult;
+      }
+      spans[idx] = current;
+      idx++;
+    }
+    NativeRichEditorDeleteValue result;
+    result.offset = deleteValue.GetOffset();
+    result.direction =
+        static_cast<int32_t>(deleteValue.GetRichEditorDeleteDirection());
+    result.length = deleteValue.GetLength();
+    result.richEditorDeleteSpans = spans;
+    result.spanSize = static_cast<int64_t>(deleteSpans.size());
 
-        auto res = cjCallback(result);
-        delete[] spans;
-        return res;
-    };
-    RichEditorModel::GetInstance()->SetAboutToDelete(std::move(aboutToDeleteFunc));
+    auto res = cjCallback(result);
+    delete[] spans;
+    return res;
+  };
+  RichEditorModel::GetInstance()->SetAboutToDelete(
+      std::move(aboutToDeleteFunc));
 }
 
-void FfiOHOSAceFrameworkRichEditorOnPaste(void(*callback)(int64_t))
-{
-    auto onPast = [cjCallback = CJLambda::Create(callback)](NG::TextCommonEvent& info) {
-        auto nativePasteEvent = FFIData::Create<NativePasteEvent>(&info);
-        cjCallback(nativePasteEvent->GetID());
-    };
-    RichEditorModel::GetInstance()->SetOnPaste(std::move(onPast));
+void FfiOHOSAceFrameworkRichEditorOnPaste(void (*callback)(int64_t)) {
+  auto onPast = [cjCallback =
+                     CJLambda::Create(callback)](NG::TextCommonEvent &info) {
+    auto nativePasteEvent = FFIData::Create<NativePasteEvent>(&info);
+    cjCallback(nativePasteEvent->GetID());
+  };
+  RichEditorModel::GetInstance()->SetOnPaste(std::move(onPast));
 }
 
-void FfiOHOSAceFrameworkRichEditorPreventDefault(int64_t id)
-{
-    auto nativePasteEvent = FFIData::GetData<NativePasteEvent>(id);
-    nativePasteEvent->PreventDefault();
+void FfiOHOSAceFrameworkRichEditorPreventDefault(int64_t id) {
+  auto nativePasteEvent = FFIData::GetData<NativePasteEvent>(id);
+  nativePasteEvent->PreventDefault();
 }
 
-void FfiOHOSAceFrameworkRichEditorOnDidChange(void(*callback)(CJTextRange rangeBefore, CJTextRange rangeAfter))
-{
-    auto onDidChange = [cjCallback = CJLambda::Create(callback)](const NG::RichEditorChangeValue& changeValue) {
-        const auto& rangeBefore = changeValue.GetRangeBefore();
-        const auto& rangeAfter = changeValue.GetRangeAfter();
-        CJTextRange cjRangeBefore = { rangeBefore.start, rangeBefore.end };
-        CJTextRange cjRangeAfter = { rangeAfter.start, rangeAfter.end };
+void FfiOHOSAceFrameworkRichEditorOnDidChange(
+    void (*callback)(CJTextRange rangeBefore, CJTextRange rangeAfter)) {
+  auto onDidChange = [cjCallback = CJLambda::Create(callback)](
+                         const NG::RichEditorChangeValue &changeValue) {
+    const auto &rangeBefore = changeValue.GetRangeBefore();
+    const auto &rangeAfter = changeValue.GetRangeAfter();
+    CJTextRange cjRangeBefore = {rangeBefore.start, rangeBefore.end};
+    CJTextRange cjRangeAfter = {rangeAfter.start, rangeAfter.end};
 
-        cjCallback(cjRangeBefore, cjRangeAfter);
-    };
-    RichEditorModel::GetInstance()->SetOnDidChange(std::move(onDidChange));
+    cjCallback(cjRangeBefore, cjRangeAfter);
+  };
+  RichEditorModel::GetInstance()->SetOnDidChange(std::move(onDidChange));
 }
 }

@@ -23,90 +23,74 @@
 
 namespace OHOS {
 namespace Rosen {
-std::shared_ptr<RSPath> RSPath::CreateRSPath()
-{
-    return std::make_shared<RSPath>();
+std::shared_ptr<RSPath> RSPath::CreateRSPath() {
+  return std::make_shared<RSPath>();
 }
 
-std::shared_ptr<RSPath> RSPath::CreateRSPath(const Drawing::Path& path)
-{
-    auto rsPath = std::make_shared<RSPath>();
-    rsPath->SetDrawingPath(path);
-    return rsPath;
+std::shared_ptr<RSPath> RSPath::CreateRSPath(const Drawing::Path &path) {
+  auto rsPath = std::make_shared<RSPath>();
+  rsPath->SetDrawingPath(path);
+  return rsPath;
 }
 
-std::shared_ptr<RSPath> RSPath::CreateRSPath(const std::string& path)
-{
-    Drawing::Path drAnimationPath;
-    drAnimationPath.BuildFromSVGString(path);
-    return RSPath::CreateRSPath(drAnimationPath);
+std::shared_ptr<RSPath> RSPath::CreateRSPath(const std::string &path) {
+  Drawing::Path drAnimationPath;
+  drAnimationPath.BuildFromSVGString(path);
+  return RSPath::CreateRSPath(drAnimationPath);
 }
 
-RSPath::RSPath()
-{
-    drPath_ = new Drawing::Path();
+RSPath::RSPath() { drPath_ = new Drawing::Path(); }
+
+RSPath::~RSPath() {
+  if (drPath_) {
+    delete drPath_;
+  }
 }
 
-RSPath::~RSPath()
-{
-    if (drPath_) {
-        delete drPath_;
-    }
+const Drawing::Path &RSPath::GetDrawingPath() const { return *drPath_; }
+
+void RSPath::SetDrawingPath(const Drawing::Path &path) {
+  if (drPath_) {
+    delete drPath_;
+  }
+  drPath_ = new Drawing::Path(path);
 }
 
-const Drawing::Path& RSPath::GetDrawingPath() const
-{
-    return *drPath_;
+std::shared_ptr<RSPath> RSPath::Reverse() {
+  Drawing::Path path;
+  path.ReverseAddPath(*drPath_);
+  return CreateRSPath(path);
 }
 
-void RSPath::SetDrawingPath(const Drawing::Path& path)
-{
-    if (drPath_) {
-        delete drPath_;
-    }
-    drPath_ = new Drawing::Path(path);
+float RSPath::GetDistance() const { return drPath_->GetLength(false); }
+
+template <>
+bool RSPath::GetPosTan(float distance, Vector2f &pos, float &degrees) const {
+  Drawing::Point position;
+  Drawing::Point tangent;
+  bool ret = drPath_->GetPositionAndTangent(distance, position, tangent, false);
+  if (!ret) {
+    ROSEN_LOGE("PathMeasure get failed");
+    return false;
+  }
+  pos.data_[0] = position.GetX();
+  pos.data_[1] = position.GetY();
+  degrees = Drawing::ConvertRadiansToDegrees(
+      std::atan2(tangent.GetY(), tangent.GetX()));
+  return true;
 }
 
-std::shared_ptr<RSPath> RSPath::Reverse()
-{
-    Drawing::Path path;
-    path.ReverseAddPath(*drPath_);
-    return CreateRSPath(path);
-}
-
-float RSPath::GetDistance() const
-{
-    return drPath_->GetLength(false);
-}
-
-template<>
-bool RSPath::GetPosTan(float distance, Vector2f& pos, float& degrees) const
-{
-    Drawing::Point position;
-    Drawing::Point tangent;
-    bool ret = drPath_->GetPositionAndTangent(distance, position, tangent, false);
-    if (!ret) {
-        ROSEN_LOGE("PathMeasure get failed");
-        return false;
-    }
-    pos.data_[0] = position.GetX();
-    pos.data_[1] = position.GetY();
-    degrees = Drawing::ConvertRadiansToDegrees(std::atan2(tangent.GetY(), tangent.GetX()));
-    return true;
-}
-
-template<>
-bool RSPath::GetPosTan(float distance, Vector4f& pos, float& degrees) const
-{
-    Vector2f position;
-    bool res = GetPosTan(distance, position, degrees);
-    if (!res) {
-        ROSEN_LOGD("PathMeasure get failed");
-        return false;
-    }
-    pos[0] = position[0];
-    pos[1] = position[1];
-    return res;
+template <>
+bool RSPath::GetPosTan(float distance, Vector4f &pos, float &degrees) const {
+  Vector2f position;
+  bool res = GetPosTan(distance, position, degrees);
+  if (!res) {
+    ROSEN_LOGD("PathMeasure get failed");
+    return false;
+  }
+  pos[0] = position[0];
+  pos[1] = position[1];
+  return res;
 }
 } // namespace Rosen
 } // namespace OHOS

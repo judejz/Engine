@@ -25,85 +25,78 @@
 
 namespace OHOS::Ace::Framework {
 
-void GridItemModelImpl::Create(NG::GridItemStyle gridItemStyle)
-{
-    auto itemComponent = AceType::MakeRefPtr<GridLayoutItemComponent>();
-    ViewStackProcessor::GetInstance()->ClaimElementId(itemComponent);
-    ViewStackProcessor::GetInstance()->Push(itemComponent);
+void GridItemModelImpl::Create(NG::GridItemStyle gridItemStyle) {
+  auto itemComponent = AceType::MakeRefPtr<GridLayoutItemComponent>();
+  ViewStackProcessor::GetInstance()->ClaimElementId(itemComponent);
+  ViewStackProcessor::GetInstance()->Push(itemComponent);
 }
 
-void GridItemModelImpl::Create(
-    std::function<void(int32_t)>&& deepRenderFunc, bool isLazy, NG::GridItemStyle gridItemStyle)
-{
-    auto itemComponent = AceType::MakeRefPtr<GridLayoutItemComponent>();
-    DeepRenderFunc gridItemDeepRenderFunc = [func = std::move(deepRenderFunc),
-                                                id = itemComponent->GetElementId()]() -> RefPtr<Component> {
-        CHECK_NULL_RETURN(func, nullptr);
-        func(id);
-        return ViewStackProcessor::GetInstance()->Finish();
-    };
-    ViewStackProcessor::GetInstance()->ClaimElementId(itemComponent);
-    ViewStackProcessor::GetInstance()->Push(itemComponent);
-    itemComponent->SetDeepRenderFunc(gridItemDeepRenderFunc);
-    itemComponent->SetIsLazyCreating(isLazy);
+void GridItemModelImpl::Create(std::function<void(int32_t)> &&deepRenderFunc,
+                               bool isLazy, NG::GridItemStyle gridItemStyle) {
+  auto itemComponent = AceType::MakeRefPtr<GridLayoutItemComponent>();
+  DeepRenderFunc gridItemDeepRenderFunc =
+      [func = std::move(deepRenderFunc),
+       id = itemComponent->GetElementId()]() -> RefPtr<Component> {
+    CHECK_NULL_RETURN(func, nullptr);
+    func(id);
+    return ViewStackProcessor::GetInstance()->Finish();
+  };
+  ViewStackProcessor::GetInstance()->ClaimElementId(itemComponent);
+  ViewStackProcessor::GetInstance()->Push(itemComponent);
+  itemComponent->SetDeepRenderFunc(gridItemDeepRenderFunc);
+  itemComponent->SetIsLazyCreating(isLazy);
 }
 
-void GridItemModelImpl::SetRowStart(int32_t value)
-{
-    auto gridItem =
-        AceType::DynamicCast<GridLayoutItemComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    CHECK_NULL_VOID(gridItem);
-    gridItem->SetRowIndex(std::max(value, 0));
+void GridItemModelImpl::SetRowStart(int32_t value) {
+  auto gridItem = AceType::DynamicCast<GridLayoutItemComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  CHECK_NULL_VOID(gridItem);
+  gridItem->SetRowIndex(std::max(value, 0));
 }
 
-void GridItemModelImpl::SetRowEnd(int32_t value)
-{
-    // row end must be set after start. loader needs to make the method in order.
-    auto gridItem =
-        AceType::DynamicCast<GridLayoutItemComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    CHECK_NULL_VOID(gridItem);
-    gridItem->SetRowSpan(std::max(value, 0) - gridItem->GetRowIndex() + 1);
+void GridItemModelImpl::SetRowEnd(int32_t value) {
+  // row end must be set after start. loader needs to make the method in order.
+  auto gridItem = AceType::DynamicCast<GridLayoutItemComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  CHECK_NULL_VOID(gridItem);
+  gridItem->SetRowSpan(std::max(value, 0) - gridItem->GetRowIndex() + 1);
 }
 
-void GridItemModelImpl::SetColumnStart(int32_t value)
-{
-    auto gridItem =
-        AceType::DynamicCast<GridLayoutItemComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    CHECK_NULL_VOID(gridItem);
-    gridItem->SetColumnIndex(std::max(value, 0));
+void GridItemModelImpl::SetColumnStart(int32_t value) {
+  auto gridItem = AceType::DynamicCast<GridLayoutItemComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  CHECK_NULL_VOID(gridItem);
+  gridItem->SetColumnIndex(std::max(value, 0));
 }
 
-void GridItemModelImpl::SetColumnEnd(int32_t value)
-{
-    // column end must be set after start. loader needs to make the method in order.
-    auto gridItem =
-        AceType::DynamicCast<GridLayoutItemComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    CHECK_NULL_VOID(gridItem);
-    gridItem->SetColumnSpan(std::max(value, 0) - gridItem->GetColumnIndex() + 1);
+void GridItemModelImpl::SetColumnEnd(int32_t value) {
+  // column end must be set after start. loader needs to make the method in
+  // order.
+  auto gridItem = AceType::DynamicCast<GridLayoutItemComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  CHECK_NULL_VOID(gridItem);
+  gridItem->SetColumnSpan(std::max(value, 0) - gridItem->GetColumnIndex() + 1);
 }
 
-void GridItemModelImpl::SetForceRebuild(bool value)
-{
-    auto gridItem =
-        AceType::DynamicCast<GridLayoutItemComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    CHECK_NULL_VOID(gridItem);
-    gridItem->SetForceRebuild(value);
+void GridItemModelImpl::SetForceRebuild(bool value) {
+  auto gridItem = AceType::DynamicCast<GridLayoutItemComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  CHECK_NULL_VOID(gridItem);
+  gridItem->SetForceRebuild(value);
 }
 
-void GridItemModelImpl::SetSelectable(bool value)
-{
-    auto gridItem =
-        AceType::DynamicCast<GridLayoutItemComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    CHECK_NULL_VOID(gridItem);
-    gridItem->SetSelectable(value);
+void GridItemModelImpl::SetSelectable(bool value) {
+  auto gridItem = AceType::DynamicCast<GridLayoutItemComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  CHECK_NULL_VOID(gridItem);
+  gridItem->SetSelectable(value);
 }
 
-void GridItemModelImpl::SetOnSelect(std::function<void(bool)>&& onSelect)
-{
-    auto gridItem =
-        AceType::DynamicCast<GridLayoutItemComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    CHECK_NULL_VOID(gridItem);
-    gridItem->SetOnSelectId(onSelect);
+void GridItemModelImpl::SetOnSelect(std::function<void(bool)> &&onSelect) {
+  auto gridItem = AceType::DynamicCast<GridLayoutItemComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  CHECK_NULL_VOID(gridItem);
+  gridItem->SetOnSelectId(onSelect);
 }
 
 } // namespace OHOS::Ace::Framework

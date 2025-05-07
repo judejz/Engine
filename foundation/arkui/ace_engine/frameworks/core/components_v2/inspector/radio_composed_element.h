@@ -22,22 +22,23 @@
 
 namespace OHOS::Ace::V2 {
 class ACE_EXPORT RadioComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(RadioComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(RadioComposedElement, InspectorComposedElement)
 
 public:
-    explicit RadioComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~RadioComposedElement() override = default;
+  explicit RadioComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~RadioComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetValue() const;
-    std::string GetChecked() const;
-    std::string GetWidth() const override;
-    std::string GetHeight() const override;
+  std::string GetValue() const;
+  std::string GetChecked() const;
+  std::string GetWidth() const override;
+  std::string GetHeight() const override;
 
 private:
-    RefPtr<RenderRadio> GetRenderRadio() const;
+  RefPtr<RenderRadio> GetRenderRadio() const;
 };
 } // namespace OHOS::Ace::V2
 

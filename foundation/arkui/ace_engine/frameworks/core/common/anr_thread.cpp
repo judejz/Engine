@@ -24,29 +24,25 @@ namespace {
 RefPtr<TaskRunnerAdapter> g_anrThread;
 } // namespace
 
-void AnrThread::Start()
-{
-    if (!g_anrThread) {
-        g_anrThread = TaskRunnerAdapterFactory::Create(false, "anr");
-    }
+void AnrThread::Start() {
+  if (!g_anrThread) {
+    g_anrThread = TaskRunnerAdapterFactory::Create(false, "anr");
+  }
 }
 
-void AnrThread::Stop()
-{
-    g_anrThread.Reset();
-}
+void AnrThread::Stop() { g_anrThread.Reset(); }
 
-bool AnrThread::PostTaskToTaskRunner(Task&& task, uint32_t delayTime, const std::string& name)
-{
-    if (!g_anrThread || !task) {
-        return false;
-    }
+bool AnrThread::PostTaskToTaskRunner(Task &&task, uint32_t delayTime,
+                                     const std::string &name) {
+  if (!g_anrThread || !task) {
+    return false;
+  }
 
-    if (delayTime > 0) {
-        g_anrThread->PostDelayedTask(std::move(task), delayTime, name);
-    } else {
-        g_anrThread->PostTask(std::move(task), name);
-    }
-    return true;
+  if (delayTime > 0) {
+    g_anrThread->PostDelayedTask(std::move(task), delayTime, name);
+  } else {
+    g_anrThread->PostTask(std::move(task), name);
+  }
+  return true;
 }
 } // namespace OHOS::Ace

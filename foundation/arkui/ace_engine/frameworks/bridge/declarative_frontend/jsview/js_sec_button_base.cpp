@@ -26,222 +26,212 @@ using OHOS::Ace::NG::SecurityComponentModelNG;
 using OHOS::Ace::NG::SecurityComponentTheme;
 
 namespace OHOS::Ace::Framework {
-void JSSecButtonBase::SetIconSize(const JSCallbackInfo& info)
-{
-    auto theme = GetTheme<SecurityComponentTheme>();
-    CHECK_NULL_VOID(theme);
+void JSSecButtonBase::SetIconSize(const JSCallbackInfo &info) {
+  auto theme = GetTheme<SecurityComponentTheme>();
+  CHECK_NULL_VOID(theme);
 
-    CalcDimension value;
-    if (!ParseJsDimensionVp(info[0], value)) {
-        SecurityComponentModelNG::SetIconSize(theme->GetIconSize());
-    } else {
-        SecurityComponentModelNG::SetIconSize(value);
-    }
+  CalcDimension value;
+  if (!ParseJsDimensionVp(info[0], value)) {
+    SecurityComponentModelNG::SetIconSize(theme->GetIconSize());
+  } else {
+    SecurityComponentModelNG::SetIconSize(value);
+  }
 }
 
-void JSSecButtonBase::SetIconColor(const JSCallbackInfo& info)
-{
-    auto theme = GetTheme<SecurityComponentTheme>();
-    CHECK_NULL_VOID(theme);
+void JSSecButtonBase::SetIconColor(const JSCallbackInfo &info) {
+  auto theme = GetTheme<SecurityComponentTheme>();
+  CHECK_NULL_VOID(theme);
 
-    Color color;
-    if (!ParseJsColor(info[0], color)) {
-        color = theme->GetIconColor();
-    }
-    SecurityComponentModelNG::SetIconColor(color);
+  Color color;
+  if (!ParseJsColor(info[0], color)) {
+    color = theme->GetIconColor();
+  }
+  SecurityComponentModelNG::SetIconColor(color);
 }
 
-void JSSecButtonBase::SetFontSize(const JSCallbackInfo& info)
-{
-    auto theme = GetTheme<SecurityComponentTheme>();
-    CHECK_NULL_VOID(theme);
+void JSSecButtonBase::SetFontSize(const JSCallbackInfo &info) {
+  auto theme = GetTheme<SecurityComponentTheme>();
+  CHECK_NULL_VOID(theme);
 
-    CalcDimension value;
-    if (!ParseJsDimensionFp(info[0], value)) {
-        SecurityComponentModelNG::SetFontSize(theme->GetFontSize());
-    } else {
-        SecurityComponentModelNG::SetFontSize(value);
-    }
+  CalcDimension value;
+  if (!ParseJsDimensionFp(info[0], value)) {
+    SecurityComponentModelNG::SetFontSize(theme->GetFontSize());
+  } else {
+    SecurityComponentModelNG::SetFontSize(value);
+  }
 }
 
-void JSSecButtonBase::SetFontStyle(const JSCallbackInfo& info)
-{
-    if (!info[0]->IsNumber()) {
-        SecurityComponentModelNG::SetFontStyle(Ace::FontStyle::NORMAL);
-        return;
-    }
-    uint32_t value = info[0]->ToNumber<uint32_t>();
-    if (value < static_cast<uint32_t>(Ace::FontStyle::NORMAL) ||
-        value > static_cast<uint32_t>(Ace::FontStyle::ITALIC)) {
-        SecurityComponentModelNG::SetFontStyle(Ace::FontStyle::NORMAL);
-        return;
-    }
-    SecurityComponentModelNG::SetFontStyle(static_cast<Ace::FontStyle>(value));
+void JSSecButtonBase::SetFontStyle(const JSCallbackInfo &info) {
+  if (!info[0]->IsNumber()) {
+    SecurityComponentModelNG::SetFontStyle(Ace::FontStyle::NORMAL);
+    return;
+  }
+  uint32_t value = info[0]->ToNumber<uint32_t>();
+  if (value < static_cast<uint32_t>(Ace::FontStyle::NORMAL) ||
+      value > static_cast<uint32_t>(Ace::FontStyle::ITALIC)) {
+    SecurityComponentModelNG::SetFontStyle(Ace::FontStyle::NORMAL);
+    return;
+  }
+  SecurityComponentModelNG::SetFontStyle(static_cast<Ace::FontStyle>(value));
 }
 
-void JSSecButtonBase::SetFontWeight(const JSCallbackInfo& info)
-{
-    if (!info[0]->IsString()) {
-        SecurityComponentModelNG::SetFontWeight(FontWeight::MEDIUM);
-        return;
-    }
-    std::string value = info[0]->ToString();
-    SecurityComponentModelNG::SetFontWeight(ConvertStrToFontWeight(value));
+void JSSecButtonBase::SetFontWeight(const JSCallbackInfo &info) {
+  if (!info[0]->IsString()) {
+    SecurityComponentModelNG::SetFontWeight(FontWeight::MEDIUM);
+    return;
+  }
+  std::string value = info[0]->ToString();
+  SecurityComponentModelNG::SetFontWeight(ConvertStrToFontWeight(value));
 }
 
-void JSSecButtonBase::SetFontFamily(const JSCallbackInfo& info)
-{
-    std::vector<std::string> fontFamilies;
-    if (!ParseJsFontFamilies(info[0], fontFamilies)) {
-        fontFamilies.emplace_back("HarmonyOS Sans");
-    }
-    SecurityComponentModelNG::SetFontFamily(fontFamilies);
+void JSSecButtonBase::SetFontFamily(const JSCallbackInfo &info) {
+  std::vector<std::string> fontFamilies;
+  if (!ParseJsFontFamilies(info[0], fontFamilies)) {
+    fontFamilies.emplace_back("HarmonyOS Sans");
+  }
+  SecurityComponentModelNG::SetFontFamily(fontFamilies);
 }
 
-void JSSecButtonBase::SetFontColor(const JSCallbackInfo& info)
-{
-    auto theme = GetTheme<SecurityComponentTheme>();
-    CHECK_NULL_VOID(theme);
+void JSSecButtonBase::SetFontColor(const JSCallbackInfo &info) {
+  auto theme = GetTheme<SecurityComponentTheme>();
+  CHECK_NULL_VOID(theme);
 
-    Color color;
-    if (!ParseJsColor(info[0], color)) {
-        color = theme->GetFontColor();
-    }
-    SecurityComponentModelNG::SetFontColor(color);
+  Color color;
+  if (!ParseJsColor(info[0], color)) {
+    color = theme->GetFontColor();
+  }
+  SecurityComponentModelNG::SetFontColor(color);
 }
 
-void JSSecButtonBase::SetLayoutDirection(const JSCallbackInfo& info)
-{
-    if (!info[0]->IsNumber()) {
-        SecurityComponentModelNG::SetTextIconLayoutDirection(
-            SecurityComponentLayoutDirection::HORIZONTAL);
-        return;
-    }
-    int32_t value = info[0]->ToNumber<int32_t>();
-    if ((value < static_cast<int32_t>(SecurityComponentLayoutDirection::HORIZONTAL)) ||
-        (value > static_cast<int32_t>(SecurityComponentLayoutDirection::VERTICAL))) {
-        SecurityComponentModelNG::SetTextIconLayoutDirection(
-            SecurityComponentLayoutDirection::HORIZONTAL);
-        return;
-    }
+void JSSecButtonBase::SetLayoutDirection(const JSCallbackInfo &info) {
+  if (!info[0]->IsNumber()) {
     SecurityComponentModelNG::SetTextIconLayoutDirection(
-        static_cast<SecurityComponentLayoutDirection>(value));
+        SecurityComponentLayoutDirection::HORIZONTAL);
+    return;
+  }
+  int32_t value = info[0]->ToNumber<int32_t>();
+  if ((value <
+       static_cast<int32_t>(SecurityComponentLayoutDirection::HORIZONTAL)) ||
+      (value >
+       static_cast<int32_t>(SecurityComponentLayoutDirection::VERTICAL))) {
+    SecurityComponentModelNG::SetTextIconLayoutDirection(
+        SecurityComponentLayoutDirection::HORIZONTAL);
+    return;
+  }
+  SecurityComponentModelNG::SetTextIconLayoutDirection(
+      static_cast<SecurityComponentLayoutDirection>(value));
 }
 
-void JSSecButtonBase::SetBackgroundColor(const JSCallbackInfo& info)
-{
-    auto theme = GetTheme<SecurityComponentTheme>();
-    CHECK_NULL_VOID(theme);
+void JSSecButtonBase::SetBackgroundColor(const JSCallbackInfo &info) {
+  auto theme = GetTheme<SecurityComponentTheme>();
+  CHECK_NULL_VOID(theme);
 
-    Color color;
-    if (!ParseJsColor(info[0], color)) {
-        color = theme->GetBackgroundColor();
-    }
-    SecurityComponentModelNG::SetBackgroundColor(color);
+  Color color;
+  if (!ParseJsColor(info[0], color)) {
+    color = theme->GetBackgroundColor();
+  }
+  SecurityComponentModelNG::SetBackgroundColor(color);
 }
 
-void JSSecButtonBase::SetBackgroundBorderStyle(const JSCallbackInfo& info)
-{
-    if (!info[0]->IsNumber()) {
-        SecurityComponentModelNG::SetBackgroundBorderStyle(BorderStyle::NONE);
-        return;
-    }
-    int32_t value = info[0]->ToNumber<int32_t>();
-    if ((value < static_cast<int32_t>(BorderStyle::SOLID)) ||
-        (value > static_cast<int32_t>(BorderStyle::NONE))) {
-        SecurityComponentModelNG::SetBackgroundBorderStyle(BorderStyle::NONE);
-        return;
-    }
-    SecurityComponentModelNG::SetBackgroundBorderStyle(static_cast<BorderStyle>(value));
+void JSSecButtonBase::SetBackgroundBorderStyle(const JSCallbackInfo &info) {
+  if (!info[0]->IsNumber()) {
+    SecurityComponentModelNG::SetBackgroundBorderStyle(BorderStyle::NONE);
+    return;
+  }
+  int32_t value = info[0]->ToNumber<int32_t>();
+  if ((value < static_cast<int32_t>(BorderStyle::SOLID)) ||
+      (value > static_cast<int32_t>(BorderStyle::NONE))) {
+    SecurityComponentModelNG::SetBackgroundBorderStyle(BorderStyle::NONE);
+    return;
+  }
+  SecurityComponentModelNG::SetBackgroundBorderStyle(
+      static_cast<BorderStyle>(value));
 }
 
-void JSSecButtonBase::SetBackgroundBorderWidth(const JSCallbackInfo& info)
-{
-    auto theme = GetTheme<SecurityComponentTheme>();
-    CHECK_NULL_VOID(theme);
+void JSSecButtonBase::SetBackgroundBorderWidth(const JSCallbackInfo &info) {
+  auto theme = GetTheme<SecurityComponentTheme>();
+  CHECK_NULL_VOID(theme);
 
-    CalcDimension value;
-    if (!ParseJsDimensionVp(info[0], value)) {
-        SecurityComponentModelNG::SetBackgroundBorderWidth(theme->GetBorderWidth());
-    } else {
-        SecurityComponentModelNG::SetBackgroundBorderWidth(value);
-    }
+  CalcDimension value;
+  if (!ParseJsDimensionVp(info[0], value)) {
+    SecurityComponentModelNG::SetBackgroundBorderWidth(theme->GetBorderWidth());
+  } else {
+    SecurityComponentModelNG::SetBackgroundBorderWidth(value);
+  }
 }
 
-void JSSecButtonBase::SetBackgroundBorderColor(const JSCallbackInfo& info)
-{
-    auto theme = GetTheme<SecurityComponentTheme>();
-    CHECK_NULL_VOID(theme);
+void JSSecButtonBase::SetBackgroundBorderColor(const JSCallbackInfo &info) {
+  auto theme = GetTheme<SecurityComponentTheme>();
+  CHECK_NULL_VOID(theme);
 
-    Color borderColor;
-    if (!ParseJsColor(info[0], borderColor)) {
-        borderColor = theme->GetBorderColor();
-    }
-    SecurityComponentModelNG::SetBackgroundBorderColor(borderColor);
+  Color borderColor;
+  if (!ParseJsColor(info[0], borderColor)) {
+    borderColor = theme->GetBorderColor();
+  }
+  SecurityComponentModelNG::SetBackgroundBorderColor(borderColor);
 }
 
-void JSSecButtonBase::SetBackgroundBorderRadius(const JSCallbackInfo& info)
-{
-    auto theme = GetTheme<SecurityComponentTheme>();
-    CHECK_NULL_VOID(theme);
+void JSSecButtonBase::SetBackgroundBorderRadius(const JSCallbackInfo &info) {
+  auto theme = GetTheme<SecurityComponentTheme>();
+  CHECK_NULL_VOID(theme);
 
-    CalcDimension value;
-    if (!ParseJsDimensionVp(info[0], value)) {
-        SecurityComponentModelNG::SetBackgroundBorderRadius(theme->GetBorderRadius());
-    } else {
-        SecurityComponentModelNG::SetBackgroundBorderRadius(value);
-    }
+  CalcDimension value;
+  if (!ParseJsDimensionVp(info[0], value)) {
+    SecurityComponentModelNG::SetBackgroundBorderRadius(
+        theme->GetBorderRadius());
+  } else {
+    SecurityComponentModelNG::SetBackgroundBorderRadius(value);
+  }
 }
 
-void JSSecButtonBase::SetBackgroundPadding(const JSCallbackInfo& info)
-{
-    if (info[0]->IsObject()) {
-        std::optional<CalcDimension> left;
-        std::optional<CalcDimension> right;
-        std::optional<CalcDimension> top;
-        std::optional<CalcDimension> bottom;
-        JSRef<JSObject> paddingObj = JSRef<JSObject>::Cast(info[0]);
+void JSSecButtonBase::SetBackgroundPadding(const JSCallbackInfo &info) {
+  if (info[0]->IsObject()) {
+    std::optional<CalcDimension> left;
+    std::optional<CalcDimension> right;
+    std::optional<CalcDimension> top;
+    std::optional<CalcDimension> bottom;
+    JSRef<JSObject> paddingObj = JSRef<JSObject>::Cast(info[0]);
 
-        CalcDimension leftDimen;
-        if (ParseJsDimensionVp(paddingObj->GetProperty("left"), leftDimen)) {
-            left = leftDimen;
-        }
-        CalcDimension rightDimen;
-        if (ParseJsDimensionVp(paddingObj->GetProperty("right"), rightDimen)) {
-            right = rightDimen;
-        }
-        CalcDimension topDimen;
-        if (ParseJsDimensionVp(paddingObj->GetProperty("top"), topDimen)) {
-            top = topDimen;
-        }
-        CalcDimension bottomDimen;
-        if (ParseJsDimensionVp(paddingObj->GetProperty("bottom"), bottomDimen)) {
-            bottom = bottomDimen;
-        }
-        if (left.has_value() || right.has_value() || top.has_value() || bottom.has_value()) {
-            SecurityComponentModelNG::SetBackgroundPadding(left, right, top, bottom);
-            return;
-        }
+    CalcDimension leftDimen;
+    if (ParseJsDimensionVp(paddingObj->GetProperty("left"), leftDimen)) {
+      left = leftDimen;
     }
+    CalcDimension rightDimen;
+    if (ParseJsDimensionVp(paddingObj->GetProperty("right"), rightDimen)) {
+      right = rightDimen;
+    }
+    CalcDimension topDimen;
+    if (ParseJsDimensionVp(paddingObj->GetProperty("top"), topDimen)) {
+      top = topDimen;
+    }
+    CalcDimension bottomDimen;
+    if (ParseJsDimensionVp(paddingObj->GetProperty("bottom"), bottomDimen)) {
+      bottom = bottomDimen;
+    }
+    if (left.has_value() || right.has_value() || top.has_value() ||
+        bottom.has_value()) {
+      SecurityComponentModelNG::SetBackgroundPadding(left, right, top, bottom);
+      return;
+    }
+  }
 
-    CalcDimension length;
-    if (!ParseJsDimensionVp(info[0], length)) {
-        SecurityComponentModelNG::SetBackgroundPadding(std::nullopt);
-    } else {
-        SecurityComponentModelNG::SetBackgroundPadding(length);
-    }
+  CalcDimension length;
+  if (!ParseJsDimensionVp(info[0], length)) {
+    SecurityComponentModelNG::SetBackgroundPadding(std::nullopt);
+  } else {
+    SecurityComponentModelNG::SetBackgroundPadding(length);
+  }
 }
 
-void JSSecButtonBase::SetTextIconSpace(const JSCallbackInfo& info)
-{
-    auto theme = GetTheme<SecurityComponentTheme>();
-    CHECK_NULL_VOID(theme);
+void JSSecButtonBase::SetTextIconSpace(const JSCallbackInfo &info) {
+  auto theme = GetTheme<SecurityComponentTheme>();
+  CHECK_NULL_VOID(theme);
 
-    CalcDimension length;
-    if (!ParseJsDimensionVp(info[0], length)) {
-        SecurityComponentModelNG::SetTextIconSpace(theme->GetTextIconSpace());
-    } else {
-        SecurityComponentModelNG::SetTextIconSpace(length);
-    }
+  CalcDimension length;
+  if (!ParseJsDimensionVp(info[0], length)) {
+    SecurityComponentModelNG::SetTextIconSpace(theme->GetTextIconSpace());
+  } else {
+    SecurityComponentModelNG::SetTextIconSpace(length);
+  }
 }
-}
+} // namespace OHOS::Ace::Framework

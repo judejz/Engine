@@ -25,8 +25,8 @@ namespace Rosen {
 namespace Drawing {
 class BlenderImpl : public BaseImpl {
 public:
-    BlenderImpl() noexcept {}
-    ~BlenderImpl() override {}
+  BlenderImpl() noexcept {}
+  ~BlenderImpl() override {}
 };
 } // namespace Drawing
 } // namespace Rosen

@@ -20,26 +20,21 @@
 #include "core/components_ng/pattern/radio/radio_pattern.h"
 
 namespace OHOS::Ace::NG {
-bool RadioAccessibilityProperty::IsCheckable() const
-{
-    return true;
+bool RadioAccessibilityProperty::IsCheckable() const { return true; }
+
+bool RadioAccessibilityProperty::IsChecked() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, false);
+  auto radioPaintProperty = frameNode->GetPaintProperty<RadioPaintProperty>();
+  CHECK_NULL_RETURN(frameNode, false);
+  return radioPaintProperty->GetRadioCheckValue();
 }
 
-bool RadioAccessibilityProperty::IsChecked() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, false);
-    auto radioPaintProperty = frameNode->GetPaintProperty<RadioPaintProperty>();
-    CHECK_NULL_RETURN(frameNode, false);
-    return radioPaintProperty->GetRadioCheckValue();
-}
-
-std::string RadioAccessibilityProperty::GetText() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, "");
-    auto radioEventHub = frameNode->GetEventHub<NG::RadioEventHub>();
-    auto value = radioEventHub ? radioEventHub->GetValue() : "";
-    return value;
+std::string RadioAccessibilityProperty::GetText() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, "");
+  auto radioEventHub = frameNode->GetEventHub<NG::RadioEventHub>();
+  auto value = radioEventHub ? radioEventHub->GetValue() : "";
+  return value;
 }
 } // namespace OHOS::Ace::NG

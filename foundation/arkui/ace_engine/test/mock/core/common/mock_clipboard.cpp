@@ -21,73 +21,81 @@ namespace OHOS::Ace {
 namespace {
 std::optional<std::string> saveData;
 } // namespace
-ClipboardProxy* ClipboardProxy::inst_ = nullptr;
+ClipboardProxy *ClipboardProxy::inst_ = nullptr;
 std::mutex ClipboardProxy::mutex_;
 
-ClipboardProxy* ClipboardProxy::GetInstance()
-{
+ClipboardProxy *ClipboardProxy::GetInstance() {
+  if (inst_ == nullptr) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (inst_ == nullptr) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (inst_ == nullptr) {
-            inst_ = new ClipboardProxy();
-        }
+      inst_ = new ClipboardProxy();
     }
-    return inst_;
+  }
+  return inst_;
 }
 
-void ClipboardProxy::SetDelegate(std::unique_ptr<ClipboardInterface>&& delegate)
-{
-    delegate_ = std::move(delegate);
+void ClipboardProxy::SetDelegate(
+    std::unique_ptr<ClipboardInterface> &&delegate) {
+  delegate_ = std::move(delegate);
 }
 
-RefPtr<Clipboard> ClipboardProxy::GetClipboard(const RefPtr<TaskExecutor>& taskExecutor) const
-{
-    auto clipboard = AceType::MakeRefPtr<MockClipBoard>(taskExecutor);
-    return clipboard;
+RefPtr<Clipboard>
+ClipboardProxy::GetClipboard(const RefPtr<TaskExecutor> &taskExecutor) const {
+  auto clipboard = AceType::MakeRefPtr<MockClipBoard>(taskExecutor);
+  return clipboard;
 }
 
-void MockClipBoard::HasData(const std::function<void(bool hasData)>& callback)
-{
-    if (callback) {
-        callback(saveData.has_value());
-    }
+void MockClipBoard::HasData(const std::function<void(bool hasData)> &callback) {
+  if (callback) {
+    callback(saveData.has_value());
+  }
 }
 
 void MockClipBoard::HasDataType(
-    const std::function<void(bool hasData)>& callback, const std::vector<std::string>& mimeTypes)
-{
-    if (callback) {
-        callback(saveData.has_value());
-    }
+    const std::function<void(bool hasData)> &callback,
+    const std::vector<std::string> &mimeTypes) {
+  if (callback) {
+    callback(saveData.has_value());
+  }
 }
 
-void MockClipBoard::SetData(const std::string& data, CopyOptions /* copyOption */, bool /* isDragData */)
-{
-    saveData = data;
+void MockClipBoard::SetData(const std::string &data,
+                            CopyOptions /* copyOption */,
+                            bool /* isDragData */) {
+  saveData = data;
 }
 
-void MockClipBoard::GetData(const std::function<void(const std::string&)>& callback, bool syncMode)
-{
-    if (callback) {
-        callback(saveData.value_or(""));
-    }
+void MockClipBoard::GetData(
+    const std::function<void(const std::string &)> &callback, bool syncMode) {
+  if (callback) {
+    callback(saveData.value_or(""));
+  }
 }
 
-void MockClipBoard::AddPixelMapRecord(const RefPtr<PasteDataMix>& pasteData, const RefPtr<PixelMap>& pixmap) {}
-void MockClipBoard::AddImageRecord(const RefPtr<PasteDataMix>& pasteData, const std::string& uri) {}
-void MockClipBoard::AddTextRecord(const RefPtr<PasteDataMix>& pasteData, const std::string& selectedStr) {}
-void MockClipBoard::AddSpanStringRecord(const RefPtr<PasteDataMix>& pasteData, std::vector<uint8_t>& data) {}
-void MockClipBoard::SetData(const RefPtr<PasteDataMix>& pasteData, CopyOptions copyOption) {}
-void MockClipBoard::GetData(const std::function<void(const std::string&, bool isLastRecord)>& textCallback,
-    const std::function<void(const RefPtr<PixelMap>&, bool isLastRecord)>& pixelMapCallback,
-    const std::function<void(const std::string&, bool isLastRecord)>& urlCallback, bool syncMode)
-{}
+void MockClipBoard::AddPixelMapRecord(const RefPtr<PasteDataMix> &pasteData,
+                                      const RefPtr<PixelMap> &pixmap) {}
+void MockClipBoard::AddImageRecord(const RefPtr<PasteDataMix> &pasteData,
+                                   const std::string &uri) {}
+void MockClipBoard::AddTextRecord(const RefPtr<PasteDataMix> &pasteData,
+                                  const std::string &selectedStr) {}
+void MockClipBoard::AddSpanStringRecord(const RefPtr<PasteDataMix> &pasteData,
+                                        std::vector<uint8_t> &data) {}
+void MockClipBoard::SetData(const RefPtr<PasteDataMix> &pasteData,
+                            CopyOptions copyOption) {}
+void MockClipBoard::GetData(
+    const std::function<void(const std::string &, bool isLastRecord)>
+        &textCallback,
+    const std::function<void(const RefPtr<PixelMap> &, bool isLastRecord)>
+        &pixelMapCallback,
+    const std::function<void(const std::string &, bool isLastRecord)>
+        &urlCallback,
+    bool syncMode) {}
 void MockClipBoard::GetSpanStringData(
-    const std::function<void(std::vector<uint8_t>&, const std::string&)>& callback, bool syncMode)
-{}
+    const std::function<void(std::vector<uint8_t> &, const std::string &)>
+        &callback,
+    bool syncMode) {}
 
-RefPtr<PasteDataMix> MockClipBoard::CreatePasteDataMix()
-{
-    return AceType::MakeRefPtr<PasteDataMix>();
+RefPtr<PasteDataMix> MockClipBoard::CreatePasteDataMix() {
+  return AceType::MakeRefPtr<PasteDataMix>();
 }
 } // namespace OHOS::Ace

@@ -21,111 +21,88 @@
 namespace OHOS::Rosen {
 class JsonWriter {
 public:
-    JsonWriter() = default;
-    ~JsonWriter() = default;
+  JsonWriter() = default;
+  ~JsonWriter() = default;
 
-    void PushObject()
-    {
-        stream_ << "{";
-    }
+  void PushObject() { stream_ << "{"; }
 
-    void PopObject()
-    {
-        char last;
-        stream_.seekg(-1, std::ios::end);
-        stream_ >> last;
-        if (last == ',') {
-            stream_.seekp(-1, std::ios::end);
-        }
-        stream_ << "},";
+  void PopObject() {
+    char last;
+    stream_.seekg(-1, std::ios::end);
+    stream_ >> last;
+    if (last == ',') {
+      stream_.seekp(-1, std::ios::end);
     }
+    stream_ << "},";
+  }
 
-    void PushArray()
-    {
-        stream_ << "[";
-    }
+  void PushArray() { stream_ << "["; }
 
-    void PopArray()
-    {
-        char last;
-        stream_.seekg(-1, std::ios::end);
-        stream_ >> last;
-        if (last == ',') {
-            stream_.seekp(-1, std::ios::end);
-        }
-        stream_ << "],";
+  void PopArray() {
+    char last;
+    stream_.seekg(-1, std::ios::end);
+    stream_ >> last;
+    if (last == ',') {
+      stream_.seekp(-1, std::ios::end);
     }
+    stream_ << "],";
+  }
 
-    template<typename T>
-    void Append(const T& value)
-    {
-        Write(value);
-        stream_ << ",";
-    }
+  template <typename T> void Append(const T &value) {
+    Write(value);
+    stream_ << ",";
+  }
 
-    JsonWriter& operator[](const std::string& key)
-    {
-        stream_ << "\"" << key << "\":";
-        return *this;
-    }
+  JsonWriter &operator[](const std::string &key) {
+    stream_ << "\"" << key << "\":";
+    return *this;
+  }
 
-    template<typename T>
-    JsonWriter& operator=(const T& value)
-    {
-        Write(value);
-        stream_ << ",";
-        return *this;
-    }
+  template <typename T> JsonWriter &operator=(const T &value) {
+    Write(value);
+    stream_ << ",";
+    return *this;
+  }
 
-    template<typename T>
-    JsonWriter& operator=(std::initializer_list<T>&& values)
-    {
-        PushArray();
-        for (const auto& value : values) {
-            Write(value);
-            stream_ << ",";
-        }
-        PopArray();
-        return *this;
+  template <typename T>
+  JsonWriter &operator=(std::initializer_list<T> &&values) {
+    PushArray();
+    for (const auto &value : values) {
+      Write(value);
+      stream_ << ",";
     }
+    PopArray();
+    return *this;
+  }
 
-    std::string GetDumpString()
-    {
-        char last;
-        stream_.seekg(-1, std::ios::end);
-        stream_ >> last;
-        if (last == ',') {
-            stream_.seekp(-1, std::ios::end);
-            stream_ << '\0';
-        }
-        return stream_.str();
+  std::string GetDumpString() {
+    char last;
+    stream_.seekg(-1, std::ios::end);
+    stream_ >> last;
+    if (last == ',') {
+      stream_.seekp(-1, std::ios::end);
+      stream_ << '\0';
     }
+    return stream_.str();
+  }
 
 private:
-    template<typename T>
-    void Write(const T& value)
-    {
-        stream_ << value;
-    }
+  template <typename T> void Write(const T &value) { stream_ << value; }
 
-    template<>
-    void Write(const float& value)
-    {
-        if (std::isinf(value) || std::isnan(value)) {
-            stream_ << "null";
-        } else {
-            stream_ << value;
-        }
+  template <> void Write(const float &value) {
+    if (std::isinf(value) || std::isnan(value)) {
+      stream_ << "null";
+    } else {
+      stream_ << value;
     }
+  }
 
-    template<>
-    void Write(const std::string& value)
-    {
-        stream_ << "\"" << value << "\"";
-    }
+  template <> void Write(const std::string &value) {
+    stream_ << "\"" << value << "\"";
+  }
 
 private:
-    std::stringstream stream_;
+  std::stringstream stream_;
 };
 } // namespace OHOS::Rosen
 

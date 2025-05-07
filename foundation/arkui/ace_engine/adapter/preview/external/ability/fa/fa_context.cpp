@@ -17,27 +17,22 @@
 
 namespace OHOS::Ace {
 FaContext::FaContext()
-    : appInfo_(Referenced::MakeRefPtr<FaAppInfo>()), hapModuleInfo_(Referenced::MakeRefPtr<FaHapModuleInfo>())
-{}
+    : appInfo_(Referenced::MakeRefPtr<FaAppInfo>()),
+      hapModuleInfo_(Referenced::MakeRefPtr<FaHapModuleInfo>()) {}
 
-void FaContext::Parse(const std::string& contents)
-{
-    auto rootJson = JsonUtil::ParseJsonString(contents);
-    if (!rootJson || !rootJson->IsValid()) {
-        LOGW("The format of fa application config is illegal.");
-        return;
-    }
-    appInfo_->Parse(rootJson->GetValue("app"));
-    hapModuleInfo_->Parse(rootJson->GetValue("module"));
+void FaContext::Parse(const std::string &contents) {
+  auto rootJson = JsonUtil::ParseJsonString(contents);
+  if (!rootJson || !rootJson->IsValid()) {
+    LOGW("The format of fa application config is illegal.");
+    return;
+  }
+  appInfo_->Parse(rootJson->GetValue("app"));
+  hapModuleInfo_->Parse(rootJson->GetValue("module"));
 }
 
-const RefPtr<FaAppInfo>& FaContext::GetAppInfo() const
-{
-    return appInfo_;
-}
+const RefPtr<FaAppInfo> &FaContext::GetAppInfo() const { return appInfo_; }
 
-const RefPtr<FaHapModuleInfo>& FaContext::GetHapModuleInfo() const
-{
-    return hapModuleInfo_;
+const RefPtr<FaHapModuleInfo> &FaContext::GetHapModuleInfo() const {
+  return hapModuleInfo_;
 }
 } // namespace OHOS::Ace

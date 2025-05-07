@@ -19,80 +19,77 @@
 #include "base/utils/utils.h"
 
 namespace OHOS::Ace::NG {
-    
+
 struct VectorF {
-    VectorF(float xF, float yF) : x(xF), y(yF) {}
+  VectorF(float xF, float yF) : x(xF), y(yF) {}
 
-    bool operator==(const VectorF& other) const
-    {
-        return NearEqual(x, other.x) && NearEqual(y, other.y);
-    }
+  bool operator==(const VectorF &other) const {
+    return NearEqual(x, other.x) && NearEqual(y, other.y);
+  }
 
-    VectorF operator*(float value) const
-    {
-        return VectorF(x * value, y * value);
-    }
+  VectorF operator*(float value) const { return VectorF(x * value, y * value); }
 
-    float x = 0.0f;
-    float y = 0.0f;
+  float x = 0.0f;
+  float y = 0.0f;
 };
 
 struct Vector3F {
-    Vector3F() = default;
-    Vector3F(float xF, float yF, float zF) : x(xF), y(yF), z(zF) {}
+  Vector3F() = default;
+  Vector3F(float xF, float yF, float zF) : x(xF), y(yF), z(zF) {}
 
-    bool operator==(const Vector3F& other) const
-    {
-        return NearEqual(x, other.x) && NearEqual(y, other.y) && NearEqual(z, other.z);
+  bool operator==(const Vector3F &other) const {
+    return NearEqual(x, other.x) && NearEqual(y, other.y) &&
+           NearEqual(z, other.z);
+  }
+
+  float operator[](int32_t index) const {
+    switch (index) {
+    case 0:
+      return x;
+    case 1:
+      return y;
+    case 2:
+      return z;
+    default:
+      return 0.0f;
     }
+  }
 
-    float operator[](int32_t index) const
-    {
-        switch (index) {
-            case 0:
-                return x;
-            case 1:
-                return y;
-            case 2:
-                return z;
-            default:
-                return 0.0f;
-        }
-    }
-
-    float x = 0.0f;
-    float y = 0.0f;
-    float z = 0.0f;
+  float x = 0.0f;
+  float y = 0.0f;
+  float z = 0.0f;
 };
 
 struct Vector4F {
-    Vector4F(float xF, float yF, float zF, float wF) : x(xF), y(yF), z(zF), w(wF) {}
+  Vector4F(float xF, float yF, float zF, float wF)
+      : x(xF), y(yF), z(zF), w(wF) {}
 
-    bool operator==(const Vector4F& other) const
-    {
-        return NearEqual(x, other.x) && NearEqual(y, other.y) && NearEqual(z, other.z) && NearEqual(w, other.w);
-    }
+  bool operator==(const Vector4F &other) const {
+    return NearEqual(x, other.x) && NearEqual(y, other.y) &&
+           NearEqual(z, other.z) && NearEqual(w, other.w);
+  }
 
-    float x = 0.0f;
-    float y = 0.0f;
-    float z = 0.0f;
-    float w = 0.0f;
+  float x = 0.0f;
+  float y = 0.0f;
+  float z = 0.0f;
+  float w = 0.0f;
 };
 
 struct Vector5F {
-    Vector5F(float xF, float yF, float zF, float wF, float vF) : x(xF), y(yF), z(zF), w(wF), v(vF) {}
+  Vector5F(float xF, float yF, float zF, float wF, float vF)
+      : x(xF), y(yF), z(zF), w(wF), v(vF) {}
 
-    bool operator==(const Vector5F& other) const
-    {
-        return NearEqual(x, other.x) && NearEqual(y, other.y) && NearEqual(z, other.z) &&
-            NearEqual(w, other.w) && NearEqual(v, other.v);
-    }
+  bool operator==(const Vector5F &other) const {
+    return NearEqual(x, other.x) && NearEqual(y, other.y) &&
+           NearEqual(z, other.z) && NearEqual(w, other.w) &&
+           NearEqual(v, other.v);
+  }
 
-    float x = 0.0f;
-    float y = 0.0f;
-    float z = 0.0f;
-    float w = 0.0f;
-    float v = 0.0f;
+  float x = 0.0f;
+  float y = 0.0f;
+  float z = 0.0f;
+  float w = 0.0f;
+  float v = 0.0f;
 };
 
 } // namespace OHOS::Ace::NG

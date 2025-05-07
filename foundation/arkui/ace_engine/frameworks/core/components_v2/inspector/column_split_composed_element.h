@@ -24,29 +24,28 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT ColumnSplitComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(ColumnSplitComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(ColumnSplitComposedElement, InspectorComposedElement)
 
 public:
-    explicit ColumnSplitComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~ColumnSplitComposedElement() override = default;
+  explicit ColumnSplitComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~ColumnSplitComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetResizable() const;
+  std::string GetResizable() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return InspectorComposedElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return InspectorComposedElement::TypeId();
+  }
 
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<ColumnSplitElement>(ColumnSplitElement::TypeId());
-    }
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<ColumnSplitElement>(ColumnSplitElement::TypeId());
+  }
 
 private:
-    RefPtr<RenderColumnSplit> GetRenderColumnSplit() const;
+  RefPtr<RenderColumnSplit> GetRenderColumnSplit() const;
 };
 
 } // namespace OHOS::Ace::V2

@@ -24,22 +24,22 @@ namespace OHOS {
 namespace AbilityRuntime {
 class JsModuleReader {
 public:
+  explicit JsModuleReader(const std::string &bundleName);
+  ~JsModuleReader() = default;
 
-    explicit JsModuleReader(const std::string& bundleName);
-    ~JsModuleReader() = default;
+  JsModuleReader(const JsModuleReader &) = default;
+  JsModuleReader(JsModuleReader &&) = default;
+  JsModuleReader &operator=(const JsModuleReader &) = default;
+  JsModuleReader &operator=(JsModuleReader &&) = default;
 
-    JsModuleReader(const JsModuleReader&) = default;
-    JsModuleReader(JsModuleReader&&) = default;
-    JsModuleReader& operator=(const JsModuleReader&) = default;
-    JsModuleReader& operator=(JsModuleReader&&) = default;
-
-    bool operator()(const std::string& inputPath, uint8_t **buff, size_t *buffSize, std::string& errorMsg);
+  bool operator()(const std::string &inputPath, uint8_t **buff,
+                  size_t *buffSize, std::string &errorMsg);
 
 private:
-    std::string GetModuleName(const std::string& inputPath) const;
+  std::string GetModuleName(const std::string &inputPath) const;
 
-    std::string bundleName_;
-    std::vector<uint8_t> moduleBuffer_;
+  std::string bundleName_;
+  std::vector<uint8_t> moduleBuffer_;
 };
 } // namespace AbilityRuntime
 } // namespace OHOS

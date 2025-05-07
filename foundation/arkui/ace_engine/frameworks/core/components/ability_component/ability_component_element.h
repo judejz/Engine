@@ -21,7 +21,7 @@
 namespace OHOS::Ace {
 
 class AbilityComponentElement : public RenderElement {
-    DECLARE_ACE_TYPE(AbilityComponentElement, RenderElement);
+  DECLARE_ACE_TYPE(AbilityComponentElement, RenderElement);
 };
 
 } // namespace OHOS::Ace

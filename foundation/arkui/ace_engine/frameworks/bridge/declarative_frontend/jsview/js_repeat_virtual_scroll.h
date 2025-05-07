@@ -23,11 +23,11 @@ namespace OHOS::Ace::Framework {
 
 class JSRepeatVirtualScroll {
 public:
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 
-    static void Create(const JSCallbackInfo& info);
-    static void UpdateRenderState(const JSCallbackInfo& info);
-    static void OnMove(const JSCallbackInfo& info);
+  static void Create(const JSCallbackInfo &info);
+  static void UpdateRenderState(const JSCallbackInfo &info);
+  static void OnMove(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

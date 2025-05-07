@@ -26,40 +26,34 @@ using OnStateChangeEvent = std::function<void(bool)>;
 using OnDestinationChangeEvent = std::function<void()>;
 
 class NavRouterEventHub : public EventHub {
-    DECLARE_ACE_TYPE(NavRouterEventHub, EventHub)
+  DECLARE_ACE_TYPE(NavRouterEventHub, EventHub)
 public:
-    void SetOnStateChange(OnStateChangeEvent&& changeEvent)
-    {
-        onStateChangeEvent_ = changeEvent;
-    }
+  void SetOnStateChange(OnStateChangeEvent &&changeEvent) {
+    onStateChangeEvent_ = changeEvent;
+  }
 
-    const OnStateChangeEvent& GetOnStateChange()
-    {
-        return onStateChangeEvent_;
-    }
+  const OnStateChangeEvent &GetOnStateChange() { return onStateChangeEvent_; }
 
-    void FireChangeEvent(bool isActivated) const
-    {
-        if (onStateChangeEvent_) {
-            onStateChangeEvent_(isActivated);
-        }
+  void FireChangeEvent(bool isActivated) const {
+    if (onStateChangeEvent_) {
+      onStateChangeEvent_(isActivated);
     }
+  }
 
-    void SetOnDestinationChange(OnDestinationChangeEvent&& onDestinationChangeEvent)
-    {
-        onDestinationChangeEvent_ = onDestinationChangeEvent;
-    }
+  void
+  SetOnDestinationChange(OnDestinationChangeEvent &&onDestinationChangeEvent) {
+    onDestinationChangeEvent_ = onDestinationChangeEvent;
+  }
 
-    void FireDestinationChangeEvent() const
-    {
-        if (onDestinationChangeEvent_) {
-            onDestinationChangeEvent_();
-        }
+  void FireDestinationChangeEvent() const {
+    if (onDestinationChangeEvent_) {
+      onDestinationChangeEvent_();
     }
+  }
 
 private:
-    OnStateChangeEvent onStateChangeEvent_;
-    OnDestinationChangeEvent onDestinationChangeEvent_;
+  OnStateChangeEvent onStateChangeEvent_;
+  OnDestinationChangeEvent onDestinationChangeEvent_;
 };
 
 } // namespace OHOS::Ace::NG

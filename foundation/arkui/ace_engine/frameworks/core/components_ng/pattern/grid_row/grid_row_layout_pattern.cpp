@@ -23,36 +23,34 @@
 namespace OHOS::Ace::NG {
 namespace {} // namespace
 
-void GridRowLayoutPattern::OnAttachToFrameNode()
-{
-    Pattern::OnAttachToFrameNode();
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    if (pipeline && !callbackId_.has_value()) {
-        callbackId_ = pipeline->RegisterSurfaceChangedCallback(
-            [weak = WeakClaim(this)](
-                int32_t width, int32_t height, int32_t oldWidth, int32_t oldHeight, WindowSizeChangeReason type) {
-                auto gridRow = weak.Upgrade();
-                if (gridRow) {
-                    gridRow->MarkDirty();
-                }
-            });
-    }
+void GridRowLayoutPattern::OnAttachToFrameNode() {
+  Pattern::OnAttachToFrameNode();
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  if (pipeline && !callbackId_.has_value()) {
+    callbackId_ = pipeline->RegisterSurfaceChangedCallback(
+        [weak = WeakClaim(this)](int32_t width, int32_t height,
+                                 int32_t oldWidth, int32_t oldHeight,
+                                 WindowSizeChangeReason type) {
+          auto gridRow = weak.Upgrade();
+          if (gridRow) {
+            gridRow->MarkDirty();
+          }
+        });
+  }
 }
 
-void GridRowLayoutPattern::OnDetachFromFrameNode(FrameNode* node)
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    if (callbackId_.has_value()) {
-        pipeline->UnregisterSurfaceChangedCallback(callbackId_.value_or(-1));
-    }
+void GridRowLayoutPattern::OnDetachFromFrameNode(FrameNode *node) {
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  if (callbackId_.has_value()) {
+    pipeline->UnregisterSurfaceChangedCallback(callbackId_.value_or(-1));
+  }
 }
 
-void GridRowLayoutPattern::MarkDirty()
-{
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+void GridRowLayoutPattern::MarkDirty() {
+  auto host = GetHost();
+  CHECK_NULL_VOID(host);
+  host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
 }
 } // namespace OHOS::Ace::NG

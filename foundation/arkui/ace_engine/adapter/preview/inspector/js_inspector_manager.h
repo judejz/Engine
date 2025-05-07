@@ -30,39 +30,45 @@
 namespace OHOS::Ace::Framework {
 
 class JsInspectorManager : public AccessibilityNodeManager {
-    DECLARE_ACE_TYPE(JsInspectorManager, AccessibilityNodeManager);
+  DECLARE_ACE_TYPE(JsInspectorManager, AccessibilityNodeManager);
 
 public:
-    JsInspectorManager() = default;
-    ~JsInspectorManager() override = default;
+  JsInspectorManager() = default;
+  ~JsInspectorManager() override = default;
 
-    void InitializeCallback() override;
+  void InitializeCallback() override;
 
 private:
-    void AssembleJSONTree(std::string& jsonStr);
-    std::unique_ptr<JsonValue> GetChildrenJson(RefPtr<AccessibilityNode> node);
-    std::unique_ptr<JsonValue> GetChildJson(RefPtr<AccessibilityNode> node);
-    void AssembleDefaultJSONTree(std::string& jsonStr);
+  void AssembleJSONTree(std::string &jsonStr);
+  std::unique_ptr<JsonValue> GetChildrenJson(RefPtr<AccessibilityNode> node);
+  std::unique_ptr<JsonValue> GetChildJson(RefPtr<AccessibilityNode> node);
+  void AssembleDefaultJSONTree(std::string &jsonStr);
 
-    bool OperateComponent(const std::string& attrsJson);
-    bool OperateRootComponent(RefPtr<Component> newComponent);
-    bool OperateGeneralComponent(
-        int32_t parentID, int32_t slot, std::string& operateType, RefPtr<Component> newComponent);
-    bool OperateGeneralUINode(RefPtr<NG::UINode> parent, int32_t slot, RefPtr<NG::UINode> newChild);
-    RefPtr<Component> GetNewComponentWithJsCode(const std::unique_ptr<JsonValue>& root);
-    RefPtr<NG::UINode> GetNewFrameNodeWithJsCode(const std::unique_ptr<JsonValue>& root);
-    RefPtr<V2::InspectorComposedElement> GetInspectorElementById(NodeId nodeId);
-    WeakPtr<Element> GetRootElement();
-    const RefPtr<NG::UINode> GetRootUINode();
-    void GetAttrsAndStyles(std::unique_ptr<JsonValue>& jsonNode, const RefPtr<AccessibilityNode>& node);
-    void GetAttrsAndStylesV2(std::unique_ptr<JsonValue>& jsonNode, const RefPtr<AccessibilityNode>& node);
-    std::string UpdateNodeRectStrInfo(const RefPtr<AccessibilityNode> node);
-    std::string UpdateNodeRectStrInfoV2(const RefPtr<AccessibilityNode> node);
-    std::string ConvertStrToPropertyType(std::string& typeValue);
-    std::string ConvertPseudoClassStyle(const std::string pseudoClassValue);
-    Rect deviceRect_;
-    std::unordered_map<int32_t, int32_t> slots_;
-    std::unordered_map<int32_t, WeakPtr<NG::UINode>> parents_;
+  bool OperateComponent(const std::string &attrsJson);
+  bool OperateRootComponent(RefPtr<Component> newComponent);
+  bool OperateGeneralComponent(int32_t parentID, int32_t slot,
+                               std::string &operateType,
+                               RefPtr<Component> newComponent);
+  bool OperateGeneralUINode(RefPtr<NG::UINode> parent, int32_t slot,
+                            RefPtr<NG::UINode> newChild);
+  RefPtr<Component>
+  GetNewComponentWithJsCode(const std::unique_ptr<JsonValue> &root);
+  RefPtr<NG::UINode>
+  GetNewFrameNodeWithJsCode(const std::unique_ptr<JsonValue> &root);
+  RefPtr<V2::InspectorComposedElement> GetInspectorElementById(NodeId nodeId);
+  WeakPtr<Element> GetRootElement();
+  const RefPtr<NG::UINode> GetRootUINode();
+  void GetAttrsAndStyles(std::unique_ptr<JsonValue> &jsonNode,
+                         const RefPtr<AccessibilityNode> &node);
+  void GetAttrsAndStylesV2(std::unique_ptr<JsonValue> &jsonNode,
+                           const RefPtr<AccessibilityNode> &node);
+  std::string UpdateNodeRectStrInfo(const RefPtr<AccessibilityNode> node);
+  std::string UpdateNodeRectStrInfoV2(const RefPtr<AccessibilityNode> node);
+  std::string ConvertStrToPropertyType(std::string &typeValue);
+  std::string ConvertPseudoClassStyle(const std::string pseudoClassValue);
+  Rect deviceRect_;
+  std::unordered_map<int32_t, int32_t> slots_;
+  std::unordered_map<int32_t, WeakPtr<NG::UINode>> parents_;
 };
 
 } // namespace OHOS::Ace::Framework

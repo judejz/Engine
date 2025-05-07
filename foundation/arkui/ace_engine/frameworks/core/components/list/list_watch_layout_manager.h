@@ -26,27 +26,28 @@
 namespace OHOS::Ace {
 
 class ListWatchLayoutManager : public ListLayoutManager {
-    DECLARE_ACE_TYPE(ListWatchLayoutManager, ListLayoutManager);
+  DECLARE_ACE_TYPE(ListWatchLayoutManager, ListLayoutManager);
 
 public:
-    explicit ListWatchLayoutManager(RenderList& renderList);
-    ~ListWatchLayoutManager() override = default;
-    void PerformLayout() override;
+  explicit ListWatchLayoutManager(RenderList &renderList);
+  ~ListWatchLayoutManager() override = default;
+  void PerformLayout() override;
 
-    double AdjustLayoutSize(double size) override;
+  double AdjustLayoutSize(double size) override;
 
 protected:
-    void SetChildPosition(const RefPtr<RenderNode>& child, int32_t index, double mainSize) override;
+  void SetChildPosition(const RefPtr<RenderNode> &child, int32_t index,
+                        double mainSize) override;
 
 private:
-    void HandleItemStateAndEffect();
-    void CalculateItemState(RefPtr<RenderNode>& item);
-    void MarkAllItemBlur();
-    double GetFirstChildSize(RefPtr<RenderNode>& itemChild);
-    bool IsPlatformFive();
+  void HandleItemStateAndEffect();
+  void CalculateItemState(RefPtr<RenderNode> &item);
+  void MarkAllItemBlur();
+  double GetFirstChildSize(RefPtr<RenderNode> &itemChild);
+  bool IsPlatformFive();
 
-    double firstChildSize_ = 0.0;
-    double lastChildSize_ = 0.0;
+  double firstChildSize_ = 0.0;
+  double lastChildSize_ = 0.0;
 };
 
 } // namespace OHOS::Ace

@@ -35,8 +35,8 @@ namespace OHOS::Ace::Framework {
 using std::shared_ptr;
 
 struct PromiseCallback final {
-    shared_ptr<JsValue> resolveCallback;
-    shared_ptr<JsValue> rejectCallback;
+  shared_ptr<JsValue> resolveCallback;
+  shared_ptr<JsValue> rejectCallback;
 };
 
 using EventCallbackMap = std::map<int32_t, shared_ptr<JsValue>>;
@@ -44,96 +44,116 @@ using ModuleCallbackMap = std::map<int32_t, PromiseCallback>;
 using RequestIdCallbackIdMap = std::map<int32_t, int32_t>;
 
 enum class ParseJsDataResult {
-    PARSE_JS_SUCCESS = 0,
-    PARSE_JS_ERR_UNSUPPORTED_TYPE = 101,
-    PARSE_JS_ERR_TOO_MANY_PARAM = 102,
+  PARSE_JS_SUCCESS = 0,
+  PARSE_JS_ERR_UNSUPPORTED_TYPE = 101,
+  PARSE_JS_ERR_TOO_MANY_PARAM = 102,
 };
 
 class JsiDeclarativeGroupJsBridge : public GroupJsBridge {
-    DECLARE_ACE_TYPE(JsiDeclarativeGroupJsBridge, GroupJsBridge)
+  DECLARE_ACE_TYPE(JsiDeclarativeGroupJsBridge, GroupJsBridge)
 
-    enum GroupType {
-        MODULE_GROUP = 0,
-        EVENT_GROUP = 1,
-    };
+  enum GroupType {
+    MODULE_GROUP = 0,
+    EVENT_GROUP = 1,
+  };
 
 public:
-    JsiDeclarativeGroupJsBridge() = default;
-    ~JsiDeclarativeGroupJsBridge() override = default;
+  JsiDeclarativeGroupJsBridge() = default;
+  ~JsiDeclarativeGroupJsBridge() override = default;
 
-    int32_t InitializeGroupJsBridge(const shared_ptr<JsRuntime>& runtime);
+  int32_t InitializeGroupJsBridge(const shared_ptr<JsRuntime> &runtime);
 
-    void TriggerModuleJsCallback(int32_t callbackId, int32_t code, std::vector<uint8_t>&& messageData) override;
+  void TriggerModuleJsCallback(int32_t callbackId, int32_t code,
+                               std::vector<uint8_t> &&messageData) override;
 
-    void TriggerModulePluginGetErrorCallback(
-        int32_t callbackId, int32_t errorCode, std::string&& errorMessage) override;
+  void TriggerModulePluginGetErrorCallback(int32_t callbackId,
+                                           int32_t errorCode,
+                                           std::string &&errorMessage) override;
 
-    void TriggerEventJsCallback(int32_t callbackId, int32_t code, std::vector<uint8_t>&& eventData) override;
+  void TriggerEventJsCallback(int32_t callbackId, int32_t code,
+                              std::vector<uint8_t> &&eventData) override;
 
-    void LoadPluginJsCode(std::string&& jsCode) override;
+  void LoadPluginJsCode(std::string &&jsCode) override;
 
-    void LoadPluginJsByteCode(std::vector<uint8_t>&& jsCode, std::vector<int32_t>&& jsCodeLen) override;
+  void LoadPluginJsByteCode(std::vector<uint8_t> &&jsCode,
+                            std::vector<int32_t> &&jsCodeLen) override;
 
-    void Destroy() override;
+  void Destroy() override;
 
 #if defined(PREVIEW)
-    void TriggerModuleJsCallbackPreview(int32_t callbackId, int32_t code, ResponseData responseData) override;
-    void GetRequestData(const shared_ptr<JsValue>& valObject, OHOS::Ace::RequestData& requestData);
-    ParseJsDataResult ParseRequestData(
-    int32_t argc, const std::vector<shared_ptr<JsValue>>& argv, OHOS::Ace::RequestData& requestData, int32_t requestId);
+  void TriggerModuleJsCallbackPreview(int32_t callbackId, int32_t code,
+                                      ResponseData responseData) override;
+  void GetRequestData(const shared_ptr<JsValue> &valObject,
+                      OHOS::Ace::RequestData &requestData);
+  ParseJsDataResult
+  ParseRequestData(int32_t argc, const std::vector<shared_ptr<JsValue>> &argv,
+                   OHOS::Ace::RequestData &requestData, int32_t requestId);
 #endif
 
 private:
-    int32_t GetPendingCallbackIdAndIncrement()
-    {
-        return pendingCallbackId_++;
-    }
+  int32_t GetPendingCallbackIdAndIncrement() { return pendingCallbackId_++; }
 
-    // Js bridge functions are used for the mapping between the Js and CPP functions.
-    int32_t LoadJsBridgeFunction();
+  // Js bridge functions are used for the mapping between the Js and CPP
+  // functions.
+  int32_t LoadJsBridgeFunction();
 
-    bool SetModuleGroupCallbackFuncs(const std::vector<shared_ptr<JsValue>>& argv, int32_t resolveCallbackIndex,
-        int32_t rejectCallbackIndex, int32_t callbackId);
-    bool SetEventGroupCallBackFuncs(const shared_ptr<JsRuntime>& runtime,
-        const shared_ptr<JsValue>& localEventCallbackFunc, int32_t callbackId, int32_t requestId);
+  bool SetModuleGroupCallbackFuncs(const std::vector<shared_ptr<JsValue>> &argv,
+                                   int32_t resolveCallbackIndex,
+                                   int32_t rejectCallbackIndex,
+                                   int32_t callbackId);
+  bool
+  SetEventGroupCallBackFuncs(const shared_ptr<JsRuntime> &runtime,
+                             const shared_ptr<JsValue> &localEventCallbackFunc,
+                             int32_t callbackId, int32_t requestId);
 
-    void RemoveEventGroupCallBackFuncs(int32_t callbackId);
-    void AddRequestIdCallbackIdRelation(int32_t callbackId, int32_t requestId);
-    void RemoveRequestIdCallbackIdRelation(int32_t requestId, bool removeEventCallback);
+  void RemoveEventGroupCallBackFuncs(int32_t callbackId);
+  void AddRequestIdCallbackIdRelation(int32_t callbackId, int32_t requestId);
+  void RemoveRequestIdCallbackIdRelation(int32_t requestId,
+                                         bool removeEventCallback);
 
-    void CallModuleJsCallback(int32_t callbackId, int32_t code, const shared_ptr<JsValue>& callBackResult);
-    void CallEventJsCallback(int32_t callbackId, std::vector<uint8_t>&& data);
+  void CallModuleJsCallback(int32_t callbackId, int32_t code,
+                            const shared_ptr<JsValue> &callBackResult);
+  void CallEventJsCallback(int32_t callbackId, std::vector<uint8_t> &&data);
 
-    ParseJsDataResult ParseJsPara(const shared_ptr<JsRuntime>& runtime, const std::vector<shared_ptr<JsValue>>& argv,
-        int32_t beginIndex, int32_t requestId, std::vector<CodecData>& arguments);
+  ParseJsDataResult ParseJsPara(const shared_ptr<JsRuntime> &runtime,
+                                const std::vector<shared_ptr<JsValue>> &argv,
+                                int32_t beginIndex, int32_t requestId,
+                                std::vector<CodecData> &arguments);
 
-    // process when parse data from js engine failed
-    static void ProcessParseJsError(
-        ParseJsDataResult errorType, const shared_ptr<JsRuntime>& runtime, int32_t callbackId);
+  // process when parse data from js engine failed
+  static void ProcessParseJsError(ParseJsDataResult errorType,
+                                  const shared_ptr<JsRuntime> &runtime,
+                                  int32_t callbackId);
 
-    // JsSendGroupMessage is mapped to the Js function[SendGroupMessage]
-    // contains three parameters: groupName, message, callback function
-    static shared_ptr<JsValue> ProcessJsRequest(const shared_ptr<JsRuntime>& runtime,
-        const shared_ptr<JsValue>& thisObj, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
+  // JsSendGroupMessage is mapped to the Js function[SendGroupMessage]
+  // contains three parameters: groupName, message, callback function
+  static shared_ptr<JsValue>
+  ProcessJsRequest(const shared_ptr<JsRuntime> &runtime,
+                   const shared_ptr<JsValue> &thisObj,
+                   const std::vector<shared_ptr<JsValue>> &argv, int32_t argc);
 
-    // JsSendGroupMessage is mapped to the Js function[SendGroupMessageSync]
-    // contains three parameters: groupName, message, params
-    static shared_ptr<JsValue> ProcessJsRequestSync(const shared_ptr<JsRuntime>& runtime,
-        const shared_ptr<JsValue>& thisObj, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
+  // JsSendGroupMessage is mapped to the Js function[SendGroupMessageSync]
+  // contains three parameters: groupName, message, params
+  static shared_ptr<JsValue> ProcessJsRequestSync(
+      const shared_ptr<JsRuntime> &runtime, const shared_ptr<JsValue> &thisObj,
+      const std::vector<shared_ptr<JsValue>> &argv, int32_t argc);
 
-    static std::string SerializationObjectToString(
-        const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& val);
+  static std::string
+  SerializationObjectToString(const shared_ptr<JsRuntime> &runtime,
+                              const shared_ptr<JsValue> &val);
 
-    EventCallbackMap eventCallBackFuncs_;
-    ModuleCallbackMap moduleCallBackFuncs_;
-    RequestIdCallbackIdMap requestIdCallbackIdMap_;
-    std::atomic_int pendingCallbackId_;
+  EventCallbackMap eventCallBackFuncs_;
+  ModuleCallbackMap moduleCallBackFuncs_;
+  RequestIdCallbackIdMap requestIdCallbackIdMap_;
+  std::atomic_int pendingCallbackId_;
 
-    shared_ptr<JsRuntime> runtime_;
+  shared_ptr<JsRuntime> runtime_;
 #if defined(PREVIEW)
-    static const LinearMapNode<void (*)(const char*, RequestData&)> fetchRequestDataMap1[];
-    static const LinearMapNode<void (*)(shared_ptr<JsRuntime>,
-        const shared_ptr<JsValue>&, RequestData&)> fetchRequestDataMap2[];
+  static const LinearMapNode<void (*)(const char *, RequestData &)>
+      fetchRequestDataMap1[];
+  static const LinearMapNode<void (*)(
+      shared_ptr<JsRuntime>, const shared_ptr<JsValue> &, RequestData &)>
+      fetchRequestDataMap2[];
 #endif
 };
 

@@ -25,20 +25,18 @@ namespace OHOS {
 namespace Rosen {
 class RSThreadHandlerGeneric final : public RSThreadHandler {
 public:
-    RSThreadHandlerGeneric();
-    ~RSThreadHandlerGeneric() override = default;
-    RSTaskHandle CreateTask(const RSTaskMessage::RSTask task) const override;
-    void PostTask(const RSTaskHandle taskHandle, int param) override;
-    void PostTaskDelay(const RSTaskHandle taskHandle, int64_t nsecs, int param) override;
-    void CancelTask(RSTaskHandle taskHandle) override;
-    bool IsValid() const override
-    {
-        return looper_ != nullptr;
-    }
+  RSThreadHandlerGeneric();
+  ~RSThreadHandlerGeneric() override = default;
+  RSTaskHandle CreateTask(const RSTaskMessage::RSTask task) const override;
+  void PostTask(const RSTaskHandle taskHandle, int param) override;
+  void PostTaskDelay(const RSTaskHandle taskHandle, int64_t nsecs,
+                     int param) override;
+  void CancelTask(RSTaskHandle taskHandle) override;
+  bool IsValid() const override { return looper_ != nullptr; }
 
 private:
-    friend class ThreadLooperGeneric;
-    ThreadLooperImpl* looper_ = nullptr;
+  friend class ThreadLooperGeneric;
+  ThreadLooperImpl *looper_ = nullptr;
 };
 } // namespace Rosen
 } // namespace OHOS

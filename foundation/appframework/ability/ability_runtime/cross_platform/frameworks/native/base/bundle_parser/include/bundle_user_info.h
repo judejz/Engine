@@ -23,17 +23,17 @@
 namespace OHOS {
 namespace AppExecFwk {
 struct BundleUserInfo {
-    int32_t userId = Constants::INVALID_USERID;
+  int32_t userId = Constants::INVALID_USERID;
 
-    // Indicates whether the bundle is disabled.
-    bool enabled = true;
+  // Indicates whether the bundle is disabled.
+  bool enabled = true;
 
-    // disabled abilities of the user.
-    std::vector<std::string> disabledAbilities;
+  // disabled abilities of the user.
+  std::vector<std::string> disabledAbilities;
 
-    bool IsInitialState() const;
-    void Reset();
-    void Dump(const std::string& prefix, int fd);
+  bool IsInitialState() const;
+  void Reset();
+  void Dump(const std::string &prefix, int fd);
 };
 } // namespace AppExecFwk
 } // namespace OHOS

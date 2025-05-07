@@ -21,19 +21,18 @@
 
 namespace OHOS::Ace::V2 {
 
-void RosenRenderPopupList::Paint(RenderContext& context, const Offset& offset)
-{
-    if (auto rsNode = static_cast<RosenRenderContext*>(&context)->GetRSNode()) {
-        rsNode->SetClipToFrame(true);
-    }
+void RosenRenderPopupList::Paint(RenderContext &context, const Offset &offset) {
+  if (auto rsNode = static_cast<RosenRenderContext *>(&context)->GetRSNode()) {
+    rsNode->SetClipToFrame(true);
+  }
 
-    if (renderBox_) {
-        PaintChild(renderBox_, context, offset);
-    }
+  if (renderBox_) {
+    PaintChild(renderBox_, context, offset);
+  }
 
-    for (const auto& child : items_) {
-        PaintChild(child, context, offset);
-    }
+  for (const auto &child : items_) {
+    PaintChild(child, context, offset);
+  }
 }
 
 } // namespace OHOS::Ace::V2

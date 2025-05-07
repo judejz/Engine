@@ -23,10 +23,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSRenderFrameRateLinkerMapTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSRenderFrameRateLinkerMapTest::SetUpTestCase() {}
@@ -40,16 +40,16 @@ void RSRenderFrameRateLinkerMapTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRenderFrameRateLinkerMapTest, RegisterFrameRateLinker, TestSize.Level1)
-{
-    RSRenderFrameRateLinkerMap frameRateLinkerMap;
-    FrameRateLinkerId id = 1;
-    auto frameRateLinker = std::make_shared<RSRenderFrameRateLinker>(id);
-    ASSERT_NE(frameRateLinker, nullptr);
-    EXPECT_TRUE(frameRateLinkerMap.RegisterFrameRateLinker(frameRateLinker));
-    EXPECT_FALSE(frameRateLinkerMap.RegisterFrameRateLinker(frameRateLinker));
-    EXPECT_EQ(frameRateLinkerMap.GetFrameRateLinker(id), frameRateLinker);
-    EXPECT_EQ(frameRateLinkerMap.Get().size(), 1);
+HWTEST_F(RSRenderFrameRateLinkerMapTest, RegisterFrameRateLinker,
+         TestSize.Level1) {
+  RSRenderFrameRateLinkerMap frameRateLinkerMap;
+  FrameRateLinkerId id = 1;
+  auto frameRateLinker = std::make_shared<RSRenderFrameRateLinker>(id);
+  ASSERT_NE(frameRateLinker, nullptr);
+  EXPECT_TRUE(frameRateLinkerMap.RegisterFrameRateLinker(frameRateLinker));
+  EXPECT_FALSE(frameRateLinkerMap.RegisterFrameRateLinker(frameRateLinker));
+  EXPECT_EQ(frameRateLinkerMap.GetFrameRateLinker(id), frameRateLinker);
+  EXPECT_EQ(frameRateLinkerMap.Get().size(), 1);
 }
 
 /**
@@ -58,16 +58,16 @@ HWTEST_F(RSRenderFrameRateLinkerMapTest, RegisterFrameRateLinker, TestSize.Level
  * @tc.type: FUNC
  * @tc.require: issueI9VAI2
  */
-HWTEST_F(RSRenderFrameRateLinkerMapTest, UnregisterFrameRateLinker, TestSize.Level1)
-{
-    RSRenderFrameRateLinkerMap frameRateLinkerMap;
-    FrameRateLinkerId id = 1;
-    auto frameRateLinker = std::make_shared<RSRenderFrameRateLinker>(id);
-    ASSERT_NE(frameRateLinker, nullptr);
-    frameRateLinkerMap.RegisterFrameRateLinker(frameRateLinker);
-    EXPECT_EQ(frameRateLinkerMap.Get().size(), 1);
-    frameRateLinkerMap.UnregisterFrameRateLinker(id);
-    EXPECT_EQ(frameRateLinkerMap.GetFrameRateLinker(id), nullptr);
+HWTEST_F(RSRenderFrameRateLinkerMapTest, UnregisterFrameRateLinker,
+         TestSize.Level1) {
+  RSRenderFrameRateLinkerMap frameRateLinkerMap;
+  FrameRateLinkerId id = 1;
+  auto frameRateLinker = std::make_shared<RSRenderFrameRateLinker>(id);
+  ASSERT_NE(frameRateLinker, nullptr);
+  frameRateLinkerMap.RegisterFrameRateLinker(frameRateLinker);
+  EXPECT_EQ(frameRateLinkerMap.Get().size(), 1);
+  frameRateLinkerMap.UnregisterFrameRateLinker(id);
+  EXPECT_EQ(frameRateLinkerMap.GetFrameRateLinker(id), nullptr);
 }
 
 /**
@@ -76,16 +76,16 @@ HWTEST_F(RSRenderFrameRateLinkerMapTest, UnregisterFrameRateLinker, TestSize.Lev
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRenderFrameRateLinkerMapTest, FilterFrameRateLinkerByPid, TestSize.Level1)
-{
-    RSRenderFrameRateLinkerMap frameRateLinkerMap;
-    FrameRateLinkerId id = 1;
-    auto frameRateLinker = std::make_shared<RSRenderFrameRateLinker>(id);
-    ASSERT_NE(frameRateLinker, nullptr);
-    frameRateLinkerMap.RegisterFrameRateLinker(frameRateLinker);
-    EXPECT_EQ(frameRateLinkerMap.GetFrameRateLinker(id), frameRateLinker);
-    frameRateLinkerMap.FilterFrameRateLinkerByPid(ExtractPid(id));
-    EXPECT_EQ(frameRateLinkerMap.GetFrameRateLinker(id), nullptr);
+HWTEST_F(RSRenderFrameRateLinkerMapTest, FilterFrameRateLinkerByPid,
+         TestSize.Level1) {
+  RSRenderFrameRateLinkerMap frameRateLinkerMap;
+  FrameRateLinkerId id = 1;
+  auto frameRateLinker = std::make_shared<RSRenderFrameRateLinker>(id);
+  ASSERT_NE(frameRateLinker, nullptr);
+  frameRateLinkerMap.RegisterFrameRateLinker(frameRateLinker);
+  EXPECT_EQ(frameRateLinkerMap.GetFrameRateLinker(id), frameRateLinker);
+  frameRateLinkerMap.FilterFrameRateLinkerByPid(ExtractPid(id));
+  EXPECT_EQ(frameRateLinkerMap.GetFrameRateLinker(id), nullptr);
 }
 
 /**
@@ -94,15 +94,14 @@ HWTEST_F(RSRenderFrameRateLinkerMapTest, FilterFrameRateLinkerByPid, TestSize.Le
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(RSRenderFrameRateLinkerMapTest, GetFrameRateLinker, TestSize.Level1)
-{
-    RSRenderFrameRateLinkerMap frameRateLinkerMap;
-    FrameRateLinkerId id1 = 1;
-    auto frameRateLinker = std::make_shared<RSRenderFrameRateLinker>(id1);
-    ASSERT_NE(frameRateLinker, nullptr);
-    frameRateLinkerMap.RegisterFrameRateLinker(frameRateLinker);
-    EXPECT_EQ(frameRateLinkerMap.GetFrameRateLinker(id1), frameRateLinker);
-    FrameRateLinkerId id2 = 2;
-    EXPECT_EQ(frameRateLinkerMap.GetFrameRateLinker(id2), nullptr);
+HWTEST_F(RSRenderFrameRateLinkerMapTest, GetFrameRateLinker, TestSize.Level1) {
+  RSRenderFrameRateLinkerMap frameRateLinkerMap;
+  FrameRateLinkerId id1 = 1;
+  auto frameRateLinker = std::make_shared<RSRenderFrameRateLinker>(id1);
+  ASSERT_NE(frameRateLinker, nullptr);
+  frameRateLinkerMap.RegisterFrameRateLinker(frameRateLinker);
+  EXPECT_EQ(frameRateLinkerMap.GetFrameRateLinker(id1), frameRateLinker);
+  FrameRateLinkerId id2 = 2;
+  EXPECT_EQ(frameRateLinkerMap.GetFrameRateLinker(id2), nullptr);
 }
 } // namespace OHOS::Rosen

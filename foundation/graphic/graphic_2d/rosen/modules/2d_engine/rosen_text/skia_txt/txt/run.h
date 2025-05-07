@@ -23,14 +23,14 @@ namespace Rosen {
 namespace SPText {
 class Run {
 public:
-    virtual ~Run() = default;
+  virtual ~Run() = default;
 
-    virtual Drawing::Font GetFont() const = 0;
-    virtual size_t GetGlyphCount() const = 0;
-    virtual std::vector<uint16_t> GetGlyphs() const = 0;
-    virtual std::vector<Drawing::Point> GetPositions() = 0;
-    virtual std::vector<Drawing::Point> GetOffsets() = 0;
-    virtual void Paint(Drawing::Canvas* canvas, double x, double y) = 0;
+  virtual Drawing::Font GetFont() const = 0;
+  virtual size_t GetGlyphCount() const = 0;
+  virtual std::vector<uint16_t> GetGlyphs() const = 0;
+  virtual std::vector<Drawing::Point> GetPositions() = 0;
+  virtual std::vector<Drawing::Point> GetOffsets() = 0;
+  virtual void Paint(Drawing::Canvas *canvas, double x, double y) = 0;
 };
 } // namespace SPText
 } // namespace Rosen

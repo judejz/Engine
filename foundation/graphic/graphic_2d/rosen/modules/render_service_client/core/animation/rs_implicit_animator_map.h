@@ -27,20 +27,20 @@ class RSImplicitAnimator;
 
 class RSC_EXPORT RSImplicitAnimatorMap final {
 public:
-    static RSImplicitAnimatorMap& Instance();
+  static RSImplicitAnimatorMap &Instance();
 
-    const std::shared_ptr<RSImplicitAnimator>& GetAnimator(const int32_t id);
+  const std::shared_ptr<RSImplicitAnimator> &GetAnimator(const int32_t id);
 
 private:
-    RSImplicitAnimatorMap() = default;
-    ~RSImplicitAnimatorMap() = default;
-    RSImplicitAnimatorMap(const RSImplicitAnimatorMap&) = delete;
-    RSImplicitAnimatorMap(const RSImplicitAnimatorMap&&) = delete;
-    RSImplicitAnimatorMap& operator=(const RSImplicitAnimatorMap&) = delete;
-    RSImplicitAnimatorMap& operator=(const RSImplicitAnimatorMap&&) = delete;
+  RSImplicitAnimatorMap() = default;
+  ~RSImplicitAnimatorMap() = default;
+  RSImplicitAnimatorMap(const RSImplicitAnimatorMap &) = delete;
+  RSImplicitAnimatorMap(const RSImplicitAnimatorMap &&) = delete;
+  RSImplicitAnimatorMap &operator=(const RSImplicitAnimatorMap &) = delete;
+  RSImplicitAnimatorMap &operator=(const RSImplicitAnimatorMap &&) = delete;
 
-    std::mutex mutex_;
-    std::unordered_map<int32_t, std::shared_ptr<RSImplicitAnimator>> animatorMap_;
+  std::mutex mutex_;
+  std::unordered_map<int32_t, std::shared_ptr<RSImplicitAnimator>> animatorMap_;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -16,8 +16,8 @@
 #include <gtest/gtest.h>
 
 #include "net_manager_constants.h"
-#include "net_stats_callback_test.h"
 #include "net_stats_callback.h"
+#include "net_stats_callback_test.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -29,17 +29,17 @@ constexpr uint32_t TEST_UID = 4454;
 
 class NetStatsCallbackIpcTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
-    static inline std::shared_ptr<NetStatsCallback> instance_ = std::make_shared<NetStatsCallback>();
-    static inline sptr<INetStatsCallback> callback_ = nullptr;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
+  static inline std::shared_ptr<NetStatsCallback> instance_ =
+      std::make_shared<NetStatsCallback>();
+  static inline sptr<INetStatsCallback> callback_ = nullptr;
 };
 
-void NetStatsCallbackIpcTest::SetUpTestCase()
-{
-    callback_ = new (std::nothrow) NetStatsCallbackTest();
+void NetStatsCallbackIpcTest::SetUpTestCase() {
+  callback_ = new (std::nothrow) NetStatsCallbackTest();
 }
 
 void NetStatsCallbackIpcTest::TearDownTestCase() {}
@@ -48,28 +48,29 @@ void NetStatsCallbackIpcTest::SetUp() {}
 
 void NetStatsCallbackIpcTest::TearDown() {}
 
-HWTEST_F(NetStatsCallbackIpcTest, NotifyNetIfaceStatsChangedTest001, TestSize.Level1)
-{
-    instance_->RegisterNetStatsCallback(callback_);
-    instance_->RegisterNetStatsCallback(callback_);
-    instance_->RegisterNetStatsCallback(nullptr);
-    instance_->UnregisterNetStatsCallback(callback_);
-    instance_->UnregisterNetStatsCallback(callback_);
-    instance_->UnregisterNetStatsCallback(nullptr);
-    for (int16_t i = 0; i < LIMIT_STATS_CALLBACK_NUM; i++) {
-        sptr<INetStatsCallback> callback = new (std::nothrow) NetStatsCallbackTest();
-        instance_->RegisterNetStatsCallback(callback);
-    }
-    instance_->RegisterNetStatsCallback(callback_);
+HWTEST_F(NetStatsCallbackIpcTest, NotifyNetIfaceStatsChangedTest001,
+         TestSize.Level1) {
+  instance_->RegisterNetStatsCallback(callback_);
+  instance_->RegisterNetStatsCallback(callback_);
+  instance_->RegisterNetStatsCallback(nullptr);
+  instance_->UnregisterNetStatsCallback(callback_);
+  instance_->UnregisterNetStatsCallback(callback_);
+  instance_->UnregisterNetStatsCallback(nullptr);
+  for (int16_t i = 0; i < LIMIT_STATS_CALLBACK_NUM; i++) {
+    sptr<INetStatsCallback> callback =
+        new (std::nothrow) NetStatsCallbackTest();
+    instance_->RegisterNetStatsCallback(callback);
+  }
+  instance_->RegisterNetStatsCallback(callback_);
 
-    int32_t ret = instance_->NotifyNetIfaceStatsChanged(TEST_IFACE);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+  int32_t ret = instance_->NotifyNetIfaceStatsChanged(TEST_IFACE);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
-HWTEST_F(NetStatsCallbackIpcTest, NotifyNetUidStatsChangedTest001, TestSize.Level1)
-{
-    int32_t ret = instance_->NotifyNetUidStatsChanged(TEST_IFACE, TEST_UID);
-    EXPECT_EQ(ret, NETMANAGER_SUCCESS);
+HWTEST_F(NetStatsCallbackIpcTest, NotifyNetUidStatsChangedTest001,
+         TestSize.Level1) {
+  int32_t ret = instance_->NotifyNetUidStatsChanged(TEST_IFACE, TEST_UID);
+  EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

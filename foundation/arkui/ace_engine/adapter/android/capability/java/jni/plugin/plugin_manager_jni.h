@@ -26,24 +26,27 @@
 
 namespace OHOS::Ace::Platform {
 
-using RegisterCallback = bool (*)(void*);
+using RegisterCallback = bool (*)(void *);
 
 class ACE_EXPORT PluginManagerJni final {
 public:
-    static bool Register(std::shared_ptr<JNIEnv> env);
-    static void RegisterPlugin(RegisterCallback pluginFunc, const std::string& packageName);
-    // Called by Java
-    static void NativeInit(JNIEnv* env, jobject jobj);
-    // Called by Native->Java->Native
-    static void NativeRegister(JNIEnv* env, jobject jobj, jlong jPluginRegisterFunc, jstring jPluginPackageName);
+  static bool Register(std::shared_ptr<JNIEnv> env);
+  static void RegisterPlugin(RegisterCallback pluginFunc,
+                             const std::string &packageName);
+  // Called by Java
+  static void NativeInit(JNIEnv *env, jobject jobj);
+  // Called by Native->Java->Native
+  static void NativeRegister(JNIEnv *env, jobject jobj,
+                             jlong jPluginRegisterFunc,
+                             jstring jPluginPackageName);
 
 private:
-    PluginManagerJni() = delete;
-    ~PluginManagerJni() = delete;
+  PluginManagerJni() = delete;
+  ~PluginManagerJni() = delete;
 
-    static void InitPlugin(const std::string& packageName);
+  static void InitPlugin(const std::string &packageName);
 
-    ACE_DISALLOW_COPY_AND_MOVE(PluginManagerJni);
+  ACE_DISALLOW_COPY_AND_MOVE(PluginManagerJni);
 };
 
 } // namespace OHOS::Ace::Platform

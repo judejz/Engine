@@ -28,34 +28,26 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT DatePickerPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(DatePickerPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(DatePickerPaintMethod, NodePaintMethod)
 public:
-    DatePickerPaintMethod() = default;
-    ~DatePickerPaintMethod() override = default;
+  DatePickerPaintMethod() = default;
+  ~DatePickerPaintMethod() override = default;
 
-    DatePickerPaintMethod(const WeakPtr<Pattern>& pattern)
-    {
-        pattern_ = pattern;
-    }
+  DatePickerPaintMethod(const WeakPtr<Pattern> &pattern) { pattern_ = pattern; }
 
-    CanvasDrawFunction GetForegroundDrawFunction(PaintWrapper* paintWrapper) override;
-    void PaintDisable(RSCanvas& canvas, double X, double Y);
+  CanvasDrawFunction
+  GetForegroundDrawFunction(PaintWrapper *paintWrapper) override;
+  void PaintDisable(RSCanvas &canvas, double X, double Y);
 
-    void SetEnabled(bool enabled)
-    {
-        enabled_ = enabled;
-    }
+  void SetEnabled(bool enabled) { enabled_ = enabled; }
 
-    void SetBackgroundColor(const Color& color)
-    {
-        backgroundColor_ = color;
-    }
+  void SetBackgroundColor(const Color &color) { backgroundColor_ = color; }
 
 private:
-    bool enabled_ = true;
-    Color backgroundColor_ = Color::WHITE;
-    
-    WeakPtr<Pattern> pattern_;
+  bool enabled_ = true;
+  Color backgroundColor_ = Color::WHITE;
+
+  WeakPtr<Pattern> pattern_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_DATEPICKER_DATEPICKER_PAINT_METHOD_H

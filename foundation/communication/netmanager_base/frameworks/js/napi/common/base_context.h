@@ -23,20 +23,20 @@ namespace OHOS {
 namespace NetManagerStandard {
 const int32_t ERROR_DEFAULT = -1;
 struct BaseContext {
-    napi_async_work work = nullptr;
-    napi_deferred deferred = nullptr;
-    napi_ref callbackRef = nullptr;
-    int32_t errorCode = ERROR_DEFAULT;
-    bool resolved = false;
+  napi_async_work work = nullptr;
+  napi_deferred deferred = nullptr;
+  napi_ref callbackRef = nullptr;
+  int32_t errorCode = ERROR_DEFAULT;
+  bool resolved = false;
 };
 
 struct BooleanValueContext : BaseContext {
-    bool value;
+  bool value;
 };
 
 struct CallbackContext {
-    napi_env env = nullptr;
-    napi_ref callbackRef = nullptr;
+  napi_env env = nullptr;
+  napi_ref callbackRef = nullptr;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

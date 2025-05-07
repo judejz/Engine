@@ -26,31 +26,33 @@
 
 namespace OHOS::Ace::V2 {
 
-class TabContentProxyElement : public TabContentElement, private ElementProxyHost {
-    DECLARE_ACE_TYPE(TabContentProxyElement, TabContentElement);
+class TabContentProxyElement : public TabContentElement,
+                               private ElementProxyHost {
+  DECLARE_ACE_TYPE(TabContentProxyElement, TabContentElement);
 
 public:
-    explicit TabContentProxyElement(const std::list<RefPtr<Component>>& contents) : TabContentElement(contents) {};
-    ~TabContentProxyElement() override = default;
+  explicit TabContentProxyElement(const std::list<RefPtr<Component>> &contents)
+      : TabContentElement(contents){};
+  ~TabContentProxyElement() override = default;
 
-    void PerformBuild() override;
-    void Update() override;
+  void PerformBuild() override;
+  void Update() override;
 
-    void ChangeByBar(int32_t index, bool isFromController = false) override;
-    void PrepareContent(int32_t index) override;
-    void UpdateIndex() override;
+  void ChangeByBar(int32_t index, bool isFromController = false) override;
+  void PrepareContent(int32_t index) override;
+  void UpdateIndex() override;
 
-    RefPtr<Element> GetElementByIndex(size_t index)
-    {
-        return ElementProxyHost::GetElementByIndex(index);
-    }
+  RefPtr<Element> GetElementByIndex(size_t index) {
+    return ElementProxyHost::GetElementByIndex(index);
+  }
 
 private:
-    RefPtr<Element> OnUpdateElement(const RefPtr<Element>& element, const RefPtr<Component>& component) override;
-    RefPtr<Component> OnMakeEmptyComponent() override;
-    void OnDataSourceUpdated(size_t startIndex) override;
+  RefPtr<Element> OnUpdateElement(const RefPtr<Element> &element,
+                                  const RefPtr<Component> &component) override;
+  RefPtr<Component> OnMakeEmptyComponent() override;
+  void OnDataSourceUpdated(size_t startIndex) override;
 
-    RefPtr<FocusNode> GetChildFocusNode(const RefPtr<Element>& node);
+  RefPtr<FocusNode> GetChildFocusNode(const RefPtr<Element> &node);
 };
 
 } // namespace OHOS::Ace::V2

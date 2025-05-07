@@ -17,16 +17,16 @@
 #define STROKES_H
 #include "test_base.h"
 #include <bits/alltypes.h>
-#include <native_drawing/drawing_rect.h>
 #include <native_drawing/drawing_canvas.h>
+#include <native_drawing/drawing_rect.h>
 
 class Strokes2 : public TestBase {
 public:
-    Strokes2();
-    ~Strokes2() override {};
+  Strokes2();
+  ~Strokes2() override{};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas *canvas) override;
-    OH_Drawing_Path *fPath = nullptr;
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
+  OH_Drawing_Path *fPath = nullptr;
 };
 #endif // STROKES_H

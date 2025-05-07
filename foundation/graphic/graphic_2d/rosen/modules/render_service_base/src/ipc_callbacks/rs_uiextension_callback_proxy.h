@@ -25,13 +25,14 @@ namespace OHOS {
 namespace Rosen {
 class RSUIExtensionCallbackProxy : public IRemoteProxy<RSIUIExtensionCallback> {
 public:
-    explicit RSUIExtensionCallbackProxy(const sptr<IRemoteObject>& impl);
-    virtual ~RSUIExtensionCallbackProxy() noexcept = default;
+  explicit RSUIExtensionCallbackProxy(const sptr<IRemoteObject> &impl);
+  virtual ~RSUIExtensionCallbackProxy() noexcept = default;
 
-    void OnUIExtension(std::shared_ptr<RSUIExtensionData> uiextensionData, uint64_t userId) override;
+  void OnUIExtension(std::shared_ptr<RSUIExtensionData> uiextensionData,
+                     uint64_t userId) override;
 
 private:
-    static inline BrokerDelegator<RSUIExtensionCallbackProxy> delegator_;
+  static inline BrokerDelegator<RSUIExtensionCallbackProxy> delegator_;
 };
 } // namespace Rosen
 } // namespace OHOS

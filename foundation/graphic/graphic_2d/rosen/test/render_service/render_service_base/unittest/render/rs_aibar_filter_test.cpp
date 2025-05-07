@@ -22,10 +22,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSAIBarFilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSAIBarFilterTest::SetUpTestCase() {}
@@ -39,17 +39,17 @@ void RSAIBarFilterTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require: issueI9I98H
  */
-HWTEST_F(RSAIBarFilterTest, DrawImageRectTest, TestSize.Level1)
-{
-    auto filter = std::make_shared<RSAIBarFilter>();
-    Drawing::Canvas canvas;
-    std::shared_ptr<Drawing::GPUContext> context = std::make_shared<Drawing::GPUContext>();
-    canvas.gpuContext_ = context;
-    auto image = std::make_shared<Drawing::Image>();
-    Drawing::Rect src;
-    Drawing::Rect dst;
-    filter->DrawImageRect(canvas, image, src, dst);
-    EXPECT_EQ(image->GetWidth(), 0);
+HWTEST_F(RSAIBarFilterTest, DrawImageRectTest, TestSize.Level1) {
+  auto filter = std::make_shared<RSAIBarFilter>();
+  Drawing::Canvas canvas;
+  std::shared_ptr<Drawing::GPUContext> context =
+      std::make_shared<Drawing::GPUContext>();
+  canvas.gpuContext_ = context;
+  auto image = std::make_shared<Drawing::Image>();
+  Drawing::Rect src;
+  Drawing::Rect dst;
+  filter->DrawImageRect(canvas, image, src, dst);
+  EXPECT_EQ(image->GetWidth(), 0);
 }
 
 /**
@@ -58,10 +58,9 @@ HWTEST_F(RSAIBarFilterTest, DrawImageRectTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I98H
  */
-HWTEST_F(RSAIBarFilterTest, GetDescriptionTest, TestSize.Level1)
-{
-    auto filter = std::make_shared<RSAIBarFilter>();
-    EXPECT_EQ(filter->GetDescription(), "RSAIBarFilter");
+HWTEST_F(RSAIBarFilterTest, GetDescriptionTest, TestSize.Level1) {
+  auto filter = std::make_shared<RSAIBarFilter>();
+  EXPECT_EQ(filter->GetDescription(), "RSAIBarFilter");
 }
 
 /**
@@ -70,10 +69,9 @@ HWTEST_F(RSAIBarFilterTest, GetDescriptionTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueIA61E9
  */
-HWTEST_F(RSAIBarFilterTest, GetAiInvertCoefTest, TestSize.Level1)
-{
-    auto filter = std::make_shared<RSAIBarFilter>();
-    EXPECT_FALSE(filter->GetAiInvertCoef().empty());
+HWTEST_F(RSAIBarFilterTest, GetAiInvertCoefTest, TestSize.Level1) {
+  auto filter = std::make_shared<RSAIBarFilter>();
+  EXPECT_FALSE(filter->GetAiInvertCoef().empty());
 }
 
 /**
@@ -82,12 +80,11 @@ HWTEST_F(RSAIBarFilterTest, GetAiInvertCoefTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I98H
  */
-HWTEST_F(RSAIBarFilterTest, IsAiInvertCoefValidTest, TestSize.Level1)
-{
-    auto filter = std::make_shared<RSAIBarFilter>();
-    // for test
-    std::vector<float> aiInvertCoef = { 0.0f, 1.0f, 0.55f, 0.4f, 1.6f, 45.0f };
-    EXPECT_TRUE(filter->IsAiInvertCoefValid(aiInvertCoef));
+HWTEST_F(RSAIBarFilterTest, IsAiInvertCoefValidTest, TestSize.Level1) {
+  auto filter = std::make_shared<RSAIBarFilter>();
+  // for test
+  std::vector<float> aiInvertCoef = {0.0f, 1.0f, 0.55f, 0.4f, 1.6f, 45.0f};
+  EXPECT_TRUE(filter->IsAiInvertCoefValid(aiInvertCoef));
 }
 
 /**
@@ -96,12 +93,11 @@ HWTEST_F(RSAIBarFilterTest, IsAiInvertCoefValidTest, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9I98H
  */
-HWTEST_F(RSAIBarFilterTest, MakeBinarizationShaderTest, TestSize.Level1)
-{
-    auto filter = std::make_shared<RSAIBarFilter>();
-    auto imageShader = std::make_shared<Drawing::ShaderEffect>();
-    auto runtimeShaderBuilder = filter->MakeBinarizationShader(imageShader);
-    EXPECT_NE(runtimeShaderBuilder, nullptr);
+HWTEST_F(RSAIBarFilterTest, MakeBinarizationShaderTest, TestSize.Level1) {
+  auto filter = std::make_shared<RSAIBarFilter>();
+  auto imageShader = std::make_shared<Drawing::ShaderEffect>();
+  auto runtimeShaderBuilder = filter->MakeBinarizationShader(imageShader);
+  EXPECT_NE(runtimeShaderBuilder, nullptr);
 }
 
 /**
@@ -109,10 +105,9 @@ HWTEST_F(RSAIBarFilterTest, MakeBinarizationShaderTest, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAIBarFilterTest, testGetDetailedDescription, TestSize.Level1)
-{
-    auto filter = std::make_shared<RSAIBarFilter>();
-    std::string expectRet = "RSAIBarFilterBlur";
-    EXPECT_EQ(filter->GetDetailedDescription(), expectRet);
+HWTEST_F(RSAIBarFilterTest, testGetDetailedDescription, TestSize.Level1) {
+  auto filter = std::make_shared<RSAIBarFilter>();
+  std::string expectRet = "RSAIBarFilterBlur";
+  EXPECT_EQ(filter->GetDetailedDescription(), expectRet);
 }
 } // namespace OHOS::Rosen

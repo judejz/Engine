@@ -25,33 +25,30 @@ namespace Rosen {
 class RenderContext;
 class RSSurfaceOhos : public RSSurface {
 public:
-    RSSurfaceOhos(const sptr<Surface>& producer) : producer_(producer)
-    {
-    }
+  RSSurfaceOhos(const sptr<Surface> &producer) : producer_(producer) {}
 
-    sptr<Surface> GetSurface() const
-    {
-        return producer_;
-    }
+  sptr<Surface> GetSurface() const { return producer_; }
 
-    virtual RenderContext* GetRenderContext() override;
-    virtual void SetRenderContext(RenderContext* context) override;
-    virtual void SetColorSpace(GraphicColorGamut colorSpace) override;
-    virtual GraphicColorGamut GetColorSpace() const override;
-    virtual uint32_t GetQueueSize() const override;
+  virtual RenderContext *GetRenderContext() override;
+  virtual void SetRenderContext(RenderContext *context) override;
+  virtual void SetColorSpace(GraphicColorGamut colorSpace) override;
+  virtual GraphicColorGamut GetColorSpace() const override;
+  virtual uint32_t GetQueueSize() const override;
 
-    virtual void SetSurfaceBufferUsage(uint64_t usage) = 0;
-    virtual void SetSurfacePixelFormat(int32_t pixelFormat) = 0;
-    virtual sptr<SurfaceBuffer> GetCurrentBuffer() = 0;
-    void ClearAllBuffer() override;
-    virtual void SetTimeOut(int32_t timeOut);
+  virtual void SetSurfaceBufferUsage(uint64_t usage) = 0;
+  virtual void SetSurfacePixelFormat(int32_t pixelFormat) = 0;
+  virtual sptr<SurfaceBuffer> GetCurrentBuffer() = 0;
+  void ClearAllBuffer() override;
+  virtual void SetTimeOut(int32_t timeOut);
+
 protected:
-    sptr<Surface> producer_;
-    RenderContext* context_ = nullptr;
-    GraphicColorGamut colorSpace_ = GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB;
-    int32_t pixelFormat_ = GRAPHIC_PIXEL_FMT_RGBA_8888;
-    uint64_t bufferUsage_ = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA;
-    int32_t timeOut_ = 3000; // ms
+  sptr<Surface> producer_;
+  RenderContext *context_ = nullptr;
+  GraphicColorGamut colorSpace_ = GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB;
+  int32_t pixelFormat_ = GRAPHIC_PIXEL_FMT_RGBA_8888;
+  uint64_t bufferUsage_ =
+      BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA;
+  int32_t timeOut_ = 3000; // ms
 };
 
 } // namespace Rosen

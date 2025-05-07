@@ -15,67 +15,76 @@
 #include "core/components_ng/svg/svg_fit_convertor.h"
 
 namespace OHOS::Ace::NG {
-const std::vector<void (*)(RSCanvas& canvas,
-    const Size& layoutSize, const Size& svgSize)> SvgFitConvertor::FIT_OPERATIONS = {
-    ApplyFill,
+const std::vector<void (*)(RSCanvas &canvas, const Size &layoutSize,
+                           const Size &svgSize)>
+    SvgFitConvertor::FIT_OPERATIONS = {
+        ApplyFill,
 };
-void SvgFitConvertor::ApplyFit(ImageFit imageFit, RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)
-{
-    FIT_OPERATIONS[0](canvas, layoutSize, svgSize);
+void SvgFitConvertor::ApplyFit(ImageFit imageFit, RSCanvas &canvas,
+                               const Size &layoutSize, const Size &svgSize) {
+  FIT_OPERATIONS[0](canvas, layoutSize, svgSize);
 }
 
-void SvgFitConvertor::ApplyFill(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)
-{}
+void SvgFitConvertor::ApplyFill(RSCanvas &canvas, const Size &layoutSize,
+                                const Size &svgSize) {}
 
-void SvgFitConvertor::ApplyContain(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)
-{}
+void SvgFitConvertor::ApplyContain(RSCanvas &canvas, const Size &layoutSize,
+                                   const Size &svgSize) {}
 
-void SvgFitConvertor::ApplyCover(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)
-{}
+void SvgFitConvertor::ApplyCover(RSCanvas &canvas, const Size &layoutSize,
+                                 const Size &svgSize) {}
 
-void SvgFitConvertor::ApplyWidth(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)
-{}
+void SvgFitConvertor::ApplyWidth(RSCanvas &canvas, const Size &layoutSize,
+                                 const Size &svgSize) {}
 
-void SvgFitConvertor::ApplyHeight(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)
-{}
+void SvgFitConvertor::ApplyHeight(RSCanvas &canvas, const Size &layoutSize,
+                                  const Size &svgSize) {}
 
-void SvgFitConvertor::ApplyNone(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)
-{}
+void SvgFitConvertor::ApplyNone(RSCanvas &canvas, const Size &layoutSize,
+                                const Size &svgSize) {}
 
-void SvgFitConvertor::ApplyScaleDown(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)
-{}
+void SvgFitConvertor::ApplyScaleDown(RSCanvas &canvas, const Size &layoutSize,
+                                     const Size &svgSize) {}
 
-void SvgFitConvertor::ApplyAlignmentTopLeft(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)
-{}
+void SvgFitConvertor::ApplyAlignmentTopLeft(RSCanvas &canvas,
+                                            const Size &layoutSize,
+                                            const Size &svgSize) {}
 
-void SvgFitConvertor::ApplyAlignmentTop(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)
-{}
+void SvgFitConvertor::ApplyAlignmentTop(RSCanvas &canvas,
+                                        const Size &layoutSize,
+                                        const Size &svgSize) {}
 
-void SvgFitConvertor::ApplyAlignmentTopRight(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)
-{}
+void SvgFitConvertor::ApplyAlignmentTopRight(RSCanvas &canvas,
+                                             const Size &layoutSize,
+                                             const Size &svgSize) {}
 
-void SvgFitConvertor::ApplyAlignmentCenterLeft(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)
-{}
+void SvgFitConvertor::ApplyAlignmentCenterLeft(RSCanvas &canvas,
+                                               const Size &layoutSize,
+                                               const Size &svgSize) {}
 
-void SvgFitConvertor::ApplyAlignmentCenter(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)
-{}
+void SvgFitConvertor::ApplyAlignmentCenter(RSCanvas &canvas,
+                                           const Size &layoutSize,
+                                           const Size &svgSize) {}
 
-void SvgFitConvertor::ApplyAlignmentCenterRight(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)
-{}
+void SvgFitConvertor::ApplyAlignmentCenterRight(RSCanvas &canvas,
+                                                const Size &layoutSize,
+                                                const Size &svgSize) {}
 
-void SvgFitConvertor::ApplyAlignmentBottomLeft(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)
-{}
+void SvgFitConvertor::ApplyAlignmentBottomLeft(RSCanvas &canvas,
+                                               const Size &layoutSize,
+                                               const Size &svgSize) {}
 
-void SvgFitConvertor::ApplyAlignmentBottom(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)
-{}
+void SvgFitConvertor::ApplyAlignmentBottom(RSCanvas &canvas,
+                                           const Size &layoutSize,
+                                           const Size &svgSize) {}
 
-void SvgFitConvertor::ApplyAlignmentBottomRight(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)
-{}
+void SvgFitConvertor::ApplyAlignmentBottomRight(RSCanvas &canvas,
+                                                const Size &layoutSize,
+                                                const Size &svgSize) {}
 
-void SvgFitConvertor::AdjustContentFit(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize,
-    float svgScale, Alignment alignMent)
-{}
+void SvgFitConvertor::AdjustContentFit(RSCanvas &canvas, const Size &layoutSize,
+                                       const Size &svgSize, float svgScale,
+                                       Alignment alignMent) {}
 
-void SvgFitConvertor::DrawNothing(RSCanvas& canvas)
-{}
-}
+void SvgFitConvertor::DrawNothing(RSCanvas &canvas) {}
+} // namespace OHOS::Ace::NG

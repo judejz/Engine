@@ -19,54 +19,53 @@
 
 namespace OHOS::Ace::Framework {
 
-void JSAbilityComponentController::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSAbilityComponentController>::Declare("AbilityController");
-    JSClass<JSAbilityComponentController>::CustomMethod("startAbility", &JSAbilityComponentController::StartAbility);
-    JSClass<JSAbilityComponentController>::CustomMethod(
-        "performBackPress", &JSAbilityComponentController::PerformBackPress);
-    JSClass<JSAbilityComponentController>::CustomMethod("getStackCount", &JSAbilityComponentController::GetStackCount);
-    JSClass<JSAbilityComponentController>::Bind(
-        globalObj, JSAbilityComponentController::Constructor, JSAbilityComponentController::Destructor);
+void JSAbilityComponentController::JSBind(BindingTarget globalObj) {
+  JSClass<JSAbilityComponentController>::Declare("AbilityController");
+  JSClass<JSAbilityComponentController>::CustomMethod(
+      "startAbility", &JSAbilityComponentController::StartAbility);
+  JSClass<JSAbilityComponentController>::CustomMethod(
+      "performBackPress", &JSAbilityComponentController::PerformBackPress);
+  JSClass<JSAbilityComponentController>::CustomMethod(
+      "getStackCount", &JSAbilityComponentController::GetStackCount);
+  JSClass<JSAbilityComponentController>::Bind(
+      globalObj, JSAbilityComponentController::Constructor,
+      JSAbilityComponentController::Destructor);
 }
 
-void JSAbilityComponentController::Constructor(const JSCallbackInfo& args)
-{
-    auto controller = Referenced::MakeRefPtr<JSAbilityComponentController>();
-    controller->IncRefCount();
-    args.SetReturnValue(Referenced::RawPtr(controller));
+void JSAbilityComponentController::Constructor(const JSCallbackInfo &args) {
+  auto controller = Referenced::MakeRefPtr<JSAbilityComponentController>();
+  controller->IncRefCount();
+  args.SetReturnValue(Referenced::RawPtr(controller));
 }
 
-void JSAbilityComponentController::Destructor(JSAbilityComponentController* controller)
-{
-    if (controller) {
-        controller->DecRefCount();
-    }
+void JSAbilityComponentController::Destructor(
+    JSAbilityComponentController *controller) {
+  if (controller) {
+    controller->DecRefCount();
+  }
 }
 
-void JSAbilityComponentController::StartAbility(const JSCallbackInfo& args)
-{
-    if (!controller_ || !args[0]->IsObject()) {
-        return;
-    }
-    controller_->StartAbility(args[0]->ToString());
+void JSAbilityComponentController::StartAbility(const JSCallbackInfo &args) {
+  if (!controller_ || !args[0]->IsObject()) {
+    return;
+  }
+  controller_->StartAbility(args[0]->ToString());
 }
 
-void JSAbilityComponentController::PerformBackPress(const JSCallbackInfo& args)
-{
-    if (controller_) {
-        controller_->PerformBackPress();
-    }
+void JSAbilityComponentController::PerformBackPress(
+    const JSCallbackInfo &args) {
+  if (controller_) {
+    controller_->PerformBackPress();
+  }
 }
 
-void JSAbilityComponentController::GetStackCount(const JSCallbackInfo& args)
-{
-    if (controller_) {
-        auto stackCount = controller_->GetStackCount();
-        auto returnValue = JSVal(ToJSValue(stackCount));
-        auto returnPtr = JSRef<JSVal>::Make(returnValue);
-        args.SetReturnValue(returnPtr);
-    }
+void JSAbilityComponentController::GetStackCount(const JSCallbackInfo &args) {
+  if (controller_) {
+    auto stackCount = controller_->GetStackCount();
+    auto returnValue = JSVal(ToJSValue(stackCount));
+    auto returnPtr = JSRef<JSVal>::Make(returnValue);
+    args.SetReturnValue(returnPtr);
+  }
 }
 
 } // namespace OHOS::Ace::Framework

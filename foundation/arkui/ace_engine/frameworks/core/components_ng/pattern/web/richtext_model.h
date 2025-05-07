@@ -24,16 +24,18 @@
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT RichTextModel {
 public:
-    static RichTextModel* GetInstance();
-    virtual ~RichTextModel() = default;
+  static RichTextModel *GetInstance();
+  virtual ~RichTextModel() = default;
 
-    virtual void Create(const std::string&) = 0;
-    virtual void SetOnPageStart(std::function<void(const BaseEventInfo*)>&& onStarted) = 0;
-    virtual void SetOnPageFinish(std::function<void(const BaseEventInfo*)>&& onFinish) = 0;
+  virtual void Create(const std::string &) = 0;
+  virtual void
+  SetOnPageStart(std::function<void(const BaseEventInfo *)> &&onStarted) = 0;
+  virtual void
+  SetOnPageFinish(std::function<void(const BaseEventInfo *)> &&onFinish) = 0;
 
 private:
-    static std::unique_ptr<RichTextModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<RichTextModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

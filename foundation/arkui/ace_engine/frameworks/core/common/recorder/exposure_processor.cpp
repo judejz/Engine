@@ -19,54 +19,49 @@
 #include "core/common/recorder/node_data_cache.h"
 
 namespace OHOS::Ace::Recorder {
-ExposureProcessor::ExposureProcessor(const std::string& pageUrl, const std::string& inspectorId) : pageUrl_(pageUrl)
-{
-    if (!inspectorId.empty()) {
-        NodeDataCache::Get().GetExposureCfg(pageUrl, inspectorId, cfg_);
-    }
+ExposureProcessor::ExposureProcessor(const std::string &pageUrl,
+                                     const std::string &inspectorId)
+    : pageUrl_(pageUrl) {
+  if (!inspectorId.empty()) {
+    NodeDataCache::Get().GetExposureCfg(pageUrl, inspectorId, cfg_);
+  }
 }
+
+ExposureProcessor::ExposureProcessor(const std::string &pageUrl,
+                                     const std::string &inspectorId,
+                                     double ratio, int duration)
+    : cfg_({inspectorId, ratio, duration}), pageUrl_(pageUrl) {}
 
 ExposureProcessor::ExposureProcessor(
-    const std::string& pageUrl, const std::string& inspectorId, double ratio, int duration)
-    : cfg_({ inspectorId, ratio, duration }), pageUrl_(pageUrl)
-{}
-
-ExposureProcessor::ExposureProcessor(const RefPtr<ExposureProcessor>& processor)
-{
-    pageUrl_ = processor->pageUrl_;
-    cfg_.id = processor->cfg_.id;
-    cfg_.ratio = processor->cfg_.ratio;
-    cfg_.duration = processor->cfg_.duration;
-    containerId_ = processor->containerId_;
+    const RefPtr<ExposureProcessor> &processor) {
+  pageUrl_ = processor->pageUrl_;
+  cfg_.id = processor->cfg_.id;
+  cfg_.ratio = processor->cfg_.ratio;
+  cfg_.duration = processor->cfg_.duration;
+  containerId_ = processor->containerId_;
 }
 
-bool ExposureProcessor::IsNeedRecord() const
-{
-    return !cfg_.id.empty();
-}
+bool ExposureProcessor::IsNeedRecord() const { return !cfg_.id.empty(); }
 
-double ExposureProcessor::GetRatio() const
-{
-    return cfg_.ratio;
-}
+double ExposureProcessor::GetRatio() const { return cfg_.ratio; }
 
-void ExposureProcessor::OnVisibleChange(bool isVisible, const std::string& param)
-{
-    auto current = GetCurrentTimestamp();
-    if (isVisible) {
-        startTime_ = current;
-        navDstName_ = EventRecorder::Get().GetNavDstName();
-    } else if (startTime_ > 0) {
-        auto duration = current - startTime_;
-        if (duration >= cfg_.duration) {
-            EventParamsBuilder builder;
-            builder.SetId(cfg_.id)
-                .SetDescription(param)
-                .SetPageUrl(pageUrl_)
-                .SetNavDst(navDstName_)
-                .SetExtra(KEY_DURATION, std::to_string(duration));
-            EventRecorder::Get().OnExposure(std::move(builder));
-        }
+void ExposureProcessor::OnVisibleChange(bool isVisible,
+                                        const std::string &param) {
+  auto current = GetCurrentTimestamp();
+  if (isVisible) {
+    startTime_ = current;
+    navDstName_ = EventRecorder::Get().GetNavDstName();
+  } else if (startTime_ > 0) {
+    auto duration = current - startTime_;
+    if (duration >= cfg_.duration) {
+      EventParamsBuilder builder;
+      builder.SetId(cfg_.id)
+          .SetDescription(param)
+          .SetPageUrl(pageUrl_)
+          .SetNavDst(navDstName_)
+          .SetExtra(KEY_DURATION, std::to_string(duration));
+      EventRecorder::Get().OnExposure(std::move(builder));
     }
+  }
 }
 } // namespace OHOS::Ace::Recorder

@@ -24,21 +24,21 @@
 namespace OHOS::Ace {
 
 struct TextInputConfiguration {
-    std::string ToJsonString() const;
+  std::string ToJsonString() const;
 
-    // Currently this is which only supported.
-    TextInputType type = TextInputType::TEXT;
-    // Obscure support for password and so on.
-    bool obscureText = false;
-    // What label to show on action button. For e.g. GO / Search!
-    std::string actionLabel;
-    TextInputAction action = TextInputAction::UNSPECIFIED;
-    std::string inputFilter;
-    uint32_t maxLength;
-    // Below maybe supported in the future. Just keep for placeholder.
-    bool autoCorrect = false;
-    std::string capitalization;
-    std::string keyboardAppearance;
+  // Currently this is which only supported.
+  TextInputType type = TextInputType::TEXT;
+  // Obscure support for password and so on.
+  bool obscureText = false;
+  // What label to show on action button. For e.g. GO / Search!
+  std::string actionLabel;
+  TextInputAction action = TextInputAction::UNSPECIFIED;
+  std::string inputFilter;
+  uint32_t maxLength;
+  // Below maybe supported in the future. Just keep for placeholder.
+  bool autoCorrect = false;
+  std::string capitalization;
+  std::string keyboardAppearance;
 };
 
 } // namespace OHOS::Ace

@@ -27,48 +27,62 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT FolderStackLayoutAlgorithm : public StackLayoutAlgorithm {
-    DECLARE_ACE_TYPE(FolderStackLayoutAlgorithm, StackLayoutAlgorithm);
+  DECLARE_ACE_TYPE(FolderStackLayoutAlgorithm, StackLayoutAlgorithm);
 
 public:
-    FolderStackLayoutAlgorithm();
-    ~FolderStackLayoutAlgorithm() override = default;
-    void Layout(LayoutWrapper* layoutWrapper) override;
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    const OffsetF& GetControlPartsStackRect() const
-    {
-        return controlPartsStackRect_;
-    }
+  FolderStackLayoutAlgorithm();
+  ~FolderStackLayoutAlgorithm() override = default;
+  void Layout(LayoutWrapper *layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  const OffsetF &GetControlPartsStackRect() const {
+    return controlPartsStackRect_;
+  }
 
-    bool GetIsIntoFolderStack() const
-    {
-        return isIntoFolderStack_;
-    }
+  bool GetIsIntoFolderStack() const { return isIntoFolderStack_; }
 
 private:
-    void LayoutHoverStack(LayoutWrapper* layoutWrapper, const RefPtr<FolderStackGroupNode>& hostNode,
-        const RefPtr<FolderStackLayoutProperty>& folderStackLayoutProperty);
-    void LayoutControlPartsStack(LayoutWrapper* layoutWrapper, const RefPtr<FolderStackGroupNode>& hostNode,
-        const RefPtr<FolderStackLayoutProperty>& folderStackLayoutProperty);
-    void MeasureHoverStack(LayoutWrapper* layoutWrapper, const RefPtr<FolderStackGroupNode>& hostNode,
-        const RefPtr<FolderStackLayoutProperty>& folderStackLayoutProperty, const SizeF& size);
-    void MeasureControlPartsStack(LayoutWrapper* layoutWrapper, const RefPtr<FolderStackGroupNode>& hostNode,
-        const RefPtr<FolderStackLayoutProperty>& folderStackLayoutProperty, const SizeF& size);
-    void RangeCalculation(const RefPtr<FolderStackGroupNode>& hostNode,
-        const RefPtr<FolderStackLayoutProperty>& folderStackLayoutProperty, const SizeF& size);
-    bool IsFullWindow(SizeF& frameSize, const RefPtr<FolderStackLayoutProperty>& folderStackLayoutProperty,
-        LayoutWrapper* layoutWrapper);
-    static NG::OffsetF CalculateStackAlignment(
-        const NG::SizeF& parentSize, const NG::SizeF& childSize, const Alignment& alignment);
-    void AdjustNodeTree(const RefPtr<FolderStackGroupNode>& hostNode);
-    bool IsIntoFolderStack(SizeF& frameSize, const RefPtr<FolderStackLayoutProperty>& folderStackLayoutProperty,
-        LayoutWrapper* layoutWrapper);
-    void OnHoverStatusChange(LayoutWrapper* layoutWrapper);
-    void MeasureByStack(const RefPtr<FolderStackGroupNode>& hostNode, LayoutWrapper* layoutWrapper);
-    ACE_DISALLOW_COPY_AND_MOVE(FolderStackLayoutAlgorithm);
-    float preHoverStackHeight_ = 0.0f;
-    float preControlPartsStackHeight_ = 0.0f;
-    OffsetF controlPartsStackRect_;
-    bool isIntoFolderStack_ = false;
+  void LayoutHoverStack(
+      LayoutWrapper *layoutWrapper,
+      const RefPtr<FolderStackGroupNode> &hostNode,
+      const RefPtr<FolderStackLayoutProperty> &folderStackLayoutProperty);
+  void LayoutControlPartsStack(
+      LayoutWrapper *layoutWrapper,
+      const RefPtr<FolderStackGroupNode> &hostNode,
+      const RefPtr<FolderStackLayoutProperty> &folderStackLayoutProperty);
+  void MeasureHoverStack(
+      LayoutWrapper *layoutWrapper,
+      const RefPtr<FolderStackGroupNode> &hostNode,
+      const RefPtr<FolderStackLayoutProperty> &folderStackLayoutProperty,
+      const SizeF &size);
+  void MeasureControlPartsStack(
+      LayoutWrapper *layoutWrapper,
+      const RefPtr<FolderStackGroupNode> &hostNode,
+      const RefPtr<FolderStackLayoutProperty> &folderStackLayoutProperty,
+      const SizeF &size);
+  void RangeCalculation(
+      const RefPtr<FolderStackGroupNode> &hostNode,
+      const RefPtr<FolderStackLayoutProperty> &folderStackLayoutProperty,
+      const SizeF &size);
+  bool IsFullWindow(
+      SizeF &frameSize,
+      const RefPtr<FolderStackLayoutProperty> &folderStackLayoutProperty,
+      LayoutWrapper *layoutWrapper);
+  static NG::OffsetF CalculateStackAlignment(const NG::SizeF &parentSize,
+                                             const NG::SizeF &childSize,
+                                             const Alignment &alignment);
+  void AdjustNodeTree(const RefPtr<FolderStackGroupNode> &hostNode);
+  bool IsIntoFolderStack(
+      SizeF &frameSize,
+      const RefPtr<FolderStackLayoutProperty> &folderStackLayoutProperty,
+      LayoutWrapper *layoutWrapper);
+  void OnHoverStatusChange(LayoutWrapper *layoutWrapper);
+  void MeasureByStack(const RefPtr<FolderStackGroupNode> &hostNode,
+                      LayoutWrapper *layoutWrapper);
+  ACE_DISALLOW_COPY_AND_MOVE(FolderStackLayoutAlgorithm);
+  float preHoverStackHeight_ = 0.0f;
+  float preControlPartsStackHeight_ = 0.0f;
+  OffsetF controlPartsStackRect_;
+  bool isIntoFolderStack_ = false;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_FOLDER_STACK_FOLDER_STACK_LAYOUT_ALGORITHM_H

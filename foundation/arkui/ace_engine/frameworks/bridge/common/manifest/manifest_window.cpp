@@ -25,38 +25,41 @@
 
 namespace OHOS::Ace::Framework {
 
-void ManifestWindow::WindowParse(const std::unique_ptr<JsonValue>& root)
-{
-    if (!root) {
-        LOGE("the root manifest is nullptr");
-        return;
-    }
-    auto window = root->GetObject("window");
-    if (!window || window->IsNull()) {
-        return;
-    }
-    int32_t designWidth = 0;
-    auto designWidthValue = window->GetValue("designWidth");
-    if (designWidthValue->IsNumber()) {
-        designWidth = designWidthValue->GetInt();
-    } else if (designWidthValue->IsString()) {
-        std::string designString = window->GetString("designWidth");
-        std::regex reg("\\$(\\S+):(\\S+)");
-        std::smatch results;
+void ManifestWindow::WindowParse(const std::unique_ptr<JsonValue> &root) {
+  if (!root) {
+    LOGE("the root manifest is nullptr");
+    return;
+  }
+  auto window = root->GetObject("window");
+  if (!window || window->IsNull()) {
+    return;
+  }
+  int32_t designWidth = 0;
+  auto designWidthValue = window->GetValue("designWidth");
+  if (designWidthValue->IsNumber()) {
+    designWidth = designWidthValue->GetInt();
+  } else if (designWidthValue->IsString()) {
+    std::string designString = window->GetString("designWidth");
+    std::regex reg("\\$(\\S+):(\\S+)");
+    std::smatch results;
 
-        auto resourceObject = AceType::MakeRefPtr<Ace::ResourceObject>("", "");
-        auto resourceAdapter = ResourceManager::GetInstance().GetOrCreateResourceAdapter(resourceObject);
-        if (std::regex_match(designString, results, reg) && resourceAdapter) {
-            designWidth = resourceAdapter->GetInt(StringUtils::StringToInt(results[2].str()));
-        }
+    auto resourceObject = AceType::MakeRefPtr<Ace::ResourceObject>("", "");
+    auto resourceAdapter =
+        ResourceManager::GetInstance().GetOrCreateResourceAdapter(
+            resourceObject);
+    if (std::regex_match(designString, results, reg) && resourceAdapter) {
+      designWidth =
+          resourceAdapter->GetInt(StringUtils::StringToInt(results[2].str()));
     }
-    if (designWidth <= 0) {
-        LOGW("[designWidth] of [window] in main_pages.json set error. use default value: %{public}d",
-            DEFAULT_DESIGN_WIDTH);
-        designWidth = DEFAULT_DESIGN_WIDTH;
-    }
-    windowConfig_.designWidth = designWidth;
-    windowConfig_.autoDesignWidth = window->GetBool("autoDesignWidth", false);
+  }
+  if (designWidth <= 0) {
+    LOGW("[designWidth] of [window] in main_pages.json set error. use default "
+         "value: %{public}d",
+         DEFAULT_DESIGN_WIDTH);
+    designWidth = DEFAULT_DESIGN_WIDTH;
+  }
+  windowConfig_.designWidth = designWidth;
+  windowConfig_.autoDesignWidth = window->GetBool("autoDesignWidth", false);
 }
 
 void ManifestWindow::PrintInfo() {}

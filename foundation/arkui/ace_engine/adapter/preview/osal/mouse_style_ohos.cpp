@@ -17,27 +17,26 @@
 
 namespace OHOS::Ace {
 
-RefPtr<MouseStyle> MouseStyle::CreateMouseStyle()
-{
-    return AceType::MakeRefPtr<MouseStyleOhos>();
+RefPtr<MouseStyle> MouseStyle::CreateMouseStyle() {
+  return AceType::MakeRefPtr<MouseStyleOhos>();
 }
 
-bool MouseStyleOhos::SetPointerStyle(int32_t windowId, MouseFormat pointerStyle) const
-{
-    LOGI("Set pointer style is not supported in previewer");
-    return true;
+bool MouseStyleOhos::SetPointerStyle(int32_t windowId,
+                                     MouseFormat pointerStyle) const {
+  LOGI("Set pointer style is not supported in previewer");
+  return true;
 }
 
-int32_t MouseStyleOhos::GetPointerStyle(int32_t windowId, int32_t& pointerStyle) const
-{
-    LOGI("Get pointer style is not supported in previewer");
-    return 0;
+int32_t MouseStyleOhos::GetPointerStyle(int32_t windowId,
+                                        int32_t &pointerStyle) const {
+  LOGI("Get pointer style is not supported in previewer");
+  return 0;
 }
 
-bool MouseStyleOhos::ChangePointerStyle(int32_t windowId, MouseFormat mouseFormat) const
-{
-    LOGI("Change pointer style is not supported in previewer");
-    return true;
+bool MouseStyleOhos::ChangePointerStyle(int32_t windowId,
+                                        MouseFormat mouseFormat) const {
+  LOGI("Change pointer style is not supported in previewer");
+  return true;
 }
 
 } // namespace OHOS::Ace

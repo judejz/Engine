@@ -20,20 +20,23 @@
 
 namespace OHOS::Ace {
 class MockImageAnalyzerManager : public ImageAnalyzerManager {
-    DECLARE_ACE_TYPE(MockImageAnalyzerManager, ImageAnalyzerManager);
+  DECLARE_ACE_TYPE(MockImageAnalyzerManager, ImageAnalyzerManager);
 
 public:
-    bool IsSupportImageAnalyzerFeature();
-    void CreateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset = { 0.0f, 0.0f });
-    void UpdateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset = { 0.0f, 0.0f });
-    void UpdateAnalyzerOverlayLayout();
-    void UpdateAnalyzerUIConfig(const RefPtr<NG::GeometryNode>& geometryNode, const PixelMapInfo& info = {});
-    void DestroyAnalyzerOverlay();
-    void ReleaseImageAnalyzer();
-    void SetImageAnalyzerConfig(void* config);
-    void SetImageAnalyzerCallback(OnAnalyzedCallback& callback);
-    void SetImageAIOptions(void* options);
-    bool IsOverlayCreated();
+  bool IsSupportImageAnalyzerFeature();
+  void CreateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMap> &pixelMap,
+                             const NG::OffsetF &offset = {0.0f, 0.0f});
+  void UpdateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMap> &pixelMap,
+                             const NG::OffsetF &offset = {0.0f, 0.0f});
+  void UpdateAnalyzerOverlayLayout();
+  void UpdateAnalyzerUIConfig(const RefPtr<NG::GeometryNode> &geometryNode,
+                              const PixelMapInfo &info = {});
+  void DestroyAnalyzerOverlay();
+  void ReleaseImageAnalyzer();
+  void SetImageAnalyzerConfig(void *config);
+  void SetImageAnalyzerCallback(OnAnalyzedCallback &callback);
+  void SetImageAIOptions(void *options);
+  bool IsOverlayCreated();
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_MOCK_IMAGE_ANALYZER_MANAGER_H

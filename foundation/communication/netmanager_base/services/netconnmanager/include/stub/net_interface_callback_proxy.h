@@ -22,26 +22,30 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-class NetInterfaceStateCallbackProxy : public IRemoteProxy<INetInterfaceStateCallback> {
+class NetInterfaceStateCallbackProxy
+    : public IRemoteProxy<INetInterfaceStateCallback> {
 public:
-    explicit NetInterfaceStateCallbackProxy(const sptr<IRemoteObject> &impl);
-    virtual ~NetInterfaceStateCallbackProxy() = default;
+  explicit NetInterfaceStateCallbackProxy(const sptr<IRemoteObject> &impl);
+  virtual ~NetInterfaceStateCallbackProxy() = default;
 
 public:
-    int32_t OnInterfaceAddressUpdated(const std::string &addr, const std::string &ifName, int32_t flags,
-                                      int32_t scope) override;
-    int32_t OnInterfaceAddressRemoved(const std::string &addr, const std::string &ifName, int32_t flags,
-                                      int32_t scope) override;
-    int32_t OnInterfaceAdded(const std::string &ifName) override;
-    int32_t OnInterfaceRemoved(const std::string &ifName) override;
-    int32_t OnInterfaceChanged(const std::string &ifName, bool up) override;
-    int32_t OnInterfaceLinkStateChanged(const std::string &ifName, bool up) override;
+  int32_t OnInterfaceAddressUpdated(const std::string &addr,
+                                    const std::string &ifName, int32_t flags,
+                                    int32_t scope) override;
+  int32_t OnInterfaceAddressRemoved(const std::string &addr,
+                                    const std::string &ifName, int32_t flags,
+                                    int32_t scope) override;
+  int32_t OnInterfaceAdded(const std::string &ifName) override;
+  int32_t OnInterfaceRemoved(const std::string &ifName) override;
+  int32_t OnInterfaceChanged(const std::string &ifName, bool up) override;
+  int32_t OnInterfaceLinkStateChanged(const std::string &ifName,
+                                      bool up) override;
 
 private:
-    bool WriteInterfaceToken(MessageParcel &data);
+  bool WriteInterfaceToken(MessageParcel &data);
 
 private:
-    static inline BrokerDelegator<NetInterfaceStateCallbackProxy> delegator_;
+  static inline BrokerDelegator<NetInterfaceStateCallbackProxy> delegator_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

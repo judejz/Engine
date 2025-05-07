@@ -17,28 +17,29 @@
 namespace OHOS::Ace::NG {
 constexpr int NUM_4 = 4;
 
-ArkUINativeModuleValue StackBridge::SetAlignContent(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> secondArg = runtimeCallInfo->GetCallArgRef(1);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    int32_t align = NUM_4;
-    if (secondArg->IsNumber()) {
-        align = secondArg->Int32Value(vm);
-    }
-    GetArkUINodeModifiers()->getStackModifier()->setAlignContent(nativeNode, align);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+StackBridge::SetAlignContent(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  Local<JSValueRef> secondArg = runtimeCallInfo->GetCallArgRef(1);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  int32_t align = NUM_4;
+  if (secondArg->IsNumber()) {
+    align = secondArg->Int32Value(vm);
+  }
+  GetArkUINodeModifiers()->getStackModifier()->setAlignContent(nativeNode,
+                                                               align);
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue StackBridge::ResetAlignContent(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getStackModifier()->resetAlignContent(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+StackBridge::ResetAlignContent(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getStackModifier()->resetAlignContent(nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
-}
+} // namespace OHOS::Ace::NG

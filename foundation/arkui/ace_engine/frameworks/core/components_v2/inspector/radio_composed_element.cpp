@@ -23,76 +23,74 @@
 
 namespace OHOS::Ace::V2 {
 namespace {
-const std::unordered_map<std::string, std::function<std::string(const RadioComposedElement&)>> CREATE_JSON_MAP {
-    { "value", [](const RadioComposedElement& inspector) { return inspector.GetValue(); } },
-    { "checked", [](const RadioComposedElement& inspector) { return inspector.GetChecked(); } }
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const RadioComposedElement &)>>
+    CREATE_JSON_MAP{{"value",
+                     [](const RadioComposedElement &inspector) {
+                       return inspector.GetValue();
+                     }},
+                    {"checked", [](const RadioComposedElement &inspector) {
+                       return inspector.GetChecked();
+                     }}};
 }
 
-void RadioComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(std::string("value: ").append(GetValue()));
-    DumpLog::GetInstance().AddDesc(std::string("checked: ").append(GetChecked()));
+void RadioComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(std::string("value: ").append(GetValue()));
+  DumpLog::GetInstance().AddDesc(std::string("checked: ").append(GetChecked()));
 }
 
-std::unique_ptr<JsonValue> RadioComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+std::unique_ptr<JsonValue> RadioComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
+}
+
+std::string RadioComposedElement::GetValue() const {
+  auto render = GetRenderRadio();
+  auto value = render ? render->GetRadioComponent()->GetValue() : "";
+  auto group = render ? render->GetRadioComponent()->GetGroupName() : "";
+  auto resultJson = JsonUtil::Create(true);
+  resultJson->Put("value", value.c_str());
+  resultJson->Put("group", group.c_str());
+  return resultJson->ToString();
+}
+
+std::string RadioComposedElement::GetChecked() const {
+  auto render = GetRenderRadio();
+  auto checked = render ? render->GetChecked() : false;
+  return ConvertBoolToString(checked);
+}
+
+std::string RadioComposedElement::GetWidth() const {
+  auto render = GetRenderRadio();
+  if (render) {
+    auto component = render->GetRadioComponent();
+    if (component) {
+      return component->GetWidth().ToString();
     }
-    return resultJson;
+  }
+  return "";
 }
 
-std::string RadioComposedElement::GetValue() const
-{
-    auto render = GetRenderRadio();
-    auto value = render ? render->GetRadioComponent()->GetValue() : "";
-    auto group = render ? render->GetRadioComponent()->GetGroupName() : "";
-    auto resultJson = JsonUtil::Create(true);
-    resultJson->Put("value", value.c_str());
-    resultJson->Put("group", group.c_str());
-    return resultJson->ToString();
-}
-
-std::string RadioComposedElement::GetChecked() const
-{
-    auto render = GetRenderRadio();
-    auto checked = render ? render->GetChecked() : false;
-    return ConvertBoolToString(checked);
-}
-
-std::string RadioComposedElement::GetWidth() const
-{
-    auto render = GetRenderRadio();
-    if (render) {
-        auto component = render->GetRadioComponent();
-        if (component) {
-            return component->GetWidth().ToString();
-        }
+std::string RadioComposedElement::GetHeight() const {
+  auto render = GetRenderRadio();
+  if (render) {
+    auto component = render->GetRadioComponent();
+    if (component) {
+      return component->GetHeight().ToString();
     }
-    return "";
+  }
+  return "";
 }
 
-std::string RadioComposedElement::GetHeight() const
-{
-    auto render = GetRenderRadio();
-    if (render) {
-        auto component = render->GetRadioComponent();
-        if (component) {
-            return component->GetHeight().ToString();
-        }
-    }
-    return "";
-}
-
-RefPtr<RenderRadio> RadioComposedElement::GetRenderRadio() const
-{
-    auto node = GetInspectorNode(CheckableElement::TypeId());
-    if (node) {
-        return AceType::DynamicCast<RenderRadio>(node);
-    }
-    return nullptr;
+RefPtr<RenderRadio> RadioComposedElement::GetRenderRadio() const {
+  auto node = GetInspectorNode(CheckableElement::TypeId());
+  if (node) {
+    return AceType::DynamicCast<RenderRadio>(node);
+  }
+  return nullptr;
 }
 } // namespace OHOS::Ace::V2

@@ -24,29 +24,36 @@
 #include "base/memory/ace_type.h"
 
 namespace OHOS::Ace {
-template<typename T>
-struct CacheNode {
-    CacheNode(std::string key, const T& obj) : cacheKey(std::move(key)), cacheObj(obj) {}
-    std::string cacheKey;
-    T cacheObj;
+template <typename T> struct CacheNode {
+  CacheNode(std::string key, const T &obj)
+      : cacheKey(std::move(key)), cacheObj(obj) {}
+  std::string cacheKey;
+  T cacheObj;
 };
 
 class CountLimitLRU : public AceType {
-    DECLARE_ACE_TYPE(CountLimitLRU, AceType);
+  DECLARE_ACE_TYPE(CountLimitLRU, AceType);
 
 public:
-    template<typename T>
-    static void CacheWithCountLimitLRU(const std::string& key, const T& cacheObj, std::list<CacheNode<T>>& cacheList,
-        std::unordered_map<std::string, typename std::list<CacheNode<T>>::iterator>& cache,
-        const std::atomic<size_t>& capacity);
+  template <typename T>
+  static void CacheWithCountLimitLRU(
+      const std::string &key, const T &cacheObj,
+      std::list<CacheNode<T>> &cacheList,
+      std::unordered_map<std::string,
+                         typename std::list<CacheNode<T>>::iterator> &cache,
+      const std::atomic<size_t> &capacity);
 
-    template<typename T>
-    static T GetCacheObjWithCountLimitLRU(const std::string& key, std::list<CacheNode<T>>& cacheList,
-        std::unordered_map<std::string, typename std::list<CacheNode<T>>::iterator>& cache);
+  template <typename T>
+  static T GetCacheObjWithCountLimitLRU(
+      const std::string &key, std::list<CacheNode<T>> &cacheList,
+      std::unordered_map<std::string,
+                         typename std::list<CacheNode<T>>::iterator> &cache);
 
-    template<typename T>
-    static void RemoveCacheObjFromCountLimitLRU(const std::string& key, std::list<CacheNode<T>>& cacheList,
-        std::unordered_map<std::string, typename std::list<CacheNode<T>>::iterator>& cache);
+  template <typename T>
+  static void RemoveCacheObjFromCountLimitLRU(
+      const std::string &key, std::list<CacheNode<T>> &cacheList,
+      std::unordered_map<std::string,
+                         typename std::list<CacheNode<T>>::iterator> &cache);
 };
 } // namespace OHOS::Ace
 

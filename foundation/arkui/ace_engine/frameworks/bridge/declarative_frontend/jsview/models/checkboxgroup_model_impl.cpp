@@ -24,111 +24,118 @@
 #include "core/components/checkable/checkable_theme.h"
 
 namespace OHOS::Ace::Framework {
-void CheckBoxGroupModelImpl::Create(const std::optional<std::string>& groupName)
-{
-    RefPtr<CheckboxTheme> checkBoxTheme = JSViewAbstract::GetTheme<CheckboxTheme>();
-    auto checkboxComponent = AceType::MakeRefPtr<OHOS::Ace::CheckboxComponent>(checkBoxTheme);
+void CheckBoxGroupModelImpl::Create(
+    const std::optional<std::string> &groupName) {
+  RefPtr<CheckboxTheme> checkBoxTheme =
+      JSViewAbstract::GetTheme<CheckboxTheme>();
+  auto checkboxComponent =
+      AceType::MakeRefPtr<OHOS::Ace::CheckboxComponent>(checkBoxTheme);
 
-    if (groupName.has_value()) {
-        const auto& checkboxGroupName = groupName.value();
-        checkboxComponent->SetGroupName(checkboxGroupName);
-        auto& checkboxGroupmap = CheckboxComponent::GetCheckboxGroupComponent();
-        checkboxGroupmap.emplace(checkboxGroupName, checkboxComponent);
-        auto& ungroupedCheckboxs = CheckboxComponent::GetUngroupedCheckboxs();
-        auto item = ungroupedCheckboxs.find(checkboxGroupName);
-        if (item != ungroupedCheckboxs.end()) {
-            for (auto component : item->second) {
-                auto chkComponent = component.Upgrade();
-                if (chkComponent) {
-                    checkboxComponent->AddCheckbox(chkComponent);
-                    chkComponent->SetGroup(checkboxComponent);
-                }
-            }
-            ungroupedCheckboxs.erase(item);
+  if (groupName.has_value()) {
+    const auto &checkboxGroupName = groupName.value();
+    checkboxComponent->SetGroupName(checkboxGroupName);
+    auto &checkboxGroupmap = CheckboxComponent::GetCheckboxGroupComponent();
+    checkboxGroupmap.emplace(checkboxGroupName, checkboxComponent);
+    auto &ungroupedCheckboxs = CheckboxComponent::GetUngroupedCheckboxs();
+    auto item = ungroupedCheckboxs.find(checkboxGroupName);
+    if (item != ungroupedCheckboxs.end()) {
+      for (auto component : item->second) {
+        auto chkComponent = component.Upgrade();
+        if (chkComponent) {
+          checkboxComponent->AddCheckbox(chkComponent);
+          chkComponent->SetGroup(checkboxComponent);
         }
+      }
+      ungroupedCheckboxs.erase(item);
     }
+  }
 
-    checkboxComponent->SetInspectorTag("CheckboxGroupComponent");
-    checkboxComponent->SetMouseAnimationType(HoverAnimationType::NONE);
-    ViewStackProcessor::GetInstance()->ClaimElementId(checkboxComponent);
-    ViewStackProcessor::GetInstance()->Push(checkboxComponent);
+  checkboxComponent->SetInspectorTag("CheckboxGroupComponent");
+  checkboxComponent->SetMouseAnimationType(HoverAnimationType::NONE);
+  ViewStackProcessor::GetInstance()->ClaimElementId(checkboxComponent);
+  ViewStackProcessor::GetInstance()->Push(checkboxComponent);
 
-    auto box = ViewStackProcessor::GetInstance()->GetBoxComponent();
-    auto horizontalPadding = checkBoxTheme->GetHotZoneHorizontalPadding();
-    auto verticalPadding = checkBoxTheme->GetHotZoneVerticalPadding();
-    checkboxComponent->SetWidth(checkBoxTheme->GetWidth() - horizontalPadding * 2);
-    checkboxComponent->SetHeight(checkBoxTheme->GetHeight() - verticalPadding * 2);
-    box->SetWidth(checkBoxTheme->GetWidth());
-    box->SetHeight(checkBoxTheme->GetHeight());
+  auto box = ViewStackProcessor::GetInstance()->GetBoxComponent();
+  auto horizontalPadding = checkBoxTheme->GetHotZoneHorizontalPadding();
+  auto verticalPadding = checkBoxTheme->GetHotZoneVerticalPadding();
+  checkboxComponent->SetWidth(checkBoxTheme->GetWidth() -
+                              horizontalPadding * 2);
+  checkboxComponent->SetHeight(checkBoxTheme->GetHeight() -
+                               verticalPadding * 2);
+  box->SetWidth(checkBoxTheme->GetWidth());
+  box->SetHeight(checkBoxTheme->GetHeight());
 }
 
-void CheckBoxGroupModelImpl::SetSelectAll(bool isSelected)
-{
-    auto *stack = ViewStackProcessor::GetInstance();
-    auto checkboxComponent = AceType::DynamicCast<CheckboxComponent>(stack->GetMainComponent());
-    checkboxComponent->SetValue(isSelected);
+void CheckBoxGroupModelImpl::SetSelectAll(bool isSelected) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto checkboxComponent =
+      AceType::DynamicCast<CheckboxComponent>(stack->GetMainComponent());
+  checkboxComponent->SetValue(isSelected);
 }
 
-void CheckBoxGroupModelImpl::SetSelectedColor(const Color& color)
-{
-    auto mainComponent = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto checkable = AceType::DynamicCast<CheckboxComponent>(mainComponent);
-    if (checkable) {
-        checkable->SetActiveColor(color);
-        return;
-    }
+void CheckBoxGroupModelImpl::SetSelectedColor(const Color &color) {
+  auto mainComponent = ViewStackProcessor::GetInstance()->GetMainComponent();
+  auto checkable = AceType::DynamicCast<CheckboxComponent>(mainComponent);
+  if (checkable) {
+    checkable->SetActiveColor(color);
+    return;
+  }
 }
 
-void CheckBoxGroupModelImpl::SetOnChange(NG::GroupChangeEvent&& onChange)
-{
-    auto checkbox = AceType::DynamicCast<CheckboxComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    checkbox->SetOnGroupChange(EventMarker(std::move(onChange)));
+void CheckBoxGroupModelImpl::SetOnChange(NG::GroupChangeEvent &&onChange) {
+  auto checkbox = AceType::DynamicCast<CheckboxComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  checkbox->SetOnGroupChange(EventMarker(std::move(onChange)));
 }
 
-void CheckBoxGroupModelImpl::SetWidth(const Dimension& width)
-{
-    auto *stack = ViewStackProcessor::GetInstance();
-    Dimension padding;
-    auto box = stack->GetBoxComponent();
-    auto checkboxComponent = AceType::DynamicCast<CheckboxComponent>(stack->GetMainComponent());
-    if (checkboxComponent) {
-        padding = checkboxComponent->GetHotZoneHorizontalPadding();
-        checkboxComponent->SetWidth(width);
-        box->SetWidth(width + padding * 2);
-    }
+void CheckBoxGroupModelImpl::SetWidth(const Dimension &width) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  Dimension padding;
+  auto box = stack->GetBoxComponent();
+  auto checkboxComponent =
+      AceType::DynamicCast<CheckboxComponent>(stack->GetMainComponent());
+  if (checkboxComponent) {
+    padding = checkboxComponent->GetHotZoneHorizontalPadding();
+    checkboxComponent->SetWidth(width);
+    box->SetWidth(width + padding * 2);
+  }
 }
 
-void CheckBoxGroupModelImpl::SetHeight(const Dimension& height)
-{
-    auto *stack = ViewStackProcessor::GetInstance();
-    auto box = stack->GetBoxComponent();
-    Dimension padding;
-    auto checkboxComponent = AceType::DynamicCast<CheckboxComponent>(stack->GetMainComponent());
-    if (checkboxComponent) {
-        padding = checkboxComponent->GetHotZoneVerticalPadding();
-        checkboxComponent->SetHeight(height);
-        box->SetHeight(height + padding * 2);
-    }
+void CheckBoxGroupModelImpl::SetHeight(const Dimension &height) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto box = stack->GetBoxComponent();
+  Dimension padding;
+  auto checkboxComponent =
+      AceType::DynamicCast<CheckboxComponent>(stack->GetMainComponent());
+  if (checkboxComponent) {
+    padding = checkboxComponent->GetHotZoneVerticalPadding();
+    checkboxComponent->SetHeight(height);
+    box->SetHeight(height + padding * 2);
+  }
 }
 
-void CheckBoxGroupModelImpl::SetPadding(const NG::PaddingPropertyF& args, const NG::PaddingProperty& newArgs, bool flag)
-{
-    if (!flag) {
-        return;
-    }
+void CheckBoxGroupModelImpl::SetPadding(const NG::PaddingPropertyF &args,
+                                        const NG::PaddingProperty &newArgs,
+                                        bool flag) {
+  if (!flag) {
+    return;
+  }
 
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto box = stack->GetBoxComponent();
-    auto checkboxComponent = AceType::DynamicCast<CheckboxComponent>(stack->GetMainComponent());
-    if (checkboxComponent) {
-        auto width = checkboxComponent->GetWidth();
-        auto height = checkboxComponent->GetHeight();
-        checkboxComponent->SetHeight(height);
-        checkboxComponent->SetWidth(width);
-        box->SetHeight(height + Dimension(args.top.value(), DimensionUnit::VP) * 2);
-        box->SetWidth(width + Dimension(args.top.value(), DimensionUnit::VP) * 2);
-        checkboxComponent->SetHotZoneVerticalPadding(Dimension(args.top.value(), DimensionUnit::VP));
-        checkboxComponent->SetHorizontalPadding(Dimension(args.top.value(), DimensionUnit::VP));
-    }
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto box = stack->GetBoxComponent();
+  auto checkboxComponent =
+      AceType::DynamicCast<CheckboxComponent>(stack->GetMainComponent());
+  if (checkboxComponent) {
+    auto width = checkboxComponent->GetWidth();
+    auto height = checkboxComponent->GetHeight();
+    checkboxComponent->SetHeight(height);
+    checkboxComponent->SetWidth(width);
+    box->SetHeight(height + Dimension(args.top.value(), DimensionUnit::VP) * 2);
+    box->SetWidth(width + Dimension(args.top.value(), DimensionUnit::VP) * 2);
+    checkboxComponent->SetHotZoneVerticalPadding(
+        Dimension(args.top.value(), DimensionUnit::VP));
+    checkboxComponent->SetHorizontalPadding(
+        Dimension(args.top.value(), DimensionUnit::VP));
+  }
 }
 } // namespace OHOS::Ace::Framework

@@ -22,81 +22,70 @@
 
 namespace OHOS {
 enum RawHeaderType {
-    RAW_HEADER_TYPE_NONE,
-    RAW_HEADER_TYPE_RAW,
-    RAW_HEADER_TYPE_COMPRESSED,
+  RAW_HEADER_TYPE_NONE,
+  RAW_HEADER_TYPE_RAW,
+  RAW_HEADER_TYPE_COMPRESSED,
 };
 
 struct RawFrameInfoPtr {
-    enum RawHeaderType type;
-    uint32_t offset;
-    uint32_t length;
-    uint32_t clen;
-    uint8_t *mem;
+  enum RawHeaderType type;
+  uint32_t offset;
+  uint32_t length;
+  uint32_t clen;
+  uint8_t *mem;
 };
 
 struct RawHeaderInfo {
-    char magic[8];
-    uint32_t width;
-    uint32_t height;
+  char magic[8];
+  uint32_t width;
+  uint32_t height;
 };
 
 struct RawFrameInfo {
-    enum RawHeaderType type;
-    uint32_t offset;
-    uint32_t length;
-    uint32_t clen;
-    uint8_t mem[0];
+  enum RawHeaderType type;
+  uint32_t offset;
+  uint32_t length;
+  uint32_t clen;
+  uint8_t mem[0];
 };
 
 class RawParser {
 public:
-    // 0 for success
-    int32_t Parse(const std::string &file);
+  // 0 for success
+  int32_t Parse(const std::string &file);
 
-    uint32_t GetWidth() const
-    {
-        return width;
-    }
+  uint32_t GetWidth() const { return width; }
 
-    uint32_t GetHeight() const
-    {
-        return height;
-    }
+  uint32_t GetHeight() const { return height; }
 
-    uint32_t GetSize() const
-    {
-        return width * height * 0x4;
-    }
+  uint32_t GetSize() const { return width * height * 0x4; }
 
-    int32_t GetCount() const
-    {
-        return infos.size();
-    }
+  int32_t GetCount() const { return infos.size(); }
 
-    // 0 for success
-    int32_t GetNextData(uint32_t *addr);
-    int32_t GetNowData(uint32_t *addr);
+  // 0 for success
+  int32_t GetNextData(uint32_t *addr);
+  int32_t GetNowData(uint32_t *addr);
 
 private:
-    int32_t ReadFile(const std::string &file, std::unique_ptr<uint8_t[]> &ptr);
+  int32_t ReadFile(const std::string &file, std::unique_ptr<uint8_t[]> &ptr);
 
-    // 0 for success
-    int32_t Uncompress(std::unique_ptr<uint8_t[]> &dst, uint32_t dstlen, uint8_t *cmem, uint32_t clen);
+  // 0 for success
+  int32_t Uncompress(std::unique_ptr<uint8_t[]> &dst, uint32_t dstlen,
+                     uint8_t *cmem, uint32_t clen);
 
-    std::unique_ptr<uint8_t[]> compressed = nullptr;
-    uint32_t clength = 0;
+  std::unique_ptr<uint8_t[]> compressed = nullptr;
+  uint32_t clength = 0;
 
-    std::vector<struct RawFrameInfoPtr> infos;
-    std::unique_ptr<uint8_t[]> uncompressed = nullptr;
+  std::vector<struct RawFrameInfoPtr> infos;
+  std::unique_ptr<uint8_t[]> uncompressed = nullptr;
 
-    int32_t lastID = -1;
-    std::unique_ptr<uint8_t[]> lastData = nullptr;
+  int32_t lastID = -1;
+  std::unique_ptr<uint8_t[]> lastData = nullptr;
 
-    uint32_t width = 0;
-    uint32_t height = 0;
+  uint32_t width = 0;
+  uint32_t height = 0;
 
-    static constexpr int32_t magicHeaderLength = 16;
+  static constexpr int32_t magicHeaderLength = 16;
 };
 } // namespace OHOS
 

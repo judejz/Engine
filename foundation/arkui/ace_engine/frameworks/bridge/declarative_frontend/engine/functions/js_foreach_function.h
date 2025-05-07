@@ -24,37 +24,36 @@
 namespace OHOS::Ace::Framework {
 
 class JsForEachFunction : public JsFunction {
-    DECLARE_ACE_TYPE(JsForEachFunction, JsFunction)
+  DECLARE_ACE_TYPE(JsForEachFunction, JsFunction)
 
 private:
-    JSWeak<JSFunc> jsIdentityMapperFunc_;
-    JSWeak<JSFunc> jsViewMapperFunc_;
+  JSWeak<JSFunc> jsIdentityMapperFunc_;
+  JSWeak<JSFunc> jsViewMapperFunc_;
 
 public:
-    JsForEachFunction(JSRef<JSObject> jsArray, JSRef<JSFunc> jsIdentityMapperFunc, JSRef<JSFunc> jsViewMapperFunc)
-        : JsFunction(jsArray, JSRef<JSFunc>::Cast(jsArray->GetProperty("map")))
-    {
-        if (!jsIdentityMapperFunc.IsEmpty()) {
-            jsIdentityMapperFunc_ = jsIdentityMapperFunc;
-        }
-        jsViewMapperFunc_ = jsViewMapperFunc;
+  JsForEachFunction(JSRef<JSObject> jsArray, JSRef<JSFunc> jsIdentityMapperFunc,
+                    JSRef<JSFunc> jsViewMapperFunc)
+      : JsFunction(jsArray, JSRef<JSFunc>::Cast(jsArray->GetProperty("map"))) {
+    if (!jsIdentityMapperFunc.IsEmpty()) {
+      jsIdentityMapperFunc_ = jsIdentityMapperFunc;
     }
+    jsViewMapperFunc_ = jsViewMapperFunc;
+  }
 
-    JsForEachFunction(JSRef<JSObject> jsArray, JSRef<JSFunc> jsViewMapperFunc)
-        : JsFunction(jsArray, JSRef<JSFunc>::Cast(jsArray->GetProperty("map")))
-    {
-        jsViewMapperFunc_ = jsViewMapperFunc;
-    }
+  JsForEachFunction(JSRef<JSObject> jsArray, JSRef<JSFunc> jsViewMapperFunc)
+      : JsFunction(jsArray, JSRef<JSFunc>::Cast(jsArray->GetProperty("map"))) {
+    jsViewMapperFunc_ = jsViewMapperFunc;
+  }
 
-    ~JsForEachFunction() override {}
+  ~JsForEachFunction() override {}
 
-    // This executes the IdentifierFunction on all items  in a array
-    // returns the vector of keys/ids in the same order.
-    std::vector<std::string> ExecuteIdentityMapper();
+  // This executes the IdentifierFunction on all items  in a array
+  // returns the vector of keys/ids in the same order.
+  std::vector<std::string> ExecuteIdentityMapper();
 
-    // This executes the BuilderFunction on a specific index
-    // returns the native JsView for the item in index.
-    void ExecuteBuilderForIndex(int32_t index);
+  // This executes the BuilderFunction on a specific index
+  // returns the native JsView for the item in index.
+  void ExecuteBuilderForIndex(int32_t index);
 }; // JsForEachFunction
 
 } // namespace OHOS::Ace::Framework

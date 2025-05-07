@@ -22,16 +22,16 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT ForEachComponent : public MultiComposedComponent {
-    DECLARE_ACE_TYPE(ForEachComponent, MultiComposedComponent);
+  DECLARE_ACE_TYPE(ForEachComponent, MultiComposedComponent);
 
 public:
-    ForEachComponent(const ComposeId& id, const std::string& name) : MultiComposedComponent(id, name)
-    {
-        SetUpdateType(UpdateType::REBUILD);
-    }
-    ~ForEachComponent() override = default;
+  ForEachComponent(const ComposeId &id, const std::string &name)
+      : MultiComposedComponent(id, name) {
+    SetUpdateType(UpdateType::REBUILD);
+  }
+  ~ForEachComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 };
 
 } // namespace OHOS::Ace

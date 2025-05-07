@@ -21,7 +21,7 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetEthernetBaseService : public virtual RefBase {
 public:
-    virtual int32_t ResetEthernetFactory() = 0;
+  virtual int32_t ResetEthernetFactory() = 0;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

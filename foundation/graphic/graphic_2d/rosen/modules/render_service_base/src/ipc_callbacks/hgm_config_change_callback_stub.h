@@ -25,15 +25,17 @@
 
 namespace OHOS {
 namespace Rosen {
-class RSB_EXPORT RSHgmConfigChangeCallbackStub : public IRemoteStub<RSIHgmConfigChangeCallback> {
+class RSB_EXPORT RSHgmConfigChangeCallbackStub
+    : public IRemoteStub<RSIHgmConfigChangeCallback> {
 public:
-    RSHgmConfigChangeCallbackStub() = default;
-    ~RSHgmConfigChangeCallbackStub() = default;
+  RSHgmConfigChangeCallbackStub() = default;
+  ~RSHgmConfigChangeCallbackStub() = default;
 
-    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
+  int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option) override;
 
 private:
-    static const RSInterfaceCodeSecurityManager securityManager_;
+  static const RSInterfaceCodeSecurityManager securityManager_;
 };
 } // namespace Rosen
 } // namespace OHOS

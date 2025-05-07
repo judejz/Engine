@@ -29,79 +29,86 @@
 
 namespace OHOS::Ace {
 class ACE_EXPORT TaskExecutorImpl final : public TaskExecutor {
-    DECLARE_ACE_TYPE(TaskExecutorImpl, TaskExecutor);
+  DECLARE_ACE_TYPE(TaskExecutorImpl, TaskExecutor);
 
 public:
-    explicit TaskExecutorImpl(const RefPtr<TaskExecutorImpl>& taskExecutors);
-    explicit TaskExecutorImpl(const TaskRunners& taskRunners);
-    explicit TaskExecutorImpl(std::shared_ptr<TaskWrapper> taskWrapper) : taskWrapper_(taskWrapper) {}
-    TaskExecutorImpl() = default;
-    ~TaskExecutorImpl() override {};
-    void InitPlatformThread(bool useCurrentEventRunner = false, bool isStageModel = false);
-    void InitJsThread(bool newThread = true);
-    void InitOtherThreads(const TaskRunners& taskRunners);
-    void InitOtherThreads(ThreadModelImpl* threadModel);
+  explicit TaskExecutorImpl(const RefPtr<TaskExecutorImpl> &taskExecutors);
+  explicit TaskExecutorImpl(const TaskRunners &taskRunners);
+  explicit TaskExecutorImpl(std::shared_ptr<TaskWrapper> taskWrapper)
+      : taskWrapper_(taskWrapper) {}
+  TaskExecutorImpl() = default;
+  ~TaskExecutorImpl() override{};
+  void InitPlatformThread(bool useCurrentEventRunner = false,
+                          bool isStageModel = false);
+  void InitJsThread(bool newThread = true);
+  void InitOtherThreads(const TaskRunners &taskRunners);
+  void InitOtherThreads(ThreadModelImpl *threadModel);
 
-    void AddTaskObserver(Task&& callback) override {};
-    void RemoveTaskObserver() override {};
-    bool WillRunOnCurrentThread(TaskType type) const final;
-    void RemoveTask(TaskType type, const std::string &name) override;
+  void AddTaskObserver(Task &&callback) override{};
+  void RemoveTaskObserver() override{};
+  bool WillRunOnCurrentThread(TaskType type) const final;
+  void RemoveTask(TaskType type, const std::string &name) override;
 
-    int32_t GetTid(TaskType type) final
-    {
-        return taskTypeTable_[type].tid;
-    }
+  int32_t GetTid(TaskType type) final { return taskTypeTable_[type].tid; }
 
-    uint32_t GetTotalTaskNum(TaskType type) final
-    {
-        return taskIdTable_[static_cast<uint32_t>(type)];
-    }
+  uint32_t GetTotalTaskNum(TaskType type) final {
+    return taskIdTable_[static_cast<uint32_t>(type)];
+  }
 
 private:
-    TaskExecutor::Task WrapTaskWithContainer(
-        TaskExecutor::Task&& task, int32_t id, std::function<void()>&& traceIdFunc = nullptr) const;
-    TaskExecutor::Task WrapTaskWithCustomWrapper(
-        TaskExecutor::Task&& task, int32_t id, std::function<void()>&& traceIdFunc = nullptr) const;
-    bool PostTaskToTaskRunner(const RefPtr<TaskRunnerAdapter>& taskRunner, TaskExecutor::Task&& task,
-        uint32_t delayTime, const std::string& name, PriorityType priorityType = PriorityType::LOW) const;
-    void SetThreadPriority(int32_t priority) const;
-    bool OnPostTask(Task&& task, TaskType type, uint32_t delayTime, const std::string& name,
-        PriorityType priorityType = PriorityType::LOW) const final;
-    Task WrapTaskWithTraceId(Task&& task, int32_t id) const final;
-    void RemoveTaskFromTaskRunner(const RefPtr<TaskRunnerAdapter>& taskRunner, const std::string& name);
-    bool OnPostTaskWithoutTraceId(Task&& task, TaskType type, uint32_t delayTime, const std::string& name,
-        PriorityType priorityType = PriorityType::LOW) const final;
+  TaskExecutor::Task
+  WrapTaskWithContainer(TaskExecutor::Task &&task, int32_t id,
+                        std::function<void()> &&traceIdFunc = nullptr) const;
+  TaskExecutor::Task WrapTaskWithCustomWrapper(
+      TaskExecutor::Task &&task, int32_t id,
+      std::function<void()> &&traceIdFunc = nullptr) const;
+  bool
+  PostTaskToTaskRunner(const RefPtr<TaskRunnerAdapter> &taskRunner,
+                       TaskExecutor::Task &&task, uint32_t delayTime,
+                       const std::string &name,
+                       PriorityType priorityType = PriorityType::LOW) const;
+  void SetThreadPriority(int32_t priority) const;
+  bool OnPostTask(Task &&task, TaskType type, uint32_t delayTime,
+                  const std::string &name,
+                  PriorityType priorityType = PriorityType::LOW) const final;
+  Task WrapTaskWithTraceId(Task &&task, int32_t id) const final;
+  void RemoveTaskFromTaskRunner(const RefPtr<TaskRunnerAdapter> &taskRunner,
+                                const std::string &name);
+  bool OnPostTaskWithoutTraceId(
+      Task &&task, TaskType type, uint32_t delayTime, const std::string &name,
+      PriorityType priorityType = PriorityType::LOW) const final;
 
 #ifdef ACE_DEBUG
-    bool OnPreSyncTask(TaskType type) const final;
-    void OnPostSyncTask() const final;
+  bool OnPreSyncTask(TaskType type) const final;
+  void OnPostSyncTask() const final;
 
-    void DumpDeadSyncTask(TaskType from, TaskType to) const;
-    mutable std::unordered_map<std::thread::id, std::thread::id> syncTaskTable_;
+  void DumpDeadSyncTask(TaskType from, TaskType to) const;
+  mutable std::unordered_map<std::thread::id, std::thread::id> syncTaskTable_;
 #endif
 
-    void FillTaskTypeTable(TaskType type);
-    static void FillTaskTypeTable(const WeakPtr<TaskExecutorImpl>& weak, TaskType type);
+  void FillTaskTypeTable(TaskType type);
+  static void FillTaskTypeTable(const WeakPtr<TaskExecutorImpl> &weak,
+                                TaskType type);
 
-    struct ThreadInfo {
-        std::thread::id threadId;
-        int32_t tid = 0;
-        std::string threadName;
-    };
+  struct ThreadInfo {
+    std::thread::id threadId;
+    int32_t tid = 0;
+    std::string threadName;
+  };
 
-    mutable std::mutex tableMutex_;
-    std::unordered_map<TaskType, ThreadInfo> taskTypeTable_;
-    mutable std::array<std::atomic<uint32_t>, TASK_TYPE_SIZE> taskIdTable_ { 0 };
+  mutable std::mutex tableMutex_;
+  std::unordered_map<TaskType, ThreadInfo> taskTypeTable_;
+  mutable std::array<std::atomic<uint32_t>, TASK_TYPE_SIZE> taskIdTable_{0};
 
-    static thread_local TaskType localTaskType;
+  static thread_local TaskType localTaskType;
 
-    RefPtr<TaskRunnerAdapter> platformRunner_;
-    RefPtr<TaskRunnerAdapter> uiRunner_;
-    RefPtr<TaskRunnerAdapter> ioRunner_;
-    RefPtr<TaskRunnerAdapter> jsRunner_;
-    RefPtr<TaskRunnerAdapter> gpuRunner_;
+  RefPtr<TaskRunnerAdapter> platformRunner_;
+  RefPtr<TaskRunnerAdapter> uiRunner_;
+  RefPtr<TaskRunnerAdapter> ioRunner_;
+  RefPtr<TaskRunnerAdapter> jsRunner_;
+  RefPtr<TaskRunnerAdapter> gpuRunner_;
 
-    std::shared_ptr<TaskWrapper> taskWrapper_;
+  std::shared_ptr<TaskWrapper> taskWrapper_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_COMMON_TASK_EXECUTOR_IMPL_H

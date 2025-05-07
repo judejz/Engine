@@ -24,89 +24,82 @@
 using namespace OHOS;
 using namespace Rosen;
 
-static Filter* CastToFilter(OH_Filter* filter)
-{
-    return reinterpret_cast<Filter*>(filter);
+static Filter *CastToFilter(OH_Filter *filter) {
+  return reinterpret_cast<Filter *>(filter);
 }
 
-static OH_Filter* CastToOH_Filter(Filter* filter)
-{
-    return reinterpret_cast<OH_Filter*>(filter);
+static OH_Filter *CastToOH_Filter(Filter *filter) {
+  return reinterpret_cast<OH_Filter *>(filter);
 }
 
-EffectErrorCode OH_Filter_CreateEffect(OH_PixelmapNative* pixelmap, OH_Filter** filter)
-{
-    if (!pixelmap || !filter) {
-        return EFFECT_BAD_PARAMETER;
-    }
-    *filter = CastToOH_Filter(new Filter(pixelmap->GetInnerPixelmap()));
-    if (*filter == nullptr) {
-        return EFFECT_BAD_PARAMETER;
-    }
-    return EFFECT_SUCCESS;
+EffectErrorCode OH_Filter_CreateEffect(OH_PixelmapNative *pixelmap,
+                                       OH_Filter **filter) {
+  if (!pixelmap || !filter) {
+    return EFFECT_BAD_PARAMETER;
+  }
+  *filter = CastToOH_Filter(new Filter(pixelmap->GetInnerPixelmap()));
+  if (*filter == nullptr) {
+    return EFFECT_BAD_PARAMETER;
+  }
+  return EFFECT_SUCCESS;
 }
 
-EffectErrorCode OH_Filter_Release(OH_Filter* filter)
-{
-    if (filter == nullptr) {
-        return EFFECT_BAD_PARAMETER;
-    }
-    delete CastToFilter(filter);
-    return EFFECT_SUCCESS;
+EffectErrorCode OH_Filter_Release(OH_Filter *filter) {
+  if (filter == nullptr) {
+    return EFFECT_BAD_PARAMETER;
+  }
+  delete CastToFilter(filter);
+  return EFFECT_SUCCESS;
 }
 
-EffectErrorCode OH_Filter_Blur(OH_Filter* filter, float radius)
-{
-    if (!filter || !(CastToFilter(filter)->Blur(radius))) {
-        return EFFECT_BAD_PARAMETER;
-    }
-    return EFFECT_SUCCESS;
+EffectErrorCode OH_Filter_Blur(OH_Filter *filter, float radius) {
+  if (!filter || !(CastToFilter(filter)->Blur(radius))) {
+    return EFFECT_BAD_PARAMETER;
+  }
+  return EFFECT_SUCCESS;
 }
-EffectErrorCode OH_Filter_Brighten(OH_Filter* filter, float brightness)
-{
-    if (!filter || !(CastToFilter(filter)->Brightness(brightness))) {
-        return EFFECT_BAD_PARAMETER;
-    }
-    return EFFECT_SUCCESS;
+EffectErrorCode OH_Filter_Brighten(OH_Filter *filter, float brightness) {
+  if (!filter || !(CastToFilter(filter)->Brightness(brightness))) {
+    return EFFECT_BAD_PARAMETER;
+  }
+  return EFFECT_SUCCESS;
 }
 
-EffectErrorCode OH_Filter_GrayScale(OH_Filter* filter)
-{
-    if (!filter || !(CastToFilter(filter)->Grayscale())) {
-        return EFFECT_BAD_PARAMETER;
-    }
-    return EFFECT_SUCCESS;
+EffectErrorCode OH_Filter_GrayScale(OH_Filter *filter) {
+  if (!filter || !(CastToFilter(filter)->Grayscale())) {
+    return EFFECT_BAD_PARAMETER;
+  }
+  return EFFECT_SUCCESS;
 }
-EffectErrorCode OH_Filter_Invert(OH_Filter* filter)
-{
-    if (!filter || !(CastToFilter(filter)->Invert())) {
-        return EFFECT_BAD_PARAMETER;
-    }
-    return EFFECT_SUCCESS;
+EffectErrorCode OH_Filter_Invert(OH_Filter *filter) {
+  if (!filter || !(CastToFilter(filter)->Invert())) {
+    return EFFECT_BAD_PARAMETER;
+  }
+  return EFFECT_SUCCESS;
 }
-EffectErrorCode OH_Filter_SetColorMatrix(OH_Filter* filter, OH_Filter_ColorMatrix* matrix)
-{
-    if (!filter || !matrix) {
-        return EFFECT_BAD_PARAMETER;
-    }
-    PixelColorMatrix colorMatrix;
-    for (size_t i = 0; i < colorMatrix.MATRIX_SIZE; i++) {
-        colorMatrix.val[i] = matrix->val[i];
-    }
-    if (!(CastToFilter(filter)->SetColorMatrix(colorMatrix))) {
-        return EFFECT_BAD_PARAMETER;
-    }
-    return EFFECT_SUCCESS;
+EffectErrorCode OH_Filter_SetColorMatrix(OH_Filter *filter,
+                                         OH_Filter_ColorMatrix *matrix) {
+  if (!filter || !matrix) {
+    return EFFECT_BAD_PARAMETER;
+  }
+  PixelColorMatrix colorMatrix;
+  for (size_t i = 0; i < colorMatrix.MATRIX_SIZE; i++) {
+    colorMatrix.val[i] = matrix->val[i];
+  }
+  if (!(CastToFilter(filter)->SetColorMatrix(colorMatrix))) {
+    return EFFECT_BAD_PARAMETER;
+  }
+  return EFFECT_SUCCESS;
 }
 
-EffectErrorCode OH_Filter_GetEffectPixelMap(OH_Filter* filter, OH_PixelmapNative** pixelmap)
-{
-    if (!pixelmap || !filter) {
-        return EFFECT_BAD_PARAMETER;
-    }
-    *pixelmap = new OH_PixelmapNative(CastToFilter(filter)->GetPixelMap());
-    if (*pixelmap == nullptr) {
-        return EFFECT_BAD_PARAMETER;
-    }
-    return EFFECT_SUCCESS;
+EffectErrorCode OH_Filter_GetEffectPixelMap(OH_Filter *filter,
+                                            OH_PixelmapNative **pixelmap) {
+  if (!pixelmap || !filter) {
+    return EFFECT_BAD_PARAMETER;
+  }
+  *pixelmap = new OH_PixelmapNative(CastToFilter(filter)->GetPixelMap());
+  if (*pixelmap == nullptr) {
+    return EFFECT_BAD_PARAMETER;
+  }
+  return EFFECT_SUCCESS;
 }

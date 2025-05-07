@@ -23,23 +23,22 @@
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT DOMSvgAnimate : public DOMNode {
-    DECLARE_ACE_TYPE(DOMSvgAnimate, DOMNode);
+  DECLARE_ACE_TYPE(DOMSvgAnimate, DOMNode);
 
 public:
-    DOMSvgAnimate(NodeId nodeId, const std::string& nodeName);
-    ~DOMSvgAnimate() override = default;
+  DOMSvgAnimate(NodeId nodeId, const std::string &nodeName);
+  ~DOMSvgAnimate() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return animateComponent_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override {
+    return animateComponent_;
+  }
 
 protected:
-    void PrepareSpecializedComponent() override;
-    void SetAnimateAttrs();
-    CalcMode ConvertCalcMode(const std::string& val) const;
+  void PrepareSpecializedComponent() override;
+  void SetAnimateAttrs();
+  CalcMode ConvertCalcMode(const std::string &val) const;
 
-    RefPtr<SvgAnimateComponent> animateComponent_;
+  RefPtr<SvgAnimateComponent> animateComponent_;
 };
 
 } // namespace OHOS::Ace::Framework

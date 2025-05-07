@@ -21,15 +21,12 @@
 
 namespace OHOS::Ace {
 
-
-RefPtr<Element> FormComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<FormElement>();
+RefPtr<Element> FormComponent::CreateElement() {
+  return AceType::MakeRefPtr<FormElement>();
 }
 
-RefPtr<RenderNode> FormComponent::CreateRenderNode()
-{
-    return RenderForm::Create();
+RefPtr<RenderNode> FormComponent::CreateRenderNode() {
+  return RenderForm::Create();
 }
 
 } // namespace OHOS::Ace

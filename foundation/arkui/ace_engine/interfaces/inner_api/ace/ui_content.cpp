@@ -15,8 +15,8 @@
 
 #include "interfaces/inner_api/ace/ui_content.h"
 
-#include "utils.h"
 #include "ace_forward_compatibility.h"
+#include "utils.h"
 
 #ifdef UICAST_COMPONENT_SUPPORTED
 #include "interfaces/inner_api/ace/uicast/uicast_subscriber.h"
@@ -24,143 +24,149 @@
 
 namespace OHOS::Ace {
 
-using CreateCardFunc = UIContent* (*)(void*, void*, bool);
-using CreateFunc = UIContent* (*)(void*, void*);
-using CreateFunction = UIContent* (*)(void*);
-using GetUIContentFunc = UIContent* (*)(int32_t);
-using GetCurrentUIStackInfoFunction = char* (*)();
+using CreateCardFunc = UIContent *(*)(void *, void *, bool);
+using CreateFunc = UIContent *(*)(void *, void *);
+using CreateFunction = UIContent *(*)(void *);
+using GetUIContentFunc = UIContent *(*)(int32_t);
+using GetCurrentUIStackInfoFunction = char *(*)();
 constexpr char UI_CONTENT_CREATE_FUNC[] = "OHOS_ACE_CreateUIContent";
 constexpr char Card_CREATE_FUNC[] = "OHOS_ACE_CreateFormContent";
-constexpr char SUB_WINDOW_UI_CONTENT_CREATE_FUNC[] = "OHOS_ACE_CreateSubWindowUIContent";
+constexpr char SUB_WINDOW_UI_CONTENT_CREATE_FUNC[] =
+    "OHOS_ACE_CreateSubWindowUIContent";
 constexpr char GET_UI_CONTENT_CREATE_FUNC[] = "OHOS_ACE_GetUIContent";
 
-OHOS::AbilityRuntime::Context* context_ = nullptr;
+OHOS::AbilityRuntime::Context *context_ = nullptr;
 
-UIContent* CreateUIContent(void* context, void* runtime, bool isFormRender)
-{
-    LIBHANDLE handle = LOADLIB(AceForwardCompatibility::GetAceLibName());
-    if (handle == nullptr) {
-        return nullptr;
-    }
+UIContent *CreateUIContent(void *context, void *runtime, bool isFormRender) {
+  LIBHANDLE handle = LOADLIB(AceForwardCompatibility::GetAceLibName());
+  if (handle == nullptr) {
+    return nullptr;
+  }
 
-    auto entry = reinterpret_cast<CreateCardFunc>(LOADSYM(handle, Card_CREATE_FUNC));
-    if (entry == nullptr) {
-        FREELIB(handle);
-        return nullptr;
-    }
+  auto entry =
+      reinterpret_cast<CreateCardFunc>(LOADSYM(handle, Card_CREATE_FUNC));
+  if (entry == nullptr) {
+    FREELIB(handle);
+    return nullptr;
+  }
 
-    auto content = entry(context, runtime, isFormRender);
-    return content;
+  auto content = entry(context, runtime, isFormRender);
+  return content;
 }
 
-UIContent* CreateUIContent(void* context, void* runtime)
-{
-    LIBHANDLE handle = LOADLIB(AceForwardCompatibility::GetAceLibName());
-    if (handle == nullptr) {
-        return nullptr;
-    }
+UIContent *CreateUIContent(void *context, void *runtime) {
+  LIBHANDLE handle = LOADLIB(AceForwardCompatibility::GetAceLibName());
+  if (handle == nullptr) {
+    return nullptr;
+  }
 
-    auto entry = reinterpret_cast<CreateFunc>(LOADSYM(handle, UI_CONTENT_CREATE_FUNC));
-    if (entry == nullptr) {
-        FREELIB(handle);
-        return nullptr;
-    }
+  auto entry =
+      reinterpret_cast<CreateFunc>(LOADSYM(handle, UI_CONTENT_CREATE_FUNC));
+  if (entry == nullptr) {
+    FREELIB(handle);
+    return nullptr;
+  }
 
-    auto content = entry(context, runtime);
+  auto content = entry(context, runtime);
 #ifdef UICAST_COMPONENT_SUPPORTED
-    UICastEventSubscribeProxy::GetInstance()->SubscribeStartEvent(content);
+  UICastEventSubscribeProxy::GetInstance()->SubscribeStartEvent(content);
 #endif
 
-    return content;
+  return content;
 }
 
-UIContent* CreateUIContent(void* ability)
-{
-    LIBHANDLE handle = LOADLIB(AceForwardCompatibility::GetAceLibName());
-    if (handle == nullptr) {
-        return nullptr;
-    }
+UIContent *CreateUIContent(void *ability) {
+  LIBHANDLE handle = LOADLIB(AceForwardCompatibility::GetAceLibName());
+  if (handle == nullptr) {
+    return nullptr;
+  }
 
-    auto entry = reinterpret_cast<CreateFunction>(LOADSYM(handle, SUB_WINDOW_UI_CONTENT_CREATE_FUNC));
-    if (entry == nullptr) {
-        FREELIB(handle);
-        return nullptr;
-    }
+  auto entry = reinterpret_cast<CreateFunction>(
+      LOADSYM(handle, SUB_WINDOW_UI_CONTENT_CREATE_FUNC));
+  if (entry == nullptr) {
+    FREELIB(handle);
+    return nullptr;
+  }
 
-    auto content = entry(ability);
+  auto content = entry(ability);
 #ifdef UICAST_COMPONENT_SUPPORTED
-    UICastEventSubscribeProxy::GetInstance()->SubscribeStartEvent(content);
+  UICastEventSubscribeProxy::GetInstance()->SubscribeStartEvent(content);
 #endif
 
-    return content;
+  return content;
 }
 
-std::unique_ptr<UIContent> UIContent::Create(OHOS::AbilityRuntime::Context* context, NativeEngine* runtime)
-{
-    std::unique_ptr<UIContent> content;
-    content.reset(CreateUIContent(reinterpret_cast<void*>(context), reinterpret_cast<void*>(runtime)));
-    return content;
+std::unique_ptr<UIContent>
+UIContent::Create(OHOS::AbilityRuntime::Context *context,
+                  NativeEngine *runtime) {
+  std::unique_ptr<UIContent> content;
+  content.reset(CreateUIContent(reinterpret_cast<void *>(context),
+                                reinterpret_cast<void *>(runtime)));
+  return content;
 }
 
-std::unique_ptr<UIContent> UIContent::Create(
-    OHOS::AbilityRuntime::Context* context, NativeEngine* runtime, bool isFormRender)
-{
-    std::unique_ptr<UIContent> content;
-    content.reset(CreateUIContent(reinterpret_cast<void*>(context), reinterpret_cast<void*>(runtime), isFormRender));
-    return content;
+std::unique_ptr<UIContent>
+UIContent::Create(OHOS::AbilityRuntime::Context *context, NativeEngine *runtime,
+                  bool isFormRender) {
+  std::unique_ptr<UIContent> content;
+  content.reset(CreateUIContent(reinterpret_cast<void *>(context),
+                                reinterpret_cast<void *>(runtime),
+                                isFormRender));
+  return content;
 }
 
-std::unique_ptr<UIContent> UIContent::Create(OHOS::AppExecFwk::Ability* ability)
-{
-    std::unique_ptr<UIContent> content;
-    content.reset(CreateUIContent(reinterpret_cast<void*>(ability)));
-    return content;
+std::unique_ptr<UIContent>
+UIContent::Create(OHOS::AppExecFwk::Ability *ability) {
+  std::unique_ptr<UIContent> content;
+  content.reset(CreateUIContent(reinterpret_cast<void *>(ability)));
+  return content;
 }
 
-void UIContent::ShowDumpHelp(std::vector<std::string>& info)
-{
-    info.emplace_back(" -element                       |show element tree");
-    info.emplace_back(" -render                        |show render tree");
-    info.emplace_back(" -inspector                     |show inspector tree");
-    info.emplace_back(" -frontend                      |show path and components count of current page");
-    info.emplace_back(" -navigation                    |show navigation path stack");
+void UIContent::ShowDumpHelp(std::vector<std::string> &info) {
+  info.emplace_back(" -element                       |show element tree");
+  info.emplace_back(" -render                        |show render tree");
+  info.emplace_back(" -inspector                     |show inspector tree");
+  info.emplace_back(" -frontend                      |show path and components "
+                    "count of current page");
+  info.emplace_back(
+      " -navigation                    |show navigation path stack");
 }
 
-UIContent* UIContent::GetUIContent(int32_t instanceId)
-{
-    LIBHANDLE handle = LOADLIB(AceForwardCompatibility::GetAceLibName());
-    if (handle == nullptr) {
-        return nullptr;
-    }
+UIContent *UIContent::GetUIContent(int32_t instanceId) {
+  LIBHANDLE handle = LOADLIB(AceForwardCompatibility::GetAceLibName());
+  if (handle == nullptr) {
+    return nullptr;
+  }
 
-    auto entry = reinterpret_cast<GetUIContentFunc>(LOADSYM(handle, GET_UI_CONTENT_CREATE_FUNC));
-    if (entry == nullptr) {
-        FREELIB(handle);
-        return nullptr;
-    }
+  auto entry = reinterpret_cast<GetUIContentFunc>(
+      LOADSYM(handle, GET_UI_CONTENT_CREATE_FUNC));
+  if (entry == nullptr) {
+    FREELIB(handle);
+    return nullptr;
+  }
 
-    auto content = entry(instanceId);
-    return content;
+  auto content = entry(instanceId);
+  return content;
 }
 
-std::string UIContent::GetCurrentUIStackInfo()
-{
-    LIBHANDLE handle = LOADLIB(AceForwardCompatibility::GetAceLibName());
-    if (handle == nullptr) {
-        return std::string();
-    }
+std::string UIContent::GetCurrentUIStackInfo() {
+  LIBHANDLE handle = LOADLIB(AceForwardCompatibility::GetAceLibName());
+  if (handle == nullptr) {
+    return std::string();
+  }
 
-    auto entry = reinterpret_cast<GetCurrentUIStackInfoFunction>(LOADSYM(handle, "OHOS_ACE_GetCurrentUIStackInfo"));
-    if (entry == nullptr) {
-        FREELIB(handle);
-        return std::string();
-    }
+  auto entry = reinterpret_cast<GetCurrentUIStackInfoFunction>(
+      LOADSYM(handle, "OHOS_ACE_GetCurrentUIStackInfo"));
+  if (entry == nullptr) {
+    FREELIB(handle);
+    return std::string();
+  }
 
-    auto content = entry();
-    if (content == nullptr) {
-        return std::string();
-    }
+  auto content = entry();
+  if (content == nullptr) {
+    return std::string();
+  }
 
-    return content;
+  return content;
 }
 } // namespace OHOS::Ace

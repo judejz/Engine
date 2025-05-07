@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
 #include "skia_adapter/skia_pixmap.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -25,10 +25,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaPixmapTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaPixmapTest::SetUpTestCase() {}
@@ -42,13 +42,12 @@ void SkiaPixmapTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPixmapTest, GetColorType001, TestSize.Level1)
-{
-    std::shared_ptr<SkiaPixmap> skiaPixmap = std::make_shared<SkiaPixmap>();
-    SkPixmap skPixmap;
-    skiaPixmap->ImportSkiaPixmap(skPixmap);
-    auto ret = skiaPixmap->GetColorType();
-    EXPECT_TRUE(ret == 0);
+HWTEST_F(SkiaPixmapTest, GetColorType001, TestSize.Level1) {
+  std::shared_ptr<SkiaPixmap> skiaPixmap = std::make_shared<SkiaPixmap>();
+  SkPixmap skPixmap;
+  skiaPixmap->ImportSkiaPixmap(skPixmap);
+  auto ret = skiaPixmap->GetColorType();
+  EXPECT_TRUE(ret == 0);
 }
 
 /**
@@ -57,13 +56,12 @@ HWTEST_F(SkiaPixmapTest, GetColorType001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPixmapTest, GetAlphaType001, TestSize.Level1)
-{
-    std::shared_ptr<SkiaPixmap> skiaPixmap = std::make_shared<SkiaPixmap>();
-    SkPixmap skPixmap;
-    skiaPixmap->ImportSkiaPixmap(skPixmap);
-    auto ret = skiaPixmap->GetAlphaType();
-    EXPECT_TRUE(ret != AlphaType::ALPHATYPE_OPAQUE);
+HWTEST_F(SkiaPixmapTest, GetAlphaType001, TestSize.Level1) {
+  std::shared_ptr<SkiaPixmap> skiaPixmap = std::make_shared<SkiaPixmap>();
+  SkPixmap skPixmap;
+  skiaPixmap->ImportSkiaPixmap(skPixmap);
+  auto ret = skiaPixmap->GetAlphaType();
+  EXPECT_TRUE(ret != AlphaType::ALPHATYPE_OPAQUE);
 }
 
 /**
@@ -72,13 +70,12 @@ HWTEST_F(SkiaPixmapTest, GetAlphaType001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPixmapTest, GetColor001, TestSize.Level1)
-{
-    std::shared_ptr<SkiaPixmap> skiaPixmap = std::make_shared<SkiaPixmap>();
-    SkPixmap skPixmap;
-    skiaPixmap->ImportSkiaPixmap(skPixmap);
-    auto ret = skiaPixmap->GetColor(0, 0);
-    EXPECT_TRUE(ret == 0);
+HWTEST_F(SkiaPixmapTest, GetColor001, TestSize.Level1) {
+  std::shared_ptr<SkiaPixmap> skiaPixmap = std::make_shared<SkiaPixmap>();
+  SkPixmap skPixmap;
+  skiaPixmap->ImportSkiaPixmap(skPixmap);
+  auto ret = skiaPixmap->GetColor(0, 0);
+  EXPECT_TRUE(ret == 0);
 }
 
 /**
@@ -87,13 +84,12 @@ HWTEST_F(SkiaPixmapTest, GetColor001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPixmapTest, GetRowBytes001, TestSize.Level1)
-{
-    std::shared_ptr<SkiaPixmap> skiaPixmap = std::make_shared<SkiaPixmap>();
-    SkPixmap skPixmap;
-    skiaPixmap->ImportSkiaPixmap(skPixmap);
-    auto ret = skiaPixmap->GetRowBytes();
-    EXPECT_TRUE(ret == 0);
+HWTEST_F(SkiaPixmapTest, GetRowBytes001, TestSize.Level1) {
+  std::shared_ptr<SkiaPixmap> skiaPixmap = std::make_shared<SkiaPixmap>();
+  SkPixmap skPixmap;
+  skiaPixmap->ImportSkiaPixmap(skPixmap);
+  auto ret = skiaPixmap->GetRowBytes();
+  EXPECT_TRUE(ret == 0);
 }
 
 /**
@@ -102,13 +98,12 @@ HWTEST_F(SkiaPixmapTest, GetRowBytes001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPixmapTest, GetAddr001, TestSize.Level1)
-{
-    std::shared_ptr<SkiaPixmap> skiaPixmap = std::make_shared<SkiaPixmap>();
-    SkPixmap skPixmap;
-    skiaPixmap->ImportSkiaPixmap(skPixmap);
-    auto ret = skiaPixmap->GetAddr();
-    EXPECT_TRUE(ret == nullptr);
+HWTEST_F(SkiaPixmapTest, GetAddr001, TestSize.Level1) {
+  std::shared_ptr<SkiaPixmap> skiaPixmap = std::make_shared<SkiaPixmap>();
+  SkPixmap skPixmap;
+  skiaPixmap->ImportSkiaPixmap(skPixmap);
+  auto ret = skiaPixmap->GetAddr();
+  EXPECT_TRUE(ret == nullptr);
 }
 
 /**
@@ -117,13 +112,12 @@ HWTEST_F(SkiaPixmapTest, GetAddr001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPixmapTest, GetWidth001, TestSize.Level1)
-{
-    std::shared_ptr<SkiaPixmap> skiaPixmap = std::make_shared<SkiaPixmap>();
-    SkPixmap skPixmap;
-    skiaPixmap->ImportSkiaPixmap(skPixmap);
-    auto ret = skiaPixmap->GetWidth();
-    EXPECT_TRUE(ret == 0);
+HWTEST_F(SkiaPixmapTest, GetWidth001, TestSize.Level1) {
+  std::shared_ptr<SkiaPixmap> skiaPixmap = std::make_shared<SkiaPixmap>();
+  SkPixmap skPixmap;
+  skiaPixmap->ImportSkiaPixmap(skPixmap);
+  auto ret = skiaPixmap->GetWidth();
+  EXPECT_TRUE(ret == 0);
 }
 
 /**
@@ -132,13 +126,12 @@ HWTEST_F(SkiaPixmapTest, GetWidth001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaPixmapTest, GetHeight001, TestSize.Level1)
-{
-    std::shared_ptr<SkiaPixmap> skiaPixmap = std::make_shared<SkiaPixmap>();
-    SkPixmap skPixmap;
-    skiaPixmap->ImportSkiaPixmap(skPixmap);
-    auto ret = skiaPixmap->GetHeight();
-    EXPECT_TRUE(ret == 0);
+HWTEST_F(SkiaPixmapTest, GetHeight001, TestSize.Level1) {
+  std::shared_ptr<SkiaPixmap> skiaPixmap = std::make_shared<SkiaPixmap>();
+  SkPixmap skPixmap;
+  skiaPixmap->ImportSkiaPixmap(skPixmap);
+  auto ret = skiaPixmap->GetHeight();
+  EXPECT_TRUE(ret == 0);
 }
 } // namespace Drawing
 } // namespace Rosen

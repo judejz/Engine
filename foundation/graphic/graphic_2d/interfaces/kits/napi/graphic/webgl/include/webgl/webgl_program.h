@@ -24,41 +24,35 @@ namespace Rosen {
 
 class WebGLProgram final : public NExporter, public WebGLObject {
 public:
-    inline static const std::string className = "WebGLProgram";
-    inline static const int objectType = WEBGL_OBJECT_PROGRAM;
-    inline static const int DEFAULT_PROGRAM_ID = 0;
+  inline static const std::string className = "WebGLProgram";
+  inline static const int objectType = WEBGL_OBJECT_PROGRAM;
+  inline static const int DEFAULT_PROGRAM_ID = 0;
 
-    bool Export(napi_env env, napi_value exports) override;
-    std::string GetClassName() override;
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static NVal CreateObjectInstance(napi_env env, WebGLProgram** instance)
-    {
-        return WebGLObject::CreateObjectInstance<WebGLProgram>(env, instance);
-    }
+  bool Export(napi_env env, napi_value exports) override;
+  std::string GetClassName() override;
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static NVal CreateObjectInstance(napi_env env, WebGLProgram **instance) {
+    return WebGLObject::CreateObjectInstance<WebGLProgram>(env, instance);
+  }
 
-    static WebGLProgram* GetObjectInstance(napi_env env, napi_value obj)
-    {
-        return WebGLObject::GetObjectInstance<WebGLProgram>(env, obj);
-    }
+  static WebGLProgram *GetObjectInstance(napi_env env, napi_value obj) {
+    return WebGLObject::GetObjectInstance<WebGLProgram>(env, obj);
+  }
 
-    void SetProgramId(uint32_t programId)
-    {
-        programId_ = programId;
-    }
+  void SetProgramId(uint32_t programId) { programId_ = programId; }
 
-    uint32_t GetProgramId() const
-    {
-        return programId_;
-    }
+  uint32_t GetProgramId() const { return programId_; }
 
-    explicit WebGLProgram() : programId_(0) {};
-    WebGLProgram(napi_env env, napi_value exports);
-    ~WebGLProgram();
-    bool AttachShader(uint32_t index, uint32_t shaderId);
-    bool DetachShader(uint32_t index, uint32_t shaderId);
+  explicit WebGLProgram() : programId_(0){};
+  WebGLProgram(napi_env env, napi_value exports);
+  ~WebGLProgram();
+  bool AttachShader(uint32_t index, uint32_t shaderId);
+  bool DetachShader(uint32_t index, uint32_t shaderId);
+
 private:
-    GLuint attachedShader_[2] = { 0 }; // 2 is default attachShader type : Vertex shader and Fragment shader.
-    uint32_t programId_;
+  GLuint attachedShader_[2] = {
+      0}; // 2 is default attachShader type : Vertex shader and Fragment shader.
+  uint32_t programId_;
 };
 } // namespace Rosen
 } // namespace OHOS

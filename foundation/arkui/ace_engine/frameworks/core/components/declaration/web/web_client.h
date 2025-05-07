@@ -24,48 +24,43 @@ namespace OHOS::Ace {
 
 class WebClient {
 public:
-    using ReloadCallback = std::function<bool()>;
-    using UpdateUrlCallback = std::function<void(const std::string& url)>;
-    WebClient &operator = (const WebClient &) = delete;
-    WebClient(const WebClient &) = delete;
-    ~WebClient() = default;
+  using ReloadCallback = std::function<bool()>;
+  using UpdateUrlCallback = std::function<void(const std::string &url)>;
+  WebClient &operator=(const WebClient &) = delete;
+  WebClient(const WebClient &) = delete;
+  ~WebClient() = default;
 
-    static WebClient& GetInstance()
-    {
-        static WebClient instance;
-        return instance;
-    }
+  static WebClient &GetInstance() {
+    static WebClient instance;
+    return instance;
+  }
 
-    void RegisterReloadCallback(ReloadCallback &&callback)
-    {
-        reloadCallback_ = callback;
-    }
+  void RegisterReloadCallback(ReloadCallback &&callback) {
+    reloadCallback_ = callback;
+  }
 
-    void RegisterUpdageUrlCallback(UpdateUrlCallback &&callback)
-    {
-        updateUrlCallback_ = callback;
-    }
+  void RegisterUpdageUrlCallback(UpdateUrlCallback &&callback) {
+    updateUrlCallback_ = callback;
+  }
 
-    void UpdateWebviewUrl(const std::string& url)
-    {
-        if (updateUrlCallback_) {
-            return updateUrlCallback_(url);
-        }
+  void UpdateWebviewUrl(const std::string &url) {
+    if (updateUrlCallback_) {
+      return updateUrlCallback_(url);
     }
+  }
 
-    bool ReloadWebview()
-    {
-        if (reloadCallback_) {
-            return reloadCallback_();
-        } else {
-            return false;
-        }
+  bool ReloadWebview() {
+    if (reloadCallback_) {
+      return reloadCallback_();
+    } else {
+      return false;
     }
+  }
 
 private:
-    WebClient() = default;
-    ReloadCallback reloadCallback_;
-    UpdateUrlCallback updateUrlCallback_;
+  WebClient() = default;
+  ReloadCallback reloadCallback_;
+  UpdateUrlCallback updateUrlCallback_;
 };
 
 } // namespace OHOS::Ace

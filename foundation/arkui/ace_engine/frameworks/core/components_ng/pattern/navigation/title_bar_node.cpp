@@ -21,38 +21,36 @@
 
 namespace OHOS::Ace::NG {
 
-TitleBarNode::TitleBarNode(const std::string& tag, int32_t nodeId)
-    : FrameNode(tag, nodeId, MakeRefPtr<TitleBarPattern>())
-{}
+TitleBarNode::TitleBarNode(const std::string &tag, int32_t nodeId)
+    : FrameNode(tag, nodeId, MakeRefPtr<TitleBarPattern>()) {}
 
 RefPtr<TitleBarNode> TitleBarNode::GetOrCreateTitleBarNode(
-    const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
-{
-    auto frameNode = GetFrameNode(tag, nodeId);
-    CHECK_NULL_RETURN(!frameNode, AceType::DynamicCast<TitleBarNode>(frameNode));
-    auto pattern = patternCreator ? patternCreator() : MakeRefPtr<Pattern>();
-    auto titleBarNode = AceType::MakeRefPtr<TitleBarNode>(tag, nodeId, pattern);
-    titleBarNode->InitializePatternAndContext();
-    ElementRegister::GetInstance()->AddUINode(titleBarNode);
-    return titleBarNode;
+    const std::string &tag, int32_t nodeId,
+    const std::function<RefPtr<Pattern>(void)> &patternCreator) {
+  auto frameNode = GetFrameNode(tag, nodeId);
+  CHECK_NULL_RETURN(!frameNode, AceType::DynamicCast<TitleBarNode>(frameNode));
+  auto pattern = patternCreator ? patternCreator() : MakeRefPtr<Pattern>();
+  auto titleBarNode = AceType::MakeRefPtr<TitleBarNode>(tag, nodeId, pattern);
+  titleBarNode->InitializePatternAndContext();
+  ElementRegister::GetInstance()->AddUINode(titleBarNode);
+  return titleBarNode;
 }
 
 // The function is only used for fast preview.
-void TitleBarNode::FastPreviewUpdateChild(int32_t slot, const RefPtr<UINode>& newChild)
-{
-    auto oldChild = GetChildAtIndex(slot);
-    if (title_ == oldChild) {
-        title_ = newChild;
-    } else if (menu_ == oldChild) {
-        menu_ = newChild;
-    }
-    UINode::FastPreviewUpdateChild(slot, newChild);
+void TitleBarNode::FastPreviewUpdateChild(int32_t slot,
+                                          const RefPtr<UINode> &newChild) {
+  auto oldChild = GetChildAtIndex(slot);
+  if (title_ == oldChild) {
+    title_ = newChild;
+  } else if (menu_ == oldChild) {
+    menu_ = newChild;
+  }
+  UINode::FastPreviewUpdateChild(slot, newChild);
 }
 
-void TitleBarNode::MarkIsInitialTitle(bool isInitialTitle)
-{
-    auto pattern = GetPattern<TitleBarPattern>();
-    pattern->MarkIsInitialTitle(isInitialTitle);
+void TitleBarNode::MarkIsInitialTitle(bool isInitialTitle) {
+  auto pattern = GetPattern<TitleBarPattern>();
+  pattern->MarkIsInitialTitle(isInitialTitle);
 }
 
 } // namespace OHOS::Ace::NG

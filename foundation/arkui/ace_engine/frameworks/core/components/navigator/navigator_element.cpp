@@ -20,33 +20,31 @@
 
 namespace OHOS::Ace {
 
-void NavigatorElement::PerformBuild()
-{
-    SoleChildElement::PerformBuild();
+void NavigatorElement::PerformBuild() {
+  SoleChildElement::PerformBuild();
 
-    auto parent = GetParent().Upgrade();
-    while (parent) {
-        auto stage = AceType::DynamicCast<SectionStageElement>(parent);
-        if (stage) {
-            SetTargetContainer(stage);
-            return;
-        }
-        parent = parent->GetParent().Upgrade();
+  auto parent = GetParent().Upgrade();
+  while (parent) {
+    auto stage = AceType::DynamicCast<SectionStageElement>(parent);
+    if (stage) {
+      SetTargetContainer(stage);
+      return;
     }
+    parent = parent->GetParent().Upgrade();
+  }
 }
 
-void NavigatorElement::OnClick()
-{
-    auto renderNode = AceType::DynamicCast<RenderNavigator>(renderNode_);
-    renderNode->NavigatePage();
+void NavigatorElement::OnClick() {
+  auto renderNode = AceType::DynamicCast<RenderNavigator>(renderNode_);
+  renderNode->NavigatePage();
 }
 
-void NavigatorElement::SetTargetContainer(const WeakPtr<StageElement>& targetContainer, bool useSubStage)
-{
-    auto renderNode = AceType::DynamicCast<RenderNavigator>(renderNode_);
-    if (renderNode) {
-        renderNode->SetTargetContainer(targetContainer, useSubStage);
-    }
+void NavigatorElement::SetTargetContainer(
+    const WeakPtr<StageElement> &targetContainer, bool useSubStage) {
+  auto renderNode = AceType::DynamicCast<RenderNavigator>(renderNode_);
+  if (renderNode) {
+    renderNode->SetTargetContainer(targetContainer, useSubStage);
+  }
 }
 
 } // namespace OHOS::Ace

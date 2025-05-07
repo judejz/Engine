@@ -20,10 +20,12 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-MemoryStream::MemoryStream() : memoryStreamImpl_(ImplFactory::CreateMemoryStreamImpl()) {}
+MemoryStream::MemoryStream()
+    : memoryStreamImpl_(ImplFactory::CreateMemoryStreamImpl()) {}
 
-MemoryStream::MemoryStream(const void* data, size_t length, bool copyData)
-    : memoryStreamImpl_(ImplFactory::CreateMemoryStreamImpl(data, length, copyData)) {}
+MemoryStream::MemoryStream(const void *data, size_t length, bool copyData)
+    : memoryStreamImpl_(
+          ImplFactory::CreateMemoryStreamImpl(data, length, copyData)) {}
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS

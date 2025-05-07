@@ -22,14 +22,14 @@
 namespace OHOS::Ace {
 class WaterFlowItemModel {
 public:
-    static WaterFlowItemModel* GetInstance();
-    virtual ~WaterFlowItemModel() = default;
+  static WaterFlowItemModel *GetInstance();
+  virtual ~WaterFlowItemModel() = default;
 
-    virtual void Create() = 0;
+  virtual void Create() = 0;
 
 private:
-    static std::unique_ptr<WaterFlowItemModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<WaterFlowItemModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WATERFLOW_WATER_FLOW_ITEM_MODEL_H

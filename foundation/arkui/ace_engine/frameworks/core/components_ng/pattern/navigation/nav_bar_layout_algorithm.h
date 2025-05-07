@@ -25,16 +25,16 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT NavBarLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(NavBarLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(NavBarLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    NavBarLayoutAlgorithm() = default;
-    ~NavBarLayoutAlgorithm() override = default;
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  NavBarLayoutAlgorithm() = default;
+  ~NavBarLayoutAlgorithm() override = default;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(NavBarLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(NavBarLayoutAlgorithm);
 };
 
 } // namespace OHOS::Ace::NG

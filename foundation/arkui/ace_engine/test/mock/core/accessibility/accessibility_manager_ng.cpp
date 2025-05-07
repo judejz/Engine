@@ -16,34 +16,28 @@
 #include "core/accessibility/accessibility_manager_ng.h"
 
 namespace OHOS::Ace::NG {
-void AccessibilityManagerNG::HandleAccessibilityHoverEvent(const RefPtr<FrameNode>& root, const MouseEvent& event)
-{
-    return;
+void AccessibilityManagerNG::HandleAccessibilityHoverEvent(
+    const RefPtr<FrameNode> &root, const MouseEvent &event) {
+  return;
 }
 
-void AccessibilityManagerNG::HandleAccessibilityHoverEvent(const RefPtr<FrameNode>& root, const TouchEvent& event)
-{
-    return;
+void AccessibilityManagerNG::HandleAccessibilityHoverEvent(
+    const RefPtr<FrameNode> &root, const TouchEvent &event) {
+  return;
 }
 
 void AccessibilityManagerNG::HandleAccessibilityHoverEventInner(
-    const RefPtr<FrameNode>& root,
-    const PointF& point,
-    SourceType sourceType,
-    AccessibilityHoverEventType eventType,
-    TimeStamp time)
-{
-    return;
+    const RefPtr<FrameNode> &root, const PointF &point, SourceType sourceType,
+    AccessibilityHoverEventType eventType, TimeStamp time) {
+  return;
 }
 
-void AccessibilityManagerNG::ResetHoverState()
-{
-    return;
-}
+void AccessibilityManagerNG::ResetHoverState() { return; }
 
-void AccessibilityManagerNG::HoverTestDebug(const RefPtr<FrameNode>& root, const PointF& point,
-    std::string& summary, std::string& detail) const
-{
-    return;
+void AccessibilityManagerNG::HoverTestDebug(const RefPtr<FrameNode> &root,
+                                            const PointF &point,
+                                            std::string &summary,
+                                            std::string &detail) const {
+  return;
 }
 } // namespace OHOS::Ace::NG

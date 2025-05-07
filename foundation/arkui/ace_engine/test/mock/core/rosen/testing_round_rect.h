@@ -24,69 +24,57 @@
 namespace OHOS::Ace::Testing {
 class TestingRoundRect {
 public:
-    enum CornerPos {
-        TOP_LEFT_POS,
-        TOP_RIGHT_POS,
-        BOTTOM_RIGHT_POS,
-        BOTTOM_LEFT_POS,
-        POS_MAX,
-    };
+  enum CornerPos {
+    TOP_LEFT_POS,
+    TOP_RIGHT_POS,
+    BOTTOM_RIGHT_POS,
+    BOTTOM_LEFT_POS,
+    POS_MAX,
+  };
 
-    TestingRoundRect()
-        : radiusXY_(POS_MAX, TestingPoint(0, 0)) {};
-    virtual ~TestingRoundRect() = default;
+  TestingRoundRect() : radiusXY_(POS_MAX, TestingPoint(0, 0)){};
+  virtual ~TestingRoundRect() = default;
 
-    TestingRoundRect(const TestingRoundRect& testingRoundRect) : TestingRoundRect()
-    {
-        rect_ = testingRoundRect.rect_;
+  TestingRoundRect(const TestingRoundRect &testingRoundRect)
+      : TestingRoundRect() {
+    rect_ = testingRoundRect.rect_;
+  }
+
+  TestingRoundRect(const TestingRect &rect, float xRad, float yRad)
+      : TestingRoundRect() {
+    rect_ = rect;
+    for (size_t i = 0; i < radiusXY_.size(); ++i) {
+      radiusXY_[i].SetX(xRad);
+      radiusXY_[i].SetY(yRad);
     }
+  }
 
-    TestingRoundRect(const TestingRect& rect, float xRad, float yRad) : TestingRoundRect()
-    {
-        rect_ = rect;
-        for (size_t i = 0; i < radiusXY_.size(); ++i) {
-            radiusXY_[i].SetX(xRad);
-            radiusXY_[i].SetY(yRad);
-        }
+  TestingRoundRect(const TestingRect &rect, std::vector<TestingPoint> &radiusXY)
+      : TestingRoundRect() {
+    rect_ = rect;
+    for (size_t i = 0; i < radiusXY_.size(); ++i) {
+      radiusXY_[i] = radiusXY[i];
     }
+  }
 
-    TestingRoundRect(const TestingRect& rect, std::vector<TestingPoint>& radiusXY) : TestingRoundRect()
-    {
-        rect_ = rect;
-        for (size_t i = 0; i < radiusXY_.size(); ++i) {
-            radiusXY_[i] = radiusXY[i];
-        }
-    }
+  virtual void SetCornerRadius(CornerPos pos, float radiusX, float radiusY) {
+    radiusXY_[pos].SetX(radiusX);
+    radiusXY_[pos].SetY(radiusY);
+  }
 
-    virtual void SetCornerRadius(CornerPos pos, float radiusX, float radiusY)
-    {
-        radiusXY_[pos].SetX(radiusX);
-        radiusXY_[pos].SetY(radiusY);
-    }
+  virtual TestingPoint GetCornerRadius(CornerPos pos) const {
+    return radiusXY_[pos];
+  }
 
-    virtual TestingPoint GetCornerRadius(CornerPos pos) const
-    {
-        return radiusXY_[pos];
-    }
+  virtual void SetRect(const TestingRect &rect) { rect_ = rect; }
 
-    virtual void SetRect(const TestingRect& rect)
-    {
-        rect_ = rect;
-    }
+  virtual TestingRect GetRect() const { return rect_; }
 
-    virtual TestingRect GetRect() const
-    {
-        return rect_;
-    }
-
-    virtual void Offset(float dx, float dy)
-    {
-        rect_.Offset(dx, dy);
-    }
+  virtual void Offset(float dx, float dy) { rect_.Offset(dx, dy); }
 
 private:
-    TestingRect rect_;
-    std::vector<TestingPoint> radiusXY_;
+  TestingRect rect_;
+  std::vector<TestingPoint> radiusXY_;
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_ROUND_RECT_H

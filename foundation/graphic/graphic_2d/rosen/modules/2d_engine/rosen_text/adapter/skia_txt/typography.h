@@ -16,69 +16,78 @@
 #ifndef ROSEN_TEXT_ADAPTER_TXT_TYPOGRAPHY_H
 #define ROSEN_TEXT_ADAPTER_TXT_TYPOGRAPHY_H
 
-#include <shared_mutex>
 #include "rosen_text/typography.h"
 #include "txt/paragraph.h"
+#include <shared_mutex>
 
 namespace OHOS {
 namespace Rosen {
 namespace AdapterTxt {
 class Typography : public ::OHOS::Rosen::Typography {
 public:
-    explicit Typography(std::unique_ptr<SPText::Paragraph> paragraph);
+  explicit Typography(std::unique_ptr<SPText::Paragraph> paragraph);
 
-    double GetMaxWidth() const override;
-    double GetHeight() const override;
-    double GetActualWidth() const override;
-    double GetLongestLineWithIndent() const override;
-    double GetMinIntrinsicWidth() override;
-    double GetMaxIntrinsicWidth() override;
-    double GetAlphabeticBaseline() override;
-    double GetIdeographicBaseline() override;
-    double GetGlyphsBoundsTop() override;
-    double GetGlyphsBoundsBottom() override;
-    double GetGlyphsBoundsLeft() override;
-    double GetGlyphsBoundsRight() override;
-    bool DidExceedMaxLines() const override;
-    int GetLineCount() const override;
-    void MarkDirty() override;
-    int32_t GetUnresolvedGlyphsCount() override;
-    void UpdateFontSize(size_t from, size_t to, float fontSize) override;
+  double GetMaxWidth() const override;
+  double GetHeight() const override;
+  double GetActualWidth() const override;
+  double GetLongestLineWithIndent() const override;
+  double GetMinIntrinsicWidth() override;
+  double GetMaxIntrinsicWidth() override;
+  double GetAlphabeticBaseline() override;
+  double GetIdeographicBaseline() override;
+  double GetGlyphsBoundsTop() override;
+  double GetGlyphsBoundsBottom() override;
+  double GetGlyphsBoundsLeft() override;
+  double GetGlyphsBoundsRight() override;
+  bool DidExceedMaxLines() const override;
+  int GetLineCount() const override;
+  void MarkDirty() override;
+  int32_t GetUnresolvedGlyphsCount() override;
+  void UpdateFontSize(size_t from, size_t to, float fontSize) override;
 
-    void SetIndents(const std::vector<float>& indents) override;
-    float DetectIndents(size_t index) override;
-    void Layout(double width) override;
-    void Paint(SkCanvas *canvas, double x, double y) override;
-    void Paint(Drawing::Canvas *drawCanvas, double x, double y) override;
-    void Paint(Drawing::Canvas* drawCanvas, Drawing::Path* path, double hOffset, double vOffset) override;
+  void SetIndents(const std::vector<float> &indents) override;
+  float DetectIndents(size_t index) override;
+  void Layout(double width) override;
+  void Paint(SkCanvas *canvas, double x, double y) override;
+  void Paint(Drawing::Canvas *drawCanvas, double x, double y) override;
+  void Paint(Drawing::Canvas *drawCanvas, Drawing::Path *path, double hOffset,
+             double vOffset) override;
 
-    std::vector<TextRect> GetTextRectsByBoundary(size_t left, size_t right,
-        TextRectHeightStyle heightStyle, TextRectWidthStyle widthStyle) override;
-    std::vector<TextRect> GetTextRectsOfPlaceholders() override;
-    IndexAndAffinity GetGlyphIndexByCoordinate(double x, double y) override;
-    Boundary GetWordBoundaryByIndex(size_t index) override;
-    Boundary GetActualTextRange(int lineNumber, bool includeSpaces) override;
-    double GetLineHeight(int lineNumber) override;
-    double GetLineWidth(int lineNumber) override;
-    void SetAnimation(
-        std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>& animationFunc
-    ) override;
-    void SetParagraghId(uint32_t id) override;
-    Drawing::FontMetrics MeasureText() override;
-    bool GetLineInfo(int lineNumber, bool oneLine, bool includeWhitespace, LineMetrics* lineMetrics) override;
-    std::vector<LineMetrics> GetLineMetrics() override;
-    bool GetLineMetricsAt(int lineNumber, LineMetrics* lineMetrics) override;
-    Drawing::FontMetrics GetFontMetrics(const OHOS::Rosen::TextStyle& textStyle) override;
-    bool GetLineFontMetrics(const size_t lineNumber, size_t& charNumber,
-        std::vector<Drawing::FontMetrics>& fontMetrics) override;
-    std::vector<std::unique_ptr<TextLineBase>> GetTextLines() const override;
-    std::unique_ptr<OHOS::Rosen::Typography> CloneSelf() override;
-    void UpdateColor(size_t from, size_t to, const Drawing::Color& color) override;
+  std::vector<TextRect>
+  GetTextRectsByBoundary(size_t left, size_t right,
+                         TextRectHeightStyle heightStyle,
+                         TextRectWidthStyle widthStyle) override;
+  std::vector<TextRect> GetTextRectsOfPlaceholders() override;
+  IndexAndAffinity GetGlyphIndexByCoordinate(double x, double y) override;
+  Boundary GetWordBoundaryByIndex(size_t index) override;
+  Boundary GetActualTextRange(int lineNumber, bool includeSpaces) override;
+  double GetLineHeight(int lineNumber) override;
+  double GetLineWidth(int lineNumber) override;
+  void SetAnimation(
+      std::function<bool(const std::shared_ptr<
+                         OHOS::Rosen::TextEngine::SymbolAnimationConfig> &)>
+          &animationFunc) override;
+  void SetParagraghId(uint32_t id) override;
+  Drawing::FontMetrics MeasureText() override;
+  bool GetLineInfo(int lineNumber, bool oneLine, bool includeWhitespace,
+                   LineMetrics *lineMetrics) override;
+  std::vector<LineMetrics> GetLineMetrics() override;
+  bool GetLineMetricsAt(int lineNumber, LineMetrics *lineMetrics) override;
+  Drawing::FontMetrics
+  GetFontMetrics(const OHOS::Rosen::TextStyle &textStyle) override;
+  bool
+  GetLineFontMetrics(const size_t lineNumber, size_t &charNumber,
+                     std::vector<Drawing::FontMetrics> &fontMetrics) override;
+  std::vector<std::unique_ptr<TextLineBase>> GetTextLines() const override;
+  std::unique_ptr<OHOS::Rosen::Typography> CloneSelf() override;
+  void UpdateColor(size_t from, size_t to,
+                   const Drawing::Color &color) override;
+
 private:
-    std::unique_ptr<SPText::Paragraph> paragraph_ = nullptr;
-    std::vector<TextStyle> lineMetricsStyles_;
-    std::optional<std::vector<LineMetrics>> lineMetrics_;
-    mutable std::shared_mutex mutex_;
+  std::unique_ptr<SPText::Paragraph> paragraph_ = nullptr;
+  std::vector<TextStyle> lineMetricsStyles_;
+  std::optional<std::vector<LineMetrics>> lineMetrics_;
+  mutable std::shared_mutex mutex_;
 };
 } // namespace AdapterTxt
 } // namespace Rosen

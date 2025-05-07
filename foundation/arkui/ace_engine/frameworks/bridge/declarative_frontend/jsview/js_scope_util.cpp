@@ -23,36 +23,35 @@ static thread_local std::vector<int32_t> restoreInstanceIds_;
 
 JSScopeUtil::JSScopeUtil() {}
 
-void JSScopeUtil::JSBind(BindingTarget globalObj)
-{
-    JSClass<JSScopeUtil>::Declare("__JSScopeUtil__");
-    JSClass<JSScopeUtil>::StaticMethod("syncInstanceId", &JSScopeUtil::SyncInstanceId);
-    JSClass<JSScopeUtil>::StaticMethod("restoreInstanceId", &JSScopeUtil::RestoreInstanceId);
-    JSClass<JSScopeUtil>::Bind(globalObj);
+void JSScopeUtil::JSBind(BindingTarget globalObj) {
+  JSClass<JSScopeUtil>::Declare("__JSScopeUtil__");
+  JSClass<JSScopeUtil>::StaticMethod("syncInstanceId",
+                                     &JSScopeUtil::SyncInstanceId);
+  JSClass<JSScopeUtil>::StaticMethod("restoreInstanceId",
+                                     &JSScopeUtil::RestoreInstanceId);
+  JSClass<JSScopeUtil>::Bind(globalObj);
 }
 
-void JSScopeUtil::SyncInstanceId(const JSCallbackInfo& info)
-{
-    if (info.Length() < 1) {
-        return;
-    }
+void JSScopeUtil::SyncInstanceId(const JSCallbackInfo &info) {
+  if (info.Length() < 1) {
+    return;
+  }
 
-    if (!info[0]->IsNumber()) {
-        return;
-    }
+  if (!info[0]->IsNumber()) {
+    return;
+  }
 
-    restoreInstanceIds_.emplace_back(Container::CurrentId());
-    int32_t instanceId = info[0]->ToNumber<int32_t>();
-    ContainerScope::UpdateCurrent(instanceId);
+  restoreInstanceIds_.emplace_back(Container::CurrentId());
+  int32_t instanceId = info[0]->ToNumber<int32_t>();
+  ContainerScope::UpdateCurrent(instanceId);
 }
 
-void JSScopeUtil::RestoreInstanceId(const JSCallbackInfo& info)
-{
-    if (restoreInstanceIds_.empty()) {
-        ContainerScope::UpdateCurrent(INSTANCE_ID_UNDEFINED);
-        return;
-    }
-    ContainerScope::UpdateCurrent(restoreInstanceIds_.back());
-    restoreInstanceIds_.pop_back();
+void JSScopeUtil::RestoreInstanceId(const JSCallbackInfo &info) {
+  if (restoreInstanceIds_.empty()) {
+    ContainerScope::UpdateCurrent(INSTANCE_ID_UNDEFINED);
+    return;
+  }
+  ContainerScope::UpdateCurrent(restoreInstanceIds_.back());
+  restoreInstanceIds_.pop_back();
 }
 } // namespace OHOS::Ace::Framework

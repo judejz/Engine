@@ -16,43 +16,42 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_BUTTON_COMPOSED_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_BUTTON_COMPOSED_ELEMENT_H
 
+#include "core/components/button/button_element.h"
 #include "core/components/button/render_button.h"
 #include "core/components_v2/inspector/inspector_composed_element.h"
 #include "core/pipeline/base/composed_element.h"
-#include "core/components/button/button_element.h"
 
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT ButtonComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(ButtonComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(ButtonComposedElement, InspectorComposedElement)
 
 public:
-    explicit ButtonComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~ButtonComposedElement() override = default;
+  explicit ButtonComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~ButtonComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetButtonType() const;
-    std::string GetStateEffect() const;
-    std::string GetLabel() const;
-    std::string GetFontSize() const;
-    std::string GetFontWeight() const;
-    std::string GetFontColor() const;
-    std::string GetBackgroundColor() const override;
-    std::string ConvertButtonTypeToString(ButtonType buttonType) const;
-    std::string GetBorderRadius() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetButtonType() const;
+  std::string GetStateEffect() const;
+  std::string GetLabel() const;
+  std::string GetFontSize() const;
+  std::string GetFontWeight() const;
+  std::string GetFontColor() const;
+  std::string GetBackgroundColor() const override;
+  std::string ConvertButtonTypeToString(ButtonType buttonType) const;
+  std::string GetBorderRadius() const override;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return ButtonElement::TypeId();
-    }
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<ButtonElement>(ButtonElement::TypeId());
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return ButtonElement::TypeId();
+  }
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<ButtonElement>(ButtonElement::TypeId());
+  }
 
 private:
-    RefPtr<RenderButton> GetRenderButton() const;
+  RefPtr<RenderButton> GetRenderButton() const;
 };
 
 } // namespace OHOS::Ace::V2

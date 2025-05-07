@@ -22,68 +22,62 @@
 namespace OHOS::Ace {
 
 class PickerDateTimeComponent : public PickerTimeComponent {
-    DECLARE_ACE_TYPE(PickerDateTimeComponent, PickerTimeComponent);
+  DECLARE_ACE_TYPE(PickerDateTimeComponent, PickerTimeComponent);
 
 public:
-    PickerDateTimeComponent();
-    ~PickerDateTimeComponent() override = default;
+  PickerDateTimeComponent();
+  ~PickerDateTimeComponent() override = default;
 
-    void SetSelectedDateTime(const PickerDateTime& value)
-    {
-        selectedDate_ = value.GetDate();
-        SetSelectedTime(value.GetTime());
+  void SetSelectedDateTime(const PickerDateTime &value) {
+    selectedDate_ = value.GetDate();
+    SetSelectedTime(value.GetTime());
+  }
+
+  void SetShowLunar(bool value) { lunar_ = value; }
+
+  bool SubsidiaryShowed() const override {
+    if (!datePicker_) {
+      return false;
     }
+    return datePicker_->IsDialogShowed();
+  }
 
-    void SetShowLunar(bool value)
-    {
-        lunar_ = value;
-    }
+  bool IsShowLunar() const override { return lunar_; }
 
-    bool SubsidiaryShowed() const override
-    {
-        if (!datePicker_) {
-            return false;
-        }
-        return datePicker_->IsDialogShowed();
-    }
+  void OnTitleBuilding() override;
 
-    bool IsShowLunar() const override
-    {
-        return lunar_;
-    }
+  void OnColumnsBuilding() override;
 
-    void OnTitleBuilding() override;
+  void OnSelectedSaving() override;
 
-    void OnColumnsBuilding() override;
+  std::string GetSelectedObject(bool isColumnChange,
+                                const std::string &changeColumnTag,
+                                int32_t status = -1) const override;
 
-    void OnSelectedSaving() override;
+  void OnLunarCallback(bool checked,
+                       std::vector<std::string> &resultTags) override;
 
-    std::string GetSelectedObject(bool isColumnChange,
-        const std::string& changeColumnTag, int32_t status = -1) const override;
+  void OnTriangleCallback(bool value) override;
 
-    void OnLunarCallback(bool checked, std::vector<std::string>& resultTags) override;
+  void OnColumnsCreating() override;
 
-    void OnTriangleCallback(bool value) override;
-
-    void OnColumnsCreating() override;
-
-    void OnDataLinking(const std::string& tag, bool isAdd, uint32_t index,
-        std::vector<std::string>& resultTags) override;
+  void OnDataLinking(const std::string &tag, bool isAdd, uint32_t index,
+                     std::vector<std::string> &resultTags) override;
 
 private:
-    std::string GetMonthDayFormatString(bool lunar, uint32_t days) const;
+  std::string GetMonthDayFormatString(bool lunar, uint32_t days) const;
 
-    void FillSolarLunarDays(bool lunar, const PickerDate& currentDate);
+  void FillSolarLunarDays(bool lunar, const PickerDate &currentDate);
 
-    void InitDatePicker();
-    void ShowDatePicker();
-    void HideDatePicker();
-    void OnSubsidiaryChange(const PickerDate& date);
+  void InitDatePicker();
+  void ShowDatePicker();
+  void HideDatePicker();
+  void OnSubsidiaryChange(const PickerDate &date);
 
-    RefPtr<PickerDateComponent> datePicker_;
-    PickerDate selectedDate_ = PickerDate::Current();
-    PickerDate currentDate_ = PickerDate::Current();
-    bool lunar_ = false;
+  RefPtr<PickerDateComponent> datePicker_;
+  PickerDate selectedDate_ = PickerDate::Current();
+  PickerDate currentDate_ = PickerDate::Current();
+  bool lunar_ = false;
 };
 
 } // namespace OHOS::Ace

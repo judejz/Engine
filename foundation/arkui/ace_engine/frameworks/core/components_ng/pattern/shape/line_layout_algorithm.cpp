@@ -22,41 +22,44 @@ namespace OHOS::Ace::NG {
 namespace {
 const Dimension DEFAULT_STROKE_WIDTH(1, DimensionUnit::PX);
 } // namespace
-std::optional<SizeF> LineLayoutAlgorithm::MeasureContent(
-    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
-{
-    // When the width and height are not specified, the content size is determined based on the start and end points
-    if (contentConstraint.selfIdealSize.IsValid()) {
-        return contentConstraint.selfIdealSize.ConvertToSizeT();
-    }
+std::optional<SizeF>
+LineLayoutAlgorithm::MeasureContent(const LayoutConstraintF &contentConstraint,
+                                    LayoutWrapper *layoutWrapper) {
+  // When the width and height are not specified, the content size is determined
+  // based on the start and end points
+  if (contentConstraint.selfIdealSize.IsValid()) {
+    return contentConstraint.selfIdealSize.ConvertToSizeT();
+  }
 
-    auto host = layoutWrapper->GetHostNode();
-    CHECK_NULL_RETURN(host, std::nullopt);
-    auto paintProperty = host->GetPaintProperty<LinePaintProperty>();
-    CHECK_NULL_RETURN(paintProperty, std::nullopt);
+  auto host = layoutWrapper->GetHostNode();
+  CHECK_NULL_RETURN(host, std::nullopt);
+  auto paintProperty = host->GetPaintProperty<LinePaintProperty>();
+  CHECK_NULL_RETURN(paintProperty, std::nullopt);
 
-    auto strokewidth = static_cast<float>(paintProperty->GetStrokeWidthValue(DEFAULT_STROKE_WIDTH).ConvertToPx());
-    if (paintProperty->HasStrokeWidth()) {
-        strokewidth = paintProperty->GetStrokeWidthValue().ConvertToPx();
-    }
+  auto strokewidth = static_cast<float>(
+      paintProperty->GetStrokeWidthValue(DEFAULT_STROKE_WIDTH).ConvertToPx());
+  if (paintProperty->HasStrokeWidth()) {
+    strokewidth = paintProperty->GetStrokeWidthValue().ConvertToPx();
+  }
 
-    PointF startPoint = PointF(paintProperty->GetStartPointValue().first.ConvertToPx(),
-        paintProperty->GetStartPointValue().second.ConvertToPx());
-    PointF endPoint = PointF(
-        paintProperty->GetEndPointValue().first.ConvertToPx(), paintProperty->GetEndPointValue().second.ConvertToPx());
+  PointF startPoint =
+      PointF(paintProperty->GetStartPointValue().first.ConvertToPx(),
+             paintProperty->GetStartPointValue().second.ConvertToPx());
+  PointF endPoint =
+      PointF(paintProperty->GetEndPointValue().first.ConvertToPx(),
+             paintProperty->GetEndPointValue().second.ConvertToPx());
 
-    auto width = startPoint.GetX() > endPoint.GetX() ? startPoint.GetX()
-                                                     : endPoint.GetX();
-    auto height = startPoint.GetY() > endPoint.GetY() ? startPoint.GetY()
-                                                      : endPoint.GetY();
-    if (NearZero(width)) {
-        width = strokewidth;
-    }
-    if (NearZero(height)) {
-        height = strokewidth;
-    }
+  auto width =
+      startPoint.GetX() > endPoint.GetX() ? startPoint.GetX() : endPoint.GetX();
+  auto height =
+      startPoint.GetY() > endPoint.GetY() ? startPoint.GetY() : endPoint.GetY();
+  if (NearZero(width)) {
+    width = strokewidth;
+  }
+  if (NearZero(height)) {
+    height = strokewidth;
+  }
 
-    return SizeF(width, height);
+  return SizeF(width, height);
 }
 } // namespace OHOS::Ace::NG
-

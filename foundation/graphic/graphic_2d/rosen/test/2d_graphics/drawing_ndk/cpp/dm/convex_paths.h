@@ -27,23 +27,22 @@
 
 class ConvexPaths final : public TestBase {
 public:
-    ConvexPaths()
-    {
-        bitmapWidth_ = 1200;  // 1200宽度
-        bitmapHeight_ = 1100; // 1100高度
-        fileName_ = "convexpaths";
-    }
-    ~ConvexPaths() override;
-    void MakePath();
+  ConvexPaths() {
+    bitmapWidth_ = 1200;  // 1200宽度
+    bitmapHeight_ = 1100; // 1100高度
+    fileName_ = "convexpaths";
+  }
+  ~ConvexPaths() override;
+  void MakePath();
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas *canvas) override;
-    void MakePath1();
-    void MakePath2();
-    void MakePath3();
-    void MakePath4();
-    void MakePath5();
-    void MakePath6();
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
+  void MakePath1();
+  void MakePath2();
+  void MakePath3();
+  void MakePath4();
+  void MakePath5();
+  void MakePath6();
 };
 
 #endif // CONVEX_PATHS_H

@@ -46,208 +46,197 @@ class GestureRecognizer;
 class PipelineBase;
 
 struct TransformConfig {
-    double scaleX = 1.0;
-    double scaleY = 1.0;
-    double centerX = 0.0;
-    double centerY = 0.0;
-    double offsetX = 0.0;
-    double offsetY = 0.0;
-    double translateX = 0.0;
-    double translateY = 0.0;
-    double degree = 0.0;
-    int id = -1;
-    Matrix4 localMat;
-    bool operator==(TransformConfig tc)
-    {
-        return scaleX = tc.scaleX && scaleY == tc.scaleY && centerX == tc.centerX && centerY == tc.centerY &&
-                        offsetX == tc.offsetX && offsetY == tc.offsetY && translateX == tc.translateX &&
-                        translateY == tc.translateY && degree == tc.degree;
-    }
+  double scaleX = 1.0;
+  double scaleY = 1.0;
+  double centerX = 0.0;
+  double centerY = 0.0;
+  double offsetX = 0.0;
+  double offsetY = 0.0;
+  double translateX = 0.0;
+  double translateY = 0.0;
+  double degree = 0.0;
+  int id = -1;
+  Matrix4 localMat;
+  bool operator==(TransformConfig tc) {
+    return scaleX = tc.scaleX && scaleY == tc.scaleY && centerX == tc.centerX &&
+                    centerY == tc.centerY && offsetX == tc.offsetX &&
+                    offsetY == tc.offsetY && translateX == tc.translateX &&
+                    translateY == tc.translateY && degree == tc.degree;
+  }
 };
 
 struct AncestorNodeInfo {
-    int parentId = 0;
+  int parentId = 0;
 };
 
 enum class GesturePriority {
-    Begin = -1,
-    Low = 0,
-    High,
-    Parallel,
-    End,
+  Begin = -1,
+  Low = 0,
+  High,
+  Parallel,
+  End,
 };
 
 enum class GestureMask {
-    Begin = -1,
-    Normal = 0,
-    IgnoreInternal,
-    End,
+  Begin = -1,
+  Normal = 0,
+  IgnoreInternal,
+  End,
 };
 
 enum class GestureMode {
-    Begin = -1,
-    Sequence = 0,
-    Parallel,
-    Exclusive,
-    End,
+  Begin = -1,
+  Sequence = 0,
+  Parallel,
+  Exclusive,
+  End,
 };
 
 enum class Direction {
-    BEGIN = -1,
-    ALL = 0,
-    HORIZONTAL,
-    VERTICAL,
-    END,
+  BEGIN = -1,
+  ALL = 0,
+  HORIZONTAL,
+  VERTICAL,
+  END,
 };
 
 enum class DragEventAction {
-    DRAG_EVENT_START = 0,
-    DRAG_EVENT_MOVE,
-    DRAG_EVENT_END,
-    DRAG_EVENT_OUT,
-    DRAG_EVENT_START_FOR_CONTROLLER,
+  DRAG_EVENT_START = 0,
+  DRAG_EVENT_MOVE,
+  DRAG_EVENT_END,
+  DRAG_EVENT_OUT,
+  DRAG_EVENT_START_FOR_CONTROLLER,
 };
 
 enum class InputEventType {
-    TOUCH_SCREEN = 0,
-    TOUCH_PAD,
-    MOUSE_BUTTON,
-    AXIS,
-    KEYBOARD,
+  TOUCH_SCREEN = 0,
+  TOUCH_PAD,
+  MOUSE_BUTTON,
+  AXIS,
+  KEYBOARD,
 };
 
 struct PanDirection final {
-    static constexpr uint32_t NONE = 0;
-    static constexpr uint32_t LEFT = 1;
-    static constexpr uint32_t RIGHT = 2;
-    static constexpr uint32_t HORIZONTAL = 3;
-    static constexpr uint32_t UP = 4;
-    static constexpr uint32_t DOWN = 8;
-    static constexpr uint32_t VERTICAL = 12;
-    static constexpr uint32_t ALL = 15;
+  static constexpr uint32_t NONE = 0;
+  static constexpr uint32_t LEFT = 1;
+  static constexpr uint32_t RIGHT = 2;
+  static constexpr uint32_t HORIZONTAL = 3;
+  static constexpr uint32_t UP = 4;
+  static constexpr uint32_t DOWN = 8;
+  static constexpr uint32_t VERTICAL = 12;
+  static constexpr uint32_t ALL = 15;
 
-    uint32_t type = ALL;
+  uint32_t type = ALL;
 };
 
 using OnPanFingersFunc = EventCallback<void(int32_t fingers)>;
 using PanFingersFuncType = OnPanFingersFunc::FunctionType;
-using OnPanDirectionFunc = EventCallback<void(const PanDirection& direction)>;
+using OnPanDirectionFunc = EventCallback<void(const PanDirection &direction)>;
 using PanDirectionFuncType = OnPanDirectionFunc::FunctionType;
 using OnPanDistanceFunc = EventCallback<void(double distance)>;
 using PanDistanceFuncType = OnPanDistanceFunc::FunctionType;
 
 class PanGestureOption : public AceType {
-    DECLARE_ACE_TYPE(PanGestureOption, AceType);
+  DECLARE_ACE_TYPE(PanGestureOption, AceType);
 
 public:
-    PanGestureOption() = default;
-    ~PanGestureOption() override = default;
+  PanGestureOption() = default;
+  ~PanGestureOption() override = default;
 
-    void SetDirection(PanDirection direction)
-    {
-        direction_ = direction;
-        for (const auto& callback : onPanDirectionIds_) {
-            (callback.second.GetCallback())(direction);
-        }
+  void SetDirection(PanDirection direction) {
+    direction_ = direction;
+    for (const auto &callback : onPanDirectionIds_) {
+      (callback.second.GetCallback())(direction);
     }
+  }
 
-    const PanDirection& GetDirection() const
-    {
-        return direction_;
-    }
+  const PanDirection &GetDirection() const { return direction_; }
 
-    void SetDistance(double distance)
-    {
-        distance_ = distance;
-        for (const auto& callback : onPanDistanceIds_) {
-            (callback.second.GetCallback())(distance);
-        }
+  void SetDistance(double distance) {
+    distance_ = distance;
+    for (const auto &callback : onPanDistanceIds_) {
+      (callback.second.GetCallback())(distance);
     }
+  }
 
-    double GetDistance() const
-    {
-        return distance_;
-    }
+  double GetDistance() const { return distance_; }
 
-    void SetFingers(int32_t fingers)
-    {
-        fingers_ = fingers;
-        for (const auto& callback : onPanFingersIds_) {
-            (callback.second.GetCallback())(fingers);
-        }
+  void SetFingers(int32_t fingers) {
+    fingers_ = fingers;
+    for (const auto &callback : onPanFingersIds_) {
+      (callback.second.GetCallback())(fingers);
     }
+  }
 
-    int32_t GetFingers() const
-    {
-        return fingers_;
-    }
+  int32_t GetFingers() const { return fingers_; }
 
-    std::unordered_map<typename OnPanFingersFunc::IdType, OnPanFingersFunc>& GetOnPanFingersIds()
-    {
-        return onPanFingersIds_;
-    }
+  std::unordered_map<typename OnPanFingersFunc::IdType, OnPanFingersFunc> &
+  GetOnPanFingersIds() {
+    return onPanFingersIds_;
+  }
 
-    void SetOnPanFingersId(const OnPanFingersFunc& onPanFingersId)
-    {
-        onPanFingersIds_.emplace(onPanFingersId.GetId(), onPanFingersId);
-    }
+  void SetOnPanFingersId(const OnPanFingersFunc &onPanFingersId) {
+    onPanFingersIds_.emplace(onPanFingersId.GetId(), onPanFingersId);
+  }
 
-    std::unordered_map<typename OnPanDirectionFunc::IdType, OnPanDirectionFunc>& GetOnPanDirectionIds()
-    {
-        return onPanDirectionIds_;
-    }
+  std::unordered_map<typename OnPanDirectionFunc::IdType, OnPanDirectionFunc> &
+  GetOnPanDirectionIds() {
+    return onPanDirectionIds_;
+  }
 
-    void SetOnPanDirectionId(const OnPanDirectionFunc& onPanDirectionId)
-    {
-        onPanDirectionIds_.emplace(onPanDirectionId.GetId(), onPanDirectionId);
-    }
+  void SetOnPanDirectionId(const OnPanDirectionFunc &onPanDirectionId) {
+    onPanDirectionIds_.emplace(onPanDirectionId.GetId(), onPanDirectionId);
+  }
 
-    std::unordered_map<typename OnPanDistanceFunc::IdType, OnPanDistanceFunc>& GetOnPanDistanceIds()
-    {
-        return onPanDistanceIds_;
-    }
+  std::unordered_map<typename OnPanDistanceFunc::IdType, OnPanDistanceFunc> &
+  GetOnPanDistanceIds() {
+    return onPanDistanceIds_;
+  }
 
-    void SetOnPanDistanceId(const OnPanDistanceFunc& onPanDistanceId)
-    {
-        onPanDistanceIds_.emplace(onPanDistanceId.GetId(), onPanDistanceId);
-    }
-    
+  void SetOnPanDistanceId(const OnPanDistanceFunc &onPanDistanceId) {
+    onPanDistanceIds_.emplace(onPanDistanceId.GetId(), onPanDistanceId);
+  }
+
 private:
-    PanDirection direction_;
-    double distance_ = DEFAULT_PAN_DISTANCE.ConvertToPx();
-    int32_t fingers_ = 1;
-    std::unordered_map<typename OnPanFingersFunc::IdType, OnPanFingersFunc> onPanFingersIds_;
-    std::unordered_map<typename OnPanDirectionFunc::IdType, OnPanDirectionFunc> onPanDirectionIds_;
-    std::unordered_map<typename OnPanDistanceFunc::IdType, OnPanDistanceFunc> onPanDistanceIds_;
+  PanDirection direction_;
+  double distance_ = DEFAULT_PAN_DISTANCE.ConvertToPx();
+  int32_t fingers_ = 1;
+  std::unordered_map<typename OnPanFingersFunc::IdType, OnPanFingersFunc>
+      onPanFingersIds_;
+  std::unordered_map<typename OnPanDirectionFunc::IdType, OnPanDirectionFunc>
+      onPanDirectionIds_;
+  std::unordered_map<typename OnPanDistanceFunc::IdType, OnPanDistanceFunc>
+      onPanDistanceIds_;
 };
 
 struct SwipeDirection final {
-    static constexpr uint32_t NONE = 0;
-    static constexpr uint32_t HORIZONTAL = 1;
-    static constexpr uint32_t VERTICAL = 2;
-    static constexpr uint32_t ALL = 3;
+  static constexpr uint32_t NONE = 0;
+  static constexpr uint32_t HORIZONTAL = 1;
+  static constexpr uint32_t VERTICAL = 2;
+  static constexpr uint32_t ALL = 3;
 
-    uint32_t type = ALL;
+  uint32_t type = ALL;
 };
 using OnSwipeFingersFunc = EventCallback<void(int32_t fingers)>;
 using SwipeFingersFuncType = OnSwipeFingersFunc::FunctionType;
-using OnSwipeDirectionFunc = EventCallback<void(const SwipeDirection& direction)>;
+using OnSwipeDirectionFunc =
+    EventCallback<void(const SwipeDirection &direction)>;
 using SwipeDirectionFuncType = OnSwipeDirectionFunc::FunctionType;
 using OnSwipeSpeedFunc = EventCallback<void(double speed)>;
 using SwipeSpeedFuncType = OnSwipeSpeedFunc::FunctionType;
 
 struct FingerInfo {
-    int32_t fingerId_ = -1;
-    // global position at which the touch point contacts the screen.
-    Offset globalLocation_;
-    // Different from global location, The local location refers to the location of the contact point relative to the
-    // current node which has the recognizer.
-    Offset localLocation_;
+  int32_t fingerId_ = -1;
+  // global position at which the touch point contacts the screen.
+  Offset globalLocation_;
+  // Different from global location, The local location refers to the location
+  // of the contact point relative to the current node which has the recognizer.
+  Offset localLocation_;
 
-    //screen position at which the touch point contacts the screen.
-    Offset screenLocation_;
-    SourceType sourceType_ = SourceType::NONE;
-    SourceTool sourceTool_ = SourceTool::UNKNOWN;
+  // screen position at which the touch point contacts the screen.
+  Offset screenLocation_;
+  SourceType sourceType_ = SourceType::NONE;
+  SourceTool sourceTool_ = SourceTool::UNKNOWN;
 };
 } // namespace OHOS::Ace
 

@@ -24,15 +24,16 @@
 namespace OHOS::Plugin {
 class PowerMgr : public std::enable_shared_from_this<PowerMgr> {
 public:
-    static std::shared_ptr<PowerMgr> GetInstance();
-    PowerMgr() = default;
-    virtual ~PowerMgr() = default;
-    std::shared_ptr<RunningLock> CreateRunningLock(const std::string &name, RunningLockType type);
+  static std::shared_ptr<PowerMgr> GetInstance();
+  PowerMgr() = default;
+  virtual ~PowerMgr() = default;
+  std::shared_ptr<RunningLock> CreateRunningLock(const std::string &name,
+                                                 RunningLockType type);
 
 private:
-    static std::mutex mutex_;
-    static std::shared_ptr<PowerMgr> instance_;
+  static std::mutex mutex_;
+  static std::shared_ptr<PowerMgr> instance_;
 };
-}  // namespace OHOS::Plugin
+} // namespace OHOS::Plugin
 
-#endif  // PLUGINS_RUNNINGLOCK_POWER_MGR_H
+#endif // PLUGINS_RUNNINGLOCK_POWER_MGR_H

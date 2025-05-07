@@ -26,35 +26,37 @@ class RSPaintFilterCanvas;
 
 class RSRcdRenderVisitor : public RSNodeVisitor {
 public:
-    RSRcdRenderVisitor();
-    ~RSRcdRenderVisitor() override {}
+  RSRcdRenderVisitor();
+  ~RSRcdRenderVisitor() override {}
 
-    void PrepareChildren(RSRenderNode& node) override {}
-    void PrepareCanvasRenderNode(RSCanvasRenderNode& node) override {}
-    void PrepareDisplayRenderNode(RSDisplayRenderNode& node) override {}
-    void PrepareProxyRenderNode(RSProxyRenderNode& node) override {}
-    void PrepareRootRenderNode(RSRootRenderNode& node) override {}
-    void PrepareSurfaceRenderNode(RSSurfaceRenderNode& node) override {}
-    void PrepareEffectRenderNode(RSEffectRenderNode& node) override {}
+  void PrepareChildren(RSRenderNode &node) override {}
+  void PrepareCanvasRenderNode(RSCanvasRenderNode &node) override {}
+  void PrepareDisplayRenderNode(RSDisplayRenderNode &node) override {}
+  void PrepareProxyRenderNode(RSProxyRenderNode &node) override {}
+  void PrepareRootRenderNode(RSRootRenderNode &node) override {}
+  void PrepareSurfaceRenderNode(RSSurfaceRenderNode &node) override {}
+  void PrepareEffectRenderNode(RSEffectRenderNode &node) override {}
 
-    void ProcessChildren(RSRenderNode& node) override {}
-    void ProcessCanvasRenderNode(RSCanvasRenderNode& node) override {}
-    void ProcessDisplayRenderNode(RSDisplayRenderNode& node) override {}
-    void ProcessProxyRenderNode(RSProxyRenderNode& node) override {}
-    void ProcessRootRenderNode(RSRootRenderNode& node) override {}
-    void ProcessSurfaceRenderNode(RSSurfaceRenderNode& node) override {}
-    void ProcessEffectRenderNode(RSEffectRenderNode& node) override {}
+  void ProcessChildren(RSRenderNode &node) override {}
+  void ProcessCanvasRenderNode(RSCanvasRenderNode &node) override {}
+  void ProcessDisplayRenderNode(RSDisplayRenderNode &node) override {}
+  void ProcessProxyRenderNode(RSProxyRenderNode &node) override {}
+  void ProcessRootRenderNode(RSRootRenderNode &node) override {}
+  void ProcessSurfaceRenderNode(RSSurfaceRenderNode &node) override {}
+  void ProcessEffectRenderNode(RSEffectRenderNode &node) override {}
 
-    bool ConsumeAndUpdateBuffer(RSRcdSurfaceRenderNode& node);
-    void ProcessRcdSurfaceRenderNode(RSRcdSurfaceRenderNode& node, rs_rcd::RoundCornerLayer* layerInfo,
-        bool resourceChanged);
-    void ProcessRcdSurfaceRenderNodeMainThread(RSRcdSurfaceRenderNode& node, bool resourceChanged);
+  bool ConsumeAndUpdateBuffer(RSRcdSurfaceRenderNode &node);
+  void ProcessRcdSurfaceRenderNode(RSRcdSurfaceRenderNode &node,
+                                   rs_rcd::RoundCornerLayer *layerInfo,
+                                   bool resourceChanged);
+  void ProcessRcdSurfaceRenderNodeMainThread(RSRcdSurfaceRenderNode &node,
+                                             bool resourceChanged);
 
-    void SetUniProcessor(std::shared_ptr<RSProcessor> processor);
+  void SetUniProcessor(std::shared_ptr<RSProcessor> processor);
 
 private:
-    std::shared_ptr<RSBaseRenderEngine> renderEngine_ = nullptr;
-    std::shared_ptr<RSProcessor> uniProcessor_ = nullptr;
+  std::shared_ptr<RSBaseRenderEngine> renderEngine_ = nullptr;
+  std::shared_ptr<RSProcessor> uniProcessor_ = nullptr;
 };
 } // namespace Rosen
 } // namespace OHOS

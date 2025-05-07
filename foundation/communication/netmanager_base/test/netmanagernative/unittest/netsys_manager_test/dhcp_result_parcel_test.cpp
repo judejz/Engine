@@ -29,27 +29,26 @@ const std::string ROUTE_1 = "route";
 const std::string ROUTE_2 = "route";
 const std::string DNS_1 = "0.0.0.0";
 const std::string DNS_2 = "8.8.8.8";
-DhcpResultParcel GetDhcpResultParcelData()
-{
-    DhcpResultParcel info;
-    info.iface_ = IFACE;
-    info.ipAddr_ = IP_ADDR;
-    info.gateWay_ = GATE_WAY;
-    info.subNet_ = SUB_NET;
-    info.route1_ = ROUTE_1;
-    info.route2_ = ROUTE_2;
-    info.dns1_ = DNS_1;
-    info.dns2_ = DNS_2;
-    return info;
+DhcpResultParcel GetDhcpResultParcelData() {
+  DhcpResultParcel info;
+  info.iface_ = IFACE;
+  info.ipAddr_ = IP_ADDR;
+  info.gateWay_ = GATE_WAY;
+  info.subNet_ = SUB_NET;
+  info.route1_ = ROUTE_1;
+  info.route2_ = ROUTE_2;
+  info.dns1_ = DNS_1;
+  info.dns2_ = DNS_2;
+  return info;
 }
 } // namespace
 
 class DhcpResultParcelTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void DhcpResultParcelTest::SetUpTestCase() {}
@@ -60,15 +59,14 @@ void DhcpResultParcelTest::SetUp() {}
 
 void DhcpResultParcelTest::TearDown() {}
 
-HWTEST_F(DhcpResultParcelTest, InterfaceTest001, TestSize.Level1)
-{
-    DhcpResultParcel dhcpResultParcel = GetDhcpResultParcelData();
-    Parcel parcel;
-    bool isMarshlling = dhcpResultParcel.Marshalling(parcel);
-    EXPECT_TRUE(isMarshlling);
+HWTEST_F(DhcpResultParcelTest, InterfaceTest001, TestSize.Level1) {
+  DhcpResultParcel dhcpResultParcel = GetDhcpResultParcelData();
+  Parcel parcel;
+  bool isMarshlling = dhcpResultParcel.Marshalling(parcel);
+  EXPECT_TRUE(isMarshlling);
 
-    sptr<DhcpResultParcel> resultParcel = DhcpResultParcel::Unmarshalling(parcel);
-    EXPECT_NE(resultParcel, nullptr);
+  sptr<DhcpResultParcel> resultParcel = DhcpResultParcel::Unmarshalling(parcel);
+  EXPECT_NE(resultParcel, nullptr);
 }
-} // namespace nmd
+} // namespace NetsysNative
 } // namespace OHOS

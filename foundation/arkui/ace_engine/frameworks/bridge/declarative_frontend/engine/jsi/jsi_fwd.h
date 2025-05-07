@@ -18,11 +18,9 @@
 
 namespace OHOS::Ace::Framework {
 
-template<typename T>
-class JsiRef;
+template <typename T> class JsiRef;
 
-template<typename T>
-class JsiWeak;
+template <typename T> class JsiWeak;
 
 } // namespace OHOS::Ace::Framework
 

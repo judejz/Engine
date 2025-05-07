@@ -25,112 +25,111 @@
 
 namespace OHOS::Ace {
 class RenderXComponent : public RenderNode {
-    DECLARE_ACE_TYPE(RenderXComponent, RenderNode);
+  DECLARE_ACE_TYPE(RenderXComponent, RenderNode);
 
 public:
-    using XComponentSizeInitEvent = std::function<void(int64_t, int32_t, int32_t)>;
-    using XComponentSizeChangeEvent = std::function<void(int64_t, int32_t, int32_t)>;
-    using XComponentPositionChangeEvent = std::function<void(int32_t, int32_t)>;
+  using XComponentSizeInitEvent =
+      std::function<void(int64_t, int32_t, int32_t)>;
+  using XComponentSizeChangeEvent =
+      std::function<void(int64_t, int32_t, int32_t)>;
+  using XComponentPositionChangeEvent = std::function<void(int32_t, int32_t)>;
 
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    RenderXComponent();
-    ~RenderXComponent();
+  RenderXComponent();
+  ~RenderXComponent();
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    void Paint(RenderContext& context, const Offset& offset) override;
-    bool HandleMouseEvent(const MouseEvent& event) override;
-    void HandleMouseHoverEvent(MouseState mouseState) override;
-    void PushTask(const TaskFunction& func);
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  void Paint(RenderContext &context, const Offset &offset) override;
+  bool HandleMouseEvent(const MouseEvent &event) override;
+  void HandleMouseHoverEvent(MouseState mouseState) override;
+  void PushTask(const TaskFunction &func);
 
-    void SetDelegate(const RefPtr<XComponentDelegate>& delegate)
-    {
-        delegate_ = delegate;
+  void SetDelegate(const RefPtr<XComponentDelegate> &delegate) {
+    delegate_ = delegate;
+  }
+
+  void NativeXComponentInit(OH_NativeXComponent *nativeXComponent,
+                            WeakPtr<NativeXComponentImpl> nativeXComponentImpl);
+  void NativeXComponentChange();
+  void NativeXComponentDestroy();
+  void NativeXComponentOffset(double x, double y);
+
+  void
+  SetXComponentSizeInit(XComponentSizeInitEvent &&xcomponentSizeInitEvent) {
+    xcomponentSizeInitEvent_ = std::move(xcomponentSizeInitEvent);
+  }
+
+  void SetXComponentSizeChange(
+      XComponentSizeChangeEvent &&xcomponentSizeChangeEvent) {
+    xcomponentSizeChangeEvent_ = std::move(xcomponentSizeChangeEvent);
+  }
+
+  void SetXComponentPositionChange(
+      XComponentPositionChangeEvent &&xcomponentPositionChangeEvent) {
+    xcomponentPositionChangeEvent_ = std::move(xcomponentPositionChangeEvent);
+  }
+
+  void OnPaintFinish() override {
+    if (xcomponentPositionChangeEvent_ &&
+        SystemProperties::GetExtSurfaceEnabled()) {
+      position_ = GetGlobalOffset();
+      xcomponentPositionChangeEvent_(position_.GetX(), position_.GetY());
     }
+  }
 
-    void NativeXComponentInit(
-        OH_NativeXComponent* nativeXComponent,
-        WeakPtr<NativeXComponentImpl> nativeXComponentImpl);
-    void NativeXComponentChange();
-    void NativeXComponentDestroy();
-    void NativeXComponentOffset(double x, double y);
+  void OnGlobalPositionChanged() override;
 
-    void SetXComponentSizeInit(XComponentSizeInitEvent &&xcomponentSizeInitEvent)
-    {
-        xcomponentSizeInitEvent_ = std::move(xcomponentSizeInitEvent);
-    }
+  void SetXComponentId(const std::string &id) { id_ = id; }
 
-    void SetXComponentSizeChange(XComponentSizeChangeEvent &&xcomponentSizeChangeEvent)
-    {
-        xcomponentSizeChangeEvent_ = std::move(xcomponentSizeChangeEvent);
-    }
+  const std::string &GetXComponentId() const { return id_; }
 
-    void SetXComponentPositionChange(XComponentPositionChangeEvent &&xcomponentPositionChangeEvent)
-    {
-        xcomponentPositionChangeEvent_ = std::move(xcomponentPositionChangeEvent);
-    }
-
-    void OnPaintFinish() override
-    {
-        if (xcomponentPositionChangeEvent_ && SystemProperties::GetExtSurfaceEnabled()) {
-            position_ = GetGlobalOffset();
-            xcomponentPositionChangeEvent_(position_.GetX(), position_.GetY());
-        }
-    }
-
-    void OnGlobalPositionChanged() override;
-
-    void SetXComponentId(const std::string& id)
-    {
-        id_ = id;
-    }
-
-    const std::string& GetXComponentId() const
-    {
-        return id_;
-    }
-
-    void NativeXComponentDispatchTouchEvent(const OH_NativeXComponent_TouchEvent& touchEvent,
-        const std::vector<XComponentTouchPoint>& xComponentTouchPoints);
-    bool NativeXComponentDispatchMouseEvent(const OH_NativeXComponent_MouseEvent& mouseEvent);
+  void NativeXComponentDispatchTouchEvent(
+      const OH_NativeXComponent_TouchEvent &touchEvent,
+      const std::vector<XComponentTouchPoint> &xComponentTouchPoints);
+  bool NativeXComponentDispatchMouseEvent(
+      const OH_NativeXComponent_MouseEvent &mouseEvent);
 
 protected:
-    void Initialize();
-    void HandleTouchEvent(const TouchEventInfo& info, const TouchType& touchType = TouchType::UNKNOWN);
-    void OnTouchTestHit(
-        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
+  void Initialize();
+  void HandleTouchEvent(const TouchEventInfo &info,
+                        const TouchType &touchType = TouchType::UNKNOWN);
+  void OnTouchTestHit(const Offset &coordinateOffset,
+                      const TouchRestrict &touchRestrict,
+                      TouchTestResult &result) override;
 
-    RefPtr<XComponentDelegate> delegate_;
-    RefPtr<XComponentTaskPool> pool_;
-    std::list<TaskFunction> tasks_;
-    OH_NativeXComponent* nativeXComponent_ = nullptr;
-    WeakPtr<NativeXComponentImpl> nativeXComponentImpl_;
-    XComponentSizeInitEvent xcomponentSizeInitEvent_;
-    XComponentSizeChangeEvent xcomponentSizeChangeEvent_;
-    XComponentPositionChangeEvent xcomponentPositionChangeEvent_;
+  RefPtr<XComponentDelegate> delegate_;
+  RefPtr<XComponentTaskPool> pool_;
+  std::list<TaskFunction> tasks_;
+  OH_NativeXComponent *nativeXComponent_ = nullptr;
+  WeakPtr<NativeXComponentImpl> nativeXComponentImpl_;
+  XComponentSizeInitEvent xcomponentSizeInitEvent_;
+  XComponentSizeChangeEvent xcomponentSizeChangeEvent_;
+  XComponentPositionChangeEvent xcomponentPositionChangeEvent_;
 
-    Offset position_;
-    Size drawSize_;
-    Offset prePosition_;
-    Size preDrawSize_;
-    int64_t textureId_ = -1;
-    bool isSurfaceInit_ = false;
-    bool positionChange_ = false;
-    bool sizeChange_ = false;
-    std::string id_;
-    Size initDrawSize_;
+  Offset position_;
+  Size drawSize_;
+  Offset prePosition_;
+  Size preDrawSize_;
+  int64_t textureId_ = -1;
+  bool isSurfaceInit_ = false;
+  bool positionChange_ = false;
+  bool sizeChange_ = false;
+  std::string id_;
+  Size initDrawSize_;
 
-    RefPtr<RawRecognizer> touchRecognizer_;
+  RefPtr<RawRecognizer> touchRecognizer_;
 
 private:
-    void SetTouchPoint(
-        const std::list<TouchLocationInfo>& touchInfoList, const int64_t timeStamp, const TouchType& touchType);
-    OH_NativeXComponent_TouchEventType ConvertNativeXComponentTouchEvent(const TouchType& touchType);
-    OH_NativeXComponent_TouchEvent touchEventPoint_ { .screenX = 0, .screenY = 0 };
-    std::vector<XComponentTouchPoint> nativeXComponentTouchPoints_;
+  void SetTouchPoint(const std::list<TouchLocationInfo> &touchInfoList,
+                     const int64_t timeStamp, const TouchType &touchType);
+  OH_NativeXComponent_TouchEventType
+  ConvertNativeXComponentTouchEvent(const TouchType &touchType);
+  OH_NativeXComponent_TouchEvent touchEventPoint_{.screenX = 0, .screenY = 0};
+  std::vector<XComponentTouchPoint> nativeXComponentTouchPoints_;
 #ifdef OHOS_PLATFORM
-    int64_t startIncreaseTime_ = 0;
+  int64_t startIncreaseTime_ = 0;
 #endif
 };
 } // namespace OHOS::Ace

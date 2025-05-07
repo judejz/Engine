@@ -26,29 +26,25 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT DigitIndicatorLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(DigitIndicatorLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(DigitIndicatorLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    DigitIndicatorLayoutAlgorithm() = default;
-    ~DigitIndicatorLayoutAlgorithm() override = default;
+  DigitIndicatorLayoutAlgorithm() = default;
+  ~DigitIndicatorLayoutAlgorithm() override = default;
 
-    void OnReset() override {}
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void OnReset() override {}
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    void SetIsHoverOrPress(bool isHoverOrPress)
-    {
-        isHoverOrPress_ = isHoverOrPress;
-    }
+  void SetIsHoverOrPress(bool isHoverOrPress) {
+    isHoverOrPress_ = isHoverOrPress;
+  }
 
-    void SetHoverPoint(const PointF& hoverPoint)
-    {
-        hoverPoint_ = hoverPoint;
-    }
+  void SetHoverPoint(const PointF &hoverPoint) { hoverPoint_ = hoverPoint; }
 
 private:
-    bool isHoverOrPress_ = false;
-    PointF hoverPoint_;
+  bool isHoverOrPress_ = false;
+  PointF hoverPoint_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SWIPER_INDICATOR_DIGIT_INDICATOR_LAYOUT_ALGORITHM_H

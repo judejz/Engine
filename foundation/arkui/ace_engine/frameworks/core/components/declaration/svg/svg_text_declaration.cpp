@@ -23,64 +23,66 @@ namespace OHOS::Ace {
 
 using namespace Framework;
 
-void SvgTextDeclaration::InitSpecialized()
-{
-    AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_TEXT_ATTR);
+void SvgTextDeclaration::InitSpecialized() {
+  AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_TEXT_ATTR);
 }
 
-void SvgTextDeclaration::InitializeStyle()
-{
-    // self attribute must be initialized first. Otherwise, may be initialized as a base attribute.
-    MaybeResetAttribute<SvgTextAttribute>(AttributeTag::SPECIALIZED_ATTR);
+void SvgTextDeclaration::InitializeStyle() {
+  // self attribute must be initialized first. Otherwise, may be initialized as
+  // a base attribute.
+  MaybeResetAttribute<SvgTextAttribute>(AttributeTag::SPECIALIZED_ATTR);
 }
 
-bool SvgTextDeclaration::SetSpecializedAttr(const std::pair<std::string, std::string>& attr)
-{
-    return SetSpecializedValue(attr);
+bool SvgTextDeclaration::SetSpecializedAttr(
+    const std::pair<std::string, std::string> &attr) {
+  return SetSpecializedValue(attr);
 }
 
-bool SvgTextDeclaration::SetSpecializedStyle(const std::pair<std::string, std::string>& style)
-{
-    return SetSpecializedValue(style);
+bool SvgTextDeclaration::SetSpecializedStyle(
+    const std::pair<std::string, std::string> &style) {
+  return SetSpecializedValue(style);
 }
 
-bool SvgTextDeclaration::SetSpecializedValue(const std::pair<std::string, std::string>& attr)
-{
-    static const LinearMapNode<void (*)(const std::string&, SvgTextDeclaration&)> attrs[] = {
-        { DOM_SVG_DX,
-            [](const std::string& val, SvgTextDeclaration& declaration) {
-                declaration.SetDx(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_DY,
-            [](const std::string& val, SvgTextDeclaration& declaration) {
-                declaration.SetDy(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_ROTATE,
-            [](const std::string& val, SvgTextDeclaration& declaration) {
-                declaration.SetRotate(declaration.ParseDouble(val));
-                declaration.hasRotate_ = true;
-            } },
-        { DOM_VALUE,
-            [](const std::string& val, SvgTextDeclaration& declaration) {
-                declaration.SetTextData(val);
-            } },
-        { DOM_SVG_X,
-            [](const std::string& val, SvgTextDeclaration& declaration) {
-                declaration.SetX(declaration.ParseDimension(val));
-                declaration.hasX_ = true;
-            } },
-        { DOM_SVG_Y,
-            [](const std::string& val, SvgTextDeclaration& declaration) {
-                declaration.SetY(declaration.ParseDimension(val));
-                declaration.hasY_ = true;
-            } },
-    };
-    auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
-    if (attrIter != -1) {
-        attrs[attrIter].value(attr.second, *this);
-        return true;
-    }
-    return SvgBaseDeclaration::SetPresentationAttr(attr);
+bool SvgTextDeclaration::SetSpecializedValue(
+    const std::pair<std::string, std::string> &attr) {
+  static const LinearMapNode<void (*)(const std::string &,
+                                      SvgTextDeclaration &)>
+      attrs[] = {
+          {DOM_SVG_DX,
+           [](const std::string &val, SvgTextDeclaration &declaration) {
+             declaration.SetDx(declaration.ParseDimension(val));
+           }},
+          {DOM_SVG_DY,
+           [](const std::string &val, SvgTextDeclaration &declaration) {
+             declaration.SetDy(declaration.ParseDimension(val));
+           }},
+          {DOM_SVG_ROTATE,
+           [](const std::string &val, SvgTextDeclaration &declaration) {
+             declaration.SetRotate(declaration.ParseDouble(val));
+             declaration.hasRotate_ = true;
+           }},
+          {DOM_VALUE,
+           [](const std::string &val, SvgTextDeclaration &declaration) {
+             declaration.SetTextData(val);
+           }},
+          {DOM_SVG_X,
+           [](const std::string &val, SvgTextDeclaration &declaration) {
+             declaration.SetX(declaration.ParseDimension(val));
+             declaration.hasX_ = true;
+           }},
+          {DOM_SVG_Y,
+           [](const std::string &val, SvgTextDeclaration &declaration) {
+             declaration.SetY(declaration.ParseDimension(val));
+             declaration.hasY_ = true;
+           }},
+      };
+  auto attrIter =
+      BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
+  if (attrIter != -1) {
+    attrs[attrIter].value(attr.second, *this);
+    return true;
+  }
+  return SvgBaseDeclaration::SetPresentationAttr(attr);
 }
 
 } // namespace OHOS::Ace

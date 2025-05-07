@@ -38,20 +38,20 @@ namespace OHOS::Ace {
 RosenFontCollection RosenFontCollection::instance;
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-std::shared_ptr<txt::FontCollection> RosenFontCollection::GetFontCollection()
-{
-    std::call_once(fontFlag_, [this]() {
-        auto rosenCollection = RSFontCollection::GetInstance(false);
-        auto collectionTxtBase = rosenCollection->GetFontCollection();
-        auto collectionTxt = std::static_pointer_cast<rosen::FontCollectionTxt>(collectionTxtBase);
-        if (collectionTxt) {
-            fontCollection_ = collectionTxt->GetFontCollection();
-            dynamicFontManager_ = collectionTxt->GetDynamicFontManager();
-        } else {
-            LOGE("Fail to get FontFollectionTxt!");
-        }
-    });
-    return fontCollection_;
+std::shared_ptr<txt::FontCollection> RosenFontCollection::GetFontCollection() {
+  std::call_once(fontFlag_, [this]() {
+    auto rosenCollection = RSFontCollection::GetInstance(false);
+    auto collectionTxtBase = rosenCollection->GetFontCollection();
+    auto collectionTxt =
+        std::static_pointer_cast<rosen::FontCollectionTxt>(collectionTxtBase);
+    if (collectionTxt) {
+      fontCollection_ = collectionTxt->GetFontCollection();
+      dynamicFontManager_ = collectionTxt->GetDynamicFontManager();
+    } else {
+      LOGE("Fail to get FontFollectionTxt!");
+    }
+  });
+  return fontCollection_;
 }
 
 #ifndef USE_ROSEN_DRAWING
@@ -60,212 +60,217 @@ sk_sp<txt::DynamicFontManager> RosenFontCollection::GetDynamicFontManager()
 std::shared_ptr<RSFontMgr> RosenFontCollection::GetDynamicFontManager()
 #endif
 {
-    return dynamicFontManager_;
+  return dynamicFontManager_;
 }
 #else
-std::shared_ptr<Rosen::FontCollection> RosenFontCollection::GetFontCollection()
-{
-    std::call_once(fontFlag_, [this]() {
-        auto fontCollection = AceType::DynamicCast<NG::TxtFontCollection>(NG::FontCollection::Current());
-        fontCollection_ = fontCollection->GetRawFontCollection();
-    });
-    return fontCollection_;
+std::shared_ptr<Rosen::FontCollection>
+RosenFontCollection::GetFontCollection() {
+  std::call_once(fontFlag_, [this]() {
+    auto fontCollection = AceType::DynamicCast<NG::TxtFontCollection>(
+        NG::FontCollection::Current());
+    fontCollection_ = fontCollection->GetRawFontCollection();
+  });
+  return fontCollection_;
 }
 #endif
 
-void RosenFontCollection::LoadFontFromList(const uint8_t* fontData, size_t length, std::string familyName)
-{
-    std::call_once(fontFlag_, [this]() {
-#ifndef USE_GRAPHIC_TEXT_GINE
-        auto rosenCollection = RSFontCollection::GetInstance(false);
-        auto collectionTxtBase = rosenCollection->GetFontCollection();
-        auto collectionTxt = std::static_pointer_cast<rosen::FontCollectionTxt>(collectionTxtBase);
-        if (collectionTxt) {
-            fontCollection_ = collectionTxt->GetFontCollection();
-            dynamicFontManager_ = collectionTxt->GetDynamicFontManager();
-        }
-#else
-        auto fontCollection = AceType::DynamicCast<NG::TxtFontCollection>(NG::FontCollection::Current());
-        fontCollection_ = fontCollection->GetRawFontCollection();
-#endif
-    });
-
-    if (families_.find(familyName) != families_.end()) {
-        return;
-    }
-
-    families_.emplace(familyName);
-
-    if (fontCollection_) {
-#ifndef USE_GRAPHIC_TEXT_GINE
-#ifndef USE_ROSEN_DRAWING
-        std::unique_ptr<SkStreamAsset> font_stream = std::make_unique<SkMemoryStream>(fontData, length, true);
-        sk_sp<SkTypeface> typeface = SkTypeface::MakeFromStream(std::move(font_stream));
-        txt::TypefaceFontAssetProvider& font_provider = dynamicFontManager_->font_provider();
-        if (familyName.empty()) {
-            font_provider.RegisterTypeface(typeface);
-        } else {
-            font_provider.RegisterTypeface(typeface, familyName);
-        }
-        fontCollection_->ClearFontFamilyCache();
-#else
-        LOGE("Drawing is not supported dynamic font");
-#endif
-#else
-        fontCollection_->LoadFont(familyName, fontData, length);
-#endif
-    }
-}
-
-void RosenFontCollection::InitializeFontCollection()
-{
-    std::call_once(fontFlag_, [this]() {
+void RosenFontCollection::LoadFontFromList(const uint8_t *fontData,
+                                           size_t length,
+                                           std::string familyName) {
+  std::call_once(fontFlag_, [this]() {
 #ifndef USE_GRAPHIC_TEXT_GINE
     auto rosenCollection = RSFontCollection::GetInstance(false);
     auto collectionTxtBase = rosenCollection->GetFontCollection();
-    auto collectionTxt = std::static_pointer_cast<rosen::FontCollectionTxt>(collectionTxtBase);
+    auto collectionTxt =
+        std::static_pointer_cast<rosen::FontCollectionTxt>(collectionTxtBase);
     if (collectionTxt) {
-        fontCollection_ = collectionTxt->GetFontCollection();
-        dynamicFontManager_ = collectionTxt->GetDynamicFontManager();
+      fontCollection_ = collectionTxt->GetFontCollection();
+      dynamicFontManager_ = collectionTxt->GetDynamicFontManager();
+    }
+#else
+        auto fontCollection = AceType::DynamicCast<NG::TxtFontCollection>(NG::FontCollection::Current());
+        fontCollection_ = fontCollection->GetRawFontCollection();
+#endif
+  });
+
+  if (families_.find(familyName) != families_.end()) {
+    return;
+  }
+
+  families_.emplace(familyName);
+
+  if (fontCollection_) {
+#ifndef USE_GRAPHIC_TEXT_GINE
+#ifndef USE_ROSEN_DRAWING
+    std::unique_ptr<SkStreamAsset> font_stream =
+        std::make_unique<SkMemoryStream>(fontData, length, true);
+    sk_sp<SkTypeface> typeface =
+        SkTypeface::MakeFromStream(std::move(font_stream));
+    txt::TypefaceFontAssetProvider &font_provider =
+        dynamicFontManager_->font_provider();
+    if (familyName.empty()) {
+      font_provider.RegisterTypeface(typeface);
+    } else {
+      font_provider.RegisterTypeface(typeface, familyName);
+    }
+    fontCollection_->ClearFontFamilyCache();
+#else
+    LOGE("Drawing is not supported dynamic font");
+#endif
+#else
+    fontCollection_->LoadFont(familyName, fontData, length);
+#endif
+  }
+}
+
+void RosenFontCollection::InitializeFontCollection() {
+  std::call_once(fontFlag_, [this]() {
+#ifndef USE_GRAPHIC_TEXT_GINE
+    auto rosenCollection = RSFontCollection::GetInstance(false);
+    auto collectionTxtBase = rosenCollection->GetFontCollection();
+    auto collectionTxt =
+        std::static_pointer_cast<rosen::FontCollectionTxt>(collectionTxtBase);
+    if (collectionTxt) {
+      fontCollection_ = collectionTxt->GetFontCollection();
+      dynamicFontManager_ = collectionTxt->GetDynamicFontManager();
     }
 #else
     auto fontCollection = AceType::DynamicCast<NG::TxtFontCollection>(NG::FontCollection::Current());
     fontCollection_ = fontCollection->GetRawFontCollection();
 #endif
-    });
+  });
 }
 
-void RosenFontCollection::LoadThemeFont(const char* fontFamily, std::unique_ptr<char[]> buffer, size_t size)
-{
-    const std::string familyName = fontFamily;
-    const uint8_t* data = reinterpret_cast<uint8_t*>(buffer.get());
-    if (fontCollection_) {
+void RosenFontCollection::LoadThemeFont(const char *fontFamily,
+                                        std::unique_ptr<char[]> buffer,
+                                        size_t size) {
+  const std::string familyName = fontFamily;
+  const uint8_t *data = reinterpret_cast<uint8_t *>(buffer.get());
+  if (fontCollection_) {
 #ifndef USE_GRAPHIC_TEXT_GINE
 #ifndef USE_ROSEN_DRAWING
-        std::unique_ptr<SkStreamAsset> font_stream = std::make_unique<SkMemoryStream>(data, size, true);
-        sk_sp<SkTypeface> typeface = SkTypeface::MakeFromStream(std::move(font_stream));
-        txt::TypefaceFontAssetProvider& font_provider = dynamicFontManager_->font_provider();
-        if (familyName.empty()) {
-            font_provider.RegisterTypeface(typeface);
-        } else {
-            font_provider.RegisterTypeface(typeface, familyName);
-        }
-        fontCollection_->ClearFontFamilyCache();
-#else
-        LOGE("Drawing is not supported");
-#endif
-#else
-        fontCollection_->LoadThemeFont("", nullptr, 0);
-        LOGD("LoadThemeFont [%{public}s:%{public}d]", familyName.c_str(), static_cast<int32_t>(size));
-        fontCollection_->LoadThemeFont(familyName, data, size);
-#endif
+    std::unique_ptr<SkStreamAsset> font_stream =
+        std::make_unique<SkMemoryStream>(data, size, true);
+    sk_sp<SkTypeface> typeface =
+        SkTypeface::MakeFromStream(std::move(font_stream));
+    txt::TypefaceFontAssetProvider &font_provider =
+        dynamicFontManager_->font_provider();
+    if (familyName.empty()) {
+      font_provider.RegisterTypeface(typeface);
+    } else {
+      font_provider.RegisterTypeface(typeface, familyName);
     }
+    fontCollection_->ClearFontFamilyCache();
+#else
+    LOGE("Drawing is not supported");
+#endif
+#else
+    fontCollection_->LoadThemeFont("", nullptr, 0);
+    LOGD("LoadThemeFont [%{public}s:%{public}d]", familyName.c_str(),
+         static_cast<int32_t>(size));
+    fontCollection_->LoadThemeFont(familyName, data, size);
+#endif
+  }
 }
 
-void RosenFontCollection::LoadFontFamily(const char* fontFamily, const char* familySrc)
-{
-    const std::string path = familySrc;
-    if (currentFamily_ == path) {
-        LOGI("This font has already been registered.");
-        return;
-    }
-    InitializeFontCollection();
-    auto ret = StdFilesystemExists(path);
-    if (!ret) {
-        LOGW("FontFamily %{public}s not exist", path.c_str());
-        return;
-    }
+void RosenFontCollection::LoadFontFamily(const char *fontFamily,
+                                         const char *familySrc) {
+  const std::string path = familySrc;
+  if (currentFamily_ == path) {
+    LOGI("This font has already been registered.");
+    return;
+  }
+  InitializeFontCollection();
+  auto ret = StdFilesystemExists(path);
+  if (!ret) {
+    LOGW("FontFamily %{public}s not exist", path.c_str());
+    return;
+  }
 
-    std::ifstream ifs(path, std::ios_base::in);
-    if (!ifs.is_open()) {
-        LOGW("FontFamily file open fail, %{public}s", path.c_str());
-        return;
-    }
-    ifs.seekg(0, ifs.end);
-    if (!ifs.good()) {
-        ifs.close();
-        LOGW("font file is bad");
-        return;
-    }
-    auto size = ifs.tellg();
-    if (ifs.fail()) {
-        ifs.close();
-        LOGW("get size failed");
-        return;
-    }
-    ifs.seekg(ifs.beg);
-    if (!ifs.good()) {
-        ifs.close();
-        LOGW("file seek failed");
-        return;
-    }
-    std::unique_ptr<char[]> buffer = std::make_unique<char[]>(size);
-    ifs.read(buffer.get(), size);
-    if (!ifs.good()) {
-        ifs.close();
-        LOGW("read file failed");
-        return;
-    }
+  std::ifstream ifs(path, std::ios_base::in);
+  if (!ifs.is_open()) {
+    LOGW("FontFamily file open fail, %{public}s", path.c_str());
+    return;
+  }
+  ifs.seekg(0, ifs.end);
+  if (!ifs.good()) {
     ifs.close();
-    currentFamily_ = path;
-    LoadThemeFont(fontFamily, std::move(buffer), size);
+    LOGW("font file is bad");
+    return;
+  }
+  auto size = ifs.tellg();
+  if (ifs.fail()) {
+    ifs.close();
+    LOGW("get size failed");
+    return;
+  }
+  ifs.seekg(ifs.beg);
+  if (!ifs.good()) {
+    ifs.close();
+    LOGW("file seek failed");
+    return;
+  }
+  std::unique_ptr<char[]> buffer = std::make_unique<char[]>(size);
+  ifs.read(buffer.get(), size);
+  if (!ifs.good()) {
+    ifs.close();
+    LOGW("read file failed");
+    return;
+  }
+  ifs.close();
+  currentFamily_ = path;
+  LoadThemeFont(fontFamily, std::move(buffer), size);
 }
 
-bool RosenFontCollection::StdFilesystemExists(const std::string &path)
-{
-    std::ifstream f(path.c_str());
-    return f.good();
+bool RosenFontCollection::StdFilesystemExists(const std::string &path) {
+  std::ifstream f(path.c_str());
+  return f.good();
 }
 
-RosenFontCollection& RosenFontCollection::GetInstance()
-{
-    return instance;
-}
+RosenFontCollection &RosenFontCollection::GetInstance() { return instance; }
 
-void RosenFontCollection::VaryFontCollectionWithFontWeightScale(float fontWeightScale)
-{
-    if (LessOrEqual(fontWeightScale, 0.0)) {
-        return;
-    }
+void RosenFontCollection::VaryFontCollectionWithFontWeightScale(
+    float fontWeightScale) {
+  if (LessOrEqual(fontWeightScale, 0.0)) {
+    return;
+  }
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    if (fontCollection_) {
-        fontCollection_->VaryFontCollectionWithFontWeightScale(fontWeightScale);
-    }
+  if (fontCollection_) {
+    fontCollection_->VaryFontCollectionWithFontWeightScale(fontWeightScale);
+  }
 #endif
 }
 
-void RosenFontCollection::LoadSystemFont()
-{
-    ACE_FUNCTION_TRACE();
+void RosenFontCollection::LoadSystemFont() {
+  ACE_FUNCTION_TRACE();
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    if (fontCollection_) {
-        fontCollection_->LoadSystemFont();
-    }
+  if (fontCollection_) {
+    fontCollection_->LoadSystemFont();
+  }
 #endif
 }
 
-void RosenFontCollection::SetIsZawgyiMyanmar(bool isZawgyiMyanmar)
-{
-    ACE_FUNCTION_TRACE();
+void RosenFontCollection::SetIsZawgyiMyanmar(bool isZawgyiMyanmar) {
+  ACE_FUNCTION_TRACE();
 
-    if (isZawgyiMyanmar_ == isZawgyiMyanmar) {
-        return;
-    }
-    isZawgyiMyanmar_ = isZawgyiMyanmar;
+  if (isZawgyiMyanmar_ == isZawgyiMyanmar) {
+    return;
+  }
+  isZawgyiMyanmar_ = isZawgyiMyanmar;
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-    if (fontCollection_) {
-        fontCollection_->SetIsZawgyiMyanmar(isZawgyiMyanmar);
-    }
+  if (fontCollection_) {
+    fontCollection_->SetIsZawgyiMyanmar(isZawgyiMyanmar);
+  }
 #endif
 
-    AceEngine::Get().NotifyContainers([](const RefPtr<Container>& container) {
-        if (container) {
-            container->NotifyFontNodes();
-        }
-    });
+  AceEngine::Get().NotifyContainers([](const RefPtr<Container> &container) {
+    if (container) {
+      container->NotifyFontNodes();
+    }
+  });
 }
 
 } // namespace OHOS::Ace

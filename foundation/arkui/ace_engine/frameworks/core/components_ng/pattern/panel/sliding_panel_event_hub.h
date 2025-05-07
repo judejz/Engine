@@ -27,81 +27,80 @@
 
 namespace OHOS::Ace::NG {
 
-using ChangeEvent = std::function<void(const BaseEventInfo*)>;
+using ChangeEvent = std::function<void(const BaseEventInfo *)>;
 using HeightChangeEvent = std::function<void(const float)>;
 
 class SlidingPanelEventHub : public EventHub {
-    DECLARE_ACE_TYPE(SlidingPanelEventHub, EventHub)
+  DECLARE_ACE_TYPE(SlidingPanelEventHub, EventHub)
 
 public:
-    SlidingPanelEventHub() = default;
-    ~SlidingPanelEventHub() override = default;
+  SlidingPanelEventHub() = default;
+  ~SlidingPanelEventHub() override = default;
 
-    void SetOnSizeChange(ChangeEvent&& changeEvent)
-    {
-        changeEvent_ = std::move(changeEvent);
-    }
+  void SetOnSizeChange(ChangeEvent &&changeEvent) {
+    changeEvent_ = std::move(changeEvent);
+  }
 
-    void SetOnHeightChange(HeightChangeEvent&& heightChangeEvent)
-    {
-        heightChangeEvent_ = std::move(heightChangeEvent);
-    }
+  void SetOnHeightChange(HeightChangeEvent &&heightChangeEvent) {
+    heightChangeEvent_ = std::move(heightChangeEvent);
+  }
 
-    void FireSizeChangeEvent(PanelMode mode, float width, float height) const
-    {
-        if (modeChangeEvent_) {
-            auto modeChangEvent = std::make_shared<SlidingPanelSizeChangeEvent>(mode, width, height);
-            modeChangeEvent_(modeChangEvent.get());
-        }
-        if (changeEvent_) {
-            auto changEvent = std::make_shared<SlidingPanelSizeChangeEvent>(mode, width, height);
-            changeEvent_(changEvent.get());
-        }
-        if (!Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
-            return;
-        }
-        Recorder::EventParamsBuilder builder;
-        auto host = GetFrameNode();
-        if (host) {
-            auto id = host->GetInspectorIdValue("");
-            builder.SetId(id).SetType(host->GetHostTag()).SetDescription(host->GetAutoEventParamValue(""));
-        }
-        std::string modeDesc;
-        if (mode == PanelMode::MINI) {
-            modeDesc = "Mini";
-        } else if (mode == PanelMode::HALF) {
-            modeDesc = "Half";
-        } else if (mode == PanelMode::FULL) {
-            modeDesc = "Full";
-        } else if (mode == PanelMode::AUTO) {
-            modeDesc = "Auto";
-        } else if (mode == PanelMode::CUSTOM) {
-            modeDesc = "Custom";
-        } else {
-            modeDesc = "";
-        }
-        builder.SetText(modeDesc);
-        Recorder::EventRecorder::Get().OnChange(std::move(builder));
+  void FireSizeChangeEvent(PanelMode mode, float width, float height) const {
+    if (modeChangeEvent_) {
+      auto modeChangEvent =
+          std::make_shared<SlidingPanelSizeChangeEvent>(mode, width, height);
+      modeChangeEvent_(modeChangEvent.get());
     }
+    if (changeEvent_) {
+      auto changEvent =
+          std::make_shared<SlidingPanelSizeChangeEvent>(mode, width, height);
+      changeEvent_(changEvent.get());
+    }
+    if (!Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
+      return;
+    }
+    Recorder::EventParamsBuilder builder;
+    auto host = GetFrameNode();
+    if (host) {
+      auto id = host->GetInspectorIdValue("");
+      builder.SetId(id)
+          .SetType(host->GetHostTag())
+          .SetDescription(host->GetAutoEventParamValue(""));
+    }
+    std::string modeDesc;
+    if (mode == PanelMode::MINI) {
+      modeDesc = "Mini";
+    } else if (mode == PanelMode::HALF) {
+      modeDesc = "Half";
+    } else if (mode == PanelMode::FULL) {
+      modeDesc = "Full";
+    } else if (mode == PanelMode::AUTO) {
+      modeDesc = "Auto";
+    } else if (mode == PanelMode::CUSTOM) {
+      modeDesc = "Custom";
+    } else {
+      modeDesc = "";
+    }
+    builder.SetText(modeDesc);
+    Recorder::EventRecorder::Get().OnChange(std::move(builder));
+  }
 
-    void FireHeightChangeEvent(float currentOffset) const
-    {
-        if (heightChangeEvent_) {
-            heightChangeEvent_(currentOffset);
-        }
+  void FireHeightChangeEvent(float currentOffset) const {
+    if (heightChangeEvent_) {
+      heightChangeEvent_(currentOffset);
     }
+  }
 
-    void SetModeChangeEvent(ChangeEvent&& modeChangeEvent)
-    {
-        modeChangeEvent_ = std::move(modeChangeEvent);
-    }
+  void SetModeChangeEvent(ChangeEvent &&modeChangeEvent) {
+    modeChangeEvent_ = std::move(modeChangeEvent);
+  }
 
 private:
-    ChangeEvent changeEvent_;
-    HeightChangeEvent heightChangeEvent_;
-    ChangeEvent modeChangeEvent_;
+  ChangeEvent changeEvent_;
+  HeightChangeEvent heightChangeEvent_;
+  ChangeEvent modeChangeEvent_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SlidingPanelEventHub);
+  ACE_DISALLOW_COPY_AND_MOVE(SlidingPanelEventHub);
 };
 
 } // namespace OHOS::Ace::NG

@@ -20,16 +20,18 @@
 
 namespace OHOS::Ace::NG {
 class SecurityComponentAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(SecurityComponentAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(SecurityComponentAccessibilityProperty,
+                   AccessibilityProperty);
+
 public:
-    SecurityComponentAccessibilityProperty() = default;
+  SecurityComponentAccessibilityProperty() = default;
 
-    ~SecurityComponentAccessibilityProperty() override = default;
+  ~SecurityComponentAccessibilityProperty() override = default;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(SecurityComponentAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(SecurityComponentAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

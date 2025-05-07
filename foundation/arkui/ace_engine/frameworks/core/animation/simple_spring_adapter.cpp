@@ -17,66 +17,63 @@
 
 namespace OHOS::Ace {
 
-void SimpleSpringAdapter::AddNode(RefPtr<SpringNode> node)
-{
+void SimpleSpringAdapter::AddNode(RefPtr<SpringNode> node) {
+  if (!node) {
+    LOGE("AddNode failed. node is null.");
+    return;
+  }
+  nodes_[node->GetIndex()] = node;
+  NotifyNodeAdd(node);
+}
+
+RefPtr<SpringNode>
+SimpleSpringAdapter::GetNext(const RefPtr<SpringNode> &node) {
+  if (!node) {
+    LOGE("Get next failed. node is null.");
+    return nullptr;
+  }
+  return GetNode(node->GetIndex() + 1);
+}
+
+RefPtr<SpringNode> SimpleSpringAdapter::GetNode(int32_t index) const {
+  auto iter = nodes_.find(index);
+  if (iter == nodes_.end()) {
+    return nullptr;
+  }
+  return iter->second;
+}
+
+std::string SimpleSpringAdapter::DumpNodes() {
+  int32_t nodeSize = static_cast<int32_t>(nodes_.size());
+  int32_t zeroCount = 0;
+  std::string dumpInfo;
+  for (int32_t index = 0; index < nodeSize; index++) {
+    auto node = AceType::DynamicCast<SimpleSpringNode>(nodes_.at(index));
     if (!node) {
-        LOGE("AddNode failed. node is null.");
-        return;
+      continue;
     }
-    nodes_[node->GetIndex()] = node;
-    NotifyNodeAdd(node);
+    dumpInfo += std::to_string(node->GetIndex()) + ":" +
+                std::to_string(node->GetValue()) + ", " +
+                std::to_string(node->GetTransferParams()->Stiffness()) + "; ";
+    if (NearZero(node->GetValue())) {
+      zeroCount++;
+    }
+  }
+  if (zeroCount == nodeSize) {
+    return std::string(" All Zeros");
+  } else {
+    return dumpInfo;
+  }
 }
 
-RefPtr<SpringNode> SimpleSpringAdapter::GetNext(const RefPtr<SpringNode>& node)
-{
-    if (!node) {
-        LOGE("Get next failed. node is null.");
-        return nullptr;
+void SimpleSpringAdapter::FlushAnimation() {
+  // flush from control to edge.
+  for (int32_t index = 0; index < GetSize(); index++) {
+    auto node = GetNode(index);
+    if (node) {
+      node->OnAnimation();
     }
-    return GetNode(node->GetIndex() + 1);
-}
-
-RefPtr<SpringNode> SimpleSpringAdapter::GetNode(int32_t index) const
-{
-    auto iter = nodes_.find(index);
-    if (iter == nodes_.end()) {
-        return nullptr;
-    }
-    return iter->second;
-}
-
-std::string SimpleSpringAdapter::DumpNodes()
-{
-    int32_t nodeSize = static_cast<int32_t>(nodes_.size());
-    int32_t zeroCount = 0;
-    std::string dumpInfo;
-    for (int32_t index = 0; index < nodeSize; index++) {
-        auto node = AceType::DynamicCast<SimpleSpringNode>(nodes_.at(index));
-        if (!node) {
-            continue;
-        }
-        dumpInfo += std::to_string(node->GetIndex()) + ":" + std::to_string(node->GetValue()) + ", " +
-                    std::to_string(node->GetTransferParams()->Stiffness()) + "; ";
-        if (NearZero(node->GetValue())) {
-            zeroCount++;
-        }
-    }
-    if (zeroCount == nodeSize) {
-        return std::string(" All Zeros");
-    } else {
-        return dumpInfo;
-    }
-}
-
-void SimpleSpringAdapter::FlushAnimation()
-{
-    // flush from control to edge.
-    for (int32_t index = 0; index < GetSize(); index++) {
-        auto node = GetNode(index);
-        if (node) {
-            node->OnAnimation();
-        }
-    }
+  }
 }
 
 } // namespace OHOS::Ace

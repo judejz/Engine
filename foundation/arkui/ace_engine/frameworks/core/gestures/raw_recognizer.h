@@ -43,62 +43,63 @@ constexpr uint32_t TOUCH_CANCEL = 3;
 } // namespace EventType
 
 // Notice:
-// The RawRecognizer does not participate in the gesture decision and is not affected by the gesture disambiguation.
-// If there are other gesture recognizers that have accepted the gesture, the RawRecognizer can also accept the
-// original event.
+// The RawRecognizer does not participate in the gesture decision and is not
+// affected by the gesture disambiguation. If there are other gesture
+// recognizers that have accepted the gesture, the RawRecognizer can also accept
+// the original event.
 class RawRecognizer : public TouchEventTarget {
-    DECLARE_ACE_TYPE(RawRecognizer, TouchEventTarget);
+  DECLARE_ACE_TYPE(RawRecognizer, TouchEventTarget);
 
 public:
-    void HandleRawEvent(const TouchEvent& point, uint32_t stage);
-    bool DispatchEvent(const TouchEvent& point) override;
-    bool HandleEvent(const TouchEvent& point) override;
+  void HandleRawEvent(const TouchEvent &point, uint32_t stage);
+  bool DispatchEvent(const TouchEvent &point) override;
+  bool HandleEvent(const TouchEvent &point) override;
 
-    void SetOnEventCallback(const OnTouchEventCallback& eventCallback, uint32_t stage, uint32_t eventType)
-    {
-        onEventCallbacks_[stage][eventType] = eventCallback;
-    }
+  void SetOnEventCallback(const OnTouchEventCallback &eventCallback,
+                          uint32_t stage, uint32_t eventType) {
+    onEventCallbacks_[stage][eventType] = eventCallback;
+  }
 
-    void SetCatchEventCallback(const CatchTouchEventCallback& eventCallback, uint32_t stage, uint32_t eventType)
-    {
-        catcheventCallbacks_[stage][eventType] = eventCallback;
-    }
+  void SetCatchEventCallback(const CatchTouchEventCallback &eventCallback,
+                             uint32_t stage, uint32_t eventType) {
+    catcheventCallbacks_[stage][eventType] = eventCallback;
+  }
 
-    void SetOnTouchDown(const OnTouchEventCallback& onTouchDown)
-    {
-        onEventCallbacks_[EventStage::BUBBLE][EventType::TOUCH_DOWN] = onTouchDown;
-    }
+  void SetOnTouchDown(const OnTouchEventCallback &onTouchDown) {
+    onEventCallbacks_[EventStage::BUBBLE][EventType::TOUCH_DOWN] = onTouchDown;
+  }
 
-    void SetOnTouchMove(const OnTouchEventCallback& onTouchMove)
-    {
-        onEventCallbacks_[EventStage::BUBBLE][EventType::TOUCH_MOVE] = onTouchMove;
-    }
+  void SetOnTouchMove(const OnTouchEventCallback &onTouchMove) {
+    onEventCallbacks_[EventStage::BUBBLE][EventType::TOUCH_MOVE] = onTouchMove;
+  }
 
-    void SetOnTouchUp(const OnTouchEventCallback& onTouchUp)
-    {
-        onEventCallbacks_[EventStage::BUBBLE][EventType::TOUCH_UP] = onTouchUp;
-    }
+  void SetOnTouchUp(const OnTouchEventCallback &onTouchUp) {
+    onEventCallbacks_[EventStage::BUBBLE][EventType::TOUCH_UP] = onTouchUp;
+  }
 
-    void SetOnTouchCancel(const OnTouchEventCallback& onTouchCancel)
-    {
-        onEventCallbacks_[EventStage::BUBBLE][EventType::TOUCH_CANCEL] = onTouchCancel;
-    }
+  void SetOnTouchCancel(const OnTouchEventCallback &onTouchCancel) {
+    onEventCallbacks_[EventStage::BUBBLE][EventType::TOUCH_CANCEL] =
+        onTouchCancel;
+  }
 
-    // Coordinate offset is used to calculate the local location of the touch point in the render node.
-    void SetCoordinateOffset(const Offset& coordinateOffset)
-    {
-        coordinateOffset_ = coordinateOffset;
-    }
+  // Coordinate offset is used to calculate the local location of the touch
+  // point in the render node.
+  void SetCoordinateOffset(const Offset &coordinateOffset) {
+    coordinateOffset_ = coordinateOffset;
+  }
 
-    bool isFirstTrack_ = true;
+  bool isFirstTrack_ = true;
+
 private:
-    TouchEventInfo CreateTouchEventInfo(
-        const std::string& type, const TouchEvent& point, bool ignoreCurrent = false) const;
+  TouchEventInfo CreateTouchEventInfo(const std::string &type,
+                                      const TouchEvent &point,
+                                      bool ignoreCurrent = false) const;
 
-    OnTouchEventCallback onEventCallbacks_[EventStage::SIZE][EventType::SIZE];
-    CatchTouchEventCallback catcheventCallbacks_[EventStage::SIZE][EventType::SIZE];
-    TouchEvent lastPoint_;
-    Offset coordinateOffset_;
+  OnTouchEventCallback onEventCallbacks_[EventStage::SIZE][EventType::SIZE];
+  CatchTouchEventCallback catcheventCallbacks_[EventStage::SIZE]
+                                              [EventType::SIZE];
+  TouchEvent lastPoint_;
+  Offset coordinateOffset_;
 };
 
 } // namespace OHOS::Ace

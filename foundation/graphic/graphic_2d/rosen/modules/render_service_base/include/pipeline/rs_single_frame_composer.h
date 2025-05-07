@@ -16,43 +16,51 @@
 #ifndef RS_SINGLE_FRAME_COMPOSER_H
 #define RS_SINGLE_FRAME_COMPOSER_H
 
+#include "common/rs_macros.h"
+#include "modifier/rs_modifier_type.h"
+#include "modifier/rs_render_modifier.h"
 #include <list>
 #include <map>
 #include <mutex>
 #include <thread>
-#include "common/rs_macros.h"
-#include "modifier/rs_modifier_type.h"
-#include "modifier/rs_render_modifier.h"
 
 namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSSingleFrameComposer {
 public:
-    RSSingleFrameComposer() = default;
-    ~RSSingleFrameComposer() = default;
+  RSSingleFrameComposer() = default;
+  ~RSSingleFrameComposer() = default;
 
-    bool SingleFrameModifierAddToList(RSModifierType type, std::list<std::shared_ptr<RSRenderModifier>>& modifierList);
-    bool SingleFrameIsNeedSkip(bool needSkip, const std::shared_ptr<RSRenderModifier>& modifier);
-    void SingleFrameAddModifier(const std::shared_ptr<RSRenderModifier>& modifier);
-    static void SetSingleFrameFlag(const std::thread::id ipcThreadId);
-    static bool IsShouldSingleFrameComposer();
-    static void AddOrRemoveAppPidToMap(bool isNodeSingleFrameComposer, pid_t pid);
-    static bool IsShouldProcessByIpcThread(pid_t pid);
+  bool SingleFrameModifierAddToList(
+      RSModifierType type,
+      std::list<std::shared_ptr<RSRenderModifier>> &modifierList);
+  bool SingleFrameIsNeedSkip(bool needSkip,
+                             const std::shared_ptr<RSRenderModifier> &modifier);
+  void
+  SingleFrameAddModifier(const std::shared_ptr<RSRenderModifier> &modifier);
+  static void SetSingleFrameFlag(const std::thread::id ipcThreadId);
+  static bool IsShouldSingleFrameComposer();
+  static void AddOrRemoveAppPidToMap(bool isNodeSingleFrameComposer, pid_t pid);
+  static bool IsShouldProcessByIpcThread(pid_t pid);
 
 private:
-    bool FindSingleFrameModifier(const std::list<std::shared_ptr<RSRenderModifier>>& modifierList);
-    void EraseSingleFrameModifier(std::list<std::shared_ptr<RSRenderModifier>>& modifierList);
-    void SingleFrameModifierAdd(std::list<std::shared_ptr<RSRenderModifier>>& singleFrameModifierList,
-        std::list<std::shared_ptr<RSRenderModifier>>& modifierList);
+  bool FindSingleFrameModifier(
+      const std::list<std::shared_ptr<RSRenderModifier>> &modifierList);
+  void EraseSingleFrameModifier(
+      std::list<std::shared_ptr<RSRenderModifier>> &modifierList);
+  void SingleFrameModifierAdd(
+      std::list<std::shared_ptr<RSRenderModifier>> &singleFrameModifierList,
+      std::list<std::shared_ptr<RSRenderModifier>> &modifierList);
 
-    std::map<RSModifierType, std::list<std::shared_ptr<RSRenderModifier>>> singleFrameDrawCmdModifiers_;
-    mutable std::mutex singleFrameDrawMutex_;
-    static std::map<std::thread::id, uint64_t> ipcThreadIdMap_;
-    static std::mutex ipcThreadIdMapMutex_;
-    static std::map<pid_t, uint64_t> appPidMap_;
-    static std::mutex appPidMapMutex_;
+  std::map<RSModifierType, std::list<std::shared_ptr<RSRenderModifier>>>
+      singleFrameDrawCmdModifiers_;
+  mutable std::mutex singleFrameDrawMutex_;
+  static std::map<std::thread::id, uint64_t> ipcThreadIdMap_;
+  static std::mutex ipcThreadIdMapMutex_;
+  static std::map<pid_t, uint64_t> appPidMap_;
+  static std::mutex appPidMapMutex_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

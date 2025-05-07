@@ -21,26 +21,31 @@
 namespace OHOS::Ace {
 
 class RosenRenderRating final : public RenderRating {
-    DECLARE_ACE_TYPE(RosenRenderRating, RenderRating);
+  DECLARE_ACE_TYPE(RosenRenderRating, RenderRating);
 
 public:
-    RosenRenderRating() = default;
-    ~RosenRenderRating() override = default;
+  RosenRenderRating() = default;
+  ~RosenRenderRating() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void PaintFocus(const Offset& offset, double rrectRadius, const Size& boardSize, RenderContext& context) override;
-    void PaintFocusForTABLET(const Offset& offset, double rrectRadius, const Size& boardSize, RenderContext& context);
-    void PaintPress(const Offset& offset, double rrectRadius, const Size& boardSize, RenderContext& context);
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void PaintFocus(const Offset &offset, double rrectRadius,
+                  const Size &boardSize, RenderContext &context) override;
+  void PaintFocusForTABLET(const Offset &offset, double rrectRadius,
+                           const Size &boardSize, RenderContext &context);
+  void PaintPress(const Offset &offset, double rrectRadius,
+                  const Size &boardSize, RenderContext &context);
 #ifndef USE_ROSEN_DRAWING
-    void PaintRatingBar(RenderContext& context, SkCanvas* canvas);
-    void PaintImageArea(RenderContext& context, const RefPtr<RenderImage>& renderImage, SkCanvas* canvas,
-        const ImageAreaProperties& properties);
-    void PaintHoverRect(SkCanvas* canvas);
+  void PaintRatingBar(RenderContext &context, SkCanvas *canvas);
+  void PaintImageArea(RenderContext &context,
+                      const RefPtr<RenderImage> &renderImage, SkCanvas *canvas,
+                      const ImageAreaProperties &properties);
+  void PaintHoverRect(SkCanvas *canvas);
 #else
-    void PaintRatingBar(RenderContext& context, RSCanvas* canvas);
-    void PaintImageArea(RenderContext& context, const RefPtr<RenderImage>& renderImage, RSCanvas* canvas,
-        const ImageAreaProperties& properties);
-    void PaintHoverRect(RSCanvas* canvas);
+  void PaintRatingBar(RenderContext &context, RSCanvas *canvas);
+  void PaintImageArea(RenderContext &context,
+                      const RefPtr<RenderImage> &renderImage, RSCanvas *canvas,
+                      const ImageAreaProperties &properties);
+  void PaintHoverRect(RSCanvas *canvas);
 #endif
 };
 

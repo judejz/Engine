@@ -22,40 +22,37 @@
 
 namespace OHOS::Ace::NG {
 
-using ChangeEvent = std::function<void(const std::string&)>;
+using ChangeEvent = std::function<void(const std::string &)>;
 
 class RatingEventHub : public EventHub {
-    DECLARE_ACE_TYPE(RatingEventHub, EventHub)
+  DECLARE_ACE_TYPE(RatingEventHub, EventHub)
 
 public:
-    RatingEventHub() = default;
-    ~RatingEventHub() override = default;
+  RatingEventHub() = default;
+  ~RatingEventHub() override = default;
 
-    void SetOnChange(ChangeEvent&& changeEvent)
-    {
-        changeEvent_ = std::move(changeEvent);
-    }
+  void SetOnChange(ChangeEvent &&changeEvent) {
+    changeEvent_ = std::move(changeEvent);
+  }
 
-    void FireChangeEvent(const std::string& index) const
-    {
-        if (indexChangeEvent_) {
-            indexChangeEvent_(index);
-        }
-        if (changeEvent_) {
-            changeEvent_(index);
-        }
+  void FireChangeEvent(const std::string &index) const {
+    if (indexChangeEvent_) {
+      indexChangeEvent_(index);
     }
+    if (changeEvent_) {
+      changeEvent_(index);
+    }
+  }
 
-    void SetOnChangeEvent(ChangeEvent&& changeEventEvent)
-    {
-        indexChangeEvent_ = std::move(changeEventEvent);
-    }
+  void SetOnChangeEvent(ChangeEvent &&changeEventEvent) {
+    indexChangeEvent_ = std::move(changeEventEvent);
+  }
 
 private:
-    ChangeEvent changeEvent_;
-    ChangeEvent indexChangeEvent_;
+  ChangeEvent changeEvent_;
+  ChangeEvent indexChangeEvent_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(RatingEventHub);
+  ACE_DISALLOW_COPY_AND_MOVE(RatingEventHub);
 };
 
 } // namespace OHOS::Ace::NG

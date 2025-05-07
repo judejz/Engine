@@ -29,33 +29,50 @@ namespace OHOS::Ace::NG {
 
 class ACE_EXPORT MenuView {
 public:
-    static void BindImageNodeToMenu(const RefPtr<FrameNode>& targetNode, const RefPtr<FrameNode>& wrapperNode,
-        const RefPtr<FrameNode>& previewNode, const MenuParam& menuParam, const RefPtr<UINode>& previewCustomNode);
-   
-    // create menu with menuItems
-    static RefPtr<FrameNode> Create(std::vector<OptionParam>&& params, int32_t targetId,
-        const std::string& targetTag = "", MenuType type = MenuType::MENU, const MenuParam& menuParam = MenuParam());
+  static void BindImageNodeToMenu(const RefPtr<FrameNode> &targetNode,
+                                  const RefPtr<FrameNode> &wrapperNode,
+                                  const RefPtr<FrameNode> &previewNode,
+                                  const MenuParam &menuParam,
+                                  const RefPtr<UINode> &previewCustomNode);
 
-    // create menu with custom node from a builder
-    static RefPtr<FrameNode> Create(const RefPtr<UINode>& customNode, int32_t targetId,
-        const std::string& targetTag = "", const MenuParam& menuParam = MenuParam(), bool withWrapper = true,
-        const RefPtr<UINode>& previewCustomNode = nullptr);
+  // create menu with menuItems
+  static RefPtr<FrameNode> Create(std::vector<OptionParam> &&params,
+                                  int32_t targetId,
+                                  const std::string &targetTag = "",
+                                  MenuType type = MenuType::MENU,
+                                  const MenuParam &menuParam = MenuParam());
 
-    // create select's popup menu
-    static RefPtr<FrameNode> Create(
-        const std::vector<SelectParam>& params, int32_t targetId, const std::string& targetTag);
+  // create menu with custom node from a builder
+  static RefPtr<FrameNode>
+  Create(const RefPtr<UINode> &customNode, int32_t targetId,
+         const std::string &targetTag = "",
+         const MenuParam &menuParam = MenuParam(), bool withWrapper = true,
+         const RefPtr<UINode> &previewCustomNode = nullptr);
+
+  // create select's popup menu
+  static RefPtr<FrameNode> Create(const std::vector<SelectParam> &params,
+                                  int32_t targetId,
+                                  const std::string &targetTag);
 
 private:
-    static void UpdateMenuPaintProperty(
-        const RefPtr<FrameNode>& menuNode, const MenuParam& menuParam, const MenuType& isContextMenu);
-    static void UpdateMenuBackgroundEffect(const RefPtr<FrameNode>& menuNode);
-    static void UpdateMenuBorderEffect(const RefPtr<FrameNode>& menuNode);
-    static void UpdateMenuBackgroundStyle(const RefPtr<FrameNode>& menuNode, const MenuParam& menuParam);
-    static void NeedAgingUpdateNode(const RefPtr<FrameNode>& optionNode);
-    static void ContextMenuChildMountProc(const RefPtr<FrameNode>& targetNode, const RefPtr<FrameNode>& wrapperNode,
-        const RefPtr<FrameNode>& previewNode, const RefPtr<FrameNode>& menuNode, const MenuParam& menuParam);
-    static void CustomPreviewParentNodeCreate(const RefPtr<FrameNode>& stackNode, const RefPtr<FrameNode>& posNode,
-        const RefPtr<FrameNode>& wrapperNode, const RefPtr<FrameNode>& previewNode);
+  static void UpdateMenuPaintProperty(const RefPtr<FrameNode> &menuNode,
+                                      const MenuParam &menuParam,
+                                      const MenuType &isContextMenu);
+  static void UpdateMenuBackgroundEffect(const RefPtr<FrameNode> &menuNode);
+  static void UpdateMenuBorderEffect(const RefPtr<FrameNode> &menuNode);
+  static void UpdateMenuBackgroundStyle(const RefPtr<FrameNode> &menuNode,
+                                        const MenuParam &menuParam);
+  static void NeedAgingUpdateNode(const RefPtr<FrameNode> &optionNode);
+  static void ContextMenuChildMountProc(const RefPtr<FrameNode> &targetNode,
+                                        const RefPtr<FrameNode> &wrapperNode,
+                                        const RefPtr<FrameNode> &previewNode,
+                                        const RefPtr<FrameNode> &menuNode,
+                                        const MenuParam &menuParam);
+  static void
+  CustomPreviewParentNodeCreate(const RefPtr<FrameNode> &stackNode,
+                                const RefPtr<FrameNode> &posNode,
+                                const RefPtr<FrameNode> &wrapperNode,
+                                const RefPtr<FrameNode> &previewNode);
 };
 } // namespace OHOS::Ace::NG
 

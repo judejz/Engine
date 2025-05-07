@@ -20,13 +20,12 @@
 
 namespace OHOS::Ace {
 
-AlignComponent::AlignComponent(const std::list<RefPtr<Component>>& children, const Alignment& alignment)
-    : ComponentGroup(children), alignment_(alignment)
-{}
+AlignComponent::AlignComponent(const std::list<RefPtr<Component>> &children,
+                               const Alignment &alignment)
+    : ComponentGroup(children), alignment_(alignment) {}
 
-RefPtr<RenderNode> AlignComponent::CreateRenderNode()
-{
-    return RenderAlign::Create();
+RefPtr<RenderNode> AlignComponent::CreateRenderNode() {
+  return RenderAlign::Create();
 }
 
 } // namespace OHOS::Ace

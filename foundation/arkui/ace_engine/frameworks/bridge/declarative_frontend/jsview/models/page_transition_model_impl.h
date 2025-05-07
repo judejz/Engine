@@ -20,26 +20,27 @@
 
 namespace OHOS::Ace {
 class PageTransition;
-} // OHOS::Ace
+} // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
 class PageTransitionModelImpl : public PageTransitionModel {
 public:
-    PageTransitionModelImpl() = default;
-    ~PageTransitionModelImpl() override = default;
+  PageTransitionModelImpl() = default;
+  ~PageTransitionModelImpl() override = default;
 
-    void SetSlideEffect(SlideEffect effect) override;
-    void SetTranslateEffect(const NG::TranslateOptions& option) override;
-    void SetScaleEffect(const NG::ScaleOptions& option) override;
-    void SetOpacityEffect(float opacity) override;
-    void SetOnEnter(PageTransitionEventFunc&& handler) override;
-    void SetOnExit(PageTransitionEventFunc&& handler) override;
-    void CreateTransition(PageTransitionType type, const PageTransitionOption& option) override;
-    void Create() override;
-    void Pop() override;
+  void SetSlideEffect(SlideEffect effect) override;
+  void SetTranslateEffect(const NG::TranslateOptions &option) override;
+  void SetScaleEffect(const NG::ScaleOptions &option) override;
+  void SetOpacityEffect(float opacity) override;
+  void SetOnEnter(PageTransitionEventFunc &&handler) override;
+  void SetOnExit(PageTransitionEventFunc &&handler) override;
+  void CreateTransition(PageTransitionType type,
+                        const PageTransitionOption &option) override;
+  void Create() override;
+  void Pop() override;
 
 private:
-    static RefPtr<PageTransition> GetPageTransition();
+  static RefPtr<PageTransition> GetPageTransition();
 };
 } // namespace OHOS::Ace::Framework
 

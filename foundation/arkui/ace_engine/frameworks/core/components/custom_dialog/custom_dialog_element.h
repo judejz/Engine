@@ -23,25 +23,25 @@
 namespace OHOS::Ace {
 
 class CustomDialogElement : public ComposedElement {
-    DECLARE_ACE_TYPE(CustomDialogElement, ComposedElement);
+  DECLARE_ACE_TYPE(CustomDialogElement, ComposedElement);
 
 public:
-    explicit CustomDialogElement(const ComposeId& id) : ComposedElement(id) {}
-    ~CustomDialogElement() override = default;
+  explicit CustomDialogElement(const ComposeId &id) : ComposedElement(id) {}
+  ~CustomDialogElement() override = default;
 
-    void PerformBuild() override;
+  void PerformBuild() override;
 
 private:
-    void ShowDialog();
-    void CloseDialog();
+  void ShowDialog();
+  void CloseDialog();
 
-    RefPtr<CustomDialogComponent> dialog_;
-    int32_t dialogId_ = -1;
-    WeakPtr<Animator> animator_;
-    std::function<void()> onShow_;
-    std::function<void()> onClose_;
-    // used for inspector node in PC preview
-    bool isPopDialog_ = false;
+  RefPtr<CustomDialogComponent> dialog_;
+  int32_t dialogId_ = -1;
+  WeakPtr<Animator> animator_;
+  std::function<void()> onShow_;
+  std::function<void()> onClose_;
+  // used for inspector node in PC preview
+  bool isPopDialog_ = false;
 };
 
 } // namespace OHOS::Ace

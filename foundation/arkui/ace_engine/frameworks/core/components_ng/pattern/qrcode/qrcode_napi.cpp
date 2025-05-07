@@ -28,8 +28,8 @@ extern const char _binary_arkui_qrcode_abc_start[];
 extern const char _binary_arkui_qrcode_js_end[];
 extern const char _binary_arkui_qrcode_abc_end[];
 #else
-extern const char* _binary_arkui_qrcode_js_end;
-extern const char* _binary_arkui_qrcode_abc_end;
+extern const char *_binary_arkui_qrcode_js_end;
+extern const char *_binary_arkui_qrcode_abc_end;
 #endif
 
 namespace OHOS::Ace {
@@ -40,105 +40,101 @@ static constexpr const int32_t ARG_NUM_1 = 1;
 
 std::unique_ptr<QRCodeModel> QRCodeModel::instance_ = nullptr;
 
-template<typename T>
-RefPtr<T> GetTheme()
-{
-    auto pipelineContext = PipelineBase::GetCurrentContext();
-    CHECK_NULL_RETURN(pipelineContext, nullptr);
-    auto themeManager = pipelineContext->GetThemeManager();
-    CHECK_NULL_RETURN(themeManager, nullptr);
-    return themeManager->GetTheme<T>();
+template <typename T> RefPtr<T> GetTheme() {
+  auto pipelineContext = PipelineBase::GetCurrentContext();
+  CHECK_NULL_RETURN(pipelineContext, nullptr);
+  auto themeManager = pipelineContext->GetThemeManager();
+  CHECK_NULL_RETURN(themeManager, nullptr);
+  return themeManager->GetTheme<T>();
 }
 
-QRCodeModel* QRCodeModel::GetInstance()
-{
-    if (!instance_) {
-        instance_.reset(new NG::QRCodeModelNG());
-    }
-    return instance_.get();
+QRCodeModel *QRCodeModel::GetInstance() {
+  if (!instance_) {
+    instance_.reset(new NG::QRCodeModelNG());
+  }
+  return instance_.get();
 }
 
-napi_value JsCreate(napi_env env, napi_callback_info info)
-{
-    size_t argc = MAX_ARG_NUM;
-    napi_value argv[MAX_ARG_NUM] = { nullptr };
-    NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr));
-    NAPI_ASSERT(env, argc >= ARG_NUM_1, "Wrong number of arguments");
+napi_value JsCreate(napi_env env, napi_callback_info info) {
+  size_t argc = MAX_ARG_NUM;
+  napi_value argv[MAX_ARG_NUM] = {nullptr};
+  NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr));
+  NAPI_ASSERT(env, argc >= ARG_NUM_1, "Wrong number of arguments");
 
-    std::string result = CommonNapiUtils::GetStringFromValueUtf8(env, argv[0]);
+  std::string result = CommonNapiUtils::GetStringFromValueUtf8(env, argv[0]);
 
-    QRCodeModel::GetInstance()->Create(result);
-    return CommonNapiUtils::CreateNull(env);
+  QRCodeModel::GetInstance()->Create(result);
+  return CommonNapiUtils::CreateNull(env);
 }
 
-napi_value JsColor(napi_env env, napi_callback_info info)
-{
-    size_t argc = MAX_ARG_NUM;
-    napi_value thisVal = nullptr;
-    napi_value argv[MAX_ARG_NUM] = { nullptr };
-    NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, &thisVal, nullptr));
-    NAPI_ASSERT(env, argc >= ARG_NUM_1, "QRCodeModelNapi color wrong number of arguments");
+napi_value JsColor(napi_env env, napi_callback_info info) {
+  size_t argc = MAX_ARG_NUM;
+  napi_value thisVal = nullptr;
+  napi_value argv[MAX_ARG_NUM] = {nullptr};
+  NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, &thisVal, nullptr));
+  NAPI_ASSERT(env, argc >= ARG_NUM_1,
+              "QRCodeModelNapi color wrong number of arguments");
 
-    Color qrcodeColor;
-    if (!CommonNapiUtils::ParseColor(env, argv[0], qrcodeColor)) {
-        RefPtr<QrcodeTheme> qrcodeTheme = GetTheme<QrcodeTheme>();
-        CHECK_NULL_RETURN(qrcodeTheme, CommonNapiUtils::CreateNull(env));
-        qrcodeColor = qrcodeTheme->GetQrcodeColor();
-    }
-    QRCodeModel::GetInstance()->SetQRCodeColor(qrcodeColor);
-    return CommonNapiUtils::CreateNull(env);
+  Color qrcodeColor;
+  if (!CommonNapiUtils::ParseColor(env, argv[0], qrcodeColor)) {
+    RefPtr<QrcodeTheme> qrcodeTheme = GetTheme<QrcodeTheme>();
+    CHECK_NULL_RETURN(qrcodeTheme, CommonNapiUtils::CreateNull(env));
+    qrcodeColor = qrcodeTheme->GetQrcodeColor();
+  }
+  QRCodeModel::GetInstance()->SetQRCodeColor(qrcodeColor);
+  return CommonNapiUtils::CreateNull(env);
 }
 
-napi_value JsBackgroundColor(napi_env env, napi_callback_info info)
-{
-    size_t argc = MAX_ARG_NUM;
-    napi_value thisVal = nullptr;
-    napi_value argv[MAX_ARG_NUM] = { nullptr };
-    NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, &thisVal, nullptr));
-    NAPI_ASSERT(env, argc >= ARG_NUM_1, "QRCodeModelNapi backgroundColor wrong number of arguments");
+napi_value JsBackgroundColor(napi_env env, napi_callback_info info) {
+  size_t argc = MAX_ARG_NUM;
+  napi_value thisVal = nullptr;
+  napi_value argv[MAX_ARG_NUM] = {nullptr};
+  NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, &thisVal, nullptr));
+  NAPI_ASSERT(env, argc >= ARG_NUM_1,
+              "QRCodeModelNapi backgroundColor wrong number of arguments");
 
-    Color backgroundColor;
-    if (!CommonNapiUtils::ParseColor(env, argv[0], backgroundColor)) {
-        RefPtr<QrcodeTheme> qrcodeTheme = GetTheme<QrcodeTheme>();
-        CHECK_NULL_RETURN(qrcodeTheme, CommonNapiUtils::CreateNull(env));
-        backgroundColor = qrcodeTheme->GetBackgroundColor();
-    }
-    QRCodeModel::GetInstance()->SetQRBackgroundColor(backgroundColor);
-    return CommonNapiUtils::CreateNull(env);
+  Color backgroundColor;
+  if (!CommonNapiUtils::ParseColor(env, argv[0], backgroundColor)) {
+    RefPtr<QrcodeTheme> qrcodeTheme = GetTheme<QrcodeTheme>();
+    CHECK_NULL_RETURN(qrcodeTheme, CommonNapiUtils::CreateNull(env));
+    backgroundColor = qrcodeTheme->GetBackgroundColor();
+  }
+  QRCodeModel::GetInstance()->SetQRBackgroundColor(backgroundColor);
+  return CommonNapiUtils::CreateNull(env);
 }
 
-napi_value Init(napi_env env, napi_value exports)
-{
-    static napi_property_descriptor desc[] = {
-        DECLARE_NAPI_FUNCTION("create", JsCreate),
-        DECLARE_NAPI_FUNCTION("color", JsColor),
-        DECLARE_NAPI_FUNCTION("backgroundColor", JsBackgroundColor),
-    };
-    NAPI_CALL(env, napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc));
-    return exports;
+napi_value Init(napi_env env, napi_value exports) {
+  static napi_property_descriptor desc[] = {
+      DECLARE_NAPI_FUNCTION("create", JsCreate),
+      DECLARE_NAPI_FUNCTION("color", JsColor),
+      DECLARE_NAPI_FUNCTION("backgroundColor", JsBackgroundColor),
+  };
+  NAPI_CALL(env, napi_define_properties(env, exports,
+                                        sizeof(desc) / sizeof(desc[0]), desc));
+  return exports;
 }
 } // namespace OHOS::Ace
 
-extern "C" __attribute__((visibility("default"))) void NAPI_arkui_qrcode_GetJSCode(const char** buf, int* bufLen)
-{
-    if (buf != nullptr) {
-        *buf = _binary_arkui_qrcode_js_start;
-    }
+extern "C" __attribute__((visibility("default"))) void
+NAPI_arkui_qrcode_GetJSCode(const char **buf, int *bufLen) {
+  if (buf != nullptr) {
+    *buf = _binary_arkui_qrcode_js_start;
+  }
 
-    if (bufLen != nullptr) {
-        *bufLen = _binary_arkui_qrcode_js_end - _binary_arkui_qrcode_js_start;
-    }
+  if (bufLen != nullptr) {
+    *bufLen = _binary_arkui_qrcode_js_end - _binary_arkui_qrcode_js_start;
+  }
 }
 
 // arkui_qrcode JS register
-extern "C" __attribute__((visibility("default"))) void NAPI_arkui_qrcode_GetABCCode(const char** buf, int* buflen)
-{
-    if (buf != nullptr) {
-        *buf = _binary_arkui_qrcode_abc_start;
-    }
-    if (buflen != nullptr) {
-        *buflen = _binary_arkui_qrcode_abc_end - _binary_arkui_qrcode_abc_start;
-    }
+extern "C" __attribute__((visibility("default"))) void
+NAPI_arkui_qrcode_GetABCCode(const char **buf, int *buflen) {
+  if (buf != nullptr) {
+    *buf = _binary_arkui_qrcode_abc_start;
+  }
+  if (buflen != nullptr) {
+    *buflen = _binary_arkui_qrcode_abc_end - _binary_arkui_qrcode_abc_start;
+  }
 }
 
 static napi_module_with_js modules = {
@@ -147,12 +143,11 @@ static napi_module_with_js modules = {
     .nm_flags = 0,
     .nm_register_func = OHOS::Ace::Init,
     .nm_modname = "arkui.qrcode",
-    .nm_priv = ((void*)0),
+    .nm_priv = ((void *)0),
     .nm_get_abc_code = NAPI_arkui_qrcode_GetABCCode,
     .nm_get_js_code = NAPI_arkui_qrcode_GetJSCode,
 };
 
-extern "C" __attribute__((constructor)) void RegisterModule()
-{
-    napi_module_with_js_register(&modules);
+extern "C" __attribute__((constructor)) void RegisterModule() {
+  napi_module_with_js_register(&modules);
 }

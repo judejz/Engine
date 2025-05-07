@@ -22,11 +22,11 @@ namespace OHOS::Ace::Framework {
 
 class JSCachedImage : public JSImage {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void JSBindMediaCachedImage(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
+  static void JSBindMediaCachedImage(BindingTarget globalObj);
 
 private:
-    static void Create(const JSCallbackInfo& info);
+  static void Create(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

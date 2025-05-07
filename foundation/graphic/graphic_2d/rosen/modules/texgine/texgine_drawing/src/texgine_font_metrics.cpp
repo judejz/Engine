@@ -18,53 +18,51 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-TexgineFontMetrics::TexgineFontMetrics()
-{
-    fFlags_ = &fontMetrics_->fFlags;
-    fTop_ = &fontMetrics_->fTop;
-    fAscent_ = &fontMetrics_->fAscent;
-    fDescent_ = &fontMetrics_->fDescent;
-    fBottom_ = &fontMetrics_->fBottom;
-    fLeading_ = &fontMetrics_->fLeading;
-    fAvgCharWidth_ = &fontMetrics_->fAvgCharWidth;
-    fMaxCharWidth_ = &fontMetrics_->fMaxCharWidth;
-    fXMin_ = &fontMetrics_->fXMin;
-    fXMax_ = &fontMetrics_->fXMax;
-    fXHeight_ = &fontMetrics_->fXHeight;
-    fCapHeight_ = &fontMetrics_->fCapHeight;
-    fUnderlineThickness_ = &fontMetrics_->fUnderlineThickness;
-    fUnderlinePosition_ = &fontMetrics_->fUnderlinePosition;
-    fStrikeoutThickness_ = &fontMetrics_->fStrikeoutThickness;
-    fStrikeoutPosition_ = &fontMetrics_->fStrikeoutPosition;
+TexgineFontMetrics::TexgineFontMetrics() {
+  fFlags_ = &fontMetrics_->fFlags;
+  fTop_ = &fontMetrics_->fTop;
+  fAscent_ = &fontMetrics_->fAscent;
+  fDescent_ = &fontMetrics_->fDescent;
+  fBottom_ = &fontMetrics_->fBottom;
+  fLeading_ = &fontMetrics_->fLeading;
+  fAvgCharWidth_ = &fontMetrics_->fAvgCharWidth;
+  fMaxCharWidth_ = &fontMetrics_->fMaxCharWidth;
+  fXMin_ = &fontMetrics_->fXMin;
+  fXMax_ = &fontMetrics_->fXMax;
+  fXHeight_ = &fontMetrics_->fXHeight;
+  fCapHeight_ = &fontMetrics_->fCapHeight;
+  fUnderlineThickness_ = &fontMetrics_->fUnderlineThickness;
+  fUnderlinePosition_ = &fontMetrics_->fUnderlinePosition;
+  fStrikeoutThickness_ = &fontMetrics_->fStrikeoutThickness;
+  fStrikeoutPosition_ = &fontMetrics_->fStrikeoutPosition;
 }
-std::shared_ptr<RSFontMetrics> TexgineFontMetrics::GetFontMetrics() const
-{
-    return fontMetrics_;
+std::shared_ptr<RSFontMetrics> TexgineFontMetrics::GetFontMetrics() const {
+  return fontMetrics_;
 }
 
-void TexgineFontMetrics::SetFontMetrics(const std::shared_ptr<RSFontMetrics> metrics)
-{
-    if (metrics == nullptr) {
-        return;
-    }
+void TexgineFontMetrics::SetFontMetrics(
+    const std::shared_ptr<RSFontMetrics> metrics) {
+  if (metrics == nullptr) {
+    return;
+  }
 
-    fontMetrics_ = metrics;
-    fFlags_ = &fontMetrics_->fFlags;
-    fTop_ = &fontMetrics_->fTop;
-    fAscent_ = &fontMetrics_->fAscent;
-    fDescent_ = &fontMetrics_->fDescent;
-    fBottom_ = &fontMetrics_->fBottom;
-    fLeading_ = &fontMetrics_->fLeading;
-    fAvgCharWidth_ = &fontMetrics_->fAvgCharWidth;
-    fMaxCharWidth_ = &fontMetrics_->fMaxCharWidth;
-    fXMin_ = &fontMetrics_->fXMin;
-    fXMax_ = &fontMetrics_->fXMax;
-    fXHeight_ = &fontMetrics_->fXHeight;
-    fCapHeight_ = &fontMetrics_->fCapHeight;
-    fUnderlineThickness_ = &fontMetrics_->fUnderlineThickness;
-    fUnderlinePosition_ = &fontMetrics_->fUnderlinePosition;
-    fStrikeoutThickness_ = &fontMetrics_->fStrikeoutThickness;
-    fStrikeoutPosition_ = &fontMetrics_->fStrikeoutPosition;
+  fontMetrics_ = metrics;
+  fFlags_ = &fontMetrics_->fFlags;
+  fTop_ = &fontMetrics_->fTop;
+  fAscent_ = &fontMetrics_->fAscent;
+  fDescent_ = &fontMetrics_->fDescent;
+  fBottom_ = &fontMetrics_->fBottom;
+  fLeading_ = &fontMetrics_->fLeading;
+  fAvgCharWidth_ = &fontMetrics_->fAvgCharWidth;
+  fMaxCharWidth_ = &fontMetrics_->fMaxCharWidth;
+  fXMin_ = &fontMetrics_->fXMin;
+  fXMax_ = &fontMetrics_->fXMax;
+  fXHeight_ = &fontMetrics_->fXHeight;
+  fCapHeight_ = &fontMetrics_->fCapHeight;
+  fUnderlineThickness_ = &fontMetrics_->fUnderlineThickness;
+  fUnderlinePosition_ = &fontMetrics_->fUnderlinePosition;
+  fStrikeoutThickness_ = &fontMetrics_->fStrikeoutThickness;
+  fStrikeoutPosition_ = &fontMetrics_->fStrikeoutPosition;
 }
 } // namespace TextEngine
 } // namespace Rosen

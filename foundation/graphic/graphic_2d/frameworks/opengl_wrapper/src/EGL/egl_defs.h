@@ -21,21 +21,21 @@
 #include "hook.h"
 namespace OHOS {
 struct EglWrapperDispatchTable {
-    enum { GLESV1_INDEX = 0, GLESV2_INDEX = 1 };
-    inline EglWrapperDispatchTable() noexcept : isLoad(false) {}
-    WrapperHookTable    wrapper;
-    EglHookTable        egl;
-    GlHookTable         gl;
-    bool                isLoad;
-    EGLint              major;
-    EGLint              minor;
+  enum { GLESV1_INDEX = 0, GLESV2_INDEX = 1 };
+  inline EglWrapperDispatchTable() noexcept : isLoad(false) {}
+  WrapperHookTable wrapper;
+  EglHookTable egl;
+  GlHookTable gl;
+  bool isLoad;
+  EGLint major;
+  EGLint minor;
 };
 
-extern char const * const gWrapperApiNames[EGL_API_NUM];
-extern char const * const gEglApiNames[EGL_API_NUM];
-extern char const * const gGlApiNames1[GL_API_NUM];
-extern char const * const gGlApiNames2[GL_API_NUM];
-extern char const * const gGlApiNames3[GL_API_NUM];
+extern char const *const gWrapperApiNames[EGL_API_NUM];
+extern char const *const gEglApiNames[EGL_API_NUM];
+extern char const *const gGlApiNames1[GL_API_NUM];
+extern char const *const gGlApiNames2[GL_API_NUM];
+extern char const *const gGlApiNames3[GL_API_NUM];
 extern const std::map<std::string, EglWrapperFuncPointer> gExtensionMap;
 
 extern GlHookTable gGlHookNoContext;

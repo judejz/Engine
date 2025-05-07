@@ -22,13 +22,13 @@ namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT StepperModelImpl : public StepperModel {
 public:
-    void Create(uint32_t index) override;
-    void SetOnFinish(RoutineCallbackEvent&& eventOnFinish) override;
-    void SetOnSkip(RoutineCallbackEvent&& eventOnSkip) override;
-    void SetOnChange(IndexCallbackEvent&& eventOnChange) override;
-    void SetOnNext(IndexCallbackEvent&& eventOnNext) override;
-    void SetOnPrevious(IndexCallbackEvent&& eventOnPrevious) override;
-    void SetOnChangeEvent(IndexChangeEvent&& onChangeEvent) override {};
+  void Create(uint32_t index) override;
+  void SetOnFinish(RoutineCallbackEvent &&eventOnFinish) override;
+  void SetOnSkip(RoutineCallbackEvent &&eventOnSkip) override;
+  void SetOnChange(IndexCallbackEvent &&eventOnChange) override;
+  void SetOnNext(IndexCallbackEvent &&eventOnNext) override;
+  void SetOnPrevious(IndexCallbackEvent &&eventOnPrevious) override;
+  void SetOnChangeEvent(IndexChangeEvent &&onChangeEvent) override{};
 };
 
 } // namespace OHOS::Ace::Framework

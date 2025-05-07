@@ -21,16 +21,16 @@
 namespace OHOS::Ace {
 
 class PickerColumnElement : public ComponentGroupElement, public FocusNode {
-    DECLARE_ACE_TYPE(PickerColumnElement, ComponentGroupElement, FocusNode);
+  DECLARE_ACE_TYPE(PickerColumnElement, ComponentGroupElement, FocusNode);
 
 public:
-    void PerformBuild() override;
+  void PerformBuild() override;
 
 protected:
-    void OnClick() override;
-    void OnFocus() override;
-    void OnBlur() override;
-    bool OnKeyEvent(const KeyEvent& keyEvent) override;
+  void OnClick() override;
+  void OnFocus() override;
+  void OnBlur() override;
+  bool OnKeyEvent(const KeyEvent &keyEvent) override;
 };
 
 } // namespace OHOS::Ace

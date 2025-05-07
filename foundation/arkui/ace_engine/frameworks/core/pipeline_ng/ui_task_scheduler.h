@@ -39,159 +39,133 @@ constexpr TaskThread UNDEFINED_TASK = 1 << 2;
 
 class UITask {
 public:
-    explicit UITask(std::function<void()>&& task) : task_(std::move(task)) {}
+  explicit UITask(std::function<void()> &&task) : task_(std::move(task)) {}
 
-    UITask(std::function<void()>&& task, TaskThread taskThread) : task_(std::move(task)), taskThread_(taskThread) {}
+  UITask(std::function<void()> &&task, TaskThread taskThread)
+      : task_(std::move(task)), taskThread_(taskThread) {}
 
-    ~UITask() = default;
+  ~UITask() = default;
 
-    void SetTaskThreadType(TaskThread taskThread)
-    {
-        taskThread_ = taskThread;
+  void SetTaskThreadType(TaskThread taskThread) { taskThread_ = taskThread; }
+
+  TaskThread GetTaskThreadType() const { return taskThread_; }
+
+  void operator()() const {
+    if (task_) {
+      task_();
     }
-
-    TaskThread GetTaskThreadType() const
-    {
-        return taskThread_;
-    }
-
-    void operator()() const
-    {
-        if (task_) {
-            task_();
-        }
-    }
+  }
 
 private:
-    std::function<void()> task_;
-    TaskThread taskThread_ = MAIN_TASK;
+  std::function<void()> task_;
+  TaskThread taskThread_ = MAIN_TASK;
 };
 
 class ACE_EXPORT UITaskScheduler final {
 public:
-    using PredictTask = std::function<void(int64_t, bool)>;
-    UITaskScheduler();
-    ~UITaskScheduler();
+  using PredictTask = std::function<void(int64_t, bool)>;
+  UITaskScheduler();
+  ~UITaskScheduler();
 
-    // Called on Main Thread.
-    void AddDirtyLayoutNode(const RefPtr<FrameNode>& dirty);
-    void AddLayoutNode(const RefPtr<FrameNode>& layoutNode);
-    void AddDirtyRenderNode(const RefPtr<FrameNode>& dirty);
-    void AddPredictTask(PredictTask&& task);
-    void AddAfterLayoutTask(std::function<void()>&& task, bool isFlushInImplicitAnimationTask = false);
-    void AddAfterRenderTask(std::function<void()>&& task);
-    void AddPersistAfterLayoutTask(std::function<void()>&& task);
-    void AddLatestFrameLayoutFinishTask(std::function<void()>&& task);
+  // Called on Main Thread.
+  void AddDirtyLayoutNode(const RefPtr<FrameNode> &dirty);
+  void AddLayoutNode(const RefPtr<FrameNode> &layoutNode);
+  void AddDirtyRenderNode(const RefPtr<FrameNode> &dirty);
+  void AddPredictTask(PredictTask &&task);
+  void AddAfterLayoutTask(std::function<void()> &&task,
+                          bool isFlushInImplicitAnimationTask = false);
+  void AddAfterRenderTask(std::function<void()> &&task);
+  void AddPersistAfterLayoutTask(std::function<void()> &&task);
+  void AddLatestFrameLayoutFinishTask(std::function<void()> &&task);
 
-    void FlushLayoutTask(bool forceUseMainThread = false);
-    void FlushRenderTask(bool forceUseMainThread = false);
-    void FlushTask(bool triggeredByImplicitAnimation = false);
-    void FlushPredictTask(int64_t deadline, bool canUseLongPredictTask = false);
-    void FlushAfterLayoutTask();
-    void FlushAfterLayoutCallbackInImplicitAnimationTask();
-    void FlushAfterRenderTask();
-    void FlushPersistAfterLayoutTask();
-    void FlushLatestFrameLayoutFinishTask();
-    void ExpandSafeArea();
+  void FlushLayoutTask(bool forceUseMainThread = false);
+  void FlushRenderTask(bool forceUseMainThread = false);
+  void FlushTask(bool triggeredByImplicitAnimation = false);
+  void FlushPredictTask(int64_t deadline, bool canUseLongPredictTask = false);
+  void FlushAfterLayoutTask();
+  void FlushAfterLayoutCallbackInImplicitAnimationTask();
+  void FlushAfterRenderTask();
+  void FlushPersistAfterLayoutTask();
+  void FlushLatestFrameLayoutFinishTask();
+  void ExpandSafeArea();
 
-    void FlushDelayJsActive();
+  void FlushDelayJsActive();
 
-    void UpdateCurrentPageId(uint32_t id)
-    {
-        currentPageId_ = id;
-    }
+  void UpdateCurrentPageId(uint32_t id) { currentPageId_ = id; }
 
-    void CleanUp();
+  void CleanUp();
 
-    bool isEmpty();
+  bool isEmpty();
 
-    void StartRecordFrameInfo(FrameInfo* info)
-    {
-        frameInfo_ = info;
-    }
+  void StartRecordFrameInfo(FrameInfo *info) { frameInfo_ = info; }
 
-    void FinishRecordFrameInfo()
-    {
-        frameInfo_ = nullptr;
-    }
+  void FinishRecordFrameInfo() { frameInfo_ = nullptr; }
 
-    static uint64_t GetFrameId()
-    {
-        return frameId_;
-    }
+  static uint64_t GetFrameId() { return frameId_; }
 
-    bool IsLayouting() const {
-        return isLayouting_;
-    }
+  bool IsLayouting() const { return isLayouting_; }
 
-    void SetJSViewActive(bool active, WeakPtr<CustomNode> custom);
+  void SetJSViewActive(bool active, WeakPtr<CustomNode> custom);
 
-    bool IsDirtyLayoutNodesEmpty()
-    {
-        return dirtyLayoutNodes_.empty();
-    }
+  bool IsDirtyLayoutNodesEmpty() { return dirtyLayoutNodes_.empty(); }
 
-    void AddSyncGeometryNodeTask(std::function<void()>&& task)
-    {
-        syncGeometryNodeTasks_.emplace_back(task);
-    }
+  void AddSyncGeometryNodeTask(std::function<void()> &&task) {
+    syncGeometryNodeTasks_.emplace_back(task);
+  }
 
-    void SetIsLayouting(bool layouting)
-    {
-        isLayouting_ = layouting;
-    }
+  void SetIsLayouting(bool layouting) { isLayouting_ = layouting; }
 
-    void FlushSyncGeometryNodeTasks();
+  void FlushSyncGeometryNodeTasks();
 
 private:
-    bool NeedAdditionalLayout();
+  bool NeedAdditionalLayout();
 
-    void SetLayoutNodeRect();
+  void SetLayoutNodeRect();
 
-    template<typename T>
-    struct NodeCompare {
-        bool operator()(const T& nodeLeft, const T& nodeRight) const
-        {
-            if (!nodeLeft || !nodeRight) {
-                return false;
-            }
-            if (nodeLeft->GetLayoutPriority() != nodeRight->GetLayoutPriority()) {
-                return nodeLeft->GetLayoutPriority() > nodeRight->GetLayoutPriority();
-            }
-            if (nodeLeft->GetPageId() != nodeRight->GetPageId()) {
-                return nodeLeft->GetPageId() < nodeRight->GetPageId();
-            }
-            if (nodeLeft->GetDepth() != nodeRight->GetDepth()) {
-                return nodeLeft->GetDepth() < nodeRight->GetDepth();
-            }
-            return nodeLeft < nodeRight;
-        }
-    };
+  template <typename T> struct NodeCompare {
+    bool operator()(const T &nodeLeft, const T &nodeRight) const {
+      if (!nodeLeft || !nodeRight) {
+        return false;
+      }
+      if (nodeLeft->GetLayoutPriority() != nodeRight->GetLayoutPriority()) {
+        return nodeLeft->GetLayoutPriority() > nodeRight->GetLayoutPriority();
+      }
+      if (nodeLeft->GetPageId() != nodeRight->GetPageId()) {
+        return nodeLeft->GetPageId() < nodeRight->GetPageId();
+      }
+      if (nodeLeft->GetDepth() != nodeRight->GetDepth()) {
+        return nodeLeft->GetDepth() < nodeRight->GetDepth();
+      }
+      return nodeLeft < nodeRight;
+    }
+  };
 
-    using PageDirtySet = std::set<RefPtr<FrameNode>, NodeCompare<RefPtr<FrameNode>>>;
-    using LayoutNodesSet = std::set<RefPtr<FrameNode>, NodeCompare<RefPtr<FrameNode>>>;
-    using RootDirtyMap = std::map<uint32_t, PageDirtySet>;
+  using PageDirtySet =
+      std::set<RefPtr<FrameNode>, NodeCompare<RefPtr<FrameNode>>>;
+  using LayoutNodesSet =
+      std::set<RefPtr<FrameNode>, NodeCompare<RefPtr<FrameNode>>>;
+  using RootDirtyMap = std::map<uint32_t, PageDirtySet>;
 
-    std::list<RefPtr<FrameNode>> dirtyLayoutNodes_;
-    std::list<RefPtr<FrameNode>> layoutNodes_;
-    RootDirtyMap dirtyRenderNodes_;
-    std::list<PredictTask> predictTask_;
-    std::list<std::function<void()>> afterLayoutTasks_;
-    std::list<std::function<void()>> afterLayoutCallbacksInImplicitAnimationTask_;
-    std::list<std::function<void()>> afterRenderTasks_;
-    std::list<std::function<void()>> persistAfterLayoutTasks_;
-    std::list<std::function<void()>> latestFrameLayoutFinishTasks_;
-    std::list<std::function<void()>> syncGeometryNodeTasks_;
+  std::list<RefPtr<FrameNode>> dirtyLayoutNodes_;
+  std::list<RefPtr<FrameNode>> layoutNodes_;
+  RootDirtyMap dirtyRenderNodes_;
+  std::list<PredictTask> predictTask_;
+  std::list<std::function<void()>> afterLayoutTasks_;
+  std::list<std::function<void()>> afterLayoutCallbacksInImplicitAnimationTask_;
+  std::list<std::function<void()>> afterRenderTasks_;
+  std::list<std::function<void()>> persistAfterLayoutTasks_;
+  std::list<std::function<void()>> latestFrameLayoutFinishTasks_;
+  std::list<std::function<void()>> syncGeometryNodeTasks_;
 
-    uint32_t currentPageId_ = 0;
-    bool is64BitSystem_ = false;
-    bool isLayouting_ = false;
+  uint32_t currentPageId_ = 0;
+  bool is64BitSystem_ = false;
+  bool isLayouting_ = false;
 
-    FrameInfo* frameInfo_ = nullptr;
+  FrameInfo *frameInfo_ = nullptr;
 
-    static uint64_t frameId_;
+  static uint64_t frameId_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(UITaskScheduler);
+  ACE_DISALLOW_COPY_AND_MOVE(UITaskScheduler);
 };
 
 } // namespace OHOS::Ace::NG

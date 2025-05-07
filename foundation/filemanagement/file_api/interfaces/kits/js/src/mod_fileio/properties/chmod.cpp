@@ -29,31 +29,31 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 using namespace std;
 
-napi_value Chmod::Sync(napi_env env, napi_callback_info info)
-{
-    return NVal::CreateUndefined(env).val_;
+napi_value Chmod::Sync(napi_env env, napi_callback_info info) {
+  return NVal::CreateUndefined(env).val_;
 }
 
-napi_value Chmod::Async(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    funcArg.InitArgs(NARG_CNT::TWO, NARG_CNT::THREE);
-    auto cbExec = [](napi_env env) -> UniError {
-        return UniError(ERRNO_NOERR);
-    };
+napi_value Chmod::Async(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  funcArg.InitArgs(NARG_CNT::TWO, NARG_CNT::THREE);
+  auto cbExec = [](napi_env env) -> UniError { return UniError(ERRNO_NOERR); };
 
-    auto cbComplete = [](napi_env env, UniError err) -> NVal {
-        return { NVal::CreateUndefined(env) };
-    };
+  auto cbComplete = [](napi_env env, UniError err) -> NVal {
+    return {NVal::CreateUndefined(env)};
+  };
 
-    NVal thisVar(env, funcArg.GetThisVar());
-    const string procedureName = "FileIOChmod";
-    if (funcArg.GetArgc() == NARG_CNT::TWO) {
-        return NAsyncWorkPromise(env, thisVar).Schedule(procedureName, cbExec, cbComplete).val_;
-    } else {
-        NVal cb(env, funcArg[NARG_POS::THIRD]);
-        return NAsyncWorkCallback(env, thisVar, cb).Schedule(procedureName, cbExec, cbComplete).val_;
-    }
+  NVal thisVar(env, funcArg.GetThisVar());
+  const string procedureName = "FileIOChmod";
+  if (funcArg.GetArgc() == NARG_CNT::TWO) {
+    return NAsyncWorkPromise(env, thisVar)
+        .Schedule(procedureName, cbExec, cbComplete)
+        .val_;
+  } else {
+    NVal cb(env, funcArg[NARG_POS::THIRD]);
+    return NAsyncWorkCallback(env, thisVar, cb)
+        .Schedule(procedureName, cbExec, cbComplete)
+        .val_;
+  }
 }
 } // namespace ModuleFileIO
 } // namespace DistributedFS

@@ -17,22 +17,22 @@
 #define ROSEN_TEXT_EXPORT_ROSEN_TEXT_TEXT_LINE_BASE_H
 
 #include "draw/canvas.h"
-#include "typography_types.h"
 #include "run.h"
+#include "typography_types.h"
 
 namespace OHOS {
 namespace Rosen {
 class TextLineBase {
 public:
-    virtual ~TextLineBase() = default;
+  virtual ~TextLineBase() = default;
 
-    virtual size_t GetGlyphCount() const = 0;
+  virtual size_t GetGlyphCount() const = 0;
 
-    virtual std::vector<std::unique_ptr<Run>> GetGlyphRuns() const = 0;
+  virtual std::vector<std::unique_ptr<Run>> GetGlyphRuns() const = 0;
 
-    virtual Boundary GetTextRange() const= 0;
+  virtual Boundary GetTextRange() const = 0;
 
-    virtual void Paint(Drawing::Canvas *canvas, double x, double y) = 0;
+  virtual void Paint(Drawing::Canvas *canvas, double x, double y) = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

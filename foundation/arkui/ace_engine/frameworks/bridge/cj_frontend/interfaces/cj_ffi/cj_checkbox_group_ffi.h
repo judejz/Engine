@@ -24,23 +24,30 @@
 
 extern "C" {
 struct FFiCheckboxGroupResult {
-    int32_t status;
-    int64_t size;
-    const char** nameBuffer;
+  int32_t status;
+  int64_t size;
+  const char **nameBuffer;
 };
 
-CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxGroupCreate(const char* name);
+CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxGroupCreate(const char *name);
 CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxGroupSelectAll(bool value);
 CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxGroupSetSelectedColor(uint32_t color);
-CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxGroupSetWidth(double width, uint32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxGroupSetHeight(double height, uint32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxGroupSetSize(
-    double width, uint32_t widthUnit, double height, uint32_t heightUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxGroupSetPadding(double padding, uint32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxGroupSetWidth(double width,
+                                                        uint32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxGroupSetHeight(double height,
+                                                         uint32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxGroupSetSize(double width,
+                                                       uint32_t widthUnit,
+                                                       double height,
+                                                       uint32_t heightUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxGroupSetPadding(double padding,
+                                                          uint32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxGroupSetPaddings(CJEdge params);
-CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxGroupSetOnChange(void (*callback)(FFiCheckboxGroupResult info));
+CJ_EXPORT void FfiOHOSAceFrameworkCheckBoxGroupSetOnChange(
+    void (*callback)(FFiCheckboxGroupResult info));
 CJ_EXPORT void FfiCheckBoxGroupSetResponseRegion(CJResponseRegion value);
-CJ_EXPORT void FfiCheckBoxGroupSetResponseRegionArray(VectorStringPtr vecContent);
+CJ_EXPORT void
+FfiCheckBoxGroupSetResponseRegionArray(VectorStringPtr vecContent);
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_CHECKBOX_GROUP_FFI_H

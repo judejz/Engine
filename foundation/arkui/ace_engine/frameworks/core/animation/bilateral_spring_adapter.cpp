@@ -17,93 +17,90 @@
 
 namespace OHOS::Ace {
 
-double BilateralSpringAdapter::ResetControl(int32_t delta)
-{
-    auto controlNode = GetControlNode();
-    if (!controlNode) {
-        return 0.0;
+double BilateralSpringAdapter::ResetControl(int32_t delta) {
+  auto controlNode = GetControlNode();
+  if (!controlNode) {
+    return 0.0;
+  }
+  double lastValue = controlNode->GetValue();
+  RefPtr<SpringNode> srcNode;
+  int32_t nodeSize = static_cast<int32_t>(nodes_.size());
+  if (delta < 0) {
+    for (int32_t index = nodeSize - 1; index >= 0; index--) {
+      if (index + delta < 0) {
+        srcNode = nodes_.at(0);
+      } else {
+        srcNode = nodes_.at(index + delta);
+      }
+      MoveNode(srcNode, index);
     }
-    double lastValue = controlNode->GetValue();
-    RefPtr<SpringNode> srcNode;
-    int32_t nodeSize = static_cast<int32_t>(nodes_.size());
-    if (delta < 0) {
-        for (int32_t index = nodeSize - 1; index >= 0; index--) {
-            if (index + delta < 0) {
-                srcNode = nodes_.at(0);
-            } else {
-                srcNode = nodes_.at(index + delta);
-            }
-            MoveNode(srcNode, index);
-        }
-    } else {
-        for (int32_t index = 0; index < nodeSize; index++) {
-            if (index + delta >= nodeSize) {
-                srcNode = nodes_.at(nodeSize - 1);
-            } else {
-                srcNode = nodes_.at(index + delta);
-            }
-            MoveNode(srcNode, index);
-        }
+  } else {
+    for (int32_t index = 0; index < nodeSize; index++) {
+      if (index + delta >= nodeSize) {
+        srcNode = nodes_.at(nodeSize - 1);
+      } else {
+        srcNode = nodes_.at(index + delta);
+      }
+      MoveNode(srcNode, index);
     }
-    double ret = controlNode->GetValue() - lastValue;
-    controlNode->ResetNode(0.0, controlNode->GetVelocity());
-    return ret;
+  }
+  double ret = controlNode->GetValue() - lastValue;
+  controlNode->ResetNode(0.0, controlNode->GetVelocity());
+  return ret;
 }
 
-void BilateralSpringAdapter::FlushAnimation()
-{
-    // flush from control to edge.
-    int32_t controlIndex = GetControlIndex();
-    for (int32_t index = 1; index <= controlIndex; index++) {
-        if (controlIndex + index < GetSize()) {
-            auto node = GetNode(controlIndex + index);
-            if (node) {
-                node->OnAnimation();
-            }
-        }
-        if (controlIndex - index >= 0) {
-            auto node = GetNode(controlIndex - index);
-            if (node) {
-                node->OnAnimation();
-            }
-        }
+void BilateralSpringAdapter::FlushAnimation() {
+  // flush from control to edge.
+  int32_t controlIndex = GetControlIndex();
+  for (int32_t index = 1; index <= controlIndex; index++) {
+    if (controlIndex + index < GetSize()) {
+      auto node = GetNode(controlIndex + index);
+      if (node) {
+        node->OnAnimation();
+      }
     }
+    if (controlIndex - index >= 0) {
+      auto node = GetNode(controlIndex - index);
+      if (node) {
+        node->OnAnimation();
+      }
+    }
+  }
 }
 
-void BilateralSpringAdapter::MoveNode(const RefPtr<SpringNode>& srcNode, int32_t dstIndex)
-{
-    RefPtr<SpringNode> dstNode;
-    if (srcNode) {
-        dstNode = nodes_[dstIndex];
-        if (dstNode) {
-            dstNode->ResetNode(srcNode->GetValue(), srcNode->GetVelocity());
-        }
-    } else {
-        dstNode = nodes_[dstIndex];
-        if (dstNode) {
-            dstNode->ResetNode(0.0, 0.0);
-        }
+void BilateralSpringAdapter::MoveNode(const RefPtr<SpringNode> &srcNode,
+                                      int32_t dstIndex) {
+  RefPtr<SpringNode> dstNode;
+  if (srcNode) {
+    dstNode = nodes_[dstIndex];
+    if (dstNode) {
+      dstNode->ResetNode(srcNode->GetValue(), srcNode->GetVelocity());
     }
+  } else {
+    dstNode = nodes_[dstIndex];
+    if (dstNode) {
+      dstNode->ResetNode(0.0, 0.0);
+    }
+  }
 }
 
-void BilateralSpringAdapter::SetDeltaValue(double delta)
-{
-    int32_t controlIndex = GetControlIndex();
-    RefPtr<SpringNode> node;
-    for (int32_t index = 1; index <= controlIndex; index++) {
-        if (controlIndex + index < GetSize()) {
-            node = GetNode(controlIndex + index);
-            if (node) {
-                node->SetDeltaValue(delta);
-            }
-        }
-        if (controlIndex - index >= 0) {
-            node = GetNode(controlIndex - index);
-            if (node) {
-                node->SetDeltaValue(delta);
-            }
-        }
+void BilateralSpringAdapter::SetDeltaValue(double delta) {
+  int32_t controlIndex = GetControlIndex();
+  RefPtr<SpringNode> node;
+  for (int32_t index = 1; index <= controlIndex; index++) {
+    if (controlIndex + index < GetSize()) {
+      node = GetNode(controlIndex + index);
+      if (node) {
+        node->SetDeltaValue(delta);
+      }
     }
+    if (controlIndex - index >= 0) {
+      node = GetNode(controlIndex - index);
+      if (node) {
+        node->SetDeltaValue(delta);
+      }
+    }
+  }
 }
 
 }; // namespace OHOS::Ace

@@ -20,17 +20,16 @@
 extern "C" {
 #endif
 
-enum FenceStatus {
-    ERROR, ACTIVE, SIGNALED
-};
+enum FenceStatus { ERROR, ACTIVE, SIGNALED };
 
 bool IsSupportSwSync(void);
 int CreateTimeline(void);
-int CreateFenceFromTimeline(int timeline, const char* name, unsigned int totalSteps);
+int CreateFenceFromTimeline(int timeline, const char *name,
+                            unsigned int totalSteps);
 int FenceHold(int fd, int timeout);
 int TimelineActivate(int timeline, unsigned int step);
 enum FenceStatus FenceGetStatus(int fd);
-int FenceMerge(const char* name, int fd1, int fd2);
+int FenceMerge(const char *name, int fd1, int fd2);
 
 #ifdef __cplusplus
 }

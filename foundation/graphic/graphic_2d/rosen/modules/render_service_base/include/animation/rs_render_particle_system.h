@@ -22,31 +22,39 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSRenderParticleSystem : RSRenderParticleEffector {
 public:
-    explicit RSRenderParticleSystem(const std::vector<std::shared_ptr<ParticleRenderParams>>& particlesRenderParams);
-    virtual ~RSRenderParticleSystem() = default;
-    RSRenderParticleSystem() = default;
-    void CreateEmitter();
-    void ClearEmitter();
-    void Emit(int64_t deltaTime, std::vector<std::shared_ptr<RSRenderParticle>>& activeParticles,
-        std::vector<std::shared_ptr<RSImage>>& imageVector);
-    void UpdateParticle(int64_t deltaTime, std::vector<std::shared_ptr<RSRenderParticle>>& activeParticles);
-    bool IsFinish(const std::vector<std::shared_ptr<RSRenderParticle>>& activeParticles);
-    void UpdateEmitter(const std::vector<std::shared_ptr<ParticleRenderParams>>& particlesRenderParams);
-    void UpdateNoiseField(const std::shared_ptr<ParticleNoiseFields>& particleNoiseFields);
-    const std::vector<std::shared_ptr<RSRenderParticleEmitter>>& GetParticleEmitter() const
-    {
-        return emitters_;
-    }
-    const std::shared_ptr<ParticleNoiseFields>& GetParticleNoiseFields() const
-    {
-        return particleNoiseFields_;
-    }
+  explicit RSRenderParticleSystem(
+      const std::vector<std::shared_ptr<ParticleRenderParams>>
+          &particlesRenderParams);
+  virtual ~RSRenderParticleSystem() = default;
+  RSRenderParticleSystem() = default;
+  void CreateEmitter();
+  void ClearEmitter();
+  void Emit(int64_t deltaTime,
+            std::vector<std::shared_ptr<RSRenderParticle>> &activeParticles,
+            std::vector<std::shared_ptr<RSImage>> &imageVector);
+  void UpdateParticle(
+      int64_t deltaTime,
+      std::vector<std::shared_ptr<RSRenderParticle>> &activeParticles);
+  bool IsFinish(
+      const std::vector<std::shared_ptr<RSRenderParticle>> &activeParticles);
+  void UpdateEmitter(const std::vector<std::shared_ptr<ParticleRenderParams>>
+                         &particlesRenderParams);
+  void UpdateNoiseField(
+      const std::shared_ptr<ParticleNoiseFields> &particleNoiseFields);
+  const std::vector<std::shared_ptr<RSRenderParticleEmitter>> &
+  GetParticleEmitter() const {
+    return emitters_;
+  }
+  const std::shared_ptr<ParticleNoiseFields> &GetParticleNoiseFields() const {
+    return particleNoiseFields_;
+  }
 
 private:
-    std::vector<std::shared_ptr<ParticleRenderParams>> particlesRenderParams_ = {};
-    std::vector<std::shared_ptr<RSRenderParticleEmitter>> emitters_ = {};
-    std::shared_ptr<ParticleNoiseFields> particleNoiseFields_;
-    std::vector<std::shared_ptr<RSImage>> imageVector_;
+  std::vector<std::shared_ptr<ParticleRenderParams>> particlesRenderParams_ =
+      {};
+  std::vector<std::shared_ptr<RSRenderParticleEmitter>> emitters_ = {};
+  std::shared_ptr<ParticleNoiseFields> particleNoiseFields_;
+  std::vector<std::shared_ptr<RSImage>> imageVector_;
 };
 } // namespace Rosen
 } // namespace OHOS

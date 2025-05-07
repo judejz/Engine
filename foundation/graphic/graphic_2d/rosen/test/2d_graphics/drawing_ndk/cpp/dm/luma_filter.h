@@ -24,10 +24,10 @@ typedef unsigned int U8CPU;
 
 class LumaFilter : public TestBase {
 public:
-    LumaFilter();
-    ~LumaFilter() override {};
+  LumaFilter();
+  ~LumaFilter() override{};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
 };
 #endif // LUMA_FILTER_H

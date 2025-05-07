@@ -22,11 +22,10 @@
 namespace OHOS {
 namespace NetManagerStandard {
 struct SecureData : public std::string {
-    ~SecureData()
-    {
-        // Clear Data, to keep the memory safe
-        (void)memset_s(data(), size(), 0, size());
-    }
+  ~SecureData() {
+    // Clear Data, to keep the memory safe
+    (void)memset_s(data(), size(), 0, size());
+  }
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

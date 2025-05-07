@@ -21,24 +21,24 @@
 namespace OHOS::Ace {
 
 enum class KeyboardType : int32_t {
-    NONE,
-    UNKNOWN,
-    ALPHABETICKEYBOARD,
-    DIGITALKEYBOARD,
-    HANDWRITINGPEN,
-    REMOTECONTROL,
-    MAX,
+  NONE,
+  UNKNOWN,
+  ALPHABETICKEYBOARD,
+  DIGITALKEYBOARD,
+  HANDWRITINGPEN,
+  REMOTECONTROL,
+  MAX,
 };
 
 class ACE_EXPORT InputManager : public AceType {
-    DECLARE_ACE_TYPE(InputManager, AceType)
+  DECLARE_ACE_TYPE(InputManager, AceType)
 
 public:
-    static bool GetDeviceIds(std::vector<int32_t>& resDeviceIds);
+  static bool GetDeviceIds(std::vector<int32_t> &resDeviceIds);
 
-    static KeyboardType GetKeyboardType(int32_t deviceId);
+  static KeyboardType GetKeyboardType(int32_t deviceId);
 
-    static bool IsKeyboardConnected();
+  static bool IsKeyboardConnected();
 };
 
 } // namespace OHOS::Ace

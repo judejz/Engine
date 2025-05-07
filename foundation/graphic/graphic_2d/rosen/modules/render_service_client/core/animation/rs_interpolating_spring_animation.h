@@ -28,34 +28,40 @@ class RSRenderInterpolatingSpringAnimation;
 
 class RSC_EXPORT RSInterpolatingSpringAnimation : public RSPropertyAnimation {
 public:
-    RSInterpolatingSpringAnimation(
-        std::shared_ptr<RSPropertyBase> property, const std::shared_ptr<RSPropertyBase>& byValue);
+  RSInterpolatingSpringAnimation(
+      std::shared_ptr<RSPropertyBase> property,
+      const std::shared_ptr<RSPropertyBase> &byValue);
 
-    RSInterpolatingSpringAnimation(std::shared_ptr<RSPropertyBase> property,
-        const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue);
+  RSInterpolatingSpringAnimation(
+      std::shared_ptr<RSPropertyBase> property,
+      const std::shared_ptr<RSPropertyBase> &startValue,
+      const std::shared_ptr<RSPropertyBase> &endValue);
 
-    virtual ~RSInterpolatingSpringAnimation() = default;
+  virtual ~RSInterpolatingSpringAnimation() = default;
 
-    void SetTimingCurve(const RSAnimationTimingCurve& timingCurve);
+  void SetTimingCurve(const RSAnimationTimingCurve &timingCurve);
 
-    const RSAnimationTimingCurve& GetTimingCurve() const;
+  const RSAnimationTimingCurve &GetTimingCurve() const;
 
-    void SetZeroThreshold(const float zeroThreshold) override;
+  void SetZeroThreshold(const float zeroThreshold) override;
 
-    bool IsSupportInteractiveAnimator() override { return true; }
+  bool IsSupportInteractiveAnimator() override { return true; }
+
 protected:
-    void OnStart() override;
+  void OnStart() override;
 
 private:
-    void StartRenderAnimation(const std::shared_ptr<RSRenderInterpolatingSpringAnimation>& animation);
+  void StartRenderAnimation(
+      const std::shared_ptr<RSRenderInterpolatingSpringAnimation> &animation);
 
-    void StartUIAnimation(const std::shared_ptr<RSRenderInterpolatingSpringAnimation>& animation);
+  void StartUIAnimation(
+      const std::shared_ptr<RSRenderInterpolatingSpringAnimation> &animation);
 
-    bool GetIsLogicallyFinishCallback() const;
+  bool GetIsLogicallyFinishCallback() const;
 
-    RSAnimationTimingCurve timingCurve_;
-    float zeroThreshold_ { 0.0f };
-    bool isLogicallyFinishCallback_ { false };
+  RSAnimationTimingCurve timingCurve_;
+  float zeroThreshold_{0.0f};
+  bool isLogicallyFinishCallback_{false};
 };
 } // namespace Rosen
 } // namespace OHOS

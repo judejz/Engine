@@ -23,111 +23,73 @@
 namespace OHOS::Ace::Framework {
 
 class FormValue : public virtual AceType {
-    DECLARE_ACE_TYPE(FormValue, AceType)
+  DECLARE_ACE_TYPE(FormValue, AceType)
 
 public:
-    std::pair<std::string, std::string> GetFormValue()
-    {
-        if (isCheckbox_) {
-            if (!isChecked_) {
-                return { "", "" };
-            }
-            if (value_.empty()) {
-                return { name_, "on" };
-            }
-        }
-        if (isRadio_) {
-            if (isChecked_) {
-                return { name_, value_ };
-            }
-            return { "", "" };
-        }
-        return { name_, value_ };
+  std::pair<std::string, std::string> GetFormValue() {
+    if (isCheckbox_) {
+      if (!isChecked_) {
+        return {"", ""};
+      }
+      if (value_.empty()) {
+        return {name_, "on"};
+      }
     }
-    void Reset()
-    {
-        value_ = originValue_;
-        isChecked_ = originChecked_;
-        OnReset();
+    if (isRadio_) {
+      if (isChecked_) {
+        return {name_, value_};
+      }
+      return {"", ""};
     }
+    return {name_, value_};
+  }
+  void Reset() {
+    value_ = originValue_;
+    isChecked_ = originChecked_;
+    OnReset();
+  }
 
-    const std::string& GetName() const
-    {
-        return name_;
+  const std::string &GetName() const { return name_; }
+  void SetName(const std::string &name) { name_ = name; }
+  const std::string &GetOriginValue() const { return originValue_; }
+  void SetOriginValue(const std::string &originValue) {
+    originValue_ = originValue;
+    value_ = originValue;
+  }
+  const std::string &GetValue() const { return value_; }
+  void SetValue(const std::string &value) {
+    value_ = value;
+    if (isRadio_) {
+      if (value_ == originValue_) {
+        isChecked_ = true;
+      } else {
+        isChecked_ = false;
+      }
     }
-    void SetName(const std::string& name)
-    {
-        name_ = name;
-    }
-    const std::string& GetOriginValue() const
-    {
-        return originValue_;
-    }
-    void SetOriginValue(const std::string& originValue)
-    {
-        originValue_ = originValue;
-        value_ = originValue;
-    }
-    const std::string& GetValue() const
-    {
-        return value_;
-    }
-    void SetValue(const std::string& value)
-    {
-        value_ = value;
-        if (isRadio_) {
-            if (value_ == originValue_) {
-                isChecked_ = true;
-            } else {
-                isChecked_ = false;
-            }
-        }
-    }
-    bool IsChecked() const
-    {
-        return isChecked_;
-    }
-    void SetChecked(bool checked)
-    {
-        isChecked_ = checked;
-    }
-    bool IsCheckbox() const
-    {
-        return isCheckbox_;
-    }
-    void SetIsCheckbox(bool isCheckbox)
-    {
-        isCheckbox_ = isCheckbox;
-    }
-    bool IsOriginChecked() const
-    {
-        return originChecked_;
-    }
-    void SetOriginChecked(bool originChecked)
-    {
-        originChecked_ = originChecked;
-        isChecked_ = originChecked;
-    }
-    bool IsRadio() const
-    {
-        return isRadio_;
-    }
-    void SetIsRadio(bool isRadio)
-    {
-        isRadio_ = isRadio;
-    }
+  }
+  bool IsChecked() const { return isChecked_; }
+  void SetChecked(bool checked) { isChecked_ = checked; }
+  bool IsCheckbox() const { return isCheckbox_; }
+  void SetIsCheckbox(bool isCheckbox) { isCheckbox_ = isCheckbox; }
+  bool IsOriginChecked() const { return originChecked_; }
+  void SetOriginChecked(bool originChecked) {
+    originChecked_ = originChecked;
+    isChecked_ = originChecked;
+  }
+  bool IsRadio() const { return isRadio_; }
+  void SetIsRadio(bool isRadio) { isRadio_ = isRadio; }
 
 protected:
-    virtual void OnReset() {}
+  virtual void OnReset() {}
 
 private:
-    std::string name_;
-    std::string originValue_;
-    std::string value_;
-    bool isCheckbox_ = false;
-    bool isRadio_ = false;
-    bool isChecked_ = false;
-    bool originChecked_ = false;
+  std::string name_;
+  std::string originValue_;
+  std::string value_;
+  bool isCheckbox_ = false;
+  bool isRadio_ = false;
+  bool isChecked_ = false;
+  bool originChecked_ = false;
 };
 
 } // namespace OHOS::Ace::Framework

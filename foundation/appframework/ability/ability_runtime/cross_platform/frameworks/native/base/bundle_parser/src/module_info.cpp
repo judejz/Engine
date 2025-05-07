@@ -24,22 +24,23 @@ namespace {
 const std::string MODULE_INFO_MODULE_SOURCE_DIR = "moduleSourceDir";
 const std::string MODULE_INFO_PRELOADS = "preloads";
 } // namespace
-void to_json(nlohmann::json& jsonObject, const ModuleInfo& moduleInfo)
-{
-    jsonObject = nlohmann::json {
-        { Constants::MODULE_NAME, moduleInfo.moduleName },
-        { MODULE_INFO_MODULE_SOURCE_DIR, moduleInfo.moduleSourceDir },
-    };
+void to_json(nlohmann::json &jsonObject, const ModuleInfo &moduleInfo) {
+  jsonObject = nlohmann::json{
+      {Constants::MODULE_NAME, moduleInfo.moduleName},
+      {MODULE_INFO_MODULE_SOURCE_DIR, moduleInfo.moduleSourceDir},
+  };
 }
 
-void from_json(const nlohmann::json& jsonObject, ModuleInfo& moduleInfo)
-{
-    const auto& jsonObjectEnd = jsonObject.end();
-    int32_t parseResult = ERR_OK;
-    GetValueIfFindKey<std::string>(jsonObject, jsonObjectEnd, Constants::MODULE_NAME, moduleInfo.moduleName,
-        JsonType::STRING, false, parseResult, ArrayType::NOT_ARRAY);
-    GetValueIfFindKey<std::string>(jsonObject, jsonObjectEnd, MODULE_INFO_MODULE_SOURCE_DIR, moduleInfo.moduleSourceDir,
-        JsonType::STRING, false, parseResult, ArrayType::NOT_ARRAY);
+void from_json(const nlohmann::json &jsonObject, ModuleInfo &moduleInfo) {
+  const auto &jsonObjectEnd = jsonObject.end();
+  int32_t parseResult = ERR_OK;
+  GetValueIfFindKey<std::string>(
+      jsonObject, jsonObjectEnd, Constants::MODULE_NAME, moduleInfo.moduleName,
+      JsonType::STRING, false, parseResult, ArrayType::NOT_ARRAY);
+  GetValueIfFindKey<std::string>(jsonObject, jsonObjectEnd,
+                                 MODULE_INFO_MODULE_SOURCE_DIR,
+                                 moduleInfo.moduleSourceDir, JsonType::STRING,
+                                 false, parseResult, ArrayType::NOT_ARRAY);
 }
 } // namespace AppExecFwk
 } // namespace OHOS

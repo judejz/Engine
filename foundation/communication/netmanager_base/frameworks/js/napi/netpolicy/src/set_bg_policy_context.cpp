@@ -22,38 +22,41 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-SetBackgroundPolicyContext::SetBackgroundPolicyContext(napi_env env, EventManager *manager) : BaseContext(env, manager)
-{
+SetBackgroundPolicyContext::SetBackgroundPolicyContext(napi_env env,
+                                                       EventManager *manager)
+    : BaseContext(env, manager) {}
+
+void SetBackgroundPolicyContext::ParseParams(napi_value *params,
+                                             size_t paramsCount) {
+  if (!CheckParamsType(params, paramsCount)) {
+    NETMANAGER_BASE_LOGE("Check params failed");
+    SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
+    SetNeedThrowException(true);
+    return;
+  }
+
+  isAllowed_ = NapiUtils::GetBooleanValue(GetEnv(), params[ARG_INDEX_0]);
+  if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
+    SetParseOK(SetCallback(params[ARG_INDEX_1]) == napi_ok);
+    return;
+  }
+  SetParseOK(true);
 }
 
-void SetBackgroundPolicyContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(params, paramsCount)) {
-        NETMANAGER_BASE_LOGE("Check params failed");
-        SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
-        SetNeedThrowException(true);
-        return;
-    }
+bool SetBackgroundPolicyContext::CheckParamsType(napi_value *params,
+                                                 size_t paramsCount) {
+  if (paramsCount == PARAM_JUST_OPTIONS) {
+    return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) ==
+           napi_boolean;
+  }
 
-    isAllowed_ = NapiUtils::GetBooleanValue(GetEnv(), params[ARG_INDEX_0]);
-    if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
-        SetParseOK(SetCallback(params[ARG_INDEX_1]) == napi_ok);
-        return;
-    }
-    SetParseOK(true);
-}
-
-bool SetBackgroundPolicyContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_JUST_OPTIONS) {
-        return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_boolean;
-    }
-
-    if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
-        return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_boolean &&
-               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_function;
-    }
-    return false;
+  if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
+    return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) ==
+               napi_boolean &&
+           NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) ==
+               napi_function;
+  }
+  return false;
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

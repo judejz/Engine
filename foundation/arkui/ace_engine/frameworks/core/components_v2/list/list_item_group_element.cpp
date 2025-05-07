@@ -17,88 +17,86 @@
 #include "core/components_v2/list/render_list_item_group.h"
 namespace OHOS::Ace::V2 {
 
-RefPtr<RenderNode> ListItemGroupElement::CreateRenderNode()
-{
-    renderListItemGroup_ = AceType::DynamicCast<RenderListItemGroup>(RenderElement::CreateRenderNode());
-    if (!renderListItemGroup_) {
-        LOGE("Failed to create render node for list element");
-        return nullptr;
-    }
-    renderListItemGroup_->RegisterItemGenerator(AceType::WeakClaim(static_cast<ListItemGenerator*>(this)));
-    return renderListItemGroup_;
+RefPtr<RenderNode> ListItemGroupElement::CreateRenderNode() {
+  renderListItemGroup_ = AceType::DynamicCast<RenderListItemGroup>(
+      RenderElement::CreateRenderNode());
+  if (!renderListItemGroup_) {
+    LOGE("Failed to create render node for list element");
+    return nullptr;
+  }
+  renderListItemGroup_->RegisterItemGenerator(
+      AceType::WeakClaim(static_cast<ListItemGenerator *>(this)));
+  return renderListItemGroup_;
 }
 
-void ListItemGroupElement::PerformBuild()
-{
-    auto listItemGroupComponent = AceType::DynamicCast<ListItemGroupComponent>(component_);
-    ACE_DCHECK(listItemGroupComponent); // MUST be ListComponent
-    if (!listItemGroupComponent) {
-        return;
-    }
-    UpdateChildren(listItemGroupComponent->GetChildren());
-    headerElement_ = UpdateChild(headerElement_, listItemGroupComponent->GetHeaderComponent());
-    footerElement_ = UpdateChild(footerElement_, listItemGroupComponent->GetFooterComponent());
+void ListItemGroupElement::PerformBuild() {
+  auto listItemGroupComponent =
+      AceType::DynamicCast<ListItemGroupComponent>(component_);
+  ACE_DCHECK(listItemGroupComponent); // MUST be ListComponent
+  if (!listItemGroupComponent) {
+    return;
+  }
+  UpdateChildren(listItemGroupComponent->GetChildren());
+  headerElement_ =
+      UpdateChild(headerElement_, listItemGroupComponent->GetHeaderComponent());
+  footerElement_ =
+      UpdateChild(footerElement_, listItemGroupComponent->GetFooterComponent());
 }
 
-RefPtr<RenderListItem> ListItemGroupElement::RequestListItem(size_t index)
-{
-    auto element = GetElementByIndex(index);
-    return element ? AceType::DynamicCast<RenderListItem>(element->GetRenderNode()) : nullptr;
+RefPtr<RenderListItem> ListItemGroupElement::RequestListItem(size_t index) {
+  auto element = GetElementByIndex(index);
+  return element
+             ? AceType::DynamicCast<RenderListItem>(element->GetRenderNode())
+             : nullptr;
 }
 
-RefPtr<RenderNode> ListItemGroupElement::RequestListItemHeader(void)
-{
-    return headerElement_ ? AceType::DynamicCast<RenderNode>(headerElement_->GetRenderNode()) : nullptr;
+RefPtr<RenderNode> ListItemGroupElement::RequestListItemHeader(void) {
+  return headerElement_
+             ? AceType::DynamicCast<RenderNode>(headerElement_->GetRenderNode())
+             : nullptr;
 }
 
-RefPtr<RenderNode> ListItemGroupElement::RequestListItemFooter(void)
-{
-    return footerElement_ ? AceType::DynamicCast<RenderNode>(footerElement_->GetRenderNode()) : nullptr;
+RefPtr<RenderNode> ListItemGroupElement::RequestListItemFooter(void) {
+  return footerElement_
+             ? AceType::DynamicCast<RenderNode>(footerElement_->GetRenderNode())
+             : nullptr;
 }
 
-RefPtr<Element> ListItemGroupElement::GetListItemBySlot(size_t index)
-{
-    auto listItemElement = GetElementByIndex(index);
-    return listItemElement ? listItemElement : nullptr;
+RefPtr<Element> ListItemGroupElement::GetListItemBySlot(size_t index) {
+  auto listItemElement = GetElementByIndex(index);
+  return listItemElement ? listItemElement : nullptr;
 }
 
-void ListItemGroupElement::RecycleListItem(size_t index)
-{
-    ReleaseElementByIndex(index);
+void ListItemGroupElement::RecycleListItem(size_t index) {
+  ReleaseElementByIndex(index);
 }
 
-size_t ListItemGroupElement::TotalCount()
-{
-    return ElementProxyHost::TotalCount();
+size_t ListItemGroupElement::TotalCount() {
+  return ElementProxyHost::TotalCount();
 }
 
-void ListItemGroupElement::OnPostFlush()
-{
-    ReleaseRedundantComposeIds();
+void ListItemGroupElement::OnPostFlush() { ReleaseRedundantComposeIds(); }
+
+RefPtr<Element>
+ListItemGroupElement::OnUpdateElement(const RefPtr<Element> &element,
+                                      const RefPtr<Component> &component) {
+  return UpdateChild(element, component);
 }
 
-RefPtr<Element> ListItemGroupElement::OnUpdateElement(const RefPtr<Element>& element,
-    const RefPtr<Component>& component)
-{
-    return UpdateChild(element, component);
+RefPtr<Component> ListItemGroupElement::OnMakeEmptyComponent() {
+  return AceType::MakeRefPtr<ListItemComponent>();
 }
 
-RefPtr<Component> ListItemGroupElement::OnMakeEmptyComponent()
-{
-    return AceType::MakeRefPtr<ListItemComponent>();
-}
-
-void ListItemGroupElement::OnDataSourceUpdated(size_t startIndex)
-{
-    auto context = context_.Upgrade();
-    if (context) {
-        context->AddPostFlushListener(AceType::Claim(this));
-    }
-    if (renderListItemGroup_) {
-        renderListItemGroup_->RemoveAllItems();
-        renderListItemGroup_->MarkNeedLayout();
-    }
-    ElementProxyHost::OnDataSourceUpdated(startIndex);
+void ListItemGroupElement::OnDataSourceUpdated(size_t startIndex) {
+  auto context = context_.Upgrade();
+  if (context) {
+    context->AddPostFlushListener(AceType::Claim(this));
+  }
+  if (renderListItemGroup_) {
+    renderListItemGroup_->RemoveAllItems();
+    renderListItemGroup_->MarkNeedLayout();
+  }
+  ElementProxyHost::OnDataSourceUpdated(startIndex);
 }
 
 } // namespace OHOS::Ace::V2

@@ -23,46 +23,46 @@
 namespace OHOS::Ace {
 
 class NavigationBarElement : public ComposedElement, public FocusGroup {
-    DECLARE_ACE_TYPE(NavigationBarElement, ComposedElement, FocusGroup);
+  DECLARE_ACE_TYPE(NavigationBarElement, ComposedElement, FocusGroup);
 
 public:
-    explicit NavigationBarElement(const ComposeId& id) : ComposedElement(id) {}
-    ~NavigationBarElement() override = default;
+  explicit NavigationBarElement(const ComposeId &id) : ComposedElement(id) {}
+  ~NavigationBarElement() override = default;
 
-    void PerformBuild() override;
+  void PerformBuild() override;
 
 protected:
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override
-    {
-        return false;
-    };
+  bool RequestNextFocus(bool vertical, bool reverse,
+                        const Rect &rect) override {
+    return false;
+  };
 
-    void OnFocus() override
-    {
-        auto context = GetContext().Upgrade();
-        if (context) {
-            context->SetUseRootAnimation(true);
-        }
-        FocusGroup::OnFocus();
+  void OnFocus() override {
+    auto context = GetContext().Upgrade();
+    if (context) {
+      context->SetUseRootAnimation(true);
     }
+    FocusGroup::OnFocus();
+  }
 
-    void OnBlur() override
-    {
-        auto context = GetContext().Upgrade();
-        if (context) {
-            context->SetUseRootAnimation(false);
-        }
-        FocusGroup::OnBlur();
+  void OnBlur() override {
+    auto context = GetContext().Upgrade();
+    if (context) {
+      context->SetUseRootAnimation(false);
     }
+    FocusGroup::OnBlur();
+  }
 
 private:
 #ifndef WEARABLE_PRODUCT
-    EventMarker moreClickMarker_;
-    void BindMoreButtonClickEvent(const RefPtr<NavigationBarComponent>& navigationBar);
-    void BindClickEventToOptions(const RefPtr<NavigationBarComponent>& navigationBar);
+  EventMarker moreClickMarker_;
+  void
+  BindMoreButtonClickEvent(const RefPtr<NavigationBarComponent> &navigationBar);
+  void
+  BindClickEventToOptions(const RefPtr<NavigationBarComponent> &navigationBar);
 #endif
 
-    std::function<void(const std::string&)> menuSelectedEvent_;
+  std::function<void(const std::string &)> menuSelectedEvent_;
 };
 
 } // namespace OHOS::Ace

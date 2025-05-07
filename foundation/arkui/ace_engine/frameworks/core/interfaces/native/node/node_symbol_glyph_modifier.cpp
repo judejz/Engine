@@ -27,177 +27,146 @@
 
 namespace OHOS::Ace::NG {
 namespace {
-FontWeight ConvertStrToFontWeight(ArkUI_CharPtr weight, FontWeight defaultFontWeight = FontWeight::NORMAL)
-{
-    std::string weightStr(weight);
-    return StringUtils::StringToFontWeight(weightStr, defaultFontWeight);
+FontWeight
+ConvertStrToFontWeight(ArkUI_CharPtr weight,
+                       FontWeight defaultFontWeight = FontWeight::NORMAL) {
+  std::string weightStr(weight);
+  return StringUtils::StringToFontWeight(weightStr, defaultFontWeight);
 }
 
-FontWeight ConvertIntToFontWeight(ArkUI_Int32 weight)
-{
-    static const std::unordered_map<ArkUI_Int32, FontWeight> fontWeightMap = {
-        {100, FontWeight::W100},
-        {200, FontWeight::W200},
-        {300, FontWeight::W300},
-        {400, FontWeight::W400},
-        {500, FontWeight::W500},
-        {600, FontWeight::W600},
-        {700, FontWeight::W700},
-        {800, FontWeight::W800},
-        {900, FontWeight::W900},
-    };
-    auto weightFindIter = fontWeightMap.find(weight);
-    if (weightFindIter != fontWeightMap.end()) {
-        return weightFindIter->second;
-    }
-    return FontWeight::NORMAL;
+FontWeight ConvertIntToFontWeight(ArkUI_Int32 weight) {
+  static const std::unordered_map<ArkUI_Int32, FontWeight> fontWeightMap = {
+      {100, FontWeight::W100}, {200, FontWeight::W200}, {300, FontWeight::W300},
+      {400, FontWeight::W400}, {500, FontWeight::W500}, {600, FontWeight::W600},
+      {700, FontWeight::W700}, {800, FontWeight::W800}, {900, FontWeight::W900},
+  };
+  auto weightFindIter = fontWeightMap.find(weight);
+  if (weightFindIter != fontWeightMap.end()) {
+    return weightFindIter->second;
+  }
+  return FontWeight::NORMAL;
 }
 
-void SetFontColor(ArkUINodeHandle node, ArkUI_Uint32* color, int32_t size)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    std::vector<Color> colorArray;
-    for (int32_t i = 0; i < size; i++) {
-        colorArray.emplace_back(Color(color[i]));
-    }
-    SymbolModelNG::SetFontColor(frameNode, colorArray);
+void SetFontColor(ArkUINodeHandle node, ArkUI_Uint32 *color, int32_t size) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  std::vector<Color> colorArray;
+  for (int32_t i = 0; i < size; i++) {
+    colorArray.emplace_back(Color(color[i]));
+  }
+  SymbolModelNG::SetFontColor(frameNode, colorArray);
 }
 
-void ResetFontColor(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto theme = GetTheme<TextTheme>();
-    CHECK_NULL_VOID(theme);
-    Color fontColor = theme->GetTextStyle().GetTextColor();
-    std::vector<Color> colorArray = { fontColor };
-    SymbolModelNG::SetFontColor(frameNode, colorArray);
+void ResetFontColor(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto theme = GetTheme<TextTheme>();
+  CHECK_NULL_VOID(theme);
+  Color fontColor = theme->GetTextStyle().GetTextColor();
+  std::vector<Color> colorArray = {fontColor};
+  SymbolModelNG::SetFontColor(frameNode, colorArray);
 }
 
-void SetFontSize(ArkUINodeHandle node, ArkUI_Float32 fontSize, ArkUI_Int32 unit)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+void SetFontSize(ArkUINodeHandle node, ArkUI_Float32 fontSize,
+                 ArkUI_Int32 unit) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
 
-    if (fontSize < 0 || unitEnum < OHOS::Ace::DimensionUnit::PX || unitEnum > OHOS::Ace::DimensionUnit::CALC ||
-        unitEnum == OHOS::Ace::DimensionUnit::PERCENT) {
-        auto theme = GetTheme<TextTheme>();
-        CHECK_NULL_VOID(theme);
-        CalcDimension fontSize = theme->GetTextStyle().GetFontSize();
-        SymbolModelNG::SetFontSize(frameNode, fontSize);
-    } else {
-        SymbolModelNG::SetFontSize(frameNode, Dimension(fontSize, static_cast<OHOS::Ace::DimensionUnit>(unit)));
-    }
-}
-
-void ResetFontSize(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
+  if (fontSize < 0 || unitEnum < OHOS::Ace::DimensionUnit::PX ||
+      unitEnum > OHOS::Ace::DimensionUnit::CALC ||
+      unitEnum == OHOS::Ace::DimensionUnit::PERCENT) {
     auto theme = GetTheme<TextTheme>();
     CHECK_NULL_VOID(theme);
     CalcDimension fontSize = theme->GetTextStyle().GetFontSize();
     SymbolModelNG::SetFontSize(frameNode, fontSize);
+  } else {
+    SymbolModelNG::SetFontSize(
+        frameNode,
+        Dimension(fontSize, static_cast<OHOS::Ace::DimensionUnit>(unit)));
+  }
 }
 
-void SetFontWeightStr(ArkUINodeHandle node, ArkUI_CharPtr weight)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SymbolModelNG::SetFontWeight(frameNode, ConvertStrToFontWeight(weight));
+void ResetFontSize(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto theme = GetTheme<TextTheme>();
+  CHECK_NULL_VOID(theme);
+  CalcDimension fontSize = theme->GetTextStyle().GetFontSize();
+  SymbolModelNG::SetFontSize(frameNode, fontSize);
 }
 
-void SetFontWeight(ArkUINodeHandle node, ArkUI_Int32 weight)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SymbolModelNG::SetFontWeight(frameNode, ConvertIntToFontWeight(weight));
+void SetFontWeightStr(ArkUINodeHandle node, ArkUI_CharPtr weight) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SymbolModelNG::SetFontWeight(frameNode, ConvertStrToFontWeight(weight));
 }
 
-void ResetFontWeight(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SymbolModelNG::SetFontWeight(frameNode, Ace::FontWeight::NORMAL);
+void SetFontWeight(ArkUINodeHandle node, ArkUI_Int32 weight) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SymbolModelNG::SetFontWeight(frameNode, ConvertIntToFontWeight(weight));
 }
 
-void SetRenderingStrategy(ArkUINodeHandle node, ArkUI_Uint32 renderingStrategy)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SymbolModelNG::SetRenderingStrategy(frameNode, renderingStrategy);
+void ResetFontWeight(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SymbolModelNG::SetFontWeight(frameNode, Ace::FontWeight::NORMAL);
 }
 
-void ResetRenderingStrategy(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SymbolModelNG::SetRenderingStrategy(frameNode, 0);
+void SetRenderingStrategy(ArkUINodeHandle node,
+                          ArkUI_Uint32 renderingStrategy) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SymbolModelNG::SetRenderingStrategy(frameNode, renderingStrategy);
 }
 
-void SetEffectStrategy(ArkUINodeHandle node, ArkUI_Uint32 effectStrategy)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SymbolModelNG::SetSymbolEffect(frameNode, effectStrategy);
+void ResetRenderingStrategy(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SymbolModelNG::SetRenderingStrategy(frameNode, 0);
 }
 
-void ResetEffectStrategy(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SymbolModelNG::SetSymbolEffect(frameNode, 0);
+void SetEffectStrategy(ArkUINodeHandle node, ArkUI_Uint32 effectStrategy) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SymbolModelNG::SetSymbolEffect(frameNode, effectStrategy);
 }
 
-void SetSymbolId(ArkUINodeHandle node, ArkUI_Uint32 symbolId)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    SymbolModelNG::InitialSymbol(frameNode, symbolId);
+void ResetEffectStrategy(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SymbolModelNG::SetSymbolEffect(frameNode, 0);
 }
+
+void SetSymbolId(ArkUINodeHandle node, ArkUI_Uint32 symbolId) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  SymbolModelNG::InitialSymbol(frameNode, symbolId);
 }
+} // namespace
 
 namespace NodeModifier {
-const ArkUISymbolGlyphModifier* GetSymbolGlyphModifier()
-{
-    static const ArkUISymbolGlyphModifier modifier = {
-        SetFontColor,
-        ResetFontColor,
-        SetFontSize,
-        ResetFontSize,
-        SetFontWeightStr,
-        SetFontWeight,
-        ResetFontWeight,
-        SetRenderingStrategy,
-        ResetRenderingStrategy,
-        SetEffectStrategy,
-        ResetEffectStrategy,
-        SetSymbolId,
-    };
+const ArkUISymbolGlyphModifier *GetSymbolGlyphModifier() {
+  static const ArkUISymbolGlyphModifier modifier = {
+      SetFontColor,      ResetFontColor,       SetFontSize,
+      ResetFontSize,     SetFontWeightStr,     SetFontWeight,
+      ResetFontWeight,   SetRenderingStrategy, ResetRenderingStrategy,
+      SetEffectStrategy, ResetEffectStrategy,  SetSymbolId,
+  };
 
-    return &modifier;
+  return &modifier;
 }
 
-const CJUISymbolGlyphModifier* GetCJUISymbolGlyphModifier()
-{
-    static const CJUISymbolGlyphModifier modifier = {
-        SetFontColor,
-        ResetFontColor,
-        SetFontSize,
-        ResetFontSize,
-        SetFontWeightStr,
-        SetFontWeight,
-        ResetFontWeight,
-        SetRenderingStrategy,
-        ResetRenderingStrategy,
-        SetEffectStrategy,
-        ResetEffectStrategy,
-        SetSymbolId,
-    };
+const CJUISymbolGlyphModifier *GetCJUISymbolGlyphModifier() {
+  static const CJUISymbolGlyphModifier modifier = {
+      SetFontColor,      ResetFontColor,       SetFontSize,
+      ResetFontSize,     SetFontWeightStr,     SetFontWeight,
+      ResetFontWeight,   SetRenderingStrategy, ResetRenderingStrategy,
+      SetEffectStrategy, ResetEffectStrategy,  SetSymbolId,
+  };
 
-    return &modifier;
+  return &modifier;
 }
 } // namespace NodeModifier
 } // namespace OHOS::Ace::NG

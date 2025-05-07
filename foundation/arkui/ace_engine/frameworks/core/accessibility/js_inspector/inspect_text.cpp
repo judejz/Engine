@@ -18,33 +18,33 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectText::InspectText(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {}
+InspectText::InspectText(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectText::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("focusable", "false"));
+void InspectText::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("focusable", "false"));
 
-    // add for the styles
-    DeviceType deviceType = SystemProperties::GetDeviceType();
-    if (deviceType == DeviceType::PHONE) {
-        styles_.insert(std::make_pair("color", "#e5000000"));
-    } else if (deviceType == DeviceType::TV) {
-        styles_.insert(std::make_pair("color", "#e5ffffff"));
-    } else if (deviceType == DeviceType::WATCH) {
-        styles_.insert(std::make_pair("color", "#ffffffff"));
-    }
-    styles_.insert(std::make_pair("font-size", "30px"));
-    styles_.insert(std::make_pair("allow-scale", "true"));
-    styles_.insert(std::make_pair("letter-spacing", "0px"));
-    styles_.insert(std::make_pair("font-style", "normal"));
-    styles_.insert(std::make_pair("font-weight", "normal"));
-    styles_.insert(std::make_pair("text-decoration", "none"));
-    styles_.insert(std::make_pair("text-align", "start"));
-    styles_.insert(std::make_pair("line-height", "0px"));
-    styles_.insert(std::make_pair("text-overflow", "clip"));
-    styles_.insert(std::make_pair("font-family", "sans-serif"));
-    styles_.insert(std::make_pair("font-size-step", "1px"));
+  // add for the styles
+  DeviceType deviceType = SystemProperties::GetDeviceType();
+  if (deviceType == DeviceType::PHONE) {
+    styles_.insert(std::make_pair("color", "#e5000000"));
+  } else if (deviceType == DeviceType::TV) {
+    styles_.insert(std::make_pair("color", "#e5ffffff"));
+  } else if (deviceType == DeviceType::WATCH) {
+    styles_.insert(std::make_pair("color", "#ffffffff"));
+  }
+  styles_.insert(std::make_pair("font-size", "30px"));
+  styles_.insert(std::make_pair("allow-scale", "true"));
+  styles_.insert(std::make_pair("letter-spacing", "0px"));
+  styles_.insert(std::make_pair("font-style", "normal"));
+  styles_.insert(std::make_pair("font-weight", "normal"));
+  styles_.insert(std::make_pair("text-decoration", "none"));
+  styles_.insert(std::make_pair("text-align", "start"));
+  styles_.insert(std::make_pair("line-height", "0px"));
+  styles_.insert(std::make_pair("text-overflow", "clip"));
+  styles_.insert(std::make_pair("font-family", "sans-serif"));
+  styles_.insert(std::make_pair("font-size-step", "1px"));
 }
 } // namespace OHOS::Ace::Framework

@@ -31,42 +31,40 @@
 
 extern "C" {
 struct FFIAtCPackage {
-    void (*atCOHOSFFICJThrow)(const char* msg) = nullptr;
-    bool (*atCOHOSFFIExistFFIDataExist)(int64_t id) = nullptr;
-    bool (*atCOHOSFFIReleaseFFIData)(int64_t id) = nullptr;
-    bool (*atCOHOSFFIReleaseRemoteData)(int64_t id) = nullptr;
-    void (*atCOHOSFFICallbackInvoker)(int64_t lambdaId, int32_t argc, void** argv, void* res) = nullptr;
+  void (*atCOHOSFFICJThrow)(const char *msg) = nullptr;
+  bool (*atCOHOSFFIExistFFIDataExist)(int64_t id) = nullptr;
+  bool (*atCOHOSFFIReleaseFFIData)(int64_t id) = nullptr;
+  bool (*atCOHOSFFIReleaseRemoteData)(int64_t id) = nullptr;
+  void (*atCOHOSFFICallbackInvoker)(int64_t lambdaId, int32_t argc, void **argv,
+                                    void *res) = nullptr;
 };
 }
 
 class FFI_EXPORT CJFFIFnInvoker {
 public:
-    DISALLOW_COPY_AND_MOVE(CJFFIFnInvoker);
-    static CJFFIFnInvoker* GetInstance();
+  DISALLOW_COPY_AND_MOVE(CJFFIFnInvoker);
+  static CJFFIFnInvoker *GetInstance();
 
-    void RegisterCJFuncs(FFIAtCPackage funcs)
-    {
-        cjFFIFn_ = funcs;
-        fnLoaded_ = true;
-    }
+  void RegisterCJFuncs(FFIAtCPackage funcs) {
+    cjFFIFn_ = funcs;
+    fnLoaded_ = true;
+  }
 
-    const FFIAtCPackage& GetCJFuncs();
+  const FFIAtCPackage &GetCJFuncs();
 
-    bool CJFuncsLoaded() const
-    {
-        return fnLoaded_;
-    }
+  bool CJFuncsLoaded() const { return fnLoaded_; }
 
-    bool FFIDataExist(int64_t id) const;
-    bool ReleaseFFIData(int64_t id) const;
-    bool ReleaseRemoteData(int64_t id) const;
-    void ThrowCJError(const std::string& msg) const;
-    void InvokeLambda(int64_t lambdaId, int32_t argc, void** argv, void* result) const;
+  bool FFIDataExist(int64_t id) const;
+  bool ReleaseFFIData(int64_t id) const;
+  bool ReleaseRemoteData(int64_t id) const;
+  void ThrowCJError(const std::string &msg) const;
+  void InvokeLambda(int64_t lambdaId, int32_t argc, void **argv,
+                    void *result) const;
 
 private:
-    CJFFIFnInvoker() = default;
-    bool fnLoaded_ = false;
-    FFIAtCPackage cjFFIFn_;
+  CJFFIFnInvoker() = default;
+  bool fnLoaded_ = false;
+  FFIAtCPackage cjFFIFn_;
 };
 
 #endif // OHOS_FFI_CJ_FN_INVOKER_H

@@ -17,16 +17,18 @@
 #define PLUGINS_REQUEST_HEADER_NOTIFY_H
 
 #include "js_notify.h"
-#include <string>
 #include <map>
+#include <string>
 
 namespace OHOS::Plugin::Request {
 class HeaderNotify : public JsNotify {
 public:
-    explicit HeaderNotify(napi_env env, napi_value cb, Version version, Action action);
-    virtual ~HeaderNotify() = default;
+  explicit HeaderNotify(napi_env env, napi_value cb, Version version,
+                        Action action);
+  virtual ~HeaderNotify() = default;
 
-    void HandleCallback(napi_env env, napi_value cb, const std::string &param) override;
+  void HandleCallback(napi_env env, napi_value cb,
+                      const std::string &param) override;
 };
 } // namespace OHOS::Plugin::Request
 #endif // PLUGINS_REQUEST_HEADER_NOTIFY_H

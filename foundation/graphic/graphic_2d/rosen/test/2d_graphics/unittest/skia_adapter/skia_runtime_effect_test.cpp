@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
+#include "effect/runtime_effect.h"
 #include "skia_adapter/skia_runtime_effect.h"
 #include "skia_adapter/skia_runtime_shader_builder.h"
-#include "effect/runtime_effect.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -27,10 +27,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaRuntimeEffectTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaRuntimeEffectTest::SetUpTestCase() {}
@@ -44,12 +44,11 @@ void SkiaRuntimeEffectTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I91EQ7
  */
-HWTEST_F(SkiaRuntimeEffectTest, InitForShader001, TestSize.Level1)
-{
-    RuntimeEffectOptions op;
-    std::string s = "safd";
-    SkiaRuntimeEffect skiaRuntimeEffect;
-    skiaRuntimeEffect.InitForShader(s, op);
+HWTEST_F(SkiaRuntimeEffectTest, InitForShader001, TestSize.Level1) {
+  RuntimeEffectOptions op;
+  std::string s = "safd";
+  SkiaRuntimeEffect skiaRuntimeEffect;
+  skiaRuntimeEffect.InitForShader(s, op);
 }
 
 /**
@@ -58,11 +57,10 @@ HWTEST_F(SkiaRuntimeEffectTest, InitForShader001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EQ7
  */
-HWTEST_F(SkiaRuntimeEffectTest, InitForShader002, TestSize.Level1)
-{
-    std::string s = "safd";
-    SkiaRuntimeEffect skiaRuntimeEffect;
-    skiaRuntimeEffect.InitForShader(s);
+HWTEST_F(SkiaRuntimeEffectTest, InitForShader002, TestSize.Level1) {
+  std::string s = "safd";
+  SkiaRuntimeEffect skiaRuntimeEffect;
+  skiaRuntimeEffect.InitForShader(s);
 }
 
 /**
@@ -71,11 +69,10 @@ HWTEST_F(SkiaRuntimeEffectTest, InitForShader002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EQ7
  */
-HWTEST_F(SkiaRuntimeEffectTest, InitForBlender001, TestSize.Level1)
-{
-    std::string s = "safd";
-    SkiaRuntimeEffect skiaRuntimeEffect;
-    skiaRuntimeEffect.InitForBlender(s);
+HWTEST_F(SkiaRuntimeEffectTest, InitForBlender001, TestSize.Level1) {
+  std::string s = "safd";
+  SkiaRuntimeEffect skiaRuntimeEffect;
+  skiaRuntimeEffect.InitForBlender(s);
 }
 
 /**
@@ -84,10 +81,9 @@ HWTEST_F(SkiaRuntimeEffectTest, InitForBlender001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EQ7
  */
-HWTEST_F(SkiaRuntimeEffectTest, GetRuntimeEffect001, TestSize.Level1)
-{
-    SkiaRuntimeEffect skiaRuntimeEffect;
-    EXPECT_TRUE(skiaRuntimeEffect.GetRuntimeEffect() == nullptr);
+HWTEST_F(SkiaRuntimeEffectTest, GetRuntimeEffect001, TestSize.Level1) {
+  SkiaRuntimeEffect skiaRuntimeEffect;
+  EXPECT_TRUE(skiaRuntimeEffect.GetRuntimeEffect() == nullptr);
 }
 
 /**
@@ -96,12 +92,11 @@ HWTEST_F(SkiaRuntimeEffectTest, GetRuntimeEffect001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EQ7
  */
-HWTEST_F(SkiaRuntimeEffectTest, MakeShader001, TestSize.Level1)
-{
-    SkiaRuntimeShaderBuilder skiaRuntimeShaderBuilder;
-    skiaRuntimeShaderBuilder.MakeShader(nullptr, false);
-    Matrix matrix;
-    skiaRuntimeShaderBuilder.MakeShader(&matrix, false);
+HWTEST_F(SkiaRuntimeEffectTest, MakeShader001, TestSize.Level1) {
+  SkiaRuntimeShaderBuilder skiaRuntimeShaderBuilder;
+  skiaRuntimeShaderBuilder.MakeShader(nullptr, false);
+  Matrix matrix;
+  skiaRuntimeShaderBuilder.MakeShader(&matrix, false);
 }
 
 /**
@@ -110,13 +105,12 @@ HWTEST_F(SkiaRuntimeEffectTest, MakeShader001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EQ7
  */
-HWTEST_F(SkiaRuntimeEffectTest, SetRuntimeEffect001, TestSize.Level1)
-{
-    SkiaRuntimeEffect skiaRuntimeEffect;
-    sk_sp<SkRuntimeEffect> effect;
-    skiaRuntimeEffect.SetRuntimeEffect(effect);
-    auto effect2 = skiaRuntimeEffect.GetRuntimeEffect();
-    ASSERT_TRUE(effect == effect2);
+HWTEST_F(SkiaRuntimeEffectTest, SetRuntimeEffect001, TestSize.Level1) {
+  SkiaRuntimeEffect skiaRuntimeEffect;
+  sk_sp<SkRuntimeEffect> effect;
+  skiaRuntimeEffect.SetRuntimeEffect(effect);
+  auto effect2 = skiaRuntimeEffect.GetRuntimeEffect();
+  ASSERT_TRUE(effect == effect2);
 }
 
 /**
@@ -125,11 +119,10 @@ HWTEST_F(SkiaRuntimeEffectTest, SetRuntimeEffect001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EQ7
  */
-HWTEST_F(SkiaRuntimeEffectTest, InitForES3Shader001, TestSize.Level1)
-{
-    std::string s1 = "safd";
-    SkiaRuntimeEffect skiaRuntimeEffect;
-    skiaRuntimeEffect.InitForES3Shader(s1);
+HWTEST_F(SkiaRuntimeEffectTest, InitForES3Shader001, TestSize.Level1) {
+  std::string s1 = "safd";
+  SkiaRuntimeEffect skiaRuntimeEffect;
+  skiaRuntimeEffect.InitForES3Shader(s1);
 }
 } // namespace Drawing
 } // namespace Rosen

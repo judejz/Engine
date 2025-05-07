@@ -17,8 +17,8 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_FIELD_TEXT_SELECTOR_H
 
 #include <cstdint>
-#include <string>
 #include <functional>
+#include <string>
 
 #include "base/geometry/ng/offset_t.h"
 #include "base/geometry/ng/rect_t.h"
@@ -33,229 +33,203 @@ namespace OHOS::Ace::NG {
 using OnAccessibilityCallback = std::function<void()>;
 
 enum class CaretUpdateType {
-    PRESSED,
-    LONG_PRESSED,
-    ICON_PRESSED,
-    DEL,
-    EVENT,
-    HANDLE_MOVE,
-    HANDLE_MOVE_DONE,
-    INPUT,
-    NONE,
-    RIGHT_CLICK,
-    VISIBLE_PASSWORD_ICON,
-    DOUBLE_CLICK
+  PRESSED,
+  LONG_PRESSED,
+  ICON_PRESSED,
+  DEL,
+  EVENT,
+  HANDLE_MOVE,
+  HANDLE_MOVE_DONE,
+  INPUT,
+  NONE,
+  RIGHT_CLICK,
+  VISIBLE_PASSWORD_ICON,
+  DOUBLE_CLICK
 };
 /**
  * Stands for selection indexes
- * We use base/destination to indicate the start/end position because of uncertain direction.
+ * We use base/destination to indicate the start/end position because of
+ * uncertain direction.
  */
 struct HandleInfo {
-    int32_t index = 0;
-    RectF rect;
+  int32_t index = 0;
+  RectF rect;
 
-    void AddRectY(float deltaY)
-    {
-        auto newOffset = rect.GetOffset();
-        newOffset.AddY(deltaY);
-        rect.SetOffset(newOffset);
-    }
+  void AddRectY(float deltaY) {
+    auto newOffset = rect.GetOffset();
+    newOffset.AddY(deltaY);
+    rect.SetOffset(newOffset);
+  }
 
-    void AddRectX(float deltaX)
-    {
-        auto newOffset = rect.GetOffset();
-        newOffset.AddX(deltaX);
-        rect.SetOffset(newOffset);
-    }
+  void AddRectX(float deltaX) {
+    auto newOffset = rect.GetOffset();
+    newOffset.AddX(deltaX);
+    rect.SetOffset(newOffset);
+  }
 };
 struct TextSelector {
-    TextSelector() = default;
-    TextSelector(int32_t base, int32_t destination) : baseOffset(base), destinationOffset(destination) {}
+  TextSelector() = default;
+  TextSelector(int32_t base, int32_t destination)
+      : baseOffset(base), destinationOffset(destination) {}
 
-    void SetOnAccessibility(OnAccessibilityCallback&& onAccessibilityCallback)
-    {
-        if (onAccessibilityCallback) {
-            onAccessibilityCallback_ = std::move(onAccessibilityCallback);
-        }
+  void SetOnAccessibility(OnAccessibilityCallback &&onAccessibilityCallback) {
+    if (onAccessibilityCallback) {
+      onAccessibilityCallback_ = std::move(onAccessibilityCallback);
     }
+  }
 
-    void FireAccessibilityCallback() const
-    {
-        if (onAccessibilityCallback_) {
-            onAccessibilityCallback_();
-        }
+  void FireAccessibilityCallback() const {
+    if (onAccessibilityCallback_) {
+      onAccessibilityCallback_();
     }
+  }
 
-    void Update(int32_t base, int32_t destination)
-    {
-        if (base == baseOffset && destination == destinationOffset) {
-            return;
-        }
-        bool isChanged = baseOffset != destinationOffset || base != destination;
-        baseOffset = base;
-        destinationOffset = destination;
-        if (isChanged) {
-            FireAccessibilityCallback();
-        }
+  void Update(int32_t base, int32_t destination) {
+    if (base == baseOffset && destination == destinationOffset) {
+      return;
     }
-
-    // Usually called when none is selected.
-    void Update(int32_t both)
-    {
-        if ((baseOffset != both) || (destinationOffset != both)) {
-            if (baseOffset != destinationOffset) {
-                FireAccessibilityCallback();
-            }
-        }
-        baseOffset = both;
-        destinationOffset = both;
+    bool isChanged = baseOffset != destinationOffset || base != destination;
+    baseOffset = base;
+    destinationOffset = destination;
+    if (isChanged) {
+      FireAccessibilityCallback();
     }
+  }
 
-    void ReverseTextSelector()
-    {
-        if (baseOffset > destinationOffset) {
-            Update(destinationOffset, baseOffset);
-        }
+  // Usually called when none is selected.
+  void Update(int32_t both) {
+    if ((baseOffset != both) || (destinationOffset != both)) {
+      if (baseOffset != destinationOffset) {
+        FireAccessibilityCallback();
+      }
     }
+    baseOffset = both;
+    destinationOffset = both;
+  }
 
-    bool operator==(const TextSelector& other) const
-    {
-        return baseOffset == other.baseOffset && destinationOffset == other.destinationOffset;
+  void ReverseTextSelector() {
+    if (baseOffset > destinationOffset) {
+      Update(destinationOffset, baseOffset);
     }
+  }
 
-    bool operator!=(const TextSelector& other) const
-    {
-        return !operator==(other);
-    }
+  bool operator==(const TextSelector &other) const {
+    return baseOffset == other.baseOffset &&
+           destinationOffset == other.destinationOffset;
+  }
 
-    inline int32_t GetTextStart() const
-    {
-        return std::min(baseOffset, destinationOffset);
-    }
+  bool operator!=(const TextSelector &other) const {
+    return !operator==(other);
+  }
 
-    inline int32_t GetTextEnd() const
-    {
-        return std::max(baseOffset, destinationOffset);
-    }
+  inline int32_t GetTextStart() const {
+    return std::min(baseOffset, destinationOffset);
+  }
 
-    inline int32_t GetStart() const
-    {
-        return baseOffset;
-    }
+  inline int32_t GetTextEnd() const {
+    return std::max(baseOffset, destinationOffset);
+  }
 
-    inline int32_t GetEnd() const
-    {
-        return destinationOffset;
-    }
+  inline int32_t GetStart() const { return baseOffset; }
 
-    inline bool IsValid() const
-    {
-        return baseOffset > -1 && destinationOffset > -1;
-    }
+  inline int32_t GetEnd() const { return destinationOffset; }
 
-    inline bool SelectNothing() const
-    {
-        return !IsValid() || baseOffset == destinationOffset;
-    }
+  inline bool IsValid() const {
+    return baseOffset > -1 && destinationOffset > -1;
+  }
 
-    bool MoveSelectionLeft()
-    {
-        destinationOffset = std::max(0, destinationOffset - 1);
-        return destinationOffset == baseOffset;
-    }
+  inline bool SelectNothing() const {
+    return !IsValid() || baseOffset == destinationOffset;
+  }
 
-    bool MoveSelectionRight()
-    {
-        destinationOffset = std::min(charCount, destinationOffset + 1);
-        return destinationOffset == baseOffset;
-    }
+  bool MoveSelectionLeft() {
+    destinationOffset = std::max(0, destinationOffset - 1);
+    return destinationOffset == baseOffset;
+  }
 
-    double GetSelectHeight() const
-    {
-        return std::max(firstHandle.Height(), secondHandle.Height());
-    }
+  bool MoveSelectionRight() {
+    destinationOffset = std::min(charCount, destinationOffset + 1);
+    return destinationOffset == baseOffset;
+  }
 
-    bool StartEqualToDest() const
-    {
-        return baseOffset == destinationOffset;
-    }
+  double GetSelectHeight() const {
+    return std::max(firstHandle.Height(), secondHandle.Height());
+  }
 
-    bool StartGreaterDest() const
-    {
-        return baseOffset > destinationOffset;
-    }
+  bool StartEqualToDest() const { return baseOffset == destinationOffset; }
 
-    std::string ToString()
-    {
-        std::string result;
-        result.append("baseOffset: ");
-        result.append(std::to_string(baseOffset));
-        result.append(", selectionBaseOffset: ");
-        result.append(selectionBaseOffset.ToString());
-        result.append(", destinationOffset: ");
-        result.append(std::to_string(destinationOffset));
-        result.append(", selectionDestinationOffset: ");
-        result.append(selectionDestinationOffset.ToString());
-        result.append(", firstHandle: ");
-        result.append(firstHandle.ToString());
-        result.append(", secondHandle: ");
-        result.append(secondHandle.ToString());
-        result.append(", firstHandleOffset_: ");
-        result.append(firstHandleOffset_.ToString());
-        result.append(", secondHandleOffset_: ");
-        result.append(secondHandleOffset_.ToString());
-        return result;
-    }
+  bool StartGreaterDest() const { return baseOffset > destinationOffset; }
 
-    // May larger than, smaller than or equal to destinationOffset.
-    int32_t baseOffset = -1;
-    OffsetF selectionBaseOffset;
+  std::string ToString() {
+    std::string result;
+    result.append("baseOffset: ");
+    result.append(std::to_string(baseOffset));
+    result.append(", selectionBaseOffset: ");
+    result.append(selectionBaseOffset.ToString());
+    result.append(", destinationOffset: ");
+    result.append(std::to_string(destinationOffset));
+    result.append(", selectionDestinationOffset: ");
+    result.append(selectionDestinationOffset.ToString());
+    result.append(", firstHandle: ");
+    result.append(firstHandle.ToString());
+    result.append(", secondHandle: ");
+    result.append(secondHandle.ToString());
+    result.append(", firstHandleOffset_: ");
+    result.append(firstHandleOffset_.ToString());
+    result.append(", secondHandleOffset_: ");
+    result.append(secondHandleOffset_.ToString());
+    return result;
+  }
 
-    // When paints caret, this is where the caret position is.
-    int32_t destinationOffset = -1;
-    OffsetF selectionDestinationOffset;
+  // May larger than, smaller than or equal to destinationOffset.
+  int32_t baseOffset = -1;
+  OffsetF selectionBaseOffset;
 
-    int32_t charCount = 0;
-    RectF firstHandle;
-    RectF secondHandle;
-    OffsetF firstHandleOffset_;
-    OffsetF secondHandleOffset_;
-    OnAccessibilityCallback onAccessibilityCallback_;
+  // When paints caret, this is where the caret position is.
+  int32_t destinationOffset = -1;
+  OffsetF selectionDestinationOffset;
+
+  int32_t charCount = 0;
+  RectF firstHandle;
+  RectF secondHandle;
+  OffsetF firstHandleOffset_;
+  OffsetF secondHandleOffset_;
+  OnAccessibilityCallback onAccessibilityCallback_;
 };
 
 enum class TextSpanType : int32_t {
-    TEXT = 0,
-    IMAGE,
-    MIXED,
-    BUILDER,
-    NONE,
+  TEXT = 0,
+  IMAGE,
+  MIXED,
+  BUILDER,
+  NONE,
 };
 
 enum class TextResponseType : int32_t {
-    RIGHT_CLICK = 0,
-    LONG_PRESS,
-    SELECTED_BY_MOUSE,
-    NONE,
+  RIGHT_CLICK = 0,
+  LONG_PRESS,
+  SELECTED_BY_MOUSE,
+  NONE,
 };
 
 struct SelectMenuParam {
-    std::function<void(int32_t, int32_t)> onAppear;
-    std::function<void()> onDisappear;
+  std::function<void(int32_t, int32_t)> onAppear;
+  std::function<void()> onDisappear;
 };
 
 struct SelectionMenuParams {
-    TextSpanType type;
-    std::function<void()> buildFunc;
-    std::function<void(int32_t, int32_t)> onAppear;
-    std::function<void()> onDisappear;
-    TextResponseType responseType;
+  TextSpanType type;
+  std::function<void()> buildFunc;
+  std::function<void(int32_t, int32_t)> onAppear;
+  std::function<void()> onDisappear;
+  TextResponseType responseType;
 
-    SelectionMenuParams(TextSpanType _type, std::function<void()> _buildFunc,
-        std::function<void(int32_t, int32_t)> _onAppear, std::function<void()> _onDisappear,
-        TextResponseType _responseType)
-        : type(_type), buildFunc(_buildFunc), onAppear(_onAppear), onDisappear(_onDisappear),
-          responseType(_responseType)
-    {}
+  SelectionMenuParams(TextSpanType _type, std::function<void()> _buildFunc,
+                      std::function<void(int32_t, int32_t)> _onAppear,
+                      std::function<void()> _onDisappear,
+                      TextResponseType _responseType)
+      : type(_type), buildFunc(_buildFunc), onAppear(_onAppear),
+        onDisappear(_onDisappear), responseType(_responseType) {}
 };
 
 } // namespace OHOS::Ace::NG

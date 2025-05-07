@@ -20,33 +20,28 @@
 
 namespace OHOS::Ace {
 
-
-RefPtr<RenderNode> RenderScoring::Create()
-{
-    return AceType::MakeRefPtr<RenderScoring>();
+RefPtr<RenderNode> RenderScoring::Create() {
+  return AceType::MakeRefPtr<RenderScoring>();
 }
 
-void RenderScoring::Update(const RefPtr<Component>& component)
-{
-    auto scoring = AceType::DynamicCast<ScoringComponent>(component);
-    if (!scoring) {
-        return;
-    }
+void RenderScoring::Update(const RefPtr<Component> &component) {
+  auto scoring = AceType::DynamicCast<ScoringComponent>(component);
+  if (!scoring) {
+    return;
+  }
 
-    name_ = scoring->GetName();
-    pageName_ = scoring->GetPageName();
+  name_ = scoring->GetName();
+  pageName_ = scoring->GetPageName();
 }
 
-void RenderScoring::PerformLayout()
-{
-    ACE_SCORING_COMPONENT(pageName_, name_, "Layout");
-    RenderProxy::PerformLayout();
+void RenderScoring::PerformLayout() {
+  ACE_SCORING_COMPONENT(pageName_, name_, "Layout");
+  RenderProxy::PerformLayout();
 }
 
-void RenderScoring::Paint(RenderContext& context, const Offset& offset)
-{
-    ACE_SCORING_COMPONENT(pageName_, name_, "Render");
-    RenderProxy::Paint(context, offset);
+void RenderScoring::Paint(RenderContext &context, const Offset &offset) {
+  ACE_SCORING_COMPONENT(pageName_, name_, "Render");
+  RenderProxy::Paint(context, offset);
 }
 
 } // namespace OHOS::Ace

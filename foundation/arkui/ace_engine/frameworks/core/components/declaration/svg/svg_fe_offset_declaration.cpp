@@ -21,35 +21,37 @@ namespace OHOS::Ace {
 
 using namespace Framework;
 
-void SvgFeOffsetDeclaration::InitSpecialized()
-{
-    AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_FE_OFFSET_ATTR);
+void SvgFeOffsetDeclaration::InitSpecialized() {
+  AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_FE_OFFSET_ATTR);
 }
 
-void SvgFeOffsetDeclaration::InitializeStyle()
-{
-    // self attribute must be initialized first. Otherwise, may be initialized as a base attribute.
-    MaybeResetAttribute<SvgFeOffsetAttribute>(AttributeTag::SPECIALIZED_ATTR);
+void SvgFeOffsetDeclaration::InitializeStyle() {
+  // self attribute must be initialized first. Otherwise, may be initialized as
+  // a base attribute.
+  MaybeResetAttribute<SvgFeOffsetAttribute>(AttributeTag::SPECIALIZED_ATTR);
 }
 
-bool SvgFeOffsetDeclaration::SetSpecializedValue(const std::pair<std::string, std::string>& attr)
-{
-    static const LinearMapNode<void (*)(const std::string&, SvgFeOffsetDeclaration&)> attrs[] = {
-        { DOM_SVG_DX,
-            [](const std::string& val, SvgFeOffsetDeclaration& declaration) {
-                declaration.SetDx(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_DY,
-            [](const std::string& val, SvgFeOffsetDeclaration& declaration) {
-                declaration.SetDy(declaration.ParseDimension(val));
-            } },
-    };
-    auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
-    if (attrIter != -1) {
-        attrs[attrIter].value(attr.second, *this);
-        return true;
-    }
-    return SvgFeDeclaration::SetSpecializedValue(attr);
+bool SvgFeOffsetDeclaration::SetSpecializedValue(
+    const std::pair<std::string, std::string> &attr) {
+  static const LinearMapNode<void (*)(const std::string &,
+                                      SvgFeOffsetDeclaration &)>
+      attrs[] = {
+          {DOM_SVG_DX,
+           [](const std::string &val, SvgFeOffsetDeclaration &declaration) {
+             declaration.SetDx(declaration.ParseDimension(val));
+           }},
+          {DOM_SVG_DY,
+           [](const std::string &val, SvgFeOffsetDeclaration &declaration) {
+             declaration.SetDy(declaration.ParseDimension(val));
+           }},
+      };
+  auto attrIter =
+      BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
+  if (attrIter != -1) {
+    attrs[attrIter].value(attr.second, *this);
+    return true;
+  }
+  return SvgFeDeclaration::SetSpecializedValue(attr);
 }
 
 } // namespace OHOS::Ace

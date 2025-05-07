@@ -24,21 +24,22 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT CalendarLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(CalendarLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(CalendarLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    CalendarLayoutAlgorithm() {}
-    ~CalendarLayoutAlgorithm() override = default;
+  CalendarLayoutAlgorithm() {}
+  ~CalendarLayoutAlgorithm() override = default;
 
-    void OnReset() override {}
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  void OnReset() override {}
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
 private:
-    float maxWidth_ = 0.0f;
-    float maxHeight_ = 0.0f;
+  float maxWidth_ = 0.0f;
+  float maxHeight_ = 0.0f;
 
-    ACE_DISALLOW_COPY_AND_MOVE(CalendarLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(CalendarLayoutAlgorithm);
 };
 
 } // namespace OHOS::Ace::NG

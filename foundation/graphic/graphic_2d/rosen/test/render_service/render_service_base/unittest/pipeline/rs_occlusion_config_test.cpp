@@ -25,10 +25,10 @@ namespace OHOS {
 namespace Rosen {
 class RSOcclusionConfigTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSOcclusionConfigTest::SetUpTestCase() {}
@@ -42,13 +42,12 @@ void RSOcclusionConfigTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSOcclusionConfigTest, IsAlphaWindow001, TestSize.Level1)
-{
-    std::string win = "test";
-    RSOcclusionConfig::GetInstance().IsAlphaWindow(win);
+HWTEST_F(RSOcclusionConfigTest, IsAlphaWindow001, TestSize.Level1) {
+  std::string win = "test";
+  RSOcclusionConfig::GetInstance().IsAlphaWindow(win);
 
-    std::string winTwo = "StatusBar";
-    ASSERT_TRUE(RSOcclusionConfig::GetInstance().IsAlphaWindow(winTwo));
+  std::string winTwo = "StatusBar";
+  ASSERT_TRUE(RSOcclusionConfig::GetInstance().IsAlphaWindow(winTwo));
 }
 
 } // namespace Rosen

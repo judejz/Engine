@@ -16,24 +16,24 @@
 #ifndef RENDER_SERVICE_PIPELINE_RS_UNI_RENDER_LISTENER_H
 #define RENDER_SERVICE_PIPELINE_RS_UNI_RENDER_LISTENER_H
 
-#include <memory>
-#include <mutex>
-#include <ibuffer_consumer_listener.h>
 #include "common/rs_common_def.h"
 #include "pipeline/rs_display_render_node.h"
 #include "pipeline/rs_processor.h"
 #include "pipeline/rs_surface_handler.h"
+#include <ibuffer_consumer_listener.h>
+#include <memory>
+#include <mutex>
 
 namespace OHOS {
 namespace Rosen {
 class RSUniRenderListener : public IBufferConsumerListener {
 public:
-    RSUniRenderListener(std::weak_ptr<RSSurfaceHandler> surfaceHandler);
-    ~RSUniRenderListener() override;
-    void OnBufferAvailable() override;
+  RSUniRenderListener(std::weak_ptr<RSSurfaceHandler> surfaceHandler);
+  ~RSUniRenderListener() override;
+  void OnBufferAvailable() override;
 
 private:
-    std::weak_ptr<RSSurfaceHandler> surfaceHandler_;
+  std::weak_ptr<RSSurfaceHandler> surfaceHandler_;
 };
 } // namespace Rosen
 } // namespace OHOS

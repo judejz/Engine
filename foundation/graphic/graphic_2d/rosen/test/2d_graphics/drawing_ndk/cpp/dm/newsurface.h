@@ -23,10 +23,10 @@
 
 class NewSurfaceGM : public TestBase {
 public:
-    NewSurfaceGM();
-    ~NewSurfaceGM() override {};
+  NewSurfaceGM();
+  ~NewSurfaceGM() override{};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
 };
 #endif // NEWSURFACEGM_H

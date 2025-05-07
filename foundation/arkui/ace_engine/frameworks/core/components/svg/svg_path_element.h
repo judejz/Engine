@@ -22,7 +22,7 @@
 namespace OHOS::Ace {
 
 class SvgPathElement : public ComponentGroupElement {
-    DECLARE_ACE_TYPE(SvgPathElement, ComponentGroupElement);
+  DECLARE_ACE_TYPE(SvgPathElement, ComponentGroupElement);
 };
 
 } // namespace OHOS::Ace

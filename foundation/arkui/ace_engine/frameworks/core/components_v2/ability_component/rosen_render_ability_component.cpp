@@ -24,24 +24,23 @@ namespace OHOS::Ace::V2 {
 RosenRenderAbilityComponent::RosenRenderAbilityComponent() = default;
 RosenRenderAbilityComponent::~RosenRenderAbilityComponent() = default;
 
-void RosenRenderAbilityComponent::Paint(RenderContext& context, const Offset& offset)
-{
-    SyncGeometryProperties();
-    V2::RenderAbilityComponent::Paint(context, offset);
+void RosenRenderAbilityComponent::Paint(RenderContext &context,
+                                        const Offset &offset) {
+  SyncGeometryProperties();
+  V2::RenderAbilityComponent::Paint(context, offset);
 }
 
-void RosenRenderAbilityComponent::SyncGeometryProperties()
-{
-    if (!IsTailRenderNode()) {
-        return;
-    }
-    auto rsNode = GetRSNode();
-    if (!rsNode) {
-        return;
-    }
+void RosenRenderAbilityComponent::SyncGeometryProperties() {
+  if (!IsTailRenderNode()) {
+    return;
+  }
+  auto rsNode = GetRSNode();
+  if (!rsNode) {
+    return;
+  }
 
-    auto size = GetLayoutSize();
-    rsNode->SetBounds(0.0, 0.0, size.Width(), size.Height());
+  auto size = GetLayoutSize();
+  rsNode->SetBounds(0.0, 0.0, size.Width(), size.Height());
 }
 
 } // namespace OHOS::Ace::V2

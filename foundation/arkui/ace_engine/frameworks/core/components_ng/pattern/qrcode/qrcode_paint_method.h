@@ -25,23 +25,22 @@
 namespace OHOS::Ace::NG {
 
 class QRCodePaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(QRCodePaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(QRCodePaintMethod, NodePaintMethod)
 
 public:
-    QRCodePaintMethod(float qrCodeSize, const RefPtr<QRCodeModifier>& qrCodeModifier)
-        : qrCodeSize_(qrCodeSize), qrCodeModifier_(qrCodeModifier)
-    {}
-    ~QRCodePaintMethod() override = default;
-    RefPtr<Modifier> GetContentModifier(PaintWrapper* paintWrapper) override
-    {
-        CHECK_NULL_RETURN(qrCodeModifier_, nullptr);
-        return qrCodeModifier_;
-    }
-    void UpdateContentModifier(PaintWrapper* paintWrapper) override;
+  QRCodePaintMethod(float qrCodeSize,
+                    const RefPtr<QRCodeModifier> &qrCodeModifier)
+      : qrCodeSize_(qrCodeSize), qrCodeModifier_(qrCodeModifier) {}
+  ~QRCodePaintMethod() override = default;
+  RefPtr<Modifier> GetContentModifier(PaintWrapper *paintWrapper) override {
+    CHECK_NULL_RETURN(qrCodeModifier_, nullptr);
+    return qrCodeModifier_;
+  }
+  void UpdateContentModifier(PaintWrapper *paintWrapper) override;
 
 private:
-    float qrCodeSize_ = 0.0f;
-    RefPtr<QRCodeModifier> qrCodeModifier_;
+  float qrCodeSize_ = 0.0f;
+  RefPtr<QRCodeModifier> qrCodeModifier_;
 };
 
 } // namespace OHOS::Ace::NG

@@ -17,187 +17,141 @@
 
 namespace OHOS::Ace {
 namespace {
-constexpr InternalResource::ResourceId ERROR_VALUE_RESOURCE_ID = InternalResource::ResourceId::NO_ID;
+constexpr InternalResource::ResourceId ERROR_VALUE_RESOURCE_ID =
+    InternalResource::ResourceId::NO_ID;
 constexpr double BLEND_ALPHA_MAX = 1.0;
 constexpr double DIMENSION_DEFALUT = 10.0;
 constexpr int32_t INT_DEFALUT = 5;
-const ResValueWrapper ERROR_VALUE = { .type = ThemeConstantsType::ERROR };
+const ResValueWrapper ERROR_VALUE = {.type = ThemeConstantsType::ERROR};
 } // namespace
-void ThemeConstants::InitDeviceType()
-{
+void ThemeConstants::InitDeviceType() {}
+
+const ResValueWrapper *ThemeConstants::GetPlatformConstants(uint32_t key) {
+  return nullptr;
 }
 
-const ResValueWrapper* ThemeConstants::GetPlatformConstants(uint32_t key)
-{
-    return nullptr;
+Color ThemeConstants::GetColor(uint32_t key) const { return Color::RED; }
+
+Color ThemeConstants::GetColorByName(const std::string &resName) const {
+  return Color::RED;
 }
 
-Color ThemeConstants::GetColor(uint32_t key) const
-{
-    return Color::RED;
+Dimension ThemeConstants::GetDimension(uint32_t key) const {
+  return Dimension(DIMENSION_DEFALUT);
 }
 
-Color ThemeConstants::GetColorByName(const std::string& resName) const
-{
-    return Color::RED;
+Dimension ThemeConstants::GetDimensionByName(const std::string &resName) const {
+  return Dimension(DIMENSION_DEFALUT);
 }
 
-Dimension ThemeConstants::GetDimension(uint32_t key) const
-{
-    return Dimension(DIMENSION_DEFALUT);
+int32_t ThemeConstants::GetInt(uint32_t key) const { return INT_DEFALUT; }
+
+int32_t ThemeConstants::GetIntByName(const std::string &resName) const {
+  return 0;
 }
 
-Dimension ThemeConstants::GetDimensionByName(const std::string& resName) const
-{
-    return Dimension(DIMENSION_DEFALUT);
+double ThemeConstants::GetDouble(uint32_t key) const { return 0; }
+
+double ThemeConstants::GetDoubleByName(const std::string &resName) const {
+  return 0;
 }
 
-int32_t ThemeConstants::GetInt(uint32_t key) const
-{
-    return INT_DEFALUT;
+std::string ThemeConstants::GetString(uint32_t key) const { return ""; }
+
+std::string ThemeConstants::GetStringByName(const std::string &resName) const {
+  return "";
 }
 
-int32_t ThemeConstants::GetIntByName(const std::string& resName) const
-{
-    return 0;
+std::string ThemeConstants::GetPluralString(uint32_t key, int count) const {
+  return "";
 }
 
-double ThemeConstants::GetDouble(uint32_t key) const
-{
-    return 0;
+std::string ThemeConstants::GetPluralStringByName(const std::string &resName,
+                                                  int count) const {
+  return "";
 }
 
-double ThemeConstants::GetDoubleByName(const std::string& resName) const
-{
-    return 0;
+std::vector<std::string> ThemeConstants::GetStringArray(uint32_t key) const {
+  return {};
 }
 
-std::string ThemeConstants::GetString(uint32_t key) const
-{
-    return "";
+std::vector<std::string>
+ThemeConstants::GetStringArrayByName(const std::string &resName) const {
+  return {};
 }
 
-std::string ThemeConstants::GetStringByName(const std::string& resName) const
-{
-    return "";
+std::string ThemeConstants::GetMediaPath(uint32_t key) const { return ""; }
+
+std::string
+ThemeConstants::GetMediaPathByName(const std::string &resName) const {
+  return "";
 }
 
-std::string ThemeConstants::GetPluralString(uint32_t key, int count) const
-{
-    return "";
+std::string ThemeConstants::GetRawfile(const std::string &fileName) const {
+  return "";
 }
 
-std::string ThemeConstants::GetPluralStringByName(const std::string& resName, int count) const
-{
-    return "";
+bool ThemeConstants::GetRawFileDescription(
+    const std::string &rawfileName,
+    RawfileDescription &rawfileDescription) const {
+  return false;
 }
 
-std::vector<std::string> ThemeConstants::GetStringArray(uint32_t key) const
-{
-    return {};
+bool ThemeConstants::GetMediaById(const int32_t &resId,
+                                  std::string &mediaPath) const {
+  return false;
 }
 
-std::vector<std::string> ThemeConstants::GetStringArrayByName(const std::string& resName) const
-{
-    return {};
+bool ThemeConstants::GetBoolean(uint32_t key) const { return false; }
+
+bool ThemeConstants::GetBooleanByName(const std::string &resName) const {
+  return false;
 }
 
-std::string ThemeConstants::GetMediaPath(uint32_t key) const
-{
-    return "";
+uint32_t ThemeConstants::GetSymbolByName(const char *name) const { return -1; }
+
+std::vector<uint32_t> ThemeConstants::GetIntArray(uint32_t key) const {
+  return {};
 }
 
-std::string ThemeConstants::GetMediaPathByName(const std::string& resName) const
-{
-    return "";
+std::vector<uint32_t>
+ThemeConstants::GetIntArrayByName(const std::string &resName) const {
+  return {};
 }
 
-std::string ThemeConstants::GetRawfile(const std::string& fileName) const
-{
-    return "";
+bool ThemeConstants::GetResourceIdByName(const std::string &resName,
+                                         const std::string &resType,
+                                         uint32_t &resId) const {
+  return false;
 }
 
-bool ThemeConstants::GetRawFileDescription(const std::string& rawfileName, RawfileDescription& rawfileDescription) const
-{
-    return false;
+InternalResource::ResourceId ThemeConstants::GetResourceId(uint32_t key) const {
+  return ERROR_VALUE_RESOURCE_ID;
 }
 
-bool ThemeConstants::GetMediaById(const int32_t& resId, std::string& mediaPath) const
-{
-    return false;
+ResValueWrapper ThemeConstants::GetValue(uint32_t key) const {
+  return ERROR_VALUE;
 }
 
-bool ThemeConstants::GetBoolean(uint32_t key) const
-{
-    return false;
+double ThemeConstants::GetBlendAlpha(const BlendAlpha &blendAlpha) const {
+  return BLEND_ALPHA_MAX;
 }
 
-bool ThemeConstants::GetBooleanByName(const std::string& resName) const
-{
-    return false;
+void ThemeConstants::LoadTheme(int32_t themeId) {}
+
+void ThemeConstants::ParseTheme() {}
+
+void ThemeConstants::LoadCustomStyle(const RefPtr<AssetManager> &assetManager) {
 }
 
-uint32_t ThemeConstants::GetSymbolByName(const char* name) const
-{
-    return -1;
-}
+void ThemeConstants::ParseCustomStyle(const std::string &content) {}
 
-std::vector<uint32_t> ThemeConstants::GetIntArray(uint32_t key) const
-{
-    return {};
-}
+void ThemeConstants::LoadFile(const RefPtr<Asset> &asset) {}
 
-std::vector<uint32_t> ThemeConstants::GetIntArrayByName(const std::string& resName) const
-{
-    return {};
-}
+void ThemeConstants::SetColorScheme(ColorScheme colorScheme) {}
 
-bool ThemeConstants::GetResourceIdByName(const std::string& resName, const std::string& resType, uint32_t& resId) const
-{
-    return false;
-}
-
-InternalResource::ResourceId ThemeConstants::GetResourceId(uint32_t key) const
-{
-    return ERROR_VALUE_RESOURCE_ID;
-}
-
-ResValueWrapper ThemeConstants::GetValue(uint32_t key) const
-{
-    return ERROR_VALUE;
-}
-
-double ThemeConstants::GetBlendAlpha(const BlendAlpha& blendAlpha) const
-{
-    return BLEND_ALPHA_MAX;
-}
-
-void ThemeConstants::LoadTheme(int32_t themeId)
-{
-}
-
-void ThemeConstants::ParseTheme()
-{
-}
-
-void ThemeConstants::LoadCustomStyle(const RefPtr<AssetManager>& assetManager)
-{
-}
-
-void ThemeConstants::ParseCustomStyle(const std::string& content)
-{
-}
-
-void ThemeConstants::LoadFile(const RefPtr<Asset>& asset)
-{
-}
-
-void ThemeConstants::SetColorScheme(ColorScheme colorScheme)
-{
-}
-
-std::shared_ptr<Media::PixelMap> ThemeConstants::GetPixelMap(uint32_t key) const
-{
-    return nullptr;
+std::shared_ptr<Media::PixelMap>
+ThemeConstants::GetPixelMap(uint32_t key) const {
+  return nullptr;
 }
 } // namespace OHOS::Ace

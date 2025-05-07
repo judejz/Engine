@@ -26,36 +26,39 @@ namespace AbilityRuntime {
 namespace Platform {
 class JsBaseContext {
 public:
-    explicit JsBaseContext(std::weak_ptr<Context>&& context) : context_(std::move(context)) {}
-    virtual ~JsBaseContext() = default;
+  explicit JsBaseContext(std::weak_ptr<Context> &&context)
+      : context_(std::move(context)) {}
+  virtual ~JsBaseContext() = default;
 
-    static void Finalizer(napi_env env, void* data, void* hint);
+  static void Finalizer(napi_env env, void *data, void *hint);
 
-    static napi_value GetCacheDir(napi_env env, napi_callback_info info);
-    static napi_value GetTempDir(napi_env env, napi_callback_info info);
-    static napi_value GetFilesDir(napi_env env, napi_callback_info info);
-    static napi_value GetDatabaseDir(napi_env env, napi_callback_info info);
-    static napi_value GetPreferencesDir(napi_env env, napi_callback_info info);
-    static napi_value GetBundleCodeDir(napi_env env, napi_callback_info info);
-    static napi_value GetApplicationContext(napi_env env, napi_callback_info info);
-    static napi_value CreateModuleContext(napi_env env, napi_callback_info info);
+  static napi_value GetCacheDir(napi_env env, napi_callback_info info);
+  static napi_value GetTempDir(napi_env env, napi_callback_info info);
+  static napi_value GetFilesDir(napi_env env, napi_callback_info info);
+  static napi_value GetDatabaseDir(napi_env env, napi_callback_info info);
+  static napi_value GetPreferencesDir(napi_env env, napi_callback_info info);
+  static napi_value GetBundleCodeDir(napi_env env, napi_callback_info info);
+  static napi_value GetApplicationContext(napi_env env,
+                                          napi_callback_info info);
+  static napi_value CreateModuleContext(napi_env env, napi_callback_info info);
 
 protected:
-    napi_value OnGetCacheDir(napi_env env, NapiCallbackInfo& info);
-    napi_value OnGetTempDir(napi_env env, NapiCallbackInfo& info);
-    napi_value OnGetFilesDir(napi_env env, NapiCallbackInfo& info);
-    napi_value OnGetDatabaseDir(napi_env env, NapiCallbackInfo& info);
-    napi_value OnGetPreferencesDir(napi_env env, NapiCallbackInfo& info);
-    napi_value OnGetBundleCodeDir(napi_env env, NapiCallbackInfo& info);
-    napi_value OnGetApplicationContext(napi_env env, NapiCallbackInfo& info);
-    napi_value OnCreateModuleContext(napi_env env, NapiCallbackInfo& info);
-    std::weak_ptr<Context> context_;
-    std::unique_ptr<NativeReference> systemModule_;
+  napi_value OnGetCacheDir(napi_env env, NapiCallbackInfo &info);
+  napi_value OnGetTempDir(napi_env env, NapiCallbackInfo &info);
+  napi_value OnGetFilesDir(napi_env env, NapiCallbackInfo &info);
+  napi_value OnGetDatabaseDir(napi_env env, NapiCallbackInfo &info);
+  napi_value OnGetPreferencesDir(napi_env env, NapiCallbackInfo &info);
+  napi_value OnGetBundleCodeDir(napi_env env, NapiCallbackInfo &info);
+  napi_value OnGetApplicationContext(napi_env env, NapiCallbackInfo &info);
+  napi_value OnCreateModuleContext(napi_env env, NapiCallbackInfo &info);
+  std::weak_ptr<Context> context_;
+  std::unique_ptr<NativeReference> systemModule_;
 };
 
-napi_value CreateJsBaseContext(napi_env env, std::shared_ptr<Context> context, bool keepContext = false);
-napi_value AttachApplicationContext(napi_env env, void* value, void* hint);
-napi_value AttachBaseContext(napi_env env, void* value, void* hint);
+napi_value CreateJsBaseContext(napi_env env, std::shared_ptr<Context> context,
+                               bool keepContext = false);
+napi_value AttachApplicationContext(napi_env env, void *value, void *hint);
+napi_value AttachBaseContext(napi_env env, void *value, void *hint);
 } // namespace Platform
 } // namespace AbilityRuntime
 } // namespace OHOS

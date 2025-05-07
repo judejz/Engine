@@ -22,12 +22,11 @@ static napi_module drawable_module = {
     .nm_filename = nullptr,
     .nm_register_func = JsDrawableDescriptor::Export,
     .nm_modname = JsDrawableDescriptor::MODULE_NAME,
-    .nm_priv = ((void*)0),
-    .reserved = { 0 },
+    .nm_priv = ((void *)0),
+    .reserved = {0},
 };
 
-extern "C" __attribute__((constructor)) void DrawableRegister()
-{
-    napi_module_register(&drawable_module);
+extern "C" __attribute__((constructor)) void DrawableRegister() {
+  napi_module_register(&drawable_module);
 }
 } // namespace OHOS::Ace::Napi

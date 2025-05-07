@@ -28,33 +28,32 @@ namespace Rosen {
 class RSPaintFilterCanvas;
 class RSSurfaceExt : public std::enable_shared_from_this<RSSurfaceExt> {
 public:
-    static inline constexpr RSSurfaceExtType Type = RSSurfaceExtType::NONE;
-    RSSurfaceExtType GetType() const
-    {
-        return Type;
-    }
-    RSSurfaceExt() = default;
-    virtual ~RSSurfaceExt() = default;
+  static inline constexpr RSSurfaceExtType Type = RSSurfaceExtType::NONE;
+  RSSurfaceExtType GetType() const { return Type; }
+  RSSurfaceExt() = default;
+  virtual ~RSSurfaceExt() = default;
 
-    RSSurfaceExt(const RSSurfaceExt&) = delete;
-    RSSurfaceExt(const RSSurfaceExt&&) = delete;
-    RSSurfaceExt& operator=(const RSSurfaceExt&) = delete;
-    RSSurfaceExt& operator=(const RSSurfaceExt&&) = delete;
+  RSSurfaceExt(const RSSurfaceExt &) = delete;
+  RSSurfaceExt(const RSSurfaceExt &&) = delete;
+  RSSurfaceExt &operator=(const RSSurfaceExt &) = delete;
+  RSSurfaceExt &operator=(const RSSurfaceExt &&) = delete;
 
 #ifdef USE_SURFACE_TEXTURE
-    virtual void DrawTextureImage(RSPaintFilterCanvas& canvas, bool freeze, const Drawing::Rect& clipRect) = 0;
-    virtual void UpdateSurfaceDefaultSize(float width, float height) = 0;
-    virtual void SetAttachCallback(const RSSurfaceTextureAttachCallBack& attachCallback) = 0;
-    virtual void SetUpdateCallback(const RSSurfaceTextureUpdateCallBack& updateCallback) = 0;
-    virtual void MarkUiFrameAvailable(bool available) = 0;
-    virtual bool IsUiFrameAvailable() const = 0;
+  virtual void DrawTextureImage(RSPaintFilterCanvas &canvas, bool freeze,
+                                const Drawing::Rect &clipRect) = 0;
+  virtual void UpdateSurfaceDefaultSize(float width, float height) = 0;
+  virtual void
+  SetAttachCallback(const RSSurfaceTextureAttachCallBack &attachCallback) = 0;
+  virtual void
+  SetUpdateCallback(const RSSurfaceTextureUpdateCallBack &updateCallback) = 0;
+  virtual void MarkUiFrameAvailable(bool available) = 0;
+  virtual bool IsUiFrameAvailable() const = 0;
 #endif
 };
 
 #ifdef USE_SURFACE_TEXTURE
 using RSSurfaceTexture = RSSurfaceExt;
 #endif
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif // #define RENDER_SERVICE_BASE_COMMON_RS_SURFACE_EXT_H
-

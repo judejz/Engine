@@ -21,15 +21,18 @@
 namespace OHOS::Ace {
 
 class TimeEvent : public AceType {
-    DECLARE_ACE_TYPE(TimeEvent, AceType);
+  DECLARE_ACE_TYPE(TimeEvent, AceType);
 
 public:
-    // Called by Animator on each frame.
-    // timestamp: the time elapsed since the animation start, time unit is millisecond
-    // normalizedTime: use the time of the overall animation as a unit to normalize the current elapsed time
-    //                 only available when inherited by interpolate animation; for Motion, always 0.0
-    // reverse: the current animation direction. motion always go forward.
-    virtual void OnTimestampChanged(float timestamp, float normalizedTime, bool reverse) = 0;
+  // Called by Animator on each frame.
+  // timestamp: the time elapsed since the animation start, time unit is
+  // millisecond normalizedTime: use the time of the overall animation as a unit
+  // to normalize the current elapsed time
+  //                 only available when inherited by interpolate animation; for
+  //                 Motion, always 0.0
+  // reverse: the current animation direction. motion always go forward.
+  virtual void OnTimestampChanged(float timestamp, float normalizedTime,
+                                  bool reverse) = 0;
 };
 
 } // namespace OHOS::Ace

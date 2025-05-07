@@ -21,16 +21,16 @@
 namespace OHOS::Ace {
 
 class FocusCollaborationElement : public ComponentGroupElement {
-    DECLARE_ACE_TYPE(FocusCollaborationElement, ComponentGroupElement);
+  DECLARE_ACE_TYPE(FocusCollaborationElement, ComponentGroupElement);
 
 public:
-    explicit FocusCollaborationElement(bool isRoot = false) : isRoot_(isRoot) {}
-    ~FocusCollaborationElement() override = default;
+  explicit FocusCollaborationElement(bool isRoot = false) : isRoot_(isRoot) {}
+  ~FocusCollaborationElement() override = default;
 
-    void PerformBuild() override;
+  void PerformBuild() override;
 
 private:
-    bool isRoot_ = false;
+  bool isRoot_ = false;
 };
 
 } // namespace OHOS::Ace

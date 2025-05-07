@@ -25,117 +25,118 @@
 namespace OHOS {
 namespace MMI {
 enum InputDeviceCapability {
-    INPUT_DEV_CAP_KEYBOARD,
-    INPUT_DEV_CAP_POINTER,
-    INPUT_DEV_CAP_TOUCH,
-    INPUT_DEV_CAP_TABLET_TOOL,
-    INPUT_DEV_CAP_TABLET_PAD,
-    INPUT_DEV_CAP_GESTURE,
-    INPUT_DEV_CAP_SWITCH,
-    INPUT_DEV_CAP_JOYSTICK,
-    INPUT_DEV_CAP_MAX
+  INPUT_DEV_CAP_KEYBOARD,
+  INPUT_DEV_CAP_POINTER,
+  INPUT_DEV_CAP_TOUCH,
+  INPUT_DEV_CAP_TABLET_TOOL,
+  INPUT_DEV_CAP_TABLET_PAD,
+  INPUT_DEV_CAP_GESTURE,
+  INPUT_DEV_CAP_SWITCH,
+  INPUT_DEV_CAP_JOYSTICK,
+  INPUT_DEV_CAP_MAX
 };
 
-inline constexpr uint32_t CapabilityToTags(InputDeviceCapability capability)
-{
-    return static_cast<uint32_t>((1 << capability) - (capability / INPUT_DEV_CAP_MAX));
+inline constexpr uint32_t CapabilityToTags(InputDeviceCapability capability) {
+  return static_cast<uint32_t>((1 << capability) -
+                               (capability / INPUT_DEV_CAP_MAX));
 }
 
 enum KeyboardType {
-    KEYBOARD_TYPE_NONE,
-    KEYBOARD_TYPE_UNKNOWN,
-    KEYBOARD_TYPE_ALPHABETICKEYBOARD,
-    KEYBOARD_TYPE_DIGITALKEYBOARD,
-    KEYBOARD_TYPE_HANDWRITINGPEN,
-    KEYBOARD_TYPE_REMOTECONTROL,
-    KEYBOARD_TYPE_MAX
+  KEYBOARD_TYPE_NONE,
+  KEYBOARD_TYPE_UNKNOWN,
+  KEYBOARD_TYPE_ALPHABETICKEYBOARD,
+  KEYBOARD_TYPE_DIGITALKEYBOARD,
+  KEYBOARD_TYPE_HANDWRITINGPEN,
+  KEYBOARD_TYPE_REMOTECONTROL,
+  KEYBOARD_TYPE_MAX
 };
 
 class InputDevice {
 public:
-    InputDevice() = default;
-    DISALLOW_COPY_AND_MOVE(InputDevice);
-    ~InputDevice() = default;
+  InputDevice() = default;
+  DISALLOW_COPY_AND_MOVE(InputDevice);
+  ~InputDevice() = default;
 
-    void SetId(int32_t deviceId);
-    int32_t GetId() const;
-    void SetName(std::string name);
-    std::string GetName() const;
-    void SetType(int32_t deviceType);
-    int32_t GetType() const;
-    void SetBus(int32_t bus);
-    int32_t GetBus() const;
-    void SetVersion(int32_t version);
-    int32_t GetVersion() const;
-    void SetProduct(int32_t product);
-    int32_t GetProduct() const;
-    void SetVendor(int32_t vendor);
-    int32_t GetVendor() const;
-    void SetPhys(std::string phys);
-    std::string GetPhys() const;
-    void SetUniq(std::string uniq);
-    std::string GetUniq() const;
-    void AddCapability(InputDeviceCapability cap);
-    bool HasCapability(InputDeviceCapability cap) const;
-    bool HasCapability(uint32_t deviceTags) const;
+  void SetId(int32_t deviceId);
+  int32_t GetId() const;
+  void SetName(std::string name);
+  std::string GetName() const;
+  void SetType(int32_t deviceType);
+  int32_t GetType() const;
+  void SetBus(int32_t bus);
+  int32_t GetBus() const;
+  void SetVersion(int32_t version);
+  int32_t GetVersion() const;
+  void SetProduct(int32_t product);
+  int32_t GetProduct() const;
+  void SetVendor(int32_t vendor);
+  int32_t GetVendor() const;
+  void SetPhys(std::string phys);
+  std::string GetPhys() const;
+  void SetUniq(std::string uniq);
+  std::string GetUniq() const;
+  void AddCapability(InputDeviceCapability cap);
+  bool HasCapability(InputDeviceCapability cap) const;
+  bool HasCapability(uint32_t deviceTags) const;
 
-    unsigned long GetCapabilities() const;
-    void SetCapabilities(unsigned long caps);
+  unsigned long GetCapabilities() const;
+  void SetCapabilities(unsigned long caps);
 
-    class AxisInfo {
-    public:
-        AxisInfo() = default;
-        AxisInfo(int32_t type, int32_t min, int32_t max, int32_t fuzz, int32_t flat, int32_t resolution);
-        ~AxisInfo() = default;
-        void SetAxisType(int32_t type);
-        int32_t GetAxisType() const;
-        void SetMinimum(int32_t min);
-        int32_t GetMinimum() const;
-        void SetMaximum(int32_t max);
-        int32_t GetMaximum() const;
-        void SetFuzz(int32_t fuzz);
-        int32_t GetFuzz() const;
-        void SetFlat(int32_t flat);
-        int32_t GetFlat() const;
-        void SetResolution(int32_t resolution);
-        int32_t GetResolution() const;
+  class AxisInfo {
+  public:
+    AxisInfo() = default;
+    AxisInfo(int32_t type, int32_t min, int32_t max, int32_t fuzz, int32_t flat,
+             int32_t resolution);
+    ~AxisInfo() = default;
+    void SetAxisType(int32_t type);
+    int32_t GetAxisType() const;
+    void SetMinimum(int32_t min);
+    int32_t GetMinimum() const;
+    void SetMaximum(int32_t max);
+    int32_t GetMaximum() const;
+    void SetFuzz(int32_t fuzz);
+    int32_t GetFuzz() const;
+    void SetFlat(int32_t flat);
+    int32_t GetFlat() const;
+    void SetResolution(int32_t resolution);
+    int32_t GetResolution() const;
 
-    private:
-        int32_t axisType_ { 0 };
-        int32_t minimum_ { 0 };
-        int32_t maximum_ { 0 };
-        int32_t fuzz_ { 0 };
-        int32_t flat_ { 0 };
-        int32_t resolution_ { 0 };
-    };
+  private:
+    int32_t axisType_{0};
+    int32_t minimum_{0};
+    int32_t maximum_{0};
+    int32_t fuzz_{0};
+    int32_t flat_{0};
+    int32_t resolution_{0};
+  };
 
-    void AddAxisInfo(AxisInfo axis);
-    std::vector<AxisInfo> GetAxisInfo();
-    InputDevice(int32_t id, std::string name, int32_t deviceType, int32_t bus, int32_t version, int32_t product,
-                int32_t vendor, std::string phys, std::string uniq, std::vector<AxisInfo> axis);
+  void AddAxisInfo(AxisInfo axis);
+  std::vector<AxisInfo> GetAxisInfo();
+  InputDevice(int32_t id, std::string name, int32_t deviceType, int32_t bus,
+              int32_t version, int32_t product, int32_t vendor,
+              std::string phys, std::string uniq, std::vector<AxisInfo> axis);
 
 private:
-    int32_t id_ { -1 };
-    std::string name_ { "null" };
-    int32_t type_ { 0 };
-    int32_t bus_ { -1 };
-    int32_t version_ { -1 };
-    int32_t product_ { -1 };
-    int32_t vendor_ { -1 };
-    std::string phys_ { "null" };
-    std::string uniq_ { "null" };
-    std::vector<AxisInfo> axis_;
-    std::bitset<INPUT_DEV_CAP_MAX> capabilities_;
+  int32_t id_{-1};
+  std::string name_{"null"};
+  int32_t type_{0};
+  int32_t bus_{-1};
+  int32_t version_{-1};
+  int32_t product_{-1};
+  int32_t vendor_{-1};
+  std::string phys_{"null"};
+  std::string uniq_{"null"};
+  std::vector<AxisInfo> axis_;
+  std::bitset<INPUT_DEV_CAP_MAX> capabilities_;
 };
 
-inline unsigned long InputDevice::GetCapabilities() const
-{
-    return capabilities_.to_ulong();
+inline unsigned long InputDevice::GetCapabilities() const {
+  return capabilities_.to_ulong();
 }
 
-inline void InputDevice::SetCapabilities(unsigned long caps)
-{
-    capabilities_ = std::bitset<INPUT_DEV_CAP_MAX>(caps % (1 << INPUT_DEV_CAP_MAX));
+inline void InputDevice::SetCapabilities(unsigned long caps) {
+  capabilities_ =
+      std::bitset<INPUT_DEV_CAP_MAX>(caps % (1 << INPUT_DEV_CAP_MAX));
 }
 } // namespace MMI
 } // namespace OHOS

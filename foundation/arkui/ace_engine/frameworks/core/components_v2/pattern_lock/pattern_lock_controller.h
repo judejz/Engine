@@ -18,41 +18,36 @@
 #include "base/memory/ace_type.h"
 namespace OHOS::Ace::V2 {
 enum class PatternLockChallengeResult {
-    CORRECT = 1,
-    WRONG = 2,
+  CORRECT = 1,
+  WRONG = 2,
 };
 using ErrorImpl = std::function<void(bool)>;
 using ResetImpl = std::function<void()>;
 using SetChallengeResultImpl = std::function<void(PatternLockChallengeResult)>;
 
 class PatternLockController : public virtual AceType {
-    DECLARE_ACE_TYPE(PatternLockController, AceType);
+  DECLARE_ACE_TYPE(PatternLockController, AceType);
 
 public:
-    void Reset()
-    {
-        if (resetImpl_) {
-            resetImpl_();
-        }
+  void Reset() {
+    if (resetImpl_) {
+      resetImpl_();
     }
-    void SetResetImpl(const ResetImpl& resetImpl)
-    {
-        resetImpl_ = resetImpl;
+  }
+  void SetResetImpl(const ResetImpl &resetImpl) { resetImpl_ = resetImpl; }
+  void SetChallengeResult(PatternLockChallengeResult challengeResult) {
+    if (setChallengeResultImpl_) {
+      setChallengeResultImpl_(challengeResult);
     }
-    void SetChallengeResult(PatternLockChallengeResult challengeResult)
-    {
-        if (setChallengeResultImpl_) {
-            setChallengeResultImpl_(challengeResult);
-        }
-    }
-    void SetChallengeResultImpl(const SetChallengeResultImpl& setChallengeResultImpl)
-    {
-        setChallengeResultImpl_ = setChallengeResultImpl;
-    }
+  }
+  void
+  SetChallengeResultImpl(const SetChallengeResultImpl &setChallengeResultImpl) {
+    setChallengeResultImpl_ = setChallengeResultImpl;
+  }
 
 private:
-    V2::ResetImpl resetImpl_;
-    V2::SetChallengeResultImpl setChallengeResultImpl_;
+  V2::ResetImpl resetImpl_;
+  V2::SetChallengeResultImpl setChallengeResultImpl_;
 };
 } // namespace OHOS::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_PATTERN_LOCK_PATTERN_LOCK_CONTROLLER_H

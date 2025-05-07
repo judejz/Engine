@@ -21,29 +21,28 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-FOUNDATION_EXPORT NSString* const ResponseErrorCode;
-FOUNDATION_EXPORT NSString* const ResponseErrorMessage;
-FOUNDATION_EXPORT NSString* const ResponseResult;
+FOUNDATION_EXPORT NSString *const ResponseErrorCode;
+FOUNDATION_EXPORT NSString *const ResponseErrorMessage;
+FOUNDATION_EXPORT NSString *const ResponseResult;
 
 @interface JsonHelper : NSObject
-+ (id)objectWithJSONString:(NSString*)jsonString;
-+ (NSString*)jsonStringWithObject:(id)object;
++ (id)objectWithJSONString:(NSString *)jsonString;
++ (NSString *)jsonStringWithObject:(id)object;
 @end
 
 @interface RawValue : NSObject
-@property (nonatomic, strong) id result;
-@property (nonatomic, assign) int errorCode;
-@property (nonatomic, strong) NSString* errorMessage;
+@property(nonatomic, strong) id result;
+@property(nonatomic, assign) int errorCode;
+@property(nonatomic, strong) NSString *errorMessage;
 
-+ (RawValue*)rawValueRresult:(NSString*)result
-            errorCode:(int)errorCode
-            errorMessage:(NSString*)errorMessage;
++ (RawValue *)rawValueRresult:(NSString *)result
+                    errorCode:(int)errorCode
+                 errorMessage:(NSString *)errorMessage;
 
-+ (RawValue*)resultErrorCode:(int)errorCode
-            errorMessage:(NSString* _Nullable)errorMessage;
++ (RawValue *)resultErrorCode:(int)errorCode
+                 errorMessage:(NSString *_Nullable)errorMessage;
 
-+ (RawValue*)rawValueResult:(NSString*)result
-            errorCode:(int)errorCode;
++ (RawValue *)rawValueResult:(NSString *)result errorCode:(int)errorCode;
 @end
 
 @interface BridgeJsonCodec : NSObject <BridgeCodesDelegate>

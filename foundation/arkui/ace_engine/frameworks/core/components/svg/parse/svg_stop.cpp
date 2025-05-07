@@ -17,19 +17,14 @@
 
 namespace OHOS::Ace {
 
-SvgStop::SvgStop() : SvgNode()
-{
-    component_ = AceType::MakeRefPtr<SvgStopComponent>("svg_stop_nodeId", "stop");
+SvgStop::SvgStop() : SvgNode() {
+  component_ = AceType::MakeRefPtr<SvgStopComponent>("svg_stop_nodeId", "stop");
 }
 
-RefPtr<SvgNode> SvgStop::Create()
-{
-    return AceType::MakeRefPtr<SvgStop>();
-}
+RefPtr<SvgNode> SvgStop::Create() { return AceType::MakeRefPtr<SvgStop>(); }
 
-void SvgStop::SetAttr(const std::string& name, const std::string& value)
-{
-    component_->GetDeclaration()->SetSpecializedAttr(std::make_pair(name, value));
+void SvgStop::SetAttr(const std::string &name, const std::string &value) {
+  component_->GetDeclaration()->SetSpecializedAttr(std::make_pair(name, value));
 }
 
 } // namespace OHOS::Ace

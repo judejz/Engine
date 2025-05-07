@@ -22,10 +22,10 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ScrollBarModelNG : public OHOS::Ace::ScrollBarModel {
 public:
-    RefPtr<ScrollProxy> GetScrollBarProxy(const  RefPtr<ScrollProxy>& scrollProxy) override;
-    void Create(const RefPtr<ScrollProxy>& proxy, bool infoflag, bool proxyFlag,
-        int directionValue, int stateValue) override;
-
+  RefPtr<ScrollProxy>
+  GetScrollBarProxy(const RefPtr<ScrollProxy> &scrollProxy) override;
+  void Create(const RefPtr<ScrollProxy> &proxy, bool infoflag, bool proxyFlag,
+              int directionValue, int stateValue) override;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SCROLL_BAR_SCROLL_BAR_MODEL_NG_H

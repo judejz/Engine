@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "include/command/rs_root_node_command.h"
 #include "include/command/rs_surface_node_command.h"
 #include "include/pipeline/rs_surface_render_node.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -24,10 +24,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSRootNodeCommandTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSRootNodeCommandTest::SetUpTestCase() {}
@@ -40,14 +40,13 @@ void RSRootNodeCommandTest::TearDown() {}
  * @tc.desc: AttachRSSurfaceNode test.
  * @tc.type: FUNC
  */
-HWTEST_F(RSRootNodeCommandTest, TestRSRootNodeCommand001, TestSize.Level1)
-{
-    RSContext context;
-    NodeId id = static_cast<NodeId>(-1);
-    NodeId surfaceNodeId = static_cast<NodeId>(-2);
-    RootNodeCommandHelper::AttachRSSurfaceNode(context, id, surfaceNodeId);
-    RootNodeCommandHelper::Create(context, id);
-    RootNodeCommandHelper::AttachRSSurfaceNode(context, id, surfaceNodeId);
+HWTEST_F(RSRootNodeCommandTest, TestRSRootNodeCommand001, TestSize.Level1) {
+  RSContext context;
+  NodeId id = static_cast<NodeId>(-1);
+  NodeId surfaceNodeId = static_cast<NodeId>(-2);
+  RootNodeCommandHelper::AttachRSSurfaceNode(context, id, surfaceNodeId);
+  RootNodeCommandHelper::Create(context, id);
+  RootNodeCommandHelper::AttachRSSurfaceNode(context, id, surfaceNodeId);
 }
 
 /**
@@ -55,14 +54,13 @@ HWTEST_F(RSRootNodeCommandTest, TestRSRootNodeCommand001, TestSize.Level1)
  * @tc.desc: SetEnableRender test.
  * @tc.type: FUNC
  */
-HWTEST_F(RSRootNodeCommandTest, TestRSRootNodeCommand002, TestSize.Level1)
-{
-    RSContext context;
-    NodeId id = static_cast<NodeId>(-1);
-    bool flag = false;
-    RootNodeCommandHelper::SetEnableRender(context, id, flag);
-    RootNodeCommandHelper::Create(context, id);
-    RootNodeCommandHelper::SetEnableRender(context, id, flag);
+HWTEST_F(RSRootNodeCommandTest, TestRSRootNodeCommand002, TestSize.Level1) {
+  RSContext context;
+  NodeId id = static_cast<NodeId>(-1);
+  bool flag = false;
+  RootNodeCommandHelper::SetEnableRender(context, id, flag);
+  RootNodeCommandHelper::Create(context, id);
+  RootNodeCommandHelper::SetEnableRender(context, id, flag);
 }
 
 /**
@@ -70,15 +68,14 @@ HWTEST_F(RSRootNodeCommandTest, TestRSRootNodeCommand002, TestSize.Level1)
  * @tc.desc: AttachToUniSurfaceNode test.
  * @tc.type: FUNC
  */
-HWTEST_F(RSRootNodeCommandTest, TestRSRootNodeCommand003, TestSize.Level1)
-{
-    RSContext context;
-    NodeId id = static_cast<NodeId>(-1);
-    NodeId surfaceNodeId = static_cast<NodeId>(-2);
-    RootNodeCommandHelper::AttachToUniSurfaceNode(context, id, surfaceNodeId);
-    RootNodeCommandHelper::Create(context, id);
-    SurfaceNodeCommandHelper::Create(context, surfaceNodeId);
-    RootNodeCommandHelper::AttachToUniSurfaceNode(context, id, surfaceNodeId);
+HWTEST_F(RSRootNodeCommandTest, TestRSRootNodeCommand003, TestSize.Level1) {
+  RSContext context;
+  NodeId id = static_cast<NodeId>(-1);
+  NodeId surfaceNodeId = static_cast<NodeId>(-2);
+  RootNodeCommandHelper::AttachToUniSurfaceNode(context, id, surfaceNodeId);
+  RootNodeCommandHelper::Create(context, id);
+  SurfaceNodeCommandHelper::Create(context, surfaceNodeId);
+  RootNodeCommandHelper::AttachToUniSurfaceNode(context, id, surfaceNodeId);
 }
 
 /**
@@ -86,15 +83,14 @@ HWTEST_F(RSRootNodeCommandTest, TestRSRootNodeCommand003, TestSize.Level1)
  * @tc.desc: UpdateSuggestedBufferSize test.
  * @tc.type: FUNC
  */
-HWTEST_F(RSRootNodeCommandTest, TestRSRootNodeCommand004, TestSize.Level1)
-{
-    RSContext context;
-    NodeId id = static_cast<NodeId>(-1);
-    int32_t width = static_cast<int32_t>(0);
-    int32_t height = static_cast<int32_t>(0);
-    RootNodeCommandHelper::UpdateSuggestedBufferSize(context, id, width, height);
-    RootNodeCommandHelper::Create(context, id);
-    RootNodeCommandHelper::UpdateSuggestedBufferSize(context, id, width, height);
+HWTEST_F(RSRootNodeCommandTest, TestRSRootNodeCommand004, TestSize.Level1) {
+  RSContext context;
+  NodeId id = static_cast<NodeId>(-1);
+  int32_t width = static_cast<int32_t>(0);
+  int32_t height = static_cast<int32_t>(0);
+  RootNodeCommandHelper::UpdateSuggestedBufferSize(context, id, width, height);
+  RootNodeCommandHelper::Create(context, id);
+  RootNodeCommandHelper::UpdateSuggestedBufferSize(context, id, width, height);
 }
 
 /**
@@ -103,9 +99,8 @@ HWTEST_F(RSRootNodeCommandTest, TestRSRootNodeCommand004, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9P2KH
  */
-HWTEST_F(RSRootNodeCommandTest, CreateTest, TestSize.Level1)
-{
-    RSContext context;
-    RootNodeCommandHelper::Create(context, 1, false);
+HWTEST_F(RSRootNodeCommandTest, CreateTest, TestSize.Level1) {
+  RSContext context;
+  RootNodeCommandHelper::Create(context, 1, false);
 }
 } // namespace OHOS::Rosen

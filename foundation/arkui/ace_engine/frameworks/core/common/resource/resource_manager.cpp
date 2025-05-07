@@ -28,33 +28,33 @@ const std::string DEFAULT_BUNDLE_NAME = "";
 const std::string DEFAULT_MODULE_NAME = "";
 } // namespace
 
-ResourceManager& ResourceManager::GetInstance()
-{
-    static ResourceManager instance;
-    return instance;
+ResourceManager &ResourceManager::GetInstance() {
+  static ResourceManager instance;
+  return instance;
 }
 
-RefPtr<ResourceAdapter> ResourceManager::GetOrCreateResourceAdapter(RefPtr<ResourceObject>& resourceObject)
-{
-    std::string bundleName = resourceObject->GetBundleName();
-    std::string moduleName = resourceObject->GetModuleName();
+RefPtr<ResourceAdapter> ResourceManager::GetOrCreateResourceAdapter(
+    RefPtr<ResourceObject> &resourceObject) {
+  std::string bundleName = resourceObject->GetBundleName();
+  std::string moduleName = resourceObject->GetModuleName();
 
-    auto resourceAdapter = GetResourceAdapter(bundleName, moduleName);
-    if (resourceAdapter == nullptr) {
-        resourceAdapter = ResourceAdapter::CreateNewResourceAdapter(bundleName, moduleName);
-        if (!resourceAdapter) {
-            return GetResourceAdapter(DEFAULT_BUNDLE_NAME, DEFAULT_MODULE_NAME);
-        }
-        AddResourceAdapter(bundleName, moduleName, resourceAdapter);
+  auto resourceAdapter = GetResourceAdapter(bundleName, moduleName);
+  if (resourceAdapter == nullptr) {
+    resourceAdapter =
+        ResourceAdapter::CreateNewResourceAdapter(bundleName, moduleName);
+    if (!resourceAdapter) {
+      return GetResourceAdapter(DEFAULT_BUNDLE_NAME, DEFAULT_MODULE_NAME);
     }
-    return resourceAdapter;
+    AddResourceAdapter(bundleName, moduleName, resourceAdapter);
+  }
+  return resourceAdapter;
 }
 
 void ResourceManager::RegisterMainResourceAdapter(
-    const std::string& bundleName, const std::string& moduleName, const RefPtr<ResourceAdapter>& resAdapter)
-{
-    std::unique_lock<std::shared_mutex> lock(mutex_);
-    auto key = MakeCacheKey(bundleName, moduleName);
-    resourceAdapters_.emplace(key, resAdapter);
+    const std::string &bundleName, const std::string &moduleName,
+    const RefPtr<ResourceAdapter> &resAdapter) {
+  std::unique_lock<std::shared_mutex> lock(mutex_);
+  auto key = MakeCacheKey(bundleName, moduleName);
+  resourceAdapters_.emplace(key, resAdapter);
 }
 } // namespace OHOS::Ace

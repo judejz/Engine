@@ -22,41 +22,42 @@
 namespace OHOS::Ace::Framework {
 
 class DOMDialog : public DOMNode {
-    DECLARE_ACE_TYPE(DOMDialog, DOMNode);
+  DECLARE_ACE_TYPE(DOMDialog, DOMNode);
 
 public:
-    DOMDialog(NodeId nodeId, const std::string& nodeName);
-    ~DOMDialog() override = default;
+  DOMDialog(NodeId nodeId, const std::string &nodeName);
+  ~DOMDialog() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return dialogChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override { return dialogChild_; }
 
-    void CallSpecializedMethod(const std::string& method, const std::string& args) override;
+  void CallSpecializedMethod(const std::string &method,
+                             const std::string &args) override;
 
 protected:
-    void PrepareSpecializedComponent() override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
+  void PrepareSpecializedComponent() override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
 
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    RefPtr<Component> CompositeSpecializedComponent(const std::vector<RefPtr<SingleChild>>& components) override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  RefPtr<Component> CompositeSpecializedComponent(
+      const std::vector<RefPtr<SingleChild>> &components) override;
 
 private:
-    RefPtr<CustomDialogComponent> dialogChild_;
-    RefPtr<DisplayComponent> display_;
-    std::pair<Dimension, bool> dialogWidth_ = { 0.0_vp, false };
-    std::pair<Dimension, bool> dialogHeight_ = { 0.0_vp, false };
-    Dimension marginLeft_ = 0.0_vp;
-    Dimension marginRight_ = 0.0_vp;
-    Dimension marginTop_ = 0.0_vp;
-    Dimension marginBottom_ = 0.0_vp;
-    bool customizedMargin_ = false;
-    bool isShow_ = true;
-    bool dragable_ = false;
+  RefPtr<CustomDialogComponent> dialogChild_;
+  RefPtr<DisplayComponent> display_;
+  std::pair<Dimension, bool> dialogWidth_ = {0.0_vp, false};
+  std::pair<Dimension, bool> dialogHeight_ = {0.0_vp, false};
+  Dimension marginLeft_ = 0.0_vp;
+  Dimension marginRight_ = 0.0_vp;
+  Dimension marginTop_ = 0.0_vp;
+  Dimension marginBottom_ = 0.0_vp;
+  bool customizedMargin_ = false;
+  bool isShow_ = true;
+  bool dragable_ = false;
 };
 
 } // namespace OHOS::Ace::Framework

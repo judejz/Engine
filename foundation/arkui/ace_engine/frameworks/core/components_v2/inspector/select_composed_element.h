@@ -23,31 +23,32 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT SelectComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(SelectComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(SelectComposedElement, InspectorComposedElement)
 
 public:
-    explicit SelectComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~SelectComposedElement() override = default;
+  explicit SelectComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~SelectComposedElement() override = default;
 
-    void Dump(void) override;
-    std::unique_ptr<OHOS::Ace::JsonValue> ToJsonObject() const override;
+  void Dump(void) override;
+  std::unique_ptr<OHOS::Ace::JsonValue> ToJsonObject() const override;
 
-    std::string GetOptions(void) const;
-    std::string GetSelected(void) const;
-    std::string GetSelectValue(void) const;
-    std::string GetFont(void) const;
-    std::string GetFontColor(void) const;
-    std::string GetSelectBgColor(void) const;
-    std::string GetSelectFont(void) const;
-    std::string GetSelectFontColor(void) const;
-    std::string GetOptionBgColor(void) const;
-    std::string GetOptionFont(void) const;
-    std::string GetOptionFontColor(void) const;
-    std::string GetWidth() const override;
-    std::string GetHeight() const override;
+  std::string GetOptions(void) const;
+  std::string GetSelected(void) const;
+  std::string GetSelectValue(void) const;
+  std::string GetFont(void) const;
+  std::string GetFontColor(void) const;
+  std::string GetSelectBgColor(void) const;
+  std::string GetSelectFont(void) const;
+  std::string GetSelectFontColor(void) const;
+  std::string GetOptionBgColor(void) const;
+  std::string GetOptionFont(void) const;
+  std::string GetOptionFontColor(void) const;
+  std::string GetWidth() const override;
+  std::string GetHeight() const override;
 
 private:
-    OHOS::Ace::RefPtr<OHOS::Ace::RenderSelect> GetRenderSelect() const;
+  OHOS::Ace::RefPtr<OHOS::Ace::RenderSelect> GetRenderSelect() const;
 };
 
 } // namespace OHOS::Ace::V2

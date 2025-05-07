@@ -30,101 +30,100 @@
 #include "core/pipeline/base/constants.h"
 
 namespace OHOS::Ace {
-    class AnimationOption;
+class AnimationOption;
 }
 
 namespace OHOS::Ace::NG {
 using TimeCallback = std::function<void()>;
 struct LastAnimationParam {
-    uint64_t lastStartMilliseconds = 0;
-    float lastAnimationPosition = 0.0f;
-    float lastStep = 1.0f;
-    float lastDistance = 0.0f;
-    float lastDuration = 0.0f;
-    float lastStart = 0.0f;
-    float lastEnd = 0.0f;
-    MarqueeDirection lastDirection = MarqueeDirection::LEFT;
+  uint64_t lastStartMilliseconds = 0;
+  float lastAnimationPosition = 0.0f;
+  float lastStep = 1.0f;
+  float lastDistance = 0.0f;
+  float lastDuration = 0.0f;
+  float lastStart = 0.0f;
+  float lastEnd = 0.0f;
+  MarqueeDirection lastDirection = MarqueeDirection::LEFT;
 };
 
 class MarqueePattern : public Pattern {
-    DECLARE_ACE_TYPE(MarqueePattern, Pattern);
+  DECLARE_ACE_TYPE(MarqueePattern, Pattern);
 
 public:
-    MarqueePattern() = default;
-    ~MarqueePattern() override;
+  MarqueePattern() = default;
+  ~MarqueePattern() override;
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<MarqueeLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<MarqueeLayoutProperty>();
+  }
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<MarqueePaintProperty>();
-    }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<MarqueePaintProperty>();
+  }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<MarqueeEventHub>();
-    }
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<MarqueeEventHub>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<MarqueeLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<MarqueeLayoutAlgorithm>();
+  }
 
-    RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
-    {
-        return MakeRefPtr<MarqueeAccessibilityProperty>();
-    }
+  RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override {
+    return MakeRefPtr<MarqueeAccessibilityProperty>();
+  }
 
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
-    void OnWindowSizeChanged(int32_t width, int32_t height, WindowSizeChangeReason type) override;
-    void OnColorConfigurationUpdate() override;
-    void DumpInfo() override;
-    void OnVisibleChange(bool isVisible) override;
-    void OnWindowHide() override;
-    void OnWindowShow() override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
+  void OnWindowSizeChanged(int32_t width, int32_t height,
+                           WindowSizeChangeReason type) override;
+  void OnColorConfigurationUpdate() override;
+  void DumpInfo() override;
+  void OnVisibleChange(bool isVisible) override;
+  void OnWindowHide() override;
+  void OnWindowShow() override;
 
 protected:
-    void OnDetachFromFrameNode(FrameNode* frameNode) override;
+  void OnDetachFromFrameNode(FrameNode *frameNode) override;
 
 private:
-    void OnModifyDone() override;
-    void OnAttachToFrameNode() override;
+  void OnModifyDone() override;
+  void OnAttachToFrameNode() override;
 
-    void FireStartEvent() const;
-    void FireBounceEvent() const;
-    void FireFinishEvent() const;
+  void FireStartEvent() const;
+  void FireBounceEvent() const;
+  void FireFinishEvent() const;
 
-    void StartMarqueeAnimation();
-    void StopMarqueeAnimation(bool stopAndStart);
-    void SetTextOffset(float offsetX);
-    bool OnlyPlayStatusChange();
-    void ChangeAnimationPlayStatus();
-    void StoreProperties();
-    void PlayMarqueeAnimation(float start, int32_t playCount, bool needSecondPlay);
-    void OnAnimationFinish();
-    float CalculateStart();
-    float CalculateEnd();
-    float GetTextOffset();
-    float GetTextNodeWidth();
-    float GetTextStart();
-    double GetScrollAmount();
-    void ActionAnimation(AnimationOption& option, float end, int32_t playCount, bool needSecondPlay);
-    bool IsRunMarquee();
-    bool measureChanged_ = false;
-    int32_t animationId_ = 0;
-    std::shared_ptr<AnimationUtils::Animation> animation_;
-    bool playStatus_ = false;
-    double scrollAmount_ = DEFAULT_MARQUEE_SCROLL_AMOUNT.ConvertToPx();
-    int32_t loop_ = -1;
-    MarqueeDirection direction_ = MarqueeDirection::LEFT;
-    ACE_DISALLOW_COPY_AND_MOVE(MarqueePattern);
-    LastAnimationParam lastAnimationParam_;
-    int32_t lastWindowHeight_ = 0.0;
-    int32_t lastWindowWidth_ = 0.0;
-    float marqueeWidth_ = 0.0f;
+  void StartMarqueeAnimation();
+  void StopMarqueeAnimation(bool stopAndStart);
+  void SetTextOffset(float offsetX);
+  bool OnlyPlayStatusChange();
+  void ChangeAnimationPlayStatus();
+  void StoreProperties();
+  void PlayMarqueeAnimation(float start, int32_t playCount,
+                            bool needSecondPlay);
+  void OnAnimationFinish();
+  float CalculateStart();
+  float CalculateEnd();
+  float GetTextOffset();
+  float GetTextNodeWidth();
+  float GetTextStart();
+  double GetScrollAmount();
+  void ActionAnimation(AnimationOption &option, float end, int32_t playCount,
+                       bool needSecondPlay);
+  bool IsRunMarquee();
+  bool measureChanged_ = false;
+  int32_t animationId_ = 0;
+  std::shared_ptr<AnimationUtils::Animation> animation_;
+  bool playStatus_ = false;
+  double scrollAmount_ = DEFAULT_MARQUEE_SCROLL_AMOUNT.ConvertToPx();
+  int32_t loop_ = -1;
+  MarqueeDirection direction_ = MarqueeDirection::LEFT;
+  ACE_DISALLOW_COPY_AND_MOVE(MarqueePattern);
+  LastAnimationParam lastAnimationParam_;
+  int32_t lastWindowHeight_ = 0.0;
+  int32_t lastWindowWidth_ = 0.0;
+  float marqueeWidth_ = 0.0f;
 };
 } // namespace OHOS::Ace::NG
 

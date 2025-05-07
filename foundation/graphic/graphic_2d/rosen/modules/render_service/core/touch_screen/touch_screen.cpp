@@ -13,39 +13,40 @@
  * limitations under the License.
  */
 
-#include <dlfcn.h>
 #include "touch_screen.h"
 #include "platform/common/rs_log.h"
+#include <dlfcn.h>
 
 namespace OHOS {
 namespace Rosen {
 namespace {
-const std::string TOUCHSCREEN_WRAPPER_PATH = "../../vendor/lib64/chipsetsdk/libhw_touchscreen.default.so";
+const std::string TOUCHSCREEN_WRAPPER_PATH =
+    "../../vendor/lib64/chipsetsdk/libhw_touchscreen.default.so";
 } // namespace
 
 TouchScreen::TouchScreen() {}
-TouchScreen::~TouchScreen()
-{
-    if (touchScreenHandle_ != nullptr) {
-        dlclose(touchScreenHandle_);
-        touchScreenHandle_ = nullptr;
-    }
+TouchScreen::~TouchScreen() {
+  if (touchScreenHandle_ != nullptr) {
+    dlclose(touchScreenHandle_);
+    touchScreenHandle_ = nullptr;
+  }
 }
 
-void TouchScreen::InitTouchScreen()
-{
-    touchScreenHandle_ = dlopen(TOUCHSCREEN_WRAPPER_PATH.c_str(), RTLD_NOW);
-    if (touchScreenHandle_ == nullptr) {
-        RS_LOGE("libhw_touchscreen.default.so was not loaded, error: %{public}s", dlerror());
-        return;
-    }
+void TouchScreen::InitTouchScreen() {
+  touchScreenHandle_ = dlopen(TOUCHSCREEN_WRAPPER_PATH.c_str(), RTLD_NOW);
+  if (touchScreenHandle_ == nullptr) {
+    RS_LOGE("libhw_touchscreen.default.so was not loaded, error: %{public}s",
+            dlerror());
+    return;
+  }
 
-    tsSetFeatureConfig_ = (TS_SET_FEATURE_CONFIG_)dlsym(touchScreenHandle_, "ts_set_feature_config");
-    if (tsSetFeatureConfig_ == nullptr) {
-        RS_LOGE("touch screen get symbol failed, error: %{public}s", dlerror());
-        return;
-    }
-    RS_LOGI("touch scree wrapper init success");
+  tsSetFeatureConfig_ = (TS_SET_FEATURE_CONFIG_)dlsym(touchScreenHandle_,
+                                                      "ts_set_feature_config");
+  if (tsSetFeatureConfig_ == nullptr) {
+    RS_LOGE("touch screen get symbol failed, error: %{public}s", dlerror());
+    return;
+  }
+  RS_LOGI("touch scree wrapper init success");
 }
-} // namespace MMI
+} // namespace Rosen
 } // namespace OHOS

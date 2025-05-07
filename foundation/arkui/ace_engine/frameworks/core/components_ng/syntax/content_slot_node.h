@@ -28,58 +28,54 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT ContentSlotNode : public UINode {
-    DECLARE_ACE_TYPE(ContentSlotNode, UINode);
+  DECLARE_ACE_TYPE(ContentSlotNode, UINode);
 
 public:
-    static RefPtr<ContentSlotNode> GetOrCreateContentSlot(int32_t nodeId);
+  static RefPtr<ContentSlotNode> GetOrCreateContentSlot(int32_t nodeId);
 
-    explicit ContentSlotNode(int32_t nodeId) : UINode(V2::JS_NODE_SLOT_ETS_TAG, nodeId) {}
-    ~ContentSlotNode() override = default;
+  explicit ContentSlotNode(int32_t nodeId)
+      : UINode(V2::JS_NODE_SLOT_ETS_TAG, nodeId) {}
+  ~ContentSlotNode() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return true;
+  bool IsAtomicNode() const override { return true; }
+
+  void AttachNodeContent(NodeContent *content) {
+    CHECK_NULL_VOID(content);
+    // When content_ is held by other slot, the current slot cannot operate the
+    // slot held by this content_.
+    if (content_ && (RawPtr(content_) != content) &&
+        (content_->GetContentSlot().Upgrade() == this)) {
+      content_->DetachFromNode();
     }
+    content_ = content;
+    content_->AttachToNode(this);
+  }
 
-    void AttachNodeContent(NodeContent* content)
-    {
-        CHECK_NULL_VOID(content);
-        // When content_ is held by other slot, the current slot cannot operate the slot held by this content_.
-        if (content_ && (RawPtr(content_) != content) && (content_->GetContentSlot().Upgrade() == this)) {
-            content_->DetachFromNode();
-        }
-        content_ = content;
-        content_->AttachToNode(this);
+  void DetachNodeContent() {
+    if (content_) {
+      content_->DetachFromNode();
     }
+    content_ = nullptr;
+  }
 
-    void DetachNodeContent()
-    {
-        if (content_) {
-            content_->DetachFromNode();
-        }
-        content_ = nullptr;
+  void OnAttachToMainTree(bool recursive) override {
+    UINode::OnAttachToMainTree(recursive);
+    if (content_) {
+      content_->OnAttachToMainTree();
     }
+  }
 
-    void OnAttachToMainTree(bool recursive) override
-    {
-        UINode::OnAttachToMainTree(recursive);
-        if (content_) {
-            content_->OnAttachToMainTree();
-        }
+  void OnDetachFromMainTree(bool recursive) override {
+    UINode::OnDetachFromMainTree(recursive);
+    if (content_) {
+      content_->OnDetachFromMainTree();
     }
-
-    void OnDetachFromMainTree(bool recursive) override
-    {
-        UINode::OnDetachFromMainTree(recursive);
-        if (content_) {
-            content_->OnDetachFromMainTree();
-        }
-    }
+  }
 
 private:
-    RefPtr<NodeContent> content_;
+  RefPtr<NodeContent> content_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ContentSlotNode);
+  ACE_DISALLOW_COPY_AND_MOVE(ContentSlotNode);
 };
 
 } // namespace OHOS::Ace::NG

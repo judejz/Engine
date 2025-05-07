@@ -26,22 +26,22 @@
 
 namespace OHOS::Ace::NG {
 class CirclePattern : public ShapePattern {
-    DECLARE_ACE_TYPE(CirclePattern, ShapePattern);
+  DECLARE_ACE_TYPE(CirclePattern, ShapePattern);
 
 public:
-    CirclePattern() = default;
-    ~CirclePattern() override = default;
+  CirclePattern() = default;
+  ~CirclePattern() override = default;
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        if (!shapeOverlayModifier_) {
-            shapeOverlayModifier_ = MakeRefPtr<ShapeOverlayModifier>();
-        }
-        return MakeRefPtr<CirclePaintMethod>(GetAncestorPaintProperty(), shapeOverlayModifier_);
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    if (!shapeOverlayModifier_) {
+      shapeOverlayModifier_ = MakeRefPtr<ShapeOverlayModifier>();
     }
+    return MakeRefPtr<CirclePaintMethod>(GetAncestorPaintProperty(),
+                                         shapeOverlayModifier_);
+  }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(CirclePattern);
+  ACE_DISALLOW_COPY_AND_MOVE(CirclePattern);
 };
 } // namespace OHOS::Ace::NG
 

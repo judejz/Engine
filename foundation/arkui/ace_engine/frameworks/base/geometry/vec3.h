@@ -24,94 +24,70 @@ namespace OHOS::Ace {
 
 class ACE_EXPORT Vec3 {
 public:
-    Vec3() = default;
-    ~Vec3() = default;
-    Vec3(float x, float y, float z, const AnimationOption& option = AnimationOption()) {
-        x_ = AnimatableFloat(x, option);
-        y_ = AnimatableFloat(y, option);
-        z_ = AnimatableFloat(z, option);
-        animationOption_ = option;
-    }
-    Vec3(AnimatableFloat x, AnimatableFloat y, AnimatableFloat z) {
-        x_ = x;
-        y_ = y;
-        z_ = z;
-        animationOption_ = x_.GetAnimationOption();
-    }
+  Vec3() = default;
+  ~Vec3() = default;
+  Vec3(float x, float y, float z,
+       const AnimationOption &option = AnimationOption()) {
+    x_ = AnimatableFloat(x, option);
+    y_ = AnimatableFloat(y, option);
+    z_ = AnimatableFloat(z, option);
+    animationOption_ = option;
+  }
+  Vec3(AnimatableFloat x, AnimatableFloat y, AnimatableFloat z) {
+    x_ = x;
+    y_ = y;
+    z_ = z;
+    animationOption_ = x_.GetAnimationOption();
+  }
 
-    using RenderNodeAnimationCallback = std::function<void()>;
+  using RenderNodeAnimationCallback = std::function<void()>;
 
-    void SetContextAndCallbacks(
-      const WeakPtr<PipelineBase>& context,
-      RenderNodeAnimationCallback&& callback)
-    {
-        x_.SetContextAndCallback(context, std::forward<RenderNodeAnimationCallback>(callback));
-        y_.SetContextAndCallback(context, std::forward<RenderNodeAnimationCallback>(callback));
-        z_.SetContextAndCallback(context, std::forward<RenderNodeAnimationCallback>(callback));
-    }
+  void SetContextAndCallbacks(const WeakPtr<PipelineBase> &context,
+                              RenderNodeAnimationCallback &&callback) {
+    x_.SetContextAndCallback(
+        context, std::forward<RenderNodeAnimationCallback>(callback));
+    y_.SetContextAndCallback(
+        context, std::forward<RenderNodeAnimationCallback>(callback));
+    z_.SetContextAndCallback(
+        context, std::forward<RenderNodeAnimationCallback>(callback));
+  }
 
-    float GetX() const
-    {
-        return x_.GetValue();
-    }
+  float GetX() const { return x_.GetValue(); }
 
-    float GetY() const
-    {
-        return y_.GetValue();
-    }
+  float GetY() const { return y_.GetValue(); }
 
-    float GetZ() const
-    {
-        return z_.GetValue();
-    }
+  float GetZ() const { return z_.GetValue(); }
 
-    AnimationOption GetAnimationOption() const
-    {
-        return animationOption_;
-    }
+  AnimationOption GetAnimationOption() const { return animationOption_; }
 
-    void SetX(float x)
-    {
-        x_ = AnimatableFloat(x);
-    }
+  void SetX(float x) { x_ = AnimatableFloat(x); }
 
-    void SetY(float y)
-    {
-        y_ = AnimatableFloat(y);
-    }
+  void SetY(float y) { y_ = AnimatableFloat(y); }
 
-    void SetZ(float z)
-    {
-        z_ = AnimatableFloat(z);
-    }
+  void SetZ(float z) { z_ = AnimatableFloat(z); }
 
-    bool operator==(const Vec3& vec) const
-    {
-        return NearEqual(x_.GetValue(), vec.x_.GetValue())
-          && NearEqual(y_.GetValue(), vec.y_.GetValue())
-          && NearEqual(z_.GetValue(), vec.z_.GetValue());
-    }
+  bool operator==(const Vec3 &vec) const {
+    return NearEqual(x_.GetValue(), vec.x_.GetValue()) &&
+           NearEqual(y_.GetValue(), vec.y_.GetValue()) &&
+           NearEqual(z_.GetValue(), vec.z_.GetValue());
+  }
 
-    bool operator!=(const Vec3& vec) const
-    {
-        return !operator==(vec);
-    }
+  bool operator!=(const Vec3 &vec) const { return !operator==(vec); }
 
-    Vec3& operator=(const Vec3& newValue)
-    {
-        animationOption_ = newValue.GetAnimationOption();
-        x_ = AnimatableFloat(newValue.GetX(), animationOption_);
-        y_ = AnimatableFloat(newValue.GetY(), animationOption_);
-        z_ = AnimatableFloat(newValue.GetZ(), animationOption_);
-        return *this;
-    }
+  Vec3 &operator=(const Vec3 &newValue) {
+    animationOption_ = newValue.GetAnimationOption();
+    x_ = AnimatableFloat(newValue.GetX(), animationOption_);
+    y_ = AnimatableFloat(newValue.GetY(), animationOption_);
+    z_ = AnimatableFloat(newValue.GetZ(), animationOption_);
+    return *this;
+  }
 
 private:
-    AnimatableFloat x_;
-    AnimatableFloat y_;
-    AnimatableFloat z_;
-    // Same animation option is applied to x, y, z currently.
-    AnimationOption animationOption_;
+  AnimatableFloat x_;
+  AnimatableFloat y_;
+  AnimatableFloat z_;
+  // Same animation option is applied to x, y, z currently.
+  AnimationOption animationOption_;
 };
 
 } // namespace OHOS::Ace

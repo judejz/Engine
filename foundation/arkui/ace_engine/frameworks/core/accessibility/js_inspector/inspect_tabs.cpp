@@ -18,17 +18,16 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectTabs::InspectTabs(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectTabs::InspectTabs(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectTabs::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("index", "0"));
-    attrs_.insert(std::make_pair("vertical", "false"));
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("focusable", "true"));
+void InspectTabs::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("index", "0"));
+  attrs_.insert(std::make_pair("vertical", "false"));
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("focusable", "true"));
 
-    // only the common styles
+  // only the common styles
 }
 } // namespace OHOS::Ace::Framework

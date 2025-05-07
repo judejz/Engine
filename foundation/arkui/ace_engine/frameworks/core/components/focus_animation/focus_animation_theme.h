@@ -24,46 +24,46 @@
 namespace OHOS::Ace {
 
 /**
- * FocusAnimationTheme defines color of FocusAnimationTheme. FocusAnimationTheme should be built
- * using FocusAnimationTheme::Builder.
+ * FocusAnimationTheme defines color of FocusAnimationTheme. FocusAnimationTheme
+ * should be built using FocusAnimationTheme::Builder.
  */
 class FocusAnimationTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(FocusAnimationTheme, Theme);
+  DECLARE_ACE_TYPE(FocusAnimationTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<FocusAnimationTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<FocusAnimationTheme> theme = AceType::Claim(new FocusAnimationTheme());
-            if (!themeConstants) {
-                return theme;
-            }
-            RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_FOCUS_ANIMATION);
-            if (!pattern) {
-                LOGW("find pattern of focus_animation fail");
-                return theme;
-            }
-            theme->color_ = pattern->GetAttr<Color>("focus_animation_color", Color::BLUE);
-            return theme;
-        }
-    };
-
-    ~FocusAnimationTheme() override = default;
-
-    const Color& GetColor() const
-    {
-        return color_;
+    RefPtr<FocusAnimationTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<FocusAnimationTheme> theme =
+          AceType::Claim(new FocusAnimationTheme());
+      if (!themeConstants) {
+        return theme;
+      }
+      RefPtr<ThemeStyle> pattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_FOCUS_ANIMATION);
+      if (!pattern) {
+        LOGW("find pattern of focus_animation fail");
+        return theme;
+      }
+      theme->color_ =
+          pattern->GetAttr<Color>("focus_animation_color", Color::BLUE);
+      return theme;
     }
+  };
+
+  ~FocusAnimationTheme() override = default;
+
+  const Color &GetColor() const { return color_; }
 
 protected:
-    FocusAnimationTheme() = default;
+  FocusAnimationTheme() = default;
 
 private:
-    Color color_;
+  Color color_;
 };
 
 } // namespace OHOS::Ace

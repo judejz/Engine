@@ -29,10 +29,10 @@ namespace OHOS {
 namespace Rosen {
 class RSSystemPropertiesTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSSystemPropertiesTest::SetUpTestCase() {}
@@ -46,9 +46,8 @@ void RSSystemPropertiesTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, IsSceneBoardEnabled, TestSize.Level1)
-{
-    ASSERT_FALSE(RSSystemProperties::IsSceneBoardEnabled());
+HWTEST_F(RSSystemPropertiesTest, IsSceneBoardEnabled, TestSize.Level1) {
+  ASSERT_FALSE(RSSystemProperties::IsSceneBoardEnabled());
 }
 
 /**
@@ -57,9 +56,8 @@ HWTEST_F(RSSystemPropertiesTest, IsSceneBoardEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetDumpFrameNum, TestSize.Level1)
-{
-    ASSERT_EQ(RSSystemProperties::GetDumpFrameNum(), 0);
+HWTEST_F(RSSystemPropertiesTest, GetDumpFrameNum, TestSize.Level1) {
+  ASSERT_EQ(RSSystemProperties::GetDumpFrameNum(), 0);
 }
 
 /**
@@ -68,9 +66,8 @@ HWTEST_F(RSSystemPropertiesTest, GetDumpFrameNum, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetRecordingEnabled, TestSize.Level1)
-{
-    ASSERT_EQ(RSSystemProperties::GetRecordingEnabled(), 0);
+HWTEST_F(RSSystemPropertiesTest, GetRecordingEnabled, TestSize.Level1) {
+  ASSERT_EQ(RSSystemProperties::GetRecordingEnabled(), 0);
 }
 
 /**
@@ -79,12 +76,11 @@ HWTEST_F(RSSystemPropertiesTest, GetRecordingEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetUniRenderEnabled, TestSize.Level1)
-{
-    // it is not possible to change RSSystemProperties::isUniRenderEnabled from test
-    // check the second API calling returns the same value
-    RSSystemProperties::isUniRenderEnabled_ = false;
-    ASSERT_FALSE(RSSystemProperties::GetUniRenderEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetUniRenderEnabled, TestSize.Level1) {
+  // it is not possible to change RSSystemProperties::isUniRenderEnabled from
+  // test check the second API calling returns the same value
+  RSSystemProperties::isUniRenderEnabled_ = false;
+  ASSERT_FALSE(RSSystemProperties::GetUniRenderEnabled());
 }
 
 /**
@@ -93,10 +89,9 @@ HWTEST_F(RSSystemPropertiesTest, GetUniRenderEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, SetRecordingDisenabled, TestSize.Level1)
-{
-    RSSystemProperties::SetRecordingDisenabled();
-    ASSERT_TRUE(true);
+HWTEST_F(RSSystemPropertiesTest, SetRecordingDisenabled, TestSize.Level1) {
+  RSSystemProperties::SetRecordingDisenabled();
+  ASSERT_TRUE(true);
 }
 
 /**
@@ -105,9 +100,8 @@ HWTEST_F(RSSystemPropertiesTest, SetRecordingDisenabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetProfilerEnabled, TestSize.Level1)
-{
-    ASSERT_EQ(RSSystemProperties::GetProfilerEnabled(), 0);
+HWTEST_F(RSSystemPropertiesTest, GetProfilerEnabled, TestSize.Level1) {
+  ASSERT_EQ(RSSystemProperties::GetProfilerEnabled(), 0);
 }
 
 /**
@@ -116,13 +110,12 @@ HWTEST_F(RSSystemPropertiesTest, GetProfilerEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, SetInstantRecording, TestSize.Level1)
-{
-    bool flag = true;
-    RSSystemProperties::SetInstantRecording(flag);
-    ASSERT_TRUE(flag);
-    flag = false;
-    RSSystemProperties::SetInstantRecording(flag);
+HWTEST_F(RSSystemPropertiesTest, SetInstantRecording, TestSize.Level1) {
+  bool flag = true;
+  RSSystemProperties::SetInstantRecording(flag);
+  ASSERT_TRUE(flag);
+  flag = false;
+  RSSystemProperties::SetInstantRecording(flag);
 }
 
 /**
@@ -131,10 +124,9 @@ HWTEST_F(RSSystemPropertiesTest, SetInstantRecording, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9VPIT
  */
-HWTEST_F(RSSystemPropertiesTest, GetSaveRDC, TestSize.Level1)
-{
-    RSSystemProperties::SetSaveRDC(true);
-    ASSERT_TRUE(RSSystemProperties::GetSaveRDC());
+HWTEST_F(RSSystemPropertiesTest, GetSaveRDC, TestSize.Level1) {
+  RSSystemProperties::SetSaveRDC(true);
+  ASSERT_TRUE(RSSystemProperties::GetSaveRDC());
 }
 
 /**
@@ -143,10 +135,9 @@ HWTEST_F(RSSystemPropertiesTest, GetSaveRDC, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9VPIT
  */
-HWTEST_F(RSSystemPropertiesTest, SetSaveRDC, TestSize.Level1)
-{
-    RSSystemProperties::SetSaveRDC(false);
-    ASSERT_FALSE(RSSystemProperties::GetSaveRDC());
+HWTEST_F(RSSystemPropertiesTest, SetSaveRDC, TestSize.Level1) {
+  RSSystemProperties::SetSaveRDC(false);
+  ASSERT_FALSE(RSSystemProperties::GetSaveRDC());
 }
 
 /**
@@ -155,9 +146,8 @@ HWTEST_F(RSSystemPropertiesTest, SetSaveRDC, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetRecordingFile, TestSize.Level1)
-{
-    ASSERT_EQ(RSSystemProperties::GetRecordingFile().size(), 0);
+HWTEST_F(RSSystemPropertiesTest, GetRecordingFile, TestSize.Level1) {
+  ASSERT_EQ(RSSystemProperties::GetRecordingFile().size(), 0);
 }
 
 /**
@@ -166,9 +156,8 @@ HWTEST_F(RSSystemPropertiesTest, GetRecordingFile, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetDrawOpTraceEnabled, TestSize.Level1)
-{
-    ASSERT_FALSE(RSSystemProperties::GetDrawOpTraceEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetDrawOpTraceEnabled, TestSize.Level1) {
+  ASSERT_FALSE(RSSystemProperties::GetDrawOpTraceEnabled());
 }
 
 /**
@@ -177,9 +166,8 @@ HWTEST_F(RSSystemPropertiesTest, GetDrawOpTraceEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetRenderNodeTraceEnabled, TestSize.Level1)
-{
-    ASSERT_FALSE(RSSystemProperties::GetRenderNodeTraceEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetRenderNodeTraceEnabled, TestSize.Level1) {
+  ASSERT_FALSE(RSSystemProperties::GetRenderNodeTraceEnabled());
 }
 
 /**
@@ -188,9 +176,9 @@ HWTEST_F(RSSystemPropertiesTest, GetRenderNodeTraceEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetRSScreenRoundCornerEnable, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetRSScreenRoundCornerEnable());
+HWTEST_F(RSSystemPropertiesTest, GetRSScreenRoundCornerEnable,
+         TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetRSScreenRoundCornerEnable());
 }
 
 /**
@@ -199,9 +187,9 @@ HWTEST_F(RSSystemPropertiesTest, GetRSScreenRoundCornerEnable, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetDirtyRegionDebugType, TestSize.Level1)
-{
-    ASSERT_EQ(RSSystemProperties::GetDirtyRegionDebugType(), DirtyRegionDebugType::DISABLED);
+HWTEST_F(RSSystemPropertiesTest, GetDirtyRegionDebugType, TestSize.Level1) {
+  ASSERT_EQ(RSSystemProperties::GetDirtyRegionDebugType(),
+            DirtyRegionDebugType::DISABLED);
 }
 
 /**
@@ -210,9 +198,9 @@ HWTEST_F(RSSystemPropertiesTest, GetDirtyRegionDebugType, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetPartialRenderEnabled, TestSize.Level1)
-{
-    ASSERT_NE(RSSystemProperties::GetPartialRenderEnabled(), PartialRenderType::DISABLED);
+HWTEST_F(RSSystemPropertiesTest, GetPartialRenderEnabled, TestSize.Level1) {
+  ASSERT_NE(RSSystemProperties::GetPartialRenderEnabled(),
+            PartialRenderType::DISABLED);
 }
 
 /**
@@ -221,10 +209,9 @@ HWTEST_F(RSSystemPropertiesTest, GetPartialRenderEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetUniPartialRenderEnabled, TestSize.Level1)
-{
-    ASSERT_EQ(
-        RSSystemProperties::GetUniPartialRenderEnabled(), PartialRenderType::SET_DAMAGE_AND_DROP_OP_NOT_VISIBLEDIRTY);
+HWTEST_F(RSSystemPropertiesTest, GetUniPartialRenderEnabled, TestSize.Level1) {
+  ASSERT_EQ(RSSystemProperties::GetUniPartialRenderEnabled(),
+            PartialRenderType::SET_DAMAGE_AND_DROP_OP_NOT_VISIBLEDIRTY);
 }
 
 /**
@@ -233,9 +220,8 @@ HWTEST_F(RSSystemPropertiesTest, GetUniPartialRenderEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetReleaseResourceEnabled, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetReleaseResourceEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetReleaseResourceEnabled, TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetReleaseResourceEnabled());
 }
 
 /**
@@ -244,9 +230,8 @@ HWTEST_F(RSSystemPropertiesTest, GetReleaseResourceEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetOcclusionEnabled, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetOcclusionEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetOcclusionEnabled, TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetOcclusionEnabled());
 }
 
 /**
@@ -255,9 +240,8 @@ HWTEST_F(RSSystemPropertiesTest, GetOcclusionEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetHardwareComposerEnabled, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetHardwareComposerEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetHardwareComposerEnabled, TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetHardwareComposerEnabled());
 }
 
 /**
@@ -266,9 +250,8 @@ HWTEST_F(RSSystemPropertiesTest, GetHardwareComposerEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetHwcRegionDfxEnabled, TestSize.Level1)
-{
-    ASSERT_FALSE(RSSystemProperties::GetHwcRegionDfxEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetHwcRegionDfxEnabled, TestSize.Level1) {
+  ASSERT_FALSE(RSSystemProperties::GetHwcRegionDfxEnabled());
 }
 
 /**
@@ -277,9 +260,8 @@ HWTEST_F(RSSystemPropertiesTest, GetHwcRegionDfxEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetPixelmapDfxEnabled, TestSize.Level1)
-{
-    ASSERT_FALSE(RSSystemProperties::GetPixelmapDfxEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetPixelmapDfxEnabled, TestSize.Level1) {
+  ASSERT_FALSE(RSSystemProperties::GetPixelmapDfxEnabled());
 }
 
 /**
@@ -288,9 +270,8 @@ HWTEST_F(RSSystemPropertiesTest, GetPixelmapDfxEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetAFBCEnabled, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetAFBCEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetAFBCEnabled, TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetAFBCEnabled());
 }
 
 /**
@@ -299,9 +280,9 @@ HWTEST_F(RSSystemPropertiesTest, GetAFBCEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetRSEventProperty, TestSize.Level1)
-{
-    ASSERT_EQ(RSSystemProperties::GetRSEventProperty(std::string("0")), std::string("0"));
+HWTEST_F(RSSystemPropertiesTest, GetRSEventProperty, TestSize.Level1) {
+  ASSERT_EQ(RSSystemProperties::GetRSEventProperty(std::string("0")),
+            std::string("0"));
 }
 
 /**
@@ -310,9 +291,9 @@ HWTEST_F(RSSystemPropertiesTest, GetRSEventProperty, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetDirectClientCompEnableStatus, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetDirectClientCompEnableStatus());
+HWTEST_F(RSSystemPropertiesTest, GetDirectClientCompEnableStatus,
+         TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetDirectClientCompEnableStatus());
 }
 
 /**
@@ -321,9 +302,8 @@ HWTEST_F(RSSystemPropertiesTest, GetDirectClientCompEnableStatus, TestSize.Level
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetHighContrastStatus, TestSize.Level1)
-{
-    ASSERT_FALSE(RSSystemProperties::GetHighContrastStatus());
+HWTEST_F(RSSystemPropertiesTest, GetHighContrastStatus, TestSize.Level1) {
+  ASSERT_FALSE(RSSystemProperties::GetHighContrastStatus());
 }
 
 /**
@@ -332,9 +312,8 @@ HWTEST_F(RSSystemPropertiesTest, GetHighContrastStatus, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetDrmEnabled, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetDrmEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetDrmEnabled, TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetDrmEnabled());
 }
 
 /**
@@ -343,16 +322,18 @@ HWTEST_F(RSSystemPropertiesTest, GetDrmEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetTargetDirtyRegionDfxEnabled, TestSize.Level1)
-{
-    std::vector<std::string> dfxTargetSurfaceNames;
-    system::SetParameter("rosen.dirtyregiondebug.surfacenames", "0");
-    EXPECT_FALSE(RSSystemProperties::GetTargetDirtyRegionDfxEnabled(dfxTargetSurfaceNames));
+HWTEST_F(RSSystemPropertiesTest, GetTargetDirtyRegionDfxEnabled,
+         TestSize.Level1) {
+  std::vector<std::string> dfxTargetSurfaceNames;
+  system::SetParameter("rosen.dirtyregiondebug.surfacenames", "0");
+  EXPECT_FALSE(RSSystemProperties::GetTargetDirtyRegionDfxEnabled(
+      dfxTargetSurfaceNames));
 
-    std::string targetStr("A,B,C,D");
-    system::SetParameter("rosen.dirtyregiondebug.surfacenames", targetStr);
-    EXPECT_TRUE(RSSystemProperties::GetTargetDirtyRegionDfxEnabled(dfxTargetSurfaceNames));
-    system::SetParameter("rosen.dirtyregiondebug.surfacenames", "");
+  std::string targetStr("A,B,C,D");
+  system::SetParameter("rosen.dirtyregiondebug.surfacenames", targetStr);
+  EXPECT_TRUE(RSSystemProperties::GetTargetDirtyRegionDfxEnabled(
+      dfxTargetSurfaceNames));
+  system::SetParameter("rosen.dirtyregiondebug.surfacenames", "");
 }
 
 /**
@@ -361,9 +342,8 @@ HWTEST_F(RSSystemPropertiesTest, GetTargetDirtyRegionDfxEnabled, TestSize.Level1
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetOpaqueRegionDfxEnabled, TestSize.Level1)
-{
-    ASSERT_FALSE(RSSystemProperties::GetOpaqueRegionDfxEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetOpaqueRegionDfxEnabled, TestSize.Level1) {
+  ASSERT_FALSE(RSSystemProperties::GetOpaqueRegionDfxEnabled());
 }
 
 /**
@@ -372,9 +352,8 @@ HWTEST_F(RSSystemPropertiesTest, GetOpaqueRegionDfxEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetVisibleRegionDfxEnabled, TestSize.Level1)
-{
-    ASSERT_FALSE(RSSystemProperties::GetVisibleRegionDfxEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetVisibleRegionDfxEnabled, TestSize.Level1) {
+  ASSERT_FALSE(RSSystemProperties::GetVisibleRegionDfxEnabled());
 }
 
 /**
@@ -383,9 +362,9 @@ HWTEST_F(RSSystemPropertiesTest, GetVisibleRegionDfxEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetSurfaceRegionDfxType, TestSize.Level1)
-{
-    ASSERT_EQ(RSSystemProperties::GetSurfaceRegionDfxType(), SurfaceRegionDebugType::DISABLED);
+HWTEST_F(RSSystemPropertiesTest, GetSurfaceRegionDfxType, TestSize.Level1) {
+  ASSERT_EQ(RSSystemProperties::GetSurfaceRegionDfxType(),
+            SurfaceRegionDebugType::DISABLED);
 }
 
 /**
@@ -394,9 +373,8 @@ HWTEST_F(RSSystemPropertiesTest, GetSurfaceRegionDfxType, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetCorrectionMode, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetCorrectionMode());
+HWTEST_F(RSSystemPropertiesTest, GetCorrectionMode, TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetCorrectionMode());
 }
 
 /**
@@ -405,9 +383,9 @@ HWTEST_F(RSSystemPropertiesTest, GetCorrectionMode, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetDumpSurfaceType, TestSize.Level1)
-{
-    ASSERT_EQ(RSSystemProperties::GetDumpSurfaceType(), DumpSurfaceType::DISABLED);
+HWTEST_F(RSSystemPropertiesTest, GetDumpSurfaceType, TestSize.Level1) {
+  ASSERT_EQ(RSSystemProperties::GetDumpSurfaceType(),
+            DumpSurfaceType::DISABLED);
 }
 
 /**
@@ -416,9 +394,8 @@ HWTEST_F(RSSystemPropertiesTest, GetDumpSurfaceType, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetDumpSurfaceId, TestSize.Level1)
-{
-    ASSERT_EQ(RSSystemProperties::GetDumpSurfaceId(), 0);
+HWTEST_F(RSSystemPropertiesTest, GetDumpSurfaceId, TestSize.Level1) {
+  ASSERT_EQ(RSSystemProperties::GetDumpSurfaceId(), 0);
 }
 
 /**
@@ -427,9 +404,8 @@ HWTEST_F(RSSystemPropertiesTest, GetDumpSurfaceId, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetDumpLayersEnabled, TestSize.Level1)
-{
-    ASSERT_FALSE(RSSystemProperties::GetDumpLayersEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetDumpLayersEnabled, TestSize.Level1) {
+  ASSERT_FALSE(RSSystemProperties::GetDumpLayersEnabled());
 }
 
 /**
@@ -438,10 +414,9 @@ HWTEST_F(RSSystemPropertiesTest, GetDumpLayersEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetDrawTextAsBitmap, TestSize.Level1)
-{
-    RSSystemProperties::SetDrawTextAsBitmap(true);
-    ASSERT_TRUE(RSSystemProperties::GetDrawTextAsBitmap());
+HWTEST_F(RSSystemPropertiesTest, GetDrawTextAsBitmap, TestSize.Level1) {
+  RSSystemProperties::SetDrawTextAsBitmap(true);
+  ASSERT_TRUE(RSSystemProperties::GetDrawTextAsBitmap());
 }
 
 /**
@@ -450,10 +425,9 @@ HWTEST_F(RSSystemPropertiesTest, GetDrawTextAsBitmap, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetCacheEnabledForRotation, TestSize.Level1)
-{
-    RSSystemProperties::SetCacheEnabledForRotation(true);
-    ASSERT_TRUE(RSSystemProperties::GetCacheEnabledForRotation());
+HWTEST_F(RSSystemPropertiesTest, GetCacheEnabledForRotation, TestSize.Level1) {
+  RSSystemProperties::SetCacheEnabledForRotation(true);
+  ASSERT_TRUE(RSSystemProperties::GetCacheEnabledForRotation());
 }
 
 /**
@@ -462,10 +436,10 @@ HWTEST_F(RSSystemPropertiesTest, GetCacheEnabledForRotation, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetDefaultDeviceRotationOffset, TestSize.Level1)
-{
-    RSSystemProperties::SetDefaultDeviceRotationOffset(90);
-    ASSERT_TRUE(RSSystemProperties::GetDefaultDeviceRotationOffset() == 90);
+HWTEST_F(RSSystemPropertiesTest, GetDefaultDeviceRotationOffset,
+         TestSize.Level1) {
+  RSSystemProperties::SetDefaultDeviceRotationOffset(90);
+  ASSERT_TRUE(RSSystemProperties::GetDefaultDeviceRotationOffset() == 90);
 }
 
 /**
@@ -474,9 +448,10 @@ HWTEST_F(RSSystemPropertiesTest, GetDefaultDeviceRotationOffset, TestSize.Level1
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetPrepareParallelRenderingEnabled, TestSize.Level1)
-{
-    ASSERT_EQ(RSSystemProperties::GetPrepareParallelRenderingEnabled(), ParallelRenderingType::DISABLE);
+HWTEST_F(RSSystemPropertiesTest, GetPrepareParallelRenderingEnabled,
+         TestSize.Level1) {
+  ASSERT_EQ(RSSystemProperties::GetPrepareParallelRenderingEnabled(),
+            ParallelRenderingType::DISABLE);
 }
 
 /**
@@ -485,9 +460,9 @@ HWTEST_F(RSSystemPropertiesTest, GetPrepareParallelRenderingEnabled, TestSize.Le
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetParallelRenderingEnabled, TestSize.Level1)
-{
-    ASSERT_EQ(RSSystemProperties::GetParallelRenderingEnabled(), ParallelRenderingType::AUTO);
+HWTEST_F(RSSystemPropertiesTest, GetParallelRenderingEnabled, TestSize.Level1) {
+  ASSERT_EQ(RSSystemProperties::GetParallelRenderingEnabled(),
+            ParallelRenderingType::AUTO);
 }
 
 /**
@@ -496,10 +471,10 @@ HWTEST_F(RSSystemPropertiesTest, GetParallelRenderingEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetHgmRefreshRatesEnabled, TestSize.Level1)
-{
-    RSSystemProperties::SetHgmRefreshRateModesEnabled(std::string("0"));
-    ASSERT_EQ(RSSystemProperties::GetHgmRefreshRatesEnabled(), HgmRefreshRates::SET_RATE_NULL);
+HWTEST_F(RSSystemPropertiesTest, GetHgmRefreshRatesEnabled, TestSize.Level1) {
+  RSSystemProperties::SetHgmRefreshRateModesEnabled(std::string("0"));
+  ASSERT_EQ(RSSystemProperties::GetHgmRefreshRatesEnabled(),
+            HgmRefreshRates::SET_RATE_NULL);
 }
 
 /**
@@ -508,9 +483,10 @@ HWTEST_F(RSSystemPropertiesTest, GetHgmRefreshRatesEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetHgmRefreshRateModesEnabled, TestSize.Level1)
-{
-    ASSERT_EQ(RSSystemProperties::GetHgmRefreshRateModesEnabled(), HgmRefreshRateModes::SET_RATE_MODE_NULL);
+HWTEST_F(RSSystemPropertiesTest, GetHgmRefreshRateModesEnabled,
+         TestSize.Level1) {
+  ASSERT_EQ(RSSystemProperties::GetHgmRefreshRateModesEnabled(),
+            HgmRefreshRateModes::SET_RATE_MODE_NULL);
 }
 
 /**
@@ -519,9 +495,8 @@ HWTEST_F(RSSystemPropertiesTest, GetHgmRefreshRateModesEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetSkipForAlphaZeroEnabled, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetSkipForAlphaZeroEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetSkipForAlphaZeroEnabled, TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetSkipForAlphaZeroEnabled());
 }
 
 /**
@@ -530,9 +505,9 @@ HWTEST_F(RSSystemPropertiesTest, GetSkipForAlphaZeroEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetSkipGeometryNotChangeEnabled, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetSkipGeometryNotChangeEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetSkipGeometryNotChangeEnabled,
+         TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetSkipGeometryNotChangeEnabled());
 }
 
 /**
@@ -541,9 +516,8 @@ HWTEST_F(RSSystemPropertiesTest, GetSkipGeometryNotChangeEnabled, TestSize.Level
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetAnimationCacheEnabled, TestSize.Level1)
-{
-    ASSERT_FALSE(RSSystemProperties::GetAnimationCacheEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetAnimationCacheEnabled, TestSize.Level1) {
+  ASSERT_FALSE(RSSystemProperties::GetAnimationCacheEnabled());
 }
 
 /**
@@ -552,9 +526,8 @@ HWTEST_F(RSSystemPropertiesTest, GetAnimationCacheEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetAnimationScale, TestSize.Level1)
-{
-    ASSERT_EQ(RSSystemProperties::GetAnimationScale(), 1.0f);
+HWTEST_F(RSSystemPropertiesTest, GetAnimationScale, TestSize.Level1) {
+  ASSERT_EQ(RSSystemProperties::GetAnimationScale(), 1.0f);
 }
 
 /**
@@ -563,9 +536,8 @@ HWTEST_F(RSSystemPropertiesTest, GetAnimationScale, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetFilterCacheEnabled, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetFilterCacheEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetFilterCacheEnabled, TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetFilterCacheEnabled());
 }
 
 /**
@@ -574,9 +546,9 @@ HWTEST_F(RSSystemPropertiesTest, GetFilterCacheEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetFilterCacheUpdateInterval, TestSize.Level1)
-{
-    ASSERT_EQ(RSSystemProperties::GetFilterCacheUpdateInterval(), 1);
+HWTEST_F(RSSystemPropertiesTest, GetFilterCacheUpdateInterval,
+         TestSize.Level1) {
+  ASSERT_EQ(RSSystemProperties::GetFilterCacheUpdateInterval(), 1);
 }
 
 /**
@@ -585,9 +557,8 @@ HWTEST_F(RSSystemPropertiesTest, GetFilterCacheUpdateInterval, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetFilterCacheSizeThreshold, TestSize.Level1)
-{
-    ASSERT_EQ(RSSystemProperties::GetFilterCacheSizeThreshold(), 400);
+HWTEST_F(RSSystemPropertiesTest, GetFilterCacheSizeThreshold, TestSize.Level1) {
+  ASSERT_EQ(RSSystemProperties::GetFilterCacheSizeThreshold(), 400);
 }
 
 /**
@@ -596,9 +567,8 @@ HWTEST_F(RSSystemPropertiesTest, GetFilterCacheSizeThreshold, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetMaskLinearBlurEnabled, TestSize.Level1)
-{
-    ASSERT_EQ(RSSystemProperties::GetMaskLinearBlurEnabled(), 1);
+HWTEST_F(RSSystemPropertiesTest, GetMaskLinearBlurEnabled, TestSize.Level1) {
+  ASSERT_EQ(RSSystemProperties::GetMaskLinearBlurEnabled(), 1);
 }
 
 /**
@@ -607,9 +577,8 @@ HWTEST_F(RSSystemPropertiesTest, GetMaskLinearBlurEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetMotionBlurEnabled, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetMotionBlurEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetMotionBlurEnabled, TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetMotionBlurEnabled());
 }
 
 /**
@@ -618,9 +587,8 @@ HWTEST_F(RSSystemPropertiesTest, GetMotionBlurEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetKawaseEnabled, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetKawaseEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetKawaseEnabled, TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetKawaseEnabled());
 }
 
 /**
@@ -629,12 +597,11 @@ HWTEST_F(RSSystemPropertiesTest, GetKawaseEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueIAAI9H
  */
-HWTEST_F(RSSystemPropertiesTest, SetForceHpsBlurDisabled, TestSize.Level1)
-{
-    RSSystemProperties::SetForceHpsBlurDisabled(true);
-    ASSERT_TRUE(!RSSystemProperties::GetHpsBlurEnabled());
-    RSSystemProperties::SetForceHpsBlurDisabled(false);
-    ASSERT_TRUE(RSSystemProperties::GetHpsBlurEnabled());
+HWTEST_F(RSSystemPropertiesTest, SetForceHpsBlurDisabled, TestSize.Level1) {
+  RSSystemProperties::SetForceHpsBlurDisabled(true);
+  ASSERT_TRUE(!RSSystemProperties::GetHpsBlurEnabled());
+  RSSystemProperties::SetForceHpsBlurDisabled(false);
+  ASSERT_TRUE(RSSystemProperties::GetHpsBlurEnabled());
 }
 
 /**
@@ -643,10 +610,9 @@ HWTEST_F(RSSystemPropertiesTest, SetForceHpsBlurDisabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetHpsBlurEnabled, TestSize.Level1)
-{
-    RSSystemProperties::SetForceHpsBlurDisabled(false);
-    ASSERT_TRUE(RSSystemProperties::GetHpsBlurEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetHpsBlurEnabled, TestSize.Level1) {
+  RSSystemProperties::SetForceHpsBlurDisabled(false);
+  ASSERT_TRUE(RSSystemProperties::GetHpsBlurEnabled());
 }
 
 /**
@@ -655,9 +621,8 @@ HWTEST_F(RSSystemPropertiesTest, GetHpsBlurEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetKawaseRandomColorFactor, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetKawaseRandomColorFactor());
+HWTEST_F(RSSystemPropertiesTest, GetKawaseRandomColorFactor, TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetKawaseRandomColorFactor());
 }
 
 /**
@@ -666,9 +631,8 @@ HWTEST_F(RSSystemPropertiesTest, GetKawaseRandomColorFactor, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetRandomColorEnabled, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetRandomColorEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetRandomColorEnabled, TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetRandomColorEnabled());
 }
 
 /**
@@ -677,9 +641,8 @@ HWTEST_F(RSSystemPropertiesTest, GetRandomColorEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetKawaseOriginalEnabled, TestSize.Level1)
-{
-    ASSERT_FALSE(RSSystemProperties::GetKawaseOriginalEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetKawaseOriginalEnabled, TestSize.Level1) {
+  ASSERT_FALSE(RSSystemProperties::GetKawaseOriginalEnabled());
 }
 
 /**
@@ -688,9 +651,8 @@ HWTEST_F(RSSystemPropertiesTest, GetKawaseOriginalEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetQuickPrepareEnabled, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetQuickPrepareEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetQuickPrepareEnabled, TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetQuickPrepareEnabled());
 }
 
 /**
@@ -699,9 +661,8 @@ HWTEST_F(RSSystemPropertiesTest, GetQuickPrepareEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetRenderParallelEnabled, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetRenderParallelEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetRenderParallelEnabled, TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetRenderParallelEnabled());
 }
 
 /**
@@ -710,9 +671,8 @@ HWTEST_F(RSSystemPropertiesTest, GetRenderParallelEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetBlurEnabled, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetBlurEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetBlurEnabled, TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetBlurEnabled());
 }
 
 /**
@@ -721,9 +681,8 @@ HWTEST_F(RSSystemPropertiesTest, GetBlurEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueIA61E9
  */
-HWTEST_F(RSSystemPropertiesTest, GetAiInvertCoef, TestSize.Level1)
-{
-    ASSERT_NE(RSSystemProperties::GetAiInvertCoef().front(), 0);
+HWTEST_F(RSSystemPropertiesTest, GetAiInvertCoef, TestSize.Level1) {
+  ASSERT_NE(RSSystemProperties::GetAiInvertCoef().front(), 0);
 }
 
 /**
@@ -732,9 +691,8 @@ HWTEST_F(RSSystemPropertiesTest, GetAiInvertCoef, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetProxyNodeDebugEnabled, TestSize.Level1)
-{
-    ASSERT_FALSE(RSSystemProperties::GetProxyNodeDebugEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetProxyNodeDebugEnabled, TestSize.Level1) {
+  ASSERT_FALSE(RSSystemProperties::GetProxyNodeDebugEnabled());
 }
 
 /**
@@ -743,9 +701,8 @@ HWTEST_F(RSSystemPropertiesTest, GetProxyNodeDebugEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetUIFirstEnabled, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetUIFirstEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetUIFirstEnabled, TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetUIFirstEnabled());
 }
 
 /**
@@ -754,9 +711,8 @@ HWTEST_F(RSSystemPropertiesTest, GetUIFirstEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetUIFirstDebugEnabled, TestSize.Level1)
-{
-    ASSERT_FALSE(RSSystemProperties::GetUIFirstDebugEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetUIFirstDebugEnabled, TestSize.Level1) {
+  ASSERT_FALSE(RSSystemProperties::GetUIFirstDebugEnabled());
 }
 
 /**
@@ -765,9 +721,8 @@ HWTEST_F(RSSystemPropertiesTest, GetUIFirstDebugEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetDebugTraceEnabled, TestSize.Level1)
-{
-    ASSERT_FALSE(RSSystemProperties::GetDebugTraceEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetDebugTraceEnabled, TestSize.Level1) {
+  ASSERT_FALSE(RSSystemProperties::GetDebugTraceEnabled());
 }
 
 /**
@@ -776,9 +731,8 @@ HWTEST_F(RSSystemPropertiesTest, GetDebugTraceEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetDebugTraceLevel, TestSize.Level1)
-{
-    ASSERT_EQ(RSSystemProperties::GetDebugTraceLevel(), 0);
+HWTEST_F(RSSystemPropertiesTest, GetDebugTraceLevel, TestSize.Level1) {
+  ASSERT_EQ(RSSystemProperties::GetDebugTraceLevel(), 0);
 }
 
 /**
@@ -787,9 +741,8 @@ HWTEST_F(RSSystemPropertiesTest, GetDebugTraceLevel, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetDumpImgEnabled, TestSize.Level1)
-{
-    ASSERT_EQ(RSSystemProperties::GetDumpImgEnabled(), 0);
+HWTEST_F(RSSystemPropertiesTest, GetDumpImgEnabled, TestSize.Level1) {
+  ASSERT_EQ(RSSystemProperties::GetDumpImgEnabled(), 0);
 }
 
 /**
@@ -798,13 +751,12 @@ HWTEST_F(RSSystemPropertiesTest, GetDumpImgEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9V3Y2
  */
-HWTEST_F(RSSystemPropertiesTest, FindNodeInTargetListSucess, TestSize.Level1)
-{
-    std::string targetStr("A;B;C;D");
-    system::SetParameter("persist.sys.graphic.traceTargetList", targetStr);
-    std::string nodeStr("A");
-    EXPECT_TRUE(RSSystemProperties::FindNodeInTargetList(nodeStr));
-    system::SetParameter("persist.sys.graphic.traceTargetList", "");
+HWTEST_F(RSSystemPropertiesTest, FindNodeInTargetListSucess, TestSize.Level1) {
+  std::string targetStr("A;B;C;D");
+  system::SetParameter("persist.sys.graphic.traceTargetList", targetStr);
+  std::string nodeStr("A");
+  EXPECT_TRUE(RSSystemProperties::FindNodeInTargetList(nodeStr));
+  system::SetParameter("persist.sys.graphic.traceTargetList", "");
 }
 
 /**
@@ -813,12 +765,12 @@ HWTEST_F(RSSystemPropertiesTest, FindNodeInTargetListSucess, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, IsFoldScreenFlag, TestSize.Level1)
-{
-    std::string foldScreenFlag = system::GetParameter("const.window.foldscreen.type", "");
-    system::SetParameter("const.window.foldscreen.type", "0");
-    ASSERT_TRUE(RSSystemProperties::IsFoldScreenFlag());
-    system::SetParameter("const.window.foldscreen.type", foldScreenFlag);
+HWTEST_F(RSSystemPropertiesTest, IsFoldScreenFlag, TestSize.Level1) {
+  std::string foldScreenFlag =
+      system::GetParameter("const.window.foldscreen.type", "");
+  system::SetParameter("const.window.foldscreen.type", "0");
+  ASSERT_TRUE(RSSystemProperties::IsFoldScreenFlag());
+  system::SetParameter("const.window.foldscreen.type", foldScreenFlag);
 }
 
 /**
@@ -827,9 +779,8 @@ HWTEST_F(RSSystemPropertiesTest, IsFoldScreenFlag, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetCacheCmdEnabled, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetCacheCmdEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetCacheCmdEnabled, TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetCacheCmdEnabled());
 }
 
 /**
@@ -838,9 +789,8 @@ HWTEST_F(RSSystemPropertiesTest, GetCacheCmdEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetASTCEnabled, TestSize.Level1)
-{
-    ASSERT_FALSE(RSSystemProperties::GetASTCEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetASTCEnabled, TestSize.Level1) {
+  ASSERT_FALSE(RSSystemProperties::GetASTCEnabled());
 }
 
 /**
@@ -849,9 +799,9 @@ HWTEST_F(RSSystemPropertiesTest, GetASTCEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetCachedBlurPartialRenderEnabled, TestSize.Level1)
-{
-    ASSERT_FALSE(RSSystemProperties::GetCachedBlurPartialRenderEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetCachedBlurPartialRenderEnabled,
+         TestSize.Level1) {
+  ASSERT_FALSE(RSSystemProperties::GetCachedBlurPartialRenderEnabled());
 }
 
 /**
@@ -860,9 +810,8 @@ HWTEST_F(RSSystemPropertiesTest, GetCachedBlurPartialRenderEnabled, TestSize.Lev
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetParallelUploadTexture, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetParallelUploadTexture());
+HWTEST_F(RSSystemPropertiesTest, GetParallelUploadTexture, TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetParallelUploadTexture());
 }
 
 /**
@@ -871,15 +820,17 @@ HWTEST_F(RSSystemPropertiesTest, GetParallelUploadTexture, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetImageGpuResourceCacheEnable, TestSize.Level1)
-{
-    int width = 1;
-    int height = 1;
-    ASSERT_FALSE(RSSystemProperties::GetImageGpuResourceCacheEnable(width, height));
+HWTEST_F(RSSystemPropertiesTest, GetImageGpuResourceCacheEnable,
+         TestSize.Level1) {
+  int width = 1;
+  int height = 1;
+  ASSERT_FALSE(
+      RSSystemProperties::GetImageGpuResourceCacheEnable(width, height));
 
-    width = 1350;
-    height = 2810;
-    ASSERT_TRUE(RSSystemProperties::GetImageGpuResourceCacheEnable(width, height));
+  width = 1350;
+  height = 2810;
+  ASSERT_TRUE(
+      RSSystemProperties::GetImageGpuResourceCacheEnable(width, height));
 }
 
 /**
@@ -888,9 +839,9 @@ HWTEST_F(RSSystemPropertiesTest, GetImageGpuResourceCacheEnable, TestSize.Level1
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetBoolSystemProperty, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetBoolSystemProperty(std::string("noName").c_str(), true));
+HWTEST_F(RSSystemPropertiesTest, GetBoolSystemProperty, TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetBoolSystemProperty(
+      std::string("noName").c_str(), true));
 }
 
 /**
@@ -899,11 +850,12 @@ HWTEST_F(RSSystemPropertiesTest, GetBoolSystemProperty, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, WatchSystemProperty, TestSize.Level1)
-{
-    OnSystemPropertyChanged func = [](const char*, const char*, void*) {};
-    int context = 1;
-    ASSERT_EQ(RSSystemProperties::WatchSystemProperty(std::string("noName").c_str(), func, &context), 0);
+HWTEST_F(RSSystemPropertiesTest, WatchSystemProperty, TestSize.Level1) {
+  OnSystemPropertyChanged func = [](const char *, const char *, void *) {};
+  int context = 1;
+  ASSERT_EQ(RSSystemProperties::WatchSystemProperty(
+                std::string("noName").c_str(), func, &context),
+            0);
 }
 
 /**
@@ -912,9 +864,8 @@ HWTEST_F(RSSystemPropertiesTest, WatchSystemProperty, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetSnapshotWithDMAEnabled, TestSize.Level1)
-{
-    ASSERT_FALSE(RSSystemProperties::GetSnapshotWithDMAEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetSnapshotWithDMAEnabled, TestSize.Level1) {
+  ASSERT_FALSE(RSSystemProperties::GetSnapshotWithDMAEnabled());
 }
 
 /**
@@ -923,9 +874,8 @@ HWTEST_F(RSSystemPropertiesTest, GetSnapshotWithDMAEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, IsPhoneType, TestSize.Level1)
-{
-    ASSERT_FALSE(RSSystemProperties::IsPhoneType());
+HWTEST_F(RSSystemPropertiesTest, IsPhoneType, TestSize.Level1) {
+  ASSERT_FALSE(RSSystemProperties::IsPhoneType());
 }
 
 /**
@@ -934,9 +884,8 @@ HWTEST_F(RSSystemPropertiesTest, IsPhoneType, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, IsPcType, TestSize.Level1)
-{
-    ASSERT_FALSE(RSSystemProperties::IsPcType());
+HWTEST_F(RSSystemPropertiesTest, IsPcType, TestSize.Level1) {
+  ASSERT_FALSE(RSSystemProperties::IsPcType());
 }
 
 /**
@@ -945,9 +894,8 @@ HWTEST_F(RSSystemPropertiesTest, IsPcType, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetSyncTransactionEnabled, TestSize.Level1)
-{
-    ASSERT_TRUE(RSSystemProperties::GetSyncTransactionEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetSyncTransactionEnabled, TestSize.Level1) {
+  ASSERT_TRUE(RSSystemProperties::GetSyncTransactionEnabled());
 }
 
 /**
@@ -956,9 +904,8 @@ HWTEST_F(RSSystemPropertiesTest, GetSyncTransactionEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetSyncTransactionWaitDelay, TestSize.Level1)
-{
-    ASSERT_EQ(RSSystemProperties::GetSyncTransactionWaitDelay(), 1500);
+HWTEST_F(RSSystemPropertiesTest, GetSyncTransactionWaitDelay, TestSize.Level1) {
+  ASSERT_EQ(RSSystemProperties::GetSyncTransactionWaitDelay(), 1500);
 }
 
 /**
@@ -967,9 +914,9 @@ HWTEST_F(RSSystemPropertiesTest, GetSyncTransactionWaitDelay, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetSingleFrameComposerEnabled, TestSize.Level1)
-{
-    ASSERT_FALSE(RSSystemProperties::GetSingleFrameComposerEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetSingleFrameComposerEnabled,
+         TestSize.Level1) {
+  ASSERT_FALSE(RSSystemProperties::GetSingleFrameComposerEnabled());
 }
 
 /**
@@ -978,9 +925,9 @@ HWTEST_F(RSSystemPropertiesTest, GetSingleFrameComposerEnabled, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetSingleFrameComposerCanvasNodeEnabled, TestSize.Level1)
-{
-    ASSERT_FALSE(RSSystemProperties::GetSingleFrameComposerCanvasNodeEnabled());
+HWTEST_F(RSSystemPropertiesTest, GetSingleFrameComposerCanvasNodeEnabled,
+         TestSize.Level1) {
+  ASSERT_FALSE(RSSystemProperties::GetSingleFrameComposerCanvasNodeEnabled());
 }
 
 /**
@@ -989,15 +936,15 @@ HWTEST_F(RSSystemPropertiesTest, GetSingleFrameComposerCanvasNodeEnabled, TestSi
  * @tc.type:FUNC
  * @tc.require: issueI9JZWC
  */
-HWTEST_F(RSSystemPropertiesTest, GetSubTreePrepareCheckType, TestSize.Level1)
-{
-    EXPECT_FALSE(RSSystemProperties::GetSubSurfaceEnabled());
-    EXPECT_FALSE(RSSystemProperties::GetSecurityPermissionCheckEnabled());
-    EXPECT_TRUE(RSSystemProperties::GetEffectMergeEnabled());
-    EXPECT_FALSE(RSSystemProperties::GetDumpUICaptureEnabled());
-    EXPECT_FALSE(RSSystemProperties::GetDumpUIPixelmapEnabled());
-    EXPECT_EQ(RSSystemProperties::GetVirtualScreenScaleModeDFX(), 2);
-    ASSERT_EQ(RSSystemProperties::GetSubTreePrepareCheckType(), SubTreePrepareCheckType::ENABLED);
+HWTEST_F(RSSystemPropertiesTest, GetSubTreePrepareCheckType, TestSize.Level1) {
+  EXPECT_FALSE(RSSystemProperties::GetSubSurfaceEnabled());
+  EXPECT_FALSE(RSSystemProperties::GetSecurityPermissionCheckEnabled());
+  EXPECT_TRUE(RSSystemProperties::GetEffectMergeEnabled());
+  EXPECT_FALSE(RSSystemProperties::GetDumpUICaptureEnabled());
+  EXPECT_FALSE(RSSystemProperties::GetDumpUIPixelmapEnabled());
+  EXPECT_EQ(RSSystemProperties::GetVirtualScreenScaleModeDFX(), 2);
+  ASSERT_EQ(RSSystemProperties::GetSubTreePrepareCheckType(),
+            SubTreePrepareCheckType::ENABLED);
 }
 } // namespace Rosen
 } // namespace OHOS

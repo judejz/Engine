@@ -19,62 +19,55 @@
 #include <cstdint>
 
 #include "base/geometry/matrix4.h"
-#include "ffi_remote_data.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
+#include "ffi_remote_data.h"
 
-using VectorFloat32Ptr = void*;
+using VectorFloat32Ptr = void *;
 
 namespace OHOS::Matrix4 {
 
 class ACE_EXPORT NativeMatrix : public OHOS::FFI::FFIData {
-    DECL_TYPE(NativeMatrix, OHOS::FFI::FFIData)
+  DECL_TYPE(NativeMatrix, OHOS::FFI::FFIData)
 public:
-    NativeMatrix();
+  NativeMatrix();
 
-    const OHOS::Ace::Matrix4& GetMatrix4()
-    {
-        return instance_;
-    }
+  const OHOS::Ace::Matrix4 &GetMatrix4() { return instance_; }
 
-    void SetMatrix4(const OHOS::Ace::Matrix4& instance)
-    {
-        instance_ = instance;
-    }
+  void SetMatrix4(const OHOS::Ace::Matrix4 &instance) { instance_ = instance; }
 
-    void SetMatrix4(OHOS::Ace::Matrix4&& instance)
-    {
-        instance_ = std::move(instance);
-    }
+  void SetMatrix4(OHOS::Ace::Matrix4 &&instance) {
+    instance_ = std::move(instance);
+  }
 
 private:
-    OHOS::Ace::Matrix4 instance_ = OHOS::Ace::Matrix4();
+  OHOS::Ace::Matrix4 instance_ = OHOS::Ace::Matrix4();
 };
 
 } // namespace OHOS::Matrix4
 
 extern "C" {
 struct FfiScaleParams {
-    float x;
-    float y;
-    float z;
-    float centerX;
-    float centerY;
+  float x;
+  float y;
+  float z;
+  float centerX;
+  float centerY;
 };
 
 struct FfiRotateParams {
-    float x;
-    float y;
-    float z;
-    float angle;
-    float centerX;
-    float centerY;
+  float x;
+  float y;
+  float z;
+  float angle;
+  float centerX;
+  float centerY;
 };
 
 struct FfiPoint {
-    double x;
-    double y;
+  double x;
+  double y;
 };
 
 CJ_EXPORT int64_t FfiOHOSMatrix4Init(VectorFloat32Ptr array);

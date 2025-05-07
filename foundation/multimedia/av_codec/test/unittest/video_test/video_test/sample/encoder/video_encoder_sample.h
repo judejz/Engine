@@ -23,16 +23,16 @@ namespace MediaAVCodec {
 namespace Sample {
 class VideoEncoderSample : public VideoSampleBase {
 public:
-    VideoEncoderSample() {};
+  VideoEncoderSample(){};
 
 private:
-    int32_t Init() override;
-    int32_t StartThread() override;
-    void BufferInputThread();
-    void SurfaceInputThread();
-    void OutputThread();
+  int32_t Init() override;
+  int32_t StartThread() override;
+  void BufferInputThread();
+  void SurfaceInputThread();
+  void OutputThread();
 };
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_VIDEO_ENCODER_SAMPLE_H

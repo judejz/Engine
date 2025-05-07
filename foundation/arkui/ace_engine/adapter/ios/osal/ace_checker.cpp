@@ -25,15 +25,12 @@ int32_t AceChecker::nodeTimeout_ = 0;
 int32_t AceChecker::foreachItems_ = 0;
 int32_t AceChecker::flexLayouts_ = 0;
 
-bool AceChecker::IsPerformanceCheckEnabled()
-{
-    return false;
-}
+bool AceChecker::IsPerformanceCheckEnabled() { return false; }
 
-void AceChecker::NotifyCaution(const std::string& tag) {}
+void AceChecker::NotifyCaution(const std::string &tag) {}
 
 void AceChecker::InitPerformanceParameters() {}
 
-void AceTraceBeginCommercial(const char* name) {}
+void AceTraceBeginCommercial(const char *name) {}
 void AceTraceEndCommercial() {}
 } // namespace OHOS::Ace

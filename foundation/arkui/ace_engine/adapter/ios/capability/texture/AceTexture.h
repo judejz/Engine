@@ -15,20 +15,21 @@
 #ifndef FOUNDATION_ADAPTER_CAPABILITY_TEXTURE_ACETEXTURE_H
 #define FOUNDATION_ADAPTER_CAPABILITY_TEXTURE_ACETEXTURE_H
 
-#import <Foundation/Foundation.h>
-#import <CoreMedia/CoreMedia.h>
-#import <QuartzCore/QuartzCore.h>
-#import <AVFoundation/AVFoundation.h>
 #import "IAceOnCallResourceMethod.h"
 #import "IAceOnResourceEvent.h"
+#import <AVFoundation/AVFoundation.h>
+#import <CoreMedia/CoreMedia.h>
+#import <Foundation/Foundation.h>
+#import <QuartzCore/QuartzCore.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface AceTexture : NSObject
-@property (nonatomic, strong) AVPlayerItemVideoOutput *videoOutput;
+@property(nonatomic, strong) AVPlayerItemVideoOutput *videoOutput;
 - (instancetype)initWithEvents:(IAceOnResourceEvent)callback
-    textureId:(int64_t)textureId abilityInstanceId:(int32_t)abilityInstanceId;
-- (NSDictionary<NSString*, IAceOnCallSyncResourceMethod>*)getCallMethod;
+                     textureId:(int64_t)textureId
+             abilityInstanceId:(int32_t)abilityInstanceId;
+- (NSDictionary<NSString *, IAceOnCallSyncResourceMethod> *)getCallMethod;
 - (void)refreshPixelBuffer;
 - (void)releaseObject;
 @end

@@ -16,21 +16,21 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CIRCLE_CIRCLE_MODEL_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CIRCLE_CIRCLE_MODEL_H
 
+#include "base/utils/macros.h"
 #include <memory>
 #include <mutex>
-#include "base/utils/macros.h"
 
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT CircleModel {
 public:
-    static CircleModel* GetInstance();
-    virtual ~CircleModel() = default;
+  static CircleModel *GetInstance();
+  virtual ~CircleModel() = default;
 
-    virtual void Create();
+  virtual void Create();
 
 private:
-    static std::unique_ptr<CircleModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<CircleModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CIRCLE_CIRCLE_MODEL_H

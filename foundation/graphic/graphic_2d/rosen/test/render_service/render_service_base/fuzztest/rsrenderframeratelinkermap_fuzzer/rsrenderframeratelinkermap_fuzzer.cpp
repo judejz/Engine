@@ -31,117 +31,109 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-const uint8_t* g_data = nullptr;
+const uint8_t *g_data = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 } // namespace
 
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
-bool DoRegisterFrameRateLinker(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoRegisterFrameRateLinker(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    uint64_t id = GetData<uint64_t>();
-    auto linkerPtr = std::make_shared<RSRenderFrameRateLinker>(id);
-    RSRenderFrameRateLinkerMap rsRenderFrameRateLinkerMap;
-    rsRenderFrameRateLinkerMap.RegisterFrameRateLinker(linkerPtr);
-    return true;
+  uint64_t id = GetData<uint64_t>();
+  auto linkerPtr = std::make_shared<RSRenderFrameRateLinker>(id);
+  RSRenderFrameRateLinkerMap rsRenderFrameRateLinkerMap;
+  rsRenderFrameRateLinkerMap.RegisterFrameRateLinker(linkerPtr);
+  return true;
 }
-bool DoUnregisterFrameRateLinker(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoUnregisterFrameRateLinker(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    uint64_t id = GetData<uint64_t>();
-    RSRenderFrameRateLinkerMap rsRenderFrameRateLinkerMap;
-    rsRenderFrameRateLinkerMap.UnregisterFrameRateLinker(id);
-    return true;
+  uint64_t id = GetData<uint64_t>();
+  RSRenderFrameRateLinkerMap rsRenderFrameRateLinkerMap;
+  rsRenderFrameRateLinkerMap.UnregisterFrameRateLinker(id);
+  return true;
 }
-bool DoFilterFrameRateLinkerByPid(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoFilterFrameRateLinkerByPid(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    int pid = GetData<int>();
-    RSRenderFrameRateLinkerMap rsRenderFrameRateLinkerMap;
-    rsRenderFrameRateLinkerMap.FilterFrameRateLinkerByPid(pid);
-    return true;
+  int pid = GetData<int>();
+  RSRenderFrameRateLinkerMap rsRenderFrameRateLinkerMap;
+  rsRenderFrameRateLinkerMap.FilterFrameRateLinkerByPid(pid);
+  return true;
 }
-bool DoGetFrameRateLinker(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetFrameRateLinker(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    uint64_t id = GetData<uint64_t>();
-    RSRenderFrameRateLinkerMap rsRenderFrameRateLinkerMap;
-    rsRenderFrameRateLinkerMap.GetFrameRateLinker(id);
-    return true;
+  uint64_t id = GetData<uint64_t>();
+  RSRenderFrameRateLinkerMap rsRenderFrameRateLinkerMap;
+  rsRenderFrameRateLinkerMap.GetFrameRateLinker(id);
+  return true;
 }
-bool DoGet(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGet(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    RSRenderFrameRateLinkerMap rsRenderFrameRateLinkerMap;
-    rsRenderFrameRateLinkerMap.Get();
-    return true;
+  RSRenderFrameRateLinkerMap rsRenderFrameRateLinkerMap;
+  rsRenderFrameRateLinkerMap.Get();
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoRegisterFrameRateLinker(data, size);
-    OHOS::Rosen::DoUnregisterFrameRateLinker(data, size);
-    OHOS::Rosen::DoFilterFrameRateLinkerByPid(data, size);
-    OHOS::Rosen::DoGetFrameRateLinker(data, size);
-    OHOS::Rosen::DoGet(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoRegisterFrameRateLinker(data, size);
+  OHOS::Rosen::DoUnregisterFrameRateLinker(data, size);
+  OHOS::Rosen::DoFilterFrameRateLinkerByPid(data, size);
+  OHOS::Rosen::DoGetFrameRateLinker(data, size);
+  OHOS::Rosen::DoGet(data, size);
+  return 0;
 }

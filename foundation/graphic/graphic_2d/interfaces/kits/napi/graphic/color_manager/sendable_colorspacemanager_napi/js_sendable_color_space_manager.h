@@ -25,13 +25,16 @@ namespace ColorManager {
 napi_value JsSendableColorSpaceManagerInit(napi_env env, napi_value exportObj);
 class JsSendableColorSpaceManager {
 public:
-    JsSendableColorSpaceManager() {};
-    ~JsSendableColorSpaceManager() {};
-    static void Finalizer(napi_env env, void* data, void* hint);
-    static napi_value CreateSendableColorSpace(napi_env env, napi_callback_info info);
-    static bool ParseColorSpacePrimaries(napi_env env, napi_value jsObject, ColorSpacePrimaries& primaries);
+  JsSendableColorSpaceManager(){};
+  ~JsSendableColorSpaceManager(){};
+  static void Finalizer(napi_env env, void *data, void *hint);
+  static napi_value CreateSendableColorSpace(napi_env env,
+                                             napi_callback_info info);
+  static bool ParseColorSpacePrimaries(napi_env env, napi_value jsObject,
+                                       ColorSpacePrimaries &primaries);
+
 private:
-    napi_value OnCreateColorSpace(napi_env env, napi_callback_info info);
+  napi_value OnCreateColorSpace(napi_env env, napi_callback_info info);
 };
 } // namespace ColorManager
 } // namespace OHOS

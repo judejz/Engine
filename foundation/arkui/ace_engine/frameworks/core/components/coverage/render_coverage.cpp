@@ -20,41 +20,38 @@
 
 namespace OHOS::Ace {
 
-RefPtr<RenderNode> RenderCoverage::Create()
-{
-    return AceType::MakeRefPtr<RenderCoverage>();
+RefPtr<RenderNode> RenderCoverage::Create() {
+  return AceType::MakeRefPtr<RenderCoverage>();
 }
 
 RenderCoverage::RenderCoverage() {}
 
-void RenderCoverage::Update(const RefPtr<Component>& component)
-{
-    auto coverageComponent = AceType::DynamicCast<CoverageComponent>(component);
-    title_ = coverageComponent->GetTextVal();
-    x_ = coverageComponent->GetX();
-    y_ = coverageComponent->GetY();
-    align_ = coverageComponent->GetAlignment();
+void RenderCoverage::Update(const RefPtr<Component> &component) {
+  auto coverageComponent = AceType::DynamicCast<CoverageComponent>(component);
+  title_ = coverageComponent->GetTextVal();
+  x_ = coverageComponent->GetX();
+  y_ = coverageComponent->GetY();
+  align_ = coverageComponent->GetAlignment();
 }
 
-void RenderCoverage::PerformLayout()
-{
-    const std::list<RefPtr<RenderNode>>& children = GetChildren();
-    LayoutParam innerLayout = GetLayoutParam();
-    auto firstChild = children.begin();
-    if (firstChild == children.end()) {
-        return;
-    }
-    (*firstChild)->Layout(innerLayout);
-    Size size = (*firstChild)->GetLayoutSize();
-    SetLayoutSize(size);
+void RenderCoverage::PerformLayout() {
+  const std::list<RefPtr<RenderNode>> &children = GetChildren();
+  LayoutParam innerLayout = GetLayoutParam();
+  auto firstChild = children.begin();
+  if (firstChild == children.end()) {
+    return;
+  }
+  (*firstChild)->Layout(innerLayout);
+  Size size = (*firstChild)->GetLayoutSize();
+  SetLayoutSize(size);
 
-    auto secondChild = ++firstChild;
-    if (secondChild == children.end()) {
-        return;
-    }
-    LayoutParam secondChildLayoutParam;
-    secondChildLayoutParam.SetMaxSize(size);
-    (*secondChild)->Layout(secondChildLayoutParam);
+  auto secondChild = ++firstChild;
+  if (secondChild == children.end()) {
+    return;
+  }
+  LayoutParam secondChildLayoutParam;
+  secondChildLayoutParam.SetMaxSize(size);
+  (*secondChild)->Layout(secondChildLayoutParam);
 }
 
 } // namespace OHOS::Ace

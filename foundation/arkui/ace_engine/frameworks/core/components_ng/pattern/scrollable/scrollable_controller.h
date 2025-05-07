@@ -21,37 +21,35 @@
 namespace OHOS::Ace::NG {
 class ScrollablePattern;
 class ACE_EXPORT ScrollableController : public ScrollControllerBase {
-    DECLARE_ACE_TYPE(ScrollableController, ScrollControllerBase);
+  DECLARE_ACE_TYPE(ScrollableController, ScrollControllerBase);
 
 public:
-    ScrollableController() = default;
+  ScrollableController() = default;
 
-    ~ScrollableController() override = default;
+  ~ScrollableController() override = default;
 
-    void SetScrollPattern(const WeakPtr<ScrollablePattern>& scroll)
-    {
-        scroll_ = scroll;
-    }
+  void SetScrollPattern(const WeakPtr<ScrollablePattern> &scroll) {
+    scroll_ = scroll;
+  }
 
-    const WeakPtr<ScrollablePattern>& GetScrollPattern()
-    {
-        return scroll_;
-    }
-    void ScrollToIndex(int32_t index, bool smooth, ScrollAlign align, std::optional<float> extraOffset) override;
-    bool AnimateTo(const Dimension& position, float duration, const RefPtr<Curve>& curve, bool smooth,
-        bool canOverScroll = false) override;
-    Offset GetCurrentOffset() const override;
-    Axis GetScrollDirection() const override;
-    void ScrollBy(double pixelX, double pixelY, bool smooth) override;
-    void ScrollToEdge(ScrollEdgeType scrollEdgeType, float velocity) override;
-    void ScrollToEdge(ScrollEdgeType scrollEdgeType, bool smooth) override;
-    void ScrollPage(bool reverse, bool smooth) override;
-    void Fling(double flingVelocity) override;
-    bool IsAtEnd() const override;
-    Rect GetItemRect(int32_t index) const override;
+  const WeakPtr<ScrollablePattern> &GetScrollPattern() { return scroll_; }
+  void ScrollToIndex(int32_t index, bool smooth, ScrollAlign align,
+                     std::optional<float> extraOffset) override;
+  bool AnimateTo(const Dimension &position, float duration,
+                 const RefPtr<Curve> &curve, bool smooth,
+                 bool canOverScroll = false) override;
+  Offset GetCurrentOffset() const override;
+  Axis GetScrollDirection() const override;
+  void ScrollBy(double pixelX, double pixelY, bool smooth) override;
+  void ScrollToEdge(ScrollEdgeType scrollEdgeType, float velocity) override;
+  void ScrollToEdge(ScrollEdgeType scrollEdgeType, bool smooth) override;
+  void ScrollPage(bool reverse, bool smooth) override;
+  void Fling(double flingVelocity) override;
+  bool IsAtEnd() const override;
+  Rect GetItemRect(int32_t index) const override;
 
 protected:
-    WeakPtr<ScrollablePattern> scroll_;
+  WeakPtr<ScrollablePattern> scroll_;
 };
 } // namespace OHOS::Ace::NG
 

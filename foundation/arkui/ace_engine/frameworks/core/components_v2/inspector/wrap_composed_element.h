@@ -23,33 +23,32 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT WrapComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(WrapComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(WrapComposedElement, InspectorComposedElement)
 
 public:
-    explicit WrapComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~WrapComposedElement() override = default;
+  explicit WrapComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~WrapComposedElement() override = default;
 
-    void Dump() override;
+  void Dump() override;
 
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::unique_ptr<JsonValue> GetConstructor() const;
-    std::string GetFlexDirection() const;
-    std::string GetWrap() const;
-    std::string GetJustifyContent() const;
-    std::string GetAlignItems() const;
-    std::string GetAlignContent() const;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::unique_ptr<JsonValue> GetConstructor() const;
+  std::string GetFlexDirection() const;
+  std::string GetWrap() const;
+  std::string GetJustifyContent() const;
+  std::string GetAlignItems() const;
+  std::string GetAlignContent() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return WrapElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return WrapElement::TypeId();
+  }
 
-    RefPtr<Element> GetRenderElement() const override
-    {
-        return GetContentElement<WrapElement>(WrapElement::TypeId());
-    }
+  RefPtr<Element> GetRenderElement() const override {
+    return GetContentElement<WrapElement>(WrapElement::TypeId());
+  }
 };
 
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_WRAP_COMPOSED_ELEMENT_H

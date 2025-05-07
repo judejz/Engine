@@ -22,32 +22,30 @@ namespace OHOS {
 namespace AAFwk {
 class Byte final : public Object, public IByte {
 public:
-    inline Byte(byte value) : value_(value)
-    {}
+  inline Byte(byte value) : value_(value) {}
 
-    inline ~Byte()
-    {}
+  inline ~Byte() {}
 
-    IINTERFACE_DECL();
+  IINTERFACE_DECL();
 
-    ErrCode GetValue(byte &value) override; /* [out] */
+  ErrCode GetValue(byte &value) override; /* [out] */
 
-    bool Equals(IObject &other) override; /* [in] */
+  bool Equals(IObject &other) override; /* [in] */
 
-    std::string ToString() override;
+  std::string ToString() override;
 
-    static sptr<IByte> Box(byte value); /* [in] */
+  static sptr<IByte> Box(byte value); /* [in] */
 
-    static byte Unbox(IByte *object); /* [in] */
+  static byte Unbox(IByte *object); /* [in] */
 
-    static sptr<IByte> Parse(const std::string &str); /* [in] */
+  static sptr<IByte> Parse(const std::string &str); /* [in] */
 
 public:
-    static constexpr char SIGNATURE = 'B';
+  static constexpr char SIGNATURE = 'B';
 
 private:
-    byte value_;
+  byte value_;
 };
-}  // namespace AAFwk
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_BASE_BYTE_WRAPPER_H
+} // namespace AAFwk
+} // namespace OHOS
+#endif // OHOS_ABILITY_BASE_BYTE_WRAPPER_H

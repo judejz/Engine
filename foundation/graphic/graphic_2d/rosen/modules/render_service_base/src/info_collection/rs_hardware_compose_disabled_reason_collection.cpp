@@ -17,39 +17,32 @@
 
 namespace OHOS {
 namespace Rosen {
-HwcDisabledReasonCollection& HwcDisabledReasonCollection::GetInstance()
-{
-    static HwcDisabledReasonCollection instance;
-    return instance;
+HwcDisabledReasonCollection &HwcDisabledReasonCollection::GetInstance() {
+  static HwcDisabledReasonCollection instance;
+  return instance;
 }
 
-HwcDisabledReasonCollection::HwcDisabledReasonCollection()
-{
+HwcDisabledReasonCollection::HwcDisabledReasonCollection() {}
+
+HwcDisabledReasonCollection::~HwcDisabledReasonCollection() noexcept {}
+
+void HwcDisabledReasonCollection::UpdateHwcDisabledReasonForDFX(
+    NodeId id, int32_t disabledReason, const std::string &nodeName) {
+  std::lock_guard<std::mutex> lock(hwcDisabledReasonMtx_);
+  auto &hwcDisabledReasonInfo = hwcDisabledReasonInfoMap_[id];
+  ++hwcDisabledReasonInfo.disabledReasonStatistics[disabledReason];
+  hwcDisabledReasonInfo.pidOfBelongsApp = ExtractPid(id);
+  hwcDisabledReasonInfo.nodeName = nodeName;
 }
 
-HwcDisabledReasonCollection::~HwcDisabledReasonCollection() noexcept
-{
-}
-
-void HwcDisabledReasonCollection::UpdateHwcDisabledReasonForDFX(NodeId id,
-    int32_t disabledReason, const std::string& nodeName)
-{
-    std::lock_guard<std::mutex> lock(hwcDisabledReasonMtx_);
-    auto& hwcDisabledReasonInfo = hwcDisabledReasonInfoMap_[id];
-    ++hwcDisabledReasonInfo.disabledReasonStatistics[disabledReason];
-    hwcDisabledReasonInfo.pidOfBelongsApp = ExtractPid(id);
-    hwcDisabledReasonInfo.nodeName = nodeName;
-}
-
-HwcDisabledReasonInfos HwcDisabledReasonCollection::GetHwcDisabledReasonInfo()
-{
-    std::lock_guard<std::mutex> lock(hwcDisabledReasonMtx_);
-    HwcDisabledReasonInfos hwcDisabledReasonInfos;
-    for (const auto& hwcDisabledReasonInfo : hwcDisabledReasonInfoMap_) {
-        hwcDisabledReasonInfos.emplace_back(hwcDisabledReasonInfo.second);
-    }
-    hwcDisabledReasonInfoMap_.clear();
-    return hwcDisabledReasonInfos;
+HwcDisabledReasonInfos HwcDisabledReasonCollection::GetHwcDisabledReasonInfo() {
+  std::lock_guard<std::mutex> lock(hwcDisabledReasonMtx_);
+  HwcDisabledReasonInfos hwcDisabledReasonInfos;
+  for (const auto &hwcDisabledReasonInfo : hwcDisabledReasonInfoMap_) {
+    hwcDisabledReasonInfos.emplace_back(hwcDisabledReasonInfo.second);
+  }
+  hwcDisabledReasonInfoMap_.clear();
+  return hwcDisabledReasonInfos;
 }
 } // namespace Rosen
 } // namespace OHOS

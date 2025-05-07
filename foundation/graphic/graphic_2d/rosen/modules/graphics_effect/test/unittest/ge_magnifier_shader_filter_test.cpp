@@ -30,31 +30,31 @@ using namespace Rosen;
 
 class GEMagnifierShaderFilterTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 
-    static inline Drawing::Canvas canvas_;
-    std::shared_ptr<Drawing::Image> image_ { nullptr };
+  static inline Drawing::Canvas canvas_;
+  std::shared_ptr<Drawing::Image> image_{nullptr};
 
-    // 1.0f, 1.0f, 2.0f, 2.0f is left top right bottom
-    Drawing::Rect src_ { 1.0f, 1.0f, 2.0f, 2.0f };
-    Drawing::Rect dst_ { 1.0f, 1.0f, 2.0f, 2.0f };
+  // 1.0f, 1.0f, 2.0f, 2.0f is left top right bottom
+  Drawing::Rect src_{1.0f, 1.0f, 2.0f, 2.0f};
+  Drawing::Rect dst_{1.0f, 1.0f, 2.0f, 2.0f};
 };
 
 void GEMagnifierShaderFilterTest::SetUpTestCase() {}
 void GEMagnifierShaderFilterTest::TearDownTestCase() {}
 
-void GEMagnifierShaderFilterTest::SetUp()
-{
-    canvas_.Restore();
+void GEMagnifierShaderFilterTest::SetUp() {
+  canvas_.Restore();
 
-    Drawing::Bitmap bmp;
-    Drawing::BitmapFormat format { Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL };
-    bmp.Build(50, 50, format); // 50, 50  bitmap size
-    bmp.ClearWithColor(Drawing::Color::COLOR_BLUE);
-    image_ = bmp.MakeImage();
+  Drawing::Bitmap bmp;
+  Drawing::BitmapFormat format{Drawing::COLORTYPE_RGBA_8888,
+                               Drawing::ALPHATYPE_PREMUL};
+  bmp.Build(50, 50, format); // 50, 50  bitmap size
+  bmp.ClearWithColor(Drawing::Color::COLOR_BLUE);
+  image_ = bmp.MakeImage();
 }
 
 void GEMagnifierShaderFilterTest::TearDown() {}
@@ -64,15 +64,15 @@ void GEMagnifierShaderFilterTest::TearDown() {}
  * @tc.desc: Verify function GetDescription
  * @tc.type:FUNC
  */
-HWTEST_F(GEMagnifierShaderFilterTest, GetDescription001, TestSize.Level1)
-{
-    Drawing::GEMagnifierShaderFilterParams params{1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0x00000000, 0x00000000,
-        0x00000000, 0x00000000};
-    auto filter = std::make_shared<GEMagnifierShaderFilter>(params);
-    ASSERT_TRUE(filter != nullptr);
+HWTEST_F(GEMagnifierShaderFilterTest, GetDescription001, TestSize.Level1) {
+  Drawing::GEMagnifierShaderFilterParams params{
+      1.f, 1.f, 1.f,        1.f,        1.f,        1.f,       1.f,
+      1.f, 1.f, 0x00000000, 0x00000000, 0x00000000, 0x00000000};
+  auto filter = std::make_shared<GEMagnifierShaderFilter>(params);
+  ASSERT_TRUE(filter != nullptr);
 
-    std::string expectStr = "GEMagnifierShaderFilter";
-    EXPECT_EQ(filter->GetDescription(), expectStr);
+  std::string expectStr = "GEMagnifierShaderFilter";
+  EXPECT_EQ(filter->GetDescription(), expectStr);
 }
 
 /**
@@ -80,15 +80,15 @@ HWTEST_F(GEMagnifierShaderFilterTest, GetDescription001, TestSize.Level1)
  * @tc.desc: Verify function ProcessImage
  * @tc.type:FUNC
  */
-HWTEST_F(GEMagnifierShaderFilterTest, ProcessImage001, TestSize.Level1)
-{
-    Drawing::GEMagnifierShaderFilterParams params{1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0x00000000, 0x00000000,
-        0x00000000, 0x00000000};
-    auto filter = std::make_shared<GEMagnifierShaderFilter>(params);
-    ASSERT_TRUE(filter != nullptr);
+HWTEST_F(GEMagnifierShaderFilterTest, ProcessImage001, TestSize.Level1) {
+  Drawing::GEMagnifierShaderFilterParams params{
+      1.f, 1.f, 1.f,        1.f,        1.f,        1.f,       1.f,
+      1.f, 1.f, 0x00000000, 0x00000000, 0x00000000, 0x00000000};
+  auto filter = std::make_shared<GEMagnifierShaderFilter>(params);
+  ASSERT_TRUE(filter != nullptr);
 
-    std::shared_ptr<Drawing::Image> image = nullptr;
-    EXPECT_EQ(filter->ProcessImage(canvas_, image, src_, dst_), image);
+  std::shared_ptr<Drawing::Image> image = nullptr;
+  EXPECT_EQ(filter->ProcessImage(canvas_, image, src_, dst_), image);
 }
 
 /**
@@ -96,14 +96,14 @@ HWTEST_F(GEMagnifierShaderFilterTest, ProcessImage001, TestSize.Level1)
  * @tc.desc: Verify function ProcessImage
  * @tc.type:FUNC
  */
-HWTEST_F(GEMagnifierShaderFilterTest, ProcessImage002, TestSize.Level1)
-{
-    Drawing::GEMagnifierShaderFilterParams params{1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0x00000000, 0x00000000,
-        0x00000000, 0x00000000};
-    auto filter = std::make_shared<GEMagnifierShaderFilter>(params);
-    ASSERT_TRUE(filter != nullptr);
+HWTEST_F(GEMagnifierShaderFilterTest, ProcessImage002, TestSize.Level1) {
+  Drawing::GEMagnifierShaderFilterParams params{
+      1.f, 1.f, 1.f,        1.f,        1.f,        1.f,       1.f,
+      1.f, 1.f, 0x00000000, 0x00000000, 0x00000000, 0x00000000};
+  auto filter = std::make_shared<GEMagnifierShaderFilter>(params);
+  ASSERT_TRUE(filter != nullptr);
 
-    EXPECT_EQ(filter->ProcessImage(canvas_, image_, src_, dst_), image_);
+  EXPECT_EQ(filter->ProcessImage(canvas_, image_, src_, dst_), image_);
 }
 
 /**
@@ -111,17 +111,17 @@ HWTEST_F(GEMagnifierShaderFilterTest, ProcessImage002, TestSize.Level1)
  * @tc.desc: Verify function ProcessImage
  * @tc.type:FUNC
  */
-HWTEST_F(GEMagnifierShaderFilterTest, ProcessImage003, TestSize.Level1)
-{
-    Drawing::GEMagnifierShaderFilterParams params{1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0x00000000, 0x00000000,
-        0x00000000, 0x00000000};
-    auto filter = std::make_shared<GEMagnifierShaderFilter>(params);
-    ASSERT_TRUE(filter != nullptr);
+HWTEST_F(GEMagnifierShaderFilterTest, ProcessImage003, TestSize.Level1) {
+  Drawing::GEMagnifierShaderFilterParams params{
+      1.f, 1.f, 1.f,        1.f,        1.f,        1.f,       1.f,
+      1.f, 1.f, 0x00000000, 0x00000000, 0x00000000, 0x00000000};
+  auto filter = std::make_shared<GEMagnifierShaderFilter>(params);
+  ASSERT_TRUE(filter != nullptr);
 
-    // 1.0f, 1.0f, 200.0f, 200.0f is left top right bottom
-    Drawing::Rect src { 1.0f, 1.0f, 200.0f, 200.0f };
-    Drawing::Rect dst { 1.0f, 1.0f, 2.0f, 2.0f };
-    EXPECT_EQ(filter->ProcessImage(canvas_, image_, src, dst), image_);
+  // 1.0f, 1.0f, 200.0f, 200.0f is left top right bottom
+  Drawing::Rect src{1.0f, 1.0f, 200.0f, 200.0f};
+  Drawing::Rect dst{1.0f, 1.0f, 2.0f, 2.0f};
+  EXPECT_EQ(filter->ProcessImage(canvas_, image_, src, dst), image_);
 }
 
 /**
@@ -129,18 +129,18 @@ HWTEST_F(GEMagnifierShaderFilterTest, ProcessImage003, TestSize.Level1)
  * @tc.desc: Verify function ProcessImage
  * @tc.type:FUNC
  */
-HWTEST_F(GEMagnifierShaderFilterTest, ProcessImage004, TestSize.Level1)
-{
-    Drawing::GEMagnifierShaderFilterParams params{1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0x00000000, 0x00000000,
-        0x00000000, 0x00000000};
-    auto filter = std::make_shared<GEMagnifierShaderFilter>(params);
-    ASSERT_TRUE(filter != nullptr);
+HWTEST_F(GEMagnifierShaderFilterTest, ProcessImage004, TestSize.Level1) {
+  Drawing::GEMagnifierShaderFilterParams params{
+      1.f, 1.f, 1.f,        1.f,        1.f,        1.f,       1.f,
+      1.f, 1.f, 0x00000000, 0x00000000, 0x00000000, 0x00000000};
+  auto filter = std::make_shared<GEMagnifierShaderFilter>(params);
+  ASSERT_TRUE(filter != nullptr);
 
-    EXPECT_EQ(filter->ProcessImage(canvas_, image_, src_, dst_), image_);
+  EXPECT_EQ(filter->ProcessImage(canvas_, image_, src_, dst_), image_);
 
-    std::shared_ptr<Drawing::Image> image = std::make_shared<Drawing::Image>();
-    EXPECT_EQ(filter->ProcessImage(canvas_, image, src_, dst_), image);
-    EXPECT_TRUE(filter->InitMagnifierEffect());
+  std::shared_ptr<Drawing::Image> image = std::make_shared<Drawing::Image>();
+  EXPECT_EQ(filter->ProcessImage(canvas_, image, src_, dst_), image);
+  EXPECT_TRUE(filter->InitMagnifierEffect());
 }
 
 /**
@@ -148,16 +148,16 @@ HWTEST_F(GEMagnifierShaderFilterTest, ProcessImage004, TestSize.Level1)
  * @tc.desc: Verify function ConvertToRgba
  * @tc.type:FUNC
  */
-HWTEST_F(GEMagnifierShaderFilterTest, ConvertToRgba001, TestSize.Level1)
-{
-    Drawing::GEMagnifierShaderFilterParams params{1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0x00000000, 0x00000000,
-        0x00000000, 0x00000000};
-    auto filter = std::make_shared<GEMagnifierShaderFilter>(params);
-    ASSERT_TRUE(filter != nullptr);
+HWTEST_F(GEMagnifierShaderFilterTest, ConvertToRgba001, TestSize.Level1) {
+  Drawing::GEMagnifierShaderFilterParams params{
+      1.f, 1.f, 1.f,        1.f,        1.f,        1.f,       1.f,
+      1.f, 1.f, 0x00000000, 0x00000000, 0x00000000, 0x00000000};
+  auto filter = std::make_shared<GEMagnifierShaderFilter>(params);
+  ASSERT_TRUE(filter != nullptr);
 
-    uint32_t color1 = uint32_t(0x80808000);
-    float maskColor1[4] = { 0.0f }; // 4 len of tuple
-    filter->ConvertToRgba(color1, maskColor1, 4);
+  uint32_t color1 = uint32_t(0x80808000);
+  float maskColor1[4] = {0.0f}; // 4 len of tuple
+  filter->ConvertToRgba(color1, maskColor1, 4);
 }
 
 /**
@@ -165,17 +165,17 @@ HWTEST_F(GEMagnifierShaderFilterTest, ConvertToRgba001, TestSize.Level1)
  * @tc.desc: Verify function ConvertToRgba
  * @tc.type:FUNC
  */
-HWTEST_F(GEMagnifierShaderFilterTest, ConvertToRgba002, TestSize.Level1)
-{
-    Drawing::GEMagnifierShaderFilterParams params{1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0x00000000, 0x00000000,
-        0x00000000, 0x00000000};
-    auto filter = std::make_shared<GEMagnifierShaderFilter>(params);
-    ASSERT_TRUE(filter != nullptr);
+HWTEST_F(GEMagnifierShaderFilterTest, ConvertToRgba002, TestSize.Level1) {
+  Drawing::GEMagnifierShaderFilterParams params{
+      1.f, 1.f, 1.f,        1.f,        1.f,        1.f,       1.f,
+      1.f, 1.f, 0x00000000, 0x00000000, 0x00000000, 0x00000000};
+  auto filter = std::make_shared<GEMagnifierShaderFilter>(params);
+  ASSERT_TRUE(filter != nullptr);
 
-    uint32_t color1 = uint32_t(0x80808000);
-    float maskColor1[4] = { 0.0f }; // 4 len of tuple
-    filter->ConvertToRgba(color1, maskColor1, 3);
-    filter->ConvertToRgba(color1, nullptr, 3);
+  uint32_t color1 = uint32_t(0x80808000);
+  float maskColor1[4] = {0.0f}; // 4 len of tuple
+  filter->ConvertToRgba(color1, maskColor1, 3);
+  filter->ConvertToRgba(color1, nullptr, 3);
 }
 } // namespace GraphicsEffectEngine
 } // namespace OHOS

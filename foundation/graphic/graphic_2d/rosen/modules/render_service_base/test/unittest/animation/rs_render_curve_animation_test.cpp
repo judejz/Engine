@@ -26,14 +26,14 @@ namespace OHOS {
 namespace Rosen {
 class RSRenderCurveAnimationTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 
-    static constexpr uint64_t ANIMATION_ID = 12345;
-    static constexpr uint64_t PROPERTY_ID = 54321;
-    static constexpr uint64_t PROPERTY_ID_2 = 54322;
+  static constexpr uint64_t ANIMATION_ID = 12345;
+  static constexpr uint64_t PROPERTY_ID = 54321;
+  static constexpr uint64_t PROPERTY_ID_2 = 54322;
 };
 
 void RSRenderCurveAnimationTest::SetUpTestCase() {}
@@ -46,24 +46,23 @@ void RSRenderCurveAnimationTest::TearDown() {}
  * @tc.desc: Verify the Marshalling
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderCurveAnimationTest, Marshalling001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest Marshalling001 start";
-    auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
+HWTEST_F(RSRenderCurveAnimationTest, Marshalling001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest Marshalling001 start";
+  auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
 
-    auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property, property1, property2);
-    auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
+  auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
+      ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+  auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
 
-    Parcel parcel;
-    renderCurveAnimation->Marshalling(parcel);
-    EXPECT_TRUE(renderCurveAnimation != nullptr);
-    renderCurveAnimation->Attach(renderNode.get());
-    renderCurveAnimation->Start();
-    EXPECT_TRUE(renderCurveAnimation->IsRunning());
-    GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest Marshalling001 end";
+  Parcel parcel;
+  renderCurveAnimation->Marshalling(parcel);
+  EXPECT_TRUE(renderCurveAnimation != nullptr);
+  renderCurveAnimation->Attach(renderNode.get());
+  renderCurveAnimation->Start();
+  EXPECT_TRUE(renderCurveAnimation->IsRunning());
+  GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest Marshalling001 end";
 }
 
 /**
@@ -71,22 +70,22 @@ HWTEST_F(RSRenderCurveAnimationTest, Marshalling001, TestSize.Level1)
  * @tc.desc:Verify the Unmarshalling
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderCurveAnimationTest, Unmarshalling001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest Unmarshalling001 start";
-    auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
+HWTEST_F(RSRenderCurveAnimationTest, Unmarshalling001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest Unmarshalling001 start";
+  auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
 
-    auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property, property1, property2);
-    auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
+  auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
+      ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+  auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
 
-    Parcel parcel;
-    renderCurveAnimation->Marshalling(parcel);
-    std::shared_ptr<RSRenderAnimation>(RSRenderCurveAnimation::Unmarshalling(parcel));
-    EXPECT_TRUE(renderCurveAnimation != nullptr);
-    GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest Unmarshalling001 end";
+  Parcel parcel;
+  renderCurveAnimation->Marshalling(parcel);
+  std::shared_ptr<RSRenderAnimation>(
+      RSRenderCurveAnimation::Unmarshalling(parcel));
+  EXPECT_TRUE(renderCurveAnimation != nullptr);
+  GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest Unmarshalling001 end";
 }
 
 /**
@@ -94,26 +93,25 @@ HWTEST_F(RSRenderCurveAnimationTest, Unmarshalling001, TestSize.Level1)
  * @tc.desc: Verify the SetInterpolator
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderCurveAnimationTest, SetInterpolator001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest SetInterpolator001 start";
-    auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
-    auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
+HWTEST_F(RSRenderCurveAnimationTest, SetInterpolator001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest SetInterpolator001 start";
+  auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
+  auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
 
-    auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property, property1, property2);
-    auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
+  auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
+      ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+  auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
 
-    EXPECT_TRUE(renderCurveAnimation != nullptr);
-    auto interpolator = std::make_shared<RSStepsInterpolator>(0);
-    renderCurveAnimation->UpdateFractionAfterContinue();
-    renderCurveAnimation->SetInterpolator(interpolator);
-    EXPECT_TRUE(renderCurveAnimation->GetInterpolator() != nullptr);
-    renderCurveAnimation->Attach(renderNode.get());
-    renderCurveAnimation->Start();
-    EXPECT_TRUE(renderCurveAnimation->IsRunning());
-    GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest SetInterpolator001 end";
+  EXPECT_TRUE(renderCurveAnimation != nullptr);
+  auto interpolator = std::make_shared<RSStepsInterpolator>(0);
+  renderCurveAnimation->UpdateFractionAfterContinue();
+  renderCurveAnimation->SetInterpolator(interpolator);
+  EXPECT_TRUE(renderCurveAnimation->GetInterpolator() != nullptr);
+  renderCurveAnimation->Attach(renderNode.get());
+  renderCurveAnimation->Start();
+  EXPECT_TRUE(renderCurveAnimation->IsRunning());
+  GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest SetInterpolator001 end";
 }
 
 /**
@@ -121,26 +119,25 @@ HWTEST_F(RSRenderCurveAnimationTest, SetInterpolator001, TestSize.Level1)
  * @tc.desc:Verify the Unmarshalling
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderCurveAnimationTest, Unmarshalling002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest Unmarshalling002 start";
-    auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f,
-        PROPERTY_ID, RSRenderPropertyType::PROPERTY_FLOAT);
-    auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f,
-        PROPERTY_ID, RSRenderPropertyType::PROPERTY_FLOAT);
-    auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f,
-        PROPERTY_ID, RSRenderPropertyType::PROPERTY_FLOAT);
+HWTEST_F(RSRenderCurveAnimationTest, Unmarshalling002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest Unmarshalling002 start";
+  auto property = std::make_shared<RSRenderAnimatableProperty<float>>(
+      0.0f, PROPERTY_ID, RSRenderPropertyType::PROPERTY_FLOAT);
+  auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(
+      0.0f, PROPERTY_ID, RSRenderPropertyType::PROPERTY_FLOAT);
+  auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(
+      1.0f, PROPERTY_ID, RSRenderPropertyType::PROPERTY_FLOAT);
 
-    auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+  auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
+      ANIMATION_ID, PROPERTY_ID, property, property1, property2);
 
-    Parcel parcel;
-    auto animation = RSRenderCurveAnimation::Unmarshalling(parcel);
-    EXPECT_TRUE(animation == nullptr);
-    renderCurveAnimation->Marshalling(parcel);
-    animation = RSRenderCurveAnimation::Unmarshalling(parcel);
-    EXPECT_TRUE(animation != nullptr);
-    GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest Unmarshalling002 end";
+  Parcel parcel;
+  auto animation = RSRenderCurveAnimation::Unmarshalling(parcel);
+  EXPECT_TRUE(animation == nullptr);
+  renderCurveAnimation->Marshalling(parcel);
+  animation = RSRenderCurveAnimation::Unmarshalling(parcel);
+  EXPECT_TRUE(animation != nullptr);
+  GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest Unmarshalling002 end";
 }
 
 /**
@@ -148,33 +145,26 @@ HWTEST_F(RSRenderCurveAnimationTest, Unmarshalling002, TestSize.Level1)
  * @tc.desc:Verify the Unmarshalling
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderCurveAnimationTest, Unmarshalling003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest Unmarshalling003 start";
-    auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f,
-        PROPERTY_ID, RSRenderPropertyType::PROPERTY_FLOAT);
-    Parcel parcel;
-    bool result = parcel.WriteUint64(ANIMATION_ID) &&
-        parcel.WriteInt32(0) &&
-        parcel.WriteInt32(0) &&
-        parcel.WriteFloat(1.0f) &&
-        parcel.WriteInt32(1) &&
-        parcel.WriteBool(false) &&
-        parcel.WriteBool(false) &&
-        parcel.WriteInt32(1) &&
-        parcel.WriteBool(false) &&
-        parcel.WriteInt32(0) &&
-        parcel.WriteInt32(1) &&
-        parcel.WriteInt32(1) &&
-        parcel.WriteUint64(PROPERTY_ID) &&
-        RSMarshallingHelper::Marshalling(parcel, false) &&
-        RSRenderPropertyBase::Marshalling(parcel, property) &&
-        RSRenderPropertyBase::Marshalling(parcel, property) &&
-        RSRenderPropertyBase::Marshalling(parcel, property);
-    EXPECT_TRUE(result);
-    auto animation = RSRenderCurveAnimation::Unmarshalling(parcel);
-    EXPECT_TRUE(animation == nullptr);
-    GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest Unmarshalling003 end";
+HWTEST_F(RSRenderCurveAnimationTest, Unmarshalling003, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest Unmarshalling003 start";
+  auto property = std::make_shared<RSRenderAnimatableProperty<float>>(
+      0.0f, PROPERTY_ID, RSRenderPropertyType::PROPERTY_FLOAT);
+  Parcel parcel;
+  bool result = parcel.WriteUint64(ANIMATION_ID) && parcel.WriteInt32(0) &&
+                parcel.WriteInt32(0) && parcel.WriteFloat(1.0f) &&
+                parcel.WriteInt32(1) && parcel.WriteBool(false) &&
+                parcel.WriteBool(false) && parcel.WriteInt32(1) &&
+                parcel.WriteBool(false) && parcel.WriteInt32(0) &&
+                parcel.WriteInt32(1) && parcel.WriteInt32(1) &&
+                parcel.WriteUint64(PROPERTY_ID) &&
+                RSMarshallingHelper::Marshalling(parcel, false) &&
+                RSRenderPropertyBase::Marshalling(parcel, property) &&
+                RSRenderPropertyBase::Marshalling(parcel, property) &&
+                RSRenderPropertyBase::Marshalling(parcel, property);
+  EXPECT_TRUE(result);
+  auto animation = RSRenderCurveAnimation::Unmarshalling(parcel);
+  EXPECT_TRUE(animation == nullptr);
+  GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest Unmarshalling003 end";
 }
 
 /**
@@ -182,17 +172,19 @@ HWTEST_F(RSRenderCurveAnimationTest, Unmarshalling003, TestSize.Level1)
  * @tc.desc: Test valueEstimator_
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderCurveAnimationTest, InitValueEstimatorTest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest InitValueEstimatorTest001 start";
+HWTEST_F(RSRenderCurveAnimationTest, InitValueEstimatorTest001,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "RSRenderCurveAnimationTest InitValueEstimatorTest001 start";
 
-    RSRenderCurveAnimation renderCurveAnimation;
-    auto property = std::make_shared<RSRenderPropertyBase>();
-    renderCurveAnimation.property_ = property;
-    renderCurveAnimation.InitValueEstimator();
-    EXPECT_TRUE(renderCurveAnimation.valueEstimator_ == nullptr);
+  RSRenderCurveAnimation renderCurveAnimation;
+  auto property = std::make_shared<RSRenderPropertyBase>();
+  renderCurveAnimation.property_ = property;
+  renderCurveAnimation.InitValueEstimator();
+  EXPECT_TRUE(renderCurveAnimation.valueEstimator_ == nullptr);
 
-    GTEST_LOG_(INFO) << "RSRenderCurveAnimationTest InitValueEstimatorTest001 end";
+  GTEST_LOG_(INFO)
+      << "RSRenderCurveAnimationTest InitValueEstimatorTest001 end";
 }
 } // namespace Rosen
 } // namespace OHOS

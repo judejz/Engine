@@ -16,88 +16,60 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_POSITION_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_POSITION_H
 
-#include "base/memory/ace_type.h"
 #include "base/geometry/animatable_float.h"
+#include "base/memory/ace_type.h"
 
 namespace OHOS::Ace::NG {
 class ModelPosition : public virtual AceType {
-    DECLARE_ACE_TYPE(ModelPosition, AceType)
+  DECLARE_ACE_TYPE(ModelPosition, AceType)
 public:
-    ModelPosition() = default;
-    ~ModelPosition() override = default;
+  ModelPosition() = default;
+  ~ModelPosition() override = default;
 
-    ModelPosition(const ModelPosition& src)
-    {
-        pos_ = Vec3(src.GetX(), src.GetY(), src.GetZ(), src.GetPosition().GetAnimationOption());
-        distance_ = src.GetDistance();
-        isAngular_ = src.GetIsAngular();
-    }
+  ModelPosition(const ModelPosition &src) {
+    pos_ = Vec3(src.GetX(), src.GetY(), src.GetZ(),
+                src.GetPosition().GetAnimationOption());
+    distance_ = src.GetDistance();
+    isAngular_ = src.GetIsAngular();
+  }
 
-    using RenderNodeAnimationCallback = std::function<void()>;
-    void SetContextAndCallbacks(
-        const WeakPtr<PipelineBase>& context,
-        RenderNodeAnimationCallback&& callback)
-    {
-        pos_.SetContextAndCallbacks(context, std::forward<RenderNodeAnimationCallback>(callback));
-        distance_.SetContextAndCallback(context, std::forward<RenderNodeAnimationCallback>(callback));
-    }
+  using RenderNodeAnimationCallback = std::function<void()>;
+  void SetContextAndCallbacks(const WeakPtr<PipelineBase> &context,
+                              RenderNodeAnimationCallback &&callback) {
+    pos_.SetContextAndCallbacks(
+        context, std::forward<RenderNodeAnimationCallback>(callback));
+    distance_.SetContextAndCallback(
+        context, std::forward<RenderNodeAnimationCallback>(callback));
+  }
 
-    void Set(const Vec3& pos, AnimatableFloat distance, bool isAngular)
-    {
-        pos_ = pos;
-        distance_ = distance;
-        isAngular_ = isAngular;
-    }
+  void Set(const Vec3 &pos, AnimatableFloat distance, bool isAngular) {
+    pos_ = pos;
+    distance_ = distance;
+    isAngular_ = isAngular;
+  }
 
-    void SetPosition(const Vec3& pos)
-    {
-        pos_ = pos;
-    }
+  void SetPosition(const Vec3 &pos) { pos_ = pos; }
 
-    void SetDistance(const AnimatableFloat& distance)
-    {
-        distance_ = distance;
-    }
+  void SetDistance(const AnimatableFloat &distance) { distance_ = distance; }
 
-    void SetIsAngular(bool isAngular)
-    {
-        isAngular_ = isAngular;
-    }
+  void SetIsAngular(bool isAngular) { isAngular_ = isAngular; }
 
-    const Vec3& GetPosition() const
-    {
-        return pos_;
-    }
+  const Vec3 &GetPosition() const { return pos_; }
 
-    float GetX() const
-    {
-        return pos_.GetX();
-    }
+  float GetX() const { return pos_.GetX(); }
 
-    float GetY() const
-    {
-        return pos_.GetY();
-    }
+  float GetY() const { return pos_.GetY(); }
 
-    float GetZ() const
-    {
-        return pos_.GetZ();
-    }
+  float GetZ() const { return pos_.GetZ(); }
 
-    const AnimatableFloat& GetDistance() const
-    {
-        return distance_;
-    }
+  const AnimatableFloat &GetDistance() const { return distance_; }
 
-    bool GetIsAngular() const
-    {
-        return isAngular_;
-    }
+  bool GetIsAngular() const { return isAngular_; }
 
 private:
-    Vec3 pos_ { 0.0f, 0.0f, 4.0f };
-    AnimatableFloat distance_ { std::numeric_limits<float>::max() };
-    bool isAngular_ = false;
+  Vec3 pos_{0.0f, 0.0f, 4.0f};
+  AnimatableFloat distance_{std::numeric_limits<float>::max()};
+  bool isAngular_ = false;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_POSITION_H

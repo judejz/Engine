@@ -25,113 +25,107 @@
 namespace OHOS::Ace {
 
 enum class EventTag {
-    COMMON_RAW_EVENT = 0,
-    COMMON_GESTURE_EVENT,
-    COMMON_REMOTE_MESSAGE_GESTURE_EVENT,
-    COMMON_FOCUS_EVENT,
-    COMMON_KEY_EVENT,
-    COMMON_MOUSE_EVENT,
-    COMMON_SWIPE_EVENT,
-    COMMON_ATTACH_EVENT,
-    COMMON_CROWN_EVENT,
-    SPECIALIZED_EVENT,
-    SPECIALIZED_REMOTE_MESSAGE_EVENT,
-    UNKNOWN,
-    DEFAULT,
+  COMMON_RAW_EVENT = 0,
+  COMMON_GESTURE_EVENT,
+  COMMON_REMOTE_MESSAGE_GESTURE_EVENT,
+  COMMON_FOCUS_EVENT,
+  COMMON_KEY_EVENT,
+  COMMON_MOUSE_EVENT,
+  COMMON_SWIPE_EVENT,
+  COMMON_ATTACH_EVENT,
+  COMMON_CROWN_EVENT,
+  SPECIALIZED_EVENT,
+  SPECIALIZED_REMOTE_MESSAGE_EVENT,
+  UNKNOWN,
+  DEFAULT,
 };
 
 struct EventParam {
-    virtual void FireEvent(const WeakPtr<PipelineContext>& context);
-    bool isRefreshed = false;
-    EventMarker eventMarker;
+  virtual void FireEvent(const WeakPtr<PipelineContext> &context);
+  bool isRefreshed = false;
+  EventMarker eventMarker;
 };
 
 struct TouchEventParam : EventParam {
-    TouchEventInfo touchEvent = TouchEventInfo("unknown");
-    void FireEvent(const WeakPtr<PipelineContext>& context) override;
+  TouchEventInfo touchEvent = TouchEventInfo("unknown");
+  void FireEvent(const WeakPtr<PipelineContext> &context) override;
 };
 
 struct SwipeEvent : EventParam {};
 
 struct Event {
-    bool IsValid() const
-    {
-        return tag != EventTag::UNKNOWN;
-    }
+  bool IsValid() const { return tag != EventTag::UNKNOWN; }
 
-    bool IsShared() const
-    {
-        return isShared;
-    }
+  bool IsShared() const { return isShared; }
 
-    bool isShared = true;
-    EventTag tag = EventTag::DEFAULT;
+  bool isShared = true;
+  EventTag tag = EventTag::DEFAULT;
 };
 
 struct CommonRawEvent : Event {
-    TouchEventParam touchStart;
-    TouchEventParam touchMove;
-    TouchEventParam touchCancel;
-    TouchEventParam touchEnd;
-    TouchEventParam captureTouchStart;
-    TouchEventParam captureTouchMove;
-    TouchEventParam captureTouchCancel;
-    TouchEventParam captureTouchEnd;
-    TouchEventParam catchBubbleTouchStart;
-    TouchEventParam catchBubbleTouchMove;
-    TouchEventParam catchBubbleTouchCancel;
-    TouchEventParam catchBubbleTouchEnd;
-    TouchEventParam catchCaptureTouchStart;
-    TouchEventParam catchCaptureTouchMove;
-    TouchEventParam catchCaptureTouchCancel;
-    TouchEventParam catchCaptureTouchEnd;
+  TouchEventParam touchStart;
+  TouchEventParam touchMove;
+  TouchEventParam touchCancel;
+  TouchEventParam touchEnd;
+  TouchEventParam captureTouchStart;
+  TouchEventParam captureTouchMove;
+  TouchEventParam captureTouchCancel;
+  TouchEventParam captureTouchEnd;
+  TouchEventParam catchBubbleTouchStart;
+  TouchEventParam catchBubbleTouchMove;
+  TouchEventParam catchBubbleTouchCancel;
+  TouchEventParam catchBubbleTouchEnd;
+  TouchEventParam catchCaptureTouchStart;
+  TouchEventParam catchCaptureTouchMove;
+  TouchEventParam catchCaptureTouchCancel;
+  TouchEventParam catchCaptureTouchEnd;
 };
 
 struct CommonGestureEvent : Event {
-    EventParam click;
-    EventParam doubleClick;
-    EventParam longPress;
-    EventParam pinchStart;
-    EventParam pinchUpdate;
-    EventParam pinchEnd;
-    EventParam pinchCancel;
-    EventParam dragStart;
-    EventParam drag;
-    EventParam dragEnd;
-    EventParam dragEnter;
-    EventParam dragOver;
-    EventParam dragLeave;
-    EventParam dragDrop;
+  EventParam click;
+  EventParam doubleClick;
+  EventParam longPress;
+  EventParam pinchStart;
+  EventParam pinchUpdate;
+  EventParam pinchEnd;
+  EventParam pinchCancel;
+  EventParam dragStart;
+  EventParam drag;
+  EventParam dragEnd;
+  EventParam dragEnter;
+  EventParam dragOver;
+  EventParam dragLeave;
+  EventParam dragDrop;
 };
 
 struct CommonFocusEvent : Event {
-    EventParam focus;
-    EventParam blur;
+  EventParam focus;
+  EventParam blur;
 };
 
 struct CommonKeyEvent : Event {
-    EventParam key;
+  EventParam key;
 };
 
 struct CommonMouseEvent : Event {
-    EventParam mouse;
-    EventParam mouseHover;
-    EventParam mouseHoverExit;
+  EventParam mouse;
+  EventParam mouseHover;
+  EventParam mouseHoverExit;
 };
 
 struct CommonSwipeEvent : Event {
-    EventParam swipe;
-    EventParam catchBubbleSwipe;
-    EventParam captureSwipe;
+  EventParam swipe;
+  EventParam catchBubbleSwipe;
+  EventParam captureSwipe;
 };
 
 struct CommonAttachEvent : Event {
-    EventParam attached;
-    EventParam detached;
+  EventParam attached;
+  EventParam detached;
 };
 
 struct CommonCrownEvent : Event {
-    EventParam rotate;
+  EventParam rotate;
 };
 
 } // namespace OHOS::Ace

@@ -23,44 +23,38 @@
 namespace OHOS::Ace {
 using StatusCallback = std::function<void()>;
 class ACE_EXPORT TextClockController : public AceType {
-    DECLARE_ACE_TYPE(TextClockController, AceType);
+  DECLARE_ACE_TYPE(TextClockController, AceType);
+
 public:
-    TextClockController() = default;
-    ~TextClockController() override = default;
+  TextClockController() = default;
+  ~TextClockController() override = default;
 
-    void OnStart(StatusCallback statusCallback)
-    {
-        start_ = std::move(statusCallback);
-    }
+  void OnStart(StatusCallback statusCallback) {
+    start_ = std::move(statusCallback);
+  }
 
-    void OnStop(StatusCallback statusCallback)
-    {
-        stop_ = std::move(statusCallback);
-    }
+  void OnStop(StatusCallback statusCallback) {
+    stop_ = std::move(statusCallback);
+  }
 
-    void Start()
-    {
-        if (start_) {
-            start_();
-        }
+  void Start() {
+    if (start_) {
+      start_();
     }
+  }
 
-    void Stop()
-    {
-        if (stop_) {
-            stop_();
-        }
+  void Stop() {
+    if (stop_) {
+      stop_();
     }
+  }
 
-    bool HasInitialized() const
-    {
-        return start_ && stop_;
-    }
+  bool HasInitialized() const { return start_ && stop_; }
 
 private:
-    StatusCallback start_;
-    StatusCallback stop_;
+  StatusCallback start_;
+  StatusCallback stop_;
 };
-}
+} // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXT_CLOCK_TEXT_CLOCK_CONTROLLER_H

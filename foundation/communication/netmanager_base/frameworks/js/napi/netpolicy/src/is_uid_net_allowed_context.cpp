@@ -23,71 +23,82 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-IsUidNetAllowedContext::IsUidNetAllowedContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+IsUidNetAllowedContext::IsUidNetAllowedContext(napi_env env,
+                                               EventManager *manager)
+    : BaseContext(env, manager) {}
 
-void IsUidNetAllowedContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(params, paramsCount)) {
-        NETMANAGER_BASE_LOGE("Check params failed");
-        SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
-        SetNeedThrowException(true);
-        return;
-    }
+void IsUidNetAllowedContext::ParseParams(napi_value *params,
+                                         size_t paramsCount) {
+  if (!CheckParamsType(params, paramsCount)) {
+    NETMANAGER_BASE_LOGE("Check params failed");
+    SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
+    SetNeedThrowException(true);
+    return;
+  }
 
-    uid_ = NapiUtils::GetInt32FromValue(GetEnv(), params[ARG_INDEX_0]);
-    if (uid_ < 0) {
-        NETMANAGER_BASE_LOGE("Check params failed");
-        SetErrorCode(POLICY_ERR_INVALID_UID);
-        SetNeedThrowException(true);
-        return;
-    }
+  uid_ = NapiUtils::GetInt32FromValue(GetEnv(), params[ARG_INDEX_0]);
+  if (uid_ < 0) {
+    NETMANAGER_BASE_LOGE("Check params failed");
+    SetErrorCode(POLICY_ERR_INVALID_UID);
+    SetNeedThrowException(true);
+    return;
+  }
 
-    isBoolean_ = NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_boolean;
-    if (isBoolean_) {
-        isMetered_ = NapiUtils::GetBooleanValue(GetEnv(), params[ARG_INDEX_1]);
-    } else {
-        iface_ = NapiUtils::GetStringFromValueUtf8(GetEnv(), params[ARG_INDEX_1]);
-    }
+  isBoolean_ =
+      NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_boolean;
+  if (isBoolean_) {
+    isMetered_ = NapiUtils::GetBooleanValue(GetEnv(), params[ARG_INDEX_1]);
+  } else {
+    iface_ = NapiUtils::GetStringFromValueUtf8(GetEnv(), params[ARG_INDEX_1]);
+  }
 
-    if (paramsCount == PARAM_DOUBLE_OPTIONS_AND_CALLBACK) {
-        SetParseOK(SetCallback(params[ARG_INDEX_2]) == napi_ok);
-        return;
-    }
-    SetParseOK(true);
+  if (paramsCount == PARAM_DOUBLE_OPTIONS_AND_CALLBACK) {
+    SetParseOK(SetCallback(params[ARG_INDEX_2]) == napi_ok);
+    return;
+  }
+  SetParseOK(true);
 }
 
-bool IsUidNetAllowedContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_DOUBLE_OPTIONS) {
-        if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) != napi_number) {
-            NETMANAGER_BASE_LOGE("IsUidNetAllowedContext first param is not number");
-            return false;
-        }
-        if (!(NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) != napi_string ||
-              NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) != napi_boolean)) {
-            NETMANAGER_BASE_LOGE("IsUidNetAllowedContext second param is not string or boolean");
-            return false;
-        }
-        return true;
+bool IsUidNetAllowedContext::CheckParamsType(napi_value *params,
+                                             size_t paramsCount) {
+  if (paramsCount == PARAM_DOUBLE_OPTIONS) {
+    if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) != napi_number) {
+      NETMANAGER_BASE_LOGE("IsUidNetAllowedContext first param is not number");
+      return false;
     }
+    if (!(NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) !=
+              napi_string ||
+          NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) !=
+              napi_boolean)) {
+      NETMANAGER_BASE_LOGE(
+          "IsUidNetAllowedContext second param is not string or boolean");
+      return false;
+    }
+    return true;
+  }
 
-    if (paramsCount == PARAM_DOUBLE_OPTIONS_AND_CALLBACK) {
-        if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) != napi_number) {
-            NETMANAGER_BASE_LOGE("IsUidNetAllowedContext first param is not number");
-            return false;
-        }
-        if (!(NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) != napi_string ||
-              NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) != napi_boolean)) {
-            NETMANAGER_BASE_LOGE("IsUidNetAllowedContext second param is not string or boolean");
-            return false;
-        }
-        if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_2]) != napi_function) {
-            NETMANAGER_BASE_LOGE("IsUidNetAllowedContext third param is not function");
-            return false;
-        }
-        return true;
+  if (paramsCount == PARAM_DOUBLE_OPTIONS_AND_CALLBACK) {
+    if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) != napi_number) {
+      NETMANAGER_BASE_LOGE("IsUidNetAllowedContext first param is not number");
+      return false;
     }
-    return false;
+    if (!(NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) !=
+              napi_string ||
+          NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) !=
+              napi_boolean)) {
+      NETMANAGER_BASE_LOGE(
+          "IsUidNetAllowedContext second param is not string or boolean");
+      return false;
+    }
+    if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_2]) !=
+        napi_function) {
+      NETMANAGER_BASE_LOGE(
+          "IsUidNetAllowedContext third param is not function");
+      return false;
+    }
+    return true;
+  }
+  return false;
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

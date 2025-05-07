@@ -33,16 +33,19 @@ constexpr uint32_t LOCAL_PRIORITY = 32767;
  *
  * @param msg nlmsghdr struct
  * @param table If clear route，this is table number, otherwise it will is 0
- * @return Returns 0, send netklink message to kernel successfully, otherwise it will fail
+ * @return Returns 0, send netklink message to kernel successfully, otherwise it
+ * will fail
  */
 int32_t SendNetlinkMsgToKernel(nlmsghdr *msg, uint32_t table = 0);
 
 /**
  * Clear route or rule configure
  *
- * @param clearThing Decide to clear route or rule. Must be one of RTM_GETRULE/RTM_GETROUTE
+ * @param clearThing Decide to clear route or rule. Must be one of
+ * RTM_GETRULE/RTM_GETROUTE
  * @param table If clear route，this is table number, otherwise it will is 0
- * @return Returns 0, clear route or rule configure successfully, otherwise it will fail
+ * @return Returns 0, clear route or rule configure successfully, otherwise it
+ * will fail
  */
 int32_t ClearRouteInfo(uint16_t clearThing, uint32_t table);
 
@@ -64,7 +67,8 @@ int32_t GetInfoFromKernel(int32_t sock, uint16_t clearThing, uint32_t table);
  * @param table Route property for RTA_TABLE
  * @return Returns 0, deal info from kernel successfully, otherwise it will fail
  */
-void DealInfoFromKernel(nlmsghdr *nlmsgHeader, uint16_t clearThing, uint32_t table);
+void DealInfoFromKernel(nlmsghdr *nlmsgHeader, uint16_t clearThing,
+                        uint32_t table);
 
 /**
  * Get route property

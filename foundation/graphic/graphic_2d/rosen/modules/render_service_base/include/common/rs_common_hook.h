@@ -24,27 +24,29 @@
 namespace OHOS::Rosen {
 class RsCommonHook {
 public:
-    static RsCommonHook& Instance();
-    void RegisterStartNewAnimationListener(std::function<void()> listener);
-    void OnStartNewAnimation();
-    // source crop tuning
-    void SetVideoSurfaceFlag(bool videoSurfaceFlag);
-    bool GetVideoSurfaceFlag() const;
+  static RsCommonHook &Instance();
+  void RegisterStartNewAnimationListener(std::function<void()> listener);
+  void OnStartNewAnimation();
+  // source crop tuning
+  void SetVideoSurfaceFlag(bool videoSurfaceFlag);
+  bool GetVideoSurfaceFlag() const;
 
-    // use in updating hwcnode hardware state with background alpha
-    void SetHardwareEnabledByHwcnodeBelowSelfInAppFlag(bool hardwareEnabledByHwcNodeSkippedFlag);
-    void SetHardwareEnabledByBackgroundAlphaFlag(bool hardwareEnabledByBackgroundAlphaSkippedFlag);
-    bool GetHardwareEnabledByHwcnodeBelowSelfInAppFlag() const;
-    bool GetHardwareEnabledByBackgroundAlphaFlag() const;
+  // use in updating hwcnode hardware state with background alpha
+  void SetHardwareEnabledByHwcnodeBelowSelfInAppFlag(
+      bool hardwareEnabledByHwcNodeSkippedFlag);
+  void SetHardwareEnabledByBackgroundAlphaFlag(
+      bool hardwareEnabledByBackgroundAlphaSkippedFlag);
+  bool GetHardwareEnabledByHwcnodeBelowSelfInAppFlag() const;
+  bool GetHardwareEnabledByBackgroundAlphaFlag() const;
 
 private:
-    std::function<void()> startNewAniamtionFunc_ = nullptr;
-    // source crop tuning
-    std::atomic<bool> videoSurfaceFlag_{false};
+  std::function<void()> startNewAniamtionFunc_ = nullptr;
+  // source crop tuning
+  std::atomic<bool> videoSurfaceFlag_{false};
 
-    // use in updating hwcnode hardware state with background alpha
-    std::atomic<bool> hardwareEnabledByHwcnodeSkippedFlag_{false};
-    std::atomic<bool> hardwareEnabledByBackgroundAlphaSkippedFlag_{false};
+  // use in updating hwcnode hardware state with background alpha
+  std::atomic<bool> hardwareEnabledByHwcnodeSkippedFlag_{false};
+  std::atomic<bool> hardwareEnabledByBackgroundAlphaSkippedFlag_{false};
 };
 } // namespace OHOS::Rosen
 #endif

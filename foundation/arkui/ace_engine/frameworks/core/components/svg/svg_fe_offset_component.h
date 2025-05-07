@@ -22,29 +22,27 @@
 namespace OHOS::Ace {
 
 class SvgFeOffsetComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(SvgFeOffsetComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(SvgFeOffsetComponent, ComponentGroup);
 
 public:
-    SvgFeOffsetComponent();
-    explicit SvgFeOffsetComponent(const std::list<RefPtr<Component>>& children);
-    ~SvgFeOffsetComponent() override = default;
-    void InitDeclaration();
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
-    void SetDeclaration(const RefPtr<SvgFeOffsetDeclaration>& declaration);
+  SvgFeOffsetComponent();
+  explicit SvgFeOffsetComponent(const std::list<RefPtr<Component>> &children);
+  ~SvgFeOffsetComponent() override = default;
+  void InitDeclaration();
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  void SetDeclaration(const RefPtr<SvgFeOffsetDeclaration> &declaration);
 
-    const RefPtr<SvgFeOffsetDeclaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
+  const RefPtr<SvgFeOffsetDeclaration> &GetDeclaration() const {
+    return declaration_;
+  }
 
-    void Inherit(const RefPtr<SvgBaseDeclaration>& parent)
-    {
-        declaration_->Inherit(parent);
-    }
+  void Inherit(const RefPtr<SvgBaseDeclaration> &parent) {
+    declaration_->Inherit(parent);
+  }
 
 private:
-    RefPtr<SvgFeOffsetDeclaration> declaration_;
+  RefPtr<SvgFeOffsetDeclaration> declaration_;
 };
 
 } // namespace OHOS::Ace

@@ -25,10 +25,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSThreadHandlerGenericTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSThreadHandlerGenericTest::SetUpTestCase() {}
@@ -42,13 +42,12 @@ void RSThreadHandlerGenericTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSThreadHandlerGenericTest, Create001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create
-     */
-    auto rsThreadHandlerGeneric = RSThreadHandler::Create();
-    ASSERT_NE(rsThreadHandlerGeneric, nullptr);
+HWTEST_F(RSThreadHandlerGenericTest, Create001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create
+   */
+  auto rsThreadHandlerGeneric = RSThreadHandler::Create();
+  ASSERT_NE(rsThreadHandlerGeneric, nullptr);
 }
 
 /**
@@ -57,11 +56,10 @@ HWTEST_F(RSThreadHandlerGenericTest, Create001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9OX7J
  */
-HWTEST_F(RSThreadHandlerGenericTest, CreateTaskTest, TestSize.Level1)
-{
-    RSTaskMessage::RSTask task = []() -> void {};
-    auto rsThreadHandlerGeneric = std::make_shared<RSThreadHandlerGeneric>();
-    EXPECT_TRUE(rsThreadHandlerGeneric->CreateTask(task) != nullptr);
+HWTEST_F(RSThreadHandlerGenericTest, CreateTaskTest, TestSize.Level1) {
+  RSTaskMessage::RSTask task = []() -> void {};
+  auto rsThreadHandlerGeneric = std::make_shared<RSThreadHandlerGeneric>();
+  EXPECT_TRUE(rsThreadHandlerGeneric->CreateTask(task) != nullptr);
 }
 
 /**
@@ -70,17 +68,16 @@ HWTEST_F(RSThreadHandlerGenericTest, CreateTaskTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9OX7J
  */
-HWTEST_F(RSThreadHandlerGenericTest, PostTaskTest, TestSize.Level1)
-{
-    RSTaskMessage::RSTask task = []() -> void {};
-    auto generic = std::make_shared<RSThreadHandlerGeneric>();
-    RSTaskHandle taskHandle = generic->CreateTask(task);
-    generic->PostTask(taskHandle, 1);
-    ThreadLooperImpl::CreateThreadInstance();
-    auto rsThreadHandlerGeneric = std::make_shared<RSThreadHandlerGeneric>();
-    RSTaskHandle taskHandle2 = rsThreadHandlerGeneric->CreateTask(task);
-    rsThreadHandlerGeneric->PostTask(taskHandle2, 1);
-    EXPECT_TRUE(rsThreadHandlerGeneric->looper_ != nullptr);
+HWTEST_F(RSThreadHandlerGenericTest, PostTaskTest, TestSize.Level1) {
+  RSTaskMessage::RSTask task = []() -> void {};
+  auto generic = std::make_shared<RSThreadHandlerGeneric>();
+  RSTaskHandle taskHandle = generic->CreateTask(task);
+  generic->PostTask(taskHandle, 1);
+  ThreadLooperImpl::CreateThreadInstance();
+  auto rsThreadHandlerGeneric = std::make_shared<RSThreadHandlerGeneric>();
+  RSTaskHandle taskHandle2 = rsThreadHandlerGeneric->CreateTask(task);
+  rsThreadHandlerGeneric->PostTask(taskHandle2, 1);
+  EXPECT_TRUE(rsThreadHandlerGeneric->looper_ != nullptr);
 }
 
 /**
@@ -89,17 +86,16 @@ HWTEST_F(RSThreadHandlerGenericTest, PostTaskTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9OX7J
  */
-HWTEST_F(RSThreadHandlerGenericTest, PostTaskDelayTest, TestSize.Level1)
-{
-    RSTaskMessage::RSTask task = []() -> void {};
-    auto generic = std::make_shared<RSThreadHandlerGeneric>();
-    RSTaskHandle taskHandle = generic->CreateTask(task);
-    generic->PostTaskDelay(taskHandle, 1, 1);
-    ThreadLooperImpl::CreateThreadInstance();
-    auto rsThreadHandlerGeneric = std::make_shared<RSThreadHandlerGeneric>();
-    RSTaskHandle taskHandle2 = rsThreadHandlerGeneric->CreateTask(task);
-    rsThreadHandlerGeneric->PostTaskDelay(taskHandle2, 1, 1);
-    EXPECT_TRUE(rsThreadHandlerGeneric->looper_ != nullptr);
+HWTEST_F(RSThreadHandlerGenericTest, PostTaskDelayTest, TestSize.Level1) {
+  RSTaskMessage::RSTask task = []() -> void {};
+  auto generic = std::make_shared<RSThreadHandlerGeneric>();
+  RSTaskHandle taskHandle = generic->CreateTask(task);
+  generic->PostTaskDelay(taskHandle, 1, 1);
+  ThreadLooperImpl::CreateThreadInstance();
+  auto rsThreadHandlerGeneric = std::make_shared<RSThreadHandlerGeneric>();
+  RSTaskHandle taskHandle2 = rsThreadHandlerGeneric->CreateTask(task);
+  rsThreadHandlerGeneric->PostTaskDelay(taskHandle2, 1, 1);
+  EXPECT_TRUE(rsThreadHandlerGeneric->looper_ != nullptr);
 }
 
 /**
@@ -108,17 +104,16 @@ HWTEST_F(RSThreadHandlerGenericTest, PostTaskDelayTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9OX7J
  */
-HWTEST_F(RSThreadHandlerGenericTest, CancelTaskTest, TestSize.Level1)
-{
-    RSTaskMessage::RSTask task = []() -> void {};
-    auto generic = std::make_shared<RSThreadHandlerGeneric>();
-    RSTaskHandle taskHandle = generic->CreateTask(task);
-    generic->CancelTask(taskHandle);
-    ThreadLooperImpl::CreateThreadInstance();
-    auto rsThreadHandlerGeneric = std::make_shared<RSThreadHandlerGeneric>();
-    RSTaskHandle taskHandle2 = rsThreadHandlerGeneric->CreateTask(task);
-    rsThreadHandlerGeneric->CancelTask(taskHandle2);
-    EXPECT_TRUE(rsThreadHandlerGeneric->looper_ != nullptr);
+HWTEST_F(RSThreadHandlerGenericTest, CancelTaskTest, TestSize.Level1) {
+  RSTaskMessage::RSTask task = []() -> void {};
+  auto generic = std::make_shared<RSThreadHandlerGeneric>();
+  RSTaskHandle taskHandle = generic->CreateTask(task);
+  generic->CancelTask(taskHandle);
+  ThreadLooperImpl::CreateThreadInstance();
+  auto rsThreadHandlerGeneric = std::make_shared<RSThreadHandlerGeneric>();
+  RSTaskHandle taskHandle2 = rsThreadHandlerGeneric->CreateTask(task);
+  rsThreadHandlerGeneric->CancelTask(taskHandle2);
+  EXPECT_TRUE(rsThreadHandlerGeneric->looper_ != nullptr);
 }
 
 /**
@@ -127,10 +122,9 @@ HWTEST_F(RSThreadHandlerGenericTest, CancelTaskTest, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9OX7J
  */
-HWTEST_F(RSThreadHandlerGenericTest, StaticCreateTaskTest, TestSize.Level1)
-{
-    RSTaskMessage::RSTask task = []() -> void {};
-    auto rsThreadHandlerGeneric = std::make_shared<RSThreadHandlerGeneric>();
-    EXPECT_TRUE(rsThreadHandlerGeneric->StaticCreateTask(task) != nullptr);
+HWTEST_F(RSThreadHandlerGenericTest, StaticCreateTaskTest, TestSize.Level1) {
+  RSTaskMessage::RSTask task = []() -> void {};
+  auto rsThreadHandlerGeneric = std::make_shared<RSThreadHandlerGeneric>();
+  EXPECT_TRUE(rsThreadHandlerGeneric->StaticCreateTask(task) != nullptr);
 }
 } // namespace OHOS::Rosen

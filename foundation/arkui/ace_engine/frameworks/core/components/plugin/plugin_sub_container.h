@@ -26,161 +26,138 @@
 
 namespace OHOS::Ace {
 class ACE_EXPORT PluginSubContainer : public virtual AceType {
-    DECLARE_ACE_TYPE(PluginSubContainer, AceType);
+  DECLARE_ACE_TYPE(PluginSubContainer, AceType);
 
 public:
-    using OnPluginAcquiredCallback = std::function<void(const size_t)>;
-    using onPluginUpdateWithValueParams = std::function<void(const std::string&)>;
+  using OnPluginAcquiredCallback = std::function<void(const size_t)>;
+  using onPluginUpdateWithValueParams =
+      std::function<void(const std::string &)>;
 
-    explicit PluginSubContainer(const WeakPtr<PipelineBase>& context) : outSidePipelineContext_(context) {}
-    PluginSubContainer(const WeakPtr<PipelineBase>& context, int32_t instanceId)
-        : outSidePipelineContext_(context), instanceId_(instanceId)
-    {}
-    ~PluginSubContainer() = default;
+  explicit PluginSubContainer(const WeakPtr<PipelineBase> &context)
+      : outSidePipelineContext_(context) {}
+  PluginSubContainer(const WeakPtr<PipelineBase> &context, int32_t instanceId)
+      : outSidePipelineContext_(context), instanceId_(instanceId) {}
+  ~PluginSubContainer() = default;
 
-    void Initialize();
-    void RunPlugin(const std::string& path, const std::string& module, const std::string& source,
-        const std::string& moduleResPath, const std::string& data);
-    void RunDecompressedPlugin(const std::string& path, const std::string& module, const std::string& source,
-        const std::string& moduleResPath, const std::string& data);
-    void UpdatePlugin(const std::string& content);
-    void Destroy();
+  void Initialize();
+  void RunPlugin(const std::string &path, const std::string &module,
+                 const std::string &source, const std::string &moduleResPath,
+                 const std::string &data);
+  void RunDecompressedPlugin(const std::string &path, const std::string &module,
+                             const std::string &source,
+                             const std::string &moduleResPath,
+                             const std::string &data);
+  void UpdatePlugin(const std::string &content);
+  void Destroy();
 
-    void SetPluginElement(const WeakPtr<Element>& element)
-    {
-        pluginElement_ = element;
+  void SetPluginElement(const WeakPtr<Element> &element) {
+    pluginElement_ = element;
+  }
+
+  const WeakPtr<Element> GetPluginElement() const { return pluginElement_; }
+
+  void SetPluginComponent(const RefPtr<Component> &mountPoint) {
+    pluginComponent_ = mountPoint;
+  }
+
+  RefPtr<TaskExecutor> GetTaskExecutor() const { return taskExecutor_; }
+
+  RefPtr<PipelineBase> GetPipelineContext() const { return pipelineContext_; }
+
+  void UpdateRootElementSize();
+  void UpdateSurfaceSize();
+
+  void AddPluginAcquireCallback(const OnPluginAcquiredCallback &callback) {
+    if (callback) {
+      onPluginAcquiredCallback_ = callback;
     }
+  }
 
-    const WeakPtr<Element> GetPluginElement() const
-    {
-        return pluginElement_;
+  void SetAllowUpdate(bool update) { allowUpdate_ = update; }
+
+  void SetInstanceId(int32_t instanceId) { instanceId_ = instanceId; }
+
+  int32_t GetInstanceId() const { return instanceId_; }
+
+  void SetPluginPattern(const WeakPtr<NG::PluginPattern> &pluginPattern) {
+    pluginPattern_ = pluginPattern;
+  }
+
+  RefPtr<NG::PluginPattern> GetPluginPattern() const {
+    return pluginPattern_.Upgrade();
+  }
+
+  void SetPluginNode(const WeakPtr<NG::FrameNode> &pluginNode) {
+    pluginNode_ = pluginNode;
+  }
+
+  WeakPtr<NG::FrameNode> GetPluginNode() const { return pluginNode_; }
+
+  void FlushReload() const {
+    auto pattern = pluginPattern_.Upgrade();
+    CHECK_NULL_VOID(pattern);
+    pattern->FlushReload();
+  }
+
+  void SetDeclarativeOnUpdateWithValueParamsCallback(
+      onPluginUpdateWithValueParams &&callback) {
+    if (frontend_) {
+      frontend_->SetDeclarativeOnUpdateWithValueParamsCallback(
+          std::move(callback));
     }
+  }
 
-    void SetPluginComponent(const RefPtr<Component>& mountPoint)
-    {
-        pluginComponent_ = mountPoint;
+  void SetPluginBundleName(const std::string &pluginBundleName) {
+    if (frontend_) {
+      frontend_->SetPluginBundleName(pluginBundleName);
     }
+  }
 
-    RefPtr<TaskExecutor> GetTaskExecutor() const
-    {
-        return taskExecutor_;
+  void SetPluginModuleName(const std::string &pluginModuleName) {
+    if (frontend_) {
+      frontend_->SetPluginModuleName(pluginModuleName);
     }
+  }
 
-    RefPtr<PipelineBase> GetPipelineContext() const
-    {
-        return pipelineContext_;
-    }
-
-    void UpdateRootElementSize();
-    void UpdateSurfaceSize();
-
-    void AddPluginAcquireCallback(const OnPluginAcquiredCallback& callback)
-    {
-        if (callback) {
-            onPluginAcquiredCallback_ = callback;
-        }
-    }
-
-    void SetAllowUpdate(bool update)
-    {
-        allowUpdate_ = update;
-    }
-
-    void SetInstanceId(int32_t instanceId)
-    {
-        instanceId_ = instanceId;
-    }
-
-    int32_t GetInstanceId() const
-    {
-        return instanceId_;
-    }
-
-    void SetPluginPattern(const WeakPtr<NG::PluginPattern>& pluginPattern)
-    {
-        pluginPattern_ = pluginPattern;
-    }
-
-    RefPtr<NG::PluginPattern> GetPluginPattern() const
-    {
-        return pluginPattern_.Upgrade();
-    }
-
-    void SetPluginNode(const WeakPtr<NG::FrameNode>& pluginNode)
-    {
-        pluginNode_ = pluginNode;
-    }
-
-    WeakPtr<NG::FrameNode> GetPluginNode() const
-    {
-        return pluginNode_;
-    }
-
-    void FlushReload() const
-    {
-        auto pattern = pluginPattern_.Upgrade();
-        CHECK_NULL_VOID(pattern);
-        pattern->FlushReload();
-    }
-
-    void SetDeclarativeOnUpdateWithValueParamsCallback(onPluginUpdateWithValueParams&& callback)
-    {
-        if (frontend_) {
-            frontend_->SetDeclarativeOnUpdateWithValueParamsCallback(std::move(callback));
-        }
-    }
-
-    void SetPluginBundleName(const std::string& pluginBundleName)
-    {
-        if (frontend_) {
-            frontend_->SetPluginBundleName(pluginBundleName);
-        }
-    }
-
-    void SetPluginModuleName(const std::string& pluginModuleName)
-    {
-        if (frontend_) {
-            frontend_->SetPluginModuleName(pluginModuleName);
-        }
-    }
-
-    void SetPluginWindowId(const int32_t pluginWindowId)
-    {
-        pluginWindowId_ = pluginWindowId;
-    }
+  void SetPluginWindowId(const int32_t pluginWindowId) {
+    pluginWindowId_ = pluginWindowId;
+  }
 
 private:
-    void SetPluginComponentTheme(const std::string& path, const RefPtr<AssetManager>& assetManager);
-    void SetActionEventHandler();
-    RefPtr<AssetManager> SetAssetManager(const std::string& path, const std::string& module);
-    RefPtr<AssetManager> GetDecompressedAssetManager(const std::string& path, const std::string& module);
+  void SetPluginComponentTheme(const std::string &path,
+                               const RefPtr<AssetManager> &assetManager);
+  void SetActionEventHandler();
+  RefPtr<AssetManager> SetAssetManager(const std::string &path,
+                                       const std::string &module);
+  RefPtr<AssetManager> GetDecompressedAssetManager(const std::string &path,
+                                                   const std::string &module);
 
 private:
-    RefPtr<PluginFrontend> frontend_;
-    RefPtr<TaskExecutor> taskExecutor_;
-    RefPtr<PipelineBase> pipelineContext_;
-    WeakPtr<PipelineBase> outSidePipelineContext_;
-    RefPtr<AssetManager> assetManager_;
+  RefPtr<PluginFrontend> frontend_;
+  RefPtr<TaskExecutor> taskExecutor_;
+  RefPtr<PipelineBase> pipelineContext_;
+  WeakPtr<PipelineBase> outSidePipelineContext_;
+  RefPtr<AssetManager> assetManager_;
 
-    int32_t instanceId_ = 0;
-    int32_t pluginWindowId_ = -1;
+  int32_t instanceId_ = 0;
+  int32_t pluginWindowId_ = -1;
 
-    bool allowUpdate_ = true;
+  bool allowUpdate_ = true;
 
-    RefPtr<Component> pluginComponent_;
-    WeakPtr<Element> pluginElement_;
+  RefPtr<Component> pluginComponent_;
+  WeakPtr<Element> pluginElement_;
 
-    double surfaceWidth_ = 1.0f;
-    double surfaceHeight_ = 1.0f;
-    Dimension rootWidth_ = 0.0_vp;
-    Dimension rootHeight_ = 0.0_vp;
-    double density_ = 1.0f;
+  double surfaceWidth_ = 1.0f;
+  double surfaceHeight_ = 1.0f;
+  Dimension rootWidth_ = 0.0_vp;
+  Dimension rootHeight_ = 0.0_vp;
+  double density_ = 1.0f;
 
-    // Use for NG.
-    OnPluginAcquiredCallback onPluginAcquiredCallback_;
-    onPluginUpdateWithValueParams onUpdateWithValueParams_;
-    WeakPtr<NG::PluginPattern> pluginPattern_;
-    WeakPtr<NG::FrameNode> pluginNode_;
+  // Use for NG.
+  OnPluginAcquiredCallback onPluginAcquiredCallback_;
+  onPluginUpdateWithValueParams onUpdateWithValueParams_;
+  WeakPtr<NG::PluginPattern> pluginPattern_;
+  WeakPtr<NG::FrameNode> pluginNode_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PLUGIN_SUB_CONTAINER_H

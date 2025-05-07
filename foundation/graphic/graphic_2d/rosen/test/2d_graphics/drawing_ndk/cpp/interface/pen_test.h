@@ -29,14 +29,11 @@
 
 class PenReset : public TestBase {
 public:
-    explicit PenReset(int type) : TestBase(type)
-    {
-        fileName_ = "PenReset";
-    };
-    ~PenReset() override {};
+  explicit PenReset(int type) : TestBase(type) { fileName_ = "PenReset"; };
+  ~PenReset() override{};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+  void OnTestPerformance(OH_Drawing_Canvas *canvas) override;
 };
 
 #endif // INTERFACE_PEN_TEST_H

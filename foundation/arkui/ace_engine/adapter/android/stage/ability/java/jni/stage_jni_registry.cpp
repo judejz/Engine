@@ -25,29 +25,28 @@
 namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {
-bool StageJniRegistry::Register()
-{
-    auto jniEnv = Ace::Platform::JniEnvironment::GetInstance().GetJniEnv();
-    if (!jniEnv) {
-        LOGE("JNI Initialize: failed to get JNI environment");
-        return false;
-    }
+bool StageJniRegistry::Register() {
+  auto jniEnv = Ace::Platform::JniEnvironment::GetInstance().GetJniEnv();
+  if (!jniEnv) {
+    LOGE("JNI Initialize: failed to get JNI environment");
+    return false;
+  }
 
-    if (!StageApplicationDelegateJni::Register(jniEnv)) {
-        LOGE("JNI Initialize: failed to register StageApplicationDelegateJni");
-        return false;
-    }
+  if (!StageApplicationDelegateJni::Register(jniEnv)) {
+    LOGE("JNI Initialize: failed to register StageApplicationDelegateJni");
+    return false;
+  }
 
-    if (!StageActivityDelegateJni::Register(jniEnv)) {
-        LOGE("JNI Initialize: failed to register StageActivityDelegateJni");
-        return false;
-    }
+  if (!StageActivityDelegateJni::Register(jniEnv)) {
+    LOGE("JNI Initialize: failed to register StageActivityDelegateJni");
+    return false;
+  }
 
-    if (!StageFragmentDelegateJni::Register(jniEnv)) {
-        LOGE("JNI Initialize: failed to register StageFragmentDelegateJni.");
-        return false;
-    }
-    return true;
+  if (!StageFragmentDelegateJni::Register(jniEnv)) {
+    LOGE("JNI Initialize: failed to register StageFragmentDelegateJni.");
+    return false;
+  }
+  return true;
 }
 } // namespace Platform
 } // namespace AbilityRuntime

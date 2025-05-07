@@ -30,14 +30,18 @@
 #undef LOG_DOMAIN
 #define LOG_DOMAIN 0xD0015B0
 
-#define NETMANAGER_BASE_HILOG_PRINT(Level, fmt, ...)     \
-    (void)HILOG_##Level(LOG_CORE, "[%{public}s %{public}d] " fmt, MAKE_FILE_NAME, __LINE__, ##__VA_ARGS__)
+#define NETMANAGER_BASE_HILOG_PRINT(Level, fmt, ...)                           \
+  (void)HILOG_##Level(LOG_CORE, "[%{public}s %{public}d] " fmt,                \
+                      MAKE_FILE_NAME, __LINE__, ##__VA_ARGS__)
 
-#define NETMANAGER_BASE_LOGE(fmt, ...) NETMANAGER_BASE_HILOG_PRINT(ERROR, fmt, ##__VA_ARGS__)
+#define NETMANAGER_BASE_LOGE(fmt, ...)                                         \
+  NETMANAGER_BASE_HILOG_PRINT(ERROR, fmt, ##__VA_ARGS__)
 
-#define NETMANAGER_BASE_LOGI(fmt, ...) NETMANAGER_BASE_HILOG_PRINT(INFO, fmt, ##__VA_ARGS__)
+#define NETMANAGER_BASE_LOGI(fmt, ...)                                         \
+  NETMANAGER_BASE_HILOG_PRINT(INFO, fmt, ##__VA_ARGS__)
 
-#define NETMANAGER_BASE_LOGD(fmt, ...) NETMANAGER_BASE_HILOG_PRINT(DEBUG, fmt, ##__VA_ARGS__)
+#define NETMANAGER_BASE_LOGD(fmt, ...)                                         \
+  NETMANAGER_BASE_HILOG_PRINT(DEBUG, fmt, ##__VA_ARGS__)
 
 #else
 
@@ -48,42 +52,47 @@
 
 static constexpr uint32_t NETMANAGER_BASE_MAX_BUFFER_SIZE = 4096;
 
-static void NetManagerStandardStripFormatString(const std::string &prefix, std::string &str)
-{
-    for (auto pos = str.find(prefix, 0); pos != std::string::npos; pos = str.find(prefix, pos)) {
-        str.erase(pos, prefix.size());
-    }
+static void NetManagerStandardStripFormatString(const std::string &prefix,
+                                                std::string &str) {
+  for (auto pos = str.find(prefix, 0); pos != std::string::npos;
+       pos = str.find(prefix, pos)) {
+    str.erase(pos, prefix.size());
+  }
 }
 
-static void NetManagerStandardPrintLog(const char *fmt, ...)
-{
-    std::string newFmt(fmt);
-    NetManagerStandardStripFormatString("{public}", newFmt);
-    NetManagerStandardStripFormatString("{private}", newFmt);
+static void NetManagerStandardPrintLog(const char *fmt, ...) {
+  std::string newFmt(fmt);
+  NetManagerStandardStripFormatString("{public}", newFmt);
+  NetManagerStandardStripFormatString("{private}", newFmt);
 
-    va_list args;
-    va_start(args, fmt);
+  va_list args;
+  va_start(args, fmt);
 
-    char buf[NETMANAGER_BASE_MAX_BUFFER_SIZE] = {0};
-    int ret = vsnprintf_s(buf, sizeof(buf), sizeof(buf) - 1, newFmt.c_str(), args);
-    if (ret < 0) {
-        va_end(args);
-        return;
-    }
+  char buf[NETMANAGER_BASE_MAX_BUFFER_SIZE] = {0};
+  int ret =
+      vsnprintf_s(buf, sizeof(buf), sizeof(buf) - 1, newFmt.c_str(), args);
+  if (ret < 0) {
     va_end(args);
+    return;
+  }
+  va_end(args);
 
-    printf("%s\r\n", buf);
-    fflush(stdout);
+  printf("%s\r\n", buf);
+  fflush(stdout);
 }
 
-#define NETMANAGER_BASE_HILOG_PRINT(Level, fmt, ...) \
-    NetManagerStandardPrintLog("NETMANAGER_BASE %s [%s %d] " fmt, #Level, MAKE_FILE_NAME, __LINE__, ##__VA_ARGS__)
+#define NETMANAGER_BASE_HILOG_PRINT(Level, fmt, ...)                           \
+  NetManagerStandardPrintLog("NETMANAGER_BASE %s [%s %d] " fmt, #Level,        \
+                             MAKE_FILE_NAME, __LINE__, ##__VA_ARGS__)
 
-#define NETMANAGER_BASE_LOGE(fmt, ...) NETMANAGER_BASE_HILOG_PRINT(Error, fmt, ##__VA_ARGS__)
+#define NETMANAGER_BASE_LOGE(fmt, ...)                                         \
+  NETMANAGER_BASE_HILOG_PRINT(Error, fmt, ##__VA_ARGS__)
 
-#define NETMANAGER_BASE_LOGI(fmt, ...) NETMANAGER_BASE_HILOG_PRINT(Info, fmt, ##__VA_ARGS__)
+#define NETMANAGER_BASE_LOGI(fmt, ...)                                         \
+  NETMANAGER_BASE_HILOG_PRINT(Info, fmt, ##__VA_ARGS__)
 
-#define NETMANAGER_BASE_LOGD(fmt, ...) NETMANAGER_BASE_HILOG_PRINT(Debug, fmt, ##__VA_ARGS__)
+#define NETMANAGER_BASE_LOGD(fmt, ...)                                         \
+  NETMANAGER_BASE_HILOG_PRINT(Debug, fmt, ##__VA_ARGS__)
 
 #endif /* !defined(_WIN32) && !defined(__APPLE__) */
 

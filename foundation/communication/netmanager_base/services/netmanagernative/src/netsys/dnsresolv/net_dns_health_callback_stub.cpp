@@ -13,59 +13,60 @@
  * limitations under the License.
  */
 #include "net_dns_health_callback_stub.h"
+#include "net_conn_constants.h"
 #include "netnative_log_wrapper.h"
 #include "netsys_ipc_interface_code.h"
-#include "net_conn_constants.h"
 
 namespace OHOS {
 namespace NetsysNative {
-NetDnsHealthCallbackStub::NetDnsHealthCallbackStub()
-{
-    memberFuncMap_[static_cast<uint32_t>(NetDnsHealthInterfaceCode::ON_DNS_HEALTH_REPORT)] =
-        &NetDnsHealthCallbackStub::CmdDnsHealthReport;
+NetDnsHealthCallbackStub::NetDnsHealthCallbackStub() {
+  memberFuncMap_[static_cast<uint32_t>(
+      NetDnsHealthInterfaceCode::ON_DNS_HEALTH_REPORT)] =
+      &NetDnsHealthCallbackStub::CmdDnsHealthReport;
 }
 
-int32_t NetDnsHealthCallbackStub::OnRemoteRequest(
-    uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
-{
-    NETNATIVE_LOGI("Stub call start, code:[%{public}d]", code);
-    std::u16string myDescripter = NetDnsHealthCallbackStub::GetDescriptor();
-    std::u16string remoteDescripter = data.ReadInterfaceToken();
-    if (myDescripter != remoteDescripter) {
-        NETNATIVE_LOGE("Descriptor checked failed");
-        return ERR_FLATTEN_OBJECT;
-    }
+int32_t NetDnsHealthCallbackStub::OnRemoteRequest(uint32_t code,
+                                                  MessageParcel &data,
+                                                  MessageParcel &reply,
+                                                  MessageOption &option) {
+  NETNATIVE_LOGI("Stub call start, code:[%{public}d]", code);
+  std::u16string myDescripter = NetDnsHealthCallbackStub::GetDescriptor();
+  std::u16string remoteDescripter = data.ReadInterfaceToken();
+  if (myDescripter != remoteDescripter) {
+    NETNATIVE_LOGE("Descriptor checked failed");
+    return ERR_FLATTEN_OBJECT;
+  }
 
-    auto itFunc = memberFuncMap_.find(code);
-    if (itFunc != memberFuncMap_.end()) {
-        auto requestFunc = itFunc->second;
-        if (requestFunc != nullptr) {
-            return (this->*requestFunc)(data, reply);
-        }
+  auto itFunc = memberFuncMap_.find(code);
+  if (itFunc != memberFuncMap_.end()) {
+    auto requestFunc = itFunc->second;
+    if (requestFunc != nullptr) {
+      return (this->*requestFunc)(data, reply);
     }
+  }
 
-    NETNATIVE_LOGI("Stub default case, need check");
-    return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
+  NETNATIVE_LOGI("Stub default case, need check");
+  return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
-int32_t NetDnsHealthCallbackStub::CmdDnsHealthReport(MessageParcel &data, MessageParcel &reply)
-{
-    NetDnsHealthReport dnsHealthReport;
-    if (!NetDnsHealthReport::Unmarshalling(data, dnsHealthReport)) {
-        return NetManagerStandard::NETMANAGER_ERR_READ_DATA_FAIL;
-    }
+int32_t NetDnsHealthCallbackStub::CmdDnsHealthReport(MessageParcel &data,
+                                                     MessageParcel &reply) {
+  NetDnsHealthReport dnsHealthReport;
+  if (!NetDnsHealthReport::Unmarshalling(data, dnsHealthReport)) {
+    return NetManagerStandard::NETMANAGER_ERR_READ_DATA_FAIL;
+  }
 
-    int32_t result = OnDnsHealthReport(dnsHealthReport);
-    if (!reply.WriteInt32(result)) {
-        NETNATIVE_LOGE("Write parcel failed");
-        return result;
-    }
+  int32_t result = OnDnsHealthReport(dnsHealthReport);
+  if (!reply.WriteInt32(result)) {
+    NETNATIVE_LOGE("Write parcel failed");
+    return result;
+  }
 
-    return ERR_NONE;
+  return ERR_NONE;
 }
 
-int32_t NetDnsHealthCallbackStub::OnDnsHealthReport(const NetDnsHealthReport &dnsHealthReport)
-{
-    return 0;
+int32_t NetDnsHealthCallbackStub::OnDnsHealthReport(
+    const NetDnsHealthReport &dnsHealthReport) {
+  return 0;
 }
 } // namespace NetsysNative
 } // namespace OHOS

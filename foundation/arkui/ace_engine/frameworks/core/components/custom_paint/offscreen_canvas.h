@@ -16,263 +16,212 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_CUSTOM_PAINT_OFFSCREEN_CANVAS_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_CUSTOM_PAINT_OFFSCREEN_CANVAS_H
 
-#include <stack>
+#include "base/geometry/rect.h"
 #include "base/log/log.h"
 #include "base/memory/ace_type.h"
-#include "base/geometry/rect.h"
 #include "core/components/common/properties/paint_state.h"
+#include <stack>
 
 namespace OHOS::Ace {
 class OffscreenCanvas : public virtual AceType {
-    DECLARE_ACE_TYPE(OffscreenCanvas, AceType);
+  DECLARE_ACE_TYPE(OffscreenCanvas, AceType);
 
 public:
-    int32_t GetWidth()
-    {
-        return width_;
-    }
-    int32_t GetHeight()
-    {
-        return height_;
-    }
-    // priority set
-    void SetFillColor(const Color& color)
-    {
-        fillState_.SetColor(color);
-        fillState_.SetTextColor(color);
-    }
+  int32_t GetWidth() { return width_; }
+  int32_t GetHeight() { return height_; }
+  // priority set
+  void SetFillColor(const Color &color) {
+    fillState_.SetColor(color);
+    fillState_.SetTextColor(color);
+  }
 
-    void SetStrokeColor(const Color& color)
-    {
-        strokeState_.SetColor(color);
-    }
+  void SetStrokeColor(const Color &color) { strokeState_.SetColor(color); }
 
-    void SetFillGradient(const Gradient& gradient)
-    {
-        fillState_.SetGradient(gradient);
-    }
+  void SetFillGradient(const Gradient &gradient) {
+    fillState_.SetGradient(gradient);
+  }
 
-    void SetStrokeGradient(const Gradient& gradient)
-    {
-        strokeState_.SetGradient(gradient);
-    }
+  void SetStrokeGradient(const Gradient &gradient) {
+    strokeState_.SetGradient(gradient);
+  }
 
-    void SetFillPattern(const Pattern& pattern)
-    {
-        fillState_.SetPattern(pattern);
-    }
+  void SetFillPattern(const Pattern &pattern) {
+    fillState_.SetPattern(pattern);
+  }
 
-    void SetStrokePattern(const Pattern& pattern)
-    {
-        strokeState_.SetPattern(pattern);
-    }
+  void SetStrokePattern(const Pattern &pattern) {
+    strokeState_.SetPattern(pattern);
+  }
 
-    void SetShadowBlur(double blur)
-    {
-        shadow_.SetBlurRadius(blur);
-    }
+  void SetShadowBlur(double blur) { shadow_.SetBlurRadius(blur); }
 
-    void SetShadowOffsetX(double x)
-    {
-        shadow_.SetOffsetX(x);
-    }
+  void SetShadowOffsetX(double x) { shadow_.SetOffsetX(x); }
 
-    void SetShadowOffsetY(double y)
-    {
-        shadow_.SetOffsetY(y);
-    }
+  void SetShadowOffsetY(double y) { shadow_.SetOffsetY(y); }
 
-    void SetSmoothingEnabled(bool enabled)
-    {
-        smoothingEnabled_ = enabled;
-    }
+  void SetSmoothingEnabled(bool enabled) { smoothingEnabled_ = enabled; }
 
-    void SetSmoothingQuality(const std::string& quality)
-    {
-        smoothingQuality_ = quality;
-    }
+  void SetSmoothingQuality(const std::string &quality) {
+    smoothingQuality_ = quality;
+  }
 
-    void SetFilterParam(const std::string& quality)
-    {
-        filterParam_ = quality;
-    }
+  void SetFilterParam(const std::string &quality) { filterParam_ = quality; }
 
-    void SetShadowColor(const Color& color)
-    {
-        shadow_.SetColor(color);
-    }
+  void SetShadowColor(const Color &color) { shadow_.SetColor(color); }
 
-    void SetAlpha(double alpha)
-    {
-        globalState_.SetAlpha(alpha);
-    }
+  void SetAlpha(double alpha) { globalState_.SetAlpha(alpha); }
 
-    void SetCompositeType(CompositeOperation operation)
-    {
-        globalState_.SetType(operation);
-    }
+  void SetCompositeType(CompositeOperation operation) {
+    globalState_.SetType(operation);
+  }
 
-    void SetLineDashOffset(double offset)
-    {
-        strokeState_.SetLineDashOffset(offset);
-    }
+  void SetLineDashOffset(double offset) {
+    strokeState_.SetLineDashOffset(offset);
+  }
 
-    void SetLineDash(const std::vector<double>& segments)
-    {
-        strokeState_.SetLineDash(segments);
-    }
+  void SetLineDash(const std::vector<double> &segments) {
+    strokeState_.SetLineDash(segments);
+  }
 
-    LineDashParam GetLineDash() const
-    {
-        return strokeState_.GetLineDash();
-    }
+  LineDashParam GetLineDash() const { return strokeState_.GetLineDash(); }
 
-    void SetTextAlign(TextAlign align)
-    {
-        fillState_.SetTextAlign(align);
-        strokeState_.SetTextAlign(align);
-    }
+  void SetTextAlign(TextAlign align) {
+    fillState_.SetTextAlign(align);
+    strokeState_.SetTextAlign(align);
+  }
 
-    void SetTextBaseline(TextBaseline baseline)
-    {
-        fillState_.SetTextBaseline(baseline);
-        strokeState_.SetTextBaseline(baseline);
-    }
+  void SetTextBaseline(TextBaseline baseline) {
+    fillState_.SetTextBaseline(baseline);
+    strokeState_.SetTextBaseline(baseline);
+  }
 
-    void SetFontWeight(FontWeight weight)
-    {
-        fillState_.SetFontWeight(weight);
-        strokeState_.SetFontWeight(weight);
-    }
+  void SetFontWeight(FontWeight weight) {
+    fillState_.SetFontWeight(weight);
+    strokeState_.SetFontWeight(weight);
+  }
 
-    void SetFontFamilies(const std::vector<std::string>& fontFamilies)
-    {
-        fillState_.SetFontFamilies(fontFamilies);
-        strokeState_.SetFontFamilies(fontFamilies);
-    }
+  void SetFontFamilies(const std::vector<std::string> &fontFamilies) {
+    fillState_.SetFontFamilies(fontFamilies);
+    strokeState_.SetFontFamilies(fontFamilies);
+  }
 
-    void SetFontStyle(FontStyle style)
-    {
-        fillState_.SetFontStyle(style);
-        strokeState_.SetFontStyle(style);
-    }
+  void SetFontStyle(FontStyle style) {
+    fillState_.SetFontStyle(style);
+    strokeState_.SetFontStyle(style);
+  }
 
-    void SetFontSize(const Dimension& size)
-    {
-        fillState_.SetFontSize(size);
-        strokeState_.SetFontSize(size);
-    }
+  void SetFontSize(const Dimension &size) {
+    fillState_.SetFontSize(size);
+    strokeState_.SetFontSize(size);
+  }
 
-    void SetTextStyle(const TextStyle& style)
-    {
-        fillState_.SetTextStyle(style);
-        strokeState_.SetTextStyle(style);
-    }
+  void SetTextStyle(const TextStyle &style) {
+    fillState_.SetTextStyle(style);
+    strokeState_.SetTextStyle(style);
+  }
 
-    void SetLineWidth(double width)
-    {
-        strokeState_.SetLineWidth(width);
-    }
+  void SetLineWidth(double width) { strokeState_.SetLineWidth(width); }
 
-    void SetLineCap(LineCapStyle style)
-    {
-        strokeState_.SetLineCap(style);
-    }
+  void SetLineCap(LineCapStyle style) { strokeState_.SetLineCap(style); }
 
-    void SetLineJoin(LineJoinStyle style)
-    {
-        strokeState_.SetLineJoin(style);
-    }
+  void SetLineJoin(LineJoinStyle style) { strokeState_.SetLineJoin(style); }
 
-    void SetMiterLimit(double limit)
-    {
-        strokeState_.SetMiterLimit(limit);
-    }
+  void SetMiterLimit(double limit) { strokeState_.SetMiterLimit(limit); }
 
-    void SaveStates()
-    {
-        PaintHolder holder;
-        holder.shadow = shadow_;
-        holder.fillState = fillState_;
-        holder.globalState = globalState_;
-        holder.strokeState = strokeState_;
-        saveStates_.push(holder);
-    }
+  void SaveStates() {
+    PaintHolder holder;
+    holder.shadow = shadow_;
+    holder.fillState = fillState_;
+    holder.globalState = globalState_;
+    holder.strokeState = strokeState_;
+    saveStates_.push(holder);
+  }
 
-    void RestoreStates()
-    {
-        if (saveStates_.empty()) {
-            return;
-        }
-        auto saveState = saveStates_.top();
-        shadow_ = saveState.shadow;
-        fillState_ = saveState.fillState;
-        strokeState_ = saveState.strokeState;
-        globalState_ = saveState.globalState;
-        saveStates_.pop();
+  void RestoreStates() {
+    if (saveStates_.empty()) {
+      return;
     }
+    auto saveState = saveStates_.top();
+    shadow_ = saveState.shadow;
+    fillState_ = saveState.fillState;
+    strokeState_ = saveState.strokeState;
+    globalState_ = saveState.globalState;
+    saveStates_.pop();
+  }
 
-    // method
-    virtual std::unique_ptr<ImageData> GetImageData(double left, double top, double width, double height) = 0;
-    virtual std::string ToDataURL(const std::string& type, const double quality) = 0;
-    virtual void SetAntiAlias(bool isEnabled) = 0;
-    virtual void FillRect(Rect rect) = 0;
-    virtual void ClearRect(Rect rect) = 0;
-    virtual void StrokeRect(Rect rect) = 0;
-    virtual void BeginPath() = 0;
-    virtual void Arc(const ArcParam& param) = 0;
-    virtual void Stroke() = 0;
-    virtual void Stroke(const RefPtr<CanvasPath2D>& path) = 0;
-    virtual void ArcTo(const ArcToParam& param) = 0;
-    virtual void MoveTo(double x, double y) = 0;
-    virtual void ClosePath() = 0;
-    virtual void Rotate(double angle) = 0;
-    virtual void Scale(double x, double y) = 0;
-    virtual void FillText(const std::string& text, double x, double y, const PaintState& state) = 0;
-    virtual void StrokeText(const std::string& text, double x, double y, const PaintState& state) = 0;
-    virtual double MeasureText(const std::string& text, const PaintState& state) = 0;
-    virtual double MeasureTextHeight(const std::string& text, const PaintState& state) = 0;
-    virtual TextMetrics MeasureTextMetrics(const std::string& text, const PaintState& state) = 0;
-    virtual void AddRect(const Rect& rect) = 0;
-    virtual void Fill() = 0;
-    virtual void Fill(const RefPtr<CanvasPath2D>& path) = 0;
-    virtual void Clip() = 0;
-    virtual void Clip(const RefPtr<CanvasPath2D>& path) = 0;
-    virtual void PutImageData(const ImageData& imageData) = 0;
-    virtual void DrawImage(const CanvasImage& image, double width, double height) = 0;
-    virtual void DrawPixelMap(RefPtr<PixelMap> pixelMap, const CanvasImage& image) = 0;
-    virtual void LineTo(double x, double y) = 0;
-    virtual void BezierCurveTo(const BezierCurveParam& param) = 0;
-    virtual void QuadraticCurveTo(const QuadraticCurveParam& param) = 0;
-    virtual void Ellipse(const EllipseParam& param) = 0;
-    virtual void SetTransform(const TransformParam& param) = 0;
-    virtual void Transform(const TransformParam& param) = 0;
-    virtual void Translate(double x, double y) = 0;
-    virtual void Restore() = 0;
-    virtual void Save() = 0;
-    virtual bool IsPointInStroke(double x, double y) = 0;
-    virtual bool IsPointInStroke(const RefPtr<CanvasPath2D>& path, double x, double y) = 0;
-    virtual bool IsPointInPath(double x, double y) = 0;
-    virtual bool IsPointInPath(const RefPtr<CanvasPath2D>& path, double x, double y) = 0;
-    virtual void ResetTransform() = 0;
-    virtual void SetFillRuleForPath(const CanvasFillRule& rule) = 0;
-    virtual void SetFillRuleForPath2D(const CanvasFillRule& rule) = 0;
+  // method
+  virtual std::unique_ptr<ImageData>
+  GetImageData(double left, double top, double width, double height) = 0;
+  virtual std::string ToDataURL(const std::string &type,
+                                const double quality) = 0;
+  virtual void SetAntiAlias(bool isEnabled) = 0;
+  virtual void FillRect(Rect rect) = 0;
+  virtual void ClearRect(Rect rect) = 0;
+  virtual void StrokeRect(Rect rect) = 0;
+  virtual void BeginPath() = 0;
+  virtual void Arc(const ArcParam &param) = 0;
+  virtual void Stroke() = 0;
+  virtual void Stroke(const RefPtr<CanvasPath2D> &path) = 0;
+  virtual void ArcTo(const ArcToParam &param) = 0;
+  virtual void MoveTo(double x, double y) = 0;
+  virtual void ClosePath() = 0;
+  virtual void Rotate(double angle) = 0;
+  virtual void Scale(double x, double y) = 0;
+  virtual void FillText(const std::string &text, double x, double y,
+                        const PaintState &state) = 0;
+  virtual void StrokeText(const std::string &text, double x, double y,
+                          const PaintState &state) = 0;
+  virtual double MeasureText(const std::string &text,
+                             const PaintState &state) = 0;
+  virtual double MeasureTextHeight(const std::string &text,
+                                   const PaintState &state) = 0;
+  virtual TextMetrics MeasureTextMetrics(const std::string &text,
+                                         const PaintState &state) = 0;
+  virtual void AddRect(const Rect &rect) = 0;
+  virtual void Fill() = 0;
+  virtual void Fill(const RefPtr<CanvasPath2D> &path) = 0;
+  virtual void Clip() = 0;
+  virtual void Clip(const RefPtr<CanvasPath2D> &path) = 0;
+  virtual void PutImageData(const ImageData &imageData) = 0;
+  virtual void DrawImage(const CanvasImage &image, double width,
+                         double height) = 0;
+  virtual void DrawPixelMap(RefPtr<PixelMap> pixelMap,
+                            const CanvasImage &image) = 0;
+  virtual void LineTo(double x, double y) = 0;
+  virtual void BezierCurveTo(const BezierCurveParam &param) = 0;
+  virtual void QuadraticCurveTo(const QuadraticCurveParam &param) = 0;
+  virtual void Ellipse(const EllipseParam &param) = 0;
+  virtual void SetTransform(const TransformParam &param) = 0;
+  virtual void Transform(const TransformParam &param) = 0;
+  virtual void Translate(double x, double y) = 0;
+  virtual void Restore() = 0;
+  virtual void Save() = 0;
+  virtual bool IsPointInStroke(double x, double y) = 0;
+  virtual bool IsPointInStroke(const RefPtr<CanvasPath2D> &path, double x,
+                               double y) = 0;
+  virtual bool IsPointInPath(double x, double y) = 0;
+  virtual bool IsPointInPath(const RefPtr<CanvasPath2D> &path, double x,
+                             double y) = 0;
+  virtual void ResetTransform() = 0;
+  virtual void SetFillRuleForPath(const CanvasFillRule &rule) = 0;
+  virtual void SetFillRuleForPath2D(const CanvasFillRule &rule) = 0;
+
 protected:
-    int32_t width_;
-    int32_t height_;
-    PaintState fillState_;
-    StrokePaintState strokeState_;
-    GlobalPaintState globalState_;
-    Shadow shadow_;
-    Shadow imageShadow_;
-    bool smoothingEnabled_ = true;
-    std::string smoothingQuality_ = "low";
-    std::string filterParam_ = "";
+  int32_t width_;
+  int32_t height_;
+  PaintState fillState_;
+  StrokePaintState strokeState_;
+  GlobalPaintState globalState_;
+  Shadow shadow_;
+  Shadow imageShadow_;
+  bool smoothingEnabled_ = true;
+  std::string smoothingQuality_ = "low";
+  std::string filterParam_ = "";
 
-    // PaintHolder includes fillState, strokeState, globalState and shadow for save
-    std::stack<PaintHolder> saveStates_;
+  // PaintHolder includes fillState, strokeState, globalState and shadow for
+  // save
+  std::stack<PaintHolder> saveStates_;
 };
 } // namespace OHOS::Ace
 
-#endif  // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_CUSTOM_PAINT_OFFSCREEN_CANVAS_H
-
+#endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_CUSTOM_PAINT_OFFSCREEN_CANVAS_H

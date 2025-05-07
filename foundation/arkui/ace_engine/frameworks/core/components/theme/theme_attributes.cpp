@@ -78,7 +78,8 @@ const char THEME_PATTERN_SIDE_BAR[] = "side_bar_pattern";
 const char THEME_PATTERN_PATTERN_LOCK[] = "pattern_lock_pattern";
 const char THEME_PATTERN_GAUGE[] = "gauge_pattern";
 const char THEME_PATTERN_SHEET[] = "sheet_pattern";
-const char THEME_PATTERN_AGING_ADAPATION_DIALOG[] = "aging_adapation_dialog_pattern";
+const char THEME_PATTERN_AGING_ADAPATION_DIALOG[] =
+    "aging_adapation_dialog_pattern";
 
 const char THEME_BLUR_STYLE_COMMON[] = "blur_style_common";
 const char THEME_PATTERN_SHADOW[] = "shadow_pattern";
@@ -128,11 +129,16 @@ const char CALENDAR_TODAY_DAY_UNFOCUS_COLOR[] = "today_day_unfocus_color";
 const char CALENDAR_TODAY_LUNAR_UNFOCUS_COLOR[] = "today_lunar_unfocus_color";
 const char CALENDAR_WORK_MARK_COLOR[] = "work_mark_color";
 const char CALENDAR_OFF_MARK_COLOR[] = "off_mark_color";
-const char CALENDAR_NONCURRENT_MONTH_WORK_MARK_COLOR[] = "non_current_month_work_mark_color";
-const char CALENDAR_NONCURRENT_MONTH_OFF_MARK_COLOR[] = "non_current_month_off_mark_color";
-const char CALENDAR_NONCURRENT_MONTH_DAY_COLOR[] = "non_current_month_day_color";
-const char CALENDAR_NONCURRENT_MONTH_LUNAR_COLOR[] = "non_current_month_lunar_color";
-const char CALENDAR_FOCUS_AREA_BACKGROUND_COLOR[] = "focus_area_background_color";
+const char CALENDAR_NONCURRENT_MONTH_WORK_MARK_COLOR[] =
+    "non_current_month_work_mark_color";
+const char CALENDAR_NONCURRENT_MONTH_OFF_MARK_COLOR[] =
+    "non_current_month_off_mark_color";
+const char CALENDAR_NONCURRENT_MONTH_DAY_COLOR[] =
+    "non_current_month_day_color";
+const char CALENDAR_NONCURRENT_MONTH_LUNAR_COLOR[] =
+    "non_current_month_lunar_color";
+const char CALENDAR_FOCUS_AREA_BACKGROUND_COLOR[] =
+    "focus_area_background_color";
 const char CALENDAR_BLUR_AREA_BACKGROUND_COLOR[] = "blur_area_background_color";
 
 // data panel attributes
@@ -165,14 +171,16 @@ const char DIALOG_CONTENT_TOP_PADDING[] = "dialog_content_top_padding";
 const char DIALOG_TITLE_TOP_PADDING[] = "dialog_title_top_padding";
 const char DIALOG_BUTTON_HEIGHT[] = "dialog_button_height";
 const char DIALOG_TITLE_MAX_LINES[] = "dialog_title_max_lines";
-const char DIALOG_COMMON_BUTTON_TEXT_COLOR[] = "dialog_common_button_text_color";
+const char DIALOG_COMMON_BUTTON_TEXT_COLOR[] =
+    "dialog_common_button_text_color";
 const char DIALOG_MIN_BUTTON_TEXT_SIZE[] = "dialog_min_button_text_size";
 const char DIALOG_MAX_BUTTON_WIDTH[] = "dialog_max_button_width";
 const char DIALOG_MIN_BUTTON_WIDTH[] = "dialog_min_button_width";
 const char DIALOG_ACTIONS_TOP_PADDING[] = "dialog_actions_top_padding";
 const char DIALOG_MASK_COLOR_END[] = "dialog_mask_color_end";
 const char DIALOG_DIVIDER_LENGTH[] = "dialog_divider_length";
-const char DIALOG_DIVIDER_BETWEEN_BUTTON_WIDTH[] = "dialog_divider_between_button_width";
+const char DIALOG_DIVIDER_BETWEEN_BUTTON_WIDTH[] =
+    "dialog_divider_between_button_width";
 
 // pattern attributes for drag bar
 const char DRAG_BAR_COLOR[] = "drag_bar_color";

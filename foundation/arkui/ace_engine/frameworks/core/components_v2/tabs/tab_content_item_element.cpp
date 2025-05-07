@@ -21,39 +21,37 @@
 
 namespace OHOS::Ace::V2 {
 
-void TabContentItemElement::Update()
-{
-    auto component = AceType::DynamicCast<TabContentItemComponent>(component_);
-    if (!component) {
-        LOGE("TabContentItemComponent is null");
-        return;
-    }
-    barIcon_ = component->GetBarIcon();
-    barText_ = component->GetBarText();
-    if (component->GetBarElementId() != ElementRegister::UndefinedElementId) {
-        tabBarItemElementId_ = component->GetBarElementId();
-    }
+void TabContentItemElement::Update() {
+  auto component = AceType::DynamicCast<TabContentItemComponent>(component_);
+  if (!component) {
+    LOGE("TabContentItemComponent is null");
+    return;
+  }
+  barIcon_ = component->GetBarIcon();
+  barText_ = component->GetBarText();
+  if (component->GetBarElementId() != ElementRegister::UndefinedElementId) {
+    tabBarItemElementId_ = component->GetBarElementId();
+  }
 
-    FlexElement::Update();
+  FlexElement::Update();
 }
 
-void TabContentItemElement::PerformBuild()
-{
-    auto component = AceType::DynamicCast<TabContentItemComponent>(component_);
-    if (!component) {
-        LOGE("TabContentItemComponent is null");
-        return;
-    }
+void TabContentItemElement::PerformBuild() {
+  auto component = AceType::DynamicCast<TabContentItemComponent>(component_);
+  if (!component) {
+    LOGE("TabContentItemComponent is null");
+    return;
+  }
 
-    if (!component->HasBuilder()) {
-        // No builder function, continue with old code path
-        ColumnElement::PerformBuild();
-        return;
-    }
+  if (!component->HasBuilder()) {
+    // No builder function, continue with old code path
+    ColumnElement::PerformBuild();
+    return;
+  }
 
-    // In new code path we try to execute tab's builder function here
-    auto newComponets = component->ExecuteBuilder();
-    UpdateChild(GetFirstChild(), newComponets);
+  // In new code path we try to execute tab's builder function here
+  auto newComponets = component->ExecuteBuilder();
+  UpdateChild(GetFirstChild(), newComponets);
 }
 
-} // namespace OHOS::Ace::v2
+} // namespace OHOS::Ace::V2

@@ -13,12 +13,11 @@
  * limitations under the License.
  */
 
-
 #include "rs_frame_report_ext.h"
-#include <dlfcn.h>
 #include <cstdio>
-#include <unistd.h>
+#include <dlfcn.h>
 #include <hilog/log.h>
+#include <unistd.h>
 
 namespace OHOS {
 namespace Rosen {
@@ -30,126 +29,133 @@ const std::string FRAME_AWARE_SO_PATH = "libframe_ui_intf.z.so";
 #define LOG_DOMAIN 0xD001706
 #undef LOG_TAG
 #define LOG_TAG "RsFrameReportExt"
-}
-RsFrameReportExt& RsFrameReportExt::GetInstance()
-{
-    static RsFrameReportExt instance;
-    return instance;
+} // namespace
+RsFrameReportExt &RsFrameReportExt::GetInstance() {
+  static RsFrameReportExt instance;
+  return instance;
 }
 
-RsFrameReportExt::RsFrameReportExt()
-{
-    Init();
-}
+RsFrameReportExt::RsFrameReportExt() { Init(); }
 
 RsFrameReportExt::~RsFrameReportExt() {}
 
-void RsFrameReportExt::Init()
-{
-    int ret = LoadLibrary();
-    if (!ret) {
-        HILOG_ERROR(LOG_CORE, "RsFrameReportExt:[Init] dlopen libframe_ui_intf.so failed!");
-        return;
-    }
-    HILOG_INFO(LOG_CORE, "RsFrameReportExt:[Init] dlopen libframe_ui_intf.so success!");
-    initFunc_ = reinterpret_cast<InitFunc>(LoadSymbol("Init"));
-    if (initFunc_ != nullptr) {
-        initFunc_();
-    }
+void RsFrameReportExt::Init() {
+  int ret = LoadLibrary();
+  if (!ret) {
+    HILOG_ERROR(LOG_CORE,
+                "RsFrameReportExt:[Init] dlopen libframe_ui_intf.so failed!");
+    return;
+  }
+  HILOG_INFO(LOG_CORE,
+             "RsFrameReportExt:[Init] dlopen libframe_ui_intf.so success!");
+  initFunc_ = reinterpret_cast<InitFunc>(LoadSymbol("Init"));
+  if (initFunc_ != nullptr) {
+    initFunc_();
+  }
 }
 
-bool RsFrameReportExt::LoadLibrary()
-{
-    if (!frameSchedSoLoaded_) {
-        frameSchedHandle_ = dlopen(FRAME_AWARE_SO_PATH.c_str(), RTLD_LAZY);
-        if (frameSchedHandle_ == nullptr) {
-            HILOG_ERROR(LOG_CORE, "RsFrameReportExt:[LoadLibrary]dlopen libframe_ui_intf.so failed!"
-                " error = %{public}s", dlerror());
-            return false;
-        }
-        frameSchedSoLoaded_ = true;
+bool RsFrameReportExt::LoadLibrary() {
+  if (!frameSchedSoLoaded_) {
+    frameSchedHandle_ = dlopen(FRAME_AWARE_SO_PATH.c_str(), RTLD_LAZY);
+    if (frameSchedHandle_ == nullptr) {
+      HILOG_ERROR(
+          LOG_CORE,
+          "RsFrameReportExt:[LoadLibrary]dlopen libframe_ui_intf.so failed!"
+          " error = %{public}s",
+          dlerror());
+      return false;
     }
-    HILOG_INFO(LOG_CORE, "RsFrameReportExt:[LoadLibrary] load library success!");
-    return true;
+    frameSchedSoLoaded_ = true;
+  }
+  HILOG_INFO(LOG_CORE, "RsFrameReportExt:[LoadLibrary] load library success!");
+  return true;
 }
 
-void RsFrameReportExt::CloseLibrary()
-{
-    if (dlclose(frameSchedHandle_) != 0) {
-        HILOG_ERROR(LOG_CORE, "RsFrameReportExt:[CloseLibrary]libframe_ui_intf.so failed!");
-        return;
-    }
-    frameSchedHandle_ = nullptr;
-    frameSchedSoLoaded_ = false;
-    HILOG_INFO(LOG_CORE, "RsFrameReportExt:[CloseLibrary]libframe_ui_intf.so close success!");
+void RsFrameReportExt::CloseLibrary() {
+  if (dlclose(frameSchedHandle_) != 0) {
+    HILOG_ERROR(LOG_CORE,
+                "RsFrameReportExt:[CloseLibrary]libframe_ui_intf.so failed!");
+    return;
+  }
+  frameSchedHandle_ = nullptr;
+  frameSchedSoLoaded_ = false;
+  HILOG_INFO(
+      LOG_CORE,
+      "RsFrameReportExt:[CloseLibrary]libframe_ui_intf.so close success!");
 }
 
-void *RsFrameReportExt::LoadSymbol(const char *symName)
-{
-    if (!frameSchedSoLoaded_) {
-        HILOG_ERROR(LOG_CORE, "RsFrameReportExt:[loadSymbol]libframe_ui_intf.so not loaded.");
-        return nullptr;
-    }
+void *RsFrameReportExt::LoadSymbol(const char *symName) {
+  if (!frameSchedSoLoaded_) {
+    HILOG_ERROR(LOG_CORE,
+                "RsFrameReportExt:[loadSymbol]libframe_ui_intf.so not loaded.");
+    return nullptr;
+  }
 
-    void *funcSym = dlsym(frameSchedHandle_, symName);
-    if (funcSym == nullptr) {
-        HILOG_ERROR(LOG_CORE, "RsFrameReportExt:[loadSymbol]Get %{public}s symbol failed: %{public}s",
-            symName, dlerror());
-        return nullptr;
-    }
-    return funcSym;
+  void *funcSym = dlsym(frameSchedHandle_, symName);
+  if (funcSym == nullptr) {
+    HILOG_ERROR(
+        LOG_CORE,
+        "RsFrameReportExt:[loadSymbol]Get %{public}s symbol failed: %{public}s",
+        symName, dlerror());
+    return nullptr;
+  }
+  return funcSym;
 }
 
-int RsFrameReportExt::GetEnable()
-{
-    if (!frameSchedSoLoaded_) {
-        return 0;
-    }
-    if (frameGetEnableFunc_ == nullptr) {
-        frameGetEnableFunc_ = reinterpret_cast<FrameGetEnableFunc>(LoadSymbol("GetSenseSchedEnable"));
-    }
-    if (frameGetEnableFunc_ != nullptr) {
-        return frameGetEnableFunc_();
-    } else {
-        HILOG_ERROR(LOG_CORE, "RsFrameReportExt:[GetEnable]load GetSenseSchedEnable function failed!");
-        return 0;
-    }
+int RsFrameReportExt::GetEnable() {
+  if (!frameSchedSoLoaded_) {
+    return 0;
+  }
+  if (frameGetEnableFunc_ == nullptr) {
+    frameGetEnableFunc_ =
+        reinterpret_cast<FrameGetEnableFunc>(LoadSymbol("GetSenseSchedEnable"));
+  }
+  if (frameGetEnableFunc_ != nullptr) {
+    return frameGetEnableFunc_();
+  } else {
+    HILOG_ERROR(LOG_CORE, "RsFrameReportExt:[GetEnable]load "
+                          "GetSenseSchedEnable function failed!");
+    return 0;
+  }
 }
 
-void RsFrameReportExt::HandleSwapBuffer()
-{
-    if (handleSwapBufferFunc_ == nullptr) {
-        handleSwapBufferFunc_ = reinterpret_cast<HandleSwapBufferFunc>(LoadSymbol("HandleSwapBuffer"));
-    }
-    if (handleSwapBufferFunc_ != nullptr) {
-        handleSwapBufferFunc_();
-    } else {
-        HILOG_ERROR(LOG_CORE, "RsFrameReportExt:[]load HandleSwapBuffer function failed!");
-    }
+void RsFrameReportExt::HandleSwapBuffer() {
+  if (handleSwapBufferFunc_ == nullptr) {
+    handleSwapBufferFunc_ =
+        reinterpret_cast<HandleSwapBufferFunc>(LoadSymbol("HandleSwapBuffer"));
+  }
+  if (handleSwapBufferFunc_ != nullptr) {
+    handleSwapBufferFunc_();
+  } else {
+    HILOG_ERROR(LOG_CORE,
+                "RsFrameReportExt:[]load HandleSwapBuffer function failed!");
+  }
 }
 
-void RsFrameReportExt::RequestNextVSync()
-{
-    if (requestNextVSyncFunc_ == nullptr) {
-        requestNextVSyncFunc_ = reinterpret_cast<RequestNextVSyncFunc>(LoadSymbol("RequestNextVSync"));
-    }
-    if (requestNextVSyncFunc_ != nullptr) {
-        requestNextVSyncFunc_();
-    } else {
-        HILOG_ERROR(LOG_CORE, "RsFrameReportExt:[]load RequestNextVSync function failed!");
-    }
+void RsFrameReportExt::RequestNextVSync() {
+  if (requestNextVSyncFunc_ == nullptr) {
+    requestNextVSyncFunc_ =
+        reinterpret_cast<RequestNextVSyncFunc>(LoadSymbol("RequestNextVSync"));
+  }
+  if (requestNextVSyncFunc_ != nullptr) {
+    requestNextVSyncFunc_();
+  } else {
+    HILOG_ERROR(LOG_CORE,
+                "RsFrameReportExt:[]load RequestNextVSync function failed!");
+  }
 }
 
-void RsFrameReportExt::ReceiveVSync()
-{
-    if (receiveVSyncFunc_ == nullptr) {
-        receiveVSyncFunc_ = reinterpret_cast<ReceiveVSyncFunc>(LoadSymbol("ReceiveVSync"));
-    }
-    if (receiveVSyncFunc_ != nullptr) {
-        receiveVSyncFunc_();
-    } else {
-        HILOG_ERROR(LOG_CORE, "RsFrameReportExt:[]load ReceiveVSync function failed!");
-    }
+void RsFrameReportExt::ReceiveVSync() {
+  if (receiveVSyncFunc_ == nullptr) {
+    receiveVSyncFunc_ =
+        reinterpret_cast<ReceiveVSyncFunc>(LoadSymbol("ReceiveVSync"));
+  }
+  if (receiveVSyncFunc_ != nullptr) {
+    receiveVSyncFunc_();
+  } else {
+    HILOG_ERROR(LOG_CORE,
+                "RsFrameReportExt:[]load ReceiveVSync function failed!");
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

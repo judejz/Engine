@@ -25,143 +25,150 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT TitleBarLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(TitleBarLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(TitleBarLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    TitleBarLayoutAlgorithm() = default;
-    ~TitleBarLayoutAlgorithm() override = default;
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  TitleBarLayoutAlgorithm() = default;
+  ~TitleBarLayoutAlgorithm() override = default;
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    float GetInitialTitleOffsetY() const
-    {
-        return initialTitleOffsetY_;
-    }
+  float GetInitialTitleOffsetY() const { return initialTitleOffsetY_; }
 
-    void SetInitialTitleOffsetY(float initialTitleOffsetY)
-    {
-        initialTitleOffsetY_ = initialTitleOffsetY;
-    }
+  void SetInitialTitleOffsetY(float initialTitleOffsetY) {
+    initialTitleOffsetY_ = initialTitleOffsetY;
+  }
 
-    bool IsInitialTitle() const
-    {
-        return isInitialTitle_;
-    }
+  bool IsInitialTitle() const { return isInitialTitle_; }
 
-    void MarkIsInitialTitle(bool isInitialTitle)
-    {
-        isInitialTitle_ = isInitialTitle;
-    }
+  void MarkIsInitialTitle(bool isInitialTitle) {
+    isInitialTitle_ = isInitialTitle;
+  }
 
-    float GetInitialSubtitleOffsetY() const
-    {
-        return initialSubtitleOffsetY_;
-    }
+  float GetInitialSubtitleOffsetY() const { return initialSubtitleOffsetY_; }
 
-    void SetInitialSubtitleOffsetY(float initialSubtitleOffsetY)
-    {
-        initialSubtitleOffsetY_ = initialSubtitleOffsetY;
-    }
+  void SetInitialSubtitleOffsetY(float initialSubtitleOffsetY) {
+    initialSubtitleOffsetY_ = initialSubtitleOffsetY;
+  }
 
-    bool IsInitialSubtitle() const
-    {
-        return isInitialSubtitle_;
-    }
+  bool IsInitialSubtitle() const { return isInitialSubtitle_; }
 
-    void MarkIsInitialSubtitle(bool isInitialSubtitle)
-    {
-        isInitialSubtitle_ = isInitialSubtitle;
-    }
+  void MarkIsInitialSubtitle(bool isInitialSubtitle) {
+    isInitialSubtitle_ = isInitialSubtitle;
+  }
 
-    void SetMinTitleHeight(float minTitleHeight)
-    {
-        minTitleHeight_ = minTitleHeight;
-    }
+  void SetMinTitleHeight(float minTitleHeight) {
+    minTitleHeight_ = minTitleHeight;
+  }
 
-    float GetMinTitleHeight() const
-    {
-        return minTitleHeight_;
-    }
+  float GetMinTitleHeight() const { return minTitleHeight_; }
 
 private:
-    void BackButtonLayout(LayoutWrapper* layoutWrapper);
+  void BackButtonLayout(LayoutWrapper *layoutWrapper);
 
-    void UpdateIconSize(const RefPtr<FrameNode>& backButtonNode);
+  void UpdateIconSize(const RefPtr<FrameNode> &backButtonNode);
 
-    void MeasureBackButton(LayoutWrapper* layoutWrapper, const RefPtr<TitleBarNode>& titleBarNode,
-        const RefPtr<TitleBarLayoutProperty>& titleBarLayoutProperty);
+  void MeasureBackButton(
+      LayoutWrapper *layoutWrapper, const RefPtr<TitleBarNode> &titleBarNode,
+      const RefPtr<TitleBarLayoutProperty> &titleBarLayoutProperty);
 
-    void MeasureSubtitle(LayoutWrapper* layoutWrapper, const RefPtr<TitleBarNode>& titleBarNode,
-        const RefPtr<TitleBarLayoutProperty>& titleBarLayoutProperty, const SizeF& titleBarSize, float occupiedWidth);
+  void
+  MeasureSubtitle(LayoutWrapper *layoutWrapper,
+                  const RefPtr<TitleBarNode> &titleBarNode,
+                  const RefPtr<TitleBarLayoutProperty> &titleBarLayoutProperty,
+                  const SizeF &titleBarSize, float occupiedWidth);
 
-    void MeasureTitle(LayoutWrapper* layoutWrapper, const RefPtr<TitleBarNode>& titleBarNode,
-        const RefPtr<TitleBarLayoutProperty>& titleBarLayoutProperty, const SizeF& titleBarSize, float maxWidth);
+  void
+  MeasureTitle(LayoutWrapper *layoutWrapper,
+               const RefPtr<TitleBarNode> &titleBarNode,
+               const RefPtr<TitleBarLayoutProperty> &titleBarLayoutProperty,
+               const SizeF &titleBarSize, float maxWidth);
 
-    float GetTitleWidth(const RefPtr<TitleBarNode>& titleBarNode,
-    const RefPtr<TitleBarLayoutProperty>& titleBarLayoutProperty, const SizeF& titleBarSize);
+  float
+  GetTitleWidth(const RefPtr<TitleBarNode> &titleBarNode,
+                const RefPtr<TitleBarLayoutProperty> &titleBarLayoutProperty,
+                const SizeF &titleBarSize);
 
-    float WidthAfterAvoidMenubar(const RefPtr<TitleBarNode>& titleBarNode, float width);
+  float WidthAfterAvoidMenubar(const RefPtr<TitleBarNode> &titleBarNode,
+                               float width);
 
-    void MeasureMenu(LayoutWrapper* layoutWrapper, const RefPtr<TitleBarNode>& titleBarNode,
-        const RefPtr<TitleBarLayoutProperty>& titleBarLayoutProperty);
+  void
+  MeasureMenu(LayoutWrapper *layoutWrapper,
+              const RefPtr<TitleBarNode> &titleBarNode,
+              const RefPtr<TitleBarLayoutProperty> &titleBarLayoutProperty);
 
-    void ShowBackButtonLayout(LayoutWrapper* layoutWrapper,
-        const RefPtr<TitleBarLayoutProperty>& titleBarLayoutProperty,
-        RefPtr<GeometryNode>& geometryNode, const RefPtr<LayoutWrapper>& backButtonWrapper);
+  void ShowBackButtonLayout(
+      LayoutWrapper *layoutWrapper,
+      const RefPtr<TitleBarLayoutProperty> &titleBarLayoutProperty,
+      RefPtr<GeometryNode> &geometryNode,
+      const RefPtr<LayoutWrapper> &backButtonWrapper);
 
-    void LayoutBackButton(LayoutWrapper* layoutWrapper, const RefPtr<TitleBarNode>& titleBarNode,
-        const RefPtr<TitleBarLayoutProperty>& titleBarLayoutProperty);
+  void LayoutBackButton(
+      LayoutWrapper *layoutWrapper, const RefPtr<TitleBarNode> &titleBarNode,
+      const RefPtr<TitleBarLayoutProperty> &titleBarLayoutProperty);
 
-    float GetFullModeTitleOffsetY(float titleHeight, float subtitleHeight, RefPtr<GeometryNode> titleBarGeometryNode);
+  float GetFullModeTitleOffsetY(float titleHeight, float subtitleHeight,
+                                RefPtr<GeometryNode> titleBarGeometryNode);
 
-    void LayoutTitle(LayoutWrapper* layoutWrapper, const RefPtr<TitleBarNode>& titleBarNode,
-        const RefPtr<TitleBarLayoutProperty>& titleBarLayoutProperty, float subtitleHeight);
+  void LayoutTitle(LayoutWrapper *layoutWrapper,
+                   const RefPtr<TitleBarNode> &titleBarNode,
+                   const RefPtr<TitleBarLayoutProperty> &titleBarLayoutProperty,
+                   float subtitleHeight);
 
-    void LayoutSubtitle(LayoutWrapper* layoutWrapper, const RefPtr<TitleBarNode>& titleBarNode,
-        const RefPtr<TitleBarLayoutProperty>& titleBarLayoutProperty, float titleHeight);
-    void LayoutMenu(LayoutWrapper* layoutWrapper, const RefPtr<TitleBarNode>& titleBarNode,
-        const RefPtr<TitleBarLayoutProperty>& titleBarLayoutProperty, float subtitleHeight);
-    float ChangeOffsetByDirection(LayoutWrapper* layoutWrapper,
-        const RefPtr<NG::GeometryNode>& childGeometryNode, float offsetX) const;
-    float ParseCalcDimensionToPx(const std::optional<CalcDimension>& value, const SizeF& titleBarSize);
+  void
+  LayoutSubtitle(LayoutWrapper *layoutWrapper,
+                 const RefPtr<TitleBarNode> &titleBarNode,
+                 const RefPtr<TitleBarLayoutProperty> &titleBarLayoutProperty,
+                 float titleHeight);
+  void LayoutMenu(LayoutWrapper *layoutWrapper,
+                  const RefPtr<TitleBarNode> &titleBarNode,
+                  const RefPtr<TitleBarLayoutProperty> &titleBarLayoutProperty,
+                  float subtitleHeight);
+  float
+  ChangeOffsetByDirection(LayoutWrapper *layoutWrapper,
+                          const RefPtr<NG::GeometryNode> &childGeometryNode,
+                          float offsetX) const;
+  float ParseCalcDimensionToPx(const std::optional<CalcDimension> &value,
+                               const SizeF &titleBarSize);
 
-    // set variables from theme
-    void InitializeTheme(const RefPtr<TitleBarNode>& titleBarNode, const SizeF& titleBarSize);
+  // set variables from theme
+  void InitializeTheme(const RefPtr<TitleBarNode> &titleBarNode,
+                       const SizeF &titleBarSize);
 
-    Dimension maxPaddingStart_;
-    Dimension maxPaddingEnd_;
-    Dimension defaultPaddingStart_;
-    Dimension iconSize_;
-    Dimension titleFontSize_;
-    Dimension iconBackgroundWidth_;
-    Dimension backButtonWidth_;
-    Dimension backButtonHeight_;
-    Dimension backIconWidth_;
-    Dimension backIconHeight_;
-    Dimension menuCompPadding_;
-    Dimension paddingTopTwolines_;
-    Dimension titleSpaceVertical_;
+  Dimension maxPaddingStart_;
+  Dimension maxPaddingEnd_;
+  Dimension defaultPaddingStart_;
+  Dimension iconSize_;
+  Dimension titleFontSize_;
+  Dimension iconBackgroundWidth_;
+  Dimension backButtonWidth_;
+  Dimension backButtonHeight_;
+  Dimension backIconWidth_;
+  Dimension backIconHeight_;
+  Dimension menuCompPadding_;
+  Dimension paddingTopTwolines_;
+  Dimension titleSpaceVertical_;
 
-    float menuHeight_ = 0.0f;
-    float initialTitleOffsetY_ = 0.0f;
+  float menuHeight_ = 0.0f;
+  float initialTitleOffsetY_ = 0.0f;
 
-    bool isInitialTitle_ = true;
-    float initialSubtitleOffsetY_ = 0.0f;
-    bool isInitialSubtitle_ = true;
-    float minTitleHeight_ = 0.0f;
-    float menuWidth_ = 0.0f;
-    bool showBackButton_ = false;
+  bool isInitialTitle_ = true;
+  float initialSubtitleOffsetY_ = 0.0f;
+  bool isInitialSubtitle_ = true;
+  float minTitleHeight_ = 0.0f;
+  float menuWidth_ = 0.0f;
+  bool showBackButton_ = false;
 
-    float singleLineTitleHeight_ = 0.0f;
-    float doubleLineTitleBarHeight_ = 0.0f;
-    float navTitleSpaceVertical_ = 0.0f;
-    float paddingLeft_ = 0.0f;
-    float paddingRight_ = 0.0f;
-    float navBackIconWidth_ = 0.0f;
-    float navButtonPadding_ = 0.0f;
-    float navHorizontalMargin_ = 0.0f;
+  float singleLineTitleHeight_ = 0.0f;
+  float doubleLineTitleBarHeight_ = 0.0f;
+  float navTitleSpaceVertical_ = 0.0f;
+  float paddingLeft_ = 0.0f;
+  float paddingRight_ = 0.0f;
+  float navBackIconWidth_ = 0.0f;
+  float navButtonPadding_ = 0.0f;
+  float navHorizontalMargin_ = 0.0f;
 
-    ACE_DISALLOW_COPY_AND_MOVE(TitleBarLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(TitleBarLayoutAlgorithm);
 };
 
 } // namespace OHOS::Ace::NG

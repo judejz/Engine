@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "animation/rs_animation.h"
 #include "ui/rs_node.h"
+#include "gtest/gtest.h"
 #include <unistd.h>
 #ifdef ROSEN_OHOS
 #include "base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/include/hisysevent.h"
@@ -27,10 +27,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSAnimationTimingCurveTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSAnimationTimingCurveTest::SetUpTestCase() {}
@@ -43,16 +43,15 @@ void RSAnimationTimingCurveTest::TearDown() {}
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTimingCurveTest, CreateSpringCurveTest, Level1)
-{
-    auto customCurveFunc = std::function<float(float)>();
-    RSAnimationTimingCurve rsAnimationTimingCurve(customCurveFunc);
-    float velocity = 0.0f;
-    float mass = -1.0f;
-    float stiffness = -1.0f;
-    float damping = 0.0f;
-    rsAnimationTimingCurve.CreateSpringCurve(velocity, mass, stiffness, damping);
-    ASSERT_EQ(velocity, 0.0f);
+HWTEST_F(RSAnimationTimingCurveTest, CreateSpringCurveTest, Level1) {
+  auto customCurveFunc = std::function<float(float)>();
+  RSAnimationTimingCurve rsAnimationTimingCurve(customCurveFunc);
+  float velocity = 0.0f;
+  float mass = -1.0f;
+  float stiffness = -1.0f;
+  float damping = 0.0f;
+  rsAnimationTimingCurve.CreateSpringCurve(velocity, mass, stiffness, damping);
+  ASSERT_EQ(velocity, 0.0f);
 }
 
 /**
@@ -60,15 +59,15 @@ HWTEST_F(RSAnimationTimingCurveTest, CreateSpringCurveTest, Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSAnimationTimingCurveTest, CreateInterpolatingSpringTest, Level1)
-{
-    auto customCurveFunc = std::function<float(float)>();
-    RSAnimationTimingCurve rsAnimationTimingCurve(customCurveFunc);
-    float velocity = -1.0f;
-    float mass = -1.0f;
-    float stiffness = 0.0f;
-    float damping = 0.0f;
-    rsAnimationTimingCurve.CreateInterpolatingSpring(velocity, mass, stiffness, damping);
-    ASSERT_EQ(velocity, -1.0f);
+HWTEST_F(RSAnimationTimingCurveTest, CreateInterpolatingSpringTest, Level1) {
+  auto customCurveFunc = std::function<float(float)>();
+  RSAnimationTimingCurve rsAnimationTimingCurve(customCurveFunc);
+  float velocity = -1.0f;
+  float mass = -1.0f;
+  float stiffness = 0.0f;
+  float damping = 0.0f;
+  rsAnimationTimingCurve.CreateInterpolatingSpring(velocity, mass, stiffness,
+                                                   damping);
+  ASSERT_EQ(velocity, -1.0f);
 }
-}
+} // namespace OHOS::Rosen

@@ -13,12 +13,12 @@
  * limitations under the License.
  */
 
-#include "photo_album_napi.h"
 #include "fetch_file_result_napi.h"
 #include "file_asset_napi.h"
 #include "media_library_napi.h"
-#include "plugin_utils.h"
+#include "photo_album_napi.h"
 #include "photo_picker_napi.h"
+#include "plugin_utils.h"
 #ifdef ANDROID_PLATFORM
 #include "android/java/jni/photo_plugin_jni.h"
 #endif
@@ -31,21 +31,21 @@ namespace Media {
 /*
  * Function registering all props and functions of userfilemanager module
  */
-static napi_value PhotoAccessHelperExport(napi_env env, napi_value exports)
-{
-    MediaLibraryNapi::PhotoAccessHelperInit(env, exports);
-    PhotoPickerNapi::PhotoPickerInit(env, exports);
-    FetchFileResultNapi::PhotoAccessHelperInit(env, exports);
-    FileAssetNapi::PhotoAccessHelperInit(env, exports);
-    PhotoAlbumNapi::PhotoAccessInit(env, exports);
-    return exports;
+static napi_value PhotoAccessHelperExport(napi_env env, napi_value exports) {
+  MediaLibraryNapi::PhotoAccessHelperInit(env, exports);
+  PhotoPickerNapi::PhotoPickerInit(env, exports);
+  FetchFileResultNapi::PhotoAccessHelperInit(env, exports);
+  FileAssetNapi::PhotoAccessHelperInit(env, exports);
+  PhotoAlbumNapi::PhotoAccessInit(env, exports);
+  return exports;
 }
 
 #ifdef ANDROID_PLATFORM
-static void PhotoAccessHelperJniRegister()
-{
-    const char photoPluginName[] = "ohos.ace.plugin.photoaccesshelper.PhotoPlugin";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&Plugin::PhotoPluginJni::Register, photoPluginName);
+static void PhotoAccessHelperJniRegister() {
+  const char photoPluginName[] =
+      "ohos.ace.plugin.photoaccesshelper.PhotoPlugin";
+  ARKUI_X_Plugin_RegisterJavaPlugin(&Plugin::PhotoPluginJni::Register,
+                                    photoPluginName);
 }
 #endif
 
@@ -59,18 +59,16 @@ static napi_module g_photoAccessHelperModule = {
     .nm_register_func = PhotoAccessHelperExport,
     .nm_modname = "file.photoAccessHelper",
     .nm_priv = reinterpret_cast<void *>(0),
-    .reserved = {0}
-};
+    .reserved = {0}};
 
 /*
  * module register
  */
-extern "C" __attribute__((constructor)) void RegisterPhotoAccessHelper(void)
-{
+extern "C" __attribute__((constructor)) void RegisterPhotoAccessHelper(void) {
 #ifdef ANDROID_PLATFORM
-    PhotoAccessHelperJniRegister();
+  PhotoAccessHelperJniRegister();
 #endif
-    napi_module_register(&g_photoAccessHelperModule);
+  napi_module_register(&g_photoAccessHelperModule);
 }
 } // namespace Media
 } // namespace OHOS

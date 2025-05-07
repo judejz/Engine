@@ -25,21 +25,22 @@
 
 namespace OHOS::Ace::Framework {
 class InspectNode : public AceType {
-    DECLARE_ACE_TYPE(InspectNode, AceType);
+  DECLARE_ACE_TYPE(InspectNode, AceType);
 
 public:
-    InspectNode(NodeId nodeId, const std::string& nodeName);
-    ~InspectNode() override;
+  InspectNode(NodeId nodeId, const std::string &nodeName);
+  ~InspectNode() override;
 
-    void SetAllAttr(std::unique_ptr<JsonValue>& jsonNode, const char* attrsTag);
-    void SetAllStyle(std::unique_ptr<JsonValue>& jsonNode, const char* stylesTag);
-    void InitCommonStyles();
-    virtual void PackAttrAndStyle();
+  void SetAllAttr(std::unique_ptr<JsonValue> &jsonNode, const char *attrsTag);
+  void SetAllStyle(std::unique_ptr<JsonValue> &jsonNode, const char *stylesTag);
+  void InitCommonStyles();
+  virtual void PackAttrAndStyle();
+
 protected:
-    NodeId nodeId_ = -1;
-    std::string tag_;
-    std::unordered_map<std::string, std::string> attrs_;
-    std::unordered_map<std::string, std::string> styles_;
+  NodeId nodeId_ = -1;
+  std::string tag_;
+  std::unordered_map<std::string, std::string> attrs_;
+  std::unordered_map<std::string, std::string> styles_;
 };
 } // namespace OHOS::Ace::Framework
 

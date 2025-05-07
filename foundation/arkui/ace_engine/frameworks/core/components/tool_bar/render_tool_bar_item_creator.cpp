@@ -16,16 +16,15 @@
 #include "rosen_render_tool_bar_item.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderToolBarItem::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderToolBarItem::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderToolBarItem>();
+    return AceType::MakeRefPtr<RosenRenderToolBarItem>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

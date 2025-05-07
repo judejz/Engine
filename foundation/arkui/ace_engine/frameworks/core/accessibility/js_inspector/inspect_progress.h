@@ -20,12 +20,12 @@
 
 namespace OHOS::Ace::Framework {
 class InspectProgress : public InspectNode {
-    DECLARE_ACE_TYPE(InspectProgress, InspectNode);
+  DECLARE_ACE_TYPE(InspectProgress, InspectNode);
 
 public:
-    InspectProgress(NodeId nodeId, const std::string& nodeName);
-    ~InspectProgress() override = default;
-    void PackAttrAndStyle() override;
+  InspectProgress(NodeId nodeId, const std::string &nodeName);
+  ~InspectProgress() override = default;
+  void PackAttrAndStyle() override;
 };
 } // namespace OHOS::Ace::Framework
 

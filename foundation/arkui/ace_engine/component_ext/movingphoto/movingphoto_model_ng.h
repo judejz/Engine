@@ -16,31 +16,31 @@
 #ifndef COMPONENT_EXT_MOVING_PHOTO_MOVING_PHOTO_MODEL_NG_H
 #define COMPONENT_EXT_MOVING_PHOTO_MOVING_PHOTO_MODEL_NG_H
 
-#include "movingphoto_event_hub.h"
-#include "movingphoto_controller.h"
 #include "core/components_ng/base/frame_node.h"
+#include "movingphoto_controller.h"
+#include "movingphoto_event_hub.h"
 
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT MovingPhotoModelNG {
 public:
-    static MovingPhotoModelNG* GetInstance();
-    virtual ~MovingPhotoModelNG() = default;
+  static MovingPhotoModelNG *GetInstance();
+  virtual ~MovingPhotoModelNG() = default;
 
-    void Create(const RefPtr<MovingPhotoController>& controller);
-    void SetImageSrc(const std::string& src);
-    void SetImageSrcByPixelMap(RefPtr<PixelMap>& pixMap);
-    void SetMuted(bool muted);
-    void SetObjectFit(ImageFit objectFit);
-    void SetOnStart(MovingPhotoEventFunc&& onStart);
-    void SetOnStop(MovingPhotoEventFunc&& onStop);
-    void SetOnPause(MovingPhotoEventFunc&& onPause);
-    void SetOnFinish(MovingPhotoEventFunc&& onFinish);
-    void SetOnError(MovingPhotoEventFunc&& onError);
+  void Create(const RefPtr<MovingPhotoController> &controller);
+  void SetImageSrc(const std::string &src);
+  void SetImageSrcByPixelMap(RefPtr<PixelMap> &pixMap);
+  void SetMuted(bool muted);
+  void SetObjectFit(ImageFit objectFit);
+  void SetOnStart(MovingPhotoEventFunc &&onStart);
+  void SetOnStop(MovingPhotoEventFunc &&onStop);
+  void SetOnPause(MovingPhotoEventFunc &&onPause);
+  void SetOnFinish(MovingPhotoEventFunc &&onFinish);
+  void SetOnError(MovingPhotoEventFunc &&onError);
 
 private:
-    static std::unique_ptr<MovingPhotoModelNG> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<MovingPhotoModelNG> instance_;
+  static std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace::NG

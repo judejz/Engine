@@ -26,50 +26,52 @@ namespace OHOS {
 namespace MediaAVCodec {
 class AudioCodecAdapter : public CodecBase, public NoCopyable {
 public:
-    explicit AudioCodecAdapter(const std::string &name);
+  explicit AudioCodecAdapter(const std::string &name);
 
-    ~AudioCodecAdapter() override;
+  ~AudioCodecAdapter() override;
 
-    int32_t SetCallback(const std::shared_ptr<AVCodecCallback> &callback) override;
+  int32_t
+  SetCallback(const std::shared_ptr<AVCodecCallback> &callback) override;
 
-    int32_t Configure(const Format &format) override;
+  int32_t Configure(const Format &format) override;
 
-    int32_t Start() override;
+  int32_t Start() override;
 
-    int32_t Stop() override;
+  int32_t Stop() override;
 
-    int32_t Flush() override;
+  int32_t Flush() override;
 
-    int32_t Reset() override;
+  int32_t Reset() override;
 
-    int32_t Release() override;
+  int32_t Release() override;
 
-    int32_t NotifyEos() override;
+  int32_t NotifyEos() override;
 
-    int32_t SetParameter(const Format &format) override;
+  int32_t SetParameter(const Format &format) override;
 
-    int32_t GetOutputFormat(Format &format) override;
+  int32_t GetOutputFormat(Format &format) override;
 
-    int32_t QueueInputBuffer(uint32_t index, const AVCodecBufferInfo &info, AVCodecBufferFlag flag) override;
+  int32_t QueueInputBuffer(uint32_t index, const AVCodecBufferInfo &info,
+                           AVCodecBufferFlag flag) override;
 
-    int32_t ReleaseOutputBuffer(uint32_t index) override;
-
-private:
-    std::atomic<CodecState> state_;
-    const std::string name_;
-    std::shared_ptr<AVCodecCallback> callback_;
-    std::shared_ptr<AudioBaseCodec> audioCodec;
-    std::shared_ptr<AudioCodecWorker> worker_;
+  int32_t ReleaseOutputBuffer(uint32_t index) override;
 
 private:
-    int32_t doFlush();
-    int32_t doStart();
-    int32_t doStop();
-    int32_t doResume();
-    int32_t doRelease();
-    int32_t doInit();
-    int32_t doConfigure(const Format &format);
-    std::string_view stateToString(CodecState state);
+  std::atomic<CodecState> state_;
+  const std::string name_;
+  std::shared_ptr<AVCodecCallback> callback_;
+  std::shared_ptr<AudioBaseCodec> audioCodec;
+  std::shared_ptr<AudioCodecWorker> worker_;
+
+private:
+  int32_t doFlush();
+  int32_t doStart();
+  int32_t doStop();
+  int32_t doResume();
+  int32_t doRelease();
+  int32_t doInit();
+  int32_t doConfigure(const Format &format);
+  std::string_view stateToString(CodecState state);
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

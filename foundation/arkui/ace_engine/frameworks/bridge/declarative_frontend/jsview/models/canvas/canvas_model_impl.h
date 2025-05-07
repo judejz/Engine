@@ -21,8 +21,8 @@
 namespace OHOS::Ace::Framework {
 class CanvasModelImpl : public OHOS::Ace::CanvasModel {
 public:
-    RefPtr<AceType> Create() override;
-    void SetOnReady(std::function<void(uint32_t)>&& onReady) override;
+  RefPtr<AceType> Create() override;
+  void SetOnReady(std::function<void(uint32_t)> &&onReady) override;
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_CANVAS_MODEL_IMPL_H

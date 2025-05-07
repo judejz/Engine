@@ -24,38 +24,37 @@
 namespace OHOS::Ace {
 
 class StageComponent : public StackComponent {
-    DECLARE_ACE_TYPE(StageComponent, StackComponent);
+  DECLARE_ACE_TYPE(StageComponent, StackComponent);
 
 public:
-    explicit StageComponent(const std::list<RefPtr<Component>>& children)
-        : StackComponent(Alignment::TOP_LEFT, StackFit::INHERIT, Overflow::OBSERVABLE, children)
-    {}
-    StageComponent(const std::list<RefPtr<Component>>& children, bool isSectionStage)
-        : StackComponent(Alignment::TOP_LEFT, StackFit::INHERIT, Overflow::OBSERVABLE, children),
-          isSectionStage_(isSectionStage)
-    {}
-    ~StageComponent() override = default;
+  explicit StageComponent(const std::list<RefPtr<Component>> &children)
+      : StackComponent(Alignment::TOP_LEFT, StackFit::INHERIT,
+                       Overflow::OBSERVABLE, children) {}
+  StageComponent(const std::list<RefPtr<Component>> &children,
+                 bool isSectionStage)
+      : StackComponent(Alignment::TOP_LEFT, StackFit::INHERIT,
+                       Overflow::OBSERVABLE, children),
+        isSectionStage_(isSectionStage) {}
+  ~StageComponent() override = default;
 
-    RefPtr<Element> CreateElement() override
-    {
-        if (isSectionStage_) {
-            return AceType::MakeRefPtr<SectionStageElement>();
-        } else {
-            return AceType::MakeRefPtr<StageElement>();
-        }
+  RefPtr<Element> CreateElement() override {
+    if (isSectionStage_) {
+      return AceType::MakeRefPtr<SectionStageElement>();
+    } else {
+      return AceType::MakeRefPtr<StageElement>();
     }
+  }
 
-    RefPtr<RenderNode> CreateRenderNode() override
-    {
-        if (SystemProperties::GetDeviceType() == DeviceType::WATCH) {
-            LOGI("device type is watch, create stage render node.");
-            return RenderStage::Create();
-        }
-        return RenderStack::Create();
+  RefPtr<RenderNode> CreateRenderNode() override {
+    if (SystemProperties::GetDeviceType() == DeviceType::WATCH) {
+      LOGI("device type is watch, create stage render node.");
+      return RenderStage::Create();
     }
+    return RenderStack::Create();
+  }
 
 private:
-    bool isSectionStage_ = false;
+  bool isSectionStage_ = false;
 };
 
 } // namespace OHOS::Ace

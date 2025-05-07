@@ -28,612 +28,451 @@
 namespace OHOS::Ace {
 
 enum class ResolutionType : int32_t {
-    RESOLUTION_NONE = -2,
-    RESOLUTION_ANY = -1,
-    RESOLUTION_LDPI = 120,
-    RESOLUTION_MDPI = 160,
-    RESOLUTION_HDPI = 240,
-    RESOLUTION_XHDPI = 320,
-    RESOLUTION_XXHDPI = 480,
-    RESOLUTION_XXXHDPI = 640,
+  RESOLUTION_NONE = -2,
+  RESOLUTION_ANY = -1,
+  RESOLUTION_LDPI = 120,
+  RESOLUTION_MDPI = 160,
+  RESOLUTION_HDPI = 240,
+  RESOLUTION_XHDPI = 320,
+  RESOLUTION_XXHDPI = 480,
+  RESOLUTION_XXXHDPI = 640,
 };
 
 constexpr int32_t MCC_UNDEFINED = 0;
 constexpr int32_t MNC_UNDEFINED = 0;
 
 enum class LongScreenType : int32_t {
-    LONG = 0,
-    NOT_LONG,
-    LONG_SCREEN_UNDEFINED,
+  LONG = 0,
+  NOT_LONG,
+  LONG_SCREEN_UNDEFINED,
 };
 
 enum class ScreenShape : int32_t {
-    ROUND = 0,
-    NOT_ROUND,
-    SCREEN_SHAPE_UNDEFINED,
+  ROUND = 0,
+  NOT_ROUND,
+  SCREEN_SHAPE_UNDEFINED,
 };
 
 class ACE_FORCE_EXPORT SystemProperties final {
 public:
-    /*
-     * Init device type for Ace.
-     */
-    static void InitDeviceType(DeviceType deviceType);
-
-    /*
-     * Init device info for Ace.
-     */
-    static void InitDeviceInfo(
-        int32_t deviceWidth, int32_t deviceHeight, int32_t orientation, double resolution, bool isRound);
-
-    /*
-     * Init device type according to system property.
-     */
-    static void InitDeviceTypeBySystemProperty();
-
-    /*
-     * Get type of current device.
-     */
-    static DeviceType GetDeviceType();
-
-    /*
-     * Get if current device need avoid window.
-     */
-    static bool GetNeedAvoidWindow();
-
-    /*
-     * check SystemCapability.
-     */
-    static bool IsSyscapExist(const char* cap);
-
-    /**
-     * Set type of current device.
-     * @param deviceType
-     */
-    static void SetDeviceType(DeviceType deviceType)
-    {
-        deviceType_ = deviceType;
-    }
+  /*
+   * Init device type for Ace.
+   */
+  static void InitDeviceType(DeviceType deviceType);
+
+  /*
+   * Init device info for Ace.
+   */
+  static void InitDeviceInfo(int32_t deviceWidth, int32_t deviceHeight,
+                             int32_t orientation, double resolution,
+                             bool isRound);
+
+  /*
+   * Init device type according to system property.
+   */
+  static void InitDeviceTypeBySystemProperty();
+
+  /*
+   * Get type of current device.
+   */
+  static DeviceType GetDeviceType();
+
+  /*
+   * Get if current device need avoid window.
+   */
+  static bool GetNeedAvoidWindow();
+
+  /*
+   * check SystemCapability.
+   */
+  static bool IsSyscapExist(const char *cap);
 
-    /*
-     * Get current orientation of device.
-     */
-    static DeviceOrientation GetDeviceOrientation()
-    {
-        return orientation_;
-    }
+  /**
+   * Set type of current device.
+   * @param deviceType
+   */
+  static void SetDeviceType(DeviceType deviceType) { deviceType_ = deviceType; }
 
-    /*
-     * Get width of device.
-     */
-    static int32_t GetDeviceWidth()
-    {
-        return deviceWidth_;
-    }
+  /*
+   * Get current orientation of device.
+   */
+  static DeviceOrientation GetDeviceOrientation() { return orientation_; }
 
-    /*
-     * Get height of device.
-     */
-    static int32_t GetDeviceHeight()
-    {
-        return deviceHeight_;
-    }
+  /*
+   * Get width of device.
+   */
+  static int32_t GetDeviceWidth() { return deviceWidth_; }
 
-    /*
-     * Set physical width of device.
-     */
-    static void SetDevicePhysicalWidth(int32_t devicePhysicalWidth)
-    {
-        devicePhysicalWidth_ = devicePhysicalWidth;
-    }
+  /*
+   * Get height of device.
+   */
+  static int32_t GetDeviceHeight() { return deviceHeight_; }
 
-    /*
-     * Set physical height of device.
-     */
-    static void SetDevicePhysicalHeight(int32_t devicePhysicalHeight)
-    {
-        devicePhysicalHeight_ = devicePhysicalHeight;
-    }
+  /*
+   * Set physical width of device.
+   */
+  static void SetDevicePhysicalWidth(int32_t devicePhysicalWidth) {
+    devicePhysicalWidth_ = devicePhysicalWidth;
+  }
 
-    /*
-     * Get physical width of device.
-     */
-    static int32_t GetDevicePhysicalWidth()
-    {
-        return devicePhysicalWidth_;
-    }
+  /*
+   * Set physical height of device.
+   */
+  static void SetDevicePhysicalHeight(int32_t devicePhysicalHeight) {
+    devicePhysicalHeight_ = devicePhysicalHeight;
+  }
 
-    /*
-     * Get physical height of device.
-     */
-    static int32_t GetDevicePhysicalHeight()
-    {
-        return devicePhysicalHeight_;
-    }
+  /*
+   * Get physical width of device.
+   */
+  static int32_t GetDevicePhysicalWidth() { return devicePhysicalWidth_; }
 
-    /*
-     * Get wght scale of device.
-     */
-    static float GetFontWeightScale();
-
-    static void SetFontWeightScale(const float fontWeightScale)
-    {
-        if (fontWeightScale_ != fontWeightScale) {
-            fontWeightScale_ = fontWeightScale;
-        }
-    }
+  /*
+   * Get physical height of device.
+   */
+  static int32_t GetDevicePhysicalHeight() { return devicePhysicalHeight_; }
 
-    /*
-     * Get size scale of device.
-     */
-    static float GetFontScale();
-
-    static void SetFontScale(const float fontScale)
-    {
-        if (fontScale != fontScale_) {
-            fontScale_ = fontScale;
-        }
-    }
+  /*
+   * Get wght scale of device.
+   */
+  static float GetFontWeightScale();
 
-    /*
-     * Get density of default display.
-     */
-    static double GetResolution()
-    {
-        return resolution_;
+  static void SetFontWeightScale(const float fontWeightScale) {
+    if (fontWeightScale_ != fontWeightScale) {
+      fontWeightScale_ = fontWeightScale;
     }
+  }
 
-    /*
-     * Set resolution of device.
-     */
-    static void SetResolution(double resolution)
-    {
-        resolution_ = resolution;
-    }
+  /*
+   * Get size scale of device.
+   */
+  static float GetFontScale();
 
-    static bool GetIsScreenRound()
-    {
-        return isRound_;
+  static void SetFontScale(const float fontScale) {
+    if (fontScale != fontScale_) {
+      fontScale_ = fontScale;
     }
+  }
 
-    static const std::string& GetBrand()
-    {
-        return brand_;
-    }
+  /*
+   * Get density of default display.
+   */
+  static double GetResolution() { return resolution_; }
 
-    static const std::string& GetManufacturer()
-    {
-        return manufacturer_;
-    }
+  /*
+   * Set resolution of device.
+   */
+  static void SetResolution(double resolution) { resolution_ = resolution; }
 
-    static const std::string& GetModel()
-    {
-        return model_;
-    }
+  static bool GetIsScreenRound() { return isRound_; }
 
-    static const std::string& GetProduct()
-    {
-        return product_;
-    }
+  static const std::string &GetBrand() { return brand_; }
 
-    static const std::string& GetApiVersion()
-    {
-        return apiVersion_;
-    }
+  static const std::string &GetManufacturer() { return manufacturer_; }
 
-    static const std::string& GetReleaseType()
-    {
-        return releaseType_;
-    }
+  static const std::string &GetModel() { return model_; }
 
-    static const std::string& GetParamDeviceType()
-    {
-        return paramDeviceType_;
-    }
+  static const std::string &GetProduct() { return product_; }
 
-    static std::string GetLanguage();
+  static const std::string &GetApiVersion() { return apiVersion_; }
 
-    static std::string GetRegion();
+  static const std::string &GetReleaseType() { return releaseType_; }
 
-    static std::string GetNewPipePkg();
+  static const std::string &GetParamDeviceType() { return paramDeviceType_; }
 
-    static float GetAnimationScale();
+  static std::string GetLanguage();
 
-    static std::string GetPartialUpdatePkg();
+  static std::string GetRegion();
 
-    static int32_t GetSvgMode();
+  static std::string GetNewPipePkg();
 
-    static bool GetDebugPixelMapSaveEnabled();
+  static float GetAnimationScale();
 
-    static bool IsPixelRoundEnabled();
+  static std::string GetPartialUpdatePkg();
 
-    static bool GetRosenBackendEnabled()
-    {
-        return rosenBackendEnabled_;
-    }
+  static int32_t GetSvgMode();
 
-    static bool GetHookModeEnabled()
-    {
-        return isHookModeEnabled_;
-    }
+  static bool GetDebugPixelMapSaveEnabled();
 
-    static bool GetDeveloperModeOn()
-    {
-        return developerModeOn_;
-    }
+  static bool IsPixelRoundEnabled();
 
-    static bool GetDebugBoundaryEnabled()
-    {
-        return debugBoundaryEnabled_;
-    }
+  static bool GetRosenBackendEnabled() { return rosenBackendEnabled_; }
 
-    static bool GetDebugOffsetLogEnabled()
-    {
-        return debugOffsetLogEnabled_;
-    }
+  static bool GetHookModeEnabled() { return isHookModeEnabled_; }
 
-    static bool GetDebugAutoUIEnabled()
-    {
-        return debugAutoUIEnabled_;
-    }
+  static bool GetDeveloperModeOn() { return developerModeOn_; }
 
-    static bool GetDownloadByNetworkEnabled()
-    {
-        return downloadByNetworkEnabled_;
-    }
+  static bool GetDebugBoundaryEnabled() { return debugBoundaryEnabled_; }
 
-    static bool GetSvgTraceEnabled()
-    {
-        return svgTraceEnable_;
-    }
+  static bool GetDebugOffsetLogEnabled() { return debugOffsetLogEnabled_; }
 
-    static bool GetLayoutTraceEnabled()
-    {
-        return layoutTraceEnable_;
-    }
+  static bool GetDebugAutoUIEnabled() { return debugAutoUIEnabled_; }
 
-    static bool GetSyncDebugTraceEnabled()
-    {
-        return syncDebugTraceEnable_;
-    }
+  static bool GetDownloadByNetworkEnabled() {
+    return downloadByNetworkEnabled_;
+  }
 
-    static bool GetPixelRoundEnabled()
-    {
-        return pixelRoundEnable_;
-    }
+  static bool GetSvgTraceEnabled() { return svgTraceEnable_; }
 
-    static bool GetTextTraceEnabled()
-    {
-        return textTraceEnable_;
-    }
+  static bool GetLayoutTraceEnabled() { return layoutTraceEnable_; }
 
-    static bool GetSyntaxTraceEnabled()
-    {
-        return syntaxTraceEnable_;
-    }
+  static bool GetSyncDebugTraceEnabled() { return syncDebugTraceEnable_; }
 
-    static bool GetAccessTraceEnabled()
-    {
-        return accessTraceEnable_;
-    }
+  static bool GetPixelRoundEnabled() { return pixelRoundEnable_; }
 
-    static bool GetTraceInputEventEnabled()
-    {
-        return traceInputEventEnable_;
-    }
+  static bool GetTextTraceEnabled() { return textTraceEnable_; }
 
-    static bool GetStateManagerEnabled()
-    {
-        return stateManagerEnable_;
-    }
+  static bool GetSyntaxTraceEnabled() { return syntaxTraceEnable_; }
 
-    static void SetStateManagerEnabled(bool stateManagerEnable)
-    {
-        stateManagerEnable_ = stateManagerEnable;
-    }
+  static bool GetAccessTraceEnabled() { return accessTraceEnable_; }
 
-    static void SetFaultInjectEnabled(bool faultInjectEnable)
-    {
-        faultInjectEnabled_ = faultInjectEnable;
-    }
+  static bool GetTraceInputEventEnabled() { return traceInputEventEnable_; }
 
-    static bool GetFaultInjectEnabled()
-    {
-        return faultInjectEnabled_;
-    }
+  static bool GetStateManagerEnabled() { return stateManagerEnable_; }
 
-    static bool GetBuildTraceEnabled()
-    {
-        return buildTraceEnable_;
-    }
+  static void SetStateManagerEnabled(bool stateManagerEnable) {
+    stateManagerEnable_ = stateManagerEnable;
+  }
 
-    static bool GetAccessibilityEnabled()
-    {
-        return accessibilityEnabled_;
-    }
+  static void SetFaultInjectEnabled(bool faultInjectEnable) {
+    faultInjectEnabled_ = faultInjectEnable;
+  }
 
-    static uint32_t GetCanvasDebugMode()
-    {
-        return canvasDebugMode_;
-    }
+  static bool GetFaultInjectEnabled() { return faultInjectEnabled_; }
 
-    static bool GetDebugEnabled();
+  static bool GetBuildTraceEnabled() { return buildTraceEnable_; }
 
-    static bool GetLayoutDetectEnabled();
+  static bool GetAccessibilityEnabled() { return accessibilityEnabled_; }
 
-    static bool GetGpuUploadEnabled()
-    {
-        return gpuUploadEnabled_;
-    }
+  static uint32_t GetCanvasDebugMode() { return canvasDebugMode_; }
 
-    static bool GetImageFrameworkEnabled()
-    {
-        return imageFrameworkEnable_;
-    }
+  static bool GetDebugEnabled();
 
-    /*
-     * Set device orientation.
-     */
-    static void SetDeviceOrientation(int32_t orientation);
+  static bool GetLayoutDetectEnabled();
 
-    static constexpr char INVALID_PARAM[] = "N/A";
+  static bool GetGpuUploadEnabled() { return gpuUploadEnabled_; }
 
-    static int32_t GetMcc()
-    {
-        return mcc_;
-    }
+  static bool GetImageFrameworkEnabled() { return imageFrameworkEnable_; }
 
-    static int32_t GetMnc()
-    {
-        return mnc_;
-    }
+  /*
+   * Set device orientation.
+   */
+  static void SetDeviceOrientation(int32_t orientation);
 
-    static void SetColorMode(ColorMode colorMode)
-    {
-        if (colorMode_ != colorMode) {
-            colorMode_ = colorMode;
-        }
-    }
+  static constexpr char INVALID_PARAM[] = "N/A";
 
-    static ColorMode GetColorMode()
-    {
-        return colorMode_;
-    }
+  static int32_t GetMcc() { return mcc_; }
 
-    static void SetDeviceAccess(bool isDeviceAccess)
-    {
-        isDeviceAccess_ = isDeviceAccess;
-    }
+  static int32_t GetMnc() { return mnc_; }
 
-    static bool GetDeviceAccess()
-    {
-        return isDeviceAccess_;
+  static void SetColorMode(ColorMode colorMode) {
+    if (colorMode_ != colorMode) {
+      colorMode_ = colorMode;
     }
+  }
 
-    static void InitMccMnc(int32_t mcc, int32_t mnc);
+  static ColorMode GetColorMode() { return colorMode_; }
 
-    static ScreenShape GetScreenShape()
-    {
-        return screenShape_;
-    }
+  static void SetDeviceAccess(bool isDeviceAccess) {
+    isDeviceAccess_ = isDeviceAccess;
+  }
 
-    static int GetArkProperties();
+  static bool GetDeviceAccess() { return isDeviceAccess_; }
 
-    static std::string GetMemConfigProperty();
+  static void InitMccMnc(int32_t mcc, int32_t mnc);
 
-    static std::string GetArkBundleName();
+  static ScreenShape GetScreenShape() { return screenShape_; }
 
-    static size_t GetGcThreadNum();
+  static int GetArkProperties();
 
-    static size_t GetLongPauseTime();
+  static std::string GetMemConfigProperty();
 
-    static void SetUnZipHap(bool unZipHap = true)
-    {
-        unZipHap_ = unZipHap;
-    }
+  static std::string GetArkBundleName();
 
-    static bool GetUnZipHap()
-    {
-        return unZipHap_;
-    }
+  static size_t GetGcThreadNum();
 
-    static bool GetAsmInterpreterEnabled();
+  static size_t GetLongPauseTime();
 
-    static std::string GetAsmOpcodeDisableRange();
+  static void SetUnZipHap(bool unZipHap = true) { unZipHap_ = unZipHap; }
 
-    static bool IsScoringEnabled(const std::string& name);
+  static bool GetUnZipHap() { return unZipHap_; }
 
-    static bool IsWindowSizeAnimationEnabled()
-    {
-        return windowAnimationEnabled_;
-    }
+  static bool GetAsmInterpreterEnabled();
 
-    static bool IsAstcEnabled()
-    {
-        return astcEnabled_;
-    }
+  static std::string GetAsmOpcodeDisableRange();
 
-    static int32_t GetAstcMaxError()
-    {
-        return astcMax_;
-    }
+  static bool IsScoringEnabled(const std::string &name);
 
-    static int32_t GetAstcPsnr()
-    {
-        return astcPsnr_;
-    }
+  static bool IsWindowSizeAnimationEnabled() { return windowAnimationEnabled_; }
 
-    static bool IsImageFileCacheConvertAstcEnabled()
-    {
-        return imageFileCacheConvertAstc_;
-    }
+  static bool IsAstcEnabled() { return astcEnabled_; }
 
-    static int32_t GetImageFileCacheConvertAstcThreshold()
-    {
-        return imageFileCacheConvertAstcThreshold_;
-    }
+  static int32_t GetAstcMaxError() { return astcMax_; }
 
-    static void SetExtSurfaceEnabled(bool extSurfaceEnabled)
-    {
-        extSurfaceEnabled_ = extSurfaceEnabled;
-    }
+  static int32_t GetAstcPsnr() { return astcPsnr_; }
 
-    static bool GetExtSurfaceEnabled()
-    {
-        return extSurfaceEnabled_;
-    }
+  static bool IsImageFileCacheConvertAstcEnabled() {
+    return imageFileCacheConvertAstc_;
+  }
 
-    static bool GetAllowWindowOpenMethodEnabled();
+  static int32_t GetImageFileCacheConvertAstcThreshold() {
+    return imageFileCacheConvertAstcThreshold_;
+  }
 
-    static uint32_t GetDumpFrameCount()
-    {
-        return dumpFrameCount_;
-    }
+  static void SetExtSurfaceEnabled(bool extSurfaceEnabled) {
+    extSurfaceEnabled_ = extSurfaceEnabled;
+  }
 
-    static bool GetTitleStyleEnabled();
+  static bool GetExtSurfaceEnabled() { return extSurfaceEnabled_; }
 
-    static bool GetIsUseMemoryMonitor();
+  static bool GetAllowWindowOpenMethodEnabled();
 
-    static bool IsFormAnimationLimited();
+  static uint32_t GetDumpFrameCount() { return dumpFrameCount_; }
 
-    static bool GetResourceDecoupling();
+  static bool GetTitleStyleEnabled();
 
-    static int32_t GetJankFrameThreshold();
+  static bool GetIsUseMemoryMonitor();
 
-    static bool Is24HourClock();
+  static bool IsFormAnimationLimited();
 
-    static std::string GetCustomTitleFilePath();
+  static bool GetResourceDecoupling();
 
-    static bool GetEnableScrollableItemPool()
-    {
-        return enableScrollableItemPool_;
-    }
+  static int32_t GetJankFrameThreshold();
 
-    static std::optional<bool> GetRtlEnabled();
+  static bool Is24HourClock();
 
-    static bool GetDisplaySyncSkipEnabled();
+  static std::string GetCustomTitleFilePath();
 
-    static bool GetNavigationBlurEnabled();
+  static bool GetEnableScrollableItemPool() {
+    return enableScrollableItemPool_;
+  }
 
-    static bool WaterFlowUseSegmentedLayout();
+  static std::optional<bool> GetRtlEnabled();
 
-    static bool GetGridIrregularLayoutEnabled();
+  static bool GetDisplaySyncSkipEnabled();
 
-    static bool GetSideBarContainerBlurEnable();
+  static bool GetNavigationBlurEnabled();
 
-    static bool GetGridCacheEnabled();
+  static bool WaterFlowUseSegmentedLayout();
 
-    using EnableSystemParameterCallback = void (*)(const char* key, const char* value, void* context);
+  static bool GetGridIrregularLayoutEnabled();
 
-    static void AddWatchSystemParameter(const char* key, void* context, EnableSystemParameterCallback callback);
+  static bool GetSideBarContainerBlurEnable();
 
-    static void RemoveWatchSystemParameter(const char* key, void* context, EnableSystemParameterCallback callback);
-    static float GetDefaultResolution();
+  static bool GetGridCacheEnabled();
 
-    static void SetLayoutTraceEnabled(bool layoutTraceEnable);
+  using EnableSystemParameterCallback = void (*)(const char *key,
+                                                 const char *value,
+                                                 void *context);
 
-    static void SetSecurityDevelopermodeLayoutTraceEnabled(bool layoutTraceEnable);
+  static void AddWatchSystemParameter(const char *key, void *context,
+                                      EnableSystemParameterCallback callback);
 
-    static void SetDebugBoundaryEnabled(bool debugBoundaryEnabled);
+  static void
+  RemoveWatchSystemParameter(const char *key, void *context,
+                             EnableSystemParameterCallback callback);
+  static float GetDefaultResolution();
 
-    static void SetInputEventTraceEnabled(bool inputEventTraceEnable);
+  static void SetLayoutTraceEnabled(bool layoutTraceEnable);
 
-    static void SetPerformanceMonitorEnabled(bool performanceMonitorEnable);
+  static void
+  SetSecurityDevelopermodeLayoutTraceEnabled(bool layoutTraceEnable);
 
-    static bool GetAcePerformanceMonitorEnabled()
-    {
-        return acePerformanceMonitorEnable_;
-    }
+  static void SetDebugBoundaryEnabled(bool debugBoundaryEnabled);
 
-    static bool GetAceCommercialLogEnabled()
-    {
-        return aceCommercialLogEnable_;
-    }
+  static void SetInputEventTraceEnabled(bool inputEventTraceEnable);
 
-    static std::string GetAtomicServiceBundleName();
+  static void SetPerformanceMonitorEnabled(bool performanceMonitorEnable);
 
-    static std::pair<float, float> GetDarkModeBrightnessPercent()
-    {
-        return brightUpPercent_;
-    }
+  static bool GetAcePerformanceMonitorEnabled() {
+    return acePerformanceMonitorEnable_;
+  }
+
+  static bool GetAceCommercialLogEnabled() { return aceCommercialLogEnable_; }
+
+  static std::string GetAtomicServiceBundleName();
+
+  static std::pair<float, float> GetDarkModeBrightnessPercent() {
+    return brightUpPercent_;
+  }
 
-    static bool IsOpIncEnable();
+  static bool IsOpIncEnable();
 
-    static float GetDragStartDampingRatio();
+  static float GetDragStartDampingRatio();
 
-    static float GetDragStartPanDistanceThreshold();
+  static float GetDragStartPanDistanceThreshold();
 
-    static bool IsNeedSymbol();
+  static bool IsNeedSymbol();
 
 private:
-    static bool opincEnabled_;
-    static bool developerModeOn_;
-    static bool svgTraceEnable_;
-    static bool layoutTraceEnable_;
-    static bool traceInputEventEnable_;
-    static bool buildTraceEnable_;
-    static bool syncDebugTraceEnable_;
-    static bool pixelRoundEnable_;
-    static bool textTraceEnable_;
-    static bool syntaxTraceEnable_;
-    static bool accessTraceEnable_;
-    static bool accessibilityEnabled_;
-    static uint32_t canvasDebugMode_;
-    static bool isRound_;
-    static bool isDeviceAccess_;
-    static int32_t deviceWidth_;
-    static int32_t deviceHeight_;
-    static int32_t devicePhysicalWidth_;
-    static int32_t devicePhysicalHeight_;
-    static double resolution_; // density of the default display
-    static DeviceType deviceType_;
-    static bool needAvoidWindow_;
-    static DeviceOrientation orientation_;
-    static std::string brand_;
-    static std::string manufacturer_;
-    static std::string model_;
-    static std::string product_;
-    static std::string apiVersion_;
-    static std::string releaseType_;
-    static std::string paramDeviceType_;
-    static int32_t mcc_;
-    static int32_t mnc_;
-    static ColorMode colorMode_;
-    static ScreenShape screenShape_;
-    static LongScreenType LongScreen_;
-    static bool unZipHap_;
-    static bool rosenBackendEnabled_;
-    static bool windowAnimationEnabled_;
-    static bool debugEnabled_;
-    static bool layoutDetectEnabled_;
-    static bool debugBoundaryEnabled_;
-    static bool debugAutoUIEnabled_; // for AutoUI Test
-    static bool debugOffsetLogEnabled_;
-    static bool downloadByNetworkEnabled_;
-    static bool gpuUploadEnabled_;
-    static bool isHookModeEnabled_;
-    static bool astcEnabled_;
-    static int32_t astcMax_;
-    static int32_t astcPsnr_;
-    static bool imageFileCacheConvertAstc_;
-    static int32_t imageFileCacheConvertAstcThreshold_;
-    static bool extSurfaceEnabled_;
-    static uint32_t dumpFrameCount_;
-    static bool resourceDecoupling_;
-    static bool enableScrollableItemPool_;
-    static bool navigationBlurEnabled_;
-    static bool sideBarContainerBlurEnable_;
-    static bool gridCacheEnabled_;
-    static bool stateManagerEnable_;
-    static bool acePerformanceMonitorEnable_;
-    static bool aceCommercialLogEnable_;
-    static bool faultInjectEnabled_;
-    static bool imageFrameworkEnable_;
-    static std::pair<float, float> brightUpPercent_;
-    static float dragStartDampingRatio_;
-    static float dragStartPanDisThreshold_;
-    static float fontScale_;
-    static float fontWeightScale_;
+  static bool opincEnabled_;
+  static bool developerModeOn_;
+  static bool svgTraceEnable_;
+  static bool layoutTraceEnable_;
+  static bool traceInputEventEnable_;
+  static bool buildTraceEnable_;
+  static bool syncDebugTraceEnable_;
+  static bool pixelRoundEnable_;
+  static bool textTraceEnable_;
+  static bool syntaxTraceEnable_;
+  static bool accessTraceEnable_;
+  static bool accessibilityEnabled_;
+  static uint32_t canvasDebugMode_;
+  static bool isRound_;
+  static bool isDeviceAccess_;
+  static int32_t deviceWidth_;
+  static int32_t deviceHeight_;
+  static int32_t devicePhysicalWidth_;
+  static int32_t devicePhysicalHeight_;
+  static double resolution_; // density of the default display
+  static DeviceType deviceType_;
+  static bool needAvoidWindow_;
+  static DeviceOrientation orientation_;
+  static std::string brand_;
+  static std::string manufacturer_;
+  static std::string model_;
+  static std::string product_;
+  static std::string apiVersion_;
+  static std::string releaseType_;
+  static std::string paramDeviceType_;
+  static int32_t mcc_;
+  static int32_t mnc_;
+  static ColorMode colorMode_;
+  static ScreenShape screenShape_;
+  static LongScreenType LongScreen_;
+  static bool unZipHap_;
+  static bool rosenBackendEnabled_;
+  static bool windowAnimationEnabled_;
+  static bool debugEnabled_;
+  static bool layoutDetectEnabled_;
+  static bool debugBoundaryEnabled_;
+  static bool debugAutoUIEnabled_; // for AutoUI Test
+  static bool debugOffsetLogEnabled_;
+  static bool downloadByNetworkEnabled_;
+  static bool gpuUploadEnabled_;
+  static bool isHookModeEnabled_;
+  static bool astcEnabled_;
+  static int32_t astcMax_;
+  static int32_t astcPsnr_;
+  static bool imageFileCacheConvertAstc_;
+  static int32_t imageFileCacheConvertAstcThreshold_;
+  static bool extSurfaceEnabled_;
+  static uint32_t dumpFrameCount_;
+  static bool resourceDecoupling_;
+  static bool enableScrollableItemPool_;
+  static bool navigationBlurEnabled_;
+  static bool sideBarContainerBlurEnable_;
+  static bool gridCacheEnabled_;
+  static bool stateManagerEnable_;
+  static bool acePerformanceMonitorEnable_;
+  static bool aceCommercialLogEnable_;
+  static bool faultInjectEnabled_;
+  static bool imageFrameworkEnable_;
+  static std::pair<float, float> brightUpPercent_;
+  static float dragStartDampingRatio_;
+  static float dragStartPanDisThreshold_;
+  static float fontScale_;
+  static float fontWeightScale_;
 };
 
 } // namespace OHOS::Ace

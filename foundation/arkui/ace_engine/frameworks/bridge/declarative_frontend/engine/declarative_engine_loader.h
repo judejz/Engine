@@ -21,14 +21,16 @@
 
 namespace OHOS::Ace::Framework {
 
-class DeclarativeEngineLoader : public JsEngineLoader, public Singleton<DeclarativeEngineLoader> {
-    DECLARE_SINGLETON(DeclarativeEngineLoader);
+class DeclarativeEngineLoader : public JsEngineLoader,
+                                public Singleton<DeclarativeEngineLoader> {
+  DECLARE_SINGLETON(DeclarativeEngineLoader);
 
 public:
-    RefPtr<JsEngine> CreateJsEngine(int32_t instanceId) const final;
-    RefPtr<JsEngine> CreateJsEngineUsingSharedRuntime(int32_t instanceId, void* runtime) const final;
-    RefPtr<BaseCanvasBridge> CreateCanvasBridge() const final;
-    RefPtr<BaseXComponentBridge> CreateXComponentBridge() const final;
+  RefPtr<JsEngine> CreateJsEngine(int32_t instanceId) const final;
+  RefPtr<JsEngine> CreateJsEngineUsingSharedRuntime(int32_t instanceId,
+                                                    void *runtime) const final;
+  RefPtr<BaseCanvasBridge> CreateCanvasBridge() const final;
+  RefPtr<BaseXComponentBridge> CreateXComponentBridge() const final;
 };
 
 } // namespace OHOS::Ace::Framework

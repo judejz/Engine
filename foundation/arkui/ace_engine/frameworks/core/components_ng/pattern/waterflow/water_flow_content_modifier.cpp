@@ -16,25 +16,24 @@
 #include "core/components_ng/pattern/waterflow/water_flow_content_modifier.h"
 
 namespace OHOS::Ace::NG {
-WaterFlowContentModifier::WaterFlowContentModifier()
-{
-    clipOffset_ = AceType::MakeRefPtr<AnimatablePropertyOffsetF>(OffsetF());
-    clipSize_ = AceType::MakeRefPtr<AnimatablePropertySizeF>(SizeF());
-    clip_ = AceType::MakeRefPtr<PropertyBool>(true);
+WaterFlowContentModifier::WaterFlowContentModifier() {
+  clipOffset_ = AceType::MakeRefPtr<AnimatablePropertyOffsetF>(OffsetF());
+  clipSize_ = AceType::MakeRefPtr<AnimatablePropertySizeF>(SizeF());
+  clip_ = AceType::MakeRefPtr<PropertyBool>(true);
 
-    AttachProperty(clipOffset_);
-    AttachProperty(clipSize_);
-    AttachProperty(clip_);
+  AttachProperty(clipOffset_);
+  AttachProperty(clipSize_);
+  AttachProperty(clip_);
 }
 
-void WaterFlowContentModifier::onDraw(DrawingContext& context)
-{
-    if (clip_->Get()) {
-        auto offset = clipOffset_->Get();
-        auto size = clipSize_->Get();
-        auto clipRect =
-            RSRect(offset.GetX(), offset.GetY(), offset.GetX() + size.Width(), offset.GetY() + size.Height());
-        context.canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
-    }
+void WaterFlowContentModifier::onDraw(DrawingContext &context) {
+  if (clip_->Get()) {
+    auto offset = clipOffset_->Get();
+    auto size = clipSize_->Get();
+    auto clipRect =
+        RSRect(offset.GetX(), offset.GetY(), offset.GetX() + size.Width(),
+               offset.GetY() + size.Height());
+    context.canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
+  }
 }
 } // namespace OHOS::Ace::NG

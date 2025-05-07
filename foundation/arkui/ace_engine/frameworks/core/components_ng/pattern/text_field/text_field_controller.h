@@ -26,30 +26,29 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT TextFieldController : public TextFieldControllerBase {
-    DECLARE_ACE_TYPE(TextFieldController, TextFieldControllerBase);
+  DECLARE_ACE_TYPE(TextFieldController, TextFieldControllerBase);
 
 public:
-    void SetPattern(const WeakPtr<Pattern>& pattern)
-    {
-        pattern_ = pattern;
-    }
+  void SetPattern(const WeakPtr<Pattern> &pattern) { pattern_ = pattern; }
 
-    void Focus(bool focus) override;
-    void ShowError(const std::string& errorText) override;
-    void Delete() override;
-    void Insert(const std::string& args) override;
-    void CaretPosition(int32_t caretPosition) override;
-    int32_t GetCaretIndex() override;
-    NG::OffsetF GetCaretPosition() override;
-    void SetTextSelection(int32_t selectionStart, int32_t selectionEnd,
-        const std::optional<SelectionOptions>& options = std::nullopt) override;
-    Rect GetTextContentRect() override;
-    int32_t GetTextContentLinesNum() override;
-    void StopEditing() override;
+  void Focus(bool focus) override;
+  void ShowError(const std::string &errorText) override;
+  void Delete() override;
+  void Insert(const std::string &args) override;
+  void CaretPosition(int32_t caretPosition) override;
+  int32_t GetCaretIndex() override;
+  NG::OffsetF GetCaretPosition() override;
+  void SetTextSelection(
+      int32_t selectionStart, int32_t selectionEnd,
+      const std::optional<SelectionOptions> &options = std::nullopt) override;
+  Rect GetTextContentRect() override;
+  int32_t GetTextContentLinesNum() override;
+  void StopEditing() override;
 
-    void SetPasswordState(bool flag) override;
+  void SetPasswordState(bool flag) override;
+
 private:
-    WeakPtr<Pattern> pattern_;
+  WeakPtr<Pattern> pattern_;
 };
 
 } // namespace OHOS::Ace::NG

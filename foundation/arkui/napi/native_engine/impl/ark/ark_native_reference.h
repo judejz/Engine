@@ -30,81 +30,73 @@ using panda::Local;
 using LocalScope = panda::LocalScope;
 
 enum class FinalizerState {
-    DESTRUCTION,
-    COLLECTION,
+  DESTRUCTION,
+  COLLECTION,
 };
 
 class ArkNativeReference : public NativeReference {
 public:
-    ArkNativeReference(ArkNativeEngine* engine,
-                       napi_value value,
-                       uint32_t initialRefcount,
-                       bool deleteSelf = false,
-                       NapiNativeFinalize napiCallback = nullptr,
-                       void* data = nullptr,
-                       void* hint = nullptr,
-                       bool isAsyncCall = false,
-                       size_t nativeBindingSize = 0);
-    ArkNativeReference(ArkNativeEngine* engine,
-                       Local<JSValueRef> value,
-                       uint32_t initialRefcount,
-                       bool deleteSelf,
-                       NapiNativeFinalize napiCallback,
-                       void* data,
-                       void* hint,
-                       bool isAsyncCall = false,
-                       size_t nativeBindingSize = 0);
-    ~ArkNativeReference() override;
+  ArkNativeReference(ArkNativeEngine *engine, napi_value value,
+                     uint32_t initialRefcount, bool deleteSelf = false,
+                     NapiNativeFinalize napiCallback = nullptr,
+                     void *data = nullptr, void *hint = nullptr,
+                     bool isAsyncCall = false, size_t nativeBindingSize = 0);
+  ArkNativeReference(ArkNativeEngine *engine, Local<JSValueRef> value,
+                     uint32_t initialRefcount, bool deleteSelf,
+                     NapiNativeFinalize napiCallback, void *data, void *hint,
+                     bool isAsyncCall = false, size_t nativeBindingSize = 0);
+  ~ArkNativeReference() override;
 
-    uint32_t Ref() override;
-    uint32_t Unref() override;
-    napi_value Get() override;
-    napi_value Get(NativeEngine* engine) override;
-    void* GetData() override;
-    operator napi_value() override;
-    void SetDeleteSelf() override;
-    bool GetDeleteSelf() const override;
-    uint32_t GetRefCount() override;
-    bool GetFinalRun() override;
-    napi_value GetNapiValue() override;
-    void ResetFinalizer()  override;
+  uint32_t Ref() override;
+  uint32_t Unref() override;
+  napi_value Get() override;
+  napi_value Get(NativeEngine *engine) override;
+  void *GetData() override;
+  operator napi_value() override;
+  void SetDeleteSelf() override;
+  bool GetDeleteSelf() const override;
+  uint32_t GetRefCount() override;
+  bool GetFinalRun() override;
+  napi_value GetNapiValue() override;
+  void ResetFinalizer() override;
 
 private:
-    inline void ArkNativeReferenceConstructor(uint32_t initialRefCount, bool deleteSelf)
-    {
-        if (initialRefCount == 0) {
-            value_.SetWeakCallback(reinterpret_cast<void*>(this), FreeGlobalCallBack, NativeFinalizeCallBack);
-        }
-
-        if (deleteSelf) {
-            NativeReferenceManager* referenceManager = engine_->GetReferenceManager();
-            if (referenceManager != nullptr) {
-                referenceManager->CreateHandler(this);
-            }
-        }
+  inline void ArkNativeReferenceConstructor(uint32_t initialRefCount,
+                                            bool deleteSelf) {
+    if (initialRefCount == 0) {
+      value_.SetWeakCallback(reinterpret_cast<void *>(this), FreeGlobalCallBack,
+                             NativeFinalizeCallBack);
     }
 
-    ArkNativeEngine* engine_;
-    Global<JSValueRef> value_;
-    uint32_t refCount_ {0};
-    bool deleteSelf_ {false};
-    bool isAsyncCall_ {false};
+    if (deleteSelf) {
+      NativeReferenceManager *referenceManager = engine_->GetReferenceManager();
+      if (referenceManager != nullptr) {
+        referenceManager->CreateHandler(this);
+      }
+    }
+  }
 
-    bool hasDelete_ {false};
-    bool finalRun_ {false};
-    NapiNativeFinalize napiCallback_ {nullptr};
-    void* data_ {nullptr};
-    void* hint_ {nullptr};
-    size_t nativeBindingSize_ {0};
+  ArkNativeEngine *engine_;
+  Global<JSValueRef> value_;
+  uint32_t refCount_{0};
+  bool deleteSelf_{false};
+  bool isAsyncCall_{false};
 
-    NativeReference* prev_ {nullptr};
-    NativeReference* next_ {nullptr};
+  bool hasDelete_{false};
+  bool finalRun_{false};
+  NapiNativeFinalize napiCallback_{nullptr};
+  void *data_{nullptr};
+  void *hint_{nullptr};
+  size_t nativeBindingSize_{0};
 
-    void FinalizeCallback(FinalizerState state);
+  NativeReference *prev_{nullptr};
+  NativeReference *next_{nullptr};
 
-    static void FreeGlobalCallBack(void* ref);
-    static void NativeFinalizeCallBack(void* ref);
-    friend class NativeReferenceManager;
+  void FinalizeCallback(FinalizerState state);
+
+  static void FreeGlobalCallBack(void *ref);
+  static void NativeFinalizeCallBack(void *ref);
+  friend class NativeReferenceManager;
 };
 
 #endif /* FOUNDATION_ACE_NAPI_NATIVE_ENGINE_ARK_NATIVE_REFERENCE_H */

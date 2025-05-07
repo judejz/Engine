@@ -22,63 +22,66 @@ TextInputClientHandler::TextInputClientHandler() = default;
 TextInputClientHandler::~TextInputClientHandler() = default;
 
 void TextInputClientHandler::UpdateEditingValue(
-    const int32_t clientId, const std::shared_ptr<TextEditingValue>& value, bool needFireChangeEvent)
-{
-    if (currentConnection_ && currentConnection_->GetClientId() == clientId) {
-        auto weak = AceType::WeakClaim(AceType::RawPtr(currentConnection_));
-        currentConnection_->GetTaskExecutor()->PostTask(
-            [weak, value, needFireChangeEvent]() {
-                auto currentConnection = weak.Upgrade();
-                if (currentConnection == nullptr) {
-                    LOGE("currentConnection is nullptr");
-                    return;
-                }
-                auto client = currentConnection->GetClient();
-                if (client) {
-                    client->UpdateEditingValue(value, needFireChangeEvent);
-                }
-            },
-            TaskExecutor::TaskType::UI, "ArkUI-XTextInputClientHandlerUpdateEditingValue");
-    }
+    const int32_t clientId, const std::shared_ptr<TextEditingValue> &value,
+    bool needFireChangeEvent) {
+  if (currentConnection_ && currentConnection_->GetClientId() == clientId) {
+    auto weak = AceType::WeakClaim(AceType::RawPtr(currentConnection_));
+    currentConnection_->GetTaskExecutor()->PostTask(
+        [weak, value, needFireChangeEvent]() {
+          auto currentConnection = weak.Upgrade();
+          if (currentConnection == nullptr) {
+            LOGE("currentConnection is nullptr");
+            return;
+          }
+          auto client = currentConnection->GetClient();
+          if (client) {
+            client->UpdateEditingValue(value, needFireChangeEvent);
+          }
+        },
+        TaskExecutor::TaskType::UI,
+        "ArkUI-XTextInputClientHandlerUpdateEditingValue");
+  }
 }
 
-void TextInputClientHandler::PerformAction(const int32_t clientId, const TextInputAction action)
-{
-    if (currentConnection_ && currentConnection_->GetClientId() == clientId) {
-        auto weak = AceType::WeakClaim(AceType::RawPtr(currentConnection_));
-        currentConnection_->GetTaskExecutor()->PostTask(
-            [weak, action] {
-                auto currentConnection = weak.Upgrade();
-                if (currentConnection == nullptr) {
-                    LOGE("currentConnection is nullptr");
-                    return;
-                }
-                auto client = currentConnection->GetClient();
-                if (client) {
-                    client->PerformAction(action, true);
-                }
-            },
-            TaskExecutor::TaskType::UI, "ArkUI-XTextInputClientHandlerPerformAction");
-    }
+void TextInputClientHandler::PerformAction(const int32_t clientId,
+                                           const TextInputAction action) {
+  if (currentConnection_ && currentConnection_->GetClientId() == clientId) {
+    auto weak = AceType::WeakClaim(AceType::RawPtr(currentConnection_));
+    currentConnection_->GetTaskExecutor()->PostTask(
+        [weak, action] {
+          auto currentConnection = weak.Upgrade();
+          if (currentConnection == nullptr) {
+            LOGE("currentConnection is nullptr");
+            return;
+          }
+          auto client = currentConnection->GetClient();
+          if (client) {
+            client->PerformAction(action, true);
+          }
+        },
+        TaskExecutor::TaskType::UI,
+        "ArkUI-XTextInputClientHandlerPerformAction");
+  }
 }
 
-void TextInputClientHandler::UpdateInputFilterErrorText(const int32_t clientId, const std::string& errorText)
-{
-    if (currentConnection_ && currentConnection_->GetClientId() == clientId) {
-        auto weak = AceType::WeakClaim(AceType::RawPtr(currentConnection_));
-        currentConnection_->GetTaskExecutor()->PostTask(
-            [weak, errorText] {
-                auto currentConnection = weak.Upgrade();
-                if (currentConnection == nullptr) {
-                    LOGE("currentConnection is nullptr");
-                    return;
-                }
-                auto client = currentConnection->GetClient();
-                if (client) {
-                    client->UpdateInputFilterErrorText(errorText);
-                }
-            },
-            TaskExecutor::TaskType::UI, "ArkUI-XTextInputClientHandlerUpdateInputFilterErrorText");
-    }
+void TextInputClientHandler::UpdateInputFilterErrorText(
+    const int32_t clientId, const std::string &errorText) {
+  if (currentConnection_ && currentConnection_->GetClientId() == clientId) {
+    auto weak = AceType::WeakClaim(AceType::RawPtr(currentConnection_));
+    currentConnection_->GetTaskExecutor()->PostTask(
+        [weak, errorText] {
+          auto currentConnection = weak.Upgrade();
+          if (currentConnection == nullptr) {
+            LOGE("currentConnection is nullptr");
+            return;
+          }
+          auto client = currentConnection->GetClient();
+          if (client) {
+            client->UpdateInputFilterErrorText(errorText);
+          }
+        },
+        TaskExecutor::TaskType::UI,
+        "ArkUI-XTextInputClientHandlerUpdateInputFilterErrorText");
+  }
 }
 } // namespace OHOS::Ace::Platform

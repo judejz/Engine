@@ -25,28 +25,27 @@
 namespace OHOS::Ace::NG {
 // CustomNodePattern is the class for custom component which has build function.
 class CustomNodePattern : public Pattern {
-    DECLARE_ACE_TYPE(CustomNodePattern, Pattern);
+  DECLARE_ACE_TYPE(CustomNodePattern, Pattern);
 
 public:
-    CustomNodePattern() = default;
-    ~CustomNodePattern() override = default;
+  CustomNodePattern() = default;
+  ~CustomNodePattern() override = default;
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<CustomNodeLayoutAlgorithm>(renderFunction_);
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<CustomNodeLayoutAlgorithm>(renderFunction_);
+  }
 
-    void SetRenderFunction(const RenderFunction& renderFunction)
-    {
-        renderFunction_ = renderFunction;
-    }
+  void SetRenderFunction(const RenderFunction &renderFunction) {
+    renderFunction_ = renderFunction;
+  }
 
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
 
 private:
-    RenderFunction renderFunction_;
+  RenderFunction renderFunction_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(CustomNodePattern);
+  ACE_DISALLOW_COPY_AND_MOVE(CustomNodePattern);
 };
 } // namespace OHOS::Ace::NG
 

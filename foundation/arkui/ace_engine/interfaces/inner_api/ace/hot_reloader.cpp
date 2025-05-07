@@ -15,33 +15,29 @@
 
 #include "interfaces/inner_api/ace/hot_reloader.h"
 
-#include "utils.h"
 #include "ace_forward_compatibility.h"
+#include "utils.h"
 
 namespace OHOS::Ace {
 
 using ReloadFunc = void (*)();
 constexpr char HOT_RELOAD_FUNC[] = "OHOS_ACE_HotReloadPage";
 
-void InitAceModule()
-{
-    LIBHANDLE handle = LOADLIB(AceForwardCompatibility::GetAceLibName());
-    if (handle == nullptr) {
-        return;
-    }
+void InitAceModule() {
+  LIBHANDLE handle = LOADLIB(AceForwardCompatibility::GetAceLibName());
+  if (handle == nullptr) {
+    return;
+  }
 
-    auto entry = reinterpret_cast<ReloadFunc>(LOADSYM(handle, HOT_RELOAD_FUNC));
-    if (entry == nullptr) {
-        FREELIB(handle);
-        return;
-    }
+  auto entry = reinterpret_cast<ReloadFunc>(LOADSYM(handle, HOT_RELOAD_FUNC));
+  if (entry == nullptr) {
+    FREELIB(handle);
+    return;
+  }
 
-    entry();
+  entry();
 }
 
-void HotReloader::HotReload()
-{
-    InitAceModule();
-}
+void HotReloader::HotReload() { InitAceModule(); }
 
 } // namespace OHOS::Ace

@@ -27,14 +27,14 @@
 namespace OHOS::Ace {
 class EffectComponentModel {
 public:
-    static EffectComponentModel* GetInstance();
-    virtual ~EffectComponentModel() = default;
+  static EffectComponentModel *GetInstance();
+  virtual ~EffectComponentModel() = default;
 
-    virtual void Create();
-    
+  virtual void Create();
+
 private:
-    static std::unique_ptr<EffectComponentModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<EffectComponentModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_EFFECT_COMPONENT_MODEL_H

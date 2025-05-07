@@ -24,11 +24,11 @@
 namespace OHOS::Ace::Platform {
 class JniAppModeConfig {
 public:
-    JniAppModeConfig() = delete;
-    ~JniAppModeConfig() = delete;
+  JniAppModeConfig() = delete;
+  ~JniAppModeConfig() = delete;
 
-    static bool Register();
-    static void InitAppMode(JNIEnv* env, jclass myclass);
+  static bool Register();
+  static void InitAppMode(JNIEnv *env, jclass myclass);
 };
 } // namespace OHOS::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_APP_MODE_CONFIG_H

@@ -21,46 +21,47 @@
 namespace OHOS {
 namespace Rosen {
 using namespace std;
-napi_value WebGLTransformFeedback::Constructor(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
-        return nullptr;
-    }
+napi_value WebGLTransformFeedback::Constructor(napi_env env,
+                                               napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
+    return nullptr;
+  }
 
-    unique_ptr<WebGLTransformFeedback> webGlTransformFeedback = make_unique<WebGLTransformFeedback>();
-    if (!NClass::SetEntityFor<WebGLTransformFeedback>(env, funcArg.GetThisVar(), move(webGlTransformFeedback))) {
-        LOGE("SetEntityFor webGlTransformFeedback failed.");
-        return nullptr;
-    }
-    return funcArg.GetThisVar();
+  unique_ptr<WebGLTransformFeedback> webGlTransformFeedback =
+      make_unique<WebGLTransformFeedback>();
+  if (!NClass::SetEntityFor<WebGLTransformFeedback>(
+          env, funcArg.GetThisVar(), move(webGlTransformFeedback))) {
+    LOGE("SetEntityFor webGlTransformFeedback failed.");
+    return nullptr;
+  }
+  return funcArg.GetThisVar();
 }
 
-bool WebGLTransformFeedback::Export(napi_env env, napi_value exports)
-{
-    vector<napi_property_descriptor> props = {};
+bool WebGLTransformFeedback::Export(napi_env env, napi_value exports) {
+  vector<napi_property_descriptor> props = {};
 
-    string className = GetClassName();
-    bool succ = false;
-    napi_value clas = nullptr;
-    tie(succ, clas) =
-        NClass::DefineClass(exports_.env_, className, WebGLTransformFeedback::Constructor, std::move(props));
-    if (!succ) {
-        LOGE("WebGLTransformFeedback defineClass failed.");
-        return false;
-    }
-    succ = NClass::SaveClass(exports_.env_, className, clas);
-    if (!succ) {
-        LOGE("WebGLTransformFeedback saveClass failed.");
-        return false;
-    }
+  string className = GetClassName();
+  bool succ = false;
+  napi_value clas = nullptr;
+  tie(succ, clas) = NClass::DefineClass(exports_.env_, className,
+                                        WebGLTransformFeedback::Constructor,
+                                        std::move(props));
+  if (!succ) {
+    LOGE("WebGLTransformFeedback defineClass failed.");
+    return false;
+  }
+  succ = NClass::SaveClass(exports_.env_, className, clas);
+  if (!succ) {
+    LOGE("WebGLTransformFeedback saveClass failed.");
+    return false;
+  }
 
-    return exports_.AddProp(className, clas);
+  return exports_.AddProp(className, clas);
 }
 
-string WebGLTransformFeedback::GetClassName()
-{
-    return WebGLTransformFeedback::className;
+string WebGLTransformFeedback::GetClassName() {
+  return WebGLTransformFeedback::className;
 }
 } // namespace Rosen
 } // namespace OHOS

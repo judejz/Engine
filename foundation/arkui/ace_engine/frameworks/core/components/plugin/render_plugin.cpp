@@ -16,64 +16,65 @@
 #include "core/components/plugin/render_plugin.h"
 
 namespace OHOS::Ace {
-void RenderPlugin::Update(const RefPtr<Component>& component)
-{
-    auto plugin = AceType::DynamicCast<PluginComponent>(component);
+void RenderPlugin::Update(const RefPtr<Component> &component) {
+  auto plugin = AceType::DynamicCast<PluginComponent>(component);
 
-    Dimension rootWidth = 0.0_vp;
-    Dimension rootHeight = 0.0_vp;
-    if (plugin) {
-        rootWidth = plugin->GetWidth();
-        rootHeight = plugin->GetHeight();
-    }
+  Dimension rootWidth = 0.0_vp;
+  Dimension rootHeight = 0.0_vp;
+  if (plugin) {
+    rootWidth = plugin->GetWidth();
+    rootHeight = plugin->GetHeight();
+  }
 
-    if (rootWidth_ == rootWidth && rootHeight_ == rootHeight) {
-        return;
-    }
-    rootWidth_ = rootWidth;
-    rootHeight_ = rootHeight;
+  if (rootWidth_ == rootWidth && rootHeight_ == rootHeight) {
+    return;
+  }
+  rootWidth_ = rootWidth;
+  rootHeight_ = rootHeight;
 
-    MarkNeedLayout();
+  MarkNeedLayout();
 }
 
-void RenderPlugin::PerformLayout()
-{
-    if (!NeedLayout()) {
-        return;
-    }
+void RenderPlugin::PerformLayout() {
+  if (!NeedLayout()) {
+    return;
+  }
 
-    if (rootWidth_.IsValid() && rootHeight_.IsValid()) {
-        drawSize_ = Size(NormalizePercentToPx(rootWidth_, false), NormalizePercentToPx(rootHeight_, true));
-    }
+  if (rootWidth_.IsValid() && rootHeight_.IsValid()) {
+    drawSize_ = Size(NormalizePercentToPx(rootWidth_, false),
+                     NormalizePercentToPx(rootHeight_, true));
+  }
 
-    auto pluginContext = GetSubPipelineContext();
-    auto context = GetContext().Upgrade();
-    if (pluginContext && context) {
-        pluginContext->SetRootSize(context->GetDensity(), drawSize_.Width(), drawSize_.Height());
-    }
+  auto pluginContext = GetSubPipelineContext();
+  auto context = GetContext().Upgrade();
+  if (pluginContext && context) {
+    pluginContext->SetRootSize(context->GetDensity(), drawSize_.Width(),
+                               drawSize_.Height());
+  }
 
-    SetLayoutSize(drawSize_);
-    SetNeedLayout(false);
-    MarkNeedRender();
+  SetLayoutSize(drawSize_);
+  SetNeedLayout(false);
+  MarkNeedRender();
 }
 
-bool RenderPlugin::TouchTest(const Point& globalPoint, const Point& parentLocalPoint,
-    const TouchRestrict& touchRestrict, TouchTestResult& result)
-{
-    Point transformPoint = GetTransformPoint(parentLocalPoint);
-    if (!InTouchRectList(transformPoint, GetTouchRectList())) {
-        return false;
-    }
-    auto subContext = GetSubPipelineContext();
-    if (!subContext) {
-        return false;
-    }
-    subContext->SetPluginEventOffset(GetGlobalOffset());
+bool RenderPlugin::TouchTest(const Point &globalPoint,
+                             const Point &parentLocalPoint,
+                             const TouchRestrict &touchRestrict,
+                             TouchTestResult &result) {
+  Point transformPoint = GetTransformPoint(parentLocalPoint);
+  if (!InTouchRectList(transformPoint, GetTouchRectList())) {
+    return false;
+  }
+  auto subContext = GetSubPipelineContext();
+  if (!subContext) {
+    return false;
+  }
+  subContext->SetPluginEventOffset(GetGlobalOffset());
 
-    auto context = GetContext().Upgrade();
-    if (context) {
-        context->SetTouchPipeline(WeakPtr<PipelineBase>(subContext));
-    }
-    return true;
+  auto context = GetContext().Upgrade();
+  if (context) {
+    context->SetTouchPipeline(WeakPtr<PipelineBase>(subContext));
+  }
+  return true;
 }
 }; // namespace OHOS::Ace

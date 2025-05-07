@@ -22,99 +22,102 @@
 using namespace OHOS::Rosen;
 
 struct OH_DisplaySoloist {
-    std::shared_ptr<SoloistId> soloistId_;
+  std::shared_ptr<SoloistId> soloistId_;
 };
 
-OH_DisplaySoloist* OH_DisplaySoloist_Create(bool useExclusiveThread)
-{
-    std::shared_ptr<SoloistId> soloistId = SoloistId::Create();
-    RSDisplaySoloistManager& soloistManager = RSDisplaySoloistManager::GetInstance();
-    soloistManager.InsertUseExclusiveThreadFlag(soloistId->GetId(), useExclusiveThread);
+OH_DisplaySoloist *OH_DisplaySoloist_Create(bool useExclusiveThread) {
+  std::shared_ptr<SoloistId> soloistId = SoloistId::Create();
+  RSDisplaySoloistManager &soloistManager =
+      RSDisplaySoloistManager::GetInstance();
+  soloistManager.InsertUseExclusiveThreadFlag(soloistId->GetId(),
+                                              useExclusiveThread);
 
-    OH_DisplaySoloist* displaySoloist = new OH_DisplaySoloist({ soloistId });
-    return displaySoloist;
+  OH_DisplaySoloist *displaySoloist = new OH_DisplaySoloist({soloistId});
+  return displaySoloist;
 }
 
-int32_t OH_DisplaySoloist_Destroy(OH_DisplaySoloist* displaySoloist)
-{
-    if (displaySoloist == nullptr) {
-        HGM_LOGE("%{public}s displaySoloist is nullptr", __func__);
-        return SOLOIST_ERROR;
-    }
+int32_t OH_DisplaySoloist_Destroy(OH_DisplaySoloist *displaySoloist) {
+  if (displaySoloist == nullptr) {
+    HGM_LOGE("%{public}s displaySoloist is nullptr", __func__);
+    return SOLOIST_ERROR;
+  }
 
-    if (displaySoloist->soloistId_ == nullptr) {
-        HGM_LOGE("%{public}s soloistId_ is nullptr", __func__);
-        return SOLOIST_ERROR;
-    }
+  if (displaySoloist->soloistId_ == nullptr) {
+    HGM_LOGE("%{public}s soloistId_ is nullptr", __func__);
+    return SOLOIST_ERROR;
+  }
 
-    SoloistIdType soloistId = displaySoloist->soloistId_->GetId();
-    RSDisplaySoloistManager& soloistManager = RSDisplaySoloistManager::GetInstance();
-    soloistManager.RemoveSoloist(soloistId);
+  SoloistIdType soloistId = displaySoloist->soloistId_->GetId();
+  RSDisplaySoloistManager &soloistManager =
+      RSDisplaySoloistManager::GetInstance();
+  soloistManager.RemoveSoloist(soloistId);
 
-    delete displaySoloist;
-    displaySoloist = nullptr;
-    return EXEC_SUCCESS;
+  delete displaySoloist;
+  displaySoloist = nullptr;
+  return EXEC_SUCCESS;
 }
 
-int32_t OH_DisplaySoloist_Start(OH_DisplaySoloist* displaySoloist,
-    OH_DisplaySoloist_FrameCallback callback, void* data)
-{
-    if (displaySoloist == nullptr) {
-        HGM_LOGE("%{public}s displaySoloist is nullptr", __func__);
-        return SOLOIST_ERROR;
-    }
+int32_t OH_DisplaySoloist_Start(OH_DisplaySoloist *displaySoloist,
+                                OH_DisplaySoloist_FrameCallback callback,
+                                void *data) {
+  if (displaySoloist == nullptr) {
+    HGM_LOGE("%{public}s displaySoloist is nullptr", __func__);
+    return SOLOIST_ERROR;
+  }
 
-    if (displaySoloist->soloistId_ == nullptr) {
-        HGM_LOGE("%{public}s soloistId_ is nullptr", __func__);
-        return SOLOIST_ERROR;
-    }
+  if (displaySoloist->soloistId_ == nullptr) {
+    HGM_LOGE("%{public}s soloistId_ is nullptr", __func__);
+    return SOLOIST_ERROR;
+  }
 
-    SoloistIdType soloistId = displaySoloist->soloistId_->GetId();
-    RSDisplaySoloistManager& soloistManager = RSDisplaySoloistManager::GetInstance();
-    soloistManager.InsertOnVsyncCallback(soloistId, callback, data);
-    soloistManager.Start(soloistId);
-    return EXEC_SUCCESS;
+  SoloistIdType soloistId = displaySoloist->soloistId_->GetId();
+  RSDisplaySoloistManager &soloistManager =
+      RSDisplaySoloistManager::GetInstance();
+  soloistManager.InsertOnVsyncCallback(soloistId, callback, data);
+  soloistManager.Start(soloistId);
+  return EXEC_SUCCESS;
 }
 
-int32_t OH_DisplaySoloist_Stop(OH_DisplaySoloist* displaySoloist)
-{
-    if (displaySoloist == nullptr) {
-        HGM_LOGE("%{public}s displaySoloist is nullptr", __func__);
-        return SOLOIST_ERROR;
-    }
+int32_t OH_DisplaySoloist_Stop(OH_DisplaySoloist *displaySoloist) {
+  if (displaySoloist == nullptr) {
+    HGM_LOGE("%{public}s displaySoloist is nullptr", __func__);
+    return SOLOIST_ERROR;
+  }
 
-    if (displaySoloist->soloistId_ == nullptr) {
-        HGM_LOGE("%{public}s soloistId_ is nullptr", __func__);
-        return SOLOIST_ERROR;
-    }
+  if (displaySoloist->soloistId_ == nullptr) {
+    HGM_LOGE("%{public}s soloistId_ is nullptr", __func__);
+    return SOLOIST_ERROR;
+  }
 
-    SoloistIdType soloistId = displaySoloist->soloistId_->GetId();
-    RSDisplaySoloistManager& soloistManager = RSDisplaySoloistManager::GetInstance();
-    soloistManager.Stop(soloistId);
-    return EXEC_SUCCESS;
+  SoloistIdType soloistId = displaySoloist->soloistId_->GetId();
+  RSDisplaySoloistManager &soloistManager =
+      RSDisplaySoloistManager::GetInstance();
+  soloistManager.Stop(soloistId);
+  return EXEC_SUCCESS;
 }
 
-int32_t OH_DisplaySoloist_SetExpectedFrameRateRange(OH_DisplaySoloist* displaySoloist,
-    DisplaySoloist_ExpectedRateRange* range)
-{
-    if (displaySoloist == nullptr || range == nullptr) {
-        HGM_LOGE("%{public}s displaySoloist or range is nullptr", __func__);
-        return SOLOIST_ERROR;
-    }
+int32_t OH_DisplaySoloist_SetExpectedFrameRateRange(
+    OH_DisplaySoloist *displaySoloist,
+    DisplaySoloist_ExpectedRateRange *range) {
+  if (displaySoloist == nullptr || range == nullptr) {
+    HGM_LOGE("%{public}s displaySoloist or range is nullptr", __func__);
+    return SOLOIST_ERROR;
+  }
 
-    if (displaySoloist->soloistId_ == nullptr) {
-        HGM_LOGE("%{public}s soloistId_ is nullptr", __func__);
-        return SOLOIST_ERROR;
-    }
+  if (displaySoloist->soloistId_ == nullptr) {
+    HGM_LOGE("%{public}s soloistId_ is nullptr", __func__);
+    return SOLOIST_ERROR;
+  }
 
-    FrameRateRange frameRateRange(range->min, range->max, range->expected);
-    if (!frameRateRange.IsValid()) {
-        HGM_LOGE("%{public}s ExpectedRateRange Error, please check.", __func__);
-        return SOLOIST_ERROR;
-    }
+  FrameRateRange frameRateRange(range->min, range->max, range->expected);
+  if (!frameRateRange.IsValid()) {
+    HGM_LOGE("%{public}s ExpectedRateRange Error, please check.", __func__);
+    return SOLOIST_ERROR;
+  }
 
-    SoloistIdType soloistId = displaySoloist->soloistId_->GetId();
-    RSDisplaySoloistManager& soloistManager = RSDisplaySoloistManager::GetInstance();
-    soloistManager.InsertFrameRateRange(soloistId, frameRateRange);
-    return EXEC_SUCCESS;
+  SoloistIdType soloistId = displaySoloist->soloistId_->GetId();
+  RSDisplaySoloistManager &soloistManager =
+      RSDisplaySoloistManager::GetInstance();
+  soloistManager.InsertFrameRateRange(soloistId, frameRateRange);
+  return EXEC_SUCCESS;
 }

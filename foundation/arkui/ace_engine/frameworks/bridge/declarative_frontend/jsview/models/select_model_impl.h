@@ -24,52 +24,55 @@
 namespace OHOS::Ace::Framework {
 class SelectModelImpl : public SelectModel {
 public:
-    void Create(const std::vector<SelectParam>& params) override;
-    void SetSelected(int32_t idx) override;
-    void SetValue(const std::string& value) override;
-    void SetFontSize(const Dimension& value) override;
-    void SetFontWeight(const FontWeight& value) override;
-    void SetFontFamily(const std::vector<std::string>& value) override;
-    void SetItalicFontStyle(const Ace::FontStyle& value) override;
-    void SetFontColor(const Color& color) override;
-    void SetSelectedOptionBgColor(const Color& color) override;
-    void SetSelectedOptionFontSize(const Dimension& value) override;
-    void SetSelectedOptionFontWeight(const FontWeight& value) override;
-    void SetSelectedOptionFontFamily(const std::vector<std::string>& value) override;
-    void SetSelectedOptionItalicFontStyle(const Ace::FontStyle& value) override;
-    void SetSelectedOptionFontColor(const Color& color) override;
-    void SetOptionBgColor(const Color& color) override;
-    void SetOptionFontSize(const Dimension& value) override;
-    void SetOptionFontWeight(const FontWeight& value) override;
-    void SetOptionFontFamily(const std::vector<std::string>& value) override;
-    void SetOptionItalicFontStyle(const Ace::FontStyle& value) override;
-    void SetOptionFontColor(const Color& color) override;
-    void SetOnSelect(NG::SelectEvent&& onSelect) override;
-    void SetWidth(Dimension& value) override;
-    void SetHeight(Dimension& value) override;
-    void SetSize(Dimension& width, Dimension& height) override;
-    void SetPaddings(const std::optional<CalcDimension>& top, const std::optional<CalcDimension>& bottom,
-        const std::optional<CalcDimension>& left, const std::optional<CalcDimension>& right) override;
-    void SetPadding(const CalcDimension& value) override;
-    void SetPaddingLeft(const CalcDimension& value) override;
-    void SetPaddingTop(const CalcDimension& value) override;
-    void SetPaddingRight(const CalcDimension& value) override;
-    void SetPaddingBottom(const CalcDimension& value) override;
-    void SetSpace(const Dimension& value) override;
-    void SetArrowPosition(const ArrowPosition value) override;
-    void SetMenuAlign(const MenuAlign& menuAlign) override;
-    void SetSelectChangeEvent(NG::SelectChangeEvent&& selectChangeEvent) override;
-    void SetValueChangeEvent(NG::ValueChangeEvent&& valueChangeEvent) override;
-    void SetOptionWidth(const Dimension& value) override;
-    void SetOptionHeight(const Dimension& value) override;
-    void SetOptionWidthFitTrigger(bool isFitTrigger) override;
-    void SetHasOptionWidth(bool haveOptionWidth) override;
-    void SetMenuBackgroundColor(const Color& color) override;
-    void SetMenuBackgroundBlurStyle(const BlurStyleOption& blurStyle) override;
-    void SetDivider(const NG::SelectDivider& divider) override {}
-    void SetControlSize(const std::optional<ControlSize>& controlSize) override {}
-    void SetLayoutDirection(TextDirection value) override;
-    ControlSize GetControlSize() override { return ControlSize{}; }
+  void Create(const std::vector<SelectParam> &params) override;
+  void SetSelected(int32_t idx) override;
+  void SetValue(const std::string &value) override;
+  void SetFontSize(const Dimension &value) override;
+  void SetFontWeight(const FontWeight &value) override;
+  void SetFontFamily(const std::vector<std::string> &value) override;
+  void SetItalicFontStyle(const Ace::FontStyle &value) override;
+  void SetFontColor(const Color &color) override;
+  void SetSelectedOptionBgColor(const Color &color) override;
+  void SetSelectedOptionFontSize(const Dimension &value) override;
+  void SetSelectedOptionFontWeight(const FontWeight &value) override;
+  void
+  SetSelectedOptionFontFamily(const std::vector<std::string> &value) override;
+  void SetSelectedOptionItalicFontStyle(const Ace::FontStyle &value) override;
+  void SetSelectedOptionFontColor(const Color &color) override;
+  void SetOptionBgColor(const Color &color) override;
+  void SetOptionFontSize(const Dimension &value) override;
+  void SetOptionFontWeight(const FontWeight &value) override;
+  void SetOptionFontFamily(const std::vector<std::string> &value) override;
+  void SetOptionItalicFontStyle(const Ace::FontStyle &value) override;
+  void SetOptionFontColor(const Color &color) override;
+  void SetOnSelect(NG::SelectEvent &&onSelect) override;
+  void SetWidth(Dimension &value) override;
+  void SetHeight(Dimension &value) override;
+  void SetSize(Dimension &width, Dimension &height) override;
+  void SetPaddings(const std::optional<CalcDimension> &top,
+                   const std::optional<CalcDimension> &bottom,
+                   const std::optional<CalcDimension> &left,
+                   const std::optional<CalcDimension> &right) override;
+  void SetPadding(const CalcDimension &value) override;
+  void SetPaddingLeft(const CalcDimension &value) override;
+  void SetPaddingTop(const CalcDimension &value) override;
+  void SetPaddingRight(const CalcDimension &value) override;
+  void SetPaddingBottom(const CalcDimension &value) override;
+  void SetSpace(const Dimension &value) override;
+  void SetArrowPosition(const ArrowPosition value) override;
+  void SetMenuAlign(const MenuAlign &menuAlign) override;
+  void SetSelectChangeEvent(NG::SelectChangeEvent &&selectChangeEvent) override;
+  void SetValueChangeEvent(NG::ValueChangeEvent &&valueChangeEvent) override;
+  void SetOptionWidth(const Dimension &value) override;
+  void SetOptionHeight(const Dimension &value) override;
+  void SetOptionWidthFitTrigger(bool isFitTrigger) override;
+  void SetHasOptionWidth(bool haveOptionWidth) override;
+  void SetMenuBackgroundColor(const Color &color) override;
+  void SetMenuBackgroundBlurStyle(const BlurStyleOption &blurStyle) override;
+  void SetDivider(const NG::SelectDivider &divider) override {}
+  void SetControlSize(const std::optional<ControlSize> &controlSize) override {}
+  void SetLayoutDirection(TextDirection value) override;
+  ControlSize GetControlSize() override { return ControlSize{}; }
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_SELECT_MODEL_IMPL_H

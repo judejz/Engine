@@ -21,109 +21,111 @@
 namespace OHOS::Ace {
 
 struct SvgRectAttribute : SvgBaseAttribute {
-    Dimension x;
-    Dimension y;
-    Dimension rx = -1.0_px;
-    Dimension ry = -1.0_px;
-    Dimension width;
-    Dimension height;
+  Dimension x;
+  Dimension y;
+  Dimension rx = -1.0_px;
+  Dimension ry = -1.0_px;
+  Dimension width;
+  Dimension height;
 };
 
 class SvgRectDeclaration : public SvgBaseDeclaration {
-    DECLARE_ACE_TYPE(SvgRectDeclaration, SvgBaseDeclaration);
+  DECLARE_ACE_TYPE(SvgRectDeclaration, SvgBaseDeclaration);
 
 public:
-    SvgRectDeclaration() = default;
-    ~SvgRectDeclaration() override = default;
-    void InitializeStyle() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
+  SvgRectDeclaration() = default;
+  ~SvgRectDeclaration() override = default;
+  void InitializeStyle() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
 
-    const Dimension& GetX() const
-    {
-        auto& attribute = static_cast<SvgRectAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.x;
-    }
+  const Dimension &GetX() const {
+    auto &attribute = static_cast<SvgRectAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.x;
+  }
 
-    const Dimension& GetY() const
-    {
-        auto& attribute = static_cast<SvgRectAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.y;
-    }
+  const Dimension &GetY() const {
+    auto &attribute = static_cast<SvgRectAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.y;
+  }
 
-    const Dimension& GetRx() const
-    {
-        auto& attribute = static_cast<SvgRectAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.rx;
-    }
+  const Dimension &GetRx() const {
+    auto &attribute = static_cast<SvgRectAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.rx;
+  }
 
-    const Dimension& GetRy() const
-    {
-        auto& attribute = static_cast<SvgRectAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.ry;
-    }
+  const Dimension &GetRy() const {
+    auto &attribute = static_cast<SvgRectAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.ry;
+  }
 
-    const Dimension& GetWidth() const
-    {
-        auto& attribute = static_cast<SvgRectAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.width;
-    }
+  const Dimension &GetWidth() const {
+    auto &attribute = static_cast<SvgRectAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.width;
+  }
 
-    const Dimension& GetHeight() const
-    {
-        auto& attribute = static_cast<SvgRectAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.height;
-    }
+  const Dimension &GetHeight() const {
+    auto &attribute = static_cast<SvgRectAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.height;
+  }
 
-    void SetX(const Dimension& x)
-    {
-        auto& attribute = MaybeResetAttribute<SvgRectAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.x = x;
-    }
+  void SetX(const Dimension &x) {
+    auto &attribute =
+        MaybeResetAttribute<SvgRectAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.x = x;
+  }
 
-    void SetY(const Dimension& y)
-    {
-        auto& attribute = MaybeResetAttribute<SvgRectAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.y = y;
-    }
+  void SetY(const Dimension &y) {
+    auto &attribute =
+        MaybeResetAttribute<SvgRectAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.y = y;
+  }
 
-    void SetRx(const Dimension& rx)
-    {
-        auto& attribute = MaybeResetAttribute<SvgRectAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        if (GreatOrEqual(rx.Value(), 0.0)) {
-            attribute.rx = rx;
-        }
+  void SetRx(const Dimension &rx) {
+    auto &attribute =
+        MaybeResetAttribute<SvgRectAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    if (GreatOrEqual(rx.Value(), 0.0)) {
+      attribute.rx = rx;
     }
+  }
 
-    void SetRy(const Dimension& ry)
-    {
-        auto& attribute = MaybeResetAttribute<SvgRectAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        if (GreatOrEqual(ry.Value(), 0.0)) {
-            attribute.ry = ry;
-        }
+  void SetRy(const Dimension &ry) {
+    auto &attribute =
+        MaybeResetAttribute<SvgRectAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    if (GreatOrEqual(ry.Value(), 0.0)) {
+      attribute.ry = ry;
     }
+  }
 
-    void SetWidth(const Dimension& width)
-    {
-        auto& attribute = MaybeResetAttribute<SvgRectAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        if (GreatOrEqual(width.Value(), 0.0)) {
-            attribute.width = width;
-        }
+  void SetWidth(const Dimension &width) {
+    auto &attribute =
+        MaybeResetAttribute<SvgRectAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    if (GreatOrEqual(width.Value(), 0.0)) {
+      attribute.width = width;
     }
+  }
 
-    void SetHeight(const Dimension& height)
-    {
-        auto& attribute = MaybeResetAttribute<SvgRectAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        if (GreatOrEqual(height.Value(), 0.0)) {
-            attribute.height = height;
-        }
+  void SetHeight(const Dimension &height) {
+    auto &attribute =
+        MaybeResetAttribute<SvgRectAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    if (GreatOrEqual(height.Value(), 0.0)) {
+      attribute.height = height;
     }
+  }
 
 protected:
-    void InitSpecialized() override;
+  void InitSpecialized() override;
 
 private:
-    bool SetSpecializedValue(const std::pair<std::string, std::string>& attr);
+  bool SetSpecializedValue(const std::pair<std::string, std::string> &attr);
 };
 
 } // namespace OHOS::Ace

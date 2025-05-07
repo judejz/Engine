@@ -23,17 +23,17 @@
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT BlankModel {
 public:
-    static BlankModel* GetInstance();
-    virtual ~BlankModel() = default;
+  static BlankModel *GetInstance();
+  virtual ~BlankModel() = default;
 
-    virtual void Create() = 0;
-    virtual void SetBlankMin(const Dimension& blankMin) = 0;
-    virtual void SetHeight(const Dimension& height) = 0;
-    virtual void SetColor(const Color& color) = 0;
+  virtual void Create() = 0;
+  virtual void SetBlankMin(const Dimension &blankMin) = 0;
+  virtual void SetHeight(const Dimension &height) = 0;
+  virtual void SetColor(const Color &color) = 0;
 
 private:
-    static std::unique_ptr<BlankModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<BlankModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 

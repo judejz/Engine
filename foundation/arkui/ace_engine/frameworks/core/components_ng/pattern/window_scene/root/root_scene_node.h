@@ -21,29 +21,28 @@
 
 namespace OHOS::Ace::NG {
 class RootSceneNode : public UINode {
-    DECLARE_ACE_TYPE(RootSceneNode, UINode);
+  DECLARE_ACE_TYPE(RootSceneNode, UINode);
 
 public:
-    static RefPtr<RootSceneNode> GetOrCreateRootSceneNode(int32_t nodeId)
-    {
-        auto node = ElementRegister::GetInstance()->GetSpecificItemById<RootSceneNode>(nodeId);
-        if (node) {
-            return node;
-        }
-        node = MakeRefPtr<RootSceneNode>(nodeId);
-        ElementRegister::GetInstance()->AddUINode(node);
-        return node;
+  static RefPtr<RootSceneNode> GetOrCreateRootSceneNode(int32_t nodeId) {
+    auto node =
+        ElementRegister::GetInstance()->GetSpecificItemById<RootSceneNode>(
+            nodeId);
+    if (node) {
+      return node;
     }
+    node = MakeRefPtr<RootSceneNode>(nodeId);
+    ElementRegister::GetInstance()->AddUINode(node);
+    return node;
+  }
 
-    explicit RootSceneNode(int32_t nodeId) : UINode(V2::ROOT_SCENE_ETS_TAG, nodeId) {}
-    ~RootSceneNode() override = default;
+  explicit RootSceneNode(int32_t nodeId)
+      : UINode(V2::ROOT_SCENE_ETS_TAG, nodeId) {}
+  ~RootSceneNode() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    ACE_DISALLOW_COPY_AND_MOVE(RootSceneNode);
+  ACE_DISALLOW_COPY_AND_MOVE(RootSceneNode);
 };
 } // namespace OHOS::Ace::NG
 

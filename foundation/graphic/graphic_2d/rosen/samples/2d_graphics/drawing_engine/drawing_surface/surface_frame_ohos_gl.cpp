@@ -19,27 +19,20 @@ namespace OHOS {
 namespace Rosen {
 SurfaceFrameOhosGl::SurfaceFrameOhosGl(int32_t width, int32_t height)
     : SurfaceFrameOhos(width, height), eglSurface_(EGL_NO_SURFACE),
-    colorSpace_(GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB)
-{
+      colorSpace_(GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB) {}
+
+SurfaceFrameOhosGl::~SurfaceFrameOhosGl() {}
+
+void SurfaceFrameOhosGl::SetColorSpace(GraphicColorGamut colorSpace) {
+  colorSpace_ = colorSpace;
 }
 
-SurfaceFrameOhosGl::~SurfaceFrameOhosGl()
-{
+GraphicColorGamut SurfaceFrameOhosGl::GetColorSpace() const {
+  return colorSpace_;
 }
 
-void SurfaceFrameOhosGl::SetColorSpace(GraphicColorGamut colorSpace)
-{
-    colorSpace_ = colorSpace;
-}
-
-GraphicColorGamut SurfaceFrameOhosGl::GetColorSpace() const
-{
-    return colorSpace_;
-}
-
-void SurfaceFrameOhosGl::SetSurface(EGLSurface surface)
-{
-    eglSurface_ = surface;
+void SurfaceFrameOhosGl::SetSurface(EGLSurface surface) {
+  eglSurface_ = surface;
 }
 } // namespace Rosen
 } // namespace OHOS

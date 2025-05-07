@@ -21,7 +21,7 @@
 namespace OHOS {
 namespace Rosen {
 enum class RSISurfaceCaptureCallbackInterfaceCode : CodeUnderlyingType {
-    ON_SURFACE_CAPTURE,
+  ON_SURFACE_CAPTURE,
 };
 } // namespace Rosen
 } // namespace OHOS

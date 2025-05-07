@@ -23,15 +23,12 @@ namespace Rosen {
 namespace Drawing {
 class SkiaOpListHandle : public OpListHandleImpl {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
 
-    SkiaOpListHandle() = default;
-    ~SkiaOpListHandle() override {}
+  SkiaOpListHandle() = default;
+  ~SkiaOpListHandle() override {}
 
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
-    }
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
 };
 } // namespace Drawing
 } // namespace Rosen

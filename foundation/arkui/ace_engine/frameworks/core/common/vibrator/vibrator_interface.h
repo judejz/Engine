@@ -24,9 +24,10 @@ namespace OHOS::Ace {
 
 class VibratorInterface {
 public:
-    virtual ~VibratorInterface() = default;
+  virtual ~VibratorInterface() = default;
 
-    virtual RefPtr<Vibrator> GetVibrator(const RefPtr<TaskExecutor>& taskExecutor) = 0;
+  virtual RefPtr<Vibrator>
+  GetVibrator(const RefPtr<TaskExecutor> &taskExecutor) = 0;
 };
 
 } // namespace OHOS::Ace

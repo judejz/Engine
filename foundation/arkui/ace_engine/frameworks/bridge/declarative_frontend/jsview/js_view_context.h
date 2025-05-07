@@ -22,22 +22,24 @@ namespace OHOS::Ace::Framework {
 
 class JSViewContext {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void JSAnimation(const JSCallbackInfo& info);
-    static void JSAnimateTo(const JSCallbackInfo& info);
-    static void JSAnimateToImmediately(const JSCallbackInfo& info);
-    static void JSKeyframeAnimateTo(const JSCallbackInfo& info);
-    static const AnimationOption CreateAnimation(const JSRef<JSObject>& animationArgs, bool isForm = false);
-    static RefPtr<Curve> ParseCurve(const JSRef<JSVal>& curveArgs, bool exceptSpring = false);
-    static void SetDynamicDimming(const JSCallbackInfo& info);
-    static void JSOpenBindSheet(const JSCallbackInfo& info);
-    static void JSUpdateBindSheet(const JSCallbackInfo& info);
-    static void JSCloseBindSheet(const JSCallbackInfo& info);
-    static void IsFollowingSystemFontScale(const JSCallbackInfo& info);
-    static void GetMaxFontScale(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void JSAnimation(const JSCallbackInfo &info);
+  static void JSAnimateTo(const JSCallbackInfo &info);
+  static void JSAnimateToImmediately(const JSCallbackInfo &info);
+  static void JSKeyframeAnimateTo(const JSCallbackInfo &info);
+  static const AnimationOption
+  CreateAnimation(const JSRef<JSObject> &animationArgs, bool isForm = false);
+  static RefPtr<Curve> ParseCurve(const JSRef<JSVal> &curveArgs,
+                                  bool exceptSpring = false);
+  static void SetDynamicDimming(const JSCallbackInfo &info);
+  static void JSOpenBindSheet(const JSCallbackInfo &info);
+  static void JSUpdateBindSheet(const JSCallbackInfo &info);
+  static void JSCloseBindSheet(const JSCallbackInfo &info);
+  static void IsFollowingSystemFontScale(const JSCallbackInfo &info);
+  static void GetMaxFontScale(const JSCallbackInfo &info);
 
 private:
-    static void AnimateToInner(const JSCallbackInfo& info, bool immediately);
+  static void AnimateToInner(const JSCallbackInfo &info, bool immediately);
 };
 
 } // namespace OHOS::Ace::Framework

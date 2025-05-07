@@ -18,5 +18,6 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectToolbar::InspectToolbar(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {}
+InspectToolbar::InspectToolbar(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 } // namespace OHOS::Ace::Framework

@@ -25,36 +25,31 @@
 namespace OHOS::Ace::Testing {
 class TestingImage {
 public:
-    TestingImage() = default;
-    ~TestingImage() = default;
+  TestingImage() = default;
+  ~TestingImage() = default;
 
-    virtual int GetWidth()
-    {
-        const int imageWidth = 100;
-        return imageWidth;
-    }
+  virtual int GetWidth() {
+    const int imageWidth = 100;
+    return imageWidth;
+  }
 
-    virtual int GetHeight()
-    {
-        const int imageHeight = 100;
-        return imageHeight;
-    }
+  virtual int GetHeight() {
+    const int imageHeight = 100;
+    return imageHeight;
+  }
 
-    virtual uint32_t GetUniqueID() const
-    {
-        const uint32_t id = 0;
-        return id;
-    }
+  virtual uint32_t GetUniqueID() const {
+    const uint32_t id = 0;
+    return id;
+  }
 
-    virtual bool BuildFromBitmap(const TestingBitmap& bitmap) const
-    {
-        return true;
-    }
+  virtual bool BuildFromBitmap(const TestingBitmap &bitmap) const {
+    return true;
+  }
 
-    bool MakeFromEncoded(const std::shared_ptr<TestingData>& data)
-    {
-        return true;
-    }
+  bool MakeFromEncoded(const std::shared_ptr<TestingData> &data) {
+    return true;
+  }
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_IMAGE_H

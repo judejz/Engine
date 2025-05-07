@@ -22,143 +22,136 @@
 
 namespace OHOS::Ace::NG {
 enum class OpacityAnimationType {
-    /*
-     * do not run opacity animation.
-     */
-    NONE = 0,
-    /*
-     *  run disappear animation.
-     */
-    DISAPPEAR,
-    /*
-     * run appear animation.
-     */
-    APPEAR,
+  /*
+   * do not run opacity animation.
+   */
+  NONE = 0,
+  /*
+   *  run disappear animation.
+   */
+  DISAPPEAR,
+  /*
+   * run appear animation.
+   */
+  APPEAR,
 };
 
 enum class HoverAnimationType {
-    /*
-     * do not run hover animation.
-     */
-    NONE = 0,
-    /*
-     *  run grow animation.
-     */
-    GROW,
-    /*
-     *  run shrink animation.
-     */
-    SHRINK,
+  /*
+   * do not run hover animation.
+   */
+  NONE = 0,
+  /*
+   *  run grow animation.
+   */
+  GROW,
+  /*
+   *  run shrink animation.
+   */
+  SHRINK,
 };
 
 class ScrollBarOverlayModifier : public OverlayModifier {
-    DECLARE_ACE_TYPE(ScrollBarOverlayModifier, OverlayModifier)
+  DECLARE_ACE_TYPE(ScrollBarOverlayModifier, OverlayModifier)
 
 public:
-    ScrollBarOverlayModifier(const OffsetF& barOffset = OffsetF(), const SizeF& barSize = SizeF());
+  ScrollBarOverlayModifier(const OffsetF &barOffset = OffsetF(),
+                           const SizeF &barSize = SizeF());
 
-    ~ScrollBarOverlayModifier() override = default;
+  ~ScrollBarOverlayModifier() override = default;
 
-    void onDraw(DrawingContext& drawingContext) override;
+  void onDraw(DrawingContext &drawingContext) override;
 
-    void SetOffset(const OffsetF& barOffset);
+  void SetOffset(const OffsetF &barOffset);
 
-    void SetSize(const SizeF& barSize);
+  void SetSize(const SizeF &barSize);
 
-    void SetRect(const Rect& barRect);
+  void SetRect(const Rect &barRect);
 
-    HoverAnimationType GetHoverAnimatingType() const
-    {
-        return hoverAnimatingType_;
-    }
+  HoverAnimationType GetHoverAnimatingType() const {
+    return hoverAnimatingType_;
+  }
 
-    void SetHoverAnimatingType(HoverAnimationType hoverAnimatingType)
-    {
-        hoverAnimatingType_ = hoverAnimatingType;
-    }
+  void SetHoverAnimatingType(HoverAnimationType hoverAnimatingType) {
+    hoverAnimatingType_ = hoverAnimatingType;
+  }
 
-    OpacityAnimationType GetOpacityAnimatingType() const
-    {
-        return opacityAnimatingType_;
-    }
+  OpacityAnimationType GetOpacityAnimatingType() const {
+    return opacityAnimatingType_;
+  }
 
-    void SetOpacityAnimatingType(OpacityAnimationType opacityAnimatingType)
-    {
-        opacityAnimatingType_ = opacityAnimatingType;
-    }
+  void SetOpacityAnimatingType(OpacityAnimationType opacityAnimatingType) {
+    opacityAnimatingType_ = opacityAnimatingType;
+  }
 
-    void SetOpacity(uint8_t opacity)
-    {
-        CHECK_NULL_VOID(opacity_);
-        opacity_->Set(opacity);
-    }
+  void SetOpacity(uint8_t opacity) {
+    CHECK_NULL_VOID(opacity_);
+    opacity_->Set(opacity);
+  }
 
-    uint8_t GetOpacity() const
-    {
-        CHECK_NULL_RETURN(opacity_, 0);
-        return opacity_->Get();
-    }
+  uint8_t GetOpacity() const {
+    CHECK_NULL_RETURN(opacity_, 0);
+    return opacity_->Get();
+  }
 
-    void StartBarAnimation(HoverAnimationType hoverAnimationType, OpacityAnimationType opacityAnimationType,
-        bool needAdaptAnimation, const Rect& barRect);
+  void StartBarAnimation(HoverAnimationType hoverAnimationType,
+                         OpacityAnimationType opacityAnimationType,
+                         bool needAdaptAnimation, const Rect &barRect);
 
-    void StartOpacityAnimation(OpacityAnimationType opacityAnimationType);
+  void StartOpacityAnimation(OpacityAnimationType opacityAnimationType);
 
-    void StartHoverAnimation(const Rect& barRect, HoverAnimationType hoverAnimationType);
+  void StartHoverAnimation(const Rect &barRect,
+                           HoverAnimationType hoverAnimationType);
 
-    void StartAdaptAnimation(const Rect& barRect, bool needAdaptAnimation);
+  void StartAdaptAnimation(const Rect &barRect, bool needAdaptAnimation);
 
-    void StopOpacityAnimation();
+  void StopOpacityAnimation();
 
-    void StopHoverAnimation();
+  void StopHoverAnimation();
 
-    void StopAdaptAnimation();
+  void StopAdaptAnimation();
 
-    void SetMainModeSize(const Size& size);
+  void SetMainModeSize(const Size &size);
 
-    void SetCrossModeSize(const Size& size);
+  void SetCrossModeSize(const Size &size);
 
-    void SetMainModeOffset(const Offset& offset);
+  void SetMainModeOffset(const Offset &offset);
 
-    void SetCrossModeOffset(const Offset& offset);
+  void SetCrossModeOffset(const Offset &offset);
 
-    void SetBarColor(Color barColor);
+  void SetBarColor(Color barColor);
 
-    void SetPositionMode(const PositionMode& positionMode)
-    {
-        positionMode_ = positionMode;
-    }
+  void SetPositionMode(const PositionMode &positionMode) {
+    positionMode_ = positionMode;
+  }
 
-    void SetScrollable(bool isScrollable)
-    {
-        isScrollable_ = isScrollable;
-    }
+  void SetScrollable(bool isScrollable) { isScrollable_ = isScrollable; }
 
 private:
-    Offset GetHoverOffset(const Size& size) const;
-    void CheckMainModeNearEqual();
-    // Animatable
-    RefPtr<AnimatablePropertyUint8> opacity_;
-    RefPtr<AnimatablePropertyFloat> barWidth_;
-    RefPtr<AnimatablePropertyFloat> barHeight_;
-    RefPtr<AnimatablePropertyFloat> barX_;
-    RefPtr<AnimatablePropertyFloat> barY_;
+  Offset GetHoverOffset(const Size &size) const;
+  void CheckMainModeNearEqual();
+  // Animatable
+  RefPtr<AnimatablePropertyUint8> opacity_;
+  RefPtr<AnimatablePropertyFloat> barWidth_;
+  RefPtr<AnimatablePropertyFloat> barHeight_;
+  RefPtr<AnimatablePropertyFloat> barX_;
+  RefPtr<AnimatablePropertyFloat> barY_;
 
-    // no Animatable
-    RefPtr<PropertyColor> barColor_;
-    bool isAdaptAnimationStop_ = true;
-    float lastMainModeHeight_ = 0.f;
-    float lastMainModeOffset_ = 0.f;
-    ACE_DISALLOW_COPY_AND_MOVE(ScrollBarOverlayModifier);
+  // no Animatable
+  RefPtr<PropertyColor> barColor_;
+  bool isAdaptAnimationStop_ = true;
+  float lastMainModeHeight_ = 0.f;
+  float lastMainModeOffset_ = 0.f;
+  ACE_DISALLOW_COPY_AND_MOVE(ScrollBarOverlayModifier);
 
-    std::shared_ptr<AnimationUtils::Animation> hoverAnimation_;
-    std::shared_ptr<AnimationUtils::Animation> opacityAnimation_;
-    std::shared_ptr<AnimationUtils::Animation> adaptAnimation_;
-    HoverAnimationType hoverAnimatingType_ = HoverAnimationType::NONE;
-    OpacityAnimationType opacityAnimatingType_ = OpacityAnimationType::NONE;
-    PositionMode positionMode_ = PositionMode::RIGHT;
+  std::shared_ptr<AnimationUtils::Animation> hoverAnimation_;
+  std::shared_ptr<AnimationUtils::Animation> opacityAnimation_;
+  std::shared_ptr<AnimationUtils::Animation> adaptAnimation_;
+  HoverAnimationType hoverAnimatingType_ = HoverAnimationType::NONE;
+  OpacityAnimationType opacityAnimatingType_ = OpacityAnimationType::NONE;
+  PositionMode positionMode_ = PositionMode::RIGHT;
 
-    bool isScrollable_ = true;
+  bool isScrollable_ = true;
 };
 } // namespace OHOS::Ace::NG
 

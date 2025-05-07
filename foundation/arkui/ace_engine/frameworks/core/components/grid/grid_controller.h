@@ -23,41 +23,34 @@
 namespace OHOS::Ace {
 
 class GridController : public AceType {
-    DECLARE_ACE_TYPE(GridController, AceType);
+  DECLARE_ACE_TYPE(GridController, AceType);
 
 public:
-    GridController() = default;
-    ~GridController() override = default;
+  GridController() = default;
+  ~GridController() override = default;
 
-    void SetInitialIndex(int32_t index)
-    {
-        if (index >= 0) {
-            initialIndex_ = index;
-        }
+  void SetInitialIndex(int32_t index) {
+    if (index >= 0) {
+      initialIndex_ = index;
     }
+  }
 
-    int32_t GetInitialIndex() const
-    {
-        return initialIndex_;
-    }
+  int32_t GetInitialIndex() const { return initialIndex_; }
 
-    int32_t GetCurrentIndex() const;
-    double GetCurrentPosition() const;
-    void JumpTo(double position);
-    void AnimateTo(double position, float duration, const RefPtr<Curve>& curve);
-    void JumpTo(int32_t index);
-    void AnimateTo(int32_t index, float duration, const RefPtr<Curve>& curve);
-    void ScrollBy(int32_t pixelX, int32_t pixelY, bool smooth);
+  int32_t GetCurrentIndex() const;
+  double GetCurrentPosition() const;
+  void JumpTo(double position);
+  void AnimateTo(double position, float duration, const RefPtr<Curve> &curve);
+  void JumpTo(int32_t index);
+  void AnimateTo(int32_t index, float duration, const RefPtr<Curve> &curve);
+  void ScrollBy(int32_t pixelX, int32_t pixelY, bool smooth);
 
-    // Will be called by RenderGrid when update.
-    void SetGridNode(const WeakPtr<RenderNode>& grid)
-    {
-        grid_ = grid;
-    }
+  // Will be called by RenderGrid when update.
+  void SetGridNode(const WeakPtr<RenderNode> &grid) { grid_ = grid; }
 
 private:
-    int32_t initialIndex_ = DEFAULT_INITIAL_ITEM;
-    WeakPtr<RenderNode> grid_;
+  int32_t initialIndex_ = DEFAULT_INITIAL_ITEM;
+  WeakPtr<RenderNode> grid_;
 };
 
 } // namespace OHOS::Ace

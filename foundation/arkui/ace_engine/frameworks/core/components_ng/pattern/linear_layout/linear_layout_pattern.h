@@ -25,56 +25,40 @@
 namespace OHOS::Ace::NG {
 // PagePattern is the base class for page render node.
 class LinearLayoutPattern : virtual public Pattern {
-    DECLARE_ACE_TYPE(LinearLayoutPattern, Pattern);
+  DECLARE_ACE_TYPE(LinearLayoutPattern, Pattern);
 
 public:
-    explicit LinearLayoutPattern(bool isVertical) : isVertical_(isVertical) {};
-    ~LinearLayoutPattern() override = default;
+  explicit LinearLayoutPattern(bool isVertical) : isVertical_(isVertical){};
+  ~LinearLayoutPattern() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  bool IsAtomicNode() const override { return false; }
 
-    bool IsNeedPercent() const override
-    {
-        return true;
-    }
+  bool IsNeedPercent() const override { return true; }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<LinearLayoutProperty>(isVertical_);
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<LinearLayoutProperty>(isVertical_);
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<LinearLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<LinearLayoutAlgorithm>();
+  }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::SCOPE, true};
+  }
 
-    ScopeFocusAlgorithm GetScopeFocusAlgorithm() override
-    {
-        return { isVertical_, true, ScopeType::FLEX };
-    }
+  ScopeFocusAlgorithm GetScopeFocusAlgorithm() override {
+    return {isVertical_, true, ScopeType::FLEX};
+  }
 
-    bool GetIsVertical() const
-    {
-        return isVertical_;
-    }
+  bool GetIsVertical() const { return isVertical_; }
 
-    bool IsNeedInitClickEventRecorder() const override
-    {
-        return true;
-    }
+  bool IsNeedInitClickEventRecorder() const override { return true; }
 
 private:
-    bool isVertical_ = false;
+  bool isVertical_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(LinearLayoutPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(LinearLayoutPattern);
 };
 } // namespace OHOS::Ace::NG
 

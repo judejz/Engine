@@ -20,43 +20,47 @@
 
 using namespace OHOS;
 
-void BootCompatibleDisplayStrategy::Display(int32_t duration, std::vector<BootAnimationConfig>& configs)
-{
-    LOGI("BootCompatibleDisplayStrategy START");
-    if (configs.size() != 1) {
-        LOGE("config size error");
-        return;
+void BootCompatibleDisplayStrategy::Display(
+    int32_t duration, std::vector<BootAnimationConfig> &configs) {
+  LOGI("BootCompatibleDisplayStrategy START");
+  if (configs.size() != 1) {
+    LOGE("config size error");
+    return;
+  }
+
+  Rosen::RSInterfaces &interface = Rosen::RSInterfaces::GetInstance();
+  for (auto &config : configs) {
+    config.screenId = interface.GetDefaultScreenId();
+    if (config.rotateScreenId >= 0) {
+      config.screenId = interface.GetActiveScreenId();
+      if (config.screenId > 0) {
+        interface.SetScreenPowerStatus(
+            0, Rosen::ScreenPowerStatus::POWER_STATUS_OFF_FAKE);
+        interface.SetScreenPowerStatus(
+            config.screenId, Rosen::ScreenPowerStatus::POWER_STATUS_ON);
+        config.rotateDegree = 0;
+        config.videoDefaultPath = config.videoExtraPath;
+      }
+    } else {
+      interface.SetScreenPowerStatus(config.screenId,
+                                     Rosen::ScreenPowerStatus::POWER_STATUS_ON);
     }
 
-    Rosen::RSInterfaces& interface = Rosen::RSInterfaces::GetInstance();
-    for (auto& config : configs) {
-        config.screenId = interface.GetDefaultScreenId();
-        if (config.rotateScreenId >= 0) {
-            config.screenId = interface.GetActiveScreenId();
-            if (config.screenId > 0) {
-                interface.SetScreenPowerStatus(0, Rosen::ScreenPowerStatus::POWER_STATUS_OFF_FAKE);
-                interface.SetScreenPowerStatus(config.screenId, Rosen::ScreenPowerStatus::POWER_STATUS_ON);
-                config.rotateDegree = 0;
-                config.videoDefaultPath = config.videoExtraPath;
-            }
-        } else {
-            interface.SetScreenPowerStatus(config.screenId, Rosen::ScreenPowerStatus::POWER_STATUS_ON);
-        }
+    Rosen::RSScreenModeInfo modeInfo =
+        interface.GetScreenActiveMode(config.screenId);
+    int32_t screenWidth = modeInfo.GetScreenWidth();
+    int32_t screenHeight = modeInfo.GetScreenHeight();
+    operator_ = std::make_shared<BootAnimationOperation>();
+    operator_->Init(config, screenWidth, screenHeight, duration);
+    operator_->GetThread().join();
 
-        Rosen::RSScreenModeInfo modeInfo = interface.GetScreenActiveMode(config.screenId);
-        int32_t screenWidth = modeInfo.GetScreenWidth();
-        int32_t screenHeight = modeInfo.GetScreenHeight();
-        operator_ = std::make_shared<BootAnimationOperation>();
-        operator_->Init(config, screenWidth, screenHeight, duration);
-        operator_->GetThread().join();
-
-        if (CheckNeedOtaCompile()) {
-            bootCompileProgress_ = std::make_shared<BootCompileProgress>();
-            bootCompileProgress_->Init(config);
-        }
+    if (CheckNeedOtaCompile()) {
+      bootCompileProgress_ = std::make_shared<BootCompileProgress>();
+      bootCompileProgress_->Init(config);
     }
+  }
 
-    while (!CheckExitAnimation()) {
-        usleep(SLEEP_TIME_US);
-    }
+  while (!CheckExitAnimation()) {
+    usleep(SLEEP_TIME_US);
+  }
 }

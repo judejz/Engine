@@ -24,78 +24,67 @@
 
 namespace OHOS::Ace::NG {
 
-using DialogEvent = std::function<void(const std::string&)>;
+using DialogEvent = std::function<void(const std::string &)>;
 using DialogCancelEvent = std::function<void()>;
-using DialogGestureEvent = std::function<void(const GestureEvent& info)>;
-using SelectedChangeEvent = std::function<void(const std::string&)>;
-using RequestDataEvent = std::function<void(const std::string&)>;
+using DialogGestureEvent = std::function<void(const GestureEvent &info)>;
+using SelectedChangeEvent = std::function<void(const std::string &)>;
+using RequestDataEvent = std::function<void(const std::string &)>;
 
 class CalendarEventHub : public EventHub {
-    DECLARE_ACE_TYPE(CalendarEventHub, EventHub)
+  DECLARE_ACE_TYPE(CalendarEventHub, EventHub)
 
 public:
-    CalendarEventHub() = default;
-    ~CalendarEventHub() override = default;
+  CalendarEventHub() = default;
+  ~CalendarEventHub() override = default;
 
-    void SetSelectedChangeEvent(const SelectedChangeEvent& selectedChangeEvent)
-    {
-        changeEvent_ = selectedChangeEvent;
-    }
+  void SetSelectedChangeEvent(const SelectedChangeEvent &selectedChangeEvent) {
+    changeEvent_ = selectedChangeEvent;
+  }
 
-    void UpdateSelectedChangeEvent(const std::string& info) const
-    {
-        if (changeEvent_) {
-            changeEvent_(info);
-        }
+  void UpdateSelectedChangeEvent(const std::string &info) const {
+    if (changeEvent_) {
+      changeEvent_(info);
     }
-    void SetOnRequestDataEvent(RequestDataEvent&& requestDataEvent)
-    {
-        requestDataEvent_ = std::move(requestDataEvent);
-    }
+  }
+  void SetOnRequestDataEvent(RequestDataEvent &&requestDataEvent) {
+    requestDataEvent_ = std::move(requestDataEvent);
+  }
 
-    const RequestDataEvent& GetOnRequestDataEvent()
-    {
-        return requestDataEvent_;
-    }
+  const RequestDataEvent &GetOnRequestDataEvent() { return requestDataEvent_; }
 
-    void UpdateRequestDataEvent(const std::string& info) const
-    {
-        if (requestDataEvent_) {
-            requestDataEvent_(info);
-        }
+  void UpdateRequestDataEvent(const std::string &info) const {
+    if (requestDataEvent_) {
+      requestDataEvent_(info);
     }
+  }
 
-    void SetDialogChange(DialogEvent&& onChange)
-    {
-        dialogChangeEvent_ = std::move(onChange);
-    }
+  void SetDialogChange(DialogEvent &&onChange) {
+    dialogChangeEvent_ = std::move(onChange);
+  }
 
-    void FireDialogChangeEvent(const std::string& info) const
-    {
-        if (dialogChangeEvent_) {
-            dialogChangeEvent_(info);
-        }
+  void FireDialogChangeEvent(const std::string &info) const {
+    if (dialogChangeEvent_) {
+      dialogChangeEvent_(info);
     }
+  }
 
-    void SetDialogAcceptEvent(DialogEvent&& onAccept)
-    {
-        dialogAcceptEvent_ = std::move(onAccept);
-    }
+  void SetDialogAcceptEvent(DialogEvent &&onAccept) {
+    dialogAcceptEvent_ = std::move(onAccept);
+  }
 
-    void FireDialogAcceptEvent(const std::string& info) const
-    {
-        if (dialogAcceptEvent_) {
-            dialogAcceptEvent_(info);
-        }
+  void FireDialogAcceptEvent(const std::string &info) const {
+    if (dialogAcceptEvent_) {
+      dialogAcceptEvent_(info);
     }
+  }
 
 private:
-    SelectedChangeEvent changeEvent_;
-    RequestDataEvent requestDataEvent_;
-    DialogEvent dialogChangeEvent_;
-    DialogEvent dialogAcceptEvent_;
+  SelectedChangeEvent changeEvent_;
+  RequestDataEvent requestDataEvent_;
+  DialogEvent dialogChangeEvent_;
+  DialogEvent dialogAcceptEvent_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(CalendarEventHub);
+  ACE_DISALLOW_COPY_AND_MOVE(CalendarEventHub);
 };
 
 } // namespace OHOS::Ace::NG

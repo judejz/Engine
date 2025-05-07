@@ -30,28 +30,28 @@ class PixelMap;
 namespace OHOS::Ace::Napi {
 class JsComponentSnapshot {
 public:
-    JsComponentSnapshot(napi_env env, napi_callback_info info);
+  JsComponentSnapshot(napi_env env, napi_callback_info info);
 
-    bool CheckArgs(napi_valuetype firstArgType);
+  bool CheckArgs(napi_valuetype firstArgType);
 
-    auto CreateCallback(napi_value* result);
+  auto CreateCallback(napi_value *result);
 
-    napi_value GetArgv(int32_t idx);
+  napi_value GetArgv(int32_t idx);
 
-    void ParseParamForBuilder(NG::SnapshotParam& param);
+  void ParseParamForBuilder(NG::SnapshotParam &param);
 
-    void ParseParamForGet(NG::SnapshotOptions& options);
+  void ParseParamForGet(NG::SnapshotOptions &options);
 
-    void ParseParam(int32_t idx, NG::SnapshotParam& param);
+  void ParseParam(int32_t idx, NG::SnapshotParam &param);
 
-    void ParseOptions(int32_t idx, NG::SnapshotOptions& options);
+  void ParseOptions(int32_t idx, NG::SnapshotOptions &options);
 
-    static constexpr int32_t ARGC_MAX = 5;
+  static constexpr int32_t ARGC_MAX = 5;
 
 private:
-    napi_env env_ = nullptr;
-    napi_value argv_[ARGC_MAX] { nullptr };
-    size_t argc_ = ARGC_MAX;
+  napi_env env_ = nullptr;
+  napi_value argv_[ARGC_MAX]{nullptr};
+  size_t argc_ = ARGC_MAX;
 };
 } // namespace OHOS::Ace::Napi
 

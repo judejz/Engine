@@ -15,62 +15,58 @@
 
 #include "core/interfaces/native/node/hyperlink_modifier.h"
 #include "core/components/hyperlink/hyperlink_theme.h"
+#include "core/components/theme/theme_manager.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/hyperlink/hyperlink_model_ng.h"
 #include "core/pipeline_ng/pipeline_context.h"
-#include "core/components/theme/theme_manager.h"
 
 namespace OHOS::Ace::NG {
-void SetHyperlinkColor(ArkUINodeHandle node, uint32_t color)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    HyperlinkModelNG::SetColor(frameNode, Color(color));
+void SetHyperlinkColor(ArkUINodeHandle node, uint32_t color) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  HyperlinkModelNG::SetColor(frameNode, Color(color));
 }
 
-void ResetHyperlinkColor(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto context = frameNode->GetContext();
-    CHECK_NULL_VOID(context);
-    auto themeManager = context->GetThemeManager();
-    CHECK_NULL_VOID(themeManager);
-    auto hyperlinkTheme = themeManager->GetTheme<HyperlinkTheme>();
-    CHECK_NULL_VOID(hyperlinkTheme);
+void ResetHyperlinkColor(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  auto context = frameNode->GetContext();
+  CHECK_NULL_VOID(context);
+  auto themeManager = context->GetThemeManager();
+  CHECK_NULL_VOID(themeManager);
+  auto hyperlinkTheme = themeManager->GetTheme<HyperlinkTheme>();
+  CHECK_NULL_VOID(hyperlinkTheme);
 
-    HyperlinkModelNG::SetColor(frameNode, Color(hyperlinkTheme->GetTextColor()));
+  HyperlinkModelNG::SetColor(frameNode, Color(hyperlinkTheme->GetTextColor()));
 }
 
-void SetHyperlinkDraggable(ArkUINodeHandle node, ArkUI_Bool draggable)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    HyperlinkModelNG::SetDraggable(frameNode, draggable);
+void SetHyperlinkDraggable(ArkUINodeHandle node, ArkUI_Bool draggable) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  HyperlinkModelNG::SetDraggable(frameNode, draggable);
 }
 
-void ResetHyperlinkDraggable(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    HyperlinkModelNG::SetDraggable(frameNode, false);
+void ResetHyperlinkDraggable(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_VOID(frameNode);
+  HyperlinkModelNG::SetDraggable(frameNode, false);
 }
 
 namespace NodeModifier {
-const ArkUIHyperlinkModifier* GetHyperlinkModifier()
-{
-    static const ArkUIHyperlinkModifier modifier = { SetHyperlinkColor, ResetHyperlinkColor, SetHyperlinkDraggable,
-        ResetHyperlinkDraggable };
+const ArkUIHyperlinkModifier *GetHyperlinkModifier() {
+  static const ArkUIHyperlinkModifier modifier = {
+      SetHyperlinkColor, ResetHyperlinkColor, SetHyperlinkDraggable,
+      ResetHyperlinkDraggable};
 
-    return &modifier;
+  return &modifier;
 }
 
-const CJUIHyperlinkModifier* GetCJUIHyperlinkModifier()
-{
-    static const CJUIHyperlinkModifier modifier = { SetHyperlinkColor, ResetHyperlinkColor, SetHyperlinkDraggable,
-        ResetHyperlinkDraggable };
+const CJUIHyperlinkModifier *GetCJUIHyperlinkModifier() {
+  static const CJUIHyperlinkModifier modifier = {
+      SetHyperlinkColor, ResetHyperlinkColor, SetHyperlinkDraggable,
+      ResetHyperlinkDraggable};
 
-    return &modifier;
+  return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

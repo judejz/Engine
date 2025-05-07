@@ -20,11 +20,11 @@
 
 namespace OHOS::Ace {
 class TextClockElement : public RenderElement {
-    DECLARE_ACE_TYPE(TextClockElement, RenderElement);
+  DECLARE_ACE_TYPE(TextClockElement, RenderElement);
 
 public:
-    TextClockElement() = default;
-    ~TextClockElement() override = default;
+  TextClockElement() = default;
+  ~TextClockElement() override = default;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXT_CLOCK_TEXT_CLOCK_ELEMENT_H

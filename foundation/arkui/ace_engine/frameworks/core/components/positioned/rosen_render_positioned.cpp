@@ -19,20 +19,19 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderPositioned::Update(const RefPtr<Component>& component)
-{
-    RenderPositioned::Update(component);
-    auto context = context_.Upgrade();
-    auto rsNode = GetRSNode();
-    if (context && rsNode) {
-        auto dipScale = context->GetDipScale();
-        if (hasLeft_) {
-            rsNode->SetFramePositionX(left_.ConvertToPx(dipScale));
-        }
-        if (hasTop_) {
-            rsNode->SetFramePositionY(top_.ConvertToPx(dipScale));
-        }
+void RosenRenderPositioned::Update(const RefPtr<Component> &component) {
+  RenderPositioned::Update(component);
+  auto context = context_.Upgrade();
+  auto rsNode = GetRSNode();
+  if (context && rsNode) {
+    auto dipScale = context->GetDipScale();
+    if (hasLeft_) {
+      rsNode->SetFramePositionX(left_.ConvertToPx(dipScale));
     }
+    if (hasTop_) {
+      rsNode->SetFramePositionY(top_.ConvertToPx(dipScale));
+    }
+  }
 }
 
 } // namespace OHOS::Ace

@@ -28,36 +28,44 @@ namespace OHOS::Ace::Framework {
 
 class DOMTextFieldUtil final {
 public:
-    DOMTextFieldUtil() = delete;
-    ~DOMTextFieldUtil() = delete;
+  DOMTextFieldUtil() = delete;
+  ~DOMTextFieldUtil() = delete;
 
-    static RefPtr<TextFieldComponent> CreateComponentAndSetChildAttr(const RefPtr<BoxComponent>& boxComponent,
-        const std::string& type, const std::map<std::string, std::string>& attrs, const DOMInput& node);
+  static RefPtr<TextFieldComponent> CreateComponentAndSetChildAttr(
+      const RefPtr<BoxComponent> &boxComponent, const std::string &type,
+      const std::map<std::string, std::string> &attrs, const DOMInput &node);
 
-    static void SetChildAttr(const RefPtr<TextFieldComponent>& component, const RefPtr<BoxComponent>& boxComponent,
-        const std::string& type, const std::map<std::string, std::string>& attrs);
+  static void SetChildAttr(const RefPtr<TextFieldComponent> &component,
+                           const RefPtr<BoxComponent> &boxComponent,
+                           const std::string &type,
+                           const std::map<std::string, std::string> &attrs);
 
-    static void SetChildStyle(const RefPtr<BoxComponent>& boxComponent, const RefPtr<TextFieldComponent>& component,
-        const std::map<std::string, std::string>& styles, const Border& boxBorder, const DOMInput& node);
+  static void SetChildStyle(const RefPtr<BoxComponent> &boxComponent,
+                            const RefPtr<TextFieldComponent> &component,
+                            const std::map<std::string, std::string> &styles,
+                            const Border &boxBorder, const DOMInput &node);
 
-    static void UpdateDecorationStyle(const RefPtr<BoxComponent>& boxComponent,
-        const RefPtr<TextFieldComponent>& component, const Border& boxBorder, bool hasBoxRadius);
+  static void UpdateDecorationStyle(const RefPtr<BoxComponent> &boxComponent,
+                                    const RefPtr<TextFieldComponent> &component,
+                                    const Border &boxBorder, bool hasBoxRadius);
 
-    static void AddChildEvent(const RefPtr<TextFieldComponent>& component, int32_t pageId, const std::string& nodeId,
-        const std::vector<std::string>& events);
+  static void AddChildEvent(const RefPtr<TextFieldComponent> &component,
+                            int32_t pageId, const std::string &nodeId,
+                            const std::vector<std::string> &events);
 
-    static void InitDefaultValue(const RefPtr<BoxComponent>& boxComponent,
-                                 const RefPtr<TextFieldComponent>& component, const RefPtr<TextFieldTheme>& theme);
+  static void InitDefaultValue(const RefPtr<BoxComponent> &boxComponent,
+                               const RefPtr<TextFieldComponent> &component,
+                               const RefPtr<TextFieldTheme> &theme);
 
-    static void SetDisableStyle(
-        const RefPtr<TextFieldComponent>& component, const RefPtr<TextFieldTheme>& theme);
+  static void SetDisableStyle(const RefPtr<TextFieldComponent> &component,
+                              const RefPtr<TextFieldTheme> &theme);
 
-    static void InitController(const RefPtr<TextFieldComponent>& component);
+  static void InitController(const RefPtr<TextFieldComponent> &component);
 
-    static bool IsRadiusStyle(const std::string& style);
+  static bool IsRadiusStyle(const std::string &style);
 
 private:
-    static Radius defaultRadius_;
+  static Radius defaultRadius_;
 };
 
 } // namespace OHOS::Ace::Framework

@@ -25,25 +25,33 @@ namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
 struct ScoredSpan {
-    VariantSpan span;
-    double preBreak;
-    double postBreak;
-    double score;
-    int32_t prev;
+  VariantSpan span;
+  double preBreak;
+  double postBreak;
+  double score;
+  int32_t prev;
 };
 
 class LineBreaker {
 public:
-    static std::vector<LineMetrics> BreakLines(std::vector<VariantSpan> &spans,
-        const TypographyStyle &tstyle, const double widthLimit, const std::vector<float> &indents) noexcept(false);
-    static std::vector<struct ScoredSpan> GenerateScoreSpans(const std::vector<VariantSpan> &spans) noexcept(false);
-    static void DoBreakLines(std::vector<struct ScoredSpan> &scoredSpans, const double widthLimit,
-        const TypographyStyle &tstyle, const std::vector<float> &indents) noexcept(false);
-    static std::vector<int32_t> GenerateBreaks(std::vector<VariantSpan> &spans,
-        const std::vector<struct ScoredSpan> &scoredSpans) noexcept(false);
-    static std::vector<LineMetrics> GenerateLineMetrics(const double widthLimit, std::vector<VariantSpan> &spans,
-        std::vector<int32_t> &breaks, const std::vector<float> &indents) noexcept(false);
-    static void ProcessHardBreak(std::vector<LineMetrics> &lineMetrics);
+  static std::vector<LineMetrics>
+  BreakLines(std::vector<VariantSpan> &spans, const TypographyStyle &tstyle,
+             const double widthLimit,
+             const std::vector<float> &indents) noexcept(false);
+  static std::vector<struct ScoredSpan>
+  GenerateScoreSpans(const std::vector<VariantSpan> &spans) noexcept(false);
+  static void DoBreakLines(std::vector<struct ScoredSpan> &scoredSpans,
+                           const double widthLimit,
+                           const TypographyStyle &tstyle,
+                           const std::vector<float> &indents) noexcept(false);
+  static std::vector<int32_t> GenerateBreaks(
+      std::vector<VariantSpan> &spans,
+      const std::vector<struct ScoredSpan> &scoredSpans) noexcept(false);
+  static std::vector<LineMetrics>
+  GenerateLineMetrics(const double widthLimit, std::vector<VariantSpan> &spans,
+                      std::vector<int32_t> &breaks,
+                      const std::vector<float> &indents) noexcept(false);
+  static void ProcessHardBreak(std::vector<LineMetrics> &lineMetrics);
 };
 } // namespace TextEngine
 } // namespace Rosen

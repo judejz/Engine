@@ -20,59 +20,58 @@
 #include "frameworks/core/event/ace_event_handler.h"
 
 namespace OHOS::Ace::Framework {
-void AbilityComponentModelImpl::Create(const std::string& bundleName, const std::string& abilityName)
-{
-    auto abilityComponent = AceType::MakeRefPtr<OHOS::Ace::V2::AbilityComponent>();
-    ViewStackProcessor::GetInstance()->ClaimElementId(abilityComponent);
-    ViewStackProcessor::GetInstance()->Push(abilityComponent);
+void AbilityComponentModelImpl::Create(const std::string &bundleName,
+                                       const std::string &abilityName) {
+  auto abilityComponent =
+      AceType::MakeRefPtr<OHOS::Ace::V2::AbilityComponent>();
+  ViewStackProcessor::GetInstance()->ClaimElementId(abilityComponent);
+  ViewStackProcessor::GetInstance()->Push(abilityComponent);
 }
 
-RefPtr<OHOS::Ace::V2::AbilityComponent> AbilityComponentModelImpl::GetComponent()
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    if (!stack) {
-        return nullptr;
-    }
-    auto component = AceType::DynamicCast<OHOS::Ace::V2::AbilityComponent>(stack->GetMainComponent());
-    return component;
+RefPtr<OHOS::Ace::V2::AbilityComponent>
+AbilityComponentModelImpl::GetComponent() {
+  auto *stack = ViewStackProcessor::GetInstance();
+  if (!stack) {
+    return nullptr;
+  }
+  auto component = AceType::DynamicCast<OHOS::Ace::V2::AbilityComponent>(
+      stack->GetMainComponent());
+  return component;
 }
 
-void AbilityComponentModelImpl::SetWant(const std::string& want)
-{
-    auto component = GetComponent();
-    CHECK_NULL_VOID(component);
+void AbilityComponentModelImpl::SetWant(const std::string &want) {
+  auto component = GetComponent();
+  CHECK_NULL_VOID(component);
 
-    component->SetWant(want);
+  component->SetWant(want);
 }
 
-void AbilityComponentModelImpl::SetWidth(Dimension value)
-{
-    auto component = GetComponent();
-    CHECK_NULL_VOID(component);
+void AbilityComponentModelImpl::SetWidth(Dimension value) {
+  auto component = GetComponent();
+  CHECK_NULL_VOID(component);
 
-    component->SetWidth(value);
+  component->SetWidth(value);
 }
 
-void AbilityComponentModelImpl::SetHeight(Dimension value)
-{
-    auto component = GetComponent();
-    CHECK_NULL_VOID(component);
+void AbilityComponentModelImpl::SetHeight(Dimension value) {
+  auto component = GetComponent();
+  CHECK_NULL_VOID(component);
 
-    component->SetHeight(value);
+  component->SetHeight(value);
 }
 
-void AbilityComponentModelImpl::SetOnConnect(std::function<void()>&& onConnect)
-{
-    auto component = GetComponent();
-    CHECK_NULL_VOID(component);
-    component->SetOnConnected(std::move(onConnect));
+void AbilityComponentModelImpl::SetOnConnect(
+    std::function<void()> &&onConnect) {
+  auto component = GetComponent();
+  CHECK_NULL_VOID(component);
+  component->SetOnConnected(std::move(onConnect));
 }
 
-void AbilityComponentModelImpl::SetOnDisConnect(std::function<void()>&& onDisConnect)
-{
-    auto component = GetComponent();
-    CHECK_NULL_VOID(component);
-    component->SetOnDisconnected(std::move(onDisConnect));
+void AbilityComponentModelImpl::SetOnDisConnect(
+    std::function<void()> &&onDisConnect) {
+  auto component = GetComponent();
+  CHECK_NULL_VOID(component);
+  component->SetOnDisconnected(std::move(onDisConnect));
 }
 
 } // namespace OHOS::Ace::Framework

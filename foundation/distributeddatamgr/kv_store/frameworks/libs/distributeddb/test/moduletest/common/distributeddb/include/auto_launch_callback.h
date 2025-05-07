@@ -15,38 +15,40 @@
 #ifndef AUTO_LAUNCH_CALLBACK_H
 #define AUTO_LAUNCH_CALLBACK_H
 
-#include <string>
 #include "auto_launch_export.h"
 #include "types_export.h"
+#include <string>
 
 #ifdef RELEASE_MODE_V2
 class AutoLaunchCallback {
 public:
-    AutoLaunchCallback() {}
-    ~AutoLaunchCallback() {}
+  AutoLaunchCallback() {}
+  ~AutoLaunchCallback() {}
 
-    // Delete the copy and assign constructors
-    AutoLaunchCallback(const AutoLaunchCallback &callback) = delete;
-    AutoLaunchCallback &operator=(const AutoLaunchCallback &callback) = delete;
-    AutoLaunchCallback(AutoLaunchCallback &&callback) = delete;
-    AutoLaunchCallback &operator=(AutoLaunchCallback &&callback) = delete;
+  // Delete the copy and assign constructors
+  AutoLaunchCallback(const AutoLaunchCallback &callback) = delete;
+  AutoLaunchCallback &operator=(const AutoLaunchCallback &callback) = delete;
+  AutoLaunchCallback(AutoLaunchCallback &&callback) = delete;
+  AutoLaunchCallback &operator=(AutoLaunchCallback &&callback) = delete;
 
-    void AutoLaunchNotifier(const std::string &userId, const std::string &appId, const std::string &storeId,
-        DistributedDB::AutoLaunchStatus status);
-    int GetStatus();
-    void Clear();
+  void AutoLaunchNotifier(const std::string &userId, const std::string &appId,
+                          const std::string &storeId,
+                          DistributedDB::AutoLaunchStatus status);
+  int GetStatus();
+  void Clear();
 #ifdef RELEASE_MODE_V3
-    bool AutoLaunchRequestNotifier(const std::string &identifier, DistributedDB::AutoLaunchParam &param);
-    void AddHashIdentity(const std::string &hashIdentity);
-    void ClearHashIdentities();
-    void SetAutoLaunchParam(DistributedDB::AutoLaunchParam &autoLaunchParam);
+  bool AutoLaunchRequestNotifier(const std::string &identifier,
+                                 DistributedDB::AutoLaunchParam &param);
+  void AddHashIdentity(const std::string &hashIdentity);
+  void ClearHashIdentities();
+  void SetAutoLaunchParam(DistributedDB::AutoLaunchParam &autoLaunchParam);
 #endif
 
 private:
-    int realStatus_ = 0;
-    std::vector<std::string> hashIdentities_;
+  int realStatus_ = 0;
+  std::vector<std::string> hashIdentities_;
 #ifdef RELEASE_MODE_V3
-    DistributedDB::AutoLaunchParam autoLaunchParam_;
+  DistributedDB::AutoLaunchParam autoLaunchParam_;
 #endif
 };
 #endif // end of RELEASE_MODE_V2

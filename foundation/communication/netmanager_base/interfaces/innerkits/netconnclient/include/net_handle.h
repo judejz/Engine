@@ -16,8 +16,8 @@
 #ifndef NET_HANDLE_H
 #define NET_HANDLE_H
 
-#include <string>
 #include <list>
+#include <string>
 
 #include "parcel.h"
 #include "singleton.h"
@@ -28,26 +28,21 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetHandle : public virtual RefBase {
 public:
-    NetHandle() : netId_(0) {}
-    explicit NetHandle(int32_t netId) : netId_(netId) {}
-    ~NetHandle() override = default;
+  NetHandle() : netId_(0) {}
+  explicit NetHandle(int32_t netId) : netId_(netId) {}
+  ~NetHandle() override = default;
 
-    int32_t BindSocket(int32_t socketFd);
-    int32_t GetAddressesByName(const std::string &host, std::vector<INetAddr> &addrList);
-    int32_t GetAddressByName(const std::string &host, INetAddr &addr);
+  int32_t BindSocket(int32_t socketFd);
+  int32_t GetAddressesByName(const std::string &host,
+                             std::vector<INetAddr> &addrList);
+  int32_t GetAddressByName(const std::string &host, INetAddr &addr);
 
-    void SetNetId(int32_t netId)
-    {
-        netId_ = netId;
-    }
+  void SetNetId(int32_t netId) { netId_ = netId; }
 
-    int32_t GetNetId() const
-    {
-        return netId_;
-    }
+  int32_t GetNetId() const { return netId_; }
 
 private:
-    int32_t netId_;
+  int32_t netId_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

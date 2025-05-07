@@ -16,10 +16,10 @@
 #ifndef EGL_MANAGER_H
 #define EGL_MANAGER_H
 
-#include <GLES3/gl32.h>
+#include "ec_log.h"
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
-#include "ec_log.h"
+#include <GLES3/gl32.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -29,33 +29,34 @@ namespace OHOS {
 namespace Rosen {
 class EglManager {
 public:
-    static constexpr int EGL_SUPPORT_VERSION = 3;
-    static constexpr int EGL_LIMIT_VERSION = 4;
-    static EglManager& GetInstance()
-    {
-        static EglManager manager;
-        return manager;
-    }
+  static constexpr int EGL_SUPPORT_VERSION = 3;
+  static constexpr int EGL_LIMIT_VERSION = 4;
+  static EglManager &GetInstance() {
+    static EglManager manager;
+    return manager;
+  }
 
-    ~EglManager() {}
-    EGLConfig GetConfig(int version, EGLDisplay eglDisplay);
-    EGLBoolean Init();
-    void Deinit();
-    EGLBoolean IsEGLContextInCurrentThread(EGLDisplay display, EGLContext context);
+  ~EglManager() {}
+  EGLConfig GetConfig(int version, EGLDisplay eglDisplay);
+  EGLBoolean Init();
+  void Deinit();
+  EGLBoolean IsEGLContextInCurrentThread(EGLDisplay display,
+                                         EGLContext context);
 
 private:
-    EglManager() : EGLDisplay_(EGL_NO_DISPLAY), EGLConfig_(nullptr), EGLContext_(EGL_NO_CONTEXT),
-        currentSurface_(nullptr) {}
-    EglManager(const EglManager&) = delete;
-    EglManager& operator=(const EglManager&) = delete;
-    EGLDisplay EGLDisplay_;
-    EGLConfig EGLConfig_;
-    EGLContext EGLContext_;
-    EGLSurface currentSurface_;
-    NativeWindow *EGLWindow_ = nullptr;
-    bool initialized_ = false;
-    int EGLWidth_ = 0;
-    int EGLHeight_ = 0;
+  EglManager()
+      : EGLDisplay_(EGL_NO_DISPLAY), EGLConfig_(nullptr),
+        EGLContext_(EGL_NO_CONTEXT), currentSurface_(nullptr) {}
+  EglManager(const EglManager &) = delete;
+  EglManager &operator=(const EglManager &) = delete;
+  EGLDisplay EGLDisplay_;
+  EGLConfig EGLConfig_;
+  EGLContext EGLContext_;
+  EGLSurface currentSurface_;
+  NativeWindow *EGLWindow_ = nullptr;
+  bool initialized_ = false;
+  int EGLWidth_ = 0;
+  int EGLHeight_ = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

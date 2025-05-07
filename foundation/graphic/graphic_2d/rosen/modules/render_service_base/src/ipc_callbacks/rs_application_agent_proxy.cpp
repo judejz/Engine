@@ -23,31 +23,31 @@
 
 namespace OHOS {
 namespace Rosen {
-RSApplicationAgentProxy::RSApplicationAgentProxy(const sptr<IRemoteObject>& impl)
-    : IRemoteProxy<IApplicationAgent>(impl)
-{
-}
+RSApplicationAgentProxy::RSApplicationAgentProxy(
+    const sptr<IRemoteObject> &impl)
+    : IRemoteProxy<IApplicationAgent>(impl) {}
 
-void RSApplicationAgentProxy::OnTransaction(std::shared_ptr<RSTransactionData> transactionData)
-{
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+void RSApplicationAgentProxy::OnTransaction(
+    std::shared_ptr<RSTransactionData> transactionData) {
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    if (!data.WriteInterfaceToken(IApplicationAgent::GetDescriptor())) {
-        return;
-    }
+  if (!data.WriteInterfaceToken(IApplicationAgent::GetDescriptor())) {
+    return;
+  }
 
-    if (!data.WriteParcelable(transactionData.get())) {
-        return;
-    }
+  if (!data.WriteParcelable(transactionData.get())) {
+    return;
+  }
 
-    option.SetFlags(MessageOption::TF_ASYNC);
-    uint32_t code = static_cast<uint32_t>(IApplicationAgentInterfaceCode::COMMIT_TRANSACTION);
-    int32_t err = Remote()->SendRequest(code, data, reply, option);
-    if (err != NO_ERROR) {
-        // [PLANNING]: Error log
-    }
+  option.SetFlags(MessageOption::TF_ASYNC);
+  uint32_t code =
+      static_cast<uint32_t>(IApplicationAgentInterfaceCode::COMMIT_TRANSACTION);
+  int32_t err = Remote()->SendRequest(code, data, reply, option);
+  if (err != NO_ERROR) {
+    // [PLANNING]: Error log
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

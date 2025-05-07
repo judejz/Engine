@@ -17,32 +17,29 @@
 
 namespace OHOS::Ace {
 
-void PickerAnimation::Init()
-{
-    animation_ = AceType::MakeRefPtr<CurveAnimation<double>>(start_, end_, curve_);
-    animation_->AddListener(Animation<double>::ValueCallback(callback_));
-    controller_ = CREATE_ANIMATOR(pipe_);
-    controller_->SetDuration(duration_);
-    controller_->SetStartDelay(delay_);
+void PickerAnimation::Init() {
+  animation_ =
+      AceType::MakeRefPtr<CurveAnimation<double>>(start_, end_, curve_);
+  animation_->AddListener(Animation<double>::ValueCallback(callback_));
+  controller_ = CREATE_ANIMATOR(pipe_);
+  controller_->SetDuration(duration_);
+  controller_->SetStartDelay(delay_);
 }
 
-void PickerAnimation::Play()
-{
-    if (!controller_ || !animation_) {
-        return;
-    }
+void PickerAnimation::Play() {
+  if (!controller_ || !animation_) {
+    return;
+  }
 
-    controller_->ClearInterpolators();
-    controller_->AddInterpolator(animation_);
-    controller_->Play();
+  controller_->ClearInterpolators();
+  controller_->AddInterpolator(animation_);
+  controller_->Play();
 }
 
-void PickerAnimation::Stop()
-{
-    if (controller_) {
-        controller_->Finish();
-    }
+void PickerAnimation::Stop() {
+  if (controller_) {
+    controller_->Finish();
+  }
 }
 
 } // namespace OHOS::Ace
-

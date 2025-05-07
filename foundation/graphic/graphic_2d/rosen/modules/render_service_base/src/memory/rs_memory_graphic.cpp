@@ -17,79 +17,59 @@
 namespace OHOS {
 namespace Rosen {
 MemoryGraphic::MemoryGraphic(int32_t pid, float cpuMemSize, float gpuMemSize)
-    : pid_(pid), cpuMemSize_(cpuMemSize), gpuMemSize_(gpuMemSize)
-{}
+    : pid_(pid), cpuMemSize_(cpuMemSize), gpuMemSize_(gpuMemSize) {}
 
-int32_t MemoryGraphic::GetPid() const
-{
-    return pid_;
+int32_t MemoryGraphic::GetPid() const { return pid_; }
+
+float MemoryGraphic::GetCpuMemorySize() const { return cpuMemSize_; }
+
+float MemoryGraphic::GetGpuMemorySize() const { return gpuMemSize_; }
+
+float MemoryGraphic::GetTotalMemorySize() const {
+  return gpuMemSize_ + cpuMemSize_;
 }
 
-float MemoryGraphic::GetCpuMemorySize() const
-{
-    return cpuMemSize_;
+void MemoryGraphic::SetPid(int32_t pid) { pid_ = pid; }
+
+void MemoryGraphic::SetCpuMemorySize(float cpuMemSize) {
+  cpuMemSize_ = cpuMemSize;
 }
 
-float MemoryGraphic::GetGpuMemorySize() const
-{
-    return gpuMemSize_;
+void MemoryGraphic::SetGpuMemorySize(float gpuMemSize) {
+  gpuMemSize_ = gpuMemSize;
 }
 
-float MemoryGraphic::GetTotalMemorySize() const
-{
-    return gpuMemSize_ + cpuMemSize_;
+bool MemoryGraphic::Marshalling(Parcel &parcel) const {
+  return parcel.WriteInt32(pid_) && parcel.WriteFloat(cpuMemSize_) &&
+         parcel.WriteFloat(gpuMemSize_);
 }
 
-void MemoryGraphic::SetPid(int32_t pid)
-{
-    pid_ = pid;
+MemoryGraphic *MemoryGraphic::Unmarshalling(Parcel &parcel) {
+  int32_t pid;
+  float cpuMemSize;
+  float gpuMemSize;
+  if (!(parcel.ReadInt32(pid) && parcel.ReadFloat(cpuMemSize) &&
+        parcel.ReadFloat(gpuMemSize))) {
+    return nullptr;
+  }
+
+  MemoryGraphic *mem = new MemoryGraphic(pid, cpuMemSize, gpuMemSize);
+  return mem;
 }
 
-void MemoryGraphic::SetCpuMemorySize(float cpuMemSize)
-{
-    cpuMemSize_ = cpuMemSize;
+MemoryGraphic &MemoryGraphic::operator+=(const MemoryGraphic &other) {
+  cpuMemSize_ += other.GetCpuMemorySize();
+  gpuMemSize_ += other.GetGpuMemorySize();
+  return *this;
 }
 
-void MemoryGraphic::SetGpuMemorySize(float gpuMemSize)
-{
-    gpuMemSize_ = gpuMemSize;
+void MemoryGraphic::IncreaseCpuMemory(float cpuMemSize) {
+  cpuMemSize_ += cpuMemSize;
 }
 
-bool MemoryGraphic::Marshalling(Parcel& parcel) const
-{
-    return parcel.WriteInt32(pid_) && parcel.WriteFloat(cpuMemSize_) &&
-        parcel.WriteFloat(gpuMemSize_);
+void MemoryGraphic::IncreaseGpuMemory(float gpuMemSize) {
+  gpuMemSize_ += gpuMemSize;
 }
 
-MemoryGraphic* MemoryGraphic::Unmarshalling(Parcel& parcel)
-{
-    int32_t pid;
-    float cpuMemSize;
-    float gpuMemSize;
-    if (!(parcel.ReadInt32(pid) && parcel.ReadFloat(cpuMemSize) && parcel.ReadFloat(gpuMemSize))) {
-        return nullptr;
-    }
-
-    MemoryGraphic* mem = new MemoryGraphic(pid, cpuMemSize, gpuMemSize);
-    return mem;
-}
-
-MemoryGraphic& MemoryGraphic::operator+=(const MemoryGraphic& other)
-{
-    cpuMemSize_ += other.GetCpuMemorySize();
-    gpuMemSize_ += other.GetGpuMemorySize();
-    return *this;
-}
-
-void MemoryGraphic::IncreaseCpuMemory(float cpuMemSize)
-{
-    cpuMemSize_ += cpuMemSize;
-}
-
-void MemoryGraphic::IncreaseGpuMemory(float gpuMemSize)
-{
-    gpuMemSize_ += gpuMemSize;
-}
-
-}
-}
+} // namespace Rosen
+} // namespace OHOS

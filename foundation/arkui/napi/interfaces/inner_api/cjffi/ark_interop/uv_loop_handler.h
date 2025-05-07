@@ -20,19 +20,20 @@
 #include "event_handler.h"
 #include "uv.h"
 
-class COV_EXPORT UVLoopHandler : public OHOS::AppExecFwk::FileDescriptorListener,
-                                 public std::enable_shared_from_this<UVLoopHandler> {
+class COV_EXPORT UVLoopHandler
+    : public OHOS::AppExecFwk::FileDescriptorListener,
+      public std::enable_shared_from_this<UVLoopHandler> {
 public:
-    explicit UVLoopHandler(uv_loop_t* uvLoop) : uvLoop_(uvLoop) {}
-    void OnReadable(int32_t) override;
-    void OnWritable(int32_t) override;
+  explicit UVLoopHandler(uv_loop_t *uvLoop) : uvLoop_(uvLoop) {}
+  void OnReadable(int32_t) override;
+  void OnWritable(int32_t) override;
 
 private:
-    void OnTriggered();
+  void OnTriggered();
 
-    uv_loop_t* uvLoop_ = nullptr;
-    int64_t lastTimeStamp_ = 0;
-    bool haveTimerTask_ = false;
+  uv_loop_t *uvLoop_ = nullptr;
+  int64_t lastTimeStamp_ = 0;
+  bool haveTimerTask_ = false;
 };
 
 #endif // NAPI_UV_LOOP_HANDLER_H

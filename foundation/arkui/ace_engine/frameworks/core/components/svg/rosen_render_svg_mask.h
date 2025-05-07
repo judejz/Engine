@@ -21,11 +21,12 @@
 namespace OHOS::Ace {
 
 class RosenRenderSvgMask : public RenderSvgMask {
-    DECLARE_ACE_TYPE(RosenRenderSvgMask, RenderSvgMask);
+  DECLARE_ACE_TYPE(RosenRenderSvgMask, RenderSvgMask);
 
 public:
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void PaintMaskLayer(RenderContext& context, const Offset& offset, const Rect& paintRect) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void PaintMaskLayer(RenderContext &context, const Offset &offset,
+                      const Rect &paintRect) override;
 
 private:
 };

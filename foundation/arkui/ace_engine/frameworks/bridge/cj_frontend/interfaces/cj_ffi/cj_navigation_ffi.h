@@ -20,22 +20,28 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
-using VectorNavigationItemHandle = void*;
+using VectorNavigationItemHandle = void *;
 
 extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkNavigationCreate();
-CJ_EXPORT void FfiOHOSAceFrameworkNavigationSetTitle(const char* title);
-CJ_EXPORT void FfiOHOSAceFrameworkNavigationSetTitleWithBuilder(void (*builder)());
-CJ_EXPORT void FfiOHOSAceFrameworkNavigationSetSubTitle(const char* subTitle);
-CJ_EXPORT void FfiOHOSAceFrameworkNavigationSetMenus(VectorNavigationItemHandle menus);
-CJ_EXPORT void FfiOHOSAceFrameworkNavigationSetMenusWithBuilder(void (*builder)());
+CJ_EXPORT void FfiOHOSAceFrameworkNavigationSetTitle(const char *title);
+CJ_EXPORT void
+FfiOHOSAceFrameworkNavigationSetTitleWithBuilder(void (*builder)());
+CJ_EXPORT void FfiOHOSAceFrameworkNavigationSetSubTitle(const char *subTitle);
+CJ_EXPORT void
+FfiOHOSAceFrameworkNavigationSetMenus(VectorNavigationItemHandle menus);
+CJ_EXPORT void
+FfiOHOSAceFrameworkNavigationSetMenusWithBuilder(void (*builder)());
 CJ_EXPORT void FfiOHOSAceFrameworkNavigationSetTitleMode(int32_t titleMode);
-CJ_EXPORT void FfiOHOSAceFrameworkNavigationSetToolBar(VectorNavigationItemHandle toolBars);
-CJ_EXPORT void FfiOHOSAceFrameworkNavigationSetToolBarWithBuilder(void (*builder)());
+CJ_EXPORT void
+FfiOHOSAceFrameworkNavigationSetToolBar(VectorNavigationItemHandle toolBars);
+CJ_EXPORT void
+FfiOHOSAceFrameworkNavigationSetToolBarWithBuilder(void (*builder)());
 CJ_EXPORT void FfiOHOSAceFrameworkNavigationSetHideToolBar(bool isHide);
 CJ_EXPORT void FfiOHOSAceFrameworkNavigationSetHideTitleBar(bool isHide);
 CJ_EXPORT void FfiOHOSAceFrameworkNavigationSetHideBackButton(bool isHide);
-CJ_EXPORT void FfiOHOSAceFrameworkNavigationSetOnTitleModeChanged(void (*callback)(int32_t));
+CJ_EXPORT void
+FfiOHOSAceFrameworkNavigationSetOnTitleModeChanged(void (*callback)(int32_t));
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_NAVIGATION_FFI_H

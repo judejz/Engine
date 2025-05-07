@@ -23,20 +23,19 @@ namespace OHOS {
 namespace Rosen {
 class GEShaderFilter {
 public:
-    GEShaderFilter() = default;
-    GEShaderFilter(const GEShaderFilter&) = delete;
-    virtual ~GEShaderFilter() = default;
+  GEShaderFilter() = default;
+  GEShaderFilter(const GEShaderFilter &) = delete;
+  virtual ~GEShaderFilter() = default;
 
-    virtual std::shared_ptr<Drawing::Image> ProcessImage(Drawing::Canvas& canvas,
-        const std::shared_ptr<Drawing::Image> image, const Drawing::Rect& src, const Drawing::Rect& dst) = 0;
+  virtual std::shared_ptr<Drawing::Image>
+  ProcessImage(Drawing::Canvas &canvas,
+               const std::shared_ptr<Drawing::Image> image,
+               const Drawing::Rect &src, const Drawing::Rect &dst) = 0;
 
-    uint32_t Hash() const
-    {
-        return hash_;
-    }
+  uint32_t Hash() const { return hash_; }
 
 protected:
-    uint32_t hash_ = 0;
+  uint32_t hash_ = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

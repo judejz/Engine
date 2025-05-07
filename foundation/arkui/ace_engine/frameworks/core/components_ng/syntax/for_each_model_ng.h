@@ -29,22 +29,23 @@ namespace OHOS::Ace::NG {
 
 class ACE_EXPORT ForEachModelNG : public ForEachModel {
 public:
-    virtual ~ForEachModelNG() override = default;
-    void Pop() override;
-    
-    void Create(const std::string& compilerGenId, const OHOS::Ace::ForEachFunc& ForEachFunc) override;
-    std::list<std::string> GetCurrentIdList(int32_t nodeId) override;
+  virtual ~ForEachModelNG() override = default;
+  void Pop() override;
 
-    void SetNewIds(std::list<std::string>&& newIds) override;
-    void SetRemovedElmtIds(std::list<int32_t>& removedElmtId) override;
+  void Create(const std::string &compilerGenId,
+              const OHOS::Ace::ForEachFunc &ForEachFunc) override;
+  std::list<std::string> GetCurrentIdList(int32_t nodeId) override;
 
-    // Partial Update path.
-    void Create() override;
+  void SetNewIds(std::list<std::string> &&newIds) override;
+  void SetRemovedElmtIds(std::list<int32_t> &removedElmtId) override;
 
-    void CreateNewChildStart(const std::string& id) override;
-    void CreateNewChildFinish(const std::string& id) override;
+  // Partial Update path.
+  void Create() override;
 
-    void OnMove(std::function<void(int32_t, int32_t)>&& onMove) override;
+  void CreateNewChildStart(const std::string &id) override;
+  void CreateNewChildFinish(const std::string &id) override;
+
+  void OnMove(std::function<void(int32_t, int32_t)> &&onMove) override;
 };
 } // namespace OHOS::Ace::NG
 

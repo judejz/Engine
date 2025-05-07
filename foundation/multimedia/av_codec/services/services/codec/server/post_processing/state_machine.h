@@ -22,22 +22,16 @@ namespace OHOS {
 namespace MediaAVCodec {
 namespace PostProcessing {
 
-enum class State {
-    DISABLED,
-    CONFIGURED,
-    PREPARED,
-    RUNNING,
-    FLUSHED,
-    STOPPED
-};
+enum class State { DISABLED, CONFIGURED, PREPARED, RUNNING, FLUSHED, STOPPED };
 
 class StateMachine {
 public:
-    State Get() const;
-    void Set(State state);
-    const char* Name() const;
+  State Get() const;
+  void Set(State state);
+  const char *Name() const;
+
 private:
-    std::atomic<State> state_{State::DISABLED};
+  std::atomic<State> state_{State::DISABLED};
 };
 
 } // namespace PostProcessing

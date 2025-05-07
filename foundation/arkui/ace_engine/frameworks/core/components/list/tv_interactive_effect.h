@@ -21,41 +21,40 @@
 namespace OHOS::Ace {
 
 class TVInteractiveEffect : public InteractiveEffect {
-    DECLARE_ACE_TYPE(TVInteractiveEffect, InteractiveEffect);
+  DECLARE_ACE_TYPE(TVInteractiveEffect, InteractiveEffect);
 
 public:
-    explicit TVInteractiveEffect(const WeakPtr<PipelineContext>& context) : InteractiveEffect(context) {}
+  explicit TVInteractiveEffect(const WeakPtr<PipelineContext> &context)
+      : InteractiveEffect(context) {}
 
-    ~TVInteractiveEffect() override = default;
+  ~TVInteractiveEffect() override = default;
 
-    void HandleOnClick() override {}
+  void HandleOnClick() override {}
 
-    void HandleOnFocus() override
-    {
-        scaleBegin_ = scale_;
-        if (theme_) {
-            scaleEnd_ = theme_->GetFocusScale();                  // 1.05
-            focusDuration_ = theme_->GetFocusAnimationDuration(); // 100.0
-        } else {
-            LOGE("TV HandleOnFocus : theme is not invalid");
-        }
+  void HandleOnFocus() override {
+    scaleBegin_ = scale_;
+    if (theme_) {
+      scaleEnd_ = theme_->GetFocusScale();                  // 1.05
+      focusDuration_ = theme_->GetFocusAnimationDuration(); // 100.0
+    } else {
+      LOGE("TV HandleOnFocus : theme is not invalid");
     }
+  }
 
-    void HandleOnBlur() override
-    {
-        scaleBegin_ = scale_;
-        if (theme_) {
-            scaleEnd_ = theme_->GetFocusScaleLarge();             // 1.0
-            alphaBegin_ = theme_->GetClickAlphaEnd();             // 0.9
-            alphaEnd_ = theme_->GetClickAlphaBegin();             // 0.2
-            focusDuration_ = theme_->GetFocusAnimationDuration(); // 100.0
-        } else {
-            LOGE("TV HandleOnBlur : theme is not invalid");
-        }
+  void HandleOnBlur() override {
+    scaleBegin_ = scale_;
+    if (theme_) {
+      scaleEnd_ = theme_->GetFocusScaleLarge();             // 1.0
+      alphaBegin_ = theme_->GetClickAlphaEnd();             // 0.9
+      alphaEnd_ = theme_->GetClickAlphaBegin();             // 0.2
+      focusDuration_ = theme_->GetFocusAnimationDuration(); // 100.0
+    } else {
+      LOGE("TV HandleOnBlur : theme is not invalid");
     }
+  }
 
-    void BuildStateAnimation() override;
-    void BuildClickAnimation() override {}
+  void BuildStateAnimation() override;
+  void BuildClickAnimation() override {}
 };
 
 } // namespace OHOS::Ace

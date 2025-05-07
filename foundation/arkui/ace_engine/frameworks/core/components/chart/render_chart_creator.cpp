@@ -16,16 +16,15 @@
 #include "core/components/chart/rosen_render_chart.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderChart::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderChart::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderChart>();
+    return AceType::MakeRefPtr<RosenRenderChart>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

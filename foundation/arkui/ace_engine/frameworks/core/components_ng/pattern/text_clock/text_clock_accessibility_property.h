@@ -23,17 +23,17 @@
 
 namespace OHOS::Ace::NG {
 class TextClockAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(TextClockAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(TextClockAccessibilityProperty, AccessibilityProperty);
 
 public:
-    TextClockAccessibilityProperty() = default;
+  TextClockAccessibilityProperty() = default;
 
-    ~TextClockAccessibilityProperty() override = default;
+  ~TextClockAccessibilityProperty() override = default;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(TextClockAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(TextClockAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

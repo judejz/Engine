@@ -26,23 +26,24 @@
 NS_ASSUME_NONNULL_BEGIN
 
 /**
- * When using the 'callMethod:' method of BrigdePlugin, 
- * implement the 'IMethodResult' delegate to listen for returned results and error messages
+ * When using the 'callMethod:' method of BrigdePlugin,
+ * implement the 'IMethodResult' delegate to listen for returned results and
+ * error messages
  *
  * @since 10
  */
 @protocol IMethodResult <NSObject>
 
 /*
- * The iOS platform calls the method registered by Arkui, and after a successful call,
- * this method will be called, returning the name and value of the calling method
+ * The iOS platform calls the method registered by Arkui, and after a successful
+ * call, this method will be called, returning the name and value of the calling
+ * method
  *
  * @param methodName  method name.
  * @param resultValue method resultValue.
  * @since 10
  */
-- (void)onSuccess:(NSString*)methodName
-        resultValue:(id)resultValue;
+- (void)onSuccess:(NSString *)methodName resultValue:(id)resultValue;
 
 /**
  * The iOS platform calls a method registered with Arkui, but if the call fails,
@@ -54,9 +55,9 @@ NS_ASSUME_NONNULL_BEGIN
  * @param errorMessage errorMessage.
  * @since 10
  */
-- (void)onError:(NSString*)methodName
-        errorCode:(ErrorCode)errorCode
-        errorMessage:(NSString*)errorMessage;
+- (void)onError:(NSString *)methodName
+       errorCode:(ErrorCode)errorCode
+    errorMessage:(NSString *)errorMessage;
 
 /**
  * Call other platform method successfully and return trigger.
@@ -64,21 +65,22 @@ NS_ASSUME_NONNULL_BEGIN
  * @param methodName  method name.
  * @since 10
  */
-- (void)onMethodCancel:(NSString*)methodName;
+- (void)onMethodCancel:(NSString *)methodName;
 
 @end
 
 /**
  * Using the sendMessage method of BrigdePlugin,
- * implement this delegate to listen to the information sent by Arkui calling the sendmessage method and
- * obtain the data returned by Arkui
+ * implement this delegate to listen to the information sent by Arkui calling
+ * the sendmessage method and obtain the data returned by Arkui
  *
  * @since 10
  */
 @protocol IMessageListener <NSObject>
 
 /**
- * This method can listen to the data passed by Arkui calling the 'sendMessage' method
+ * This method can listen to the data passed by Arkui calling the 'sendMessage'
+ * method
  *
  * @return object.
  * @param data data.
@@ -105,8 +107,8 @@ NS_ASSUME_NONNULL_BEGIN
  * @since 11
  */
 typedef enum : int {
-    JSON_TYPE,
-    BINARY_TYPE,
+  JSON_TYPE,
+  BINARY_TYPE,
 } BridgeType;
 
 @interface BridgePlugin : NSObject
@@ -116,14 +118,14 @@ typedef enum : int {
  *
  * @since 10
  */
-@property(nonatomic, strong, readonly) NSString* bridgeName;
+@property(nonatomic, strong, readonly) NSString *bridgeName;
 
 /**
  * The bridgeManager.
  *
  * @since 10
  */
-@property(nonatomic, strong, readonly) BridgePluginManager* bridgeManager;
+@property(nonatomic, strong, readonly) BridgePluginManager *bridgeManager;
 
 /**
  * Callmethod result delegate
@@ -157,49 +159,54 @@ typedef enum : int {
  *
  * @since 11
  */
-@property(nonatomic, strong, readonly) TaskOption* taskOption;
+@property(nonatomic, strong, readonly) TaskOption *taskOption;
 
 /**
- * Initializes this BridgePlugin. 
- * This API is supported since API version 10 and deprecated since API version 11.
- * You are advised to use BridgePluginManager related construction methods
+ * Initializes this BridgePlugin.
+ * This API is supported since API version 10 and deprecated since API
+ * version 11. You are advised to use BridgePluginManager related construction
+ * methods
  *
  * @param bridgeName  bridgeName.
  * @param instanceId instanceId.
  * @since 10
  * @deprecated since 11
  */
-- (instancetype)initBridgePlugin:(NSString* _Nonnull)bridgeName
-                    instanceId:(int32_t)instanceId DEPRECATED_MSG_ATTRIBUTE("This API deprecated since API version 11."
-                    "Use initBridgePlugin: bridgeManager: instead.");
+- (instancetype)initBridgePlugin:(NSString *_Nonnull)bridgeName
+                      instanceId:(int32_t)instanceId
+    DEPRECATED_MSG_ATTRIBUTE("This API deprecated since API version 11."
+                             "Use initBridgePlugin: bridgeManager: instead.");
 
 /**
  * Initializes this BridgePlugin.
- * Obtain the BridgePluginManager object through the 'getBridgeManager' of StageViewController
+ * Obtain the BridgePluginManager object through the 'getBridgeManager' of
+ * StageViewController
  *
  * @param bridgeName  bridgeName.
  * @param bridgeManager bridgeManager.
  * @since 11
  */
-- (instancetype)initBridgePlugin:(NSString* _Nonnull)bridgeName
-                    bridgeManager:(BridgePluginManager*)bridgeManager;
+- (instancetype)initBridgePlugin:(NSString *_Nonnull)bridgeName
+                   bridgeManager:(BridgePluginManager *)bridgeManager;
 
 /**
  * Initializes this BridgePlugin.
- * Obtain the BridgePluginManager object through the 'getBridgeManager' of StageViewController
+ * Obtain the BridgePluginManager object through the 'getBridgeManager' of
+ * StageViewController
  *
  * @param bridgeName  bridgeName.
  * @param bridgeManager bridgeManager.
  * @param type type.
  * @since 11
  */
-- (instancetype)initBridgePlugin:(NSString* _Nonnull)bridgeName
-                    bridgeManager:(BridgePluginManager*)bridgeManager
-                    bridgeType:(BridgeType)type;
+- (instancetype)initBridgePlugin:(NSString *_Nonnull)bridgeName
+                   bridgeManager:(BridgePluginManager *)bridgeManager
+                      bridgeType:(BridgeType)type;
 
 /**
  * Initializes this BridgePlugin.
- * Obtain the BridgePluginManager object through the 'getBridgeManager' of StageViewController
+ * Obtain the BridgePluginManager object through the 'getBridgeManager' of
+ * StageViewController
  *
  * @param bridgeName  bridgeName.
  * @param bridgeManager bridgeManager.
@@ -207,10 +214,10 @@ typedef enum : int {
  * @param taskOption taskOption.
  * @since 11
  */
-- (instancetype)initBridgePlugin:(NSString* _Nonnull)bridgeName
-                    bridgeManager:(BridgePluginManager*)bridgeManager
-                    bridgeType:(BridgeType)type
-                    taskOption:(TaskOption*)taskOption;
+- (instancetype)initBridgePlugin:(NSString *_Nonnull)bridgeName
+                   bridgeManager:(BridgePluginManager *)bridgeManager
+                      bridgeType:(BridgeType)type
+                      taskOption:(TaskOption *)taskOption;
 /**
  * The iOS platform calls the method registered by Arkui,
  * use 'methodResult' deleate, Listening to call results.
@@ -218,7 +225,7 @@ typedef enum : int {
  * @param method  methodData model.
  * @since 10
  */
-- (void)callMethod:(MethodData*)method;
+- (void)callMethod:(MethodData *)method;
 
 /**
  * sendMessage to arkui.
@@ -244,7 +251,7 @@ typedef enum : int {
  * @return Success or not.
  * @since 10
  */
-- (BOOL)unRegister:(NSString*)bridgeName;
+- (BOOL)unRegister:(NSString *)bridgeName;
 
 @end
 

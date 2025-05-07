@@ -20,14 +20,12 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> DialogTweenComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<DialogTweenElement>();
+RefPtr<Element> DialogTweenComponent::CreateElement() {
+  return AceType::MakeRefPtr<DialogTweenElement>();
 }
 
-RefPtr<RenderNode> DialogTweenComponent::CreateRenderNode()
-{
-    return RenderDialogTween::Create();
+RefPtr<RenderNode> DialogTweenComponent::CreateRenderNode() {
+  return RenderDialogTween::Create();
 }
 
 } // namespace OHOS::Ace

@@ -29,149 +29,101 @@ using BuildDialogImpl = std::function<void()>;
 
 // CustomDialogController is used in CustomDialogElement to build a dialog
 class CustomDialogController : public virtual AceType {
-    DECLARE_ACE_TYPE(CustomDialogController, AceType);
+  DECLARE_ACE_TYPE(CustomDialogController, AceType);
 
 public:
-    void ShowDialog()
-    {
-        if (showDialogImpl_) {
-            showDialogImpl_();
-        }
+  void ShowDialog() {
+    if (showDialogImpl_) {
+      showDialogImpl_();
     }
+  }
 
-    void CloseDialog()
-    {
-        if (closeDialogImpl_) {
-            closeDialogImpl_();
-        }
+  void CloseDialog() {
+    if (closeDialogImpl_) {
+      closeDialogImpl_();
     }
+  }
 
-    void SetShowDialogImpl(const BuildDialogImpl& showDialogImpl)
-    {
-        showDialogImpl_ = showDialogImpl;
-    }
+  void SetShowDialogImpl(const BuildDialogImpl &showDialogImpl) {
+    showDialogImpl_ = showDialogImpl;
+  }
 
-    void SetCloseDialogImpl(const BuildDialogImpl& closeDialogImpl)
-    {
-        closeDialogImpl_ = closeDialogImpl;
-    }
+  void SetCloseDialogImpl(const BuildDialogImpl &closeDialogImpl) {
+    closeDialogImpl_ = closeDialogImpl;
+  }
 
 private:
-    BuildDialogImpl showDialogImpl_;
-    BuildDialogImpl closeDialogImpl_;
+  BuildDialogImpl showDialogImpl_;
+  BuildDialogImpl closeDialogImpl_;
 };
 
 class CustomDialogComponent : public ComposedComponent {
-    DECLARE_ACE_TYPE(CustomDialogComponent, ComposedComponent);
+  DECLARE_ACE_TYPE(CustomDialogComponent, ComposedComponent);
 
 public:
-    CustomDialogComponent(const ComposeId& id, const std::string& name, const RefPtr<Component>& child)
-        : ComposedComponent(id, name, child)
-    {
-        dialogController_ = AceType::MakeRefPtr<CustomDialogController>();
-    };
+  CustomDialogComponent(const ComposeId &id, const std::string &name,
+                        const RefPtr<Component> &child)
+      : ComposedComponent(id, name, child) {
+    dialogController_ = AceType::MakeRefPtr<CustomDialogController>();
+  };
 
-    CustomDialogComponent(const ComposeId& id, const std::string& name) : ComposedComponent(id, name)
-    {
-        dialogController_ = AceType::MakeRefPtr<CustomDialogController>();
-    };
+  CustomDialogComponent(const ComposeId &id, const std::string &name)
+      : ComposedComponent(id, name) {
+    dialogController_ = AceType::MakeRefPtr<CustomDialogController>();
+  };
 
-    ~CustomDialogComponent() override = default;
+  ~CustomDialogComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
+  RefPtr<Element> CreateElement() override;
 
-    const RefPtr<CustomDialogController>& GetDialogController() const
-    {
-        return dialogController_;
-    }
+  const RefPtr<CustomDialogController> &GetDialogController() const {
+    return dialogController_;
+  }
 
-    const EventMarker& GetOnCancel() const
-    {
-        return onCancel_;
-    }
+  const EventMarker &GetOnCancel() const { return onCancel_; }
 
-    void SetOnCancel(const EventMarker& value)
-    {
-        onCancel_ = value;
-    }
+  void SetOnCancel(const EventMarker &value) { onCancel_ = value; }
 
-    const EventMarker& GetOnShow() const
-    {
-        return onShow_;
-    }
+  const EventMarker &GetOnShow() const { return onShow_; }
 
-    void SetOnShow(const EventMarker& value)
-    {
-        onShow_ = value;
-    }
+  void SetOnShow(const EventMarker &value) { onShow_ = value; }
 
-    const EventMarker& GetOnClose() const
-    {
-        return onClose_;
-    }
+  const EventMarker &GetOnClose() const { return onClose_; }
 
-    void SetOnClose(const EventMarker& value)
-    {
-        onClose_ = value;
-    }
+  void SetOnClose(const EventMarker &value) { onClose_ = value; }
 
-    const Dimension& GetHeight() const
-    {
-        return height_;
-    }
+  const Dimension &GetHeight() const { return height_; }
 
-    void SetHeight(const Dimension& height)
-    {
-        height_ = height;
-    }
+  void SetHeight(const Dimension &height) { height_ = height; }
 
-    const Dimension& GetWidth() const
-    {
-        return width_;
-    }
+  const Dimension &GetWidth() const { return width_; }
 
-    void SetWidth(const Dimension& width)
-    {
-        width_ = width;
-    }
+  void SetWidth(const Dimension &width) { width_ = width; }
 
-    void SetMargin(const Edge& margin)
-    {
-        margin_ = margin;
-        isSetMargin_ = true;
-    }
+  void SetMargin(const Edge &margin) {
+    margin_ = margin;
+    isSetMargin_ = true;
+  }
 
-    const Edge& GetMargin() const
-    {
-        return margin_;
-    }
+  const Edge &GetMargin() const { return margin_; }
 
-    bool IsSetMargin() const
-    {
-        return isSetMargin_;
-    }
+  bool IsSetMargin() const { return isSetMargin_; }
 
-    void SetIsDragable(bool isDragable)
-    {
-        isDragable_ = isDragable;
-    }
+  void SetIsDragable(bool isDragable) { isDragable_ = isDragable; }
 
-    bool IsDragable() const
-    {
-        return isDragable_;
-    }
+  bool IsDragable() const { return isDragable_; }
 
 private:
-    RefPtr<CustomDialogController> dialogController_;
-    EventMarker onCancel_;
-    EventMarker onShow_;
-    EventMarker onClose_;
-    // initialize height and width to default case
-    Dimension height_;
-    Dimension width_;
-    Edge margin_;
-    bool isSetMargin_ = false;
-    bool isDragable_ = false;
+  RefPtr<CustomDialogController> dialogController_;
+  EventMarker onCancel_;
+  EventMarker onShow_;
+  EventMarker onClose_;
+  // initialize height and width to default case
+  Dimension height_;
+  Dimension width_;
+  Edge margin_;
+  bool isSetMargin_ = false;
+  bool isDragable_ = false;
 };
 
 } // namespace OHOS::Ace

@@ -16,8 +16,9 @@
 #include "mock_uicontent.h"
 
 namespace OHOS::Ace {
-std::unique_ptr<UIContent> UIContent::Create(OHOS::AbilityRuntime::Context* /* context */, NativeEngine* /* runtime */)
-{
-    return std::make_unique<MockUIContent>();
+std::unique_ptr<UIContent>
+UIContent::Create(OHOS::AbilityRuntime::Context * /* context */,
+                  NativeEngine * /* runtime */) {
+  return std::make_unique<MockUIContent>();
 }
 } // namespace OHOS::Ace

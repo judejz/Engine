@@ -21,13 +21,14 @@
 namespace OHOS::Ace::Framework {
 
 class JsMouseFunction : public JsFunction {
-    DECLARE_ACE_TYPE(JsMouseFunction, JsFunction)
+  DECLARE_ACE_TYPE(JsMouseFunction, JsFunction)
 
 public:
-    explicit JsMouseFunction(const JSRef<JSFunc>& jsFunction) : JsFunction(JSRef<JSObject>(), jsFunction) {}
-    ~JsMouseFunction() override = default;
+  explicit JsMouseFunction(const JSRef<JSFunc> &jsFunction)
+      : JsFunction(JSRef<JSObject>(), jsFunction) {}
+  ~JsMouseFunction() override = default;
 
-    void SelectExecute(bool isSelected);
+  void SelectExecute(bool isSelected);
 };
 
 } // namespace OHOS::Ace::Framework

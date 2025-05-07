@@ -22,20 +22,21 @@ using namespace testing::ext;
 
 namespace OHOS {
 namespace Rosen {
-class RSWindowAnimationFinishedCallbackStubMock : public RSWindowAnimationFinishedCallbackStub {
+class RSWindowAnimationFinishedCallbackStubMock
+    : public RSWindowAnimationFinishedCallbackStub {
 public:
-    RSWindowAnimationFinishedCallbackStubMock() = default;
-    virtual ~RSWindowAnimationFinishedCallbackStubMock() = default;
+  RSWindowAnimationFinishedCallbackStubMock() = default;
+  virtual ~RSWindowAnimationFinishedCallbackStubMock() = default;
 
-    void OnAnimationFinished() override {};
+  void OnAnimationFinished() override{};
 };
 
 class RSWindowAnimationFinishedCallbackStubTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSWindowAnimationFinishedCallbackStubTest::SetUpTestCase() {}
@@ -48,18 +49,22 @@ void RSWindowAnimationFinishedCallbackStubTest::TearDown() {}
  * @tc.desc: Verify the OnRemoteRequest
  * @tc.type:FUNC
  */
-HWTEST_F(RSWindowAnimationFinishedCallbackStubTest, OnRemoteRequest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSWindowAnimationFinishedCallbackStubTest OnRemoteRequest001 start";
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-    
-    auto finishedCallbackStub = std::make_shared<RSWindowAnimationFinishedCallbackStubMock>();
-    int res = finishedCallbackStub->OnRemoteRequest(
-        RSIWindowAnimationFinishedCallback::ON_ANIMATION_FINISHED, data, reply, option);
-    ASSERT_EQ(res, ERR_INVALID_STATE);
-    GTEST_LOG_(INFO) << "RSWindowAnimationFinishedCallbackStubTest OnRemoteRequest001 end";
+HWTEST_F(RSWindowAnimationFinishedCallbackStubTest, OnRemoteRequest001,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "RSWindowAnimationFinishedCallbackStubTest OnRemoteRequest001 start";
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+
+  auto finishedCallbackStub =
+      std::make_shared<RSWindowAnimationFinishedCallbackStubMock>();
+  int res = finishedCallbackStub->OnRemoteRequest(
+      RSIWindowAnimationFinishedCallback::ON_ANIMATION_FINISHED, data, reply,
+      option);
+  ASSERT_EQ(res, ERR_INVALID_STATE);
+  GTEST_LOG_(INFO)
+      << "RSWindowAnimationFinishedCallbackStubTest OnRemoteRequest001 end";
 }
 
 /**
@@ -67,18 +72,21 @@ HWTEST_F(RSWindowAnimationFinishedCallbackStubTest, OnRemoteRequest001, TestSize
  * @tc.desc: Verify the OnRemoteRequest
  * @tc.type:FUNC
  */
-HWTEST_F(RSWindowAnimationFinishedCallbackStubTest, OnRemoteRequest002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSWindowAnimationFinishedCallbackStubTest OnRemoteRequest002 start";
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-    data.WriteInterfaceToken(RSIWindowAnimationFinishedCallback::GetDescriptor());
+HWTEST_F(RSWindowAnimationFinishedCallbackStubTest, OnRemoteRequest002,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "RSWindowAnimationFinishedCallbackStubTest OnRemoteRequest002 start";
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+  data.WriteInterfaceToken(RSIWindowAnimationFinishedCallback::GetDescriptor());
 
-    auto finishedCallbackStub = std::make_shared<RSWindowAnimationFinishedCallbackStubMock>();
-    int res = finishedCallbackStub->OnRemoteRequest(-1, data, reply, option);
-    ASSERT_EQ(res, ERR_UNKNOWN_TRANSACTION);
-    GTEST_LOG_(INFO) << "RSWindowAnimationFinishedCallbackStubTest OnRemoteRequest002 end";
+  auto finishedCallbackStub =
+      std::make_shared<RSWindowAnimationFinishedCallbackStubMock>();
+  int res = finishedCallbackStub->OnRemoteRequest(-1, data, reply, option);
+  ASSERT_EQ(res, ERR_UNKNOWN_TRANSACTION);
+  GTEST_LOG_(INFO)
+      << "RSWindowAnimationFinishedCallbackStubTest OnRemoteRequest002 end";
 }
 
 /**
@@ -86,19 +94,23 @@ HWTEST_F(RSWindowAnimationFinishedCallbackStubTest, OnRemoteRequest002, TestSize
  * @tc.desc: Verify the OnRemoteRequest
  * @tc.type:FUNC
  */
-HWTEST_F(RSWindowAnimationFinishedCallbackStubTest, OnRemoteRequest003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "RSWindowAnimationFinishedCallbackStubTest OnRemoteRequest003 start";
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-    data.WriteInterfaceToken(RSIWindowAnimationFinishedCallback::GetDescriptor());
-    
-    auto finishedCallbackStub = std::make_shared<RSWindowAnimationFinishedCallbackStubMock>();
-    int res = finishedCallbackStub->OnRemoteRequest(
-        RSIWindowAnimationFinishedCallback::ON_ANIMATION_FINISHED, data, reply, option);
-    ASSERT_EQ(res, ERR_NONE);
-    GTEST_LOG_(INFO) << "RSWindowAnimationFinishedCallbackStubTest OnRemoteRequest003 end";
+HWTEST_F(RSWindowAnimationFinishedCallbackStubTest, OnRemoteRequest003,
+         TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "RSWindowAnimationFinishedCallbackStubTest OnRemoteRequest003 start";
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+  data.WriteInterfaceToken(RSIWindowAnimationFinishedCallback::GetDescriptor());
+
+  auto finishedCallbackStub =
+      std::make_shared<RSWindowAnimationFinishedCallbackStubMock>();
+  int res = finishedCallbackStub->OnRemoteRequest(
+      RSIWindowAnimationFinishedCallback::ON_ANIMATION_FINISHED, data, reply,
+      option);
+  ASSERT_EQ(res, ERR_NONE);
+  GTEST_LOG_(INFO)
+      << "RSWindowAnimationFinishedCallbackStubTest OnRemoteRequest003 end";
 }
 } // namespace Rosen
 } // namespace OHOS

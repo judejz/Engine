@@ -26,13 +26,14 @@ namespace OHOS::Ace {
 
 struct CachedImage {
 #ifndef USE_ROSEN_DRAWING
-    explicit CachedImage(const sk_sp<SkImage>& image) : imagePtr(image) {}
-    sk_sp<SkImage> imagePtr;
+  explicit CachedImage(const sk_sp<SkImage> &image) : imagePtr(image) {}
+  sk_sp<SkImage> imagePtr;
 #else
-    explicit CachedImage(const std::shared_ptr<RSImage>& image) : imagePtr(image) {}
-    std::shared_ptr<RSImage> imagePtr;
+  explicit CachedImage(const std::shared_ptr<RSImage> &image)
+      : imagePtr(image) {}
+  std::shared_ptr<RSImage> imagePtr;
 #endif
-    uint32_t uniqueId = 0;
+  uint32_t uniqueId = 0;
 };
 
 } // namespace OHOS::Ace

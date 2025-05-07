@@ -21,14 +21,16 @@
 
 namespace OHOS::Ace {
 class XcollieInterface : public AceType {
-    DECLARE_ACE_TYPE(XcollieInterface, AceType);
+  DECLARE_ACE_TYPE(XcollieInterface, AceType);
+
 public:
-    static XcollieInterface& GetInstance();
-    virtual int32_t SetTimerCount(const std::string& name, uint32_t timeLimit, int32_t countLimit)
-    {
-        return -1;
-    }
-    virtual void TriggerTimerCount(const std::string& name, bool bTrigger, const std::string& message) {};
+  static XcollieInterface &GetInstance();
+  virtual int32_t SetTimerCount(const std::string &name, uint32_t timeLimit,
+                                int32_t countLimit) {
+    return -1;
+  }
+  virtual void TriggerTimerCount(const std::string &name, bool bTrigger,
+                                 const std::string &message){};
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CAPABILITY_XCOLLIEINTERFACE_H

@@ -14,92 +14,93 @@
  */
 
 #include "js_sampling_options.h"
-#include "js_drawing_utils.h"
 #include "js_common.h"
+#include "js_drawing_utils.h"
 #include "native_value.h"
 
 namespace OHOS::Rosen {
 namespace Drawing {
 thread_local napi_ref JsSamplingOptions::constructor_ = nullptr;
 const std::string CLASS_NAME = "SamplingOptions";
-napi_value JsSamplingOptions::Init(napi_env env, napi_value exportObj)
-{
-    napi_property_descriptor properties[] = {
-    };
+napi_value JsSamplingOptions::Init(napi_env env, napi_value exportObj) {
+  napi_property_descriptor properties[] = {};
 
-    napi_value constructor = nullptr;
-    napi_status status = napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
-                                           sizeof(properties) / sizeof(properties[0]), properties, &constructor);
-    if (status != napi_ok) {
-        ROSEN_LOGE("JsSamplingOptions::Init failed to define SamplingOptions class");
-        return nullptr;
-    }
+  napi_value constructor = nullptr;
+  napi_status status = napi_define_class(
+      env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
+      sizeof(properties) / sizeof(properties[0]), properties, &constructor);
+  if (status != napi_ok) {
+    ROSEN_LOGE(
+        "JsSamplingOptions::Init failed to define SamplingOptions class");
+    return nullptr;
+  }
 
-    status = napi_create_reference(env, constructor, 1, &constructor_);
-    if (status != napi_ok) {
-        ROSEN_LOGE("JsSamplingOptions::Init failed to create reference of constructor");
-        return nullptr;
-    }
+  status = napi_create_reference(env, constructor, 1, &constructor_);
+  if (status != napi_ok) {
+    ROSEN_LOGE(
+        "JsSamplingOptions::Init failed to create reference of constructor");
+    return nullptr;
+  }
 
-    status = napi_set_named_property(env, exportObj, CLASS_NAME.c_str(), constructor);
-    if (status != napi_ok) {
-        ROSEN_LOGE("JsSamplingOptions::Init failed to set constructor");
-        return nullptr;
-    }
+  status =
+      napi_set_named_property(env, exportObj, CLASS_NAME.c_str(), constructor);
+  if (status != napi_ok) {
+    ROSEN_LOGE("JsSamplingOptions::Init failed to set constructor");
+    return nullptr;
+  }
 
-    return exportObj;
+  return exportObj;
 }
 
-napi_value JsSamplingOptions::Constructor(napi_env env, napi_callback_info info)
-{
-    size_t argCount = ARGC_ONE;
-    napi_value argv[ARGC_ONE] = {nullptr};
-    napi_value jsThis = nullptr;
-    napi_status status = napi_get_cb_info(env, info, &argCount, argv, &jsThis, nullptr);
-    if (status != napi_ok) {
-        ROSEN_LOGE("JsSamplingOptions::Constructor failed to napi_get_cb_info");
-        return nullptr;
-    }
-    JsSamplingOptions* jsSamplingOptions = nullptr;
-    std::shared_ptr<SamplingOptions> samplingOptions = nullptr;
-    if (argCount == ARGC_ZERO) {
-        samplingOptions = std::make_shared<SamplingOptions>();
-        jsSamplingOptions = new JsSamplingOptions(samplingOptions);
-    } else {
-        int32_t jsFilterMode = 0;
-        GET_INT32_CHECK_GE_ZERO_PARAM(ARGC_ZERO, jsFilterMode);
-        samplingOptions = std::make_shared<SamplingOptions>(FilterMode(jsFilterMode));
-        jsSamplingOptions = new JsSamplingOptions(samplingOptions);
-    }
+napi_value JsSamplingOptions::Constructor(napi_env env,
+                                          napi_callback_info info) {
+  size_t argCount = ARGC_ONE;
+  napi_value argv[ARGC_ONE] = {nullptr};
+  napi_value jsThis = nullptr;
+  napi_status status =
+      napi_get_cb_info(env, info, &argCount, argv, &jsThis, nullptr);
+  if (status != napi_ok) {
+    ROSEN_LOGE("JsSamplingOptions::Constructor failed to napi_get_cb_info");
+    return nullptr;
+  }
+  JsSamplingOptions *jsSamplingOptions = nullptr;
+  std::shared_ptr<SamplingOptions> samplingOptions = nullptr;
+  if (argCount == ARGC_ZERO) {
+    samplingOptions = std::make_shared<SamplingOptions>();
+    jsSamplingOptions = new JsSamplingOptions(samplingOptions);
+  } else {
+    int32_t jsFilterMode = 0;
+    GET_INT32_CHECK_GE_ZERO_PARAM(ARGC_ZERO, jsFilterMode);
+    samplingOptions =
+        std::make_shared<SamplingOptions>(FilterMode(jsFilterMode));
+    jsSamplingOptions = new JsSamplingOptions(samplingOptions);
+  }
 
-    status = napi_wrap(env, jsThis, jsSamplingOptions,
-                       JsSamplingOptions::Destructor, nullptr, nullptr);
-    if (status != napi_ok) {
-        delete jsSamplingOptions;
-        ROSEN_LOGE("JsSamplingOptions::Constructor failed to wrap native instance");
-        return nullptr;
-    }
+  status = napi_wrap(env, jsThis, jsSamplingOptions,
+                     JsSamplingOptions::Destructor, nullptr, nullptr);
+  if (status != napi_ok) {
+    delete jsSamplingOptions;
+    ROSEN_LOGE("JsSamplingOptions::Constructor failed to wrap native instance");
+    return nullptr;
+  }
 
-    return jsThis;
+  return jsThis;
 }
 
-void JsSamplingOptions::Destructor(napi_env env, void* nativeObject, void* finalize)
-{
-    (void)finalize;
-    if (nativeObject != nullptr) {
-        JsSamplingOptions* napi = reinterpret_cast<JsSamplingOptions*>(nativeObject);
-        delete napi;
-    }
+void JsSamplingOptions::Destructor(napi_env env, void *nativeObject,
+                                   void *finalize) {
+  (void)finalize;
+  if (nativeObject != nullptr) {
+    JsSamplingOptions *napi =
+        reinterpret_cast<JsSamplingOptions *>(nativeObject);
+    delete napi;
+  }
 }
 
-JsSamplingOptions::~JsSamplingOptions()
-{
-    m_samplingOptions = nullptr;
-}
+JsSamplingOptions::~JsSamplingOptions() { m_samplingOptions = nullptr; }
 
-std::shared_ptr<SamplingOptions> JsSamplingOptions::GetSamplingOptions()
-{
-    return m_samplingOptions;
+std::shared_ptr<SamplingOptions> JsSamplingOptions::GetSamplingOptions() {
+  return m_samplingOptions;
 }
 
 } // namespace Drawing

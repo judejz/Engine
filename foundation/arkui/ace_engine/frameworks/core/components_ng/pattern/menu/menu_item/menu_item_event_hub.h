@@ -22,38 +22,33 @@
 
 namespace OHOS::Ace::NG {
 class MenuItemEventHub : public EventHub {
-    DECLARE_ACE_TYPE(MenuItemEventHub, EventHub)
+  DECLARE_ACE_TYPE(MenuItemEventHub, EventHub)
 
 public:
-    MenuItemEventHub() = default;
-    ~MenuItemEventHub() override = default;
+  MenuItemEventHub() = default;
+  ~MenuItemEventHub() override = default;
 
-    void SetOnChange(const std::function<void(bool)>& onChange)
-    {
-        onChange_ = onChange;
-    }
+  void SetOnChange(const std::function<void(bool)> &onChange) {
+    onChange_ = onChange;
+  }
 
-    std::function<void(bool)>&& GetOnChange()
-    {
-        return std::move(onChange_);
-    }
+  std::function<void(bool)> &&GetOnChange() { return std::move(onChange_); }
 
-    void SetSelectedChangeEvent(const std::function<void(bool)>& selectedChangeEvent)
-    {
-        selectedChangeEvent_ = selectedChangeEvent;
-    }
+  void
+  SetSelectedChangeEvent(const std::function<void(bool)> &selectedChangeEvent) {
+    selectedChangeEvent_ = selectedChangeEvent;
+  }
 
-    std::function<void(bool)>&& GetSelectedChangeEvent()
-    {
-        return std::move(selectedChangeEvent_);
-    }
+  std::function<void(bool)> &&GetSelectedChangeEvent() {
+    return std::move(selectedChangeEvent_);
+  }
 
 private:
-    // callback of menuItem
-    std::function<void(bool)> onChange_;
-    std::function<void(bool)> selectedChangeEvent_;
+  // callback of menuItem
+  std::function<void(bool)> onChange_;
+  std::function<void(bool)> selectedChangeEvent_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(MenuItemEventHub);
+  ACE_DISALLOW_COPY_AND_MOVE(MenuItemEventHub);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MENU_MENU_ITEM_EVENT_HUB_H

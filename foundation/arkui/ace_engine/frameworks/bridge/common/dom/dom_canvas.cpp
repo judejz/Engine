@@ -28,28 +28,27 @@ constexpr Dimension DEFAULT_HEIGHT = 150.0_px;
 
 } // namespace
 
-DOMCanvas::DOMCanvas(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
-{
-    paintChild_ = AceType::MakeRefPtr<CustomPaintComponent>();
-    ResetInitializedStyle();
+DOMCanvas::DOMCanvas(NodeId nodeId, const std::string &nodeName)
+    : DOMNode(nodeId, nodeName) {
+  paintChild_ = AceType::MakeRefPtr<CustomPaintComponent>();
+  ResetInitializedStyle();
 }
 
-void DOMCanvas::PrepareSpecializedComponent()
-{
-    paintChild_->SetTextDirection(IsRightToLeft() ? TextDirection::RTL : TextDirection::LTR);
-    // This Func will be triggered when style/attr updated.
-    auto declaration = AceType::DynamicCast<CanvasDeclaration>(declaration_);
-    if (!declaration) {
-        return;
-    }
+void DOMCanvas::PrepareSpecializedComponent() {
+  paintChild_->SetTextDirection(IsRightToLeft() ? TextDirection::RTL
+                                                : TextDirection::LTR);
+  // This Func will be triggered when style/attr updated.
+  auto declaration = AceType::DynamicCast<CanvasDeclaration>(declaration_);
+  if (!declaration) {
+    return;
+  }
 }
 
-void DOMCanvas::ResetInitializedStyle()
-{
-    SetWidth(DEFAULT_WIDTH);
-    SetHeight(DEFAULT_HEIGHT);
-    boxComponent_->SetWidth(DEFAULT_WIDTH.Value(), DEFAULT_WIDTH.Unit());
-    boxComponent_->SetHeight(DEFAULT_HEIGHT.Value(), DEFAULT_HEIGHT.Unit());
+void DOMCanvas::ResetInitializedStyle() {
+  SetWidth(DEFAULT_WIDTH);
+  SetHeight(DEFAULT_HEIGHT);
+  boxComponent_->SetWidth(DEFAULT_WIDTH.Value(), DEFAULT_WIDTH.Unit());
+  boxComponent_->SetHeight(DEFAULT_HEIGHT.Value(), DEFAULT_HEIGHT.Unit());
 }
 
 } // namespace OHOS::Ace::Framework

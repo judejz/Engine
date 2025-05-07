@@ -32,103 +32,111 @@
 
 namespace OHOS::Ace::NG {
 class ShapePattern : public Pattern {
-    DECLARE_ACE_TYPE(ShapePattern, Pattern);
+  DECLARE_ACE_TYPE(ShapePattern, Pattern);
 
 public:
-    ShapePattern() = default;
-    ~ShapePattern() override = default;
+  ShapePattern() = default;
+  ~ShapePattern() override = default;
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<ShapeLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<ShapeLayoutAlgorithm>();
+  }
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<ShapePaintProperty>();
-    }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<ShapePaintProperty>();
+  }
 
-    void OnModifyDone() override
-    {
-        Pattern::OnModifyDone();
-        auto host = GetHost();
-        CHECK_NULL_VOID(host);
-        auto paintProperty = host->GetPaintProperty<ShapePaintProperty>();
-        CHECK_NULL_VOID(paintProperty);
-        if (paintProperty->HasStrokeMiterLimit()) {
-            auto miterLimit = paintProperty->GetStrokeMiterLimitValue();
-            if (Negative(miterLimit)) {
-                paintProperty->UpdateStrokeMiterLimit(ShapePaintProperty::STROKE_MITERLIMIT_DEFAULT);
-            } else if (NonNegative(miterLimit) &&
-                LessNotEqual(miterLimit, ShapePaintProperty::STROKE_MITERLIMIT_MIN)) {
-                paintProperty->UpdateStrokeMiterLimit(ShapePaintProperty::STROKE_MITERLIMIT_MIN);
-            }
-        }
+  void OnModifyDone() override {
+    Pattern::OnModifyDone();
+    auto host = GetHost();
+    CHECK_NULL_VOID(host);
+    auto paintProperty = host->GetPaintProperty<ShapePaintProperty>();
+    CHECK_NULL_VOID(paintProperty);
+    if (paintProperty->HasStrokeMiterLimit()) {
+      auto miterLimit = paintProperty->GetStrokeMiterLimitValue();
+      if (Negative(miterLimit)) {
+        paintProperty->UpdateStrokeMiterLimit(
+            ShapePaintProperty::STROKE_MITERLIMIT_DEFAULT);
+      } else if (NonNegative(miterLimit) &&
+                 LessNotEqual(miterLimit,
+                              ShapePaintProperty::STROKE_MITERLIMIT_MIN)) {
+        paintProperty->UpdateStrokeMiterLimit(
+            ShapePaintProperty::STROKE_MITERLIMIT_MIN);
+      }
     }
+  }
 
 protected:
-    RefPtr<ShapePaintProperty> GetAncestorPaintProperty()
-    {
-        auto curFrameNode = GetHost();
-        CHECK_NULL_RETURN(curFrameNode, nullptr);
-        auto childNode = curFrameNode;
-        ShapePaintProperty propertiesFromAncestor;
-        auto parentFrameNode = AceType::DynamicCast<FrameNode>(curFrameNode->GetAncestorNodeOfFrame());
-        while (parentFrameNode) {
-            auto parentPaintProperty = parentFrameNode->GetPaintProperty<ShapePaintProperty>();
-            if (parentPaintProperty) {
-                propertiesFromAncestor.UpdateShapeProperty(parentPaintProperty);
-                UpdateForeground(parentFrameNode, childNode);
-                auto pattern = AceType::DynamicCast<ShapeContainerPattern>(parentFrameNode->GetPattern());
-                if (pattern) {
-                    pattern->AddChildShapeNode(WeakPtr<FrameNode>(childNode));
-                }
-            }
-            curFrameNode = parentFrameNode;
-            parentFrameNode = AceType::DynamicCast<FrameNode>(curFrameNode->GetAncestorNodeOfFrame());
+  RefPtr<ShapePaintProperty> GetAncestorPaintProperty() {
+    auto curFrameNode = GetHost();
+    CHECK_NULL_RETURN(curFrameNode, nullptr);
+    auto childNode = curFrameNode;
+    ShapePaintProperty propertiesFromAncestor;
+    auto parentFrameNode =
+        AceType::DynamicCast<FrameNode>(curFrameNode->GetAncestorNodeOfFrame());
+    while (parentFrameNode) {
+      auto parentPaintProperty =
+          parentFrameNode->GetPaintProperty<ShapePaintProperty>();
+      if (parentPaintProperty) {
+        propertiesFromAncestor.UpdateShapeProperty(parentPaintProperty);
+        UpdateForeground(parentFrameNode, childNode);
+        auto pattern = AceType::DynamicCast<ShapeContainerPattern>(
+            parentFrameNode->GetPattern());
+        if (pattern) {
+          pattern->AddChildShapeNode(WeakPtr<FrameNode>(childNode));
         }
-        return DynamicCast<ShapePaintProperty>(propertiesFromAncestor.Clone());
+      }
+      curFrameNode = parentFrameNode;
+      parentFrameNode = AceType::DynamicCast<FrameNode>(
+          curFrameNode->GetAncestorNodeOfFrame());
     }
+    return DynamicCast<ShapePaintProperty>(propertiesFromAncestor.Clone());
+  }
 
-    void UpdateForeground(RefPtr<FrameNode> parentFrameNode, RefPtr<FrameNode> childFrameNode)
-    {
-        auto renderContext = parentFrameNode->GetRenderContext();
-        CHECK_NULL_VOID(renderContext);
-        auto childRenderContext = childFrameNode->GetRenderContext();
-        CHECK_NULL_VOID(childRenderContext);
-        if (!childRenderContext->HasForegroundColor() && !childRenderContext->HasForegroundColorStrategy()) {
-            if (renderContext->HasForegroundColor()) {
-                childRenderContext->UpdateForegroundColor(renderContext->GetForegroundColorValue());
-                childRenderContext->ResetForegroundColorStrategy();
-                childRenderContext->UpdateForegroundColorFlag(false);
-            } else if (renderContext->HasForegroundColorStrategy()) {
-                childRenderContext->UpdateForegroundColorStrategy(renderContext->GetForegroundColorStrategyValue());
-                childRenderContext->ResetForegroundColor();
-                childRenderContext->UpdateForegroundColorFlag(false);
-            }
-        } else {
-            if (!childRenderContext->GetForegroundColorFlag().value_or(false)) {
-                if (renderContext->HasForegroundColor()) {
-                    childRenderContext->UpdateForegroundColor(renderContext->GetForegroundColorValue());
-                    childRenderContext->ResetForegroundColorStrategy();
-                    childRenderContext->UpdateForegroundColorFlag(false);
-                } else if (renderContext->HasForegroundColorStrategy()) {
-                    childRenderContext->UpdateForegroundColorStrategy(renderContext->GetForegroundColorStrategyValue());
-                    childRenderContext->ResetForegroundColor();
-                    childRenderContext->UpdateForegroundColorFlag(false);
-                }
-            }
+  void UpdateForeground(RefPtr<FrameNode> parentFrameNode,
+                        RefPtr<FrameNode> childFrameNode) {
+    auto renderContext = parentFrameNode->GetRenderContext();
+    CHECK_NULL_VOID(renderContext);
+    auto childRenderContext = childFrameNode->GetRenderContext();
+    CHECK_NULL_VOID(childRenderContext);
+    if (!childRenderContext->HasForegroundColor() &&
+        !childRenderContext->HasForegroundColorStrategy()) {
+      if (renderContext->HasForegroundColor()) {
+        childRenderContext->UpdateForegroundColor(
+            renderContext->GetForegroundColorValue());
+        childRenderContext->ResetForegroundColorStrategy();
+        childRenderContext->UpdateForegroundColorFlag(false);
+      } else if (renderContext->HasForegroundColorStrategy()) {
+        childRenderContext->UpdateForegroundColorStrategy(
+            renderContext->GetForegroundColorStrategyValue());
+        childRenderContext->ResetForegroundColor();
+        childRenderContext->UpdateForegroundColorFlag(false);
+      }
+    } else {
+      if (!childRenderContext->GetForegroundColorFlag().value_or(false)) {
+        if (renderContext->HasForegroundColor()) {
+          childRenderContext->UpdateForegroundColor(
+              renderContext->GetForegroundColorValue());
+          childRenderContext->ResetForegroundColorStrategy();
+          childRenderContext->UpdateForegroundColorFlag(false);
+        } else if (renderContext->HasForegroundColorStrategy()) {
+          childRenderContext->UpdateForegroundColorStrategy(
+              renderContext->GetForegroundColorStrategyValue());
+          childRenderContext->ResetForegroundColor();
+          childRenderContext->UpdateForegroundColorFlag(false);
         }
+      }
     }
+  }
 
-    RefPtr<ShapeOverlayModifier> shapeOverlayModifier_;
+  RefPtr<ShapeOverlayModifier> shapeOverlayModifier_;
 
 private:
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, bool skipMeasure, bool skipLayout) override
-    {
-        return !(skipMeasure || dirty->SkipMeasureContent());
-    }
-    ACE_DISALLOW_COPY_AND_MOVE(ShapePattern);
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                bool skipMeasure, bool skipLayout) override {
+    return !(skipMeasure || dirty->SkipMeasureContent());
+  }
+  ACE_DISALLOW_COPY_AND_MOVE(ShapePattern);
 };
 } // namespace OHOS::Ace::NG
 

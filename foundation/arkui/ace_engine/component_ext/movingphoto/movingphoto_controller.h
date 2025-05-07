@@ -23,44 +23,40 @@
 namespace OHOS::Ace::NG {
 
 class MovingPhotoController : public virtual AceType {
-    DECLARE_ACE_TYPE(MovingPhotoController, AceType)
+  DECLARE_ACE_TYPE(MovingPhotoController, AceType)
 
 public:
-    MovingPhotoController() = default;
-    ~MovingPhotoController() override = default;
+  MovingPhotoController() = default;
+  ~MovingPhotoController() override = default;
 
-    using StartPlaybackImpl = std::function<void()>;
-    using StopPlaybackImpl = std::function<void()>;
+  using StartPlaybackImpl = std::function<void()>;
+  using StopPlaybackImpl = std::function<void()>;
 
-    void SetStartPlaybackImpl(StartPlaybackImpl&& startPlaybackImpl)
-    {
-        startPlaybackImpl_ = std::move(startPlaybackImpl);
+  void SetStartPlaybackImpl(StartPlaybackImpl &&startPlaybackImpl) {
+    startPlaybackImpl_ = std::move(startPlaybackImpl);
+  }
+
+  void StartPlayback() {
+    if (startPlaybackImpl_) {
+      startPlaybackImpl_();
     }
+  }
 
-    void StartPlayback()
-    {
-        if (startPlaybackImpl_) {
-            startPlaybackImpl_();
-        }
-    }
+  void SetStopPlaybackImpl(StopPlaybackImpl &&stopPlaybackImpl) {
+    stopPlaybackImpl_ = std::move(stopPlaybackImpl);
+  }
 
-    void SetStopPlaybackImpl(StopPlaybackImpl&& stopPlaybackImpl)
-    {
-        stopPlaybackImpl_ = std::move(stopPlaybackImpl);
+  void StopPlayback() {
+    if (stopPlaybackImpl_) {
+      stopPlaybackImpl_();
     }
-
-    void StopPlayback()
-    {
-        if (stopPlaybackImpl_) {
-            stopPlaybackImpl_();
-        }
-    }
+  }
 
 private:
-    StartPlaybackImpl startPlaybackImpl_;
-    StopPlaybackImpl stopPlaybackImpl_;
+  StartPlaybackImpl startPlaybackImpl_;
+  StopPlaybackImpl stopPlaybackImpl_;
 };
 
 } // namespace OHOS::Ace::NG
- 
+
 #endif // COMPONENT_EXT_MOVING_PHOTO_MOVING_PHOTO_CONTROLLER_H

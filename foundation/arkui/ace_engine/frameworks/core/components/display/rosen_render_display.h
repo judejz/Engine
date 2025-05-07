@@ -21,45 +21,41 @@
 namespace OHOS::Ace {
 
 class RosenRenderDisplay : public RenderDisplay {
-    DECLARE_ACE_TYPE(RosenRenderDisplay, RenderDisplay);
+  DECLARE_ACE_TYPE(RosenRenderDisplay, RenderDisplay);
 
 public:
-    RosenRenderDisplay() = default;
-    ~RosenRenderDisplay() override = default;
+  RosenRenderDisplay() = default;
+  ~RosenRenderDisplay() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
-    void Paint(RenderContext& context, const Offset& offset) override;
+  void Update(const RefPtr<Component> &component) override;
+  void Paint(RenderContext &context, const Offset &offset) override;
 
-    void OnAttachContext() override
-    {
-        animatableOpacity_.SetContextAndCallback(
-            context_, std::bind(&RosenRenderDisplay::OnOpacityAnimationCallback, this));
-    }
+  void OnAttachContext() override {
+    animatableOpacity_.SetContextAndCallback(
+        context_,
+        std::bind(&RosenRenderDisplay::OnOpacityAnimationCallback, this));
+  }
 
-    void UpdateOpacity(uint8_t opacity) override
-    {
-        RenderNode::UpdateOpacity(opacity);
-    }
+  void UpdateOpacity(uint8_t opacity) override {
+    RenderNode::UpdateOpacity(opacity);
+  }
 
-    bool SupportOpacity() override
-    {
-        return true;
-    }
-    void OnRemove() override;
+  bool SupportOpacity() override { return true; }
+  void OnRemove() override;
 
-    void SetPendingAppearingTransition() override
-    {
-        pendingAppearingTransition_ = true;
-    }
+  void SetPendingAppearingTransition() override {
+    pendingAppearingTransition_ = true;
+  }
+
 protected:
-    void OnOpacityAnimationCallback();
-    void OnHiddenChanged(bool hidden) override;
-    void OnVisibleChanged() override;
-    void ClearRenderObject() override;
-    void OnRSTransition(TransitionType type) override;
+  void OnOpacityAnimationCallback();
+  void OnHiddenChanged(bool hidden) override;
+  void OnVisibleChanged() override;
+  void ClearRenderObject() override;
+  void OnRSTransition(TransitionType type) override;
 
 private:
-    bool pendingAppearingTransition_ = false;
+  bool pendingAppearingTransition_ = false;
 };
 
 } // namespace OHOS::Ace

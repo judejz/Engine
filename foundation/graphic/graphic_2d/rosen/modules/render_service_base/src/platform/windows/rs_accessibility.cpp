@@ -19,17 +19,15 @@ namespace OHOS {
 namespace Rosen {
 class RSAccessibilityWindows : public RSAccessibility {
 public:
-    void ListenHighContrastChange(OnHighContrastChange callback) override;
+  void ListenHighContrastChange(OnHighContrastChange callback) override;
 };
 
-RSAccessibility &RSAccessibility::GetInstance()
-{
-    static RSAccessibilityWindows instance;
-    return instance;
+RSAccessibility &RSAccessibility::GetInstance() {
+  static RSAccessibilityWindows instance;
+  return instance;
 }
 
-void RSAccessibilityWindows::ListenHighContrastChange(OnHighContrastChange callback)
-{
-}
+void RSAccessibilityWindows::ListenHighContrastChange(
+    OnHighContrastChange callback) {}
 } // namespace Rosen
 } // namespace OHOS

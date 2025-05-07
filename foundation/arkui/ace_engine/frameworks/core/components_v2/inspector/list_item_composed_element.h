@@ -23,26 +23,27 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT ListItemComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(ListItemComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(ListItemComposedElement, InspectorComposedElement)
 
 public:
-    explicit ListItemComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~ListItemComposedElement() override = default;
+  explicit ListItemComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~ListItemComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetSticky() const;
-    std::string GetEditable() const;
-    int32_t GetZIndex() const override;
-    std::string GetSelectable() const;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetSticky() const;
+  std::string GetEditable() const;
+  int32_t GetZIndex() const override;
+  std::string GetSelectable() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return ListItemElement::TypeId();
-    }
-    void UpdateChildWithSlot(int32_t slot, const RefPtr<Component>& newComponent) override;
+  AceType::IdType GetTargetTypeId() const override {
+    return ListItemElement::TypeId();
+  }
+  void UpdateChildWithSlot(int32_t slot,
+                           const RefPtr<Component> &newComponent) override;
 };
 
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_LIST_ITEM_COMPOSED_ELEMENT_H

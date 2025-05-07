@@ -24,30 +24,33 @@
 namespace OHOS::Ace::NG {
 // implement interfaces with mock
 class PartiallyMockedScrollable : public ScrollablePattern {
-    DECLARE_ACE_TYPE(PartiallyMockedScrollable, ScrollablePattern);
+  DECLARE_ACE_TYPE(PartiallyMockedScrollable, ScrollablePattern);
+
 private:
-    MOCK_METHOD(bool, UpdateCurrentOffset, (float delta, int32_t source), (override));
-    MOCK_METHOD(bool, IsAtTop, (), (const, override));
-    MOCK_METHOD(bool, IsAtBottom, (), (const, override));
-    MOCK_METHOD(void, UpdateScrollBarOffset, (), (override));
-    MOCK_METHOD(bool, IsScrollable, (), (const, override));
-    MOCK_METHOD(OverScrollOffset, GetOverScrollOffset, (double delta), (const, override));
-    MOCK_METHOD(bool, IsOutOfBoundary, (bool useCurrentDelta), (override));
+  MOCK_METHOD(bool, UpdateCurrentOffset, (float delta, int32_t source),
+              (override));
+  MOCK_METHOD(bool, IsAtTop, (), (const, override));
+  MOCK_METHOD(bool, IsAtBottom, (), (const, override));
+  MOCK_METHOD(void, UpdateScrollBarOffset, (), (override));
+  MOCK_METHOD(bool, IsScrollable, (), (const, override));
+  MOCK_METHOD(OverScrollOffset, GetOverScrollOffset, (double delta),
+              (const, override));
+  MOCK_METHOD(bool, IsOutOfBoundary, (bool useCurrentDelta), (override));
 };
 
 class FullyMockedScrollable : public PartiallyMockedScrollable {
-    DECLARE_ACE_TYPE(FullyMockedScrollable, PartiallyMockedScrollable);
+  DECLARE_ACE_TYPE(FullyMockedScrollable, PartiallyMockedScrollable);
 
 public:
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<ScrollableEventHub>();
-    }
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<ScrollableEventHub>();
+  }
 
 private:
-    MOCK_METHOD(bool, HandleScrollVelocity, (float, const RefPtr<NestableScrollContainer>&), (override));
-    MOCK_METHOD(void, OnScrollEndCallback, (), (override));
-    MOCK_METHOD(bool, OutBoundaryCallback, (), (override));
+  MOCK_METHOD(bool, HandleScrollVelocity,
+              (float, const RefPtr<NestableScrollContainer> &), (override));
+  MOCK_METHOD(void, OnScrollEndCallback, (), (override));
+  MOCK_METHOD(bool, OutBoundaryCallback, (), (override));
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_TEST_CORE_PATTERN_SCROLLABLE_MOCK_SCROLLABLE_H

@@ -28,11 +28,11 @@
 #include "test/mock/core/common/mock_container.h"
 #include "test/mock/core/common/mock_data_detector_mgr.h"
 #include "test/mock/core/common/mock_theme_manager.h"
+#include "test/mock/core/common/mock_udmf.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
 #include "test/mock/core/render/mock_paragraph.h"
 #include "test/mock/core/render/mock_render_context.h"
 #include "test/mock/core/rosen/mock_canvas.h"
-#include "test/mock/core/common/mock_udmf.h"
 
 #include "base/geometry/dimension.h"
 #include "base/geometry/ng/offset_t.h"
@@ -91,7 +91,7 @@ const Color TEXT_COLOR_VALUE = Color::FromRGB(255, 100, 100);
 const Ace::FontStyle ITALIC_FONT_STYLE_VALUE = Ace::FontStyle::ITALIC;
 const Ace::FontWeight FONT_WEIGHT_VALUE = Ace::FontWeight::W100;
 const Ace::FontWeight FONT_WEIGHT_BOLD = Ace::FontWeight::BOLD;
-const std::vector<std::string> FONT_FAMILY_VALUE = { "cursive" };
+const std::vector<std::string> FONT_FAMILY_VALUE = {"cursive"};
 const Ace::TextDecoration TEXT_DECORATION_VALUE = Ace::TextDecoration::INHERIT;
 const Color TEXT_DECORATION_COLOR_VALUE = Color::FromRGB(255, 100, 100);
 const Ace::TextCase TEXT_CASE_VALUE = Ace::TextCase::LOWERCASE;
@@ -99,7 +99,7 @@ const Dimension LETTER_SPACING = Dimension(10, DimensionUnit::PX);
 const Dimension LINE_HEIGHT_VALUE = Dimension(20.1, DimensionUnit::PX);
 const Shadow TEXT_SHADOW1 = Shadow(0, 0, Offset(), Color::RED);
 const Shadow TEXT_SHADOW2 = Shadow(0, 0, Offset(), Color::WHITE);
-const std::vector<Shadow> SHADOWS { TEXT_SHADOW1, TEXT_SHADOW2 };
+const std::vector<Shadow> SHADOWS{TEXT_SHADOW1, TEXT_SHADOW2};
 const std::string IMAGE_VALUE = "image1";
 const std::string BUNDLE_NAME = "bundleName";
 const std::string MODULE_NAME = "moduleName";
@@ -107,11 +107,11 @@ const std::string PREVIEW_TEXT_VALUE1 = "nihao";
 const std::string PREVIEW_TEXT_VALUE2 = "nihaodajia";
 const std::string PREVIEW_TEXT_VALUE3 = "dajia";
 const std::string ROOT_TAG = "root";
-const CalcLength CALC_LENGTH_CALC { 10.0, DimensionUnit::CALC };
-const CalcLength ERROR_CALC_LENGTH_CALC { -10.0, DimensionUnit::CALC };
-const Dimension CALC_TEST { 10.0, DimensionUnit::CALC };
-const Dimension ERROR_CALC_TEST { -10.0, DimensionUnit::CALC };
-const Offset MOUSE_GLOBAL_LOCATION = { 100, 200 };
+const CalcLength CALC_LENGTH_CALC{10.0, DimensionUnit::CALC};
+const CalcLength ERROR_CALC_LENGTH_CALC{-10.0, DimensionUnit::CALC};
+const Dimension CALC_TEST{10.0, DimensionUnit::CALC};
+const Dimension ERROR_CALC_TEST{-10.0, DimensionUnit::CALC};
+const Offset MOUSE_GLOBAL_LOCATION = {100, 200};
 constexpr int32_t WORD_LIMIT_LEN = 6;
 constexpr int32_t WORD_LIMIT_RETURN = 2;
 constexpr int32_t BEYOND_LIMIT_RETURN = 4;
@@ -123,10 +123,11 @@ const float BUILDER_WIDTH = 150.0f;
 const float BUILDER_HEIGHT = 75.0f;
 const SizeF BUILDER_SIZE(BUILDER_WIDTH, BUILDER_HEIGHT);
 const uint32_t SYMBOL_ID = 1;
-std::list<std::pair<std::string, int32_t>> TEXT_FONTFEATURE = {{ "subs", 1 }};
-std::list<std::pair<std::string, int32_t>> TEXT_FONTFEATURE_2 = {{ "subs", 0 }};
-std::vector<Color> SYMBOL_COLOR_LIST_1 = { Color::FromRGB(255, 100, 100) };
-std::vector<Color> SYMBOL_COLOR_LIST_2 = { Color::FromRGB(255, 100, 100), Color::FromRGB(255, 255, 100) };
+std::list<std::pair<std::string, int32_t>> TEXT_FONTFEATURE = {{"subs", 1}};
+std::list<std::pair<std::string, int32_t>> TEXT_FONTFEATURE_2 = {{"subs", 0}};
+std::vector<Color> SYMBOL_COLOR_LIST_1 = {Color::FromRGB(255, 100, 100)};
+std::vector<Color> SYMBOL_COLOR_LIST_2 = {Color::FromRGB(255, 100, 100),
+                                          Color::FromRGB(255, 255, 100)};
 const uint32_t RENDER_STRATEGY_SINGLE = 0;
 const uint32_t RENDER_STRATEGY_MULTI_COLOR = 1;
 const uint32_t EFFECT_STRATEGY_NONE = 0;
@@ -143,77 +144,75 @@ bool g_isOnDidChangeCalled = false;
 bool g_isOnEditChangeCalled = false;
 RichEditorChangeValue onWillChangeValue;
 RichEditorChangeValue onDidChangeValue;
-auto& onWillRangeBefore = onWillChangeValue.rangeBefore_;
-auto& onWillReplacedSpans = onWillChangeValue.replacedSpans_;
-auto& onWillReplacedImageSpans = onWillChangeValue.replacedImageSpans_;
-auto& onWillReplacedSymbolSpans = onWillChangeValue.replacedSymbolSpans_;
-auto& onDidRangeBefore = onDidChangeValue.rangeBefore_;
-auto& onDidRangeAfter = onDidChangeValue.rangeAfter_;
+auto &onWillRangeBefore = onWillChangeValue.rangeBefore_;
+auto &onWillReplacedSpans = onWillChangeValue.replacedSpans_;
+auto &onWillReplacedImageSpans = onWillChangeValue.replacedImageSpans_;
+auto &onWillReplacedSymbolSpans = onWillChangeValue.replacedSymbolSpans_;
+auto &onDidRangeBefore = onDidChangeValue.rangeBefore_;
+auto &onDidRangeAfter = onDidChangeValue.rangeAfter_;
 const TextStyle TEXT_STYLE_1(10.0);
 const TextStyle TEXT_STYLE_2(20.0);
 const TextStyle TEXT_STYLE_3(30.0);
-TextSpanOptions TEXT_SPAN_OPTIONS_1 = { .value = INIT_VALUE_1, .style = TEXT_STYLE_1 };
+TextSpanOptions TEXT_SPAN_OPTIONS_1 = {.value = INIT_VALUE_1,
+                                       .style = TEXT_STYLE_1};
 const ImageSpanAttribute IMAGE_SPAN_ATTRIBUTE_1 = {
-    .size = ImageSpanSize{ .width = 200.0_px, .height = 100.0_px },
+    .size = ImageSpanSize{.width = 200.0_px, .height = 100.0_px},
     .verticalAlign = VerticalAlign::CENTER,
     .objectFit = ImageFit::COVER,
     .marginProp = std::nullopt,
     .borderRadius = std::nullopt,
-    .paddingProp = std::nullopt
-};
-const ImageSpanOptions IMAGE_SPAN_OPTIONS_1 = {
-    .offset = std::nullopt,
-    .image = "app.media.icon",
-    .bundleName = std::nullopt,
-    .moduleName = std::nullopt,
-    .imagePixelMap = std::nullopt,
-    .imageAttribute = IMAGE_SPAN_ATTRIBUTE_1
-};
-const SymbolSpanOptions SYMBOL_SPAN_OPTIONS_1 = {
-    .offset = std::nullopt,
-    .symbolId = 0,
-    .style = TEXT_STYLE_1,
-    .resourceObject = nullptr
-};
+    .paddingProp = std::nullopt};
+const ImageSpanOptions IMAGE_SPAN_OPTIONS_1 = {.offset = std::nullopt,
+                                               .image = "app.media.icon",
+                                               .bundleName = std::nullopt,
+                                               .moduleName = std::nullopt,
+                                               .imagePixelMap = std::nullopt,
+                                               .imageAttribute =
+                                                   IMAGE_SPAN_ATTRIBUTE_1};
+const SymbolSpanOptions SYMBOL_SPAN_OPTIONS_1 = {.offset = std::nullopt,
+                                                 .symbolId = 0,
+                                                 .style = TEXT_STYLE_1,
+                                                 .resourceObject = nullptr};
 } // namespace
 
 struct TestCursorItem {
-    int32_t index;
-    CaretMetricsF caretMetricsFDown;
-    CaretMetricsF caretMetricsFUp;
+  int32_t index;
+  CaretMetricsF caretMetricsFDown;
+  CaretMetricsF caretMetricsFUp;
 };
 
 struct TestParagraphRect {
-    int32_t start;
-    int32_t end;
-    std::vector<RectF> rects;
+  int32_t start;
+  int32_t end;
+  std::vector<RectF> rects;
 };
 
 struct TestParagraphItem {
-    int32_t start;
-    int32_t end;
-    int32_t height;
-    ParagraphStyle paragraphStyle;
-    std::map<int32_t, Offset> indexOffsetMap;
-    std::vector<TestCursorItem> testCursorItems;
-    std::vector<TestParagraphRect> testParagraphRects;
+  int32_t start;
+  int32_t end;
+  int32_t height;
+  ParagraphStyle paragraphStyle;
+  std::map<int32_t, Offset> indexOffsetMap;
+  std::vector<TestCursorItem> testCursorItems;
+  std::vector<TestParagraphRect> testParagraphRects;
 };
 
 class RichEditorCommonTestNg : public TestNG {
 public:
-    void AddSpan(const std::string& content);
-    void AddImageSpan();
-    void AddParagraph(TestParagraphItem testParagraphItem);
-    void ClearParagraph();
-    void ClearSpan();
-    void InitAdjustObject(MockDataDetectorMgr& mockDataDetectorMgr);
-    void RequestFocus();
-    void GetFocus(const RefPtr<RichEditorPattern>& pattern);
-    void OnDrawVerify(const SelectSpanType& type, const std::string& text, SymbolSpanOptions options, Offset offset,
-        bool selected = false);
+  void AddSpan(const std::string &content);
+  void AddImageSpan();
+  void AddParagraph(TestParagraphItem testParagraphItem);
+  void ClearParagraph();
+  void ClearSpan();
+  void InitAdjustObject(MockDataDetectorMgr &mockDataDetectorMgr);
+  void RequestFocus();
+  void GetFocus(const RefPtr<RichEditorPattern> &pattern);
+  void OnDrawVerify(const SelectSpanType &type, const std::string &text,
+                    SymbolSpanOptions options, Offset offset,
+                    bool selected = false);
 
-    static void MockKeyboardBuilder() {}
-    RefPtr<FrameNode> richEditorNode_;
+  static void MockKeyboardBuilder() {}
+  RefPtr<FrameNode> richEditorNode_;
 };
 } // namespace OHOS::Ace::NG
 

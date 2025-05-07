@@ -23,37 +23,34 @@ NetPolicyBase::NetPolicyBase() = default;
 
 NetPolicyBase::~NetPolicyBase() = default;
 
-std::shared_ptr<NetPolicyCallback> NetPolicyBase::GetCbInst()
-{
-    return DelayedSingleton<NetPolicyCallback>::GetInstance();
+std::shared_ptr<NetPolicyCallback> NetPolicyBase::GetCbInst() {
+  return DelayedSingleton<NetPolicyCallback>::GetInstance();
 }
 
-std::shared_ptr<NetPolicyFile> NetPolicyBase::GetFileInst()
-{
-    return DelayedSingleton<NetPolicyFile>::GetInstance();
+std::shared_ptr<NetPolicyFile> NetPolicyBase::GetFileInst() {
+  return DelayedSingleton<NetPolicyFile>::GetInstance();
 }
 
-std::shared_ptr<NetsysPolicyWrapper> NetPolicyBase::GetNetsysInst()
-{
-    return DelayedSingleton<NetsysPolicyWrapper>::GetInstance();
+std::shared_ptr<NetsysPolicyWrapper> NetPolicyBase::GetNetsysInst() {
+  return DelayedSingleton<NetsysPolicyWrapper>::GetInstance();
 }
 
-NetManagerCenter &NetPolicyBase::GetNetCenterInst()
-{
-    return NetManagerCenter::GetInstance();
+NetManagerCenter &NetPolicyBase::GetNetCenterInst() {
+  return NetManagerCenter::GetInstance();
 }
 
-void NetPolicyBase::SendEvent(int32_t eventId, int64_t delayTime)
-{
-    std::shared_ptr<PolicyEvent> policyEvent = std::make_shared<PolicyEvent>();
-    SendEvent(eventId, policyEvent, delayTime);
+void NetPolicyBase::SendEvent(int32_t eventId, int64_t delayTime) {
+  std::shared_ptr<PolicyEvent> policyEvent = std::make_shared<PolicyEvent>();
+  SendEvent(eventId, policyEvent, delayTime);
 }
 
-void NetPolicyBase::SendEvent(int32_t eventId, std::shared_ptr<PolicyEvent> &policyEvent, int64_t delayTime)
-{
-    policyEvent->eventId = eventId;
-    policyEvent->sender = shared_from_this();
-    DelayedSingleton<NetPolicyCore>::GetInstance()->SendEvent(eventId, policyEvent, delayTime);
+void NetPolicyBase::SendEvent(int32_t eventId,
+                              std::shared_ptr<PolicyEvent> &policyEvent,
+                              int64_t delayTime) {
+  policyEvent->eventId = eventId;
+  policyEvent->sender = shared_from_this();
+  DelayedSingleton<NetPolicyCore>::GetInstance()->SendEvent(
+      eventId, policyEvent, delayTime);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -35,33 +35,38 @@ using Want = AAFwk::Want;
 
 class JsAbility : public Ability {
 public:
-    static std::shared_ptr<Ability> Create(const std::unique_ptr<Runtime>& runtime);
+  static std::shared_ptr<Ability>
+  Create(const std::unique_ptr<Runtime> &runtime);
 
-    explicit JsAbility(JsRuntime& jsRuntime);
-    ~JsAbility() override;
+  explicit JsAbility(JsRuntime &jsRuntime);
+  ~JsAbility() override;
 
-    void Init(const std::shared_ptr<AppExecFwk::AbilityInfo>& abilityInfo) override;
-    void OnCreate(const Want& want) override;
-    void OnDestory() override;
-    void OnNewWant(const Want& want) override;
-    void OnForeground(const Want& want) override;
-    void OnBackground() override;
-    void OnWindowStageCreated() override;
-    void OnWindowStageDestroy() override;
-    std::unique_ptr<NativeReference> CreateJsWindowStage();
-    void OnConfigurationUpdate(const Configuration& configuration) override;
-    void OnAbilityResult(int32_t requestCode, int32_t resultCode, const AAFwk::Want& resultWant) override;
+  void
+  Init(const std::shared_ptr<AppExecFwk::AbilityInfo> &abilityInfo) override;
+  void OnCreate(const Want &want) override;
+  void OnDestory() override;
+  void OnNewWant(const Want &want) override;
+  void OnForeground(const Want &want) override;
+  void OnBackground() override;
+  void OnWindowStageCreated() override;
+  void OnWindowStageDestroy() override;
+  std::unique_ptr<NativeReference> CreateJsWindowStage();
+  void OnConfigurationUpdate(const Configuration &configuration) override;
+  void OnAbilityResult(int32_t requestCode, int32_t resultCode,
+                       const AAFwk::Want &resultWant) override;
 
 private:
-    void CallObjectMethod(const char* name, napi_value const *argv = nullptr, size_t argc = 0);
-    void CallPostPerformStart();
-    std::shared_ptr<AppExecFwk::ADelegatorAbilityProperty> CreateADelegatorAbilityProperty();
-    JsRuntime& jsRuntime_;
-    std::shared_ptr<NativeReference> jsAbilityObj_;
-    std::shared_ptr<NativeReference> shellContextRef_;
-    std::shared_ptr<NativeReference> jsWindowStageObj_;
-    bool isDispatchOnWindowStageCreated_ = false;
-    std::string moduleName_;
+  void CallObjectMethod(const char *name, napi_value const *argv = nullptr,
+                        size_t argc = 0);
+  void CallPostPerformStart();
+  std::shared_ptr<AppExecFwk::ADelegatorAbilityProperty>
+  CreateADelegatorAbilityProperty();
+  JsRuntime &jsRuntime_;
+  std::shared_ptr<NativeReference> jsAbilityObj_;
+  std::shared_ptr<NativeReference> shellContextRef_;
+  std::shared_ptr<NativeReference> jsWindowStageObj_;
+  bool isDispatchOnWindowStageCreated_ = false;
+  std::string moduleName_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

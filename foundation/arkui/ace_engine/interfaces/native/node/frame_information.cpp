@@ -20,89 +20,89 @@
 extern "C" {
 #endif
 
-ArkUI_ImageAnimatorFrameInfo* OH_ArkUI_ImageAnimatorFrameInfo_CreateFromString(char* src)
-{
-    CHECK_NULL_RETURN(src, nullptr);
-    ArkUI_ImageAnimatorFrameInfo* imageInfo = new ArkUI_ImageAnimatorFrameInfo;
-    imageInfo->src = src;
-    imageInfo->drawableDescriptor = nullptr;
-    return imageInfo;
+ArkUI_ImageAnimatorFrameInfo *
+OH_ArkUI_ImageAnimatorFrameInfo_CreateFromString(char *src) {
+  CHECK_NULL_RETURN(src, nullptr);
+  ArkUI_ImageAnimatorFrameInfo *imageInfo = new ArkUI_ImageAnimatorFrameInfo;
+  imageInfo->src = src;
+  imageInfo->drawableDescriptor = nullptr;
+  return imageInfo;
 }
 
-ArkUI_ImageAnimatorFrameInfo* OH_ArkUI_ImageAnimatorFrameInfo_CreateFromDrawableDescriptor(
-    ArkUI_DrawableDescriptor* drawable)
-{
-    CHECK_NULL_RETURN(drawable, nullptr);
-    ArkUI_ImageAnimatorFrameInfo* imageInfo = new ArkUI_ImageAnimatorFrameInfo;
-    imageInfo->src = "";
-    imageInfo->drawableDescriptor = drawable;
-    return imageInfo;
+ArkUI_ImageAnimatorFrameInfo *
+OH_ArkUI_ImageAnimatorFrameInfo_CreateFromDrawableDescriptor(
+    ArkUI_DrawableDescriptor *drawable) {
+  CHECK_NULL_RETURN(drawable, nullptr);
+  ArkUI_ImageAnimatorFrameInfo *imageInfo = new ArkUI_ImageAnimatorFrameInfo;
+  imageInfo->src = "";
+  imageInfo->drawableDescriptor = drawable;
+  return imageInfo;
 }
 
-void OH_ArkUI_ImageAnimatorFrameInfo_Dispose(ArkUI_ImageAnimatorFrameInfo* imageInfo)
-{
-    CHECK_NULL_VOID(imageInfo);
-    delete imageInfo;
+void OH_ArkUI_ImageAnimatorFrameInfo_Dispose(
+    ArkUI_ImageAnimatorFrameInfo *imageInfo) {
+  CHECK_NULL_VOID(imageInfo);
+  delete imageInfo;
 }
 
-void OH_ArkUI_ImageAnimatorFrameInfo_SetWidth(ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t width)
-{
-    CHECK_NULL_VOID(imageInfo);
-    imageInfo->width = width;
+void OH_ArkUI_ImageAnimatorFrameInfo_SetWidth(
+    ArkUI_ImageAnimatorFrameInfo *imageInfo, int32_t width) {
+  CHECK_NULL_VOID(imageInfo);
+  imageInfo->width = width;
 }
 
-int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetWidth(ArkUI_ImageAnimatorFrameInfo* imageInfo)
-{
-    CHECK_NULL_RETURN(imageInfo, 0);
-    return imageInfo->width.value_or(0);
+int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetWidth(
+    ArkUI_ImageAnimatorFrameInfo *imageInfo) {
+  CHECK_NULL_RETURN(imageInfo, 0);
+  return imageInfo->width.value_or(0);
 }
 
-void OH_ArkUI_ImageAnimatorFrameInfo_SetHeight(ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t height)
-{
-    CHECK_NULL_VOID(imageInfo);
-    imageInfo->height = height;
+void OH_ArkUI_ImageAnimatorFrameInfo_SetHeight(
+    ArkUI_ImageAnimatorFrameInfo *imageInfo, int32_t height) {
+  CHECK_NULL_VOID(imageInfo);
+  imageInfo->height = height;
 }
 
-int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetHeight(ArkUI_ImageAnimatorFrameInfo* imageInfo)
-{
-    CHECK_NULL_RETURN(imageInfo, 0);
-    return imageInfo->height.value_or(0);
+int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetHeight(
+    ArkUI_ImageAnimatorFrameInfo *imageInfo) {
+  CHECK_NULL_RETURN(imageInfo, 0);
+  return imageInfo->height.value_or(0);
 }
 
-void OH_ArkUI_ImageAnimatorFrameInfo_SetTop(ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t top)
-{
-    CHECK_NULL_VOID(imageInfo);
-    imageInfo->top = top;
+void OH_ArkUI_ImageAnimatorFrameInfo_SetTop(
+    ArkUI_ImageAnimatorFrameInfo *imageInfo, int32_t top) {
+  CHECK_NULL_VOID(imageInfo);
+  imageInfo->top = top;
 }
 
-int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetTop(ArkUI_ImageAnimatorFrameInfo* imageInfo)
-{
-    CHECK_NULL_RETURN(imageInfo, 0);
-    return imageInfo->top.value_or(0);
+int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetTop(
+    ArkUI_ImageAnimatorFrameInfo *imageInfo) {
+  CHECK_NULL_RETURN(imageInfo, 0);
+  return imageInfo->top.value_or(0);
 }
 
-void OH_ArkUI_ImageAnimatorFrameInfo_SetLeft(ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t left)
-{
-    CHECK_NULL_VOID(imageInfo);
-    imageInfo->left = left;
+void OH_ArkUI_ImageAnimatorFrameInfo_SetLeft(
+    ArkUI_ImageAnimatorFrameInfo *imageInfo, int32_t left) {
+  CHECK_NULL_VOID(imageInfo);
+  imageInfo->left = left;
 }
 
-int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetLeft(ArkUI_ImageAnimatorFrameInfo* imageInfo)
-{
-    CHECK_NULL_RETURN(imageInfo, 0);
-    return imageInfo->left.value_or(0);
+int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetLeft(
+    ArkUI_ImageAnimatorFrameInfo *imageInfo) {
+  CHECK_NULL_RETURN(imageInfo, 0);
+  return imageInfo->left.value_or(0);
 }
 
-void OH_ArkUI_ImageAnimatorFrameInfo_SetDuration(ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t duration)
-{
-    CHECK_NULL_VOID(imageInfo);
-    imageInfo->duration = duration;
+void OH_ArkUI_ImageAnimatorFrameInfo_SetDuration(
+    ArkUI_ImageAnimatorFrameInfo *imageInfo, int32_t duration) {
+  CHECK_NULL_VOID(imageInfo);
+  imageInfo->duration = duration;
 }
 
-int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetDuration(ArkUI_ImageAnimatorFrameInfo* imageInfo)
-{
-    CHECK_NULL_RETURN(imageInfo, 0);
-    return imageInfo->duration.value_or(0);
+int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetDuration(
+    ArkUI_ImageAnimatorFrameInfo *imageInfo) {
+  CHECK_NULL_RETURN(imageInfo, 0);
+  return imageInfo->duration.value_or(0);
 }
 #ifdef __cplusplus
 };

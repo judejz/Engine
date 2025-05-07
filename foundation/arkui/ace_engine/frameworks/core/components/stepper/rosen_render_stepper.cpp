@@ -21,24 +21,22 @@
 
 namespace OHOS::Ace {
 
-void RosenRenderStepper::Update(const RefPtr<Component>& component)
-{
-    RenderStepper::Update(component);
-    if (auto rsNode = GetRSNode()) {
-        rsNode->SetClipToBounds(true);
-    }
+void RosenRenderStepper::Update(const RefPtr<Component> &component) {
+  RenderStepper::Update(component);
+  if (auto rsNode = GetRSNode()) {
+    rsNode->SetClipToBounds(true);
+  }
 }
 
-void RosenRenderStepper::Paint(RenderContext& context, const Offset& offset)
-{
-    if (renderProgress_) {
-        if (rightButtonData_.buttonStatus == StepperButtonStatus::WAITING) {
-            renderProgress_->SetVisible(true);
-        } else {
-            renderProgress_->SetVisible(false);
-        }
+void RosenRenderStepper::Paint(RenderContext &context, const Offset &offset) {
+  if (renderProgress_) {
+    if (rightButtonData_.buttonStatus == StepperButtonStatus::WAITING) {
+      renderProgress_->SetVisible(true);
+    } else {
+      renderProgress_->SetVisible(false);
     }
-    RenderNode::Paint(context, offset);
+  }
+  RenderNode::Paint(context, offset);
 }
 
 } // namespace OHOS::Ace

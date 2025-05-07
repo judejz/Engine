@@ -28,14 +28,15 @@ namespace Rosen {
 namespace TextEngine {
 class WordBreaker {
 public:
-    void SetLocale(const icu::Locale &locale);
-    void SetRange(size_t start, size_t end);
-    std::vector<Boundary> GetBoundary(const std::vector<uint16_t> &u16str, bool isWordInstance = false);
+  void SetLocale(const icu::Locale &locale);
+  void SetRange(size_t start, size_t end);
+  std::vector<Boundary> GetBoundary(const std::vector<uint16_t> &u16str,
+                                    bool isWordInstance = false);
 
 private:
-    icu::Locale locale_ = icu::Locale::getDefault();
-    size_t startIndex_ = 0;
-    size_t endIndex_ = 0;
+  icu::Locale locale_ = icu::Locale::getDefault();
+  size_t startIndex_ = 0;
+  size_t endIndex_ = 0;
 };
 } // namespace TextEngine
 } // namespace Rosen

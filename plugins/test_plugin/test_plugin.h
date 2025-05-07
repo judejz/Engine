@@ -22,15 +22,15 @@ namespace OHOS::Plugin {
 
 class TestPlugin {
 public:
-    TestPlugin() = default;
-    virtual ~TestPlugin() = default;
+  TestPlugin() = default;
+  virtual ~TestPlugin() = default;
 
-    static std::unique_ptr<TestPlugin> Create();
+  static std::unique_ptr<TestPlugin> Create();
 
-    virtual void Hello() = 0;
+  virtual void Hello() = 0;
 
 #ifdef IOS_PLATFORM
-    virtual std::string GetFilesDir() = 0;
+  virtual std::string GetFilesDir() = 0;
 #endif
 };
 

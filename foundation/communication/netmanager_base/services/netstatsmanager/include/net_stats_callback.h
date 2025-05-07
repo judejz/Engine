@@ -16,9 +16,9 @@
 #ifndef NET_STATS_CALLBACK_H
 #define NET_STATS_CALLBACK_H
 
+#include <mutex>
 #include <string>
 #include <vector>
-#include <mutex>
 
 #include "ffrt.h"
 #include "i_net_stats_callback.h"
@@ -28,16 +28,16 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetStatsCallback : public virtual RefBase {
 public:
-    NetStatsCallback() = default;
-    ~NetStatsCallback() = default;
-    void RegisterNetStatsCallback(const sptr<INetStatsCallback> &callback);
-    void UnregisterNetStatsCallback(const sptr<INetStatsCallback> &callback);
-    int32_t NotifyNetIfaceStatsChanged(const std::string &iface);
-    int32_t NotifyNetUidStatsChanged(const std::string &iface, uint32_t uid);
+  NetStatsCallback() = default;
+  ~NetStatsCallback() = default;
+  void RegisterNetStatsCallback(const sptr<INetStatsCallback> &callback);
+  void UnregisterNetStatsCallback(const sptr<INetStatsCallback> &callback);
+  int32_t NotifyNetIfaceStatsChanged(const std::string &iface);
+  int32_t NotifyNetUidStatsChanged(const std::string &iface, uint32_t uid);
 
 private:
-    std::vector<sptr<INetStatsCallback>> netStatsCallback_;
-    ffrt::mutex statsCallbackMetux_;
+  std::vector<sptr<INetStatsCallback>> netStatsCallback_;
+  ffrt::mutex statsCallbackMetux_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

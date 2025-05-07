@@ -20,82 +20,83 @@
 
 namespace OHOS::Ace {
 
-void SelectPopupElement::PerformBuild()
-{
-    auto component = AceType::DynamicCast<SelectPopupComponent>(component_);
-    auto context = context_.Upgrade();
-    if (!context || !context->GetAccessibilityManager() || !component) {
-        LOGE("select: select popup component is null or initialize failed.");
-        return;
-    }
-    component->Initialize(context->GetAccessibilityManager());
-    component->SetRefreshAnimationCallback([weak = WeakClaim(this)](const TweenOption& option, bool isIn) {
+void SelectPopupElement::PerformBuild() {
+  auto component = AceType::DynamicCast<SelectPopupComponent>(component_);
+  auto context = context_.Upgrade();
+  if (!context || !context->GetAccessibilityManager() || !component) {
+    LOGE("select: select popup component is null or initialize failed.");
+    return;
+  }
+  component->Initialize(context->GetAccessibilityManager());
+  component->SetRefreshAnimationCallback(
+      [weak = WeakClaim(this)](const TweenOption &option, bool isIn) {
         auto element = weak.Upgrade();
         if (element) {
-            element->OnRefreshAnimation(option, isIn);
+          element->OnRefreshAnimation(option, isIn);
         }
-    });
-    SoleChildElement::PerformBuild();
-    auto tween = GetTween(AceType::Claim(this));
-    if (tween && tween->GetController() && component) {
-        component->SetAnimationController(tween->GetController());
-    }
-    auto render = AceType::DynamicCast<RenderSelectPopup>(renderNode_);
-    if (render) {
-        render->UpdateRenders();
-    }
+      });
+  SoleChildElement::PerformBuild();
+  auto tween = GetTween(AceType::Claim(this));
+  if (tween && tween->GetController() && component) {
+    component->SetAnimationController(tween->GetController());
+  }
+  auto render = AceType::DynamicCast<RenderSelectPopup>(renderNode_);
+  if (render) {
+    render->UpdateRenders();
+  }
 #if defined(PREVIEW)
-    if (context && component) {
-        auto manager = context->GetAccessibilityManager();
-        if (manager) {
-            auto node = manager->GetAccessibilityNodeById(component->GetSelectPopupId());
-            auto stackElement = component->GetStackElement();
-            if (node && stackElement) {
-                node->SetZIndexToChild(stackElement->GetChildrenSize());
-                manager->ClearNodeRectInfo(node, false);
-            }
-        }
+  if (context && component) {
+    auto manager = context->GetAccessibilityManager();
+    if (manager) {
+      auto node =
+          manager->GetAccessibilityNodeById(component->GetSelectPopupId());
+      auto stackElement = component->GetStackElement();
+      if (node && stackElement) {
+        node->SetZIndexToChild(stackElement->GetChildrenSize());
+        manager->ClearNodeRectInfo(node, false);
+      }
     }
+  }
 #endif
 }
 
-RefPtr<TweenElement> SelectPopupElement::GetTween(const RefPtr<Element>& element) const
-{
-    if (!element) {
-        return nullptr;
-    }
-
-    if (AceType::InstanceOf<TweenElement>(element)) {
-        return AceType::DynamicCast<TweenElement>(element);
-    }
-
-    for (const auto& child : element->GetChildren()) {
-        auto tween = GetTween(child);
-        if (tween) {
-            return tween;
-        }
-    }
-
+RefPtr<TweenElement>
+SelectPopupElement::GetTween(const RefPtr<Element> &element) const {
+  if (!element) {
     return nullptr;
+  }
+
+  if (AceType::InstanceOf<TweenElement>(element)) {
+    return AceType::DynamicCast<TweenElement>(element);
+  }
+
+  for (const auto &child : element->GetChildren()) {
+    auto tween = GetTween(child);
+    if (tween) {
+      return tween;
+    }
+  }
+
+  return nullptr;
 }
 
-void SelectPopupElement::OnRefreshAnimation(const TweenOption& option, bool isIn)
-{
-    auto tween = GetTween(AceType::Claim(this));
-    if (!tween) {
-        LOGE("the tween element is null.");
-        return;
-    }
+void SelectPopupElement::OnRefreshAnimation(const TweenOption &option,
+                                            bool isIn) {
+  auto tween = GetTween(AceType::Claim(this));
+  if (!tween) {
+    LOGE("the tween element is null.");
+    return;
+  }
 
-    auto controller = tween->GetController();
-    if (controller) {
-        controller->ClearInterpolators();
-        controller->ClearAllListeners();
-    }
-    tween->SetOption(option);
-    tween->ApplyOptions();
-    tween->ApplyKeyframes();
-    isInAnimation_ = isIn;
+  auto controller = tween->GetController();
+  if (controller) {
+    controller->ClearInterpolators();
+    controller->ClearAllListeners();
+  }
+  tween->SetOption(option);
+  tween->ApplyOptions();
+  tween->ApplyKeyframes();
+  isInAnimation_ = isIn;
 }
 
 } // namespace OHOS::Ace

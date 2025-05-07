@@ -21,18 +21,19 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT LoadingProgressLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(LoadingProgressLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(LoadingProgressLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    LoadingProgressLayoutAlgorithm();
+  LoadingProgressLayoutAlgorithm();
 
-    ~LoadingProgressLayoutAlgorithm() override = default;
+  ~LoadingProgressLayoutAlgorithm() override = default;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(LoadingProgressLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(LoadingProgressLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

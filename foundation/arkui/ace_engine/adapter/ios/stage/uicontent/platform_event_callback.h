@@ -21,14 +21,14 @@
 namespace OHOS::Ace::Platform {
 class PlatformEventCallback {
 public:
-    PlatformEventCallback() = default;
-    virtual ~PlatformEventCallback() = default;
-    virtual void OnFinish() const = 0;
-    virtual void OnStartAbility(const std::string& address) {};
-    virtual void OnStatusBarBgColorChanged(uint32_t color) = 0;
+  PlatformEventCallback() = default;
+  virtual ~PlatformEventCallback() = default;
+  virtual void OnFinish() const = 0;
+  virtual void OnStartAbility(const std::string &address){};
+  virtual void OnStatusBarBgColorChanged(uint32_t color) = 0;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(PlatformEventCallback);
+  ACE_DISALLOW_COPY_AND_MOVE(PlatformEventCallback);
 };
 } // namespace OHOS::Ace::Platform
 

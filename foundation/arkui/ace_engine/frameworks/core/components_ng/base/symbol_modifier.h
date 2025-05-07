@@ -20,11 +20,11 @@
 namespace OHOS::Ace {
 
 class SymbolModifier : public AceType {
-    DECLARE_ACE_TYPE(SymbolModifier, AceType);
+  DECLARE_ACE_TYPE(SymbolModifier, AceType);
 
 public:
-    SymbolModifier() = default;
-    ~SymbolModifier() override = default;
+  SymbolModifier() = default;
+  ~SymbolModifier() override = default;
 };
 
 } // namespace OHOS::Ace

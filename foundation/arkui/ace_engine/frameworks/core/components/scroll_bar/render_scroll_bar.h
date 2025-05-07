@@ -26,74 +26,65 @@
 namespace OHOS::Ace {
 
 class RenderScrollBar : public RenderNode {
-    DECLARE_ACE_TYPE(RenderScrollBar, RenderNode);
+  DECLARE_ACE_TYPE(RenderScrollBar, RenderNode);
 
 public:
-    RenderScrollBar() = default;
-    ~RenderScrollBar() override;
+  RenderScrollBar() = default;
+  ~RenderScrollBar() override;
 
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    void OnPaintFinish() override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  void OnPaintFinish() override;
 
-    const std::vector<Rect>& GetTouchRectList() override
-    {
-        touchRectList_.clear();
-        touchRectList_.emplace_back(childRect_);
-        return touchRectList_;
-    }
+  const std::vector<Rect> &GetTouchRectList() override {
+    touchRectList_.clear();
+    touchRectList_.emplace_back(childRect_);
+    return touchRectList_;
+  }
 
-    bool SupportOpacity() override
-    {
-        return true;
-    }
+  bool SupportOpacity() override { return true; }
 
-    Axis GetAxis() const
-    {
-        return axis_;
-    }
+  Axis GetAxis() const { return axis_; }
 
-    DisplayMode GetDisplayMode() const
-    {
-        return displayMode_;
-    }
+  DisplayMode GetDisplayMode() const { return displayMode_; }
 
-    void SetChildPosition(const Offset& childPosition)
-    {
-        childPosition_ = childPosition;
-    }
+  void SetChildPosition(const Offset &childPosition) {
+    childPosition_ = childPosition;
+  }
 
-    void StartAnimator();
-    void StopAnimator();
+  void StartAnimator();
+  void StopAnimator();
 
 protected:
-    int32_t opacity_ = 0;
-    DisplayMode displayMode_ = DisplayMode::AUTO;
+  int32_t opacity_ = 0;
+  DisplayMode displayMode_ = DisplayMode::AUTO;
 
 private:
-    void InitRecognizer();
-    void OnTouchTestHit(
-        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
-    void HandleDragStart(const DragStartInfo& info);
-    void HandleDragUpdate(const DragUpdateInfo& info);
-    void HandleDragFinish();
+  void InitRecognizer();
+  void OnTouchTestHit(const Offset &coordinateOffset,
+                      const TouchRestrict &touchRestrict,
+                      TouchTestResult &result) override;
+  void HandleDragStart(const DragStartInfo &info);
+  void HandleDragUpdate(const DragUpdateInfo &info);
+  void HandleDragFinish();
 
-    void InitOpacity();
-    void InitAnimator();
-    void InitChildPosition();
-    void UpdateDisplayOpacity(int32_t opacity);
+  void InitOpacity();
+  void InitAnimator();
+  void InitChildPosition();
+  void UpdateDisplayOpacity(int32_t opacity);
 
-    bool isAxisChanged_ = true;
-    bool touchInBarRegion_ = true;
-    Offset childPosition_;
-    Rect childRect_;
-    Axis axis_ = Axis::VERTICAL;
-    RefPtr<DragRecognizer> dragRecognizer_;
-    RefPtr<ScrollBarProxy> proxy_;
+  bool isAxisChanged_ = true;
+  bool touchInBarRegion_ = true;
+  Offset childPosition_;
+  Rect childRect_;
+  Axis axis_ = Axis::VERTICAL;
+  RefPtr<DragRecognizer> dragRecognizer_;
+  RefPtr<ScrollBarProxy> proxy_;
 
-    // When display mode is auto and there is no operation, start opacity animation from show to hide.
-    RefPtr<Animator> disappearAnimator_;
+  // When display mode is auto and there is no operation, start opacity
+  // animation from show to hide.
+  RefPtr<Animator> disappearAnimator_;
 };
 
 } // namespace OHOS::Ace

@@ -14,10 +14,10 @@
  */
 #ifndef COMMON_H
 #define COMMON_H
-#include <string>
-#include "pixel_map.h"
 #include "draw/color.h"
 #include "effect/color_space.h"
+#include "pixel_map.h"
+#include <string>
 
 #define RET_OK 0
 #define RET_FAILED 1
@@ -27,13 +27,17 @@ namespace OHOS {
 namespace Rosen {
 class TestCommon {
 public:
-    TestCommon() = default;
-    ~TestCommon() = default;
-    static int PackingPixmap(std::shared_ptr<OHOS::Media::PixelMap> pixmap, std::string fileName);
-    static std::shared_ptr<Drawing::ColorSpace> ColorSpaceToDrawingColorSpace(OHOS::Media::ColorSpace colorSpace);
-    static Drawing::ColorType PixelFormatToDrawingColorType(OHOS::Media::PixelFormat pixelFormat);
-    static Drawing::AlphaType AlphaTypeToDrawingAlphaType(OHOS::Media::AlphaType alphaType);
-    static void Log(std::string info);
+  TestCommon() = default;
+  ~TestCommon() = default;
+  static int PackingPixmap(std::shared_ptr<OHOS::Media::PixelMap> pixmap,
+                           std::string fileName);
+  static std::shared_ptr<Drawing::ColorSpace>
+  ColorSpaceToDrawingColorSpace(OHOS::Media::ColorSpace colorSpace);
+  static Drawing::ColorType
+  PixelFormatToDrawingColorType(OHOS::Media::PixelFormat pixelFormat);
+  static Drawing::AlphaType
+  AlphaTypeToDrawingAlphaType(OHOS::Media::AlphaType alphaType);
+  static void Log(std::string info);
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -23,19 +23,21 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT StorageProxy : public StorageInterface {
 public:
-    ACE_EXPORT static StorageProxy* GetInstance();
-    void SetDelegate(std::unique_ptr<StorageInterface>&& delegate);
-    void SetDistributedDelegate(std::unique_ptr<StorageInterface>&& delegate);
-    RefPtr<Storage> GetStorage() const override;
-    RefPtr<Storage> GetStorage(const std::string& sessionId, std::function<void(const std::string&)>&& notifier,
-        const RefPtr<TaskExecutor>& taskExecutor) const override;
-    StorageProxy() = default;
-    ~StorageProxy() = default;
+  ACE_EXPORT static StorageProxy *GetInstance();
+  void SetDelegate(std::unique_ptr<StorageInterface> &&delegate);
+  void SetDistributedDelegate(std::unique_ptr<StorageInterface> &&delegate);
+  RefPtr<Storage> GetStorage() const override;
+  RefPtr<Storage>
+  GetStorage(const std::string &sessionId,
+             std::function<void(const std::string &)> &&notifier,
+             const RefPtr<TaskExecutor> &taskExecutor) const override;
+  StorageProxy() = default;
+  ~StorageProxy() = default;
 
 private:
-    std::unique_ptr<StorageInterface> delegate_;
-    std::unique_ptr<StorageInterface> distributedDelegate_;
-    static StorageProxy* inst_;
+  std::unique_ptr<StorageInterface> delegate_;
+  std::unique_ptr<StorageInterface> distributedDelegate_;
+  static StorageProxy *inst_;
 };
 
 } // namespace OHOS::Ace

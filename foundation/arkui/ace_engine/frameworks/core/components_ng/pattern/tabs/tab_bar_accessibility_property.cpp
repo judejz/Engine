@@ -23,69 +23,67 @@
 #include "core/components_ng/pattern/tabs/tabs_node.h"
 
 namespace OHOS::Ace::NG {
-int32_t TabBarAccessibilityProperty::GetCollectionItemCounts() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, 0);
-    auto tabsFrameNode = AceType::DynamicCast<TabsNode>(frameNode->GetParent());
-    CHECK_NULL_RETURN(tabsFrameNode, false);
-    auto swiperFrameNode = AceType::DynamicCast<FrameNode>(tabsFrameNode->GetTabs());
-    CHECK_NULL_RETURN(swiperFrameNode, false);
-    auto swiperPattern = swiperFrameNode->GetPattern<SwiperPattern>();
-    CHECK_NULL_RETURN(swiperPattern, false);
-    return swiperPattern->TotalCount();
+int32_t TabBarAccessibilityProperty::GetCollectionItemCounts() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, 0);
+  auto tabsFrameNode = AceType::DynamicCast<TabsNode>(frameNode->GetParent());
+  CHECK_NULL_RETURN(tabsFrameNode, false);
+  auto swiperFrameNode =
+      AceType::DynamicCast<FrameNode>(tabsFrameNode->GetTabs());
+  CHECK_NULL_RETURN(swiperFrameNode, false);
+  auto swiperPattern = swiperFrameNode->GetPattern<SwiperPattern>();
+  CHECK_NULL_RETURN(swiperPattern, false);
+  return swiperPattern->TotalCount();
 }
 
-bool TabBarAccessibilityProperty::IsScrollable() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, false);
-    auto tabBarPattern = frameNode->GetPattern<TabBarPattern>();
-    CHECK_NULL_RETURN(tabBarPattern, false);
-    auto tabBarLayoutProperty = tabBarPattern->GetLayoutProperty<TabBarLayoutProperty>();
-    CHECK_NULL_RETURN(tabBarLayoutProperty, false);
-    if (tabBarLayoutProperty->GetTabBarMode().value_or(TabBarMode::FIXED) == TabBarMode::SCROLLABLE &&
-        GetCollectionItemCounts() > 1) {
-        return true;
-    }
-    return false;
+bool TabBarAccessibilityProperty::IsScrollable() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, false);
+  auto tabBarPattern = frameNode->GetPattern<TabBarPattern>();
+  CHECK_NULL_RETURN(tabBarPattern, false);
+  auto tabBarLayoutProperty =
+      tabBarPattern->GetLayoutProperty<TabBarLayoutProperty>();
+  CHECK_NULL_RETURN(tabBarLayoutProperty, false);
+  if (tabBarLayoutProperty->GetTabBarMode().value_or(TabBarMode::FIXED) ==
+          TabBarMode::SCROLLABLE &&
+      GetCollectionItemCounts() > 1) {
+    return true;
+  }
+  return false;
 }
 
-int32_t TabBarAccessibilityProperty::GetBeginIndex() const
-{
-    if (GetCollectionItemCounts() < 1) {
-        return AccessibilityProperty::GetBeginIndex();
-    } else {
-        return 0;
-    }
+int32_t TabBarAccessibilityProperty::GetBeginIndex() const {
+  if (GetCollectionItemCounts() < 1) {
+    return AccessibilityProperty::GetBeginIndex();
+  } else {
+    return 0;
+  }
 }
 
-int32_t TabBarAccessibilityProperty::GetCurrentIndex() const
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_RETURN(frameNode, -1);
-    auto tabBarPattern = frameNode->GetPattern<TabBarPattern>();
-    CHECK_NULL_RETURN(tabBarPattern, -1);
-    if (GetCollectionItemCounts() < 1) {
-        return AccessibilityProperty::GetCurrentIndex();
-    }
-    auto indicator = tabBarPattern->GetIndicator();
-    return indicator;
+int32_t TabBarAccessibilityProperty::GetCurrentIndex() const {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_RETURN(frameNode, -1);
+  auto tabBarPattern = frameNode->GetPattern<TabBarPattern>();
+  CHECK_NULL_RETURN(tabBarPattern, -1);
+  if (GetCollectionItemCounts() < 1) {
+    return AccessibilityProperty::GetCurrentIndex();
+  }
+  auto indicator = tabBarPattern->GetIndicator();
+  return indicator;
 }
 
-void TabBarAccessibilityProperty::SetSpecificSupportAction()
-{
-    auto frameNode = host_.Upgrade();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<TabBarPattern>();
-    CHECK_NULL_VOID(pattern);
-    if (IsScrollable()) {
-        if (!(pattern->IsAtTop())) {
-            AddSupportAction(AceAction::ACTION_SCROLL_BACKWARD);
-        }
-        if (!(pattern->IsAtBottom())) {
-            AddSupportAction(AceAction::ACTION_SCROLL_FORWARD);
-        }
+void TabBarAccessibilityProperty::SetSpecificSupportAction() {
+  auto frameNode = host_.Upgrade();
+  CHECK_NULL_VOID(frameNode);
+  auto pattern = frameNode->GetPattern<TabBarPattern>();
+  CHECK_NULL_VOID(pattern);
+  if (IsScrollable()) {
+    if (!(pattern->IsAtTop())) {
+      AddSupportAction(AceAction::ACTION_SCROLL_BACKWARD);
     }
+    if (!(pattern->IsAtBottom())) {
+      AddSupportAction(AceAction::ACTION_SCROLL_FORWARD);
+    }
+  }
 }
 } // namespace OHOS::Ace::NG

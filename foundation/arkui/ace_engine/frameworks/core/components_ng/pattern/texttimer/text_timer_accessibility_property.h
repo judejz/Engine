@@ -23,17 +23,17 @@
 
 namespace OHOS::Ace::NG {
 class TextTimerAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(TextTimerAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(TextTimerAccessibilityProperty, AccessibilityProperty);
 
 public:
-    TextTimerAccessibilityProperty() = default;
+  TextTimerAccessibilityProperty() = default;
 
-    ~TextTimerAccessibilityProperty() override = default;
+  ~TextTimerAccessibilityProperty() override = default;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(TextTimerAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(TextTimerAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

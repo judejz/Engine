@@ -21,72 +21,74 @@
 
 namespace OHOS::Ace::NG {
 class RichEditorSelectOverlay : public TextSelectOverlay {
-    DECLARE_ACE_TYPE(RichEditorSelectOverlay, TextSelectOverlay);
+  DECLARE_ACE_TYPE(RichEditorSelectOverlay, TextSelectOverlay);
 
 public:
-    explicit RichEditorSelectOverlay(const WeakPtr<TextBase>& textBase) : TextSelectOverlay(textBase) {}
-    ~RichEditorSelectOverlay() = default;
+  explicit RichEditorSelectOverlay(const WeakPtr<TextBase> &textBase)
+      : TextSelectOverlay(textBase) {}
+  ~RichEditorSelectOverlay() = default;
 
-    // override TextBaseSelectOverlay
-    bool PreProcessOverlay(const OverlayRequest& request) override;
-    bool CheckHandleVisible(const RectF& paintRect) override;
-    void OnResetTextSelection() override;
-    void AfterCloseOverlay() override;
-    void OnAncestorNodeChanged(FrameNodeChangeInfoFlag flag) override;
+  // override TextBaseSelectOverlay
+  bool PreProcessOverlay(const OverlayRequest &request) override;
+  bool CheckHandleVisible(const RectF &paintRect) override;
+  void OnResetTextSelection() override;
+  void AfterCloseOverlay() override;
+  void OnAncestorNodeChanged(FrameNodeChangeInfoFlag flag) override;
 
-    // override SelectOverlayHolder
-    std::optional<SelectHandleInfo> GetFirstHandleInfo() override;
-    std::optional<SelectHandleInfo> GetSecondHandleInfo() override;
-    void OnUpdateMenuInfo(SelectMenuInfo& menuInfo, SelectOverlayDirtyFlag dirtyFlag) override;
-    void OnUpdateSelectOverlayInfo(SelectOverlayInfo& overlayInfo, int32_t requestCode) override;
-    RectF GetSelectArea() override;
-    std::string GetSelectedText() override;
+  // override SelectOverlayHolder
+  std::optional<SelectHandleInfo> GetFirstHandleInfo() override;
+  std::optional<SelectHandleInfo> GetSecondHandleInfo() override;
+  void OnUpdateMenuInfo(SelectMenuInfo &menuInfo,
+                        SelectOverlayDirtyFlag dirtyFlag) override;
+  void OnUpdateSelectOverlayInfo(SelectOverlayInfo &overlayInfo,
+                                 int32_t requestCode) override;
+  RectF GetSelectArea() override;
+  std::string GetSelectedText() override;
 
-    // override SelectOverlayCallback
-    void OnMenuItemAction(OptionMenuActionId id, OptionMenuType type) override;
-    void OnOverlayTouchDown(const TouchEventInfo& event) override;
-    void OnHandleMove(const RectF& rect, bool isFirst) override;
-    void GetLocalPointWithTransform(OffsetF& localPoint);
-    void OnHandleMoveDone(const RectF& rect, bool isFirst) override;
-    void OnCloseOverlay(OptionMenuType menuType, CloseReason reason, RefPtr<OverlayInfo> info = nullptr) override;
-    void OnHandleGlobalTouchEvent(SourceType sourceType, TouchType touchType) override;
-    void OnHandleLevelModeChanged(HandleLevelMode mode) override;
-    std::optional<SelectOverlayInfo> GetSelectOverlayInfo();
-    bool IsSingleHandleShow();
-    void UpdateMenuOffset();
-    bool IsBothHandlesShow();
-    bool IsHandleShow();
-    void OnHandleMoveStart(const GestureEvent& event, bool isFirst) override;
-    void UpdateSelectOverlayOnAreaChanged();
-    void UpdateHandleOffset();
-    void ToggleMenu();
-    void OnHandleIsHidden() override;
-    void OnOverlayClick(const GestureEvent& event, bool isFirst) override;
-    void OnHandleMouseEvent(const MouseInfo& event) override;
-    void OnAfterSelectOverlayShow(bool isCreate) override;
-    bool IsRegisterTouchCallback() override
-    {
-        return true;
-    }
-    bool GetIsHandleMoving()
-    {
-        return isHandleMoving_;
-    }
-    float GetHandleHotZoneRadius();
+  // override SelectOverlayCallback
+  void OnMenuItemAction(OptionMenuActionId id, OptionMenuType type) override;
+  void OnOverlayTouchDown(const TouchEventInfo &event) override;
+  void OnHandleMove(const RectF &rect, bool isFirst) override;
+  void GetLocalPointWithTransform(OffsetF &localPoint);
+  void OnHandleMoveDone(const RectF &rect, bool isFirst) override;
+  void OnCloseOverlay(OptionMenuType menuType, CloseReason reason,
+                      RefPtr<OverlayInfo> info = nullptr) override;
+  void OnHandleGlobalTouchEvent(SourceType sourceType,
+                                TouchType touchType) override;
+  void OnHandleLevelModeChanged(HandleLevelMode mode) override;
+  std::optional<SelectOverlayInfo> GetSelectOverlayInfo();
+  bool IsSingleHandleShow();
+  void UpdateMenuOffset();
+  bool IsBothHandlesShow();
+  bool IsHandleShow();
+  void OnHandleMoveStart(const GestureEvent &event, bool isFirst) override;
+  void UpdateSelectOverlayOnAreaChanged();
+  void UpdateHandleOffset();
+  void ToggleMenu();
+  void OnHandleIsHidden() override;
+  void OnOverlayClick(const GestureEvent &event, bool isFirst) override;
+  void OnHandleMouseEvent(const MouseInfo &event) override;
+  void OnAfterSelectOverlayShow(bool isCreate) override;
+  bool IsRegisterTouchCallback() override { return true; }
+  bool GetIsHandleMoving() { return isHandleMoving_; }
+  float GetHandleHotZoneRadius();
 
 private:
-    void RemoveAreaChangeInner();
-    void CloseMagnifier();
-    void UpdateSelectorOnHandleMove(const OffsetF& handleOffset, bool isFirstHandle) override;
-    void CheckMenuParamChange(SelectOverlayInfo& selectInfo, TextSpanType selectType, TextResponseType responseType);
-    void SwitchCaretState();
-    std::shared_ptr<SelectionMenuParams> lastMenuParams_ = nullptr;
-    std::pair<TextSpanType, TextResponseType> lastSelectResponseComb_;
-    bool needRefreshMenu_ = false;
-    bool handleIsHidden_ = true;
-    std::pair<int32_t, int32_t> initSelector_ = { 0, 0 };
+  void RemoveAreaChangeInner();
+  void CloseMagnifier();
+  void UpdateSelectorOnHandleMove(const OffsetF &handleOffset,
+                                  bool isFirstHandle) override;
+  void CheckMenuParamChange(SelectOverlayInfo &selectInfo,
+                            TextSpanType selectType,
+                            TextResponseType responseType);
+  void SwitchCaretState();
+  std::shared_ptr<SelectionMenuParams> lastMenuParams_ = nullptr;
+  std::pair<TextSpanType, TextResponseType> lastSelectResponseComb_;
+  bool needRefreshMenu_ = false;
+  bool handleIsHidden_ = true;
+  std::pair<int32_t, int32_t> initSelector_ = {0, 0};
 
-    ACE_DISALLOW_COPY_AND_MOVE(RichEditorSelectOverlay);
+  ACE_DISALLOW_COPY_AND_MOVE(RichEditorSelectOverlay);
 };
 
 } // namespace OHOS::Ace::NG

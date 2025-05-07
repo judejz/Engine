@@ -18,11 +18,10 @@
 namespace OHOS {
 namespace Rosen {
 
-napi_valuetype EffectKitNapiUtils::getType(napi_env env, napi_value root)
-{
-    napi_valuetype res = napi_undefined;
-    napi_typeof(env, root, &res);
-    return res;
+napi_valuetype EffectKitNapiUtils::getType(napi_env env, napi_value root) {
+  napi_valuetype res = napi_undefined;
+  napi_typeof(env, root, &res);
+  return res;
 }
 
 } // namespace Rosen

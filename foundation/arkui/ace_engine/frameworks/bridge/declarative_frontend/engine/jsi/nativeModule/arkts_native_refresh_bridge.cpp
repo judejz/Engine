@@ -19,79 +19,86 @@
 namespace OHOS::Ace::NG {
 constexpr int32_t CALL_ARG_0 = 0;
 constexpr int32_t CALL_ARG_1 = 1;
-ArkUINativeModuleValue RefreshBridege::SetRefreshOffset(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_0);
-    Local<JSValueRef> valueArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_1);
-    auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
-    CalcDimension value(0.0f);
-    if (valueArg->IsNull() || valueArg->IsUndefined() || !ArkTSUtils::ParseJsDimensionVp(vm, valueArg, value)) {
-        GetArkUINodeModifiers()->getRefreshModifier()->resetRefreshOffset(nativeNode);
-    } else {
-        GetArkUINodeModifiers()->getRefreshModifier()->setRefreshOffset(
-            nativeNode, value.Value(), static_cast<int>(value.Unit()));
-    }
+ArkUINativeModuleValue
+RefreshBridege::SetRefreshOffset(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_0);
+  Local<JSValueRef> valueArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_1);
+  auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
+  CalcDimension value(0.0f);
+  if (valueArg->IsNull() || valueArg->IsUndefined() ||
+      !ArkTSUtils::ParseJsDimensionVp(vm, valueArg, value)) {
+    GetArkUINodeModifiers()->getRefreshModifier()->resetRefreshOffset(
+        nativeNode);
+  } else {
+    GetArkUINodeModifiers()->getRefreshModifier()->setRefreshOffset(
+        nativeNode, value.Value(), static_cast<int>(value.Unit()));
+  }
 
-    return panda::JSValueRef::Undefined(vm);
+  return panda::JSValueRef::Undefined(vm);
 }
-ArkUINativeModuleValue RefreshBridege::ResetRefreshOffset(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_0);
-    auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getRefreshModifier()->resetRefreshOffset(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+RefreshBridege::ResetRefreshOffset(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_0);
+  auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getRefreshModifier()->resetRefreshOffset(nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
-ArkUINativeModuleValue RefreshBridege::SetPullToRefresh(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_0);
-    Local<JSValueRef> valueArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_1);
-    auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
-    if (valueArg->IsBoolean()) {
-        bool value = valueArg->ToBoolean(vm)->Value();
-        GetArkUINodeModifiers()->getRefreshModifier()->setPullToRefresh(nativeNode, value);
-    } else {
-        GetArkUINodeModifiers()->getRefreshModifier()->resetPullToRefresh(nativeNode);
-    }
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+RefreshBridege::SetPullToRefresh(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_0);
+  Local<JSValueRef> valueArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_1);
+  auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
+  if (valueArg->IsBoolean()) {
+    bool value = valueArg->ToBoolean(vm)->Value();
+    GetArkUINodeModifiers()->getRefreshModifier()->setPullToRefresh(nativeNode,
+                                                                    value);
+  } else {
+    GetArkUINodeModifiers()->getRefreshModifier()->resetPullToRefresh(
+        nativeNode);
+  }
+  return panda::JSValueRef::Undefined(vm);
 }
-ArkUINativeModuleValue RefreshBridege::ResetPullToRefresh(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_0);
-    auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getRefreshModifier()->resetPullToRefresh(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+RefreshBridege::ResetPullToRefresh(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_0);
+  auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getRefreshModifier()->resetPullToRefresh(nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
-ArkUINativeModuleValue RefreshBridege::SetPullDownRatio(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_0);
-    Local<JSValueRef> valueArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_1);
-    auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
-    if (valueArg->IsNumber()) {
-        float value = std::clamp(static_cast<float>(valueArg->ToNumber(vm)->Value()), 0.f, 1.f);
-        GetArkUINodeModifiers()->getRefreshModifier()->setPullDownRatio(nativeNode, value);
-    } else {
-        GetArkUINodeModifiers()->getRefreshModifier()->resetPullDownRatio(nativeNode);
-    }
+ArkUINativeModuleValue
+RefreshBridege::SetPullDownRatio(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_0);
+  Local<JSValueRef> valueArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_1);
+  auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
+  if (valueArg->IsNumber()) {
+    float value = std::clamp(
+        static_cast<float>(valueArg->ToNumber(vm)->Value()), 0.f, 1.f);
+    GetArkUINodeModifiers()->getRefreshModifier()->setPullDownRatio(nativeNode,
+                                                                    value);
+  } else {
+    GetArkUINodeModifiers()->getRefreshModifier()->resetPullDownRatio(
+        nativeNode);
+  }
 
-    return panda::JSValueRef::Undefined(vm);
+  return panda::JSValueRef::Undefined(vm);
 }
-ArkUINativeModuleValue RefreshBridege::ResetPullDownRatio(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_0);
-    auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getRefreshModifier()->resetPullDownRatio(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+RefreshBridege::ResetPullDownRatio(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(CALL_ARG_0);
+  auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getRefreshModifier()->resetPullDownRatio(nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
 } // namespace OHOS::Ace::NG

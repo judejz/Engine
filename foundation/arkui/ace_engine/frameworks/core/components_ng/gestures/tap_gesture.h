@@ -30,41 +30,39 @@
 namespace OHOS::Ace::NG {
 
 class ACE_FORCE_EXPORT TapGesture : public Gesture {
-    DECLARE_ACE_TYPE(TapGesture, Gesture);
+  DECLARE_ACE_TYPE(TapGesture, Gesture);
 
 public:
-    TapGesture()
-    {
-        if (gestureInfo_) {
-            gestureInfo_->SetType(GestureTypeName::TAP_GESTURE);
-            gestureInfo_->SetRecognizerType(GestureTypeName::TAP_GESTURE);
-        } else {
-            gestureInfo_ = MakeRefPtr<GestureInfo>(GestureTypeName::TAP_GESTURE, GestureTypeName::TAP_GESTURE, false);
-        }
+  TapGesture() {
+    if (gestureInfo_) {
+      gestureInfo_->SetType(GestureTypeName::TAP_GESTURE);
+      gestureInfo_->SetRecognizerType(GestureTypeName::TAP_GESTURE);
+    } else {
+      gestureInfo_ = MakeRefPtr<GestureInfo>(
+          GestureTypeName::TAP_GESTURE, GestureTypeName::TAP_GESTURE, false);
     }
-    TapGesture(int32_t count, int32_t fingers, double distanceThreshold = std::numeric_limits<double>::infinity())
-        : Gesture(fingers), count_(count), distanceThreshold_(distanceThreshold)
-    {
-        if (gestureInfo_) {
-            gestureInfo_->SetType(GestureTypeName::TAP_GESTURE);
-            gestureInfo_->SetRecognizerType(GestureTypeName::TAP_GESTURE);
-        } else {
-            gestureInfo_ = MakeRefPtr<GestureInfo>(GestureTypeName::TAP_GESTURE, GestureTypeName::TAP_GESTURE, false);
-        }
+  }
+  TapGesture(int32_t count, int32_t fingers,
+             double distanceThreshold = std::numeric_limits<double>::infinity())
+      : Gesture(fingers), count_(count), distanceThreshold_(distanceThreshold) {
+    if (gestureInfo_) {
+      gestureInfo_->SetType(GestureTypeName::TAP_GESTURE);
+      gestureInfo_->SetRecognizerType(GestureTypeName::TAP_GESTURE);
+    } else {
+      gestureInfo_ = MakeRefPtr<GestureInfo>(
+          GestureTypeName::TAP_GESTURE, GestureTypeName::TAP_GESTURE, false);
     }
-    ~TapGesture() override = default;
+  }
+  ~TapGesture() override = default;
 
-    int32_t GetTapCount() const
-    {
-        return count_;
-    }
+  int32_t GetTapCount() const { return count_; }
 
 protected:
-    RefPtr<NGGestureRecognizer> CreateRecognizer() override;
+  RefPtr<NGGestureRecognizer> CreateRecognizer() override;
 
 private:
-    int32_t count_ = 1;
-    double distanceThreshold_ = std::numeric_limits<double>::infinity();
+  int32_t count_ = 1;
+  double distanceThreshold_ = std::numeric_limits<double>::infinity();
 };
 
 } // namespace OHOS::Ace::NG

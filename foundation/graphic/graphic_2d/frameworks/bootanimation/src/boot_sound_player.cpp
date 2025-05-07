@@ -19,36 +19,34 @@
 #include <media_errors.h>
 
 using namespace OHOS;
-BootSoundPlayer::BootSoundPlayer(const PlayerParams& params)
-{
-    resPath_ = params.resPath;
-    screenId_ = params.screenId;
-    isSoundEnabled_ = params.soundEnabled;
+BootSoundPlayer::BootSoundPlayer(const PlayerParams &params) {
+  resPath_ = params.resPath;
+  screenId_ = params.screenId;
+  isSoundEnabled_ = params.soundEnabled;
 }
 
 #ifdef PLAYER_FRAMEWORK_ENABLE
-void BootSoundPlayer::Play()
-{
-    LOGI("PlaySound start");
-    if (!isSoundEnabled_) {
-        LOGI("sound disabled on screen: " BPUBU64 "", screenId_);
-        return;
-    }
-    bool bootSoundEnabled = BootAnimationUtils::GetBootAnimationSoundEnabled();
-    if (!bootSoundEnabled) {
-        LOGI("boot animation sound disabled");
-        return;
-    }
+void BootSoundPlayer::Play() {
+  LOGI("PlaySound start");
+  if (!isSoundEnabled_) {
+    LOGI("sound disabled on screen: " BPUBU64 "", screenId_);
+    return;
+  }
+  bool bootSoundEnabled = BootAnimationUtils::GetBootAnimationSoundEnabled();
+  if (!bootSoundEnabled) {
+    LOGI("boot animation sound disabled");
+    return;
+  }
 
-    while ((mediaPlayer_ = Media::PlayerFactory::CreatePlayer()) == nullptr) {
-        LOGI("mediaPlayer is nullptr, try create again");
-        usleep(SLEEP_TIME_US);
-    }
-    std::string path = GetResPath(TYPE_SOUND);
-    LOGI("sound res path: %{public}s", path.c_str());
-    mediaPlayer_->SetSource(path);
-    mediaPlayer_->SetLooping(false);
-    mediaPlayer_->PrepareAsync();
-    mediaPlayer_->Play();
+  while ((mediaPlayer_ = Media::PlayerFactory::CreatePlayer()) == nullptr) {
+    LOGI("mediaPlayer is nullptr, try create again");
+    usleep(SLEEP_TIME_US);
+  }
+  std::string path = GetResPath(TYPE_SOUND);
+  LOGI("sound res path: %{public}s", path.c_str());
+  mediaPlayer_->SetSource(path);
+  mediaPlayer_->SetLooping(false);
+  mediaPlayer_->PrepareAsync();
+  mediaPlayer_->Play();
 }
 #endif

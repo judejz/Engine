@@ -21,25 +21,24 @@
 
 namespace OHOS::Ace::Framework {
 class ACE_EXPORT DOMXComponent final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMXComponent, DOMNode);
+  DECLARE_ACE_TYPE(DOMXComponent, DOMNode);
 
 public:
-    DOMXComponent(NodeId nodeId, const std::string& nodeName);
-    ~DOMXComponent() override = default;
+  DOMXComponent(NodeId nodeId, const std::string &nodeName);
+  ~DOMXComponent() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return xComponentChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override {
+    return xComponentChild_;
+  }
 
-    std::string GetSurfaceId() const;
-    void SetSurfaceSize(uint32_t surfaceWidth, uint32_t surfaceHeight) const;
+  std::string GetSurfaceId() const;
+  void SetSurfaceSize(uint32_t surfaceWidth, uint32_t surfaceHeight) const;
 
 protected:
-    void PrepareSpecializedComponent() override;
+  void PrepareSpecializedComponent() override;
 
 private:
-    RefPtr<XComponentComponent> xComponentChild_;
+  RefPtr<XComponentComponent> xComponentChild_;
 };
 } // namespace OHOS::Ace::Framework
 

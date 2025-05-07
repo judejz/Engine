@@ -17,24 +17,24 @@
 
 namespace OHOS {
 namespace Rosen {
-IApplicationAgentInterfaceCodeAccessVerifier::IApplicationAgentInterfaceCodeAccessVerifier()
-{
-    CheckCodeUnderlyingTypeStandardized<CodeEnumType>(codeEnumTypeName_);
+IApplicationAgentInterfaceCodeAccessVerifier::
+    IApplicationAgentInterfaceCodeAccessVerifier() {
+  CheckCodeUnderlyingTypeStandardized<CodeEnumType>(codeEnumTypeName_);
 }
 
-bool IApplicationAgentInterfaceCodeAccessVerifier::IsExclusiveVerificationPassed(CodeUnderlyingType code)
-{
-    bool hasPermission = true;
-    switch (code) {
-        case static_cast<CodeUnderlyingType>(CodeEnumType::COMMIT_TRANSACTION): {
-            /* to implement access interception */
-            break;
-        }
-        default: {
-            break;
-        }
-    }
-    return hasPermission;
+bool IApplicationAgentInterfaceCodeAccessVerifier::
+    IsExclusiveVerificationPassed(CodeUnderlyingType code) {
+  bool hasPermission = true;
+  switch (code) {
+  case static_cast<CodeUnderlyingType>(CodeEnumType::COMMIT_TRANSACTION): {
+    /* to implement access interception */
+    break;
+  }
+  default: {
+    break;
+  }
+  }
+  return hasPermission;
 }
 } // namespace Rosen
 } // namespace OHOS

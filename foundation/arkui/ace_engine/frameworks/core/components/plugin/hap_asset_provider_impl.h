@@ -31,39 +31,41 @@
 
 namespace OHOS::Ace::Plugin {
 class ACE_EXPORT HapAssetProviderImpl : public AssetProviderImpl {
-    DECLARE_ACE_TYPE(HapAssetProviderImpl, AssetProviderImpl);
+  DECLARE_ACE_TYPE(HapAssetProviderImpl, AssetProviderImpl);
 
 public:
-    HapAssetProviderImpl() = default;
-    ~HapAssetProviderImpl() override = default;
+  HapAssetProviderImpl() = default;
+  ~HapAssetProviderImpl() override = default;
 
-    bool Initialize(const std::string& hapPath, const std::vector<std::string>& assetBasePaths);
+  bool Initialize(const std::string &hapPath,
+                  const std::vector<std::string> &assetBasePaths);
 
-    std::unique_ptr<AssetMapping> GetAsMapping(const std::string& assetName) const override;
+  std::unique_ptr<AssetMapping>
+  GetAsMapping(const std::string &assetName) const override;
 
-    std::vector<std::unique_ptr<AssetMapping>> GetAsMappingFromI18n(const std::string& assetName) const override
-    {
-        return {};
-    }
+  std::vector<std::unique_ptr<AssetMapping>>
+  GetAsMappingFromI18n(const std::string &assetName) const override {
+    return {};
+  }
 
-    bool IsValid() const override;
+  bool IsValid() const override;
 
-    std::string GetAssetPath(const std::string& assetName, bool isAddHapPath) override;
+  std::string GetAssetPath(const std::string &assetName,
+                           bool isAddHapPath) override;
 
-    void GetAssetList(const std::string& path, std::vector<std::string>& assetList) override;
+  void GetAssetList(const std::string &path,
+                    std::vector<std::string> &assetList) override;
 
-    bool GetFileInfo(const std::string& fileName, MediaFileInfo& fileInfo) const override;
+  bool GetFileInfo(const std::string &fileName,
+                   MediaFileInfo &fileInfo) const override;
 
-    std::string GetHapPath() const
-    {
-        return hapPath_;
-    }
+  std::string GetHapPath() const { return hapPath_; }
 
 private:
-    mutable std::mutex mutex_;
-    std::string hapPath_;
-    std::shared_ptr<AbilityBase::Extractor> runtimeExtractor_;
-    std::vector<std::string> assetBasePaths_;
+  mutable std::mutex mutex_;
+  std::string hapPath_;
+  std::shared_ptr<AbilityBase::Extractor> runtimeExtractor_;
+  std::vector<std::string> assetBasePaths_;
 };
 } // namespace OHOS::Ace::Plugin
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PLUGIN_HAP_ASSET_PROVIDER_IMPL_H

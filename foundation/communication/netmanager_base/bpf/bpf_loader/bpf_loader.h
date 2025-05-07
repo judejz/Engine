@@ -45,13 +45,24 @@
 namespace OHOS {
 namespace Bpf {
 static constexpr const char *SECTION_NAMES[] = {
-    "kprobe/", "kretprobe/", "tracepoint/", "raw_tracepoint/", "xdp",        "perf_event/",       "socket",
-    "cgroup/", "sockops",    "sk_skb",      "sk_msg",          "cgroup_skb", "xdp_packet_parser",
+    "kprobe/",
+    "kretprobe/",
+    "tracepoint/",
+    "raw_tracepoint/",
+    "xdp",
+    "perf_event/",
+    "socket",
+    "cgroup/",
+    "sockops",
+    "sk_skb",
+    "sk_msg",
+    "cgroup_skb",
+    "xdp_packet_parser",
 };
 
 static constexpr struct {
-    const char *event;
-    bpf_prog_type progType;
+  const char *event;
+  bpf_prog_type progType;
 } PROG_TYPES[] = {
     {"socket", BPF_PROG_TYPE_SOCKET_FILTER},
     {"cgroup_skb", BPF_PROG_TYPE_CGROUP_SKB},
@@ -59,104 +70,102 @@ static constexpr struct {
 };
 
 enum ELfLoadError {
-    ELF_LOAD_ERR_NONE = 0,
-    ELF_LOAD_ERR_PATH_INVALID,
-    ELF_LOAD_ERR_MOUNT_FAIL,
-    ELF_LOAD_ERR_LOAD_FILE_FAIL,
-    ELF_LOAD_ERR_GET_VERSION_FAIL,
-    ELF_LOAD_ERR_SELECT_LICENSE_AND_VERSION_FAIL,
-    ELF_LOAD_ERR_LOAD_MAP_SECTION_FAIL,
-    ELF_LOAD_ERR_SET_RLIMIT_FAIL,
-    ELF_LOAD_ERR_CREATE_MAP_FAIL,
-    ELF_LOAD_ERR_PARSE_RELOCATION_FAIL,
-    ELF_LOAD_ERR_LOAD_PROGS_FAIL,
+  ELF_LOAD_ERR_NONE = 0,
+  ELF_LOAD_ERR_PATH_INVALID,
+  ELF_LOAD_ERR_MOUNT_FAIL,
+  ELF_LOAD_ERR_LOAD_FILE_FAIL,
+  ELF_LOAD_ERR_GET_VERSION_FAIL,
+  ELF_LOAD_ERR_SELECT_LICENSE_AND_VERSION_FAIL,
+  ELF_LOAD_ERR_LOAD_MAP_SECTION_FAIL,
+  ELF_LOAD_ERR_SET_RLIMIT_FAIL,
+  ELF_LOAD_ERR_CREATE_MAP_FAIL,
+  ELF_LOAD_ERR_PARSE_RELOCATION_FAIL,
+  ELF_LOAD_ERR_LOAD_PROGS_FAIL,
 };
 
 struct BpfLoadMapDef {
-    unsigned int type; // actual type is bpf_map_type
-    unsigned int keySize;
-    unsigned int valueSize;
-    unsigned int maxEntries;
-    unsigned int mapFlags;
-    unsigned int innerMapIdx;
-    unsigned int numaNode;
+  unsigned int type; // actual type is bpf_map_type
+  unsigned int keySize;
+  unsigned int valueSize;
+  unsigned int maxEntries;
+  unsigned int mapFlags;
+  unsigned int innerMapIdx;
+  unsigned int numaNode;
 };
 
 struct BpfMapData {
-    BpfMapData() : fd(0)
-    {
-        (void)memset_s(&def, sizeof(def), 0, sizeof(def));
-    }
+  BpfMapData() : fd(0) { (void)memset_s(&def, sizeof(def), 0, sizeof(def)); }
 
-    int32_t fd;
-    std::string name;
-    BpfLoadMapDef def{};
+  int32_t fd;
+  std::string name;
+  BpfLoadMapDef def{};
 };
 
 class BpfLoader {
 public:
-    /**
-     * Construct a BpfLoader object
-     * @param path the .o file which is need to be loaded
-     */
-    explicit BpfLoader(std::string path);
+  /**
+   * Construct a BpfLoader object
+   * @param path the .o file which is need to be loaded
+   */
+  explicit BpfLoader(std::string path);
 
-    /**
-     * Load the file specified in path_.
-     * @return return ELF_LOAD_ERR_NONE if no error.
-     */
-    ELfLoadError Load();
+  /**
+   * Load the file specified in path_.
+   * @return return ELF_LOAD_ERR_NONE if no error.
+   */
+  ELfLoadError Load();
 
 private:
-    bool CheckPath();
+  bool CheckPath();
 
-    bool IsPathValid();
+  bool IsPathValid();
 
-    bool LoadElfFile();
+  bool LoadElfFile();
 
-    bool IsVersionValid();
+  bool IsVersionValid();
 
-    bool SetRlimit();
+  bool SetRlimit();
 
-    bool IsMouted(const std::string &dir);
+  bool IsMouted(const std::string &dir);
 
-    bool MountFs();
+  bool MountFs();
 
-    bool SetLicenseAndVersion();
+  bool SetLicenseAndVersion();
 
-    bool LoadElfMapsSection();
+  bool LoadElfMapsSection();
 
-    bool CreateMaps();
+  bool CreateMaps();
 
-    bool ApplyRelocation(bpf_insn *insn, ELFIO::section *section);
+  bool ApplyRelocation(bpf_insn *insn, ELFIO::section *section);
 
-    bool LoadProg(const std::string &event, const bpf_insn *insn, size_t insnCnt);
+  bool LoadProg(const std::string &event, const bpf_insn *insn, size_t insnCnt);
 
-    bool ParseRelocation();
+  bool ParseRelocation();
 
-    bool LoadProgs();
+  bool LoadProgs();
 
-    int32_t BpfCreateMapNode(const BpfMapData &map);
+  int32_t BpfCreateMapNode(const BpfMapData &map);
 
-    int32_t BpfLoadProgram(bpf_prog_type type, const bpf_insn *insns, size_t insnsCnt);
+  int32_t BpfLoadProgram(bpf_prog_type type, const bpf_insn *insns,
+                         size_t insnsCnt);
 
-    bpf_prog_type ConvertEventToProgType(const std::string &event);
+  bpf_prog_type ConvertEventToProgType(const std::string &event);
 
-    std::string path_;
-    ELFIO::elfio elfIo_;
-    std::string license_;
-    int32_t kernVersion_;
-    std::vector<BpfMapData> maps_;
-    std::function<ELfLoadError()> isPathValid_;
-    std::function<ELfLoadError()> mountFs_;
-    std::function<ELfLoadError()> loadElfFile_;
-    std::function<ELfLoadError()> isVersionValid_;
-    std::function<ELfLoadError()> setLicenseAndVersion_;
-    std::function<ELfLoadError()> loadElfMapsSection_;
-    std::function<ELfLoadError()> setRlimit_;
-    std::function<ELfLoadError()> createMaps_;
-    std::function<ELfLoadError()> parseRelocation_;
-    std::function<ELfLoadError()> loadProgs_;
+  std::string path_;
+  ELFIO::elfio elfIo_;
+  std::string license_;
+  int32_t kernVersion_;
+  std::vector<BpfMapData> maps_;
+  std::function<ELfLoadError()> isPathValid_;
+  std::function<ELfLoadError()> mountFs_;
+  std::function<ELfLoadError()> loadElfFile_;
+  std::function<ELfLoadError()> isVersionValid_;
+  std::function<ELfLoadError()> setLicenseAndVersion_;
+  std::function<ELfLoadError()> loadElfMapsSection_;
+  std::function<ELfLoadError()> setRlimit_;
+  std::function<ELfLoadError()> createMaps_;
+  std::function<ELfLoadError()> parseRelocation_;
+  std::function<ELfLoadError()> loadProgs_;
 };
 } // namespace Bpf
 } // namespace OHOS

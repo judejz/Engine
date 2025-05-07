@@ -22,136 +22,105 @@
 namespace OHOS::Ace {
 
 class RenderSvg : public RenderSvgBase {
-    DECLARE_ACE_TYPE(RenderSvg, RenderSvgBase);
+  DECLARE_ACE_TYPE(RenderSvg, RenderSvgBase);
 
 public:
-    static RefPtr<RenderNode> Create();
-    ~RenderSvg() override;
+  static RefPtr<RenderNode> Create();
+  ~RenderSvg() override;
 
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    bool PrepareSelfAnimation(const RefPtr<SvgAnimate>& svgAnimate) override;
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  bool PrepareSelfAnimation(const RefPtr<SvgAnimate> &svgAnimate) override;
 
-    const Rect& GetViewBox() const
-    {
-        return viewBox_;
+  const Rect &GetViewBox() const { return viewBox_; }
+
+  const Dimension &GetX() const { return x_; }
+
+  const Dimension &GetY() const { return y_; }
+
+  const Dimension &GetWidth() const { return width_; }
+
+  const Dimension &GetHeight() const { return height_; }
+
+  bool IsRoot() const { return isRoot_; }
+
+  void AddHrefNode(const std::string &id, const RefPtr<RenderSvgBase> &mask) {
+    if (id.empty() || mask == nullptr) {
+      return;
     }
+    svgHrefNodes_[id] = mask;
+  }
 
-    const Dimension& GetX() const
-    {
-        return x_;
+  RefPtr<RenderSvgBase> GetHrefNode(const std::string &id) {
+    if (svgHrefNodes_.find(id) == svgHrefNodes_.end()) {
+      return nullptr;
     }
+    return svgHrefNodes_[id].Upgrade();
+  }
 
-    const Dimension& GetY() const
-    {
-        return y_;
+  void AddHrefComponent(const std::string &id,
+                        const RefPtr<Component> &component) {
+    if (id.empty() || component == nullptr) {
+      return;
     }
+    svgHrefComponents_[id] = component;
+  }
 
-    const Dimension& GetWidth() const
-    {
-        return width_;
+  RefPtr<Component> GetHrefComponent(const std::string &id) {
+    if (svgHrefComponents_.find(id) == svgHrefComponents_.end()) {
+      return nullptr;
     }
+    return svgHrefComponents_[id].Upgrade();
+  }
 
-    const Dimension& GetHeight() const
-    {
-        return height_;
+  void AddHrefDeclaration(const std::string &id,
+                          const RefPtr<SvgBaseDeclaration> &declaration) {
+    if (id.empty() || declaration == nullptr) {
+      return;
     }
+    svgHrefDeclarations_[id] = declaration;
+  }
 
-    bool IsRoot() const
-    {
-        return isRoot_;
+  RefPtr<SvgBaseDeclaration> GetHrefDeclaration(const std::string &id) {
+    if (svgHrefDeclarations_.find(id) == svgHrefDeclarations_.end()) {
+      return nullptr;
     }
+    return svgHrefDeclarations_[id].Upgrade();
+  }
 
-    void AddHrefNode(const std::string& id, const RefPtr<RenderSvgBase>& mask)
-    {
-        if (id.empty() || mask == nullptr) {
-            return;
-        }
-        svgHrefNodes_[id] = mask;
-    }
+  void MarkIsFixSize(bool isFixSize) { isFixSize_ = isFixSize; }
 
-    RefPtr<RenderSvgBase> GetHrefNode(const std::string& id)
-    {
-        if (svgHrefNodes_.find(id) == svgHrefNodes_.end()) {
-            return nullptr;
-        }
-        return svgHrefNodes_[id].Upgrade();
-    }
+  void SetRootOpacity(uint8_t alpha) { rootOpacity_ = alpha; }
 
-    void AddHrefComponent(const std::string& id, const RefPtr<Component>& component)
-    {
-        if (id.empty() || component == nullptr) {
-            return;
-        }
-        svgHrefComponents_[id] = component;
-    }
-
-    RefPtr<Component> GetHrefComponent(const std::string& id)
-    {
-        if (svgHrefComponents_.find(id) == svgHrefComponents_.end()) {
-            return nullptr;
-        }
-        return svgHrefComponents_[id].Upgrade();
-    }
-
-    void AddHrefDeclaration(const std::string& id, const RefPtr<SvgBaseDeclaration>& declaration)
-    {
-        if (id.empty() || declaration == nullptr) {
-            return;
-        }
-        svgHrefDeclarations_[id] = declaration;
-    }
-
-    RefPtr<SvgBaseDeclaration> GetHrefDeclaration(const std::string& id)
-    {
-        if (svgHrefDeclarations_.find(id) == svgHrefDeclarations_.end()) {
-            return nullptr;
-        }
-        return svgHrefDeclarations_[id].Upgrade();
-    }
-
-    void MarkIsFixSize(bool isFixSize)
-    {
-        isFixSize_ = isFixSize;
-    }
-
-    void SetRootOpacity(uint8_t alpha)
-    {
-        rootOpacity_ = alpha;
-    }
-
-    void SetRootRotate(double rotate)
-    {
-        rootRotate_ = rotate;
-    }
+  void SetRootRotate(double rotate) { rootRotate_ = rotate; }
 
 protected:
-    Rect viewBox_;
-    bool isRoot_ = false;
-    uint8_t rootOpacity_ = 255;
-    double rootRotate_ = 0.0;
+  Rect viewBox_;
+  bool isRoot_ = false;
+  uint8_t rootOpacity_ = 255;
+  double rootRotate_ = 0.0;
 
 private:
-    void PrepareAnimations();
-    void AddSvgAnimations(const RefPtr<SvgComponent>& svgComponent);
-    bool SetProperty(const std::string& attrName, const Dimension& value);
-    bool GetProperty(const std::string& attrName, Dimension& dimension) const;
-    void SetOpacityCallback();
-    bool OpacityAnimation(const RefPtr<SvgAnimate>& svgAnimate);
-    void UpdateTransform();
+  void PrepareAnimations();
+  void AddSvgAnimations(const RefPtr<SvgComponent> &svgComponent);
+  bool SetProperty(const std::string &attrName, const Dimension &value);
+  bool GetProperty(const std::string &attrName, Dimension &dimension) const;
+  void SetOpacityCallback();
+  bool OpacityAnimation(const RefPtr<SvgAnimate> &svgAnimate);
+  void UpdateTransform();
 
-    Dimension x_;
-    Dimension y_;
-    Dimension width_ = Dimension(-1.0);
-    Dimension height_ = Dimension(-1.0);
-    bool autoMirror_ = false;
-    std::vector<RefPtr<SvgAnimate>> svgAnimates_;
-    bool hasUpdated_ = false;
-    std::function<void(double)> opacityCallback_;
-    std::map<std::string, WeakPtr<RenderSvgBase>> svgHrefNodes_;
-    std::map<std::string, WeakPtr<Component>> svgHrefComponents_;
-    std::map<std::string, WeakPtr<SvgBaseDeclaration>> svgHrefDeclarations_;
-    bool isFixSize_ = false;
+  Dimension x_;
+  Dimension y_;
+  Dimension width_ = Dimension(-1.0);
+  Dimension height_ = Dimension(-1.0);
+  bool autoMirror_ = false;
+  std::vector<RefPtr<SvgAnimate>> svgAnimates_;
+  bool hasUpdated_ = false;
+  std::function<void(double)> opacityCallback_;
+  std::map<std::string, WeakPtr<RenderSvgBase>> svgHrefNodes_;
+  std::map<std::string, WeakPtr<Component>> svgHrefComponents_;
+  std::map<std::string, WeakPtr<SvgBaseDeclaration>> svgHrefDeclarations_;
+  bool isFixSize_ = false;
 };
 
 } // namespace OHOS::Ace

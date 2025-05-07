@@ -25,16 +25,15 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 struct RSXform {
-    static RSXform Make(scalar cos, scalar sin, scalar tx, scalar ty)
-    {
-        RSXform xform = { cos, sin, tx, ty };
-        return xform;
-    }
+  static RSXform Make(scalar cos, scalar sin, scalar tx, scalar ty) {
+    RSXform xform = {cos, sin, tx, ty};
+    return xform;
+  }
 
-    scalar cos_;
-    scalar sin_;
-    scalar tx_;
-    scalar ty_;
+  scalar cos_;
+  scalar sin_;
+  scalar tx_;
+  scalar ty_;
 };
 } // namespace Drawing
 } // namespace Rosen

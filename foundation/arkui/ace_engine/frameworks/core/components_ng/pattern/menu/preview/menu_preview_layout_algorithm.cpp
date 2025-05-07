@@ -27,42 +27,42 @@
 #include "core/components_ng/property/measure_utils.h"
 
 namespace OHOS::Ace::NG {
-void MenuPreviewLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
-{
-    auto layoutConstraint = layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
-    for (const auto& child : layoutWrapper->GetAllChildrenWithBuild()) {
-        child->Measure(layoutConstraint);
-    }
+void MenuPreviewLayoutAlgorithm::Measure(LayoutWrapper *layoutWrapper) {
+  auto layoutConstraint =
+      layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
+  for (const auto &child : layoutWrapper->GetAllChildrenWithBuild()) {
+    child->Measure(layoutConstraint);
+  }
 
-    LinearLayoutAlgorithm::Measure(layoutWrapper);
+  LinearLayoutAlgorithm::Measure(layoutWrapper);
 }
 
-void MenuPreviewLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
-{
-    auto preview = layoutWrapper->GetHostNode();
-    CHECK_NULL_VOID(preview);
-    auto previewPattern = preview->GetPattern<MenuPreviewPattern>();
-    CHECK_NULL_VOID(previewPattern);
-    auto menuWrapper = previewPattern->GetMenuWrapper();
-    CHECK_NULL_VOID(menuWrapper);
-    auto menuWrapperPattern = menuWrapper->GetPattern<MenuWrapperPattern>();
-    CHECK_NULL_VOID(menuWrapperPattern);
-    auto menuNode = menuWrapperPattern->GetMenu();
-    CHECK_NULL_VOID(menuNode);
-    auto menuLayoutAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
-    CHECK_NULL_VOID(menuLayoutAlgorithmWrapper);
-    auto menuLayoutAlgorithm = DynamicCast<MenuLayoutAlgorithm>(menuLayoutAlgorithmWrapper->GetLayoutAlgorithm());
-    CHECK_NULL_VOID(menuLayoutAlgorithm);
-    auto menuPattern = menuNode->GetPattern<MenuPattern>();
-    CHECK_NULL_VOID(menuPattern);
-    if (!menuPattern->HasLaid()) {
-        menuLayoutAlgorithm->Measure(AceType::RawPtr(menuNode));
-        menuLayoutAlgorithm->Layout(AceType::RawPtr(menuNode));
-    }
-    menuPattern->SetHasLaid(false);
-    for (const auto& child : layoutWrapper->GetAllChildrenWithBuild()) {
-        child->Layout();
-    }
-    LinearLayoutAlgorithm::Layout(layoutWrapper);
+void MenuPreviewLayoutAlgorithm::Layout(LayoutWrapper *layoutWrapper) {
+  auto preview = layoutWrapper->GetHostNode();
+  CHECK_NULL_VOID(preview);
+  auto previewPattern = preview->GetPattern<MenuPreviewPattern>();
+  CHECK_NULL_VOID(previewPattern);
+  auto menuWrapper = previewPattern->GetMenuWrapper();
+  CHECK_NULL_VOID(menuWrapper);
+  auto menuWrapperPattern = menuWrapper->GetPattern<MenuWrapperPattern>();
+  CHECK_NULL_VOID(menuWrapperPattern);
+  auto menuNode = menuWrapperPattern->GetMenu();
+  CHECK_NULL_VOID(menuNode);
+  auto menuLayoutAlgorithmWrapper = menuNode->GetLayoutAlgorithm();
+  CHECK_NULL_VOID(menuLayoutAlgorithmWrapper);
+  auto menuLayoutAlgorithm = DynamicCast<MenuLayoutAlgorithm>(
+      menuLayoutAlgorithmWrapper->GetLayoutAlgorithm());
+  CHECK_NULL_VOID(menuLayoutAlgorithm);
+  auto menuPattern = menuNode->GetPattern<MenuPattern>();
+  CHECK_NULL_VOID(menuPattern);
+  if (!menuPattern->HasLaid()) {
+    menuLayoutAlgorithm->Measure(AceType::RawPtr(menuNode));
+    menuLayoutAlgorithm->Layout(AceType::RawPtr(menuNode));
+  }
+  menuPattern->SetHasLaid(false);
+  for (const auto &child : layoutWrapper->GetAllChildrenWithBuild()) {
+    child->Layout();
+  }
+  LinearLayoutAlgorithm::Layout(layoutWrapper);
 }
 } // namespace OHOS::Ace::NG

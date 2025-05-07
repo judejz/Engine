@@ -23,26 +23,21 @@
 namespace OHOS::Ace {
 
 class AlignComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(AlignComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(AlignComponent, ComponentGroup);
 
 public:
-    AlignComponent(const std::list<RefPtr<Component>>& children, const Alignment& alignment);
-    ~AlignComponent() override = default;
+  AlignComponent(const std::list<RefPtr<Component>> &children,
+                 const Alignment &alignment);
+  ~AlignComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void SetAlignment(const Alignment& alignment)
-    {
-        alignment_ = alignment;
-    }
+  void SetAlignment(const Alignment &alignment) { alignment_ = alignment; }
 
-    const Alignment& GetAlignment() const
-    {
-        return alignment_;
-    }
+  const Alignment &GetAlignment() const { return alignment_; }
 
 private:
-    Alignment alignment_ = Alignment::CENTER;
+  Alignment alignment_ = Alignment::CENTER;
 };
 
 } // namespace OHOS::Ace

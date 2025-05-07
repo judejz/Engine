@@ -23,49 +23,62 @@ namespace OHOS::Ace {
 
 using namespace Framework;
 
-void RichTextDeclaration::InitSpecialized()
-{
-    AddSpecializedAttribute(DeclarationConstants::DEFAULT_RICH_TEXT_ATTR);
-    AddSpecializedEvent(DeclarationConstants::DEFAULT_RICH_TEXT_EVENT);
+void RichTextDeclaration::InitSpecialized() {
+  AddSpecializedAttribute(DeclarationConstants::DEFAULT_RICH_TEXT_ATTR);
+  AddSpecializedEvent(DeclarationConstants::DEFAULT_RICH_TEXT_EVENT);
 }
 
-bool RichTextDeclaration::SetSpecializedAttr(const std::pair<std::string, std::string>& attr)
-{
-    static const LinearMapNode<void (*)(RichTextDeclaration&, const std::string&)> richTextAttrOperators[] = {
-        { DOM_RICH_TEXT_DATA,
-          [](RichTextDeclaration& declaration, const std::string& data) { declaration.SetData(data); }
-        },
-    };
-    auto item = BinarySearchFindIndex(richTextAttrOperators, ArraySize(richTextAttrOperators), attr.first.c_str());
-    if (item != -1) {
-        richTextAttrOperators[item].value(*this, attr.second);
-        return true;
-    }
-    return false;
+bool RichTextDeclaration::SetSpecializedAttr(
+    const std::pair<std::string, std::string> &attr) {
+  static const LinearMapNode<void (*)(RichTextDeclaration &,
+                                      const std::string &)>
+      richTextAttrOperators[] = {
+          {DOM_RICH_TEXT_DATA,
+           [](RichTextDeclaration &declaration, const std::string &data) {
+             declaration.SetData(data);
+           }},
+      };
+  auto item = BinarySearchFindIndex(richTextAttrOperators,
+                                    ArraySize(richTextAttrOperators),
+                                    attr.first.c_str());
+  if (item != -1) {
+    richTextAttrOperators[item].value(*this, attr.second);
+    return true;
+  }
+  return false;
 }
 
-bool RichTextDeclaration::SetSpecializedEvent(int32_t pageId, const std::string& eventId, const std::string& event)
-{
-    static const LinearMapNode<void (*)(RichTextDeclaration&, const EventMarker&)> eventOperators[] = {
-        { DOM_LOAD_COMPLETE, [](RichTextDeclaration& declaration, const EventMarker& event) {
-            auto& richTextEvent = declaration.MaybeResetEvent<RichTextEvent>(EventTag::SPECIALIZED_EVENT);
-            if (richTextEvent.IsValid()) {
-                richTextEvent.pageFinishEventId = event;
-            }}
-        },
-        { DOM_LOAD_START, [](RichTextDeclaration& declaration, const EventMarker& event) {
-            auto& richTextEvent = declaration.MaybeResetEvent<RichTextEvent>(EventTag::SPECIALIZED_EVENT);
-            if (richTextEvent.IsValid()) {
-                richTextEvent.pageStartEventId = event;
-            }}
-        },
-    };
-    auto operatorIter = BinarySearchFindIndex(eventOperators, ArraySize(eventOperators), event.c_str());
-    if (operatorIter != -1) {
-        eventOperators[operatorIter].value(*this, EventMarker(eventId, event, pageId));
-        return true;
-    }
-    return false;
+bool RichTextDeclaration::SetSpecializedEvent(int32_t pageId,
+                                              const std::string &eventId,
+                                              const std::string &event) {
+  static const LinearMapNode<void (*)(RichTextDeclaration &,
+                                      const EventMarker &)>
+      eventOperators[] = {
+          {DOM_LOAD_COMPLETE,
+           [](RichTextDeclaration &declaration, const EventMarker &event) {
+             auto &richTextEvent = declaration.MaybeResetEvent<RichTextEvent>(
+                 EventTag::SPECIALIZED_EVENT);
+             if (richTextEvent.IsValid()) {
+               richTextEvent.pageFinishEventId = event;
+             }
+           }},
+          {DOM_LOAD_START,
+           [](RichTextDeclaration &declaration, const EventMarker &event) {
+             auto &richTextEvent = declaration.MaybeResetEvent<RichTextEvent>(
+                 EventTag::SPECIALIZED_EVENT);
+             if (richTextEvent.IsValid()) {
+               richTextEvent.pageStartEventId = event;
+             }
+           }},
+      };
+  auto operatorIter = BinarySearchFindIndex(
+      eventOperators, ArraySize(eventOperators), event.c_str());
+  if (operatorIter != -1) {
+    eventOperators[operatorIter].value(*this,
+                                       EventMarker(eventId, event, pageId));
+    return true;
+  }
+  return false;
 }
 
 } // namespace OHOS::Ace

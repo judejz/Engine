@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
 #include "skia_adapter/skia_helper.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -25,10 +25,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaHelperTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaHelperTest::SetUpTestCase() {}
@@ -42,10 +42,9 @@ void SkiaHelperTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I8VQSW
  */
-HWTEST_F(SkiaHelperTest, SkiaHelper001, TestSize.Level1)
-{
-    std::shared_ptr<SkiaHelper> skiaHelper = std::make_shared<SkiaHelper>();
-    skiaHelper->FlattenableSerialize(nullptr);
+HWTEST_F(SkiaHelperTest, SkiaHelper001, TestSize.Level1) {
+  std::shared_ptr<SkiaHelper> skiaHelper = std::make_shared<SkiaHelper>();
+  skiaHelper->FlattenableSerialize(nullptr);
 }
 } // namespace Drawing
 } // namespace Rosen

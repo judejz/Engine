@@ -28,22 +28,24 @@ namespace OHOS::Ace::NG {
 
 // FullScreenManager is the base class to display full screen.
 class ACE_EXPORT FullScreenManager : public virtual AceType {
-    DECLARE_ACE_TYPE(FullScreenManager, AceType);
+  DECLARE_ACE_TYPE(FullScreenManager, AceType);
 
 public:
-    explicit FullScreenManager(const RefPtr<FrameNode>& rootNode) : rootNodeWeak_(rootNode) {}
-    ~FullScreenManager() override = default;
+  explicit FullScreenManager(const RefPtr<FrameNode> &rootNode)
+      : rootNodeWeak_(rootNode) {}
+  ~FullScreenManager() override = default;
 
-    void RequestFullScreen(const RefPtr<FrameNode>& frameNode);
-    void ExitFullScreen(const RefPtr<FrameNode>& frameNode);
-    bool OnBackPressed();
+  void RequestFullScreen(const RefPtr<FrameNode> &frameNode);
+  void ExitFullScreen(const RefPtr<FrameNode> &frameNode);
+  bool OnBackPressed();
 
 private:
-    WeakPtr<FrameNode> rootNodeWeak_;
-    std::unordered_map<int32_t, std::pair<WeakPtr<UINode>, int32_t>> originalParent_;
-    std::unordered_map<int32_t, RefPtr<GeometryNode>> originGeometryNode_;
+  WeakPtr<FrameNode> rootNodeWeak_;
+  std::unordered_map<int32_t, std::pair<WeakPtr<UINode>, int32_t>>
+      originalParent_;
+  std::unordered_map<int32_t, RefPtr<GeometryNode>> originGeometryNode_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(FullScreenManager);
+  ACE_DISALLOW_COPY_AND_MOVE(FullScreenManager);
 };
 } // namespace OHOS::Ace::NG
 

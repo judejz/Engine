@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "pipeline/rs_context.h"
 #include "pipeline/rs_render_node.h"
 #include "platform/common/rs_log.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -24,10 +24,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSContextTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSContextTest::SetUpTestCase() {}
@@ -41,13 +41,12 @@ void RSContextTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: issuesI9J766
  */
-HWTEST_F(RSContextTest, AnNodeRecordOrDeleteTest001, TestSize.Level1)
-{
-    RSContext rSContext;
-    std::shared_ptr<RSRenderNode> nodePtr = std::make_shared<RSRenderNode>(1);
-    EXPECT_TRUE(nodePtr);
-    rSContext.RegisterAnimatingRenderNode(nodePtr);
-    rSContext.UnregisterAnimatingRenderNode(1);
+HWTEST_F(RSContextTest, AnNodeRecordOrDeleteTest001, TestSize.Level1) {
+  RSContext rSContext;
+  std::shared_ptr<RSRenderNode> nodePtr = std::make_shared<RSRenderNode>(1);
+  EXPECT_TRUE(nodePtr);
+  rSContext.RegisterAnimatingRenderNode(nodePtr);
+  rSContext.UnregisterAnimatingRenderNode(1);
 }
 /**
  * @tc.name: ActivityNodesRecordTest002
@@ -55,26 +54,25 @@ HWTEST_F(RSContextTest, AnNodeRecordOrDeleteTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9J766
  */
-HWTEST_F(RSContextTest, ActivityNodesRecordTest002, TestSize.Level1)
-{
-    RSContext rSContext;
+HWTEST_F(RSContextTest, ActivityNodesRecordTest002, TestSize.Level1) {
+  RSContext rSContext;
 
-    // is nodePtr nullptr handling
-    std::shared_ptr<RSRenderNode> nodePtr = nullptr;
-    rSContext.AddActiveNode(nodePtr);
-    EXPECT_FALSE(rSContext.HasActiveNode(nodePtr));
+  // is nodePtr nullptr handling
+  std::shared_ptr<RSRenderNode> nodePtr = nullptr;
+  rSContext.AddActiveNode(nodePtr);
+  EXPECT_FALSE(rSContext.HasActiveNode(nodePtr));
 
-    // is nodePtr invalid value handling
-    nodePtr = std::make_shared<RSRenderNode>(INVALID_NODEID);
-    EXPECT_TRUE(nodePtr);
-    rSContext.AddActiveNode(nodePtr);
-    EXPECT_FALSE(rSContext.HasActiveNode(nodePtr));
+  // is nodePtr invalid value handling
+  nodePtr = std::make_shared<RSRenderNode>(INVALID_NODEID);
+  EXPECT_TRUE(nodePtr);
+  rSContext.AddActiveNode(nodePtr);
+  EXPECT_FALSE(rSContext.HasActiveNode(nodePtr));
 
-    // is nodePtr effective value handling
-    nodePtr = std::make_shared<RSRenderNode>(1);
-    EXPECT_TRUE(nodePtr);
-    rSContext.AddActiveNode(nodePtr);
-    EXPECT_TRUE(rSContext.HasActiveNode(nodePtr));
+  // is nodePtr effective value handling
+  nodePtr = std::make_shared<RSRenderNode>(1);
+  EXPECT_TRUE(nodePtr);
+  rSContext.AddActiveNode(nodePtr);
+  EXPECT_TRUE(rSContext.HasActiveNode(nodePtr));
 }
 
 /**
@@ -83,23 +81,22 @@ HWTEST_F(RSContextTest, ActivityNodesRecordTest002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9J766
  */
-HWTEST_F(RSContextTest, PendingSyncNodesRecordTest003, TestSize.Level1)
-{
-    RSContext rSContext;
+HWTEST_F(RSContextTest, PendingSyncNodesRecordTest003, TestSize.Level1) {
+  RSContext rSContext;
 
-    // is nodePtr nullptr handling
-    std::shared_ptr<RSRenderNode> nodePtr = nullptr;
-    rSContext.AddPendingSyncNode(nodePtr);
+  // is nodePtr nullptr handling
+  std::shared_ptr<RSRenderNode> nodePtr = nullptr;
+  rSContext.AddPendingSyncNode(nodePtr);
 
-    // is nodePtr invalid value handling
-    nodePtr = std::make_shared<RSRenderNode>(INVALID_NODEID);
-    EXPECT_TRUE(nodePtr);
-    rSContext.AddPendingSyncNode(nodePtr);
+  // is nodePtr invalid value handling
+  nodePtr = std::make_shared<RSRenderNode>(INVALID_NODEID);
+  EXPECT_TRUE(nodePtr);
+  rSContext.AddPendingSyncNode(nodePtr);
 
-    // is nodePtr effective value handling
-    nodePtr = std::make_shared<RSRenderNode>(1);
-    EXPECT_TRUE(nodePtr);
-    rSContext.AddPendingSyncNode(nodePtr);
+  // is nodePtr effective value handling
+  nodePtr = std::make_shared<RSRenderNode>(1);
+  EXPECT_TRUE(nodePtr);
+  rSContext.AddPendingSyncNode(nodePtr);
 }
 
 /**
@@ -108,20 +105,19 @@ HWTEST_F(RSContextTest, PendingSyncNodesRecordTest003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9J766
  */
-HWTEST_F(RSContextTest, TaskRunnerTest004, TestSize.Level1)
-{
-    RSContext rSContext;
+HWTEST_F(RSContextTest, TaskRunnerTest004, TestSize.Level1) {
+  RSContext rSContext;
 
-    // Set Task Runner
-    auto taskRunner = [](const std::function<void()>& task, bool isSyncTask) {};
-    rSContext.SetTaskRunner(taskRunner);
-    auto taskRunnerTest = []() {};
-    rSContext.PostTask(taskRunnerTest, true);
+  // Set Task Runner
+  auto taskRunner = [](const std::function<void()> &task, bool isSyncTask) {};
+  rSContext.SetTaskRunner(taskRunner);
+  auto taskRunnerTest = []() {};
+  rSContext.PostTask(taskRunnerTest, true);
 
-    // Set RTTask Runner
-    auto rtTaskRunner = [](const std::function<void()>& task) {};
-    rSContext.SetRTTaskRunner(rtTaskRunner);
-    rSContext.PostRTTask(taskRunnerTest);
+  // Set RTTask Runner
+  auto rtTaskRunner = [](const std::function<void()> &task) {};
+  rSContext.SetRTTaskRunner(rtTaskRunner);
+  rSContext.PostRTTask(taskRunnerTest);
 }
 
 /**
@@ -130,9 +126,8 @@ HWTEST_F(RSContextTest, TaskRunnerTest004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9J766
  */
-HWTEST_F(RSContextTest, InitializeTest005, TestSize.Level1)
-{
-    RSContext rSContext;
-    rSContext.Initialize();
+HWTEST_F(RSContextTest, InitializeTest005, TestSize.Level1) {
+  RSContext rSContext;
+  rSContext.Initialize();
 }
 } // namespace OHOS::Rosen

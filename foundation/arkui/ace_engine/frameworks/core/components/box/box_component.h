@@ -26,402 +26,271 @@
 
 namespace OHOS::Ace {
 
-using OnHoverCallback = std::function<void(bool, HoverInfo& info)>;
-using OnMouseCallback = std::function<void(MouseInfo& info)>;
-using OnNewDragFunc = std::function<void(const RefPtr<OHOS::Ace::DragEvent>&)>;
+using OnHoverCallback = std::function<void(bool, HoverInfo &info)>;
+using OnMouseCallback = std::function<void(MouseInfo &info)>;
+using OnNewDragFunc = std::function<void(const RefPtr<OHOS::Ace::DragEvent> &)>;
 using OnPreDragFunc = std::function<void(const PreDragStatus)>;
 
 enum class BoxStateAttribute {
-    ASPECT_RATIO,
-    BORDER,
-    COLOR,
-    BORDER_COLOR,
-    BORDER_RADIUS,
-    BORDER_STYLE,
-    BORDER_WIDTH,
-    GRADIENT,
-    HEIGHT,
-    WIDTH,
+  ASPECT_RATIO,
+  BORDER,
+  COLOR,
+  BORDER_COLOR,
+  BORDER_RADIUS,
+  BORDER_STYLE,
+  BORDER_WIDTH,
+  GRADIENT,
+  HEIGHT,
+  WIDTH,
 };
 
 // A component can box others components.
 class ACE_EXPORT BoxComponent : public BoxBaseComponent {
-    DECLARE_ACE_TYPE(BoxComponent, BoxBaseComponent);
+  DECLARE_ACE_TYPE(BoxComponent, BoxBaseComponent);
 
 public:
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
-
-    RefPtr<Decoration> GetBackDecoration() const
-    {
-        return backDecoration_;
-    }
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    RefPtr<Decoration> GetFrontDecoration() const
-    {
-        return frontDecoration_;
-    }
+  RefPtr<Decoration> GetBackDecoration() const { return backDecoration_; }
 
-    const Color& GetColor() const
-    {
-        if (backDecoration_) {
-            return backDecoration_->GetBackgroundColor();
-        }
-        return Color::TRANSPARENT;
-    }
+  RefPtr<Decoration> GetFrontDecoration() const { return frontDecoration_; }
 
-    bool GetDecorationUpdateFlag() const
-    {
-        return decorationUpdateFlag_;
+  const Color &GetColor() const {
+    if (backDecoration_) {
+      return backDecoration_->GetBackgroundColor();
     }
+    return Color::TRANSPARENT;
+  }
 
-    HoverAnimationType GetMouseAnimationType() const
-    {
-        return animationType_;
-    }
+  bool GetDecorationUpdateFlag() const { return decorationUpdateFlag_; }
 
-    void SetBackDecoration(const RefPtr<Decoration>& decoration)
-    {
-        backDecoration_ = decoration;
-        SetDecorationUpdateFlag(true);
-    }
+  HoverAnimationType GetMouseAnimationType() const { return animationType_; }
 
-    void SetFrontDecoration(const RefPtr<Decoration>& decoration)
-    {
-        frontDecoration_ = decoration;
-        SetDecorationUpdateFlag(true);
-    }
+  void SetBackDecoration(const RefPtr<Decoration> &decoration) {
+    backDecoration_ = decoration;
+    SetDecorationUpdateFlag(true);
+  }
 
-    void SetColor(const Color& color, const AnimationOption& option = AnimationOption())
-    {
-        if (!backDecoration_) {
-            backDecoration_ = AceType::MakeRefPtr<Decoration>();
-        }
-        backDecoration_->SetBackgroundColor(color, option);
-    }
+  void SetFrontDecoration(const RefPtr<Decoration> &decoration) {
+    frontDecoration_ = decoration;
+    SetDecorationUpdateFlag(true);
+  }
 
-    void SetColor(const AnimatableColor& color)
-    {
-        if (!backDecoration_) {
-            backDecoration_ = AceType::MakeRefPtr<Decoration>();
-        }
-        backDecoration_->SetBackgroundColor(color);
+  void SetColor(const Color &color,
+                const AnimationOption &option = AnimationOption()) {
+    if (!backDecoration_) {
+      backDecoration_ = AceType::MakeRefPtr<Decoration>();
     }
+    backDecoration_->SetBackgroundColor(color, option);
+  }
 
-    void SetDecorationUpdateFlag(bool flag)
-    {
-        decorationUpdateFlag_ = flag;
+  void SetColor(const AnimatableColor &color) {
+    if (!backDecoration_) {
+      backDecoration_ = AceType::MakeRefPtr<Decoration>();
     }
+    backDecoration_->SetBackgroundColor(color);
+  }
 
-    void SetMouseAnimationType(HoverAnimationType animationType)
-    {
-        animationType_ = animationType;
-    }
+  void SetDecorationUpdateFlag(bool flag) { decorationUpdateFlag_ = flag; }
 
-    void SetInspectorDirection(TextDirection direction)
-    {
-        inspectorDirection_ = direction;
-    }
+  void SetMouseAnimationType(HoverAnimationType animationType) {
+    animationType_ = animationType;
+  }
 
-    TextDirection GetInspectorDirection() const
-    {
-        return inspectorDirection_;
-    }
+  void SetInspectorDirection(TextDirection direction) {
+    inspectorDirection_ = direction;
+  }
 
-    void SetOnHoverId(const OnHoverCallback& onHoverId)
-    {
-        onHoverId_ = onHoverId;
-    }
+  TextDirection GetInspectorDirection() const { return inspectorDirection_; }
 
-    OnHoverCallback GetOnHoverId() const
-    {
-        return onHoverId_;
-    }
+  void SetOnHoverId(const OnHoverCallback &onHoverId) {
+    onHoverId_ = onHoverId;
+  }
 
-    void SetOnMouseId(const OnMouseCallback& onMouseId)
-    {
-        onMouseId_ = onMouseId;
-    }
+  OnHoverCallback GetOnHoverId() const { return onHoverId_; }
 
-    OnMouseCallback GetOnMouseId() const
-    {
-        return onMouseId_;
-    }
+  void SetOnMouseId(const OnMouseCallback &onMouseId) {
+    onMouseId_ = onMouseId;
+  }
 
-    void SetOnTouchMoveId(const OnTouchEventCallback& onTouchMoveId)
-    {
-        onTouchMoveId_ = onTouchMoveId;
-    }
+  OnMouseCallback GetOnMouseId() const { return onMouseId_; }
 
-    const OnTouchEventCallback& GetOnTouchMoveId() const
-    {
-        return onTouchMoveId_;
-    }
+  void SetOnTouchMoveId(const OnTouchEventCallback &onTouchMoveId) {
+    onTouchMoveId_ = onTouchMoveId;
+  }
 
-    void SetOnTouchUpId(const OnTouchEventCallback& onTouchUpId)
-    {
-        onTouchUpId_ = onTouchUpId;
-    }
+  const OnTouchEventCallback &GetOnTouchMoveId() const {
+    return onTouchMoveId_;
+  }
 
-    const OnTouchEventCallback& GetOnTouchUpId() const
-    {
-        return onTouchUpId_;
-    }
+  void SetOnTouchUpId(const OnTouchEventCallback &onTouchUpId) {
+    onTouchUpId_ = onTouchUpId;
+  }
 
-    void SetOnTouchDownId(const OnTouchEventCallback& onTouchDownId)
-    {
-        onTouchDownId_ = onTouchDownId;
-    }
+  const OnTouchEventCallback &GetOnTouchUpId() const { return onTouchUpId_; }
 
-    const OnTouchEventCallback& GetOnTouchDownId() const
-    {
-        return onTouchDownId_;
-    }
+  void SetOnTouchDownId(const OnTouchEventCallback &onTouchDownId) {
+    onTouchDownId_ = onTouchDownId;
+  }
 
-    RefPtr<Gesture> GetOnClick() const
-    {
-        return onClickId_;
-    }
+  const OnTouchEventCallback &GetOnTouchDownId() const {
+    return onTouchDownId_;
+  }
 
-    void SetOnClick(const RefPtr<Gesture>& onClickId)
-    {
-        onClickId_ = onClickId;
-    }
+  RefPtr<Gesture> GetOnClick() const { return onClickId_; }
 
-    void AddGesture(GesturePriority priority, RefPtr<Gesture> gesture)
-    {
-        gestures_[static_cast<int32_t>(priority)] = gesture;
-    }
+  void SetOnClick(const RefPtr<Gesture> &onClickId) { onClickId_ = onClickId; }
 
-    const std::array<RefPtr<Gesture>, 3>& GetGestures() const
-    {
-        return gestures_;
-    }
+  void AddGesture(GesturePriority priority, RefPtr<Gesture> gesture) {
+    gestures_[static_cast<int32_t>(priority)] = gesture;
+  }
 
-    const EventMarker& GetOnDomDragEnter() const
-    {
-        return onDomDragEnterId_;
-    }
+  const std::array<RefPtr<Gesture>, 3> &GetGestures() const {
+    return gestures_;
+  }
 
-    void SetOnDomDragEnter(const EventMarker& value)
-    {
-        onDomDragEnterId_ = value;
-    }
+  const EventMarker &GetOnDomDragEnter() const { return onDomDragEnterId_; }
 
-    const EventMarker& GetOnDomDragOver() const
-    {
-        return onDomDragOverId_;
-    }
+  void SetOnDomDragEnter(const EventMarker &value) {
+    onDomDragEnterId_ = value;
+  }
 
-    void SetOnDomDragOver(const EventMarker& value)
-    {
-        onDomDragOverId_ = value;
-    }
+  const EventMarker &GetOnDomDragOver() const { return onDomDragOverId_; }
 
-    const EventMarker& GetOnDomDragLeave() const
-    {
-        return onDomDragLeaveId_;
-    }
+  void SetOnDomDragOver(const EventMarker &value) { onDomDragOverId_ = value; }
 
-    void SetOnDomDragLeave(const EventMarker& value)
-    {
-        onDomDragLeaveId_ = value;
-    }
+  const EventMarker &GetOnDomDragLeave() const { return onDomDragLeaveId_; }
 
-    const EventMarker& GetOnDomDragDrop() const
-    {
-        return onDomDragDropId_;
-    }
+  void SetOnDomDragLeave(const EventMarker &value) {
+    onDomDragLeaveId_ = value;
+  }
 
-    void SetOnDomDragDrop(const EventMarker& value)
-    {
-        onDomDragDropId_ = value;
-    }
+  const EventMarker &GetOnDomDragDrop() const { return onDomDragDropId_; }
 
-    void SetGeometryTransitionId(const std::string& id)
-    {
-        geometryTransitionId_ = id;
-    }
+  void SetOnDomDragDrop(const EventMarker &value) { onDomDragDropId_ = value; }
 
-    std::string GetGeometryTransitionId() const
-    {
-        return geometryTransitionId_;
-    }
+  void SetGeometryTransitionId(const std::string &id) {
+    geometryTransitionId_ = id;
+  }
 
-    RefPtr<StateAttributes<BoxStateAttribute>> GetStateAttributes()
-    {
-        if (stateAttributeList_ == nullptr) {
-            stateAttributeList_ = MakeRefPtr<StateAttributes<BoxStateAttribute>>();
-        }
-        return stateAttributeList_;
-    }
- 
-    bool HasStateAttributes()
-    {
-        return stateAttributeList_ != nullptr;
-    }
+  std::string GetGeometryTransitionId() const { return geometryTransitionId_; }
 
-    const OnDragFunc& GetOnDragStartId() const
-    {
-        return onDragStartId_;
+  RefPtr<StateAttributes<BoxStateAttribute>> GetStateAttributes() {
+    if (stateAttributeList_ == nullptr) {
+      stateAttributeList_ = MakeRefPtr<StateAttributes<BoxStateAttribute>>();
     }
+    return stateAttributeList_;
+  }
 
-    void SetOnDragStartId(const OnDragFunc& onDragStartId)
-    {
-        onDragStartId_ = onDragStartId;
-    }
+  bool HasStateAttributes() { return stateAttributeList_ != nullptr; }
 
-    const OnDropFunc& GetOnDragEnterId() const
-    {
-        return onDragEnterId_;
-    }
+  const OnDragFunc &GetOnDragStartId() const { return onDragStartId_; }
 
-    void SetOnDragEnterId(const OnDropFunc& onDragEnterId)
-    {
-        onDragEnterId_ = onDragEnterId;
-    }
+  void SetOnDragStartId(const OnDragFunc &onDragStartId) {
+    onDragStartId_ = onDragStartId;
+  }
 
-    const OnDropFunc& GetOnDragMoveId() const
-    {
-        return onDragMoveId_;
-    }
+  const OnDropFunc &GetOnDragEnterId() const { return onDragEnterId_; }
 
-    void SetOnDragMoveId(const OnDropFunc& onDragMoveId)
-    {
-        onDragMoveId_ = onDragMoveId;
-    }
+  void SetOnDragEnterId(const OnDropFunc &onDragEnterId) {
+    onDragEnterId_ = onDragEnterId;
+  }
 
-    const OnNewDragFunc& GetOnDragEndId() const
-    {
-        return onDragEndId_;
-    }
+  const OnDropFunc &GetOnDragMoveId() const { return onDragMoveId_; }
 
-    void SetOnDragEndId(const OnNewDragFunc& onDragEndId)
-    {
-        onDragEndId_ = onDragEndId;
-    }
+  void SetOnDragMoveId(const OnDropFunc &onDragMoveId) {
+    onDragMoveId_ = onDragMoveId;
+  }
 
-    const OnPreDragFunc& GetOnPreDragId() const
-    {
-        return onPreDragId_;
-    }
+  const OnNewDragFunc &GetOnDragEndId() const { return onDragEndId_; }
 
-    void SetOnPreDragId(const OnPreDragFunc& onPreDragId)
-    {
-        onPreDragId_ = onPreDragId;
-    }
+  void SetOnDragEndId(const OnNewDragFunc &onDragEndId) {
+    onDragEndId_ = onDragEndId;
+  }
 
-    const OnDropFunc& GetOnDragLeaveId() const
-    {
-        return onDragLeaveId_;
-    }
+  const OnPreDragFunc &GetOnPreDragId() const { return onPreDragId_; }
 
-    void SetOnDragLeaveId(const OnDropFunc& onDragLeaveId)
-    {
-        onDragLeaveId_ = onDragLeaveId;
-    }
+  void SetOnPreDragId(const OnPreDragFunc &onPreDragId) {
+    onPreDragId_ = onPreDragId;
+  }
 
-    const OnDropFunc& GetOnDropId() const
-    {
-        return onDropId_;
-    }
+  const OnDropFunc &GetOnDragLeaveId() const { return onDragLeaveId_; }
 
-    void SetOnDropId(const OnDropFunc& onDropId)
-    {
-        onDropId_ = onDropId;
-    }
+  void SetOnDragLeaveId(const OnDropFunc &onDragLeaveId) {
+    onDragLeaveId_ = onDragLeaveId;
+  }
 
-    const EventMarker& GetRemoteMessageEvent() const
-    {
-        return remoteMessageId_;
-    }
+  const OnDropFunc &GetOnDropId() const { return onDropId_; }
 
-    void SetRemoteMessageEvent(const EventMarker& eventId)
-    {
-        remoteMessageId_ = eventId;
-    }
+  void SetOnDropId(const OnDropFunc &onDropId) { onDropId_ = onDropId; }
 
-    RefPtr<Gesture> GetOnLongPress() const
-    {
-        return onLongPressId_;
-    }
+  const EventMarker &GetRemoteMessageEvent() const { return remoteMessageId_; }
 
-    void SetOnLongPress(const RefPtr<Gesture>& onLongPressId)
-    {
-        onLongPressId_ = onLongPressId;
-    }
+  void SetRemoteMessageEvent(const EventMarker &eventId) {
+    remoteMessageId_ = eventId;
+  }
 
-    bool HasBackgroundColor() const
-    {
-        return hasBackgroundColor_;
-    }
+  RefPtr<Gesture> GetOnLongPress() const { return onLongPressId_; }
 
-    void SetHasBackgroundColor(bool hasBackgroundColor)
-    {
-        hasBackgroundColor_ = hasBackgroundColor;
-    }
+  void SetOnLongPress(const RefPtr<Gesture> &onLongPressId) {
+    onLongPressId_ = onLongPressId;
+  }
 
-    void SetEnableDebugBoundary(bool enableDebugBoundary)
-    {
-        enableDebugBoundary_ = enableDebugBoundary;
-    }
+  bool HasBackgroundColor() const { return hasBackgroundColor_; }
 
-    bool GetEnableDebugBoundary()
-    {
-        return enableDebugBoundary_;
-    }
+  void SetHasBackgroundColor(bool hasBackgroundColor) {
+    hasBackgroundColor_ = hasBackgroundColor;
+  }
 
-    void SetEnableDragStart(bool enableDragStart)
-    {
-        enableDragStart_ = enableDragStart;
-    }
+  void SetEnableDebugBoundary(bool enableDebugBoundary) {
+    enableDebugBoundary_ = enableDebugBoundary;
+  }
 
-    bool GetEnableDragStart() const
-    {
-        return enableDragStart_;
-    }
+  bool GetEnableDebugBoundary() { return enableDebugBoundary_; }
 
-    void NeedMaterial(bool needMaterial)
-    {
-        needMaterial_ = needMaterial;
-    }
+  void SetEnableDragStart(bool enableDragStart) {
+    enableDragStart_ = enableDragStart;
+  }
 
-    bool GetNeedMaterial() const
-    {
-        return needMaterial_;
-    }
+  bool GetEnableDragStart() const { return enableDragStart_; }
+
+  void NeedMaterial(bool needMaterial) { needMaterial_ = needMaterial; }
+
+  bool GetNeedMaterial() const { return needMaterial_; }
+
 private:
-    RefPtr<Decoration> backDecoration_;
-    RefPtr<Decoration> frontDecoration_;
-    bool decorationUpdateFlag_ = false;
-    HoverAnimationType animationType_ = HoverAnimationType::UNKNOWN;
-    OnHoverCallback onHoverId_;
-    OnMouseCallback onMouseId_;
-    OnTouchEventCallback onTouchMoveId_;
-    OnTouchEventCallback onTouchUpId_;
-    OnTouchEventCallback onTouchDownId_;
-    RefPtr<Gesture> onClickId_;
-    RefPtr<Gesture> onLongPressId_;
-    std::array<RefPtr<Gesture>, 3> gestures_;
-    EventMarker onDomDragEnterId_;
-    EventMarker onDomDragOverId_;
-    EventMarker onDomDragLeaveId_;
-    EventMarker onDomDragDropId_;
-    std::string geometryTransitionId_;
-    TextDirection inspectorDirection_ { TextDirection::LTR };
-    RefPtr<StateAttributes<BoxStateAttribute>> stateAttributeList_ = nullptr;
-    EventMarker remoteMessageId_;
-    bool hasBackgroundColor_;
-    bool enableDebugBoundary_ = false;
-    bool enableDragStart_ = true;
-    OnDragFunc onDragStartId_;
-    OnDropFunc onDragEnterId_;
-    OnDropFunc onDragMoveId_;
-    OnDropFunc onDragLeaveId_;
-    OnDropFunc onDropId_;
-    OnNewDragFunc onDragEndId_;
-    OnPreDragFunc onPreDragId_;
-    bool needMaterial_ = false;
+  RefPtr<Decoration> backDecoration_;
+  RefPtr<Decoration> frontDecoration_;
+  bool decorationUpdateFlag_ = false;
+  HoverAnimationType animationType_ = HoverAnimationType::UNKNOWN;
+  OnHoverCallback onHoverId_;
+  OnMouseCallback onMouseId_;
+  OnTouchEventCallback onTouchMoveId_;
+  OnTouchEventCallback onTouchUpId_;
+  OnTouchEventCallback onTouchDownId_;
+  RefPtr<Gesture> onClickId_;
+  RefPtr<Gesture> onLongPressId_;
+  std::array<RefPtr<Gesture>, 3> gestures_;
+  EventMarker onDomDragEnterId_;
+  EventMarker onDomDragOverId_;
+  EventMarker onDomDragLeaveId_;
+  EventMarker onDomDragDropId_;
+  std::string geometryTransitionId_;
+  TextDirection inspectorDirection_{TextDirection::LTR};
+  RefPtr<StateAttributes<BoxStateAttribute>> stateAttributeList_ = nullptr;
+  EventMarker remoteMessageId_;
+  bool hasBackgroundColor_;
+  bool enableDebugBoundary_ = false;
+  bool enableDragStart_ = true;
+  OnDragFunc onDragStartId_;
+  OnDropFunc onDragEnterId_;
+  OnDropFunc onDragMoveId_;
+  OnDropFunc onDragLeaveId_;
+  OnDropFunc onDropId_;
+  OnNewDragFunc onDragEndId_;
+  OnPreDragFunc onPreDragId_;
+  bool needMaterial_ = false;
 };
 
 } // namespace OHOS::Ace

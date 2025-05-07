@@ -22,20 +22,21 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT SoleChildElement : public RenderElement {
-    DECLARE_ACE_TYPE(SoleChildElement, RenderElement);
+  DECLARE_ACE_TYPE(SoleChildElement, RenderElement);
 
 public:
-    SoleChildElement() = default;
-    ~SoleChildElement() override = default;
+  SoleChildElement() = default;
+  ~SoleChildElement() override = default;
 
-    static RefPtr<Element> Create();
+  static RefPtr<Element> Create();
 
-    void PerformBuild() override;
+  void PerformBuild() override;
 
-    // specialhandling for noGridItem, ListItem
-    // whose 'wrapping' copmponent are descendants, not ancestors
-    void LocalizedUpdateWithItemComponent(
-        const RefPtr<Component>& innerMostWrappingComponent, const RefPtr<Component>& mainComponent);
+  // specialhandling for noGridItem, ListItem
+  // whose 'wrapping' copmponent are descendants, not ancestors
+  void LocalizedUpdateWithItemComponent(
+      const RefPtr<Component> &innerMostWrappingComponent,
+      const RefPtr<Component> &mainComponent);
 };
 
 } // namespace OHOS::Ace

@@ -20,8 +20,7 @@ namespace OHOS::Ace::NG {
 namespace {
 bool removeOverlayFlag = false;
 } // namespace
-void OverlayManager::ShowToast(const NG::ToastInfo& toastInfo)
-{}
+void OverlayManager::ShowToast(const NG::ToastInfo &toastInfo) {}
 
 void OverlayManager::ClearToastInSubwindow() {}
 
@@ -29,27 +28,31 @@ void OverlayManager::ClearToast() {}
 
 void OverlayManager::PopToast(int32_t toastId) {}
 
-void OverlayManager::ShowPopup(int32_t targetId, const PopupInfo& popupInfo) {}
+void OverlayManager::ShowPopup(int32_t targetId, const PopupInfo &popupInfo) {}
 
-void OverlayManager::HidePopup(int32_t targetId, const PopupInfo& popupInfo) {}
+void OverlayManager::HidePopup(int32_t targetId, const PopupInfo &popupInfo) {}
 
 void OverlayManager::ErasePopup(int32_t targetId) {}
 
 void OverlayManager::HideAllPopups() {}
 
-void OverlayManager::HideCustomPopups() {};
+void OverlayManager::HideCustomPopups(){};
 
-bool OverlayManager::ShowMenuHelper(RefPtr<FrameNode>& menu, int32_t targetId, const NG::OffsetF& offset)
-{
-    return true;
+bool OverlayManager::ShowMenuHelper(RefPtr<FrameNode> &menu, int32_t targetId,
+                                    const NG::OffsetF &offset) {
+  return true;
 }
 
-void OverlayManager::ShowMenu(int32_t targetId, const NG::OffsetF& offset, RefPtr<FrameNode> menu) {}
+void OverlayManager::ShowMenu(int32_t targetId, const NG::OffsetF &offset,
+                              RefPtr<FrameNode> menu) {}
 
 // subwindow only contains one menu instance.
-void OverlayManager::ShowMenuInSubWindow(int32_t targetId, const NG::OffsetF& offset, RefPtr<FrameNode> menu) {}
+void OverlayManager::ShowMenuInSubWindow(int32_t targetId,
+                                         const NG::OffsetF &offset,
+                                         RefPtr<FrameNode> menu) {}
 
-void OverlayManager::HideMenu(const RefPtr<FrameNode>& menu, int32_t targetId, bool isMenuOnTouch) {}
+void OverlayManager::HideMenu(const RefPtr<FrameNode> &menu, int32_t targetId,
+                              bool isMenuOnTouch) {}
 
 void OverlayManager::HideAllMenus() {}
 
@@ -57,59 +60,65 @@ void OverlayManager::DeleteMenu(int32_t targetId) {}
 
 void OverlayManager::CleanMenuInSubWindow(int32_t targetId) {}
 
-RefPtr<FrameNode> OverlayManager::ShowDialog(
-    const DialogProperties& dialogProps, std::function<void()>&& buildFunc, bool isRightToLeft)
-{
-    return nullptr;
+RefPtr<FrameNode>
+OverlayManager::ShowDialog(const DialogProperties &dialogProps,
+                           std::function<void()> &&buildFunc,
+                           bool isRightToLeft) {
+  return nullptr;
 }
 
-void OverlayManager::ShowDateDialog(const DialogProperties& dialogProps, const DatePickerSettingData& settingData,
-    std::map<std::string, NG::DialogEvent> dialogEvent, std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
-    std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent, const std::vector<ButtonInfo>& buttonInfos)
-{}
-
-void OverlayManager::ShowTimeDialog(const DialogProperties& dialogProps, const TimePickerSettingData& settingData,
-    std::map<std::string, PickerTime> timePickerProperty, std::map<std::string, NG::DialogEvent> dialogEvent,
+void OverlayManager::ShowDateDialog(
+    const DialogProperties &dialogProps,
+    const DatePickerSettingData &settingData,
+    std::map<std::string, NG::DialogEvent> dialogEvent,
     std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
-    std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent, const std::vector<ButtonInfo>& buttonInfos)
-{}
+    std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent,
+    const std::vector<ButtonInfo> &buttonInfos) {}
 
-void OverlayManager::ShowTextDialog(const DialogProperties& dialogProps, const TextPickerSettingData& settingData,
+void OverlayManager::ShowTimeDialog(
+    const DialogProperties &dialogProps,
+    const TimePickerSettingData &settingData,
+    std::map<std::string, PickerTime> timePickerProperty,
+    std::map<std::string, NG::DialogEvent> dialogEvent,
+    std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
+    std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent,
+    const std::vector<ButtonInfo> &buttonInfos) {}
+
+void OverlayManager::ShowTextDialog(
+    const DialogProperties &dialogProps,
+    const TextPickerSettingData &settingData,
     std::map<std::string, NG::DialogTextEvent> dialogEvent,
     std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
-    std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent, const std::vector<ButtonInfo>& buttonInfos)
-{}
+    std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent,
+    const std::vector<ButtonInfo> &buttonInfos) {}
 
-void OverlayManager::CloseDialog(const RefPtr<FrameNode>& dialogNode)
-{
-    removeOverlayFlag = (dialogNode != nullptr);
+void OverlayManager::CloseDialog(const RefPtr<FrameNode> &dialogNode) {
+  removeOverlayFlag = (dialogNode != nullptr);
 }
 
-bool OverlayManager::RemoveOverlay(bool isBackPressed, bool isPageRouter)
-{
-    return removeOverlayFlag;
+bool OverlayManager::RemoveOverlay(bool isBackPressed, bool isPageRouter) {
+  return removeOverlayFlag;
 }
 
-bool OverlayManager::RemoveOverlayInSubwindow()
-{
-    return removeOverlayFlag;
-}
+bool OverlayManager::RemoveOverlayInSubwindow() { return removeOverlayFlag; }
 
-void OverlayManager::ShowIndexerPopup(int32_t targetId, RefPtr<FrameNode>& customNode)
-{
-    customPopupMap_[targetId] = customNode;
+void OverlayManager::ShowIndexerPopup(int32_t targetId,
+                                      RefPtr<FrameNode> &customNode) {
+  customPopupMap_[targetId] = customNode;
 }
 
 void OverlayManager::RemoveIndexerPopupById(int32_t targetId) {}
 
-void OverlayManager::BindContentCover(bool isShow, std::function<void(const std::string&)>&& callback,
-    std::function<RefPtr<UINode>()>&& buildNodeFunc, NG::ModalStyle& modalStyle, std::function<void()>&& onAppear,
-    std::function<void()>&& onDisappear, int32_t targetId)
-{}
+void OverlayManager::BindContentCover(
+    bool isShow, std::function<void(const std::string &)> &&callback,
+    std::function<RefPtr<UINode>()> &&buildNodeFunc, NG::ModalStyle &modalStyle,
+    std::function<void()> &&onAppear, std::function<void()> &&onDisappear,
+    int32_t targetId) {}
 
 void OverlayManager::MarkDirty(PropertyChangeFlag flag) {}
 
-void OverlayManager::BindKeyboard(const std::function<void()>& keybordBuilder, int32_t targetId) {}
+void OverlayManager::BindKeyboard(const std::function<void()> &keybordBuilder,
+                                  int32_t targetId) {}
 void OverlayManager::CloseKeyboard(int32_t targetId) {}
 void OverlayManager::GetPixelMapContentNode(bool isSubwindowOverlay) {}
 } // namespace OHOS::Ace::NG

@@ -15,53 +15,52 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_column_split_ffi.h"
 
+#include "bridge/cj_frontend/cppview/shape_abstract.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "bridge/common/utils/utils.h"
-#include "core/components_ng/base/view_abstract_model.h"
 #include "core/common/container.h"
+#include "core/components_ng/base/view_abstract_model.h"
 #include "core/components_ng/pattern/linear_split/linear_split_model.h"
-#include "bridge/cj_frontend/cppview/shape_abstract.h"
-
 
 using namespace OHOS::Ace;
 using namespace OHOS::FFI;
 using namespace OHOS::Ace::Framework;
 
 extern "C" {
-void FfiOHOSAceFrameworkColumnSplitCreate()
-{
-    LinearSplitModel::GetInstance()->Create(NG::SplitType::COLUMN_SPLIT);
+void FfiOHOSAceFrameworkColumnSplitCreate() {
+  LinearSplitModel::GetInstance()->Create(NG::SplitType::COLUMN_SPLIT);
 }
 
-void FfiOHOSAceFrameworkColumnSplitResizeable(bool resizeable)
-{
-    LinearSplitModel::GetInstance()->SetResizable(NG::SplitType::COLUMN_SPLIT, resizeable);
+void FfiOHOSAceFrameworkColumnSplitResizeable(bool resizeable) {
+  LinearSplitModel::GetInstance()->SetResizable(NG::SplitType::COLUMN_SPLIT,
+                                                resizeable);
 }
 
-void FfiOHOSAceFrameworkColumnSplitDivider(DividerParam params)
-{
-    Dimension startMarginDime(params.startMargin, static_cast<DimensionUnit>(params.startMarginUnit));
-    Dimension endMarginDime(params.endMargin, static_cast<DimensionUnit>(params.endMarginUnit));
+void FfiOHOSAceFrameworkColumnSplitDivider(DividerParam params) {
+  Dimension startMarginDime(params.startMargin,
+                            static_cast<DimensionUnit>(params.startMarginUnit));
+  Dimension endMarginDime(params.endMargin,
+                          static_cast<DimensionUnit>(params.endMarginUnit));
 
-    NG::ItemDivider divider;
-    divider.startMargin = startMarginDime;
-    divider.endMargin = endMarginDime;
+  NG::ItemDivider divider;
+  divider.startMargin = startMarginDime;
+  divider.endMargin = endMarginDime;
 
-    LinearSplitModel::GetInstance()->SetDivider(NG::SplitType::COLUMN_SPLIT, divider);
+  LinearSplitModel::GetInstance()->SetDivider(NG::SplitType::COLUMN_SPLIT,
+                                              divider);
 }
 
-void FfiOHOSAceFrameworkColumnSplitClip(bool isClip)
-{
-    ViewAbstractModel::GetInstance()->SetClipEdge(isClip);
+void FfiOHOSAceFrameworkColumnSplitClip(bool isClip) {
+  ViewAbstractModel::GetInstance()->SetClipEdge(isClip);
 }
 
-void FfiOHOSAceFrameworkColumnSplitClipByShape(int64_t shapeId)
-{
-    auto context = FFIData::GetData<NativeShapeAbstract>(shapeId);
-    if (context != nullptr) {
-        ViewAbstractModel::GetInstance()->SetClipShape(context->GetBasicShape());
-    } else {
-        LOGE("set clip error, Cannot get NativeShape by id: %{public}" PRId64, shapeId);
-    }
+void FfiOHOSAceFrameworkColumnSplitClipByShape(int64_t shapeId) {
+  auto context = FFIData::GetData<NativeShapeAbstract>(shapeId);
+  if (context != nullptr) {
+    ViewAbstractModel::GetInstance()->SetClipShape(context->GetBasicShape());
+  } else {
+    LOGE("set clip error, Cannot get NativeShape by id: %{public}" PRId64,
+         shapeId);
+  }
 }
 }

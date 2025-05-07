@@ -24,54 +24,39 @@ using TimerFuncImpl = std::function<void()>;
 using TimerInputImpl = std::function<void(int32_t)>;
 
 class TextTimerController : public virtual AceType {
-    DECLARE_ACE_TYPE(TextTimerController, AceType);
+  DECLARE_ACE_TYPE(TextTimerController, AceType);
 
 public:
-    void Start()
-    {
-        if (start_) {
-            start_();
-        }
+  void Start() {
+    if (start_) {
+      start_();
     }
+  }
 
-    void OnStart(const TimerFuncImpl& start)
-    {
-        start_ = start;
-    }
+  void OnStart(const TimerFuncImpl &start) { start_ = start; }
 
-    void Pause()
-    {
-        if (pause_) {
-            pause_();
-        }
+  void Pause() {
+    if (pause_) {
+      pause_();
     }
+  }
 
-    void OnPause(const TimerFuncImpl& pause)
-    {
-        pause_ = pause;
-    }
+  void OnPause(const TimerFuncImpl &pause) { pause_ = pause; }
 
-    void Reset()
-    {
-        if (reset_) {
-            reset_();
-        }
+  void Reset() {
+    if (reset_) {
+      reset_();
     }
+  }
 
-    void OnReset(const TimerFuncImpl& reset)
-    {
-        reset_ = reset;
-    }
+  void OnReset(const TimerFuncImpl &reset) { reset_ = reset; }
 
-    bool HasInitialized() const
-    {
-        return start_ && pause_ && reset_;
-    }
-    
+  bool HasInitialized() const { return start_ && pause_ && reset_; }
+
 private:
-    TimerFuncImpl start_;
-    TimerFuncImpl pause_;
-    TimerFuncImpl reset_;
+  TimerFuncImpl start_;
+  TimerFuncImpl pause_;
+  TimerFuncImpl reset_;
 };
 } // namespace OHOS::Ace
 

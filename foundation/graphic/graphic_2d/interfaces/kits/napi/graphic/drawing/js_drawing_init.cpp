@@ -37,28 +37,27 @@
 
 namespace OHOS::Rosen {
 namespace Drawing {
-napi_value DrawingInit(napi_env env, napi_value exportObj)
-{
-    JsFont::Init(env, exportObj);
-    JsPath::Init(env, exportObj);
-    JsTypeface::Init(env, exportObj);
-    JsCanvas::Init(env, exportObj);
-    JsEnum::Init(env, exportObj);
-    JsColorFilter::Init(env, exportObj);
-    JsTextBlob::Init(env, exportObj);
-    JsPen::Init(env, exportObj);
-    JsBrush::Init(env, exportObj);
-    JsImageFilter::Init(env, exportObj);
-    JsSamplingOptions::Init(env, exportObj);
-    JsMaskFilter::Init(env, exportObj);
-    JsLattice::Init(env, exportObj);
-    JsPathEffect::Init(env, exportObj);
-    JsRegion::Init(env, exportObj);
-    JsRoundRect::Init(env, exportObj);
-    JsShaderEffect::Init(env, exportObj);
-    JsShadowLayer::Init(env, exportObj);
-    JsMatrix::Init(env, exportObj);
-    return exportObj;
+napi_value DrawingInit(napi_env env, napi_value exportObj) {
+  JsFont::Init(env, exportObj);
+  JsPath::Init(env, exportObj);
+  JsTypeface::Init(env, exportObj);
+  JsCanvas::Init(env, exportObj);
+  JsEnum::Init(env, exportObj);
+  JsColorFilter::Init(env, exportObj);
+  JsTextBlob::Init(env, exportObj);
+  JsPen::Init(env, exportObj);
+  JsBrush::Init(env, exportObj);
+  JsImageFilter::Init(env, exportObj);
+  JsSamplingOptions::Init(env, exportObj);
+  JsMaskFilter::Init(env, exportObj);
+  JsLattice::Init(env, exportObj);
+  JsPathEffect::Init(env, exportObj);
+  JsRegion::Init(env, exportObj);
+  JsRoundRect::Init(env, exportObj);
+  JsShaderEffect::Init(env, exportObj);
+  JsShadowLayer::Init(env, exportObj);
+  JsMatrix::Init(env, exportObj);
+  return exportObj;
 }
 } // namespace Drawing
 } // namespace OHOS::Rosen

@@ -29,83 +29,56 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT SlidingPanelLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(SlidingPanelLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(SlidingPanelLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    SlidingPanelLayoutAlgorithm() = default;
-    ~SlidingPanelLayoutAlgorithm() override = default;
+  SlidingPanelLayoutAlgorithm() = default;
+  ~SlidingPanelLayoutAlgorithm() override = default;
 
-    void OnReset() override {}
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void OnReset() override {}
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    void SetCurrentOffset(float offset)
-    {
-        currentOffset_ = offset;
-    }
+  void SetCurrentOffset(float offset) { currentOffset_ = offset; }
 
-    float GetCurrentOffset() const
-    {
-        return currentOffset_;
-    }
+  float GetCurrentOffset() const { return currentOffset_; }
 
-    void SetIsFirstLayout(bool isFirstLayout)
-    {
-        isFirstLayout_ = isFirstLayout;
-    }
+  void SetIsFirstLayout(bool isFirstLayout) { isFirstLayout_ = isFirstLayout; }
 
-    bool GetIsFirstLayout() const
-    {
-        return isFirstLayout_;
-    }
+  bool GetIsFirstLayout() const { return isFirstLayout_; }
 
-    Dimension GetFullHeight()
-    {
-        return fullHeight_;
-    }
+  Dimension GetFullHeight() { return fullHeight_; }
 
-    Dimension GetHalfHeight()
-    {
-        return halfHeight_;
-    }
+  Dimension GetHalfHeight() { return halfHeight_; }
 
-    Dimension GetMiniHeight()
-    {
-        return miniHeight_;
-    }
+  Dimension GetMiniHeight() { return miniHeight_; }
 
-    CalcDimension GetCustomHeight()
-    {
-        return customHeight_;
-    }
+  CalcDimension GetCustomHeight() { return customHeight_; }
 
-    void SetInvisibleFlag(bool invisibleFlag)
-    {
-        invisibleFlag_ = invisibleFlag;
-    }
+  void SetInvisibleFlag(bool invisibleFlag) { invisibleFlag_ = invisibleFlag; }
 
-    float GetMaxWidth() const
-    {
-        return maxWidth_;
-    }
+  float GetMaxWidth() const { return maxWidth_; }
 
 private:
-    RefPtr<LayoutWrapper> GetNodeLayoutWrapperByTag(LayoutWrapper* layoutWrapper, const std::string& tagName) const;
-    void MeasureCloseIcon(
-        const RefPtr<LayoutWrapper>& closeIconWrapper, const RefPtr<LayoutProperty>& layoutProperty) const;
-    float GetMaxWidthByScreenSizeType(const SizeF& maxSize, const SizeF& idealSize) const;
+  RefPtr<LayoutWrapper>
+  GetNodeLayoutWrapperByTag(LayoutWrapper *layoutWrapper,
+                            const std::string &tagName) const;
+  void MeasureCloseIcon(const RefPtr<LayoutWrapper> &closeIconWrapper,
+                        const RefPtr<LayoutProperty> &layoutProperty) const;
+  float GetMaxWidthByScreenSizeType(const SizeF &maxSize,
+                                    const SizeF &idealSize) const;
 
-    float currentOffset_ = 0.0f;
-    bool isFirstLayout_ = true;
-    Dimension fullHeight_;
-    Dimension halfHeight_;
-    Dimension miniHeight_;
-    CalcDimension customHeight_;
-    bool invisibleFlag_ = false;
-    float maxWidth_ = 0.0f;
-    SizeF idealSize_;
+  float currentOffset_ = 0.0f;
+  bool isFirstLayout_ = true;
+  Dimension fullHeight_;
+  Dimension halfHeight_;
+  Dimension miniHeight_;
+  CalcDimension customHeight_;
+  bool invisibleFlag_ = false;
+  float maxWidth_ = 0.0f;
+  SizeF idealSize_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SlidingPanelLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(SlidingPanelLayoutAlgorithm);
 };
 
 } // namespace OHOS::Ace::NG

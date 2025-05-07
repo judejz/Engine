@@ -29,75 +29,53 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT CoverageComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(CoverageComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(CoverageComponent, ComponentGroup);
 
 public:
-    explicit CoverageComponent(const std::list<RefPtr<Component>>& children);
-    ~CoverageComponent() override = default;
+  explicit CoverageComponent(const std::list<RefPtr<Component>> &children);
+  ~CoverageComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void SetTextVal(const std::string& val)
-    {
-        textComponent_->SetData(val);
-    }
+  void SetTextVal(const std::string &val) { textComponent_->SetData(val); }
 
-    const std::string GetTextVal() const
-    {
-        return textComponent_->GetData();
-    }
+  const std::string GetTextVal() const { return textComponent_->GetData(); }
 
-    void SetAlignment(Alignment alignment)
-    {
-        alignComponent_->SetAlignment(alignment);
-    }
+  void SetAlignment(Alignment alignment) {
+    alignComponent_->SetAlignment(alignment);
+  }
 
-    void SetX(const Dimension& x)
-    {
-        textComponent_->SetHasLeft(true);
-        textComponent_->SetLeft(x);
-        textComponent_->SetPositionType(PositionType::PTRELATIVE);
-    }
+  void SetX(const Dimension &x) {
+    textComponent_->SetHasLeft(true);
+    textComponent_->SetLeft(x);
+    textComponent_->SetPositionType(PositionType::PTRELATIVE);
+  }
 
-    void SetY(const Dimension& y)
-    {
-        textComponent_->SetHasTop(true);
-        textComponent_->SetTop(y);
-        textComponent_->SetPositionType(PositionType::PTRELATIVE);
-    }
+  void SetY(const Dimension &y) {
+    textComponent_->SetHasTop(true);
+    textComponent_->SetTop(y);
+    textComponent_->SetPositionType(PositionType::PTRELATIVE);
+  }
 
-    const Dimension& GetX() const
-    {
-        return textComponent_->GetLeft();
-    }
+  const Dimension &GetX() const { return textComponent_->GetLeft(); }
 
-    const Alignment& GetAlignment() const
-    {
-        return alignComponent_->GetAlignment();
-    }
+  const Alignment &GetAlignment() const {
+    return alignComponent_->GetAlignment();
+  }
 
-    const Dimension& GetY() const
-    {
-        return textComponent_->GetTop();
-    }
+  const Dimension &GetY() const { return textComponent_->GetTop(); }
 
-    bool IsOverLay() const
-    {
-        return isOverLay_;
-    }
+  bool IsOverLay() const { return isOverLay_; }
 
-    void SetIsOverLay(bool isOverLay)
-    {
-        isOverLay_ = isOverLay;
-    }
+  void SetIsOverLay(bool isOverLay) { isOverLay_ = isOverLay; }
 
-    void Initialization();
+  void Initialization();
 
 private:
-    RefPtr<TextComponent> textComponent_;
-    RefPtr<BoxComponent> textBoxComponent_;
-    RefPtr<AlignComponent> alignComponent_;
-    bool isOverLay_ = false;
+  RefPtr<TextComponent> textComponent_;
+  RefPtr<BoxComponent> textBoxComponent_;
+  RefPtr<AlignComponent> alignComponent_;
+  bool isOverLay_ = false;
 };
 
 } // namespace OHOS::Ace

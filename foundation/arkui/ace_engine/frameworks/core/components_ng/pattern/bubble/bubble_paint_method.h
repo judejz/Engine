@@ -32,163 +32,139 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT BubblePaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(BubblePaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(BubblePaintMethod, NodePaintMethod)
 public:
-    BubblePaintMethod() = default;
-    ~BubblePaintMethod() override = default;
+  BubblePaintMethod() = default;
+  ~BubblePaintMethod() override = default;
 
-    CanvasDrawFunction GetContentDrawFunction(PaintWrapper* paintWrapper) override
-    {
-        return [weak = WeakClaim(this), paintWrapper](RSCanvas& canvas) {
-            auto bubble = weak.Upgrade();
-            if (bubble) {
-                bubble->PaintMask(canvas, paintWrapper);
-                bubble->ClipBubble(paintWrapper);
-                bubble->PaintBorder(canvas, paintWrapper);
-            }
-        };
-    }
+  CanvasDrawFunction
+  GetContentDrawFunction(PaintWrapper *paintWrapper) override {
+    return [weak = WeakClaim(this), paintWrapper](RSCanvas &canvas) {
+      auto bubble = weak.Upgrade();
+      if (bubble) {
+        bubble->PaintMask(canvas, paintWrapper);
+        bubble->ClipBubble(paintWrapper);
+        bubble->PaintBorder(canvas, paintWrapper);
+      }
+    };
+  }
 
-    CanvasDrawFunction GetOverlayDrawFunction(PaintWrapper* paintWrapper) override
-    {
-        return [weak = WeakClaim(this), paintWrapper](RSCanvas& canvas) {
-            auto bubble = weak.Upgrade();
-            if (bubble) {
-                bubble->PaintInnerBorder(canvas, paintWrapper);
-                bubble->PaintOuterBorder(canvas, paintWrapper);
-            }
-        };
-    }
+  CanvasDrawFunction
+  GetOverlayDrawFunction(PaintWrapper *paintWrapper) override {
+    return [weak = WeakClaim(this), paintWrapper](RSCanvas &canvas) {
+      auto bubble = weak.Upgrade();
+      if (bubble) {
+        bubble->PaintInnerBorder(canvas, paintWrapper);
+        bubble->PaintOuterBorder(canvas, paintWrapper);
+      }
+    };
+  }
 
-    void SetShowArrow(bool flag)
-    {
-        showArrow_ = flag;
-    }
+  void SetShowArrow(bool flag) { showArrow_ = flag; }
 
-    void SetChildOffset(const OffsetF& offset)
-    {
-        childOffset_ = offset;
-    }
+  void SetChildOffset(const OffsetF &offset) { childOffset_ = offset; }
 
-    void SetChildSize(const SizeF& size)
-    {
-        childSize_ = size;
-    }
+  void SetChildSize(const SizeF &size) { childSize_ = size; }
 
-    void SetArrowPosition(const OffsetF& offset)
-    {
-        arrowPosition_ = offset;
-    }
+  void SetArrowPosition(const OffsetF &offset) { arrowPosition_ = offset; }
 
-    void SetClipPath(const std::string& clipPath)
-    {
-        clipPath_ = clipPath;
-    }
+  void SetClipPath(const std::string &clipPath) { clipPath_ = clipPath; }
 
-    void SetBorder(const Border& border)
-    {
-        border_ = border;
-    }
+  void SetBorder(const Border &border) { border_ = border; }
 
-    void SetClipFrameNode(RefPtr<FrameNode>& clipFrameNode)
-    {
-        clipFrameNode_ = clipFrameNode;
-    }
+  void SetClipFrameNode(RefPtr<FrameNode> &clipFrameNode) {
+    clipFrameNode_ = clipFrameNode;
+  }
 
-    void SetArrowOffsetsFromClip(const std::vector<std::vector<float>>& arrowOffsetsFromClip)
-    {
-        arrowOffsetsFromClip_ = arrowOffsetsFromClip;
-    }
+  void SetArrowOffsetsFromClip(
+      const std::vector<std::vector<float>> &arrowOffsetsFromClip) {
+    arrowOffsetsFromClip_ = arrowOffsetsFromClip;
+  }
 
-    void SetArrowWidth(const float arrowWidth)
-    {
-        arrowWidth_ = arrowWidth;
-    }
+  void SetArrowWidth(const float arrowWidth) { arrowWidth_ = arrowWidth; }
 
-    void SetArrowHeight(const float arrowHeight)
-    {
-        arrowHeight_ = arrowHeight;
-    }
+  void SetArrowHeight(const float arrowHeight) { arrowHeight_ = arrowHeight; }
 
-    void PaintBubble(RSCanvas& canvas, PaintWrapper* paintWrapper);
-    void PaintMask(RSCanvas& canvas, PaintWrapper* paintWrapper);
-    void PaintBorder(RSCanvas& canvas, PaintWrapper* paintWrapper);
-    void ClipBubble(PaintWrapper* paintWrapper);
-    void PaintDoubleBorder(RSCanvas& canvas, PaintWrapper* paintWrapper);
-    void PaintOuterBorder(RSCanvas& canvas, PaintWrapper* paintWrapper);
-    void PaintInnerBorder(RSCanvas& canvas, PaintWrapper* paintWrapper);
-    bool IsPaintDoubleBorder(PaintWrapper* paintWrapper);
-    void DrawDashedBorder(RSCanvas& canvas, RSPen& paint);
+  void PaintBubble(RSCanvas &canvas, PaintWrapper *paintWrapper);
+  void PaintMask(RSCanvas &canvas, PaintWrapper *paintWrapper);
+  void PaintBorder(RSCanvas &canvas, PaintWrapper *paintWrapper);
+  void ClipBubble(PaintWrapper *paintWrapper);
+  void PaintDoubleBorder(RSCanvas &canvas, PaintWrapper *paintWrapper);
+  void PaintOuterBorder(RSCanvas &canvas, PaintWrapper *paintWrapper);
+  void PaintInnerBorder(RSCanvas &canvas, PaintWrapper *paintWrapper);
+  bool IsPaintDoubleBorder(PaintWrapper *paintWrapper);
+  void DrawDashedBorder(RSCanvas &canvas, RSPen &paint);
 
 private:
-    void PaintBubbleWithArrow(RSCanvas& canvas, PaintWrapper* paintWrapper);
-    void PaintDoubleBorderWithArrow(RSCanvas& canvas, PaintWrapper* paintWrapper);
-    void PaintNonCustomPopup(RSCanvas& canvas, PaintWrapper* wrapper);
+  void PaintBubbleWithArrow(RSCanvas &canvas, PaintWrapper *paintWrapper);
+  void PaintDoubleBorderWithArrow(RSCanvas &canvas, PaintWrapper *paintWrapper);
+  void PaintNonCustomPopup(RSCanvas &canvas, PaintWrapper *wrapper);
 
-    void PaintTopBubble(RSCanvas& canvas);
-    void PaintBottomBubble(RSCanvas& canvas);
-    void PaintDefaultBubble(RSCanvas& canvas);
+  void PaintTopBubble(RSCanvas &canvas);
+  void PaintBottomBubble(RSCanvas &canvas);
+  void PaintDefaultBubble(RSCanvas &canvas);
 
-    void UpdateArrowOffset(const std::optional<Dimension>& offset, const Placement& placement);
+  void UpdateArrowOffset(const std::optional<Dimension> &offset,
+                         const Placement &placement);
 
-    RSRoundRect MakeRRect();
-    float GetArrowOffset(const Placement& placement);
-    void InitEdgeSize(Edge& edge);
+  RSRoundRect MakeRRect();
+  float GetArrowOffset(const Placement &placement);
+  void InitEdgeSize(Edge &edge);
 
-    void BuildCompletePath(RSPath& path);
-    void BuildCornerPath(RSPath& path, const Placement& placement, float radius);
-    void BuildTopLinePath(RSPath& path, float arrowOffset, float radius);
-    void BuildRightLinePath(RSPath& path, float arrowOffset, float radius);
-    void BuildBottomLinePath(RSPath& path, float arrowOffset, float radius);
-    void BuildLeftLinePath(RSPath& path, float arrowOffset, float radius);
-    void PaintShadow(const RSPath& path, const Shadow& shadow, RSCanvas& canvas);
-    void ClipBubbleWithPath(const RefPtr<FrameNode>& frameNode);
+  void BuildCompletePath(RSPath &path);
+  void BuildCornerPath(RSPath &path, const Placement &placement, float radius);
+  void BuildTopLinePath(RSPath &path, float arrowOffset, float radius);
+  void BuildRightLinePath(RSPath &path, float arrowOffset, float radius);
+  void BuildBottomLinePath(RSPath &path, float arrowOffset, float radius);
+  void BuildLeftLinePath(RSPath &path, float arrowOffset, float radius);
+  void PaintShadow(const RSPath &path, const Shadow &shadow, RSCanvas &canvas);
+  void ClipBubbleWithPath(const RefPtr<FrameNode> &frameNode);
 
-    void BuildDoubleBorderPath(RSPath& path);
-    void BuildTopDoubleBorderPath(RSPath& path, float radius);
-    void BuildRightDoubleBorderPath(RSPath& path, float radius);
-    void BuildBottomDoubleBorderPath(RSPath& path, float radius);
-    void BuildLeftDoubleBorderPath(RSPath& path, float radius);
+  void BuildDoubleBorderPath(RSPath &path);
+  void BuildTopDoubleBorderPath(RSPath &path, float radius);
+  void BuildRightDoubleBorderPath(RSPath &path, float radius);
+  void BuildBottomDoubleBorderPath(RSPath &path, float radius);
+  void BuildLeftDoubleBorderPath(RSPath &path, float radius);
 
-    float GetInnerBorderOffset();
-    float GetBorderOffset();
-    float outerBorderWidth_ = Dimension(0.8_vp).ConvertToPx();
-    float innerBorderWidth_ = Dimension(0.6_vp).ConvertToPx();
-    bool needPaintOuterBorder_ = false;
-    bool isPaintBubble_ = false;
-    std::vector<std::vector<float>> arrowOffsetsFromClip_
-        = { {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f} };
-    float arrowWidth_ = Dimension(16.0_vp).ConvertToPx();
-    float arrowHeight_ = Dimension(8.0_vp).ConvertToPx();
+  float GetInnerBorderOffset();
+  float GetBorderOffset();
+  float outerBorderWidth_ = Dimension(0.8_vp).ConvertToPx();
+  float innerBorderWidth_ = Dimension(0.6_vp).ConvertToPx();
+  bool needPaintOuterBorder_ = false;
+  bool isPaintBubble_ = false;
+  std::vector<std::vector<float>> arrowOffsetsFromClip_ = {
+      {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}};
+  float arrowWidth_ = Dimension(16.0_vp).ConvertToPx();
+  float arrowHeight_ = Dimension(8.0_vp).ConvertToPx();
 
-    // Get from RenderProp
-    bool useCustom_ = false;
-    Placement arrowPlacement_ = Placement::BOTTOM;
-    bool enableArrow_ = false;
-    Dimension arrowOffset_;
-    Color maskColor_;
-    Color backgroundColor_;
+  // Get from RenderProp
+  bool useCustom_ = false;
+  Placement arrowPlacement_ = Placement::BOTTOM;
+  bool enableArrow_ = false;
+  Dimension arrowOffset_;
+  Color maskColor_;
+  Color backgroundColor_;
 
-    // Get from pattern
-    OffsetF childOffset_;
-    OffsetF arrowPosition_;
-    SizeF childSize_;
-    bool showArrow_ = false;
-    std::string clipPath_;
-    RefPtr<FrameNode> clipFrameNode_;
-    // Get from theme
-    Border border_;
-    Edge padding_;
-    // top right bottom left
-    std::vector<float> arrowOffsetByClips_ = { 0.0f, 0.0f, 0.0f, 0.0f };
+  // Get from pattern
+  OffsetF childOffset_;
+  OffsetF arrowPosition_;
+  SizeF childSize_;
+  bool showArrow_ = false;
+  std::string clipPath_;
+  RefPtr<FrameNode> clipFrameNode_;
+  // Get from theme
+  Border border_;
+  Edge padding_;
+  // top right bottom left
+  std::vector<float> arrowOffsetByClips_ = {0.0f, 0.0f, 0.0f, 0.0f};
 
 #ifndef USE_ROSEN_DRAWING
-    RSPath path_;
+  RSPath path_;
 #else
-    RSRecordingPath path_;
+  RSRecordingPath path_;
 #endif
 
-    ACE_DISALLOW_COPY_AND_MOVE(BubblePaintMethod);
+  ACE_DISALLOW_COPY_AND_MOVE(BubblePaintMethod);
 };
 } // namespace OHOS::Ace::NG
 

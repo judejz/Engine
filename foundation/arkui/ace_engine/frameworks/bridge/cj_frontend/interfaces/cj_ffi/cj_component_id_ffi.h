@@ -16,17 +16,23 @@
 #ifndef OHOS_ACE_FRAMEWORK_CJ_COMPONENT_ID_FFI_H
 #define OHOS_ACE_FRAMEWORK_CJ_COMPONENT_ID_FFI_H
 
-#include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
+#include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 
 extern "C" {
-CJ_EXPORT ExternalString FfiOHOSAceFrameworkComponentIdGetInspectorByKey(const char* id);
+CJ_EXPORT ExternalString
+FfiOHOSAceFrameworkComponentIdGetInspectorByKey(const char *id);
 CJ_EXPORT ExternalString FfiOHOSAceFrameworkComponentIdGetInspectorTree();
-CJ_EXPORT bool FfiOHOSAceFrameworkComponentIdSendEventByKey(char* id, int action, char* params);
-CJ_EXPORT bool FfiOHOSAceFrameworkComponentIdSendTouchEvent(CJTouchInfo cJTouchInfo);
-CJ_EXPORT bool FfiOHOSAceFrameworkComponentIdSendKeyEvent(CJKeyEvent cJKeyEvent);
-CJ_EXPORT bool FfiOHOSAceFrameworkComponentIdSendMouseEvent(CJMouseEvent mouseEvent);
+CJ_EXPORT bool FfiOHOSAceFrameworkComponentIdSendEventByKey(char *id,
+                                                            int action,
+                                                            char *params);
+CJ_EXPORT bool
+FfiOHOSAceFrameworkComponentIdSendTouchEvent(CJTouchInfo cJTouchInfo);
+CJ_EXPORT bool
+FfiOHOSAceFrameworkComponentIdSendKeyEvent(CJKeyEvent cJKeyEvent);
+CJ_EXPORT bool
+FfiOHOSAceFrameworkComponentIdSendMouseEvent(CJMouseEvent mouseEvent);
 }
 
 #endif

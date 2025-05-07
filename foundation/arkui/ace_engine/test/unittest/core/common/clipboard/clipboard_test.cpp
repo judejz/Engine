@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "mock_clip_board.h"
+#include "gtest/gtest.h"
 
 #include "base/utils/utils.h"
 #include "core/common/clipboard/clipboard.h"
@@ -32,21 +32,20 @@ class ClipboardTest : public testing::Test {};
  * @tc.desc: Test cast to clipboard
  * @tc.type: FUNC
  */
-HWTEST_F(ClipboardTest, CastToClipboardTestTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. call GetInstance first.
-     * @tc.expected: step1. The return value is not null.
-     */
-    ClipboardProxy* firstTestGetInstance = ClipboardProxy::GetInstance();
-    ASSERT_NE(firstTestGetInstance, nullptr);
+HWTEST_F(ClipboardTest, CastToClipboardTestTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. call GetInstance first.
+   * @tc.expected: step1. The return value is not null.
+   */
+  ClipboardProxy *firstTestGetInstance = ClipboardProxy::GetInstance();
+  ASSERT_NE(firstTestGetInstance, nullptr);
 
-    /**
-     * @tc.steps: step2. call GetInstance second.
-     * @tc.expected: step2. The return value is same with firstTestGetInstance.
-     */
-    ClipboardProxy* secondTestGetInstance = ClipboardProxy::GetInstance();
-    EXPECT_EQ(firstTestGetInstance, secondTestGetInstance);
+  /**
+   * @tc.steps: step2. call GetInstance second.
+   * @tc.expected: step2. The return value is same with firstTestGetInstance.
+   */
+  ClipboardProxy *secondTestGetInstance = ClipboardProxy::GetInstance();
+  EXPECT_EQ(firstTestGetInstance, secondTestGetInstance);
 }
 
 /**
@@ -54,42 +53,41 @@ HWTEST_F(ClipboardTest, CastToClipboardTestTest001, TestSize.Level1)
  * @tc.desc: Test cast to clipboard
  * @tc.type: FUNC
  */
-HWTEST_F(ClipboardTest, CastToClipboardTestTest002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. set delegate to nullptr.
-     * @tc.expected: step1. The return clipboard is null.
-     */
-    ClipboardProxy::GetInstance()->SetDelegate(nullptr);
+HWTEST_F(ClipboardTest, CastToClipboardTestTest002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. set delegate to nullptr.
+   * @tc.expected: step1. The return clipboard is null.
+   */
+  ClipboardProxy::GetInstance()->SetDelegate(nullptr);
 
-    RefPtr<TaskExecutor> taskExecutor;
-    RefPtr<Clipboard> clipboard = ClipboardProxy::GetInstance()->GetClipboard(taskExecutor);
-    EXPECT_NE(clipboard, nullptr);
+  RefPtr<TaskExecutor> taskExecutor;
+  RefPtr<Clipboard> clipboard =
+      ClipboardProxy::GetInstance()->GetClipboard(taskExecutor);
+  EXPECT_NE(clipboard, nullptr);
 }
 
 std::string g_data;
-void ClipboardcallBack(const std::string& data)
-{
-    g_data = data;
-}
+void ClipboardcallBack(const std::string &data) { g_data = data; }
 
 /**
  * @tc.name: CastToClipboardTestTest001
  * @tc.desc: Test cast to clipboard
  * @tc.type: FUNC
  */
-HWTEST_F(ClipboardTest, CastToClipboardTestTest003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. set delegate to mock object.
-     * @tc.expected: step1. The return clipboard is ok and the GetData fuction is ok.
-     */
-    ClipboardProxy::GetInstance()->SetDelegate(std::make_unique<MockClipboardProxyImpl>());
-    RefPtr<TaskExecutor> taskExecutor;
-    RefPtr<Clipboard> clipboard = ClipboardProxy::GetInstance()->GetClipboard(taskExecutor);
-    ASSERT_NE(clipboard, nullptr);
+HWTEST_F(ClipboardTest, CastToClipboardTestTest003, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. set delegate to mock object.
+   * @tc.expected: step1. The return clipboard is ok and the GetData fuction is
+   * ok.
+   */
+  ClipboardProxy::GetInstance()->SetDelegate(
+      std::make_unique<MockClipboardProxyImpl>());
+  RefPtr<TaskExecutor> taskExecutor;
+  RefPtr<Clipboard> clipboard =
+      ClipboardProxy::GetInstance()->GetClipboard(taskExecutor);
+  ASSERT_NE(clipboard, nullptr);
 
-    clipboard->GetData(ClipboardcallBack);
-    EXPECT_EQ(g_data, "");
+  clipboard->GetData(ClipboardcallBack);
+  EXPECT_EQ(g_data, "");
 }
 } // namespace OHOS::Ace

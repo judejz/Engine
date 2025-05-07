@@ -23,21 +23,18 @@
 #define UIEFFECT_NOT_NULL(p) ((p) != nullptr)
 #define UIEFFECT_IS_READY(x, p) (UIEFFECT_IS_OK(x) && UIEFFECT_NOT_NULL(p))
 
-#define UIEFFECT_NAPI_CHECK_RET_D(x, res, msg) \
-do \
-{ \
-    if (!(x)) \
-    { \
-        msg; \
-        return (res); \
-    } \
-} while (0)
+#define UIEFFECT_NAPI_CHECK_RET_D(x, res, msg)                                 \
+  do {                                                                         \
+    if (!(x)) {                                                                \
+      msg;                                                                     \
+      return (res);                                                            \
+    }                                                                          \
+  } while (0)
 
-#define UIEFFECT_JS_ARGS(env, info, status, argc, argv, thisVar) \
-do \
-{ \
-    status = napi_get_cb_info(env, info, &(argc), argv, &(thisVar), nullptr); \
-} while (0)
+#define UIEFFECT_JS_ARGS(env, info, status, argc, argv, thisVar)               \
+  do {                                                                         \
+    status = napi_get_cb_info(env, info, &(argc), argv, &(thisVar), nullptr);  \
+  } while (0)
 
 #define UIEFFECT_ARRAY_SIZE(array) (sizeof(array) / sizeof((array)[0]))
 
@@ -45,8 +42,8 @@ namespace OHOS {
 namespace Rosen {
 class UIEffectNapiUtils {
 public:
-    static napi_valuetype getType(napi_env env, napi_value root);
-    static bool IsSystemApp();
+  static napi_valuetype getType(napi_env env, napi_value root);
+  static bool IsSystemApp();
 };
 } // namespace Rosen
 } // namespace OHOS

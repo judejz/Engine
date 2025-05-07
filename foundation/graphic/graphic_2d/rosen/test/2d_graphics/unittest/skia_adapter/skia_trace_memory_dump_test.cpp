@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
-#include "skia_adapter/skia_trace_memory_dump.h"
 #include "image/trace_memory_dump.h"
+#include "skia_adapter/skia_trace_memory_dump.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -26,10 +26,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaTraceMemoryDumpTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaTraceMemoryDumpTest::SetUpTestCase() {}
@@ -43,10 +43,9 @@ void SkiaTraceMemoryDumpTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTraceMemoryDumpTest, DumpNumericValue001, TestSize.Level1)
-{
-    SkiaTraceMemoryDump skiaTraceMemoryDump{"category", false};
-    skiaTraceMemoryDump.DumpNumericValue("dumpName1", "valueName", "bytes", 1);
+HWTEST_F(SkiaTraceMemoryDumpTest, DumpNumericValue001, TestSize.Level1) {
+  SkiaTraceMemoryDump skiaTraceMemoryDump{"category", false};
+  skiaTraceMemoryDump.DumpNumericValue("dumpName1", "valueName", "bytes", 1);
 }
 
 /**
@@ -55,10 +54,9 @@ HWTEST_F(SkiaTraceMemoryDumpTest, DumpNumericValue001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTraceMemoryDumpTest, DumpNumericValue002, TestSize.Level1)
-{
-    SkiaTraceMemoryDump skiaTraceMemoryDump{nullptr, false};
-    skiaTraceMemoryDump.DumpNumericValue("dumpName1", "valueName", "bytes", 1);
+HWTEST_F(SkiaTraceMemoryDumpTest, DumpNumericValue002, TestSize.Level1) {
+  SkiaTraceMemoryDump skiaTraceMemoryDump{nullptr, false};
+  skiaTraceMemoryDump.DumpNumericValue("dumpName1", "valueName", "bytes", 1);
 }
 
 /**
@@ -67,12 +65,10 @@ HWTEST_F(SkiaTraceMemoryDumpTest, DumpNumericValue002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTraceMemoryDumpTest, DumpStringValue001, TestSize.Level1)
-{
-    SkiaTraceMemoryDump skiaTraceMemoryDump{"category", false};
-    skiaTraceMemoryDump.DumpStringValue("dumpName1", "valueName", "1");
+HWTEST_F(SkiaTraceMemoryDumpTest, DumpStringValue001, TestSize.Level1) {
+  SkiaTraceMemoryDump skiaTraceMemoryDump{"category", false};
+  skiaTraceMemoryDump.DumpStringValue("dumpName1", "valueName", "1");
 }
-
 
 /**
  * @tc.name: DumpStringValue002
@@ -80,10 +76,9 @@ HWTEST_F(SkiaTraceMemoryDumpTest, DumpStringValue001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTraceMemoryDumpTest, DumpStringValue002, TestSize.Level1)
-{
-    SkiaTraceMemoryDump skiaTraceMemoryDump{nullptr, false};
-    skiaTraceMemoryDump.DumpStringValue("dumpName1", "valueName", "1");
+HWTEST_F(SkiaTraceMemoryDumpTest, DumpStringValue002, TestSize.Level1) {
+  SkiaTraceMemoryDump skiaTraceMemoryDump{nullptr, false};
+  skiaTraceMemoryDump.DumpStringValue("dumpName1", "valueName", "1");
 }
 
 /**
@@ -92,13 +87,11 @@ HWTEST_F(SkiaTraceMemoryDumpTest, DumpStringValue002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTraceMemoryDumpTest, LogOutput001, TestSize.Level1)
-{
-    SkiaTraceMemoryDump skiaTraceMemoryDump{"category", false};
-    DfxString log;
-    skiaTraceMemoryDump.LogOutput(log);
+HWTEST_F(SkiaTraceMemoryDumpTest, LogOutput001, TestSize.Level1) {
+  SkiaTraceMemoryDump skiaTraceMemoryDump{"category", false};
+  DfxString log;
+  skiaTraceMemoryDump.LogOutput(log);
 }
-
 
 /**
  * @tc.name: LogOutput002
@@ -106,11 +99,10 @@ HWTEST_F(SkiaTraceMemoryDumpTest, LogOutput001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTraceMemoryDumpTest, LogOutput002, TestSize.Level1)
-{
-    SkiaTraceMemoryDump skiaTraceMemoryDump{nullptr, false};
-    DfxString log;
-    skiaTraceMemoryDump.LogOutput(log);
+HWTEST_F(SkiaTraceMemoryDumpTest, LogOutput002, TestSize.Level1) {
+  SkiaTraceMemoryDump skiaTraceMemoryDump{nullptr, false};
+  DfxString log;
+  skiaTraceMemoryDump.LogOutput(log);
 }
 
 /**
@@ -119,11 +111,10 @@ HWTEST_F(SkiaTraceMemoryDumpTest, LogOutput002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTraceMemoryDumpTest, LogTotals001, TestSize.Level1)
-{
-    SkiaTraceMemoryDump skiaTraceMemoryDump{"category", false};
-    DfxString log;
-    skiaTraceMemoryDump.LogTotals(log);
+HWTEST_F(SkiaTraceMemoryDumpTest, LogTotals001, TestSize.Level1) {
+  SkiaTraceMemoryDump skiaTraceMemoryDump{"category", false};
+  DfxString log;
+  skiaTraceMemoryDump.LogTotals(log);
 }
 
 /**
@@ -132,11 +123,10 @@ HWTEST_F(SkiaTraceMemoryDumpTest, LogTotals001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTraceMemoryDumpTest, LogTotals002, TestSize.Level1)
-{
-    SkiaTraceMemoryDump skiaTraceMemoryDump{nullptr, false};
-    DfxString log;
-    skiaTraceMemoryDump.LogTotals(log);
+HWTEST_F(SkiaTraceMemoryDumpTest, LogTotals002, TestSize.Level1) {
+  SkiaTraceMemoryDump skiaTraceMemoryDump{nullptr, false};
+  DfxString log;
+  skiaTraceMemoryDump.LogTotals(log);
 }
 
 /**
@@ -145,12 +135,10 @@ HWTEST_F(SkiaTraceMemoryDumpTest, LogTotals002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTraceMemoryDumpTest, GetGpuMemorySizeInMB001, TestSize.Level1)
-{
-    SkiaTraceMemoryDump skiaTraceMemoryDump{"category", false};
-    ASSERT_TRUE(skiaTraceMemoryDump.GetGpuMemorySizeInMB() >= 0);
+HWTEST_F(SkiaTraceMemoryDumpTest, GetGpuMemorySizeInMB001, TestSize.Level1) {
+  SkiaTraceMemoryDump skiaTraceMemoryDump{"category", false};
+  ASSERT_TRUE(skiaTraceMemoryDump.GetGpuMemorySizeInMB() >= 0);
 }
-
 
 /**
  * @tc.name: GetGpuMemorySizeInMB002
@@ -158,12 +146,10 @@ HWTEST_F(SkiaTraceMemoryDumpTest, GetGpuMemorySizeInMB001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTraceMemoryDumpTest, GetGpuMemorySizeInMB002, TestSize.Level1)
-{
-    SkiaTraceMemoryDump skiaTraceMemoryDump{nullptr, false};
-    ASSERT_TRUE(skiaTraceMemoryDump.GetGpuMemorySizeInMB() >= 0);
+HWTEST_F(SkiaTraceMemoryDumpTest, GetGpuMemorySizeInMB002, TestSize.Level1) {
+  SkiaTraceMemoryDump skiaTraceMemoryDump{nullptr, false};
+  ASSERT_TRUE(skiaTraceMemoryDump.GetGpuMemorySizeInMB() >= 0);
 }
-
 
 /**
  * @tc.name: GetGLMemorySize001
@@ -171,10 +157,9 @@ HWTEST_F(SkiaTraceMemoryDumpTest, GetGpuMemorySizeInMB002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTraceMemoryDumpTest, GetGLMemorySize001, TestSize.Level1)
-{
-    SkiaTraceMemoryDump skiaTraceMemoryDump{"category", false};
-    ASSERT_TRUE(skiaTraceMemoryDump.GetGLMemorySize() >= 0);
+HWTEST_F(SkiaTraceMemoryDumpTest, GetGLMemorySize001, TestSize.Level1) {
+  SkiaTraceMemoryDump skiaTraceMemoryDump{"category", false};
+  ASSERT_TRUE(skiaTraceMemoryDump.GetGLMemorySize() >= 0);
 }
 
 /**
@@ -183,10 +168,9 @@ HWTEST_F(SkiaTraceMemoryDumpTest, GetGLMemorySize001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTraceMemoryDumpTest, GetGLMemorySize002, TestSize.Level1)
-{
-    SkiaTraceMemoryDump skiaTraceMemoryDump{nullptr, false};
-    ASSERT_TRUE(skiaTraceMemoryDump.GetGLMemorySize() >= 0);
+HWTEST_F(SkiaTraceMemoryDumpTest, GetGLMemorySize002, TestSize.Level1) {
+  SkiaTraceMemoryDump skiaTraceMemoryDump{nullptr, false};
+  ASSERT_TRUE(skiaTraceMemoryDump.GetGLMemorySize() >= 0);
 }
 
 /**
@@ -195,10 +179,9 @@ HWTEST_F(SkiaTraceMemoryDumpTest, GetGLMemorySize002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTraceMemoryDumpTest, GetTraceMemoryDump001, TestSize.Level1)
-{
-    SkiaTraceMemoryDump skiaTraceMemoryDump{"category", false};
-    ASSERT_TRUE(skiaTraceMemoryDump.GetTraceMemoryDump() != nullptr);
+HWTEST_F(SkiaTraceMemoryDumpTest, GetTraceMemoryDump001, TestSize.Level1) {
+  SkiaTraceMemoryDump skiaTraceMemoryDump{"category", false};
+  ASSERT_TRUE(skiaTraceMemoryDump.GetTraceMemoryDump() != nullptr);
 }
 
 } // namespace Drawing

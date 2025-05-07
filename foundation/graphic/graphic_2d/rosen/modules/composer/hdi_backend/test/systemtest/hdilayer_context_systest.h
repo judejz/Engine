@@ -23,19 +23,20 @@ namespace Rosen {
 namespace MockSys {
 class HdiLayerContext {
 public:
-    HdiLayerContext(GraphicIRect dstRect, GraphicIRect srcRect, uint32_t zOrder);
-    virtual ~HdiLayerContext();
-    std::shared_ptr<HdiLayerInfo> GetHdiLayer();
-    GSError DrawBufferColor();
-    GSError FillHdiLayer();
+  HdiLayerContext(GraphicIRect dstRect, GraphicIRect srcRect, uint32_t zOrder);
+  virtual ~HdiLayerContext();
+  std::shared_ptr<HdiLayerInfo> GetHdiLayer();
+  GSError DrawBufferColor();
+  GSError FillHdiLayer();
+
 private:
-    std::shared_ptr<HdiLayerInfo> hdiLayer_;
-    sptr<Surface> pSurface_;
-    sptr<IConsumerSurface> cSurface_;
-    GraphicIRect srcRect_;
-    GraphicIRect dstRect_;
-    uint32_t zOrder_ = 0;
-    static void DrawColor(void *image, uint32_t width, uint32_t height);
+  std::shared_ptr<HdiLayerInfo> hdiLayer_;
+  sptr<Surface> pSurface_;
+  sptr<IConsumerSurface> cSurface_;
+  GraphicIRect srcRect_;
+  GraphicIRect dstRect_;
+  uint32_t zOrder_ = 0;
+  static void DrawColor(void *image, uint32_t width, uint32_t height);
 };
 } // namespace MockSys
 } // namespace Rosen

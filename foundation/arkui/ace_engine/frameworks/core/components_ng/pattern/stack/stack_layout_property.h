@@ -21,47 +21,44 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT StackLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(StackLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(StackLayoutProperty, LayoutProperty);
 
 public:
-    StackLayoutProperty() = default;
+  StackLayoutProperty() = default;
 
-    ~StackLayoutProperty() override = default;
+  ~StackLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto layoutProperty = MakeRefPtr<StackLayoutProperty>();
-        layoutProperty->UpdateLayoutProperty(this);
-        return layoutProperty;
+  RefPtr<LayoutProperty> Clone() const override {
+    auto layoutProperty = MakeRefPtr<StackLayoutProperty>();
+    layoutProperty->UpdateLayoutProperty(this);
+    return layoutProperty;
+  }
+
+  void Reset() override { LayoutProperty::Reset(); }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    LayoutProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
-
-    void Reset() override
-    {
-        LayoutProperty::Reset();
+    auto align = Alignment::CENTER;
+    if (GetPositionProperty()) {
+      align = GetPositionProperty()->GetAlignment().value_or(Alignment::CENTER);
     }
+    json->PutExtAttr("alignContent",
+                     align.GetAlignmentStr(TextDirection::LTR).c_str(), filter);
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        LayoutProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        auto align = Alignment::CENTER;
-        if (GetPositionProperty()) {
-            align = GetPositionProperty()->GetAlignment().value_or(Alignment::CENTER);
-        }
-        json->PutExtAttr("alignContent", align.GetAlignmentStr(TextDirection::LTR).c_str(), filter);
-    }
-
-    void FromJson(const std::unique_ptr<JsonValue>& json) override
-    {
-        UpdateAlignment(Alignment::GetAlignment(TextDirection::LTR, json->GetString("alignContent")));
-        LayoutProperty::FromJson(json);
-    }
+  void FromJson(const std::unique_ptr<JsonValue> &json) override {
+    UpdateAlignment(Alignment::GetAlignment(TextDirection::LTR,
+                                            json->GetString("alignContent")));
+    LayoutProperty::FromJson(json);
+  }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(StackLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(StackLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_STACK_STACK_LAYOUT_PROPERTY_H

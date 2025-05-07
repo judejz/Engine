@@ -27,57 +27,63 @@ namespace OHOS::Ace::Framework {
 
 // used for deprecated ets interface onMeasure and onLayout
 class JSMeasureLayoutParam : public NG::MeasureLayoutParam {
-    DECLARE_ACE_TYPE(JSMeasureLayoutParam, NG::MeasureLayoutParam);
+  DECLARE_ACE_TYPE(JSMeasureLayoutParam, NG::MeasureLayoutParam);
+
 public:
-    JSMeasureLayoutParam(NG::LayoutWrapper* layoutWrapper);
-    JSRef<JSObject> GetConstraint();
-    JSRef<JSArray> GetChildArray()
-    {
-        return childArray_;
-    }
-    void Init() override;
-    void Update(NG::LayoutWrapper* layoutWrapper) override;
-    static RefPtr<JSMeasureLayoutParam> GetInstance(NG::LayoutWrapper* layoutWrapper);
+  JSMeasureLayoutParam(NG::LayoutWrapper *layoutWrapper);
+  JSRef<JSObject> GetConstraint();
+  JSRef<JSArray> GetChildArray() { return childArray_; }
+  void Init() override;
+  void Update(NG::LayoutWrapper *layoutWrapper) override;
+  static RefPtr<JSMeasureLayoutParam>
+  GetInstance(NG::LayoutWrapper *layoutWrapper);
+
 private:
-    void GenChildArray(int32_t start, int32_t end);
-    JSRef<JSArray> childArray_;
+  void GenChildArray(int32_t start, int32_t end);
+  JSRef<JSArray> childArray_;
 };
 
 // used for ets interface onMeasureSize and onPlaceChildren
 class JSMeasureLayoutParamNG : public NG::MeasureLayoutParam {
-    DECLARE_ACE_TYPE(JSMeasureLayoutParamNG, NG::MeasureLayoutParam);
+  DECLARE_ACE_TYPE(JSMeasureLayoutParamNG, NG::MeasureLayoutParam);
+
 public:
-    JSMeasureLayoutParamNG(NG::LayoutWrapper* layoutWrapper);
-    JSRef<JSObject> GetConstraint();
-    JSRef<JSObject> GetPlaceChildrenConstraint();
-    JSRef<JSArray> GetChildArray()
-    {
-        return childArray_;
-    }
-    void Init() override;
-    JSRef<JSObject> GetSelfLayoutInfo();
-    void UpdateSize(int32_t index, const NG::SizeF& size) override;
-    void Update(NG::LayoutWrapper* layoutWrapper) override;
-    static RefPtr<JSMeasureLayoutParamNG> GetInstance(NG::LayoutWrapper* layoutWrapper);
+  JSMeasureLayoutParamNG(NG::LayoutWrapper *layoutWrapper);
+  JSRef<JSObject> GetConstraint();
+  JSRef<JSObject> GetPlaceChildrenConstraint();
+  JSRef<JSArray> GetChildArray() { return childArray_; }
+  void Init() override;
+  JSRef<JSObject> GetSelfLayoutInfo();
+  void UpdateSize(int32_t index, const NG::SizeF &size) override;
+  void Update(NG::LayoutWrapper *layoutWrapper) override;
+  static RefPtr<JSMeasureLayoutParamNG>
+  GetInstance(NG::LayoutWrapper *layoutWrapper);
+
 private:
-    void GenChildArray(int32_t start, int32_t end);
-    JSRef<JSArray> childArray_;
+  void GenChildArray(int32_t start, int32_t end);
+  JSRef<JSArray> childArray_;
 };
 
 class ACE_EXPORT ViewMeasureLayout : AceType {
-    DECLARE_ACE_TYPE(ViewMeasureLayout, AceType);
+  DECLARE_ACE_TYPE(ViewMeasureLayout, AceType);
 
 public:
-    ViewMeasureLayout() = default;
-    ~ViewMeasureLayout() override {}
+  ViewMeasureLayout() = default;
+  ~ViewMeasureLayout() override {}
 
 #ifdef USE_ARK_ENGINE
-    static panda::Local<panda::JSValueRef> JSMeasure(panda::JsiRuntimeCallInfo* info);
-    static panda::Local<panda::JSValueRef> JSLayout(panda::JsiRuntimeCallInfo* info);
-    static panda::Local<panda::JSValueRef> JSPlaceChildren(panda::JsiRuntimeCallInfo* info);
-    static panda::Local<panda::JSValueRef> JSGetMargin(panda::JsiRuntimeCallInfo* info);
-    static panda::Local<panda::JSValueRef> JSGetPadding(panda::JsiRuntimeCallInfo* info);
-    static panda::Local<panda::JSValueRef> JSGetBorderWidth(panda::JsiRuntimeCallInfo* info);
+  static panda::Local<panda::JSValueRef>
+  JSMeasure(panda::JsiRuntimeCallInfo *info);
+  static panda::Local<panda::JSValueRef>
+  JSLayout(panda::JsiRuntimeCallInfo *info);
+  static panda::Local<panda::JSValueRef>
+  JSPlaceChildren(panda::JsiRuntimeCallInfo *info);
+  static panda::Local<panda::JSValueRef>
+  JSGetMargin(panda::JsiRuntimeCallInfo *info);
+  static panda::Local<panda::JSValueRef>
+  JSGetPadding(panda::JsiRuntimeCallInfo *info);
+  static panda::Local<panda::JSValueRef>
+  JSGetBorderWidth(panda::JsiRuntimeCallInfo *info);
 #endif
 };
 

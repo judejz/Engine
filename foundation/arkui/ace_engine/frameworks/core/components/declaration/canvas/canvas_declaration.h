@@ -22,17 +22,20 @@
 namespace OHOS::Ace {
 
 class CanvasDeclaration : public Declaration {
-    DECLARE_ACE_TYPE(CanvasDeclaration, Declaration);
+  DECLARE_ACE_TYPE(CanvasDeclaration, Declaration);
 
 public:
-    CanvasDeclaration() = default;
-    ~CanvasDeclaration() override = default;
+  CanvasDeclaration() = default;
+  ~CanvasDeclaration() override = default;
 
 protected:
-    void InitSpecialized() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool SetSpecializedEvent(int32_t pageId, const std::string& eventId, const std::string& event) override;
+  void InitSpecialized() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool SetSpecializedEvent(int32_t pageId, const std::string &eventId,
+                           const std::string &event) override;
 };
 
 } // namespace OHOS::Ace

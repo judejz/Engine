@@ -14,9 +14,9 @@
 #import <netinet/in.h>
 
 typedef enum : NSInteger {
-    NotReachable = 0, // The target host is not reachable.
-    ReachableViaWiFi, // The target host is reachable via wifi.
-    ReachableViaWWAN  // The target host is reachable via wwan.
+  NotReachable = 0, // The target host is not reachable.
+  ReachableViaWiFi, // The target host is reachable via wifi.
+  ReachableViaWWAN  // The target host is reachable via wwan.
 } NetworkStatus;
 
 @interface NetStatusListen : NSObject

@@ -16,8 +16,7 @@
 #include "test/mock/core/render/mock_render_context.h"
 
 namespace OHOS::Ace::NG {
-RefPtr<RenderContext> RenderContext::Create()
-{
-    return MakeRefPtr<MockRenderContext>();
+RefPtr<RenderContext> RenderContext::Create() {
+  return MakeRefPtr<MockRenderContext>();
 }
 } // namespace OHOS::Ace::NG

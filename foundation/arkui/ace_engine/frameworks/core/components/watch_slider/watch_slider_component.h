@@ -27,155 +27,87 @@
 namespace OHOS::Ace {
 
 class WatchSliderComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(WatchSliderComponent, RenderComponent);
+  DECLARE_ACE_TYPE(WatchSliderComponent, RenderComponent);
 
 public:
-    WatchSliderComponent() : rotationController_(AceType::MakeRefPtr<RotationController>()) {}
-    ~WatchSliderComponent() override = default;
+  WatchSliderComponent()
+      : rotationController_(AceType::MakeRefPtr<RotationController>()) {}
+  ~WatchSliderComponent() override = default;
 
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    double GetMinValue() const
-    {
-        return min_;
-    }
+  double GetMinValue() const { return min_; }
 
-    void SetMinValue(double min)
-    {
-        min_ = min;
-    }
+  void SetMinValue(double min) { min_ = min; }
 
-    double GetMaxValue() const
-    {
-        return max_;
-    }
+  double GetMaxValue() const { return max_; }
 
-    void SetMaxValue(double min)
-    {
-        max_ = min;
-    }
+  void SetMaxValue(double min) { max_ = min; }
 
-    double GetStep() const
-    {
-        return step_;
-    }
+  double GetStep() const { return step_; }
 
-    void SetStep(double step)
-    {
-        step_ = step;
-    }
+  void SetStep(double step) { step_ = step; }
 
-    double GetValue() const
-    {
-        return value_;
-    }
+  double GetValue() const { return value_; }
 
-    void SetValue(double value)
-    {
-        value_ = value;
-    }
+  void SetValue(double value) { value_ = value; }
 
-    const EventMarker& GetOnMoveEndEventId() const
-    {
-        return onMoveEndEventId_;
-    }
+  const EventMarker &GetOnMoveEndEventId() const { return onMoveEndEventId_; }
 
-    void SetOnMoveEndEventId(const EventMarker& methodId)
-    {
-        onMoveEndEventId_ = methodId;
-    }
+  void SetOnMoveEndEventId(const EventMarker &methodId) {
+    onMoveEndEventId_ = methodId;
+  }
 
-    const EventMarker& GetOnMovingEventId() const
-    {
-        return onMovingEventId_;
-    }
+  const EventMarker &GetOnMovingEventId() const { return onMovingEventId_; }
 
-    void SetOnMovingEventId(const EventMarker& methodId)
-    {
-        onMovingEventId_ = methodId;
-    }
+  void SetOnMovingEventId(const EventMarker &methodId) {
+    onMovingEventId_ = methodId;
+  }
 
-    const std::string& GetMinIconUrl() const
-    {
-        return minIconUrl_;
-    }
+  const std::string &GetMinIconUrl() const { return minIconUrl_; }
 
-    void SetMinIconUrl(const std::string& url)
-    {
-        minIconUrl_ = url;
-    }
+  void SetMinIconUrl(const std::string &url) { minIconUrl_ = url; }
 
-    const std::string& GetMaxIconUrl() const
-    {
-        return maxIconUrl_;
-    }
+  const std::string &GetMaxIconUrl() const { return maxIconUrl_; }
 
-    void SetMaxIconUrl(const std::string& url)
-    {
-        maxIconUrl_ = url;
-    }
+  void SetMaxIconUrl(const std::string &url) { maxIconUrl_ = url; }
 
-    const Color& GetBackgroundColor() const
-    {
-        return color_;
-    }
+  const Color &GetBackgroundColor() const { return color_; }
 
-    void SetBackgroundColor(const Color& color)
-    {
-        color_ = color;
-    }
+  void SetBackgroundColor(const Color &color) { color_ = color; }
 
-    const Color& GetSelectColor() const
-    {
-        return selectColor_;
-    }
+  const Color &GetSelectColor() const { return selectColor_; }
 
-    void SetSelectColor(const Color& color)
-    {
-        selectColor_ = color;
-    }
+  void SetSelectColor(const Color &color) { selectColor_ = color; }
 
-    bool GetContinuous() const
-    {
-        return isContinuous_;
-    }
+  bool GetContinuous() const { return isContinuous_; }
 
-    void SetContinuous(bool flag)
-    {
-        isContinuous_ = flag;
-    }
+  void SetContinuous(bool flag) { isContinuous_ = flag; }
 
-    const RefPtr<RotationController>& GetRotationController() const
-    {
-        return rotationController_;
-    }
+  const RefPtr<RotationController> &GetRotationController() const {
+    return rotationController_;
+  }
 
-    void SetDisable(bool disable)
-    {
-        isDisable_ = disable;
-    }
+  void SetDisable(bool disable) { isDisable_ = disable; }
 
-    bool GetDisable() const
-    {
-        return isDisable_;
-    }
+  bool GetDisable() const { return isDisable_; }
 
 private:
-    double max_ = 100.0;
-    double min_ = 0.0;
-    double step_ = 1.0;
-    double value_ = 100.0;
-    bool isDisable_ = false;
-    std::string minIconUrl_;
-    std::string maxIconUrl_;
-    Color color_;
-    Color selectColor_;
-    EventMarker onMoveEndEventId_;
-    EventMarker onMovingEventId_;
-    bool isContinuous_ = true;
+  double max_ = 100.0;
+  double min_ = 0.0;
+  double step_ = 1.0;
+  double value_ = 100.0;
+  bool isDisable_ = false;
+  std::string minIconUrl_;
+  std::string maxIconUrl_;
+  Color color_;
+  Color selectColor_;
+  EventMarker onMoveEndEventId_;
+  EventMarker onMovingEventId_;
+  bool isContinuous_ = true;
 
-    RefPtr<RotationController> rotationController_;
+  RefPtr<RotationController> rotationController_;
 };
 
 } // namespace OHOS::Ace

@@ -16,27 +16,25 @@
 #include "core/components_ng/pattern/xcomponent/xcomponent_ext_surface_callback_client.h"
 
 namespace OHOS::Ace::NG {
-void XComponentExtSurfaceCallbackClient::ProcessSurfaceCreate()
-{
-    auto xcPattern = weakXComponentPattern_.Upgrade();
-    if (xcPattern) {
-        xcPattern->XComponentSizeInit();
-    }
+void XComponentExtSurfaceCallbackClient::ProcessSurfaceCreate() {
+  auto xcPattern = weakXComponentPattern_.Upgrade();
+  if (xcPattern) {
+    xcPattern->XComponentSizeInit();
+  }
 }
 
-void XComponentExtSurfaceCallbackClient::ProcessSurfaceChange(int32_t width, int32_t height)
-{
-    auto xcPattern = weakXComponentPattern_.Upgrade();
-    if (xcPattern) {
-        xcPattern->XComponentSizeChange({ 0, 0, width, height }, true);
-    }
+void XComponentExtSurfaceCallbackClient::ProcessSurfaceChange(int32_t width,
+                                                              int32_t height) {
+  auto xcPattern = weakXComponentPattern_.Upgrade();
+  if (xcPattern) {
+    xcPattern->XComponentSizeChange({0, 0, width, height}, true);
+  }
 }
 
-void XComponentExtSurfaceCallbackClient::ProcessSurfaceDestroy()
-{
-    auto xcPattern = weakXComponentPattern_.Upgrade();
-    if (xcPattern) {
-        xcPattern->OnSurfaceDestroyed();
-    }
+void XComponentExtSurfaceCallbackClient::ProcessSurfaceDestroy() {
+  auto xcPattern = weakXComponentPattern_.Upgrade();
+  if (xcPattern) {
+    xcPattern->OnSurfaceDestroyed();
+  }
 }
 } // namespace OHOS::Ace::NG

@@ -27,56 +27,49 @@ namespace OHOS::Ace {
 using PickerValueCallback = std::function<void()>;
 
 class RenderPickerValue : public RenderNode {
-    DECLARE_ACE_TYPE(RenderPickerValue, RenderNode);
+  DECLARE_ACE_TYPE(RenderPickerValue, RenderNode);
 
 public:
-    explicit RenderPickerValue(const PickerValueCallback& clickCallback);
-    ~RenderPickerValue() override = default;
+  explicit RenderPickerValue(const PickerValueCallback &clickCallback);
+  ~RenderPickerValue() override = default;
 
-    void Update(const RefPtr<Component>& component) override {}
+  void Update(const RefPtr<Component> &component) override {}
 
-    void PerformLayout() override;
+  void PerformLayout() override;
 
-    void OnPaintFinish() override
-    {
-        if (focus_) {
-            HandleAnimation();
-        }
+  void OnPaintFinish() override {
+    if (focus_) {
+      HandleAnimation();
     }
+  }
 
-    void HandleClickCallback() const;
+  void HandleClickCallback() const;
 
-    void HandleFocus(const RefPtr<RenderBox>& box)
-    {
-        HandleFocus(box, focus_);
-    }
+  void HandleFocus(const RefPtr<RenderBox> &box) { HandleFocus(box, focus_); }
 
-    void HandleFocus(const RefPtr<RenderBox>& box, bool focus);
+  void HandleFocus(const RefPtr<RenderBox> &box, bool focus);
 
-    void HandleTextFocus(bool focus);
+  void HandleTextFocus(bool focus);
 
-    void HandleAnimation()
-    {
-        HandleAnimation(box_);
-    }
+  void HandleAnimation() { HandleAnimation(box_); }
 
-    void HandleAnimation(const RefPtr<RenderBox>& box);
+  void HandleAnimation(const RefPtr<RenderBox> &box);
 
 protected:
-    void OnTouchTestHit(
-        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override
-    {
-        result.emplace_back(clickRecognizer_);
-    }
+  void OnTouchTestHit(const Offset &coordinateOffset,
+                      const TouchRestrict &touchRestrict,
+                      TouchTestResult &result) override {
+    result.emplace_back(clickRecognizer_);
+  }
 
 private:
-    PickerValueCallback clickCallback_;
-    RefPtr<ClickRecognizer> clickRecognizer_;
-    RefPtr<RenderBox> box_;
-    bool focus_ = false;
-    Color normalBackColor_;
-    Color focusBackColor_;
-    Color focusAnimationColor_;
+  PickerValueCallback clickCallback_;
+  RefPtr<ClickRecognizer> clickRecognizer_;
+  RefPtr<RenderBox> box_;
+  bool focus_ = false;
+  Color normalBackColor_;
+  Color focusBackColor_;
+  Color focusAnimationColor_;
 };
 
 } // namespace OHOS::Ace

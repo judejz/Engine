@@ -22,17 +22,16 @@
 
 namespace OHOS::Ace {
 class ACE_EXPORT MarqueeElement : public SoleChildElement {
-    DECLARE_ACE_TYPE(MarqueeElement, SoleChildElement);
+  DECLARE_ACE_TYPE(MarqueeElement, SoleChildElement);
 
 public:
-    MarqueeElement() = default;
-    ~MarqueeElement() override = default;
+  MarqueeElement() = default;
+  ~MarqueeElement() override = default;
 
-    void LocalizedUpdate() override
-    {
-        Update();
-        PerformBuild();
-    }
+  void LocalizedUpdate() override {
+    Update();
+    PerformBuild();
+  }
 };
 } // namespace OHOS::Ace
 

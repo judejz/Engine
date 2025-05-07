@@ -20,34 +20,31 @@
 
 namespace OHOS::Ace {
 class AutoFillTriggerStateHolder : public virtual AceType {
-    DECLARE_ACE_TYPE(AutoFillTriggerStateHolder, AceType);
+  DECLARE_ACE_TYPE(AutoFillTriggerStateHolder, AceType);
 
 public:
-    AutoFillTriggerStateHolder() = default;
-    ~AutoFillTriggerStateHolder() override = default;
+  AutoFillTriggerStateHolder() = default;
+  ~AutoFillTriggerStateHolder() override = default;
 
-    void SetAutoFillPasswordTriggered(bool value)
-    {
-        autoFillPasswordTriggered_ = value;
-    }
+  void SetAutoFillPasswordTriggered(bool value) {
+    autoFillPasswordTriggered_ = value;
+  }
 
-    bool IsAutoFillPasswordTriggered() const
-    {
-        return autoFillPasswordTriggered_;
-    }
+  bool IsAutoFillPasswordTriggered() const {
+    return autoFillPasswordTriggered_;
+  }
 
-    void SetAutoFillNewPasswordTriggered(bool value)
-    {
-        autoFillNewPasswordTriggered_ = value;
-    }
+  void SetAutoFillNewPasswordTriggered(bool value) {
+    autoFillNewPasswordTriggered_ = value;
+  }
 
-    bool IsAutoFillNewPasswordTriggered() const
-    {
-        return autoFillNewPasswordTriggered_;
-    }
+  bool IsAutoFillNewPasswordTriggered() const {
+    return autoFillNewPasswordTriggered_;
+  }
+
 private:
-    bool autoFillPasswordTriggered_ = false;
-    bool autoFillNewPasswordTriggered_ = false;
+  bool autoFillPasswordTriggered_ = false;
+  bool autoFillNewPasswordTriggered_ = false;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_AUTO_FILL_TRIGGER_STATE_HOLDER_H

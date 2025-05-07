@@ -21,7 +21,7 @@
 namespace OHOS::Plugin {
 class WifiReceiveCallback {
 public:
-    static void ReceiveCallback(const std::string& key, int code);
+  static void ReceiveCallback(const std::string &key, int code);
 };
 } // namespace OHOS::Plugin
 

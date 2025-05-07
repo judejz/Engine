@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
 #include "skia_adapter/skia_data.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -25,10 +25,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaDataTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaDataTest::SetUpTestCase() {}
@@ -42,13 +42,12 @@ void SkiaDataTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaDataTest, SkiaData001, TestSize.Level1)
-{
-    SkiaData skiaData;
-    ASSERT_TRUE(skiaData.WritableData() == nullptr);
-    ASSERT_TRUE(skiaData.GetSize() >= 0);
-    ASSERT_TRUE(skiaData.GetData() == nullptr);
-    ASSERT_TRUE(skiaData.GetSkData() == nullptr);
+HWTEST_F(SkiaDataTest, SkiaData001, TestSize.Level1) {
+  SkiaData skiaData;
+  ASSERT_TRUE(skiaData.WritableData() == nullptr);
+  ASSERT_TRUE(skiaData.GetSize() >= 0);
+  ASSERT_TRUE(skiaData.GetData() == nullptr);
+  ASSERT_TRUE(skiaData.GetSkData() == nullptr);
 }
 
 /**
@@ -57,11 +56,10 @@ HWTEST_F(SkiaDataTest, SkiaData001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaDataTest, BuildFromMalloc001, TestSize.Level1)
-{
-    SkiaData skiaData;
-    auto intData = new int();
-    EXPECT_TRUE(skiaData.BuildFromMalloc(intData, sizeof(intData)));
+HWTEST_F(SkiaDataTest, BuildFromMalloc001, TestSize.Level1) {
+  SkiaData skiaData;
+  auto intData = new int();
+  EXPECT_TRUE(skiaData.BuildFromMalloc(intData, sizeof(intData)));
 }
 
 /**
@@ -70,11 +68,10 @@ HWTEST_F(SkiaDataTest, BuildFromMalloc001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaDataTest, BuildWithCopy001, TestSize.Level1)
-{
-    SkiaData skiaData;
-    auto intData = std::make_unique<int>();
-    skiaData.BuildWithCopy(intData.get(), sizeof(*intData.get()));
+HWTEST_F(SkiaDataTest, BuildWithCopy001, TestSize.Level1) {
+  SkiaData skiaData;
+  auto intData = std::make_unique<int>();
+  skiaData.BuildWithCopy(intData.get(), sizeof(*intData.get()));
 }
 
 /**
@@ -83,11 +80,10 @@ HWTEST_F(SkiaDataTest, BuildWithCopy001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaDataTest, BuildWithoutCopy001, TestSize.Level1)
-{
-    SkiaData skiaData;
-    auto intData = std::make_unique<int>();
-    skiaData.BuildWithoutCopy(intData.get(), sizeof(*intData.get()));
+HWTEST_F(SkiaDataTest, BuildWithoutCopy001, TestSize.Level1) {
+  SkiaData skiaData;
+  auto intData = std::make_unique<int>();
+  skiaData.BuildWithoutCopy(intData.get(), sizeof(*intData.get()));
 }
 
 /**
@@ -96,11 +92,10 @@ HWTEST_F(SkiaDataTest, BuildWithoutCopy001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaDataTest, BuildUninitialized001, TestSize.Level1)
-{
-    SkiaData skiaData;
-    auto intData = std::make_unique<int>();
-    skiaData.BuildUninitialized(sizeof(*intData.get()));
+HWTEST_F(SkiaDataTest, BuildUninitialized001, TestSize.Level1) {
+  SkiaData skiaData;
+  auto intData = std::make_unique<int>();
+  skiaData.BuildUninitialized(sizeof(*intData.get()));
 }
 
 /**
@@ -109,10 +104,9 @@ HWTEST_F(SkiaDataTest, BuildUninitialized001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(SkiaDataTest, BuildEmpty001, TestSize.Level1)
-{
-    SkiaData skiaData;
-    skiaData.BuildEmpty();
+HWTEST_F(SkiaDataTest, BuildEmpty001, TestSize.Level1) {
+  SkiaData skiaData;
+  skiaData.BuildEmpty();
 }
 } // namespace Drawing
 } // namespace Rosen

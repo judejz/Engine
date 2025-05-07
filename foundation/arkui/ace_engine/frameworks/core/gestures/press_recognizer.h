@@ -23,48 +23,46 @@
 namespace OHOS::Ace {
 
 class PressInfo : public TouchLocationInfo {
-    DECLARE_RELATIONSHIP_OF_CLASSES(PressInfo, TouchLocationInfo);
+  DECLARE_RELATIONSHIP_OF_CLASSES(PressInfo, TouchLocationInfo);
 
 public:
-    explicit PressInfo(int32_t fingerId) : TouchLocationInfo("onPress", fingerId) {}
-    ~PressInfo() override = default;
+  explicit PressInfo(int32_t fingerId)
+      : TouchLocationInfo("onPress", fingerId) {}
+  ~PressInfo() override = default;
 };
 
-using OnPress = std::function<void(const PressInfo&)>;
+using OnPress = std::function<void(const PressInfo &)>;
 using OnPressCancel = std::function<void()>;
 
 class PressRecognizer : public GestureRecognizer {
-    DECLARE_ACE_TYPE(PressRecognizer, GestureRecognizer);
+  DECLARE_ACE_TYPE(PressRecognizer, GestureRecognizer);
 
 public:
-    explicit PressRecognizer(const WeakPtr<PipelineContext>& context) : context_(context) {}
-    ~PressRecognizer() override = default;
+  explicit PressRecognizer(const WeakPtr<PipelineContext> &context)
+      : context_(context) {}
+  ~PressRecognizer() override = default;
 
-    void OnAccepted(size_t touchId) override;
-    void OnRejected(size_t touchId) override;
+  void OnAccepted(size_t touchId) override;
+  void OnRejected(size_t touchId) override;
 
-    void SetOnPress(const OnPress& onPress)
-    {
-        onPress_ = onPress;
-    }
+  void SetOnPress(const OnPress &onPress) { onPress_ = onPress; }
 
-    void SetOnPressCancel(const OnPressCancel& onPressCancel)
-    {
-        onPressCancel_ = onPressCancel;
-    }
+  void SetOnPressCancel(const OnPressCancel &onPressCancel) {
+    onPressCancel_ = onPressCancel;
+  }
 
 private:
-    void HandleTouchDownEvent(const TouchEvent& event) override;
-    void HandleTouchUpEvent(const TouchEvent& event) override;
-    void HandleTouchMoveEvent(const TouchEvent& event) override;
-    void HandleTouchCancelEvent(const TouchEvent& event) override;
-    void HandleOverdueDeadline();
+  void HandleTouchDownEvent(const TouchEvent &event) override;
+  void HandleTouchUpEvent(const TouchEvent &event) override;
+  void HandleTouchMoveEvent(const TouchEvent &event) override;
+  void HandleTouchCancelEvent(const TouchEvent &event) override;
+  void HandleOverdueDeadline();
 
-    WeakPtr<PipelineContext> context_;
-    TouchEvent trackPoint_;
-    OnPress onPress_;
-    CancelableCallback<void()> deadlineTimer_;
-    OnPressCancel onPressCancel_;
+  WeakPtr<PipelineContext> context_;
+  TouchEvent trackPoint_;
+  OnPress onPress_;
+  CancelableCallback<void()> deadlineTimer_;
+  OnPressCancel onPressCancel_;
 };
 
 } // namespace OHOS::Ace

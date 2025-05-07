@@ -28,48 +28,30 @@ constexpr int32_t MAX_PARAMETERS_COUNT = UINT8_MAX;
 
 class FunctionCall final {
 public:
-    FunctionCall(const std::string& funcName, const std::vector<CodecData>& args) : funcName_(funcName), args_(args) {}
-    FunctionCall(std::string&& funcName, std::vector<CodecData>&& args)
-        : funcName_(std::move(funcName)), args_(std::move(args))
-    {}
-    FunctionCall() = default;
-    ~FunctionCall() = default;
+  FunctionCall(const std::string &funcName, const std::vector<CodecData> &args)
+      : funcName_(funcName), args_(args) {}
+  FunctionCall(std::string &&funcName, std::vector<CodecData> &&args)
+      : funcName_(std::move(funcName)), args_(std::move(args)) {}
+  FunctionCall() = default;
+  ~FunctionCall() = default;
 
-    const std::string& GetFuncName() const
-    {
-        return funcName_;
-    }
+  const std::string &GetFuncName() const { return funcName_; }
 
-    const std::vector<CodecData>& GetArgs() const
-    {
-        return args_;
-    }
+  const std::vector<CodecData> &GetArgs() const { return args_; }
 
-    void SetFuncName(const std::string& funcName)
-    {
-        funcName_ = funcName;
-    }
+  void SetFuncName(const std::string &funcName) { funcName_ = funcName; }
 
-    void SetArgs(const std::vector<CodecData>& args)
-    {
-        args_ = args;
-    }
+  void SetArgs(const std::vector<CodecData> &args) { args_ = args; }
 
-    void SetFuncName(std::string&& funcName)
-    {
-        funcName_ = std::move(funcName);
-    }
+  void SetFuncName(std::string &&funcName) { funcName_ = std::move(funcName); }
 
-    void SetArgs(std::vector<CodecData>&& args)
-    {
-        args_ = std::move(args);
-    }
+  void SetArgs(std::vector<CodecData> &&args) { args_ = std::move(args); }
 
 private:
-    std::string funcName_;
-    std::vector<CodecData> args_;
+  std::string funcName_;
+  std::vector<CodecData> args_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(FunctionCall);
+  ACE_DISALLOW_COPY_AND_MOVE(FunctionCall);
 };
 
 } // namespace OHOS::Ace::Framework

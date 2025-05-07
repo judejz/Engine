@@ -20,34 +20,27 @@
 
 namespace rosen {
 enum class AdapterType {
-    NONE,
-    BASE_INTERFACE,
-    SKIA_ADAPTER,
-    OTHER_ADAPTER,
+  NONE,
+  BASE_INTERFACE,
+  SKIA_ADAPTER,
+  OTHER_ADAPTER,
 };
 
 class BaseImpl : public std::enable_shared_from_this<BaseImpl> {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::NONE;
-    BaseImpl() noexcept {}
-    virtual ~BaseImpl() {}
+  static inline constexpr AdapterType TYPE = AdapterType::NONE;
+  BaseImpl() noexcept {}
+  virtual ~BaseImpl() {}
 
-    virtual AdapterType GetType() const
-    {
-        return AdapterType::NONE;
-    }
+  virtual AdapterType GetType() const { return AdapterType::NONE; }
 
-    template<typename T>
-    bool IsInstanceOf()
-    {
-        return (GetType() == T::TYPE);
-    }
+  template <typename T> bool IsInstanceOf() { return (GetType() == T::TYPE); }
 
-    template<typename T>
-    std::shared_ptr<T> DowncastingTo()
-    {
-        return (IsInstanceOf<T>()) ? (std::static_pointer_cast<T>(shared_from_this())) : nullptr;
-    }
+  template <typename T> std::shared_ptr<T> DowncastingTo() {
+    return (IsInstanceOf<T>())
+               ? (std::static_pointer_cast<T>(shared_from_this()))
+               : nullptr;
+  }
 };
 } // namespace rosen
 #endif // BASE_IMPL_H

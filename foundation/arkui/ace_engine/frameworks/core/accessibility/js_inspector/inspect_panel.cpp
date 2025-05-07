@@ -18,20 +18,19 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectPanel::InspectPanel(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectPanel::InspectPanel(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectPanel::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("mode", "full"));
-    attrs_.insert(std::make_pair("dragbar", "true"));
+void InspectPanel::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("mode", "full"));
+  attrs_.insert(std::make_pair("dragbar", "true"));
 
-    // add for the styles
-    styles_.erase("display");
-    styles_.erase("visibility");
-    styles_.erase("flex-grow");
-    styles_.erase("flex-shrink");
-    styles_.erase("position");
+  // add for the styles
+  styles_.erase("display");
+  styles_.erase("visibility");
+  styles_.erase("flex-grow");
+  styles_.erase("flex-shrink");
+  styles_.erase("position");
 }
 } // namespace OHOS::Ace::Framework

@@ -27,202 +27,166 @@
 namespace OHOS::Ace {
 
 struct ArcData {
-    Offset center;
-    double progress = 0.0;
-    double radius = 0.0;
-    double thickness = 0.0;
-    double maxValue = 0.0;
-    Color startColor;
-    Color endColor;
+  Offset center;
+  double progress = 0.0;
+  double radius = 0.0;
+  double thickness = 0.0;
+  double maxValue = 0.0;
+  Color startColor;
+  Color endColor;
 
-    double wholeAngle = 360.0;
-    double startAngle = 0.0;
+  double wholeAngle = 360.0;
+  double startAngle = 0.0;
 };
 
 class RenderDataPanel : public RenderNode {
-    DECLARE_ACE_TYPE(RenderDataPanel, RenderNode);
+  DECLARE_ACE_TYPE(RenderDataPanel, RenderNode);
 
 public:
-    ~RenderDataPanel() override = default;
-    void Update(const RefPtr<Component>& component) override;
-    static RefPtr<RenderNode> Create();
-    virtual void PlayAnimation() = 0;
-    virtual void StopAnimation() = 0;
-    bool GetCloseEffect() const
-    {
-        return !useEffect_;
-    }
+  ~RenderDataPanel() override = default;
+  void Update(const RefPtr<Component> &component) override;
+  static RefPtr<RenderNode> Create();
+  virtual void PlayAnimation() = 0;
+  virtual void StopAnimation() = 0;
+  bool GetCloseEffect() const { return !useEffect_; }
 
 protected:
-    RenderDataPanel();
+  RenderDataPanel();
 
-    const Size Measure();
-    void PerformLayout() override;
-    virtual void PrepareAnimation() = 0;
-    void OnVisibleChanged() override;
-    void OnHiddenChanged(bool hidden) override;
-    void AnimationChanged();
+  const Size Measure();
+  void PerformLayout() override;
+  virtual void PrepareAnimation() = 0;
+  void OnVisibleChanged() override;
+  void OnHiddenChanged(bool hidden) override;
+  void AnimationChanged();
 
-    MeasureType measureType_ = MeasureType::PARENT;
-    ChartType type_ = ChartType::LINE;
-    Dimension thickness_;
-    Color backgroundTrack_ = Color::FromString("#08000000");
-    bool autoScale_ = false;
+  MeasureType measureType_ = MeasureType::PARENT;
+  ChartType type_ = ChartType::LINE;
+  Dimension thickness_;
+  Color backgroundTrack_ = Color::FromString("#08000000");
+  bool autoScale_ = false;
 
-    RefPtr<Animator> animator_;
-    RefPtr<Animator> progressTransitionController_;
-    double rotateAngle_ = 0.0;
-    double sweepDegree_ = 0.0;
-    double percent_ = 0.0;
-    bool useEffect_ = false;
-    bool animationInitialized_ = false;
-    bool isUserSetPlay_ = false;
-    double userAnimationDuration_ = -1.0;
+  RefPtr<Animator> animator_;
+  RefPtr<Animator> progressTransitionController_;
+  double rotateAngle_ = 0.0;
+  double sweepDegree_ = 0.0;
+  double percent_ = 0.0;
+  bool useEffect_ = false;
+  bool animationInitialized_ = false;
+  bool isUserSetPlay_ = false;
+  double userAnimationDuration_ = -1.0;
 
-    double previousPercentValue_ = 0.0;
-    double percentChange_ = 0.0;
-    std::chrono::steady_clock::time_point previousUpdateTime_ = std::chrono::steady_clock::now();
-    std::chrono::duration<double> animationDuring_;
+  double previousPercentValue_ = 0.0;
+  double percentChange_ = 0.0;
+  std::chrono::steady_clock::time_point previousUpdateTime_ =
+      std::chrono::steady_clock::now();
+  std::chrono::duration<double> animationDuring_;
 
-    bool needReplayAnimation_ = false;
+  bool needReplayAnimation_ = false;
 
 private:
-    // data panel default height and width
-    Dimension height_;
-    Dimension width_;
+  // data panel default height and width
+  Dimension height_;
+  Dimension width_;
 };
 
 class RenderProgressDataPanel : public RenderDataPanel {
-    DECLARE_ACE_TYPE(RenderProgressDataPanel, RenderDataPanel);
+  DECLARE_ACE_TYPE(RenderProgressDataPanel, RenderDataPanel);
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
 
-    const Color& GetStartColor() const
-    {
-        return startColor_;
+  const Color &GetStartColor() const { return startColor_; }
+
+  const Color &GetEndColor() const { return endColor_; }
+
+  bool IsRepaintBoundary() const override { return true; }
+
+  void PlayAnimation() override {
+    if (animator_) {
+      animator_->Play();
+      isUserSetPlay_ = true;
     }
 
-    const Color& GetEndColor() const
-    {
-        return endColor_;
+    if (!isLoading_ && progressTransitionController_) {
+      progressTransitionController_->Play();
+      isUserSetPlay_ = true;
+    }
+  }
+
+  void StopAnimation() override {
+    if (animator_) {
+      animator_->Stop();
+      isUserSetPlay_ = false;
     }
 
-    bool IsRepaintBoundary() const override
-    {
-        return true;
+    if (!isLoading_ && progressTransitionController_) {
+      progressTransitionController_->Stop();
+      isUserSetPlay_ = false;
     }
-
-    void PlayAnimation() override
-    {
-        if (animator_) {
-            animator_->Play();
-            isUserSetPlay_ = true;
-        }
-
-        if (!isLoading_ && progressTransitionController_) {
-            progressTransitionController_->Play();
-            isUserSetPlay_ = true;
-        }
-    }
-
-    void StopAnimation() override
-    {
-        if (animator_) {
-            animator_->Stop();
-            isUserSetPlay_ = false;
-        }
-
-        if (!isLoading_ && progressTransitionController_) {
-            progressTransitionController_->Stop();
-            isUserSetPlay_ = false;
-        }
-    }
+  }
 
 protected:
-    void PrepareAnimation() override;
-    double GetProgress() const
-    {
-        return progress_;
-    }
+  void PrepareAnimation() override;
+  double GetProgress() const { return progress_; }
 
 private:
-    Color startColor_;
-    Color endColor_;
-    double progress_ = 0.0;
-    bool isLoading_ = false;
+  Color startColor_;
+  Color endColor_;
+  double progress_ = 0.0;
+  bool isLoading_ = false;
 
-    RefPtr<CurveAnimation<double>> animation_;
-    RefPtr<CurveAnimation<double>> transitionAnimation_;
+  RefPtr<CurveAnimation<double>> animation_;
+  RefPtr<CurveAnimation<double>> transitionAnimation_;
 };
 
 class RenderPercentageDataPanel : public RenderDataPanel {
-    DECLARE_ACE_TYPE(RenderPercentageDataPanel, RenderDataPanel);
+  DECLARE_ACE_TYPE(RenderPercentageDataPanel, RenderDataPanel);
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
 
-    void PlayAnimation() override
-    {
-        if (animator_) {
-            animator_->Play();
-            isUserSetPlay_ = true;
-        }
+  void PlayAnimation() override {
+    if (animator_) {
+      animator_->Play();
+      isUserSetPlay_ = true;
     }
+  }
 
-    void StopAnimation() override
-    {
-        if (animator_) {
-            animator_->Pause();
-            isUserSetPlay_ = false;
-        }
+  void StopAnimation() override {
+    if (animator_) {
+      animator_->Pause();
+      isUserSetPlay_ = false;
     }
+  }
 
-    const std::vector<Segment>& GetSegments() const
-    {
-        return segments_;
-    }
+  const std::vector<Segment> &GetSegments() const { return segments_; }
 
-    double GetMaxValue() const
-    {
-        return maxValue_;
-    }
+  double GetMaxValue() const { return maxValue_; }
 
-    ChartType GetDataPanelType() const
-    {
-        return panelType_;
-    }
+  ChartType GetDataPanelType() const { return panelType_; }
 
 protected:
-    void PrepareAnimation() override;
+  void PrepareAnimation() override;
 
-    double GetTotalValue() const
-    {
-        return totalValue_;
-    }
+  double GetTotalValue() const { return totalValue_; }
 
-    double GetStartDegree() const
-    {
-        return startDegree_;
-    }
+  double GetStartDegree() const { return startDegree_; }
 
-    double GetSweepDegree() const
-    {
-        return sweepDegree_;
-    }
+  double GetSweepDegree() const { return sweepDegree_; }
 
-    double animationPercent_ = 0.0;
+  double animationPercent_ = 0.0;
 
 private:
-    ChartType panelType_ = ChartType::PROGRESS;
-    double startDegree_ = 0.0;
-    double sweepDegree_ = 360.0;
-    std::vector<Segment> segments_;
-    double totalValue_ = 0.0;
-    double maxValue_ = 0.0;
-    RefPtr<CurveAnimation<double>> animation_;
+  ChartType panelType_ = ChartType::PROGRESS;
+  double startDegree_ = 0.0;
+  double sweepDegree_ = 360.0;
+  std::vector<Segment> segments_;
+  double totalValue_ = 0.0;
+  double maxValue_ = 0.0;
+  RefPtr<CurveAnimation<double>> animation_;
 };
 
 } // namespace OHOS::Ace

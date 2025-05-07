@@ -18,31 +18,34 @@
 
 #include "base/memory/referenced.h"
 #include "base/utils/singleton.h"
-#include "core/event/key_event.h"
 #include "core/common/clipboard/clipboard_proxy.h"
 #include "core/common/ime/text_input_connection.h"
+#include "core/event/key_event.h"
 
 namespace OHOS::Ace::Platform {
 
 class TextInputClientMgr : public Singleton<TextInputClientMgr> {
-    DECLARE_SINGLETON(TextInputClientMgr);
+  DECLARE_SINGLETON(TextInputClientMgr);
+
 public:
-    void InitTextInputProxy();
-    void SetClientId(const int32_t clientId);
-    // Set the current client id to invalid value.
-    void ResetClientId();
-    bool IsValidClientId() const;
-    void SetTextEditingValue(const TextEditingValue& textEditingValue);
-    void SetCurrentConnection(const RefPtr<TextInputConnection>& currentConnection);
-    bool IsCurrentConnection(const TextInputConnection* connection) const;
-    bool AddCharacter(const wchar_t wideChar);
+  void InitTextInputProxy();
+  void SetClientId(const int32_t clientId);
+  // Set the current client id to invalid value.
+  void ResetClientId();
+  bool IsValidClientId() const;
+  void SetTextEditingValue(const TextEditingValue &textEditingValue);
+  void
+  SetCurrentConnection(const RefPtr<TextInputConnection> &currentConnection);
+  bool IsCurrentConnection(const TextInputConnection *connection) const;
+  bool AddCharacter(const wchar_t wideChar);
 
 private:
-    bool PerformAction(const TextInputAction action);
-    bool UpdateEditingValue(const std::shared_ptr<TextEditingValue>& value, bool needFireChangeEvent = true);
-    int32_t clientId_;
-    TextEditingValue textEditingValue_;
-    RefPtr<TextInputConnection> currentConnection_;
+  bool PerformAction(const TextInputAction action);
+  bool UpdateEditingValue(const std::shared_ptr<TextEditingValue> &value,
+                          bool needFireChangeEvent = true);
+  int32_t clientId_;
+  TextEditingValue textEditingValue_;
+  RefPtr<TextInputConnection> currentConnection_;
 };
 
 } // namespace OHOS::Ace::Platform

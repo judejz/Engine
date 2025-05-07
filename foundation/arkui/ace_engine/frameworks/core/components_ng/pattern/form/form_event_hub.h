@@ -23,101 +23,83 @@
 
 namespace OHOS::Ace::NG {
 
-using FormCallback = std::function<void(const std::string&)>;
+using FormCallback = std::function<void(const std::string &)>;
 using FormCacheCallback = std::function<void()>;
 
 class FormEventHub : public EventHub {
-    DECLARE_ACE_TYPE(FormEventHub, EventHub)
+  DECLARE_ACE_TYPE(FormEventHub, EventHub)
 
 public:
-    FormEventHub() = default;
-    ~FormEventHub() override = default;
+  FormEventHub() = default;
+  ~FormEventHub() override = default;
 
-    void SetOnAcquired(FormCallback&& onAcquired)
-    {
-        onAcquired_ = std::move(onAcquired);
-    }
+  void SetOnAcquired(FormCallback &&onAcquired) {
+    onAcquired_ = std::move(onAcquired);
+  }
 
-    void SetOnError(FormCallback&& onError)
-    {
-        onError_ = std::move(onError);
-    }
+  void SetOnError(FormCallback &&onError) { onError_ = std::move(onError); }
 
-    void SetOnUninstall(FormCallback&& onUninstall)
-    {
-        onUninstall_ = std::move(onUninstall);
-    }
+  void SetOnUninstall(FormCallback &&onUninstall) {
+    onUninstall_ = std::move(onUninstall);
+  }
 
-    void SetOnRouter(FormCallback&& onRouter)
-    {
-        onRouter_ = std::move(onRouter);
-    }
+  void SetOnRouter(FormCallback &&onRouter) { onRouter_ = std::move(onRouter); }
 
-    void SetOnLoad(FormCallback&& onLoad)
-    {
-        onLoad_ = std::move(onLoad);
-    }
+  void SetOnLoad(FormCallback &&onLoad) { onLoad_ = std::move(onLoad); }
 
-    void SetOnCache(FormCacheCallback&& onCache)
-    {
-        onCache_ = std::move(onCache);
-    }
+  void SetOnCache(FormCacheCallback &&onCache) {
+    onCache_ = std::move(onCache);
+  }
 
-    void FireOnAcquired(const std::string& param) const
-    {
-        if (onAcquired_) {
-            auto onAcquired = onAcquired_;
-            onAcquired(param);
-        }
+  void FireOnAcquired(const std::string &param) const {
+    if (onAcquired_) {
+      auto onAcquired = onAcquired_;
+      onAcquired(param);
     }
+  }
 
-    void FireOnError(const std::string& param) const
-    {
-        if (onError_) {
-            auto onError = onError_;
-            onError(param);
-        }
+  void FireOnError(const std::string &param) const {
+    if (onError_) {
+      auto onError = onError_;
+      onError(param);
     }
+  }
 
-    void FireOnUninstall(const std::string& param) const
-    {
-        if (onUninstall_) {
-            auto onUninstall = onUninstall_;
-            onUninstall(param);
-        }
+  void FireOnUninstall(const std::string &param) const {
+    if (onUninstall_) {
+      auto onUninstall = onUninstall_;
+      onUninstall(param);
     }
+  }
 
-    void FireOnRouter(const std::string& param) const
-    {
-        if (onRouter_) {
-            auto onRouter = onRouter_;
-            onRouter(param);
-        }
+  void FireOnRouter(const std::string &param) const {
+    if (onRouter_) {
+      auto onRouter = onRouter_;
+      onRouter(param);
     }
+  }
 
-    void FireOnLoad(const std::string& param) const
-    {
-        if (onLoad_) {
-            auto onLoad = onLoad_;
-            onLoad(param);
-        }
+  void FireOnLoad(const std::string &param) const {
+    if (onLoad_) {
+      auto onLoad = onLoad_;
+      onLoad(param);
     }
+  }
 
-    void FireOnCache() const
-    {
-        if (onCache_) {
-            auto onCache = onCache_;
-            onCache();
-        }
+  void FireOnCache() const {
+    if (onCache_) {
+      auto onCache = onCache_;
+      onCache();
     }
+  }
 
 private:
-    FormCallback onAcquired_;
-    FormCallback onError_;
-    FormCallback onUninstall_;
-    FormCallback onRouter_;
-    FormCallback onLoad_;
-    FormCacheCallback onCache_;
+  FormCallback onAcquired_;
+  FormCallback onError_;
+  FormCallback onUninstall_;
+  FormCallback onRouter_;
+  FormCallback onLoad_;
+  FormCacheCallback onCache_;
 };
 
 } // namespace OHOS::Ace::NG

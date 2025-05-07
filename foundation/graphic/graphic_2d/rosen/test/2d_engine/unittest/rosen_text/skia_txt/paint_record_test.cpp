@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "paint_record.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -23,37 +23,34 @@ using namespace OHOS::Rosen::SPText;
 namespace txt {
 class PaintRecordTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    static inline std::shared_ptr<PaintRecord> paintRecord_ = nullptr;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  static inline std::shared_ptr<PaintRecord> paintRecord_ = nullptr;
 };
 
-void PaintRecordTest::SetUpTestCase()
-{
-    paintRecord_ = std::make_shared<PaintRecord>();
-    if (!paintRecord_) {
-        std::cout << "PaintRecordTest::SetUpTestCase error paintRecord_ is nullptr" << std::endl;
-    }
+void PaintRecordTest::SetUpTestCase() {
+  paintRecord_ = std::make_shared<PaintRecord>();
+  if (!paintRecord_) {
+    std::cout << "PaintRecordTest::SetUpTestCase error paintRecord_ is nullptr"
+              << std::endl;
+  }
 }
 
-void PaintRecordTest::TearDownTestCase()
-{
-}
+void PaintRecordTest::TearDownTestCase() {}
 
 /*
  * @tc.name: PaintRecordTest001
  * @tc.desc: test for SetColor
  * @tc.type: FUNC
  */
-HWTEST_F(PaintRecordTest, PaintRecordTest001, TestSize.Level1)
-{
-    EXPECT_EQ(paintRecord_ != nullptr, true);
-    RSBrush brush;
-    RSPen pen;
-    PaintRecord paintRecord(brush, pen);
-    PaintRecord::RSColor color(0, 0, 0, 255); // 255 just fot test
-    paintRecord.SetColor(color);
-    EXPECT_EQ(paintRecord.color.GetAlpha() != 0, true);
+HWTEST_F(PaintRecordTest, PaintRecordTest001, TestSize.Level1) {
+  EXPECT_EQ(paintRecord_ != nullptr, true);
+  RSBrush brush;
+  RSPen pen;
+  PaintRecord paintRecord(brush, pen);
+  PaintRecord::RSColor color(0, 0, 0, 255); // 255 just fot test
+  paintRecord.SetColor(color);
+  EXPECT_EQ(paintRecord.color.GetAlpha() != 0, true);
 }
 
 /*
@@ -61,17 +58,16 @@ HWTEST_F(PaintRecordTest, PaintRecordTest001, TestSize.Level1)
  * @tc.desc: test for SetColor
  * @tc.type: FUNC
  */
-HWTEST_F(PaintRecordTest, PaintRecordTest002, TestSize.Level1)
-{
-    EXPECT_EQ(paintRecord_ != nullptr, true);
-    RSBrush rsBrush;
-    RSPen rsPen;
-    std::optional<RSBrush> brush(rsBrush);
-    std::optional<RSPen> pen(rsPen);
-    PaintRecord paintRecord(brush, pen);
-    SkColor color = 255; // 255 just fot test
-    paintRecord.SetColor(color);
-    EXPECT_EQ(paintRecord.color.GetBlue() != 0, true);
+HWTEST_F(PaintRecordTest, PaintRecordTest002, TestSize.Level1) {
+  EXPECT_EQ(paintRecord_ != nullptr, true);
+  RSBrush rsBrush;
+  RSPen rsPen;
+  std::optional<RSBrush> brush(rsBrush);
+  std::optional<RSPen> pen(rsPen);
+  PaintRecord paintRecord(brush, pen);
+  SkColor color = 255; // 255 just fot test
+  paintRecord.SetColor(color);
+  EXPECT_EQ(paintRecord.color.GetBlue() != 0, true);
 }
 
 /*
@@ -79,13 +75,12 @@ HWTEST_F(PaintRecordTest, PaintRecordTest002, TestSize.Level1)
  * @tc.desc: test for Equal
  * @tc.type: FUNC
  */
-HWTEST_F(PaintRecordTest, PaintRecordTest003, TestSize.Level1)
-{
-    EXPECT_EQ(paintRecord_ != nullptr, true);
-    RSBrush brush;
-    RSPen pen;
-    PaintRecord paintRecord(brush, pen);
-    EXPECT_EQ(paintRecord == (*paintRecord_), false);
+HWTEST_F(PaintRecordTest, PaintRecordTest003, TestSize.Level1) {
+  EXPECT_EQ(paintRecord_ != nullptr, true);
+  RSBrush brush;
+  RSPen pen;
+  PaintRecord paintRecord(brush, pen);
+  EXPECT_EQ(paintRecord == (*paintRecord_), false);
 }
 
 /*
@@ -93,12 +88,11 @@ HWTEST_F(PaintRecordTest, PaintRecordTest003, TestSize.Level1)
  * @tc.desc: test for Unequal
  * @tc.type: FUNC
  */
-HWTEST_F(PaintRecordTest, PaintRecordTest004, TestSize.Level1)
-{
-    EXPECT_EQ(paintRecord_ != nullptr, true);
-    RSBrush brush;
-    RSPen pen;
-    PaintRecord paintRecord(brush, pen);
-    EXPECT_EQ(paintRecord != (*paintRecord_), true);
+HWTEST_F(PaintRecordTest, PaintRecordTest004, TestSize.Level1) {
+  EXPECT_EQ(paintRecord_ != nullptr, true);
+  RSBrush brush;
+  RSPen pen;
+  PaintRecord paintRecord(brush, pen);
+  EXPECT_EQ(paintRecord != (*paintRecord_), true);
 }
 } // namespace txt

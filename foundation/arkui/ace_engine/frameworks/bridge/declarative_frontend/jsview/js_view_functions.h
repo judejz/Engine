@@ -33,100 +33,102 @@ namespace OHOS::Ace::Framework {
 class JSView;
 
 class ViewFunctions : public AceType {
-    DECLARE_ACE_TYPE(ViewFunctions, AceType);
+  DECLARE_ACE_TYPE(ViewFunctions, AceType);
 
 public:
-    ViewFunctions(const JSRef<JSObject>& jsObject, const JSRef<JSFunc>& jsRenderFunction);
-    explicit ViewFunctions(const JSRef<JSObject>& jsObject);
-    ~ViewFunctions() override {}
+  ViewFunctions(const JSRef<JSObject> &jsObject,
+                const JSRef<JSFunc> &jsRenderFunction);
+  explicit ViewFunctions(const JSRef<JSObject> &jsObject);
+  ~ViewFunctions() override {}
 
-    void Destroy();
-    void Destroy(JSView* parentCustomView);
+  void Destroy();
+  void Destroy(JSView *parentCustomView);
 
-    void ExecuteRender();
-    void ExecuteRerender();
-    void ExecuteReload(bool deep);
-    void ExecuteForceNodeRerender(int32_t elemId);
-    bool ExecuteHasNodeUpdateFunc(int32_t elmtId);
-    void ExecuteAppear();
-    void ExecuteDisappear();
-    void ExecuteDidBuild();
-    void ExecuteMeasure(NG::LayoutWrapper* layoutWrapper);
-    void ExecuteMeasureSize(NG::LayoutWrapper* layoutWrapper);
-    void ExecuteLayout(NG::LayoutWrapper* layoutWrapper);
-    void ExecutePlaceChildren(NG::LayoutWrapper* layoutWrapper);
-    void InitJsParam(NG::LayoutWrapper* layoutWrapper);
-    void ExecuteAboutToBeDeleted();
-    void ExecuteAboutToRender();
-    void ExecuteOnRenderDone();
-    void ExecuteTransition();
-    bool ExecuteOnBackPress();
-    void ExecuteShow();
-    void ExecuteHide();
-    void ExecuteInitiallyProvidedValue(const std::string& jsonData);
-    void ExecuteUpdateWithValueParams(const std::string& jsonData);
-    void ExecuteRecycle(const std::string& viewName);
-    void ExecuteAboutToRecycle();
-    void ExecuteSetActive(bool active);
-    void ExecuteOnDumpInfo(const std::vector<std::string>& params);
-    std::string ExecuteOnDumpInfo();
-    std::string ExecuteOnFormRecycle();
-    void ExecuteOnFormRecover(const std::string &statusData);
+  void ExecuteRender();
+  void ExecuteRerender();
+  void ExecuteReload(bool deep);
+  void ExecuteForceNodeRerender(int32_t elemId);
+  bool ExecuteHasNodeUpdateFunc(int32_t elmtId);
+  void ExecuteAppear();
+  void ExecuteDisappear();
+  void ExecuteDidBuild();
+  void ExecuteMeasure(NG::LayoutWrapper *layoutWrapper);
+  void ExecuteMeasureSize(NG::LayoutWrapper *layoutWrapper);
+  void ExecuteLayout(NG::LayoutWrapper *layoutWrapper);
+  void ExecutePlaceChildren(NG::LayoutWrapper *layoutWrapper);
+  void InitJsParam(NG::LayoutWrapper *layoutWrapper);
+  void ExecuteAboutToBeDeleted();
+  void ExecuteAboutToRender();
+  void ExecuteOnRenderDone();
+  void ExecuteTransition();
+  bool ExecuteOnBackPress();
+  void ExecuteShow();
+  void ExecuteHide();
+  void ExecuteInitiallyProvidedValue(const std::string &jsonData);
+  void ExecuteUpdateWithValueParams(const std::string &jsonData);
+  void ExecuteRecycle(const std::string &viewName);
+  void ExecuteAboutToRecycle();
+  void ExecuteSetActive(bool active);
+  void ExecuteOnDumpInfo(const std::vector<std::string> &params);
+  std::string ExecuteOnDumpInfo();
+  std::string ExecuteOnFormRecycle();
+  void ExecuteOnFormRecover(const std::string &statusData);
 
-    bool HasPageTransition() const;
-    bool HasMeasure() const;
-    bool HasMeasureSize() const;
-    bool HasLayout() const;
-    bool HasPlaceChildren() const;
+  bool HasPageTransition() const;
+  bool HasMeasure() const;
+  bool HasMeasureSize() const;
+  bool HasLayout() const;
+  bool HasPlaceChildren() const;
 
-    void ExecuteFunction(JSWeak<JSFunc>& func, const char* debugInfo);
-    void ExecuteFunctionWithParams(JSWeak<JSFunc>& func, const char* debugInfo, const std::string& jsonData);
-    JSRef<JSVal> ExecuteFunctionWithReturn(JSWeak<JSFunc>& func, const char* debugInfo);
+  void ExecuteFunction(JSWeak<JSFunc> &func, const char *debugInfo);
+  void ExecuteFunctionWithParams(JSWeak<JSFunc> &func, const char *debugInfo,
+                                 const std::string &jsonData);
+  JSRef<JSVal> ExecuteFunctionWithReturn(JSWeak<JSFunc> &func,
+                                         const char *debugInfo);
 
-    void SetContext(const JSExecutionContext& context)
-    {
-        context_ = context;
-    }
+  void SetContext(const JSExecutionContext &context) { context_ = context; }
 
 protected:
-    void InitViewFunctions(const JSRef<JSObject>& jsObject, const JSRef<JSFunc>& jsRenderFunction, bool partialUpdate);
+  void InitViewFunctions(const JSRef<JSObject> &jsObject,
+                         const JSRef<JSFunc> &jsRenderFunction,
+                         bool partialUpdate);
 
 private:
-    JSWeak<JSObject> jsObject_;
-    JSWeak<JSFunc> jsAppearFunc_;
-    JSWeak<JSFunc> jsDisappearFunc_;
-    JSWeak<JSFunc> jsDidBuildFunc_;
-    JSWeak<JSFunc> jsMeasureFunc_;
-    JSWeak<JSFunc> jsMeasureSizeFunc_;
-    JSWeak<JSFunc> jsLayoutFunc_;
-    JSWeak<JSFunc> jsPlaceChildrenFunc_;
-    JSWeak<JSFunc> jsAboutToRenderFunc_;
-    JSWeak<JSFunc> jsAboutToBeDeletedFunc_;
-    JSWeak<JSFunc> jsRenderDoneFunc_;
-    JSWeak<JSFunc> jsAboutToBuildFunc_;
-    JSWeak<JSFunc> jsBuildDoneFunc_;
-    JSWeak<JSFunc> jsRenderFunc_;
-    JSWeak<JSFunc> jsRerenderFunc_;
-    JSWeak<JSFunc> jsReloadFunc_;
-    JSWeak<JSFunc> jsForceRerenderNodeFunc_;
-    JSWeak<JSFunc> jsHasNodeUpdateFunc_;
-    JSWeak<JSFunc> jsTransitionFunc_;
-    JSWeak<JSVal> jsRenderResult_;
+  JSWeak<JSObject> jsObject_;
+  JSWeak<JSFunc> jsAppearFunc_;
+  JSWeak<JSFunc> jsDisappearFunc_;
+  JSWeak<JSFunc> jsDidBuildFunc_;
+  JSWeak<JSFunc> jsMeasureFunc_;
+  JSWeak<JSFunc> jsMeasureSizeFunc_;
+  JSWeak<JSFunc> jsLayoutFunc_;
+  JSWeak<JSFunc> jsPlaceChildrenFunc_;
+  JSWeak<JSFunc> jsAboutToRenderFunc_;
+  JSWeak<JSFunc> jsAboutToBeDeletedFunc_;
+  JSWeak<JSFunc> jsRenderDoneFunc_;
+  JSWeak<JSFunc> jsAboutToBuildFunc_;
+  JSWeak<JSFunc> jsBuildDoneFunc_;
+  JSWeak<JSFunc> jsRenderFunc_;
+  JSWeak<JSFunc> jsRerenderFunc_;
+  JSWeak<JSFunc> jsReloadFunc_;
+  JSWeak<JSFunc> jsForceRerenderNodeFunc_;
+  JSWeak<JSFunc> jsHasNodeUpdateFunc_;
+  JSWeak<JSFunc> jsTransitionFunc_;
+  JSWeak<JSVal> jsRenderResult_;
 
-    JSWeak<JSFunc> jsOnHideFunc_;
-    JSWeak<JSFunc> jsOnShowFunc_;
-    JSWeak<JSFunc> jsBackPressFunc_;
-    JSWeak<JSFunc> jsUpdateWithValueParamsFunc_;
-    JSWeak<JSFunc> jsSetInitiallyProvidedValueFunc_;
-    JSWeak<JSFunc> jsRecycleFunc_;
-    JSWeak<JSFunc> jsAboutToRecycleFunc_;
-    JSWeak<JSFunc> jsSetActive_;
-    JSWeak<JSFunc> jsOnDumpInfo_;
-    JSWeak<JSFunc> jsOnDumpInspector_;
-    JSWeak<JSFunc>jsOnFormRecycleFunc_;
-    JSWeak<JSFunc>jsOnFormRecoverFunc_;
+  JSWeak<JSFunc> jsOnHideFunc_;
+  JSWeak<JSFunc> jsOnShowFunc_;
+  JSWeak<JSFunc> jsBackPressFunc_;
+  JSWeak<JSFunc> jsUpdateWithValueParamsFunc_;
+  JSWeak<JSFunc> jsSetInitiallyProvidedValueFunc_;
+  JSWeak<JSFunc> jsRecycleFunc_;
+  JSWeak<JSFunc> jsAboutToRecycleFunc_;
+  JSWeak<JSFunc> jsSetActive_;
+  JSWeak<JSFunc> jsOnDumpInfo_;
+  JSWeak<JSFunc> jsOnDumpInspector_;
+  JSWeak<JSFunc> jsOnFormRecycleFunc_;
+  JSWeak<JSFunc> jsOnFormRecoverFunc_;
 
-    JSExecutionContext context_;
+  JSExecutionContext context_;
 };
 
 } // namespace OHOS::Ace::Framework

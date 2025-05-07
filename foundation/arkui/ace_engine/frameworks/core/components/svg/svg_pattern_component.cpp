@@ -20,40 +20,35 @@
 
 namespace OHOS::Ace {
 
-SvgPatternComponent::SvgPatternComponent()
-{
-    InitDeclaration();
+SvgPatternComponent::SvgPatternComponent() { InitDeclaration(); }
+
+SvgPatternComponent::SvgPatternComponent(
+    const std::list<RefPtr<Component>> &children)
+    : ComponentGroup(children) {
+  InitDeclaration();
 }
 
-SvgPatternComponent::SvgPatternComponent(const std::list<RefPtr<Component>>& children) : ComponentGroup(children)
-{
-    InitDeclaration();
+void SvgPatternComponent::InitDeclaration() {
+  if (!declaration_) {
+    declaration_ = AceType::MakeRefPtr<SvgPatternDeclaration>();
+    declaration_->Init();
+    declaration_->InitializeStyle();
+  }
 }
 
-void SvgPatternComponent::InitDeclaration()
-{
-    if (!declaration_) {
-        declaration_ = AceType::MakeRefPtr<SvgPatternDeclaration>();
-        declaration_->Init();
-        declaration_->InitializeStyle();
-    }
+RefPtr<Element> SvgPatternComponent::CreateElement() {
+  return AceType::MakeRefPtr<SvgPatternElement>();
 }
 
-RefPtr<Element> SvgPatternComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<SvgPatternElement>();
+RefPtr<RenderNode> SvgPatternComponent::CreateRenderNode() {
+  return RenderSvgPattern::Create();
 }
 
-RefPtr<RenderNode> SvgPatternComponent::CreateRenderNode()
-{
-    return RenderSvgPattern::Create();
-}
-
-void SvgPatternComponent::SetDeclaration(const RefPtr<SvgPatternDeclaration>& declaration)
-{
-    if (declaration) {
-        declaration_ = declaration;
-    }
+void SvgPatternComponent::SetDeclaration(
+    const RefPtr<SvgPatternDeclaration> &declaration) {
+  if (declaration) {
+    declaration_ = declaration;
+  }
 }
 
 } // namespace OHOS::Ace

@@ -24,24 +24,24 @@ using panda::Local;
 
 class NativeSendable {
 public:
-    static FunctionRef::SendablePropertiesInfos CreateSendablePropertiesInfos(napi_env env,
-                                                                              const NapiPropertyDescriptor* properties,
-                                                                              size_t propertiesLength);
-    static void NapiDefineSendabledProperty(napi_env env,
-                                            Local<panda::ObjectRef>& obj,
-                                            NapiPropertyDescriptor& propertyDescriptor,
-                                            Local<panda::JSValueRef>& propertyName,
-                                            bool& result);
-    static void InitSendablePropertiesInfo(napi_env env,
-                                           FunctionRef::SendablePropertiesInfo& info,
-                                           NapiPropertyDescriptor propertyDescriptor,
-                                           FunctionRef::SendableType type = FunctionRef::SendableType::NONE);
+  static FunctionRef::SendablePropertiesInfos
+  CreateSendablePropertiesInfos(napi_env env,
+                                const NapiPropertyDescriptor *properties,
+                                size_t propertiesLength);
+  static void
+  NapiDefineSendabledProperty(napi_env env, Local<panda::ObjectRef> &obj,
+                              NapiPropertyDescriptor &propertyDescriptor,
+                              Local<panda::JSValueRef> &propertyName,
+                              bool &result);
+  static void InitSendablePropertiesInfo(
+      napi_env env, FunctionRef::SendablePropertiesInfo &info,
+      NapiPropertyDescriptor propertyDescriptor,
+      FunctionRef::SendableType type = FunctionRef::SendableType::NONE);
 
 private:
-    static Local<panda::JSValueRef> NapiNativeCreateSendableFunction(napi_env env,
-                                                                     const char* name,
-                                                                     NapiNativeCallback cb,
-                                                                     void* value);
+  static Local<panda::JSValueRef>
+  NapiNativeCreateSendableFunction(napi_env env, const char *name,
+                                   NapiNativeCallback cb, void *value);
 };
 
 #endif

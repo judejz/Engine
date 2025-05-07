@@ -26,21 +26,24 @@ using FunctionPointerType = __eglMustCastToProperFunctionPointerType;
 
 class EglWrapperLoader {
 public:
-    static EglWrapperLoader& GetInstance();
-    ~EglWrapperLoader();
-    bool Load(EglWrapperDispatchTable *table);
-    bool Unload(EglWrapperDispatchTable *table);
-    void *GetProcAddrFromDriver(const char *name);
+  static EglWrapperLoader &GetInstance();
+  ~EglWrapperLoader();
+  bool Load(EglWrapperDispatchTable *table);
+  bool Unload(EglWrapperDispatchTable *table);
+  void *GetProcAddrFromDriver(const char *name);
+
 private:
-    EglWrapperLoader() : dlEglHandle_(nullptr), dlGlHandle1_(nullptr),
-        dlGlHandle2_(nullptr), dlGlHandle3_(nullptr) {};
-    bool LoadEgl(const char *libName, EglHookTable *table);
-    void *LoadGl(const char *libName, char const * const *glName, FunctionPointerType *entry);
-    bool LoadVendorDriver(EglWrapperDispatchTable *table);
-    void *dlEglHandle_;
-    void *dlGlHandle1_;
-    void *dlGlHandle2_;
-    void *dlGlHandle3_;
+  EglWrapperLoader()
+      : dlEglHandle_(nullptr), dlGlHandle1_(nullptr), dlGlHandle2_(nullptr),
+        dlGlHandle3_(nullptr){};
+  bool LoadEgl(const char *libName, EglHookTable *table);
+  void *LoadGl(const char *libName, char const *const *glName,
+               FunctionPointerType *entry);
+  bool LoadVendorDriver(EglWrapperDispatchTable *table);
+  void *dlEglHandle_;
+  void *dlGlHandle1_;
+  void *dlGlHandle2_;
+  void *dlGlHandle3_;
 };
 } // namespace OHOS
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_LOADER_H

@@ -35,7 +35,9 @@ constexpr char RES_HAP_PATH[] = "../resources/";
 #else
 constexpr char RES_PATH_TAG[] = "file:///";
 // resource manager hap absolute path, as resource manager api don't return
-constexpr char RES_HAP_PATH[] = "/data/storage/el1/bundle/ohos.global.systemres/ohos.global.systemres/assets/";
+constexpr char RES_HAP_PATH[] =
+    "/data/storage/el1/bundle/ohos.global.systemres/ohos.global.systemres/"
+    "assets/";
 #endif
 
 const std::string DIMENSION_PATTERN = R"(^([+-]?\d+(\.\d+)?)(px|fp|lpx|vp|%)?)";
@@ -94,114 +96,120 @@ static const std::set<std::string> stringAttrs = {
     "textfield_accessibility_show_password",
     "textfield_accessibility_hide_password",
     "rich_editor_show_handle",
-    "text_show_handle"
-};
+    "text_show_handle"};
 
-void ParseNumberUnit(const std::string& value, std::string& number, std::string& unit)
-{
-    std::regex regex(DIMENSION_PATTERN);
-    std::smatch results;
-    if (std::regex_search(value, results, regex)) {
-        number = results[1];
-        // The unit is in the 3rd sub-match. If the value doesn't have unit,
-        // the 3rd match result is empty.
-        unit = results[3];
-    }
+void ParseNumberUnit(const std::string &value, std::string &number,
+                     std::string &unit) {
+  std::regex regex(DIMENSION_PATTERN);
+  std::smatch results;
+  if (std::regex_search(value, results, regex)) {
+    number = results[1];
+    // The unit is in the 3rd sub-match. If the value doesn't have unit,
+    // the 3rd match result is empty.
+    unit = results[3];
+  }
 }
 
-DimensionUnit ParseDimensionUnit(const std::string& unit)
-{
-    if (unit == "px") {
-        return DimensionUnit::PX;
-    } else if (unit == "fp") {
-        return DimensionUnit::FP;
-    } else if (unit == "lpx") {
-        return DimensionUnit::LPX;
-    } else if (unit == "%") {
-        return DimensionUnit::PERCENT;
+DimensionUnit ParseDimensionUnit(const std::string &unit) {
+  if (unit == "px") {
+    return DimensionUnit::PX;
+  } else if (unit == "fp") {
+    return DimensionUnit::FP;
+  } else if (unit == "lpx") {
+    return DimensionUnit::LPX;
+  } else if (unit == "%") {
+    return DimensionUnit::PERCENT;
+  } else {
+    return DimensionUnit::VP;
+  }
+}
+} // namespace
+
+void ResourceThemeStyle::ParseContent() {
+  for (auto &[attrName, attrValue] : rawAttrs_) {
+    if (attrName.empty() || attrValue.empty()) {
+      continue;
+    }
+    if (stringAttrs.find(attrName) != stringAttrs.end()) {
+      // string
+      attributes_[attrName] = {.type = ThemeConstantsType::STRING,
+                               .value = attrValue};
+      continue;
+    }
+    if (attrValue.front() == '#' ||
+        attrValue.find(COLOR_VALUE_PREFIX) != std::string::npos) {
+      // color
+      attributes_[attrName] = {.type = ThemeConstantsType::COLOR,
+                               .value = Color::FromString(attrValue)};
+    } else if (attrValue.find(MEDIA_VALUE_PREFIX) != std::string::npos) {
+      OnParseResourceMedia(attrName, attrValue);
+    } else if (attrValue.find(REF_ATTR_VALUE_KEY_WORD) != std::string::npos) {
+      attributes_[attrName] = {.type = ThemeConstantsType::REFERENCE_ATTR,
+                               .value = attrValue};
     } else {
-        return DimensionUnit::VP;
+      // int & double & dimension
+      std::string number;
+      std::string unit;
+      ParseNumberUnit(attrValue, number, unit);
+      if (number.empty()) {
+        continue;
+      } else if (!unit.empty()) {
+        attributes_[attrName] = {.type = ThemeConstantsType::DIMENSION,
+                                 .value = Dimension(std::atof(number.c_str()),
+                                                    ParseDimensionUnit(unit))};
+      } else if (number.find(".") == std::string::npos) {
+        attributes_[attrName] = {.type = ThemeConstantsType::INT,
+                                 .value = std::atoi(number.c_str())};
+      } else {
+        attributes_[attrName] = {.type = ThemeConstantsType::DOUBLE,
+                                 .value = std::atof(number.c_str())};
+      }
     }
-}
+  }
+  OnParseStyle();
 }
 
-void ResourceThemeStyle::ParseContent()
-{
-    for (auto& [attrName, attrValue] : rawAttrs_) {
-        if (attrName.empty() || attrValue.empty()) {
-            continue;
-        }
-        if (stringAttrs.find(attrName) != stringAttrs.end()) {
-            // string
-            attributes_[attrName] = { .type = ThemeConstantsType::STRING, .value = attrValue };
-            continue;
-        }
-        if (attrValue.front() == '#' || attrValue.find(COLOR_VALUE_PREFIX) != std::string::npos) {
-            // color
-            attributes_[attrName] = { .type = ThemeConstantsType::COLOR, .value = Color::FromString(attrValue) };
-        } else if (attrValue.find(MEDIA_VALUE_PREFIX) != std::string::npos) {
-            OnParseResourceMedia(attrName, attrValue);
-        } else if (attrValue.find(REF_ATTR_VALUE_KEY_WORD) != std::string::npos) {
-            attributes_[attrName] = { .type = ThemeConstantsType::REFERENCE_ATTR, .value = attrValue };
-        } else {
-            // int & double & dimension
-            std::string number;
-            std::string unit;
-            ParseNumberUnit(attrValue, number, unit);
-            if (number.empty()) {
-                continue;
-            } else if (!unit.empty()) {
-                attributes_[attrName] = { .type = ThemeConstantsType::DIMENSION,
-                    .value = Dimension(std::atof(number.c_str()), ParseDimensionUnit(unit)) };
-            } else if (number.find(".") == std::string::npos) {
-                attributes_[attrName] = { .type = ThemeConstantsType::INT, .value = std::atoi(number.c_str()) };
-            } else {
-                attributes_[attrName] = { .type = ThemeConstantsType::DOUBLE, .value = std::atof(number.c_str()) };
-            }
-        }
-    }
-    OnParseStyle();
+void ResourceThemeStyle::OnParseStyle() {
+  for (auto &[patternName, patternMap] : patternAttrs_) {
+    auto patternStyle = AceType::MakeRefPtr<ResourceThemeStyle>(resAdapter_);
+    patternStyle->SetName(patternName);
+    patternStyle->parentStyle_ = AceType::WeakClaim(this);
+    patternStyle->rawAttrs_ = patternMap;
+    patternStyle->ParseContent();
+    attributes_[patternName] = {
+        .type = ThemeConstantsType::PATTERN,
+        .value = RefPtr<ThemeStyle>(std::move(patternStyle))};
+  }
 }
 
-void ResourceThemeStyle::OnParseStyle()
-{
-    for (auto& [patternName, patternMap]: patternAttrs_) {
-        auto patternStyle = AceType::MakeRefPtr<ResourceThemeStyle>(resAdapter_);
-        patternStyle->SetName(patternName);
-        patternStyle->parentStyle_ = AceType::WeakClaim(this);
-        patternStyle->rawAttrs_ = patternMap;
-        patternStyle->ParseContent();
-        attributes_[patternName] = { .type = ThemeConstantsType::PATTERN,
-            .value = RefPtr<ThemeStyle>(std::move(patternStyle)) };
+void ResourceThemeStyle::OnParseResourceMedia(const std::string &attrName,
+                                              const std::string &attrValue) {
+  std::string mediaPath;
+  if (SystemProperties::GetUnZipHap()) {
+    mediaPath = RES_PATH_TAG;
+    if (attrValue.find(RES_HAP_PREFIX) == std::string::npos) {
+      mediaPath.append(RES_HAP_PATH);
     }
-}
-
-void ResourceThemeStyle::OnParseResourceMedia(const std::string& attrName, const std::string& attrValue)
-{
-    std::string mediaPath;
-    if (SystemProperties::GetUnZipHap()) {
-        mediaPath = RES_PATH_TAG;
-        if (attrValue.find(RES_HAP_PREFIX) == std::string::npos) {
-            mediaPath.append(RES_HAP_PATH);
-        }
 #ifdef PREVIEW
-        auto pos = attrValue.find(MEDIA_VALUE_PREFIX);
-        if (pos == std::string::npos) {
-            return;
-        }
-        mediaPath += attrValue.substr(pos + 1);
-#else
-        mediaPath += attrValue;
-#endif
-    } else {
-        // hap is not unzip, should use resource name to read file
-        auto pos = attrValue.find_last_of(MEDIA_VALUE_PREFIX);
-        if (pos == std::string::npos) {
-            LOGW("resource media invalid:[%{public}s, %{public}s]", attrName.c_str(), attrValue.c_str());
-            return;
-        }
-        mediaPath = std::string(RES_TAG) + attrValue.substr(pos + 1);
+    auto pos = attrValue.find(MEDIA_VALUE_PREFIX);
+    if (pos == std::string::npos) {
+      return;
     }
-    attributes_[attrName] = { .type = ThemeConstantsType::STRING, .value = mediaPath };
+    mediaPath += attrValue.substr(pos + 1);
+#else
+    mediaPath += attrValue;
+#endif
+  } else {
+    // hap is not unzip, should use resource name to read file
+    auto pos = attrValue.find_last_of(MEDIA_VALUE_PREFIX);
+    if (pos == std::string::npos) {
+      LOGW("resource media invalid:[%{public}s, %{public}s]", attrName.c_str(),
+           attrValue.c_str());
+      return;
+    }
+    mediaPath = std::string(RES_TAG) + attrValue.substr(pos + 1);
+  }
+  attributes_[attrName] = {.type = ThemeConstantsType::STRING,
+                           .value = mediaPath};
 }
 } // namespace OHOS::Ace

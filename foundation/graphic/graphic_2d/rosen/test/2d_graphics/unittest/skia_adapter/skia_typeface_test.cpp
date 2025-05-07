@@ -15,27 +15,28 @@
 
 #include <cstddef>
 
-#include "gtest/gtest.h"
 #include "recording/draw_cmd.h"
 #include "skia_adapter/skia_typeface.h"
+#include "gtest/gtest.h"
 
 #include "text/text_blob.h"
-
 
 using namespace testing;
 using namespace testing::ext;
 
-#define HB_TAG(c1,c2,c3,c4) ((uint32_t)((((uint32_t)(c1)&0xFF)<<24)|(((uint32_t)(c2)&0xFF)<<16)|(((uint32_t)(c3)&0xFF)<<8)|((uint32_t)(c4)&0xFF)))
+#define HB_TAG(c1, c2, c3, c4)                                                 \
+  ((uint32_t)((((uint32_t)(c1)&0xFF) << 24) | (((uint32_t)(c2)&0xFF) << 16) |  \
+              (((uint32_t)(c3)&0xFF) << 8) | ((uint32_t)(c4)&0xFF)))
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 class SkiaTypefaceTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaTypefaceTest::SetUpTestCase() {}
@@ -49,11 +50,10 @@ void SkiaTypefaceTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, GetFamilyName001, TestSize.Level1)
-{
-    std::string s = "asd";
-    auto typeface1 = SkiaTypeface::MakeDefault();
-    typeface1->GetFamilyName();
+HWTEST_F(SkiaTypefaceTest, GetFamilyName001, TestSize.Level1) {
+  std::string s = "asd";
+  auto typeface1 = SkiaTypeface::MakeDefault();
+  typeface1->GetFamilyName();
 }
 
 /**
@@ -62,10 +62,9 @@ HWTEST_F(SkiaTypefaceTest, GetFamilyName001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, GetFontStyle001, TestSize.Level1)
-{
-    auto typeface1 = SkiaTypeface::MakeDefault();
-    typeface1->GetFontStyle();
+HWTEST_F(SkiaTypefaceTest, GetFontStyle001, TestSize.Level1) {
+  auto typeface1 = SkiaTypeface::MakeDefault();
+  typeface1->GetFontStyle();
 }
 
 /**
@@ -74,15 +73,14 @@ HWTEST_F(SkiaTypefaceTest, GetFontStyle001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, GetTableData001, TestSize.Level1)
-{
-    auto typeface1 = SkiaTypeface::MakeDefault();
-    auto tag = HB_TAG('n', 'a', 'm', 'e');
-    auto size = typeface1->GetTableSize(tag);
-    std::unique_ptr<char[]> tableData = nullptr;
-    tableData = std::make_unique<char[]>(size);
-    auto retTableData = typeface1->GetTableData(tag, 0, size, tableData.get());
-    ASSERT_TRUE(retTableData == size);
+HWTEST_F(SkiaTypefaceTest, GetTableData001, TestSize.Level1) {
+  auto typeface1 = SkiaTypeface::MakeDefault();
+  auto tag = HB_TAG('n', 'a', 'm', 'e');
+  auto size = typeface1->GetTableSize(tag);
+  std::unique_ptr<char[]> tableData = nullptr;
+  tableData = std::make_unique<char[]>(size);
+  auto retTableData = typeface1->GetTableData(tag, 0, size, tableData.get());
+  ASSERT_TRUE(retTableData == size);
 }
 
 /**
@@ -91,10 +89,9 @@ HWTEST_F(SkiaTypefaceTest, GetTableData001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, GetItalic001, TestSize.Level1)
-{
-    auto typeface1 = SkiaTypeface::MakeDefault();
-    ASSERT_TRUE(!typeface1->GetItalic());
+HWTEST_F(SkiaTypefaceTest, GetItalic001, TestSize.Level1) {
+  auto typeface1 = SkiaTypeface::MakeDefault();
+  ASSERT_TRUE(!typeface1->GetItalic());
 }
 
 /**
@@ -103,10 +100,9 @@ HWTEST_F(SkiaTypefaceTest, GetItalic001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, GetUniqueID001, TestSize.Level1)
-{
-    auto typeface = SkiaTypeface::MakeDefault();
-    ASSERT_TRUE(typeface->GetUniqueID() >= 0);
+HWTEST_F(SkiaTypefaceTest, GetUniqueID001, TestSize.Level1) {
+  auto typeface = SkiaTypeface::MakeDefault();
+  ASSERT_TRUE(typeface->GetUniqueID() >= 0);
 }
 
 /**
@@ -115,10 +111,9 @@ HWTEST_F(SkiaTypefaceTest, GetUniqueID001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, GetUnitsPerEm001, TestSize.Level1)
-{
-    auto typeface = SkiaTypeface::MakeDefault();
-    ASSERT_TRUE(typeface->GetUnitsPerEm() >= 0);
+HWTEST_F(SkiaTypefaceTest, GetUnitsPerEm001, TestSize.Level1) {
+  auto typeface = SkiaTypeface::MakeDefault();
+  ASSERT_TRUE(typeface->GetUnitsPerEm() >= 0);
 }
 
 /**
@@ -127,11 +122,11 @@ HWTEST_F(SkiaTypefaceTest, GetUnitsPerEm001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, SerializeTypeface001, TestSize.Level1)
-{
-    auto skTypeface = SkTypeface::MakeDefault();
-    ASSERT_TRUE(SkiaTypeface::SerializeTypeface(skTypeface.get(), nullptr) != nullptr);
-    ASSERT_TRUE(SkiaTypeface::SerializeTypeface(nullptr, nullptr) == nullptr);
+HWTEST_F(SkiaTypefaceTest, SerializeTypeface001, TestSize.Level1) {
+  auto skTypeface = SkTypeface::MakeDefault();
+  ASSERT_TRUE(SkiaTypeface::SerializeTypeface(skTypeface.get(), nullptr) !=
+              nullptr);
+  ASSERT_TRUE(SkiaTypeface::SerializeTypeface(nullptr, nullptr) == nullptr);
 }
 
 /**
@@ -140,10 +135,9 @@ HWTEST_F(SkiaTypefaceTest, SerializeTypeface001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, MakeFromName001, TestSize.Level1)
-{
-    FontStyle fontStyle;
-    ASSERT_TRUE(SkiaTypeface::MakeFromName("familyName", fontStyle) != nullptr);
+HWTEST_F(SkiaTypefaceTest, MakeFromName001, TestSize.Level1) {
+  FontStyle fontStyle;
+  ASSERT_TRUE(SkiaTypeface::MakeFromName("familyName", fontStyle) != nullptr);
 }
 
 /**
@@ -152,12 +146,11 @@ HWTEST_F(SkiaTypefaceTest, MakeFromName001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, MakeFromName002, TestSize.Level1)
-{
-    FontStyle fontStyle;
-    auto typeface = SkiaTypeface::MakeDefault();
-    ASSERT_TRUE(typeface != nullptr);
-    ASSERT_TRUE(SkiaTypeface::MakeFromName("familyName", fontStyle) != nullptr);
+HWTEST_F(SkiaTypefaceTest, MakeFromName002, TestSize.Level1) {
+  FontStyle fontStyle;
+  auto typeface = SkiaTypeface::MakeDefault();
+  ASSERT_TRUE(typeface != nullptr);
+  ASSERT_TRUE(SkiaTypeface::MakeFromName("familyName", fontStyle) != nullptr);
 }
 
 /**
@@ -166,9 +159,8 @@ HWTEST_F(SkiaTypefaceTest, MakeFromName002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, MakeFromFile001, TestSize.Level1)
-{
-    ASSERT_TRUE(SkiaTypeface::MakeFromFile("path", 0) == nullptr);
+HWTEST_F(SkiaTypefaceTest, MakeFromFile001, TestSize.Level1) {
+  ASSERT_TRUE(SkiaTypeface::MakeFromFile("path", 0) == nullptr);
 }
 
 /**
@@ -177,15 +169,16 @@ HWTEST_F(SkiaTypefaceTest, MakeFromFile001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, MakeFromFile002, TestSize.Level1)
-{
-    auto defaultTypeface = SkiaTypeface::MakeDefault();
-    ASSERT_NE(defaultTypeface, nullptr) ;
-    const char validPath[] = "resources/fonts/Em.ttf";
-    auto typefaceInvalidPath = SkiaTypeface::MakeFromFile("invalid/path/to/font.ttf", 0);
-    ASSERT_EQ(typefaceInvalidPath, nullptr);
-    auto typefaceInvalidIndex = SkiaTypeface::MakeFromFile(validPath, 99); // 索引99是一个无效的索引
-    ASSERT_EQ(typefaceInvalidIndex, nullptr);
+HWTEST_F(SkiaTypefaceTest, MakeFromFile002, TestSize.Level1) {
+  auto defaultTypeface = SkiaTypeface::MakeDefault();
+  ASSERT_NE(defaultTypeface, nullptr);
+  const char validPath[] = "resources/fonts/Em.ttf";
+  auto typefaceInvalidPath =
+      SkiaTypeface::MakeFromFile("invalid/path/to/font.ttf", 0);
+  ASSERT_EQ(typefaceInvalidPath, nullptr);
+  auto typefaceInvalidIndex =
+      SkiaTypeface::MakeFromFile(validPath, 99); // 索引99是一个无效的索引
+  ASSERT_EQ(typefaceInvalidIndex, nullptr);
 }
 
 /**
@@ -194,12 +187,11 @@ HWTEST_F(SkiaTypefaceTest, MakeFromFile002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, IsCustomTypeface001, TestSize.Level1)
-{
-    auto typeface1 = SkiaTypeface::MakeDefault();
-    ASSERT_TRUE(!typeface1->IsCustomTypeface());
-    auto typeface2 = SkiaTypeface(nullptr);
-    ASSERT_TRUE(!typeface2.IsCustomTypeface());
+HWTEST_F(SkiaTypefaceTest, IsCustomTypeface001, TestSize.Level1) {
+  auto typeface1 = SkiaTypeface::MakeDefault();
+  ASSERT_TRUE(!typeface1->IsCustomTypeface());
+  auto typeface2 = SkiaTypeface(nullptr);
+  ASSERT_TRUE(!typeface2.IsCustomTypeface());
 }
 
 /**
@@ -208,12 +200,11 @@ HWTEST_F(SkiaTypefaceTest, IsCustomTypeface001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, GetFamilyName002, TestSize.Level1)
-{
-    auto typeface = SkiaTypeface::MakeDefault();
-    ASSERT_TRUE(typeface != nullptr);
-    std::string familyNameFromMethod = typeface->GetFamilyName();
-    ASSERT_FALSE(familyNameFromMethod.empty());
+HWTEST_F(SkiaTypefaceTest, GetFamilyName002, TestSize.Level1) {
+  auto typeface = SkiaTypeface::MakeDefault();
+  ASSERT_TRUE(typeface != nullptr);
+  std::string familyNameFromMethod = typeface->GetFamilyName();
+  ASSERT_FALSE(familyNameFromMethod.empty());
 }
 
 /**
@@ -222,13 +213,12 @@ HWTEST_F(SkiaTypefaceTest, GetFamilyName002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, GetFontStyle002, TestSize.Level1)
-{
-    FontStyle expectedStyle;
-    auto typeface = SkiaTypeface::MakeDefault();
-    ASSERT_NE(typeface, nullptr);
-    FontStyle fontStyle = typeface->GetFontStyle();
-    EXPECT_EQ(expectedStyle, fontStyle);
+HWTEST_F(SkiaTypefaceTest, GetFontStyle002, TestSize.Level1) {
+  FontStyle expectedStyle;
+  auto typeface = SkiaTypeface::MakeDefault();
+  ASSERT_NE(typeface, nullptr);
+  FontStyle fontStyle = typeface->GetFontStyle();
+  EXPECT_EQ(expectedStyle, fontStyle);
 }
 
 /**
@@ -237,12 +227,11 @@ HWTEST_F(SkiaTypefaceTest, GetFontStyle002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, GetTableSize001, TestSize.Level1)
-{
-    auto typeface = std::make_shared<Typeface>(nullptr);
-    auto tag = HB_TAG('n', 'a', 'm', 'e');
-    auto size = typeface->GetTableSize(tag);
-    EXPECT_EQ(size, 0u);
+HWTEST_F(SkiaTypefaceTest, GetTableSize001, TestSize.Level1) {
+  auto typeface = std::make_shared<Typeface>(nullptr);
+  auto tag = HB_TAG('n', 'a', 'm', 'e');
+  auto size = typeface->GetTableSize(tag);
+  EXPECT_EQ(size, 0u);
 }
 
 /**
@@ -251,15 +240,14 @@ HWTEST_F(SkiaTypefaceTest, GetTableSize001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, GetTableData002, TestSize.Level1)
-{
-    auto typeface = std::make_shared<Typeface>(nullptr);
-    auto tag = HB_TAG('n', 'a', 'm', 'e');
-    auto size = typeface->GetTableSize(tag);
-    std::unique_ptr<char[]> tableData = nullptr;
-    tableData = std::make_unique<char[]>(size);
-    auto retTableData = typeface->GetTableData(tag, 0, size, tableData.get());
-    ASSERT_TRUE(retTableData == size);
+HWTEST_F(SkiaTypefaceTest, GetTableData002, TestSize.Level1) {
+  auto typeface = std::make_shared<Typeface>(nullptr);
+  auto tag = HB_TAG('n', 'a', 'm', 'e');
+  auto size = typeface->GetTableSize(tag);
+  std::unique_ptr<char[]> tableData = nullptr;
+  tableData = std::make_unique<char[]>(size);
+  auto retTableData = typeface->GetTableData(tag, 0, size, tableData.get());
+  ASSERT_TRUE(retTableData == size);
 }
 
 /**
@@ -268,11 +256,10 @@ HWTEST_F(SkiaTypefaceTest, GetTableData002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, GetItalic002, TestSize.Level1)
-{
-    auto typeface = SkiaTypeface::MakeDefault();
-    ASSERT_TRUE(typeface != nullptr);
-    ASSERT_TRUE(!typeface->GetItalic());
+HWTEST_F(SkiaTypefaceTest, GetItalic002, TestSize.Level1) {
+  auto typeface = SkiaTypeface::MakeDefault();
+  ASSERT_TRUE(typeface != nullptr);
+  ASSERT_TRUE(!typeface->GetItalic());
 }
 
 /**
@@ -281,10 +268,9 @@ HWTEST_F(SkiaTypefaceTest, GetItalic002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, GetUniqueID002, TestSize.Level1)
-{
-    auto typeface = std::make_shared<SkiaTypeface>(nullptr);
-    ASSERT_TRUE(typeface->GetUniqueID() == 0);
+HWTEST_F(SkiaTypefaceTest, GetUniqueID002, TestSize.Level1) {
+  auto typeface = std::make_shared<SkiaTypeface>(nullptr);
+  ASSERT_TRUE(typeface->GetUniqueID() == 0);
 }
 
 /**
@@ -293,10 +279,9 @@ HWTEST_F(SkiaTypefaceTest, GetUniqueID002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, GetUnitsPerEm002, TestSize.Level1)
-{
-    auto typeface = std::make_shared<SkiaTypeface>(nullptr);
-    ASSERT_TRUE(typeface->GetUnitsPerEm() == 0);
+HWTEST_F(SkiaTypefaceTest, GetUnitsPerEm002, TestSize.Level1) {
+  auto typeface = std::make_shared<SkiaTypeface>(nullptr);
+  ASSERT_TRUE(typeface->GetUnitsPerEm() == 0);
 }
 
 /**
@@ -305,12 +290,11 @@ HWTEST_F(SkiaTypefaceTest, GetUnitsPerEm002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, MakeClone001, TestSize.Level1)
-{
-    auto typeface = SkiaTypeface::MakeDefault();
-    ASSERT_TRUE(typeface != nullptr);
-    FontArguments skArgs;
-    ASSERT_TRUE(typeface->MakeClone(skArgs) != nullptr);
+HWTEST_F(SkiaTypefaceTest, MakeClone001, TestSize.Level1) {
+  auto typeface = SkiaTypeface::MakeDefault();
+  ASSERT_TRUE(typeface != nullptr);
+  FontArguments skArgs;
+  ASSERT_TRUE(typeface->MakeClone(skArgs) != nullptr);
 }
 
 /**
@@ -319,12 +303,11 @@ HWTEST_F(SkiaTypefaceTest, MakeClone001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, GetSkTypeface002, TestSize.Level1)
-{
-    auto typeface = SkTypeface::MakeDefault();
-    auto skiatypeface = SkiaTypeface(typeface);
-    ASSERT_TRUE(typeface != nullptr);
-    ASSERT_TRUE(skiatypeface.GetSkTypeface() != nullptr);
+HWTEST_F(SkiaTypefaceTest, GetSkTypeface002, TestSize.Level1) {
+  auto typeface = SkTypeface::MakeDefault();
+  auto skiatypeface = SkiaTypeface(typeface);
+  ASSERT_TRUE(typeface != nullptr);
+  ASSERT_TRUE(skiatypeface.GetSkTypeface() != nullptr);
 }
 
 /**
@@ -333,11 +316,10 @@ HWTEST_F(SkiaTypefaceTest, GetSkTypeface002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, MakeDefault001, TestSize.Level1)
-{
-    auto typeface = SkiaTypeface::MakeDefault();
-    ASSERT_TRUE(typeface != nullptr);
-    ASSERT_TRUE(SkiaTypeface::MakeDefault() != nullptr);
+HWTEST_F(SkiaTypefaceTest, MakeDefault001, TestSize.Level1) {
+  auto typeface = SkiaTypeface::MakeDefault();
+  ASSERT_TRUE(typeface != nullptr);
+  ASSERT_TRUE(SkiaTypeface::MakeDefault() != nullptr);
 }
 
 /**
@@ -346,16 +328,18 @@ HWTEST_F(SkiaTypefaceTest, MakeDefault001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, MakeFromStream001, TestSize.Level1)
-{
-    std::unique_ptr<MemoryStream> memoryStream = std::make_unique<MemoryStream>();
-    uint8_t fontData[] = "Mock font data";
-    size_t fontDataSize = sizeof(fontData);
-    memoryStream = std::make_unique<MemoryStream>(reinterpret_cast<const void*>(fontData), fontDataSize, true);
-    std::shared_ptr<Typeface> typefaceWithData = SkiaTypeface::MakeFromStream(std::move(memoryStream), 0);
-    ASSERT_EQ(typefaceWithData, nullptr);
-    std::shared_ptr<Typeface> typefaceEmptyStream = SkiaTypeface::MakeFromStream(std::make_unique<MemoryStream>(), 0);
-    ASSERT_EQ(typefaceEmptyStream, nullptr);
+HWTEST_F(SkiaTypefaceTest, MakeFromStream001, TestSize.Level1) {
+  std::unique_ptr<MemoryStream> memoryStream = std::make_unique<MemoryStream>();
+  uint8_t fontData[] = "Mock font data";
+  size_t fontDataSize = sizeof(fontData);
+  memoryStream = std::make_unique<MemoryStream>(
+      reinterpret_cast<const void *>(fontData), fontDataSize, true);
+  std::shared_ptr<Typeface> typefaceWithData =
+      SkiaTypeface::MakeFromStream(std::move(memoryStream), 0);
+  ASSERT_EQ(typefaceWithData, nullptr);
+  std::shared_ptr<Typeface> typefaceEmptyStream =
+      SkiaTypeface::MakeFromStream(std::make_unique<MemoryStream>(), 0);
+  ASSERT_EQ(typefaceEmptyStream, nullptr);
 }
 
 /**
@@ -364,16 +348,16 @@ HWTEST_F(SkiaTypefaceTest, MakeFromStream001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, DeserializeTypeface001, TestSize.Level1)
-{
-    constexpr size_t SOME_SIZE = 5; // 5 SOME_SIZE
-    const uint8_t validData[SOME_SIZE] = { 0x01, 0x02, 0x03, 0x04, 0x05 };
-    const uint8_t* dataPtr = validData;
-    auto typeface = SkiaTypeface::MakeDefault();
-    ASSERT_NE(typeface, nullptr);
-    ASSERT_TRUE(dataPtr != nullptr);
-    ASSERT_TRUE(
-        SkiaTypeface::DeserializeTypeface(reinterpret_cast<const void*>(validData), SOME_SIZE, nullptr) == nullptr);
+HWTEST_F(SkiaTypefaceTest, DeserializeTypeface001, TestSize.Level1) {
+  constexpr size_t SOME_SIZE = 5; // 5 SOME_SIZE
+  const uint8_t validData[SOME_SIZE] = {0x01, 0x02, 0x03, 0x04, 0x05};
+  const uint8_t *dataPtr = validData;
+  auto typeface = SkiaTypeface::MakeDefault();
+  ASSERT_NE(typeface, nullptr);
+  ASSERT_TRUE(dataPtr != nullptr);
+  ASSERT_TRUE(SkiaTypeface::DeserializeTypeface(
+                  reinterpret_cast<const void *>(validData), SOME_SIZE,
+                  nullptr) == nullptr);
 }
 
 /**
@@ -382,15 +366,15 @@ HWTEST_F(SkiaTypefaceTest, DeserializeTypeface001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, SerializeTypeface002, TestSize.Level1)
-{
-    auto skTypeface = SkTypeface::MakeDefault();
-    bool isCustomTypeface = true;
-    std::shared_ptr<Drawing::Typeface> typeface = nullptr;
-    TextBlob::Context customContext { typeface, isCustomTypeface };
-    auto serializedData = SkiaTypeface::SerializeTypeface(skTypeface.get(), &customContext);
-    ASSERT_TRUE(serializedData != nullptr);
-    ASSERT_TRUE(customContext.GetTypeface() == nullptr);
+HWTEST_F(SkiaTypefaceTest, SerializeTypeface002, TestSize.Level1) {
+  auto skTypeface = SkTypeface::MakeDefault();
+  bool isCustomTypeface = true;
+  std::shared_ptr<Drawing::Typeface> typeface = nullptr;
+  TextBlob::Context customContext{typeface, isCustomTypeface};
+  auto serializedData =
+      SkiaTypeface::SerializeTypeface(skTypeface.get(), &customContext);
+  ASSERT_TRUE(serializedData != nullptr);
+  ASSERT_TRUE(customContext.GetTypeface() == nullptr);
 }
 
 /**
@@ -399,14 +383,14 @@ HWTEST_F(SkiaTypefaceTest, SerializeTypeface002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, SerializeTypeface003, TestSize.Level1)
-{
-    auto skTypeface = SkTypeface::MakeDefault();
-    bool isCustomTypeface = true;
-    TextBlob::Context customContext { nullptr, isCustomTypeface };
-    auto serializedDataNull = SkiaTypeface::SerializeTypeface(nullptr, &customContext);
-    ASSERT_TRUE(serializedDataNull == nullptr);
-    ASSERT_TRUE(customContext.GetTypeface() == nullptr);
+HWTEST_F(SkiaTypefaceTest, SerializeTypeface003, TestSize.Level1) {
+  auto skTypeface = SkTypeface::MakeDefault();
+  bool isCustomTypeface = true;
+  TextBlob::Context customContext{nullptr, isCustomTypeface};
+  auto serializedDataNull =
+      SkiaTypeface::SerializeTypeface(nullptr, &customContext);
+  ASSERT_TRUE(serializedDataNull == nullptr);
+  ASSERT_TRUE(customContext.GetTypeface() == nullptr);
 }
 
 /**
@@ -415,13 +399,12 @@ HWTEST_F(SkiaTypefaceTest, SerializeTypeface003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, Deserialize001, TestSize.Level1)
-{
-    const void* data = reinterpret_cast<const void*>("test_data");
-    size_t dataSize = sizeof(data);
-    auto typeface = SkiaTypeface::MakeDefault();
-    ASSERT_NE(typeface, nullptr);
-    ASSERT_TRUE(SkiaTypeface::Deserialize(data, dataSize) == nullptr);
+HWTEST_F(SkiaTypefaceTest, Deserialize001, TestSize.Level1) {
+  const void *data = reinterpret_cast<const void *>("test_data");
+  size_t dataSize = sizeof(data);
+  auto typeface = SkiaTypeface::MakeDefault();
+  ASSERT_NE(typeface, nullptr);
+  ASSERT_TRUE(SkiaTypeface::Deserialize(data, dataSize) == nullptr);
 }
 
 /**
@@ -430,11 +413,10 @@ HWTEST_F(SkiaTypefaceTest, Deserialize001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:I91EDT
  */
-HWTEST_F(SkiaTypefaceTest, Serialize001, TestSize.Level1)
-{
-    auto typeface = SkiaTypeface::MakeDefault();
-    ASSERT_NE(typeface, nullptr);
-    ASSERT_TRUE(typeface->Serialize() != nullptr);
+HWTEST_F(SkiaTypefaceTest, Serialize001, TestSize.Level1) {
+  auto typeface = SkiaTypeface::MakeDefault();
+  ASSERT_NE(typeface, nullptr);
+  ASSERT_TRUE(typeface->Serialize() != nullptr);
 }
 } // namespace Drawing
 } // namespace Rosen

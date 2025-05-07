@@ -21,11 +21,11 @@
 #endif
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/image/image_layout_property.h"
+#include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/security_component/security_component_accessibility_property.h"
 #include "core/components_ng/pattern/security_component/security_component_layout_algorithm.h"
 #include "core/components_ng/pattern/security_component/security_component_layout_property.h"
 #include "core/components_ng/pattern/security_component/security_component_paint_property.h"
-#include "core/components_ng/pattern/pattern.h"
 
 namespace OHOS::Ace::NG {
 class InspectorFilter;
@@ -35,101 +35,107 @@ constexpr uint64_t MAX_REGISTER_WAITING_TIME = 3000; // 3000ms
 constexpr int32_t MAX_RETRY_TIMES = 3;
 constexpr int64_t REGISTER_RETRY_INTERVAL = 30; // 30ms
 
-static inline RefPtr<FrameNode> GetSecCompChildNode(RefPtr<FrameNode>& parent, const std::string& tag)
-{
-    for (const auto& child : parent->GetChildren()) {
-        auto node = AceType::DynamicCast<FrameNode, UINode>(child);
-        CHECK_NULL_RETURN(node, nullptr);
-        if (node->GetTag() == tag) {
-            return node;
-        }
+static inline RefPtr<FrameNode> GetSecCompChildNode(RefPtr<FrameNode> &parent,
+                                                    const std::string &tag) {
+  for (const auto &child : parent->GetChildren()) {
+    auto node = AceType::DynamicCast<FrameNode, UINode>(child);
+    CHECK_NULL_RETURN(node, nullptr);
+    if (node->GetTag() == tag) {
+      return node;
     }
-    return nullptr;
+  }
+  return nullptr;
 }
 
-static inline RefPtr<FrameNode> GetCurSecCompChildNode(const std::string& tag)
-{
-    auto frameNode = AceType::Claim(ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    CHECK_NULL_RETURN(frameNode, nullptr);
-    return GetSecCompChildNode(frameNode, tag);
+static inline RefPtr<FrameNode> GetCurSecCompChildNode(const std::string &tag) {
+  auto frameNode =
+      AceType::Claim(ViewStackProcessor::GetInstance()->GetMainFrameNode());
+  CHECK_NULL_RETURN(frameNode, nullptr);
+  return GetSecCompChildNode(frameNode, tag);
 }
 
 class SecurityComponentPattern : public Pattern {
-    DECLARE_ACE_TYPE(SecurityComponentPattern, Pattern);
+  DECLARE_ACE_TYPE(SecurityComponentPattern, Pattern);
 
 public:
-    SecurityComponentPattern();
-    ~SecurityComponentPattern() override;
+  SecurityComponentPattern();
+  ~SecurityComponentPattern() override;
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<SecurityComponentLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<SecurityComponentLayoutProperty>();
+  }
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<SecurityComponentPaintProperty>();
-    }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<SecurityComponentPaintProperty>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<SecurityComponentLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<SecurityComponentLayoutAlgorithm>();
+  }
 
-    RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
-    {
-        return MakeRefPtr<SecurityComponentAccessibilityProperty>();
-    }
+  RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override {
+    return MakeRefPtr<SecurityComponentAccessibilityProperty>();
+  }
 
-    FocusPattern GetFocusPattern() const override;
+  FocusPattern GetFocusPattern() const override;
 
-    void OnWindowHide() override;
-    void OnWindowShow() override;
+  void OnWindowHide() override;
+  void OnWindowShow() override;
 
-    SecurityComponentRegisterStatus regStatus_ = SecurityComponentRegisterStatus::UNREGISTERED;
-    std::timed_mutex regMutex_;
-    int32_t scId_ = -1;
-    bool isAppear_ = true;
+  SecurityComponentRegisterStatus regStatus_ =
+      SecurityComponentRegisterStatus::UNREGISTERED;
+  std::timed_mutex regMutex_;
+  int32_t scId_ = -1;
+  bool isAppear_ = true;
 
 protected:
-    void InitOnTouch(RefPtr<FrameNode>& secCompNode);
-    void InitOnKeyEvent(RefPtr<FrameNode>& secCompNode);
-    bool OnKeyEvent(const KeyEvent& event);
-    void OnTouch(const TouchEventInfo& info);
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
-    void OnModifyDone() override;
-    void SetNodeHitTestMode(RefPtr<FrameNode>& node, HitTestMode mode);
-    void InitOnClick(RefPtr<FrameNode>& secCompNode, RefPtr<FrameNode>& icon,
-        RefPtr<FrameNode>& text, RefPtr<FrameNode>& button);
-    void InitAppearCallback(RefPtr<FrameNode>& frameNode);
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
-    void ToJsonValueRect(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const;
-    bool IsParentMenu(RefPtr<FrameNode>& secCompNode);
+  void InitOnTouch(RefPtr<FrameNode> &secCompNode);
+  void InitOnKeyEvent(RefPtr<FrameNode> &secCompNode);
+  bool OnKeyEvent(const KeyEvent &event);
+  void OnTouch(const TouchEventInfo &info);
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
+  void OnModifyDone() override;
+  void SetNodeHitTestMode(RefPtr<FrameNode> &node, HitTestMode mode);
+  void InitOnClick(RefPtr<FrameNode> &secCompNode, RefPtr<FrameNode> &icon,
+                   RefPtr<FrameNode> &text, RefPtr<FrameNode> &button);
+  void InitAppearCallback(RefPtr<FrameNode> &frameNode);
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
+  void ToJsonValueRect(std::unique_ptr<JsonValue> &json,
+                       const InspectorFilter &filter) const;
+  bool IsParentMenu(RefPtr<FrameNode> &secCompNode);
+
 private:
-    void HandleClickEventFromTouch(const TouchEventInfo& info);
-    void UpdateIconProperty(RefPtr<FrameNode>& scNode, RefPtr<FrameNode>& iconNode);
-    void UpdateTextProperty(RefPtr<FrameNode>& scNode, RefPtr<FrameNode>& textNode);
-    void UpdateButtonProperty(RefPtr<FrameNode>& scNode, RefPtr<FrameNode>& buttonNode);
+  void HandleClickEventFromTouch(const TouchEventInfo &info);
+  void UpdateIconProperty(RefPtr<FrameNode> &scNode,
+                          RefPtr<FrameNode> &iconNode);
+  void UpdateTextProperty(RefPtr<FrameNode> &scNode,
+                          RefPtr<FrameNode> &textNode);
+  void UpdateButtonProperty(RefPtr<FrameNode> &scNode,
+                            RefPtr<FrameNode> &buttonNode);
 #ifdef SECURITY_COMPONENT_ENABLE
-    void RegisterSecurityComponent();
-    void RegisterSecurityComponentRetry();
-    void UnregisterSecurityComponent();
-    int32_t ReportSecurityComponentClickEvent(GestureEvent& event);
-    int32_t ReportSecurityComponentClickEvent(const KeyEvent& event);
-    void DoTriggerOnclick(int32_t result);
-    void DelayReleaseNode(RefPtr<FrameNode>& node);
-    std::function<int32_t(int32_t)> CreateFirstUseDialogCloseFunc(
-        RefPtr<FrameNode>& frameNode, RefPtr<PipelineContext>& pipeline, const std::string& taskName);
+  void RegisterSecurityComponent();
+  void RegisterSecurityComponentRetry();
+  void UnregisterSecurityComponent();
+  int32_t ReportSecurityComponentClickEvent(GestureEvent &event);
+  int32_t ReportSecurityComponentClickEvent(const KeyEvent &event);
+  void DoTriggerOnclick(int32_t result);
+  void DelayReleaseNode(RefPtr<FrameNode> &node);
+  std::function<int32_t(int32_t)>
+  CreateFirstUseDialogCloseFunc(RefPtr<FrameNode> &frameNode,
+                                RefPtr<PipelineContext> &pipeline,
+                                const std::string &taskName);
 #endif
-    std::unique_ptr<Offset> lastTouchOffset_;
-    RefPtr<ClickEvent> clickListener_;
-    RefPtr<TouchEventImpl> onTouchListener_;
-    bool isSetOnKeyEvent = false;
-    bool isAppearCallback_ = false;
+  std::unique_ptr<Offset> lastTouchOffset_;
+  RefPtr<ClickEvent> clickListener_;
+  RefPtr<TouchEventImpl> onTouchListener_;
+  bool isSetOnKeyEvent = false;
+  bool isAppearCallback_ = false;
 #ifdef SECURITY_COMPONENT_ENABLE
-    std::shared_ptr<AppExecFwk::EventHandler> uiEventHandler_ = nullptr;
+  std::shared_ptr<AppExecFwk::EventHandler> uiEventHandler_ = nullptr;
 #endif
-    ACE_DISALLOW_COPY_AND_MOVE(SecurityComponentPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(SecurityComponentPattern);
 };
 } // namespace OHOS::Ace::NG
 

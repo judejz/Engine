@@ -19,54 +19,53 @@
 #include "platform/ohos/rs_render_service_connect_hub.h"
 #endif
 #include "rs_trace.h"
-#include "ui/rs_ui_director.h"
 #include "sandbox_utils.h"
+#include "ui/rs_ui_director.h"
 
 namespace OHOS {
 namespace Rosen {
 #ifdef OHOS_PLATFORM
 static sptr<RSApplicationAgentImpl> gRSApplicationAgentImplInstance;
 #endif
-RSApplicationAgentImpl* RSApplicationAgentImpl::Instance()
-{
+RSApplicationAgentImpl *RSApplicationAgentImpl::Instance() {
 #ifdef OHOS_PLATFORM
+  if (gRSApplicationAgentImplInstance == nullptr) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (gRSApplicationAgentImplInstance == nullptr) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (gRSApplicationAgentImplInstance == nullptr) {
-            gRSApplicationAgentImplInstance = new RSApplicationAgentImpl();
-        }
+      gRSApplicationAgentImplInstance = new RSApplicationAgentImpl();
     }
-    return gRSApplicationAgentImplInstance.GetRefPtr();
+  }
+  return gRSApplicationAgentImplInstance.GetRefPtr();
 #else
-    return nullptr;
+  return nullptr;
 #endif
 }
 
-void RSApplicationAgentImpl::RegisterRSApplicationAgent()
-{
-    static bool isRegistered = false;
-    if (isRegistered) {
-        return;
-    }
-    isRegistered = true;
+void RSApplicationAgentImpl::RegisterRSApplicationAgent() {
+  static bool isRegistered = false;
+  if (isRegistered) {
+    return;
+  }
+  isRegistered = true;
 #ifdef ROSEN_OHOS
-    RSRenderServiceConnectHub::SetOnConnectCallback(
-        [weakThis = wptr<RSApplicationAgentImpl>(this)](sptr<RSIRenderServiceConnection>& conn) {
-            sptr<IApplicationAgent> appSptr = weakThis.promote();
-            if (appSptr == nullptr) {
-                return;
-            }
-            conn->RegisterApplicationAgent(GetRealPid(), appSptr);
-        });
+  RSRenderServiceConnectHub::SetOnConnectCallback(
+      [weakThis = wptr<RSApplicationAgentImpl>(this)](
+          sptr<RSIRenderServiceConnection> &conn) {
+        sptr<IApplicationAgent> appSptr = weakThis.promote();
+        if (appSptr == nullptr) {
+          return;
+        }
+        conn->RegisterApplicationAgent(GetRealPid(), appSptr);
+      });
 #endif
 }
 
 #ifdef ROSEN_OHOS
-void RSApplicationAgentImpl::OnTransaction(std::shared_ptr<RSTransactionData> transactionData)
-{
-    RS_TRACE_NAME("RSApplicationAgentImpl::OnTransaction");
-    RSUIDirector::RecvMessages(transactionData);
+void RSApplicationAgentImpl::OnTransaction(
+    std::shared_ptr<RSTransactionData> transactionData) {
+  RS_TRACE_NAME("RSApplicationAgentImpl::OnTransaction");
+  RSUIDirector::RecvMessages(transactionData);
 }
 #endif
-}
-}
+} // namespace Rosen
+} // namespace OHOS

@@ -30,22 +30,22 @@ class AnimationCallback;
 
 class RSC_EXPORT RSAnimationGroup : public RSAnimation {
 public:
-    RSAnimationGroup() = default;
-    ~RSAnimationGroup() = default;
+  RSAnimationGroup() = default;
+  ~RSAnimationGroup() = default;
 
-    void AddAnimation(const std::shared_ptr<RSAnimation>& animation);
-    void RemoveAnimation(const std::shared_ptr<RSAnimation>& animation);
+  void AddAnimation(const std::shared_ptr<RSAnimation> &animation);
+  void RemoveAnimation(const std::shared_ptr<RSAnimation> &animation);
 
 protected:
-    void OnStart() override;
-    void OnPause() override;
-    void OnResume() override;
-    void OnFinish() override;
-    void OnReverse() override;
-    void OnSetFraction(float fraction) override;
-    PropertyId GetPropertyId() const override;
+  void OnStart() override;
+  void OnPause() override;
+  void OnResume() override;
+  void OnFinish() override;
+  void OnReverse() override;
+  void OnSetFraction(float fraction) override;
+  PropertyId GetPropertyId() const override;
 
-    std::list<std::shared_ptr<RSAnimation>> animations_;
+  std::list<std::shared_ptr<RSAnimation>> animations_;
 };
 } // namespace Rosen
 } // namespace OHOS

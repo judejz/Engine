@@ -26,19 +26,20 @@
 
 namespace OHOS::Ace::NG {
 
-inline RefPtr<NavigationBarTheme> NavigationGetTheme()
-{
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_RETURN(pipeline, nullptr);
-    auto theme = pipeline->GetTheme<NavigationBarTheme>();
-    return theme;
+inline RefPtr<NavigationBarTheme> NavigationGetTheme() {
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_RETURN(pipeline, nullptr);
+  auto theme = pipeline->GetTheme<NavigationBarTheme>();
+  return theme;
 }
 
 // TODO：move some items to theme
 // title bar back button
-constexpr const char* BACK_BUTTON = "Back";
-constexpr InternalResource::ResourceId BACK_ICON = InternalResource::ResourceId::IC_BACK;
-constexpr InternalResource::ResourceId MORE_ICON = InternalResource::ResourceId::IC_MORE;
+constexpr const char *BACK_BUTTON = "Back";
+constexpr InternalResource::ResourceId BACK_ICON =
+    InternalResource::ResourceId::IC_BACK;
+constexpr InternalResource::ResourceId MORE_ICON =
+    InternalResource::ResourceId::IC_MORE;
 // title bar and tool bar, bar item
 constexpr float BAR_ITEM_WIDTH = 40.0f;
 constexpr float BAR_ITEM_HEIGHT = 60.0f;
@@ -52,11 +53,12 @@ constexpr float SINGLE_PAGE_MAXIMUM_WIDTH = 720.0f;
 constexpr Dimension MAX_TITLE_FONT_SIZE = 30.0_vp;
 constexpr Dimension MIN_TITLE_FONT_SIZE = 20.0_vp;
 constexpr Dimension MIN_ADAPT_TITLE_FONT_SIZE = 14.0_vp;
-constexpr const char* TITLE_MAIN = "MainOnly";
-constexpr const char* TITLE_MAIN_WITH_SUB = "MainWithSub";
+constexpr const char *TITLE_MAIN = "MainOnly";
+constexpr const char *TITLE_MAIN_WITH_SUB = "MainWithSub";
 
 // subtitle
-constexpr Dimension SUBTITLE_FONT_SIZE = 14.0_vp; // ohos_id_text_size_sub_title3
+constexpr Dimension SUBTITLE_FONT_SIZE =
+    14.0_vp; // ohos_id_text_size_sub_title3
 constexpr Dimension SUBTITLE_HEIGHT = 26.0_vp;
 constexpr Dimension MIN_ADAPT_SUBTITLE_FONT_SIZE = 10.0_vp;
 // back button
@@ -89,8 +91,10 @@ constexpr Dimension DEFAULT_MIN_CONTENT_WIDTH = 360.0_vp;
 // navBar
 constexpr Dimension FULL_SINGLE_LINE_TITLEBAR_HEIGHT = 112.0_vp;
 constexpr Dimension FULL_DOUBLE_LINE_TITLEBAR_HEIGHT = 138.0_vp;
-constexpr Dimension NAV_HORIZONTAL_MARGIN_L = 16.0_vp; // ohos_id_elements_margin_horizontal_l
-constexpr Dimension NAV_HORIZONTAL_MARGIN_M = 8.0_vp;  // ohos_id_elements_margin_horizontal_m
+constexpr Dimension NAV_HORIZONTAL_MARGIN_L =
+    16.0_vp; // ohos_id_elements_margin_horizontal_l
+constexpr Dimension NAV_HORIZONTAL_MARGIN_M =
+    8.0_vp; // ohos_id_elements_margin_horizontal_m
 constexpr Dimension MENU_ITEM_PADDING = 24.0_vp;
 constexpr Dimension MENU_ITEM_SIZE = 48.0_vp;
 constexpr Dimension BUTTON_PADDING = 12.0_vp;
@@ -118,113 +122,112 @@ constexpr char NAVIGATION_PAGE_PATH[] = "pagePath";
 constexpr char IS_USER_CREATE_STACK[] = "isUserCreateStack";
 
 // navigation/navdestination Field
-constexpr const char* NAV_FIELD = "__NavigationField__";
-constexpr const char* DES_FIELD = "__NavdestinationField__";
+constexpr const char *NAV_FIELD = "__NavigationField__";
+constexpr const char *DES_FIELD = "__NavdestinationField__";
 
 // font scale
 constexpr float STANDARD_FONT_SCALE = 1.0f;
 
 enum class NavToolbarItemStatus {
-    NORMAL = 0,
-    DISABLED,
-    ACTIVE,
+  NORMAL = 0,
+  DISABLED,
+  ACTIVE,
 };
 
 // appbar menu item and toolbar item configuration
 struct BarItem {
-    std::optional<std::string> text;
-    std::optional<std::string> icon;
-    std::optional<std::function<void(WeakPtr<NG::FrameNode>)>> iconSymbol;
-    std::optional<bool> isEnabled;
-    std::function<void()> action;
-    NavToolbarItemStatus status;
-    std::optional<std::string> activeIcon;
-    std::optional<std::function<void(WeakPtr<NG::FrameNode>)>> activeIconSymbol;
-    std::string ToString() const
-    {
-        std::string result;
-        result.append("text: ");
-        result.append(text.value_or("na"));
-        result.append(", icon: ");
-        result.append(icon.value_or("na"));
-        return result;
-    }
+  std::optional<std::string> text;
+  std::optional<std::string> icon;
+  std::optional<std::function<void(WeakPtr<NG::FrameNode>)>> iconSymbol;
+  std::optional<bool> isEnabled;
+  std::function<void()> action;
+  NavToolbarItemStatus status;
+  std::optional<std::string> activeIcon;
+  std::optional<std::function<void(WeakPtr<NG::FrameNode>)>> activeIconSymbol;
+  std::string ToString() const {
+    std::string result;
+    result.append("text: ");
+    result.append(text.value_or("na"));
+    result.append(", icon: ");
+    result.append(icon.value_or("na"));
+    return result;
+  }
 };
 
 enum class ToolbarIconStatus {
-    INITIAL = 0,
-    ACTIVE,
+  INITIAL = 0,
+  ACTIVE,
 };
 
 enum class TitleBarChildType {
-    TITLE = 0,
-    SUBTITLE,
-    MENU,
+  TITLE = 0,
+  SUBTITLE,
+  MENU,
 };
 
 enum class NavigationTitleMode {
-    FREE = 0,
-    FULL,
-    MINI,
+  FREE = 0,
+  FULL,
+  MINI,
 };
 
 enum class NavigationMode {
-    STACK = 0,
-    SPLIT,
-    AUTO,
+  STACK = 0,
+  SPLIT,
+  AUTO,
 };
 
 enum class NavBarPosition {
-    START = 0,
-    END,
+  START = 0,
+  END,
 };
 
 enum class NavDestinationMode {
-    STANDARD = 0,
-    DIALOG,
+  STANDARD = 0,
+  DIALOG,
 };
 
 enum class ChildNodeOperation {
-    ADD,
-    // remove case only used for back button
-    REMOVE,
-    REPLACE,
-    NONE
+  ADD,
+  // remove case only used for back button
+  REMOVE,
+  REPLACE,
+  NONE
 };
 
 enum class BarStyle {
-    STANDARD = 0,
-    STACK,
+  STANDARD = 0,
+  STACK,
 };
 
 enum class TitleBarParentType { NAVBAR, NAV_DESTINATION };
 
 enum class NavRouteMode {
-    PUSH_WITH_RECREATE = 0,
-    PUSH,
-    REPLACE,
+  PUSH_WITH_RECREATE = 0,
+  PUSH,
+  REPLACE,
 };
 
 enum class NavigationOperation {
-    PUSH = 1,
-    POP,
-    REPLACE,
+  PUSH = 1,
+  POP,
+  REPLACE,
 };
 
 enum NavDestinationLifecycle {
-    ON_WILL_APPEAR,
-    ON_APPEAR,
-    ON_WILL_SHOW,
-    ON_SHOW,
-    ON_WILL_HIDE,
-    ON_HIDE,
-    ON_WILL_DISAPPEAR,
-    ON_DISAPPEAR
+  ON_WILL_APPEAR,
+  ON_APPEAR,
+  ON_WILL_SHOW,
+  ON_SHOW,
+  ON_WILL_HIDE,
+  ON_HIDE,
+  ON_WILL_DISAPPEAR,
+  ON_DISAPPEAR
 };
 
 struct NavSafeArea {
-    float top = 0.0f;
-    float bottom = 0.0f;
+  float top = 0.0f;
+  float bottom = 0.0f;
 };
 
 } // namespace OHOS::Ace::NG

@@ -21,28 +21,25 @@
 
 namespace OHOS::Ace::NG {
 class IndexerAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(IndexerAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(IndexerAccessibilityProperty, AccessibilityProperty);
 
 public:
-    IndexerAccessibilityProperty() = default;
+  IndexerAccessibilityProperty() = default;
 
-    ~IndexerAccessibilityProperty() override = default;
+  ~IndexerAccessibilityProperty() override = default;
 
-    int32_t GetBeginIndex() const override
-    {
-        return 0;
-    }
+  int32_t GetBeginIndex() const override { return 0; }
 
-    int32_t GetCollectionItemCounts() const override;
+  int32_t GetCollectionItemCounts() const override;
 
-    int32_t GetCurrentIndex() const override;
+  int32_t GetCurrentIndex() const override;
 
-    int32_t GetEndIndex() const override;
+  int32_t GetEndIndex() const override;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(IndexerAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(IndexerAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

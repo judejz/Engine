@@ -21,19 +21,19 @@
 namespace OHOS::Rosen {
 class RSB_EXPORT RSEffectRenderParams : public RSRenderParams {
 public:
-    explicit RSEffectRenderParams(NodeId id);
-    ~RSEffectRenderParams() override = default;
-    void OnSync(const std::unique_ptr<RSRenderParams>& target) override;
+  explicit RSEffectRenderParams(NodeId id);
+  ~RSEffectRenderParams() override = default;
+  void OnSync(const std::unique_ptr<RSRenderParams> &target) override;
 
-    void SetCacheValid(bool valid);
-    bool GetCacheValid() const;
+  void SetCacheValid(bool valid);
+  bool GetCacheValid() const;
 
-    void SetHasEffectChildren(bool hasEffectChildren);
-    bool GetHasEffectChildren() const;
+  void SetHasEffectChildren(bool hasEffectChildren);
+  bool GetHasEffectChildren() const;
 
 private:
-    bool cacheValid_ = false;
-    bool hasEffectChildren_ = false;
+  bool cacheValid_ = false;
+  bool hasEffectChildren_ = false;
 };
 } // namespace OHOS::Rosen
 #endif // RENDER_SERVICE_BASE_PARAMS_RS_EFFECT_RENDER_PARAMS_H

@@ -27,58 +27,45 @@ struct PageNodeInfo;
 
 namespace OHOS::Ace {
 class PageNodeInfoWrap : public AceType {
-    DECLARE_ACE_TYPE(PageNodeInfoWrap, AceType);
+  DECLARE_ACE_TYPE(PageNodeInfoWrap, AceType);
 
 public:
-    static RefPtr<PageNodeInfoWrap> CreatePageNodeInfoWrap();
+  static RefPtr<PageNodeInfoWrap> CreatePageNodeInfoWrap();
 
-    virtual void SetId(int32_t id) {}
-    virtual int32_t GetId() const
-    {
-        return 0;
-    }
+  virtual void SetId(int32_t id) {}
+  virtual int32_t GetId() const { return 0; }
 
-    virtual void SetDepth(int32_t depth) {}
-    virtual int32_t GetDepth() const
-    {
-        return 0;
-    }
+  virtual void SetDepth(int32_t depth) {}
+  virtual int32_t GetDepth() const { return 0; }
 
-    virtual void SetAutoFillType(AceAutoFillType autoFillType) {}
-    virtual AceAutoFillType GetAutoFillType() const
-    {
-        return AceAutoFillType::ACE_UNSPECIFIED;
-    }
+  virtual void SetAutoFillType(AceAutoFillType autoFillType) {}
+  virtual AceAutoFillType GetAutoFillType() const {
+    return AceAutoFillType::ACE_UNSPECIFIED;
+  }
 
-    virtual void SetTag(const std::string& tag) {}
-    virtual const std::string& GetTag() const = 0;
+  virtual void SetTag(const std::string &tag) {}
+  virtual const std::string &GetTag() const = 0;
 
-    virtual void SetValue(const std::string& value) {}
-    virtual const std::string& GetValue() const = 0;
+  virtual void SetValue(const std::string &value) {}
+  virtual const std::string &GetValue() const = 0;
 
-    virtual void SetPlaceholder(const std::string& placeholder) {}
-    virtual const std::string& GetPlaceholder() const = 0;
+  virtual void SetPlaceholder(const std::string &placeholder) {}
+  virtual const std::string &GetPlaceholder() const = 0;
 
-    virtual void SetMetadata(const std::string& metadata) {}
-    virtual const std::string& GetMetadata() const = 0;
+  virtual void SetMetadata(const std::string &metadata) {}
+  virtual const std::string &GetMetadata() const = 0;
 
-    virtual void SetPasswordRules(const std::string& passwordRules) {}
-    virtual const std::string& GetPasswordRules() const = 0;
+  virtual void SetPasswordRules(const std::string &passwordRules) {}
+  virtual const std::string &GetPasswordRules() const = 0;
 
-    virtual void SetEnableAutoFill(bool enableAutoFill) {}
-    virtual bool GetEnableAutoFill() const
-    {
-        return false;
-    }
+  virtual void SetEnableAutoFill(bool enableAutoFill) {}
+  virtual bool GetEnableAutoFill() const { return false; }
 
-    virtual void SetIsFocus(bool isFocus) {}
-    virtual bool GetIsFocus() const
-    {
-        return false;
-    }
+  virtual void SetIsFocus(bool isFocus) {}
+  virtual bool GetIsFocus() const { return false; }
 
-    virtual void SetPageNodeRect(const NG::RectF& rect) {}
-    virtual const NG::RectF& GetPageNodeRect() const = 0;
+  virtual void SetPageNodeRect(const NG::RectF &rect) {}
+  virtual const NG::RectF &GetPageNodeRect() const = 0;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_PAGE_NODE_INFO_WRAP_H

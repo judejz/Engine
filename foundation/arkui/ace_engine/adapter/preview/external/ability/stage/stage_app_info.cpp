@@ -16,98 +16,62 @@
 #include "adapter/preview/external/ability/stage/stage_app_info.h"
 
 namespace OHOS::Ace {
-void StageAppInfo::Parse(const std::unique_ptr<JsonValue>& root)
-{
-    if (!root) {
-        LOGW("The information of stage model application is empty.");
-        return;
-    }
-    apiReleaseType_ = root->GetString("apiReleaseType");
-    bundleName_ = root->GetString("bundleName");
-    bundleType_ = root->GetString("bundleType");
-    icon_ = root->GetString("icon");
-    label_ = root->GetString("label");
-    vendor_ = root->GetString("vendor");
-    versionName_ = root->GetString("versionName");
-    debug_ = root->GetBool("debug", false);
-    distributedNotificationEnabled_ = root->GetBool("distributedNotificationEnabled", true);
-    iconId_ = root->GetUInt("iconId", 0);
-    labelId_ = root->GetUInt("labelId", 0);
-    minAPIVersion_ = root->GetUInt("minAPIVersion", 0);
-    targetAPIVersion_ = root->GetUInt("targetAPIVersion", 0);
-    versionCode_ = root->GetUInt("versionCode", 0);
+void StageAppInfo::Parse(const std::unique_ptr<JsonValue> &root) {
+  if (!root) {
+    LOGW("The information of stage model application is empty.");
+    return;
+  }
+  apiReleaseType_ = root->GetString("apiReleaseType");
+  bundleName_ = root->GetString("bundleName");
+  bundleType_ = root->GetString("bundleType");
+  icon_ = root->GetString("icon");
+  label_ = root->GetString("label");
+  vendor_ = root->GetString("vendor");
+  versionName_ = root->GetString("versionName");
+  debug_ = root->GetBool("debug", false);
+  distributedNotificationEnabled_ =
+      root->GetBool("distributedNotificationEnabled", true);
+  iconId_ = root->GetUInt("iconId", 0);
+  labelId_ = root->GetUInt("labelId", 0);
+  minAPIVersion_ = root->GetUInt("minAPIVersion", 0);
+  targetAPIVersion_ = root->GetUInt("targetAPIVersion", 0);
+  versionCode_ = root->GetUInt("versionCode", 0);
 }
 
-const std::string& StageAppInfo::GetApiReleaseType() const
-{
-    return apiReleaseType_;
+const std::string &StageAppInfo::GetApiReleaseType() const {
+  return apiReleaseType_;
 }
 
-const std::string& StageAppInfo::GetBundleName() const
-{
-    return bundleName_;
+const std::string &StageAppInfo::GetBundleName() const { return bundleName_; }
+
+const std::string &StageAppInfo::GetIcon() const { return icon_; }
+
+const std::string &StageAppInfo::GetLabel() const { return label_; }
+
+const std::string &StageAppInfo::GetVendor() const { return vendor_; }
+
+const std::string &StageAppInfo::GetVersionName() const { return versionName_; }
+
+bool StageAppInfo::GetDebug() const { return debug_; }
+
+bool StageAppInfo::GetDistributedNotificationEnabled() const {
+  return distributedNotificationEnabled_;
 }
 
-const std::string& StageAppInfo::GetIcon() const
-{
-    return icon_;
-}
+uint32_t StageAppInfo::GetIconId() const { return iconId_; }
 
-const std::string& StageAppInfo::GetLabel() const
-{
-    return label_;
-}
+uint32_t StageAppInfo::GetLabelId() const { return labelId_; }
 
-const std::string& StageAppInfo::GetVendor() const
-{
-    return vendor_;
-}
+uint32_t StageAppInfo::GetMinAPIVersion() const { return minAPIVersion_; }
 
-const std::string& StageAppInfo::GetVersionName() const
-{
-    return versionName_;
-}
+uint32_t StageAppInfo::GetTargetAPIVersion() const { return targetAPIVersion_; }
 
-bool StageAppInfo::GetDebug() const
-{
-    return debug_;
-}
+uint32_t StageAppInfo::GetVersionCode() const { return versionCode_; }
 
-bool StageAppInfo::GetDistributedNotificationEnabled() const
-{
-    return distributedNotificationEnabled_;
-}
-
-uint32_t StageAppInfo::GetIconId() const
-{
-    return iconId_;
-}
-
-uint32_t StageAppInfo::GetLabelId() const
-{
-    return labelId_;
-}
-
-uint32_t StageAppInfo::GetMinAPIVersion() const
-{
-    return minAPIVersion_;
-}
-
-uint32_t StageAppInfo::GetTargetAPIVersion() const
-{
-    return targetAPIVersion_;
-}
-
-uint32_t StageAppInfo::GetVersionCode() const
-{
-    return versionCode_;
-}
-
-bool StageAppInfo::IsInstallationFree() const
-{
-    if (bundleType_ == "atomicService") {
-        return true;
-    }
-    return false;
+bool StageAppInfo::IsInstallationFree() const {
+  if (bundleType_ == "atomicService") {
+    return true;
+  }
+  return false;
 }
 } // namespace OHOS::Ace

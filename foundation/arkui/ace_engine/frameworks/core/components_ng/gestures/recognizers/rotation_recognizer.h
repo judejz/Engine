@@ -25,40 +25,40 @@
 namespace OHOS::Ace::NG {
 
 class RotationRecognizer : public MultiFingersRecognizer {
-    DECLARE_ACE_TYPE(RotationRecognizer, MultiFingersRecognizer);
+  DECLARE_ACE_TYPE(RotationRecognizer, MultiFingersRecognizer);
 
 public:
-    RotationRecognizer(int32_t fingers, double angle);
-    ~RotationRecognizer() override = default;
+  RotationRecognizer(int32_t fingers, double angle);
+  ~RotationRecognizer() override = default;
 
-    void OnAccepted() override;
-    void OnRejected() override;
+  void OnAccepted() override;
+  void OnRejected() override;
 
 private:
-    void HandleTouchDownEvent(const TouchEvent& event) override;
-    void HandleTouchUpEvent(const TouchEvent& event) override;
-    void HandleTouchMoveEvent(const TouchEvent& event) override;
-    void HandleTouchCancelEvent(const TouchEvent& event) override;
-    void HandleTouchDownEvent(const AxisEvent& event) override;
-    void HandleTouchUpEvent(const AxisEvent& event) override;
-    void HandleTouchMoveEvent(const AxisEvent& event) override;
-    void HandleTouchCancelEvent(const AxisEvent& event) override;
+  void HandleTouchDownEvent(const TouchEvent &event) override;
+  void HandleTouchUpEvent(const TouchEvent &event) override;
+  void HandleTouchMoveEvent(const TouchEvent &event) override;
+  void HandleTouchCancelEvent(const TouchEvent &event) override;
+  void HandleTouchDownEvent(const AxisEvent &event) override;
+  void HandleTouchUpEvent(const AxisEvent &event) override;
+  void HandleTouchMoveEvent(const AxisEvent &event) override;
+  void HandleTouchCancelEvent(const AxisEvent &event) override;
 
-    bool ReconcileFrom(const RefPtr<NGGestureRecognizer>& recognizer) override;
-    double ComputeAngle();
-    void OnResetStatus() override;
-    void SendCallbackMsg(const std::unique_ptr<GestureEventFunc>& callback);
-    GestureJudgeResult TriggerGestureJudgeCallback();
-    static double ChangeValueRange(double value);
+  bool ReconcileFrom(const RefPtr<NGGestureRecognizer> &recognizer) override;
+  double ComputeAngle();
+  void OnResetStatus() override;
+  void SendCallbackMsg(const std::unique_ptr<GestureEventFunc> &callback);
+  GestureJudgeResult TriggerGestureJudgeCallback();
+  static double ChangeValueRange(double value);
 
-    double angle_ = 0.0;
-    double initialAngle_ = 0.0;
-    double currentAngle_ = 0.0;
-    double resultAngle_ = 0.0;
-    double lastAngle_ = 0.0;
-    bool angleSignChanged_ = false;
-    TimeStamp time_;
-    AxisEvent lastAxisEvent_;
+  double angle_ = 0.0;
+  double initialAngle_ = 0.0;
+  double currentAngle_ = 0.0;
+  double resultAngle_ = 0.0;
+  double lastAngle_ = 0.0;
+  bool angleSignChanged_ = false;
+  TimeStamp time_;
+  AxisEvent lastAxisEvent_;
 };
 
 } // namespace OHOS::Ace::NG

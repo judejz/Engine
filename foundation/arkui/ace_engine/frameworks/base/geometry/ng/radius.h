@@ -21,80 +21,63 @@
 namespace OHOS::Ace::NG {
 class Radius final {
 public:
-    Radius() = default;
-    explicit Radius(double value) : Radius(value, value) {}
-    explicit Radius(const Dimension& value) : Radius(value, value) {}
-    Radius(double x, double y) : x_(Dimension(x)), y_(Dimension(y)) {}
-    Radius(const Dimension& x, const Dimension& y) : x_(x), y_(y) {}
-    ~Radius() = default;
+  Radius() = default;
+  explicit Radius(double value) : Radius(value, value) {}
+  explicit Radius(const Dimension &value) : Radius(value, value) {}
+  Radius(double x, double y) : x_(Dimension(x)), y_(Dimension(y)) {}
+  Radius(const Dimension &x, const Dimension &y) : x_(x), y_(y) {}
+  ~Radius() = default;
 
-    bool IsValid() const
-    {
-        return x_.IsValid() && y_.IsValid();
-    }
+  bool IsValid() const { return x_.IsValid() && y_.IsValid(); }
 
-    bool HasValue() const
-    {
-        return x_.IsValid() || y_.IsValid();
-    }
+  bool HasValue() const { return x_.IsValid() || y_.IsValid(); }
 
-    Dimension GetX() const
-    {
-        return x_;
-    }
+  Dimension GetX() const { return x_; }
 
-    Dimension GetY() const
-    {
-        return y_;
-    }
+  Dimension GetY() const { return y_; }
 
-    void SetX(const Dimension& x)
-    {
-        // bug to fix: unit of x will be convert to PX
-        x_ = Dimension(x);
-    }
+  void SetX(const Dimension &x) {
+    // bug to fix: unit of x will be convert to PX
+    x_ = Dimension(x);
+  }
 
-    void SetY(const Dimension& y)
-    {
-        // bug to fix: unit of x will be convert to PX
-        y_ = Dimension(y);
-    }
+  void SetY(const Dimension &y) {
+    // bug to fix: unit of x will be convert to PX
+    y_ = Dimension(y);
+  }
 
-    Radius operator+(const Radius& radius) const
-    {
-        return Radius(x_ + radius.x_, y_ + radius.y_);
-    }
+  Radius operator+(const Radius &radius) const {
+    return Radius(x_ + radius.x_, y_ + radius.y_);
+  }
 
-    Radius operator-(const Radius& radius) const
-    {
-        return Radius(x_ - radius.x_, y_ - radius.y_);
-    }
+  Radius operator-(const Radius &radius) const {
+    return Radius(x_ - radius.x_, y_ - radius.y_);
+  }
 
-    bool operator==(const Radius& radius) const
-    {
-        return (radius.x_ == x_) && (radius.y_ == y_);
-    }
+  bool operator==(const Radius &radius) const {
+    return (radius.x_ == x_) && (radius.y_ == y_);
+  }
 
-    bool operator!=(const Radius& radius) const
-    {
-        return (radius.x_ != x_) || (radius.y_ != y_);
-    }
+  bool operator!=(const Radius &radius) const {
+    return (radius.x_ != x_) || (radius.y_ != y_);
+  }
 
-    Radius operator=(const Radius& radius)
-    {
-        x_ = radius.x_;
-        y_ = radius.y_;
-        return *this;
-    }
+  Radius operator=(const Radius &radius) {
+    x_ = radius.x_;
+    y_ = radius.y_;
+    return *this;
+  }
 
-    std::string ToString() const
-    {
-        return std::string("x:").append(x_.ToString()).append(", y:").append(y_.ToString());
-    }
+  std::string ToString() const {
+    return std::string("x:")
+        .append(x_.ToString())
+        .append(", y:")
+        .append(y_.ToString());
+  }
 
 private:
-    Dimension x_;
-    Dimension y_;
+  Dimension x_;
+  Dimension y_;
 };
 } // namespace OHOS::Ace::NG
 #endif

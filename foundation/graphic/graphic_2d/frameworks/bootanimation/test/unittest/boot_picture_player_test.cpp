@@ -23,10 +23,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class BootPicturePlayerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void BootPicturePlayerTest::SetUpTestCase() {}
@@ -39,13 +39,13 @@ void BootPicturePlayerTest::TearDown() {}
  * @tc.desc: Verify the ReadPicZipFile
  * @tc.type:FUNC
  */
-HWTEST_F(BootPicturePlayerTest, BootPicturePlayerTest_001, TestSize.Level1)
-{
-    PlayerParams params;
-    std::shared_ptr<BootPicturePlayer> player = std::make_shared<BootPicturePlayer>(params);
-    ImageStructVec imgVec;
-    int32_t freq = 30;
-    EXPECT_EQ(player->ReadPicZipFile(imgVec, freq), true);
+HWTEST_F(BootPicturePlayerTest, BootPicturePlayerTest_001, TestSize.Level1) {
+  PlayerParams params;
+  std::shared_ptr<BootPicturePlayer> player =
+      std::make_shared<BootPicturePlayer>(params);
+  ImageStructVec imgVec;
+  int32_t freq = 30;
+  EXPECT_EQ(player->ReadPicZipFile(imgVec, freq), true);
 }
 
 /**
@@ -53,12 +53,12 @@ HWTEST_F(BootPicturePlayerTest, BootPicturePlayerTest_001, TestSize.Level1)
  * @tc.desc: Verify the CheckFrameRateValid
  * @tc.type:FUNC
  */
-HWTEST_F(BootPicturePlayerTest, BootPicturePlayerTest_002, TestSize.Level1)
-{
-    PlayerParams params;
-    std::shared_ptr<BootPicturePlayer> player = std::make_shared<BootPicturePlayer>(params);
-    int32_t frameRate = 0;
-    EXPECT_EQ(player->CheckFrameRateValid(frameRate), false);
+HWTEST_F(BootPicturePlayerTest, BootPicturePlayerTest_002, TestSize.Level1) {
+  PlayerParams params;
+  std::shared_ptr<BootPicturePlayer> player =
+      std::make_shared<BootPicturePlayer>(params);
+  int32_t frameRate = 0;
+  EXPECT_EQ(player->CheckFrameRateValid(frameRate), false);
 }
 
 /**
@@ -66,11 +66,11 @@ HWTEST_F(BootPicturePlayerTest, BootPicturePlayerTest_002, TestSize.Level1)
  * @tc.desc: Verify the CheckFrameRateValid
  * @tc.type:FUNC
  */
-HWTEST_F(BootPicturePlayerTest, BootPicturePlayerTest_003, TestSize.Level1)
-{
-    PlayerParams params;
-    std::shared_ptr<BootPicturePlayer> player = std::make_shared<BootPicturePlayer>(params);
-    int32_t frameRate = 30;
-    EXPECT_EQ(player->CheckFrameRateValid(frameRate), true);
+HWTEST_F(BootPicturePlayerTest, BootPicturePlayerTest_003, TestSize.Level1) {
+  PlayerParams params;
+  std::shared_ptr<BootPicturePlayer> player =
+      std::make_shared<BootPicturePlayer>(params);
+  int32_t frameRate = 30;
+  EXPECT_EQ(player->CheckFrameRateValid(frameRate), true);
 }
-}
+} // namespace OHOS::Rosen

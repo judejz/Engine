@@ -16,72 +16,73 @@
 #ifndef OHOS_IPC_IREMOTE_OBJECT_H
 #define OHOS_IPC_IREMOTE_OBJECT_H
 
+#include "ipc_types.h"
+#include "message_option.h"
+#include "message_parcel.h"
 #include <codecvt>
 #include <locale>
 #include <string>
-#include "ipc_types.h"
-#include "message_parcel.h"
-#include "message_option.h"
 
 namespace OHOS {
 class IRemoteBroker;
-inline std::u16string to_utf16(const std::string &str)
-{
-    return std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.from_bytes(str);
+inline std::u16string to_utf16(const std::string &str) {
+  return std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}
+      .from_bytes(str);
 }
 
 class IRemoteObject : public virtual Parcelable, public virtual RefBase {
 public:
+  enum {
+    IF_PROT_DEFAULT, /* Invoker family. */
+    IF_PROT_BINDER = IF_PROT_DEFAULT,
+    IF_PROT_DATABUS,
+    IF_PROT_ERROR,
+  };
+  enum {
+    DATABUS_TYPE,
+  };
+  class DeathRecipient : public RefBase {
+  public:
     enum {
-        IF_PROT_DEFAULT, /* Invoker family. */
-        IF_PROT_BINDER = IF_PROT_DEFAULT,
-        IF_PROT_DATABUS,
-        IF_PROT_ERROR,
+      ADD_DEATH_RECIPIENT,
+      REMOVE_DEATH_RECIPIENT,
+      NOTICE_DEATH_RECIPIENT,
+      TEST_SERVICE_DEATH_RECIPIENT,
+      TEST_DEVICE_DEATH_RECIPIENT,
     };
-    enum {
-        DATABUS_TYPE,
-    };
-    class DeathRecipient : public RefBase {
-    public:
-        enum {
-            ADD_DEATH_RECIPIENT,
-            REMOVE_DEATH_RECIPIENT,
-            NOTICE_DEATH_RECIPIENT,
-            TEST_SERVICE_DEATH_RECIPIENT,
-            TEST_DEVICE_DEATH_RECIPIENT,
-        };
-        virtual void OnRemoteDied(const wptr<IRemoteObject> &object) = 0;
-    };
+    virtual void OnRemoteDied(const wptr<IRemoteObject> &object) = 0;
+  };
 
-    virtual int32_t GetObjectRefCount() = 0;
+  virtual int32_t GetObjectRefCount() = 0;
 
-    virtual int SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) = 0;
+  virtual int SendRequest(uint32_t code, MessageParcel &data,
+                          MessageParcel &reply, MessageOption &option) = 0;
 
-    virtual bool IsProxyObject() const;
+  virtual bool IsProxyObject() const;
 
-    virtual bool CheckObjectLegality() const;
+  virtual bool CheckObjectLegality() const;
 
-    virtual bool AddDeathRecipient(const sptr<DeathRecipient> &recipient) = 0;
+  virtual bool AddDeathRecipient(const sptr<DeathRecipient> &recipient) = 0;
 
-    virtual bool RemoveDeathRecipient(const sptr<DeathRecipient> &recipient) = 0;
+  virtual bool RemoveDeathRecipient(const sptr<DeathRecipient> &recipient) = 0;
 
-    virtual bool Marshalling(Parcel &parcel) const override;
+  virtual bool Marshalling(Parcel &parcel) const override;
 
-    static sptr<IRemoteObject> Unmarshalling(Parcel &parcel);
+  static sptr<IRemoteObject> Unmarshalling(Parcel &parcel);
 
-    static bool Marshalling(Parcel &parcel, const sptr<IRemoteObject> &object);
+  static bool Marshalling(Parcel &parcel, const sptr<IRemoteObject> &object);
 
-    virtual sptr<IRemoteBroker> AsInterface();
+  virtual sptr<IRemoteBroker> AsInterface();
 
-    virtual int Dump(int fd, const std::vector<std::u16string> &args) = 0;
+  virtual int Dump(int fd, const std::vector<std::u16string> &args) = 0;
 
-    const std::u16string descriptor_;
+  const std::u16string descriptor_;
 
-    std::u16string GetObjectDescriptor() const;
+  std::u16string GetObjectDescriptor() const;
 
 protected:
-    explicit IRemoteObject(const std::u16string &descriptor = nullptr);
-    virtual ~IRemoteObject() = default;
+  explicit IRemoteObject(const std::u16string &descriptor = nullptr);
+  virtual ~IRemoteObject() = default;
 };
 } // namespace OHOS
 #endif // OHOS_IPC_IREMOTE_OBJECT_H

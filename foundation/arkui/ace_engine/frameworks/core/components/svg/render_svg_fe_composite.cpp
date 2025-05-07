@@ -19,29 +19,26 @@
 
 namespace OHOS::Ace {
 
-void RenderSvgFeComposite::Update(const RefPtr<Component> &component)
-{
-    const RefPtr<SvgFeCompositeComponent> feComponent = AceType::DynamicCast<SvgFeCompositeComponent>(component);
-    if (!feComponent) {
-        LOGW("fe offset component is null");
-        return;
-    }
+void RenderSvgFeComposite::Update(const RefPtr<Component> &component) {
+  const RefPtr<SvgFeCompositeComponent> feComponent =
+      AceType::DynamicCast<SvgFeCompositeComponent>(component);
+  if (!feComponent) {
+    LOGW("fe offset component is null");
+    return;
+  }
 
-    auto& declaration = feComponent->GetDeclaration();
-    if (declaration) {
-        in2_ = declaration->GetIn2().in;
-        operatorType_ = declaration->GetOperatorType();
-        k1_ = declaration->GetK1();
-        k2_ = declaration->GetK2();
-        k3_ = declaration->GetK3();
-        k4_ = declaration->GetK4();
-        SetFeCommonAttrs(declaration);
-    }
+  auto &declaration = feComponent->GetDeclaration();
+  if (declaration) {
+    in2_ = declaration->GetIn2().in;
+    operatorType_ = declaration->GetOperatorType();
+    k1_ = declaration->GetK1();
+    k2_ = declaration->GetK2();
+    k3_ = declaration->GetK3();
+    k4_ = declaration->GetK4();
+    SetFeCommonAttrs(declaration);
+  }
 }
 
-FeInType RenderSvgFeComposite::GetIn2Type()
-{
-    return in2_;
-}
+FeInType RenderSvgFeComposite::GetIn2Type() { return in2_; }
 
 } // namespace OHOS::Ace

@@ -20,14 +20,14 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ShapeLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(ShapeLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(ShapeLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    ShapeLayoutAlgorithm() = default;
-    ~ShapeLayoutAlgorithm() override = default;
+  ShapeLayoutAlgorithm() = default;
+  ~ShapeLayoutAlgorithm() override = default;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(ShapeLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(ShapeLayoutAlgorithm);
 };
 
 } // namespace OHOS::Ace::NG

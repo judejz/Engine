@@ -22,39 +22,44 @@
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT NodeObject : public JsonValue {
 public:
-    NodeObject();
-    ~NodeObject() override = default;
+  NodeObject();
+  ~NodeObject() override = default;
 
-    bool Contains(const std::string& key) const override;
+  bool Contains(const std::string &key) const override;
 
-    bool GetBool(const std::string& key, bool defaultValue = false) const override;
-    int32_t GetInt(const std::string& key, int32_t defaultVal = 0) const override;
-    uint32_t GetUInt(const std::string& key, uint32_t defaultVal = 0) const override;
-    int64_t GetInt64(const std::string& key, int64_t defaultVal = 0) const override;
-    double GetDouble(const std::string& key, double defaultVal = 0.0) const override;
-    std::string GetString(const std::string& key, const std::string& defaultVal = "") const override;
-    std::unique_ptr<JsonValue> GetValue(const std::string& key) const override;
-    std::unique_ptr<JsonValue> GetObject(const std::string& key) const override;
+  bool GetBool(const std::string &key,
+               bool defaultValue = false) const override;
+  int32_t GetInt(const std::string &key, int32_t defaultVal = 0) const override;
+  uint32_t GetUInt(const std::string &key,
+                   uint32_t defaultVal = 0) const override;
+  int64_t GetInt64(const std::string &key,
+                   int64_t defaultVal = 0) const override;
+  double GetDouble(const std::string &key,
+                   double defaultVal = 0.0) const override;
+  std::string GetString(const std::string &key,
+                        const std::string &defaultVal = "") const override;
+  std::unique_ptr<JsonValue> GetValue(const std::string &key) const override;
+  std::unique_ptr<JsonValue> GetObject(const std::string &key) const override;
 
-    bool Put(const char* key, const char* value) override;
-    bool Put(const char* key, size_t value) override;
-    bool Put(const char* key, int32_t value) override;
-    bool Put(const char* key, int64_t value) override;
-    bool Put(const char* key, double value) override;
-    bool Put(const char* key, bool value) override;
-    bool Put(const char* key, const std::unique_ptr<JsonValue>& value) override;
-    bool Put(const char* key, const std::unique_ptr<NodeObject>& value);
+  bool Put(const char *key, const char *value) override;
+  bool Put(const char *key, size_t value) override;
+  bool Put(const char *key, int32_t value) override;
+  bool Put(const char *key, int64_t value) override;
+  bool Put(const char *key, double value) override;
+  bool Put(const char *key, bool value) override;
+  bool Put(const char *key, const std::unique_ptr<JsonValue> &value) override;
+  bool Put(const char *key, const std::unique_ptr<NodeObject> &value);
 
-    std::string ToString() override;
-    void FromString(const std::string& buffer) override;
+  std::string ToString() override;
+  void FromString(const std::string &buffer) override;
 
-    size_t Hash();
-    int32_t EstimateBufferSize();
+  size_t Hash();
+  int32_t EstimateBufferSize();
 
-    static std::unique_ptr<NodeObject> Create();
+  static std::unique_ptr<NodeObject> Create();
 
 private:
-    std::shared_ptr<UObject> uobject_;
+  std::shared_ptr<UObject> uobject_;
 };
 } // namespace OHOS::Ace
 

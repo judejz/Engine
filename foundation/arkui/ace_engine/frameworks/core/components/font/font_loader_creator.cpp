@@ -28,23 +28,23 @@ namespace OHOS::Ace {
 const char FONT_SRC_NETWORK[] = "http";
 const char FONT_SRC_RESOURCE[] = "resource";
 
-RefPtr<FontLoader> FontLoader::Create(const std::string& familyName, const std::string& familySrc)
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<FontLoader> FontLoader::Create(const std::string &familyName,
+                                      const std::string &familySrc) {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenFontLoader>(familyName, familySrc);
+    return AceType::MakeRefPtr<RosenFontLoader>(familyName, familySrc);
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
+  } else {
 #ifdef NG_BUILD
-        // TODO: adapt to flutter fontloader for ng
-        return nullptr;
+    // TODO: adapt to flutter fontloader for ng
+    return nullptr;
 #else
 
-        return nullptr;
+    return nullptr;
 #endif
-    }
+  }
 }
 
 } // namespace OHOS::Ace

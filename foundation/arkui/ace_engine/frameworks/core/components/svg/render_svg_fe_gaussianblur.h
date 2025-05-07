@@ -22,17 +22,17 @@
 namespace OHOS::Ace {
 
 class RenderSvgFeGaussianBlur : public RenderSvgFe {
-    DECLARE_ACE_TYPE(RenderSvgFeGaussianBlur, RenderSvgFe);
+  DECLARE_ACE_TYPE(RenderSvgFeGaussianBlur, RenderSvgFe);
 
 public:
-    static RefPtr<RenderNode> Create();
+  static RefPtr<RenderNode> Create();
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
 protected:
-    double deviationX_ = 0.0;
-    double deviationY_ = 0.0;
-    FeEdgeMode edgeMode_ = FeEdgeMode::EDGE_DUPLICATE;
+  double deviationX_ = 0.0;
+  double deviationY_ = 0.0;
+  FeEdgeMode edgeMode_ = FeEdgeMode::EDGE_DUPLICATE;
 };
 
 } // namespace OHOS::Ace

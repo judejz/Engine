@@ -16,40 +16,40 @@
 #ifndef OHOS_ROSEN_JS_RUN_H
 #define OHOS_ROSEN_JS_RUN_H
 
-#include <native_engine/native_engine.h>
-#include <native_engine/native_value.h>
 #include "run.h"
 #include "typography.h"
+#include <native_engine/native_engine.h>
+#include <native_engine/native_value.h>
 
 namespace OHOS::Rosen {
 class JsRun final {
 public:
-    JsRun();
+  JsRun();
 
-    void SetRun(std::unique_ptr<Run> run);
-    static napi_value CreateRun(napi_env env, napi_callback_info info);
-    static napi_value Init(napi_env env, napi_value exportObj);
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void* nativeObject, void* finalize);
-    static napi_value GetGlyphCount(napi_env env, napi_callback_info info);
-    static napi_value GetGlyphs(napi_env env, napi_callback_info info);
-    static napi_value GetPositions(napi_env env, napi_callback_info info);
-    static napi_value GetOffsets(napi_env env, napi_callback_info info);
-    static napi_value GetFont(napi_env env, napi_callback_info info);
-    static napi_value Paint(napi_env env, napi_callback_info info);
-    void SetParagraph(std::shared_ptr<Typography> paragraph);
+  void SetRun(std::unique_ptr<Run> run);
+  static napi_value CreateRun(napi_env env, napi_callback_info info);
+  static napi_value Init(napi_env env, napi_value exportObj);
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *nativeObject, void *finalize);
+  static napi_value GetGlyphCount(napi_env env, napi_callback_info info);
+  static napi_value GetGlyphs(napi_env env, napi_callback_info info);
+  static napi_value GetPositions(napi_env env, napi_callback_info info);
+  static napi_value GetOffsets(napi_env env, napi_callback_info info);
+  static napi_value GetFont(napi_env env, napi_callback_info info);
+  static napi_value Paint(napi_env env, napi_callback_info info);
+  void SetParagraph(std::shared_ptr<Typography> paragraph);
 
 private:
-    static thread_local napi_ref constructor_;
-    napi_value OnGetGlyphCount(napi_env env, napi_callback_info info);
-    napi_value OnGetGlyphs(napi_env env, napi_callback_info info);
-    napi_value OnGetPositions(napi_env env, napi_callback_info info);
-    napi_value OnGetOffsets(napi_env env, napi_callback_info info);
-    napi_value OnGetFont(napi_env env, napi_callback_info info);
-    napi_value OnPaint(napi_env env, napi_callback_info info);
+  static thread_local napi_ref constructor_;
+  napi_value OnGetGlyphCount(napi_env env, napi_callback_info info);
+  napi_value OnGetGlyphs(napi_env env, napi_callback_info info);
+  napi_value OnGetPositions(napi_env env, napi_callback_info info);
+  napi_value OnGetOffsets(napi_env env, napi_callback_info info);
+  napi_value OnGetFont(napi_env env, napi_callback_info info);
+  napi_value OnPaint(napi_env env, napi_callback_info info);
 
-    std::unique_ptr<Run> run_;
-    std::shared_ptr<Typography> paragraph_ = nullptr;
+  std::unique_ptr<Run> run_;
+  std::shared_ptr<Typography> paragraph_ = nullptr;
 };
 } // namespace OHOS::Rosen
 #endif // OHOS_ROSEN_JS_RUN_H

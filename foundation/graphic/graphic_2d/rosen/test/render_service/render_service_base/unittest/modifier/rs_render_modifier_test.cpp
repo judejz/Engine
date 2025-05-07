@@ -13,13 +13,13 @@
  * limitations under the License.
  */
 
+#include "gtest/gtest.h"
+#include "gtest/hwext/gtest-tag.h"
 #include <cstdlib>
 #include <cstring>
 #include <memory>
-#include <string.h>
 #include <securec.h>
-#include "gtest/gtest.h"
-#include "gtest/hwext/gtest-tag.h"
+#include <string.h>
 
 #include "modifier/rs_render_modifier.h"
 #include "pipeline/rs_recording_canvas.h"
@@ -33,15 +33,18 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSRenderModifierTest : public testing::Test {
 public:
-    constexpr static float floatData[] = {
-        0.0f, 485.44f, 2.0f,
-        std::numeric_limits<float>::max(), std::numeric_limits<float>::min(),
-        };
-    PropertyId id = 100;
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  constexpr static float floatData[] = {
+      0.0f,
+      485.44f,
+      2.0f,
+      std::numeric_limits<float>::max(),
+      std::numeric_limits<float>::min(),
+  };
+  PropertyId id = 100;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSRenderModifierTest::SetUpTestCase() {}
@@ -54,24 +57,24 @@ void RSRenderModifierTest::TearDown() {}
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderModifierTest, RSGeometryTransRenderModifier, TestSize.Level1)
-{
-    auto prop = std::make_shared<RSRenderProperty<Drawing::Matrix>>();
-    auto modifier = std::make_shared<RSGeometryTransRenderModifier>(prop);
-    RSProperties properties;
-    RSModifierContext context(properties);
-    auto rsRenderPropertyBase = std::make_shared<RSRenderProperty<Drawing::Matrix>>();
-    ASSERT_TRUE(modifier != nullptr);
-    modifier->Apply(context);
-    modifier->Update(rsRenderPropertyBase, false);
-    ASSERT_TRUE(modifier->GetProperty() == prop);
-    ASSERT_TRUE(modifier->GetPropertyId() == 0);
-    modifier->SetType(RSModifierType::BOUNDS);
-    ASSERT_TRUE(modifier->GetType() == RSModifierType::BOUNDS);
+HWTEST_F(RSRenderModifierTest, RSGeometryTransRenderModifier, TestSize.Level1) {
+  auto prop = std::make_shared<RSRenderProperty<Drawing::Matrix>>();
+  auto modifier = std::make_shared<RSGeometryTransRenderModifier>(prop);
+  RSProperties properties;
+  RSModifierContext context(properties);
+  auto rsRenderPropertyBase =
+      std::make_shared<RSRenderProperty<Drawing::Matrix>>();
+  ASSERT_TRUE(modifier != nullptr);
+  modifier->Apply(context);
+  modifier->Update(rsRenderPropertyBase, false);
+  ASSERT_TRUE(modifier->GetProperty() == prop);
+  ASSERT_TRUE(modifier->GetPropertyId() == 0);
+  modifier->SetType(RSModifierType::BOUNDS);
+  ASSERT_TRUE(modifier->GetType() == RSModifierType::BOUNDS);
 
-    MessageParcel parcel;
-    ASSERT_TRUE(modifier->Marshalling(parcel));
-    ASSERT_TRUE(RSGeometryTransRenderModifier::Unmarshalling(parcel) != nullptr);
+  MessageParcel parcel;
+  ASSERT_TRUE(modifier->Marshalling(parcel));
+  ASSERT_TRUE(RSGeometryTransRenderModifier::Unmarshalling(parcel) != nullptr);
 }
 
 /**
@@ -79,18 +82,17 @@ HWTEST_F(RSRenderModifierTest, RSGeometryTransRenderModifier, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderModifierTest, LifeCycle001, TestSize.Level1)
-{
-    auto prop = std::make_shared<RSRenderProperty<float>>();
-    auto modifier = std::make_shared<RSAlphaRenderModifier>(prop);
-    ASSERT_TRUE(modifier != nullptr);
-    ASSERT_TRUE(modifier->GetProperty() == prop);
-    ASSERT_TRUE(modifier->GetPropertyId() == 0);
+HWTEST_F(RSRenderModifierTest, LifeCycle001, TestSize.Level1) {
+  auto prop = std::make_shared<RSRenderProperty<float>>();
+  auto modifier = std::make_shared<RSAlphaRenderModifier>(prop);
+  ASSERT_TRUE(modifier != nullptr);
+  ASSERT_TRUE(modifier->GetProperty() == prop);
+  ASSERT_TRUE(modifier->GetPropertyId() == 0);
 
-    auto prop2 = std::make_shared<RSRenderProperty<float>>(floatData[0], id);
-    auto modifier2 = std::make_shared<RSAlphaRenderModifier>(prop2);
-    ASSERT_TRUE(modifier2 != nullptr);
-    ASSERT_EQ(modifier2->GetPropertyId(), id);
+  auto prop2 = std::make_shared<RSRenderProperty<float>>(floatData[0], id);
+  auto modifier2 = std::make_shared<RSAlphaRenderModifier>(prop2);
+  ASSERT_TRUE(modifier2 != nullptr);
+  ASSERT_EQ(modifier2->GetPropertyId(), id);
 }
 
 /**
@@ -98,21 +100,25 @@ HWTEST_F(RSRenderModifierTest, LifeCycle001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderModifierTest, Modifier001, TestSize.Level1)
-{
-    auto prop = std::make_shared<RSRenderProperty<float>>(floatData[0], id);
-    auto modifier = std::make_shared<RSAlphaRenderModifier>(prop);
-    ASSERT_TRUE(prop != nullptr);
-    ASSERT_EQ(modifier->GetProperty(), prop);
+HWTEST_F(RSRenderModifierTest, Modifier001, TestSize.Level1) {
+  auto prop = std::make_shared<RSRenderProperty<float>>(floatData[0], id);
+  auto modifier = std::make_shared<RSAlphaRenderModifier>(prop);
+  ASSERT_TRUE(prop != nullptr);
+  ASSERT_EQ(modifier->GetProperty(), prop);
 
-    auto prop1 = std::make_shared<RSRenderProperty<float>>(floatData[1], id);
-    modifier->Update(prop1, false);
-    ASSERT_EQ(std::static_pointer_cast<RSRenderProperty<float>>(modifier->GetProperty())->Get(), floatData[1]);
+  auto prop1 = std::make_shared<RSRenderProperty<float>>(floatData[1], id);
+  modifier->Update(prop1, false);
+  ASSERT_EQ(
+      std::static_pointer_cast<RSRenderProperty<float>>(modifier->GetProperty())
+          ->Get(),
+      floatData[1]);
 
-    auto prop2 = std::make_shared<RSRenderProperty<float>>(floatData[2], id);
-    modifier->Update(prop2, true);
-    ASSERT_EQ(std::static_pointer_cast<RSRenderProperty<float>>(modifier->GetProperty())->Get(),
-        floatData[1] + floatData[2]);
+  auto prop2 = std::make_shared<RSRenderProperty<float>>(floatData[2], id);
+  modifier->Update(prop2, true);
+  ASSERT_EQ(
+      std::static_pointer_cast<RSRenderProperty<float>>(modifier->GetProperty())
+          ->Get(),
+      floatData[1] + floatData[2]);
 }
 
 /**
@@ -120,37 +126,39 @@ HWTEST_F(RSRenderModifierTest, Modifier001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderModifierTest, DrawCmdListModifier001, TestSize.Level1)
-{
-    ExtendRecordingCanvas canvas(100, 100);
-    canvas.Translate(15.f, 15.f);
+HWTEST_F(RSRenderModifierTest, DrawCmdListModifier001, TestSize.Level1) {
+  ExtendRecordingCanvas canvas(100, 100);
+  canvas.Translate(15.f, 15.f);
 
-    auto prop = std::make_shared<RSRenderProperty<Drawing::DrawCmdListPtr>>(canvas.GetDrawCmdList(), id);
-    auto modifier = std::make_shared<RSDrawCmdListRenderModifier>(prop);
+  auto prop = std::make_shared<RSRenderProperty<Drawing::DrawCmdListPtr>>(
+      canvas.GetDrawCmdList(), id);
+  auto modifier = std::make_shared<RSDrawCmdListRenderModifier>(prop);
 
-    MessageParcel parcel;
-    ASSERT_TRUE(modifier->Marshalling(parcel));
-    ASSERT_TRUE(RSDrawCmdListRenderModifier::Unmarshalling(parcel) != nullptr);
+  MessageParcel parcel;
+  ASSERT_TRUE(modifier->Marshalling(parcel));
+  ASSERT_TRUE(RSDrawCmdListRenderModifier::Unmarshalling(parcel) != nullptr);
 
-    canvas.Scale(2.f, 2.f);
-    modifier->Update(nullptr, false);
-    auto prop1 = std::make_shared<RSRenderProperty<Drawing::DrawCmdListPtr>>(canvas.GetDrawCmdList(), id);
-    modifier->Update(prop1, true);
+  canvas.Scale(2.f, 2.f);
+  modifier->Update(nullptr, false);
+  auto prop1 = std::make_shared<RSRenderProperty<Drawing::DrawCmdListPtr>>(
+      canvas.GetDrawCmdList(), id);
+  modifier->Update(prop1, true);
 
-    ASSERT_TRUE(modifier->Marshalling(parcel));
-    ASSERT_TRUE(RSDrawCmdListRenderModifier::Unmarshalling(parcel) != nullptr);
+  ASSERT_TRUE(modifier->Marshalling(parcel));
+  ASSERT_TRUE(RSDrawCmdListRenderModifier::Unmarshalling(parcel) != nullptr);
 
-    MessageParcel parcel1;
-    char* buffer = static_cast<char *>(malloc(parcel1.GetMaxCapacity()));
-    memset_s(buffer, parcel1.GetMaxCapacity(), 0, parcel1.GetMaxCapacity());
-    ASSERT_TRUE(parcel1.WriteUnpadBuffer(buffer, parcel1.GetMaxCapacity()));
-    bool ret = false;
-    while (!ret) {
-        ret = (modifier->Marshalling(parcel) && (RSDrawCmdListRenderModifier::Unmarshalling(parcel) != nullptr));
-        parcel1.SetMaxCapacity(parcel1.GetMaxCapacity() + 1);
-    }
-    free(buffer);
-    ASSERT_TRUE(ret);
+  MessageParcel parcel1;
+  char *buffer = static_cast<char *>(malloc(parcel1.GetMaxCapacity()));
+  memset_s(buffer, parcel1.GetMaxCapacity(), 0, parcel1.GetMaxCapacity());
+  ASSERT_TRUE(parcel1.WriteUnpadBuffer(buffer, parcel1.GetMaxCapacity()));
+  bool ret = false;
+  while (!ret) {
+    ret = (modifier->Marshalling(parcel) &&
+           (RSDrawCmdListRenderModifier::Unmarshalling(parcel) != nullptr));
+    parcel1.SetMaxCapacity(parcel1.GetMaxCapacity() + 1);
+  }
+  free(buffer);
+  ASSERT_TRUE(ret);
 }
 
 /**
@@ -158,14 +166,13 @@ HWTEST_F(RSRenderModifierTest, DrawCmdListModifier001, TestSize.Level1)
  * @tc.desc:Update
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderModifierTest, RSParticlesRenderModifier002, TestSize.Level1)
-{
-    auto prop = std::make_shared<RSRenderProperty<RSRenderParticleVector>>();
-    bool isDelta = false;
-    auto property = std::make_shared<RSRenderProperty<RSRenderParticleVector>>();
-    auto RSPRM = std::make_shared<RSParticlesRenderModifier>(property);
-    RSPRM->Update(prop, isDelta);
-    ASSERT_NE(nullptr, RSPRM->property_);
+HWTEST_F(RSRenderModifierTest, RSParticlesRenderModifier002, TestSize.Level1) {
+  auto prop = std::make_shared<RSRenderProperty<RSRenderParticleVector>>();
+  bool isDelta = false;
+  auto property = std::make_shared<RSRenderProperty<RSRenderParticleVector>>();
+  auto RSPRM = std::make_shared<RSParticlesRenderModifier>(property);
+  RSPRM->Update(prop, isDelta);
+  ASSERT_NE(nullptr, RSPRM->property_);
 }
 
 /**
@@ -173,14 +180,14 @@ HWTEST_F(RSRenderModifierTest, RSParticlesRenderModifier002, TestSize.Level1)
  * @tc.desc:Update
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderModifierTest, RSEnvForegroundColorRenderModifier002, TestSize.Level1)
-{
-    auto prop = std::make_shared<RSRenderAnimatableProperty<Color>>();
-    bool isDelta = false;
-    auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
-    auto RSEFC = std::make_shared<RSEnvForegroundColorRenderModifier>(property);
-    RSEFC->Update(prop, isDelta);
-    ASSERT_NE(nullptr, RSEFC->property_);
+HWTEST_F(RSRenderModifierTest, RSEnvForegroundColorRenderModifier002,
+         TestSize.Level1) {
+  auto prop = std::make_shared<RSRenderAnimatableProperty<Color>>();
+  bool isDelta = false;
+  auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
+  auto RSEFC = std::make_shared<RSEnvForegroundColorRenderModifier>(property);
+  RSEFC->Update(prop, isDelta);
+  ASSERT_NE(nullptr, RSEFC->property_);
 }
 
 /**
@@ -188,14 +195,14 @@ HWTEST_F(RSRenderModifierTest, RSEnvForegroundColorRenderModifier002, TestSize.L
  * @tc.desc:Apply
  * @tc.type:FUNC
  */
-HWTEST_F(RSRenderModifierTest, RSEnvForegroundColorStrategyRenderModifier001, TestSize.Level1)
-{
-    auto prop = std::make_shared<RSRenderAnimatableProperty<Color>>();
-    bool isDelta = false;
-    auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
-    auto RSEFCS = std::make_shared<RSEnvForegroundColorRenderModifier>(property);
-    RSEFCS->Update(prop, isDelta);
-    ASSERT_NE(nullptr, RSEFCS->property_);
+HWTEST_F(RSRenderModifierTest, RSEnvForegroundColorStrategyRenderModifier001,
+         TestSize.Level1) {
+  auto prop = std::make_shared<RSRenderAnimatableProperty<Color>>();
+  bool isDelta = false;
+  auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
+  auto RSEFCS = std::make_shared<RSEnvForegroundColorRenderModifier>(property);
+  RSEFCS->Update(prop, isDelta);
+  ASSERT_NE(nullptr, RSEFCS->property_);
 }
 
 /**
@@ -204,25 +211,25 @@ HWTEST_F(RSRenderModifierTest, RSEnvForegroundColorStrategyRenderModifier001, Te
  * @tc.type: FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSRenderModifierTest, Apply, TestSize.Level1)
-{
-    ExtendRecordingCanvas canvas(100, 100);
-    canvas.Translate(15.f, 15.f);
-    auto prop = std::make_shared<RSRenderProperty<Drawing::DrawCmdListPtr>>(canvas.GetDrawCmdList(), id);
-    auto modifier = std::make_shared<RSDrawCmdListRenderModifier>(prop);
-    RSProperties properties;
-    RSModifierContext context(properties);
-    modifier->Apply(context);
-    RSPaintFilterCanvas paintFilterCanvas(&canvas);
-    context.canvas_ = &paintFilterCanvas;
-    modifier->Apply(context);
-    ASSERT_NE(nullptr, context.canvas_);
+HWTEST_F(RSRenderModifierTest, Apply, TestSize.Level1) {
+  ExtendRecordingCanvas canvas(100, 100);
+  canvas.Translate(15.f, 15.f);
+  auto prop = std::make_shared<RSRenderProperty<Drawing::DrawCmdListPtr>>(
+      canvas.GetDrawCmdList(), id);
+  auto modifier = std::make_shared<RSDrawCmdListRenderModifier>(prop);
+  RSProperties properties;
+  RSModifierContext context(properties);
+  modifier->Apply(context);
+  RSPaintFilterCanvas paintFilterCanvas(&canvas);
+  context.canvas_ = &paintFilterCanvas;
+  modifier->Apply(context);
+  ASSERT_NE(nullptr, context.canvas_);
 
-    modifier->Update(prop, true);
-    ASSERT_NE(modifier->GetProperty(), nullptr);
+  modifier->Update(prop, true);
+  ASSERT_NE(modifier->GetProperty(), nullptr);
 
-    Parcel parcel;
-    ASSERT_TRUE(modifier->Marshalling(parcel));
+  Parcel parcel;
+  ASSERT_TRUE(modifier->Marshalling(parcel));
 }
 
 /**
@@ -231,64 +238,70 @@ HWTEST_F(RSRenderModifierTest, Apply, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSRenderModifierTest, RSEnvForegroundColorRenderModifier001, TestSize.Level1)
-{
-    auto prop = std::make_shared<RSRenderAnimatableProperty<Color>>();
-    auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
-    auto modifier = std::make_shared<RSEnvForegroundColorRenderModifier>(property);
-    RSProperties properties;
-    ExtendRecordingCanvas canvas(100, 100);
-    RSPaintFilterCanvas paintFilterCanvas(&canvas);
-    RSModifierContext context(properties, &paintFilterCanvas);
-    modifier->Apply(context);
-    ASSERT_NE(nullptr, context.canvas_);
+HWTEST_F(RSRenderModifierTest, RSEnvForegroundColorRenderModifier001,
+         TestSize.Level1) {
+  auto prop = std::make_shared<RSRenderAnimatableProperty<Color>>();
+  auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
+  auto modifier =
+      std::make_shared<RSEnvForegroundColorRenderModifier>(property);
+  RSProperties properties;
+  ExtendRecordingCanvas canvas(100, 100);
+  RSPaintFilterCanvas paintFilterCanvas(&canvas);
+  RSModifierContext context(properties, &paintFilterCanvas);
+  modifier->Apply(context);
+  ASSERT_NE(nullptr, context.canvas_);
 
-    Parcel parcel;
-    ASSERT_TRUE(modifier->Marshalling(parcel));
+  Parcel parcel;
+  ASSERT_TRUE(modifier->Marshalling(parcel));
 }
 
 /**
  * @tc.name: RSEnvForegroundColorStrategyRenderModifier001
- * @tc.desc: test Apply and Marshalling and CalculateInvertColor and GetInvertBackgroundColor and Update
+ * @tc.desc: test Apply and Marshalling and CalculateInvertColor and
+ * GetInvertBackgroundColor and Update
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSRenderModifierTest, RSEnvForegroundColorStrategyRenderModifier002, TestSize.Level1)
-{
-    auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
-    auto modifier = std::make_shared<RSEnvForegroundColorStrategyRenderModifier>(property);
-    RSProperties properties;
-    RSModifierContext context(properties);
-    modifier->Apply(context);
-    ASSERT_EQ(nullptr, context.canvas_);
+HWTEST_F(RSRenderModifierTest, RSEnvForegroundColorStrategyRenderModifier002,
+         TestSize.Level1) {
+  auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
+  auto modifier =
+      std::make_shared<RSEnvForegroundColorStrategyRenderModifier>(property);
+  RSProperties properties;
+  RSModifierContext context(properties);
+  modifier->Apply(context);
+  ASSERT_EQ(nullptr, context.canvas_);
 
-    ForegroundColorStrategyType type = ForegroundColorStrategyType::INVERT_BACKGROUNDCOLOR;
-    auto modifierTwo = std::make_shared<RSEnvForegroundColorStrategyRenderModifier>(property);
+  ForegroundColorStrategyType type =
+      ForegroundColorStrategyType::INVERT_BACKGROUNDCOLOR;
+  auto modifierTwo =
+      std::make_shared<RSEnvForegroundColorStrategyRenderModifier>(property);
 
-    auto renderProperty =
-        std::static_pointer_cast<RSRenderProperty<ForegroundColorStrategyType>>(modifierTwo->property_);
-    renderProperty->stagingValue_ = type;
-    ExtendRecordingCanvas canvas(100, 100);
-    Drawing::Surface surface;
-    RSPaintFilterCanvas paintFilterCanvas(&canvas);
-    paintFilterCanvas.surface_ = &surface;
-    RSModifierContext contextArgs(properties, &paintFilterCanvas);
-    ASSERT_NE(nullptr, contextArgs.canvas_);
-    modifierTwo->Apply(contextArgs);
-    ASSERT_NE(nullptr, contextArgs.canvas_);
+  auto renderProperty =
+      std::static_pointer_cast<RSRenderProperty<ForegroundColorStrategyType>>(
+          modifierTwo->property_);
+  renderProperty->stagingValue_ = type;
+  ExtendRecordingCanvas canvas(100, 100);
+  Drawing::Surface surface;
+  RSPaintFilterCanvas paintFilterCanvas(&canvas);
+  paintFilterCanvas.surface_ = &surface;
+  RSModifierContext contextArgs(properties, &paintFilterCanvas);
+  ASSERT_NE(nullptr, contextArgs.canvas_);
+  modifierTwo->Apply(contextArgs);
+  ASSERT_NE(nullptr, contextArgs.canvas_);
 
-    Parcel parcel;
-    ASSERT_TRUE(modifier->Marshalling(parcel));
+  Parcel parcel;
+  ASSERT_TRUE(modifier->Marshalling(parcel));
 
-    ASSERT_EQ(modifier->CalculateInvertColor(Color()).alpha_, 0.f);
+  ASSERT_EQ(modifier->CalculateInvertColor(Color()).alpha_, 0.f);
 
-    modifier->GetInvertBackgroundColor(contextArgs);
-    properties.SetClipToBounds(true);
-    ASSERT_EQ(modifier->GetInvertBackgroundColor(contextArgs).alpha_, 0.f);
+  modifier->GetInvertBackgroundColor(contextArgs);
+  properties.SetClipToBounds(true);
+  ASSERT_EQ(modifier->GetInvertBackgroundColor(contextArgs).alpha_, 0.f);
 
-    std::shared_ptr<RSRenderPropertyBase> propTwo;
-    modifier->Update(propTwo, true);
-    ASSERT_EQ(propTwo, nullptr);
+  std::shared_ptr<RSRenderPropertyBase> propTwo;
+  modifier->Update(propTwo, true);
+  ASSERT_EQ(propTwo, nullptr);
 }
 
 /**
@@ -297,18 +310,18 @@ HWTEST_F(RSRenderModifierTest, RSEnvForegroundColorStrategyRenderModifier002, Te
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSRenderModifierTest, CanvasNull, TestSize.Level1)
-{
-    ExtendRecordingCanvas canvas(100, 100);
-    canvas.Translate(15.f, 15.f);
-    auto prop = std::make_shared<RSRenderProperty<Drawing::DrawCmdListPtr>>(canvas.GetDrawCmdList(), id);
-    auto modifier = std::make_shared<RSDrawCmdListRenderModifier>(prop);
-    RSProperties properties;
-    RSModifierContext context(properties);
-    context.canvas_ = nullptr;
-    modifier->Apply(context);
-    bool ret = false;
-    ASSERT_EQ(ret, false);
+HWTEST_F(RSRenderModifierTest, CanvasNull, TestSize.Level1) {
+  ExtendRecordingCanvas canvas(100, 100);
+  canvas.Translate(15.f, 15.f);
+  auto prop = std::make_shared<RSRenderProperty<Drawing::DrawCmdListPtr>>(
+      canvas.GetDrawCmdList(), id);
+  auto modifier = std::make_shared<RSDrawCmdListRenderModifier>(prop);
+  RSProperties properties;
+  RSModifierContext context(properties);
+  context.canvas_ = nullptr;
+  modifier->Apply(context);
+  bool ret = false;
+  ASSERT_EQ(ret, false);
 }
 
 /**
@@ -317,20 +330,20 @@ HWTEST_F(RSRenderModifierTest, CanvasNull, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSRenderModifierTest, CanvasNotNull, TestSize.Level1)
-{
-    ExtendRecordingCanvas canvas(100, 100);
-    canvas.Translate(15.f, 15.f);
-    auto prop = std::make_shared<RSRenderProperty<Drawing::DrawCmdListPtr>>(canvas.GetDrawCmdList(), id);
-    auto modifier = std::make_shared<RSDrawCmdListRenderModifier>(prop);
-    RSProperties properties;
-    RSModifierContext context(properties);
-    Drawing::Canvas* canvas1 = new Drawing::Canvas();
-    context.canvas_ = new RSPaintFilterCanvas(canvas1);
-    modifier->Apply(context);
+HWTEST_F(RSRenderModifierTest, CanvasNotNull, TestSize.Level1) {
+  ExtendRecordingCanvas canvas(100, 100);
+  canvas.Translate(15.f, 15.f);
+  auto prop = std::make_shared<RSRenderProperty<Drawing::DrawCmdListPtr>>(
+      canvas.GetDrawCmdList(), id);
+  auto modifier = std::make_shared<RSDrawCmdListRenderModifier>(prop);
+  RSProperties properties;
+  RSModifierContext context(properties);
+  Drawing::Canvas *canvas1 = new Drawing::Canvas();
+  context.canvas_ = new RSPaintFilterCanvas(canvas1);
+  modifier->Apply(context);
 
-    bool ret = true;
-    ASSERT_EQ(ret, true);
+  bool ret = true;
+  ASSERT_EQ(ret, true);
 }
 
 /**
@@ -339,13 +352,12 @@ HWTEST_F(RSRenderModifierTest, CanvasNotNull, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSRenderModifierTest, Marshalling, TestSize.Level1)
-{
-    auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
-    auto RSEFC = std::make_shared<RSEnvForegroundColorRenderModifier>(property);
-    Parcel parcel;
-    bool ret = RSEFC->Marshalling(parcel);
-    ASSERT_TRUE(ret == true);
+HWTEST_F(RSRenderModifierTest, Marshalling, TestSize.Level1) {
+  auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
+  auto RSEFC = std::make_shared<RSEnvForegroundColorRenderModifier>(property);
+  Parcel parcel;
+  bool ret = RSEFC->Marshalling(parcel);
+  ASSERT_TRUE(ret == true);
 }
 
 /**
@@ -354,17 +366,16 @@ HWTEST_F(RSRenderModifierTest, Marshalling, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSRenderModifierTest, Apply001, TestSize.Level1)
-{
-    auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
-    auto RSEFC = std::make_shared<RSEnvForegroundColorRenderModifier>(property);
-    ExtendRecordingCanvas canvas(100, 100);
-    RSPaintFilterCanvas paintFilterCanvas(&canvas);
-    RSProperties properties;
-    RSModifierContext contextArgs(properties, &paintFilterCanvas);
-    RSEFC->Apply(contextArgs);
-    bool ret = true;
-    ASSERT_TRUE(ret == true);
+HWTEST_F(RSRenderModifierTest, Apply001, TestSize.Level1) {
+  auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
+  auto RSEFC = std::make_shared<RSEnvForegroundColorRenderModifier>(property);
+  ExtendRecordingCanvas canvas(100, 100);
+  RSPaintFilterCanvas paintFilterCanvas(&canvas);
+  RSProperties properties;
+  RSModifierContext contextArgs(properties, &paintFilterCanvas);
+  RSEFC->Apply(contextArgs);
+  bool ret = true;
+  ASSERT_TRUE(ret == true);
 }
 
 /**
@@ -373,13 +384,13 @@ HWTEST_F(RSRenderModifierTest, Apply001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSRenderModifierTest, Marshalling001, TestSize.Level1)
-{
-    auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
-    auto modifier = std::make_shared<RSEnvForegroundColorStrategyRenderModifier>(property);
-    Parcel parcel;
-    bool ret = modifier->Marshalling(parcel);
-    ASSERT_TRUE(ret == true);
+HWTEST_F(RSRenderModifierTest, Marshalling001, TestSize.Level1) {
+  auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
+  auto modifier =
+      std::make_shared<RSEnvForegroundColorStrategyRenderModifier>(property);
+  Parcel parcel;
+  bool ret = modifier->Marshalling(parcel);
+  ASSERT_TRUE(ret == true);
 }
 
 /**
@@ -388,15 +399,15 @@ HWTEST_F(RSRenderModifierTest, Marshalling001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSRenderModifierTest, Apply002, TestSize.Level1)
-{
-    auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
-    auto modifier = std::make_shared<RSEnvForegroundColorStrategyRenderModifier>(property);
-    RSProperties properties;
-    RSModifierContext context(properties);
-    modifier->Apply(context);
-    bool ret = true;
-    ASSERT_TRUE(ret == true);
+HWTEST_F(RSRenderModifierTest, Apply002, TestSize.Level1) {
+  auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
+  auto modifier =
+      std::make_shared<RSEnvForegroundColorStrategyRenderModifier>(property);
+  RSProperties properties;
+  RSModifierContext context(properties);
+  modifier->Apply(context);
+  bool ret = true;
+  ASSERT_TRUE(ret == true);
 }
 
 /**
@@ -405,23 +416,23 @@ HWTEST_F(RSRenderModifierTest, Apply002, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSRenderModifierTest, GetInvertBackgroundColor, TestSize.Level1)
-{
-    auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
-    auto modifier = std::make_shared<RSEnvForegroundColorStrategyRenderModifier>(property);
-    RSProperties properties;
-    RSModifierContext context(properties);
-    ExtendRecordingCanvas canvas(100, 100);
-    Drawing::Surface surface;
-    RSPaintFilterCanvas paintFilterCanvas(&canvas);
-    paintFilterCanvas.surface_ = &surface;
-    RSModifierContext contextArgs(properties, &paintFilterCanvas);
-    RSColor color;
-    color.SetAlpha(0xff);
-    contextArgs.properties_.SetBackgroundColor(color);
-    modifier->GetInvertBackgroundColor(contextArgs);
-    bool ret = true;
-    ASSERT_TRUE(ret == true);
+HWTEST_F(RSRenderModifierTest, GetInvertBackgroundColor, TestSize.Level1) {
+  auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
+  auto modifier =
+      std::make_shared<RSEnvForegroundColorStrategyRenderModifier>(property);
+  RSProperties properties;
+  RSModifierContext context(properties);
+  ExtendRecordingCanvas canvas(100, 100);
+  Drawing::Surface surface;
+  RSPaintFilterCanvas paintFilterCanvas(&canvas);
+  paintFilterCanvas.surface_ = &surface;
+  RSModifierContext contextArgs(properties, &paintFilterCanvas);
+  RSColor color;
+  color.SetAlpha(0xff);
+  contextArgs.properties_.SetBackgroundColor(color);
+  modifier->GetInvertBackgroundColor(contextArgs);
+  bool ret = true;
+  ASSERT_TRUE(ret == true);
 }
 
 /**
@@ -430,17 +441,17 @@ HWTEST_F(RSRenderModifierTest, GetInvertBackgroundColor, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSRenderModifierTest, Update001, TestSize.Level1)
-{
-    auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
-    auto modifier = std::make_shared<RSEnvForegroundColorStrategyRenderModifier>(property);
-    RSProperties properties;
-    RSModifierContext context(properties);
-    const std::shared_ptr<RSRenderPropertyBase> prop;
-    bool isDelta = false;
-    modifier->Update(prop, isDelta);
-    bool ret = true;
-    ASSERT_TRUE(ret == true);
+HWTEST_F(RSRenderModifierTest, Update001, TestSize.Level1) {
+  auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
+  auto modifier =
+      std::make_shared<RSEnvForegroundColorStrategyRenderModifier>(property);
+  RSProperties properties;
+  RSModifierContext context(properties);
+  const std::shared_ptr<RSRenderPropertyBase> prop;
+  bool isDelta = false;
+  modifier->Update(prop, isDelta);
+  bool ret = true;
+  ASSERT_TRUE(ret == true);
 }
 
 /**
@@ -449,17 +460,17 @@ HWTEST_F(RSRenderModifierTest, Update001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSRenderModifierTest, Apply003, TestSize.Level1)
-{
-    auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
-    auto modifier = std::make_shared<RSEnvForegroundColorStrategyRenderModifier>(property);
-    RSProperties properties;
-    RSModifierContext context(properties);
-    auto test = std::make_shared<RSRenderProperty<ForegroundColorStrategyType>>();
-    modifier->property_ = test;
-    modifier->Apply(context);
-    bool ret = true;
-    ASSERT_TRUE(ret == true);
+HWTEST_F(RSRenderModifierTest, Apply003, TestSize.Level1) {
+  auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
+  auto modifier =
+      std::make_shared<RSEnvForegroundColorStrategyRenderModifier>(property);
+  RSProperties properties;
+  RSModifierContext context(properties);
+  auto test = std::make_shared<RSRenderProperty<ForegroundColorStrategyType>>();
+  modifier->property_ = test;
+  modifier->Apply(context);
+  bool ret = true;
+  ASSERT_TRUE(ret == true);
 }
 
 /**
@@ -468,15 +479,15 @@ HWTEST_F(RSRenderModifierTest, Apply003, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI9QIQO
  */
-HWTEST_F(RSRenderModifierTest, CalculateInvertColor, TestSize.Level1)
-{
-    auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
-    auto modifier = std::make_shared<RSEnvForegroundColorStrategyRenderModifier>(property);
-    RSProperties properties;
-    RSModifierContext context(properties);
-    Color backgroundColor;
-    modifier->CalculateInvertColor(backgroundColor);
-    bool ret = true;
-    ASSERT_TRUE(ret == true);
+HWTEST_F(RSRenderModifierTest, CalculateInvertColor, TestSize.Level1) {
+  auto property = std::make_shared<RSRenderAnimatableProperty<Color>>();
+  auto modifier =
+      std::make_shared<RSEnvForegroundColorStrategyRenderModifier>(property);
+  RSProperties properties;
+  RSModifierContext context(properties);
+  Color backgroundColor;
+  modifier->CalculateInvertColor(backgroundColor);
+  bool ret = true;
+  ASSERT_TRUE(ret == true);
 }
-}
+} // namespace OHOS::Rosen

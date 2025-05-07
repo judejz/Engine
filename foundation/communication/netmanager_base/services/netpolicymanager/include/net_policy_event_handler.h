@@ -29,30 +29,32 @@ namespace NetManagerStandard {
 class NetPolicyCore;
 class NetPolicyEventHandler {
 public:
-    static constexpr int32_t MSG_DEVICE_IDLE_LIST_UPDATED = 1;
-    static constexpr int32_t MSG_DEVICE_IDLE_MODE_CHANGED = 2;
-    static constexpr int32_t MSG_POWER_SAVE_MODE_CHANGED = 3;
-    static constexpr int32_t MSG_UID_REMOVED = 4;
-    static constexpr int32_t MSG_POWER_SAVE_LIST_UPDATED = 5;
-    static constexpr int32_t MSG_UID_STATE_FOREGROUND = 6;
-    static constexpr int32_t MSG_UID_STATE_BACKGROUND = 7;
+  static constexpr int32_t MSG_DEVICE_IDLE_LIST_UPDATED = 1;
+  static constexpr int32_t MSG_DEVICE_IDLE_MODE_CHANGED = 2;
+  static constexpr int32_t MSG_POWER_SAVE_MODE_CHANGED = 3;
+  static constexpr int32_t MSG_UID_REMOVED = 4;
+  static constexpr int32_t MSG_POWER_SAVE_LIST_UPDATED = 5;
+  static constexpr int32_t MSG_UID_STATE_FOREGROUND = 6;
+  static constexpr int32_t MSG_UID_STATE_BACKGROUND = 7;
 
-    NetPolicyEventHandler(const std::shared_ptr<NetPolicyCore> &core, ffrt::queue& ffrtQueue);
-    ~NetPolicyEventHandler() = default;
+  NetPolicyEventHandler(const std::shared_ptr<NetPolicyCore> &core,
+                        ffrt::queue &ffrtQueue);
+  ~NetPolicyEventHandler() = default;
 
-    /**
-     * Process the event from EventHandler
-     *
-     * @param eventId The event id
-     * @param policyEvent The informations passed from other core
-     */
-    void ProcessEvent(int32_t eventId, std::shared_ptr<PolicyEvent> eventData);
+  /**
+   * Process the event from EventHandler
+   *
+   * @param eventId The event id
+   * @param policyEvent The informations passed from other core
+   */
+  void ProcessEvent(int32_t eventId, std::shared_ptr<PolicyEvent> eventData);
 
-    void SendEvent(const AppExecFwk::InnerEvent::Pointer &event, int64_t delayTime);
+  void SendEvent(const AppExecFwk::InnerEvent::Pointer &event,
+                 int64_t delayTime);
 
 private:
-    std::shared_ptr<NetPolicyCore> core_;
-    ffrt::queue& ffrtQueue_;
+  std::shared_ptr<NetPolicyCore> core_;
+  ffrt::queue &ffrtQueue_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

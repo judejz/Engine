@@ -22,9 +22,13 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkRouterPush(const char* url, const char* param);
-CJ_EXPORT void FfiOHOSAceFrameworkRouterBack(const char* url, const char* param);
-CJ_EXPORT void FfiOHOSAceFrameworkRouterReplace(const char* url, const char* param, int32_t modeValue);
+CJ_EXPORT void FfiOHOSAceFrameworkRouterPush(const char *url,
+                                             const char *param);
+CJ_EXPORT void FfiOHOSAceFrameworkRouterBack(const char *url,
+                                             const char *param);
+CJ_EXPORT void FfiOHOSAceFrameworkRouterReplace(const char *url,
+                                                const char *param,
+                                                int32_t modeValue);
 CJ_EXPORT ExternalString FfiOHOSAceFrameworkRouterGetParams();
 }
 

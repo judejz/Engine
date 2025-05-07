@@ -18,8 +18,8 @@
 
 #include <memory>
 
-typedef struct napi_value__* napi_value;
-typedef struct napi_env__* napi_env;
+typedef struct napi_value__ *napi_value;
+typedef struct napi_env__ *napi_env;
 
 namespace OHOS::Ace {
 #ifndef ACE_EXPORT
@@ -27,16 +27,16 @@ namespace OHOS::Ace {
 #endif
 
 enum XComponentControllerErrorCode {
-    XCOMPONENT_CONTROLLER_NO_ERROR = 0,
-    XCOMPONENT_CONTROLLER_BAD_PARAMETER,
-    XCOMPONENT_CONTROLLER_TYPE_ERROR,
-    XCOMPONENT_CONTROLLER_REPEAT_SET,
-    XCOMPONENT_CONTROLLER_RESET_ERROR,
+  XCOMPONENT_CONTROLLER_NO_ERROR = 0,
+  XCOMPONENT_CONTROLLER_BAD_PARAMETER,
+  XCOMPONENT_CONTROLLER_TYPE_ERROR,
+  XCOMPONENT_CONTROLLER_REPEAT_SET,
+  XCOMPONENT_CONTROLLER_RESET_ERROR,
 };
 
 enum class SurfaceCallbackMode : char {
-    DEFAULT = 0,
-    PIP,
+  DEFAULT = 0,
+  PIP,
 };
 
 /**
@@ -46,50 +46,57 @@ enum class SurfaceCallbackMode : char {
  */
 class ACE_EXPORT XComponentController {
 public:
-    /**
-     * @brief Get xcomponentController from napiValue converted by jsXComponentController
-     *
-     */
-    static std::shared_ptr<XComponentController> GetXComponentControllerFromNapiValue(
-        napi_env env, napi_value napiValue);
+  /**
+   * @brief Get xcomponentController from napiValue converted by
+   * jsXComponentController
+   *
+   */
+  static std::shared_ptr<XComponentController>
+  GetXComponentControllerFromNapiValue(napi_env env, napi_value napiValue);
 
-    /**
-     * @brief set typedNode.XComponent's SurfaceCallbackMode
-     *
-     */
-    static XComponentControllerErrorCode SetSurfaceCallbackMode(
-        napi_env env, napi_value node, SurfaceCallbackMode mode);
+  /**
+   * @brief set typedNode.XComponent's SurfaceCallbackMode
+   *
+   */
+  static XComponentControllerErrorCode
+  SetSurfaceCallbackMode(napi_env env, napi_value node,
+                         SurfaceCallbackMode mode);
 
-    XComponentController() = default;
-    virtual ~XComponentController() = default;
+  XComponentController() = default;
+  virtual ~XComponentController() = default;
 
-    /**
-     * @brief Get xcomponent's position releated to the window in which xcomponent is located
-     *
-     */
-    virtual XComponentControllerErrorCode GetGlobalPosition(float& offsetX, float& offsetY) = 0;
+  /**
+   * @brief Get xcomponent's position releated to the window in which xcomponent
+   * is located
+   *
+   */
+  virtual XComponentControllerErrorCode GetGlobalPosition(float &offsetX,
+                                                          float &offsetY) = 0;
 
-    /**
-     * @brief Get xcomponent's size
-     *
-     */
-    virtual XComponentControllerErrorCode GetSize(float& width, float& height) = 0;
+  /**
+   * @brief Get xcomponent's size
+   *
+   */
+  virtual XComponentControllerErrorCode GetSize(float &width,
+                                                float &height) = 0;
 
-    /**
-     * @brief move the controling right of showing & setting size and posiotion to the other xcomponentController,
-     * which cannot be repeated set more than once, unless calling reset before
-     * @param xcomponentController the other xcomponentController
-     */
-    virtual XComponentControllerErrorCode SetExtController(
-        std::shared_ptr<XComponentController> xcomponentController) = 0;
+  /**
+   * @brief move the controling right of showing & setting size and posiotion to
+   * the other xcomponentController, which cannot be repeated set more than
+   * once, unless calling reset before
+   * @param xcomponentController the other xcomponentController
+   */
+  virtual XComponentControllerErrorCode SetExtController(
+      std::shared_ptr<XComponentController> xcomponentController) = 0;
 
-    /**
-     * @brief restore the controling right of showing & setting size and posiotion from the other xcomponentController
-     * which must be same as the controller set before
-     * @param xcomponentController the other xcomponentController
-     */
-    virtual XComponentControllerErrorCode ResetExtController(
-        std::shared_ptr<XComponentController> xcomponentController) = 0;
+  /**
+   * @brief restore the controling right of showing & setting size and posiotion
+   * from the other xcomponentController which must be same as the controller
+   * set before
+   * @param xcomponentController the other xcomponentController
+   */
+  virtual XComponentControllerErrorCode ResetExtController(
+      std::shared_ptr<XComponentController> xcomponentController) = 0;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_XCOMPONENT_CONTROLLER_INTERFACE_H

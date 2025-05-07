@@ -16,19 +16,21 @@
 #include "core/components_ng/pattern/divider/divider_pattern.h"
 
 namespace OHOS::Ace::NG {
-bool DividerPattern::OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config)
-{
-    if (config.skipMeasure || dirty->SkipMeasureContent()) {
-        return false;
-    }
-    auto layoutAlgorithmWrapper = DynamicCast<LayoutAlgorithmWrapper>(dirty->GetLayoutAlgorithm());
-    CHECK_NULL_RETURN(layoutAlgorithmWrapper, false);
-    auto dividerLayoutAlgorithm = DynamicCast<DividerLayoutAlgorithm>(layoutAlgorithmWrapper->GetLayoutAlgorithm());
-    CHECK_NULL_RETURN(dividerLayoutAlgorithm, false);
-    constrainStrokeWidth_ = dividerLayoutAlgorithm->GetConstrainStrokeWidth();
-    dividerLength_ = dividerLayoutAlgorithm->GetDividerLength();
-    vertical_ = dividerLayoutAlgorithm->GetVertical();
-    strokeWidthLimitation_ = dividerLayoutAlgorithm->GetStrokeWidthLimitation();
-    return true;
+bool DividerPattern::OnDirtyLayoutWrapperSwap(
+    const RefPtr<LayoutWrapper> &dirty, const DirtySwapConfig &config) {
+  if (config.skipMeasure || dirty->SkipMeasureContent()) {
+    return false;
+  }
+  auto layoutAlgorithmWrapper =
+      DynamicCast<LayoutAlgorithmWrapper>(dirty->GetLayoutAlgorithm());
+  CHECK_NULL_RETURN(layoutAlgorithmWrapper, false);
+  auto dividerLayoutAlgorithm = DynamicCast<DividerLayoutAlgorithm>(
+      layoutAlgorithmWrapper->GetLayoutAlgorithm());
+  CHECK_NULL_RETURN(dividerLayoutAlgorithm, false);
+  constrainStrokeWidth_ = dividerLayoutAlgorithm->GetConstrainStrokeWidth();
+  dividerLength_ = dividerLayoutAlgorithm->GetDividerLength();
+  vertical_ = dividerLayoutAlgorithm->GetVertical();
+  strokeWidthLimitation_ = dividerLayoutAlgorithm->GetStrokeWidthLimitation();
+  return true;
 }
 } // namespace OHOS::Ace::NG

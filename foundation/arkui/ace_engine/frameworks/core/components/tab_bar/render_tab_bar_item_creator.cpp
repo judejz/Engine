@@ -16,16 +16,15 @@
 #include "rosen_render_tab_bar_item.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderTabBarItem::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderTabBarItem::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderTabBarItem>();
+    return AceType::MakeRefPtr<RosenRenderTabBarItem>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

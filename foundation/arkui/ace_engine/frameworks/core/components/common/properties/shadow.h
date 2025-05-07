@@ -21,240 +21,172 @@
 
 namespace OHOS::Ace {
 
-constexpr float LIGHT_HEIGHT = 600.0f; // System recommended value.
-constexpr float LIGHT_RADIUS = 800.0f; // System recommended value.
+constexpr float LIGHT_HEIGHT = 600.0f;     // System recommended value.
+constexpr float LIGHT_RADIUS = 800.0f;     // System recommended value.
 constexpr float LIGHT_POSITION_X = 540.0f; // System recommended value.
-constexpr float LIGHT_POSITION_Y = 0.0f; // System recommended value.
+constexpr float LIGHT_POSITION_Y = 0.0f;   // System recommended value.
 
 enum class ShadowStyle {
-    OuterDefaultXS,
-    OuterDefaultSM,
-    OuterDefaultMD,
-    OuterDefaultLG,
-    OuterFloatingSM,
-    OuterFloatingMD,
-    None,
+  OuterDefaultXS,
+  OuterDefaultSM,
+  OuterDefaultMD,
+  OuterDefaultLG,
+  OuterFloatingSM,
+  OuterFloatingMD,
+  None,
 };
 
 enum class ShadowType {
-    COLOR,
-    BLUR,
+  COLOR,
+  BLUR,
 };
 
 enum class ShadowColorStrategy : char {
-    NONE,
-    AVERAGE,
-    PRIMARY,
+  NONE,
+  AVERAGE,
+  PRIMARY,
 };
 // A style class indicates the way to render shadow effect
 class Shadow final {
 public:
-    static Shadow Blend(const Shadow& to, const Shadow& from, float progress);
+  static Shadow Blend(const Shadow &to, const Shadow &from, float progress);
 
-    Shadow() = default;
-    ~Shadow() = default;
+  Shadow() = default;
+  ~Shadow() = default;
 
-    // create shadow for hardware rending.
-    Shadow(float elevation, Offset offset, Color spotColor, ShadowStyle style)
-        : offset_(offset), color_(spotColor), style_(style)
-    {
-        SetElevation(elevation);
-    };
+  // create shadow for hardware rending.
+  Shadow(float elevation, Offset offset, Color spotColor, ShadowStyle style)
+      : offset_(offset), color_(spotColor), style_(style) {
+    SetElevation(elevation);
+  };
 
-     // create shadow for hardware rending.
-    Shadow(double radius, Offset offset, Color spotColor, ShadowStyle style)
-        : offset_(offset), color_(spotColor), style_(style)
-    {
-        SetBlurRadius(radius);
-    };
+  // create shadow for hardware rending.
+  Shadow(double radius, Offset offset, Color spotColor, ShadowStyle style)
+      : offset_(offset), color_(spotColor), style_(style) {
+    SetBlurRadius(radius);
+  };
 
-    // create shadow for software rending.
-    Shadow(double blurRadius, double spreadRadius, Offset offset, Color spotColor)
-        : spreadRadius_(spreadRadius), offset_(offset), color_(spotColor)
-    {
-        SetBlurRadius(blurRadius);
-    };
+  // create shadow for software rending.
+  Shadow(double blurRadius, double spreadRadius, Offset offset, Color spotColor)
+      : spreadRadius_(spreadRadius), offset_(offset), color_(spotColor) {
+    SetBlurRadius(blurRadius);
+  };
 
-    static Shadow CreateShadow(ShadowStyle style);
+  static Shadow CreateShadow(ShadowStyle style);
 
-    bool operator==(const Shadow& rhs) const
-    {
-        return color_ == rhs.color_ && NearEqual(blurRadius_, rhs.blurRadius_) && offset_ == rhs.offset_ &&
-               NearEqual(spreadRadius_, rhs.spreadRadius_) && NearEqual(elevation_, rhs.elevation_) &&
-               isFilled_ == rhs.isFilled_ && colorStrategy_ == rhs.colorStrategy_ && type_ == rhs.type_;
+  bool operator==(const Shadow &rhs) const {
+    return color_ == rhs.color_ && NearEqual(blurRadius_, rhs.blurRadius_) &&
+           offset_ == rhs.offset_ &&
+           NearEqual(spreadRadius_, rhs.spreadRadius_) &&
+           NearEqual(elevation_, rhs.elevation_) &&
+           isFilled_ == rhs.isFilled_ && colorStrategy_ == rhs.colorStrategy_ &&
+           type_ == rhs.type_;
+  }
+
+  bool operator!=(const Shadow &rhs) const { return !(rhs == *this); }
+
+  void SetColor(const Color &newColor) { color_ = newColor; }
+
+  const Color &GetColor() const { return color_; }
+
+  void SetBlurRadius(double blurRadius) {
+    if (blurRadius >= 0.0) {
+      blurRadius_ = blurRadius;
+      isHardwareAcceleration_ = false;
+      return;
     }
+    blurRadius_ = 0.0;
+  }
 
-    bool operator!=(const Shadow& rhs) const
-    {
-        return !(rhs == *this);
-    }
+  double GetBlurRadius() const { return blurRadius_; }
 
-    void SetColor(const Color& newColor)
-    {
-        color_ = newColor;
-    }
+  void SetOffset(const Offset &offset) { offset_ = offset; }
 
-    const Color& GetColor() const
-    {
-        return color_;
-    }
+  const Offset &GetOffset() const { return offset_; }
 
-    void SetBlurRadius(double blurRadius)
-    {
-        if (blurRadius >= 0.0) {
-            blurRadius_ = blurRadius;
-            isHardwareAcceleration_ = false;
-            return;
-        }
-        blurRadius_ = 0.0;
-    }
+  void SetOffsetX(double x) { offset_.SetX(x); }
 
-    double GetBlurRadius() const
-    {
-        return blurRadius_;
-    }
+  void SetOffsetY(double y) { offset_.SetY(y); }
 
-    void SetOffset(const Offset& offset)
-    {
-        offset_ = offset;
-    }
+  void SetSpreadRadius(double spreadRadius) {
+    spreadRadius_ = spreadRadius;
+    isHardwareAcceleration_ = false;
+  }
 
-    const Offset& GetOffset() const
-    {
-        return offset_;
-    }
+  double GetSpreadRadius() const { return spreadRadius_; }
 
-    void SetOffsetX(double x)
-    {
-        offset_.SetX(x);
+  void SetElevation(float elevation) {
+    if (elevation >= 0.0f && elevation < LIGHT_HEIGHT) {
+      elevation_ = elevation;
+      isHardwareAcceleration_ = true;
+      return;
     }
+    elevation_ = 0.0f;
+  }
 
-    void SetOffsetY(double y)
-    {
-        offset_.SetY(y);
-    }
+  float GetElevation() const { return elevation_; }
 
-    void SetSpreadRadius(double spreadRadius)
-    {
-        spreadRadius_ = spreadRadius;
-        isHardwareAcceleration_ = false;
-    }
+  void SetHardwareAcceleration(bool acceleration) {
+    isHardwareAcceleration_ = acceleration;
+  }
 
-    double GetSpreadRadius() const
-    {
-        return spreadRadius_;
-    }
+  void SetIsFilled(bool isFilled) { isFilled_ = isFilled; }
 
-    void SetElevation(float elevation)
-    {
-        if (elevation >= 0.0f && elevation < LIGHT_HEIGHT) {
-            elevation_ = elevation;
-            isHardwareAcceleration_ = true;
-            return;
-        }
-        elevation_ = 0.0f;
-    }
+  bool GetHardwareAcceleration() const { return isHardwareAcceleration_; }
 
-    float GetElevation() const
-    {
-        return elevation_;
+  void SetLightHeight(float lightHeight) {
+    if (lightHeight > 0.0f) {
+      lightHeight_ = lightHeight;
     }
+  }
 
-    void SetHardwareAcceleration(bool acceleration)
-    {
-        isHardwareAcceleration_ = acceleration;
-    }
+  float GetLightHeight() const { return lightHeight_; }
 
-    void SetIsFilled(bool isFilled)
-    {
-        isFilled_ = isFilled;
+  void SetLightRadius(float lightRadius) {
+    if (lightRadius > 0.0f) {
+      lightRadius_ = lightRadius;
     }
+  }
 
-    bool GetHardwareAcceleration() const
-    {
-        return isHardwareAcceleration_;
-    }
+  float GetLightRadius() const { return lightRadius_; }
 
-    void SetLightHeight(float lightHeight)
-    {
-        if (lightHeight > 0.0f) {
-            lightHeight_ = lightHeight;
-        }
-    }
+  ShadowStyle GetStyle() const { return style_; }
 
-    float GetLightHeight() const
-    {
-        return lightHeight_;
-    }
+  void SetShadowType(ShadowType type) { type_ = type; }
 
-    void SetLightRadius(float lightRadius)
-    {
-        if (lightRadius > 0.0f) {
-            lightRadius_ = lightRadius;
-        }
-    }
+  ShadowType GetShadowType() const { return type_; }
 
-    float GetLightRadius() const
-    {
-        return lightRadius_;
-    }
+  void SetShadowColorStrategy(ShadowColorStrategy colorStrategy) {
+    colorStrategy_ = colorStrategy;
+  }
 
-    ShadowStyle GetStyle() const
-    {
-        return style_;
-    }
+  ShadowColorStrategy GetShadowColorStrategy() const { return colorStrategy_; }
 
-    void SetShadowType(ShadowType type)
-    {
-        type_ = type;
-    }
+  bool GetIsFilled() const { return isFilled_; }
 
-    ShadowType GetShadowType() const
-    {
-        return type_;
+  bool IsValid() const {
+    if (isHardwareAcceleration_) {
+      return elevation_ > 0.0f && elevation_ < LIGHT_HEIGHT;
     }
+    return blurRadius_ > 0.0 || spreadRadius_ > 0.0 ||
+           offset_ != Offset::Zero();
+  }
 
-    void SetShadowColorStrategy(ShadowColorStrategy colorStrategy)
-    {
-        colorStrategy_ = colorStrategy;
-    }
-
-    ShadowColorStrategy GetShadowColorStrategy() const
-    {
-        return colorStrategy_;
-    }
-
-    bool GetIsFilled() const
-    {
-        return isFilled_;
-    }
-
-    bool IsValid() const
-    {
-        if (isHardwareAcceleration_) {
-            return elevation_ > 0.0f && elevation_ < LIGHT_HEIGHT;
-        }
-        return blurRadius_ > 0.0 || spreadRadius_ > 0.0 || offset_ != Offset::Zero();
-    }
-
-    void UpdateColorByResourceId()
-    {
-        color_.UpdateColorByResourceId();
-    }
+  void UpdateColorByResourceId() { color_.UpdateColorByResourceId(); }
 
 private:
-    float lightHeight_ = LIGHT_HEIGHT;
-    float lightRadius_ = LIGHT_RADIUS;
-    float elevation_ = 0.0f; // Rosen always needs a non-zero elevation.
-    double blurRadius_ = 0.0;
-    double spreadRadius_ = 0.0;
-    Offset offset_;
-    Color color_ = Color::BLACK;
-    bool isHardwareAcceleration_ = false;
-    bool isFilled_ = false;
-    ShadowStyle style_ = ShadowStyle::None;
-    ShadowType type_ = ShadowType::COLOR;
-    ShadowColorStrategy colorStrategy_ = ShadowColorStrategy::NONE;
+  float lightHeight_ = LIGHT_HEIGHT;
+  float lightRadius_ = LIGHT_RADIUS;
+  float elevation_ = 0.0f; // Rosen always needs a non-zero elevation.
+  double blurRadius_ = 0.0;
+  double spreadRadius_ = 0.0;
+  Offset offset_;
+  Color color_ = Color::BLACK;
+  bool isHardwareAcceleration_ = false;
+  bool isFilled_ = false;
+  ShadowStyle style_ = ShadowStyle::None;
+  ShadowType type_ = ShadowType::COLOR;
+  ShadowColorStrategy colorStrategy_ = ShadowColorStrategy::NONE;
 };
 
 } // namespace OHOS::Ace

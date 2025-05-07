@@ -24,99 +24,92 @@
 namespace OHOS::Ace {
 constexpr float DRAG_BACKGROUND_OPACITY = 0.95f;
 /**
- * TextTheme defines color and styles of ThemeComponent. TextTheme should be built
- * using TextTheme::Builder.
+ * TextTheme defines color and styles of ThemeComponent. TextTheme should be
+ * built using TextTheme::Builder.
  */
 class TextTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(TextTheme, Theme);
+  DECLARE_ACE_TYPE(TextTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<TextTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<TextTheme> theme = AceType::Claim(new TextTheme());
-            if (!themeConstants) {
-                return theme;
-            }
-            // Styles below do not need to get from ThemeConstants, directly set at here.
-            theme->textStyle_.SetFontStyle(FontStyle::NORMAL);
-            theme->textStyle_.SetFontWeight(FontWeight::NORMAL);
-            theme->textStyle_.SetTextDecoration(TextDecoration::NONE);
-            ParsePattern(themeConstants, theme);
-            return theme;
-        }
-    private:
-        void ParsePattern(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<TextTheme>& theme) const
-        {
-            RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_TEXT);
-            if (!pattern) {
-                LOGW("find pattern of text fail");
-                return;
-            }
-            theme->textStyle_.SetTextColor(pattern->GetAttr<Color>(PATTERN_TEXT_COLOR, Color::BLACK)
-                                               .BlendOpacity(pattern->GetAttr<double>(PATTERN_TEXT_COLOR_ALPHA, 0.9)));
-            theme->textStyle_.SetFontSize(pattern->GetAttr<Dimension>("text_font_size", 0.0_vp));
-            theme->selectedColor_ = pattern->GetAttr<Color>(PATTERN_BG_COLOR_SELECTED, Color(0x33007dff));
-            auto draggable = pattern->GetAttr<std::string>("draggable", "0");
-            theme->draggable_ = StringUtils::StringToInt(draggable);
-            auto dragBackgroundColor = pattern->GetAttr<Color>("drag_background_color", Color::WHITE);
-            if (SystemProperties::GetColorMode() == ColorMode::DARK) {
-                dragBackgroundColor = dragBackgroundColor.ChangeOpacity(DRAG_BACKGROUND_OPACITY);
-            }
-            theme->dragBackgroundColor_ = dragBackgroundColor;
-            constexpr double childMinSize = 20.0;
-            theme->linearSplitChildMinSize_ = pattern->GetAttr<double>(LINEAR_SPLIT_CHILD_MIN_SIZE, childMinSize);
-            auto textShowHandle = pattern->GetAttr<std::string>("text_show_handle", "0");
-            theme->isShowHandle_ = StringUtils::StringToInt(textShowHandle);
-        }
-    };
-
-    ~TextTheme() override = default;
-
-    const TextStyle& GetTextStyle() const
-    {
-        return textStyle_;
+    RefPtr<TextTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<TextTheme> theme = AceType::Claim(new TextTheme());
+      if (!themeConstants) {
+        return theme;
+      }
+      // Styles below do not need to get from ThemeConstants, directly set at
+      // here.
+      theme->textStyle_.SetFontStyle(FontStyle::NORMAL);
+      theme->textStyle_.SetFontWeight(FontWeight::NORMAL);
+      theme->textStyle_.SetTextDecoration(TextDecoration::NONE);
+      ParsePattern(themeConstants, theme);
+      return theme;
     }
 
-    const Color& GetSelectedColor() const
-    {
-        return selectedColor_;
+  private:
+    void ParsePattern(const RefPtr<ThemeConstants> &themeConstants,
+                      const RefPtr<TextTheme> &theme) const {
+      RefPtr<ThemeStyle> pattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_TEXT);
+      if (!pattern) {
+        LOGW("find pattern of text fail");
+        return;
+      }
+      theme->textStyle_.SetTextColor(
+          pattern->GetAttr<Color>(PATTERN_TEXT_COLOR, Color::BLACK)
+              .BlendOpacity(
+                  pattern->GetAttr<double>(PATTERN_TEXT_COLOR_ALPHA, 0.9)));
+      theme->textStyle_.SetFontSize(
+          pattern->GetAttr<Dimension>("text_font_size", 0.0_vp));
+      theme->selectedColor_ =
+          pattern->GetAttr<Color>(PATTERN_BG_COLOR_SELECTED, Color(0x33007dff));
+      auto draggable = pattern->GetAttr<std::string>("draggable", "0");
+      theme->draggable_ = StringUtils::StringToInt(draggable);
+      auto dragBackgroundColor =
+          pattern->GetAttr<Color>("drag_background_color", Color::WHITE);
+      if (SystemProperties::GetColorMode() == ColorMode::DARK) {
+        dragBackgroundColor =
+            dragBackgroundColor.ChangeOpacity(DRAG_BACKGROUND_OPACITY);
+      }
+      theme->dragBackgroundColor_ = dragBackgroundColor;
+      constexpr double childMinSize = 20.0;
+      theme->linearSplitChildMinSize_ =
+          pattern->GetAttr<double>(LINEAR_SPLIT_CHILD_MIN_SIZE, childMinSize);
+      auto textShowHandle =
+          pattern->GetAttr<std::string>("text_show_handle", "0");
+      theme->isShowHandle_ = StringUtils::StringToInt(textShowHandle);
     }
+  };
 
-    bool GetDraggable() const
-    {
-        return draggable_;
-    }
+  ~TextTheme() override = default;
 
-    double GetLinearSplitChildMinSize() const
-    {
-        return linearSplitChildMinSize_;
-    }
+  const TextStyle &GetTextStyle() const { return textStyle_; }
 
-    bool IsShowHandle() const
-    {
-        return isShowHandle_;
-    }
+  const Color &GetSelectedColor() const { return selectedColor_; }
 
-    const Color& GetDragBackgroundColor() const
-    {
-        return dragBackgroundColor_;
-    }
+  bool GetDraggable() const { return draggable_; }
+
+  double GetLinearSplitChildMinSize() const { return linearSplitChildMinSize_; }
+
+  bool IsShowHandle() const { return isShowHandle_; }
+
+  const Color &GetDragBackgroundColor() const { return dragBackgroundColor_; }
 
 protected:
-    TextTheme() = default;
+  TextTheme() = default;
 
 private:
-    TextStyle textStyle_;
-    Color selectedColor_;
-    Color dragBackgroundColor_ = Color::WHITE;
-    bool draggable_ = false;
-    double linearSplitChildMinSize_ = 20.0;
-    bool isShowHandle_ = false;
+  TextStyle textStyle_;
+  Color selectedColor_;
+  Color dragBackgroundColor_ = Color::WHITE;
+  bool draggable_ = false;
+  double linearSplitChildMinSize_ = 20.0;
+  bool isShowHandle_ = false;
 };
 
 } // namespace OHOS::Ace

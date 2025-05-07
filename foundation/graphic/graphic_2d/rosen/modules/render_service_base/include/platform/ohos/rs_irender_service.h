@@ -22,20 +22,21 @@ namespace OHOS {
 namespace Rosen {
 class RSIConnectionToken : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.RSConnectionToken");
+  DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.RSConnectionToken");
 
-    RSIConnectionToken() = default;
-    virtual ~RSIConnectionToken() noexcept = default;
+  RSIConnectionToken() = default;
+  virtual ~RSIConnectionToken() noexcept = default;
 };
 
 class RSIRenderService : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.RenderService");
+  DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.RenderService");
 
-    RSIRenderService() = default;
-    virtual ~RSIRenderService() noexcept = default;
+  RSIRenderService() = default;
+  virtual ~RSIRenderService() noexcept = default;
 
-    virtual sptr<RSIRenderServiceConnection> CreateConnection(const sptr<RSIConnectionToken>& token) = 0;
+  virtual sptr<RSIRenderServiceConnection>
+  CreateConnection(const sptr<RSIConnectionToken> &token) = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

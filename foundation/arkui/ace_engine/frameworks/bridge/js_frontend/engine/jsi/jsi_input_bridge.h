@@ -22,18 +22,18 @@
 namespace OHOS::Ace::Framework {
 
 class JsiInputBridge : virtual public AceType {
-    DECLARE_ACE_TYPE(JsiInputBridge, AceType)
+  DECLARE_ACE_TYPE(JsiInputBridge, AceType)
 
 public:
-    void ParseInputOptions(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& valArray);
+  void ParseInputOptions(const shared_ptr<JsRuntime> &runtime,
+                         const shared_ptr<JsValue> &valArray);
 
-    const std::vector<InputOption>& GetInputOptions() const
-    {
-        return inputOptions_;
-    }
+  const std::vector<InputOption> &GetInputOptions() const {
+    return inputOptions_;
+  }
 
 private:
-    std::vector<InputOption> inputOptions_;
+  std::vector<InputOption> inputOptions_;
 };
 
 } // namespace OHOS::Ace::Framework

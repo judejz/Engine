@@ -21,20 +21,20 @@
 namespace OHOS::Ace::Framework {
 class ACE_EXPORT ImageAnimatorModelImpl : public OHOS::Ace::ImageAnimatorModel {
 public:
-    void Create() override;
-    void SetImages(const std::vector<ImageProperties>& images) override;
-    void SetState(int32_t state) override;
-    void SetDuration(int32_t duration) override;
-    void SetIteration(int32_t iteration) override;
-    void SetFillMode(int32_t fillMode) override;
-    void SetPreDecode(int32_t preDecode) override;
-    void SetIsReverse(bool isReverse) override;
-    void SetFixedSize(bool fixedSize) override;
-    void SetOnStart(std::function<void()>&& OnStart) override;
-    void SetOnPause(std::function<void()>&& OnPause) override;
-    void SetOnRepeat(std::function<void()>&& OnRepeat) override;
-    void SetOnCancel(std::function<void()>&& OnCancel) override;
-    void SetOnFinish(std::function<void()>&& OnFinish) override;
+  void Create() override;
+  void SetImages(const std::vector<ImageProperties> &images) override;
+  void SetState(int32_t state) override;
+  void SetDuration(int32_t duration) override;
+  void SetIteration(int32_t iteration) override;
+  void SetFillMode(int32_t fillMode) override;
+  void SetPreDecode(int32_t preDecode) override;
+  void SetIsReverse(bool isReverse) override;
+  void SetFixedSize(bool fixedSize) override;
+  void SetOnStart(std::function<void()> &&OnStart) override;
+  void SetOnPause(std::function<void()> &&OnPause) override;
+  void SetOnRepeat(std::function<void()> &&OnRepeat) override;
+  void SetOnCancel(std::function<void()> &&OnCancel) override;
+  void SetOnFinish(std::function<void()> &&OnFinish) override;
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_IMAGE_ANIMATOR_MODEL_IMPL_H

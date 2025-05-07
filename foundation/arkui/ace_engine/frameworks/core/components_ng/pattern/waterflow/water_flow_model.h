@@ -28,69 +28,63 @@
 namespace OHOS::Ace {
 class WaterFlowModel {
 public:
-    static WaterFlowModel* GetInstance();
-    virtual ~WaterFlowModel() = default;
+  static WaterFlowModel *GetInstance();
+  virtual ~WaterFlowModel() = default;
 
-    virtual void Create() = 0;
-    virtual void SetFooter(std::function<void()>&& footer) = 0;
-    virtual RefPtr<ScrollControllerBase> CreateScrollController() = 0;
-    virtual RefPtr<ScrollProxy> CreateScrollBarProxy() = 0;
-    virtual void SetScroller(RefPtr<ScrollControllerBase> scroller, RefPtr<ScrollProxy> proxy) = 0;
-    virtual void SetLayoutMode(NG::WaterFlowLayoutMode mode) = 0;
+  virtual void Create() = 0;
+  virtual void SetFooter(std::function<void()> &&footer) = 0;
+  virtual RefPtr<ScrollControllerBase> CreateScrollController() = 0;
+  virtual RefPtr<ScrollProxy> CreateScrollBarProxy() = 0;
+  virtual void SetScroller(RefPtr<ScrollControllerBase> scroller,
+                           RefPtr<ScrollProxy> proxy) = 0;
+  virtual void SetLayoutMode(NG::WaterFlowLayoutMode mode) = 0;
 
-    virtual void SetColumnsTemplate(const std::string& value) = 0;
-    virtual void SetRowsTemplate(const std::string& value) = 0;
+  virtual void SetColumnsTemplate(const std::string &value) = 0;
+  virtual void SetRowsTemplate(const std::string &value) = 0;
 
-    // itemConstraintSize
-    virtual void SetItemMinWidth(const Dimension& minWidth) = 0;
-    virtual void SetItemMinHeight(const Dimension& minHeight) = 0;
-    virtual void SetItemMaxWidth(const Dimension& maxWidth) = 0;
-    virtual void SetItemMaxHeight(const Dimension& maxHeight) = 0;
+  // itemConstraintSize
+  virtual void SetItemMinWidth(const Dimension &minWidth) = 0;
+  virtual void SetItemMinHeight(const Dimension &minHeight) = 0;
+  virtual void SetItemMaxWidth(const Dimension &maxWidth) = 0;
+  virtual void SetItemMaxHeight(const Dimension &maxHeight) = 0;
 
-    virtual void SetColumnsGap(const Dimension& value) = 0;
-    virtual void SetRowsGap(const Dimension& value) = 0;
+  virtual void SetColumnsGap(const Dimension &value) = 0;
+  virtual void SetRowsGap(const Dimension &value) = 0;
 
-    virtual void SetLayoutDirection(FlexDirection value) = 0;
-    virtual void SetNestedScroll(const NestedScrollOptions& nestedOpt) = 0;
-    virtual void SetScrollEnabled(bool scrollEnabled) = 0;
+  virtual void SetLayoutDirection(FlexDirection value) = 0;
+  virtual void SetNestedScroll(const NestedScrollOptions &nestedOpt) = 0;
+  virtual void SetScrollEnabled(bool scrollEnabled) = 0;
 
-    virtual void SetOnReachStart(OnReachEvent&& onReachStart) = 0;
-    virtual void SetOnReachEnd(OnReachEvent&& onReachEnd) = 0;
-    virtual void SetOnScrollFrameBegin(OnScrollFrameBeginEvent&& ScrollFrameBegin) = 0;
-    virtual void SetOnScroll(std::function<void(Dimension, ScrollState)>&& onScroll) = 0;
-    virtual void SetOnScrollStart(std::function<void()>&& onScrollStart) = 0;
-    virtual void SetOnScrollStop(std::function<void()>&& onScrollStop) = 0;
-    virtual void SetOnScrollIndex(std::function<void(int32_t, int32_t)>&& onScrollIndex) = 0;
+  virtual void SetOnReachStart(OnReachEvent &&onReachStart) = 0;
+  virtual void SetOnReachEnd(OnReachEvent &&onReachEnd) = 0;
+  virtual void
+  SetOnScrollFrameBegin(OnScrollFrameBeginEvent &&ScrollFrameBegin) = 0;
+  virtual void
+  SetOnScroll(std::function<void(Dimension, ScrollState)> &&onScroll) = 0;
+  virtual void SetOnScrollStart(std::function<void()> &&onScrollStart) = 0;
+  virtual void SetOnScrollStop(std::function<void()> &&onScrollStop) = 0;
+  virtual void
+  SetOnScrollIndex(std::function<void(int32_t, int32_t)> &&onScrollIndex) = 0;
 
-    virtual void SetFriction(double friction) = 0;
-    virtual void SetCachedCount(int32_t value) = 0;
+  virtual void SetFriction(double friction) = 0;
+  virtual void SetCachedCount(int32_t value) = 0;
 
-    virtual void SetEdgeEffect(EdgeEffect edgeEffect, bool alwaysEnabled) = 0;
-    EdgeEffect GetEdgeEffect() const
-    {
-        return EdgeEffect::NONE;
-    }
-    bool GetAlwaysEnableEdgeEffect() const
-    {
-        return false;
-    }
-    static DisplayMode GetDisplayMode()
-    {
-        return DisplayMode::OFF;
-    }
-    virtual void SetScrollBarMode(DisplayMode value) = 0;
-    virtual void SetScrollBarColor(const std::string& value) = 0;
-    virtual void SetScrollBarWidth(const std::string& value) = 0;
-    virtual RefPtr<NG::WaterFlowSections> GetOrCreateWaterFlowSections()
-    {
-        return nullptr;
-    }
+  virtual void SetEdgeEffect(EdgeEffect edgeEffect, bool alwaysEnabled) = 0;
+  EdgeEffect GetEdgeEffect() const { return EdgeEffect::NONE; }
+  bool GetAlwaysEnableEdgeEffect() const { return false; }
+  static DisplayMode GetDisplayMode() { return DisplayMode::OFF; }
+  virtual void SetScrollBarMode(DisplayMode value) = 0;
+  virtual void SetScrollBarColor(const std::string &value) = 0;
+  virtual void SetScrollBarWidth(const std::string &value) = 0;
+  virtual RefPtr<NG::WaterFlowSections> GetOrCreateWaterFlowSections() {
+    return nullptr;
+  }
 
-    virtual void ResetSections() {}
+  virtual void ResetSections() {}
 
 private:
-    static std::unique_ptr<WaterFlowModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<WaterFlowModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WATERFLOW_WATER_FLOW_MODEL_H

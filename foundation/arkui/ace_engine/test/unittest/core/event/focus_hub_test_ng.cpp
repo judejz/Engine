@@ -18,16 +18,14 @@ using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS::Ace::NG {
-void FocusHubTestNg::SetUpTestSuite()
-{
-    MockPipelineContext::SetUp();
-    GTEST_LOG_(INFO) << "FocusHubTestNg SetUpTestCase";
+void FocusHubTestNg::SetUpTestSuite() {
+  MockPipelineContext::SetUp();
+  GTEST_LOG_(INFO) << "FocusHubTestNg SetUpTestCase";
 }
 
-void FocusHubTestNg::TearDownTestSuite()
-{
-    MockPipelineContext::TearDown();
-    GTEST_LOG_(INFO) << "FocusHubTestNg TearDownTestCase";
+void FocusHubTestNg::TearDownTestSuite() {
+  MockPipelineContext::TearDown();
+  GTEST_LOG_(INFO) << "FocusHubTestNg TearDownTestCase";
 }
 
 void FocusHubTestNg::SetUp() {}
@@ -39,41 +37,46 @@ void FocusHubTestNg::TearDown() {}
  * @tc.desc: Create FocusHub.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubCreateTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create FocusHub with passing is null as parameter.
-     * @tc.expected: eventHub_ cannot be updated.
-     */
-    auto focusHub1 = AceType::MakeRefPtr<FocusHub>(nullptr);
-    EXPECT_TRUE(focusHub1->GetFrameNode() == nullptr);
-    EXPECT_TRUE(focusHub1->IsEnabled());
-    EXPECT_TRUE(!focusHub1->IsFocusableNode());
+HWTEST_F(FocusHubTestNg, FocusHubCreateTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create FocusHub with passing is null as parameter.
+   * @tc.expected: eventHub_ cannot be updated.
+   */
+  auto focusHub1 = AceType::MakeRefPtr<FocusHub>(nullptr);
+  EXPECT_TRUE(focusHub1->GetFrameNode() == nullptr);
+  EXPECT_TRUE(focusHub1->IsEnabled());
+  EXPECT_TRUE(!focusHub1->IsFocusableNode());
 
-    /**
-     * @tc.steps: step2. Create FocusHub with the WeakPtr eventHub_ which does not own frameNode.
-     * @tc.expected: eventHub can be updated, but cannot get frameNode and its related properties.
-     */
-    auto eventHub2 = AceType::MakeRefPtr<EventHub>();
-    auto focusHub2 = AceType::MakeRefPtr<FocusHub>(eventHub2);
-    EXPECT_TRUE(focusHub2 != nullptr);
-    EXPECT_TRUE(focusHub2->GetFrameNode() == nullptr);
-    EXPECT_TRUE(focusHub2->GetGeometryNode() == nullptr);
-    EXPECT_EQ(focusHub2->GetFrameName(), "NULL");
-    EXPECT_EQ(focusHub2->GetInspectorKey(), std::nullopt);
+  /**
+   * @tc.steps: step2. Create FocusHub with the WeakPtr eventHub_ which does not
+   * own frameNode.
+   * @tc.expected: eventHub can be updated, but cannot get frameNode and its
+   * related properties.
+   */
+  auto eventHub2 = AceType::MakeRefPtr<EventHub>();
+  auto focusHub2 = AceType::MakeRefPtr<FocusHub>(eventHub2);
+  EXPECT_TRUE(focusHub2 != nullptr);
+  EXPECT_TRUE(focusHub2->GetFrameNode() == nullptr);
+  EXPECT_TRUE(focusHub2->GetGeometryNode() == nullptr);
+  EXPECT_EQ(focusHub2->GetFrameName(), "NULL");
+  EXPECT_EQ(focusHub2->GetInspectorKey(), std::nullopt);
 
-    /**
-     * @tc.steps: step3. Invoke GetParentFocusHub without parameter.
-     * @tc.expected: FocusHub will return frameNode' parent focusHub which is also nullptr.
-     */
-    EXPECT_TRUE(focusHub2->GetParentFocusHub() == nullptr);
+  /**
+   * @tc.steps: step3. Invoke GetParentFocusHub without parameter.
+   * @tc.expected: FocusHub will return frameNode' parent focusHub which is also
+   * nullptr.
+   */
+  EXPECT_TRUE(focusHub2->GetParentFocusHub() == nullptr);
 
-    /**
-     * @tc.steps: step4. Invoke GetParentFocusHub passing node as parameter which does not have parent.
-     * @tc.expected: FocusHub will return node' parent focusHub which does not exist.
-     */
-    auto node = FrameNodeOnTree(V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    EXPECT_TRUE(focusHub2->GetParentFocusHub() == nullptr);
+  /**
+   * @tc.steps: step4. Invoke GetParentFocusHub passing node as parameter which
+   * does not have parent.
+   * @tc.expected: FocusHub will return node' parent focusHub which does not
+   * exist.
+   */
+  auto node =
+      FrameNodeOnTree(V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  EXPECT_TRUE(focusHub2->GetParentFocusHub() == nullptr);
 }
 
 /**
@@ -81,39 +84,41 @@ HWTEST_F(FocusHubTestNg, FocusHubCreateTest001, TestSize.Level1)
  * @tc.desc: Create FocusHub.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubCreateTest002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create FocusHub with the WeakPtr eventHub_ owning frameNode.
-     * @tc.expected: eventHub can be updated and can get frameNode and its related properties.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::TEXT_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    EXPECT_TRUE(focusHub->GetFrameNode() != nullptr);
-    EXPECT_TRUE(focusHub->GetGeometryNode() != nullptr);
-    EXPECT_EQ(focusHub->GetFrameName(), V2::TEXT_ETS_TAG);
-    EXPECT_EQ(focusHub->GetInspectorKey(), std::nullopt);
+HWTEST_F(FocusHubTestNg, FocusHubCreateTest002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create FocusHub with the WeakPtr eventHub_ owning
+   * frameNode.
+   * @tc.expected: eventHub can be updated and can get frameNode and its related
+   * properties.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  EXPECT_TRUE(focusHub->GetFrameNode() != nullptr);
+  EXPECT_TRUE(focusHub->GetGeometryNode() != nullptr);
+  EXPECT_EQ(focusHub->GetFrameName(), V2::TEXT_ETS_TAG);
+  EXPECT_EQ(focusHub->GetInspectorKey(), std::nullopt);
 
-    /**
-     * @tc.steps: step2. Invoke GetParentFocusHub without passing parameter.
-     * @tc.expected: FocusHub will return frameNode' parent focusHub which is also nullptr.
-     */
-    EXPECT_TRUE(focusHub->GetParentFocusHub() == nullptr);
+  /**
+   * @tc.steps: step2. Invoke GetParentFocusHub without passing parameter.
+   * @tc.expected: FocusHub will return frameNode' parent focusHub which is also
+   * nullptr.
+   */
+  EXPECT_TRUE(focusHub->GetParentFocusHub() == nullptr);
 
-    /**
-     * @tc.steps: step3. Create focusHub and its frameNode has parent node.
-     * @tc.expected: FocusHub will return frameNode' parent focusHub.
-     */
-    auto nodeParent = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BLANK_ETS_TAG, -1,
-        AceType::MakeRefPtr<FlexLayoutPattern>());
-    nodeParent->GetOrCreateFocusHub();
-    frameNode->SetParent(nodeParent);
-    eventHub->AttachHost(frameNode);
-    auto focusHub2 = AceType::MakeRefPtr<FocusHub>(eventHub);
-    EXPECT_TRUE(focusHub2->GetParentFocusHub() != nullptr);
+  /**
+   * @tc.steps: step3. Create focusHub and its frameNode has parent node.
+   * @tc.expected: FocusHub will return frameNode' parent focusHub.
+   */
+  auto nodeParent = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BLANK_ETS_TAG, -1, AceType::MakeRefPtr<FlexLayoutPattern>());
+  nodeParent->GetOrCreateFocusHub();
+  frameNode->SetParent(nodeParent);
+  eventHub->AttachHost(frameNode);
+  auto focusHub2 = AceType::MakeRefPtr<FocusHub>(eventHub);
+  EXPECT_TRUE(focusHub2->GetParentFocusHub() != nullptr);
 }
 
 /**
@@ -121,44 +126,49 @@ HWTEST_F(FocusHubTestNg, FocusHubCreateTest002, TestSize.Level1)
  * @tc.desc: Create FocusHub and invoke FlushChildrenFocusHub.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubFlushChildrenFocusHubTest003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create frameNode and add button as its children which focus type is enable.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    auto child = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    auto child2 = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    child->GetOrCreateFocusHub();
-    child2->GetOrCreateFocusHub();
-    frameNode->AddChild(child);
-    frameNode->AddChild(child2);
+HWTEST_F(FocusHubTestNg, FocusHubFlushChildrenFocusHubTest003,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create frameNode and add button as its children which
+   * focus type is enable.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto child = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  auto child2 = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  child->GetOrCreateFocusHub();
+  child2->GetOrCreateFocusHub();
+  frameNode->AddChild(child);
+  frameNode->AddChild(child2);
 
-    /**
-     * @tc.steps: step2. Create FocusHub.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  /**
+   * @tc.steps: step2. Create FocusHub.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
 
-    /**
-     * @tc.steps: step3. Invoke FlushChildrenFocusHub to get the focusable children.
-     * @tc.expected: Button is the focusable child which will be emplace_back in focusNodes_.
-     */
-    std::list<RefPtr<FocusHub>> focusNodes;
-    focusHub->FlushChildrenFocusHub(focusNodes);
-    EXPECT_EQ(focusNodes.size(), FOCUS_NODE_SIZE);
-    EXPECT_EQ(focusHub->lastWeakFocusNode_.Upgrade(), nullptr);
+  /**
+   * @tc.steps: step3. Invoke FlushChildrenFocusHub to get the focusable
+   * children.
+   * @tc.expected: Button is the focusable child which will be emplace_back in
+   * focusNodes_.
+   */
+  std::list<RefPtr<FocusHub>> focusNodes;
+  focusHub->FlushChildrenFocusHub(focusNodes);
+  EXPECT_EQ(focusNodes.size(), FOCUS_NODE_SIZE);
+  EXPECT_EQ(focusHub->lastWeakFocusNode_.Upgrade(), nullptr);
 
-    /**
-     * @tc.steps: step4. lastWeakFocusNode_ is not nullptr.
-     * @tc.expected: itLastFocusNode_ will be assigned the iter corresponding lastWeakFocusNode_ found in focusNodes_.
-     */
-    focusHub->lastWeakFocusNode_ = AceType::WeakClaim(AceType::RawPtr(*(focusNodes.begin())));
-    EXPECT_EQ(focusHub->lastWeakFocusNode_.Upgrade(), *(focusNodes.begin()));
+  /**
+   * @tc.steps: step4. lastWeakFocusNode_ is not nullptr.
+   * @tc.expected: itLastFocusNode_ will be assigned the iter corresponding
+   * lastWeakFocusNode_ found in focusNodes_.
+   */
+  focusHub->lastWeakFocusNode_ =
+      AceType::WeakClaim(AceType::RawPtr(*(focusNodes.begin())));
+  EXPECT_EQ(focusHub->lastWeakFocusNode_.Upgrade(), *(focusNodes.begin()));
 }
 
 /**
@@ -166,32 +176,31 @@ HWTEST_F(FocusHubTestNg, FocusHubFlushChildrenFocusHubTest003, TestSize.Level1)
  * @tc.desc: Create FocusHub and invoke RemoveSelf.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubRemoveSelfTest004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create frameNode and add its parent.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::TEXT_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    auto nodeParent = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BLANK_ETS_TAG, -1,
-        AceType::MakeRefPtr<FlexLayoutPattern>());
-    nodeParent->GetOrCreateFocusHub();
-    frameNode->SetParent(nodeParent);
+HWTEST_F(FocusHubTestNg, FocusHubRemoveSelfTest004, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create frameNode and add its parent.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto nodeParent = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BLANK_ETS_TAG, -1, AceType::MakeRefPtr<FlexLayoutPattern>());
+  nodeParent->GetOrCreateFocusHub();
+  frameNode->SetParent(nodeParent);
 
-    /**
-     * @tc.steps: step2. Create FocusHub.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  /**
+   * @tc.steps: step2. Create FocusHub.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
 
-    /**
-     * @tc.steps: step3. Remove self.
-     * @tc.expected: The nodeParent children size is 0.
-     */
-    focusHub->focusScopeId_="1";
-    focusHub->RemoveSelf();
-    EXPECT_EQ(nodeParent->GetChildren().size(), NODE_SIZE);
+  /**
+   * @tc.steps: step3. Remove self.
+   * @tc.expected: The nodeParent children size is 0.
+   */
+  focusHub->focusScopeId_ = "1";
+  focusHub->RemoveSelf();
+  EXPECT_EQ(nodeParent->GetChildren().size(), NODE_SIZE);
 }
 
 /**
@@ -199,48 +208,51 @@ HWTEST_F(FocusHubTestNg, FocusHubRemoveSelfTest004, TestSize.Level1)
  * @tc.desc: Create FocusHub and invoke LostFocus.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubLostFocusTest005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create frameNode and add button as its children which focus type is enable.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
+HWTEST_F(FocusHubTestNg, FocusHubLostFocusTest005, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create frameNode and add button as its children which
+   * focus type is enable.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
 
-    /**
-     * @tc.steps: step2. Create FocusHub.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  /**
+   * @tc.steps: step2. Create FocusHub.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
 
-    /**
-     * @tc.steps: step3. Invoke LostFocus, when FocusType is DISABLE and  the blur reason is FOCUS_SWITCH.
-     * @tc.expected: currentFocus_ is false.
-     */
-    focusHub->currentFocus_ = true;
-    focusHub->LostFocus(BLUR_REASON_FOCUS_SWITCH);
-    EXPECT_EQ(focusHub->blurReason_, BLUR_REASON_FOCUS_SWITCH);
-    EXPECT_FALSE(focusHub->currentFocus_);
+  /**
+   * @tc.steps: step3. Invoke LostFocus, when FocusType is DISABLE and  the blur
+   * reason is FOCUS_SWITCH.
+   * @tc.expected: currentFocus_ is false.
+   */
+  focusHub->currentFocus_ = true;
+  focusHub->LostFocus(BLUR_REASON_FOCUS_SWITCH);
+  EXPECT_EQ(focusHub->blurReason_, BLUR_REASON_FOCUS_SWITCH);
+  EXPECT_FALSE(focusHub->currentFocus_);
 
-    /**
-     * @tc.steps: step4. Invoke LostFocus, when FocusType is NODE and  the blur reason is WINDOW_BLUR.
-     * @tc.expected: currentFocus_ is false.
-     */
-    focusHub->currentFocus_ = true;
-    focusHub->focusType_ = FocusType::NODE;
-    focusHub->LostFocus(BLUR_REASON_WINDOW_BLUR);
-    EXPECT_EQ(focusHub->blurReason_, BLUR_REASON_WINDOW_BLUR);
-    EXPECT_FALSE(focusHub->currentFocus_);
+  /**
+   * @tc.steps: step4. Invoke LostFocus, when FocusType is NODE and  the blur
+   * reason is WINDOW_BLUR.
+   * @tc.expected: currentFocus_ is false.
+   */
+  focusHub->currentFocus_ = true;
+  focusHub->focusType_ = FocusType::NODE;
+  focusHub->LostFocus(BLUR_REASON_WINDOW_BLUR);
+  EXPECT_EQ(focusHub->blurReason_, BLUR_REASON_WINDOW_BLUR);
+  EXPECT_FALSE(focusHub->currentFocus_);
 
-    /**
-     * @tc.steps: step5. Invoke LostFocus, when FocusType is SCOPE and  the blur reason is WINDOW_BLUR.
-     * @tc.expected: currentFocus_ is false.
-     */
-    focusHub->currentFocus_ = true;
-    focusHub->focusType_ = FocusType::SCOPE;
-    focusHub->LostFocus(BLUR_REASON_WINDOW_BLUR);
-    EXPECT_FALSE(focusHub->currentFocus_);
+  /**
+   * @tc.steps: step5. Invoke LostFocus, when FocusType is SCOPE and  the blur
+   * reason is WINDOW_BLUR.
+   * @tc.expected: currentFocus_ is false.
+   */
+  focusHub->currentFocus_ = true;
+  focusHub->focusType_ = FocusType::SCOPE;
+  focusHub->LostFocus(BLUR_REASON_WINDOW_BLUR);
+  EXPECT_FALSE(focusHub->currentFocus_);
 }
 
 /**
@@ -248,44 +260,45 @@ HWTEST_F(FocusHubTestNg, FocusHubLostFocusTest005, TestSize.Level1)
  * @tc.desc: Create FocusHub and invoke HandleKeyEvent.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubHandleKeyEventTest006, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create frameNode.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    auto child = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    auto child2 = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    child->GetOrCreateFocusHub();
-    child2->GetOrCreateFocusHub();
-    frameNode->AddChild(child);
-    frameNode->AddChild(child2);
+HWTEST_F(FocusHubTestNg, FocusHubHandleKeyEventTest006, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create frameNode.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto child = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  auto child2 = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  child->GetOrCreateFocusHub();
+  child2->GetOrCreateFocusHub();
+  frameNode->AddChild(child);
+  frameNode->AddChild(child2);
 
-    /**
-     * @tc.steps: step2. Create FocusHub.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  /**
+   * @tc.steps: step2. Create FocusHub.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
 
-    /**
-     * @tc.steps: step3. Focus hub does not currently focused and FocusType is DISABLE.
-     * @tc.expected: Do not handle key event.
-     */
-    KeyEvent keyEvent;
-    keyEvent.code = KeyCode::TV_CONTROL_UP;
-    EXPECT_FALSE(focusHub->HandleKeyEvent(keyEvent));
+  /**
+   * @tc.steps: step3. Focus hub does not currently focused and FocusType is
+   * DISABLE.
+   * @tc.expected: Do not handle key event.
+   */
+  KeyEvent keyEvent;
+  keyEvent.code = KeyCode::TV_CONTROL_UP;
+  EXPECT_FALSE(focusHub->HandleKeyEvent(keyEvent));
 
-    /**
-     * @tc.steps: step4. Focus hub is currently focused, FocusType is DISABLE and key code is TV_CONTROL_UP.
-     * @tc.expected: OnKeyEventScope -> RequestNextFocus.
-     */
-    focusHub->focusType_ = FocusType::SCOPE;
-    focusHub->currentFocus_ = true;
-    EXPECT_FALSE(focusHub->HandleKeyEvent(keyEvent));
+  /**
+   * @tc.steps: step4. Focus hub is currently focused, FocusType is DISABLE and
+   * key code is TV_CONTROL_UP.
+   * @tc.expected: OnKeyEventScope -> RequestNextFocus.
+   */
+  focusHub->focusType_ = FocusType::SCOPE;
+  focusHub->currentFocus_ = true;
+  EXPECT_FALSE(focusHub->HandleKeyEvent(keyEvent));
 }
 
 /**
@@ -293,29 +306,28 @@ HWTEST_F(FocusHubTestNg, FocusHubHandleKeyEventTest006, TestSize.Level1)
  * @tc.desc: Test the function IsFocusableScope.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg007, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    focusHub->focusable_ = true;
-    focusHub->parentFocusable_ = true;
+HWTEST_F(FocusHubTestNg, FocusHubTestNg007, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  focusHub->focusable_ = true;
+  focusHub->parentFocusable_ = true;
 
-    /**
-     * @tc.steps2: call the function SetEnabled with false
-     * @tc.expected: The return value of IsFocusableScope is false.
-     */
-    eventHub->SetEnabled(false);
-    EXPECT_FALSE(focusHub->IsFocusableScope());
+  /**
+   * @tc.steps2: call the function SetEnabled with false
+   * @tc.expected: The return value of IsFocusableScope is false.
+   */
+  eventHub->SetEnabled(false);
+  EXPECT_FALSE(focusHub->IsFocusableScope());
 
-    /**
-     * @tc.steps3: call the function SetEnabled with true.
-     * @tc.expected: The return value of IsFocusableScope is false.
-     */
-    eventHub->SetEnabled(true);
-    EXPECT_FALSE(focusHub->IsFocusableScope());
+  /**
+   * @tc.steps3: call the function SetEnabled with true.
+   * @tc.expected: The return value of IsFocusableScope is false.
+   */
+  eventHub->SetEnabled(true);
+  EXPECT_FALSE(focusHub->IsFocusableScope());
 }
 
 /**
@@ -323,42 +335,41 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg007, TestSize.Level1)
  * @tc.desc: Test the function SetFocusable.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg008, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     * @tc.expected: The default value of focusable_ is false.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    EXPECT_FALSE(focusHub->focusable_);
+HWTEST_F(FocusHubTestNg, FocusHubTestNg008, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   * @tc.expected: The default value of focusable_ is false.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  EXPECT_FALSE(focusHub->focusable_);
 
-    /**
-     * @tc.steps2: Set focusable_ to true implicitly.
-     * @tc.expected: The value of focusable_ is true.
-     */
-    focusHub->SetFocusable(true, false);
-    EXPECT_TRUE(focusHub->focusable_);
+  /**
+   * @tc.steps2: Set focusable_ to true implicitly.
+   * @tc.expected: The value of focusable_ is true.
+   */
+  focusHub->SetFocusable(true, false);
+  EXPECT_TRUE(focusHub->focusable_);
 
-    /**
-     * @tc.steps3:Set focusable_ to false explicitly.
-     * @tc.expected: The value of focusable_ is false.
-     */
-    focusHub->SetFocusable(false);
+  /**
+   * @tc.steps3:Set focusable_ to false explicitly.
+   * @tc.expected: The value of focusable_ is false.
+   */
+  focusHub->SetFocusable(false);
 
-    /**
-     * @tc.steps4:Set focusable_ to true implicitly.
-     * @tc.expected: The value of focusable_ is false.
-     */
-    focusHub->SetFocusable(true, false);
-    EXPECT_FALSE(focusHub->focusable_);
+  /**
+   * @tc.steps4:Set focusable_ to true implicitly.
+   * @tc.expected: The value of focusable_ is false.
+   */
+  focusHub->SetFocusable(true, false);
+  EXPECT_FALSE(focusHub->focusable_);
 
-    /**
-     * @tc.steps5:Set focusable_ to true explicitly.
-     * @tc.expected: The value of focusable_ is true.
-     */
-    focusHub->SetFocusable(true);
-    EXPECT_TRUE(focusHub->focusable_);
+  /**
+   * @tc.steps5:Set focusable_ to true explicitly.
+   * @tc.expected: The value of focusable_ is true.
+   */
+  focusHub->SetFocusable(true);
+  EXPECT_TRUE(focusHub->focusable_);
 }
 
 /**
@@ -366,35 +377,34 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg008, TestSize.Level1)
  * @tc.desc: Test the function IsFocusable.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg009, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    eventHub->SetEnabled(false);
+HWTEST_F(FocusHubTestNg, FocusHubTestNg009, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  eventHub->SetEnabled(false);
 
-    /**
-     * @tc.steps2: call the function IsFocusable with FocusType::NODE
-     * @tc.expected: The return value of IsFocusable is false.
-     */
-    focusHub->SetFocusType(FocusType::NODE);
-    EXPECT_FALSE(focusHub->IsFocusable());
+  /**
+   * @tc.steps2: call the function IsFocusable with FocusType::NODE
+   * @tc.expected: The return value of IsFocusable is false.
+   */
+  focusHub->SetFocusType(FocusType::NODE);
+  EXPECT_FALSE(focusHub->IsFocusable());
 
-    /**
-     * @tc.steps3: call the function IsFocusable with FocusType::SCOPE
-     * @tc.expected: The return value of IsFocusable is false.
-     */
-    focusHub->SetFocusType(FocusType::SCOPE);
-    EXPECT_FALSE(focusHub->IsFocusable());
+  /**
+   * @tc.steps3: call the function IsFocusable with FocusType::SCOPE
+   * @tc.expected: The return value of IsFocusable is false.
+   */
+  focusHub->SetFocusType(FocusType::SCOPE);
+  EXPECT_FALSE(focusHub->IsFocusable());
 
-    /**
-     * @tc.steps4: call the function IsFocusable with FocusType::DISABLE
-     * @tc.expected: The return value of IsFocusable is false.
-     */
-    focusHub->SetFocusType(FocusType::DISABLE);
-    EXPECT_FALSE(focusHub->IsFocusable());
+  /**
+   * @tc.steps4: call the function IsFocusable with FocusType::DISABLE
+   * @tc.expected: The return value of IsFocusable is false.
+   */
+  focusHub->SetFocusType(FocusType::DISABLE);
+  EXPECT_FALSE(focusHub->IsFocusable());
 }
 
 /**
@@ -402,32 +412,31 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg009, TestSize.Level1)
  * @tc.desc: Test the function RequestFocusImmediately.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0010, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    auto context = PipelineContext::GetCurrentContext();
-    ASSERT_NE(context, nullptr);
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0010, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  auto context = PipelineContext::GetCurrentContext();
+  ASSERT_NE(context, nullptr);
 
-    /**
-     * @tc.steps2: call the function SetFocusType with currentFocus_ = false.
-     * @tc.expected: The return value of RequestFocusImmediately is false.
-     */
-    context->SetIsFocusingByTab(true);
-    focusHub->SetFocusType(FocusType::DISABLE);
-    EXPECT_FALSE(focusHub->RequestFocusImmediately());
+  /**
+   * @tc.steps2: call the function SetFocusType with currentFocus_ = false.
+   * @tc.expected: The return value of RequestFocusImmediately is false.
+   */
+  context->SetIsFocusingByTab(true);
+  focusHub->SetFocusType(FocusType::DISABLE);
+  EXPECT_FALSE(focusHub->RequestFocusImmediately());
 
-    /**
-     * @tc.steps3: call the function SetFocusType with currentFocus_ = true
-     * @tc.expected: The return value of RequestFocusImmediately is true.
-     */
-    context->SetIsFocusingByTab(false);
-    focusHub->SetFocusType(FocusType::DISABLE);
-    focusHub->currentFocus_ = true;
-    EXPECT_TRUE(focusHub->RequestFocusImmediately());
+  /**
+   * @tc.steps3: call the function SetFocusType with currentFocus_ = true
+   * @tc.expected: The return value of RequestFocusImmediately is true.
+   */
+  context->SetIsFocusingByTab(false);
+  focusHub->SetFocusType(FocusType::DISABLE);
+  focusHub->currentFocus_ = true;
+  EXPECT_TRUE(focusHub->RequestFocusImmediately());
 }
 
 /**
@@ -435,30 +444,31 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0010, TestSize.Level1)
  * @tc.desc: Test the function LostFocus.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0011, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0011, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
 
-    /**
-     * @tc.steps2: call the function LostFocus with currentFocus_ = false.
-     * @tc.expected: The value of blurReason_ is changed to BlurReason::WINDOW_BLUR.
-     */
-    focusHub->blurReason_ = BlurReason::WINDOW_BLUR;
-    focusHub->currentFocus_ = false;
-    focusHub->LostFocus(BlurReason::FOCUS_SWITCH);
-    EXPECT_EQ(focusHub->blurReason_, BlurReason::WINDOW_BLUR);
+  /**
+   * @tc.steps2: call the function LostFocus with currentFocus_ = false.
+   * @tc.expected: The value of blurReason_ is changed to
+   * BlurReason::WINDOW_BLUR.
+   */
+  focusHub->blurReason_ = BlurReason::WINDOW_BLUR;
+  focusHub->currentFocus_ = false;
+  focusHub->LostFocus(BlurReason::FOCUS_SWITCH);
+  EXPECT_EQ(focusHub->blurReason_, BlurReason::WINDOW_BLUR);
 
-    /**
-     * @tc.steps3: call the function LostFocus with currentFocus_ = true.
-     * @tc.expected: The value of blurReason_ is changed to BlurReason::FOCUS_SWITCH.
-     */
-    focusHub->currentFocus_ = true;
-    focusHub->LostFocus(BlurReason::FOCUS_SWITCH);
-    EXPECT_EQ(focusHub->blurReason_, BlurReason::FOCUS_SWITCH);
+  /**
+   * @tc.steps3: call the function LostFocus with currentFocus_ = true.
+   * @tc.expected: The value of blurReason_ is changed to
+   * BlurReason::FOCUS_SWITCH.
+   */
+  focusHub->currentFocus_ = true;
+  focusHub->LostFocus(BlurReason::FOCUS_SWITCH);
+  EXPECT_EQ(focusHub->blurReason_, BlurReason::FOCUS_SWITCH);
 }
 
 /**
@@ -466,77 +476,76 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0011, TestSize.Level1)
  * @tc.desc: Test the function LostSelfFocus.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0012, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0012, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
 
-    /**
-     * @tc.steps2: call the function LostSelfFocus with currentFocus_ = false.
-     * @tc.expected: The value of focusable_ is changed to false.
-     */
-    focusHub->currentFocus_ = false;
-    focusHub->SetFocusable(false);
-    focusHub->LostSelfFocus();
-    EXPECT_FALSE(focusHub->focusable_);
+  /**
+   * @tc.steps2: call the function LostSelfFocus with currentFocus_ = false.
+   * @tc.expected: The value of focusable_ is changed to false.
+   */
+  focusHub->currentFocus_ = false;
+  focusHub->SetFocusable(false);
+  focusHub->LostSelfFocus();
+  EXPECT_FALSE(focusHub->focusable_);
 
-    /**
-     * @tc.steps3: call the function LostSelfFocus with currentFocus_ = true.
-     * @tc.expected: The value of focusable_ is changed to true.
-     */
-    focusHub->currentFocus_ = true;
-    focusHub->LostSelfFocus();
-    EXPECT_TRUE(focusHub->focusable_);
+  /**
+   * @tc.steps3: call the function LostSelfFocus with currentFocus_ = true.
+   * @tc.expected: The value of focusable_ is changed to true.
+   */
+  focusHub->currentFocus_ = true;
+  focusHub->LostSelfFocus();
+  EXPECT_TRUE(focusHub->focusable_);
 }
 
 /**
  * @tc.name: FocusHubTestNg013
- * @tc.desc: Test the function SetShow, SetEnabled, SetEnabledNode and SetEnabledScope.
+ * @tc.desc: Test the function SetShow, SetEnabled, SetEnabledNode and
+ * SetEnabledScope.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0013, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    auto context = PipelineContext::GetCurrentContext();
-    ASSERT_NE(context, nullptr);
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0013, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  auto context = PipelineContext::GetCurrentContext();
+  ASSERT_NE(context, nullptr);
 
-    /**
-     * @tc.steps2: call the function SetShow with FocusType::NODE.
-     * @tc.expected: The value of show_ is changed to true.
-     */
-    focusHub->SetFocusType(FocusType::NODE);
-    focusHub->SetShow(true);
-    focusHub->SetEnabled(true);
-    EXPECT_TRUE(focusHub->IsShow());
+  /**
+   * @tc.steps2: call the function SetShow with FocusType::NODE.
+   * @tc.expected: The value of show_ is changed to true.
+   */
+  focusHub->SetFocusType(FocusType::NODE);
+  focusHub->SetShow(true);
+  focusHub->SetEnabled(true);
+  EXPECT_TRUE(focusHub->IsShow());
 
-    /**
-     * @tc.steps3: call the function SetShow with FocusType::SCOPE.
-     * @tc.expected: The value of show_ is changed to false.
-     */
-    focusHub->SetFocusType(FocusType::SCOPE);
-    focusHub->SetShow(false);
-    focusHub->SetEnabled(false);
-    frameNode->layoutProperty_->propVisibility_ = VisibleType::INVISIBLE;
-    EXPECT_FALSE(focusHub->IsShow());
+  /**
+   * @tc.steps3: call the function SetShow with FocusType::SCOPE.
+   * @tc.expected: The value of show_ is changed to false.
+   */
+  focusHub->SetFocusType(FocusType::SCOPE);
+  focusHub->SetShow(false);
+  focusHub->SetEnabled(false);
+  frameNode->layoutProperty_->propVisibility_ = VisibleType::INVISIBLE;
+  EXPECT_FALSE(focusHub->IsShow());
 
-    /**
-     * @tc.steps4: call the function SetShow with FocusType::DISABLE.
-     * @tc.expected: The value of show_ is changed to false.
-     */
-    focusHub->SetFocusType(FocusType::DISABLE);
-    focusHub->SetShow(true);
-    focusHub->SetEnabled(true);
-    EXPECT_FALSE(focusHub->IsShow());
+  /**
+   * @tc.steps4: call the function SetShow with FocusType::DISABLE.
+   * @tc.expected: The value of show_ is changed to false.
+   */
+  focusHub->SetFocusType(FocusType::DISABLE);
+  focusHub->SetShow(true);
+  focusHub->SetEnabled(true);
+  EXPECT_FALSE(focusHub->IsShow());
 }
 
 /**
@@ -544,38 +553,37 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0013, TestSize.Level1)
  * @tc.desc: Test functions OnFocus, OnFocusNode and OnFocusScope.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0014, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0014, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
 
-    /**
-     * @tc.steps2: call the function OnFocus with FocusType::SCOPE.
-     * @tc.expected: The focusNodes_ is empty.
-     */
-    focusHub->SetFocusType(FocusType::SCOPE);
-    focusHub->OnFocus();
-    std::list<RefPtr<FocusHub>> focusNodes;
-    focusHub->FlushChildrenFocusHub(focusNodes);
-    EXPECT_TRUE(focusNodes.empty());
+  /**
+   * @tc.steps2: call the function OnFocus with FocusType::SCOPE.
+   * @tc.expected: The focusNodes_ is empty.
+   */
+  focusHub->SetFocusType(FocusType::SCOPE);
+  focusHub->OnFocus();
+  std::list<RefPtr<FocusHub>> focusNodes;
+  focusHub->FlushChildrenFocusHub(focusNodes);
+  EXPECT_TRUE(focusNodes.empty());
 
-    /**
-     * @tc.steps3: call the function OnFocus with FocusType::NODE.
-     * @tc.expected: The flagCbk1 and flagCbk2 are changed to true.
-     */
-    focusHub->SetFocusType(FocusType::NODE);
-    focusHub->OnFocus();
-    bool flagCbk1 = false;
-    bool flagCbk2 = false;
-    focusHub->onFocusInternal_ = [&flagCbk1]() { flagCbk1 = !flagCbk1; };
-    focusHub->focusCallbackEvents_ = AceType::MakeRefPtr<FocusCallbackEvents>();
-    focusHub->SetOnFocusCallback([&flagCbk2]() { flagCbk2 = !flagCbk2; });
-    focusHub->OnFocus();
-    EXPECT_TRUE(flagCbk1);
-    EXPECT_TRUE(flagCbk2);
+  /**
+   * @tc.steps3: call the function OnFocus with FocusType::NODE.
+   * @tc.expected: The flagCbk1 and flagCbk2 are changed to true.
+   */
+  focusHub->SetFocusType(FocusType::NODE);
+  focusHub->OnFocus();
+  bool flagCbk1 = false;
+  bool flagCbk2 = false;
+  focusHub->onFocusInternal_ = [&flagCbk1]() { flagCbk1 = !flagCbk1; };
+  focusHub->focusCallbackEvents_ = AceType::MakeRefPtr<FocusCallbackEvents>();
+  focusHub->SetOnFocusCallback([&flagCbk2]() { flagCbk2 = !flagCbk2; });
+  focusHub->OnFocus();
+  EXPECT_TRUE(flagCbk1);
+  EXPECT_TRUE(flagCbk2);
 }
 
 /**
@@ -583,50 +591,53 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0014, TestSize.Level1)
  * @tc.desc: Test functions OnBlur, OnBlurNode and OnBlurScope.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0015, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     */
-    auto frameNode = FrameNodeOnTree::CreateFrameNode("frameNode", 101,
-        AceType::MakeRefPtr<ButtonPattern>());
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->host_ = AceType::WeakClaim(AceType::RawPtr(frameNode));
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0015, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   */
+  auto frameNode = FrameNodeOnTree::CreateFrameNode(
+      "frameNode", 101, AceType::MakeRefPtr<ButtonPattern>());
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->host_ = AceType::WeakClaim(AceType::RawPtr(frameNode));
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
 
-    /**
-     * @tc.steps2: call the function OnBlur with FocusType::NODE.
-     * @tc.expected: The flagCbk1 and flagCbk2 are changed to true.
-     */
-    focusHub->SetFocusType(FocusType::NODE);
-    focusHub->OnBlur();
-    bool flagCbk1 = false;
-    bool flagCbk2 = false;
-    BlurReason flagReason = BlurReason::WINDOW_BLUR;
-    focusHub->onBlurInternal_ = [&flagCbk1]() { flagCbk1 = !flagCbk1; };
-    focusHub->onBlurReasonInternal_ = [&flagReason](BlurReason reason) { flagReason = reason; };
-    focusHub->SetOnBlurCallback([&flagCbk2]() { flagCbk2 = !flagCbk2; });
-    focusHub->OnBlur();
-    EXPECT_TRUE(flagCbk1);
-    EXPECT_TRUE(flagCbk2);
-    EXPECT_EQ(flagReason, BlurReason::FOCUS_SWITCH);
+  /**
+   * @tc.steps2: call the function OnBlur with FocusType::NODE.
+   * @tc.expected: The flagCbk1 and flagCbk2 are changed to true.
+   */
+  focusHub->SetFocusType(FocusType::NODE);
+  focusHub->OnBlur();
+  bool flagCbk1 = false;
+  bool flagCbk2 = false;
+  BlurReason flagReason = BlurReason::WINDOW_BLUR;
+  focusHub->onBlurInternal_ = [&flagCbk1]() { flagCbk1 = !flagCbk1; };
+  focusHub->onBlurReasonInternal_ = [&flagReason](BlurReason reason) {
+    flagReason = reason;
+  };
+  focusHub->SetOnBlurCallback([&flagCbk2]() { flagCbk2 = !flagCbk2; });
+  focusHub->OnBlur();
+  EXPECT_TRUE(flagCbk1);
+  EXPECT_TRUE(flagCbk2);
+  EXPECT_EQ(flagReason, BlurReason::FOCUS_SWITCH);
 
-    /**
-     * @tc.steps3: call the function OnBlur with FocusType::SCOPE.
-     * @tc.expected: The flagCbk1 and flagCbk2 are changed to true.
-     */
-    focusHub->SetFocusType(FocusType::SCOPE);
-    focusHub->OnFocus();
-    flagCbk1 = false;
-    flagCbk2 = false;
-    flagReason = BlurReason::WINDOW_BLUR;
-    focusHub->onBlurInternal_ = [&flagCbk1]() { flagCbk1 = !flagCbk1; };
-    focusHub->onBlurReasonInternal_ = [&flagReason](BlurReason reason) { flagReason = reason; };
-    focusHub->SetOnBlurCallback([&flagCbk2]() { flagCbk2 = !flagCbk2; });
-    focusHub->OnBlur();
-    EXPECT_TRUE(flagCbk1);
-    EXPECT_TRUE(flagCbk2);
-    EXPECT_EQ(flagReason, BlurReason::FOCUS_SWITCH);
+  /**
+   * @tc.steps3: call the function OnBlur with FocusType::SCOPE.
+   * @tc.expected: The flagCbk1 and flagCbk2 are changed to true.
+   */
+  focusHub->SetFocusType(FocusType::SCOPE);
+  focusHub->OnFocus();
+  flagCbk1 = false;
+  flagCbk2 = false;
+  flagReason = BlurReason::WINDOW_BLUR;
+  focusHub->onBlurInternal_ = [&flagCbk1]() { flagCbk1 = !flagCbk1; };
+  focusHub->onBlurReasonInternal_ = [&flagReason](BlurReason reason) {
+    flagReason = reason;
+  };
+  focusHub->SetOnBlurCallback([&flagCbk2]() { flagCbk2 = !flagCbk2; });
+  focusHub->OnBlur();
+  EXPECT_TRUE(flagCbk1);
+  EXPECT_TRUE(flagCbk2);
+  EXPECT_EQ(flagReason, BlurReason::FOCUS_SWITCH);
 }
 
 /**
@@ -634,41 +645,40 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0015, TestSize.Level1)
  * @tc.desc: Test the function OnKeyEvent, OnKeyEventScope and OnKeyEventNode.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0016, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    auto context = PipelineContext::GetCurrentContext();
-    ASSERT_NE(context, nullptr);
-    KeyEvent keyEvent;
-    keyEvent.action = KeyAction::DOWN;
-    keyEvent.code = KeyCode::KEY_SPACE;
-    keyEvent.isRedispatch = true;
-    keyEvent.isPreIme = true;
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0016, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  auto context = PipelineContext::GetCurrentContext();
+  ASSERT_NE(context, nullptr);
+  KeyEvent keyEvent;
+  keyEvent.action = KeyAction::DOWN;
+  keyEvent.code = KeyCode::KEY_SPACE;
+  keyEvent.isRedispatch = true;
+  keyEvent.isPreIme = true;
 
-    /**
-     * @tc.steps2: call the function OnKeyEvent with FocusType::NODE.
-     * @tc.expected: The return value of OnKeyEvent is false.
-     */
-    focusHub->SetFocusType(FocusType::NODE);
-    EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
+  /**
+   * @tc.steps2: call the function OnKeyEvent with FocusType::NODE.
+   * @tc.expected: The return value of OnKeyEvent is false.
+   */
+  focusHub->SetFocusType(FocusType::NODE);
+  EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
 
-    /**
-     * @tc.steps3: call the function OnKeyEvent with FocusType::SCOPE.
-     * @tc.expected: The return value of OnKeyEvent is false.
-     */
-    focusHub->SetFocusType(FocusType::SCOPE);
-    EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
+  /**
+   * @tc.steps3: call the function OnKeyEvent with FocusType::SCOPE.
+   * @tc.expected: The return value of OnKeyEvent is false.
+   */
+  focusHub->SetFocusType(FocusType::SCOPE);
+  EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
 
-    /**
-     * @tc.steps4: call the function OnKeyEvent with FocusType::DISABLE.
-     * @tc.expected: The return value of OnKeyEvent is false.
-     */
-    focusHub->SetFocusType(FocusType::DISABLE);
-    EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
+  /**
+   * @tc.steps4: call the function OnKeyEvent with FocusType::DISABLE.
+   * @tc.expected: The return value of OnKeyEvent is false.
+   */
+  focusHub->SetFocusType(FocusType::DISABLE);
+  EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
 }
 
 /**
@@ -676,56 +686,58 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0016, TestSize.Level1)
  * @tc.desc: Test the function HandleFocusByTabIndex.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0017, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    KeyEvent keyEvent;
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0017, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  KeyEvent keyEvent;
 
-    /**
-     * @tc.steps2: call the function HandleFocusByTabIndex with code != KeyCode::KEY_TAB and action != KeyAction::DOWN.
-     * @tc.expected: The return value of HandleFocusByTabIndex is false.
-     */
-    keyEvent.action = KeyAction::UNKNOWN;
-    keyEvent.code = KeyCode::KEY_UNKNOWN;
-    EXPECT_FALSE(focusHub->HandleFocusByTabIndex(keyEvent));
+  /**
+   * @tc.steps2: call the function HandleFocusByTabIndex with code !=
+   * KeyCode::KEY_TAB and action != KeyAction::DOWN.
+   * @tc.expected: The return value of HandleFocusByTabIndex is false.
+   */
+  keyEvent.action = KeyAction::UNKNOWN;
+  keyEvent.code = KeyCode::KEY_UNKNOWN;
+  EXPECT_FALSE(focusHub->HandleFocusByTabIndex(keyEvent));
 
-    /**
-     * @tc.steps3: call the function HandleFocusByTabIndex with code != KeyCode::KEY_TAB and action == KeyAction::DOWN.
-     * @tc.expected: The return value of HandleFocusByTabIndex is false.
-     */
-    keyEvent.action = KeyAction::DOWN;
-    keyEvent.code = KeyCode::KEY_UNKNOWN;
-    EXPECT_FALSE(focusHub->HandleFocusByTabIndex(keyEvent));
+  /**
+   * @tc.steps3: call the function HandleFocusByTabIndex with code !=
+   * KeyCode::KEY_TAB and action == KeyAction::DOWN.
+   * @tc.expected: The return value of HandleFocusByTabIndex is false.
+   */
+  keyEvent.action = KeyAction::DOWN;
+  keyEvent.code = KeyCode::KEY_UNKNOWN;
+  EXPECT_FALSE(focusHub->HandleFocusByTabIndex(keyEvent));
 
-    /**
-     * @tc.steps4: call the function HandleFocusByTabIndex with code == KeyCode::KEY_TAB and action != KeyAction::DOWN.
-     * @tc.expected: The return value of HandleFocusByTabIndex is false.
-     */
-    keyEvent.action = KeyAction::UNKNOWN;
-    keyEvent.code = KeyCode::KEY_TAB;
-    EXPECT_FALSE(focusHub->HandleFocusByTabIndex(keyEvent));
+  /**
+   * @tc.steps4: call the function HandleFocusByTabIndex with code ==
+   * KeyCode::KEY_TAB and action != KeyAction::DOWN.
+   * @tc.expected: The return value of HandleFocusByTabIndex is false.
+   */
+  keyEvent.action = KeyAction::UNKNOWN;
+  keyEvent.code = KeyCode::KEY_TAB;
+  EXPECT_FALSE(focusHub->HandleFocusByTabIndex(keyEvent));
 
-    /**
-     * @tc.steps5: call the function HandleFocusByTabIndex with code == KeyCode::KEY_TAB and action == KeyAction::DOWN
-     *             and curPage == null.
-     * @tc.expected: The return value of HandleFocusByTabIndex is false.
-     */
-    keyEvent.action = KeyAction::DOWN;
-    keyEvent.code = KeyCode::KEY_TAB;
-    EXPECT_FALSE(focusHub->HandleFocusByTabIndex(keyEvent));
+  /**
+   * @tc.steps5: call the function HandleFocusByTabIndex with code ==
+   * KeyCode::KEY_TAB and action == KeyAction::DOWN and curPage == null.
+   * @tc.expected: The return value of HandleFocusByTabIndex is false.
+   */
+  keyEvent.action = KeyAction::DOWN;
+  keyEvent.code = KeyCode::KEY_TAB;
+  EXPECT_FALSE(focusHub->HandleFocusByTabIndex(keyEvent));
 
-    /**
-     * @tc.steps6: call the function HandleFocusByTabIndex with code == KeyCode::KEY_TAB and action == KeyAction::DOWN
-     *             and curPage == focusHub.
-     * @tc.expected: The return value of HandleFocusByTabIndex is false.
-     */
-    keyEvent.action = KeyAction::DOWN;
-    keyEvent.code = KeyCode::KEY_TAB;
-    EXPECT_FALSE(focusHub->HandleFocusByTabIndex(keyEvent));
+  /**
+   * @tc.steps6: call the function HandleFocusByTabIndex with code ==
+   * KeyCode::KEY_TAB and action == KeyAction::DOWN and curPage == focusHub.
+   * @tc.expected: The return value of HandleFocusByTabIndex is false.
+   */
+  keyEvent.action = KeyAction::DOWN;
+  keyEvent.code = KeyCode::KEY_TAB;
+  EXPECT_FALSE(focusHub->HandleFocusByTabIndex(keyEvent));
 }
 
 /**
@@ -733,91 +745,101 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0017, TestSize.Level1)
  * @tc.desc: Test the function HandleFocusByTabIndex.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0018, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    KeyEvent keyEvent;
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0018, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  KeyEvent keyEvent;
 
-    /**
-     * @tc.steps2: call the function GetFocusingTabNodeIdx with the empty TabIndexNodeList.
-     * @tc.expected: The return value of the function is NONE_TAB_FOCUSED_INDEX.
-     */
-    TabIndexNodeList tabIndexNodes;
-    EXPECT_EQ(focusHub->GetFocusingTabNodeIdx(tabIndexNodes), DEFAULT_TAB_FOCUSED_INDEX);
+  /**
+   * @tc.steps2: call the function GetFocusingTabNodeIdx with the empty
+   * TabIndexNodeList.
+   * @tc.expected: The return value of the function is NONE_TAB_FOCUSED_INDEX.
+   */
+  TabIndexNodeList tabIndexNodes;
+  EXPECT_EQ(focusHub->GetFocusingTabNodeIdx(tabIndexNodes),
+            DEFAULT_TAB_FOCUSED_INDEX);
 
-    /**
-     * @tc.steps3: call the function GetFocusingTabNodeIdx with the unempty TabIndexNodeList.
-     * @tc.expected: The return value of the function is DEFAULT_TAB_FOCUSED_INDEX.
-     */
-    int32_t nodeId = 1;
-    focusHub->lastTabIndexNodeId_ = nodeId;
-    tabIndexNodes.emplace_back(focusHub->GetTabIndex(), focusHub);
-    EXPECT_EQ(focusHub->GetFocusingTabNodeIdx(tabIndexNodes), DEFAULT_TAB_FOCUSED_INDEX);
+  /**
+   * @tc.steps3: call the function GetFocusingTabNodeIdx with the unempty
+   * TabIndexNodeList.
+   * @tc.expected: The return value of the function is
+   * DEFAULT_TAB_FOCUSED_INDEX.
+   */
+  int32_t nodeId = 1;
+  focusHub->lastTabIndexNodeId_ = nodeId;
+  tabIndexNodes.emplace_back(focusHub->GetTabIndex(), focusHub);
+  EXPECT_EQ(focusHub->GetFocusingTabNodeIdx(tabIndexNodes),
+            DEFAULT_TAB_FOCUSED_INDEX);
 
-    /**
-     * @tc.steps4: call the function GetFocusingTabNodeIdx with the unempty TabIndexNodeList.
-     * @tc.expected: The return value of the function is 0.
-     */
-    nodeId = -1;
-    focusHub->lastTabIndexNodeId_ = nodeId;
-    focusHub->currentFocus_ = true;
-    EXPECT_EQ(focusHub->GetFocusingTabNodeIdx(tabIndexNodes), 0);
+  /**
+   * @tc.steps4: call the function GetFocusingTabNodeIdx with the unempty
+   * TabIndexNodeList.
+   * @tc.expected: The return value of the function is 0.
+   */
+  nodeId = -1;
+  focusHub->lastTabIndexNodeId_ = nodeId;
+  focusHub->currentFocus_ = true;
+  EXPECT_EQ(focusHub->GetFocusingTabNodeIdx(tabIndexNodes), 0);
 
-    /**
-     * @tc.steps5: call the function GetFocusingTabNodeIdx with the unempty TabIndexNodeList.
-     * @tc.expected: The return value of the function is NONE_TAB_FOCUSED_INDEX.
-     */
-    focusHub->currentFocus_ = false;
-    EXPECT_EQ(focusHub->GetFocusingTabNodeIdx(tabIndexNodes), DEFAULT_TAB_FOCUSED_INDEX);
+  /**
+   * @tc.steps5: call the function GetFocusingTabNodeIdx with the unempty
+   * TabIndexNodeList.
+   * @tc.expected: The return value of the function is NONE_TAB_FOCUSED_INDEX.
+   */
+  focusHub->currentFocus_ = false;
+  EXPECT_EQ(focusHub->GetFocusingTabNodeIdx(tabIndexNodes),
+            DEFAULT_TAB_FOCUSED_INDEX);
 }
 
 /**
  * @tc.name: FocusHubTestNg019
- * @tc.desc: Test the function RequestFocusImmediatelyById and GetChildFocusNodeById.
+ * @tc.desc: Test the function RequestFocusImmediatelyById and
+ * GetChildFocusNodeById.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0019, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::TEXT_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0019, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::TEXT_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
 
-    /**
-     * @tc.steps2: call the function RequestFocusImmediatelyById with the empty id.
-     * @tc.expected: The return value of the function is false.
-     */
-    const std::string nullStr("");
-    EXPECT_FALSE(focusHub->RequestFocusImmediatelyById(nullStr));
+  /**
+   * @tc.steps2: call the function RequestFocusImmediatelyById with the empty
+   * id.
+   * @tc.expected: The return value of the function is false.
+   */
+  const std::string nullStr("");
+  EXPECT_FALSE(focusHub->RequestFocusImmediatelyById(nullStr));
 
-    /**
-     * @tc.steps3: call the function RequestFocusImmediatelyById with the idStr.
-     * @tc.expected: The return value of the function is false.
-     */
-    const std::string idStr(V2::TEXT_ETS_TAG);
-    EXPECT_FALSE(focusHub->RequestFocusImmediatelyById(idStr));
+  /**
+   * @tc.steps3: call the function RequestFocusImmediatelyById with the idStr.
+   * @tc.expected: The return value of the function is false.
+   */
+  const std::string idStr(V2::TEXT_ETS_TAG);
+  EXPECT_FALSE(focusHub->RequestFocusImmediatelyById(idStr));
 
-    /**
-     * @tc.steps4: call the function RequestFocusImmediatelyById with the idStr and FocusType::NODE.
-     * @tc.expected: The return value of the function is false.
-     */
-    focusHub->SetFocusType(FocusType::NODE);
-    EXPECT_FALSE(focusHub->RequestFocusImmediatelyById(idStr));
+  /**
+   * @tc.steps4: call the function RequestFocusImmediatelyById with the idStr
+   * and FocusType::NODE.
+   * @tc.expected: The return value of the function is false.
+   */
+  focusHub->SetFocusType(FocusType::NODE);
+  EXPECT_FALSE(focusHub->RequestFocusImmediatelyById(idStr));
 
-    /**
-     * @tc.steps5: call the function RequestFocusImmediatelyById with the idStr and FocusType::SCOPE.
-     * @tc.expected: The return value of the function is false.
-     */
-    focusHub->SetFocusType(FocusType::SCOPE);
-    EXPECT_FALSE(focusHub->RequestFocusImmediatelyById(idStr));
+  /**
+   * @tc.steps5: call the function RequestFocusImmediatelyById with the idStr
+   * and FocusType::SCOPE.
+   * @tc.expected: The return value of the function is false.
+   */
+  focusHub->SetFocusType(FocusType::SCOPE);
+  EXPECT_FALSE(focusHub->RequestFocusImmediatelyById(idStr));
 }
 
 /**
@@ -825,73 +847,83 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0019, TestSize.Level1)
  * @tc.desc: Test the function GetChildFocusNodeByType.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0020, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->SetEnabled(true);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0020, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->SetEnabled(true);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
 
-    /**
-     * @tc.steps2: call the function GetChildFocusNodeByType with FocusNodeType::DEFAULT.
-     * @tc.expected: The return value of the function is focusHub.
-     */
-    focusHub->SetFocusType(FocusType::NODE);
-    focusHub->SetShow(true);
-    focusHub->focusable_ = true;
-    focusHub->parentFocusable_ = true;
-    focusHub->SetIsDefaultFocus(true);
-    EXPECT_EQ(focusHub->GetChildFocusNodeByType(FocusNodeType::DEFAULT), focusHub);
+  /**
+   * @tc.steps2: call the function GetChildFocusNodeByType with
+   * FocusNodeType::DEFAULT.
+   * @tc.expected: The return value of the function is focusHub.
+   */
+  focusHub->SetFocusType(FocusType::NODE);
+  focusHub->SetShow(true);
+  focusHub->focusable_ = true;
+  focusHub->parentFocusable_ = true;
+  focusHub->SetIsDefaultFocus(true);
+  EXPECT_EQ(focusHub->GetChildFocusNodeByType(FocusNodeType::DEFAULT),
+            focusHub);
 
-    /**
-     * @tc.steps3: call the function GetChildFocusNodeByType with FocusNodeType::DEFAULT and show_ = false.
-     * @tc.expected: The return value of the function is nullptr.
-     */
-    focusHub->focusable_ = false;
-    focusHub->SetShow(false);
-    EXPECT_EQ(focusHub->GetChildFocusNodeByType(FocusNodeType::DEFAULT), nullptr);
+  /**
+   * @tc.steps3: call the function GetChildFocusNodeByType with
+   * FocusNodeType::DEFAULT and show_ = false.
+   * @tc.expected: The return value of the function is nullptr.
+   */
+  focusHub->focusable_ = false;
+  focusHub->SetShow(false);
+  EXPECT_EQ(focusHub->GetChildFocusNodeByType(FocusNodeType::DEFAULT), nullptr);
 
-    /**
-     * @tc.steps4: call the function GetChildFocusNodeByType with FocusNodeType::DEFAULT and IsDefaultFocus = false.
-     * @tc.expected: The return value of the function is nullptr.
-     */
-    focusHub->SetIsDefaultFocus(false);
-    EXPECT_EQ(focusHub->GetChildFocusNodeByType(FocusNodeType::DEFAULT), nullptr);
+  /**
+   * @tc.steps4: call the function GetChildFocusNodeByType with
+   * FocusNodeType::DEFAULT and IsDefaultFocus = false.
+   * @tc.expected: The return value of the function is nullptr.
+   */
+  focusHub->SetIsDefaultFocus(false);
+  EXPECT_EQ(focusHub->GetChildFocusNodeByType(FocusNodeType::DEFAULT), nullptr);
 
-    /**
-     * @tc.steps5: call the function GetChildFocusNodeByType with FocusNodeType::DEFAULT and show_ = true.
-     * @tc.expected: The return value of the function is focusHub.
-     */
-    focusHub->SetShow(true);
-    focusHub->focusable_ = true;
-    focusHub->SetIsDefaultGroupFocus(true);
-    EXPECT_EQ(focusHub->GetChildFocusNodeByType(FocusNodeType::GROUP_DEFAULT), focusHub);
+  /**
+   * @tc.steps5: call the function GetChildFocusNodeByType with
+   * FocusNodeType::DEFAULT and show_ = true.
+   * @tc.expected: The return value of the function is focusHub.
+   */
+  focusHub->SetShow(true);
+  focusHub->focusable_ = true;
+  focusHub->SetIsDefaultGroupFocus(true);
+  EXPECT_EQ(focusHub->GetChildFocusNodeByType(FocusNodeType::GROUP_DEFAULT),
+            focusHub);
 
-    /**
-     * @tc.steps6: call the function GetChildFocusNodeByType with FocusNodeType::DEFAULT and show_ = false.
-     * @tc.expected: The return value of the function is nullptr.
-     */
-    focusHub->focusable_ = false;
-    focusHub->SetShow(false);
-    EXPECT_EQ(focusHub->GetChildFocusNodeByType(FocusNodeType::GROUP_DEFAULT), nullptr);
+  /**
+   * @tc.steps6: call the function GetChildFocusNodeByType with
+   * FocusNodeType::DEFAULT and show_ = false.
+   * @tc.expected: The return value of the function is nullptr.
+   */
+  focusHub->focusable_ = false;
+  focusHub->SetShow(false);
+  EXPECT_EQ(focusHub->GetChildFocusNodeByType(FocusNodeType::GROUP_DEFAULT),
+            nullptr);
 
-    /**
-     * @tc.steps7: call the function GetChildFocusNodeByType with FocusNodeType::DEFAULT and show_ = true and
-     *             IsDefaultGroupFocus = false.
-     * @tc.expected: The return value of the function is nullptr.
-     */
-    focusHub->SetShow(true);
-    focusHub->SetIsDefaultGroupFocus(false);
-    EXPECT_EQ(focusHub->GetChildFocusNodeByType(FocusNodeType::GROUP_DEFAULT), nullptr);
+  /**
+   * @tc.steps7: call the function GetChildFocusNodeByType with
+   * FocusNodeType::DEFAULT and show_ = true and IsDefaultGroupFocus = false.
+   * @tc.expected: The return value of the function is nullptr.
+   */
+  focusHub->SetShow(true);
+  focusHub->SetIsDefaultGroupFocus(false);
+  EXPECT_EQ(focusHub->GetChildFocusNodeByType(FocusNodeType::GROUP_DEFAULT),
+            nullptr);
 
-    /**
-     * @tc.steps8: call the function GetChildFocusNodeByType with FocusType::SCOPE.
-     * @tc.expected: The return value of the function is nullptr.
-     */
-    focusHub->SetFocusType(FocusType::SCOPE);
-    EXPECT_EQ(focusHub->GetChildFocusNodeByType(FocusNodeType::GROUP_DEFAULT), nullptr);
+  /**
+   * @tc.steps8: call the function GetChildFocusNodeByType with
+   * FocusType::SCOPE.
+   * @tc.expected: The return value of the function is nullptr.
+   */
+  focusHub->SetFocusType(FocusType::SCOPE);
+  EXPECT_EQ(focusHub->GetChildFocusNodeByType(FocusNodeType::GROUP_DEFAULT),
+            nullptr);
 }
 
 /**
@@ -899,95 +931,100 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0020, TestSize.Level1)
  * @tc.desc: Test the function GoToFocusByTabNodeIdx.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0021, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->SetEnabled(true);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0021, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->SetEnabled(true);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
 
-    /**
-     * @tc.steps2: call the function GoToFocusByTabNodeIdx with the empty TabIndexNodeList.
-     * @tc.expected: The return value of the function is false.
-     */
-    TabIndexNodeList tabIndexNodes;
-    EXPECT_FALSE(focusHub->GoToFocusByTabNodeIdx(tabIndexNodes, 0));
+  /**
+   * @tc.steps2: call the function GoToFocusByTabNodeIdx with the empty
+   * TabIndexNodeList.
+   * @tc.expected: The return value of the function is false.
+   */
+  TabIndexNodeList tabIndexNodes;
+  EXPECT_FALSE(focusHub->GoToFocusByTabNodeIdx(tabIndexNodes, 0));
 
-    /**
-     * @tc.steps3: call the function GoToFocusByTabNodeIdx with the unempty TabIndexNodeList.
-     * @tc.expected: The return value of the function is false.
-     */
-    tabIndexNodes.emplace_back(focusHub->GetTabIndex(), nullptr);
-    EXPECT_FALSE(focusHub->GoToFocusByTabNodeIdx(tabIndexNodes, 0));
+  /**
+   * @tc.steps3: call the function GoToFocusByTabNodeIdx with the unempty
+   * TabIndexNodeList.
+   * @tc.expected: The return value of the function is false.
+   */
+  tabIndexNodes.emplace_back(focusHub->GetTabIndex(), nullptr);
+  EXPECT_FALSE(focusHub->GoToFocusByTabNodeIdx(tabIndexNodes, 0));
 
-    /**
-     * @tc.steps4: call the function GoToFocusByTabNodeIdx with the unempty TabIndexNodeList.
-     * @tc.expected: The return value of the function is false.
-     */
-    tabIndexNodes.emplace_back(focusHub->GetTabIndex(), focusHub);
-    EXPECT_FALSE(focusHub->GoToFocusByTabNodeIdx(tabIndexNodes, 1));
+  /**
+   * @tc.steps4: call the function GoToFocusByTabNodeIdx with the unempty
+   * TabIndexNodeList.
+   * @tc.expected: The return value of the function is false.
+   */
+  tabIndexNodes.emplace_back(focusHub->GetTabIndex(), focusHub);
+  EXPECT_FALSE(focusHub->GoToFocusByTabNodeIdx(tabIndexNodes, 1));
 
-    /**
-     * @tc.steps5: call the function GoToFocusByTabNodeIdx with the unempty TabIndexNodeList.
-     * @tc.expected: The return value of the function is false.
-     */
-    focusHub->SetIsDefaultGroupHasFocused(false);
-    focusHub->SetFocusType(FocusType::SCOPE);
-    EXPECT_FALSE(focusHub->GoToFocusByTabNodeIdx(tabIndexNodes, 1));
+  /**
+   * @tc.steps5: call the function GoToFocusByTabNodeIdx with the unempty
+   * TabIndexNodeList.
+   * @tc.expected: The return value of the function is false.
+   */
+  focusHub->SetIsDefaultGroupHasFocused(false);
+  focusHub->SetFocusType(FocusType::SCOPE);
+  EXPECT_FALSE(focusHub->GoToFocusByTabNodeIdx(tabIndexNodes, 1));
 
-    /**
-     * @tc.steps6: call the function GoToFocusByTabNodeIdx with the unempty TabIndexNodeList.
-     * @tc.expected: The return value of the function is false.
-     */
-    focusHub->SetIsDefaultGroupHasFocused(true);
-    focusHub->SetFocusType(FocusType::NODE);
-    EXPECT_FALSE(focusHub->GoToFocusByTabNodeIdx(tabIndexNodes, 1));
+  /**
+   * @tc.steps6: call the function GoToFocusByTabNodeIdx with the unempty
+   * TabIndexNodeList.
+   * @tc.expected: The return value of the function is false.
+   */
+  focusHub->SetIsDefaultGroupHasFocused(true);
+  focusHub->SetFocusType(FocusType::NODE);
+  EXPECT_FALSE(focusHub->GoToFocusByTabNodeIdx(tabIndexNodes, 1));
 
-    /**
-     * @tc.steps7: call the function GoToFocusByTabNodeIdx with the unempty TabIndexNodeList.
-     * @tc.expected: The return value of the function is true.
-     */
-    focusHub->SetShow(true);
-    focusHub->focusable_ = true;
-    focusHub->parentFocusable_ = true;
-    EXPECT_TRUE(focusHub->GoToFocusByTabNodeIdx(tabIndexNodes, 1));
+  /**
+   * @tc.steps7: call the function GoToFocusByTabNodeIdx with the unempty
+   * TabIndexNodeList.
+   * @tc.expected: The return value of the function is true.
+   */
+  focusHub->SetShow(true);
+  focusHub->focusable_ = true;
+  focusHub->parentFocusable_ = true;
+  EXPECT_TRUE(focusHub->GoToFocusByTabNodeIdx(tabIndexNodes, 1));
 }
 
 /**
  * @tc.name: FocusHubTestNg022
- * @tc.desc: Test the function IsFocusableByTab, IsFocusableNodeByTab and IsFocusableScopeByTab.
+ * @tc.desc: Test the function IsFocusableByTab, IsFocusableNodeByTab and
+ * IsFocusableScopeByTab.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0022, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0022, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
 
-    /**
-     * @tc.steps2: call the function IsFocusableByTab with FocusType::NODE.
-     * @tc.expected: The return value of the function is true.
-     */
-    focusHub->SetFocusType(FocusType::NODE);
-    EXPECT_TRUE(focusHub->IsFocusableByTab());
+  /**
+   * @tc.steps2: call the function IsFocusableByTab with FocusType::NODE.
+   * @tc.expected: The return value of the function is true.
+   */
+  focusHub->SetFocusType(FocusType::NODE);
+  EXPECT_TRUE(focusHub->IsFocusableByTab());
 
-    /**
-     * @tc.steps3: call the function IsFocusableByTab with FocusType::SCOPE.
-     * @tc.expected: The return value of the function is true.
-     */
-    focusHub->SetFocusType(FocusType::SCOPE);
-    EXPECT_TRUE(focusHub->IsFocusableByTab());
+  /**
+   * @tc.steps3: call the function IsFocusableByTab with FocusType::SCOPE.
+   * @tc.expected: The return value of the function is true.
+   */
+  focusHub->SetFocusType(FocusType::SCOPE);
+  EXPECT_TRUE(focusHub->IsFocusableByTab());
 
-    /**
-     * @tc.steps4: call the function IsFocusableByTab with FocusType::DISABLE.
-     * @tc.expected: The return value of the function is false.
-     */
-    focusHub->SetFocusType(FocusType::DISABLE);
-    EXPECT_FALSE(focusHub->IsFocusableByTab());
+  /**
+   * @tc.steps4: call the function IsFocusableByTab with FocusType::DISABLE.
+   * @tc.expected: The return value of the function is false.
+   */
+  focusHub->SetFocusType(FocusType::DISABLE);
+  EXPECT_FALSE(focusHub->IsFocusableByTab());
 }
 
 /**
@@ -995,54 +1032,53 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0022, TestSize.Level1)
  * @tc.desc: Test the function DumpFocusTree.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubHandleDumpFocusTreeTest023, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create frameNode.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
+HWTEST_F(FocusHubTestNg, FocusHubHandleDumpFocusTreeTest023, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create frameNode.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
 
-    /**
-     * @tc.steps: step2. Create FocusHub.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  /**
+   * @tc.steps: step2. Create FocusHub.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
 
-    /**
-     * @tc.steps: step3. test function DumpFocusNodeTree.
-     * @tc.expected: After DumpFocusTree, the DumpLog.description_ is empty.
-     */
-    int32_t depth = 1;
-    focusHub->focusType_ = FocusType::NODE;
-    auto ss = std::make_unique<std::ostringstream>();
-    DumpLog::GetInstance().SetDumpFile(std::move(ss));
-    focusHub->currentFocus_ = true;
-    focusHub->DumpFocusTree(depth);
-    EXPECT_TRUE(DumpLog::GetInstance().description_.empty());
+  /**
+   * @tc.steps: step3. test function DumpFocusNodeTree.
+   * @tc.expected: After DumpFocusTree, the DumpLog.description_ is empty.
+   */
+  int32_t depth = 1;
+  focusHub->focusType_ = FocusType::NODE;
+  auto ss = std::make_unique<std::ostringstream>();
+  DumpLog::GetInstance().SetDumpFile(std::move(ss));
+  focusHub->currentFocus_ = true;
+  focusHub->DumpFocusTree(depth);
+  EXPECT_TRUE(DumpLog::GetInstance().description_.empty());
 
-    DumpLog::GetInstance().description_.push_back("test");
-    focusHub->currentFocus_ = false;
-    focusHub->focusable_ = false;
-    focusHub->DumpFocusTree(depth);
-    EXPECT_TRUE(DumpLog::GetInstance().description_.empty());
+  DumpLog::GetInstance().description_.push_back("test");
+  focusHub->currentFocus_ = false;
+  focusHub->focusable_ = false;
+  focusHub->DumpFocusTree(depth);
+  EXPECT_TRUE(DumpLog::GetInstance().description_.empty());
 
-    /**
-     * @tc.steps: step4. test function DumpFocusScopeTree.
-     * @tc.expected: After DumpFocusTree, the DumpLog.description_ is empty.
-     */
-    DumpLog::GetInstance().description_.push_back("test");
-    focusHub->focusType_ = FocusType::SCOPE;
-    focusHub->currentFocus_ = true;
-    focusHub->DumpFocusTree(depth);
-    EXPECT_TRUE(DumpLog::GetInstance().description_.empty());
+  /**
+   * @tc.steps: step4. test function DumpFocusScopeTree.
+   * @tc.expected: After DumpFocusTree, the DumpLog.description_ is empty.
+   */
+  DumpLog::GetInstance().description_.push_back("test");
+  focusHub->focusType_ = FocusType::SCOPE;
+  focusHub->currentFocus_ = true;
+  focusHub->DumpFocusTree(depth);
+  EXPECT_TRUE(DumpLog::GetInstance().description_.empty());
 
-    DumpLog::GetInstance().description_.push_back("test");
-    focusHub->currentFocus_ = false;
-    focusHub->focusable_ = false;
-    focusHub->DumpFocusTree(depth);
-    EXPECT_TRUE(DumpLog::GetInstance().description_.empty());
+  DumpLog::GetInstance().description_.push_back("test");
+  focusHub->currentFocus_ = false;
+  focusHub->focusable_ = false;
+  focusHub->DumpFocusTree(depth);
+  EXPECT_TRUE(DumpLog::GetInstance().description_.empty());
 }
 
 /**
@@ -1050,44 +1086,43 @@ HWTEST_F(FocusHubTestNg, FocusHubHandleDumpFocusTreeTest023, TestSize.Level1)
  * @tc.desc: Test the function RemoveChild.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubRemoveChildTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create frameNode.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    auto frameNode2 = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    auto nodeParent = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BLANK_ETS_TAG, -1,
-        AceType::MakeRefPtr<FlexLayoutPattern>());
-    frameNode->GetOrCreateFocusHub();
-    frameNode2->GetOrCreateFocusHub();
-    nodeParent->GetOrCreateFocusHub();
-    frameNode->SetParent(nodeParent);
-    frameNode2->SetParent(nodeParent);
+HWTEST_F(FocusHubTestNg, FocusHubRemoveChildTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create frameNode.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto frameNode2 = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto nodeParent = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BLANK_ETS_TAG, -1, AceType::MakeRefPtr<FlexLayoutPattern>());
+  frameNode->GetOrCreateFocusHub();
+  frameNode2->GetOrCreateFocusHub();
+  nodeParent->GetOrCreateFocusHub();
+  frameNode->SetParent(nodeParent);
+  frameNode2->SetParent(nodeParent);
 
-    /**
-     * @tc.steps: step2. Create FocusHub.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  /**
+   * @tc.steps: step2. Create FocusHub.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
 
-    /**
-     * @tc.steps: step3. Get parentFocusHub.
-     */
-    focusHub->currentFocus_ = true;
-    auto parent = focusHub->GetParentFocusHub();
+  /**
+   * @tc.steps: step3. Get parentFocusHub.
+   */
+  focusHub->currentFocus_ = true;
+  auto parent = focusHub->GetParentFocusHub();
 
-    /**
-     * @tc.steps: step4. Test RemoveChild and parentFocusHub RemoveSelf.
-     * @tc.expected: focusHub and parentFocusHub both lostFocus.
-     */
-    parent->currentFocus_ = true;
-    parent->RemoveChild(focusHub);
-    EXPECT_EQ(parent->blurReason_, BlurReason::FOCUS_SWITCH);
-    EXPECT_EQ(focusHub->blurReason_, BlurReason::FRAME_DESTROY);
+  /**
+   * @tc.steps: step4. Test RemoveChild and parentFocusHub RemoveSelf.
+   * @tc.expected: focusHub and parentFocusHub both lostFocus.
+   */
+  parent->currentFocus_ = true;
+  parent->RemoveChild(focusHub);
+  EXPECT_EQ(parent->blurReason_, BlurReason::FOCUS_SWITCH);
+  EXPECT_EQ(focusHub->blurReason_, BlurReason::FRAME_DESTROY);
 }
 
 /**
@@ -1095,61 +1130,60 @@ HWTEST_F(FocusHubTestNg, FocusHubRemoveChildTest001, TestSize.Level1)
  * @tc.desc: Test the function SetIsFocusOnTouch.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubSetIsFocusOnTouch001, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: create frameNode.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
+HWTEST_F(FocusHubTestNg, FocusHubSetIsFocusOnTouch001, TestSize.Level1) {
+  /**
+   * @tc.steps1: create frameNode.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
 
-    /**
-     * @tc.steps2: create eventHub and focusHub.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  /**
+   * @tc.steps2: create eventHub and focusHub.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
 
-    /**
-     * @tc.steps3: test SetIsFocusOnTouch.
-     * @tc.expected: create touchEvents and set FocusOnTouch success.
-     */
-    focusHub->SetIsFocusOnTouch(true);
-    auto gesture = frameNode->GetOrCreateGestureEventHub();
-    EXPECT_FALSE(gesture->touchEventActuator_->touchEvents_.empty());
+  /**
+   * @tc.steps3: test SetIsFocusOnTouch.
+   * @tc.expected: create touchEvents and set FocusOnTouch success.
+   */
+  focusHub->SetIsFocusOnTouch(true);
+  auto gesture = frameNode->GetOrCreateGestureEventHub();
+  EXPECT_FALSE(gesture->touchEventActuator_->touchEvents_.empty());
 
-    /**
-     * @tc.steps4: test SetIsFocusOnTouch.
-     * @tc.expected: when touchEvents has been set, return.
-     */
-    focusHub->SetIsFocusOnTouch(true);
-    EXPECT_TRUE(focusHub->IsFocusOnTouch().value());
+  /**
+   * @tc.steps4: test SetIsFocusOnTouch.
+   * @tc.expected: when touchEvents has been set, return.
+   */
+  focusHub->SetIsFocusOnTouch(true);
+  EXPECT_TRUE(focusHub->IsFocusOnTouch().value());
 
-    /**
-     * @tc.steps4: test SetIsFocusOnTouch.
-     * @tc.expected: set touchEvents false.
-     */
-    focusHub->SetIsFocusOnTouch(false);
-    EXPECT_TRUE(gesture->touchEventActuator_->touchEvents_.empty());
+  /**
+   * @tc.steps4: test SetIsFocusOnTouch.
+   * @tc.expected: set touchEvents false.
+   */
+  focusHub->SetIsFocusOnTouch(false);
+  EXPECT_TRUE(gesture->touchEventActuator_->touchEvents_.empty());
 
-    /**
-     * @tc.steps5: test SetIsFocusOnTouch.
-     * @tc.expected: set focusOnTouchListener_ success.
-     */
-    focusHub->SetIsFocusOnTouch(false);
-    focusHub->focusOnTouchListener_ = nullptr;
-    focusHub->SetIsFocusOnTouch(true);
-    EXPECT_TRUE(focusHub->focusOnTouchListener_);
-    auto touchCallback = focusHub->focusOnTouchListener_;
-    TouchEventInfo touchEventInfo("onTouchUp");
-    (*touchCallback)(touchEventInfo);
-    TouchLocationInfo touchLocationInfo(1);
-    touchLocationInfo.SetTouchType(TouchType::UP);
-    touchEventInfo.AddTouchLocationInfo(std::move(touchLocationInfo));
-    focusHub->SetFocusType(FocusType::NODE);
-    focusHub->focusable_ = true;
-    (*touchCallback)(touchEventInfo);
-    EXPECT_TRUE(focusHub->currentFocus_);
+  /**
+   * @tc.steps5: test SetIsFocusOnTouch.
+   * @tc.expected: set focusOnTouchListener_ success.
+   */
+  focusHub->SetIsFocusOnTouch(false);
+  focusHub->focusOnTouchListener_ = nullptr;
+  focusHub->SetIsFocusOnTouch(true);
+  EXPECT_TRUE(focusHub->focusOnTouchListener_);
+  auto touchCallback = focusHub->focusOnTouchListener_;
+  TouchEventInfo touchEventInfo("onTouchUp");
+  (*touchCallback)(touchEventInfo);
+  TouchLocationInfo touchLocationInfo(1);
+  touchLocationInfo.SetTouchType(TouchType::UP);
+  touchEventInfo.AddTouchLocationInfo(std::move(touchLocationInfo));
+  focusHub->SetFocusType(FocusType::NODE);
+  focusHub->focusable_ = true;
+  (*touchCallback)(touchEventInfo);
+  EXPECT_TRUE(focusHub->currentFocus_);
 }
 
 /**
@@ -1157,37 +1191,36 @@ HWTEST_F(FocusHubTestNg, FocusHubSetIsFocusOnTouch001, TestSize.Level1)
  * @tc.desc: Test the function OnKeyEvent.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubOnKeyEvent002, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: create frameNode.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
+HWTEST_F(FocusHubTestNg, FocusHubOnKeyEvent002, TestSize.Level1) {
+  /**
+   * @tc.steps1: create frameNode.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
 
-    /**
-     * @tc.steps2: create eventHub and focusHub.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    KeyEvent keyEvent;
-    keyEvent.action = KeyAction::UP;
-    keyEvent.code = KeyCode::KEY_SPACE;
+  /**
+   * @tc.steps2: create eventHub and focusHub.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  KeyEvent keyEvent;
+  keyEvent.action = KeyAction::UP;
+  keyEvent.code = KeyCode::KEY_SPACE;
 
-    /**
-     * @tc.steps3: call the function OnKeyEvent with FocusType::NODE.
-     * @tc.expected: The return value of OnKeyEvent is true.
-     */
-    focusHub->SetFocusType(FocusType::NODE);
-    auto onKeyEventCallback = [](KeyEventInfo& eventInfo) -> bool {
-        eventInfo.SetStopPropagation(true);
-        return false;
-    };
-    auto onKeyEvent = [](const KeyEvent& event) -> bool { return true; };
-    focusHub->SetOnKeyEventInternal(std::move(onKeyEvent));
-    focusHub->SetOnKeyCallback(std::move(onKeyEventCallback));
-    EXPECT_TRUE(focusHub->OnKeyEvent(keyEvent));
+  /**
+   * @tc.steps3: call the function OnKeyEvent with FocusType::NODE.
+   * @tc.expected: The return value of OnKeyEvent is true.
+   */
+  focusHub->SetFocusType(FocusType::NODE);
+  auto onKeyEventCallback = [](KeyEventInfo &eventInfo) -> bool {
+    eventInfo.SetStopPropagation(true);
+    return false;
+  };
+  auto onKeyEvent = [](const KeyEvent &event) -> bool { return true; };
+  focusHub->SetOnKeyEventInternal(std::move(onKeyEvent));
+  focusHub->SetOnKeyCallback(std::move(onKeyEventCallback));
+  EXPECT_TRUE(focusHub->OnKeyEvent(keyEvent));
 }
 
 /**
@@ -1195,61 +1228,62 @@ HWTEST_F(FocusHubTestNg, FocusHubOnKeyEvent002, TestSize.Level1)
  * @tc.desc: Test the function OnKeyEvent.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubOnKeyEvent003, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: create frameNode.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    auto child = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    child->GetOrCreateFocusHub();
-    frameNode->AddChild(child);
+HWTEST_F(FocusHubTestNg, FocusHubOnKeyEvent003, TestSize.Level1) {
+  /**
+   * @tc.steps1: create frameNode.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto child = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  child->GetOrCreateFocusHub();
+  frameNode->AddChild(child);
 
-    /**
-     * @tc.steps2: create eventHub and focusHub.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  /**
+   * @tc.steps2: create eventHub and focusHub.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
 
-    /**
-     * @tc.steps3: create lastWeakFocusNode_.
-     */
-    std::list<RefPtr<FocusHub>> focusNodes;
-    focusHub->FlushChildrenFocusHub(focusNodes);
-    focusHub->lastWeakFocusNode_ = AceType::WeakClaim(AceType::RawPtr(*(focusNodes.begin())));
+  /**
+   * @tc.steps3: create lastWeakFocusNode_.
+   */
+  std::list<RefPtr<FocusHub>> focusNodes;
+  focusHub->FlushChildrenFocusHub(focusNodes);
+  focusHub->lastWeakFocusNode_ =
+      AceType::WeakClaim(AceType::RawPtr(*(focusNodes.begin())));
 
-    /**
-     * @tc.steps4: create keyEvent.
-     */
-    KeyEvent keyEvent;
-    keyEvent.action = KeyAction::UP;
-    keyEvent.code = KeyCode::KEY_SPACE;
+  /**
+   * @tc.steps4: create keyEvent.
+   */
+  KeyEvent keyEvent;
+  keyEvent.action = KeyAction::UP;
+  keyEvent.code = KeyCode::KEY_SPACE;
 
-    /**
-     * @tc.steps5: create lastFocusNode.
-     */
-    focusHub->currentFocus_ = true;
-    focusHub->SetFocusType(FocusType::SCOPE);
-    auto onKeyEvent = [](const KeyEvent& event) -> bool { return true; };
+  /**
+   * @tc.steps5: create lastFocusNode.
+   */
+  focusHub->currentFocus_ = true;
+  focusHub->SetFocusType(FocusType::SCOPE);
+  auto onKeyEvent = [](const KeyEvent &event) -> bool { return true; };
 
-    /**
-     * @tc.steps6: call the function OnKeyEvent with FocusType::SCOPE.
-     * @tc.expected: The return value of OnKeyEvent is true.
-     */
-    auto lastFocusNode = focusHub->lastWeakFocusNode_.Upgrade();
-    lastFocusNode->currentFocus_ = true;
-    lastFocusNode->SetOnKeyEventInternal(onKeyEvent);
-    EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
+  /**
+   * @tc.steps6: call the function OnKeyEvent with FocusType::SCOPE.
+   * @tc.expected: The return value of OnKeyEvent is true.
+   */
+  auto lastFocusNode = focusHub->lastWeakFocusNode_.Upgrade();
+  lastFocusNode->currentFocus_ = true;
+  lastFocusNode->SetOnKeyEventInternal(onKeyEvent);
+  EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
 
-    /**
-     * @tc.steps7: call the function OnKeyEvent with FocusType::SCOPE.
-     * @tc.expected: The return value of OnKeyEvent is true.
-     */
-    lastFocusNode->currentFocus_ = false;
-    focusHub->SetOnKeyEventInternal(onKeyEvent);
-    EXPECT_TRUE(focusHub->OnKeyEvent(keyEvent));
+  /**
+   * @tc.steps7: call the function OnKeyEvent with FocusType::SCOPE.
+   * @tc.expected: The return value of OnKeyEvent is true.
+   */
+  lastFocusNode->currentFocus_ = false;
+  focusHub->SetOnKeyEventInternal(onKeyEvent);
+  EXPECT_TRUE(focusHub->OnKeyEvent(keyEvent));
 }
 
 /**
@@ -1257,79 +1291,79 @@ HWTEST_F(FocusHubTestNg, FocusHubOnKeyEvent003, TestSize.Level1)
  * @tc.desc: Test the function OnKeyEvent.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubOnKeyEvent004, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: create frameNode.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    auto child = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    auto child2 = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    child->GetOrCreateFocusHub();
-    child2->GetOrCreateFocusHub();
-    frameNode->AddChild(child);
-    frameNode->AddChild(child2);
+HWTEST_F(FocusHubTestNg, FocusHubOnKeyEvent004, TestSize.Level1) {
+  /**
+   * @tc.steps1: create frameNode.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto child = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  auto child2 = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  child->GetOrCreateFocusHub();
+  child2->GetOrCreateFocusHub();
+  frameNode->AddChild(child);
+  frameNode->AddChild(child2);
 
-    /**
-     * @tc.steps2: create eventHub and focusHub.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    auto childEventHub = AceType::MakeRefPtr<EventHub>();
-    childEventHub->AttachHost(child);
+  /**
+   * @tc.steps2: create eventHub and focusHub.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  auto childEventHub = AceType::MakeRefPtr<EventHub>();
+  childEventHub->AttachHost(child);
 
-    /**
-     * @tc.steps3: create lastWeakFocusNode_.
-     */
-    std::list<RefPtr<FocusHub>> focusNodes;
-    focusHub->FlushChildrenFocusHub(focusNodes);
-    auto childFocusHub = *focusNodes.begin();
-    childFocusHub->eventHub_ = childEventHub;
-    focusHub->lastWeakFocusNode_ = AceType::WeakClaim(AceType::RawPtr(childFocusHub));
+  /**
+   * @tc.steps3: create lastWeakFocusNode_.
+   */
+  std::list<RefPtr<FocusHub>> focusNodes;
+  focusHub->FlushChildrenFocusHub(focusNodes);
+  auto childFocusHub = *focusNodes.begin();
+  childFocusHub->eventHub_ = childEventHub;
+  focusHub->lastWeakFocusNode_ =
+      AceType::WeakClaim(AceType::RawPtr(childFocusHub));
 
-    KeyEvent keyEvent;
-    keyEvent.action = KeyAction::UP;
-    auto pipeline = PipelineContext::GetCurrentContext();
-    pipeline->isFocusActive_ = true;
+  KeyEvent keyEvent;
+  keyEvent.action = KeyAction::UP;
+  auto pipeline = PipelineContext::GetCurrentContext();
+  pipeline->isFocusActive_ = true;
 
-    /**
-     * @tc.steps5: test keyEvent with keyEvent.code == KeyCode::TV_CONTROL_UP.
-     * @tc.expected: The return value of OnKeyEvent is false.
-     */
-    keyEvent.code = KeyCode::TV_CONTROL_UP;
-    EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
+  /**
+   * @tc.steps5: test keyEvent with keyEvent.code == KeyCode::TV_CONTROL_UP.
+   * @tc.expected: The return value of OnKeyEvent is false.
+   */
+  keyEvent.code = KeyCode::TV_CONTROL_UP;
+  EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
 
-    keyEvent.code = KeyCode::TV_CONTROL_DOWN;
-    focusHub->SetScopeFocusAlgorithm();
-    EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
+  keyEvent.code = KeyCode::TV_CONTROL_DOWN;
+  focusHub->SetScopeFocusAlgorithm();
+  EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
 
-    keyEvent.code = KeyCode::TV_CONTROL_LEFT;
-    EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
+  keyEvent.code = KeyCode::TV_CONTROL_LEFT;
+  EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
 
-    keyEvent.code = KeyCode::TV_CONTROL_RIGHT;
-    EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
+  keyEvent.code = KeyCode::TV_CONTROL_RIGHT;
+  EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
 
-    keyEvent.code = KeyCode::KEY_TAB;
-    EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
+  keyEvent.code = KeyCode::KEY_TAB;
+  EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
 
-    keyEvent.pressedCodes.emplace_back(KeyCode::KEY_SHIFT_LEFT);
-    EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
+  keyEvent.pressedCodes.emplace_back(KeyCode::KEY_SHIFT_LEFT);
+  EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
 
-    keyEvent.pressedCodes.emplace_back(KeyCode::KEY_TAB);
-    EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
+  keyEvent.pressedCodes.emplace_back(KeyCode::KEY_TAB);
+  EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
 
-    keyEvent.code = KeyCode::KEY_MOVE_HOME;
-    EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
+  keyEvent.code = KeyCode::KEY_MOVE_HOME;
+  EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
 
-    keyEvent.code = KeyCode::KEY_MOVE_END;
-    EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
+  keyEvent.code = KeyCode::KEY_MOVE_END;
+  EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
 
-    keyEvent.code = KeyCode::KEY_SPACE;
-    EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
+  keyEvent.code = KeyCode::KEY_SPACE;
+  EXPECT_FALSE(focusHub->OnKeyEvent(keyEvent));
 }
 
 /**
@@ -1337,36 +1371,35 @@ HWTEST_F(FocusHubTestNg, FocusHubOnKeyEvent004, TestSize.Level1)
  * @tc.desc: Test the function GoToNextFocusLinear.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubGoToNextFocusLinear001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create frameNode.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    auto child = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    auto child2 = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    child->GetOrCreateFocusHub();
-    child2->GetOrCreateFocusHub();
-    frameNode->AddChild(child);
-    frameNode->AddChild(child2);
+HWTEST_F(FocusHubTestNg, FocusHubGoToNextFocusLinear001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create frameNode.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto child = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  auto child2 = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  child->GetOrCreateFocusHub();
+  child2->GetOrCreateFocusHub();
+  frameNode->AddChild(child);
+  frameNode->AddChild(child2);
 
-    /**
-     * @tc.steps: step2. Create FocusHub.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  /**
+   * @tc.steps: step2. Create FocusHub.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
 
-    focusHub->currentFocus_ = true;
+  focusHub->currentFocus_ = true;
 
-    std::list<RefPtr<FocusHub>> focusNodes;
-    auto itNewFocusNode = focusHub->FlushChildrenFocusHub(focusNodes);
+  std::list<RefPtr<FocusHub>> focusNodes;
+  auto itNewFocusNode = focusHub->FlushChildrenFocusHub(focusNodes);
 
-    EXPECT_EQ(itNewFocusNode, focusNodes.end());
-    EXPECT_TRUE(focusHub->GoToNextFocusLinear(FocusStep::TAB));
+  EXPECT_EQ(itNewFocusNode, focusNodes.end());
+  EXPECT_TRUE(focusHub->GoToNextFocusLinear(FocusStep::TAB));
 }
 
 /**
@@ -1374,40 +1407,39 @@ HWTEST_F(FocusHubTestNg, FocusHubGoToNextFocusLinear001, TestSize.Level1)
  * @tc.desc: Test the function PaintFocusState.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, PaintFocusState001, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: create frameNode.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    auto child = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    child->GetOrCreateFocusHub();
-    frameNode->AddChild(child);
+HWTEST_F(FocusHubTestNg, PaintFocusState001, TestSize.Level1) {
+  /**
+   * @tc.steps1: create frameNode.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto child = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  child->GetOrCreateFocusHub();
+  frameNode->AddChild(child);
 
-    /**
-     * @tc.steps2: create eventHub and focusHub.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    ASSERT_NE(focusHub, nullptr);
-    auto context = PipelineContext::GetCurrentContext();
-    ASSERT_NE(context, nullptr);
-    auto renderContext = frameNode->GetRenderContext();
-    ASSERT_NE(renderContext, nullptr);
+  /**
+   * @tc.steps2: create eventHub and focusHub.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  ASSERT_NE(focusHub, nullptr);
+  auto context = PipelineContext::GetCurrentContext();
+  ASSERT_NE(context, nullptr);
+  auto renderContext = frameNode->GetRenderContext();
+  ASSERT_NE(renderContext, nullptr);
 
-    /**
-     * @tc.steps3: create KeyEvent.
-     */
-    KeyEvent keyEvent;
-    keyEvent.action = KeyAction::DOWN;
-    keyEvent.code = KeyCode::KEY_SPACE;
+  /**
+   * @tc.steps3: create KeyEvent.
+   */
+  KeyEvent keyEvent;
+  keyEvent.action = KeyAction::DOWN;
+  keyEvent.code = KeyCode::KEY_SPACE;
 
-    focusHub->SetFocusType(FocusType::SCOPE);
-    EXPECT_EQ(focusHub->focusStyleType_, FocusStyleType::NONE);
+  focusHub->SetFocusType(FocusType::SCOPE);
+  EXPECT_EQ(focusHub->focusStyleType_, FocusStyleType::NONE);
 }
 
 /**
@@ -1415,30 +1447,29 @@ HWTEST_F(FocusHubTestNg, PaintFocusState001, TestSize.Level1)
  * @tc.desc: Test the function SetIsDefaultFocus.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, SetIsDefaultFocus001, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: create frameNode.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
+HWTEST_F(FocusHubTestNg, SetIsDefaultFocus001, TestSize.Level1) {
+  /**
+   * @tc.steps1: create frameNode.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
 
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    ASSERT_NE(eventHub, nullptr);
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    ASSERT_NE(focusHub, nullptr);
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  ASSERT_NE(eventHub, nullptr);
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  ASSERT_NE(focusHub, nullptr);
 
-    auto pipeline = PipelineContext::GetCurrentContext();
-    ASSERT_NE(pipeline, nullptr);
-    auto manager = pipeline->GetOverlayManager();
-    ASSERT_NE(manager, nullptr);
-    auto rootNode = pipeline->GetRootElement();
-    EXPECT_NE(rootNode, nullptr);
+  auto pipeline = PipelineContext::GetCurrentContext();
+  ASSERT_NE(pipeline, nullptr);
+  auto manager = pipeline->GetOverlayManager();
+  ASSERT_NE(manager, nullptr);
+  auto rootNode = pipeline->GetRootElement();
+  EXPECT_NE(rootNode, nullptr);
 
-    focusHub->focusCallbackEvents_ = nullptr;
-    focusHub->SetIsDefaultGroupFocus(false);
-    EXPECT_NE(focusHub->focusCallbackEvents_, nullptr);
+  focusHub->focusCallbackEvents_ = nullptr;
+  focusHub->SetIsDefaultGroupFocus(false);
+  EXPECT_NE(focusHub->focusCallbackEvents_, nullptr);
 }
 
 /**
@@ -1446,44 +1477,43 @@ HWTEST_F(FocusHubTestNg, SetIsDefaultFocus001, TestSize.Level1)
  * @tc.desc: Test disable functions Onfocus.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestDisableFocus001, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     */
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+HWTEST_F(FocusHubTestNg, FocusHubTestDisableFocus001, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   */
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
 
-    /**
-     * @tc.steps2: call the function OnFocus with FocusType::NODE.
-     * @tc.expected: The result is right.
-     */
-    focusHub->SetFocusType(FocusType::NODE);
-    std::string result;
-    auto onFocus = [&result]() { result = RESULT_SUCCESS_ONE; };
-    focusHub->SetOnFocusCallback(onFocus);
-    EXPECT_NE(focusHub->GetOnFocusCallback(), nullptr);
+  /**
+   * @tc.steps2: call the function OnFocus with FocusType::NODE.
+   * @tc.expected: The result is right.
+   */
+  focusHub->SetFocusType(FocusType::NODE);
+  std::string result;
+  auto onFocus = [&result]() { result = RESULT_SUCCESS_ONE; };
+  focusHub->SetOnFocusCallback(onFocus);
+  EXPECT_NE(focusHub->GetOnFocusCallback(), nullptr);
 
-    focusHub->OnFocus();
-    EXPECT_EQ(result, RESULT_SUCCESS_ONE);
+  focusHub->OnFocus();
+  EXPECT_EQ(result, RESULT_SUCCESS_ONE);
 
-    /**
-     * @tc.steps3: clear the function.
-     * @tc.expected: The result is nullptr.
-     */
-    focusHub->ClearUserOnFocus();
-    EXPECT_EQ(focusHub->GetOnFocusCallback(), nullptr);
+  /**
+   * @tc.steps3: clear the function.
+   * @tc.expected: The result is nullptr.
+   */
+  focusHub->ClearUserOnFocus();
+  EXPECT_EQ(focusHub->GetOnFocusCallback(), nullptr);
 
-    /**
-     * @tc.steps3: set the function again.
-     * @tc.expected: The result is right.
-     */
-    auto onFocus2 = [&result]() { result = RESULT_SUCCESS_TWO; };
-    focusHub->SetOnFocusCallback(onFocus2);
-    EXPECT_NE(focusHub->GetOnFocusCallback(), nullptr);
+  /**
+   * @tc.steps3: set the function again.
+   * @tc.expected: The result is right.
+   */
+  auto onFocus2 = [&result]() { result = RESULT_SUCCESS_TWO; };
+  focusHub->SetOnFocusCallback(onFocus2);
+  EXPECT_NE(focusHub->GetOnFocusCallback(), nullptr);
 
-    focusHub->OnFocus();
-    EXPECT_EQ(result, RESULT_SUCCESS_TWO);
+  focusHub->OnFocus();
+  EXPECT_EQ(result, RESULT_SUCCESS_TWO);
 }
 
 /**
@@ -1491,47 +1521,46 @@ HWTEST_F(FocusHubTestNg, FocusHubTestDisableFocus001, TestSize.Level1)
  * @tc.desc: Test disable functions OnBlur.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestDisableBlur001, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     */
-    auto frameNode = FrameNodeOnTree::CreateFrameNode("frameNode", 101,
-        AceType::MakeRefPtr<ButtonPattern>());
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->host_ = AceType::WeakClaim(AceType::RawPtr(frameNode));
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+HWTEST_F(FocusHubTestNg, FocusHubTestDisableBlur001, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   */
+  auto frameNode = FrameNodeOnTree::CreateFrameNode(
+      "frameNode", 101, AceType::MakeRefPtr<ButtonPattern>());
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->host_ = AceType::WeakClaim(AceType::RawPtr(frameNode));
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
 
-    /**
-     * @tc.steps2: call the function OnBlur with FocusType::NODE.
-     * @tc.expected: The result is right.
-     */
-    focusHub->SetFocusType(FocusType::NODE);
-    std::string result;
-    auto onBlur = [&result]() { result = RESULT_SUCCESS_ONE; };
-    focusHub->SetOnBlurCallback(onBlur);
-    EXPECT_NE(focusHub->GetOnBlurCallback(), nullptr);
+  /**
+   * @tc.steps2: call the function OnBlur with FocusType::NODE.
+   * @tc.expected: The result is right.
+   */
+  focusHub->SetFocusType(FocusType::NODE);
+  std::string result;
+  auto onBlur = [&result]() { result = RESULT_SUCCESS_ONE; };
+  focusHub->SetOnBlurCallback(onBlur);
+  EXPECT_NE(focusHub->GetOnBlurCallback(), nullptr);
 
-    focusHub->OnBlur();
-    EXPECT_EQ(result, RESULT_SUCCESS_ONE);
+  focusHub->OnBlur();
+  EXPECT_EQ(result, RESULT_SUCCESS_ONE);
 
-    /**
-     * @tc.steps3: clear the function OnBlur.
-     * @tc.expected: The result is nullptr.
-     */
-    focusHub->ClearUserOnBlur();
-    EXPECT_EQ(focusHub->GetOnBlurCallback(), nullptr);
+  /**
+   * @tc.steps3: clear the function OnBlur.
+   * @tc.expected: The result is nullptr.
+   */
+  focusHub->ClearUserOnBlur();
+  EXPECT_EQ(focusHub->GetOnBlurCallback(), nullptr);
 
-    /**
-     * @tc.steps3: set the function OnBlur again.
-     * @tc.expected: The result is right.
-     */
-    auto onBlur2 = [&result]() { result = RESULT_SUCCESS_TWO; };
-    focusHub->SetOnBlurCallback(onBlur2);
-    EXPECT_NE(focusHub->GetOnBlurCallback(), nullptr);
+  /**
+   * @tc.steps3: set the function OnBlur again.
+   * @tc.expected: The result is right.
+   */
+  auto onBlur2 = [&result]() { result = RESULT_SUCCESS_TWO; };
+  focusHub->SetOnBlurCallback(onBlur2);
+  EXPECT_NE(focusHub->GetOnBlurCallback(), nullptr);
 
-    focusHub->OnBlur();
-    EXPECT_EQ(result, RESULT_SUCCESS_TWO);
+  focusHub->OnBlur();
+  EXPECT_EQ(result, RESULT_SUCCESS_TWO);
 }
 
 /**
@@ -1539,48 +1568,47 @@ HWTEST_F(FocusHubTestNg, FocusHubTestDisableBlur001, TestSize.Level1)
  * @tc.desc: Test disable functions OnKey.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestDisableKey001, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: initialize parameters.
-     */
-    auto frameNode = FrameNodeOnTree::CreateFrameNode("frameNode", 101,
-        AceType::MakeRefPtr<ButtonPattern>());
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->host_ = AceType::WeakClaim(AceType::RawPtr(frameNode));
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+HWTEST_F(FocusHubTestNg, FocusHubTestDisableKey001, TestSize.Level1) {
+  /**
+   * @tc.steps1: initialize parameters.
+   */
+  auto frameNode = FrameNodeOnTree::CreateFrameNode(
+      "frameNode", 101, AceType::MakeRefPtr<ButtonPattern>());
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->host_ = AceType::WeakClaim(AceType::RawPtr(frameNode));
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
 
-    /**
-     * @tc.steps2: call the function OnKey with FocusType::NODE.
-     * @tc.expected: The result is right.
-     */
-    focusHub->SetFocusType(FocusType::NODE);
-    std::string result;
-    auto onKey = [&result](KeyEventInfo& info) { result = RESULT_SUCCESS_ONE; };
-    focusHub->SetOnKeyCallback(onKey);
-    EXPECT_NE(focusHub->GetOnKeyCallback(), nullptr);
-    KeyEvent keyEvent;
-    keyEvent.action = KeyAction::UP;
-    focusHub->OnKeyEvent(keyEvent);
-    EXPECT_EQ(result, RESULT_SUCCESS_ONE);
+  /**
+   * @tc.steps2: call the function OnKey with FocusType::NODE.
+   * @tc.expected: The result is right.
+   */
+  focusHub->SetFocusType(FocusType::NODE);
+  std::string result;
+  auto onKey = [&result](KeyEventInfo &info) { result = RESULT_SUCCESS_ONE; };
+  focusHub->SetOnKeyCallback(onKey);
+  EXPECT_NE(focusHub->GetOnKeyCallback(), nullptr);
+  KeyEvent keyEvent;
+  keyEvent.action = KeyAction::UP;
+  focusHub->OnKeyEvent(keyEvent);
+  EXPECT_EQ(result, RESULT_SUCCESS_ONE);
 
-    /**
-     * @tc.steps3: clear the function OnKey.
-     * @tc.expected: The result is nullptr.
-     */
-    focusHub->ClearUserOnKey();
-    EXPECT_EQ(focusHub->GetOnKeyCallback(), nullptr);
+  /**
+   * @tc.steps3: clear the function OnKey.
+   * @tc.expected: The result is nullptr.
+   */
+  focusHub->ClearUserOnKey();
+  EXPECT_EQ(focusHub->GetOnKeyCallback(), nullptr);
 
-    /**
-     * @tc.steps4: set the function OnKey again.
-     * @tc.expected: The result is right.
-     */
-    auto onKey2 = [&result](KeyEventInfo& info) { result = RESULT_SUCCESS_TWO; };
-    focusHub->SetOnKeyCallback(onKey2);
-    EXPECT_NE(focusHub->GetOnKeyCallback(), nullptr);
+  /**
+   * @tc.steps4: set the function OnKey again.
+   * @tc.expected: The result is right.
+   */
+  auto onKey2 = [&result](KeyEventInfo &info) { result = RESULT_SUCCESS_TWO; };
+  focusHub->SetOnKeyCallback(onKey2);
+  EXPECT_NE(focusHub->GetOnKeyCallback(), nullptr);
 
-    focusHub->OnKeyEvent(keyEvent);
-    EXPECT_EQ(result, RESULT_SUCCESS_TWO);
+  focusHub->OnKeyEvent(keyEvent);
+  EXPECT_EQ(result, RESULT_SUCCESS_TWO);
 }
 
 /**
@@ -1588,29 +1616,28 @@ HWTEST_F(FocusHubTestNg, FocusHubTestDisableKey001, TestSize.Level1)
  * @tc.desc: Test the function GoToNextFocusLinear.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0030, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create frameNode.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    auto child = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    auto child2 = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    child->GetOrCreateFocusHub();
-    child2->GetOrCreateFocusHub();
-    frameNode->AddChild(child);
-    frameNode->AddChild(child2);
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    focusHub->currentFocus_ = true;
-    std::list<RefPtr<FocusHub>> focusNodes;
-    auto itNewFocusNode = focusHub->FlushChildrenFocusHub(focusNodes);
-    EXPECT_EQ(itNewFocusNode, focusNodes.end());
-    EXPECT_FALSE(focusHub->GoToNextFocusLinear(FocusStep::NONE));
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0030, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create frameNode.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto child = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  auto child2 = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  child->GetOrCreateFocusHub();
+  child2->GetOrCreateFocusHub();
+  frameNode->AddChild(child);
+  frameNode->AddChild(child2);
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  focusHub->currentFocus_ = true;
+  std::list<RefPtr<FocusHub>> focusNodes;
+  auto itNewFocusNode = focusHub->FlushChildrenFocusHub(focusNodes);
+  EXPECT_EQ(itNewFocusNode, focusNodes.end());
+  EXPECT_FALSE(focusHub->GoToNextFocusLinear(FocusStep::NONE));
 }
 
 /**
@@ -1618,33 +1645,32 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0030, TestSize.Level1)
  * @tc.desc: Test the function IsNeedPaintFocusState.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0031, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create frameNode.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    auto child = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    auto child2 = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    child->GetOrCreateFocusHub();
-    child2->GetOrCreateFocusHub();
-    frameNode->AddChild(child);
-    frameNode->AddChild(child2);
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    std::list<RefPtr<FocusHub>> focusNodes;
-    auto itNewFocusNode = focusHub->FlushChildrenFocusHub(focusNodes);
-    EXPECT_EQ(itNewFocusNode, focusNodes.end());
-    focusHub->IsNeedPaintFocusState();
-    focusHub->focusType_ = FocusType::NODE;
-    focusHub->focusStyleType_ = FocusStyleType::OUTER_BORDER;
-    focusHub->IsNeedPaintFocusState();
-    focusHub->focusType_ = FocusType::NODE;
-    EXPECT_TRUE(focusHub->IsNeedPaintFocusState());
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0031, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create frameNode.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto child = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  auto child2 = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  child->GetOrCreateFocusHub();
+  child2->GetOrCreateFocusHub();
+  frameNode->AddChild(child);
+  frameNode->AddChild(child2);
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  std::list<RefPtr<FocusHub>> focusNodes;
+  auto itNewFocusNode = focusHub->FlushChildrenFocusHub(focusNodes);
+  EXPECT_EQ(itNewFocusNode, focusNodes.end());
+  focusHub->IsNeedPaintFocusState();
+  focusHub->focusType_ = FocusType::NODE;
+  focusHub->focusStyleType_ = FocusStyleType::OUTER_BORDER;
+  focusHub->IsNeedPaintFocusState();
+  focusHub->focusType_ = FocusType::NODE;
+  EXPECT_TRUE(focusHub->IsNeedPaintFocusState());
 }
 
 /**
@@ -1652,33 +1678,32 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0031, TestSize.Level1)
  * @tc.desc: Test the function PaintFocusState.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0032, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create frameNode.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    auto child = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    auto child2 = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    child->GetOrCreateFocusHub();
-    child2->GetOrCreateFocusHub();
-    frameNode->AddChild(child);
-    frameNode->AddChild(child2);
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    auto context = PipelineContext::GetCurrentContext();
-    ASSERT_NE(context, nullptr);
-    context->isFocusActive_ = true;
-    focusHub->focusType_ = FocusType::NODE;
-    focusHub->focusStyleType_ = FocusStyleType::OUTER_BORDER;
-    std::list<RefPtr<FocusHub>> focusNodes;
-    auto itNewFocusNode = focusHub->FlushChildrenFocusHub(focusNodes);
-    EXPECT_EQ(itNewFocusNode, focusNodes.end());
-    EXPECT_FALSE(focusHub->PaintFocusState());
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0032, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create frameNode.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto child = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  auto child2 = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  child->GetOrCreateFocusHub();
+  child2->GetOrCreateFocusHub();
+  frameNode->AddChild(child);
+  frameNode->AddChild(child2);
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  auto context = PipelineContext::GetCurrentContext();
+  ASSERT_NE(context, nullptr);
+  context->isFocusActive_ = true;
+  focusHub->focusType_ = FocusType::NODE;
+  focusHub->focusStyleType_ = FocusStyleType::OUTER_BORDER;
+  std::list<RefPtr<FocusHub>> focusNodes;
+  auto itNewFocusNode = focusHub->FlushChildrenFocusHub(focusNodes);
+  EXPECT_EQ(itNewFocusNode, focusNodes.end());
+  EXPECT_FALSE(focusHub->PaintFocusState());
 }
 
 /**
@@ -1686,32 +1711,31 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0032, TestSize.Level1)
  * @tc.desc: Test the function AcceptFocusOfSpecifyChild.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0033, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create frameNode.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    auto child = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    auto child2 = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    child->GetOrCreateFocusHub();
-    child2->GetOrCreateFocusHub();
-    frameNode->AddChild(child);
-    frameNode->AddChild(child2);
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    focusHub->focusType_ = FocusType::DISABLE;
-    std::list<RefPtr<FocusHub>> focusNodes;
-    auto itNewFocusNode = focusHub->FlushChildrenFocusHub(focusNodes);
-    EXPECT_EQ(itNewFocusNode, focusNodes.end());
-    focusHub->AcceptFocusOfSpecifyChild(FocusStep::TAB);
-    focusHub->focusType_ = FocusType::SCOPE;
-    EXPECT_FALSE(focusHub->AcceptFocusOfSpecifyChild(FocusStep::SHIFT_TAB));
-    EXPECT_FALSE(focusHub->AcceptFocusOfSpecifyChild(FocusStep::TAB));
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0033, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create frameNode.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto child = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  auto child2 = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  child->GetOrCreateFocusHub();
+  child2->GetOrCreateFocusHub();
+  frameNode->AddChild(child);
+  frameNode->AddChild(child2);
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  focusHub->focusType_ = FocusType::DISABLE;
+  std::list<RefPtr<FocusHub>> focusNodes;
+  auto itNewFocusNode = focusHub->FlushChildrenFocusHub(focusNodes);
+  EXPECT_EQ(itNewFocusNode, focusNodes.end());
+  focusHub->AcceptFocusOfSpecifyChild(FocusStep::TAB);
+  focusHub->focusType_ = FocusType::SCOPE;
+  EXPECT_FALSE(focusHub->AcceptFocusOfSpecifyChild(FocusStep::SHIFT_TAB));
+  EXPECT_FALSE(focusHub->AcceptFocusOfSpecifyChild(FocusStep::TAB));
 }
 
 /**
@@ -1719,23 +1743,22 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0033, TestSize.Level1)
  * @tc.desc: Test the function ClearFocusState.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0034, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create frameNode.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    focusHub->focusStyleType_ = FocusStyleType::CUSTOM_REGION;
-    std::list<RefPtr<FocusHub>> focusNodes;
-    auto itNewFocusNode = focusHub->FlushChildrenFocusHub(focusNodes);
-    EXPECT_EQ(itNewFocusNode, focusNodes.end());
-    focusHub->onClearFocusStateCallback_ = []() {};
-    focusHub->ClearFocusState();
-    EXPECT_NE(focusHub->focusStyleType_, FocusStyleType::NONE);
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0034, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create frameNode.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  focusHub->focusStyleType_ = FocusStyleType::CUSTOM_REGION;
+  std::list<RefPtr<FocusHub>> focusNodes;
+  auto itNewFocusNode = focusHub->FlushChildrenFocusHub(focusNodes);
+  EXPECT_EQ(itNewFocusNode, focusNodes.end());
+  focusHub->onClearFocusStateCallback_ = []() {};
+  focusHub->ClearFocusState();
+  EXPECT_NE(focusHub->focusStyleType_, FocusStyleType::NONE);
 }
 
 /**
@@ -1743,24 +1766,23 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0034, TestSize.Level1)
  * @tc.desc: Test the function RequestFocusImmediately.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0035, TestSize.Level1)
-{
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    auto context = PipelineContext::GetCurrentContext();
-    ASSERT_NE(context, nullptr);
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0035, TestSize.Level1) {
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  auto context = PipelineContext::GetCurrentContext();
+  ASSERT_NE(context, nullptr);
 
-    context->SetIsFocusingByTab(true);
-    focusHub->SetFocusType(FocusType::DISABLE);
-    focusHub->focusType_ = FocusType::NODE;
-    focusHub->currentFocus_ = false;
-    focusHub->onPreFocusCallback_ = []() {};
-    EXPECT_FALSE(focusHub->RequestFocusImmediately());
-    EXPECT_FALSE(focusHub->RequestFocusImmediately());
-    context->SetIsFocusingByTab(false);
-    focusHub->SetFocusType(FocusType::DISABLE);
-    focusHub->currentFocus_ = true;
-    EXPECT_TRUE(focusHub->RequestFocusImmediately());
+  context->SetIsFocusingByTab(true);
+  focusHub->SetFocusType(FocusType::DISABLE);
+  focusHub->focusType_ = FocusType::NODE;
+  focusHub->currentFocus_ = false;
+  focusHub->onPreFocusCallback_ = []() {};
+  EXPECT_FALSE(focusHub->RequestFocusImmediately());
+  EXPECT_FALSE(focusHub->RequestFocusImmediately());
+  context->SetIsFocusingByTab(false);
+  focusHub->SetFocusType(FocusType::DISABLE);
+  focusHub->currentFocus_ = true;
+  EXPECT_TRUE(focusHub->RequestFocusImmediately());
 }
 
 /**
@@ -1768,27 +1790,26 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0035, TestSize.Level1)
  * @tc.desc: Test the function OnFocusScope.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0036, TestSize.Level1)
-{
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    auto child = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    auto child2 = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    child->GetOrCreateFocusHub();
-    child2->GetOrCreateFocusHub();
-    frameNode->AddChild(child);
-    frameNode->AddChild(child2);
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    focusHub->currentFocus_ = true;
-    std::list<RefPtr<FocusHub>> focusNodes;
-    auto itNewFocusNode = focusHub->FlushChildrenFocusHub(focusNodes);
-    EXPECT_EQ(itNewFocusNode, focusNodes.end());
-    focusHub->OnFocusScope();
-    EXPECT_TRUE(focusHub->currentFocus_);
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0036, TestSize.Level1) {
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto child = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  auto child2 = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  child->GetOrCreateFocusHub();
+  child2->GetOrCreateFocusHub();
+  frameNode->AddChild(child);
+  frameNode->AddChild(child2);
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  focusHub->currentFocus_ = true;
+  std::list<RefPtr<FocusHub>> focusNodes;
+  auto itNewFocusNode = focusHub->FlushChildrenFocusHub(focusNodes);
+  EXPECT_EQ(itNewFocusNode, focusNodes.end());
+  focusHub->OnFocusScope();
+  EXPECT_TRUE(focusHub->currentFocus_);
 }
 
 /**
@@ -1796,29 +1817,28 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0036, TestSize.Level1)
  * @tc.desc: Test the function IsFocusableScopeByTab.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0037, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create frameNode.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    auto child = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    auto child2 = AceType::MakeRefPtr<FrameNodeOnTree>(V2::BUTTON_ETS_TAG, -1,
-        AceType::MakeRefPtr<ButtonPattern>());
-    child->GetOrCreateFocusHub();
-    child2->GetOrCreateFocusHub();
-    frameNode->AddChild(child);
-    frameNode->AddChild(child2);
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    focusHub->currentFocus_ = true;
-    std::list<RefPtr<FocusHub>> focusNodes;
-    auto itNewFocusNode = focusHub->FlushChildrenFocusHub(focusNodes);
-    EXPECT_EQ(itNewFocusNode, focusNodes.end());
-    EXPECT_TRUE(focusHub->IsFocusableScopeByTab());
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0037, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create frameNode.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto child = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  auto child2 = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::BUTTON_ETS_TAG, -1, AceType::MakeRefPtr<ButtonPattern>());
+  child->GetOrCreateFocusHub();
+  child2->GetOrCreateFocusHub();
+  frameNode->AddChild(child);
+  frameNode->AddChild(child2);
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  focusHub->currentFocus_ = true;
+  std::list<RefPtr<FocusHub>> focusNodes;
+  auto itNewFocusNode = focusHub->FlushChildrenFocusHub(focusNodes);
+  EXPECT_EQ(itNewFocusNode, focusNodes.end());
+  EXPECT_TRUE(focusHub->IsFocusableScopeByTab());
 }
 
 /**
@@ -1826,23 +1846,22 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0037, TestSize.Level1)
  * @tc.desc: Test the function IsCurrentFocusWholePath.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0038, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create frameNode.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    ASSERT_NE(focusHub, nullptr);
-    EXPECT_FALSE(focusHub->IsCurrentFocusWholePath());
-    focusHub->currentFocus_ = true;
-    EXPECT_FALSE(focusHub->IsCurrentFocusWholePath());
-    focusHub->focusType_ = FocusType::NODE;
-    EXPECT_TRUE(focusHub->IsCurrentFocusWholePath());
-    focusHub->focusType_ = FocusType::SCOPE;
-    EXPECT_FALSE(focusHub->IsCurrentFocusWholePath());
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0038, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create frameNode.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  ASSERT_NE(focusHub, nullptr);
+  EXPECT_FALSE(focusHub->IsCurrentFocusWholePath());
+  focusHub->currentFocus_ = true;
+  EXPECT_FALSE(focusHub->IsCurrentFocusWholePath());
+  focusHub->focusType_ = FocusType::NODE;
+  EXPECT_TRUE(focusHub->IsCurrentFocusWholePath());
+  focusHub->focusType_ = FocusType::SCOPE;
+  EXPECT_FALSE(focusHub->IsCurrentFocusWholePath());
 }
 
 /**
@@ -1850,71 +1869,70 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0038, TestSize.Level1)
  * @tc.desc: Test the function DumpFocusTree.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0039, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create frameNode.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    ASSERT_NE(focusHub, nullptr);
-    int32_t depth = 1;
-    focusHub->focusType_ = FocusType::DISABLE;
-    focusHub->DumpFocusTree(depth);
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0039, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create frameNode.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  ASSERT_NE(focusHub, nullptr);
+  int32_t depth = 1;
+  focusHub->focusType_ = FocusType::DISABLE;
+  focusHub->DumpFocusTree(depth);
 }
 
 /**
  * @tc.name: FocusHubTestNg0040
- * @tc.desc: Test the function AcceptFocusOfLastFocus and AcceptFocusByRectOfLastFocus.
+ * @tc.desc: Test the function AcceptFocusOfLastFocus and
+ * AcceptFocusByRectOfLastFocus.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0040, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create frameNode.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    ASSERT_NE(focusHub, nullptr);
-    RectF childRect;
-    focusHub->focusType_ = FocusType::SCOPE;
-    EXPECT_FALSE(focusHub->AcceptFocusOfLastFocus());
-    EXPECT_FALSE(focusHub->AcceptFocusByRectOfLastFocus(childRect));
-    focusHub->focusType_ = FocusType::NODE;
-    EXPECT_FALSE(focusHub->AcceptFocusOfLastFocus());
-    EXPECT_FALSE(focusHub->AcceptFocusByRectOfLastFocus(childRect));
-    focusHub->focusType_ = FocusType::DISABLE;
-    EXPECT_FALSE(focusHub->AcceptFocusOfLastFocus());
-    EXPECT_FALSE(focusHub->AcceptFocusByRectOfLastFocus(childRect));
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0040, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create frameNode.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  ASSERT_NE(focusHub, nullptr);
+  RectF childRect;
+  focusHub->focusType_ = FocusType::SCOPE;
+  EXPECT_FALSE(focusHub->AcceptFocusOfLastFocus());
+  EXPECT_FALSE(focusHub->AcceptFocusByRectOfLastFocus(childRect));
+  focusHub->focusType_ = FocusType::NODE;
+  EXPECT_FALSE(focusHub->AcceptFocusOfLastFocus());
+  EXPECT_FALSE(focusHub->AcceptFocusByRectOfLastFocus(childRect));
+  focusHub->focusType_ = FocusType::DISABLE;
+  EXPECT_FALSE(focusHub->AcceptFocusOfLastFocus());
+  EXPECT_FALSE(focusHub->AcceptFocusByRectOfLastFocus(childRect));
 }
 
 /**
  * @tc.name: FocusHubTestNg0041
- * @tc.desc: Test the function SetShow, SetEnabled, SetEnabledNode and SetEnabledScope.
+ * @tc.desc: Test the function SetShow, SetEnabled, SetEnabledNode and
+ * SetEnabledScope.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0041, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create frameNode.
-     */
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    ASSERT_NE(focusHub, nullptr);
-    auto frameNode_test = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_COMPONENT_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    frameNode->parent_ = AceType::WeakClaim(AceType::RawPtr(frameNode_test));
-    AceType::DynamicCast<FrameNodeOnTree>(frameNode->GetParent())
-        ->GetLayoutProperty()
-        ->UpdateVisibility(VisibleType::INVISIBLE);
-    focusHub->IsShow();
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0041, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create frameNode.
+   */
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  ASSERT_NE(focusHub, nullptr);
+  auto frameNode_test = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_COMPONENT_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  frameNode->parent_ = AceType::WeakClaim(AceType::RawPtr(frameNode_test));
+  AceType::DynamicCast<FrameNodeOnTree>(frameNode->GetParent())
+      ->GetLayoutProperty()
+      ->UpdateVisibility(VisibleType::INVISIBLE);
+  focusHub->IsShow();
 }
 
 /**
@@ -1922,17 +1940,16 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0041, TestSize.Level1)
  * @tc.desc: Test the function OnClick.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, FocusHubTestNg0042, TestSize.Level1)
-{
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1,
-        AceType::MakeRefPtr<Pattern>());
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    ASSERT_NE(focusHub, nullptr);
-    KeyEvent keyEvent;
-    focusHub->SetOnClickCallback([](GestureEvent&) { return; });
-    focusHub->OnClick(keyEvent);
+HWTEST_F(FocusHubTestNg, FocusHubTestNg0042, TestSize.Level1) {
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  ASSERT_NE(focusHub, nullptr);
+  KeyEvent keyEvent;
+  focusHub->SetOnClickCallback([](GestureEvent &) { return; });
+  focusHub->OnClick(keyEvent);
 }
 
 /**
@@ -1940,15 +1957,16 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0042, TestSize.Level1)
  * @tc.desc: Test the function HasBackwardFocusMovementInChildren.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, HasBackwardFocusMovementInChildren001, TestSize.Level1)
-{
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    ASSERT_NE(focusHub, nullptr);
-    KeyEvent keyEvent;
-    ASSERT_FALSE(focusHub->HasBackwardFocusMovementInChildren());
+HWTEST_F(FocusHubTestNg, HasBackwardFocusMovementInChildren001,
+         TestSize.Level1) {
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  ASSERT_NE(focusHub, nullptr);
+  KeyEvent keyEvent;
+  ASSERT_FALSE(focusHub->HasBackwardFocusMovementInChildren());
 }
 
 /**
@@ -1956,15 +1974,16 @@ HWTEST_F(FocusHubTestNg, HasBackwardFocusMovementInChildren001, TestSize.Level1)
  * @tc.desc: Test the function HasForwardFocusMovementInChildren.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, HasForwardFocusMovementInChildren001, TestSize.Level1)
-{
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    ASSERT_NE(focusHub, nullptr);
-    KeyEvent keyEvent;
-    ASSERT_FALSE(focusHub->HasForwardFocusMovementInChildren());
+HWTEST_F(FocusHubTestNg, HasForwardFocusMovementInChildren001,
+         TestSize.Level1) {
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  ASSERT_NE(focusHub, nullptr);
+  KeyEvent keyEvent;
+  ASSERT_FALSE(focusHub->HasForwardFocusMovementInChildren());
 }
 
 /**
@@ -1972,15 +1991,16 @@ HWTEST_F(FocusHubTestNg, HasForwardFocusMovementInChildren001, TestSize.Level1)
  * @tc.desc: Test the function ClearFocusMovementFlagsInChildren.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, ClearFocusMovementFlagsInChildren001, TestSize.Level1)
-{
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    ASSERT_NE(focusHub, nullptr);
-    KeyEvent keyEvent;
-    ASSERT_FALSE(focusHub->HasBackwardFocusMovement());
+HWTEST_F(FocusHubTestNg, ClearFocusMovementFlagsInChildren001,
+         TestSize.Level1) {
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  ASSERT_NE(focusHub, nullptr);
+  KeyEvent keyEvent;
+  ASSERT_FALSE(focusHub->HasBackwardFocusMovement());
 }
 
 /**
@@ -1988,15 +2008,16 @@ HWTEST_F(FocusHubTestNg, ClearFocusMovementFlagsInChildren001, TestSize.Level1)
  * @tc.desc: Test the function SetLastWeakFocusToPreviousInFocusView.
  * @tc.type: FUNC
  */
-HWTEST_F(FocusHubTestNg, SetLastWeakFocusToPreviousInFocusView001, TestSize.Level1)
-{
-    auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    auto eventHub = AceType::MakeRefPtr<EventHub>();
-    eventHub->AttachHost(frameNode);
-    auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
-    ASSERT_NE(focusHub, nullptr);
-    KeyEvent keyEvent;
-    focusHub->SetLastWeakFocusToPreviousInFocusView();
-    ASSERT_FALSE(focusHub->lastWeakFocusNode_.Upgrade());
+HWTEST_F(FocusHubTestNg, SetLastWeakFocusToPreviousInFocusView001,
+         TestSize.Level1) {
+  auto frameNode = AceType::MakeRefPtr<FrameNodeOnTree>(
+      V2::ROW_ETS_TAG, -1, AceType::MakeRefPtr<Pattern>());
+  auto eventHub = AceType::MakeRefPtr<EventHub>();
+  eventHub->AttachHost(frameNode);
+  auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
+  ASSERT_NE(focusHub, nullptr);
+  KeyEvent keyEvent;
+  focusHub->SetLastWeakFocusToPreviousInFocusView();
+  ASSERT_FALSE(focusHub->lastWeakFocusNode_.Upgrade());
 }
 } // namespace OHOS::Ace::NG

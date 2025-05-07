@@ -17,41 +17,38 @@
 
 namespace OHOS {
 namespace Rosen {
-HorizontalBlurFilter::HorizontalBlurFilter()
-{
-    CreateProgram(GetVertexShader(), GetFragmentShader());
+HorizontalBlurFilter::HorizontalBlurFilter() {
+  CreateProgram(GetVertexShader(), GetFragmentShader());
 }
 
-void HorizontalBlurFilter::SetValue(const std::string& key, std::shared_ptr<void> value, int size)
-{
-    if (key == "offset" && size > 0) {
-        std::shared_ptr<float> offset = std::static_pointer_cast<float>(value);
-        for (int i = 0; i < size; i++) {
-            offset_[i] = *(offset.get() + i);
-            LOGD("The current offset is %{public}f.", offset_[i]);
-        }
+void HorizontalBlurFilter::SetValue(const std::string &key,
+                                    std::shared_ptr<void> value, int size) {
+  if (key == "offset" && size > 0) {
+    std::shared_ptr<float> offset = std::static_pointer_cast<float>(value);
+    for (int i = 0; i < size; i++) {
+      offset_[i] = *(offset.get() + i);
+      LOGD("The current offset is %{public}f.", offset_[i]);
     }
-    if (key == "weight" && size > 0) {
-        std::shared_ptr<float> weight = std::static_pointer_cast<float>(value);
-        for (int i = 0; i < size; i++) {
-            weight_[i] = *(weight.get() + i);
-            LOGD("The current weight is %{public}f.", weight_[i]);
-        }
+  }
+  if (key == "weight" && size > 0) {
+    std::shared_ptr<float> weight = std::static_pointer_cast<float>(value);
+    for (int i = 0; i < size; i++) {
+      weight_[i] = *(weight.get() + i);
+      LOGD("The current weight is %{public}f.", weight_[i]);
     }
+  }
 }
 
-void HorizontalBlurFilter::LoadFilterParams()
-{
-    Use();
-    weightID_ = glGetUniformLocation(program_->programID_, "weight");
-    offsetID_ = glGetUniformLocation(program_->programID_, "offset");
-    glUniform1fv(weightID_, RADIUS, weight_);
-    glUniform1fv(offsetID_, RADIUS, offset_);
+void HorizontalBlurFilter::LoadFilterParams() {
+  Use();
+  weightID_ = glGetUniformLocation(program_->programID_, "weight");
+  offsetID_ = glGetUniformLocation(program_->programID_, "offset");
+  glUniform1fv(weightID_, RADIUS, weight_);
+  glUniform1fv(offsetID_, RADIUS, offset_);
 }
 
-std::string HorizontalBlurFilter::GetVertexShader()
-{
-    return R"SHADER(#version 320 es
+std::string HorizontalBlurFilter::GetVertexShader() {
+  return R"SHADER(#version 320 es
         precision mediump float;
 
         layout (location = 0) in vec3 vertexCoord;
@@ -66,9 +63,8 @@ std::string HorizontalBlurFilter::GetVertexShader()
     )SHADER";
 }
 
-std::string HorizontalBlurFilter::GetFragmentShader()
-{
-    return R"SHADER(#version 320 es
+std::string HorizontalBlurFilter::GetFragmentShader() {
+  return R"SHADER(#version 320 es
         precision mediump float;
         precision mediump int;
 
@@ -95,5 +91,5 @@ std::string HorizontalBlurFilter::GetFragmentShader()
         }
     )SHADER";
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

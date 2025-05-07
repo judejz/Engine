@@ -19,44 +19,51 @@
 #include "animation/rs_render_property_animation.h"
 #include "modifier/rs_render_property.h"
 
-
 namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSAnimationTraceUtils {
 public:
-    static RSAnimationTraceUtils &GetInstance()
-    {
-        return instance_;
-    };
-    void addAnimationNameTrace(const std::string str) const;
-    void addAnimationFinishTrace(
-        const std::string info, const uint64_t nodeId, const uint64_t animationId, bool isAddLogInfo) const;
-    void addAnimationCreateTrace(const uint64_t nodeId, const std::string& nodeName, const uint64_t propertyId,
-        const uint64_t animationId, const int animationType, const int propertyType,
-        const std::shared_ptr<RSRenderPropertyBase>& startValue, const std::shared_ptr<RSRenderPropertyBase>& endValue,
-        const int animationDelay, const int animationDur, const int repeat) const;
+  static RSAnimationTraceUtils &GetInstance() { return instance_; };
+  void addAnimationNameTrace(const std::string str) const;
+  void addAnimationFinishTrace(const std::string info, const uint64_t nodeId,
+                               const uint64_t animationId,
+                               bool isAddLogInfo) const;
+  void addAnimationCreateTrace(
+      const uint64_t nodeId, const std::string &nodeName,
+      const uint64_t propertyId, const uint64_t animationId,
+      const int animationType, const int propertyType,
+      const std::shared_ptr<RSRenderPropertyBase> &startValue,
+      const std::shared_ptr<RSRenderPropertyBase> &endValue,
+      const int animationDelay, const int animationDur, const int repeat) const;
 
-    void addAnimationFrameTrace(const uint64_t nodeId, const std::string& nodeName, const uint64_t animationId,
-        const uint64_t propertyId, const float fraction, const std::shared_ptr<RSRenderPropertyBase>& value,
-        const int64_t time) const;
+  void
+  addAnimationFrameTrace(const uint64_t nodeId, const std::string &nodeName,
+                         const uint64_t animationId, const uint64_t propertyId,
+                         const float fraction,
+                         const std::shared_ptr<RSRenderPropertyBase> &value,
+                         const int64_t time) const;
 
-    void addRenderNodeTrace(const RSRenderNode& node, const std::string name = "") const;
-    void addSpringInitialVelocityTrace(const uint64_t propertyId, const uint64_t animationId,
-        const std::shared_ptr<RSRenderPropertyBase>& initialVelocity,
-        const std::shared_ptr<RSRenderPropertyBase>& value) const;
+  void addRenderNodeTrace(const RSRenderNode &node,
+                          const std::string name = "") const;
+  void addSpringInitialVelocityTrace(
+      const uint64_t propertyId, const uint64_t animationId,
+      const std::shared_ptr<RSRenderPropertyBase> &initialVelocity,
+      const std::shared_ptr<RSRenderPropertyBase> &value) const;
 
 private:
-    RSAnimationTraceUtils();
-    ~RSAnimationTraceUtils() = default;
+  RSAnimationTraceUtils();
+  ~RSAnimationTraceUtils() = default;
 
-    std::string ParseRenderPropertyVaule(const std::shared_ptr<RSRenderPropertyBase>& value,
-        const RSRenderPropertyType type = RSRenderPropertyType::INVALID) const;
+  std::string ParseRenderPropertyVaule(
+      const std::shared_ptr<RSRenderPropertyBase> &value,
+      const RSRenderPropertyType type = RSRenderPropertyType::INVALID) const;
 
-    std::string ParseRenderPropertyVauleInner(const std::shared_ptr<RSRenderPropertyBase>& value,
-        const RSRenderPropertyType type = RSRenderPropertyType::INVALID) const;
+  std::string ParseRenderPropertyVauleInner(
+      const std::shared_ptr<RSRenderPropertyBase> &value,
+      const RSRenderPropertyType type = RSRenderPropertyType::INVALID) const;
 
-    static RSAnimationTraceUtils instance_;
-    bool isDebugOpen_ = false;
+  static RSAnimationTraceUtils instance_;
+  bool isDebugOpen_ = false;
 };
 } // namespace Rosen
 } // namespace OHOS

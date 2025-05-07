@@ -36,21 +36,21 @@ std::unique_ptr<TexgineMemoryStream> memoryStream = nullptr;
 std::shared_ptr<TexgineTypeface> typeface = nullptr;
 
 struct Style {
-    std::unique_ptr<TexgineMemoryStream> memoryStream = std::make_unique<TexgineMemoryStream>();
-    std::shared_ptr<TexgineTypeface> typeface = std::make_shared<TexgineTypeface>();
+  std::unique_ptr<TexgineMemoryStream> memoryStream =
+      std::make_unique<TexgineMemoryStream>();
+  std::shared_ptr<TexgineTypeface> typeface =
+      std::make_shared<TexgineTypeface>();
 };
 
-void InitMyMockVars(Style style)
-{
-    memoryStream = std::move(style.memoryStream);
-    typeface = style.typeface;
+void InitMyMockVars(Style style) {
+  memoryStream = std::move(style.memoryStream);
+  typeface = style.typeface;
 }
-
-
 
 class DynamicFontProviderTest : public testing::Test {
 public:
-    std::shared_ptr<DynamicFontProvider> dynamicFontProvider = DynamicFontProvider::Create();
+  std::shared_ptr<DynamicFontProvider> dynamicFontProvider =
+      DynamicFontProvider::Create();
 };
 
 /**
@@ -59,9 +59,8 @@ public:
  * @tc.type:FUNC
  * @tc.require: issueI6V6JP
  */
-HWTEST_F(DynamicFontProviderTest, Create, TestSize.Level1)
-{
-    EXPECT_NE(DynamicFontProvider::Create(), nullptr);
+HWTEST_F(DynamicFontProviderTest, Create, TestSize.Level1) {
+  EXPECT_NE(DynamicFontProvider::Create(), nullptr);
 }
 
 /**
@@ -70,11 +69,11 @@ HWTEST_F(DynamicFontProviderTest, Create, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI6V6JP
  */
-HWTEST_F(DynamicFontProviderTest, LoadFont1, TestSize.Level1)
-{
-    InitMyMockVars({});
-    // 4 is data length, "LF1" length, 1 is PARAMETERERROR
-    EXPECT_NO_THROW({ EXPECT_EQ(dynamicFontProvider->LoadFont("LF1", nullptr, 4), 1); });
+HWTEST_F(DynamicFontProviderTest, LoadFont1, TestSize.Level1) {
+  InitMyMockVars({});
+  // 4 is data length, "LF1" length, 1 is PARAMETERERROR
+  EXPECT_NO_THROW(
+      { EXPECT_EQ(dynamicFontProvider->LoadFont("LF1", nullptr, 4), 1); });
 }
 
 /**
@@ -83,11 +82,11 @@ HWTEST_F(DynamicFontProviderTest, LoadFont1, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI6V6JP
  */
-HWTEST_F(DynamicFontProviderTest, LoadFont2, TestSize.Level1)
-{
-    InitMyMockVars({});
-    dynamicFontProvider = DynamicFontProvider::Create();
-    EXPECT_NO_THROW({ EXPECT_EQ(dynamicFontProvider->LoadFont("LF2", this, 0), 1); });
+HWTEST_F(DynamicFontProviderTest, LoadFont2, TestSize.Level1) {
+  InitMyMockVars({});
+  dynamicFontProvider = DynamicFontProvider::Create();
+  EXPECT_NO_THROW(
+      { EXPECT_EQ(dynamicFontProvider->LoadFont("LF2", this, 0), 1); });
 }
 
 /**
@@ -96,11 +95,11 @@ HWTEST_F(DynamicFontProviderTest, LoadFont2, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI6V6JP
  */
-HWTEST_F(DynamicFontProviderTest, LoadFont3, TestSize.Level1)
-{
-    InitMyMockVars({.memoryStream = nullptr});
-    // APIERROR
-    EXPECT_NO_THROW({ EXPECT_EQ(dynamicFontProvider->LoadFont("LF3", this, 4), 0); });
+HWTEST_F(DynamicFontProviderTest, LoadFont3, TestSize.Level1) {
+  InitMyMockVars({.memoryStream = nullptr});
+  // APIERROR
+  EXPECT_NO_THROW(
+      { EXPECT_EQ(dynamicFontProvider->LoadFont("LF3", this, 4), 0); });
 }
 
 /**
@@ -109,10 +108,10 @@ HWTEST_F(DynamicFontProviderTest, LoadFont3, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI6V6JP
  */
-HWTEST_F(DynamicFontProviderTest, LoadFont4, TestSize.Level1)
-{
-    InitMyMockVars({.typeface = nullptr});
-    EXPECT_NO_THROW({ EXPECT_EQ(dynamicFontProvider->LoadFont("LF4", this, 4), 0); });
+HWTEST_F(DynamicFontProviderTest, LoadFont4, TestSize.Level1) {
+  InitMyMockVars({.typeface = nullptr});
+  EXPECT_NO_THROW(
+      { EXPECT_EQ(dynamicFontProvider->LoadFont("LF4", this, 4), 0); });
 }
 
 /**
@@ -121,13 +120,12 @@ HWTEST_F(DynamicFontProviderTest, LoadFont4, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI6V6JP
  */
-HWTEST_F(DynamicFontProviderTest, LoadFont5, TestSize.Level1)
-{
-    InitMyMockVars({});
-    EXPECT_NO_THROW({
-        auto ret = dynamicFontProvider->LoadFont("LF5", this, 4);
-        EXPECT_EQ(ret, 0);
-    });
+HWTEST_F(DynamicFontProviderTest, LoadFont5, TestSize.Level1) {
+  InitMyMockVars({});
+  EXPECT_NO_THROW({
+    auto ret = dynamicFontProvider->LoadFont("LF5", this, 4);
+    EXPECT_EQ(ret, 0);
+  });
 }
 
 /**
@@ -136,9 +134,8 @@ HWTEST_F(DynamicFontProviderTest, LoadFont5, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI6V6JP
  */
-HWTEST_F(DynamicFontProviderTest, MatchFamily1, TestSize.Level1)
-{
-    EXPECT_EQ(dynamicFontProvider->MatchFamily("aaa"), nullptr);
+HWTEST_F(DynamicFontProviderTest, MatchFamily1, TestSize.Level1) {
+  EXPECT_EQ(dynamicFontProvider->MatchFamily("aaa"), nullptr);
 }
 
 /**
@@ -147,11 +144,10 @@ HWTEST_F(DynamicFontProviderTest, MatchFamily1, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI6V6JP
  */
-HWTEST_F(DynamicFontProviderTest, MatchFamily2, TestSize.Level1)
-{
-    InitMyMockVars({});
-    dynamicFontProvider->LoadFont("aaa", this, 4);
-    EXPECT_NE(dynamicFontProvider->MatchFamily("aaa"), nullptr);
+HWTEST_F(DynamicFontProviderTest, MatchFamily2, TestSize.Level1) {
+  InitMyMockVars({});
+  dynamicFontProvider->LoadFont("aaa", this, 4);
+  EXPECT_NE(dynamicFontProvider->MatchFamily("aaa"), nullptr);
 }
 
 /**
@@ -160,11 +156,10 @@ HWTEST_F(DynamicFontProviderTest, MatchFamily2, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require: issueI6V6JP
  */
-HWTEST_F(DynamicFontProviderTest, MatchFamily3, TestSize.Level1)
-{
-    InitMyMockVars({});
-    dynamicFontProvider->LoadFont("aaa", this, 4);
-    EXPECT_EQ(dynamicFontProvider->MatchFamily("bbb"), nullptr);
+HWTEST_F(DynamicFontProviderTest, MatchFamily3, TestSize.Level1) {
+  InitMyMockVars({});
+  dynamicFontProvider->LoadFont("aaa", this, 4);
+  EXPECT_EQ(dynamicFontProvider->MatchFamily("bbb"), nullptr);
 }
 } // namespace TextEngine
 } // namespace Rosen

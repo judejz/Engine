@@ -24,53 +24,50 @@
 
 namespace OHOS::Ace::Framework {
 class JsSwiperFunction : public JsFunction {
-    DECLARE_ACE_TYPE(JsSwiperFunction, JsFunction)
+  DECLARE_ACE_TYPE(JsSwiperFunction, JsFunction)
 
 public:
-    explicit JsSwiperFunction(const JSRef<JSFunc>& jsFunction) : JsFunction(JSRef<JSObject>(), jsFunction) {}
-    static void JSBind(BindingTarget globalObj);
+  explicit JsSwiperFunction(const JSRef<JSFunc> &jsFunction)
+      : JsFunction(JSRef<JSObject>(), jsFunction) {}
+  static void JSBind(BindingTarget globalObj);
 
-    ~JsSwiperFunction() override {};
+  ~JsSwiperFunction() override{};
 
-    void Execute() override
-    {
-        ExecuteJS();
-    }
+  void Execute() override { ExecuteJS(); }
 
-    void Execute(int32_t index, int32_t targetIndex, const AnimationCallbackInfo& animationCallbackInfo);
-    void Execute(int32_t index, const AnimationCallbackInfo& animationCallbackInfo);
-    void Execute(int32_t errorCode);
-    void Execute(const RefPtr<SwiperContentTransitionProxy>& proxy);
-    void Execute(int32_t selectedIndex, int32_t index, float position, float mainAxisLength);
+  void Execute(int32_t index, int32_t targetIndex,
+               const AnimationCallbackInfo &animationCallbackInfo);
+  void Execute(int32_t index,
+               const AnimationCallbackInfo &animationCallbackInfo);
+  void Execute(int32_t errorCode);
+  void Execute(const RefPtr<SwiperContentTransitionProxy> &proxy);
+  void Execute(int32_t selectedIndex, int32_t index, float position,
+               float mainAxisLength);
 };
 
 class JsSwiperContentTransitionProxy : public Referenced {
 public:
-    static void JSBind(BindingTarget globalObj);
-    void SetSelectedIndex(const JSCallbackInfo& args);
-    void GetSelectedIndex(const JSCallbackInfo& args);
-    void SetIndex(const JSCallbackInfo& args);
-    void GetIndex(const JSCallbackInfo& args);
-    void SetPosition(const JSCallbackInfo& args);
-    void GetPosition(const JSCallbackInfo& args);
-    void SetMainAxisLength(const JSCallbackInfo& args);
-    void GetMainAxisLength(const JSCallbackInfo& args);
-    void FinishTransition(const JSCallbackInfo& args);
+  static void JSBind(BindingTarget globalObj);
+  void SetSelectedIndex(const JSCallbackInfo &args);
+  void GetSelectedIndex(const JSCallbackInfo &args);
+  void SetIndex(const JSCallbackInfo &args);
+  void GetIndex(const JSCallbackInfo &args);
+  void SetPosition(const JSCallbackInfo &args);
+  void GetPosition(const JSCallbackInfo &args);
+  void SetMainAxisLength(const JSCallbackInfo &args);
+  void GetMainAxisLength(const JSCallbackInfo &args);
+  void FinishTransition(const JSCallbackInfo &args);
 
-    void SetProxy(const RefPtr<SwiperContentTransitionProxy>& proxy)
-    {
-        proxy_ = proxy;
-    }
+  void SetProxy(const RefPtr<SwiperContentTransitionProxy> &proxy) {
+    proxy_ = proxy;
+  }
 
-    RefPtr<SwiperContentTransitionProxy> GetProxy() const
-    {
-        return proxy_;
-    }
+  RefPtr<SwiperContentTransitionProxy> GetProxy() const { return proxy_; }
 
 private:
-    static void Constructor(const JSCallbackInfo& args);
-    static void Destructor(JsSwiperContentTransitionProxy* proxy);
-    RefPtr<SwiperContentTransitionProxy> proxy_;
+  static void Constructor(const JSCallbackInfo &args);
+  static void Destructor(JsSwiperContentTransitionProxy *proxy);
+  RefPtr<SwiperContentTransitionProxy> proxy_;
 };
 } // namespace OHOS::Ace::Framework
 

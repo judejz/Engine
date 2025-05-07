@@ -19,4 +19,3 @@
 #define FUZZ_PROJECT_NAME "Blob_fuzzer"
 
 #endif // BLOB_FUZZER_H
-

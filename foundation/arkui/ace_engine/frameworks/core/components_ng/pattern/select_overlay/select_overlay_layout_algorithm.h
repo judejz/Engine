@@ -26,99 +26,97 @@
 namespace OHOS::Ace::NG {
 
 struct AvoidStrategyMember {
-    float menuHeight = 0.f;
-    double menuSpacingBetweenText = 0.0;
-    double menuSpacingBetweenHandle = 0.0;
-    double safeSpacing = 0.0;
-    double bottomLimitOffsetY = 0.0;
-    double menuSpacing = 0.0;
-    double keyboardInsertStart = 0.0;
-    bool hasKeyboard = false;
-    bool downHandleIsReallyShow = true;
-    double selectAreaTop = 0.0;
-    double selectAndRootRectAreaTop = 0.0;
-    double selectAndRootRectAreaBottom = 0.0;
+  float menuHeight = 0.f;
+  double menuSpacingBetweenText = 0.0;
+  double menuSpacingBetweenHandle = 0.0;
+  double safeSpacing = 0.0;
+  double bottomLimitOffsetY = 0.0;
+  double menuSpacing = 0.0;
+  double keyboardInsertStart = 0.0;
+  bool hasKeyboard = false;
+  bool downHandleIsReallyShow = true;
+  double selectAreaTop = 0.0;
+  double selectAndRootRectAreaTop = 0.0;
+  double selectAndRootRectAreaBottom = 0.0;
 };
 
 class ACE_EXPORT SelectOverlayLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(SelectOverlayLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(SelectOverlayLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    explicit SelectOverlayLayoutAlgorithm(std::shared_ptr<SelectOverlayInfo> info, const OffsetF& defaultMenuEndOffset,
-        const std::optional<float>& menuWidth, const std::optional<float>& menuHeight)
-        : info_(std::move(info)), defaultMenuEndOffset_(defaultMenuEndOffset), menuWidth_(menuWidth),
-          menuHeight_(menuHeight)
-    {}
-    ~SelectOverlayLayoutAlgorithm() override = default;
+  explicit SelectOverlayLayoutAlgorithm(std::shared_ptr<SelectOverlayInfo> info,
+                                        const OffsetF &defaultMenuEndOffset,
+                                        const std::optional<float> &menuWidth,
+                                        const std::optional<float> &menuHeight)
+      : info_(std::move(info)), defaultMenuEndOffset_(defaultMenuEndOffset),
+        menuWidth_(menuWidth), menuHeight_(menuHeight) {}
+  ~SelectOverlayLayoutAlgorithm() override = default;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
-    void Measure(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
+  void Measure(LayoutWrapper *layoutWrapper) override;
 
-    static bool CheckInShowArea(const SelectOverlayInfo& info);
+  static bool CheckInShowArea(const SelectOverlayInfo &info);
 
-    const OffsetF& GetDefaultMenuStartOffset() const
-    {
-        return defaultMenuStartOffset_;
-    }
+  const OffsetF &GetDefaultMenuStartOffset() const {
+    return defaultMenuStartOffset_;
+  }
 
-    const OffsetF& GetDefaultMenuEndOffset() const
-    {
-        return defaultMenuEndOffset_;
-    }
+  const OffsetF &GetDefaultMenuEndOffset() const {
+    return defaultMenuEndOffset_;
+  }
 
-    const std::optional<float>& GetMenuWidth() const
-    {
-        return menuWidth_;
-    }
+  const std::optional<float> &GetMenuWidth() const { return menuWidth_; }
 
-    const std::optional<float>& GetMenuHeight() const
-    {
-        return menuHeight_;
-    }
+  const std::optional<float> &GetMenuHeight() const { return menuHeight_; }
 
-    bool GetHasExtensionMenu() const
-    {
-        return hasExtensionMenu_;
-    }
+  bool GetHasExtensionMenu() const { return hasExtensionMenu_; }
 
-    bool GetHideMoreOrBack() const
-    {
-        return hideMoreOrBack_;
-    }
+  bool GetHideMoreOrBack() const { return hideMoreOrBack_; }
 
-    void MeasureChild(LayoutWrapper* layoutWrapper);
-    void LayoutChild(LayoutWrapper* layoutWrapper);
+  void MeasureChild(LayoutWrapper *layoutWrapper);
+  void LayoutChild(LayoutWrapper *layoutWrapper);
 
 private:
-    OffsetF ComputeSelectMenuPosition(LayoutWrapper* layoutWrapper);
-    OffsetF ComputeExtensionMenuPosition(LayoutWrapper* layoutWrapper, const OffsetF& offset);
-    OffsetF AdjustSelectMenuOffset(
-        LayoutWrapper* layoutWrapper, const RectF& menuRect, double spaceBetweenText, double spaceBetweenHandle);
-    OffsetF AdjustSelectMenuOffsetWhenHandlesUnshown(const RectF& menuRect, double spaceBetweenText);
-    void AdjustMenuOffsetAtSingleHandleBottom(const RectF handleRect, const RectF& menuRect, OffsetF& menuOffset,
-        double spaceBetweenText);
-    bool IsMenuAreaSmallerHandleArea(RectF handleRect, float menuHeight, float menuDistance);
-    void AdjustMenuTooFarAway(OffsetF& menuOffset, const RectF& menuRect);
-    void AdjustMenuInRootRect(OffsetF& menuOffset, const SizeF& menuSize, const SizeF& rootSize);
-    OffsetF CalculateCustomMenuByMouseOffset(LayoutWrapper* layoutWrapper);
-    OffsetF NewMenuAvoidStrategy(LayoutWrapper* layoutWrapper, float menuWidth, float menuHeight);
-    void CalculateCustomMenuLayoutConstraint(LayoutWrapper* layoutWrapper, LayoutConstraintF& layoutConstraint);
-    void CheckHideBackOrMoreButton(const RefPtr<LayoutWrapper>& extensionMenu, const RefPtr<LayoutWrapper>& button);
-    void NewMenuAvoidStrategyGetY(const AvoidStrategyMember& avoidStrategyMember, float& offsetY);
-    bool IsTextAreaSelectAll();
-    bool IsReverseLayout(LayoutWrapper* layoutWrapper) const;
-    void CheckHandleIsInClipViewPort();
+  OffsetF ComputeSelectMenuPosition(LayoutWrapper *layoutWrapper);
+  OffsetF ComputeExtensionMenuPosition(LayoutWrapper *layoutWrapper,
+                                       const OffsetF &offset);
+  OffsetF AdjustSelectMenuOffset(LayoutWrapper *layoutWrapper,
+                                 const RectF &menuRect, double spaceBetweenText,
+                                 double spaceBetweenHandle);
+  OffsetF AdjustSelectMenuOffsetWhenHandlesUnshown(const RectF &menuRect,
+                                                   double spaceBetweenText);
+  void AdjustMenuOffsetAtSingleHandleBottom(const RectF handleRect,
+                                            const RectF &menuRect,
+                                            OffsetF &menuOffset,
+                                            double spaceBetweenText);
+  bool IsMenuAreaSmallerHandleArea(RectF handleRect, float menuHeight,
+                                   float menuDistance);
+  void AdjustMenuTooFarAway(OffsetF &menuOffset, const RectF &menuRect);
+  void AdjustMenuInRootRect(OffsetF &menuOffset, const SizeF &menuSize,
+                            const SizeF &rootSize);
+  OffsetF CalculateCustomMenuByMouseOffset(LayoutWrapper *layoutWrapper);
+  OffsetF NewMenuAvoidStrategy(LayoutWrapper *layoutWrapper, float menuWidth,
+                               float menuHeight);
+  void CalculateCustomMenuLayoutConstraint(LayoutWrapper *layoutWrapper,
+                                           LayoutConstraintF &layoutConstraint);
+  void CheckHideBackOrMoreButton(const RefPtr<LayoutWrapper> &extensionMenu,
+                                 const RefPtr<LayoutWrapper> &button);
+  void NewMenuAvoidStrategyGetY(const AvoidStrategyMember &avoidStrategyMember,
+                                float &offsetY);
+  bool IsTextAreaSelectAll();
+  bool IsReverseLayout(LayoutWrapper *layoutWrapper) const;
+  void CheckHandleIsInClipViewPort();
 
-    std::shared_ptr<SelectOverlayInfo> info_;
+  std::shared_ptr<SelectOverlayInfo> info_;
 
-    OffsetF defaultMenuStartOffset_;
-    OffsetF defaultMenuEndOffset_;
-    std::optional<float> menuWidth_;
-    std::optional<float> menuHeight_;
-    bool hasExtensionMenu_ = false;
-    bool hideMoreOrBack_ = false;
+  OffsetF defaultMenuStartOffset_;
+  OffsetF defaultMenuEndOffset_;
+  std::optional<float> menuWidth_;
+  std::optional<float> menuHeight_;
+  bool hasExtensionMenu_ = false;
+  bool hideMoreOrBack_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SELECT_OVERLAY_LAYOUT_ALGORITHM_H

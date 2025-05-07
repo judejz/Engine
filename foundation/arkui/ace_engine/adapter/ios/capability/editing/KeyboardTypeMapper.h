@@ -37,10 +37,10 @@ FOUNDATION_EXPORT NSString *const TextInputActionRoute;
 FOUNDATION_EXPORT NSString *const TextInputActionEmergencyCall;
 FOUNDATION_EXPORT NSString *const TextInputActionNewline;
 
-
 @interface KeyboardTypeMapper : NSObject
 + (UIKeyboardType)toUIKeyboardType:(NSString *)inputType;
-+ (UITextAutocapitalizationType)toUITextAutoCapitalizationType:(NSString *)textCapitalization;
++ (UITextAutocapitalizationType)toUITextAutoCapitalizationType:
+    (NSString *)textCapitalization;
 + (UIReturnKeyType)toUIReturnKeyType:(NSString *)inputType;
 @end
 

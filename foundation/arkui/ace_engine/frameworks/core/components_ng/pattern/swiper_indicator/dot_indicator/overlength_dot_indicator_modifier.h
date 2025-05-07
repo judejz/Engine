@@ -25,226 +25,223 @@ namespace OHOS::Ace::NG {
 constexpr float ONE_IN_TWO = 0.5f;
 constexpr float THREE_QUARTERS = 0.75f;
 class OverlengthDotIndicatorModifier : public DotIndicatorModifier {
-    DECLARE_ACE_TYPE(OverlengthDotIndicatorModifier, DotIndicatorModifier);
+  DECLARE_ACE_TYPE(OverlengthDotIndicatorModifier, DotIndicatorModifier);
 
 public:
-    OverlengthDotIndicatorModifier()
-        : DotIndicatorModifier(),
-          firstPointOpacity_(AceType::MakeRefPtr<AnimatablePropertyUint8>(0)),
-          newPointOpacity_(AceType::MakeRefPtr<AnimatablePropertyUint8>(0)),
-          unselectedIndicatorWidth_(AceType::MakeRefPtr<AnimatablePropertyVectorFloat>(LinearVector<float>(0))),
-          unselectedIndicatorHeight_(AceType::MakeRefPtr<AnimatablePropertyVectorFloat>(LinearVector<float>(0)))
-    {
-        AttachProperty(firstPointOpacity_);
-        AttachProperty(newPointOpacity_);
-        AttachProperty(unselectedIndicatorWidth_);
-        AttachProperty(unselectedIndicatorHeight_);
-    }
-    ~OverlengthDotIndicatorModifier() override = default;
+  OverlengthDotIndicatorModifier()
+      : DotIndicatorModifier(),
+        firstPointOpacity_(AceType::MakeRefPtr<AnimatablePropertyUint8>(0)),
+        newPointOpacity_(AceType::MakeRefPtr<AnimatablePropertyUint8>(0)),
+        unselectedIndicatorWidth_(
+            AceType::MakeRefPtr<AnimatablePropertyVectorFloat>(
+                LinearVector<float>(0))),
+        unselectedIndicatorHeight_(
+            AceType::MakeRefPtr<AnimatablePropertyVectorFloat>(
+                LinearVector<float>(0))) {
+    AttachProperty(firstPointOpacity_);
+    AttachProperty(newPointOpacity_);
+    AttachProperty(unselectedIndicatorWidth_);
+    AttachProperty(unselectedIndicatorHeight_);
+  }
+  ~OverlengthDotIndicatorModifier() override = default;
 
-    void onDraw(DrawingContext& context) override;
-    // paint
-    void PaintContent(DrawingContext& context, ContentProperty& contentProperty) override;
-    void PaintBlackPoint(DrawingContext& context, ContentProperty& contentProperty);
-    void PaintUnselectedIndicator(
-        RSCanvas& canvas, const OffsetF& center, float width, float height, const LinearColor& indicatorColor);
-    void UpdateShrinkPaintProperty(const OffsetF& margin, const LinearVector<float>& normalItemHalfSizes,
-        const std::pair<float, float>& longPointCenterX);
+  void onDraw(DrawingContext &context) override;
+  // paint
+  void PaintContent(DrawingContext &context,
+                    ContentProperty &contentProperty) override;
+  void PaintBlackPoint(DrawingContext &context,
+                       ContentProperty &contentProperty);
+  void PaintUnselectedIndicator(RSCanvas &canvas, const OffsetF &center,
+                                float width, float height,
+                                const LinearColor &indicatorColor);
+  void
+  UpdateShrinkPaintProperty(const OffsetF &margin,
+                            const LinearVector<float> &normalItemHalfSizes,
+                            const std::pair<float, float> &longPointCenterX);
 
-    void UpdateNormalPaintProperty(const OffsetF& margin, const LinearVector<float>& normalItemHalfSizes,
-        const std::pair<float, float>& longPointCenterX);
-    void SetRealItemCount(int32_t realItemCount)
-    {
-        realItemCount_ = realItemCount;
-    }
-   
-    void SetMaxDisplayCount(int32_t maxDisplayCount)
-    {
-        maxDisplayCount_ = maxDisplayCount;
-    }
+  void
+  UpdateNormalPaintProperty(const OffsetF &margin,
+                            const LinearVector<float> &normalItemHalfSizes,
+                            const std::pair<float, float> &longPointCenterX);
+  void SetRealItemCount(int32_t realItemCount) {
+    realItemCount_ = realItemCount;
+  }
 
-    void PlayIndicatorAnimation(const OffsetF& margin, const LinearVector<float>& itemHalfSizes,
-        GestureState gestureState, TouchBottomTypeLoop touchBottomTypeLoop);
+  void SetMaxDisplayCount(int32_t maxDisplayCount) {
+    maxDisplayCount_ = maxDisplayCount;
+  }
 
-    void SetMoveDirection(OverlongIndicatorMove moveDirection)
-    {
-        moveDirection_ = moveDirection;
-    }
+  void PlayIndicatorAnimation(const OffsetF &margin,
+                              const LinearVector<float> &itemHalfSizes,
+                              GestureState gestureState,
+                              TouchBottomTypeLoop touchBottomTypeLoop);
 
-    void SetAnimationStartCenterX(const LinearVector<float>& animationStartCenterX)
-    {
-        animationStartCenterX_ = animationStartCenterX;
-    }
+  void SetMoveDirection(OverlongIndicatorMove moveDirection) {
+    moveDirection_ = moveDirection;
+  }
 
-    void SetAnimationEndCenterX(const LinearVector<float>& animationEndCenterX)
-    {
-        animationEndCenterX_ = animationEndCenterX;
-    }
+  void
+  SetAnimationStartCenterX(const LinearVector<float> &animationStartCenterX) {
+    animationStartCenterX_ = animationStartCenterX;
+  }
 
-    void SetAnimationStartIndicatorWidth(const LinearVector<float>& animationStartIndicatorWidth)
-    {
-        animationStartIndicatorWidth_ = animationStartIndicatorWidth;
-    }
+  void SetAnimationEndCenterX(const LinearVector<float> &animationEndCenterX) {
+    animationEndCenterX_ = animationEndCenterX;
+  }
 
-    void SetAnimationEndIndicatorWidth(const LinearVector<float>& animationEndIndicatorWidth)
-    {
-        animationEndIndicatorWidth_ = animationEndIndicatorWidth;
-    }
+  void SetAnimationStartIndicatorWidth(
+      const LinearVector<float> &animationStartIndicatorWidth) {
+    animationStartIndicatorWidth_ = animationStartIndicatorWidth;
+  }
 
-    void SetAnimationStartIndicatorHeight(const LinearVector<float>& animationStartIndicatorHeight)
-    {
-        animationStartIndicatorHeight_ = animationStartIndicatorHeight;
-    }
+  void SetAnimationEndIndicatorWidth(
+      const LinearVector<float> &animationEndIndicatorWidth) {
+    animationEndIndicatorWidth_ = animationEndIndicatorWidth;
+  }
 
-    void SetAnimationEndIndicatorHeight(const LinearVector<float>& animationEndIndicatorHeight)
-    {
-        animationEndIndicatorHeight_ = animationEndIndicatorHeight;
-    }
+  void SetAnimationStartIndicatorHeight(
+      const LinearVector<float> &animationStartIndicatorHeight) {
+    animationStartIndicatorHeight_ = animationStartIndicatorHeight;
+  }
 
-    OverlongType GetCurrentOverlongType() const
-    {
-        return currentOverlongType_;
-    }
+  void SetAnimationEndIndicatorHeight(
+      const LinearVector<float> &animationEndIndicatorHeight) {
+    animationEndIndicatorHeight_ = animationEndIndicatorHeight;
+  }
 
-    void SetCurrentOverlongType(OverlongType currentOverlongType)
-    {
-        currentOverlongType_ = currentOverlongType;
-    }
+  OverlongType GetCurrentOverlongType() const { return currentOverlongType_; }
 
-    void SetAnimationStartIndex(int32_t animationStartIndex)
-    {
-        animationStartIndex_ = animationStartIndex;
-    }
+  void SetCurrentOverlongType(OverlongType currentOverlongType) {
+    currentOverlongType_ = currentOverlongType;
+  }
 
-    void SetAnimationEndIndex(int32_t animationEndIndex)
-    {
-        animationEndIndex_ = animationEndIndex;
-    }
+  void SetAnimationStartIndex(int32_t animationStartIndex) {
+    animationStartIndex_ = animationStartIndex;
+  }
 
-    int32_t GetAnimationEndIndex() const
-    {
-        return animationEndIndex_;
-    }
+  void SetAnimationEndIndex(int32_t animationEndIndex) {
+    animationEndIndex_ = animationEndIndex;
+  }
 
-    void SetTurnPageRate(float turnPageRate)
-    {
-        turnPageRate_ = turnPageRate;
-    }
+  int32_t GetAnimationEndIndex() const { return animationEndIndex_; }
 
-    void SetBlackPointCenterMoveRate(float blackPointCenterMoveRate)
-    {
-        blackPointCenterMoveRate_ = blackPointCenterMoveRate;
-    }
+  void SetTurnPageRate(float turnPageRate) { turnPageRate_ = turnPageRate; }
 
-    void SetLongPointLeftCenterMoveRate(float longPointLeftCenterMoveRate)
-    {
-        longPointLeftCenterMoveRate_ = longPointLeftCenterMoveRate;
-    }
+  void SetBlackPointCenterMoveRate(float blackPointCenterMoveRate) {
+    blackPointCenterMoveRate_ = blackPointCenterMoveRate;
+  }
 
-    void SetLongPointRightCenterMoveRate(float longPointRightCenterMoveRate)
-    {
-        longPointRightCenterMoveRate_ = longPointRightCenterMoveRate;
-    }
+  void SetLongPointLeftCenterMoveRate(float longPointLeftCenterMoveRate) {
+    longPointLeftCenterMoveRate_ = longPointLeftCenterMoveRate;
+  }
 
-    void SetGestureState(GestureState gestureState)
-    {
-        gestureState_ = gestureState;
-    }
+  void SetLongPointRightCenterMoveRate(float longPointRightCenterMoveRate) {
+    longPointRightCenterMoveRate_ = longPointRightCenterMoveRate;
+  }
 
-    void SetIsCustomSizeValue(bool isCustomSizeValue)
-    {
-        isCustomSizeValue_ = isCustomSizeValue;
-    }
+  void SetGestureState(GestureState gestureState) {
+    gestureState_ = gestureState;
+  }
 
-    void SetTouchBottomTypeLoop(TouchBottomTypeLoop touchBottomTypeLoop)
-    {
-        touchBottomTypeLoop_ = touchBottomTypeLoop;
-    }
+  void SetIsCustomSizeValue(bool isCustomSizeValue) {
+    isCustomSizeValue_ = isCustomSizeValue;
+  }
 
-    void SetIsSwiperTouchDown(bool isSwiperTouchDown)
-    {
-        isSwiperTouchDown_ = isSwiperTouchDown;
-    }
+  void SetTouchBottomTypeLoop(TouchBottomTypeLoop touchBottomTypeLoop) {
+    touchBottomTypeLoop_ = touchBottomTypeLoop;
+  }
 
-    void SetIsHorizontalAndRTL(bool isHorizontalAndRTL)
-    {
-        isHorizontalAndRTL_ = isHorizontalAndRTL;
-    }
+  void SetIsSwiperTouchDown(bool isSwiperTouchDown) {
+    isSwiperTouchDown_ = isSwiperTouchDown;
+  }
 
-    void SetKeepStatus(bool keepStatus)
-    {
-        keepStatus_ = keepStatus;
-    }
+  void SetIsHorizontalAndRTL(bool isHorizontalAndRTL) {
+    isHorizontalAndRTL_ = isHorizontalAndRTL;
+  }
 
-    void UpdateCurrentStatus()
-    {
-        currentSelectedIndex_ = targetSelectedIndex_;
-        currentOverlongType_ = targetOverlongType_;
-    }
+  void SetKeepStatus(bool keepStatus) { keepStatus_ = keepStatus; }
 
-    void InitOverlongStatus(int32_t pageIndex);
-    void InitOverlongSelectedIndex(int32_t pageIndex);
-    void CalcTargetSelectedIndex(int32_t currentPageIndex, int32_t targetPageIndex);
-    void CalcTargetSelectedIndexOnForward(int32_t currentPageIndex, int32_t targetPageIndex);
-    void CalcTargetSelectedIndexOnBackward(int32_t currentPageIndex, int32_t targetPageIndex);
-    void CalcTargetOverlongStatus(int32_t currentPageIndex, int32_t targetPageIndex);
-    void StopAnimation(bool ifImmediately) override;
+  void UpdateCurrentStatus() {
+    currentSelectedIndex_ = targetSelectedIndex_;
+    currentOverlongType_ = targetOverlongType_;
+  }
+
+  void InitOverlongStatus(int32_t pageIndex);
+  void InitOverlongSelectedIndex(int32_t pageIndex);
+  void CalcTargetSelectedIndex(int32_t currentPageIndex,
+                               int32_t targetPageIndex);
+  void CalcTargetSelectedIndexOnForward(int32_t currentPageIndex,
+                                        int32_t targetPageIndex);
+  void CalcTargetSelectedIndexOnBackward(int32_t currentPageIndex,
+                                         int32_t targetPageIndex);
+  void CalcTargetOverlongStatus(int32_t currentPageIndex,
+                                int32_t targetPageIndex);
+  void StopAnimation(bool ifImmediately) override;
 
 private:
-    void PlayBlackPointsAnimation(const LinearVector<float>& itemHalfSizes);
-    void CalcAnimationEndCenterX(const LinearVector<float>& itemHalfSizes);
-    void CalcTargetStatusOnLongPointMove(const LinearVector<float>& itemHalfSizes);
-    void CalcTargetStatusOnAllPointMoveForward(const LinearVector<float>& itemHalfSizes);
-    void CalcTargetStatusOnAllPointMoveBackward(const LinearVector<float>& itemHalfSizes);
-    std::pair<LinearVector<float>, std::pair<float, float>> CalcIndicatorCenterX(
-        const LinearVector<float>& itemHalfSizes, int32_t selectedIndex, OverlongType overlongType);
-    LinearVector<float> CalcIndicatorSize(
-        const LinearVector<float>& itemHalfSizes, OverlongType overlongType, bool isWidth);
-    void UpdateSelectedCenterXOnDrag(const LinearVector<float>& itemHalfSizes);
-    void UpdateUnselectedCenterXOnDrag();
-    int32_t CalcTargetIndexOnDrag() const;
-    std::pair<float, float> CalcLongPointEndCenterXWithBlack(int32_t index, const LinearVector<float>& itemHalfSizes);
-    float GetMoveRateOnAllMove() const;
-    int32_t GetBlackPointsAnimationDuration() const;
-    void AdjustTargetStatus(int32_t targetPageIndex);
-    std::pair<float, float> GetTouchBottomCenterX(ContentProperty& contentProperty);
-    OverlongType RevertOverlongType(OverlongType overlongType) const;
+  void PlayBlackPointsAnimation(const LinearVector<float> &itemHalfSizes);
+  void CalcAnimationEndCenterX(const LinearVector<float> &itemHalfSizes);
+  void
+  CalcTargetStatusOnLongPointMove(const LinearVector<float> &itemHalfSizes);
+  void CalcTargetStatusOnAllPointMoveForward(
+      const LinearVector<float> &itemHalfSizes);
+  void CalcTargetStatusOnAllPointMoveBackward(
+      const LinearVector<float> &itemHalfSizes);
+  std::pair<LinearVector<float>, std::pair<float, float>>
+  CalcIndicatorCenterX(const LinearVector<float> &itemHalfSizes,
+                       int32_t selectedIndex, OverlongType overlongType);
+  LinearVector<float>
+  CalcIndicatorSize(const LinearVector<float> &itemHalfSizes,
+                    OverlongType overlongType, bool isWidth);
+  void UpdateSelectedCenterXOnDrag(const LinearVector<float> &itemHalfSizes);
+  void UpdateUnselectedCenterXOnDrag();
+  int32_t CalcTargetIndexOnDrag() const;
+  std::pair<float, float>
+  CalcLongPointEndCenterXWithBlack(int32_t index,
+                                   const LinearVector<float> &itemHalfSizes);
+  float GetMoveRateOnAllMove() const;
+  int32_t GetBlackPointsAnimationDuration() const;
+  void AdjustTargetStatus(int32_t targetPageIndex);
+  std::pair<float, float>
+  GetTouchBottomCenterX(ContentProperty &contentProperty);
+  OverlongType RevertOverlongType(OverlongType overlongType) const;
 
-    RefPtr<AnimatablePropertyUint8> firstPointOpacity_;
-    RefPtr<AnimatablePropertyUint8> newPointOpacity_;
-    RefPtr<AnimatablePropertyVectorFloat> unselectedIndicatorWidth_;
-    RefPtr<AnimatablePropertyVectorFloat> unselectedIndicatorHeight_;
-    int32_t maxDisplayCount_ = 0;
-    int32_t realItemCount_ = 0;
-    OverlongIndicatorMove moveDirection_ = OverlongIndicatorMove::NONE;
-    LinearVector<float> animationStartCenterX_ = {};
-    LinearVector<float> animationEndCenterX_ = {};
-    LinearVector<float> animationStartIndicatorWidth_ = {};
-    LinearVector<float> animationEndIndicatorWidth_ = {};
-    LinearVector<float> animationStartIndicatorHeight_ = {};
-    LinearVector<float> animationEndIndicatorHeight_ = {};
-    std::pair<float, float> overlongSelectedStartCenterX_ = { 0.0f, 0.0f};
-    std::pair<float, float> overlongSelectedEndCenterX_ = { 0.0f, 0.0f};
-    OffsetF normalMargin_ = { 0, 0 };
+  RefPtr<AnimatablePropertyUint8> firstPointOpacity_;
+  RefPtr<AnimatablePropertyUint8> newPointOpacity_;
+  RefPtr<AnimatablePropertyVectorFloat> unselectedIndicatorWidth_;
+  RefPtr<AnimatablePropertyVectorFloat> unselectedIndicatorHeight_;
+  int32_t maxDisplayCount_ = 0;
+  int32_t realItemCount_ = 0;
+  OverlongIndicatorMove moveDirection_ = OverlongIndicatorMove::NONE;
+  LinearVector<float> animationStartCenterX_ = {};
+  LinearVector<float> animationEndCenterX_ = {};
+  LinearVector<float> animationStartIndicatorWidth_ = {};
+  LinearVector<float> animationEndIndicatorWidth_ = {};
+  LinearVector<float> animationStartIndicatorHeight_ = {};
+  LinearVector<float> animationEndIndicatorHeight_ = {};
+  std::pair<float, float> overlongSelectedStartCenterX_ = {0.0f, 0.0f};
+  std::pair<float, float> overlongSelectedEndCenterX_ = {0.0f, 0.0f};
+  OffsetF normalMargin_ = {0, 0};
 
-    int32_t animationStartIndex_ = 0;
-    int32_t animationEndIndex_ = 0;
-    int32_t currentSelectedIndex_ = 0;
-    int32_t targetSelectedIndex_ = 0;
-    OverlongType currentOverlongType_ = OverlongType::NONE;
-    OverlongType targetOverlongType_ = OverlongType::NONE;
-    float turnPageRate_ = 0.0f;
-    float blackPointCenterMoveRate_ = 0.0f;
-    float longPointLeftCenterMoveRate_ = 0.0f;
-    float longPointRightCenterMoveRate_ = 0.0f;
-    GestureState gestureState_ = GestureState::GESTURE_STATE_INIT;
-    TouchBottomTypeLoop touchBottomTypeLoop_ = TouchBottomTypeLoop::TOUCH_BOTTOM_TYPE_LOOP_NONE;
-    bool isCustomSizeValue_ = false;
-    bool isSwiperTouchDown_ = false;
-    bool keepStatus_ = false;
-    bool blackPointsAnimEnd_ = true;
-    bool isHorizontalAndRTL_ = false;
-    ACE_DISALLOW_COPY_AND_MOVE(OverlengthDotIndicatorModifier);
+  int32_t animationStartIndex_ = 0;
+  int32_t animationEndIndex_ = 0;
+  int32_t currentSelectedIndex_ = 0;
+  int32_t targetSelectedIndex_ = 0;
+  OverlongType currentOverlongType_ = OverlongType::NONE;
+  OverlongType targetOverlongType_ = OverlongType::NONE;
+  float turnPageRate_ = 0.0f;
+  float blackPointCenterMoveRate_ = 0.0f;
+  float longPointLeftCenterMoveRate_ = 0.0f;
+  float longPointRightCenterMoveRate_ = 0.0f;
+  GestureState gestureState_ = GestureState::GESTURE_STATE_INIT;
+  TouchBottomTypeLoop touchBottomTypeLoop_ =
+      TouchBottomTypeLoop::TOUCH_BOTTOM_TYPE_LOOP_NONE;
+  bool isCustomSizeValue_ = false;
+  bool isSwiperTouchDown_ = false;
+  bool keepStatus_ = false;
+  bool blackPointsAnimEnd_ = true;
+  bool isHorizontalAndRTL_ = false;
+  ACE_DISALLOW_COPY_AND_MOVE(OverlengthDotIndicatorModifier);
 };
 } // namespace OHOS::Ace::NG
 

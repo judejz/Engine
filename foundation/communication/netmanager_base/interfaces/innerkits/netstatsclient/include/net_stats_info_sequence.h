@@ -21,23 +21,28 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-#define NET_SYMBOL_VISIBLE_SEQ __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE_SEQ __attribute__((visibility("default")))
 struct NET_SYMBOL_VISIBLE_SEQ NetStatsInfoSequence final : public Parcelable {
-    uint64_t startTime_ = 0;
-    uint64_t endTime_ = 0;
-    NetStatsInfo info_;
+  uint64_t startTime_ = 0;
+  uint64_t endTime_ = 0;
+  NetStatsInfo info_;
 
-    inline bool Equals(const NetStatsInfoSequence &infoSequence) const
-    {
-        return startTime_ == infoSequence.startTime_ && endTime_ == infoSequence.endTime_ &&
-               info_.Equals(infoSequence.info_);
-    }
+  inline bool Equals(const NetStatsInfoSequence &infoSequence) const {
+    return startTime_ == infoSequence.startTime_ &&
+           endTime_ == infoSequence.endTime_ &&
+           info_.Equals(infoSequence.info_);
+  }
 
-    bool Marshalling(Parcel &parcel) const override;
-    static bool Marshalling(Parcel &parcel, const NetStatsInfoSequence &statsSequence);
-    static bool Marshalling(Parcel &parcel, const std::vector<NetStatsInfoSequence> &statsSequence);
-    static bool Unmarshalling(Parcel &parcel, NetStatsInfoSequence &statsSequence);
-    static bool Unmarshalling(Parcel &parcel, std::vector<NetStatsInfoSequence> &statsSequence);
+  bool Marshalling(Parcel &parcel) const override;
+  static bool Marshalling(Parcel &parcel,
+                          const NetStatsInfoSequence &statsSequence);
+  static bool
+  Marshalling(Parcel &parcel,
+              const std::vector<NetStatsInfoSequence> &statsSequence);
+  static bool Unmarshalling(Parcel &parcel,
+                            NetStatsInfoSequence &statsSequence);
+  static bool Unmarshalling(Parcel &parcel,
+                            std::vector<NetStatsInfoSequence> &statsSequence);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

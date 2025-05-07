@@ -24,52 +24,43 @@
 namespace OHOS::Ace::Testing {
 class TestingMatrix {
 public:
-    enum Index {
-        SCALE_X,
-        SKEW_X,
-        TRANS_X,
-        SKEW_Y,
-        SCALE_Y,
-        TRANS_Y,
-        PERSP_0,
-        PERSP_1,
-        PERSP_2,
-    };
+  enum Index {
+    SCALE_X,
+    SKEW_X,
+    TRANS_X,
+    SKEW_Y,
+    SCALE_Y,
+    TRANS_Y,
+    PERSP_0,
+    PERSP_1,
+    PERSP_2,
+  };
 
-    TestingMatrix() = default;
-    ~TestingMatrix() = default;
-    void PreRotate(float degree, float px, float py) {}
-    void PreConcat(const TestingMatrix& other) {}
-    void PreTranslate(float dx, float dy) {}
-    void SetScale(float sx, float sy) {}
-    void Rotate(float degree, float px, float py) {}
-    void Translate(float dx, float dy) {}
-    void Scale(float sx, float sy, float px, float py) {}
+  TestingMatrix() = default;
+  ~TestingMatrix() = default;
+  void PreRotate(float degree, float px, float py) {}
+  void PreConcat(const TestingMatrix &other) {}
+  void PreTranslate(float dx, float dy) {}
+  void SetScale(float sx, float sy) {}
+  void Rotate(float degree, float px, float py) {}
+  void Translate(float dx, float dy) {}
+  void Scale(float sx, float sy, float px, float py) {}
 
-    TestingMatrix operator*(const TestingMatrix& other)
-    {
-        return other;
-    }
+  TestingMatrix operator*(const TestingMatrix &other) { return other; }
 
-    bool operator==(const TestingMatrix& /* other */)
-    {
-        return false;
-    }
+  bool operator==(const TestingMatrix & /* other */) { return false; }
 
-    void SetMatrix(
-        float scaleX, float skewX, float transX, float skewY, float scaleY, float transY, float p0, float p1, float p2)
-    {}
+  void SetMatrix(float scaleX, float skewX, float transX, float skewY,
+                 float scaleY, float transY, float p0, float p1, float p2) {}
 
-    void Set(Index index, float value) {}
+  void Set(Index index, float value) {}
 
-    void MapPoints(std::vector<TestingPoint>& dst, const std::vector<TestingPoint>& src, uint32_t count) const {}
+  void MapPoints(std::vector<TestingPoint> &dst,
+                 const std::vector<TestingPoint> &src, uint32_t count) const {}
 
-    float Get(int /* index */) const
-    {
-        return 1.0f;
-    }
+  float Get(int /* index */) const { return 1.0f; }
 
-    void Reset() {}
+  void Reset() {}
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_MATRIX_H

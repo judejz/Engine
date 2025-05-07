@@ -26,26 +26,26 @@ extern "C" {
 #endif
 
 typedef enum {
-    ARKUI_TRANSITION_EFFECT_OPACITY = 0,
-    ARKUI_TRANSITION_EFFECT_TRANSLATE,
-    ARKUI_TRANSITION_EFFECT_SCALE,
-    ARKUI_TRANSITION_EFFECT_ROTATE,
-    ARKUI_TRANSITION_EFFECT_MOVE,
-    ARKUI_TRANSITION_EFFECT_ASYMMETRIC,
+  ARKUI_TRANSITION_EFFECT_OPACITY = 0,
+  ARKUI_TRANSITION_EFFECT_TRANSLATE,
+  ARKUI_TRANSITION_EFFECT_SCALE,
+  ARKUI_TRANSITION_EFFECT_ROTATE,
+  ARKUI_TRANSITION_EFFECT_MOVE,
+  ARKUI_TRANSITION_EFFECT_ASYMMETRIC,
 } ArkUI_TransitionEffectType;
 
 struct ArkUI_TransitionEffect {
-    ArkUI_TransitionEffectType type;
-    float opacity;
-    ArkUI_TranslationOptions* translate;
-    ArkUI_ScaleOptions* scale;
-    ArkUI_RotationOptions* rotate;
-    ArkUI_TransitionEdge move;
-    ArkUI_TransitionEffect* appear;
-    ArkUI_TransitionEffect* disappear;
-    ArkUI_TransitionEffect* combine;
-    ArkUI_AnimateOption* animation;
-    ArkUITransitionEffectOption* toEffectOption;
+  ArkUI_TransitionEffectType type;
+  float opacity;
+  ArkUI_TranslationOptions *translate;
+  ArkUI_ScaleOptions *scale;
+  ArkUI_RotationOptions *rotate;
+  ArkUI_TransitionEdge move;
+  ArkUI_TransitionEffect *appear;
+  ArkUI_TransitionEffect *disappear;
+  ArkUI_TransitionEffect *combine;
+  ArkUI_AnimateOption *animation;
+  ArkUITransitionEffectOption *toEffectOption;
 };
 
 #ifdef __cplusplus
@@ -53,7 +53,8 @@ struct ArkUI_TransitionEffect {
 #endif
 
 namespace OHOS::Ace::TransitionModel {
-ArkUITransitionEffectOption* ConvertToEffectOption(ArkUI_TransitionEffect* effectOption);
+ArkUITransitionEffectOption *
+ConvertToEffectOption(ArkUI_TransitionEffect *effectOption);
 }; // namespace OHOS::Ace::TransitionModel
 
 #endif

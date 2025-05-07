@@ -28,24 +28,24 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSScreenProps : public Parcelable {
 public:
-    RSScreenProps() = default;
-    RSScreenProps(std::string propName, uint32_t propId, uint64_t value);
-    ~RSScreenProps() = default;
-    [[nodiscard]] static RSScreenProps* Unmarshalling(Parcel &parcel);
-    bool Marshalling(Parcel &parcel) const override;
+  RSScreenProps() = default;
+  RSScreenProps(std::string propName, uint32_t propId, uint64_t value);
+  ~RSScreenProps() = default;
+  [[nodiscard]] static RSScreenProps *Unmarshalling(Parcel &parcel);
+  bool Marshalling(Parcel &parcel) const override;
 
-    void SetPropertyName(const std::string& propName);
-    void SetPropId(uint32_t propId);
-    void SetValue(uint64_t value);
+  void SetPropertyName(const std::string &propName);
+  void SetPropId(uint32_t propId);
+  void SetValue(uint64_t value);
 
-    const std::string& GetPropertyName() const;
-    uint32_t GetPropId() const;
-    uint64_t GetValue() const;
+  const std::string &GetPropertyName() const;
+  uint32_t GetPropId() const;
+  uint64_t GetValue() const;
 
 private:
-    std::string propName_;
-    uint32_t propId_;
-    uint64_t value_;
+  std::string propName_;
+  uint32_t propId_;
+  uint64_t value_;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -15,11 +15,11 @@
 
 #include <gtest/gtest.h>
 
-#include "property/rs_property_drawable_utilities.h"
-#include "property/rs_properties.h"
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "pipeline/rs_render_content.h"
 #include "pipeline/rs_render_node.h"
+#include "property/rs_properties.h"
+#include "property/rs_property_drawable_utilities.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -28,10 +28,10 @@ namespace OHOS {
 namespace Rosen {
 class RSModifierDrawableTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSModifierDrawableTest::SetUpTestCase() {}
@@ -41,10 +41,10 @@ void RSModifierDrawableTest::TearDown() {}
 
 class RSAlphaDrawableTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSAlphaDrawableTest::SetUpTestCase() {}
@@ -58,30 +58,30 @@ void RSAlphaDrawableTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSModifierDrawableTest, Draw001, TestSize.Level1)
-{
-    RSRenderContent content;
-    Drawing::Canvas canvas;
-    RSPaintFilterCanvas fileCanvas(&canvas);
-    RSModifierType type = RSModifierType::BOUNDS;
-    RSModifierDrawable drawable(type);
-    drawable.Draw(content, fileCanvas);
-    EXPECT_EQ(type, RSModifierType::BOUNDS);
+HWTEST_F(RSModifierDrawableTest, Draw001, TestSize.Level1) {
+  RSRenderContent content;
+  Drawing::Canvas canvas;
+  RSPaintFilterCanvas fileCanvas(&canvas);
+  RSModifierType type = RSModifierType::BOUNDS;
+  RSModifierDrawable drawable(type);
+  drawable.Draw(content, fileCanvas);
+  EXPECT_EQ(type, RSModifierType::BOUNDS);
 
-    auto sharedPtr = std::make_shared<RSRenderNode>(1);
-    RSProperties& properties = content.GetMutableRenderProperties();
-    properties.backref_ = sharedPtr;
-    drawable.Draw(content, fileCanvas);
-    EXPECT_TRUE(sharedPtr != nullptr);
+  auto sharedPtr = std::make_shared<RSRenderNode>(1);
+  RSProperties &properties = content.GetMutableRenderProperties();
+  properties.backref_ = sharedPtr;
+  drawable.Draw(content, fileCanvas);
+  EXPECT_TRUE(sharedPtr != nullptr);
 
-    std::list<std::shared_ptr<RSRenderModifier>> modifierList;
-    auto property = std::make_shared<RSRenderProperty<Drawing::Matrix>>();
-    auto modifier = std::make_shared<RSGeometryTransRenderModifier>(property);
-    modifierList.push_back(modifier);
-    modifierList.push_back(modifier);
-    content.drawCmdModifiers_.insert(std::make_pair(RSModifierType::BOUNDS, modifierList));
-    drawable.Draw(content, fileCanvas);
-    EXPECT_EQ(type, RSModifierType::BOUNDS);
+  std::list<std::shared_ptr<RSRenderModifier>> modifierList;
+  auto property = std::make_shared<RSRenderProperty<Drawing::Matrix>>();
+  auto modifier = std::make_shared<RSGeometryTransRenderModifier>(property);
+  modifierList.push_back(modifier);
+  modifierList.push_back(modifier);
+  content.drawCmdModifiers_.insert(
+      std::make_pair(RSModifierType::BOUNDS, modifierList));
+  drawable.Draw(content, fileCanvas);
+  EXPECT_EQ(type, RSModifierType::BOUNDS);
 }
 
 /**
@@ -90,16 +90,15 @@ HWTEST_F(RSModifierDrawableTest, Draw001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RSAlphaDrawableTest, Generate001, TestSize.Level1)
-{
-    RSRenderContent content;
-    RSProperties& properties = content.GetMutableRenderProperties();
-    RSAlphaDrawable::Generate(content);
-    EXPECT_EQ(properties.GetAlpha(), 1.f);
+HWTEST_F(RSAlphaDrawableTest, Generate001, TestSize.Level1) {
+  RSRenderContent content;
+  RSProperties &properties = content.GetMutableRenderProperties();
+  RSAlphaDrawable::Generate(content);
+  EXPECT_EQ(properties.GetAlpha(), 1.f);
 
-    properties.SetAlpha(2.f);
-    RSAlphaDrawable::Generate(content);
-    EXPECT_EQ(properties.GetAlpha(), 2.f);
+  properties.SetAlpha(2.f);
+  RSAlphaDrawable::Generate(content);
+  EXPECT_EQ(properties.GetAlpha(), 2.f);
 }
 } // namespace Rosen
 } // namespace OHOS

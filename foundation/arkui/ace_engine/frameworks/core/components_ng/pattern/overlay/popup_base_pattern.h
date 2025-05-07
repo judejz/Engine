@@ -21,54 +21,35 @@
 namespace OHOS::Ace::NG {
 // base class of all Popup patterns (Dialog, Toast, Menu, Bubble, etc.)
 class PopupBasePattern : virtual public ContentRootPattern {
-    DECLARE_ACE_TYPE(PopupBasePattern, ContentRootPattern);
+  DECLARE_ACE_TYPE(PopupBasePattern, ContentRootPattern);
 
 public:
-    PopupBasePattern() = default;
-    ~PopupBasePattern() override = default;
+  PopupBasePattern() = default;
+  ~PopupBasePattern() override = default;
 
-    void SetContainerId(int32_t containerId)
-    {
-        containerId_ = containerId;
-    }
+  void SetContainerId(int32_t containerId) { containerId_ = containerId; }
 
-    int32_t GetContainerId() const
-    {
-        return containerId_;
-    }
+  int32_t GetContainerId() const { return containerId_; }
 
-    virtual int32_t GetTargetId() const
-    {
-        return -1;
-    }
+  virtual int32_t GetTargetId() const { return -1; }
 
 protected:
-    bool AvoidKeyboard() const override
-    {
-        return true;
-    }
+  bool AvoidKeyboard() const override { return true; }
 
-    bool AvoidTop() const override
-    {
-        // popups don't need to avoid status bar
-        return false;
-    }
+  bool AvoidTop() const override {
+    // popups don't need to avoid status bar
+    return false;
+  }
 
-    bool AvoidBottom() const override
-    {
-        return true;
-    }
+  bool AvoidBottom() const override { return true; }
 
-    bool AvoidCutout() const override
-    {
-        return false;
-    }
+  bool AvoidCutout() const override { return false; }
 
 private:
-    // record node in which container.
-    int32_t containerId_ = -1;
+  // record node in which container.
+  int32_t containerId_ = -1;
 
-    ACE_DISALLOW_COPY_AND_MOVE(PopupBasePattern);
+  ACE_DISALLOW_COPY_AND_MOVE(PopupBasePattern);
 };
 } // namespace OHOS::Ace::NG
 

@@ -19,14 +19,14 @@
 
 namespace OHOS::Ace {
 
-void RefreshElement::PerformBuild()
-{
-    RefPtr<RefreshComponent> component = AceType::DynamicCast<RefreshComponent>(component_);
-    if (!component) {
-        LOGE("Component is null");
-        return;
-    }
-    SoleChildElement::PerformBuild();
+void RefreshElement::PerformBuild() {
+  RefPtr<RefreshComponent> component =
+      AceType::DynamicCast<RefreshComponent>(component_);
+  if (!component) {
+    LOGE("Component is null");
+    return;
+  }
+  SoleChildElement::PerformBuild();
 }
 
 } // namespace OHOS::Ace

@@ -17,70 +17,66 @@
 
 #include <securec.h>
 
-#include <EGL/egl.h>
 #include "egl_wrapper_context.h"
 #include "egl_wrapper_display.h"
+#include <EGL/egl.h>
 
 namespace OHOS {
-    namespace {
-        const uint8_t* data_ = nullptr;
-        size_t size_ = 0;
-        size_t pos;
-    }
+namespace {
+const uint8_t *data_ = nullptr;
+size_t size_ = 0;
+size_t pos;
+} // namespace
 
-    /*
-    * describe: get data from outside untrusted data(data_) which size is according to sizeof(T)
-    * tips: only support basic type
-    */
-    template<class T>
-    T GetData()
-    {
-        T object {};
-        size_t objectSize = sizeof(object);
-        if (data_ == nullptr || objectSize > size_ - pos) {
-            return object;
-        }
-        errno_t ret = memcpy_s(&object, objectSize, data_ + pos, objectSize);
-        if (ret != EOK) {
-            return {};
-        }
-        pos += objectSize;
-        return object;
-    }
-
-    bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
-    {
-        if (data == nullptr || size < 0) {
-            return false;
-        }
-
-        // initialize
-        data_ = data;
-        size_ = size;
-        pos = 0;
-
-        EGLContext context = GetData<EGLContext>();
-        EGLDisplay eglDisplay = GetData<EGLDisplay>();
-        EglWrapperDisplay *disp = EglWrapperDisplay::GetWrapperDisplay(eglDisplay);
-        EGLSurface draw = GetData<EGLSurface>();
-        EGLSurface read = GetData<EGLSurface>();
-        EGLint type = GetData<EGLint>();
-        EGLContext ctx = GetData<EGLContext>();
-
-        // test
-        EglWrapperContext* wrapperContext = new EglWrapperContext(disp, context);
-        wrapperContext->SetCurrentSurface(draw, read);
-        wrapperContext->GetCurrentSurface(type);
-        wrapperContext->GetWrapperContext(ctx);
-
-        return true;
-    }
+/*
+ * describe: get data from outside untrusted data(data_) which size is according
+ * to sizeof(T) tips: only support basic type
+ */
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (data_ == nullptr || objectSize > size_ - pos) {
+    return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, data_ + pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  pos += objectSize;
+  return object;
 }
 
+bool DoSomethingInterestingWithMyAPI(const uint8_t *data, size_t size) {
+  if (data == nullptr || size < 0) {
+    return false;
+  }
+
+  // initialize
+  data_ = data;
+  size_ = size;
+  pos = 0;
+
+  EGLContext context = GetData<EGLContext>();
+  EGLDisplay eglDisplay = GetData<EGLDisplay>();
+  EglWrapperDisplay *disp = EglWrapperDisplay::GetWrapperDisplay(eglDisplay);
+  EGLSurface draw = GetData<EGLSurface>();
+  EGLSurface read = GetData<EGLSurface>();
+  EGLint type = GetData<EGLint>();
+  EGLContext ctx = GetData<EGLContext>();
+
+  // test
+  EglWrapperContext *wrapperContext = new EglWrapperContext(disp, context);
+  wrapperContext->SetCurrentSurface(draw, read);
+  wrapperContext->GetCurrentSurface(type);
+  wrapperContext->GetWrapperContext(ctx);
+
+  return true;
+}
+} // namespace OHOS
+
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::DoSomethingInterestingWithMyAPI(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::DoSomethingInterestingWithMyAPI(data, size);
+  return 0;
 }

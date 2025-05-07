@@ -22,69 +22,63 @@
 namespace OHOS::Ace {
 
 class FlutterRenderFactory final : public virtual RenderFactory {
-    DECLARE_ACE_TYPE(FlutterRenderFactory, RenderFactory);
+  DECLARE_ACE_TYPE(FlutterRenderFactory, RenderFactory);
 
 public:
-    FlutterRenderFactory() = default;
-    ~FlutterRenderFactory() override = default;
+  FlutterRenderFactory() = default;
+  ~FlutterRenderFactory() override = default;
 
-    RefPtr<RenderNodeFactory>& GetRenderTextFactory() override
-    {
-        if (!textFactory_) {
-            textFactory_ = AceType::MakeRefPtr<FlutterTextFactory>();
-        }
-        return textFactory_;
+  RefPtr<RenderNodeFactory> &GetRenderTextFactory() override {
+    if (!textFactory_) {
+      textFactory_ = AceType::MakeRefPtr<FlutterTextFactory>();
     }
+    return textFactory_;
+  }
 
-    RefPtr<RenderNodeFactory>& GetRenderImageFactory() override
-    {
-        if (!imageFactory_) {
-            imageFactory_ = AceType::MakeRefPtr<FlutterImageFactory>();
-        }
-        return imageFactory_;
+  RefPtr<RenderNodeFactory> &GetRenderImageFactory() override {
+    if (!imageFactory_) {
+      imageFactory_ = AceType::MakeRefPtr<FlutterImageFactory>();
     }
+    return imageFactory_;
+  }
 
-    RefPtr<RenderNodeFactory>& GetRenderBoxFactory() override
-    {
-        if (!boxFactory_) {
-            boxFactory_ = AceType::MakeRefPtr<FlutterBoxFactory>();
-        }
-        return boxFactory_;
+  RefPtr<RenderNodeFactory> &GetRenderBoxFactory() override {
+    if (!boxFactory_) {
+      boxFactory_ = AceType::MakeRefPtr<FlutterBoxFactory>();
     }
+    return boxFactory_;
+  }
 
-    RefPtr<RenderNodeFactory>& GetRenderFlexFactory() override
-    {
-        if (!flexFactory_) {
-            flexFactory_ = AceType::MakeRefPtr<RenderFlexFactory>();
-        }
-        return flexFactory_;
+  RefPtr<RenderNodeFactory> &GetRenderFlexFactory() override {
+    if (!flexFactory_) {
+      flexFactory_ = AceType::MakeRefPtr<RenderFlexFactory>();
     }
+    return flexFactory_;
+  }
 
-    RefPtr<RenderNodeFactory>& GetRenderWrapFactory() override
-    {
-        if (!wrapFactory_) {
-            wrapFactory_ = AceType::MakeRefPtr<RenderWrapFactory>();
-        }
-        return wrapFactory_;
+  RefPtr<RenderNodeFactory> &GetRenderWrapFactory() override {
+    if (!wrapFactory_) {
+      wrapFactory_ = AceType::MakeRefPtr<RenderWrapFactory>();
     }
+    return wrapFactory_;
+  }
 
-    RefPtr<RenderNodeFactory>& GetRenderFlexItemFactory() override
-    {
-        if (!flexItemFactory_) {
-            flexItemFactory_ = AceType::MakeRefPtr<RenderFlexItemFactory>();
-        }
-        return flexItemFactory_;
+  RefPtr<RenderNodeFactory> &GetRenderFlexItemFactory() override {
+    if (!flexItemFactory_) {
+      flexItemFactory_ = AceType::MakeRefPtr<RenderFlexItemFactory>();
     }
+    return flexItemFactory_;
+  }
 
 private:
-    RefPtr<RenderNodeFactory> textFactory_;
-    RefPtr<RenderNodeFactory> imageFactory_;
-    RefPtr<RenderNodeFactory> boxFactory_;
-    RefPtr<RenderNodeFactory> flexFactory_;
-    RefPtr<RenderNodeFactory> flexItemFactory_;
-    RefPtr<RenderNodeFactory> wrapFactory_;
+  RefPtr<RenderNodeFactory> textFactory_;
+  RefPtr<RenderNodeFactory> imageFactory_;
+  RefPtr<RenderNodeFactory> boxFactory_;
+  RefPtr<RenderNodeFactory> flexFactory_;
+  RefPtr<RenderNodeFactory> flexItemFactory_;
+  RefPtr<RenderNodeFactory> wrapFactory_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(FlutterRenderFactory);
+  ACE_DISALLOW_COPY_AND_MOVE(FlutterRenderFactory);
 };
 
 } // namespace OHOS::Ace

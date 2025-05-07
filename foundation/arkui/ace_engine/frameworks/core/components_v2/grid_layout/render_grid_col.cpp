@@ -21,58 +21,52 @@
 
 namespace OHOS::Ace::V2 {
 
-RefPtr<RenderNode> RenderGridCol::Create()
-{
-    return AceType::MakeRefPtr<RenderGridCol>();
+RefPtr<RenderNode> RenderGridCol::Create() {
+  return AceType::MakeRefPtr<RenderGridCol>();
 }
 
-void RenderGridCol::Update(const RefPtr<Component>& component)
-{
-    component_ = component;
+void RenderGridCol::Update(const RefPtr<Component> &component) {
+  component_ = component;
 }
 
-void RenderGridCol::PerformLayout()
-{
-    auto layout = GetLayoutParam();
-    auto children = GetChildren();
-    if (children.size() != 1) {
-        LOGI("Grid Col should only contain one component");
-    }
-    for (const auto& child : children) {
-        // single child will run for once
-        child->Layout(layout);
-        SetLayoutSize(child->GetLayoutSize());
-    }
+void RenderGridCol::PerformLayout() {
+  auto layout = GetLayoutParam();
+  auto children = GetChildren();
+  if (children.size() != 1) {
+    LOGI("Grid Col should only contain one component");
+  }
+  for (const auto &child : children) {
+    // single child will run for once
+    child->Layout(layout);
+    SetLayoutSize(child->GetLayoutSize());
+  }
 }
 
-int32_t RenderGridCol::GetSpan(GridSizeType sizeType) const
-{
-    auto gridCol = AceType::DynamicCast<GridColComponent>(component_);
-    if (!gridCol) {
-        LOGI("child component error return span 1");
-        return 1;
-    }
-    return gridCol->GetSpan() < 1 ? 1 : gridCol->GetSpan(sizeType);
+int32_t RenderGridCol::GetSpan(GridSizeType sizeType) const {
+  auto gridCol = AceType::DynamicCast<GridColComponent>(component_);
+  if (!gridCol) {
+    LOGI("child component error return span 1");
+    return 1;
+  }
+  return gridCol->GetSpan() < 1 ? 1 : gridCol->GetSpan(sizeType);
 }
 
-int32_t RenderGridCol::GetOffset(GridSizeType sizeType) const
-{
-    auto gridCol = AceType::DynamicCast<GridColComponent>(component_);
-    if (!gridCol) {
-        LOGI("child component error return offset 0");
-        return 0;
-    }
-    return gridCol->GetOffset(sizeType);
+int32_t RenderGridCol::GetOffset(GridSizeType sizeType) const {
+  auto gridCol = AceType::DynamicCast<GridColComponent>(component_);
+  if (!gridCol) {
+    LOGI("child component error return offset 0");
+    return 0;
+  }
+  return gridCol->GetOffset(sizeType);
 }
 
-int32_t RenderGridCol::GetOrder(GridSizeType sizeType) const
-{
-    auto gridCol = AceType::DynamicCast<GridColComponent>(component_);
-    if (!gridCol) {
-        LOGI("child component error return order 0");
-        return 0;
-    }
-    return gridCol->GetOrder(sizeType);
+int32_t RenderGridCol::GetOrder(GridSizeType sizeType) const {
+  auto gridCol = AceType::DynamicCast<GridColComponent>(component_);
+  if (!gridCol) {
+    LOGI("child component error return order 0");
+    return 0;
+  }
+  return gridCol->GetOrder(sizeType);
 }
 
 } // namespace OHOS::Ace::V2

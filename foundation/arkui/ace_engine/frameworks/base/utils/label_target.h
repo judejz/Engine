@@ -24,36 +24,32 @@ namespace OHOS::Ace {
 
 using LabelTriggerClickHandler = std::function<void()>;
 class LabelTrigger : public AceType {
-    DECLARE_ACE_TYPE(LabelTrigger, AceType);
+  DECLARE_ACE_TYPE(LabelTrigger, AceType);
 
 public:
-    LabelTrigger() = default;
-    ~LabelTrigger() override = default;
+  LabelTrigger() = default;
+  ~LabelTrigger() override = default;
 
-    void Click()
-    {
-        if (clickHandler_) {
-            clickHandler_();
-        }
+  void Click() {
+    if (clickHandler_) {
+      clickHandler_();
     }
+  }
 
-    LabelTriggerClickHandler clickHandler_;
+  LabelTriggerClickHandler clickHandler_;
 };
 
 class LabelTarget : public virtual AceType {
-    DECLARE_ACE_TYPE(LabelTarget, AceType);
+  DECLARE_ACE_TYPE(LabelTarget, AceType);
 
 public:
-    LabelTarget() : trigger_(AceType::MakeRefPtr<LabelTrigger>()) {}
-    ~LabelTarget() override = default;
+  LabelTarget() : trigger_(AceType::MakeRefPtr<LabelTrigger>()) {}
+  ~LabelTarget() override = default;
 
-    const RefPtr<LabelTrigger>& GetTrigger() const
-    {
-        return trigger_;
-    }
+  const RefPtr<LabelTrigger> &GetTrigger() const { return trigger_; }
 
 private:
-    RefPtr<LabelTrigger> trigger_;
+  RefPtr<LabelTrigger> trigger_;
 };
 
 } // namespace OHOS::Ace

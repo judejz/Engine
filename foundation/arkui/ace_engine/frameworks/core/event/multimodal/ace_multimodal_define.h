@@ -22,43 +22,43 @@
 namespace OHOS::Ace {
 
 enum ModuleMask {
-    VOICE_MASK = 0x0,
-    BODY_LANGUAGE_MASK = 0x1,
-    LOCATION_MASK = 0x2,
-    TRADITIONAL_KEY_MASK = 0x4,
-    TRADITIONAL_TP_MASK = 0x8,
-    MASK_SHIFT = 3,
+  VOICE_MASK = 0x0,
+  BODY_LANGUAGE_MASK = 0x1,
+  LOCATION_MASK = 0x2,
+  TRADITIONAL_KEY_MASK = 0x4,
+  TRADITIONAL_TP_MASK = 0x8,
+  MASK_SHIFT = 3,
 };
 
 enum class MultimodalSourceType {
-    SOURCE_INVALID = 0,
-    SOURCE_VOICE,
-    SOURCE_CV,
-    SOURCE_SENSOR,
-    SOURCE_KEY,
-    SOURCE_TP,
-    SOURCE_MOTION,
-    SOURCE_TYPE_MAX,
+  SOURCE_INVALID = 0,
+  SOURCE_VOICE,
+  SOURCE_CV,
+  SOURCE_SENSOR,
+  SOURCE_KEY,
+  SOURCE_TP,
+  SOURCE_MOTION,
+  SOURCE_TYPE_MAX,
 };
 
 struct VoiceLabel {
-    std::string hotWord;
-    std::string slot;
-    int32_t action;
-    std::string badge;
+  std::string hotWord;
+  std::string slot;
+  int32_t action;
+  std::string badge;
 };
 
 enum class MultimodalGeneralEvent : uint32_t {
-    HOME = VOICE_MASK << MASK_SHIFT,
-    BACK,
-    OPEN_SETTING,
-    CLOSE_SETTING,
-    SWITCH_NIGHT_MODE,
-    QUIT_NIGHT_MODE,
-    SCREEN_CAPTURE,
-    NEXT,
-    PREV,
-    NO_INTENT
+  HOME = VOICE_MASK << MASK_SHIFT,
+  BACK,
+  OPEN_SETTING,
+  CLOSE_SETTING,
+  SWITCH_NIGHT_MODE,
+  QUIT_NIGHT_MODE,
+  SCREEN_CAPTURE,
+  NEXT,
+  PREV,
+  NO_INTENT
 };
 
 } // namespace OHOS::Ace

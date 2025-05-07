@@ -21,10 +21,10 @@
 #include <unordered_set>
 
 #include "base/memory/ace_type.h"
-#include "interfaces/native/native_type.h"
 #include "core/accessibility/accessibility_utils.h"
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/base/ui_node.h"
+#include "interfaces/native/native_type.h"
 
 namespace OHOS::Accessibility {
 class ExtraElementInfo;
@@ -32,12 +32,17 @@ class ExtraElementInfo;
 
 namespace OHOS::Ace::NG {
 using ActionNoParam = std::function<void()>;
-using ActionSetTextImpl = std::function<void(const std::string&)>;
+using ActionSetTextImpl = std::function<void(const std::string &)>;
 using ActionScrollForwardImpl = ActionNoParam;
-using ActionScrollForwardWithParamImpl = std::function<void(AccessibilityScrollType scrollType)>;;
+using ActionScrollForwardWithParamImpl =
+    std::function<void(AccessibilityScrollType scrollType)>;
+;
 using ActionScrollBackwardImpl = ActionNoParam;
-using ActionScrollBackwardWithParamImpl = std::function<void(AccessibilityScrollType scrollType)>;;
-using ActionSetSelectionImpl = std::function<void(int32_t start, int32_t end, bool isForward)>;
+using ActionScrollBackwardWithParamImpl =
+    std::function<void(AccessibilityScrollType scrollType)>;
+;
+using ActionSetSelectionImpl =
+    std::function<void(int32_t start, int32_t end, bool isForward)>;
 using ActionCopyImpl = ActionNoParam;
 using ActionCutImpl = ActionNoParam;
 using ActionPasteImpl = ActionNoParam;
@@ -50,716 +55,608 @@ using ActionClickImpl = ActionNoParam;
 using ActionLongClickImpl = ActionNoParam;
 using ActionsImpl = std::function<void((uint32_t actionType))>;
 using OnAccessibilityFocusCallbackImpl = std::function<void((bool isFocus))>;
-using GetRelatedElementInfoImpl = std::function<void(Accessibility::ExtraElementInfo& extraElementInfo)>;
+using GetRelatedElementInfoImpl =
+    std::function<void(Accessibility::ExtraElementInfo &extraElementInfo)>;
 
 class FrameNode;
 using AccessibilityHoverTestPath = std::vector<RefPtr<FrameNode>>;
 
 class ACE_FORCE_EXPORT AccessibilityProperty : public virtual AceType {
-    DECLARE_ACE_TYPE(AccessibilityProperty, AceType);
+  DECLARE_ACE_TYPE(AccessibilityProperty, AceType);
 
 public:
-    AccessibilityProperty() = default;
+  AccessibilityProperty() = default;
 
-    ~AccessibilityProperty() override = default;
+  ~AccessibilityProperty() override = default;
 
-    virtual std::string GetText() const;
+  virtual std::string GetText() const;
 
-    virtual std::string GetGroupText(bool forceGetChildren = false) const;
+  virtual std::string GetGroupText(bool forceGetChildren = false) const;
 
-    virtual void SetText(const std::string& text)
-    {
-        propText_ = text;
-    }
-
-    virtual bool IsCheckable() const
-    {
-        return false;
-    }
-
-    virtual bool IsChecked() const
-    {
-        return false;
-    }
-
-    virtual bool IsSelected() const
-    {
-        return false;
-    }
-
-    virtual bool IsPassword() const
-    {
-        return false;
-    }
-
-    virtual bool IsEditable() const
-    {
-        return false;
-    }
-
-    virtual bool IsMultiLine() const
-    {
-        return false;
-    }
-
-    virtual bool IsDeletable() const
-    {
-        return false;
-    }
-
-    virtual bool IsHint() const
-    {
-        return false;
-    }
-
-    virtual bool IsScrollable() const
-    {
-        return false;
-    }
-
-    virtual int32_t GetCurrentIndex() const
-    {
-        return -1;
-    }
-
-    virtual int32_t GetBeginIndex() const
-    {
-        return -1;
-    }
-
-    virtual int32_t GetEndIndex() const
-    {
-        return -1;
-    }
-
-    virtual void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
-    {
-        json->PutFixedAttr("scrollable", IsScrollable(), filter, FIXED_ATTR_SCROLLABLE);
-        json->PutExtAttr("accessibilityLevel", GetAccessibilityLevel().c_str(), filter);
-        json->PutExtAttr("accessibilityGroup", IsAccessibilityGroup(), filter);
-        json->PutExtAttr("accessibilityVirtualNode", HasAccessibilityVirtualNode(), filter);
-        json->PutExtAttr("accessibilityText", GetAccessibilityText().c_str(), filter);
-        json->PutExtAttr("accessibilityTextHint", GetTextType().c_str(), filter);
-        json->PutExtAttr("accessibilityDescription", GetAccessibilityDescription().c_str(), filter);
-    }
-
-    virtual void FromJson(const std::unique_ptr<JsonValue>& json) {}
-
-    virtual bool HasRange() const
-    {
-        return false;
-    }
-
-    virtual AccessibilityValue GetAccessibilityValue() const
-    {
-        return AccessibilityValue();
-    }
-
-    void SetHost(const WeakPtr<FrameNode>& host)
-    {
-        host_ = host;
-    }
-
-    virtual std::string GetHintText() const
-    {
-        return "";
-    }
-
-    virtual int32_t GetTextLengthLimit() const
-    {
-        return -1;
-    }
-
-    virtual AceCollectionInfo GetCollectionInfo() const
-    {
-        return AceCollectionInfo();
-    }
-
-    virtual AceCollectionItemInfo GetCollectionItemInfo() const
-    {
-        return AceCollectionItemInfo();
-    }
-
-    virtual std::string GetErrorText() const
-    {
-        return "";
-    }
-
-    virtual int32_t GetTextSelectionStart() const
-    {
-        return 0;
-    }
-
-    virtual int32_t GetTextSelectionEnd() const
-    {
-        return 0;
-    }
+  virtual void SetText(const std::string &text) { propText_ = text; }
 
-    virtual AceTextCategory GetTextInputType() const
-    {
-        return AceTextCategory::INPUT_TYPE_DEFAULT;
-    }
+  virtual bool IsCheckable() const { return false; }
 
-    virtual int32_t GetCollectionItemCounts() const
-    {
-        return 0;
-    }
+  virtual bool IsChecked() const { return false; }
 
-    virtual bool GetContentInvalid() const
-    {
-        return true;
-    }
+  virtual bool IsSelected() const { return false; }
 
-    virtual float GetScrollOffSet() const;
+  virtual bool IsPassword() const { return false; }
 
-    void AddSupportAction(AceAction action)
-    {
-        supportActions_ |= (1UL << static_cast<uint32_t>(action));
-    }
+  virtual bool IsEditable() const { return false; }
 
-    std::unordered_set<AceAction> GetSupportAction() const;
+  virtual bool IsMultiLine() const { return false; }
 
-    void ResetSupportAction()
-    {
-        supportActions_ = 0;
-        SetSpecificSupportAction();
-    };
+  virtual bool IsDeletable() const { return false; }
 
-    void SetActionSetText(const ActionSetTextImpl& actionSetTextImpl)
-    {
-        actionSetTextImpl_ = actionSetTextImpl;
-    }
+  virtual bool IsHint() const { return false; }
 
-    bool ActActionSetText(const std::string& text)
-    {
-        if (actionSetTextImpl_) {
-            actionSetTextImpl_(text);
-            return true;
-        }
-        return false;
-    }
+  virtual bool IsScrollable() const { return false; }
 
-    void SetActionSetSelection(const ActionSetSelectionImpl& actionSetSelection)
-    {
-        actionSetSelectionImpl_ = actionSetSelection;
-    }
+  virtual int32_t GetCurrentIndex() const { return -1; }
 
-    bool ActActionSetSelection(int32_t start, int32_t end, bool isForward = false)
-    {
-        if (actionSetSelectionImpl_) {
-            actionSetSelectionImpl_(start, end, isForward);
-            return true;
-        }
-        return false;
-    }
+  virtual int32_t GetBeginIndex() const { return -1; }
 
-    void SetActionSetIndex(const ActionSetCursorIndexImpl& actionSetCursorIndexImpl)
-    {
-        actionSetCursorIndexImpl_ = actionSetCursorIndexImpl;
-    }
-    
-    bool ActActionSetIndex(int32_t index)
-    {
-        if (actionSetCursorIndexImpl_) {
-            actionSetCursorIndexImpl_(index);
-            return true;
-        }
-        return false;
-    }
+  virtual int32_t GetEndIndex() const { return -1; }
 
-    void SetActionGetIndex(const ActionGetCursorIndexImpl& actionGetCursorIndexImpl)
-    {
-        actionGetCursorIndexImpl_ = actionGetCursorIndexImpl;
-    }
+  virtual void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                           const InspectorFilter &filter) const {
+    json->PutFixedAttr("scrollable", IsScrollable(), filter,
+                       FIXED_ATTR_SCROLLABLE);
+    json->PutExtAttr("accessibilityLevel", GetAccessibilityLevel().c_str(),
+                     filter);
+    json->PutExtAttr("accessibilityGroup", IsAccessibilityGroup(), filter);
+    json->PutExtAttr("accessibilityVirtualNode", HasAccessibilityVirtualNode(),
+                     filter);
+    json->PutExtAttr("accessibilityText", GetAccessibilityText().c_str(),
+                     filter);
+    json->PutExtAttr("accessibilityTextHint", GetTextType().c_str(), filter);
+    json->PutExtAttr("accessibilityDescription",
+                     GetAccessibilityDescription().c_str(), filter);
+  }
 
-    int32_t ActActionGetIndex()
-    {
-        if (actionGetCursorIndexImpl_) {
-            return actionGetCursorIndexImpl_();
-        }
-        return -1;
-    }
+  virtual void FromJson(const std::unique_ptr<JsonValue> &json) {}
 
-    void SetActionMoveText(const ActionMoveTextImpl& actionMoveText)
-    {
-        actionMoveTextImpl_ = actionMoveText;
-    }
+  virtual bool HasRange() const { return false; }
 
-    bool ActActionMoveText(int32_t moveUnit, bool forward)
-    {
-        if (actionMoveTextImpl_) {
-            actionMoveTextImpl_(moveUnit, forward);
-            return true;
-        }
-        return false;
-    }
+  virtual AccessibilityValue GetAccessibilityValue() const {
+    return AccessibilityValue();
+  }
 
-    void SetActionScrollForward(const ActionScrollForwardImpl& actionScrollForwardImpl)
-    {
-        actionScrollForwardImpl_ = actionScrollForwardImpl;
-    }
+  void SetHost(const WeakPtr<FrameNode> &host) { host_ = host; }
 
-    void SetActionScrollForward(const ActionScrollForwardWithParamImpl& actionScrollForwardImpl)
-    {
-        actionScrollForwardWithParamImpl_ = actionScrollForwardImpl;
-    }
+  virtual std::string GetHintText() const { return ""; }
 
-    bool ActActionScrollForward(AccessibilityScrollType scrollType = AccessibilityScrollType::SCROLL_DEFAULT)
-    {
-        if (actionScrollForwardWithParamImpl_ == nullptr) {
-            scrollType = AccessibilityScrollType::SCROLL_DEFAULT;
-        }
-
-        if ((scrollType == AccessibilityScrollType::SCROLL_DEFAULT) && (actionScrollForwardImpl_)) {
-            actionScrollForwardImpl_();
-            return true;
-        }
-
-        if (actionScrollForwardWithParamImpl_) {
-            actionScrollForwardWithParamImpl_(scrollType);
-            return true;
-        }
-        return false;
-    }
+  virtual int32_t GetTextLengthLimit() const { return -1; }
 
-    void SetActionScrollBackward(const ActionScrollBackwardImpl& actionScrollBackwardImpl)
-    {
-        actionScrollBackwardImpl_ = actionScrollBackwardImpl;
-    }
+  virtual AceCollectionInfo GetCollectionInfo() const {
+    return AceCollectionInfo();
+  }
 
-    void SetActionScrollBackward(const ActionScrollBackwardWithParamImpl& actionScrollBackwardImpl)
-    {
-        actionScrollBackwardWithParamImpl_ = actionScrollBackwardImpl;
-    }
+  virtual AceCollectionItemInfo GetCollectionItemInfo() const {
+    return AceCollectionItemInfo();
+  }
 
-    bool ActActionScrollBackward(AccessibilityScrollType scrollType = AccessibilityScrollType::SCROLL_DEFAULT)
-    {
-        if (actionScrollBackwardWithParamImpl_ == nullptr) {
-            scrollType = AccessibilityScrollType::SCROLL_DEFAULT;
-        }
-
-        if ((scrollType == AccessibilityScrollType::SCROLL_DEFAULT) && (actionScrollBackwardImpl_)) {
-            actionScrollBackwardImpl_();
-            return true;
-        }
-
-        if (actionScrollBackwardWithParamImpl_) {
-            actionScrollBackwardWithParamImpl_(scrollType);
-            return true;
-        }
-        return false;
-    }
+  virtual std::string GetErrorText() const { return ""; }
 
-    void SetActionCopy(const ActionCopyImpl& actionCopyImpl)
-    {
-        actionCopyImpl_ = actionCopyImpl;
-    }
+  virtual int32_t GetTextSelectionStart() const { return 0; }
 
-    bool ActActionCopy()
-    {
-        if (ActionsDefined(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_COPY))) {
-            actionsImpl_(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_COPY));
-            return true;
-        }
-        if (actionCopyImpl_) {
-            actionCopyImpl_();
-            return true;
-        }
-        return false;
-    }
+  virtual int32_t GetTextSelectionEnd() const { return 0; }
 
-    void SetActionCut(const ActionCutImpl& actionCutImpl)
-    {
-        actionCutImpl_ = actionCutImpl;
-    }
+  virtual AceTextCategory GetTextInputType() const {
+    return AceTextCategory::INPUT_TYPE_DEFAULT;
+  }
 
-    bool ActActionCut()
-    {
-        if (ActionsDefined(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_CUT))) {
-            actionsImpl_(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_CUT));
-            return true;
-        }
-        if (actionCutImpl_) {
-            actionCutImpl_();
-            return true;
-        }
-        return false;
-    }
+  virtual int32_t GetCollectionItemCounts() const { return 0; }
 
-    void SetActionPaste(const ActionPasteImpl& actionPasteImpl)
-    {
-        actionPasteImpl_ = actionPasteImpl;
-    }
+  virtual bool GetContentInvalid() const { return true; }
 
-    bool ActActionPaste()
-    {
-        if (ActionsDefined(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_PASTE))) {
-            actionsImpl_(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_PASTE));
-            return true;
-        }
-        if (actionPasteImpl_) {
-            actionPasteImpl_();
-            return true;
-        }
-        return false;
-    }
+  virtual float GetScrollOffSet() const;
 
-    void SetActionLongClick(const ActionLongClickImpl& actionLongClickImpl)
-    {
-        actionLongClickImpl_ = actionLongClickImpl;
-    }
+  void AddSupportAction(AceAction action) {
+    supportActions_ |= (1UL << static_cast<uint32_t>(action));
+  }
 
-    bool ActActionLongClick()
-    {
-        if (ActionsDefined(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_LONG_CLICK))) {
-            actionsImpl_(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_LONG_CLICK));
-            return true;
-        }
-        if (actionLongClickImpl_) {
-            actionLongClickImpl_();
-            return true;
-        }
-        return false;
-    }
+  std::unordered_set<AceAction> GetSupportAction() const;
 
-    void SetActionClick(const ActionClickImpl& actionClickImpl)
-    {
-        actionClickImpl_ = actionClickImpl;
-    }
+  void ResetSupportAction() {
+    supportActions_ = 0;
+    SetSpecificSupportAction();
+  };
 
-    bool ActActionClick()
-    {
-        if (ActionsDefined(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_CLICK))) {
-            actionsImpl_(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_CLICK));
-            return true;
-        }
-        if (actionClickImpl_) {
-            actionClickImpl_();
-            return true;
-        }
-        return false;
+  void SetActionSetText(const ActionSetTextImpl &actionSetTextImpl) {
+    actionSetTextImpl_ = actionSetTextImpl;
+  }
+
+  bool ActActionSetText(const std::string &text) {
+    if (actionSetTextImpl_) {
+      actionSetTextImpl_(text);
+      return true;
     }
+    return false;
+  }
+
+  void SetActionSetSelection(const ActionSetSelectionImpl &actionSetSelection) {
+    actionSetSelectionImpl_ = actionSetSelection;
+  }
 
-    void SetActionSelect(const ActionSelectImpl& actionSelectImpl)
-    {
-        actionSelectImpl_ = actionSelectImpl;
+  bool ActActionSetSelection(int32_t start, int32_t end,
+                             bool isForward = false) {
+    if (actionSetSelectionImpl_) {
+      actionSetSelectionImpl_(start, end, isForward);
+      return true;
     }
+    return false;
+  }
 
-    bool ActActionSelect()
-    {
-        if (actionSelectImpl_) {
-            actionSelectImpl_();
-            return true;
-        }
-        return false;
-    }
+  void
+  SetActionSetIndex(const ActionSetCursorIndexImpl &actionSetCursorIndexImpl) {
+    actionSetCursorIndexImpl_ = actionSetCursorIndexImpl;
+  }
 
-    void SetActionClearSelection(const ActionClearSelectionImpl& actionClearSelectionImpl)
-    {
-        actionClearSelectionImpl_ = actionClearSelectionImpl;
+  bool ActActionSetIndex(int32_t index) {
+    if (actionSetCursorIndexImpl_) {
+      actionSetCursorIndexImpl_(index);
+      return true;
     }
+    return false;
+  }
 
-    bool ActActionClearSelection()
-    {
-        if (actionClearSelectionImpl_) {
-            actionClearSelectionImpl_();
-            return true;
-        }
-        return false;
-    }
+  void
+  SetActionGetIndex(const ActionGetCursorIndexImpl &actionGetCursorIndexImpl) {
+    actionGetCursorIndexImpl_ = actionGetCursorIndexImpl;
+  }
 
-    void SetOnAccessibilityFocusCallback(const OnAccessibilityFocusCallbackImpl& onAccessibilityFocusCallbackImpl)
-    {
-        onAccessibilityFocusCallbackImpl_ = onAccessibilityFocusCallbackImpl;
+  int32_t ActActionGetIndex() {
+    if (actionGetCursorIndexImpl_) {
+      return actionGetCursorIndexImpl_();
     }
+    return -1;
+  }
 
-    void OnAccessibilityFocusCallback(bool isFocus)
-    {
-        if (onAccessibilityFocusCallbackImpl_) {
-            onAccessibilityFocusCallbackImpl_(isFocus);
-        }
-    }
+  void SetActionMoveText(const ActionMoveTextImpl &actionMoveText) {
+    actionMoveTextImpl_ = actionMoveText;
+  }
 
-    bool GetAccessibilityFocusState() const
-    {
-        return isAccessibilityFocused_;
+  bool ActActionMoveText(int32_t moveUnit, bool forward) {
+    if (actionMoveTextImpl_) {
+      actionMoveTextImpl_(moveUnit, forward);
+      return true;
     }
+    return false;
+  }
 
-    void SetAccessibilityFocusState(bool state)
-    {
-        isAccessibilityFocused_ = state;
-    }
+  void SetActionScrollForward(
+      const ActionScrollForwardImpl &actionScrollForwardImpl) {
+    actionScrollForwardImpl_ = actionScrollForwardImpl;
+  }
+
+  void SetActionScrollForward(
+      const ActionScrollForwardWithParamImpl &actionScrollForwardImpl) {
+    actionScrollForwardWithParamImpl_ = actionScrollForwardImpl;
+  }
 
-    void SetAccessibilityGroup(bool accessibilityGroup)
-    {
-        accessibilityGroup_ = accessibilityGroup;
+  bool ActActionScrollForward(AccessibilityScrollType scrollType =
+                                  AccessibilityScrollType::SCROLL_DEFAULT) {
+    if (actionScrollForwardWithParamImpl_ == nullptr) {
+      scrollType = AccessibilityScrollType::SCROLL_DEFAULT;
     }
 
-    void SetChildTreeId(int32_t childTreeId)
-    {
-        childTreeId_ = childTreeId;
+    if ((scrollType == AccessibilityScrollType::SCROLL_DEFAULT) &&
+        (actionScrollForwardImpl_)) {
+      actionScrollForwardImpl_();
+      return true;
+    }
+
+    if (actionScrollForwardWithParamImpl_) {
+      actionScrollForwardWithParamImpl_(scrollType);
+      return true;
+    }
+    return false;
+  }
+
+  void SetActionScrollBackward(
+      const ActionScrollBackwardImpl &actionScrollBackwardImpl) {
+    actionScrollBackwardImpl_ = actionScrollBackwardImpl;
+  }
+
+  void SetActionScrollBackward(
+      const ActionScrollBackwardWithParamImpl &actionScrollBackwardImpl) {
+    actionScrollBackwardWithParamImpl_ = actionScrollBackwardImpl;
+  }
+
+  bool ActActionScrollBackward(AccessibilityScrollType scrollType =
+                                   AccessibilityScrollType::SCROLL_DEFAULT) {
+    if (actionScrollBackwardWithParamImpl_ == nullptr) {
+      scrollType = AccessibilityScrollType::SCROLL_DEFAULT;
     }
-
-    void SetChildWindowId(int32_t childWindowId)
-    {
-        childWindowId_ = childWindowId;
+
+    if ((scrollType == AccessibilityScrollType::SCROLL_DEFAULT) &&
+        (actionScrollBackwardImpl_)) {
+      actionScrollBackwardImpl_();
+      return true;
+    }
+
+    if (actionScrollBackwardWithParamImpl_) {
+      actionScrollBackwardWithParamImpl_(scrollType);
+      return true;
+    }
+    return false;
+  }
+
+  void SetActionCopy(const ActionCopyImpl &actionCopyImpl) {
+    actionCopyImpl_ = actionCopyImpl;
+  }
+
+  bool ActActionCopy() {
+    if (ActionsDefined(
+            static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_COPY))) {
+      actionsImpl_(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_COPY));
+      return true;
+    }
+    if (actionCopyImpl_) {
+      actionCopyImpl_();
+      return true;
+    }
+    return false;
+  }
+
+  void SetActionCut(const ActionCutImpl &actionCutImpl) {
+    actionCutImpl_ = actionCutImpl;
+  }
+
+  bool ActActionCut() {
+    if (ActionsDefined(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_CUT))) {
+      actionsImpl_(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_CUT));
+      return true;
     }
-
-    void SetAccessibilityText(const std::string& text)
-    {
-        accessibilityText_ = text;
+    if (actionCutImpl_) {
+      actionCutImpl_();
+      return true;
     }
+    return false;
+  }
 
-    void SetAccessibilityTextHint(const std::string& text)
-    {
-        textTypeHint_ = text;
-    }
+  void SetActionPaste(const ActionPasteImpl &actionPasteImpl) {
+    actionPasteImpl_ = actionPasteImpl;
+  }
 
-    void SetAccessibilityDescription(const std::string& accessibilityDescription)
-    {
-        accessibilityDescription_ = accessibilityDescription;
+  bool ActActionPaste() {
+    if (ActionsDefined(
+            static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_PASTE))) {
+      actionsImpl_(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_PASTE));
+      return true;
     }
-
-    bool IsAccessibilityGroup() const
-    {
-        return accessibilityGroup_;
+    if (actionPasteImpl_) {
+      actionPasteImpl_();
+      return true;
     }
+    return false;
+  }
 
-    int32_t GetChildTreeId() const
-    {
-        return childTreeId_;
-    }
+  void SetActionLongClick(const ActionLongClickImpl &actionLongClickImpl) {
+    actionLongClickImpl_ = actionLongClickImpl;
+  }
 
-    int32_t GetChildWindowId() const
-    {
-        return childWindowId_;
+  bool ActActionLongClick() {
+    if (ActionsDefined(
+            static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_LONG_CLICK))) {
+      actionsImpl_(
+          static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_LONG_CLICK));
+      return true;
     }
-
-    void SaveAccessibilityVirtualNode(const RefPtr<UINode>& node)
-    {
-        accessibilityVirtualNode_ = node;
+    if (actionLongClickImpl_) {
+      actionLongClickImpl_();
+      return true;
     }
+    return false;
+  }
 
-    RefPtr<UINode> GetAccessibilityVirtualNode()
-    {
-        return accessibilityVirtualNode_;
-    }
+  void SetActionClick(const ActionClickImpl &actionClickImpl) {
+    actionClickImpl_ = actionClickImpl;
+  }
 
-    NG::UINode* GetAccessibilityVirtualNodePtr()
-    {
-        return Referenced::RawPtr(accessibilityVirtualNode_);
+  bool ActActionClick() {
+    if (ActionsDefined(
+            static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_CLICK))) {
+      actionsImpl_(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_CLICK));
+      return true;
     }
-
-    bool HasAccessibilityVirtualNode() const
-    {
-        return accessibilityVirtualNode_ != nullptr;
+    if (actionClickImpl_) {
+      actionClickImpl_();
+      return true;
     }
+    return false;
+  }
 
-    virtual std::string GetAccessibilityText() const
-    {
-        return accessibilityText_.value_or("");
-    }
+  void SetActionSelect(const ActionSelectImpl &actionSelectImpl) {
+    actionSelectImpl_ = actionSelectImpl;
+  }
 
-    std::string GetAccessibilityDescription() const
-    {
-        return accessibilityDescription_.value_or("");
+  bool ActActionSelect() {
+    if (actionSelectImpl_) {
+      actionSelectImpl_();
+      return true;
     }
+    return false;
+  }
 
-    std::string GetTextType() const
-    {
-        return textTypeHint_.value_or("");
-    }
+  void SetActionClearSelection(
+      const ActionClearSelectionImpl &actionClearSelectionImpl) {
+    actionClearSelectionImpl_ = actionClearSelectionImpl;
+  }
 
-    class Level {
-    public:
-        inline static const std::string AUTO = "auto";
-        inline static const std::string YES_STR = "yes";
-        inline static const std::string NO_STR = "no";
-        inline static const std::string NO_HIDE_DESCENDANTS = "no-hide-descendants";
-    };
-
-    virtual std::string GetAccessibilityLevel() const
-    {
-        if (!accessibilityLevel_.has_value()) {
-            return Level::AUTO;
-        }
-        return accessibilityLevel_.value();
+  bool ActActionClearSelection() {
+    if (actionClearSelectionImpl_) {
+      actionClearSelectionImpl_();
+      return true;
     }
+    return false;
+  }
 
-    void SetAccessibilityLevel(const std::string& accessibilityLevel)
-    {
-        if (accessibilityLevel == Level::YES_STR ||
-            accessibilityLevel == Level::NO_STR ||
-            accessibilityLevel == Level::NO_HIDE_DESCENDANTS) {
-            accessibilityLevel_ = accessibilityLevel;
-        } else {
-            accessibilityLevel_ = Level::AUTO;
-        }
-    }
+  void SetOnAccessibilityFocusCallback(const OnAccessibilityFocusCallbackImpl
+                                           &onAccessibilityFocusCallbackImpl) {
+    onAccessibilityFocusCallbackImpl_ = onAccessibilityFocusCallbackImpl;
+  }
 
-    struct HoverTestDebugTraceInfo {
-        std::vector<std::unique_ptr<JsonValue>> trace;
-    };
-
-    /*
-    * Get path from root to node which hit the hoverPoint.
-    * return: path contains nodes whose border cover the hoverPoint.
-    */
-    static AccessibilityHoverTestPath HoverTest(
-        const PointF& point,
-        const RefPtr<FrameNode>& root,
-        std::unique_ptr<HoverTestDebugTraceInfo>& debugInfo
-    );
-
-    /*
-    * Judge whether a node can be accessibility focused.
-    * return: if node is accessibility focusable, return true.
-    * param: {node} should be not-null
-    */
-    static bool IsAccessibilityFocusable(const RefPtr<FrameNode>& node);
-
-    /*
-    * param: {node}, {info} should be not-null
-    */
-    static bool IsAccessibilityFocusableDebug(const RefPtr<FrameNode>& node, std::unique_ptr<JsonValue>& info);
-
-    virtual void GetExtraElementInfo(Accessibility::ExtraElementInfo& extraElementInfo) {}
-
-    void SetRelatedElementInfoCallback(const GetRelatedElementInfoImpl& getRelatedElementInfoImpl)
-    {
-        getRelatedElementInfoImpl_ = getRelatedElementInfoImpl;
-    }
-    
-    void GetAllExtraElementInfo(Accessibility::ExtraElementInfo& extraElementInfo)
-    {
-        if (getRelatedElementInfoImpl_) {
-            getRelatedElementInfoImpl_(extraElementInfo);
-        }
-        GetExtraElementInfo(extraElementInfo);
-    }
+  void OnAccessibilityFocusCallback(bool isFocus) {
+    if (onAccessibilityFocusCallbackImpl_) {
+      onAccessibilityFocusCallbackImpl_(isFocus);
+    }
+  }
 
-    void SetAccessibilityActions(uint32_t actions);
-    void ResetAccessibilityActions();
-    bool HasAccessibilityActions();
-    uint32_t GetAccessibilityActions() const;
-
-    void SetAccessibilityRole(const std::string& role);
-    void ResetAccessibilityRole();
-    bool HasAccessibilityRole();
-    std::string GetAccessibilityRole() const;
-
-    void SetActions(const ActionsImpl& actionsImpl);
-    bool ActionsDefined(uint32_t action);
-
-    void SetUserDisabled(const bool& isDisabled);
-    bool HasUserDisabled();
-    bool IsUserDisabled();
-
-    void SetUserSelected(const bool& isSelected);
-    bool HasUserSelected();
-    bool IsUserSelected();
-
-    void SetUserCheckedType(const int32_t& checkedType);
-    bool HasUserCheckedType();
-    int32_t GetUserCheckedType();
-
-    void SetUserMinValue(const int32_t& minValue);
-    bool HasUserMinValue();
-    int32_t GetUserMinValue();
-
-    void SetUserMaxValue(const int32_t& maxValue);
-    bool HasUserMaxValue();
-    int32_t GetUserMaxValue();
-
-    void SetUserCurrentValue(const int32_t& currentValue);
-    bool HasUserCurrentValue();
-    int32_t GetUserCurrentValue();
-
-    void SetUserTextValue(const std::string& textValue);
-    bool HasUserTextValue();
-    std::string GetUserTextValue();
+  bool GetAccessibilityFocusState() const { return isAccessibilityFocused_; }
+
+  void SetAccessibilityFocusState(bool state) {
+    isAccessibilityFocused_ = state;
+  }
+
+  void SetAccessibilityGroup(bool accessibilityGroup) {
+    accessibilityGroup_ = accessibilityGroup;
+  }
+
+  void SetChildTreeId(int32_t childTreeId) { childTreeId_ = childTreeId; }
+
+  void SetChildWindowId(int32_t childWindowId) {
+    childWindowId_ = childWindowId;
+  }
+
+  void SetAccessibilityText(const std::string &text) {
+    accessibilityText_ = text;
+  }
+
+  void SetAccessibilityTextHint(const std::string &text) {
+    textTypeHint_ = text;
+  }
+
+  void
+  SetAccessibilityDescription(const std::string &accessibilityDescription) {
+    accessibilityDescription_ = accessibilityDescription;
+  }
+
+  bool IsAccessibilityGroup() const { return accessibilityGroup_; }
+
+  int32_t GetChildTreeId() const { return childTreeId_; }
+
+  int32_t GetChildWindowId() const { return childWindowId_; }
+
+  void SaveAccessibilityVirtualNode(const RefPtr<UINode> &node) {
+    accessibilityVirtualNode_ = node;
+  }
+
+  RefPtr<UINode> GetAccessibilityVirtualNode() {
+    return accessibilityVirtualNode_;
+  }
+
+  NG::UINode *GetAccessibilityVirtualNodePtr() {
+    return Referenced::RawPtr(accessibilityVirtualNode_);
+  }
+
+  bool HasAccessibilityVirtualNode() const {
+    return accessibilityVirtualNode_ != nullptr;
+  }
+
+  virtual std::string GetAccessibilityText() const {
+    return accessibilityText_.value_or("");
+  }
+
+  std::string GetAccessibilityDescription() const {
+    return accessibilityDescription_.value_or("");
+  }
+
+  std::string GetTextType() const { return textTypeHint_.value_or(""); }
+
+  class Level {
+  public:
+    inline static const std::string AUTO = "auto";
+    inline static const std::string YES_STR = "yes";
+    inline static const std::string NO_STR = "no";
+    inline static const std::string NO_HIDE_DESCENDANTS = "no-hide-descendants";
+  };
+
+  virtual std::string GetAccessibilityLevel() const {
+    if (!accessibilityLevel_.has_value()) {
+      return Level::AUTO;
+    }
+    return accessibilityLevel_.value();
+  }
+
+  void SetAccessibilityLevel(const std::string &accessibilityLevel) {
+    if (accessibilityLevel == Level::YES_STR ||
+        accessibilityLevel == Level::NO_STR ||
+        accessibilityLevel == Level::NO_HIDE_DESCENDANTS) {
+      accessibilityLevel_ = accessibilityLevel;
+    } else {
+      accessibilityLevel_ = Level::AUTO;
+    }
+  }
+
+  struct HoverTestDebugTraceInfo {
+    std::vector<std::unique_ptr<JsonValue>> trace;
+  };
+
+  /*
+   * Get path from root to node which hit the hoverPoint.
+   * return: path contains nodes whose border cover the hoverPoint.
+   */
+  static AccessibilityHoverTestPath
+  HoverTest(const PointF &point, const RefPtr<FrameNode> &root,
+            std::unique_ptr<HoverTestDebugTraceInfo> &debugInfo);
+
+  /*
+   * Judge whether a node can be accessibility focused.
+   * return: if node is accessibility focusable, return true.
+   * param: {node} should be not-null
+   */
+  static bool IsAccessibilityFocusable(const RefPtr<FrameNode> &node);
+
+  /*
+   * param: {node}, {info} should be not-null
+   */
+  static bool IsAccessibilityFocusableDebug(const RefPtr<FrameNode> &node,
+                                            std::unique_ptr<JsonValue> &info);
+
+  virtual void
+  GetExtraElementInfo(Accessibility::ExtraElementInfo &extraElementInfo) {}
+
+  void SetRelatedElementInfoCallback(
+      const GetRelatedElementInfoImpl &getRelatedElementInfoImpl) {
+    getRelatedElementInfoImpl_ = getRelatedElementInfoImpl;
+  }
+
+  void
+  GetAllExtraElementInfo(Accessibility::ExtraElementInfo &extraElementInfo) {
+    if (getRelatedElementInfoImpl_) {
+      getRelatedElementInfoImpl_(extraElementInfo);
+    }
+    GetExtraElementInfo(extraElementInfo);
+  }
+
+  void SetAccessibilityActions(uint32_t actions);
+  void ResetAccessibilityActions();
+  bool HasAccessibilityActions();
+  uint32_t GetAccessibilityActions() const;
+
+  void SetAccessibilityRole(const std::string &role);
+  void ResetAccessibilityRole();
+  bool HasAccessibilityRole();
+  std::string GetAccessibilityRole() const;
+
+  void SetActions(const ActionsImpl &actionsImpl);
+  bool ActionsDefined(uint32_t action);
+
+  void SetUserDisabled(const bool &isDisabled);
+  bool HasUserDisabled();
+  bool IsUserDisabled();
+
+  void SetUserSelected(const bool &isSelected);
+  bool HasUserSelected();
+  bool IsUserSelected();
+
+  void SetUserCheckedType(const int32_t &checkedType);
+  bool HasUserCheckedType();
+  int32_t GetUserCheckedType();
+
+  void SetUserMinValue(const int32_t &minValue);
+  bool HasUserMinValue();
+  int32_t GetUserMinValue();
+
+  void SetUserMaxValue(const int32_t &maxValue);
+  bool HasUserMaxValue();
+  int32_t GetUserMaxValue();
+
+  void SetUserCurrentValue(const int32_t &currentValue);
+  bool HasUserCurrentValue();
+  int32_t GetUserCurrentValue();
+
+  void SetUserTextValue(const std::string &textValue);
+  bool HasUserTextValue();
+  std::string GetUserTextValue();
 
 private:
-    // node should be not-null
-    static bool HoverTestRecursive(
-        const PointF& parentPoint,
-        const RefPtr<FrameNode>& node,
-        AccessibilityHoverTestPath& path,
-        std::unique_ptr<HoverTestDebugTraceInfo>& debugInfo,
-        bool& ancestorGroupFlag
-    );
+  // node should be not-null
+  static bool
+  HoverTestRecursive(const PointF &parentPoint, const RefPtr<FrameNode> &node,
+                     AccessibilityHoverTestPath &path,
+                     std::unique_ptr<HoverTestDebugTraceInfo> &debugInfo,
+                     bool &ancestorGroupFlag);
 
-    struct RecursiveParam {
-        bool hitTarget;
-        bool ancestorGroupFlag;
-    };
+  struct RecursiveParam {
+    bool hitTarget;
+    bool ancestorGroupFlag;
+  };
 
-    static bool ProcessHoverTestRecursive(const PointF& noOffsetPoint, const RefPtr<FrameNode>& node,
-        AccessibilityHoverTestPath& path, std::unique_ptr<HoverTestDebugTraceInfo>& debugInfo,
-        RecursiveParam recursiveParam);
+  static bool
+  ProcessHoverTestRecursive(const PointF &noOffsetPoint,
+                            const RefPtr<FrameNode> &node,
+                            AccessibilityHoverTestPath &path,
+                            std::unique_ptr<HoverTestDebugTraceInfo> &debugInfo,
+                            RecursiveParam recursiveParam);
 
-    static std::unique_ptr<JsonValue> CreateNodeSearchInfo(const RefPtr<FrameNode>& node, const PointF& parentPoint,
-        bool& ancestorGroupFlag);
+  static std::unique_ptr<JsonValue>
+  CreateNodeSearchInfo(const RefPtr<FrameNode> &node, const PointF &parentPoint,
+                       bool &ancestorGroupFlag);
 
-    /*
-    * Get whether node and its children should be searched.
-    * return: first: node itself should be searched.
-    *         second: children of node should be searched.
-    * param: {node} should be not-null
-    */
-    static std::tuple<bool, bool, bool> GetSearchStrategy(const RefPtr<FrameNode>& node, bool& ancestorGroupFlag);
+  /*
+   * Get whether node and its children should be searched.
+   * return: first: node itself should be searched.
+   *         second: children of node should be searched.
+   * param: {node} should be not-null
+   */
+  static std::tuple<bool, bool, bool>
+  GetSearchStrategy(const RefPtr<FrameNode> &node, bool &ancestorGroupFlag);
 
-    void GetGroupTextRecursive(bool forceGetChildren, std::string& text) const;
+  void GetGroupTextRecursive(bool forceGetChildren, std::string &text) const;
 
-    bool HasAccessibilityTextOrDescription() const;
+  bool HasAccessibilityTextOrDescription() const;
 
-    bool HasAction() const;
+  bool HasAction() const;
 
 protected:
-    virtual void SetSpecificSupportAction() {}
-    std::optional<std::string> propText_;
-    WeakPtr<FrameNode> host_;
-    uint64_t supportActions_ = 0;
-    ActionSetTextImpl actionSetTextImpl_;
-    ActionSetSelectionImpl actionSetSelectionImpl_;
-    ActionMoveTextImpl actionMoveTextImpl_;
-    ActionScrollForwardImpl actionScrollForwardImpl_;
-    ActionScrollForwardWithParamImpl actionScrollForwardWithParamImpl_;
-    ActionScrollBackwardImpl actionScrollBackwardImpl_;
-    ActionScrollBackwardWithParamImpl actionScrollBackwardWithParamImpl_;
-    ActionCopyImpl actionCopyImpl_;
-    ActionCutImpl actionCutImpl_;
-    ActionPasteImpl actionPasteImpl_;
-    ActionSelectImpl actionSelectImpl_;
-    ActionClearSelectionImpl actionClearSelectionImpl_;
-    ActionSetCursorIndexImpl actionSetCursorIndexImpl_;
-    ActionGetCursorIndexImpl actionGetCursorIndexImpl_;
-    ActionClickImpl actionClickImpl_;
-    ActionLongClickImpl actionLongClickImpl_;
-    ActionsImpl actionsImpl_;
-    OnAccessibilityFocusCallbackImpl onAccessibilityFocusCallbackImpl_;
-    GetRelatedElementInfoImpl getRelatedElementInfoImpl_;
-    bool isAccessibilityFocused_ = false;
-    bool accessibilityGroup_ = false;
-    int32_t childTreeId_ = -1;
-    int32_t childWindowId_ = 0;
-    RefPtr<UINode> accessibilityVirtualNode_;
-    std::optional<std::string> accessibilityText_;
-    std::optional<std::string> accessibilityDescription_;
-    std::optional<std::string> accessibilityLevel_;
-    std::optional<std::string> textTypeHint_;
-    std::optional<uint32_t> accessibilityActions_;
-    std::optional<std::string> accessibilityRole_;
-    ACE_DISALLOW_COPY_AND_MOVE(AccessibilityProperty);
+  virtual void SetSpecificSupportAction() {}
+  std::optional<std::string> propText_;
+  WeakPtr<FrameNode> host_;
+  uint64_t supportActions_ = 0;
+  ActionSetTextImpl actionSetTextImpl_;
+  ActionSetSelectionImpl actionSetSelectionImpl_;
+  ActionMoveTextImpl actionMoveTextImpl_;
+  ActionScrollForwardImpl actionScrollForwardImpl_;
+  ActionScrollForwardWithParamImpl actionScrollForwardWithParamImpl_;
+  ActionScrollBackwardImpl actionScrollBackwardImpl_;
+  ActionScrollBackwardWithParamImpl actionScrollBackwardWithParamImpl_;
+  ActionCopyImpl actionCopyImpl_;
+  ActionCutImpl actionCutImpl_;
+  ActionPasteImpl actionPasteImpl_;
+  ActionSelectImpl actionSelectImpl_;
+  ActionClearSelectionImpl actionClearSelectionImpl_;
+  ActionSetCursorIndexImpl actionSetCursorIndexImpl_;
+  ActionGetCursorIndexImpl actionGetCursorIndexImpl_;
+  ActionClickImpl actionClickImpl_;
+  ActionLongClickImpl actionLongClickImpl_;
+  ActionsImpl actionsImpl_;
+  OnAccessibilityFocusCallbackImpl onAccessibilityFocusCallbackImpl_;
+  GetRelatedElementInfoImpl getRelatedElementInfoImpl_;
+  bool isAccessibilityFocused_ = false;
+  bool accessibilityGroup_ = false;
+  int32_t childTreeId_ = -1;
+  int32_t childWindowId_ = 0;
+  RefPtr<UINode> accessibilityVirtualNode_;
+  std::optional<std::string> accessibilityText_;
+  std::optional<std::string> accessibilityDescription_;
+  std::optional<std::string> accessibilityLevel_;
+  std::optional<std::string> textTypeHint_;
+  std::optional<uint32_t> accessibilityActions_;
+  std::optional<std::string> accessibilityRole_;
+  ACE_DISALLOW_COPY_AND_MOVE(AccessibilityProperty);
 
-    std::optional<bool> isDisabled_;
-    std::optional<bool> isSelected_;
-    std::optional<int32_t> checkedType_;
+  std::optional<bool> isDisabled_;
+  std::optional<bool> isSelected_;
+  std::optional<int32_t> checkedType_;
 
-    std::optional<int32_t> minValue_;
-    std::optional<int32_t> maxValue_;
-    std::optional<int32_t> currentValue_;
-    std::optional<std::string> textValue_;
+  std::optional<int32_t> minValue_;
+  std::optional<int32_t> maxValue_;
+  std::optional<int32_t> currentValue_;
+  std::optional<std::string> textValue_;
 };
 } // namespace OHOS::Ace::NG
 

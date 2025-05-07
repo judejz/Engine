@@ -17,16 +17,16 @@
 #define FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_UTILS_H
 
 #ifdef WINDOWS_PLATFORM
-#include <winsock2.h>
 #include <windows.h>
+#include <winsock2.h>
 using LIBHANDLE = HMODULE;
 #define LOADLIB(libPath) LoadLibrary(libPath)
 #define FREELIB(libHandle) FreeLibrary(libHandle)
 #define LOADSYM(libHandle, symbol) GetProcAddress(libHandle, symbol)
 #else
 #include <dlfcn.h>
-using LIBHANDLE = void*;
-#define LOADLIB(libPath) dlopen(libPath, RTLD_LAZY|RTLD_LOCAL)
+using LIBHANDLE = void *;
+#define LOADLIB(libPath) dlopen(libPath, RTLD_LAZY | RTLD_LOCAL)
 #define FREELIB(libHandle) dlclose(libHandle)
 #define LOADSYM(libHandle, symbol) dlsym(libHandle, symbol)
 #endif

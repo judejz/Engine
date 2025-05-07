@@ -27,69 +27,75 @@ namespace OHOS::NetManagerStandard {
 
 class NetConnectionImpl final {
 public:
-    bool hasNetSpecifier_;
+  bool hasNetSpecifier_;
 
-    bool hasTimeout_;
+  bool hasTimeout_;
 
-    NetManagerStandard::NetSpecifier netSpecifier_;
+  NetManagerStandard::NetSpecifier netSpecifier_;
 
-    uint32_t timeout_;
+  uint32_t timeout_;
 
-    std::vector<std::function<void(int32_t)>> netAvailible;
+  std::vector<std::function<void(int32_t)>> netAvailible;
 
-    std::vector<std::function<void(int32_t, bool)>> netBlockStatusChange;
+  std::vector<std::function<void(int32_t, bool)>> netBlockStatusChange;
 
-    std::vector<std::function<void(CNetCapabilityInfo)>> netCapabilitiesChange;
+  std::vector<std::function<void(CNetCapabilityInfo)>> netCapabilitiesChange;
 
-    std::vector<std::function<void(int32_t, CConnectionProperties)>> netConnectionPropertiesChange;
+  std::vector<std::function<void(int32_t, CConnectionProperties)>>
+      netConnectionPropertiesChange;
 
-    std::vector<std::function<void(int32_t)>> netLost;
+  std::vector<std::function<void(int32_t)>> netLost;
 
-    std::vector<std::function<void()>> netUnavailable;
+  std::vector<std::function<void()>> netUnavailable;
 
 public:
-    [[nodiscard]] sptr<OHOS::NetManagerStandard::ConnectionCallbackObserver> GetObserver() const;
+  [[nodiscard]] sptr<OHOS::NetManagerStandard::ConnectionCallbackObserver>
+  GetObserver() const;
 
-    static NetConnectionImpl *MakeNetConnection();
+  static NetConnectionImpl *MakeNetConnection();
 
-    static void DeleteNetConnection(OHOS::NetManagerStandard::NetConnectionImpl *netConnection);
+  static void DeleteNetConnection(
+      OHOS::NetManagerStandard::NetConnectionImpl *netConnection);
 
 private:
-    sptr<ConnectionCallbackObserver> observer_;
+  sptr<ConnectionCallbackObserver> observer_;
 
-    explicit NetConnectionImpl();
+  explicit NetConnectionImpl();
 
-    ~NetConnectionImpl() = default;
+  ~NetConnectionImpl() = default;
 };
 
 class NetConnectionProxy : public OHOS::FFI::FFIData {
-    DECL_TYPE(NetConnectionProxy, OHOS::FFI::FFIData);
+  DECL_TYPE(NetConnectionProxy, OHOS::FFI::FFIData);
+
 public:
-    NetConnectionProxy(CNetSpecifier specifier, uint32_t timeout);
+  NetConnectionProxy(CNetSpecifier specifier, uint32_t timeout);
 
-    int32_t RegisterCallback();
+  int32_t RegisterCallback();
 
-    int32_t UnregisterCallback();
+  int32_t UnregisterCallback();
 
-    void OnNetAvailible(void (*callback)(int32_t));
+  void OnNetAvailible(void (*callback)(int32_t));
 
-    void OnNetBlockStatusChange(void (*callback)(int32_t, bool));
+  void OnNetBlockStatusChange(void (*callback)(int32_t, bool));
 
-    void OnNetCapabilitiesChange(void (*callback)(CNetCapabilityInfo));
+  void OnNetCapabilitiesChange(void (*callback)(CNetCapabilityInfo));
 
-    void OnNetConnectionPropertiesChange(void (*callback)(int32_t, CConnectionProperties));
+  void OnNetConnectionPropertiesChange(void (*callback)(int32_t,
+                                                        CConnectionProperties));
 
-    void OnNetLost(void (*callback)(int32_t));
+  void OnNetLost(void (*callback)(int32_t));
 
-    void OnNetUnavailable(void (*callback)());
+  void OnNetUnavailable(void (*callback)());
 
-    void Release();
+  void Release();
 
 private:
-    NetConnectionImpl *netConn_;
+  NetConnectionImpl *netConn_;
 };
 
-extern std::map<OHOS::NetManagerStandard::ConnectionCallbackObserver *, OHOS::NetManagerStandard::NetConnectionImpl *>
+extern std::map<OHOS::NetManagerStandard::ConnectionCallbackObserver *,
+                OHOS::NetManagerStandard::NetConnectionImpl *>
     NET_CONNECTIONS;
 extern std::mutex g_netConnectionsMutex;
 } // namespace OHOS::NetManagerStandard

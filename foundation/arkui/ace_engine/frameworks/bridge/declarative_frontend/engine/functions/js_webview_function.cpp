@@ -16,10 +16,9 @@
 #include "frameworks/bridge/declarative_frontend/engine/functions/js_webview_function.h"
 
 namespace OHOS::Ace::Framework {
-void JsWebViewFunction::Execute(const std::string& result)
-{
-    JSRef<JSVal> params[1];
-    params[0] = JSRef<JSVal>::Make(ToJSValue(result));
-    JsFunction::ExecuteJS(1, params);
+void JsWebViewFunction::Execute(const std::string &result) {
+  JSRef<JSVal> params[1];
+  params[0] = JSRef<JSVal>::Make(ToJSValue(result));
+  JsFunction::ExecuteJS(1, params);
 }
 } // namespace OHOS::Ace::Framework

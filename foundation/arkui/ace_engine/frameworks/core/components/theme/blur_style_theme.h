@@ -26,28 +26,32 @@ enum class BlurStyle;
 enum class ThemeColorMode;
 
 class BlurStyleTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(BlurStyleTheme, Theme);
+  DECLARE_ACE_TYPE(BlurStyleTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
-        RefPtr<BlurStyleTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
+    RefPtr<BlurStyleTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const;
 
-    private:
-        void ParsePattern(const RefPtr<ThemeStyle>& themeStyle, const RefPtr<BlurStyleTheme>& theme) const;
-        BlurParameter ParseBlurParam(const RefPtr<ThemeStyle>& themeStyle, const std::string& name, bool isDark) const;
-    };
-    ~BlurStyleTheme() override = default;
-    std::optional<BlurParameter> GetBlurParameter(BlurStyle style, ThemeColorMode colorMode) const;
+  private:
+    void ParsePattern(const RefPtr<ThemeStyle> &themeStyle,
+                      const RefPtr<BlurStyleTheme> &theme) const;
+    BlurParameter ParseBlurParam(const RefPtr<ThemeStyle> &themeStyle,
+                                 const std::string &name, bool isDark) const;
+  };
+  ~BlurStyleTheme() override = default;
+  std::optional<BlurParameter> GetBlurParameter(BlurStyle style,
+                                                ThemeColorMode colorMode) const;
 
 protected:
-    BlurStyleTheme() = default;
+  BlurStyleTheme() = default;
 
 private:
-    static uint32_t GetKeyOfBlurStyle(BlurStyle style, ThemeColorMode colorMode);
-    std::unordered_map<uint32_t, BlurParameter> blurParams_;
+  static uint32_t GetKeyOfBlurStyle(BlurStyle style, ThemeColorMode colorMode);
+  std::unordered_map<uint32_t, BlurParameter> blurParams_;
 };
 
 } // namespace OHOS::Ace

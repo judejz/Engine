@@ -20,29 +20,29 @@
 #include "core/components/qrcode/qrcode_component.h"
 
 namespace OHOS::Ace::Framework {
-void QRCodeModelImpl::Create(const std::string& value)
-{
-    RefPtr<QrcodeComponent> qrcode = AceType::MakeRefPtr<OHOS::Ace::QrcodeComponent>();
-    qrcode->SetValue(value);
-    qrcode->SetQrcodeColor(Color::BLACK);
-    qrcode->SetBackgroundColor(Color::WHITE);
-    ViewStackProcessor::GetInstance()->ClaimElementId(qrcode);
-    ViewStackProcessor::GetInstance()->Push(qrcode);
+void QRCodeModelImpl::Create(const std::string &value) {
+  RefPtr<QrcodeComponent> qrcode =
+      AceType::MakeRefPtr<OHOS::Ace::QrcodeComponent>();
+  qrcode->SetValue(value);
+  qrcode->SetQrcodeColor(Color::BLACK);
+  qrcode->SetBackgroundColor(Color::WHITE);
+  ViewStackProcessor::GetInstance()->ClaimElementId(qrcode);
+  ViewStackProcessor::GetInstance()->Push(qrcode);
 }
 
-void QRCodeModelImpl::SetQRCodeColor(const Color& color)
-{
-    auto qrcode = AceType::DynamicCast<QrcodeComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (qrcode) {
-        qrcode->SetQrcodeColor(color);
-    }
+void QRCodeModelImpl::SetQRCodeColor(const Color &color) {
+  auto qrcode = AceType::DynamicCast<QrcodeComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (qrcode) {
+    qrcode->SetQrcodeColor(color);
+  }
 }
 
-void QRCodeModelImpl::SetQRBackgroundColor(const Color& color)
-{
-    auto qrcode = AceType::DynamicCast<QrcodeComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
-    if (qrcode) {
-        qrcode->SetBackgroundColor(color);
-    }
+void QRCodeModelImpl::SetQRBackgroundColor(const Color &color) {
+  auto qrcode = AceType::DynamicCast<QrcodeComponent>(
+      ViewStackProcessor::GetInstance()->GetMainComponent());
+  if (qrcode) {
+    qrcode->SetBackgroundColor(color);
+  }
 }
 } // namespace OHOS::Ace::Framework

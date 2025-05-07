@@ -28,78 +28,76 @@ namespace OHOS::Ace::Framework {
 
 class JSViewStackProcessor {
 public:
-    JSViewStackProcessor() = default;
-    ~JSViewStackProcessor() = default;
+  JSViewStackProcessor() = default;
+  ~JSViewStackProcessor() = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static VisualState StringToVisualState(const std::string& stateString);
+  static void JSBind(BindingTarget globalObj);
+  static VisualState StringToVisualState(const std::string &stateString);
 
-    static ElementIdType JsAllocateNewElmetIdForNextComponent()
-    {
-        return ElementRegister::GetInstance()->MakeUniqueId();
+  static ElementIdType JsAllocateNewElmetIdForNextComponent() {
+    return ElementRegister::GetInstance()->MakeUniqueId();
+  }
+
+  static void JsStartGetAccessRecordingFor(ElementIdType elmtId);
+
+  static int32_t JsGetElmtIdToAccountFor();
+
+  static void JsSetElmtIdToAccountFor(ElementIdType elmtId);
+
+  static void JsStopGetAccessRecording();
+
+  static void JsImplicitPopBeforeContinue();
+
+  /**
+   * Returns a globally unique id from ElementRegister
+   * JS signatire: MakeUniqueId() : number
+   */
+  static void JSMakeUniqueId(const JSCallbackInfo &info);
+
+  static void SetViewMap(const std::string &viewId,
+                         const JSRef<JSObject> &jsView) {
+    if (viewMap_.find(viewId) != viewMap_.end()) {
+      LOGW("jsView already exists for viewId: %{public}s", viewId.c_str());
+      return;
     }
 
-    static void JsStartGetAccessRecordingFor(ElementIdType elmtId);
+    viewMap_.emplace(viewId, jsView);
+  }
 
-    static int32_t JsGetElmtIdToAccountFor();
-
-    static void JsSetElmtIdToAccountFor(ElementIdType elmtId);
-
-    static void JsStopGetAccessRecording();
-
-    static void JsImplicitPopBeforeContinue();
-
-    /**
-     * Returns a globally unique id from ElementRegister
-     * JS signatire: MakeUniqueId() : number
-     */
-    static void JSMakeUniqueId(const JSCallbackInfo& info);
-
-    static void SetViewMap(const std::string& viewId, const JSRef<JSObject>& jsView)
-    {
-        if (viewMap_.find(viewId) != viewMap_.end()) {
-            LOGW("jsView already exists for viewId: %{public}s", viewId.c_str());
-            return;
-        }
-
-        viewMap_.emplace(viewId, jsView);
+  static JSRef<JSObject> GetViewById(const std::string viewId) {
+    auto it = viewMap_.find(viewId);
+    if (it == viewMap_.end()) {
+      LOGW("get view failed with viewId:%{public}s", viewId.c_str());
+      return JSRef<JSObject>::New();
     }
+    LOGI("get view success with viewId:%{public}s", viewId.c_str());
+    return it->second;
+  }
 
-    static JSRef<JSObject> GetViewById(const std::string viewId)
-    {
-        auto it = viewMap_.find(viewId);
-        if (it == viewMap_.end()) {
-            LOGW("get view failed with viewId:%{public}s", viewId.c_str());
-            return JSRef<JSObject>::New();
-        }
-        LOGI("get view success with viewId:%{public}s", viewId.c_str());
-        return it->second;
-    }
+  /**
+   * return true of current Container uses new Pipeline
+   */
+  static bool JsUsesNewPipeline();
 
-    /**
-     * return true of current Container uses new Pipeline
-     */
-    static bool JsUsesNewPipeline();
+  /**
+   * return the API version specified in the manifest.json
+   */
+  static int32_t JsGetApiVersion();
 
-    /**
-     * return the API version specified in the manifest.json
-    */
-    static int32_t JsGetApiVersion();
+  /**
+   * Gets framenode and pushes to VSP.
+   */
+  static void JsGetAndPushFrameNode(const JSCallbackInfo &info);
 
-    /**
-     * Gets framenode and pushes to VSP.
-    */
-    static void JsGetAndPushFrameNode(const JSCallbackInfo& info);
-
-    /*
-     move deleted elmtIds from C+ ElementRegistry to this component.
-     JS caller must allocate empty Array<number> and provide as param
-    */
-    static void JsMoveDeletedElmtIds(const JSCallbackInfo& info);
+  /*
+   move deleted elmtIds from C+ ElementRegistry to this component.
+   JS caller must allocate empty Array<number> and provide as param
+  */
+  static void JsMoveDeletedElmtIds(const JSCallbackInfo &info);
 
 private:
-    static void JSVisualState(const JSCallbackInfo& info);
-    static std::map<std::string, JSRef<JSObject>> viewMap_;
+  static void JSVisualState(const JSCallbackInfo &info);
+  static std::map<std::string, JSRef<JSObject>> viewMap_;
 };
 
 } // namespace OHOS::Ace::Framework

@@ -23,11 +23,11 @@ namespace OHOS::Ace {
 using ThemeType = AceType::IdType;
 
 class Theme : public virtual AceType {
-    DECLARE_ACE_TYPE(Theme, AceType);
+  DECLARE_ACE_TYPE(Theme, AceType);
 
 public:
-    Theme() = default;
-    ~Theme() override = default;
+  Theme() = default;
+  ~Theme() override = default;
 };
 
 } // namespace OHOS::Ace

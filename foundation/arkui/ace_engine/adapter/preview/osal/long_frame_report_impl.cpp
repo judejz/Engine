@@ -16,12 +16,7 @@
 #include "base/longframe/long_frame_report.h"
 
 namespace OHOS::Ace {
-void ILongFrame::ReportStartEvent()
-{
-    reporter = nullptr;
-}
+void ILongFrame::ReportStartEvent() { reporter = nullptr; }
 
-void ILongFrame::ReportEndEvent()
-{
-}
+void ILongFrame::ReportEndEvent() {}
 } // namespace OHOS::Ace

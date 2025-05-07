@@ -17,8 +17,8 @@
 #define REGION_IMPL_H
 
 #include "base_impl.h"
-#include "utils/rect.h"
 #include "draw/path.h"
+#include "utils/rect.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -28,21 +28,21 @@ enum class RegionOp;
 
 class RegionImpl : public BaseImpl {
 public:
-    RegionImpl() {}
-    ~RegionImpl() override {}
-    virtual bool Contains(int32_t x, int32_t y) const = 0;
-    virtual bool SetRect(const RectI& rectI) = 0;
-    virtual bool SetPath(const Path& path, const Region& clip) = 0;
-    virtual bool GetBoundaryPath(Path* path) const = 0;
-    virtual bool IsIntersects(const Region& other) const = 0;
-    virtual bool IsEmpty() const = 0;
-    virtual bool IsRect() const = 0;
-    virtual bool IsRegionContained(const Region& other) const = 0;
-    virtual bool Op(const Region& region, const RegionOp op) = 0;
-    virtual bool QuickReject(const RectI& rectI) const = 0;
-    virtual void Clone(const Region& other) = 0;
-    virtual std::shared_ptr<Data> Serialize() const = 0;
-    virtual bool Deserialize(std::shared_ptr<Data> data) = 0;
+  RegionImpl() {}
+  ~RegionImpl() override {}
+  virtual bool Contains(int32_t x, int32_t y) const = 0;
+  virtual bool SetRect(const RectI &rectI) = 0;
+  virtual bool SetPath(const Path &path, const Region &clip) = 0;
+  virtual bool GetBoundaryPath(Path *path) const = 0;
+  virtual bool IsIntersects(const Region &other) const = 0;
+  virtual bool IsEmpty() const = 0;
+  virtual bool IsRect() const = 0;
+  virtual bool IsRegionContained(const Region &other) const = 0;
+  virtual bool Op(const Region &region, const RegionOp op) = 0;
+  virtual bool QuickReject(const RectI &rectI) const = 0;
+  virtual void Clone(const Region &other) = 0;
+  virtual std::shared_ptr<Data> Serialize() const = 0;
+  virtual bool Deserialize(std::shared_ptr<Data> data) = 0;
 };
 } // namespace Drawing
 } // namespace Rosen

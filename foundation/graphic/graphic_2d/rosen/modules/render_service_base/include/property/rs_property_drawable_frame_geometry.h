@@ -23,36 +23,43 @@
 namespace OHOS::Rosen {
 class RSFrameGeometryDrawable : public RSPropertyDrawable {
 public:
-    explicit RSFrameGeometryDrawable() = default;
-    ~RSFrameGeometryDrawable() override = default;
-    void Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const override;
+  explicit RSFrameGeometryDrawable() = default;
+  ~RSFrameGeometryDrawable() override = default;
+  void Draw(const RSRenderContent &content,
+            RSPaintFilterCanvas &canvas) const override;
 
-    static RSPropertyDrawable::DrawablePtr Generate(const RSRenderContent& content);
+  static RSPropertyDrawable::DrawablePtr
+  Generate(const RSRenderContent &content);
 };
 
 // ============================================================================
 // ClipFrame
 class RSClipFrameDrawable : public RSPropertyDrawable {
 public:
-    explicit RSClipFrameDrawable() = default;
-    ~RSClipFrameDrawable() override = default;
-    void Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const override;
+  explicit RSClipFrameDrawable() = default;
+  ~RSClipFrameDrawable() override = default;
+  void Draw(const RSRenderContent &content,
+            RSPaintFilterCanvas &canvas) const override;
 
-    static RSPropertyDrawable::DrawablePtr Generate(const RSRenderContent& content);
+  static RSPropertyDrawable::DrawablePtr
+  Generate(const RSRenderContent &content);
 };
 
 // ============================================================================
 //
 class RSColorFilterDrawable : public RSPropertyDrawable {
 public:
-    explicit RSColorFilterDrawable(Drawing::Brush&& brush) : brush_(std::move(brush)) {}
-    ~RSColorFilterDrawable() override = default;
-    void Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const override;
-    static RSPropertyDrawable::DrawablePtr Generate(const RSRenderContent& content);
-    bool Update(const RSRenderContent& content) override;
+  explicit RSColorFilterDrawable(Drawing::Brush &&brush)
+      : brush_(std::move(brush)) {}
+  ~RSColorFilterDrawable() override = default;
+  void Draw(const RSRenderContent &content,
+            RSPaintFilterCanvas &canvas) const override;
+  static RSPropertyDrawable::DrawablePtr
+  Generate(const RSRenderContent &content);
+  bool Update(const RSRenderContent &content) override;
 
 private:
-    Drawing::Brush brush_;
+  Drawing::Brush brush_;
 };
 } // namespace OHOS::Rosen
 #endif // RENDER_SERVICE_BASE_PROPERTY_RS_PROPERTY_DRAWABLE_FRAME_GEOMETRY_H

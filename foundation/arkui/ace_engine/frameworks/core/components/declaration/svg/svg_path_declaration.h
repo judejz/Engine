@@ -21,36 +21,38 @@
 namespace OHOS::Ace {
 
 struct SvgPathAttribute : SvgBaseAttribute {
-    std::string d;
+  std::string d;
 };
 
 class SvgPathDeclaration : public SvgBaseDeclaration {
-    DECLARE_ACE_TYPE(SvgPathDeclaration, SvgBaseDeclaration);
+  DECLARE_ACE_TYPE(SvgPathDeclaration, SvgBaseDeclaration);
 
 public:
-    SvgPathDeclaration() = default;
-    ~SvgPathDeclaration() override = default;
-    void InitializeStyle() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
+  SvgPathDeclaration() = default;
+  ~SvgPathDeclaration() override = default;
+  void InitializeStyle() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
 
-    void SetD(const std::string& d)
-    {
-        auto& attribute = MaybeResetAttribute<SvgPathAttribute>(AttributeTag::SPECIALIZED_ATTR);
-        attribute.d = d;
-    }
+  void SetD(const std::string &d) {
+    auto &attribute =
+        MaybeResetAttribute<SvgPathAttribute>(AttributeTag::SPECIALIZED_ATTR);
+    attribute.d = d;
+  }
 
-    const std::string& GetD() const
-    {
-        auto& attribute = static_cast<SvgPathAttribute&>(GetAttribute(AttributeTag::SPECIALIZED_ATTR));
-        return attribute.d;
-    }
+  const std::string &GetD() const {
+    auto &attribute = static_cast<SvgPathAttribute &>(
+        GetAttribute(AttributeTag::SPECIALIZED_ATTR));
+    return attribute.d;
+  }
 
 protected:
-    void InitSpecialized() override;
+  void InitSpecialized() override;
 
 private:
-    bool SetSpecializedValue(const std::pair<std::string, std::string>& attr);
+  bool SetSpecializedValue(const std::pair<std::string, std::string> &attr);
 };
 
 } // namespace OHOS::Ace

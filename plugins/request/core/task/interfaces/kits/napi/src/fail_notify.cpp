@@ -29,42 +29,45 @@ std::map<Reason, DownloadErrorCode> FailNotify::failMap_ = {
     {UNSUPPORT_RANGE_REQUEST, ERROR_UNKNOWN},
 };
 
-FailNotify::FailNotify(napi_env env, napi_value cb, Version version, Action action)
-    : JsNotify(env, cb, version, action)
-{
-}
+FailNotify::FailNotify(napi_env env, napi_value cb, Version version,
+                       Action action)
+    : JsNotify(env, cb, version, action) {}
 
-void FailNotify::HandleCallback(napi_env env, napi_value cb, const std::string& param)
-{
-    REQUEST_HILOGI("FailNotify::HandleCallback start");
-    auto infoJson = nlohmann::json::parse(param.c_str(), nullptr, false);
-    if (infoJson.is_null() || infoJson.is_discarded()) {
-        REQUEST_HILOGE("invalid json of task info");
-        return;
-    }
-    auto info = infoJson.get<TaskInfo>();
-    napi_value callbackResult = nullptr;
-    napi_value callbackValues[NapiUtils::TWO_ARG] = { 0 };
-    if (version_ == Version::API9) {
-        if (action_ == Action::UPLOAD) {
-            callbackValues[NapiUtils::FIRST_ARGV] = NapiUtils::Convert2JSValue(env, info.taskStates);
-        } else {
-            DownloadErrorCode errCode = ERROR_UNKNOWN;
-            if (info.progress.state == State::FAILED) {
-                auto it = failMap_.find(info.code);
-                if (it != failMap_.end()) {
-                    errCode = it->second;
-                }
-            }
-            callbackValues[NapiUtils::FIRST_ARGV] = NapiUtils::Convert2JSValue(env, errCode);
-        }
-        napi_call_function(env, nullptr, cb, NapiUtils::ONE_ARG, callbackValues, &callbackResult);
+void FailNotify::HandleCallback(napi_env env, napi_value cb,
+                                const std::string &param) {
+  REQUEST_HILOGI("FailNotify::HandleCallback start");
+  auto infoJson = nlohmann::json::parse(param.c_str(), nullptr, false);
+  if (infoJson.is_null() || infoJson.is_discarded()) {
+    REQUEST_HILOGE("invalid json of task info");
+    return;
+  }
+  auto info = infoJson.get<TaskInfo>();
+  napi_value callbackResult = nullptr;
+  napi_value callbackValues[NapiUtils::TWO_ARG] = {0};
+  if (version_ == Version::API9) {
+    if (action_ == Action::UPLOAD) {
+      callbackValues[NapiUtils::FIRST_ARGV] =
+          NapiUtils::Convert2JSValue(env, info.taskStates);
     } else {
-        auto jsProgress = NapiUtils::Convert2JSValue(env, info.progress);
-        callbackValues[NapiUtils::FIRST_ARGV] = jsProgress;
-        napi_call_function(env, nullptr, cb, NapiUtils::ONE_ARG, callbackValues, &callbackResult);
+      DownloadErrorCode errCode = ERROR_UNKNOWN;
+      if (info.progress.state == State::FAILED) {
+        auto it = failMap_.find(info.code);
+        if (it != failMap_.end()) {
+          errCode = it->second;
+        }
+      }
+      callbackValues[NapiUtils::FIRST_ARGV] =
+          NapiUtils::Convert2JSValue(env, errCode);
     }
+    napi_call_function(env, nullptr, cb, NapiUtils::ONE_ARG, callbackValues,
+                       &callbackResult);
+  } else {
+    auto jsProgress = NapiUtils::Convert2JSValue(env, info.progress);
+    callbackValues[NapiUtils::FIRST_ARGV] = jsProgress;
+    napi_call_function(env, nullptr, cb, NapiUtils::ONE_ARG, callbackValues,
+                       &callbackResult);
+  }
 
-    REQUEST_HILOGI("FailNotify::HandleCallback end");
+  REQUEST_HILOGI("FailNotify::HandleCallback end");
 }
-}
+} // namespace OHOS::Plugin::Request

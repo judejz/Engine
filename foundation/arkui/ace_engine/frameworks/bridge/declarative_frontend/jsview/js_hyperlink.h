@@ -25,13 +25,13 @@ namespace OHOS::Ace::Framework {
 
 class JSHyperlink : public JSViewAbstract, public JSInteractableView {
 public:
-    static void JSBind(BindingTarget globalObj);
+  static void JSBind(BindingTarget globalObj);
 
-    static void Create(const JSCallbackInfo& args);
-    static void SetColor(const JSCallbackInfo& info);
-    static void Pop();
-    static void JsSetDraggable(bool draggable);
-    static void JsResponseRegion(const JSCallbackInfo& info);
+  static void Create(const JSCallbackInfo &args);
+  static void SetColor(const JSCallbackInfo &info);
+  static void Pop();
+  static void JsSetDraggable(bool draggable);
+  static void JsResponseRegion(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

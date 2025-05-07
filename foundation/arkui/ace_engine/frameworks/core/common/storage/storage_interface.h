@@ -24,18 +24,16 @@ namespace OHOS::Ace {
 
 class StorageInterface {
 public:
-    virtual ~StorageInterface() = default;
+  virtual ~StorageInterface() = default;
 
-    virtual RefPtr<Storage> GetStorage() const
-    {
-        return nullptr;
-    }
+  virtual RefPtr<Storage> GetStorage() const { return nullptr; }
 
-    virtual RefPtr<Storage> GetStorage(const std::string& sessionId, std::function<void(const std::string&)>&& notifier,
-        const RefPtr<TaskExecutor>& taskExecutor) const
-    {
-        return nullptr;
-    }
+  virtual RefPtr<Storage>
+  GetStorage(const std::string &sessionId,
+             std::function<void(const std::string &)> &&notifier,
+             const RefPtr<TaskExecutor> &taskExecutor) const {
+    return nullptr;
+  }
 };
 
 } // namespace OHOS::Ace

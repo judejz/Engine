@@ -26,27 +26,29 @@ using AnimatorEvent = std::function<void()>;
 
 class JSImageAnimator : public JSContainerBase {
 public:
-    static void Create();
-    static void JSBind(BindingTarget globalObj);
+  static void Create();
+  static void JSBind(BindingTarget globalObj);
 
-    static void SetImages(const JSCallbackInfo& info);
-    static void SetState(const JSCallbackInfo& info);
-    static void SetDuration(const JSCallbackInfo& info);
-    static void SetIteration(const JSCallbackInfo& info);
-    static void SetFillMode(const JSCallbackInfo& info);
-    static void SetPreDecode(const JSCallbackInfo& info);
-    static void SetIsReverse(const JSCallbackInfo& info);
-    static void SetFixedSize(const JSCallbackInfo& info);
+  static void SetImages(const JSCallbackInfo &info);
+  static void SetState(const JSCallbackInfo &info);
+  static void SetDuration(const JSCallbackInfo &info);
+  static void SetIteration(const JSCallbackInfo &info);
+  static void SetFillMode(const JSCallbackInfo &info);
+  static void SetPreDecode(const JSCallbackInfo &info);
+  static void SetIsReverse(const JSCallbackInfo &info);
+  static void SetFixedSize(const JSCallbackInfo &info);
 
-    static void OnStart(const JSCallbackInfo& info);
-    static void OnPause(const JSCallbackInfo& info);
-    static void OnRepeat(const JSCallbackInfo& info);
-    static void OnCancel(const JSCallbackInfo& info);
-    static void OnFinish(const JSCallbackInfo& info);
+  static void OnStart(const JSCallbackInfo &info);
+  static void OnPause(const JSCallbackInfo &info);
+  static void OnRepeat(const JSCallbackInfo &info);
+  static void OnCancel(const JSCallbackInfo &info);
+  static void OnFinish(const JSCallbackInfo &info);
 
 private:
-    static void ParseImages(const JSRef<JSVal>& image, ImageProperties& imageProperties);
-    static AnimatorEvent GetAnimatorEvent(const JSCallbackInfo& info, std::string&& eventName);
+  static void ParseImages(const JSRef<JSVal> &image,
+                          ImageProperties &imageProperties);
+  static AnimatorEvent GetAnimatorEvent(const JSCallbackInfo &info,
+                                        std::string &&eventName);
 };
 
 } // namespace OHOS::Ace::Framework

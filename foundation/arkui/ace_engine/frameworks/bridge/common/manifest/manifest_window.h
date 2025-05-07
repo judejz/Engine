@@ -26,21 +26,19 @@ namespace OHOS::Ace::Framework {
 
 class ManifestWindow : public Referenced {
 public:
-    ManifestWindow() = default;
-    ~ManifestWindow() override = default;
+  ManifestWindow() = default;
+  ~ManifestWindow() override = default;
 
-    void WindowParse(const std::unique_ptr<JsonValue>& root);
-    void PrintInfo();
+  void WindowParse(const std::unique_ptr<JsonValue> &root);
+  void PrintInfo();
 
-    WindowConfig& GetWindowConfig()
-    {
-        return windowConfig_;
-    }
+  WindowConfig &GetWindowConfig() { return windowConfig_; }
 
 private:
-    WindowConfig windowConfig_ = { .designWidth = DEFAULT_DESIGN_WIDTH, .autoDesignWidth = false };
+  WindowConfig windowConfig_ = {.designWidth = DEFAULT_DESIGN_WIDTH,
+                                .autoDesignWidth = false};
 
-    ACE_DISALLOW_COPY_AND_MOVE(ManifestWindow);
+  ACE_DISALLOW_COPY_AND_MOVE(ManifestWindow);
 };
 
 } // namespace OHOS::Ace::Framework

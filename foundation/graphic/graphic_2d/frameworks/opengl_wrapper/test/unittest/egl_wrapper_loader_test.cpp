@@ -25,10 +25,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class EglWrapperLoaderTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
-    void SetUp() {}
-    void TearDown() {}
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
+  void SetUp() {}
+  void TearDown() {}
 };
 
 /**
@@ -36,12 +36,12 @@ public:
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperLoaderTest, GetProcAddrFromDriver001, Level1)
-{
-    std::string name = std::string("");
-    auto result = EglWrapperLoader::GetInstance().GetProcAddrFromDriver(name.c_str());
+HWTEST_F(EglWrapperLoaderTest, GetProcAddrFromDriver001, Level1) {
+  std::string name = std::string("");
+  auto result =
+      EglWrapperLoader::GetInstance().GetProcAddrFromDriver(name.c_str());
 
-    ASSERT_EQ(nullptr, result);
+  ASSERT_EQ(nullptr, result);
 }
 
 /**
@@ -49,15 +49,15 @@ HWTEST_F(EglWrapperLoaderTest, GetProcAddrFromDriver001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperLoaderTest, GetProcAddrFromDriver002, Level2)
-{
-    EglWrapperDispatchTable dispatchTable;
-    EglWrapperLoader::GetInstance().Load(&dispatchTable);
+HWTEST_F(EglWrapperLoaderTest, GetProcAddrFromDriver002, Level2) {
+  EglWrapperDispatchTable dispatchTable;
+  EglWrapperLoader::GetInstance().Load(&dispatchTable);
 
-    std::string name = std::string("eglGetProcAddress");
-    auto result = EglWrapperLoader::GetInstance().GetProcAddrFromDriver(name.c_str());
+  std::string name = std::string("eglGetProcAddress");
+  auto result =
+      EglWrapperLoader::GetInstance().GetProcAddrFromDriver(name.c_str());
 
-    ASSERT_NE(nullptr, result);
+  ASSERT_NE(nullptr, result);
 }
 
 /**
@@ -65,12 +65,11 @@ HWTEST_F(EglWrapperLoaderTest, GetProcAddrFromDriver002, Level2)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperLoaderTest, Load001, Level1)
-{
-    EglWrapperDispatchTable dispatchTable;
+HWTEST_F(EglWrapperLoaderTest, Load001, Level1) {
+  EglWrapperDispatchTable dispatchTable;
 
-    auto result = EglWrapperLoader::GetInstance().Load(&dispatchTable);
-    ASSERT_TRUE(result);
+  auto result = EglWrapperLoader::GetInstance().Load(&dispatchTable);
+  ASSERT_TRUE(result);
 }
 
 /**
@@ -78,10 +77,9 @@ HWTEST_F(EglWrapperLoaderTest, Load001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperLoaderTest, Load002, Level2)
-{
-    auto result = EglWrapperLoader::GetInstance().Load(nullptr);
-    ASSERT_EQ(false, result);
+HWTEST_F(EglWrapperLoaderTest, Load002, Level2) {
+  auto result = EglWrapperLoader::GetInstance().Load(nullptr);
+  ASSERT_EQ(false, result);
 }
 
 /**
@@ -89,14 +87,13 @@ HWTEST_F(EglWrapperLoaderTest, Load002, Level2)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperLoaderTest, Load003, Level2)
-{
-    EglWrapperDispatchTable dispatchTable;
+HWTEST_F(EglWrapperLoaderTest, Load003, Level2) {
+  EglWrapperDispatchTable dispatchTable;
 
-    auto result = EglWrapperLoader::GetInstance().Load(&dispatchTable);
-    ASSERT_TRUE(result);
-    result = EglWrapperLoader::GetInstance().Load(&dispatchTable);
-    ASSERT_TRUE(result);
+  auto result = EglWrapperLoader::GetInstance().Load(&dispatchTable);
+  ASSERT_TRUE(result);
+  result = EglWrapperLoader::GetInstance().Load(&dispatchTable);
+  ASSERT_TRUE(result);
 }
 
 /**
@@ -104,13 +101,12 @@ HWTEST_F(EglWrapperLoaderTest, Load003, Level2)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperLoaderTest, Unload001, Level1)
-{
-    EglWrapperDispatchTable dispatchTable;
-    EglWrapperLoader::GetInstance().Load(&dispatchTable);
+HWTEST_F(EglWrapperLoaderTest, Unload001, Level1) {
+  EglWrapperDispatchTable dispatchTable;
+  EglWrapperLoader::GetInstance().Load(&dispatchTable);
 
-    auto result = EglWrapperLoader::GetInstance().Unload(&dispatchTable);
-    ASSERT_TRUE(result);
+  auto result = EglWrapperLoader::GetInstance().Unload(&dispatchTable);
+  ASSERT_TRUE(result);
 }
 
 /**
@@ -118,10 +114,9 @@ HWTEST_F(EglWrapperLoaderTest, Unload001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperLoaderTest, Unload002, Level2)
-{
-    auto result = EglWrapperLoader::GetInstance().Unload(nullptr);
-    ASSERT_EQ(false, result);
+HWTEST_F(EglWrapperLoaderTest, Unload002, Level2) {
+  auto result = EglWrapperLoader::GetInstance().Unload(nullptr);
+  ASSERT_EQ(false, result);
 }
 
 /**
@@ -129,13 +124,12 @@ HWTEST_F(EglWrapperLoaderTest, Unload002, Level2)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperLoaderTest, Unload003, Level2)
-{
-    EglWrapperDispatchTable dispatchTable;
-    dispatchTable.isLoad = false;
+HWTEST_F(EglWrapperLoaderTest, Unload003, Level2) {
+  EglWrapperDispatchTable dispatchTable;
+  dispatchTable.isLoad = false;
 
-    auto result = EglWrapperLoader::GetInstance().Unload(&dispatchTable);
-    ASSERT_EQ(false, result);
+  auto result = EglWrapperLoader::GetInstance().Unload(&dispatchTable);
+  ASSERT_EQ(false, result);
 }
 
 /**
@@ -143,13 +137,13 @@ HWTEST_F(EglWrapperLoaderTest, Unload003, Level2)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperLoaderTest, LoadEgl001, Level1)
-{
-    EglWrapperDispatchTable dispatchTable;
-    std::string eglPath = std::string("libEGL_impl.so");
-    auto result = EglWrapperLoader::GetInstance().LoadEgl(eglPath.c_str(), &dispatchTable.egl);
+HWTEST_F(EglWrapperLoaderTest, LoadEgl001, Level1) {
+  EglWrapperDispatchTable dispatchTable;
+  std::string eglPath = std::string("libEGL_impl.so");
+  auto result = EglWrapperLoader::GetInstance().LoadEgl(eglPath.c_str(),
+                                                        &dispatchTable.egl);
 
-    ASSERT_TRUE(result);
+  ASSERT_TRUE(result);
 }
 
 /**
@@ -157,12 +151,12 @@ HWTEST_F(EglWrapperLoaderTest, LoadEgl001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperLoaderTest, LoadEgl002, Level2)
-{
-    std::string eglPath = std::string("");
-    auto result = EglWrapperLoader::GetInstance().LoadEgl(eglPath.c_str(), nullptr);
+HWTEST_F(EglWrapperLoaderTest, LoadEgl002, Level2) {
+  std::string eglPath = std::string("");
+  auto result =
+      EglWrapperLoader::GetInstance().LoadEgl(eglPath.c_str(), nullptr);
 
-    ASSERT_EQ(false, result);
+  ASSERT_EQ(false, result);
 }
 
 /**
@@ -170,13 +164,13 @@ HWTEST_F(EglWrapperLoaderTest, LoadEgl002, Level2)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperLoaderTest, LoadEgl003, Level2)
-{
-    EglWrapperDispatchTable dispatchTable;
-    std::string eglPath = std::string("libc.so");
-    auto result = EglWrapperLoader::GetInstance().LoadEgl(eglPath.c_str(), &dispatchTable.egl);
+HWTEST_F(EglWrapperLoaderTest, LoadEgl003, Level2) {
+  EglWrapperDispatchTable dispatchTable;
+  std::string eglPath = std::string("libc.so");
+  auto result = EglWrapperLoader::GetInstance().LoadEgl(eglPath.c_str(),
+                                                        &dispatchTable.egl);
 
-    ASSERT_EQ(false, result);
+  ASSERT_EQ(false, result);
 }
 
 /**
@@ -184,14 +178,14 @@ HWTEST_F(EglWrapperLoaderTest, LoadEgl003, Level2)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperLoaderTest, LoadGl001, Level1)
-{
-    EglWrapperDispatchTable dispatchTable;
-    std::string eglPath = std::string("hilog.so");
-    auto result = EglWrapperLoader::GetInstance().LoadGl(eglPath.c_str(),
-        gGlApiNames1, (FunctionPointerType *)&dispatchTable.gl.table1);
+HWTEST_F(EglWrapperLoaderTest, LoadGl001, Level1) {
+  EglWrapperDispatchTable dispatchTable;
+  std::string eglPath = std::string("hilog.so");
+  auto result = EglWrapperLoader::GetInstance().LoadGl(
+      eglPath.c_str(), gGlApiNames1,
+      (FunctionPointerType *)&dispatchTable.gl.table1);
 
-    ASSERT_EQ(nullptr, result);
+  ASSERT_EQ(nullptr, result);
 }
 
 /**
@@ -199,12 +193,12 @@ HWTEST_F(EglWrapperLoaderTest, LoadGl001, Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperLoaderTest, LoadGl002, Level2)
-{
-    std::string eglPath = std::string("");
-    auto result = EglWrapperLoader::GetInstance().LoadGl(eglPath.c_str(), gGlApiNames1, nullptr);
+HWTEST_F(EglWrapperLoaderTest, LoadGl002, Level2) {
+  std::string eglPath = std::string("");
+  auto result = EglWrapperLoader::GetInstance().LoadGl(eglPath.c_str(),
+                                                       gGlApiNames1, nullptr);
 
-    ASSERT_EQ(nullptr, result);
+  ASSERT_EQ(nullptr, result);
 }
 
 /**
@@ -212,17 +206,18 @@ HWTEST_F(EglWrapperLoaderTest, LoadGl002, Level2)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(EglWrapperLoaderTest, LoadGl003, Level2)
-{
-    EglWrapperDispatchTable dispatchTable;
-    std::string eglPath = std::string("libEGL_impl.so");
-    auto result = EglWrapperLoader::GetInstance().LoadEgl(eglPath.c_str(), &dispatchTable.egl);
-    ASSERT_TRUE(result);
+HWTEST_F(EglWrapperLoaderTest, LoadGl003, Level2) {
+  EglWrapperDispatchTable dispatchTable;
+  std::string eglPath = std::string("libEGL_impl.so");
+  auto result = EglWrapperLoader::GetInstance().LoadEgl(eglPath.c_str(),
+                                                        &dispatchTable.egl);
+  ASSERT_TRUE(result);
 
-    std::string glPath = std::string("libGLESv1_impl.so");
-    auto ret = EglWrapperLoader::GetInstance().LoadGl(glPath.c_str(),
-        gGlApiNames1, (FunctionPointerType *)&dispatchTable.gl.table1);
+  std::string glPath = std::string("libGLESv1_impl.so");
+  auto ret = EglWrapperLoader::GetInstance().LoadGl(
+      glPath.c_str(), gGlApiNames1,
+      (FunctionPointerType *)&dispatchTable.gl.table1);
 
-    ASSERT_NE(nullptr, ret);
+  ASSERT_NE(nullptr, ret);
 }
-} // OHOS::Rosen
+} // namespace OHOS::Rosen

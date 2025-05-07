@@ -23,41 +23,43 @@
 namespace OHOS::Ace {
 
 struct DivAttribute : Attribute {
-    bool isCard = false;
-    bool isCardBlur = false;
+  bool isCard = false;
+  bool isCardBlur = false;
 };
 
 struct DivStyle : Style {
-    FlexDirection flexDirection = FlexDirection::ROW;
-    bool isFlexWrap = false;
-    std::string justifyContent = DOM_JUSTIFY_CONTENT_START;
-    std::string alignItems = DOM_ALIGN_ITEMS_STRETCH;
-    std::string alignContent = DOM_ALIGN_CONTENT_START;
-    std::string columnsArgs;
-    std::string rowsArgs;
-    double columnGap = 0.0;
-    double rowGap = 0.0;
-    int32_t rowStart = -1;
-    int32_t rowEnd = -1;
-    int32_t columnStart = -1;
-    int32_t columnEnd = -1;
-    std::string direction = DOM_FLEX_ROW;
-    std::pair<bool, Color> scrollBarColor;
-    std::pair<bool, Dimension> scrollBarWidth;
-    EdgeEffect edgeEffect = EdgeEffect::NONE;
+  FlexDirection flexDirection = FlexDirection::ROW;
+  bool isFlexWrap = false;
+  std::string justifyContent = DOM_JUSTIFY_CONTENT_START;
+  std::string alignItems = DOM_ALIGN_ITEMS_STRETCH;
+  std::string alignContent = DOM_ALIGN_CONTENT_START;
+  std::string columnsArgs;
+  std::string rowsArgs;
+  double columnGap = 0.0;
+  double rowGap = 0.0;
+  int32_t rowStart = -1;
+  int32_t rowEnd = -1;
+  int32_t columnStart = -1;
+  int32_t columnEnd = -1;
+  std::string direction = DOM_FLEX_ROW;
+  std::pair<bool, Color> scrollBarColor;
+  std::pair<bool, Dimension> scrollBarWidth;
+  EdgeEffect edgeEffect = EdgeEffect::NONE;
 };
 
 class DivDeclaration : public Declaration {
-    DECLARE_ACE_TYPE(DivDeclaration, Declaration);
+  DECLARE_ACE_TYPE(DivDeclaration, Declaration);
 
 public:
-    DivDeclaration() = default;
-    ~DivDeclaration() override = default;
+  DivDeclaration() = default;
+  ~DivDeclaration() override = default;
 
 protected:
-    void InitSpecialized() override;
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
+  void InitSpecialized() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
 };
 
 } // namespace OHOS::Ace

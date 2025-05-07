@@ -29,48 +29,49 @@ class UIContent;
  */
 class ACE_EXPORT NavigationController {
 public:
-    /**
-     * @brief Get NavigationController by containId and navigationId.
-     * @param uiContent The uiContent.
-     * @param navigationId The navigation id.
-     * @return Returns the NavigationController.
-     */
-    static NavigationController* GetNavigationController(
-        UIContent* uiContent, const std::string& navigationId);
+  /**
+   * @brief Get NavigationController by containId and navigationId.
+   * @param uiContent The uiContent.
+   * @param navigationId The navigation id.
+   * @return Returns the NavigationController.
+   */
+  static NavigationController *
+  GetNavigationController(UIContent *uiContent,
+                          const std::string &navigationId);
 
-    NavigationController() = default;
-    virtual ~NavigationController() = default;
+  NavigationController() = default;
+  virtual ~NavigationController() = default;
 
-    /**
-     * @brief The stack top is NavDestination or not.
-     * @return Returns the result of this interface.
-     */
-    virtual bool IsNavDestinationInTopStack() { return false; };
-    /**
-     * @brief Get top navDestination handle in the stack top.
-     * @return Returns handle of this interface
-     */
-    virtual int32_t GetTopHandle() { return 0; };
-    /**
-     * @brief Set PIPMode by handle.
-     * @param handle The node handle.
-     */
-    virtual void SetInPIPMode(int32_t handle) {};
-    /**
-     * @brief Pop top stack by handle.
-     * @param destroy The true will delete PIPMode.
-     */
-    virtual void PopInPIP(bool destroy = false) {};
-    /**
-     * @brief Push stack by handle.
-     * @param handle The node handle.
-     */
-    virtual void PushInPIP(int32_t handle) {};
-    /**
-     * @brief Delete PIPMode by handle.
-     * @param handle The node handle.
-     */
-    virtual void DeletePIPMode(int32_t handle) {};
+  /**
+   * @brief The stack top is NavDestination or not.
+   * @return Returns the result of this interface.
+   */
+  virtual bool IsNavDestinationInTopStack() { return false; };
+  /**
+   * @brief Get top navDestination handle in the stack top.
+   * @return Returns handle of this interface
+   */
+  virtual int32_t GetTopHandle() { return 0; };
+  /**
+   * @brief Set PIPMode by handle.
+   * @param handle The node handle.
+   */
+  virtual void SetInPIPMode(int32_t handle){};
+  /**
+   * @brief Pop top stack by handle.
+   * @param destroy The true will delete PIPMode.
+   */
+  virtual void PopInPIP(bool destroy = false){};
+  /**
+   * @brief Push stack by handle.
+   * @param handle The node handle.
+   */
+  virtual void PushInPIP(int32_t handle){};
+  /**
+   * @brief Delete PIPMode by handle.
+   * @param handle The node handle.
+   */
+  virtual void DeletePIPMode(int32_t handle){};
 };
 } // namespace Ace
 } // namespace OHOS

@@ -29,38 +29,39 @@ constexpr size_t MAX_SIZE = 5000;
 constexpr size_t SLANT_SIZE = 3;
 } // namespace
 namespace Drawing {
-bool FontStyleFuzzTest(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool FontStyleFuzzTest(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    FontStyle fontStyleOne;
-    int weight = GetObject<int>() % MAX_SIZE;
-    int width = GetObject<int>() % MAX_SIZE;
-    uint32_t slant = GetObject<uint32_t>();
-    FontStyle fontStyleTwo = FontStyle(weight, width, static_cast<FontStyle::Slant>(slant % SLANT_SIZE));
-    FontStyle fontStyleThree = FontStyle(weight, width, static_cast<FontStyle::Slant>(slant % SLANT_SIZE));
-    if (fontStyleTwo == fontStyleThree) {};
-    fontStyleOne.GetWeight();
-    fontStyleTwo.GetWeight();
-    fontStyleTwo.GetWidth();
-    fontStyleTwo.GetSlant();
-    return true;
+  FontStyle fontStyleOne;
+  int weight = GetObject<int>() % MAX_SIZE;
+  int width = GetObject<int>() % MAX_SIZE;
+  uint32_t slant = GetObject<uint32_t>();
+  FontStyle fontStyleTwo = FontStyle(
+      weight, width, static_cast<FontStyle::Slant>(slant % SLANT_SIZE));
+  FontStyle fontStyleThree = FontStyle(
+      weight, width, static_cast<FontStyle::Slant>(slant % SLANT_SIZE));
+  if (fontStyleTwo == fontStyleThree) {
+  };
+  fontStyleOne.GetWeight();
+  fontStyleTwo.GetWeight();
+  fontStyleTwo.GetWidth();
+  fontStyleTwo.GetSlant();
+  return true;
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::FontStyleFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::FontStyleFuzzTest(data, size);
+  return 0;
 }

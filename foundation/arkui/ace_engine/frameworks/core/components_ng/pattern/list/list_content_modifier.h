@@ -27,55 +27,46 @@
 
 namespace OHOS::Ace::NG {
 class ListContentModifier : public ContentModifier {
-    DECLARE_ACE_TYPE(ListContentModifier, ContentModifier);
+  DECLARE_ACE_TYPE(ListContentModifier, ContentModifier);
+
 public:
-    ListContentModifier(const OffsetF& clipOffset, const SizeF& clipSize);
-    ~ListContentModifier() override = default;
-    void onDraw(DrawingContext& context) override;
+  ListContentModifier(const OffsetF &clipOffset, const SizeF &clipSize);
+  ~ListContentModifier() override = default;
+  void onDraw(DrawingContext &context) override;
 
-    void SetClipOffset(OffsetF offset)
-    {
-        clipOffset_->Set(offset);
-    }
+  void SetClipOffset(OffsetF offset) { clipOffset_->Set(offset); }
 
-    void SetClipSize(SizeF size)
-    {
-        clipSize_->Set(size);
-    }
+  void SetClipSize(SizeF size) { clipSize_->Set(size); }
 
-    void SetClip(bool clip)
-    {
-        clip_->Set(clip);
-    }
+  void SetClip(bool clip) { clip_->Set(clip); }
 
-    void SetDividerPainter(float width, bool isVertical, Color color)
-    {
-        width_ = width;
-        isVertical_ = isVertical;
-        color_->Set(LinearColor(color));
-    }
+  void SetDividerPainter(float width, bool isVertical, Color color) {
+    width_ = width;
+    isVertical_ = isVertical;
+    color_->Set(LinearColor(color));
+  }
 
-    void SetDividerMap(const ListDividerMap& dividerMap)
-    {
-        CHECK_NULL_VOID(refDivider_);
-        refDivider_->SetMap(dividerMap);
-        RefPtr<ListDividerArithmetic> lda = AceType::MakeRefPtr<ListDividerArithmetic>(dividerMap, refDivider_);
-        CHECK_NULL_VOID(dividerList_);
-        dividerList_->Set(AceType::DynamicCast<CustomAnimatableArithmetic>(lda));
-    }
+  void SetDividerMap(const ListDividerMap &dividerMap) {
+    CHECK_NULL_VOID(refDivider_);
+    refDivider_->SetMap(dividerMap);
+    RefPtr<ListDividerArithmetic> lda =
+        AceType::MakeRefPtr<ListDividerArithmetic>(dividerMap, refDivider_);
+    CHECK_NULL_VOID(dividerList_);
+    dividerList_->Set(AceType::DynamicCast<CustomAnimatableArithmetic>(lda));
+  }
 
 private:
-    RefPtr<AnimatableArithmeticProperty> dividerList_;
-    RefPtr<AnimatablePropertyOffsetF> clipOffset_;
-    RefPtr<AnimatablePropertySizeF> clipSize_;
-    RefPtr<AnimatablePropertyColor> color_;
-    RefPtr<PropertyBool> clip_;
-    RefPtr<RefDividerMap> refDivider_;
+  RefPtr<AnimatableArithmeticProperty> dividerList_;
+  RefPtr<AnimatablePropertyOffsetF> clipOffset_;
+  RefPtr<AnimatablePropertySizeF> clipSize_;
+  RefPtr<AnimatablePropertyColor> color_;
+  RefPtr<PropertyBool> clip_;
+  RefPtr<RefDividerMap> refDivider_;
 
-    float width_ = 0.0f;
-    bool isVertical_ = true;
+  float width_ = 0.0f;
+  bool isVertical_ = true;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ListContentModifier);
+  ACE_DISALLOW_COPY_AND_MOVE(ListContentModifier);
 };
 } // namespace OHOS::Ace::NG
 

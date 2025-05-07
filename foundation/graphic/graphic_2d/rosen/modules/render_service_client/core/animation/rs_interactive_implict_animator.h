@@ -27,92 +27,100 @@ namespace OHOS {
 namespace Rosen {
 
 enum class RSInteractiveAnimationState {
-    INACTIVE,
-    ACTIVE,
-    RUNNING,
-    PAUSED,
+  INACTIVE,
+  ACTIVE,
+  RUNNING,
+  PAUSED,
 };
 
-class RSC_EXPORT RSInteractiveImplictAnimator : public std::enable_shared_from_this<RSInteractiveImplictAnimator> {
+class RSC_EXPORT RSInteractiveImplictAnimator
+    : public std::enable_shared_from_this<RSInteractiveImplictAnimator> {
 public:
-    virtual ~RSInteractiveImplictAnimator();
-    static std::shared_ptr<RSInteractiveImplictAnimator> Create(
-        const RSAnimationTimingProtocol& timingProtocol, const RSAnimationTimingCurve& timingCurve);
+  virtual ~RSInteractiveImplictAnimator();
+  static std::shared_ptr<RSInteractiveImplictAnimator>
+  Create(const RSAnimationTimingProtocol &timingProtocol,
+         const RSAnimationTimingCurve &timingCurve);
 
-    /*
-     * @brief add animations form callback
-     * @param callback use property set change or RSNode::Animate to create aniamtion
-     *                 property set use animator protocal and curve create animation
-     *                 RSNode::Animate use self Animate protocal and curve crate aniamtion
-     *
-     */
-    size_t AddImplictAnimation(std::function<void()> callback);
+  /*
+   * @brief add animations form callback
+   * @param callback use property set change or RSNode::Animate to create
+   * aniamtion property set use animator protocal and curve create animation
+   *                 RSNode::Animate use self Animate protocal and curve crate
+   * aniamtion
+   *
+   */
+  size_t AddImplictAnimation(std::function<void()> callback);
 
-    /*
-     * @brief add animations form callback
-     * @param callback use RSNode::Animate to create aniamtion
-     *                 just use RSNode::Animate can create animation
-     *                 RSNode::Animate use self Animate protocal and curve crate aniamtion
-     *
-     */
-    size_t AddAnimation(std::function<void()> callback);
+  /*
+   * @brief add animations form callback
+   * @param callback use RSNode::Animate to create aniamtion
+   *                 just use RSNode::Animate can create animation
+   *                 RSNode::Animate use self Animate protocal and curve crate
+   * aniamtion
+   *
+   */
+  size_t AddAnimation(std::function<void()> callback);
 
-    // aniamtor operation
-    int32_t StartAnimation();
-    void PauseAnimation();
-    void ContinueAnimation();
+  // aniamtor operation
+  int32_t StartAnimation();
+  void PauseAnimation();
+  void ContinueAnimation();
 
-    /*
-     * @brief finsih all animation in animator
-     * @param position position is START or CURRENT or END
-     *                  START all animaton in animator finish on startvalue and sync stagevalue
-     *                  CURRENT all animaton in animator finish on currentvalue and sync stagevalue
-     *                  START all animaton in animator finish on endvalue and sync stagevalue
-     */
-    void FinishAnimation(RSInteractiveAnimationPosition position);
-    void ReverseAnimation();
+  /*
+   * @brief finsih all animation in animator
+   * @param position position is START or CURRENT or END
+   *                  START all animaton in animator finish on startvalue and
+   * sync stagevalue CURRENT all animaton in animator finish on currentvalue and
+   * sync stagevalue START all animaton in animator finish on endvalue and sync
+   * stagevalue
+   */
+  void FinishAnimation(RSInteractiveAnimationPosition position);
+  void ReverseAnimation();
 
-    /*
-     * @brief set value fraction for all animations
-     *          but just support curve animation and interpolating spring aniamtion
-     *          curve animation not support step interpolater and custom interpolater
-     * @param fraction animation value faraction
-     */
-    void SetFraction(float fraction);
-    float GetFraction();
+  /*
+   * @brief set value fraction for all animations
+   *          but just support curve animation and interpolating spring
+   * aniamtion curve animation not support step interpolater and custom
+   * interpolater
+   * @param fraction animation value faraction
+   */
+  void SetFraction(float fraction);
+  float GetFraction();
 
-    RSInteractiveAnimationState GetStatus() const
-    {
-        return state_;
-    }
+  RSInteractiveAnimationState GetStatus() const { return state_; }
 
-    /*
-     * @brief set callback of all animation finish
-     * @param finishCallback all animations in animator use this finishcallback, just one
-     */
-    void SetFinishCallBack(const std::function<void()>& finishCallback);
+  /*
+   * @brief set callback of all animation finish
+   * @param finishCallback all animations in animator use this finishcallback,
+   * just one
+   */
+  void SetFinishCallBack(const std::function<void()> &finishCallback);
+
 protected:
-    explicit RSInteractiveImplictAnimator(
-        const RSAnimationTimingProtocol& timingProtocol, const RSAnimationTimingCurve& timingCurve);
+  explicit RSInteractiveImplictAnimator(
+      const RSAnimationTimingProtocol &timingProtocol,
+      const RSAnimationTimingCurve &timingCurve);
+
 private:
-    static InteractiveImplictAnimatorId GenerateId();
-    const InteractiveImplictAnimatorId id_;
+  static InteractiveImplictAnimatorId GenerateId();
+  const InteractiveImplictAnimatorId id_;
 
-    static void InitUniRenderEnabled();
-    bool IsUniRenderEnabled() const;
-    void FinishOnCurrent();
-    void CallFinishCallback();
-    std::shared_ptr<InteractiveAnimatorFinishCallback> GetAnimatorFinishCallback();
+  static void InitUniRenderEnabled();
+  bool IsUniRenderEnabled() const;
+  void FinishOnCurrent();
+  void CallFinishCallback();
+  std::shared_ptr<InteractiveAnimatorFinishCallback>
+  GetAnimatorFinishCallback();
 
-    RSInteractiveAnimationState state_ { RSInteractiveAnimationState::INACTIVE };
-    RSAnimationTimingProtocol timingProtocol_;
-    RSAnimationTimingCurve timingCurve_;
+  RSInteractiveAnimationState state_{RSInteractiveAnimationState::INACTIVE};
+  RSAnimationTimingProtocol timingProtocol_;
+  RSAnimationTimingCurve timingCurve_;
 
-    std::vector<std::pair<std::weak_ptr<RSAnimation>, NodeId>> animations_;
-    std::function<void()> finishCallback_;
-    std::weak_ptr<InteractiveAnimatorFinishCallback> animatorCallback_;
-    AnimationId fractionAnimationId_ { 0 };
-    NodeId fractionNodeId_ { 0 };
+  std::vector<std::pair<std::weak_ptr<RSAnimation>, NodeId>> animations_;
+  std::function<void()> finishCallback_;
+  std::weak_ptr<InteractiveAnimatorFinishCallback> animatorCallback_;
+  AnimationId fractionAnimationId_{0};
+  NodeId fractionNodeId_{0};
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -15,23 +15,23 @@
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_native_node_container_bridge.h"
 
 namespace OHOS::Ace::NG {
-ArkUINativeModuleValue NodeContainerBridge::Rebuild(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    int32_t nodeId = firstArg->Int32Value(vm);
-    GetArkUINodeModifiers()->getNodeContainerModifier()->rebuild(nodeId);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+NodeContainerBridge::Rebuild(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  int32_t nodeId = firstArg->Int32Value(vm);
+  GetArkUINodeModifiers()->getNodeContainerModifier()->rebuild(nodeId);
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue NodeContainerBridge::Clean(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getNodeContainerModifier()->clean(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+NodeContainerBridge::Clean(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getNodeContainerModifier()->clean(nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
 } // namespace OHOS::Ace::NG

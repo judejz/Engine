@@ -23,44 +23,49 @@
 
 namespace OHOS::Ace::NG::ViewModel {
 
-void* CreateNode(ArkUINodeType tag, ArkUI_Int32 nodeId);
+void *CreateNode(ArkUINodeType tag, ArkUI_Int32 nodeId);
 
-void* CreateNodeWithParams(ArkUINodeType tag, ArkUI_Int32 nodeId, const ArkUI_Params& params);
+void *CreateNodeWithParams(ArkUINodeType tag, ArkUI_Int32 nodeId,
+                           const ArkUI_Params &params);
 
-ArkUI_CharPtr GetName(void* nativePtr);
+ArkUI_CharPtr GetName(void *nativePtr);
 
-void DisposeNode(void* nativePtr);
+void DisposeNode(void *nativePtr);
 
-void AddChild(void* parentNode, void* childNode);
+void AddChild(void *parentNode, void *childNode);
 
-void RemoveChild(void* parentNode, void* childNode);
+void RemoveChild(void *parentNode, void *childNode);
 
-void InsertChildAt(void* parentNode, void* childNode, int32_t position);
+void InsertChildAt(void *parentNode, void *childNode, int32_t position);
 
-void InsertChildAfter(void* parentNode, void* childNode, void* siblingNode);
+void InsertChildAfter(void *parentNode, void *childNode, void *siblingNode);
 
-void InsertChildBefore(void* parentNode, void* childNode, void* siblingNode);
+void InsertChildBefore(void *parentNode, void *childNode, void *siblingNode);
 
-void RegisterCompanion(void* node, int peerId, ArkUI_Int32 flags);
+void RegisterCompanion(void *node, int peerId, ArkUI_Int32 flags);
 
-ExtensionCompanionNode* GetCompanion(void* nodePtr);
+ExtensionCompanionNode *GetCompanion(void *nodePtr);
 
-void SetCustomCallback(ArkUIVMContext context, void* nodePtr, ArkUI_Int32 callback);
+void SetCustomCallback(ArkUIVMContext context, void *nodePtr,
+                       ArkUI_Int32 callback);
 
-void SetCallbackMethod(ArkUIAPICallbackMethod* method);
+void SetCallbackMethod(ArkUIAPICallbackMethod *method);
 
-ArkUIAPICallbackMethod* GetCallbackMethod();
+ArkUIAPICallbackMethod *GetCallbackMethod();
 
-ArkUI_Int32 MeasureNode(ArkUIVMContext context, ArkUINodeHandle nodePtr, ArkUI_Float32* data);
+ArkUI_Int32 MeasureNode(ArkUIVMContext context, ArkUINodeHandle nodePtr,
+                        ArkUI_Float32 *data);
 
-ArkUI_Int32 LayoutNode(ArkUIVMContext context, ArkUINodeHandle nodePtr, ArkUI_Float32  (*data)[2]);
+ArkUI_Int32 LayoutNode(ArkUIVMContext context, ArkUINodeHandle nodePtr,
+                       ArkUI_Float32 (*data)[2]);
 
-ArkUI_Int32 DrawNode(ArkUIVMContext context, ArkUINodeHandle nodePtr, ArkUI_Float32* data);
+ArkUI_Int32 DrawNode(ArkUIVMContext context, ArkUINodeHandle nodePtr,
+                     ArkUI_Float32 *data);
 
-void SetAttachNodePtr(ArkUINodeHandle nodePtr, void* attachNode);
+void SetAttachNodePtr(ArkUINodeHandle nodePtr, void *attachNode);
 
-void* GetAttachNodePtr(ArkUINodeHandle nodePtr);
+void *GetAttachNodePtr(ArkUINodeHandle nodePtr);
 
-ArkUI_Bool IsBuilderNode(void* nodePtr);
+ArkUI_Bool IsBuilderNode(void *nodePtr);
 } // namespace OHOS::Ace::NG::ViewModel
 #endif

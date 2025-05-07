@@ -30,39 +30,39 @@ namespace OHOS::Ace::Platform {
 
 class ACE_FORCE_EXPORT AceApplicationInfoImpl : public AceApplicationInfo {
 public:
-    AceApplicationInfoImpl();
-    ~AceApplicationInfoImpl() override;
+  AceApplicationInfoImpl();
+  ~AceApplicationInfoImpl() override;
 
-    static AceApplicationInfoImpl& GetInstance();
+  static AceApplicationInfoImpl &GetInstance();
 
-    void SetLocale(const std::string& language, const std::string& countryOrRegion, const std::string& script,
-        const std::string& keywordsAndValues) override;
-    void ChangeLocale(const std::string& language, const std::string& countryOrRegion) override;
+  void SetLocale(const std::string &language,
+                 const std::string &countryOrRegion, const std::string &script,
+                 const std::string &keywordsAndValues) override;
+  void ChangeLocale(const std::string &language,
+                    const std::string &countryOrRegion) override;
 
-    bool GetBundleInfo(const std::string& packageName, AceBundleInfo& bundleInfo) override;
+  bool GetBundleInfo(const std::string &packageName,
+                     AceBundleInfo &bundleInfo) override;
 
-    double GetLifeTime() const override
-    {
-        return 0.0;
-    }
-    std::string GetJsEngineParam(const std::string& key) const override;
+  double GetLifeTime() const override { return 0.0; }
+  std::string GetJsEngineParam(const std::string &key) const override;
 
-    void SetJsEngineParam(const std::string& key, const std::string& value);
+  void SetJsEngineParam(const std::string &key, const std::string &value);
 
-    void SetResourceManager(std::shared_ptr<Global::Resource::ResourceManager>& resourceManager)
-    {
-        resourceManager_ = resourceManager;
-    }
+  void SetResourceManager(
+      std::shared_ptr<Global::Resource::ResourceManager> &resourceManager) {
+    resourceManager_ = resourceManager;
+  }
 
-    void SetDebug(bool isDebugVersion, bool needDebugBreakpoint) override
-    {
-        AceApplicationInfoImpl::GetInstance().isDebugVersion_ = isDebugVersion;
-        AceApplicationInfoImpl::GetInstance().needDebugBreakpoint_ = needDebugBreakpoint;
-    }
+  void SetDebug(bool isDebugVersion, bool needDebugBreakpoint) override {
+    AceApplicationInfoImpl::GetInstance().isDebugVersion_ = isDebugVersion;
+    AceApplicationInfoImpl::GetInstance().needDebugBreakpoint_ =
+        needDebugBreakpoint;
+  }
 
 private:
-    std::map<std::string, std::string> jsEngineParams_;
-    std::shared_ptr<Global::Resource::ResourceManager> resourceManager_;
+  std::map<std::string, std::string> jsEngineParams_;
+  std::shared_ptr<Global::Resource::ResourceManager> resourceManager_;
 };
 } // namespace OHOS::Ace::Platform
 

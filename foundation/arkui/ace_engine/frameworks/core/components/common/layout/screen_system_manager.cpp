@@ -18,45 +18,43 @@
 
 namespace OHOS::Ace {
 namespace {
-    constexpr Dimension MAX_SCREEN_WIDTH_SM = 320.0_vp;
-    constexpr Dimension MAX_SCREEN_WIDTH_MD = 600.0_vp;
-    constexpr Dimension MAX_SCREEN_WIDTH_LG = 840.0_vp;
-    constexpr Dimension MAX_SCREEN_WIDTH_XL = 1024.0_vp;
+constexpr Dimension MAX_SCREEN_WIDTH_SM = 320.0_vp;
+constexpr Dimension MAX_SCREEN_WIDTH_MD = 600.0_vp;
+constexpr Dimension MAX_SCREEN_WIDTH_LG = 840.0_vp;
+constexpr Dimension MAX_SCREEN_WIDTH_XL = 1024.0_vp;
 } // namespace
 
-void ScreenSystemManager::OnSurfaceChanged(double width)
-{
-    screenWidth_ = width;
-    if (width < MAX_SCREEN_WIDTH_SM.Value() * density_) {
-        currentSize_ = ScreenSizeType::XS;
-    } else if (width < MAX_SCREEN_WIDTH_MD.Value() * density_) {
-        currentSize_ = ScreenSizeType::SM;
-    } else if (width < MAX_SCREEN_WIDTH_LG.Value() * density_) {
-        currentSize_ = ScreenSizeType::MD;
-    } else if (width < MAX_SCREEN_WIDTH_XL.Value() * density_) {
-        currentSize_ = ScreenSizeType::LG;
-    } else {
-        currentSize_ = ScreenSizeType::XL;
-    }
+void ScreenSystemManager::OnSurfaceChanged(double width) {
+  screenWidth_ = width;
+  if (width < MAX_SCREEN_WIDTH_SM.Value() * density_) {
+    currentSize_ = ScreenSizeType::XS;
+  } else if (width < MAX_SCREEN_WIDTH_MD.Value() * density_) {
+    currentSize_ = ScreenSizeType::SM;
+  } else if (width < MAX_SCREEN_WIDTH_LG.Value() * density_) {
+    currentSize_ = ScreenSizeType::MD;
+  } else if (width < MAX_SCREEN_WIDTH_XL.Value() * density_) {
+    currentSize_ = ScreenSizeType::LG;
+  } else {
+    currentSize_ = ScreenSizeType::XL;
+  }
 }
 
-ScreenSizeType ScreenSystemManager::GetSize(double width) const
-{
-    ScreenSizeType size = ScreenSizeType::UNDEFINED;
-    auto context = PipelineBase::GetCurrentContext();
-    CHECK_NULL_RETURN(context, size);
-    auto dipScale = context->GetDipScale();
-    if (width < MAX_SCREEN_WIDTH_SM.Value() * dipScale) {
-        size = ScreenSizeType::XS;
-    } else if (width < MAX_SCREEN_WIDTH_MD.Value() * dipScale) {
-        size = ScreenSizeType::SM;
-    } else if (width < MAX_SCREEN_WIDTH_LG.Value() * dipScale) {
-        size = ScreenSizeType::MD;
-    } else if (width < MAX_SCREEN_WIDTH_XL.Value() * dipScale) {
-        size = ScreenSizeType::LG;
-    } else {
-        size = ScreenSizeType::XL;
-    }
-    return size;
+ScreenSizeType ScreenSystemManager::GetSize(double width) const {
+  ScreenSizeType size = ScreenSizeType::UNDEFINED;
+  auto context = PipelineBase::GetCurrentContext();
+  CHECK_NULL_RETURN(context, size);
+  auto dipScale = context->GetDipScale();
+  if (width < MAX_SCREEN_WIDTH_SM.Value() * dipScale) {
+    size = ScreenSizeType::XS;
+  } else if (width < MAX_SCREEN_WIDTH_MD.Value() * dipScale) {
+    size = ScreenSizeType::SM;
+  } else if (width < MAX_SCREEN_WIDTH_LG.Value() * dipScale) {
+    size = ScreenSizeType::MD;
+  } else if (width < MAX_SCREEN_WIDTH_XL.Value() * dipScale) {
+    size = ScreenSizeType::LG;
+  } else {
+    size = ScreenSizeType::XL;
+  }
+  return size;
 }
 } // namespace OHOS::Ace

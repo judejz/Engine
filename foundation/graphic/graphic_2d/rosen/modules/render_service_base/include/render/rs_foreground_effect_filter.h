@@ -24,55 +24,57 @@
 namespace OHOS {
 namespace Rosen {
 struct ForegroundEffectParam {
-    Drawing::Rect src;
-    Drawing::Rect dst;
+  Drawing::Rect src;
+  Drawing::Rect dst;
 
-    ForegroundEffectParam(const Drawing::Rect& src, const Drawing::Rect& dst)
-        : src(src), dst(dst) {}
+  ForegroundEffectParam(const Drawing::Rect &src, const Drawing::Rect &dst)
+      : src(src), dst(dst) {}
 };
 class RSB_EXPORT RSForegroundEffectFilter : public RSDrawingFilterOriginal {
 public:
-    RSForegroundEffectFilter(float blurRadius);
-    RSForegroundEffectFilter(const RSForegroundEffectFilter&) = delete;
-    RSForegroundEffectFilter operator=(const RSForegroundEffectFilter&) = delete;
-    ~RSForegroundEffectFilter() override;
+  RSForegroundEffectFilter(float blurRadius);
+  RSForegroundEffectFilter(const RSForegroundEffectFilter &) = delete;
+  RSForegroundEffectFilter operator=(const RSForegroundEffectFilter &) = delete;
+  ~RSForegroundEffectFilter() override;
 
-    bool IsValid() const override;
-    std::string GetDescription() override;
-    void DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-        const Drawing::Rect& src, const Drawing::Rect& dst) const override;
-    void PreProcess(std::shared_ptr<Drawing::Image> image) override {};
-    void PostProcess(Drawing::Canvas& canvas) override {};
-    float GetDirtyExtension() const;
+  bool IsValid() const override;
+  std::string GetDescription() override;
+  void DrawImageRect(Drawing::Canvas &canvas,
+                     const std::shared_ptr<Drawing::Image> &image,
+                     const Drawing::Rect &src,
+                     const Drawing::Rect &dst) const override;
+  void PreProcess(std::shared_ptr<Drawing::Image> image) override{};
+  void PostProcess(Drawing::Canvas &canvas) override{};
+  float GetDirtyExtension() const;
 
-    std::shared_ptr<RSDrawingFilterOriginal> Compose(
-        const std::shared_ptr<RSDrawingFilterOriginal>& other) const override
-    {
-        return nullptr;
-    }
+  std::shared_ptr<RSDrawingFilterOriginal> Compose(
+      const std::shared_ptr<RSDrawingFilterOriginal> &other) const override {
+    return nullptr;
+  }
 
 private:
-    float blurScale_ {};
-    float blurRadius_ {}; //kawase blur's blur radius
-    int numberOfPasses_{};
-    float radiusByPasses_{};
-    float unit_{};
+  float blurScale_{};
+  float blurRadius_{}; // kawase blur's blur radius
+  int numberOfPasses_{};
+  float radiusByPasses_{};
+  float unit_{};
 
-    static constexpr float BASE_BLUR_SCALE = 0.5f; // base downSample radio
-    static constexpr uint32_t MAX_PASSES_LARGE_RADIUS = 7;
-    static constexpr float DILATED_CONVOLUTION_LARGE_RADIUS = 4.6f;
-    static constexpr int EXPAND_UNIT_NUM = 4;
-    static constexpr int MOVE_UNIT_NUM = 2;
-    static constexpr float BLUR_RADIUS_LIMIT = 10000.0f;
+  static constexpr float BASE_BLUR_SCALE = 0.5f; // base downSample radio
+  static constexpr uint32_t MAX_PASSES_LARGE_RADIUS = 7;
+  static constexpr float DILATED_CONVOLUTION_LARGE_RADIUS = 4.6f;
+  static constexpr int EXPAND_UNIT_NUM = 4;
+  static constexpr int MOVE_UNIT_NUM = 2;
+  static constexpr float BLUR_RADIUS_LIMIT = 10000.0f;
 
-    static std::shared_ptr<Drawing::RuntimeShaderBuilder> MakeForegroundEffect();
-    void ComputeParamter(int radius);
-    void AdjustRadiusAndScale();
-    void ComputePassesAndUnit();
-    void ApplyForegroundEffect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-        const ForegroundEffectParam& param) const;
+  static std::shared_ptr<Drawing::RuntimeShaderBuilder> MakeForegroundEffect();
+  void ComputeParamter(int radius);
+  void AdjustRadiusAndScale();
+  void ComputePassesAndUnit();
+  void ApplyForegroundEffect(Drawing::Canvas &canvas,
+                             const std::shared_ptr<Drawing::Image> &image,
+                             const ForegroundEffectParam &param) const;
 
-    friend class RSMarshallingHelper;
+  friend class RSMarshallingHelper;
 };
 } // namespace Rosen
 } // namespace OHOS

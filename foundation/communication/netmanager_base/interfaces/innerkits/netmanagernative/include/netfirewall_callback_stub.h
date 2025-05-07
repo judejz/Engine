@@ -22,19 +22,22 @@
 
 namespace OHOS {
 namespace NetsysNative {
-class __attribute__((visibility("default"))) NetFirewallCallbackStub : public IRemoteStub<INetFirewallCallback> {
+class __attribute__((visibility("default"))) NetFirewallCallbackStub
+    : public IRemoteStub<INetFirewallCallback> {
 public:
-    NetFirewallCallbackStub();
-    virtual ~NetFirewallCallbackStub() = default;
+  NetFirewallCallbackStub();
+  virtual ~NetFirewallCallbackStub() = default;
 
-    int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
-
-private:
-    using FirewallCallbackFunc = int32_t (NetFirewallCallbackStub::*)(MessageParcel &, MessageParcel &);
-    int32_t CmdOnIntercept(MessageParcel &data, MessageParcel &reply);
+  int32_t OnRemoteRequest(uint32_t code, MessageParcel &data,
+                          MessageParcel &reply, MessageOption &option) override;
 
 private:
-    std::map<uint32_t, FirewallCallbackFunc> memberFuncMap_;
+  using FirewallCallbackFunc =
+      int32_t (NetFirewallCallbackStub::*)(MessageParcel &, MessageParcel &);
+  int32_t CmdOnIntercept(MessageParcel &data, MessageParcel &reply);
+
+private:
+  std::map<uint32_t, FirewallCallbackFunc> memberFuncMap_;
 };
 } // namespace NetsysNative
 } // namespace OHOS

@@ -22,27 +22,27 @@
 
 namespace OHOS::Ace {
 
-void ScoringElement::PerformBuild()
-{
-    RefPtr<ScoringComponent> component = AceType::DynamicCast<ScoringComponent>(component_);
-    std::string pageName = component->GetPageName();
-    if (pageName.empty()) {
-        auto parent = GetElementParent().Upgrade();
-        while (parent) {
-            auto pageElement = AceType::DynamicCast<PageElement>(parent);
-            if (pageElement) {
-                pageName = pageElement->GetPageUrl();
-                auto render = AceType::DynamicCast<RenderScoring>(GetRenderNode());
-                if (render) {
-                    render->SetPageName(pageName);
-                }
-                break;
-            }
-            parent = parent->GetElementParent().Upgrade();
+void ScoringElement::PerformBuild() {
+  RefPtr<ScoringComponent> component =
+      AceType::DynamicCast<ScoringComponent>(component_);
+  std::string pageName = component->GetPageName();
+  if (pageName.empty()) {
+    auto parent = GetElementParent().Upgrade();
+    while (parent) {
+      auto pageElement = AceType::DynamicCast<PageElement>(parent);
+      if (pageElement) {
+        pageName = pageElement->GetPageUrl();
+        auto render = AceType::DynamicCast<RenderScoring>(GetRenderNode());
+        if (render) {
+          render->SetPageName(pageName);
         }
+        break;
+      }
+      parent = parent->GetElementParent().Upgrade();
     }
-    ACE_SCORING_COMPONENT(pageName, component->GetName(), "Build");
-    SoleChildElement::PerformBuild();
+  }
+  ACE_SCORING_COMPONENT(pageName, component->GetName(), "Build");
+  SoleChildElement::PerformBuild();
 }
 
 } // namespace OHOS::Ace

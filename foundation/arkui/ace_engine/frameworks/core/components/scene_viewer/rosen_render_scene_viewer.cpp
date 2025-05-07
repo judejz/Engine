@@ -27,74 +27,73 @@
 
 namespace OHOS::Ace {
 
-RosenRenderSceneViewer::RosenRenderSceneViewer(uint32_t key) : RenderSceneViewer(key),
-    textureLayer_(std::make_shared<OHOS::Render3D::TextureLayer>())
-{
-    auto pipelineContext = GetContext().Upgrade();
-    if (pipelineContext == nullptr) {
-        LOGE("SceneViewer get pipeline context error");
-        return;
-    }
+RosenRenderSceneViewer::RosenRenderSceneViewer(uint32_t key)
+    : RenderSceneViewer(key),
+      textureLayer_(std::make_shared<OHOS::Render3D::TextureLayer>()) {
+  auto pipelineContext = GetContext().Upgrade();
+  if (pipelineContext == nullptr) {
+    LOGE("SceneViewer get pipeline context error");
+    return;
+  }
 
-    const auto &rsUIDirector = pipelineContext->GetRSUIDirector();
-    if (rsUIDirector == nullptr) {
-        LOGE("SceneView RosenRender RSUIDirector null");
-        return;
-    }
+  const auto &rsUIDirector = pipelineContext->GetRSUIDirector();
+  if (rsUIDirector == nullptr) {
+    LOGE("SceneView RosenRender RSUIDirector null");
+    return;
+  }
 }
 
-OHOS::Render3D::TextureInfo RosenRenderSceneViewer::CreateRenderTarget(uint32_t width, uint32_t height)
-{
-    auto info = textureLayer_->CreateRenderTarget(width, height);
-    return info;
+OHOS::Render3D::TextureInfo
+RosenRenderSceneViewer::CreateRenderTarget(uint32_t width, uint32_t height) {
+  auto info = textureLayer_->CreateRenderTarget(width, height);
+  return info;
 }
 
-void RosenRenderSceneViewer::PrepareTextureLayer(const OHOS::Render3D::TextureInfo& info)
-{
-    width_ = static_cast<uint32_t>(GetLayoutSize().Width());
-    height_ = static_cast<uint32_t>(GetLayoutSize().Height());
+void RosenRenderSceneViewer::PrepareTextureLayer(
+    const OHOS::Render3D::TextureInfo &info) {
+  width_ = static_cast<uint32_t>(GetLayoutSize().Width());
+  height_ = static_cast<uint32_t>(GetLayoutSize().Height());
+  textureLayer_->SetWH(width_, height_);
+}
+
+void RosenRenderSceneViewer::PaintTextureLayer(RenderContext &context,
+                                               const Offset &offset) {
+  auto newWidth = static_cast<uint32_t>(GetLayoutSize().Width());
+  auto newHeight = static_cast<uint32_t>(GetLayoutSize().Height());
+  if (width_ != newWidth || height_ != newHeight) {
+    width_ = newWidth;
+    height_ = newHeight;
     textureLayer_->SetWH(width_, height_);
-}
+  }
 
-void RosenRenderSceneViewer::PaintTextureLayer(RenderContext& context, const Offset& offset)
-{
-    auto newWidth = static_cast<uint32_t>(GetLayoutSize().Width());
-    auto newHeight = static_cast<uint32_t>(GetLayoutSize().Height());
-    if (width_ != newWidth || height_ != newHeight) {
-        width_ = newWidth;
-        height_ = newHeight;
-        textureLayer_->SetWH(width_, height_);
-    }
-
-    textureLayer_->UpdateRenderFinishFuture(renderFinished_);
-    textureLayer_->SetOffset(offset.GetX(), offset.GetY());
-    ACE_FUNCTION_TRACE();
+  textureLayer_->UpdateRenderFinishFuture(renderFinished_);
+  textureLayer_->SetOffset(offset.GetX(), offset.GetY());
+  ACE_FUNCTION_TRACE();
 #ifndef USE_ROSEN_DRAWING
-    auto skCanvas = static_cast<RosenRenderContext*>(&context)->GetCanvas();
+  auto skCanvas = static_cast<RosenRenderContext *>(&context)->GetCanvas();
 #else
-    auto drawingCanvas = static_cast<RosenRenderContext*>(&context)->GetCanvas();
-    auto rsCanvas = drawingCanvas->GetImpl<RSSkCanvas>();
-    auto skCanvas = rsCanvas->ExportSkCanvas();
+  auto drawingCanvas = static_cast<RosenRenderContext *>(&context)->GetCanvas();
+  auto rsCanvas = drawingCanvas->GetImpl<RSSkCanvas>();
+  auto skCanvas = rsCanvas->ExportSkCanvas();
 #endif
-    if (skCanvas == nullptr) {
-        LOGE("SceneView RosenRenderSceneView::PaintTexture skCanvas is null");
-        return;
-    }
+  if (skCanvas == nullptr) {
+    LOGE("SceneView RosenRenderSceneView::PaintTexture skCanvas is null");
+    return;
+  }
 
-    textureLayer_->OnDraw(skCanvas);
-    (void)(context);
+  textureLayer_->OnDraw(skCanvas);
+  (void)(context);
 }
 
-EGLContext RosenRenderSceneViewer::GetRenderContext()
-{
-    auto ret = EGL_NO_CONTEXT;
-    auto pipeline_context = GetContext().Upgrade();
-    if (pipeline_context == nullptr) {
-        LOGE("SceneView RosenRender piplineContext null");
-        return ret;
-    }
-
-    ret = Rosen::RSUIShareContext::GetInstance().GetRsRenderContext();
+EGLContext RosenRenderSceneViewer::GetRenderContext() {
+  auto ret = EGL_NO_CONTEXT;
+  auto pipeline_context = GetContext().Upgrade();
+  if (pipeline_context == nullptr) {
+    LOGE("SceneView RosenRender piplineContext null");
     return ret;
+  }
+
+  ret = Rosen::RSUIShareContext::GetInstance().GetRsRenderContext();
+  return ret;
 }
 } // namespace OHOS::Ace

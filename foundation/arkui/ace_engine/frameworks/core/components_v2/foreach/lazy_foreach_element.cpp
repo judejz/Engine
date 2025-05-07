@@ -17,26 +17,25 @@
 
 namespace OHOS::Ace::V2 {
 
-bool LazyForEachElement::CanUpdate(const RefPtr<Component>& newComponent)
-{
-    auto lazyForEach = AceType::DynamicCast<LazyForEachComponent>(newComponent);
-    return lazyForEach ? lazyForEach->GetId() == GetId() : false;
+bool LazyForEachElement::CanUpdate(const RefPtr<Component> &newComponent) {
+  auto lazyForEach = AceType::DynamicCast<LazyForEachComponent>(newComponent);
+  return lazyForEach ? lazyForEach->GetId() == GetId() : false;
 }
 
-void LazyForEachElement::Update()
-{
-    // Save lazy foreach component
-    lazyForEachComponent_ = AceType::DynamicCast<LazyForEachComponent>(component_);
-    ForEachElement::Update();
+void LazyForEachElement::Update() {
+  // Save lazy foreach component
+  lazyForEachComponent_ =
+      AceType::DynamicCast<LazyForEachComponent>(component_);
+  ForEachElement::Update();
 }
 
-void LazyForEachElement::SetNewComponent(const RefPtr<Component>& newComponent)
-{
-    if (!newComponent && lazyForEachComponent_) {
-        // Clear all child of lazy foreach component while cleaning component
-        lazyForEachComponent_->RemoveChildren();
-    }
-    ForEachElement::SetNewComponent(newComponent);
+void LazyForEachElement::SetNewComponent(
+    const RefPtr<Component> &newComponent) {
+  if (!newComponent && lazyForEachComponent_) {
+    // Clear all child of lazy foreach component while cleaning component
+    lazyForEachComponent_->RemoveChildren();
+  }
+  ForEachElement::SetNewComponent(newComponent);
 }
 
 } // namespace OHOS::Ace::V2

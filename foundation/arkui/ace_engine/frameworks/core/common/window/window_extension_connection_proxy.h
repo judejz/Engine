@@ -22,7 +22,7 @@
 namespace OHOS::Ace {
 class ACE_EXPORT WindowExtensionConnectionProxy {
 public:
-    static RefPtr<WindowExtensionConnectionAdapter> CreateAdapter();
+  static RefPtr<WindowExtensionConnectionAdapter> CreateAdapter();
 };
 } // namespace OHOS::Ace
 

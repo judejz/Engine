@@ -15,25 +15,26 @@
 #ifndef RENDER_SERVICE_CLIENT_CORE_UI_RS_TEXTURE_EXPORT_H
 #define RENDER_SERVICE_CLIENT_CORE_UI_RS_TEXTURE_EXPORT_H
 
-#include "ui/rs_ui_director.h"
 #include "ui/rs_node.h"
+#include "ui/rs_ui_director.h"
 
 namespace OHOS {
 namespace Rosen {
 
 class RSC_EXPORT RSTextureExport {
 public:
-    RSTextureExport(std::shared_ptr<RSNode> rootNode, SurfaceId surfaceId);
-    ~RSTextureExport();
-    bool DoTextureExport();
-    void StopTextureExport();
-    void UpdateBufferInfo(float x, float y, float width, float height);
+  RSTextureExport(std::shared_ptr<RSNode> rootNode, SurfaceId surfaceId);
+  ~RSTextureExport();
+  bool DoTextureExport();
+  void StopTextureExport();
+  void UpdateBufferInfo(float x, float y, float width, float height);
+
 private:
-    std::shared_ptr<RSUIDirector> rsUiDirector_;
-    std::shared_ptr<RSNode> rootNode_;
-    SurfaceId surfaceId_;
-    std::shared_ptr<RSSurfaceNode> virtualSurfaceNode_;
-    std::shared_ptr<RSNode> virtualRootNode_;
+  std::shared_ptr<RSUIDirector> rsUiDirector_;
+  std::shared_ptr<RSNode> rootNode_;
+  SurfaceId surfaceId_;
+  std::shared_ptr<RSSurfaceNode> virtualSurfaceNode_;
+  std::shared_ptr<RSNode> virtualRootNode_;
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -23,20 +23,20 @@ namespace OHOS::Ace::Framework {
 
 class JSForm : public JSViewAbstract, public JSInteractableView {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
-    static void JsObscured(const JSCallbackInfo& info);
+  static void Create(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
+  static void JsObscured(const JSCallbackInfo &info);
 
-    static void SetSize(const JSCallbackInfo& info);
-    static void SetDimension(int32_t value);
-    static void SetModuleName(const JSCallbackInfo& info);
-    static void AllowUpdate(const JSCallbackInfo& info);
-    static void SetVisibility(const JSCallbackInfo& info);
-    static void JsOnAcquired(const JSCallbackInfo& info);
-    static void JsOnError(const JSCallbackInfo& info);
-    static void JsOnUninstall(const JSCallbackInfo& info);
-    static void JsOnRouter(const JSCallbackInfo& info);
-    static void JsOnLoad(const JSCallbackInfo& info);
+  static void SetSize(const JSCallbackInfo &info);
+  static void SetDimension(int32_t value);
+  static void SetModuleName(const JSCallbackInfo &info);
+  static void AllowUpdate(const JSCallbackInfo &info);
+  static void SetVisibility(const JSCallbackInfo &info);
+  static void JsOnAcquired(const JSCallbackInfo &info);
+  static void JsOnError(const JSCallbackInfo &info);
+  static void JsOnUninstall(const JSCallbackInfo &info);
+  static void JsOnRouter(const JSCallbackInfo &info);
+  static void JsOnLoad(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

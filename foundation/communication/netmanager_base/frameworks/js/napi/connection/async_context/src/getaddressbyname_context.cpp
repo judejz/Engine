@@ -20,48 +20,51 @@
 #include "napi_utils.h"
 
 namespace OHOS::NetManagerStandard {
-GetAddressByNameContext::GetAddressByNameContext(napi_env env, EventManager *manager)
-    : BaseContext(env, manager)
-{
-    netId_ = 0;
+GetAddressByNameContext::GetAddressByNameContext(napi_env env,
+                                                 EventManager *manager)
+    : BaseContext(env, manager) {
+  netId_ = 0;
 }
 
-void GetAddressByNameContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(params, paramsCount)) {
-        SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
-        return;
-    }
+void GetAddressByNameContext::ParseParams(napi_value *params,
+                                          size_t paramsCount) {
+  if (!CheckParamsType(params, paramsCount)) {
+    SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
+    return;
+  }
 
-    host_ = NapiUtils::GetStringFromValueUtf8(GetEnv(), params[ARG_INDEX_0]);
+  host_ = NapiUtils::GetStringFromValueUtf8(GetEnv(), params[ARG_INDEX_0]);
 
-    if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
-        SetParseOK(SetCallback(params[ARG_INDEX_1]) == napi_ok);
-        return;
-    }
-    SetParseOK(true);
+  if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
+    SetParseOK(SetCallback(params[ARG_INDEX_1]) == napi_ok);
+    return;
+  }
+  SetParseOK(true);
 }
 
-bool GetAddressByNameContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_JUST_OPTIONS) {
-        if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_string) {
-            return true;
-        }
-        if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_function) {
-            SetCallback(params[paramsCount - 1]);
-        }
+bool GetAddressByNameContext::CheckParamsType(napi_value *params,
+                                              size_t paramsCount) {
+  if (paramsCount == PARAM_JUST_OPTIONS) {
+    if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_string) {
+      return true;
     }
+    if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) ==
+        napi_function) {
+      SetCallback(params[paramsCount - 1]);
+    }
+  }
 
-    if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
-        if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_string &&
-               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_function) {
-            return true;
-        }
-        if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_function) {
-            SetCallback(params[paramsCount - 1]);
-        }
+  if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
+    if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_string &&
+        NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) ==
+            napi_function) {
+      return true;
     }
-    return false;
+    if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) ==
+        napi_function) {
+      SetCallback(params[paramsCount - 1]);
+    }
+  }
+  return false;
 }
 } // namespace OHOS::NetManagerStandard

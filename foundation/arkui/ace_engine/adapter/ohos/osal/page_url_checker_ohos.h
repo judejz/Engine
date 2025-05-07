@@ -23,31 +23,36 @@
 
 namespace OHOS::Ace {
 class PageUrlCheckerOhos : public PageUrlChecker {
-    DECLARE_ACE_TYPE(PageUrlCheckerOhos, PageUrlChecker)
+  DECLARE_ACE_TYPE(PageUrlCheckerOhos, PageUrlChecker)
 
 public:
-    explicit PageUrlCheckerOhos(
-        const std::shared_ptr<OHOS::AbilityRuntime::Context>& context) : context_(context) {}
-    PageUrlCheckerOhos(
-        const std::shared_ptr<OHOS::AbilityRuntime::Context>& context,
-        const std::shared_ptr<OHOS::AppExecFwk::AbilityInfo>& abilityInfo)
-        : context_(context), abilityInfo_(abilityInfo) {}
-    ~PageUrlCheckerOhos() = default;
-    void LoadPageUrl(const std::string& url, const std::function<void()>& callback,
-        const std::function<void(int32_t, const std::string&)>& silentInstallErrorCallBack) override;
-    void CheckPreload(const std::string& url) override;
+  explicit PageUrlCheckerOhos(
+      const std::shared_ptr<OHOS::AbilityRuntime::Context> &context)
+      : context_(context) {}
+  PageUrlCheckerOhos(
+      const std::shared_ptr<OHOS::AbilityRuntime::Context> &context,
+      const std::shared_ptr<OHOS::AppExecFwk::AbilityInfo> &abilityInfo)
+      : context_(context), abilityInfo_(abilityInfo) {}
+  ~PageUrlCheckerOhos() = default;
+  void LoadPageUrl(const std::string &url,
+                   const std::function<void()> &callback,
+                   const std::function<void(int32_t, const std::string &)>
+                       &silentInstallErrorCallBack) override;
+  void CheckPreload(const std::string &url) override;
 
-    void NotifyPageShow(const std::string& pageName) override;
-    void NotifyPageHide(const std::string& pageName) override;
-    void SetModuleNameCallback(std::function<std::string(const std::string&)>&& callback) override;
+  void NotifyPageShow(const std::string &pageName) override;
+  void NotifyPageHide(const std::string &pageName) override;
+  void SetModuleNameCallback(
+      std::function<std::string(const std::string &)> &&callback) override;
 
 private:
-    sptr<AppExecFwk::IBundleMgr> GetBundleManager();
-    std::shared_ptr<OHOS::AbilityRuntime::Context> context_;
-    std::shared_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo_;
-    std::function<std::string(const std::string&)> moduleNameCallback_;
-    void GetTargetPageInfo(const std::string& pageName, std::string& targetBundleName,
-        std::string& targetModuleName) const;
+  sptr<AppExecFwk::IBundleMgr> GetBundleManager();
+  std::shared_ptr<OHOS::AbilityRuntime::Context> context_;
+  std::shared_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo_;
+  std::function<std::string(const std::string &)> moduleNameCallback_;
+  void GetTargetPageInfo(const std::string &pageName,
+                         std::string &targetBundleName,
+                         std::string &targetModuleName) const;
 };
 } // namespace OHOS::Ace
 

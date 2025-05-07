@@ -22,28 +22,30 @@
 
 namespace OHOS {
 namespace Rosen {
-RSOcclusionChangeCallbackProxy::RSOcclusionChangeCallbackProxy(const sptr<IRemoteObject>& impl)
-    : IRemoteProxy<RSIOcclusionChangeCallback>(impl)
-{
-}
+RSOcclusionChangeCallbackProxy::RSOcclusionChangeCallbackProxy(
+    const sptr<IRemoteObject> &impl)
+    : IRemoteProxy<RSIOcclusionChangeCallback>(impl) {}
 
-void RSOcclusionChangeCallbackProxy::OnOcclusionVisibleChanged(std::shared_ptr<RSOcclusionData> occlusionData)
-{
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+void RSOcclusionChangeCallbackProxy::OnOcclusionVisibleChanged(
+    std::shared_ptr<RSOcclusionData> occlusionData) {
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    if (!data.WriteInterfaceToken(RSIOcclusionChangeCallback::GetDescriptor())) {
-        return;
-    }
+  if (!data.WriteInterfaceToken(RSIOcclusionChangeCallback::GetDescriptor())) {
+    return;
+  }
 
-    option.SetFlags(MessageOption::TF_ASYNC);
-    data.WriteParcelable(occlusionData.get());
-    uint32_t code = static_cast<uint32_t>(RSIOcclusionChangeCallbackInterfaceCode::ON_OCCLUSION_VISIBLE_CHANGED);
-    int32_t err = Remote()->SendRequest(code, data, reply, option);
-    if (err != NO_ERROR) {
-        ROSEN_LOGE("RSRenderOcclusionChangeCallbackProxy::OnOcclusionVisibleChanged error = %{public}d", err);
-    }
+  option.SetFlags(MessageOption::TF_ASYNC);
+  data.WriteParcelable(occlusionData.get());
+  uint32_t code = static_cast<uint32_t>(
+      RSIOcclusionChangeCallbackInterfaceCode::ON_OCCLUSION_VISIBLE_CHANGED);
+  int32_t err = Remote()->SendRequest(code, data, reply, option);
+  if (err != NO_ERROR) {
+    ROSEN_LOGE("RSRenderOcclusionChangeCallbackProxy::"
+               "OnOcclusionVisibleChanged error = %{public}d",
+               err);
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

@@ -18,34 +18,27 @@
 
 #include "include/core/SkBlender.h"
 
+#include "draw/blend_mode.h"
 #include "drawing/engine_adapter/impl_interface/blender_impl.h"
 #include "utils/drawing_macros.h"
-#include "draw/blend_mode.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 class DRAWING_API Blender {
 public:
-    Blender() noexcept;
-    virtual ~Blender() = default;
-    virtual DrawingType GetDrawingType() const
-    {
-        return DrawingType::COMMON;
-    }
+  Blender() noexcept;
+  virtual ~Blender() = default;
+  virtual DrawingType GetDrawingType() const { return DrawingType::COMMON; }
 
-    template<typename T>
-    T* GetImpl() const
-    {
-        return impl_->DowncastingTo<T>();
-    }
+  template <typename T> T *GetImpl() const { return impl_->DowncastingTo<T>(); }
 
-    void SetSkBlender(sk_sp<SkBlender> blender);
+  void SetSkBlender(sk_sp<SkBlender> blender);
 
-    static std::shared_ptr<Blender> CreateWithBlendMode(BlendMode mode);
+  static std::shared_ptr<Blender> CreateWithBlendMode(BlendMode mode);
 
 private:
-    std::shared_ptr<BlenderImpl> impl_;
+  std::shared_ptr<BlenderImpl> impl_;
 };
 } // namespace Drawing
 } // namespace Rosen

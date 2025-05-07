@@ -16,65 +16,55 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_PARTICLE_PARTICLE_PATTERN_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_PARTICLE_PARTICLE_PATTERN_H
 
-#include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/particle/particle_model.h"
+#include "core/components_ng/pattern/pattern.h"
 
 namespace OHOS::Ace::NG {
-  
+
 class ACE_EXPORT ParticlePattern : public Pattern {
-    DECLARE_ACE_TYPE(ParticlePattern, Pattern);
+  DECLARE_ACE_TYPE(ParticlePattern, Pattern);
 
 public:
-    ParticlePattern(uint32_t emitterCount) : emitterCount_(emitterCount) {};
-    ~ParticlePattern() override = default;
+  ParticlePattern(uint32_t emitterCount) : emitterCount_(emitterCount){};
+  ~ParticlePattern() override = default;
 
-    void OnVisibleChange(bool isVisible) override;
-    void OnAttachToMainTree() override;
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
-    void UpdateDisturbance(const std::vector<ParticleDisturbance>& disturbance);
-    void updateEmitterPosition(std::vector<EmitterProperty>& property);
+  void OnVisibleChange(bool isVisible) override;
+  void OnAttachToMainTree() override;
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
+  void UpdateDisturbance(const std::vector<ParticleDisturbance> &disturbance);
+  void updateEmitterPosition(std::vector<EmitterProperty> &property);
 
-    bool HaveUnVisibleParent() const
-    {
-        return haveUnVisibleParent_;
-    }
+  bool HaveUnVisibleParent() const { return haveUnVisibleParent_; }
 
-    void SetHaveUnVisibleParent(bool haveUnVisibleParent)
-    {
-        haveUnVisibleParent_ = haveUnVisibleParent;
-    }
+  void SetHaveUnVisibleParent(bool haveUnVisibleParent) {
+    haveUnVisibleParent_ = haveUnVisibleParent;
+  }
 
-    const std::vector<ParticleDisturbance>& GetDisturbance() const
-    {
-        return disturbance_;
-    }
+  const std::vector<ParticleDisturbance> &GetDisturbance() const {
+    return disturbance_;
+  }
 
-    void SetDisturbance(std::vector<ParticleDisturbance> disturbance)
-    {
-        disturbance_ = disturbance;
-    }
+  void SetDisturbance(std::vector<ParticleDisturbance> disturbance) {
+    disturbance_ = disturbance;
+  }
 
-    const std::vector<EmitterProperty>& GetEmitterProperty() const
-    {
-        return emitterProperty_;
-    }
+  const std::vector<EmitterProperty> &GetEmitterProperty() const {
+    return emitterProperty_;
+  }
 
-    void SetEmitterProperty(std::vector<EmitterProperty> emitterProperty)
-    {
-        emitterProperty_ = emitterProperty;
-    }
+  void SetEmitterProperty(std::vector<EmitterProperty> emitterProperty) {
+    emitterProperty_ = emitterProperty;
+  }
 
-    uint32_t GetEmitterCount() const
-    {
-        return emitterCount_;
-    }
+  uint32_t GetEmitterCount() const { return emitterCount_; }
 
 private:
-    bool haveUnVisibleParent_ = false;
-    std::vector<ParticleDisturbance> disturbance_;
-    std::vector<EmitterProperty> emitterProperty_;
-    uint32_t emitterCount_ = 0;
+  bool haveUnVisibleParent_ = false;
+  std::vector<ParticleDisturbance> disturbance_;
+  std::vector<EmitterProperty> emitterProperty_;
+  uint32_t emitterCount_ = 0;
 };
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::NG
 
 #endif

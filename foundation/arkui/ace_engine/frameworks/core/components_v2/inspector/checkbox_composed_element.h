@@ -24,30 +24,30 @@
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT CheckboxComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(CheckboxComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(CheckboxComposedElement, InspectorComposedElement)
 
 public:
-    explicit CheckboxComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~CheckboxComposedElement() override = default;
+  explicit CheckboxComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~CheckboxComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetToggleType() const;
-    std::string GetChecked() const;
-    std::string GetCheckBoxName() const;
-    std::string GetCheckBoxGroup() const;
-    std::string GetSelectedColor() const;
-    std::string GetSelect() const;
-    std::string GetWidth() const override;
-    std::string GetHeight() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetToggleType() const;
+  std::string GetChecked() const;
+  std::string GetCheckBoxName() const;
+  std::string GetCheckBoxGroup() const;
+  std::string GetSelectedColor() const;
+  std::string GetSelect() const;
+  std::string GetWidth() const override;
+  std::string GetHeight() const override;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return CheckableElement::TypeId();
-    }
+  AceType::IdType GetTargetTypeId() const override {
+    return CheckableElement::TypeId();
+  }
 
 private:
-    RefPtr<RenderCheckbox> GetRenderCheckbox() const;
+  RefPtr<RenderCheckbox> GetRenderCheckbox() const;
 };
 
 } // namespace OHOS::Ace::V2

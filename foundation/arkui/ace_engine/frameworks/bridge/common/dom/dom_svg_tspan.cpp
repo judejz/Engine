@@ -20,14 +20,14 @@
 
 namespace OHOS::Ace::Framework {
 
-DOMSvgTspan::DOMSvgTspan(NodeId nodeId, const std::string& nodeName) : DOMSvgText(nodeId, nodeName) {}
+DOMSvgTspan::DOMSvgTspan(NodeId nodeId, const std::string &nodeName)
+    : DOMSvgText(nodeId, nodeName) {}
 
-void DOMSvgTspan::PrepareSpecializedComponent()
-{
-    if (!textComponent_) {
-        textComponent_ = AceType::MakeRefPtr<SvgTspanComponent>();
-    }
-    DOMSvgText::PrepareSpecializedComponent();
+void DOMSvgTspan::PrepareSpecializedComponent() {
+  if (!textComponent_) {
+    textComponent_ = AceType::MakeRefPtr<SvgTspanComponent>();
+  }
+  DOMSvgText::PrepareSpecializedComponent();
 }
 
 } // namespace OHOS::Ace::Framework

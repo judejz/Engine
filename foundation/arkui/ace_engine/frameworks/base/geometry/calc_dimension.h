@@ -21,50 +21,42 @@
 namespace OHOS::Ace {
 class CalcDimension : public Dimension {
 public:
-    CalcDimension() = default;
-    ~CalcDimension() = default;
+  CalcDimension() = default;
+  ~CalcDimension() = default;
 
-    explicit CalcDimension(const std::string& value, DimensionUnit unit = DimensionUnit::CALC)
-    {
-        calcvalue_ = value;
-        SetUnit(DimensionUnit::CALC);
-    };
+  explicit CalcDimension(const std::string &value,
+                         DimensionUnit unit = DimensionUnit::CALC) {
+    calcvalue_ = value;
+    SetUnit(DimensionUnit::CALC);
+  };
 
-    CalcDimension(double value, DimensionUnit unit = DimensionUnit::PX) : Dimension(value, unit) {};
-    CalcDimension(const Dimension& dimension) : Dimension(dimension) {};
+  CalcDimension(double value, DimensionUnit unit = DimensionUnit::PX)
+      : Dimension(value, unit){};
+  CalcDimension(const Dimension &dimension) : Dimension(dimension){};
 
-    const std::string& CalcValue() const
-    {
-        return calcvalue_;
-    }
+  const std::string &CalcValue() const { return calcvalue_; }
 
-    void SetCalcValue(const std::string& value)
-    {
-        calcvalue_ = value;
-    }
+  void SetCalcValue(const std::string &value) { calcvalue_ = value; }
 
-    CalcDimension& operator=(const Dimension& newDimension)
-    {
-        Dimension& dimension = *this;
-        dimension = newDimension;
-        return *this;
-    }
+  CalcDimension &operator=(const Dimension &newDimension) {
+    Dimension &dimension = *this;
+    dimension = newDimension;
+    return *this;
+  }
 
-    CalcDimension& operator=(const CalcDimension& newDimension)
-    {
-        SetCalcValue(newDimension.CalcValue());
-        SetValue(newDimension.Value());
-        SetUnit(newDimension.Unit());
-        return *this;
-    }
+  CalcDimension &operator=(const CalcDimension &newDimension) {
+    SetCalcValue(newDimension.CalcValue());
+    SetValue(newDimension.Value());
+    SetUnit(newDimension.Unit());
+    return *this;
+  }
 
-    std::string ToString() const
-    {
-        return calcvalue_.empty() ? Dimension::ToString() : calcvalue_ + "calc";
-    }
+  std::string ToString() const {
+    return calcvalue_.empty() ? Dimension::ToString() : calcvalue_ + "calc";
+  }
 
 private:
-    std::string calcvalue_ = "";
+  std::string calcvalue_ = "";
 };
 } // namespace OHOS::Ace
 

@@ -20,48 +20,42 @@
 #include "base/utils/utils.h"
 #include "frameworks/core/components/declaration/svg/svg_path_declaration.h"
 
-
 namespace OHOS::Ace::NG {
 
 SvgPath::SvgPath() : SvgGraphic() {}
 
-RefPtr<SvgNode> SvgPath::Create()
-{
-    return AceType::MakeRefPtr<SvgPath>();
-}
+RefPtr<SvgNode> SvgPath::Create() { return AceType::MakeRefPtr<SvgPath>(); }
 
-bool SvgPath::ParseAndSetSpecializedAttr(const std::string& name, const std::string& value)
-{
-    if (name == DOM_SVG_D) {
-        d_ = value;
-        return true;
-    }
-    return false;
+bool SvgPath::ParseAndSetSpecializedAttr(const std::string &name,
+                                         const std::string &value) {
+  if (name == DOM_SVG_D) {
+    d_ = value;
+    return true;
+  }
+  return false;
 }
 
 #ifndef USE_ROSEN_DRAWING
-SkPath SvgPath::AsPath(const Size& /* viewPort */) const
-{
-    SkPath out;
-    if (!pathD.empty()) {
-        SkParsePath::FromSVGString(d_.c_str(), &out);
-        if (attributes_.fillState.IsEvenodd()) {
-            out.setFillType(SkPathFillType::kEvenOdd);
-        }
+SkPath SvgPath::AsPath(const Size & /* viewPort */) const {
+  SkPath out;
+  if (!pathD.empty()) {
+    SkParsePath::FromSVGString(d_.c_str(), &out);
+    if (attributes_.fillState.IsEvenodd()) {
+      out.setFillType(SkPathFillType::kEvenOdd);
     }
-    return out;
+  }
+  return out;
 }
 #else
-RSRecordingPath SvgPath::AsPath(const Size& /* viewPort */) const
-{
-    RSRecordingPath out;
-    if (!d_.empty()) {
-        out.BuildFromSVGString(d_);
-        if (attributes_.fillState.IsEvenodd()) {
-            out.SetFillStyle(RSPathFillType::EVENTODD);
-        }
+RSRecordingPath SvgPath::AsPath(const Size & /* viewPort */) const {
+  RSRecordingPath out;
+  if (!d_.empty()) {
+    out.BuildFromSVGString(d_);
+    if (attributes_.fillState.IsEvenodd()) {
+      out.SetFillStyle(RSPathFillType::EVENTODD);
     }
-    return out;
+  }
+  return out;
 }
 #endif
 

@@ -25,13 +25,16 @@ namespace OHOS {
 namespace AppExecFwk {
 class MockFormIRemoteObject : public IPCObjectStub {
 public:
-    MockFormIRemoteObject() : IPCObjectStub(u"mock_i_remote_object") {}
+  MockFormIRemoteObject() : IPCObjectStub(u"mock_i_remote_object") {}
 
-    ~MockFormIRemoteObject() {}
+  ~MockFormIRemoteObject() {}
 
-    MOCK_METHOD(int, SendRequest, (uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option));
-    MOCK_METHOD(int, OnRemoteRequest, (uint32_t code, MessageParcel &data, MessageParcel &reply,
-        MessageOption &option));
+  MOCK_METHOD(int, SendRequest,
+              (uint32_t code, MessageParcel &data, MessageParcel &reply,
+               MessageOption &option));
+  MOCK_METHOD(int, OnRemoteRequest,
+              (uint32_t code, MessageParcel &data, MessageParcel &reply,
+               MessageOption &option));
 };
 } // namespace AppExecFwk
 } // namespace OHOS

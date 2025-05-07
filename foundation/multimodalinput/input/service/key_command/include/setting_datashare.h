@@ -25,32 +25,38 @@ namespace OHOS {
 namespace MMI {
 class SettingDataShare : public NoCopyable {
 public:
-    ~SettingDataShare() override;
-    static SettingDataShare& GetInstance(int32_t systemAbilityId);
-    ErrCode GetStringValue(const std::string& key, std::string& value);
-    ErrCode GetIntValue(const std::string& key, int32_t& value);
-    ErrCode GetLongValue(const std::string& key, int64_t& value);
-    ErrCode GetBoolValue(const std::string& key, bool& value);
-    ErrCode PutStringValue(const std::string& key, const std::string& value, bool needNotify = true);
-    ErrCode PutIntValue(const std::string& key, int32_t value, bool needNotify = true);
-    ErrCode PutLongValue(const std::string& key, int64_t value, bool needNotify = true);
-    ErrCode PutBoolValue(const std::string& key, bool value, bool needNotify = true);
-    bool IsValidKey(const std::string& key);
-    sptr<SettingObserver> CreateObserver(const std::string& key, SettingObserver::UpdateFunc& func);
-    static void ExecRegisterCb(const sptr<SettingObserver>& observer);
-    ErrCode RegisterObserver(const sptr<SettingObserver>& observer);
-    ErrCode UnregisterObserver(const sptr<SettingObserver>& observer);
+  ~SettingDataShare() override;
+  static SettingDataShare &GetInstance(int32_t systemAbilityId);
+  ErrCode GetStringValue(const std::string &key, std::string &value);
+  ErrCode GetIntValue(const std::string &key, int32_t &value);
+  ErrCode GetLongValue(const std::string &key, int64_t &value);
+  ErrCode GetBoolValue(const std::string &key, bool &value);
+  ErrCode PutStringValue(const std::string &key, const std::string &value,
+                         bool needNotify = true);
+  ErrCode PutIntValue(const std::string &key, int32_t value,
+                      bool needNotify = true);
+  ErrCode PutLongValue(const std::string &key, int64_t value,
+                       bool needNotify = true);
+  ErrCode PutBoolValue(const std::string &key, bool value,
+                       bool needNotify = true);
+  bool IsValidKey(const std::string &key);
+  sptr<SettingObserver> CreateObserver(const std::string &key,
+                                       SettingObserver::UpdateFunc &func);
+  static void ExecRegisterCb(const sptr<SettingObserver> &observer);
+  ErrCode RegisterObserver(const sptr<SettingObserver> &observer);
+  ErrCode UnregisterObserver(const sptr<SettingObserver> &observer);
 
 private:
-    static std::shared_ptr<SettingDataShare> instance_;
-    static std::mutex mutex_;
-    static sptr<IRemoteObject> remoteObj_;
+  static std::shared_ptr<SettingDataShare> instance_;
+  static std::mutex mutex_;
+  static sptr<IRemoteObject> remoteObj_;
 
-    static void Initialize(int32_t systemAbilityId);
-    static std::shared_ptr<DataShare::DataShareHelper> CreateDataShareHelper();
-    static bool ReleaseDataShareHelper(std::shared_ptr<DataShare::DataShareHelper>& helper);
-    static Uri AssembleUri(const std::string& key);
+  static void Initialize(int32_t systemAbilityId);
+  static std::shared_ptr<DataShare::DataShareHelper> CreateDataShareHelper();
+  static bool
+  ReleaseDataShareHelper(std::shared_ptr<DataShare::DataShareHelper> &helper);
+  static Uri AssembleUri(const std::string &key);
 };
-}
+} // namespace MMI
 } // namespace OHOS
 #endif // SETTING_DATASHARE_H

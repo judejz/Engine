@@ -22,24 +22,25 @@
 namespace OHOS::Ace::NG {
 
 class SvgCircle : public SvgGraphic {
-    DECLARE_ACE_TYPE(SvgCircle, SvgGraphic);
+  DECLARE_ACE_TYPE(SvgCircle, SvgGraphic);
 
 public:
-    SvgCircle();
-    ~SvgCircle() override = default;
+  SvgCircle();
+  ~SvgCircle() override = default;
 
-    static RefPtr<SvgNode> Create();
-    void PrepareAnimation(const RefPtr<SvgAnimation>& animate) override;
+  static RefPtr<SvgNode> Create();
+  void PrepareAnimation(const RefPtr<SvgAnimation> &animate) override;
 
 #ifndef USE_ROSEN_DRAWING
-    SkPath AsPath(const Size& viewPort) const override;
+  SkPath AsPath(const Size &viewPort) const override;
 #else
-    RSRecordingPath AsPath(const Size& viewPort) const override;
+  RSRecordingPath AsPath(const Size &viewPort) const override;
 #endif
-    bool ParseAndSetSpecializedAttr(const std::string& name, const std::string& value) override;
+  bool ParseAndSetSpecializedAttr(const std::string &name,
+                                  const std::string &value) override;
 
 private:
-    SvgCircleAttribute circleAttr_;
+  SvgCircleAttribute circleAttr_;
 };
 
 } // namespace OHOS::Ace::NG

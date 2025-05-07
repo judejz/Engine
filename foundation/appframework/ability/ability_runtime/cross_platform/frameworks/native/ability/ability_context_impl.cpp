@@ -21,186 +21,184 @@
 namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {
-const size_t AbilityContext::CONTEXT_TYPE_ID(std::hash<const char*> {}("AbilityContext"));
-std::string AbilityContextImpl::GetBundleCodeDir()
-{
-    return stageContext_ ? stageContext_->GetBundleCodeDir() : "";
+const size_t AbilityContext::CONTEXT_TYPE_ID(
+    std::hash<const char *>{}("AbilityContext"));
+std::string AbilityContextImpl::GetBundleCodeDir() {
+  return stageContext_ ? stageContext_->GetBundleCodeDir() : "";
 }
 
-std::string AbilityContextImpl::GetCacheDir()
-{
-    return stageContext_ ? stageContext_->GetCacheDir() : "";
+std::string AbilityContextImpl::GetCacheDir() {
+  return stageContext_ ? stageContext_->GetCacheDir() : "";
 }
 
-std::string AbilityContextImpl::GetDatabaseDir()
-{
-    return stageContext_ ? stageContext_->GetDatabaseDir() : "";
+std::string AbilityContextImpl::GetDatabaseDir() {
+  return stageContext_ ? stageContext_->GetDatabaseDir() : "";
 }
 
-std::string AbilityContextImpl::GetPreferencesDir()
-{
-    return stageContext_ ? stageContext_->GetPreferencesDir() : "";
+std::string AbilityContextImpl::GetPreferencesDir() {
+  return stageContext_ ? stageContext_->GetPreferencesDir() : "";
 }
 
-int AbilityContextImpl::GetSystemDatabaseDir(const std::string &groupId, bool checkExist, std::string &databaseDir)
-{
-    return stageContext_ ?
-        stageContext_->GetSystemDatabaseDir(groupId, checkExist, databaseDir) : -1;
+int AbilityContextImpl::GetSystemDatabaseDir(const std::string &groupId,
+                                             bool checkExist,
+                                             std::string &databaseDir) {
+  return stageContext_ ? stageContext_->GetSystemDatabaseDir(
+                             groupId, checkExist, databaseDir)
+                       : -1;
 }
 
-int AbilityContextImpl::GetSystemPreferencesDir(
-    const std::string &groupId, bool checkExist, std::string &preferencesDir)
-{
-    return stageContext_ ?
-        stageContext_->GetSystemPreferencesDir(groupId, checkExist, preferencesDir) : -1;
+int AbilityContextImpl::GetSystemPreferencesDir(const std::string &groupId,
+                                                bool checkExist,
+                                                std::string &preferencesDir) {
+  return stageContext_ ? stageContext_->GetSystemPreferencesDir(
+                             groupId, checkExist, preferencesDir)
+                       : -1;
 }
 
-std::string AbilityContextImpl::GetTempDir()
-{
-    return stageContext_ ? stageContext_->GetTempDir() : "";
+std::string AbilityContextImpl::GetTempDir() {
+  return stageContext_ ? stageContext_->GetTempDir() : "";
 }
 
-std::string AbilityContextImpl::GetFilesDir()
-{
-    return stageContext_ ? stageContext_->GetFilesDir() : "";
+std::string AbilityContextImpl::GetFilesDir() {
+  return stageContext_ ? stageContext_->GetFilesDir() : "";
 }
 
-ErrCode AbilityContextImpl::StartAbility(const AAFwk::Want& want, int requestCode)
-{
-    HILOG_INFO("Start ability");
-    return Platform::AbilityContextAdapter::GetInstance()->StartAbility(instanceName_, want);
+ErrCode AbilityContextImpl::StartAbility(const AAFwk::Want &want,
+                                         int requestCode) {
+  HILOG_INFO("Start ability");
+  return Platform::AbilityContextAdapter::GetInstance()->StartAbility(
+      instanceName_, want);
 }
 
-std::string AbilityContextImpl::GetBundleName() const
-{
-    return stageContext_ ? stageContext_->GetBundleName() : "";
+std::string AbilityContextImpl::GetBundleName() const {
+  return stageContext_ ? stageContext_->GetBundleName() : "";
 }
 
-std::shared_ptr<AppExecFwk::ApplicationInfo> AbilityContextImpl::GetApplicationInfo() const
-{
-    return stageContext_ ? stageContext_->GetApplicationInfo() : nullptr;
+std::shared_ptr<AppExecFwk::ApplicationInfo>
+AbilityContextImpl::GetApplicationInfo() const {
+  return stageContext_ ? stageContext_->GetApplicationInfo() : nullptr;
 }
 
-std::string AbilityContextImpl::GetBundleCodePath() const
-{
-    return stageContext_ ? stageContext_->GetBundleCodePath() : "";
+std::string AbilityContextImpl::GetBundleCodePath() const {
+  return stageContext_ ? stageContext_->GetBundleCodePath() : "";
 }
 
-std::shared_ptr<AppExecFwk::HapModuleInfo> AbilityContextImpl::GetHapModuleInfo() const
-{
-    return stageContext_ ? stageContext_->GetHapModuleInfo() : nullptr;
+std::shared_ptr<AppExecFwk::HapModuleInfo>
+AbilityContextImpl::GetHapModuleInfo() const {
+  return stageContext_ ? stageContext_->GetHapModuleInfo() : nullptr;
 }
 
-std::shared_ptr<Global::Resource::ResourceManager> AbilityContextImpl::GetResourceManager() const
-{
-    return stageContext_ ? stageContext_->GetResourceManager() : nullptr;
+std::shared_ptr<Global::Resource::ResourceManager>
+AbilityContextImpl::GetResourceManager() const {
+  return stageContext_ ? stageContext_->GetResourceManager() : nullptr;
 }
 
-void AbilityContextImpl::SetAbilityInfo(const std::shared_ptr<AppExecFwk::AbilityInfo>& abilityInfo)
-{
-    abilityInfo_ = abilityInfo;
+void AbilityContextImpl::SetAbilityInfo(
+    const std::shared_ptr<AppExecFwk::AbilityInfo> &abilityInfo) {
+  abilityInfo_ = abilityInfo;
 }
 
-std::shared_ptr<AppExecFwk::AbilityInfo> AbilityContextImpl::GetAbilityInfo() const
-{
-    auto platformBundleName = Platform::AbilityContextAdapter::GetInstance()->GetPlatformBundleName();
-    if (!platformBundleName.empty() && abilityInfo_ != nullptr) {
-        abilityInfo_->bundleName = platformBundleName;
+std::shared_ptr<AppExecFwk::AbilityInfo>
+AbilityContextImpl::GetAbilityInfo() const {
+  auto platformBundleName =
+      Platform::AbilityContextAdapter::GetInstance()->GetPlatformBundleName();
+  if (!platformBundleName.empty() && abilityInfo_ != nullptr) {
+    abilityInfo_->bundleName = platformBundleName;
+  }
+  return abilityInfo_;
+}
+
+void AbilityContextImpl::SetAbilityStageContext(
+    const std::shared_ptr<Context> &abilityStageContext) {
+  stageContext_ = abilityStageContext;
+}
+
+std::shared_ptr<Context>
+AbilityContextImpl::CreateModuleContext(const std::string &moduleName) {
+  return stageContext_ ? stageContext_->CreateModuleContext(moduleName)
+                       : nullptr;
+}
+
+ErrCode AbilityContextImpl::TerminateSelf() {
+  HILOG_INFO("Terminate self");
+  Platform::AbilityContextAdapter::GetInstance()->TerminateSelf(instanceName_);
+  return 0;
+}
+
+ErrCode AbilityContextImpl::CloseAbility() { return 0; }
+
+void AbilityContextImpl::GetResourcePaths(std::string &hapResPath,
+                                          std::string &sysResPath) {
+  if (stageContext_ == nullptr) {
+    HILOG_INFO("stageContext_ is nullptr");
+    return;
+  }
+  stageContext_->GetResourcePaths(hapResPath, sysResPath);
+}
+
+void AbilityContextImpl::GetResourcePaths(
+    std::vector<std::string> &appResourcePaths, std::string &sysResourcePath) {
+  if (stageContext_ == nullptr) {
+    HILOG_ERROR("stageContext_ is nullptr");
+    return;
+  }
+  stageContext_->GetResourcePaths(appResourcePaths, sysResourcePath);
+}
+
+std::shared_ptr<Configuration> AbilityContextImpl::GetConfiguration() {
+  return stageContext_ ? stageContext_->GetConfiguration() : nullptr;
+}
+
+void AbilityContextImpl::SetInstanceName(const std::string &instanceName) {
+  instanceName_ = instanceName;
+}
+
+ErrCode AbilityContextImpl::StartAbilityForResult(const AAFwk::Want &want,
+                                                  int32_t requestCode,
+                                                  RuntimeTask &&task) {
+  HILOG_INFO("called.");
+  resultCallbacks_.insert(std::make_pair(requestCode, std::move(task)));
+  ErrCode err =
+      Platform::AbilityContextAdapter::GetInstance()->StartAbilityForResult(
+          instanceName_, want, requestCode);
+  if (err != 0) {
+    HILOG_ERROR("failed, ret = %{public}d", err);
+    HandleOnAbilityResult(requestCode, err, want);
+  }
+  return err;
+}
+
+ErrCode
+AbilityContextImpl::TerminateAbilityWithResult(const AAFwk::Want &resultWant,
+                                               int32_t resultCode) {
+  HILOG_INFO("called.");
+  return Platform::AbilityContextAdapter::GetInstance()
+      ->TerminateAbilityWithResult(instanceName_, resultWant, resultCode);
+}
+
+void AbilityContextImpl::OnAbilityResult(int32_t requestCode,
+                                         int32_t resultCode,
+                                         const AAFwk::Want &resultWant) {
+  HILOG_INFO("called.");
+  HandleOnAbilityResult(requestCode, resultCode, resultWant);
+}
+
+void AbilityContextImpl::HandleOnAbilityResult(int32_t requestCode,
+                                               int32_t resultCode,
+                                               const AAFwk::Want &want) {
+  auto callback = resultCallbacks_.find(requestCode);
+  if (callback != resultCallbacks_.end()) {
+    if (callback->second) {
+      callback->second(resultCode, want);
     }
-    return abilityInfo_;
+    resultCallbacks_.erase(requestCode);
+  }
 }
 
-void AbilityContextImpl::SetAbilityStageContext(const std::shared_ptr<Context>& abilityStageContext)
-{
-    stageContext_ = abilityStageContext;
-}
-
-std::shared_ptr<Context> AbilityContextImpl::CreateModuleContext(const std::string& moduleName)
-{
-    return stageContext_ ? stageContext_->CreateModuleContext(moduleName) : nullptr;
-}
-
-ErrCode AbilityContextImpl::TerminateSelf()
-{
-    HILOG_INFO("Terminate self");
-    Platform::AbilityContextAdapter::GetInstance()->TerminateSelf(instanceName_);
-    return 0;
-}
-
-ErrCode AbilityContextImpl::CloseAbility()
-{
-    return 0;
-}
-
-void AbilityContextImpl::GetResourcePaths(std::string& hapResPath, std::string& sysResPath)
-{
-    if (stageContext_ == nullptr) {
-        HILOG_INFO("stageContext_ is nullptr");
-        return;
-    }
-    stageContext_->GetResourcePaths(hapResPath, sysResPath);
-}
-
-void AbilityContextImpl::GetResourcePaths(std::vector<std::string>& appResourcePaths, std::string& sysResourcePath)
-{
-    if (stageContext_ == nullptr) {
-        HILOG_ERROR("stageContext_ is nullptr");
-        return;
-    }
-    stageContext_->GetResourcePaths(appResourcePaths, sysResourcePath);
-}
-
-std::shared_ptr<Configuration> AbilityContextImpl::GetConfiguration()
-{
-    return stageContext_ ? stageContext_->GetConfiguration() : nullptr;
-}
-
-void AbilityContextImpl::SetInstanceName(const std::string& instanceName)
-{
-    instanceName_ = instanceName;
-}
-
-ErrCode AbilityContextImpl::StartAbilityForResult(const AAFwk::Want& want, int32_t requestCode, RuntimeTask&& task)
-{
-    HILOG_INFO("called.");
-    resultCallbacks_.insert(std::make_pair(requestCode, std::move(task)));
-    ErrCode err =
-        Platform::AbilityContextAdapter::GetInstance()->StartAbilityForResult(instanceName_, want, requestCode);
-    if (err != 0) {
-        HILOG_ERROR("failed, ret = %{public}d", err);
-        HandleOnAbilityResult(requestCode, err, want);
-    }
-    return err;
-}
-
-ErrCode AbilityContextImpl::TerminateAbilityWithResult(const AAFwk::Want& resultWant, int32_t resultCode)
-{
-    HILOG_INFO("called.");
-    return Platform::AbilityContextAdapter::GetInstance()->TerminateAbilityWithResult(
-        instanceName_, resultWant, resultCode);
-}
-
-void AbilityContextImpl::OnAbilityResult(int32_t requestCode, int32_t resultCode, const AAFwk::Want& resultWant)
-{
-    HILOG_INFO("called.");
-    HandleOnAbilityResult(requestCode, resultCode, resultWant);
-}
-
-void AbilityContextImpl::HandleOnAbilityResult(int32_t requestCode, int32_t resultCode, const AAFwk::Want& want)
-{
-    auto callback = resultCallbacks_.find(requestCode);
-    if (callback != resultCallbacks_.end()) {
-        if (callback->second) {
-            callback->second(resultCode, want);
-        }
-        resultCallbacks_.erase(requestCode);
-    }
-}
-
-ErrCode AbilityContextImpl::ReportDrawnCompleted()
-{
-    HILOG_INFO("Called.");
-    return Platform::AbilityContextAdapter::GetInstance()->ReportDrawnCompleted(instanceName_);
+ErrCode AbilityContextImpl::ReportDrawnCompleted() {
+  HILOG_INFO("Called.");
+  return Platform::AbilityContextAdapter::GetInstance()->ReportDrawnCompleted(
+      instanceName_);
 }
 } // namespace Platform
 } // namespace AbilityRuntime

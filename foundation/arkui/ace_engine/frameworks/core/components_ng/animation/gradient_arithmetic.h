@@ -22,94 +22,92 @@
 namespace OHOS::Ace::NG {
 class GradientArithmetic : public AnimatableArithmetic<GradientArithmetic> {
 public:
-    GradientArithmetic() = default;
-    explicit GradientArithmetic(const Gradient& gradient) : gradientValue_(gradient) {}
+  GradientArithmetic() = default;
+  explicit GradientArithmetic(const Gradient &gradient)
+      : gradientValue_(gradient) {}
 
-    GradientArithmetic Add(const GradientArithmetic& value) const override
-    {
-        Gradient gradient;
-        auto srcColors = gradientValue_.GetColors();
-        auto destColors = value.GetGradient().GetColors();
-        size_t srcColorsLength = srcColors.size();
-        size_t destColorsLength = destColors.size();
-        if (srcColorsLength >= destColorsLength) {
-            size_t i;
-            for (i = 0; i < destColorsLength; i++) {
-                GradientColor gradientColor;
-                gradientColor.SetLinearColor(srcColors[i].GetLinearColor() + destColors[i].GetLinearColor());
-                gradientColor.SetDimension(destColors[i].GetDimension());
-                gradient.AddColor(gradientColor);
-            }
+  GradientArithmetic Add(const GradientArithmetic &value) const override {
+    Gradient gradient;
+    auto srcColors = gradientValue_.GetColors();
+    auto destColors = value.GetGradient().GetColors();
+    size_t srcColorsLength = srcColors.size();
+    size_t destColorsLength = destColors.size();
+    if (srcColorsLength >= destColorsLength) {
+      size_t i;
+      for (i = 0; i < destColorsLength; i++) {
+        GradientColor gradientColor;
+        gradientColor.SetLinearColor(srcColors[i].GetLinearColor() +
+                                     destColors[i].GetLinearColor());
+        gradientColor.SetDimension(destColors[i].GetDimension());
+        gradient.AddColor(gradientColor);
+      }
 
-            for (; i < srcColorsLength; i++) {
-                gradient.AddColor(srcColors[i]);
-            }
-        } else {
-            for (size_t i = 0; i < srcColorsLength; i++) {
-                GradientColor gradientColor;
-                gradientColor.SetLinearColor(srcColors[i].GetLinearColor() + destColors[i].GetLinearColor());
-                gradientColor.SetDimension(destColors[i].GetDimension());
-                gradient.AddColor(gradientColor);
-            }
-        }
-        return GradientArithmetic(gradient);
+      for (; i < srcColorsLength; i++) {
+        gradient.AddColor(srcColors[i]);
+      }
+    } else {
+      for (size_t i = 0; i < srcColorsLength; i++) {
+        GradientColor gradientColor;
+        gradientColor.SetLinearColor(srcColors[i].GetLinearColor() +
+                                     destColors[i].GetLinearColor());
+        gradientColor.SetDimension(destColors[i].GetDimension());
+        gradient.AddColor(gradientColor);
+      }
     }
+    return GradientArithmetic(gradient);
+  }
 
-    GradientArithmetic Minus(const GradientArithmetic& value) const override
-    {
-        Gradient gradient;
-        auto srcColors = gradientValue_.GetColors();
-        auto destColors = value.GetGradient().GetColors();
-        size_t srcColorsLength = srcColors.size();
-        size_t destColorsLength = destColors.size();
-        if (srcColorsLength >= destColorsLength) {
-            size_t i;
-            for (i = 0; i < destColorsLength; i++) {
-                GradientColor gradientColor;
-                gradientColor.SetLinearColor(srcColors[i].GetLinearColor() - destColors[i].GetLinearColor());
-                gradientColor.SetDimension(destColors[i].GetDimension());
-                gradient.AddColor(gradientColor);
-            }
-            for (; i < srcColorsLength; i++) {
-                gradient.AddColor(srcColors[i]);
-            }
-        } else {
-            size_t i;
-            for (i = 0; i < srcColorsLength; i++) {
-                GradientColor gradientColor;
-                gradientColor.SetLinearColor(srcColors[i].GetLinearColor() - destColors[i].GetLinearColor());
-                gradientColor.SetDimension(destColors[i].GetDimension());
-                gradient.AddColor(gradientColor);
-            }
-        }
-        return GradientArithmetic(gradient);
+  GradientArithmetic Minus(const GradientArithmetic &value) const override {
+    Gradient gradient;
+    auto srcColors = gradientValue_.GetColors();
+    auto destColors = value.GetGradient().GetColors();
+    size_t srcColorsLength = srcColors.size();
+    size_t destColorsLength = destColors.size();
+    if (srcColorsLength >= destColorsLength) {
+      size_t i;
+      for (i = 0; i < destColorsLength; i++) {
+        GradientColor gradientColor;
+        gradientColor.SetLinearColor(srcColors[i].GetLinearColor() -
+                                     destColors[i].GetLinearColor());
+        gradientColor.SetDimension(destColors[i].GetDimension());
+        gradient.AddColor(gradientColor);
+      }
+      for (; i < srcColorsLength; i++) {
+        gradient.AddColor(srcColors[i]);
+      }
+    } else {
+      size_t i;
+      for (i = 0; i < srcColorsLength; i++) {
+        GradientColor gradientColor;
+        gradientColor.SetLinearColor(srcColors[i].GetLinearColor() -
+                                     destColors[i].GetLinearColor());
+        gradientColor.SetDimension(destColors[i].GetDimension());
+        gradient.AddColor(gradientColor);
+      }
     }
+    return GradientArithmetic(gradient);
+  }
 
-    GradientArithmetic Multiply(const float scale) const override
-    {
-        Gradient gradient;
-        auto srcColors = gradientValue_.GetColors();
-        for (size_t i = 0; i < srcColors.size(); i++) {
-            GradientColor gradientColor;
-            gradientColor.SetLinearColor(srcColors[i].GetLinearColor() * scale);
-            gradientColor.SetDimension(srcColors[i].GetDimension());
-            gradient.AddColor(gradientColor);
-        }
-        return GradientArithmetic(gradient);
+  GradientArithmetic Multiply(const float scale) const override {
+    Gradient gradient;
+    auto srcColors = gradientValue_.GetColors();
+    for (size_t i = 0; i < srcColors.size(); i++) {
+      GradientColor gradientColor;
+      gradientColor.SetLinearColor(srcColors[i].GetLinearColor() * scale);
+      gradientColor.SetDimension(srcColors[i].GetDimension());
+      gradient.AddColor(gradientColor);
     }
+    return GradientArithmetic(gradient);
+  }
 
-    bool IsEqual(const GradientArithmetic& value) const override
-    {
-        return gradientValue_ == value.GetGradient();
-    }
+  bool IsEqual(const GradientArithmetic &value) const override {
+    return gradientValue_ == value.GetGradient();
+  }
 
-    Gradient GetGradient() const
-    {
-        return gradientValue_;
-    }
+  Gradient GetGradient() const { return gradientValue_; }
 
 private:
-    Gradient gradientValue_;
+  Gradient gradientValue_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_GRADIENT_ARITHMETIC_H

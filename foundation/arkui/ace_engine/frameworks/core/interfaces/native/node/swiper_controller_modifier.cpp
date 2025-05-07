@@ -20,47 +20,36 @@
 
 namespace OHOS::Ace::NG {
 
-ArkUINodeHandle GetSwiperController(ArkUINodeHandle node)
-{
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, nullptr);
-    auto controller = SwiperModelNG::GetOrCreateSwiperController(frameNode);
-    return reinterpret_cast<ArkUINodeHandle>(AceType::RawPtr(controller));
+ArkUINodeHandle GetSwiperController(ArkUINodeHandle node) {
+  auto *frameNode = reinterpret_cast<FrameNode *>(node);
+  CHECK_NULL_RETURN(frameNode, nullptr);
+  auto controller = SwiperModelNG::GetOrCreateSwiperController(frameNode);
+  return reinterpret_cast<ArkUINodeHandle>(AceType::RawPtr(controller));
 }
 
-void ShowNext(ArkUINodeHandle controller)
-{
-    CHECK_NULL_VOID(controller);
-    auto* swiperController = reinterpret_cast<SwiperController*>(controller);
-    swiperController->ShowNext();
+void ShowNext(ArkUINodeHandle controller) {
+  CHECK_NULL_VOID(controller);
+  auto *swiperController = reinterpret_cast<SwiperController *>(controller);
+  swiperController->ShowNext();
 }
 
-void ShowPrevious(ArkUINodeHandle controller)
-{
-    CHECK_NULL_VOID(controller);
-    auto* swiperController = reinterpret_cast<SwiperController*>(controller);
-    swiperController->ShowPrevious();
+void ShowPrevious(ArkUINodeHandle controller) {
+  CHECK_NULL_VOID(controller);
+  auto *swiperController = reinterpret_cast<SwiperController *>(controller);
+  swiperController->ShowPrevious();
 }
 
 namespace NodeModifier {
-const ArkUISwiperControllerModifier* GetSwiperControllerModifier()
-{
-    static const ArkUISwiperControllerModifier modifier = {
-        GetSwiperController,
-        ShowNext,
-        ShowPrevious
-    };
-    return &modifier;
+const ArkUISwiperControllerModifier *GetSwiperControllerModifier() {
+  static const ArkUISwiperControllerModifier modifier = {
+      GetSwiperController, ShowNext, ShowPrevious};
+  return &modifier;
 }
 
-const CJUISwiperControllerModifier* GetCJUISwiperControllerModifier()
-{
-    static const CJUISwiperControllerModifier modifier = {
-        GetSwiperController,
-        ShowNext,
-        ShowPrevious
-    };
-    return &modifier;
+const CJUISwiperControllerModifier *GetCJUISwiperControllerModifier() {
+  static const CJUISwiperControllerModifier modifier = {GetSwiperController,
+                                                        ShowNext, ShowPrevious};
+  return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

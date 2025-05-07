@@ -21,18 +21,17 @@
 
 namespace OHOS::Ace {
 
-class GestureComponent final : public SoleChildComponent, public GestureProcessor {
-    DECLARE_ACE_TYPE(GestureComponent, SoleChildComponent, GestureProcessor);
+class GestureComponent final : public SoleChildComponent,
+                               public GestureProcessor {
+  DECLARE_ACE_TYPE(GestureComponent, SoleChildComponent, GestureProcessor);
 
 public:
-    GestureComponent() = default;
-    explicit GestureComponent(const RefPtr<Component>& child) : SoleChildComponent(child) {}
-    ~GestureComponent() override = default;
+  GestureComponent() = default;
+  explicit GestureComponent(const RefPtr<Component> &child)
+      : SoleChildComponent(child) {}
+  ~GestureComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override
-    {
-        return nullptr;
-    }
+  RefPtr<RenderNode> CreateRenderNode() override { return nullptr; }
 };
 } // namespace OHOS::Ace
 

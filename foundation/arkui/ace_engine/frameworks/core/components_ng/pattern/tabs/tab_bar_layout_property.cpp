@@ -22,28 +22,28 @@
 
 namespace OHOS::Ace::NG {
 
-RectF TabBarLayoutProperty::GetIndicatorRect(int32_t index)
-{
-    auto pipelineContext = PipelineContext::GetCurrentContext();
-    CHECK_NULL_RETURN(pipelineContext, RectF());
-    auto tabTheme = pipelineContext->GetTheme<TabTheme>();
-    CHECK_NULL_RETURN(tabTheme, RectF());
-    auto node = GetHost();
-    CHECK_NULL_RETURN(node, RectF());
-    auto childColumn = DynamicCast<FrameNode>(node->GetChildAtIndex(index));
-    CHECK_NULL_RETURN(childColumn, RectF());
-    auto grandChildren = DynamicCast<FrameNode>(childColumn->GetChildren().back());
-    CHECK_NULL_RETURN(grandChildren, RectF());
-    auto geometryNode = grandChildren->GetGeometryNode();
-    RectF indicator = geometryNode->GetFrameRect();
+RectF TabBarLayoutProperty::GetIndicatorRect(int32_t index) {
+  auto pipelineContext = PipelineContext::GetCurrentContext();
+  CHECK_NULL_RETURN(pipelineContext, RectF());
+  auto tabTheme = pipelineContext->GetTheme<TabTheme>();
+  CHECK_NULL_RETURN(tabTheme, RectF());
+  auto node = GetHost();
+  CHECK_NULL_RETURN(node, RectF());
+  auto childColumn = DynamicCast<FrameNode>(node->GetChildAtIndex(index));
+  CHECK_NULL_RETURN(childColumn, RectF());
+  auto grandChildren =
+      DynamicCast<FrameNode>(childColumn->GetChildren().back());
+  CHECK_NULL_RETURN(grandChildren, RectF());
+  auto geometryNode = grandChildren->GetGeometryNode();
+  RectF indicator = geometryNode->GetFrameRect();
 
-    /* Set indicator at the bottom of columnNode's last child */
-    auto childColumnRect = childColumn->GetGeometryNode()->GetFrameRect();
-    auto tabBarPattern = node->GetPattern<TabBarPattern>();
-    CHECK_NULL_RETURN(node, RectF());
-    indicator.SetLeft(indicator.GetX() + childColumnRect.GetX());
-    indicator.SetTop(indicator.Bottom() + childColumnRect.GetY());
-    return indicator;
+  /* Set indicator at the bottom of columnNode's last child */
+  auto childColumnRect = childColumn->GetGeometryNode()->GetFrameRect();
+  auto tabBarPattern = node->GetPattern<TabBarPattern>();
+  CHECK_NULL_RETURN(node, RectF());
+  indicator.SetLeft(indicator.GetX() + childColumnRect.GetX());
+  indicator.SetTop(indicator.Bottom() + childColumnRect.GetY());
+  return indicator;
 }
 
 } // namespace OHOS::Ace::NG

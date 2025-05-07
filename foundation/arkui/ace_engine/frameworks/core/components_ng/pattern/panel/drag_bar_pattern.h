@@ -33,109 +33,96 @@ namespace OHOS::Ace::NG {
 using ClickArrowCallback = std::function<void()>;
 
 class DragBarPattern : public Pattern {
-    DECLARE_ACE_TYPE(DragBarPattern, Pattern);
+  DECLARE_ACE_TYPE(DragBarPattern, Pattern);
 
 public:
-    DragBarPattern() = default;
-    ~DragBarPattern() override = default;
+  DragBarPattern() = default;
+  ~DragBarPattern() override = default;
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<DragBarLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<DragBarLayoutProperty>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        auto layoutAlgorithm = MakeRefPtr<DragBarLayoutAlgorithm>();
-        iconOffset_ = layoutAlgorithm->GetIconOffset();
-        return layoutAlgorithm;
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    auto layoutAlgorithm = MakeRefPtr<DragBarLayoutAlgorithm>();
+    iconOffset_ = layoutAlgorithm->GetIconOffset();
+    return layoutAlgorithm;
+  }
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<DragBarPaintProperty>();
-    }
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<DragBarPaintProperty>();
+  }
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        auto paintMethod = MakeRefPtr<DragBarPaintMethod>();
-        paintMethod->SetIconOffset(iconOffset_);
-        paintMethod->SetScaleWidth(scaleWidth_);
-        paintMethod->SetPanelMode(showMode_);
-        return paintMethod;
-    }
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    auto paintMethod = MakeRefPtr<DragBarPaintMethod>();
+    paintMethod->SetIconOffset(iconOffset_);
+    paintMethod->SetScaleWidth(scaleWidth_);
+    paintMethod->SetPanelMode(showMode_);
+    return paintMethod;
+  }
 
-    PanelMode GetPanelMode() const
-    {
-        return showMode_;
-    }
+  PanelMode GetPanelMode() const { return showMode_; }
 
-    float GetStatusBarHeight() const
-    {
-        return statusBarHeight_.Value();
-    }
+  float GetStatusBarHeight() const { return statusBarHeight_.Value(); }
 
-    bool HasClickArrowCallback() const
-    {
-        return (clickArrowCallback_ != nullptr);
-    }
+  bool HasClickArrowCallback() const {
+    return (clickArrowCallback_ != nullptr);
+  }
 
-    void SetClickArrowCallback(const ClickArrowCallback& callback)
-    {
-        clickArrowCallback_ = callback;
-    }
+  void SetClickArrowCallback(const ClickArrowCallback &callback) {
+    clickArrowCallback_ = callback;
+  }
 
-    void SetIsFirstUpdate(bool isFirstUpdate)
-    {
-        isFirstUpdate_ = isFirstUpdate;
-    }
+  void SetIsFirstUpdate(bool isFirstUpdate) { isFirstUpdate_ = isFirstUpdate; }
 
-    void InitProps();
-    void ShowArrow(bool show);
-    void ShowInPanelMode(PanelMode mode);
-    void UpdateDrawPoint();
+  void InitProps();
+  void ShowArrow(bool show);
+  void ShowInPanelMode(PanelMode mode);
+  void UpdateDrawPoint();
 
-    void HandleTouchEvent(const TouchEventInfo& info);
-    void HandleTouchDown(const TouchLocationInfo& info);
-    void HandleTouchMove(const TouchLocationInfo& info);
-    void HandleTouchUp();
-    void MarkDirtyNode(PropertyChangeFlag extraFlag);
+  void HandleTouchEvent(const TouchEventInfo &info);
+  void HandleTouchDown(const TouchLocationInfo &info);
+  void HandleTouchMove(const TouchLocationInfo &info);
+  void HandleTouchUp();
+  void MarkDirtyNode(PropertyChangeFlag extraFlag);
 
 private:
-    void OnModifyDone() override;
-    void OnAttachToFrameNode() override;
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
+  void OnModifyDone() override;
+  void OnAttachToFrameNode() override;
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
 
-    void InitClickEvent();
-    void InitTouchEvent(const RefPtr<GestureEventHub>& gestureHub);
-    void OnClick();
-    void DoStyleAnimation(
-        const OffsetT<Dimension>& left, const OffsetT<Dimension>& center, const OffsetT<Dimension>& right);
+  void InitClickEvent();
+  void InitTouchEvent(const RefPtr<GestureEventHub> &gestureHub);
+  void OnClick();
+  void DoStyleAnimation(const OffsetT<Dimension> &left,
+                        const OffsetT<Dimension> &center,
+                        const OffsetT<Dimension> &right);
 
-    RefPtr<TouchEventImpl> touchEvent_;
-    RefPtr<ClickEvent> clickListener_;
-    OffsetF iconOffset_;
-    OffsetF barLeftPoint_;
-    OffsetF barCenterPoint_;
-    OffsetF barRightPoint_;
+  RefPtr<TouchEventImpl> touchEvent_;
+  RefPtr<ClickEvent> clickListener_;
+  OffsetF iconOffset_;
+  OffsetF barLeftPoint_;
+  OffsetF barCenterPoint_;
+  OffsetF barRightPoint_;
 
-    Dimension statusBarHeight_ = 0.0_vp; // height in vp
-    OffsetF dragOffset_;
-    OffsetF downPoint_;
-    float dragRangeX_ = 0.0f;
-    float dragRangeY_ = 0.0f;
-    float scaleWidth_ = 1.0f;
+  Dimension statusBarHeight_ = 0.0_vp; // height in vp
+  OffsetF dragOffset_;
+  OffsetF downPoint_;
+  float dragRangeX_ = 0.0f;
+  float dragRangeY_ = 0.0f;
+  float scaleWidth_ = 1.0f;
 
-    PanelMode showMode_ = PanelMode::HALF;
-    bool isFirstUpdate_ = true;
-    ClickArrowCallback clickArrowCallback_;
+  PanelMode showMode_ = PanelMode::HALF;
+  bool isFirstUpdate_ = true;
+  ClickArrowCallback clickArrowCallback_;
 
-    RefPtr<Animator> animator_;
-    RefPtr<Animator> barTouchAnimator_;
-    RefPtr<Animator> barRangeAnimator_;
-    RefPtr<Animator> barStyleAnimator_;
+  RefPtr<Animator> animator_;
+  RefPtr<Animator> barTouchAnimator_;
+  RefPtr<Animator> barRangeAnimator_;
+  RefPtr<Animator> barStyleAnimator_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(DragBarPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(DragBarPattern);
 };
 
 } // namespace OHOS::Ace::NG

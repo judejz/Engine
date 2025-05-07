@@ -23,22 +23,23 @@ namespace AbilityRuntime {
 namespace Platform {
 class ApplicationContextManager {
 public:
-    ApplicationContextManager(const ApplicationContextManager&) = delete;
+  ApplicationContextManager(const ApplicationContextManager &) = delete;
 
-    ApplicationContextManager& operator=(const ApplicationContextManager&) = delete;
+  ApplicationContextManager &
+  operator=(const ApplicationContextManager &) = delete;
 
-    static ApplicationContextManager& GetApplicationContextManager();
+  static ApplicationContextManager &GetApplicationContextManager();
 
-    void AddGlobalObject(std::shared_ptr<NativeReference> applicationContextObj);
+  void AddGlobalObject(std::shared_ptr<NativeReference> applicationContextObj);
 
-    std::shared_ptr<NativeReference> GetGlobalObject();
+  std::shared_ptr<NativeReference> GetGlobalObject();
 
 private:
-    ApplicationContextManager();
+  ApplicationContextManager();
 
-    ~ApplicationContextManager();
+  ~ApplicationContextManager();
 
-    std::shared_ptr<NativeReference> applicationContextObj_;
+  std::shared_ptr<NativeReference> applicationContextObj_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

@@ -32,20 +32,20 @@ namespace Rosen {
 namespace Drawing {
 class ImageTest {
 public:
-    using TestFunc = std::function<void(Canvas&, uint32_t, uint32_t)>;
-    inline static ImageTest& GetInstance()
-    {
-        static ImageTest imageTestCase;
-        return imageTestCase;
-    }
+  using TestFunc = std::function<void(Canvas &, uint32_t, uint32_t)>;
+  inline static ImageTest &GetInstance() {
+    static ImageTest imageTestCase;
+    return imageTestCase;
+  }
 
-    static void TestDrawImage(Canvas& canvas, uint32_t width, uint32_t height);
-    static void TestDrawImageRect(Canvas& canvas, uint32_t width, uint32_t height);
-    std::vector<TestFunc> ImageTestCase();
+  static void TestDrawImage(Canvas &canvas, uint32_t width, uint32_t height);
+  static void TestDrawImageRect(Canvas &canvas, uint32_t width,
+                                uint32_t height);
+  std::vector<TestFunc> ImageTestCase();
 
 private:
-    ImageTest() = default;
-    virtual ~ImageTest() = default;
+  ImageTest() = default;
+  virtual ~ImageTest() = default;
 };
 } // namespace Drawing
 } // namespace Rosen

@@ -22,37 +22,36 @@
 namespace OHOS::Ace::Framework {
 
 class DOMRating final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMRating, DOMNode);
+  DECLARE_ACE_TYPE(DOMRating, DOMNode);
 
 public:
-    DOMRating(NodeId nodeId, const std::string& nodeName);
-    ~DOMRating() override = default;
+  DOMRating(NodeId nodeId, const std::string &nodeName);
+  ~DOMRating() override = default;
 
-    void SetThemeAttrs();
+  void SetThemeAttrs();
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return ratingChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override { return ratingChild_; }
 
-    void ResetInitializedStyle() override;
+  void ResetInitializedStyle() override;
 
 protected:
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool SetSpecializedStyle(const std::pair<std::string, std::string>& style) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
-    void PrepareSpecializedComponent() override;
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool SetSpecializedStyle(
+      const std::pair<std::string, std::string> &style) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
+  void PrepareSpecializedComponent() override;
 
 private:
-    RefPtr<RatingComponent> ratingChild_;
-    EventMarker changeEventId_;
+  RefPtr<RatingComponent> ratingChild_;
+  EventMarker changeEventId_;
 
-    std::pair<int32_t, bool> starNum_ = { DEFAULT_RATING_STAR_NUM, false };
-    std::pair<double, bool> ratingScore_ = { DEFAULT_RATING_SCORE, false };
-    std::pair<double, bool> stepSize_ = { DEFAULT_RATING_STEP_SIZE, false };
-    std::pair<std::string, bool> foregroundSrc_ { "", false };
-    std::pair<std::string, bool> secondarySrc_ { "", false };
-    std::pair<std::string, bool> backgroundSrc_ { "", false };
+  std::pair<int32_t, bool> starNum_ = {DEFAULT_RATING_STAR_NUM, false};
+  std::pair<double, bool> ratingScore_ = {DEFAULT_RATING_SCORE, false};
+  std::pair<double, bool> stepSize_ = {DEFAULT_RATING_STEP_SIZE, false};
+  std::pair<std::string, bool> foregroundSrc_{"", false};
+  std::pair<std::string, bool> secondarySrc_{"", false};
+  std::pair<std::string, bool> backgroundSrc_{"", false};
 };
 
 } // namespace OHOS::Ace::Framework

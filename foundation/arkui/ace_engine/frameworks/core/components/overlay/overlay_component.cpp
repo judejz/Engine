@@ -20,27 +20,25 @@
 
 namespace OHOS::Ace {
 
-RefPtr<Element> OverlayComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<OverlayElement>();
+RefPtr<Element> OverlayComponent::CreateElement() {
+  return AceType::MakeRefPtr<OverlayElement>();
 }
 
-RefPtr<RenderNode> OverlayComponent::CreateRenderNode()
-{
-    auto renderNode = StackComponent::CreateRenderNode();
+RefPtr<RenderNode> OverlayComponent::CreateRenderNode() {
+  auto renderNode = StackComponent::CreateRenderNode();
 
-    if (SystemProperties::GetRosenBackendEnabled()) {
-        auto rosenRenderNode = AceType::DynamicCast<RosenRenderStack>(renderNode);
-        if (rosenRenderNode) {
-            rosenRenderNode->SyncRSNodeBoundary(true, true);
-            rosenRenderNode->SetVisible(false);
-            rosenRenderNode->SetBoundary();
-        }
-    } else {
-        return nullptr;
+  if (SystemProperties::GetRosenBackendEnabled()) {
+    auto rosenRenderNode = AceType::DynamicCast<RosenRenderStack>(renderNode);
+    if (rosenRenderNode) {
+      rosenRenderNode->SyncRSNodeBoundary(true, true);
+      rosenRenderNode->SetVisible(false);
+      rosenRenderNode->SetBoundary();
     }
+  } else {
+    return nullptr;
+  }
 
-    return renderNode;
+  return renderNode;
 }
 
 } // namespace OHOS::Ace

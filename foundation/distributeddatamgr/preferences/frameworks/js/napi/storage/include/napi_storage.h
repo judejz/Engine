@@ -32,41 +32,44 @@ namespace OHOS {
 namespace StorageJsKit {
 class StorageProxy {
 public:
-    static void Init(napi_env env, napi_value exports);
-    static napi_value New(napi_env env, napi_callback_info info);
-    static napi_status NewInstance(napi_env env, napi_value arg, napi_value *instance);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
+  static void Init(napi_env env, napi_value exports);
+  static napi_value New(napi_env env, napi_callback_info info);
+  static napi_status NewInstance(napi_env env, napi_value arg,
+                                 napi_value *instance);
+  static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
 
 private:
-    explicit StorageProxy(std::shared_ptr<OHOS::NativePreferences::Preferences> &value);
-    ~StorageProxy();
+  explicit StorageProxy(
+      std::shared_ptr<OHOS::NativePreferences::Preferences> &value);
+  ~StorageProxy();
 
-    static napi_value GetValueSync(napi_env env, napi_callback_info info);
-    static napi_value GetValue(napi_env env, napi_callback_info info);
-    static napi_value SetValueSync(napi_env env, napi_callback_info info);
-    static napi_value SetValue(napi_env env, napi_callback_info info);
-    static napi_value HasKeySync(napi_env env, napi_callback_info info);
-    static napi_value HasKey(napi_env env, napi_callback_info info);
-    static napi_value DeleteSync(napi_env env, napi_callback_info info);
-    static napi_value Delete(napi_env env, napi_callback_info info);
-    static napi_value FlushSync(napi_env env, napi_callback_info info);
-    static napi_value Flush(napi_env env, napi_callback_info info);
-    static napi_value ClearSync(napi_env env, napi_callback_info info);
-    static napi_value Clear(napi_env env, napi_callback_info info);
-    static napi_value RegisterObserver(napi_env env, napi_callback_info info);
-    static napi_value UnRegisterObserver(napi_env env, napi_callback_info info);
+  static napi_value GetValueSync(napi_env env, napi_callback_info info);
+  static napi_value GetValue(napi_env env, napi_callback_info info);
+  static napi_value SetValueSync(napi_env env, napi_callback_info info);
+  static napi_value SetValue(napi_env env, napi_callback_info info);
+  static napi_value HasKeySync(napi_env env, napi_callback_info info);
+  static napi_value HasKey(napi_env env, napi_callback_info info);
+  static napi_value DeleteSync(napi_env env, napi_callback_info info);
+  static napi_value Delete(napi_env env, napi_callback_info info);
+  static napi_value FlushSync(napi_env env, napi_callback_info info);
+  static napi_value Flush(napi_env env, napi_callback_info info);
+  static napi_value ClearSync(napi_env env, napi_callback_info info);
+  static napi_value Clear(napi_env env, napi_callback_info info);
+  static napi_value RegisterObserver(napi_env env, napi_callback_info info);
+  static napi_value UnRegisterObserver(napi_env env, napi_callback_info info);
 
-    bool HasRegisteredObserver(napi_value callback);
-    void RegisterObserver(napi_value callback);
-    void UnRegisterObserver(napi_value callback);
+  bool HasRegisteredObserver(napi_value callback);
+  void RegisterObserver(napi_value callback);
+  void UnRegisterObserver(napi_value callback);
 
-    std::shared_ptr<OHOS::NativePreferences::Preferences> value_;
-    napi_env env_;
-    std::mutex listMutex_ {};
-    std::shared_ptr<PreferencesJsKit::UvQueue> uvQueue_;
-    std::list<std::shared_ptr<PreferencesJsKit::JSPreferencesObserver>> dataObserver_;
+  std::shared_ptr<OHOS::NativePreferences::Preferences> value_;
+  napi_env env_;
+  std::mutex listMutex_{};
+  std::shared_ptr<PreferencesJsKit::UvQueue> uvQueue_;
+  std::list<std::shared_ptr<PreferencesJsKit::JSPreferencesObserver>>
+      dataObserver_;
 };
-} // namespace PreferencesJsKit
+} // namespace StorageJsKit
 } // namespace OHOS
 
 #endif // PREFERENCES_JSKIT_NAPI_PREFERENCE_H

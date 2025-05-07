@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef HLS_PLAYLIST_DOWNLOADER_UINT_TEST_H
 #define HLS_PLAYLIST_DOWNLOADER_UINT_TEST_H
 
@@ -26,18 +25,19 @@ namespace Plugins {
 namespace HttpPlugin {
 class HlsPlayListDownloaderUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
 };
-std::shared_ptr<HlsPlayListDownloader> playListDownloader = std::make_shared<HlsPlayListDownloader>();
-}
-}
-}
-}
+std::shared_ptr<HlsPlayListDownloader> playListDownloader =
+    std::make_shared<HlsPlayListDownloader>();
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
 #endif

@@ -26,15 +26,15 @@ namespace Global {
 namespace I18n {
 class IndexUtil {
 public:
-    explicit IndexUtil(const std::string &localeTag);
-    ~IndexUtil();
-    std::vector<std::string> GetIndexList();
-    void AddLocale(const std::string &localeTag);
-    std::string GetIndex(const std::string &String);
+  explicit IndexUtil(const std::string &localeTag);
+  ~IndexUtil();
+  std::vector<std::string> GetIndexList();
+  void AddLocale(const std::string &localeTag);
+  std::string GetIndex(const std::string &String);
 
 private:
-    std::unique_ptr<icu::AlphabeticIndex> index;
-    bool createSuccess = false;
+  std::unique_ptr<icu::AlphabeticIndex> index;
+  bool createSuccess = false;
 };
 } // namespace I18n
 } // namespace Global

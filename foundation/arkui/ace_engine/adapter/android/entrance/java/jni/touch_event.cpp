@@ -15,15 +15,13 @@
 #include "core/event/touch_event.h"
 
 namespace OHOS::Ace::Platform {
-Offset GetTouchEventOriginOffset(const TouchEvent& event)
-{
-    return event.GetOffset();
+Offset GetTouchEventOriginOffset(const TouchEvent &event) {
+  return event.GetOffset();
 }
 
-TimeStamp GetTouchEventOriginTimeStamp(const TouchEvent& event)
-{
-    return event.time;
+TimeStamp GetTouchEventOriginTimeStamp(const TouchEvent &event) {
+  return event.time;
 }
 
-void UpdatePressedKeyCodes(std::vector<KeyCode>& pressedKeyCodes) {}
-} // namespace OHOS::Ace
+void UpdatePressedKeyCodes(std::vector<KeyCode> &pressedKeyCodes) {}
+} // namespace OHOS::Ace::Platform

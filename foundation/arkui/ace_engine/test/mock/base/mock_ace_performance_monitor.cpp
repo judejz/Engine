@@ -17,19 +17,18 @@
 
 namespace OHOS::Ace {
 using namespace std::chrono;
-ScopedMonitor::ScopedMonitor(MonitorTag tag) : tag_(tag)
-{
-    begin_ = steady_clock::now();
-    end_ = steady_clock::now();
-    ArkUIPerfMonitor::GetInstance().SetRecordingStatus(tag_, MonitorStatus::RUNNING);
+ScopedMonitor::ScopedMonitor(MonitorTag tag) : tag_(tag) {
+  begin_ = steady_clock::now();
+  end_ = steady_clock::now();
+  ArkUIPerfMonitor::GetInstance().SetRecordingStatus(tag_,
+                                                     MonitorStatus::RUNNING);
 }
 
 ScopedMonitor::~ScopedMonitor() = default;
 
-ArkUIPerfMonitor& ArkUIPerfMonitor::GetInstance()
-{
-    static ArkUIPerfMonitor instance;
-    return instance;
+ArkUIPerfMonitor &ArkUIPerfMonitor::GetInstance() {
+  static ArkUIPerfMonitor instance;
+  return instance;
 }
 
 ArkUIPerfMonitor::ArkUIPerfMonitor() {}
@@ -48,22 +47,22 @@ void ArkUIPerfMonitor::RecordRenderNode(int64_t num) {}
 
 void ArkUIPerfMonitor::RecordDisplaySyncRate(int32_t displaySyncRate) {}
 
-void ArkUIPerfMonitor::SetRecordingStatus(MonitorTag tag, MonitorStatus status) {}
+void ArkUIPerfMonitor::SetRecordingStatus(MonitorTag tag,
+                                          MonitorStatus status) {}
 
 void ArkUIPerfMonitor::InitPerfMonitor() {}
 
-void ArkUIPerfMonitor::ClearPerfMonitor()
-{
-    timeSlice_[MonitorTag::COMPONENT_CREATION] = 0;
-    timeSlice_[MonitorTag::COMPONENT_LIFECYCLE] = 0;
-    timeSlice_[MonitorTag::COMPONENT_UPDATE] = 0;
-    timeSlice_[MonitorTag::JS_CALLBACK] = 0;
-    timeSlice_[MonitorTag::STATIC_API] = 0;
-    propertyNum_ = 0;
-    stateMgmtNodeNum_ = 0;
-    layoutNodeNum_ = 0;
-    renderNodeNum_ = 0;
-    monitorStatus_ = 0;
+void ArkUIPerfMonitor::ClearPerfMonitor() {
+  timeSlice_[MonitorTag::COMPONENT_CREATION] = 0;
+  timeSlice_[MonitorTag::COMPONENT_LIFECYCLE] = 0;
+  timeSlice_[MonitorTag::COMPONENT_UPDATE] = 0;
+  timeSlice_[MonitorTag::JS_CALLBACK] = 0;
+  timeSlice_[MonitorTag::STATIC_API] = 0;
+  propertyNum_ = 0;
+  stateMgmtNodeNum_ = 0;
+  layoutNodeNum_ = 0;
+  renderNodeNum_ = 0;
+  monitorStatus_ = 0;
 }
 
 void ArkUIPerfMonitor::FlushPerfMonitor() {}

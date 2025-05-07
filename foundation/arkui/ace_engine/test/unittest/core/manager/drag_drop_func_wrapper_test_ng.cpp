@@ -98,28 +98,26 @@ constexpr float PARA_OPACITY_VALUE_52 = 4.8f;
 constexpr float PARA_OPACITY_VALUE_53 = 4.9f;
 constexpr float PARA_OPACITY_VALUE_54 = 5.0f;
 
-constexpr float MIN_OPACITY { 0.0f };
-constexpr float MAX_OPACITY { 1.0f };
+constexpr float MIN_OPACITY{0.0f};
+constexpr float MAX_OPACITY{1.0f};
 } // namespace
 
 class DragDropFuncWrapperTestNg : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
 };
 
-void DragDropFuncWrapperTestNg::SetUpTestCase()
-{
-    MockPipelineContext::SetUp();
-    MockContainer::SetUp();
-    MOCK_DRAG_WINDOW = DragWindow::CreateDragWindow("", 0, 0, 0, 0);
+void DragDropFuncWrapperTestNg::SetUpTestCase() {
+  MockPipelineContext::SetUp();
+  MockContainer::SetUp();
+  MOCK_DRAG_WINDOW = DragWindow::CreateDragWindow("", 0, 0, 0, 0);
 }
 
-void DragDropFuncWrapperTestNg::TearDownTestCase()
-{
-    MockPipelineContext::TearDown();
-    MockContainer::TearDown();
-    MOCK_DRAG_WINDOW = nullptr;
+void DragDropFuncWrapperTestNg::TearDownTestCase() {
+  MockPipelineContext::TearDown();
+  MockContainer::TearDown();
+  MOCK_DRAG_WINDOW = nullptr;
 }
 
 /**
@@ -128,32 +126,35 @@ void DragDropFuncWrapperTestNg::TearDownTestCase()
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 0.3f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_1 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_1 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_1);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity is
+   * 0.3f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_1 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_1 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_1);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.3f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, PARA_OPACITY_VALUE_1);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.3f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, PARA_OPACITY_VALUE_1);
 }
 
 /**
@@ -162,24 +163,26 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, don't set drag preview opacity
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {};
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest002,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, don't set drag preview
+   * opacity
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {};
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -188,32 +191,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 0.0f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_2 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_2 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_2);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest003,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity is
+   * 0.0f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_2 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_2 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_2);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -222,32 +228,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 0.5f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_3 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_3 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_3);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest004,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity is
+   * 0.5f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_3 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_3 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_3);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.5f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, PARA_OPACITY_VALUE_3);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.5f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, PARA_OPACITY_VALUE_3);
 }
 
 /**
@@ -256,32 +265,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 0.7f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_4 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_4 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_4);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest005,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity is
+   * 0.7f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_4 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_4 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_4);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.7f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, PARA_OPACITY_VALUE_4);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.7f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, PARA_OPACITY_VALUE_4);
 }
 
 /**
@@ -290,32 +302,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest005, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest006, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 1.0f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_5 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_5 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_5);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest006,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 1.0f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_5 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_5 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_5);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 1.0f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, PARA_OPACITY_VALUE_5);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 1.0f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, PARA_OPACITY_VALUE_5);
 }
 
 /**
@@ -324,32 +339,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest006, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 10.0f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_6 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_6 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_6);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest007,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 10.0f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_6 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_6 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_6);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -358,32 +376,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest007, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest008, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 50.0f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_7 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_7 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_7);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest008,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 50.0f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_7 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_7 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_7);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -392,32 +413,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest008, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest009, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is -50.0f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_8 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_8 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_8);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest009,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity is
+   * -50.0f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_8 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_8 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_8);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -426,32 +450,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest009, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest010, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 0.1f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_9 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_9 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_9);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest010,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity is
+   * 0.1f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_9 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_9 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_9);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.1f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, PARA_OPACITY_VALUE_9);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.1f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, PARA_OPACITY_VALUE_9);
 }
 
 /**
@@ -460,32 +487,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest010, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest011, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 0.2f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_10 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_10 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_10);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest011,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity is
+   * 0.2f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_10 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_10 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_10);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.2f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, PARA_OPACITY_VALUE_10);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.2f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, PARA_OPACITY_VALUE_10);
 }
 
 /**
@@ -494,32 +524,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest011, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest012, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 0.4f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_11 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_11 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_11);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest012,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity is
+   * 0.4f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_11 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_11 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_11);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.4f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, PARA_OPACITY_VALUE_11);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.4f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, PARA_OPACITY_VALUE_11);
 }
 
 /**
@@ -528,32 +561,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest012, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest013, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 0.6f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_12 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_12 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_12);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest013,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity is
+   * 0.6f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_12 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_12 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_12);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.6f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, PARA_OPACITY_VALUE_12);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.6f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, PARA_OPACITY_VALUE_12);
 }
 
 /**
@@ -562,32 +598,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest013, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest014, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 0.8f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_13 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_13 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_13);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest014,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity is
+   * 0.8f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_13 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_13 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_13);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.8f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, PARA_OPACITY_VALUE_13);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.8f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, PARA_OPACITY_VALUE_13);
 }
 
 /**
@@ -596,32 +635,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest014, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest015, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 0.9f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_14 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_14 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_14);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest015,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity is
+   * 0.9f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_14 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_14 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_14);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.9f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, PARA_OPACITY_VALUE_14);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.9f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, PARA_OPACITY_VALUE_14);
 }
 
 /**
@@ -630,32 +672,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest015, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest016, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 1.1f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_15 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_15 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_15);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest016,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 1.1f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_15 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_15 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_15);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -664,32 +709,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest016, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest017, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 1.2f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_16 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_16 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_16);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest017,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 1.2f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_16 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_16 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_16);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -698,32 +746,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest017, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest018, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 1.3f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_17 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_17 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_17);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest018,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 1.3f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_17 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_17 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_17);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -732,32 +783,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest018, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest019, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 1.4f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_18 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_18 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_18);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest019,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 1.4f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_18 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_18 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_18);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -766,32 +820,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest019, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest020, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 1.5f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_19 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_19 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_19);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest020,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 1.5f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_19 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_19 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_19);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -800,32 +857,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest020, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest021, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 1.6f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_20 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_20 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_20);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest021,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 1.6f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_20 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_20 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_20);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -834,32 +894,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest021, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest022, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 1.7f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_21 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_21 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_21);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest022,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 1.7f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_21 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_21 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_21);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -868,32 +931,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest022, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest023, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 1.8f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_22 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_22 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_22);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest023,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 1.8f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_22 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_22 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_22);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -902,32 +968,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest023, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest024, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 1.9f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_23 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_23 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_23);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest024,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 1.9f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_23 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_23 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_23);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -936,32 +1005,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest024, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest025, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 2.0f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_24 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_24 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_24);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest025,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 2.0f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_24 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_24 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_24);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -970,32 +1042,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest025, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest026, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 2.1f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_25 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_25 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_25);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest026,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 2.1f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_25 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_25 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_25);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1004,32 +1079,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest026, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest027, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 2.2f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_26 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_26 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_26);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest027,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 2.2f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_26 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_26 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_26);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1038,32 +1116,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest027, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest028, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 2.3f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_27 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_27 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_27);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest028,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 2.3f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_27 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_27 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_27);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1072,32 +1153,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest028, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest029, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 2.4f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_28 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_28 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_28);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest029,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 2.4f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_28 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_28 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_28);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1106,32 +1190,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest029, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest030, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 2.5f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_29 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_29 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_29);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest030,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 2.5f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_29 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_29 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_29);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1140,32 +1227,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest030, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest031, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 2.6f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_30 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_30 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_30);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest031,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 2.6f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_30 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_30 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_30);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1174,32 +1264,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest031, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest032, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 2.7f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_31 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_31 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_31);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest032,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 2.7f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_31 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_31 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_31);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1208,32 +1301,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest032, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest033, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 2.8f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_32 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_32 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_32);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest033,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 2.8f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_32 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_32 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_32);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1242,32 +1338,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest033, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest034, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 2.9f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_33 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_33 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_33);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest034,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 2.9f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_33 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_33 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_33);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1276,32 +1375,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest034, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest035, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 3.0f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_34 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_34 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_34);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest035,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 3.0f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_34 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_34 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_34);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1310,32 +1412,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest035, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest036, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 3.1f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_35 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_35 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_35);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest036,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 3.1f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_35 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_35 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_35);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1344,32 +1449,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest036, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest037, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 3.2f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_36 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_36 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_36);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest037,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 3.2f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_36 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_36 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_36);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1378,32 +1486,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest037, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest038, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 3.3f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_37 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_37 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_37);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest038,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 3.3f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_37 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_37 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_37);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1412,32 +1523,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest038, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest039, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 3.4f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_38 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_38 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_38);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest039,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 3.4f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_38 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_38 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_38);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1446,32 +1560,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest039, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest040, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 3.5f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_39 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_39 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_39);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest040,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 3.5f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_39 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_39 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_39);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1480,32 +1597,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest040, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest041, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 3.6f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_40 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_40 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_40);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest041,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 3.6f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_40 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_40 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_40);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1514,32 +1634,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest041, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest042, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 3.7f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_41 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_41 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_41);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest042,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 3.7f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_41 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_41 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_41);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1548,32 +1671,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest042, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest043, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 3.8f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_42 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_42 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_42);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest043,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 3.8f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_42 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_42 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_42);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1582,32 +1708,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest043, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest044, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 3.9f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_43 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_43 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_43);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest044,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 3.9f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_43 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_43 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_43);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1616,32 +1745,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest044, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest045, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 4.0f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_44 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_44 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_44);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest045,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 4.0f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_44 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_44 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_44);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1650,32 +1782,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest045, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest046, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 4.1f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_45 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_45 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_45);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest046,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 4.1f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_45 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_45 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_45);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1684,32 +1819,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest046, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest047, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 4.2f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_46 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_46 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_46);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest047,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 4.2f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_46 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_46 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_46);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1718,32 +1856,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest047, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest048, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 4.3f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_47 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_47 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_47);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest048,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 4.3f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_47 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_47 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_47);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1752,32 +1893,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest048, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest049, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 4.4f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_48 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_48 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_48);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest049,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 4.4f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_48 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_48 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_48);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1786,32 +1930,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest049, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest050, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 4.5f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_49 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_49 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_49);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest050,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 4.5f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_49 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_49 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_49);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1820,32 +1967,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest050, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest051, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 4.6f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_50 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_50 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_50);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest051,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 4.6f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_50 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_50 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_50);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1854,32 +2004,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest051, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest052, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 4.7f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_51 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_51 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_51);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest052,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 4.7f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_51 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_51 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_51);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1888,32 +2041,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest052, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest053, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 4.8f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_52 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_52 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_52);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest053,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 4.8f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_52 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_52 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_52);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1922,32 +2078,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest053, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest054, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 4.9f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_53 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_53 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_53);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest054,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 4.9f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_53 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_53 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_53);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 /**
@@ -1956,32 +2115,35 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest054, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest055, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a lambda function, set drag preview opacity is 5.0f
-     */
-    auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
-        auto node = frameNode.Upgrade();
-        CHECK_NULL_VOID(node);
-        if ((PARA_OPACITY_VALUE_54 <= MAX_OPACITY) && (PARA_OPACITY_VALUE_54 > MIN_OPACITY)) {
-            node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_54);
-        } else {
-            node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
-        }
-    };
+HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest055,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a lambda function, set drag preview opacity
+   * is 5.0f
+   */
+  auto applyOnNodeSync = [](WeakPtr<NG::FrameNode> frameNode) {
+    auto node = frameNode.Upgrade();
+    CHECK_NULL_VOID(node);
+    if ((PARA_OPACITY_VALUE_54 <= MAX_OPACITY) &&
+        (PARA_OPACITY_VALUE_54 > MIN_OPACITY)) {
+      node->GetRenderContext()->UpdateOpacity(PARA_OPACITY_VALUE_54);
+    } else {
+      node->GetRenderContext()->UpdateOpacity(DEFAULT_OPACITY);
+    }
+  };
 
-    /**
-     * @tc.steps: step2. construct a DragPreviewOption object
-     */
-    NG::DragPreviewOption option;
+  /**
+   * @tc.steps: step2. construct a DragPreviewOption object
+   */
+  NG::DragPreviewOption option;
 
-    /**
-     * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
-     * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
-     */
-    NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
-    EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
+  /**
+   * @tc.steps: step3. call UpdateDragPreviewOptionsFromModifier
+   * @tc.expected: step3. opacity in DragPreviewOption is equal to 0.95f.
+   */
+  NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync,
+                                                                option);
+  EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
 } // namespace OHOS::Ace::NG

@@ -22,90 +22,79 @@ namespace OHOS::Ace {
 const std::string FALSE_TEST = "false";
 
 class MockDistributedStorage final : public Storage {
-    DECLARE_ACE_TYPE(MockDistributedStorage, Storage);
+  DECLARE_ACE_TYPE(MockDistributedStorage, Storage);
 
 public:
-    std::string sessionId_;
-    explicit MockDistributedStorage(const std::string& sessionId, const RefPtr<TaskExecutor>& taskExecutor)
-        : Storage(), sessionId_(sessionId)
-    {}
-    ~MockDistributedStorage() override = default;
+  std::string sessionId_;
+  explicit MockDistributedStorage(const std::string &sessionId,
+                                  const RefPtr<TaskExecutor> &taskExecutor)
+      : Storage(), sessionId_(sessionId) {}
+  ~MockDistributedStorage() override = default;
 
-    bool Init(std::function<void(const std::string&)>&& notifier);
+  bool Init(std::function<void(const std::string &)> &&notifier);
 
-    void SetString(const std::string& key, const std::string& value) override {};
-    std::string GetString(const std::string& key) override
-    {
-        return FALSE_TEST;
-    }
-    void SetDouble(const std::string& key, const double value) override {};
-    bool GetDouble(const std::string& key, double& value) override
-    {
-        return false;
-    }
-    void SetBoolean(const std::string& key, const bool value) override {};
-    bool GetBoolean(const std::string& key, bool& value) override
-    {
-        return false;
-    }
+  void SetString(const std::string &key, const std::string &value) override{};
+  std::string GetString(const std::string &key) override { return FALSE_TEST; }
+  void SetDouble(const std::string &key, const double value) override{};
+  bool GetDouble(const std::string &key, double &value) override {
+    return false;
+  }
+  void SetBoolean(const std::string &key, const bool value) override{};
+  bool GetBoolean(const std::string &key, bool &value) override {
+    return false;
+  }
 
-    DataType GetDataType(const std::string& key) override
-    {
-        Storage::DataType dataType = Storage::DataType::NONE;
-        return dataType;
-    }
-    void Clear() override {};
-    void Delete(const std::string& key) override {};
+  DataType GetDataType(const std::string &key) override {
+    Storage::DataType dataType = Storage::DataType::NONE;
+    return dataType;
+  }
+  void Clear() override{};
+  void Delete(const std::string &key) override{};
 };
 
 class MockStorageImpl : public Storage {
-    DECLARE_ACE_TYPE(MockStorageImpl, Storage);
+  DECLARE_ACE_TYPE(MockStorageImpl, Storage);
 
 public:
-    MockStorageImpl();
-    ~MockStorageImpl() override = default;
-    void SetString(const std::string& key, const std::string& value) override {};
-    std::string GetString(const std::string& key) override
-    {
-        return "false";
-    }
-    void SetDouble(const std::string& key, const double value) override {};
-    bool GetDouble(const std::string& key, double& value) override
-    {
-        return false;
-    }
-    void SetBoolean(const std::string& key, const bool value) override {};
-    bool GetBoolean(const std::string& key, bool& value) override
-    {
-        return false;
-    }
-    void Clear() override {};
-    void Delete(const std::string& key) override {};
+  MockStorageImpl();
+  ~MockStorageImpl() override = default;
+  void SetString(const std::string &key, const std::string &value) override{};
+  std::string GetString(const std::string &key) override { return "false"; }
+  void SetDouble(const std::string &key, const double value) override{};
+  bool GetDouble(const std::string &key, double &value) override {
+    return false;
+  }
+  void SetBoolean(const std::string &key, const bool value) override{};
+  bool GetBoolean(const std::string &key, bool &value) override {
+    return false;
+  }
+  void Clear() override{};
+  void Delete(const std::string &key) override{};
 };
 
 MockStorageImpl::MockStorageImpl() : Storage() {}
 
 class MockStorageProxyImpl final : public StorageInterface {
 public:
-    MockStorageProxyImpl() = default;
-    ~MockStorageProxyImpl() override = default;
+  MockStorageProxyImpl() = default;
+  ~MockStorageProxyImpl() override = default;
 
-    RefPtr<Storage> GetStorage() const override
-    {
-        return AceType::MakeRefPtr<MockStorageImpl>();
-    }
+  RefPtr<Storage> GetStorage() const override {
+    return AceType::MakeRefPtr<MockStorageImpl>();
+  }
 };
 
 class MockDistributedStorageProxyImpl final : public StorageInterface {
 public:
-    MockDistributedStorageProxyImpl() = default;
-    ~MockDistributedStorageProxyImpl() override = default;
+  MockDistributedStorageProxyImpl() = default;
+  ~MockDistributedStorageProxyImpl() override = default;
 
-    RefPtr<Storage> GetStorage(const std::string& sessionId, std::function<void(const std::string&)>&& notifier,
-        const RefPtr<TaskExecutor>& taskExecutor) const override
-    {
-        return AceType::MakeRefPtr<MockDistributedStorage>(sessionId, taskExecutor);
-    }
+  RefPtr<Storage>
+  GetStorage(const std::string &sessionId,
+             std::function<void(const std::string &)> &&notifier,
+             const RefPtr<TaskExecutor> &taskExecutor) const override {
+    return AceType::MakeRefPtr<MockDistributedStorage>(sessionId, taskExecutor);
+  }
 };
 } // namespace OHOS::Ace
 #endif

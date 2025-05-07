@@ -24,22 +24,22 @@
 namespace OHOS {
 class VirtualDisplayOption : public RefBase {
 public:
-    static sptr<VirtualDisplayOption> Get();
+  static sptr<VirtualDisplayOption> Get();
 
-    virtual GSError SetX(int32_t x) = 0;
-    virtual GSError SetY(int32_t y) = 0;
-    virtual GSError SetWidth(uint32_t width) = 0;
-    virtual GSError SetHeight(uint32_t height) = 0;
+  virtual GSError SetX(int32_t x) = 0;
+  virtual GSError SetY(int32_t y) = 0;
+  virtual GSError SetWidth(uint32_t width) = 0;
+  virtual GSError SetHeight(uint32_t height) = 0;
 
-    virtual int32_t GetX() const = 0;
-    virtual int32_t GetY() const = 0;
-    virtual uint32_t GetWidth() const = 0;
-    virtual uint32_t GetHeight() const = 0;
+  virtual int32_t GetX() const = 0;
+  virtual int32_t GetY() const = 0;
+  virtual uint32_t GetWidth() const = 0;
+  virtual uint32_t GetHeight() const = 0;
 
-    virtual bool IsSettingX() const = 0;
-    virtual bool IsSettingY() const = 0;
-    virtual bool IsSettingWidth() const = 0;
-    virtual bool IsSettingHeight() const = 0;
+  virtual bool IsSettingX() const = 0;
+  virtual bool IsSettingY() const = 0;
+  virtual bool IsSettingWidth() const = 0;
+  virtual bool IsSettingHeight() const = 0;
 };
 } // namespace OHOS
 

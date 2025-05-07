@@ -23,13 +23,13 @@
 
 class ShadowUtils : public TestBase {
 public:
-    enum ShadowMode { K_NO_OCCLUDERS, K_OCCLUDERS, K_GRAY_SCALE };
-    explicit ShadowUtils(ShadowMode m);
-    ~ShadowUtils() override {};
+  enum ShadowMode { K_NO_OCCLUDERS, K_OCCLUDERS, K_GRAY_SCALE };
+  explicit ShadowUtils(ShadowMode m);
+  ~ShadowUtils() override{};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
-    void draw_paths(OH_Drawing_Canvas* canvas, ShadowMode mode);
-    ShadowMode sMode;
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
+  void draw_paths(OH_Drawing_Canvas *canvas, ShadowMode mode);
+  ShadowMode sMode;
 };
 #endif // SHADOW_UTILS_H

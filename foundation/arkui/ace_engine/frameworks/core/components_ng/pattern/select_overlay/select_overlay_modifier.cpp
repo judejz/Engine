@@ -48,262 +48,277 @@ constexpr int32_t FOURTH_INDEX = 3;
 
 constexpr float ROTATION_ANGLE = 45.0f;
 
-std::vector<int32_t> circle_x { -1, 0, 1, 0 };
-std::vector<int32_t> circle_Y { 0, -1, 0, 1 };
+std::vector<int32_t> circle_x{-1, 0, 1, 0};
+std::vector<int32_t> circle_Y{0, -1, 0, 1};
 } // namespace
 
-SelectOverlayModifier::SelectOverlayModifier(const OffsetF& menuOptionOffset)
-{
-    pointRadius_ = AceType::MakeRefPtr<AnimatablePropertyFloat>(Dimension(1.75_vp).ConvertToPx());
-    AttachProperty(pointRadius_);
+SelectOverlayModifier::SelectOverlayModifier(const OffsetF &menuOptionOffset) {
+  pointRadius_ = AceType::MakeRefPtr<AnimatablePropertyFloat>(
+      Dimension(1.75_vp).ConvertToPx());
+  AttachProperty(pointRadius_);
 
-    headPointRadius_ = AceType::MakeRefPtr<AnimatablePropertyFloat>(Dimension(1.75_vp).ConvertToPx());
-    AttachProperty(headPointRadius_);
+  headPointRadius_ = AceType::MakeRefPtr<AnimatablePropertyFloat>(
+      Dimension(1.75_vp).ConvertToPx());
+  AttachProperty(headPointRadius_);
 
-    menuOptionOffset_ = AceType::MakeRefPtr<PropertyOffsetF>(OffsetF());
-    AttachProperty(menuOptionOffset_);
+  menuOptionOffset_ = AceType::MakeRefPtr<PropertyOffsetF>(OffsetF());
+  AttachProperty(menuOptionOffset_);
 
-    rotationAngle_ = AceType::MakeRefPtr<AnimatablePropertyFloat>(ROTATION_ANGLE);
-    AttachProperty(rotationAngle_);
+  rotationAngle_ = AceType::MakeRefPtr<AnimatablePropertyFloat>(ROTATION_ANGLE);
+  AttachProperty(rotationAngle_);
 
-    circlesAndBackArrowOpacity_ = AceType::MakeRefPtr<AnimatablePropertyFloat>(0.0);
-    AttachProperty(circlesAndBackArrowOpacity_);
+  circlesAndBackArrowOpacity_ =
+      AceType::MakeRefPtr<AnimatablePropertyFloat>(0.0);
+  AttachProperty(circlesAndBackArrowOpacity_);
 
-    firstHandleIsShow_ = AceType::MakeRefPtr<PropertyBool>(false);
-    AttachProperty(firstHandleIsShow_);
+  firstHandleIsShow_ = AceType::MakeRefPtr<PropertyBool>(false);
+  AttachProperty(firstHandleIsShow_);
 
-    secondHandleIsShow_ = AceType::MakeRefPtr<PropertyBool>(false);
-    AttachProperty(secondHandleIsShow_);
+  secondHandleIsShow_ = AceType::MakeRefPtr<PropertyBool>(false);
+  AttachProperty(secondHandleIsShow_);
 
-    SetDefaultCircleAndLineEndOffset();
+  SetDefaultCircleAndLineEndOffset();
 }
 
-void SelectOverlayModifier::SetDefaultCircleAndLineEndOffset()
-{
-    for (int32_t i = 0; i < ROUND_NUMBER; i++) {
-        auto coordinate = OffsetF(COORDINATE_X.ConvertToPx() * circle_x[i], COORDINATE_Y.ConvertToPx() * circle_Y[i]);
-        auto circleOffset = AceType::MakeRefPtr<AnimatablePropertyOffsetF>(coordinate);
-        auto lineEndCoordinate = coordinate;
-        auto lineEndOffset = AceType::MakeRefPtr<AnimatablePropertyOffsetF>(lineEndCoordinate);
-        circleOffset_.emplace_back(circleOffset);
-        if (i > 0) {
-            lineEndOffset_.emplace_back(lineEndOffset);
-            AttachProperty(lineEndOffset_[i - 1]);
-        }
-        AttachProperty(circleOffset_[i]);
-    }
-}
-
-void SelectOverlayModifier::SetOtherPointRadius(const Dimension& radius, bool noAnimation)
-{
-    if (pointRadius_) {
-        AnimationOption option = AnimationOption();
-        option.SetDuration(ICON_MICRO_ANIMATION_DURATION2);
-        option.SetCurve(Curves::FRICTION);
-        AnimationUtils::Animate(
-            option, [weakPointRadius = AceType::WeakClaim(AceType::RawPtr(pointRadius_)), radius]() {
-                auto pointRadius = weakPointRadius.Upgrade();
-                pointRadius->Set(radius.ConvertToPx());
-            });
-    }
-}
-
-void SelectOverlayModifier::SetHeadPointRadius(const Dimension& radius, bool noAnimation)
-{
-    if (headPointRadius_) {
-        AnimationOption option = AnimationOption();
-        option.SetDuration(ICON_MICRO_ANIMATION_DURATION2);
-        option.SetCurve(Curves::FRICTION);
-        AnimationUtils::Animate(
-            option, [weakHeadPointRadius = AceType::WeakClaim(AceType::RawPtr(headPointRadius_)), radius]() {
-                auto headPointRadius = weakHeadPointRadius.Upgrade();
-                headPointRadius->Set(radius.ConvertToPx());
-            });
-    }
-}
-
-void SelectOverlayModifier::SetLineEndOffset(bool isMore, bool noAnimation)
-{
-    for (int32_t i = 0; i < ROUND_NUMBER; i++) {
-        CHECK_NULL_VOID(circleOffset_[i]);
-        if (i < ROUND_NUMBER - 1) {
-            CHECK_NULL_VOID(lineEndOffset_[i]);
-        }
-    }
-    LineEndOffsetWithAnimation(isMore, noAnimation);
-}
-
-void SelectOverlayModifier::ChangeCircle()
-{
-    circleOffset_[FIRST_INDEX]->Set(
-        OffsetF(MORE_ANIMATION_LINEEND_X.ConvertToPx(), MORE_ANIMATION_TOP_CIRCLE_Y.ConvertToPx()));
-    circleOffset_[SECOND_INDEX]->Set(
-        OffsetF(-MORE_ANIMATION_OTHER_CIRCLE_X.ConvertToPx(), -MORE_ANIMATION_OTHER_CIRCLE_Y.ConvertToPx()));
-    circleOffset_[THIRD_INDEX]->Set(OffsetF(MORE_ANIMATION_END_CIRCLE_X.ConvertToPx(), 0));
-    circleOffset_[FOURTH_INDEX]->Set(
-        OffsetF(-MORE_ANIMATION_OTHER_CIRCLE_X.ConvertToPx(), MORE_ANIMATION_OTHER_CIRCLE_Y.ConvertToPx()));
-    // Adjust the direction of back arrow when reverse layout.
-    lineEndOffset_[FIRST_INDEX]->Set(
-        OffsetF(isReverse_ ? -MORE_ANIMATION_LINEEND_X.ConvertToPx() : MORE_ANIMATION_LINEEND_X.ConvertToPx(),
-            -MORE_ANIMATION_LINEEND_Y.ConvertToPx()));
-    lineEndOffset_[SECOND_INDEX]->Set(
-        OffsetF(MORE_ANIMATION_LINEEND_X.ConvertToPx(), Dimension(0, DimensionUnit::VP).ConvertToPx()));
-    lineEndOffset_[THIRD_INDEX]->Set(
-        OffsetF(isReverse_ ? -MORE_ANIMATION_LINEEND_X.ConvertToPx() : MORE_ANIMATION_LINEEND_X.ConvertToPx(),
-            MORE_ANIMATION_LINEEND_Y.ConvertToPx()));
-    rotationAngle_->Set(0);
-}
-
-void SelectOverlayModifier::LineEndOffsetWithAnimation(bool isMore, bool noAnimation)
-{
-    CHECK_NULL_VOID(rotationAngle_);
-    if (isMore) {
-        if (!noAnimation) {
-            AnimationOption option = AnimationOption();
-            option.SetDuration(ICON_MICRO_ANIMATION_DURATION1);
-            option.SetCurve(Curves::FRICTION);
-            AnimationUtils::Animate(option, [weak = AceType::WeakClaim(this)]() {
-                auto overlayModifier = weak.Upgrade();
-                CHECK_NULL_VOID(overlayModifier);
-                overlayModifier->ChangeCircle();
-            });
-        } else {
-            ChangeCircle();
-        }
-    } else {
-        BackArrowTransitionAnimation(noAnimation);
-    }
-}
-
-void SelectOverlayModifier::BackArrowTransitionChange(const OffsetF& coordinate, int32_t i)
-{
-    circleOffset_[i]->Set(coordinate);
-    rotationAngle_->Set(ROTATION_ANGLE);
+void SelectOverlayModifier::SetDefaultCircleAndLineEndOffset() {
+  for (int32_t i = 0; i < ROUND_NUMBER; i++) {
+    auto coordinate = OffsetF(COORDINATE_X.ConvertToPx() * circle_x[i],
+                              COORDINATE_Y.ConvertToPx() * circle_Y[i]);
+    auto circleOffset =
+        AceType::MakeRefPtr<AnimatablePropertyOffsetF>(coordinate);
+    auto lineEndCoordinate = coordinate;
+    auto lineEndOffset =
+        AceType::MakeRefPtr<AnimatablePropertyOffsetF>(lineEndCoordinate);
+    circleOffset_.emplace_back(circleOffset);
     if (i > 0) {
-        lineEndOffset_[i - 1]->Set(coordinate);
-    };
+      lineEndOffset_.emplace_back(lineEndOffset);
+      AttachProperty(lineEndOffset_[i - 1]);
+    }
+    AttachProperty(circleOffset_[i]);
+  }
 }
 
-void SelectOverlayModifier::BackArrowTransitionAnimation(bool noAnimation)
-{
-    CHECK_NULL_VOID(rotationAngle_);
+void SelectOverlayModifier::SetOtherPointRadius(const Dimension &radius,
+                                                bool noAnimation) {
+  if (pointRadius_) {
+    AnimationOption option = AnimationOption();
+    option.SetDuration(ICON_MICRO_ANIMATION_DURATION2);
+    option.SetCurve(Curves::FRICTION);
+    AnimationUtils::Animate(option, [weakPointRadius = AceType::WeakClaim(
+                                         AceType::RawPtr(pointRadius_)),
+                                     radius]() {
+      auto pointRadius = weakPointRadius.Upgrade();
+      pointRadius->Set(radius.ConvertToPx());
+    });
+  }
+}
+
+void SelectOverlayModifier::SetHeadPointRadius(const Dimension &radius,
+                                               bool noAnimation) {
+  if (headPointRadius_) {
+    AnimationOption option = AnimationOption();
+    option.SetDuration(ICON_MICRO_ANIMATION_DURATION2);
+    option.SetCurve(Curves::FRICTION);
+    AnimationUtils::Animate(option, [weakHeadPointRadius = AceType::WeakClaim(
+                                         AceType::RawPtr(headPointRadius_)),
+                                     radius]() {
+      auto headPointRadius = weakHeadPointRadius.Upgrade();
+      headPointRadius->Set(radius.ConvertToPx());
+    });
+  }
+}
+
+void SelectOverlayModifier::SetLineEndOffset(bool isMore, bool noAnimation) {
+  for (int32_t i = 0; i < ROUND_NUMBER; i++) {
+    CHECK_NULL_VOID(circleOffset_[i]);
+    if (i < ROUND_NUMBER - 1) {
+      CHECK_NULL_VOID(lineEndOffset_[i]);
+    }
+  }
+  LineEndOffsetWithAnimation(isMore, noAnimation);
+}
+
+void SelectOverlayModifier::ChangeCircle() {
+  circleOffset_[FIRST_INDEX]->Set(
+      OffsetF(MORE_ANIMATION_LINEEND_X.ConvertToPx(),
+              MORE_ANIMATION_TOP_CIRCLE_Y.ConvertToPx()));
+  circleOffset_[SECOND_INDEX]->Set(
+      OffsetF(-MORE_ANIMATION_OTHER_CIRCLE_X.ConvertToPx(),
+              -MORE_ANIMATION_OTHER_CIRCLE_Y.ConvertToPx()));
+  circleOffset_[THIRD_INDEX]->Set(
+      OffsetF(MORE_ANIMATION_END_CIRCLE_X.ConvertToPx(), 0));
+  circleOffset_[FOURTH_INDEX]->Set(
+      OffsetF(-MORE_ANIMATION_OTHER_CIRCLE_X.ConvertToPx(),
+              MORE_ANIMATION_OTHER_CIRCLE_Y.ConvertToPx()));
+  // Adjust the direction of back arrow when reverse layout.
+  lineEndOffset_[FIRST_INDEX]->Set(
+      OffsetF(isReverse_ ? -MORE_ANIMATION_LINEEND_X.ConvertToPx()
+                         : MORE_ANIMATION_LINEEND_X.ConvertToPx(),
+              -MORE_ANIMATION_LINEEND_Y.ConvertToPx()));
+  lineEndOffset_[SECOND_INDEX]->Set(
+      OffsetF(MORE_ANIMATION_LINEEND_X.ConvertToPx(),
+              Dimension(0, DimensionUnit::VP).ConvertToPx()));
+  lineEndOffset_[THIRD_INDEX]->Set(
+      OffsetF(isReverse_ ? -MORE_ANIMATION_LINEEND_X.ConvertToPx()
+                         : MORE_ANIMATION_LINEEND_X.ConvertToPx(),
+              MORE_ANIMATION_LINEEND_Y.ConvertToPx()));
+  rotationAngle_->Set(0);
+}
+
+void SelectOverlayModifier::LineEndOffsetWithAnimation(bool isMore,
+                                                       bool noAnimation) {
+  CHECK_NULL_VOID(rotationAngle_);
+  if (isMore) {
     if (!noAnimation) {
-        AnimationOption option = AnimationOption();
-        option.SetDuration(ICON_MICRO_ANIMATION_DURATION1);
-        option.SetCurve(Curves::FRICTION);
-
-        for (int32_t i = 0; i < ROUND_NUMBER; i++) {
-            auto coordinate =
-                OffsetF(COORDINATE_X.ConvertToPx() * circle_x[i], COORDINATE_Y.ConvertToPx() * circle_Y[i]);
-            AnimationUtils::Animate(
-                option, [weak = AceType::WeakClaim(this),
-                            weakRotationAngle = AceType::WeakClaim(AceType::RawPtr(rotationAngle_)), i, coordinate]() {
-                    auto overlayModifier = weak.Upgrade();
-                    CHECK_NULL_VOID(overlayModifier);
-                    overlayModifier->BackArrowTransitionChange(coordinate, i);
-                });
-        }
+      AnimationOption option = AnimationOption();
+      option.SetDuration(ICON_MICRO_ANIMATION_DURATION1);
+      option.SetCurve(Curves::FRICTION);
+      AnimationUtils::Animate(option, [weak = AceType::WeakClaim(this)]() {
+        auto overlayModifier = weak.Upgrade();
+        CHECK_NULL_VOID(overlayModifier);
+        overlayModifier->ChangeCircle();
+      });
     } else {
-        for (int32_t i = 0; i < ROUND_NUMBER; i++) {
-            auto coordinate =
-                OffsetF(COORDINATE_X.ConvertToPx() * circle_x[i], COORDINATE_Y.ConvertToPx() * circle_Y[i]);
-            BackArrowTransitionChange(coordinate, i);
-        }
+      ChangeCircle();
     }
+  } else {
+    BackArrowTransitionAnimation(noAnimation);
+  }
 }
 
-void SelectOverlayModifier::onDraw(DrawingContext& drawingContext)
-{
-    CHECK_NULL_VOID(hasExtensionMenu_);
+void SelectOverlayModifier::BackArrowTransitionChange(const OffsetF &coordinate,
+                                                      int32_t i) {
+  circleOffset_[i]->Set(coordinate);
+  rotationAngle_->Set(ROTATION_ANGLE);
+  if (i > 0) {
+    lineEndOffset_[i - 1]->Set(coordinate);
+  };
+}
+
+void SelectOverlayModifier::BackArrowTransitionAnimation(bool noAnimation) {
+  CHECK_NULL_VOID(rotationAngle_);
+  if (!noAnimation) {
+    AnimationOption option = AnimationOption();
+    option.SetDuration(ICON_MICRO_ANIMATION_DURATION1);
+    option.SetCurve(Curves::FRICTION);
+
     for (int32_t i = 0; i < ROUND_NUMBER; i++) {
-        CHECK_NULL_VOID(circleOffset_[i]);
-        if (i < ROUND_NUMBER - 1) {
-            CHECK_NULL_VOID(lineEndOffset_[i]);
-        }
+      auto coordinate = OffsetF(COORDINATE_X.ConvertToPx() * circle_x[i],
+                                COORDINATE_Y.ConvertToPx() * circle_Y[i]);
+      AnimationUtils::Animate(option, [weak = AceType::WeakClaim(this),
+                                       weakRotationAngle = AceType::WeakClaim(
+                                           AceType::RawPtr(rotationAngle_)),
+                                       i, coordinate]() {
+        auto overlayModifier = weak.Upgrade();
+        CHECK_NULL_VOID(overlayModifier);
+        overlayModifier->BackArrowTransitionChange(coordinate, i);
+      });
     }
-    CHECK_NULL_VOID(rotationAngle_);
-    CHECK_NULL_VOID(menuOptionOffset_);
-    CHECK_NULL_VOID(pointRadius_);
-    CHECK_NULL_VOID(headPointRadius_);
-    CHECK_NULL_VOID(firstHandleIsShow_);
-    CHECK_NULL_VOID(secondHandleIsShow_);
-
-    if (!isNewAvoid_ && !firstHandleIsShow_->Get() && !secondHandleIsShow_->Get()) {
-        return;
+  } else {
+    for (int32_t i = 0; i < ROUND_NUMBER; i++) {
+      auto coordinate = OffsetF(COORDINATE_X.ConvertToPx() * circle_x[i],
+                                COORDINATE_Y.ConvertToPx() * circle_Y[i]);
+      BackArrowTransitionChange(coordinate, i);
     }
-
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto textOverlayTheme = pipeline->GetTheme<TextOverlayTheme>();
-    CHECK_NULL_VOID(textOverlayTheme);
-    iconColor_ = textOverlayTheme->GetMoreOrBackIconColor();
-    DrawbBackArrow(drawingContext);
-    DrawbCircles(drawingContext);
+  }
 }
 
-void SelectOverlayModifier::DrawbBackArrow(DrawingContext& drawingContext)
-{
-    auto& canvas = drawingContext.canvas;
-    // Draw a back arrow.
-    canvas.Save();
-    canvas.Rotate(rotationAngle_->Get(), menuOptionOffset_->Get().GetX(), menuOptionOffset_->Get().GetY());
-
-    Color iconColor = iconColor_;
-    iconColor = iconColor.BlendOpacity(circlesAndBackArrowOpacity_->Get());
-    for (int32_t i = 0; i < ROUND_NUMBER - 2; i++) {
-        RSPen pen;
-        pen.SetAntiAlias(true);
-        pen.SetColor(iconColor.GetValue());
-        pen.SetWidth(pointRadius_->Get() * 2);
-        pen.SetCapStyle(RSPen::CapStyle::ROUND_CAP);
-        canvas.AttachPen(pen);
-        auto coordinate = menuOptionOffset_->Get() + circleOffset_[i + 1]->Get();
-        auto endOffset = menuOptionOffset_->Get() + lineEndOffset_[i]->Get();
-        canvas.DrawLine({ coordinate.GetX(), coordinate.GetY() }, { endOffset.GetX(), endOffset.GetY() });
-        canvas.DetachPen();
+void SelectOverlayModifier::onDraw(DrawingContext &drawingContext) {
+  CHECK_NULL_VOID(hasExtensionMenu_);
+  for (int32_t i = 0; i < ROUND_NUMBER; i++) {
+    CHECK_NULL_VOID(circleOffset_[i]);
+    if (i < ROUND_NUMBER - 1) {
+      CHECK_NULL_VOID(lineEndOffset_[i]);
     }
+  }
+  CHECK_NULL_VOID(rotationAngle_);
+  CHECK_NULL_VOID(menuOptionOffset_);
+  CHECK_NULL_VOID(pointRadius_);
+  CHECK_NULL_VOID(headPointRadius_);
+  CHECK_NULL_VOID(firstHandleIsShow_);
+  CHECK_NULL_VOID(secondHandleIsShow_);
 
-    auto sideWidth = MASK_WIDTH.ConvertToPx();
-    auto maskOffset = menuOptionOffset_->Get() + OffsetF(-sideWidth / 2.0, MASK_OFFSET_Y.ConvertToPx());
-    RSRect clipInnerRect = RSRect(maskOffset.GetX(), maskOffset.GetY(), sideWidth + maskOffset.GetX(),
-        maskOffset.GetY() + MASK_HEIGHT.ConvertToPx());
-    canvas.ClipRect(clipInnerRect, RSClipOp::INTERSECT);
+  if (!isNewAvoid_ && !firstHandleIsShow_->Get() &&
+      !secondHandleIsShow_->Get()) {
+    return;
+  }
+
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto textOverlayTheme = pipeline->GetTheme<TextOverlayTheme>();
+  CHECK_NULL_VOID(textOverlayTheme);
+  iconColor_ = textOverlayTheme->GetMoreOrBackIconColor();
+  DrawbBackArrow(drawingContext);
+  DrawbCircles(drawingContext);
+}
+
+void SelectOverlayModifier::DrawbBackArrow(DrawingContext &drawingContext) {
+  auto &canvas = drawingContext.canvas;
+  // Draw a back arrow.
+  canvas.Save();
+  canvas.Rotate(rotationAngle_->Get(), menuOptionOffset_->Get().GetX(),
+                menuOptionOffset_->Get().GetY());
+
+  Color iconColor = iconColor_;
+  iconColor = iconColor.BlendOpacity(circlesAndBackArrowOpacity_->Get());
+  for (int32_t i = 0; i < ROUND_NUMBER - 2; i++) {
     RSPen pen;
     pen.SetAntiAlias(true);
     pen.SetColor(iconColor.GetValue());
     pen.SetWidth(pointRadius_->Get() * 2);
     pen.SetCapStyle(RSPen::CapStyle::ROUND_CAP);
     canvas.AttachPen(pen);
-    auto coordinate = menuOptionOffset_->Get() + circleOffset_[3]->Get();
-    auto endOffset = menuOptionOffset_->Get() + lineEndOffset_[2]->Get();
-    canvas.DrawLine({ coordinate.GetX(), coordinate.GetY() }, { endOffset.GetX(), endOffset.GetY() });
+    auto coordinate = menuOptionOffset_->Get() + circleOffset_[i + 1]->Get();
+    auto endOffset = menuOptionOffset_->Get() + lineEndOffset_[i]->Get();
+    canvas.DrawLine({coordinate.GetX(), coordinate.GetY()},
+                    {endOffset.GetX(), endOffset.GetY()});
     canvas.DetachPen();
-    canvas.Restore();
+  }
+
+  auto sideWidth = MASK_WIDTH.ConvertToPx();
+  auto maskOffset = menuOptionOffset_->Get() +
+                    OffsetF(-sideWidth / 2.0, MASK_OFFSET_Y.ConvertToPx());
+  RSRect clipInnerRect = RSRect(maskOffset.GetX(), maskOffset.GetY(),
+                                sideWidth + maskOffset.GetX(),
+                                maskOffset.GetY() + MASK_HEIGHT.ConvertToPx());
+  canvas.ClipRect(clipInnerRect, RSClipOp::INTERSECT);
+  RSPen pen;
+  pen.SetAntiAlias(true);
+  pen.SetColor(iconColor.GetValue());
+  pen.SetWidth(pointRadius_->Get() * 2);
+  pen.SetCapStyle(RSPen::CapStyle::ROUND_CAP);
+  canvas.AttachPen(pen);
+  auto coordinate = menuOptionOffset_->Get() + circleOffset_[3]->Get();
+  auto endOffset = menuOptionOffset_->Get() + lineEndOffset_[2]->Get();
+  canvas.DrawLine({coordinate.GetX(), coordinate.GetY()},
+                  {endOffset.GetX(), endOffset.GetY()});
+  canvas.DetachPen();
+  canvas.Restore();
 }
 
-void SelectOverlayModifier::DrawbCircles(DrawingContext& drawingContext)
-{
-    auto& canvas = drawingContext.canvas;
-    // Paint other circles.
-    Color iconColor = iconColor_;
-    iconColor = iconColor.BlendOpacity(circlesAndBackArrowOpacity_->Get());
-    for (int32_t i = 0; i < ROUND_NUMBER; i++) {
-        canvas.Save();
-        canvas.Rotate(rotationAngle_->Get(), menuOptionOffset_->Get().GetX(), menuOptionOffset_->Get().GetY());
-        auto coordinate = menuOptionOffset_->Get() + circleOffset_[i]->Get();
-        canvas.Translate(coordinate.GetX(), coordinate.GetY());
-        RSBrush brush;
-        brush.SetAntiAlias(true);
-        brush.SetColor(iconColor.GetValue());
-        canvas.AttachBrush(brush);
-        // The radius UX effect of the top circle is different from other circles.
-        if (i == 0) {
-            canvas.DrawCircle({ 0.0, 0.0 }, headPointRadius_->Get());
-        } else {
-            canvas.DrawCircle({ 0.0, 0.0 }, pointRadius_->Get());
-        }
-        canvas.DetachBrush();
-        canvas.Restore();
+void SelectOverlayModifier::DrawbCircles(DrawingContext &drawingContext) {
+  auto &canvas = drawingContext.canvas;
+  // Paint other circles.
+  Color iconColor = iconColor_;
+  iconColor = iconColor.BlendOpacity(circlesAndBackArrowOpacity_->Get());
+  for (int32_t i = 0; i < ROUND_NUMBER; i++) {
+    canvas.Save();
+    canvas.Rotate(rotationAngle_->Get(), menuOptionOffset_->Get().GetX(),
+                  menuOptionOffset_->Get().GetY());
+    auto coordinate = menuOptionOffset_->Get() + circleOffset_[i]->Get();
+    canvas.Translate(coordinate.GetX(), coordinate.GetY());
+    RSBrush brush;
+    brush.SetAntiAlias(true);
+    brush.SetColor(iconColor.GetValue());
+    canvas.AttachBrush(brush);
+    // The radius UX effect of the top circle is different from other circles.
+    if (i == 0) {
+      canvas.DrawCircle({0.0, 0.0}, headPointRadius_->Get());
+    } else {
+      canvas.DrawCircle({0.0, 0.0}, pointRadius_->Get());
     }
+    canvas.DetachBrush();
+    canvas.Restore();
+  }
 }
 } // namespace OHOS::Ace::NG

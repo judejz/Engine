@@ -23,17 +23,16 @@
 
 #include "common/log_common.h"
 
-void PenReset::OnTestPerformance(OH_Drawing_Canvas* canvas)
-{
-    OH_Drawing_CanvasDetachPen(canvas);
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetColor(pen, DRAW_COLORRED);
-    for (int i = 0; i < testCount_; i++) {
-        OH_Drawing_PenReset(pen);
-    }
-    OH_Drawing_PenSetWidth(pen, 10); // 10 width
-    OH_Drawing_PenSetColor(pen, DRAW_COLORGREEN);
-    OH_Drawing_CanvasAttachPen(canvas, pen);
-    OH_Drawing_CanvasDrawLine(canvas, 0, 0, 100, 100); // 100 宽高
-    OH_Drawing_PenDestroy(pen);
+void PenReset::OnTestPerformance(OH_Drawing_Canvas *canvas) {
+  OH_Drawing_CanvasDetachPen(canvas);
+  OH_Drawing_Pen *pen = OH_Drawing_PenCreate();
+  OH_Drawing_PenSetColor(pen, DRAW_COLORRED);
+  for (int i = 0; i < testCount_; i++) {
+    OH_Drawing_PenReset(pen);
+  }
+  OH_Drawing_PenSetWidth(pen, 10); // 10 width
+  OH_Drawing_PenSetColor(pen, DRAW_COLORGREEN);
+  OH_Drawing_CanvasAttachPen(canvas, pen);
+  OH_Drawing_CanvasDrawLine(canvas, 0, 0, 100, 100); // 100 宽高
+  OH_Drawing_PenDestroy(pen);
 }

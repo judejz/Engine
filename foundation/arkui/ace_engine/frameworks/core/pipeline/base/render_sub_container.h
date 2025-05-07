@@ -21,12 +21,12 @@
 namespace OHOS::Ace {
 
 class RenderSubContainer : public RenderNode {
-    DECLARE_ACE_TYPE(RenderSubContainer, RenderNode);
+  DECLARE_ACE_TYPE(RenderSubContainer, RenderNode);
 
 public:
-    RenderSubContainer() : RenderNode(false) {}
+  RenderSubContainer() : RenderNode(false) {}
 
-    virtual RefPtr<PipelineBase> GetSubPipelineContext() = 0;
+  virtual RefPtr<PipelineBase> GetSubPipelineContext() = 0;
 };
 
 } // namespace OHOS::Ace

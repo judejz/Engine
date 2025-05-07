@@ -26,55 +26,65 @@ namespace OHOS {
 namespace Rosen {
 
 struct ActiveDirtyRegionInfo {
-    int64_t activeDirtyRegionArea = 0;
-    int32_t activeFramesNumber = 0;
-    int32_t pidOfBelongsApp = 0;
-    std::string windowName;
-    ActiveDirtyRegionInfo()
-        : activeDirtyRegionArea(), activeFramesNumber(), pidOfBelongsApp(), windowName() {}
-    ActiveDirtyRegionInfo(int64_t activeDirtyRegionArea_, int32_t activeFramesNumber_, int32_t pidOfBelongsApp_,
-        std::string windowName_)
-        : activeDirtyRegionArea(activeDirtyRegionArea_), activeFramesNumber(activeFramesNumber_),
-          pidOfBelongsApp(pidOfBelongsApp_), windowName(windowName_) {}
+  int64_t activeDirtyRegionArea = 0;
+  int32_t activeFramesNumber = 0;
+  int32_t pidOfBelongsApp = 0;
+  std::string windowName;
+  ActiveDirtyRegionInfo()
+      : activeDirtyRegionArea(), activeFramesNumber(), pidOfBelongsApp(),
+        windowName() {}
+  ActiveDirtyRegionInfo(int64_t activeDirtyRegionArea_,
+                        int32_t activeFramesNumber_, int32_t pidOfBelongsApp_,
+                        std::string windowName_)
+      : activeDirtyRegionArea(activeDirtyRegionArea_),
+        activeFramesNumber(activeFramesNumber_),
+        pidOfBelongsApp(pidOfBelongsApp_), windowName(windowName_) {}
 };
 
 struct GlobalDirtyRegionInfo {
-    int64_t globalDirtyRegionAreas = 0;
-    int32_t globalFramesNumber = 0;
-    int32_t skipProcessFramesNumber = 0;
-    GlobalDirtyRegionInfo()
-        : globalDirtyRegionAreas(), globalFramesNumber(), skipProcessFramesNumber() {}
-    GlobalDirtyRegionInfo(int64_t globalDirtyRegionAreas_, int32_t globalFramesNumber_,
-        int32_t skipProcessFramesNumber_)
-        : globalDirtyRegionAreas(globalDirtyRegionAreas_), globalFramesNumber(globalFramesNumber_),
-          skipProcessFramesNumber(skipProcessFramesNumber_) {}
+  int64_t globalDirtyRegionAreas = 0;
+  int32_t globalFramesNumber = 0;
+  int32_t skipProcessFramesNumber = 0;
+  GlobalDirtyRegionInfo()
+      : globalDirtyRegionAreas(), globalFramesNumber(),
+        skipProcessFramesNumber() {}
+  GlobalDirtyRegionInfo(int64_t globalDirtyRegionAreas_,
+                        int32_t globalFramesNumber_,
+                        int32_t skipProcessFramesNumber_)
+      : globalDirtyRegionAreas(globalDirtyRegionAreas_),
+        globalFramesNumber(globalFramesNumber_),
+        skipProcessFramesNumber(skipProcessFramesNumber_) {}
 };
 
 class RSB_EXPORT GpuDirtyRegionCollection {
 public:
-    static GpuDirtyRegionCollection& GetInstance();
+  static GpuDirtyRegionCollection &GetInstance();
 
-    void UpdateActiveDirtyInfoForDFX(NodeId id, const std::string& windowName, std::vector<RectI> rectIs);
-    void UpdateActiveDirtyInfoForDFX(NodeId id, const std::string& windowName, Rect damage);
-    void UpdateGlobalDirtyInfoForDFX(RectI rect);
-    void AddSkipProcessFramesNumberForDFX();
-    std::vector<ActiveDirtyRegionInfo> GetActiveDirtyRegionInfo() const;
-    GlobalDirtyRegionInfo GetGlobalDirtyRegionInfo() const;
-    void ResetActiveDirtyRegionInfo();
-    void ResetGlobalDirtyRegionInfo();
+  void UpdateActiveDirtyInfoForDFX(NodeId id, const std::string &windowName,
+                                   std::vector<RectI> rectIs);
+  void UpdateActiveDirtyInfoForDFX(NodeId id, const std::string &windowName,
+                                   Rect damage);
+  void UpdateGlobalDirtyInfoForDFX(RectI rect);
+  void AddSkipProcessFramesNumberForDFX();
+  std::vector<ActiveDirtyRegionInfo> GetActiveDirtyRegionInfo() const;
+  GlobalDirtyRegionInfo GetGlobalDirtyRegionInfo() const;
+  void ResetActiveDirtyRegionInfo();
+  void ResetGlobalDirtyRegionInfo();
 
 private:
-    GpuDirtyRegionCollection();
-    ~GpuDirtyRegionCollection() noexcept;
-    GpuDirtyRegionCollection(const GpuDirtyRegionCollection&) = delete;
-    GpuDirtyRegionCollection(const GpuDirtyRegionCollection&&) = delete;
-    GpuDirtyRegionCollection& operator=(const GpuDirtyRegionCollection&) = delete;
-    GpuDirtyRegionCollection& operator=(const GpuDirtyRegionCollection&&) = delete;
+  GpuDirtyRegionCollection();
+  ~GpuDirtyRegionCollection() noexcept;
+  GpuDirtyRegionCollection(const GpuDirtyRegionCollection &) = delete;
+  GpuDirtyRegionCollection(const GpuDirtyRegionCollection &&) = delete;
+  GpuDirtyRegionCollection &
+  operator=(const GpuDirtyRegionCollection &) = delete;
+  GpuDirtyRegionCollection &
+  operator=(const GpuDirtyRegionCollection &&) = delete;
 
-    std::unordered_map<NodeId, ActiveDirtyRegionInfo> activeDirtyRegionInfoMap_;
-    GlobalDirtyRegionInfo globalDirtyRegionInfo_;
-    mutable std::mutex activeMtx_;
-    mutable std::mutex globalMtx_;
+  std::unordered_map<NodeId, ActiveDirtyRegionInfo> activeDirtyRegionInfoMap_;
+  GlobalDirtyRegionInfo globalDirtyRegionInfo_;
+  mutable std::mutex activeMtx_;
+  mutable std::mutex globalMtx_;
 };
 } // namespace Rosen
 } // namespace OHOS

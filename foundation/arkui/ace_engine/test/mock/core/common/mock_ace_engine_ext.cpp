@@ -16,10 +16,9 @@
 #include "core/common/ace_engine_ext.h"
 
 namespace OHOS::Ace {
-AceEngineExt& AceEngineExt::GetInstance()
-{
-    static AceEngineExt instance;
-    return instance;
+AceEngineExt &AceEngineExt::GetInstance() {
+  static AceEngineExt instance;
+  return instance;
 }
 
 void AceEngineExt::DragStartExt() {}

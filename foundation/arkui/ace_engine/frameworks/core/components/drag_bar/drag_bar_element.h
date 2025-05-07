@@ -22,14 +22,14 @@
 namespace OHOS::Ace {
 
 class DragBarElement : public RenderElement, public FocusNode {
-    DECLARE_ACE_TYPE(DragBarElement, RenderElement, FocusNode);
+  DECLARE_ACE_TYPE(DragBarElement, RenderElement, FocusNode);
 
 public:
-    void OnFocus() override;
-    void OnBlur() override;
+  void OnFocus() override;
+  void OnBlur() override;
 
 protected:
-    bool OnKeyEvent(const KeyEvent& keyEvent) override;
+  bool OnKeyEvent(const KeyEvent &keyEvent) override;
 };
 
 } // namespace OHOS::Ace

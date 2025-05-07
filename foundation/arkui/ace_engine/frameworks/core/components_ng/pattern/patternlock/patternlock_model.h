@@ -25,27 +25,28 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT PatternLockModel {
 public:
-    static PatternLockModel* GetInstance();
-    virtual ~PatternLockModel() = default;
+  static PatternLockModel *GetInstance();
+  virtual ~PatternLockModel() = default;
 
-    virtual RefPtr<V2::PatternLockController> Create();
-    virtual void SetPatternComplete(std::function<void(const BaseEventInfo* info)>&& onComplete);
-    virtual void SetDotConnect(std::function<void(int32_t)>&& onDotConnect);
-    virtual void SetSelectedColor(const Color& selectedColor);
-    virtual void SetAutoReset(bool isAutoReset);
-    virtual void SetPathColor(const Color& pathColor);
-    virtual void SetActiveColor(const Color& activeColor);
-    virtual void SetRegularColor(const Color& regularColor);
-    virtual void SetCircleRadius(const Dimension& radius);
-    virtual void SetSideLength(const Dimension& sideLength);
-    virtual void SetStrokeWidth(const Dimension& lineWidth);
-    virtual void SetActiveCircleColor(const Color& activeCircleColor);
-    virtual void SetActiveCircleRadius(const Dimension& activeCircleRadius);
-    virtual void SetEnableWaveEffect(bool enableWaveEffect);
+  virtual RefPtr<V2::PatternLockController> Create();
+  virtual void SetPatternComplete(
+      std::function<void(const BaseEventInfo *info)> &&onComplete);
+  virtual void SetDotConnect(std::function<void(int32_t)> &&onDotConnect);
+  virtual void SetSelectedColor(const Color &selectedColor);
+  virtual void SetAutoReset(bool isAutoReset);
+  virtual void SetPathColor(const Color &pathColor);
+  virtual void SetActiveColor(const Color &activeColor);
+  virtual void SetRegularColor(const Color &regularColor);
+  virtual void SetCircleRadius(const Dimension &radius);
+  virtual void SetSideLength(const Dimension &sideLength);
+  virtual void SetStrokeWidth(const Dimension &lineWidth);
+  virtual void SetActiveCircleColor(const Color &activeCircleColor);
+  virtual void SetActiveCircleRadius(const Dimension &activeCircleRadius);
+  virtual void SetEnableWaveEffect(bool enableWaveEffect);
 
 private:
-    static std::unique_ptr<PatternLockModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<PatternLockModel> instance_;
+  static std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace

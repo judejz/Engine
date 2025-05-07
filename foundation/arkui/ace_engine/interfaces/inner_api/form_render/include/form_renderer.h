@@ -17,80 +17,91 @@
 #define FOUNDATION_ACE_INTERFACE_INNERKITS_FORM_RENDERER_H
 
 #include "ability_context.h"
+#include "event_handler.h"
+#include "form_constants.h"
 #include "form_js_info.h"
 #include "form_renderer_delegate_interface.h"
 #include "form_renderer_dispatcher_impl.h"
 #include "js_runtime.h"
 #include "runtime.h"
 #include "ui_content.h"
-#include "event_handler.h"
-#include "form_constants.h"
 
 namespace OHOS {
 namespace AppExecFwk {
 class Configuration;
 class EventHandler;
-}
+} // namespace AppExecFwk
 namespace Ace {
 /**
  * @class FormRenderer
  */
 class FormRenderer : public std::enable_shared_from_this<FormRenderer> {
 public:
-    FormRenderer(const std::shared_ptr<OHOS::AbilityRuntime::Context> context,
-        const std::shared_ptr<OHOS::AbilityRuntime::Runtime> runtime,
-        std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler);
-    ~FormRenderer();
+  FormRenderer(const std::shared_ptr<OHOS::AbilityRuntime::Context> context,
+               const std::shared_ptr<OHOS::AbilityRuntime::Runtime> runtime,
+               std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler);
+  ~FormRenderer();
 
-    void AddForm(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo);
-    void PreInitAddForm(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo);
-    void RunFormPage(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo);
-    void UpdateForm(const OHOS::AppExecFwk::FormJsInfo& formJsInfo);
-    void ReloadForm(const std::string& url);
-    void Destroy();
-    void ResetRenderDelegate();
-    void SetAllowUpdate(bool allowUpdate);
-    bool IsAllowUpdate();
+  void AddForm(const OHOS::AAFwk::Want &want,
+               const OHOS::AppExecFwk::FormJsInfo &formJsInfo);
+  void PreInitAddForm(const OHOS::AAFwk::Want &want,
+                      const OHOS::AppExecFwk::FormJsInfo &formJsInfo);
+  void RunFormPage(const OHOS::AAFwk::Want &want,
+                   const OHOS::AppExecFwk::FormJsInfo &formJsInfo);
+  void UpdateForm(const OHOS::AppExecFwk::FormJsInfo &formJsInfo);
+  void ReloadForm(const std::string &url);
+  void Destroy();
+  void ResetRenderDelegate();
+  void SetAllowUpdate(bool allowUpdate);
+  bool IsAllowUpdate();
 
-    void OnSurfaceCreate(const OHOS::AppExecFwk::FormJsInfo& formJsInfo, bool isRecoverFormToHandleClickEvent);
-    void OnSurfaceReuse(const OHOS::AppExecFwk::FormJsInfo& formJsInfo);
-    void OnSurfaceDetach();
-    void OnActionEvent(const std::string& action);
-    void OnError(const std::string& code, const std::string& msg);
-    void OnSurfaceChange(float width, float height, float borderWidth = 0.0);
-    void OnFormLinkInfoUpdate(const std::vector<std::string>& formLinkInfos);
-    void UpdateConfiguration(const std::shared_ptr<OHOS::AppExecFwk::Configuration>& config);
-    void AttachForm(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo);
-    void RecycleForm(std::string& statusData);
-    void RecoverForm(const std::string& statusData);
-    void GetRectRelativeToWindow(int32_t &top, int32_t &left) const;
+  void OnSurfaceCreate(const OHOS::AppExecFwk::FormJsInfo &formJsInfo,
+                       bool isRecoverFormToHandleClickEvent);
+  void OnSurfaceReuse(const OHOS::AppExecFwk::FormJsInfo &formJsInfo);
+  void OnSurfaceDetach();
+  void OnActionEvent(const std::string &action);
+  void OnError(const std::string &code, const std::string &msg);
+  void OnSurfaceChange(float width, float height, float borderWidth = 0.0);
+  void OnFormLinkInfoUpdate(const std::vector<std::string> &formLinkInfos);
+  void UpdateConfiguration(
+      const std::shared_ptr<OHOS::AppExecFwk::Configuration> &config);
+  void AttachForm(const OHOS::AAFwk::Want &want,
+                  const OHOS::AppExecFwk::FormJsInfo &formJsInfo);
+  void RecycleForm(std::string &statusData);
+  void RecoverForm(const std::string &statusData);
+  void GetRectRelativeToWindow(int32_t &top, int32_t &left) const;
 
 private:
-    void InitUIContent(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo);
-    void ParseWant(const OHOS::AAFwk::Want& want);
-    void SetRenderDelegate(const sptr<IRemoteObject>& renderRemoteObj);
-    void AttachUIContent(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo);
-    void PreInitUIContent(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo);
-    void RunFormPageInner(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo);
+  void InitUIContent(const OHOS::AAFwk::Want &want,
+                     const OHOS::AppExecFwk::FormJsInfo &formJsInfo);
+  void ParseWant(const OHOS::AAFwk::Want &want);
+  void SetRenderDelegate(const sptr<IRemoteObject> &renderRemoteObj);
+  void AttachUIContent(const OHOS::AAFwk::Want &want,
+                       const OHOS::AppExecFwk::FormJsInfo &formJsInfo);
+  void PreInitUIContent(const OHOS::AAFwk::Want &want,
+                        const OHOS::AppExecFwk::FormJsInfo &formJsInfo);
+  void RunFormPageInner(const OHOS::AAFwk::Want &want,
+                        const OHOS::AppExecFwk::FormJsInfo &formJsInfo);
 
-    bool allowUpdate_ = true;
-    bool obscurationMode_ = false;
-    float width_ = 0.0f;
-    float height_ = 0.0f;
-    float borderWidth_ = 0.0f;
-    float lastBorderWidth_ = 0.0f;
-    bool fontScaleFollowSystem_ = true;
-    std::string backgroundColor_;
-    AppExecFwk::Constants::RenderingMode renderingMode_ = AppExecFwk::Constants::RenderingMode::FULL_COLOR;
-    std::vector<std::string> cachedInfos_;
-    std::shared_ptr<OHOS::AbilityRuntime::Context> context_;
-    std::shared_ptr<OHOS::AbilityRuntime::Runtime> runtime_;
-    std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler_;
-    sptr<FormRendererDispatcherImpl> formRendererDispatcherImpl_;
-    sptr<IFormRendererDelegate> formRendererDelegate_;
-    std::shared_ptr<UIContent> uiContent_;
-    sptr<IRemoteObject::DeathRecipient> renderDelegateDeathRecipient_;
-    sptr<IRemoteObject> proxy_;
+  bool allowUpdate_ = true;
+  bool obscurationMode_ = false;
+  float width_ = 0.0f;
+  float height_ = 0.0f;
+  float borderWidth_ = 0.0f;
+  float lastBorderWidth_ = 0.0f;
+  bool fontScaleFollowSystem_ = true;
+  std::string backgroundColor_;
+  AppExecFwk::Constants::RenderingMode renderingMode_ =
+      AppExecFwk::Constants::RenderingMode::FULL_COLOR;
+  std::vector<std::string> cachedInfos_;
+  std::shared_ptr<OHOS::AbilityRuntime::Context> context_;
+  std::shared_ptr<OHOS::AbilityRuntime::Runtime> runtime_;
+  std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler_;
+  sptr<FormRendererDispatcherImpl> formRendererDispatcherImpl_;
+  sptr<IFormRendererDelegate> formRendererDelegate_;
+  std::shared_ptr<UIContent> uiContent_;
+  sptr<IRemoteObject::DeathRecipient> renderDelegateDeathRecipient_;
+  sptr<IRemoteObject> proxy_;
 };
 
 /**
@@ -99,15 +110,16 @@ private:
  */
 class FormRenderDelegateRecipient : public IRemoteObject::DeathRecipient {
 public:
-    using RemoteDiedHandler = std::function<void()>;
-    explicit FormRenderDelegateRecipient(RemoteDiedHandler handler) : handler_(std::move(handler)) {}
+  using RemoteDiedHandler = std::function<void()>;
+  explicit FormRenderDelegateRecipient(RemoteDiedHandler handler)
+      : handler_(std::move(handler)) {}
 
-    ~FormRenderDelegateRecipient() override = default;
+  ~FormRenderDelegateRecipient() override = default;
 
-    void OnRemoteDied(const wptr<IRemoteObject>& remote) override;
+  void OnRemoteDied(const wptr<IRemoteObject> &remote) override;
 
 private:
-    RemoteDiedHandler handler_;
+  RemoteDiedHandler handler_;
 };
 } // namespace Ace
 } // namespace OHOS

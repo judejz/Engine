@@ -25,55 +25,54 @@
 namespace OHOS::Ace::NG {
 class SecurityUIExtensionProxy;
 class UIExtensionHub : public EventHub {
-    DECLARE_ACE_TYPE(UIExtensionHub, EventHub)
+  DECLARE_ACE_TYPE(UIExtensionHub, EventHub)
 
 public:
-    void SetOnReceiveCallback(
-        const std::function<void(const AAFwk::WantParams&)>&& callback)
-    {
-        onReceiveCallback_ = std::move(callback);
-    }
+  void SetOnReceiveCallback(
+      const std::function<void(const AAFwk::WantParams &)> &&callback) {
+    onReceiveCallback_ = std::move(callback);
+  }
 
-    void FireOnReceiveCallback(const AAFwk::WantParams& params)
-    {
-        if (onReceiveCallback_) {
-            auto onReceiveCallback = onReceiveCallback_;
-            onReceiveCallback_(params);
-        }
+  void FireOnReceiveCallback(const AAFwk::WantParams &params) {
+    if (onReceiveCallback_) {
+      auto onReceiveCallback = onReceiveCallback_;
+      onReceiveCallback_(params);
     }
+  }
 
-    void SetOnTerminatedCallback(
-        const std::function<void(int32_t, const RefPtr<WantWrap>& wantWrap)>&& callback)
-    {
-        onTerminatedCallback_ = std::move(callback);
-    }
+  void SetOnTerminatedCallback(
+      const std::function<void(int32_t, const RefPtr<WantWrap> &wantWrap)>
+          &&callback) {
+    onTerminatedCallback_ = std::move(callback);
+  }
 
-    void FireOnTerminatedCallback(int32_t code, const RefPtr<WantWrap>& wantWrap)
-    {
-        if (onTerminatedCallback_) {
-            auto onTerminatedCallback = onTerminatedCallback_;
-            onTerminatedCallback_(code, wantWrap);
-        }
+  void FireOnTerminatedCallback(int32_t code,
+                                const RefPtr<WantWrap> &wantWrap) {
+    if (onTerminatedCallback_) {
+      auto onTerminatedCallback = onTerminatedCallback_;
+      onTerminatedCallback_(code, wantWrap);
     }
+  }
 
-    void SetOnRemoteReadyCallback(
-        const std::function<void(const RefPtr<SecurityUIExtensionProxy>&)>&& callback)
-    {
-        onRemoteReadyCallback_ = std::move(callback);
-    }
+  void SetOnRemoteReadyCallback(
+      const std::function<void(const RefPtr<SecurityUIExtensionProxy> &)>
+          &&callback) {
+    onRemoteReadyCallback_ = std::move(callback);
+  }
 
-    void FireOnRemoteReadyCallback(const RefPtr<SecurityUIExtensionProxy>& proxy) const
-    {
-        if (onRemoteReadyCallback_) {
-            auto onRemoteReadyCallback = onRemoteReadyCallback_;
-            onRemoteReadyCallback(proxy);
-        }
+  void FireOnRemoteReadyCallback(
+      const RefPtr<SecurityUIExtensionProxy> &proxy) const {
+    if (onRemoteReadyCallback_) {
+      auto onRemoteReadyCallback = onRemoteReadyCallback_;
+      onRemoteReadyCallback(proxy);
     }
+  }
 
 private:
-    std::function<void(const RefPtr<SecurityUIExtensionProxy>&)> onRemoteReadyCallback_;
-    std::function<void(int32_t, const RefPtr<WantWrap>&)> onTerminatedCallback_;
-    std::function<void(const AAFwk::WantParams&)> onReceiveCallback_;
+  std::function<void(const RefPtr<SecurityUIExtensionProxy> &)>
+      onRemoteReadyCallback_;
+  std::function<void(int32_t, const RefPtr<WantWrap> &)> onTerminatedCallback_;
+  std::function<void(const AAFwk::WantParams &)> onReceiveCallback_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_UI_EXTENSION_UI_EXTENSION_HUB_H

@@ -15,10 +15,10 @@
 
 #include <string>
 
-#include "gtest/gtest.h"
+#include "frameworks/core/components_ng/svg/svg_ulils.h"
 #include "test/mock/core/rosen/mock_canvas.h"
 #include "test/mock/core/rosen/testing_rect.h"
-#include "frameworks/core/components_ng/svg/svg_ulils.h"
+#include "gtest/gtest.h"
 
 #define private public
 #define protected public
@@ -31,9 +31,9 @@ using namespace testing::ext;
 
 namespace OHOS::Ace::NG {
 namespace {
-const Size LAYOUT = { 400, 500 };
-const Size SVG_SIZE = { 50, 50 };
-const Rect VIEW_BOX = { -4.0, -10.0, 300.0, 300.0 };
+const Size LAYOUT = {400, 500};
+const Size SVG_SIZE = {50, 50};
+const Rect VIEW_BOX = {-4.0, -10.0, 300.0, 300.0};
 } // namespace
 class SvgDomTestNg : public testing::Test {};
 
@@ -42,17 +42,16 @@ class SvgDomTestNg : public testing::Test {};
  * @tc.desc: test fit image
  * @tc.type: FUNC
  */
-HWTEST_F(SvgDomTestNg, SvgDom001, TestSize.Level1)
-{
-    auto svgDom = AceType::MakeRefPtr<SvgDom>();
+HWTEST_F(SvgDomTestNg, SvgDom001, TestSize.Level1) {
+  auto svgDom = AceType::MakeRefPtr<SvgDom>();
 
-    svgDom->svgSize_ = SVG_SIZE;
-    svgDom->viewBox_ = VIEW_BOX;
-    Testing::MockCanvas canvas;
-    // check translate and scale parameters
-    auto clipRect = Testing::TestingRect(0, 0, LAYOUT.Width(), LAYOUT.Height());
-    EXPECT_CALL(canvas, ClipRect(_, _, _));
-    svgDom->FitImage(canvas, ImageFit::CONTAIN, LAYOUT);
+  svgDom->svgSize_ = SVG_SIZE;
+  svgDom->viewBox_ = VIEW_BOX;
+  Testing::MockCanvas canvas;
+  // check translate and scale parameters
+  auto clipRect = Testing::TestingRect(0, 0, LAYOUT.Width(), LAYOUT.Height());
+  EXPECT_CALL(canvas, ClipRect(_, _, _));
+  svgDom->FitImage(canvas, ImageFit::CONTAIN, LAYOUT);
 }
 
 /**
@@ -60,11 +59,10 @@ HWTEST_F(SvgDomTestNg, SvgDom001, TestSize.Level1)
  * @tc.desc: test svg content Size
  * @tc.type: FUNC
  */
-HWTEST_F(SvgDomTestNg, SvgDom002, TestSize.Level1)
-{
-    Size svgContentSize;
-    SvgUtils::CalculateSvgConentSize(svgContentSize, LAYOUT, SVG_SIZE, VIEW_BOX);
-    EXPECT_FLOAT_EQ(svgContentSize.Width(), SVG_SIZE.Width());
-    EXPECT_FLOAT_EQ(svgContentSize.Height(), SVG_SIZE.Height());
+HWTEST_F(SvgDomTestNg, SvgDom002, TestSize.Level1) {
+  Size svgContentSize;
+  SvgUtils::CalculateSvgConentSize(svgContentSize, LAYOUT, SVG_SIZE, VIEW_BOX);
+  EXPECT_FLOAT_EQ(svgContentSize.Width(), SVG_SIZE.Width());
+  EXPECT_FLOAT_EQ(svgContentSize.Height(), SVG_SIZE.Height());
 }
 } // namespace OHOS::Ace::NG

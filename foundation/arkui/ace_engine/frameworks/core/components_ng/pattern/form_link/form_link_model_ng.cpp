@@ -21,15 +21,16 @@
 #include "core/components_ng/pattern/form_link/form_link_pattern.h"
 
 namespace OHOS::Ace::NG {
-void FormLinkModelNG::Create(const std::string& action)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::FORM_LINK_ETS_TAG, nodeId);
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::FORM_LINK_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<FormLinkPattern>(); });
-    auto pattern = frameNode->GetPattern<FormLinkPattern>();
-    pattern->SetAction(action);
-    stack->Push(frameNode);
+void FormLinkModelNG::Create(const std::string &action) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::FORM_LINK_ETS_TAG, nodeId);
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(V2::FORM_LINK_ETS_TAG, nodeId, []() {
+        return AceType::MakeRefPtr<FormLinkPattern>();
+      });
+  auto pattern = frameNode->GetPattern<FormLinkPattern>();
+  pattern->SetAction(action);
+  stack->Push(frameNode);
 }
 } // namespace OHOS::Ace::NG

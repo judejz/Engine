@@ -25,50 +25,50 @@
 namespace OHOS::Ace::NG {
 
 class PinchRecognizer : public MultiFingersRecognizer {
-    DECLARE_ACE_TYPE(PinchRecognizer, MultiFingersRecognizer);
+  DECLARE_ACE_TYPE(PinchRecognizer, MultiFingersRecognizer);
 
 public:
-    PinchRecognizer(int32_t fingers, double distance);
-    ~PinchRecognizer() override = default;
+  PinchRecognizer(int32_t fingers, double distance);
+  ~PinchRecognizer() override = default;
 
-    void OnAccepted() override;
-    void OnRejected() override;
+  void OnAccepted() override;
+  void OnRejected() override;
 
 private:
-    void HandleTouchDownEvent(const TouchEvent& event) override;
-    void HandleTouchUpEvent(const TouchEvent& event) override;
-    void HandleTouchMoveEvent(const TouchEvent& event) override;
-    void HandleTouchCancelEvent(const TouchEvent& event) override;
-    void HandleTouchDownEvent(const AxisEvent& event) override;
-    void HandleTouchUpEvent(const AxisEvent& event) override;
-    void HandleTouchMoveEvent(const AxisEvent& event) override;
-    void HandleTouchCancelEvent(const AxisEvent& event) override;
+  void HandleTouchDownEvent(const TouchEvent &event) override;
+  void HandleTouchUpEvent(const TouchEvent &event) override;
+  void HandleTouchMoveEvent(const TouchEvent &event) override;
+  void HandleTouchCancelEvent(const TouchEvent &event) override;
+  void HandleTouchDownEvent(const AxisEvent &event) override;
+  void HandleTouchUpEvent(const AxisEvent &event) override;
+  void HandleTouchMoveEvent(const AxisEvent &event) override;
+  void HandleTouchCancelEvent(const AxisEvent &event) override;
 
-    bool ReconcileFrom(const RefPtr<NGGestureRecognizer>& recognizer) override;
-    double ComputeAverageDeviation();
+  bool ReconcileFrom(const RefPtr<NGGestureRecognizer> &recognizer) override;
+  double ComputeAverageDeviation();
 
-    void OnResetStatus() override;
-    void SendCallbackMsg(const std::unique_ptr<GestureEventFunc>& callback);
-    GestureJudgeResult TriggerGestureJudgeCallback();
-    Offset ComputePinchCenter();
+  void OnResetStatus() override;
+  void SendCallbackMsg(const std::unique_ptr<GestureEventFunc> &callback);
+  GestureJudgeResult TriggerGestureJudgeCallback();
+  Offset ComputePinchCenter();
 
-    bool IsCtrlBeingPressed();
+  bool IsCtrlBeingPressed();
 
-    void OnFlushTouchEventsBegin() override;
-    void OnFlushTouchEventsEnd() override;
+  void OnFlushTouchEventsBegin() override;
+  void OnFlushTouchEventsEnd() override;
 
-    double distance_ = 0.0;
-    double initialDev_ = 0.0;
-    double currentDev_ = 0.0;
-    double scale_ = 1.0;
-    Offset pinchCenter_;
-    TimeStamp time_;
-    TouchEvent lastTouchEvent_;
-    bool isFlushTouchEventsEnd_ = false;
-    bool isPinchEnd_ = false;
-    // The fingers are lifted completely in the last pinch gesture
-    bool isLastPinchFinished_ = true;
-    AxisEvent lastAxisEvent_;
+  double distance_ = 0.0;
+  double initialDev_ = 0.0;
+  double currentDev_ = 0.0;
+  double scale_ = 1.0;
+  Offset pinchCenter_;
+  TimeStamp time_;
+  TouchEvent lastTouchEvent_;
+  bool isFlushTouchEventsEnd_ = false;
+  bool isPinchEnd_ = false;
+  // The fingers are lifted completely in the last pinch gesture
+  bool isLastPinchFinished_ = true;
+  AxisEvent lastAxisEvent_;
 };
 
 } // namespace OHOS::Ace::NG

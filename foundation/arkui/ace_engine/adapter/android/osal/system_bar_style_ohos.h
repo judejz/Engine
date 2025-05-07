@@ -20,10 +20,10 @@
 
 namespace OHOS::Ace {
 class SystemBarStyleOhos : public SystemBarStyle {
-    DECLARE_ACE_TYPE(SystemBarStyleOhos, SystemBarStyle)
+  DECLARE_ACE_TYPE(SystemBarStyleOhos, SystemBarStyle)
 public:
-    SystemBarStyleOhos() = default;
-    ~SystemBarStyleOhos() = default;
+  SystemBarStyleOhos() = default;
+  ~SystemBarStyleOhos() = default;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_SYSTEM_BAR_STYLE_OHOS_H

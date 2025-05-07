@@ -22,12 +22,12 @@ namespace OHOS {
 namespace Rosen {
 class RSISurfaceOcclusionChangeCallback : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.surfaceocclusionchangecallback");
-    RSISurfaceOcclusionChangeCallback() = default;
-    virtual ~RSISurfaceOcclusionChangeCallback() noexcept = default;
-    virtual void OnSurfaceOcclusionVisibleChanged(float visibleAreaRatio) = 0;
+  DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.surfaceocclusionchangecallback");
+  RSISurfaceOcclusionChangeCallback() = default;
+  virtual ~RSISurfaceOcclusionChangeCallback() noexcept = default;
+  virtual void OnSurfaceOcclusionVisibleChanged(float visibleAreaRatio) = 0;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

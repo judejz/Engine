@@ -26,48 +26,47 @@
 namespace OHOS::Ace {
 
 class RenderRadio : public RenderCheckable {
-    DECLARE_ACE_TYPE(RenderRadio, RenderCheckable);
+  DECLARE_ACE_TYPE(RenderRadio, RenderCheckable);
 
 public:
-    RenderRadio() = default;
-    ~RenderRadio() override = default;
+  RenderRadio() = default;
+  ~RenderRadio() override = default;
 
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    bool UpdateGroupValue(const std::string& groupValue);
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  bool UpdateGroupValue(const std::string &groupValue);
 
-    RefPtr<RadioComponent<std::string>> GetRadioComponent() const
-    {
-        return component_;
-    }
+  RefPtr<RadioComponent<std::string>> GetRadioComponent() const {
+    return component_;
+  }
 
-    std::string ProvideRestoreInfo() override;
+  std::string ProvideRestoreInfo() override;
 
 protected:
-    double innerCircleRadius_ = 0.0;
-    double outCircleRadius_ = 0.0;
-    double radioInnerSizeRatio_ = 0.0;
-    std::string radioValue_;
-    std::string groupValue_;
-    std::function<void(std::string)> groupValueChangedListener_;
+  double innerCircleRadius_ = 0.0;
+  double outCircleRadius_ = 0.0;
+  double radioInnerSizeRatio_ = 0.0;
+  std::string radioValue_;
+  std::string groupValue_;
+  std::function<void(std::string)> groupValueChangedListener_;
 
-    void UpdateAnimation(bool isOn);
-    void OffAnimationEnd();
-    void OnAnimationStart();
-    void HandleClick() override;
-    void UpdateAccessibilityAttr() const;
+  void UpdateAnimation(bool isOn);
+  void OffAnimationEnd();
+  void OnAnimationStart();
+  void HandleClick() override;
+  void UpdateAccessibilityAttr() const;
 
-    RefPtr<Animator> onController_;
-    RefPtr<Animator> offController_;
+  RefPtr<Animator> onController_;
+  RefPtr<Animator> offController_;
 
-    double totalScale_ = 1.0;
-    double pointScale_ = 1.0;
-    bool isClicked_ = false;
-    RefPtr<RadioComponent<std::string>> component_;
+  double totalScale_ = 1.0;
+  double pointScale_ = 1.0;
+  bool isClicked_ = false;
+  RefPtr<RadioComponent<std::string>> component_;
 
 private:
-    void ApplyRestoreInfo();
+  void ApplyRestoreInfo();
 };
 
 } // namespace OHOS::Ace

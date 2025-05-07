@@ -21,100 +21,102 @@
 #include <string>
 #include <vector>
 
-#include "draw/pen.h"
 #include "draw/brush.h"
 #include "draw/color.h"
+#include "draw/pen.h"
 #include "utils/point.h"
 #include "utils/scalar.h"
 
 #include "common/rs_macros.h"
-#include "typography_types.h"
 #include "hm_symbol_txt.h"
+#include "typography_types.h"
 
 namespace OHOS {
 namespace Rosen {
 class RS_EXPORT FontFeatures {
 public:
-    void SetFeature(std::string tag, int value);
-    std::string GetFeatureSettings() const;
-    const std::vector<std::pair<std::string, int>> &GetFontFeatures() const;
-    bool operator ==(const FontFeatures& rhs) const;
-    void Clear();
+  void SetFeature(std::string tag, int value);
+  std::string GetFeatureSettings() const;
+  const std::vector<std::pair<std::string, int>> &GetFontFeatures() const;
+  bool operator==(const FontFeatures &rhs) const;
+  void Clear();
 
 private:
-    std::vector<std::pair<std::string, int>> featureSet_;
+  std::vector<std::pair<std::string, int>> featureSet_;
 };
 
 class RS_EXPORT FontVariations {
 public:
-    void SetAxisValue(const std::string& tag, float value);
-    const std::map<std::string, float>& GetAxisValues() const;
-    bool operator ==(const FontVariations& rhs) const;
-    void Clear();
+  void SetAxisValue(const std::string &tag, float value);
+  const std::map<std::string, float> &GetAxisValues() const;
+  bool operator==(const FontVariations &rhs) const;
+  void Clear();
+
 private:
-    std::map<std::string, float> axis_;
+  std::map<std::string, float> axis_;
 };
 
 struct RS_EXPORT TextShadow {
-    Drawing::Color color = Drawing::Color::COLOR_BLACK;
-    Drawing::Point offset;
-    double blurRadius = 0.0;
+  Drawing::Color color = Drawing::Color::COLOR_BLACK;
+  Drawing::Point offset;
+  double blurRadius = 0.0;
 
-    TextShadow();
-    TextShadow(Drawing::Color shadowColor, Drawing::Point shadowOffset, double shadowBlurRadius);
-    bool operator ==(const TextShadow& rhs) const;
-    bool operator !=(const TextShadow& rhs) const;
-    bool HasShadow() const;
+  TextShadow();
+  TextShadow(Drawing::Color shadowColor, Drawing::Point shadowOffset,
+             double shadowBlurRadius);
+  bool operator==(const TextShadow &rhs) const;
+  bool operator!=(const TextShadow &rhs) const;
+  bool HasShadow() const;
 };
 
 struct RS_EXPORT RectStyle {
-    uint32_t color = 0;
-    double leftTopRadius = 0.0;
-    double rightTopRadius = 0.0;
-    double rightBottomRadius = 0.0;
-    double leftBottomRadius = 0.0;
-    bool operator ==(const RectStyle& rhs) const;
-    bool operator !=(const RectStyle& rhs) const;
+  uint32_t color = 0;
+  double leftTopRadius = 0.0;
+  double rightTopRadius = 0.0;
+  double rightBottomRadius = 0.0;
+  double leftBottomRadius = 0.0;
+  bool operator==(const RectStyle &rhs) const;
+  bool operator!=(const RectStyle &rhs) const;
 };
 
 struct TextStyle {
-    Drawing::Color color = Drawing::Color::COLOR_WHITE;
-    TextDecoration decoration = TextDecoration::NONE;
-    Drawing::Color decorationColor = Drawing::Color::COLOR_TRANSPARENT;
-    TextDecorationStyle decorationStyle = TextDecorationStyle::SOLID;
-    double decorationThicknessScale = 1.0;
-    FontWeight fontWeight = FontWeight::W400;
-    FontWidth fontWidth = FontWidth::NORMAL;
-    FontStyle fontStyle = FontStyle::NORMAL;
-    TextBaseline baseline = TextBaseline::ALPHABETIC;
-    std::vector<std::string> fontFamilies;
-    double fontSize = 14.0; // default is libtxt text style font size
-    double letterSpacing = 0.0;
-    double wordSpacing = 0.0;
-    double heightScale = 1.0;
-    bool halfLeading = false;
-    bool heightOnly = false;
-    std::u16string ellipsis;
-    EllipsisModal ellipsisModal = EllipsisModal::TAIL;
-    std::string locale;
-    std::optional<Drawing::Brush> foregroundBrush;
-    std::optional<Drawing::Pen> foregroundPen;
-    std::optional<Drawing::Brush> backgroundBrush;
-    std::optional<Drawing::Pen> backgroundPen;
-    // if Pen and SkPaint are setting, use pen first
-    std::vector<TextShadow> shadows;
-    FontFeatures fontFeatures;
-    FontVariations fontVariations;
-    RectStyle backgroundRect = {0, 0.0, 0.0, 0.0, 0.0};
-    int styleId = 0;
-    bool operator ==(const TextStyle &rhs) const;
-    bool EqualByFonts(const TextStyle &rhs) const;
-    bool MatchOneAttribute(StyleType styleType, const TextStyle &rhs) const;
-    // symbol glyph
-    bool isSymbolGlyph = false;
-    HMSymbolTxt symbol;
-    double baseLineShift = 0.0;
-    bool isPlaceholder = false;
+  Drawing::Color color = Drawing::Color::COLOR_WHITE;
+  TextDecoration decoration = TextDecoration::NONE;
+  Drawing::Color decorationColor = Drawing::Color::COLOR_TRANSPARENT;
+  TextDecorationStyle decorationStyle = TextDecorationStyle::SOLID;
+  double decorationThicknessScale = 1.0;
+  FontWeight fontWeight = FontWeight::W400;
+  FontWidth fontWidth = FontWidth::NORMAL;
+  FontStyle fontStyle = FontStyle::NORMAL;
+  TextBaseline baseline = TextBaseline::ALPHABETIC;
+  std::vector<std::string> fontFamilies;
+  double fontSize = 14.0; // default is libtxt text style font size
+  double letterSpacing = 0.0;
+  double wordSpacing = 0.0;
+  double heightScale = 1.0;
+  bool halfLeading = false;
+  bool heightOnly = false;
+  std::u16string ellipsis;
+  EllipsisModal ellipsisModal = EllipsisModal::TAIL;
+  std::string locale;
+  std::optional<Drawing::Brush> foregroundBrush;
+  std::optional<Drawing::Pen> foregroundPen;
+  std::optional<Drawing::Brush> backgroundBrush;
+  std::optional<Drawing::Pen> backgroundPen;
+  // if Pen and SkPaint are setting, use pen first
+  std::vector<TextShadow> shadows;
+  FontFeatures fontFeatures;
+  FontVariations fontVariations;
+  RectStyle backgroundRect = {0, 0.0, 0.0, 0.0, 0.0};
+  int styleId = 0;
+  bool operator==(const TextStyle &rhs) const;
+  bool EqualByFonts(const TextStyle &rhs) const;
+  bool MatchOneAttribute(StyleType styleType, const TextStyle &rhs) const;
+  // symbol glyph
+  bool isSymbolGlyph = false;
+  HMSymbolTxt symbol;
+  double baseLineShift = 0.0;
+  bool isPlaceholder = false;
 };
 } // namespace Rosen
 } // namespace OHOS

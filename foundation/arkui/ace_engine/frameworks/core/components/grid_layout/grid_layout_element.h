@@ -21,15 +21,15 @@
 namespace OHOS::Ace {
 
 class GridLayoutElement : public ComponentGroupElement, public FocusGroup {
-    DECLARE_ACE_TYPE(GridLayoutElement, ComponentGroupElement, FocusGroup);
+  DECLARE_ACE_TYPE(GridLayoutElement, ComponentGroupElement, FocusGroup);
 
 public:
-    void Update() override;
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override;
-    void PerformBuild() override;
+  void Update() override;
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect) override;
+  void PerformBuild() override;
 
 private:
-    void ApplyRenderChild(const RefPtr<RenderElement>& renderChild) override;
+  void ApplyRenderChild(const RefPtr<RenderElement> &renderChild) override;
 };
 
 } // namespace OHOS::Ace

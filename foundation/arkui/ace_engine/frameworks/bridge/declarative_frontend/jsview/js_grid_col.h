@@ -22,11 +22,11 @@ namespace OHOS::Ace::Framework {
 
 class JSGridCol : public JSContainerBase {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& info);
-    static void Span(const JSCallbackInfo& info);
-    static void Offset(const JSCallbackInfo& info);
-    static void Order(const JSCallbackInfo& info);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &info);
+  static void Span(const JSCallbackInfo &info);
+  static void Offset(const JSCallbackInfo &info);
+  static void Order(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

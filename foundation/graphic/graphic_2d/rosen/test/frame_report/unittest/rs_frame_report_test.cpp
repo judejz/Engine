@@ -25,10 +25,10 @@ namespace OHOS {
 namespace Rosen {
 class RsFrameReportTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RsFrameReportTest::SetUpTestCase() {}
@@ -42,16 +42,15 @@ void RsFrameReportTest::TearDown() {}
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RsFrameReportTest, GetEnable001, TestSize.Level1)
-{
-    RsFrameReport& fr = RsFrameReport::GetInstance();
-    fr.LoadLibrary();
-    fr.CloseLibrary();
-    fr.GetEnable();
-    fr.LoadLibrary();
-    fr.GetEnable();
-    fr.GetEnable();
-    fr.CloseLibrary();
+HWTEST_F(RsFrameReportTest, GetEnable001, TestSize.Level1) {
+  RsFrameReport &fr = RsFrameReport::GetInstance();
+  fr.LoadLibrary();
+  fr.CloseLibrary();
+  fr.GetEnable();
+  fr.LoadLibrary();
+  fr.GetEnable();
+  fr.GetEnable();
+  fr.CloseLibrary();
 }
 
 /**
@@ -60,15 +59,14 @@ HWTEST_F(RsFrameReportTest, GetEnable001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RsFrameReportTest, ProcessCommandsStart001, TestSize.Level1)
-{
-    RsFrameReport& fr = RsFrameReport::GetInstance();
-    fr.LoadLibrary();
-    EXPECT_TRUE(fr.frameSchedSoLoaded_);
-    EXPECT_EQ(fr.processCommandsStartFun_, nullptr);
-    fr.ProcessCommandsStart();
-    EXPECT_NE(fr.processCommandsStartFun_, nullptr);
-    fr.ProcessCommandsStart();
+HWTEST_F(RsFrameReportTest, ProcessCommandsStart001, TestSize.Level1) {
+  RsFrameReport &fr = RsFrameReport::GetInstance();
+  fr.LoadLibrary();
+  EXPECT_TRUE(fr.frameSchedSoLoaded_);
+  EXPECT_EQ(fr.processCommandsStartFun_, nullptr);
+  fr.ProcessCommandsStart();
+  EXPECT_NE(fr.processCommandsStartFun_, nullptr);
+  fr.ProcessCommandsStart();
 }
 
 /**
@@ -77,13 +75,12 @@ HWTEST_F(RsFrameReportTest, ProcessCommandsStart001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RsFrameReportTest, AnimateStart001, TestSize.Level1)
-{
-    RsFrameReport& fr = RsFrameReport::GetInstance();
-    EXPECT_EQ(fr.animateStartFunc_, nullptr);
-    fr.AnimateStart();
-    EXPECT_NE(fr.animateStartFunc_, nullptr);
-    fr.AnimateStart();
+HWTEST_F(RsFrameReportTest, AnimateStart001, TestSize.Level1) {
+  RsFrameReport &fr = RsFrameReport::GetInstance();
+  EXPECT_EQ(fr.animateStartFunc_, nullptr);
+  fr.AnimateStart();
+  EXPECT_NE(fr.animateStartFunc_, nullptr);
+  fr.AnimateStart();
 }
 
 /**
@@ -92,16 +89,16 @@ HWTEST_F(RsFrameReportTest, AnimateStart001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RsFrameReportTest, RenderStart001, TestSize.Level1)
-{
-    RsFrameReport& fr = RsFrameReport::GetInstance();
-    EXPECT_EQ(fr.renderStartFunc_, nullptr);
-    uint64_t timestamp = static_cast<uint64_t>(
-        std::chrono::duration_cast<std::chrono::milliseconds>(
-        std::chrono::steady_clock::now().time_since_epoch()).count());
-    fr.RenderStart(timestamp);
-    EXPECT_NE(fr.renderStartFunc_, nullptr);
-    fr.RenderStart(timestamp);
+HWTEST_F(RsFrameReportTest, RenderStart001, TestSize.Level1) {
+  RsFrameReport &fr = RsFrameReport::GetInstance();
+  EXPECT_EQ(fr.renderStartFunc_, nullptr);
+  uint64_t timestamp = static_cast<uint64_t>(
+      std::chrono::duration_cast<std::chrono::milliseconds>(
+          std::chrono::steady_clock::now().time_since_epoch())
+          .count());
+  fr.RenderStart(timestamp);
+  EXPECT_NE(fr.renderStartFunc_, nullptr);
+  fr.RenderStart(timestamp);
 }
 
 /**
@@ -110,11 +107,10 @@ HWTEST_F(RsFrameReportTest, RenderStart001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RsFrameReportTest, RSRenderStart001, TestSize.Level1)
-{
-    RsFrameReport& fr = RsFrameReport::GetInstance();
-    EXPECT_EQ(fr.parallelRenderStartFunc_, nullptr);
-    fr.RSRenderStart();
+HWTEST_F(RsFrameReportTest, RSRenderStart001, TestSize.Level1) {
+  RsFrameReport &fr = RsFrameReport::GetInstance();
+  EXPECT_EQ(fr.parallelRenderStartFunc_, nullptr);
+  fr.RSRenderStart();
 }
 
 /**
@@ -123,13 +119,12 @@ HWTEST_F(RsFrameReportTest, RSRenderStart001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RsFrameReportTest, RenderEnd001, TestSize.Level1)
-{
-    RsFrameReport& fr = RsFrameReport::GetInstance();
-    EXPECT_EQ(fr.renderEndFunc_, nullptr);
-    fr.RenderEnd();
-    EXPECT_NE(fr.renderEndFunc_, nullptr);
-    fr.RenderEnd();
+HWTEST_F(RsFrameReportTest, RenderEnd001, TestSize.Level1) {
+  RsFrameReport &fr = RsFrameReport::GetInstance();
+  EXPECT_EQ(fr.renderEndFunc_, nullptr);
+  fr.RenderEnd();
+  EXPECT_NE(fr.renderEndFunc_, nullptr);
+  fr.RenderEnd();
 }
 
 /**
@@ -138,11 +133,10 @@ HWTEST_F(RsFrameReportTest, RenderEnd001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RsFrameReportTest, RSRenderEnd001, TestSize.Level1)
-{
-    RsFrameReport& fr = RsFrameReport::GetInstance();
-    EXPECT_EQ(fr.parallelRenderEndFunc_, nullptr);
-    fr.RSRenderEnd();
+HWTEST_F(RsFrameReportTest, RSRenderEnd001, TestSize.Level1) {
+  RsFrameReport &fr = RsFrameReport::GetInstance();
+  EXPECT_EQ(fr.parallelRenderEndFunc_, nullptr);
+  fr.RSRenderEnd();
 }
 
 /**
@@ -151,13 +145,12 @@ HWTEST_F(RsFrameReportTest, RSRenderEnd001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RsFrameReportTest, SendCommandsStart001, TestSize.Level1)
-{
-    RsFrameReport& fr = RsFrameReport::GetInstance();
-    EXPECT_EQ(fr.sendCommandsStartFunc_, nullptr);
-    fr.SendCommandsStart();
-    EXPECT_NE(fr.sendCommandsStartFunc_, nullptr);
-    fr.SendCommandsStart();
+HWTEST_F(RsFrameReportTest, SendCommandsStart001, TestSize.Level1) {
+  RsFrameReport &fr = RsFrameReport::GetInstance();
+  EXPECT_EQ(fr.sendCommandsStartFunc_, nullptr);
+  fr.SendCommandsStart();
+  EXPECT_NE(fr.sendCommandsStartFunc_, nullptr);
+  fr.SendCommandsStart();
 }
 
 /**
@@ -166,10 +159,9 @@ HWTEST_F(RsFrameReportTest, SendCommandsStart001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RsFrameReportTest, SetFrameParam001, TestSize.Level1)
-{
-    RsFrameReport::GetInstance().SetFrameParam(0, 0, 0, 0);
-    RsFrameReport::GetInstance().SetFrameParam(1, 1, 1, 1);
+HWTEST_F(RsFrameReportTest, SetFrameParam001, TestSize.Level1) {
+  RsFrameReport::GetInstance().SetFrameParam(0, 0, 0, 0);
+  RsFrameReport::GetInstance().SetFrameParam(1, 1, 1, 1);
 }
 
 /**
@@ -178,12 +170,11 @@ HWTEST_F(RsFrameReportTest, SetFrameParam001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RsFrameReportTest, LoadLibrary001, TestSize.Level1)
-{
-    RsFrameReport& fr = RsFrameReport::GetInstance();
-    fr.CloseLibrary();
-    fr.LoadLibrary();
-    fr.CloseLibrary();
+HWTEST_F(RsFrameReportTest, LoadLibrary001, TestSize.Level1) {
+  RsFrameReport &fr = RsFrameReport::GetInstance();
+  fr.CloseLibrary();
+  fr.LoadLibrary();
+  fr.CloseLibrary();
 }
 
 /**
@@ -192,16 +183,15 @@ HWTEST_F(RsFrameReportTest, LoadLibrary001, TestSize.Level1)
  * @tc.type:FUNC
  * @tc.require:
  */
-HWTEST_F(RsFrameReportTest, LoadSymbol001, TestSize.Level1)
-{
-    RsFrameReport& fr = RsFrameReport::GetInstance();
-    fr.CloseLibrary();
-    EXPECT_FALSE(fr.frameSchedSoLoaded_);
-    fr.LoadSymbol("function");
-    fr.LoadLibrary();
-    EXPECT_TRUE(fr.frameSchedSoLoaded_);
-    fr.LoadSymbol("function");
-    fr.CloseLibrary();
+HWTEST_F(RsFrameReportTest, LoadSymbol001, TestSize.Level1) {
+  RsFrameReport &fr = RsFrameReport::GetInstance();
+  fr.CloseLibrary();
+  EXPECT_FALSE(fr.frameSchedSoLoaded_);
+  fr.LoadSymbol("function");
+  fr.LoadLibrary();
+  EXPECT_TRUE(fr.frameSchedSoLoaded_);
+  fr.LoadSymbol("function");
+  fr.CloseLibrary();
 }
 } // namespace Rosen
 } // namespace OHOS

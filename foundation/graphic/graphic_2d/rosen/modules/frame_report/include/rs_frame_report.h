@@ -22,48 +22,48 @@ namespace OHOS {
 namespace Rosen {
 using FrameGetEnableFunc = int (*)();
 using InitFunc = void (*)();
-using ProcessCommandsStartFunc = void(*)();
-using AnimateStartFunc = void(*)();
-using RenderStartFunc = void(*)(uint64_t);
-using ParallelRenderStartFunc = void(*)();
-using RenderEndFunc = void(*)();
-using SendCommandsStartFunc = void(*)();
-using ParallelRenderEndFunc = void(*)();
-using SetFrameParamFunc = void(*)(int, int, int, int);
+using ProcessCommandsStartFunc = void (*)();
+using AnimateStartFunc = void (*)();
+using RenderStartFunc = void (*)(uint64_t);
+using ParallelRenderStartFunc = void (*)();
+using RenderEndFunc = void (*)();
+using SendCommandsStartFunc = void (*)();
+using ParallelRenderEndFunc = void (*)();
+using SetFrameParamFunc = void (*)(int, int, int, int);
 class RsFrameReport final {
 public:
-    static RsFrameReport& GetInstance();
-    void Init();
-    int GetEnable();
+  static RsFrameReport &GetInstance();
+  void Init();
+  int GetEnable();
 
-    void ProcessCommandsStart();
-    void AnimateStart();
-    void RenderStart(uint64_t timestamp);
-    void RSRenderStart();
-    void RenderEnd();
-    void RSRenderEnd();
-    void SendCommandsStart();
-    void SetFrameParam(int requestId, int load, int schedFrameNum, int value);
+  void ProcessCommandsStart();
+  void AnimateStart();
+  void RenderStart(uint64_t timestamp);
+  void RSRenderStart();
+  void RenderEnd();
+  void RSRenderEnd();
+  void SendCommandsStart();
+  void SetFrameParam(int requestId, int load, int schedFrameNum, int value);
 
 private:
-    RsFrameReport();
-    ~RsFrameReport();
-    bool LoadLibrary();
-    void CloseLibrary();
-    void *LoadSymbol(const char *symName);
-    void *frameSchedHandle_ = nullptr;
-    bool frameSchedSoLoaded_ = false;
+  RsFrameReport();
+  ~RsFrameReport();
+  bool LoadLibrary();
+  void CloseLibrary();
+  void *LoadSymbol(const char *symName);
+  void *frameSchedHandle_ = nullptr;
+  bool frameSchedSoLoaded_ = false;
 
-    FrameGetEnableFunc frameGetEnableFunc_ = nullptr;
-    InitFunc initFunc_ = nullptr;
-    ProcessCommandsStartFunc processCommandsStartFun_ = nullptr;
-    AnimateStartFunc animateStartFunc_ = nullptr;
-    RenderStartFunc renderStartFunc_ = nullptr;
-    ParallelRenderStartFunc parallelRenderStartFunc_ = nullptr;
-    RenderEndFunc renderEndFunc_ = nullptr;
-    ParallelRenderEndFunc parallelRenderEndFunc_ = nullptr;
-    SendCommandsStartFunc sendCommandsStartFunc_ = nullptr;
-    SetFrameParamFunc setFrameParamFunc_ = nullptr;
+  FrameGetEnableFunc frameGetEnableFunc_ = nullptr;
+  InitFunc initFunc_ = nullptr;
+  ProcessCommandsStartFunc processCommandsStartFun_ = nullptr;
+  AnimateStartFunc animateStartFunc_ = nullptr;
+  RenderStartFunc renderStartFunc_ = nullptr;
+  ParallelRenderStartFunc parallelRenderStartFunc_ = nullptr;
+  RenderEndFunc renderEndFunc_ = nullptr;
+  ParallelRenderEndFunc parallelRenderEndFunc_ = nullptr;
+  SendCommandsStartFunc sendCommandsStartFunc_ = nullptr;
+  SetFrameParamFunc setFrameParamFunc_ = nullptr;
 };
 } // namespace Rosen
 } // namespace OHOS

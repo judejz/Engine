@@ -23,46 +23,47 @@ namespace OHOS::Ace {
 
 using namespace Framework;
 
-void SvgFilterDeclaration::InitSpecialized()
-{
-    AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_FILTER_ATTR);
+void SvgFilterDeclaration::InitSpecialized() {
+  AddSpecializedAttribute(DeclarationConstants::DEFAULT_SVG_FILTER_ATTR);
 }
 
-void SvgFilterDeclaration::InitializeStyle()
-{
-    // self attribute must be initialized first. Otherwise, may be initialized as a base attribute.
-    MaybeResetAttribute<SvgFilterAttribute>(AttributeTag::SPECIALIZED_ATTR);
+void SvgFilterDeclaration::InitializeStyle() {
+  // self attribute must be initialized first. Otherwise, may be initialized as
+  // a base attribute.
+  MaybeResetAttribute<SvgFilterAttribute>(AttributeTag::SPECIALIZED_ATTR);
 }
 
-bool SvgFilterDeclaration::SetSpecializedAttr(const std::pair<std::string, std::string>& attr)
-{
-    static const LinearMapNode<void (*)(const std::string&, SvgFilterDeclaration&)> attrs[] = {
-        { DOM_SVG_HEIGHT,
-            [](const std::string& val, SvgFilterDeclaration& declaration) {
-                declaration.SetHeight(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_WIDTH,
-            [](const std::string& val, SvgFilterDeclaration& declaration) {
-                declaration.SetWidth(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_X,
-            [](const std::string& val, SvgFilterDeclaration& declaration) {
-                declaration.SetX(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_Y,
-            [](const std::string& val, SvgFilterDeclaration& declaration) {
-                declaration.SetY(declaration.ParseDimension(val));
-            } },
-    };
+bool SvgFilterDeclaration::SetSpecializedAttr(
+    const std::pair<std::string, std::string> &attr) {
+  static const LinearMapNode<void (*)(const std::string &,
+                                      SvgFilterDeclaration &)>
+      attrs[] = {
+          {DOM_SVG_HEIGHT,
+           [](const std::string &val, SvgFilterDeclaration &declaration) {
+             declaration.SetHeight(declaration.ParseDimension(val));
+           }},
+          {DOM_SVG_WIDTH,
+           [](const std::string &val, SvgFilterDeclaration &declaration) {
+             declaration.SetWidth(declaration.ParseDimension(val));
+           }},
+          {DOM_SVG_X,
+           [](const std::string &val, SvgFilterDeclaration &declaration) {
+             declaration.SetX(declaration.ParseDimension(val));
+           }},
+          {DOM_SVG_Y,
+           [](const std::string &val, SvgFilterDeclaration &declaration) {
+             declaration.SetY(declaration.ParseDimension(val));
+           }},
+      };
 
-    std::string key = attr.first;
-    StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);
-    auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), key.c_str());
-    if (attrIter != -1) {
-        attrs[attrIter].value(attr.second, *this);
-        return true;
-    }
-    return SvgBaseDeclaration::SetPresentationAttr(attr);
+  std::string key = attr.first;
+  StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);
+  auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), key.c_str());
+  if (attrIter != -1) {
+    attrs[attrIter].value(attr.second, *this);
+    return true;
+  }
+  return SvgBaseDeclaration::SetPresentationAttr(attr);
 }
 
 } // namespace OHOS::Ace

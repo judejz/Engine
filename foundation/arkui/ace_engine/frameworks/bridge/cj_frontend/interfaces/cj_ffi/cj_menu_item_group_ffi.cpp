@@ -15,49 +15,49 @@
 
 #include "cj_menu_item_group_ffi.h"
 #include "cj_lambda.h"
+#include "core/common/container.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/menu/menu_item_group/menu_item_group_view.h"
-#include "core/common/container.h"
 
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 extern "C" {
-void FfiOHOSAceFrameworkMenuItemGroupCreateByString(const char* header, const char* footer)
-{
-    NG::MenuItemGroupView::Create();
-    std::string headerStr = header;
-    std::string footerStr = footer;
-    if (!headerStr.empty()) {
-        NG::MenuItemGroupView::SetHeader(headerStr);
-    }
-    if (!footerStr.empty()) {
-        NG::MenuItemGroupView::SetFooter(footerStr);
-    }
+void FfiOHOSAceFrameworkMenuItemGroupCreateByString(const char *header,
+                                                    const char *footer) {
+  NG::MenuItemGroupView::Create();
+  std::string headerStr = header;
+  std::string footerStr = footer;
+  if (!headerStr.empty()) {
+    NG::MenuItemGroupView::SetHeader(headerStr);
+  }
+  if (!footerStr.empty()) {
+    NG::MenuItemGroupView::SetFooter(footerStr);
+  }
 }
 
-void FfiOHOSAceFrameworkMenuItemGroupCreateByBuilder(void(*header)(), void(*footer)())
-{
-    NG::MenuItemGroupView::Create();
-    RefPtr<NG::UINode> rheader;
-    {
-        auto headerBuilderFunc = CJLambda::Create(header);
-        CHECK_NULL_VOID(headerBuilderFunc);
-        NG::ScopedViewStackProcessor builderViewStackProcessor;
-        headerBuilderFunc();
-        rheader = NG::ViewStackProcessor::GetInstance()->Finish();
-        CHECK_NULL_VOID(rheader);
-    }
-    NG::MenuItemGroupView::SetHeader(rheader);
-    RefPtr<NG::UINode> rfooter;
-    {
-        auto footerBuilderFunc = CJLambda::Create(footer);
-        CHECK_NULL_VOID(footerBuilderFunc);
-        NG::ScopedViewStackProcessor builderViewStackProcessor;
-        footerBuilderFunc();
-        rfooter = NG::ViewStackProcessor::GetInstance()->Finish();
-        CHECK_NULL_VOID(rfooter);
-    }
-    NG::MenuItemGroupView::SetFooter(rfooter);
+void FfiOHOSAceFrameworkMenuItemGroupCreateByBuilder(void (*header)(),
+                                                     void (*footer)()) {
+  NG::MenuItemGroupView::Create();
+  RefPtr<NG::UINode> rheader;
+  {
+    auto headerBuilderFunc = CJLambda::Create(header);
+    CHECK_NULL_VOID(headerBuilderFunc);
+    NG::ScopedViewStackProcessor builderViewStackProcessor;
+    headerBuilderFunc();
+    rheader = NG::ViewStackProcessor::GetInstance()->Finish();
+    CHECK_NULL_VOID(rheader);
+  }
+  NG::MenuItemGroupView::SetHeader(rheader);
+  RefPtr<NG::UINode> rfooter;
+  {
+    auto footerBuilderFunc = CJLambda::Create(footer);
+    CHECK_NULL_VOID(footerBuilderFunc);
+    NG::ScopedViewStackProcessor builderViewStackProcessor;
+    footerBuilderFunc();
+    rfooter = NG::ViewStackProcessor::GetInstance()->Finish();
+    CHECK_NULL_VOID(rfooter);
+  }
+  NG::MenuItemGroupView::SetFooter(rfooter);
 }
 }

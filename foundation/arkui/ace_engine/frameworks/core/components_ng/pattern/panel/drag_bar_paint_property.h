@@ -28,50 +28,55 @@
 namespace OHOS::Ace::NG {
 
 struct DragBarProperty {
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(DragBarWidth, Dimension);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(DragBarHeight, Dimension);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(DragBarWidth, Dimension);
+  ACE_DEFINE_PROPERTY_GROUP_ITEM(DragBarHeight, Dimension);
 };
 
 class ACE_EXPORT DragBarPaintProperty : public PaintProperty {
-    DECLARE_ACE_TYPE(DragBarPaintProperty, PaintProperty);
+  DECLARE_ACE_TYPE(DragBarPaintProperty, PaintProperty);
 
 public:
-    DragBarPaintProperty() = default;
-    ~DragBarPaintProperty() override = default;
+  DragBarPaintProperty() = default;
+  ~DragBarPaintProperty() override = default;
 
-    RefPtr<PaintProperty> Clone() const override
-    {
-        auto paintProperty = MakeRefPtr<DragBarPaintProperty>();
-        paintProperty->PaintProperty::UpdatePaintProperty(AceType::DynamicCast<PaintProperty>(this));
-        paintProperty->propPanelMode_ = ClonePanelMode();
-        paintProperty->propBarLeftPoint_ = CloneBarLeftPoint();
-        paintProperty->propBarCenterPoint_ = CloneBarCenterPoint();
-        paintProperty->propBarRightPoint_ = CloneBarRightPoint();
-        paintProperty->propDragOffset_ = CloneDragOffset();
-        paintProperty->propOpacity_ = CloneOpacity();
-        return paintProperty;
-    }
+  RefPtr<PaintProperty> Clone() const override {
+    auto paintProperty = MakeRefPtr<DragBarPaintProperty>();
+    paintProperty->PaintProperty::UpdatePaintProperty(
+        AceType::DynamicCast<PaintProperty>(this));
+    paintProperty->propPanelMode_ = ClonePanelMode();
+    paintProperty->propBarLeftPoint_ = CloneBarLeftPoint();
+    paintProperty->propBarCenterPoint_ = CloneBarCenterPoint();
+    paintProperty->propBarRightPoint_ = CloneBarRightPoint();
+    paintProperty->propDragOffset_ = CloneDragOffset();
+    paintProperty->propOpacity_ = CloneOpacity();
+    return paintProperty;
+  }
 
-    void Reset() override
-    {
-        PaintProperty::Reset();
-        ResetPanelMode();
-        ResetBarLeftPoint();
-        ResetBarCenterPoint();
-        ResetBarRightPoint();
-        ResetDragOffset();
-        ResetOpacity();
-    }
+  void Reset() override {
+    PaintProperty::Reset();
+    ResetPanelMode();
+    ResetBarLeftPoint();
+    ResetBarCenterPoint();
+    ResetBarRightPoint();
+    ResetDragOffset();
+    ResetOpacity();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PanelMode, PanelMode, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BarLeftPoint, OffsetT<Dimension>, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BarCenterPoint, OffsetT<Dimension>, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BarRightPoint, OffsetT<Dimension>, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(DragOffset, OffsetF, PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Opacity, float, PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PanelMode, PanelMode,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BarLeftPoint, OffsetT<Dimension>,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BarCenterPoint, OffsetT<Dimension>,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BarRightPoint, OffsetT<Dimension>,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(DragOffset, OffsetF,
+                                         PROPERTY_UPDATE_RENDER);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Opacity, float,
+                                         PROPERTY_UPDATE_RENDER);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(DragBarPaintProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(DragBarPaintProperty);
 };
 
 } // namespace OHOS::Ace::NG

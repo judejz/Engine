@@ -23,12 +23,12 @@ namespace OHOS::Ace::Framework {
 
 class JSRating : public JSViewAbstract, public JSInteractableView {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
-    static void SetStars(const JSCallbackInfo& info);
-    static void SetStepSize(const JSCallbackInfo& info);
-    static void SetStarStyle(const JSCallbackInfo& info);
-    static void SetOnChange(const JSCallbackInfo& info);
+  static void Create(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
+  static void SetStars(const JSCallbackInfo &info);
+  static void SetStepSize(const JSCallbackInfo &info);
+  static void SetStarStyle(const JSCallbackInfo &info);
+  static void SetOnChange(const JSCallbackInfo &info);
 };
 
 } // namespace OHOS::Ace::Framework

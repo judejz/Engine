@@ -17,8 +17,8 @@
 #define OHOS_ACE_FRAMEWORK_CJ_RATING_FFI_H
 
 #include <cstdint>
-#include <string>
 #include <cstring>
+#include <string>
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
@@ -27,8 +27,9 @@ extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkRatingCreate(double rating, bool indicator);
 CJ_EXPORT void FfiOHOSAceFrameworkRatingSetStars(int32_t value);
 CJ_EXPORT void FfiOHOSAceFrameworkRatingSetStepSize(double value);
-CJ_EXPORT void FfiOHOSAceFrameworkRatingSetStarStyle(
-    const char* backgroundUri, const char* foregroundUri, const char* secondaryUri);
+CJ_EXPORT void FfiOHOSAceFrameworkRatingSetStarStyle(const char *backgroundUri,
+                                                     const char *foregroundUri,
+                                                     const char *secondaryUri);
 CJ_EXPORT void FfiOHOSAceFrameworkRatingSetOnChange(void (*callback)(double));
 }
 

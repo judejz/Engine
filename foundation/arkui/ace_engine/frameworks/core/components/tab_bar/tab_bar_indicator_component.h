@@ -20,57 +20,48 @@
 
 namespace OHOS::Ace {
 
-inline const Dimension DEFAULT_INDICATOR_WIDTH = Dimension(2.0, DimensionUnit::VP);
+inline const Dimension DEFAULT_INDICATOR_WIDTH =
+    Dimension(2.0, DimensionUnit::VP);
 inline const Color DEFAULT_INDICATOR_COLOR = Color(0xFF254ff7);
 inline const Edge DEFAULT_INDICATOR_PADDING = Edge(0.0);
 
 enum class TabBarIndicatorStyle {
-    DEFAULT,
-    CUSTOM,
+  DEFAULT,
+  CUSTOM,
 };
 
 class ACE_EXPORT TabBarIndicatorComponent : public BoxComponent {
-    DECLARE_ACE_TYPE(TabBarIndicatorComponent, BoxComponent);
+  DECLARE_ACE_TYPE(TabBarIndicatorComponent, BoxComponent);
 
 public:
-    explicit TabBarIndicatorComponent(const Edge& padding = DEFAULT_INDICATOR_PADDING,
-        const Color& color = DEFAULT_INDICATOR_COLOR, const Dimension& borderWidth = DEFAULT_INDICATOR_WIDTH);
-    explicit TabBarIndicatorComponent(const RefPtr<Decoration>& indicatorDecoration);
-    ~TabBarIndicatorComponent() override = default;
+  explicit TabBarIndicatorComponent(
+      const Edge &padding = DEFAULT_INDICATOR_PADDING,
+      const Color &color = DEFAULT_INDICATOR_COLOR,
+      const Dimension &borderWidth = DEFAULT_INDICATOR_WIDTH);
+  explicit TabBarIndicatorComponent(
+      const RefPtr<Decoration> &indicatorDecoration);
+  ~TabBarIndicatorComponent() override = default;
 
-    TabBarIndicatorStyle GetIndicatorStyle() const
-    {
-        return indicatorStyle_;
-    }
+  TabBarIndicatorStyle GetIndicatorStyle() const { return indicatorStyle_; }
 
-    const Edge& GetIndicatorPadding() const
-    {
-        return indicatorPadding_;
-    }
+  const Edge &GetIndicatorPadding() const { return indicatorPadding_; }
 
-    const Color& GetIndicatorColor() const
-    {
-        return indicatorColor_;
-    }
+  const Color &GetIndicatorColor() const { return indicatorColor_; }
 
-    Dimension GetIndicatorWidth() const
-    {
-        return indicatorWidth_;
-    }
+  Dimension GetIndicatorWidth() const { return indicatorWidth_; }
 
-    const RefPtr<Decoration>& GetIndicatorDecoration() const
-    {
-        return indicatorDecoration_;
-    }
+  const RefPtr<Decoration> &GetIndicatorDecoration() const {
+    return indicatorDecoration_;
+  }
 
 private:
-    void Initialize();
+  void Initialize();
 
-    TabBarIndicatorStyle indicatorStyle_ { TabBarIndicatorStyle::DEFAULT };
-    Edge indicatorPadding_;
-    Color indicatorColor_ { DEFAULT_INDICATOR_COLOR };
-    Dimension indicatorWidth_ { DEFAULT_INDICATOR_WIDTH };
-    RefPtr<Decoration> indicatorDecoration_;
+  TabBarIndicatorStyle indicatorStyle_{TabBarIndicatorStyle::DEFAULT};
+  Edge indicatorPadding_;
+  Color indicatorColor_{DEFAULT_INDICATOR_COLOR};
+  Dimension indicatorWidth_{DEFAULT_INDICATOR_WIDTH};
+  RefPtr<Decoration> indicatorDecoration_;
 };
 
 } // namespace OHOS::Ace

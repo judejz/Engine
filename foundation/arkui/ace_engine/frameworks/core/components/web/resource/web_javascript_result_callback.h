@@ -19,10 +19,10 @@
 #include <string>
 #include <vector>
 
-#include "nweb_javascript_result_callback.h"
-#include "nweb_value.h"
 #include "core/components/web/resource/web_javascript_value.h"
 #include "foundation/arkui/ace_engine/frameworks/base/memory/referenced.h"
+#include "nweb_javascript_result_callback.h"
+#include "nweb_value.h"
 
 namespace OHOS::Ace {
 using namespace OHOS::NWeb;
@@ -31,41 +31,47 @@ class WebDelegate;
 
 class WebJavaScriptResultCallBack : public NWebJavaScriptResultCallBack {
 public:
-    WebJavaScriptResultCallBack() = delete;
-    WebJavaScriptResultCallBack(const WeakPtr<WebDelegate>& delegate) : webDelegate_(delegate) {}
+  WebJavaScriptResultCallBack() = delete;
+  WebJavaScriptResultCallBack(const WeakPtr<WebDelegate> &delegate)
+      : webDelegate_(delegate) {}
 
-    ~WebJavaScriptResultCallBack() = default;
+  ~WebJavaScriptResultCallBack() = default;
 
-    std::shared_ptr<NWebValue> GetJavaScriptResult(std::vector<std::shared_ptr<NWebValue>> args,
-        const std::string& method, const std::string& object_name, int32_t routing_id, int32_t object_id) override;
+  std::shared_ptr<NWebValue>
+  GetJavaScriptResult(std::vector<std::shared_ptr<NWebValue>> args,
+                      const std::string &method, const std::string &object_name,
+                      int32_t routing_id, int32_t object_id) override;
 
-    std::shared_ptr<NWebValue> GetJavaScriptResultFlowbuf(std::vector<std::shared_ptr<NWebValue>> args,
-        const std::string& method, const std::string& object_name,
-        int fd, int32_t routing_id, int32_t object_id) override;
+  std::shared_ptr<NWebValue>
+  GetJavaScriptResultFlowbuf(std::vector<std::shared_ptr<NWebValue>> args,
+                             const std::string &method,
+                             const std::string &object_name, int fd,
+                             int32_t routing_id, int32_t object_id) override;
 
-    bool HasJavaScriptObjectMethods(int32_t object_id, const std::string& method_name) override;
+  bool HasJavaScriptObjectMethods(int32_t object_id,
+                                  const std::string &method_name) override;
 
-    std::shared_ptr<NWebValue> GetJavaScriptObjectMethods(int32_t object_id) override;
+  std::shared_ptr<NWebValue>
+  GetJavaScriptObjectMethods(int32_t object_id) override;
 
-    void RemoveJavaScriptObjectHolder(int32_t holder, int32_t object_id) override;
+  void RemoveJavaScriptObjectHolder(int32_t holder, int32_t object_id) override;
 
-    void RemoveTransientJavaScriptObject() override;
+  void RemoveTransientJavaScriptObject() override;
 
-    using JavaScriptCallBackImpl = std::function<std::shared_ptr<WebJSValue>(
-        const std::string& objectName,
-        const std::string& objectMethod,
-        const std::vector<std::shared_ptr<WebJSValue>>& args)>;
+  using JavaScriptCallBackImpl = std::function<std::shared_ptr<WebJSValue>(
+      const std::string &objectName, const std::string &objectMethod,
+      const std::vector<std::shared_ptr<WebJSValue>> &args)>;
 
-    void SetJavaScriptCallBack(const JavaScriptCallBackImpl&& javaScriptCallBackImpl)
-    {
-        javaScriptCallBackImpl_ = javaScriptCallBackImpl;
-    }
+  void
+  SetJavaScriptCallBack(const JavaScriptCallBackImpl &&javaScriptCallBackImpl) {
+    javaScriptCallBackImpl_ = javaScriptCallBackImpl;
+  }
 
 protected:
-    JavaScriptCallBackImpl javaScriptCallBackImpl_;
+  JavaScriptCallBackImpl javaScriptCallBackImpl_;
 
 private:
-    WeakPtr<WebDelegate> webDelegate_;
+  WeakPtr<WebDelegate> webDelegate_;
 };
 } // namespace OHOS::Ace
 

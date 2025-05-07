@@ -13,30 +13,29 @@
  * limitations under the License.
  */
 
+#include "core/components_ng/pattern/search/search_event_hub.h"
 #include "base/memory/ace_type.h"
 #include "core/common/recorder/node_data_cache.h"
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/pattern/search/search_pattern.h"
-#include "core/components_ng/pattern/search/search_event_hub.h"
 
 namespace OHOS::Ace::NG {
-void SearchEventHub::UpdateChangeEvent(const std::string& value) const
-{
-    if (onValueChangeEvent_) {
-        onValueChangeEvent_(value);
-    }
-    if (changeEvent_) {
-        changeEvent_(value);
-    }
+void SearchEventHub::UpdateChangeEvent(const std::string &value) const {
+  if (onValueChangeEvent_) {
+    onValueChangeEvent_(value);
+  }
+  if (changeEvent_) {
+    changeEvent_(value);
+  }
 
-    auto host = GetFrameNode();
-    CHECK_NULL_VOID(host);
-    auto pattern = host->GetPattern<SearchPattern>();
-    CHECK_NULL_VOID(pattern);
-    pattern->UpdateChangeEvent(value);
-    auto id = host->GetInspectorIdValue("");
-    if (!id.empty()) {
-        Recorder::NodeDataCache::Get().PutString(host, id, value);
-    }
+  auto host = GetFrameNode();
+  CHECK_NULL_VOID(host);
+  auto pattern = host->GetPattern<SearchPattern>();
+  CHECK_NULL_VOID(pattern);
+  pattern->UpdateChangeEvent(value);
+  auto id = host->GetInspectorIdValue("");
+  if (!id.empty()) {
+    Recorder::NodeDataCache::Get().PutString(host, id, value);
+  }
 }
 } // namespace OHOS::Ace::NG

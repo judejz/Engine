@@ -23,69 +23,71 @@
 #include <queue>
 #include <thread>
 
-#include "event_runner.h"
 #include "event_handler.h"
-#include "singleton.h"
+#include "event_runner.h"
 #include "ffrt.h"
+#include "singleton.h"
 
 namespace OHOS {
 namespace nmd {
 using EventRunner = OHOS::AppExecFwk::EventRunner;
 using EventHandler = OHOS::AppExecFwk::EventHandler;
 enum IpType {
-    IPTYPE_IPV4 = 1,
-    IPTYPE_IPV6 = 2,
-    IPTYPE_IPV4V6 = 3,
+  IPTYPE_IPV4 = 1,
+  IPTYPE_IPV6 = 2,
+  IPTYPE_IPV4V6 = 3,
 };
 class IptablesWrapper : public std::enable_shared_from_this<IptablesWrapper> {
 public:
-    IptablesWrapper();
-    ~IptablesWrapper();
-    static std::shared_ptr<IptablesWrapper> &GetInstance()
-    {
-        static std::shared_ptr<IptablesWrapper> instance = std::make_shared<IptablesWrapper>();
-        return instance;
-    }
+  IptablesWrapper();
+  ~IptablesWrapper();
+  static std::shared_ptr<IptablesWrapper> &GetInstance() {
+    static std::shared_ptr<IptablesWrapper> instance =
+        std::make_shared<IptablesWrapper>();
+    return instance;
+  }
 
-    /**
-     * @param ipType ipv4 or ipv6
-     * @param command iptables command
-     * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
-     */
-    int32_t RunCommand(const IpType &ipType, const std::string &command);
+  /**
+   * @param ipType ipv4 or ipv6
+   * @param command iptables command
+   * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
+   */
+  int32_t RunCommand(const IpType &ipType, const std::string &command);
 
-    /**
-     * @brief run iptables exec for result.
-     *
-     * @param ipType ipv4 or ipv6.
-     * @param command iptables command.
-     * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
-     */
-    std::string RunCommandForRes(const IpType &ipType, const std::string &command);
+  /**
+   * @brief run iptables exec for result.
+   *
+   * @param ipType ipv4 or ipv6.
+   * @param command iptables command.
+   * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
+   */
+  std::string RunCommandForRes(const IpType &ipType,
+                               const std::string &command);
 
-    /**
-     * @brief run mutiple iptables commands.
-     *
-     * @param ipType ipv4 or ipv6.
-     * @param commands iptables commands.
-     * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
-     */
-    int32_t RunMutipleCommands(const IpType &ipType, const std::vector<std::string> &commands);
-
-private:
-    void ExecuteCommand(const std::string &command);
-    void ExecuteCommandForRes(const std::string &command);
+  /**
+   * @brief run mutiple iptables commands.
+   *
+   * @param ipType ipv4 or ipv6.
+   * @param commands iptables commands.
+   * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
+   */
+  int32_t RunMutipleCommands(const IpType &ipType,
+                             const std::vector<std::string> &commands);
 
 private:
-    std::mutex iptablesMutex_;
-    std::condition_variable conditionVarLock_;
-    bool isRunningFlag_ = false;
-    bool isIptablesSystemAccess_ = false;
-    bool isIp6tablesSystemAccess_ = false;
-    std::string result_;
-    std::thread iptablesWrapperThread_;
-    std::queue<std::string> commandsQueue_;
-    std::shared_ptr<ffrt::queue> iptablesWrapperFfrtQueue_ = nullptr;
+  void ExecuteCommand(const std::string &command);
+  void ExecuteCommandForRes(const std::string &command);
+
+private:
+  std::mutex iptablesMutex_;
+  std::condition_variable conditionVarLock_;
+  bool isRunningFlag_ = false;
+  bool isIptablesSystemAccess_ = false;
+  bool isIp6tablesSystemAccess_ = false;
+  std::string result_;
+  std::thread iptablesWrapperThread_;
+  std::queue<std::string> commandsQueue_;
+  std::shared_ptr<ffrt::queue> iptablesWrapperFfrtQueue_ = nullptr;
 };
 } // namespace nmd
 } // namespace OHOS

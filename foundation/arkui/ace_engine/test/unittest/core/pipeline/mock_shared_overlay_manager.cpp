@@ -17,8 +17,5 @@
 #include "core/components_ng/base/frame_node.h"
 
 namespace OHOS::Ace::NG {
-bool SharedOverlayManager::OnBackPressed()
-{
-    return effects_.size() > 0;
-}
+bool SharedOverlayManager::OnBackPressed() { return effects_.size() > 0; }
 } // namespace OHOS::Ace::NG

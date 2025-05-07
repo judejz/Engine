@@ -21,19 +21,18 @@
 #include "frameworks/bridge/common/dom/dom_type.h"
 #include "frameworks/core/components/common/properties/svg_paint_state.h"
 
-
 namespace OHOS::Ace::Framework {
 class DOMSvgBase : public DOMNode {
-    DECLARE_ACE_TYPE(DOMSvgBase, DOMNode);
+  DECLARE_ACE_TYPE(DOMSvgBase, DOMNode);
 
 public:
-    DOMSvgBase(NodeId nodeId, const std::string& nodeName);
-    ~DOMSvgBase() override = default;
+  DOMSvgBase(NodeId nodeId, const std::string &nodeName);
+  ~DOMSvgBase() override = default;
+
 protected:
-    void InheritAttrs(const RefPtr<DOMNode>& parentNode);
+  void InheritAttrs(const RefPtr<DOMNode> &parentNode);
 };
 
 } // namespace OHOS::Ace::Framework
-
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_SVG_BASE_H

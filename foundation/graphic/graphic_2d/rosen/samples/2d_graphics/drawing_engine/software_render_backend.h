@@ -24,23 +24,25 @@ namespace OHOS {
 namespace Rosen {
 class SoftwareRenderBackend : public IRenderBackend {
 public:
-    SoftwareRenderBackend() : skCanvas_(nullptr) {}
-    ~SoftwareRenderBackend() override {}
-    void InitDrawContext() override {};
-    void MakeCurrent() override {};
-    void SwapBuffers() override {};
-    void* CreateSurface(void* window) override
-    {
-        return nullptr;
-    };
-    void SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height) override {};
-    void Destroy() override {};
-    void RenderFrame() override {};
-    SkCanvas* AcquireSkCanvas(std::unique_ptr<SurfaceFrame>& frame) override;
-    Drawing::Canvas* AcquireDrCanvas(std::unique_ptr<SurfaceFrame>& frame) override {return nullptr;}
+  SoftwareRenderBackend() : skCanvas_(nullptr) {}
+  ~SoftwareRenderBackend() override {}
+  void InitDrawContext() override{};
+  void MakeCurrent() override{};
+  void SwapBuffers() override{};
+  void *CreateSurface(void *window) override { return nullptr; };
+  void SetDamageRegion(int32_t left, int32_t top, int32_t width,
+                       int32_t height) override{};
+  void Destroy() override{};
+  void RenderFrame() override{};
+  SkCanvas *AcquireSkCanvas(std::unique_ptr<SurfaceFrame> &frame) override;
+  Drawing::Canvas *
+  AcquireDrCanvas(std::unique_ptr<SurfaceFrame> &frame) override {
+    return nullptr;
+  }
+
 protected:
-    std::shared_ptr<SkCanvas> skCanvas_;
+  std::shared_ptr<SkCanvas> skCanvas_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

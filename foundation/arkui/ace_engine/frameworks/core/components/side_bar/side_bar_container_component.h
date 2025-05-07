@@ -17,169 +17,129 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SIDE_BAR_CONTAINER_COMPONENT_H
 
 #include "base/geometry/dimension.h"
-#include "core/components/stack/stack_component.h"
 #include "core/components/declaration/side_bar/side_bar_declaration.h"
+#include "core/components/stack/stack_component.h"
 #include "core/components_v2/common/common_def.h"
 
 namespace OHOS::Ace {
 enum class SideStatus {
-    SHOW,
-    HIDDEN,
-    CHANGING,
-    AUTO,
+  SHOW,
+  HIDDEN,
+  CHANGING,
+  AUTO,
 };
 
 class ACE_EXPORT SideBarContainerComponent : public StackComponent {
-    DECLARE_ACE_TYPE(SideBarContainerComponent, StackComponent);
+  DECLARE_ACE_TYPE(SideBarContainerComponent, StackComponent);
+
 public:
-    ACE_DEFINE_COMPONENT_EVENT(OnChange, void(bool));
+  ACE_DEFINE_COMPONENT_EVENT(OnChange, void(bool));
 
-    explicit SideBarContainerComponent(const std::list<RefPtr<Component>>& children);
-    ~SideBarContainerComponent() override = default;
+  explicit SideBarContainerComponent(
+      const std::list<RefPtr<Component>> &children);
+  ~SideBarContainerComponent() override = default;
 
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
-    void Build();
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  void Build();
 
-    void SetShowSideBar(bool isShow)
-    {
-        if (isShow) {
-            sideStatus_ = SideStatus::SHOW;
-        } else {
-            sideStatus_ = SideStatus::HIDDEN;
-        }
-        isShow_ = isShow;
+  void SetShowSideBar(bool isShow) {
+    if (isShow) {
+      sideStatus_ = SideStatus::SHOW;
+    } else {
+      sideStatus_ = SideStatus::HIDDEN;
     }
+    isShow_ = isShow;
+  }
 
-    SideStatus GetSideBarStatus() const
-    {
-        return sideStatus_;
-    }
+  SideStatus GetSideBarStatus() const { return sideStatus_; }
 
-    void SetSideBarContainerType(SideBarContainerType style)
-    {
-        declaration_->SetSideBarContainerType(style);
-    }
+  void SetSideBarContainerType(SideBarContainerType style) {
+    declaration_->SetSideBarContainerType(style);
+  }
 
-    SideBarContainerType GetSideBarContainerType()
-    {
-        return declaration_->GetSideBarContainerType();
-    }
+  SideBarContainerType GetSideBarContainerType() {
+    return declaration_->GetSideBarContainerType();
+  }
 
-    void SetShowControlButton(bool isShow)
-    {
-        declaration_->SetShowControlButton(isShow);
-    }
+  void SetShowControlButton(bool isShow) {
+    declaration_->SetShowControlButton(isShow);
+  }
 
-    bool GetShowControlButton()
-    {
-        return declaration_->IsShowControlButton();
-    }
+  bool GetShowControlButton() { return declaration_->IsShowControlButton(); }
 
-    void SetButtonWidth(double width);
+  void SetButtonWidth(double width);
 
-    void SetButtonHeight(double height);
+  void SetButtonHeight(double height);
 
-    double GetButtonWidth() const;
+  double GetButtonWidth() const;
 
-    double GetButtonHeight() const;
+  double GetButtonHeight() const;
 
-    double GetButtonTop() const;
+  double GetButtonTop() const;
 
-    double GetButtonLeft() const;
+  double GetButtonLeft() const;
 
-    void SetShowIcon(const std::string& path);
+  void SetShowIcon(const std::string &path);
 
-    std::string& GetShowIcon() const;
+  std::string &GetShowIcon() const;
 
-    void SetHiddenIcon(const std::string& path);
+  void SetHiddenIcon(const std::string &path);
 
-    std::string& GetHiddenIcon() const;
+  std::string &GetHiddenIcon() const;
 
-    void SetSwitchIcon(const std::string& path);
+  void SetSwitchIcon(const std::string &path);
 
-    std::string& GetSwitchIcon() const;
+  std::string &GetSwitchIcon() const;
 
-    void SetButtonLeft(double left);
+  void SetButtonLeft(double left);
 
-    void SetButtonTop(double top);
+  void SetButtonTop(double top);
 
-    void SetClickedFunction(std::function<void()>&& clickCallback);
+  void SetClickedFunction(std::function<void()> &&clickCallback);
 
-    void SetSideBarMaxWidth(const Dimension& max)
-    {
-        sidebarMaxWidth_ = max;
-    }
+  void SetSideBarMaxWidth(const Dimension &max) { sidebarMaxWidth_ = max; }
 
-    void SetSideBarMinWidth(const Dimension& min)
-    {
-        sidebarMinWidth_ = min;
-    }
+  void SetSideBarMinWidth(const Dimension &min) { sidebarMinWidth_ = min; }
 
-    const Dimension& GetSideBarMaxWidth()
-    {
-        return sidebarMaxWidth_;
-    }
+  const Dimension &GetSideBarMaxWidth() { return sidebarMaxWidth_; }
 
-    const Dimension& GetSideBarMinWidth()
-    {
-        return sidebarMinWidth_;
-    }
+  const Dimension &GetSideBarMinWidth() { return sidebarMinWidth_; }
 
-    void SetSideBarWidth(const Dimension& width)
-    {
-        isCustomDefineWidth_ = true;
-        sidebarWidth_ = width;
-    }
+  void SetSideBarWidth(const Dimension &width) {
+    isCustomDefineWidth_ = true;
+    sidebarWidth_ = width;
+  }
 
-    const Dimension& GetSideBarWidth()
-    {
-        return sidebarWidth_;
-    }
+  const Dimension &GetSideBarWidth() { return sidebarWidth_; }
 
-    bool IsSideBarwidthDefined()
-    {
-        return isCustomDefineWidth_;
-    }
+  bool IsSideBarwidthDefined() { return isCustomDefineWidth_; }
 
-    bool GetIsShow() const
-    {
-        return isShow_;
-    }
+  bool GetIsShow() const { return isShow_; }
 
-    void SetAutoHide(bool autoHide)
-    {
-        autoHide_ = autoHide;
-    }
+  void SetAutoHide(bool autoHide) { autoHide_ = autoHide; }
 
-    bool GetAutoHide() const
-    {
-        return autoHide_;
-    }
+  bool GetAutoHide() const { return autoHide_; }
 
-    void SetSideBarPosition(SideBarPosition sideBarPosition)
-    {
-        sideBarPosition_ = sideBarPosition;
-    }
-    
-    SideBarPosition GetSideBarPositon() const
-    {
-        return sideBarPosition_;
-    }
+  void SetSideBarPosition(SideBarPosition sideBarPosition) {
+    sideBarPosition_ = sideBarPosition;
+  }
+
+  SideBarPosition GetSideBarPositon() const { return sideBarPosition_; }
 
 private:
-    RefPtr<Component> BuildButton();
+  RefPtr<Component> BuildButton();
 
-    std::function<void()> buttonClick_;
-    RefPtr<SideBarDeclaration> declaration_;
-    Dimension sidebarWidth_ = 200.0_vp;
-    Dimension sidebarMinWidth_ = 200.0_vp;
-    Dimension sidebarMaxWidth_ = 280.0_vp;
-    bool isCustomDefineWidth_ = false;
-    bool isShow_ = true;
-    SideStatus sideStatus_ = SideStatus::AUTO;
-    bool autoHide_ = true;
-    SideBarPosition sideBarPosition_ = SideBarPosition::START;
+  std::function<void()> buttonClick_;
+  RefPtr<SideBarDeclaration> declaration_;
+  Dimension sidebarWidth_ = 200.0_vp;
+  Dimension sidebarMinWidth_ = 200.0_vp;
+  Dimension sidebarMaxWidth_ = 280.0_vp;
+  bool isCustomDefineWidth_ = false;
+  bool isShow_ = true;
+  SideStatus sideStatus_ = SideStatus::AUTO;
+  bool autoHide_ = true;
+  SideBarPosition sideBarPosition_ = SideBarPosition::START;
 };
 
 } // namespace OHOS::Ace

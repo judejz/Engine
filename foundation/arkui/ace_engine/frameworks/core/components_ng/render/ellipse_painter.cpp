@@ -21,19 +21,20 @@
 #include "core/components_ng/render/shape_painter.h"
 
 namespace OHOS::Ace::NG {
-void EllipsePainter::DrawEllipse(RSCanvas& canvas, const RectF& rect, const ShapePaintProperty& shapePaintProperty)
-{
-    RSPen pen;
-    RSBrush brush;
-    if (ShapePainter::SetPen(pen, shapePaintProperty)) {
-        canvas.AttachPen(pen);
-    }
-    ShapePainter::SetBrush(brush, shapePaintProperty);
-    canvas.AttachBrush(brush);
-    canvas.DrawOval(RSRect(rect.GetX(), rect.GetY(), rect.GetX() + rect.Width(), rect.GetY() + rect.Height()));
+void EllipsePainter::DrawEllipse(RSCanvas &canvas, const RectF &rect,
+                                 const ShapePaintProperty &shapePaintProperty) {
+  RSPen pen;
+  RSBrush brush;
+  if (ShapePainter::SetPen(pen, shapePaintProperty)) {
+    canvas.AttachPen(pen);
+  }
+  ShapePainter::SetBrush(brush, shapePaintProperty);
+  canvas.AttachBrush(brush);
+  canvas.DrawOval(RSRect(rect.GetX(), rect.GetY(), rect.GetX() + rect.Width(),
+                         rect.GetY() + rect.Height()));
 #ifdef USE_ROSEN_DRAWING
-    canvas.DetachBrush();
-    canvas.DetachPen();
+  canvas.DetachBrush();
+  canvas.DetachPen();
 #endif
 }
 } // namespace OHOS::Ace::NG

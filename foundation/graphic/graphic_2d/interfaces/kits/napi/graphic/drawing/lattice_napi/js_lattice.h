@@ -16,29 +16,30 @@
 #ifndef OHOS_ROSEN_JS_LATTICE_H
 #define OHOS_ROSEN_JS_LATTICE_H
 
+#include "draw/core_canvas.h"
 #include <native_engine/native_engine.h>
 #include <native_engine/native_value.h>
-#include "draw/core_canvas.h"
 
 namespace OHOS::Rosen {
 namespace Drawing {
 class JsLattice final {
 public:
-    explicit JsLattice(std::shared_ptr<Lattice> lattice = nullptr) : m_lattice(lattice) {}
-    ~JsLattice();
+  explicit JsLattice(std::shared_ptr<Lattice> lattice = nullptr)
+      : m_lattice(lattice) {}
+  ~JsLattice();
 
-    static napi_value Init(napi_env env, napi_value exportObj);
-    static void Finalizer(napi_env env, void* data, void* hint);
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+  static napi_value Init(napi_env env, napi_value exportObj);
+  static void Finalizer(napi_env env, void *data, void *hint);
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *nativeObject, void *finalize);
 
-    static napi_value CreateImageLattice(napi_env env, napi_callback_info info);
-    DRAWING_API std::shared_ptr<Lattice> GetLattice();
+  static napi_value CreateImageLattice(napi_env env, napi_callback_info info);
+  DRAWING_API std::shared_ptr<Lattice> GetLattice();
 
 private:
-    static napi_value Create(napi_env env, std::shared_ptr<Lattice> lattice);
-    std::shared_ptr<Lattice> m_lattice = nullptr;
-    static thread_local napi_ref constructor_;
+  static napi_value Create(napi_env env, std::shared_ptr<Lattice> lattice);
+  std::shared_ptr<Lattice> m_lattice = nullptr;
+  static thread_local napi_ref constructor_;
 };
 } // namespace Drawing
 } // namespace OHOS::Rosen

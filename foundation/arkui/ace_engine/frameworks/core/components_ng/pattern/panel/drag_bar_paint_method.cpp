@@ -38,63 +38,75 @@ const Dimension BAR_WIDTH = 4.0_vp;
 
 } // namespace
 
-CanvasDrawFunction DragBarPaintMethod::GetContentDrawFunction(PaintWrapper* paintWrapper)
-{
-    CHECK_NULL_RETURN(paintWrapper, nullptr);
-    auto paintFunc = [weak = WeakClaim(this), paintWrapper](RSCanvas& canvas) {
-        auto dragBar = weak.Upgrade();
-        if (dragBar) {
-            dragBar->Paint(canvas, paintWrapper);
-        }
-    };
-    return paintFunc;
+CanvasDrawFunction
+DragBarPaintMethod::GetContentDrawFunction(PaintWrapper *paintWrapper) {
+  CHECK_NULL_RETURN(paintWrapper, nullptr);
+  auto paintFunc = [weak = WeakClaim(this), paintWrapper](RSCanvas &canvas) {
+    auto dragBar = weak.Upgrade();
+    if (dragBar) {
+      dragBar->Paint(canvas, paintWrapper);
+    }
+  };
+  return paintFunc;
 }
 
-void DragBarPaintMethod::Paint(RSCanvas& canvas, PaintWrapper* paintWrapper) const
-{
-    CHECK_NULL_VOID(paintWrapper);
-    auto paintProperty = DynamicCast<DragBarPaintProperty>(paintWrapper->GetPaintProperty());
-    CHECK_NULL_VOID(paintProperty);
-    auto barLeftPoint = paintProperty->GetBarLeftPoint().value_or(POINT_L_INITIAL);
-    auto barCenterPoint = paintProperty->GetBarCenterPoint().value_or(POINT_C_INITIAL);
-    auto barRightPoint = paintProperty->GetBarRightPoint().value_or(POINT_R_INITIAL);
-    auto dragOffset = paintProperty->GetDragOffset().value_or(OffsetF());
-    auto opacity = paintProperty->GetOpacity().value_or(OPACITY);
-    auto panelMode = panelMode_ == PanelMode::FULL   ? PanelMode::FULL
-                     : panelMode_ == PanelMode::MINI ? PanelMode::MINI
-                                                     : PanelMode::HALF;
-    // paint offset
-    auto paintOffset = paintWrapper->GetContentOffset();
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto dragBarTheme = pipeline->GetTheme<DragBarTheme>();
-    CHECK_NULL_VOID(dragBarTheme);
-    RSPen pen;
-    pen.SetAntiAlias(true);
-    const float defaultOpacity = 0.2f;
-    auto alpha_ = std::floor(UINT8_MAX * defaultOpacity);
-    pen.SetAlpha(alpha_ * opacity);
-    pen.SetColor(ToRSColor(dragBarTheme->GetDragBarColor()));
-    pen.SetWidth(BAR_WIDTH.ConvertToPx() * scaleWidth_);
-    pen.SetCapStyle(RSPen::CapStyle::ROUND_CAP);
-    canvas.AttachPen(pen);
-    auto scaleRatio = scaleWidth_ - 1.0f;
-    auto verticalOffset = panelMode == PanelMode::MINI   ? 2 * scaleRatio
-                          : panelMode == PanelMode::FULL ? -2 * scaleRatio
-                                                         : 0.0f;
+void DragBarPaintMethod::Paint(RSCanvas &canvas,
+                               PaintWrapper *paintWrapper) const {
+  CHECK_NULL_VOID(paintWrapper);
+  auto paintProperty =
+      DynamicCast<DragBarPaintProperty>(paintWrapper->GetPaintProperty());
+  CHECK_NULL_VOID(paintProperty);
+  auto barLeftPoint =
+      paintProperty->GetBarLeftPoint().value_or(POINT_L_INITIAL);
+  auto barCenterPoint =
+      paintProperty->GetBarCenterPoint().value_or(POINT_C_INITIAL);
+  auto barRightPoint =
+      paintProperty->GetBarRightPoint().value_or(POINT_R_INITIAL);
+  auto dragOffset = paintProperty->GetDragOffset().value_or(OffsetF());
+  auto opacity = paintProperty->GetOpacity().value_or(OPACITY);
+  auto panelMode = panelMode_ == PanelMode::FULL   ? PanelMode::FULL
+                   : panelMode_ == PanelMode::MINI ? PanelMode::MINI
+                                                   : PanelMode::HALF;
+  // paint offset
+  auto paintOffset = paintWrapper->GetContentOffset();
+  auto pipeline = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto dragBarTheme = pipeline->GetTheme<DragBarTheme>();
+  CHECK_NULL_VOID(dragBarTheme);
+  RSPen pen;
+  pen.SetAntiAlias(true);
+  const float defaultOpacity = 0.2f;
+  auto alpha_ = std::floor(UINT8_MAX * defaultOpacity);
+  pen.SetAlpha(alpha_ * opacity);
+  pen.SetColor(ToRSColor(dragBarTheme->GetDragBarColor()));
+  pen.SetWidth(BAR_WIDTH.ConvertToPx() * scaleWidth_);
+  pen.SetCapStyle(RSPen::CapStyle::ROUND_CAP);
+  canvas.AttachPen(pen);
+  auto scaleRatio = scaleWidth_ - 1.0f;
+  auto verticalOffset = panelMode == PanelMode::MINI   ? 2 * scaleRatio
+                        : panelMode == PanelMode::FULL ? -2 * scaleRatio
+                                                       : 0.0f;
 
-    OffsetF totalOffset = paintOffset + iconOffset_ + dragOffset;
-    RSPath path;
-    path.MoveTo(
-        (barLeftPoint.GetX() - Dimension(4 * scaleRatio, DimensionUnit::VP)).ConvertToPx() + totalOffset.GetX(),
-        (barLeftPoint.GetY() + Dimension(verticalOffset, DimensionUnit::VP)).ConvertToPx() + totalOffset.GetY());
-    path.LineTo(barCenterPoint.GetX().ConvertToPx() + totalOffset.GetX(),
-        barCenterPoint.GetY().ConvertToPx() + totalOffset.GetY());
-    path.LineTo(
-        (barRightPoint.GetX() + Dimension(4 * scaleRatio, DimensionUnit::VP)).ConvertToPx() + totalOffset.GetX(),
-        (barRightPoint.GetY() + Dimension(verticalOffset, DimensionUnit::VP)).ConvertToPx() + totalOffset.GetY());
-    canvas.DrawPath(path);
-    canvas.DetachPen();
+  OffsetF totalOffset = paintOffset + iconOffset_ + dragOffset;
+  RSPath path;
+  path.MoveTo(
+      (barLeftPoint.GetX() - Dimension(4 * scaleRatio, DimensionUnit::VP))
+              .ConvertToPx() +
+          totalOffset.GetX(),
+      (barLeftPoint.GetY() + Dimension(verticalOffset, DimensionUnit::VP))
+              .ConvertToPx() +
+          totalOffset.GetY());
+  path.LineTo(barCenterPoint.GetX().ConvertToPx() + totalOffset.GetX(),
+              barCenterPoint.GetY().ConvertToPx() + totalOffset.GetY());
+  path.LineTo(
+      (barRightPoint.GetX() + Dimension(4 * scaleRatio, DimensionUnit::VP))
+              .ConvertToPx() +
+          totalOffset.GetX(),
+      (barRightPoint.GetY() + Dimension(verticalOffset, DimensionUnit::VP))
+              .ConvertToPx() +
+          totalOffset.GetY());
+  canvas.DrawPath(path);
+  canvas.DetachPen();
 }
 
 } // namespace OHOS::Ace::NG

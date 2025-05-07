@@ -32,35 +32,33 @@ using OHOS::EventFwk::MatchingSkills;
 
 class UICastEventSubscriber : public CommonEventSubscriber {
 public:
-    explicit UICastEventSubscriber(const CommonEventSubscribeInfo& info, UIContent* context)
-        : CommonEventSubscriber(info), context_(context)
-    {}
+  explicit UICastEventSubscriber(const CommonEventSubscribeInfo &info,
+                                 UIContent *context)
+      : CommonEventSubscriber(info), context_(context) {}
 
-    ~UICastEventSubscriber() {}
+  ~UICastEventSubscriber() {}
 
-    void UICastProxyStart(int castSessionId, UIContent* context);
-    void UICastProxyStop();
-    void UICastProxyUpdateContext(UIContent* context);
+  void UICastProxyStart(int castSessionId, UIContent *context);
+  void UICastProxyStop();
+  void UICastProxyUpdateContext(UIContent *context);
 
-    void OnReceiveEvent(const CommonEventData& data) override;
+  void OnReceiveEvent(const CommonEventData &data) override;
 
 private:
-    UIContent* context_;
-    void* handle_ { nullptr };
+  UIContent *context_;
+  void *handle_{nullptr};
 };
 
-class UICastEventSubscribeProxy : public DelayedSingleton<UICastEventSubscribeProxy> {
+class UICastEventSubscribeProxy
+    : public DelayedSingleton<UICastEventSubscribeProxy> {
 public:
-    ~UICastEventSubscribeProxy()
-    {
-        UnSubscribeStartEvent();
-    }
-    void SubscribeStartEvent(UIContent* context);
-    void UnSubscribeStartEvent(void);
+  ~UICastEventSubscribeProxy() { UnSubscribeStartEvent(); }
+  void SubscribeStartEvent(UIContent *context);
+  void UnSubscribeStartEvent(void);
 
 private:
-    std::shared_ptr<CommonEventSubscriber> eventReceiver_;
-    std::shared_ptr<UICastEventSubscriber> uicastEventReceiver_;
+  std::shared_ptr<CommonEventSubscriber> eventReceiver_;
+  std::shared_ptr<UICastEventSubscriber> uicastEventReceiver_;
 };
 } // namespace OHOS::Ace
 

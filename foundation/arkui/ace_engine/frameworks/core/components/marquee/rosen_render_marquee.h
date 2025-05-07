@@ -21,16 +21,16 @@
 namespace OHOS::Ace {
 
 class RosenRenderMarquee : public RenderMarquee {
-    DECLARE_ACE_TYPE(RosenRenderMarquee, RenderMarquee);
+  DECLARE_ACE_TYPE(RosenRenderMarquee, RenderMarquee);
 
 public:
-    RosenRenderMarquee() = default;
-    ~RosenRenderMarquee() override = default;
+  RosenRenderMarquee() = default;
+  ~RosenRenderMarquee() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
+  void Update(const RefPtr<Component> &component) override;
 
 protected:
-    TextDirection GetTextDirection(const std::string& text) const override;
+  TextDirection GetTextDirection(const std::string &text) const override;
 
 private:
 };

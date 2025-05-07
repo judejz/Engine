@@ -30,37 +30,36 @@ constexpr size_t MATH_TWO = 2;
 } // namespace
 
 namespace Drawing {
-void YuvInfoFuzzTest000(const uint8_t* data, size_t size)
-{
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void YuvInfoFuzzTest000(const uint8_t *data, size_t size) {
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    int width = GetObject<int>();
-    int height = GetObject<int>();
-    uint32_t config = GetObject<uint32_t>();
-    uint32_t sampling = GetObject<uint32_t>();
-    uint32_t colorSpace = GetObject<uint32_t>();
+  int width = GetObject<int>();
+  int height = GetObject<int>();
+  uint32_t config = GetObject<uint32_t>();
+  uint32_t sampling = GetObject<uint32_t>();
+  uint32_t colorSpace = GetObject<uint32_t>();
 
-    YUVInfo yuv;
-    YUVInfo yuv1 = YUVInfo(width, height, static_cast<YUVInfo::PlaneConfig>(config % MATH_THREE),
-        static_cast<YUVInfo::SubSampling>(sampling % MATH_TWO),
-        static_cast<YUVInfo::YUVColorSpace>(colorSpace % MATH_TWO));
-    yuv1.GetWidth();
-    yuv1.GetHeight();
-    yuv1.GetConfig();
-    yuv1.GetSampling();
-    yuv1.GetColorSpace();
-    yuv.GetWidth();
+  YUVInfo yuv;
+  YUVInfo yuv1 = YUVInfo(
+      width, height, static_cast<YUVInfo::PlaneConfig>(config % MATH_THREE),
+      static_cast<YUVInfo::SubSampling>(sampling % MATH_TWO),
+      static_cast<YUVInfo::YUVColorSpace>(colorSpace % MATH_TWO));
+  yuv1.GetWidth();
+  yuv1.GetHeight();
+  yuv1.GetConfig();
+  yuv1.GetSampling();
+  yuv1.GetColorSpace();
+  yuv.GetWidth();
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::YuvInfoFuzzTest000(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::YuvInfoFuzzTest000(data, size);
+  return 0;
 }

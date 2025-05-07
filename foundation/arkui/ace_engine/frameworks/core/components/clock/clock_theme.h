@@ -29,43 +29,42 @@ namespace OHOS::Ace {
  * using ClockTheme::Builder.
  */
 class ClockTheme : public virtual Theme {
-    DECLARE_ACE_TYPE(ClockTheme, Theme);
+  DECLARE_ACE_TYPE(ClockTheme, Theme);
 
 public:
-    class Builder {
-    public:
-        Builder() = default;
-        ~Builder() = default;
+  class Builder {
+  public:
+    Builder() = default;
+    ~Builder() = default;
 
-        RefPtr<ClockTheme> Build(const RefPtr<ThemeConstants>& themeConstants) const
-        {
-            RefPtr<ClockTheme> theme = AceType::Claim(new ClockTheme());
-            if (!themeConstants) {
-                return theme;
-            }
+    RefPtr<ClockTheme>
+    Build(const RefPtr<ThemeConstants> &themeConstants) const {
+      RefPtr<ClockTheme> theme = AceType::Claim(new ClockTheme());
+      if (!themeConstants) {
+        return theme;
+      }
 
-            RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_CLOCK);
-            if (!pattern) {
-                LOGW("find pattern of clock fail");
-                return theme;
-            }
-            theme->defaultSize_ = pattern->GetAttr<Dimension>("clock_default_size", 0.0_vp);
-            return theme;
-        }
-    };
-
-    ~ClockTheme() override = default;
-
-    const Dimension& GetDefaultSize() const
-    {
-        return defaultSize_;
+      RefPtr<ThemeStyle> pattern =
+          themeConstants->GetPatternByName(THEME_PATTERN_CLOCK);
+      if (!pattern) {
+        LOGW("find pattern of clock fail");
+        return theme;
+      }
+      theme->defaultSize_ =
+          pattern->GetAttr<Dimension>("clock_default_size", 0.0_vp);
+      return theme;
     }
+  };
+
+  ~ClockTheme() override = default;
+
+  const Dimension &GetDefaultSize() const { return defaultSize_; }
 
 protected:
-    ClockTheme() = default;
+  ClockTheme() = default;
 
 private:
-    Dimension defaultSize_;
+  Dimension defaultSize_;
 };
 
 } // namespace OHOS::Ace

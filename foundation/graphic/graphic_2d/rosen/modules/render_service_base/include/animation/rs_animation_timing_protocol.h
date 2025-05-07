@@ -22,127 +22,77 @@
 namespace OHOS {
 namespace Rosen {
 enum class FillMode {
-    NONE,
-    FORWARDS,
-    BACKWARDS,
-    BOTH,
+  NONE,
+  FORWARDS,
+  BACKWARDS,
+  BOTH,
 };
 
 enum class FinishCallbackType {
-    TIME_SENSITIVE,
-    TIME_INSENSITIVE,
-    LOGICALLY,
+  TIME_SENSITIVE,
+  TIME_INSENSITIVE,
+  LOGICALLY,
 };
 
 class RSB_EXPORT RSAnimationTimingProtocol {
 public:
-    RSAnimationTimingProtocol() = default;
-    RSAnimationTimingProtocol(int duration) : duration_(duration) {}
-    virtual ~RSAnimationTimingProtocol() = default;
+  RSAnimationTimingProtocol() = default;
+  RSAnimationTimingProtocol(int duration) : duration_(duration) {}
+  virtual ~RSAnimationTimingProtocol() = default;
 
-    void SetDuration(int duration)
-    {
-        duration_ = duration;
-    }
+  void SetDuration(int duration) { duration_ = duration; }
 
-    void SetStartDelay(int startDelay)
-    {
-        startDelay_ = startDelay;
-    }
+  void SetStartDelay(int startDelay) { startDelay_ = startDelay; }
 
-    void SetSpeed(float speed)
-    {
-        speed_ = speed;
-    }
+  void SetSpeed(float speed) { speed_ = speed; }
 
-    void SetRepeatCount(int repeatCount)
-    {
-        repeatCount_ = repeatCount;
-    }
+  void SetRepeatCount(int repeatCount) { repeatCount_ = repeatCount; }
 
-    void SetAutoReverse(bool autoReverse)
-    {
-        autoReverse_ = autoReverse;
-    }
+  void SetAutoReverse(bool autoReverse) { autoReverse_ = autoReverse; }
 
-    void SetFillMode(const FillMode& fillMode)
-    {
-        fillMode_ = fillMode;
-    }
+  void SetFillMode(const FillMode &fillMode) { fillMode_ = fillMode; }
 
-    void SetDirection(bool isForward)
-    {
-        isForward_ = isForward;
-    }
+  void SetDirection(bool isForward) { isForward_ = isForward; }
 
-    void SetFrameRateRange(FrameRateRange range)
-    {
-        range_ = range;
-    }
+  void SetFrameRateRange(FrameRateRange range) { range_ = range; }
 
-    void SetFinishCallbackType(FinishCallbackType finishCallbackType)
-    {
-        finishCallbackType_ = finishCallbackType;
-    }
+  void SetFinishCallbackType(FinishCallbackType finishCallbackType) {
+    finishCallbackType_ = finishCallbackType;
+  }
 
-    int GetDuration() const
-    {
-        return duration_;
-    }
+  int GetDuration() const { return duration_; }
 
-    int GetStartDelay() const
-    {
-        return startDelay_;
-    }
+  int GetStartDelay() const { return startDelay_; }
 
-    float GetSpeed() const
-    {
-        return speed_;
-    }
+  float GetSpeed() const { return speed_; }
 
-    int GetRepeatCount() const
-    {
-        return repeatCount_;
-    }
+  int GetRepeatCount() const { return repeatCount_; }
 
-    bool GetAutoReverse() const
-    {
-        return autoReverse_;
-    }
+  bool GetAutoReverse() const { return autoReverse_; }
 
-    const FillMode& GetFillMode() const
-    {
-        return fillMode_;
-    }
+  const FillMode &GetFillMode() const { return fillMode_; }
 
-    bool GetDirection() const
-    {
-        return isForward_;
-    }
+  bool GetDirection() const { return isForward_; }
 
-    FrameRateRange GetFrameRateRange() const
-    {
-        return range_;
-    }
+  FrameRateRange GetFrameRateRange() const { return range_; }
 
-    FinishCallbackType GetFinishCallbackType() const
-    {
-        return finishCallbackType_;
-    }
+  FinishCallbackType GetFinishCallbackType() const {
+    return finishCallbackType_;
+  }
 
-    static const RSAnimationTimingProtocol DEFAULT;
-    static const RSAnimationTimingProtocol IMMEDIATE;
+  static const RSAnimationTimingProtocol DEFAULT;
+  static const RSAnimationTimingProtocol IMMEDIATE;
 
 protected:
-    int duration_ { 300 };
-    int startDelay_ { 0 };
-    float speed_ { 1.0f };
-    int repeatCount_ { 1 };
-    bool autoReverse_ { false };
-    FillMode fillMode_ { FillMode::FORWARDS };
-    bool isForward_ { true };
-    FrameRateRange range_ = {0, 0, 0};
-    FinishCallbackType finishCallbackType_ { FinishCallbackType::TIME_SENSITIVE };
+  int duration_{300};
+  int startDelay_{0};
+  float speed_{1.0f};
+  int repeatCount_{1};
+  bool autoReverse_{false};
+  FillMode fillMode_{FillMode::FORWARDS};
+  bool isForward_{true};
+  FrameRateRange range_ = {0, 0, 0};
+  FinishCallbackType finishCallbackType_{FinishCallbackType::TIME_SENSITIVE};
 };
 } // namespace Rosen
 } // namespace OHOS

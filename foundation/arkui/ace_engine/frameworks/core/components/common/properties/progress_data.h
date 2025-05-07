@@ -21,83 +21,52 @@
 namespace OHOS::Ace {
 
 class ProgressData : public AceType {
-    DECLARE_ACE_TYPE(ProgressData, AceType);
+  DECLARE_ACE_TYPE(ProgressData, AceType);
 
 public:
-    ProgressData() = default;
-    ~ProgressData() override = default;
+  ProgressData() = default;
+  ~ProgressData() override = default;
 
-    void SetMinValue(double minValue)
-    {
-        minValue_ = minValue;
-    }
+  void SetMinValue(double minValue) { minValue_ = minValue; }
 
-    void SetMaxValue(double maxValue)
-    {
-        maxValue_ = maxValue;
-    }
+  void SetMaxValue(double maxValue) { maxValue_ = maxValue; }
 
-    void SetValue(double value)
-    {
-        value_ = value;
-    }
+  void SetValue(double value) { value_ = value; }
 
-    void SetStepValue(double stepValue)
-    {
-        stepValue_ = stepValue;
-    }
+  void SetStepValue(double stepValue) { stepValue_ = stepValue; }
 
-    void SetCachedValue(double cachedValue)
-    {
-        cachedValue_ = cachedValue;
-    }
+  void SetCachedValue(double cachedValue) { cachedValue_ = cachedValue; }
 
-    // Change the value by the number of step. Positive number will move forwards and negative number will move
-    // backwards.
-    double MoveSteps(int32_t num)
-    {
-        double temp = value_ + (stepValue_ * num);
-        if (temp < minValue_) {
-            value_ = minValue_;
-        } else if (temp > maxValue_) {
-            value_ = maxValue_;
-        } else {
-            value_ = temp;
-        }
-        return value_;
+  // Change the value by the number of step. Positive number will move forwards
+  // and negative number will move backwards.
+  double MoveSteps(int32_t num) {
+    double temp = value_ + (stepValue_ * num);
+    if (temp < minValue_) {
+      value_ = minValue_;
+    } else if (temp > maxValue_) {
+      value_ = maxValue_;
+    } else {
+      value_ = temp;
     }
+    return value_;
+  }
 
-    double GetMinValue() const
-    {
-        return minValue_;
-    }
+  double GetMinValue() const { return minValue_; }
 
-    double GetMaxValue() const
-    {
-        return maxValue_;
-    }
+  double GetMaxValue() const { return maxValue_; }
 
-    double GetValue() const
-    {
-        return value_;
-    }
+  double GetValue() const { return value_; }
 
-    double GetStepValue() const
-    {
-        return stepValue_;
-    }
+  double GetStepValue() const { return stepValue_; }
 
-    double GetCachedValue() const
-    {
-        return cachedValue_;
-    }
+  double GetCachedValue() const { return cachedValue_; }
 
 private:
-    double minValue_ { 0.0 };
-    double maxValue_ { 1.0 };
-    double value_ { 0.0 };
-    double stepValue_ { 0.01 };
-    double cachedValue_ { 0.0 };
+  double minValue_{0.0};
+  double maxValue_{1.0};
+  double value_{0.0};
+  double stepValue_{0.01};
+  double cachedValue_{0.0};
 };
 
 } // namespace OHOS::Ace

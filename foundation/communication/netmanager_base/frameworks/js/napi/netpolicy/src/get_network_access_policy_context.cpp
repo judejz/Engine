@@ -22,39 +22,42 @@
 
 namespace OHOS::NetManagerStandard {
 
-GetNetworkAccessPolicyContext::GetNetworkAccessPolicyContext(napi_env env, EventManager *manager)
+GetNetworkAccessPolicyContext::GetNetworkAccessPolicyContext(
+    napi_env env, EventManager *manager)
     : BaseContext(env, manager) {}
 
-void GetNetworkAccessPolicyContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(GetEnv(), params, paramsCount)) {
-        NETMANAGER_BASE_LOGE("check params type failed");
-        SetNeedThrowException(true);
-        SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
-        return;
-    }
+void GetNetworkAccessPolicyContext::ParseParams(napi_value *params,
+                                                size_t paramsCount) {
+  if (!CheckParamsType(GetEnv(), params, paramsCount)) {
+    NETMANAGER_BASE_LOGE("check params type failed");
+    SetNeedThrowException(true);
+    SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
+    return;
+  }
 
-    if (paramsCount == PARAM_JUST_OPTIONS) {
-        policy_parmeter_.uid = NapiUtils::GetUint32FromValue(GetEnv(), params[ARG_INDEX_0]);
-        policy_parmeter_.flag = true;
-        SetParseOK(true);
-        return;
-    }
-
-    policy_parmeter_.flag = false;
+  if (paramsCount == PARAM_JUST_OPTIONS) {
+    policy_parmeter_.uid =
+        NapiUtils::GetUint32FromValue(GetEnv(), params[ARG_INDEX_0]);
+    policy_parmeter_.flag = true;
     SetParseOK(true);
+    return;
+  }
+
+  policy_parmeter_.flag = false;
+  SetParseOK(true);
 }
 
-bool GetNetworkAccessPolicyContext::CheckParamsType(napi_env env, napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_NONE) {
-        return true;
-    }
+bool GetNetworkAccessPolicyContext::CheckParamsType(napi_env env,
+                                                    napi_value *params,
+                                                    size_t paramsCount) {
+  if (paramsCount == PARAM_NONE) {
+    return true;
+  }
 
-    if (paramsCount == PARAM_JUST_OPTIONS) {
-        return NapiUtils::GetValueType(env, params[ARG_INDEX_0]) == napi_number;
-    }
-    return false;
+  if (paramsCount == PARAM_JUST_OPTIONS) {
+    return NapiUtils::GetValueType(env, params[ARG_INDEX_0]) == napi_number;
+  }
+  return false;
 }
 
 } // namespace OHOS::NetManagerStandard

@@ -23,16 +23,19 @@
 namespace OHOS::Ace {
 
 class RenderRefreshTarget : public virtual AceType {
-    DECLARE_ACE_TYPE(RenderRefreshTarget, AceType)
+  DECLARE_ACE_TYPE(RenderRefreshTarget, AceType)
 
 public:
-    virtual bool HandleRefreshEffect(double delta, int32_t source, double currentOffset);
-    virtual void FindRefreshParent(const WeakPtr<RenderNode>& node);
-    virtual void InitializeScrollable(const RefPtr<Scrollable>& scrollable);
+  virtual bool HandleRefreshEffect(double delta, int32_t source,
+                                   double currentOffset);
+  virtual void FindRefreshParent(const WeakPtr<RenderNode> &node);
+  virtual void InitializeScrollable(const RefPtr<Scrollable> &scrollable);
+
 protected:
-    WeakPtr<RenderRefresh> refreshParent_;
+  WeakPtr<RenderRefresh> refreshParent_;
+
 private:
-    bool inLinkRefresh_ = false;
+  bool inLinkRefresh_ = false;
 };
 
 } // namespace OHOS::Ace

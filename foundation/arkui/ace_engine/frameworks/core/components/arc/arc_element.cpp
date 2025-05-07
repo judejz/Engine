@@ -19,12 +19,11 @@
 
 namespace OHOS::Ace {
 
-void ArcElement::PerformBuild()
-{
-    RefPtr<ArcComponent> arc = AceType::DynamicCast<ArcComponent>(component_);
-    if (arc) {
-        RenderElement::PerformBuild();
-    }
+void ArcElement::PerformBuild() {
+  RefPtr<ArcComponent> arc = AceType::DynamicCast<ArcComponent>(component_);
+  if (arc) {
+    RenderElement::PerformBuild();
+  }
 }
 
 } // namespace OHOS::Ace

@@ -15,47 +15,48 @@
 #ifndef AUDIO_THREAD_TASK_H
 #define AUDIO_THREAD_TASK_H
 
+#include "nocopyable.h"
 #include <atomic>
-#include <thread>
-#include <functional>
 #include <condition_variable>
+#include <functional>
 #include <memory>
 #include <mutex>
-#include "nocopyable.h"
+#include <thread>
 namespace OHOS {
 namespace AudioStandard {
-class __attribute__((visibility("default"))) AudioThreadTask : public NoCopyable {
+class __attribute__((visibility("default"))) AudioThreadTask
+    : public NoCopyable {
 public:
-    explicit AudioThreadTask(const std::string &name);
-    ~AudioThreadTask();
-    void Start();
-    void Stop();
-    void StopAsync();
-    void Pause();
-    void PauseAsync();
+  explicit AudioThreadTask(const std::string &name);
+  ~AudioThreadTask();
+  void Start();
+  void Stop();
+  void StopAsync();
+  void Pause();
+  void PauseAsync();
 
-    bool CheckThreadIsRunning() const noexcept;
+  bool CheckThreadIsRunning() const noexcept;
 
-    void RegisterJob(std::function<void()> &&job);
-
-private:
-    void doEmptyJob();
-    void RunJob();
+  void RegisterJob(std::function<void()> &&job);
 
 private:
-    enum class RunningState {
-        STARTED,
-        PAUSING,
-        PAUSED,
-        STOPPING,
-        STOPPED,
-    };
-    const std::string name_;
-    std::atomic<RunningState> state_;
-    std::mutex stateMutex_;
-    std::condition_variable cond_;
-    std::unique_ptr<std::thread> loop_;
-    std::function<void()> job_ = [this] { doEmptyJob(); };
+  void doEmptyJob();
+  void RunJob();
+
+private:
+  enum class RunningState {
+    STARTED,
+    PAUSING,
+    PAUSED,
+    STOPPING,
+    STOPPED,
+  };
+  const std::string name_;
+  std::atomic<RunningState> state_;
+  std::mutex stateMutex_;
+  std::condition_variable cond_;
+  std::unique_ptr<std::thread> loop_;
+  std::function<void()> job_ = [this] { doEmptyJob(); };
 };
 } // namespace AudioStandard
 } // namespace OHOS

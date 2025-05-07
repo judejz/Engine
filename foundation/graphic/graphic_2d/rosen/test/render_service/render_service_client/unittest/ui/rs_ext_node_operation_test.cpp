@@ -13,18 +13,18 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "ui/rs_ext_node_operation.h"
+#include "gtest/gtest.h"
 using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS::Rosen {
 class RSExtNodeOperationTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
-    void SetUp() override {}
-    void TearDown() override {}
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
+  void SetUp() override {}
+  void TearDown() override {}
 };
 
 /**
@@ -32,10 +32,9 @@ public:
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSExtNodeOperationTest, GetInstance001, TestSize.Level1)
-{
-    auto& rs = RSExtNodeOperation::GetInstance();
-    (void)(rs);
+HWTEST_F(RSExtNodeOperationTest, GetInstance001, TestSize.Level1) {
+  auto &rs = RSExtNodeOperation::GetInstance();
+  (void)(rs);
 }
 
 /**
@@ -43,10 +42,9 @@ HWTEST_F(RSExtNodeOperationTest, GetInstance001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSExtNodeOperationTest, CheckNeedToProcess001, TestSize.Level1)
-{
-    bool ret = RSExtNodeOperation::GetInstance().CheckNeedToProcess("test_id");
-    ASSERT_FALSE(ret);
+HWTEST_F(RSExtNodeOperationTest, CheckNeedToProcess001, TestSize.Level1) {
+  bool ret = RSExtNodeOperation::GetInstance().CheckNeedToProcess("test_id");
+  ASSERT_FALSE(ret);
 }
 
 /**
@@ -54,8 +52,8 @@ HWTEST_F(RSExtNodeOperationTest, CheckNeedToProcess001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSExtNodeOperationTest, ProcessRSSurfaceNode001, TestSize.Level1)
-{
-    RSExtNodeOperation::GetInstance().ProcessRSExtNode("test_id", 0x5555, 1.0f, 1.0f, nullptr);
+HWTEST_F(RSExtNodeOperationTest, ProcessRSSurfaceNode001, TestSize.Level1) {
+  RSExtNodeOperation::GetInstance().ProcessRSExtNode("test_id", 0x5555, 1.0f,
+                                                     1.0f, nullptr);
 }
 } // namespace OHOS::Rosen

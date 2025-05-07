@@ -15,33 +15,33 @@
 
 #include "api_policy_adapter.h"
 
-ApiPolicyAdapter::ApiPolicyAdapter()
-{
+ApiPolicyAdapter::ApiPolicyAdapter() {
 #ifndef __WIN32
-    handle = dlopen("/system/lib64/platformsdk/libapipolicy_client.z.so", RTLD_NOW);
-    if (!handle) {
-        return;
-    }
-    func = reinterpret_cast<CheckUrlFunc>(dlsym(handle, "CheckUrl"));
+  handle =
+      dlopen("/system/lib64/platformsdk/libapipolicy_client.z.so", RTLD_NOW);
+  if (!handle) {
+    return;
+  }
+  func = reinterpret_cast<CheckUrlFunc>(dlsym(handle, "CheckUrl"));
 #endif
 }
 
-ApiPolicyAdapter::~ApiPolicyAdapter()
-{
+ApiPolicyAdapter::~ApiPolicyAdapter() {
 #ifndef __WIN32
-    if (handle) {
-        dlclose(handle);
-        handle = nullptr;
-    }
+  if (handle) {
+    dlclose(handle);
+    handle = nullptr;
+  }
 #endif
 }
 
-int32_t ApiPolicyAdapter::CheckUrl(const std::string& bundleName, const std::string& domainType, const std::string& url)
-{
-    int32_t res = 0;
-    if (func == nullptr) {
-        return res;
-    }
-    res = func(bundleName, domainType, url);
+int32_t ApiPolicyAdapter::CheckUrl(const std::string &bundleName,
+                                   const std::string &domainType,
+                                   const std::string &url) {
+  int32_t res = 0;
+  if (func == nullptr) {
     return res;
+  }
+  res = func(bundleName, domainType, url);
+  return res;
 }

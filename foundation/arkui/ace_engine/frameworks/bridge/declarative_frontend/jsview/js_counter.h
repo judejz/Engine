@@ -28,18 +28,18 @@ namespace OHOS::Ace::Framework {
 
 class JSCounter : public JSContainerBase {
 public:
-    static void Create();
-    static void JSBind(BindingTarget globalObj);
-    static void JsOnInc(const JSCallbackInfo& args);
-    static void JsOnDec(const JSCallbackInfo& args);
-    static void JSHeight(const JSCallbackInfo& args);
-    static void JSWidth(const JSCallbackInfo& args);
-    static void JSControlWidth(const JSCallbackInfo& args);
-    static void JSStateChange(bool state);
-    static void SetSize(const JSCallbackInfo& args);
-    static void JsBackgroundColor(const JSCallbackInfo& args);
-    static void JsEnableDec(const JSCallbackInfo& args);
-    static void JsEnableInc(const JSCallbackInfo& args);
+  static void Create();
+  static void JSBind(BindingTarget globalObj);
+  static void JsOnInc(const JSCallbackInfo &args);
+  static void JsOnDec(const JSCallbackInfo &args);
+  static void JSHeight(const JSCallbackInfo &args);
+  static void JSWidth(const JSCallbackInfo &args);
+  static void JSControlWidth(const JSCallbackInfo &args);
+  static void JSStateChange(bool state);
+  static void SetSize(const JSCallbackInfo &args);
+  static void JsBackgroundColor(const JSCallbackInfo &args);
+  static void JsEnableDec(const JSCallbackInfo &args);
+  static void JsEnableInc(const JSCallbackInfo &args);
 };
 
 } // namespace OHOS::Ace::Framework

@@ -24,14 +24,15 @@
 
 namespace OHOS::Ace {
 class Context : public AceType {
-    DECLARE_ACE_TYPE(Context, AceType);
+  DECLARE_ACE_TYPE(Context, AceType);
 
 public:
-    Context() = default;
-    ~Context() override = default;
-    virtual void Parse(const std::string& contents) = 0;
-    static RefPtr<Context> CreateContext(bool isStage, const std::string& rootDir);
-    ACE_DISALLOW_COPY_AND_MOVE(Context);
+  Context() = default;
+  ~Context() override = default;
+  virtual void Parse(const std::string &contents) = 0;
+  static RefPtr<Context> CreateContext(bool isStage,
+                                       const std::string &rootDir);
+  ACE_DISALLOW_COPY_AND_MOVE(Context);
 };
 } // namespace OHOS::Ace
 

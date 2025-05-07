@@ -22,35 +22,23 @@
 
 namespace OHOS::Ace {
 class ACE_EXPORT PluginComponentTemplate final : public AceType {
-    DECLARE_ACE_TYPE(PluginComponentTemplate, AceType);
+  DECLARE_ACE_TYPE(PluginComponentTemplate, AceType);
 
 public:
-    PluginComponentTemplate() = default;
-    ~PluginComponentTemplate() override = default;
+  PluginComponentTemplate() = default;
+  ~PluginComponentTemplate() override = default;
 
-    const std::string& GetSource() const
-    {
-        return source_;
-    }
+  const std::string &GetSource() const { return source_; }
 
-    void SetSource(const std::string& source)
-    {
-        source_ = source;
-    }
+  void SetSource(const std::string &source) { source_ = source; }
 
-    const std::string& GetAbility() const
-    {
-        return ability_;
-    }
+  const std::string &GetAbility() const { return ability_; }
 
-    void SetAbility(const std::string& ability)
-    {
-        ability_ = ability;
-    }
+  void SetAbility(const std::string &ability) { ability_ = ability; }
 
 private:
-    std::string source_;
-    std::string ability_;
+  std::string source_;
+  std::string ability_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PLUGIN_PLUGIN_COMPONENT_TEMPLATE_H

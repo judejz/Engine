@@ -15,8 +15,8 @@
 
 #include "effect_chain_unittest.h"
 
-#include <iostream>
 #include <fstream>
+#include <iostream>
 
 #include "builder.h"
 #include "image_chain.h"
@@ -34,18 +34,19 @@ namespace Rosen {
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "EffectChainUnittest BuilderCreateFromConfigTest001 start";
-    /**
-     * @tc.steps: step1. Create a builder pointer
-     */
-    std::unique_ptr<Builder> builder = std::make_unique<Builder>();
-    /**
-     * @tc.steps: step2. Call createFromConfig to load file
-     */
-    ImageChain* imageChain = builder->CreateFromConfig("/cannot/find/config.json");
-    EXPECT_EQ(imageChain, nullptr);
+HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest001, TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "EffectChainUnittest BuilderCreateFromConfigTest001 start";
+  /**
+   * @tc.steps: step1. Create a builder pointer
+   */
+  std::unique_ptr<Builder> builder = std::make_unique<Builder>();
+  /**
+   * @tc.steps: step2. Call createFromConfig to load file
+   */
+  ImageChain *imageChain =
+      builder->CreateFromConfig("/cannot/find/config.json");
+  EXPECT_EQ(imageChain, nullptr);
 }
 
 /**
@@ -55,18 +56,18 @@ HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "EffectChainUnittest BuilderCreateFromConfigTest002 start";
-    /**
-     * @tc.steps: step1. Create a builder pointer
-     */
-    std::unique_ptr<Builder> builder = std::make_unique<Builder>();
-    /**
-     * @tc.steps: step2. Call createFromConfig to load file
-     */
-    ImageChain* imageChain = builder->CreateFromConfig("config.json");
-    EXPECT_EQ(imageChain, nullptr);
+HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest002, TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "EffectChainUnittest BuilderCreateFromConfigTest002 start";
+  /**
+   * @tc.steps: step1. Create a builder pointer
+   */
+  std::unique_ptr<Builder> builder = std::make_unique<Builder>();
+  /**
+   * @tc.steps: step2. Call createFromConfig to load file
+   */
+  ImageChain *imageChain = builder->CreateFromConfig("config.json");
+  EXPECT_EQ(imageChain, nullptr);
 }
 
 /**
@@ -76,18 +77,18 @@ HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "EffectChainUnittest BuilderCreateFromConfigTest003 start";
-    /**
-     * @tc.steps: step1. Create a builder pointer
-     */
-    std::unique_ptr<Builder> builder = std::make_unique<Builder>();
-    /**
-     * @tc.steps: step2. Call createFromConfig to load file
-     */
-    ImageChain* imageChain = builder->CreateFromConfig("");
-    EXPECT_EQ(imageChain, nullptr);
+HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest003, TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "EffectChainUnittest BuilderCreateFromConfigTest003 start";
+  /**
+   * @tc.steps: step1. Create a builder pointer
+   */
+  std::unique_ptr<Builder> builder = std::make_unique<Builder>();
+  /**
+   * @tc.steps: step2. Call createFromConfig to load file
+   */
+  ImageChain *imageChain = builder->CreateFromConfig("");
+  EXPECT_EQ(imageChain, nullptr);
 }
 
 /**
@@ -97,27 +98,28 @@ HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest003, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest004, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "EffectChainUnittest BuilderCreateFromConfigTest004 start";
-    /**
-     * @tc.steps: step1. Create a builder pointer
-     */
-    std::unique_ptr<Builder> builder = std::make_unique<Builder>();
-    /**
-     * @tc.steps: step2. Call createFromConfig to load file
-     */
-    const std::string jsonStr = R"({ "filters": [ { "type" : "Input", "name" : "myJPGInput", "params":
+HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest004, TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "EffectChainUnittest BuilderCreateFromConfigTest004 start";
+  /**
+   * @tc.steps: step1. Create a builder pointer
+   */
+  std::unique_ptr<Builder> builder = std::make_unique<Builder>();
+  /**
+   * @tc.steps: step2. Call createFromConfig to load file
+   */
+  const std::string jsonStr =
+      R"({ "filters": [ { "type" : "Input", "name" : "myJPGInput", "params":
         { "format": "png", "src": "/data/accounts/account_0/appdata/com.example.myapplication/files/
         milk.png" } } ], "connections" : [ { "from" : "myJPGInput", "to" : "myJPGOutput" } ] })";
-    std::ofstream outFile;
-    outFile.open("test.json");
-    outFile << jsonStr.c_str() << std::endl;
-    outFile.close();
+  std::ofstream outFile;
+  outFile.open("test.json");
+  outFile << jsonStr.c_str() << std::endl;
+  outFile.close();
 
-    ImageChain* imageChain = builder->CreateFromConfig("test.json");
-    EXPECT_TRUE(imageChain != nullptr);
-    system("rm -rf test.json");
+  ImageChain *imageChain = builder->CreateFromConfig("test.json");
+  EXPECT_TRUE(imageChain != nullptr);
+  system("rm -rf test.json");
 }
 
 /**
@@ -127,25 +129,26 @@ HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest004, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest005, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "EffectChainUnittest BuilderCreateFromConfigTest005 start";
-    /**
-     * @tc.steps: step1. Create a builder pointer
-     */
-    std::unique_ptr<Builder> builder = std::make_unique<Builder>();
-    /**
-     * @tc.steps: step2. Call createFromConfig to load file
-     */
-    const std::string jsonStr = R"({"connections" : [ { "from" : "myJPGInput", "to" : "myJPGOutput" } ] })";
-    std::ofstream outFile;
-    outFile.open("test.json");
-    outFile << jsonStr.c_str() << std::endl;
-    outFile.close();
+HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest005, TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "EffectChainUnittest BuilderCreateFromConfigTest005 start";
+  /**
+   * @tc.steps: step1. Create a builder pointer
+   */
+  std::unique_ptr<Builder> builder = std::make_unique<Builder>();
+  /**
+   * @tc.steps: step2. Call createFromConfig to load file
+   */
+  const std::string jsonStr =
+      R"({"connections" : [ { "from" : "myJPGInput", "to" : "myJPGOutput" } ] })";
+  std::ofstream outFile;
+  outFile.open("test.json");
+  outFile << jsonStr.c_str() << std::endl;
+  outFile.close();
 
-    ImageChain* imageChain = builder->CreateFromConfig("test.json");
-    EXPECT_EQ(imageChain, nullptr);
-    system("rm -rf test.json");
+  ImageChain *imageChain = builder->CreateFromConfig("test.json");
+  EXPECT_EQ(imageChain, nullptr);
+  system("rm -rf test.json");
 }
 
 /**
@@ -155,27 +158,28 @@ HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest005, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest006, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "EffectChainUnittest BuilderCreateFromConfigTest006 start";
-    /**
-     * @tc.steps: step1. Create a builder pointer
-     */
-    std::unique_ptr<Builder> builder = std::make_unique<Builder>();
-    /**
-     * @tc.steps: step2. Call createFromConfig to load file
-     */
-    const std::string jsonStr = R"({ "filters": [ { "type" : "Input", "name" : "myJPGInput", "params":
+HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest006, TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "EffectChainUnittest BuilderCreateFromConfigTest006 start";
+  /**
+   * @tc.steps: step1. Create a builder pointer
+   */
+  std::unique_ptr<Builder> builder = std::make_unique<Builder>();
+  /**
+   * @tc.steps: step2. Call createFromConfig to load file
+   */
+  const std::string jsonStr =
+      R"({ "filters": [ { "type" : "Input", "name" : "myJPGInput", "params":
         { "format": "png", "src": "/data/accounts/account_0/appdata/com.example.myapplication/files/
         milk.png" } } ] })";
-    std::ofstream outFile;
-    outFile.open("test.json");
-    outFile << jsonStr.c_str() << std::endl;
-    outFile.close();
+  std::ofstream outFile;
+  outFile.open("test.json");
+  outFile << jsonStr.c_str() << std::endl;
+  outFile.close();
 
-    ImageChain* imageChain = builder->CreateFromConfig("test.json");
-    EXPECT_EQ(imageChain, nullptr);
-    system("rm -rf test.json");
+  ImageChain *imageChain = builder->CreateFromConfig("test.json");
+  EXPECT_EQ(imageChain, nullptr);
+  system("rm -rf test.json");
 }
 
 /**
@@ -185,26 +189,27 @@ HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest006, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest007, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "EffectChainUnittest BuilderCreateFromConfigTest007 start";
-    /**
-     * @tc.steps: step1. Create a builder pointer
-     */
-    std::unique_ptr<Builder> builder = std::make_unique<Builder>();
-    /**
-     * @tc.steps: step2. Call createFromConfig to load file
-     */
-    const std::string jsonStr = R"({ "filters": [ { "type" : "Input", "name" : "myJPGInput"
+HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest007, TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "EffectChainUnittest BuilderCreateFromConfigTest007 start";
+  /**
+   * @tc.steps: step1. Create a builder pointer
+   */
+  std::unique_ptr<Builder> builder = std::make_unique<Builder>();
+  /**
+   * @tc.steps: step2. Call createFromConfig to load file
+   */
+  const std::string jsonStr =
+      R"({ "filters": [ { "type" : "Input", "name" : "myJPGInput"
         } ], "connections" : [ { "from" : "myJPGInput", "to" : "myJPGOutput" } ] })";
-    std::ofstream outFile;
-    outFile.open("test.json");
-    outFile << jsonStr.c_str() << std::endl;
-    outFile.close();
+  std::ofstream outFile;
+  outFile.open("test.json");
+  outFile << jsonStr.c_str() << std::endl;
+  outFile.close();
 
-    ImageChain* imageChain = builder->CreateFromConfig("test.json");
-    EXPECT_TRUE(imageChain != nullptr);
-    system("rm -rf test.json");
+  ImageChain *imageChain = builder->CreateFromConfig("test.json");
+  EXPECT_TRUE(imageChain != nullptr);
+  system("rm -rf test.json");
 }
 
 /**
@@ -214,27 +219,28 @@ HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest007, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest008, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "EffectChainUnittest BuilderCreateFromConfigTest008 start";
-    /**
-     * @tc.steps: step1. Create a builder pointer
-     */
-    std::unique_ptr<Builder> builder = std::make_unique<Builder>();
-    /**
-     * @tc.steps: step2. Call createFromConfig to load file
-     */
-    const std::string jsonStr = R"({ "filters": [ { "type" : "Input", "name" : "myJPGInput", "params":
+HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest008, TestSize.Level1) {
+  GTEST_LOG_(INFO)
+      << "EffectChainUnittest BuilderCreateFromConfigTest008 start";
+  /**
+   * @tc.steps: step1. Create a builder pointer
+   */
+  std::unique_ptr<Builder> builder = std::make_unique<Builder>();
+  /**
+   * @tc.steps: step2. Call createFromConfig to load file
+   */
+  const std::string jsonStr =
+      R"({ "filters": [ { "type" : "Input", "name" : "myJPGInput", "params":
         { "format": "png", "src": "/data/accounts/account_0/appdata/com.example.myapplication/files/
         milk.png" } } ], "connections" : [ {} ] })";
-    std::ofstream outFile;
-    outFile.open("test.json");
-    outFile << jsonStr.c_str() << std::endl;
-    outFile.close();
+  std::ofstream outFile;
+  outFile.open("test.json");
+  outFile << jsonStr.c_str() << std::endl;
+  outFile.close();
 
-    ImageChain* imageChain = builder->CreateFromConfig("test.json");
-    EXPECT_EQ(imageChain, nullptr);
-    system("rm -rf test.json");
+  ImageChain *imageChain = builder->CreateFromConfig("test.json");
+  EXPECT_EQ(imageChain, nullptr);
+  system("rm -rf test.json");
 }
 } // namespace Rosen
 } // namespace OHOS

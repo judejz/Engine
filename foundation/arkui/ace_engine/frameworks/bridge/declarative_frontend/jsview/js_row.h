@@ -22,37 +22,33 @@ namespace OHOS::Ace::Framework {
 
 class JSRow : public JSFlex {
 public:
-    static void Create(const JSCallbackInfo& info);
-    static void CreateWithWrap(const JSCallbackInfo& info);
-    static void JSBind(BindingTarget globalObj);
-    static void SetAlignItems(int32_t value);
-    static void SetJustifyContent(int32_t value);
-    static void SetReverse(const JSCallbackInfo& info);
+  static void Create(const JSCallbackInfo &info);
+  static void CreateWithWrap(const JSCallbackInfo &info);
+  static void JSBind(BindingTarget globalObj);
+  static void SetAlignItems(int32_t value);
+  static void SetJustifyContent(int32_t value);
+  static void SetReverse(const JSCallbackInfo &info);
 };
 
 class VerticalAlignDeclaration : public AlignDeclaration {
-    DECLARE_ACE_TYPE(VerticalAlignDeclaration, AlignDeclaration);
+  DECLARE_ACE_TYPE(VerticalAlignDeclaration, AlignDeclaration);
 
 public:
-    explicit VerticalAlignDeclaration(VerticalAlign align) : align_(align) {}
-    ~VerticalAlignDeclaration() override = default;
+  explicit VerticalAlignDeclaration(VerticalAlign align) : align_(align) {}
+  ~VerticalAlignDeclaration() override = default;
 
-    static void ConstructorCallback(const JSCallbackInfo& args);
-    static void DestructorCallback(VerticalAlignDeclaration* obj);
+  static void ConstructorCallback(const JSCallbackInfo &args);
+  static void DestructorCallback(VerticalAlignDeclaration *obj);
 
-    VerticalAlign GetVerticalAlign() const override
-    {
-        return align_;
-    }
+  VerticalAlign GetVerticalAlign() const override { return align_; }
 
-    DeclarationType GetDeclarationType() override
-    {
-        return DeclarationType::VERTICAL;
-    }
+  DeclarationType GetDeclarationType() override {
+    return DeclarationType::VERTICAL;
+  }
 
 private:
-    VerticalAlignDeclaration() = default;
-    VerticalAlign align_ { VerticalAlign::CENTER };
+  VerticalAlignDeclaration() = default;
+  VerticalAlign align_{VerticalAlign::CENTER};
 };
 
 } // namespace OHOS::Ace::Framework

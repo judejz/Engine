@@ -19,21 +19,20 @@
 #include "core/components_ng/pattern/checkbox/checkbox_accessibility_property.h"
 
 namespace OHOS::Ace::NG {
-class ToggleCheckBoxAccessibilityProperty : public CheckBoxAccessibilityProperty {
-    DECLARE_ACE_TYPE(ToggleCheckBoxAccessibilityProperty, CheckBoxAccessibilityProperty);
+class ToggleCheckBoxAccessibilityProperty
+    : public CheckBoxAccessibilityProperty {
+  DECLARE_ACE_TYPE(ToggleCheckBoxAccessibilityProperty,
+                   CheckBoxAccessibilityProperty);
 
 public:
-    ToggleCheckBoxAccessibilityProperty() = default;
+  ToggleCheckBoxAccessibilityProperty() = default;
 
-    ~ToggleCheckBoxAccessibilityProperty() override = default;
+  ~ToggleCheckBoxAccessibilityProperty() override = default;
 
-    std::string GetHintText() const override
-    {
-        return V2::CHECK_BOX_ETS_TAG;
-    }
+  std::string GetHintText() const override { return V2::CHECK_BOX_ETS_TAG; }
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(ToggleCheckBoxAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(ToggleCheckBoxAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

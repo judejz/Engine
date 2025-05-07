@@ -20,12 +20,12 @@
 
 namespace OHOS::Ace {
 class ACE_EXPORT FontChangeObserver : public virtual AceType {
-    DECLARE_ACE_TYPE(FontChangeObserver, AceType);
+  DECLARE_ACE_TYPE(FontChangeObserver, AceType);
 
 public:
-    FontChangeObserver() = default;
-    ~FontChangeObserver() override = default;
-    virtual void OnFontChanged() {}
+  FontChangeObserver() = default;
+  ~FontChangeObserver() override = default;
+  virtual void OnFontChanged() {}
 };
 } // namespace OHOS::Ace
 

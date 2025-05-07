@@ -26,53 +26,64 @@
 #include "sqlite3sym.h"
 #endif
 
-#include "net_stats_sqlite_statement.h"
 #include "net_stats_info.h"
+#include "net_stats_sqlite_statement.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
 class NetStatsDatabaseHelper {
 public:
-    using SqlCallback = sqlite3_callback;
-    explicit NetStatsDatabaseHelper(const std::string &path);
-    NetStatsDatabaseHelper() = delete;
-    ~NetStatsDatabaseHelper();
+  using SqlCallback = sqlite3_callback;
+  explicit NetStatsDatabaseHelper(const std::string &path);
+  NetStatsDatabaseHelper() = delete;
+  ~NetStatsDatabaseHelper();
 
-    int32_t CreateTable(const std::string &tableName, const std::string &tableInfo);
-    int32_t InsertData(const std::string &tableName, const std::string &paramList,
-                       const NetStatsInfo &info);
-    int32_t SelectData(std::vector<NetStatsInfo> &infos, const std::string &tableName, uint64_t start, uint64_t end);
-    int32_t SelectData(const uint32_t uid, uint64_t start, uint64_t end, std::vector<NetStatsInfo> &infos);
-    int32_t SelectData(const std::string &iface, uint64_t start, uint64_t end, std::vector<NetStatsInfo> &infos);
-    int32_t SelectData(const std::string &iface, const uint32_t uid, uint64_t start, uint64_t end,
-                       std::vector<NetStatsInfo> &infos);
-    int32_t QueryData(const std::string &tableName, const std::string &ident, uint64_t start, uint64_t end,
-                      std::vector<NetStatsInfo> &infos);
-    int32_t QueryData(const std::string &tableName, const uint32_t uid, const std::string &ident, uint64_t start,
-                      uint64_t end, std::vector<NetStatsInfo> &infos);
-    int32_t DeleteData(const std::string &tableName, uint64_t start, uint64_t end);
-    int32_t DeleteData(const std::string &tableName, uint64_t uid);
-    int32_t ClearData(const std::string &tableName);
-    int32_t Step(std::vector<NetStatsInfo> &infos);
-    int32_t ExecSql(const std::string &sql, void *recv, SqlCallback callback);
-    int32_t Upgrade();
+  int32_t CreateTable(const std::string &tableName,
+                      const std::string &tableInfo);
+  int32_t InsertData(const std::string &tableName, const std::string &paramList,
+                     const NetStatsInfo &info);
+  int32_t SelectData(std::vector<NetStatsInfo> &infos,
+                     const std::string &tableName, uint64_t start,
+                     uint64_t end);
+  int32_t SelectData(const uint32_t uid, uint64_t start, uint64_t end,
+                     std::vector<NetStatsInfo> &infos);
+  int32_t SelectData(const std::string &iface, uint64_t start, uint64_t end,
+                     std::vector<NetStatsInfo> &infos);
+  int32_t SelectData(const std::string &iface, const uint32_t uid,
+                     uint64_t start, uint64_t end,
+                     std::vector<NetStatsInfo> &infos);
+  int32_t QueryData(const std::string &tableName, const std::string &ident,
+                    uint64_t start, uint64_t end,
+                    std::vector<NetStatsInfo> &infos);
+  int32_t QueryData(const std::string &tableName, const uint32_t uid,
+                    const std::string &ident, uint64_t start, uint64_t end,
+                    std::vector<NetStatsInfo> &infos);
+  int32_t DeleteData(const std::string &tableName, uint64_t start,
+                     uint64_t end);
+  int32_t DeleteData(const std::string &tableName, uint64_t uid);
+  int32_t ClearData(const std::string &tableName);
+  int32_t Step(std::vector<NetStatsInfo> &infos);
+  int32_t ExecSql(const std::string &sql, void *recv, SqlCallback callback);
+  int32_t Upgrade();
 
 private:
-    enum TableVersion : int32_t {
-        Version_0 = 0,
-        Version_1,
-        Version_2,
-    };
+  enum TableVersion : int32_t {
+    Version_0 = 0,
+    Version_1,
+    Version_2,
+  };
 
 private:
-    int32_t Open(const std::string &path);
-    int32_t Close();
-    int32_t BindInt64(int32_t idx, uint64_t start, uint64_t end);
-    int32_t GetTableVersion(TableVersion &version, const std::string &tableName);
-    int32_t UpdateTableVersion(TableVersion version, const std::string &tableName);
-    int32_t ExecTableUpgrade(const std::string &tableName, TableVersion newVersion);
-    sqlite3 *sqlite_ = nullptr;
-    NetStatsSqliteStatement statement_;
+  int32_t Open(const std::string &path);
+  int32_t Close();
+  int32_t BindInt64(int32_t idx, uint64_t start, uint64_t end);
+  int32_t GetTableVersion(TableVersion &version, const std::string &tableName);
+  int32_t UpdateTableVersion(TableVersion version,
+                             const std::string &tableName);
+  int32_t ExecTableUpgrade(const std::string &tableName,
+                           TableVersion newVersion);
+  sqlite3 *sqlite_ = nullptr;
+  NetStatsSqliteStatement statement_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

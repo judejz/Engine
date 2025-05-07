@@ -22,23 +22,20 @@
 namespace OHOS::Ace::Framework {
 
 class DOMCanvas : public DOMNode {
-    DECLARE_ACE_TYPE(DOMCanvas, DOMNode);
+  DECLARE_ACE_TYPE(DOMCanvas, DOMNode);
 
 public:
-    DOMCanvas(NodeId nodeId, const std::string& nodeName);
-    ~DOMCanvas() override = default;
+  DOMCanvas(NodeId nodeId, const std::string &nodeName);
+  ~DOMCanvas() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override
-    {
-        return paintChild_;
-    }
+  RefPtr<Component> GetSpecializedComponent() override { return paintChild_; }
 
 protected:
-    void PrepareSpecializedComponent() override;
-    void ResetInitializedStyle() override;
+  void PrepareSpecializedComponent() override;
+  void ResetInitializedStyle() override;
 
 private:
-    RefPtr<CustomPaintComponent> paintChild_;
+  RefPtr<CustomPaintComponent> paintChild_;
 };
 
 } // namespace OHOS::Ace::Framework

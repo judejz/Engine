@@ -22,63 +22,67 @@
 #include "core/components_ng/pattern/button/toggle_button_pattern.h"
 
 namespace OHOS::Ace::NG {
-void ToggleButtonModelNG::Create(const std::string& tagName)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", tagName.c_str(), nodeId);
-    auto frameNode =
-        FrameNode::GetOrCreateFrameNode(tagName, nodeId, []() { return AceType::MakeRefPtr<ToggleButtonPattern>(); });
-    stack->Push(frameNode);
+void ToggleButtonModelNG::Create(const std::string &tagName) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", tagName.c_str(), nodeId);
+  auto frameNode = FrameNode::GetOrCreateFrameNode(tagName, nodeId, []() {
+    return AceType::MakeRefPtr<ToggleButtonPattern>();
+  });
+  stack->Push(frameNode);
 }
 
-void ToggleButtonModelNG::SetSelectedColor(const Color& selectedColor)
-{
-    ACE_UPDATE_PAINT_PROPERTY(ToggleButtonPaintProperty, SelectedColor, selectedColor);
+void ToggleButtonModelNG::SetSelectedColor(const Color &selectedColor) {
+  ACE_UPDATE_PAINT_PROPERTY(ToggleButtonPaintProperty, SelectedColor,
+                            selectedColor);
 }
 
-void ToggleButtonModelNG::SetIsOn(bool isOn)
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto eventHub = frameNode->GetEventHub<ToggleButtonEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->SetCurrentUIState(UI_STATE_SELECTED, isOn);
+void ToggleButtonModelNG::SetIsOn(bool isOn) {
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto eventHub = frameNode->GetEventHub<ToggleButtonEventHub>();
+  CHECK_NULL_VOID(eventHub);
+  eventHub->SetCurrentUIState(UI_STATE_SELECTED, isOn);
 
-    ACE_UPDATE_PAINT_PROPERTY(ToggleButtonPaintProperty, IsOn, isOn);
+  ACE_UPDATE_PAINT_PROPERTY(ToggleButtonPaintProperty, IsOn, isOn);
 }
 
-void ToggleButtonModelNG::SetBackgroundColor(const Color& backgroundColor, bool flag)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    CHECK_NULL_VOID(stack);
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    auto buttonPattern = stack->GetMainFrameNodePattern<ToggleButtonPattern>();
-    if (buttonPattern) {
-        if (flag) {
-            ACE_UPDATE_PAINT_PROPERTY(ToggleButtonPaintProperty, BackgroundColor, backgroundColor);
-        } else {
-            ACE_RESET_PAINT_PROPERTY_WITH_FLAG(ToggleButtonPaintProperty, BackgroundColor, PROPERTY_UPDATE_RENDER);
-        }
-        return;
+void ToggleButtonModelNG::SetBackgroundColor(const Color &backgroundColor,
+                                             bool flag) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  CHECK_NULL_VOID(stack);
+  auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+  CHECK_NULL_VOID(frameNode);
+  auto buttonPattern = stack->GetMainFrameNodePattern<ToggleButtonPattern>();
+  if (buttonPattern) {
+    if (flag) {
+      ACE_UPDATE_PAINT_PROPERTY(ToggleButtonPaintProperty, BackgroundColor,
+                                backgroundColor);
+    } else {
+      ACE_RESET_PAINT_PROPERTY_WITH_FLAG(
+          ToggleButtonPaintProperty, BackgroundColor, PROPERTY_UPDATE_RENDER);
     }
-    NG::ViewAbstract::SetBackgroundColor(backgroundColor);
+    return;
+  }
+  NG::ViewAbstract::SetBackgroundColor(backgroundColor);
 }
 
-void ToggleButtonModelNG::SetSelectedColor(FrameNode* frameNode, const Color& selectedColor)
-{
-    ACE_UPDATE_NODE_PAINT_PROPERTY(ToggleButtonPaintProperty, SelectedColor, selectedColor, frameNode);
+void ToggleButtonModelNG::SetSelectedColor(FrameNode *frameNode,
+                                           const Color &selectedColor) {
+  ACE_UPDATE_NODE_PAINT_PROPERTY(ToggleButtonPaintProperty, SelectedColor,
+                                 selectedColor, frameNode);
 }
 
-void ToggleButtonModelNG::SetBackgroundColor(FrameNode* frameNode, const Color& backgroundColor)
-{
-    CHECK_NULL_VOID(frameNode);
-    auto buttonPattern = AceType::DynamicCast<ToggleButtonPattern>(frameNode->GetPattern());
-    if (buttonPattern) {
-        ACE_UPDATE_NODE_PAINT_PROPERTY(ToggleButtonPaintProperty, BackgroundColor, backgroundColor, frameNode);
-        return;
-    }
-    NG::ViewAbstract::SetBackgroundColor(frameNode, backgroundColor);
+void ToggleButtonModelNG::SetBackgroundColor(FrameNode *frameNode,
+                                             const Color &backgroundColor) {
+  CHECK_NULL_VOID(frameNode);
+  auto buttonPattern =
+      AceType::DynamicCast<ToggleButtonPattern>(frameNode->GetPattern());
+  if (buttonPattern) {
+    ACE_UPDATE_NODE_PAINT_PROPERTY(ToggleButtonPaintProperty, BackgroundColor,
+                                   backgroundColor, frameNode);
+    return;
+  }
+  NG::ViewAbstract::SetBackgroundColor(frameNode, backgroundColor);
 }
 } // namespace OHOS::Ace::NG

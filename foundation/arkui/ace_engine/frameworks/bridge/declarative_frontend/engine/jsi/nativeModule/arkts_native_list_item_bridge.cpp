@@ -20,82 +20,89 @@ namespace OHOS::Ace::NG {
 constexpr int32_t NUM_0 = 0;
 constexpr int32_t NUM_1 = 1;
 
-ArkUINativeModuleValue ListItemBridge::SetListItemSelected(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(NUM_0);
-    Local<JSValueRef> secondArg = runtimeCallInfo->GetCallArgRef(NUM_1);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+ArkUINativeModuleValue
+ListItemBridge::SetListItemSelected(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(NUM_0);
+  Local<JSValueRef> secondArg = runtimeCallInfo->GetCallArgRef(NUM_1);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
 
-    bool selected = false;
-    if (secondArg->IsBoolean()) {
-        selected = secondArg->ToBoolean(vm)->Value();
-    }
-    GetArkUINodeModifiers()->getListItemModifier()->setListItemSelected(nativeNode, selected);
+  bool selected = false;
+  if (secondArg->IsBoolean()) {
+    selected = secondArg->ToBoolean(vm)->Value();
+  }
+  GetArkUINodeModifiers()->getListItemModifier()->setListItemSelected(
+      nativeNode, selected);
 
-    return panda::JSValueRef::Undefined(vm);
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue ListItemBridge::ResetListItemSelected(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+ArkUINativeModuleValue
+ListItemBridge::ResetListItemSelected(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getListItemModifier()->resetListItemSelected(
+      nativeNode);
+  return panda::JSValueRef::Undefined(vm);
+}
+
+ArkUINativeModuleValue
+ListItemBridge::SetSelectable(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(NUM_0);
+  Local<JSValueRef> secondArg = runtimeCallInfo->GetCallArgRef(NUM_1);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  if (!secondArg->IsUndefined() && secondArg->IsBoolean()) {
+    bool selectable = secondArg->ToBoolean(vm)->Value();
+    GetArkUINodeModifiers()->getListItemModifier()->setSelectable(nativeNode,
+                                                                  selectable);
+  }
+
+  return panda::JSValueRef::Undefined(vm);
+}
+
+ArkUINativeModuleValue
+ListItemBridge::ResetSelectable(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getListItemModifier()->resetSelectable(nativeNode);
+  return panda::JSValueRef::Undefined(vm);
+}
+
+ArkUINativeModuleValue
+ListItemBridge::SetSwipeAction(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Framework::JsiCallbackInfo info = Framework::JsiCallbackInfo(runtimeCallInfo);
+  // 2: argument count.
+  if (info.Length() != 2 || !(info[1]->IsObject())) {
     Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
     auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getListItemModifier()->resetListItemSelected(nativeNode);
+    GetArkUINodeModifiers()->getListItemModifier()->resetListItemSwipeAction(
+        nativeNode);
     return panda::JSValueRef::Undefined(vm);
+  }
+  JSListItem::ParseSwiperAction(
+      Framework::JSRef<Framework::JSObject>::Cast(info[1]),
+      info.GetExecutionContext());
+
+  return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue ListItemBridge::SetSelectable(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(NUM_0);
-    Local<JSValueRef> secondArg = runtimeCallInfo->GetCallArgRef(NUM_1);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    if (!secondArg->IsUndefined() && secondArg->IsBoolean()) {
-        bool selectable = secondArg->ToBoolean(vm)->Value();
-        GetArkUINodeModifiers()->getListItemModifier()->setSelectable(nativeNode, selectable);
-    }
-
-    return panda::JSValueRef::Undefined(vm);
-}
-
-ArkUINativeModuleValue ListItemBridge::ResetSelectable(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getListItemModifier()->resetSelectable(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
-}
-
-ArkUINativeModuleValue ListItemBridge::SetSwipeAction(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Framework::JsiCallbackInfo info = Framework::JsiCallbackInfo(runtimeCallInfo);
-    // 2: argument count.
-    if (info.Length() != 2 || !(info[1]->IsObject())) {
-        Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-        auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-        GetArkUINodeModifiers()->getListItemModifier()->resetListItemSwipeAction(nativeNode);
-        return panda::JSValueRef::Undefined(vm);
-    }
-    JSListItem::ParseSwiperAction(Framework::JSRef<Framework::JSObject>::Cast(info[1]), info.GetExecutionContext());
-
-    return panda::JSValueRef::Undefined(vm);
-}
-
-ArkUINativeModuleValue ListItemBridge::ResetSwipeAction(ArkUIRuntimeCallInfo* runtimeCallInfo)
-{
-    EcmaVM* vm = runtimeCallInfo->GetVM();
-    CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
-    auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getListItemModifier()->resetListItemSwipeAction(nativeNode);
-    return panda::JSValueRef::Undefined(vm);
+ArkUINativeModuleValue
+ListItemBridge::ResetSwipeAction(ArkUIRuntimeCallInfo *runtimeCallInfo) {
+  EcmaVM *vm = runtimeCallInfo->GetVM();
+  CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
+  Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
+  auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
+  GetArkUINodeModifiers()->getListItemModifier()->resetListItemSwipeAction(
+      nativeNode);
+  return panda::JSValueRef::Undefined(vm);
 }
 } // namespace OHOS::Ace::NG

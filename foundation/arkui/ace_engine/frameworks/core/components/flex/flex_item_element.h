@@ -21,17 +21,16 @@
 namespace OHOS::Ace {
 
 class FlexItemElement : public SoleChildElement {
-    DECLARE_ACE_TYPE(FlexItemElement, SoleChildElement);
+  DECLARE_ACE_TYPE(FlexItemElement, SoleChildElement);
 
 protected:
-    RefPtr<RenderNode> GetCachedRenderNode() override
-    {
-        auto context = GetContext().Upgrade();
-        if (context) {
-            return context->GetRenderFactory()->GetRenderFlexItemFactory()->Get();
-        }
-        return nullptr;
+  RefPtr<RenderNode> GetCachedRenderNode() override {
+    auto context = GetContext().Upgrade();
+    if (context) {
+      return context->GetRenderFactory()->GetRenderFlexItemFactory()->Get();
     }
+    return nullptr;
+  }
 };
 
 } // namespace OHOS::Ace

@@ -17,63 +17,54 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_XCOMPONENT_INNER_XCOMPONENT_CONTROLLER_H
 
 #include <functional>
-#include <string>
 #include <optional>
+#include <string>
 
 #include "interfaces/inner_api/xcomponent_controller/xcomponent_controller.h"
 
 namespace OHOS::Ace {
 enum class ImageAnalyzerState;
-using OnAnalyzedCallback = std::optional<std::function<void(ImageAnalyzerState)>>;
+using OnAnalyzedCallback =
+    std::optional<std::function<void(ImageAnalyzerState)>>;
 class InnerXComponentController : public OHOS::Ace::XComponentController {
 public:
-    InnerXComponentController() = default;
-    ~InnerXComponentController() override = default;
+  InnerXComponentController() = default;
+  ~InnerXComponentController() override = default;
 
-    using ConfigSurfaceImpl = std::function<void(uint32_t, uint32_t)>;
+  using ConfigSurfaceImpl = std::function<void(uint32_t, uint32_t)>;
 
-    std::string GetSurfaceId()
-    {
-        return surfaceId_;
+  std::string GetSurfaceId() { return surfaceId_; }
+
+  void SetSurfaceId(const std::string &surfaceId) { surfaceId_ = surfaceId; }
+
+  void ConfigSurface(uint32_t surfaceWidth, uint32_t surfaceHeight) {
+    if (configSurfaceImpl_) {
+      configSurfaceImpl_(surfaceWidth, surfaceHeight);
     }
+  }
 
-    void SetSurfaceId(const std::string& surfaceId)
-    {
-        surfaceId_ = surfaceId;
-    }
+  void SetConfigSurfaceImpl(ConfigSurfaceImpl &&ConfigSurfaceImpl) {
+    configSurfaceImpl_ = std::move(ConfigSurfaceImpl);
+  }
 
-    void ConfigSurface(uint32_t surfaceWidth, uint32_t surfaceHeight)
-    {
-        if (configSurfaceImpl_) {
-            configSurfaceImpl_(surfaceWidth, surfaceHeight);
-        }
-    }
+  virtual void GetLocalLocation(float &offsetX, float &offsetY) {}
+  virtual void GetSurfaceSize(float &surfaceWidth, float &surfaceHeight) {}
 
-    void SetConfigSurfaceImpl(ConfigSurfaceImpl&& ConfigSurfaceImpl)
-    {
-        configSurfaceImpl_ = std::move(ConfigSurfaceImpl);
-    }
-
-    virtual void GetLocalLocation(float& offsetX, float& offsetY) {}
-    virtual void GetSurfaceSize(float& surfaceWidth, float& surfaceHeight) {}
-
-    virtual void SetIdealSurfaceWidth(float surfaceWidth) {}
-    virtual void SetIdealSurfaceHeight(float surfaceHeight) {}
-    virtual void SetIdealSurfaceOffsetX(float offsetX) {}
-    virtual void SetIdealSurfaceOffsetY(float offsetY) {}
-    virtual void ClearIdealSurfaceOffset(bool isXAxis) {}
-    virtual void UpdateSurfaceBounds() {}
-    virtual void StartImageAnalyzer(void* config, OnAnalyzedCallback& onAnalyzed) {}
-    virtual void StopImageAnalyzer() {}
-    virtual void SetSurfaceRotation(bool isLock) {}
-    virtual bool GetSurfaceRotation()
-    {
-        return false;
-    }
+  virtual void SetIdealSurfaceWidth(float surfaceWidth) {}
+  virtual void SetIdealSurfaceHeight(float surfaceHeight) {}
+  virtual void SetIdealSurfaceOffsetX(float offsetX) {}
+  virtual void SetIdealSurfaceOffsetY(float offsetY) {}
+  virtual void ClearIdealSurfaceOffset(bool isXAxis) {}
+  virtual void UpdateSurfaceBounds() {}
+  virtual void StartImageAnalyzer(void *config,
+                                  OnAnalyzedCallback &onAnalyzed) {}
+  virtual void StopImageAnalyzer() {}
+  virtual void SetSurfaceRotation(bool isLock) {}
+  virtual bool GetSurfaceRotation() { return false; }
 
 private:
-    ConfigSurfaceImpl configSurfaceImpl_;
-    std::string surfaceId_;
+  ConfigSurfaceImpl configSurfaceImpl_;
+  std::string surfaceId_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_XCOMPONENT_INNER_XCOMPONENT_CONTROLLER_H

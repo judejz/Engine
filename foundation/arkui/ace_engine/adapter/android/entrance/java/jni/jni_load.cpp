@@ -16,40 +16,37 @@
 #include "jni.h"
 
 #include "adapter/android/entrance/java/jni/jni_environment.h"
-#include "base/log/log.h"
 #include "base/log/ace_trace.h"
+#include "base/log/log.h"
 #include "jni_app_mode_config.h"
 
 namespace {
 
-template<typename T>
-void DummyRelease(T*)
-{}
+template <typename T> void DummyRelease(T *) {}
 
 const jint RET_FAIL = -1;
 
-}
+} // namespace
 
 // This is called by the VM when the shared library is first loaded.
-jint JNI_OnLoad(JavaVM* vm, void*)
-{
-    if (vm == nullptr) {
-        LOGE("JNI Onload: JavaVm is null");
-        return RET_FAIL;
-    }
+jint JNI_OnLoad(JavaVM *vm, void *) {
+  if (vm == nullptr) {
+    LOGE("JNI Onload: JavaVm is null");
+    return RET_FAIL;
+  }
 
-    OHOS::Ace::AceScopedTrace aceScopedTrace("JNI_OnLoad");
-    std::shared_ptr<JavaVM> javaVm(vm, DummyRelease<JavaVM>);
-    if (!OHOS::Ace::Platform::JniEnvironment::GetInstance().Initialize(javaVm)) {
-        LOGE("JNI Onload: failed to initialize JniEnvironment");
-        return RET_FAIL;
-    }
+  OHOS::Ace::AceScopedTrace aceScopedTrace("JNI_OnLoad");
+  std::shared_ptr<JavaVM> javaVm(vm, DummyRelease<JavaVM>);
+  if (!OHOS::Ace::Platform::JniEnvironment::GetInstance().Initialize(javaVm)) {
+    LOGE("JNI Onload: failed to initialize JniEnvironment");
+    return RET_FAIL;
+  }
 
-    if (!OHOS::Ace::Platform::JniAppModeConfig::Register()) {
-        LOGE("JNI Onload: failed to register JniAppModeConfig");
-        return RET_FAIL;
-    }
+  if (!OHOS::Ace::Platform::JniAppModeConfig::Register()) {
+    LOGE("JNI Onload: failed to register JniAppModeConfig");
+    return RET_FAIL;
+  }
 
-    LOGI("JNI Onload: sharedlibrary has been loaded successsfully!");
-    return OHOS::Ace::Platform::JniEnvironment::GetInstance().Version();
+  LOGI("JNI Onload: sharedlibrary has been loaded successsfully!");
+  return OHOS::Ace::Platform::JniEnvironment::GetInstance().Version();
 }

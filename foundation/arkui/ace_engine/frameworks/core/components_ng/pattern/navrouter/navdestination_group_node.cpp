@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
+#include "core/components_ng/pattern/navrouter/navdestination_group_node.h"
 #include "core/common/container.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 #include "core/components_ng/pattern/navigation/navigation_title_util.h"
-#include "core/components_ng/pattern/navrouter/navdestination_group_node.h"
 #include "core/components_ng/pattern/navrouter/navdestination_context.h"
 #include "core/components_ng/pattern/navrouter/navdestination_layout_property.h"
 #include "core/components_ng/pattern/navrouter/navdestination_pattern.h"
@@ -24,124 +24,127 @@
 
 namespace OHOS::Ace::NG {
 
-NavDestinationGroupNode::~NavDestinationGroupNode()
-{
-    if (contentNode_) {
-        contentNode_->Clean();
-    }
+NavDestinationGroupNode::~NavDestinationGroupNode() {
+  if (contentNode_) {
+    contentNode_->Clean();
+  }
 }
 
 RefPtr<NavDestinationGroupNode> NavDestinationGroupNode::GetOrCreateGroupNode(
-    const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
-{
-    auto frameNode = GetFrameNode(tag, nodeId);
-    CHECK_NULL_RETURN(!frameNode, AceType::DynamicCast<NavDestinationGroupNode>(frameNode));
-    auto pattern = patternCreator ? patternCreator() : MakeRefPtr<Pattern>();
-    auto navDestinationNode = AceType::MakeRefPtr<NavDestinationGroupNode>(tag, nodeId, pattern);
-    navDestinationNode->InitializePatternAndContext();
-    ElementRegister::GetInstance()->AddUINode(navDestinationNode);
-    return navDestinationNode;
+    const std::string &tag, int32_t nodeId,
+    const std::function<RefPtr<Pattern>(void)> &patternCreator) {
+  auto frameNode = GetFrameNode(tag, nodeId);
+  CHECK_NULL_RETURN(!frameNode,
+                    AceType::DynamicCast<NavDestinationGroupNode>(frameNode));
+  auto pattern = patternCreator ? patternCreator() : MakeRefPtr<Pattern>();
+  auto navDestinationNode =
+      AceType::MakeRefPtr<NavDestinationGroupNode>(tag, nodeId, pattern);
+  navDestinationNode->InitializePatternAndContext();
+  ElementRegister::GetInstance()->AddUINode(navDestinationNode);
+  return navDestinationNode;
 }
 
-void NavDestinationGroupNode::AddChildToGroup(const RefPtr<UINode>& child, int32_t slot)
-{
-    auto pattern = AceType::DynamicCast<Pattern>(GetPattern());
-    CHECK_NULL_VOID(pattern);
-    auto contentNode = GetContentNode();
-    if (!contentNode) {
-        auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
-        ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::NAVDESTINATION_CONTENT_ETS_TAG, nodeId);
-        contentNode = FrameNode::GetOrCreateFrameNode(V2::NAVDESTINATION_CONTENT_ETS_TAG, nodeId,
-            []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
-        SetContentNode(contentNode);
-        AddChild(contentNode);
+void NavDestinationGroupNode::AddChildToGroup(const RefPtr<UINode> &child,
+                                              int32_t slot) {
+  auto pattern = AceType::DynamicCast<Pattern>(GetPattern());
+  CHECK_NULL_VOID(pattern);
+  auto contentNode = GetContentNode();
+  if (!contentNode) {
+    auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
+    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]",
+                            V2::NAVDESTINATION_CONTENT_ETS_TAG, nodeId);
+    contentNode = FrameNode::GetOrCreateFrameNode(
+        V2::NAVDESTINATION_CONTENT_ETS_TAG, nodeId,
+        []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
+    SetContentNode(contentNode);
+    AddChild(contentNode);
 
-        if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_ELEVEN)) {
-            auto navdestinationContentNode = AceType::DynamicCast<FrameNode>(contentNode);
-            SafeAreaExpandOpts opts = { .type = SAFE_AREA_TYPE_SYSTEM | SAFE_AREA_TYPE_CUTOUT,
-                .edges = SAFE_AREA_EDGE_ALL };
-            navdestinationContentNode->GetLayoutProperty()->UpdateSafeAreaExpandOpts(opts);
-        }
+    if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_ELEVEN)) {
+      auto navdestinationContentNode =
+          AceType::DynamicCast<FrameNode>(contentNode);
+      SafeAreaExpandOpts opts = {.type = SAFE_AREA_TYPE_SYSTEM |
+                                         SAFE_AREA_TYPE_CUTOUT,
+                                 .edges = SAFE_AREA_EDGE_ALL};
+      navdestinationContentNode->GetLayoutProperty()->UpdateSafeAreaExpandOpts(
+          opts);
     }
-    contentNode->AddChild(child, slot);
+  }
+  contentNode->AddChild(child, slot);
 }
 
-void NavDestinationGroupNode::DeleteChildFromGroup(int32_t slot)
-{
-    auto navDestination = GetContentNode();
-    CHECK_NULL_VOID(navDestination);
-    navDestination->RemoveChildAtIndex(slot);
+void NavDestinationGroupNode::DeleteChildFromGroup(int32_t slot) {
+  auto navDestination = GetContentNode();
+  CHECK_NULL_VOID(navDestination);
+  navDestination->RemoveChildAtIndex(slot);
 }
 
-void NavDestinationGroupNode::OnAttachToMainTree(bool recursive)
-{
-    if (!UseOffscreenProcess()) {
-        ProcessShallowBuilder();
-    }
-    FrameNode::OnAttachToMainTree(recursive);
-}
-
-void NavDestinationGroupNode::OnOffscreenProcess(bool recursive)
-{
+void NavDestinationGroupNode::OnAttachToMainTree(bool recursive) {
+  if (!UseOffscreenProcess()) {
     ProcessShallowBuilder();
-    FrameNode::OnOffscreenProcess(recursive);
+  }
+  FrameNode::OnAttachToMainTree(recursive);
 }
 
-void NavDestinationGroupNode::ProcessShallowBuilder()
-{
-    if (isCacheNode_) {
-        return;
-    }
-
-    TAG_LOGD(AceLogTag::ACE_NAVIGATION, "render navDestination content");
-    auto navDestinationPattern = GetPattern<NavDestinationPattern>();
-    CHECK_NULL_VOID(navDestinationPattern);
-    auto shallowBuilder = navDestinationPattern->GetShallowBuilder();
-    if (shallowBuilder && !shallowBuilder->IsExecuteDeepRenderDone()) {
-        auto eventHub = GetEventHub<NavDestinationEventHub>();
-        if (eventHub) {
-            auto ctx = navDestinationPattern->GetNavDestinationContext();
-            eventHub->FireOnReady(ctx);
-        }
-        shallowBuilder->ExecuteDeepRender();
-        GetLayoutProperty()->UpdatePropertyChangeFlag(PROPERTY_UPDATE_MEASURE);
-        AceType::DynamicCast<FrameNode>(contentNode_)
-            ->GetLayoutProperty()
-            ->UpdatePropertyChangeFlag(PROPERTY_UPDATE_MEASURE);
-    }
+void NavDestinationGroupNode::OnOffscreenProcess(bool recursive) {
+  ProcessShallowBuilder();
+  FrameNode::OnOffscreenProcess(recursive);
 }
 
-RefPtr<CustomNodeBase> NavDestinationGroupNode::GetNavDestinationCustomNode()
-{
-    return customNode_.Upgrade();
+void NavDestinationGroupNode::ProcessShallowBuilder() {
+  if (isCacheNode_) {
+    return;
+  }
+
+  TAG_LOGD(AceLogTag::ACE_NAVIGATION, "render navDestination content");
+  auto navDestinationPattern = GetPattern<NavDestinationPattern>();
+  CHECK_NULL_VOID(navDestinationPattern);
+  auto shallowBuilder = navDestinationPattern->GetShallowBuilder();
+  if (shallowBuilder && !shallowBuilder->IsExecuteDeepRenderDone()) {
+    auto eventHub = GetEventHub<NavDestinationEventHub>();
+    if (eventHub) {
+      auto ctx = navDestinationPattern->GetNavDestinationContext();
+      eventHub->FireOnReady(ctx);
+    }
+    shallowBuilder->ExecuteDeepRender();
+    GetLayoutProperty()->UpdatePropertyChangeFlag(PROPERTY_UPDATE_MEASURE);
+    AceType::DynamicCast<FrameNode>(contentNode_)
+        ->GetLayoutProperty()
+        ->UpdatePropertyChangeFlag(PROPERTY_UPDATE_MEASURE);
+  }
 }
 
-void NavDestinationGroupNode::SetNavDestinationMode(NavDestinationMode mode)
-{
-    mode_ = mode;
-    auto pattern = GetPattern<NavDestinationPattern>();
-    CHECK_NULL_VOID(pattern);
-    auto context = pattern->GetNavDestinationContext();
-    CHECK_NULL_VOID(context);
-    context->SetMode(mode);
+RefPtr<CustomNodeBase> NavDestinationGroupNode::GetNavDestinationCustomNode() {
+  return customNode_.Upgrade();
 }
 
-void NavDestinationGroupNode::ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
-{
-    FrameNode::ToJsonValue(json, filter);
-    /* no fixed attr below, just return */
-    if (filter.IsFastFilter()) {
-        return;
-    }
-    auto titleBarNode = DynamicCast<TitleBarNode>(titleBarNode_);
-    if (titleBarNode) {
-        std::string title = NavigationTitleUtil::GetTitleString(titleBarNode, GetPrevTitleIsCustomValue(false));
-        std::string subtitle = NavigationTitleUtil::GetSubtitleString(titleBarNode);
-        json->PutExtAttr("title", title.c_str(), filter);
-        json->PutExtAttr("subtitle", subtitle.c_str(), filter);
-    }
-    json->PutExtAttr("mode", mode_ == NavDestinationMode::DIALOG
-        ? "NavDestinationMode::DIALOG"
-        : "NavDestinationMode::STANDARD", filter);
+void NavDestinationGroupNode::SetNavDestinationMode(NavDestinationMode mode) {
+  mode_ = mode;
+  auto pattern = GetPattern<NavDestinationPattern>();
+  CHECK_NULL_VOID(pattern);
+  auto context = pattern->GetNavDestinationContext();
+  CHECK_NULL_VOID(context);
+  context->SetMode(mode);
+}
+
+void NavDestinationGroupNode::ToJsonValue(std::unique_ptr<JsonValue> &json,
+                                          const InspectorFilter &filter) const {
+  FrameNode::ToJsonValue(json, filter);
+  /* no fixed attr below, just return */
+  if (filter.IsFastFilter()) {
+    return;
+  }
+  auto titleBarNode = DynamicCast<TitleBarNode>(titleBarNode_);
+  if (titleBarNode) {
+    std::string title = NavigationTitleUtil::GetTitleString(
+        titleBarNode, GetPrevTitleIsCustomValue(false));
+    std::string subtitle = NavigationTitleUtil::GetSubtitleString(titleBarNode);
+    json->PutExtAttr("title", title.c_str(), filter);
+    json->PutExtAttr("subtitle", subtitle.c_str(), filter);
+  }
+  json->PutExtAttr("mode",
+                   mode_ == NavDestinationMode::DIALOG
+                       ? "NavDestinationMode::DIALOG"
+                       : "NavDestinationMode::STANDARD",
+                   filter);
 }
 } // namespace OHOS::Ace::NG

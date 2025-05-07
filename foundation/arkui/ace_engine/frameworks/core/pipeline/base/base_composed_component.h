@@ -26,43 +26,29 @@ using ComposeId = std::string;
 
 // A component can compose others components.
 class ACE_EXPORT BaseComposedComponent : public Component {
-    DECLARE_ACE_TYPE(BaseComposedComponent, Component);
+  DECLARE_ACE_TYPE(BaseComposedComponent, Component);
 
 public:
-    BaseComposedComponent(const ComposeId& id, const std::string& name) : id_(id), name_(name) {}
-    ~BaseComposedComponent() override = default;
+  BaseComposedComponent(const ComposeId &id, const std::string &name)
+      : id_(id), name_(name) {}
+  ~BaseComposedComponent() override = default;
 
-    const std::string& GetName() const
-    {
-        return name_;
-    }
+  const std::string &GetName() const { return name_; }
 
-    bool NeedUpdate() const
-    {
-        return needUpdate_;
-    }
+  bool NeedUpdate() const { return needUpdate_; }
 
-    void MarkNeedUpdate()
-    {
-        needUpdate_ = true;
-    }
+  void MarkNeedUpdate() { needUpdate_ = true; }
 
-    void ClearNeedUpdate()
-    {
-        needUpdate_ = false;
-    }
+  void ClearNeedUpdate() { needUpdate_ = false; }
 
-    const ComposeId& GetId() const
-    {
-        return id_;
-    }
+  const ComposeId &GetId() const { return id_; }
 
 protected:
-    ComposeId id_;
+  ComposeId id_;
 
 private:
-    std::string name_;
-    bool needUpdate_ = false;
+  std::string name_;
+  bool needUpdate_ = false;
 };
 
 } // namespace OHOS::Ace

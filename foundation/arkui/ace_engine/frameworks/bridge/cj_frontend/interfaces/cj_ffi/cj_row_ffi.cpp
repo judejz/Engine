@@ -25,61 +25,50 @@ using namespace OHOS::Ace::Framework;
 
 namespace {
 const std::vector<FlexAlign> FLEX_ALIGNS = {
-    FlexAlign::AUTO,
-    FlexAlign::FLEX_START,
-    FlexAlign::CENTER,
-    FlexAlign::FLEX_END,
-    FlexAlign::SPACE_BETWEEN,
-    FlexAlign::SPACE_AROUND,
-    FlexAlign::SPACE_EVENLY
-};
+    FlexAlign::AUTO,        FlexAlign::FLEX_START,    FlexAlign::CENTER,
+    FlexAlign::FLEX_END,    FlexAlign::SPACE_BETWEEN, FlexAlign::SPACE_AROUND,
+    FlexAlign::SPACE_EVENLY};
 } // namespace
 
 extern "C" {
-void FfiOHOSAceFrameworkRowCreate()
-{
-    RowModel::GetInstance()->CreateWithWrap();
-    return;
+void FfiOHOSAceFrameworkRowCreate() {
+  RowModel::GetInstance()->CreateWithWrap();
+  return;
 }
 
-void FfiOHOSAceFrameworkRowCreateWithSpace(double space, int32_t unit)
-{
-    Dimension spaceDime(space, static_cast<DimensionUnit>(unit));
-    Dimension value(space, static_cast<DimensionUnit>(unit));
-    RowModel::GetInstance()->Create(value, nullptr, "");
-    return;
+void FfiOHOSAceFrameworkRowCreateWithSpace(double space, int32_t unit) {
+  Dimension spaceDime(space, static_cast<DimensionUnit>(unit));
+  Dimension value(space, static_cast<DimensionUnit>(unit));
+  RowModel::GetInstance()->Create(value, nullptr, "");
+  return;
 }
 
-void FfiOHOSAceFrameworkRowSetAlignItems(int32_t alignItems)
-{
-    if (!Utils::CheckParamsValid(alignItems, FLEX_ALIGNS.size())) {
-        LOGE("invalid value for align item");
-        return;
-    }
-    RowModel::GetInstance()->SetAlignItems(FLEX_ALIGNS[alignItems]);
+void FfiOHOSAceFrameworkRowSetAlignItems(int32_t alignItems) {
+  if (!Utils::CheckParamsValid(alignItems, FLEX_ALIGNS.size())) {
+    LOGE("invalid value for align item");
+    return;
+  }
+  RowModel::GetInstance()->SetAlignItems(FLEX_ALIGNS[alignItems]);
 }
 
-void FfiOHOSAceFrameworkRowSetJustifyContent(int32_t justifyContent)
-{
-    if (!Utils::CheckParamsValid(justifyContent, FLEX_ALIGNS.size())) {
-        LOGE("invalid value for justifyContent");
-        return;
-    }
-    RowModel::GetInstance()->SetJustifyContent(FLEX_ALIGNS[justifyContent]);
+void FfiOHOSAceFrameworkRowSetJustifyContent(int32_t justifyContent) {
+  if (!Utils::CheckParamsValid(justifyContent, FLEX_ALIGNS.size())) {
+    LOGE("invalid value for justifyContent");
     return;
+  }
+  RowModel::GetInstance()->SetJustifyContent(FLEX_ALIGNS[justifyContent]);
+  return;
 }
 
-void FfiOHOSAceFrameworkRowSetHeight(double height, int32_t unit)
-{
-    FfiOHOSAceFrameworkViewAbstractSetHeight(height, unit);
-    FlexModel::GetInstance()->SetHasHeight();
-    return;
+void FfiOHOSAceFrameworkRowSetHeight(double height, int32_t unit) {
+  FfiOHOSAceFrameworkViewAbstractSetHeight(height, unit);
+  FlexModel::GetInstance()->SetHasHeight();
+  return;
 }
 
-void FfiOHOSAceFrameworkRowSetWidth(double width, int32_t unit)
-{
-    FfiOHOSAceFrameworkViewAbstractSetWidth(width, unit);
-    FlexModel::GetInstance()->SetHasWidth();
-    return;
+void FfiOHOSAceFrameworkRowSetWidth(double width, int32_t unit) {
+  FfiOHOSAceFrameworkViewAbstractSetWidth(width, unit);
+  FlexModel::GetInstance()->SetHasWidth();
+  return;
 }
 }

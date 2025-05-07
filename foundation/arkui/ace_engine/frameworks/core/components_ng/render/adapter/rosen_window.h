@@ -40,93 +40,83 @@ namespace OHOS::Ace::NG {
 
 class RosenWindow : public Window {
 public:
-    RosenWindow(const OHOS::sptr<OHOS::Rosen::Window>& window, RefPtr<TaskExecutor> taskExecutor, int32_t id);
-    ~RosenWindow() override = default;
+  RosenWindow(const OHOS::sptr<OHOS::Rosen::Window> &window,
+              RefPtr<TaskExecutor> taskExecutor, int32_t id);
+  ~RosenWindow() override = default;
 
-    void RequestFrame() override;
+  void RequestFrame() override;
 
-    void Init() override;
+  void Init() override;
 
-    void Destroy() override;
+  void Destroy() override;
 
-    void SetRootRenderNode(const RefPtr<RenderNode>& root) override {}
+  void SetRootRenderNode(const RefPtr<RenderNode> &root) override {}
 
-    void SetRootFrameNode(const RefPtr<NG::FrameNode>& root) override;
+  void SetRootFrameNode(const RefPtr<NG::FrameNode> &root) override;
 
-    void FlushFrameRate(int32_t rate, int32_t animatorExpectedFrameRate, int32_t rateType) override;
+  void FlushFrameRate(int32_t rate, int32_t animatorExpectedFrameRate,
+                      int32_t rateType) override;
 
-    std::shared_ptr<Rosen::RSUIDirector> GetRSUIDirector() const override
-    {
-        return rsUIDirector_;
-    }
+  std::shared_ptr<Rosen::RSUIDirector> GetRSUIDirector() const override {
+    return rsUIDirector_;
+  }
 
-    sptr<Rosen::Window> GetRSWindow() const
-    {
-        return rsWindow_;
-    }
+  sptr<Rosen::Window> GetRSWindow() const { return rsWindow_; }
 
-    void RecordFrameTime(uint64_t timeStamp, const std::string& name) override;
+  void RecordFrameTime(uint64_t timeStamp, const std::string &name) override;
 
-    void FlushTasks() override;
+  void FlushTasks() override;
 
-    void SetTaskRunner(RefPtr<TaskExecutor> taskExecutor, int32_t id);
+  void SetTaskRunner(RefPtr<TaskExecutor> taskExecutor, int32_t id);
 
-    bool FlushAnimation(uint64_t timeStamp) override
-    {
-        int64_t vsyncPeriod = GetVSyncPeriod();
-        return rsUIDirector_->FlushAnimation(timeStamp, vsyncPeriod);
-    }
+  bool FlushAnimation(uint64_t timeStamp) override {
+    int64_t vsyncPeriod = GetVSyncPeriod();
+    return rsUIDirector_->FlushAnimation(timeStamp, vsyncPeriod);
+  }
 
-    void FlushAnimationStartTime(uint64_t timeStamp) override
-    {
-        rsUIDirector_->FlushAnimationStartTime(timeStamp);
-    }
+  void FlushAnimationStartTime(uint64_t timeStamp) override {
+    rsUIDirector_->FlushAnimationStartTime(timeStamp);
+  }
 
-    void FlushModifier() override
-    {
-        rsUIDirector_->FlushModifier();
-    }
+  void FlushModifier() override { rsUIDirector_->FlushModifier(); }
 
-    bool HasUIRunningAnimation() override
-    {
-        return rsUIDirector_->HasUIRunningAnimation();
-    }
+  bool HasUIRunningAnimation() override {
+    return rsUIDirector_->HasUIRunningAnimation();
+  }
 
-    void OnShow() override;
-    void OnHide() override;
+  void OnShow() override;
+  void OnHide() override;
 
-    void SetDrawTextAsBitmap(bool useBitmap) override;
+  void SetDrawTextAsBitmap(bool useBitmap) override;
 
-    float GetRefreshRate() const override;
+  float GetRefreshRate() const override;
 
-    void SetKeepScreenOn(bool keepScreenOn) override;
+  void SetKeepScreenOn(bool keepScreenOn) override;
 
-    int64_t GetVSyncPeriod() const override;
+  int64_t GetVSyncPeriod() const override;
 
-    std::string GetWindowName() const override;
+  std::string GetWindowName() const override;
 
-    int32_t GetCurrentRefreshRateMode() const override
-    {
-        return rsUIDirector_->GetCurrentRefreshRateMode();
-    }
+  int32_t GetCurrentRefreshRateMode() const override {
+    return rsUIDirector_->GetCurrentRefreshRateMode();
+  }
 
-    int32_t GetAnimateExpectedRate() const override
-    {
-        return rsUIDirector_->GetAnimateExpectedRate();
-    }
-    void SetUiDvsyncSwitch(bool vsyncSwitch) override;
+  int32_t GetAnimateExpectedRate() const override {
+    return rsUIDirector_->GetAnimateExpectedRate();
+  }
+  void SetUiDvsyncSwitch(bool vsyncSwitch) override;
 
-    void OnVsync(uint64_t nanoTimestamp, uint32_t frameCount) override;
+  void OnVsync(uint64_t nanoTimestamp, uint32_t frameCount) override;
 
 private:
-    OHOS::sptr<OHOS::Rosen::Window> rsWindow_;
-    WeakPtr<TaskExecutor> taskExecutor_;
-    int32_t id_ = 0;
-    std::shared_ptr<OHOS::Rosen::RSUIDirector> rsUIDirector_;
-    std::shared_ptr<OHOS::Rosen::VsyncCallback> vsyncCallback_;
-    bool isFirstRequestVsync_ = true;
+  OHOS::sptr<OHOS::Rosen::Window> rsWindow_;
+  WeakPtr<TaskExecutor> taskExecutor_;
+  int32_t id_ = 0;
+  std::shared_ptr<OHOS::Rosen::RSUIDirector> rsUIDirector_;
+  std::shared_ptr<OHOS::Rosen::VsyncCallback> vsyncCallback_;
+  bool isFirstRequestVsync_ = true;
 
-    ACE_DISALLOW_COPY_AND_MOVE(RosenWindow);
+  ACE_DISALLOW_COPY_AND_MOVE(RosenWindow);
 };
 
 } // namespace OHOS::Ace::NG

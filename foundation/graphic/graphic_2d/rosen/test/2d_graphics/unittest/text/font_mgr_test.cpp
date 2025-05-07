@@ -16,9 +16,9 @@
 #include <cstddef>
 #include <fstream>
 
-#include "gtest/gtest.h"
 #include "impl_factory.h"
 #include "impl_interface/font_mgr_impl.h"
+#include "gtest/gtest.h"
 
 #include "text/font_mgr.h"
 
@@ -30,10 +30,10 @@ namespace Rosen {
 namespace Drawing {
 class FontMgrTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void FontMgrTest::SetUpTestCase() {}
@@ -47,12 +47,12 @@ void FontMgrTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(FontMgrTest, LoadDynamicFont002, TestSize.Level1)
-{
-    std::shared_ptr<FontMgr> FontMgr = FontMgr::CreateDynamicFontMgr();
-    std::vector<uint8_t> emptyFontData;
-    Typeface* typeface = FontMgr->LoadDynamicFont("EmptyFont", emptyFontData.data(), emptyFontData.size());
-    ASSERT_TRUE(typeface == nullptr);
+HWTEST_F(FontMgrTest, LoadDynamicFont002, TestSize.Level1) {
+  std::shared_ptr<FontMgr> FontMgr = FontMgr::CreateDynamicFontMgr();
+  std::vector<uint8_t> emptyFontData;
+  Typeface *typeface = FontMgr->LoadDynamicFont(
+      "EmptyFont", emptyFontData.data(), emptyFontData.size());
+  ASSERT_TRUE(typeface == nullptr);
 }
 
 /**
@@ -62,15 +62,15 @@ HWTEST_F(FontMgrTest, LoadDynamicFont002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(FontMgrTest, MatchFamilyStyleCharacter001, TestSize.Level1)
-{
-    std::shared_ptr<FontMgr> FontMgr = FontMgr::CreateDefaultFontMgr();
-    FontStyle fontStyle;
-    const char* bcp47[] = { "en-US" };
-    int bcp47Count = 1;
-    int32_t character = 'A';
-    Typeface* typeface = FontMgr->MatchFamilyStyleCharacter("serif", fontStyle, bcp47, bcp47Count, character);
-    ASSERT_TRUE(typeface != nullptr);
+HWTEST_F(FontMgrTest, MatchFamilyStyleCharacter001, TestSize.Level1) {
+  std::shared_ptr<FontMgr> FontMgr = FontMgr::CreateDefaultFontMgr();
+  FontStyle fontStyle;
+  const char *bcp47[] = {"en-US"};
+  int bcp47Count = 1;
+  int32_t character = 'A';
+  Typeface *typeface = FontMgr->MatchFamilyStyleCharacter(
+      "serif", fontStyle, bcp47, bcp47Count, character);
+  ASSERT_TRUE(typeface != nullptr);
 }
 
 /**
@@ -79,12 +79,11 @@ HWTEST_F(FontMgrTest, MatchFamilyStyleCharacter001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(FontMgrTest, MatchFamily002, TestSize.Level1)
-{
-    std::shared_ptr<FontMgr> FontMgr = FontMgr::CreateDefaultFontMgr();
-    const char* familyName = "serif";
-    FontStyleSet* fontStyleSet = FontMgr->MatchFamily(familyName);
-    ASSERT_TRUE(fontStyleSet != nullptr);
+HWTEST_F(FontMgrTest, MatchFamily002, TestSize.Level1) {
+  std::shared_ptr<FontMgr> FontMgr = FontMgr::CreateDefaultFontMgr();
+  const char *familyName = "serif";
+  FontStyleSet *fontStyleSet = FontMgr->MatchFamily(familyName);
+  ASSERT_TRUE(fontStyleSet != nullptr);
 }
 
 /**
@@ -93,11 +92,10 @@ HWTEST_F(FontMgrTest, MatchFamily002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(FontMgrTest, CountFamilies001, TestSize.Level1)
-{
-    std::shared_ptr<FontMgr> FontMgr = FontMgr::CreateDefaultFontMgr();
-    int familyCount = FontMgr->CountFamilies();
-    ASSERT_GE(familyCount, 0);
+HWTEST_F(FontMgrTest, CountFamilies001, TestSize.Level1) {
+  std::shared_ptr<FontMgr> FontMgr = FontMgr::CreateDefaultFontMgr();
+  int familyCount = FontMgr->CountFamilies();
+  ASSERT_GE(familyCount, 0);
 }
 
 /**
@@ -106,12 +104,11 @@ HWTEST_F(FontMgrTest, CountFamilies001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(FontMgrTest, GetFamilyName001, TestSize.Level1)
-{
-    std::shared_ptr<FontMgr> FontMgr = FontMgr::CreateDefaultFontMgr();
-    std::string familyName;
-    FontMgr->GetFamilyName(0, familyName);
-    ASSERT_TRUE(familyName.length() > 0);
+HWTEST_F(FontMgrTest, GetFamilyName001, TestSize.Level1) {
+  std::shared_ptr<FontMgr> FontMgr = FontMgr::CreateDefaultFontMgr();
+  std::string familyName;
+  FontMgr->GetFamilyName(0, familyName);
+  ASSERT_TRUE(familyName.length() > 0);
 }
 
 /**
@@ -120,12 +117,11 @@ HWTEST_F(FontMgrTest, GetFamilyName001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I91F9L
  */
-HWTEST_F(FontMgrTest, CreateStyleSet001, TestSize.Level1)
-{
-    std::shared_ptr<FontMgr> FontMgr = FontMgr::CreateDefaultFontMgr();
-    ASSERT_TRUE(FontMgr != nullptr);
-    FontStyleSet* fontStyleSet = FontMgr->CreateStyleSet(0);
-    ASSERT_TRUE(fontStyleSet != nullptr);
+HWTEST_F(FontMgrTest, CreateStyleSet001, TestSize.Level1) {
+  std::shared_ptr<FontMgr> FontMgr = FontMgr::CreateDefaultFontMgr();
+  ASSERT_TRUE(FontMgr != nullptr);
+  FontStyleSet *fontStyleSet = FontMgr->CreateStyleSet(0);
+  ASSERT_TRUE(fontStyleSet != nullptr);
 }
 } // namespace Drawing
 } // namespace Rosen

@@ -18,32 +18,34 @@
 
 #include <map>
 
-#include "core/components/theme/theme_style.h"
 #include "core/components/theme/resource_adapter.h"
+#include "core/components/theme/theme_style.h"
 
 namespace OHOS::Ace {
 class ResourceThemeStyle : public ThemeStyle {
-    DECLARE_ACE_TYPE(ResourceThemeStyle, ThemeStyle);
+  DECLARE_ACE_TYPE(ResourceThemeStyle, ThemeStyle);
 
 public:
-    friend class ResourceAdapterImpl;
-    friend class ResourceAdapterImplV2;
-    using RawAttrMap = std::map<std::string, std::string>;
-    using RawPatternMap = std::map<std::string, RawAttrMap>;
+  friend class ResourceAdapterImpl;
+  friend class ResourceAdapterImplV2;
+  using RawAttrMap = std::map<std::string, std::string>;
+  using RawPatternMap = std::map<std::string, RawAttrMap>;
 
-    explicit ResourceThemeStyle(RefPtr<ResourceAdapter> resAdapter) : resAdapter_(resAdapter) {};
-    ~ResourceThemeStyle() override = default;
+  explicit ResourceThemeStyle(RefPtr<ResourceAdapter> resAdapter)
+      : resAdapter_(resAdapter){};
+  ~ResourceThemeStyle() override = default;
 
-    void ParseContent() override;
+  void ParseContent() override;
 
 protected:
-    void OnParseStyle();
-    void OnParseResourceMedia(const std::string& attrName, const std::string& attrValue);
+  void OnParseStyle();
+  void OnParseResourceMedia(const std::string &attrName,
+                            const std::string &attrValue);
 
 private:
-    RawAttrMap rawAttrs_; // key and value read from global resource api.
-    RawPatternMap patternAttrs_;
-    RefPtr<ResourceAdapter> resAdapter_;
+  RawAttrMap rawAttrs_; // key and value read from global resource api.
+  RawPatternMap patternAttrs_;
+  RefPtr<ResourceAdapter> resAdapter_;
 };
 } // namespace OHOS::Ace
 

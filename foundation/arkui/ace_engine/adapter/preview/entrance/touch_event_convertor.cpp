@@ -16,10 +16,12 @@
 #include "frameworks/core/interfaces/native/node/touch_event_convertor.h"
 
 namespace OHOS::Ace::NG {
-TouchEvent ConvertToTouchEvent(const std::shared_ptr<MMI::PointerEvent>& srcPointerEvent)
-{
-    return {};
+TouchEvent
+ConvertToTouchEvent(const std::shared_ptr<MMI::PointerEvent> &srcPointerEvent) {
+  return {};
 }
 
-void ConvertToMouseEvent(MouseEvent& mouseEvent, const std::shared_ptr<MMI::PointerEvent>& srcPointerEvent) {}
-}
+void ConvertToMouseEvent(
+    MouseEvent &mouseEvent,
+    const std::shared_ptr<MMI::PointerEvent> &srcPointerEvent) {}
+} // namespace OHOS::Ace::NG

@@ -23,23 +23,22 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT WrapElement : public FlexElement {
-    DECLARE_ACE_TYPE(WrapElement, FlexElement);
+  DECLARE_ACE_TYPE(WrapElement, FlexElement);
 
 public:
-    RefPtr<RenderNode> GetCachedRenderNode() override
-    {
-        auto context = GetContext().Upgrade();
-        if (context) {
-            return context->GetRenderFactory()->GetRenderWrapFactory()->Get();
-        }
-        return nullptr;
+  RefPtr<RenderNode> GetCachedRenderNode() override {
+    auto context = GetContext().Upgrade();
+    if (context) {
+      return context->GetRenderFactory()->GetRenderWrapFactory()->Get();
     }
-    void Update() override;
-    bool RequestNextFocus(bool vertical, bool reverse, const Rect& rect) override;
+    return nullptr;
+  }
+  void Update() override;
+  bool RequestNextFocus(bool vertical, bool reverse, const Rect &rect) override;
 
 private:
-    WrapDirection direction_ = WrapDirection::HORIZONTAL;
-    bool dialogStretch_ = false;
+  WrapDirection direction_ = WrapDirection::HORIZONTAL;
+  bool dialogStretch_ = false;
 };
 
 } // namespace OHOS::Ace

@@ -12,37 +12,41 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #include "pointer_luminance_callback_proxy.h"
- 
+
 #include <message_option.h>
 #include <message_parcel.h>
- 
+
 namespace OHOS {
 namespace Rosen {
-RSPointerLuminanceChangeCallbackProxy::RSPointerLuminanceChangeCallbackProxy(const sptr<IRemoteObject>& impl)
-    : IRemoteProxy<RSIPointerLuminanceChangeCallback>(impl)
-{
-}
- 
-void RSPointerLuminanceChangeCallbackProxy::OnPointerLuminanceChanged(int32_t brightness)
-{
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
- 
-    if (!data.WriteInterfaceToken(RSIPointerLuminanceChangeCallback::GetDescriptor())) {
-        return;
-    }
- 
-    data.WriteInt32(brightness);
- 
-    option.SetFlags(MessageOption::TF_ASYNC);
-    uint32_t code = static_cast<uint32_t>(RSIPointerLuminanceChangeCallbackInterfaceCode::ON_POINTER_LUMINANCE_CHANGED);
-    int32_t err = Remote()->SendRequest(code, data, reply, option);
-    if (err != NO_ERROR) {
-        ROSEN_LOGE("RSPointerLuminanceChangeCallbackProxy::OnPointerLuminanceChanged error = %{public}d", err);
-    }
+RSPointerLuminanceChangeCallbackProxy::RSPointerLuminanceChangeCallbackProxy(
+    const sptr<IRemoteObject> &impl)
+    : IRemoteProxy<RSIPointerLuminanceChangeCallback>(impl) {}
+
+void RSPointerLuminanceChangeCallbackProxy::OnPointerLuminanceChanged(
+    int32_t brightness) {
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+
+  if (!data.WriteInterfaceToken(
+          RSIPointerLuminanceChangeCallback::GetDescriptor())) {
+    return;
+  }
+
+  data.WriteInt32(brightness);
+
+  option.SetFlags(MessageOption::TF_ASYNC);
+  uint32_t code =
+      static_cast<uint32_t>(RSIPointerLuminanceChangeCallbackInterfaceCode::
+                                ON_POINTER_LUMINANCE_CHANGED);
+  int32_t err = Remote()->SendRequest(code, data, reply, option);
+  if (err != NO_ERROR) {
+    ROSEN_LOGE("RSPointerLuminanceChangeCallbackProxy::"
+               "OnPointerLuminanceChanged error = %{public}d",
+               err);
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

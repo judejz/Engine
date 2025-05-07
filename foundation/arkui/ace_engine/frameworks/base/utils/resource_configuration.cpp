@@ -26,63 +26,60 @@ const std::string COLOR_MODE_LIGHT = "light";
 const std::string COLOR_MODE_DARK = "dark";
 const std::string CONFIGURATION_FONT_RATIO = "fontScale";
 
-void AddFlag(uint32_t& flags, uint32_t flag)
-{
-    flags |= flag;
-}
+void AddFlag(uint32_t &flags, uint32_t flag) { flags |= flag; }
 
 } // namespace
 
-bool ResourceConfiguration::ParseJsonColorMode(const std::unique_ptr<JsonValue>& jsonConfig, uint32_t& updateFlags)
-{
-    if (!jsonConfig->Contains(CONFIGURATION_COLOR_MODE)) {
-        return false;
-    }
-    auto jsonColorMode = jsonConfig->GetValue(CONFIGURATION_COLOR_MODE);
-    if (!jsonColorMode->IsString()) {
-        return false;
-    }
-    auto strColorMode = jsonColorMode->GetString();
-    if (strColorMode != COLOR_MODE_LIGHT && strColorMode != COLOR_MODE_DARK) {
-        return false;
-    }
-    ColorMode colorMode = ColorMode::LIGHT;
-    if (strColorMode == COLOR_MODE_DARK) {
-        colorMode = ColorMode::DARK;
-    }
-    if (colorMode != colorMode_) {
-        colorMode_ = colorMode;
-        AddFlag(updateFlags, ResourceConfiguration::COLOR_MODE_UPDATED_FLAG);
-    }
-    return true;
+bool ResourceConfiguration::ParseJsonColorMode(
+    const std::unique_ptr<JsonValue> &jsonConfig, uint32_t &updateFlags) {
+  if (!jsonConfig->Contains(CONFIGURATION_COLOR_MODE)) {
+    return false;
+  }
+  auto jsonColorMode = jsonConfig->GetValue(CONFIGURATION_COLOR_MODE);
+  if (!jsonColorMode->IsString()) {
+    return false;
+  }
+  auto strColorMode = jsonColorMode->GetString();
+  if (strColorMode != COLOR_MODE_LIGHT && strColorMode != COLOR_MODE_DARK) {
+    return false;
+  }
+  ColorMode colorMode = ColorMode::LIGHT;
+  if (strColorMode == COLOR_MODE_DARK) {
+    colorMode = ColorMode::DARK;
+  }
+  if (colorMode != colorMode_) {
+    colorMode_ = colorMode;
+    AddFlag(updateFlags, ResourceConfiguration::COLOR_MODE_UPDATED_FLAG);
+  }
+  return true;
 }
 
-bool ResourceConfiguration::ParseJsonFontRatio(const std::unique_ptr<JsonValue>& jsonConfig, uint32_t& updateFlags)
-{
-    if (!jsonConfig->Contains(CONFIGURATION_FONT_RATIO)) {
-        return false;
-    }
-    auto jsonFontRatio = jsonConfig->GetValue(CONFIGURATION_FONT_RATIO);
-    if (!jsonFontRatio->IsNumber()) {
-        return false;
-    }
-    double fontRatio = jsonFontRatio->GetDouble();
-    if (!NearEqual(fontRatio, fontRatio_)) {
-        fontRatio_ = fontRatio;
-        AddFlag(updateFlags, ResourceConfiguration::FONT_RATIO_UPDATED_FLAG);
-    }
-    return true;
+bool ResourceConfiguration::ParseJsonFontRatio(
+    const std::unique_ptr<JsonValue> &jsonConfig, uint32_t &updateFlags) {
+  if (!jsonConfig->Contains(CONFIGURATION_FONT_RATIO)) {
+    return false;
+  }
+  auto jsonFontRatio = jsonConfig->GetValue(CONFIGURATION_FONT_RATIO);
+  if (!jsonFontRatio->IsNumber()) {
+    return false;
+  }
+  double fontRatio = jsonFontRatio->GetDouble();
+  if (!NearEqual(fontRatio, fontRatio_)) {
+    fontRatio_ = fontRatio;
+    AddFlag(updateFlags, ResourceConfiguration::FONT_RATIO_UPDATED_FLAG);
+  }
+  return true;
 }
 
-bool ResourceConfiguration::UpdateFromJsonString(const std::string jsonStr, uint32_t& updateFlags)
-{
-    updateFlags = 0;
-    std::unique_ptr<JsonValue> jsonConfig = JsonUtil::ParseJsonString(jsonStr);
-    
-    CHECK_NULL_RETURN(jsonConfig, false);
-    ParseJsonColorMode(jsonConfig, updateFlags);
-    ParseJsonFontRatio(jsonConfig, updateFlags);
-    return true;
+bool ResourceConfiguration::UpdateFromJsonString(const std::string jsonStr,
+                                                 uint32_t &updateFlags) {
+  updateFlags = 0;
+  std::unique_ptr<JsonValue> jsonConfig = JsonUtil::ParseJsonString(jsonStr);
+
+  CHECK_NULL_RETURN(jsonConfig, false);
+  ParseJsonColorMode(jsonConfig, updateFlags);
+  ParseJsonFontRatio(jsonConfig, updateFlags);
+  return true;
 }
 
 } // namespace OHOS::Ace

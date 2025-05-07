@@ -18,22 +18,21 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectTabBar::InspectTabBar(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectTabBar::InspectTabBar(NodeId nodeId, const std::string &nodeName)
+    : InspectNode(nodeId, nodeName) {}
 
-void InspectTabBar::PackAttrAndStyle()
-{
-    // add for the attrs
-    attrs_.insert(std::make_pair("mode", "scrollable"));
-    attrs_.insert(std::make_pair("disabled", "false"));
-    attrs_.insert(std::make_pair("focusable", "true"));
+void InspectTabBar::PackAttrAndStyle() {
+  // add for the attrs
+  attrs_.insert(std::make_pair("mode", "scrollable"));
+  attrs_.insert(std::make_pair("disabled", "false"));
+  attrs_.insert(std::make_pair("focusable", "true"));
 
-    // add for the styles
-    DeviceType deviceType = SystemProperties::GetDeviceType();
-    if (deviceType == DeviceType::PHONE) {
-        styles_.insert(std::make_pair("height", "100px"));
-    } else if (deviceType == DeviceType::TV) {
-        styles_.insert(std::make_pair("height", "60px"));
-    }
+  // add for the styles
+  DeviceType deviceType = SystemProperties::GetDeviceType();
+  if (deviceType == DeviceType::PHONE) {
+    styles_.insert(std::make_pair("height", "100px"));
+  } else if (deviceType == DeviceType::TV) {
+    styles_.insert(std::make_pair("height", "60px"));
+  }
 }
 } // namespace OHOS::Ace::Framework

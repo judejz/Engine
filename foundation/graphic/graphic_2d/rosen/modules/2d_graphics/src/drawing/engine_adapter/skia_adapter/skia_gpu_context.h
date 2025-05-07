@@ -16,8 +16,8 @@
 #ifndef SKIA_GPUCONTEXT_H
 #define SKIA_GPUCONTEXT_H
 
-#include <unordered_map>
 #include <array>
+#include <unordered_map>
 
 #include "include/core/SkExecutor.h"
 #include "include/gpu/GrContextOptions.h"
@@ -26,102 +26,112 @@
 #include "image/gpu_context.h"
 #include "impl_interface/gpu_context_impl.h"
 
-
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 class SkiaPersistentCache : public GrContextOptions::PersistentCache {
 public:
-    explicit SkiaPersistentCache(GPUContextOptions::PersistentCache* cache);
-    ~SkiaPersistentCache() {}
+  explicit SkiaPersistentCache(GPUContextOptions::PersistentCache *cache);
+  ~SkiaPersistentCache() {}
 
-    sk_sp<SkData> load(const SkData& key) override;
-    void store(const SkData& key, const SkData& data) override;
+  sk_sp<SkData> load(const SkData &key) override;
+  void store(const SkData &key, const SkData &data) override;
+
 private:
-    GPUContextOptions::PersistentCache* cache_;
+  GPUContextOptions::PersistentCache *cache_;
 };
 
 class SkiaGPUContext : public GPUContextImpl {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
 
-    SkiaGPUContext();
-    ~SkiaGPUContext() override = default;
+  SkiaGPUContext();
+  ~SkiaGPUContext() override = default;
 
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
-    }
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
 
-    bool BuildFromGL(const GPUContextOptions& options) override;
+  bool BuildFromGL(const GPUContextOptions &options) override;
 
-    static std::unique_ptr<SkExecutor> threadPool;
-    void InitSkExecutor();
+  static std::unique_ptr<SkExecutor> threadPool;
+  void InitSkExecutor();
 
 #ifdef RS_ENABLE_VK
-    bool BuildFromVK(const GrVkBackendContext& context) override;
-    bool BuildFromVK(const GrVkBackendContext& context, const GPUContextOptions& options) override;
+  bool BuildFromVK(const GrVkBackendContext &context) override;
+  bool BuildFromVK(const GrVkBackendContext &context,
+                   const GPUContextOptions &options) override;
 #endif
 
-    void Flush() override;
-    void FlushAndSubmit(bool syncCpu) override;
-    void Submit() override;
-    void PerformDeferredCleanup(std::chrono::milliseconds msNotUsed) override;
+  void Flush() override;
+  void FlushAndSubmit(bool syncCpu) override;
+  void Submit() override;
+  void PerformDeferredCleanup(std::chrono::milliseconds msNotUsed) override;
 
-    void GetResourceCacheLimits(int* maxResource, size_t* maxResourceBytes) const override;
-    void SetResourceCacheLimits(int maxResource, size_t maxResourceBytes) override;
+  void GetResourceCacheLimits(int *maxResource,
+                              size_t *maxResourceBytes) const override;
+  void SetResourceCacheLimits(int maxResource,
+                              size_t maxResourceBytes) override;
 
-    void GetResourceCacheUsage(int* resourceCount, size_t* resourceBytes) const override;
+  void GetResourceCacheUsage(int *resourceCount,
+                             size_t *resourceBytes) const override;
 
-    void FreeGpuResources() override;
+  void FreeGpuResources() override;
 
-    void DumpGpuStats(std::string& out) override;
+  void DumpGpuStats(std::string &out) override;
 
-    void ReleaseResourcesAndAbandonContext() override;
+  void ReleaseResourcesAndAbandonContext() override;
 
-    void PurgeUnlockedResources(bool scratchResourcesOnly) override;
+  void PurgeUnlockedResources(bool scratchResourcesOnly) override;
 
-    void PurgeUnlockedResourcesByTag(bool scratchResourcesOnly, const GPUResourceTag &tag) override;
+  void PurgeUnlockedResourcesByTag(bool scratchResourcesOnly,
+                                   const GPUResourceTag &tag) override;
 
-    void PurgeUnlockedResourcesByPid(bool scratchResourcesOnly, const std::set<pid_t>& exitedPidSet) override;
+  void
+  PurgeUnlockedResourcesByPid(bool scratchResourcesOnly,
+                              const std::set<pid_t> &exitedPidSet) override;
 
-    void PurgeUnlockAndSafeCacheGpuResources() override;
+  void PurgeUnlockAndSafeCacheGpuResources() override;
 
-    void ReleaseByTag(const GPUResourceTag &tag) override;
+  void ReleaseByTag(const GPUResourceTag &tag) override;
 
-    void PurgeCacheBetweenFrames(bool scratchResourcesOnly, const std::set<pid_t>& exitedPidSet,
-        const std::set<pid_t>& protectedPidSet) override;
+  void PurgeCacheBetweenFrames(bool scratchResourcesOnly,
+                               const std::set<pid_t> &exitedPidSet,
+                               const std::set<pid_t> &protectedPidSet) override;
 
-    void ResetContext() override;
+  void ResetContext() override;
 
-    void DumpMemoryStatisticsByTag(TraceMemoryDump* traceMemoryDump, GPUResourceTag &tag) override;
+  void DumpMemoryStatisticsByTag(TraceMemoryDump *traceMemoryDump,
+                                 GPUResourceTag &tag) override;
 
-    void DumpMemoryStatistics(TraceMemoryDump* traceMemoryDump) override;
+  void DumpMemoryStatistics(TraceMemoryDump *traceMemoryDump) override;
 
-    void SetCurrentGpuResourceTag(const GPUResourceTag &tag) override;
+  void SetCurrentGpuResourceTag(const GPUResourceTag &tag) override;
 
-    void GetUpdatedMemoryMap(std::unordered_map<pid_t, size_t> &out) override;
+  void GetUpdatedMemoryMap(std::unordered_map<pid_t, size_t> &out) override;
 
-    void InitGpuMemoryLimit(MemoryOverflowCalllback callback, uint64_t size) override;
+  void InitGpuMemoryLimit(MemoryOverflowCalllback callback,
+                          uint64_t size) override;
 #ifdef RS_ENABLE_VK
-    void StoreVkPipelineCacheData() override;
+  void StoreVkPipelineCacheData() override;
 #endif
 
-    sk_sp<GrDirectContext> GetGrContext() const;
-    void SetGrContext(const sk_sp<GrDirectContext>& grContext);
-    const sk_sp<GrDirectContext> ExportSkiaContext() const
-    {
-        return grContext_;
-    }
-    void RegisterPostFunc(const std::function<void(const std::function<void()>& task)>& func) override;
+  sk_sp<GrDirectContext> GetGrContext() const;
+  void SetGrContext(const sk_sp<GrDirectContext> &grContext);
+  const sk_sp<GrDirectContext> ExportSkiaContext() const { return grContext_; }
+  void RegisterPostFunc(
+      const std::function<void(const std::function<void()> &task)> &func)
+      override;
 
-    static std::function<void(const std::function<void()>& task)> GetPostFunc(sk_sp<GrDirectContext> grContext);
+  static std::function<void(const std::function<void()> &task)>
+  GetPostFunc(sk_sp<GrDirectContext> grContext);
 
-    void VmaDefragment() override;
+  void VmaDefragment() override;
+
 private:
-    sk_sp<GrDirectContext> grContext_;
-    std::shared_ptr<SkiaPersistentCache> skiaPersistentCache_;
-    static std::unordered_map<uintptr_t, std::function<void(const std::function<void()>& task)>> contextPostMap_;
+  sk_sp<GrDirectContext> grContext_;
+  std::shared_ptr<SkiaPersistentCache> skiaPersistentCache_;
+  static std::unordered_map<
+      uintptr_t, std::function<void(const std::function<void()> &task)>>
+      contextPostMap_;
 };
 } // namespace Drawing
 } // namespace Rosen

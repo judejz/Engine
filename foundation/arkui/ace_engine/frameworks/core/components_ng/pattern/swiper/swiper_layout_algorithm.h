@@ -29,378 +29,319 @@
 namespace OHOS::Ace::NG {
 
 struct SwiperItemInfo {
-    float startPos = 0.0f;
-    float endPos = 0.0f;
-    RefPtr<FrameNode> node;
-    OffsetF finalOffset;
-    CancelableCallback<void()> task;
-    bool isFinishAnimation = false;
+  float startPos = 0.0f;
+  float endPos = 0.0f;
+  RefPtr<FrameNode> node;
+  OffsetF finalOffset;
+  CancelableCallback<void()> task;
+  bool isFinishAnimation = false;
 };
 
 class ACE_EXPORT SwiperLayoutAlgorithm : public LayoutAlgorithm {
-    DECLARE_ACE_TYPE(SwiperLayoutAlgorithm, LayoutAlgorithm);
+  DECLARE_ACE_TYPE(SwiperLayoutAlgorithm, LayoutAlgorithm);
 
 public:
-    using PositionMap = std::map<int32_t, SwiperItemInfo>;
+  using PositionMap = std::map<int32_t, SwiperItemInfo>;
 
-    SwiperLayoutAlgorithm() = default;
-    ~SwiperLayoutAlgorithm() override = default;
+  SwiperLayoutAlgorithm() = default;
+  ~SwiperLayoutAlgorithm() override = default;
 
-    void OnReset() override {}
-    void Measure(LayoutWrapper* layoutWrapper) override;
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void OnReset() override {}
+  void Measure(LayoutWrapper *layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
-    void LayoutForward(LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, Axis axis,
-        int32_t startIndex, float startPos);
-    void LayoutBackward(LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, Axis axis,
-        int32_t endIndex, float endPos);
-    bool LayoutForwardItem(LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, Axis axis,
-        int32_t& currentIndex, float startPos, float& endPos);
-    bool LayoutBackwardItem(LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, Axis axis,
-        int32_t& currentIndex, float endPos, float& startPos);
-    float GetChildMaxSize(LayoutWrapper* layoutWrapper, Axis axis, bool isMainAxis) const;
-    int32_t GetLoopIndex(int32_t originalIndex) const;
+  void LayoutForward(LayoutWrapper *layoutWrapper,
+                     const LayoutConstraintF &layoutConstraint, Axis axis,
+                     int32_t startIndex, float startPos);
+  void LayoutBackward(LayoutWrapper *layoutWrapper,
+                      const LayoutConstraintF &layoutConstraint, Axis axis,
+                      int32_t endIndex, float endPos);
+  bool LayoutForwardItem(LayoutWrapper *layoutWrapper,
+                         const LayoutConstraintF &layoutConstraint, Axis axis,
+                         int32_t &currentIndex, float startPos, float &endPos);
+  bool LayoutBackwardItem(LayoutWrapper *layoutWrapper,
+                          const LayoutConstraintF &layoutConstraint, Axis axis,
+                          int32_t &currentIndex, float endPos, float &startPos);
+  float GetChildMaxSize(LayoutWrapper *layoutWrapper, Axis axis,
+                        bool isMainAxis) const;
+  int32_t GetLoopIndex(int32_t originalIndex) const;
 
-    void SetItemsPosition(const PositionMap& itemPosition)
-    {
-        itemPosition_ = itemPosition;
+  void SetItemsPosition(const PositionMap &itemPosition) {
+    itemPosition_ = itemPosition;
+  }
+
+  PositionMap &&GetItemPosition() { return std::move(itemPosition_); }
+
+  void SetJumpIndex(int32_t index) { jumpIndex_ = index; }
+
+  void SetCurrentDelta(float offset) {
+    currentDelta_ = offset;
+    currentOffset_ = offset;
+  }
+
+  void SetOverScrollFeature() { overScrollFeature_ = true; }
+
+  void SetCanOverScroll(bool canOverScroll) { canOverScroll_ = canOverScroll; }
+
+  void SetTotalItemCount(int32_t totalItemCount) {
+    totalItemCount_ = totalItemCount;
+  }
+
+  float GetContentMainSize() const { return contentMainSize_; }
+
+  void SetContentMainSize(float contentMainSize) {
+    contentMainSize_ = contentMainSize;
+  }
+
+  float GetContentCrossSize() const { return contentCrossSize_; }
+
+  void SetContentCrossSize(float contentCrossSize) {
+    contentCrossSize_ = contentCrossSize;
+  }
+
+  void SetCurrentOffset(float offset) { currentOffset_ = offset; }
+
+  float GetCurrentOffset() const { return currentOffset_; }
+
+  void SetTargetIndex(std::optional<int32_t> targetIndex) {
+    targetIndex_ = targetIndex;
+  }
+
+  void SetIsLoop(bool isLoop) { isLoop_ = isLoop; }
+
+  int32_t GetStartIndex() const {
+    return itemPosition_.empty() ? 0 : itemPosition_.begin()->first;
+  }
+
+  int32_t GetEndIndex() const {
+    return itemPosition_.empty() ? 0 : itemPosition_.rbegin()->first;
+  }
+
+  float GetStartPosition() const {
+    if (itemPosition_.empty()) {
+      return 0.0f;
     }
-
-    PositionMap&& GetItemPosition()
-    {
-        return std::move(itemPosition_);
+    if (GetStartIndex() == 0 && !isLoop_) {
+      return itemPosition_.begin()->second.startPos;
     }
+    return itemPosition_.begin()->second.startPos - spaceWidth_;
+  }
 
-    void SetJumpIndex(int32_t index)
-    {
-        jumpIndex_ = index;
+  float GetEndPosition() const {
+    if (itemPosition_.empty()) {
+      return 0.0f;
     }
+    if (GetEndIndex() == totalItemCount_ - 1 && !isLoop_) {
+      return itemPosition_.rbegin()->second.endPos;
+    }
+    return itemPosition_.rbegin()->second.endPos + spaceWidth_;
+  }
 
-    void SetCurrentDelta(float offset)
-    {
-        currentDelta_ = offset;
-        currentOffset_ = offset;
-    }
+  void SetMainSizeIsMeasured(bool mainSizeIsMeasured) {
+    mainSizeIsMeasured_ = mainSizeIsMeasured;
+  }
 
-    void SetOverScrollFeature()
-    {
-        overScrollFeature_ = true;
-    }
+  bool GetMainSizeIsMeasured() const { return mainSizeIsMeasured_; }
 
-    void SetCanOverScroll(bool canOverScroll)
-    {
-        canOverScroll_ = canOverScroll;
-    }
+  void SetCurrentIndex(int32_t currentIndex) { currentIndex_ = currentIndex; }
 
-    void SetTotalItemCount(int32_t totalItemCount)
-    {
-        totalItemCount_ = totalItemCount;
-    }
+  int32_t GetCurrentIndex() const { return currentIndex_; }
 
-    float GetContentMainSize() const
-    {
-        return contentMainSize_;
-    }
+  bool IsCrossMatchChild() const { return crossMatchChild_; }
 
-    void SetContentMainSize(float contentMainSize)
-    {
-        contentMainSize_ = contentMainSize;
-    }
+  void SetUseCustomAnimation(bool useCustomAnimation) {
+    useCustomAnimation_ = useCustomAnimation;
+  }
 
-    float GetContentCrossSize() const
-    {
-        return contentCrossSize_;
-    }
+  void
+  SetCustomAnimationToIndex(std::optional<int32_t> customAnimationToIndex) {
+    customAnimationToIndex_ = customAnimationToIndex;
+  }
 
-    void SetContentCrossSize(float contentCrossSize)
-    {
-        contentCrossSize_ = contentCrossSize;
-    }
+  void SetRemoveFromRSTreeIndex(std::optional<int32_t> removeFromRSTreeIndex) {
+    removeFromRSTreeIndex_ = removeFromRSTreeIndex;
+  }
 
-    void SetCurrentOffset(float offset)
-    {
-        currentOffset_ = offset;
-    }
+  void SetIndexsInAnimation(const std::set<int32_t> &indexsInAnimation) {
+    indexsInAnimation_ = indexsInAnimation;
+  }
 
-    float GetCurrentOffset() const
-    {
-        return currentOffset_;
-    }
+  void SetNeedUnmountIndexs(const std::set<int32_t> &needUnmountIndexs) {
+    needUnmountIndexs_ = needUnmountIndexs;
+  }
 
-    void SetTargetIndex(std::optional<int32_t> targetIndex)
-    {
-        targetIndex_ = targetIndex;
-    }
+  std::set<int32_t> GetNeedUnmountIndexs() const { return needUnmountIndexs_; }
 
-    void SetIsLoop(bool isLoop)
-    {
-        isLoop_ = isLoop;
-    }
+  void SetSwipeByGroup(bool swipeByGroup) { swipeByGroup_ = swipeByGroup; }
 
-    int32_t GetStartIndex() const
-    {
-        return itemPosition_.empty() ? 0 : itemPosition_.begin()->first;
-    }
+  void SetRealTotalCount(int32_t realTotalCount) {
+    realTotalCount_ = realTotalCount;
+  }
 
-    int32_t GetEndIndex() const
-    {
-        return itemPosition_.empty() ? 0 : itemPosition_.rbegin()->first;
-    }
+  void SetPlaceItemWidth(std::optional<float> placeItemWidth) {
+    placeItemWidth_ = placeItemWidth;
+  }
 
-    float GetStartPosition() const
-    {
-        if (itemPosition_.empty()) {
-            return 0.0f;
-        }
-        if (GetStartIndex() == 0 && !isLoop_) {
-            return itemPosition_.begin()->second.startPos;
-        }
-        return itemPosition_.begin()->second.startPos - spaceWidth_;
-    }
+  void SetHasCachedCapture(bool hasCachedCapture) {
+    hasCachedCapture_ = hasCachedCapture;
+  }
 
-    float GetEndPosition() const
-    {
-        if (itemPosition_.empty()) {
-            return 0.0f;
-        }
-        if (GetEndIndex() == totalItemCount_ - 1 && !isLoop_) {
-            return itemPosition_.rbegin()->second.endPos;
-        }
-        return itemPosition_.rbegin()->second.endPos + spaceWidth_;
-    }
+  void SetIsCaptureReverse(bool isCaptureReverse) {
+    isCaptureReverse_ = isCaptureReverse;
+  }
 
-    void SetMainSizeIsMeasured(bool mainSizeIsMeasured)
-    {
-        mainSizeIsMeasured_ = mainSizeIsMeasured;
-    }
+  bool GetIsCaptureReverse() const { return isCaptureReverse_; }
 
-    bool GetMainSizeIsMeasured() const
-    {
-        return mainSizeIsMeasured_;
-    }
+  bool GetIsNeedUpdateCapture() const { return isNeedUpdateCapture_; }
 
-    void SetCurrentIndex(int32_t currentIndex)
-    {
-        currentIndex_ = currentIndex;
-    }
+  void SetItemsPositionInAnimation(const PositionMap &itemPositionInAnimation) {
+    itemPositionInAnimation_ = itemPositionInAnimation;
+  }
 
-    int32_t GetCurrentIndex() const
-    {
-        return currentIndex_;
-    }
+  PositionMap &&GetItemsPositionInAnimation() {
+    return std::move(itemPositionInAnimation_);
+  }
 
-    bool IsCrossMatchChild() const
-    {
-        return crossMatchChild_;
-    }
+  void SetIsMeasureOneMoreItem(bool isMeasureOneMoreItem) {
+    isMeasureOneMoreItem_ = isMeasureOneMoreItem;
+  }
 
-    void SetUseCustomAnimation(bool useCustomAnimation)
-    {
-        useCustomAnimation_ = useCustomAnimation;
-    }
+  void SetIsFrameAnimation(bool isFrameAnimation) {
+    isFrameAnimation_ = isFrameAnimation;
+  }
 
-    void SetCustomAnimationToIndex(std::optional<int32_t> customAnimationToIndex)
-    {
-        customAnimationToIndex_ = customAnimationToIndex;
-    }
+  float GetTargetStartPos() const { return targetStartPos_; }
 
-    void SetRemoveFromRSTreeIndex(std::optional<int32_t> removeFromRSTreeIndex)
-    {
-        removeFromRSTreeIndex_ = removeFromRSTreeIndex;
-    }
+  void SetCachedCount(int32_t cachedCount) {
+    cachedCount_ =
+        cachedCount > realTotalCount_ ? realTotalCount_ : cachedCount;
+  }
 
-    void SetIndexsInAnimation(const std::set<int32_t>& indexsInAnimation)
-    {
-        indexsInAnimation_ = indexsInAnimation;
-    }
+  const std::set<int32_t> &GetCachedItems() const { return cachedItems_; }
 
-    void SetNeedUnmountIndexs(const std::set<int32_t>& needUnmountIndexs)
-    {
-        needUnmountIndexs_ = needUnmountIndexs;
-    }
+  const LayoutConstraintF &GetLayoutConstraint() const {
+    return childLayoutConstraint_;
+  }
 
-    std::set<int32_t> GetNeedUnmountIndexs() const
-    {
-        return needUnmountIndexs_;
-    }
+  void SetNextMarginIgnoreBlank(bool nextMarginIgnoreBlank) {
+    nextMarginIgnoreBlank_ = nextMarginIgnoreBlank;
+  }
 
-    void SetSwipeByGroup(bool swipeByGroup)
-    {
-        swipeByGroup_ = swipeByGroup;
-    }
-
-    void SetRealTotalCount(int32_t realTotalCount)
-    {
-        realTotalCount_ = realTotalCount;
-    }
-
-    void SetPlaceItemWidth(std::optional<float> placeItemWidth)
-    {
-        placeItemWidth_ = placeItemWidth;
-    }
-
-    void SetHasCachedCapture(bool hasCachedCapture)
-    {
-        hasCachedCapture_ = hasCachedCapture;
-    }
-
-    void SetIsCaptureReverse(bool isCaptureReverse)
-    {
-        isCaptureReverse_ = isCaptureReverse;
-    }
-
-    bool GetIsCaptureReverse() const
-    {
-        return isCaptureReverse_;
-    }
-
-    bool GetIsNeedUpdateCapture() const
-    {
-        return isNeedUpdateCapture_;
-    }
-
-    void SetItemsPositionInAnimation(const PositionMap& itemPositionInAnimation)
-    {
-        itemPositionInAnimation_ = itemPositionInAnimation;
-    }
-
-    PositionMap&& GetItemsPositionInAnimation()
-    {
-        return std::move(itemPositionInAnimation_);
-    }
-
-    void SetIsMeasureOneMoreItem(bool isMeasureOneMoreItem)
-    {
-        isMeasureOneMoreItem_ = isMeasureOneMoreItem;
-    }
-
-    void SetIsFrameAnimation(bool isFrameAnimation)
-    {
-        isFrameAnimation_ = isFrameAnimation;
-    }
-
-    float GetTargetStartPos() const
-    {
-        return targetStartPos_;
-    }
-
-    void SetCachedCount(int32_t cachedCount)
-    {
-        cachedCount_ = cachedCount > realTotalCount_ ? realTotalCount_ : cachedCount;
-    }
-
-    const std::set<int32_t>& GetCachedItems() const
-    {
-        return cachedItems_;
-    }
-
-    const LayoutConstraintF& GetLayoutConstraint() const
-    {
-        return childLayoutConstraint_;
-    }
-
-    void SetNextMarginIgnoreBlank(bool nextMarginIgnoreBlank)
-    {
-        nextMarginIgnoreBlank_ = nextMarginIgnoreBlank;
-    }
-
-    void SetIgnoreBlankOffset(float ignoreBlankOffset)
-    {
-        ignoreBlankOffset_ = ignoreBlankOffset;
-    }
+  void SetIgnoreBlankOffset(float ignoreBlankOffset) {
+    ignoreBlankOffset_ = ignoreBlankOffset;
+  }
 
 private:
-    void LayoutSwiperIndicator(
-        LayoutWrapper* layoutWrapper, const RefPtr<SwiperLayoutProperty>& swiperLayoutProperty,
-        const PaddingPropertyF& padding);
-    void MeasureSwiper(LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, Axis axis);
-    void MeasureTabsCustomAnimation(LayoutWrapper* layoutWrapper);
-    void MeasureSwiperCustomAnimation(LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint);
-    void LayoutCustomAnimation(LayoutWrapper* layoutWrapper) const;
-    void LayoutItem(LayoutWrapper* layoutWrapper, Axis axis, OffsetF offset, std::pair<int32_t, SwiperItemInfo> pos);
-    void SetInactive(
-        LayoutWrapper* layoutWrapper, float startMainPos, float endMainPos, std::optional<int32_t> targetIndex);
+  void LayoutSwiperIndicator(
+      LayoutWrapper *layoutWrapper,
+      const RefPtr<SwiperLayoutProperty> &swiperLayoutProperty,
+      const PaddingPropertyF &padding);
+  void MeasureSwiper(LayoutWrapper *layoutWrapper,
+                     const LayoutConstraintF &layoutConstraint, Axis axis);
+  void MeasureTabsCustomAnimation(LayoutWrapper *layoutWrapper);
+  void MeasureSwiperCustomAnimation(LayoutWrapper *layoutWrapper,
+                                    const LayoutConstraintF &layoutConstraint);
+  void LayoutCustomAnimation(LayoutWrapper *layoutWrapper) const;
+  void LayoutItem(LayoutWrapper *layoutWrapper, Axis axis, OffsetF offset,
+                  std::pair<int32_t, SwiperItemInfo> pos);
+  void SetInactive(LayoutWrapper *layoutWrapper, float startMainPos,
+                   float endMainPos, std::optional<int32_t> targetIndex);
 
-    void PlaceDigitChild(const RefPtr<LayoutWrapper>& indicatorWrapper, const RefPtr<LayoutProperty>& layoutProperty);
-    RefPtr<LayoutWrapper> GetNodeLayoutWrapperByTag(LayoutWrapper* layoutWrapper, const std::string& tagName) const;
-    void MeasureArrow(const RefPtr<LayoutWrapper>& arrowWrapper, const RefPtr<LayoutProperty>& layoutProperty) const;
-    void ArrowLayout(
-        LayoutWrapper* layoutWrapper, const RefPtr<LayoutWrapper>& arrowWrapper, const PaddingPropertyF padding) const;
-    void ResetOffscreenItemPosition(LayoutWrapper* layoutWrapper, int32_t index, bool isForward, Axis axis) const;
-    int32_t GetDisplayCount(LayoutWrapper* layoutWrapper) const;
-    void SetInactiveOnForward(LayoutWrapper* layoutWrapper, Axis axis);
-    void SetInactiveOnBackward(LayoutWrapper* layoutWrapper, Axis axis);
-    void AdjustStartInfoOnSwipeByGroup(
-        int32_t startIndex, const PositionMap& itemPosition, int32_t& startIndexInVisibleWindow, float& startPos);
-    bool HasCustomIndicatorOffset(const RefPtr<LayoutWrapper>& indicatorWrapper);
-    const OffsetF CalculateCustomOffset(
-        const RefPtr<LayoutWrapper>& indicatorWrapper, const OffsetF& currentOffset);
-    void CaptureMeasure(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint);
-    void CaptureLayout(LayoutWrapper* layoutWrapper);
-    bool IsNormalItem(const RefPtr<LayoutWrapper>& wrapper) const;
-    bool CheckIsSingleCase(const RefPtr<SwiperLayoutProperty>& property);
-    void UpdateLayoutInfoBeforeMeasureSwiper(const RefPtr<SwiperLayoutProperty>& property);
-    void IndicatorAndArrowMeasure(LayoutWrapper* layoutWrapper, const OptionalSizeF& parentIdealSize);
-    float GetChildMainAxisSize(
-        const RefPtr<LayoutWrapper>& childWrapper, const RefPtr<SwiperLayoutProperty>& swiperProperty, Axis axis);
+  void PlaceDigitChild(const RefPtr<LayoutWrapper> &indicatorWrapper,
+                       const RefPtr<LayoutProperty> &layoutProperty);
+  RefPtr<LayoutWrapper>
+  GetNodeLayoutWrapperByTag(LayoutWrapper *layoutWrapper,
+                            const std::string &tagName) const;
+  void MeasureArrow(const RefPtr<LayoutWrapper> &arrowWrapper,
+                    const RefPtr<LayoutProperty> &layoutProperty) const;
+  void ArrowLayout(LayoutWrapper *layoutWrapper,
+                   const RefPtr<LayoutWrapper> &arrowWrapper,
+                   const PaddingPropertyF padding) const;
+  void ResetOffscreenItemPosition(LayoutWrapper *layoutWrapper, int32_t index,
+                                  bool isForward, Axis axis) const;
+  int32_t GetDisplayCount(LayoutWrapper *layoutWrapper) const;
+  void SetInactiveOnForward(LayoutWrapper *layoutWrapper, Axis axis);
+  void SetInactiveOnBackward(LayoutWrapper *layoutWrapper, Axis axis);
+  void AdjustStartInfoOnSwipeByGroup(int32_t startIndex,
+                                     const PositionMap &itemPosition,
+                                     int32_t &startIndexInVisibleWindow,
+                                     float &startPos);
+  bool HasCustomIndicatorOffset(const RefPtr<LayoutWrapper> &indicatorWrapper);
+  const OffsetF
+  CalculateCustomOffset(const RefPtr<LayoutWrapper> &indicatorWrapper,
+                        const OffsetF &currentOffset);
+  void CaptureMeasure(LayoutWrapper *layoutWrapper,
+                      LayoutConstraintF &childLayoutConstraint);
+  void CaptureLayout(LayoutWrapper *layoutWrapper);
+  bool IsNormalItem(const RefPtr<LayoutWrapper> &wrapper) const;
+  bool CheckIsSingleCase(const RefPtr<SwiperLayoutProperty> &property);
+  void UpdateLayoutInfoBeforeMeasureSwiper(
+      const RefPtr<SwiperLayoutProperty> &property);
+  void IndicatorAndArrowMeasure(LayoutWrapper *layoutWrapper,
+                                const OptionalSizeF &parentIdealSize);
+  float GetChildMainAxisSize(const RefPtr<LayoutWrapper> &childWrapper,
+                             const RefPtr<SwiperLayoutProperty> &swiperProperty,
+                             Axis axis);
 
-    void CheckCachedItem(int32_t startIndex, int32_t endIndex, LayoutWrapper* layoutWrapper);
+  void CheckCachedItem(int32_t startIndex, int32_t endIndex,
+                       LayoutWrapper *layoutWrapper);
 
-    bool isLoop_ = true;
-    float prevMargin_ = 0.0f;
-    float nextMargin_ = 0.0f;
+  bool isLoop_ = true;
+  float prevMargin_ = 0.0f;
+  float nextMargin_ = 0.0f;
 
-    PositionMap itemPosition_;
-    PositionMap prevItemPosition_;
-    PositionMap itemPositionInAnimation_;
-    float currentOffset_ = 0.0f;
-    float currentDelta_ = 0.0f;
-    float startMainPos_ = 0.0f;
-    float endMainPos_ = 0.0f;
+  PositionMap itemPosition_;
+  PositionMap prevItemPosition_;
+  PositionMap itemPositionInAnimation_;
+  float currentOffset_ = 0.0f;
+  float currentDelta_ = 0.0f;
+  float startMainPos_ = 0.0f;
+  float endMainPos_ = 0.0f;
 
-    float paddingBeforeContent_ = 0.0f;
-    float paddingAfterContent_ = 0.0f;
-    float contentMainSize_ = 0.0f;
-    float contentCrossSize_ = 0.0f;
-    int32_t totalItemCount_ = 0;
-    bool mainSizeIsDefined_ = false;
+  float paddingBeforeContent_ = 0.0f;
+  float paddingAfterContent_ = 0.0f;
+  float contentMainSize_ = 0.0f;
+  float contentCrossSize_ = 0.0f;
+  int32_t totalItemCount_ = 0;
+  bool mainSizeIsDefined_ = false;
 
-    float spaceWidth_ = 0.0f;
-    bool overScrollFeature_ = false;
-    bool canOverScroll_ = false;
+  float spaceWidth_ = 0.0f;
+  bool overScrollFeature_ = false;
+  bool canOverScroll_ = false;
 
-    bool mainSizeIsMeasured_ = false;
-    bool crossMatchChild_ = false;
-    bool measured_ = false; // to distinguish first and second measure in flex layout
+  bool mainSizeIsMeasured_ = false;
+  bool crossMatchChild_ = false;
+  bool measured_ =
+      false; // to distinguish first and second measure in flex layout
 
-    std::optional<int32_t> jumpIndex_;
-    std::optional<int32_t> targetIndex_;
-    std::optional<int32_t> currentTargetIndex_;
-    std::optional<int32_t> customAnimationToIndex_;
-    std::optional<int32_t> removeFromRSTreeIndex_;
-    int32_t currentIndex_ = 0;
-    bool targetIsSameWithStartFlag_ = false;
-    bool useCustomAnimation_ = false;
-    std::set<int32_t> indexsInAnimation_;
-    std::set<int32_t> needUnmountIndexs_;
-    bool swipeByGroup_ = false;
-    int32_t realTotalCount_ = 0;
-    std::optional<float> placeItemWidth_;
-    bool useCustomIndicatorOffset = false;
-    bool hasCachedCapture_ = false;
-    bool isCaptureReverse_ = false;
-    bool isNeedUpdateCapture_ = false;
-    bool isMeasureOneMoreItem_ = false;
-    bool isFrameAnimation_ = false;
-    bool nextMarginIgnoreBlank_ = false;
-    float ignoreBlankOffset_ = 0.0f;
-    std::set<int32_t> measuredItems_;
-    std::set<int32_t> activeItems_;
-    std::set<int32_t> cachedItems_;
-    // only be used in AutoLinear mode
-    float targetStartPos_ = 0.0f;
-    int32_t cachedCount_ = 0;
-    LayoutConstraintF childLayoutConstraint_;
+  std::optional<int32_t> jumpIndex_;
+  std::optional<int32_t> targetIndex_;
+  std::optional<int32_t> currentTargetIndex_;
+  std::optional<int32_t> customAnimationToIndex_;
+  std::optional<int32_t> removeFromRSTreeIndex_;
+  int32_t currentIndex_ = 0;
+  bool targetIsSameWithStartFlag_ = false;
+  bool useCustomAnimation_ = false;
+  std::set<int32_t> indexsInAnimation_;
+  std::set<int32_t> needUnmountIndexs_;
+  bool swipeByGroup_ = false;
+  int32_t realTotalCount_ = 0;
+  std::optional<float> placeItemWidth_;
+  bool useCustomIndicatorOffset = false;
+  bool hasCachedCapture_ = false;
+  bool isCaptureReverse_ = false;
+  bool isNeedUpdateCapture_ = false;
+  bool isMeasureOneMoreItem_ = false;
+  bool isFrameAnimation_ = false;
+  bool nextMarginIgnoreBlank_ = false;
+  float ignoreBlankOffset_ = 0.0f;
+  std::set<int32_t> measuredItems_;
+  std::set<int32_t> activeItems_;
+  std::set<int32_t> cachedItems_;
+  // only be used in AutoLinear mode
+  float targetStartPos_ = 0.0f;
+  int32_t cachedCount_ = 0;
+  LayoutConstraintF childLayoutConstraint_;
 };
 
 } // namespace OHOS::Ace::NG

@@ -19,49 +19,54 @@
 #include "core/components_ng/pattern/grid/grid_item_layout_property.h"
 
 namespace OHOS::Ace::NG {
-void GridItemLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
-{
-    auto props = AceType::DynamicCast<GridItemLayoutProperty>(layoutWrapper->GetLayoutProperty());
-    CHECK_NULL_VOID(props);
-    auto layoutConstraint = CreateChildConstraint(layoutWrapper);
+void GridItemLayoutAlgorithm::Measure(LayoutWrapper *layoutWrapper) {
+  auto props = AceType::DynamicCast<GridItemLayoutProperty>(
+      layoutWrapper->GetLayoutProperty());
+  CHECK_NULL_VOID(props);
+  auto layoutConstraint = CreateChildConstraint(layoutWrapper);
 
-    for (auto&& child : layoutWrapper->GetAllChildrenWithBuild()) {
-        child->Measure(layoutConstraint);
-    }
-    BoxLayoutAlgorithm::PerformMeasureSelf(layoutWrapper);
+  for (auto &&child : layoutWrapper->GetAllChildrenWithBuild()) {
+    child->Measure(layoutConstraint);
+  }
+  BoxLayoutAlgorithm::PerformMeasureSelf(layoutWrapper);
 }
 
-LayoutConstraintF GridItemLayoutAlgorithm::CreateChildConstraint(LayoutWrapper* layoutWrapper)
-{
-    auto props = AceType::DynamicCast<GridItemLayoutProperty>(layoutWrapper->GetLayoutProperty());
-    auto layoutConstraint = props->CreateChildConstraint();
+LayoutConstraintF
+GridItemLayoutAlgorithm::CreateChildConstraint(LayoutWrapper *layoutWrapper) {
+  auto props = AceType::DynamicCast<GridItemLayoutProperty>(
+      layoutWrapper->GetLayoutProperty());
+  auto layoutConstraint = props->CreateChildConstraint();
 
-    if (!props->GetNeedStretch()) {
-        if (props->GetStretchChild()) {
-            props->SetStretchChild(false);
-        }
-        return layoutConstraint;
-    }
-
-    auto child = layoutWrapper->GetOrCreateChildByIndex(0);
-    if (!child) {
-        return layoutConstraint;
-    }
-
-    auto childLayoutProperty = child->GetLayoutProperty();
-    if (!childLayoutProperty) {
-        layoutConstraint.selfIdealSize.SetHeight(layoutConstraint.parentIdealSize.Height());
-        return layoutConstraint;
-    }
-
-    auto childConstraint = childLayoutProperty->GetLayoutConstraint();
-    if (props->GetStretchChild() || (!childConstraint->selfIdealSize.MainSize(props->GetAxis()).has_value() &&
-        layoutConstraint.parentIdealSize.MainSize(props->GetAxis()).has_value())) {
-        layoutConstraint.selfIdealSize.SetMainSize(
-            layoutConstraint.parentIdealSize.MainSize(props->GetAxis()), props->GetAxis());
-        child->GetHostNode()->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
-        props->SetStretchChild(true);
+  if (!props->GetNeedStretch()) {
+    if (props->GetStretchChild()) {
+      props->SetStretchChild(false);
     }
     return layoutConstraint;
+  }
+
+  auto child = layoutWrapper->GetOrCreateChildByIndex(0);
+  if (!child) {
+    return layoutConstraint;
+  }
+
+  auto childLayoutProperty = child->GetLayoutProperty();
+  if (!childLayoutProperty) {
+    layoutConstraint.selfIdealSize.SetHeight(
+        layoutConstraint.parentIdealSize.Height());
+    return layoutConstraint;
+  }
+
+  auto childConstraint = childLayoutProperty->GetLayoutConstraint();
+  if (props->GetStretchChild() ||
+      (!childConstraint->selfIdealSize.MainSize(props->GetAxis()).has_value() &&
+       layoutConstraint.parentIdealSize.MainSize(props->GetAxis())
+           .has_value())) {
+    layoutConstraint.selfIdealSize.SetMainSize(
+        layoutConstraint.parentIdealSize.MainSize(props->GetAxis()),
+        props->GetAxis());
+    child->GetHostNode()->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    props->SetStretchChild(true);
+  }
+  return layoutConstraint;
 }
 } // namespace OHOS::Ace::NG

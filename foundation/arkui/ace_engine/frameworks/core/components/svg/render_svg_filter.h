@@ -25,24 +25,24 @@
 namespace OHOS::Ace {
 
 class RenderSvgFilter : public RenderSvgBase {
-    DECLARE_ACE_TYPE(RenderSvgFilter, RenderSvgBase)
+  DECLARE_ACE_TYPE(RenderSvgFilter, RenderSvgBase)
 
 public:
-    static RefPtr<RenderNode> Create();
-    void Update(const RefPtr<Component>& component) override;
-    void PerformLayout() override;
-    bool PrepareSelfAnimation(const RefPtr<SvgAnimate>& svgAnimate) override;
+  static RefPtr<RenderNode> Create();
+  void Update(const RefPtr<Component> &component) override;
+  void PerformLayout() override;
+  bool PrepareSelfAnimation(const RefPtr<SvgAnimate> &svgAnimate) override;
 
 protected:
-    Dimension x_;
-    Dimension y_;
-    Dimension height_;
-    Dimension width_;
+  Dimension x_;
+  Dimension y_;
+  Dimension height_;
+  Dimension width_;
 
 private:
-    void PrepareAnimations(const RefPtr<Component>& component);
-    bool SetProperty(const std::string& attributeName, double value);
-    bool GetProperty(const std::string& attrName, double& value) const;
+  void PrepareAnimations(const RefPtr<Component> &component);
+  bool SetProperty(const std::string &attributeName, double value);
+  bool GetProperty(const std::string &attrName, double &value) const;
 };
 
 } // namespace OHOS::Ace

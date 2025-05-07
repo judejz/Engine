@@ -24,41 +24,44 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSRenderCurveAnimation : public RSRenderPropertyAnimation {
 public:
-    RSRenderCurveAnimation(AnimationId id, const PropertyId& propertyId,
-        const std::shared_ptr<RSRenderPropertyBase>& originValue,
-        const std::shared_ptr<RSRenderPropertyBase>& startValue,
-        const std::shared_ptr<RSRenderPropertyBase>& endValue);
+  RSRenderCurveAnimation(
+      AnimationId id, const PropertyId &propertyId,
+      const std::shared_ptr<RSRenderPropertyBase> &originValue,
+      const std::shared_ptr<RSRenderPropertyBase> &startValue,
+      const std::shared_ptr<RSRenderPropertyBase> &endValue);
 
-    virtual ~RSRenderCurveAnimation() = default;
+  virtual ~RSRenderCurveAnimation() = default;
 
-    void DumpAnimationType(std::string& out) const override;
+  void DumpAnimationType(std::string &out) const override;
 
-    void SetInterpolator(const std::shared_ptr<RSInterpolator>& interpolator);
+  void SetInterpolator(const std::shared_ptr<RSInterpolator> &interpolator);
 
-    const std::shared_ptr<RSInterpolator>& GetInterpolator() const;
+  const std::shared_ptr<RSInterpolator> &GetInterpolator() const;
 
-    bool Marshalling(Parcel& parcel) const override;
+  bool Marshalling(Parcel &parcel) const override;
 
-    [[nodiscard]] static RSRenderCurveAnimation* Unmarshalling(Parcel& parcel);
+  [[nodiscard]] static RSRenderCurveAnimation *Unmarshalling(Parcel &parcel);
 
 protected:
-    void OnSetFraction(float fraction) override;
+  void OnSetFraction(float fraction) override;
 
-    void UpdateFractionAfterContinue() override;
+  void UpdateFractionAfterContinue() override;
 
-    void OnAnimate(float fraction) override;
+  void OnAnimate(float fraction) override;
 
-    void InitValueEstimator() override;
+  void InitValueEstimator() override;
 
 private:
-    bool ParseParam(Parcel& parcel) override;
-    RSRenderCurveAnimation() = default;
-    void OnAnimateInner(float fraction, const std::shared_ptr<RSInterpolator>& interpolator);
+  bool ParseParam(Parcel &parcel) override;
+  RSRenderCurveAnimation() = default;
+  void OnAnimateInner(float fraction,
+                      const std::shared_ptr<RSInterpolator> &interpolator);
 
-    std::shared_ptr<RSRenderPropertyBase> startValue_ {};
-    std::shared_ptr<RSRenderPropertyBase> endValue_ {};
-    std::shared_ptr<RSInterpolator> interpolator_ { RSInterpolator::DEFAULT };
-    inline static std::shared_ptr<RSInterpolator> linearInterpolator_ { std::make_shared<LinearInterpolator>() };
+  std::shared_ptr<RSRenderPropertyBase> startValue_{};
+  std::shared_ptr<RSRenderPropertyBase> endValue_{};
+  std::shared_ptr<RSInterpolator> interpolator_{RSInterpolator::DEFAULT};
+  inline static std::shared_ptr<RSInterpolator> linearInterpolator_{
+      std::make_shared<LinearInterpolator>()};
 };
 } // namespace Rosen
 } // namespace OHOS

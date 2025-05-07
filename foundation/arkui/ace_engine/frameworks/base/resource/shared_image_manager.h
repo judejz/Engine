@@ -37,53 +37,59 @@ using SharedImage = std::vector<uint8_t>;
 using SharedImageMap = std::unordered_map<std::string, SharedImage>;
 
 class ImageProviderLoader;
-using ProviderMapToReload = std::unordered_map<std::string, std::set<WeakPtr<ImageProviderLoader>>>;
+using ProviderMapToReload =
+    std::unordered_map<std::string, std::set<WeakPtr<ImageProviderLoader>>>;
 
 class SharedImageManager : public AceType {
-    DECLARE_ACE_TYPE(SharedImageManager, AceType);
+  DECLARE_ACE_TYPE(SharedImageManager, AceType);
 
 public:
-    explicit SharedImageManager(const RefPtr<TaskExecutor>& taskExecutor) : taskExecutor_(taskExecutor) {}
-    ~SharedImageManager() override = default;
-    void AddSharedImage(const std::string& name, SharedImage&& sharedImage);
-    void AddPictureNamesToReloadMap(std::string&& name);
-    bool FindImageInSharedImageMap(const std::string& name, const WeakPtr<ImageProviderLoader>& providerWp);
+  explicit SharedImageManager(const RefPtr<TaskExecutor> &taskExecutor)
+      : taskExecutor_(taskExecutor) {}
+  ~SharedImageManager() override = default;
+  void AddSharedImage(const std::string &name, SharedImage &&sharedImage);
+  void AddPictureNamesToReloadMap(std::string &&name);
+  bool
+  FindImageInSharedImageMap(const std::string &name,
+                            const WeakPtr<ImageProviderLoader> &providerWp);
 
-    const SharedImageMap& GetSharedImageMap() const
-    {
-        return sharedImageMap_;
-    }
+  const SharedImageMap &GetSharedImageMap() const { return sharedImageMap_; }
 
-    bool Remove(const std::string& name);
+  bool Remove(const std::string &name);
 
-    // return true if successfully registered
-    bool RegisterLoader(const std::string& name, const WeakPtr<ImageProviderLoader>& providerWp);
+  // return true if successfully registered
+  bool RegisterLoader(const std::string &name,
+                      const WeakPtr<ImageProviderLoader> &providerWp);
 
 private:
-    void PostDelayedTaskToClearImageData(const std::string& name, size_t dataSize);
-    std::function<void()> GenerateClearImageDataCallback(const std::string& name, size_t dataSize);
+  void PostDelayedTaskToClearImageData(const std::string &name,
+                                       size_t dataSize);
+  std::function<void()> GenerateClearImageDataCallback(const std::string &name,
+                                                       size_t dataSize);
 
-    std::mutex sharedImageMapMutex_;
-    std::mutex providerMapMutex_;
-    std::mutex cancelableCallbackMapMutex_;
-    SharedImageMap sharedImageMap_;
-    ProviderMapToReload providerMapToReload_;
-    std::function<void()> clearImageDataCallback_;
-    std::unordered_map<std::string, CancelableCallback<void()>> cancelableCallbackMap_;
-    WeakPtr<TaskExecutor> taskExecutor_;
+  std::mutex sharedImageMapMutex_;
+  std::mutex providerMapMutex_;
+  std::mutex cancelableCallbackMapMutex_;
+  SharedImageMap sharedImageMap_;
+  ProviderMapToReload providerMapToReload_;
+  std::function<void()> clearImageDataCallback_;
+  std::unordered_map<std::string, CancelableCallback<void()>>
+      cancelableCallbackMap_;
+  WeakPtr<TaskExecutor> taskExecutor_;
 };
 
 class ImageProviderLoader : public virtual AceType {
-    DECLARE_ACE_TYPE(ImageProviderLoader, AceType);
+  DECLARE_ACE_TYPE(ImageProviderLoader, AceType);
 
 public:
-    ~ImageProviderLoader() override = default;
-    virtual void UpdateData(const std::string& uri, const std::vector<uint8_t>& memData) = 0;
+  ~ImageProviderLoader() override = default;
+  virtual void UpdateData(const std::string &uri,
+                          const std::vector<uint8_t> &memData) = 0;
 
 protected:
-    ImageProviderLoader() = default;
+  ImageProviderLoader() = default;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ImageProviderLoader);
+  ACE_DISALLOW_COPY_AND_MOVE(ImageProviderLoader);
 };
 
 } // namespace OHOS::Ace

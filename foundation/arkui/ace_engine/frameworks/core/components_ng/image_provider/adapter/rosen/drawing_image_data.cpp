@@ -28,111 +28,110 @@
 namespace OHOS::Ace::NG {
 namespace {
 struct RSDataWrapper {
-    std::shared_ptr<RSData> data;
+  std::shared_ptr<RSData> data;
 };
 
-inline void RSDataWrapperReleaseProc(const void*, void* context)
-{
-    RSDataWrapper* wrapper = reinterpret_cast<RSDataWrapper*>(context);
-    delete wrapper;
+inline void RSDataWrapperReleaseProc(const void *, void *context) {
+  RSDataWrapper *wrapper = reinterpret_cast<RSDataWrapper *>(context);
+  delete wrapper;
 }
 } // namespace
 
 constexpr int32_t ASTC_FRAME_COUNT = 1;
-DrawingImageData::DrawingImageData(const void* data, size_t length)
-{
-    rsData_ = std::make_shared<RSData>();
-    rsData_->BuildWithCopy(data, length);
+DrawingImageData::DrawingImageData(const void *data, size_t length) {
+  rsData_ = std::make_shared<RSData>();
+  rsData_->BuildWithCopy(data, length);
 }
 
-RefPtr<ImageData> ImageData::MakeFromDataWithCopy(const void* data, size_t length)
-{
-    return MakeRefPtr<DrawingImageData>(data, length);
+RefPtr<ImageData> ImageData::MakeFromDataWithCopy(const void *data,
+                                                  size_t length) {
+  return MakeRefPtr<DrawingImageData>(data, length);
 }
 
-RefPtr<ImageData> ImageData::MakeFromDataWrapper(void* dataWrapper)
-{
-    std::shared_ptr<RSData>* rsDataPtr = reinterpret_cast<std::shared_ptr<RSData>*>(dataWrapper);
-    CHECK_NULL_RETURN(rsDataPtr, nullptr);
-    CHECK_NULL_RETURN(*rsDataPtr, nullptr);
-    return MakeRefPtr<DrawingImageData>(*rsDataPtr);
+RefPtr<ImageData> ImageData::MakeFromDataWrapper(void *dataWrapper) {
+  std::shared_ptr<RSData> *rsDataPtr =
+      reinterpret_cast<std::shared_ptr<RSData> *>(dataWrapper);
+  CHECK_NULL_RETURN(rsDataPtr, nullptr);
+  CHECK_NULL_RETURN(*rsDataPtr, nullptr);
+  return MakeRefPtr<DrawingImageData>(*rsDataPtr);
 }
 
-size_t DrawingImageData::GetSize() const
-{
-    CHECK_NULL_RETURN(rsData_, 0);
-    return rsData_->GetSize();
+size_t DrawingImageData::GetSize() const {
+  CHECK_NULL_RETURN(rsData_, 0);
+  return rsData_->GetSize();
 }
 
-const void* DrawingImageData::GetData() const
-{
-    CHECK_NULL_RETURN(rsData_, nullptr);
-    return rsData_->GetData();
+const void *DrawingImageData::GetData() const {
+  CHECK_NULL_RETURN(rsData_, nullptr);
+  return rsData_->GetData();
 }
 
-std::shared_ptr<RSData> DrawingImageData::GetRSData() const
-{
-    CHECK_NULL_RETURN(rsData_, nullptr);
-    return rsData_;
+std::shared_ptr<RSData> DrawingImageData::GetRSData() const {
+  CHECK_NULL_RETURN(rsData_, nullptr);
+  return rsData_;
 }
 
-RefPtr<SvgDomBase> DrawingImageData::MakeSvgDom(const ImageSourceInfo& src)
-{
-    CHECK_NULL_RETURN(rsData_, nullptr);
-    RSDataWrapper* wrapper = new RSDataWrapper{rsData_};
-    auto skData = SkData::MakeWithProc(rsData_->GetData(), rsData_->GetSize(), RSDataWrapperReleaseProc, wrapper);
-    const auto svgStream = std::make_unique<SkMemoryStream>(skData);
-    CHECK_NULL_RETURN(svgStream, nullptr);
-    if (SystemProperties::GetSvgMode() <= 0) {
-        return SkiaSvgDom::CreateSkiaSvgDom(*svgStream, src.GetFillColor());
-    }
-    auto svgDom_ = SvgDom::CreateSvgDom(*svgStream, src);
-    if (!svgDom_) {
-        return nullptr;
-    }
-    svgDom_->SetFuncNormalizeToPx(
-        [pipeline = WeakPtr(PipelineContext::GetCurrentContext())](const Dimension& value) -> double {
-            auto context = pipeline.Upgrade();
-            if (!context) {
-                TAG_LOGW(AceLogTag::ACE_IMAGE, "Svg Get Value Failed.(Reason: pipline is null).");
-                return 0.0;
-            }
-            return context->NormalizeToPx(value);
-        });
-    return svgDom_;
+RefPtr<SvgDomBase> DrawingImageData::MakeSvgDom(const ImageSourceInfo &src) {
+  CHECK_NULL_RETURN(rsData_, nullptr);
+  RSDataWrapper *wrapper = new RSDataWrapper{rsData_};
+  auto skData = SkData::MakeWithProc(rsData_->GetData(), rsData_->GetSize(),
+                                     RSDataWrapperReleaseProc, wrapper);
+  const auto svgStream = std::make_unique<SkMemoryStream>(skData);
+  CHECK_NULL_RETURN(svgStream, nullptr);
+  if (SystemProperties::GetSvgMode() <= 0) {
+    return SkiaSvgDom::CreateSkiaSvgDom(*svgStream, src.GetFillColor());
+  }
+  auto svgDom_ = SvgDom::CreateSvgDom(*svgStream, src);
+  if (!svgDom_) {
+    return nullptr;
+  }
+  svgDom_->SetFuncNormalizeToPx(
+      [pipeline = WeakPtr(PipelineContext::GetCurrentContext())](
+          const Dimension &value) -> double {
+        auto context = pipeline.Upgrade();
+        if (!context) {
+          TAG_LOGW(AceLogTag::ACE_IMAGE,
+                   "Svg Get Value Failed.(Reason: pipline is null).");
+          return 0.0;
+        }
+        return context->NormalizeToPx(value);
+      });
+  return svgDom_;
 }
 
-std::pair<SizeF, int32_t> DrawingImageData::Parse() const
-{
-    auto rsData = GetRSData();
-    CHECK_NULL_RETURN(rsData, {});
-    SizeF imageSize;
-    if (ImageSource::IsAstc(static_cast<const uint8_t*>(rsData->GetData()), rsData->GetSize())) {
-        ImageSource::Size astcSize = ImageSource::GetASTCInfo(
-            static_cast<const uint8_t*>(rsData->GetData()), rsData->GetSize());
-        imageSize.SetSizeT(SizeF(astcSize.first, astcSize.second));
-        return { imageSize, ASTC_FRAME_COUNT };
-    }
+std::pair<SizeF, int32_t> DrawingImageData::Parse() const {
+  auto rsData = GetRSData();
+  CHECK_NULL_RETURN(rsData, {});
+  SizeF imageSize;
+  if (ImageSource::IsAstc(static_cast<const uint8_t *>(rsData->GetData()),
+                          rsData->GetSize())) {
+    ImageSource::Size astcSize = ImageSource::GetASTCInfo(
+        static_cast<const uint8_t *>(rsData->GetData()), rsData->GetSize());
+    imageSize.SetSizeT(SizeF(astcSize.first, astcSize.second));
+    return {imageSize, ASTC_FRAME_COUNT};
+  }
 
-    RSDataWrapper* wrapper = new RSDataWrapper{rsData};
-    auto skData = SkData::MakeWithProc(rsData->GetData(), rsData->GetSize(), RSDataWrapperReleaseProc, wrapper);
-    auto codec = SkCodec::MakeFromData(skData);
-    CHECK_NULL_RETURN(codec, {});
-    switch (codec->getOrigin()) {
-        case SkEncodedOrigin::kLeftTop_SkEncodedOrigin:
-        case SkEncodedOrigin::kRightTop_SkEncodedOrigin:
-        case SkEncodedOrigin::kRightBottom_SkEncodedOrigin:
-        case SkEncodedOrigin::kLeftBottom_SkEncodedOrigin:
-            imageSize.SetSizeT(SizeF(codec->dimensions().fHeight, codec->dimensions().fWidth));
-            break;
-        default:
-            imageSize.SetSizeT(SizeF(codec->dimensions().fWidth, codec->dimensions().fHeight));
-    }
-    return { imageSize, codec->getFrameCount() };
+  RSDataWrapper *wrapper = new RSDataWrapper{rsData};
+  auto skData = SkData::MakeWithProc(rsData->GetData(), rsData->GetSize(),
+                                     RSDataWrapperReleaseProc, wrapper);
+  auto codec = SkCodec::MakeFromData(skData);
+  CHECK_NULL_RETURN(codec, {});
+  switch (codec->getOrigin()) {
+  case SkEncodedOrigin::kLeftTop_SkEncodedOrigin:
+  case SkEncodedOrigin::kRightTop_SkEncodedOrigin:
+  case SkEncodedOrigin::kRightBottom_SkEncodedOrigin:
+  case SkEncodedOrigin::kLeftBottom_SkEncodedOrigin:
+    imageSize.SetSizeT(
+        SizeF(codec->dimensions().fHeight, codec->dimensions().fWidth));
+    break;
+  default:
+    imageSize.SetSizeT(
+        SizeF(codec->dimensions().fWidth, codec->dimensions().fHeight));
+  }
+  return {imageSize, codec->getFrameCount()};
 }
 
-std::string DrawingImageData::ToString() const
-{
-    return "DrawingImageData Size" + std::to_string(rsData_->GetSize()) + "(B)";
+std::string DrawingImageData::ToString() const {
+  return "DrawingImageData Size" + std::to_string(rsData_->GetSize()) + "(B)";
 }
 } // namespace OHOS::Ace::NG

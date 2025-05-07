@@ -30,22 +30,21 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT ListItemGroupModel {
 public:
-    static ListItemGroupModel* GetInstance();
-    virtual ~ListItemGroupModel() = default;
+  static ListItemGroupModel *GetInstance();
+  virtual ~ListItemGroupModel() = default;
 
-    virtual void Create(V2::ListItemGroupStyle listItemGroupStyle) = 0;
-    virtual void SetSpace(const Dimension& space) = 0;
-    virtual void SetDivider(const V2::ItemDivider& divider) = 0;
-    virtual void SetHeader(std::function<void()>&& header) = 0;
-    virtual void SetFooter(std::function<void()>&& footer) = 0;
-    virtual RefPtr<NG::ListChildrenMainSize> GetOrCreateListChildrenMainSize()
-    {
-        return nullptr;
-    }
+  virtual void Create(V2::ListItemGroupStyle listItemGroupStyle) = 0;
+  virtual void SetSpace(const Dimension &space) = 0;
+  virtual void SetDivider(const V2::ItemDivider &divider) = 0;
+  virtual void SetHeader(std::function<void()> &&header) = 0;
+  virtual void SetFooter(std::function<void()> &&footer) = 0;
+  virtual RefPtr<NG::ListChildrenMainSize> GetOrCreateListChildrenMainSize() {
+    return nullptr;
+  }
 
 private:
-    static std::unique_ptr<ListItemGroupModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<ListItemGroupModel> instance_;
+  static std::mutex mutex_;
 };
 
 } // namespace OHOS::Ace

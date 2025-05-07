@@ -22,42 +22,46 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT CloseIconLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(CloseIconLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(CloseIconLayoutProperty, LayoutProperty);
 
 public:
-    CloseIconLayoutProperty() = default;
-    ~CloseIconLayoutProperty() override = default;
+  CloseIconLayoutProperty() = default;
+  ~CloseIconLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<CloseIconLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propCloseIconWidth_ = CloneCloseIconWidth();
-        value->propCloseIconHeight_ = CloneCloseIconHeight();
-        value->propCloseIconMarginTop_ = CloneCloseIconMarginTop();
-        value->propCloseIconMarginRight_ = CloneCloseIconMarginRight();
-        value->propCloseIconRadius_ = CloneCloseIconRadius();
-        return value;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<CloseIconLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propCloseIconWidth_ = CloneCloseIconWidth();
+    value->propCloseIconHeight_ = CloneCloseIconHeight();
+    value->propCloseIconMarginTop_ = CloneCloseIconMarginTop();
+    value->propCloseIconMarginRight_ = CloneCloseIconMarginRight();
+    value->propCloseIconRadius_ = CloneCloseIconRadius();
+    return value;
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetCloseIconWidth();
-        ResetCloseIconHeight();
-        ResetCloseIconMarginTop();
-        ResetCloseIconMarginRight();
-        ResetCloseIconRadius();
-    }
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetCloseIconWidth();
+    ResetCloseIconHeight();
+    ResetCloseIconMarginTop();
+    ResetCloseIconMarginRight();
+    ResetCloseIconRadius();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CloseIconWidth, Dimension, PROPERTY_UPDATE_MEASURE_SELF);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CloseIconHeight, Dimension, PROPERTY_UPDATE_MEASURE_SELF);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CloseIconMarginTop, Dimension, PROPERTY_UPDATE_MEASURE_SELF);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CloseIconMarginRight, Dimension, PROPERTY_UPDATE_MEASURE_SELF);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CloseIconRadius, Dimension, PROPERTY_UPDATE_MEASURE_SELF);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CloseIconWidth, Dimension,
+                                         PROPERTY_UPDATE_MEASURE_SELF);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CloseIconHeight, Dimension,
+                                         PROPERTY_UPDATE_MEASURE_SELF);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CloseIconMarginTop, Dimension,
+                                         PROPERTY_UPDATE_MEASURE_SELF);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CloseIconMarginRight, Dimension,
+                                         PROPERTY_UPDATE_MEASURE_SELF);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CloseIconRadius, Dimension,
+                                         PROPERTY_UPDATE_MEASURE_SELF);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(CloseIconLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(CloseIconLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 

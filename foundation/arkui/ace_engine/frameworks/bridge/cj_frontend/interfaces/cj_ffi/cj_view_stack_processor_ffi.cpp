@@ -22,28 +22,23 @@ using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 extern "C" {
-int32_t FfiOHOSAceFrameworkAllocateNewElmetIdForNextComponent()
-{
-    return ElementRegister::GetInstance()->MakeUniqueId();
+int32_t FfiOHOSAceFrameworkAllocateNewElmetIdForNextComponent() {
+  return ElementRegister::GetInstance()->MakeUniqueId();
 }
 
-void FfiOHOSAceFrameworkStartGetAccessRecordingFor(int32_t elmtId)
-{
-    CJViewStackProcessor::StartGetAccessRecordingFor(elmtId);
+void FfiOHOSAceFrameworkStartGetAccessRecordingFor(int32_t elmtId) {
+  CJViewStackProcessor::StartGetAccessRecordingFor(elmtId);
 }
 
-int32_t FfiOHOSAceFrameworkGetElmtIdToAccountFor()
-{
-    return CJViewStackProcessor::GetElmtIdToAccountFor();
+int32_t FfiOHOSAceFrameworkGetElmtIdToAccountFor() {
+  return CJViewStackProcessor::GetElmtIdToAccountFor();
 }
 
-void FfiOHOSAceFrameworkStopGetAccessRecording()
-{
-    return CJViewStackProcessor::StopGetAccessRecording();
+void FfiOHOSAceFrameworkStopGetAccessRecording() {
+  return CJViewStackProcessor::StopGetAccessRecording();
 }
 
-void FfiOHOSAceFrameworkImplicitPopBeforeContinue()
-{
-    CJViewStackProcessor::ImplicitPopBeforeContinue();
+void FfiOHOSAceFrameworkImplicitPopBeforeContinue() {
+  CJViewStackProcessor::ImplicitPopBeforeContinue();
 }
 }

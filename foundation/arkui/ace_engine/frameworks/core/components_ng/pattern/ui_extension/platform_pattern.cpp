@@ -39,276 +39,260 @@
 
 namespace OHOS::Ace::NG {
 PlatformPattern::PlatformPattern(AceLogTag tag, int32_t platformId)
-    : tag_(tag), platformId_(platformId)
-{
-    PLATFORM_LOGI("The PlatformPattern is created");
+    : tag_(tag), platformId_(platformId) {
+  PLATFORM_LOGI("The PlatformPattern is created");
 }
 
-PlatformPattern::~PlatformPattern()
-{
-    PLATFORM_LOGI("The PlatformPattern is destroyed");
+PlatformPattern::~PlatformPattern() {
+  PLATFORM_LOGI("The PlatformPattern is destroyed");
 }
 
-RefPtr<LayoutAlgorithm> PlatformPattern::CreateLayoutAlgorithm()
-{
-    return MakeRefPtr<UIExtensionLayoutAlgorithm>();
+RefPtr<LayoutAlgorithm> PlatformPattern::CreateLayoutAlgorithm() {
+  return MakeRefPtr<UIExtensionLayoutAlgorithm>();
 }
 
-FocusPattern PlatformPattern::GetFocusPattern() const
-{
-    return { FocusType::NODE, true, FocusStyleType::FORCE_NONE };
+FocusPattern PlatformPattern::GetFocusPattern() const {
+  return {FocusType::NODE, true, FocusStyleType::FORCE_NONE};
 }
 
-void PlatformPattern::OnModifyDone()
-{
-    Pattern::OnModifyDone();
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    auto hub = host->GetEventHub<EventHub>();
-    CHECK_NULL_VOID(hub);
-    auto gestureHub = hub->GetOrCreateGestureEventHub();
-    CHECK_NULL_VOID(gestureHub);
-    InitTouchEvent(gestureHub);
-    auto inputHub = hub->GetOrCreateInputEventHub();
-    CHECK_NULL_VOID(inputHub);
-    InitMouseEvent(inputHub);
-    InitHoverEvent(inputHub);
-    auto focusHub = host->GetFocusHub();
-    CHECK_NULL_VOID(focusHub);
-    InitKeyEvent(focusHub);
+void PlatformPattern::OnModifyDone() {
+  Pattern::OnModifyDone();
+  auto host = GetHost();
+  CHECK_NULL_VOID(host);
+  auto hub = host->GetEventHub<EventHub>();
+  CHECK_NULL_VOID(hub);
+  auto gestureHub = hub->GetOrCreateGestureEventHub();
+  CHECK_NULL_VOID(gestureHub);
+  InitTouchEvent(gestureHub);
+  auto inputHub = hub->GetOrCreateInputEventHub();
+  CHECK_NULL_VOID(inputHub);
+  InitMouseEvent(inputHub);
+  InitHoverEvent(inputHub);
+  auto focusHub = host->GetFocusHub();
+  CHECK_NULL_VOID(focusHub);
+  InitKeyEvent(focusHub);
 }
 
-void PlatformPattern::InitKeyEvent(const RefPtr<FocusHub>& focusHub)
-{
-    focusHub->SetOnFocusInternal([weak = WeakClaim(this)]() {
-        auto pattern = weak.Upgrade();
-        if (pattern) {
-            pattern->HandleFocusEvent();
-        }
-    });
+void PlatformPattern::InitKeyEvent(const RefPtr<FocusHub> &focusHub) {
+  focusHub->SetOnFocusInternal([weak = WeakClaim(this)]() {
+    auto pattern = weak.Upgrade();
+    if (pattern) {
+      pattern->HandleFocusEvent();
+    }
+  });
 
-    focusHub->SetOnBlurInternal([weak = WeakClaim(this)]() {
-        auto pattern = weak.Upgrade();
-        if (pattern) {
-            pattern->HandleBlurEvent();
-        }
-    });
+  focusHub->SetOnBlurInternal([weak = WeakClaim(this)]() {
+    auto pattern = weak.Upgrade();
+    if (pattern) {
+      pattern->HandleBlurEvent();
+    }
+  });
 
-    focusHub->SetOnClearFocusStateInternal([weak = WeakClaim(this)]() {
-        auto pattern = weak.Upgrade();
-        if (pattern) {
-            pattern->DispatchFocusActiveEvent(false);
-        }
-    });
+  focusHub->SetOnClearFocusStateInternal([weak = WeakClaim(this)]() {
+    auto pattern = weak.Upgrade();
+    if (pattern) {
+      pattern->DispatchFocusActiveEvent(false);
+    }
+  });
 
-    focusHub->SetOnPaintFocusStateInternal([weak = WeakClaim(this)]() -> bool {
-        auto pattern = weak.Upgrade();
-        if (pattern) {
-            pattern->DispatchFocusActiveEvent(true);
-            return true;
-        }
-        return false;
-    });
+  focusHub->SetOnPaintFocusStateInternal([weak = WeakClaim(this)]() -> bool {
+    auto pattern = weak.Upgrade();
+    if (pattern) {
+      pattern->DispatchFocusActiveEvent(true);
+      return true;
+    }
+    return false;
+  });
 
-    focusHub->SetOnKeyEventInternal([wp = WeakClaim(this)](const KeyEvent& event) -> bool {
+  focusHub->SetOnKeyEventInternal(
+      [wp = WeakClaim(this)](const KeyEvent &event) -> bool {
         auto pattern = wp.Upgrade();
         if (pattern) {
-            return pattern->HandleKeyEvent(event);
+          return pattern->HandleKeyEvent(event);
         }
         return false;
-    });
+      });
 }
 
-void PlatformPattern::InitTouchEvent(const RefPtr<GestureEventHub>& gestureHub)
-{
-    if (touchEvent_) {
-        return;
+void PlatformPattern::InitTouchEvent(
+    const RefPtr<GestureEventHub> &gestureHub) {
+  if (touchEvent_) {
+    return;
+  }
+  auto callback = [weak = WeakClaim(this)](const TouchEventInfo &info) {
+    auto pattern = weak.Upgrade();
+    if (pattern) {
+      pattern->HandleTouchEvent(info);
     }
-    auto callback = [weak = WeakClaim(this)](const TouchEventInfo& info) {
-        auto pattern = weak.Upgrade();
-        if (pattern) {
-            pattern->HandleTouchEvent(info);
-        }
-    };
-    if (touchEvent_) {
-        gestureHub->RemoveTouchEvent(touchEvent_);
-    }
-    touchEvent_ = MakeRefPtr<TouchEventImpl>(std::move(callback));
-    gestureHub->AddTouchEvent(touchEvent_);
+  };
+  if (touchEvent_) {
+    gestureHub->RemoveTouchEvent(touchEvent_);
+  }
+  touchEvent_ = MakeRefPtr<TouchEventImpl>(std::move(callback));
+  gestureHub->AddTouchEvent(touchEvent_);
 }
 
-void PlatformPattern::InitMouseEvent(const RefPtr<InputEventHub>& inputHub)
-{
-    if (mouseEvent_) {
-        return;
+void PlatformPattern::InitMouseEvent(const RefPtr<InputEventHub> &inputHub) {
+  if (mouseEvent_) {
+    return;
+  }
+  auto callback = [weak = WeakClaim(this)](MouseInfo &info) {
+    auto pattern = weak.Upgrade();
+    if (pattern) {
+      pattern->HandleMouseEvent(info);
     }
-    auto callback = [weak = WeakClaim(this)](MouseInfo& info) {
-        auto pattern = weak.Upgrade();
-        if (pattern) {
-            pattern->HandleMouseEvent(info);
-        }
-    };
-    if (mouseEvent_) {
-        inputHub->RemoveOnMouseEvent(mouseEvent_);
-    }
-    mouseEvent_ = MakeRefPtr<InputEvent>(std::move(callback));
-    inputHub->AddOnMouseEvent(mouseEvent_);
+  };
+  if (mouseEvent_) {
+    inputHub->RemoveOnMouseEvent(mouseEvent_);
+  }
+  mouseEvent_ = MakeRefPtr<InputEvent>(std::move(callback));
+  inputHub->AddOnMouseEvent(mouseEvent_);
 }
 
-void PlatformPattern::InitHoverEvent(const RefPtr<InputEventHub>& inputHub)
-{
-    if (hoverEvent_) {
-        return;
+void PlatformPattern::InitHoverEvent(const RefPtr<InputEventHub> &inputHub) {
+  if (hoverEvent_) {
+    return;
+  }
+  auto callback = [weak = WeakClaim(this)](bool isHover) {
+    auto pattern = weak.Upgrade();
+    if (pattern) {
+      pattern->HandleHoverEvent(isHover);
     }
-    auto callback = [weak = WeakClaim(this)](bool isHover) {
-        auto pattern = weak.Upgrade();
-        if (pattern) {
-            pattern->HandleHoverEvent(isHover);
-        }
-    };
-    if (hoverEvent_) {
-        inputHub->RemoveOnHoverEvent(hoverEvent_);
-    }
-    hoverEvent_ = MakeRefPtr<InputEvent>(std::move(callback));
-    inputHub->AddOnHoverEvent(hoverEvent_);
+  };
+  if (hoverEvent_) {
+    inputHub->RemoveOnHoverEvent(hoverEvent_);
+  }
+  hoverEvent_ = MakeRefPtr<InputEvent>(std::move(callback));
+  inputHub->AddOnHoverEvent(hoverEvent_);
 }
 
-bool PlatformPattern::HandleKeyEvent(const KeyEvent& event)
-{
-    return false;
+bool PlatformPattern::HandleKeyEvent(const KeyEvent &event) { return false; }
+
+void PlatformPattern::HandleFocusEvent() {}
+
+void PlatformPattern::HandleBlurEvent() {}
+
+void PlatformPattern::HandleTouchEvent(const TouchEventInfo &info) {
+  if (info.GetSourceDevice() != SourceType::TOUCH) {
+    return;
+  }
+  const auto pointerEvent = info.GetPointerEvent();
+  CHECK_NULL_VOID(pointerEvent);
+  auto host = GetHost();
+  CHECK_NULL_VOID(host);
+  auto selfGlobalOffset = host->GetTransformRelativeOffset();
+  auto scale = host->GetTransformScale();
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto window = static_cast<RosenWindow *>(pipeline->GetWindow());
+  CHECK_NULL_VOID(window);
+  auto rsWindow = window->GetRSWindow();
+  auto udegree = WindowPattern::CalculateTranslateDegree(host->GetId());
+  if (rsWindow->GetType() == Rosen::WindowType::WINDOW_TYPE_SCENE_BOARD) {
+    Platform::CalculateWindowCoordinate(selfGlobalOffset, pointerEvent, scale,
+                                        udegree);
+  } else {
+    Platform::CalculatePointerEvent(selfGlobalOffset, pointerEvent, scale,
+                                    udegree);
+  }
+  AceExtraInputData::InsertInterpolatePoints(info);
+  auto focusHub = host->GetFocusHub();
+  CHECK_NULL_VOID(focusHub);
+  focusHub->RequestFocusImmediately();
+  DispatchPointerEvent(pointerEvent);
 }
 
-void PlatformPattern::HandleFocusEvent()
-{}
-
-void PlatformPattern::HandleBlurEvent()
-{}
-
-void PlatformPattern::HandleTouchEvent(const TouchEventInfo& info)
-{
-    if (info.GetSourceDevice() != SourceType::TOUCH) {
-        return;
-    }
-    const auto pointerEvent = info.GetPointerEvent();
-    CHECK_NULL_VOID(pointerEvent);
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    auto selfGlobalOffset = host->GetTransformRelativeOffset();
-    auto scale = host->GetTransformScale();
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto window = static_cast<RosenWindow*>(pipeline->GetWindow());
-    CHECK_NULL_VOID(window);
-    auto rsWindow = window->GetRSWindow();
-    auto udegree = WindowPattern::CalculateTranslateDegree(host->GetId());
-    if (rsWindow->GetType() == Rosen::WindowType::WINDOW_TYPE_SCENE_BOARD) {
-        Platform::CalculateWindowCoordinate(selfGlobalOffset, pointerEvent, scale, udegree);
-    } else {
-        Platform::CalculatePointerEvent(selfGlobalOffset, pointerEvent, scale, udegree);
-    }
-    AceExtraInputData::InsertInterpolatePoints(info);
-    auto focusHub = host->GetFocusHub();
-    CHECK_NULL_VOID(focusHub);
-    focusHub->RequestFocusImmediately();
-    DispatchPointerEvent(pointerEvent);
+void PlatformPattern::HandleMouseEvent(const MouseInfo &info) {
+  if (info.GetSourceDevice() != SourceType::MOUSE) {
+    return;
+  }
+  const auto pointerEvent = info.GetPointerEvent();
+  CHECK_NULL_VOID(pointerEvent);
+  lastPointerEvent_ = pointerEvent;
+  auto host = GetHost();
+  CHECK_NULL_VOID(host);
+  auto selfGlobalOffset = host->GetTransformRelativeOffset();
+  auto scale = host->GetTransformScale();
+  Platform::CalculatePointerEvent(selfGlobalOffset, pointerEvent, scale);
+  if (info.GetAction() == MouseAction::PRESS) {
+    auto hub = host->GetFocusHub();
+    CHECK_NULL_VOID(hub);
+    hub->RequestFocusImmediately();
+  }
+  DispatchPointerEvent(pointerEvent);
 }
 
-void PlatformPattern::HandleMouseEvent(const MouseInfo& info)
-{
-    if (info.GetSourceDevice() != SourceType::MOUSE) {
-        return;
-    }
-    const auto pointerEvent = info.GetPointerEvent();
-    CHECK_NULL_VOID(pointerEvent);
-    lastPointerEvent_ = pointerEvent;
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    auto selfGlobalOffset = host->GetTransformRelativeOffset();
-    auto scale = host->GetTransformScale();
-    Platform::CalculatePointerEvent(selfGlobalOffset, pointerEvent, scale);
-    if (info.GetAction() == MouseAction::PRESS) {
-        auto hub = host->GetFocusHub();
-        CHECK_NULL_VOID(hub);
-        hub->RequestFocusImmediately();
-    }
-    DispatchPointerEvent(pointerEvent);
+void PlatformPattern::HandleHoverEvent(bool isHover) {
+  if (isHover) {
+    return;
+  }
+  CHECK_NULL_VOID(lastPointerEvent_);
+  lastPointerEvent_->SetPointerAction(
+      MMI::PointerEvent::POINTER_ACTION_LEAVE_WINDOW);
+  DispatchPointerEvent(lastPointerEvent_);
 }
 
-void PlatformPattern::HandleHoverEvent(bool isHover)
-{
-    if (isHover) {
-        return;
-    }
-    CHECK_NULL_VOID(lastPointerEvent_);
-    lastPointerEvent_->SetPointerAction(MMI::PointerEvent::POINTER_ACTION_LEAVE_WINDOW);
-    DispatchPointerEvent(lastPointerEvent_);
-}
-
-void PlatformPattern::HandleDragEvent(const PointerEvent& info)
-{
-    const auto pointerEvent = info.rawPointerEvent;
-    CHECK_NULL_VOID(pointerEvent);
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    auto selfGlobalOffset = host->GetTransformRelativeOffset();
-    auto scale = host->GetTransformScale();
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto window = static_cast<RosenWindow*>(pipeline->GetWindow());
-    CHECK_NULL_VOID(window);
-    auto rsWindow = window->GetRSWindow();
-    auto udegree = WindowPattern::CalculateTranslateDegree(host->GetId());
-    if (rsWindow->GetType() == Rosen::WindowType::WINDOW_TYPE_SCENE_BOARD) {
-        Platform::CalculateWindowCoordinate(selfGlobalOffset, pointerEvent, scale, udegree);
-    } else {
-        Platform::CalculatePointerEvent(selfGlobalOffset, pointerEvent, scale, udegree);
-    }
-    DispatchPointerEvent(pointerEvent);
+void PlatformPattern::HandleDragEvent(const PointerEvent &info) {
+  const auto pointerEvent = info.rawPointerEvent;
+  CHECK_NULL_VOID(pointerEvent);
+  auto host = GetHost();
+  CHECK_NULL_VOID(host);
+  auto selfGlobalOffset = host->GetTransformRelativeOffset();
+  auto scale = host->GetTransformScale();
+  auto pipeline = PipelineBase::GetCurrentContext();
+  CHECK_NULL_VOID(pipeline);
+  auto window = static_cast<RosenWindow *>(pipeline->GetWindow());
+  CHECK_NULL_VOID(window);
+  auto rsWindow = window->GetRSWindow();
+  auto udegree = WindowPattern::CalculateTranslateDegree(host->GetId());
+  if (rsWindow->GetType() == Rosen::WindowType::WINDOW_TYPE_SCENE_BOARD) {
+    Platform::CalculateWindowCoordinate(selfGlobalOffset, pointerEvent, scale,
+                                        udegree);
+  } else {
+    Platform::CalculatePointerEvent(selfGlobalOffset, pointerEvent, scale,
+                                    udegree);
+  }
+  DispatchPointerEvent(pointerEvent);
 }
 
 void PlatformPattern::SetOnErrorCallback(
-    const std::function<void(int32_t code, const std::string& name, const std::string& message)>&& callback)
-{
-    onErrorCallback_ = std::move(callback);
-    if (lastError_.code != 0) {
-        ErrorMsg error;
-        std::swap(lastError_, error);
-        FireOnErrorCallback(error.code, error.name, error.message);
-    }
+    const std::function<void(int32_t code, const std::string &name,
+                             const std::string &message)> &&callback) {
+  onErrorCallback_ = std::move(callback);
+  if (lastError_.code != 0) {
+    ErrorMsg error;
+    std::swap(lastError_, error);
+    FireOnErrorCallback(error.code, error.name, error.message);
+  }
 }
 
-void PlatformPattern::FireOnErrorCallback(
-    int32_t code, const std::string& name, const std::string& message)
-{
-    PLATFORM_LOGI("FireOnError code: %{public}d, name: %{public}s, message: %{public}s",
-        code, name.c_str(), message.c_str());
-    if (onErrorCallback_) {
-        ContainerScope scope(instanceId_);
-        onErrorCallback_(code, name, message);
-        return;
-    }
+void PlatformPattern::FireOnErrorCallback(int32_t code, const std::string &name,
+                                          const std::string &message) {
+  PLATFORM_LOGI(
+      "FireOnError code: %{public}d, name: %{public}s, message: %{public}s",
+      code, name.c_str(), message.c_str());
+  if (onErrorCallback_) {
+    ContainerScope scope(instanceId_);
+    onErrorCallback_(code, name, message);
+    return;
+  }
 
-    lastError_ = { code, name, message };
+  lastError_ = {code, name, message};
 }
 
-void PlatformPattern::OnMountToParentDone()
-{
-    auto frameNode = frameNode_.Upgrade();
-    CHECK_NULL_VOID(frameNode);
-    if (frameNode->GetNodeStatus() == NodeStatus::NORMAL_NODE) {
-        PLATFORM_LOGW("Frame node status is normal.");
-        return;
-    }
+void PlatformPattern::OnMountToParentDone() {
+  auto frameNode = frameNode_.Upgrade();
+  CHECK_NULL_VOID(frameNode);
+  if (frameNode->GetNodeStatus() == NodeStatus::NORMAL_NODE) {
+    PLATFORM_LOGW("Frame node status is normal.");
+    return;
+  }
 }
 
-int32_t PlatformPattern::GetNodeId()
-{
-    auto host = GetHost();
-    return host ? host->GetId() : -1;
+int32_t PlatformPattern::GetNodeId() {
+  auto host = GetHost();
+  return host ? host->GetId() : -1;
 }
 
-int32_t PlatformPattern::GetInstanceId()
-{
-    return instanceId_;
-}
+int32_t PlatformPattern::GetInstanceId() { return instanceId_; }
 } // namespace OHOS::Ace::NG

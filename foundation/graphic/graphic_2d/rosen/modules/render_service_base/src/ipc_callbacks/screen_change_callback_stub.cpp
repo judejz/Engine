@@ -17,37 +17,43 @@
 
 namespace OHOS {
 namespace Rosen {
-int RSScreenChangeCallbackStub::OnRemoteRequest(
-    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
-{
-    if (!securityManager_.IsInterfaceCodeAccessible(code)) {
-        RS_LOGE("RSScreenChangeCallbackStub::OnRemoteRequest no permission to access codeID=%{public}u.", code);
-        return ERR_INVALID_STATE;
-    }
+int RSScreenChangeCallbackStub::OnRemoteRequest(uint32_t code,
+                                                MessageParcel &data,
+                                                MessageParcel &reply,
+                                                MessageOption &option) {
+  if (!securityManager_.IsInterfaceCodeAccessible(code)) {
+    RS_LOGE("RSScreenChangeCallbackStub::OnRemoteRequest no permission to "
+            "access codeID=%{public}u.",
+            code);
+    return ERR_INVALID_STATE;
+  }
 
-    auto token = data.ReadInterfaceToken();
-    if (token != RSIScreenChangeCallback::GetDescriptor()) {
-        return ERR_INVALID_STATE;
-    }
+  auto token = data.ReadInterfaceToken();
+  if (token != RSIScreenChangeCallback::GetDescriptor()) {
+    return ERR_INVALID_STATE;
+  }
 
-    int ret = ERR_NONE;
-    switch (code) {
-        case static_cast<uint32_t>(RSIScreenChangeCallbackInterfaceCode::ON_SCREEN_CHANGED): {
-            ScreenId id = data.ReadUint64();
-            ScreenEvent event = static_cast<ScreenEvent>(data.ReadUint8());
-            OnScreenChanged(id, event);
-            break;
-        }
-        default: {
-            ret = IPCObjectStub::OnRemoteRequest(code, data, reply, option);
-            break;
-        }
-    }
+  int ret = ERR_NONE;
+  switch (code) {
+  case static_cast<uint32_t>(
+      RSIScreenChangeCallbackInterfaceCode::ON_SCREEN_CHANGED): {
+    ScreenId id = data.ReadUint64();
+    ScreenEvent event = static_cast<ScreenEvent>(data.ReadUint8());
+    OnScreenChanged(id, event);
+    break;
+  }
+  default: {
+    ret = IPCObjectStub::OnRemoteRequest(code, data, reply, option);
+    break;
+  }
+  }
 
-    return ret;
+  return ret;
 }
 
-const RSInterfaceCodeSecurityManager RSScreenChangeCallbackStub::securityManager_ = \
-    RSInterfaceCodeSecurityManager::CreateInstance<RSIScreenChangeCallbackInterfaceCodeAccessVerifier>();
+const RSInterfaceCodeSecurityManager
+    RSScreenChangeCallbackStub::securityManager_ =
+        RSInterfaceCodeSecurityManager::CreateInstance<
+            RSIScreenChangeCallbackInterfaceCodeAccessVerifier>();
 } // namespace Rosen
 } // namespace OHOS

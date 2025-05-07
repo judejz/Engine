@@ -16,16 +16,15 @@
 #include "rosen_render_text_field.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderTextField::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderTextField::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderTextField>();
+    return AceType::MakeRefPtr<RosenRenderTextField>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace

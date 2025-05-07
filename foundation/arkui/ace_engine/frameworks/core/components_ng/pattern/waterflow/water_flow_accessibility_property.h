@@ -21,33 +21,31 @@
 
 namespace OHOS::Ace::NG {
 class WaterFlowAccessibilityProperty : public ScrollableAccessibilityProperty {
-    DECLARE_ACE_TYPE(WaterFlowAccessibilityProperty, ScrollableAccessibilityProperty);
+  DECLARE_ACE_TYPE(WaterFlowAccessibilityProperty,
+                   ScrollableAccessibilityProperty);
 
 public:
-    WaterFlowAccessibilityProperty() = default;
+  WaterFlowAccessibilityProperty() = default;
 
-    ~WaterFlowAccessibilityProperty() override = default;
+  ~WaterFlowAccessibilityProperty() override = default;
 
-    bool IsScrollable() const override;
+  bool IsScrollable() const override;
 
-    int32_t GetBeginIndex() const override;
+  int32_t GetBeginIndex() const override;
 
-    int32_t GetCurrentIndex() const override
-    {
-        return GetBeginIndex();
-    }
+  int32_t GetCurrentIndex() const override { return GetBeginIndex(); }
 
-    int32_t GetEndIndex() const override;
+  int32_t GetEndIndex() const override;
 
-    int32_t GetCollectionItemCounts() const override;
+  int32_t GetCollectionItemCounts() const override;
 
-    AceCollectionInfo GetCollectionInfo() const override;
+  AceCollectionInfo GetCollectionInfo() const override;
 
 protected:
-    void SetSpecificSupportAction() override;
+  void SetSpecificSupportAction() override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(WaterFlowAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(WaterFlowAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

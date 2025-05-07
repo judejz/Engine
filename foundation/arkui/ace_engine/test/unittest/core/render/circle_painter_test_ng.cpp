@@ -34,29 +34,28 @@ using namespace testing::ext;
 
 namespace OHOS::Ace {
 namespace {
-Dimension test { 0, DimensionUnit::PX };
+Dimension test{0, DimensionUnit::PX};
 
 float radius = 1;
 
 Testing::MockCanvas testingCanvas;
 Testing::TestingPen pen;
 
-const NG::OffsetF& DRAWOFFSET { 1, 1 };
+const NG::OffsetF &DRAWOFFSET{1, 1};
 
 NG::ShapePaintProperty shapePaintProperty;
 } // namespace
 
 class CirclePainterTestNg : public testing::Test {
 public:
-    void CallBack(Testing::MockCanvas& rSCanvas);
+  void CallBack(Testing::MockCanvas &rSCanvas);
 };
 
-void CirclePainterTestNg::CallBack(Testing::MockCanvas& rSCanvas)
-{
-    EXPECT_CALL(rSCanvas, AttachBrush(_)).WillOnce(ReturnRef(rSCanvas));
-    EXPECT_CALL(rSCanvas, DetachBrush()).WillOnce(ReturnRef(rSCanvas));
-    EXPECT_CALL(rSCanvas, AttachPen(_)).WillOnce(ReturnRef(rSCanvas));
-    EXPECT_CALL(rSCanvas, DetachPen()).WillOnce(ReturnRef(rSCanvas));
+void CirclePainterTestNg::CallBack(Testing::MockCanvas &rSCanvas) {
+  EXPECT_CALL(rSCanvas, AttachBrush(_)).WillOnce(ReturnRef(rSCanvas));
+  EXPECT_CALL(rSCanvas, DetachBrush()).WillOnce(ReturnRef(rSCanvas));
+  EXPECT_CALL(rSCanvas, AttachPen(_)).WillOnce(ReturnRef(rSCanvas));
+  EXPECT_CALL(rSCanvas, DetachPen()).WillOnce(ReturnRef(rSCanvas));
 }
 
 /**
@@ -64,26 +63,28 @@ void CirclePainterTestNg::CallBack(Testing::MockCanvas& rSCanvas)
  * @tc.desc: Test cast to CirclePainterTestNg
  * @tc.type: FUNC
  */
-HWTEST_F(CirclePainterTestNg, CirclePainterTestNg_DrawCircle001, TestSize.Level1)
-{
-    /**
-     * @tc.steps1: callback DrawCircle.push shapePaintProperty is null.
-     * @tc.expected: expect SetPen return true.
-     */
-    CallBack(testingCanvas);
-    NG::CirclePainter::DrawCircle(testingCanvas, radius, DRAWOFFSET, shapePaintProperty);
-    bool result = NG::ShapePainter::SetPen(pen, shapePaintProperty);
-    EXPECT_TRUE(result);
+HWTEST_F(CirclePainterTestNg, CirclePainterTestNg_DrawCircle001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps1: callback DrawCircle.push shapePaintProperty is null.
+   * @tc.expected: expect SetPen return true.
+   */
+  CallBack(testingCanvas);
+  NG::CirclePainter::DrawCircle(testingCanvas, radius, DRAWOFFSET,
+                                shapePaintProperty);
+  bool result = NG::ShapePainter::SetPen(pen, shapePaintProperty);
+  EXPECT_TRUE(result);
 
-    /**
-     * @tc.steps2: callback DrawCircle.push shapePaintProperty is not null.
-     * @tc.expected: expect SetPen return false.
-     */
-    shapePaintProperty.UpdateStrokeWidth(test);
+  /**
+   * @tc.steps2: callback DrawCircle.push shapePaintProperty is not null.
+   * @tc.expected: expect SetPen return false.
+   */
+  shapePaintProperty.UpdateStrokeWidth(test);
 
-    CallBack(testingCanvas);
-    NG::CirclePainter::DrawCircle(testingCanvas, radius, DRAWOFFSET, shapePaintProperty);
-    bool result1 = NG::ShapePainter::SetPen(pen, shapePaintProperty);
-    EXPECT_FALSE(result1);
+  CallBack(testingCanvas);
+  NG::CirclePainter::DrawCircle(testingCanvas, radius, DRAWOFFSET,
+                                shapePaintProperty);
+  bool result1 = NG::ShapePainter::SetPen(pen, shapePaintProperty);
+  EXPECT_FALSE(result1);
 }
 } // namespace OHOS::Ace

@@ -28,52 +28,50 @@ namespace OHOS::Ace::Framework {
 
 class JSGridItem : public JSContainerBase {
 public:
-    static void JSBind(BindingTarget globalObj);
-    static void Create(const JSCallbackInfo& args);
+  static void JSBind(BindingTarget globalObj);
+  static void Create(const JSCallbackInfo &args);
 
 protected:
 #ifdef NG_BUILD
-#define ACE_DEFINE_SET_COMPONENT_SIZE(name) \
-    static void SetComponent##name(const JSCallbackInfo& info) {}
+#define ACE_DEFINE_SET_COMPONENT_SIZE(name)                                    \
+  static void SetComponent##name(const JSCallbackInfo &info) {}
 #else
-#define ACE_DEFINE_SET_COMPONENT_SIZE(name)                                                                       \
-    static void SetComponent##name(const JSCallbackInfo& info)                                                    \
-    {                                                                                                             \
-        CalcDimension item##name;                                                                                     \
-        if (!ParseJsDimensionVp(info[0], item##name)) {                                                           \
-            return;                                                                                               \
-        }                                                                                                         \
-        auto gridItem =                                                                                           \
-            AceType::DynamicCast<GridLayoutItemComponent>(ViewStackProcessor::GetInstance()->GetMainComponent()); \
-        if (gridItem) {                                                                                           \
-            gridItem->SetGridItem##name(item##name);                                                              \
-        }                                                                                                         \
-    }
+#define ACE_DEFINE_SET_COMPONENT_SIZE(name)                                    \
+  static void SetComponent##name(const JSCallbackInfo &info) {                 \
+    CalcDimension item##name;                                                  \
+    if (!ParseJsDimensionVp(info[0], item##name)) {                            \
+      return;                                                                  \
+    }                                                                          \
+    auto gridItem = AceType::DynamicCast<GridLayoutItemComponent>(             \
+        ViewStackProcessor::GetInstance()->GetMainComponent());                \
+    if (gridItem) {                                                            \
+      gridItem->SetGridItem##name(item##name);                                 \
+    }                                                                          \
+  }
 #endif
 
-#define ACE_DEFINE_SET_GRID_ITEM_SIZE(name)                                      \
-    static void SetGridItem##name(const JSCallbackInfo& info)                    \
-    {                                                                            \
-        CHECK_EQUAL_VOID(info.Length() < 1, true);                               \
-        if (!JSViewAbstract::Js##name(info[0])) {                                \
-            return;                                                              \
-        }                                                                        \
-        SetComponent##name(info);                                                \
-    }
+#define ACE_DEFINE_SET_GRID_ITEM_SIZE(name)                                    \
+  static void SetGridItem##name(const JSCallbackInfo &info) {                  \
+    CHECK_EQUAL_VOID(info.Length() < 1, true);                                 \
+    if (!JSViewAbstract::Js##name(info[0])) {                                  \
+      return;                                                                  \
+    }                                                                          \
+    SetComponent##name(info);                                                  \
+  }
 
-    ACE_DEFINE_SET_COMPONENT_SIZE(Width);
-    ACE_DEFINE_SET_COMPONENT_SIZE(Height);
-    ACE_DEFINE_SET_GRID_ITEM_SIZE(Width);
-    ACE_DEFINE_SET_GRID_ITEM_SIZE(Height);
-    static void SetColumnStart(int32_t columnStart);
-    static void SetColumnEnd(int32_t columnEnd);
-    static void SetRowStart(int32_t rowStart);
-    static void SetRowEnd(int32_t rowEnd);
-    static void ForceRebuild(bool forceRebuild);
-    static void SetSelectable(const JSCallbackInfo& info);
-    static void SetSelected(const JSCallbackInfo& info);
-    static void SelectCallback(const JSCallbackInfo& args);
-    static void CreateForPartialUpdate(const JSCallbackInfo& args);
+  ACE_DEFINE_SET_COMPONENT_SIZE(Width);
+  ACE_DEFINE_SET_COMPONENT_SIZE(Height);
+  ACE_DEFINE_SET_GRID_ITEM_SIZE(Width);
+  ACE_DEFINE_SET_GRID_ITEM_SIZE(Height);
+  static void SetColumnStart(int32_t columnStart);
+  static void SetColumnEnd(int32_t columnEnd);
+  static void SetRowStart(int32_t rowStart);
+  static void SetRowEnd(int32_t rowEnd);
+  static void ForceRebuild(bool forceRebuild);
+  static void SetSelectable(const JSCallbackInfo &info);
+  static void SetSelected(const JSCallbackInfo &info);
+  static void SelectCallback(const JSCallbackInfo &args);
+  static void CreateForPartialUpdate(const JSCallbackInfo &args);
 };
 
 } // namespace OHOS::Ace::Framework

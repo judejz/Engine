@@ -29,150 +29,122 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT GridItemPattern : public Pattern {
-    DECLARE_ACE_TYPE(GridItemPattern, Pattern);
+  DECLARE_ACE_TYPE(GridItemPattern, Pattern);
 
 public:
-    explicit GridItemPattern(const RefPtr<ShallowBuilder>& shallowBuilder) : shallowBuilder_(shallowBuilder) {}
-    explicit GridItemPattern(const RefPtr<ShallowBuilder>& shallowBuilder, GridItemStyle gridItemStyle)
-        : shallowBuilder_(shallowBuilder), gridItemStyle_(gridItemStyle)
-    {}
-    ~GridItemPattern() override = default;
+  explicit GridItemPattern(const RefPtr<ShallowBuilder> &shallowBuilder)
+      : shallowBuilder_(shallowBuilder) {}
+  explicit GridItemPattern(const RefPtr<ShallowBuilder> &shallowBuilder,
+                           GridItemStyle gridItemStyle)
+      : shallowBuilder_(shallowBuilder), gridItemStyle_(gridItemStyle) {}
+  ~GridItemPattern() override = default;
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<GridItemLayoutAlgorithm>();
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<GridItemLayoutAlgorithm>();
+  }
+
+  bool IsAtomicNode() const override { return false; }
+
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<GridItemLayoutProperty>();
+  }
+
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<GridItemEventHub>();
+  }
+
+  RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override {
+    return MakeRefPtr<GridItemAccessibilityProperty>();
+  }
+
+  void BeforeCreateLayoutWrapper() override;
+
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override {
+    return false;
+  }
+
+  void SetForceRebuild(bool forceRebuild) { forceRebuild_ = forceRebuild; }
+
+  void SetSelectable(bool selectable);
+
+  bool ForceRebuild() const { return forceRebuild_; }
+
+  bool Selectable() const { return selectable_; }
+
+  FocusPattern GetFocusPattern() const override {
+    auto pipeline = PipelineBase::GetCurrentContext();
+    CHECK_NULL_RETURN(pipeline, FocusPattern());
+    auto theme = pipeline->GetTheme<GridItemTheme>();
+    CHECK_NULL_RETURN(theme, FocusPattern());
+    auto focusColor = theme->GetGridItemFocusColor();
+    FocusPaintParam focusPaintParam;
+    focusPaintParam.SetPaintColor(focusColor);
+    return {FocusType::SCOPE, true, FocusStyleType::CUSTOM_REGION,
+            focusPaintParam};
+  }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    Pattern::ToJsonValue(json, filter);
+    if (filter.IsFastFilter()) {
+      json->PutFixedAttr("selectable", selectable_ ? "true" : "false", filter,
+                         FIXED_ATTR_SELECTABLE);
+      return;
     }
+    json->PutExtAttr("forceRebuild", forceRebuild_ ? "true" : "false", filter);
+    json->PutFixedAttr("selectable", selectable_ ? "true" : "false", filter,
+                       FIXED_ATTR_SELECTABLE);
+    json->PutExtAttr("selected", isSelected_ ? "true" : "false", filter);
+  }
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+  void MarkIsSelected(bool isSelected);
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<GridItemLayoutProperty>();
-    }
+  bool IsSelected() const { return isSelected_; }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<GridItemEventHub>();
-    }
+  void SetSelected(bool selected) { isSelected_ = selected; }
 
-    RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
-    {
-        return MakeRefPtr<GridItemAccessibilityProperty>();
-    }
+  void SetIrregularItemInfo(GridItemIndexInfo info) {
+    irregularItemInfo_ = info;
+  }
+  std::optional<GridItemIndexInfo> GetIrregularItemInfo() const {
+    return irregularItemInfo_;
+  }
 
+  void ResetGridItemInfo() { irregularItemInfo_.reset(); }
 
-    void BeforeCreateLayoutWrapper() override;
-
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override
-    {
-        return false;
-    }
-
-    void SetForceRebuild(bool forceRebuild)
-    {
-        forceRebuild_ = forceRebuild;
-    }
-
-    void SetSelectable(bool selectable);
-
-    bool ForceRebuild() const
-    {
-        return forceRebuild_;
-    }
-
-    bool Selectable() const
-    {
-        return selectable_;
-    }
-
-    FocusPattern GetFocusPattern() const override
-    {
-        auto pipeline = PipelineBase::GetCurrentContext();
-        CHECK_NULL_RETURN(pipeline, FocusPattern());
-        auto theme = pipeline->GetTheme<GridItemTheme>();
-        CHECK_NULL_RETURN(theme, FocusPattern());
-        auto focusColor = theme->GetGridItemFocusColor();
-        FocusPaintParam focusPaintParam;
-        focusPaintParam.SetPaintColor(focusColor);
-        return { FocusType::SCOPE, true, FocusStyleType::CUSTOM_REGION, focusPaintParam };
-    }
-
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        Pattern::ToJsonValue(json, filter);
-        if (filter.IsFastFilter()) {
-            json->PutFixedAttr("selectable", selectable_ ? "true" : "false", filter, FIXED_ATTR_SELECTABLE);
-            return;
-        }
-        json->PutExtAttr("forceRebuild", forceRebuild_ ? "true" : "false", filter);
-        json->PutFixedAttr("selectable", selectable_ ? "true" : "false", filter, FIXED_ATTR_SELECTABLE);
-        json->PutExtAttr("selected", isSelected_ ? "true" : "false", filter);
-    }
-
-    void MarkIsSelected(bool isSelected);
-
-    bool IsSelected() const
-    {
-        return isSelected_;
-    }
-
-    void SetSelected(bool selected)
-    {
-        isSelected_ = selected;
-    }
-
-    void SetIrregularItemInfo(GridItemIndexInfo info)
-    {
-        irregularItemInfo_ = info;
-    }
-    std::optional<GridItemIndexInfo> GetIrregularItemInfo() const
-    {
-        return irregularItemInfo_;
-    }
-
-    void ResetGridItemInfo()
-    {
-        irregularItemInfo_.reset();
-    }
-
-    void DumpAdvanceInfo() override;
+  void DumpAdvanceInfo() override;
 
 protected:
-    void OnModifyDone() override;
+  void OnModifyDone() override;
 
-    bool IsNeedInitClickEventRecorder() const override
-    {
-        return true;
-    }
+  bool IsNeedInitClickEventRecorder() const override { return true; }
 
 private:
-    void SetAccessibilityAction();
-    void OnAttachToFrameNode() override;
-    void InitFocusPaintRect(const RefPtr<FocusHub>& focusHub);
-    void GetInnerFocusPaintRect(RoundRect& paintRect);
-    Color GetBlendGgColor();
-    void InitHoverEvent();
-    void HandleHoverEvent(bool isHover);
-    void InitPressEvent();
-    void HandlePressEvent(bool isPressed);
-    void InitDisableStyle();
+  void SetAccessibilityAction();
+  void OnAttachToFrameNode() override;
+  void InitFocusPaintRect(const RefPtr<FocusHub> &focusHub);
+  void GetInnerFocusPaintRect(RoundRect &paintRect);
+  Color GetBlendGgColor();
+  void InitHoverEvent();
+  void HandleHoverEvent(bool isHover);
+  void InitPressEvent();
+  void HandlePressEvent(bool isPressed);
+  void InitDisableStyle();
 
-    RefPtr<ShallowBuilder> shallowBuilder_;
-    bool forceRebuild_ = false;
-    bool selectable_ = true;
-    bool isSelected_ = false;
+  RefPtr<ShallowBuilder> shallowBuilder_;
+  bool forceRebuild_ = false;
+  bool selectable_ = true;
+  bool isSelected_ = false;
 
-    RefPtr<InputEvent> hoverEvent_;
-    RefPtr<TouchEventImpl> touchListener_;
-    bool isHover_ = false;
-    bool isPressed_ = false;
-    GridItemStyle gridItemStyle_ = GridItemStyle::NONE;
-    std::optional<GridItemIndexInfo> irregularItemInfo_;
+  RefPtr<InputEvent> hoverEvent_;
+  RefPtr<TouchEventImpl> touchListener_;
+  bool isHover_ = false;
+  bool isPressed_ = false;
+  GridItemStyle gridItemStyle_ = GridItemStyle::NONE;
+  std::optional<GridItemIndexInfo> irregularItemInfo_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(GridItemPattern);
+  ACE_DISALLOW_COPY_AND_MOVE(GridItemPattern);
 };
 } // namespace OHOS::Ace::NG
 

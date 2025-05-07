@@ -16,23 +16,15 @@
 #include "test/mock/core/common/mock_image_analyzer_adapter.h"
 
 namespace OHOS::Ace {
-void ImageAnalyzerAdapter::SetImageAnalyzerConfig(void* config, bool isOptions) {};
-void* ImageAnalyzerAdapter::GetImageAnalyzerConfig()
-{
-    return nullptr;
-}
-void* ImageAnalyzerAdapter::ConvertPixmapNapi(const RefPtr<PixelMap>& pixelMap)
-{
-    return nullptr;
+void ImageAnalyzerAdapter::SetImageAnalyzerConfig(void *config,
+                                                  bool isOptions){};
+void *ImageAnalyzerAdapter::GetImageAnalyzerConfig() { return nullptr; }
+void *
+ImageAnalyzerAdapter::ConvertPixmapNapi(const RefPtr<PixelMap> &pixelMap) {
+  return nullptr;
 }
 
-bool ImageAnalyzerAdapter::HasImageAnalyzerConfig()
-{
-    return false;
-}
+bool ImageAnalyzerAdapter::HasImageAnalyzerConfig() { return false; }
 
-ImageAnalyzerAdapter* CreateImageAnalyzerAdapter()
-{
-    return nullptr;
-}
+ImageAnalyzerAdapter *CreateImageAnalyzerAdapter() { return nullptr; }
 } // namespace OHOS::Ace

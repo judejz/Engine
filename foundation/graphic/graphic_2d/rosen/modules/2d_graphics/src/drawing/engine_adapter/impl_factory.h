@@ -18,24 +18,24 @@
 
 #include "impl_interface/bitmap_impl.h"
 #include "impl_interface/blender_impl.h"
-#include "impl_interface/pixmap_impl.h"
 #include "impl_interface/camera_impl.h"
 #include "impl_interface/color_filter_impl.h"
 #include "impl_interface/color_space_impl.h"
 #include "impl_interface/core_canvas_impl.h"
 #include "impl_interface/data_impl.h"
+#include "impl_interface/pixmap_impl.h"
 #ifdef ACE_ENABLE_GPU
 #include "impl_interface/gpu_context_impl.h"
 #endif
+#include "impl_interface/OpListHandleImpl.h"
 #include "impl_interface/font_impl.h"
 #include "impl_interface/font_mgr_impl.h"
 #include "impl_interface/image_filter_impl.h"
 #include "impl_interface/image_impl.h"
-#include "impl_interface/vertices_impl.h"
-#include "impl_interface/OpListHandleImpl.h"
 #include "impl_interface/mask_filter_impl.h"
-#include "impl_interface/matrix_impl.h"
 #include "impl_interface/matrix44_impl.h"
+#include "impl_interface/matrix_impl.h"
+#include "impl_interface/memory_stream_impl.h"
 #include "impl_interface/path_effect_impl.h"
 #include "impl_interface/path_impl.h"
 #include "impl_interface/picture_impl.h"
@@ -47,7 +47,7 @@
 #include "impl_interface/shader_effect_impl.h"
 #include "impl_interface/surface_impl.h"
 #include "impl_interface/text_blob_builder_impl.h"
-#include "impl_interface/memory_stream_impl.h"
+#include "impl_interface/vertices_impl.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -56,52 +56,60 @@ class Matrix;
 class RuntimeEffect;
 class ImplFactory {
 public:
-    static std::unique_ptr<CoreCanvasImpl> CreateCoreCanvasImpl();
-    static std::unique_ptr<CoreCanvasImpl> CreateCoreCanvasImpl(void* rawCanvas);
-    static std::unique_ptr<CoreCanvasImpl> CreateCoreCanvasImpl(int32_t width, int32_t height);
-    static std::unique_ptr<DataImpl> CreateDataImpl();
+  static std::unique_ptr<CoreCanvasImpl> CreateCoreCanvasImpl();
+  static std::unique_ptr<CoreCanvasImpl> CreateCoreCanvasImpl(void *rawCanvas);
+  static std::unique_ptr<CoreCanvasImpl> CreateCoreCanvasImpl(int32_t width,
+                                                              int32_t height);
+  static std::unique_ptr<DataImpl> CreateDataImpl();
 #ifdef ACE_ENABLE_GPU
-    static std::unique_ptr<GPUContextImpl> CreateGPUContextImpl();
+  static std::unique_ptr<GPUContextImpl> CreateGPUContextImpl();
 #endif
-    static std::unique_ptr<TraceMemoryDumpImpl> CreateTraceMemoryDumpImpl(const char* categoryKey, bool itemizeType);
-    static std::unique_ptr<BitmapImpl> CreateBitmapImpl();
-    static std::unique_ptr<PixmapImpl> CreatePixmapImpl();
-    static std::unique_ptr<PixmapImpl> CreatePixmapImpl(const ImageInfo& imageInfo, const void* addr, size_t rowBytes);
-    static std::unique_ptr<ImageImpl> CreateImageImpl();
-    static std::unique_ptr<ImageImpl> CreateImageImpl(void* rawImage);
-    static std::unique_ptr<PathImpl> CreatePathImpl();
-    static std::unique_ptr<ColorFilterImpl> CreateColorFilterImpl();
-    static std::unique_ptr<MaskFilterImpl> CreateMaskFilterImpl();
-    static std::unique_ptr<ImageFilterImpl> CreateImageFilterImpl();
-    static std::unique_ptr<PictureImpl> CreatePictureImpl();
-    static std::unique_ptr<ShaderEffectImpl> CreateShaderEffectImpl();
-    static std::unique_ptr<BlenderImpl> CreateBlenderImpl();
-    static std::unique_ptr<RuntimeEffectImpl> CreateRuntimeEffectImpl();
-    static std::unique_ptr<RuntimeShaderBuilderImpl> CreateRuntimeShaderBuilderImpl(std::shared_ptr<RuntimeEffect>);
-    static std::unique_ptr<RuntimeBlenderBuilderImpl> CreateRuntimeBlenderBuilderImpl(std::shared_ptr<RuntimeEffect>);
-    static std::unique_ptr<SurfaceImpl> CreateSurfaceImpl();
-    static std::unique_ptr<OpListHandleImpl> CreateOplistHandleImpl();
-    static std::unique_ptr<PathEffectImpl> CreatePathEffectImpl();
-    static std::unique_ptr<ColorSpaceImpl> CreateColorSpaceImpl();
-    static std::unique_ptr<MatrixImpl> CreateMatrixImpl();
-    static std::unique_ptr<MatrixImpl> CreateMatrixImpl(const Matrix& other);
-    static std::unique_ptr<Matrix44Impl> CreateMatrix44Impl();
-    static std::unique_ptr<CameraImpl> CreateCameraImpl();
-    static std::unique_ptr<RegionImpl> CreateRegionImpl();
-    static std::unique_ptr<FontImpl> CreateFontImpl();
-    static std::unique_ptr<FontImpl> CreateFontImpl(std::shared_ptr<Typeface> typeface,
-        scalar size, scalar scaleX, scalar skewX);
-    static std::unique_ptr<FontImpl> CreateFontImpl(const Font& font);
-    static std::unique_ptr<TextBlobBuilderImpl> CreateTextBlobBuilderImpl();
-    static std::shared_ptr<FontMgrImpl> CreateDefaultFontMgrImpl();
+  static std::unique_ptr<TraceMemoryDumpImpl>
+  CreateTraceMemoryDumpImpl(const char *categoryKey, bool itemizeType);
+  static std::unique_ptr<BitmapImpl> CreateBitmapImpl();
+  static std::unique_ptr<PixmapImpl> CreatePixmapImpl();
+  static std::unique_ptr<PixmapImpl>
+  CreatePixmapImpl(const ImageInfo &imageInfo, const void *addr,
+                   size_t rowBytes);
+  static std::unique_ptr<ImageImpl> CreateImageImpl();
+  static std::unique_ptr<ImageImpl> CreateImageImpl(void *rawImage);
+  static std::unique_ptr<PathImpl> CreatePathImpl();
+  static std::unique_ptr<ColorFilterImpl> CreateColorFilterImpl();
+  static std::unique_ptr<MaskFilterImpl> CreateMaskFilterImpl();
+  static std::unique_ptr<ImageFilterImpl> CreateImageFilterImpl();
+  static std::unique_ptr<PictureImpl> CreatePictureImpl();
+  static std::unique_ptr<ShaderEffectImpl> CreateShaderEffectImpl();
+  static std::unique_ptr<BlenderImpl> CreateBlenderImpl();
+  static std::unique_ptr<RuntimeEffectImpl> CreateRuntimeEffectImpl();
+  static std::unique_ptr<RuntimeShaderBuilderImpl>
+      CreateRuntimeShaderBuilderImpl(std::shared_ptr<RuntimeEffect>);
+  static std::unique_ptr<RuntimeBlenderBuilderImpl>
+      CreateRuntimeBlenderBuilderImpl(std::shared_ptr<RuntimeEffect>);
+  static std::unique_ptr<SurfaceImpl> CreateSurfaceImpl();
+  static std::unique_ptr<OpListHandleImpl> CreateOplistHandleImpl();
+  static std::unique_ptr<PathEffectImpl> CreatePathEffectImpl();
+  static std::unique_ptr<ColorSpaceImpl> CreateColorSpaceImpl();
+  static std::unique_ptr<MatrixImpl> CreateMatrixImpl();
+  static std::unique_ptr<MatrixImpl> CreateMatrixImpl(const Matrix &other);
+  static std::unique_ptr<Matrix44Impl> CreateMatrix44Impl();
+  static std::unique_ptr<CameraImpl> CreateCameraImpl();
+  static std::unique_ptr<RegionImpl> CreateRegionImpl();
+  static std::unique_ptr<FontImpl> CreateFontImpl();
+  static std::unique_ptr<FontImpl>
+  CreateFontImpl(std::shared_ptr<Typeface> typeface, scalar size, scalar scaleX,
+                 scalar skewX);
+  static std::unique_ptr<FontImpl> CreateFontImpl(const Font &font);
+  static std::unique_ptr<TextBlobBuilderImpl> CreateTextBlobBuilderImpl();
+  static std::shared_ptr<FontMgrImpl> CreateDefaultFontMgrImpl();
 #ifndef USE_TEXGINE
-    static std::shared_ptr<FontMgrImpl> CreateDynamicFontMgrImpl();
+  static std::shared_ptr<FontMgrImpl> CreateDynamicFontMgrImpl();
 #endif
-    static std::unique_ptr<VerticesImpl> CreateVerticesImpl();
-    static std::unique_ptr<VerticesImpl::BuilderImpl> CreateVerticesBuilderImpl();
-    static std::shared_ptr<MemoryStreamImpl> CreateMemoryStreamImpl();
-    static std::shared_ptr<MemoryStreamImpl> CreateMemoryStreamImpl(const void* data, size_t length, bool copyData);
-    static std::shared_ptr<ResourceHolderImpl> CreateResourceHolderImpl();
+  static std::unique_ptr<VerticesImpl> CreateVerticesImpl();
+  static std::unique_ptr<VerticesImpl::BuilderImpl> CreateVerticesBuilderImpl();
+  static std::shared_ptr<MemoryStreamImpl> CreateMemoryStreamImpl();
+  static std::shared_ptr<MemoryStreamImpl>
+  CreateMemoryStreamImpl(const void *data, size_t length, bool copyData);
+  static std::shared_ptr<ResourceHolderImpl> CreateResourceHolderImpl();
 };
 } // namespace Drawing
 } // namespace Rosen

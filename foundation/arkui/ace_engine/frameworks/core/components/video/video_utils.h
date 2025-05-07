@@ -19,40 +19,40 @@
 namespace OHOS::Ace {
 
 enum class SeekMode {
-    /* sync to keyframes before the time point. */
-    SEEK_PREVIOUS_SYNC = 0,
-    /* sync to keyframes after the time point. */
-    SEEK_NEXT_SYNC,
-    /* sync to closest keyframes. */
-    SEEK_CLOSEST_SYNC,
-    /* seek to frames closest the time point. */
-    SEEK_CLOSEST,
+  /* sync to keyframes before the time point. */
+  SEEK_PREVIOUS_SYNC = 0,
+  /* sync to keyframes after the time point. */
+  SEEK_NEXT_SYNC,
+  /* sync to closest keyframes. */
+  SEEK_CLOSEST_SYNC,
+  /* seek to frames closest the time point. */
+  SEEK_CLOSEST,
 };
 
 // video playback status
 enum class PlaybackStatus {
-    ERROR = 0,
-    IDLE,
-    PREPARED,
-    STARTED,
-    PAUSED,
-    STOPPED,
-    PLAYBACK_COMPLETE,
-    NONE
+  ERROR = 0,
+  IDLE,
+  PREPARED,
+  STARTED,
+  PAUSED,
+  STOPPED,
+  PLAYBACK_COMPLETE,
+  NONE
 };
 
 // video playback speed
 enum class PlaybackSpeed {
-    /* Video playback at 0.75x normal speed */
-    SPEED_FORWARD_0_75_X = 0,
-    /* Video playback at 1.00x normal speed */
-    SPEED_FORWARD_1_00_X,
-    /* Video playback at 1.25x normal speed */
-    SPEED_FORWARD_1_25_X,
-    /* Video playback at 1.75x normal speed */
-    SPEED_FORWARD_1_75_X,
-    /* Video playback at 2.00x normal speed */
-    SPEED_FORWARD_2_00_X,
+  /* Video playback at 0.75x normal speed */
+  SPEED_FORWARD_0_75_X = 0,
+  /* Video playback at 1.00x normal speed */
+  SPEED_FORWARD_1_00_X,
+  /* Video playback at 1.25x normal speed */
+  SPEED_FORWARD_1_25_X,
+  /* Video playback at 1.75x normal speed */
+  SPEED_FORWARD_1_75_X,
+  /* Video playback at 2.00x normal speed */
+  SPEED_FORWARD_2_00_X,
 };
 
 } // namespace OHOS::Ace

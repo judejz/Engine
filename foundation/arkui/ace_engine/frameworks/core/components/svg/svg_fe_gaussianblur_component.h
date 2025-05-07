@@ -22,29 +22,28 @@
 namespace OHOS::Ace {
 
 class SvgFeGaussianBlurComponent : public ComponentGroup {
-    DECLARE_ACE_TYPE(SvgFeGaussianBlurComponent, ComponentGroup);
+  DECLARE_ACE_TYPE(SvgFeGaussianBlurComponent, ComponentGroup);
 
 public:
-    SvgFeGaussianBlurComponent();
-    explicit SvgFeGaussianBlurComponent(const std::list<RefPtr<Component>>& children);
-    ~SvgFeGaussianBlurComponent() override = default;
-    void InitDeclaration();
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
-    void SetDeclaration(const RefPtr<SvgFeGaussianBlurDeclaration>& declaration);
+  SvgFeGaussianBlurComponent();
+  explicit SvgFeGaussianBlurComponent(
+      const std::list<RefPtr<Component>> &children);
+  ~SvgFeGaussianBlurComponent() override = default;
+  void InitDeclaration();
+  RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  void SetDeclaration(const RefPtr<SvgFeGaussianBlurDeclaration> &declaration);
 
-    const RefPtr<SvgFeGaussianBlurDeclaration>& GetDeclaration() const
-    {
-        return declaration_;
-    }
+  const RefPtr<SvgFeGaussianBlurDeclaration> &GetDeclaration() const {
+    return declaration_;
+  }
 
-    void Inherit(const RefPtr<SvgBaseDeclaration>& parent)
-    {
-        declaration_->Inherit(parent);
-    }
+  void Inherit(const RefPtr<SvgBaseDeclaration> &parent) {
+    declaration_->Inherit(parent);
+  }
 
 private:
-    RefPtr<SvgFeGaussianBlurDeclaration> declaration_;
+  RefPtr<SvgFeGaussianBlurDeclaration> declaration_;
 };
 
 } // namespace OHOS::Ace

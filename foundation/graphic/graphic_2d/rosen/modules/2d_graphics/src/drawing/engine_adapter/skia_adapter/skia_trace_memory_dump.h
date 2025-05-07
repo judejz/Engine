@@ -16,8 +16,8 @@
 #ifndef SKIA_TRACE_MEMORY_DUMP_H
 #define SKIA_TRACE_MEMORY_DUMP_H
 
-#include "impl_interface/trace_memory_dump_impl.h"
 #include "image/trace_memory_dump.h"
+#include "impl_interface/trace_memory_dump_impl.h"
 #include "include/core/SkTraceMemoryDump.h"
 #include "rs_skia_memory_tracer.h"
 
@@ -26,35 +26,34 @@ namespace Rosen {
 namespace Drawing {
 class SkiaTraceMemoryDump : public TraceMemoryDumpImpl {
 public:
-    static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
+  static inline constexpr AdapterType TYPE = AdapterType::SKIA_ADAPTER;
 
-    SkiaTraceMemoryDump(const char* categoryKey, bool itemizeType);
-    virtual ~SkiaTraceMemoryDump() = default;
+  SkiaTraceMemoryDump(const char *categoryKey, bool itemizeType);
+  virtual ~SkiaTraceMemoryDump() = default;
 
-    AdapterType GetType() const override
-    {
-        return AdapterType::SKIA_ADAPTER;
-    }
+  AdapterType GetType() const override { return AdapterType::SKIA_ADAPTER; }
 
-    void DumpNumericValue(const char* dumpName, const char* valueName, const char* units, uint64_t value) override;
+  void DumpNumericValue(const char *dumpName, const char *valueName,
+                        const char *units, uint64_t value) override;
 
-    void DumpStringValue(const char* dumpName, const char* valueName, const char* value) override;
+  void DumpStringValue(const char *dumpName, const char *valueName,
+                       const char *value) override;
 
-    void LogOutput(OHOS::Rosen::DfxString& log) override;
+  void LogOutput(OHOS::Rosen::DfxString &log) override;
 
-    void LogTotals(OHOS::Rosen::DfxString& log) override;
+  void LogTotals(OHOS::Rosen::DfxString &log) override;
 
-    float GetGpuMemorySizeInMB() override;
+  float GetGpuMemorySizeInMB() override;
 
-    float GetGLMemorySize() override;
+  float GetGLMemorySize() override;
 
-    std::shared_ptr<SkiaMemoryTracer> GetTraceMemoryDump() const;
+  std::shared_ptr<SkiaMemoryTracer> GetTraceMemoryDump() const;
 
 protected:
-    std::shared_ptr<SkiaMemoryTracer> skiaMemoryTrace_;
+  std::shared_ptr<SkiaMemoryTracer> skiaMemoryTrace_;
 };
-}
-}
-}
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS
 
 #endif // SKIA_TRACE_MEMORY_DUMP_H

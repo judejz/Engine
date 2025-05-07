@@ -21,24 +21,21 @@
 
 namespace OHOS::Ace::NG {
 class ProgressAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(ProgressAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(ProgressAccessibilityProperty, AccessibilityProperty);
 
 public:
-    ProgressAccessibilityProperty() = default;
+  ProgressAccessibilityProperty() = default;
 
-    ~ProgressAccessibilityProperty() override = default;
+  ~ProgressAccessibilityProperty() override = default;
 
-    bool HasRange() const override
-    {
-        return true;
-    }
+  bool HasRange() const override { return true; }
 
-    AccessibilityValue GetAccessibilityValue() const override;
+  AccessibilityValue GetAccessibilityValue() const override;
 
-    std::string GetText() const override;
+  std::string GetText() const override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(ProgressAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(ProgressAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

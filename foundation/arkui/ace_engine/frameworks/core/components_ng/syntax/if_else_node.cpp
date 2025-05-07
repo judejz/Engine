@@ -26,90 +26,92 @@
 
 namespace OHOS::Ace::NG {
 
-RefPtr<IfElseNode> IfElseNode::GetOrCreateIfElseNode(int32_t nodeId)
-{
-    auto node = ElementRegister::GetInstance()->GetSpecificItemById<IfElseNode>(nodeId);
-    if (node) {
-        return node;
-    }
-    node = MakeRefPtr<IfElseNode>(nodeId);
-    ElementRegister::GetInstance()->AddUINode(node);
+RefPtr<IfElseNode> IfElseNode::GetOrCreateIfElseNode(int32_t nodeId) {
+  auto node =
+      ElementRegister::GetInstance()->GetSpecificItemById<IfElseNode>(nodeId);
+  if (node) {
     return node;
+  }
+  node = MakeRefPtr<IfElseNode>(nodeId);
+  ElementRegister::GetInstance()->AddUINode(node);
+  return node;
 }
 
 /* how if else works
- * the transpiler generated JS code is like this(simplified, but main points shown)
- * this.observeComponentCreation(..., () => {
- * If.create();
- * if (condition1) {
- *    this.ifElseBranchUpdateFunction(compilerGeneratedUniqueConstBranchId, () =>
- *          code for children first render
+ * the transpiler generated JS code is like this(simplified, but main points
+ * shown) this.observeComponentCreation(..., () => { If.create(); if
+ * (condition1) {
+ *    this.ifElseBranchUpdateFunction(compilerGeneratedUniqueConstBranchId, ()
+ * => code for children first render
  *    })
  * } else if (condition2) {
- *    this.ifElseBranchUpdateFunction(compilerGeneratedUniqueConstBranchId, () =>
- *          code for children first render
+ *    this.ifElseBranchUpdateFunction(compilerGeneratedUniqueConstBranchId, ()
+ * => code for children first render
  *    })
  * } else {
  *    // else added by the transpiler
  *    If.setBranchId(compilerGeneratedUniqueConstBranchId)
  * }
  * If.pop()
- * - if re-renders whenever one of the variables used in 'condition' during last render has changed.
- *      - the dependent variables can change from one render of if to the next, depending if 'condition1' and
- *        'condition2' bind to different variables.
- *      - If can re-render, but the branch does not change, e.g. if 'condition1' is (this.i > 20)
- *        then If will re-render whenever i changes.
- * - eDSL to JS traspiler generates a unique id for each branch of the code inside.
- *   Thereby the framework can detect that the branch has actually changed.
- *   In this case ViewPU.ifElseBranchUpdateFunction will call IfElseNode::SetBranchId to upate
- *   and it will execute the 2nd parameter lambda function to re-generate the children.
- * - In case of if without else, or if ... else if ... , eDSL to JS traspiler generates
- *   an extra else clause in which to set the branchId (calls IfElseNode::SetBranchId)
+ * - if re-renders whenever one of the variables used in 'condition' during last
+ * render has changed.
+ *      - the dependent variables can change from one render of if to the next,
+ * depending if 'condition1' and 'condition2' bind to different variables.
+ *      - If can re-render, but the branch does not change, e.g. if 'condition1'
+ * is (this.i > 20) then If will re-render whenever i changes.
+ * - eDSL to JS traspiler generates a unique id for each branch of the code
+ * inside. Thereby the framework can detect that the branch has actually
+ * changed. In this case ViewPU.ifElseBranchUpdateFunction will call
+ * IfElseNode::SetBranchId to upate and it will execute the 2nd parameter lambda
+ * function to re-generate the children.
+ * - In case of if without else, or if ... else if ... , eDSL to JS traspiler
+ * generates an extra else clause in which to set the branchId (calls
+ * IfElseNode::SetBranchId)
  * - IfElseNode::FlushUpdateAndMarkDirty is called upon If.Pop()
  */
-void IfElseNode::SetBranchId(int32_t value, std::list<int32_t>& removedElmtId)
-{
-    branchIdChanged_ = (branchId_ != value);
-    TAG_LOGD(AceLogTag::ACE_IF, "id: %{public}d, branchIdChanged_: %{public}d", GetId(), branchIdChanged_);
-    if (branchIdChanged_) {
-        // collect elmtIds of all children and their children up to CustomNode object
-        // these will be removed, but possibly with a delay if their is an animation
-        // list of elmtIds is sent back to calling TS ViewPU.ifElseBranchUpdateFunction()
-        Clean(false, true, branchId_);
-        CollectRemovedChildren(GetChildren(), removedElmtId, true);
-        branchId_ = value;
-    }
+void IfElseNode::SetBranchId(int32_t value, std::list<int32_t> &removedElmtId) {
+  branchIdChanged_ = (branchId_ != value);
+  TAG_LOGD(AceLogTag::ACE_IF, "id: %{public}d, branchIdChanged_: %{public}d",
+           GetId(), branchIdChanged_);
+  if (branchIdChanged_) {
+    // collect elmtIds of all children and their children up to CustomNode
+    // object these will be removed, but possibly with a delay if their is an
+    // animation list of elmtIds is sent back to calling TS
+    // ViewPU.ifElseBranchUpdateFunction()
+    Clean(false, true, branchId_);
+    CollectRemovedChildren(GetChildren(), removedElmtId, true);
+    branchId_ = value;
+  }
 }
 
-void IfElseNode::FlushUpdateAndMarkDirty()
-{
-    if (branchIdChanged_) {
-        auto parent = GetParent();
-        while (parent) {
-            auto frameNode = AceType::DynamicCast<FrameNode>(parent);
-            if (frameNode) {
-                frameNode->ChildrenUpdatedFrom(0);
-                break;
-            }
-            parent = parent->GetParent();
-        }
-        // mark parent dirty to flush measure.
-        MarkNeedFrameFlushDirty(PROPERTY_UPDATE_BY_CHILD_REQUEST);
+void IfElseNode::FlushUpdateAndMarkDirty() {
+  if (branchIdChanged_) {
+    auto parent = GetParent();
+    while (parent) {
+      auto frameNode = AceType::DynamicCast<FrameNode>(parent);
+      if (frameNode) {
+        frameNode->ChildrenUpdatedFrom(0);
+        break;
+      }
+      parent = parent->GetParent();
     }
-    branchIdChanged_ = false;
+    // mark parent dirty to flush measure.
+    MarkNeedFrameFlushDirty(PROPERTY_UPDATE_BY_CHILD_REQUEST);
+  }
+  branchIdChanged_ = false;
 }
 
-bool IfElseNode::TryRetake(const std::string& id)
-{
-    auto node = GetDisappearingChildById(id, branchId_);
-    if (node) {
-        ACE_SCOPED_TRACE("IfElse TryRetake validate.");
-        AddChild(node);
-        // for geometryTransition, let all reused children call UpdateGeometryTransition.
-        LayoutProperty::UpdateAllGeometryTransition(node);
-        return true;
-    }
-    return false;
+bool IfElseNode::TryRetake(const std::string &id) {
+  auto node = GetDisappearingChildById(id, branchId_);
+  if (node) {
+    ACE_SCOPED_TRACE("IfElse TryRetake validate.");
+    AddChild(node);
+    // for geometryTransition, let all reused children call
+    // UpdateGeometryTransition.
+    LayoutProperty::UpdateAllGeometryTransition(node);
+    return true;
+  }
+  return false;
 }
 
 } // namespace OHOS::Ace::NG

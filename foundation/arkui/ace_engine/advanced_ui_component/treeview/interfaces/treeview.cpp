@@ -22,15 +22,14 @@ extern const char _binary_treeview_abc_start[];
 extern const char _binary_treeview_abc_end[];
 
 // Napi get abc code function
-extern "C" __attribute__((visibility("default"))) void NAPI_arkui_advanced_TreeView_GetABCCode(
-    const char **buf, int *buflen)
-{
-    if (buf != nullptr) {
-        *buf = _binary_treeview_abc_start;
-    }
-    if (buflen != nullptr) {
-        *buflen = _binary_treeview_abc_end - _binary_treeview_abc_start;
-    }
+extern "C" __attribute__((visibility("default"))) void
+NAPI_arkui_advanced_TreeView_GetABCCode(const char **buf, int *buflen) {
+  if (buf != nullptr) {
+    *buf = _binary_treeview_abc_start;
+  }
+  if (buflen != nullptr) {
+    *buflen = _binary_treeview_abc_end - _binary_treeview_abc_start;
+  }
 }
 
 /*
@@ -41,14 +40,13 @@ static napi_module TreeViewModule = {
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_modname = "arkui.advanced.TreeView",
-    .nm_priv = ((void*)0),
-    .reserved = { 0 },
+    .nm_priv = ((void *)0),
+    .reserved = {0},
 };
 
 /*
  * Module registerfunction
  */
-extern "C" __attribute__((constructor)) void TreeViewRegisterModule(void)
-{
-    napi_module_register(&TreeViewModule);
+extern "C" __attribute__((constructor)) void TreeViewRegisterModule(void) {
+  napi_module_register(&TreeViewModule);
 }

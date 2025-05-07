@@ -25,37 +25,34 @@ namespace OHOS::Ace {
 
 class SpringNodeListenable {
 public:
-    using UpdateCallback = EventCallback<void(const double&, const double&)>; // value and velocity
+  using UpdateCallback =
+      EventCallback<void(const double &, const double &)>; // value and velocity
 
-    void AddUpdateListener(const UpdateCallback& callback)
-    {
-        updateCallbacks_.emplace(callback.GetId(), callback);
-    }
+  void AddUpdateListener(const UpdateCallback &callback) {
+    updateCallbacks_.emplace(callback.GetId(), callback);
+  }
 
-    template<class F>
-    UpdateCallback::IdType AddUpdateListener(const F& funcObject)
-    {
-        UpdateCallback callback(funcObject);
-        AddUpdateListener(callback);
-        return callback.GetId();
-    }
+  template <class F>
+  UpdateCallback::IdType AddUpdateListener(const F &funcObject) {
+    UpdateCallback callback(funcObject);
+    AddUpdateListener(callback);
+    return callback.GetId();
+  }
 
-    void NotifyUpdateListener(double value, double velocity) const
-    {
-        for (auto&& [id, callback] : updateCallbacks_) {
-            if (callback) {
-                callback(value, velocity);
-            }
-        }
+  void NotifyUpdateListener(double value, double velocity) const {
+    for (auto &&[id, callback] : updateCallbacks_) {
+      if (callback) {
+        callback(value, velocity);
+      }
     }
+  }
 
-    void RemoveUpdateListener(typename UpdateCallback::IdType id)
-    {
-        updateCallbacks_.erase(id);
-    }
+  void RemoveUpdateListener(typename UpdateCallback::IdType id) {
+    updateCallbacks_.erase(id);
+  }
 
 private:
-    std::unordered_map<UpdateCallback::IdType, UpdateCallback> updateCallbacks_;
+  std::unordered_map<UpdateCallback::IdType, UpdateCallback> updateCallbacks_;
 };
 
 } // namespace OHOS::Ace

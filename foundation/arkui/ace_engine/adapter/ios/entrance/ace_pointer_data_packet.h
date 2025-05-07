@@ -16,24 +16,24 @@
 #ifndef FOUNDATION_ADAPTER_IOS_ENTRANCE_ACE_POINTER_DATA_PACKET_H
 #define FOUNDATION_ADAPTER_IOS_ENTRANCE_ACE_POINTER_DATA_PACKET_H
 
+#include "ace_pointer_data.h"
 #include <cstring>
 #include <vector>
-#include "ace_pointer_data.h"
 namespace OHOS::Ace::Platform {
 
 class AcePointerDataPacket {
 public:
-    explicit AcePointerDataPacket(size_t count);
-    AcePointerDataPacket(uint8_t* data, size_t bytes);
-    ~AcePointerDataPacket();
-    AcePointerDataPacket(const AcePointerDataPacket&) = delete;
-    AcePointerDataPacket& operator=(const AcePointerDataPacket&) = delete;
+  explicit AcePointerDataPacket(size_t count);
+  AcePointerDataPacket(uint8_t *data, size_t bytes);
+  ~AcePointerDataPacket();
+  AcePointerDataPacket(const AcePointerDataPacket &) = delete;
+  AcePointerDataPacket &operator=(const AcePointerDataPacket &) = delete;
 
-    void SetPointerData(size_t i, const AcePointerData& data);
-    const std::vector<uint8_t>& data() const { return data_; }
+  void SetPointerData(size_t i, const AcePointerData &data);
+  const std::vector<uint8_t> &data() const { return data_; }
 
- private:
-    std::vector<uint8_t> data_;
+private:
+  std::vector<uint8_t> data_;
 };
 } // namespace OHOS::Ace::Platform
 #endif // FOUNDATION_ADAPTER_IOS_ENTRANCE_ACE_POINTER_DATA_PACKET_H

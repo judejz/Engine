@@ -21,8 +21,10 @@
 namespace OHOS::Ace::NG {
 class Component3DBridge {
 public:
-    static ArkUINativeModuleValue SetShaderInputBuffer(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue ResetShaderInputBuffer(ArkUIRuntimeCallInfo* runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetShaderInputBuffer(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  ResetShaderInputBuffer(ArkUIRuntimeCallInfo *runtimeCallInfo);
 };
 } // namespace OHOS::Ace::NG
 

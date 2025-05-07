@@ -17,13 +17,13 @@
 
 namespace OHOS::Ace {
 
-void CounterElement::PerformBuild()
-{
-    RefPtr<CounterComponent> counter = AceType::DynamicCast<CounterComponent>(component_);
-    if (counter) {
-        const auto& child = children_.empty() ? nullptr : children_.front();
-        UpdateChild(child, counter->BuildChild(GetThemeManager()));
-    }
+void CounterElement::PerformBuild() {
+  RefPtr<CounterComponent> counter =
+      AceType::DynamicCast<CounterComponent>(component_);
+  if (counter) {
+    const auto &child = children_.empty() ? nullptr : children_.front();
+    UpdateChild(child, counter->BuildChild(GetThemeManager()));
+  }
 }
 
 } // namespace OHOS::Ace

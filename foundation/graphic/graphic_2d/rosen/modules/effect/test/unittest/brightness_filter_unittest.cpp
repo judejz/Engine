@@ -28,21 +28,20 @@ namespace Rosen {
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(BrightnessFilterUnittest, SetValue001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "BrightnessFilterUnittest SetValue001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto brightness = std::make_shared<BrightnessFilter>();
-    bool testResult = brightness != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call SetValue to set the necessary values
-     */
-    std::shared_ptr<float> sBright = std::make_shared<float>(0.0f);
-    std::weak_ptr<void> vBright = sBright;
-    brightness->SetValue("brightness", vBright.lock(), 1);
+HWTEST_F(BrightnessFilterUnittest, SetValue001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "BrightnessFilterUnittest SetValue001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto brightness = std::make_shared<BrightnessFilter>();
+  bool testResult = brightness != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call SetValue to set the necessary values
+   */
+  std::shared_ptr<float> sBright = std::make_shared<float>(0.0f);
+  std::weak_ptr<void> vBright = sBright;
+  brightness->SetValue("brightness", vBright.lock(), 1);
 }
 
 /**
@@ -52,21 +51,20 @@ HWTEST_F(BrightnessFilterUnittest, SetValue001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(BrightnessFilterUnittest, SetValue002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "BrightnessFilterUnittest SetValue002 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto brightness = std::make_shared<BrightnessFilter>();
-    bool testResult = brightness != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call SetValue to set the necessary values
-     */
-    std::shared_ptr<float> sBright = std::make_shared<float>(0.5f);
-    std::weak_ptr<void> vBright = sBright;
-    brightness->SetValue("brightness", vBright.lock(), 1);
+HWTEST_F(BrightnessFilterUnittest, SetValue002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "BrightnessFilterUnittest SetValue002 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto brightness = std::make_shared<BrightnessFilter>();
+  bool testResult = brightness != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call SetValue to set the necessary values
+   */
+  std::shared_ptr<float> sBright = std::make_shared<float>(0.5f);
+  std::weak_ptr<void> vBright = sBright;
+  brightness->SetValue("brightness", vBright.lock(), 1);
 }
 
 /**
@@ -76,21 +74,20 @@ HWTEST_F(BrightnessFilterUnittest, SetValue002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(BrightnessFilterUnittest, SetValue003, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "BrightnessFilterUnittest SetValue003 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto brightness = std::make_shared<BrightnessFilter>();
-    bool testResult = brightness != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call SetValue to set the necessary values
-     */
-    std::shared_ptr<float> sBright = std::make_shared<float>(1.0f);
-    std::weak_ptr<void> vBright = sBright;
-    brightness->SetValue("brightness", vBright.lock(), 1);
+HWTEST_F(BrightnessFilterUnittest, SetValue003, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "BrightnessFilterUnittest SetValue003 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto brightness = std::make_shared<BrightnessFilter>();
+  bool testResult = brightness != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call SetValue to set the necessary values
+   */
+  std::shared_ptr<float> sBright = std::make_shared<float>(1.0f);
+  std::weak_ptr<void> vBright = sBright;
+  brightness->SetValue("brightness", vBright.lock(), 1);
 }
 
 /**
@@ -100,19 +97,18 @@ HWTEST_F(BrightnessFilterUnittest, SetValue003, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(BrightnessFilterUnittest, GetVertexShader001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "BrightnessFilterUnittest GetVertexShader001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto brightness = std::make_shared<BrightnessFilter>();
-    bool testResult = brightness != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetVertexShader to get the strings
-     */
-    std::string result = R"SHADER(#version 320 es
+HWTEST_F(BrightnessFilterUnittest, GetVertexShader001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "BrightnessFilterUnittest GetVertexShader001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto brightness = std::make_shared<BrightnessFilter>();
+  bool testResult = brightness != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetVertexShader to get the strings
+   */
+  std::string result = R"SHADER(#version 320 es
         precision mediump float;
 
         layout (location = 0) in vec3 vertexCoord;
@@ -125,7 +121,7 @@ HWTEST_F(BrightnessFilterUnittest, GetVertexShader001, TestSize.Level1)
             texCoord = inputTexCoord;
         }
     )SHADER";
-    EXPECT_TRUE(brightness->GetVertexShader() == result);
+  EXPECT_TRUE(brightness->GetVertexShader() == result);
 }
 
 /**
@@ -135,20 +131,19 @@ HWTEST_F(BrightnessFilterUnittest, GetVertexShader001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(BrightnessFilterUnittest, GetVertexShader002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "BrightnessFilterUnittest GetVertexShader002 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto brightness = std::make_shared<BrightnessFilter>();
-    bool testResult = brightness != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetVertexShader to get the strings
-     */
-    string result = "";
-    EXPECT_TRUE(brightness->GetVertexShader() != result);
+HWTEST_F(BrightnessFilterUnittest, GetVertexShader002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "BrightnessFilterUnittest GetVertexShader002 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto brightness = std::make_shared<BrightnessFilter>();
+  bool testResult = brightness != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetVertexShader to get the strings
+   */
+  string result = "";
+  EXPECT_TRUE(brightness->GetVertexShader() != result);
 }
 
 /**
@@ -158,19 +153,18 @@ HWTEST_F(BrightnessFilterUnittest, GetVertexShader002, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(BrightnessFilterUnittest, GetFragmentShader001, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "BrightnessFilterUnittest GetFragmentShader001 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto brightness = std::make_shared<BrightnessFilter>();
-    bool testResult = brightness != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetFragmentShader to get the strings
-     */
-    std::string result = R"SHADER(#version 320 es
+HWTEST_F(BrightnessFilterUnittest, GetFragmentShader001, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "BrightnessFilterUnittest GetFragmentShader001 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto brightness = std::make_shared<BrightnessFilter>();
+  bool testResult = brightness != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetFragmentShader to get the strings
+   */
+  std::string result = R"SHADER(#version 320 es
         precision mediump float;
         in vec2 texCoord;
         out vec4 fragColor;
@@ -182,7 +176,7 @@ HWTEST_F(BrightnessFilterUnittest, GetFragmentShader001, TestSize.Level1)
             fragColor = vec4((textureColor.rgb + brightness), textureColor.a);
         }
     )SHADER";
-    EXPECT_TRUE(brightness->GetFragmentShader() == result);
+  EXPECT_TRUE(brightness->GetFragmentShader() == result);
 }
 
 /**
@@ -192,20 +186,19 @@ HWTEST_F(BrightnessFilterUnittest, GetFragmentShader001, TestSize.Level1)
  * @tc.require:
  * @tc.author:
  */
-HWTEST_F(BrightnessFilterUnittest, GetFragmentShader002, TestSize.Level1)
-{
-    GTEST_LOG_(INFO) << "BrightnessFilterUnittest GetFragmentShader002 start";
-    /**
-     * @tc.steps: step1. Create a Filter pointer
-     */
-    auto brightness = std::make_shared<BrightnessFilter>();
-    bool testResult = brightness != nullptr;
-    EXPECT_TRUE(testResult);
-    /**
-     * @tc.steps: step2. Call GetFragmentShader to get the strings
-     */
-    string result = "";
-    EXPECT_TRUE(brightness->GetFragmentShader() != result);
+HWTEST_F(BrightnessFilterUnittest, GetFragmentShader002, TestSize.Level1) {
+  GTEST_LOG_(INFO) << "BrightnessFilterUnittest GetFragmentShader002 start";
+  /**
+   * @tc.steps: step1. Create a Filter pointer
+   */
+  auto brightness = std::make_shared<BrightnessFilter>();
+  bool testResult = brightness != nullptr;
+  EXPECT_TRUE(testResult);
+  /**
+   * @tc.steps: step2. Call GetFragmentShader to get the strings
+   */
+  string result = "";
+  EXPECT_TRUE(brightness->GetFragmentShader() != result);
 }
 } // namespace Rosen
 } // namespace OHOS

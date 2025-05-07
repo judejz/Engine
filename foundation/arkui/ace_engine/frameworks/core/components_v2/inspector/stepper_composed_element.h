@@ -16,34 +16,36 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_STEPPER_COMPOSED_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_STEPPER_COMPOSED_ELEMENT_H
 
-#include "core/components/stepper/stepper_element.h"
 #include "core/components/stepper/render_stepper.h"
+#include "core/components/stepper/stepper_element.h"
 #include "core/components_v2/inspector/inspector_composed_element.h"
 #include "core/pipeline/base/composed_element.h"
 
 namespace OHOS::Ace::V2 {
 
 class ACE_EXPORT StepperComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(StepperComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(StepperComposedElement, InspectorComposedElement)
 
 public:
-    explicit StepperComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~StepperComposedElement() override = default;
+  explicit StepperComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~StepperComposedElement() override = default;
 
-    void Dump() override;
+  void Dump() override;
 
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
-    std::string GetIndex() const;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
+  std::string GetIndex() const;
 
-    AceType::IdType GetTargetTypeId() const override
-    {
-        return StepperComposedElement::TypeId();
-    }
-    void UpdateChildWithSlot(int32_t slot, const RefPtr<Component>& newComponent) override;
+  AceType::IdType GetTargetTypeId() const override {
+    return StepperComposedElement::TypeId();
+  }
+  void UpdateChildWithSlot(int32_t slot,
+                           const RefPtr<Component> &newComponent) override;
+
 private:
-    RefPtr<StepperComponent> GetStepperComponent() const;
+  RefPtr<StepperComponent> GetStepperComponent() const;
 };
 
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_STEPPER_COMPOSED_ELEMENT_H

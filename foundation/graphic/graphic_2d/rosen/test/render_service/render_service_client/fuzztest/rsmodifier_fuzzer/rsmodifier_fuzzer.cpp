@@ -21,224 +21,213 @@
 #include <securec.h>
 
 #include "animation/rs_animation.h"
-#include "transaction/rs_interfaces.h"
-#include "ui/rs_canvas_node.h"
-#include "ui/rs_ui_director.h"
 #include "modifier/rs_modifier_manager.h"
 #include "modifier/rs_modifier_manager_map.h"
 #include "modifier/rs_property.h"
 #include "modifier/rs_property_modifier.h"
+#include "transaction/rs_interfaces.h"
+#include "ui/rs_canvas_node.h"
+#include "ui/rs_ui_director.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace {
-const uint8_t* g_data = nullptr;
+const uint8_t *g_data = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 } // namespace
 
 /*
- * describe: get data from outside untrusted data(g_data) which size is according to sizeof(T)
- * tips: only support basic type
+ * describe: get data from outside untrusted data(g_data) which size is
+ * according to sizeof(T) tips: only support basic type
  */
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
 
-bool DoGetPropertyId(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetPropertyId(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    float value = GetData<float>();
-    auto prop = std::make_shared<RSAnimatableProperty<float>>(value);
-    auto modifier = std::make_shared<RSAlphaModifier>(prop);
-    modifier->GetPropertyId();
-    return true;
+  // test
+  float value = GetData<float>();
+  auto prop = std::make_shared<RSAnimatableProperty<float>>(value);
+  auto modifier = std::make_shared<RSAlphaModifier>(prop);
+  modifier->GetPropertyId();
+  return true;
 }
 
-bool DoSet(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSet(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    float value = GetData<float>();
-    auto prop = std::make_shared<RSAnimatableProperty<float>>(value);
-    auto modifier = std::make_shared<RSAlphaModifier>(prop);
-    float value1 = GetData<float>();
-    prop->Set(value1);
-    std::static_pointer_cast<RSAnimatableProperty<float>>(modifier->GetProperty())->Get();
-    return true;
+  // test
+  float value = GetData<float>();
+  auto prop = std::make_shared<RSAnimatableProperty<float>>(value);
+  auto modifier = std::make_shared<RSAlphaModifier>(prop);
+  float value1 = GetData<float>();
+  prop->Set(value1);
+  std::static_pointer_cast<RSAnimatableProperty<float>>(modifier->GetProperty())
+      ->Get();
+  return true;
 }
 
-bool DoAttachProperty(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoAttachProperty(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    float value = GetData<float>();
-    auto prop = std::make_shared<RSAnimatableProperty<float>>(value);
-    auto modifier = std::make_shared<RSAlphaModifier>(prop);
-    modifier->AttachProperty(prop);
-    std::unordered_map<int32_t, std::shared_ptr<RSModifierManager>>().swap(
-        RSModifierManagerMap::Instance()->managerMap_);
+  // test
+  float value = GetData<float>();
+  auto prop = std::make_shared<RSAnimatableProperty<float>>(value);
+  auto modifier = std::make_shared<RSAlphaModifier>(prop);
+  modifier->AttachProperty(prop);
+  std::unordered_map<int32_t, std::shared_ptr<RSModifierManager>>().swap(
+      RSModifierManagerMap::Instance()->managerMap_);
 
-    return true;
+  return true;
 }
 
-bool DoSetDirty(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoSetDirty(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    float value = GetData<float>();
-    auto prop = std::make_shared<RSAnimatableProperty<float>>(value);
-    auto modifier = std::make_shared<RSAlphaModifier>(prop);
-    bool dirty = GetData<bool>();
-    modifier->SetDirty(dirty);
-    std::unordered_map<int32_t, std::shared_ptr<RSModifierManager>>().swap(
-        RSModifierManagerMap::Instance()->managerMap_);
+  // test
+  float value = GetData<float>();
+  auto prop = std::make_shared<RSAnimatableProperty<float>>(value);
+  auto modifier = std::make_shared<RSAlphaModifier>(prop);
+  bool dirty = GetData<bool>();
+  modifier->SetDirty(dirty);
+  std::unordered_map<int32_t, std::shared_ptr<RSModifierManager>>().swap(
+      RSModifierManagerMap::Instance()->managerMap_);
 
-    return true;
+  return true;
 }
 
-bool DoResetRSNodeExtendModifierDirty(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoResetRSNodeExtendModifierDirty(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    float value = GetData<float>();
-    auto prop = std::make_shared<RSAnimatableProperty<float>>(value);
-    auto modifier = std::make_shared<RSAlphaModifier>(prop);
-    modifier->ResetRSNodeExtendModifierDirty();
+  // test
+  float value = GetData<float>();
+  auto prop = std::make_shared<RSAnimatableProperty<float>>(value);
+  auto modifier = std::make_shared<RSAlphaModifier>(prop);
+  modifier->ResetRSNodeExtendModifierDirty();
 
-    return true;
+  return true;
 }
 
-bool DoGetProperty(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetProperty(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    float value = GetData<float>();
-    auto prop = std::make_shared<RSAnimatableProperty<float>>(value);
-    auto modifier = std::make_shared<RSAlphaModifier>(prop);
-    modifier->GetProperty();
-    modifier->GetRenderProperty();
+  // test
+  float value = GetData<float>();
+  auto prop = std::make_shared<RSAnimatableProperty<float>>(value);
+  auto modifier = std::make_shared<RSAlphaModifier>(prop);
+  modifier->GetProperty();
+  modifier->GetRenderProperty();
 
-    return true;
+  return true;
 }
 
-bool DoGetModifierType(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetModifierType(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    float value = GetData<float>();
-    auto prop = std::make_shared<RSAnimatableProperty<float>>(value);
-    auto modifier = std::make_shared<RSAlphaModifier>(prop);
-    modifier->GetModifierType();
+  // test
+  float value = GetData<float>();
+  auto prop = std::make_shared<RSAnimatableProperty<float>>(value);
+  auto modifier = std::make_shared<RSAlphaModifier>(prop);
+  modifier->GetModifierType();
 
-    return true;
+  return true;
 }
 
-bool DoAttachAndDetachNode(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoAttachAndDetachNode(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    float value = GetData<float>();
-    auto prop = std::make_shared<RSAnimatableProperty<float>>(value);
-    auto modifier = std::make_shared<RSAlphaModifier>(prop);
-    auto node = std::make_shared<RSNode>(true);
-    modifier->AttachToNode(node);
-    modifier->DetachFromNode();
+  // test
+  float value = GetData<float>();
+  auto prop = std::make_shared<RSAnimatableProperty<float>>(value);
+  auto modifier = std::make_shared<RSAlphaModifier>(prop);
+  auto node = std::make_shared<RSNode>(true);
+  modifier->AttachToNode(node);
+  modifier->DetachFromNode();
 
-    return true;
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoGetPropertyId(data, size);
-    OHOS::Rosen::DoSet(data, size);
-    OHOS::Rosen::DoAttachProperty(data, size);
-    OHOS::Rosen::DoSetDirty(data, size);
-    OHOS::Rosen::DoResetRSNodeExtendModifierDirty(data, size);
-    OHOS::Rosen::DoGetProperty(data, size);
-    OHOS::Rosen::DoGetModifierType(data, size);
-    OHOS::Rosen::DoAttachAndDetachNode(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoGetPropertyId(data, size);
+  OHOS::Rosen::DoSet(data, size);
+  OHOS::Rosen::DoAttachProperty(data, size);
+  OHOS::Rosen::DoSetDirty(data, size);
+  OHOS::Rosen::DoResetRSNodeExtendModifierDirty(data, size);
+  OHOS::Rosen::DoGetProperty(data, size);
+  OHOS::Rosen::DoGetModifierType(data, size);
+  OHOS::Rosen::DoAttachAndDetachNode(data, size);
+  return 0;
 }
-

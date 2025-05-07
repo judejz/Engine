@@ -29,30 +29,31 @@
 namespace OHOS::Ace {
 
 class RosenRenderQrcode : public RenderQrcode {
-    DECLARE_ACE_TYPE(RosenRenderQrcode, RenderQrcode);
+  DECLARE_ACE_TYPE(RosenRenderQrcode, RenderQrcode);
 
-union BGRA {
+  union BGRA {
     struct {
-        uint8_t red;
-        uint8_t green;
-        uint8_t blue;
-        uint8_t alpha;
+      uint8_t red;
+      uint8_t green;
+      uint8_t blue;
+      uint8_t alpha;
     } argb;
 
     uint32_t value;
-};
+  };
 
 public:
-    RosenRenderQrcode() = default;
-    ~RosenRenderQrcode() override = default;
+  RosenRenderQrcode() = default;
+  ~RosenRenderQrcode() override = default;
 
-    void Paint(RenderContext& context, const Offset& offset) override;
-    void DrawQRCode(RenderContext& context, const Offset& topLeft, int32_t size, const qrcodegen::QrCode& qrCode);
-    uint32_t ConvertColorFromHighToLow(const Color& color);
+  void Paint(RenderContext &context, const Offset &offset) override;
+  void DrawQRCode(RenderContext &context, const Offset &topLeft, int32_t size,
+                  const qrcodegen::QrCode &qrCode);
+  uint32_t ConvertColorFromHighToLow(const Color &color);
 #ifndef USE_ROSEN_DRAWING
-    SkBitmap ProcessQrcodeData(int32_t width, const qrcodegen::QrCode& qrCode);
+  SkBitmap ProcessQrcodeData(int32_t width, const qrcodegen::QrCode &qrCode);
 #else
-    RSBitmap ProcessQrcodeData(int32_t width, const qrcodegen::QrCode& qrCode);
+  RSBitmap ProcessQrcodeData(int32_t width, const qrcodegen::QrCode &qrCode);
 #endif
 };
 

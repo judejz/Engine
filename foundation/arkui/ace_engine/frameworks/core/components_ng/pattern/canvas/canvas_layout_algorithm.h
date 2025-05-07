@@ -21,20 +21,21 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT CanvasLayoutAlgorithm : public BoxLayoutAlgorithm {
-    DECLARE_ACE_TYPE(CanvasLayoutAlgorithm, BoxLayoutAlgorithm);
+  DECLARE_ACE_TYPE(CanvasLayoutAlgorithm, BoxLayoutAlgorithm);
 
 public:
-    CanvasLayoutAlgorithm() = default;
+  CanvasLayoutAlgorithm() = default;
 
-    ~CanvasLayoutAlgorithm() override = default;
+  ~CanvasLayoutAlgorithm() override = default;
 
-    std::optional<SizeF> MeasureContent(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
+  std::optional<SizeF>
+  MeasureContent(const LayoutConstraintF &contentConstraint,
+                 LayoutWrapper *layoutWrapper) override;
 
-    void Layout(LayoutWrapper* layoutWrapper) override;
+  void Layout(LayoutWrapper *layoutWrapper) override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(CanvasLayoutAlgorithm);
+  ACE_DISALLOW_COPY_AND_MOVE(CanvasLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG
 

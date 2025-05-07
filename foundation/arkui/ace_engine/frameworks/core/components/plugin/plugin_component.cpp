@@ -20,13 +20,11 @@
 #include "core/components/stage/stage_component.h"
 
 namespace OHOS::Ace {
-RefPtr<Element> PluginComponent::CreateElement()
-{
-    return AceType::MakeRefPtr<PluginElement>();
+RefPtr<Element> PluginComponent::CreateElement() {
+  return AceType::MakeRefPtr<PluginElement>();
 }
 
-RefPtr<RenderNode> PluginComponent::CreateRenderNode()
-{
-    return RenderPlugin::Create();
+RefPtr<RenderNode> PluginComponent::CreateRenderNode() {
+  return RenderPlugin::Create();
 }
 } // namespace OHOS::Ace

@@ -23,41 +23,41 @@
 namespace OHOS::Ace::Framework {
 
 class DOMListItemGroup : public DOMListItem {
-    DECLARE_ACE_TYPE(DOMListItemGroup, DOMListItem);
+  DECLARE_ACE_TYPE(DOMListItemGroup, DOMListItem);
 
 public:
-    DOMListItemGroup(NodeId nodeId, const std::string& nodeName, int32_t forIndex);
-    ~DOMListItemGroup() override = default;
-    RefPtr<Component> GetSpecializedComponent() override;
-    int32_t GetItemIndex() const override;
+  DOMListItemGroup(NodeId nodeId, const std::string &nodeName,
+                   int32_t forIndex);
+  ~DOMListItemGroup() override = default;
+  RefPtr<Component> GetSpecializedComponent() override;
+  int32_t GetItemIndex() const override;
 
-    const std::string& GetGroupId() const
-    {
-        return groupId_;
-    }
+  const std::string &GetGroupId() const { return groupId_; }
 
-    void Update();
+  void Update();
 
 protected:
-    void OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot) override;
-    void OnChildNodeRemoved(const RefPtr<DOMNode>& child) override;
-    void PrepareSpecializedComponent() override;
-    RefPtr<Component> CompositeSpecializedComponent(const std::vector<RefPtr<SingleChild>>& components) override;
-    void ResetInitializedStyle() override;
+  void OnChildNodeAdded(const RefPtr<DOMNode> &child, int32_t slot) override;
+  void OnChildNodeRemoved(const RefPtr<DOMNode> &child) override;
+  void PrepareSpecializedComponent() override;
+  RefPtr<Component> CompositeSpecializedComponent(
+      const std::vector<RefPtr<SingleChild>> &components) override;
+  void ResetInitializedStyle() override;
 
 private:
-    bool SetSpecializedAttr(const std::pair<std::string, std::string>& attr) override;
-    bool AddSpecializedEvent(int32_t pageId, const std::string& event) override;
-    void SetCardThemeAttrs();
+  bool
+  SetSpecializedAttr(const std::pair<std::string, std::string> &attr) override;
+  bool AddSpecializedEvent(int32_t pageId, const std::string &event) override;
+  void SetCardThemeAttrs();
 
-    EventMarker onClicked_;
-    EventMarker onCollapse_;
-    EventMarker onExpand_;
-    std::string groupId_;
-    RefPtr<ListItemGroupComponent> listItemGroupComponent_;
-    RefPtr<CardTheme> cardTheme_;
-    bool isCardBlur_ = false;
-    bool isCard_ = false;
+  EventMarker onClicked_;
+  EventMarker onCollapse_;
+  EventMarker onExpand_;
+  std::string groupId_;
+  RefPtr<ListItemGroupComponent> listItemGroupComponent_;
+  RefPtr<CardTheme> cardTheme_;
+  bool isCardBlur_ = false;
+  bool isCard_ = false;
 };
 
 } // namespace OHOS::Ace::Framework

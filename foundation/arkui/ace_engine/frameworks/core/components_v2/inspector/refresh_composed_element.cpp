@@ -23,70 +23,76 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string, std::function<std::string(const  RefreshComposedElement&)>> CREATE_JSON_MAP {
-    { "refreshing", [](const  RefreshComposedElement& inspector) { return inspector.GetRefreshing(); } },
-    { "offset", [](const  RefreshComposedElement& inspector) { return inspector.GetRefreshOffset(); } },
-    { "friction", [](const  RefreshComposedElement& inspector) { return inspector.GetFriction(); } },
-};
+const std::unordered_map<
+    std::string, std::function<std::string(const RefreshComposedElement &)>>
+    CREATE_JSON_MAP{
+        {"refreshing",
+         [](const RefreshComposedElement &inspector) {
+           return inspector.GetRefreshing();
+         }},
+        {"offset",
+         [](const RefreshComposedElement &inspector) {
+           return inspector.GetRefreshOffset();
+         }},
+        {"friction",
+         [](const RefreshComposedElement &inspector) {
+           return inspector.GetFriction();
+         }},
+    };
 }
 
-void RefreshComposedElement::Dump()
-{
-    InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("refreshing: ").append(GetRefreshing()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("offset: ").append(GetRefreshOffset()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("friction: ").append(GetFriction()));
+void RefreshComposedElement::Dump() {
+  InspectorComposedElement::Dump();
+  DumpLog::GetInstance().AddDesc(
+      std::string("refreshing: ").append(GetRefreshing()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("offset: ").append(GetRefreshOffset()));
+  DumpLog::GetInstance().AddDesc(
+      std::string("friction: ").append(GetFriction()));
 }
 
-std::unique_ptr<JsonValue>  RefreshComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto& value : CREATE_JSON_MAP) {
-        resultJson->Put(value.first.c_str(), value.second(*this).c_str());
-    }
-    return resultJson;
+std::unique_ptr<JsonValue> RefreshComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  for (const auto &value : CREATE_JSON_MAP) {
+    resultJson->Put(value.first.c_str(), value.second(*this).c_str());
+  }
+  return resultJson;
 }
 
-std::string RefreshComposedElement::GetRefreshing() const
-{
-    auto node = GetInspectorNode(RefreshElement::TypeId());
-    if (!node) {
-        return "-";
-    }
-    auto renderRefresh = AceType::DynamicCast<RenderRefresh>(node);
-    if (renderRefresh) {
-        return ConvertBoolToString(renderRefresh->GetRefreshing());
-    }
+std::string RefreshComposedElement::GetRefreshing() const {
+  auto node = GetInspectorNode(RefreshElement::TypeId());
+  if (!node) {
     return "-";
+  }
+  auto renderRefresh = AceType::DynamicCast<RenderRefresh>(node);
+  if (renderRefresh) {
+    return ConvertBoolToString(renderRefresh->GetRefreshing());
+  }
+  return "-";
 }
 
-std::string RefreshComposedElement::GetRefreshOffset() const
-{
-    auto node = GetInspectorNode(RefreshElement::TypeId());
-    if (!node) {
-        return "-";
-    }
-    auto renderRefresh = AceType::DynamicCast<RenderRefresh>(node);
-    if (renderRefresh) {
-        return renderRefresh->GetInspectorOffset().ToString();
-    }
+std::string RefreshComposedElement::GetRefreshOffset() const {
+  auto node = GetInspectorNode(RefreshElement::TypeId());
+  if (!node) {
     return "-";
+  }
+  auto renderRefresh = AceType::DynamicCast<RenderRefresh>(node);
+  if (renderRefresh) {
+    return renderRefresh->GetInspectorOffset().ToString();
+  }
+  return "-";
 }
 
-std::string RefreshComposedElement::GetFriction() const
-{
-    auto node = GetInspectorNode(RefreshElement::TypeId());
-    if (!node) {
-        return "-";
-    }
-    auto renderRefresh = AceType::DynamicCast<RenderRefresh>(node);
-    if (renderRefresh) {
-        return std::to_string(renderRefresh->GetFriction());
-    }
+std::string RefreshComposedElement::GetFriction() const {
+  auto node = GetInspectorNode(RefreshElement::TypeId());
+  if (!node) {
     return "-";
+  }
+  auto renderRefresh = AceType::DynamicCast<RenderRefresh>(node);
+  if (renderRefresh) {
+    return std::to_string(renderRefresh->GetFriction());
+  }
+  return "-";
 }
 
 } // namespace OHOS::Ace::V2

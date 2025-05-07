@@ -23,24 +23,25 @@ namespace Rosen {
 
 class RSB_EXPORT RSMagnifierShaderFilter : public RSShaderFilter {
 public:
-    RSMagnifierShaderFilter(const std::shared_ptr<RSMagnifierParams>& para);
-    RSMagnifierShaderFilter(const RSMagnifierShaderFilter&) = delete;
-    RSMagnifierShaderFilter operator=(const RSMagnifierShaderFilter&) = delete;
-    ~RSMagnifierShaderFilter() override;
+  RSMagnifierShaderFilter(const std::shared_ptr<RSMagnifierParams> &para);
+  RSMagnifierShaderFilter(const RSMagnifierShaderFilter &) = delete;
+  RSMagnifierShaderFilter operator=(const RSMagnifierShaderFilter &) = delete;
+  ~RSMagnifierShaderFilter() override;
 
-    void GenerateGEVisualEffect(std::shared_ptr<Drawing::GEVisualEffectContainer> visualEffectContainer) override;
-    void SetMagnifierOffset(Drawing::Matrix& mat);
-    float GetMagnifierOffsetX() const { return offsetX_; }
-    float GetMagnifierOffsetY() const { return offsetY_; }
+  void GenerateGEVisualEffect(std::shared_ptr<Drawing::GEVisualEffectContainer>
+                                  visualEffectContainer) override;
+  void SetMagnifierOffset(Drawing::Matrix &mat);
+  float GetMagnifierOffsetX() const { return offsetX_; }
+  float GetMagnifierOffsetY() const { return offsetY_; }
 
 private:
-    friend class RSMarshallingHelper;
-    std::shared_ptr<RSMagnifierParams> magnifierPara_ = nullptr;
-    float offsetX_ = 0.f;
-    float offsetY_ = 0.f;
-    float scaleX_ = 1.f;
-    float scaleY_ = 1.f;
-    int32_t rotateDegree_ = 0;
+  friend class RSMarshallingHelper;
+  std::shared_ptr<RSMagnifierParams> magnifierPara_ = nullptr;
+  float offsetX_ = 0.f;
+  float offsetY_ = 0.f;
+  float scaleX_ = 1.f;
+  float scaleY_ = 1.f;
+  int32_t rotateDegree_ = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

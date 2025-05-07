@@ -21,18 +21,30 @@
 namespace OHOS::Ace::NG {
 class NodeAdapterBridge {
 public:
-    static ArkUINativeModuleValue CreateNodeAdapter(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetCallbacks(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue SetTotalNodeCount(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue GetTotalNodeCount(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue NotifyItemReloaded(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue NotifyItemChanged(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue NotifyItemRemoved(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue NotifyItemInserted(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue NotifyItemMoved(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue GetAllItems(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue AttachNodeAdapter(ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static ArkUINativeModuleValue DetachNodeAdapter(ArkUIRuntimeCallInfo* runtimeCallInfo);
+  static ArkUINativeModuleValue
+  CreateNodeAdapter(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetCallbacks(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  SetTotalNodeCount(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  GetTotalNodeCount(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  NotifyItemReloaded(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  NotifyItemChanged(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  NotifyItemRemoved(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  NotifyItemInserted(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  NotifyItemMoved(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  GetAllItems(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  AttachNodeAdapter(ArkUIRuntimeCallInfo *runtimeCallInfo);
+  static ArkUINativeModuleValue
+  DetachNodeAdapter(ArkUIRuntimeCallInfo *runtimeCallInfo);
 };
 
 } // namespace OHOS::Ace::NG

@@ -23,79 +23,74 @@
 
 namespace OHOS::Ace::NG {
 
-CustomNodeBase::~CustomNodeBase()
-{
-    RecycleManager::Erase(recycleInfo_.elemtId);
-    // appearFunc_ & destroyFunc_ should be executed in pairs
-    if (!executeFireOnAppear_ && appearFunc_) {
-        appearFunc_();
-        if (didBuildFunc_) {
-            didBuildFunc_();
-        }
+CustomNodeBase::~CustomNodeBase() {
+  RecycleManager::Erase(recycleInfo_.elemtId);
+  // appearFunc_ & destroyFunc_ should be executed in pairs
+  if (!executeFireOnAppear_ && appearFunc_) {
+    appearFunc_();
+    if (didBuildFunc_) {
+      didBuildFunc_();
     }
-    if (destroyFunc_) {
-        ACE_SCOPED_TRACE("CustomNodeBase:Destroy [%s]", GetJSViewName().c_str());
-        destroyFunc_();
-    }
+  }
+  if (destroyFunc_) {
+    ACE_SCOPED_TRACE("CustomNodeBase:Destroy [%s]", GetJSViewName().c_str());
+    destroyFunc_();
+  }
 }
 
-void CustomNodeBase::Update()
-{
-    needRebuild_ = false;
-    if (updateFunc_) {
-        updateFunc_();
-    }
+void CustomNodeBase::Update() {
+  needRebuild_ = false;
+  if (updateFunc_) {
+    updateFunc_();
+  }
 }
 
-void CustomNodeBase::MarkNeedUpdate()
-{
-    if (recycleRenderFunc_) {
-        return;
-    }
-    auto context = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(context);
-    if (needRebuild_) {
-        return;
-    }
-    needRebuild_ = true;
-    context->AddDirtyCustomNode(AceType::DynamicCast<UINode>(Claim(this)));
+void CustomNodeBase::MarkNeedUpdate() {
+  if (recycleRenderFunc_) {
+    return;
+  }
+  auto context = PipelineContext::GetCurrentContext();
+  CHECK_NULL_VOID(context);
+  if (needRebuild_) {
+    return;
+  }
+  needRebuild_ = true;
+  context->AddDirtyCustomNode(AceType::DynamicCast<UINode>(Claim(this)));
 }
 
-void CustomNodeBase::FireRecycleSelf()
-{
-    auto uiNode = AceType::DynamicCast<UINode>(Claim(this));
-    uiNode->OnRecycle();
-    if (recycleCustomNodeFunc_) {
-        recycleInfo_.Recycle(uiNode->GetId());
-        RecycleManager::Push(uiNode->GetId(), AceType::WeakClaim(this));
-        recycleCustomNodeFunc_(AceType::Claim<CustomNodeBase>(this));
+void CustomNodeBase::FireRecycleSelf() {
+  auto uiNode = AceType::DynamicCast<UINode>(Claim(this));
+  uiNode->OnRecycle();
+  if (recycleCustomNodeFunc_) {
+    recycleInfo_.Recycle(uiNode->GetId());
+    RecycleManager::Push(uiNode->GetId(), AceType::WeakClaim(this));
+    recycleCustomNodeFunc_(AceType::Claim<CustomNodeBase>(this));
+  }
+}
+
+void CustomNodeBase::FireRecycleRenderFunc() {
+  if (recycleRenderFunc_) {
+    ACE_SCOPED_TRACE("CustomNode:BuildRecycle %s", GetJSViewName().c_str());
+    auto node = AceType::DynamicCast<UINode>(Claim(this));
+    recycleInfo_.Reuse();
+    RecycleManager::Pop(node->GetId());
+    {
+      ScopedViewStackProcessor scopedViewStackProcessor;
+      recycleRenderFunc_();
     }
+    node->OnReuse();
+    node->SetJSViewActive(true);
+    recycleRenderFunc_ = nullptr;
+  }
 }
 
-void CustomNodeBase::FireRecycleRenderFunc()
-{
-    if (recycleRenderFunc_) {
-        ACE_SCOPED_TRACE("CustomNode:BuildRecycle %s", GetJSViewName().c_str());
-        auto node = AceType::DynamicCast<UINode>(Claim(this));
-        recycleInfo_.Reuse();
-        RecycleManager::Pop(node->GetId());
-        {
-            ScopedViewStackProcessor scopedViewStackProcessor;
-            recycleRenderFunc_();
-        }
-        node->OnReuse();
-        node->SetJSViewActive(true);
-        recycleRenderFunc_ = nullptr;
-    }
+void CustomNodeBase::SetOnDumpInfoFunc(
+    std::function<void(const std::vector<std::string> &)> &&func) {
+  onDumpInfoFunc_ = func;
 }
 
-void CustomNodeBase::SetOnDumpInfoFunc(std::function<void(const std::vector<std::string>&)>&& func)
-{
-    onDumpInfoFunc_ = func;
-}
-
-void CustomNodeBase::SetOnDumpInspectorFunc(std::function<std::string()>&& func)
-{
-    onDumpInspectorFunc_ = func;
+void CustomNodeBase::SetOnDumpInspectorFunc(
+    std::function<std::string()> &&func) {
+  onDumpInspectorFunc_ = func;
 }
 } // namespace OHOS::Ace::NG

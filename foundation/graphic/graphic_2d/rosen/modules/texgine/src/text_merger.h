@@ -24,16 +24,19 @@ namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
 enum class MergeResult {
-    ACCEPTED,
-    REJECTED,
-    BREAKED,
-    IGNORE,
+  ACCEPTED,
+  REJECTED,
+  BREAKED,
+  IGNORE,
 };
 
 class TextMerger {
 public:
-    static std::vector<VariantSpan> MergeSpans(const std::vector<VariantSpan> &spans);
-    static MergeResult MergeSpan(const VariantSpan &span, std::optional<bool> &currentRTL, CharGroups &cgs);
+  static std::vector<VariantSpan>
+  MergeSpans(const std::vector<VariantSpan> &spans);
+  static MergeResult MergeSpan(const VariantSpan &span,
+                               std::optional<bool> &currentRTL,
+                               CharGroups &cgs);
 };
 } // namespace TextEngine
 } // namespace Rosen

@@ -17,30 +17,26 @@
 
 namespace OHOS::Ace {
 
-void RenderBlock::Update(const RefPtr<Component>& component)
-{
-    const RefPtr<BlockComponent> block = AceType::DynamicCast<BlockComponent>(component);
-    if (block == nullptr) {
-        LOGE("Slider::RenderBlock update with nullptr");
-        return;
-    }
-    blockColor_ = block->GetBlockColor();
-    blockSize_ = block->GetBlockSize();
-    hotRegionWidth_ = block->GetHotRegionWidth();
-    hotRegionHeight_ = block->GetHotRegionHeight();
-    MarkNeedRender();
+void RenderBlock::Update(const RefPtr<Component> &component) {
+  const RefPtr<BlockComponent> block =
+      AceType::DynamicCast<BlockComponent>(component);
+  if (block == nullptr) {
+    LOGE("Slider::RenderBlock update with nullptr");
+    return;
+  }
+  blockColor_ = block->GetBlockColor();
+  blockSize_ = block->GetBlockSize();
+  hotRegionWidth_ = block->GetHotRegionWidth();
+  hotRegionHeight_ = block->GetHotRegionHeight();
+  MarkNeedRender();
 }
 
-void RenderBlock::PerformLayout()
-{
-    SetLayoutSize(Measure());
-}
+void RenderBlock::PerformLayout() { SetLayoutSize(Measure()); }
 
-Size RenderBlock::Measure()
-{
-    double rawWidth = NormalizeToPx(hotRegionWidth_);
-    double rawHeight = NormalizeToPx(hotRegionHeight_);
-    return Size(rawWidth, rawHeight);
+Size RenderBlock::Measure() {
+  double rawWidth = NormalizeToPx(hotRegionWidth_);
+  double rawHeight = NormalizeToPx(hotRegionHeight_);
+  return Size(rawWidth, rawHeight);
 }
 
 } // namespace OHOS::Ace

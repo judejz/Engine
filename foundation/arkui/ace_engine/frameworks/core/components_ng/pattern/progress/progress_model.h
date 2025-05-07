@@ -29,38 +29,39 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT ProgressModel {
 public:
-    static ProgressModel* GetInstance();
-    virtual ~ProgressModel() = default;
+  static ProgressModel *GetInstance();
+  virtual ~ProgressModel() = default;
 
-    virtual void Create(double min, double value, double cachedValue, double max, NG::ProgressType type) = 0;
-    virtual void SetValue(double value) = 0;
-    virtual void SetColor(const Color& value) = 0;
-    virtual void SetBackgroundColor(const Color& value) = 0;
-    virtual void SetStrokeWidth(const Dimension& value) = 0;
-    virtual void SetScaleCount(int32_t value) = 0;
-    virtual void SetScaleWidth(const Dimension& value) = 0;
-    virtual void SetBorderColor(const Color& value) = 0;
-    virtual void SetBorderWidth(const Dimension& value) = 0;
-    virtual void SetFontSize(const Dimension& value) = 0;
-    virtual void SetFontColor(const Color& value) = 0;
-    virtual void SetText(const std::optional<std::string>& value) = 0;
-    virtual void SetItalicFontStyle(const Ace::FontStyle& value) = 0;
-    virtual void SetFontWeight(const FontWeight& value) = 0;
-    virtual void SetFontFamily(const std::vector<std::string>& value) = 0;
-    virtual void SetSweepingEffect(bool value) = 0;
-    virtual void SetGradientColor(const NG::Gradient& value) = 0;
-    virtual void SetPaintShadow(bool value) = 0;
-    virtual void SetProgressStatus(NG::ProgressStatus value) = 0;
-    virtual void SetShowText(bool value) = 0;
-    virtual void SetRingSweepingEffect(bool value) = 0;
-    virtual void SetLinearSweepingEffect(bool value) = 0;
-    virtual void SetSmoothEffect(bool value) = 0;
-    virtual void SetStrokeRadius(const Dimension& value) {}
-    virtual void ResetStrokeRadius() {}
+  virtual void Create(double min, double value, double cachedValue, double max,
+                      NG::ProgressType type) = 0;
+  virtual void SetValue(double value) = 0;
+  virtual void SetColor(const Color &value) = 0;
+  virtual void SetBackgroundColor(const Color &value) = 0;
+  virtual void SetStrokeWidth(const Dimension &value) = 0;
+  virtual void SetScaleCount(int32_t value) = 0;
+  virtual void SetScaleWidth(const Dimension &value) = 0;
+  virtual void SetBorderColor(const Color &value) = 0;
+  virtual void SetBorderWidth(const Dimension &value) = 0;
+  virtual void SetFontSize(const Dimension &value) = 0;
+  virtual void SetFontColor(const Color &value) = 0;
+  virtual void SetText(const std::optional<std::string> &value) = 0;
+  virtual void SetItalicFontStyle(const Ace::FontStyle &value) = 0;
+  virtual void SetFontWeight(const FontWeight &value) = 0;
+  virtual void SetFontFamily(const std::vector<std::string> &value) = 0;
+  virtual void SetSweepingEffect(bool value) = 0;
+  virtual void SetGradientColor(const NG::Gradient &value) = 0;
+  virtual void SetPaintShadow(bool value) = 0;
+  virtual void SetProgressStatus(NG::ProgressStatus value) = 0;
+  virtual void SetShowText(bool value) = 0;
+  virtual void SetRingSweepingEffect(bool value) = 0;
+  virtual void SetLinearSweepingEffect(bool value) = 0;
+  virtual void SetSmoothEffect(bool value) = 0;
+  virtual void SetStrokeRadius(const Dimension &value) {}
+  virtual void ResetStrokeRadius() {}
 
 private:
-    static std::unique_ptr<ProgressModel> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<ProgressModel> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PROGRESS_PROGRESS_MODEL_H

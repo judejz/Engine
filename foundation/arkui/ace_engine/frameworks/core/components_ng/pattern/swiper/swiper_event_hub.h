@@ -29,199 +29,199 @@
 namespace OHOS::Ace::NG {
 
 enum class Direction {
-    PRE = 0,
-    NEXT,
+  PRE = 0,
+  NEXT,
 };
 using ChangeIndicatorEvent = std::function<void()>;
 using ChangeEvent = std::function<void(int32_t index)>;
 using ChangeEventPtr = std::shared_ptr<ChangeEvent>;
-using ChangeEventWithPreIndex = std::function<void(int32_t preIndex, int32_t currentIndex)>;
+using ChangeEventWithPreIndex =
+    std::function<void(int32_t preIndex, int32_t currentIndex)>;
 using ChangeEventWithPreIndexPtr = std::shared_ptr<ChangeEventWithPreIndex>;
 using ChangeDoneEvent = std::function<void()>;
 
 class SwiperEventHub : public EventHub {
-    DECLARE_ACE_TYPE(SwiperEventHub, EventHub)
+  DECLARE_ACE_TYPE(SwiperEventHub, EventHub)
 
 public:
-    SwiperEventHub() = default;
-    ~SwiperEventHub() override = default;
+  SwiperEventHub() = default;
+  ~SwiperEventHub() override = default;
 
-    /* Using shared_ptr to enable event modification without adding again */
-    void AddOnChangeEvent(const ChangeEventPtr& changeEvent)
-    {
-        changeEvents_.emplace_back(changeEvent);
+  /* Using shared_ptr to enable event modification without adding again */
+  void AddOnChangeEvent(const ChangeEventPtr &changeEvent) {
+    changeEvents_.emplace_back(changeEvent);
+  }
+
+  void AddOnChangeEventWithPreIndex(
+      const ChangeEventWithPreIndexPtr &changeEventWithPreIndex) {
+    changeEventsWithPreIndex_.emplace_back(changeEventWithPreIndex);
+  }
+
+  void SetIndicatorOnChange(ChangeIndicatorEvent &&changeEvent) {
+    changeIndicatorEvent_ = std::move(changeEvent);
+  }
+
+  void SetChangeDoneEvent(ChangeDoneEvent &&changeDoneEvent) {
+    changeDoneEvent_ = std::move(changeDoneEvent);
+  }
+
+  void
+  AddAnimationStartEvent(const AnimationStartEventPtr &animationStartEvent) {
+    animationStartEvents_.emplace_back(animationStartEvent);
+  }
+
+  void AddAnimationEndEvent(const AnimationEndEventPtr &animationEndEvent) {
+    animationEndEvents_.emplace_back(animationEndEvent);
+  }
+
+  void SetGestureSwipeEvent(GestureSwipeEvent &&gestureSwipeEvent) {
+    gestureSwipeEvent_ = std::move(gestureSwipeEvent);
+  }
+
+  void FireChangeDoneEvent(bool direction) {
+    if (changeDoneEvent_) {
+      if (direction) {
+        direction_ = Direction::NEXT;
+      } else {
+        direction_ = Direction::PRE;
+      }
+      changeDoneEvent_();
     }
+  }
 
-    void AddOnChangeEventWithPreIndex(const ChangeEventWithPreIndexPtr& changeEventWithPreIndex)
-    {
-        changeEventsWithPreIndex_.emplace_back(changeEventWithPreIndex);
-    }
-
-    void SetIndicatorOnChange(ChangeIndicatorEvent&& changeEvent)
-    {
-        changeIndicatorEvent_ = std::move(changeEvent);
-    }
-
-    void SetChangeDoneEvent(ChangeDoneEvent&& changeDoneEvent)
-    {
-        changeDoneEvent_ = std::move(changeDoneEvent);
-    }
-
-    void AddAnimationStartEvent(const AnimationStartEventPtr& animationStartEvent)
-    {
-        animationStartEvents_.emplace_back(animationStartEvent);
-    }
-
-    void AddAnimationEndEvent(const AnimationEndEventPtr& animationEndEvent)
-    {
-        animationEndEvents_.emplace_back(animationEndEvent);
-    }
-
-    void SetGestureSwipeEvent(GestureSwipeEvent&& gestureSwipeEvent)
-    {
-        gestureSwipeEvent_ = std::move(gestureSwipeEvent);
-    }
-
-    void FireChangeDoneEvent(bool direction)
-    {
-        if (changeDoneEvent_) {
-            if (direction) {
-                direction_ = Direction::NEXT;
-            } else {
-                direction_ = Direction::PRE;
-            }
-            changeDoneEvent_();
-        }
-    }
-
-    void FireChangeEvent(int32_t preIndex, int32_t currentIndex) const
-    {
-        ACE_SCOPED_TRACE("Swiper FireChangeEvent, preIndex: %d currentIndex: %d eventSize: %zu",
-            preIndex, currentIndex, changeEvents_.size() + changeEventsWithPreIndex_.size());
-        if (!changeEvents_.empty()) {
-            std::for_each(
-                changeEvents_.begin(), changeEvents_.end(), [currentIndex](const ChangeEventPtr& changeEvent) {
-                    auto event = *changeEvent;
-                    event(currentIndex);
-                });
-        }
-        if (!changeEventsWithPreIndex_.empty()) {
-            std::for_each(changeEventsWithPreIndex_.begin(), changeEventsWithPreIndex_.end(),
-                [preIndex, currentIndex](const ChangeEventWithPreIndexPtr& changeEventWithPreIndex) {
-                    auto event = *changeEventWithPreIndex;
-                    event(preIndex, currentIndex);
-                });
-        }
-
-        if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
-            Recorder::EventParamsBuilder builder;
-            auto host = GetFrameNode();
-            if (host) {
-                auto id = host->GetInspectorIdValue("");
-                builder.SetId(id).SetType(host->GetHostTag()).SetDescription(host->GetAutoEventParamValue(""));
-                if (!id.empty()) {
-                    Recorder::NodeDataCache::Get().PutInt(host, id, currentIndex);
-                }
-            }
-            builder.SetIndex(currentIndex);
-            Recorder::EventRecorder::Get().OnChange(std::move(builder));
-        }
-    }
-
-    void FireIndicatorChangeEvent(int32_t index) const
-    {
-        if (changeIndicatorEvent_) {
-            changeIndicatorEvent_();
-        }
-    }
-
-    Direction GetDirection()
-    {
-        return direction_;
-    }
-
-    void FireAnimationStartEvent(int32_t index, int32_t targetIndex, const AnimationCallbackInfo& info)
-    {
-        if (!animationStartEvents_.empty()) {
-            std::for_each(animationStartEvents_.begin(), animationStartEvents_.end(),
-                [index, targetIndex, info](const AnimationStartEventPtr& animationStartEvent) {
-                    auto event = *animationStartEvent;
-                    event(index, targetIndex, info);
-                });
-        }
-        // animationEnd callback need to be fired after animationStart callback, use flag for protection.
-        ++aniStartCalledCount_;
-        if (delayCallback_) {
-            TAG_LOGI(AceLogTag::ACE_SWIPER, "the timing of the animation callback has been corrected");
-            delayCallback_();
-            delayCallback_ = nullptr;
-        }
-    }
-
-    void FireAnimationEndEvent(int32_t index, const AnimationCallbackInfo& info)
-    {
-        if (aniStartCalledCount_ <= 0) {
-            delayCallback_ = [weak = WeakClaim(this), index, info]() {
-                auto hub = weak.Upgrade();
-                CHECK_NULL_VOID(hub);
-                hub->FireAnimationEndEvent(index, info);
-            };
-            return;
-        }
-        if (!animationEndEvents_.empty()) {
-            std::for_each(animationEndEvents_.begin(), animationEndEvents_.end(),
-                [index, info](const AnimationEndEventPtr& animationEndEvent) {
-                    auto event = *animationEndEvent;
-                    event(index, info);
-                });
-        }
-        --aniStartCalledCount_;
-    }
-
-    void FireAnimationEndOnForceEvent(int32_t index, const AnimationCallbackInfo& info)
-    {
-        if (aniStartCalledCount_ <= 0) {
-            delayCallback_ = [weak = WeakClaim(this), index, info]() {
-                auto hub = weak.Upgrade();
-                CHECK_NULL_VOID(hub);
-                hub->FireAnimationEndOnForceEvent(index, info);
-            };
-            return;
-        }
-        if (!animationEndEvents_.empty()) {
-            auto context = GetFrameNode()->GetContext();
-            CHECK_NULL_VOID(context);
-            context->AddBuildFinishCallBack([this, index, info]() {
-                std::for_each(animationEndEvents_.begin(), animationEndEvents_.end(),
-                    [index, info](const AnimationEndEventPtr& animationEndEvent) {
-                        auto event = *animationEndEvent;
-                        event(index, info);
+  void FireChangeEvent(int32_t preIndex, int32_t currentIndex) const {
+    ACE_SCOPED_TRACE(
+        "Swiper FireChangeEvent, preIndex: %d currentIndex: %d eventSize: %zu",
+        preIndex, currentIndex,
+        changeEvents_.size() + changeEventsWithPreIndex_.size());
+    if (!changeEvents_.empty()) {
+      std::for_each(changeEvents_.begin(), changeEvents_.end(),
+                    [currentIndex](const ChangeEventPtr &changeEvent) {
+                      auto event = *changeEvent;
+                      event(currentIndex);
                     });
-            });
-        }
-        --aniStartCalledCount_;
+    }
+    if (!changeEventsWithPreIndex_.empty()) {
+      std::for_each(
+          changeEventsWithPreIndex_.begin(), changeEventsWithPreIndex_.end(),
+          [preIndex, currentIndex](
+              const ChangeEventWithPreIndexPtr &changeEventWithPreIndex) {
+            auto event = *changeEventWithPreIndex;
+            event(preIndex, currentIndex);
+          });
     }
 
-    void FireGestureSwipeEvent(int32_t index, const AnimationCallbackInfo& info) const
-    {
-        if (gestureSwipeEvent_) {
-            // gestureSwipeEvent_ may be overwrite in its invoke, so copy it first
-            auto event = gestureSwipeEvent_;
-            event(index, info);
+    if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
+      Recorder::EventParamsBuilder builder;
+      auto host = GetFrameNode();
+      if (host) {
+        auto id = host->GetInspectorIdValue("");
+        builder.SetId(id)
+            .SetType(host->GetHostTag())
+            .SetDescription(host->GetAutoEventParamValue(""));
+        if (!id.empty()) {
+          Recorder::NodeDataCache::Get().PutInt(host, id, currentIndex);
         }
+      }
+      builder.SetIndex(currentIndex);
+      Recorder::EventRecorder::Get().OnChange(std::move(builder));
     }
+  }
+
+  void FireIndicatorChangeEvent(int32_t index) const {
+    if (changeIndicatorEvent_) {
+      changeIndicatorEvent_();
+    }
+  }
+
+  Direction GetDirection() { return direction_; }
+
+  void FireAnimationStartEvent(int32_t index, int32_t targetIndex,
+                               const AnimationCallbackInfo &info) {
+    if (!animationStartEvents_.empty()) {
+      std::for_each(animationStartEvents_.begin(), animationStartEvents_.end(),
+                    [index, targetIndex,
+                     info](const AnimationStartEventPtr &animationStartEvent) {
+                      auto event = *animationStartEvent;
+                      event(index, targetIndex, info);
+                    });
+    }
+    // animationEnd callback need to be fired after animationStart callback, use
+    // flag for protection.
+    ++aniStartCalledCount_;
+    if (delayCallback_) {
+      TAG_LOGI(AceLogTag::ACE_SWIPER,
+               "the timing of the animation callback has been corrected");
+      delayCallback_();
+      delayCallback_ = nullptr;
+    }
+  }
+
+  void FireAnimationEndEvent(int32_t index, const AnimationCallbackInfo &info) {
+    if (aniStartCalledCount_ <= 0) {
+      delayCallback_ = [weak = WeakClaim(this), index, info]() {
+        auto hub = weak.Upgrade();
+        CHECK_NULL_VOID(hub);
+        hub->FireAnimationEndEvent(index, info);
+      };
+      return;
+    }
+    if (!animationEndEvents_.empty()) {
+      std::for_each(
+          animationEndEvents_.begin(), animationEndEvents_.end(),
+          [index, info](const AnimationEndEventPtr &animationEndEvent) {
+            auto event = *animationEndEvent;
+            event(index, info);
+          });
+    }
+    --aniStartCalledCount_;
+  }
+
+  void FireAnimationEndOnForceEvent(int32_t index,
+                                    const AnimationCallbackInfo &info) {
+    if (aniStartCalledCount_ <= 0) {
+      delayCallback_ = [weak = WeakClaim(this), index, info]() {
+        auto hub = weak.Upgrade();
+        CHECK_NULL_VOID(hub);
+        hub->FireAnimationEndOnForceEvent(index, info);
+      };
+      return;
+    }
+    if (!animationEndEvents_.empty()) {
+      auto context = GetFrameNode()->GetContext();
+      CHECK_NULL_VOID(context);
+      context->AddBuildFinishCallBack([this, index, info]() {
+        std::for_each(
+            animationEndEvents_.begin(), animationEndEvents_.end(),
+            [index, info](const AnimationEndEventPtr &animationEndEvent) {
+              auto event = *animationEndEvent;
+              event(index, info);
+            });
+      });
+    }
+    --aniStartCalledCount_;
+  }
+
+  void FireGestureSwipeEvent(int32_t index,
+                             const AnimationCallbackInfo &info) const {
+    if (gestureSwipeEvent_) {
+      // gestureSwipeEvent_ may be overwrite in its invoke, so copy it first
+      auto event = gestureSwipeEvent_;
+      event(index, info);
+    }
+  }
 
 private:
-    Direction direction_;
-    std::list<ChangeEventPtr> changeEvents_;
-    std::list<ChangeEventWithPreIndexPtr> changeEventsWithPreIndex_;
-    ChangeDoneEvent changeDoneEvent_;
-    ChangeIndicatorEvent changeIndicatorEvent_;
-    std::list<AnimationStartEventPtr> animationStartEvents_;
-    std::list<AnimationEndEventPtr> animationEndEvents_;
-    GestureSwipeEvent gestureSwipeEvent_;
-    int32_t aniStartCalledCount_ = 0;
-    std::function<void()> delayCallback_;
+  Direction direction_;
+  std::list<ChangeEventPtr> changeEvents_;
+  std::list<ChangeEventWithPreIndexPtr> changeEventsWithPreIndex_;
+  ChangeDoneEvent changeDoneEvent_;
+  ChangeIndicatorEvent changeIndicatorEvent_;
+  std::list<AnimationStartEventPtr> animationStartEvents_;
+  std::list<AnimationEndEventPtr> animationEndEvents_;
+  GestureSwipeEvent gestureSwipeEvent_;
+  int32_t aniStartCalledCount_ = 0;
+  std::function<void()> delayCallback_;
 };
 
 } // namespace OHOS::Ace::NG

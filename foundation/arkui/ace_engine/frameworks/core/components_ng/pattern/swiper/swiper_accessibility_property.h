@@ -21,35 +21,32 @@
 
 namespace OHOS::Ace::NG {
 class SwiperAccessibilityProperty : public AccessibilityProperty {
-    DECLARE_ACE_TYPE(SwiperAccessibilityProperty, AccessibilityProperty);
+  DECLARE_ACE_TYPE(SwiperAccessibilityProperty, AccessibilityProperty);
 
 public:
-    SwiperAccessibilityProperty() = default;
+  SwiperAccessibilityProperty() = default;
 
-    ~SwiperAccessibilityProperty() override = default;
+  ~SwiperAccessibilityProperty() override = default;
 
-    int32_t GetCurrentIndex() const override;
+  int32_t GetCurrentIndex() const override;
 
-    int32_t GetBeginIndex() const override;
+  int32_t GetBeginIndex() const override;
 
-    int32_t GetEndIndex() const override;
+  int32_t GetEndIndex() const override;
 
-    bool HasRange() const override
-    {
-        return true;
-    }
+  bool HasRange() const override { return true; }
 
-    AccessibilityValue GetAccessibilityValue() const override;
+  AccessibilityValue GetAccessibilityValue() const override;
 
-    bool IsScrollable() const override;
+  bool IsScrollable() const override;
 
-    int32_t GetCollectionItemCounts() const override;
+  int32_t GetCollectionItemCounts() const override;
 
 protected:
-    void SetSpecificSupportAction() override;
+  void SetSpecificSupportAction() override;
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(SwiperAccessibilityProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(SwiperAccessibilityProperty);
 };
 } // namespace OHOS::Ace::NG
 

@@ -21,8 +21,8 @@
 namespace OHOS::FileManagement::ModuleFileIO {
 class Fdatasync final {
 public:
-    static napi_value Sync(napi_env env, napi_callback_info info);
-    static napi_value Async(napi_env env, napi_callback_info info);
+  static napi_value Sync(napi_env env, napi_callback_info info);
+  static napi_value Async(napi_env env, napi_callback_info info);
 };
 const std::string PROCEDURE_FDATASYNC_NAME = "FileIOFdatasync";
 } // namespace OHOS::FileManagement::ModuleFileIO

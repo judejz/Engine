@@ -16,15 +16,17 @@
 #define RENDER_SERVICE_CLIENT_CORE_COMMON_RS_MACROS_H
 
 /** about export template (most at _WIN32 platform)
- *  Sometimes other module maybe use instantiated template classes or instantiate their own template class.
- *  for example: arkui will use RSRenderAnimatableProperty<float> and instantiate the template
- *      with type "NG::ColorBlend", so we need export instantiated template classes but cannot export
- *      template itself. Because if you RSB_EXPORT the template, arkui will think the symbol
- *      RSRenderAnimatableProperty<NG::ColorBlend> is importing from other module,
- *      linker then raise a link problem.
+ *  Sometimes other module maybe use instantiated template classes or
+ * instantiate their own template class. for example: arkui will use
+ * RSRenderAnimatableProperty<float> and instantiate the template with type
+ * "NG::ColorBlend", so we need export instantiated template classes but cannot
+ * export template itself. Because if you RSB_EXPORT the template, arkui will
+ * think the symbol RSRenderAnimatableProperty<NG::ColorBlend> is importing from
+ * other module, linker then raise a link problem.
  *
- *  So we should use RSB_EXPORT_TMP and use extern template & template to tell arkui that there are many
- *      instantiated template classes, you don't need instantiate again.
+ *  So we should use RSB_EXPORT_TMP and use extern template & template to tell
+ * arkui that there are many instantiated template classes, you don't need
+ * instantiate again.
  *
  *  correct way:
  *      base view:
@@ -45,18 +47,18 @@
 #endif
 
 #ifdef MODULE_RSB
-#define RSB_EXPORT      RS_EXPORT
-#define RSB_EXPORT_TMP  RS_EXPORT
+#define RSB_EXPORT RS_EXPORT
+#define RSB_EXPORT_TMP RS_EXPORT
 #else
-#define RSB_EXPORT      RS_IMPORT
+#define RSB_EXPORT RS_IMPORT
 #define RSB_EXPORT_TMP
 #endif
 
 #ifdef MODULE_RSC
-#define RSC_EXPORT      RS_EXPORT
-#define RSC_EXPORT_TMP  RS_EXPORT
+#define RSC_EXPORT RS_EXPORT
+#define RSC_EXPORT_TMP RS_EXPORT
 #else
-#define RSC_EXPORT      RS_IMPORT
+#define RSC_EXPORT RS_IMPORT
 #define RSC_EXPORT_TMP
 #endif
 

@@ -17,24 +17,26 @@
 #define PERFORMANCE_H
 
 #ifdef DRAWING_PERFORMANCE_TEST
-#define DRAWING_PERFORMANCE_TEST_JS_RETURN(data)                            \
-    if (Drawing::PerformanceCaculate::GetDrawingTestJsEnabled()) {          \
-        return (data);                                                      \
-    }
-#define DRAWING_PERFORMANCE_TEST_NAP_RETURN(data)                           \
-    if (Drawing::PerformanceCaculate::GetDrawingTestNapiEnabled()) {        \
-        return (data);                                                      \
-    }
-#define DRAWING_PERFORMANCE_TEST_SKIA_RETURN(data)                          \
-    if (Drawing::PerformanceCaculate::GetDrawingTestSkiaEnabled()) {        \
-        return (data);                                                      \
-    }
-#define DRAWING_PERFORMANCE_TEST_SKIA_NO_PARAM_RETURN                       \
-    if (Drawing::PerformanceCaculate::GetDrawingTestSkiaEnabled()) {        \
-        return;                                                             \
-    }
-#define DRAWING_PERFORMANCE_START_CACULATE Drawing::PerformanceCaculate::SetCaculateSwitch(true)
-#define DRAWING_PERFORMANCE_STOP_CACULATE Drawing::PerformanceCaculate::SetCaculateSwitch(false)
+#define DRAWING_PERFORMANCE_TEST_JS_RETURN(data)                               \
+  if (Drawing::PerformanceCaculate::GetDrawingTestJsEnabled()) {               \
+    return (data);                                                             \
+  }
+#define DRAWING_PERFORMANCE_TEST_NAP_RETURN(data)                              \
+  if (Drawing::PerformanceCaculate::GetDrawingTestNapiEnabled()) {             \
+    return (data);                                                             \
+  }
+#define DRAWING_PERFORMANCE_TEST_SKIA_RETURN(data)                             \
+  if (Drawing::PerformanceCaculate::GetDrawingTestSkiaEnabled()) {             \
+    return (data);                                                             \
+  }
+#define DRAWING_PERFORMANCE_TEST_SKIA_NO_PARAM_RETURN                          \
+  if (Drawing::PerformanceCaculate::GetDrawingTestSkiaEnabled()) {             \
+    return;                                                                    \
+  }
+#define DRAWING_PERFORMANCE_START_CACULATE                                     \
+  Drawing::PerformanceCaculate::SetCaculateSwitch(true)
+#define DRAWING_PERFORMANCE_STOP_CACULATE                                      \
+  Drawing::PerformanceCaculate::SetCaculateSwitch(false)
 #else
 #define DRAWING_PERFORMANCE_TEST_JS_RETURN(data)
 #define DRAWING_PERFORMANCE_TEST_NAP_RETURN(data)
@@ -49,31 +51,30 @@ namespace Rosen {
 namespace Drawing {
 class PerformanceCaculate {
 public:
-    enum TestFlag {
-        TSET_ALL,
-        TEST_JS,
-        TEST_NAPI,
-        TEST_SKIA,
-        TEST_RECORDING,
-    };
+  enum TestFlag {
+    TSET_ALL,
+    TEST_JS,
+    TEST_NAPI,
+    TEST_SKIA,
+    TEST_RECORDING,
+  };
 
-    static bool GetDrawingTestJsEnabled();
-    static bool GetDrawingTestNapiEnabled();
-    static bool GetDrawingTestSkiaEnabled();
-    static bool GetDrawingTestRecordingEnabled();
+  static bool GetDrawingTestJsEnabled();
+  static bool GetDrawingTestNapiEnabled();
+  static bool GetDrawingTestSkiaEnabled();
+  static bool GetDrawingTestRecordingEnabled();
 
-    static long long GetUpTime(bool addCount = true);
+  static long long GetUpTime(bool addCount = true);
 
-    static void SetCaculateSwitch(bool start = true);
+  static void SetCaculateSwitch(bool start = true);
 
-    static bool GetDrawingFlushPrint();
-    static void ResetCaculateTimeCount();
+  static bool GetDrawingFlushPrint();
+  static void ResetCaculateTimeCount();
 
 private:
-    
-    static bool performanceCaculateSwitch_;
-    static TestFlag drawingTestFlag_;
-    static int caculateTimeCount_;
+  static bool performanceCaculateSwitch_;
+  static TestFlag drawingTestFlag_;
+  static int caculateTimeCount_;
 };
 } // namespace Drawing
 } // namespace Rosen

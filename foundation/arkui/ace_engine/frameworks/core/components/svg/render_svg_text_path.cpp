@@ -25,83 +25,83 @@ const char ATTR_NAME_START_OFFSET[] = "startOffset";
 
 } // namespace
 
-void RenderSvgTextPath::Update(const RefPtr<Component>& component)
-{
-    const RefPtr<SvgTextPathComponent> textPathComponent = AceType::DynamicCast<SvgTextPathComponent>(component);
-    if (!textPathComponent) {
-        LOGW("svg text path component is null");
-        return;
-    }
+void RenderSvgTextPath::Update(const RefPtr<Component> &component) {
+  const RefPtr<SvgTextPathComponent> textPathComponent =
+      AceType::DynamicCast<SvgTextPathComponent>(component);
+  if (!textPathComponent) {
+    LOGW("svg text path component is null");
+    return;
+  }
 
-    startOffset_ = textPathComponent->GetStartOffset();
-    path_ = textPathComponent->GetPath();
-    textData_ = textPathComponent->GetTextData();
-    RenderSvgBase::SetPresentationAttrs(textPathComponent->GetDeclaration());
-    PrepareAnimations(component);
-    MarkNeedLayout();
+  startOffset_ = textPathComponent->GetStartOffset();
+  path_ = textPathComponent->GetPath();
+  textData_ = textPathComponent->GetTextData();
+  RenderSvgBase::SetPresentationAttrs(textPathComponent->GetDeclaration());
+  PrepareAnimations(component);
+  MarkNeedLayout();
 }
 
-void RenderSvgTextPath::PrepareAnimations(const RefPtr<Component>& component)
-{
-    const RefPtr<SvgTextPathComponent> textPathComponent = AceType::DynamicCast<SvgTextPathComponent>(component);
-    if (!textPathComponent) {
-        LOGW("svg text path component is null");
-        return;
-    }
-    const auto& componentChildren = textPathComponent->GetChildren();
-    RenderSvgBase::PrepareAnimation(componentChildren);
+void RenderSvgTextPath::PrepareAnimations(const RefPtr<Component> &component) {
+  const RefPtr<SvgTextPathComponent> textPathComponent =
+      AceType::DynamicCast<SvgTextPathComponent>(component);
+  if (!textPathComponent) {
+    LOGW("svg text path component is null");
+    return;
+  }
+  const auto &componentChildren = textPathComponent->GetChildren();
+  RenderSvgBase::PrepareAnimation(componentChildren);
 }
 
-bool RenderSvgTextPath::PrepareSelfAnimation(const RefPtr<SvgAnimate>& svgAnimate)
-{
-    Dimension originalValue;
-    if (!GetProperty(svgAnimate->GetAttributeName(), originalValue)) {
-        return false;
+bool RenderSvgTextPath::PrepareSelfAnimation(
+    const RefPtr<SvgAnimate> &svgAnimate) {
+  Dimension originalValue;
+  if (!GetProperty(svgAnimate->GetAttributeName(), originalValue)) {
+    return false;
+  }
+  std::function<void(Dimension)> callback;
+  callback = [weakText = AceType::WeakClaim(this),
+              attributeName = svgAnimate->GetAttributeName()](Dimension value) {
+    auto textPath = weakText.Upgrade();
+    if (!textPath) {
+      LOGE("svg text path is null");
+      return;
     }
-    std::function<void(Dimension)> callback;
-    callback = [weakText = AceType::WeakClaim(this), attributeName = svgAnimate->GetAttributeName()](Dimension value) {
-        auto textPath = weakText.Upgrade();
-        if (!textPath) {
-            LOGE("svg text path is null");
-            return;
-        }
-        bool ret = textPath->SetProperty(attributeName, value);
-        if (ret) {
-            textPath->OnNotifyRender();
-        }
-    };
-    CreatePropertyAnimation(svgAnimate, originalValue, std::move(callback));
-    return true;
+    bool ret = textPath->SetProperty(attributeName, value);
+    if (ret) {
+      textPath->OnNotifyRender();
+    }
+  };
+  CreatePropertyAnimation(svgAnimate, originalValue, std::move(callback));
+  return true;
 }
 
-bool RenderSvgTextPath::SetProperty(const std::string& attrName, const Dimension& value)
-{
-    if (attrName == ATTR_NAME_START_OFFSET) {
-        startOffset_ = value;
-    } else {
-        return false;
-    }
-    return true;
+bool RenderSvgTextPath::SetProperty(const std::string &attrName,
+                                    const Dimension &value) {
+  if (attrName == ATTR_NAME_START_OFFSET) {
+    startOffset_ = value;
+  } else {
+    return false;
+  }
+  return true;
 }
 
-bool RenderSvgTextPath::GetProperty(const std::string& attrName, Dimension& dimension) const
-{
-    if (attrName == ATTR_NAME_START_OFFSET) {
-        dimension = startOffset_;
-    } else {
-        return false;
-    }
-    return true;
+bool RenderSvgTextPath::GetProperty(const std::string &attrName,
+                                    Dimension &dimension) const {
+  if (attrName == ATTR_NAME_START_OFFSET) {
+    dimension = startOffset_;
+  } else {
+    return false;
+  }
+  return true;
 }
 
-void RenderSvgTextPath::PerformLayout()
-{
-    LayoutParam layoutParam = GetLayoutParam();
-    SetLayoutSize(layoutParam.GetMaxSize());
-    const auto& children = GetChildren();
-    for (const auto& child : children) {
-        child->Layout(GetLayoutParam());
-    }
+void RenderSvgTextPath::PerformLayout() {
+  LayoutParam layoutParam = GetLayoutParam();
+  SetLayoutSize(layoutParam.GetMaxSize());
+  const auto &children = GetChildren();
+  for (const auto &child : children) {
+    child->Layout(GetLayoutParam());
+  }
 }
 
 } // namespace OHOS::Ace

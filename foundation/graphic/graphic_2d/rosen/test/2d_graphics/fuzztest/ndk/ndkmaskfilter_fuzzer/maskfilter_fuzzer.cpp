@@ -31,22 +31,22 @@ constexpr size_t BLUR_TYPE_ENUM_SIZE = 4;
 
 namespace Drawing {
 
-void MaskFilterTest(const uint8_t* data, size_t size)
-{
-    if (data == nullptr || size < DATA_MIN_SIZE) {
-        return;
-    }
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void MaskFilterTest(const uint8_t *data, size_t size) {
+  if (data == nullptr || size < DATA_MIN_SIZE) {
+    return;
+  }
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    uint32_t blurType = GetObject<uint32_t>();
-    float sigma = GetObject<float>();
-    bool respectCTM = GetObject<bool>();
-    OH_Drawing_MaskFilter* maskFilter = OH_Drawing_MaskFilterCreateBlur(
-        static_cast<OH_Drawing_BlurType>(blurType % BLUR_TYPE_ENUM_SIZE), sigma, respectCTM);
-    OH_Drawing_MaskFilterDestroy(maskFilter);
+  uint32_t blurType = GetObject<uint32_t>();
+  float sigma = GetObject<float>();
+  bool respectCTM = GetObject<bool>();
+  OH_Drawing_MaskFilter *maskFilter = OH_Drawing_MaskFilterCreateBlur(
+      static_cast<OH_Drawing_BlurType>(blurType % BLUR_TYPE_ENUM_SIZE), sigma,
+      respectCTM);
+  OH_Drawing_MaskFilterDestroy(maskFilter);
 }
 
 } // namespace Drawing
@@ -54,9 +54,8 @@ void MaskFilterTest(const uint8_t* data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::MaskFilterTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::MaskFilterTest(data, size);
+  return 0;
 }

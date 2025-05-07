@@ -28,59 +28,60 @@ namespace Rosen {
 namespace TextEngine {
 class TexgineFont {
 public:
-    enum FontEdging : uint8_t {
-        ALIAS,
-        ANTIALIAS,
-        SUBPIXEL_ANTIALIAS,
-    };
+  enum FontEdging : uint8_t {
+    ALIAS,
+    ANTIALIAS,
+    SUBPIXEL_ANTIALIAS,
+  };
 
-    enum TexgineFontHinting : uint8_t {
-        NONE,
-        SLIGHT,
-        NORMAL,
-        FULL,
-    };
+  enum TexgineFontHinting : uint8_t {
+    NONE,
+    SLIGHT,
+    NORMAL,
+    FULL,
+  };
 
-    std::shared_ptr<RSFont> GetFont() const;
+  std::shared_ptr<RSFont> GetFont() const;
 
-    /*
-     * @brief Set typeface to SkFont
-     */
-    void SetTypeface(const std::shared_ptr<TexgineTypeface> tf);
+  /*
+   * @brief Set typeface to SkFont
+   */
+  void SetTypeface(const std::shared_ptr<TexgineTypeface> tf);
 
-    /*
-     * @brief Set font size
-     */
-    void SetSize(float textSize);
+  /*
+   * @brief Set font size
+   */
+  void SetSize(float textSize);
 
-    /*
-     * @brief Get metrics of the font
-     */
-    float GetMetrics(std::shared_ptr<TexgineFontMetrics> metrics) const;
+  /*
+   * @brief Get metrics of the font
+   */
+  float GetMetrics(std::shared_ptr<TexgineFontMetrics> metrics) const;
 
-    /*
-     * @brief Get metrics of the font
-     */
-    void SetSubpixel(const bool isSubpixel);
+  /*
+   * @brief Get metrics of the font
+   */
+  void SetSubpixel(const bool isSubpixel);
 
-    /*
-     * @brief Set subpixel positioning
-     */
-    void SetEdging(const FontEdging edging);
+  /*
+   * @brief Set subpixel positioning
+   */
+  void SetEdging(const FontEdging edging);
 
-    /*
-     * @brief Set font optimization mode
-     */
-    void SetHinting(const TexgineFontHinting hinting);
+  /*
+   * @brief Set font optimization mode
+   */
+  void SetHinting(const TexgineFontHinting hinting);
 
-    /*
-     * @brief Set font default non-bold italics mode
-     */
-    void SetSkewX();
+  /*
+   * @brief Set font default non-bold italics mode
+   */
+  void SetSkewX();
 
-    void SetBold();
+  void SetBold();
+
 private:
-    std::shared_ptr<RSFont> font_ = std::make_shared<RSFont>();
+  std::shared_ptr<RSFont> font_ = std::make_shared<RSFont>();
 };
 } // namespace TextEngine
 } // namespace Rosen

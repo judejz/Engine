@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include <cstddef>
-#include "gtest/gtest.h"
 #include "skia_adapter/skia_font.h"
 #include "text/font.h"
+#include "gtest/gtest.h"
+#include <cstddef>
 
 using namespace testing;
 using namespace testing::ext;
@@ -26,10 +26,10 @@ namespace Rosen {
 namespace Drawing {
 class SkiaFontTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void SkiaFontTest::SetUpTestCase() {}
@@ -43,13 +43,13 @@ void SkiaFontTest::TearDown() {}
  * @tc.type: FUNC
  * @tc.require: I9120P
  */
-HWTEST_F(SkiaFontTest, SkiaFont001, TestSize.Level1)
-{
-    std::shared_ptr<SkiaFont> skiaFont = std::make_shared<SkiaFont>(nullptr, 1, 1, 1);
-    ASSERT_TRUE(skiaFont != nullptr);
-    std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
-    skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
-    ASSERT_TRUE(skiaFont != nullptr);
+HWTEST_F(SkiaFontTest, SkiaFont001, TestSize.Level1) {
+  std::shared_ptr<SkiaFont> skiaFont =
+      std::make_shared<SkiaFont>(nullptr, 1, 1, 1);
+  ASSERT_TRUE(skiaFont != nullptr);
+  std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
+  skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
+  ASSERT_TRUE(skiaFont != nullptr);
 }
 
 /**
@@ -58,12 +58,11 @@ HWTEST_F(SkiaFontTest, SkiaFont001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I9120P
  */
-HWTEST_F(SkiaFontTest, SetEdging001, TestSize.Level1)
-{
-    std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
-    auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
-    skiaFont->SetEdging(FontEdging::ALIAS);
-    ASSERT_TRUE(skiaFont->GetFont().getEdging() == SkFont::Edging::kAlias);
+HWTEST_F(SkiaFontTest, SetEdging001, TestSize.Level1) {
+  std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
+  auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
+  skiaFont->SetEdging(FontEdging::ALIAS);
+  ASSERT_TRUE(skiaFont->GetFont().getEdging() == SkFont::Edging::kAlias);
 }
 
 /**
@@ -72,12 +71,11 @@ HWTEST_F(SkiaFontTest, SetEdging001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I9120P
  */
-HWTEST_F(SkiaFontTest, SetSubpixel001, TestSize.Level1)
-{
-    std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
-    auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
-    skiaFont->SetSubpixel(true);
-    ASSERT_TRUE(skiaFont->GetFont().isSubpixel());
+HWTEST_F(SkiaFontTest, SetSubpixel001, TestSize.Level1) {
+  std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
+  auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
+  skiaFont->SetSubpixel(true);
+  ASSERT_TRUE(skiaFont->GetFont().isSubpixel());
 }
 
 /**
@@ -86,12 +84,11 @@ HWTEST_F(SkiaFontTest, SetSubpixel001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I9120P
  */
-HWTEST_F(SkiaFontTest, SetHinting001, TestSize.Level1)
-{
-    std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
-    auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
-    skiaFont->SetHinting(FontHinting::NONE);
-    ASSERT_TRUE(skiaFont->GetFont().getHinting() == SkFontHinting::kNone);
+HWTEST_F(SkiaFontTest, SetHinting001, TestSize.Level1) {
+  std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
+  auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
+  skiaFont->SetHinting(FontHinting::NONE);
+  ASSERT_TRUE(skiaFont->GetFont().getHinting() == SkFontHinting::kNone);
 }
 
 /**
@@ -100,12 +97,11 @@ HWTEST_F(SkiaFontTest, SetHinting001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I9120P
  */
-HWTEST_F(SkiaFontTest, SetTypeface001, TestSize.Level1)
-{
-    std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
-    auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
-    skiaFont->SetTypeface(nullptr);
-    ASSERT_TRUE(skiaFont->GetTypeface() != nullptr);
+HWTEST_F(SkiaFontTest, SetTypeface001, TestSize.Level1) {
+  std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
+  auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
+  skiaFont->SetTypeface(nullptr);
+  ASSERT_TRUE(skiaFont->GetTypeface() != nullptr);
 }
 
 /**
@@ -114,12 +110,11 @@ HWTEST_F(SkiaFontTest, SetTypeface001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I9120P
  */
-HWTEST_F(SkiaFontTest, SetScaleX001, TestSize.Level1)
-{
-    std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
-    auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
-    skiaFont->SetScaleX(1);
-    ASSERT_TRUE(skiaFont->GetFont().getScaleX() == 1);
+HWTEST_F(SkiaFontTest, SetScaleX001, TestSize.Level1) {
+  std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
+  auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
+  skiaFont->SetScaleX(1);
+  ASSERT_TRUE(skiaFont->GetFont().getScaleX() == 1);
 }
 
 /**
@@ -128,12 +123,11 @@ HWTEST_F(SkiaFontTest, SetScaleX001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I9120P
  */
-HWTEST_F(SkiaFontTest, SetLinearMetrics001, TestSize.Level1)
-{
-    std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
-    auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
-    skiaFont->SetLinearMetrics(true);
-    ASSERT_TRUE(skiaFont->GetFont().isLinearMetrics());
+HWTEST_F(SkiaFontTest, SetLinearMetrics001, TestSize.Level1) {
+  std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
+  auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
+  skiaFont->SetLinearMetrics(true);
+  ASSERT_TRUE(skiaFont->GetFont().isLinearMetrics());
 }
 
 /**
@@ -142,12 +136,11 @@ HWTEST_F(SkiaFontTest, SetLinearMetrics001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I9120P
  */
-HWTEST_F(SkiaFontTest, GetMetrics001, TestSize.Level1)
-{
-    std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
-    auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
-    auto metrics = skiaFont->GetMetrics(nullptr);
-    ASSERT_TRUE(metrics > 0);
+HWTEST_F(SkiaFontTest, GetMetrics001, TestSize.Level1) {
+  std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
+  auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
+  auto metrics = skiaFont->GetMetrics(nullptr);
+  ASSERT_TRUE(metrics > 0);
 }
 
 /**
@@ -156,19 +149,18 @@ HWTEST_F(SkiaFontTest, GetMetrics001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I9120P
  */
-HWTEST_F(SkiaFontTest, GetWidths001, TestSize.Level1)
-{
-    std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
-    auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
-    uint16_t glyphs[] = { 0, 0 };
-    scalar widths[] = { 0, 0 };
-    skiaFont->GetWidths(glyphs, 2, widths); // 2:count
-    skiaFont->GetWidths(glyphs, 2, widths, nullptr); // 2:count
-    Rect rect1;
-    Rect rect2;
-    Rect bounds[] = { rect1, rect2 };
-    skiaFont->GetWidths(glyphs, 2, widths, bounds);
-    ASSERT_TRUE(rect1.GetWidth() >= 0);
+HWTEST_F(SkiaFontTest, GetWidths001, TestSize.Level1) {
+  std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
+  auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
+  uint16_t glyphs[] = {0, 0};
+  scalar widths[] = {0, 0};
+  skiaFont->GetWidths(glyphs, 2, widths);          // 2:count
+  skiaFont->GetWidths(glyphs, 2, widths, nullptr); // 2:count
+  Rect rect1;
+  Rect rect2;
+  Rect bounds[] = {rect1, rect2};
+  skiaFont->GetWidths(glyphs, 2, widths, bounds);
+  ASSERT_TRUE(rect1.GetWidth() >= 0);
 }
 
 /**
@@ -177,12 +169,11 @@ HWTEST_F(SkiaFontTest, GetWidths001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I9120P
  */
-HWTEST_F(SkiaFontTest, GetSize001, TestSize.Level1)
-{
-    std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
-    auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
-    auto size = skiaFont->GetSize();
-    ASSERT_TRUE(size > 0);
+HWTEST_F(SkiaFontTest, GetSize001, TestSize.Level1) {
+  std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
+  auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
+  auto size = skiaFont->GetSize();
+  ASSERT_TRUE(size > 0);
 }
 
 /**
@@ -191,12 +182,11 @@ HWTEST_F(SkiaFontTest, GetSize001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I9120P
  */
-HWTEST_F(SkiaFontTest, GetTypeface001, TestSize.Level1)
-{
-    std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
-    auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
-    auto typeface2 = skiaFont->GetTypeface();
-    ASSERT_TRUE(typeface2 != nullptr);
+HWTEST_F(SkiaFontTest, GetTypeface001, TestSize.Level1) {
+  std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
+  auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
+  auto typeface2 = skiaFont->GetTypeface();
+  ASSERT_TRUE(typeface2 != nullptr);
 }
 
 /**
@@ -205,12 +195,12 @@ HWTEST_F(SkiaFontTest, GetTypeface001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: I9120P
  */
-HWTEST_F(SkiaFontTest, MeasureText001, TestSize.Level1)
-{
-    std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
-    auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
-    auto size = skiaFont->MeasureText("11", 2, TextEncoding::UTF8, nullptr); // 2:byteLength
-    ASSERT_TRUE(size > 0);
+HWTEST_F(SkiaFontTest, MeasureText001, TestSize.Level1) {
+  std::shared_ptr<Typeface> typeface = Typeface::MakeDefault();
+  auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
+  auto size = skiaFont->MeasureText("11", 2, TextEncoding::UTF8,
+                                    nullptr); // 2:byteLength
+  ASSERT_TRUE(size > 0);
 }
 } // namespace Drawing
 } // namespace Rosen

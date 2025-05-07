@@ -23,15 +23,16 @@
 
 namespace OHOS::Ace {
 
-class FontPlatformProxy : public Singleton<FontPlatformProxy>, public FontPlatformInterface {
-    DECLARE_SINGLETON(FontPlatformProxy);
+class FontPlatformProxy : public Singleton<FontPlatformProxy>,
+                          public FontPlatformInterface {
+  DECLARE_SINGLETON(FontPlatformProxy);
 
 public:
-    void SetDelegate(std::unique_ptr<FontPlatformInterface>&& delegate);
-    RefPtr<FontPlatform> GetFontPlatform() const override;
+  void SetDelegate(std::unique_ptr<FontPlatformInterface> &&delegate);
+  RefPtr<FontPlatform> GetFontPlatform() const override;
 
 private:
-    std::unique_ptr<FontPlatformInterface> delegate_;
+  std::unique_ptr<FontPlatformInterface> delegate_;
 };
 
 } // namespace OHOS::Ace

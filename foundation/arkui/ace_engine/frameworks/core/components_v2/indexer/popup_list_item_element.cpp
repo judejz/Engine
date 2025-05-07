@@ -18,11 +18,11 @@
 #include "core/pipeline/base/composed_component.h"
 
 namespace OHOS::Ace::V2 {
-void PopupListItemElement::PerformBuild()
-{
-    RefPtr<PopupListItemComponent> popupListItemComponent = AceType::DynamicCast<PopupListItemComponent>(component_);
-    if (popupListItemComponent) {
-        ComponentGroupElement::PerformBuild();
-    }
+void PopupListItemElement::PerformBuild() {
+  RefPtr<PopupListItemComponent> popupListItemComponent =
+      AceType::DynamicCast<PopupListItemComponent>(component_);
+  if (popupListItemComponent) {
+    ComponentGroupElement::PerformBuild();
+  }
 }
 } // namespace OHOS::Ace::V2

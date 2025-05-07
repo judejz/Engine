@@ -22,16 +22,16 @@
 
 namespace OHOS::Ace::NG {
 class RichEditorDragContentModifier : public ContentModifier {
-    DECLARE_ACE_TYPE(RichEditorDragContentModifier, ContentModifier);
+  DECLARE_ACE_TYPE(RichEditorDragContentModifier, ContentModifier);
 
 public:
-    RichEditorDragContentModifier() = default;
-    ~RichEditorDragContentModifier() override = default;
+  RichEditorDragContentModifier() = default;
+  ~RichEditorDragContentModifier() override = default;
 
-    void onDraw(DrawingContext& context) override {}
+  void onDraw(DrawingContext &context) override {}
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(RichEditorDragContentModifier);
+  ACE_DISALLOW_COPY_AND_MOVE(RichEditorDragContentModifier);
 };
 } // namespace OHOS::Ace::NG
 

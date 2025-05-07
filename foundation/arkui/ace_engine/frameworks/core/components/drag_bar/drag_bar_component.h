@@ -23,35 +23,23 @@
 namespace OHOS::Ace {
 
 class DragBarComponent : public RenderComponent {
-    DECLARE_ACE_TYPE(DragBarComponent, RenderComponent);
+  DECLARE_ACE_TYPE(DragBarComponent, RenderComponent);
 
 public:
-    RefPtr<Element> CreateElement() override;
-    RefPtr<RenderNode> CreateRenderNode() override;
+  RefPtr<Element> CreateElement() override;
+  RefPtr<RenderNode> CreateRenderNode() override;
 
-    void SetPanelMode(PanelMode mode)
-    {
-        mode_ = mode;
-    }
+  void SetPanelMode(PanelMode mode) { mode_ = mode; }
 
-    PanelMode GetPanelMode() const
-    {
-        return mode_;
-    }
+  PanelMode GetPanelMode() const { return mode_; }
 
-    bool HasDragBar() const
-    {
-        return hasDragBar_;
-    }
+  bool HasDragBar() const { return hasDragBar_; }
 
-    void SetHasDragBar(bool hasDragBar)
-    {
-        hasDragBar_ = hasDragBar;
-    }
+  void SetHasDragBar(bool hasDragBar) { hasDragBar_ = hasDragBar; }
 
 private:
-    PanelMode mode_ = PanelMode::FULL;
-    bool hasDragBar_ = true;
+  PanelMode mode_ = PanelMode::FULL;
+  bool hasDragBar_ = true;
 };
 
 } // namespace OHOS::Ace

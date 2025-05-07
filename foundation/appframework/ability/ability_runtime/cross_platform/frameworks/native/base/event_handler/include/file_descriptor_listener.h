@@ -27,68 +27,68 @@ const uint32_t FILE_DESCRIPTOR_OUTPUT_EVENT = 2;
 // Listen shutdown and exception events automatically, so not necessary to set.
 const uint32_t FILE_DESCRIPTOR_SHUTDOWN_EVENT = 4;
 const uint32_t FILE_DESCRIPTOR_EXCEPTION_EVENT = 8;
-const uint32_t FILE_DESCRIPTOR_EVENTS_MASK = (FILE_DESCRIPTOR_INPUT_EVENT | FILE_DESCRIPTOR_OUTPUT_EVENT);
+const uint32_t FILE_DESCRIPTOR_EVENTS_MASK =
+    (FILE_DESCRIPTOR_INPUT_EVENT | FILE_DESCRIPTOR_OUTPUT_EVENT);
 
 class EventHandler;
 
 class FileDescriptorListener {
 public:
-    /**
-     * Called while file descriptor is readable.
-     *
-     * @param fileDescriptor File descriptor which is readable.
-     */
-    virtual void OnReadable(int32_t fileDescriptor);
+  /**
+   * Called while file descriptor is readable.
+   *
+   * @param fileDescriptor File descriptor which is readable.
+   */
+  virtual void OnReadable(int32_t fileDescriptor);
 
-    /**
-     * Called while file descriptor is writable.
-     *
-     * @param fileDescriptor File descriptor which is writable.
-     */
-    virtual void OnWritable(int32_t fileDescriptor);
+  /**
+   * Called while file descriptor is writable.
+   *
+   * @param fileDescriptor File descriptor which is writable.
+   */
+  virtual void OnWritable(int32_t fileDescriptor);
 
-    /**
-     * Called while shutting down this file descriptor.
-     *
-     * @param fileDescriptor File descriptor which is shutting down.
-     */
-    virtual void OnShutdown(int32_t fileDescriptor);
+  /**
+   * Called while shutting down this file descriptor.
+   *
+   * @param fileDescriptor File descriptor which is shutting down.
+   */
+  virtual void OnShutdown(int32_t fileDescriptor);
 
-    /**
-     * Called while error happened on this file descriptor.
-     *
-     * @param fileDescriptor Error happened on this file descriptor.
-     */
-    virtual void OnException(int32_t fileDescriptor);
+  /**
+   * Called while error happened on this file descriptor.
+   *
+   * @param fileDescriptor Error happened on this file descriptor.
+   */
+  virtual void OnException(int32_t fileDescriptor);
 
-    /**
-     * Get owner of the event.
-     *
-     * @return Returns owner of the event after it has been sent.
-     */
-    inline std::shared_ptr<EventHandler> GetOwner() const
-    {
-        return owner_.lock();
-    }
+  /**
+   * Get owner of the event.
+   *
+   * @return Returns owner of the event after it has been sent.
+   */
+  inline std::shared_ptr<EventHandler> GetOwner() const {
+    return owner_.lock();
+  }
 
-    /**
-     * Set owner of the event.
-     *
-     * @param owner Owner for the event.
-     */
-    inline void SetOwner(const std::shared_ptr<EventHandler>& owner)
-    {
-        owner_ = owner;
-    }
+  /**
+   * Set owner of the event.
+   *
+   * @param owner Owner for the event.
+   */
+  inline void SetOwner(const std::shared_ptr<EventHandler> &owner) {
+    owner_ = owner;
+  }
 
 protected:
-    FileDescriptorListener() = default;
-    virtual ~FileDescriptorListener() = default;
+  FileDescriptorListener() = default;
+  virtual ~FileDescriptorListener() = default;
 
 private:
-    std::weak_ptr<EventHandler> owner_;
+  std::weak_ptr<EventHandler> owner_;
 };
 } // namespace AppExecFwk
 } // namespace OHOS
 
-#endif // #ifndef BASE_EVENTHANDLER_INTERFACES_INNER_API_FILE_DESCRIPTOR_LISTENER_H
+#endif // #ifndef
+       // BASE_EVENTHANDLER_INTERFACES_INNER_API_FILE_DESCRIPTOR_LISTENER_H

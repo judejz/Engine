@@ -48,21 +48,20 @@ const RectF SECOND_HANDLE_INFO_RECT(0, 0, 200.0f, 200.0f);
 
 class SelectOverlayProxyTestNg : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
 };
 
-void SelectOverlayProxyTestNg::SetUpTestCase()
-{
-    MockContainer::SetUp();
-    MockPipelineContext::SetUp();
-    MockContainer::Current()->taskExecutor_ = AceType::MakeRefPtr<MockTaskExecutor>();
+void SelectOverlayProxyTestNg::SetUpTestCase() {
+  MockContainer::SetUp();
+  MockPipelineContext::SetUp();
+  MockContainer::Current()->taskExecutor_ =
+      AceType::MakeRefPtr<MockTaskExecutor>();
 }
 
-void SelectOverlayProxyTestNg::TearDownTestCase()
-{
-    MockPipelineContext::TearDown();
-    MockContainer::TearDown();
+void SelectOverlayProxyTestNg::TearDownTestCase() {
+  MockPipelineContext::TearDown();
+  MockContainer::TearDown();
 }
 
 /**
@@ -71,38 +70,38 @@ void SelectOverlayProxyTestNg::TearDownTestCase()
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(SelectOverlayProxyTestNg, SelectOverlayProxyTest001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a SelectOverlayProxy
-     * @tc.expected: step1. selectOverlayId = NODE_ID
-     */
-    auto selectOverlayProxy = AceType::MakeRefPtr<SelectOverlayProxy>(NODE_ID);
-    auto overlayId = selectOverlayProxy->GetSelectOverlayId();
-    EXPECT_EQ(overlayId, NODE_ID);
+HWTEST_F(SelectOverlayProxyTestNg, SelectOverlayProxyTest001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a SelectOverlayProxy
+   * @tc.expected: step1. selectOverlayId = NODE_ID
+   */
+  auto selectOverlayProxy = AceType::MakeRefPtr<SelectOverlayProxy>(NODE_ID);
+  auto overlayId = selectOverlayProxy->GetSelectOverlayId();
+  EXPECT_EQ(overlayId, NODE_ID);
 
-    /**
-     * @tc.steps: step2. call the relevant Functions to update the property of selectOverlayInfo
-     * @tc.expected: step2. no fatal failures occour, some logs will be print
-     *                      they are defined in "mock_select_overlay_pattern.cpp"
-     */
-    // call UpdateFirstSelectHandleInfo
-    SelectHandleInfo selectHandleInfo;
-    selectHandleInfo.paintRect = FIRST_HANDLE_INFO_RECT;
-    selectOverlayProxy->UpdateFirstSelectHandleInfo(selectHandleInfo);
+  /**
+   * @tc.steps: step2. call the relevant Functions to update the property of
+   * selectOverlayInfo
+   * @tc.expected: step2. no fatal failures occour, some logs will be print
+   *                      they are defined in "mock_select_overlay_pattern.cpp"
+   */
+  // call UpdateFirstSelectHandleInfo
+  SelectHandleInfo selectHandleInfo;
+  selectHandleInfo.paintRect = FIRST_HANDLE_INFO_RECT;
+  selectOverlayProxy->UpdateFirstSelectHandleInfo(selectHandleInfo);
 
-    // call UpdateSecondSelectHandleInfo
-    SelectHandleInfo selectHandleInfo2;
-    selectHandleInfo.paintRect = SECOND_HANDLE_INFO_RECT;
-    selectOverlayProxy->UpdateSecondSelectHandleInfo(selectHandleInfo2);
+  // call UpdateSecondSelectHandleInfo
+  SelectHandleInfo selectHandleInfo2;
+  selectHandleInfo.paintRect = SECOND_HANDLE_INFO_RECT;
+  selectOverlayProxy->UpdateSecondSelectHandleInfo(selectHandleInfo2);
 
-    // call UpdateSelectMenuInfo
-    SelectMenuInfo selectMenuInfo;
-    selectOverlayProxy->UpdateSelectMenuInfo(selectMenuInfo);
+  // call UpdateSelectMenuInfo
+  SelectMenuInfo selectMenuInfo;
+  selectOverlayProxy->UpdateSelectMenuInfo(selectMenuInfo);
 
-    // call UpdateShowArea
-    RectF showArea;
-    selectOverlayProxy->UpdateShowArea(showArea);
+  // call UpdateShowArea
+  RectF showArea;
+  selectOverlayProxy->UpdateShowArea(showArea);
 }
 
 /**
@@ -111,35 +110,34 @@ HWTEST_F(SelectOverlayProxyTestNg, SelectOverlayProxyTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(SelectOverlayProxyTestNg, SelectOverlayProxyTest002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a SelectOverlayProxy
-     * @tc.expected: step1. selectOverlayId = NODE_ID
-     */
-    auto selectOverlayProxy = AceType::MakeRefPtr<SelectOverlayProxy>(NODE_ID);
-    auto overlayId = selectOverlayProxy->GetSelectOverlayId();
-    EXPECT_EQ(overlayId, NODE_ID);
+HWTEST_F(SelectOverlayProxyTestNg, SelectOverlayProxyTest002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a SelectOverlayProxy
+   * @tc.expected: step1. selectOverlayId = NODE_ID
+   */
+  auto selectOverlayProxy = AceType::MakeRefPtr<SelectOverlayProxy>(NODE_ID);
+  auto overlayId = selectOverlayProxy->GetSelectOverlayId();
+  EXPECT_EQ(overlayId, NODE_ID);
 
-    /**
-     * @tc.steps: step2. call IsClosed() without calling Close()
-     * @tc.expected: step2. hasn't closed, return true
-     */
-    auto isClosed = selectOverlayProxy->IsClosed();
-    EXPECT_TRUE(isClosed);
+  /**
+   * @tc.steps: step2. call IsClosed() without calling Close()
+   * @tc.expected: step2. hasn't closed, return true
+   */
+  auto isClosed = selectOverlayProxy->IsClosed();
+  EXPECT_TRUE(isClosed);
 
-    /**
-     * @tc.steps: step3. call Close()
-     */
-    selectOverlayProxy->Close();
+  /**
+   * @tc.steps: step3. call Close()
+   */
+  selectOverlayProxy->Close();
 
-    /**
-     * @tc.steps: step4. call IsClosed() after calling Close()
-     * @tc.expected: step4. has closed, return false
-     */
-    auto selectOverlayProxy2 = AceType::MakeRefPtr<SelectOverlayProxy>(NODE_ID_2);
-    auto isClosed2 = selectOverlayProxy2->IsClosed();
-    EXPECT_TRUE(isClosed2);
+  /**
+   * @tc.steps: step4. call IsClosed() after calling Close()
+   * @tc.expected: step4. has closed, return false
+   */
+  auto selectOverlayProxy2 = AceType::MakeRefPtr<SelectOverlayProxy>(NODE_ID_2);
+  auto isClosed2 = selectOverlayProxy2->IsClosed();
+  EXPECT_TRUE(isClosed2);
 }
 
 /**
@@ -148,14 +146,14 @@ HWTEST_F(SelectOverlayProxyTestNg, SelectOverlayProxyTest002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(SelectOverlayProxyTestNg, SelectOverlayProxyIsMenuShow001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a SelectOverlayProxy
-     * @tc.expected: step1. IsMenuShow method returns true.
-     */
-    auto selectOverlayProxy = AceType::MakeRefPtr<SelectOverlayProxy>(NODE_ID);
-    EXPECT_FALSE(selectOverlayProxy->IsMenuShow());
+HWTEST_F(SelectOverlayProxyTestNg, SelectOverlayProxyIsMenuShow001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a SelectOverlayProxy
+   * @tc.expected: step1. IsMenuShow method returns true.
+   */
+  auto selectOverlayProxy = AceType::MakeRefPtr<SelectOverlayProxy>(NODE_ID);
+  EXPECT_FALSE(selectOverlayProxy->IsMenuShow());
 }
 
 /**
@@ -164,13 +162,13 @@ HWTEST_F(SelectOverlayProxyTestNg, SelectOverlayProxyIsMenuShow001, TestSize.Lev
  * @tc.type: FUNC
  * @tc.author:
  */
-HWTEST_F(SelectOverlayProxyTestNg, SelectOverlayProxyIsHandleShow001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. construct a SelectOverlayProxy
-     * @tc.expected: step1. IsHandleShow method returns true.
-     */
-    auto selectOverlayProxy = AceType::MakeRefPtr<SelectOverlayProxy>(NODE_ID);
-    EXPECT_FALSE(selectOverlayProxy->IsHandleShow());
+HWTEST_F(SelectOverlayProxyTestNg, SelectOverlayProxyIsHandleShow001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. construct a SelectOverlayProxy
+   * @tc.expected: step1. IsHandleShow method returns true.
+   */
+  auto selectOverlayProxy = AceType::MakeRefPtr<SelectOverlayProxy>(NODE_ID);
+  EXPECT_FALSE(selectOverlayProxy->IsHandleShow());
 }
 } // namespace OHOS::Ace::NG

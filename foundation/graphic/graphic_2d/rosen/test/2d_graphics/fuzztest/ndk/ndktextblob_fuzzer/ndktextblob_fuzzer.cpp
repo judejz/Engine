@@ -36,108 +36,114 @@ constexpr size_t MAX_ARRAY_SIZE = 5000;
 
 namespace Drawing {
 
-void NativeDrawingTextBlobTest001(const uint8_t* data, size_t size)
-{
-    if (data == nullptr || size < DATA_MIN_SIZE) {
-        return;
-    }
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void NativeDrawingTextBlobTest001(const uint8_t *data, size_t size) {
+  if (data == nullptr || size < DATA_MIN_SIZE) {
+    return;
+  }
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    OH_Drawing_Font* font = OH_Drawing_FontCreate();
-    OH_Drawing_TextBlobBuilder* textBlobBuilder = OH_Drawing_TextBlobBuilderCreate();
-    OH_Drawing_TextBlob* textBlob = OH_Drawing_TextBlobBuilderMake(textBlobBuilder);
-    OH_Drawing_TextBlob* textBlobTwo = OH_Drawing_TextBlobBuilderMake(nullptr);
+  OH_Drawing_Font *font = OH_Drawing_FontCreate();
+  OH_Drawing_TextBlobBuilder *textBlobBuilder =
+      OH_Drawing_TextBlobBuilderCreate();
+  OH_Drawing_TextBlob *textBlob =
+      OH_Drawing_TextBlobBuilderMake(textBlobBuilder);
+  OH_Drawing_TextBlob *textBlobTwo = OH_Drawing_TextBlobBuilderMake(nullptr);
 
-    float left = GetObject<float>();
-    float top = GetObject<float>();
-    float right = GetObject<float>();
-    float bottom = GetObject<float>();
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(left, top, right, bottom);
-    OH_Drawing_TextBlobGetBounds(nullptr, rect);
-    OH_Drawing_TextBlobGetBounds(textBlob, nullptr);
-    OH_Drawing_TextBlobGetBounds(textBlob, rect);
+  float left = GetObject<float>();
+  float top = GetObject<float>();
+  float right = GetObject<float>();
+  float bottom = GetObject<float>();
+  OH_Drawing_Rect *rect = OH_Drawing_RectCreate(left, top, right, bottom);
+  OH_Drawing_TextBlobGetBounds(nullptr, rect);
+  OH_Drawing_TextBlobGetBounds(textBlob, nullptr);
+  OH_Drawing_TextBlobGetBounds(textBlob, rect);
 
-    OH_Drawing_TextBlobUniqueID(nullptr);
-    OH_Drawing_TextBlobUniqueID(textBlob);
+  OH_Drawing_TextBlobUniqueID(nullptr);
+  OH_Drawing_TextBlobUniqueID(textBlob);
 
-    OH_Drawing_TextBlobDestroy(textBlob);
-    OH_Drawing_TextBlobDestroy(textBlobTwo);
-    OH_Drawing_TextBlobBuilderDestroy(textBlobBuilder);
-    OH_Drawing_FontDestroy(font);
-    OH_Drawing_RectDestroy(rect);
+  OH_Drawing_TextBlobDestroy(textBlob);
+  OH_Drawing_TextBlobDestroy(textBlobTwo);
+  OH_Drawing_TextBlobBuilderDestroy(textBlobBuilder);
+  OH_Drawing_FontDestroy(font);
+  OH_Drawing_RectDestroy(rect);
 }
 
-void NativeDrawingTextBlobTest002(const uint8_t* data, size_t size)
-{
-    if (data == nullptr || size < DATA_MIN_SIZE) {
-        return;
-    }
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+void NativeDrawingTextBlobTest002(const uint8_t *data, size_t size) {
+  if (data == nullptr || size < DATA_MIN_SIZE) {
+    return;
+  }
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    OH_Drawing_Font* font = OH_Drawing_FontCreate();
-    uint32_t count = GetObject<uint32_t>() % MAX_ARRAY_SIZE + 1;
-    char* str = new char[count];
-    OH_Drawing_Point2D* point = new OH_Drawing_Point2D[count];
-    for (size_t i = 0; i < count; i++) {
-        str[i] = GetObject<char>();
-        point[i].x = GetObject<float>();
-        point[i].y = GetObject<float>();
-    }
-    str[count - 1] = '\0';
+  OH_Drawing_Font *font = OH_Drawing_FontCreate();
+  uint32_t count = GetObject<uint32_t>() % MAX_ARRAY_SIZE + 1;
+  char *str = new char[count];
+  OH_Drawing_Point2D *point = new OH_Drawing_Point2D[count];
+  for (size_t i = 0; i < count; i++) {
+    str[i] = GetObject<char>();
+    point[i].x = GetObject<float>();
+    point[i].y = GetObject<float>();
+  }
+  str[count - 1] = '\0';
 
-    OH_Drawing_TextBlobCreateFromText(nullptr, strlen(str), nullptr, TEXT_ENCODING_UTF8);
-    OH_Drawing_TextBlobCreateFromPosText(nullptr, strlen(str), nullptr, nullptr, TEXT_ENCODING_UTF8);
-    OH_Drawing_TextBlobCreateFromString(nullptr, nullptr, TEXT_ENCODING_UTF8);
-    OH_Drawing_TextBlobCreateFromString(str, font, static_cast<OH_Drawing_TextEncoding>(count + ENCODING_SIZE));
-    OH_Drawing_TextBlobCreateFromPosText(str, strlen(str), point,
-        font, static_cast<OH_Drawing_TextEncoding>(count + ENCODING_SIZE));
-    OH_Drawing_TextBlobCreateFromText(str, strlen(str), font,
-        static_cast<OH_Drawing_TextEncoding>(count + ENCODING_SIZE));
-    OH_Drawing_TextBlob* textBlob1 = OH_Drawing_TextBlobCreateFromText(str, strlen(str), font, TEXT_ENCODING_UTF8);
-    OH_Drawing_TextBlob* textBlob2 =
-        OH_Drawing_TextBlobCreateFromPosText(str, strlen(str), point, font, TEXT_ENCODING_UTF8);
-    OH_Drawing_TextBlob* textBlob3 = OH_Drawing_TextBlobCreateFromString(str, font, TEXT_ENCODING_UTF8);
-    OH_Drawing_TextBlobBuilderAllocRunPos(nullptr, nullptr, count, nullptr);
+  OH_Drawing_TextBlobCreateFromText(nullptr, strlen(str), nullptr,
+                                    TEXT_ENCODING_UTF8);
+  OH_Drawing_TextBlobCreateFromPosText(nullptr, strlen(str), nullptr, nullptr,
+                                       TEXT_ENCODING_UTF8);
+  OH_Drawing_TextBlobCreateFromString(nullptr, nullptr, TEXT_ENCODING_UTF8);
+  OH_Drawing_TextBlobCreateFromString(
+      str, font, static_cast<OH_Drawing_TextEncoding>(count + ENCODING_SIZE));
+  OH_Drawing_TextBlobCreateFromPosText(
+      str, strlen(str), point, font,
+      static_cast<OH_Drawing_TextEncoding>(count + ENCODING_SIZE));
+  OH_Drawing_TextBlobCreateFromText(
+      str, strlen(str), font,
+      static_cast<OH_Drawing_TextEncoding>(count + ENCODING_SIZE));
+  OH_Drawing_TextBlob *textBlob1 = OH_Drawing_TextBlobCreateFromText(
+      str, strlen(str), font, TEXT_ENCODING_UTF8);
+  OH_Drawing_TextBlob *textBlob2 = OH_Drawing_TextBlobCreateFromPosText(
+      str, strlen(str), point, font, TEXT_ENCODING_UTF8);
+  OH_Drawing_TextBlob *textBlob3 =
+      OH_Drawing_TextBlobCreateFromString(str, font, TEXT_ENCODING_UTF8);
+  OH_Drawing_TextBlobBuilderAllocRunPos(nullptr, nullptr, count, nullptr);
 
-    uint16_t glyphs[count];
-    OH_Drawing_TextBlobBuilder *builder = OH_Drawing_TextBlobBuilderCreate();
-    uint32_t glyphsCount =
-            OH_Drawing_FontTextToGlyphs(font, str, strlen(str), TEXT_ENCODING_UTF8, glyphs, count);
-    OH_Drawing_TextBlobBuilderAllocRunPos(nullptr, font, glyphsCount, nullptr);
-    OH_Drawing_TextBlobBuilderAllocRunPos(builder, nullptr, glyphsCount, nullptr);
-    OH_Drawing_TextBlobBuilderAllocRunPos(builder, font, glyphsCount, nullptr);
-    OH_Drawing_TextBlob *textBlob4 = OH_Drawing_TextBlobBuilderMake(builder);
+  uint16_t glyphs[count];
+  OH_Drawing_TextBlobBuilder *builder = OH_Drawing_TextBlobBuilderCreate();
+  uint32_t glyphsCount = OH_Drawing_FontTextToGlyphs(
+      font, str, strlen(str), TEXT_ENCODING_UTF8, glyphs, count);
+  OH_Drawing_TextBlobBuilderAllocRunPos(nullptr, font, glyphsCount, nullptr);
+  OH_Drawing_TextBlobBuilderAllocRunPos(builder, nullptr, glyphsCount, nullptr);
+  OH_Drawing_TextBlobBuilderAllocRunPos(builder, font, glyphsCount, nullptr);
+  OH_Drawing_TextBlob *textBlob4 = OH_Drawing_TextBlobBuilderMake(builder);
 
-    if (str != nullptr) {
-        delete [] str;
-        str = nullptr;
-    }
-    if (point != nullptr) {
-        delete [] point;
-        point = nullptr;
-    }
-    OH_Drawing_TextBlobDestroy(textBlob1);
-    OH_Drawing_TextBlobDestroy(textBlob2);
-    OH_Drawing_TextBlobDestroy(textBlob3);
-    OH_Drawing_TextBlobDestroy(textBlob4);
-    OH_Drawing_TextBlobBuilderDestroy(builder);
-    OH_Drawing_FontDestroy(font);
+  if (str != nullptr) {
+    delete[] str;
+    str = nullptr;
+  }
+  if (point != nullptr) {
+    delete[] point;
+    point = nullptr;
+  }
+  OH_Drawing_TextBlobDestroy(textBlob1);
+  OH_Drawing_TextBlobDestroy(textBlob2);
+  OH_Drawing_TextBlobDestroy(textBlob3);
+  OH_Drawing_TextBlobDestroy(textBlob4);
+  OH_Drawing_TextBlobBuilderDestroy(builder);
+  OH_Drawing_FontDestroy(font);
 }
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeDrawingTextBlobTest001(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingTextBlobTest002(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::Drawing::NativeDrawingTextBlobTest001(data, size);
+  OHOS::Rosen::Drawing::NativeDrawingTextBlobTest002(data, size);
+  return 0;
 }

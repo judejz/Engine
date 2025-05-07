@@ -25,26 +25,30 @@ namespace {} // namespace
  * @tc.desc: Test the function OnGenerateOneDepthVisibleFrameWithOffset
  * @tc.type: FUNC
  */
-HWTEST_F(FrameNodeTestNg, FrameNodeOnGenerateOneDepthVisibleFrameWithOffset01, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode.
-     */
-    auto frameNode = FrameNode::CreateFrameNode("framenode", 1, AceType::MakeRefPtr<Pattern>(), true);
-    auto childNode = FrameNode::CreateFrameNode("childNode", 1, AceType::MakeRefPtr<Pattern>(), true);
-    frameNode->isLayoutNode_ = true;
-    frameNode->isActive_ = true;
-    frameNode->overlayNode_ = nullptr;
+HWTEST_F(FrameNodeTestNg, FrameNodeOnGenerateOneDepthVisibleFrameWithOffset01,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode.
+   */
+  auto frameNode = FrameNode::CreateFrameNode(
+      "framenode", 1, AceType::MakeRefPtr<Pattern>(), true);
+  auto childNode = FrameNode::CreateFrameNode(
+      "childNode", 1, AceType::MakeRefPtr<Pattern>(), true);
+  frameNode->isLayoutNode_ = true;
+  frameNode->isActive_ = true;
+  frameNode->overlayNode_ = nullptr;
 
-    /**
-     * @tc.steps: step2. call the function OnGenerateOneDepthVisibleFrameWithOffset.
-     */
-    OffsetF Offset = { 0.0, 0.0 };
-    std::list<RefPtr<FrameNode>> children;
-    children.push_back(childNode);
-    frameNode->OnGenerateOneDepthVisibleFrameWithOffset(children, Offset);
-    frameNode->overlayNode_ = AceType::MakeRefPtr<FrameNode>("test", 1, AceType::MakeRefPtr<Pattern>());
-    frameNode->OnGenerateOneDepthVisibleFrameWithOffset(children, Offset);
+  /**
+   * @tc.steps: step2. call the function
+   * OnGenerateOneDepthVisibleFrameWithOffset.
+   */
+  OffsetF Offset = {0.0, 0.0};
+  std::list<RefPtr<FrameNode>> children;
+  children.push_back(childNode);
+  frameNode->OnGenerateOneDepthVisibleFrameWithOffset(children, Offset);
+  frameNode->overlayNode_ =
+      AceType::MakeRefPtr<FrameNode>("test", 1, AceType::MakeRefPtr<Pattern>());
+  frameNode->OnGenerateOneDepthVisibleFrameWithOffset(children, Offset);
 }
 
 /**
@@ -52,27 +56,31 @@ HWTEST_F(FrameNodeTestNg, FrameNodeOnGenerateOneDepthVisibleFrameWithOffset01, T
  * @tc.desc: Test the function OnGenerateOneDepthVisibleFrameWithOffset
  * @tc.type: FUNC
  */
-HWTEST_F(FrameNodeTestNg, FrameNodeOnGenerateOneDepthVisibleFrameWithOffset02, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode.
-     */
-    auto frameNode = FrameNode::CreateFrameNode("framenode", 1, AceType::MakeRefPtr<Pattern>(), true);
-    auto childNode = FrameNode::CreateFrameNode("childNode", 1, AceType::MakeRefPtr<Pattern>(), true);
-    frameNode->isLayoutNode_ = false;
-    frameNode->isActive_ = true;
-    frameNode->overlayNode_ = AceType::MakeRefPtr<FrameNode>("test", 1, AceType::MakeRefPtr<Pattern>());
+HWTEST_F(FrameNodeTestNg, FrameNodeOnGenerateOneDepthVisibleFrameWithOffset02,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode.
+   */
+  auto frameNode = FrameNode::CreateFrameNode(
+      "framenode", 1, AceType::MakeRefPtr<Pattern>(), true);
+  auto childNode = FrameNode::CreateFrameNode(
+      "childNode", 1, AceType::MakeRefPtr<Pattern>(), true);
+  frameNode->isLayoutNode_ = false;
+  frameNode->isActive_ = true;
+  frameNode->overlayNode_ =
+      AceType::MakeRefPtr<FrameNode>("test", 1, AceType::MakeRefPtr<Pattern>());
 
-    /**
-     * @tc.steps: step2. call the function OnGenerateOneDepthVisibleFrameWithOffset.
-     */
-    auto layoutProperty = AceType::MakeRefPtr<LayoutProperty>();
-    layoutProperty->propVisibility_ = VisibleType::INVISIBLE;
-    OffsetF Offset = { 0.0, 0.0 };
-    std::list<RefPtr<FrameNode>> children;
-    children.push_back(childNode);
-    frameNode->SetLayoutProperty(layoutProperty);
-    frameNode->OnGenerateOneDepthVisibleFrameWithOffset(children, Offset);
+  /**
+   * @tc.steps: step2. call the function
+   * OnGenerateOneDepthVisibleFrameWithOffset.
+   */
+  auto layoutProperty = AceType::MakeRefPtr<LayoutProperty>();
+  layoutProperty->propVisibility_ = VisibleType::INVISIBLE;
+  OffsetF Offset = {0.0, 0.0};
+  std::list<RefPtr<FrameNode>> children;
+  children.push_back(childNode);
+  frameNode->SetLayoutProperty(layoutProperty);
+  frameNode->OnGenerateOneDepthVisibleFrameWithOffset(children, Offset);
 }
 
 /**
@@ -80,27 +88,31 @@ HWTEST_F(FrameNodeTestNg, FrameNodeOnGenerateOneDepthVisibleFrameWithOffset02, T
  * @tc.desc: Test the function OnGenerateOneDepthVisibleFrameWithOffset
  * @tc.type: FUNC
  */
-HWTEST_F(FrameNodeTestNg, FrameNodeOnGenerateOneDepthVisibleFrameWithOffset03, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode.
-     */
-    auto frameNode = FrameNode::CreateFrameNode("framenode", 1, AceType::MakeRefPtr<Pattern>(), true);
-    auto childNode = FrameNode::CreateFrameNode("childNode", 1, AceType::MakeRefPtr<Pattern>(), true);
-    frameNode->isLayoutNode_ = false;
-    frameNode->isActive_ = true;
-    frameNode->overlayNode_ = AceType::MakeRefPtr<FrameNode>("test", 1, AceType::MakeRefPtr<Pattern>());
+HWTEST_F(FrameNodeTestNg, FrameNodeOnGenerateOneDepthVisibleFrameWithOffset03,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode.
+   */
+  auto frameNode = FrameNode::CreateFrameNode(
+      "framenode", 1, AceType::MakeRefPtr<Pattern>(), true);
+  auto childNode = FrameNode::CreateFrameNode(
+      "childNode", 1, AceType::MakeRefPtr<Pattern>(), true);
+  frameNode->isLayoutNode_ = false;
+  frameNode->isActive_ = true;
+  frameNode->overlayNode_ =
+      AceType::MakeRefPtr<FrameNode>("test", 1, AceType::MakeRefPtr<Pattern>());
 
-    /**
-     * @tc.steps: step2. call the function OnGenerateOneDepthVisibleFrameWithOffset.
-     */
-    auto layoutProperty = AceType::MakeRefPtr<LayoutProperty>();
-    layoutProperty->propVisibility_ = VisibleType::VISIBLE;
-    OffsetF Offset = { 0.0, 0.0 };
-    std::list<RefPtr<FrameNode>> children;
-    children.push_back(childNode);
-    frameNode->SetLayoutProperty(layoutProperty);
-    frameNode->OnGenerateOneDepthVisibleFrameWithOffset(children, Offset);
+  /**
+   * @tc.steps: step2. call the function
+   * OnGenerateOneDepthVisibleFrameWithOffset.
+   */
+  auto layoutProperty = AceType::MakeRefPtr<LayoutProperty>();
+  layoutProperty->propVisibility_ = VisibleType::VISIBLE;
+  OffsetF Offset = {0.0, 0.0};
+  std::list<RefPtr<FrameNode>> children;
+  children.push_back(childNode);
+  frameNode->SetLayoutProperty(layoutProperty);
+  frameNode->OnGenerateOneDepthVisibleFrameWithOffset(children, Offset);
 }
 
 /**
@@ -108,27 +120,31 @@ HWTEST_F(FrameNodeTestNg, FrameNodeOnGenerateOneDepthVisibleFrameWithOffset03, T
  * @tc.desc: Test the function OnGenerateOneDepthVisibleFrameWithOffset
  * @tc.type: FUNC
  */
-HWTEST_F(FrameNodeTestNg, FrameNodeOnGenerateOneDepthVisibleFrameWithOffset04, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode.
-     */
-    auto frameNode = FrameNode::CreateFrameNode("framenode", 1, AceType::MakeRefPtr<Pattern>(), true);
-    auto childNode = FrameNode::CreateFrameNode("childNode", 1, AceType::MakeRefPtr<Pattern>(), true);
-    frameNode->isLayoutNode_ = false;
-    frameNode->isActive_ = false;
-    frameNode->overlayNode_ = AceType::MakeRefPtr<FrameNode>("test", 1, AceType::MakeRefPtr<Pattern>());
+HWTEST_F(FrameNodeTestNg, FrameNodeOnGenerateOneDepthVisibleFrameWithOffset04,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode.
+   */
+  auto frameNode = FrameNode::CreateFrameNode(
+      "framenode", 1, AceType::MakeRefPtr<Pattern>(), true);
+  auto childNode = FrameNode::CreateFrameNode(
+      "childNode", 1, AceType::MakeRefPtr<Pattern>(), true);
+  frameNode->isLayoutNode_ = false;
+  frameNode->isActive_ = false;
+  frameNode->overlayNode_ =
+      AceType::MakeRefPtr<FrameNode>("test", 1, AceType::MakeRefPtr<Pattern>());
 
-    /**
-     * @tc.steps: step2. call the function OnGenerateOneDepthVisibleFrameWithOffset.
-     */
-    auto layoutProperty = AceType::MakeRefPtr<LayoutProperty>();
-    layoutProperty->propVisibility_ = VisibleType::VISIBLE;
-    OffsetF Offset = { 0.0, 0.0 };
-    std::list<RefPtr<FrameNode>> children;
-    children.push_back(childNode);
-    frameNode->SetLayoutProperty(layoutProperty);
-    frameNode->OnGenerateOneDepthVisibleFrameWithOffset(children, Offset);
+  /**
+   * @tc.steps: step2. call the function
+   * OnGenerateOneDepthVisibleFrameWithOffset.
+   */
+  auto layoutProperty = AceType::MakeRefPtr<LayoutProperty>();
+  layoutProperty->propVisibility_ = VisibleType::VISIBLE;
+  OffsetF Offset = {0.0, 0.0};
+  std::list<RefPtr<FrameNode>> children;
+  children.push_back(childNode);
+  frameNode->SetLayoutProperty(layoutProperty);
+  frameNode->OnGenerateOneDepthVisibleFrameWithOffset(children, Offset);
 }
 
 /**
@@ -136,24 +152,25 @@ HWTEST_F(FrameNodeTestNg, FrameNodeOnGenerateOneDepthVisibleFrameWithOffset04, T
  * @tc.desc: Test the function IsOutOfTouchTestRegion
  * @tc.type: FUNC
  */
-HWTEST_F(FrameNodeTestNg, FrameNodeIsOutOfTouchTestRegion01, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode.
-     */
-    auto frameNode = FrameNode::CreateFrameNode("framenode", 1, AceType::MakeRefPtr<Pattern>(), true);
-    auto testNode = FrameNode::CreateFrameNode("testNode", 1, AceType::MakeRefPtr<Pattern>(), true);
+HWTEST_F(FrameNodeTestNg, FrameNodeIsOutOfTouchTestRegion01, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode.
+   */
+  auto frameNode = FrameNode::CreateFrameNode(
+      "framenode", 1, AceType::MakeRefPtr<Pattern>(), true);
+  auto testNode = FrameNode::CreateFrameNode(
+      "testNode", 1, AceType::MakeRefPtr<Pattern>(), true);
 
-    /**
-     * @tc.steps: step2. call the function IsOutOfTouchTestRegion.
-     */
-    NG::PointF point { 1.0, 1.0 };
-    frameNode->renderContext_->UpdateClipEdge(true);
-    TouchEvent touchEvent;
-    touchEvent.sourceType = static_cast<SourceType>(1);
-    frameNode->IsOutOfTouchTestRegion(point, touchEvent);
-    testNode->renderContext_->UpdateClipEdge(false);
-    testNode->IsOutOfTouchTestRegion(point, touchEvent);
+  /**
+   * @tc.steps: step2. call the function IsOutOfTouchTestRegion.
+   */
+  NG::PointF point{1.0, 1.0};
+  frameNode->renderContext_->UpdateClipEdge(true);
+  TouchEvent touchEvent;
+  touchEvent.sourceType = static_cast<SourceType>(1);
+  frameNode->IsOutOfTouchTestRegion(point, touchEvent);
+  testNode->renderContext_->UpdateClipEdge(false);
+  testNode->IsOutOfTouchTestRegion(point, touchEvent);
 }
 
 /**
@@ -161,24 +178,27 @@ HWTEST_F(FrameNodeTestNg, FrameNodeIsOutOfTouchTestRegion01, TestSize.Level1)
  * @tc.desc: Test the function AddJudgeToTargetComponent
  * @tc.type: FUNC
  */
-HWTEST_F(FrameNodeTestNg, FrameNodeAddJudgeToTargetComponent01, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode.
-     */
-    auto frameNode = FrameNode::CreateFrameNode("framenode", 1, AceType::MakeRefPtr<Pattern>(), true);
+HWTEST_F(FrameNodeTestNg, FrameNodeAddJudgeToTargetComponent01,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode.
+   */
+  auto frameNode = FrameNode::CreateFrameNode(
+      "framenode", 1, AceType::MakeRefPtr<Pattern>(), true);
 
-    /**
-     * @tc.steps: step2. call the function AddJudgeToTargetComponent.
-     */
-    auto gestureHub = frameNode->GetOrCreateGestureEventHub();
-    auto gestureJudgeFunc = [](const RefPtr<GestureInfo>& gestureInfo,
-                                const std::shared_ptr<BaseGestureEvent>&) -> GestureJudgeResult {
-        return GestureJudgeResult(1);
-    };
-    gestureHub->SetOnGestureJudgeNativeBegin(gestureJudgeFunc);
-    RefPtr<TargetComponent> targetComponent = AceType::MakeRefPtr<TargetComponent>();
-    frameNode->AddJudgeToTargetComponent(targetComponent);
+  /**
+   * @tc.steps: step2. call the function AddJudgeToTargetComponent.
+   */
+  auto gestureHub = frameNode->GetOrCreateGestureEventHub();
+  auto gestureJudgeFunc =
+      [](const RefPtr<GestureInfo> &gestureInfo,
+         const std::shared_ptr<BaseGestureEvent> &) -> GestureJudgeResult {
+    return GestureJudgeResult(1);
+  };
+  gestureHub->SetOnGestureJudgeNativeBegin(gestureJudgeFunc);
+  RefPtr<TargetComponent> targetComponent =
+      AceType::MakeRefPtr<TargetComponent>();
+  frameNode->AddJudgeToTargetComponent(targetComponent);
 }
 
 /**
@@ -186,18 +206,20 @@ HWTEST_F(FrameNodeTestNg, FrameNodeAddJudgeToTargetComponent01, TestSize.Level1)
  * @tc.desc: Test the function AddJudgeToTargetComponent
  * @tc.type: FUNC
  */
-HWTEST_F(FrameNodeTestNg, FrameNodeAddJudgeToTargetComponent02, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. create frameNode.
-     */
-    auto frameNode = FrameNode::CreateFrameNode("framenode", 1, AceType::MakeRefPtr<Pattern>(), true);
+HWTEST_F(FrameNodeTestNg, FrameNodeAddJudgeToTargetComponent02,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. create frameNode.
+   */
+  auto frameNode = FrameNode::CreateFrameNode(
+      "framenode", 1, AceType::MakeRefPtr<Pattern>(), true);
 
-    /**
-     * @tc.steps: step2. call the function AddJudgeToTargetComponent.
-     */
-    frameNode->eventHub_->gestureEventHub_ = nullptr;
-    RefPtr<TargetComponent> targetComponent = AceType::MakeRefPtr<TargetComponent>();
-    frameNode->AddJudgeToTargetComponent(targetComponent);
+  /**
+   * @tc.steps: step2. call the function AddJudgeToTargetComponent.
+   */
+  frameNode->eventHub_->gestureEventHub_ = nullptr;
+  RefPtr<TargetComponent> targetComponent =
+      AceType::MakeRefPtr<TargetComponent>();
+  frameNode->AddJudgeToTargetComponent(targetComponent);
 }
 } // namespace OHOS::Ace::NG

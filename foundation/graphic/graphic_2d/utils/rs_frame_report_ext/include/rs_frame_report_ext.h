@@ -22,33 +22,33 @@ namespace OHOS {
 namespace Rosen {
 using FrameGetEnableFunc = int (*)();
 using InitFunc = void (*)();
-using HandleSwapBufferFunc = void(*)();
-using RequestNextVSyncFunc = void(*)();
-using ReceiveVSyncFunc = void(*)();
+using HandleSwapBufferFunc = void (*)();
+using RequestNextVSyncFunc = void (*)();
+using ReceiveVSyncFunc = void (*)();
 
 class RsFrameReportExt {
 public:
-    static RsFrameReportExt& GetInstance();
-    void Init();
-    int GetEnable();
-    void HandleSwapBuffer();
-    void RequestNextVSync();
-    void ReceiveVSync();
+  static RsFrameReportExt &GetInstance();
+  void Init();
+  int GetEnable();
+  void HandleSwapBuffer();
+  void RequestNextVSync();
+  void ReceiveVSync();
 
 private:
-    RsFrameReportExt();
-    ~RsFrameReportExt();
-    bool LoadLibrary();
-    void CloseLibrary();
-    void *LoadSymbol(const char *symName);
-    void *frameSchedHandle_ = nullptr;
-    bool frameSchedSoLoaded_ = false;
+  RsFrameReportExt();
+  ~RsFrameReportExt();
+  bool LoadLibrary();
+  void CloseLibrary();
+  void *LoadSymbol(const char *symName);
+  void *frameSchedHandle_ = nullptr;
+  bool frameSchedSoLoaded_ = false;
 
-    FrameGetEnableFunc frameGetEnableFunc_ = nullptr;
-    InitFunc initFunc_ = nullptr;
-    HandleSwapBufferFunc handleSwapBufferFunc_ = nullptr;
-    RequestNextVSyncFunc requestNextVSyncFunc_ = nullptr;
-    ReceiveVSyncFunc receiveVSyncFunc_ = nullptr;
+  FrameGetEnableFunc frameGetEnableFunc_ = nullptr;
+  InitFunc initFunc_ = nullptr;
+  HandleSwapBufferFunc handleSwapBufferFunc_ = nullptr;
+  RequestNextVSyncFunc requestNextVSyncFunc_ = nullptr;
+  ReceiveVSyncFunc receiveVSyncFunc_ = nullptr;
 };
 } // namespace Rosen
 } // namespace OHOS

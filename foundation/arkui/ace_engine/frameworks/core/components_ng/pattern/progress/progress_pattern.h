@@ -33,130 +33,122 @@
 
 namespace OHOS::Ace::NG {
 class InspectorFilter;
-using ProgressMakeCallback = std::function<RefPtr<FrameNode>(const ProgressConfiguration& config)>;
-// ProgressPattern is the base class for progress render node to perform paint progress.
+using ProgressMakeCallback =
+    std::function<RefPtr<FrameNode>(const ProgressConfiguration &config)>;
+// ProgressPattern is the base class for progress render node to perform paint
+// progress.
 class ProgressPattern : public Pattern {
-    DECLARE_ACE_TYPE(ProgressPattern, Pattern);
+  DECLARE_ACE_TYPE(ProgressPattern, Pattern);
 
 public:
-    ProgressPattern() = default;
-    ~ProgressPattern() override = default;
+  ProgressPattern() = default;
+  ~ProgressPattern() override = default;
 
-    RefPtr<NodePaintMethod> CreateNodePaintMethod() override
-    {
-        auto progressLayoutProperty = GetLayoutProperty<ProgressLayoutProperty>();
-        CHECK_NULL_RETURN(progressLayoutProperty, nullptr);
-        progressType_ = progressLayoutProperty->GetType().value_or(ProgressType::LINEAR);
-        if (!progressModifier_) {
-            ProgressAnimatableProperty progressAnimatableProperty{};
-            InitAnimatableProperty(progressAnimatableProperty);
-            progressModifier_ = AceType::MakeRefPtr<ProgressModifier>(progressAnimatableProperty);
-        }
-        bool isRtl = progressLayoutProperty->GetNonAutoLayoutDirection() == TextDirection::RTL;
-        if (isRightToLeft_ != isRtl) {
-            isRightToLeft_ = isRtl;
-        }
-        progressModifier_->SetIsRightToLeft(isRightToLeft_);
-        progressModifier_->SetVisible(visibilityProp_);
-        progressModifier_->SetUseContentModifier(UseContentModifier());
-        return MakeRefPtr<ProgressPaintMethod>(progressType_, strokeWidth_, progressModifier_);
+  RefPtr<NodePaintMethod> CreateNodePaintMethod() override {
+    auto progressLayoutProperty = GetLayoutProperty<ProgressLayoutProperty>();
+    CHECK_NULL_RETURN(progressLayoutProperty, nullptr);
+    progressType_ =
+        progressLayoutProperty->GetType().value_or(ProgressType::LINEAR);
+    if (!progressModifier_) {
+      ProgressAnimatableProperty progressAnimatableProperty{};
+      InitAnimatableProperty(progressAnimatableProperty);
+      progressModifier_ =
+          AceType::MakeRefPtr<ProgressModifier>(progressAnimatableProperty);
     }
-
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<ProgressLayoutProperty>();
+    bool isRtl = progressLayoutProperty->GetNonAutoLayoutDirection() ==
+                 TextDirection::RTL;
+    if (isRightToLeft_ != isRtl) {
+      isRightToLeft_ = isRtl;
     }
+    progressModifier_->SetIsRightToLeft(isRightToLeft_);
+    progressModifier_->SetVisible(visibilityProp_);
+    progressModifier_->SetUseContentModifier(UseContentModifier());
+    return MakeRefPtr<ProgressPaintMethod>(progressType_, strokeWidth_,
+                                           progressModifier_);
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<ProgressLayoutAlgorithm>();
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<ProgressLayoutProperty>();
+  }
+
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<ProgressLayoutAlgorithm>();
+  }
+
+  RefPtr<PaintProperty> CreatePaintProperty() override {
+    return MakeRefPtr<ProgressPaintProperty>();
+  }
+
+  RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override {
+    return MakeRefPtr<ProgressAccessibilityProperty>();
+  }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override;
+
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::NODE, true, FocusStyleType::CUSTOM_REGION};
+  }
+
+  void SetTextFromUser(bool value) { isTextFromUser_ = value; }
+
+  bool IsTextFromUser() { return isTextFromUser_; }
+
+  void OnVisibleChange(bool isVisible) override;
+
+  void SetBuilderFunc(ProgressMakeCallback &&makeFunc) {
+    if (!makeFunc) {
+      makeFunc_ = std::nullopt;
+      OnModifyDone();
+      return;
     }
+    makeFunc_ = std::move(makeFunc);
+  }
 
-    RefPtr<PaintProperty> CreatePaintProperty() override
-    {
-        return MakeRefPtr<ProgressPaintProperty>();
-    }
+  bool UseContentModifier() const { return contentModifierNode_ != nullptr; }
 
-    RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
-    {
-        return MakeRefPtr<ProgressAccessibilityProperty>();
-    }
-
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
-
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::NODE, true, FocusStyleType::CUSTOM_REGION };
-    }
-
-    void SetTextFromUser(bool value)
-    {
-        isTextFromUser_ = value;
-    }
-
-    bool IsTextFromUser()
-    {
-        return isTextFromUser_;
-    }
-
-    void OnVisibleChange(bool isVisible) override;
-
-    void SetBuilderFunc(ProgressMakeCallback&& makeFunc)
-    {
-        if (!makeFunc) {
-            makeFunc_ = std::nullopt;
-            OnModifyDone();
-            return;
-        }
-        makeFunc_ = std::move(makeFunc);
-    }
-
-    bool UseContentModifier() const
-    {
-        return contentModifierNode_ != nullptr;
-    }
-
-    RefPtr<FrameNode> GetContentModifierNode()
-    {
-        return contentModifierNode_;
-    }
+  RefPtr<FrameNode> GetContentModifierNode() { return contentModifierNode_; }
 
 private:
-    void InitAnimatableProperty(ProgressAnimatableProperty& progressAnimatableProperty);
-    void CalculateStrokeWidth(const SizeF& contentSize);
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
-    void OnAttachToFrameNode() override;
-    void OnModifyDone() override;
-    void DumpInfo() override;
-    void OnLanguageConfigurationUpdate() override;
-    void InitTouchEvent();
-    void RemoveTouchEvent();
-    void OnPress(const TouchEventInfo& info);
-    void HandleEnabled();
-    void InitOnKeyEvent(const RefPtr<FocusHub>& focusHub);
-    void GetInnerFocusPaintRect(RoundRect& paintRect);
-    void ToJsonValueForRingStyleOptions(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const;
-    void ToJsonValueForLinearStyleOptions(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const;
-    static std::string ConvertProgressStatusToString(const ProgressStatus status);
-    void OnSensitiveStyleChange(bool isSensitive) override;
-    void ObscureText(bool isSensitive);
-    void FireBuilder();
-    RefPtr<FrameNode> BuildContentModifierNode();
-    std::optional<ProgressMakeCallback> makeFunc_;
-    RefPtr<FrameNode> contentModifierNode_;
+  void InitAnimatableProperty(
+      ProgressAnimatableProperty &progressAnimatableProperty);
+  void CalculateStrokeWidth(const SizeF &contentSize);
+  bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper> &dirty,
+                                const DirtySwapConfig &config) override;
+  void OnAttachToFrameNode() override;
+  void OnModifyDone() override;
+  void DumpInfo() override;
+  void OnLanguageConfigurationUpdate() override;
+  void InitTouchEvent();
+  void RemoveTouchEvent();
+  void OnPress(const TouchEventInfo &info);
+  void HandleEnabled();
+  void InitOnKeyEvent(const RefPtr<FocusHub> &focusHub);
+  void GetInnerFocusPaintRect(RoundRect &paintRect);
+  void ToJsonValueForRingStyleOptions(std::unique_ptr<JsonValue> &json,
+                                      const InspectorFilter &filter) const;
+  void ToJsonValueForLinearStyleOptions(std::unique_ptr<JsonValue> &json,
+                                        const InspectorFilter &filter) const;
+  static std::string ConvertProgressStatusToString(const ProgressStatus status);
+  void OnSensitiveStyleChange(bool isSensitive) override;
+  void ObscureText(bool isSensitive);
+  void FireBuilder();
+  RefPtr<FrameNode> BuildContentModifierNode();
+  std::optional<ProgressMakeCallback> makeFunc_;
+  RefPtr<FrameNode> contentModifierNode_;
 
-    float strokeWidth_ = Dimension(4.0_vp).ConvertToPx();
-    RefPtr<ProgressModifier> progressModifier_;
-    RefPtr<TouchEventImpl> touchListener_;
-    Color backgroundColor_;
-    Color selectColor_;
-    Color borderColor_;
-    Color fontColor_;
-    ProgressType progressType_ = ProgressType::LINEAR;
-    bool isTextFromUser_ = false;
-    bool visibilityProp_ = true;
-    bool isRightToLeft_ = false;
-    ACE_DISALLOW_COPY_AND_MOVE(ProgressPattern);
+  float strokeWidth_ = Dimension(4.0_vp).ConvertToPx();
+  RefPtr<ProgressModifier> progressModifier_;
+  RefPtr<TouchEventImpl> touchListener_;
+  Color backgroundColor_;
+  Color selectColor_;
+  Color borderColor_;
+  Color fontColor_;
+  ProgressType progressType_ = ProgressType::LINEAR;
+  bool isTextFromUser_ = false;
+  bool visibilityProp_ = true;
+  bool isRightToLeft_ = false;
+  ACE_DISALLOW_COPY_AND_MOVE(ProgressPattern);
 };
 } // namespace OHOS::Ace::NG
 

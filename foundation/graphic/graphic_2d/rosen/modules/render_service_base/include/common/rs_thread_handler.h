@@ -23,29 +23,30 @@ namespace OHOS {
 namespace Rosen {
 class RSTaskMessage {
 public:
-    using RSTask = std::function<void()>;
+  using RSTask = std::function<void()>;
 };
 
 using RSTaskHandle = std::shared_ptr<RSTaskMessage>;
 
 class RSThreadHandler {
 public:
-    RSThreadHandler() = default;
-    virtual ~RSThreadHandler() = default;
+  RSThreadHandler() = default;
+  virtual ~RSThreadHandler() = default;
 
-    static std::unique_ptr<RSThreadHandler> Create();
-    virtual RSTaskHandle CreateTask(const RSTaskMessage::RSTask task) const = 0;
-    virtual void PostTask(const RSTaskHandle task, int param = 0) = 0;
-    virtual void PostTaskDelay(const RSTaskHandle task, int64_t nsecs, int param = 0) = 0;
-    virtual void CancelTask(RSTaskHandle task) = 0;
-    virtual bool IsValid() const = 0;
-    static RSTaskHandle StaticCreateTask(const RSTaskMessage::RSTask task);
+  static std::unique_ptr<RSThreadHandler> Create();
+  virtual RSTaskHandle CreateTask(const RSTaskMessage::RSTask task) const = 0;
+  virtual void PostTask(const RSTaskHandle task, int param = 0) = 0;
+  virtual void PostTaskDelay(const RSTaskHandle task, int64_t nsecs,
+                             int param = 0) = 0;
+  virtual void CancelTask(RSTaskHandle task) = 0;
+  virtual bool IsValid() const = 0;
+  static RSTaskHandle StaticCreateTask(const RSTaskMessage::RSTask task);
 
 private:
-    RSThreadHandler(const RSThreadHandler&) = delete;
-    const RSThreadHandler& operator=(const RSThreadHandler&) = delete;
-    RSThreadHandler(const RSThreadHandler&&) = delete;
-    const RSThreadHandler& operator=(const RSThreadHandler&&) = delete;
+  RSThreadHandler(const RSThreadHandler &) = delete;
+  const RSThreadHandler &operator=(const RSThreadHandler &) = delete;
+  RSThreadHandler(const RSThreadHandler &&) = delete;
+  const RSThreadHandler &operator=(const RSThreadHandler &&) = delete;
 };
 } // namespace Rosen
 } // namespace OHOS

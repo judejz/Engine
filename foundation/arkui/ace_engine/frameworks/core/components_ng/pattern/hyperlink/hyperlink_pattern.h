@@ -21,52 +21,47 @@
 
 namespace OHOS::Ace::NG {
 class HyperlinkPattern : public TextPattern {
-    DECLARE_ACE_TYPE(HyperlinkPattern, TextPattern);
+  DECLARE_ACE_TYPE(HyperlinkPattern, TextPattern);
 
 public:
-    HyperlinkPattern() = default;
-    ~HyperlinkPattern() override = default;
+  HyperlinkPattern() = default;
+  ~HyperlinkPattern() override = default;
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<HyperlinkLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<HyperlinkLayoutProperty>();
+  }
 
-    void EnableDrag();
+  void EnableDrag();
 
-    bool DefaultSupportDrag() override
-    {
-        return true;
-    }
+  bool DefaultSupportDrag() override { return true; }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::NODE, true, FocusStyleType::OUTER_BORDER };
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::NODE, true, FocusStyleType::OUTER_BORDER};
+  }
 
 private:
-    void LinkToAddress();
-    void OnAttachToFrameNode() override;
-    void OnDetachFromFrameNode(FrameNode* node) override;
-    void OnModifyDone() override;
+  void LinkToAddress();
+  void OnAttachToFrameNode() override;
+  void OnDetachFromFrameNode(FrameNode *node) override;
+  void OnModifyDone() override;
 
-    void InitClickEvent(const RefPtr<GestureEventHub>& gestureHub) override;
-    void InitInputEvent(const RefPtr<InputEventHub>& inputHub);
-    void OnHoverEvent(bool isHovered);
-    void OnMouseEvent(MouseInfo& info);
-    void InitTouchEvent(const RefPtr<GestureEventHub>& gestureHub);
-    void InitLongPressEvent(const RefPtr<GestureEventHub>& gestureHub);
-    void OnTouchEvent(const TouchEventInfo& info);
-    void InitOnKeyEvent(const RefPtr<FocusHub>& focusHub);
-    bool OnKeyEvent(const KeyEvent& event);
+  void InitClickEvent(const RefPtr<GestureEventHub> &gestureHub) override;
+  void InitInputEvent(const RefPtr<InputEventHub> &inputHub);
+  void OnHoverEvent(bool isHovered);
+  void OnMouseEvent(MouseInfo &info);
+  void InitTouchEvent(const RefPtr<GestureEventHub> &gestureHub);
+  void InitLongPressEvent(const RefPtr<GestureEventHub> &gestureHub);
+  void OnTouchEvent(const TouchEventInfo &info);
+  void InitOnKeyEvent(const RefPtr<FocusHub> &focusHub);
+  bool OnKeyEvent(const KeyEvent &event);
 
-    bool isLinked_ = false;
-    RefPtr<TouchEventImpl> onTouchEvent_;
-    RefPtr<InputEvent> onHoverEvent_;
-    RefPtr<InputEvent> onMouseEvent_;
-    RefPtr<ClickEvent> clickListener_;
-    
-    ACE_DISALLOW_COPY_AND_MOVE(HyperlinkPattern);
+  bool isLinked_ = false;
+  RefPtr<TouchEventImpl> onTouchEvent_;
+  RefPtr<InputEvent> onHoverEvent_;
+  RefPtr<InputEvent> onMouseEvent_;
+  RefPtr<ClickEvent> clickListener_;
+
+  ACE_DISALLOW_COPY_AND_MOVE(HyperlinkPattern);
 };
 } // namespace OHOS::Ace::NG
 

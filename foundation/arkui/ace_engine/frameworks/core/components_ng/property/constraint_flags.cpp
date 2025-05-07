@@ -16,34 +16,35 @@
 #include "core/components_ng/property/constraint_flags.h"
 namespace OHOS::Ace::NG {
 void ConstraintFlags::UpdateFlags(
-    const std::optional<LayoutConstraintF>& preConstraint, const std::optional<LayoutConstraintF>& constraint)
-{
-    if (preConstraint && constraint) {
-        idealSize = preConstraint->selfIdealSize == constraint->selfIdealSize;
-        parentIdealSize = preConstraint->parentIdealSize == constraint->parentIdealSize;
-        minSize = preConstraint->minSize == constraint->minSize;
-        maxSize = preConstraint->maxSize == constraint->maxSize;
-        percentRef = preConstraint->percentReference == constraint->percentReference;
-        scaleProperty = preConstraint->scaleProperty == constraint->scaleProperty;
-    } else if (preConstraint || constraint) {
-        idealSize = true;
-        parentIdealSize = true;
-        minSize = true;
-        maxSize = true;
-        percentRef = true;
-        scaleProperty = true;
-    }
+    const std::optional<LayoutConstraintF> &preConstraint,
+    const std::optional<LayoutConstraintF> &constraint) {
+  if (preConstraint && constraint) {
+    idealSize = preConstraint->selfIdealSize == constraint->selfIdealSize;
+    parentIdealSize =
+        preConstraint->parentIdealSize == constraint->parentIdealSize;
+    minSize = preConstraint->minSize == constraint->minSize;
+    maxSize = preConstraint->maxSize == constraint->maxSize;
+    percentRef =
+        preConstraint->percentReference == constraint->percentReference;
+    scaleProperty = preConstraint->scaleProperty == constraint->scaleProperty;
+  } else if (preConstraint || constraint) {
+    idealSize = true;
+    parentIdealSize = true;
+    minSize = true;
+    maxSize = true;
+    percentRef = true;
+    scaleProperty = true;
+  }
 }
 
-std::string ConstraintFlags::ToString() const
-{
-    std::string result = "ConstraintFlags: ";
-    result += "idealSize: " + std::to_string(idealSize) + ", ";
-    result += "parentIdealSize: " + std::to_string(parentIdealSize) + ", ";
-    result += "minSize: " + std::to_string(minSize) + ", ";
-    result += "maxSize: " + std::to_string(maxSize) + ", ";
-    result += "percentRef: " + std::to_string(percentRef) + ", ";
-    result += "scaleProperty: " + std::to_string(scaleProperty);
-    return result;
+std::string ConstraintFlags::ToString() const {
+  std::string result = "ConstraintFlags: ";
+  result += "idealSize: " + std::to_string(idealSize) + ", ";
+  result += "parentIdealSize: " + std::to_string(parentIdealSize) + ", ";
+  result += "minSize: " + std::to_string(minSize) + ", ";
+  result += "maxSize: " + std::to_string(maxSize) + ", ";
+  result += "percentRef: " + std::to_string(percentRef) + ", ";
+  result += "scaleProperty: " + std::to_string(scaleProperty);
+  return result;
 }
 } // namespace OHOS::Ace::NG

@@ -44,9 +44,9 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_ng/property/progress_mask_property.h"
 #include "core/components_ng/render/render_context.h"
-#include "test/mock/core/rosen/mock_canvas.h"
 #include "test/mock/core/common/mock_theme_manager.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
+#include "test/mock/core/rosen/mock_canvas.h"
 #include "test/unittest/core/pattern/test_ng.h"
 
 namespace OHOS::Ace::NG {
@@ -100,24 +100,25 @@ constexpr Dimension DEFAULT_STROKE_WIDTH = 2.0_vp;
 const Color TEST_COLOR = Color::BLUE;
 const LinearColor TEST_LINEARCOLOR = LinearColor(TEST_COLOR);
 constexpr float VALUE_OF_SET_VALUE = 10.0f;
-const std::vector<std::string> FONT_FAMILY = { "serif" };
+const std::vector<std::string> FONT_FAMILY = {"serif"};
 constexpr Dimension DEFAULT_SPACE = 3.0_vp;
 
 class ProgressTestNg : public TestNG {
 public:
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
-    void SetUp() override;
-    void TearDown() override;
-    void GetProgress();
-    ProgressModelNG CreateProgress(double value, double max, NG::ProgressType type);
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
+  void SetUp() override;
+  void TearDown() override;
+  void GetProgress();
+  ProgressModelNG CreateProgress(double value, double max,
+                                 NG::ProgressType type);
 
-    RefPtr<FrameNode> frameNode_;
-    RefPtr<ProgressPattern> pattern_;
-    RefPtr<EventHub> eventHub_;
-    RefPtr<ProgressLayoutProperty> layoutProperty_;
-    RefPtr<ProgressPaintProperty> paintProperty_;
-    RefPtr<ProgressAccessibilityProperty> accessibilityProperty_;
+  RefPtr<FrameNode> frameNode_;
+  RefPtr<ProgressPattern> pattern_;
+  RefPtr<EventHub> eventHub_;
+  RefPtr<ProgressLayoutProperty> layoutProperty_;
+  RefPtr<ProgressPaintProperty> paintProperty_;
+  RefPtr<ProgressAccessibilityProperty> accessibilityProperty_;
 };
 } // namespace OHOS::Ace::NG
 

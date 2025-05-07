@@ -25,58 +25,51 @@ using SliderOnChangeEvent = std::function<void(float, int32_t)>;
 using SliderOnValueChangeEvent = std::function<void(float)>;
 
 class SliderEventHub : public EventHub {
-    DECLARE_ACE_TYPE(SliderEventHub, EventHub)
+  DECLARE_ACE_TYPE(SliderEventHub, EventHub)
 public:
-    SliderEventHub() = default;
-    ~SliderEventHub() override = default;
-    void SetOnChange(SliderOnChangeEvent&& changeEvent)
-    {
-        changeEvent_ = std::move(changeEvent);
-    }
+  SliderEventHub() = default;
+  ~SliderEventHub() override = default;
+  void SetOnChange(SliderOnChangeEvent &&changeEvent) {
+    changeEvent_ = std::move(changeEvent);
+  }
 
-    void FireChangeEvent(float value, int32_t mode)
-    {
-        constexpr int32_t BEGIN_MODE = 0;
-        constexpr int32_t END_MODE = 2;
-        if (mode == END_MODE) {
-            inAction_ = false;
-        }
-        if (mode == BEGIN_MODE) {
-            inAction_ = true;
-        }
-        if (onChangeEvent_) {
-            onChangeEvent_(value);
-        }
-        CHECK_NULL_VOID(changeEvent_);
-        changeEvent_(value, mode);
-        if (mode > BEGIN_MODE) {
-            value_ = value;
-        }
+  void FireChangeEvent(float value, int32_t mode) {
+    constexpr int32_t BEGIN_MODE = 0;
+    constexpr int32_t END_MODE = 2;
+    if (mode == END_MODE) {
+      inAction_ = false;
     }
+    if (mode == BEGIN_MODE) {
+      inAction_ = true;
+    }
+    if (onChangeEvent_) {
+      onChangeEvent_(value);
+    }
+    CHECK_NULL_VOID(changeEvent_);
+    changeEvent_(value, mode);
+    if (mode > BEGIN_MODE) {
+      value_ = value;
+    }
+  }
 
-    void SetValue(float value)
-    {
-        if (!inAction_) {
-            value_ = value;
-        }
+  void SetValue(float value) {
+    if (!inAction_) {
+      value_ = value;
     }
+  }
 
-    float GetValue() const
-    {
-        return value_;
-    }
+  float GetValue() const { return value_; }
 
-    void SetOnChangeEvent(SliderOnValueChangeEvent&& onChangeEvent)
-    {
-        onChangeEvent_ = std::move(onChangeEvent);
-    }
+  void SetOnChangeEvent(SliderOnValueChangeEvent &&onChangeEvent) {
+    onChangeEvent_ = std::move(onChangeEvent);
+  }
 
 private:
-    bool inAction_ = false;
-    SliderOnChangeEvent changeEvent_;
-    SliderOnValueChangeEvent onChangeEvent_;
-    float value_ = .0f;
-    ACE_DISALLOW_COPY_AND_MOVE(SliderEventHub);
+  bool inAction_ = false;
+  SliderOnChangeEvent changeEvent_;
+  SliderOnValueChangeEvent onChangeEvent_;
+  float value_ = .0f;
+  ACE_DISALLOW_COPY_AND_MOVE(SliderEventHub);
 };
 
 } // namespace OHOS::Ace::NG

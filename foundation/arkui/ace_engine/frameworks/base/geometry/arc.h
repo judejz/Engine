@@ -25,123 +25,73 @@ namespace OHOS::Ace {
 
 class Arc {
 public:
-    Arc() = default;
-    ~Arc() = default;
+  Arc() = default;
+  ~Arc() = default;
 
-    const Point& GetCenterPoint() const
-    {
-        return centerPoint_;
-    }
+  const Point &GetCenterPoint() const { return centerPoint_; }
 
-    void SetCenterPoint(const Point& point)
-    {
-        centerPoint_ = point;
-    }
+  void SetCenterPoint(const Point &point) { centerPoint_ = point; }
 
-    double GetRadius() const
-    {
-        return radius_;
-    }
+  double GetRadius() const { return radius_; }
 
-    void SetRadius(double radius)
-    {
-        radius_ = radius;
-    }
+  void SetRadius(double radius) { radius_ = radius; }
 
-    double GetStartAngle() const
-    {
-        return startAngle_;
-    }
+  double GetStartAngle() const { return startAngle_; }
 
-    void SetStartAngle(double angle)
-    {
-        startAngle_ = angle;
-    }
+  void SetStartAngle(double angle) { startAngle_ = angle; }
 
-    double GetEndAngle() const
-    {
-        return endAngle_;
-    }
+  double GetEndAngle() const { return endAngle_; }
 
-    void SetEndAngle(double angle)
-    {
-        endAngle_ = angle;
-    }
+  void SetEndAngle(double angle) { endAngle_ = angle; }
 
-    double GetSweepAngle() const
-    {
-        return endAngle_ - startAngle_;
-    }
+  double GetSweepAngle() const { return endAngle_ - startAngle_; }
 
-    void Rotate(const Point& point, double angle)
-    {
-        centerPoint_.Rotate(point, angle);
-        startAngle_ += angle;
-        endAngle_ += angle;
-    }
+  void Rotate(const Point &point, double angle) {
+    centerPoint_.Rotate(point, angle);
+    startAngle_ += angle;
+    endAngle_ += angle;
+  }
 
-    void Move(double xOffset, double yOffset)
-    {
-        centerPoint_.SetX(centerPoint_.GetX() + xOffset);
-        centerPoint_.SetY(centerPoint_.GetY() + yOffset);
-    }
+  void Move(double xOffset, double yOffset) {
+    centerPoint_.SetX(centerPoint_.GetX() + xOffset);
+    centerPoint_.SetY(centerPoint_.GetY() + yOffset);
+  }
 
-    void GetPointByAngle(double angle, Point& out) const
-    {
-        out.SetX(centerPoint_.GetX() + radius_);
-        out.SetY(centerPoint_.GetY());
-        out.Rotate(centerPoint_, angle);
-    }
+  void GetPointByAngle(double angle, Point &out) const {
+    out.SetX(centerPoint_.GetX() + radius_);
+    out.SetY(centerPoint_.GetY());
+    out.Rotate(centerPoint_, angle);
+  }
 
-    void GetStartPoint(Point& out) const
-    {
-        GetPointByAngle(startAngle_, out);
-    }
+  void GetStartPoint(Point &out) const { GetPointByAngle(startAngle_, out); }
 
-    void GetEndPoint(Point& out) const
-    {
-        GetPointByAngle(endAngle_, out);
-    }
+  void GetEndPoint(Point &out) const { GetPointByAngle(endAngle_, out); }
 
-    Point GetStartPoint() const
-    {
-        Point startPoint;
-        GetStartPoint(startPoint);
-        return startPoint;
-    }
+  Point GetStartPoint() const {
+    Point startPoint;
+    GetStartPoint(startPoint);
+    return startPoint;
+  }
 
-    Point GetEndPoint() const
-    {
-        Point endPoint;
-        GetEndPoint(endPoint);
-        return endPoint;
-    }
+  Point GetEndPoint() const {
+    Point endPoint;
+    GetEndPoint(endPoint);
+    return endPoint;
+  }
 
-    double GetLeft() const
-    {
-        return centerPoint_.GetX() - radius_;
-    }
+  double GetLeft() const { return centerPoint_.GetX() - radius_; }
 
-    double GetRight() const
-    {
-        return centerPoint_.GetX() + radius_;
-    }
+  double GetRight() const { return centerPoint_.GetX() + radius_; }
 
-    double GetTop() const
-    {
-        return centerPoint_.GetY() - radius_;
-    }
+  double GetTop() const { return centerPoint_.GetY() - radius_; }
 
-    double GetBottom() const
-    {
-        return centerPoint_.GetY() + radius_;
-    }
+  double GetBottom() const { return centerPoint_.GetY() + radius_; }
 
 private:
-    Point centerPoint_;
-    double radius_ = 0.0;
-    double startAngle_ = 0.0;
-    double endAngle_ = 0.0;
+  Point centerPoint_;
+  double radius_ = 0.0;
+  double startAngle_ = 0.0;
+  double endAngle_ = 0.0;
 };
 
 } // namespace OHOS::Ace

@@ -22,24 +22,28 @@
 namespace OHOS::Ace::Framework {
 class CalendarModelImpl : public OHOS::Ace::CalendarModel {
 public:
-    void Create(const CalendarModelData& calendarModelData) override;
-    void SetOffDays(const std::string& offDays) override;
-    void SetShowHoliday(const bool showHoliday) override;
-    void SetShowLunar(const bool showLunar) override;
-    void SetStartOfWeek(const int32_t startOfWeek) override;
-    void SetNeedSlide(const bool needSlide) override;
-    void SetSelectedChangeEvent(std::function<void(const std::string&)>&& selectedChangeEvent) override;
-    void SetOnRequestDataEvent(std::function<void(const std::string&)>&& requestData) override;
-    void SetDirection(const int32_t dir) override;
-    void SetCurrentDayStyle(const CurrentDayStyleData& currentDayStyleData,
-        const CurrentDayStyleData& CurrentDayStyleDataImpl) override;
-    void SetNonCurrentDayStyle(const NonCurrentDayStyleData& nonCurrentDayStyleData) override;
-    void SetTodayStyle(const TodayStyleData& style) override;
-    void SetWeekStyle(const WeekStyleData& style) override;
-    void SetWorkStateStyle(const WorkStateStyleData& style) override;
+  void Create(const CalendarModelData &calendarModelData) override;
+  void SetOffDays(const std::string &offDays) override;
+  void SetShowHoliday(const bool showHoliday) override;
+  void SetShowLunar(const bool showLunar) override;
+  void SetStartOfWeek(const int32_t startOfWeek) override;
+  void SetNeedSlide(const bool needSlide) override;
+  void SetSelectedChangeEvent(
+      std::function<void(const std::string &)> &&selectedChangeEvent) override;
+  void SetOnRequestDataEvent(
+      std::function<void(const std::string &)> &&requestData) override;
+  void SetDirection(const int32_t dir) override;
+  void SetCurrentDayStyle(
+      const CurrentDayStyleData &currentDayStyleData,
+      const CurrentDayStyleData &CurrentDayStyleDataImpl) override;
+  void SetNonCurrentDayStyle(
+      const NonCurrentDayStyleData &nonCurrentDayStyleData) override;
+  void SetTodayStyle(const TodayStyleData &style) override;
+  void SetWeekStyle(const WeekStyleData &style) override;
+  void SetWorkStateStyle(const WorkStateStyleData &style) override;
 
 private:
-    static RefPtr<CalendarComponentV2> GetComponent();
+  static RefPtr<CalendarComponentV2> GetComponent();
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_CALENDAR_MODEL_IMPL_H

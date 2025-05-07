@@ -22,13 +22,13 @@
 
 namespace OHOS::Ace {
 class MockFoldableWindow : public FoldableWindow {
-    DECLARE_ACE_TYPE(MockFoldableWindow, FoldableWindow);
+  DECLARE_ACE_TYPE(MockFoldableWindow, FoldableWindow);
 
 public:
-    MockFoldableWindow() = default;
-    ~MockFoldableWindow() override = default;
+  MockFoldableWindow() = default;
+  ~MockFoldableWindow() override = default;
 
-    MOCK_METHOD0(IsFoldExpand, bool());
+  MOCK_METHOD0(IsFoldExpand, bool());
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_TEST_MOCK_MOCK_FOLDABLE_WINDOW_H

@@ -28,22 +28,22 @@ public:
  * @tc.desc: Test CalculatePreviewingTextMovingLimit
  * @tc.type: FUNC
  */
-HWTEST_F(TextInputPreviewText, CalculatePreviewingTextMoving001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize textInput
-     */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetShowUnderline(true);
-        model.SetType(TextInputType::TEXT);
-    });
-    GetFocus();
+HWTEST_F(TextInputPreviewText, CalculatePreviewingTextMoving001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize textInput
+   */
+  CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
+    model.SetShowUnderline(true);
+    model.SetType(TextInputType::TEXT);
+  });
+  GetFocus();
 
-    RoundRect paintRect;
-    pattern_->focusIndex_ = FocuseIndex::UNIT;
-    pattern_->GetInnerFocusPaintRect(paintRect);
-    pattern_->PaintResponseAreaRect();
-    EXPECT_NE(pattern_->responseArea_, nullptr);
+  RoundRect paintRect;
+  pattern_->focusIndex_ = FocuseIndex::UNIT;
+  pattern_->GetInnerFocusPaintRect(paintRect);
+  pattern_->PaintResponseAreaRect();
+  EXPECT_NE(pattern_->responseArea_, nullptr);
 }
 
 /**
@@ -51,23 +51,23 @@ HWTEST_F(TextInputPreviewText, CalculatePreviewingTextMoving001, TestSize.Level1
  * @tc.desc: Test CalculatePreviewingTextMovingLimit
  * @tc.type: FUNC
  */
-HWTEST_F(TextInputPreviewText, CalculatePreviewingTextMoving002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT);
+HWTEST_F(TextInputPreviewText, CalculatePreviewingTextMoving002,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT);
 
-    GetFocus();
-    pattern_->HandleSetSelection(5, 10, true);
+  GetFocus();
+  pattern_->HandleSetSelection(5, 10, true);
 
-    float offset = 1;
-    pattern_->UpdateHandlesOffsetOnScroll(offset);
-    EXPECT_EQ(offset, 1);
+  float offset = 1;
+  pattern_->UpdateHandlesOffsetOnScroll(offset);
+  EXPECT_EQ(offset, 1);
 
-    pattern_->selectOverlay_->SetIsSingleHandle(false);
-    pattern_->UpdateHandlesOffsetOnScroll(1);
-    EXPECT_EQ(offset, 1);
+  pattern_->selectOverlay_->SetIsSingleHandle(false);
+  pattern_->UpdateHandlesOffsetOnScroll(1);
+  EXPECT_EQ(offset, 1);
 }
 
 /**
@@ -75,17 +75,16 @@ HWTEST_F(TextInputPreviewText, CalculatePreviewingTextMoving002, TestSize.Level1
  * @tc.desc: Test CheckPasswordAreaState
  * @tc.type: FUNC
  */
-HWTEST_F(TextInputPreviewText, CheckPasswordAreaState, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input.
-     */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetShowPasswordText(true);
-    });
-    GetFocus();
+HWTEST_F(TextInputPreviewText, CheckPasswordAreaState, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input.
+   */
+  CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
+    model.SetShowPasswordText(true);
+  });
+  GetFocus();
 
-    pattern_->CheckPasswordAreaState();
+  pattern_->CheckPasswordAreaState();
 }
 
 /**
@@ -93,19 +92,18 @@ HWTEST_F(TextInputPreviewText, CheckPasswordAreaState, TestSize.Level1)
  * @tc.desc: Test UpdateFocusBackward
  * @tc.type: FUNC
  */
-HWTEST_F(TextInputPreviewText, UpdateFocusBackward005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input
-     */
-    CreateTextField(DEFAULT_TEXT);
-    GetFocus();
+HWTEST_F(TextInputPreviewText, UpdateFocusBackward005, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input
+   */
+  CreateTextField(DEFAULT_TEXT);
+  GetFocus();
 
-    /**
-     * @tc.steps: step2. Get clear node response area
-     */
-    pattern_->focusIndex_ = FocuseIndex::UNIT;
-    EXPECT_TRUE(pattern_->UpdateFocusBackward());
+  /**
+   * @tc.steps: step2. Get clear node response area
+   */
+  pattern_->focusIndex_ = FocuseIndex::UNIT;
+  EXPECT_TRUE(pattern_->UpdateFocusBackward());
 }
 
 /**
@@ -113,32 +111,34 @@ HWTEST_F(TextInputPreviewText, UpdateFocusBackward005, TestSize.Level1)
  * @tc.desc: Test UpdateFocusForward
  * @tc.type: FUNC
  */
-HWTEST_F(TextInputPreviewText, UpdateFocusForward001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input
-     */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetCleanNodeStyle(CleanNodeStyle::CONSTANT);
-        model.SetIsShowCancelButton(true);
-        model.SetCancelIconSize(Dimension(ICON_SIZE, DimensionUnit::PX));
-    });
-    GetFocus();
+HWTEST_F(TextInputPreviewText, UpdateFocusForward001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input
+   */
+  CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
+    model.SetCleanNodeStyle(CleanNodeStyle::CONSTANT);
+    model.SetIsShowCancelButton(true);
+    model.SetCancelIconSize(Dimension(ICON_SIZE, DimensionUnit::PX));
+  });
+  GetFocus();
 
-    /**
-     * @tc.steps: step2. Get clear node response area
-     */
-    auto cleanNodeResponseArea = AceType::DynamicCast<CleanNodeResponseArea>(pattern_->cleanNodeResponseArea_);
-    auto stackNode = cleanNodeResponseArea->cleanNode_;
-    auto imageFrameNode = AceType::DynamicCast<FrameNode>(stackNode->GetFirstChild());
-    auto imageLayoutProperty = imageFrameNode->GetLayoutProperty<ImageLayoutProperty>();
+  /**
+   * @tc.steps: step2. Get clear node response area
+   */
+  auto cleanNodeResponseArea = AceType::DynamicCast<CleanNodeResponseArea>(
+      pattern_->cleanNodeResponseArea_);
+  auto stackNode = cleanNodeResponseArea->cleanNode_;
+  auto imageFrameNode =
+      AceType::DynamicCast<FrameNode>(stackNode->GetFirstChild());
+  auto imageLayoutProperty =
+      imageFrameNode->GetLayoutProperty<ImageLayoutProperty>();
 
-    /**
-     * @tc.steps: step3. test Update clear node false
-     */
-    cleanNodeResponseArea->UpdateCleanNode(false);
-    pattern_->focusIndex_ = FocuseIndex::TEXT;
-    EXPECT_FALSE(pattern_->UpdateFocusForward());
+  /**
+   * @tc.steps: step3. test Update clear node false
+   */
+  cleanNodeResponseArea->UpdateCleanNode(false);
+  pattern_->focusIndex_ = FocuseIndex::TEXT;
+  EXPECT_FALSE(pattern_->UpdateFocusForward());
 }
 
 /**
@@ -146,33 +146,35 @@ HWTEST_F(TextInputPreviewText, UpdateFocusForward001, TestSize.Level1)
  * @tc.desc: Test UpdateFocusForward
  * @tc.type: FUNC
  */
-HWTEST_F(TextInputPreviewText, UpdateFocusForward002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input
-     */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetCleanNodeStyle(CleanNodeStyle::CONSTANT);
-        model.SetIsShowCancelButton(true);
-        model.SetCancelIconSize(Dimension(ICON_SIZE, DimensionUnit::PX));
-        model.SetType(TextInputType::VISIBLE_PASSWORD);
-    });
-    GetFocus();
+HWTEST_F(TextInputPreviewText, UpdateFocusForward002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input
+   */
+  CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
+    model.SetCleanNodeStyle(CleanNodeStyle::CONSTANT);
+    model.SetIsShowCancelButton(true);
+    model.SetCancelIconSize(Dimension(ICON_SIZE, DimensionUnit::PX));
+    model.SetType(TextInputType::VISIBLE_PASSWORD);
+  });
+  GetFocus();
 
-    /**
-     * @tc.steps: step2. Get clear node response area
-     */
-    auto cleanNodeResponseArea = AceType::DynamicCast<CleanNodeResponseArea>(pattern_->cleanNodeResponseArea_);
-    auto stackNode = cleanNodeResponseArea->cleanNode_;
-    auto imageFrameNode = AceType::DynamicCast<FrameNode>(stackNode->GetFirstChild());
-    auto imageLayoutProperty = imageFrameNode->GetLayoutProperty<ImageLayoutProperty>();
+  /**
+   * @tc.steps: step2. Get clear node response area
+   */
+  auto cleanNodeResponseArea = AceType::DynamicCast<CleanNodeResponseArea>(
+      pattern_->cleanNodeResponseArea_);
+  auto stackNode = cleanNodeResponseArea->cleanNode_;
+  auto imageFrameNode =
+      AceType::DynamicCast<FrameNode>(stackNode->GetFirstChild());
+  auto imageLayoutProperty =
+      imageFrameNode->GetLayoutProperty<ImageLayoutProperty>();
 
-    /**
-     * @tc.steps: step3. test Update clear node false
-     */
-    cleanNodeResponseArea->UpdateCleanNode(false);
-    pattern_->focusIndex_ = FocuseIndex::TEXT;
-    EXPECT_TRUE(pattern_->UpdateFocusForward());
+  /**
+   * @tc.steps: step3. test Update clear node false
+   */
+  cleanNodeResponseArea->UpdateCleanNode(false);
+  pattern_->focusIndex_ = FocuseIndex::TEXT;
+  EXPECT_TRUE(pattern_->UpdateFocusForward());
 }
 
 /**
@@ -180,32 +182,34 @@ HWTEST_F(TextInputPreviewText, UpdateFocusForward002, TestSize.Level1)
  * @tc.desc: Test UpdateFocusBackward
  * @tc.type: FUNC
  */
-HWTEST_F(TextInputPreviewText, UpdateCancelNode001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input
-     */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetCleanNodeStyle(CleanNodeStyle::INPUT);
-        model.SetIsShowCancelButton(true);
-        model.SetCancelIconSize(Dimension(ICON_SIZE, DimensionUnit::PX));
-        model.SetType(TextInputType::VISIBLE_PASSWORD);
-    });
+HWTEST_F(TextInputPreviewText, UpdateCancelNode001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input
+   */
+  CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
+    model.SetCleanNodeStyle(CleanNodeStyle::INPUT);
+    model.SetIsShowCancelButton(true);
+    model.SetCancelIconSize(Dimension(ICON_SIZE, DimensionUnit::PX));
+    model.SetType(TextInputType::VISIBLE_PASSWORD);
+  });
 
-    /**
-     * @tc.steps: step2. Get clear node response area
-     */
-    auto cleanNodeResponseArea = AceType::DynamicCast<CleanNodeResponseArea>(pattern_->cleanNodeResponseArea_);
-    auto stackNode = cleanNodeResponseArea->cleanNode_;
-    auto imageFrameNode = AceType::DynamicCast<FrameNode>(stackNode->GetFirstChild());
-    auto imageLayoutProperty = imageFrameNode->GetLayoutProperty<ImageLayoutProperty>();
+  /**
+   * @tc.steps: step2. Get clear node response area
+   */
+  auto cleanNodeResponseArea = AceType::DynamicCast<CleanNodeResponseArea>(
+      pattern_->cleanNodeResponseArea_);
+  auto stackNode = cleanNodeResponseArea->cleanNode_;
+  auto imageFrameNode =
+      AceType::DynamicCast<FrameNode>(stackNode->GetFirstChild());
+  auto imageLayoutProperty =
+      imageFrameNode->GetLayoutProperty<ImageLayoutProperty>();
 
-    /**
-     * @tc.steps: step3. test Update clear node true
-     */
-    cleanNodeResponseArea->UpdateCleanNode(true);
-    pattern_->UpdateCancelNode();
-    EXPECT_TRUE(cleanNodeResponseArea->IsShow());
+  /**
+   * @tc.steps: step3. test Update clear node true
+   */
+  cleanNodeResponseArea->UpdateCleanNode(true);
+  pattern_->UpdateCancelNode();
+  EXPECT_TRUE(cleanNodeResponseArea->IsShow());
 }
 
 /**
@@ -213,32 +217,34 @@ HWTEST_F(TextInputPreviewText, UpdateCancelNode001, TestSize.Level1)
  * @tc.desc: Test UpdateFocusBackward
  * @tc.type: FUNC
  */
-HWTEST_F(TextInputPreviewText, UpdateCancelNode002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input
-     */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetCleanNodeStyle(CleanNodeStyle::INVISIBLE);
-        model.SetIsShowCancelButton(true);
-        model.SetCancelIconSize(Dimension(ICON_SIZE, DimensionUnit::PX));
-        model.SetType(TextInputType::VISIBLE_PASSWORD);
-    });
+HWTEST_F(TextInputPreviewText, UpdateCancelNode002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input
+   */
+  CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
+    model.SetCleanNodeStyle(CleanNodeStyle::INVISIBLE);
+    model.SetIsShowCancelButton(true);
+    model.SetCancelIconSize(Dimension(ICON_SIZE, DimensionUnit::PX));
+    model.SetType(TextInputType::VISIBLE_PASSWORD);
+  });
 
-    /**
-     * @tc.steps: step2. Get clear node response area
-     */
-    auto cleanNodeResponseArea = AceType::DynamicCast<CleanNodeResponseArea>(pattern_->cleanNodeResponseArea_);
-    auto stackNode = cleanNodeResponseArea->cleanNode_;
-    auto imageFrameNode = AceType::DynamicCast<FrameNode>(stackNode->GetFirstChild());
-    auto imageLayoutProperty = imageFrameNode->GetLayoutProperty<ImageLayoutProperty>();
+  /**
+   * @tc.steps: step2. Get clear node response area
+   */
+  auto cleanNodeResponseArea = AceType::DynamicCast<CleanNodeResponseArea>(
+      pattern_->cleanNodeResponseArea_);
+  auto stackNode = cleanNodeResponseArea->cleanNode_;
+  auto imageFrameNode =
+      AceType::DynamicCast<FrameNode>(stackNode->GetFirstChild());
+  auto imageLayoutProperty =
+      imageFrameNode->GetLayoutProperty<ImageLayoutProperty>();
 
-    /**
-     * @tc.steps: step3. test Update clear node true
-     */
-    cleanNodeResponseArea->UpdateCleanNode(true);
-    pattern_->UpdateCancelNode();
-    EXPECT_FALSE(cleanNodeResponseArea->IsShow());
+  /**
+   * @tc.steps: step3. test Update clear node true
+   */
+  cleanNodeResponseArea->UpdateCleanNode(true);
+  pattern_->UpdateCancelNode();
+  EXPECT_FALSE(cleanNodeResponseArea->IsShow());
 }
 
 /**
@@ -246,32 +252,34 @@ HWTEST_F(TextInputPreviewText, UpdateCancelNode002, TestSize.Level1)
  * @tc.desc: Test UpdateFocusBackward
  * @tc.type: FUNC
  */
-HWTEST_F(TextInputPreviewText, UpdateCancelNode003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input
-     */
-    CreateTextField("", "", [](TextFieldModelNG model) {
-        model.SetCleanNodeStyle(CleanNodeStyle::INPUT);
-        model.SetIsShowCancelButton(true);
-        model.SetCancelIconSize(Dimension(ICON_SIZE, DimensionUnit::PX));
-        model.SetType(TextInputType::VISIBLE_PASSWORD);
-    });
+HWTEST_F(TextInputPreviewText, UpdateCancelNode003, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input
+   */
+  CreateTextField("", "", [](TextFieldModelNG model) {
+    model.SetCleanNodeStyle(CleanNodeStyle::INPUT);
+    model.SetIsShowCancelButton(true);
+    model.SetCancelIconSize(Dimension(ICON_SIZE, DimensionUnit::PX));
+    model.SetType(TextInputType::VISIBLE_PASSWORD);
+  });
 
-    /**
-     * @tc.steps: step2. Get clear node response area
-     */
-    auto cleanNodeResponseArea = AceType::DynamicCast<CleanNodeResponseArea>(pattern_->cleanNodeResponseArea_);
-    auto stackNode = cleanNodeResponseArea->cleanNode_;
-    auto imageFrameNode = AceType::DynamicCast<FrameNode>(stackNode->GetFirstChild());
-    auto imageLayoutProperty = imageFrameNode->GetLayoutProperty<ImageLayoutProperty>();
+  /**
+   * @tc.steps: step2. Get clear node response area
+   */
+  auto cleanNodeResponseArea = AceType::DynamicCast<CleanNodeResponseArea>(
+      pattern_->cleanNodeResponseArea_);
+  auto stackNode = cleanNodeResponseArea->cleanNode_;
+  auto imageFrameNode =
+      AceType::DynamicCast<FrameNode>(stackNode->GetFirstChild());
+  auto imageLayoutProperty =
+      imageFrameNode->GetLayoutProperty<ImageLayoutProperty>();
 
-    /**
-     * @tc.steps: step3. test Update clear node true
-     */
-    cleanNodeResponseArea->UpdateCleanNode(true);
-    pattern_->UpdateCancelNode();
-    EXPECT_FALSE(cleanNodeResponseArea->IsShow());
+  /**
+   * @tc.steps: step3. test Update clear node true
+   */
+  cleanNodeResponseArea->UpdateCleanNode(true);
+  pattern_->UpdateCancelNode();
+  EXPECT_FALSE(cleanNodeResponseArea->IsShow());
 }
 
 /**
@@ -279,18 +287,17 @@ HWTEST_F(TextInputPreviewText, UpdateCancelNode003, TestSize.Level1)
  * @tc.desc: Test OnObscuredChanged
  * @tc.type: FUNC
  */
-HWTEST_F(TextInputPreviewText, OnObscuredChanged, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Initialize text input
-     */
-    CreateTextField(DEFAULT_TEXT);
-    GetFocus();
+HWTEST_F(TextInputPreviewText, OnObscuredChanged, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Initialize text input
+   */
+  CreateTextField(DEFAULT_TEXT);
+  GetFocus();
 
-    /**
-     * @tc.steps: step2. Set textObscured_  true;
-     */
-    pattern_->textObscured_  = true;
-    pattern_->OnObscuredChanged(false);
+  /**
+   * @tc.steps: step2. Set textObscured_  true;
+   */
+  pattern_->textObscured_ = true;
+  pattern_->OnObscuredChanged(false);
 }
 } // namespace OHOS::Ace::NG

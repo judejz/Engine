@@ -24,88 +24,103 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT SliderLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(SliderLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(SliderLayoutProperty, LayoutProperty);
 
 public:
-    SliderLayoutProperty() = default;
-    ~SliderLayoutProperty() override = default;
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<SliderLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propSliderLayoutStyle_ = CloneSliderLayoutStyle();
-        return value;
-    }
+  SliderLayoutProperty() = default;
+  ~SliderLayoutProperty() override = default;
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<SliderLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    value->propSliderLayoutStyle_ = CloneSliderLayoutStyle();
+    return value;
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetSliderLayoutStyle();
-    }
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetSliderLayoutStyle();
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        LayoutProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        auto pipeline = PipelineBase::GetCurrentContext();
-        CHECK_NULL_VOID(pipeline);
-        auto theme = pipeline->GetTheme<SliderTheme>();
-        CHECK_NULL_VOID(theme);
-        json->PutExtAttr("trackThickness",
-            GetThickness()
-                .value_or(GetSliderModeValue(SliderModel::SliderMode::OUTSET) == SliderModel::SliderMode::OUTSET
-                              ? theme->GetOutsetTrackThickness()
-                              : theme->GetInsetTrackThickness())
-                .ToString().c_str(), filter);
-        static const std::array<std::string, 4> SLIDER_MODE_TO_STRING = {
-            "SliderStyle.OutSet",
-            "SliderStyle.InSet",
-            "SliderStyle.NONE",
-            "SliderStyle.Capsule",
-        };
-        // should be in constructor
-        json->PutExtAttr("style",
-            SLIDER_MODE_TO_STRING.at(static_cast<int32_t>(GetSliderMode().value_or(SliderModel::SliderMode::OUTSET)))
-                .c_str(), filter);
-        auto jsonValue = JsonUtil::Create(true);
-        if (jsonValue) {
-            if (GetBlockSize().has_value()) {
-                jsonValue->Put("width", GetBlockSize().value().Width().ToString().c_str());
-                jsonValue->Put("height", GetBlockSize().value().Height().ToString().c_str());
-            } else {
-                auto sliderMode = GetSliderMode().value_or(SliderModel::SliderMode::OUTSET);
-                auto themeBlockSize = sliderMode == SliderModelNG::SliderMode::OUTSET ? theme->GetOutsetBlockSize()
-                                                                                      : theme->GetInsetBlockSize();
-                jsonValue->Put("width", themeBlockSize.ToString().c_str());
-                jsonValue->Put("height", themeBlockSize.ToString().c_str());
-            }
-            json->PutExtAttr("blockSize", jsonValue, filter);
-        }
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    LayoutProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
-
-    SizeF GetBlockSizeValue(const SizeF& defaultValue)
-    {
-        auto& groupProperty = GetSliderLayoutStyle();
-        if (groupProperty) {
-            if (groupProperty->HasBlockSize()) {
-                return SizeF(groupProperty->GetBlockSizeValue().Width().ConvertToPx(),
-                    groupProperty->GetBlockSizeValue().Height().ConvertToPx());
-            }
-        }
-        return defaultValue;
+    auto pipeline = PipelineBase::GetCurrentContext();
+    CHECK_NULL_VOID(pipeline);
+    auto theme = pipeline->GetTheme<SliderTheme>();
+    CHECK_NULL_VOID(theme);
+    json->PutExtAttr(
+        "trackThickness",
+        GetThickness()
+            .value_or(GetSliderModeValue(SliderModel::SliderMode::OUTSET) ==
+                              SliderModel::SliderMode::OUTSET
+                          ? theme->GetOutsetTrackThickness()
+                          : theme->GetInsetTrackThickness())
+            .ToString()
+            .c_str(),
+        filter);
+    static const std::array<std::string, 4> SLIDER_MODE_TO_STRING = {
+        "SliderStyle.OutSet",
+        "SliderStyle.InSet",
+        "SliderStyle.NONE",
+        "SliderStyle.Capsule",
+    };
+    // should be in constructor
+    json->PutExtAttr("style",
+                     SLIDER_MODE_TO_STRING
+                         .at(static_cast<int32_t>(GetSliderMode().value_or(
+                             SliderModel::SliderMode::OUTSET)))
+                         .c_str(),
+                     filter);
+    auto jsonValue = JsonUtil::Create(true);
+    if (jsonValue) {
+      if (GetBlockSize().has_value()) {
+        jsonValue->Put("width",
+                       GetBlockSize().value().Width().ToString().c_str());
+        jsonValue->Put("height",
+                       GetBlockSize().value().Height().ToString().c_str());
+      } else {
+        auto sliderMode =
+            GetSliderMode().value_or(SliderModel::SliderMode::OUTSET);
+        auto themeBlockSize = sliderMode == SliderModelNG::SliderMode::OUTSET
+                                  ? theme->GetOutsetBlockSize()
+                                  : theme->GetInsetBlockSize();
+        jsonValue->Put("width", themeBlockSize.ToString().c_str());
+        jsonValue->Put("height", themeBlockSize.ToString().c_str());
+      }
+      json->PutExtAttr("blockSize", jsonValue, filter);
     }
+  }
 
-    ACE_DEFINE_PROPERTY_GROUP(SliderLayoutStyle, SliderLayoutStyle)
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SliderLayoutStyle, Direction, Axis, PROPERTY_UPDATE_MEASURE)
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SliderLayoutStyle, Thickness, Dimension, PROPERTY_UPDATE_MEASURE)
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SliderLayoutStyle, SliderMode, SliderModel::SliderMode, PROPERTY_UPDATE_MEASURE)
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SliderLayoutStyle, Reverse, bool, PROPERTY_UPDATE_MEASURE)
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SliderLayoutStyle, BlockSize, SizeT<Dimension>, PROPERTY_UPDATE_MEASURE)
+  SizeF GetBlockSizeValue(const SizeF &defaultValue) {
+    auto &groupProperty = GetSliderLayoutStyle();
+    if (groupProperty) {
+      if (groupProperty->HasBlockSize()) {
+        return SizeF(groupProperty->GetBlockSizeValue().Width().ConvertToPx(),
+                     groupProperty->GetBlockSizeValue().Height().ConvertToPx());
+      }
+    }
+    return defaultValue;
+  }
+
+  ACE_DEFINE_PROPERTY_GROUP(SliderLayoutStyle, SliderLayoutStyle)
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SliderLayoutStyle, Direction, Axis,
+                                      PROPERTY_UPDATE_MEASURE)
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SliderLayoutStyle, Thickness, Dimension,
+                                      PROPERTY_UPDATE_MEASURE)
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SliderLayoutStyle, SliderMode,
+                                      SliderModel::SliderMode,
+                                      PROPERTY_UPDATE_MEASURE)
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SliderLayoutStyle, Reverse, bool,
+                                      PROPERTY_UPDATE_MEASURE)
+  ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(SliderLayoutStyle, BlockSize,
+                                      SizeT<Dimension>, PROPERTY_UPDATE_MEASURE)
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(SliderLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(SliderLayoutProperty);
 };
 
 } // namespace OHOS::Ace::NG

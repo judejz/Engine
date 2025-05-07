@@ -22,32 +22,30 @@ namespace OHOS {
 namespace AAFwk {
 class Integer final : public Object, public IInteger {
 public:
-    inline Integer(int value) : value_(value)
-    {}
+  inline Integer(int value) : value_(value) {}
 
-    inline ~Integer()
-    {}
+  inline ~Integer() {}
 
-    IINTERFACE_DECL();
+  IINTERFACE_DECL();
 
-    ErrCode GetValue(int &value) override; /* [out] */
+  ErrCode GetValue(int &value) override; /* [out] */
 
-    bool Equals(IObject &other) override; /* [in] */
+  bool Equals(IObject &other) override; /* [in] */
 
-    std::string ToString() override;
+  std::string ToString() override;
 
-    static sptr<IInteger> Box(int value); /* [in] */
+  static sptr<IInteger> Box(int value); /* [in] */
 
-    static int Unbox(IInteger *object); /* [in] */
+  static int Unbox(IInteger *object); /* [in] */
 
-    static sptr<IInteger> Parse(const std::string &str); /* [in] */
+  static sptr<IInteger> Parse(const std::string &str); /* [in] */
 
 public:
-    static constexpr char SIGNATURE = 'I';
+  static constexpr char SIGNATURE = 'I';
 
 private:
-    int value_;
+  int value_;
 };
-}  // namespace AAFwk
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_BASE_INTEGER_WRAPPER_H
+} // namespace AAFwk
+} // namespace OHOS
+#endif // OHOS_ABILITY_BASE_INTEGER_WRAPPER_H

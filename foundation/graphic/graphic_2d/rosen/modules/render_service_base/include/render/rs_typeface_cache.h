@@ -16,10 +16,10 @@
 #ifndef RENDER_SERVICE_CLIENT_CORE_RENDER_RS_TYPEFACE_CACHE_H
 #define RENDER_SERVICE_CLIENT_CORE_RENDER_RS_TYPEFACE_CACHE_H
 
-#include <cstdint>
-#include <unordered_map>
-#include <list>
 #include "text/typeface.h"
+#include <cstdint>
+#include <list>
+#include <unordered_map>
 
 #include "memory/rs_dfx_string.h"
 #include "memory/rs_memory_track.h"
@@ -30,49 +30,52 @@ namespace Rosen {
 using TypefaceTuple = std::tuple<std::shared_ptr<Drawing::Typeface>, uint32_t>;
 class RSB_EXPORT RSTypefaceCache {
 public:
-    static RSTypefaceCache& Instance();
-    static pid_t GetTypefacePid(uint64_t globalUniqueId);
-    static uint32_t GetTypefaceId(uint64_t globalUniqueId);
-    /**
-      * Calculate unique id by combining process id and local unique id
-      * uniqueId = pid(high 32bit) | typefaceId(low 32bit)
-      */
-    static uint64_t GenGlobalUniqueId(uint32_t typefaceId);
-    /**
-      * Checks if the given hash exists in the cache already
-      * provided by someone else. If so, increases ref count to reduce registration cost.
-      */
-    bool HasTypeface(uint64_t globalUniqueId, uint32_t hash);
-    void CacheDrawingTypeface(uint64_t globalUniqueId, std::shared_ptr<Drawing::Typeface> typeface);
-    std::shared_ptr<Drawing::Typeface> GetDrawingTypefaceCache(uint64_t globalUniqueId) const;
-    void RemoveDrawingTypefaceByGlobalUniqueId(uint64_t globalUniqueId);
-    void RemoveDrawingTypefacesByPid(pid_t pid);
-    void AddDelayDestroyQueue(uint64_t globalUniqueId);
-    void HandleDelayDestroyQueue();
+  static RSTypefaceCache &Instance();
+  static pid_t GetTypefacePid(uint64_t globalUniqueId);
+  static uint32_t GetTypefaceId(uint64_t globalUniqueId);
+  /**
+   * Calculate unique id by combining process id and local unique id
+   * uniqueId = pid(high 32bit) | typefaceId(low 32bit)
+   */
+  static uint64_t GenGlobalUniqueId(uint32_t typefaceId);
+  /**
+   * Checks if the given hash exists in the cache already
+   * provided by someone else. If so, increases ref count to reduce registration
+   * cost.
+   */
+  bool HasTypeface(uint64_t globalUniqueId, uint32_t hash);
+  void CacheDrawingTypeface(uint64_t globalUniqueId,
+                            std::shared_ptr<Drawing::Typeface> typeface);
+  std::shared_ptr<Drawing::Typeface>
+  GetDrawingTypefaceCache(uint64_t globalUniqueId) const;
+  void RemoveDrawingTypefaceByGlobalUniqueId(uint64_t globalUniqueId);
+  void RemoveDrawingTypefacesByPid(pid_t pid);
+  void AddDelayDestroyQueue(uint64_t globalUniqueId);
+  void HandleDelayDestroyQueue();
 
-    RSTypefaceCache() = default;
-    ~RSTypefaceCache() = default;
+  RSTypefaceCache() = default;
+  ~RSTypefaceCache() = default;
 
-    class RSTypefaceRef {
-    public:
-        uint64_t globalUniqueId = 0;
-        uint32_t refCount = 0;
-    };
-    void Dump() const;
+  class RSTypefaceRef {
+  public:
+    uint64_t globalUniqueId = 0;
+    uint32_t refCount = 0;
+  };
+  void Dump() const;
 
 private:
-    bool AddIfFound(uint64_t uniqueId, uint32_t hash);
-    RSTypefaceCache(const RSTypefaceCache&) = delete;
-    RSTypefaceCache(const RSTypefaceCache&&) = delete;
-    RSTypefaceCache& operator=(const RSTypefaceCache&) = delete;
-    RSTypefaceCache& operator=(const RSTypefaceCache&&) = delete;
-    mutable std::mutex mapMutex_;
-    std::unordered_map<uint64_t, uint64_t> typefaceHashCode_;
-    std::unordered_map<uint64_t, TypefaceTuple> typefaceHashMap_;
+  bool AddIfFound(uint64_t uniqueId, uint32_t hash);
+  RSTypefaceCache(const RSTypefaceCache &) = delete;
+  RSTypefaceCache(const RSTypefaceCache &&) = delete;
+  RSTypefaceCache &operator=(const RSTypefaceCache &) = delete;
+  RSTypefaceCache &operator=(const RSTypefaceCache &&) = delete;
+  mutable std::mutex mapMutex_;
+  std::unordered_map<uint64_t, uint64_t> typefaceHashCode_;
+  std::unordered_map<uint64_t, TypefaceTuple> typefaceHashMap_;
 
-    mutable std::mutex listMutex_;
-    std::list<RSTypefaceRef> delayDestroyTypefaces_;
-    std::unordered_map<uint32_t, std::vector<uint64_t>> typefaceHashQueue_;
+  mutable std::mutex listMutex_;
+  std::list<RSTypefaceRef> delayDestroyTypefaces_;
+  std::unordered_map<uint32_t, std::vector<uint64_t>> typefaceHashQueue_;
 };
 } // namespace Rosen
 } // namespace OHOS

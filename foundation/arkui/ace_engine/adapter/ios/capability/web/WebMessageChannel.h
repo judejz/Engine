@@ -19,10 +19,12 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface WebMessageChannel : NSObject
 
-- (instancetype)init:(NSArray*)portsName webView:(WKWebView*)webView;
+- (instancetype)init:(NSArray *)portsName webView:(WKWebView *)webView;
 - (void)initJsPortInstance;
-- (void)postMessage:(NSString*)name portName:(NSString*)portName uri:(NSString*)uri;
-- (void)postMessageEvent:(NSString*)message;
+- (void)postMessage:(NSString *)name
+           portName:(NSString *)portName
+                uri:(NSString *)uri;
+- (void)postMessageEvent:(NSString *)message;
 - (void)closePort;
 @end
 

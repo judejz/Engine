@@ -27,64 +27,67 @@
 
 namespace OHOS::Ace::Framework {
 
-void StepperItemModelImpl::Create()
-{
-    std::list<RefPtr<OHOS::Ace::Component>> componentChildren;
-    auto stepperItemComponentV2 = AceType::MakeRefPtr<StepperItemComponentV2>(
-        FlexDirection::ROW, FlexAlign::FLEX_START, FlexAlign::FLEX_START, componentChildren);
-    ViewStackProcessor::GetInstance()->Push(stepperItemComponentV2);
+void StepperItemModelImpl::Create() {
+  std::list<RefPtr<OHOS::Ace::Component>> componentChildren;
+  auto stepperItemComponentV2 = AceType::MakeRefPtr<StepperItemComponentV2>(
+      FlexDirection::ROW, FlexAlign::FLEX_START, FlexAlign::FLEX_START,
+      componentChildren);
+  ViewStackProcessor::GetInstance()->Push(stepperItemComponentV2);
 
-    RefPtr<StepperItemComponent> stepperItemComponent = ViewStackProcessor::GetInstance()->GetStepperItemComponent();
-    RefPtr<StepperTheme> stepperTheme = JSViewAbstract::GetTheme<StepperTheme>();
-    if (stepperTheme) {
-        TextStyle textStyle_ = stepperTheme->GetTextStyle();
-        textStyle_.SetAdaptTextSize(stepperTheme->GetTextStyle().GetFontSize(), stepperTheme->GetMinFontSize());
-        textStyle_.SetMaxLines(stepperTheme->GetTextMaxLines());
-        textStyle_.SetTextOverflow(TextOverflow::ELLIPSIS);
-        stepperItemComponent->SetTextStyle(textStyle_);
-    }
-    auto focusAnimationTheme = JSViewAbstract::GetTheme<FocusAnimationTheme>();
-    if (focusAnimationTheme) {
-        stepperItemComponent->SetFocusAnimationColor(focusAnimationTheme->GetColor());
-    }
-    ViewStackProcessor::GetInstance()->GetStepperDisplayComponent();
-    ViewStackProcessor::GetInstance()->GetStepperScrollComponent();
+  RefPtr<StepperItemComponent> stepperItemComponent =
+      ViewStackProcessor::GetInstance()->GetStepperItemComponent();
+  RefPtr<StepperTheme> stepperTheme = JSViewAbstract::GetTheme<StepperTheme>();
+  if (stepperTheme) {
+    TextStyle textStyle_ = stepperTheme->GetTextStyle();
+    textStyle_.SetAdaptTextSize(stepperTheme->GetTextStyle().GetFontSize(),
+                                stepperTheme->GetMinFontSize());
+    textStyle_.SetMaxLines(stepperTheme->GetTextMaxLines());
+    textStyle_.SetTextOverflow(TextOverflow::ELLIPSIS);
+    stepperItemComponent->SetTextStyle(textStyle_);
+  }
+  auto focusAnimationTheme = JSViewAbstract::GetTheme<FocusAnimationTheme>();
+  if (focusAnimationTheme) {
+    stepperItemComponent->SetFocusAnimationColor(
+        focusAnimationTheme->GetColor());
+  }
+  ViewStackProcessor::GetInstance()->GetStepperDisplayComponent();
+  ViewStackProcessor::GetInstance()->GetStepperScrollComponent();
 }
 
-void StepperItemModelImpl::SetPrevLabel(const std::string& leftLabel)
-{
-    RefPtr<StepperItemComponent> stepperItem = ViewStackProcessor::GetInstance()->GetStepperItemComponent();
-    if (!stepperItem) {
-        LOGE("StepperItemComponent.");
-        return;
-    }
-    StepperLabels label = stepperItem->GetLabel();
-    label.leftLabel = leftLabel;
-    stepperItem->SetLabel(label);
+void StepperItemModelImpl::SetPrevLabel(const std::string &leftLabel) {
+  RefPtr<StepperItemComponent> stepperItem =
+      ViewStackProcessor::GetInstance()->GetStepperItemComponent();
+  if (!stepperItem) {
+    LOGE("StepperItemComponent.");
+    return;
+  }
+  StepperLabels label = stepperItem->GetLabel();
+  label.leftLabel = leftLabel;
+  stepperItem->SetLabel(label);
 }
 
-void StepperItemModelImpl::SetNextLabel(const std::string& rightLabel)
-{
-    RefPtr<StepperItemComponent> stepperItem = ViewStackProcessor::GetInstance()->GetStepperItemComponent();
-    if (!stepperItem) {
-        LOGE("StepperItemComponent.");
-        return;
-    }
-    StepperLabels label = stepperItem->GetLabel();
-    label.rightLabel = rightLabel;
-    stepperItem->SetLabel(label);
+void StepperItemModelImpl::SetNextLabel(const std::string &rightLabel) {
+  RefPtr<StepperItemComponent> stepperItem =
+      ViewStackProcessor::GetInstance()->GetStepperItemComponent();
+  if (!stepperItem) {
+    LOGE("StepperItemComponent.");
+    return;
+  }
+  StepperLabels label = stepperItem->GetLabel();
+  label.rightLabel = rightLabel;
+  stepperItem->SetLabel(label);
 }
 
-void StepperItemModelImpl::SetStatus(const std::string& labelStatus)
-{
-    RefPtr<StepperItemComponent> stepperItem = ViewStackProcessor::GetInstance()->GetStepperItemComponent();
-    if (!stepperItem) {
-        LOGE("StepperItemComponent is NULL");
-        return;
-    }
-    StepperLabels label = stepperItem->GetLabel();
-    label.initialStatus = labelStatus;
-    stepperItem->SetLabel(label);
+void StepperItemModelImpl::SetStatus(const std::string &labelStatus) {
+  RefPtr<StepperItemComponent> stepperItem =
+      ViewStackProcessor::GetInstance()->GetStepperItemComponent();
+  if (!stepperItem) {
+    LOGE("StepperItemComponent is NULL");
+    return;
+  }
+  StepperLabels label = stepperItem->GetLabel();
+  label.initialStatus = labelStatus;
+  stepperItem->SetLabel(label);
 }
 
 } // namespace OHOS::Ace::Framework

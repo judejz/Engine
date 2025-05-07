@@ -20,61 +20,57 @@
 
 namespace OHOS {
 namespace Rosen {
-void RSInnovation::OpenInnovationSo()
-{
-    innovationHandle = dlopen("libgraphic_innovation.z.so", RTLD_NOW);
-    GetParallelCompositionFunc();
+void RSInnovation::OpenInnovationSo() {
+  innovationHandle = dlopen("libgraphic_innovation.z.so", RTLD_NOW);
+  GetParallelCompositionFunc();
 }
 
-void RSInnovation::CloseInnovationSo()
-{
-    if (innovationHandle) {
-        ResetParallelCompositionFunc();
-        dlclose(innovationHandle);
-    }
+void RSInnovation::CloseInnovationSo() {
+  if (innovationHandle) {
+    ResetParallelCompositionFunc();
+    dlclose(innovationHandle);
+  }
 }
 
 // parallel composition
-bool RSInnovation::GetParallelCompositionEnabled(bool isUniRender)
-{
-    static bool parallelcompositionEnabled =
-        std::atoi((system::GetParameter("persist.rosen.parallelcomposition.enabled", "0")).c_str()) != 0;
-    if (isUniRender) {
-        return parallelcompositionEnabled;
-    }
-    return _s_parallelCompositionLoaded && parallelcompositionEnabled;
+bool RSInnovation::GetParallelCompositionEnabled(bool isUniRender) {
+  static bool parallelcompositionEnabled =
+      std::atoi((system::GetParameter(
+                     "persist.rosen.parallelcomposition.enabled", "0"))
+                    .c_str()) != 0;
+  if (isUniRender) {
+    return parallelcompositionEnabled;
+  }
+  return _s_parallelCompositionLoaded && parallelcompositionEnabled;
 }
 
-void RSInnovation::GetParallelCompositionFunc()
-{
-    if (innovationHandle) {
-        _s_createParallelSyncSignal = dlsym(innovationHandle, "CreateParallelSyncSignal");
-        _s_signalCountDown = dlsym(innovationHandle, "SignalCountDown");
-        _s_signalAwait = dlsym(innovationHandle, "SignalAwait");
-        _s_assignTask = dlsym(innovationHandle, "AssignTask");
-        _s_removeStoppedThreads = dlsym(innovationHandle, "RemoveStoppedThreads");
-        _s_checkForSerialForced = dlsym(innovationHandle, "CheckForSerialForced");
-        _s_parallelCompositionLoaded =
-            (_s_createParallelSyncSignal != nullptr) &&
-            (_s_signalCountDown != nullptr) &&
-            (_s_signalAwait != nullptr) &&
-            (_s_assignTask != nullptr) &&
-            (_s_removeStoppedThreads != nullptr) &&
-            (_s_checkForSerialForced != nullptr);
-    }
+void RSInnovation::GetParallelCompositionFunc() {
+  if (innovationHandle) {
+    _s_createParallelSyncSignal =
+        dlsym(innovationHandle, "CreateParallelSyncSignal");
+    _s_signalCountDown = dlsym(innovationHandle, "SignalCountDown");
+    _s_signalAwait = dlsym(innovationHandle, "SignalAwait");
+    _s_assignTask = dlsym(innovationHandle, "AssignTask");
+    _s_removeStoppedThreads = dlsym(innovationHandle, "RemoveStoppedThreads");
+    _s_checkForSerialForced = dlsym(innovationHandle, "CheckForSerialForced");
+    _s_parallelCompositionLoaded =
+        (_s_createParallelSyncSignal != nullptr) &&
+        (_s_signalCountDown != nullptr) && (_s_signalAwait != nullptr) &&
+        (_s_assignTask != nullptr) && (_s_removeStoppedThreads != nullptr) &&
+        (_s_checkForSerialForced != nullptr);
+  }
 }
 
-void RSInnovation::ResetParallelCompositionFunc()
-{
-    if (_s_parallelCompositionLoaded) {
-        _s_parallelCompositionLoaded = false;
-        _s_createParallelSyncSignal = nullptr;
-        _s_signalCountDown = nullptr;
-        _s_signalAwait = nullptr;
-        _s_assignTask = nullptr;
-        _s_removeStoppedThreads = nullptr;
-        _s_checkForSerialForced = nullptr;
-    }
+void RSInnovation::ResetParallelCompositionFunc() {
+  if (_s_parallelCompositionLoaded) {
+    _s_parallelCompositionLoaded = false;
+    _s_createParallelSyncSignal = nullptr;
+    _s_signalCountDown = nullptr;
+    _s_signalAwait = nullptr;
+    _s_assignTask = nullptr;
+    _s_removeStoppedThreads = nullptr;
+    _s_checkForSerialForced = nullptr;
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

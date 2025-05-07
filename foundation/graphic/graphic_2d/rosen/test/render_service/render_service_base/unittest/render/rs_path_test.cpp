@@ -26,10 +26,10 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class RSPathTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
 void RSPathTest::SetUpTestCase() {}
@@ -40,11 +40,10 @@ void RSPathTest::TearDown() {}
 static const int START_X = 20;
 static const int START_Y = 20;
 
-static Drawing::Path CreateDrawingPath()
-{
-    Drawing::Path path;
-    path.MoveTo(START_X, START_Y);
-    return path;
+static Drawing::Path CreateDrawingPath() {
+  Drawing::Path path;
+  path.MoveTo(START_X, START_Y);
+  return path;
 }
 
 /**
@@ -52,10 +51,9 @@ static Drawing::Path CreateDrawingPath()
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSPathTest, CreateRSPathTest001, TestSize.Level1)
-{
-    auto rsPath = RSPath::CreateRSPath();
-    ASSERT_NE(rsPath, nullptr);
+HWTEST_F(RSPathTest, CreateRSPathTest001, TestSize.Level1) {
+  auto rsPath = RSPath::CreateRSPath();
+  ASSERT_NE(rsPath, nullptr);
 }
 
 /**
@@ -63,11 +61,10 @@ HWTEST_F(RSPathTest, CreateRSPathTest001, TestSize.Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSPathTest, CreateRSPathTest002, TestSize.Level1)
-{
-    Drawing::Path path1 = CreateDrawingPath();
-    auto rsPath = RSPath::CreateRSPath(path1);
-    ASSERT_NE(rsPath, nullptr);
+HWTEST_F(RSPathTest, CreateRSPathTest002, TestSize.Level1) {
+  Drawing::Path path1 = CreateDrawingPath();
+  auto rsPath = RSPath::CreateRSPath(path1);
+  ASSERT_NE(rsPath, nullptr);
 }
 
 /**
@@ -75,11 +72,10 @@ HWTEST_F(RSPathTest, CreateRSPathTest002, TestSize.Level1)
  * @tc.desc: Verify function GetDrawingPath
  * @tc.type:FUNC
  */
-HWTEST_F(RSPathTest, GetDrawingPathTest001, TestSize.Level1)
-{
-    auto rsPath = RSPath::CreateRSPath();
-    rsPath->GetDrawingPath();
-    ASSERT_NE(rsPath->drPath_, nullptr);
+HWTEST_F(RSPathTest, GetDrawingPathTest001, TestSize.Level1) {
+  auto rsPath = RSPath::CreateRSPath();
+  rsPath->GetDrawingPath();
+  ASSERT_NE(rsPath->drPath_, nullptr);
 }
 
 /**
@@ -87,12 +83,11 @@ HWTEST_F(RSPathTest, GetDrawingPathTest001, TestSize.Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSPathTest, ReverseTest001, TestSize.Level1)
-{
-    Drawing::Path path = CreateDrawingPath();
-    auto rsPath = RSPath::CreateRSPath(path);
-    auto reveseRsPath = rsPath->Reverse();
-    EXPECT_NE(rsPath, reveseRsPath);
+HWTEST_F(RSPathTest, ReverseTest001, TestSize.Level1) {
+  Drawing::Path path = CreateDrawingPath();
+  auto rsPath = RSPath::CreateRSPath(path);
+  auto reveseRsPath = rsPath->Reverse();
+  EXPECT_NE(rsPath, reveseRsPath);
 }
 
 /**
@@ -100,11 +95,10 @@ HWTEST_F(RSPathTest, ReverseTest001, TestSize.Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSPathTest, GetDistanceTest, TestSize.Level1)
-{
-    Drawing::Path path = CreateDrawingPath();
-    auto rsPath = RSPath::CreateRSPath(path);
-    EXPECT_EQ(rsPath->GetDistance(), path.GetLength(false));
+HWTEST_F(RSPathTest, GetDistanceTest, TestSize.Level1) {
+  Drawing::Path path = CreateDrawingPath();
+  auto rsPath = RSPath::CreateRSPath(path);
+  EXPECT_EQ(rsPath->GetDistance(), path.GetLength(false));
 }
 
 /**
@@ -112,12 +106,11 @@ HWTEST_F(RSPathTest, GetDistanceTest, TestSize.Level1)
  * @tc.desc:
  * @tc.type: FUNC
  */
-HWTEST_F(RSPathTest, SetSkiaPathTest, TestSize.Level1)
-{
-    Drawing::Path path = CreateDrawingPath();
-    RSPath rsPath;
-    rsPath.SetDrawingPath(path);
-    rsPath.SetDrawingPath(path);
+HWTEST_F(RSPathTest, SetSkiaPathTest, TestSize.Level1) {
+  Drawing::Path path = CreateDrawingPath();
+  RSPath rsPath;
+  rsPath.SetDrawingPath(path);
+  rsPath.SetDrawingPath(path);
 }
 
 /**
@@ -125,12 +118,11 @@ HWTEST_F(RSPathTest, SetSkiaPathTest, TestSize.Level1)
  * @tc.desc: Verify function GetPosTan
  * @tc.type:FUNC
  */
-HWTEST_F(RSPathTest, GetPosTanTest001, TestSize.Level1)
-{
-    auto rsPath = RSPath::CreateRSPath();
-    Vector2f pos = { 1.0f, 1.0f };
-    float degrees = 0.0f;
-    EXPECT_FALSE(rsPath->GetPosTan(0.0f, pos, degrees));
+HWTEST_F(RSPathTest, GetPosTanTest001, TestSize.Level1) {
+  auto rsPath = RSPath::CreateRSPath();
+  Vector2f pos = {1.0f, 1.0f};
+  float degrees = 0.0f;
+  EXPECT_FALSE(rsPath->GetPosTan(0.0f, pos, degrees));
 }
 
 /**
@@ -138,12 +130,11 @@ HWTEST_F(RSPathTest, GetPosTanTest001, TestSize.Level1)
  * @tc.desc: Verify function GetPosTan
  * @tc.type:FUNC
  */
-HWTEST_F(RSPathTest, GetPosTanTest002, TestSize.Level1)
-{
-    auto rsPath = RSPath::CreateRSPath();
-    Vector4f pos = { 1.0f, 1.0f, 1.0f, 1.0f };
-    float degrees = 0.0f;
-    EXPECT_FALSE(rsPath->GetPosTan(0.0f, pos, degrees));
+HWTEST_F(RSPathTest, GetPosTanTest002, TestSize.Level1) {
+  auto rsPath = RSPath::CreateRSPath();
+  Vector4f pos = {1.0f, 1.0f, 1.0f, 1.0f};
+  float degrees = 0.0f;
+  EXPECT_FALSE(rsPath->GetPosTan(0.0f, pos, degrees));
 }
 
 /**
@@ -152,9 +143,8 @@ HWTEST_F(RSPathTest, GetPosTanTest002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issuesI9MO9U
  */
-HWTEST_F(RSPathTest, ReverseTest002, TestSize.Level1)
-{
-    RSPath rsPath;
-    EXPECT_NE(rsPath.Reverse(), nullptr);
+HWTEST_F(RSPathTest, ReverseTest002, TestSize.Level1) {
+  RSPath rsPath;
+  EXPECT_NE(rsPath.Reverse(), nullptr);
 }
 } // namespace OHOS::Rosen

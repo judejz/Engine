@@ -21,20 +21,22 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT GroupNode : public FrameNode {
-    DECLARE_ACE_TYPE(GroupNode, FrameNode);
+  DECLARE_ACE_TYPE(GroupNode, FrameNode);
 
 public:
-    GroupNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot = false)
-        : FrameNode(tag, nodeId, pattern, isRoot) {}
-    ~GroupNode() override = default;
-    virtual void AddChildToGroup(const RefPtr<UINode>& children, int32_t slot = DEFAULT_NODE_SLOT) {};
-    virtual void DeleteChildFromGroup(int32_t slot = DEFAULT_NODE_SLOT) {};
-    // The function is only used for fast preview.
-    void FastPreviewUpdateChild(int32_t slot, const RefPtr<UINode>& newChild) override
-    {
-        DeleteChildFromGroup(slot);
-        AddChildToGroup(newChild, slot);
-    }
+  GroupNode(const std::string &tag, int32_t nodeId,
+            const RefPtr<Pattern> &pattern, bool isRoot = false)
+      : FrameNode(tag, nodeId, pattern, isRoot) {}
+  ~GroupNode() override = default;
+  virtual void AddChildToGroup(const RefPtr<UINode> &children,
+                               int32_t slot = DEFAULT_NODE_SLOT){};
+  virtual void DeleteChildFromGroup(int32_t slot = DEFAULT_NODE_SLOT){};
+  // The function is only used for fast preview.
+  void FastPreviewUpdateChild(int32_t slot,
+                              const RefPtr<UINode> &newChild) override {
+    DeleteChildFromGroup(slot);
+    AddChildToGroup(newChild, slot);
+  }
 };
 
 } // namespace OHOS::Ace::NG

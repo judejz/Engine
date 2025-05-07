@@ -20,55 +20,59 @@
 namespace OHOS::Ace {
 RefPtr<MockImageLoader> g_loader;
 
-RefPtr<NG::ImageData> ImageLoader::GetImageData(
-    const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context)
-{
-    using namespace std::chrono_literals;
-    std::this_thread::sleep_for(100ms);
-    if (imageSourceInfo.IsPixmap()) {
-        return LoadDecodedImageData(imageSourceInfo, context);
-    }
-    this->LoadImageData(imageSourceInfo, context);
-    return nullptr;
+RefPtr<NG::ImageData>
+ImageLoader::GetImageData(const ImageSourceInfo &imageSourceInfo,
+                          const WeakPtr<PipelineBase> &context) {
+  using namespace std::chrono_literals;
+  std::this_thread::sleep_for(100ms);
+  if (imageSourceInfo.IsPixmap()) {
+    return LoadDecodedImageData(imageSourceInfo, context);
+  }
+  this->LoadImageData(imageSourceInfo, context);
+  return nullptr;
 }
 
-RefPtr<ImageLoader> ImageLoader::CreateImageLoader(const ImageSourceInfo& /*imageSourceInfo*/)
-{
-    return g_loader;
+RefPtr<ImageLoader>
+ImageLoader::CreateImageLoader(const ImageSourceInfo & /*imageSourceInfo*/) {
+  return g_loader;
 }
 
-std::string ImageLoader::RemovePathHead(const std::string& uri)
-{
-    return uri.substr(0);
+std::string ImageLoader::RemovePathHead(const std::string &uri) {
+  return uri.substr(0);
 }
 
 #ifndef USE_ROSEN_DRAWING
-sk_sp<SkData> ImageLoader::LoadDataFromCachedFile(const std::string& /*uri*/)
+sk_sp<SkData> ImageLoader::LoadDataFromCachedFile(const std::string & /*uri*/)
 #else
-std::shared_ptr<RSData> ImageLoader::LoadDataFromCachedFile(const std::string& /* uri */)
+std::shared_ptr<RSData>
+ImageLoader::LoadDataFromCachedFile(const std::string & /* uri */)
 #endif
 {
-    return nullptr;
+  return nullptr;
 }
 
-std::shared_ptr<RSData> ImageLoader::QueryImageDataFromImageCache(const ImageSourceInfo& /*sourceInfo*/)
-{
-    return nullptr;
+std::shared_ptr<RSData> ImageLoader::QueryImageDataFromImageCache(
+    const ImageSourceInfo & /*sourceInfo*/) {
+  return nullptr;
 }
 
-void ImageLoader::CacheImageData(const std::string& key, const RefPtr<NG::ImageData>& imageData) {}
+void ImageLoader::CacheImageData(const std::string &key,
+                                 const RefPtr<NG::ImageData> &imageData) {}
 
-RefPtr<NG::ImageData> ImageLoader::LoadImageDataFromFileCache(const std::string& /*key*/, const std::string& /*suffix*/)
-{
-    return nullptr;
+RefPtr<NG::ImageData>
+ImageLoader::LoadImageDataFromFileCache(const std::string & /*key*/,
+                                        const std::string & /*suffix*/) {
+  return nullptr;
 }
 
-bool NetworkImageLoader::DownloadImage(
-    DownloadCallback&& downloadCallback, const std::string& src, bool sync, int32_t nodeId)
-{
-    return false;
+bool NetworkImageLoader::DownloadImage(DownloadCallback &&downloadCallback,
+                                       const std::string &src, bool sync,
+                                       int32_t nodeId) {
+  return false;
 }
 
-void ImageLoader::WriteCacheToFile(const std::string& uri, const std::vector<uint8_t>& imageData) {}
-void ImageLoader::WriteCacheToFile(const std::string& uri, const std::string& imageData) {}
+void ImageLoader::WriteCacheToFile(const std::string &uri,
+                                   const std::vector<uint8_t> &imageData) {}
+void ImageLoader::WriteCacheToFile(const std::string &uri,
+                                   const std::string &imageData) {}
 } // namespace OHOS::Ace

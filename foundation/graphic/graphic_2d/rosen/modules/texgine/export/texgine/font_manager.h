@@ -27,21 +27,27 @@ namespace TextEngine {
 
 class FontManager {
 public:
-    static std::shared_ptr<FontManager> GetInstance();
-    using ResultSet = std::vector<FontParser::FontDescriptor>;
-    FontParser::FontDescriptor* FindFont(ResultSet* fontSrc, FontParser::FontDescriptor& descFind);
-    FontManager() = default;
-    ~FontManager() = default;
+  static std::shared_ptr<FontManager> GetInstance();
+  using ResultSet = std::vector<FontParser::FontDescriptor>;
+  FontParser::FontDescriptor *FindFont(ResultSet *fontSrc,
+                                       FontParser::FontDescriptor &descFind);
+  FontManager() = default;
+  ~FontManager() = default;
 
 private:
-    static inline std::shared_ptr<FontManager> instance = nullptr;
-    using ResultCache = std::vector<FontParser::FontDescriptor>;
-    ResultCache resultCache;
-    bool ResAccurateMatch(FontParser::FontDescriptor& descSrc, FontParser::FontDescriptor& descFind);
-    bool ResFallbackMatch(FontParser::FontDescriptor& descSrc, FontParser::FontDescriptor& descFind);
-    int ScoreFallbackMatch(FontParser::FontDescriptor& descSrc, FontParser::FontDescriptor& descFind);
-    FontParser::FontDescriptor* FindAccurateResult(ResultSet* fontSrc, FontParser::FontDescriptor& descFind);
-    FontParser::FontDescriptor* FindFallbackResult(ResultSet* fontSrc, FontParser::FontDescriptor& descFind);
+  static inline std::shared_ptr<FontManager> instance = nullptr;
+  using ResultCache = std::vector<FontParser::FontDescriptor>;
+  ResultCache resultCache;
+  bool ResAccurateMatch(FontParser::FontDescriptor &descSrc,
+                        FontParser::FontDescriptor &descFind);
+  bool ResFallbackMatch(FontParser::FontDescriptor &descSrc,
+                        FontParser::FontDescriptor &descFind);
+  int ScoreFallbackMatch(FontParser::FontDescriptor &descSrc,
+                         FontParser::FontDescriptor &descFind);
+  FontParser::FontDescriptor *
+  FindAccurateResult(ResultSet *fontSrc, FontParser::FontDescriptor &descFind);
+  FontParser::FontDescriptor *
+  FindFallbackResult(ResultSet *fontSrc, FontParser::FontDescriptor &descFind);
 };
 } // namespace TextEngine
 } // namespace Rosen

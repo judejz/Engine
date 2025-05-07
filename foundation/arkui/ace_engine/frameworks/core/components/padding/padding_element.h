@@ -23,17 +23,17 @@ namespace OHOS::Ace {
 
 // The element of padding component.
 class PaddingElement : public RenderElement {
-    DECLARE_ACE_TYPE(PaddingElement, RenderElement);
+  DECLARE_ACE_TYPE(PaddingElement, RenderElement);
 
 public:
-    void PerformBuild() override
-    {
-        RefPtr<PaddingComponent> padding = AceType::DynamicCast<PaddingComponent>(component_);
-        if (padding) {
-            const auto& child = children_.empty() ? nullptr : children_.front();
-            UpdateChild(child, padding->GetChild());
-        }
+  void PerformBuild() override {
+    RefPtr<PaddingComponent> padding =
+        AceType::DynamicCast<PaddingComponent>(component_);
+    if (padding) {
+      const auto &child = children_.empty() ? nullptr : children_.front();
+      UpdateChild(child, padding->GetChild());
     }
+  }
 };
 
 } // namespace OHOS::Ace

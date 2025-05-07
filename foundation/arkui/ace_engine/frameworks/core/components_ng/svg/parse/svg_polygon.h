@@ -22,24 +22,25 @@
 namespace OHOS::Ace::NG {
 
 class SvgPolygon : public SvgGraphic {
-    DECLARE_ACE_TYPE(SvgPolygon, SvgGraphic);
+  DECLARE_ACE_TYPE(SvgPolygon, SvgGraphic);
 
 public:
-    explicit SvgPolygon(bool isClose);
-    ~SvgPolygon() override = default;
-    static RefPtr<SvgNode> CreatePolygon();
-    static RefPtr<SvgNode> CreatePolyline();
+  explicit SvgPolygon(bool isClose);
+  ~SvgPolygon() override = default;
+  static RefPtr<SvgNode> CreatePolygon();
+  static RefPtr<SvgNode> CreatePolyline();
 
 #ifndef USE_ROSEN_DRAWING
-    SkPath AsPath(const Size& viewPort) const override;
+  SkPath AsPath(const Size &viewPort) const override;
 #else
-    RSRecordingPath AsPath(const Size& viewPort) const override;
+  RSRecordingPath AsPath(const Size &viewPort) const override;
 #endif
-    bool ParseAndSetSpecializedAttr(const std::string& name, const std::string& value) override;
+  bool ParseAndSetSpecializedAttr(const std::string &name,
+                                  const std::string &value) override;
 
 private:
-    SvgPolygonAttribute polyAttr_;
-    bool isClose_ = true;
+  SvgPolygonAttribute polyAttr_;
+  bool isClose_ = true;
 };
 
 } // namespace OHOS::Ace::NG

@@ -24,35 +24,36 @@
 
 namespace FRAME_TRACE {
 
-FrameRateReport* FrameRateReport::instance_ = nullptr;
-bool FrameRateReport::SendFrameRates(const std::unordered_map<int, uint32_t>& rates)
-{
-    if (rates.empty()) {
-        return true;
-    }
-    #ifdef QOS_MANAGER
-    OHOS::ConcurrentTask::DeadlineReply ddlReply;
-    OHOS::ConcurrentTask::ConcurrentTaskClient::GetInstance().QueryDeadline(
-        OHOS::ConcurrentTask::DDL_RATE, ddlReply, rates);
-    return ddlReply.setStatus;
-    #else
+FrameRateReport *FrameRateReport::instance_ = nullptr;
+bool FrameRateReport::SendFrameRates(
+    const std::unordered_map<int, uint32_t> &rates) {
+  if (rates.empty()) {
     return true;
-    #endif
+  }
+#ifdef QOS_MANAGER
+  OHOS::ConcurrentTask::DeadlineReply ddlReply;
+  OHOS::ConcurrentTask::ConcurrentTaskClient::GetInstance().QueryDeadline(
+      OHOS::ConcurrentTask::DDL_RATE, ddlReply, rates);
+  return ddlReply.setStatus;
+#else
+  return true;
+#endif
 }
 
-void FrameRateReport::SendFrameRatesToRss(const std::unordered_map<int, uint32_t> rates)
-{
-    if (rates.empty()) {
-        return;
-    }
-    #ifdef RES_SCHED_ENABLE
-    std::unordered_map<std::string, std::string> mapPayload;
-    for (auto it = rates.begin(); it != rates.end(); ++it) {
-        mapPayload[std::to_string(it->first)] = std::to_string(it->second);
-    }
-    OHOS::ResourceSchedule::ResSchedClient::GetInstance().ReportData(
-        OHOS::ResourceSchedule::ResType::RES_TYPE_FRAME_RATE_REPORT, 0, mapPayload);
-    #endif
+void FrameRateReport::SendFrameRatesToRss(
+    const std::unordered_map<int, uint32_t> rates) {
+  if (rates.empty()) {
+    return;
+  }
+#ifdef RES_SCHED_ENABLE
+  std::unordered_map<std::string, std::string> mapPayload;
+  for (auto it = rates.begin(); it != rates.end(); ++it) {
+    mapPayload[std::to_string(it->first)] = std::to_string(it->second);
+  }
+  OHOS::ResourceSchedule::ResSchedClient::GetInstance().ReportData(
+      OHOS::ResourceSchedule::ResType::RES_TYPE_FRAME_RATE_REPORT, 0,
+      mapPayload);
+#endif
 }
 
 } // namespace FRAME_TRACE

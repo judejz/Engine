@@ -27,39 +27,40 @@
 namespace OHOS::Ace {
 
 enum class BgTaskPriority {
-    DEFAULT,
-    LOW,
+  DEFAULT,
+  LOW,
 };
 
 class BackgroundTaskExecutor {
-    ACE_DISALLOW_COPY_AND_MOVE(BackgroundTaskExecutor);
+  ACE_DISALLOW_COPY_AND_MOVE(BackgroundTaskExecutor);
 
 public:
-    using Task = std::function<void()>;
+  using Task = std::function<void()>;
 
-    static BackgroundTaskExecutor& GetInstance();
+  static BackgroundTaskExecutor &GetInstance();
 
-    bool PostTask(Task&& task, BgTaskPriority priority = BgTaskPriority::DEFAULT);
-    bool PostTask(const Task& task, BgTaskPriority priority = BgTaskPriority::DEFAULT);
+  bool PostTask(Task &&task, BgTaskPriority priority = BgTaskPriority::DEFAULT);
+  bool PostTask(const Task &task,
+                BgTaskPriority priority = BgTaskPriority::DEFAULT);
 
-    void TriggerGarbageCollection();
+  void TriggerGarbageCollection();
 
 private:
-    BackgroundTaskExecutor();
-    ~BackgroundTaskExecutor();
+  BackgroundTaskExecutor();
+  ~BackgroundTaskExecutor();
 
-    void StartNewThreads(size_t num = 1);
-    void ThreadLoop(uint32_t threadNo);
+  void StartNewThreads(size_t num = 1);
+  void ThreadLoop(uint32_t threadNo);
 
-    std::mutex mutex_;
-    std::condition_variable condition_;
-    std::list<Task> tasks_;
-    std::list<Task> lowPriorityTasks_;
-    std::list<std::thread> threads_;
-    size_t currentThreadNum_ { 0 };
-    size_t maxThreadNum_ { 0 };
-    bool running_ { true };
-    uint32_t purgeFlags_ { 0 };
+  std::mutex mutex_;
+  std::condition_variable condition_;
+  std::list<Task> tasks_;
+  std::list<Task> lowPriorityTasks_;
+  std::list<std::thread> threads_;
+  size_t currentThreadNum_{0};
+  size_t maxThreadNum_{0};
+  bool running_{true};
+  uint32_t purgeFlags_{0};
 };
 
 } // namespace OHOS::Ace

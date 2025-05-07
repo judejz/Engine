@@ -16,14 +16,13 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NODE_UTILS_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NODE_UTILS_H
 
+#include "core/components/theme/theme_manager.h"
 #include "core/interfaces/arkoala/arkoala_api.h"
 #include "core/interfaces/cjui/cjui_api.h"
-#include "core/components/theme/theme_manager.h"
 #include "core/pipeline/pipeline_base.h"
 
-inline ArkUINodeHandle nodePtr(void* ptr)
-{
-    return reinterpret_cast<ArkUINodeHandle>(ptr);
+inline ArkUINodeHandle nodePtr(void *ptr) {
+  return reinterpret_cast<ArkUINodeHandle>(ptr);
 }
 
 constexpr int32_t INVALID_FONT_STYLE = -1;
@@ -32,18 +31,17 @@ constexpr int32_t INVALID_COLOR_VALUE = -1;
 namespace OHOS::Ace::NG {
 
 namespace NodeModifier {
-    const ArkUIStateModifier* GetUIStateModifier();
-    const CJUIStateModifier* GetCJUIStateModifier();
-}
+const ArkUIStateModifier *GetUIStateModifier();
+const CJUIStateModifier *GetCJUIStateModifier();
+} // namespace NodeModifier
 
-template<typename T> OHOS::Ace::RefPtr<T> GetTheme()
-{
-    auto pipelineContext = OHOS::Ace::PipelineBase::GetCurrentContextSafely();
-    CHECK_NULL_RETURN(pipelineContext, nullptr);
-    auto themeManager = pipelineContext->GetThemeManager();
-    CHECK_NULL_RETURN(themeManager, nullptr);
-    return themeManager->GetTheme<T>();
+template <typename T> OHOS::Ace::RefPtr<T> GetTheme() {
+  auto pipelineContext = OHOS::Ace::PipelineBase::GetCurrentContextSafely();
+  CHECK_NULL_RETURN(pipelineContext, nullptr);
+  auto themeManager = pipelineContext->GetThemeManager();
+  CHECK_NULL_RETURN(themeManager, nullptr);
+  return themeManager->GetTheme<T>();
 }
-}
+} // namespace OHOS::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NODE_UTILS_H

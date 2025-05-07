@@ -28,19 +28,19 @@ namespace OHOS {
 namespace NetManagerStandard {
 class GetPolicyByUidContext final : public BaseContext {
 public:
-    GetPolicyByUidContext() = delete;
-    explicit GetPolicyByUidContext(napi_env env, EventManager *manager);
+  GetPolicyByUidContext() = delete;
+  explicit GetPolicyByUidContext(napi_env env, EventManager *manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
 public:
-    uint32_t policy_ = 0;
-    int32_t uid_ = 0;
-    uint32_t backgroundPolicyOfUid_ = 0;
-    bool backgroundPolicy_ = false;
+  uint32_t policy_ = 0;
+  int32_t uid_ = 0;
+  uint32_t backgroundPolicyOfUid_ = 0;
+  bool backgroundPolicy_ = false;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 
 using GetBackgroundPolicyByUidContext = GetPolicyByUidContext;

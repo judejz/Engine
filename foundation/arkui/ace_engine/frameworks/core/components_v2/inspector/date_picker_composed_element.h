@@ -22,23 +22,24 @@
 
 namespace OHOS::Ace::V2 {
 class ACE_EXPORT DatePickerComposedElement : public InspectorComposedElement {
-    DECLARE_ACE_TYPE(DatePickerComposedElement, InspectorComposedElement)
+  DECLARE_ACE_TYPE(DatePickerComposedElement, InspectorComposedElement)
 
 public:
-    explicit DatePickerComposedElement(const ComposeId& id) : InspectorComposedElement(id) {}
-    ~DatePickerComposedElement() override = default;
+  explicit DatePickerComposedElement(const ComposeId &id)
+      : InspectorComposedElement(id) {}
+  ~DatePickerComposedElement() override = default;
 
-    void Dump() override;
-    std::unique_ptr<JsonValue> ToJsonObject() const override;
+  void Dump() override;
+  std::unique_ptr<JsonValue> ToJsonObject() const override;
 
-    std::string GetLunar() const;
-    std::string GetStart() const;
-    std::string GetEnd() const;
-    std::string GetSelected() const;
-    std::unique_ptr<JsonValue> GetConstructor() const;
+  std::string GetLunar() const;
+  std::string GetStart() const;
+  std::string GetEnd() const;
+  std::string GetSelected() const;
+  std::unique_ptr<JsonValue> GetConstructor() const;
 
 private:
-    RefPtr<RenderPickerBase> GetRenderPickerBase() const;
+  RefPtr<RenderPickerBase> GetRenderPickerBase() const;
 };
 } // namespace OHOS::Ace::V2
 

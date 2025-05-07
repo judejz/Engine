@@ -22,57 +22,53 @@
 namespace OHOS::Ace {
 
 class RosenRenderTransform final : public RenderTransform {
-    DECLARE_ACE_TYPE(RosenRenderTransform, RenderTransform);
+  DECLARE_ACE_TYPE(RosenRenderTransform, RenderTransform);
 
 public:
-    RosenRenderTransform() = default;
-    ~RosenRenderTransform() override = default;
+  RosenRenderTransform() = default;
+  ~RosenRenderTransform() override = default;
 
-    void Update(const RefPtr<Component>& component) override;
-    static void SyncTransformToRsNode(const std::shared_ptr<RSNode>& rsNode, const Matrix4& transformMatrix);
-    void SyncOriginToRsNode(const std::shared_ptr<RSNode>& rsNode);
+  void Update(const RefPtr<Component> &component) override;
+  static void SyncTransformToRsNode(const std::shared_ptr<RSNode> &rsNode,
+                                    const Matrix4 &transformMatrix);
+  void SyncOriginToRsNode(const std::shared_ptr<RSNode> &rsNode);
 
-    bool HasGeometryProperties() const override
-    {
-        return true;
-    }
-    void SyncGeometryProperties() override;
+  bool HasGeometryProperties() const override { return true; }
+  void SyncGeometryProperties() override;
 
-    void OnAttachContext() override;
-    bool HasEffectiveTransform() const override;
+  void OnAttachContext() override;
+  bool HasEffectiveTransform() const override;
 
-    Point GetTransformPoint(const Point& point) override;
-    Rect GetTransformRect(const Rect& rect) override;
+  Point GetTransformPoint(const Point &point) override;
+  Rect GetTransformRect(const Rect &rect) override;
 
-    void UpdateTransformLayer() override;
+  void UpdateTransformLayer() override;
 
-    void Mirror(const Offset& center, const Offset& global) override;
+  void Mirror(const Offset &center, const Offset &global) override;
 
-    void PerformLayout() override;
+  void PerformLayout() override;
 
-    void SetPendingAppearingTransition() override
-    {
-        pendingAppearingTransition_ = true;
-    }
+  void SetPendingAppearingTransition() override {
+    pendingAppearingTransition_ = true;
+  }
 
-    void SetPendingUpdateTransformLayer() override
-    {
-        pendingUpdateTransformLayer_ = true;
-    }
+  void SetPendingUpdateTransformLayer() override {
+    pendingUpdateTransformLayer_ = true;
+  }
 
 protected:
-    void OnRSTransition(TransitionType type) override;
+  void OnRSTransition(TransitionType type) override;
 
 private:
-    Matrix4 GetEffectiveTransform(const Offset& offset);
-    bool CheckNeedPaint() const;
-    double ConvertDimensionToScaleBySize(const Dimension& dimension, double size);
+  Matrix4 GetEffectiveTransform(const Offset &offset);
+  bool CheckNeedPaint() const;
+  double ConvertDimensionToScaleBySize(const Dimension &dimension, double size);
 
-    Matrix4 previousTransformMatrix_;
+  Matrix4 previousTransformMatrix_;
 
-    bool pendingAppearingTransition_ = false;
-    bool pendingUpdateTransformLayer_ = false;
-    bool firstUpdateTransform_ = true;
+  bool pendingAppearingTransition_ = false;
+  bool pendingUpdateTransformLayer_ = false;
+  bool firstUpdateTransform_ = true;
 };
 
 } // namespace OHOS::Ace

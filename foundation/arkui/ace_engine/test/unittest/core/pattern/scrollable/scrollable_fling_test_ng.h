@@ -23,16 +23,16 @@
 namespace OHOS::Ace::NG {
 class ScrollableFlingTestNg : public testing::Test {
 public:
-    void SetUp() override;
-    void TearDown() override;
-    static void SetUpTestSuite();
-    static void TearDownTestSuite();
+  void SetUp() override;
+  void TearDown() override;
+  static void SetUpTestSuite();
+  static void TearDownTestSuite();
 
 private:
-    void InitNestedScrolls();
+  void InitNestedScrolls();
 
-    RefPtr<FrameNode> scroll_;
-    RefPtr<FrameNode> mockScroll_;
+  RefPtr<FrameNode> scroll_;
+  RefPtr<FrameNode> mockScroll_;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_TEST_CORE_PATTERN_SCROLLABLE_SCROLLABLE_TEST_NG_H

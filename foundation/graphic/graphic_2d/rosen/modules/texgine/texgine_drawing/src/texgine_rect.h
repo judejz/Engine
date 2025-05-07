@@ -25,73 +25,74 @@ namespace Rosen {
 namespace TextEngine {
 class TexgineRect {
 public:
-    TexgineRect();
+  TexgineRect();
 
-    /*
-     * @brief Create TexgineRect
-     * @param left The left boundary of TexgineRect
-     * @param right The right boundary of TexgineRect
-     * @param top The top boundary of TexgineRect
-     * @param bottom The bottom boundary of TexgineRect
-     */
-    static TexgineRect MakeLTRB(float left, float top, float right, float bottom);
+  /*
+   * @brief Create TexgineRect
+   * @param left The left boundary of TexgineRect
+   * @param right The right boundary of TexgineRect
+   * @param top The top boundary of TexgineRect
+   * @param bottom The bottom boundary of TexgineRect
+   */
+  static TexgineRect MakeLTRB(float left, float top, float right, float bottom);
 
-    /*
-     * @brief Create TexgineRect
-     * @param x The left boundary of TexgineRect
-     * @param y The top boundary of TexgineRect
-     * @param w The width of TexgineRect
-     * @param h The height of TexgineRect
-     */
-    static TexgineRect MakeXYWH(float x, float y, float w, float h);
+  /*
+   * @brief Create TexgineRect
+   * @param x The left boundary of TexgineRect
+   * @param y The top boundary of TexgineRect
+   * @param w The width of TexgineRect
+   * @param h The height of TexgineRect
+   */
+  static TexgineRect MakeXYWH(float x, float y, float w, float h);
 
-    /*
-     * @brief Create TexgineRect at (0, 0, w, h)
-     * @param w The width of TexgineRect
-     * @param h The height of TexgineRect
-     */
-    static TexgineRect MakeWH(float w, float h);
+  /*
+   * @brief Create TexgineRect at (0, 0, w, h)
+   * @param w The width of TexgineRect
+   * @param h The height of TexgineRect
+   */
+  static TexgineRect MakeWH(float w, float h);
 
-    /*
-     * @brief Create TexgineRect
-     * @param x The left boundary of TexgineRect
-     * @param y The top boundary of TexgineRect
-     * @param w The width of TexgineRect
-     * @param h The height of TexgineRect
-     * @param skRadii The SkVector of TexgineRect
-     */
-    static TexgineRect MakeRRect(float x, float y, float w, float h, const SkVector skRadii[4]);
+  /*
+   * @brief Create TexgineRect
+   * @param x The left boundary of TexgineRect
+   * @param y The top boundary of TexgineRect
+   * @param w The width of TexgineRect
+   * @param h The height of TexgineRect
+   * @param skRadii The SkVector of TexgineRect
+   */
+  static TexgineRect MakeRRect(float x, float y, float w, float h,
+                               const SkVector skRadii[4]);
 
-    /*
-     * @brief Return SkRect that user init or set to TexgineRect
-     */
-    std::shared_ptr<RSRect> GetRect() const;
+  /*
+   * @brief Return SkRect that user init or set to TexgineRect
+   */
+  std::shared_ptr<RSRect> GetRect() const;
 
-    /*
-     * @brief Return SkRRect that user set to TexgineRect
-     */
-    std::shared_ptr<RSRoundRect> GetRRect() const;
+  /*
+   * @brief Return SkRRect that user set to TexgineRect
+   */
+  std::shared_ptr<RSRoundRect> GetRRect() const;
 
-    /*
-     * @brief Sets SkRect to TexgineRect
-     * @param rect SkRect user want
-     */
-    void SetRect(const RSRect &rect);
+  /*
+   * @brief Sets SkRect to TexgineRect
+   * @param rect SkRect user want
+   */
+  void SetRect(const RSRect &rect);
 
-    /*
-     * @brief Sets SkRRect to TexgineRect
-     * @param rect SkRRect user want
-     */
-    void SetRRect(const RSRoundRect &rrect);
+  /*
+   * @brief Sets SkRRect to TexgineRect
+   * @param rect SkRRect user want
+   */
+  void SetRRect(const RSRoundRect &rrect);
 
-    float *fLeft_ = nullptr;
-    float *fTop_ = nullptr;
-    float *fRight_ = nullptr;
-    float *fBottom_ = nullptr;
+  float *fLeft_ = nullptr;
+  float *fTop_ = nullptr;
+  float *fRight_ = nullptr;
+  float *fBottom_ = nullptr;
 
 private:
-    std::shared_ptr<RSRect> rect_ = nullptr;
-    std::shared_ptr<RSRoundRect> rrect_ = nullptr;
+  std::shared_ptr<RSRect> rect_ = nullptr;
+  std::shared_ptr<RSRoundRect> rrect_ = nullptr;
 };
 } // namespace TextEngine
 } // namespace Rosen

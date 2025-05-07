@@ -21,31 +21,31 @@
 #include "core/components_ng/render/paint_wrapper.h"
 namespace OHOS::Ace::NG {
 class ACE_EXPORT BlankPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(BlankPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(BlankPaintMethod, NodePaintMethod)
 public:
-    BlankPaintMethod() = default;
-    ~BlankPaintMethod() override = default;
+  BlankPaintMethod() = default;
+  ~BlankPaintMethod() override = default;
 
-    CanvasDrawFunction GetContentDrawFunction(PaintWrapper* paintWrapper) override
-    {
-        return [weak = WeakClaim(this), paintWrapper](RSCanvas& canvas) {
-            auto blank = weak.Upgrade();
-            if (blank) {
-                blank->PaintRect(canvas, paintWrapper);
-            }
-        };
-    }
+  CanvasDrawFunction
+  GetContentDrawFunction(PaintWrapper *paintWrapper) override {
+    return [weak = WeakClaim(this), paintWrapper](RSCanvas &canvas) {
+      auto blank = weak.Upgrade();
+      if (blank) {
+        blank->PaintRect(canvas, paintWrapper);
+      }
+    };
+  }
 
-    void PaintRect(RSCanvas& canvas, PaintWrapper* paintWrapper);
+  void PaintRect(RSCanvas &canvas, PaintWrapper *paintWrapper);
 
 private:
 #ifndef USE_ROSEN_DRAWING
-    RSPath path_;
+  RSPath path_;
 #else
-    RSRecordingPath path_;
+  RSRecordingPath path_;
 #endif
 
-    ACE_DISALLOW_COPY_AND_MOVE(BlankPaintMethod);
+  ACE_DISALLOW_COPY_AND_MOVE(BlankPaintMethod);
 };
 } // namespace OHOS::Ace::NG
 

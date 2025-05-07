@@ -24,29 +24,33 @@
 namespace OHOS::Ace::NG {
 
 class SvgFilter : public SvgQuote {
-    DECLARE_ACE_TYPE(SvgFilter, SvgQuote);
+  DECLARE_ACE_TYPE(SvgFilter, SvgQuote);
 
 public:
-    SvgFilter();
-    ~SvgFilter() override = default;
-    static RefPtr<SvgNode> Create();
-    bool ParseAndSetSpecializedAttr(const std::string& name, const std::string& value) override;
+  SvgFilter();
+  ~SvgFilter() override = default;
+  static RefPtr<SvgNode> Create();
+  bool ParseAndSetSpecializedAttr(const std::string &name,
+                                  const std::string &value) override;
 
 protected:
-    void OnInitStyle() override;
-    void OnDrawTraversed(RSCanvas& canvas, const Size& viewPort, const std::optional<Color>& color) override;
-    void OnDrawTraversedBefore(RSCanvas& canvas, const Size& viewPort, const std::optional<Color>& color) override;
-    void OnDrawTraversedAfter(RSCanvas& canvas, const Size& viewPort, const std::optional<Color>& color) override;
+  void OnInitStyle() override;
+  void OnDrawTraversed(RSCanvas &canvas, const Size &viewPort,
+                       const std::optional<Color> &color) override;
+  void OnDrawTraversedBefore(RSCanvas &canvas, const Size &viewPort,
+                             const std::optional<Color> &color) override;
+  void OnDrawTraversedAfter(RSCanvas &canvas, const Size &viewPort,
+                            const std::optional<Color> &color) override;
 
-    void OnAsPaint();
+  void OnAsPaint();
 
 private:
 #ifndef USE_ROSEN_DRAWING
-    SkPaint filterPaint_;
+  SkPaint filterPaint_;
 #else
-    RSBrush filterBrush_;
+  RSBrush filterBrush_;
 #endif
-    SvgFilterAttribute filterAttr_;
+  SvgFilterAttribute filterAttr_;
 };
 
 } // namespace OHOS::Ace::NG

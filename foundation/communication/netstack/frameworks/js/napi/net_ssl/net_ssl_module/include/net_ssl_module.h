@@ -21,15 +21,16 @@
 namespace OHOS::NetStack::Ssl {
 class NetSslModuleExports {
 public:
-    static napi_value VerifyCertification(napi_env env, napi_callback_info info);
+  static napi_value VerifyCertification(napi_env env, napi_callback_info info);
 
-    static napi_value VerifyCertificationSync(napi_env env, napi_callback_info info);
+  static napi_value VerifyCertificationSync(napi_env env,
+                                            napi_callback_info info);
 
-    static napi_value InitNetSslModule(napi_env env, napi_value exports);
+  static napi_value InitNetSslModule(napi_env env, napi_value exports);
 
-    static void InitSslProperties(napi_env env, napi_value exports);
+  static void InitSslProperties(napi_env env, napi_value exports);
 
-    static void InitCertType(napi_env env, napi_value exports);
+  static void InitCertType(napi_env env, napi_value exports);
 };
 } // namespace OHOS::NetStack::Ssl
 #endif // COMMUNICATIONNETSTACK_NET_SSL_MODULE_H

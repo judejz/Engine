@@ -18,12 +18,12 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <string>
 #include <mutex>
+#include <string>
 #include <vector>
 
-#include <refbase.h>
 #include <message_parcel.h>
+#include <refbase.h>
 #include <unique_fd.h>
 
 namespace OHOS {
@@ -31,71 +31,68 @@ namespace OHOS {
 using ns_sec_t = int64_t;
 
 // same to linux/sync_file define
-enum FenceStatus {
-    ERROR = -1,
-    ACTIVE = 0,
-    SIGNALED = 1
-};
+enum FenceStatus { ERROR = -1, ACTIVE = 0, SIGNALED = 1 };
 
 struct SyncPointInfo {
-    uint64_t timestampNs;
-    FenceStatus status;
+  uint64_t timestampNs;
+  FenceStatus status;
 };
 
 class SyncTimeline : public RefBase {
 public:
-    SyncTimeline() noexcept;
-    ~SyncTimeline() noexcept;
+  SyncTimeline() noexcept;
+  ~SyncTimeline() noexcept;
 
-    SyncTimeline(const SyncTimeline& rhs) = delete;
-    SyncTimeline& operator=(const SyncTimeline& rhs) = delete;
-    SyncTimeline(SyncTimeline&& rhs) = delete;
-    SyncTimeline& operator=(SyncTimeline&& rhs) = delete;
+  SyncTimeline(const SyncTimeline &rhs) = delete;
+  SyncTimeline &operator=(const SyncTimeline &rhs) = delete;
+  SyncTimeline(SyncTimeline &&rhs) = delete;
+  SyncTimeline &operator=(SyncTimeline &&rhs) = delete;
 
-    bool IsValid();
-    int32_t IncreaseSyncPoint(uint32_t step = 1);
-    int32_t GenerateFence(std::string name, uint32_t point);
+  bool IsValid();
+  int32_t IncreaseSyncPoint(uint32_t step = 1);
+  int32_t GenerateFence(std::string name, uint32_t point);
 
 private:
-    int32_t timeLineFd_ = -1;
-    bool isValid_ = false;
+  int32_t timeLineFd_ = -1;
+  bool isValid_ = false;
 };
 
 class SyncFence : public RefBase {
 public:
-    explicit SyncFence(int32_t fenceFd);
-    /* When the SyncFence is destroyed, the fd will be closed in UniqueFd */
-    virtual ~SyncFence();
+  explicit SyncFence(int32_t fenceFd);
+  /* When the SyncFence is destroyed, the fd will be closed in UniqueFd */
+  virtual ~SyncFence();
 
-    SyncFence(const SyncFence& rhs) = delete;
-    SyncFence& operator=(const SyncFence& rhs) = delete;
-    SyncFence(SyncFence&& rhs) = delete;
-    SyncFence& operator=(SyncFence&& rhs) = delete;
+  SyncFence(const SyncFence &rhs) = delete;
+  SyncFence &operator=(const SyncFence &rhs) = delete;
+  SyncFence(SyncFence &&rhs) = delete;
+  SyncFence &operator=(SyncFence &&rhs) = delete;
 
-    static const sptr<SyncFence> INVALID_FENCE;
-    static const ns_sec_t INVALID_TIMESTAMP;
-    static const ns_sec_t FENCE_PENDING_TIMESTAMP;
-    int32_t Wait(uint32_t timeout);
-    static sptr<SyncFence> MergeFence(const std::string &name,
-            const sptr<SyncFence>& fence1, const sptr<SyncFence>& fence2);
-    ns_sec_t SyncFileReadTimestamp();
-    int32_t Dup() const;
-    bool IsValid() const;
+  static const sptr<SyncFence> INVALID_FENCE;
+  static const ns_sec_t INVALID_TIMESTAMP;
+  static const ns_sec_t FENCE_PENDING_TIMESTAMP;
+  int32_t Wait(uint32_t timeout);
+  static sptr<SyncFence> MergeFence(const std::string &name,
+                                    const sptr<SyncFence> &fence1,
+                                    const sptr<SyncFence> &fence2);
+  ns_sec_t SyncFileReadTimestamp();
+  int32_t Dup() const;
+  bool IsValid() const;
 
-    /* this is dangerous, when you use it, do not operator the fd */
-    int32_t Get() const;
+  /* this is dangerous, when you use it, do not operator the fd */
+  int32_t Get() const;
 
-    void WriteToMessageParcel(MessageParcel &parcel);
-    static sptr<SyncFence> ReadFromMessageParcel(MessageParcel &parcel);
-    FenceStatus GetStatus();
+  void WriteToMessageParcel(MessageParcel &parcel);
+  static sptr<SyncFence> ReadFromMessageParcel(MessageParcel &parcel);
+  FenceStatus GetStatus();
 
 private:
-    std::vector<SyncPointInfo> GetFenceInfo();
+  std::vector<SyncPointInfo> GetFenceInfo();
 
-    UniqueFd fenceFd_;
-    static int SyncMerge(const char *name, int fd1, int fd2);
+  UniqueFd fenceFd_;
+  static int SyncMerge(const char *name, int fd1, int fd2);
 };
 
-}
+} // namespace OHOS
 
 #endif // UTILS_INCLUDE_SYNC_FENCE_H

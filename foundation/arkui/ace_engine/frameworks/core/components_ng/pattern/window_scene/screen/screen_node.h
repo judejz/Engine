@@ -20,20 +20,25 @@
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ScreenNode : public FrameNode {
-    DECLARE_ACE_TYPE(ScreenNode, FrameNode);
+  DECLARE_ACE_TYPE(ScreenNode, FrameNode);
 
 public:
-    ScreenNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot = false)
-        : FrameNode(tag, nodeId, pattern, isRoot)
-    {}
-    ~ScreenNode() override = default;
+  ScreenNode(const std::string &tag, int32_t nodeId,
+             const RefPtr<Pattern> &pattern, bool isRoot = false)
+      : FrameNode(tag, nodeId, pattern, isRoot) {}
+  ~ScreenNode() override = default;
 
-    HitTestResult TouchTest(const PointF& globalPoint, const PointF& parentLocalPoint, const PointF& parentRevertPoint,
-        TouchRestrict& touchRestrict, TouchTestResult& result, int32_t touchId, ResponseLinkResult& responseLinkResult,
-        bool isDispatch = false) override;
+  HitTestResult TouchTest(const PointF &globalPoint,
+                          const PointF &parentLocalPoint,
+                          const PointF &parentRevertPoint,
+                          TouchRestrict &touchRestrict, TouchTestResult &result,
+                          int32_t touchId,
+                          ResponseLinkResult &responseLinkResult,
+                          bool isDispatch = false) override;
 
-    static RefPtr<ScreenNode> GetOrCreateScreenNode(
-        const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
+  static RefPtr<ScreenNode> GetOrCreateScreenNode(
+      const std::string &tag, int32_t nodeId,
+      const std::function<RefPtr<Pattern>(void)> &patternCreator);
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SCREEN_NODE_H

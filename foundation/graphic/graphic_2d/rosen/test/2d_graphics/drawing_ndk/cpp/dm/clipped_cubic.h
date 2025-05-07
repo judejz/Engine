@@ -21,10 +21,10 @@
 
 class ClippedCubic : public TestBase {
 public:
-    ClippedCubic();
-    ~ClippedCubic() override {};
+  ClippedCubic();
+  ~ClippedCubic() override{};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+  void OnTestFunction(OH_Drawing_Canvas *canvas) override;
 };
 #endif // CLIPPED_CUBIC_H

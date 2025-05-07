@@ -21,63 +21,67 @@
 #include "base/memory/referenced.h"
 #include "base/utils/macros.h"
 #include "base/utils/utils.h"
-#include "core/components_ng/render/divider_painter.h"
-#include "core/components_ng/render/node_paint_method.h"
 #include "core/components_ng/pattern/list/list_item_group_layout_algorithm.h"
 #include "core/components_ng/pattern/list/list_item_group_pattern.h"
+#include "core/components_ng/render/divider_painter.h"
+#include "core/components_ng/render/node_paint_method.h"
 
 namespace OHOS::Ace::NG {
 struct DividerGroupInfo {
-    int32_t lanes = 1;
-    float crossSize = 0.0f;
-    float constrainStrokeWidth = 0.0f;
-    float halfSpaceWidth = 0.0f;
-    float startMargin = 0.0f;
-    float endMargin = 0.0f;
+  int32_t lanes = 1;
+  float crossSize = 0.0f;
+  float constrainStrokeWidth = 0.0f;
+  float halfSpaceWidth = 0.0f;
+  float startMargin = 0.0f;
+  float endMargin = 0.0f;
 };
 
 class ACE_EXPORT ListItemGroupPaintMethod : public NodePaintMethod {
-    DECLARE_ACE_TYPE(ListItemGroupPaintMethod, NodePaintMethod)
+  DECLARE_ACE_TYPE(ListItemGroupPaintMethod, NodePaintMethod)
 public:
-    ListItemGroupPaintMethod(const V2::ItemDivider& divider, ListItemGroupPaintInfo listItemGroupPaintInfo,
-        ListItemGroupLayoutAlgorithm::PositionMap& itemPosition, const std::set<int32_t>& pressedItem)
-        : divider_(divider), itemPosition_(itemPosition)
-    {
-        vertical_ = listItemGroupPaintInfo.vertical;
-        lanes_ = listItemGroupPaintInfo.lanes;
-        spaceWidth_ = listItemGroupPaintInfo.spaceWidth;
-        laneGutter_ = listItemGroupPaintInfo.laneGutter;
-        totalItemCount_ = listItemGroupPaintInfo.totalItemCount;
-        layoutDirection_ = listItemGroupPaintInfo.layoutDirection;
-        mainSize_ = listItemGroupPaintInfo.mainSize;
-        if (!pressedItem.empty()) {
-            for (auto& child : itemPosition_) {
-                if (pressedItem.find(child.second.id) != pressedItem.end()) {
-                    child.second.isPressed = true;
-                }
-            }
+  ListItemGroupPaintMethod(
+      const V2::ItemDivider &divider,
+      ListItemGroupPaintInfo listItemGroupPaintInfo,
+      ListItemGroupLayoutAlgorithm::PositionMap &itemPosition,
+      const std::set<int32_t> &pressedItem)
+      : divider_(divider), itemPosition_(itemPosition) {
+    vertical_ = listItemGroupPaintInfo.vertical;
+    lanes_ = listItemGroupPaintInfo.lanes;
+    spaceWidth_ = listItemGroupPaintInfo.spaceWidth;
+    laneGutter_ = listItemGroupPaintInfo.laneGutter;
+    totalItemCount_ = listItemGroupPaintInfo.totalItemCount;
+    layoutDirection_ = listItemGroupPaintInfo.layoutDirection;
+    mainSize_ = listItemGroupPaintInfo.mainSize;
+    if (!pressedItem.empty()) {
+      for (auto &child : itemPosition_) {
+        if (pressedItem.find(child.second.id) != pressedItem.end()) {
+          child.second.isPressed = true;
         }
+      }
     }
-    ~ListItemGroupPaintMethod() override = default;
+  }
+  ~ListItemGroupPaintMethod() override = default;
 
-    CanvasDrawFunction GetContentDrawFunction(PaintWrapper* paintWrapper) override;
+  CanvasDrawFunction
+  GetContentDrawFunction(PaintWrapper *paintWrapper) override;
 
-    void PaintDivider(PaintWrapper* paintWrapper, RSCanvas& canvas);
+  void PaintDivider(PaintWrapper *paintWrapper, RSCanvas &canvas);
 
-    void UpdateDividerList(const DividerGroupInfo& dividerInfo,
-        DividerPainter dividerPainter, OffsetF paddingOffset, RSCanvas& canvas);
+  void UpdateDividerList(const DividerGroupInfo &dividerInfo,
+                         DividerPainter dividerPainter, OffsetF paddingOffset,
+                         RSCanvas &canvas);
 
 private:
-    V2::ItemDivider divider_;
-    bool vertical_ = false;
-    int32_t lanes_ = 1;
-    float spaceWidth_ = 0.0f;
-    float laneGutter_ = 0.0f;
-    float fSpacingTotal_ = 0.0f;
-    ListItemGroupLayoutAlgorithm::PositionMap itemPosition_;
-    int32_t totalItemCount_ = 0;
-    TextDirection layoutDirection_ = TextDirection::LTR;
-    float mainSize_ = 0.0f;
+  V2::ItemDivider divider_;
+  bool vertical_ = false;
+  int32_t lanes_ = 1;
+  float spaceWidth_ = 0.0f;
+  float laneGutter_ = 0.0f;
+  float fSpacingTotal_ = 0.0f;
+  ListItemGroupLayoutAlgorithm::PositionMap itemPosition_;
+  int32_t totalItemCount_ = 0;
+  TextDirection layoutDirection_ = TextDirection::LTR;
+  float mainSize_ = 0.0f;
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_LIST_LIST_PAINT_METHOD_H

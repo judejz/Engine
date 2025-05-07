@@ -21,20 +21,20 @@
 
 namespace OHOS::Ace::V2 {
 
-std::unique_ptr<JsonValue> NavigationTitleComposedElement::ToJsonObject() const
-{
-    auto resultJson = InspectorComposedElement::ToJsonObject();
-    return resultJson;
+std::unique_ptr<JsonValue>
+NavigationTitleComposedElement::ToJsonObject() const {
+  auto resultJson = InspectorComposedElement::ToJsonObject();
+  return resultJson;
 }
 
-void NavigationTitleComposedElement::UpdateChildWithSlot(int32_t slot, const RefPtr<Component>& newComponent)
-{
-    auto element = AceType::Claim(this);
-    auto child = GetElementChildBySlot(element, slot);
-    if (!child) {
-        return;
-    }
-    element->UpdateChild(child, newComponent);
+void NavigationTitleComposedElement::UpdateChildWithSlot(
+    int32_t slot, const RefPtr<Component> &newComponent) {
+  auto element = AceType::Claim(this);
+  auto child = GetElementChildBySlot(element, slot);
+  if (!child) {
+    return;
+  }
+  element->UpdateChild(child, newComponent);
 }
 
 } // namespace OHOS::Ace::V2

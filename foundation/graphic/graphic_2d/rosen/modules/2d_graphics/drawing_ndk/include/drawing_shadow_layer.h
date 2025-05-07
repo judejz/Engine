@@ -20,7 +20,8 @@
  * @addtogroup Drawing
  * @{
  *
- * @brief Provides functions such as 2D graphics rendering, text drawing, and image display.
+ * @brief Provides functions such as 2D graphics rendering, text drawing, and
+ * image display.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  *
@@ -31,7 +32,8 @@
 /**
  * @file drawing_shadow_layer.h
  *
- * @brief Declares functions related to the <b>ShadowLayer</b> object in the drawing module.
+ * @brief Declares functions related to the <b>ShadowLayer</b> object in the
+ * drawing module.
  *
  * @library libnative_drawing.so
  * @since 12
@@ -52,21 +54,25 @@ extern "C" {
  * @param x Indicates the offset point on x-axis.
  * @param y Indicates the offset point on y-axis.
  * @param color Indicates the shadow color.
- * @return Returns the pointer to the <b>OH_Drawing_ShadowLayer</b> object created.
+ * @return Returns the pointer to the <b>OH_Drawing_ShadowLayer</b> object
+ * created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_ShadowLayer* OH_Drawing_ShadowLayerCreate(float blurRadius, float x, float y, uint32_t color);
+OH_Drawing_ShadowLayer *OH_Drawing_ShadowLayerCreate(float blurRadius, float x,
+                                                     float y, uint32_t color);
 
 /**
- * @brief Destroys an <b>OH_Drawing_ShadowLayer</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>OH_Drawing_ShadowLayer</b> object and reclaims the
+ * memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_ShadowLayer Indicates the pointer to an <b>OH_Drawing_ShadowLayer</b> object.
+ * @param OH_Drawing_ShadowLayer Indicates the pointer to an
+ * <b>OH_Drawing_ShadowLayer</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_ShadowLayerDestroy(OH_Drawing_ShadowLayer*);
+void OH_Drawing_ShadowLayerDestroy(OH_Drawing_ShadowLayer *);
 
 #ifdef __cplusplus
 }

@@ -22,20 +22,17 @@
 namespace OHOS::Ace::Framework {
 class JSLinearGradient final : public Referenced {
 public:
-    JSLinearGradient() = default;
-    ~JSLinearGradient() override = default;
+  JSLinearGradient() = default;
+  ~JSLinearGradient() override = default;
 
-    static void JSBind(BindingTarget globalObj);
-    static void Constructor(const JSCallbackInfo& args);
-    static void Destructor(JSLinearGradient* jsLinearGradientPtr);
-    std::vector<std::pair<Color, Dimension>> GetGradient()
-    {
-        return gradient_;
-    }
+  static void JSBind(BindingTarget globalObj);
+  static void Constructor(const JSCallbackInfo &args);
+  static void Destructor(JSLinearGradient *jsLinearGradientPtr);
+  std::vector<std::pair<Color, Dimension>> GetGradient() { return gradient_; }
 
 private:
-    std::vector<std::pair<Color, Dimension>> gradient_;
-    ACE_DISALLOW_COPY_AND_MOVE(JSLinearGradient);
+  std::vector<std::pair<Color, Dimension>> gradient_;
+  ACE_DISALLOW_COPY_AND_MOVE(JSLinearGradient);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_LINEAR_GRADIENT_H

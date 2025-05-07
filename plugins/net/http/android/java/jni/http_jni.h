@@ -22,12 +22,12 @@
 namespace OHOS::NetStack::Http {
 class HttpJni {
 public:
-    HttpJni() = default;
-    ~HttpJni() = default;
+  HttpJni() = default;
+  ~HttpJni() = default;
 
-    static bool Register(void* env);
-    static void NativeInit(JNIEnv* env, jobject jobj);
-    static std::string GetCacheDirJni();
+  static bool Register(void *env);
+  static void NativeInit(JNIEnv *env, jobject jobj);
+  static std::string GetCacheDirJni();
 };
-} // OHOS::NetStack::Http
+} // namespace OHOS::NetStack::Http
 #endif

@@ -30,89 +30,112 @@ namespace OHOS::Ace::NG {
 constexpr Dimension DEFAULT_NAV_BAR_WIDTH = 240.0_vp;
 
 class ACE_EXPORT NavigationLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(NavigationLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(NavigationLayoutProperty, LayoutProperty);
 
 public:
-    NavigationLayoutProperty() = default;
+  NavigationLayoutProperty() = default;
 
-    ~NavigationLayoutProperty() override = default;
+  ~NavigationLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto copy = MakeRefPtr<NavigationLayoutProperty>();
-        copy->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        copy->propNavigationMode_ = CloneNavigationMode();
-        copy->propUsrNavigationMode_ = CloneUsrNavigationMode();
-        copy->propNavBarWidth_ = CloneNavBarWidth();
-        copy->propMinNavBarWidth_ = CloneMinNavBarWidth();
-        copy->propMaxNavBarWidth_ = CloneMaxNavBarWidth();
-        copy->propMinContentWidth_ = CloneMinContentWidth();
-        copy->propNavBarPosition_ = CloneNavBarPosition();
-        copy->propHideNavBar_ = CloneHideNavBar();
-        copy->propNoPixMap_ = CloneNoPixMap();
-        copy->propImageSource_ = CloneImageSource();
-        copy->propPixelMap_ = ClonePixelMap();
-        return copy;
+  RefPtr<LayoutProperty> Clone() const override {
+    auto copy = MakeRefPtr<NavigationLayoutProperty>();
+    copy->LayoutProperty::UpdateLayoutProperty(
+        DynamicCast<LayoutProperty>(this));
+    copy->propNavigationMode_ = CloneNavigationMode();
+    copy->propUsrNavigationMode_ = CloneUsrNavigationMode();
+    copy->propNavBarWidth_ = CloneNavBarWidth();
+    copy->propMinNavBarWidth_ = CloneMinNavBarWidth();
+    copy->propMaxNavBarWidth_ = CloneMaxNavBarWidth();
+    copy->propMinContentWidth_ = CloneMinContentWidth();
+    copy->propNavBarPosition_ = CloneNavBarPosition();
+    copy->propHideNavBar_ = CloneHideNavBar();
+    copy->propNoPixMap_ = CloneNoPixMap();
+    copy->propImageSource_ = CloneImageSource();
+    copy->propPixelMap_ = ClonePixelMap();
+    return copy;
+  }
+
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetNavigationMode();
+    ResetUsrNavigationMode();
+    ResetNavBarWidth();
+    ResetMinNavBarWidth();
+    ResetMaxNavBarWidth();
+    ResetMinContentWidth();
+    ResetNavBarPosition();
+    ResetHideNavBar();
+    ResetNoPixMap();
+    ResetImageSource();
+    ResetPixelMap();
+  }
+
+  void ToJsonValue(std::unique_ptr<JsonValue> &json,
+                   const InspectorFilter &filter) const override {
+    LayoutProperty::ToJsonValue(json, filter);
+    /* no fixed attr below, just return */
+    if (filter.IsFastFilter()) {
+      return;
     }
-
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetNavigationMode();
-        ResetUsrNavigationMode();
-        ResetNavBarWidth();
-        ResetMinNavBarWidth();
-        ResetMaxNavBarWidth();
-        ResetMinContentWidth();
-        ResetNavBarPosition();
-        ResetHideNavBar();
-        ResetNoPixMap();
-        ResetImageSource();
-        ResetPixelMap();
+    std::string navBarWidthRange =
+        GetMinNavBarWidthValue(DEFAULT_MIN_NAV_BAR_WIDTH).ToString() + ", " +
+        GetMaxNavBarWidthValue(DEFAULT_MAX_NAV_BAR_WIDTH).ToString();
+    json->PutExtAttr(
+        "navBarWidth",
+        GetNavBarWidthValue(DEFAULT_NAV_BAR_WIDTH).ToString().c_str(), filter);
+    json->PutExtAttr("navBarWidthRange", navBarWidthRange.c_str(), filter);
+    json->PutExtAttr(
+        "minContentWidth",
+        GetMinContentWidthValue(DEFAULT_MIN_CONTENT_WIDTH).ToString().c_str(),
+        filter);
+    json->PutExtAttr("navBarPosition",
+                     GetNavBarPosition().value_or(NavBarPosition::START) ==
+                             NavBarPosition::START
+                         ? "NavBarPosition.Start"
+                         : "NavBarPosition.End",
+                     filter);
+    static const std::array<std::string, 3> NAVIGATION_MODE_TO_STRING = {
+        "NavigationMode.STACK",
+        "NavigationMode.SPLIT",
+        "NavigationMode.AUTO",
+    };
+    json->PutExtAttr(
+        "mode",
+        NAVIGATION_MODE_TO_STRING
+            .at(static_cast<int32_t>(
+                GetUsrNavigationMode().value_or(NavigationMode::AUTO)))
+            .c_str(),
+        filter);
+    json->PutExtAttr("hideNavBar", GetHideNavBarValue(false), filter);
+    if (HasImageSource()) {
+      json->PutExtAttr("backButtonIcon", GetImageSourceValue().GetSrc().c_str(),
+                       filter);
     }
+  }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
-    {
-        LayoutProperty::ToJsonValue(json, filter);
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        std::string navBarWidthRange = GetMinNavBarWidthValue(DEFAULT_MIN_NAV_BAR_WIDTH).ToString() + ", " +
-                                       GetMaxNavBarWidthValue(DEFAULT_MAX_NAV_BAR_WIDTH).ToString();
-        json->PutExtAttr("navBarWidth", GetNavBarWidthValue(DEFAULT_NAV_BAR_WIDTH).ToString().c_str(), filter);
-        json->PutExtAttr("navBarWidthRange", navBarWidthRange.c_str(), filter);
-        json->PutExtAttr("minContentWidth",
-            GetMinContentWidthValue(DEFAULT_MIN_CONTENT_WIDTH).ToString().c_str(), filter);
-        json->PutExtAttr("navBarPosition", GetNavBarPosition().value_or(NavBarPosition::START) == NavBarPosition::START
-                                        ? "NavBarPosition.Start"
-                                        : "NavBarPosition.End", filter);
-        static const std::array<std::string, 3> NAVIGATION_MODE_TO_STRING = {
-            "NavigationMode.STACK",
-            "NavigationMode.SPLIT",
-            "NavigationMode.AUTO",
-        };
-        json->PutExtAttr("mode",
-            NAVIGATION_MODE_TO_STRING.at(static_cast<int32_t>(GetUsrNavigationMode().value_or(NavigationMode::AUTO)))
-                .c_str(), filter);
-        json->PutExtAttr("hideNavBar", GetHideNavBarValue(false), filter);
-        if (HasImageSource()) {
-            json->PutExtAttr("backButtonIcon", GetImageSourceValue().GetSrc().c_str(), filter);
-        }
-    }
-
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(NavigationMode, NavigationMode, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(UsrNavigationMode, NavigationMode, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(NavBarWidth, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(MinNavBarWidth, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(MaxNavBarWidth, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(MinContentWidth, Dimension, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(NavBarPosition, NavBarPosition, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(HideNavBar, bool, PROPERTY_UPDATE_MEASURE);
-    // back button icon
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(NoPixMap, bool, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ImageSource, ImageSourceInfo, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PixelMap, RefPtr<PixelMap>, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(NavigationMode, NavigationMode,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(UsrNavigationMode, NavigationMode,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(NavBarWidth, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(MinNavBarWidth, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(MaxNavBarWidth, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(MinContentWidth, Dimension,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(NavBarPosition, NavBarPosition,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(HideNavBar, bool,
+                                         PROPERTY_UPDATE_MEASURE);
+  // back button icon
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(NoPixMap, bool,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ImageSource, ImageSourceInfo,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PixelMap, RefPtr<PixelMap>,
+                                         PROPERTY_UPDATE_MEASURE);
 };
 
 } // namespace OHOS::Ace::NG

@@ -28,22 +28,28 @@ struct ComponentInfo;
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT AccessibilityManagerImpl : public AccessibilityNodeManager {
-    DECLARE_ACE_TYPE(AccessibilityManagerImpl, AccessibilityNodeManager);
+  DECLARE_ACE_TYPE(AccessibilityManagerImpl, AccessibilityNodeManager);
 
 public:
-    AccessibilityManagerImpl() = default;
-    ~AccessibilityManagerImpl() override = default;
-    bool GetAllComponents(NodeId nodeID, OHOS::Ace::Platform::ComponentInfo& rootComponent);
+  AccessibilityManagerImpl() = default;
+  ~AccessibilityManagerImpl() override = default;
+  bool GetAllComponents(NodeId nodeID,
+                        OHOS::Ace::Platform::ComponentInfo &rootComponent);
 
 protected:
-    void DumpHandleEvent(const std::vector<std::string>& params) override;
-    void DumpProperty(const std::vector<std::string>& params) override;
-    void DumpTree(int32_t depth, int64_t nodeID, bool isDumpSimplify = false) override;
+  void DumpHandleEvent(const std::vector<std::string> &params) override;
+  void DumpProperty(const std::vector<std::string> &params) override;
+  void DumpTree(int32_t depth, int64_t nodeID,
+                bool isDumpSimplify = false) override;
 
 private:
-    RefPtr<NG::PipelineContext> FindPipelineByElementId(const int32_t elementId, RefPtr<NG::FrameNode>& node);
-    RefPtr<NG::FrameNode> FindNodeFromPipeline(const WeakPtr<PipelineBase>& context, const int32_t elementId);
-    bool ExecuteActionNG(int32_t elementId, AceAction action, const RefPtr<PipelineBase>& context);
+  RefPtr<NG::PipelineContext>
+  FindPipelineByElementId(const int32_t elementId, RefPtr<NG::FrameNode> &node);
+  RefPtr<NG::FrameNode>
+  FindNodeFromPipeline(const WeakPtr<PipelineBase> &context,
+                       const int32_t elementId);
+  bool ExecuteActionNG(int32_t elementId, AceAction action,
+                       const RefPtr<PipelineBase> &context);
 };
 
 } // namespace OHOS::Ace::Framework

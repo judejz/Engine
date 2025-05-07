@@ -21,19 +21,19 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
-using VectorFloat64Ptr = void*;
-using VectorInt32Ptr = void*;
+using VectorFloat64Ptr = void *;
+using VectorInt32Ptr = void *;
 
 extern "C" {
 struct FFIAtCViewPort {
-    int32_t unitX;
-    int32_t unitY;
-    int32_t unitWidth;
-    int32_t unitHeight;
-    double x;
-    double y;
-    double width;
-    double height;
+  int32_t unitX;
+  int32_t unitY;
+  int32_t unitWidth;
+  int32_t unitHeight;
+  double x;
+  double y;
+  double width;
+  double height;
 };
 
 CJ_EXPORT void FfiOHOSAceFrameworkShapeCreate();
@@ -42,23 +42,37 @@ CJ_EXPORT void FfiOHOSAceFrameworkShapeSetViewPort(FFIAtCViewPort viewPort);
 CJ_EXPORT void FfiOHOSAceFrameworkShapeSetFill(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkShapeSetFillOpacity(double fillOpacity);
 CJ_EXPORT void FfiOHOSAceFrameworkShapeSetStroke(uint32_t color);
-CJ_EXPORT void FfiOHOSAceFrameworkShapeSetStrokeDashArray(VectorFloat64Ptr vecValue, VectorInt32Ptr vecUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkShapeSetStrokeDashOffset(double offset, int32_t offsetUnit);
+CJ_EXPORT void
+FfiOHOSAceFrameworkShapeSetStrokeDashArray(VectorFloat64Ptr vecValue,
+                                           VectorInt32Ptr vecUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkShapeSetStrokeDashOffset(double offset,
+                                                           int32_t offsetUnit);
 CJ_EXPORT void FfiOHOSAceFrameworkShapeSetStrokeLineCap(int32_t lineCap);
 CJ_EXPORT void FfiOHOSAceFrameworkShapeSetStrokeLineJoin(int32_t lineJoin);
 CJ_EXPORT void FfiOHOSAceFrameworkShapeSetStrokeMiterLimit(double miterLimit);
 CJ_EXPORT void FfiOHOSAceFrameworkShapeSetStrokeOpacity(double strokeOpacity);
-CJ_EXPORT void FfiOHOSAceFrameworkShapeSetStrokeWidth(double strokeWidth, int32_t widthUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkShapeSetStrokeWidth(double strokeWidth,
+                                                      int32_t widthUnit);
 CJ_EXPORT void FfiOHOSAceFrameworkShapeSetAntiAlias(bool antiAlias);
-CJ_EXPORT void FfiOHOSAceFrameworkShapeSetMesh(VectorFloat64Ptr vecValue, uint32_t column, uint32_t row);
+CJ_EXPORT void FfiOHOSAceFrameworkShapeSetMesh(VectorFloat64Ptr vecValue,
+                                               uint32_t column, uint32_t row);
 CJ_EXPORT void FfiOHOSAceFrameworkShapeSetWidth(double width, int32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkShapeSetHeight(double height, int32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkShapeSetSize(double width, int32_t widthUnit, double height, int32_t heightUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkShapeSetInsWidth(int64_t shapeId, double value, int32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkShapeSetInsHeight(int64_t shapeId, double value, int32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkShapeSetInsSize(
-    int64_t shapeId, double width, int32_t widthUnit, double height, int32_t heightUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkShapeSetInsOffset(int64_t shapeId, double x, int32_t xUnit, double y, int32_t yUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkShapeSetInsFill(int64_t shapeId, uint32_t color);
+CJ_EXPORT void FfiOHOSAceFrameworkShapeSetSize(double width, int32_t widthUnit,
+                                               double height,
+                                               int32_t heightUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkShapeSetInsWidth(int64_t shapeId,
+                                                   double value, int32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkShapeSetInsHeight(int64_t shapeId,
+                                                    double value, int32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkShapeSetInsSize(int64_t shapeId, double width,
+                                                  int32_t widthUnit,
+                                                  double height,
+                                                  int32_t heightUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkShapeSetInsOffset(int64_t shapeId, double x,
+                                                    int32_t xUnit, double y,
+                                                    int32_t yUnit);
+CJ_EXPORT void FfiOHOSAceFrameworkShapeSetInsFill(int64_t shapeId,
+                                                  uint32_t color);
 };
 #endif

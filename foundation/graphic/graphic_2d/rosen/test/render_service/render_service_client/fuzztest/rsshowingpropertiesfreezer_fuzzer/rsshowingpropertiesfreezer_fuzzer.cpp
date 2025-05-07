@@ -24,777 +24,736 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-const uint8_t* g_data = nullptr;
+const uint8_t *g_data = nullptr;
 size_t g_size = 0;
 size_t g_pos;
 } // namespace
 
 /*
- * describe: get data from outside untrusted data(g_data) which size is according to sizeof(T)
- * tips: only support basic type
+ * describe: get data from outside untrusted data(g_data) which size is
+ * according to sizeof(T) tips: only support basic type
  */
-template<class T>
-T GetData()
-{
-    T object {};
-    size_t objectSize = sizeof(object);
-    if (g_data == nullptr || objectSize > g_size - g_pos) {
-        return object;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-    if (ret != EOK) {
-        return {};
-    }
-    g_pos += objectSize;
+template <class T> T GetData() {
+  T object{};
+  size_t objectSize = sizeof(object);
+  if (g_data == nullptr || objectSize > g_size - g_pos) {
     return object;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+  if (ret != EOK) {
+    return {};
+  }
+  g_pos += objectSize;
+  return object;
 }
 
-bool DoGetBounds(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetBounds(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetBounds();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetBounds();
 
-    return true;
+  return true;
 }
 
-bool DoGetFrame(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetFrame(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetFrame();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetFrame();
 
-    return true;
+  return true;
 }
 
-bool DoGetPositionZ(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetPositionZ(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetPositionZ();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetPositionZ();
 
-    return true;
+  return true;
 }
 
-bool DoGetPivot(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetPivot(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetPivot();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetPivot();
 
-    return true;
+  return true;
 }
 
-bool DoGetPivotZ(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetPivotZ(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetPivotZ();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetPivotZ();
 
-    return true;
+  return true;
 }
 
-bool DoGetQuaternion(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetQuaternion(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetQuaternion();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetQuaternion();
 
-    return true;
+  return true;
 }
 
-bool DoGetRotation(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetRotation(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetRotation();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetRotation();
 
-    return true;
+  return true;
 }
 
-bool DoGetRotationX(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetRotationX(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetRotationX();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetRotationX();
 
-    return true;
+  return true;
 }
 
-bool DoGetRotationY(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetRotationY(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetRotationY();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetRotationY();
 
-    return true;
+  return true;
 }
 
-bool DoGetCameraDistance(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetCameraDistance(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetCameraDistance();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetCameraDistance();
 
-    return true;
+  return true;
 }
 
-bool DoGetTranslate(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetTranslate(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetTranslate();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetTranslate();
 
-    return true;
+  return true;
 }
 
-bool DoGetTranslateZ(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetTranslateZ(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetTranslateZ();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetTranslateZ();
 
-    return true;
+  return true;
 }
 
-bool DoGetScale(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetScale(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetScale();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetScale();
 
-    return true;
+  return true;
 }
 
-bool DoGetSkew(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetSkew(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetSkew();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetSkew();
 
-    return true;
+  return true;
 }
 
-bool DoGetPersp(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetPersp(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetPersp();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetPersp();
 
-    return true;
+  return true;
 }
 
-bool DoGetAlpha(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetAlpha(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetAlpha();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetAlpha();
 
-    return true;
+  return true;
 }
 
-bool DoGetCornerRadius(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetCornerRadius(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetCornerRadius();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetCornerRadius();
 
-    return true;
+  return true;
 }
 
-bool DoGetForegroundColor(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetForegroundColor(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetForegroundColor();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetForegroundColor();
 
-    return true;
+  return true;
 }
 
-bool DoGetBackgroundColor(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetBackgroundColor(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetBackgroundColor();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetBackgroundColor();
 
-    return true;
+  return true;
 }
 
-bool DoGetSurfaceBgColor(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetSurfaceBgColor(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetSurfaceBgColor();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetSurfaceBgColor();
 
-    return true;
+  return true;
 }
 
-bool DoGetBgImageWidth(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetBgImageWidth(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetBgImageWidth();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetBgImageWidth();
 
-    return true;
+  return true;
 }
 
-bool DoGetBgImageHeight(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetBgImageHeight(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetBgImageHeight();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetBgImageHeight();
 
-    return true;
+  return true;
 }
 
-bool DoGetBgImagePositionX(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetBgImagePositionX(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetBgImagePositionX();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetBgImagePositionX();
 
-    return true;
+  return true;
 }
 
-bool DoGetBgImagePositionY(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetBgImagePositionY(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetBgImagePositionY();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetBgImagePositionY();
 
-    return true;
+  return true;
 }
 
-bool DoGetBorderColor(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetBorderColor(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetBorderColor();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetBorderColor();
 
-    return true;
+  return true;
 }
 
-bool DoGetBorderWidth(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetBorderWidth(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetBorderWidth();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetBorderWidth();
 
-    return true;
+  return true;
 }
 
-bool DoGetBackgroundFilter(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetBackgroundFilter(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetBackgroundFilter();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetBackgroundFilter();
 
-    return true;
+  return true;
 }
 
-bool DoGetFilter(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetFilter(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetFilter();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetFilter();
 
-    return true;
+  return true;
 }
 
-bool DoGetShadowColor(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetShadowColor(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetShadowColor();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetShadowColor();
 
-    return true;
+  return true;
 }
 
-bool DoGetShadowOffsetX(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetShadowOffsetX(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetShadowOffsetX();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetShadowOffsetX();
 
-    return true;
+  return true;
 }
 
-bool DoGetShadowOffsetY(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetShadowOffsetY(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetShadowOffsetY();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetShadowOffsetY();
 
-    return true;
+  return true;
 }
 
-bool DoGetShadowAlpha(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetShadowAlpha(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetShadowAlpha();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetShadowAlpha();
 
-    return true;
+  return true;
 }
 
-bool DoGetShadowElevation(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetShadowElevation(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetShadowElevation();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetShadowElevation();
 
-    return true;
+  return true;
 }
 
-bool DoGetShadowRadius(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetShadowRadius(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetShadowRadius();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetShadowRadius();
 
-    return true;
+  return true;
 }
 
-bool DoGetSpherizeDegree(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetSpherizeDegree(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetSpherizeDegree();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetSpherizeDegree();
 
-    return true;
+  return true;
 }
 
-bool DoGetLightUpEffectDegree(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetLightUpEffectDegree(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetLightUpEffectDegree();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetLightUpEffectDegree();
 
-    return true;
+  return true;
 }
 
-bool DoGetDynamicDimDegree(const uint8_t* data, size_t size)
-{
-    if (data == nullptr) {
-        return false;
-    }
+bool DoGetDynamicDimDegree(const uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return false;
+  }
 
-    // initialize
-    g_data = data;
-    g_size = size;
-    g_pos = 0;
+  // initialize
+  g_data = data;
+  g_size = size;
+  g_pos = 0;
 
-    // test
-    NodeId id = GetData<NodeId>();
-    RSShowingPropertiesFreezer showingPropertiesFreezer(id);
-    showingPropertiesFreezer.GetDynamicDimDegree();
+  // test
+  NodeId id = GetData<NodeId>();
+  RSShowingPropertiesFreezer showingPropertiesFreezer(id);
+  showingPropertiesFreezer.GetDynamicDimDegree();
 
-    return true;
+  return true;
 }
 } // namespace Rosen
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Rosen::DoGetBounds(data, size);
-    OHOS::Rosen::DoGetFrame(data, size);
-    OHOS::Rosen::DoGetPositionZ(data, size);
-    OHOS::Rosen::DoGetPivot(data, size);
-    OHOS::Rosen::DoGetPivotZ(data, size);
-    OHOS::Rosen::DoGetQuaternion(data, size);
-    OHOS::Rosen::DoGetRotation(data, size);
-    OHOS::Rosen::DoGetRotationX(data, size);
-    OHOS::Rosen::DoGetRotationY(data, size);
-    OHOS::Rosen::DoGetCameraDistance(data, size);
-    OHOS::Rosen::DoGetTranslate(data, size);
-    OHOS::Rosen::DoGetTranslateZ(data, size);
-    OHOS::Rosen::DoGetScale(data, size);
-    OHOS::Rosen::DoGetSkew(data, size);
-    OHOS::Rosen::DoGetPersp(data, size);
-    OHOS::Rosen::DoGetAlpha(data, size);
-    OHOS::Rosen::DoGetCornerRadius(data, size);
-    OHOS::Rosen::DoGetForegroundColor(data, size);
-    OHOS::Rosen::DoGetBackgroundColor(data, size);
-    OHOS::Rosen::DoGetSurfaceBgColor(data, size);
-    OHOS::Rosen::DoGetBgImageWidth(data, size);
-    OHOS::Rosen::DoGetBgImageHeight(data, size);
-    OHOS::Rosen::DoGetBgImagePositionX(data, size);
-    OHOS::Rosen::DoGetBgImagePositionY(data, size);
-    OHOS::Rosen::DoGetBorderColor(data, size);
-    OHOS::Rosen::DoGetBorderWidth(data, size);
-    OHOS::Rosen::DoGetBackgroundFilter(data, size);
-    OHOS::Rosen::DoGetFilter(data, size);
-    OHOS::Rosen::DoGetShadowColor(data, size);
-    OHOS::Rosen::DoGetShadowOffsetX(data, size);
-    OHOS::Rosen::DoGetShadowOffsetY(data, size);
-    OHOS::Rosen::DoGetShadowAlpha(data, size);
-    OHOS::Rosen::DoGetShadowElevation(data, size);
-    OHOS::Rosen::DoGetShadowRadius(data, size);
-    OHOS::Rosen::DoGetSpherizeDegree(data, size);
-    OHOS::Rosen::DoGetLightUpEffectDegree(data, size);
-    OHOS::Rosen::DoGetDynamicDimDegree(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Rosen::DoGetBounds(data, size);
+  OHOS::Rosen::DoGetFrame(data, size);
+  OHOS::Rosen::DoGetPositionZ(data, size);
+  OHOS::Rosen::DoGetPivot(data, size);
+  OHOS::Rosen::DoGetPivotZ(data, size);
+  OHOS::Rosen::DoGetQuaternion(data, size);
+  OHOS::Rosen::DoGetRotation(data, size);
+  OHOS::Rosen::DoGetRotationX(data, size);
+  OHOS::Rosen::DoGetRotationY(data, size);
+  OHOS::Rosen::DoGetCameraDistance(data, size);
+  OHOS::Rosen::DoGetTranslate(data, size);
+  OHOS::Rosen::DoGetTranslateZ(data, size);
+  OHOS::Rosen::DoGetScale(data, size);
+  OHOS::Rosen::DoGetSkew(data, size);
+  OHOS::Rosen::DoGetPersp(data, size);
+  OHOS::Rosen::DoGetAlpha(data, size);
+  OHOS::Rosen::DoGetCornerRadius(data, size);
+  OHOS::Rosen::DoGetForegroundColor(data, size);
+  OHOS::Rosen::DoGetBackgroundColor(data, size);
+  OHOS::Rosen::DoGetSurfaceBgColor(data, size);
+  OHOS::Rosen::DoGetBgImageWidth(data, size);
+  OHOS::Rosen::DoGetBgImageHeight(data, size);
+  OHOS::Rosen::DoGetBgImagePositionX(data, size);
+  OHOS::Rosen::DoGetBgImagePositionY(data, size);
+  OHOS::Rosen::DoGetBorderColor(data, size);
+  OHOS::Rosen::DoGetBorderWidth(data, size);
+  OHOS::Rosen::DoGetBackgroundFilter(data, size);
+  OHOS::Rosen::DoGetFilter(data, size);
+  OHOS::Rosen::DoGetShadowColor(data, size);
+  OHOS::Rosen::DoGetShadowOffsetX(data, size);
+  OHOS::Rosen::DoGetShadowOffsetY(data, size);
+  OHOS::Rosen::DoGetShadowAlpha(data, size);
+  OHOS::Rosen::DoGetShadowElevation(data, size);
+  OHOS::Rosen::DoGetShadowRadius(data, size);
+  OHOS::Rosen::DoGetSpherizeDegree(data, size);
+  OHOS::Rosen::DoGetLightUpEffectDegree(data, size);
+  OHOS::Rosen::DoGetDynamicDimDegree(data, size);
+  return 0;
 }
-

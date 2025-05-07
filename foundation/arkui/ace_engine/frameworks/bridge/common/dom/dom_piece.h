@@ -25,20 +25,20 @@
 namespace OHOS::Ace::Framework {
 
 class DOMPiece final : public DOMNode {
-    DECLARE_ACE_TYPE(DOMPiece, DOMNode);
+  DECLARE_ACE_TYPE(DOMPiece, DOMNode);
 
 public:
-    DOMPiece(NodeId id, const std::string& nodeName);
-    ~DOMPiece() override = default;
+  DOMPiece(NodeId id, const std::string &nodeName);
+  ~DOMPiece() override = default;
 
-    RefPtr<Component> GetSpecializedComponent() override;
+  RefPtr<Component> GetSpecializedComponent() override;
 
 protected:
-    void PrepareSpecializedComponent() override;
-    void ResetInitializedStyle() override;
+  void PrepareSpecializedComponent() override;
+  void ResetInitializedStyle() override;
 
 private:
-    RefPtr<PieceComponent> pieceChild_;
+  RefPtr<PieceComponent> pieceChild_;
 };
 
 } // namespace OHOS::Ace::Framework

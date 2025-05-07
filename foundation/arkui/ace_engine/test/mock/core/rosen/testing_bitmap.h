@@ -26,58 +26,51 @@ class TestingImageInfo;
 typedef uint32_t ColorQuad;
 
 enum ColorType {
-    COLORTYPE_UNKNOWN = 0,
-    COLORTYPE_ALPHA_8,
-    COLORTYPE_RGB_565,
-    COLORTYPE_ARGB_4444,
-    COLORTYPE_RGBA_8888,
-    COLORTYPE_BGRA_8888,
+  COLORTYPE_UNKNOWN = 0,
+  COLORTYPE_ALPHA_8,
+  COLORTYPE_RGB_565,
+  COLORTYPE_ARGB_4444,
+  COLORTYPE_RGBA_8888,
+  COLORTYPE_BGRA_8888,
 };
 
 enum AlphaType {
-    ALPHATYPE_UNKNOWN = 0,
-    ALPHATYPE_OPAQUE,
-    ALPHATYPE_PREMUL,
-    ALPHATYPE_UNPREMUL,
+  ALPHATYPE_UNKNOWN = 0,
+  ALPHATYPE_OPAQUE,
+  ALPHATYPE_PREMUL,
+  ALPHATYPE_UNPREMUL,
 };
 
 struct BitmapFormat {
-    ColorType colorType;
-    AlphaType alphaType;
+  ColorType colorType;
+  AlphaType alphaType;
 };
 
 class TestingBitmap {
 public:
-    TestingBitmap() = default;
-    ~TestingBitmap() = default;
+  TestingBitmap() = default;
+  ~TestingBitmap() = default;
 
-    virtual void* GetPixels()
-    {
-        return nullptr;
-    }
+  virtual void *GetPixels() { return nullptr; }
 
-    void SetPixels(void* pixel) {}
+  void SetPixels(void *pixel) {}
 
-    void ClearWithColor(const ColorQuad& color) const {}
-    size_t ComputeByteSize() const
-    {
-        return 0;
-    }
+  void ClearWithColor(const ColorQuad &color) const {}
+  size_t ComputeByteSize() const { return 0; }
 
-    bool ExtractSubset(TestingBitmap& dst, const TestingRect& subset) const
-    {
-        return false;
-    }
+  bool ExtractSubset(TestingBitmap &dst, const TestingRect &subset) const {
+    return false;
+  }
 
-    bool ReadPixels(
-        const TestingImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes, int32_t srcX, int32_t srcY) const
-    {
-        return false;
-    }
+  bool ReadPixels(const TestingImageInfo &dstInfo, void *dstPixels,
+                  size_t dstRowBytes, int32_t srcX, int32_t srcY) const {
+    return false;
+  }
 
-    void Free() {}
+  void Free() {}
 
-    virtual void Build(const int width, const int height, const BitmapFormat& format) {}
+  virtual void Build(const int width, const int height,
+                     const BitmapFormat &format) {}
 };
 } // namespace OHOS::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_BITMAP_H

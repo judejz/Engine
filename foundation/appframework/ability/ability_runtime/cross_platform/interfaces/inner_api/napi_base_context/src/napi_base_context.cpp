@@ -18,23 +18,21 @@
 namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {
-napi_status IsStageContext(napi_env env, napi_value object, bool& stageMode)
-{
-    stageMode = true;
-    return napi_ok;
+napi_status IsStageContext(napi_env env, napi_value object, bool &stageMode) {
+  stageMode = true;
+  return napi_ok;
 }
 
-std::shared_ptr<Context> GetStageModeContext(napi_env env, napi_value object)
-{
-    void* wrapped = nullptr;
-    napi_status ret = napi_unwrap(env, object, &wrapped);
-    if (ret != napi_ok) {
-        return nullptr;
-    }
+std::shared_ptr<Context> GetStageModeContext(napi_env env, napi_value object) {
+  void *wrapped = nullptr;
+  napi_status ret = napi_unwrap(env, object, &wrapped);
+  if (ret != napi_ok) {
+    return nullptr;
+  }
 
-    auto weakContext = static_cast<std::weak_ptr<Context>*>(wrapped);
-    return weakContext != nullptr ? weakContext->lock() : nullptr;
+  auto weakContext = static_cast<std::weak_ptr<Context> *>(wrapped);
+  return weakContext != nullptr ? weakContext->lock() : nullptr;
 }
-}  // namespace Platform
-}  // namespace AbilityRuntime
-}  // namespace OHOS
+} // namespace Platform
+} // namespace AbilityRuntime
+} // namespace OHOS

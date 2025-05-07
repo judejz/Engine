@@ -28,42 +28,37 @@ namespace OHOS::Ace::NG {
 class CustomNodeBase;
 // record config changes for recyled node.
 struct RecycleNodeState {
-    ConfigurationChange config;
-    WeakPtr<CustomNodeBase> node;
-    void MergeConfig(const ConfigurationChange& cfg)
-    {
-        config.MergeConfig(cfg);
-    }
-    RecycleNodeState(WeakPtr<CustomNodeBase>&& n) : node(std::move(n)) {}
+  ConfigurationChange config;
+  WeakPtr<CustomNodeBase> node;
+  void MergeConfig(const ConfigurationChange &cfg) { config.MergeConfig(cfg); }
+  RecycleNodeState(WeakPtr<CustomNodeBase> &&n) : node(std::move(n)) {}
 };
 // record recycled node id and mark recycle state
 struct RecycleNodeInfo {
-    int32_t elemtId = -1;
-    bool hasBeenRecyled = false;
-    void Recycle(int32_t id)
-    {
-        elemtId = id;
-        hasBeenRecyled = true;
-    }
-    void Reuse()
-    {
-        elemtId = -1;
-        hasBeenRecyled = false;
-    }
+  int32_t elemtId = -1;
+  bool hasBeenRecyled = false;
+  void Recycle(int32_t id) {
+    elemtId = id;
+    hasBeenRecyled = true;
+  }
+  void Reuse() {
+    elemtId = -1;
+    hasBeenRecyled = false;
+  }
 };
 class RecycleManager {
 public:
-    static void Push(int32_t elmtId, WeakPtr<CustomNodeBase>&& node);
-    static void Pop(int32_t elmtId);
-    static void Erase(int32_t elmtId);
-    static void Notify(const ConfigurationChange& config);
+  static void Push(int32_t elmtId, WeakPtr<CustomNodeBase> &&node);
+  static void Pop(int32_t elmtId);
+  static void Erase(int32_t elmtId);
+  static void Notify(const ConfigurationChange &config);
 
 private:
-    void PushNode(int32_t elmtId, WeakPtr<CustomNodeBase>&& node);
-    void PopNode(int32_t elmtId);
-    void EraseNode(int32_t elmtId);
-    void NotifyConfigurationChange(const ConfigurationChange& config);
-    std::unordered_map<int32_t, std::unique_ptr<RecycleNodeState>> recyclePool_;
+  void PushNode(int32_t elmtId, WeakPtr<CustomNodeBase> &&node);
+  void PopNode(int32_t elmtId);
+  void EraseNode(int32_t elmtId);
+  void NotifyConfigurationChange(const ConfigurationChange &config);
+  std::unordered_map<int32_t, std::unique_ptr<RecycleNodeState>> recyclePool_;
 };
 } // namespace OHOS::Ace::NG
 

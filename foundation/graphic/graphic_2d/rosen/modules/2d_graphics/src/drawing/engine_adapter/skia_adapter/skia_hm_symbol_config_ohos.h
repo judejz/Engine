@@ -26,17 +26,20 @@ namespace Drawing {
 
 class SkiaHmSymbolConfigOhos {
 public:
-    static DrawingSymbolLayersGroups GetSymbolLayersGroups(uint16_t glyphId);
+  static DrawingSymbolLayersGroups GetSymbolLayersGroups(uint16_t glyphId);
 
-    static std::vector<std::vector<DrawingPiecewiseParameter>> GetGroupParameters(
-        DrawingAnimationType type, uint16_t groupSum, uint16_t animationMode = 0,
-        DrawingCommonSubType commonSubType = DrawingCommonSubType::DOWN);
+  static std::vector<std::vector<DrawingPiecewiseParameter>> GetGroupParameters(
+      DrawingAnimationType type, uint16_t groupSum, uint16_t animationMode = 0,
+      DrawingCommonSubType commonSubType = DrawingCommonSubType::DOWN);
+
 private:
-    static DrawingAnimationSetting ConvertToDrawingAnimationSetting(AnimationSetting setting);
+  static DrawingAnimationSetting
+  ConvertToDrawingAnimationSetting(AnimationSetting setting);
 
-    static DrawingRenderGroup ConvertToDrawingRenderGroup(RenderGroup group);
+  static DrawingRenderGroup ConvertToDrawingRenderGroup(RenderGroup group);
 
-    static std::vector<DrawingGroupInfo> ConvertToDrawingGroupInfo(std::vector<GroupInfo> infos);
+  static std::vector<DrawingGroupInfo>
+  ConvertToDrawingGroupInfo(std::vector<GroupInfo> infos);
 };
 
 } // namespace Drawing

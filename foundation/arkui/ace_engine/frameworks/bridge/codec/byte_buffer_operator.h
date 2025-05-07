@@ -29,141 +29,92 @@ namespace OHOS::Ace::Framework {
 
 class ByteBufferReader final {
 public:
-    explicit ByteBufferReader(const std::vector<uint8_t>& buffer) : buffer_(buffer) {}
-    ~ByteBufferReader() = default;
+  explicit ByteBufferReader(const std::vector<uint8_t> &buffer)
+      : buffer_(buffer) {}
+  ~ByteBufferReader() = default;
 
-    bool ReadData(uint8_t& value) const
-    {
-        return ReadValue(value);
-    }
-    bool ReadData(int32_t& value) const
-    {
-        return ReadValue(value);
-    }
-    bool ReadData(int64_t& value) const
-    {
-        return ReadValue(value);
-    }
-    bool ReadData(double& value) const
-    {
-        return ReadValue(value);
-    }
-    bool ReadData(std::string& value) const
-    {
-        return ReadArray(value);
-    }
+  bool ReadData(uint8_t &value) const { return ReadValue(value); }
+  bool ReadData(int32_t &value) const { return ReadValue(value); }
+  bool ReadData(int64_t &value) const { return ReadValue(value); }
+  bool ReadData(double &value) const { return ReadValue(value); }
+  bool ReadData(std::string &value) const { return ReadArray(value); }
 
-    bool ReadData(std::vector<int8_t>& dst) const
-    {
-        return ReadArray(dst);
-    }
-    bool ReadData(std::vector<int16_t>& dst) const
-    {
-        return ReadArray(dst);
-    }
-    bool ReadData(std::vector<int32_t>& dst) const
-    {
-        return ReadArray(dst);
-    }
+  bool ReadData(std::vector<int8_t> &dst) const { return ReadArray(dst); }
+  bool ReadData(std::vector<int16_t> &dst) const { return ReadArray(dst); }
+  bool ReadData(std::vector<int32_t> &dst) const { return ReadArray(dst); }
 
-    bool ReadData(std::map<std::string, std::string>& dst) const;
-    bool ReadData(std::set<std::string>& dst) const;
+  bool ReadData(std::map<std::string, std::string> &dst) const;
+  bool ReadData(std::set<std::string> &dst) const;
 
 private:
-    template<class T>
-    bool ReadValue(T& value) const
-    {
-        if (readPos_ + sizeof(T) > buffer_.size()) {
-            LOGW("Exceed buffer size, readPos = %{public}u, buffer size = %{public}zu", readPos_, buffer_.size());
-            return false;
-        }
-        value = *reinterpret_cast<const T*>(buffer_.data() + readPos_);
-        readPos_ += sizeof(T);
-        return true;
+  template <class T> bool ReadValue(T &value) const {
+    if (readPos_ + sizeof(T) > buffer_.size()) {
+      LOGW(
+          "Exceed buffer size, readPos = %{public}u, buffer size = %{public}zu",
+          readPos_, buffer_.size());
+      return false;
     }
+    value = *reinterpret_cast<const T *>(buffer_.data() + readPos_);
+    readPos_ += sizeof(T);
+    return true;
+  }
 
-    template<class T>
-    bool ReadArray(T& dst) const
-    {
-        int32_t length = -1;
-        if (!ReadData(length) || length < 0 ||
-            readPos_ + static_cast<uint32_t>(sizeof(typename T::value_type) * length) > buffer_.size()) {
-            LOGW("Could not read array length or array length is invalid");
-            return false;
-        }
-        auto data = reinterpret_cast<const typename T::value_type*>(buffer_.data() + readPos_);
-        dst.assign(data, data + length);
-        readPos_ += static_cast<uint32_t>(sizeof(typename T::value_type) * length);
-        return true;
+  template <class T> bool ReadArray(T &dst) const {
+    int32_t length = -1;
+    if (!ReadData(length) || length < 0 ||
+        readPos_ +
+                static_cast<uint32_t>(sizeof(typename T::value_type) * length) >
+            buffer_.size()) {
+      LOGW("Could not read array length or array length is invalid");
+      return false;
     }
+    auto data = reinterpret_cast<const typename T::value_type *>(
+        buffer_.data() + readPos_);
+    dst.assign(data, data + length);
+    readPos_ += static_cast<uint32_t>(sizeof(typename T::value_type) * length);
+    return true;
+  }
 
-    const std::vector<uint8_t>& buffer_;
-    mutable uint32_t readPos_ = 0;
+  const std::vector<uint8_t> &buffer_;
+  mutable uint32_t readPos_ = 0;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ByteBufferReader);
+  ACE_DISALLOW_COPY_AND_MOVE(ByteBufferReader);
 };
 
 class ByteBufferWriter final {
 public:
-    ByteBufferWriter(std::vector<uint8_t>& buffer) : buffer_(buffer) {}
-    ~ByteBufferWriter() = default;
+  ByteBufferWriter(std::vector<uint8_t> &buffer) : buffer_(buffer) {}
+  ~ByteBufferWriter() = default;
 
-    void WriteData(uint8_t value)
-    {
-        WriteValue(value);
-    }
-    void WriteData(int32_t value)
-    {
-        WriteValue(value);
-    }
-    void WriteData(int64_t value)
-    {
-        WriteValue(value);
-    }
-    void WriteData(double value)
-    {
-        WriteValue(value);
-    }
-    void WriteData(const std::string& src)
-    {
-        WriteArray(src);
-    }
+  void WriteData(uint8_t value) { WriteValue(value); }
+  void WriteData(int32_t value) { WriteValue(value); }
+  void WriteData(int64_t value) { WriteValue(value); }
+  void WriteData(double value) { WriteValue(value); }
+  void WriteData(const std::string &src) { WriteArray(src); }
 
-    void WriteData(const std::vector<int8_t>& src)
-    {
-        WriteArray(src);
-    }
-    void WriteData(const std::vector<int16_t>& src)
-    {
-        WriteArray(src);
-    }
-    void WriteData(const std::vector<int32_t>& src)
-    {
-        WriteArray(src);
-    }
+  void WriteData(const std::vector<int8_t> &src) { WriteArray(src); }
+  void WriteData(const std::vector<int16_t> &src) { WriteArray(src); }
+  void WriteData(const std::vector<int32_t> &src) { WriteArray(src); }
 
-    void WriteData(const std::map<std::string, std::string>& mapValue);
-    void WriteData(const std::set<std::string>& setValue);
+  void WriteData(const std::map<std::string, std::string> &mapValue);
+  void WriteData(const std::set<std::string> &setValue);
 
 private:
-    template<class T>
-    void WriteValue(T value)
-    {
-        auto data = reinterpret_cast<uint8_t*>(&value);
-        buffer_.insert(buffer_.end(), data, data + sizeof(T));
-    }
+  template <class T> void WriteValue(T value) {
+    auto data = reinterpret_cast<uint8_t *>(&value);
+    buffer_.insert(buffer_.end(), data, data + sizeof(T));
+  }
 
-    template<class T>
-    void WriteArray(const T& array)
-    {
-        WriteData(static_cast<int32_t>(array.size()));
-        auto data = reinterpret_cast<const uint8_t*>(array.data());
-        buffer_.insert(buffer_.end(), data, data + sizeof(typename T::value_type) * array.size());
-    }
+  template <class T> void WriteArray(const T &array) {
+    WriteData(static_cast<int32_t>(array.size()));
+    auto data = reinterpret_cast<const uint8_t *>(array.data());
+    buffer_.insert(buffer_.end(), data,
+                   data + sizeof(typename T::value_type) * array.size());
+  }
 
-    std::vector<uint8_t>& buffer_;
+  std::vector<uint8_t> &buffer_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ByteBufferWriter);
+  ACE_DISALLOW_COPY_AND_MOVE(ByteBufferWriter);
 };
 
 } // namespace OHOS::Ace::Framework

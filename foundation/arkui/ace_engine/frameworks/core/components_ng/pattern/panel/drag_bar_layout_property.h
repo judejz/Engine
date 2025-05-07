@@ -26,33 +26,34 @@
 namespace OHOS::Ace::NG {
 
 class ACE_EXPORT DragBarLayoutProperty : public LayoutProperty {
-    DECLARE_ACE_TYPE(DragBarLayoutProperty, LayoutProperty);
+  DECLARE_ACE_TYPE(DragBarLayoutProperty, LayoutProperty);
 
 public:
-    DragBarLayoutProperty() = default;
-    ~DragBarLayoutProperty() override = default;
+  DragBarLayoutProperty() = default;
+  ~DragBarLayoutProperty() override = default;
 
-    RefPtr<LayoutProperty> Clone() const override
-    {
-        auto value = MakeRefPtr<DragBarLayoutProperty>();
-        value->LayoutProperty::UpdateLayoutProperty(AceType::DynamicCast<LayoutProperty>(this));
-        value->propFullScreenMode_ = CloneFullScreenMode();
-        value->propHotRegionHeight_ = CloneHotRegionHeight();
-        return value;
-    }
+  RefPtr<LayoutProperty> Clone() const override {
+    auto value = MakeRefPtr<DragBarLayoutProperty>();
+    value->LayoutProperty::UpdateLayoutProperty(
+        AceType::DynamicCast<LayoutProperty>(this));
+    value->propFullScreenMode_ = CloneFullScreenMode();
+    value->propHotRegionHeight_ = CloneHotRegionHeight();
+    return value;
+  }
 
-    void Reset() override
-    {
-        LayoutProperty::Reset();
-        ResetFullScreenMode();
-        ResetHotRegionHeight();
-    }
+  void Reset() override {
+    LayoutProperty::Reset();
+    ResetFullScreenMode();
+    ResetHotRegionHeight();
+  }
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FullScreenMode, bool, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(HotRegionHeight, float, PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(FullScreenMode, bool,
+                                         PROPERTY_UPDATE_MEASURE);
+  ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(HotRegionHeight, float,
+                                         PROPERTY_UPDATE_MEASURE);
 
 private:
-    ACE_DISALLOW_COPY_AND_MOVE(DragBarLayoutProperty);
+  ACE_DISALLOW_COPY_AND_MOVE(DragBarLayoutProperty);
 };
 
 } // namespace OHOS::Ace::NG

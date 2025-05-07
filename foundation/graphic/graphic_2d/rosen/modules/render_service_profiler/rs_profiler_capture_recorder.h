@@ -36,50 +36,50 @@ class ExtendRecordingCanvas;
 
 class RSCaptureRecorder final {
 public:
-    static RSCaptureRecorder& GetInstance()
-    {
-        static RSCaptureRecorder instance;
-        return instance;
-    }
+  static RSCaptureRecorder &GetInstance() {
+    static RSCaptureRecorder instance;
+    return instance;
+  }
 
-    Drawing::Canvas* TryInstantCapture(float width, float height);
-    void EndInstantCapture();
+  Drawing::Canvas *TryInstantCapture(float width, float height);
+  void EndInstantCapture();
 
-    // to check if .rdc is recorded and send the filename to client
-    static bool PullAndSendRdc();
-    static std::pair<uint32_t, uint32_t> GetDirtyRect(uint32_t displayWidth, uint32_t displayHeight);
-    static bool IsRecordingEnabled();
+  // to check if .rdc is recorded and send the filename to client
+  static bool PullAndSendRdc();
+  static std::pair<uint32_t, uint32_t> GetDirtyRect(uint32_t displayWidth,
+                                                    uint32_t displayHeight);
+  static bool IsRecordingEnabled();
 
 private:
-    RSCaptureRecorder();
-    ~RSCaptureRecorder();
+  RSCaptureRecorder();
+  ~RSCaptureRecorder();
 
-    void InitMSKP();
-    ExtendRecordingCanvas* TryInstantCaptureDrawing(float width, float height);
-    void EndInstantCaptureDrawing();
-    Drawing::Canvas* TryInstantCaptureSKP(float width, float height);
-    void EndInstantCaptureSKP();
-    Drawing::Canvas* TryCaptureMSKP(float width, float height);
-    void EndCaptureMSKP();
+  void InitMSKP();
+  ExtendRecordingCanvas *TryInstantCaptureDrawing(float width, float height);
+  void EndInstantCaptureDrawing();
+  Drawing::Canvas *TryInstantCaptureSKP(float width, float height);
+  void EndInstantCaptureSKP();
+  Drawing::Canvas *TryCaptureMSKP(float width, float height);
+  void EndCaptureMSKP();
 
-    // used for .rdc capturing
-    std::unique_ptr<ExtendRecordingCanvas> recordingCanvas_;
-    // used for .skp capturing
-    std::unique_ptr<SkPictureRecorder> skRecorder_;
-    std::shared_ptr<Drawing::Canvas> recordingSkpCanvas_;
-    // to make sure the capture start/finish happen for the same frame / thread
-    bool recordingTriggered_ = false;
+  // used for .rdc capturing
+  std::unique_ptr<ExtendRecordingCanvas> recordingCanvas_;
+  // used for .skp capturing
+  std::unique_ptr<SkPictureRecorder> skRecorder_;
+  std::shared_ptr<Drawing::Canvas> recordingSkpCanvas_;
+  // to make sure the capture start/finish happen for the same frame / thread
+  bool recordingTriggered_ = false;
 
-    sk_sp<SkPicture> picture_;
+  sk_sp<SkPicture> picture_;
 
-    std::unique_ptr<SkSharingSerialContext> serialContext_;
-    std::unique_ptr<SkFILEWStream> openMultiPicStream_;
+  std::unique_ptr<SkSharingSerialContext> serialContext_;
+  std::unique_ptr<SkFILEWStream> openMultiPicStream_;
 
-    sk_sp<SkDocument> multiPic_;
-    int32_t mskpMaxLocal_ = 0;
-    int32_t mskpIdxCurrent_ = -1;
-    int32_t mskpIdxNext_ = -1;
-    bool isPageActive_ = false;
+  sk_sp<SkDocument> multiPic_;
+  int32_t mskpMaxLocal_ = 0;
+  int32_t mskpIdxCurrent_ = -1;
+  int32_t mskpIdxNext_ = -1;
+  bool isPageActive_ = false;
 };
 
 } // namespace OHOS::Rosen

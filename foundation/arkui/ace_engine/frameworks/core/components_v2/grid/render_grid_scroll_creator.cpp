@@ -16,16 +16,15 @@
 #include "rosen_render_grid_scroll.h"
 
 namespace OHOS::Ace::V2 {
-RefPtr<RenderNode> RenderGridScroll::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
+RefPtr<RenderNode> RenderGridScroll::Create() {
+  if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderGridScroll>();
+    return AceType::MakeRefPtr<RosenRenderGridScroll>();
 #else
-        return nullptr;
+    return nullptr;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace OHOS::Ace::V2

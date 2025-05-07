@@ -22,42 +22,40 @@
 namespace OHOS::Ace {
 
 class AlignDeclaration : public virtual AceType {
-    DECLARE_ACE_TYPE(AlignDeclaration, AceType);
+  DECLARE_ACE_TYPE(AlignDeclaration, AceType);
 
 public:
-    enum class Edge : uint32_t {
-        TOP = 0,
-        CENTER,
-        BOTTOM,
-        BASELINE,
-        START,
-        MIDDLE,
-        END,
-        AUTO,
-    };
+  enum class Edge : uint32_t {
+    TOP = 0,
+    CENTER,
+    BOTTOM,
+    BASELINE,
+    START,
+    MIDDLE,
+    END,
+    AUTO,
+  };
 
-    enum class DeclarationType : uint32_t {
-        VERTICAL = 0,
-        HORIZONTAL,
-    };
+  enum class DeclarationType : uint32_t {
+    VERTICAL = 0,
+    HORIZONTAL,
+  };
 
-    AlignDeclaration() = default;
-    ~AlignDeclaration() override = default;
+  AlignDeclaration() = default;
+  ~AlignDeclaration() override = default;
 
-    virtual DeclarationType GetDeclarationType() = 0;
+  virtual DeclarationType GetDeclarationType() = 0;
 
-    virtual HorizontalAlign GetHorizontalAlign() const
-    {
-        return HorizontalAlign::CENTER;
-    }
+  virtual HorizontalAlign GetHorizontalAlign() const {
+    return HorizontalAlign::CENTER;
+  }
 
-    virtual VerticalAlign GetVerticalAlign() const
-    {
-        return VerticalAlign::CENTER;
-    }
+  virtual VerticalAlign GetVerticalAlign() const {
+    return VerticalAlign::CENTER;
+  }
 };
 
-using AlignDeclarationPtr = AlignDeclaration*;
+using AlignDeclarationPtr = AlignDeclaration *;
 
 } // namespace OHOS::Ace
 
